@@ -180,3 +180,4 @@
 - scripts/automation-templates-e2e.ts: phase-7 templates (validation, drafts, values, access, group versions, registry isolation; `bun scripts/automation-templates-e2e.ts`). scripts/automation-sanad-e2e.ts: phase-8 Sanad drafts with a real Gemini call (optional arg = one scenario).
 - Academic setup rows in fixtures go through scripts/lib/academic-fixture.ts (acadRow/acadClient): approved catalogue names, a term per section, owner session; teachers rows via the service role. Why: guard triggers reject free names and service-role academic writes.
 - scripts/purge-load-orgs.ts removes leftover «حمل الأتمتة» load orgs (test DB only, chunked); never bypasses protected financial history.
+- scripts/au-sanad-inspect-journey.py: Sanad explains/simulates/summarises a saved draft rule (needs au-d-browser-fixture setup; always run teardown after).

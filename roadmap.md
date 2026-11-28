@@ -6,7 +6,7 @@
 - [x] Phase 7: ready-made templates library (16 templates, group templates with versions) + tests + browser check
 - [x] Phase 8: Sanad automation drafts (registry-only context, engine-validated, never self-saving) + tests
 - [ ] Sanad browser journey (write → save → designer) — not yet run
-- [ ] Sanad: explain existing rules / analyse simulation failures / summarise runs
+- [x] Sanad: explain existing rules / analyse simulation failures / summarise runs (unit 5/5, browser 5/5)
 - [ ] Templates needing org choices: maintenance request (category), activities, integrations
 - [x] Phase G security: classify linter findings, revoke 31 unused internal helpers, registry-read/delegation/direct-call test (automation-security-g-e2e 23/23)
 - [x] Fix stale fixtures in attendance-e2e / class-room-group-e2e (approved catalogue names, term, teacher row)
