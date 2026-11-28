@@ -53,7 +53,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <footer className="mt-24 border-t bg-card">
         <div className="mx-auto grid max-w-6xl gap-8 px-6 py-12 md:grid-cols-3">
           <div className="space-y-3"><Brand /><p className="text-sm text-muted-foreground">منصة عربية واحدة تجمع إدارة المجموعة التعليمية وفروعها ومعلميها وطلابها وأولياء أمورهم.</p></div>
-          <div><p className="mb-3 font-semibold">الموقع</p><ul className="space-y-2 text-sm text-muted-foreground">{NAV.map((n) => <li key={n.to}><Link to={n.to} className="hover:text-primary">{n.label}</Link></li>)}</ul></div>
+          <div><p className="mb-3 font-semibold">الموقع</p><ul className="space-y-2 text-sm text-muted-foreground">{NAV.map((n) => <li key={n.to}><Link to={n.to} className="hover:text-primary">{n.label}</Link></li>)}<li><Link to="/privacy" className="hover:text-primary">سياسة الخصوصية</Link></li></ul></div>
           <div><p className="mb-3 font-semibold">الدخول</p><ul className="space-y-2 text-sm text-muted-foreground"><li>الطالب برقم الهوية</li><li>ولي الأمر برمز على الجوال</li><li>الإدارة والموظفون</li></ul></div>
         </div>
         <p className="border-t py-4 text-center text-xs text-muted-foreground">© {new Date().getFullYear()} ركاز</p>
