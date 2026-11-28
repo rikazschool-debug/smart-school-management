@@ -55,7 +55,7 @@ function Privacy() {
         ]} />
 
         <H>الحفظ والحذف</H>
-        <p className="text-muted-foreground">تبقى البيانات ما دام حساب المدرسة قائمًا وما دامت المدرسة تحتاجها لأغراضها التعليمية والإدارية. يمكنك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها أو حذف حسابك عبر إدارة مدرستك أو عبر قسم الدعم في المنصة. نراجع الطلب مع المدرسة ونحذف ما لا يلزم الاحتفاظ به نظامًا. يمكنك أيضًا إيقاف الإشعارات والميكروفون والكاميرا في أي وقت من إعدادات هاتفك دون أن يتعطل التطبيق.</p>
+        <p className="text-muted-foreground">تبقى البيانات ما دام حساب المدرسة قائمًا وما دامت المدرسة تحتاجها لأغراضها التعليمية والإدارية. يمكنك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها أو حذف حسابك عبر إدارة مدرستك أو عبر قسم الدعم في المنصة. نعالج طلب الحذف خلال 30 يومًا من استلامه، ونحذف ما لا يلزم الاحتفاظ به نظامًا. يمكنك أيضًا إيقاف الإشعارات والميكروفون والكاميرا في أي وقت من إعدادات هاتفك دون أن يتعطل التطبيق.</p>
 
         <H>التواصل</H>
         <p className="text-muted-foreground">للاستفسارات وطلبات الاطلاع على بياناتك أو تصحيحها أو حذفها راسلنا على <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary underline" dir="ltr">{CONTACT_EMAIL}</a>.</p>
@@ -79,7 +79,7 @@ function Privacy() {
             <li>Location: web only, at the moment a staff member records an attendance punch. The mobile app does not use location at present. Camera and photos are used only when you choose to attach a picture.</li>
             <li>Use: to run accounts and sign-in, show school records to the right people, send messages and notifications, hold meetings, and record staff attendance. We do not sell data, show ads, or use third-party analytics or trackers.</li>
             <li>Service providers: Expo and Google Firebase Cloud Messaging (push notifications), Agora (meetings), WhatsApp via WATI and Maqsam (codes, alerts, calls, when a school enables them), Google Gemini (assistant and voice features on the web), Google Fonts (web pages).</li>
-            <li>Retention and deletion: data is kept while the school account is active and needed. To access, correct or delete your data or account, contact your school administration or the support section in the platform. You can switch off notifications, microphone and camera in your phone settings at any time.</li>
+            <li>Retention and deletion: data is kept while the school account is active and needed. To access, correct or delete your data or account, contact your school administration or the support section in the platform. Deletion requests are processed within 30 days of receipt. You can switch off notifications, microphone and camera in your phone settings at any time.</li>
             <li>Contact: <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary underline">{CONTACT_EMAIL}</a>.</li>
             <li>Children: student accounts are created and managed by their schools.</li>
           </ul>
