@@ -55,7 +55,8 @@ try {
   const C = s1.data as string;
   const nBefore = (await admin.from("notifications").select("id").eq("user_id", tB.id)).data?.length ?? 0;
   check("O6 draft save sends no notifications", nBefore === 0 && !s1.error, s1);
-  const [p1, p2] = await Promise.all([owner.c.rpc("publish_circular", { _id: C }), owner.c.rpc("publish_circular", { _id: C })]);
+  const fpC = ((await owner.c.rpc("circular_draft_preview", { _id: C })).data as any)?.fp; // preview fingerprint (prompt-503)
+  const [p1, p2] = await Promise.all([owner.c.rpc("publish_circular_checked", { _id: C, _fp: fpC }), owner.c.rpc("publish_circular_checked", { _id: C, _fp: fpC })]);
   check("O7 double publish: one succeeds, recipients = 2", [p1, p2].filter((p) => !p.error).length === 1 && [p1, p2].find((p) => !p.error)?.data === 2, [p1, p2]);
   const rec = (await admin.from("circular_recipients").select("user_id, school_id").eq("circular_id", C)).data ?? [];
   check("O8 recipients stored with their branch", rec.find((r) => r.user_id === tB.id)?.school_id === B && rec.find((r) => r.user_id === tA.id)?.school_id === A, rec);

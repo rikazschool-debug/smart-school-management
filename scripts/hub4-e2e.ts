@@ -22,7 +22,7 @@ const pv = await owner.rpc("preview_circular_audience", { _school: S4, _aud: aud
 const inc = ((pv.data ?? []) as any[]).filter((r) => r.included);
 check("1 preview covers 4 schools", new Set(inc.map((r) => r.school_id)).size === 4 && inc.length === 6, [pv.error, inc.length]);
 const c1 = await owner.rpc("save_circular", { _id: null, _school: S4, _title: T1title, _body: "نص", _publisher: null, _priority: "normal", _requires_ack: false, _ack_due: null, _aud: aud, _scope: "org", _schools: null });
-const pb1 = await owner.rpc("publish_circular", { _id: c1.data });
+const pb1 = await owner.rpc("publish_circular_checked", { _id: c1.data, _fp: ((await owner.rpc("circular_draft_preview", { _id: c1.data })).data as any)?.fp });
 const r1 = await rcp(c1.data as string);
 check("2 published to a sample teacher in each school", ["t1", "t2", "t3", "t4"].every((k) => r1.has(id[k])), [c1.error, pb1.error, r1.size]);
 check("3 non-teachers excluded (guardian, admin staff)", !r1.has(id.g1) && !r1.has(id.a1));
@@ -31,7 +31,7 @@ check("4 one operation logged as one circular", ((await admin.from("circulars").
 // 2. two same-titled groups from two branches
 const aud2 = { roles: [], departments: [], groups: f.groups, users: [id.t1] }; // t1 also in group 1 → counted once
 const c2 = await owner.rpc("save_circular", { _id: null, _school: S1, _title: "تعميم لجنتي الأنشطة", _body: "نص", _publisher: null, _priority: "normal", _requires_ack: false, _ack_due: null, _aud: aud2, _scope: "branches", _schools: [S1, S2] });
-const pb2 = await owner.rpc("publish_circular", { _id: c2.data });
+const pb2 = await owner.rpc("publish_circular_checked", { _id: c2.data, _fp: ((await owner.rpc("circular_draft_preview", { _id: c2.data })).data as any)?.fp });
 const r2 = await rcp(c2.data as string);
 check("5 both groups' members receive it", ["t1", "a1", "t2", "a2"].every((k) => r2.has(id[k])), [c2.error, pb2.error, [...r2]]);
 check("6 non-members of the groups excluded", !r2.has(id.x1) && !r2.has(id.x2) && !r2.has(id.t3) && r2.size === 4);

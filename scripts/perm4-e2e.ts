@@ -66,8 +66,8 @@ try {
   const addVp = await vp.c.rpc("add_group_members", { _conv: gp.data, _users: [tSci.id] });
   const addP = await pA.c.rpc("add_group_members", { _conv: gp.data, _users: [tSci.id] });
   check("3b only owner/principal add members manually", !!addVp.error && addP.data === 1, [addVp.data, addP]);
-  // 4 subject (course) groups — section groups were replaced by one group per course + allowed private chats still work
-  const cls = (await admin.from("conversations").select("id").eq("school_id", A).eq("group_type", "course")).data ?? [];
+  // 4 one class group per section (approved rule: no subject/course groups) + allowed private chats still work
+  const cls = (await admin.from("conversations").select("id").eq("school_id", A).eq("group_type", "class")).data ?? [];
   const dm = await pA.c.rpc("start_direct_conversation", { _school: A, _other: tSci.id });
   check("4 automatic class groups exist and staff direct chat still works", cls.length >= 1 && !dm.error, [cls.length, dm.error]);
 
@@ -135,10 +135,12 @@ try {
   const base = { _id: null, _title: "تعميم", _body: "نص", _publisher: "إدارة مزيفة", _priority: "normal", _requires_ack: false, _ack_due: null, _aud: { roles: ["teacher"] } };
   const cs = await pA.c.rpc("save_circular", { ...base, _school: A, _scope: "school" });
   const co = await owner.c.rpc("save_circular", { ...base, _school: A, _scope: "org" });
-  await pA.c.rpc("publish_circular", { _id: cs.data }); await owner.c.rpc("publish_circular", { _id: co.data });
+  // publishing goes through the preview fingerprint (prompt-503); direct publish_circular is revoked
+  const pubC = async (c: any, id: any) => c.rpc("publish_circular_checked", { _id: id, _fp: ((await c.rpc("circular_draft_preview", { _id: id })).data as any)?.fp });
+  const pubA = await pubC(pA.c, cs.data), pubO = await pubC(owner.c, co.data);
   const lab = Object.fromEntries(((await admin.from("circulars").select("id, publisher_label").in("id", [cs.data, co.data])).data ?? []).map((r) => [r.id, r.publisher_label]));
   const ver = (await admin.from("circular_versions").select("publisher_label, published_by").eq("circular_id", cs.data).single()).data;
-  check("13 publisher label derived from scope, free text ignored, stored on the version", lab[cs.data] === "إدارة المدرسة — فرع أ" && lab[co.data] === "إدارة المؤسسة — مؤسسة الصلاحيات" && ver?.publisher_label === lab[cs.data] && ver?.published_by === pA.id, [lab, ver]);
+  check("13 publisher label derived from scope, free text ignored, stored on the version", lab[cs.data] === "إدارة المدرسة — فرع أ" && lab[co.data] === "إدارة المؤسسة — مؤسسة الصلاحيات" && ver?.publisher_label === lab[cs.data] && ver?.published_by === pA.id, [lab, ver, pubA.error, pubO.error]);
 } catch (e) { bad++; console.log("ERROR", e); } finally {
   console.log(`\n${ok} passed, ${bad} failed`);
   for (const o of orgs) {

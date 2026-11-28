@@ -306,7 +306,7 @@ const pvT = await t1.c.rpc("preview_circular_audience", { _school: S, _aud: { ro
 check("teacher cannot preview/target audiences", !!pvT.error);
 const draftSeen = await t1.c.from("circulars").select("id");
 check("draft hidden from recipients", draftSeen.data?.length === 0, draftSeen);
-const pub = await owner.c.rpc("publish_circular", { _id: circ.data });
+const pub = await owner.c.rpc("publish_circular_checked", { _id: circ.data, _fp: ((await owner.c.rpc("circular_draft_preview", { _id: circ.data })).data as any)?.fp }); // preview fingerprint (prompt-503)
 check("publish circular", pub.data === 3, pub);
 const cg = await g1.c.from("circulars").select("id");
 const ct = await t1.c.from("circulars").select("id");
