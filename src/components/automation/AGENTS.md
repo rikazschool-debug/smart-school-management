@@ -9,3 +9,4 @@
 - Sanad drafts (phase 8): sanadAutomationDraft runs as the caller (RLS client), sends only registry metadata + the user's text to the existing Gemini key, validates with au_validate, and never saves/approves/activates — saving is a user click through au_rule_save_full. Tests: automation-sanad-e2e.
 - Registry tables read directly by the UI (au_channels, au_source_tables) are readable only via _au_reader() (owner, live delegation or platform admin), never plain membership.
 - Sanad rule inspection consumes only caller-authorized au_rule_get/au_simulate_def/au_jobs_list results; deterministic summaries never write or call a model, and sampled simulation/run results remain explicitly partial.
+- Emergency stop (org or platform kill) cancels queued jobs with reason 'rule inactive/changed or killed' and never replays them after release; an interrupted run without a stop resumes on the next cycle. Why: no stale messages after an emergency. Tests: automation-recovery-g-e2e.

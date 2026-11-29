@@ -5,9 +5,9 @@
 - [x] Restrict channel/source-table registries to live automation access (phase-6 rule)
 - [x] Phase 7: ready-made templates library (16 templates, group templates with versions) + tests + browser check
 - [x] Phase 8: Sanad automation drafts (registry-only context, engine-validated, never self-saving) + tests
-- [ ] Sanad browser journey (write → save → designer) — not yet run
+- [x] Sanad browser journey (write → save → designer → edit → simulate)
 - [x] Sanad: explain existing rules / analyse simulation failures / summarise runs (unit 5/5, browser 5/5)
-- [ ] Templates needing org choices: maintenance request (category), activities, integrations
+- [x] Templates needing org choices: maintenance category (same list as the maintenance section), 5 activities, 2 integrations (48/48)
 - [x] Phase G security: classify linter findings, revoke 31 unused internal helpers, registry-read/delegation/direct-call test (automation-security-g-e2e 23/23)
 - [x] Fix stale fixtures in attendance-e2e / class-room-group-e2e (approved catalogue names, term, teacher row)
 - [x] attendance-e2e midnight wrap fixed (look-back capped to minutes since midnight; waits out 23:55–00:02) — 106/106; midnight path itself not run
@@ -17,8 +17,11 @@
 - [x] Sanad empty draft: def normalised + one retry; source step thinking minimal (20/20 in 16s once)
 - [ ] Sanad stability runs blocked by Gemini key rate limit (429)
 - [x] Nov 29: narrow permanent exception — rule versions deletable only inside the service-only test purge (au-purge-exception-e2e 14/14)
-- [ ] Phase G performance: load 1k/10k/50k with real execution, concurrency/recovery, 1-min vs 5-min comparison
-- [ ] Phase 9: designer-driven acceptance scenarios 1–6, 8–10; full regression rerun; backup/restore test
+- [x] Phase G performance: load 1k/10k/50k real execution, recovery/emergency stop 9/9, 1-min vs 5-min measured (no schedule change)
+- [x] Phase 9: UI acceptance scenarios 1–10, 39-source sweep 470/470, automation regression rerun
+- [ ] Emergency stop: cancel queued items (current) or resume after release — waits on the owner's answer
+- [ ] 3 retired test groups (D/E/4b suites) hold protected finance history — removal waits on owner approval
+- [ ] evaluation-e2e #25 (platform admin sees summary without per-org grant) and evt-closure #24/#26 (superseded vs no_template) — wait on owner decision / deferred security review
 - [ ] Leaked-password protection — blocked: owner turns it on in the Supabase dashboard
 
 # Final closure assignment (28 Nov) — test only
@@ -26,7 +29,7 @@
 - [x] Shared academic fixture adapter; fixed: assignment-validity 9/9, classroom-room 42/42, comm-roles 33/33, family 24/24, homework2 25/25, vc 9/9, evt 75/75, phase4b 67/67
 - [ ] Still failing for non-fixture reasons (stale expectations vs later features): admin2 (7), evaluation (1), evt-closure (2), perm4 (2), supervision (5), hw-closure, lesson-att
 - [ ] Blocked by leftover data: cg-privacy / class-groups teardown (foreign notifications), supervision3 (removed fixed fixture identities)
-- [ ] Sections 3–8 of the assignment (sources e2e, designer, templates, Sanad explain/analyse, load/recovery, 10 UI acceptance scenarios, backup/restore) — not started this turn
+- [x] Sections 3–8 of the assignment — done (see docs/automation-phase-9-final-review.md)
 
 # Automation navigation design
 - [x] Improve the grouped automation menu's visual hierarchy, active states and mobile layout without changing routes or permissions

@@ -149,17 +149,23 @@ export function StepProps({ kind, data, set, r, ev, org = "", schools = [], step
   const ops = (r?.operators ?? []) as Any[];
   const rc = eligibleRecipients(r, ev, kind === "task" || kind === "review");
   const fam = (Array.isArray(data["recipients"]) && (data["recipients"] as string[]).includes("guardian")) || JSON.stringify(data["groups"] ?? []).includes('"guardian"');
+  // outputs of named earlier operational steps (request/letter number, status, count) re-read live when the message is sent
+  const outKeys = steps.filter((k) => k !== data["key"] && /^[a-z0-9]+$/.test(k));
+  const outChips = (key: "title" | "body") => outKeys.flatMap((k) => [["ref", "رقم"], ["status", "حالة"], ["count", "عدد"]].map(([f, l]) =>
+    <button type="button" key={`out_${k}_${f}`} className="rounded-full border border-dashed px-2 py-0.5 text-[11px] hover:border-primary" title="نتيجة خطوة سابقة"
+      onClick={() => set({ ...data, [key]: `${String(data[key] ?? "")}{{out_${k}_${f}}}` })}>+ {l} نتيجة «{k}»</button>));
   const tplField = (key: "title" | "body", label: string, rows = 1) => (
     <Field l={label}>
       {rows > 1 ? <textarea className={inp} rows={rows} maxLength={500} value={String(data[key] ?? "")} onChange={(e) => set({ ...data, [key]: e.target.value })} />
         : <input className={inp} maxLength={120} value={String(data[key] ?? "")} onChange={(e) => set({ ...data, [key]: e.target.value })} />}
       {kind !== "task" && kind !== "review" || key === "title" ? (
         (
-          <span className="flex flex-wrap gap-1 pt-1">{fam && <span className="w-full text-[11px] text-muted-foreground">لأولياء الأمور: الحقول المسموح بها للأسر فقط.</span>}{vars.filter((v) => !fam || ((v.flags ?? []) as string[]).includes("family")).map((v) => <button type="button" key={v.key} className="rounded-full border px-2 py-0.5 text-[11px] hover:border-primary" onClick={() => set({ ...data, [key]: `${String(data[key] ?? "")}{{${v.key}}}` })}>+ {v.label}</button>)}</span>)
+          <span className="flex flex-wrap gap-1 pt-1">{fam && <span className="w-full text-[11px] text-muted-foreground">لأولياء الأمور: الحقول المسموح بها للأسر فقط.</span>}{vars.filter((v) => !fam || ((v.flags ?? []) as string[]).includes("family")).map((v) => <button type="button" key={v.key} className="rounded-full border px-2 py-0.5 text-[11px] hover:border-primary" onClick={() => set({ ...data, [key]: `${String(data[key] ?? "")}{{${v.key}}}` })}>+ {v.label}</button>)}{!fam && outChips(key)}</span>)
       ) : null}
     </Field>
   );
-  const preview = (s: string) => s.replace(/\{\{\s*([a-z0-9_]+)\s*\}\}/g, (_, k: string) => `«${vars.find((v) => v.key === k)?.label ?? k}»`);
+  const outLabel = (k: string) => { const m = /^out_([a-z0-9]+)_(ref|status|count)$/.exec(k); return m ? `${{ ref: "رقم", status: "حالة", count: "عدد" }[m[2] as "ref"]} نتيجة «${m[1]}»` : null; };
+  const preview = (s: string) => s.replace(/\{\{\s*([a-z0-9_]+)\s*\}\}/g, (_, k: string) => `«${vars.find((v) => v.key === k)?.label ?? outLabel(k) ?? k}»`);
   return (
     <div className="space-y-3">
       <p className="text-xs text-muted-foreground">{KIND[kind].d}</p>

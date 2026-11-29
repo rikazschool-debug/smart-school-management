@@ -1447,3 +1447,8 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 ## 2026-11-29 — Automation rule-version purge exception (test DB only)
 - User chose «نعم، استثناء دائم ضيق». `_au_version_guard`: UPDATE always refused; DELETE allowed only when `rikaz.au_purge` (set solely by service-only `_purge_test_org`) names the rule's org and that org is not one of the two protected orgs.
 - Evidence: scripts/au-purge-exception-e2e.ts 14/14; afterwards 2 orgs, 6 schools, protected rule versions intact (3), guard trigger enabled.
+
+## 29 نوفمبر — إغلاق التكليف 568 (اختبار فقط)
+- المصادر الـ39: automation-sources39-e2e 470/470. الحمل الفعلي 1,000/10,000 (11/11) و50,000 (7/7). الاستعادة والإيقاف الطارئ 9/9. قبول الواجهة: السيناريوهات 1–8 (au-acceptance-journey) و9 (au-perm-journey 5/5).
+- إصلاحات: فئات قالب الصيانة = فئات قسم الصيانة؛ رسالة «forbidden» صارت عربية؛ أزرار مخرجات الخطوات في محرر الرسائل؛ تنبيه المحاكاة الجزئية.
+- غير مغلق: سلوك الإيقاف الطارئ بانتظار تأكيد؛ evaluation-e2e #25 وevt-closure #24/#26؛ 3 مجموعات اختبار موقوفة بسجل مالي محمي.

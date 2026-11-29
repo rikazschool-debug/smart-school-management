@@ -38,7 +38,9 @@ try {
   // ---- use each template → independent inactive draft ----
   const made: string[] = [];
   for (const t of platform) {
-    const vals = (t.params as any[]).some((p) => p.type === "letter_template") ? { letter: LT.data.id } : {};
+    // choice parameters get the first offered option, as the screen pre-selects it
+    const vals: Record<string, string> = (t.params as any[]).some((p) => p.type === "letter_template") ? { letter: LT.data.id } : {};
+    for (const p of (t.params as any[]).filter((p) => p.type === "mt_category")) vals[p.key] = (t.choices?.[p.key] ?? [])[0]?.id ?? "";
     const r = await owner.c.rpc("au_tpl_use", { _org: org, _id: t.id, _name: null, _schools: null, _vals: vals });
     if (r.error) { check(`use template ${t.code}`, false, r.error.message); continue; }
     made.push(r.data);

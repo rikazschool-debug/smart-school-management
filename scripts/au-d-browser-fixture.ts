@@ -17,7 +17,9 @@ if (process.argv[2] === "teardown") {
   await admin.from("au_reports").delete().eq("org_id", f.org);
   await admin.from("au_rules").delete().eq("org_id", f.org);
   await admin.from("org_docs").delete().eq("org_id", f.org);
+  if (f.org2) { tr.addSchool(f.school2); await admin.from("au_rules").delete().eq("org_id", f.org2); }
   await tr.deleteNotifications().catch(() => {}); await tr.purgeOrg(f.org).catch((e) => console.log("purge", e.message));
+  if (f.org2) await tr.purgeOrg(f.org2).catch((e) => console.log("purge2", e.message));
   for (const u of f.users) await admin.auth.admin.deleteUser(u);
   console.log("teardown done"); process.exit(0);
 }
@@ -51,5 +53,12 @@ const rep = await admin.from("au_reports").insert({ org_id: org, school_id: scho
   columns: cols, rows, summary: { days: 7, present: rows.reduce((a, r) => a + r.present, 0), late: rows.reduce((a, r) => a + r.late, 0), absent: rows.reduce((a, r) => a + r.absent, 0), absence_rate: 5.2 }, row_count: 7, period_from: days[0], period_to: days[6] }).select("id").single();
 if (rep.error) throw rep.error;
 await admin.from("au_report_access").insert({ report_id: rep.data.id, user_id: pr.id });
-writeFileSync(F, JSON.stringify({ org, school, users, owner: owner.email, pr: pr.email, pw, rule: rule.data, report: rep.data.id }));
+// a second, unrelated group (isolation checks): its own system manager must not reach the first group's rules or reports
+const out = await mk("out", "مدير مجموعة أخرى");
+const c2 = createClient(URL, PK, { auth: { persistSession: false }, global: { fetch: shim(PK) as any } });
+await c2.auth.signInWithPassword({ email: out.email, password: pw });
+const org2 = (await c2.rpc("create_organization", { _org_name: "مجموعة معزولة D", _school_name: "فرع معزول D" })).data;
+const school2 = (await c2.from("schools").select("id").eq("org_id", org2).single()).data!.id;
+await admin.from("account_setup").delete().in("user_id", users);
+writeFileSync(F, JSON.stringify({ org, school, org2, school2, outsider: out.email, users, owner: owner.email, pr: pr.email, pw, rule: rule.data, report: rep.data.id }));
 console.log("fixture ready", org);

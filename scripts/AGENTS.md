@@ -183,3 +183,5 @@
 - scripts/au-sanad-inspect-journey.py: Sanad explains/simulates/summarises a saved draft rule (needs au-d-browser-fixture setup; always run teardown after).
 - scripts/backup-auth-storage.ts <storage-inventory.json> <dir>: backs up test Auth users (admin API, no password hashes) and every Storage object with md5/sha256 re-check; because hashes are missing, never delete login accounts on the strength of it.
 - scripts/au-purge-exception-e2e.ts: rule-version lock vs. the narrow purge exception (edit/delete refused, purge service-only, protected orgs refuse, other orgs untouched; 14 checks).
+- scripts/automation-sources39-e2e.ts: every tested ds.* source through save→simulate→approve→activate→real engine (each + batch; 470 checks). scripts/automation-recovery-g-e2e.ts: resume after an interrupted run + emergency stop mid-run (9 checks). scripts/automation-load-g-e2e.ts [1000,10000,50000]: real grouped execution at scale.
+- scripts/au-acceptance-journey.py (ONLY=<tag> for one scenario) and scripts/au-perm-journey.py: UI acceptance scenarios 1–9 on au-d-browser-fixture (which also makes a second isolated group); always run teardown after.
