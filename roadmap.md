@@ -19,7 +19,7 @@
 - [x] Nov 29: narrow permanent exception — rule versions deletable only inside the service-only test purge (au-purge-exception-e2e 14/14)
 - [x] Phase G performance: load 1k/10k/50k real execution, recovery/emergency stop 9/9, 1-min vs 5-min measured (no schedule change)
 - [x] Phase 9: UI acceptance scenarios 1–10, 39-source sweep 470/470, automation regression rerun
-- [ ] Emergency stop: cancel queued items (current) or resume after release — waits on the owner's answer
+- [x] Emergency stop: cancel queued items with reason, never replay (owner confirmed Nov 29)
 - [ ] 3 retired test groups (D/E/4b suites) hold protected finance history — removal waits on owner approval
 - [ ] evaluation-e2e #25 (platform admin sees summary without per-org grant) and evt-closure #24/#26 (superseded vs no_template) — wait on owner decision / deferred security review
 - [ ] Leaked-password protection — blocked: owner turns it on in the Supabase dashboard
