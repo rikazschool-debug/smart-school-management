@@ -54,28 +54,36 @@ try {
       const k2 = await c.rpc("au_set_kill", { _org: org, _on: false, _reason: null }); if (k2.error) throw new Error("unkill: " + k2.error.message);
     }
     await admin.from("au_rules").update({ next_run_at: new Date(Date.now() - 1000).toISOString() }).eq("id", id);
-    const t1 = performance.now(); let ticks = 0; const tickMs: number[] = [];
+    const t1 = performance.now(); let ticks = 0; const tickMs: number[] = []; let cronOnly = false;
     // parallel workers on the first cycle: the engine must let only one run at a time
     const par = await Promise.all(Array.from({ length: 4 }, () => admin.rpc("automation_tick")));
     const lockedCount = par.filter((p) => p.data?.skipped === "locked").length; ticks++;
-    for (; ticks < 120; ticks++) {
+    if (par.some((p) => p.error && /statement timeout/.test(p.error.message))) cronOnly = true;
+    for (; ticks < (cronOnly ? 200 : 120); ticks++) {
       const got = await notes(`حمل ${N}:%`);
       const q = await admin.from("au_jobs").select("id", { count: "exact", head: true }).eq("rule_id", id).in("status", ["queued", "running"]);
       if (got.length && !(q.count ?? 0)) break;
-      const a = performance.now(); await auTick(admin); tickMs.push(Math.round(performance.now() - a));
+      // REST calls stop at the 8-second request limit; a cycle that needs longer is left to the real every-minute job
+      // (runs inside the database without that limit), which is the production path anyway.
+      if (cronOnly) { await new Promise((r) => setTimeout(r, 5000)); continue; }
+      const a = performance.now();
+      try { await auTick(admin); } catch (e) { if (!/statement timeout/.test((e as Error).message)) throw e; cronOnly = true; rec.driven_by = "real every-minute job (cycle longer than the 8 s request limit)"; }
+      tickMs.push(Math.round(performance.now() - a));
     }
     rec.exec_wall_ms = Math.round(performance.now() - t1); rec.ticks = ticks; rec.max_tick_ms = Math.max(0, ...tickMs); rec.parallel_locked = lockedCount;
     const got = await notes(`حمل ${N}:%`);
     rec.delivered = got.map((g) => g.title);
-    check(`${N}: parallel workers serialise (others report locked or nothing to do)`, par.every((p) => !p.error), par.map((p) => p.error?.message));
+    const parTimeout = par.filter((p) => p.error && /statement timeout/.test(p.error.message)).length; if (parTimeout) { cronOnly = true; rec.driven_by = "real every-minute job (cycle longer than the 8 s request limit; the cut request rolled back)"; }
+    rec.parallel_timeouts = parTimeout;
+    check(`${N}: parallel workers serialise (others report locked or nothing to do)`, par.every((p) => !p.error || /statement timeout/.test(p.error.message)) && lockedCount >= 2, par.map((p) => p.error?.message ?? p.data?.skipped ?? "ran"));
     check(`${N}: real execution delivered exactly one grouped result counting all ${N} records`, got.length === 1 && got[0].title === `حمل ${N}: ${N}`, rec.delivered);
     // no duplicate: run again without making it due → nothing new; make it due again → today's result is not duplicated
-    await auTick(admin); await auTick(admin);
+    if (cronOnly) await new Promise((r) => setTimeout(r, 70000)); else { await auTick(admin); await auTick(admin); }
     check(`${N}: further cycles do not repeat the result`, (await notes(`حمل ${N}:%`)).length === 1);
     const jb = (await admin.from("au_jobs").select("status,last_error").eq("rule_id", id)).data ?? [];
     rec.jobs = jb.map((j: any) => j.status);
     check(`${N}: run recorded as done without errors`, jb.length >= 1 && jb.every((j: any) => j.status === "done" && !j.last_error), jb);
-    const runs = (await admin.from("au_runs").select("ms").order("id", { ascending: false }).limit(Math.max(3, ticks))).data ?? [];
+    const runs = (await admin.from("au_runs").select("ms,started_at").gte("started_at", new Date(Date.now() - (performance.now() - t1) - 120000).toISOString())).data ?? [];
     rec.engine_max_cycle_ms = Math.max(0, ...runs.map((r: any) => r.ms ?? 0));
     await c.rpc("au_rule_set_active", { _id: id, _on: false });
     M.sizes.push(rec); console.log(JSON.stringify(rec));

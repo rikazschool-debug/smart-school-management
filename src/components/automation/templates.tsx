@@ -105,12 +105,14 @@ function TemplateDetail({ orgId, t, me, canUse, openDesigner }: { orgId: string;
   const outline = useOutline(orgId);
   const schools = useOrgSchools(orgId);
   const params = (t.params ?? []) as Any[];
-  const [vals, setVals] = useState<Record<string, string>>(() => Object.fromEntries(params.map((p) => [p.key, p.type === "letter_template" ? (t.letters?.[0]?.id ?? "") : String(p.default ?? "")])));
+  const isChoice = (p: Any) => p.type === "letter_template" || p.type === "mt_category";
+  const choices = (p: Any): Any[] => (t.choices?.[p.key] ?? (p.type === "letter_template" ? t.letters : null) ?? []) as Any[];
+  const [vals, setVals] = useState<Record<string, string>>(() => Object.fromEntries(params.map((p) => [p.key, isChoice(p) ? (choices(p)[0]?.id ?? "") : String(p.default ?? "")])));
   const [name, setName] = useState(t.name as string), [school, setSchool] = useState(""), [busy, setBusy] = useState(false);
   async function use() {
     setBusy(true);
     try {
-      const v = Object.fromEntries(params.map((p) => [p.key, p.type === "letter_template" ? vals[p.key] : Number(vals[p.key])]));
+      const v = Object.fromEntries(params.map((p) => [p.key, isChoice(p) ? vals[p.key] : Number(vals[p.key])]));
       const id = await rpc<string>("au_tpl_use", { _org: orgId, _id: t.id, _name: name, _schools: school ? [school] : null, _vals: v });
       toast.success("أُنشئت مسودة مستقلة غير مفعّلة؛ راجعها في المصمم ثم حاكها");
       void qc.invalidateQueries({ queryKey: ["au-templates", orgId] }); void qc.invalidateQueries({ queryKey: ["au-rules"] });
@@ -135,9 +137,9 @@ function TemplateDetail({ orgId, t, me, canUse, openDesigner }: { orgId: string;
           <h4 className="text-sm font-bold">تخصيص القالب</h4>
           {t.problem && <p className="rounded-lg bg-warning/10 p-2 text-xs text-warning-foreground">{t.problem}</p>}
           <label className="block text-xs font-semibold">اسم القاعدة<input value={name} onChange={(e) => setName(e.target.value)} className="mt-1 h-9 w-full rounded-lg border bg-card px-2 text-sm font-normal" /></label>
-          {params.map((p) => p.type === "letter_template" ? (
+          {params.map((p) => isChoice(p) ? (
             <label key={p.key} className="block text-xs font-semibold">{p.label}
-              <select className={selectCls("mt-1 w-full")} value={vals[p.key] ?? ""} onChange={(e) => setVals({ ...vals, [p.key]: e.target.value })}><option value="">اختر…</option>{((t.letters ?? []) as Any[]).map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}</select></label>
+              <select className={selectCls("mt-1 w-full")} value={vals[p.key] ?? ""} onChange={(e) => setVals({ ...vals, [p.key]: e.target.value })}><option value="">اختر…</option>{choices(p).map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}</select></label>
           ) : (
             <label key={p.key} className="block text-xs font-semibold">{p.label}{p.unit ? ` (${p.unit})` : ""}
               <input type="number" min={p.min} max={p.max} step={p.type === "number" ? "any" : 1} value={vals[p.key] ?? ""} onChange={(e) => setVals({ ...vals, [p.key]: e.target.value })} className="mt-1 h-9 w-full rounded-lg border bg-card px-2 text-sm font-normal" />
@@ -146,7 +148,7 @@ function TemplateDetail({ orgId, t, me, canUse, openDesigner }: { orgId: string;
           <label className="block text-xs font-semibold">النطاق
             <select className={selectCls("mt-1 w-full")} value={school} onChange={(e) => setSchool(e.target.value)}><option value="">كل المدارس المتاحة لي</option>{(schools.data ?? []).filter((s) => s.is_active).map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
           <p className="text-[11px] leading-5 text-muted-foreground">مستوى المخاطر المعروض محسوب لكل المدارس، ويُعاد حسابه حسب النطاق عند الحفظ. ينشئ القالب قاعدة مستقلة كمسودة غير مفعّلة. القنوات داخلية فقط، ويمكن إضافة قالب واتساب معتمد لاحقًا من المصمم. التحقق والمحاكاة والاعتماد والتفعيل تبقى خطوات منفصلة.</p>
-          {canUse ? <Button className="w-full" disabled={busy || !!t.problem && !params.some((p) => p.type === "letter_template")} onClick={() => void use()}>{busy ? <Loader2 className="size-4 animate-spin" /> : <Copy className="size-4" />}استخدام القالب وإنشاء مسودة</Button>
+          {canUse ? <Button className="w-full" disabled={busy || !!t.problem && !params.some(isChoice)} onClick={() => void use()}>{busy ? <Loader2 className="size-4 animate-spin" /> : <Copy className="size-4" />}استخدام القالب وإنشاء مسودة</Button>
             : <p className="text-xs text-muted-foreground">لإنشاء مسودة تحتاج صلاحية المصمم وتفويضًا ساريًا.</p>}
           {me.owner && t.scope === "org" && (
             <div className="flex flex-wrap gap-2 border-t pt-2">

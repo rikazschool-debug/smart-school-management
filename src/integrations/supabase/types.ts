@@ -27827,6 +27827,7 @@ export type Database = {
       _au_teachers: { Args: { _section: string }; Returns: string[] }
       _au_tick_core: { Args: { _budget_ms?: number }; Returns: Json }
       _au_tpl_check: { Args: { _def: Json; _event: string }; Returns: string }
+      _au_tpl_choices: { Args: { _org: string; _type: string }; Returns: Json }
       _au_tpl_defaults: { Args: { _org: string; _params: Json }; Returns: Json }
       _au_tpl_fill: {
         Args: { _def: Json; _params: Json; _vals: Json }

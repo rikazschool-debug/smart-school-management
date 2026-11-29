@@ -1,0 +1,1 @@
+update public.au_templates set status='ready' where org_id is null and status='active' and code in ('mt.category_followup','evt.registration_opened','evt.upcoming_reminder','evt.trip_low_registration','evt.capacity_full','evt.course_upcoming','api.key_expiring','api.webhook_failures');
