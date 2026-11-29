@@ -16,6 +16,7 @@
 - [x] nine student-linked read policies use the same once-per-request sets (test DB); family-readonly 30/30 (guardian phone edit now via phone-change flow)
 - [x] Sanad empty draft: def normalised + one retry; source step thinking minimal (20/20 in 16s once)
 - [ ] Sanad stability runs blocked by Gemini key rate limit (429)
+- [x] Nov 29: narrow permanent exception — rule versions deletable only inside the service-only test purge (au-purge-exception-e2e 14/14)
 - [ ] Phase G performance: load 1k/10k/50k with real execution, concurrency/recovery, 1-min vs 5-min comparison
 - [ ] Phase 9: designer-driven acceptance scenarios 1–6, 8–10; full regression rerun; backup/restore test
 - [ ] Leaked-password protection — blocked: owner turns it on in the Supabase dashboard

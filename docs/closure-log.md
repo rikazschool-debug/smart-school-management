@@ -1443,3 +1443,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - الحذف: 149 مجموعة معتمدة بمعرّفاتها في 5 ترحيلات، كل منها معاملة واحدة: إيقاف 42 حماية حذف داخل المعاملة فقط مع إعادة تفعيلها والتحقق قبل الالتزام، تتبع العلاقات من المجموعة إلى السجلات التابعة، رفض أي سجل مرتبط بمجموعة محمية، بصمة قبل/بعد لكل جداول المحميتين، وثبات عدد حسابات الدخول.
 - بعد الحذف: مؤسستان و6 مدارس؛ 0 حمايات معطلة و42 مفعّلة؛ دالة حماية إصدارات الأتمتة بنصها الأصلي؛ مقارنة سطرية 11,883 صفًا محميًا بلا فروق (scripts/verify-protected-backup.ts).
 - لم تُحذف حسابات دخول ولا ملفات مرفوعة (الملفات غير المرتبطة تتولاها run_file_cleanup). لا إنتاج ولا نشر ولا رسائل.
+
+## 2026-11-29 — Automation rule-version purge exception (test DB only)
+- User chose «نعم، استثناء دائم ضيق». `_au_version_guard`: UPDATE always refused; DELETE allowed only when `rikaz.au_purge` (set solely by service-only `_purge_test_org`) names the rule's org and that org is not one of the two protected orgs.
+- Evidence: scripts/au-purge-exception-e2e.ts 14/14; afterwards 2 orgs, 6 schools, protected rule versions intact (3), guard trigger enabled.

@@ -182,3 +182,4 @@
 - scripts/purge-load-orgs.ts removes leftover «حمل الأتمتة» load orgs (test DB only, chunked); never bypasses protected financial history.
 - scripts/au-sanad-inspect-journey.py: Sanad explains/simulates/summarises a saved draft rule (needs au-d-browser-fixture setup; always run teardown after).
 - scripts/backup-auth-storage.ts <storage-inventory.json> <dir>: backs up test Auth users (admin API, no password hashes) and every Storage object with md5/sha256 re-check; because hashes are missing, never delete login accounts on the strength of it.
+- scripts/au-purge-exception-e2e.ts: rule-version lock vs. the narrow purge exception (edit/delete refused, purge service-only, protected orgs refuse, other orgs untouched; 14 checks).
