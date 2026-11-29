@@ -9,6 +9,10 @@ describe("read-only Sanad inspection", () => {
     expect(report.steps.map((s) => s.type)).toEqual(["wait", "if", "escalate", "stop"]);
     expect(report.active).toBe(false);
   });
+  it("keeps a large-data simulation marked as partial", () => {
+    expect(inspectSimulation({ ok: true, partial: true, matched: 5000, items: [] }).partial).toBe(true);
+    expect(inspectSimulation({ ok: true, matched: 3, items: [] }).partial).toBe(false);
+  });
   it("does not turn a partial run page into full statistics", () => {
     const r = inspectRuns({ total: 50000, rows: [{ status: "done" }, { status: "dead", error: "no_recipient:group1" }] });
     expect(r.total).toBe(50000); expect(r.inspected).toBe(2); expect(r.sampled).toBe(true);

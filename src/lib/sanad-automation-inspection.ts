@@ -41,7 +41,7 @@ export function inspectSimulation(value: Json) {
   const missing = previews.reduce((n, p) => n + array(p["wa_missing"]).length, 0);
   return {
     ok: value["ok"] === true, error: typeof value["error"] === "string" ? value["error"] : null,
-    matched: number(value["matched"]), excluded: number(value["excluded"]), previewed: items.length,
+    matched: number(value["matched"]), excluded: number(value["excluded"]), previewed: items.length, partial: value["partial"] === true,
     noRecipient: recipients.filter((r) => r["none"] === true || number(r["eligible"]) === 0).length,
     deferred: recipients.reduce((n, r) => n + number(r["would_defer"]), 0),
     conflicts: recipients.reduce((n, r) => n + number(r["conflicts"]), 0), missingVariables: missing,

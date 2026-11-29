@@ -15,6 +15,7 @@ export function SimResult({ s, r }: { s: Any; r: Any }) {
   return (
     <div className="space-y-3 text-sm">
       <div className="rounded-lg border border-primary/30 bg-primary/5 p-2 text-xs">محاكاة فعلية من المحرك على البيانات الحالية — لم يُرسل أي إشعار ولم يُنشأ أي سجل.</div>
+      {s.partial && <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-2 text-xs">معاينة جزئية: البيانات كبيرة، فحُسبت المعاينة على أول 5,000 سجل لكل مدرسة. التشغيل الفعلي يحسب كل السجلات.</div>}
       <div className="grid grid-cols-3 gap-2">
         <div className="rounded-lg border p-2"><div className="text-xs text-muted-foreground">سجلات مطابقة</div><div className="text-xl font-bold">{s.matched}</div></div>
         <div className="rounded-lg border p-2"><div className="text-xs text-muted-foreground">مستبعدة</div><div className="text-xl font-bold">{s.excluded}</div></div>
@@ -42,7 +43,7 @@ export function SimResult({ s, r }: { s: Any; r: Any }) {
           <ul className="max-h-64 space-y-1 overflow-auto">{items.map((it, i) => (
             <li key={i} className="rounded-md border p-2">
               <div className="flex items-center gap-1 font-semibold"><CheckCircle2 className="size-3.5 text-primary" />{it.label}<span className="ms-auto text-xs font-normal text-muted-foreground">{it.school ?? "الإدارة المركزية"}</span></div>
-              {it.grouped && <p className="mt-1 text-xs text-muted-foreground">عدد السجلات: {it.count} · الإجمالي: {it.total}</p>}
+              {it.grouped && <p className="mt-1 text-xs text-muted-foreground">عدد السجلات: {it.count}{it.partial ? " (من أول 5,000 فقط)" : ""} · الإجمالي: {it.total}</p>}
               <div className="mt-1 flex flex-wrap gap-1">{(it.recipients as Any[]).map((x, j) => (
                 <span key={j} className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] ${x.eligible ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}>
                   <Users className="size-3" />{STEP[x.step] ?? x.step}: {x.group ? `مجموعة ${x.group} (${groupLabel(x.via)})${x.names?.length ? " — " + (x.names as string[]).join("، ") : ""}` : RC(r, x.code)} — {x.eligible} مؤهل{x.none ? " · لا يوجد مستلم (تعذر التنفيذ)" : ""}{x.excluded ? ` · ${x.excluded} مستبعد` : ""}{x.would_defer ? ` · ${x.would_defer} سيؤجَّل (الحد)` : ""}{x.conflicts ? ` · ${x.conflicts} تعارض` : ""}

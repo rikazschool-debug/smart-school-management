@@ -73,6 +73,7 @@ export function SanadInspection({ orgId, me }: { orgId: string; me: AuMe }) {
         {!simulation.ok ? <p className="text-destructive">{simulation.error ?? "رفض المحرك المحاكاة"}</p> : <>
           <p>المطابقة: <b>{simulation.matched}</b> · المستبعدة: <b>{simulation.excluded}</b> · السجلات المعاينة: <b>{simulation.previewed}</b></p>
           <p className="text-xs text-muted-foreground">النتائج التالية تخص السجلات المعاينة، ولا تعني اكتمال فحص كل السجلات.</p>
+          {simulation.partial && <p className="text-xs text-amber-700 dark:text-amber-400">المعاينة جزئية بسبب حجم البيانات (أول 5,000 سجل لكل مدرسة)؛ الأعداد الفعلية تُحسب عند التشغيل.</p>}
           <ul className="list-disc space-y-1 ps-5">
             {simulation.noRecipient > 0 && <li>اختيارات بلا مستلم مؤهل: {simulation.noRecipient}. {failureAdvice("no_recipient")}</li>}
             {simulation.conflicts > 0 && <li>تعارضات: {simulation.conflicts}. {failureAdvice("conflict")}</li>}

@@ -27283,10 +27283,21 @@ export type Database = {
         }
         Returns: boolean
       }
-      _au_batch_ctx: {
-        Args: { _ev: string; _org: string; _school: string; d: Json }
-        Returns: Json
-      }
+      _au_batch_ctx:
+        | {
+            Args: { _ev: string; _org: string; _school: string; d: Json }
+            Returns: Json
+          }
+        | {
+            Args: {
+              _cap: number
+              _ev: string
+              _org: string
+              _school: string
+              d: Json
+            }
+            Returns: Json
+          }
       _au_can: {
         Args: { _act: string; _org: string; _sec: string; _uid: string }
         Returns: boolean
