@@ -38,7 +38,8 @@ import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { LoadingState, ErrorState } from "@/components/states";
+import { LoadingState, ErrorState, ForbiddenState } from "@/components/states";
+import { BranchHome } from "@/components/branch-home";
 import { NotificationBell } from "@/components/notification-bell";
 import { NotificationToasts, SectionBadge, SectionReadSync, useUnreadNotifications } from "@/components/notification-toasts";
 import { countsBySection, sectionForLink } from "@/lib/notification-sections";
@@ -181,6 +182,8 @@ function Shell() {
   const evTab = useRouterState({ select: (r) => String((r.location.search as Record<string, unknown>)["tab"] ?? "summary") });
   const ownerInSchool = useOwnerInSchool();
   const myAvatar = useMyAvatar(active?.schoolId ?? null, user.id);
+  // non-educational branch (schools.kind = 'branch'): documents only for now
+  const unitKind = useQuery({ queryKey: ["unit-kind", active?.schoolId], enabled: !!active?.schoolId, staleTime: 60_000, queryFn: async () => { const { data } = await supabase.from("schools").select("kind").eq("id", active!.schoolId!).maybeSingle(); return String((data as { kind?: string } | null)?.kind ?? "school"); } });
   const schoolPicked = useRouterState({ select: (r) => !!(r.location.search as Record<string, unknown>)["s"] });
   useEffect(() => {
     const cp = path.replace(/\/+$/, "") || "/";
@@ -257,6 +260,8 @@ function Shell() {
     nav = [...new Set(baseNav)].filter((k) => ["home", "profile", "communication", "comm_groups", "meetings", "circulars", "comm_manage", "chat_settings", "notifications", "support", "calls", "collaboration"].includes(k));
   // platform owner on the platform account: platform menu only; picking a branch switches to the group context (full group menu)
   if (active.role === "platform_admin") nav = nav.filter((k) => ["home", "profile", "platform", "platform_subs", "signup_requests", "platform_notices", "schools", "notifications", "support", "collaboration"].includes(k));
+  const branchOnly = unitKind.data === "branch" && !groupView;
+  if (branchOnly) nav = nav.filter((k) => ["home", "org_docs", "profile", "support", "notifications"].includes(k));
   // class visits live under the evaluation sub-menu for roles that have both
   if (evStaff && nav.includes("evaluation")) nav = nav.filter((k) => k !== "visits");
   // one «الحضور والمواظبة» entry: exit/permission and gate/scan pages become its sub-items (same pages and permissions, no duplicate menu entries)
@@ -464,7 +469,7 @@ function Shell() {
         <main className={`mx-auto w-full flex-1 px-4 py-6 sm:px-6 md:py-8 ${schoolAppearance ? "min-w-0 max-w-7xl lg:px-8" : "max-w-6xl"}`}>
           <PageMetaProvider value={meta}>
             {headers === 0 && meta.exact && curKey !== "home" && curKey !== "school_home" && meta.label && <AutoHeader />}
-            <Outlet />
+            {branchOnly && (cleanPath === "/app" || cleanPath === "/app/school-home") ? <BranchHome name={active.schoolName} /> : branchOnly && !["/app/org-docs", "/app/profile", "/app/support", "/app/notifications"].includes(cleanPath) ? <ForbiddenState /> : <Outlet />}
           </PageMetaProvider>
           <ConfirmHost />
         </main>

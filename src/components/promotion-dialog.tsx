@@ -42,7 +42,7 @@ function Promotion({ schoolId, onDone }: { schoolId: string; onDone: () => void 
   const pick = (r: Row): Pick => picks[r["student"]] ?? { action: r["next_grade_id"] ? "promote" : "graduate", section: "" };
   const secFor = (g: unknown) => (secs.data ?? []).filter((s) => s["grade_id"] === g);
   const pending = rows.filter((r) => !r["done"]);
-  const missing = useMemo(() => pending.filter((r) => { const p = pick(r); return (p.action === "promote" || p.action === "repeat") && (!target(r, p.action) || !p.section); }).length, [pending, picks]); // eslint-disable-line react-hooks/exhaustive-deps
+  const missing = useMemo(() => pending.filter((r) => { const p = pick(r); return (p.action === "promote" || p.action === "repeat") && !target(r, p.action); }).length, [pending, picks]); // eslint-disable-line react-hooks/exhaustive-deps
   const apply = async () => {
     setBusy(true);
     const items = pending.map((r) => { const p = pick(r); return { student: r["student"], action: p.action, section: p.section || null }; });
@@ -71,11 +71,25 @@ function Promotion({ schoolId, onDone }: { schoolId: string; onDone: () => void 
           <td className="p-2">{done ? <span className="rounded-full bg-muted px-2 py-0.5 text-xs">معتمد: {ACT[done]}</span> :
             <select aria-label={`إجراء ${r["name"]}`} className={selectCls("min-w-[10rem]")} value={p.action} onChange={(e) => setPicks({ ...picks, [r["student"]]: { action: e.target.value, section: "" } })}>
               {Object.entries(ACT).filter(([k]) => (k !== "promote" || r["next_grade_id"]) && (k !== "repeat" || r["repeat_offered"] !== false)).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>}</td>
-          <td className="p-2">{done ? (r["done_section"] ?? "—") : g ? <select aria-label={`شعبة ${r["name"]}`} className={selectCls("min-w-[10rem]")} value={p.section} onChange={(e) => setPicks({ ...picks, [r["student"]]: { ...p, section: e.target.value } })}>
-              <option value="">اختر الشعبة</option>{secFor(g).map((s) => { const n = Number(s["enrollments"]?.[0]?.count ?? 0); return <option key={s["id"]} value={s["id"]} disabled={n >= Number(s["capacity"])}>{s["name"]} ({n}/{s["capacity"]})</option>; })}</select> : "—"}
+          <td className="p-2">{done ? (r["done_section"] ?? (done === "promote" || done === "repeat" ? <PlaceLater row={r} secs={secFor(r["done_grade_id"])} /> : "—")) : g ? <select aria-label={`شعبة ${r["name"]}`} className={selectCls("min-w-[10rem]")} value={p.section} onChange={(e) => setPicks({ ...picks, [r["student"]]: { ...p, section: e.target.value } })}>
+              <option value="">بدون شعبة (غير مسكّن)</option>{secFor(g).map((s) => { const n = Number(s["enrollments"]?.[0]?.count ?? 0); return <option key={s["id"]} value={s["id"]} disabled={n >= Number(s["capacity"])}>{s["name"]} ({n}/{s["capacity"]})</option>; })}</select> : "—"}
             {g && !secFor(g).length && !done && <div className="text-xs text-destructive">لا توجد شعبة لهذا الصف في العام الجديد</div>}</td>
         </tr>; })}</tbody></table></div>}
-    <p className="text-xs text-muted-foreground">يُنشأ قيد العام الجديد على ملف الطالب نفسه بروابط أولياء الأمور وحسابات الدخول نفسها، ويبقى القيد السابق ضمن عامه. يُعاد التحقق من الانسحاب عند الاعتماد، ولا يتكرر القيد عند إعادة التنفيذ. النقل إلى مدرسة أخرى يتم بإجراء القبول أو النقل.</p>
-    <Button disabled={busy || !pending.length || missing > 0} onClick={() => void apply()}>{busy ? "جارٍ الاعتماد…" : missing ? `اختر الشعبة لـ ${missing} طالب` : `اعتماد الدفعة (${pending.length})`}</Button>
+    <p className="text-xs text-muted-foreground">يُنشأ قيد العام الجديد على ملف الطالب نفسه بروابط أولياء الأمور وحسابات الدخول نفسها. يستمر الطالب في شعبة العام الحالي حتى يُعتمد العام الجديد للمدرسة، وعندها فقط ينتهي قيده السابق ويبقى ضمن عامه. يمكن الاعتماد دون شعبة ثم التسكين لاحقًا. يُعاد التحقق من الانسحاب عند الاعتماد، ولا يتكرر القيد عند إعادة التنفيذ. النقل إلى مدرسة أخرى يتم بإجراء القبول أو النقل.</p>
+    <Button disabled={busy || !pending.length || missing > 0} onClick={() => void apply()}>{busy ? "جارٍ الاعتماد…" : missing ? `الصف غير متاح لـ ${missing} طالب` : `اعتماد الدفعة (${pending.length})`}</Button>
   </div>;
+}
+
+/** Promoted without a section: place later in a new-year section of the target grade (promo_place re-checks grade, year and capacity). */
+function PlaceLater({ row, secs }: { row: Row; secs: Row[] }) {
+  const qc = useQueryClient();
+  const place = async (id: string) => {
+    if (!id) return;
+    const { error } = await db.rpc("promo_place" as never, { _item: row["done_item"], _section: id } as never);
+    if (error) return void toast.error(arabicError(error));
+    toast.success("سُكّن الطالب في العام الجديد"); void qc.invalidateQueries();
+  };
+  return <div className="space-y-1"><span className="rounded-full bg-muted px-2 py-0.5 text-xs">غير مسكّن</span>
+    <select aria-label={`تسكين ${row["name"]}`} className={selectCls("min-w-[10rem]")} defaultValue="" onChange={(e) => void place(e.target.value)}>
+      <option value="">تسكين في شعبة…</option>{secs.map((s) => { const n = Number(s["enrollments"]?.[0]?.count ?? 0); return <option key={s["id"]} value={s["id"]} disabled={n >= Number(s["capacity"])}>{s["name"]} ({n}/{s["capacity"]})</option>; })}</select></div>;
 }

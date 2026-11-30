@@ -40,7 +40,7 @@ try {
   const stu = async (n: string, sec: string) => { const r = await admin.from("students").insert({ school_id: A, full_name: n, national_id: String(Math.floor(1e9 + Math.random() * 8e9)), status: "active" }).select("id").single(); if (r.error) throw r.error; const e = await admin.from("enrollments").insert({ school_id: A, student_id: r.data.id, section_id: sec, year_id: Y1, status: "active", start_date: "2026-08-10" }).select("id").single(); if (e.error) throw e.error; return { id: r.data.id as string, enr: e.data.id as string }; };
   const up = await stu("مرقى", s1), rep = await stu("معيد", s1), late = await stu("ينسحب لاحقًا", s1), full = await stu("بلا مقعد", s1), last = await stu("آخر صف", s1b);
   const g = await admin.from("guardians").insert({ school_id: A, full_name: "ولي", national_id: String(Math.floor(1e9 + Math.random() * 8e9)) }).select("id").single();
-  if (!g.error) await admin.from("student_guardians").insert({ student_id: up.id, guardian_id: g.data.id, relationship: "father" });
+  if (!g.error) await admin.from("student_guardians").insert({ school_id: A, student_id: up.id, guardian_id: g.data.id, relationship: "father" });
   const pv = await owner.c.rpc("promo_preview", { _school: A, _from_year: Y1, _to_year: Y2 });
   const rows = (pv.data ?? []) as any[];
   check("1 preview lists source-year students with proposed grade", !pv.error && rows.length === 5 && rows.find((r) => r.student === up.id)?.next_grade_id === g2, pv.error ?? rows.length);
@@ -56,10 +56,10 @@ try {
   const ne = (await admin.from("enrollments").select("student_id,section_id,status").eq("year_id", Y2)).data ?? [];
   check("6 new-year enrollments on the same student records", ne.length === 2 && ne.some((e) => e.student_id === up.id && e.section_id === n2) && ne.some((e) => e.student_id === rep.id && e.section_id === n1));
   const old = (await admin.from("enrollments").select("status,section_id").eq("id", up.enr).single()).data;
-  check("7 previous enrollment kept in its year (ended)", old?.status === "ended" && old?.section_id === s1);
+  check("7 previous enrollment stays active in its year until the new year is approved (rule of Nov 30)", old?.status === "active" && old?.section_id === s1, old);
   const links = (await admin.from("student_guardians").select("id").eq("student_id", up.id)).data ?? [];
   check("8 guardian links kept", g.error ? true : links.length === 1);
-  check("9 graduate marked", (await admin.from("students").select("status").eq("id", last.id).single()).data?.status === "graduated");
+  check("9 graduation recorded, applied only when the new year is approved", (await admin.from("students").select("status").eq("id", last.id).single()).data?.status === "active" && ((await admin.from("promo_items").select("action").eq("student_id", last.id)).data ?? []).some((x) => x.action === "graduate"));
   const again = await owner.c.rpc("promo_apply", { _school: A, _from_year: Y1, _to_year: Y2, _items: [{ student: up.id, action: "promote", section: n2 }] });
   const ne2 = (await admin.from("enrollments").select("id").eq("year_id", Y2)).data ?? [];
   check("10 re-run creates no duplicate", !again.error && (again.data as any)?.done === 0 && ne2.length === 2, again.error);

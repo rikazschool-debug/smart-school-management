@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { PeoplePicker, PERSON_ROLE, usePeopleByIds } from "@/components/people-picker";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { CalendarCheck } from "lucide-react";
@@ -20,7 +21,13 @@ export function YearBadge({ status }: { status: string }) {
 export function useSchoolYears(school: string | null | undefined) {
   return useQuery({
     queryKey: ["school-years", school], enabled: !!school,
-    queryFn: async () => { const { data, error } = await db.from("academic_years").select("id,name,start_date,end_date,status,is_current,approved_at").eq("school_id", school as string).eq("available", true).order("start_date", { ascending: false }); if (error) throw error; return data as Row[]; },
+    queryFn: async () => {
+      const { data, error } = await db.from("academic_years").select("id,name,start_date,end_date,status,is_current,approved_at").eq("school_id", school as string).eq("available", true).order("start_date", { ascending: false }); if (error) throw error;
+      // closed years show only to people the owner granted (year_allowed: person beats role; owner always)
+      const rows = data as Row[];
+      const ok = await Promise.all(rows.map(async (y) => y["status"] !== "closed" || !!(await db.rpc("year_allowed" as never, { _year: y["id"] } as never)).data));
+      return rows.filter((_, i) => ok[i]);
+    },
   });
 }
 
@@ -116,5 +123,54 @@ export function OfferedGrades({ org }: { org: string }) {
         return <label key={id} className={"flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-1.5 text-sm " + (on ? "border-primary bg-primary/5" : "")}>
           <input type="checkbox" checked={on} onChange={() => setSel(on ? cur.filter((x) => x !== id) : [...cur, id])} />{g["stages"]?.name} — {g["name"]}</label>; })}</div>
       <Button onClick={() => void save()} disabled={sel === null}>حفظ الصفوف المتاحة</Button></>)}
+  </section>;
+}
+
+/** Owner: «صلاحيات الوصول للأعوام السابقة» — grant or block closed years for a person or a role in one school. */
+export function YearAccess({ org }: { org: string }) {
+  const qc = useQueryClient();
+  const [school, setSchool] = useState("");
+  const [years, setYears] = useState<string[]>([]);
+  const [mode, setMode] = useState<"user" | "role">("user");
+  const [users, setUsers] = useState<string[]>([]);
+  const [role, setRole] = useState("teacher");
+  const schools = useQuery({ queryKey: ["ya-schools", org], queryFn: async () => { const { data, error } = await db.from("schools").select("id,name,kind").eq("org_id", org).order("name"); if (error) throw error; return (data as Row[]).filter((s) => s["kind"] !== "branch"); } });
+  const ys = useSchoolYears(school || null);
+  const closed = (ys.data ?? []).filter((y) => y["status"] === "closed");
+  const list = useQuery({ queryKey: ["ya-list", school], enabled: !!school, queryFn: async () => { const { data, error } = await db.from("year_access" as never).select("id,year_id,user_id,role,allow,updated_at,academic_years(name)").eq("school_id", school).order("updated_at", { ascending: false }); if (error) throw error; return data as unknown as Row[]; } });
+  const people = usePeopleByIds({ purpose: "perm", school: school || null, org }, (list.data ?? []).map((r) => r["user_id"]).filter(Boolean) as string[]);
+  const nameOf = (id: string) => (people.data as { user_id: string; full_name: string }[] | undefined)?.find((x) => x.user_id === id)?.full_name ?? "مستخدم";
+  const run = async (yearsArg: string[], user: string | null, r: string | null, allow: boolean | null) => {
+    const { error } = await db.rpc("year_access_set" as never, { _school: school, _years: yearsArg, _user: user, _role: r, _allow: allow } as never);
+    if (error) { toast.error(arabicError(error)); return false; }
+    void qc.invalidateQueries({ queryKey: ["ya-list", school] }); void qc.invalidateQueries({ queryKey: ["school-years"] }); return true;
+  };
+  const submit = async (allow: boolean) => {
+    if (!years.length) return void toast.error("اختر عامًا سابقًا واحدًا على الأقل");
+    if (mode === "user" && !users.length) return void toast.error("اختر المستخدم");
+    let okAll = true;
+    if (mode === "user") { for (const u of users) okAll = (await run(years, u, null, allow)) && okAll; } else okAll = await run(years, null, role, allow);
+    if (okAll) toast.success(allow ? "مُنح الوصول" : "مُنع الوصول");
+  };
+  return <section className="space-y-3 rounded-2xl border bg-card p-4">
+    <div><h2 className="font-bold">صلاحيات الوصول للأعوام السابقة</h2><p className="text-sm text-muted-foreground">العام المغلق لا يظهر إلا لمن مُنح الوصول إليه، ويرى فيه ما يملك صلاحيته أصلًا. المنع الفردي يتقدّم على منح الدور. مدير النظام يصل إلى جميع الأعوام.</p></div>
+    <select aria-label="مدرسة صلاحيات الأعوام" className={selectCls("min-w-[12rem]")} value={school} onChange={(e) => { setSchool(e.target.value); setYears([]); }}>
+      <option value="">اختر المدرسة</option>{(schools.data ?? []).map((s) => <option key={s["id"]} value={s["id"]}>{s["name"]}</option>)}</select>
+    {school && <>
+      {!closed.length ? <p className="text-sm text-muted-foreground">لا توجد أعوام سابقة (مغلقة) لهذه المدرسة.</p> :
+        <div className="flex flex-wrap gap-2">{closed.map((y) => { const on = years.includes(y["id"]); return <label key={y["id"]} className={"flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-1.5 text-sm " + (on ? "border-primary bg-primary/5" : "")}><input type="checkbox" checked={on} onChange={() => setYears(on ? years.filter((x) => x !== y["id"]) : [...years, y["id"]])} />{formatAcademicYear(y["name"])}</label>; })}</div>}
+      <div className="flex flex-wrap gap-3 text-sm"><label className="flex items-center gap-1.5"><input type="radio" checked={mode === "user"} onChange={() => setMode("user")} />مستخدم</label><label className="flex items-center gap-1.5"><input type="radio" checked={mode === "role"} onChange={() => setMode("role")} />دور</label></div>
+      {mode === "user" ? <PeoplePicker purpose="perm" school={school} org={org} value={users} onChange={setUsers} label="المستخدمون" /> :
+        <select aria-label="الدور" className={selectCls("min-w-[12rem]")} value={role} onChange={(e) => setRole(e.target.value)}>{Object.entries(PERSON_ROLE).filter(([k]) => k !== "org_owner").map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>}
+      <div className="flex flex-wrap gap-2"><Button onClick={() => void submit(true)}>منح الوصول</Button><Button variant="outline" onClick={() => void submit(false)}>منع الوصول</Button></div>
+      <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="border-b text-muted-foreground"><th className="p-2 text-start">العام</th><th className="p-2 text-start">المستخدم أو الدور</th><th className="p-2 text-start">القرار</th><th className="p-2 text-start">آخر تعديل</th><th /></tr></thead>
+        <tbody>{(list.data ?? []).map((r) => <tr key={r["id"]} className="border-b">
+          <td className="p-2">{formatAcademicYear(r["academic_years"]?.name ?? "")}</td>
+          <td className="p-2">{r["user_id"] ? nameOf(r["user_id"]) : `دور: ${PERSON_ROLE[r["role"]] ?? r["role"]}`}</td>
+          <td className="p-2">{r["allow"] ? <span className="text-success">منح</span> : <span className="text-destructive">منع</span>}</td>
+          <td className="p-2 text-xs text-muted-foreground">{String(r["updated_at"]).slice(0, 10)}</td>
+          <td className="p-2"><Button size="sm" variant="ghost" onClick={() => void run([r["year_id"]], r["user_id"] ?? null, r["role"] ?? null, null)}>سحب</Button></td></tr>)}
+          {!list.data?.length && <tr><td colSpan={5} className="p-3 text-center text-muted-foreground">لا توجد صلاحيات مسجّلة.</td></tr>}</tbody></table></div>
+    </>}
   </section>;
 }

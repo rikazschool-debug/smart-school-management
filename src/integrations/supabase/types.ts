@@ -26961,6 +26961,57 @@ export type Database = {
           },
         ]
       }
+      year_access: {
+        Row: {
+          allow: boolean
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"] | null
+          school_id: string
+          set_by: string | null
+          updated_at: string
+          user_id: string | null
+          year_id: string
+        }
+        Insert: {
+          allow: boolean
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"] | null
+          school_id: string
+          set_by?: string | null
+          updated_at?: string
+          user_id?: string | null
+          year_id: string
+        }
+        Update: {
+          allow?: boolean
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"] | null
+          school_id?: string
+          set_by?: string | null
+          updated_at?: string
+          user_id?: string | null
+          year_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "year_access_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "year_access_year_id_fkey"
+            columns: ["year_id"]
+            isOneToOne: false
+            referencedRelation: "academic_years"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -35571,6 +35622,10 @@ export type Database = {
         }
         Returns: Json
       }
+      promo_place: {
+        Args: { _item: string; _section: string }
+        Returns: string
+      }
       promo_preview: {
         Args: { _from_year: string; _school: string; _to_year: string }
         Returns: Json
@@ -37159,6 +37214,17 @@ export type Database = {
           user_id: string
         }[]
       }
+      year_access_set: {
+        Args: {
+          _allow: boolean
+          _role: Database["public"]["Enums"]["app_role"]
+          _school: string
+          _user: string
+          _years: string[]
+        }
+        Returns: number
+      }
+      year_allowed: { Args: { _year: string }; Returns: boolean }
     }
     Enums: {
       app_role:

@@ -51,7 +51,7 @@ function Academic({ ctx }: { ctx: AppContext & { schoolId: string } }) {
 const stages = useQuery({ queryKey: ["academic-stage-options", ctx.schoolId], queryFn: async () => { const { data, error } = await db.from("stages").select("id,name").eq("school_id", ctx.schoolId).eq("available", true).order("sort_order"); if (error) throw error; return data as Row[]; } });
         const kind = useQuery({ queryKey: ["school-kind", ctx.schoolId], queryFn: async () => { const { data, error } = await db.from("schools").select("kind,activity").eq("id", ctx.schoolId).maybeSingle(); if (error) throw error; return data as Row | null; } });
         if (!p || kind.isLoading) return <LoadingState />;
-        if (kind.data?.["kind"] === "branch" && !/تعليم/.test(String(kind.data["activity"] ?? ""))) return <ForbiddenState />;
+        if (kind.data?.["kind"] === "branch") return <ForbiddenState />;
         const access = (key: string) => vice ? key === "academic_sections" : (owner || (principal && central.includes(key)) || academicAccess(p, key));
         const edit = (key: string) => central.includes(key) ? owner : key === "academic_sections" ? owner || vice : !!p[`${key}.edit`];
         const tabs = [...new Set([...ACADEMIC_PARTS.filter((part) => access(part.key)).map((part) => part.tab), ...(owner ? ["fees"] : [])])];
