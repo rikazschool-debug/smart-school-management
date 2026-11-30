@@ -11,6 +11,7 @@ import { ROLE_LABELS, type Role } from "@/lib/roles";
 import { useOpsStaff } from "@/lib/ops-staff";
 import { useOwnerInSchool } from "@/lib/owner-scope";
 import { SchoolProfile } from "@/components/school-profile";
+import { useT } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/profile")({
   head: () => ({ meta: [{ title: "الملف الشخصي — ركاز" }, { name: "robots", content: "noindex" }] }),
@@ -30,6 +31,7 @@ function phone966(v?: string | null) {
 }
 
 function Page() {
+  const t = useT();
   const { active, user } = useSession();
   const qc = useQueryClient();
   const ops = useOpsStaff(active ?? null, user?.id);
@@ -48,13 +50,13 @@ function Page() {
     },
   });
   const inSchool = useOwnerInSchool();
-  if (!active) return <EmptyState title="لا يوجد حساب نشط" />;
+  if (!active) return <EmptyState title={t("profile.noAccount")} />;
   if (active.role === "org_owner" && inSchool && active.schoolId) return <SchoolProfile schoolId={active.schoolId} />;
   const role = active.role as Role;
 
   async function upload(f: File) {
-    if (!/^image\/(png|jpeg|webp)$/.test(f.type)) return void toast.error("الصورة يجب أن تكون PNG أو JPG أو WEBP");
-    if (f.size > 2 * 1024 * 1024) return void toast.error("الحد الأقصى للصورة 2 ميجابايت");
+    if (!/^image\/(png|jpeg|webp)$/.test(f.type)) return void toast.error(t("profile.photoType"));
+    if (f.size > 2 * 1024 * 1024) return void toast.error(t("profile.photoSize"));
     setBusy(true);
     const path = `${user.id}/avatar-${Date.now()}.${f.type.split("/")[1]}`;
     const up = await supabase.storage.from("avatars").upload(path, f, { contentType: f.type });
@@ -64,44 +66,44 @@ function Page() {
     if (!error && old) await supabase.storage.from("avatars").remove([old]);
     setBusy(false);
     if (error) return void toast.error(arabicError(error));
-    toast.success("تم تحديث الصورة");
+    toast.success(t("profile.photoUpdated"));
     qc.invalidateQueries({ queryKey: ["my-profile"] }); qc.invalidateQueries({ queryKey: ["my-avatar"] });
   }
 
   const p = q.data;
-  const rows: [string, string | null | undefined][] = p ? [
-    ["الاسم", p.full_name],
-    ["الحساب", `${ops.title ?? ROLE_LABELS[role]} — ${active.role === "org_owner" && !inSchool ? active.orgName : active.schoolName}`],
-    ["رقم الهوية", p.national_id],
-    ["الجوال", phone966(p.phone)],
-    ["البريد", p.email && !p.email.endsWith(".local") ? p.email : null],
-    ...(role === "teacher" || p.specialization ? [["التخصص", p.specialization] as [string, string | undefined]] : []),
-    ...(p.department ? [["القسم", p.department] as [string, string]] : []),
-    ...(role === "teacher" || role === "vice_principal" ? [["المرحلة الدراسية", p.stages?.length ? p.stages.join("، ") : null] as [string, string | null]] : []),
-    ...(role === "student" ? [["المرحلة / الصف / الشعبة", p.section] as [string, string | undefined]] : []),
-    ...(role === "guardian" ? [["الأبناء", p.children?.length ? p.children.join("، ") : null] as [string, string | null]] : []),
+  const rows: { key: string; label: string; value: string | null | undefined; ltr?: boolean }[] = p ? [
+    { key: "name", label: t("profile.name"), value: p.full_name },
+    { key: "account", label: t("profile.account"), value: `${ops.title ?? ROLE_LABELS[role]} — ${active.role === "org_owner" && !inSchool ? active.orgName : active.schoolName}` },
+    { key: "nid", label: t("profile.nationalId"), value: p.national_id, ltr: true },
+    { key: "phone", label: t("profile.phone"), value: phone966(p.phone), ltr: true },
+    { key: "email", label: t("profile.email"), value: p.email && !p.email.endsWith(".local") ? p.email : null, ltr: true },
+    ...(role === "teacher" || p.specialization ? [{ key: "spec", label: t("profile.specialization"), value: p.specialization }] : []),
+    ...(p.department ? [{ key: "dept", label: t("profile.department"), value: p.department }] : []),
+    ...(role === "teacher" || role === "vice_principal" ? [{ key: "stage", label: t("profile.stage"), value: p.stages?.length ? p.stages.join("، ") : null }] : []),
+    ...(role === "student" ? [{ key: "section", label: t("profile.section"), value: p.section }] : []),
+    ...(role === "guardian" ? [{ key: "children", label: t("profile.children"), value: p.children?.length ? p.children.join("، ") : null }] : []),
   ] : [];
 
   return (
     <>
-      <PageHeader title="الملف الشخصي" desc="بياناتك كما سجلتها المدرسة. لتصحيح أي بيان تواصل مع إدارة المدرسة." />
+      <PageHeader title={t("profile.title")} desc={t("profile.desc")} />
       {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} /> : p && (
         <div className="max-w-2xl rounded-2xl border bg-card p-6 shadow-sm">
           <div className="mb-6 flex items-center gap-4">
-            {p.photo ? <img src={p.photo} alt={p.full_name ?? "الصورة الشخصية"} className="size-24 rounded-full border object-cover" />
+            {p.photo ? <img src={p.photo} alt={p.full_name ?? t("profile.photoAlt")} className="size-24 rounded-full border object-cover" />
               : <span className="grid size-24 place-items-center rounded-full bg-secondary text-secondary-foreground"><UserCircle className="size-14" /></span>}
             <div>
               <p className="font-display text-xl">{p.full_name ?? "—"}</p>
               <p className="text-sm text-muted-foreground">{ops.title ?? ROLE_LABELS[role]}</p>
               <input ref={file} type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void upload(f); }} />
-              <Button size="sm" variant="outline" className="mt-2" disabled={busy} onClick={() => file.current?.click()}><Camera className="size-4" />{busy ? "جارٍ الرفع…" : p.photo ? "تغيير الصورة" : "إضافة صورة"}</Button>
+              <Button size="sm" variant="outline" className="mt-2" disabled={busy} onClick={() => file.current?.click()}><Camera className="size-4" />{busy ? t("profile.uploading") : p.photo ? t("profile.changePhoto") : t("profile.addPhoto")}</Button>
             </div>
           </div>
           <dl className="divide-y">
-            {rows.map(([k, v]) => (
-              <div key={k} className="grid grid-cols-3 gap-2 py-2.5 text-sm">
-                <dt className="text-muted-foreground">{k}</dt>
-                <dd className="col-span-2 font-medium" dir={/الهوية|الجوال|البريد/.test(k) ? "ltr" : undefined} style={/الهوية|الجوال|البريد/.test(k) ? { textAlign: "right" } : undefined}>{v || <span className="text-muted-foreground">غير مسجل</span>}</dd>
+            {rows.map((r) => (
+              <div key={r.key} className="grid grid-cols-3 gap-2 py-2.5 text-sm">
+                <dt className="text-muted-foreground">{r.label}</dt>
+                <dd className="col-span-2 font-medium" dir={r.ltr ? "ltr" : undefined} style={r.ltr ? { textAlign: "start" } : undefined}>{r.value || <span className="text-muted-foreground">{t("profile.notRecorded")}</span>}</dd>
               </div>
             ))}
           </dl>

@@ -50,6 +50,8 @@ import { ArrowRight, Inbox, Send } from "lucide-react";
 import { NAV_DESC, PageMetaProvider, pickNavKey, type PageMeta } from "@/lib/page-meta";
 import { PageHeader } from "@/components/states";
 import { usesSchoolAppearance } from "@/lib/workspace-appearance";
+import { PrefToggles } from "@/components/pref-toggles";
+import { isRtlLang, useLang, useT } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app")({
   head: () => ({ meta: [{ title: "لوحة ركاز — إدارة المدرسة" }, { name: "description", content: "إدارة شؤون المدرسة وأقسامها في منصة ركاز." }, { property: "og:title", content: "لوحة ركاز — إدارة المدرسة" }, { property: "og:description", content: "إدارة شؤون المدرسة وأقسامها في منصة ركاز." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
@@ -147,6 +149,8 @@ function AppLayout() {
 
 function Shell() {
   const { contexts, active, setActive, loading, user } = useSession();
+  const t = useT();
+  const rtl = isRtlLang(useLang());
   usePresenceBeat(user.id);
   const unread = useUnreadNotifications(!!active);
   const [open, setOpen] = useState(false);
@@ -396,7 +400,7 @@ function Shell() {
             <p className="truncate text-sm font-semibold">{ops.title === "عملي" ? "متعدد الأدوار" : ops.title ?? ROLE_LABELS[active.role]}</p>
             <p className="truncate text-xs text-muted-foreground" dir="ltr">{user.email}</p>
           </div>
-          <Button variant="ghost" size="icon" onClick={signOut} aria-label="تسجيل الخروج" title="تسجيل الخروج"><LogOut className="size-4" /></Button>
+          <Button variant="ghost" size="icon" onClick={signOut} aria-label={t("header.signOut")} title={t("header.signOut")}><LogOut className="size-4" /></Button>
         </div>
       </div>
     </nav>
@@ -416,28 +420,28 @@ function Shell() {
           {noSidebar ? (
             <RikazLogo className="size-10" />
           ) : (
-            <Button variant="ghost" size="icon" className="shrink-0 lg:hidden" aria-label="القائمة" onClick={() => setOpen(true)}>
+            <Button variant="ghost" size="icon" className="shrink-0 lg:hidden" aria-label={t("header.menu")} onClick={() => setOpen(true)}>
               <Menu className="size-5" />
             </Button>
           )}
           {path.replace(/\/+$/, "") !== "/app" && (
-            <Button variant={schoolAppearance ? "ghost" : "outline"} size={schoolAppearance ? "icon" : "sm"} className="shrink-0 gap-1 rounded-full" aria-label="رجوع" title="رجوع للصفحة السابقة"
+            <Button variant={schoolAppearance ? "ghost" : "outline"} size={schoolAppearance ? "icon" : "sm"} className="shrink-0 gap-1 rounded-full" aria-label={t("header.back")} title={t("header.backTitle")}
               onClick={() => (canGoBack ? router.history.back() : navigate({ to: "/app" }))}>
-              <ArrowRight className="size-4" />{!schoolAppearance && <span className="hidden sm:inline">رجوع</span>}
+              <ArrowRight className="size-4 ltr:rotate-180" />{!schoolAppearance && <span className="hidden sm:inline">{t("header.back")}</span>}
             </Button>
           )}
-          <Button variant={schoolAppearance ? "ghost" : "outline"} size={schoolAppearance ? "icon" : "sm"} className="shrink-0 gap-1 rounded-full" aria-label="الشاشة الرئيسية" title="الشاشة الرئيسية لحسابك"
+          <Button variant={schoolAppearance ? "ghost" : "outline"} size={schoolAppearance ? "icon" : "sm"} className="shrink-0 gap-1 rounded-full" aria-label={t("header.home")} title={t("header.homeTitle")}
             onClick={() => (owner && ownerInSchool && active.schoolId ? navigate({ to: "/app/school-home", search: { s: active.schoolId } }) : navigate({ to: "/app" }))}>
-            <Home className="size-4" />{!schoolAppearance && <span className="hidden sm:inline">الشاشة الرئيسية</span>}
+            <Home className="size-4" />{!schoolAppearance && <span className="hidden sm:inline">{t("header.home")}</span>}
           </Button>
           {schoolAppearance && curKey && <p className="hidden min-w-0 shrink truncate text-sm font-extrabold lg:block" aria-current="page">{navLabel(curKey)}</p>}
           </div>
           <div className={`relative flex min-w-0 items-center ${schoolAppearance ? "col-span-2 row-start-2 sm:order-1 sm:max-w-[45%]" : "flex-1 sm:flex-none"}`}>
             <Building2 aria-hidden className="pointer-events-none absolute right-3 size-4 text-primary" />
-            <label className="sr-only" htmlFor="ctx">تبديل الدور أو المدرسة</label>
+            <label className="sr-only" htmlFor="ctx">{t("header.switchContext")}</label>
             {groupView ? <span className="flex min-h-9 items-center rounded-full border bg-card pr-9 pl-4 text-sm font-medium shadow-sm">{ROLE_LABELS[active.role]} · {active.orgName}</span> : <select
               id="ctx"
-              title="تبديل الدور أو المدرسة"
+              title={t("header.switchContext")}
               className={selectCls("w-full min-w-0 rounded-full bg-card pr-9 font-medium shadow-sm sm:w-auto sm:max-w-md", true)}
               value={active.key}
               onChange={(e) => { const next = contexts.find((c) => c.key === e.target.value); setActive(e.target.value); qc.invalidateQueries(); if (next?.role === "org_owner" && next.schoolId) navigate({ to: "/app/school-home", search: { s: next.schoolId } }); else navigate({ to: "/app" }); }}
@@ -450,18 +454,19 @@ function Shell() {
             </select>}
           </div>
           <div className={`ms-auto flex shrink-0 items-center gap-1${schoolAppearance ? " col-start-2 row-start-1 sm:order-2" : ""}`}>
+            <PrefToggles />
             <NotificationBell />
             <NotificationToasts list={unread.data} />
             <SectionReadSync ids={hereKey ? secIds[hereKey] ?? [] : []} />
-            <DropdownMenu dir="rtl">
-              <DropdownMenuTrigger asChild><Button variant="ghost" size="icon" aria-label="قائمة الحساب" title="قائمة الحساب"><UserCircle className="size-5" /></Button></DropdownMenuTrigger>
+            <DropdownMenu dir={rtl ? "rtl" : "ltr"}>
+              <DropdownMenuTrigger asChild><Button variant="ghost" size="icon" aria-label={t("header.accountMenu")} title={t("header.accountMenu")}><UserCircle className="size-5" /></Button></DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
                 <DropdownMenuLabel>{ROLE_LABELS[active.role]}</DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem asChild><Link to="/app/profile"><UserCircle />الملف الشخصي</Link></DropdownMenuItem>
-                {nav.includes("my_hr") && <DropdownMenuItem asChild><Link to="/app/my-employment"><IdCard />ملفي الوظيفي</Link></DropdownMenuItem>}
+                <DropdownMenuItem asChild><Link to="/app/profile"><UserCircle />{t("header.profile")}</Link></DropdownMenuItem>
+                {nav.includes("my_hr") && <DropdownMenuItem asChild><Link to="/app/my-employment"><IdCard />{t("header.myEmployment")}</Link></DropdownMenuItem>}
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onSelect={signOut}><LogOut />تسجيل الخروج</DropdownMenuItem>
+                <DropdownMenuItem onSelect={signOut}><LogOut />{t("header.signOut")}</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>

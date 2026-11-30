@@ -195,6 +195,43 @@ body { font-family: "Cairo", system-ui, sans-serif; }
   color: var(--foreground);
 }
 
+/* Global dark tokens (default stays light). School workspace overrides live in .dark .school-workspace below. */
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.20 0.024 193);
+  --foreground: oklch(0.96 0.01 184);
+  --card: oklch(0.25 0.026 192);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.76 0.113 179);
+  --primary-foreground: oklch(0.22 0.035 189);
+  --secondary: oklch(0.31 0.048 185);
+  --secondary-foreground: oklch(0.90 0.037 179);
+  --muted: oklch(0.28 0.023 192);
+  --muted-foreground: oklch(0.76 0.021 188);
+  --accent: oklch(0.8 0.12 75);
+  --accent-foreground: oklch(0.25 0.04 60);
+  --destructive: oklch(0.72 0.16 27);
+  --destructive-foreground: oklch(0.98 0.01 85);
+  --success: oklch(0.76 0.12 155);
+  --success-foreground: oklch(0.98 0.01 85);
+  --warning: oklch(0.8 0.14 75);
+  --warning-foreground: oklch(0.3 0.06 60);
+  --border: oklch(0.35 0.028 190);
+  --input: oklch(0.49 0.038 190);
+  --ring: var(--primary);
+  --read-receipt: oklch(0.7 0.15 235);
+  --sidebar: oklch(0.225 0.025 192);
+  --sidebar-foreground: var(--muted-foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--secondary);
+  --sidebar-accent-foreground: var(--secondary-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
 .dark .school-workspace {
   color-scheme: dark;
   --background: oklch(0.20 0.024 193);
