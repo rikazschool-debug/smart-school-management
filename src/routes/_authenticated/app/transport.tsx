@@ -1,13 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "@/components/states";
 import { UnderConstruction } from "@/components/owner-portal";
+import { useT, tr } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/transport")({
-  head: () => ({ meta: [{ title: "النقل المدرسي — ركاز" }, { name: "description", content: "النقل المدرسي — تحت الإنشاء." }, { name: "robots", content: "noindex" }] }),
-  component: () => (
+  head: () => ({ meta: [{ title: tr("ws22.rt.transport.1") }, { name: "description", content: tr("ws22.rt.transport.2") }, { name: "robots", content: "noindex" }] }),
+  component: () => {
+  const t = useT();
+  return (
     <>
-      <PageHeader title="النقل المدرسي" />
-      <UnderConstruction title="تشغيل النقل المدرسي" hint="المسارات وتوزيع الطلاب والتتبع وتطبيق السائق مؤجلة. بيانات الباصات وصيانتها متاحة في «الصيانة والطلبات»." />
+      <PageHeader title={t("ws22.rt.operations.5")} />
+      <UnderConstruction title={t("ws22.rt.transport.3")} hint={t("ws22.rt.transport.4")} />
     </>
-  ),
+  );
+},
 });

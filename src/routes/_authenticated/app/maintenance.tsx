@@ -1,9 +1,10 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { MaintenancePage } from "@/components/maintenance/page";
 import { validateMtSearch } from "@/components/maintenance/search";
+import { tr } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/maintenance")({
-  head: () => ({ meta: [{ title: "إدارة صيانة المباني — ركاز" }, { name: "description", content: "طلبات صيانة المدارس ومتابعتها حتى اعتماد الإنجاز." }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: tr("ws22.rt.maintenance.1") }, { name: "description", content: tr("ws22.rt.maintenance.2") }, { name: "robots", content: "noindex" }] }),
   validateSearch: validateMtSearch,
   component: Page,
 });

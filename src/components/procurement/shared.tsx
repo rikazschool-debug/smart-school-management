@@ -1,5 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { db } from "@/components/crud-page";
+import { tr, localeOf } from "@/i18n";
+import { lazyI18n } from "@/i18n/ws22";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type Row = any;
@@ -10,6 +12,8 @@ export type PcMe = {
   schools: { id: string; name: string }[]; create_schools: string[]; categories: { id: string; name: string }[];
   settings: { vat_rate: number; vat_inclusive: boolean; require_attachment: boolean; block_overdue: boolean; low_balance: number; purchase_request_above: number | null; due_soon_days: number; rev: number } | null;
 };
+
+/** Capabilities come only from the server (pc_me → perm_scope); the UI just mirrors them. */
 
 /** Capabilities come only from the server (pc_me → perm_scope); the UI just mirrors them. */
 export function usePcMe(orgId: string | null, enabled = true) {
@@ -27,6 +31,7 @@ export function usePcMe(orgId: string | null, enabled = true) {
 
 export type PcForm = { id: string; version: number; status: "draft" | "published" | "archived"; core: Row[]; fields: Row[]; note: string | null; published_at: string | null; published_by: string | null };
 /** All form versions the caller may see (drafts only for settings holders); records keep the version they were created with. */
+/** All form versions the caller may see (drafts only for settings holders); records keep the version they were created with. */
 export function usePcForms(orgId: string | null) {
   return useQuery({
     enabled: !!orgId,
@@ -39,34 +44,36 @@ export function usePcForms(orgId: string | null) {
   });
 }
 
-export const C_STATUS: Record<string, string> = {
-  draft: "مسودة", submitted: "بانتظار الاعتماد", approved: "معتمدة بانتظار الصرف", disbursed: "مصروفة — مفتوحة", settling: "قيد التسوية",
-  closed: "مغلقة", rejected: "مرفوضة", cancelled: "ملغاة",
-};
-export const E_STATUS: Record<string, string> = {
-  draft: "مسودة", submitted: "مرسل للمراجعة", in_review: "قيد المراجعة", returned: "معاد للاستكمال", approved: "معتمد", rejected: "مرفوض", cancelled: "ملغى",
-};
+export const C_STATUS: Record<string, string> = lazyI18n(() => ({
+  draft: tr("ws22.pc.custody.108"), submitted: tr("ws22.pc.shared.1"), approved: tr("ws22.pc.shared.2"), disbursed: tr("ws22.pc.shared.3"), settling: tr("ws22.pc.shared.4"),
+  closed: tr("ws22.pc.shared.5"), rejected: tr("ws22.pc.shared.6"), cancelled: tr("ws22.pc.shared.7"),
+}));
+export const E_STATUS: Record<string, string> = lazyI18n(() => ({
+  draft: tr("ws22.pc.custody.108"), submitted: tr("ws22.pc.shared.8"), in_review: tr("ws22.pc.custody.8"), returned: tr("ws22.mt.shared.10"), approved: tr("ws22.pc.custody.107"), rejected: tr("ws22.pc.custody.110"), cancelled: tr("ws22.mt.needpanel.6"),
+}));
 export const TONE: Record<string, "muted" | "warn" | "ok" | "bad"> = {
   draft: "muted", submitted: "warn", in_review: "warn", returned: "warn", approved: "ok", disbursed: "ok", settling: "warn", closed: "muted", rejected: "bad", cancelled: "muted",
 };
-export const MOVE: Record<string, string> = {
-  disburse: "صرف العهدة", topup: "تعزيز", refund: "استرداد", expense: "مصروف معتمد", return: "إعادة نقدية", carry_out: "ترحيل خارج", carry_in: "ترحيل داخل", adjust: "تصحيح",
-};
-export const METHOD: Record<string, string> = { cash: "نقدًا", transfer: "تحويل بنكي", card: "بطاقة", cheque: "شيك" };
-export const ACTION: Record<string, string> = {
-  create: "إنشاء", update: "تعديل", submit: "إرسال", approve: "اعتماد", reject: "رفض", return: "إعادة للاستكمال", cancel: "إلغاء", review: "بدء المراجعة",
-  disburse: "صرف", ack: "تأكيد الاستلام", refund_request: "طلب استرداد", refund_collected: "تأكيد الاسترداد", refund_rejected: "رفض الاسترداد",
-  file_added: "إرفاق ملف", settle_request: "طلب تسوية", settle_reopened: "إعادة فتح بعد التسوية", topup: "تعزيز مصروف", topup_paid: "صرف التعزيز",
-  adjust: "معالجة فرق", carry_out: "ترحيل خارج", carry_in: "ترحيل داخل", return_cash: "استلام مبلغ معاد", close: "إغلاق بعد التسوية", transfer_out: "نقل لشخص آخر",
-  transfer_in: "استلام عهدة منقولة", transfer_accepted: "تسلّم المستلم الجديد", decline: "اعتذار عن التسلّم", form_draft: "حفظ مسودة النموذج", form_publish: "نشر النموذج", form_discard: "حذف مسودة النموذج", file_removed: "إزالة ملف", settings: "تغيير الإعدادات", category: "تصنيف", review_edit: "تعديل المراجع",
-};
+export const MOVE: Record<string, string> = lazyI18n(() => ({
+  disburse: tr("ws22.pc.shared.9"), topup: tr("ws22.pc.shared.10"), refund: tr("ws22.pc.expense.75"), expense: tr("ws22.pc.shared.11"), return: tr("ws22.pc.shared.12"), carry_out: tr("ws22.pc.shared.13"), carry_in: tr("ws22.pc.shared.14"), adjust: tr("ws22.pc.shared.15"),
+}));
+export const METHOD: Record<string, string> = lazyI18n(() => ({ cash: tr("ws22.pc.shared.16"), transfer: tr("ws22.pc.shared.17"), card: tr("ws22.pc.shared.18"), cheque: tr("ws22.pc.shared.19") }));
+export const ACTION: Record<string, string> = lazyI18n(() => ({
+  create: tr("ws22.pc.shared.20"), update: tr("ws22.mt.requests.198"), submit: tr("ws22.mt.requests.167"), approve: tr("ws22.pc.custody.89"), reject: tr("ws22.pc.custody.91"), return: tr("ws22.mt.shared.32"), cancel: tr("ws22.mt.needpanel.23"), review: tr("ws22.pc.expense.67"),
+  disburse: tr("ws22.pc.custody.93"), ack: tr("ws22.pc.expense.94"), refund_request: tr("ws22.pc.expense.59"), refund_collected: tr("ws22.pc.shared.21"), refund_rejected: tr("ws22.pc.shared.22"),
+  file_added: tr("ws22.mt.shared.35"), settle_request: tr("ws22.pc.shared.23"), settle_reopened: tr("ws22.pc.shared.24"), topup: tr("ws22.pc.shared.25"), topup_paid: tr("ws22.pc.requests.46"),
+  adjust: tr("ws22.pc.shared.26"), carry_out: tr("ws22.pc.shared.13"), carry_in: tr("ws22.pc.shared.14"), return_cash: tr("ws22.pc.requests.64"), close: tr("ws22.pc.shared.27"), transfer_out: tr("ws22.pc.requests.63"),
+  transfer_in: tr("ws22.pc.shared.28"), transfer_accepted: tr("ws22.pc.shared.29"), decline: tr("ws22.pc.shared.30"), form_draft: tr("ws22.pc.shared.31"), form_publish: tr("ws22.pc.shared.32"), form_discard: tr("ws22.pc.shared.33"), file_removed: tr("ws22.pc.shared.34"), settings: tr("ws22.pc.shared.35"), category: tr("ws22.pc.shared.36"), review_edit: tr("ws22.pc.shared.37"),
+}));
 
-const nf = new Intl.NumberFormat("ar-SA-u-nu-latn", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-export const sar = (v: unknown) => `${nf.format(Number(v ?? 0))} ر.س`;
+const nf = { format: (n: number) => new Intl.NumberFormat(localeOf(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n) };
+export const sar = (v: unknown) => tr("ws22.pc.shared.38", { format: nf.format(Number(v ?? 0)) });
 export const num = (v: unknown) => Math.round(Number(v ?? 0) * 100) / 100;
-export const day = (d?: string | null) => (d ? new Date(d.length === 10 ? d + "T12:00:00" : d).toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { timeZone: "Asia/Riyadh" }) : "—");
+export const day = (d?: string | null) => (d ? new Date(d.length === 10 ? d + "T12:00:00" : d).toLocaleDateString(localeOf(undefined, true), { timeZone: "Asia/Riyadh" }) : "—");
 export const todayRiyadh = () => new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
-export const SCOPE_LABEL: Record<string, string> = { own: "الخاص بي", assigned: "المسند إليّ", branch: "فرعي", org: "كل المؤسسة" };
+export const SCOPE_LABEL: Record<string, string> = lazyI18n(() => ({ own: tr("ws22.pc.shared.39"), assigned: tr("ws22.mt.requests.8"), branch: tr("ws22.pc.shared.40"), org: tr("ws22.pc.shared.41") }));
+
+/** Preview only (same rule as the server's _pc_calc): half-up to cents, VAT per line then summed. The saved values come from the server. */
 
 /** Preview only (same rule as the server's _pc_calc): half-up to cents, VAT per line then summed. The saved values come from the server. */
 export function calcLine(amount: number, taxable: boolean, rate: number, inclusive: boolean) {

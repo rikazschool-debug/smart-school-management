@@ -15,20 +15,22 @@ import { ExpenseDetail, ExpenseForm, ExpenseList } from "@/components/procuremen
 import { ExpenseGrid } from "@/components/procurement/expense-grid";
 import { NeedDetail, NeedForm, NeedList } from "@/components/procurement/needs";
 import { CapsNote, SettingsTab, SummaryTab, TasksTab } from "@/components/procurement/workspace";
+import { useT, tr } from "@/i18n";
+import { lazyI18n } from "@/i18n/ws22";
 
-const TABS = { summary: "الملخص", needs: "طلبات الاحتياج", custodies: "العهد", expenses: "تسجيل المشتريات", invoices: "الفواتير المسجلة", requests: "الطلبات", reports: "التقارير", archive: "الأرشيف", settings: "الإعدادات" } as const;
+const TABS = lazyI18n(() => ({ summary: tr("ws22.rt.procurement.1"), needs: tr("ws22.pc.needs.4"), custodies: tr("ws22.pc.custody.82"), expenses: tr("ws22.rt.procurement.2"), invoices: tr("ws22.rt.procurement.3"), requests: tr("ws22.pc.requests.39"), reports: tr("ws22.pc.reports.23"), archive: tr("ws22.pc.archive.1"), settings: tr("ws22.rt.procurement.4") } as const));
 type Tab = keyof typeof TABS;
-const INTRO: Record<Tab, [typeof Wallet, string]> = {
-  summary: [LayoutDashboard, "مهامك المنتظرة، ومتابعة الفروع، والأرصدة، والتقارير في مكان واحد."],
-  needs: [ClipboardList, "احتياجات المدارس المعتمدة من المدير وتنفيذها بفواتير مرتبطة."],
-  custodies: [Wallet, "العهد النقدية وأرصدتها — الرصيد يُحسب من الحركات المعتمدة فقط."],
-  expenses: [FileSpreadsheet, "أدخل فواتير المشتريات صفًا صفًا ثم أرسلها للمراجعة."],
-  invoices: [ReceiptText, "كل الفواتير المسجلة وحالاتها مع الإجماليات والضريبة."],
-  requests: [Inbox, "التعزيز والتسوية والشراء المسبق ومعالجة الفروق ونقل العهد."],
-  reports: [BarChart3, "تقارير المشتريات والعهد حسب الفترة والفرع مع التصدير."],
-  archive: [Archive, "العهد التي سُوّيت وأُغلقت، مرتبة حسب الفرع وتاريخ التسوية."],
-  settings: [Settings, "الضريبة والتنبيهات والتصنيفات ونموذج إدخال الفاتورة."],
-};
+const INTRO: Record<Tab, [typeof Wallet, string]> = lazyI18n(() => ({
+  summary: [LayoutDashboard, tr("ws22.rt.procurement.5")],
+  needs: [ClipboardList, tr("ws22.rt.procurement.6")],
+  custodies: [Wallet, tr("ws22.rt.procurement.7")],
+  expenses: [FileSpreadsheet, tr("ws22.rt.procurement.8")],
+  invoices: [ReceiptText, tr("ws22.rt.procurement.9")],
+  requests: [Inbox, tr("ws22.rt.procurement.10")],
+  reports: [BarChart3, tr("ws22.rt.procurement.11")],
+  archive: [Archive, tr("ws22.rt.procurement.12")],
+  settings: [Settings, tr("ws22.rt.procurement.13")],
+}));
 type Search = { tab?: Tab; c?: string; e?: string; r?: string; n?: string; need?: string; new?: "custody" | "expense" | "request" | "need"; for?: string; kind?: string };
 
 export const Route = createFileRoute("/_authenticated/app/procurement")({
@@ -43,11 +45,12 @@ export const Route = createFileRoute("/_authenticated/app/procurement")({
     ...(typeof s["kind"] === "string" ? { kind: s["kind"] } : {}),
     ...(typeof s["for"] === "string" ? { for: s["for"] } : {}),
   }),
-  head: () => ({ meta: [{ title: "المشتريات والعهد المالية — ركاز" }, { name: "description", content: "العهد النقدية والمصروفات والفواتير بضريبة القيمة المضافة." }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: tr("ws22.rt.procurement.14") }, { name: "description", content: tr("ws22.rt.procurement.15") }, { name: "robots", content: "noindex" }] }),
   component: Page,
 });
 
 function Page() {
+  const tt = useT();
   const { active } = useSession();
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/app/procurement" });
@@ -60,7 +63,7 @@ function Page() {
   const isOwner = active.role === "org_owner";
   const header = (
     <>
-      <PageHeader eyebrow="المالية والمحاسبة" title="العهد والمشتريات" desc="عهد نقدية واحتياجات وفواتير بضريبة القيمة المضافة، بمسار اعتماد مستقل لكل خطوة." />
+      <PageHeader eyebrow={tt("ws22.rt.procurement.16")} title={tt("ws22.rt.procurement.17")} desc={tt("ws22.rt.procurement.18")} />
     </>
   );
   if (!me.enabled) return <>{header}<SectionLocked /></>;

@@ -18,6 +18,7 @@ import { E_STATUS, TONE, calcLine, day, num, sar, todayRiyadh, usePcForms, type 
 import { LogList, useInvalidate } from "@/components/procurement/custody";
 import { BackLink, DateRange, DetailHeader, Field, FormActions, FormCard, Pager, Panel, SearchBox, TD, TDN, TFOOT, TH, THEAD, THN, TR, TRC, TableCard, Toolbar } from "@/components/procurement/ui";
 import { useMyNeeds } from "@/components/procurement/needs";
+import { useT } from "@/i18n";
 
 const files = (fs: Row[]) => (fs ?? []).map((f: Row) => ({ ...f, size_bytes: f.size ?? 0 }));
 const run = async (p: PromiseLike<{ error: unknown }>, ok?: string) => {
@@ -29,6 +30,7 @@ const run = async (p: PromiseLike<{ error: unknown }>, ok?: string) => {
 const PAGE = 20;
 
 export function ExpenseList({ orgId, me, open, orgName, onNew }: { orgId: string; me: PcMe; open: (id: string) => void; orgName: string; onNew?: (() => void) | undefined }) {
+  const t = useT();
   const [status, setStatus] = useState("");
   const [q, setQ] = useState("");
   const [school, setSchool] = useState("");
@@ -45,10 +47,10 @@ export function ExpenseList({ orgId, me, open, orgName, onNew }: { orgId: string
   async function exp(kind: "xlsx" | "pdf") {
     const { data, error } = await db.rpc("pc_expense_list", { ...args, _limit: 5000, _offset: 0 });
     if (error) { toast.error(arabicError(error)); return; }
-    const rows = (data.rows as Row[]).map((e) => [e.ref, day(e.purchase_date), e.custody_ref ?? "من مال الموظف", e.creator, e.supplier, e.invoice_no ?? "", e.description, e.category ?? "", E_STATUS[e.status] ?? e.status, Number(e.net), Number(e.vat), Number(e.total)]);
-    const meta = { title: "سجل المصروفات والفواتير", school: orgName, filters: [status && `الحالة: ${E_STATUS[status] ?? status}`, q && `بحث: ${q}`, from && `من ${from}`, to && `إلى ${to}`].filter(Boolean) as string[],
-      note: `الإجمالي: ${sar(data.sums.total)} (قبل الضريبة ${sar(data.sums.net)} + ضريبة ${sar(data.sums.vat)})` };
-    const h = ["المرجع", "تاريخ الشراء", "العهدة", "المسجِّل", "المورد", "رقم الفاتورة", "البيان", "التصنيف", "الحالة", "قبل الضريبة", "الضريبة", "الإجمالي"];
+    const rows = (data.rows as Row[]).map((e) => [e.ref, day(e.purchase_date), e.custody_ref ?? t("ws22.pc.expensegrid.11"), e.creator, e.supplier, e.invoice_no ?? "", e.description, e.category ?? "", E_STATUS[e.status] ?? e.status, Number(e.net), Number(e.vat), Number(e.total)]);
+    const meta = { title: t("ws22.pc.expense.1"), school: orgName, filters: [status && t("ws22.mt.requests.5", { status: E_STATUS[status] ?? status }), q && t("ws22.mt.requests.13", { p: q }), from && t("ws22.mt.requests.11", { from }), to && t("ws22.mt.requests.12", { to })].filter(Boolean) as string[],
+      note: t("ws22.pc.expense.2", { total: sar(data.sums.total), net: sar(data.sums.net), vat: sar(data.sums.vat) }) };
+    const h = [t("ws22.mt.requests.20"), t("ws22.pc.expense.3"), t("ws22.pc.expensegrid.12"), t("ws22.pc.expense.4"), t("ws22.pc.expensegrid.16"), t("ws22.pc.expensegrid.17"), t("ws22.pc.custody.81"), t("ws22.mt.requests.23"), t("ws22.mt.requests.26"), t("ws22.pc.expense.5"), t("ws22.pc.expensegrid.19"), t("ws22.pc.branchoverview.10")];
     if (kind === "xlsx") exportXlsx(meta, h, rows); else await exportPdf(meta, h, rows);
   }
   const total = list.data?.total ?? 0;
@@ -56,25 +58,25 @@ export function ExpenseList({ orgId, me, open, orgName, onNew }: { orgId: string
     <div className="space-y-3">
       <Toolbar actions={<>
         {me.caps.export && <><Button size="sm" variant="outline" onClick={() => void exp("xlsx")}><Download className="size-4" />Excel</Button><Button size="sm" variant="outline" onClick={() => void exp("pdf")}><FileText className="size-4" />PDF</Button></>}
-        {onNew && <Button size="sm" onClick={onNew}><Plus className="size-4" />تسجيل فاتورة مشتريات</Button>}
+        {onNew && <Button size="sm" onClick={onNew}><Plus className="size-4" />{t("ws22.pc.expense.6")}</Button>}
       </>}>
-        <SearchBox placeholder="المورد أو الفاتورة أو البيان" value={q} onChange={(v) => { setQ(v); reset(); }} />
-        <Field label="الحالة"><select className={selectCls("w-40", true)} value={status} onChange={(e) => { setStatus(e.target.value); reset(); }}>
-          <option value="">كل الحالات</option><option value="pending">بانتظار القرار</option>{Object.entries(E_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+        <SearchBox placeholder={t("ws22.pc.expense.7")} value={q} onChange={(v) => { setQ(v); reset(); }} />
+        <Field label={t("ws22.mt.requests.26")}><select className={selectCls("w-40", true)} value={status} onChange={(e) => { setStatus(e.target.value); reset(); }}>
+          <option value="">{t("ws22.pc.custody.23")}</option><option value="pending">{t("ws22.pc.branchoverview.4")}</option>{Object.entries(E_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select></Field>
-        {me.schools.length > 1 && <Field label="الفرع"><select className={selectCls("w-36", true)} value={school} onChange={(e) => { setSchool(e.target.value); reset(); }}><option value="">كل الفروع</option>{me.schools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></Field>}
-        {me.categories.length > 0 && <Field label="التصنيف"><select className={selectCls("w-36", true)} value={cat} onChange={(e) => { setCat(e.target.value); reset(); }}><option value="">كل التصنيفات</option>{me.categories.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></Field>}
+        {me.schools.length > 1 && <Field label={t("ws22.mt.requests.22")}><select className={selectCls("w-36", true)} value={school} onChange={(e) => { setSchool(e.target.value); reset(); }}><option value="">{t("ws22.mt.requests.33")}</option>{me.schools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></Field>}
+        {me.categories.length > 0 && <Field label={t("ws22.mt.requests.23")}><select className={selectCls("w-36", true)} value={cat} onChange={(e) => { setCat(e.target.value); reset(); }}><option value="">{t("ws22.pc.expense.8")}</option>{me.categories.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></Field>}
         <DateRange from={from} to={to} setFrom={(v) => { setFrom(v); reset(); }} setTo={(v) => { setTo(v); reset(); }} />
       </Toolbar>
-      {list.isLoading ? <LoadingState /> : list.error ? <ErrorState message={arabicError(list.error)} onRetry={() => void list.refetch()} /> : !list.data?.rows.length ? <EmptyState title="لا توجد مصروفات" hint={onNew ? "سجّل فاتورة مشتريات من الزر أعلاه، أو من داخل العهدة المصروفة لك." : "الفواتير التي تحفظها من جدول التسجيل تظهر هنا."} /> : (
-        <TableCard caption={<><span><b className="text-foreground tabular-nums">{total}</b> فاتورة</span><span>قبل الضريبة {sar(list.data.sums.net)}</span><span>الضريبة {sar(list.data.sums.vat)}</span><span>الإجمالي <b className="text-foreground">{sar(list.data.sums.total)}</b></span></>}>
+      {list.isLoading ? <LoadingState /> : list.error ? <ErrorState message={arabicError(list.error)} onRetry={() => void list.refetch()} /> : !list.data?.rows.length ? <EmptyState title={t("ws22.pc.expense.9")} hint={onNew ? t("ws22.pc.expense.10") : t("ws22.pc.expense.11")} /> : (
+        <TableCard caption={<><span><b className="text-foreground tabular-nums">{total}</b> {t("ws22.pc.expense.12")}</span><span>{t("ws22.pc.expense.13", { net: sar(list.data.sums.net) })}</span><span>{t("ws22.pc.expense.14", { vat: sar(list.data.sums.vat) })}</span><span>{t("ws22.pc.branchoverview.10")} <b className="text-foreground">{sar(list.data.sums.total)}</b></span></>}>
           <table className="w-full text-sm">
-            <thead className={THEAD}><tr>{["المرجع", "التاريخ", "الفرع", "العهدة", "المورد", "الفاتورة", "البيان", "الحالة"].map((h) => <th key={h} className={TH}>{h}</th>)}<th className={THN}>الضريبة</th><th className={THN}>الإجمالي</th></tr></thead>
+            <thead className={THEAD}><tr>{[t("ws22.mt.requests.20"), t("ws22.mt.requests.29"), t("ws22.mt.requests.22"), t("ws22.pc.expensegrid.12"), t("ws22.pc.expensegrid.16"), t("ws22.pc.expense.15"), t("ws22.pc.custody.81"), t("ws22.mt.requests.26")].map((h) => <th key={h} className={TH}>{h}</th>)}<th className={THN}>{t("ws22.pc.expensegrid.19")}</th><th className={THN}>{t("ws22.pc.branchoverview.10")}</th></tr></thead>
             <tbody>{list.data.rows.map((e) => (
               <tr key={e.id} className={TRC} onClick={() => open(e.id)}>
-                <td className={`${TD} font-mono text-xs`}>{e.ref}</td><td className={`${TD} whitespace-nowrap`}>{day(e.purchase_date)}</td><td className={TD}>{e.school ?? "—"}</td><td className={`${TD} font-mono text-xs`}>{e.custody_ref ?? "من مال الموظف"}</td>
+                <td className={`${TD} font-mono text-xs`}>{e.ref}</td><td className={`${TD} whitespace-nowrap`}>{day(e.purchase_date)}</td><td className={TD}>{e.school ?? "—"}</td><td className={`${TD} font-mono text-xs`}>{e.custody_ref ?? t("ws22.pc.expensegrid.11")}</td>
                 <td className={`${TD} font-medium`}>{e.supplier}</td><td className={TD}>{e.invoice_no ?? "—"}</td><td className={`${TD} max-w-48 truncate`}>{e.description}</td>
-                <td className={TD}><span className="flex flex-wrap gap-1"><Pill tone={TONE[e.status] ?? "muted"}>{E_STATUS[e.status]}</Pill>{e.dup_ref && <Pill tone="bad">مكرر محتمل</Pill>}</span></td>
+                <td className={TD}><span className="flex flex-wrap gap-1"><Pill tone={TONE[e.status] ?? "muted"}>{E_STATUS[e.status]}</Pill>{e.dup_ref && <Pill tone="bad">{t("ws22.pc.expense.16")}</Pill>}</span></td>
                 <td className={TDN}>{sar(e.vat)}</td><td className={`${TDN} font-semibold`}>{sar(e.total)}</td>
               </tr>
             ))}</tbody>
@@ -91,6 +93,7 @@ export function ExpenseForm({ orgId, me, custodyId, needId, initial, corrects, o
   needId?: string | undefined;
   orgId: string; me: PcMe; custodyId?: string | null | undefined; initial?: Row; corrects?: Row | undefined; onDone: (id: string) => void; onCancel: () => void;
 }) {
+  const t = useT();
   const custodies = useQuery({
     queryKey: ["pc-my-open", orgId],
     queryFn: async () => { const { data, error } = await db.rpc("pc_custody_list", { _org: orgId, _status: "open", _q: null, _school: null, _mine: false, _limit: 200, _offset: 0 }); if (error) throw error; return (data.rows as Row[]); },
@@ -101,7 +104,7 @@ export function ExpenseForm({ orgId, me, custodyId, needId, initial, corrects, o
   const [school, setSchool] = useState<string>(initial?.school_id ?? ownSchools[0]?.id ?? "");
   const [ben, setBen] = useState<string>(initial?.benefit_school_id ?? "");
   const [d, setD] = useState({
-    description: initial?.description ?? (corrects ? `تصحيح ${corrects.ref}` : ""), supplier: initial?.supplier ?? corrects?.supplier ?? "", invoice_no: initial?.invoice_no ?? "",
+    description: initial?.description ?? (corrects ? t("ws22.pc.expense.17", { ref: corrects.ref }) : ""), supplier: initial?.supplier ?? corrects?.supplier ?? "", invoice_no: initial?.invoice_no ?? "",
     invoice_date: initial?.invoice_date ?? "", purchase_date: initial?.purchase_date ?? todayRiyadh(), category_id: initial?.category_id ?? corrects?.category_id ?? "",
     notes: initial?.notes ?? "", no_attachment_reason: initial?.no_attachment_reason ?? "",
   });
@@ -142,112 +145,114 @@ export function ExpenseForm({ orgId, me, custodyId, needId, initial, corrects, o
     const { data, error } = await db.rpc("pc_expense_save", { _org: orgId, _id: initial?.id ?? null, _d: body, _rev: initial?.rev ?? 0, _key: initial ? null : key });
     setBusy(false);
     if (error) { toast.error(arabicError(error)); return; }
-    toast.success("حُفظ المصروف — أرفق الفاتورة ثم أرسله للمراجعة"); inv(); onDone(data as string);
+    toast.success(t("ws22.pc.expense.18")); inv(); onDone(data as string);
   }
   const benOptions = sel ? me.schools.filter((s) => s.id === sel.school_id || (sel.school_ids ?? []).includes(s.id)) : [];
   const L = (k: string, fallback: string) => { const c = core.find((x) => x.key === k); return c ? c.label + (c.required && !c.protected ? " *" : "") : fallback; };
   const H = (k: string) => { const h = core.find((x) => x.key === k)?.help; return h ? <p className="mt-0.5 text-xs text-muted-foreground">{h}</p> : null; };
   const blocks: Record<string, React.ReactNode> = {
-    purchase_date: <div key="purchase_date"><Label>{L("purchase_date", "تاريخ الشراء")}</Label><Input type="date" max={todayRiyadh()} value={d.purchase_date} onChange={(e) => set("purchase_date", e.target.value)} />{H("purchase_date")}</div>,
-    supplier: <div key="supplier"><Label htmlFor="pc-supplier">{L("supplier", "المورد")}</Label><Input id="pc-supplier" value={d.supplier} onChange={(e) => set("supplier", e.target.value)} />{H("supplier")}</div>,
-    description: <div key="description" className="sm:col-span-2"><Label htmlFor="pc-desc">{L("description", "البيان")}</Label><Input id="pc-desc" value={d.description} onChange={(e) => set("description", e.target.value)} />{H("description")}</div>,
+    purchase_date: <div key="purchase_date"><Label>{L("purchase_date", t("ws22.pc.expense.3"))}</Label><Input type="date" max={todayRiyadh()} value={d.purchase_date} onChange={(e) => set("purchase_date", e.target.value)} />{H("purchase_date")}</div>,
+    supplier: <div key="supplier"><Label htmlFor="pc-supplier">{L("supplier", t("ws22.pc.expensegrid.16"))}</Label><Input id="pc-supplier" value={d.supplier} onChange={(e) => set("supplier", e.target.value)} />{H("supplier")}</div>,
+    description: <div key="description" className="sm:col-span-2"><Label htmlFor="pc-desc">{L("description", t("ws22.pc.custody.81"))}</Label><Input id="pc-desc" value={d.description} onChange={(e) => set("description", e.target.value)} />{H("description")}</div>,
     tax: <div key="tax" className="sm:col-span-2 space-y-2">
-      <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={tax} onChange={(e) => setTax(e.target.checked)} /> {L("tax", "فاتورة ضريبية")} (ضريبة القيمة المضافة {rate}%)</label>{H("tax")}
+      <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={tax} onChange={(e) => setTax(e.target.checked)} /> {L("tax", t("ws22.pc.expense.19"))} {t("ws22.pc.expense.20")} {rate}%)</label>{H("tax")}
       {tax && <div className="flex gap-4 text-sm">
-        <label className="flex items-center gap-1"><input type="radio" checked={!incl} onChange={() => setIncl(false)} /> المبالغ قبل الضريبة</label>
-        <label className="flex items-center gap-1"><input type="radio" checked={incl} onChange={() => setIncl(true)} /> المبالغ شاملة الضريبة</label>
+        <label className="flex items-center gap-1"><input type="radio" checked={!incl} onChange={() => setIncl(false)} /> {t("ws22.pc.expense.21")}</label>
+        <label className="flex items-center gap-1"><input type="radio" checked={incl} onChange={() => setIncl(true)} /> {t("ws22.pc.expense.22")}</label>
       </div>}
-      {tax && <p className="text-xs text-muted-foreground">اختيار «ضريبية» لا يثبت صحة الفاتورة أو أهلية استرداد ضريبتها.</p>}
+      {tax && <p className="text-xs text-muted-foreground">{t("ws22.pc.expense.23")}</p>}
     </div>,
-    invoice_no: <div key="invoice_no"><Label htmlFor="pc-inv">{tax ? L("invoice_no", "رقم الفاتورة") + (tax ? " (إلزامي)" : "") : `${L("invoice_no", "رقم الفاتورة")} / الإيصال`}</Label><Input id="pc-inv" value={d.invoice_no} onChange={(e) => set("invoice_no", e.target.value)} />{H("invoice_no")}</div>,
-    invoice_date: <div key="invoice_date"><Label>{L("invoice_date", "تاريخ الفاتورة")}</Label><Input type="date" max={todayRiyadh()} value={d.invoice_date} onChange={(e) => set("invoice_date", e.target.value)} />{H("invoice_date")}</div>,
-    category: me.categories.length > 0 ? <div key="category"><Label>{L("category", "التصنيف")}</Label><select className={selectCls()} value={d.category_id} onChange={(e) => set("category_id", e.target.value)}><option value="">بدون</option>{me.categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>{H("category")}</div> : null,
-    benefit_school: !own && benOptions.length > 1 ? <div key="benefit_school"><Label>{L("benefit_school", "الفرع المستفيد")}</Label><select className={selectCls()} value={ben} onChange={(e) => setBen(e.target.value)}><option value="">فرع العهدة</option>{benOptions.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>{H("benefit_school")}</div> : null,
-    notes: <div key="notes" className="sm:col-span-2"><Label>{L("notes", "ملاحظات")}{corrects ? " (سبب التصحيح — إلزامي)" : ""}</Label><Textarea rows={2} value={d.notes} onChange={(e) => set("notes", e.target.value)} />{H("notes")}</div>,
+    invoice_no: <div key="invoice_no"><Label htmlFor="pc-inv">{tax ? L("invoice_no", t("ws22.pc.expensegrid.17")) + (tax ? t("ws22.pc.custody.62") : "") : t("ws22.pc.expense.24", { p: L("invoice_no", t("ws22.pc.expensegrid.17")) })}</Label><Input id="pc-inv" value={d.invoice_no} onChange={(e) => set("invoice_no", e.target.value)} />{H("invoice_no")}</div>,
+    invoice_date: <div key="invoice_date"><Label>{L("invoice_date", t("ws22.pc.expense.25"))}</Label><Input type="date" max={todayRiyadh()} value={d.invoice_date} onChange={(e) => set("invoice_date", e.target.value)} />{H("invoice_date")}</div>,
+    category: me.categories.length > 0 ? <div key="category"><Label>{L("category", t("ws22.mt.requests.23"))}</Label><select className={selectCls()} value={d.category_id} onChange={(e) => set("category_id", e.target.value)}><option value="">{t("ws22.pc.expense.26")}</option>{me.categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>{H("category")}</div> : null,
+    benefit_school: !own && benOptions.length > 1 ? <div key="benefit_school"><Label>{L("benefit_school", t("ws22.pc.expense.27"))}</Label><select className={selectCls()} value={ben} onChange={(e) => setBen(e.target.value)}><option value="">{t("ws22.pc.expense.28")}</option>{benOptions.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>{H("benefit_school")}</div> : null,
+    notes: <div key="notes" className="sm:col-span-2"><Label>{L("notes", t("ws22.mt.requests.222"))}{corrects ? t("ws22.pc.expense.29") : ""}</Label><Textarea rows={2} value={d.notes} onChange={(e) => set("notes", e.target.value)} />{H("notes")}</div>,
     lines: <div key="lines" className="space-y-2 sm:col-span-2">
-      <Label>{L("lines", "البنود")}</Label>{H("lines")}
+      <Label>{L("lines", t("ws22.pc.expense.30"))}</Label>{H("lines")}
       {lines.map((l, i) => (
         <div key={i} className="flex flex-wrap items-center gap-2">
-          <Input className="min-w-40 flex-1" placeholder="بيان البند" value={l.description} onChange={(e) => setLines(lines.map((x, j) => (j === i ? { ...x, description: e.target.value } : x)))} />
-          {need && <select aria-label={`بند الاحتياج ${i + 1}`} className={selectCls("w-full sm:w-48")} value={l.need_line_id ?? ""} onChange={(e) => setLines(lines.map((x, j) => (j === i ? { ...x, need_line_id: e.target.value } : x)))}>
-            <option value="">غير مرتبط بالاحتياج</option>{(need.lines as Row[]).map((n) => <option key={n.id} value={n.id}>{n.description} (متبقٍ {Number(n.remaining)})</option>)}</select>}
-          {need && l.need_line_id && <Input aria-label={`الكمية ${i + 1}`} className="w-20" inputMode="decimal" placeholder="الكمية" value={l.qty ?? ""} onChange={(e) => setLines(lines.map((x, j) => (j === i ? { ...x, qty: e.target.value } : x)))} />}
-          <Input className="w-28" inputMode="decimal" placeholder="المبلغ" value={l.amount} onChange={(e) => setLines(lines.map((x, j) => (j === i ? { ...x, amount: e.target.value } : x)))} />
-          {tax && <label className="flex items-center gap-1 text-xs"><input type="checkbox" checked={l.taxable} onChange={(e) => setLines(lines.map((x, j) => (j === i ? { ...x, taxable: e.target.checked } : x)))} /> خاضع</label>}
-          <span className="w-40 text-xs tabular-nums text-muted-foreground">{tax ? `ضريبة ${sar(preview[i]!.vat)} · ` : ""}{sar(preview[i]!.total)}</span>
-          {lines.length > 1 && <Button size="icon" variant="ghost" aria-label="حذف البند" onClick={() => setLines(lines.filter((_, j) => j !== i))}><Trash2 className="size-4" /></Button>}
+          <Input className="min-w-40 flex-1" placeholder={t("ws22.pc.expense.31")} value={l.description} onChange={(e) => setLines(lines.map((x, j) => (j === i ? { ...x, description: e.target.value } : x)))} />
+          {need && <select aria-label={t("ws22.pc.expense.32", { p: i + 1 })} className={selectCls("w-full sm:w-48")} value={l.need_line_id ?? ""} onChange={(e) => setLines(lines.map((x, j) => (j === i ? { ...x, need_line_id: e.target.value } : x)))}>
+            <option value="">{t("ws22.pc.expense.33")}</option>{(need.lines as Row[]).map((n) => <option key={n.id} value={n.id}>{t("ws22.pc.expense.34", { description: n.description, remaining: Number(n.remaining) })}</option>)}</select>}
+          {need && l.need_line_id && <Input aria-label={t("ws22.pc.expense.35", { p: i + 1 })} className="w-20" inputMode="decimal" placeholder={t("ws22.pc.expense.36")} value={l.qty ?? ""} onChange={(e) => setLines(lines.map((x, j) => (j === i ? { ...x, qty: e.target.value } : x)))} />}
+          <Input className="w-28" inputMode="decimal" placeholder={t("ws22.pc.archive.3")} value={l.amount} onChange={(e) => setLines(lines.map((x, j) => (j === i ? { ...x, amount: e.target.value } : x)))} />
+          {tax && <label className="flex items-center gap-1 text-xs"><input type="checkbox" checked={l.taxable} onChange={(e) => setLines(lines.map((x, j) => (j === i ? { ...x, taxable: e.target.checked } : x)))} /> {t("ws22.pc.expense.37")}</label>}
+          <span className="w-40 text-xs tabular-nums text-muted-foreground">{tax ? t("ws22.pc.expense.38", { vat: sar(preview[i]!.vat) }) : ""}{sar(preview[i]!.total)}</span>
+          {lines.length > 1 && <Button size="icon" variant="ghost" aria-label={t("ws22.mt.needpanel.19")} onClick={() => setLines(lines.filter((_, j) => j !== i))}><Trash2 className="size-4" /></Button>}
         </div>
       ))}
-      {lines.length < 50 && <Button size="sm" variant="outline" onClick={() => setLines([...lines, { description: "", amount: "", taxable: true }])}><Plus className="size-4" />بند</Button>}
-      <p className="rounded-lg bg-muted/50 p-2 text-sm tabular-nums">قبل الضريبة {sar(tot.net)} · الضريبة {sar(tot.vat)} · <b>الإجمالي {sar(tot.total)}</b> <span className="text-xs text-muted-foreground">(معاينة — يحسب الخادم القيمة النهائية)</span></p>
-      {corrects && <p className="text-xs text-muted-foreground">للتخفيض استخدم مبلغًا سالبًا (مثل −15).</p>}
+      {lines.length < 50 && <Button size="sm" variant="outline" onClick={() => setLines([...lines, { description: "", amount: "", taxable: true }])}><Plus className="size-4" />{t("ws22.mt.needpanel.20")}</Button>}
+      <p className="rounded-lg bg-muted/50 p-2 text-sm tabular-nums">{t("ws22.pc.expense.5")} {sar(tot.net)} {t("ws22.pc.expensegrid.31")} {sar(tot.vat)} · <b>{t("ws22.pc.expense.39", { total: sar(tot.total) })}</b> <span className="text-xs text-muted-foreground">{t("ws22.pc.expense.40")}</span></p>
+      {corrects && <p className="text-xs text-muted-foreground">{t("ws22.pc.expense.41")}</p>}
     </div>,
   };
   const threshold = me.settings?.purchase_request_above;
   return (
-    <FormCard wide title={initial ? `تعديل ${initial.ref}` : corrects ? `تصحيح المصروف ${corrects.ref}` : "تسجيل مصروف / فاتورة"} subtitle={form ? `نموذج الإدخال: الإصدار ${form.version}` : undefined}>
+    <FormCard wide title={initial ? t("ws22.pc.custody.42", { ref: initial.ref }) : corrects ? t("ws22.pc.expense.42", { ref: corrects.ref }) : t("ws22.pc.expense.43")} subtitle={form ? t("ws22.pc.expense.44", { version: form.version }) : undefined}>
       {!corrects && !initial?.corrects_id && (
         <div className="flex flex-wrap gap-4 text-sm">
-          <label className="flex items-center gap-1"><input type="radio" checked={!own} onChange={() => setOwn(false)} /> على عهدة</label>
-          <label className="flex items-center gap-1"><input type="radio" checked={own} onChange={() => setOwn(true)} /> من مال الموظف (مسار مستقل يحتاج اعتمادًا)</label>
+          <label className="flex items-center gap-1"><input type="radio" checked={!own} onChange={() => setOwn(false)} /> {t("ws22.pc.expensegrid.10")}</label>
+          <label className="flex items-center gap-1"><input type="radio" checked={own} onChange={() => setOwn(true)} /> {t("ws22.pc.expense.45")}</label>
         </div>
       )}
       <div className="grid gap-3 sm:grid-cols-2">
         {!own ? (
-          <div className="sm:col-span-2"><Label>العهدة</Label>
+          <div className="sm:col-span-2"><Label>{t("ws22.pc.expensegrid.12")}</Label>
             <select className={selectCls()} value={custody} disabled={!!corrects || !!initial} onChange={(e) => setCustody(e.target.value)}>
-              <option value="">— اختر —</option>{(custodies.data ?? []).map((c) => <option key={c.id} value={c.id}>{c.ref} · {c.holder} · المتاح {sar(c.bal.available)}</option>)}
+              <option value="">{t("ws22.pc.expensegrid.13")}</option>{(custodies.data ?? []).map((c) => <option key={c.id} value={c.id}>{t("ws22.pc.expensegrid.14", { ref: c.ref, holder: c.holder, available: sar(c.bal.available) })}</option>)}
             </select>
-            {sel && <p className="mt-1 text-xs text-muted-foreground">المتاح الآن: {sar(sel.bal.available)}</p>}
+            {sel && <p className="mt-1 text-xs text-muted-foreground">{t("ws22.pc.expense.46", { available: sar(sel.bal.available) })}</p>}
           </div>
         ) : (
-          <div><Label>الفرع</Label><select className={selectCls()} value={school} onChange={(e) => setSchool(e.target.value)}>{ownSchools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></div>
+          <div><Label>{t("ws22.mt.requests.22")}</Label><select className={selectCls()} value={school} onChange={(e) => setSchool(e.target.value)}>{ownSchools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></div>
         )}
         {core.filter((c) => !c.hidden).map((c) => blocks[c.key] ?? null)}
         {custom.map((f) => (
           <div key={f.key} className={f.type === "longtext" ? "sm:col-span-2" : ""}>
             <Label>{f.label}{f.required ? " *" : ""}</Label>
             {f.type === "longtext" ? <Textarea rows={2} value={answers[f.key] ?? ""} onChange={(e) => setAnswers({ ...answers, [f.key]: e.target.value })} />
-              : f.type === "choice" ? <select className={selectCls()} value={answers[f.key] ?? ""} onChange={(e) => setAnswers({ ...answers, [f.key]: e.target.value })}><option value="">— اختر —</option>{(f.options as string[]).map((o) => <option key={o} value={o}>{o}</option>)}</select>
-              : f.type === "file" ? (initial?.files?.length ? <select className={selectCls()} value={answers[f.key] ?? ""} onChange={(e) => setAnswers({ ...answers, [f.key]: e.target.value })}><option value="">— اختر من المرفقات —</option>{(initial.files as Row[]).map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select>
-                : <p className="text-xs text-muted-foreground">احفظ ثم ارفع الملف ضمن المرفقات واختره هنا عند التعديل.</p>)
+              : f.type === "choice" ? <select className={selectCls()} value={answers[f.key] ?? ""} onChange={(e) => setAnswers({ ...answers, [f.key]: e.target.value })}><option value="">{t("ws22.pc.expensegrid.13")}</option>{(f.options as string[]).map((o) => <option key={o} value={o}>{o}</option>)}</select>
+              : f.type === "file" ? (initial?.files?.length ? <select className={selectCls()} value={answers[f.key] ?? ""} onChange={(e) => setAnswers({ ...answers, [f.key]: e.target.value })}><option value="">{t("ws22.pc.expense.47")}</option>{(initial.files as Row[]).map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select>
+                : <p className="text-xs text-muted-foreground">{t("ws22.pc.expense.48")}</p>)
               : <Input type={f.type === "date" ? "date" : "text"} inputMode={f.type === "number" ? "decimal" : undefined} value={answers[f.key] ?? ""} onChange={(e) => setAnswers({ ...answers, [f.key]: e.target.value })} />}
             {f.help && <p className="mt-0.5 text-xs text-muted-foreground">{f.help}</p>}
           </div>
         ))}
         {!corrects && (needs.data?.length ?? 0) > 0 && (
-          <div className="sm:col-span-2"><Label>طلب احتياج مسند إليك</Label>
-            <select className={selectCls()} value={need ? pr : ""} onChange={(e) => { setPr(e.target.value); setPrefilled(false); }}><option value="">بدون</option>{(needs.data ?? []).map((r) => <option key={r.id} value={r.id}>{r.ref} · {r.purpose} · {r.school}</option>)}</select>
-            {need && <p className="mt-1 text-xs text-muted-foreground">اربط كل بند ببند الاحتياج وكميته؛ يمكن تنفيذ الطلب على أكثر من فاتورة، ولا تتجاوز الكمية المتبقي.</p>}
+          <div className="sm:col-span-2"><Label>{t("ws22.pc.expense.49")}</Label>
+            <select className={selectCls()} value={need ? pr : ""} onChange={(e) => { setPr(e.target.value); setPrefilled(false); }}><option value="">{t("ws22.pc.expense.26")}</option>{(needs.data ?? []).map((r) => <option key={r.id} value={r.id}>{r.ref} · {r.purpose} · {r.school}</option>)}</select>
+            {need && <p className="mt-1 text-xs text-muted-foreground">{t("ws22.pc.expense.50")}</p>}
           </div>
         )}
         {!corrects && !need && (purchases.data?.length ?? 0) > 0 && (
-          <div className="sm:col-span-2"><Label>طلب شراء مسبق معتمد{threshold ? ` (إلزامي فوق ${sar(threshold)})` : " (اختياري)"}</Label>
-            <select className={selectCls()} value={need ? "" : pr} onChange={(e) => setPr(e.target.value)}><option value="">بدون</option>{(purchases.data ?? []).map((r) => <option key={r.id} value={r.id}>{r.ref} · {r.purpose} · {sar(r.amount)}</option>)}</select>
+          <div className="sm:col-span-2"><Label>{t("ws22.pc.expense.51")}{threshold ? t("ws22.pc.expense.52", { threshold: sar(threshold) }) : t("ws22.pc.expense.53")}</Label>
+            <select className={selectCls()} value={need ? "" : pr} onChange={(e) => setPr(e.target.value)}><option value="">{t("ws22.pc.expense.26")}</option>{(purchases.data ?? []).map((r) => <option key={r.id} value={r.id}>{r.ref} · {r.purpose} · {sar(r.amount)}</option>)}</select>
           </div>
         )}
-        {!corrects && threshold && !(purchases.data?.length) && <p className="text-xs text-muted-foreground sm:col-span-2">المصروف فوق {sar(threshold)} يحتاج طلب شراء مسبق معتمد.</p>}
-        <p className="text-xs text-muted-foreground sm:col-span-2">مرفق الفاتورة اختياري؛ يمكنك رفعه بعد الحفظ من قسم المرفقات.</p>
+        {!corrects && threshold && !(purchases.data?.length) && <p className="text-xs text-muted-foreground sm:col-span-2">{t("ws22.pc.expense.54", { threshold: sar(threshold) })}</p>}
+        <p className="text-xs text-muted-foreground sm:col-span-2">{t("ws22.pc.expense.55")}</p>
       </div>
-      <FormActions><Button disabled={busy || (!own && !custody)} onClick={() => void save()}>حفظ</Button><Button variant="ghost" onClick={onCancel}>إلغاء</Button></FormActions>
+      <FormActions><Button disabled={busy || (!own && !custody)} onClick={() => void save()}>{t("ws22.mt.requests.223")}</Button><Button variant="ghost" onClick={onCancel}>{t("ws22.mt.needpanel.23")}</Button></FormActions>
     </FormCard>
   );
 }
 
 function RefundBox({ e, onChange }: { e: Row; onChange: () => void }) {
+  const t = useT();
   const [amount, setAmount] = useState("");
   const [reason, setReason] = useState("");
   const [key, setKey] = useState(() => crypto.randomUUID());
   return (
     <div className="flex flex-wrap items-end gap-2 rounded-2xl border border-primary/30 bg-primary/5 p-4">
-      <div><Label>مبلغ الاسترداد</Label><Input className="w-28" inputMode="decimal" value={amount} onChange={(x) => setAmount(x.target.value)} /></div>
-      <div className="flex-1"><Label>السبب</Label><Input value={reason} onChange={(x) => setReason(x.target.value)} placeholder="إرجاع صنف، خصم لاحق…" /></div>
-      <Button size="sm" onClick={async () => { if (await run(db.rpc("pc_refund_create", { _expense: e.id, _amount: Number(amount), _reason: reason, _key: key }), "سُجّل طلب الاسترداد — لا يرفع الرصيد قبل التأكيد")) { setAmount(""); setReason(""); setKey(crypto.randomUUID()); onChange(); } }}>طلب استرداد</Button>
+      <div><Label>{t("ws22.pc.expense.56")}</Label><Input className="w-28" inputMode="decimal" value={amount} onChange={(x) => setAmount(x.target.value)} /></div>
+      <div className="flex-1"><Label>{t("ws22.pc.expense.57")}</Label><Input value={reason} onChange={(x) => setReason(x.target.value)} placeholder={t("ws22.pc.expense.58")} /></div>
+      <Button size="sm" onClick={async () => { if (await run(db.rpc("pc_refund_create", { _expense: e.id, _amount: Number(amount), _reason: reason, _key: key }), t("ws22.pc.expense.60"))) { setAmount(""); setReason(""); setKey(crypto.randomUUID()); onChange(); } }}>{t("ws22.pc.expense.59")}</Button>
     </div>
   );
 }
 
 export function ExpenseDetail({ id, me, back, openCustody, openExpense }: { id: string; me: PcMe; back: () => void; openCustody: (id: string) => void; openExpense: (id: string) => void }) {
+  const t = useT();
   const q = useQuery({ queryKey: ["pc-expense", id], queryFn: async () => { const { data, error } = await db.rpc("pc_expense_get", { _id: id }); if (error) throw error; return data as Row; } });
   const [mode, setMode] = useState<"" | "edit" | "correct" | "refund">("");
   const inv = useInvalidate();
@@ -262,66 +267,66 @@ export function ExpenseDetail({ id, me, back, openCustody, openExpense }: { id: 
     if (await run(db.rpc("pc_expense_action", { _id: e.id, _action: action, _rev: e.rev, _reason: reason }), msg)) inv();
   };
   async function approve() {
-    if (await ask(`اعتماد ${sar(e.total)}؟ سيُخصم من رصيد العهدة مرة واحدة.`)) await act("approve", "اعتُمد المصروف");
+    if (await ask(t("ws22.pc.expense.61", { total: sar(e.total) }))) await act("approve", t("ws22.pc.expense.62"));
   }
   return (
     <div className="space-y-4">
-      <BackLink onClick={back} label="الفواتير" />
-      <DetailHeader refText={<>{e.ref}{e.corrects_id ? " · تصحيح" : ""}</>} title={e.description} status={<Pill tone={TONE[e.status] ?? "muted"}>{E_STATUS[e.status]}</Pill>}
+      <BackLink onClick={back} label={t("ws22.pc.expense.63")} />
+      <DetailHeader refText={<>{e.ref}{e.corrects_id ? t("ws22.pc.expense.64") : ""}</>} title={e.description} status={<Pill tone={TONE[e.status] ?? "muted"}>{E_STATUS[e.status]}</Pill>}
         facts={[
-          ["المورد", e.supplier], ["رقم الفاتورة", e.invoice_no ? <span key="inv"><bdi dir="ltr">{e.invoice_no}</bdi>{e.invoice_date ? <> · <bdi>{day(e.invoice_date)}</bdi></> : null}</span> : "—"], ["تاريخ الشراء", day(e.purchase_date)],
-          ["الإجمالي", <b key="t" className="tabular-nums">{sar(e.total)}</b>],
-          ["العهدة", e.custody_id ? <button key="c" className="text-primary" onClick={() => openCustody(e.custody_id)}>{e.custody_ref} ({e.holder})</button> : "من مال الموظف"],
-          ["المسجِّل", e.creator], ["الفرع المستفيد", e.benefit_school], ...(e.category ? [["التصنيف", e.category] as [string, React.ReactNode]] : []),
+          [t("ws22.pc.expensegrid.16"), e.supplier], [t("ws22.pc.expensegrid.17"), e.invoice_no ? <span key="inv"><bdi dir="ltr">{e.invoice_no}</bdi>{e.invoice_date ? <> · <bdi>{day(e.invoice_date)}</bdi></> : null}</span> : "—"], [t("ws22.pc.expense.3"), day(e.purchase_date)],
+          [t("ws22.pc.branchoverview.10"), <b key="t" className="tabular-nums">{sar(e.total)}</b>],
+          [t("ws22.pc.expensegrid.12"), e.custody_id ? <button key="c" className="text-primary" onClick={() => openCustody(e.custody_id)}>{e.custody_ref} ({e.holder})</button> : t("ws22.pc.expensegrid.11")],
+          [t("ws22.pc.expense.4"), e.creator], [t("ws22.pc.expense.27"), e.benefit_school], ...(e.category ? [[t("ws22.mt.requests.23"), e.category] as [string, React.ReactNode]] : []),
         ]}
         actions={<>
-          {e.can.edit && <><Button size="sm" variant="outline" onClick={() => setMode("edit")}>تعديل</Button><Button size="sm" onClick={() => void act("submit", "أُرسل للمراجعة")}>إرسال للمراجعة</Button></>}
-          {e.can.review && <Button size="sm" variant="outline" onClick={() => void act("review", "بدأت المراجعة")}>بدء المراجعة</Button>}
-          {e.can.decide && <Button size="sm" onClick={() => void approve()}>اعتماد</Button>}
-          {e.can.return && <Button size="sm" variant="outline" onClick={() => void act("return", "أُعيد للاستكمال", "ما المطلوب استكماله؟")}>إعادة للاستكمال</Button>}
-          {e.can.decide && <Button size="sm" variant="destructive" onClick={() => void act("reject", "رُفض", "سبب الرفض")}>رفض</Button>}
-          {e.can.edit && <Button size="sm" variant="ghost" onClick={() => void act("cancel", "أُلغي", "سبب الإلغاء")}>إلغاء</Button>}
-          {e.can.correct && <Button size="sm" variant="outline" onClick={() => setMode("correct")}>قيد تصحيح</Button>}
-          {e.can.refund && <Button size="sm" variant="outline" onClick={() => setMode(mode === "refund" ? "" : "refund")}>استرداد</Button>}
+          {e.can.edit && <><Button size="sm" variant="outline" onClick={() => setMode("edit")}>{t("ws22.mt.requests.198")}</Button><Button size="sm" onClick={() => void act("submit", t("ws22.pc.expense.66"))}>{t("ws22.pc.expense.65")}</Button></>}
+          {e.can.review && <Button size="sm" variant="outline" onClick={() => void act("review", t("ws22.pc.expense.68"))}>{t("ws22.pc.expense.67")}</Button>}
+          {e.can.decide && <Button size="sm" onClick={() => void approve()}>{t("ws22.pc.custody.89")}</Button>}
+          {e.can.return && <Button size="sm" variant="outline" onClick={() => void act("return", t("ws22.mt.requests.131"), t("ws22.pc.expense.69"))}>{t("ws22.mt.shared.32")}</Button>}
+          {e.can.decide && <Button size="sm" variant="destructive" onClick={() => void act("reject", t("ws22.pc.expense.70"), t("ws22.pc.expense.71"))}>{t("ws22.pc.custody.91")}</Button>}
+          {e.can.edit && <Button size="sm" variant="ghost" onClick={() => void act("cancel", t("ws22.pc.expense.72"), t("ws22.pc.expense.73"))}>{t("ws22.mt.needpanel.23")}</Button>}
+          {e.can.correct && <Button size="sm" variant="outline" onClick={() => setMode("correct")}>{t("ws22.pc.expense.74")}</Button>}
+          {e.can.refund && <Button size="sm" variant="outline" onClick={() => setMode(mode === "refund" ? "" : "refund")}>{t("ws22.pc.expense.75")}</Button>}
         </>}>
         <div className="space-y-1 text-sm empty:hidden">
-          {e.corrects_id && <p><button className="text-primary" onClick={() => openExpense(e.corrects_id)}>المصروف الأصلي</button></p>}
-          {e.notes && <p>ملاحظات: {e.notes}</p>}
+          {e.corrects_id && <p><button className="text-primary" onClick={() => openExpense(e.corrects_id)}>{t("ws22.pc.expense.76")}</button></p>}
+          {e.notes && <p>{t("ws22.pc.expense.77", { notes: e.notes })}</p>}
           <CustomValues e={e} />
-          {e.no_attachment_reason && <p className="text-muted-foreground">ملاحظة سابقة عن المرفق: {e.no_attachment_reason}</p>}
-          {e.decision_reason && <p className="text-muted-foreground">سبب القرار: {e.decision_reason}</p>}
-          {e.dup_ref && <p className="rounded-lg bg-destructive/10 px-3 py-2 text-destructive">تنبيه: المورد ورقم الفاتورة يطابقان {e.dup_ref} — لا يُعتمد مكرر.</p>}
+          {e.no_attachment_reason && <p className="text-muted-foreground">{t("ws22.pc.expense.78", { no_attachment_reason: e.no_attachment_reason })}</p>}
+          {e.decision_reason && <p className="text-muted-foreground">{t("ws22.pc.expense.79", { decision_reason: e.decision_reason })}</p>}
+          {e.dup_ref && <p className="rounded-lg bg-destructive/10 px-3 py-2 text-destructive">{t("ws22.pc.expense.80", { dup_ref: e.dup_ref })}</p>}
         </div>
       </DetailHeader>
       {mode === "refund" && <RefundBox e={e} onChange={() => { setMode(""); inv(); }} />}
-      <Panel title="بنود الفاتورة" count={(e.lines as Row[]).length} flush>
+      <Panel title={t("ws22.pc.expense.81")} count={(e.lines as Row[]).length} flush>
         <div className="overflow-x-auto"><table className="w-full text-sm">
-          <thead className={THEAD}><tr>{["#", "البند", "خاضع"].map((h) => <th key={h} className={TH}>{h}</th>)}{["قبل الضريبة", "الضريبة", "الإجمالي"].map((h) => <th key={h} className={THN}>{h}</th>)}</tr></thead>
+          <thead className={THEAD}><tr>{["#", t("ws22.pc.expense.82"), t("ws22.pc.expense.37")].map((h) => <th key={h} className={TH}>{h}</th>)}{[t("ws22.pc.expense.5"), t("ws22.pc.expensegrid.19"), t("ws22.pc.branchoverview.10")].map((h) => <th key={h} className={THN}>{h}</th>)}</tr></thead>
           <tbody>
-            {(e.lines as Row[]).map((l) => <tr key={l.id} className={TR}><td className={TD}>{l.ord}</td><td className={TD}>{l.description}</td><td className={TD}>{l.taxable && e.tax_invoice ? "نعم" : "لا"}</td><td className={TDN}>{sar(l.net)}</td><td className={TDN}>{sar(l.vat)}</td><td className={TDN}>{sar(l.total)}</td></tr>)}
+            {(e.lines as Row[]).map((l) => <tr key={l.id} className={TR}><td className={TD}>{l.ord}</td><td className={TD}>{l.description}</td><td className={TD}>{l.taxable && e.tax_invoice ? t("ws22.pc.expense.83") : t("ws22.pc.expense.84")}</td><td className={TDN}>{sar(l.net)}</td><td className={TDN}>{sar(l.vat)}</td><td className={TDN}>{sar(l.total)}</td></tr>)}
           </tbody>
-          <tfoot className={TFOOT}><tr><td className={TD} colSpan={3}>الإجمالي{e.tax_invoice ? ` (ضريبة ${Number(e.vat_rate)}% ${e.vat_inclusive ? "شاملة" : "مضافة"})` : ""}</td><td className={TDN}>{sar(e.net)}</td><td className={TDN}>{sar(e.vat)}</td><td className={TDN}>{sar(e.total)}</td></tr></tfoot>
+          <tfoot className={TFOOT}><tr><td className={TD} colSpan={3}>{t("ws22.pc.branchoverview.10")}{e.tax_invoice ? t("ws22.pc.expense.87", { vat_rate: Number(e.vat_rate), vat_inclusive: e.vat_inclusive ? t("ws22.pc.expense.85") : t("ws22.pc.expense.86") }) : ""}</td><td className={TDN}>{sar(e.net)}</td><td className={TDN}>{sar(e.vat)}</td><td className={TDN}>{sar(e.total)}</td></tr></tfoot>
         </table></div>
       </Panel>
-      <Panel title="الفاتورة والمرفقات" count={(e.files as Row[]).length}>
+      <Panel title={t("ws22.pc.expense.88")} count={(e.files as Row[]).length}>
         <div className="space-y-2">
-        <FileList files={files(e.files)} onRemove={e.can.edit ? async (f) => { if (await run(db.rpc("pc_file_remove", { _file: f["id"] }), "أُزيل الملف")) inv(); } : undefined} />
-        {!e.files.length && <p className="text-sm text-muted-foreground">لا مرفقات.</p>}
-        {e.can.edit && <Uploader label="إرفاق الفاتورة" create={async (f) => { const { data, error } = await db.rpc("create_pc_file", { _entity: "expense", _id: e.id, _name: f.name, _mime: f.type, _size: f.size }); if (error) throw error; return data[0]; }} release={(fid) => db.rpc("pc_file_remove", { _file: fid })} onDone={inv} />}
+        <FileList files={files(e.files)} onRemove={e.can.edit ? async (f) => { if (await run(db.rpc("pc_file_remove", { _file: f["id"] }), t("ws22.mt.requests.170"))) inv(); } : undefined} />
+        {!e.files.length && <p className="text-sm text-muted-foreground">{t("ws22.mt.requests.171")}</p>}
+        {e.can.edit && <Uploader label={t("ws22.pc.expense.89")} create={async (f) => { const { data, error } = await db.rpc("create_pc_file", { _entity: "expense", _id: e.id, _name: f.name, _mime: f.type, _size: f.size }); if (error) throw error; return data[0]; }} release={(fid) => db.rpc("pc_file_remove", { _file: fid })} onDone={inv} />}
         </div>
       </Panel>
-      {e.corrections.length > 0 && <Panel title="قيود التصحيح" count={e.corrections.length}><div className="space-y-1">{(e.corrections as Row[]).map((x) => <button key={x.id} className="block text-sm text-primary" onClick={() => openExpense(x.id)}>{x.ref} · {sar(x.total)} · {E_STATUS[x.status]}</button>)}</div></Panel>}
+      {e.corrections.length > 0 && <Panel title={t("ws22.pc.expense.90")} count={e.corrections.length}><div className="space-y-1">{(e.corrections as Row[]).map((x) => <button key={x.id} className="block text-sm text-primary" onClick={() => openExpense(x.id)}>{x.ref} · {sar(x.total)} · {E_STATUS[x.status]}</button>)}</div></Panel>}
       {e.refunds.length > 0 && (
-        <Panel title="الاستردادات" count={e.refunds.length}><div className="space-y-2">
+        <Panel title={t("ws22.pc.custody.4")} count={e.refunds.length}><div className="space-y-2">
           {(e.refunds as Row[]).map((r) => (
             <div key={r.id} className="space-y-2 rounded-xl border bg-card p-3 text-sm">
               <div className="flex flex-wrap items-center gap-2"><b className="tabular-nums">{sar(r.amount)}</b><span>{r.reason}</span><span className="text-muted-foreground">— {r.by} · {fmt(r.at)}</span>
-                <Pill tone={r.status === "collected" ? "ok" : r.status === "rejected" ? "bad" : "warn"}>{r.status === "collected" ? "مُستلم" : r.status === "rejected" ? "مرفوض" : "بانتظار التأكيد"}</Pill></div>
+                <Pill tone={r.status === "collected" ? "ok" : r.status === "rejected" ? "bad" : "warn"}>{r.status === "collected" ? t("ws22.pc.expense.91") : r.status === "rejected" ? t("ws22.pc.custody.110") : t("ws22.pc.expense.92")}</Pill></div>
               <FileList files={files(r.files)} />
-              {r.status === "pending" && (r.created_by === me.me || r.can_decide) && <Uploader label="إرفاق سند الاسترداد" create={async (f) => { const { data, error } = await db.rpc("create_pc_file", { _entity: "refund", _id: r.id, _name: f.name, _mime: f.type, _size: f.size }); if (error) throw error; return data[0]; }} release={(fid) => db.rpc("pc_file_remove", { _file: fid })} onDone={inv} />}
+              {r.status === "pending" && (r.created_by === me.me || r.can_decide) && <Uploader label={t("ws22.pc.expense.93")} create={async (f) => { const { data, error } = await db.rpc("create_pc_file", { _entity: "refund", _id: r.id, _name: f.name, _mime: f.type, _size: f.size }); if (error) throw error; return data[0]; }} release={(fid) => db.rpc("pc_file_remove", { _file: fid })} onDone={inv} />}
               {r.can_decide && <div className="flex gap-2">
-                <Button size="sm" onClick={async () => { if (await run(db.rpc("pc_refund_decide", { _id: r.id, _collect: true, _reason: null }), "تأكد الاسترداد وأُضيف للرصيد")) inv(); }}>تأكيد الاستلام</Button>
-                <Button size="sm" variant="outline" onClick={async () => { const why = await askText("سبب الرفض", { required: true }); if (why && (await run(db.rpc("pc_refund_decide", { _id: r.id, _collect: false, _reason: why }), "رُفض"))) inv(); }}>رفض</Button>
+                <Button size="sm" onClick={async () => { if (await run(db.rpc("pc_refund_decide", { _id: r.id, _collect: true, _reason: null }), t("ws22.pc.expense.95"))) inv(); }}>{t("ws22.pc.expense.94")}</Button>
+                <Button size="sm" variant="outline" onClick={async () => { const why = await askText(t("ws22.pc.expense.71"), { required: true }); if (why && (await run(db.rpc("pc_refund_decide", { _id: r.id, _collect: false, _reason: why }), t("ws22.pc.expense.70")))) inv(); }}>{t("ws22.pc.custody.91")}</Button>
               </div>}
             </div>
           ))}
@@ -333,15 +338,16 @@ export function ExpenseDetail({ id, me, back, openCustody, openExpense }: { id: 
 }
 
 function CustomValues({ e }: { e: Row }) {
+  const t = useT();
   const forms = usePcForms(e.org_id);
   const f = forms.data?.versions.find((v) => v.id === e.form_id);
   if (!f) return null;
   const vals = (f.fields as Row[]).filter((x) => e.custom?.[x.key]);
   return (
     <div className="text-sm">
-      <span className="text-xs text-muted-foreground">نموذج الإصدار {f.version}</span>
-      {vals.map((x) => <p key={x.key}>{x.label}: {x.type === "file" ? ((e.files as Row[]).find((y) => y.id === e.custom[x.key])?.name ?? "ملف") : e.custom[x.key]}</p>)}
-      {e.purchase_request_id && <p className="text-xs text-muted-foreground">مرتبط بطلب شراء مسبق</p>}
+      <span className="text-xs text-muted-foreground">{t("ws22.pc.expense.96", { version: f.version })}</span>
+      {vals.map((x) => <p key={x.key}>{x.label}: {x.type === "file" ? ((e.files as Row[]).find((y) => y.id === e.custom[x.key])?.name ?? t("ws22.pc.expense.97")) : e.custom[x.key]}</p>)}
+      {e.purchase_request_id && <p className="text-xs text-muted-foreground">{t("ws22.pc.expense.98")}</p>}
     </div>
   );
 }
