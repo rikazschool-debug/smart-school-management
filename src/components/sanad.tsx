@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Bot, Loader2, Send, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { tl } from "@/i18n";
+import { tl, useLang } from "@/i18n";
 import { askSanad } from "@/lib/sanad.functions";
 
 type Msg = { role: "user" | "model"; text: string };
@@ -31,6 +31,7 @@ const SUGGEST: Record<string, string[]> = {
 };
 
 export function Sanad({ schoolId, role, roleLabel }: { schoolId: string | null; role: string; roleLabel: string }) {
+  useLang(); // re-render when the language changes so the button label follows
   const ask = useServerFn(askSanad);
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([]);
