@@ -1,3 +1,4 @@
+import { tl } from "@/i18n";
 // One gradebook (course × period): teacher entry, review, approval, publishing, exceptions, homework link, import.
 // Every action is a gb_* RPC; the server re-checks role, assignment, status and entry window. The UI only explains.
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -320,7 +321,7 @@ function ImportReview({ imp, busy, onCancel, onConfirm, school, label }: { imp: 
         : imp.diff.length > 0 && <div className="mb-2 max-h-60 overflow-auto rounded border"><table className="w-full text-xs"><thead className="bg-muted/50"><tr>{["الطالب", "البند", "الحالي", "الجديد"].map((h) => <th key={h} className="px-2 py-1 text-start">{h}</th>)}</tr></thead>
           <tbody>{imp.diff.map((d, i) => <tr key={i} className="border-t" data-testid="import-diff"><td className="px-2 py-1">{d[0]}</td><td className="px-2">{d[1]}</td><td className="px-2 text-muted-foreground">{d[2]}</td><td className="px-2 font-semibold">{d[3]}</td></tr>)}</tbody></table></div>}
       <div className="flex flex-wrap gap-2">
-        {bad && <Button size="sm" variant="outline" onClick={() => exportXlsx({ title: `أخطاء استيراد — ${label}`, school, filters: [imp.name] }, ["السطر", "الطالب", "البند/الخلية", "الخطأ"], imp.errors.map((e) => [e.line || "—", e.student, e.item, e.message]))}><FileDown className="size-4" />تنزيل تقرير الأخطاء</Button>}
+        {bad && <Button size="sm" variant="outline" onClick={() => exportXlsx({ title: `أخطاء استيراد — ${label}`, school, filters: [imp.name] }, ["السطر", "الطالب", "البند/الخلية", "الخطأ"], imp.errors.map((e) => [e.line || "—", e.student, e.item, e.message]))}><FileDown className="size-4" />{tl("تنزيل تقرير الأخطاء")}</Button>}
         {!bad && <Button size="sm" disabled={busy || !imp.diff.length} onClick={onConfirm}>{busy ? "جارٍ الاستيراد…" : `تأكيد استيراد ${imp.diff.length} خانة`}</Button>}
         <Button size="sm" variant="ghost" onClick={onCancel}>إغلاق</Button>
       </div>

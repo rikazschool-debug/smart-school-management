@@ -1,3 +1,4 @@
+import { tl } from "@/i18n";
 // Excel template import (students / teachers): download template → upload → validate → preview → import → per-row results.
 // Writes go through the RLS-bound client row by row, so permissions, school scope and section capacity stay server-enforced.
 import { useState } from "react";
@@ -183,7 +184,7 @@ export function ImportButton({ kind, schoolId }: { kind: ImportKind; schoolId: s
             <li>{kind === "teachers" ? "إضافة ملف المعلم لا تنشئ حسابًا أو دورًا؛ الدعوة للدخول يرسلها مالك المؤسسة." : "التسكين يخضع لسعة الشعبة؛ تُرفض الزيادة ويُضاف الطالب دون تسكين."}</li>
           </ol>
           <div className="flex flex-wrap gap-2">
-            <Button variant="outline" size="sm" onClick={() => downloadTemplate(kind)}>تنزيل القالب</Button>
+            <Button variant="outline" size="sm" onClick={() => downloadTemplate(kind)}>{tl("تنزيل القالب")}</Button>
             <label className="inline-flex cursor-pointer items-center rounded-md border bg-background px-3 py-1.5 text-sm hover:bg-muted">
               اختيار ملف .xlsx
               <input type="file" accept=".xlsx,.xls" className="sr-only" aria-label="ملف الاستيراد" disabled={busy} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void onFile(f); }} />
@@ -208,7 +209,7 @@ export function ImportButton({ kind, schoolId }: { kind: ImportKind; schoolId: s
             <div className="space-y-2">
               <p className="text-sm">النتيجة: <span className="text-primary">{results.filter((r) => r.ok).length} ناجح</span> · <span className="text-destructive">{results.filter((r) => !r.ok).length} مرفوض</span></p>
               <ul className="max-h-60 space-y-1 overflow-auto text-xs">{results.map((r) => <li key={r.line} className={r.ok ? "" : "text-destructive"}>السطر {r.line} — {r.name}: {r.msg}</li>)}</ul>
-              <div className="flex gap-2"><Button variant="outline" size="sm" onClick={downloadReport}>تنزيل تقرير النتائج</Button><Button size="sm" onClick={reset}>دفعة جديدة</Button></div>
+              <div className="flex gap-2"><Button variant="outline" size="sm" onClick={downloadReport}>{tl("تنزيل تقرير النتائج")}</Button><Button size="sm" onClick={reset}>{tl("دفعة جديدة")}</Button></div>
             </div>
           )}
         </DialogContent>
