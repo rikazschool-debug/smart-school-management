@@ -1,15 +1,16 @@
 import { Link } from "@tanstack/react-router";
 import { CalendarCheck, ScanLine } from "lucide-react";
+import { tr, useT } from "@/i18n";
 
 /** One «المواظبة والاستئذان» section: switches between the daily/attendance page and the gate/scan page (same pages, same permissions). */
-export function AttHubNav({ current, station }: { current: "main" | "station"; station: boolean }) {
+export function AttHubNav({ current, station }: { current: "main" | "station"; station: boolean }) { useT();
   if (!station) return null;
   const items = [
-    { k: "main" as const, to: "/app/attendance" as const, icon: CalendarCheck, title: "الحضور والمواظبة والاستئذان", desc: "لوحة اليوم، الاستلام والاستئذان، السجلات والمتابعة" },
-    { k: "station" as const, to: "/app/attendance-station" as const, icon: ScanLine, title: "المسح والبوابة والنداء", desc: "تسجيل الحضور بالبطاقة، حركة البوابة، طابور النداء" },
+    { k: "main" as const, to: "/app/attendance" as const, icon: CalendarCheck, title: tr("w27.0379"), desc: tr("w27.0380") },
+    { k: "station" as const, to: "/app/attendance-station" as const, icon: ScanLine, title: tr("w27.0381"), desc: tr("w27.0382") },
   ];
   return (
-    <nav aria-label="أقسام المواظبة والاستئذان" className="mb-5 grid gap-3 sm:grid-cols-2">
+    <nav aria-label={tr("w27.0383")} className="mb-5 grid gap-3 sm:grid-cols-2">
       {items.map((i) => {
         const on = i.k === current;
         return (

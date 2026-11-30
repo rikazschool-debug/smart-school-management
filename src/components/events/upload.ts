@@ -3,6 +3,7 @@
 import { db } from "@/components/crud-page";
 import { arabicError } from "@/lib/session";
 import { preparePublicFile, prepareTrackFile } from "@/lib/events-public.functions";
+import { tr } from "@/i18n";
 
 export type Slot = { id: string; path: string; token?: string };
 export type Uploader = (fieldId: string, file: File, onProgress: (pct: number) => void) => Promise<{ id: string }>;
@@ -16,8 +17,8 @@ function xhr(method: string, url: string, file: File, headers: Record<string, st
     x.open(method, url);
     for (const [k, v] of Object.entries(headers)) x.setRequestHeader(k, v);
     x.upload.onprogress = (e) => { if (e.lengthComputable) onProgress(Math.round((e.loaded / e.total) * 100)); };
-    x.onload = () => (x.status >= 200 && x.status < 300 ? resolve() : reject(new Error("تعذر رفع الملف؛ أعد المحاولة.")));
-    x.onerror = () => reject(new Error("انقطع الاتصال أثناء الرفع؛ أعد المحاولة."));
+    x.onload = () => (x.status >= 200 && x.status < 300 ? resolve() : reject(new Error(tr("w27.1135"))));
+    x.onerror = () => reject(new Error(tr("w27.1136")));
     x.send(file);
   });
 }
@@ -27,8 +28,8 @@ const signedPut = (s: Slot, file: File, p: (n: number) => void) =>
     { "Content-Type": file.type || "application/octet-stream", "x-upsert": "false" }, p);
 
 function fail(r: Record<string, unknown>): never {
-  const m: Record<string, string> = { rate: "محاولات رفع كثيرة؛ انتظر قليلًا.", closed: "التسجيل غير متاح الآن.", invalid: "الملف غير مقبول." };
-  throw new Error(String(r["message"] ?? m[String(r["error"])] ?? "تعذر تجهيز الرفع."));
+  const m: Record<string, string> = { rate: tr("w27.1137"), closed: tr("w27.1138"), invalid: tr("w27.1139") };
+  throw new Error(String(r["message"] ?? m[String(r["error"])] ?? tr("w27.1140")));
 }
 
 /** Public registration form (no account): the slot is bound to this form fill (clientKey). */

@@ -10,6 +10,8 @@ import { rpc } from "@/components/hr/shared";
 import { EXEC_STATUS, MEETING_STATUS, Pill, TASK_STATUS, dayName, hm, riyadhToday } from "@/components/admin/shared";
 import { arabicError } from "@/lib/session";
 import type { Kind } from "@/components/events/shared";
+import { tr, useT, localeOf } from "@/i18n";
+import { lazyT } from "@/i18n/ws27";
 
 /**
  * One calendar inside «الفعاليات ← الملخص والتقويم»: event sessions (evt_calendar, filtered by _evt_ok)
@@ -21,18 +23,18 @@ type Row = any;
 export type CalKind = Kind | "task" | "decision" | "duty" | "meeting";
 export type CalItem = { key: string; kind: CalKind; id: string; title: string; day: string; start: string | null; end: string | null; status: string; school?: string | null; link?: string | null; session?: string | null };
 
-export const CAL_KIND: Record<CalKind, { label: string; cls: string; tone: "muted" | "warn" | "ok" | "bad" }> = {
-  trip: { label: "رحلة", cls: "bg-primary/15", tone: "ok" },
-  general: { label: "فعالية", cls: "bg-warning/20", tone: "warn" },
-  course: { label: "دورة", cls: "bg-success/15", tone: "ok" },
-  task: { label: "تكليف", cls: "bg-accent text-accent-foreground", tone: "warn" },
-  decision: { label: "قرار", cls: "bg-destructive/15 text-destructive", tone: "bad" },
-  duty: { label: "مناوبة", cls: "bg-primary/10 text-primary", tone: "ok" },
-  meeting: { label: "اجتماع", cls: "bg-secondary text-secondary-foreground", tone: "muted" },
-};
+export const CAL_KIND: Record<CalKind, { label: string; cls: string; tone: "muted" | "warn" | "ok" | "bad" }> = lazyT(() => ({
+  trip: { label: tr("w27.0708"), cls: "bg-primary/15", tone: "ok" },
+  general: { label: tr("w27.0709"), cls: "bg-warning/20", tone: "warn" },
+  course: { label: tr("w27.0710"), cls: "bg-success/15", tone: "ok" },
+  task: { label: tr("w27.0711"), cls: "bg-accent text-accent-foreground", tone: "warn" },
+  decision: { label: tr("w27.0712"), cls: "bg-destructive/15 text-destructive", tone: "bad" },
+  duty: { label: tr("w27.0713"), cls: "bg-primary/10 text-primary", tone: "ok" },
+  meeting: { label: tr("w27.0714"), cls: "bg-secondary text-secondary-foreground", tone: "muted" },
+}));
 const EVT_KINDS: CalKind[] = ["trip", "general", "course"];
 const ADM_KINDS: CalKind[] = ["task", "decision", "duty", "meeting"];
-const EVT_STATUS: Record<string, string> = { draft: "مسودة", published: "منشورة", completed: "مكتملة", cancelled: "ملغاة" };
+const EVT_STATUS: Record<string, string> = lazyT(() => ({ draft: tr("w27.0064"), published: tr("w27.0198"), completed: tr("w27.0199"), cancelled: tr("w27.0200") }));
 const statusLabel = (r: CalItem) => (r.kind === "duty" ? EXEC_STATUS[r.status] : r.kind === "meeting" ? MEETING_STATUS[r.status] : ADM_KINDS.includes(r.kind) ? TASK_STATUS[r.status] : EVT_STATUS[r.status]) ?? r.status;
 const riyadh = (iso: string) => {
   const d = new Date(Date.parse(iso) + 3 * 3600e3).toISOString();
@@ -57,7 +59,7 @@ export function mergeCalendar(evt: Row[], adm: Row[]): CalItem[] {
 export function UnifiedCalendar({ org, evtSchool, showEvents, personalSchools, schoolName, openEvent }: {
   org: string; evtSchool: string | null; showEvents: boolean; personalSchools: string[]; schoolName?: string | undefined;
   openEvent: (r: { id: string; kind: Kind }) => void;
-}) {
+}) { useT();
   const today = riyadhToday();
   const [month, setMonth] = useState(today.slice(0, 7));
   const [kind, setKind] = useState<"" | CalKind | "events" | "admin">("");
@@ -82,24 +84,24 @@ export function UnifiedCalendar({ org, evtSchool, showEvents, personalSchools, s
   const click = (r: CalItem) => (EVT_KINDS.includes(r.kind) ? openEvent({ id: r.id, kind: r.kind as Kind }) : setSel(r));
   const kinds = [...(showEvents ? EVT_KINDS : []), ...(personalSchools.length ? ADM_KINDS : [])];
   return (
-    <div className="rounded-2xl border bg-card p-3" aria-label="التقويم">
+    <div className="rounded-2xl border bg-card p-3" aria-label={tr("w27.0715")}>
       <div className="mb-2 flex flex-wrap items-center gap-2">
-        <Button size="icon" variant="ghost" aria-label="الشهر السابق" onClick={() => shift(-1)}><ChevronRight className="size-4" /></Button>
-        <b className="min-w-36 text-center">{new Date(first + "T12:00:00Z").toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { month: "long", year: "numeric" })}</b>
-        <Button size="icon" variant="ghost" aria-label="الشهر التالي" onClick={() => shift(1)}><ChevronLeft className="size-4" /></Button>
-        <Button size="sm" variant="outline" onClick={() => { setMonth(today.slice(0, 7)); setSel(null); }}>اليوم</Button>
-        <select aria-label="نوع الحدث" className={selectCls("", true)} value={kind} onChange={(e) => setKind(e.target.value as typeof kind)}>
-          <option value="">كل الأنواع</option>
-          {showEvents && personalSchools.length > 0 && <><option value="events">الفعاليات فقط</option><option value="admin">مهامي الإدارية فقط</option></>}
+        <Button size="icon" variant="ghost" aria-label={tr("w27.0716")} onClick={() => shift(-1)}><ChevronRight className="size-4" /></Button>
+        <b className="min-w-36 text-center">{new Date(first + "T12:00:00Z").toLocaleDateString(localeOf(undefined, true), { month: "long", year: "numeric" })}</b>
+        <Button size="icon" variant="ghost" aria-label={tr("w27.0717")} onClick={() => shift(1)}><ChevronLeft className="size-4" /></Button>
+        <Button size="sm" variant="outline" onClick={() => { setMonth(today.slice(0, 7)); setSel(null); }}>{tr("w27.0045")}</Button>
+        <select aria-label={tr("w27.0718")} className={selectCls("", true)} value={kind} onChange={(e) => setKind(e.target.value as typeof kind)}>
+          <option value="">{tr("w27.0221")}</option>
+          {showEvents && personalSchools.length > 0 && <><option value="events">{tr("w27.0719")}</option><option value="admin">{tr("w27.0720")}</option></>}
           {kinds.map((k) => <option key={k} value={k}>{CAL_KIND[k].label}</option>)}
         </select>
-        <div className="ms-auto"><ExportButtons title="التقويم" {...(schoolName ? { school: schoolName } : {})} headers={["التاريخ", "اليوم", "النوع", "العنوان", "الوقت", "الحالة"]} filters={[`${first} — ${last}`]}
+        <div className="ms-auto"><ExportButtons title={tr("w27.0715")} {...(schoolName ? { school: schoolName } : {})} headers={[tr("w27.0416"), tr("w27.0045"), tr("w27.0208"), tr("w27.0721"), tr("w27.0047"), tr("w27.0195")]} filters={[`${first} — ${last}`]}
           rows={() => items.map((r) => [r.day, dayName(r.day), CAL_KIND[r.kind].label, r.title, r.start ? `${r.start}${r.end ? `–${r.end}` : ""}` : "", statusLabel(r)])} /></div>
       </div>
       <div className="mb-2 flex flex-wrap gap-2 text-[11px]">{kinds.map((k) => <span key={k} className={`rounded px-1.5 py-0.5 ${CAL_KIND[k].cls}`}>{CAL_KIND[k].label}</span>)}</div>
       {loading ? <LoadingState /> : (
         <div className="grid grid-cols-7 gap-1 text-center text-xs">
-          {["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"].map((d) => <div key={d} className="py-1 font-semibold text-muted-foreground">{d}</div>)}
+          {[tr("w27.0294"), tr("w27.0288"), tr("w27.0289"), tr("w27.0290"), tr("w27.0291"), tr("w27.0292"), tr("w27.0293")].map((d) => <div key={d} className="py-1 font-semibold text-muted-foreground">{d}</div>)}
           {Array.from({ length: lead }).map((_, i) => <div key={`l${i}`} />)}
           {Array.from({ length: days }).map((_, i) => {
             const d = `${month}-${String(i + 1).padStart(2, "0")}`; const ev = byDay.get(d) ?? [];
@@ -124,9 +126,9 @@ export function UnifiedCalendar({ org, evtSchool, showEvents, personalSchools, s
   );
 }
 
-const PRIORITY: Record<string, string> = { low: "منخفضة", normal: "عادية", high: "عالية", urgent: "عاجلة" };
+const PRIORITY: Record<string, string> = lazyT(() => ({ low: tr("w27.0722"), normal: tr("w27.0723"), high: tr("w27.0724"), urgent: tr("w27.0725") }));
 /** Details of a personal administrative item; extra fields are read through the normal RLS-bound tables. */
-function AdminDetails({ item, onClose }: { item: CalItem; onClose: () => void }) {
+function AdminDetails({ item, onClose }: { item: CalItem; onClose: () => void }) { useT();
   const d = useQuery({
     queryKey: ["adm-cal-detail", item.kind, item.id],
     queryFn: async () => {
@@ -138,32 +140,32 @@ function AdminDetails({ item, onClose }: { item: CalItem; onClose: () => void })
   });
   const x = d.data ?? {};
   const rows: [string, ReactNode][] = [
-    ["النوع", CAL_KIND[item.kind].label], ["التاريخ", `${dayName(item.day)} ${item.day}`],
-    ...(item.start ? [["الوقت", `${item.start}${item.end ? ` – ${item.end}` : ""}`] as [string, string]] : []),
-    ["الحالة", statusLabel(item)],
+    [tr("w27.0208"), CAL_KIND[item.kind].label], [tr("w27.0416"), `${dayName(item.day)} ${item.day}`],
+    ...(item.start ? [[tr("w27.0047"), `${item.start}${item.end ? ` – ${item.end}` : ""}`] as [string, string]] : []),
+    [tr("w27.0195"), statusLabel(item)],
   ];
   if (item.kind === "meeting") {
-    if (x.mode) rows.push(["الطريقة", x.mode === "virtual" ? "عن بُعد" : "حضوري"]);
-    if (x.location) rows.push(["المكان", x.location]);
-    if (x.duration_min) rows.push(["المدة", `${x.duration_min} دقيقة`]);
-    if (x.purpose) rows.push(["الهدف", x.purpose]);
-    if (x.agenda) rows.push(["جدول الأعمال", typeof x.agenda === "string" ? x.agenda : (Array.isArray(x.agenda) ? x.agenda.map((a: Row) => (typeof a === "string" ? a : a?.title ?? "")).filter(Boolean).join("، ") : "")]);
+    if (x.mode) rows.push([tr("w27.0726"), x.mode === "virtual" ? tr("w27.0727") : tr("w27.0728")]);
+    if (x.location) rows.push([tr("w27.0729"), x.location]);
+    if (x.duration_min) rows.push([tr("w27.0730"), tr("w27.0731", { p0: x.duration_min })]);
+    if (x.purpose) rows.push([tr("w27.0732"), x.purpose]);
+    if (x.agenda) rows.push([tr("w27.0733"), typeof x.agenda === "string" ? x.agenda : (Array.isArray(x.agenda) ? x.agenda.map((a: Row) => (typeof a === "string" ? a : a?.title ?? "")).filter(Boolean).join(tr("w27.0040")) : "")]);
   } else if (item.kind !== "duty") {
-    if (x.start_date) rows.push(["البداية", x.start_date]);
-    if (x.due_date) rows.push(["الاستحقاق", x.due_date]);
-    if (x.priority) rows.push(["الأولوية", PRIORITY[x.priority] ?? x.priority]);
-    if (x.progress != null) rows.push(["الإنجاز", `${x.progress}%`]);
-    if (x.description) rows.push(["الوصف", x.description]);
-    if (x.blocked_reason) rows.push(["سبب التعثر", x.blocked_reason]);
+    if (x.start_date) rows.push([tr("w27.0734"), x.start_date]);
+    if (x.due_date) rows.push([tr("w27.0735"), x.due_date]);
+    if (x.priority) rows.push([tr("w27.0736"), PRIORITY[x.priority] ?? x.priority]);
+    if (x.progress != null) rows.push([tr("w27.0737"), `${x.progress}%`]);
+    if (x.description) rows.push([tr("w27.0738"), x.description]);
+    if (x.blocked_reason) rows.push([tr("w27.0739"), x.blocked_reason]);
   }
   return (
-    <section aria-label="تفاصيل الحدث" className="mt-4 rounded-xl border bg-background p-4">
+    <section aria-label={tr("w27.0740")} className="mt-4 rounded-xl border bg-background p-4">
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <Pill tone={CAL_KIND[item.kind].tone}>{CAL_KIND[item.kind].label}</Pill>
         <h2 className="text-lg font-semibold">{item.title}</h2>
         <div className="ms-auto flex gap-2">
-          {item.link && <Button size="sm" asChild><a href={item.link}>فتح الصفحة الكاملة</a></Button>}
-          <Button size="sm" variant="outline" onClick={onClose}>إغلاق</Button>
+          {item.link && <Button size="sm" asChild><a href={item.link}>{tr("w27.0741")}</a></Button>}
+          <Button size="sm" variant="outline" onClick={onClose}>{tr("w27.0227")}</Button>
         </div>
       </div>
       {d.isLoading ? <LoadingState /> : d.error ? <ErrorState message={arabicError(d.error)} /> : (

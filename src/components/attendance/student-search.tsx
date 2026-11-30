@@ -6,8 +6,9 @@ import { db, type Row } from "@/components/crud-page";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { arabicError } from "@/lib/session";
+import { tr, useT } from "@/i18n";
 
-export function StudentSearchCheckin({ schoolId }: { schoolId: string }) {
+export function StudentSearchCheckin({ schoolId }: { schoolId: string }) { useT();
   const qc = useQueryClient();
   const [q, setQ] = useState("");
   const [items, setItems] = useState<Row[]>([]);
@@ -37,21 +38,21 @@ export function StudentSearchCheckin({ schoolId }: { schoolId: string }) {
 
   return (
     <section className="rounded-2xl border bg-card p-5">
-      <h2 className="mb-1 flex items-center gap-2 font-bold"><Search className="size-5 text-primary" />تسجيل الحضور بالبحث بالاسم أو رقم الطالب</h2>
-      <p className="mb-3 text-sm text-muted-foreground">اكتب أول حرفين من اسم الطالب أو رقمه، ثم اختره من القائمة. تُطبق القواعد نفسها المطبقة على مسح البطاقة.</p>
+      <h2 className="mb-1 flex items-center gap-2 font-bold"><Search className="size-5 text-primary" />{tr("w27.0690")}</h2>
+      <p className="mb-3 text-sm text-muted-foreground">{tr("w27.0691")}</p>
       <div className="relative">
-        <Input aria-label="بحث عن طالب" placeholder="اسم الطالب أو رقمه" value={q} onChange={(e) => setQ(e.target.value)} className="h-12 text-lg" autoComplete="off" />
+        <Input aria-label={tr("w27.0692")} placeholder={tr("w27.0693")} value={q} onChange={(e) => setQ(e.target.value)} className="h-12 text-lg" autoComplete="off" />
         {items.length > 0 && (
           <ul role="listbox" className="absolute z-20 mt-1 max-h-72 w-full overflow-auto rounded-xl border bg-popover shadow-lg">
             {items.map((s) => (
               <li key={s["id"]} className="flex items-center gap-3 border-b px-3 py-2 last:border-0">
-                <div className="min-w-0 flex-1"><p className="font-semibold">{s["full_name"]}</p><p className="text-xs text-muted-foreground">رقم {s["code"]} • {s["section"] ?? "—"}</p></div>
-                <Button size="sm" disabled={busy} onClick={() => void checkin(s)}>تسجيل حضور</Button>
+                <div className="min-w-0 flex-1"><p className="font-semibold">{s["full_name"]}</p><p className="text-xs text-muted-foreground">{tr("w27.0694")} {s["code"]} • {s["section"] ?? "—"}</p></div>
+                <Button size="sm" disabled={busy} onClick={() => void checkin(s)}>{tr("w27.0695")}</Button>
               </li>
             ))}
           </ul>
         )}
-        {q.trim().length >= 2 && items.length === 0 && <p className="mt-2 text-sm text-muted-foreground">لا توجد نتائج مطابقة.</p>}
+        {q.trim().length >= 2 && items.length === 0 && <p className="mt-2 text-sm text-muted-foreground">{tr("w27.0696")}</p>}
       </div>
       {last && (
         <div role="status" className={`mt-4 flex items-center gap-2 rounded-xl border-2 p-3 font-semibold ${ok ? "border-primary bg-primary/5" : last["result"] === "duplicate" ? "bg-muted" : "border-destructive bg-destructive/5"}`}>

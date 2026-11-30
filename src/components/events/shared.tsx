@@ -2,6 +2,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { rpc } from "@/components/hr/shared";
 import { Pill } from "@/components/admin/shared";
+import { tr, localeOf } from "@/i18n";
+import { lazyT } from "@/i18n/ws27";
 
 export type Kind = "trip" | "general" | "course";
 export type KindCaps = Record<string, boolean>;
@@ -25,13 +27,13 @@ export type EvtItem = EvtRow & {
 export type CoreLabels = Record<string, { label?: string; help?: string }>;
 export type TplLinkInfo = { version: number; latest: number; source: "group" | "school" | "default"; outdated: boolean };
 export type TplKind = Kind | "apply";
-export const TPL_KIND: Record<TplKind, [string, string]> = {
-  trip: ["نموذج الرحلات المدرسية", "يضبط حقول إنشاء رحلة مدرسية جديدة."],
-  general: ["نموذج الفعاليات العامة", "يضبط حقول إنشاء فعالية عامة جديدة."],
-  course: ["نموذج الدورات", "يضبط حقول إنشاء دورة جديدة."],
-  apply: ["نموذج طلبات التسجيل", "يضبط الحقول التي يعبئها المتقدم عند التسجيل، بما يشمل نموذج التسجيل الخارجي."],
-};
-export const TPL_SOURCE: Record<string, string> = { group: "نموذج المجموعة", school: "تخصيص المدرسة", default: "النموذج الافتراضي" };
+export const TPL_KIND: Record<TplKind, [string, string]> = lazyT(() => ({
+  trip: [tr("w27.1048"), tr("w27.1049")],
+  general: [tr("w27.1050"), tr("w27.1051")],
+  course: [tr("w27.1052"), tr("w27.1053")],
+  apply: [tr("w27.1054"), tr("w27.1055")],
+}));
+export const TPL_SOURCE: Record<string, string> = lazyT(() => ({ group: tr("w27.1056"), school: tr("w27.1057"), default: tr("w27.1058") }));
 
 export type FieldKind = "section" | "text" | "textarea" | "number" | "date" | "phone" | "email" | "select" | "multi" | "checkbox" | "file";
 export type Field = {
@@ -41,55 +43,55 @@ export type Field = {
 };
 export type Answers = Record<string, string | boolean | string[]>;
 
-export const KIND: Record<Kind, string> = { trip: "رحلة مدرسية", general: "فعالية عامة", course: "دورة" };
-export const KIND_PLURAL: Record<Kind, string> = { trip: "الرحلات المدرسية", general: "الفعاليات العامة", course: "الدورات" };
-export const ITEM_STATUS: Record<string, [string, "muted" | "warn" | "ok" | "bad"]> = {
-  draft: ["مسودة", "muted"], published: ["منشورة", "ok"], cancelled: ["ملغاة", "bad"], completed: ["مكتملة", "muted"], archived: ["مؤرشفة", "muted"],
-};
-export const REG_STATE: Record<string, string> = {
-  open: "التسجيل مفتوح", closed: "التسجيل مغلق", not_yet: "لم يبدأ التسجيل", ended: "انتهى التسجيل", no_form: "بانتظار نشر النموذج", draft: "مسودة", cancelled: "ملغاة",
-};
-export const APP_STATUS: Record<string, [string, "muted" | "warn" | "ok" | "bad"]> = {
-  new: ["جديد", "warn"], review: ["قيد المراجعة", "warn"], info_needed: ["مطلوب استكمال", "warn"], accepted: ["مقبول", "ok"], rejected: ["مرفوض", "bad"], cancelled: ["ملغى", "muted"],
-};
-export const AUDIENCE: Record<string, string> = { internal: "طلاب المدارس", external: "طلاب خارجيون", both: "طلاب المدارس والخارجيون" };
-export const MODE: Record<string, string> = { in_person: "حضوري", online: "عن بعد", hybrid: "مدمج" };
-export const ATT: Record<string, string> = { present: "حاضر", late: "متأخر", absent: "غائب", excused: "معتذر" };
-export const CATEGORY: Record<string, string> = { internal: "داخلي", external: "خارجي" };
-export const SOURCE: Record<string, string> = { link: "رابط التسجيل", account: "حساب ركاز", target: "جمهور الفعالية" };
-export const FIELD_KIND: Record<FieldKind, string> = {
-  section: "قسم (عنوان)", text: "نص قصير", textarea: "نص طويل", number: "رقم", date: "تاريخ", phone: "جوال", email: "بريد إلكتروني", select: "قائمة اختيار", multi: "اختيار متعدد", checkbox: "مربع موافقة", file: "مرفق",
-};
-export const ROLE: Record<string, string> = { name: "اسم المشارك", phone: "جوال التواصل", email: "البريد للتواصل", birth_date: "تاريخ الميلاد", guardian_name: "اسم ولي الأمر" };
-export const STAFF_CAPS: Record<string, string> = { edit: "إدارة الدورة والنموذج والرابط", apps: "عرض الطلبات ومراجعتها", decide: "القبول والرفض", attend: "تسجيل الحضور" };
-export const LOG: Record<string, string> = {
-  create: "إنشاء", edit: "تعديل البيانات", publish: "نشر", open_reg: "فتح التسجيل", close_reg: "إغلاق التسجيل", cancel: "إلغاء", complete: "إكمال", archive: "أرشفة",
-  link_enable: "تفعيل الرابط", link_disable: "إيقاف الرابط", link_renew: "تجديد الرابط", staff_set: "تفويض موظف", staff_remove: "سحب تفويض",
-  form_publish: "نشر إصدار النموذج", form_copy: "نسخ نموذج", consent: "رد ولي أمر", attend: "تعديل الحضور",
-  submit: "استلام الطلب", review: "بدء المراجعة", info: "طلب استكمال", accept: "قبول", reject: "رفض", reconsider: "إعادة نظر", reason: "سبب داخلي",
-  notify: "إشعار", withdraw: "سحب المتقدم طلبه", complete_info: "استكمل المتقدم بياناته", file: "إضافة مرفق", file_remove: "حذف مرفق", consent_reset: "تجديد الموافقات بعد تعديل جوهري", form_from_tpl: "تطبيق نموذج طلبات التسجيل", tpl_update: "تحديث نموذج العنصر",
-};
+export const KIND: Record<Kind, string> = lazyT(() => ({ trip: tr("w27.1059"), general: tr("w27.1060"), course: tr("w27.0710") }));
+export const KIND_PLURAL: Record<Kind, string> = lazyT(() => ({ trip: tr("w27.0164"), general: tr("w27.0165"), course: tr("w27.0166") }));
+export const ITEM_STATUS: Record<string, [string, "muted" | "warn" | "ok" | "bad"]> = lazyT(() => ({
+  draft: [tr("w27.0064"), "muted"], published: [tr("w27.0198"), "ok"], cancelled: [tr("w27.0200"), "bad"], completed: [tr("w27.0199"), "muted"], archived: [tr("w27.0201"), "muted"],
+}));
+export const REG_STATE: Record<string, string> = lazyT(() => ({
+  open: tr("w27.1061"), closed: tr("w27.1062"), not_yet: tr("w27.1063"), ended: tr("w27.1064"), no_form: tr("w27.1065"), draft: tr("w27.0064"), cancelled: tr("w27.0200"),
+}));
+export const APP_STATUS: Record<string, [string, "muted" | "warn" | "ok" | "bad"]> = lazyT(() => ({
+  new: [tr("w27.1066"), "warn"], review: [tr("w27.1067"), "warn"], info_needed: [tr("w27.1068"), "warn"], accepted: [tr("w27.0211"), "ok"], rejected: [tr("w27.0212"), "bad"], cancelled: [tr("w27.1069"), "muted"],
+}));
+export const AUDIENCE: Record<string, string> = lazyT(() => ({ internal: tr("w27.1070"), external: tr("w27.1071"), both: tr("w27.1072") }));
+export const MODE: Record<string, string> = lazyT(() => ({ in_person: tr("w27.0728"), online: tr("w27.1073"), hybrid: tr("w27.1074") }));
+export const ATT: Record<string, string> = lazyT(() => ({ present: tr("w27.0384"), late: tr("w27.0386"), absent: tr("w27.0385"), excused: tr("w27.1075") }));
+export const CATEGORY: Record<string, string> = lazyT(() => ({ internal: tr("w27.0919"), external: tr("w27.0920") }));
+export const SOURCE: Record<string, string> = lazyT(() => ({ link: tr("w27.0873"), account: tr("w27.1076"), target: tr("w27.1077") }));
+export const FIELD_KIND: Record<FieldKind, string> = lazyT(() => ({
+  section: tr("w27.1078"), text: tr("w27.1079"), textarea: tr("w27.1080"), number: tr("w27.0694"), date: tr("w27.1081"), phone: tr("w27.1082"), email: tr("w27.1083"), select: tr("w27.1084"), multi: tr("w27.1085"), checkbox: tr("w27.1086"), file: tr("w27.1087"),
+}));
+export const ROLE: Record<string, string> = lazyT(() => ({ name: tr("w27.1088"), phone: tr("w27.1089"), email: tr("w27.1090"), birth_date: tr("w27.1091"), guardian_name: tr("w27.1092") }));
+export const STAFF_CAPS: Record<string, string> = lazyT(() => ({ edit: tr("w27.1093"), apps: tr("w27.1094"), decide: tr("w27.1095"), attend: tr("w27.1096") }));
+export const LOG: Record<string, string> = lazyT(() => ({
+  create: tr("w27.1097"), edit: tr("w27.1098"), publish: tr("w27.0099"), open_reg: tr("w27.0865"), close_reg: tr("w27.0864"), cancel: tr("w27.0246"), complete: tr("w27.0867"), archive: tr("w27.0870"),
+  link_enable: tr("w27.0880"), link_disable: tr("w27.0879"), link_renew: tr("w27.1099"), staff_set: tr("w27.1100"), staff_remove: tr("w27.1101"),
+  form_publish: tr("w27.1102"), form_copy: tr("w27.1103"), consent: tr("w27.1104"), attend: tr("w27.1105"),
+  submit: tr("w27.1106"), review: tr("w27.0932"), info: tr("w27.0935"), accept: tr("w27.0937"), reject: tr("w27.0538"), reconsider: tr("w27.1107"), reason: tr("w27.1108"),
+  notify: tr("w27.1109"), withdraw: tr("w27.1110"), complete_info: tr("w27.1111"), file: tr("w27.0748"), file_remove: tr("w27.1112"), consent_reset: tr("w27.1113"), form_from_tpl: tr("w27.1114"), tpl_update: tr("w27.1115"),
+}));
 
 /** Ready-made fields the editor can add and then customize. */
-export const SUGGESTED: Field[] = [
-  { id: "participant_name", kind: "text", label: "اسم المشارك الرباعي", required: true, role: "name", audience: "all" },
-  { id: "birth_date", kind: "date", label: "تاريخ الميلاد", required: true, role: "birth_date", audience: "all" },
-  { id: "age", kind: "number", label: "العمر", min: 3, max: 25, audience: "all" },
-  { id: "school_name", kind: "text", label: "المدرسة الحالية", audience: "external" },
-  { id: "grade", kind: "select", label: "الصف", options: ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس"], audience: "all" },
-  { id: "guardian_name", kind: "text", label: "اسم ولي الأمر", required: true, role: "guardian_name", audience: "external" },
-  { id: "guardian_phone", kind: "phone", label: "جوال ولي الأمر", required: true, role: "phone", audience: "external" },
-  { id: "contact_email", kind: "email", label: "البريد الإلكتروني", role: "email", audience: "all" },
-  { id: "contact_way", kind: "select", label: "وسيلة التواصل المفضلة", options: ["اتصال", "واتساب", "بريد إلكتروني"], audience: "all" },
-  { id: "notes", kind: "textarea", label: "ملاحظات التسجيل", audience: "all" },
-  { id: "agree_terms", kind: "checkbox", label: "أقر بالاطلاع على شروط الدورة", required: true, audience: "all" },
-];
+export const SUGGESTED: Field[] = lazyT(() => ([
+  { id: "participant_name", kind: "text", label: tr("w27.1116"), required: true, role: "name", audience: "all" },
+  { id: "birth_date", kind: "date", label: tr("w27.1091"), required: true, role: "birth_date", audience: "all" },
+  { id: "age", kind: "number", label: tr("w27.1117"), min: 3, max: 25, audience: "all" },
+  { id: "school_name", kind: "text", label: tr("w27.1118"), audience: "external" },
+  { id: "grade", kind: "select", label: tr("w27.1119"), options: [tr("w27.1120"), tr("w27.1121"), tr("w27.1122"), tr("w27.1123"), tr("w27.1124"), tr("w27.1125")], audience: "all" },
+  { id: "guardian_name", kind: "text", label: tr("w27.1092"), required: true, role: "guardian_name", audience: "external" },
+  { id: "guardian_phone", kind: "phone", label: tr("w27.1126"), required: true, role: "phone", audience: "external" },
+  { id: "contact_email", kind: "email", label: tr("w27.1127"), role: "email", audience: "all" },
+  { id: "contact_way", kind: "select", label: tr("w27.1128"), options: [tr("w27.1129"), tr("w27.1130"), tr("w27.1083")], audience: "all" },
+  { id: "notes", kind: "textarea", label: tr("w27.1131"), audience: "all" },
+  { id: "agree_terms", kind: "checkbox", label: tr("w27.1132"), required: true, audience: "all" },
+]));
 
 export function StatusPill({ s }: { s: string }) { const [l, t] = ITEM_STATUS[s] ?? [s, "muted" as const]; return <Pill tone={t}>{l}</Pill>; }
 export function AppPill({ s }: { s: string }) { const [l, t] = APP_STATUS[s] ?? [s, "muted" as const]; return <Pill tone={t}>{l}</Pill>; }
 
-export const fmtDT = (d?: string | null) => (d ? new Date(d).toLocaleString("ar-SA-u-ca-gregory-nu-latn", { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }) : "—");
-export const fmtD = (d?: string | null) => (d ? new Date(d).toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { timeZone: "Asia/Riyadh", dateStyle: "medium" }) : "—");
+export const fmtDT = (d?: string | null) => (d ? new Date(d).toLocaleString(localeOf(undefined, true), { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }) : "—");
+export const fmtD = (d?: string | null) => (d ? new Date(d).toLocaleDateString(localeOf(undefined, true), { timeZone: "Asia/Riyadh", dateStyle: "medium" }) : "—");
 /** datetime-local value (Riyadh wall clock) ↔ ISO */
 export const toLocal = (iso?: string | null) => (iso ? new Date(Date.parse(iso) + 3 * 3600e3).toISOString().slice(0, 16) : "");
 export const fromLocal = (v: string) => (v ? new Date(Date.parse(v + ":00Z") - 3 * 3600e3).toISOString() : null);
@@ -106,13 +108,13 @@ export const visibleFields = (fields: Field[], cat: "internal" | "external") => 
 /** Human value of a stored answer, read against the field snapshot saved with the application. */
 export function answerText(f: Field, v: unknown): string {
   if (v === undefined || v === null || v === "") return "—";
-  if (f.kind === "checkbox") return v === true ? "نعم" : "لا";
-  if (f.kind === "file") return Array.isArray(v) && v.length ? `${v.length} ملف` : "—";
-  if (Array.isArray(v)) return v.join("، ");
+  if (f.kind === "checkbox") return v === true ? tr("w27.0055") : tr("w27.0326");
+  if (f.kind === "file") return Array.isArray(v) && v.length ? tr("w27.1133", { p0: v.length }) : "—";
+  if (Array.isArray(v)) return v.join(tr("w27.0040"));
   return String(v);
 }
 
 export const newClientKey = () => (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `${Date.now().toString(16)}-0000-4000-8000-${Math.random().toString(16).slice(2, 14).padEnd(12, "0")}`);
 
-export const ACCEPT: Record<string, string> = { pdf: "PDF", image: "صورة", doc: "Word", sheet: "Excel" };
+export const ACCEPT: Record<string, string> = lazyT(() => ({ pdf: "PDF", image: tr("w27.1134"), doc: "Word", sheet: "Excel" }));
 export const ACCEPT_MIME: Record<string, string> = { pdf: "application/pdf", image: "image/png,image/jpeg,image/webp", doc: ".docx", sheet: ".xlsx" };

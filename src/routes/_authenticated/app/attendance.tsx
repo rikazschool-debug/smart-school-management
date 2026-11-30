@@ -12,19 +12,21 @@ import { useSchoolPerms } from "@/lib/school-perms";
 import { useOpsStaff } from "@/lib/ops-staff";
 import { useSession } from "@/lib/session";
 import type { AppContext } from "@/lib/session";
+import { tr, useT } from "@/i18n";
+import { lazyT } from "@/i18n/ws27";
 
 export const Route = createFileRoute("/_authenticated/app/attendance")({
-  head: () => ({ meta: [{ title: "المواظبة والاستئذان — ركاز" }, { name: "description", content: "الحضور بالباركود، المواظبة، الاستئذان والاستلام، النداء والسجلات." }, { property: "og:title", content: "المواظبة والاستئذان — ركاز" }, { property: "og:description", content: "متابعة حضور الطلاب ومواظبتهم والاستئذان." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: tr("w27.0001") }, { name: "description", content: tr("w27.0002") }, { property: "og:title", content: tr("w27.0001") }, { property: "og:description", content: tr("w27.0003") }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 
-const LABEL: Record<AttTab, string> = { lessons: "رصد حضور اليوم", today: "لوحة اليوم", gate: "البوابة", pickups: "الاستلام والاستئذان", calls: "النداء", cards: "البطاقات والمستلمون", records: "السجلات", followup: "متابعة المواظبة", settings: "الإعدادات", compare: "مقارنة الفروع" };
+const LABEL: Record<AttTab, string> = lazyT(() => ({ lessons: tr("w27.0004"), today: tr("w27.0005"), gate: tr("w27.0006"), pickups: tr("w27.0007"), calls: tr("w27.0008"), cards: tr("w27.0009"), records: tr("w27.0010"), followup: tr("w27.0011"), settings: tr("w27.0012"), compare: tr("w27.0013") }));
 
 function Page() {
   return <RequireSchool nav="attendance" extra={(p) => ATT_GRANTS.some((k) => !!p[k])}>{(ctx) => <Att ctx={ctx} />}</RequireSchool>;
 }
 
-function Att({ ctx }: { ctx: AppContext & { schoolId: string } }) {
+function Att({ ctx }: { ctx: AppContext & { schoolId: string } }) { useT();
   const perms = useSchoolPerms(ctx.schoolId);
   const { user } = useSession();
   const ops = useOpsStaff(ctx, user?.id);
@@ -40,7 +42,7 @@ function Att({ ctx }: { ctx: AppContext & { schoolId: string } }) {
   const gate = perms && ctx.role !== "org_owner" ? !!perms["gate.operate"] || canApprove : ctx.role !== "teacher" && ctx.role !== "counselor";
   return (
     <>
-      <PageHeader title={ctx.role === "teacher" && !ops.asst ? "رصد حضور اليوم وطلبات التجهيز" : "المواظبة والاستئذان"} desc="الحضور الصباحي بالباركود منفصل عن طلبات الخروج والاستئذان. الطلب أو الموافقة أو النداء لا يعني أن الطالب خرج؛ الخروج يُسجَّل عند التسليم الفعلي فقط." />
+      <PageHeader title={ctx.role === "teacher" && !ops.asst ? tr("w27.0014") : tr("w27.0015")} desc={tr("w27.0016")} />
       <AttHubNav current="main" station={station} />
       {tabs.length > 1 && (
         <div role="tablist" className="mb-5 flex flex-wrap gap-1 rounded-full border bg-card p-1 shadow-sm">
