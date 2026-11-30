@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Plus, Trash2 } from "lucide-react";
 import { db } from "@/components/crud-page";
-import { tr, useLang } from "@/i18n";
+import { tr } from "@/i18n";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = any; // RPC jsonb rows
 import { Button } from "@/components/ui/button";
@@ -19,7 +19,7 @@ import { arabicError } from "@/lib/session";
 const days = () => [tr("ws24.hours.950"), tr("ws24.hours.951"), tr("ws24.hours.952"), tr("ws24.hours.953"), tr("ws24.hours.954"), tr("ws24.hours.955"), tr("ws24.hours.956")];
 const t5 = (v: unknown) => String(v ?? "").slice(0, 5);
 
-export function SupportHoursPanel({ orgId }: { orgId: string }) { useLang();
+export function SupportHoursPanel({ orgId }: { orgId: string }) {
   const list = useQuery({ queryKey: ["support-hours", orgId], queryFn: async () => { const { data, error } = await db.rpc("support_hours_list", { _org: orgId }); if (error) throw error; return data as { hours: Row[]; holidays: Row[] }; } });
   const branches = useQuery({ queryKey: ["support-branches", orgId], queryFn: async () => ((await db.from("schools").select("id, name").eq("org_id", orgId).eq("is_active", true).order("name")).data ?? []) as Row[] });
   const [h, setH] = useState({ school: "", dept: "", days: [0, 1, 2, 3, 4] as number[], start: "07:00", end: "14:00" });

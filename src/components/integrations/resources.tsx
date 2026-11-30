@@ -8,12 +8,12 @@ import { selectCls } from "@/components/ui/native-select";
 import { ErrorState, LoadingState } from "@/components/states";
 import { arabicError } from "@/lib/session";
 import { act, Badge, Card, fmt, OP_LABEL, useDirectory, type CatField, type Row } from "./shared";
-import { tr, useLang } from "@/i18n";
+import { tr } from "@/i18n";
 
 const AREA: Record<string, string> = { get school() { return tr("ws24.keys.76"); }, get central() { return tr("ws24.keys.16"); } };
 
 /** API resource management: what each resource exposes, how it is protected, whether it is switched on for this group, and section coverage. */
-export function ResourcesTab({ orgId }: { orgId: string }) { useLang();
+export function ResourcesTab({ orgId }: { orgId: string }) {
   const qc = useQueryClient();
   const q = useDirectory(orgId);
   const [s, setS] = useState(""); const [area, setArea] = useState(""); const [view, setView] = useState<"res" | "cov">("res");

@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { selectCls } from "@/components/ui/native-select";
 import { waTransfer, waTransferVerify } from "@/lib/wa-inbox.functions";
-import { localeOf, tr, useLang } from "@/i18n";
+import { localeOf, tr } from "@/i18n";
 
 type Row = any; // eslint-disable-line @typescript-eslint/no-explicit-any
 const rpc = async (f: string, a: Record<string, unknown>) => { const r = await supabase.rpc(f as never, a as never); if (r.error) throw r.error; return r.data as Row; };
@@ -16,7 +16,7 @@ const ST: Record<string, string> = { get done() { return tr("ws24.whatsapptran.1
 const when = (s: string) => new Date(s).toLocaleString(localeOf(), { timeZone: "Asia/Riyadh", dateStyle: "short", timeStyle: "short" });
 
 /** «تحويل المحادثة»: options and scope come from wa_transfer_options; success is declared only after WATI re-reads the new assignment. */
-export function TransferBox({ conv }: { conv: string }) { useLang();
+export function TransferBox({ conv }: { conv: string }) {
   const qc = useQueryClient();
   const opts = useQuery({ queryKey: ["wa-card", conv, "transfer"], queryFn: () => rpc("wa_transfer_options", { _conv: conv }) });
   const log = useQuery({ queryKey: ["wa-card", conv, "tlog"], queryFn: () => rpc("wa_transfer_log", { _conv: conv }) });

@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { selectCls } from "@/components/ui/native-select";
 import { arabicError, useSession } from "@/lib/session";
-import { tr, useLang } from "@/i18n";
+import { tr } from "@/i18n";
 
 export const PLANS: Record<string, { label: string; sections: string }> = {
   basic: { get label() { return tr("ws24.platformsubs.596"); }, get sections() { return tr("ws24.platformsubs.597"); } },
@@ -15,7 +15,7 @@ export const PLANS: Record<string, { label: string; sections: string }> = {
   enterprise: { get label() { return tr("ws24.platformsubs.600"); }, get sections() { return tr("ws24.platformsubs.601"); } },
 };
 
-function Editor({ o, onDone }: { o: Row; onDone: () => void }) { useLang();
+function Editor({ o, onDone }: { o: Row; onDone: () => void }) {
   const [plan, setPlan] = useState(String(o["plan"] ?? "basic"));
   const [start, setStart] = useState(String(o["starts_on"] ?? new Date().toISOString().slice(0, 10)));
   const [end, setEnd] = useState(String(o["ends_on"] ?? ""));
@@ -43,7 +43,7 @@ function Editor({ o, onDone }: { o: Row; onDone: () => void }) { useLang();
 }
 
 /** Platform owner: per-group plan + dates; saving applies plan sections server-side (platform_sub_save). */
-export function PlatformSubs() { useLang();
+export function PlatformSubs() {
   const { active } = useSession();
   const qc = useQueryClient();
   const ok = active?.role === "platform_admin";

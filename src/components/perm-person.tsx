@@ -11,7 +11,7 @@ import { ErrorState, LoadingState } from "@/components/states";
 import { PermTree, type Grant, type PermCatalog } from "@/components/perm-tree";
 import { arabicError } from "@/lib/session";
 import { ROLE_LABELS, type Role } from "@/lib/roles";
-import { tr, useLang } from "@/i18n";
+import { tr } from "@/i18n";
 
 /** Unsaved draft in the open employee panel; the picker asks before discarding it. */
 export const permDraft = { dirty: false };
@@ -35,7 +35,7 @@ export const toGrants = (eff: Eff[]): Grant[] => eff.filter(isOn).map((e) => ({ 
  * One employee: draft role and section changes locally, preview «before / after» on the server (rolled back), then save all at once.
  * Nothing changes for the account until «حفظ التغييرات».
  */
-export function PersonPanel({ org, user, name, c, roles }: { org: string; user: string; name: string; c: PermCatalog; roles: Row[] }) { useLang();
+export function PersonPanel({ org, user, name, c, roles }: { org: string; user: string; name: string; c: PermCatalog; roles: Row[] }) {
   const qc = useQueryClient();
   const eff = useQuery({ queryKey: ["perm-eff", org, user], queryFn: async () => (await call("perm_effective", { _org: org, _user: user })) as Effective });
   const dis = useQuery({ queryKey: ["perm-disabled", org], queryFn: async () => (await call("perm_disabled_areas", { _org: org })) as string[] });
@@ -177,7 +177,7 @@ export function draftOverrides(effective: Eff[], orig: Grant[], cur: Grant[], un
 }
 
 /** Before/after: additions, removals and scope changes with their source, plus the employee's menu (permissions only, no personal data). */
-export function Diff({ c, p }: { c: PermCatalog; p: { before: Effective; after: Effective } }) { useLang();
+export function Diff({ c, p }: { c: PermCatalog; p: { before: Effective; after: Effective } }) {
   const k = (e: Eff) => `${e.section}.${e.action}`;
   const b = new Map(p.before.effective.map((e) => [k(e), e]));
   const rows = p.after.effective.map((a) => ({ a, b: b.get(k(a))! })).filter(({ a, b: x }) => isOn(a) !== isOn(x) || ((isOn(a) || isOn(x)) && (where(c, a) !== where(c, x) || a.source !== x.source)) || (a.source === "deny") !== (x.source === "deny"));

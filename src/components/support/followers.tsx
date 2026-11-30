@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { ask } from "@/components/confirm";
 import { arabicError } from "@/lib/session";
 import { ROLE_LABELS, type Role } from "@/lib/roles";
-import { tr, useLang } from "@/i18n";
+import { tr } from "@/i18n";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = any;
@@ -20,7 +20,7 @@ const roleLabel = (r: string | null) => (r ? ROLE_LABELS[r as Role] ?? r : "");
  * Followers of one ticket — a separate field from the handler. Candidates come only from support_follower_candidates;
  * support_set_follower re-checks permission and eligibility. Following grants read + alerts only.
  */
-export function FollowersPanel({ d, userId, onChange }: { d: Row; userId: string; onChange: () => void }) { useLang();
+export function FollowersPanel({ d, userId, onChange }: { d: Row; userId: string; onChange: () => void }) {
   const t = d.ticket, can = d.can;
   const list: Row[] = d.follower_list ?? [];
   const open = !["closed", "cancelled"].includes(t.status);

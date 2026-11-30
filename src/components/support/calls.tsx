@@ -16,7 +16,7 @@ import { exportXlsx } from "@/lib/export";
 import { mqSaveCreds, mqSync, mqTest, mqPreparation } from "@/lib/maqsam.functions";
 import { PRIO, useCategories } from "@/components/support/support";
 import { MQ_LABEL, useMqCaps, mqSections, type MqCaps, type MqSection } from "@/components/support/calls-caps";
-import { tr, useLang } from "@/i18n";
+import { tr } from "@/i18n";
 import { trv } from "@/i18n/ws24";
 export { MQ_LABEL, useMqCaps, mqSections, type MqCaps, type MqSection };
 import { AssigneePicker, type Assignee } from "@/components/support/assignee-picker";
@@ -29,12 +29,12 @@ const OUTCOMES = ["تم الحل في المكالمة", "يحتاج متابع�
 const dur = (s: number) => `${Math.floor((s ?? 0) / 60)}:${String((s ?? 0) % 60).padStart(2, "0")}`;
 const rpc = async (fn: string, args: Record<string, unknown>) => { const { data, error } = await db.rpc(fn, args); if (error) throw error; return data; };
 
-function Dir({ r }: { r: Row }) { useLang();
+function Dir({ r }: { r: Row }) {
   if (r.missed) return <span className="inline-flex items-center gap-1 text-destructive"><PhoneMissed className="size-4" /> {tr("ws24.calls.715")}</span>;
   return r.direction === "inbound" ? <span className="inline-flex items-center gap-1"><PhoneIncoming className="size-4" /> {tr("ws24.calls.713")}</span> : <span className="inline-flex items-center gap-1"><PhoneOutgoing className="size-4" /> {tr("ws24.calls.714")}</span>;
 }
 
-function SyncBar({ orgId, caps }: { orgId: string; caps: MqCaps }) { useLang();
+function SyncBar({ orgId, caps }: { orgId: string; caps: MqCaps }) {
   const sync = useServerFn(mqSync);
   const qc = useQueryClient();
   const [busy, setBusy] = useState(false);
@@ -57,7 +57,7 @@ function SyncBar({ orgId, caps }: { orgId: string; caps: MqCaps }) { useLang();
 type F = { school: string; agent: string; dir: string; kind: string; from: string; to: string; q: string; review: boolean };
 const F0: F = { school: "", agent: "", dir: "", kind: "", from: "", to: "", q: "", review: false };
 
-function Filters({ f, set, caps }: { f: F; set: (f: F) => void; caps: MqCaps }) { useLang();
+function Filters({ f, set, caps }: { f: F; set: (f: F) => void; caps: MqCaps }) {
   return (
     <div className="grid gap-2 rounded-xl border bg-card p-3 sm:grid-cols-4 lg:grid-cols-8">
       <select aria-label={tr("ws24.calls.666")} className={selectCls()} value={f.school} onChange={(e) => set({ ...f, school: e.target.value })}><option value="">{tr("ws24.calls.754")}</option>{caps.schools?.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
@@ -73,7 +73,7 @@ function Filters({ f, set, caps }: { f: F; set: (f: F) => void; caps: MqCaps }) 
 }
 const args = (orgId: string, f: F) => ({ _org: orgId, _school: f.school || null, _agent: f.agent || null, _dir: f.dir || null, _kind: f.kind || null, _from: f.from || null, _to: f.to || null, _q: f.q.trim() || null, _review: f.review });
 
-export function CallsPanel({ orgId, caps, initial }: { orgId: string; caps: MqCaps; initial?: Partial<F> }) { useLang();
+export function CallsPanel({ orgId, caps, initial }: { orgId: string; caps: MqCaps; initial?: Partial<F> }) {
   const [f, setF] = useState<F>({ ...F0, ...initial });
   const [page, setPage] = useState(0);
   const [open, setOpen] = useState<string | null>(null);
@@ -106,7 +106,7 @@ export function CallsPanel({ orgId, caps, initial }: { orgId: string; caps: MqCa
   );
 }
 
-function CallDetail({ id, caps, onBack }: { id: string; caps: MqCaps; onBack: () => void }) { useLang();
+function CallDetail({ id, caps, onBack }: { id: string; caps: MqCaps; onBack: () => void }) {
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ["mq", "call", id], queryFn: () => rpc("mq_call_get", { _id: id }) });
   const [audio, setAudio] = useState<string | null>(null);
@@ -125,7 +125,7 @@ function CallDetail({ id, caps, onBack }: { id: string; caps: MqCaps; onBack: ()
   };
   return (
     <div className="space-y-4">
-      <Button variant="ghost" size="sm" onClick={onBack}><ArrowRight className="size-4" /> {tr("ws24.calls.765")}</Button>
+      <Button variant="ghost" size="sm" onClick={onBack}><ArrowRight className="size-4 ltr:rotate-180" /> {tr("ws24.calls.765")}</Button>
       <div className="grid gap-3 rounded-xl border bg-card p-4 sm:grid-cols-3">
         <div><div className="text-xs text-muted-foreground">{tr("ws24.keys.74")}</div><Dir r={c} /></div>
         <div><div className="text-xs text-muted-foreground">{tr("ws24.calls.674")}</div><div dir="ltr" className="text-end sm:text-start">{c.other_number ?? "—"}</div></div>
@@ -176,7 +176,7 @@ function CallDetail({ id, caps, onBack }: { id: string; caps: MqCaps; onBack: ()
   );
 }
 
-function SaveContact({ id, onDone }: { id: string; onDone: () => void }) { useLang();
+function SaveContact({ id, onDone }: { id: string; onDone: () => void }) {
   const [name, setName] = useState(""); const [note, setNote] = useState(""); const [open, setOpen] = useState(false);
   if (!open) return <Button size="sm" variant="ghost" onClick={() => setOpen(true)}>{tr("ws24.calls.778")}</Button>;
   return (
@@ -188,7 +188,7 @@ function SaveContact({ id, onDone }: { id: string; onDone: () => void }) { useLa
   );
 }
 
-function CallTickets({ c, id, busy, act }: { c: Row; id: string; busy: boolean; act: (fn: () => Promise<unknown>, ok: string) => Promise<void> }) { useLang();
+function CallTickets({ c, id, busy, act }: { c: Row; id: string; busy: boolean; act: (fn: () => Promise<unknown>, ok: string) => Promise<void> }) {
   const [mode, setMode] = useState<"" | "new" | "link">("");
   const [title, setTitle] = useState(""); const [body, setBody] = useState(""); const [prio, setPrio] = useState("normal"); const [s, setS] = useState("");
   const key = useRef(crypto.randomUUID());
@@ -221,7 +221,7 @@ function CallTickets({ c, id, busy, act }: { c: Row; id: string; busy: boolean; 
   );
 }
 
-function CallFollowups({ c, id, act }: { c: Row; id: string; act: (fn: () => Promise<unknown>, ok: string) => Promise<void> }) { useLang();
+function CallFollowups({ c, id, act }: { c: Row; id: string; act: (fn: () => Promise<unknown>, ok: string) => Promise<void> }) {
   const [outcome, setOutcome] = useState(OUTCOMES[1]!); const [note, setNote] = useState(""); const [due, setDue] = useState(""); const [who, setWho] = useState("");
   const staff = useQuery({ queryKey: ["mq", "staff", c.school_id], enabled: c.can.link && !!c.school_id, queryFn: async () => {
     const { data } = await db.rpc("support_route_candidates", { _school: c.school_id, _dept: null }); return (data ?? []) as Row[]; } });
@@ -245,7 +245,7 @@ function CallFollowups({ c, id, act }: { c: Row; id: string; act: (fn: () => Pro
   );
 }
 
-export function FollowupsPanel({ orgId, onOpenCalls }: { orgId: string; onOpenCalls: () => void }) { useLang();
+export function FollowupsPanel({ orgId, onOpenCalls }: { orgId: string; onOpenCalls: () => void }) {
   const [status, setStatus] = useState("open"); const [mine, setMine] = useState(false);
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ["mq", "fu", orgId, status, mine], queryFn: () => rpc("mq_followups_list", { _org: orgId, _school: null, _status: status, _mine: mine }) as Promise<Row[]> });
@@ -267,11 +267,11 @@ export function FollowupsPanel({ orgId, onOpenCalls }: { orgId: string; onOpenCa
   );
 }
 
-export function ReportsPanel({ orgId, caps }: { orgId: string; caps: MqCaps }) { useLang();
+export function ReportsPanel({ orgId, caps }: { orgId: string; caps: MqCaps }) {
   const [f, setF] = useState<F>(F0);
   const [drill, setDrill] = useState<Partial<F> | null>(null);
   const q = useQuery({ queryKey: ["mq", "rep", orgId, f.school, f.agent, f.from, f.to], queryFn: () => rpc("mq_report", { _org: orgId, _school: f.school || null, _agent: f.agent || null, _from: f.from || null, _to: f.to || null }) as Promise<Row> });
-  if (drill) return <div className="space-y-2"><Button variant="ghost" size="sm" onClick={() => setDrill(null)}><ArrowRight className="size-4" /> {tr("ws24.calls.804")}</Button><CallsPanel orgId={orgId} caps={caps} initial={drill} /></div>;
+  if (drill) return <div className="space-y-2"><Button variant="ghost" size="sm" onClick={() => setDrill(null)}><ArrowRight className="size-4 ltr:rotate-180" /> {tr("ws24.calls.804")}</Button><CallsPanel orgId={orgId} caps={caps} initial={drill} /></div>;
   const r = q.data;
   const base = { school: f.school, agent: f.agent, from: f.from, to: f.to };
   const exp = async () => {
@@ -318,7 +318,7 @@ export function MqSettingsPanel({ orgId }: { orgId: string }) {
   );
 }
 
-function LinkCard({ orgId, info }: { orgId: string; info: Row }) { useLang();
+function LinkCard({ orgId, info }: { orgId: string; info: Row }) {
   const qc = useQueryClient();
   const test = useServerFn(mqTest); const save = useServerFn(mqSaveCreds);
   const [base, setBase] = useState<string>(info.base_url ? `https://${info.base_url}` : "https://mq.maqsam.com");
@@ -367,7 +367,7 @@ function LinkCard({ orgId, info }: { orgId: string; info: Row }) { useLang();
   );
 }
 
-function MqLinkedSettings({ orgId }: { orgId: string }) { useLang();
+function MqLinkedSettings({ orgId }: { orgId: string }) {
   const qc = useQueryClient();
   const sync = useServerFn(mqSync);
   const preparation = useServerFn(mqPreparation);
@@ -452,7 +452,7 @@ export function openDialer(url?: string | null): boolean {
   return !!dialerWin;
 }
 
-export function LivePanel({ orgId, caps, assignable }: { orgId: string; caps: MqCaps; assignable: { id: string; name: string }[] }) { useLang();
+export function LivePanel({ orgId, caps, assignable }: { orgId: string; caps: MqCaps; assignable: { id: string; name: string }[] }) {
   const [side, setSide] = useState<"" | "new" | "link">("");
   const [blocked, setBlocked] = useState(false);
   const [open, setOpen] = useState(false);
@@ -482,7 +482,7 @@ function useRecent(orgId: string) {
   return useQuery({ queryKey: ["mq", "recent", orgId], refetchInterval: 30_000, queryFn: () => rpc("mq_recent_calls", { _org: orgId, _minutes: 120 }) as Promise<Row[]> });
 }
 
-function LiveNew({ orgId, caps, assignable, onClose }: { orgId: string; caps: MqCaps; assignable: { id: string; name: string }[]; onClose: () => void }) { useLang();
+function LiveNew({ orgId, caps, assignable, onClose }: { orgId: string; caps: MqCaps; assignable: { id: string; name: string }[]; onClose: () => void }) {
   const qc = useQueryClient();
   const schools = caps.link_schools ?? [];
   const [school, setSchool] = useState(schools.length === 1 ? schools[0]!.id : "");
@@ -533,7 +533,7 @@ function LiveNew({ orgId, caps, assignable, onClose }: { orgId: string; caps: Mq
   );
 }
 
-function LiveLink({ orgId, onClose }: { orgId: string; onClose: () => void }) { useLang();
+function LiveLink({ orgId, onClose }: { orgId: string; onClose: () => void }) {
   const qc = useQueryClient();
   const recent = useRecent(orgId);
   const [call, setCall] = useState(""); const [s, setS] = useState(""); const [busy, setBusy] = useState(false);
@@ -550,7 +550,7 @@ function LiveLink({ orgId, onClose }: { orgId: string; onClose: () => void }) { 
   );
 }
 
-export function PendingForCall({ callId, onLinked }: { callId: string; onLinked: () => void }) { useLang();
+export function PendingForCall({ callId, onLinked }: { callId: string; onLinked: () => void }) {
   const q = useQuery({ queryKey: ["mq", "pending", callId], queryFn: () => rpc("mq_pending_tickets", { _org: null, _call: callId }) as Promise<Row[]> });
   if (!q.data?.length) return null;
   return (

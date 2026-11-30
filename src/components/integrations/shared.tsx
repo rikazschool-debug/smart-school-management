@@ -6,7 +6,7 @@ import { db, type Row } from "@/components/crud-page";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { arabicError } from "@/lib/session";
-import { localeOf, tr, useLang } from "@/i18n";
+import { localeOf, tr } from "@/i18n";
 
 export type CatField = { k: string; l: string; s?: boolean; c?: boolean; r?: boolean; u?: boolean };
 export type CatRes = {
@@ -66,7 +66,7 @@ export function Card({ title, action, children }: { title?: string; action?: Rea
 }
 
 /** Shows a secret exactly once; closing the dialog forgets it. */
-export function SecretDialog({ secret, title, note, onClose }: { secret: string | null; title: string; note: string; onClose: () => void }) { useLang();
+export function SecretDialog({ secret, title, note, onClose }: { secret: string | null; title: string; note: string; onClose: () => void }) {
   const [copied, setCopied] = useState(false);
   return (
     <Dialog open={!!secret} onOpenChange={(o) => { if (!o) { setCopied(false); onClose(); } }}>

@@ -16,7 +16,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { ROLE_LABELS, invitableRoles, type Role } from "@/lib/roles";
 import { arabicError, type AppContext } from "@/lib/session";
 import { PresenceBadge, usePresenceOrg } from "@/lib/presence";
-import { localeOf, tr, useLang } from "@/i18n";
+import { localeOf, tr } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/members")({
   head: () => ({ meta: [{ title: tr("ws24.members.1472") }, { name: "description", content: tr("ws24.members.1473") }] }),
@@ -35,7 +35,7 @@ function Page() {
   return <RequireSchool nav="members">{(ctx) => <Members ctx={ctx} />}</RequireSchool>;
 }
 
-function Members({ ctx }: { ctx: AppContext & { schoolId: string } }) { useLang();
+function Members({ ctx }: { ctx: AppContext & { schoolId: string } }) {
   const qc = useQueryClient();
   const roles = invitableRoles(ctx.role);
   const [email, setEmail] = useState("");

@@ -3,7 +3,7 @@ import { ChevronDown, ChevronLeft, Lock, Search, Eye, X, ListFilter } from "luci
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { selectCls } from "@/components/ui/native-select";
-import { tr, useLang } from "@/i18n";
+import { tr } from "@/i18n";
 
 export type PermSec = { key: string; label: string; parent: string; actions: string[]; scopes: string[]; labels?: Record<string, string>; sensitive?: boolean; base_only?: boolean; locked_reason?: string; children?: string[]; /** server area before menu regrouping */ origin?: string; order?: number };
 export type PermCatalog = { areas: { key: string; label: string; soon?: boolean }[]; sections: PermSec[]; actions: Record<string, string>; scopes: Record<string, string>; locked: string[] };
@@ -31,7 +31,7 @@ function TriBox({ state, onChange, disabled, label: l }: { state: "none" | "some
  */
 export function PermTree({ c, value, onChange, disabledAreas = [], readOnly, denied = [], onUndeny, sources = {}, orig, personal }: { c: PermCatalog; value: Grant[]; onChange: (g: Grant[]) => void; disabledAreas?: string[]; readOnly?: boolean;
   /** "section.action" keys blocked explicitly (shown, never hidden); onUndeny returns them to the role's rules. */ denied?: string[]; onUndeny?: (key: string) => void; sources?: Record<string, string>;
-  /** saved state and personal overrides (section.action → override|deny), to show status and filter */ orig?: Grant[]; personal?: Record<string, string> }) { useLang();
+  /** saved state and personal overrides (section.action → override|deny), to show status and filter */ orig?: Grant[]; personal?: Record<string, string> }) {
   const [q, setQ] = useState("");
   const [area, setArea] = useState(c.areas[0]?.key ?? "");
   const [filter, setFilter] = useState<"all" | "on" | "off" | "personal">("all");
@@ -120,7 +120,7 @@ export function PermTree({ c, value, onChange, disabledAreas = [], readOnly, den
                       <li key={s.key} className="py-3">
                         <div className="flex items-center gap-2">
                           <Button type="button" variant="ghost" size="icon" aria-expanded={so} onClick={() => setOpen({ ...open, [s.key]: !so })} className="size-7 shrink-0" aria-label={`${so ? tr("ws24.permtree.525") : tr("ws24.permtree.526")} ${s.label}`}>
-                            {so ? <ChevronDown className="size-3.5" /> : <ChevronLeft className="size-3.5" />}
+                            {so ? <ChevronDown className="size-3.5" /> : <ChevronLeft className="size-3.5 ltr:rotate-180" />}
                           </Button>
                           <TriBox label={s.label} state={secState(s)} disabled={readOnly || locked || (!!s.locked_reason && !s.base_only) || (!!s.base_only && secState(s) === "none" && !s.actions.some((a) => was(`${s.key}.${a}`)))} onChange={(on) => tickSection(s, on)} />
                           <Button type="button" variant="ghost" className="h-auto min-w-0 flex-1 justify-start whitespace-normal px-1 text-start font-medium" onClick={() => setOpen({ ...open, [s.key]: !so })}>{s.label}</Button>

@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { ChevronDown, ChevronLeft, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { OP_LABEL, type CatRes, type ScopeType } from "./shared";
-import { tr, useLang } from "@/i18n";
+import { tr } from "@/i18n";
 
 export type Scope = { read: boolean; create: boolean; update: boolean; cancel?: boolean; fields: string[]; write_fields: string[]; school_ids?: string[] };
 type Opt = { id: string; name: string };
@@ -15,7 +15,7 @@ const AREA: Record<string, string> = { get school() { return tr("ws24.resourcetr
 /** Searchable area → menu → sub-section tree of API resources; only resources allowed by the key type are listed. */
 export function ResourceTree({ cat, scopeType, scopes, onChange, disabled, schools }: {
   cat: CatRes[]; scopeType: ScopeType; scopes: Record<string, Scope>; onChange: (k: string, s: Scope) => void; disabled: Set<string>; schools: Opt[];
-}) { useLang();
+}) {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const [onlySel, setOnlySel] = useState(false);
@@ -55,7 +55,7 @@ export function ResourceTree({ cat, scopeType, scopes, onChange, disabled, schoo
           <div key={top} className="overflow-hidden rounded-lg border bg-background">
             <div className="flex items-center justify-between gap-2 bg-muted/50 px-3 py-2">
               <button type="button" className="flex min-w-0 items-center gap-1.5 text-start text-xs font-bold" onClick={() => setOpen({ ...open, [top]: !isOpen })}>
-                {isOpen ? <ChevronDown className="h-4 w-4 shrink-0" /> : <ChevronLeft className="h-4 w-4 shrink-0" />}
+                {isOpen ? <ChevronDown className="h-4 w-4 shrink-0" /> : <ChevronLeft className="h-4 w-4 shrink-0 ltr:rotate-180" />}
                 <span className="truncate">{menu}</span>
                 {scopeType === "mixed" && <span className="rounded bg-background px-1.5 py-0.5 text-[10px] font-normal text-muted-foreground">{AREA[area ?? "school"]}</span>}
               </button>
@@ -77,7 +77,7 @@ export function ResourceTree({ cat, scopeType, scopes, onChange, disabled, schoo
   );
 }
 
-function ResRow({ r, s, off, schools, onChange }: { r: CatRes; s: Scope; off: boolean; schools: Opt[]; onChange: (s: Scope) => void }) { useLang();
+function ResRow({ r, s, off, schools, onChange }: { r: CatRes; s: Scope; off: boolean; schools: Opt[]; onChange: (s: Scope) => void }) {
   const on = scopeOn(s);
   const ops = OPS.filter((op) => r.ops[op]);
   const nSens = r.fields.filter((f) => f.s && s.fields.includes(f.k)).length;

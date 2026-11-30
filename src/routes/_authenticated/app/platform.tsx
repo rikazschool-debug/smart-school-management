@@ -13,14 +13,14 @@ import { askText } from "@/components/confirm";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { SECTION_LABELS, useOrgSections, type SectionKey } from "@/components/owner-portal";
-import { localeOf, tr, useLang } from "@/i18n";
+import { localeOf, tr } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/platform")({
   head: () => ({ meta: [{ title: tr("ws24.platform.1619") }, { name: "description", content: tr("ws24.platform.1620") }] }),
   component: Page,
 });
 
-function Page() { useLang();
+function Page() {
   const { active } = useSession();
   const ok = active?.role === "platform_admin";
   const q = useQuery({
@@ -76,7 +76,7 @@ function Page() { useLang();
 
 type Ov = Record<string, Record<string, any>>;
 /** Platform-wide counts per section (no organization names or records). */
-function PlatformOverview() { useLang();
+function PlatformOverview() {
   const q = useQuery({ queryKey: ["platform-overview"], queryFn: async () => { const { data, error } = await db.rpc("platform_overview"); if (error) throw error; return data as Ov; } });
   if (q.isLoading) return <LoadingState rows={2} />;
   if (q.error) return <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />;
@@ -112,7 +112,7 @@ const KIND: Record<string, string> = { get stale() { return tr("ws24.platform.16
 const t = (v: unknown) => (v ? new Date(String(v)).toLocaleString(localeOf()) : "—");
 
 /** Live state of the scheduled file cleanup; checked independently every hour by its own scheduled monitor. */
-function CleanupHealth() { useLang();
+function CleanupHealth() {
   const q = useQuery({ queryKey: ["cleanup-health"], queryFn: async () => { const { data, error } = await db.rpc("cleanup_health"); if (error) throw error; return data as Row; } });
   if (q.isLoading) return <LoadingState />;
   if (q.error) return <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />;
@@ -135,7 +135,7 @@ function CleanupHealth() { useLang();
 }
 
 /** Per-organization section availability. Toggling needs a reason; history is append-only on the server. */
-function SectionsDialog({ org }: { org: Row }) { useLang();
+function SectionsDialog({ org }: { org: Row }) {
   const [open, setOpen] = useState(false);
   const qc = useQueryClient();
   const s = useOrgSections(open ? org["id"] : null);
@@ -173,7 +173,7 @@ function SectionsDialog({ org }: { org: Row }) { useLang();
 }
 
 /** Platform owner edits the organization name and its owner's name, ID number and mobile (used for ID + code sign-in). Saved only via platform_org_save. */
-function EditOrgDialog({ org }: { org: Row }) { useLang();
+function EditOrgDialog({ org }: { org: Row }) {
   const qc = useQueryClient();
   const owner = ((org["owners"] ?? []) as Row[])[0];
   const [open, setOpen] = useState(false);

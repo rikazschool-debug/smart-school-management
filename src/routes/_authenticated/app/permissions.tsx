@@ -20,7 +20,7 @@ import { resetStaffPassword } from "@/lib/accounts.functions";
 import { useServerFn } from "@tanstack/react-start";
 import { BASE_TABS, peopleForTab, type PermPerson } from "@/lib/perm-tabs";
 import { menuOrderedCatalog } from "@/lib/perm-order";
-import { localeOf, tr, useLang } from "@/i18n";
+import { localeOf, tr } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/permissions")({
   head: () => ({ meta: [{ title: tr("ws24.permissions.1539") }, { name: "description", content: tr("ws24.permissions.1540") }, { property: "og:title", content: tr("ws24.permissions.1539") }, { property: "og:description", content: tr("ws24.permissions.1541") }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
@@ -39,7 +39,7 @@ async function call(fn: string, args: Record<string, unknown>) {
   return data as unknown;
 }
 
-function Page() { useLang();
+function Page() {
   const { active } = useSession();
   if (!active) return null;
   if (active.role !== "org_owner" || !active.orgId) return <ForbiddenState />;
@@ -52,7 +52,7 @@ function Page() { useLang();
   );
 }
 
-function Tabs({ org, school }: { org: string; school: string | null }) { useLang();
+function Tabs({ org, school }: { org: string; school: string | null }) {
   const cat = useCatalog();
   const [tab, setTab] = useState<"users" | "roles" | "log">("users");
   const [sub, setSub] = useState<"actions" | "templates">("actions");
@@ -105,7 +105,7 @@ function useCatalog() {
   return useQuery({ queryKey: ["perm-catalog"], queryFn: async () => menuOrderedCatalog((await call("perm_catalog", {})) as never) as unknown as Catalog });
 }
 
-function Roles({ org }: { org: string }) { useLang();
+function Roles({ org }: { org: string }) {
   const qc = useQueryClient();
   const cat = useCatalog();
   const roles = useQuery({ queryKey: ["perm-roles", org], queryFn: async () => (await call("perm_roles_list", { _org: org })) as Row[] });
@@ -169,7 +169,7 @@ function Roles({ org }: { org: string }) { useLang();
   );
 }
 
-function People({ org, school, initialUser = null }: { org: string; school: string | null; initialUser?: string | null }) { useLang();
+function People({ org, school, initialUser = null }: { org: string; school: string | null; initialUser?: string | null }) {
   const qc = useQueryClient();
   const cat = useCatalog();
   const roles = useQuery({ queryKey: ["perm-roles", org], queryFn: async () => (await call("perm_roles_list", { _org: org })) as Row[] });
@@ -222,7 +222,7 @@ function People({ org, school, initialUser = null }: { org: string; school: stri
         <div className="min-w-0">
           {sel ? (
             <>
-              <button type="button" onClick={async () => { if (await confirmDiscard()) setUser(null); }} className="mb-3 inline-flex items-center gap-1 text-sm text-primary"><ArrowRight className="size-4" />{cur.label}</button>
+              <button type="button" onClick={async () => { if (await confirmDiscard()) setUser(null); }} className="mb-3 inline-flex items-center gap-1 text-sm text-primary"><ArrowRight className="size-4 ltr:rotate-180" />{cur.label}</button>
               {login(sel.user_id) && <ResetPassword org={org} user={sel.user_id} username={login(sel.user_id)!.username} />}
               <PersonPanel key={sel.user_id} org={org} user={sel.user_id} name={sel.name} c={cat.data!} roles={roles.data!} />
             </>
@@ -267,7 +267,7 @@ function People({ org, school, initialUser = null }: { org: string; school: stri
 }
 
 const ACT: Record<string, string> = { get role_create() { return tr("ws24.permissions.1572"); }, get role_update() { return tr("ws24.permissions.1573"); }, get role_archive() { return tr("ws24.permissions.1574"); }, get role_restore() { return tr("ws24.permissions.1575"); }, get assign() { return tr("ws24.permissions.1576"); }, get unassign() { return tr("ws24.permissions.1577"); }, get override() { return tr("ws24.permissions.1578"); } };
-function Log({ org }: { org: string }) { useLang();
+function Log({ org }: { org: string }) {
   const q = useQuery({ queryKey: ["perm-log", org], queryFn: async () => (await call("perm_log_list", { _org: org })) as Row[] });
   return (
     <Section title={tr("ws24.members.1535")}>
@@ -280,7 +280,7 @@ function Log({ org }: { org: string }) { useLang();
   );
 }
 
-function ResetPassword({ org, user, username }: { org: string; user: string; username: string }) { useLang();
+function ResetPassword({ org, user, username }: { org: string; user: string; username: string }) {
   const run = useServerFn(resetStaffPassword);
   const qc = useQueryClient();
   const [pw, setPw] = useState(""); const [busy, setBusy] = useState(false);
@@ -303,7 +303,7 @@ function ResetPassword({ org, user, username }: { org: string; user: string; use
 }
 
 /** «إدارة المستخدمين»: main areas → sections → the people who actually hold access there (each person once per section). */
-function UsersBySection({ org, c }: { org: string; c: Catalog }) { useLang();
+function UsersBySection({ org, c }: { org: string; c: Catalog }) {
   const people = useQuery({ queryKey: ["perm-people", org], queryFn: async () => (await call("perm_people", { _org: org })) as PermPerson[] });
   // One section per request, at most 3 at a time: each request stays well under the database time limit
   // (one request over every section timed out on a real organization). The list itself never waits for these counts.
@@ -348,7 +348,7 @@ function UsersBySection({ org, c }: { org: string; c: Catalog }) { useLang();
   const ST: Record<string, string> = { active: tr("ws24.platformsubs.610"), pending: tr("ws24.permissions.1582"), stopped: tr("ws24.resources.294") };
   if (sel) return (
     <div>
-      <button type="button" onClick={() => setUser(null)} className="mb-3 inline-flex items-center gap-1 text-sm text-primary"><ArrowRight className="size-4" />{tr("ws24.platformhome.555")}</button>
+      <button type="button" onClick={() => setUser(null)} className="mb-3 inline-flex items-center gap-1 text-sm text-primary"><ArrowRight className="size-4 ltr:rotate-180" />{tr("ws24.platformhome.555")}</button>
       {login(sel.user_id) && <ResetPassword org={org} user={sel.user_id} username={login(sel.user_id)!.username} />}
       <PersonPanel org={org} user={sel.user_id} name={sel.name} c={c} roles={roles.data!} />
     </div>

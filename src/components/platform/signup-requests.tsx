@@ -6,17 +6,17 @@ import { EmptyState, ErrorState, ForbiddenState, LoadingState, PageHeader } from
 import { useSession } from "@/lib/session";
 import { Button } from "@/components/ui/button";
 import { arabicError } from "@/lib/session";
-import { localeOf, tr, useLang } from "@/i18n";
+import { localeOf, tr } from "@/i18n";
 
 const ST: Record<string, string> = { get new() { return tr("ws24.platformhome.546"); }, get contacted() { return tr("ws24.platformhome.547"); }, get accepted() { return tr("ws24.platformhome.548"); }, get rejected() { return tr("ws24.panels.173"); } };
 const STG: Record<string, string> = { get kg() { return tr("ws24.signupreques.615"); }, get primary() { return tr("ws24.signupreques.616"); }, get middle() { return tr("ws24.signupreques.617"); }, get secondary() { return tr("ws24.signupreques.618"); }, get intl() { return tr("ws24.signupreques.619"); } };
 
 /** Platform owner: public school-registration requests, newest first. */
-export function SignupRequests() { useLang();
+export function SignupRequests() {
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ["signup-requests"], queryFn: async () => { const { data, error } = await db.rpc("platform_signup_requests"); if (error) throw error; return (data ?? []) as Row[]; } });
   async function setStatus(r: Row, status: string) {
-    const note = await askText(tr("ws24.signupreques.620", { v0: r["ref"], v1: ST[status] }), { long: true });
+    const note = await askText(tr("ws24.signupreques.620", { v0: r["ref"], v1: ST[status] ?? "" }), { long: true });
     if (note === null) return;
     const { error } = await db.rpc("platform_signup_set", { _id: r["id"], _status: status, _note: note ?? "" });
     if (error) { toast.error(arabicError(error)); return; }
@@ -54,7 +54,7 @@ export function SignupRequests() { useLang();
 }
 
 /** /app/signup-requests page (platform admin only; RPCs re-check). */
-export function SignupRequestsPage() { useLang();
+export function SignupRequestsPage() {
   const { active } = useSession();
   if (active?.role !== "platform_admin") return <ForbiddenState />;
   return (<><PageHeader title={tr("ws24.platformhome.566")} desc={tr("ws24.signupreques.623")} /><SignupRequests /></>);

@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { selectCls } from "@/components/ui/native-select";
 import { ROLE_LABELS, type Role } from "@/lib/roles";
-import { tr, useLang } from "@/i18n";
+import { tr } from "@/i18n";
 
 // Department + eligible person for one branch. Lists come only from support_route_departments / support_route_candidates;
 // the server re-checks branch, department and eligibility on save (support_open / support_action / support_set_department).
@@ -30,7 +30,7 @@ export function RoutePicker({ school, ticket, dept, onDept, who, onWho, showDept
   dept: string; onDept: (v: string) => void;
   who: RouteCand | null; onWho: (v: RouteCand | null) => void;
   showDept?: boolean;
-}) { useLang();
+}) {
   const [q, setQ] = useState("");
   const depts = useRouteDepts(school, ticket);
   const cands = useQuery({

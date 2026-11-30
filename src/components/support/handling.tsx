@@ -14,14 +14,14 @@ import { PeoplePicker } from "@/components/people-picker";
 import { RoutePicker, useRouteDepts, type RouteCand } from "@/components/support/route-picker";
 import { Pill, fmt } from "@/components/admin/shared";
 import { arabicError } from "@/lib/session";
-import { tr, useLang } from "@/i18n";
+import { tr } from "@/i18n";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = any;
 const INFO_STATUS: Record<string, string> = { get open() { return tr("ws24.handling.881"); }, get answered() { return tr("ws24.handling.882"); }, get cancelled() { return tr("ws24.handling.883"); } };
 
 /** Assignment, branch transfer and escalation (manager / org owner only — the server re-checks every step). */
-export function ManagePanel({ d, onChange }: { d: Row; onChange: () => void }) { useLang();
+export function ManagePanel({ d, onChange }: { d: Row; onChange: () => void }) {
   const t = d.ticket, can = d.can;
   const open = !["closed", "cancelled"].includes(t.status);
   const [who, setWho] = useState<RouteCand | null>(null);
@@ -132,7 +132,7 @@ export function ManagePanel({ d, onChange }: { d: Row; onChange: () => void }) {
 }
 
 /** Internal notes (private to one recipient, or shared with the handling team) and information requests. */
-export function InternalPanel({ d, userId, onChange }: { d: Row; userId: string; onChange: () => void }) { useLang();
+export function InternalPanel({ d, userId, onChange }: { d: Row; userId: string; onChange: () => void }) {
   const t = d.ticket;
   const open = !["closed", "cancelled"].includes(t.status);
   const [kind, setKind] = useState<"private" | "team">("team");
@@ -233,7 +233,7 @@ export function InternalPanel({ d, userId, onChange }: { d: Row; userId: string;
 }
 
 /** Requests addressed to me: I see only the question, never the ticket. */
-export function InfoInbox() { useLang();
+export function InfoInbox() {
   const qc = useQueryClient();
   const q = useQuery({
     queryKey: ["support-info-inbox"],

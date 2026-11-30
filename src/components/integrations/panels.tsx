@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Pause, Play, Plus, RotateCw, Send, Zap, Pencil, Check, X, KeyRound, Activity, Bell, Fingerprint, Lock, FlaskConical, ShieldCheck, Gauge } from "lucide-react";
-import { tr, useLang } from "@/i18n";
+import { tr } from "@/i18n";
 type Tone = "ok" | "warn" | "bad";
 import { toast } from "sonner";
 import { ask, askText } from "@/components/confirm";
@@ -22,7 +22,7 @@ import { act, Badge, Card, DELIVERY_STATUS, EVENT_LABELS, fmt, HOOK_STATUS, Json
 import { useKeys } from "./keys";
 
 // ---------- overview ----------
-export function OverviewTab({ orgId }: { orgId: string }) { useLang();
+export function OverviewTab({ orgId }: { orgId: string }) {
   const q = useQuery({ queryKey: ["api", "overview", orgId], queryFn: () => rpc<Row>("api_overview", { _org: orgId }) });
   if (q.isLoading) return <LoadingState rows={2} />;
   if (q.error) return <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />;
@@ -94,7 +94,7 @@ export function OverviewTab({ orgId }: { orgId: string }) { useLang();
 }
 
 // ---------- logs ----------
-export function LogsTab({ orgId }: { orgId: string }) { useLang();
+export function LogsTab({ orgId }: { orgId: string }) {
   const keys = useKeys(orgId);
   const [key, setKey] = useState(""); const [outcome, setOutcome] = useState("");
   const q = useQuery({ queryKey: ["api", "logs", orgId, key, outcome], queryFn: () => rpc<Row[]>("api_requests_list", { _org: orgId, _key: key || null, _outcome: outcome || null, _limit: 200 }) });
@@ -131,7 +131,7 @@ export function LogsTab({ orgId }: { orgId: string }) { useLang();
 
 // ---------- webhooks ----------
 type HookDraft = { id: string | null; name: string; key_id: string; url: string; events: string[]; include_data: boolean };
-export function WebhooksTab({ orgId }: { orgId: string }) { useLang();
+export function WebhooksTab({ orgId }: { orgId: string }) {
   const qc = useQueryClient();
   const keys = useKeys(orgId); const cat = useCatalog();
   const hooks = useQuery({ queryKey: ["api", "hooks", orgId], queryFn: () => rpc<Row[]>("api_webhooks_list", { _org: orgId }) });
@@ -215,7 +215,7 @@ export function WebhooksTab({ orgId }: { orgId: string }) { useLang();
 }
 
 // ---------- inbox ----------
-export function InboxTab({ orgId }: { orgId: string }) { useLang();
+export function InboxTab({ orgId }: { orgId: string }) {
   const qc = useQueryClient(); const [st, setSt] = useState("pending");
   const q = useQuery({ queryKey: ["api", "inbox", orgId, st], queryFn: () => rpc<Row[]>("api_inbox_list", { _org: orgId, _status: st || null }) });
   const S: Record<string, string> = { pending: tr("ws24.panels.171"), approved: tr("ws24.panels.172"), rejected: tr("ws24.panels.173"), failed: tr("ws24.panels.174"), cancelled: tr("ws24.panels.175") };
@@ -225,7 +225,7 @@ export function InboxTab({ orgId }: { orgId: string }) { useLang();
     if (approve) { if (!(await ask(isPay(i) ? tr("ws24.panels.176", { v0: i["amount"], v1: i["student_name"] }) : tr("ws24.panels.177", { v0: i["payload"]?.["title"], v1: i["resource_label"] })))) return; }
     else { reason = await askText(tr("ws24.panels.178"), { required: true }); if (!reason) return; }
     const r = await act<{ status: string; error?: string }>("api_inbox_decide", { _id: i["id"], _approve: approve, _reason: reason });
-    if (r?.status === "failed") toast.error(tr("ws24.panels.179", { error: r.error })); else if (r) toast.success(approve ? (isPay(i) ? tr("ws24.panels.180") : tr("ws24.panels.181")) : tr("ws24.panels.182"));
+    if (r?.status === "failed") toast.error(tr("ws24.panels.179", { error: r.error ?? "" })); else if (r) toast.success(approve ? (isPay(i) ? tr("ws24.panels.180") : tr("ws24.panels.181")) : tr("ws24.panels.182"));
     qc.invalidateQueries({ queryKey: ["api"] });
   };
   return (
@@ -247,7 +247,7 @@ export function InboxTab({ orgId }: { orgId: string }) { useLang();
 }
 
 // ---------- explorer ----------
-export function ExplorerTab({ orgId }: { orgId: string }) { useLang();
+export function ExplorerTab({ orgId }: { orgId: string }) {
   const keys = useKeys(orgId); const cat = useCatalog();
   const [key, setKey] = useState(""); const [method, setMethod] = useState("GET"); const [path, setPath] = useState("students"); const [qs, setQs] = useState("per_page=5"); const [body, setBody] = useState("{}");
   const [out, setOut] = useState<Row | null>(null); const [busy, setBusy] = useState(false);
@@ -283,7 +283,7 @@ function download(name: string, v: unknown) {
   const url = URL.createObjectURL(new Blob([JSON.stringify(v, null, 2)], { type: "application/json" }));
   const a = document.createElement("a"); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-export function DocsTab() { useLang();
+export function DocsTab() {
   const cat = useCatalog();
   const base = typeof window === "undefined" ? "/api/public/v1" : `${window.location.origin}/api/public/v1`;
   const Code = ({ c }: { c: string }) => <pre className="overflow-auto rounded-md bg-muted p-3 text-xs" dir="ltr">{c}</pre>;

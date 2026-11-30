@@ -5,7 +5,7 @@ import { selectCls } from "@/components/ui/native-select";
 import { ErrorState, LoadingState } from "@/components/states";
 import { arabicError, type AppContext } from "@/lib/session";
 import type { SupportTab } from "@/lib/roles";
-import { tr, useLang } from "@/i18n";
+import { tr } from "@/i18n";
 
 // KPIs come from support_summary (scoped by support_manager on the server); each card opens the matching filtered list.
 type S = { open: number; unassigned: number; waiting: number; overdue: number; resolved: number; mine_assigned: number };
@@ -13,7 +13,7 @@ const cards = (): [keyof S, string, SupportTab, string][] => [
   ["open", tr("ws24.summary.1018"), "manage", "open"], ["unassigned", tr("ws24.calls.706"), "manage", "unassigned"], ["waiting", tr("ws24.summary.1019"), "manage", "waiting"],
   ["overdue", tr("ws24.summary.1020"), "manage", "overdue"], ["resolved", tr("ws24.summary.1021"), "manage", "done"], ["mine_assigned", tr("ws24.summary.1022"), "assigned", "open"],
 ];
-export function SupportSummary({ ctx, onPick }: { ctx: AppContext; onPick: (tab: SupportTab, st?: string) => void }) { useLang();
+export function SupportSummary({ ctx, onPick }: { ctx: AppContext; onPick: (tab: SupportTab, st?: string) => void }) {
   const owner = ctx.role === "org_owner";
   const [school, setSchool] = useState("");
   const scopeSchool = owner ? school || null : ctx.schoolId;

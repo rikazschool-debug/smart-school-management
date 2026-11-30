@@ -10,7 +10,7 @@ import { SupportSummary } from "@/components/support/summary";
 import { WhatsAppInbox, useWaOrgOk } from "@/components/support/whatsapp";
 import type { MqSection } from "@/components/support/calls";
 import { HoursNote, InfoInbox, NewTicket, SupportReports, SupportSettings, TAB_LABEL, TicketDetail, TicketList } from "@/components/support/support";
-import { tr, useLang } from "@/i18n";
+import { tr } from "@/i18n";
 
 type Search = { p?: "1"; t?: string; tab?: SupportTab | "settings"; st?: string; mq?: MqSection };
 
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/_authenticated/app/support")({
   component: Page,
 });
 
-function Page() { useLang();
+function Page() {
   const { active, user } = useSession();
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/app/support" });

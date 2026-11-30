@@ -4,12 +4,12 @@ import { ArrowLeft, Building2, ClipboardList, Inbox, ShieldCheck, UsersRound, ty
 import { db, type Row } from "@/components/crud-page";
 import { ErrorState, LoadingState } from "@/components/states";
 import { arabicError } from "@/lib/session";
-import { tr, useLang } from "@/i18n";
+import { tr } from "@/i18n";
 
 const STATUS: Record<string, string> = { get new() { return tr("ws24.platformhome.546"); }, get contacted() { return tr("ws24.platformhome.547"); }, get accepted() { return tr("ws24.platformhome.548"); }, get rejected() { return tr("ws24.panels.173"); } };
 
 /** Platform owner home: real totals from platform_orgs / platform_overview / platform_signup_requests (all platform-admin-only RPCs). */
-export function PlatformHome() { useLang();
+export function PlatformHome() {
   const orgs = useQuery({ queryKey: ["platform-orgs"], queryFn: async () => { const { data, error } = await db.rpc("platform_orgs"); if (error) throw error; return (data ?? []) as Row[]; } });
   const ov = useQuery({ queryKey: ["platform-overview"], queryFn: async () => { const { data, error } = await db.rpc("platform_overview"); if (error) throw error; return data as Row; } });
   const req = useQuery({ queryKey: ["signup-requests"], queryFn: async () => { const { data, error } = await db.rpc("platform_signup_requests"); if (error) throw error; return (data ?? []) as Row[]; } });
@@ -46,7 +46,7 @@ export function PlatformHome() { useLang();
         <section className="rounded-2xl border bg-card shadow-sm lg:col-span-2">
           <header className="flex items-center justify-between border-b p-4">
             <h2 className="font-bold">{tr("ws24.platformhome.561")}</h2>
-            <Link to="/app/platform" className="inline-flex items-center gap-1 text-sm text-primary hover:underline">{tr("ws24.platformhome.562")} <ArrowLeft className="size-4" /></Link>
+            <Link to="/app/platform" className="inline-flex items-center gap-1 text-sm text-primary hover:underline">{tr("ws24.platformhome.562")} <ArrowLeft className="size-4 ltr:rotate-180" /></Link>
           </header>
           {!real.length ? <p className="p-6 text-sm text-muted-foreground">{tr("ws24.platformhome.563")}</p> : (
             <ul className="divide-y">
@@ -66,7 +66,7 @@ export function PlatformHome() { useLang();
         <section className="rounded-2xl border bg-card shadow-sm">
           <header className="flex items-center justify-between border-b p-4">
             <h2 className="flex items-center gap-2 font-bold"><ClipboardList className="size-4 text-primary" />{tr("ws24.platformhome.566")}</h2>
-            <Link to="/app/signup-requests" className="inline-flex items-center gap-1 text-sm text-primary hover:underline">{tr("ws24.panels.237")} <ArrowLeft className="size-4" /></Link>
+            <Link to="/app/signup-requests" className="inline-flex items-center gap-1 text-sm text-primary hover:underline">{tr("ws24.panels.237")} <ArrowLeft className="size-4 ltr:rotate-180" /></Link>
           </header>
           {req.isLoading ? <LoadingState rows={2} /> : !reqs.length ? <p className="p-6 text-sm text-muted-foreground">{tr("ws24.platformhome.567")}</p> : (
             <ul className="divide-y">

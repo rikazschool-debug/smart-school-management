@@ -13,7 +13,7 @@ import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { arabicError } from "@/lib/session";
 import { act, Badge, Card, fmt, KEY_STATUS, rpc, SCOPE_TYPES, SecretDialog, useCatalog, useDirectory, type Row, type ScopeType } from "./shared";
 import { ResourceTree, scopeOn, type Scope } from "./resource-tree";
-import { tr, useLang } from "@/i18n";
+import { tr } from "@/i18n";
 
 type Opt = { id: string; name: string; school_id?: string; year_id?: string; stage_id?: string; grade_id?: string };
 type Opts = { schools: Opt[]; years: Opt[]; terms: Opt[]; stages: Opt[]; grades: Opt[]; sections: Opt[] };
@@ -39,7 +39,7 @@ function fromRow(k: Row | null): Draft {
   };
 }
 
-export function KeysTab({ orgId }: { orgId: string }) { useLang();
+export function KeysTab({ orgId }: { orgId: string }) {
   const qc = useQueryClient();
   const keys = useKeys(orgId);
   const [edit, setEdit] = useState<Draft | null>(null);
@@ -107,7 +107,7 @@ export function KeysTab({ orgId }: { orgId: string }) { useLang();
   );
 }
 
-function HistoryDialog({ k, onClose }: { k: Row; onClose: () => void }) { useLang();
+function HistoryDialog({ k, onClose }: { k: Row; onClose: () => void }) {
   const q = useQuery({ queryKey: ["api", "changes", k["id"]], queryFn: () => rpc<Row[]>("api_key_changes", { _id: k["id"] }) });
   const A: Record<string, string> = { create: tr("ws24.keys.26"), update: tr("ws24.keys.27"), rotate: tr("ws24.keys.28"), "status:paused": tr("ws24.keys.29"), "status:active": tr("ws24.keys.30"), "status:revoked": tr("ws24.keys.31"), webhook_create: tr("ws24.keys.32"), webhook_update: tr("ws24.keys.33"), webhook_rotate: tr("ws24.keys.34") };
   return (
@@ -142,7 +142,7 @@ function Section({ n, icon: Icon, title, hint, children }: { n: number; icon: Lu
 const chip = (on: boolean) => `rounded-full border px-2.5 py-1 text-xs transition-colors ${on ? "border-primary bg-primary text-primary-foreground" : "bg-background hover:border-primary/50 hover:bg-primary/5"}`;
 
 /** Multi-select chips; options are grouped per school so repeated names (e.g. the same year in each branch) stay distinguishable. */
-function Multi({ label, opts, value, onChange, hint, schools }: { label: string; opts: Opt[]; value: string[]; onChange: (v: string[]) => void; hint: string; schools: Opt[] }) { useLang();
+function Multi({ label, opts, value, onChange, hint, schools }: { label: string; opts: Opt[]; value: string[]; onChange: (v: string[]) => void; hint: string; schools: Opt[] }) {
   if (!opts.length) return null;
   const toggle = (id: string) => onChange(value.includes(id) ? value.filter((x) => x !== id) : [...value, id]);
   const byS = new Map<string, Opt[]>();
@@ -170,7 +170,7 @@ function Multi({ label, opts, value, onChange, hint, schools }: { label: string;
   );
 }
 
-function KeyForm({ orgId, draft, onClose, onSaved }: { orgId: string; draft: Draft; onClose: () => void; onSaved: (secret: string | null) => void }) { useLang();
+function KeyForm({ orgId, draft, onClose, onSaved }: { orgId: string; draft: Draft; onClose: () => void; onSaved: (secret: string | null) => void }) {
   const [d, setD] = useState<Draft>(draft);
   const [busy, setBusy] = useState(false);
   const cat = useCatalog();

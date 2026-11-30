@@ -14,11 +14,12 @@ import { DraftFiles, type DraftFile } from "@/components/support/draft-files";
 import type { Branch } from "@/components/support/caps";
 import { TicketFields } from "./ticket-fields";
 import { contactSchema, EMPTY_CONTACT, topicName } from "./ticket-model";
-import { tr, useLang } from "@/i18n";
+import { tr } from "@/i18n";
+import { trv } from "@/i18n/ws24";
 
 // Internal ticket opened by the org owner / principal for one branch: branch → department (optional) → person (optional) + attachments.
 // support_open re-checks branch/department/assignee/files and is idempotent by client key.
-export function InternalTicket({ ctx, branches: allowed, assignable = [], onDone, onCancel, onOwn }: { ctx: AppContext; branches: Branch[]; assignable?: Branch[]; onDone: (id: string) => void; onCancel: () => void; onOwn: () => void }) { useLang();
+export function InternalTicket({ ctx, branches: allowed, assignable = [], onDone, onCancel, onOwn }: { ctx: AppContext; branches: Branch[]; assignable?: Branch[]; onDone: (id: string) => void; onCancel: () => void; onOwn: () => void }) {
   const owner = ctx.role === "org_owner";
   // branches where the person holds support.create (support_caps); support_open re-checks
   const pick = allowed.length > 1;
@@ -78,7 +79,7 @@ export function InternalTicket({ ctx, branches: allowed, assignable = [], onDone
         <div className="space-y-2 rounded-lg border bg-muted/40 p-3 text-sm" aria-label={tr("ws24.internaltick.986")}>
           <p className="font-semibold">{tr("ws24.internaltick.994")}</p>
           <p>{tr("ws24.internaltick.995")} <b>{schoolName ?? "—"}</b></p>
-          <p>{tr("ws24.internaltick.996")} <b>{contact.topic ? `${topicName(contact.topic)} — ${contact.subtopic}` : tr("ws24.internaltick.987")}</b></p>
+          <p>{tr("ws24.internaltick.996")} <b>{contact.topic ? `${topicName(contact.topic)} — ${trv(contact.subtopic)}` : tr("ws24.internaltick.987")}</b></p>
           <p>{tr("ws24.internaltick.997")} <b>{contact.contact_name || "—"}</b> {tr("ws24.internaltick.998")} <b dir="ltr">{contact.contact_phone || "—"}</b></p>
           <p>{tr("ws24.internaltick.999")} <b>{who ? `${who.name} · ${ROLE_LABELS[who.role as Role] ?? who.role}` : tr("ws24.internaltick.988")}</b></p>
           <p>{tr("ws24.internaltick.1000")} <b>{files.length ? files.map((f) => f.file.name).join(tr("ws24.panels.201")) : tr("ws24.permperson.470")}</b></p>

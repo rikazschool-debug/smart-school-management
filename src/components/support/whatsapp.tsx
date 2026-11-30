@@ -14,7 +14,7 @@ import { waMedia, waSend, waSync, waSyncAssign } from "@/lib/wa-inbox.functions"
 import { Composer, ContactCard } from "@/components/support/whatsapp-extras";
 import { ActionBar } from "@/components/support/whatsapp-actions";
 import { waInboxRuntime } from "@/lib/wati-inbox-status.functions";
-import { tr, useLang } from "@/i18n";
+import { tr } from "@/i18n";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = any;
@@ -23,7 +23,7 @@ const KIND: Record<string, string> = { get image() { return tr("ws24.whatsappact
 import { waWhen as when } from "@/lib/wa-time";
 
 /** «واتساب» tab: conversations visible per WATI assignment (owner = all; «محادثاتي» / «محادثات الفرع» by permission). The server filters. */
-export function WhatsAppInbox() { useLang();
+export function WhatsAppInbox() {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<string | null>(null);
   const [links, setLinks] = useState(false);
@@ -172,12 +172,12 @@ export function WhatsAppInbox() { useLang();
         <div className="rounded-lg border bg-card">
           <div className="flex items-center gap-2 border-b p-2">
             <div className="relative flex-1">
-              <Search className="absolute right-2 top-2.5 size-4 text-muted-foreground" />
+              <Search className="absolute end-2 top-2.5 size-4 text-muted-foreground" />
               <Input
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder={tr("ws24.whatsapp.1405")}
-                className="pr-8"
+                className="pe-8"
               />
             </div>
             <Button
@@ -202,7 +202,7 @@ export function WhatsAppInbox() { useLang();
                 <li key={c.id}>
                   <button
                     onClick={() => setOpen(c.id)}
-                    className={`w-full p-3 text-right hover:bg-muted ${open === c.id ? "bg-muted" : ""}`}
+                    className={`w-full p-3 text-start hover:bg-muted ${open === c.id ? "bg-muted" : ""}`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="truncate font-medium">
@@ -275,7 +275,7 @@ export function WhatsAppInbox() { useLang();
 
 /** Owner-only page: WATI operator code → Rikaz employee, WATI team code → branch, with sample chats to verify before saving. */
 /** WATI identity needed for «تحويل المحادثة»: operator email (assign) / exact team name (contact teams). Owner-only, audited. */
-function WatiId({ kind, code, cur, guess, onSaved }: { kind: "op" | "team"; code: string; cur: string; guess: string; onSaved: () => void }) { useLang();
+function WatiId({ kind, code, cur, guess, onSaved }: { kind: "op" | "team"; code: string; cur: string; guess: string; onSaved: () => void }) {
   const [v, setV] = useState(cur || guess);
   const save = async () => {
     const r = kind === "op" ? await supabase.rpc("wa_link_operator_email" as never, { _code: code, _email: v } as never)
@@ -288,7 +288,7 @@ function WatiId({ kind, code, cur, guess, onSaved }: { kind: "op" | "team"; code
     <Button size="sm" variant="outline" className="shrink-0" disabled={v.trim() === cur} onClick={() => void save()}>{tr("ws24.panels.235")}</Button></div>);
 }
 
-function WaLinks({ onBack }: { onBack: () => void }) { useLang();
+function WaLinks({ onBack }: { onBack: () => void }) {
   const qc = useQueryClient();
   const d = useQuery({ queryKey: ["wa-codes"], queryFn: async () => { const r = await supabase.rpc("wa_codes" as never); if (r.error) throw r.error; return r.data as Row; } });
   const [pick, setPick] = useState<Record<string, string>>({});
@@ -355,7 +355,7 @@ function WaLinks({ onBack }: { onBack: () => void }) { useLang();
   );
 }
 
-function Thread({ id, owner }: { id: string; owner: boolean }) { useLang();
+function Thread({ id, owner }: { id: string; owner: boolean }) {
   const qc = useQueryClient();
   const sync = useServerFn(waSync); const send = useServerFn(waSend); const media = useServerFn(waMedia);
   const t = useQuery({
@@ -435,7 +435,7 @@ export function useWaOrgOk(orgId: string | null | undefined) {
 }
 
 /** Owner-only: bot list options (by WATI row id, title as fallback) → Rikaz branch. Informational; never grants access. */
-function BotBranches() { useLang();
+function BotBranches() {
   const qc = useQueryClient();
   const d = useQuery({ queryKey: ["wa-bot"], queryFn: async () => { const r = await supabase.rpc("wa_bot_choices" as never); if (r.error) throw r.error; return r.data as Row; } });
   const [pick, setPick] = useState<Record<string, string>>({});

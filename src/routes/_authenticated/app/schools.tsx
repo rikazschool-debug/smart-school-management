@@ -20,7 +20,7 @@ import { SchoolLogo } from "@/components/school-logo";
 import { PlatformSchools } from "@/components/platform/platform-schools";
 import { supabase } from "@/integrations/supabase/client";
 import { SchoolResponsibilitiesDialog } from "@/components/school-responsibilities";
-import { localeOf, tr, useLang } from "@/i18n";
+import { localeOf, tr } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/schools")({
   validateSearch: (s: Record<string, unknown>): { new?: "school" | "branch" } => (s["new"] === "branch" ? { new: "branch" } : s["new"] === true || s["new"] === "true" || s["new"] === "school" ? { new: "school" } : {}),
@@ -43,7 +43,7 @@ function Page() {
   return <SchoolsPage />;
 }
 
-function SchoolsPage() { useLang();
+function SchoolsPage() {
   const { active, contexts, setActive, refresh } = useSession();
   const search = Route.useSearch();
   const navigate = useNavigate();
@@ -230,7 +230,7 @@ function SchoolsPage() { useLang();
   );
 }
 
-function LinkStaffDialog({ school, onClose, onDone }: { school: Row | null; onClose: () => void; onDone: () => void }) { useLang();
+function LinkStaffDialog({ school, onClose, onDone }: { school: Row | null; onClose: () => void; onDone: () => void }) {
   const [email, setEmail] = useState("");
   const [role, setRole] = useState<Role>("teacher");
   const [busy, setBusy] = useState(false);
@@ -270,7 +270,7 @@ function LinkStaffDialog({ school, onClose, onDone }: { school: Row | null; onCl
 }
 
 /** Click the square to upload/replace the school logo (owner or platform admin; checked on the server). */
-function LogoPicker({ schoolId, onDone }: { schoolId: string; onDone: () => void }) { useLang();
+function LogoPicker({ schoolId, onDone }: { schoolId: string; onDone: () => void }) {
   const [busy, setBusy] = useState(false);
   async function pick(f: File | undefined) {
     if (!f) return;

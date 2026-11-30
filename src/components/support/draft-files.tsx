@@ -5,13 +5,13 @@ import { db } from "@/components/crud-page";
 import { uploadObject } from "@/components/classroom-posts";
 import { Button } from "@/components/ui/button";
 import { arabicError } from "@/lib/session";
-import { tr, useLang } from "@/i18n";
+import { tr } from "@/i18n";
 
 // Attachments chosen in the create form. create_support_draft_file validates type/size/permission and makes a pending row;
 // support_open links only fully uploaded files (it re-checks the stored object).
 export type DraftFile = { key: string; file: File; id?: string | undefined; state: "uploading" | "ok" | "failed"; error?: string | undefined };
 
-export function DraftFiles({ school, files, setFiles }: { school: string; files: DraftFile[]; setFiles: (f: (p: DraftFile[]) => DraftFile[]) => void }) { useLang();
+export function DraftFiles({ school, files, setFiles }: { school: string; files: DraftFile[]; setFiles: (f: (p: DraftFile[]) => DraftFile[]) => void }) {
   const aborts = useRef(new Map<string, AbortController>());
   const patch = (key: string, p: Partial<DraftFile>) => setFiles((l) => l.map((x) => (x.key === key ? { ...x, ...p } : x)));
   async function upload(d: DraftFile) {

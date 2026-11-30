@@ -3,7 +3,7 @@ import { PageHeader, ForbiddenState, LoadingState, EmptyState } from "@/componen
 import { useSession } from "@/lib/session";
 import { TagsAdmin } from "@/components/people/tags-admin";
 import { KIND_LABEL, TagChip, usePpCaps, useSchoolOrg, useTags, type PersonKind } from "@/components/people/shared";
-import { tr, useLang } from "@/i18n";
+import { tr } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/tags")({
   component: Page,
@@ -13,7 +13,7 @@ export const Route = createFileRoute("/_authenticated/app/tags")({
 const KINDS: PersonKind[] = ["student", "teacher", "guardian"];
 
 /** Tags dictionary grouped by person type; server (pp_caps / pp_tag_list / pp_tag_save) decides access. */
-function Page() { useLang();
+function Page() {
   const { active } = useSession();
   const schoolId = active?.schoolId ?? null;
   const caps = usePpCaps(schoolId);

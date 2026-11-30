@@ -3,11 +3,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { selectCls } from "@/components/ui/native-select";
 import { SUPPORT_TOPICS, topicName, type TicketContact } from "./ticket-model";
-import { tr, useLang } from "@/i18n";
+import { tr } from "@/i18n";
 import { trv } from "@/i18n/ws24";
 
 const ICONS = [BookOpen, CalendarCheck, Wallet, Bus, Sparkles, HeartPulse, FileText, MessageSquareWarning];
-export function TicketFields({ value, onChange, prefix }: { value: TicketContact; onChange: (v: TicketContact) => void; prefix: string }) { useLang();
+export function TicketFields({ value, onChange, prefix }: { value: TicketContact; onChange: (v: TicketContact) => void; prefix: string }) {
   const topic = SUPPORT_TOPICS.find(t => t.id === value.topic);
   const Icon = ICONS[SUPPORT_TOPICS.findIndex(t => t.id === value.topic)] ?? FileText;
   return <div className="space-y-4 border-y py-4">

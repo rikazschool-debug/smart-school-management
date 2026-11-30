@@ -7,10 +7,10 @@ import { EmptyState, ErrorState, LoadingState, PageHeader } from "@/components/s
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { arabicError, useSession } from "@/lib/session";
-import { tr, useLang } from "@/i18n";
+import { tr } from "@/i18n";
 
 /** Platform owner: every group and its branches; opening one switches into that group's/branch's context (full group menu). */
-export function PlatformSchools() { useLang();
+export function PlatformSchools() {
   const { contexts, setActive } = useSession();
   const navigate = useNavigate();
   const [q, setQ] = useState("");
@@ -45,7 +45,7 @@ export function PlatformSchools() { useLang();
                     <button key={s["id"]} type="button" onClick={() => open(s["id"])} className="group flex items-center gap-3 rounded-xl border p-3 text-start transition hover:border-primary hover:shadow-sm">
                       <Building2 className="size-5 shrink-0 text-primary" />
                       <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{s["name"]}</span><span className="block text-xs text-muted-foreground">{s["city"] ?? "—"}{!s["is_active"] && <span className="text-destructive"> {tr("ws24.platformscho.595")}</span>}</span></span>
-                      <ArrowLeft className="size-4 text-muted-foreground transition group-hover:-translate-x-1 group-hover:text-primary" />
+                      <ArrowLeft className="size-4 text-muted-foreground transition rtl:group-hover:-translate-x-1 ltr:group-hover:translate-x-1 group-hover:text-primary ltr:rotate-180" />
                     </button>
                   ))}
                 </div>

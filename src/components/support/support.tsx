@@ -22,7 +22,8 @@ import { SupportHoursPanel } from "@/components/support/hours";
 import type { Branch, SupportCaps } from "@/components/support/caps";
 import { TicketFields } from "./ticket-fields";
 import { contactSchema, EMPTY_CONTACT, topicName } from "./ticket-model";
-import { tr, useLang } from "@/i18n";
+import { tr } from "@/i18n";
+import { trv } from "@/i18n/ws24";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = any;
@@ -74,7 +75,7 @@ function useSettings(orgId: string | null) {
   });
 }
 
-export function HoursNote({ orgId }: { orgId: string | null }) { useLang();
+export function HoursNote({ orgId }: { orgId: string | null }) {
   const s = useSettings(orgId);
   if (!s.data) return null;
   return (
@@ -88,7 +89,7 @@ export function HoursNote({ orgId }: { orgId: string | null }) { useLang();
 /* ---------------- list ---------------- */
 export { InfoInbox } from "@/components/support/handling";
 
-export function TicketList({ ctx, box, onOpen, initialStatus, caps }: { ctx: Ctx; box: SupportTab; onOpen: (id: string) => void; initialStatus?: string | undefined; caps?: SupportCaps }) { useLang();
+export function TicketList({ ctx, box, onOpen, initialStatus, caps }: { ctx: Ctx; box: SupportTab; onOpen: (id: string) => void; initialStatus?: string | undefined; caps?: SupportCaps }) {
   const [q, setQ] = useState("");
   const [status, setStatus] = useState(initialStatus ?? "");
   const [prio, setPrio] = useState("");
@@ -139,7 +140,7 @@ export function TicketList({ ctx, box, onOpen, initialStatus, caps }: { ctx: Ctx
       const all = (await fetchAllRows((o) => db.rpc("support_list_details", { _args: args(o, 100) }))).filter((r) => platform || caps?.owner || exportNames.has(r.school_name));
       const headers = [tr("ws24.calls.674"), tr("ws24.platformnoti.583"), tr("ws24.panels.226"), tr("ws24.calls.695"), tr("ws24.calls.847"), tr("ws24.calls.666"), tr("ws24.resources.288"), tr("ws24.support.1051"), tr("ws24.support.1052"), tr("ws24.support.1053"), tr("ws24.support.1054"), tr("ws24.support.1055"), tr("ws24.support.1056"), tr("ws24.calls.801"), tr("ws24.support.1057"), tr("ws24.support.1058"), tr("ws24.support.1059"), tr("ws24.support.1060")];
       const data = all.map((r) => [r.ref, r.title, STATUS[r.status], PRIO[r.priority], r.category, r.school_name, r.department_name ?? "", r.requester_name, roleLabel(r.requester_role), r.assignee_name, fmt(r.created_at), fmt(r.updated_at), r.resolve_due ? fmt(r.resolve_due) : "", r.overdue ? tr("ws24.support.1061") : "", topicName(r.topic ?? ""), r.subtopic ?? "", r.contact_name ?? "", r.contact_phone ?? ""]);
-      const filters = [q && tr("ws24.support.1062", { q }), status && tr("ws24.support.1063", { v0: STATUS[status] ?? tr("ws24.calls.800") }), prio && tr("ws24.support.1064", { v0: PRIO[prio] }), from && tr("ws24.calls.709", { from }), to && tr("ws24.calls.710", { to })].filter(Boolean) as string[];
+      const filters = [q && tr("ws24.support.1062", { q }), status && tr("ws24.support.1063", { v0: STATUS[status] ?? tr("ws24.calls.800") }), prio && tr("ws24.support.1064", { v0: PRIO[prio] ?? "" }), from && tr("ws24.calls.709", { from }), to && tr("ws24.calls.710", { to })].filter(Boolean) as string[];
       const meta = { title: tr("ws24.support.1065", { v0: TAB_LABEL[box] }), school: ctx.schoolName, filters };
       if (kind === "xlsx") exportXlsx(meta, headers, data); else await exportPdf(meta, headers, data);
     } catch (e) { toast.error(arabicError(e)); }
@@ -149,8 +150,8 @@ export function TicketList({ ctx, box, onOpen, initialStatus, caps }: { ctx: Ctx
     <div className="space-y-3">
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
         <div className="relative sm:col-span-2">
-          <Search className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input aria-label={tr("ws24.calls.670")} className="pr-9" placeholder={tr("ws24.support.1066")} value={q} onChange={(e) => setQ(e.target.value)} />
+          <Search className="pointer-events-none absolute end-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input aria-label={tr("ws24.calls.670")} className="pe-9" placeholder={tr("ws24.support.1066")} value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
         <select aria-label={tr("ws24.panels.226")} className={selectCls()} value={status} onChange={(e) => setStatus(e.target.value)}>
           <option value="">{tr("ws24.calls.757")}</option><option value="open">{tr("ws24.support.1128")}</option>{box !== "mine" && <><option value="overdue">{tr("ws24.support.1129")}</option><option value="unassigned">{tr("ws24.calls.706")}</option><option value="waiting">{tr("ws24.summary.1019")}</option><option value="done">{tr("ws24.support.1130")}</option></>}
@@ -203,7 +204,7 @@ export function TicketList({ ctx, box, onOpen, initialStatus, caps }: { ctx: Ctx
                 </div>
                 <p className="text-xs text-muted-foreground">
                   {box !== "mine" && <>{r.requester_name ?? "—"} ({roleLabel(r.requester_role)}) · {r.school_name} · </>}
-                  {r.department_name ? <>{tr("ws24.support.1135")} {r.department_name} · </> : null}{r.topic ? `${topicName(r.topic)} — ${r.subtopic}` : r.category ?? tr("ws24.support.1070")} {tr("ws24.support.1136")} {r.assignee_name ?? tr("ws24.support.1071")} {tr("ws24.support.1137")} {fmt(r.updated_at)}
+                  {r.department_name ? <>{tr("ws24.support.1135")} {r.department_name} · </> : null}{r.topic ? `${topicName(r.topic)} — ${trv(r.subtopic)}` : r.category ?? tr("ws24.support.1070")} {tr("ws24.support.1136")} {r.assignee_name ?? tr("ws24.support.1071")} {tr("ws24.support.1137")} {fmt(r.updated_at)}
                 </p>
               </button>
             </li>
@@ -231,7 +232,7 @@ export function NewTicket({ ctx, onDone, onCancel, internal = false, branches = 
   return <OwnTicket ctx={ctx} onDone={onDone} onCancel={onCancel} onInternal={internal ? () => setMode("internal") : undefined} />;
 }
 
-function OwnTicket({ ctx, onDone, onCancel, onInternal }: { ctx: Ctx; onDone: (id: string) => void; onCancel: () => void; onInternal?: (() => void) | undefined }) { useLang();
+function OwnTicket({ ctx, onDone, onCancel, onInternal }: { ctx: Ctx; onDone: (id: string) => void; onCancel: () => void; onInternal?: (() => void) | undefined }) {
   const canPlatform = ctx.role === "org_owner" || ctx.role === "principal";
   const [scope, setScope] = useState<"school" | "platform">(ctx.role === "org_owner" ? "platform" : "school");
   const [title, setTitle] = useState("");
@@ -302,7 +303,7 @@ function OwnTicket({ ctx, onDone, onCancel, onInternal }: { ctx: Ctx; onDone: (i
 }
 
 /* ---------------- detail ---------------- */
-export function TicketDetail({ id, ctx, userId, onBack }: { id: string; ctx: Ctx; userId: string; onBack: () => void }) { useLang();
+export function TicketDetail({ id, ctx, userId, onBack }: { id: string; ctx: Ctx; userId: string; onBack: () => void }) {
   const qc = useQueryClient();
   const q = useQuery({
     queryKey: ["support-ticket", id],
@@ -318,7 +319,7 @@ export function TicketDetail({ id, ctx, userId, onBack }: { id: string; ctx: Ctx
   const [key, setKey] = useState(() => crypto.randomUUID());
   const cats = useCategories(q.data?.ticket?.scope ?? "school", q.data?.ticket?.org_id ?? null);
   if (q.isLoading) return <LoadingState />;
-  if (q.error) return <div className="space-y-3"><Button variant="ghost" onClick={onBack}><ArrowRight className="size-4" /> {tr("ws24.support.1147")}</Button><ErrorState message={arabicError(q.error)} /></div>;
+  if (q.error) return <div className="space-y-3"><Button variant="ghost" onClick={onBack}><ArrowRight className="size-4 ltr:rotate-180" /> {tr("ws24.support.1147")}</Button><ErrorState message={arabicError(q.error)} /></div>;
   const d = q.data, t = d.ticket, can = d.can;
   const open = !["closed", "cancelled"].includes(t.status);
   const refresh = () => { qc.invalidateQueries({ queryKey: ["support-ticket", id] }); qc.invalidateQueries({ queryKey: ["support-list"] }); files.refetch(); };
@@ -354,7 +355,7 @@ export function TicketDetail({ id, ctx, userId, onBack }: { id: string; ctx: Ctx
 
   return (
     <div className="space-y-4">
-      <Button variant="ghost" onClick={onBack}><ArrowRight className="size-4" /> {tr("ws24.ownerportal.409")}</Button>
+      <Button variant="ghost" onClick={onBack}><ArrowRight className="size-4 ltr:rotate-180" /> {tr("ws24.ownerportal.409")}</Button>
       <div className="space-y-2 rounded-xl border bg-card p-4">
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-mono text-xs text-muted-foreground" dir="ltr">{t.ref}</span><CallLinkState id={t.id} />
@@ -368,7 +369,7 @@ export function TicketDetail({ id, ctx, userId, onBack }: { id: string; ctx: Ctx
           <div><dt className="inline text-muted-foreground">{tr("ws24.support.1148")} </dt><dd className="inline">{t.requester_name ?? "—"} ({roleLabel(t.requester_role)})</dd></div>
           <div><dt className="inline text-muted-foreground">{tr("ws24.internaltick.995")} </dt><dd className="inline">{t.school_name}</dd></div>
           <div><dt className="inline text-muted-foreground">{tr("ws24.internaltick.996")} </dt><dd className="inline">{t.category ?? tr("ws24.support.1070")}</dd></div>
-          {t.topic && <div className="sm:col-span-2"><dt className="inline text-muted-foreground">{tr("ws24.support.1149")} </dt><dd className="inline">{topicName(t.topic)} — {t.subtopic}</dd></div>}
+          {t.topic && <div className="sm:col-span-2"><dt className="inline text-muted-foreground">{tr("ws24.support.1149")} </dt><dd className="inline">{topicName(t.topic)} — {trv(t.subtopic)}</dd></div>}
           <div><dt className="inline text-muted-foreground">{tr("ws24.support.1150")} </dt><dd className="inline font-medium">{t.contact_name || "—"}</dd></div>
           <div><dt className="inline text-muted-foreground">{tr("ws24.support.1151")} </dt><dd className="inline" dir="ltr">{t.contact_phone || "—"}</dd></div>
           <div><dt className="inline text-muted-foreground">{tr("ws24.support.1152")} </dt><dd className="inline">{t.assignee_name ?? tr("ws24.support.1071")}</dd></div>
@@ -482,7 +483,7 @@ export function TicketDetail({ id, ctx, userId, onBack }: { id: string; ctx: Ctx
 }
 
 /* ---------------- settings (owner / platform admin) ---------------- */
-export function SupportSettings({ ctx }: { ctx: Ctx }) { useLang();
+export function SupportSettings({ ctx }: { ctx: Ctx }) {
   const orgId = ctx.role === "platform_admin" ? null : ctx.orgId;
   const s = useSettings(orgId);
   const cats = useCategories(orgId ? "school" : "platform", orgId);
@@ -536,8 +537,8 @@ export function SupportSettings({ ctx }: { ctx: Ctx }) { useLang();
               {(["urgent", "high", "normal", "low"] as const).map((k) => (
                 <tr key={k}>
                   <td className="py-1">{PRIO[k]}</td>
-                  <td className="px-1"><Input aria-label={tr("ws24.support.1099", { v0: PRIO[k] })} type="number" min={1} value={form.sla[k]?.response ?? ""} onChange={(e) => setSla(k, "response", e.target.value)} /></td>
-                  <td className="px-1"><Input aria-label={tr("ws24.support.1100", { v0: PRIO[k] })} type="number" min={1} value={form.sla[k]?.resolve ?? ""} onChange={(e) => setSla(k, "resolve", e.target.value)} /></td>
+                  <td className="px-1"><Input aria-label={tr("ws24.support.1099", { v0: PRIO[k] ?? "" })} type="number" min={1} value={form.sla[k]?.response ?? ""} onChange={(e) => setSla(k, "response", e.target.value)} /></td>
+                  <td className="px-1"><Input aria-label={tr("ws24.support.1100", { v0: PRIO[k] ?? "" })} type="number" min={1} value={form.sla[k]?.resolve ?? ""} onChange={(e) => setSla(k, "resolve", e.target.value)} /></td>
                 </tr>
               ))}
             </tbody>
@@ -578,7 +579,7 @@ export function SupportSettings({ ctx }: { ctx: Ctx }) { useLang();
 /* ---------------- reports (managers, own scope only) ---------------- */
 const hrs = (v: Row) => (v == null ? "—" : tr("ws24.support.1103", { v }));
 const pct = (v: Row) => (v == null ? "—" : `${v}%`);
-export function SupportReports({ ctx }: { ctx: Ctx }) { useLang();
+export function SupportReports({ ctx }: { ctx: Ctx }) {
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const [school, setSchool] = useState("");
@@ -645,7 +646,7 @@ export function SupportReports({ ctx }: { ctx: Ctx }) { useLang();
     </div>
   );
 }
-function StatTable({ title, head, rows }: { title: string; head: string[]; rows: (string | number)[][] }) { useLang();
+function StatTable({ title, head, rows }: { title: string; head: string[]; rows: (string | number)[][] }) {
   return (
     <div className="overflow-x-auto rounded-xl border bg-card p-3">
       <p className="mb-2 font-semibold">{title}</p>
@@ -660,7 +661,7 @@ function StatTable({ title, head, rows }: { title: string; head: string[]; rows:
 }
 
 // «بانتظار ربط المكالمة» for tickets opened during a live Maqsam call before the call id was synced.
-function CallLinkState({ id }: { id: string }) { useLang();
+function CallLinkState({ id }: { id: string }) {
   const q = useQuery({ queryKey: ["mq", "tstate", id], queryFn: async () => (await db.rpc("mq_ticket_call_state" as never, { _ticket: id } as never)).data as unknown as string | null });
   if (q.data === "pending") return <span className="rounded-full bg-accent px-2 py-0.5 text-xs text-accent-foreground">{tr("ws24.calls.840")}</span>;
   if (q.data === "linked") return <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs text-primary">{tr("ws24.support.1196")}</span>;

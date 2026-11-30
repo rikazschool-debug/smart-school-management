@@ -8,12 +8,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SchoolLogo } from "@/components/school-logo";
 import { arabicError } from "@/lib/session";
-import { tr, useLang } from "@/i18n";
+import { tr } from "@/i18n";
 
 type S = { id: string; name: string; city: string | null; stage_type: string | null; code: string | null; address: string | null; phone: string | null };
 
 /** School profile shown to the group owner while inside a school; address/phone saved via school_profile_save. */
-export function SchoolProfile({ schoolId }: { schoolId: string }) { useLang();
+export function SchoolProfile({ schoolId }: { schoolId: string }) {
   const qc = useQueryClient();
   const q = useQuery({
     queryKey: ["school-profile", schoolId],
@@ -55,7 +55,7 @@ export function SchoolProfile({ schoolId }: { schoolId: string }) { useLang();
             <label className="grid gap-1.5 text-sm"><span className="font-medium">{tr("ws24.platformnoti.583")}</span>
               <Input value={address} maxLength={300} onChange={(e) => setAddress(e.target.value)} placeholder={tr("ws24.schoolprofil.632")} /></label>
             <label className="grid gap-1.5 text-sm"><span className="font-medium">{tr("ws24.schoolprofil.634")}</span>
-              <Input value={phone} dir="ltr" className="text-right" inputMode="tel" maxLength={16} onChange={(e) => setPhone(e.target.value)} placeholder="0112345678" /></label>
+              <Input value={phone} dir="ltr" className="rtl:text-right ltr:text-left" inputMode="tel" maxLength={16} onChange={(e) => setPhone(e.target.value)} placeholder="0112345678" /></label>
             <div><Button onClick={save} disabled={busy}>{busy ? tr("ws24.schoolprofil.633") : tr("ws24.panels.235")}</Button></div>
           </div>
         </div>

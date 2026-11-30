@@ -9,13 +9,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { arabicError, useSession } from "@/lib/session";
-import { localeOf, tr, useLang } from "@/i18n";
+import { localeOf, tr } from "@/i18n";
 
 const roleOpts = (): [string, string][] => [["org_owner", tr("ws24.platformnoti.568")], ["principal", tr("ws24.platformnoti.569")], ["vice_principal", tr("ws24.platformnoti.570")], ["teacher", tr("ws24.platformnoti.571")], ["supervisor", tr("ws24.platformnoti.572")], ["student_affairs", tr("ws24.platformnoti.573")], ["guardian", tr("ws24.platformnoti.574")], ["student", tr("ws24.platformnoti.575")]];
 const SCOPE: Record<string, string> = { get all() { return tr("ws24.platformnoti.576"); }, get orgs() { return tr("ws24.platformnoti.577"); }, get schools() { return tr("ws24.platformnoti.578"); } };
 
 /** Platform owner notices to groups/branches; recipients resolved and notified on the server (platform_notice_send). */
-export function PlatformNotices() { useLang();
+export function PlatformNotices() {
   const { active } = useSession();
   const qc = useQueryClient();
   const ok = active?.role === "platform_admin";

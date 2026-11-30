@@ -5,7 +5,7 @@ import { BookOpen, MessagesSquare, UsersRound, Star, ArrowLeft, Building2, Const
 import { db, type Row } from "@/components/crud-page";
 import { ErrorState, LoadingState } from "@/components/states";
 import { arabicError } from "@/lib/session";
-import { tr, useLang } from "@/i18n";
+import { tr } from "@/i18n";
 
 export type SectionKey = "school_admin" | "admissions" | "finance" | "operations" | "hr" | "comm_hub";
 export const SECTION_LABELS: Record<SectionKey, string> = { get school_admin() { return tr("ws24.ownerportal.351"); }, get admissions() { return tr("ws24.ownerportal.352"); }, get finance() { return tr("ws24.ownerportal.353"); }, get operations() { return tr("ws24.ownerportal.354"); }, get hr() { return tr("ws24.ownerportal.355"); }, get comm_hub() { return tr("ws24.ownerportal.356"); } };
@@ -38,7 +38,7 @@ export function useSchoolsOverview(orgId: string | null) {
   });
 }
 
-export function SectionLocked() { useLang();
+export function SectionLocked() {
   return (
     <div className="rounded-xl border border-dashed bg-card p-8 text-center">
       <Lock className="mx-auto mb-3 size-8 text-muted-foreground" />
@@ -48,7 +48,7 @@ export function SectionLocked() { useLang();
   );
 }
 
-export function UnderConstruction({ title, hint }: { title: string; hint?: string }) { useLang();
+export function UnderConstruction({ title, hint }: { title: string; hint?: string }) {
   return (
     <div className="rounded-xl border border-dashed bg-card p-8 text-center">
       <Construction className="mx-auto mb-3 size-8 text-muted-foreground" />
@@ -171,7 +171,7 @@ const CARDS: Card[] = [
 ];
 
 /** Group-wide figures shown as a strip above the sections (real data from schools overview). */
-function SchoolsStats({ orgId }: { orgId: string | null }) { useLang();
+function SchoolsStats({ orgId }: { orgId: string | null }) {
   const q = useSchoolsOverview(orgId);
   if (q.isLoading) return <div className="h-[92px] animate-pulse rounded-2xl bg-secondary/50" aria-label={tr("ws24.ownerportal.425")} />;
   if (q.error || !q.data) return null;
@@ -204,7 +204,7 @@ function SchoolsStats({ orgId }: { orgId: string | null }) { useLang();
 }
 
 const CAP = 4;
-function SectionCard({ c, locked }: { c: Card; locked: boolean }) { useLang();
+function SectionCard({ c, locked }: { c: Card; locked: boolean }) {
   const [all, setAll] = useState(false);
   const list = all ? c.features : c.features.slice(0, CAP);
   const more = c.features.length - CAP;
@@ -241,7 +241,7 @@ function SectionCard({ c, locked }: { c: Card; locked: boolean }) { useLang();
           </ul>
           <div className="flex items-center justify-between gap-2 border-t bg-secondary/30 px-4 py-2.5">
             {more > 0 ? <button type="button" onClick={() => setAll((v) => !v)} aria-expanded={all} className="text-xs font-semibold text-muted-foreground hover:text-primary">{all ? tr("ws24.ownerportal.429") : tr("ws24.ownerportal.430", { more })}</button> : <span />}
-            <Link to={c.to} className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{c.open}<ArrowLeft className="size-3.5" /></Link>
+            <Link to={c.to} className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{c.open}<ArrowLeft className="size-3.5 ltr:rotate-180" /></Link>
           </div>
         </>
       )}
@@ -249,7 +249,7 @@ function SectionCard({ c, locked }: { c: Card; locked: boolean }) { useLang();
   );
 }
 
-export function OwnerPortal({ orgId }: { orgId: string | null }) { useLang();
+export function OwnerPortal({ orgId }: { orgId: string | null }) {
   const q = useOrgSections(orgId);
   if (q.isLoading) return <LoadingState rows={2} />;
   if (q.error) return <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />;

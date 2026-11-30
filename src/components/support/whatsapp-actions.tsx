@@ -11,7 +11,7 @@ import { LoadingState, ErrorState, EmptyState } from "@/components/states";
 import { waBots, waRunBot, waSendTemplate, waSync, waTemplates } from "@/lib/wa-inbox.functions";
 import { waTplAutofill, waTplFill, type WaTpl } from "@/lib/wa-template";
 import { waWhen as when } from "@/lib/wa-time";
-import { localeOf, tr, useLang } from "@/i18n";
+import { localeOf, tr } from "@/i18n";
 
 type Row = any; // eslint-disable-line @typescript-eslint/no-explicit-any
 const ST: Record<string, string> = { get pending() { return tr("ws24.whatsappacti.1241"); }, get accepted() { return tr("ws24.whatsappacti.1242"); }, get failed() { return tr("ws24.whatsappacti.1243"); }, get unknown() { return tr("ws24.whatsappacti.1244"); } };
@@ -19,7 +19,7 @@ const CAT: Record<string, string> = { get UTILITY() { return tr("ws24.whatsappac
 const HDR: Record<string, string> = { get image() { return tr("ws24.whatsappacti.1247"); }, get video() { return tr("ws24.whatsappacti.1248"); }, get document() { return tr("ws24.whatsappacti.1249"); }, get text() { return tr("ws24.whatsappacti.1250"); } };
 
 /** «إرسال قالب» / «تشغيل بوت» above the composer; each button shows only when wa_act_caps allows it (the server re-checks). */
-export function ActionBar({ conv, windowOpen }: { conv: string; windowOpen: boolean }) { useLang();
+export function ActionBar({ conv, windowOpen }: { conv: string; windowOpen: boolean }) {
   const qc = useQueryClient();
   const c = useQuery({ queryKey: ["wa-card", conv, "acts"], queryFn: async () => { const r = await supabase.rpc("wa_act_caps" as never, { _conv: conv } as never); if (r.error) throw r.error; return r.data as Row; } });
   const log = useQuery({ queryKey: ["wa-card", conv, "alog"], queryFn: async () => { const r = await supabase.rpc("wa_act_log" as never, { _conv: conv } as never); if (r.error) throw r.error; return r.data as Row[]; } });
@@ -45,7 +45,7 @@ export function ActionBar({ conv, windowOpen }: { conv: string; windowOpen: bool
   );
 }
 
-function TemplateDialog({ conv, caps, onClose, onDone }: { conv: string; caps: Row; onClose: () => void; onDone: () => void }) { useLang();
+function TemplateDialog({ conv, caps, onClose, onDone }: { conv: string; caps: Row; onClose: () => void; onDone: () => void }) {
   const list = useServerFn(waTemplates); const send = useServerFn(waSendTemplate); const sync = useServerFn(waSync);
   const q = useQuery({ queryKey: ["wa-tpls", conv], queryFn: () => list({ data: { conv } }), staleTime: 60_000 });
   const [s, setS] = useState(""); const [pick, setPick] = useState<WaTpl | null>(null);
@@ -72,9 +72,9 @@ function TemplateDialog({ conv, caps, onClose, onDone }: { conv: string; caps: R
         {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={(q.error as Error).message} onRetry={() => void q.refetch()} /> : !q.data?.ok ? <ErrorState message={tr("ws24.whatsappacti.1260", { v0: q.data?.error ?? "" })} onRetry={() => void q.refetch()} /> : (
           <div className="grid gap-3 md:grid-cols-[240px_minmax(0,1fr)]">
             <div className="space-y-2">
-              <div className="relative"><Search className="absolute right-2 top-2.5 size-4 text-muted-foreground" /><Input value={s} onChange={(e) => setS(e.target.value)} placeholder={tr("ws24.whatsappacti.1261")} className="pr-8" /></div>
+              <div className="relative"><Search className="absolute end-2 top-2.5 size-4 text-muted-foreground" /><Input value={s} onChange={(e) => setS(e.target.value)} placeholder={tr("ws24.whatsappacti.1261")} className="pe-8" /></div>
               {!shown.length ? <EmptyState title={tr("ws24.whatsappacti.1262")} /> : <ul className="max-h-[55vh] space-y-1 overflow-y-auto">{shown.map((t) => (
-                <li key={t.id || t.name}><button onClick={() => choose(t)} className={`w-full rounded border p-2 text-right text-sm hover:bg-muted ${pick?.name === t.name ? "border-primary bg-primary/5" : ""}`}>
+                <li key={t.id || t.name}><button onClick={() => choose(t)} className={`w-full rounded border p-2 text-start text-sm hover:bg-muted ${pick?.name === t.name ? "border-primary bg-primary/5" : ""}`}>
                   <div className="truncate font-medium" dir="ltr">{t.name}</div>
                   <div className="text-[11px] text-muted-foreground">{t.language || "—"} · {CAT[t.category] ?? t.category}{t.vars.length ? tr("ws24.whatsappacti.1263", { length: t.vars.length }) : ""}</div></button></li>))}</ul>}
             </div>
@@ -100,7 +100,7 @@ function TemplateDialog({ conv, caps, onClose, onDone }: { conv: string; caps: R
     </Dialog>);
 }
 
-function BotDialog({ conv, caps, windowOpen, onClose, onDone }: { conv: string; caps: Row; windowOpen: boolean; onClose: () => void; onDone: () => void }) { useLang();
+function BotDialog({ conv, caps, windowOpen, onClose, onDone }: { conv: string; caps: Row; windowOpen: boolean; onClose: () => void; onDone: () => void }) {
   const list = useServerFn(waBots); const run = useServerFn(waRunBot);
   const q = useQuery({ queryKey: ["wa-bots", conv], queryFn: () => list({ data: { conv } }), staleTime: 60_000 });
   const [pick, setPick] = useState<{ id: string; name: string } | null>(null); const [busy, setBusy] = useState(false);
@@ -134,12 +134,12 @@ function BotDialog({ conv, caps, windowOpen, onClose, onDone }: { conv: string; 
         <DialogHeader><DialogTitle>{tr("ws24.whatsappacti.1295")}</DialogTitle><DialogDescription>{tr("ws24.whatsappacti.1296")} {caps.contact_name || tr("ws24.whatsappacti.1259")} <span dir="ltr">+{caps.wa_id}</span></DialogDescription></DialogHeader>
         {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={(q.error as Error).message} onRetry={() => void q.refetch()} /> : !q.data?.ok ? <ErrorState message={tr("ws24.whatsappacti.1280", { v0: q.data?.error ?? "" })} onRetry={() => void q.refetch()} /> : !pick ? (
           !q.data.bots.length ? <EmptyState title={tr("ws24.whatsappacti.1281")} /> :
-          <ul className="max-h-[50vh] space-y-1 overflow-y-auto">{q.data.bots.map((b) => <li key={b.id}><button onClick={() => setPick(b)} className="w-full rounded border p-2 text-right text-sm hover:bg-muted">{b.name}</button></li>)}</ul>
+          <ul className="max-h-[50vh] space-y-1 overflow-y-auto">{q.data.bots.map((b) => <li key={b.id}><button onClick={() => setPick(b)} className="w-full rounded border p-2 text-start text-sm hover:bg-muted">{b.name}</button></li>)}</ul>
         ) : (
           <div className="space-y-3 text-sm">
             <div className="rounded-lg border p-3"><div>{tr("ws24.whatsappacti.1297")} <b>{pick.name}</b></div><div>{tr("ws24.whatsappacti.1298")} <b>{caps.contact_name || "—"}</b> <span dir="ltr">+{caps.wa_id}</span></div>
               <div>{tr("ws24.whatsappacti.1299")} <b>{cur}</b>{(caps.teams ?? []).length ? tr("ws24.whatsappacti.1282", { v0: (caps.teams as string[]).join(tr("ws24.panels.201")) }) : ""}</div></div>
-            <ul className="list-disc space-y-1 pr-5 text-xs text-muted-foreground">
+            <ul className="list-disc space-y-1 pe-5 text-xs text-muted-foreground">
               <li>{tr("ws24.whatsappacti.1300")}</li>
               <li>{tr("ws24.whatsappacti.1301")}</li>
               {!windowOpen && <li className="text-destructive">{tr("ws24.whatsappacti.1302")}</li>}
