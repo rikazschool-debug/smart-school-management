@@ -14,7 +14,7 @@ import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { Pill } from "@/components/admin/shared";
 import { meetingAction } from "@/lib/meeting-live.functions";
 import { arabicError } from "@/lib/session";
-import { tl, tr } from "@/i18n";
+import { getLang, tl, tr } from "@/i18n";
 import { fmtDT as fmt } from "@/i18n/ws29";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -38,7 +38,7 @@ export function VirtualClasses({ school, canManage, isStudent }: { school: strin
     <div className="space-y-4">
       <div className="flex flex-wrap items-end gap-2">
         {canManage && <div className="flex gap-1"><Button size="sm" variant={tab === "list" ? "default" : "outline"} onClick={() => setTab("list")}>{tl("الحصص")}</Button><Button size="sm" variant={tab === "report" ? "default" : "outline"} onClick={() => setTab("report")}>{tl("تقرير المعلمين والطلاب")}</Button></div>}
-        <label className="text-xs">{tl("من")}<Input type="date" className="w-40" value={from} onChange={(e) => setFrom(e.target.value)} /></label>
+        <label className="text-xs">{getLang() === "en" ? "From" : tl("من")}<Input type="date" className="w-40" value={from} onChange={(e) => setFrom(e.target.value)} /></label>
         <label className="text-xs">{tl("إلى")}<Input type="date" className="w-40" value={to} onChange={(e) => setTo(e.target.value)} /></label>
         {canSchedule && tab === "list" && <Button size="sm" className="ms-auto" onClick={() => setForm(true)}><CalendarPlus className="size-4" />{tl("جدولة حصة / جلسة فورية")}</Button>}
       </div>
