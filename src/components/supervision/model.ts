@@ -1,3 +1,6 @@
+import { tr } from "@/i18n";
+import { lc } from "@/i18n/ws19-locale";
+import { lz } from "@/i18n/lazy";
 // Educational supervision (sv_*) — shared client model. missingFields mirrors private._sv_missing on the server.
 export type FieldType = "text" | "textarea" | "date" | "datetime" | "number" | "select" | "goals" | "actions" | "recs" | "list" | "indicators";
 export type SvField = { key: string; label: string; type: FieldType; required?: boolean; options?: string[]; when?: { field: string; eq?: string; in?: string[] }; help?: string; example?: string; items?: { code: string; label: string; look_for?: string }[]; levels?: string[]; level_desc?: Record<string, string>; evidence?: "required" | "optional"; private?: boolean };
@@ -14,11 +17,11 @@ export type SvRecord = { id: string; school_id: string; school: string; form_key
 export type SvRecordFull = SvRecord & { data: Record<string, unknown>; form_snapshot: { title: string; purpose: string; spec: SvSpec; source: SvSource; acceptance: string }; missing: string[]; private_hidden?: boolean; events: { action: string; actor: string; at: string; details: Record<string, unknown> | null }[] };
 export type SvDelegation = { id: string; kind: "assign" | "forms" | "approve" | "read"; school_id: string | null; school: string | null; delegate: string; granter?: string; form_key: string | null; record_id: string | null; assignment_id: string | null; starts_at: string; ends_at: string; reason: string; revoked_at: string | null; live: boolean };
 
-export const REC_STATUS: Record<SvRecordStatus, string> = { draft: "مسودة", submitted: "مُرسل للمراجعة", needs_info: "مطلوب استكماله", approved: "معتمد" };
-export const ASG_STATE: Record<SvAssignment["state"], string> = { current: "ساري", future: "لم يبدأ", ended: "منتهٍ", cancelled: "أُلغي قبل بدايته" };
-export const FORM_STATUS: Record<SvForm["status"], string> = { draft: "مسودة", review: "قيد المراجعة", published: "منشور", archived: "مؤرشف" };
-export const DELEG_KIND: Record<SvDelegation["kind"], string> = { assign: "إدارة الإسناد في الفرع", forms: "اعتماد إصدارات النماذج", approve: "اعتماد بديل", read: "قراءة أعمال إسناد منتهٍ" };
-export const ACTION_LABEL: Record<string, string> = { create: "إنشاء", save: "حفظ", update: "تعديل", submit: "إرسال", request_info: "طلب استكمال", approve: "اعتماد", reopen: "إعادة فتح", ack: "اطلاع المعلم", comment: "تعقيب المعلم", handover: "تسليم", end: "إنهاء", cancel: "إلغاء", grant: "منح", revoke: "إلغاء", draft: "إصدار جديد", review: "إرسال للمراجعة", return: "إعادة", publish: "نشر", archive: "أرشفة", adopt: "اعتماد للمؤسسة" };
+export const REC_STATUS: Record<SvRecordStatus, string> = lz(() => ({ draft: tr("ws19.model.1"), submitted: tr("ws19.model.2"), needs_info: tr("ws19.model.3"), approved: tr("ws19.model.4") }));
+export const ASG_STATE: Record<SvAssignment["state"], string> = lz(() => ({ current: tr("ws19.model.5"), future: tr("ws19.model.6"), ended: tr("ws19.model.7"), cancelled: tr("ws19.model.8") }));
+export const FORM_STATUS: Record<SvForm["status"], string> = lz(() => ({ draft: tr("ws19.model.1"), review: tr("ws19.model.9"), published: tr("ws19.model.10"), archived: tr("ws19.model.11") }));
+export const DELEG_KIND: Record<SvDelegation["kind"], string> = lz(() => ({ assign: tr("ws19.model.12"), forms: tr("ws19.model.13"), approve: tr("ws19.model.14"), read: tr("ws19.model.15") }));
+export const ACTION_LABEL: Record<string, string> = lz(() => ({ create: tr("ws19.model.16"), save: tr("ws19.model.17"), update: tr("ws19.model.18"), submit: tr("ws19.model.19"), request_info: tr("ws19.model.20"), approve: tr("ws19.model.21"), reopen: tr("ws19.model.22"), ack: tr("ws19.model.23"), comment: tr("ws19.model.24"), handover: tr("ws19.model.25"), end: tr("ws19.model.26"), cancel: tr("ws19.model.27"), grant: tr("ws19.model.28"), revoke: tr("ws19.model.27"), draft: tr("ws19.model.29"), review: tr("ws19.model.30"), return: tr("ws19.model.31"), publish: tr("ws19.model.32"), archive: tr("ws19.model.33"), adopt: tr("ws19.model.34") }));
 export const NL = "nl", NA = "na";
 
 const blank = (v: unknown) => v === null || v === undefined || (typeof v === "string" ? v.trim() === "" : typeof v === "object" ? false : String(v).trim() === "");
@@ -33,22 +36,22 @@ export function missingFields(spec: SvSpec, data: Record<string, unknown>): stri
   for (const sec of spec.sections ?? []) for (const f of sec.fields ?? []) {
     if (!shown(f, data) || !f.required) continue;
     const v = data[f.key]; const arr = Array.isArray(v) ? (v as Record<string, unknown>[]) : null;
-    if (f.type === "goals") { if (!arr?.length) out.push(f.label); else arr.forEach((it, i) => { if (spec.sv3_plan) { if (!s(it["goal"]) || !s(it["indicator"]) || !s(it["owner"]) || !s(it["due"])) out.push(`${f.label} ${i + 1}: الوصف والمؤشر والمسؤول والموعد`); } else if (!s(it["goal"]) || !s(it["indicator"]) || !s(it["baseline"]) || !s(it["target"])) out.push(`${f.label} ${i + 1}: الهدف والمؤشر وخط الأساس والمستهدف`); }); }
-    else if (f.type === "actions") { if (!arr?.length) out.push(f.label); else arr.forEach((it, i) => { if (!s(it["action"]) || !s(it["owner"]) || !s(it["due"]) || !s(it["evidence"])) out.push(`${f.label} ${i + 1}: الإجراء والمسؤول والموعد والشاهد`); }); }
-    else if (f.type === "recs") { if (!arr?.length) out.push(f.label); else arr.forEach((it, i) => { if (!s(it["text"]) || !s(it["follow_due"])) out.push(`${f.label} ${i + 1}: التوصية وموعد متابعتها`); }); }
+    if (f.type === "goals") { if (!arr?.length) out.push(f.label); else arr.forEach((it, i) => { if (spec.sv3_plan) { if (!s(it["goal"]) || !s(it["indicator"]) || !s(it["owner"]) || !s(it["due"])) out.push(tr("ws19.model.35", { label: String(f.label), p: String(i + 1) })); } else if (!s(it["goal"]) || !s(it["indicator"]) || !s(it["baseline"]) || !s(it["target"])) out.push(tr("ws19.model.36", { label: String(f.label), p: String(i + 1) })); }); }
+    else if (f.type === "actions") { if (!arr?.length) out.push(f.label); else arr.forEach((it, i) => { if (!s(it["action"]) || !s(it["owner"]) || !s(it["due"]) || !s(it["evidence"])) out.push(tr("ws19.model.37", { label: String(f.label), p: String(i + 1) })); }); }
+    else if (f.type === "recs") { if (!arr?.length) out.push(f.label); else arr.forEach((it, i) => { if (!s(it["text"]) || !s(it["follow_due"])) out.push(tr("ws19.model.38", { label: String(f.label), p: String(i + 1) })); }); }
     else if (f.type === "list") { if (!Array.isArray(v) || !(v as unknown[]).some((x) => s(x) !== "")) out.push(f.label); }
     else if (f.type === "indicators") {
       const m = (v ?? {}) as Record<string, { level?: string; state?: string; reason?: string }>;
       for (const it of f.items ?? []) { const e = m[it.code];
         if (!e || (!s(e.level) && e.state !== NL && e.state !== NA)) out.push(`${f.label}: ${it.label}`);
-        else if (e.state === NA && !s(e.reason)) out.push(`${f.label}: سبب «لا ينطبق» في ${it.label}`); }
+        else if (e.state === NA && !s(e.reason)) out.push(tr("ws19.model.39", { label: String(f.label), label2: String(it.label) })); }
     } else if (blank(v)) out.push(f.label);
   }
   // linked observation per indicator item (server: tail of private._sv_missing) — independent of «required»
   for (const sec of spec.sections ?? []) for (const f of sec.fields ?? []) {
     if (f.type !== "indicators" || f.evidence !== "required" || !shown(f, data)) continue;
     const m = (data[f.key] ?? {}) as Record<string, { level?: string; evidence?: string }>;
-    for (const it of f.items ?? []) { const e = m[it.code]; if (e && typeof e === "object" && s(e.level) && !s(e.evidence)) out.push(`${f.label}: الشاهد الملاحظ في ${it.label}`); }
+    for (const it of f.items ?? []) { const e = m[it.code]; if (e && typeof e === "object" && s(e.level) && !s(e.evidence)) out.push(tr("ws19.model.40", { label: String(f.label), label2: String(it.label) })); }
   }
   return out;
 }
@@ -65,7 +68,7 @@ export function toRiyadhInput(iso: string | null | undefined): string {
 }
 export function fromRiyadhInput(v: string): string | null { return v ? new Date(`${v}:00+03:00`).toISOString() : null; }
 export function riyadhText(iso: string | null | undefined): string {
-  if (!iso) return "—"; return new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn", { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }).format(new Date(iso)) + " (الرياض)";
+  if (!iso) return "—"; return new Intl.DateTimeFormat(lc("ar-SA-u-ca-gregory-nu-latn"), { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }).format(new Date(iso)) + tr("ws19.model.41");
 }
 export type SvTab = "records" | "assign" | "forms" | "deleg" | "work" | "pd" | "outcomes" | "resources";
 export type SvSearch = { tab?: SvTab; id?: string; view?: "plans" | "visits"; pd?: "teachers" | "devplans" | "programs"; lo?: "measures" | "compare" | "mastery" | "actions"; rs?: "library" | "manage" | "portfolio" | "dashboard"; use?: string };

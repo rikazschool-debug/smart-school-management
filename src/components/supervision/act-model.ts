@@ -1,9 +1,11 @@
+import { tr } from "@/i18n";
+import { lz } from "@/i18n/lazy";
 // Stage 5 improvement actions — client mirror only. The server (sv5_act_*) decides scope, approval, execution and impact.
-export const ACT_STATUS: Record<string, string> = { draft: "مسودة", submitted: "بانتظار مراجعة المدير", needs_info: "أُعيد للاستكمال", approved: "معتمد — لم يبدأ", running: "قيد التنفيذ", done: "نُفّذ", cancelled: "ملغى" };
-export const IMPACT: Record<string, string> = { not_measured: "لم يُقس الأثر", met: "تحقق المستهدف", partial: "تحقق جزئيًا", not_met: "لم يتحقق", not_comparable: "غير قابل للمقارنة" };
-export const TARGET: Record<string, string> = { measure: "كل المستهدفين في المقياس", sections: "فصول محددة", students: "طلاب محددون" };
-export const LINK_KIND: Record<string, string> = { sv_plan: "خطة إشرافية", dev_plan: "خطة تطوير مهني", remedial: "خطة علاجية" };
-export const LOG_KIND: Record<string, string> = { create: "أُنشئ", edit: "عُدّل", submit: "أُرسل للمراجعة", return: "أُعيد للاستكمال", approve: "اعتُمد", start: "بدأ التنفيذ", followup: "متابعة", done: "انتهى التنفيذ", cancel: "أُلغي", impact: "قياس الأثر", link: "ربط", unlink: "إلغاء ربط" };
+export const ACT_STATUS: Record<string, string> = lz(() => ({ draft: tr("ws19.act_model.1"), submitted: tr("ws19.act_model.2"), needs_info: tr("ws19.act_model.3"), approved: tr("ws19.act_model.4"), running: tr("ws19.act_model.5"), done: tr("ws19.act_model.6"), cancelled: tr("ws19.act_model.7") }));
+export const IMPACT: Record<string, string> = lz(() => ({ not_measured: tr("ws19.act_model.8"), met: tr("ws19.act_model.9"), partial: tr("ws19.act_model.10"), not_met: tr("ws19.act_model.11"), not_comparable: tr("ws19.act_model.12") }));
+export const TARGET: Record<string, string> = lz(() => ({ measure: tr("ws19.act_model.13"), sections: tr("ws19.act_model.14"), students: tr("ws19.act_model.15") }));
+export const LINK_KIND: Record<string, string> = lz(() => ({ sv_plan: tr("ws19.act_model.16"), dev_plan: tr("ws19.act_model.17"), remedial: tr("ws19.act_model.18") }));
+export const LOG_KIND: Record<string, string> = lz(() => ({ create: tr("ws19.act_model.19"), edit: tr("ws19.act_model.20"), submit: tr("ws19.act_model.21"), return: tr("ws19.act_model.3"), approve: tr("ws19.act_model.22"), start: tr("ws19.act_model.23"), followup: tr("ws19.act_model.24"), done: tr("ws19.act_model.25"), cancel: tr("ws19.act_model.26"), impact: tr("ws19.act_model.27"), link: tr("ws19.act_model.28"), unlink: tr("ws19.act_model.29") }));
 
 export type Indicator = { label: string; baseline: string; target: string; unit?: string };
 export type ActDraft = { evidence: string; target_kind: string; section_ids: string[]; student_ids?: string[]; student_count?: number; goals: string; indicators: Indicator[]; due_on: string | null; owner_id: string | null };
@@ -19,22 +21,22 @@ export type ActionDetail = Action & { students: { id: string; name: string; sect
 /** Mirrors private._sv5_act_missing: what must be filled before submitting (drafts may be incomplete). */
 export function actMissing(a: ActDraft): string[] {
   const r: string[] = []; const t = (s: string | undefined | null) => (s ?? "").trim();
-  if (t(a.evidence).length < 10) r.push("الدليل من النتيجة");
-  if (a.target_kind === "sections" && !a.section_ids.length) r.push("الفصول المستهدفة");
-  if (a.target_kind === "students" && !(a.student_ids?.length ?? a.student_count ?? 0)) r.push("الطلاب المستهدفون");
-  if (t(a.goals).length < 5) r.push("الأهداف");
-  if (!a.indicators.length || a.indicators.some((i) => !t(i.label) || !t(i.baseline) || !t(i.target))) r.push("المؤشرات مع خط الأساس والمستهدف");
-  if (!a.due_on) r.push("الموعد");
-  if (!a.owner_id) r.push("المسؤول");
+  if (t(a.evidence).length < 10) r.push(tr("ws19.act_model.30"));
+  if (a.target_kind === "sections" && !a.section_ids.length) r.push(tr("ws19.act_model.31"));
+  if (a.target_kind === "students" && !(a.student_ids?.length ?? a.student_count ?? 0)) r.push(tr("ws19.act_model.32"));
+  if (t(a.goals).length < 5) r.push(tr("ws19.act_model.33"));
+  if (!a.indicators.length || a.indicators.some((i) => !t(i.label) || !t(i.baseline) || !t(i.target))) r.push(tr("ws19.act_model.34"));
+  if (!a.due_on) r.push(tr("ws19.act_model.35"));
+  if (!a.owner_id) r.push(tr("ws19.act_model.36"));
   return r;
 }
 /** An action is overdue only by its date while execution is open — never a stored status. */
 export function overdue(a: Pick<Action, "status" | "due_on">, today: string): boolean { return !!a.due_on && a.due_on < today && ["approved", "running"].includes(a.status); }
 /** Evidence text proposed from the frozen analysis; the writer edits it. Missing results are never zero. */
 export function evidenceText(s: Action["result_snapshot"], scale: number): string {
-  const parts = [`المستهدفون ${s.targeted}، لهم نتيجة ${s.present}، غائب ${s.absent}، معفى ${s.exempt}، لم يُقس ${s.missing}`];
-  if (s.present) parts.push(`المتوسط ${s.mean} من ${scale} (${s.mean_pct}٪)`);
-  if (s.mastery) parts.push(s.mastery.levels.map((l) => `${l.label}: ${l.n}`).join("، ") + ` — ${s.mastery.title} إصدار ${s.mastery.version}`);
-  if (s.small_sample) parts.push("عينة صغيرة (أقل من 30)");
+  const parts = [tr("ws19.act_model.37", { targeted: String(s.targeted), present: String(s.present), absent: String(s.absent), exempt: String(s.exempt), missing: String(s.missing) })];
+  if (s.present) parts.push(tr("ws19.act_model.38", { mean: String(s.mean), scale: String(scale), mean_pct: String(s.mean_pct) }));
+  if (s.mastery) parts.push(s.mastery.levels.map((l) => `${l.label}: ${l.n}`).join(tr("ws19.act_model.39")) + tr("ws19.act_model.40", { title: String(s.mastery.title), version: String(s.mastery.version) }));
+  if (s.small_sample) parts.push(tr("ws19.act_model.41"));
   return parts.join(" · ");
 }

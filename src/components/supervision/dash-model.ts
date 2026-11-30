@@ -1,20 +1,22 @@
 // Supervision dashboard (sv5_dash) — client helpers. Every number comes from the server over rows the caller may read.
 import type { SvSearch } from "./model";
+import { tr } from "@/i18n";
+import { lz } from "@/i18n/lazy";
 
 export type IndState = "value" | "zero" | "no_data" | "not_measured";
 export type IndRow = { id: string; title: string; school: string; date: string | null; status: string; hit: boolean; upd: string | null; hours?: number; program_id?: string };
 export type Indicator = { key: string; label: string; definition: string; denominator_def: string | null; unit: "ratio" | "count" | "hours"; num: number; den: number | null; count: number; state: IndState; last_update: string | null; rows: IndRow[]; truncated: boolean };
 export type Dash = { scope: string; from: string; to: string; generated_at: string; schools: { id: string; name: string; role: string }[]; indicators: Indicator[] };
 
-export const IND_STATE: Record<IndState, string> = { value: "", zero: "صفر", no_data: "لا توجد بيانات", not_measured: "لم يُقس" };
-export const DASH_NOTE = "المؤشرات وصفية لمتابعة العمل الإشرافي، وليست تقييمًا وظيفيًا ولا ترتيبًا للمعلمين أو الفروع. لا تتضمن حالات التوجيه النفسي أو الاجتماعي.";
+export const IND_STATE: Record<IndState, string> = lz(() => ({ value: "", zero: tr("ws19.dash_model.1"), no_data: tr("ws19.dash_model.2"), not_measured: tr("ws19.dash_model.3") }));
+export const DASH_NOTE = () => tr("ws19.dash_model.4");
 
 /** Display value: never shows 0 for «لا توجد بيانات»/«لم يُقس». */
 export function indValue(i: Pick<Indicator, "state" | "unit" | "num" | "den">): string {
   if (i.state === "no_data" || i.state === "not_measured") return IND_STATE[i.state];
   const n = Number.isInteger(i.num) ? String(i.num) : i.num.toFixed(2);
-  if (i.unit === "hours") return `${n} ساعة`;
-  if (i.unit === "ratio" && i.den) return `${n} من ${i.den} (${Math.round((i.num / i.den) * 100)}٪)`;
+  if (i.unit === "hours") return tr("ws19.dash_model.5", { n: String(n) });
+  if (i.unit === "ratio" && i.den) return tr("ws19.dash_model.6", { n: String(n), den: String(i.den), p: String(Math.round((i.num / i.den) * 100)) });
   return n;
 }
 
@@ -32,11 +34,11 @@ export function rowLink(key: string, r: Pick<IndRow, "id" | "program_id">): SvSe
   }
 }
 
-export const SUMMARY_HEADERS = ["المؤشر", "القيمة", "البسط", "المقام", "تعريف المقام", "الحالة", "التعريف", "آخر تحديث"];
+export const SUMMARY_HEADERS = lz(() => ([tr("ws19.dash_model.7"), tr("ws19.dash_model.8"), tr("ws19.dash_model.9"), tr("ws19.dash_model.10"), tr("ws19.dash_model.11"), tr("ws19.dash_model.12"), tr("ws19.dash_model.13"), tr("ws19.dash_model.14")]));
 export function summaryRows(d: Dash, fmt: (iso: string | null) => string): (string | number)[][] {
-  return d.indicators.map((i) => [i.label, indValue(i), i.state === "no_data" || i.state === "not_measured" ? "—" : i.num, i.den ?? "—", i.denominator_def ?? "لا مقام (عدد)", IND_STATE[i.state] || "قيمة", i.definition, fmt(i.last_update)]);
+  return d.indicators.map((i) => [i.label, indValue(i), i.state === "no_data" || i.state === "not_measured" ? "—" : i.num, i.den ?? "—", i.denominator_def ?? tr("ws19.dash_model.15"), IND_STATE[i.state] || tr("ws19.dash_model.16"), i.definition, fmt(i.last_update)]);
 }
-export const ROW_HEADERS = ["العنصر", "الفرع", "التاريخ", "الحالة", "محتسب في البسط"];
+export const ROW_HEADERS = lz(() => ([tr("ws19.dash_model.17"), tr("ws19.dash_model.18"), tr("ws19.dash_model.19"), tr("ws19.dash_model.12"), tr("ws19.dash_model.20")]));
 export function detailRows(i: Indicator, status: (s: string) => string): (string | number)[][] {
-  return i.rows.map((r) => [r.title, r.school, r.date ?? "—", status(r.status), i.unit === "hours" ? `${r.hours ?? 0} ساعة` : r.hit ? "نعم" : "لا"]);
+  return i.rows.map((r) => [r.title, r.school, r.date ?? "—", status(r.status), i.unit === "hours" ? tr("ws19.dash_model.21", { p: String(r.hours ?? 0) }) : r.hit ? tr("ws19.dash_model.22") : tr("ws19.dash_model.23")]);
 }
