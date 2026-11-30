@@ -1,15 +1,16 @@
 import { useMemo, useState } from "react";
 import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { tr } from "@/i18n/ws18";
 import { cn } from "@/lib/utils";
 import { type Cal, parseDate } from "@/lib/hr-fields";
 import { isRtlLang, localeOf, useLang, useT, type Lang } from "@/i18n";
 
 // Calendar for document dates (ID / passport / licence). Hijri uses Umm al-Qura via Intl; the picked value is
 // written as YYYY-MM-DD in the chosen calendar, exactly like a typed value, so the shared validation stays the source.
-const HM = ["محرم", "صفر", "ربيع الأول", "ربيع الآخر", "جمادى الأولى", "جمادى الآخرة", "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة"];
-const GM = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
-const WD = ["أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"];
+const HM = ["dh.1", "dh.2", "dh.3", "dh.4", "dh.5", "dh.6", "dh.7", "dh.8", "dh.9", "dh.10", "dh.11", "dh.12"];
+const GM = ["dg.1", "dg.2", "dg.3", "dg.4", "dg.5", "dg.6", "dg.7", "dg.8", "dg.9", "dg.10", "dg.11", "dg.12"];
+const WD = ["dw.1", "dw.2", "dw.3", "dw.4", "dw.5", "dw.6", "dw.7"];
 const DAY = 86400000;
 const hfmt = new Intl.DateTimeFormat("en-US-u-ca-islamic-umalqura-nu-latn", { year: "numeric", month: "numeric", day: "numeric", timeZone: "UTC" });
 /** Hijri (Umm al-Qura) parts of a UTC date */

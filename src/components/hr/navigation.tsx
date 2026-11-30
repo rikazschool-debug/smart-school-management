@@ -1,3 +1,4 @@
+import { tr } from "@/i18n/ws18";
 import { PageHeader } from "@/components/states";
 import { useT } from "@/i18n";
 import type React from "react";
