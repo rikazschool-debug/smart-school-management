@@ -61,7 +61,7 @@ export function StudentHomework({ studentId, guardian, kind }: { studentId: stri
                   <p className="wrap-break-word text-xs text-muted-foreground">{r["subject"]}</p>
                   <Link to="/app/homework/$id" params={{ id: r["id"] }} search={guardian ? { student: studentId } : {}} className="wrap-break-word font-bold hover:text-primary hover:underline">{r["title"]}</Link>
                 </div>
-                <Button asChild variant="ghost" size="icon" className="shrink-0" aria-label={t("ws26.homework_student_homework.1185", { p0: r["title"] })} title={t("ws26.homework_student_homework.1185", { p0: r["title"] })}><Link to="/app/homework/$id" params={{ id: r["id"] }} search={guardian ? { student: studentId } : {}}><ArrowLeft aria-hidden /></Link></Button>
+                <Button asChild variant="ghost" size="icon" className="shrink-0" aria-label={t("ws26.homework_student_homework.1185", { p0: r["title"] })} title={t("ws26.homework_student_homework.1185", { p0: r["title"] })}><Link to="/app/homework/$id" params={{ id: r["id"] }} search={guardian ? { student: studentId } : {}}><ArrowLeft className="ltr:rotate-180" aria-hidden /></Link></Button>
               </div>
               <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted-foreground">
                 <Badge s={r["sub_status"]} map={SUB_STATUS} />

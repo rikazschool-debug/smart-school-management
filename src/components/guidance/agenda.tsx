@@ -1,3 +1,4 @@
+import { loc } from "@/i18n/ws26";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { CalendarPlus, Users } from "lucide-react";
@@ -15,7 +16,7 @@ import { useT } from "@/i18n";
 type A = { id: string; record_id: string; ref_no: string; person: string; session_date: string; start_time: string | null; place: string; status: string; mode: string; group_id: string | null; topic: string; activity: string };
 type Agenda = { today: string; rows: A[]; unrecorded: A[]; cases: { id: string; ref_no: string; person: string; goals: string[] }[] };
 const addDays = (d: string, n: number) => { const x = new Date(`${d}T12:00:00Z`); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
-const DAY = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("ar-SA-u-nu-latn-ca-gregory", { weekday: "long", day: "numeric", month: "long" });
+const DAY = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString(loc(true), { weekday: "long", day: "numeric", month: "long" });
 
 /** Groups one group session's per-case rows into one card (names visible to counselors only). */
 function groupRows(rows: A[]) { const out: A[][] = []; const seen = new Map<string, A[]>(); for (const r of rows) { if (!r.group_id) { out.push([r]); continue; } const g = seen.get(r.group_id); if (g) g.push(r); else { const n = [r]; seen.set(r.group_id, n); out.push(n); } } return out; }

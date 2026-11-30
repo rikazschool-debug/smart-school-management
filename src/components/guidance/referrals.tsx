@@ -1,3 +1,4 @@
+import { loc } from "@/i18n/ws26";
 import { CaseFiles } from "./case-run";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -42,7 +43,7 @@ export function Referrals({ school, counselor, canRefer, openCase, initialStatus
       ? <EmptyState title={q || status ? t("ws26.guidance_referrals.398") : counselor ? t("ws26.guidance_referrals.399") : t("ws26.guidance_referrals.400")} hint={canRefer && !counselor ? t("ws26.guidance_referrals.401") : undefined} />
       : <ul className="grid gap-3 md:grid-cols-2">{list.data.rows.map((r) => <li key={r.id}><button type="button" onClick={() => setSelected(r.id)} className="w-full rounded-xl border bg-card p-4 text-start hover:border-primary/50">
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2"><div className="min-w-0"><p className="truncate font-semibold">{r.person}</p><p className="text-xs text-muted-foreground">{r.ref_no} · {r.record_date}</p></div><RefBadge s={r.status} /></div>
-          <p className="mt-2 text-sm text-muted-foreground">{CATS[r.category] ?? r.category}{counselor && r.priority !== "normal" ? t("ws26.guidance_referrals.402", { p0: EDU_PRIORITY[r.priority] }) : ""}{counselor && r.owner_name ? t("ws26.guidance_referrals.403", { p0: r.owner_name }) : ""}</p>
+          <p className="mt-2 text-sm text-muted-foreground">{CATS[r.category] ?? r.category}{counselor && r.priority !== "normal" ? t("ws26.guidance_referrals.402", { p0: EDU_PRIORITY[r.priority] ?? "" }) : ""}{counselor && r.owner_name ? t("ws26.guidance_referrals.403", { p0: r.owner_name }) : ""}</p>
         </button></li>)}</ul>}
     {(list.data?.total ?? 0) > 25 && <div className="flex items-center justify-end gap-3"><Button variant="outline" disabled={!page} onClick={() => setPage(page - 1)}>{t("ws26.guidance_referrals.404")}</Button><span className="text-sm">{page + 1} / {Math.ceil((list.data?.total ?? 0) / 25)}</span><Button variant="outline" disabled={(page + 1) * 25 >= (list.data?.total ?? 0)} onClick={() => setPage(page + 1)}>{t("ws26.guidance_referrals.405")}</Button></div>}
   </div>;
@@ -54,15 +55,15 @@ function ReferralView({ id, counselor, back, edit, changed, openCase }: { id: st
   const d = useQuery({ queryKey: ["edu-detail", id], queryFn: () => rpc<Row & { events?: { action: string; created_at: string; actor_name: string; details: Record<string, unknown> }[] }>("edu_detail", { _id: id }) });
   const [busy, setBusy] = useState(false); const [caseCat, setCaseCat] = useState("");
   if (d.isLoading) return <LoadingState />;
-  if (isDenied(d.error) || (d.data && d.data.kind !== "referral")) return <div className="space-y-3"><Button variant="ghost" onClick={back}><ArrowRight className="size-4" />{t("ws26.guidance_referrals.409")}</Button><EmptyState title={t("ws26.guidance_referrals.410")} hint={t("ws26.guidance_referrals.411")} /></div>;
+  if (isDenied(d.error) || (d.data && d.data.kind !== "referral")) return <div className="space-y-3"><Button variant="ghost" onClick={back}><ArrowRight className="size-4 ltr:rotate-180" />{t("ws26.guidance_referrals.409")}</Button><EmptyState title={t("ws26.guidance_referrals.410")} hint={t("ws26.guidance_referrals.411")} /></div>;
   if (d.error || !d.data) return <ErrorState message={arabicError(d.error)} onRetry={() => d.refetch()} />;
   const r = d.data; const p = (r.plan ?? {}) as RefPlan;
   async function act(action: string) {
     let payload: Record<string, unknown> = {};
-    if (action === "needs_info") { const t = await askText(t("ws26.guidance_referrals.412"), { required: true, long: true }); if (!t) return; payload = { note: t }; }
-    if (action === "close") { const t = await askText(t("ws26.guidance_referrals.413"), { required: true, long: true }); if (!t) return; payload = { note: t }; }
-    if (action === "reopen") { const t = await askText(t("ws26.guidance_referrals.414"), { required: true }); if (!t) return; payload = { note: t }; }
-    if (action === "tips" || action === "accept") { const t = await askText(action === "accept" ? t("ws26.guidance_referrals.415") : t("ws26.guidance_referrals.416"), { required: action === "tips", long: true, initial: p.class_tips ?? "" }); if (t === null) return; payload = { class_tips: t }; }
+    if (action === "needs_info") { const txt = await askText(t("ws26.guidance_referrals.412"), { required: true, long: true }); if (!txt) return; payload = { note: txt }; }
+    if (action === "close") { const txt = await askText(t("ws26.guidance_referrals.413"), { required: true, long: true }); if (!txt) return; payload = { note: txt }; }
+    if (action === "reopen") { const txt = await askText(t("ws26.guidance_referrals.414"), { required: true }); if (!txt) return; payload = { note: txt }; }
+    if (action === "tips" || action === "accept") { const txt = await askText(action === "accept" ? t("ws26.guidance_referrals.415") : t("ws26.guidance_referrals.416"), { required: action === "tips", long: true, initial: p.class_tips ?? "" }); if (txt === null) return; payload = { class_tips: txt }; }
     if (action === "open_case") { if (!caseCat) { toast.error(t("ws26.guidance_referrals.417")); return; } if (!(await ask(t("ws26.guidance_referrals.418")))) return; payload = { category: caseCat }; }
     setBusy(true);
     try { const res = await rpc<{ case_id?: string }>("edu_ref_act", { _id: r.id, _rev: r.rev, _action: action, _p: payload }); toast.success(t("ws26.guidance_referrals.419")); changed(); await d.refetch(); if (action === "open_case" && res.case_id && openCase) openCase(res.case_id); }
@@ -70,7 +71,7 @@ function ReferralView({ id, counselor, back, edit, changed, openCase }: { id: st
   }
   const actions = counselor ? refActions(r.status, !!p.case_id) : [];
   return <div className="space-y-4">
-    <Button variant="ghost" onClick={back}><ArrowRight className="size-4" />{t("ws26.guidance_referrals.409")}</Button>
+    <Button variant="ghost" onClick={back}><ArrowRight className="size-4 ltr:rotate-180" />{t("ws26.guidance_referrals.409")}</Button>
     <header className="rounded-2xl border bg-card p-5"><div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3"><div className="min-w-0"><p className="text-xs text-muted-foreground">{r.ref_no} {" "}{t("ws26.guidance_referrals.420")}{" "}{r.record_date}</p><h2 className="truncate text-xl font-bold">{r.person}</h2><p className="text-sm text-muted-foreground">{CATS[r.category] ?? r.category}</p></div><RefBadge s={r.status} /></div>
       {!counselor && <p className="mt-3 flex items-center gap-2 text-xs text-muted-foreground"><Lock className="size-3.5" />{t("ws26.guidance_referrals.421")}</p>}</header>
     {p.request_note && r.status === "needs_info" && <p className="rounded-lg border-s-4 border-accent bg-accent/20 p-3 text-sm"><b>{t("ws26.guidance_referrals.422")}{" "}</b>{p.request_note}</p>}
@@ -89,6 +90,6 @@ function ReferralView({ id, counselor, back, edit, changed, openCase }: { id: st
       {actions.includes("open_case") && <div className="flex flex-wrap items-center gap-2"><select aria-label={t("ws26.guidance_referrals.437")} className={selectCls("w-56")} value={caseCat} onChange={(e) => setCaseCat(e.target.value)}><option value="">{t("ws26.guidance_referrals.438")}</option>{Object.entries(EDU_CATEGORIES.case).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select><Button variant="outline" disabled={busy} onClick={() => void act("open_case")}><FolderOpen className="size-4" />{t("ws26.guidance_referrals.406")}</Button></div>}
       <div className="flex flex-wrap gap-2">{actions.filter((a) => a !== "open_case").map((a) => <Button key={a} variant={a === "close" ? "outline" : a === "accept" ? "default" : "secondary"} disabled={busy} onClick={() => void act(a)}>{ACTION_LABEL[a]}</Button>)}</div>
     </section>}
-    <section className="rounded-2xl border bg-card p-5"><h3 className="mb-3 font-semibold">{t("ws26.guidance_referrals.439")}</h3><ol className="space-y-2 border-s ps-4 text-sm">{(r.events ?? []).map((e, i) => <li key={i}><p>{REF_EVENT[e.action] ?? e.action}{typeof e.details?.["status"] === "string" ? ` ← ${REF_STATUS[e.details["status"] as string] ?? ""}` : ""}</p><p className="text-xs text-muted-foreground">{e.actor_name} · {new Date(e.created_at).toLocaleString("ar-SA-u-nu-latn", { timeZone: "Asia/Riyadh" })}</p></li>)}</ol></section>
+    <section className="rounded-2xl border bg-card p-5"><h3 className="mb-3 font-semibold">{t("ws26.guidance_referrals.439")}</h3><ol className="space-y-2 border-s ps-4 text-sm">{(r.events ?? []).map((e, i) => <li key={i}><p>{REF_EVENT[e.action] ?? e.action}{typeof e.details?.["status"] === "string" ? ` ← ${REF_STATUS[e.details["status"] as string] ?? ""}` : ""}</p><p className="text-xs text-muted-foreground">{e.actor_name} · {new Date(e.created_at).toLocaleString(loc(), { timeZone: "Asia/Riyadh" })}</p></li>)}</ol></section>
   </div>;
 }

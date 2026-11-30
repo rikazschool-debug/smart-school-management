@@ -1,3 +1,4 @@
+import { loc } from "@/i18n/ws26";
 import { useEffect, useState } from "react";
 import { CalendarPlus, Camera, CheckCircle2, Eye, FileText, Paperclip, RotateCw, Send, Trash2, Undo2 } from "lucide-react";
 import { toast } from "sonner";
@@ -21,7 +22,7 @@ type Ev = Evidence & { doc_type?: string };
 const BUCKET = "rikaz-files"; const TYPES = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
 async function rpc<T>(name: string, args: Record<string, unknown>): Promise<T> { const r = await db.rpc(name, args); if (r.error) throw r.error; return r.data as T; }
 export const schoolToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Riyadh" }).format(new Date());
-const when = (t: string) => new Date(t).toLocaleString("ar-SA-u-nu-latn", { timeZone: "Asia/Riyadh" });
+const when = (t: string) => new Date(t).toLocaleString(loc(), { timeZone: "Asia/Riyadh" });
 export const StatusChip = ({ s }: { s: string }) => <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs ${s === "planned" ? "bg-primary/10 text-primary" : s === "done" ? "bg-secondary" : "bg-muted text-muted-foreground"}`}>{SESSION_STATUS[s] ?? s}</span>;
 
 /** Records the outcome of a planned appointment (done / missed / cancelled). Shared by the case page and the agenda. */

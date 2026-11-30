@@ -81,10 +81,10 @@ export function ReferralWizard({ school, row, close }: { school: string; row?: E
       </dl>}
     </section>
     <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-background/95 py-3 pe-32 ps-4 backdrop-blur"><div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-2">
-      <Button variant="outline" disabled={step === 0 || (!!row && step === 1)} onClick={() => setStep(step - 1)}><ArrowRight className="size-4" />{t("ws26.guidance_referrals.404")}</Button>
+      <Button variant="outline" disabled={step === 0 || (!!row && step === 1)} onClick={() => setStep(step - 1)}><ArrowRight className="size-4 ltr:rotate-180" />{t("ws26.guidance_referrals.404")}</Button>
       <div className="flex flex-wrap gap-2">
         {student && category && <Button variant="outline" disabled={busy} onClick={() => void save("draft")}><Save className="size-4" />{t("ws26.homework_id.196")}</Button>}
-        {step < 3 ? <Button disabled={!canNext} onClick={() => setStep(step + 1)}>{t("ws26.guidance_referrals.405")}<ArrowLeft className="size-4" /></Button> : <Button disabled={busy || issues.length > 0 || !category} onClick={() => void save("sent")}><Send className="size-4" />{t("ws26.guidance_referral_wizard.638")}</Button>}
+        {step < 3 ? <Button disabled={!canNext} onClick={() => setStep(step + 1)}>{t("ws26.guidance_referrals.405")}<ArrowLeft className="size-4 ltr:rotate-180" /></Button> : <Button disabled={busy || issues.length > 0 || !category} onClick={() => void save("sent")}><Send className="size-4" />{t("ws26.guidance_referral_wizard.638")}</Button>}
       </div>
     </div></div>
   </div>;

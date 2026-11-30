@@ -1,3 +1,4 @@
+import { loc } from "@/i18n/ws26";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Download, Pencil, Plus } from "lucide-react";
@@ -17,7 +18,7 @@ import { schoolToday } from "./case-run";
 import { useT } from "@/i18n";
 
 async function rpc<T>(name: string, args: Record<string, unknown>): Promise<T> { const r = await db.rpc(name, args); if (r.error) throw r.error; return r.data as T; }
-const MONTH = (m: string) => new Date(`${m}-15T12:00:00Z`).toLocaleDateString("ar-SA-u-nu-latn-ca-gregory", { month: "long", year: "numeric" });
+const MONTH = (m: string) => new Date(`${m}-15T12:00:00Z`).toLocaleDateString(loc(true), { month: "long", year: "numeric" });
 const blank = { kind: "preventive", domain: "behavioral", title: "", target: "", objectives: "", activities: "", indicator: "", start_date: "", end_date: "" };
 
 export function Programs({ school, canExport }: { school: string; canExport: boolean }) { const t = useT();
@@ -62,7 +63,7 @@ function ProgramCard({ r, canEdit, today, edit, refresh }: { r: Program; canEdit
     {r.status === "done" && <p className="rounded-lg bg-muted/40 p-2 text-xs">{t("ws26.guidance_programs.567")}{" "}{r.outcome} {" "}{t("ws26.guidance_programs.568")}{" "}{r.participants ?? "—"}</p>}
     {r.reason && <p className="text-xs text-muted-foreground">{r.status === "cancelled" ? t("ws26.guidance_programs.564") : t("ws26.guidance_referrals.414")}: {r.reason}</p>}
     {canEdit && <div className="flex flex-wrap gap-2">{open && <Button size="sm" variant="ghost" onClick={edit}><Pencil className="size-4" />{t("ws26.homework_new.291")}</Button>}{r.status === "planned" && <Button size="sm" variant="secondary" disabled={busy || r.start_date > today} onClick={() => void act("start")}>{t("ws26.guidance_programs.569")}</Button>}{open && <Button size="sm" disabled={busy || r.start_date > today} onClick={() => void act("complete")}>{t("ws26.guidance_programs.570")}</Button>}{open && <Button size="sm" variant="outline" disabled={busy} onClick={() => void act("cancel")}>{t("ws26.homework_id.98")}</Button>}{!open && <Button size="sm" variant="outline" disabled={busy} onClick={() => void act("reopen")}>{t("ws26.guidance_model.316")}</Button>}</div>}
-    <details className="text-xs text-muted-foreground"><summary className="cursor-pointer">{t("ws26.guidance_programs.571")}{r.events.length})</summary><ul className="mt-1 space-y-0.5">{r.events.map((e, i) => <li key={i}>{({ create: t("ws26.homework_id.144"), update: t("ws26.homework_new.291"), start: t("ws26.guidance_programs.572"), complete: t("ws26.guidance_programs.570"), cancel: t("ws26.homework_id.98"), reopen: t("ws26.guidance_model.316") } as Record<string, string>)[e.action] ?? e.action} · {e.actor_name} · {new Date(e.created_at).toLocaleString("ar-SA-u-nu-latn", { timeZone: "Asia/Riyadh" })}</li>)}</ul></details>
+    <details className="text-xs text-muted-foreground"><summary className="cursor-pointer">{t("ws26.guidance_programs.571")}{r.events.length})</summary><ul className="mt-1 space-y-0.5">{r.events.map((e, i) => <li key={i}>{({ create: t("ws26.homework_id.144"), update: t("ws26.homework_new.291"), start: t("ws26.guidance_programs.572"), complete: t("ws26.guidance_programs.570"), cancel: t("ws26.homework_id.98"), reopen: t("ws26.guidance_model.316") } as Record<string, string>)[e.action] ?? e.action} · {e.actor_name} · {new Date(e.created_at).toLocaleString(loc(), { timeZone: "Asia/Riyadh" })}</li>)}</ul></details>
   </li>;
 }
 

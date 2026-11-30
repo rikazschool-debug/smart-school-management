@@ -1,3 +1,4 @@
+import { locGregoryAr } from "@/i18n/ws26";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Activity, AlertTriangle, HeartPulse, Pill, Plus, ShieldPlus, Stethoscope, Trash2 } from "lucide-react";
@@ -34,7 +35,7 @@ export const CATEGORIES: Record<string, string> = lz(() => ({ chronic: tr("ws26.
 export const SEVERITY: Record<string, string> = lz(() => ({ low: tr("ws26.health_health_file.917"), moderate: tr("ws26.health_health_file.918"), high: tr("ws26.health_health_file.919") }));
 const SEV_CLS: Record<string, string> = { low: "bg-secondary text-secondary-foreground", moderate: "bg-accent text-accent-foreground", high: "bg-destructive/15 text-destructive" };
 const BLOOD = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
-const fmt = (s: string) => new Date(s).toLocaleString("ar-SA-u-ca-gregory", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Riyadh" });
+const fmt = (s: string) => new Date(s).toLocaleString(locGregoryAr(), { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Riyadh" });
 
 export const healthKey = (id: string) => ["health-file", id];
 export function useHealthFile(id: string) {

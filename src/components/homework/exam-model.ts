@@ -50,7 +50,7 @@ export function findSheetCorners(image: ImageData): Point[] {
 export function bubblePoint(corners: Point[], i: number, j: number): Point {
   const [tl, trc, bl, br] = corners; if (!tl || !trc || !bl || !br) throw new Error(tr("ws26.homework_exam_model.1234")); const t = BUBBLE_SHEET;
   const u = (t.firstX + j * t.stepX - t.left) / (t.right - t.left), v = (t.firstY + i * t.stepY - t.top) / (t.bottom - t.top);
-  return { x: tl.x*(1-u)*(1-v)+tr.x*u*(1-v)+bl.x*(1-u)*v+br.x*u*v, y: tl.y*(1-u)*(1-v)+tr.y*u*(1-v)+bl.y*(1-u)*v+br.y*u*v };
+  return { x: tl.x*(1-u)*(1-v)+trc.x*u*(1-v)+bl.x*(1-u)*v+br.x*u*v, y: tl.y*(1-u)*(1-v)+trc.y*u*(1-v)+bl.y*(1-u)*v+br.y*u*v };
 }
 export type SheetAdjust = { auto: boolean; brightness: number; contrast: number };
 /** In-place clean-up of a photographed sheet: grayscale, optional auto-levels (0.2nd–98th percentile; ink covers little of a sheet), then brightness (-100..100) and contrast (-100..100). */
@@ -67,7 +67,7 @@ export function readBubbles(image: ImageData, corners: Point[], questions: ExamQ
   const [tl, trc, bl, br] = corners; if (!tl || !trc || !bl || !br) throw new Error(tr("ws26.homework_exam_model.1234")); const t = BUBBLE_SHEET;
   return questions.map((q, i) => {
     const densities = q.options.map((_, j) => { const { x, y } = bubblePoint(corners, i, j);
-      const radius = Math.max(2, (tr.x - tl.x) / (t.right - t.left) * 5); let dark = 0, pixels = 0;
+      const radius = Math.max(2, (trc.x - tl.x) / (t.right - t.left) * 5); let dark = 0, pixels = 0;
       for (let dy = -radius; dy <= radius; dy++) for (let dx = -radius; dx <= radius; dx++) { if (dx*dx+dy*dy>radius*radius) continue; const px = Math.round(x+dx), py = Math.round(y+dy); if(px<0||py<0||px>=image.width||py>=image.height) continue; const n=(py*image.width+px)*4; pixels++; if ((image.data[n] ?? 255)+(image.data[n+1] ?? 255)+(image.data[n+2] ?? 255)<450) dark++; } return pixels ? dark/pixels : 0;
     });
     const marked = densities.map((d,j) => d > .55 ? j : -1).filter((j) => j >= 0); return marked.length === 1 ? marked[0] ?? null : null;

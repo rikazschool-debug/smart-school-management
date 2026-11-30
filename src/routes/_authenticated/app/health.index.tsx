@@ -12,5 +12,5 @@ export const Route = createFileRoute("/_authenticated/app/health/")({
 function Page() { const t = useT();
   const { active } = useSession();
   if (active?.role !== "nurse" || !active.schoolId) return <HealthDesk />;
-  return <Tabs defaultValue="files" dir="rtl"><TabsList className="mb-5"><TabsTrigger value="files">{t("ws26.health_index.79")}</TabsTrigger><TabsTrigger value="calendar">{t("ws26.health_index.80")}</TabsTrigger></TabsList><TabsContent value="files"><HealthDesk /></TabsContent><TabsContent value="calendar"><HealthCalendar school={active.schoolId} /></TabsContent></Tabs>;
+  return <Tabs defaultValue="files"><TabsList className="mb-5"><TabsTrigger value="files">{t("ws26.health_index.79")}</TabsTrigger><TabsTrigger value="calendar">{t("ws26.health_index.80")}</TabsTrigger></TabsList><TabsContent value="files"><HealthDesk /></TabsContent><TabsContent value="calendar"><HealthCalendar school={active.schoolId} /></TabsContent></Tabs>;
 }

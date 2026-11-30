@@ -1,3 +1,4 @@
+import { loc } from "@/i18n/ws26";
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, Check, Lock, Pencil, Plus, Save, Search, Trash2 } from "lucide-react";
@@ -98,9 +99,9 @@ function CaseWizard({ school, row, close }: { school: string; row?: Row | undefi
       </>}
     </section>
     <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-background/95 py-3 pe-32 ps-4 backdrop-blur"><div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-2">
-      <Button variant="outline" disabled={step === 0} onClick={() => setStep(step - 1)}><ArrowRight className="size-4" />{t("ws26.guidance_referrals.404")}</Button>
+      <Button variant="outline" disabled={step === 0} onClick={() => setStep(step - 1)}><ArrowRight className="size-4 ltr:rotate-180" />{t("ws26.guidance_referrals.404")}</Button>
       <div className="flex flex-wrap gap-2">{student && v.category && (!row || row.status === "draft") && <Button variant="outline" disabled={busy} onClick={() => void save("draft")}><Save className="size-4" />{t("ws26.homework_id.196")}</Button>}
-        {step < 4 ? <Button disabled={!student} onClick={() => setStep(step + 1)}>{t("ws26.guidance_referrals.405")}<ArrowLeft className="size-4" /></Button> : <Button disabled={busy || issues.length > 0 || !v.category} onClick={() => void save(target)}><Check className="size-4" />{row && row.status !== "draft" ? t("ws26.guidance_cases.495") : t("ws26.guidance_cases.496")}</Button>}</div>
+        {step < 4 ? <Button disabled={!student} onClick={() => setStep(step + 1)}>{t("ws26.guidance_referrals.405")}<ArrowLeft className="size-4 ltr:rotate-180" /></Button> : <Button disabled={busy || issues.length > 0 || !v.category} onClick={() => void save(target)}><Check className="size-4" />{row && row.status !== "draft" ? t("ws26.guidance_cases.495") : t("ws26.guidance_cases.496")}</Button>}</div>
     </div></div>
   </div>;
 }
@@ -110,7 +111,7 @@ const TABK: Record<string, string> = { "ملخص مقيد": "ws26.guidance_cases
 const EV: Record<string, string> = lz(() => ({ create: tr("ws26.homework_id.144"), update: tr("ws26.homework_new.291"), status: tr("ws26.guidance_cases.504"), session_planned: tr("ws26.guidance_cases.505"), session_done: tr("ws26.guidance_cases.506"), session_missed: tr("ws26.guidance_cases.507"), session_cancelled: tr("ws26.guidance_cases.508"), case_follow: tr("ws26.guidance_cases.509"), attach: tr("ws26.guidance_cases.510"), share_summary: tr("ws26.guidance_cases.511"), share_withdraw: tr("ws26.guidance_cases.512") }));
 function AccessLog({ school, id }: { school: string; id: string }) { const t = useT();
   const q = useQuery({ queryKey: ["edu-access", id], queryFn: () => rpc<{ created_at: string; name: string }[]>("edu_access_view", { _school: school, _record: id }) });
-  return <section className="space-y-2"><h4 className="text-sm font-semibold">{t("ws26.guidance_cases.513")}</h4><p className="text-xs text-muted-foreground">{t("ws26.guidance_cases.514")}</p>{q.isLoading ? <LoadingState /> : q.error ? <p className="text-sm text-muted-foreground">{arabicError(q.error)}</p> : !(q.data ?? []).length ? <p className="text-sm text-muted-foreground">{t("ws26.guidance_cases.515")}</p> : <ul className="space-y-1 text-xs">{q.data!.map((l, i) => <li key={i}>{l.name} · {new Date(l.created_at).toLocaleString("ar-SA-u-nu-latn", { timeZone: "Asia/Riyadh" })}</li>)}</ul>}</section>;
+  return <section className="space-y-2"><h4 className="text-sm font-semibold">{t("ws26.guidance_cases.513")}</h4><p className="text-xs text-muted-foreground">{t("ws26.guidance_cases.514")}</p>{q.isLoading ? <LoadingState /> : q.error ? <p className="text-sm text-muted-foreground">{arabicError(q.error)}</p> : !(q.data ?? []).length ? <p className="text-sm text-muted-foreground">{t("ws26.guidance_cases.515")}</p> : <ul className="space-y-1 text-xs">{q.data!.map((l, i) => <li key={i}>{l.name} · {new Date(l.created_at).toLocaleString(loc(), { timeZone: "Asia/Riyadh" })}</li>)}</ul>}</section>;
 }
 function ReferralFiles({ id }: { id: string }) { const t = useT();
   const q = useQuery({ queryKey: ["edu-detail", id], queryFn: () => rpc<Row & { evidence?: CaseRow["evidence"] }>("edu_detail", { _id: id }) });
@@ -121,7 +122,7 @@ function CasePage({ id, back, edit }: { id: string; back: () => void; edit: (r: 
   const d = useQuery({ queryKey: ["edu-detail", id], queryFn: () => rpc<Row>("edu_detail", { _id: id }) });
   const [tab, setTab] = useState<(typeof TABS)[number]>(TABS[0]); const [busy, setBusy] = useState(false);
   if (d.isLoading) return <LoadingState />;
-  if (isDenied(d.error) || (d.data && d.data.kind !== "case")) return <div className="space-y-3"><Button variant="ghost" onClick={back}><ArrowRight className="size-4" />{t("ws26.guidance_cases.519")}</Button><EmptyState title={t("ws26.guidance_cases.520")} hint={t("ws26.guidance_cases.521")} /></div>;
+  if (isDenied(d.error) || (d.data && d.data.kind !== "case")) return <div className="space-y-3"><Button variant="ghost" onClick={back}><ArrowRight className="size-4 ltr:rotate-180" />{t("ws26.guidance_cases.519")}</Button><EmptyState title={t("ws26.guidance_cases.520")} hint={t("ws26.guidance_cases.521")} /></div>;
   if (d.error || !d.data) return <ErrorState message={arabicError(d.error)} onRetry={() => d.refetch()} />;
   const r = d.data; const p = (r.plan ?? {}) as unknown as CasePlan; const refresh = async () => { await d.refetch(); };
   async function setStatus(status: string) {
@@ -134,8 +135,8 @@ function CasePage({ id, back, edit }: { id: string; back: () => void; edit: (r: 
   }
   const F = ({ l, v }: { l: string; v?: string | undefined }) => <div><p className="text-xs text-muted-foreground">{l}</p><p className="whitespace-pre-wrap text-sm">{v || "—"}</p></div>;
   return <div className="space-y-4">
-    <Button variant="ghost" onClick={back}><ArrowRight className="size-4" />{t("ws26.guidance_cases.519")}</Button>
-    <header className="rounded-2xl border bg-card p-5"><div className="grid grid-cols-[minmax(0,1fr)_auto] gap-3"><div className="min-w-0"><p className="text-xs text-muted-foreground">{r.ref_no} {" "}{t("ws26.guidance_cases.526")}{" "}{r.record_date} {" "}{t("ws26.guidance_cases.527")}{" "}{r.owner_name ?? "—"}</p><h2 className="truncate text-xl font-bold">{r.person}</h2><p className="text-sm text-muted-foreground">{CASE_SOURCE[p.source ?? ""] ?? ""}{r.priority !== "normal" ? t("ws26.guidance_referrals.402", { p0: EDU_PRIORITY[r.priority] }) : ""}{r.due_date ? t("ws26.guidance_cases.445", { p0: r.due_date }) : ""}</p></div><Badge s={r.status} /></div>
+    <Button variant="ghost" onClick={back}><ArrowRight className="size-4 ltr:rotate-180" />{t("ws26.guidance_cases.519")}</Button>
+    <header className="rounded-2xl border bg-card p-5"><div className="grid grid-cols-[minmax(0,1fr)_auto] gap-3"><div className="min-w-0"><p className="text-xs text-muted-foreground">{r.ref_no} {" "}{t("ws26.guidance_cases.526")}{" "}{r.record_date} {" "}{t("ws26.guidance_cases.527")}{" "}{r.owner_name ?? "—"}</p><h2 className="truncate text-xl font-bold">{r.person}</h2><p className="text-sm text-muted-foreground">{CASE_SOURCE[p.source ?? ""] ?? ""}{r.priority !== "normal" ? t("ws26.guidance_referrals.402", { p0: EDU_PRIORITY[r.priority] ?? "" }) : ""}{r.due_date ? t("ws26.guidance_cases.445", { p0: r.due_date }) : ""}</p></div><Badge s={r.status} /></div>
       <p className="mt-3 flex items-center gap-2 text-xs text-muted-foreground"><Lock className="size-3.5" />{t("ws26.guidance_cases.528")}</p>
       {r.can_edit && <div className="mt-3 flex flex-wrap gap-2"><Button size="sm" onClick={() => edit(r)}><Pencil className="size-4" />{r.status === "draft" ? t("ws26.guidance_referrals.433") : t("ws26.homework_new.291")}</Button>{r.status === "open" && <Button size="sm" variant="secondary" disabled={busy} onClick={() => void setStatus("following")}>{t("ws26.guidance_cases.529")}</Button>}{["open", "following"].includes(r.status) && <Button size="sm" variant="outline" disabled={busy} onClick={() => void setStatus("closed")}>{t("ws26.guidance_cases.530")}</Button>}{r.status === "closed" && <Button size="sm" variant="outline" disabled={busy} onClick={() => void setStatus("following")}>{t("ws26.guidance_model.316")}</Button>}</div>}
     </header>
@@ -149,7 +150,7 @@ function CasePage({ id, back, edit }: { id: string; back: () => void; edit: (r: 
       {tab === "المتابعات والمواعيد" && <CaseFollow r={r} refresh={refresh} />}
       {tab === "المرفقات" && <CaseFiles r={r} canAdd={r.can_edit && r.status !== "closed"} refresh={refresh} />}
       {tab === "الإحالات والتواصل" && <div className="space-y-5"><div className="space-y-2 text-sm"><h4 className="font-semibold">{t("ws26.guidance_cases.540")}</h4>{p.referral_id ? <ReferralFiles id={p.referral_id} /> : <p className="text-muted-foreground">{t("ws26.guidance_cases.541")}</p>}</div><CaseShares r={r} refresh={refresh} /></div>}
-      {tab === "سجل الإجراءات" && <div className="space-y-5"><ol className="space-y-2 border-s ps-4 text-sm">{(r.events ?? []).map((e, i) => <li key={i}><p>{EV[e.action] ?? e.action}{typeof e.details?.["status"] === "string" ? ` ← ${CASE_STATUS[e.details["status"] as string] ?? ""}` : ""}</p><p className="text-xs text-muted-foreground">{e.actor_name} · {new Date(e.created_at).toLocaleString("ar-SA-u-nu-latn", { timeZone: "Asia/Riyadh" })}</p></li>)}</ol><AccessLog school={r.school_id} id={r.id} /></div>}
+      {tab === "سجل الإجراءات" && <div className="space-y-5"><ol className="space-y-2 border-s ps-4 text-sm">{(r.events ?? []).map((e, i) => <li key={i}><p>{EV[e.action] ?? e.action}{typeof e.details?.["status"] === "string" ? ` ← ${CASE_STATUS[e.details["status"] as string] ?? ""}` : ""}</p><p className="text-xs text-muted-foreground">{e.actor_name} · {new Date(e.created_at).toLocaleString(loc(), { timeZone: "Asia/Riyadh" })}</p></li>)}</ol><AccessLog school={r.school_id} id={r.id} /></div>}
     </section>
   </div>;
 }

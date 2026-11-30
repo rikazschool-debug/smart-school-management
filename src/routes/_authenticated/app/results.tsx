@@ -1,3 +1,4 @@
+import { loc } from "@/i18n/ws26";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -48,7 +49,7 @@ function Results({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t 
   const rows = mine.filter((r) => !period || r["period_name"] === period);
   const name = people.find(([id]) => id === kid)?.[1] ?? "";
   const val = (i: Row) => (i["status"] === "score" ? `${i["score"]} / ${i["max"]}` : ENTRY_STATUS[i["status"]]);
-  const date = (d: string) => new Date(d).toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { timeZone: "Asia/Riyadh" });
+  const date = (d: string) => new Date(d).toLocaleDateString(loc(true), { timeZone: "Asia/Riyadh" });
   return (
     <>
       <PageHeader title={t("ws26.results.1")} desc={t("ws26.results.2")} />

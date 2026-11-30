@@ -100,7 +100,7 @@ export function SubmissionsPanel({ h, editable }: { h: Row; editable: boolean })
           return (
             <li key={r["student_id"]}><button className={`w-full rounded-xl border p-3 text-start text-sm ${sel === r["student_id"] ? "border-primary bg-muted/60" : ""}`} onClick={() => setSel(r["student_id"])}>
               <div className="flex flex-wrap items-center justify-between gap-2"><span className="font-medium">{r["students"]?.["full_name"]}</span><span className={`rounded-full px-2 py-0.5 text-xs ${statusTone(r["sub"]?.["status"] ?? "none")}`}>{SUB_STATUS[r["sub"]?.["status"] ?? "none"]}</span></div>
-              <p className="mt-1 text-xs text-muted-foreground">{last ? t("ws26.homework_submissions.1262", { p0: last["attempt_no"], p1: schoolTime(last["submitted_at"]), p2: last["is_late"] ? " · متأخر" : "" }) : t("ws26.homework_submissions.1263")} · {GRADE_STATUS[r["grade"]?.["status"] ?? "none"]}{r["grade"]?.["score"] != null ? ` · ${r["grade"]["score"]}` : ""}</p>
+              <p className="mt-1 text-xs text-muted-foreground">{last ? `#${last["attempt_no"]} · ${schoolTime(last["submitted_at"])}${last["is_late"] ? t("ws26.extra.late") : ""}` : t("ws26.homework_submissions.1263")} · {GRADE_STATUS[r["grade"]?.["status"] ?? "none"]}{r["grade"]?.["score"] != null ? ` · ${r["grade"]["score"]}` : ""}</p>
             </button></li>
           );
         })}

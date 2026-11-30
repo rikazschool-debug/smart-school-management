@@ -36,7 +36,7 @@ function Page() { const t = useT();
       {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} /> : !q.data?.length ? (
         <EmptyState title={t("ws26.classrooms_index.30")} hint={t("ws26.classrooms_index.31")} />
       ) : (() => { const rows = applyListTools(lt, q.data, (c) => c["title"] ?? ""); return <>
-        <ListTools s={t} placeholder={t("ws26.classrooms_index.32")} count={rows.length} exp={{ title: t("ws26.classrooms_index.28"), school: active.schoolName, headers: [t("ws26.classrooms_index.33"), t("ws26.classrooms_index.34"), t("ws26.classrooms_index.35"), t("ws26.classrooms_index.36"), t("ws26.classrooms_index.37")], rows: () => rows.map((c) => [c["title"], c["subjects"], c["teachers"], c["students"] ?? "—", c["posts"]]) }} />
+        <ListTools s={lt} placeholder={t("ws26.classrooms_index.32")} count={rows.length} exp={{ title: t("ws26.classrooms_index.28"), school: active.schoolName, headers: [t("ws26.classrooms_index.33"), t("ws26.classrooms_index.34"), t("ws26.classrooms_index.35"), t("ws26.classrooms_index.36"), t("ws26.classrooms_index.37")], rows: () => rows.map((c) => [c["title"], c["subjects"], c["teachers"], c["students"] ?? "—", c["posts"]]) }} />
         {rows.length ? <ClassroomGrid rows={rows} /> : <EmptyState title={t("ws26.classrooms_index.38")} hint={t("ws26.classrooms_index.39")} />}
       </>; })()}
     </>
@@ -78,7 +78,7 @@ function ClassroomGrid({ rows }: { rows: Row[] }) { const t = useT();
           </div>
           <div className="mt-auto flex items-center justify-between border-t px-4 py-2.5 text-sm text-primary">
             <span>{Number(c["subjects"]) ? t("ws26.classrooms_index.47") : t("ws26.classrooms_index.48")}</span>
-            <ArrowLeft className="size-4 transition group-hover:-translate-x-1" />
+            <ArrowLeft className="size-4 transition rtl:group-hover:-translate-x-1 ltr:group-hover:translate-x-1 ltr:rotate-180" />
           </div>
         </Link>
       ))}
