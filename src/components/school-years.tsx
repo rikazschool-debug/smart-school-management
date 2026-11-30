@@ -11,6 +11,7 @@ import { ErrorState, LoadingState } from "@/components/states";
 import { arabicError } from "@/lib/session";
 import { formatAcademicYear } from "@/lib/academic-year";
 import { useT, t as tr } from "@/i18n";
+import { arrow } from "@/i18n/ws25-fmt";
 
 export const YEAR_STATUS: Record<string, string> = { get preparing() { return tr("ws25.co.school_years.1"); }, get current() { return tr("ws25.co.school_years.2"); }, get closed() { return tr("ws25.co.school_years.3"); } };
 const TONE: Record<string, string> = { preparing: "bg-warning/15 text-warning-foreground", current: "bg-success/15 text-success", closed: "bg-muted text-muted-foreground" };
@@ -62,7 +63,7 @@ export function SchoolYearsStatus({ school, open }: { school: string; open?: str
     {!rows.length ? <p className="text-sm text-muted-foreground">{t("ws25.co.school_years.7")}</p> :
       <ul className="grid gap-3 md:grid-cols-2">{rows.map((y) => <li key={y["id"]} className={"rounded-xl border p-3 " + (y["id"] === openId ? "border-primary ring-1 ring-primary/40" : "")}>
         <div className="flex flex-wrap items-center gap-2 font-semibold">{formatAcademicYear(y["name"])} <YearBadge status={y["status"]} />{y["id"] === openId && <span className="text-xs text-primary">{t("ws25.co.school_years.8")}</span>}</div>
-        <div className="text-xs text-muted-foreground">{y["start_date"]} ← {y["end_date"]}</div></li>)}</ul>}
+        <div className="text-xs text-muted-foreground">{y["start_date"]} {arrow()} {y["end_date"]}</div></li>)}</ul>}
   </section>;
 }
 

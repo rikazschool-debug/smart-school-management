@@ -15,7 +15,8 @@ import { exportPdf, exportXlsx } from "@/lib/export";
 import { StarPicker, scoreOf, type FormItem } from "@/components/evaluation/stars";
 import { ItemBars, ProcessFlow, ScoreRing, TrendChart, pctOf5 } from "@/components/evaluation/charts";
 import { VISIT_AXES, visitPercent } from "@/lib/visit-form";
-import { useT, t as tr, fmtDate } from "@/i18n";
+import { useT, t as tr } from "@/i18n";
+import { dateShort } from "@/i18n/ws25-fmt";
 
 type Tab = "summary" | "guardians" | "visits" | "monthly" | "forms";
 export const Route = createFileRoute("/_authenticated/app/evaluation")({
@@ -107,7 +108,7 @@ function GuardianView() { const tx = useT();
             <div key={t.teacher_id} className="rounded-lg border bg-card p-4">
               <div className="font-semibold">{t.name}</div>
               <div className="mb-2 text-sm text-muted-foreground">{t.subjects}</div>
-              <div className="mb-3 text-sm">{t.rating ? tx("ws25.eval.30", { p0: fmtDate(t.rating.updated_at, { day: "numeric", month: "numeric", year: "numeric" }) }) : tx("ws25.eval.31")}</div>
+              <div className="mb-3 text-sm">{t.rating ? tx("ws25.eval.30", { p0: dateShort(t.rating.updated_at) }) : tx("ws25.eval.31")}</div>
               <Button size="sm" onClick={() => { setOpen(t); setAns(t.rating?.answers ?? {}); setComment(t.rating?.comment ?? ""); }}>{t.rating ? tx("ws25.eval.32") : tx("ws25.eval.33")}</Button>
             </div>))}
         </div>)}

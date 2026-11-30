@@ -21,7 +21,7 @@ import { PlanDetail, PlanStatusBar } from "./plan-detail";
 import { TeacherPlanEditor } from "./teacher-plan";
 import { PlanBoard } from "./plan-board";
 import { isPlanKind, statusOptions } from "./model";
-import { useT } from "@/i18n";
+import { useT, t as tr } from "@/i18n";
 
 async function rpc<T>(name: string, args: Record<string, unknown>): Promise<T> { const r = await db.rpc(name, args); if (r.error) throw r.error; return r.data as T; }
 type List = { rows: EduRecord[]; total: number; can_create: boolean; can_export: boolean };
@@ -33,7 +33,7 @@ function rowCells(kind: EduKind, r: EduRecord) {
   return [r.person, r.title, EDU_CATEGORIES[kind][r.category] ?? r.category, EDU_AREAS[kind].options[r.area] ?? "", EDU_PRIORITY[r.priority] ?? "", r.record_date, r.due_date ?? "", statusOptions(kind)[r.status] ?? r.status,
     kind === "supervision" ? (r.rating ? `${r.rating}/5` : "") : r.goals.length ? `${r.goals_done ?? 0}/${r.goals.length}` : "", r.course ?? ""];
 }
-const HEADERS = (kind: EduKind) => { const tx = useT(); return [teacherKind(kind) ? tx("ws25.edu.desk.1") : tx("ws25.edu.desk.2"), tx("ws25.edu.desk.3"), tx("ws25.edu.desk.4"), EDU_AREAS[kind].label, tx("ws25.edu.desk.5"), tx("ws25.edu.desk.6"), tx("ws25.edu.desk.7"), tx("ws25.edu.desk.8"), kind === "supervision" ? tx("ws25.edu.desk.9") : tx("ws25.edu.desk.10"), tx("ws25.edu.desk.11")]; };
+const HEADERS = (kind: EduKind) => { const tx = tr; return [teacherKind(kind) ? tx("ws25.edu.desk.1") : tx("ws25.edu.desk.2"), tx("ws25.edu.desk.3"), tx("ws25.edu.desk.4"), EDU_AREAS[kind].label, tx("ws25.edu.desk.5"), tx("ws25.edu.desk.6"), tx("ws25.edu.desk.7"), tx("ws25.edu.desk.8"), kind === "supervision" ? tx("ws25.edu.desk.9") : tx("ws25.edu.desk.10"), tx("ws25.edu.desk.11")]; };
 
 export function EducationDesk({ title, kinds, openId }: { title: string; kinds: EduKind[]; openId?: string | undefined }) { const tx = useT();
   const { active } = useSession(); const school = active?.schoolId; const qc = useQueryClient();

@@ -15,6 +15,7 @@ import { ACT_TYPES, GOAL_STATUS, GT_DOMAINS, PLAN_STATUS, planActions, planProgr
 import { PlanEditor } from "./plan-editor";
 import { gtToday } from "./nomination-wizard";
 import { useT } from "@/i18n";
+import { arrow } from "@/i18n/ws25-fmt";
 
 export const planQuery = (school: string) => ({ queryKey: ["gt-plans", school], queryFn: async () => { const r = await db.rpc("gt_plan_list", { _school: school }); if (r.error) throw r.error; return r.data as Plan[]; } });
 
@@ -40,7 +41,7 @@ export function Plans({ school, me, openId, onSel }: { school: string; me: GtMe;
     </section>
     <section>{!open ? <div className="grid min-h-48 place-items-center rounded-2xl border border-dashed p-6 text-sm text-muted-foreground">{openId ? t("ws25.gift.plans.11") : t("ws25.gift.plans.12")}</div> :
       <div className="space-y-4 rounded-2xl border bg-card p-5">
-        <div className="flex flex-wrap items-start justify-between gap-2"><div><h3 className="text-lg font-bold">{open.title}</h3><p className="text-xs text-muted-foreground">{open.owner_name} · {open.start_date} ← {open.end_date}</p></div><span className="rounded-full bg-secondary px-2.5 py-1 text-xs">{PLAN_STATUS[open.status]}</span></div>
+        <div className="flex flex-wrap items-start justify-between gap-2"><div><h3 className="text-lg font-bold">{open.title}</h3><p className="text-xs text-muted-foreground">{open.owner_name} · {open.start_date} {arrow()} {open.end_date}</p></div><span className="rounded-full bg-secondary px-2.5 py-1 text-xs">{PLAN_STATUS[open.status]}</span></div>
         {open.close_result && <p className="rounded-lg bg-primary/10 p-3 text-sm"><b>{t("ws25.gift.plans.13")} </b>{open.close_result}</p>}
         <dl className="grid gap-2 text-sm sm:grid-cols-2">{[[t("ws25.gift.plans.14"), open.strengths], [t("ws25.gift.plans.15"), open.need], [t("ws25.gift.plans.16"), open.resources], [t("ws25.gift.plans.17"), open.outputs]].filter(([, v]) => v).map(([k, v]) => <div key={k}><dt className="text-muted-foreground">{k}</dt><dd>{v}</dd></div>)}</dl>
         <div><h4 className="mb-1 text-sm font-semibold">{t("ws25.gift.plans.18")}</h4><ol className="space-y-1 text-sm">{open.goals.map((g, i) => <li key={i} className="rounded-lg bg-muted/40 p-2"><b>{i + 1}. </b>{g.text}<span className="block text-xs text-muted-foreground">{t("ws25.gift.plans.19")} {g.criteria} · {g.owner} · {g.due}</span></li>)}</ol></div>

@@ -12,6 +12,7 @@ import { ask } from "@/components/confirm";
 import { arabicError } from "@/lib/session";
 import { ACT_TYPES, consentOpen, familyNoteIssues, GOAL_STATUS, GT_DOMAINS, NOTE_STATUS, PART_LABELS, PLAN_STATUS, PROG_STATUS, WORK_KIND, WORK_LEVEL, type FamilyFile } from "./model";
 import { useT } from "@/i18n";
+import { arrow } from "@/i18n/ws25-fmt";
 
 const L = <K extends keyof typeof PART_LABELS>(k: K, v: string) => (PART_LABELS[k] as Record<string, string>)[v] ?? v;
 
@@ -39,7 +40,7 @@ export function FamilyGifted({ studentId }: { studentId: string }) { const t = u
     {!!d.domains.length && <div className="flex flex-wrap items-center gap-2 text-sm"><Sparkles className="size-4 text-primary" />{t("ws25.gift.family.9")} {d.domains.map((x) => <span key={x} className="rounded-full bg-primary/10 px-3 py-1 text-primary">{GT_DOMAINS[x] ?? x}</span>)}</div>}
     <section className="space-y-2"><h3 className="flex items-center gap-2 font-bold"><ListChecks className="size-4" />{t("ws25.gift.family.10")}</h3>
       {!d.plans.length ? <p className="text-sm text-muted-foreground">{t("ws25.gift.family.11")}</p> : d.plans.map((p) => <div key={p.id} className="space-y-2 rounded-xl border bg-card p-4">
-        <p className="flex flex-wrap justify-between gap-2"><span className="font-semibold">{p.title}</span><span className="text-xs text-muted-foreground">{PLAN_STATUS[p.status]} · {p.start_date ?? ""} ← {p.end_date ?? ""}</span></p>
+        <p className="flex flex-wrap justify-between gap-2"><span className="font-semibold">{p.title}</span><span className="text-xs text-muted-foreground">{PLAN_STATUS[p.status]} · {p.start_date ?? ""} {arrow()} {p.end_date ?? ""}</span></p>
         <ol className="list-inside list-decimal space-y-1 text-sm">{p.goals.map((g, i) => <li key={i}>{g.text} <span className="text-xs text-muted-foreground">· {GOAL_STATUS[g.status] ?? g.status}{g.due ? t("ws25.gift.family.12", { due: g.due }) : ""}</span></li>)}</ol>
         {!!p.activities.length && <ul className="flex flex-wrap gap-2 text-xs">{p.activities.map((a, i) => <li key={i} className={`rounded-full border px-2.5 py-1 ${a.done ? "border-primary/40 text-primary" : ""}`}>{ACT_TYPES[a.type] ?? ""}: {a.title}{a.done ? " ✓" : ""}</li>)}</ul>}
         <p className="text-xs text-muted-foreground">{t("ws25.gift.family.13")}</p>

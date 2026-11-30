@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { ErrorState, LoadingState } from "@/components/states";
 import { arabicError } from "@/lib/session";
 import { useT } from "@/i18n";
+import { arrow } from "@/i18n/ws25-fmt";
 
 type Term = { name: string; start_date: string | null; end_date: string | null };
 type Year = { name: string; start_date: string; end_date: string; is_current: boolean; schools: number; terms: Term[] };
@@ -47,8 +48,8 @@ export function OrgYears({ org, owner }: { org: string; owner: boolean }) { cons
     {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} onRetry={() => void q.refetch()} /> : !q.data?.length ? <p className="text-sm text-muted-foreground">{tx("ws25.co.org_years.21")}</p> :
       <ul className="grid gap-3 md:grid-cols-2">{q.data.map((y) => <li key={y.name} className="rounded-xl border p-3">
         <div className="flex items-start justify-between gap-2"><div className="min-w-0"><div className="font-semibold">{y.name} </div>
-          <div className="text-xs text-muted-foreground">{y.start_date} ← {y.end_date}{owner ? tx("ws25.co.org_years.22", { schools: y.schools }) : ""}</div></div>
+          <div className="text-xs text-muted-foreground">{y.start_date} {arrow()} {y.end_date}{owner ? tx("ws25.co.org_years.22", { schools: y.schools }) : ""}</div></div>
           {owner && <Button variant="ghost" size="icon" aria-label={tx("ws25.co.org_years.23", { name: y.name })} onClick={() => edit(y)}><Pencil className="size-4" /></Button>}</div>
-        <div className="mt-2 flex flex-wrap gap-1.5">{y.terms.length ? y.terms.map((t) => <span key={t.name} className="rounded-lg bg-muted px-2 py-1 text-xs">{t.name}{t.start_date ? ` (${t.start_date} ← ${t.end_date ?? ""})` : ""}</span>) : <span className="text-xs text-muted-foreground">{tx("ws25.co.org_years.24")}</span>}</div></li>)}</ul>}
+        <div className="mt-2 flex flex-wrap gap-1.5">{y.terms.length ? y.terms.map((t) => <span key={t.name} className="rounded-lg bg-muted px-2 py-1 text-xs">{t.name}{t.start_date ? ` (${t.start_date} ${arrow()} ${t.end_date ?? ""})` : ""}</span>) : <span className="text-xs text-muted-foreground">{tx("ws25.co.org_years.24")}</span>}</div></li>)}</ul>}
   </section>;
 }
