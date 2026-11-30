@@ -29,10 +29,14 @@ test('enabling a second device preserves the first device boundary and pending n
  }finally{f.store.close();}
 });
 test('earlier local records never enter the delivery queue and disabling holds pending new records',()=>{
- const f=fixture();try{synced(f);const now=Date.now();f.store.enqueue(f.device,decodeAttlog('00042\t'+stamp(now-60000),f.device,now),now,true);configureDelivery(f.store,f.config,f.keys,{device_id:f.device.id,enabled:true,confirm_new_only:true},'qa',now);
- const when=now+1000;f.store.enqueue(f.device,decodeAttlog('00042\t'+stamp(when),f.device,when),when);assert.equal(f.store.db.prepare('SELECT count(*)n FROM bridge_events').get().n,2);assert.equal(f.store.db.prepare('SELECT count(*)n FROM bridge_outbox').get().n,1);
+ // ADMS truncates milliseconds. Exercise the cutover edges with a genuinely
+ // post-activation second; do not weaken the separate before-cutover test.
+ for(const milliseconds of[0,899,900,950,999]){
+ const f=fixture();try{synced(f);const now=Date.UTC(2026,10,30,12,0,0,milliseconds);f.store.enqueue(f.device,decodeAttlog('00042\t'+stamp(now-60000),f.device,now),now,true);configureDelivery(f.store,f.config,f.keys,{device_id:f.device.id,enabled:true,confirm_new_only:true},'qa',now);
+ const when=now+2000;f.store.enqueue(f.device,decodeAttlog('00042\t'+stamp(when),f.device,when),when);assert.equal(f.store.db.prepare('SELECT count(*)n FROM bridge_events').get().n,2);assert.equal(f.store.db.prepare('SELECT count(*)n FROM bridge_outbox').get().n,1);
  configureDelivery(f.store,f.config,f.keys,{device_id:f.device.id,enabled:false},'qa');assert.equal(f.store.db.prepare('SELECT state FROM bridge_outbox').get().state,'held');assert.equal(f.store.db.prepare('SELECT count(*)n FROM bridge_events').get().n,2);
  }finally{f.store.close();}
+ }
 });
 test('source-bound managed intake remains available in raw-only mode without widening device authentication',()=>{
  const f=fixture();try{f.store.approveSiteSources({site_id:f.site.id,sources:['8.8.4.4'],confirm_source:true},'qa');f.store.configureIngress(f.config,{device_id:f.device.id,enabled:true,transport:'http',duration:'30m',adms_confirmed:true,shared_risk_accepted:true,plaintext_accepted:true},'qa');assert.equal(f.store.ingressStatus(f.config,f.device.id).receiving_enabled,true);assert.throws(()=>f.store.authorizeIngress(f.config,f.device.serial_no,'1.1.1.1','http'),/source_refused/);assert.equal(f.store.authorizeIngress(f.config,f.device.serial_no,'8.8.4.4','http').id,f.device.id);}finally{f.store.close();}
