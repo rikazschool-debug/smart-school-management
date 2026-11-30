@@ -35,7 +35,7 @@ export type Preview = { fp: string; rows: PreviewRow[]; summary: { total: number
 /** Column roles. Names are only a check: a student is matched by national ID and/or C-Smart number. */
 export type Field = "skip" | "national_id" | "csmart_no" | "name" | "score" | "status" | `item:${string}`;
 export const FIELD_LABEL: Record<string, string> = lz(() => ({ skip: tr("ws19.lo_model.23"), national_id: tr("ws19.lo_model.24"), csmart_no: tr("ws19.lo_model.25"), name: tr("ws19.lo_model.26"), score: tr("ws19.lo_model.27"), status: tr("ws19.lo_model.28") }));
-const norm = (s: string) => s.replace(/[\s_\-ـ]/g, "").replace(/[أإآ]/g, tr("ws19.lo_model.29")).replace(/ة/g, tr("ws19.lo_model.30")).toLowerCase();
+const norm = (s: string) => s.replace(/[\s_\-ـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").toLowerCase();
 export function guessField(header: string, itemCodes: string[]): Field {
   const h = norm(String(header ?? "")); if (!h) return "skip";
   const code = itemCodes.find((c) => norm(c) === h); if (code) return `item:${code}`;

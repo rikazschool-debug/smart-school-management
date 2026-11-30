@@ -14,10 +14,10 @@ import { VISIT_AXES, VISIT_ITEM_COUNT, visitPercent } from "@/lib/visit-form";
 import { useT, tr } from "@/i18n";
 import { lz } from "@/i18n/lazy";
 
-export const Route = lz(() => (createFileRoute("/_authenticated/app/visits")({
+export const Route = (createFileRoute("/_authenticated/app/visits")({
   head: () => ({ meta: [{ title: tr("ws19.visits.1") }, { name: "description", content: tr("ws19.visits.2") }] }),
   component: Page,
-})));
+}));
 
 type Visit = { id: string; teacher_id: string; teacher: string; visit_date: string; lesson: string | null; status: string; scores: Record<string, number>; notes: Record<string, string>; summary: string | null; return_reason: string | null; evaluator: string; mine: boolean; can_decide: boolean; can_correct?: boolean; version?: number; subject?: string | null; section?: string | null; visit_type?: string | null; improvement_plan?: string | null; follow_up?: string | null };
 const STATUS: Record<string, string> = lz(() => ({ draft: tr("ws19.visits.3"), submitted: tr("ws19.visits.4"), approved: tr("ws19.visits.5"), returned: tr("ws19.visits.6") }));

@@ -27,7 +27,7 @@ export function Dashboard({ org, go }: { org: string; go: Go }) { const tr = use
   const meta = (title: string): ExportMeta => ({ title, school: d?.schools.map((s) => s.name).join(tr("ws19.dash.31")), filters: [tr("ws19.dash.32", { from: String(f.from), to: String(f.to) }), f.school ? tr("ws19.dash.33", { p: String(d?.schools.find((s) => s.id === f.school)?.name ?? "") }) : tr("ws19.dash.34"), tr("ws19.dash.35", { p: String(d?.scope ?? "") }), tr("ws19.dash.36", { p: String(riyadhText(d?.generated_at)) })], note: DASH_NOTE });
   const open = d?.indicators.find((i) => i.key === openKey) ?? null;
   return <div className="space-y-4">
-    <p className="rounded bg-muted px-3 py-2 text-sm">{DASH_NOTE}</p>
+    <p className="rounded bg-muted px-3 py-2 text-sm">{DASH_NOTE()}</p>
     <div className="flex flex-wrap items-end gap-2">
       <label className="grid gap-1 text-sm"><span>{tr("ws19.dash.37")}</span><Input type="date" aria-label={tr("ws19.dash.38")} value={f.from} onChange={(e) => setF({ ...f, from: e.target.value })} /></label>
       <label className="grid gap-1 text-sm"><span>{tr("ws19.dash.39")}</span><Input type="date" aria-label={tr("ws19.dash.40")} value={f.to} onChange={(e) => setF({ ...f, to: e.target.value })} /></label>

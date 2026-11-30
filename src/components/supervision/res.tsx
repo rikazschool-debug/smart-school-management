@@ -37,7 +37,7 @@ export function Resources({ org, me, sp, go }: { org: string; me: SvMe; sp: SvSe
       <Button variant={view === "dashboard" ? "default" : "ghost"} onClick={() => go({ tab: "resources", rs: "dashboard" })}><BarChart3 />{tr("ws19.res.5")}</Button>
     </nav>
     {view === "portfolio" ? <Portfolio org={org} me={me} go={go} /> : view === "dashboard" ? <Dashboard org={org} go={go} /> : <>
-    <p className="text-sm text-muted-foreground">{tr("ws19.res.6", { INTERNAL_NOTE: String(INTERNAL_NOTE) })}</p>
+    <p className="text-sm text-muted-foreground">{tr("ws19.res.6", { INTERNAL_NOTE: String(INTERNAL_NOTE()) })}</p>
     {list.isLoading ? <LoadingState /> : list.error ? <ErrorState message={arabicError(list.error)} onRetry={() => list.refetch()} /> :
       sp.id ? <ResourceDetailView id={sp.id} onBack={() => open()} onOpen={(id) => open(id)} /> :
       view === "library" ? <Library list={(list.data ?? []).filter((r) => r.status === "published")} open={open} /> :
@@ -128,7 +128,7 @@ function ResourceDetailView({ id, onBack, onOpen }: { id: string; onBack: () => 
     <div className="flex flex-wrap items-center gap-2"><Button variant="ghost" onClick={onBack}><ArrowRight />{tr("ws19.res.60")}</Button><Button className="ms-auto" variant="outline" size="sm" onClick={print}><Printer />{tr("ws19.res.61")}</Button></div>
     <header className="rounded-lg border p-3">
       <div className="flex flex-wrap justify-between gap-2"><h3 className="text-lg font-bold">{r.title}</h3><span className="rounded bg-muted px-2 text-sm leading-7">{tr("ws19.res.62", { p: String(RES_KIND[r.kind]), p2: String(RES_STATUS[r.status]), version: String(r.version) })}</span></div>
-      <p className="mt-1 rounded bg-muted px-2 py-1 text-xs">{INTERNAL_NOTE}</p>
+      <p className="mt-1 rounded bg-muted px-2 py-1 text-xs">{INTERNAL_NOTE()}</p>
       <dl className="mt-2 grid gap-x-4 gap-y-1 text-sm sm:grid-cols-2">{([[tr("ws19.res.35"), r.scope], [tr("ws19.res.11"), r.domain || "—"], [tr("ws19.res.39"), r.subjects.join(tr("ws19.res.20")) || "—"], [tr("ws19.res.41"), r.stages.join(tr("ws19.res.20")) || "—"], [tr("ws19.res.8"), r.keywords.join(tr("ws19.res.20")) || "—"], [tr("ws19.res.42"), r.source || "—"], [tr("ws19.res.44"), r.usage_rights || "—"], [tr("ws19.res.63"), r.creator], [tr("ws19.res.64"), r.publisher ? `${r.publisher} — ${riyadhText(r.published_at)}` : tr("ws19.res.65")]] as const).map(([k, v]) => <div key={k}><dt className="inline font-medium">{k}: </dt><dd className="inline">{v}</dd></div>)}</dl>
       {r.review_note && <p className="mt-1 text-sm">{tr("ws19.res.66", { review_note: String(r.review_note) })}</p>}
       <div className="mt-2 flex flex-wrap gap-2">
@@ -160,6 +160,6 @@ export function SupervisionShelf({ org }: { org: string }) { const tr = useT();
   const list = useLo<Resource[]>(["res", org], "sv5_res_list", { _org: org }); const nav = useNavigate();
   if (list.isLoading) return <LoadingState />; if (list.error) return <ErrorState message={arabicError(list.error)} />;
   const rows = (list.data ?? []).filter((r) => r.status === "published");
-  return <div className="space-y-3"><p className="text-sm text-muted-foreground">{tr("ws19.res.90", { INTERNAL_NOTE: String(INTERNAL_NOTE) })}</p>
+  return <div className="space-y-3"><p className="text-sm text-muted-foreground">{tr("ws19.res.90", { INTERNAL_NOTE: String(INTERNAL_NOTE()) })}</p>
     {!rows.length ? <EmptyState title={tr("ws19.res.91")} /> : <ResCards rows={rows} open={(id) => void nav({ to: "/app/supervision", search: { tab: "resources", rs: "library", id } })} />}</div>;
 }

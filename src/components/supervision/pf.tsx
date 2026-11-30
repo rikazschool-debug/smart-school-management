@@ -13,7 +13,7 @@ import { riyadhText, type SvMe, type SvSearch } from "./model";
 import { sv4 as call } from "./pd-api";
 import { useLo } from "./lo";
 import { filterPf, groupPf, NO_TERM, NO_YEAR, PF_DOMAIN, PF_HEADERS, PF_LOG, PF_NOTE, PF_SOURCE, PF_STATUS, pfRows, sourceLink, type PfCandidate, type PfFilter, type PfItem } from "./pf-model";
-import { useT, localeOf, getLang } from "@/i18n";
+import { useT, localeOf, getLang, tl } from "@/i18n";
 
 type Go = (s: SvSearch, replace?: boolean) => void;
 const uniq = (xs: string[]) => [...new Set(xs)].filter(Boolean).sort((a, b) => a.localeCompare(b, localeOf()));
@@ -30,12 +30,12 @@ export function Portfolio({ org, me, go }: { org: string; me: SvMe; go: Go }) { 
   const teachers = [...new Map(all.map((x) => [x.teacher_id, x.teacher])).entries()].sort((a, b) => a[1].localeCompare(b[1], localeOf()));
   const meta = (): ExportMeta => ({ title: tr("ws19.pf.1"), school: uniq(rows.map((x) => x.school)).join(tr("ws19.pf.2")) || undefined, filters: [f.teacher && tr("ws19.pf.3", { p: String(teachers.find((t) => t[0] === f.teacher)?.[1] ?? "") }), f.year && tr("ws19.pf.4", { year: String(f.year) }), f.term && tr("ws19.pf.5", { term: String(f.term) }), f.domain && tr("ws19.pf.6", { p: String(PF_DOMAIN[f.domain]) }), f.status && tr("ws19.pf.7", { p: String(PF_STATUS[f.status]) })].filter(Boolean) as string[], note: PF_NOTE });
   return <div className="space-y-4">
-    <p className="rounded bg-muted px-3 py-2 text-sm">{tr("ws19.pf.8", { PF_NOTE: String(PF_NOTE) })}</p>
+    <p className="rounded bg-muted px-3 py-2 text-sm">{tr("ws19.pf.8", { PF_NOTE: String(PF_NOTE()) })}</p>
     <div className="flex flex-wrap items-center gap-2">
       {!!mySchools.length && !adding && <Button onClick={() => setAdding(true)}><Plus />{tr("ws19.pf.9")}</Button>}
       {teachers.length > 1 && <select className={selectCls()} aria-label={tr("ws19.pf.10")} value={f.teacher} onChange={(e) => setF({ ...f, teacher: e.target.value })}><option value="">{tr("ws19.pf.11")}</option>{teachers.map(([id, n]) => <option key={id} value={id}>{n}</option>)}</select>}
-      <select className={selectCls()} aria-label={tr("ws19.pf.12")} value={f.year} onChange={(e) => setF({ ...f, year: e.target.value })}><option value="">{tr("ws19.pf.13")}</option>{uniq(all.map((x) => x.year ?? NO_YEAR)).map((y) => <option key={y}>{y}</option>)}</select>
-      <select className={selectCls()} aria-label={tr("ws19.pf.14")} value={f.term} onChange={(e) => setF({ ...f, term: e.target.value })}><option value="">{tr("ws19.pf.15")}</option>{uniq(all.map((x) => x.term ?? NO_TERM)).map((y) => <option key={y}>{y}</option>)}</select>
+      <select className={selectCls()} aria-label={tr("ws19.pf.12")} value={f.year} onChange={(e) => setF({ ...f, year: e.target.value })}><option value="">{tr("ws19.pf.13")}</option>{uniq(all.map((x) => x.year ?? NO_YEAR)).map((y) => <option key={y} value={y}>{tl(y)}</option>)}</select>
+      <select className={selectCls()} aria-label={tr("ws19.pf.14")} value={f.term} onChange={(e) => setF({ ...f, term: e.target.value })}><option value="">{tr("ws19.pf.15")}</option>{uniq(all.map((x) => x.term ?? NO_TERM)).map((y) => <option key={y} value={y}>{tl(y)}</option>)}</select>
       <select className={selectCls()} aria-label={tr("ws19.pf.16")} value={f.domain} onChange={(e) => setF({ ...f, domain: e.target.value })}><option value="">{tr("ws19.pf.17")}</option>{Object.entries(PF_DOMAIN).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
       <select className={selectCls()} aria-label={tr("ws19.pf.18")} value={f.status} onChange={(e) => setF({ ...f, status: e.target.value })}><option value="">{tr("ws19.pf.19")}</option>{Object.entries(PF_STATUS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
       {!!rows.length && <span className="ms-auto flex"><Button variant="ghost" size="icon" aria-label={tr("ws19.pf.20")} onClick={() => exportXlsx(meta(), PF_HEADERS, pfRows(rows))}><Download /></Button><Button variant="ghost" size="icon" aria-label={tr("ws19.pf.21")} onClick={() => void exportPdf(meta(), PF_HEADERS, pfRows(rows))}><FileText /></Button><Button variant="ghost" size="icon" aria-label={tr("ws19.pf.22")} onClick={() => printReport(meta(), PF_HEADERS, pfRows(rows))}><Printer /></Button></span>}
@@ -43,9 +43,9 @@ export function Portfolio({ org, me, go }: { org: string; me: SvMe; go: Go }) { 
     {adding && <Candidates schools={mySchools} onDone={() => setAdding(false)} />}
     {!!pending.length && <section aria-label={tr("ws19.pf.23")} className="space-y-2"><h4 className="font-semibold">{tr("ws19.pf.24", { length: String(pending.length) })}</h4><ul className="grid gap-2 md:grid-cols-2">{pending.map((x) => <ItemCard key={x.id} x={x} go={go} showTeacher />)}</ul></section>}
     {!rows.length ? <EmptyState title={all.length ? tr("ws19.pf.25") : tr("ws19.pf.26")} hint={mySchools.length ? tr("ws19.pf.27") : tr("ws19.pf.28")} /> :
-      groupPf(rows).map((g) => <section key={g.year} aria-label={tr("ws19.pf.29", { year: String(g.year) })} className="space-y-3">
-        <h3 className="border-b pb-1 text-lg font-bold">{tr("ws19.pf.29", { year: String(g.year) })}</h3>
-        {g.terms.map((t) => <div key={t.term} className="space-y-2"><h4 className="font-semibold text-primary">{tr("ws19.pf.5", { term: String(t.term) })}</h4>
+      groupPf(rows).map((g) => <section key={g.year} aria-label={tr("ws19.pf.29", { year: tl(g.year) })} className="space-y-3">
+        <h3 className="border-b pb-1 text-lg font-bold">{tr("ws19.pf.29", { year: tl(g.year) })}</h3>
+        {g.terms.map((t) => <div key={t.term} className="space-y-2"><h4 className="font-semibold text-primary">{tr("ws19.pf.5", { term: tl(t.term) })}</h4>
           {t.domains.map((d) => <div key={d.domain} className="space-y-2 ps-2"><h5 className="text-sm font-semibold">{PF_DOMAIN[d.domain] ?? d.domain} ({d.items.length})</h5>
             <ul className="grid gap-2 md:grid-cols-2">{d.items.map((x) => <ItemCard key={x.id} x={x} go={go} showTeacher={teachers.length > 1} />)}</ul></div>)}
         </div>)}

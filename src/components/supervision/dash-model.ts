@@ -9,7 +9,7 @@ export type Indicator = { key: string; label: string; definition: string; denomi
 export type Dash = { scope: string; from: string; to: string; generated_at: string; schools: { id: string; name: string; role: string }[]; indicators: Indicator[] };
 
 export const IND_STATE: Record<IndState, string> = lz(() => ({ value: "", zero: tr("ws19.dash_model.1"), no_data: tr("ws19.dash_model.2"), not_measured: tr("ws19.dash_model.3") }));
-export const DASH_NOTE = lz(() => (tr("ws19.dash_model.4")));
+export const DASH_NOTE = () => tr("ws19.dash_model.4");
 
 /** Display value: never shows 0 for «لا توجد بيانات»/«لم يُقس». */
 export function indValue(i: Pick<Indicator, "state" | "unit" | "num" | "den">): string {

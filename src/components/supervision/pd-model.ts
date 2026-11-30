@@ -18,8 +18,8 @@ export const ENROLL: Record<string, string> = lz(() => ({ nominated: tr("ws19.pd
 export const ATTEND: Record<string, string> = lz(() => ({ present: tr("ws19.pd_model.42"), absent: tr("ws19.pd_model.43"), excused: tr("ws19.pd_model.40") }));
 export const OUTCOME_KIND: Record<string, string> = lz(() => ({ learning: tr("ws19.pd_model.44"), application: tr("ws19.pd_model.45"), impact: tr("ws19.pd_model.46") }));
 export const OUTCOME_STATE: Record<string, string> = lz(() => ({ pending: tr("ws19.pd_model.47"), submitted: tr("ws19.pd_model.48"), verified: tr("ws19.pd_model.49") }));
-export const ANON_NOTE = lz(() => (tr("ws19.pd_model.50")));
-export const INTERNAL_CERT = lz(() => (tr("ws19.pd_model.51")));
+export const ANON_NOTE = () => tr("ws19.pd_model.50");
+export const INTERNAL_CERT = () => tr("ws19.pd_model.51");
 
 export type Goal = { goal: string; indicator: string; baseline?: string; target: string; due: string; owner: string };
 export type Activity = { type: string; title: string; due: string; owner: string; note?: string };

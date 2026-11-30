@@ -7,9 +7,9 @@ export const PF_DOMAIN: Record<string, string> = lz(() => ({ planning: tr("ws19.
 export const PF_STATUS: Record<string, string> = lz(() => ({ proposed: tr("ws19.pf_model.7"), returned: tr("ws19.pf_model.8"), verified: tr("ws19.pf_model.9"), withdrawn: tr("ws19.pf_model.10") }));
 export const PF_SOURCE: Record<string, string> = lz(() => ({ record: tr("ws19.pf_model.11"), pd_session: tr("ws19.pf_model.12"), dev_plan: tr("ws19.pf_model.13"), action: tr("ws19.pf_model.14") }));
 export const PF_LOG: Record<string, string> = lz(() => ({ propose: tr("ws19.pf_model.15"), edit: tr("ws19.pf_model.16"), repropose: tr("ws19.pf_model.17"), return: tr("ws19.pf_model.18"), verify: tr("ws19.pf_model.19"), withdraw: tr("ws19.pf_model.20") }));
-export const PF_NOTE = lz(() => (tr("ws19.pf_model.21")));
-export const NO_YEAR = lz(() => (tr("ws19.pf_model.22")));
-export const NO_TERM = lz(() => (tr("ws19.pf_model.23")));
+export const PF_NOTE = () => tr("ws19.pf_model.21");
+export const NO_YEAR = "خارج الأعوام الدراسية المسجّلة"; // stable sentinel key, shown through tl()
+export const NO_TERM = "دون فصل مسجّل"; // stable sentinel key, shown through tl()
 
 export type PfSource = { title: string; date: string; detail: string; hours?: number };
 export type PfItem = { id: string; school_id: string; school: string; teacher_id: string; teacher: string; source_kind: string; source_id: string; source: PfSource; source_date: string; year: string | null; term: string | null; domain: string; title: string; reflection: string; status: string; review_note: string | null; verifier: string | null; verified_at: string | null; rev: number; updated_at: string; is_teacher: boolean; can_edit: boolean; can_review: boolean; can_open: boolean };

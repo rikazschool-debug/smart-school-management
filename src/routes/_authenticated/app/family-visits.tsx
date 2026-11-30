@@ -22,14 +22,14 @@ import { lz } from "@/i18n/lazy";
 type Tab = "calendar" | "mine" | "school" | "reception" | "settings";
 const TAB_ICON: Record<Tab, typeof CalendarDays> = { calendar: CalendarDays, mine: UserRound, school: School, reception: DoorOpen, settings: Settings2 };
 const TABS: Tab[] = ["calendar", "mine", "school", "reception", "settings"];
-export const Route = lz(() => (createFileRoute("/_authenticated/app/family-visits")({
+export const Route = (createFileRoute("/_authenticated/app/family-visits")({
   head: () => ({ meta: [{ title: tr("ws19.family_visits.1") }, { name: "description", content: tr("ws19.family_visits.2") }, { name: "robots", content: "noindex" }] }),
   validateSearch: (s: Record<string, unknown>): { tab?: Tab | undefined; v?: string | undefined } => ({
     tab: TABS.includes(s["tab"] as Tab) ? (s["tab"] as Tab) : undefined,
     v: typeof s["v"] === "string" && s["v"] ? (s["v"] as string) : undefined,
   }),
   component: Page,
-})));
+}));
 
 const POLL = 15_000;
 const sm = selectCls("", true);
