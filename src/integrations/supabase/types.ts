@@ -20398,6 +20398,55 @@ export type Database = {
           },
         ]
       }
+      school_year_grades: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          grade_id: string
+          id: string
+          school_id: string
+          year_id: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          grade_id: string
+          id?: string
+          school_id: string
+          year_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          grade_id?: string
+          id?: string
+          school_id?: string
+          year_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "school_year_grades_grade_id_fkey"
+            columns: ["grade_id"]
+            isOneToOne: false
+            referencedRelation: "grades"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "school_year_grades_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "school_year_grades_year_id_fkey"
+            columns: ["year_id"]
+            isOneToOne: false
+            referencedRelation: "academic_years"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       schools: {
         Row: {
           activity: string | null
@@ -28923,6 +28972,10 @@ export type Database = {
       _gb_teacher: { Args: { _course: string }; Returns: boolean }
       _gb_total: { Args: { _gb: string; _student: string }; Returns: number }
       _gb_window: { Args: { _gb: string; _student: string }; Returns: boolean }
+      _grade_offered: {
+        Args: { _grade: string; _year: string }
+        Returns: boolean
+      }
       _grade_submission_before_exam: {
         Args: {
           _criteria: Json
@@ -35715,6 +35768,10 @@ export type Database = {
       school_year_approve: {
         Args: { _school: string; _year: string }
         Returns: Json
+      }
+      school_year_grades_set: {
+        Args: { _grades: string[]; _school: string; _year: string }
+        Returns: number
       }
       search_messages: {
         Args: { _q: string; _school?: string }

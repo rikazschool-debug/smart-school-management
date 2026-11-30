@@ -189,3 +189,4 @@
 - scripts/school-years-e2e.ts: group years per school (preparing→current→closed, owner-only approval, isolation, audit) + school/branch kind (12 checks).
 - scripts/withdraw-e2e.ts: student withdrawal (rights, dates, answers, enrollment end, record, no double approval, audit; 9 checks).
 - scripts/promo-e2e.ts: promotion batch (preview, grade/capacity, last grade, withdrawn re-check, no duplicate, same record + guardian links; 12 checks).
+- scripts/offered-grades-e2e.ts: per-year offered grades (owner-only, sections refused, promotion preview, audit; 8 checks).

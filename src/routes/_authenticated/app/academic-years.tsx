@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ForbiddenState, PageHeader } from "@/components/states";
 import { OrgYears } from "@/components/org-years";
-import { SchoolYearApprovals } from "@/components/school-years";
+import { OfferedGrades, SchoolYearApprovals } from "@/components/school-years";
 import { useSession } from "@/lib/session";
 
 export const Route = createFileRoute("/_authenticated/app/academic-years")({
@@ -17,5 +17,6 @@ function Page() {
     <PageHeader title="إدارة الأعوام الدراسية" desc={`${active.orgName} — العام وفصوله يُنشآن مرة واحدة، وتعتمده كل مدرسة عند جاهزيتها`} />
     <OrgYears org={active.orgId} owner />
     <SchoolYearApprovals org={active.orgId} />
+    <OfferedGrades org={active.orgId} />
   </div>;
 }

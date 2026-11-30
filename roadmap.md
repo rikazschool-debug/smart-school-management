@@ -128,7 +128,7 @@
 
 # Schools/branches, academic years, promotion, withdrawal, balance carry-over (brief: docs/schools-years-promotion-withdrawal-brief.md) — test only
 - [~] 1 Schools screen (done; academic setup page refused for non-educational branches, menu link still shown): schools top / branches bottom, «إدارة الأعوام الدراسية» + «إضافة مدرسة أو فرع», non-educational branches
-- [~] 2 Group-level academic years (done: statuses, per-school approval, years page, structure view, picker on school dashboard; open: picker driving students/sections/assignments/timetables/attendance/grades/finance/reports, per-year offered grades) (preparing / current / closed per school), year selector on the school dashboard, owner access to all years
+- [~] 2 Group-level academic years (done: statuses, per-school approval, years page, structure view, picker on school dashboard; open: picker driving students/sections/assignments/timetables/attendance/grades/finance/reports, per-year offered grades done 8/8; students year filter done; other pages not yet driven by the picker) (preparing / current / closed per school), year selector on the school dashboard, owner access to all years
 - [~] 3 Import & promote students (done server+UI; open: receiving-school transfer from the preview) (promote / repeat / graduate / exclude, receiving school, idempotent batch, capacity)
 - [x] 4 Withdrawal action (done; web UI untested in browser) + record + «الانسحاب» tab + filter; remove standalone pay icon
 - [~] 5 Withdrawn enrollment: courses closed (ended enrollment fails can_view_course), guardian keeps child + finance read — withdraw-e2e 13/13; homework/attendance/chat not separately checked

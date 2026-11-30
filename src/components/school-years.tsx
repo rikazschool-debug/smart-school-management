@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { CalendarCheck } from "lucide-react";
@@ -80,5 +81,40 @@ export function SchoolYearApprovals({ org }: { org: string }) {
         return <tr key={s["id"]} className="border-b align-top"><td className="p-2 font-semibold">{s["name"]}</td><td className="p-2"><div className="flex flex-wrap gap-2">{ys.length ? ys.map((y) => <span key={y["id"]} className="inline-flex items-center gap-1.5 rounded-lg border px-2 py-1">
           {formatAcademicYear(y["name"])} <YearBadge status={y["status"]} />
           {y["status"] === "preparing" && <Button size="sm" variant="outline" className="h-7" onClick={() => void approve(s, y)}>اعتماد كعام حالي</Button>}</span>) : <span className="text-muted-foreground">لا توجد أعوام</span>}</div></td></tr>; })}</tbody></table></div>
+  </section>;
+}
+
+/** Owner: which grades each school offers in a chosen year. No selection saved = every grade offered. */
+export function OfferedGrades({ org }: { org: string }) {
+  const qc = useQueryClient();
+  const [school, setSchool] = useState("");
+  const [year, setYear] = useState("");
+  const [sel, setSel] = useState<string[] | null>(null);
+  const schools = useQuery({ queryKey: ["og-schools", org], queryFn: async () => { const { data, error } = await db.from("schools").select("id,name,kind").eq("org_id", org).order("name"); if (error) throw error; return (data as Row[]).filter((s) => s["kind"] !== "branch"); } });
+  const years = useSchoolYears(school || null);
+  const grades = useQuery({ queryKey: ["og-grades", school], enabled: !!school, queryFn: async () => { const { data, error } = await db.from("grades").select("id,name,sort_order,stages(name,sort_order)").eq("school_id", school).eq("available", true); if (error) throw error; return (data as Row[]).sort((a, b) => (a["stages"]?.sort_order ?? 0) - (b["stages"]?.sort_order ?? 0) || (a["sort_order"] ?? 0) - (b["sort_order"] ?? 0)); } });
+  const saved = useQuery({ queryKey: ["og-saved", year], enabled: !!year, queryFn: async () => { const { data, error } = await db.from("school_year_grades" as never).select("grade_id").eq("year_id", year); if (error) throw error; return (data as Row[]).map((r) => String(r["grade_id"])); } });
+  const all = (grades.data ?? []).map((g) => String(g["id"]));
+  const cur = sel ?? (saved.data?.length ? saved.data : all);
+  const save = async () => {
+    const list = cur.length === all.length ? [] : cur;
+    if (!cur.length) return void toast.error("اختر صفًا واحدًا على الأقل");
+    const { error } = await db.rpc("school_year_grades_set" as never, { _school: school, _year: year, _grades: list } as never);
+    if (error) return void toast.error(arabicError(error));
+    toast.success("حُفظت الصفوف المتاحة لهذا العام"); setSel(null); void qc.invalidateQueries({ queryKey: ["og-saved", year] });
+  };
+  return <section className="space-y-3 rounded-2xl border bg-card p-4">
+    <div><h2 className="font-bold">الصفوف المتاحة في كل عام</h2><p className="text-sm text-muted-foreground">حدّد الصفوف التي تقدّمها المدرسة في العام المختار. الصف غير المتاح لا تُنشأ له شعب ولا يُرقّى إليه الطلاب. اختيار كل الصفوف يعني أن المدرسة تقدّمها جميعًا.</p></div>
+    <div className="flex flex-wrap gap-3">
+      <select aria-label="المدرسة" className={selectCls("min-w-[12rem]")} value={school} onChange={(e) => { setSchool(e.target.value); setYear(""); setSel(null); }}>
+        <option value="">اختر المدرسة</option>{(schools.data ?? []).map((s) => <option key={s["id"]} value={s["id"]}>{s["name"]}</option>)}</select>
+      <select aria-label="العام" className={selectCls("min-w-[12rem]")} value={year} disabled={!school} onChange={(e) => { setYear(e.target.value); setSel(null); }}>
+        <option value="">اختر العام</option>{(years.data ?? []).filter((y) => y["status"] !== "closed").map((y) => <option key={y["id"]} value={y["id"]}>{formatAcademicYear(y["name"])} — {YEAR_STATUS[y["status"]] ?? ""}</option>)}</select>
+    </div>
+    {school && year && (grades.isLoading || saved.isLoading ? <LoadingState rows={2} /> : !all.length ? <p className="text-sm text-muted-foreground">لا توجد صفوف معرّفة لهذه المدرسة.</p> : <>
+      <div className="flex flex-wrap gap-2">{(grades.data ?? []).map((g) => { const id = String(g["id"]); const on = cur.includes(id);
+        return <label key={id} className={"flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-1.5 text-sm " + (on ? "border-primary bg-primary/5" : "")}>
+          <input type="checkbox" checked={on} onChange={() => setSel(on ? cur.filter((x) => x !== id) : [...cur, id])} />{g["stages"]?.name} — {g["name"]}</label>; })}</div>
+      <Button onClick={() => void save()} disabled={sel === null}>حفظ الصفوف المتاحة</Button></>)}
   </section>;
 }

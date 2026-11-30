@@ -1473,3 +1473,4 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 ## 2026-11-30 — Promotion (stage 3, test DB)
 - promo_items + promo_preview/promo_apply; «استيراد وترقية الطلاب» in الطلاب والتسكين. Evidence: promo-e2e 12/12 (منفّذ ومختَبَر); UI منفّذ دون اختبار. Open: receiving-school transfer (غير مكتمل).
 - Nov 30: withdraw-e2e 13/13 — withdrawn student/guardian lose course access, guardian keeps child record and finance read.
+- Nov 30: offered-grades-e2e 8/8; students list gains «العام الدراسي» filter; promotion hides «بقاء» when the grade is not offered.

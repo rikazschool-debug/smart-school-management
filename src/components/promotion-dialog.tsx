@@ -70,7 +70,7 @@ function Promotion({ schoolId, onDone }: { schoolId: string; onDone: () => void 
           <td className="p-2">{r["next_grade"] ?? <span className="text-destructive">الصف التالي غير متاح في المدرسة</span>}</td>
           <td className="p-2">{done ? <span className="rounded-full bg-muted px-2 py-0.5 text-xs">معتمد: {ACT[done]}</span> :
             <select aria-label={`إجراء ${r["name"]}`} className={selectCls("min-w-[10rem]")} value={p.action} onChange={(e) => setPicks({ ...picks, [r["student"]]: { action: e.target.value, section: "" } })}>
-              {Object.entries(ACT).filter(([k]) => k !== "promote" || r["next_grade_id"]).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>}</td>
+              {Object.entries(ACT).filter(([k]) => (k !== "promote" || r["next_grade_id"]) && (k !== "repeat" || r["repeat_offered"] !== false)).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>}</td>
           <td className="p-2">{done ? (r["done_section"] ?? "—") : g ? <select aria-label={`شعبة ${r["name"]}`} className={selectCls("min-w-[10rem]")} value={p.section} onChange={(e) => setPicks({ ...picks, [r["student"]]: { ...p, section: e.target.value } })}>
               <option value="">اختر الشعبة</option>{secFor(g).map((s) => { const n = Number(s["enrollments"]?.[0]?.count ?? 0); return <option key={s["id"]} value={s["id"]} disabled={n >= Number(s["capacity"])}>{s["name"]} ({n}/{s["capacity"]})</option>; })}</select> : "—"}
             {g && !secFor(g).length && !done && <div className="text-xs text-destructive">لا توجد شعبة لهذا الصف في العام الجديد</div>}</td>

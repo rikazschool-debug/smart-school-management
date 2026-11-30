@@ -87,6 +87,7 @@ function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) {
         select="*, enrollments(status, sections(name, grades(name))), student_guardians(id)"
         searchKeys={["full_name", "display_name", "national_id"]} searchPlaceholder="اسم الطالب أو رقم هويته" multiTags
         filters={[
+          { key: "year", label: "العام الدراسي", remote: { table: "academic_years", label: "name", order: "start_date" }, path: "enrollments.year_id", inner: "enrollments" },
           { key: "stage", label: "المرحلة", multi: true, remote: { table: "stages", label: "name", order: "sort_order" }, path: "enrollments.sections.grades.stage_id", inner: "enrollments,sections,grades", extra: { "enrollments.status": "active" } },
           { key: "grade", label: "الصف", multi: true, cascade: { parent: "stage", column: "stage_id" }, remote: { table: "grades", label: "name", order: "sort_order" }, path: "enrollments.sections.grade_id", inner: "enrollments,sections", extra: { "enrollments.status": "active" } },
           { key: "section", label: "الشعبة", multi: true, cascade: { parent: "grade", column: "grade_id" }, remote: { table: "sections", label: "name" }, path: "enrollments.section_id", inner: "enrollments", extra: { "enrollments.status": "active" } },
