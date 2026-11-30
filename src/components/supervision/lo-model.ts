@@ -1,12 +1,14 @@
+import { tr } from "@/i18n";
+import { lz } from "@/i18n/lazy";
 // Stage 5 «نواتج التعلم» — client model. The server (sv5_*) decides scope, checks every row and computes all numbers;
 // this file only maps spreadsheet columns, labels values and keeps «لا توجد بيانات» / «صفر» / «لم يُقس» distinct.
 export type LoView = "measures" | "compare" | "mastery" | "actions";
-export const LO_VIEWS: Record<LoView, string> = { measures: "المقاييس والنتائج", compare: "المقارنة بين قياسين", mastery: "مستويات الإتقان", actions: "إجراءات التحسين" };
-export const LO_KIND: Record<string, string> = { school: "اختبار مدرسي", diagnostic: "تشخيصي", formative: "تكويني", final: "ختامي", nafes: "نافس", qudrat: "القدرات", tahsili: "التحصيلي" };
+export const LO_VIEWS: Record<LoView, string> = lz(() => ({ measures: tr("ws19.lo_model.1"), compare: tr("ws19.lo_model.2"), mastery: tr("ws19.lo_model.3"), actions: tr("ws19.lo_model.4") }));
+export const LO_KIND: Record<string, string> = lz(() => ({ school: tr("ws19.lo_model.5"), diagnostic: tr("ws19.lo_model.6"), formative: tr("ws19.lo_model.7"), final: tr("ws19.lo_model.8"), nafes: tr("ws19.lo_model.9"), qudrat: tr("ws19.lo_model.10"), tahsili: tr("ws19.lo_model.11") }));
 export const STANDARD_KINDS = ["nafes", "qudrat", "tahsili"];
-export const ORIGIN: Record<string, string> = { system: "اختبار في ركاز (الدرجات المنشورة)", external: "نتائج مدخلة/مستوردة من ملف موثق" };
-export const ACTION: Record<string, string> = { insert: "سيُضاف", replace: "سيُستبدل (يُحفظ السابق في السجل)", keep: "موجود مسبقًا — يبقى كما هو", skip: "بلا نتيجة — يبقى «لم يُقس»", reject: "مرفوض" };
-export const RES_STATUS: Record<string, string> = { present: "حاضر", absent: "غائب", exempt: "معفى", missing: "لا نتيجة" };
+export const ORIGIN: Record<string, string> = lz(() => ({ system: tr("ws19.lo_model.12"), external: tr("ws19.lo_model.13") }));
+export const ACTION: Record<string, string> = lz(() => ({ insert: tr("ws19.lo_model.14"), replace: tr("ws19.lo_model.15"), keep: tr("ws19.lo_model.16"), skip: tr("ws19.lo_model.17"), reject: tr("ws19.lo_model.18") }));
+export const RES_STATUS: Record<string, string> = lz(() => ({ present: tr("ws19.lo_model.19"), absent: tr("ws19.lo_model.20"), exempt: tr("ws19.lo_model.21"), missing: tr("ws19.lo_model.22") }));
 
 export type Counts = { targeted: number; present: number; absent: number; exempt: number; missing: number };
 export type Measure = { id: string; school_id: string; school: string; origin: "system" | "external"; kind: string; homework_id: string | null; title: string; source_note: string; measured_on: string;
@@ -32,8 +34,8 @@ export type Preview = { fp: string; rows: PreviewRow[]; summary: { total: number
 
 /** Column roles. Names are only a check: a student is matched by national ID and/or C-Smart number. */
 export type Field = "skip" | "national_id" | "csmart_no" | "name" | "score" | "status" | `item:${string}`;
-export const FIELD_LABEL: Record<string, string> = { skip: "تجاهل العمود", national_id: "رقم الهوية", csmart_no: "رقم سي سمارت", name: "الاسم (للتحقق فقط)", score: "الدرجة", status: "الحالة (حاضر/غائب/معفى)" };
-const norm = (s: string) => s.replace(/[\s_\-ـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").toLowerCase();
+export const FIELD_LABEL: Record<string, string> = lz(() => ({ skip: tr("ws19.lo_model.23"), national_id: tr("ws19.lo_model.24"), csmart_no: tr("ws19.lo_model.25"), name: tr("ws19.lo_model.26"), score: tr("ws19.lo_model.27"), status: tr("ws19.lo_model.28") }));
+const norm = (s: string) => s.replace(/[\s_\-ـ]/g, "").replace(/[أإآ]/g, tr("ws19.lo_model.29")).replace(/ة/g, tr("ws19.lo_model.30")).toLowerCase();
 export function guessField(header: string, itemCodes: string[]): Field {
   const h = norm(String(header ?? "")); if (!h) return "skip";
   const code = itemCodes.find((c) => norm(c) === h); if (code) return `item:${code}`;
@@ -61,14 +63,14 @@ export function buildRows(data: unknown[][], headerIdx: number, map: Field[]): I
 /** A column map is usable only with an identity column and a score or status column, each used once. */
 export function mapProblems(map: Field[]): string[] {
   const p: string[] = []; const used = map.filter((f) => f !== "skip");
-  if (!used.includes("national_id") && !used.includes("csmart_no")) p.push("حدد عمود رقم الهوية أو رقم سي سمارت؛ لا يُطابق الطالب بالاسم وحده");
-  if (!used.includes("score") && !used.includes("status")) p.push("حدد عمود الدرجة أو الحالة");
-  if (new Set(used).size !== used.length) p.push("عمود واحد لكل حقل");
+  if (!used.includes("national_id") && !used.includes("csmart_no")) p.push(tr("ws19.lo_model.31"));
+  if (!used.includes("score") && !used.includes("status")) p.push(tr("ws19.lo_model.32"));
+  if (new Set(used).size !== used.length) p.push(tr("ws19.lo_model.33"));
   return p;
 }
 /** «لم يُقس» when nobody was measured, never a zero mean. */
-export const meanText = (a: Pick<Analysis, "present" | "mean" | "mean_pct" | "scale_max">) => (a.present === 0 || a.mean === null ? "لم يُقس" : `${a.mean} من ${a.scale_max} (${a.mean_pct}٪)`);
+export const meanText = (a: Pick<Analysis, "present" | "mean" | "mean_pct" | "scale_max">) => (a.present === 0 || a.mean === null ? tr("ws19.lo_model.34") : tr("ws19.lo_model.35", { mean: String(a.mean), scale_max: String(a.scale_max), mean_pct: String(a.mean_pct) }));
 /** Count cell: «لا توجد بيانات» when nothing is targeted, a real 0 otherwise. */
-export const countText = (n: number, targeted: number) => (targeted === 0 ? "لا توجد بيانات" : String(n));
-export const pctChangeText = (c: Compare) => (!c.comparable ? "غير قابل للمقارنة" : c.pct_change === null ? "لا يُحسب (المتوسط الأول صفر)" : `${c.pct_change > 0 ? "+" : ""}${c.pct_change}٪`);
-export const TEMPLATE_HEAD = ["رقم الهوية", "رقم سي سمارت", "الاسم", "الدرجة", "الحالة"];
+export const countText = (n: number, targeted: number) => (targeted === 0 ? tr("ws19.lo_model.36") : String(n));
+export const pctChangeText = (c: Compare) => (!c.comparable ? tr("ws19.lo_model.37") : c.pct_change === null ? tr("ws19.lo_model.38") : tr("ws19.lo_model.39", { p: String(c.pct_change > 0 ? "+" : ""), pct_change: String(c.pct_change) }));
+export const TEMPLATE_HEAD = lz(() => ([tr("ws19.lo_model.24"), tr("ws19.lo_model.25"), tr("ws19.lo_model.40"), tr("ws19.lo_model.27"), tr("ws19.lo_model.41")]));

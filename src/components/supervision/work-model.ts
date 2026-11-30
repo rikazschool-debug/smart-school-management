@@ -1,17 +1,19 @@
 import type { SvRecord } from "./model";
+import { tr } from "@/i18n";
+import { lz } from "@/i18n/lazy";
 export type WorkPool = { teachers: { id: string; name: string; user_id: string | null }[]; courses: { id: string; name: string; section_id: string; subject_id: string; teacher_ids: string[] | null }[]; years: { id: string; name: string }[]; terms: { id: string; name: string; year_id: string }[]; periods: { id: string; name: string; start: string; end: string }[] };
 export type Plan = SvRecord & { record_id: string; kind: "annual" | "term" | "weekly"; parent_id: string | null; year_id: string | null; term_id: string | null; execution: string; data: Record<string, unknown> };
 export type Visit = { id: string; school_id: string; school: string; author_id: string; author: string; teacher_id: string; teacher: string; course_id: string; course: string; section_id: string; period_id: string | null; plan_id: string | null; record_id: string | null; kind: "classroom" | "peer"; starts_at: string; ends_at: string; purpose: string; focus: string; participant_ids: string[]; state: "scheduled" | "executed" | "cancelled"; reason: string | null; actual_at: string | null; timetable_verified: boolean; rev: number; can_work: boolean; can_document: boolean; documentation_status: string | null; teacher_ack_at: string | null };
 export type Recommendation = { id: string; no: number; action: string; responsible_id: string; due: string; expected_evidence: string; state: string; update_note: string | null; verification_note: string | null; reason: string | null; rev: number; can_update: boolean; can_verify: boolean; overdue: boolean };
 export type VisitFull = Visit & { recommendations: Recommendation[]; reflections: { teacher_id: string; teacher: string; reflection: string }[]; events: { action: string; actor: string; at: string; details: Record<string, unknown> }[] };
-export const PLAN_KIND = { annual: "خطة عامة للعام", term: "خطة فصلية", weekly: "جدول أسبوعي" };
-export const EXECUTION: Record<string, string> = { not_started: "لم تبدأ", ongoing: "جارية", completed: "مكتملة", blocked: "متعذرة" };
-export const VISIT_STATE = { scheduled: "مجدولة", executed: "منفذة", cancelled: "ملغاة" };
-export const REC_STATE: Record<string, string> = { ...EXECUTION, submitted: "مقدمة للتحقق" };
+export const PLAN_KIND = lz(() => ({ annual: tr("ws19.work_model.1"), term: tr("ws19.work_model.2"), weekly: tr("ws19.work_model.3") }));
+export const EXECUTION: Record<string, string> = lz(() => ({ not_started: tr("ws19.work_model.4"), ongoing: tr("ws19.work_model.5"), completed: tr("ws19.work_model.6"), blocked: tr("ws19.work_model.7") }));
+export const VISIT_STATE = lz(() => ({ scheduled: tr("ws19.work_model.8"), executed: tr("ws19.work_model.9"), cancelled: tr("ws19.work_model.10") }));
+export const REC_STATE: Record<string, string> = lz(() => ({ ...EXECUTION, submitted: tr("ws19.work_model.11") }));
 // Impact is only what the session evidence shows; «لم يقس» is never read as no improvement or as improvement.
-const NOT_MEASURED = "لم يُقس الأثر بعد";
-export const IMPACT: Record<string, string> = { not_measured: NOT_MEASURED, not_met: "لم يتحقق الأثر", partial: "تحقق جزئيًا بدليل", met: "تحقق بدليل" };
-export function impactLine(impact: string, evidence: string | null | undefined): string { return impact === "not_measured" ? NOT_MEASURED : `${IMPACT[impact] ?? impact} — الدليل: ${evidence?.trim() || "—"}`; }
+const NOT_MEASURED = lz(() => (tr("ws19.work_model.12")));
+export const IMPACT: Record<string, string> = lz(() => ({ not_measured: NOT_MEASURED, not_met: tr("ws19.work_model.13"), partial: tr("ws19.work_model.14"), met: tr("ws19.work_model.15") }));
+export function impactLine(impact: string, evidence: string | null | undefined): string { return impact === "not_measured" ? NOT_MEASURED : tr("ws19.work_model.16", { p: String(IMPACT[impact] ?? impact), p2: String(evidence?.trim() || "—") }); }
 export function impactNeedsEvidence(impact: string, evidence: string): boolean { return impact !== "not_measured" && evidence.trim().length < 3; }
 export function copyPlanData(data: Record<string, unknown>): Record<string, unknown> {
   const copy = structuredClone(data);
