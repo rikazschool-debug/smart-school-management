@@ -1,3 +1,4 @@
+import { tl } from "@/i18n";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { Paperclip } from "lucide-react";
@@ -11,7 +12,7 @@ const BUCKET = "rikaz-files";
 /** Opens a private file through a 60-second signed URL (storage RLS checks can_read_file). */
 export async function openFile(f: Row) {
   const { data, error } = await db.storage.from(BUCKET).createSignedUrl(f["storage_path"], 60, { download: f["name"] });
-  if (error) { toast.error("تعذر فتح الملف أو ليست لديك صلاحية"); return; }
+  if (error) { toast.error(tl("تعذر فتح الملف أو ليست لديك صلاحية")); return; }
   window.open(data.signedUrl, "_blank", "noopener");
 }
 
@@ -23,8 +24,8 @@ export function FileList({ files, onRemove }: { files: Row[]; onRemove?: ((f: Ro
         <li key={f["id"]} className="flex items-center gap-2">
           <Paperclip className="h-3.5 w-3.5" />
           <button className="text-primary underline-offset-2 hover:underline" onClick={() => openFile(f)}>{f["name"]}</button>
-          <span className="text-xs text-muted-foreground">{Math.ceil(f["size_bytes"] / 1024)} ك.ب</span>
-          {onRemove && <Button variant="ghost" size="sm" onClick={() => onRemove(f)}>حذف</Button>}
+          <span className="text-xs text-muted-foreground">{Math.ceil(f["size_bytes"] / 1024)} {tl("ك.ب")}</span>
+          {onRemove && <Button variant="ghost" size="sm" onClick={() => onRemove(f)}>{tl("حذف")}</Button>}
         </li>
       ))}
     </ul>
@@ -32,7 +33,7 @@ export function FileList({ files, onRemove }: { files: Row[]; onRemove?: ((f: Ro
 }
 
 /** create row via RPC (validates type/size/permission) -> upload -> on failure the row is released for cleanup. */
-export function Uploader({ create, onDone, release, label = "إرفاق ملف" }: {
+export function Uploader({ create, onDone, release, label = tl("إرفاق ملف") }: {
   create: (f: File) => Promise<{ id: string; storage_path: string }>;
   release: (id: string) => Promise<unknown>;
   onDone: () => void;
@@ -49,8 +50,8 @@ export function Uploader({ create, onDone, release, label = "إرفاق ملف" 
     setBusy(null);
     if (r !== "ok") {
       await Promise.resolve().then(() => release(rec.id)).catch(() => undefined);
-      toast.error(r === "aborted" ? "أُلغي الرفع" : "فشل رفع الملف؛ أعد المحاولة");
-    } else toast.success("اكتمل رفع الملف");
+      toast.error(r === "aborted" ? tl("أُلغي الرفع") : tl("فشل رفع الملف؛ أعد المحاولة"));
+    } else toast.success(tl("اكتمل رفع الملف"));
     onDone();
   }
   return (
@@ -59,7 +60,7 @@ export function Uploader({ create, onDone, release, label = "إرفاق ملف" 
         <Paperclip className="h-4 w-4" /> {label}
         <input type="file" className="hidden" disabled={!!busy} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void go(f); }} />
       </label>
-      {busy && (<><span className="text-xs text-muted-foreground">جارٍ رفع {busy}… (الرفع وحده لا يعني التسليم)</span><Button size="sm" variant="ghost" onClick={() => ac.current?.abort()}>إلغاء الرفع</Button></>)}
+      {busy && (<><span className="text-xs text-muted-foreground">{tl("جارٍ رفع")} {busy}… ({tl("الرفع وحده لا يعني التسليم")})</span><Button size="sm" variant="ghost" onClick={() => ac.current?.abort()}>{tl("إلغاء الرفع")}</Button></>)}
     </div>
   );
 }

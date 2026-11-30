@@ -1,3 +1,4 @@
+import { tl, trLabels } from "@/i18n";
 import { splitMentions } from "@/lib/mentions";
 import { Fragment } from "react";
 import { toast } from "sonner";
@@ -6,13 +7,13 @@ import { arabicError } from "@/lib/session";
 
 export const BUCKET = "rikaz-files";
 
-export const KIND_LABEL: Record<string, string> = { family: "تواصل أسرة", direct: "محادثة داخلية", group: "مجموعة", student: "محادثة طالب" };
-export const GROUP_TYPE_LABEL: Record<string, string> = { committee: "لجنة", department: "قسم", team: "فريق عمل", custom: "مجموعة مخصصة", section: "مجموعة فصل (قديمة)", class: "مجموعة الشعبة", course: "مجموعة مادة (مؤرشفة)" };
-export const PRIORITY_LABEL: Record<string, string> = { normal: "عادي", important: "مهم", urgent: "عاجل" };
-export const ROLE_AR: Record<string, string> = {
+export const KIND_LABEL: Record<string, string> = trLabels({ family: "تواصل أسرة", direct: "محادثة داخلية", group: "مجموعة", student: "محادثة طالب" });
+export const GROUP_TYPE_LABEL: Record<string, string> = trLabels({ committee: "لجنة", department: "قسم", team: "فريق عمل", custom: "مجموعة مخصصة", section: "مجموعة فصل (قديمة)", class: "مجموعة الشعبة", course: "مجموعة مادة (مؤرشفة)" });
+export const PRIORITY_LABEL: Record<string, string> = trLabels({ normal: "عادي", important: "مهم", urgent: "عاجل" });
+export const ROLE_AR: Record<string, string> = trLabels({
   org_owner: "مدير النظام", principal: "مدير المدرسة", vice_principal: "الوكيل", dept_head: "رئيس قسم", supervisor: "مشرف تربوي",
   student_affairs: "شؤون الطلاب", teacher: "معلم", guardian: "ولي أمر", student: "طالب", counselor: "مرشد", nurse: "التوجيه الصحي", security: "الأمن",
-};
+});
 
 const URL_RE = /(https?:\/\/[^\s<>"']+)/g;
 /** Renders user text safely: React escapes everything; only http(s) URLs become links (no HTML is ever interpreted). */
@@ -42,7 +43,7 @@ export function timeLabel(iso: string) {
 /** Opens a stored file through a short-lived signed URL; access is re-checked by the server on every request. */
 export async function openFile(f: Row) {
   const { data, error } = await db.storage.from(BUCKET).createSignedUrl(f["storage_path"], 60, { download: f["name"] });
-  if (error || !data) return void toast.error("لا تملك صلاحية فتح هذا الملف أو لم يعد متاحًا");
+  if (error || !data) return void toast.error(tl("لا تملك صلاحية فتح هذا الملف أو لم يعد متاحًا"));
   window.open(data.signedUrl, "_blank", "noopener");
 }
 
@@ -56,7 +57,7 @@ export async function uploadMessageFile(conv: string, file: File): Promise<{ id:
   const up = await db.storage.from(BUCKET).upload(rec["storage_path"], file, { contentType: file.type });
   if (up.error) {
     await db.from("files").delete().eq("id", rec["id"]);
-    throw new Error("تعذر رفع الملف؛ لم يُحفظ. أعد المحاولة.");
+    throw new Error(tl("تعذر رفع الملف؛ لم يُحفظ. أعد المحاولة."));
   }
   return { id: rec["id"], path: rec["storage_path"] };
 }
