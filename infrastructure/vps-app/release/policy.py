@@ -138,6 +138,29 @@ def operational_cloud_overlays(root,files,frozen):
         old['scope']='cloud';old['qa_replay_path']=replacement['path'];old['qa_replay_sha256']=replacement['sha256'];seen.add(old['version'])
     return rows
 
+def reviewed_cloud_data_operations(root,files,frozen):
+    """Explicit one-time cloud data operations never enter a VPS release or QA data set."""
+    path=root/'infrastructure/vps-app/cloud-data-operations.json'
+    if not path.exists():return []
+    if path.is_symlink():raise ReleaseError('cloud_data_operation_path_not_regular')
+    rows=json.loads(path.read_text());by_version={m['version']:m for m in files};seen=set()
+    fixture=root/'infrastructure/vps-app/release/fixtures/cloud-data-operation-noop.sql'
+    if fixture.is_symlink()or not fixture.is_file()or read_sql(fixture).strip()!='SELECT 1;':
+        raise ReleaseError('cloud_data_operation_fixture_changed')
+    if not isinstance(rows,list):raise ReleaseError('cloud_data_operation_format_invalid')
+    for rule in rows:
+        if not isinstance(rule,dict)or set(rule)!={'version','source_sha256','kind'}or rule['kind']!='test_organization_cleanup':
+            raise ReleaseError('cloud_data_operation_format_invalid')
+        item=by_version.get(rule['version'])
+        if not item or item['version']in frozen or item['version']in seen or item.get('scope','shared')!='shared':
+            raise ReleaseError('cloud_data_operation_reference_invalid')
+        if item['sha256']!=rule['source_sha256']:raise ReleaseError('cloud_data_operation_source_changed')
+        stmts=json.loads(parser.parse_sql_json(read_sql(root/item['path'])))['stmts']
+        if len(stmts)!=1 or set(stmts[0]['stmt'])!={'DoStmt'}:raise ReleaseError('cloud_data_operation_not_reviewed_do')
+        item['scope']='cloud';item['qa_replay_path']=fixture.relative_to(root).as_posix();item['qa_replay_sha256']=digest(read_sql(fixture));seen.add(item['version'])
+    return rows
+
+
 def make_manifest(root,sha):
     if not re.fullmatch('[0-9a-f]{40}',sha):raise ReleaseError('full_commit_sha_required')
     base=json.loads((root/'infrastructure/vps-app/baseline/manifest.json').read_text())
@@ -156,6 +179,7 @@ def make_manifest(root,sha):
             raise ReleaseError('approved_vps_exception_changed')
     frozen={m['version']for m in base['common_migrations']};last=max(frozen)
     operational=operational_cloud_overlays(root,files,frozen)
+    data_operations=reviewed_cloud_data_operations(root,files,frozen)
     additions=[m for m in files if m['version']not in frozen]
     order_path=root/'infrastructure/vps-app/migration-prerequisites.json'
     prerequisites=[]
@@ -188,6 +212,7 @@ def make_manifest(root,sha):
               'migrations':files,'additions':[m['version']for m in additions],
               'migration_prerequisites':prerequisites,
               'operational_cloud_migrations':operational,
+              'cloud_data_operations':data_operations,
               'risks':{m['version']:m['analysis']['risks']for m in additions if m['analysis']['risks']},
               'protected_runtime_files':protected,'database_rollback':'forward_only',
               'application_rollback':'only_after_old_image_new_schema_compatibility',
