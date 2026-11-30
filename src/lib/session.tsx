@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import type { Role } from "./roles";
+import { tl } from "@/i18n";
 
 export type AppContext = {
   key: string;
@@ -133,15 +134,15 @@ export function useSchool() {
 export function arabicError(e: unknown): string {
   const msg = ((e as { message?: string })?.message ?? String(e)).replaceAll("مالك المجموعة", "مدير النظام");
   const hint = (e as { hint?: string })?.hint;
-  if (msg.includes("الاسم المعروض غير متاح")) return hint ? `الاسم المعروض غير متاح — ${hint}` : msg;
-  if (msg.includes("violates foreign key")) return "لا يمكن الحذف: السجل مرتبط بسجلات أخرى. أوقفه أو انقل ارتباطاته أولًا.";
-  if (msg.includes("duplicate key") || msg.includes("unique")) return "السجل موجود مسبقًا (تكرار غير مسموح).";
-  if (msg.includes("row-level security") || msg.includes("permission denied")) return "ليست لديك صلاحية لهذا الإجراء.";
-  if (/^\s*(forbidden|access denied)\s*$/i.test(msg)) return "ليست لديك صلاحية لهذا الإجراء.";
-  if (msg.includes("Invalid login credentials")) return "بيانات الدخول غير صحيحة.";
-  if (/rate limit|too many/i.test(msg)) return "محاولات كثيرة؛ انتظر قليلًا ثم حاول مجددًا.";
-  if (msg.includes("Email not confirmed")) return "لم يتم تأكيد البريد الإلكتروني بعد.";
-  if (/Failed to fetch|NetworkError|Load failed|network request failed/i.test(msg)) return "تعذّر الاتصال بالإنترنت، ولم يُحفظ شيء. ما كتبته باقٍ في الصفحة؛ أعد المحاولة بعد عودة الاتصال.";
-  if (msg.includes("عُدل السجل")) return "عدّل شخص آخر هذا السجل بعد فتحك له، فلم تُحفظ تعديلاتك حتى لا تُمحى تعديلاته. انسخ ما كتبته ثم أعد فتح السجل.";
-  return msg;
+  if (msg.includes("الاسم المعروض غير متاح")) return hint ? `${tl("الاسم المعروض غير متاح")} — ${hint}` : tl(msg);
+  if (msg.includes("violates foreign key")) return tl("لا يمكن الحذف: السجل مرتبط بسجلات أخرى. أوقفه أو انقل ارتباطاته أولًا.");
+  if (msg.includes("duplicate key") || msg.includes("unique")) return tl("السجل موجود مسبقًا (تكرار غير مسموح).");
+  if (msg.includes("row-level security") || msg.includes("permission denied")) return tl("ليست لديك صلاحية لهذا الإجراء.");
+  if (/^\s*(forbidden|access denied)\s*$/i.test(msg)) return tl("ليست لديك صلاحية لهذا الإجراء.");
+  if (msg.includes("Invalid login credentials")) return tl("بيانات الدخول غير صحيحة.");
+  if (/rate limit|too many/i.test(msg)) return tl("محاولات كثيرة؛ انتظر قليلًا ثم حاول مجددًا.");
+  if (msg.includes("Email not confirmed")) return tl("لم يتم تأكيد البريد الإلكتروني بعد.");
+  if (/Failed to fetch|NetworkError|Load failed|network request failed/i.test(msg)) return tl("تعذّر الاتصال بالإنترنت، ولم يُحفظ شيء. ما كتبته باقٍ في الصفحة؛ أعد المحاولة بعد عودة الاتصال.");
+  if (msg.includes("عُدل السجل")) return tl("عدّل شخص آخر هذا السجل بعد فتحك له، فلم تُحفظ تعديلاتك حتى لا تُمحى تعديلاته. انسخ ما كتبته ثم أعد فتح السجل.");
+  return tl(msg);
 }

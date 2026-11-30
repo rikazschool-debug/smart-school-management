@@ -1,3 +1,4 @@
+import { tl } from "@/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { selectCls } from "@/components/ui/native-select";
 import { useMemo, useState } from "react";
@@ -31,22 +32,22 @@ export function MemberPicker({ schoolId, orgId, exclude = [], value, onChange, s
   return (
     <div className="space-y-2">
       <div className="grid gap-2 sm:grid-cols-3">
-        <Input placeholder="بحث بالاسم" aria-label="بحث بالاسم" value={q} onChange={(e) => setQ(e.target.value)} />
-        <select aria-label="تصفية بالدور" className={selectCls(undefined)} value={role} onChange={(e) => setRole(e.target.value)}>
-          <option value="">كل الأدوار</option>{roles.map((r) => <option key={r} value={r}>{ROLE_AR[r] ?? r}</option>)}
+        <Input placeholder={tl("بحث بالاسم")} aria-label={tl("بحث بالاسم")} value={q} onChange={(e) => setQ(e.target.value)} />
+        <select aria-label={tl("تصفية بالدور")} className={selectCls(undefined)} value={role} onChange={(e) => setRole(e.target.value)}>
+          <option value="">{tl("كل الأدوار")}</option>{roles.map((r) => <option key={r} value={r}>{ROLE_AR[r] ?? r}</option>)}
         </select>
-        <select aria-label="تصفية بالقسم" className={selectCls(undefined)} value={dept} onChange={(e) => setDept(e.target.value)}>
-          <option value="">كل الأقسام</option>{depts.map((d) => <option key={d} value={d}>{d}</option>)}
+        <select aria-label={tl("تصفية بالقسم")} className={selectCls(undefined)} value={dept} onChange={(e) => setDept(e.target.value)}>
+          <option value="">{tl("كل الأقسام")}</option>{depts.map((d) => <option key={d} value={d}>{d}</option>)}
         </select>
       </div>
       {!single && rows.length > 0 && (
         <div className="flex gap-2 text-xs">
-          <button type="button" className="underline" onClick={() => onChange([...new Set([...value, ...rows.map((r) => r["user_id"] as string)])])}>تحديد الظاهرين ({rows.length})</button>
-          {value.length > 0 && <button type="button" className="underline" onClick={() => onChange([])}>إلغاء التحديد</button>}
+          <button type="button" className="underline" onClick={() => onChange([...new Set([...value, ...rows.map((r) => r["user_id"] as string)])])}>{tl("تحديد الظاهرين")} ({rows.length})</button>
+          {value.length > 0 && <button type="button" className="underline" onClick={() => onChange([])}>{tl("إلغاء التحديد")}</button>}
         </div>
       )}
       <ul className="max-h-56 divide-y overflow-y-auto rounded-lg border">
-        {!rows.length ? <li className="p-3 text-center text-xs text-muted-foreground">لا يوجد مستخدمون مطابقون ضمن النطاق</li> : rows.map((r) => (
+        {!rows.length ? <li className="p-3 text-center text-xs text-muted-foreground">{tl("لا يوجد مستخدمون مطابقون ضمن النطاق")}</li> : rows.map((r) => (
           <li key={r["user_id"]}>
             <label className="flex cursor-pointer items-center gap-2 p-2 text-sm hover:bg-muted">
               <input type={single ? "radio" : "checkbox"} checked={value.includes(r["user_id"])} onChange={() => toggle(r["user_id"])} />
@@ -56,7 +57,7 @@ export function MemberPicker({ schoolId, orgId, exclude = [], value, onChange, s
           </li>
         ))}
       </ul>
-      {!single && <p className="text-xs text-muted-foreground">المحدد: {value.length}</p>}
+      {!single && <p className="text-xs text-muted-foreground">{tl("المحدد")}: {value.length}</p>}
     </div>
   );
 }

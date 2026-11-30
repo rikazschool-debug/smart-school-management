@@ -1,3 +1,4 @@
+import { tl } from "@/i18n";
 import { isValidElement, useEffect, useRef, useState, type ReactNode } from "react";
 import { ask, askText } from "@/components/confirm";
 import { selectCls } from "@/components/ui/native-select";
@@ -91,7 +92,7 @@ function SelectField({ f, schoolId, value, values, onChange }: { f: Field; schoo
       onChange={(e) => onChange(e.target.value)}
       required={f.required}
     >
-      <option value="">— اختر —</option>
+      <option value="">{tl("— اختر —")}</option>
       {opts.map((x) => (
         <option key={x.value} value={x.value}>
           {x.label}
@@ -137,7 +138,7 @@ export function RecordForm({
         e.preventDefault();
         for (const f of fields)
           if (f.required && !f.hideInForm && (v[f.key] === undefined || v[f.key] === "" || v[f.key] === null))
-            return void toast.error(`حقل «${f.label}» مطلوب`);
+            return void toast.error(`${tl("حقل")} «${f.label}» ${tl("مطلوب")}`);
         const out: Row = {};
         for (const f of fields) {
           if (f.hideInForm || f.transient) continue;
@@ -183,9 +184,9 @@ export function RecordForm({
       </div>
       <DialogFooter className="-mx-6 -mb-6 mt-2 gap-2 border-t bg-muted/30 px-6 py-3 sm:justify-start">
         <Button type="submit" disabled={submitting} className="min-w-28">
-          {submitting ? "جارٍ الحفظ…" : "حفظ"}
+          {submitting ? tl("جارٍ الحفظ…") : tl("حفظ")}
         </Button>
-        {onCancel && <Button type="button" variant="outline" onClick={onCancel}>إلغاء</Button>}
+        {onCancel && <Button type="button" variant="outline" onClick={onCancel}>{tl("إلغاء")}</Button>}
       </DialogFooter>
     </form>
   );
@@ -306,17 +307,17 @@ export function CrudTable({
       if (res.error) throw res.error;
       return (res.data as Row | null) ?? null;
     },
-    onSuccess: (row) => { toast.success("تم الحفظ"); setEditing(null); qc.invalidateQueries(); if (row && onCreated) onCreated(row); },
+    onSuccess: (row) => { toast.success(tl("تم الحفظ")); setEditing(null); qc.invalidateQueries(); if (row && onCreated) onCreated(row); },
     onError: (e) => toast.error(arabicError(e)),
   });
   const del = useMutation({
     mutationFn: async (id: string) => { const { error } = await db.from(table).delete().eq("id", id); if (error) throw error; },
-    onSuccess: () => { toast.success("تم الحذف"); qc.invalidateQueries(); },
+    onSuccess: () => { toast.success(tl("تم الحذف")); qc.invalidateQueries(); },
     onError: (e) => toast.error(arabicError(e)),
   });
 
   const labelOf = useFilterLabels(filters ?? [], schoolId);
-  const filterText = () => [...(search ? [`بحث: ${search}`] : []), ...active.map((f) => `${f.label}: ${f.multi ? fv[f.key]!.split(MULTI_SEP).map((v) => labelOf(f.key, v)).join("، ") : labelOf(f.key, fv[f.key]!)}`), ...(multiTags && tagF ? [`الوسوم: ${tagF.split(MULTI_SEP).map((t) => kindTags.find((x) => x.id === t)?.name ?? t).join("، ")}`] : [])];
+  const filterText = () => [...(search ? [`${tl("بحث")}: ${search}`] : []), ...active.map((f) => `${f.label}: ${f.multi ? fv[f.key]!.split(MULTI_SEP).map((v) => labelOf(f.key, v)).join("، ") : labelOf(f.key, fv[f.key]!)}`), ...(multiTags && tagF ? [`${tl("الوسوم")}: ${tagF.split(MULTI_SEP).map((t) => kindTags.find((x) => x.id === t)?.name ?? t).join("، ")}`] : [])];
   const plain = (c: Column, r: Row) => { const t = c.text?.(r); if (t !== undefined) return t ?? ""; return nodeText(c.render(r)); };
   async function doExport(kind: "xlsx" | "pdf" | "print", onlyIds?: string[]) {
     setExporting(true);
@@ -331,12 +332,12 @@ export function CrudTable({
         if (error) throw error;
         all.push(...(data as Row[])); if ((data as Row[]).length < 1000) break;
       }
-      if (!all.length) { toast.error("لا توجد سجلات مطابقة للتصدير"); return; }
+      if (!all.length) { toast.error(tl("لا توجد سجلات مطابقة للتصدير")); return; }
       const headers = columns.map((c) => c.label);
       const rows = all.map((r) => columns.map((c) => plain(c, r)));
       const meta = { title, school: document.querySelector("[data-school-name]")?.textContent ?? undefined, filters: filterText() };
       if (kind === "xlsx") exportXlsx(meta, headers, rows); else if (kind === "pdf") await exportPdf(meta, headers, rows); else printReport(meta, headers, rows);
-      toast.success(`صُدّر ${all.length} سجل`);
+      toast.success(`${tl("صُدّر")} ${all.length} ${tl("سجل")}`);
     } catch (e) { toast.error(arabicError(e)); } finally { setExporting(false); }
   }
 
@@ -365,7 +366,7 @@ export function CrudTable({
   const selects = [...(filters ?? []).map((f) => f.multi
     ? <MultiFilter key={f.key} f={f} schoolId={schoolId} value={fv[f.key] ?? ""} parent={f.cascade ? fv[f.cascade.parent] ?? "" : ""} onChange={(v) => setFilter(f.key, v)} />
     : <FilterSelect key={f.key} f={f} schoolId={schoolId} value={fv[f.key] ?? ""} onChange={(v) => setFilter(f.key, v)} />),
-    ...(multiTags && person && caps?.view ? [<MultiPick key="__tags" label="الوسوم" options={kindTags.map((t) => ({ value: t.id, label: t.name + (t.active ? "" : " (معطل)") }))} value={tagF} onChange={(v) => { setTagF(v); setPage(0); }} empty="لا توجد وسوم بعد — أضفها من صفحة المدارس (قاموس الوسوم)" />] : [])];
+    ...(multiTags && person && caps?.view ? [<MultiPick key="__tags" label={tl("الوسوم")} options={kindTags.map((t) => ({ value: t.id, label: t.name + (t.active ? "" : ` (${tl("معطل")})`) }))} value={tagF} onChange={(v) => { setTagF(v); setPage(0); }} empty={tl("لا توجد وسوم بعد — أضفها من صفحة المدارس (قاموس الوسوم)")} />] : [])];
 
   return (
     <section className="space-y-3">
@@ -375,9 +376,9 @@ export function CrudTable({
         <div className="ms-auto flex flex-wrap gap-2">
           {toolbar}
           {exportable && (<>
-            <Button variant="outline" size="sm" disabled={exporting || !count} onClick={() => doExport("xlsx")}><FileSpreadsheet className="size-4" /> تنزيل Excel</Button>
-            <Button variant="outline" size="sm" disabled={exporting || !count} onClick={() => doExport("pdf")}><FileDown className="size-4" /> {exporting ? "جارٍ التجهيز…" : "تنزيل PDF"}</Button>
-            <Button variant="ghost" size="sm" disabled={exporting || !count} onClick={() => doExport("print")} title="يفتح نافذة الطباعة في المتصفح"><Printer className="size-4" /> طباعة</Button>
+            <Button variant="outline" size="sm" disabled={exporting || !count} onClick={() => doExport("xlsx")}><FileSpreadsheet className="size-4" /> {tl("تنزيل Excel")}</Button>
+            <Button variant="outline" size="sm" disabled={exporting || !count} onClick={() => doExport("pdf")}><FileDown className="size-4" /> {exporting ? tl("جارٍ التجهيز…") : tl("تنزيل PDF")}</Button>
+            <Button variant="ghost" size="sm" disabled={exporting || !count} onClick={() => doExport("print")} title={tl("يفتح نافذة الطباعة في المتصفح")}><Printer className="size-4" /> طباعة</Button>
           </>)}
           {canWrite && canCreate && <Button size="sm" onClick={() => setEditing({ ...(defaults ?? {}) })}><Plus className="size-4" /> إضافة</Button>}
         </div>
@@ -385,32 +386,32 @@ export function CrudTable({
       <div className="flex flex-wrap items-center gap-2 rounded-xl border bg-card p-2">
         <div className="relative min-w-0 basis-full lg:min-w-[22rem] lg:flex-1 lg:basis-auto">
           <Search className="absolute end-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input className="h-10 pe-9" placeholder={searchPlaceholder ?? `ابحث في ${title}…`} aria-label={`بحث في ${title}`} value={input} onChange={(e) => setInput(e.target.value)} />
+          <Input className="h-10 pe-9" placeholder={searchPlaceholder ?? `${tl("ابحث في")} ${title}…`} aria-label={`${tl("بحث في")} ${title}`} value={input} onChange={(e) => setInput(e.target.value)} />
         </div>
         {person && caps?.view && !multiTags && (
-          <select aria-label="الوسم" disabled={kindTags.length === 0} title={kindTags.length === 0 ? "لا توجد وسوم بعد — أضفها من صفحة المدارس (قاموس الوسوم)" : undefined}
+          <select aria-label={tl("الوسم")} disabled={kindTags.length === 0} title={kindTags.length === 0 ? tl("لا توجد وسوم بعد — أضفها من صفحة المدارس (قاموس الوسوم)") : undefined}
             className={selectCls("w-full md:w-auto")} value={tagF} onChange={(e) => { setTagF(e.target.value); setPage(0); }}>
-            <option value="">{kindTags.length === 0 ? "الوسوم: لا توجد بعد" : "الوسم: الكل"}</option>
-            {kindTags.map((t) => <option key={t.id} value={t.id}>{t.name}{t.active ? "" : " (معطل)"}</option>)}
+            <option value="">{kindTags.length === 0 ? tl("الوسوم: لا توجد بعد") : tl("الوسم: الكل")}</option>
+            {kindTags.map((t) => <option key={t.id} value={t.id}>{t.name}{t.active ? "" : ` (${tl("معطل")})`}</option>)}
           </select>
         )}
         {selects.length > 0 && (<>
           <div className="hidden flex-wrap gap-2 md:flex">{selects}</div>
           <Sheet>
-            <SheetTrigger asChild><Button variant="outline" size="sm" className="md:hidden"><Filter className="size-4" /> الفلاتر{active.length + (multiTags && tagF ? 1 : 0) ? ` (${active.length + (multiTags && tagF ? 1 : 0)})` : ""}</Button></SheetTrigger>
+            <SheetTrigger asChild><Button variant="outline" size="sm" className="md:hidden"><Filter className="size-4" /> {tl("الفلاتر")}{active.length + (multiTags && tagF ? 1 : 0) ? ` (${active.length + (multiTags && tagF ? 1 : 0)})` : ""}</Button></SheetTrigger>
             <SheetContent side="bottom" dir="rtl" className="space-y-3">
-              <SheetHeader><SheetTitle>فلاتر {title}</SheetTitle></SheetHeader>
+              <SheetHeader><SheetTitle>{tl("فلاتر")} {title}</SheetTitle></SheetHeader>
               <div className="grid gap-2">{selects}</div>
-              {(active.length > 0 || !!tagF) && <Button variant="ghost" onClick={clearAll}>مسح الفلاتر</Button>}
+              {(active.length > 0 || !!tagF) && <Button variant="ghost" onClick={clearAll}>{tl("مسح الفلاتر")}</Button>}
             </SheetContent>
           </Sheet>
         </>)}
       </div>
       <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground" aria-live="polite">
-        <span>{q.isFetching && !q.isLoading ? "جارٍ التحديث…" : `${count} نتيجة`}</span>
-        {tagF && !multiTags && <span className="rounded-full bg-muted px-2 py-0.5 text-foreground">الوسم: {kindTags.find((t) => t.id === tagF)?.name}</span>}
+        <span>{q.isFetching && !q.isLoading ? tl("جارٍ التحديث…") : `${count} ${tl("نتيجة")}`}</span>
+        {tagF && !multiTags && <span className="rounded-full bg-muted px-2 py-0.5 text-foreground">{tl("الوسم")}: {kindTags.find((t) => t.id === tagF)?.name}</span>}
         {filterText().map((t) => <span key={t} className="rounded-full bg-muted px-2 py-0.5 text-foreground">{t}</span>)}
-        {filtering && <button className="inline-flex items-center gap-1 text-primary hover:underline" onClick={clearAll}><X className="size-3" /> مسح الفلاتر</button>}
+        {filtering && <button className="inline-flex items-center gap-1 text-primary hover:underline" onClick={clearAll}><X className="size-3" /> {tl("مسح الفلاتر")}</button>}
       </div>
       {selecting && (sel.size > 0 || selAll) && caps && (
         <BulkBar kind={person!.kind} schoolId={schoolId} caps={caps} tags={kindTags} count={sel.size} mode={selAll ? "all" : "ids"} total={count} pageCount={rows.length}
@@ -419,16 +420,16 @@ export function CrudTable({
           onExport={(ids, kind) => doExport(kind, ids)} />
       )}
       {!person && selecting && (sel.size > 0 || selAll) && (
-        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-primary/40 bg-primary/5 p-2 text-sm" role="region" aria-label="التحديد">
-          <strong>{selAll ? `جميع النتائج (${count})` : `${sel.size} محدد`}</strong>
-          <Button size="sm" variant="ghost" onClick={() => { setSelAll(false); setSel((x) => new Set([...x, ...rows.map((r) => r["id"])])); }}>تحديد هذه الصفحة ({rows.length})</Button>
-          {!selAll && count > rows.length && <Button size="sm" variant="ghost" onClick={() => setSelAll(true)}>تحديد جميع النتائج ({count})</Button>}
-          <Button size="sm" variant="ghost" onClick={() => { setSel(new Set()); setSelAll(false); }}>إلغاء التحديد</Button>
+        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-primary/40 bg-primary/5 p-2 text-sm" role="region" aria-label={tl("التحديد")}>
+          <strong>{selAll ? `${tl("جميع النتائج")} (${count})` : `${sel.size} ${tl("محدد")}`}</strong>
+          <Button size="sm" variant="ghost" onClick={() => { setSelAll(false); setSel((x) => new Set([...x, ...rows.map((r) => r["id"])])); }}>{tl("تحديد هذه الصفحة")} ({rows.length})</Button>
+          {!selAll && count > rows.length && <Button size="sm" variant="ghost" onClick={() => setSelAll(true)}>{tl("تحديد جميع النتائج")} ({count})</Button>}
+          <Button size="sm" variant="ghost" onClick={() => { setSel(new Set()); setSelAll(false); }}>{tl("إلغاء التحديد")}</Button>
           <div className="ms-auto flex items-center gap-2">
-            <select aria-label="صيغة التصدير" className={selectCls()} value={selFmt} onChange={(e) => setSelFmt(e.target.value as typeof selFmt)}>
-              <option value="xlsx">Excel</option><option value="pdf">PDF</option><option value="print">طباعة</option>
+            <select aria-label={tl("صيغة التصدير")} className={selectCls()} value={selFmt} onChange={(e) => setSelFmt(e.target.value as typeof selFmt)}>
+              <option value="xlsx">Excel</option><option value="pdf">PDF</option><option value="print">{tl("طباعة")}</option>
             </select>
-            <Button size="sm" variant="outline" disabled={exporting} onClick={async () => { try { await doExport(selFmt, await resolveIds()); } catch (e) { toast.error(arabicError(e)); } }}>تصدير المحددين</Button>
+            <Button size="sm" variant="outline" disabled={exporting} onClick={async () => { try { await doExport(selFmt, await resolveIds()); } catch (e) { toast.error(arabicError(e)); } }}>{tl("تصدير المحددين")}</Button>
           </div>
         </div>
       )}
@@ -438,22 +439,22 @@ export function CrudTable({
         <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />
       ) : rows.length === 0 ? (
         filtering || (total.data ?? 0) > 0
-          ? <EmptyState title="لا نتائج مطابقة" hint="غيّر البحث أو امسح الفلاتر." />
-          : <EmptyState title="لا توجد سجلات" hint={canWrite ? "ابدأ بإضافة أول سجل." : undefined} />
+          ? <EmptyState title={tl("لا نتائج مطابقة")} hint={tl("غيّر البحث أو امسح الفلاتر.")} />
+          : <EmptyState title={tl("لا توجد سجلات")} hint={canWrite ? tl("ابدأ بإضافة أول سجل.") : undefined} />
       ) : (<>
         <div className="hidden overflow-x-auto rounded-xl border bg-card md:block">
           <Table>
             <TableHeader><TableRow>
-              {selecting && <TableHead className="w-8"><input type="checkbox" aria-label="تحديد هذه الصفحة" className="size-4 accent-primary"
+              {selecting && <TableHead className="w-8"><input type="checkbox" aria-label={tl("تحديد هذه الصفحة")} className="size-4 accent-primary"
                 checked={rows.length > 0 && rows.every((r) => isSel(r["id"]))} onChange={(e) => { setSelAll(false); setSel((x) => { const n = new Set(x); for (const r of rows) e.target.checked ? n.add(r["id"]) : n.delete(r["id"]); return n; }); }} /></TableHead>}
               {columns.filter((c) => !c.exportOnly).map((c) => <TableHead key={c.label} className="text-start">{c.label}</TableHead>)}
-              {showTags && <TableHead className="text-start">الوسوم</TableHead>}
-              {(canWrite || extraActions) && <TableHead className="text-start">إجراءات</TableHead>}
+              {showTags && <TableHead className="text-start">{tl("الوسوم")}</TableHead>}
+              {(canWrite || extraActions) && <TableHead className="text-start">{tl("إجراءات")}</TableHead>}
             </TableRow></TableHeader>
             <TableBody>
               {rows.map((r) => (
                 <TableRow key={r["id"]} data-state={isSel(r["id"]) ? "selected" : undefined}>
-                  {selecting && <TableCell><input type="checkbox" aria-label={`تحديد ${names.current.get(r["id"]) ?? ""}`} className="size-4 accent-primary" checked={isSel(r["id"])} onChange={() => toggle(r["id"])} /></TableCell>}
+                  {selecting && <TableCell><input type="checkbox" aria-label={`${tl("تحديد")} ${names.current.get(r["id"]) ?? ""}`} className="size-4 accent-primary" checked={isSel(r["id"])} onChange={() => toggle(r["id"])} /></TableCell>}
                   {columns.map((c, i) => c.exportOnly ? null : <TableCell key={c.label}>{cell(c, i, r)}</TableCell>)}
                   {showTags && <TableCell>{tagsCell(r)}</TableCell>}
                   {(canWrite || extraActions) && <TableCell className="whitespace-nowrap"><Actions r={r} /></TableCell>}
@@ -466,12 +467,12 @@ export function CrudTable({
           {rows.map((r) => (
             <li key={r["id"]} className="rounded-xl border bg-card p-3 text-sm">
               <div className="flex items-start gap-2 font-medium">
-                {selecting && <input type="checkbox" aria-label={`تحديد ${names.current.get(r["id"]) ?? ""}`} className="mt-1 size-5 accent-primary" checked={isSel(r["id"])} onChange={() => toggle(r["id"])} />}
+                {selecting && <input type="checkbox" aria-label={`${tl("تحديد")} ${names.current.get(r["id"]) ?? ""}`} className="mt-1 size-5 accent-primary" checked={isSel(r["id"])} onChange={() => toggle(r["id"])} />}
                 <div className="min-w-0 flex-1">{nameCell(r)}</div>
               </div>
               <dl className="mt-1 grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
                 {columns.slice(1).map((c) => <div key={c.label} className="min-w-0"><dt className="text-muted-foreground">{c.label}</dt><dd className="break-words">{c.render(r)}</dd></div>)}
-                {showTags && <div className="col-span-2"><dt className="text-muted-foreground">الوسوم</dt><dd>{tagsCell(r)}</dd></div>}
+                {showTags && <div className="col-span-2"><dt className="text-muted-foreground">{tl("الوسوم")}</dt><dd>{tagsCell(r)}</dd></div>}
               </dl>
               {(canWrite || extraActions) && <div className="mt-2 flex flex-wrap gap-1 border-t pt-2"><Actions r={r} /></div>}
             </li>
@@ -479,9 +480,9 @@ export function CrudTable({
         </ul>
         {pages > 1 && (
           <div className="flex items-center justify-center gap-2 text-sm">
-            <Button variant="outline" size="sm" disabled={page === 0} onClick={() => setPage(page - 1)}>السابق</Button>
-            <span>صفحة {page + 1} من {pages}</span>
-            <Button variant="outline" size="sm" disabled={page >= pages - 1} onClick={() => setPage(page + 1)}>التالي</Button>
+            <Button variant="outline" size="sm" disabled={page === 0} onClick={() => setPage(page - 1)}>{tl("السابق")}</Button>
+            <span>{tl("صفحة")} {page + 1} {tl("من")} {pages}</span>
+            <Button variant="outline" size="sm" disabled={page >= pages - 1} onClick={() => setPage(page + 1)}>{tl("التالي")}</Button>
           </div>
         )}
       </>)}
@@ -491,14 +492,14 @@ export function CrudTable({
           <DialogHeader className="-mx-6 -mt-6 border-b bg-muted/30 px-6 py-4 text-start sm:text-start">
             <DialogTitle className="flex items-center gap-3 text-lg">
               <span className="grid size-9 place-items-center rounded-lg bg-primary/10 text-primary">{editing?.["id"] ? <Pencil className="size-4" /> : <Plus className="size-4" />}</span>
-              <span>{editing?.["id"] ? "تعديل" : "إضافة"} {title}</span>
+              <span>{editing?.["id"] ? tl("تعديل") : tl("إضافة")} {title}</span>
             </DialogTitle>
-            <DialogDescription className="pe-12 text-xs">أدخل البيانات ثم اضغط «حفظ». الحقول المميزة بعلامة <span className="text-destructive">*</span> مطلوبة.</DialogDescription>
+            <DialogDescription className="pe-12 text-xs">{tl("أدخل البيانات ثم اضغط «حفظ». الحقول المميزة بعلامة")} <span className="text-destructive">*</span> {tl("مطلوبة")}.</DialogDescription>
           </DialogHeader>
           {editing && person && editing["id"] && caps?.tags_assign && (
             <div className="space-y-1.5 rounded-lg border p-3">
-              <Label>الوسوم <span className="text-xs font-normal text-muted-foreground">(تُحفظ فور الضغط)</span></Label>
-              {kindTags.filter((t) => t.active).length === 0 ? <p className="text-xs text-muted-foreground">لا توجد وسوم لهذا النوع بعد — أضفها من قسم «الوسوم» في القائمة الجانبية.</p> : (
+              <Label>{tl("الوسوم")} <span className="text-xs font-normal text-muted-foreground">({tl("تُحفظ فور الضغط")})</span></Label>
+              {kindTags.filter((t) => t.active).length === 0 ? <p className="text-xs text-muted-foreground">{tl("لا توجد وسوم لهذا النوع بعد — أضفها من قسم «الوسوم» في القائمة الجانبية.")}</p> : (
                 <div className="flex flex-wrap gap-2">
                   {kindTags.filter((t) => t.active || rowTags.data?.get(editing["id"])?.some((x) => x.id === t.id)).map((t) => {
                     const on = !!rowTags.data?.get(editing["id"])?.some((x) => x.id === t.id);
@@ -523,8 +524,8 @@ export function CrudTable({
   function Actions({ r }: { r: Row }) {
     return (<>
       {extraActions?.(r)}
-      {canWrite && <Button variant="ghost" size="icon" aria-label="تعديل" onClick={() => setEditing(r)}><Pencil className="size-4" /></Button>}
-      {canDelete && <Button variant="ghost" size="icon" aria-label="حذف" onClick={async () => { if (await ask("تأكيد الحذف؟ لن يُحذف السجل إن كان مرتبطًا بسجلات أخرى.", { destructive: true, ok: "حذف" })) del.mutate(r["id"]); }}><Trash2 className="size-4 text-destructive" /></Button>}
+      {canWrite && <Button variant="ghost" size="icon" aria-label={tl("تعديل")} onClick={() => setEditing(r)}><Pencil className="size-4" /></Button>}
+      {canDelete && <Button variant="ghost" size="icon" aria-label={tl("حذف")} onClick={async () => { if (await ask("تأكيد الحذف؟ لن يُحذف السجل إن كان مرتبطًا بسجلات أخرى.", { destructive: true, ok: tl("حذف") })) del.mutate(r["id"]); }}><Trash2 className="size-4 text-destructive" /></Button>}
     </>);
   }
 }
@@ -543,7 +544,7 @@ function FilterSelect({ f, schoolId, value, onChange }: { f: FilterDef; schoolId
   const opts = f.options ?? q.data ?? [];
   return (
     <select aria-label={f.label} className={selectCls("w-full md:w-auto")} value={value} onChange={(e) => onChange(e.target.value)}>
-      <option value="">{f.label}: الكل</option>
+      <option value="">{f.label}: {tl("الكل")}</option>
       {opts.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
     </select>
   );
@@ -591,7 +592,7 @@ function MultiPick({ label, options, value, onChange, empty }: { label: string; 
         </Button>
       </PopoverTrigger>
       <PopoverContent dir="rtl" align="start" aria-label={label} className="w-64 max-w-[calc(100vw-2rem)] space-y-2 p-3">
-        <div className="flex items-center justify-between gap-2"><span className="text-sm font-semibold">{label}</span><Button size="sm" variant="ghost" disabled={!chosen.size} onClick={() => set(new Set())}>مسح التحديد</Button></div>
+        <div className="flex items-center justify-between gap-2"><span className="text-sm font-semibold">{label}</span><Button size="sm" variant="ghost" disabled={!chosen.size} onClick={() => set(new Set())}>{tl("مسح التحديد")}</Button></div>
         <div className="max-h-64 space-y-1 overflow-y-auto">
           {options.map((o) => (
             <label key={o.value} className="flex cursor-pointer items-start gap-2 rounded px-2 py-1.5 text-sm hover:bg-muted">
@@ -599,7 +600,7 @@ function MultiPick({ label, options, value, onChange, empty }: { label: string; 
               <bdi className="min-w-0 break-words">{o.label}</bdi>
             </label>
           ))}
-          {!options.length && <p className="text-sm text-muted-foreground">{empty ?? "لا توجد خيارات"}</p>}
+          {!options.length && <p className="text-sm text-muted-foreground">{empty ?? tl("لا توجد خيارات")}</p>}
         </div>
       </PopoverContent>
     </Popover>

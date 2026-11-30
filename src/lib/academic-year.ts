@@ -1,3 +1,5 @@
+import { tl } from "@/i18n";
+
 /** One display format for school years across Rikaz: «1448/1449 هـ» (Hijri) or «2026/2027 م» (Gregorian).
  *  Stored names stay untouched; this only formats what is shown or newly saved. */
 export function formatAcademicYear(name: string | null | undefined): string {
@@ -17,4 +19,9 @@ export function academicYearOptions(current: string | null | undefined, followin
   if (!m) return base ? [base] : [];
   const y = Number(m[1]);
   return Array.from({ length: following + 1 }, (_, i) => `${y + i}/${y + i + 1} ${m[2]}`);
+}
+
+/** Display-only: «1448/1449 هـ» shows as «1448/1449 AH» in English. Never save the result; saved names stay Arabic. */
+export function displayAcademicYear(name: string | null | undefined): string {
+  return formatAcademicYear(name).replace(/ (هـ|م)$/, (_, u: string) => " " + tl(u));
 }

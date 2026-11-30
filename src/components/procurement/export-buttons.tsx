@@ -1,3 +1,4 @@
+import { tl } from "@/i18n";
 import { useState } from "react";
 import { toast } from "sonner";
 import { FileDown, FileSpreadsheet } from "lucide-react";
@@ -11,7 +12,7 @@ export function ExportButtons({ meta, headers, rows }: { meta: ExportMeta; heade
   const [busy, setBusy] = useState(false);
   async function run(kind: "xlsx" | "pdf") {
     const data = rows();
-    if (!data.length) { toast.error("لا بيانات للتصدير"); return; }
+    if (!data.length) { toast.error(tl("لا بيانات للتصدير")); return; }
     setBusy(true);
     try { if (kind === "xlsx") exportXlsx(meta, headers, data as never); else await exportPdf(meta, headers, data as never); }
     catch (e) { toast.error((e as Error).message); }

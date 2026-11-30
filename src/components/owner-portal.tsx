@@ -1,3 +1,4 @@
+import { tl } from "@/i18n";
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -41,8 +42,8 @@ export function SectionLocked() {
   return (
     <div className="rounded-xl border border-dashed bg-card p-8 text-center">
       <Lock className="mx-auto mb-3 size-8 text-muted-foreground" />
-      <p className="font-bold">غير مفعّل لمؤسستك</p>
-      <p className="mt-1 text-sm text-muted-foreground">هذا القسم معلّق من مالك المنصة. بياناته محفوظة، ويعود الوصول عند إعادة تفعيله.</p>
+      <p className="font-bold">{tl("غير مفعّل لمؤسستك")}</p>
+      <p className="mt-1 text-sm text-muted-foreground">{tl("هذا القسم معلّق من مالك المنصة. بياناته محفوظة، ويعود الوصول عند إعادة تفعيله.")}</p>
     </div>
   );
 }
@@ -51,8 +52,8 @@ export function UnderConstruction({ title, hint }: { title: string; hint?: strin
   return (
     <div className="rounded-xl border border-dashed bg-card p-8 text-center">
       <Construction className="mx-auto mb-3 size-8 text-muted-foreground" />
-      <p className="font-bold">{title} — تحت الإنشاء</p>
-      <p className="mt-1 text-sm text-muted-foreground">{hint ?? "لم تُنفّذ وظائف هذا القسم بعد، ولا تُعرض فيه بيانات."}</p>
+      <p className="font-bold">{title} — {tl("تحت الإنشاء")}</p>
+      <p className="mt-1 text-sm text-muted-foreground">{hint ?? tl("لم تُنفّذ وظائف هذا القسم بعد، ولا تُعرض فيه بيانات.")}</p>
     </div>
   );
 }
