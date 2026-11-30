@@ -9,13 +9,15 @@ import { arabicError } from "@/lib/session";
 import { filePreviewKind, deliverPrivateBlob } from "@/lib/private-file-delivery";
 import { PdfPages } from "./pdf-pages";
 
+import { useT } from "@/i18n";
 export function MaterialFileViewer({ file, onRemove }: { file: Row; onRemove?: (() => void) | undefined }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const kind = filePreviewKind(String(file["mime_type"] ?? ""));
   const q = useQuery({ queryKey: ["co-file-blob", file["id"]], enabled: open, staleTime: 0, gcTime: 0, retry: false, queryFn: async () => {
     const { data, error } = await db.storage.from("rikaz-files").download(file["storage_path"]);
     if (error) throw error;
-    if (!(data instanceof Blob)) throw new Error("تعذر قراءة الملف");
+    if (!(data instanceof Blob)) throw new Error(t("ws23.mfv.1"));
     return data;
   } });
   const [url, setUrl] = useState(""); const [text, setText] = useState("");
@@ -42,14 +44,14 @@ export function MaterialFileViewer({ file, onRemove }: { file: Row; onRemove?: (
   };
   return <><div className="flex min-w-0 flex-wrap items-center gap-2 border-t py-2">
     <Button variant="link" className="h-auto min-w-0 flex-1 justify-start whitespace-normal p-0 text-start" onClick={() => setOpen(true)}><Eye className="size-4 shrink-0" />{file["name"]}</Button>
-    {onRemove && <Button size="icon" variant="ghost" title="حذف المرفق" aria-label="حذف المرفق" onClick={onRemove}><Trash2 className="size-4" /></Button>}
+    {onRemove && <Button size="icon" variant="ghost" title={t("ws23.mfv.2")} aria-label={t("ws23.mfv.2")} onClick={onRemove}><Trash2 className="size-4" /></Button>}
   </div><Dialog open={open} onOpenChange={setOpen}><DialogContent className="max-h-[90vh] max-w-4xl overflow-y-auto"><DialogHeader><DialogTitle className="break-words">{file["name"]}</DialogTitle></DialogHeader>
     {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} onRetry={() => void q.refetch()} /> : q.data && <>
-      <div className="flex flex-wrap gap-2"><Button onClick={() => void deliverPrivateBlob(q.data, String(file["name"]))}><Download className="size-4" />تنزيل</Button>{kind !== "unsupported" && <Button variant="outline" disabled={!url} onClick={print}><Printer className="size-4" />{kind === "pdf" ? "فتح للطباعة" : "طباعة"}</Button>}</div>
+      <div className="flex flex-wrap gap-2"><Button onClick={() => void deliverPrivateBlob(q.data, String(file["name"]))}><Download className="size-4" />{t("ws23.mfv.3")}</Button>{kind !== "unsupported" && <Button variant="outline" disabled={!url} onClick={print}><Printer className="size-4" />{kind === "pdf" ? t("ws23.mfv.4") : t("ws23.mfv.5")}</Button>}</div>
       {kind === "image" && url && <img src={url} alt={String(file["name"])} className="max-h-[65vh] max-w-full object-contain" />}
       {kind === "text" && <pre className="max-h-[60vh] overflow-auto whitespace-pre-wrap break-words rounded border p-4 text-sm">{text}</pre>}
       {kind === "pdf" && <PdfPages blob={q.data} />}
-      {kind === "unsupported" && <p role="status" className="text-sm text-muted-foreground">لا تتوفر معاينة لهذا النوع؛ نزّل الملف وافتحه واطبعه بالبرنامج المناسب.</p>}
+      {kind === "unsupported" && <p role="status" className="text-sm text-muted-foreground">{t("ws23.mfv.6")}</p>}
     </>}
   </DialogContent></Dialog></>;
 }

@@ -10,6 +10,7 @@ import { selectCls } from "@/components/ui/native-select";
 import { Pill, RSVP, fmt, riyadhDate, riyadhTime } from "@/components/admin/shared";
 import { RsvpActions } from "@/components/admin/rsvp";
 import { arabicError } from "@/lib/session";
+import { useT } from "@/i18n";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = any;
 
@@ -17,6 +18,7 @@ const addMin = (iso: string, min: number) => new Date(new Date(iso).getTime() + 
 
 /** Meetings inside Communication (in-person + virtual). Same adm_meetings record as School administration/calendar; membership comes from the invitation, never a manual group. */
 export function MeetingsTab() {
+  const t = useT();
   const qc = useQueryClient();
   const [mode, setMode] = useState("");
   const [show, setShow] = useState("upcoming");
@@ -42,45 +44,45 @@ export function MeetingsTab() {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap gap-2">
-        <select aria-label="النوع" className={selectCls("", true)} value={mode} onChange={(e) => setMode(e.target.value)}>
-          <option value="">كل الأنواع</option><option value="in_person">حضوري</option><option value="virtual">افتراضي</option>
+        <select aria-label={t("ws23.meet.1")} className={selectCls("", true)} value={mode} onChange={(e) => setMode(e.target.value)}>
+          <option value="">{t("ws23.meet.2")}</option><option value="in_person">{t("ws23.meet.3")}</option><option value="virtual">{t("ws23.meet.4")}</option>
         </select>
-        <select aria-label="العرض" className={selectCls("", true)} value={show} onChange={(e) => setShow(e.target.value)}>
-          <option value="upcoming">القادمة والجارية</option><option value="past">المنتهية والملغاة</option><option value="all">الكل</option>
+        <select aria-label={t("ws23.meet.5")} className={selectCls("", true)} value={show} onChange={(e) => setShow(e.target.value)}>
+          <option value="upcoming">{t("ws23.meet.6")}</option><option value="past">{t("ws23.meet.7")}</option><option value="all">{t("ws23.meet.8")}</option>
         </select>
       </div>
-      {!rows.length ? <EmptyState title="لا توجد اجتماعات" hint="تظهر هنا الاجتماعات التي دُعيت إليها أو نظّمتها بعد إرسال الدعوات." /> : (
+      {!rows.length ? <EmptyState title={t("ws23.meet.9")} hint={t("ws23.meet.10")} /> : (
         <ul className="grid gap-3 md:grid-cols-2">
           {rows.map((m) => {
             const live = m.live_status === "live";
             const over = isOver(m);
             const virtual = m.mode === "virtual";
-            const statusLabel = m.status === "cancelled" ? "ملغى" : live ? "مباشر الآن" : over ? "انتهى" : "مجدول";
+            const statusLabel = m.status === "cancelled" ? t("ws23.meet.11") : live ? t("ws23.meet.12") : over ? t("ws23.meet.13") : t("ws23.meet.14");
             return (
               <li key={m.id} className="space-y-2 rounded-xl border bg-card p-4" data-testid="comm-meeting">
                 <div className="flex flex-wrap items-center gap-2">
                   {virtual ? <Mic className="size-4 text-primary" aria-hidden /> : <MapPin className="size-4 text-primary" aria-hidden />}
                   <Link to="/app/admin/meetings/$id" params={{ id: m.id }} className="font-semibold hover:underline">{m.title}</Link>
                   <Pill tone={live ? "ok" : m.status === "cancelled" ? "bad" : over ? "muted" : "warn"}>{statusLabel}</Pill>
-                  <Pill>{virtual ? "افتراضي" : "حضوري"}</Pill>
-                  {!m.am_organizer && m.my_rsvp && m.needs_rsvp && <Pill tone={m.my_rsvp === "accepted" ? "ok" : m.my_rsvp === "pending" ? "muted" : "bad"}>ردي: {RSVP[m.my_rsvp]}</Pill>}
-                  {m.am_organizer && <Pill tone="ok">أنا المنظم</Pill>}
+                  <Pill>{virtual ? t("ws23.meet.4") : t("ws23.meet.3")}</Pill>
+                  {!m.am_organizer && m.my_rsvp && m.needs_rsvp && <Pill tone={m.my_rsvp === "accepted" ? "ok" : m.my_rsvp === "pending" ? "muted" : "bad"}>{t("ws23.meet.15")} {RSVP[m.my_rsvp]}</Pill>}
+                  {m.am_organizer && <Pill tone="ok">{t("ws23.meet.16")}</Pill>}
                 </div>
                 <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-sm">
-                  <dt className="text-muted-foreground">الموعد</dt><dd>{riyadhDate(m.starts_at)} من {riyadhTime(m.starts_at)} إلى {riyadhTime(addMin(m.starts_at, m.duration_min))}</dd>
-                  <dt className="text-muted-foreground">المنظم</dt><dd>{m.organizer_name}{m.school_name ? ` · ${m.school_name}` : ""}</dd>
-                  <dt className="text-muted-foreground">{virtual ? "المكان" : "القاعة"}</dt><dd>{virtual ? "غرفة صوت ومشاركة شاشة داخل ركاز" : m.location || "—"}</dd>
-                  <dt className="text-muted-foreground">تاريخ الدعوة</dt><dd>{fmt(m.invited_at)}</dd>
-                  {m.my_note && <><dt className="text-muted-foreground">سببي</dt><dd>{m.my_note}</dd></>}
+                  <dt className="text-muted-foreground">{t("ws23.meet.17")}</dt><dd>{riyadhDate(m.starts_at)} {t("ws23.meet.18")} {riyadhTime(m.starts_at)} {t("ws23.meet.19")} {riyadhTime(addMin(m.starts_at, m.duration_min))}</dd>
+                  <dt className="text-muted-foreground">{t("ws23.meet.20")}</dt><dd>{m.organizer_name}{m.school_name ? ` · ${m.school_name}` : ""}</dd>
+                  <dt className="text-muted-foreground">{virtual ? t("ws23.meet.21") : t("ws23.meet.22")}</dt><dd>{virtual ? t("ws23.meet.23") : m.location || "—"}</dd>
+                  <dt className="text-muted-foreground">{t("ws23.meet.24")}</dt><dd>{fmt(m.invited_at)}</dd>
+                  {m.my_note && <><dt className="text-muted-foreground">{t("ws23.meet.25")}</dt><dd>{m.my_note}</dd></>}
                 </dl>
                 {!m.am_organizer && m.needs_rsvp && m.status === "scheduled" && !over && <RsvpActions meetingId={m.id} current={m.my_rsvp} compact />}
                 {virtual && !over && (live || m.am_organizer) && (
                   <Button asChild size="sm" variant={live ? "default" : "outline"} className="min-h-10">
-                    <Link to="/app/admin/room/$id" params={{ id: m.id }}>{live ? "انضمام" : "فتح الغرفة للبدء"}</Link>
+                    <Link to="/app/admin/room/$id" params={{ id: m.id }}>{live ? t("ws23.meet.26") : t("ws23.meet.27")}</Link>
                   </Button>
                 )}
-                {virtual && !over && !live && !m.am_organizer && <p className="text-xs text-muted-foreground">يظهر زر الانضمام عندما يبدأ المنظم الجلسة.</p>}
-                {!virtual && !over && <p className="text-xs text-muted-foreground">اجتماع حضوري — لا يُفتح اتصال. قبول الدعوة لا يعني تسجيل الحضور.</p>}
+                {virtual && !over && !live && !m.am_organizer && <p className="text-xs text-muted-foreground">{t("ws23.meet.28")}</p>}
+                {!virtual && !over && <p className="text-xs text-muted-foreground">{t("ws23.meet.29")}</p>}
               </li>
             );
           })}

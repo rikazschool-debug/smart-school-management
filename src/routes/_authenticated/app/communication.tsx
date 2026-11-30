@@ -13,13 +13,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { arabicError, useSession, type AppContext } from "@/lib/session";
 import { commTabs, commTabLabel, commTitle, type CommTab } from "@/lib/roles";
-import { KIND_LABEL, timeLabel } from "@/lib/comm";
+import { KIND_LABEL, timeLabel } from "@/i18n/ws23";
 import { Thread, hasDraft } from "@/components/comm/thread";
 import { NewChatDialog } from "@/components/comm/new-chat";
 import { CircularsTab } from "@/components/comm/circulars";
 import { ManageTab } from "@/components/comm/manage";
 import { MeetingsTab } from "@/components/comm/meetings-tab";
 
+import { useT, tr } from "@/i18n";
 type Search = { tab?: CommTab; c?: string; circular?: string };
 
 export const Route = createFileRoute("/_authenticated/app/communication")({
@@ -30,7 +31,7 @@ export const Route = createFileRoute("/_authenticated/app/communication")({
     if (typeof s["circular"] === "string") out.circular = s["circular"];
     return out;
   },
-  head: () => ({ meta: [{ title: "التواصل — ركاز" }] }),
+  head: () => ({ meta: [{ title: tr("ws23.comm.1") }] }),
   component: Page,
 });
 
@@ -40,6 +41,7 @@ function Page() {
 }
 
 function Comm({ ctx }: { ctx: AppContext & { schoolId: string } }) {
+  const t = useT();
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/app/communication" });
   const rootNav = useNavigate();
@@ -64,7 +66,7 @@ function Comm({ ctx }: { ctx: AppContext & { schoolId: string } }) {
     : all.filter((t) => t === "inbox" || t === "mine" || t === "archive" || ((t === "circulars" || t === "meetings") && search.tab === t));
   const tab: CommTab = search.tab && tabs.includes(search.tab) ? search.tab : search.c ? "inbox" : tabs[0]!;
   const go = (s: Search) => navigate({ search: s, replace: false });
-  const head = section === "groups" ? { title: "المجموعات", description: "المجموعات الإدارية المصرّح لك بها. مجموعات الفصول داخل الفصول الافتراضية." } : section === "manage" ? { title: "إدارة المجموعات", description: "إنشاء المجموعات وأعضاؤها وإعدادات التواصل." } : commTitle(ctx.role);
+  const head = section === "groups" ? { title: t("ws23.comm.2"), description: t("ws23.comm.3") } : section === "manage" ? { title: t("ws23.comm.4"), description: t("ws23.comm.5") } : commTitle(ctx.role);
   if (room.data || (search.tab === "classes" && !room.isFetched)) return <LoadingState />;
   return (
     <>
@@ -84,6 +86,7 @@ function Comm({ ctx }: { ctx: AppContext & { schoolId: string } }) {
 }
 
 function Conversations({ ctx, tab, selected, onSelect }: { ctx: AppContext & { schoolId: string }; tab: CommTab; selected: string | undefined; onSelect: (c: string | undefined) => void }) {
+  const t = useT();
   const qc = useQueryClient();
   const [allSchools, setAllSchools] = useState(false);
   const [kind, setKind] = useState("");
@@ -146,35 +149,35 @@ function Conversations({ ctx, tab, selected, onSelect }: { ctx: AppContext & { s
           <div className="flex gap-2">
             <div className="relative min-w-0 flex-1">
               <Search className="absolute start-2 top-2.5 size-4 text-muted-foreground" />
-              <Input className="ps-8" placeholder="بحث في المحادثات والرسائل" aria-label="بحث" value={q} onChange={(e) => setQ(e.target.value)} />
+              <Input className="ps-8" placeholder={t("ws23.comm.6")} aria-label={t("ws23.comm.7")} value={q} onChange={(e) => setQ(e.target.value)} />
             </div>
-            {canStart && <Button size="icon" aria-label="محادثة جديدة" title="محادثة جديدة" onClick={() => setNewOpen(true)}><Plus className="size-4" /></Button>}
+            {canStart && <Button size="icon" aria-label={t("ws23.comm.8")} title={t("ws23.comm.8")} onClick={() => setNewOpen(true)}><Plus className="size-4" /></Button>}
           </div>
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <select aria-label="النوع" className={selectCls(undefined, true)} value={kind} onChange={(e) => setKind(e.target.value)}>
-              <option value="">كل الأنواع</option>{Object.entries(KIND_LABEL).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+            <select aria-label={t("ws23.comm.9")} className={selectCls(undefined, true)} value={kind} onChange={(e) => setKind(e.target.value)}>
+              <option value="">{t("ws23.comm.10")}</option>{Object.entries(KIND_LABEL).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
             </select>
             {children.length > 1 && (
-              <select aria-label="الابن" className={selectCls(undefined, true)} value={child} onChange={(e) => setChild(e.target.value)}>
-                <option value="">كل الأبناء</option>{children.map((n) => <option key={n} value={n}>{n}</option>)}
+              <select aria-label={t("ws23.comm.11")} className={selectCls(undefined, true)} value={child} onChange={(e) => setChild(e.target.value)}>
+                <option value="">{t("ws23.comm.12")}</option>{children.map((n) => <option key={n} value={n}>{n}</option>)}
               </select>
             )}
-            <button type="button" aria-pressed={unreadOnly} onClick={() => setUnreadOnly(!unreadOnly)} className={`min-h-8 rounded-full border px-3 font-medium ${unreadOnly ? "border-primary bg-primary text-primary-foreground" : "bg-background hover:bg-muted"}`}>غير المقروء</button>
-            <button type="button" aria-pressed={allSchools} onClick={() => setAllSchools(!allSchools)} className={`min-h-8 rounded-full border px-3 font-medium ${allSchools ? "border-primary bg-primary text-primary-foreground" : "bg-background hover:bg-muted"}`}>كل مدارسي</button>
-            {(kind || child || unreadOnly || allSchools || q) && <button type="button" className="min-h-8 px-2 text-primary underline-offset-2 hover:underline" onClick={() => { setKind(""); setChild(""); setUnreadOnly(false); setAllSchools(false); setQ(""); }}>مسح</button>}
+            <button type="button" aria-pressed={unreadOnly} onClick={() => setUnreadOnly(!unreadOnly)} className={`min-h-8 rounded-full border px-3 font-medium ${unreadOnly ? "border-primary bg-primary text-primary-foreground" : "bg-background hover:bg-muted"}`}>{t("ws23.comm.13")}</button>
+            <button type="button" aria-pressed={allSchools} onClick={() => setAllSchools(!allSchools)} className={`min-h-8 rounded-full border px-3 font-medium ${allSchools ? "border-primary bg-primary text-primary-foreground" : "bg-background hover:bg-muted"}`}>{t("ws23.comm.14")}</button>
+            {(kind || child || unreadOnly || allSchools || q) && <button type="button" className="min-h-8 px-2 text-primary underline-offset-2 hover:underline" onClick={() => { setKind(""); setChild(""); setUnreadOnly(false); setAllSchools(false); setQ(""); }}>{t("ws23.comm.15")}</button>}
           </div>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto">
           {convs.isLoading ? <div className="p-3"><LoadingState /></div> : convs.error ? (
             <div className="space-y-2 p-3"><ErrorState message={arabicError(convs.error)} onRetry={() => convs.refetch()} /></div>
           ) : !list.length ? (
-            <div className="p-3"><EmptyState title={tab === "archive" ? "الأرشيف فارغ" : "لا توجد محادثات"} hint={canStart && tab !== "archive" ? "ابدأ محادثة جديدة من زر +" : undefined} /></div>
+            <div className="p-3"><EmptyState title={tab === "archive" ? t("ws23.comm.16") : t("ws23.comm.17")} hint={canStart && tab !== "archive" ? t("ws23.comm.18") : undefined} /></div>
           ) : (
             <ul className="divide-y">
               {list.map((c) => (
                 <li key={c["id"]}>
                   <button onClick={() => onSelect(c["id"])} aria-current={selected === c["id"] ? "true" : undefined} className={`relative flex w-full min-w-0 items-start gap-3 p-3 text-start transition-colors hover:bg-muted/60 focus-visible:bg-muted focus-visible:outline-none ${selected === c["id"] ? "bg-sidebar-accent before:absolute before:inset-y-2 before:right-0 before:w-1 before:rounded-l-full before:bg-primary" : ""}`}>
-                    <span aria-hidden className={`grid size-10 shrink-0 place-items-center rounded-full text-sm font-bold ${c["kind"] === "group" ? "bg-secondary text-secondary-foreground" : "bg-primary/10 text-primary"}`}>{String(c["title"] ?? "؟").trim().charAt(0)}</span>
+                    <span aria-hidden className={`grid size-10 shrink-0 place-items-center rounded-full text-sm font-bold ${c["kind"] === "group" ? "bg-secondary text-secondary-foreground" : "bg-primary/10 text-primary"}`}>{String(c["title"] ?? t("ws23.comm.19")).trim().charAt(0)}</span>
                     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className="flex w-full min-w-0 items-center gap-2">
                       <span className={`min-w-0 flex-1 truncate ${c["unread"] ? "font-bold" : "font-medium"}`}>{c["title"]}</span>
@@ -185,11 +188,11 @@ function Conversations({ ctx, tab, selected, onSelect }: { ctx: AppContext & { s
                       {KIND_LABEL[c["kind"]]}{c["student_name"] ? ` • ${c["student_name"]}` : ""}{allSchools && c["school_name"] ? ` • ${c["school_name"]}` : ""}
                     </span>
                     <span className="flex w-full min-w-0 items-center gap-2 text-xs">
-                      <span className="min-w-0 flex-1 truncate text-muted-foreground">{c["last_body"] ?? "لا رسائل بعد"}</span>
-                      {hasDraft(user.id, c["id"]) && selected !== c["id"] && <span className="shrink-0 rounded bg-accent px-1 text-[10px] text-accent-foreground">مسودة</span>}
-                      {c["muted"] && <BellOff className="size-3 shrink-0 text-muted-foreground" aria-label="مكتومة" />}
-                      {(c["archived"] || c["status"] === "archived") && <Archive className="size-3 shrink-0 text-muted-foreground" aria-label="مؤرشفة" />}
-                      {c["unread"] > 0 && <span className="shrink-0 rounded-full bg-primary px-1.5 text-[10px] font-bold leading-4 text-primary-foreground" aria-label={`${c["unread"]} غير مقروءة`}>{c["unread"]}</span>}
+                      <span className="min-w-0 flex-1 truncate text-muted-foreground">{c["last_body"] ?? t("ws23.comm.20")}</span>
+                      {hasDraft(user.id, c["id"]) && selected !== c["id"] && <span className="shrink-0 rounded bg-accent px-1 text-[10px] text-accent-foreground">{t("ws23.comm.21")}</span>}
+                      {c["muted"] && <BellOff className="size-3 shrink-0 text-muted-foreground" aria-label={t("ws23.comm.22")} />}
+                      {(c["archived"] || c["status"] === "archived") && <Archive className="size-3 shrink-0 text-muted-foreground" aria-label={t("ws23.comm.23")} />}
+                      {c["unread"] > 0 && <span className="shrink-0 rounded-full bg-primary px-1.5 text-[10px] font-bold leading-4 text-primary-foreground" aria-label={t("ws23.comm.24", { p0: c["unread"] })}>{c["unread"]}</span>}
                     </span>
                     </span>
                   </button>
@@ -199,7 +202,7 @@ function Conversations({ ctx, tab, selected, onSelect }: { ctx: AppContext & { s
           )}
           {q.trim().length >= 2 && !!hits.data?.length && (
             <div className="border-t p-3 text-xs">
-              <p className="mb-1 font-semibold">رسائل مطابقة</p>
+              <p className="mb-1 font-semibold">{t("ws23.comm.25")}</p>
               <ul className="space-y-1">{hits.data.slice(0, 10).map((h) => <li key={h["message_id"]}><button className="w-full truncate text-start hover:underline" onClick={() => onSelect(h["conversation_id"])}>{h["conv_title"]} — {h["sender_name"]}: {h["body"]}</button></li>)}</ul>
             </div>
           )}
@@ -208,8 +211,8 @@ function Conversations({ ctx, tab, selected, onSelect }: { ctx: AppContext & { s
       <section className={`min-h-0 min-w-0 ${selected ? "flex flex-col" : "hidden md:flex md:flex-col"}`}>
         {current ? <Thread key={current["id"]} conv={current} onBack={() => onSelect(undefined)} onChanged={refresh} />
           : selected && convs.isLoading ? <LoadingState />
-          : selected ? <div className="p-6"><EmptyState title="المحادثة غير متاحة" hint="ربما أُزلت منها أو لم تعد العلاقة سارية." /><Button className="mt-2 md:hidden" size="sm" onClick={() => onSelect(undefined)}>رجوع</Button></div>
-          : <div className="flex flex-1 flex-col items-center justify-center gap-2 bg-muted/30 p-6 text-center text-sm text-muted-foreground"><MessagesSquare className="size-10 opacity-40" />اختر محادثة من القائمة لعرض الرسائل</div>}
+          : selected ? <div className="p-6"><EmptyState title={t("ws23.comm.26")} hint={t("ws23.comm.27")} /><Button className="mt-2 md:hidden" size="sm" onClick={() => onSelect(undefined)}>{t("ws23.comm.28")}</Button></div>
+          : <div className="flex flex-1 flex-col items-center justify-center gap-2 bg-muted/30 p-6 text-center text-sm text-muted-foreground"><MessagesSquare className="size-10 opacity-40" />{t("ws23.comm.29")}</div>}
       </section>
       <NewChatDialog ctx={ctx} open={newOpen} onOpenChange={setNewOpen} onCreated={(id) => { setNewOpen(false); refresh(); onSelect(id); }} />
     </div>

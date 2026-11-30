@@ -6,9 +6,12 @@ import { Button } from "@/components/ui/button";
 import { arabicError } from "@/lib/session";
 import { GENERAL_NOTIFICATIONS_FILTER } from "@/lib/notification-filter";
 
-export const Route = createFileRoute("/_authenticated/app/notifications")({ component: Page, head: () => ({ meta: [{ title: "الإشعارات — ركاز" }, { name: "description", content: "إشعارات المدرسة داخل ركاز." }, { property: "og:title", content: "الإشعارات — ركاز" }, { property: "og:description", content: "إشعارات المدرسة داخل ركاز." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }) });
+import { useT, tr } from "@/i18n";
+import { fmtDateTime } from "@/i18n/ws23";
+export const Route = createFileRoute("/_authenticated/app/notifications")({ component: Page, head: () => ({ meta: [{ title: tr("ws23.notif.1") }, { name: "description", content: tr("ws23.notif.2") }, { property: "og:title", content: tr("ws23.notif.1") }, { property: "og:description", content: tr("ws23.notif.2") }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }) });
 
 function Page() {
+  const t = useT();
   const qc = useQueryClient();
   const navigate = useNavigate();
   const q = useQuery({
@@ -28,9 +31,9 @@ function Page() {
   const unread = q.data?.filter((n) => !n["read_at"]).length ?? 0;
   return (
     <>
-      <PageHeader title="الإشعارات" />
-      {unread > 0 && <Button variant="outline" size="sm" className="mb-4" onClick={() => markRead((q.data ?? []).filter((n) => !n["read_at"]).map((n) => n["id"]))}>تعليم الكل كمقروء ({unread})</Button>}
-      {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} /> : !q.data?.length ? <EmptyState title="لا توجد إشعارات" /> : (
+      <PageHeader title={t("ws23.notif.3")} />
+      {unread > 0 && <Button variant="outline" size="sm" className="mb-4" onClick={() => markRead((q.data ?? []).filter((n) => !n["read_at"]).map((n) => n["id"]))}>{t("ws23.notif.4")}{unread})</Button>}
+      {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} /> : !q.data?.length ? <EmptyState title={t("ws23.notif.5")} /> : (
         <ul className="space-y-2">
           {q.data.map((n) => (
             <li key={n["id"]}>
@@ -43,10 +46,10 @@ function Page() {
               >
                 <div className="flex items-center justify-between gap-2">
                   <p className="font-semibold">{n["title"]}</p>
-                  {!n["read_at"] && <span className="size-2 rounded-full bg-primary" aria-label="غير مقروء" />}
+                  {!n["read_at"] && <span className="size-2 rounded-full bg-primary" aria-label={t("ws23.notif.6")} />}
                 </div>
                 {n["body"] && <p className="mt-1 text-sm text-muted-foreground">{n["body"]}</p>}
-                <p className="mt-1 text-xs text-muted-foreground">{new Date(n["created_at"]).toLocaleString("ar")}</p>
+                <p className="mt-1 text-xs text-muted-foreground">{fmtDateTime(n["created_at"])}</p>
               </button>
             </li>
           ))}
