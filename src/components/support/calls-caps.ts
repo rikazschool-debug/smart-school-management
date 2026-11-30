@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { trLabels } from "@/i18n";
 import { supabase } from "@/integrations/supabase/client";
 
 export type MqSection = "live" | "calls" | "followups" | "reports" | "settings";
@@ -11,7 +12,7 @@ export function useMqCaps(orgId: string | null) {
   return useQuery({ queryKey: ["mq-caps", orgId], enabled: !!orgId, staleTime: 60_000, queryFn: async () => (await rpc("mq_caps", { _org: orgId })) as MqCaps });
 }
 
-export const MQ_LABEL: Record<MqSection, string> = { live: "لوحة الاتصال", calls: "المكالمات", followups: "المتابعات", reports: "تقارير الاتصال", settings: "إعدادات Maqsam" };
+export const MQ_LABEL: Record<MqSection, string> = trLabels({ live: "لوحة الاتصال", calls: "المكالمات", followups: "المتابعات", reports: "تقارير الاتصال", settings: "إعدادات Maqsam" });
 export function mqSections(c: MqCaps): MqSection[] {
   if (!c.enabled) return c.owner ? ["settings"] : [];
   return ["live", "calls", "followups", ...(c.export ? (["reports"] as const) : []), ...(c.owner ? (["settings"] as const) : [])];

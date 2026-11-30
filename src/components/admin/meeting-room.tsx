@@ -13,6 +13,7 @@ import { ErrorState, LoadingState } from "@/components/states";
 import { Pill } from "@/components/admin/shared";
 import { meetingAction, meetingBeat, meetingToken } from "@/lib/meeting-live.functions";
 import { arabicError } from "@/lib/session";
+import { tl, tr } from "@/i18n";
 
 type Person = {
   user_id: string; full_name: string; school_name: string | null; is_host: boolean; rsvp: string | null; uid: number | null; present: boolean;
@@ -26,10 +27,10 @@ const proxy = () => typeof window !== "undefined" && new URLSearchParams(window.
 
 const micError = (e: unknown) => {
   const s = String((e as { code?: string; message?: string })?.code ?? "") + " " + String((e as Error)?.message ?? e);
-  if (/PERMISSION_DENIED|NotAllowed/i.test(s)) return "رُفض إذن الميكروفون. اسمح به من إعدادات المتصفح (رمز القفل بجانب العنوان) ثم أعد المحاولة.";
-  if (/NOT_FOUND|NotFound|DEVICE_NOT_FOUND/i.test(s)) return "لا يوجد ميكروفون متاح على هذا الجهاز.";
-  if (/NotReadable|in use|TrackStart/i.test(s)) return "الميكروفون مستخدم في تطبيق آخر. أغلقه ثم أعد المحاولة.";
-  return "تعذّر تشغيل الميكروفون. أعد المحاولة.";
+  if (/PERMISSION_DENIED|NotAllowed/i.test(s)) return tl("رُفض إذن الميكروفون. اسمح به من إعدادات المتصفح (رمز القفل بجانب العنوان) ثم أعد المحاولة.");
+  if (/NOT_FOUND|NotFound|DEVICE_NOT_FOUND/i.test(s)) return tl("لا يوجد ميكروفون متاح على هذا الجهاز.");
+  if (/NotReadable|in use|TrackStart/i.test(s)) return tl("الميكروفون مستخدم في تطبيق آخر. أغلقه ثم أعد المحاولة.");
+  return tl("تعذّر تشغيل الميكروفون. أعد المحاولة.");
 };
 
 /** Virtual meeting room: group audio + one screen share at a time. Access, roles and moderation are decided by the database; Agora carries media only. */
@@ -122,7 +123,7 @@ export function MeetingRoom({ meetingId, onExit }: { meetingId: string; onExit: 
         // provider-side enforcement (ban rule after removal, suspension or end) disconnects the client
         if (cur === "DISCONNECTED" && reason && /BANNED/.test(String(reason))) {
           (window as unknown as { __rikazKick?: string }).__rikazKick = String(reason);
-          void teardown(String(reason) === "CHANNEL_BANNED" ? "أُغلق الاجتماع للجميع." : "أوقف المضيف أو النظام وصولك إلى الاجتماع.", false);
+          void teardown(String(reason) === "CHANNEL_BANNED" ? tl("أُغلق الاجتماع للجميع.") : tl("أوقف المضيف أو النظام وصولك إلى الاجتماع."), false);
         }
       });
       c.on("user-published", async (u: IAgoraRTCRemoteUser, kind) => {
@@ -139,7 +140,7 @@ export function MeetingRoom({ meetingId, onExit }: { meetingId: string; onExit: 
         try { const r = await tokenFn({ data: { id: meetingId, kind: "renew" } }); await c.renewToken(r.token); }
         catch (e) { void teardown(arabicError(e), true); }
       });
-      c.on("token-privilege-did-expire", () => void teardown("انتهت صلاحية الدخول ولم تُجدّد.", true));
+      c.on("token-privilege-did-expire", () => void teardown(tl("انتهت صلاحية الدخول ولم تُجدّد."), true));
       await c.join(t.appId, t.channel, t.token, t.uid);
       // join muted: the microphone track is prepared but not published until the user unmutes
       try { mic.current = await A.createMicrophoneAudioTrack(deviceId ? { microphoneId: deviceId } : {}); } catch (e) { toast.error(micError(e)); }
@@ -156,14 +157,14 @@ export function MeetingRoom({ meetingId, onExit }: { meetingId: string; onExit: 
   async function toggleMic() {
     const c = client.current; if (!c) return;
     const me = roster.data?.people.find((p) => p.user_id === roster.data?.me.user_id);
-    if (!micOn && me?.host_muted) return void toast.error("كتمك المضيف. انتظر طلبه بتشغيل الميكروفون.");
+    if (!micOn && me?.host_muted) return void toast.error(tl("كتمك المضيف. انتظر طلبه بتشغيل الميكروفون."));
     try {
       if (!mic.current) mic.current = await agora.current!.createMicrophoneAudioTrack();
       if (!micOn) {
         if (!micPublished.current) {
           // a mute lifted by the host needs a fresh token carrying the publish-audio privilege
           const r = await tokenFn({ data: { id: meetingId, kind: "renew" } }); await c.renewToken(r.token);
-          if (!r.publishAudio) return void toast.error("لا يسمح لك المضيف بالتحدث الآن");
+          if (!r.publishAudio) return void toast.error(tl("لا يسمح لك المضيف بالتحدث الآن"));
           await c.publish(mic.current); micPublished.current = true;
         }
         await mic.current.setMuted(false); setMicOn(true);
@@ -182,7 +183,7 @@ export function MeetingRoom({ meetingId, onExit }: { meetingId: string; onExit: 
   }, [sharing]);
 
   async function startShare() {
-    if (!navigator.mediaDevices?.getDisplayMedia) return void toast.error("هذا المتصفح لا يدعم مشاركة الشاشة");
+    if (!navigator.mediaDevices?.getDisplayMedia) return void toast.error(tl("هذا المتصفح لا يدعم مشاركة الشاشة"));
     try {
       await actionFn({ data: { id: meetingId, action: "share_start" } });
       const A = agora.current!;
@@ -191,7 +192,7 @@ export function MeetingRoom({ meetingId, onExit }: { meetingId: string; onExit: 
       catch (e) {
         await actionFn({ data: { id: meetingId, action: "share_stop" } }).catch(() => undefined);
         const s = String((e as Error)?.message ?? e);
-        return void toast.error(/PERMISSION_DENIED|NotAllowed|denied/i.test(s) ? "أُلغي اختيار الشاشة أو رُفض الإذن. أعد المحاولة عند الجاهزية." : "تعذّر بدء مشاركة الشاشة");
+        return void toast.error(/PERMISSION_DENIED|NotAllowed|denied/i.test(s) ? tl("أُلغي اختيار الشاشة أو رُفض الإذن. أعد المحاولة عند الجاهزية.") : tl("تعذّر بدء مشاركة الشاشة"));
       }
       const list = Array.isArray(tracks) ? tracks : [tracks];
       screenTracks.current = list;
@@ -204,7 +205,7 @@ export function MeetingRoom({ meetingId, onExit }: { meetingId: string; onExit: 
       await sc.join(t.appId, t.channel, t.token, t.uid);
       await sc.publish(list);
       setSharing(true);
-      if (Array.isArray(tracks) === false && shareAudio) toast.message("لم يوفّر المتصفح صوت التبويب؛ تُشارك الصورة فقط.");
+      if (Array.isArray(tracks) === false && shareAudio) toast.message(tl("لم يوفّر المتصفح صوت التبويب؛ تُشارك الصورة فقط."));
     } catch (e) { toast.error(arabicError(e)); await stopScreen(true); }
   }
 
@@ -218,22 +219,22 @@ export function MeetingRoom({ meetingId, onExit }: { meetingId: string; onExit: 
   const me = data?.people.find((p) => p.user_id === data.me.user_id);
   useEffect(() => {
     if (phase !== "in" || !data) return;
-    if (data.meeting.live_status === "ended") void teardown("أنهى المضيف الاجتماع للجميع.", false);
-    else if (me?.banned) void teardown("أزالك المضيف من الاجتماع.", false);
-    if (me?.host_muted && micOn && mic.current) { void mic.current.setMuted(true); setMicOn(false); toast.message("كتمك المضيف"); }
+    if (data.meeting.live_status === "ended") void teardown(tl("أنهى المضيف الاجتماع للجميع."), false);
+    else if (me?.banned) void teardown(tl("أزالك المضيف من الاجتماع."), false);
+    if (me?.host_muted && micOn && mic.current) { void mic.current.setMuted(true); setMicOn(false); toast.message(tl("كتمك المضيف")); }
     if (me?.host_muted && micPublished.current && client.current && mic.current) { void client.current.unpublish(mic.current); micPublished.current = false; }
-    if (sharing && data.meeting.screen_sharer !== data.me.user_id) { void stopScreen(false); toast.message("أُوقفت مشاركة شاشتك"); }
+    if (sharing && data.meeting.screen_sharer !== data.me.user_id) { void stopScreen(false); toast.message(tl("أُوقفت مشاركة شاشتك")); }
   }, [data, me, phase, micOn, sharing, stopScreen, teardown]);
 
   useEffect(() => {
-    if (phase === "in" && roster.error) void teardown("أزالك المضيف من الاجتماع أو لم يعد لديك وصول إليه.", false);
+    if (phase === "in" && roster.error) void teardown(tl("أزالك المضيف من الاجتماع أو لم يعد لديك وصول إليه."), false);
   }, [phase, roster.error, teardown]);
 
   // heartbeat keeps attendance accurate and enforces removal/suspension on the provider side
   useEffect(() => {
     if (phase !== "in") return;
     const t = setInterval(async () => {
-      try { const b = await beatFn({ data: { id: meetingId } }); if (!b.ok) void teardown(b.reason === "ended" ? "انتهى الاجتماع." : "أزالك المضيف من الاجتماع أو لم يعد لديك وصول إليه.", false); }
+      try { const b = await beatFn({ data: { id: meetingId } }); if (!b.ok) void teardown(b.reason === "ended" ? tl("انتهى الاجتماع.") : tl("أزالك المضيف من الاجتماع أو لم يعد لديك وصول إليه."), false); }
       catch { /* network blip: Agora reconnects on its own; the next beat retries */ }
     }, 15000);
     return () => clearInterval(t);
@@ -242,9 +243,9 @@ export function MeetingRoom({ meetingId, onExit }: { meetingId: string; onExit: 
   if (roster.isLoading) return <LoadingState />;
   if (phase === "left" && (roster.error || !data)) return (
     <div className="space-y-3 rounded-xl border bg-card p-6 text-center">
-      <p className="font-semibold">غادرت الاجتماع</p>
+      <p className="font-semibold">{tl("غادرت الاجتماع")}</p>
       {leftReason && <p className="text-sm text-muted-foreground">{leftReason}</p>}
-      <Button variant="outline" onClick={onExit}>رجوع إلى التفاصيل</Button>
+      <Button variant="outline" onClick={onExit}>{tl("رجوع إلى التفاصيل")}</Button>
     </div>
   );
   if (roster.error) return <ErrorState message={arabicError(roster.error)} onRetry={() => roster.refetch()} />;
@@ -258,28 +259,28 @@ export function MeetingRoom({ meetingId, onExit }: { meetingId: string; onExit: 
 
   if (phase === "left") return (
     <div className="space-y-3 rounded-xl border bg-card p-6 text-center">
-      <p className="font-semibold">غادرت الاجتماع</p>
+      <p className="font-semibold">{tl("غادرت الاجتماع")}</p>
       {leftReason && <p className="text-sm text-muted-foreground">{leftReason}</p>}
       <div className="flex justify-center gap-2">
-        {data.meeting.live_status === "live" && !me?.banned && !leftReason && <Button onClick={() => setPhase("check")}>العودة إلى الاجتماع</Button>}
-        <Button variant="outline" onClick={onExit}>رجوع إلى التفاصيل</Button>
+        {data.meeting.live_status === "live" && !me?.banned && !leftReason && <Button onClick={() => setPhase("check")}>{tl("العودة إلى الاجتماع")}</Button>}
+        <Button variant="outline" onClick={onExit}>{tl("رجوع إلى التفاصيل")}</Button>
       </div>
     </div>
   );
   if (phase !== "in") return <PreJoin busy={phase === "joining"} live={data.meeting.live_status === "live"} host={host} onStart={() => act("start")} onJoin={join} onExit={onExit} />;
 
-  const connLabel: Record<string, string> = { CONNECTED: "متصل", CONNECTING: "جارٍ الاتصال…", RECONNECTING: "انقطع الاتصال — جارٍ إعادة الاتصال…", DISCONNECTING: "جارٍ قطع الاتصال", DISCONNECTED: "غير متصل" };
+  const connLabel: Record<string, string> = { CONNECTED: tl("متصل"), CONNECTING: tl("جارٍ الاتصال…"), RECONNECTING: tl("انقطع الاتصال — جارٍ إعادة الاتصال…"), DISCONNECTING: tl("جارٍ قطع الاتصال"), DISCONNECTED: tl("غير متصل") };
   return (
     <div className="space-y-3" data-testid="room">
       <div className="flex flex-wrap items-center gap-2 rounded-xl border bg-card p-3">
         <p className="font-semibold">{data.meeting.title}</p>
         <Pill tone={conn === "CONNECTED" ? "ok" : "warn"}>{connLabel[conn] ?? conn}</Pill>
-        {host && <Pill tone="ok">أنت المضيف</Pill>}
-        <span className="ms-auto text-xs text-muted-foreground">الكاميرا والتسجيل غير متاحين في هذه الاجتماعات</span>
+        {host && <Pill tone="ok">{tl("أنت المضيف")}</Pill>}
+        <span className="ms-auto text-xs text-muted-foreground">{tl("الكاميرا والتسجيل غير متاحين في هذه الاجتماعات")}</span>
       </div>
       {me?.mic_req_at && !micOn && (
         <div className="flex flex-wrap items-center gap-2 rounded-lg bg-accent p-3 text-sm" role="status">
-          يطلب المضيف تشغيل الميكروفون. <Button size="sm" onClick={toggleMic}>تشغيل الميكروفون</Button><Button size="sm" variant="ghost" onClick={() => act("ack_mic")}>تجاهل</Button>
+          {tl("يطلب المضيف تشغيل الميكروفون.")} <Button size="sm" onClick={toggleMic}>{tl("تشغيل الميكروفون")}</Button><Button size="sm" variant="ghost" onClick={() => act("ack_mic")}>{tl("تجاهل")}</Button>
         </div>
       )}
       <div className="grid gap-3 lg:grid-cols-[1fr_320px]">
@@ -288,61 +289,61 @@ export function MeetingRoom({ meetingId, onExit }: { meetingId: string; onExit: 
             {remoteScreen ? (
               <>
                 <div ref={screenBox} className="h-[min(60vh,560px)] w-full" data-testid="screen-view" />
-                <div className="absolute start-2 top-2 flex items-center gap-2 rounded-md bg-card/90 px-2 py-1 text-xs">شاشة {byUid.get(remoteScreen - SCREEN_OFFSET)?.full_name ?? "مشارك"}
-                  <button aria-label="تكبير الشاشة" className="rounded p-1 hover:bg-muted" onClick={() => screenBox.current?.requestFullscreen?.()}><Maximize2 className="size-4" /></button>
+                <div className="absolute start-2 top-2 flex items-center gap-2 rounded-md bg-card/90 px-2 py-1 text-xs">{tr("شاشة {n}", { n: byUid.get(remoteScreen - SCREEN_OFFSET)?.full_name ?? tl("مشارك") })}
+                  <button aria-label={tl("تكبير الشاشة")} className="rounded p-1 hover:bg-muted" onClick={() => screenBox.current?.requestFullscreen?.()}><Maximize2 className="size-4" /></button>
                 </div>
               </>
             ) : sharing ? (
               <>
                 <div ref={localBox} className="h-[min(60vh,560px)] w-full" data-testid="my-screen-preview" />
-                <div className="absolute start-2 top-2 rounded-md bg-card/90 px-2 py-1 text-xs">معاينة شاشتك — يراها جميع المشاركين</div>
+                <div className="absolute start-2 top-2 rounded-md bg-card/90 px-2 py-1 text-xs">{tl("معاينة شاشتك — يراها جميع المشاركين")}</div>
               </>
             )
-              : <p className="text-sm text-muted-foreground">{sharer ? `يبدأ ${sharer.full_name} مشاركة الشاشة…` : "لا توجد شاشة مشتركة الآن."}</p>}
+              : <p className="text-sm text-muted-foreground">{sharer ? tr("يبدأ {n} مشاركة الشاشة…", { n: sharer.full_name }) : tl("لا توجد شاشة مشتركة الآن.")}</p>}
           </div>
           <div className="flex flex-wrap items-center justify-center gap-2 rounded-xl border bg-card p-3">
-            <Button size="lg" variant={micOn ? "default" : "outline"} onClick={toggleMic} aria-pressed={micOn} className="min-h-12">{micOn ? <Mic className="size-5" /> : <MicOff className="size-5" />}{micOn ? "كتم" : "تشغيل الميكروفون"}</Button>
-            {!host && <Button size="lg" variant={me?.hand_at ? "default" : "outline"} className="min-h-12" onClick={() => act(me?.hand_at ? "lower" : "hand")}><Hand className="size-5" />{me?.hand_at ? "خفض اليد" : "رفع اليد"}</Button>}
+            <Button size="lg" variant={micOn ? "default" : "outline"} onClick={toggleMic} aria-pressed={micOn} className="min-h-12">{micOn ? <Mic className="size-5" /> : <MicOff className="size-5" />}{micOn ? tl("كتم") : tl("تشغيل الميكروفون")}</Button>
+            {!host && <Button size="lg" variant={me?.hand_at ? "default" : "outline"} className="min-h-12" onClick={() => act(me?.hand_at ? "lower" : "hand")}><Hand className="size-5" />{me?.hand_at ? tl("خفض اليد") : tl("رفع اليد")}</Button>}
             {canShareScreen ? (
-              sharing ? <Button size="lg" variant="outline" className="min-h-12" onClick={() => stopScreen(true)}><MonitorX className="size-5" />إيقاف المشاركة</Button>
+              sharing ? <Button size="lg" variant="outline" className="min-h-12" onClick={() => stopScreen(true)}><MonitorX className="size-5" />{tl("إيقاف المشاركة")}</Button>
                 : mayShare ? <>
-                  <Button size="lg" variant="outline" className="min-h-12" disabled={!!sharer && sharer.user_id !== data.me.user_id} onClick={startShare}><MonitorUp className="size-5" />مشاركة الشاشة</Button>
-                  <label className="flex items-center gap-1 text-xs"><input type="checkbox" checked={shareAudio} onChange={(e) => setShareAudio(e.target.checked)} />مع صوت التبويب (حسب دعم المتصفح)</label>
+                  <Button size="lg" variant="outline" className="min-h-12" disabled={!!sharer && sharer.user_id !== data.me.user_id} onClick={startShare}><MonitorUp className="size-5" />{tl("مشاركة الشاشة")}</Button>
+                  <label className="flex items-center gap-1 text-xs"><input type="checkbox" checked={shareAudio} onChange={(e) => setShareAudio(e.target.checked)} />{tl("مع صوت التبويب (حسب دعم المتصفح)")}</label>
                 </>
-                : <Button size="lg" variant="outline" className="min-h-12" disabled={!!me?.share_req_at} onClick={() => act("request_share")}><MonitorUp className="size-5" />{me?.share_req_at ? "طُلب الإذن" : "طلب مشاركة الشاشة"}</Button>
-            ) : <span className="text-xs text-muted-foreground">مشاركة الشاشة غير مدعومة في متصفح هذا الجهاز؛ يمكنك الاستماع والمشاهدة.</span>}
-            <Button size="lg" variant="outline" className="min-h-12" onClick={() => setShowPeople((v) => !v)}><Users className="size-5" />المشاركون</Button>
-            <Button size="lg" variant="outline" className="min-h-12" onClick={() => teardown(null, true)}><PhoneOff className="size-5" />مغادرة</Button>
-            {host && <Button size="lg" variant="destructive" className="min-h-12" onClick={async () => { if (await ask("إنهاء الاجتماع للجميع؟ ستُغلق الاتصالات لكل المشاركين.")) { await act("end"); void teardown("أنهيت الاجتماع للجميع.", false); } }}>إنهاء للجميع</Button>}
+                : <Button size="lg" variant="outline" className="min-h-12" disabled={!!me?.share_req_at} onClick={() => act("request_share")}><MonitorUp className="size-5" />{me?.share_req_at ? tl("طُلب الإذن") : tl("طلب مشاركة الشاشة")}</Button>
+            ) : <span className="text-xs text-muted-foreground">{tl("مشاركة الشاشة غير مدعومة في متصفح هذا الجهاز؛ يمكنك الاستماع والمشاهدة.")}</span>}
+            <Button size="lg" variant="outline" className="min-h-12" onClick={() => setShowPeople((v) => !v)}><Users className="size-5" />{tl("المشاركون")}</Button>
+            <Button size="lg" variant="outline" className="min-h-12" onClick={() => teardown(null, true)}><PhoneOff className="size-5" />{tl("مغادرة")}</Button>
+            {host && <Button size="lg" variant="destructive" className="min-h-12" onClick={async () => { if (await ask(tl("إنهاء الاجتماع للجميع؟ ستُغلق الاتصالات لكل المشاركين."))) { await act("end"); void teardown(tl("أنهيت الاجتماع للجميع."), false); } }}>{tl("إنهاء للجميع")}</Button>}
           </div>
         </div>
         {showPeople && (
-          <aside className="space-y-2 rounded-xl border bg-card p-3" aria-label="المشاركون">
-            <p className="font-semibold">المشاركون ({data.people.filter((p) => p.present).length} حاضر من {data.people.length})</p>
+          <aside className="space-y-2 rounded-xl border bg-card p-3" aria-label={tl("المشاركون")}>
+            <p className="font-semibold">{tr("المشاركون ({a} حاضر من {b})", { a: data.people.filter((p) => p.present).length, b: data.people.length })}</p>
             <ul className="space-y-2 text-sm">
               {data.people.map((p) => (
                 <li key={p.user_id} className="rounded-lg border p-2" data-testid={`person-${p.full_name}`}>
                   <div className="flex flex-wrap items-center gap-1">
                     <span className={`size-2 rounded-full ${p.present ? "bg-primary" : "bg-muted-foreground/40"}`} aria-hidden />
                     <b>{p.full_name}</b>
-                    {p.is_host && <Pill tone="ok">المضيف</Pill>}
-                    {p.uid != null && speaking.has(p.uid) && p.present && <Pill tone="warn">يتحدث</Pill>}
-                    {p.host_muted && <Pill tone="bad">مكتوم من المضيف</Pill>}
-                    {p.hand_at && <Pill tone="warn">✋ رفع يده</Pill>}
-                    {data.meeting.screen_sharer === p.user_id && <Pill tone="ok">يشارك الشاشة</Pill>}
-                    {p.banned && <Pill tone="bad">مُزال</Pill>}
+                    {p.is_host && <Pill tone="ok">{tl("المضيف")}</Pill>}
+                    {p.uid != null && speaking.has(p.uid) && p.present && <Pill tone="warn">{tl("يتحدث")}</Pill>}
+                    {p.host_muted && <Pill tone="bad">{tl("مكتوم من المضيف")}</Pill>}
+                    {p.hand_at && <Pill tone="warn">{tl("✋ رفع يده")}</Pill>}
+                    {data.meeting.screen_sharer === p.user_id && <Pill tone="ok">{tl("يشارك الشاشة")}</Pill>}
+                    {p.banned && <Pill tone="bad">{tl("مُزال")}</Pill>}
                   </div>
-                  <p className="text-xs text-muted-foreground">{p.school_name ?? ""}{p.present ? " · حاضر" : " · غير متصل"}</p>
+                  <p className="text-xs text-muted-foreground">{p.school_name ?? ""}{p.present ? tl(" · حاضر") : tl(" · غير متصل")}</p>
                   {host && !p.is_host && (
                     <div className="mt-1 flex flex-wrap gap-1">
-                      {p.share_req_at && !p.can_share && <Button size="sm" onClick={() => act("grant_share", p.user_id)}>السماح بمشاركة الشاشة</Button>}
-                      {!p.share_req_at && !p.can_share && !p.banned && <Button size="sm" variant="outline" onClick={() => act("grant_share", p.user_id)}>منح إذن الشاشة</Button>}
-                      {p.can_share && <Button size="sm" variant="outline" onClick={() => act("revoke_share", p.user_id)}>سحب إذن الشاشة</Button>}
-                      {data.meeting.screen_sharer === p.user_id && <Button size="sm" variant="outline" onClick={() => act("stop_share", p.user_id)}>إيقاف شاشته</Button>}
-                      {!p.banned && (p.host_muted ? <Button size="sm" variant="outline" onClick={() => act("ask_unmute", p.user_id)}>طلب تشغيل الميكروفون</Button>
-                        : <Button size="sm" variant="outline" onClick={() => act("mute", p.user_id)}>كتم</Button>)}
-                      {p.banned ? <Button size="sm" variant="outline" onClick={() => act("allow_back", p.user_id)}>السماح بالعودة</Button>
-                        : <Button size="sm" variant="ghost" className="text-destructive" onClick={async () => { if (await ask(`إزالة ${p.full_name} من الاجتماع ومنع عودته؟`)) act("remove", p.user_id); }}>إزالة</Button>}
+                      {p.share_req_at && !p.can_share && <Button size="sm" onClick={() => act("grant_share", p.user_id)}>{tl("السماح بمشاركة الشاشة")}</Button>}
+                      {!p.share_req_at && !p.can_share && !p.banned && <Button size="sm" variant="outline" onClick={() => act("grant_share", p.user_id)}>{tl("منح إذن الشاشة")}</Button>}
+                      {p.can_share && <Button size="sm" variant="outline" onClick={() => act("revoke_share", p.user_id)}>{tl("سحب إذن الشاشة")}</Button>}
+                      {data.meeting.screen_sharer === p.user_id && <Button size="sm" variant="outline" onClick={() => act("stop_share", p.user_id)}>{tl("إيقاف شاشته")}</Button>}
+                      {!p.banned && (p.host_muted ? <Button size="sm" variant="outline" onClick={() => act("ask_unmute", p.user_id)}>{tl("طلب تشغيل الميكروفون")}</Button>
+                        : <Button size="sm" variant="outline" onClick={() => act("mute", p.user_id)}>{tl("كتم")}</Button>)}
+                      {p.banned ? <Button size="sm" variant="outline" onClick={() => act("allow_back", p.user_id)}>{tl("السماح بالعودة")}</Button>
+                        : <Button size="sm" variant="ghost" className="text-destructive" onClick={async () => { if (await ask(tr("إزالة {n} من الاجتماع ومنع عودته؟", { n: p.full_name }))) act("remove", p.user_id); }}>{tl("إزالة")}</Button>}
                     </div>
                   )}
                 </li>
@@ -381,24 +382,24 @@ function PreJoin({ busy, live, host, onStart, onJoin, onExit }: { busy: boolean;
   }
   return (
     <div className="mx-auto max-w-xl space-y-4 rounded-xl border bg-card p-5">
-      <h2 className="text-lg font-semibold">قبل الانضمام</h2>
-      <p className="text-sm text-muted-foreground">تنضم بميكروفون مكتوم؛ لا يُشغَّل الصوت ولا الشاشة إلا بضغطك.</p>
+      <h2 className="text-lg font-semibold">{tl("قبل الانضمام")}</h2>
+      <p className="text-sm text-muted-foreground">{tl("تنضم بميكروفون مكتوم؛ لا يُشغَّل الصوت ولا الشاشة إلا بضغطك.")}</p>
       <div className="space-y-2">
-        <Button variant="outline" onClick={test}>{testing ? "إعادة فحص الميكروفون" : "فحص الميكروفون"}</Button>
+        <Button variant="outline" onClick={test}>{testing ? tl("إعادة فحص الميكروفون") : tl("فحص الميكروفون")}</Button>
         {devices.length > 1 && (
-          <select aria-label="الميكروفون" className={selectCls("w-full")} value={device} onChange={(e) => { setDevice(e.target.value); stop(); }}>
-            <option value="">الافتراضي</option>{devices.map((d) => <option key={d.deviceId} value={d.deviceId}>{d.label || "ميكروفون"}</option>)}
+          <select aria-label={tl("الميكروفون")} className={selectCls("w-full")} value={device} onChange={(e) => { setDevice(e.target.value); stop(); }}>
+            <option value="">{tl("الافتراضي")}</option>{devices.map((d) => <option key={d.deviceId} value={d.deviceId}>{d.label || tl("ميكروفون")}</option>)}
           </select>
         )}
-        {testing && <div className="h-2 overflow-hidden rounded bg-muted" aria-label="مستوى الصوت"><div className="h-full bg-primary transition-all" style={{ width: `${Math.min(100, level * 100)}%` }} /></div>}
-        {testing && <p className="text-xs text-muted-foreground">تحدّث وراقب المؤشر.</p>}
-        {err && <div className="rounded-lg bg-destructive/10 p-2 text-sm text-destructive" role="alert">{err} <Button size="sm" variant="ghost" onClick={test}>إعادة المحاولة</Button></div>}
+        {testing && <div className="h-2 overflow-hidden rounded bg-muted" aria-label={tl("مستوى الصوت")}><div className="h-full bg-primary transition-all" style={{ width: `${Math.min(100, level * 100)}%` }} /></div>}
+        {testing && <p className="text-xs text-muted-foreground">{tl("تحدّث وراقب المؤشر.")}</p>}
+        {err && <div className="rounded-lg bg-destructive/10 p-2 text-sm text-destructive" role="alert">{err} <Button size="sm" variant="ghost" onClick={test}>{tl("إعادة المحاولة")}</Button></div>}
       </div>
       <div className="flex flex-wrap gap-2">
-        {live ? <Button disabled={busy} onClick={() => { stop(); onJoin(device || null); }}>{busy ? "جارٍ الانضمام…" : "انضمام"}</Button>
-          : host ? <Button disabled={busy} onClick={() => onStart()}>بدء الاجتماع</Button>
-          : <p className="text-sm text-muted-foreground">لم يبدأ المضيف الاجتماع بعد. تتحدث هذه الصفحة تلقائيًا عند البدء.</p>}
-        <Button variant="ghost" onClick={() => { stop(); onExit(); }}>رجوع</Button>
+        {live ? <Button disabled={busy} onClick={() => { stop(); onJoin(device || null); }}>{busy ? tl("جارٍ الانضمام…") : tl("انضمام")}</Button>
+          : host ? <Button disabled={busy} onClick={() => onStart()}>{tl("بدء الاجتماع")}</Button>
+          : <p className="text-sm text-muted-foreground">{tl("لم يبدأ المضيف الاجتماع بعد. تتحدث هذه الصفحة تلقائيًا عند البدء.")}</p>}
+        <Button variant="ghost" onClick={() => { stop(); onExit(); }}>{tl("رجوع")}</Button>
       </div>
     </div>
   );

@@ -7,3 +7,4 @@ registerDict("ar", ar);
 registerDict("en", en);
 registerDict("en", shellEn);
 import "./ws23";
+import "./ws29";
