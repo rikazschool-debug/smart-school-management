@@ -17,6 +17,7 @@ import { selectCls } from "@/components/ui/native-select";
 import { arabicError, useSession, type AppContext } from "@/lib/session";
 import { KIND, PICKUP_STATUS, hm, riyadhToday } from "@/lib/attendance";
 import { useT, t as tt, localeOf } from "@/i18n";
+import { lo } from "@/i18n/ws28";
 
 export const Route = createFileRoute("/_authenticated/app/pickup")({
   head: () => ({ meta: [{ title: "الخروج والاستئذان — ركاز" }, { name: "description", content: "طلبات استلام الأبناء والاستئذان ومتابعتها، وسجل الحضور." }] }),
@@ -154,7 +155,7 @@ function GuardianView({ ctx }: { ctx: AppContext & { schoolId: string } }) { con
                     {r["delegate_mode"] === "one_time" && <p className="mt-1 text-xs">{tt("w28.2156")} <Badge variant="outline">{r["delegate_status"] === "approved" ? tt("w28.522") : r["delegate_status"] === "rejected" ? tt("w28.206") : tt("w28.630")}</Badge>{r["delegate_note"] ? ` • ${r["delegate_note"]}` : ""}</p>}
                     {["submitted", "under_review", "approved"].includes(r["status"]) && <Button size="sm" variant="outline" className="mt-2" onClick={() => { setEditRecip(emptyRecip); setEditing(r); }}>{tt("w28.2157")}</Button>}
                     {r["kind"] === "permission" && <PickupFiles id={r["id"]} open={["submitted", "under_review"].includes(r["status"])} />}
-                    <p className="mt-1 text-muted-foreground">{tt("w28.237")} {new Date(r["created_at"]).toLocaleDateString(localeOf())} {hm(r["created_at"])}  {tt("w28.2158")} {r["pickup_name"]}{r["reason"] ? tt("w28.2159", { p0: r["reason"] }) : ""}{r["decision_note"] ? tt("w28.2160", { p0: r["decision_note"] }) : ""}{r["handed_at"] ? tt("w28.2161", { p0: hm(r["handed_at"]) }) : ""}</p>
+                    <p className="mt-1 text-muted-foreground">{tt("w28.237")} {new Date(r["created_at"]).toLocaleDateString(lo("ar-SA-u-nu-latn"))} {hm(r["created_at"])}  {tt("w28.2158")} {r["pickup_name"]}{r["reason"] ? tt("w28.2159", { p0: r["reason"] }) : ""}{r["decision_note"] ? tt("w28.2160", { p0: r["decision_note"] }) : ""}{r["handed_at"] ? tt("w28.2161", { p0: hm(r["handed_at"]) }) : ""}</p>
                   </li>
                 ))}
               </ul>

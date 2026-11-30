@@ -15,6 +15,7 @@ import { ErrorState, LoadingState } from "@/components/states";
 import { db, type Row } from "@/components/crud-page";
 import { KIND_ONE, TagChip, pp, useTags, type PersonKind, type Tag } from "./shared";
 import { useT, t as tt, localeOf } from "@/i18n";
+import { lo } from "@/i18n/ws28";
 
 type Note = { id: string; body: string; school: string | null; by: string; at: string; edited: boolean; updated_at: string; can_edit: boolean };
 type Ev = { at: string; type: string; title: string; by: string; status: string; link?: string };
@@ -27,7 +28,7 @@ type Card = {
 };
 const STATUS: Record<string, string> = { get active() { return tt("w28.1164"); }, get inactive() { return tt("w28.479"); }, get ended() { return tt("w28.1165"); }, get suspended() { return tt("w28.479"); }, get graduated() { return tt("w28.508"); }, get transferred() { return tt("w28.507"); } };
 const EV_TITLE: Record<string, string> = { get student_placement() { return tt("w28.1166"); }, get account_setup_completed() { return tt("w28.1167"); }, get account_staged() { return tt("w28.1168"); }, get account_created() { return tt("w28.1169"); }, get guardian_link() { return tt("w28.1170"); }, get student_transfer() { return tt("w28.1171"); } };
-const when = (s: string) => new Date(s).toLocaleString(localeOf(), { dateStyle: "medium", timeStyle: "short" });
+const when = (s: string) => new Date(s).toLocaleString(lo("ar-SA-u-nu-latn"), { dateStyle: "medium", timeStyle: "short" });
 
 /** Side card for one person. Everything shown comes from pp_card, which applies the viewer's scope on the server. */
 export function PersonCard({ kind, id, org, onClose }: { kind: PersonKind; id: string | null; org: string | null | undefined; onClose: () => void }) {

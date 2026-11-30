@@ -5,6 +5,7 @@ import { FileList, Uploader } from "@/components/homework/files";
 import { arabicError } from "@/lib/session";
 import { useT, t as tt, localeOf } from "@/i18n";
 import { tw } from "@/i18n/ws28";
+import { lo } from "@/i18n/ws28";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = any;
 
@@ -43,7 +44,7 @@ export function Pill({ children, tone = "muted" }: { children: React.ReactNode; 
   return <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${cls}`}>{children}</span>;
 }
 
-export const fmt = (d?: string | null) => (d ? new Date(d).toLocaleString(localeOf(), { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }) : "—");
+export const fmt = (d?: string | null) => (d ? new Date(d).toLocaleString(lo("ar-SA"), { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }) : "—");
 
 export function useEvents(entity: string, id: string) {
   return useQuery({

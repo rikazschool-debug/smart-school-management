@@ -20,9 +20,10 @@ import { ACTION, CHANNEL, ENR, OUTCOME, STATUS, hasAdmissions, tone, useAdMe, ty
 import { academicYearOptions, formatAcademicYear } from "@/lib/academic-year";
 import { useT, t as tt, localeOf } from "@/i18n";
 import { tw } from "@/i18n/ws28";
+import { lo } from "@/i18n/ws28";
 
 
-const fmt = (v: unknown) => (v ? new Date(String(v)).toLocaleString(localeOf(undefined, true), { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }) : "—");
+const fmt = (v: unknown) => (v ? new Date(String(v)).toLocaleString(lo("ar-SA-u-ca-gregory-nu-latn"), { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }) : "—");
 const day = (v: unknown) => (v ? String(v).slice(0, 10) : "—");
 const Pill = ({ s }: { s: string }) => <span className={"inline-flex rounded-full px-2 py-0.5 text-xs font-semibold " + tone(s)}>{STATUS[s] ?? s}</span>;
 const uniq = (a: Sch[][]) => [...new Map(a.flat().map((s) => [s.id, s])).values()];

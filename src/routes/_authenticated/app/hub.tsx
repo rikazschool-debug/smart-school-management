@@ -18,6 +18,7 @@ import { DeptPicker } from "@/components/comm/dept-picker";
 import { SectionLocked, useOrgSections } from "@/components/owner-portal";
 import { useT, t as tt, localeOf } from "@/i18n";
 import { tw } from "@/i18n/ws28";
+import { lo } from "@/i18n/ws28";
 
 // Notifications & meetings hub. Targeting, eligibility, scope and the recipient list are decided by bc_* RPCs on the server.
 type HubTab = "notices" | "meetings" | "circulars";
@@ -36,7 +37,7 @@ type Item = { id: string; ref: string | null; title: string; status: string; rev
 type Detail = { id: string; ref: string | null; title: string; body: string; status: string; rev: number; target: Target; sent_at: string | null; sender: string; copied_from: string | null; can: { edit: boolean; send: boolean; copy: boolean }; recipients: { name: string; school: string; category_label: string; notified: boolean; read_at: string | null }[] | null; log: { action: string; at: string; by: string }[] };
 const CATS: [string, string][] = [["guardian", "أولياء الأمور"], ["student", "الطلاب"], ["teacher", "المعلمون"], ["staff", "الإداريون"], ["maint_school", "مسؤولو صيانة المدارس"], ["maint_bus", "مسؤولو صيانة الباصات"]];
 const LOG: Record<string, string> = { get draft() { return tt("w28.2067"); }, get edit() { return tt("w28.249"); }, get send() { return tt("w28.1919"); }, get copy() { return tt("w28.2068"); }, get discard() { return tt("w28.2069"); } };
-const dt = (s: string | null) => (s ? new Date(s).toLocaleString(localeOf(), { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }) : "—");
+const dt = (s: string | null) => (s ? new Date(s).toLocaleString(lo("ar-SA-u-nu-latn"), { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }) : "—");
 
 function Page() { const tt = useT();
   const { active } = useSession();

@@ -12,6 +12,7 @@ import { addDays, riyadhToday } from "@/components/admin/shared";
 import { hasEvents, useEvtCaps } from "@/components/events/shared";
 import { useT, localeOf } from "@/i18n";
 import { tw } from "@/i18n/ws28";
+import { lo } from "@/i18n/ws28";
 
 const DAYS = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
 /** Saturday that starts the week holding `d` (Riyadh dates, YYYY-MM-DD). */
@@ -34,7 +35,7 @@ export function WeekCalendar({ org, school }: { org: string | null; school: stri
   const items = useMemo(() => mergeCalendar((showEvents ? evt.data ?? [] : []) as never[], (adm.data ?? []) as never[]), [evt.data, adm.data, showEvents]);
   const days = Array.from({ length: 7 }, (_, i) => addDays(start, i));
   const loading = caps.isLoading || adm.isLoading || (showEvents && evt.isLoading);
-  const label = `${new Date(start + "T12:00:00Z").toLocaleDateString(localeOf(undefined, true), { day: "numeric", month: "short" })} — ${new Date(end + "T12:00:00Z").toLocaleDateString(localeOf(undefined, true), { day: "numeric", month: "short", year: "numeric" })}`;
+  const label = `${new Date(start + "T12:00:00Z").toLocaleDateString(lo("ar-SA-u-ca-gregory-nu-latn"), { day: "numeric", month: "short" })} — ${new Date(end + "T12:00:00Z").toLocaleDateString(lo("ar-SA-u-ca-gregory-nu-latn"), { day: "numeric", month: "short", year: "numeric" })}`;
   return (
     <Panel title={t("w28.658")} to="/app/events" cta={t("w28.659")}>
       <div className="mb-3 flex flex-wrap items-center gap-2">

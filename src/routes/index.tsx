@@ -80,7 +80,7 @@ function Home() { const t = useT();
       <section className="mx-auto max-w-6xl px-6 py-16">
         <Reveal>
           <div className="relative overflow-hidden rounded-3xl bg-primary p-10 text-primary-foreground md:p-14">
-            <div className="site-glow absolute -start-20 -top-20 size-72 rounded-full bg-accent/30 blur-3xl" />
+            <div className="site-glow absolute -end-20 -top-20 size-72 rounded-full bg-accent/30 blur-3xl" />
             <div className="relative grid items-center gap-8 md:grid-cols-2">
               <div>
                 <h2 className="font-display text-3xl md:text-4xl">{t("w28.2255")}</h2>

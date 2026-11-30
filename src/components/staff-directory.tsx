@@ -17,10 +17,11 @@ import { StaffDirectoryAction, type StaffTools } from "@/components/staff-direct
 import { supabase } from "@/integrations/supabase/client";
 import { useT, localeOf } from "@/i18n";
 import { tw } from "@/i18n/ws28";
+import { lo } from "@/i18n/ws28";
 
 type StaffRow = { employee_id: string; full_name: string; employee_no: string | null; job_title: string | null; assignment_note: string | null; department: string | null; phone: string | null; kind: string; school_name: string | null; account: keyof typeof ACCOUNT_LABEL };
 const EMPTY_STAFF: StaffRow[] = [];
-const staffNumber = { format: (n: number) => new Intl.NumberFormat(localeOf()).format(n) };
+const staffNumber = { format: (n: number) => new Intl.NumberFormat(lo("ar-SA")).format(n) };
 
 /** Staff directory with branch-scoped HR fields and separately authorized identity. */
 export function StaffDirectory({ schoolId }: { schoolId: string }) { const tt = useT();

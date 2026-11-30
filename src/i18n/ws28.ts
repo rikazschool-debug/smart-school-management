@@ -1,5 +1,5 @@
 // Generated dictionary for web batch 28. Keys are w28.<n>; add new strings at the end.
-import { registerDict, translate } from "./core";
+import { registerDict, translate, localeOf } from "./core";
 
 /** Web batch 28: admin, dashboard, people, family, admissions, org-docs, school-map, reports and public site. */
 const ar = {
@@ -4934,3 +4934,5 @@ registerDict("en", en);
 
 /** Label translator for module-level Arabic constants: Arabic stays as is, English comes from this dictionary. */
 export const tw = (s: string): string => { const k = "w28:" + s; const r = translate(k); return r === k ? s : r; };
+/** Locale for formatting: Arabic keeps exactly the locale the code used before (`arLocale`), English uses en-GB. */
+export const lo = (arLocale: string): string => (localeOf() === "en-GB" ? "en-GB" : arLocale);

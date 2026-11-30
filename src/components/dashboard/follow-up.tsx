@@ -8,6 +8,7 @@ import { LoadingState } from "@/components/states";
 import { NoData, Panel } from "@/components/dashboard/kit";
 import { riyadhToday } from "@/components/admin/shared";
 import { useT, t as tt, localeOf } from "@/i18n";
+import { lo } from "@/i18n/ws28";
 
 /** level: 1 = urgent (red), 2 = important (amber), 3 = follow-up (neutral). Lower comes first. */
 export type Attention = { text: string; to: string; cta: string; level?: 1 | 2 | 3; count?: number };
@@ -28,7 +29,7 @@ export const absenceLink = (a: StaffAbsence) =>
   a.category === "teacher" && a.teacher_id ? { to: "/app/schedule" as const, search: { tab: "subs" as const, teacher: a.teacher_id, date: a.date } } : { to: "/app/hr/attendance" as const, search: {} };
 
 const ST_LABEL: Record<string, string> = { get absent() { return tt("w28.544"); }, get late() { return tt("w28.545"); }, get in_school_absent() { return tt("w28.546"); } };
-const fmtDay = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString(localeOf(undefined, true), { weekday: "long", day: "numeric", month: "long" });
+const fmtDay = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString(lo("ar-SA-u-ca-gregory"), { weekday: "long", day: "numeric", month: "long" });
 
 function Count({ n, tone }: { n: number; tone: "red" | "amber" | "plain" }) {
   const cls = tone === "red" ? "bg-destructive text-destructive-foreground" : tone === "amber" ? "bg-warning text-warning-foreground" : "bg-secondary text-secondary-foreground";

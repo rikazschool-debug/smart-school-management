@@ -20,6 +20,7 @@ import { OpsHome } from "@/components/maintenance/ops-home";
 import { useOpsStaff } from "@/lib/ops-staff";
 import { CentralHrHome } from "@/components/dashboard/central-hr";
 import { useT, t, localeOf } from "@/i18n";
+import { lo } from "@/i18n/ws28";
 
 
 async function count(table: string, schoolId: string, extra?: (q: ReturnType<typeof db.from>) => unknown) {
@@ -30,7 +31,7 @@ async function count(table: string, schoolId: string, extra?: (q: ReturnType<typ
   return c ?? 0;
 }
 
-const today = () => new Intl.DateTimeFormat(localeOf(), { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Riyadh" }).format(new Date());
+const today = () => new Intl.DateTimeFormat(lo("ar-SA"), { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Riyadh" }).format(new Date());
 
 const QUICK: Partial<Record<NavKey, { label: string; hint: string; to: string; icon: LucideIcon }>> = {
   students: { get label() { return t("w28.576"); }, get hint() { return t("w28.577"); }, to: "/app/students", icon: GraduationCap },

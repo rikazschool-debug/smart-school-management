@@ -36,10 +36,10 @@ export function BranchesOverview({ orgId, kind }: { orgId: string; kind?: "schoo
         <Link key={s["id"]} to="/app/school-home" search={{ s: s["id"] }}
           className={"group relative flex flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition hover:-translate-y-0.5 hover:border-primary/60 hover:shadow-lg " + (s["is_active"] ? "" : "border-dashed opacity-80")}>
           <div className="relative bg-gradient-to-l from-primary/15 via-primary/5 to-transparent px-5 pb-4 pt-5">
-            <span className={"absolute start-4 top-4 rounded-full px-2.5 py-0.5 text-xs font-medium " + (s["is_active"] ? "bg-success/15 text-success" : "bg-muted text-muted-foreground")}>{s["is_active"] ? t("w28.512") : t("w28.513")}</span>
+            <span className={"absolute end-4 top-4 rounded-full px-2.5 py-0.5 text-xs font-medium " + (s["is_active"] ? "bg-success/15 text-success" : "bg-muted text-muted-foreground")}>{s["is_active"] ? t("w28.512") : t("w28.513")}</span>
             <div className="flex items-center gap-3">
               <SchoolLogo schoolId={s["id"]} className="size-16 shrink-0 rounded-2xl border-2 border-background bg-background object-contain p-1 shadow-md" fallback={<span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-primary text-primary-foreground shadow-md"><Building2 className="size-7" /></span>} />
-              <div className="min-w-0 flex-1 ps-14">
+              <div className="min-w-0 flex-1 pe-14">
                 <h2 className="text-base font-bold leading-snug">{s["name"]}</h2>
                 <p className="mt-1 text-xs text-muted-foreground">{[kinds.data?.[s["id"]]?.["activity"], s["city"], s["stage_type"], s["code"]].filter(Boolean).join(" · ") || "—"}</p>
               </div>

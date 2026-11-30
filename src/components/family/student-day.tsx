@@ -7,9 +7,10 @@ import { usePageMeta } from "@/lib/page-meta";
 import { useRiyadhNow } from "./timetable-view";
 import type { ChildData } from "./child-overview";
 import { useT, localeOf } from "@/i18n";
+import { lo } from "@/i18n/ws28";
 
 const hm = (time: string | null) => time?.slice(0, 5) ?? "";
-const formatDate = { format: (d: Date) => new Intl.DateTimeFormat(localeOf(undefined, true), {
+const formatDate = { format: (d: Date) => new Intl.DateTimeFormat(lo("ar-SA-u-ca-gregory"), {
   weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Riyadh",
 }).format(d) };
 

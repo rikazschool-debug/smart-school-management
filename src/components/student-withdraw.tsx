@@ -12,6 +12,7 @@ import { arabicError } from "@/lib/session";
 import { formatAcademicYear } from "@/lib/academic-year";
 import { useT, t, localeOf } from "@/i18n";
 import { tw } from "@/i18n/ws28";
+import { lo } from "@/i18n/ws28";
 
 const QS = [["has_file", "هل يوجد ملف الطالب؟"], ["noor", "هل الطالب محجوب في نظام نور؟"], ["promissory", "هل عليه سند لأمر؟"], ["legal", "هل تم الرفع قضائيًا؟"]] as const;
 type Q = (typeof QS)[number][0];
@@ -69,6 +70,6 @@ export function WithdrawalRecord({ student }: { student: string }) { const t = u
   if (q.isLoading) return <LoadingState rows={2} />;
   if (!q.data?.length) return <p className="pt-3 text-sm text-muted-foreground">{t("w28.1664")}</p>;
   return <div className="space-y-3 pt-3">{q.data.map((r) => <dl key={r["id"]} className="grid gap-2 rounded-xl border p-3 text-sm sm:grid-cols-3">
-    {([[t("w28.380"), formatAcademicYear(r["academic_years"]?.name)], [t("w28.1655"), `${r["sections"]?.grades?.name ?? ""} / ${r["sections"]?.name ?? ""}`], [t("w28.1665"), r["effective_date"]], [t("w28.1657"), r["to"]?.name ?? r["to_school_name"] ?? t("w28.1658")], [t("w28.1666"), yn(r["has_file"])], [t("w28.1667"), yn(r["noor_blocked"])], [t("w28.1668"), yn(r["has_promissory"])], [t("w28.1669"), yn(r["legal_action"])], [t("w28.1670"), names.data?.[r["approved_by"]] ?? "—"], [t("w28.1671"), new Date(r["approved_at"]).toLocaleString(localeOf(), { timeZone: "Asia/Riyadh" })], [t("w28.383"), r["notes"] ?? "—"]] as [string, unknown][]).map(([k, v]) => <div key={k}><dt className="text-xs text-muted-foreground">{k}</dt><dd className="font-medium">{String(v)}</dd></div>)}
+    {([[t("w28.380"), formatAcademicYear(r["academic_years"]?.name)], [t("w28.1655"), `${r["sections"]?.grades?.name ?? ""} / ${r["sections"]?.name ?? ""}`], [t("w28.1665"), r["effective_date"]], [t("w28.1657"), r["to"]?.name ?? r["to_school_name"] ?? t("w28.1658")], [t("w28.1666"), yn(r["has_file"])], [t("w28.1667"), yn(r["noor_blocked"])], [t("w28.1668"), yn(r["has_promissory"])], [t("w28.1669"), yn(r["legal_action"])], [t("w28.1670"), names.data?.[r["approved_by"]] ?? "—"], [t("w28.1671"), new Date(r["approved_at"]).toLocaleString(lo("ar-SA"), { timeZone: "Asia/Riyadh" })], [t("w28.383"), r["notes"] ?? "—"]] as [string, unknown][]).map(([k, v]) => <div key={k}><dt className="text-xs text-muted-foreground">{k}</dt><dd className="font-medium">{String(v)}</dd></div>)}
   </dl>)}</div>;
 }

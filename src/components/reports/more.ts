@@ -9,6 +9,7 @@ import { PRIORITY as MT_PRIORITY, STATUS as MT_STATUS } from "@/components/maint
 import { R_KIND, R_STATUS } from "@/components/procurement/requests";
 import { PRIO as SP_PRIO, STATUS as SP_STATUS } from "@/components/support/support";
 import { t as tt, localeOf } from "@/i18n";
+import { lo } from "@/i18n/ws28";
 
 const SUBST: Record<string, string> = { get active() { return tt("w28.1295"); }, get assigned() { return tt("w28.1296"); }, get cancelled() { return tt("w28.201"); } };
 const FAM: Record<string, string> = { get processing() { return tt("w28.756"); }, get accepted() { return tt("w28.488"); }, get rejected() { return tt("w28.206"); } };
@@ -71,7 +72,7 @@ export const MORE_REPORTS: Record<string, Def> = {
     get group() { return tt("w28.1262"); }, get label() { return tt("w28.1320"); }, get summary() { return tt("w28.1275"); }, get note() { return tt("w28.1317"); },
     run: async (p, detail) => {
       const rows = await all((a, b) => within(db.from("pickup_requests").select("req_date, kind, status, reason, pickup_name, created_at, handed_at, students(full_name)").eq("school_id", p.school), "req_date", p, false).order("req_date").range(a, b));
-      if (detail) return { headers: [tt("w28.21"), tt("w28.361"), tt("w28.70"), tt("w28.63"), tt("w28.1321"), tt("w28.829"), tt("w28.1322")], rows: rows.map((r) => [r["req_date"], r["students"]?.full_name, lbl(PICK_KIND, r["kind"]), lbl(PICKUP_STATUS, r["status"]), r["pickup_name"], r["reason"], r["handed_at"] ? new Date(r["handed_at"]).toLocaleTimeString(localeOf(), { timeZone: "Asia/Riyadh", hour: "2-digit", minute: "2-digit" }) : ""]) };
+      if (detail) return { headers: [tt("w28.21"), tt("w28.361"), tt("w28.70"), tt("w28.63"), tt("w28.1321"), tt("w28.829"), tt("w28.1322")], rows: rows.map((r) => [r["req_date"], r["students"]?.full_name, lbl(PICK_KIND, r["kind"]), lbl(PICKUP_STATUS, r["status"]), r["pickup_name"], r["reason"], r["handed_at"] ? new Date(r["handed_at"]).toLocaleTimeString(lo("ar-SA"), { timeZone: "Asia/Riyadh", hour: "2-digit", minute: "2-digit" }) : ""]) };
       return groupCount(rows, [tt("w28.70"), tt("w28.63")], (r) => [lbl(PICK_KIND, r["kind"]), lbl(PICKUP_STATUS, r["status"])]);
     },
   },
@@ -79,7 +80,7 @@ export const MORE_REPORTS: Record<string, Def> = {
     get group() { return tt("w28.1262"); }, get label() { return tt("w28.1323"); }, get summary() { return tt("w28.1324"); }, get note() { return tt("w28.1325"); },
     run: async (p, detail) => {
       const rows = await all((a, b) => within(db.from("gate_movements").select("date, kind, at, note, students(full_name)").eq("school_id", p.school), "date", p, false).order("at").range(a, b));
-      if (detail) return { headers: [tt("w28.21"), tt("w28.77"), tt("w28.361"), tt("w28.1326"), tt("w28.428")], rows: rows.map((r) => [r["date"], r["at"] ? new Date(r["at"]).toLocaleTimeString(localeOf(), { timeZone: "Asia/Riyadh", hour: "2-digit", minute: "2-digit" }) : "", r["students"]?.full_name, lbl(MOVE_KIND, r["kind"]), r["note"]]) };
+      if (detail) return { headers: [tt("w28.21"), tt("w28.77"), tt("w28.361"), tt("w28.1326"), tt("w28.428")], rows: rows.map((r) => [r["date"], r["at"] ? new Date(r["at"]).toLocaleTimeString(lo("ar-SA"), { timeZone: "Asia/Riyadh", hour: "2-digit", minute: "2-digit" }) : "", r["students"]?.full_name, lbl(MOVE_KIND, r["kind"]), r["note"]]) };
       return groupCount(rows, [tt("w28.1326")], (r) => [lbl(MOVE_KIND, r["kind"])]);
     },
   },

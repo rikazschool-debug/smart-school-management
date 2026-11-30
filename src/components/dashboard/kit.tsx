@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, type LucideIcon } from "lucide-react";
 import { Area, AreaChart, Bar, BarChart, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useT, localeOf } from "@/i18n";
+import { lo } from "@/i18n/ws28";
 
 export const CHART = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)"];
 
@@ -115,7 +116,7 @@ export function Meter({ rows }: { rows: { name: string; value: number; max: numb
 export function lastDays(n: number) {
   const out: { iso: string; name: string }[] = [];
   const fmt = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Riyadh" });
-  const lbl = new Intl.DateTimeFormat(localeOf(), { timeZone: "Asia/Riyadh", weekday: "short" });
+  const lbl = new Intl.DateTimeFormat(lo("ar-SA"), { timeZone: "Asia/Riyadh", weekday: "short" });
   for (let i = n - 1; i >= 0; i--) { const d = new Date(Date.now() - i * 86400000); out.push({ iso: fmt.format(d), name: lbl.format(d) }); }
   return out;
 }
