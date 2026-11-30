@@ -22,7 +22,7 @@ async function user(tag: string) {
 }
 const orgs: string[] = [];
 try {
-  const owner = await user("owner"), p = await user("principal");
+  const owner = await user("owner"), p = await user("principal"), su = await user("student"), gu = await user("guardian");
   const { data: org } = await owner.c.rpc("create_organization", { _org_name: "مؤسسة انسحاب", _school_name: "مدرسة أ" }); orgs.push(org);
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
   const B = (await owner.c.rpc("org_school_save", { _org: org, _id: null, _name: "مدرسة ب", _code: null, _city: null, _stage_type: null })).data as string; tr.addSchool(B);
@@ -35,6 +35,13 @@ try {
   const sec = (await owner.c.from("sections").insert({ school_id: A, year_id: Y, term_id: term, grade_id: gr, name: "أ", capacity: 30 }).select("id").single()); if (sec.error) throw sec.error;
   const stu = (await admin.from("students").insert({ school_id: A, full_name: "طالب منسحب", national_id: "1" + String(run).slice(-9), status: "active" }).select("id").single()); if (stu.error) throw stu.error;
   const en = await admin.from("enrollments").insert({ school_id: A, student_id: stu.data.id, section_id: sec.data.id, year_id: Y, status: "active", start_date: "2026-08-10" }).select("id").single(); if (en.error) throw en.error;
+  await admin.from("students").update({ user_id: su.id }).eq("id", stu.data.id);
+  const subj = (await admin.from("subjects").insert({ school_id: A, name: "رياضيات" }).select("id").single()).data!.id;
+  const crs = (await admin.from("courses").insert({ school_id: A, year_id: Y, term_id: term, subject_id: subj, section_id: sec.data.id }).select("id").single()); if (crs.error) throw crs.error;
+  const g = (await admin.from("guardians").insert({ school_id: A, user_id: gu.id, full_name: "ولي أمر" }).select("id").single()).data!.id;
+  await admin.from("student_guardians").insert({ school_id: A, student_id: stu.data.id, guardian_id: g, relationship: "أب", can_follow: true, verified: true });
+  const seesCourse = async (c: typeof su.c) => ((await c.from("courses").select("id").eq("id", crs.data.id)).data ?? []).length === 1;
+  check("0 before withdrawal student and guardian see the course", (await seesCourse(su.c)) && (await seesCourse(gu.c)));
   const args = (d: string) => ({ _enrollment: en.data.id, _effective: d, _to_school: B, _to_name: null, _has_file: true, _noor: false, _promissory: true, _legal: false, _notes: "اختبار" });
   const pr = await p.c.rpc("student_withdraw", args("2026-10-01"));
   check("1 principal without edit rights cannot approve", !!pr.error);
@@ -55,6 +62,11 @@ try {
   check("8 school staff who manage students can read the record", !pread.error && (pread.data ?? []).length === 1, pread.error);
   const audit = (await admin.from("access_audit").select("id").eq("org_id", org).eq("action", "student_withdraw")).data ?? [];
   check("9 withdrawal logged", audit.length === 1);
+  check("10 after withdrawal educational services closed (student and guardian no longer see the course)", !(await seesCourse(su.c)) && !(await seesCourse(gu.c)));
+  const gst = await gu.c.from("students").select("id,status").eq("id", stu.data.id);
+  check("11 guardian still reads the withdrawn child (finance follow-up)", (gst.data ?? []).length === 1 && gst.data![0].status === "withdrawn", gst.error ?? gst.data);
+  const fin = await gu.c.rpc("sf_get" as never, { _student: stu.data.id } as never);
+  check("12 guardian finance view still answers for the withdrawn child", !fin.error || !/forbidden|not allowed|غير مصرح/i.test(fin.error.message), fin.error);
 } catch (e) { bad++; console.error(e); }
 finally {
   console.log(`\n${ok} passed, ${bad} failed`);
