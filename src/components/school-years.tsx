@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { selectCls } from "@/components/ui/native-select";
 import { ErrorState, LoadingState } from "@/components/states";
 import { arabicError } from "@/lib/session";
-import { formatAcademicYear } from "@/lib/academic-year";
+import { displayAcademicYear } from "@/lib/academic-year";
 import { useT, t as tr } from "@/i18n";
 import { arrow } from "@/i18n/ws25-fmt";
 
@@ -44,7 +44,7 @@ export function YearPicker({ school, value, onChange }: { school: string; value:
   return <div className="flex flex-wrap items-center gap-2">
     <label htmlFor="view-year" className="text-sm font-semibold">{t("ws25.co.school_years.4")}</label>
     <select id="view-year" className={selectCls("min-w-[11rem]")} value={v} onChange={(e) => onChange(e.target.value)}>
-      {rows.map((y) => <option key={y["id"]} value={y["id"]}>{formatAcademicYear(y["name"])} — {YEAR_STATUS[y["status"]] ?? ""}</option>)}
+      {rows.map((y) => <option key={y["id"]} value={y["id"]}>{displayAcademicYear(y["name"])} — {YEAR_STATUS[y["status"]] ?? ""}</option>)}
     </select>
     {sel && <YearBadge status={sel["status"]} />}
   </div>;
@@ -62,7 +62,7 @@ export function SchoolYearsStatus({ school, open }: { school: string; open?: str
       <p className="text-sm text-muted-foreground">{t("ws25.co.school_years.6")}</p></div>
     {!rows.length ? <p className="text-sm text-muted-foreground">{t("ws25.co.school_years.7")}</p> :
       <ul className="grid gap-3 md:grid-cols-2">{rows.map((y) => <li key={y["id"]} className={"rounded-xl border p-3 " + (y["id"] === openId ? "border-primary ring-1 ring-primary/40" : "")}>
-        <div className="flex flex-wrap items-center gap-2 font-semibold">{formatAcademicYear(y["name"])} <YearBadge status={y["status"]} />{y["id"] === openId && <span className="text-xs text-primary">{t("ws25.co.school_years.8")}</span>}</div>
+        <div className="flex flex-wrap items-center gap-2 font-semibold">{displayAcademicYear(y["name"])} <YearBadge status={y["status"]} />{y["id"] === openId && <span className="text-xs text-primary">{t("ws25.co.school_years.8")}</span>}</div>
         <div className="text-xs text-muted-foreground">{y["start_date"]} {arrow()} {y["end_date"]}</div></li>)}</ul>}
   </section>;
 }
@@ -75,7 +75,7 @@ export function SchoolYearApprovals({ org }: { org: string }) { const t = useT()
     queryFn: async () => { const { data, error } = await db.from("schools").select("id,name,kind,academic_years(id,name,start_date,end_date,status,is_current,available)").eq("org_id", org).order("name"); if (error) throw error; return data as Row[]; },
   });
   const approve = async (s: Row, y: Row) => {
-    if (!(await ask(t("ws25.co.school_years.9", { p0: formatAcademicYear(y["name"]), p1: s["name"] }), { ok: t("ws25.co.school_years.10") }))) return;
+    if (!(await ask(t("ws25.co.school_years.9", { p0: displayAcademicYear(y["name"]), p1: s["name"] }), { ok: t("ws25.co.school_years.10") }))) return;
     const { error } = await db.rpc("school_year_approve" as never, { _school: s["id"], _year: y["id"] } as never);
     if (error) return void toast.error(arabicError(error));
     toast.success(t("ws25.co.school_years.11")); void qc.invalidateQueries();
@@ -88,7 +88,7 @@ export function SchoolYearApprovals({ org }: { org: string }) { const t = useT()
     <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="border-b text-start text-muted-foreground"><th className="p-2 text-start">{t("ws25.co.school_years.14")}</th><th className="p-2 text-start">{t("ws25.co.school_years.15")}</th></tr></thead>
       <tbody>{schools.map((s) => { const ys = ((s["academic_years"] ?? []) as Row[]).filter((y) => y["available"]).sort((a, b) => String(b["start_date"]).localeCompare(String(a["start_date"])));
         return <tr key={s["id"]} className="border-b align-top"><td className="p-2 font-semibold">{s["name"]}</td><td className="p-2"><div className="flex flex-wrap gap-2">{ys.length ? ys.map((y) => <span key={y["id"]} className="inline-flex items-center gap-1.5 rounded-lg border px-2 py-1">
-          {formatAcademicYear(y["name"])} <YearBadge status={y["status"]} />
+          {displayAcademicYear(y["name"])} <YearBadge status={y["status"]} />
           {y["status"] === "preparing" && <Button size="sm" variant="outline" className="h-7" onClick={() => void approve(s, y)}>{t("ws25.co.school_years.16")}</Button>}</span>) : <span className="text-muted-foreground">{t("ws25.co.school_years.17")}</span>}</div></td></tr>; })}</tbody></table></div>
   </section>;
 }
@@ -118,7 +118,7 @@ export function OfferedGrades({ org }: { org: string }) { const t = useT();
       <select aria-label={t("ws25.co.school_years.14")} className={selectCls("min-w-[12rem]")} value={school} onChange={(e) => { setSchool(e.target.value); setYear(""); setSel(null); }}>
         <option value="">{t("ws25.co.school_years.22")}</option>{(schools.data ?? []).map((s) => <option key={s["id"]} value={s["id"]}>{s["name"]}</option>)}</select>
       <select aria-label={t("ws25.co.school_years.23")} className={selectCls("min-w-[12rem]")} value={year} disabled={!school} onChange={(e) => { setYear(e.target.value); setSel(null); }}>
-        <option value="">{t("ws25.co.school_years.24")}</option>{(years.data ?? []).filter((y) => y["status"] !== "closed").map((y) => <option key={y["id"]} value={y["id"]}>{formatAcademicYear(y["name"])} — {YEAR_STATUS[y["status"]] ?? ""}</option>)}</select>
+        <option value="">{t("ws25.co.school_years.24")}</option>{(years.data ?? []).filter((y) => y["status"] !== "closed").map((y) => <option key={y["id"]} value={y["id"]}>{displayAcademicYear(y["name"])} — {YEAR_STATUS[y["status"]] ?? ""}</option>)}</select>
     </div>
     {school && year && (grades.isLoading || saved.isLoading ? <LoadingState rows={2} /> : !all.length ? <p className="text-sm text-muted-foreground">{t("ws25.co.school_years.25")}</p> : <>
       <div className="flex flex-wrap gap-2">{(grades.data ?? []).map((g) => { const id = String(g["id"]); const on = cur.includes(id);
@@ -160,14 +160,14 @@ export function YearAccess({ org }: { org: string }) { const t = useT();
       <option value="">{t("ws25.co.school_years.22")}</option>{(schools.data ?? []).map((s) => <option key={s["id"]} value={s["id"]}>{s["name"]}</option>)}</select>
     {school && <>
       {!closed.length ? <p className="text-sm text-muted-foreground">{t("ws25.co.school_years.35")}</p> :
-        <div className="flex flex-wrap gap-2">{closed.map((y) => { const on = years.includes(y["id"]); return <label key={y["id"]} className={"flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-1.5 text-sm " + (on ? "border-primary bg-primary/5" : "")}><input type="checkbox" checked={on} onChange={() => setYears(on ? years.filter((x) => x !== y["id"]) : [...years, y["id"]])} />{formatAcademicYear(y["name"])}</label>; })}</div>}
+        <div className="flex flex-wrap gap-2">{closed.map((y) => { const on = years.includes(y["id"]); return <label key={y["id"]} className={"flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-1.5 text-sm " + (on ? "border-primary bg-primary/5" : "")}><input type="checkbox" checked={on} onChange={() => setYears(on ? years.filter((x) => x !== y["id"]) : [...years, y["id"]])} />{displayAcademicYear(y["name"])}</label>; })}</div>}
       <div className="flex flex-wrap gap-3 text-sm"><label className="flex items-center gap-1.5"><input type="radio" checked={mode === "user"} onChange={() => setMode("user")} />{t("ws25.co.school_years.27")}</label><label className="flex items-center gap-1.5"><input type="radio" checked={mode === "role"} onChange={() => setMode("role")} />{t("ws25.co.school_years.36")}</label></div>
       {mode === "user" ? <PeoplePicker purpose="perm" school={school} org={org} value={users} onChange={setUsers} label={t("ws25.co.school_years.37")} /> :
         <select aria-label={t("ws25.co.school_years.38")} className={selectCls("min-w-[12rem]")} value={role} onChange={(e) => setRole(e.target.value)}>{Object.entries(PERSON_ROLE).filter(([k]) => k !== "org_owner").map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>}
       <div className="flex flex-wrap gap-2"><Button onClick={() => void submit(true)}>{t("ws25.co.school_years.39")}</Button><Button variant="outline" onClick={() => void submit(false)}>{t("ws25.co.school_years.40")}</Button></div>
       <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="border-b text-muted-foreground"><th className="p-2 text-start">{t("ws25.co.school_years.23")}</th><th className="p-2 text-start">{t("ws25.co.school_years.41")}</th><th className="p-2 text-start">{t("ws25.co.school_years.42")}</th><th className="p-2 text-start">{t("ws25.co.school_years.43")}</th><th /></tr></thead>
         <tbody>{(list.data ?? []).map((r) => <tr key={r["id"]} className="border-b">
-          <td className="p-2">{formatAcademicYear(r["academic_years"]?.name ?? "")}</td>
+          <td className="p-2">{displayAcademicYear(r["academic_years"]?.name ?? "")}</td>
           <td className="p-2">{r["user_id"] ? nameOf(r["user_id"]) : t("ws25.co.school_years.44", { p0: PERSON_ROLE[r["role"]] ?? r["role"] })}</td>
           <td className="p-2">{r["allow"] ? <span className="text-success">{t("ws25.co.school_years.45")}</span> : <span className="text-destructive">{t("ws25.co.school_years.46")}</span>}</td>
           <td className="p-2 text-xs text-muted-foreground">{String(r["updated_at"]).slice(0, 10)}</td>

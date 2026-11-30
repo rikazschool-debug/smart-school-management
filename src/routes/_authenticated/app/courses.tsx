@@ -13,7 +13,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useSchoolPerms } from "@/lib/school-perms";
 import { anyPermission, workspacePages } from "@/lib/workspace-perms";
 import { arabicError, type AppContext } from "@/lib/session";
-import { formatAcademicYear } from "@/lib/academic-year";
+import { displayAcademicYear } from "@/lib/academic-year";
 import { useT, t as tr } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/courses")({ head: () => ({ meta: [{ title: tr("ws25.courses.1") }, { name: "description", content: tr("ws25.courses.2") }, { property: "og:title", content: tr("ws25.courses.1") }, { property: "og:description", content: tr("ws25.courses.3") }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }), component: Page });
@@ -127,7 +127,7 @@ function Courses({ ctx }: { ctx: AppContext & { schoolId: string } }) { const tx
         defaults={{ weekly_periods: 4 }}
         columns={[
           { label: tx("ws25.courses.24"), render: (r) => courseName(r) },
-          { label: tx("ws25.courses.23"), render: (r) => formatAcademicYear(r["academic_years"]?.name) },
+          { label: tx("ws25.courses.23"), render: (r) => displayAcademicYear(r["academic_years"]?.name) },
           { label: tx("ws25.courses.27"), render: (r) => {
             const a = (r["teacher_assignments"] as Row[] | undefined)?.find((x) => x["status"] === "approved" || x["status"] === "pending");
             return a ? `${a["teachers"]?.full_name} (${STATUS_LABEL[a["status"]]})` : tx("ws25.courses.28");
