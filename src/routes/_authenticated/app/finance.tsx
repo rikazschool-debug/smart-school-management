@@ -9,13 +9,13 @@ import { SectionLocked, useOrgSections } from "@/components/owner-portal";
 import { useSession } from "@/lib/session";
 import { useSchoolPerms } from "@/lib/school-perms";
 import { selectCls } from "@/components/ui/native-select";
-import { formatAcademicYear } from "@/lib/academic-year";
 import { FinPaySettings } from "@/components/family/fin-pay-settings";
 import { StudentAccounts } from "@/components/student-finance/student-accounts";
 import { CarryForward } from "@/components/student-finance/carry";
 import { Arrears, FinanceDashboard, BulkSetup, BusOccupancy, PendingCreation, ReceiptsList } from "@/components/student-finance/finance-tools";
 import { SF_OWNER_VIEWS, SF_GROUPS, SF_VIEWS, SF_VIEW_LABEL, defaultYearId, useFinanceYears, type SfView } from "@/components/student-finance/finance-shell";
 import { t as tx, useT } from "@/i18n";
+import { fy } from "@/components/student-finance/sf-i18n";
 
 type Search = { v?: SfView; y?: string; b?: string };
 export const Route = createFileRoute("/_authenticated/app/finance")({
@@ -78,8 +78,8 @@ function Page() { const tx = useT();
             {(schools.data ?? []).map((x) => <option key={x["id"]} value={x["id"]}>{x["name"]}{x["is_active"] === false ? tx("sf.673") : ""}</option>)}</select>}
           {sid && ys.length > 0 && <><span className="ms-2 text-sm font-semibold">{tx("sf.063")}</span>
           {ys.length > 1 ? <select aria-label={tx("sf.063")} className={selectCls("min-w-44", true)} value={yearId} onChange={(e) => void navigate({ search: (p: Search) => ({ ...p, y: e.target.value }), replace: true })}>
-            {ys.map((y) => <option key={y["id"]} value={y["id"]}>{formatAcademicYear(y["name"])}{y["is_current"] ? tx("sf.016") : ""}</option>)}</select>
-            : <span className="rounded-full bg-secondary px-3 py-1 text-sm font-bold text-primary">{formatAcademicYear(yearName)}</span>}
+            {ys.map((y) => <option key={y["id"]} value={y["id"]}>{fy(y["name"])}{y["is_current"] ? tx("sf.016") : ""}</option>)}</select>
+            : <span className="rounded-full bg-secondary px-3 py-1 text-sm font-bold text-primary">{fy(yearName)}</span>}
           <span className="text-xs text-muted-foreground">{tx("sf.677")}</span></>}
         </div>}
         {body}

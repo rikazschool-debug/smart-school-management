@@ -7,9 +7,8 @@ import { Button } from "@/components/ui/button";
 import { selectCls } from "@/components/ui/native-select";
 import { ask } from "@/components/confirm";
 import { arabicError } from "@/lib/session";
-import { formatAcademicYear } from "@/lib/academic-year";
 import { SF_KEY, num } from "@/lib/student-finance/labels";
-import { TRANSPORT_LABEL, TRANSPORT_TYPES, money, lazyMap } from "./sf-i18n";
+import { TRANSPORT_LABEL, TRANSPORT_TYPES, money, lazyMap, fy, fmtStamp } from "./sf-i18n";
 import { amountInWords } from "@/lib/student-finance/words";
 import { exportPagePdf, exportPdf, exportXlsx, printPage, printReport } from "@/lib/export";
 import { brandHeaderHtml } from "@/lib/export-brand";
@@ -92,15 +91,15 @@ export function receiptLines(r: Row): [string, string][] {
     [tx("sf.085"), r["number"]], [tx("sf.258"), s["paid_at"]], [tx("sf.259"), issuedAt(r)],
     [tx("sf.077"), s["school"]], [tx("sf.000"), st["name"]], [tx("sf.260"), st["national_id"] ?? "—"], ...(st["csmart_no"] ? [[tx("sf.261"), st["csmart_no"]]] : []),
     ...(cls ? [[tx("sf.124"), cls]] : []), ...(st["guardian"] ? [[tx("sf.262"), st["guardian"]]] : []),
-    [tx("sf.063"), s["year"] ? formatAcademicYear(s["year"]) : "—"],
+    [tx("sf.063"), s["year"] ? fy(s["year"]) : "—"],
     ...allocs(s).map((a) => [a.label, money(a.amount)] as [string, string]),
     [tx("sf.087"), money(s["amount"])], [tx("sf.263"), amountInWords(s["amount"])], [tx("sf.088"), METHOD_AR[s["method"]] ?? s["method"]], [tx("sf.264"), s["ref"] || "—"],
     [tx("sf.265"), s["actor"] || s["payer"] || "—"], [tx("sf.266"), money(after["recorded"])], [tx("sf.267"), money(after["remaining"])],
     [tx("sf.160"), s["notes"] || "—"], [tx("sf.268"), r["status"] === "cancelled" ? tx("sf.090") : tx("sf.269")],
   ].map(([a, b]) => [String(a), String(b ?? "—")]);
 }
-const issuedAt = (r: Row) => new Date(r["issued_at"]).toLocaleString("ar-SA-u-ca-gregory-nu-latn", { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" });
-const allocs = (s: Row) => ((s["allocations"] ?? []) as Row[]).map((a) => ({ label: `${KIND_AR[a["kind"]] ?? a["kind"]} — ${TERM_AR(a["term"])}`, prev: a["year"] && a["year"] !== s["year"] ? tx("sf.t26", { p0: formatAcademicYear(a["year"]) }) : "", year: a["year"] ? formatAcademicYear(a["year"]) : "—", amount: a["amount"] }));
+const issuedAt = (r: Row) => fmtStamp(r["issued_at"], "medium");
+const allocs = (s: Row) => ((s["allocations"] ?? []) as Row[]).map((a) => ({ label: `${KIND_AR[a["kind"]] ?? a["kind"]} — ${TERM_AR(a["term"])}`, prev: a["year"] && a["year"] !== s["year"] ? tx("sf.t26", { p0: fy(a["year"]) }) : "", year: a["year"] ? fy(a["year"]) : "—", amount: a["amount"] }));
 const h = (v: unknown) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 /** Printable receipt: letterhead, title band, student / payment sections, a simple items table and totals. Built only from the frozen snapshot. */
@@ -118,7 +117,7 @@ export function receiptHtml(r: Row) {
     <div style="border:2px solid ${cancelled ? "#b42318" : G};color:${cancelled ? "#b42318" : G};border-radius:999px;padding:4px 16px;font-weight:700;font-size:12px">${cancelled ? tx("sf.e01") : tx("sf.269")}</div></div>
   <div style="display:flex;gap:12px;margin-bottom:14px">
     ${box(tx("sf.e02"), [[tx("sf.086"), st["name"]], [tx("sf.260"), st["national_id"]], [tx("sf.261"), st["csmart_no"]], [tx("sf.e03"), [st["stage"], st["grade"]].filter(Boolean).join(" — ")], [tx("sf.239"), st["section"]], [tx("sf.262"), st["guardian"]]])}
-    ${box(tx("sf.650"), [[tx("sf.063"), s["year"] ? formatAcademicYear(s["year"]) : ""], [tx("sf.088"), METHOD_AR[s["method"]] ?? s["method"]], [tx("sf.264"), s["ref"]], [tx("sf.259"), issuedAt(r)], [tx("sf.265"), s["actor"] || s["payer"]], [tx("sf.077"), s["school"]]])}
+    ${box(tx("sf.650"), [[tx("sf.063"), s["year"] ? fy(s["year"]) : ""], [tx("sf.088"), METHOD_AR[s["method"]] ?? s["method"]], [tx("sf.264"), s["ref"]], [tx("sf.259"), issuedAt(r)], [tx("sf.265"), s["actor"] || s["payer"]], [tx("sf.077"), s["school"]]])}
   </div>
   <table style="width:100%;border-collapse:collapse;border:1px solid #d9e2df;border-radius:10px;overflow:hidden">
     <thead><tr><th style="${TH};width:40px">#</th><th style="${TH}">${tx("sf.348")}</th><th style="${TH}">${tx("sf.063")}</th><th style="${TH};text-align:left">${tx("sf.087")}</th></tr></thead>
@@ -154,8 +153,8 @@ export function ReceiptsList({ schoolId, yearId, yearName }: { schoolId: string;
   // a receipt paying two years shows its full amount, but year totals use only the part belonging to the selected year (server year_amount)
   const yAmt = (r: Row) => (r["status"] === "cancelled" ? 0 : num(r["year_amount"] ?? (r["snapshot"] as Row)["amount"]));
   const RH = [tx("sf.085"), tx("sf.031"), tx("sf.000"), tx("sf.270"), tx("sf.077"), tx("sf.123"), tx("sf.124"), tx("sf.271"), tx("sf.272"), tx("sf.273"), yearScoped ? tx("sf.274") : tx("sf.275"), tx("sf.276"), tx("sf.277"), tx("sf.084")];
-  const cells = (r: Row) => { const s = r["snapshot"] as Row; const st = (s["student"] ?? {}) as Row; return [String(r["number"]), String(s["paid_at"] ?? ""), String(st["name"] ?? ""), String(st["csmart_no"] ?? "—"), String(s["school"] ?? ""), String(st["stage"] ?? ""), [st["grade"], st["section"]].filter(Boolean).join(" / "), ((r["fee_years"] ?? []) as string[]).map((y) => formatAcademicYear(y)).join(tx("sf.011")) || "—", r["collection_year"] ? formatAcademicYear(String(r["collection_year"])) : "—", money(s["amount"]), money(yAmt(r)), METHOD_AR[s["method"]] ?? "", String(s["ref"] || "—"), r["status"] === "cancelled" ? tx("sf.090") : tx("sf.269")]; };
-  const exp = (k: "pdf" | "xlsx" | "print") => { const m = { title: tx("sf.278"), totals: true, filters: [allYears ? tx("sf.279") : formatAcademicYear(yearName), q, from, to].filter(Boolean) }; const rows = rs.pick(shown).map(cells); if (k === "pdf") void exportPdf(m, RH, rows).catch((e) => toast.error(arabicError(e))); else if (k === "xlsx") exportXlsx(m, RH, rows); else printReport(m, RH, rows); };
+  const cells = (r: Row) => { const s = r["snapshot"] as Row; const st = (s["student"] ?? {}) as Row; return [String(r["number"]), String(s["paid_at"] ?? ""), String(st["name"] ?? ""), String(st["csmart_no"] ?? "—"), String(s["school"] ?? ""), String(st["stage"] ?? ""), [st["grade"], st["section"]].filter(Boolean).join(" / "), ((r["fee_years"] ?? []) as string[]).map((y) => fy(y)).join(tx("sf.011")) || "—", r["collection_year"] ? fy(String(r["collection_year"])) : "—", money(s["amount"]), money(yAmt(r)), METHOD_AR[s["method"]] ?? "", String(s["ref"] || "—"), r["status"] === "cancelled" ? tx("sf.090") : tx("sf.269")]; };
+  const exp = (k: "pdf" | "xlsx" | "print") => { const m = { title: tx("sf.278"), totals: true, filters: [allYears ? tx("sf.279") : fy(yearName), q, from, to].filter(Boolean) }; const rows = rs.pick(shown).map(cells); if (k === "pdf") void exportPdf(m, RH, rows).catch((e) => toast.error(arabicError(e))); else if (k === "xlsx") exportXlsx(m, RH, rows); else printReport(m, RH, rows); };
   return (
     <section className="space-y-3">
       <div className="flex flex-wrap items-center gap-2"><h2 className="text-lg font-bold">{tx("sf.278")}</h2>{rs.note}
@@ -232,7 +231,7 @@ export function Arrears({ schoolId, yearId }: { schoolId: string; yearId: string
   const [s, setS] = useState(""); const [st, setSt] = useState(""); const [kind, setKind] = useState(""); const [term, setTerm] = useState(0); const [origin, setOrigin] = useState(""); const [open, setOpen] = useState<Row | null>(null);
   const rows = (q.data ?? []).filter((r) => match(s, r["student_id"], r["name"]) && (!st || r["state"] === st) && (!kind || r["kind"] === kind) && (!term || r["term"] === term) && (!origin || (origin === "prev") === !!r["previous"]));
   const H = [tx("sf.000"), tx("sf.124"), tx("sf.076"), tx("sf.113"), tx("sf.131"), tx("sf.302"), tx("sf.004"), tx("sf.080"), tx("sf.303"), tx("sf.304"), tx("sf.084")];
-  const data = rows.map((r) => { const b = r["balance"] as Row; return [String(r["name"]), [r["grade"], r["section"]].filter(Boolean).join(" / "), `${formatAcademicYear(String(r["year"] ?? ""))}${r["previous"] ? " · " + tx("sf.547") : ""}`, TERM_AR(Number(r["term"])), KIND_AR[String(r["kind"])] ?? "", money(b["net"]), money(b["recorded"]), money(b["remaining"]), String(r["due_date"] ?? "—"), r["days_late"] == null ? "—" : String(r["days_late"]), ARREAR_STATE[String(r["state"])] ?? ""]; });
+  const data = rows.map((r) => { const b = r["balance"] as Row; return [String(r["name"]), [r["grade"], r["section"]].filter(Boolean).join(" / "), `${fy(String(r["year"] ?? ""))}${r["previous"] ? " · " + tx("sf.547") : ""}`, TERM_AR(Number(r["term"])), KIND_AR[String(r["kind"])] ?? "", money(b["net"]), money(b["recorded"]), money(b["remaining"]), String(r["due_date"] ?? "—"), r["days_late"] == null ? "—" : String(r["days_late"]), ARREAR_STATE[String(r["state"])] ?? ""]; });
   const meta = { title: tx("sf.220"), totals: true, filters: [s, ARREAR_STATE[st] ?? "", KIND_AR[kind] ?? "", term ? TERM_AR(term) : "", origin === "prev" ? tx("sf.305") : origin === "cur" ? tx("sf.306") : ""].filter(Boolean) };
   const total = rows.filter((r) => r["state"] === "overdue").reduce((a, r) => a + Number((r["balance"] as Row)["remaining"] ?? 0), 0);
   const overdueIds = rows.filter((r) => r["state"] === "overdue").map((r) => String(r["obligation_id"])).slice(0, 500);
@@ -284,7 +283,7 @@ export function FinanceDashboard({ schoolId, yearId, yearName }: { schoolId: str
     { title: tx("sf.320"), tone: "border-s-destructive", items: [[tx("sf.058"), money(n("remaining")), "arrears"], [tx("sf.321"), money(n("previous_remaining")), "previous"], [tx("sf.075"), money(n("remaining") + n("previous_remaining"))], [tx("sf.322"), money(n("overdue") + n("previous_overdue")), "arrears"], [tx("sf.061"), money(n("credit") + n("previous_credit"))]] },
     { title: tx("sf.323"), tone: "border-s-muted-foreground", items: [[tx("sf.324"), String(n("paid_full"))], [tx("sf.325"), String(n("paid_partial"))], [tx("sf.326"), String(n("unpaid"))], [tx("sf.327"), String(n("exempt"))], [tx("sf.328"), pend.isLoading ? "…" : String(pend.data ?? 0), "pending"], [tx("sf.329"), String(n("previous_students")), "previous"]] },
   ];
-  const meta = { title: tx("sf.330"), filters: [formatAcademicYear(yearName)] };
+  const meta = { title: tx("sf.330"), filters: [fy(yearName)] };
   const [tab, setTab] = useState<string>("overview");
   const TABS: [string, string][] = [["overview", tx("sf.331")], ...groups.map((g) => [g.title, g.title] as [string, string])];
   const hero: [string, string, string][] = [[tx("sf.056"), money(n("net")), tx("sf.t32", { p0: money(n("tuition") + n("transport")) })], [tx("sf.332"), money(n("cash") + n("previous_collected")), tx("sf.t33", { p0: pct(n("recorded"), n("net")) })], [tx("sf.075"), money(n("remaining") + n("previous_remaining")), tx("sf.t34", { p0: money(n("previous_remaining")) })], [tx("sf.333"), money(n("overdue") + n("previous_overdue")), tx("sf.t35", { p0: money(n("today")) })]];
@@ -293,7 +292,7 @@ export function FinanceDashboard({ schoolId, yearId, yearName }: { schoolId: str
   const compare: [string, number][] = [[tx("sf.056"), n("net")], [tx("sf.004"), n("recorded")], [tx("sf.080"), n("remaining")], [tx("sf.098"), n("previous_remaining")]];
   const status: [string, number, string][] = [[tx("sf.338"), n("paid_full"), "bg-primary"], [tx("sf.296"), n("paid_partial"), "bg-accent-foreground/60"], [tx("sf.297"), n("unpaid"), "bg-destructive"], [tx("sf.293"), n("exempt"), "bg-muted-foreground/50"]];
   return <section className="space-y-4">
-    <div className="flex flex-wrap items-center gap-2"><h2 className="text-lg font-bold">{tx("sf.t36", { p0: formatAcademicYear(yearName) })}</h2>
+    <div className="flex flex-wrap items-center gap-2"><h2 className="text-lg font-bold">{tx("sf.t36", { p0: fy(yearName) })}</h2>
       <span className="ms-auto flex gap-2"><Button size="sm" variant="outline" onClick={() => exp("pdf")}>PDF</Button><Button size="sm" variant="outline" onClick={() => exp("xlsx")}>Excel</Button><Button size="sm" variant="outline" onClick={() => exp("print")}>{tx("sf.045")}</Button></span></div>
     <div role="tablist" aria-label={tx("sf.339")} className="flex flex-wrap gap-1 rounded-xl border bg-card p-1">{TABS.map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={"min-h-9 rounded-lg px-3 text-sm font-semibold transition-colors " + (tab === k ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:bg-muted hover:text-foreground")}>{l}</button>)}</div>
     {q.isLoading ? <p className="text-sm text-muted-foreground">{tx("sf.373")}</p> : q.error ? <p className="text-sm text-muted-foreground">{arabicError(q.error)}</p> : <>

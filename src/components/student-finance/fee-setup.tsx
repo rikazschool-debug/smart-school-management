@@ -12,9 +12,8 @@ import { selectCls } from "@/components/ui/native-select";
 import { ask } from "@/components/confirm";
 import { ErrorState, LoadingState } from "@/components/states";
 import { arabicError } from "@/lib/session";
-import { formatAcademicYear } from "@/lib/academic-year";
 import { SF_KEY, num } from "@/lib/student-finance/labels";
-import { DISCOUNT_STATUS, KIND_LABEL, PRICE_STATUS, TRANSPORT_TYPES, money } from "./sf-i18n";
+import { DISCOUNT_STATUS, KIND_LABEL, PRICE_STATUS, TRANSPORT_TYPES, money, fy } from "./sf-i18n";
 import { t as tx, useT } from "@/i18n";
 
 type Setup = { prices: Row[]; discounts: Row[]; years: Row[]; grades: Row[]; schools: Row[] };
@@ -34,7 +33,7 @@ export function FeeSetup({ schoolId }: { schoolId: string }) { const tx = useT()
       <div className="flex flex-wrap items-end gap-3 rounded-2xl border bg-card p-4">
         <div className="space-y-1"><Label htmlFor="sf-year">{tx("sf.063")}</Label>
           <select id="sf-year" className={selectCls("min-w-48")} value={year} onChange={(e) => setYearId(e.target.value)}>
-            {years.map((y) => <option key={y["id"]} value={y["id"]}>{formatAcademicYear(y["name"])}</option>)}
+            {years.map((y) => <option key={y["id"]} value={y["id"]}>{fy(y["name"])}</option>)}
           </select></div>
         {year && <CopyYear schoolId={schoolId} years={years} to={year} />}
         <p className="text-xs text-muted-foreground">{tx("sf.149")}</p>
@@ -67,7 +66,7 @@ function CopyYear({ schoolId, years, to }: { schoolId: string; years: Row[]; to:
   return (
     <div className="flex items-end gap-2">
       <div className="space-y-1"><Label htmlFor="sf-from">{tx("sf.154")}</Label>
-        <select id="sf-from" className={selectCls("min-w-40")} value={from} onChange={(e) => setFrom(e.target.value)}><option value="">{tx("sf.155")}</option>{others.map((y) => <option key={y["id"]} value={y["id"]}>{formatAcademicYear(y["name"])}</option>)}</select></div>
+        <select id="sf-from" className={selectCls("min-w-40")} value={from} onChange={(e) => setFrom(e.target.value)}><option value="">{tx("sf.155")}</option>{others.map((y) => <option key={y["id"]} value={y["id"]}>{fy(y["name"])}</option>)}</select></div>
       <Button variant="outline" disabled={!from} onClick={async () => {
         if (!(await ask(tx("sf.105")))) return;
         const { data, error } = await db.rpc("sf_copy_prices", { _school: schoolId, _from: from, _to: to });

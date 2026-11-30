@@ -9,10 +9,9 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { selectCls } from "@/components/ui/native-select";
 import { LoadingState, ErrorState } from "@/components/states";
 import { arabicError } from "@/lib/session";
-import { formatAcademicYear } from "@/lib/academic-year";
 import { exportPdf, exportXlsx, printReport } from "@/lib/export";
 import { SF_KEY, num } from "@/lib/student-finance/labels";
-import { KIND_LABEL, METHOD_LABEL, TERM_LABEL, TRANSPORT_LABEL, money, lazyMap, lazyList } from "./sf-i18n";
+import { KIND_LABEL, METHOD_LABEL, TERM_LABEL, TRANSPORT_LABEL, money, lazyMap, lazyList, fy } from "./sf-i18n";
 import { StudentFinance } from "./student-finance";
 import { useStudentSearch } from "./search";
 import { useRowSelect } from "./row-select";
@@ -28,7 +27,7 @@ type Rep = { key: string; group: string; title: string; src: Src; headers: strin
 const RPC: Record<Src, string> = { ob: "sf_obligation_lines", col: "sf_collection_lines", disc: "sf_discount_list", tr: "sf_transport_accounts", bus: "sf_bus_occupancy", adj: "sf_adjustments", rcpt: "sf_receipts", pend: "sf_pending_creation" };
 const B = (r: Row) => (r["balance"] ?? {}) as Row;
 const cls = (r: Row) => (r["cls"] ?? {}) as Row;
-const yr = (v: unknown) => (v ? formatAcademicYear(String(v)) : "—");
+const yr = (v: unknown) => (v ? fy(String(v)) : "—");
 const payState = (r: Row) => { const b = B(r); if (r["status"] === "exempt" || r["exempt"]) return tx("sf.293"); if (num(b["credit"]) > 0) return tx("sf.452"); if (num(b["net"]) === 0) return tx("sf.293"); if (num(b["remaining"]) <= 0) return tx("sf.295"); if (num(b["recorded"]) > 0) return tx("sf.296"); return tx("sf.297"); };
 const live = (d: Row[]) => d.filter((r) => r["status"] !== "void");
 const base = (r: Row): Omit<Rec, "amount" | "cells"> => ({ sid: String(r["student_id"] ?? ""), name: String(r["name"] ?? ""), grade: String(cls(r)["grade"] ?? ""), stage: String(cls(r)["stage"] ?? ""), term: num(r["term"]) || undefined, kind: r["kind"] ? String(r["kind"]) : r["fee_kind"] ? String(r["fee_kind"]) : undefined });

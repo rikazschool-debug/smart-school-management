@@ -7,9 +7,8 @@ import { Input } from "@/components/ui/input";
 import { ReceiptButtons } from "./finance-tools";
 import { StatementButton } from "./statement";
 import { arabicError } from "@/lib/session";
-import { formatAcademicYear } from "@/lib/academic-year";
 import { SF_KEY, num, type Obligation } from "@/lib/student-finance/labels";
-import { KIND_LABEL, METHOD_LABEL, TERM_LABEL, TRANSPORT_LABEL, money, paymentState, fmtDateTime, fmtDate } from "./sf-i18n";
+import { KIND_LABEL, METHOD_LABEL, TERM_LABEL, TRANSPORT_LABEL, money, paymentState, fmtDateTime, fmtDateShort, fy } from "./sf-i18n";
 import { t as tx, useT } from "@/i18n";
 
 type Prev = { carry_id: string; direction: string; year: string; school: string; days_late: number | null; obligation: Obligation & { due_date?: string | null } };
@@ -60,7 +59,7 @@ export function FamilyFinance() { const tx = useT();
     <div className="space-y-6">
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-lg font-bold">{tx("sf.092")}</h2>
-          <span className="flex flex-wrap gap-2">{yearsList.length > 1 ? <select aria-label={tx("sf.063")} className={selectCls("min-w-40", true)} value={shownYear} onChange={(e) => setYear(e.target.value)}>{yearsList.map((y) => <option key={y} value={y}>{formatAcademicYear(y)}</option>)}</select> : shownYear && <span className="rounded-full bg-secondary px-3 py-1 text-sm font-bold text-primary">{formatAcademicYear(shownYear)}</span>}
+          <span className="flex flex-wrap gap-2">{yearsList.length > 1 ? <select aria-label={tx("sf.063")} className={selectCls("min-w-40", true)} value={shownYear} onChange={(e) => setYear(e.target.value)}>{yearsList.map((y) => <option key={y} value={y}>{fy(y)}</option>)}</select> : shownYear && <span className="rounded-full bg-secondary px-3 py-1 text-sm font-bold text-primary">{fy(shownYear)}</span>}
             {kids.length > 1 && <StatementButton fins={kids} title={tx("sf.064")} />}</span></div>
         {!kids.length ? <p className="text-sm text-muted-foreground">{tx("sf.093")}</p> : <>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-6">{kpis.map(([l, v]) => <div key={l} className="rounded-xl border bg-card p-3"><div className="text-xs text-muted-foreground">{l}</div><div className="mt-1 font-bold">{v}</div></div>)}</div>
@@ -88,7 +87,7 @@ export function ChildFinance({ studentId }: { studentId: string }) { const tx = 
   if (q.isLoading) return <LoadingState />;
   const f = q.data?.children.find((c) => String(c.student["id"]) === studentId);
   if (q.error || !f) return <p className="rounded-xl border bg-muted/30 p-4 text-sm text-muted-foreground">{q.error ? arabicError(q.error) : tx("sf.067")}</p>;
-  return <div className="rounded-xl border bg-card"><p className="p-3 pb-0 text-sm font-semibold">{tx("sf.063")} {formatAcademicYear(f.year_key)}</p><ChildTable f={f} /></div>;
+  return <div className="rounded-xl border bg-card"><p className="p-3 pb-0 text-sm font-semibold">{tx("sf.063")} {fy(f.year_key)}</p><ChildTable f={f} /></div>;
 }
 
 function ChildTable({ f }: { f: Fin }) { const tx = useT();
@@ -108,7 +107,7 @@ function ChildTable({ f }: { f: Fin }) { const tx = useT();
     </tbody></table></div>}
     {credit > 0 && <p className="text-sm font-semibold">{tx("sf.m04", { p0: money(credit) })}</p>}
     {(f.previous ?? []).length > 0 && <div className="space-y-1"><h4 className="text-sm font-semibold">{tx("sf.098")}</h4><div className="overflow-x-auto"><table className="w-full text-xs"><thead className="bg-muted/50"><tr>{[tx("sf.076"), tx("sf.077"), tx("sf.078"), tx("sf.079"), tx("sf.004"), tx("sf.080"), tx("sf.081")].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead><tbody>
-      {f.previous.map((p) => { const b = p.obligation.balance; return <tr key={p.carry_id} className="border-t"><td className="p-2">{formatAcademicYear(p.year)}</td><td className="p-2">{p.school}</td><td className="p-2">{KIND_LABEL[p.obligation.kind]} — {TERM_LABEL(p.obligation.term)}</td><td className="p-2">{money(b.net)}</td><td className="p-2">{money(b.recorded)}</td><td className="p-2 font-semibold">{num(b.credit) > 0 ? tx("sf.t05", { p0: money(b.credit) }) : money(b.remaining)}</td><td className="p-2">{p.days_late ? tx("sf.t13", { p0: p.days_late }) : num(b.remaining) > 0 ? tx("sf.082") : "—"}</td></tr>; })}
+      {f.previous.map((p) => { const b = p.obligation.balance; return <tr key={p.carry_id} className="border-t"><td className="p-2">{fy(p.year)}</td><td className="p-2">{p.school}</td><td className="p-2">{KIND_LABEL[p.obligation.kind]} — {TERM_LABEL(p.obligation.term)}</td><td className="p-2">{money(b.net)}</td><td className="p-2">{money(b.recorded)}</td><td className="p-2 font-semibold">{num(b.credit) > 0 ? tx("sf.t05", { p0: money(b.credit) }) : money(b.remaining)}</td><td className="p-2">{p.days_late ? tx("sf.t13", { p0: p.days_late }) : num(b.remaining) > 0 ? tx("sf.082") : "—"}</td></tr>; })}
     </tbody></table></div></div>}
   </div>;
 }
@@ -132,7 +131,7 @@ function FamilyReceipts({ kids }: { kids: Fin[] }) { const tx = useT();
       <div className="overflow-x-auto rounded-xl border"><table className="w-full text-xs"><thead className="bg-muted/50"><tr>{[tx("sf.085"), tx("sf.086"), tx("sf.031"), tx("sf.035"), tx("sf.087"), tx("sf.088"), tx("sf.084"), tx("sf.089")].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead><tbody>
         {rows.map((r) => { const sn = r["snapshot"] as Row; const items = (sn["allocations"] as Row[] | undefined) ?? [];
           return <tr key={String(r["id"])} className="border-t"><td className="p-2 font-mono">{String(r["number"])}</td><td className="p-2">{String((sn["student"] as Row | undefined)?.["name"] ?? "")}</td>
-            <td className="p-2">{sn["paid_at"] ? fmtDate(String(sn["paid_at"])) : "—"}</td>
+            <td className="p-2">{sn["paid_at"] ? fmtDateShort(String(sn["paid_at"])) : "—"}</td>
             <td className="p-2">{items.map((i) => `${KIND_LABEL[String(i["kind"])] ?? ""} ${i["term"] ? TERM_LABEL(Number(i["term"])) : ""}`).join(tx("sf.011")) || "—"}</td>
             <td className="p-2">{money(sn["amount"])}</td><td className="p-2">{METHOD_LABEL[String(sn["method"])] ?? "—"}</td>
             <td className="p-2">{r["status"] === "cancelled" ? tx("sf.090") : tx("sf.091")}</td><td className="p-2"><ReceiptButtons r={r} /></td></tr>; })}

@@ -2,9 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { db, type Row } from "@/components/crud-page";
 import { Bars, Panel } from "@/components/dashboard/kit";
-import { formatAcademicYear } from "@/lib/academic-year";
 import { SF_KEY } from "@/lib/student-finance/labels";
-import { money } from "./sf-i18n";
+import { money, fy } from "./sf-i18n";
 import { t as tx, useT } from "@/i18n";
 
 /** Finance KPIs on the branch home: rendered only when sf_can(view) is true; numbers are sf_dashboard (same query as the finance dashboard), never recomputed here. */
@@ -24,7 +23,7 @@ export function HomeFinance({ schoolId }: { schoolId: string }) { const tx = use
   const monthly = ((d["monthly"] as Row[] | undefined) ?? []).slice().reverse();
   const status: [string, number][] = [[tx("sf.338"), n("paid_full")], [tx("sf.296"), n("paid_partial")], [tx("sf.297"), n("unpaid")], [tx("sf.293"), n("exempt")]];
   const search = (v: string) => ({ b: schoolId, y: yid, v }) as never;
-  return <Panel title={tx("sf.t36", { p0: formatAcademicYear(String(year.data?.["name"] ?? "")) })} to="/app/finance" cta={tx("sf.380")} className="lg:col-span-3">
+  return <Panel title={tx("sf.t36", { p0: fy(String(year.data?.["name"] ?? "")) })} to="/app/finance" cta={tx("sf.380")} className="lg:col-span-3">
     {q.isLoading ? <p className="text-sm text-muted-foreground">{tx("sf.373")}</p> : <div className="space-y-3">
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-7">{tiles.map(([l, v, to, tone]) => <Link key={l} to="/app/finance" search={search(to)} className="rounded-xl border bg-card p-3 transition-colors hover:border-primary hover:bg-muted/40">
         <div className="text-xs text-muted-foreground">{l}</div><div className={"mt-1 font-bold tabular-nums " + (tone === "bad" ? "text-destructive" : tone === "good" ? "text-primary" : "")}>{v}</div></Link>)}</div>

@@ -8,14 +8,13 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { selectCls } from "@/components/ui/native-select";
 import { LoadingState, ErrorState } from "@/components/states";
 import { arabicError } from "@/lib/session";
-import { formatAcademicYear } from "@/lib/academic-year";
 import { exportPdf, exportXlsx, printReport } from "@/lib/export";
 import { SF_KEY, num } from "@/lib/student-finance/labels";
-import { KIND_LABEL, TERM_LABEL, TRANSPORT_LABEL, TRANSPORT_TYPES, money, lazyMap } from "./sf-i18n";
+import { KIND_LABEL, TERM_LABEL, TRANSPORT_LABEL, TRANSPORT_TYPES, money, lazyMap, fy } from "./sf-i18n";
 import { StudentFinance } from "./student-finance";
 import { useStudentSearch } from "./search";
 import { useRowSelect } from "./row-select";
-import { t as tx, useT, localeOf } from "@/i18n";
+import { t as tx, useT } from "@/i18n";
 
 type Cell = string | number;
 const useRpc = (name: string, schoolId: string, yearId: string) => useQuery({ queryKey: [...SF_KEY, name, schoolId, yearId], queryFn: async () => { const { data, error } = await db.rpc(name, { _school: schoolId, _year: yearId || null }); if (error) throw error; return data as Row[]; }, retry: false });
@@ -58,7 +57,7 @@ export function AppliedDiscounts({ schoolId, yearId }: { schoolId: string; yearI
   if (q.isLoading) return <LoadingState />; if (q.error) return <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />;
   const act = rows.filter((r) => r["active"]); const sum = (xs: Row[]) => xs.reduce((a, r) => a + num(r["amount"]), 0);
   const H = [tx("sf.000"), tx("sf.124"), tx("sf.063"), tx("sf.113"), tx("sf.130"), tx("sf.078"), tx("sf.384"), tx("sf.385"), tx("sf.084")];
-  const data = rows.map((r) => [String(r["name"]), clsText(r["cls"]), formatAcademicYear(String(r["year"])), TERM_LABEL(Number(r["term"])), String(r["discount"]), KIND_LABEL[String(r["fee_kind"])] ?? "", money(r["amount"]), r["automatic"] ? tx("sf.180") : tx("sf.386"),
+  const data = rows.map((r) => [String(r["name"]), clsText(r["cls"]), fy(String(r["year"])), TERM_LABEL(Number(r["term"])), String(r["discount"]), KIND_LABEL[String(r["fee_kind"])] ?? "", money(r["amount"]), r["automatic"] ? tx("sf.180") : tx("sf.386"),
     r["active"] ? (r["edited"] ? tx("sf.387") : tx("sf.388")) : r["obligation_status"] === "void" ? tx("sf.389") : r["manual_override"] ? tx("sf.390") : tx("sf.391")]);
   const set = (k: keyof typeof f) => (v: string) => setF({ ...f, [k]: v });
   return <ListPage title={tx("sf.223")} note={tx("sf.392")}
@@ -88,7 +87,7 @@ export function TransportAccounts({ schoolId, yearId }: { schoolId: string; year
   const on = rows.filter((r) => r["active"]); const bal = (k: string) => rows.reduce((a, r) => a + num((r["balance"] as Row | null)?.[k]), 0);
   const net = bal("net"), rec = bal("recorded");
   const H = [tx("sf.000"), tx("sf.124"), tx("sf.243"), tx("sf.063"), tx("sf.113"), tx("sf.128"), tx("sf.241"), tx("sf.116"), tx("sf.004"), tx("sf.080"), tx("sf.084")];
-  const data = rows.map((r) => { const b = (r["balance"] ?? {}) as Row; return [String(r["name"]), clsText(r["cls"]), String(r["bus"] ?? "—"), formatAcademicYear(String(r["year"])), TERM_LABEL(Number(r["term"])), r["active"] ? TRANSPORT_LABEL[String(r["transport_type"])] ?? "—" : tx("sf.068"), money(b["gross"]), money(b["discount"]), money(b["recorded"]), money(b["remaining"]), `${state(r)}${r["overdue"] ? " · " + tx("sf.299") : ""}${r["previous"] ? " · " + tx("sf.547") : ""}`]; });
+  const data = rows.map((r) => { const b = (r["balance"] ?? {}) as Row; return [String(r["name"]), clsText(r["cls"]), String(r["bus"] ?? "—"), fy(String(r["year"])), TERM_LABEL(Number(r["term"])), r["active"] ? TRANSPORT_LABEL[String(r["transport_type"])] ?? "—" : tx("sf.068"), money(b["gross"]), money(b["discount"]), money(b["recorded"]), money(b["remaining"]), `${state(r)}${r["overdue"] ? " · " + tx("sf.299") : ""}${r["previous"] ? " · " + tx("sf.547") : ""}`]; });
   const set = (k: keyof typeof f) => (v: string) => setF({ ...f, [k]: v });
   return <ListPage title={tx("sf.224")} note={tx("sf.405")}
     kpis={<Kpis items={[[tx("sf.406"), String(new Set(on.map((r) => r["student_id"])).size)], [tx("sf.245"), String(on.filter((r) => r["transport_type"] === "round_trip").length)], [tx("sf.246"), String(on.filter((r) => r["transport_type"] === "outbound").length)], [tx("sf.247"), String(on.filter((r) => r["transport_type"] === "return").length)],
@@ -118,7 +117,7 @@ export function Adjustments({ schoolId, yearId }: { schoolId: string; yearId: st
   if (q.isLoading) return <LoadingState />; if (q.error) return <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />;
   const diff = (r: Row) => (r["old"] == null || r["new"] == null ? null : num(r["new"]) - num(r["old"]));
   const H = [tx("sf.425"), tx("sf.031"), tx("sf.000"), tx("sf.426"), tx("sf.427"), tx("sf.428"), tx("sf.429"), tx("sf.430"), tx("sf.431"), tx("sf.084")];
-  const data = rows.map((r) => { const df = diff(r); return [String(r["number"]), new Date(String(r["created_at"])).toLocaleString(localeOf(), { timeZone: "Asia/Riyadh", dateStyle: "short", timeStyle: "short" }), String(r["name"] ?? tx("sf.432")), r["year"] ? formatAcademicYear(String(r["year"])) : "—", ADJ_LABEL[String(r["action"])] ?? String(r["action"]), r["old"] == null ? "—" : money(r["old"]), r["new"] == null ? "—" : money(r["new"]), df == null ? "—" : `${df > 0 ? "+" : ""}${money(df)}`, String(r["actor"] || "—"), String(r["status"])]; });
+  const data = rows.map((r) => { const df = diff(r); return [String(r["number"]), fmtStamp(String(r["created_at"]), "short"), String(r["name"] ?? tx("sf.432")), r["year"] ? fy(String(r["year"])) : "—", ADJ_LABEL[String(r["action"])] ?? String(r["action"]), r["old"] == null ? "—" : money(r["old"]), r["new"] == null ? "—" : money(r["new"]), df == null ? "—" : `${df > 0 ? "+" : ""}${money(df)}`, String(r["actor"] || "—"), String(r["status"])]; });
   const outA = rsA.pick(data);
   const up = rows.reduce((a, r) => a + Math.max(0, diff(r) ?? 0), 0), down = rows.filter((r) => !["credit_apply", "credit_refund"].includes(String(r["action"]))).reduce((a, r) => a + Math.max(0, -(diff(r) ?? 0)), 0);
   return <section className="space-y-3">
@@ -130,7 +129,7 @@ export function Adjustments({ schoolId, yearId }: { schoolId: string; yearId: st
       <tbody>{data.map((r, i) => <tr key={i} className="cursor-pointer border-t hover:bg-muted/30" onClick={() => setD(rows[i] ?? null)}><td className="p-2">{rsA.cell(i)}</td>{r.map((c, j) => <td key={j} className="p-2">{c}</td>)}</tr>)}</tbody></table>
       {!data.length && <p className="p-6 text-center text-sm text-muted-foreground">{tx("sf.450")}</p>}</div>
     <Dialog open={!!d} onOpenChange={(o) => !o && setD(null)}><DialogContent dir="rtl" className="max-w-xl"><DialogHeader><DialogTitle>{tx("sf.m_adj")} {String(d?.["number"] ?? "")}</DialogTitle></DialogHeader>
-      {d && <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-sm">{([[tx("sf.000"), d["name"] ?? tx("sf.432")], [tx("sf.077"), d["school"]], [tx("sf.439"), d["year"] ? formatAcademicYear(String(d["year"])) : "—"], [tx("sf.113"), d["term"] ? TERM_LABEL(Number(d["term"])) : "—"], [tx("sf.078"), KIND_LABEL[String(d["fee_kind"])] ?? "—"], [tx("sf.427"), ADJ_LABEL[String(d["action"])]], [tx("sf.440"), d["old"] == null ? "—" : money(d["old"])], [tx("sf.441"), d["new"] == null ? "—" : money(d["new"])], [tx("sf.430"), diff(d) == null ? "—" : money(diff(d))],
+      {d && <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-sm">{([[tx("sf.000"), d["name"] ?? tx("sf.432")], [tx("sf.077"), d["school"]], [tx("sf.439"), d["year"] ? fy(String(d["year"])) : "—"], [tx("sf.113"), d["term"] ? TERM_LABEL(Number(d["term"])) : "—"], [tx("sf.078"), KIND_LABEL[String(d["fee_kind"])] ?? "—"], [tx("sf.427"), ADJ_LABEL[String(d["action"])]], [tx("sf.440"), d["old"] == null ? "—" : money(d["old"])], [tx("sf.441"), d["new"] == null ? "—" : money(d["new"])], [tx("sf.430"), diff(d) == null ? "—" : money(diff(d))],
         [tx("sf.442"), d["balance_now"] ? money((d["balance_now"] as Row)["recorded"]) : "—"], [tx("sf.443"), d["balance_now"] ? money((d["balance_now"] as Row)["remaining"]) : "—"], [tx("sf.038"), d["reason"] || "—"], [tx("sf.444"), d["actor"] || "—"], [tx("sf.445"), new Date(String(d["created_at"])).toLocaleString("ar-SA-u-ca-gregory-nu-latn", { timeZone: "Asia/Riyadh" })]] as [string, unknown][]).map(([a, b]) => <Fragment key={a}><dt className="text-muted-foreground">{a}</dt><dd className="font-medium">{String(b)}</dd></Fragment>)}</dl>}
       {d?.["student_id"] && <p className="text-xs text-muted-foreground">{tx("sf.451")}</p>}
     </DialogContent></Dialog>

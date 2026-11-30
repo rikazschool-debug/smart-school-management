@@ -13,9 +13,8 @@ import { LoadingState } from "@/components/states";
 import { ReceiptButtons, receiptLines } from "./finance-tools";
 import { StatementButton } from "./statement";
 import { arabicError } from "@/lib/session";
-import { formatAcademicYear } from "@/lib/academic-year";
 import { SF_KEY, num, validAllocation, type Obligation } from "@/lib/student-finance/labels";
-import { COLLECTION_STATUS, KIND_LABEL, METHODS, METHOD_LABEL, TERM_LABEL, TRANSPORT_LABEL, TRANSPORT_TYPES, money, paymentState, lazyMap } from "./sf-i18n";
+import { COLLECTION_STATUS, KIND_LABEL, METHODS, METHOD_LABEL, TERM_LABEL, TRANSPORT_LABEL, TRANSPORT_TYPES, money, paymentState, lazyMap, fy } from "./sf-i18n";
 import { t as tx, useT } from "@/i18n";
 
 export type Prev = { carry_id: string; direction: "debit" | "credit"; carried_amount: number; carried_at: string; year: string; school: string; days_late: number | null; obligation: Obligation & { due_date?: string | null } };
@@ -52,7 +51,7 @@ export function StudentFinance({ studentId, startCollect = false, initialYear }:
   return (
     <div dir="rtl" className="space-y-4 text-start">
       <div className="flex flex-wrap items-center gap-2">
-        <select aria-label={tx("sf.063")} className={selectCls("min-w-40", true)} value={year ?? ""} onChange={(e) => setYear(e.target.value)}>{f.years.map((y) => <option key={y["id"]} value={y["id"]}>{formatAcademicYear(y["name"])}{y["is_current"] ? tx("sf.016") : ""}</option>)}<option value="">{tx("sf.631")}</option></select>
+        <select aria-label={tx("sf.063")} className={selectCls("min-w-40", true)} value={year ?? ""} onChange={(e) => setYear(e.target.value)}>{f.years.map((y) => <option key={y["id"]} value={y["id"]}>{fy(y["name"])}{y["is_current"] ? tx("sf.016") : ""}</option>)}<option value="">{tx("sf.631")}</option></select>
         <StatementButton fins={[f]} title={tx("sf.t07", { p0: String(f.student["name"]) })} />
         <span className="rounded-full bg-secondary px-2 py-0.5 text-xs text-secondary-foreground">{tx("sf.632")}</span>
       </div>
@@ -215,7 +214,7 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
               <Button size="sm" variant="outline" onClick={() => setAmounts(Object.fromEntries(open.map((o) => [o.id, String(o.balance.remaining)])))}>{tx("sf.646")}</Button></div>
             <div className="divide-y rounded-lg border bg-card">
               {open.map((o) => <div key={o.id} className="grid gap-3 p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
-                <div className="min-w-0 space-y-1.5"><p className="text-sm font-semibold">{obLabel(o)}</p>{prevYear.has(o.id) && <span className="inline-block rounded-md bg-destructive/10 px-2 py-1 text-[11px] text-destructive">{tx("sf.t26", { p0: formatAcademicYear(prevYear.get(o.id)) })}</span>}<p className="text-xs text-muted-foreground">{tx("sf.080")} <b className="ms-1 tabular-nums text-foreground">{money(o.balance.remaining)}</b></p></div>
+                <div className="min-w-0 space-y-1.5"><p className="text-sm font-semibold">{obLabel(o)}</p>{prevYear.has(o.id) && <span className="inline-block rounded-md bg-destructive/10 px-2 py-1 text-[11px] text-destructive">{tx("sf.t26", { p0: fy(prevYear.get(o.id)) })}</span>}<p className="text-xs text-muted-foreground">{tx("sf.080")} <b className="ms-1 tabular-nums text-foreground">{money(o.balance.remaining)}</b></p></div>
                 <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:w-56"><div className="min-w-0"><Input aria-label={tx("sf.t49", { p0: obLabel(o) })} className="h-11 w-full text-end tabular-nums" dir="ltr" type="number" min={0} step="0.01" placeholder="0.00" value={amounts[o.id] ?? ""} onChange={(e) => setAmounts({ ...amounts, [o.id]: e.target.value })} /></div><Button size="sm" variant="secondary" className="h-11 shrink-0" onClick={() => setAmounts({ ...amounts, [o.id]: String(o.balance.remaining) })}>{tx("sf.647")}</Button></div>
               </div>)}
               {!open.length && <p className="p-4 text-center text-sm text-muted-foreground">{tx("sf.648")}</p>}
@@ -346,7 +345,7 @@ function PreviousBalances({ prev, canSetup, onCredit }: { prev: Prev[]; canSetup
   return <Section title={tx("sf.098")}>{!prev.length ? <EmptyDetail text={tx("sf.623")} /> : <div className="overflow-x-auto"><table className="w-full min-w-[760px] text-xs">
     <thead className="bg-muted/50"><tr>{H.map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
     <tbody>{prev.map((p) => { const b = p.obligation.balance; return <tr key={p.carry_id} className="border-t">
-      <td className="p-2">{formatAcademicYear(p.year)}</td><td className="p-2">{p.school}</td><td className="p-2">{obLabel(p.obligation)}</td>
+      <td className="p-2">{fy(p.year)}</td><td className="p-2">{p.school}</td><td className="p-2">{obLabel(p.obligation)}</td>
       <td className="p-2 tabular-nums">{money(b.net)}</td><td className="p-2 tabular-nums">{money(b.recorded)}</td>
       <td className={`p-2 font-semibold tabular-nums ${num(b.remaining) > 0 ? "text-destructive" : ""}`}>{money(b.remaining)}</td><td className="p-2 tabular-nums">{money(b.credit)}</td>
       <td className="p-2">{p.days_late ? <span className="text-destructive">{tx("sf.299")} {tx("sf.m_days", { p0: p.days_late })}</span> : num(b.remaining) > 0 ? tx("sf.082") : num(b.credit) > 0 ? tx("sf.452") : tx("sf.295")}</td>
@@ -371,7 +370,7 @@ function CreditDialog({ f, studentId, p, refund, onClose, onDone }: { f: Fin; st
   };
   return <Dialog open onOpenChange={(o) => !o && onClose()}><DialogContent dir="rtl" className="max-w-lg">
     <DialogHeader><DialogTitle>{refund ? tx("sf.423") : tx("sf.422")} — {f.student["name"]}</DialogTitle></DialogHeader>
-    <p className="text-sm">{tx("sf.m17", { p0: obLabel(p.obligation), p1: formatAcademicYear(p.year) })} <b>{money(avail)}</b></p>
+    <p className="text-sm">{tx("sf.m17", { p0: obLabel(p.obligation), p1: fy(p.year) })} <b>{money(avail)}</b></p>
     {!refund && (targets.length ? <select aria-label={tx("sf.626")} className={selectCls("w-full")} value={target} onChange={(e) => setTarget(e.target.value)}>{targets.map((o) => <option key={o.id} value={o.id}>{tx("sf.m_dash", { p0: obLabel(o), p1: tx("sf.080"), p2: money(o.balance.remaining) })}</option>)}</select> : <p className="text-xs text-destructive">{tx("sf.668")}</p>)}
     {refund && <select aria-label={tx("sf.627")} className={selectCls("w-full")} value={method} onChange={(e) => setMethod(e.target.value)}><option value="bank">{tx("sf.252")}</option><option value="cash">{tx("sf.251")}</option><option value="other">{tx("sf.256")}</option></select>}
     <div className="flex gap-2"><Input aria-label={tx("sf.087")} type="number" min={0} step="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder={tx("sf.t54", { p0: max })} /><Button variant="ghost" onClick={() => setAmount(String(max))}>{tx("sf.647")}</Button></div>

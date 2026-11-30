@@ -9,10 +9,9 @@ import { selectCls } from "@/components/ui/native-select";
 import { ask } from "@/components/confirm";
 import { ErrorState, LoadingState } from "@/components/states";
 import { arabicError } from "@/lib/session";
-import { formatAcademicYear } from "@/lib/academic-year";
 import { exportPdf, exportXlsx, printReport } from "@/lib/export";
 import { SF_KEY, num } from "@/lib/student-finance/labels";
-import { KIND_LABEL, TERM_LABEL, money, cmpName, fmtDateTime } from "./sf-i18n";
+import { KIND_LABEL, TERM_LABEL, money, cmpName, fmtDateTime, fy } from "./sf-i18n";
 import { t as tx, useT } from "@/i18n";
 
 type CRow = { obligation_id: string; student_id: string; name: string; school_id: string; school: string; year: string; term: number; kind: string; net: number; recorded: number; remaining: number; credit: number; direction: "debit" | "credit"; carried: boolean };
@@ -42,11 +41,11 @@ export function CarryForward({ orgId }: { orgId: string }) { const tx = useT();
   const k = { all: students.length, debitN: students.filter((s) => s.debit > 0).length, creditN: students.filter((s) => s.credit > 0).length, debit: students.reduce((a, s) => a + s.debit, 0), credit: students.reduce((a, s) => a + s.credit, 0), carried: (pv.data ?? []).filter((r) => r.carried).length, todo: chosen.reduce((a, s) => a + s.debit + s.credit, 0) };
   const H = [tx("sf.000"), tx("sf.001"), tx("sf.002"), tx("sf.003"), tx("sf.004"), tx("sf.005"), tx("sf.006"), tx("sf.007")];
   const state = (s: Stu) => (s.carried === s.items ? tx("sf.008") : s.carried ? tx("sf.009") : tx("sf.010"));
-  const data = shown.map((s) => [s.name, s.school, [...s.years].map(formatAcademicYear).join(tx("sf.011")), money(s.net), money(s.recorded), money(s.debit), money(s.credit), state(s)]);
-  const meta = { totals: true, title: tx("sf.012"), filters: [tx("sf.t00", { p0: formatAcademicYear(fromKey), p1: formatAcademicYear(toKey) })] };
+  const data = shown.map((s) => [s.name, s.school, [...s.years].map(fy).join(tx("sf.011")), money(s.net), money(s.recorded), money(s.debit), money(s.credit), state(s)]);
+  const meta = { totals: true, title: tx("sf.012"), filters: [tx("sf.t00", { p0: fy(fromKey), p1: fy(toKey) })] };
   const apply = async () => {
     if (!chosen.length) return;
-    if (!(await ask(tx("sf.t01", { p0: chosen.length, p1: formatAcademicYear(fromKey), p2: formatAcademicYear(toKey) }), { ok: tx("sf.013") }))) return;
+    if (!(await ask(tx("sf.t01", { p0: chosen.length, p1: fy(fromKey), p2: fy(toKey) }), { ok: tx("sf.013") }))) return;
     setBusy(true);
     const ids = chosen.length === pending.length ? [] : chosen.map((s) => s.id);
     const { data: d, error } = await db.rpc("sf_carry_apply", { ...args, _students: ids, _request_key: crypto.randomUUID(), _reason: reason });
@@ -56,9 +55,9 @@ export function CarryForward({ orgId }: { orgId: string }) { const tx = useT();
   return (
     <section className="space-y-4">
       <div className="flex flex-wrap items-end gap-2 rounded-xl border bg-card p-3">
-        <label className="space-y-1 text-xs"><span className="block font-semibold">{tx("sf.014")}</span><select aria-label={tx("sf.014")} className={selectCls("min-w-40", true)} value={fromKey} onChange={(e) => { setFrom(e.target.value); setPicked(null); }}>{ys.map((y) => <option key={String(y["name"])} value={String(y["name"])}>{formatAcademicYear(String(y["name"]))}</option>)}</select></label>
+        <label className="space-y-1 text-xs"><span className="block font-semibold">{tx("sf.014")}</span><select aria-label={tx("sf.014")} className={selectCls("min-w-40", true)} value={fromKey} onChange={(e) => { setFrom(e.target.value); setPicked(null); }}>{ys.map((y) => <option key={String(y["name"])} value={String(y["name"])}>{fy(String(y["name"]))}</option>)}</select></label>
         <ArrowLeftRight className="mb-2 size-4 text-muted-foreground" />
-        <label className="space-y-1 text-xs"><span className="block font-semibold">{tx("sf.015")}</span><select aria-label={tx("sf.015")} className={selectCls("min-w-40", true)} value={toKey} onChange={(e) => { setTo(e.target.value); setFrom(""); setPicked(null); }}>{ys.map((y) => <option key={String(y["name"])} value={String(y["name"])}>{formatAcademicYear(String(y["name"]))}{y["current"] ? tx("sf.016") : ""}</option>)}</select></label>
+        <label className="space-y-1 text-xs"><span className="block font-semibold">{tx("sf.015")}</span><select aria-label={tx("sf.015")} className={selectCls("min-w-40", true)} value={toKey} onChange={(e) => { setTo(e.target.value); setFrom(""); setPicked(null); }}>{ys.map((y) => <option key={String(y["name"])} value={String(y["name"])}>{fy(String(y["name"]))}{y["current"] ? tx("sf.016") : ""}</option>)}</select></label>
         <fieldset className="space-y-1 text-xs"><legend className="font-semibold">{tx("sf.040")}</legend><span className="flex gap-3">{[["debit", tx("sf.017")], ["credit", tx("sf.018")]].map(([v, l]) => <label key={v} className="flex items-center gap-1"><input type="checkbox" checked={dirs.includes(v!)} onChange={(e) => { setDirs(e.target.checked ? [...dirs, v!] : dirs.filter((x) => x !== v)); setPicked(null); }} />{l}</label>)}</span></fieldset>
         <fieldset className="space-y-1 text-xs"><legend className="font-semibold">{tx("sf.041")}</legend><span className="flex flex-wrap gap-3">{(schools.data ?? []).map((s) => <label key={s["id"]} className="flex items-center gap-1"><input type="checkbox" checked={sch.includes(s["id"])} onChange={(e) => { setSch(e.target.checked ? [...sch, s["id"]] : sch.filter((x) => x !== s["id"])); setPicked(null); }} />{s["name"]}</label>)}<span className="text-muted-foreground">{sch.length ? "" : tx("sf.019")}</span></span></fieldset>
       </div>
@@ -78,7 +77,7 @@ export function CarryForward({ orgId }: { orgId: string }) { const tx = useT();
           {!shown.length && <p className="p-6 text-center text-sm text-muted-foreground">{tx("sf.046")}</p>}
         </div>
         <details className="rounded-xl border bg-card p-3 text-xs"><summary className="cursor-pointer font-semibold">{tx("sf.m00", { p0: (pv.data ?? []).length })}</summary>
-          <ul className="mt-2 space-y-1">{(pv.data ?? []).filter((r) => !search || r.name.includes(search)).map((r) => <li key={r.obligation_id}>{r.name} · {formatAcademicYear(r.year)} · {KIND_LABEL[r.kind]} {TERM_LABEL(r.term)} · {r.direction === "debit" ? tx("sf.t04", { p0: money(r.remaining) }) : tx("sf.t05", { p0: money(r.credit) })}{r.carried ? tx("sf.029") : ""}</li>)}</ul></details>
+          <ul className="mt-2 space-y-1">{(pv.data ?? []).filter((r) => !search || r.name.includes(search)).map((r) => <li key={r.obligation_id}>{r.name} · {fy(r.year)} · {KIND_LABEL[r.kind]} {TERM_LABEL(r.term)} · {r.direction === "debit" ? tx("sf.t04", { p0: money(r.remaining) }) : tx("sf.t05", { p0: money(r.credit) })}{r.carried ? tx("sf.029") : ""}</li>)}</ul></details>
         <div className="flex flex-wrap items-center gap-2 rounded-xl border bg-card p-3">
           <Input className="max-w-md" placeholder={tx("sf.030")} value={reason} onChange={(e) => setReason(e.target.value)} />
           <Button disabled={busy || !chosen.length || reason.trim().length < 3} onClick={() => void apply()}>{tx("sf.m01", { p0: chosen.length })}</Button>
@@ -88,7 +87,7 @@ export function CarryForward({ orgId }: { orgId: string }) { const tx = useT();
       <section className="space-y-2"><h3 className="font-semibold">{tx("sf.048")}</h3>
         {runs.error ? <p className="text-sm text-muted-foreground">{arabicError(runs.error)}</p> : !(runs.data ?? []).length ? <p className="text-sm text-muted-foreground">{tx("sf.049")}</p> :
           <div className="overflow-x-auto rounded-2xl border bg-card"><table className="w-full text-sm"><thead className="bg-muted/50 text-xs"><tr>{[tx("sf.031"), tx("sf.032"), tx("sf.033"), tx("sf.034"), tx("sf.035"), tx("sf.036"), tx("sf.037"), tx("sf.038"), tx("sf.039")].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
-            <tbody>{(runs.data ?? []).map((r) => { const c = (r["counts"] ?? {}) as Row; return <tr key={r["id"]} className="border-t"><td className="p-2">{fmtDateTime(r["created_at"])}</td><td className="p-2">{formatAcademicYear(r["from_key"])}</td><td className="p-2">{formatAcademicYear(r["to_key"])}</td><td className="p-2">{String(c["students"] ?? 0)}</td><td className="p-2">{String(c["items"] ?? 0)}</td><td className="p-2 tabular-nums">{money(c["debit"])}</td><td className="p-2 tabular-nums">{money(c["credit"])}</td><td className="p-2">{r["reason"]}</td><td className="p-2">{r["actor_name"]}</td></tr>; })}</tbody></table></div>}
+            <tbody>{(runs.data ?? []).map((r) => { const c = (r["counts"] ?? {}) as Row; return <tr key={r["id"]} className="border-t"><td className="p-2">{fmtDateTime(r["created_at"])}</td><td className="p-2">{fy(r["from_key"])}</td><td className="p-2">{fy(r["to_key"])}</td><td className="p-2">{String(c["students"] ?? 0)}</td><td className="p-2">{String(c["items"] ?? 0)}</td><td className="p-2 tabular-nums">{money(c["debit"])}</td><td className="p-2 tabular-nums">{money(c["credit"])}</td><td className="p-2">{r["reason"]}</td><td className="p-2">{r["actor_name"]}</td></tr>; })}</tbody></table></div>}
       </section>
     </section>
   );
