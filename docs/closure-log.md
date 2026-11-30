@@ -1469,3 +1469,6 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 ## 2026-11-30 — Student withdrawal (stage 4, test DB)
 - student_withdrawals + student_withdraw; «انسحاب الطالب» action, «الانسحاب» tab, «الحالة» filter; standalone «سداد الرسوم» icon removed (payment stays in «ولي الأمر والمالية»).
 - Evidence: withdraw-e2e 9/9 (منفّذ ومختَبَر); typecheck clean; browser UI منفّذ دون اختبار (no signed-in session).
+
+## 2026-11-30 — Promotion (stage 3, test DB)
+- promo_items + promo_preview/promo_apply; «استيراد وترقية الطلاب» in الطلاب والتسكين. Evidence: promo-e2e 12/12 (منفّذ ومختَبَر); UI منفّذ دون اختبار. Open: receiving-school transfer (غير مكتمل).

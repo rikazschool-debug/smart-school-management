@@ -26,6 +26,7 @@ import { studentPresence, STUDENT_PRESENCE, STUDENT_PRESENCE_VALUES } from "@/li
 import { arabicError, type AppContext } from "@/lib/session";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { StudentFinance } from "@/components/student-finance/student-finance";
+import { PromotionButton } from "@/components/promotion-dialog";
 import { WithdrawForm, WithdrawalRecord } from "@/components/student-withdraw";
 
 export const Route = createFileRoute("/_authenticated/app/students")({ component: Page, head: () => ({ meta: [{ title: "الطلاب والتسكين — ركاز" }, { name: "description", content: "سجلات الطلاب وتسكينهم في الشعب حسب الصلاحيات." }, { property: "og:title", content: "الطلاب والتسكين — ركاز" }, { property: "og:description", content: "سجلات الطلاب وتسكينهم في الشعب حسب الصلاحيات." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }) });
@@ -93,7 +94,7 @@ function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) {
           { key: "contract_type", label: "نوع العقد", multi: true, options: ctVals.data?.type ?? [{ value: "__none", label: "لا يوجد" }] },
         ]}
         canCreate={false}
-        toolbar={w || ctCan.data ? <>{w && <PeopleImport kind="students" schoolId={ctx.schoolId} />}{ctCan.data && <ContractMatch schoolId={ctx.schoolId} />}</> : undefined}
+        toolbar={w || ctCan.data || placeCan.data ? <>{placeCan.data && <PromotionButton schoolId={ctx.schoolId} />}{w && <PeopleImport kind="students" schoolId={ctx.schoolId} />}{ctCan.data && <ContractMatch schoolId={ctx.schoolId} />}</> : undefined}
         fields={[
           { key: "full_name", label: "الاسم الرسمي الكامل", required: true },
           { key: "display_name", label: "الاسم المعروض (يُملأ تلقائيًا إن تُرك فارغًا)" },

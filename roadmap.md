@@ -129,8 +129,8 @@
 # Schools/branches, academic years, promotion, withdrawal, balance carry-over (brief: docs/schools-years-promotion-withdrawal-brief.md) — test only
 - [~] 1 Schools screen (done; academic setup page refused for non-educational branches, menu link still shown): schools top / branches bottom, «إدارة الأعوام الدراسية» + «إضافة مدرسة أو فرع», non-educational branches
 - [~] 2 Group-level academic years (done: statuses, per-school approval, years page, structure view, picker on school dashboard; open: picker driving students/sections/assignments/timetables/attendance/grades/finance/reports, per-year offered grades) (preparing / current / closed per school), year selector on the school dashboard, owner access to all years
-- [ ] 3 Import & promote students (promote / repeat / graduate / exclude, receiving school, idempotent batch, capacity)
+- [~] 3 Import & promote students (done server+UI; open: receiving-school transfer from the preview) (promote / repeat / graduate / exclude, receiving school, idempotent batch, capacity)
 - [x] 4 Withdrawal action (done; web UI untested in browser) + record + «الانسحاب» tab + filter; remove standalone pay icon
 - [ ] 5 Withdrawn enrollment: finance-only access, educational services blocked server-side
-- [ ] 6 Previous-balance carry-over once, linked to origin year
+- [~] 6 Previous-balance carry-over (existing sf_carry mechanism reused; not re-tested in this phase) once, linked to origin year
 - [ ] 7 Full test cycle on two schools + one report (web; app repo separate)

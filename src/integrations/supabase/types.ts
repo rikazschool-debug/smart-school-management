@@ -20170,6 +20170,108 @@ export type Database = {
         }
         Relationships: []
       }
+      promo_items: {
+        Row: {
+          action: string
+          created_at: string
+          decided_by: string
+          from_enrollment_id: string | null
+          from_year_id: string
+          id: string
+          school_id: string
+          student_id: string
+          to_enrollment_id: string | null
+          to_grade_id: string | null
+          to_section_id: string | null
+          to_year_id: string
+        }
+        Insert: {
+          action: string
+          created_at?: string
+          decided_by: string
+          from_enrollment_id?: string | null
+          from_year_id: string
+          id?: string
+          school_id: string
+          student_id: string
+          to_enrollment_id?: string | null
+          to_grade_id?: string | null
+          to_section_id?: string | null
+          to_year_id: string
+        }
+        Update: {
+          action?: string
+          created_at?: string
+          decided_by?: string
+          from_enrollment_id?: string | null
+          from_year_id?: string
+          id?: string
+          school_id?: string
+          student_id?: string
+          to_enrollment_id?: string | null
+          to_grade_id?: string | null
+          to_section_id?: string | null
+          to_year_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "promo_items_from_enrollment_id_fkey"
+            columns: ["from_enrollment_id"]
+            isOneToOne: false
+            referencedRelation: "enrollments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "promo_items_from_year_id_fkey"
+            columns: ["from_year_id"]
+            isOneToOne: false
+            referencedRelation: "academic_years"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "promo_items_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "promo_items_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "promo_items_to_enrollment_id_fkey"
+            columns: ["to_enrollment_id"]
+            isOneToOne: false
+            referencedRelation: "enrollments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "promo_items_to_grade_id_fkey"
+            columns: ["to_grade_id"]
+            isOneToOne: false
+            referencedRelation: "grades"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "promo_items_to_section_id_fkey"
+            columns: ["to_section_id"]
+            isOneToOne: false
+            referencedRelation: "sections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "promo_items_to_year_id_fkey"
+            columns: ["to_year_id"]
+            isOneToOne: false
+            referencedRelation: "academic_years"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       rk_delivery_config: {
         Row: {
           instance: string
@@ -30137,6 +30239,10 @@ export type Database = {
       }
       _pp_tags_manager: { Args: { _org: string }; Returns: boolean }
       _presence_online: { Args: { _uid: string }; Returns: boolean }
+      _promo_next_grade: {
+        Args: { _grade: string; _school: string }
+        Returns: string
+      }
       _provision_link: {
         Args: {
           _actor: string
@@ -35402,6 +35508,19 @@ export type Database = {
           school_name: string
           user_id: string
         }[]
+      }
+      promo_apply: {
+        Args: {
+          _from_year: string
+          _items: Json
+          _school: string
+          _to_year: string
+        }
+        Returns: Json
+      }
+      promo_preview: {
+        Args: { _from_year: string; _school: string; _to_year: string }
+        Returns: Json
       }
       publish_circular: { Args: { _id: string }; Returns: number }
       publish_circular_checked: {
