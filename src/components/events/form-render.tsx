@@ -8,11 +8,12 @@ import { Paperclip, RotateCcw, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ACCEPT, ACCEPT_MIME, type Answers, type Field } from "./shared";
 import type { Uploader } from "./upload";
+import { tr, useT } from "@/i18n";
 
 type Up = { key: string; file: File; pct: number; id?: string | undefined; error?: string | undefined };
 
 /** One attachment field: each file is prepared on the server, uploaded with progress, and can be retried or removed. */
-function FileField({ f, ids, onIds, upload, disabled }: { f: Field; ids: string[]; onIds: (ids: string[]) => void; upload?: Uploader | undefined; disabled?: boolean | undefined }) {
+function FileField({ f, ids, onIds, upload, disabled }: { f: Field; ids: string[]; onIds: (ids: string[]) => void; upload?: Uploader | undefined; disabled?: boolean | undefined }) { useT();
   const [ups, setUps] = useState<Up[]>([]);
   const [prev, setPrev] = useState<string[]>(ids); // files saved earlier (completing an application keeps them unless removed)
   const max0 = f.max_files ?? 1;
@@ -32,7 +33,7 @@ function FileField({ f, ids, onIds, upload, disabled }: { f: Field; ids: string[
   const add = (list: FileList | null) => {
     if (!list) return;
     for (const file of Array.from(list).slice(0, Math.max(0, max - ups.filter((x) => !x.error).length))) {
-      if ((f.max_mb ?? 5) * 1048576 < file.size) { setUps((l) => [...l, { key: crypto.randomUUID(), file, pct: 0, error: `الحجم أكبر من ${f.max_mb ?? 5} ميغابايت` }]); continue; }
+      if ((f.max_mb ?? 5) * 1048576 < file.size) { setUps((l) => [...l, { key: crypto.randomUUID(), file, pct: 0, error: tr("w27.0801", { p0: String(f.max_mb ?? 5) }) }]); continue; }
       const u: Up = { key: crypto.randomUUID(), file, pct: 0 };
       setUps((l) => [...l, u]);
       void run(u);
@@ -42,28 +43,28 @@ function FileField({ f, ids, onIds, upload, disabled }: { f: Field; ids: string[
   const accept = (f.accept ?? ["pdf", "image"]).map((a) => ACCEPT_MIME[a]).join(",");
   return (
     <div className="space-y-2">
-      <p className="text-xs text-muted-foreground">المسموح: {(f.accept ?? ["pdf", "image"]).map((a) => ACCEPT[a]).join("، ")} · حتى {f.max_mb ?? 5} ميغابايت · {max0} ملف كحد أقصى</p>
-      {prev.length > 0 && <div className="flex items-center gap-2 rounded-md border p-2 text-sm"><Paperclip className="size-4" /><span className="flex-1">{prev.length} ملف مرفوع سابقًا</span>
-        <Button type="button" size="sm" variant="ghost" disabled={disabled} onClick={() => setPrev([])}>إزالة</Button></div>}
+      <p className="text-xs text-muted-foreground">{tr("w27.0802")} {(f.accept ?? ["pdf", "image"]).map((a) => ACCEPT[a]).join(tr("w27.0040"))} {tr("w27.0803")} {f.max_mb ?? 5} {tr("w27.0804")} {max0} {tr("w27.0805")}</p>
+      {prev.length > 0 && <div className="flex items-center gap-2 rounded-md border p-2 text-sm"><Paperclip className="size-4" /><span className="flex-1">{prev.length} {tr("w27.0806")}</span>
+        <Button type="button" size="sm" variant="ghost" disabled={disabled} onClick={() => setPrev([])}>{tr("w27.0807")}</Button></div>}
       {ups.map((u) => (
         <div key={u.key} className="flex items-center gap-2 rounded-md border p-2 text-sm">
           <Paperclip className="size-4 shrink-0" />
           <span className="min-w-0 flex-1 truncate">{u.file.name}</span>
-          {u.error ? <span className="text-xs text-destructive">{u.error}</span> : u.id ? <span className="text-xs text-primary">تم الرفع</span> : <span className="text-xs" aria-live="polite">{u.pct}%</span>}
-          {u.error && upload && <Button type="button" size="sm" variant="outline" onClick={() => run(u)} aria-label="إعادة المحاولة"><RotateCcw className="size-3" /> إعادة</Button>}
-          <Button type="button" size="sm" variant="ghost" disabled={disabled} onClick={() => remove(u)} aria-label="إزالة"><X className="size-3" /></Button>
+          {u.error ? <span className="text-xs text-destructive">{u.error}</span> : u.id ? <span className="text-xs text-primary">{tr("w27.0808")}</span> : <span className="text-xs" aria-live="polite">{u.pct}%</span>}
+          {u.error && upload && <Button type="button" size="sm" variant="outline" onClick={() => run(u)} aria-label={tr("w27.0474")}><RotateCcw className="size-3" /> {tr("w27.0809")}</Button>}
+          <Button type="button" size="sm" variant="ghost" disabled={disabled} onClick={() => remove(u)} aria-label={tr("w27.0807")}><X className="size-3" /></Button>
         </div>
       ))}
       {ups.filter((x) => !x.error).length < max && (
         <input type="file" accept={accept} multiple={max > 1} disabled={disabled || !upload} aria-label={f.label} className="block w-full text-sm"
           onChange={(e) => { add(e.target.files); e.target.value = ""; }} />
       )}
-      {!upload && <p className="text-xs text-muted-foreground">الرفع متاح عند التقديم الفعلي.</p>}
+      {!upload && <p className="text-xs text-muted-foreground">{tr("w27.0810")}</p>}
     </div>
   );
 }
 
-export function FormFields({ fields, value, onChange, disabled, upload }: { fields: Field[]; value: Answers; onChange: (v: Answers) => void; disabled?: boolean; upload?: Uploader | undefined }) {
+export function FormFields({ fields, value, onChange, disabled, upload }: { fields: Field[]; value: Answers; onChange: (v: Answers) => void; disabled?: boolean; upload?: Uploader | undefined }) { useT();
   const set = (id: string, v: string | boolean | string[]) => onChange({ ...value, [id]: v });
   return (
     <div className="space-y-4">
@@ -112,7 +113,7 @@ export function FormFields({ fields, value, onChange, disabled, upload }: { fiel
             {f.kind === "textarea" ? <Textarea id={id} disabled={disabled} maxLength={f.maxlen ?? 2000} placeholder={f.placeholder} value={sv} onChange={(e) => set(f.id, e.target.value)} />
               : f.kind === "select" ? (
                 <select id={id} className={selectCls("w-full")} disabled={disabled} value={sv} onChange={(e) => set(f.id, e.target.value)}>
-                  <option value="">اختر…</option>{(f.options ?? []).map((o) => <option key={o} value={o}>{o}</option>)}
+                  <option value="">{tr("w27.0253")}</option>{(f.options ?? []).map((o) => <option key={o} value={o}>{o}</option>)}
                 </select>
               ) : (
                 <Input id={id} disabled={disabled} placeholder={f.placeholder} value={sv} onChange={(e) => set(f.id, e.target.value)}

@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { type Row } from "@/components/crud-page";
-import { DAY_NAMES } from "@/lib/schedule";
+import { dayNamesL } from "@/i18n/ws27-labels";
+import { tr, useT } from "@/i18n";
 import { Button } from "@/components/ui/button";
 
 type Props = {
@@ -11,7 +12,7 @@ type Props = {
 };
 
 /** Weekly grid on desktop, one-day list on phones (with a toggle on both). */
-export function WeekGrid({ days, periods, cell, initialDay }: Props) {
+export function WeekGrid({ days, periods, cell, initialDay }: Props) { useT();
   const [mode, setMode] = useState<"week" | "day">("week");
   const [day, setDay] = useState(initialDay !== undefined && days.includes(initialDay) ? initialDay : days[0] ?? 0);
   const time = (p: Row) => `${String(p["start_time"]).slice(0, 5)}–${String(p["end_time"]).slice(0, 5)}`;
@@ -20,7 +21,7 @@ export function WeekGrid({ days, periods, cell, initialDay }: Props) {
     <div className="space-y-2">
       <div className="flex flex-wrap gap-1">
         {days.map((d) => (
-          <Button key={d} size="sm" variant={d === day ? "default" : "outline"} onClick={() => setDay(d)}>{DAY_NAMES[d]}</Button>
+          <Button key={d} size="sm" variant={d === day ? "default" : "outline"} onClick={() => setDay(d)}>{dayNamesL()[d]}</Button>
         ))}
       </div>
       {periods.map((p) => (
@@ -35,8 +36,8 @@ export function WeekGrid({ days, periods, cell, initialDay }: Props) {
   return (
     <div>
       <div className="mb-3 hidden gap-1 md:flex">
-        <Button size="sm" variant={mode === "week" ? "default" : "outline"} onClick={() => setMode("week")}>أسبوعي</Button>
-        <Button size="sm" variant={mode === "day" ? "default" : "outline"} onClick={() => setMode("day")}>يومي</Button>
+        <Button size="sm" variant={mode === "week" ? "default" : "outline"} onClick={() => setMode("week")}>{tr("w27.1656")}</Button>
+        <Button size="sm" variant={mode === "day" ? "default" : "outline"} onClick={() => setMode("day")}>{tr("w27.1657")}</Button>
       </div>
       <div className="md:hidden">{dayList}</div>
       <div className="hidden md:block">
@@ -45,8 +46,8 @@ export function WeekGrid({ days, periods, cell, initialDay }: Props) {
             <table className="w-full min-w-[720px] border-collapse text-sm">
               <thead>
                 <tr className="bg-muted/50">
-                  <th className="w-28 border-b p-2 text-start font-medium">الحصة</th>
-                  {days.map((d) => <th key={d} className="border-b p-2 text-start font-medium">{DAY_NAMES[d]}</th>)}
+                  <th className="w-28 border-b p-2 text-start font-medium">{tr("w27.1658")}</th>
+                  {days.map((d) => <th key={d} className="border-b p-2 text-start font-medium">{dayNamesL()[d]}</th>)}
                 </tr>
               </thead>
               <tbody>

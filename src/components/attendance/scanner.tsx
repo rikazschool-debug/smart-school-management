@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { selectCls } from "@/components/ui/native-select";
 import { arabicError } from "@/lib/session";
+import { tr, useT, localeOf } from "@/i18n";
 
 type Mode = "reader" | "camera";
 const REPEAT_MS = 2000; // same code ignored for 2s (card still in front of the camera)
@@ -32,18 +33,18 @@ export function useServerClock() {
     const t0 = Date.now();
     try {
       const { data, error } = await db.rpc("server_now");
-      if (error || !data) return setState({ status: "error", message: "تعذر جلب وقت الخادم" });
+      if (error || !data) return setState({ status: "error", message: tr("w27.0461") });
       setState({ status: "ready", offset: new Date(data as string).getTime() - (t0 + Date.now()) / 2 });
-    } catch { setState({ status: "error", message: "تعذر الاتصال بالخادم" }); }
+    } catch { setState({ status: "error", message: tr("w27.0462") }); }
   }, []);
   useEffect(() => { void load(); const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, [load]);
   return { state, retry: load, time: state.status === "ready" ? new Date(now + state.offset) : null };
 }
-const fmtRiyadh = (d: Date | string, full = false) => new Date(d).toLocaleString("ar-SA-u-nu-latn", full
+const fmtRiyadh = (d: Date | string, full = false) => new Date(d).toLocaleString(localeOf(), full
   ? { timeZone: "Asia/Riyadh", weekday: "long", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }
   : { timeZone: "Asia/Riyadh", hour: "2-digit", minute: "2-digit" });
 
-export function AttendanceScanner({ schoolId, schoolName }: { schoolId: string; schoolName: string }) {
+export function AttendanceScanner({ schoolId, schoolName }: { schoolId: string; schoolName: string }) { useT();
   const [mode, setMode] = useState<Mode>("reader");
   const [last, setLast] = useState<Row | null>(null);
   const [count, setCount] = useState(0);
@@ -79,7 +80,7 @@ export function AttendanceScanner({ schoolId, schoolName }: { schoolId: string; 
   }, [schoolId, sound]);
   const submitOne = async (raw: string) => {
     const token = raw.trim().replace(/\s+/g, ""); if (!token) return;
-    if (!verifiedRef.current) { setLast({ result: "error", message: "لم يُتحقق من وقت الخادم بعد — لم يُسجَّل الحضور. أعد المحاولة بعد ظهور وقت الخادم." }); showFlash("bad", "لم يُسجَّل"); return; }
+    if (!verifiedRef.current) { setLast({ result: "error", message: tr("w27.0463") }); showFlash("bad", tr("w27.0464")); return; }
     const seen = recent.current.get(token); const t = Date.now();
     if (seen && t - seen < REPEAT_MS) return; // same card still in front of the camera/reader
     recent.current.set(token, t); busy.current = true; setPending(true);
@@ -89,64 +90,64 @@ export function AttendanceScanner({ schoolId, schoolName }: { schoolId: string; 
         recent.current.delete(token);
         const net = /fetch|network|Failed/i.test(error.message ?? "");
         if (net) setOnline(false);
-        setLast({ result: "error", message: net ? "تعذر الاتصال بالخادم — لم يُسجَّل الحضور. أعد المسح بعد عودة الاتصال." : arabicError(error) });
-        showFlash("bad", net ? "لا يوجد اتصال" : "مسح خاطئ"); if (sound) beep(false); return;
+        setLast({ result: "error", message: net ? tr("w27.0465") : arabicError(error) });
+        showFlash("bad", net ? tr("w27.0466") : tr("w27.0467")); if (sound) beep(false); return;
       }
       setOnline(true);
       const r = data as Row; setLast(r);
       const ok = ["present", "late"].includes(r["result"]);
-      showFlash(ok ? "ok" : r["result"] === "duplicate" ? "dup" : "bad", ok ? String(r["name"] ?? "تم") : String(r["message"] ?? "مسح خاطئ"));
+      showFlash(ok ? "ok" : r["result"] === "duplicate" ? "dup" : "bad", ok ? String(r["name"] ?? tr("w27.0468")) : String(r["message"] ?? tr("w27.0467")));
       if (ok) setCount((c) => c + 1);
       if (sound) beep(["present", "late", "duplicate"].includes(r["result"]));
     } catch {
       recent.current.delete(token); setOnline(false);
-      setLast({ result: "error", message: "تعذر الاتصال بالخادم — لم يُسجَّل الحضور." }); showFlash("bad", "لا يوجد اتصال"); if (sound) beep(false);
+      setLast({ result: "error", message: tr("w27.0469") }); showFlash("bad", tr("w27.0466")); if (sound) beep(false);
     } finally { busy.current = false; setPending(false); }
   };
 
-  const tone = last?.["result"] === "present" ? "border-primary bg-primary/5" : last?.["result"] === "late" ? "border-amber-500 bg-amber-500/10" : last?.["result"] === "duplicate" ? "border-muted-foreground/30 bg-muted" : "border-destructive bg-destructive/5";
+  const tone = last?.["result"] === "present" ? "border-primary bg-primary/5" : last?.["result"] === "late" ? "border-warning bg-warning/10" : last?.["result"] === "duplicate" ? "border-muted-foreground/30 bg-muted" : "border-destructive bg-destructive/5";
   return (
     <div className="space-y-4">
       {flash && (
         <div key={flash.n} data-testid="scan-flash" data-kind={flash.kind} aria-hidden className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center animate-in fade-in zoom-in-90 duration-150">
           <div className={`flex flex-col items-center gap-3 rounded-3xl px-10 py-8 shadow-2xl ${flash.kind === "ok" ? "bg-primary text-primary-foreground" : flash.kind === "dup" ? "bg-secondary text-secondary-foreground" : "bg-destructive text-destructive-foreground"}`}>
             {flash.kind === "bad" ? <XCircle className="size-32" strokeWidth={2.5} /> : <CheckCircle2 className="size-32" strokeWidth={2.5} />}
-            <p className="max-w-xs text-center text-2xl font-bold">{flash.kind === "dup" ? "مسجّل مسبقًا" : flash.text}</p>
+            <p className="max-w-xs text-center text-2xl font-bold">{flash.kind === "dup" ? tr("w27.0470") : flash.text}</p>
           </div>
         </div>
       )}
       <div className="flex flex-wrap items-center gap-3 rounded-2xl border bg-card p-4 text-sm">
         <span className="font-bold">{schoolName}</span>
-        <span data-testid="server-clock" data-state={clockState.status} className="text-muted-foreground">وقت الخادم: {clockState.status === "ready" && clock ? fmtRiyadh(clock, true) : clockState.status === "loading" ? "جارٍ التحقق من وقت الخادم…" : <span className="text-destructive">{clockState.status === "error" ? clockState.message : ""} — التسجيل متوقف <Button size="sm" variant="outline" className="ms-1 h-7" onClick={() => void retryClock()}>إعادة المحاولة</Button></span>}</span>
-        <span className={`inline-flex items-center gap-1 ${online ? "text-primary" : "text-destructive"}`}>{online ? <Wifi className="size-4" /> : <WifiOff className="size-4" />}{online ? "متصل" : "غير متصل"}</span>
-        <span className="ms-auto">عمليات التسجيل في الجلسة: <b data-testid="scan-count">{count}</b></span>
-        <label className="inline-flex items-center gap-1"><input type="checkbox" checked={sound} onChange={(e) => setSound(e.target.checked)} />نغمة تأكيد</label>
+        <span data-testid="server-clock" data-state={clockState.status} className="text-muted-foreground">{tr("w27.0471")} {clockState.status === "ready" && clock ? fmtRiyadh(clock, true) : clockState.status === "loading" ? tr("w27.0472") : <span className="text-destructive">{clockState.status === "error" ? clockState.message : ""} {tr("w27.0473")} <Button size="sm" variant="outline" className="ms-1 h-7" onClick={() => void retryClock()}>{tr("w27.0474")}</Button></span>}</span>
+        <span className={`inline-flex items-center gap-1 ${online ? "text-primary" : "text-destructive"}`}>{online ? <Wifi className="size-4" /> : <WifiOff className="size-4" />}{online ? tr("w27.0475") : tr("w27.0476")}</span>
+        <span className="ms-auto">{tr("w27.0477")} <b data-testid="scan-count">{count}</b></span>
+        <label className="inline-flex items-center gap-1"><input type="checkbox" checked={sound} onChange={(e) => setSound(e.target.checked)} />{tr("w27.0478")}</label>
       </div>
       <div role="tablist" className="flex gap-1 rounded-xl border bg-card p-1">
-        {([["reader", "قارئ باركود", Keyboard], ["camera", "كاميرا الهاتف", Camera]] as const).map(([m, l, I]) => (
+        {([["reader", tr("w27.0479"), Keyboard], ["camera", tr("w27.0480"), Camera]] as const).map(([m, l, I]) => (
           <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} className={`inline-flex flex-1 items-center justify-center gap-1 rounded-lg px-3 py-2 text-sm font-medium ${mode === m ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted"}`}><I className="size-4" />{l}</button>
         ))}
       </div>
-      {!verified && <p role="alert" className="rounded-xl border border-amber-500 bg-amber-500/10 p-3 text-sm">لا يُسجَّل أي حضور قبل التحقق من وقت الخادم. ساعة الجهاز لا تُستخدم أبدًا.</p>}
+      {!verified && <p role="alert" className="rounded-xl border border-warning bg-warning/10 p-3 text-sm">{tr("w27.0481")}</p>}
       {mode === "reader" ? <ReaderInput onCode={submit} /> : <CameraScan onCode={submit} />}
-      {pending && <p data-testid="scan-pending" role="status" className="rounded-xl border border-dashed p-3 text-sm text-muted-foreground">قُرئت البطاقة — بانتظار تأكيد الخادم…</p>}
+      {pending && <p data-testid="scan-pending" role="status" className="rounded-xl border border-dashed p-3 text-sm text-muted-foreground">{tr("w27.0482")}</p>}
       {last && (
         <div role="status" aria-live="assertive" className={`flex items-center gap-4 rounded-2xl border-2 p-4 ${tone}`}>
-          <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-background text-2xl font-bold">{String(last["name"] ?? "؟").slice(0, 1)}</div>
+          <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-background text-2xl font-bold">{String(last["name"] ?? tr("w27.0483")).slice(0, 1)}</div>
           <div className="min-w-0">
             {last["name"] && <p className="text-xl font-bold">{last["name"]}</p>}
-            {last["student_id"] && <p className="text-sm text-muted-foreground">رقم الطالب: {String(last["student_id"]).slice(0, 8)} • {last["section"]}</p>}
-            <p className="mt-1 flex items-center gap-1 font-semibold">{["present", "late"].includes(last["result"]) ? <CheckCircle2 className="size-5" /> : <XCircle className="size-5" />}{["present", "late"].includes(last["result"]) ? `أكد الخادم تسجيل الحضور: ${last["message"]}` : last["message"]}</p>
-            {last["at"] && <p className="text-xs text-muted-foreground">{last["result"] === "duplicate" ? "سُجّل سابقًا اليوم الساعة" : "وقت الوصول (الخادم)"}: {fmtRiyadh(last["at"])}</p>}
+            {last["student_id"] && <p className="text-sm text-muted-foreground">{tr("w27.0484")} {String(last["student_id"]).slice(0, 8)} • {last["section"]}</p>}
+            <p className="mt-1 flex items-center gap-1 font-semibold">{["present", "late"].includes(last["result"]) ? <CheckCircle2 className="size-5" /> : <XCircle className="size-5" />}{["present", "late"].includes(last["result"]) ? tr("w27.0485", { p0: String(last["message"]) }) : last["message"]}</p>
+            {last["at"] && <p className="text-xs text-muted-foreground">{last["result"] === "duplicate" ? tr("w27.0486") : tr("w27.0487")}: {fmtRiyadh(last["at"])}</p>}
           </div>
         </div>
       )}
-      <p className="text-xs text-muted-foreground">البطاقة للحضور الصباحي فقط وليست تصريح خروج. لا تُحفظ صور أو فيديو من الكاميرا.</p>
+      <p className="text-xs text-muted-foreground">{tr("w27.0488")}</p>
     </div>
   );
 }
 
-function ReaderInput({ onCode }: { onCode: (c: string) => Promise<void> }) {
+function ReaderInput({ onCode }: { onCode: (c: string) => Promise<void> }) { useT();
   const [code, setCode] = useState("");
   const ref = useRef<HTMLInputElement>(null);
   useEffect(() => {
@@ -156,10 +157,10 @@ function ReaderInput({ onCode }: { onCode: (c: string) => Promise<void> }) {
   }, []);
   return (
     <section className="rounded-2xl border bg-card p-5">
-      <h2 className="mb-1 flex items-center gap-2 font-bold"><ScanLine className="size-5 text-primary" />قارئ الباركود</h2>
-      <p className="mb-3 text-sm text-muted-foreground">يبقى المؤشر في الحقل؛ يكتب القارئ الرمز ويضغط Enter تلقائيًا.</p>
+      <h2 className="mb-1 flex items-center gap-2 font-bold"><ScanLine className="size-5 text-primary" />{tr("w27.0489")}</h2>
+      <p className="mb-3 text-sm text-muted-foreground">{tr("w27.0490")}</p>
       <form onSubmit={(e) => { e.preventDefault(); const c = code; setCode(""); void onCode(c).then(() => ref.current?.focus()); }}>
-        <Input ref={ref} type="password" dir="ltr" autoComplete="off" aria-label="رمز البطاقة" placeholder="امسح البطاقة" value={code} onChange={(e) => setCode(e.target.value)} className="h-12 text-lg" />
+        <Input ref={ref} type="password" dir="ltr" autoComplete="off" aria-label={tr("w27.0491")} placeholder={tr("w27.0492")} value={code} onChange={(e) => setCode(e.target.value)} className="h-12 text-lg" />
       </form>
     </section>
   );
@@ -167,7 +168,7 @@ function ReaderInput({ onCode }: { onCode: (c: string) => Promise<void> }) {
 
 type Detector = { detect: (v: HTMLVideoElement) => Promise<{ rawValue: string }[]> };
 
-function CameraScan({ onCode }: { onCode: (c: string) => Promise<void> }) {
+function CameraScan({ onCode }: { onCode: (c: string) => Promise<void> }) { useT();
   const video = useRef<HTMLVideoElement>(null);
   const stream = useRef<MediaStream | null>(null);
   const stopLoop = useRef<() => void>(() => undefined);
@@ -191,7 +192,7 @@ function CameraScan({ onCode }: { onCode: (c: string) => Promise<void> }) {
 
   const start = async (deviceId?: string) => {
     stop(); setErr(null); setWeak(false);
-    if (!navigator.mediaDevices?.getUserMedia) return setErr("المتصفح لا يدعم الكاميرا. استخدم قارئ الباركود.");
+    if (!navigator.mediaDevices?.getUserMedia) return setErr(tr("w27.0493"));
     try {
       const s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { ...(deviceId ? { deviceId: { exact: deviceId } } : { facingMode: { ideal: "environment" } }), width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 30 } } });
       stream.current = s;
@@ -225,8 +226,8 @@ function CameraScan({ onCode }: { onCode: (c: string) => Promise<void> }) {
     } catch (e) {
       stop();
       const n = (e as { name?: string }).name;
-      setErr(n === "NotAllowedError" ? "رُفض إذن الكاميرا. اسمح بالكاميرا من إعدادات المتصفح أو استخدم قارئ الباركود."
-        : n === "NotFoundError" || n === "OverconstrainedError" ? "لا توجد كاميرا متاحة على هذا الجهاز." : n === "NotReadableError" ? "الكاميرا مستخدمة في تطبيق آخر." : "تعذر تشغيل الكاميرا.");
+      setErr(n === "NotAllowedError" ? tr("w27.0494")
+        : n === "NotFoundError" || n === "OverconstrainedError" ? tr("w27.0495") : n === "NotReadableError" ? tr("w27.0496") : tr("w27.0497"));
     }
   };
   const toggleTorch = async () => {
@@ -236,17 +237,17 @@ function CameraScan({ onCode }: { onCode: (c: string) => Promise<void> }) {
   return (
     <section className="space-y-3 rounded-2xl border bg-card p-5">
       <div className="flex flex-wrap items-center gap-2">
-        {!running ? <Button onClick={() => void start(cam || undefined)}><Camera className="size-4" />تشغيل الكاميرا</Button> : <Button variant="outline" onClick={stop}>إيقاف الكاميرا</Button>}
-        {cams.length > 1 && <select aria-label="اختيار الكاميرا" className={selectCls("w-56")} value={cam} onChange={(e) => { setCam(e.target.value); void start(e.target.value); }}>{cams.map((c, i) => <option key={c.deviceId} value={c.deviceId}>{c.label || `كاميرا ${i + 1}`}</option>)}</select>}
-        {running && torch !== null && <Button variant="outline" onClick={toggleTorch}><Flashlight className="size-4" />{torch ? "إطفاء الإضاءة" : "تشغيل الإضاءة"}</Button>}
-        {running && engine && <span className="text-xs text-muted-foreground">المحرك: {engine}</span>}
+        {!running ? <Button onClick={() => void start(cam || undefined)}><Camera className="size-4" />{tr("w27.0498")}</Button> : <Button variant="outline" onClick={stop}>{tr("w27.0499")}</Button>}
+        {cams.length > 1 && <select aria-label={tr("w27.0500")} className={selectCls("w-56")} value={cam} onChange={(e) => { setCam(e.target.value); void start(e.target.value); }}>{cams.map((c, i) => <option key={c.deviceId} value={c.deviceId}>{c.label || tr("w27.0501", { p0: String(i + 1) })}</option>)}</select>}
+        {running && torch !== null && <Button variant="outline" onClick={toggleTorch}><Flashlight className="size-4" />{torch ? tr("w27.0502") : tr("w27.0503")}</Button>}
+        {running && engine && <span className="text-xs text-muted-foreground">{tr("w27.0504")} {engine}</span>}
       </div>
       {err && <p role="alert" className="rounded-xl border border-destructive bg-destructive/5 p-3 text-sm text-destructive">{err}</p>}
       <div className={`relative mx-auto aspect-[4/3] w-full max-w-md overflow-hidden rounded-2xl bg-muted ${running ? "" : "hidden"}`}>
         <video ref={video} className="size-full object-cover" playsInline muted />
         <div aria-hidden className="pointer-events-none absolute inset-x-8 top-1/2 h-24 -translate-y-1/2 rounded-xl border-4 border-primary/80 shadow-[0_0_0_9999px_rgb(0_0_0/0.35)]" />
       </div>
-      {running && weak && <p className="text-sm text-amber-700">لم تُقرأ بطاقة بعد: قرّب البطاقة، ثبّتها داخل الإطار، وحسّن الإضاءة.</p>}
+      {running && weak && <p className="text-sm text-warning">{tr("w27.0505")}</p>}
     </section>
   );
 }

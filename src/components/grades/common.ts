@@ -1,39 +1,42 @@
-// Shared labels/helpers for the grades section. Calculations live in Postgres (_gb_total); the UI only mirrors them.
-export const GB_STATUS: Record<string, string> = {
-  not_started: "لم يُفتح", draft: "مسودة", submitted: "بانتظار المراجعة", returned: "معاد للمعلم",
-  reviewed: "بانتظار الاعتماد", approved: "معتمد (مقفل)", published: "منشور",
-};
+
+import { tr } from "@/i18n";
+import { lazyT } from "@/i18n/ws27";// Shared labels/helpers for the grades section. Calculations live in Postgres (_gb_total); the UI only mirrors them.
+export const GB_STATUS: Record<string, string> = lazyT(() => ({
+  not_started: tr("w27.1141"), draft: tr("w27.0064"), submitted: tr("w27.0409"), returned: tr("w27.1142"),
+  reviewed: tr("w27.1143"), approved: tr("w27.1144"), published: tr("w27.1145"),
+}));
 export const GB_TONE: Record<string, string> = {
   not_started: "bg-muted text-muted-foreground", draft: "bg-muted text-foreground", submitted: "bg-warning/15 text-warning-foreground",
   returned: "bg-destructive/10 text-destructive", reviewed: "bg-primary/10 text-primary", approved: "bg-success/15 text-success", published: "bg-success/20 text-success",
 };
-export const ENTRY_STATUS: Record<string, string> = { missing: "لم تُرصد", score: "درجة", absent: "غائب", exempt: "معفى" };
-export const PLAN_STATUS: Record<string, string> = { draft: "مسودة", approved: "معتمدة", retired: "موقوفة" };
-export const PERIOD_STATUS: Record<string, string> = { open: "مفتوحة", closed: "مغلقة", locked: "مقفلة" };
-export const CORR_STATUS: Record<string, string> = { pending: "معلّق", approved: "معتمد", rejected: "مرفوض" };
-export const EVENT_LABEL: Record<string, string> = {
-  opened: "فُتح السجل", entries_saved: "حُفظت درجات", homework_linked: "رُبطت درجات واجبات", submitted: "أُرسل للمراجعة",
-  reviewed: "قُبلت المراجعة", returned: "أُعيد للمعلم", approved: "اعتُمد وقُفل", published: "نُشر للطلاب والأسر",
-  reopened: "أُعيد الفتح", correction_requested: "طُلب تصحيح", correction_applied: "طُبق تصحيح", correction_rejected: "رُفض تصحيح",
-};
+export const ENTRY_STATUS: Record<string, string> = lazyT(() => ({ missing: tr("w27.1146"), score: tr("w27.1147"), absent: tr("w27.0385"), exempt: tr("w27.1148") }));
+export const PLAN_STATUS: Record<string, string> = lazyT(() => ({ draft: tr("w27.0064"), approved: tr("w27.1149"), retired: tr("w27.1150") }));
+export const PERIOD_STATUS: Record<string, string> = lazyT(() => ({ open: tr("w27.1151"), closed: tr("w27.1152"), locked: tr("w27.1153") }));
+export const CORR_STATUS: Record<string, string> = lazyT(() => ({ pending: tr("w27.1154"), approved: tr("w27.0395"), rejected: tr("w27.0212") }));
+export const EVENT_LABEL: Record<string, string> = lazyT(() => ({
+  opened: tr("w27.1155"), entries_saved: tr("w27.1156"), homework_linked: tr("w27.1157"), submitted: tr("w27.1158"),
+  reviewed: tr("w27.1159"), returned: tr("w27.1160"), approved: tr("w27.1161"), published: tr("w27.1162"),
+  reopened: tr("w27.1163"), correction_requested: tr("w27.1164"), correction_applied: tr("w27.1165"), correction_rejected: tr("w27.1166"),
+  exception_granted: tr("w27.1168"), exception_revoked: tr("w27.1169"), note_saved: tr("w27.1170"),
+}));
 
 /** Contribution of one item = score / max × weight (weight applied once). Mirrors _gb_total for previews only. */
 export function contribution(score: number, max: number, weight: number) {
   return (score / max) * weight;
 }
 
-/** Spreadsheet cell → entry. "غ" absent, "م" exempt, number = score, blank = untouched. */
+/** Spreadsheet cell → entry. "غ"/"A" absent, "م"/"E" exempt, number = score, blank = untouched. */
 export function parseCell(v: unknown): { status: string; score?: number } | null {
   const s = String(v ?? "").trim();
   if (!s) return null;
-  if (s === "غ" || s === "غائب") return { status: "absent" };
-  if (s === "م" || s === "معفى") return { status: "exempt" };
+  const u = s.toUpperCase();
+  if (s === "غ" || s === "غائب" || u === "A" || u === "ABSENT") return { status: "absent" };
+  if (s === "م" || s === "معفى" || u === "E" || u === "EXEMPT") return { status: "exempt" };
   const n = Number(s.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))));
-  if (Number.isNaN(n)) throw new Error(`قيمة غير صالحة: ${s}`);
+  if (Number.isNaN(n)) throw new Error(tr("w27.1167", { p0: String(s) }));
   return { status: "score", score: n };
 }
 
-Object.assign(EVENT_LABEL, { exception_granted: "مُنح استثناء موعد", exception_revoked: "أُلغي استثناء موعد", note_saved: "حُفظت ملاحظة للأسرة" });
 
 export type PlanLike = { total: number | string; decimals: number; rounding: string; absent_policy: string; exempt_policy: string };
 export type ItemLike = { id: string; max_score: number | string; weight: number | string };
@@ -72,21 +75,21 @@ export type ImportError = { line: number; student: string; item: string; message
 /** Validates a course template (AOA, header row starts with "المعرّف"). The file can never choose the course, the item maximum or the user:
  *  only rows of listed students and listed item columns are read. Formula cells are reported by the caller (readSheet). */
 export function checkGradeImport(aoa: unknown[][], students: { id: string; name: string; active: boolean }[], items: ImportItem[]) {
-  const hi = aoa.findIndex((r) => String(r[0] ?? "").trim() === "المعرّف");
-  if (hi < 0) throw new Error("القالب غير صالح: لم يُعثر على عمود المعرّف");
+  const hi = aoa.findIndex((r) => ["المعرّف", "Identifier"].includes(String(r[0] ?? "").trim()));
+  if (hi < 0) throw new Error(tr("w27.1171"));
   const byId = new Map(students.map((s) => [s.id, s]));
   const rows: ImportRow[] = []; const errors: ImportError[] = []; const seen = new Map<string, number>();
   aoa.slice(hi + 1).forEach((r, n) => {
     const line = hi + n + 2; const sid = String(r[0] ?? "").trim();
     if (!sid) return;
     const st = byId.get(sid);
-    if (!st || !st.active) return void errors.push({ line, student: String(r[1] ?? sid), item: "—", message: "طالب غير مستهدف في هذا المقرر" });
-    if (seen.has(sid)) return void errors.push({ line, student: st.name, item: "—", message: `الطالب مكرر (سبق في السطر ${seen.get(sid)})` });
+    if (!st || !st.active) return void errors.push({ line, student: String(r[1] ?? sid), item: "—", message: tr("w27.1172") });
+    if (seen.has(sid)) return void errors.push({ line, student: st.name, item: "—", message: tr("w27.1173", { p0: String(seen.get(sid)) }) });
     seen.set(sid, line);
     items.forEach((it, j) => {
       try {
         const c = parseCell(r[j + 2]); if (!c) return;
-        if (c.status === "score" && (c.score! < 0 || c.score! > Number(it.max_score))) throw new Error(`خارج النطاق 0–${it.max_score}`);
+        if (c.status === "score" && (c.score! < 0 || c.score! > Number(it.max_score))) throw new Error(tr("w27.1174", { p0: String(it.max_score) }));
         rows.push({ student_id: sid, item_id: it.id, status: c.status, score: c.score ?? null });
       } catch (e) { errors.push({ line, student: st.name, item: it.name, message: (e as Error).message }); }
     });
