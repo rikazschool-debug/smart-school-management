@@ -16,3 +16,4 @@ import "./ws21";
 import "./ws23";
 import "./ws24";
 import "./ws25";
+import "./ws26";

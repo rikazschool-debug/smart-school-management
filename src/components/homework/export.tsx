@@ -6,20 +6,22 @@ import { db, type Row } from "@/components/crud-page";
 import { Button } from "@/components/ui/button";
 import { arabicError } from "@/lib/session";
 import { exportPdf, exportXlsx } from "@/lib/export";
+import { useT, tr } from "@/i18n";
+import { lz } from "@/i18n/ws26";
 
-export const REPORT_LABEL: Record<string, string> = {
-  homework: "واجبات المقرر وحالاتها",
-  submissions: "التسليمات والمحاولات والتأخر",
-  pending: "ما ينتظر التصحيح",
-  results: "الدرجات الظاهرة للطلاب",
-  family: "ملخص واجبات أبنائي",
-};
+export const REPORT_LABEL: Record<string, string> = lz(() => ({
+  homework: tr("ws26.homework_export.1139"),
+  submissions: tr("ws26.homework_export.1140"),
+  pending: tr("ws26.homework_export.1141"),
+  results: tr("ws26.homework_export.1142"),
+  family: tr("ws26.homework_export.1143"),
+}));
 
-const ORDER = ["الطالب", "الواجب", "الحالة", "الإتاحة", "الموعد", "الموعد المطبق", "النوع", "المحاولة", "وقت التسليم", "متأخر", "الدرجة", "من", "النسبة %", "تاريخ الظهور", "المستهدفون", "سلّموا", "نتائج ظاهرة"];
-const VALUE_AR: Record<string, string> = {
-  draft: "مسودة", scheduled: "مجدول", published: "متاح للطلاب", closed: "مغلق", archived: "مؤرشف", cancelled: "ملغى",
-  none: "لم يسلّم", submitted: "مسلّم", resubmitted: "أعيد التسليم", returned: "معاد للاستكمال", paper: "تسليم ورقي", late: "متأخر",
-};
+const ORDER = lz(() => ([tr("ws26.guidance_reports.329"), tr("ws26.homework_export.1144"), tr("ws26.guidance_reports.330"), tr("ws26.homework_export.1145"), tr("ws26.guidance_cases.490"), tr("ws26.homework_export.1146"), tr("ws26.homework_new.254"), tr("ws26.homework_id.177"), tr("ws26.homework_export.1147"), tr("ws26.homework_list.1012"), tr("ws26.homework_export.1148"), tr("ws26.homework_id.189"), tr("ws26.homework_export.1149"), tr("ws26.homework_export.1150"), tr("ws26.homework_new.263"), tr("ws26.homework_export.1151"), tr("ws26.homework_export.1152")]));
+const VALUE_AR: Record<string, string> = lz(() => ({
+  draft: tr("ws26.guidance_model.297"), scheduled: tr("ws26.homework_export.1153"), published: tr("ws26.homework_export.1154"), closed: tr("ws26.homework_export.1155"), archived: tr("ws26.homework_export.1156"), cancelled: tr("ws26.guidance_case_model.698"),
+  none: tr("ws26.homework_export.1157"), submitted: tr("ws26.homework_export.1158"), resubmitted: tr("ws26.homework_export.1159"), returned: tr("ws26.homework_export.1160"), paper: tr("ws26.homework_export.1161"), late: tr("ws26.homework_list.1012"),
+}));
 const cell = (v: unknown) => {
   let s = v == null ? "" : String(v);
   if (VALUE_AR[s]) s = VALUE_AR[s]!;
@@ -41,7 +43,7 @@ export function toCsv(rows: Row[]): string {
   return "\uFEFF" + [cols.join(","), ...rows.map((r) => cols.map((c) => cell(r[c])).join(","))].join("\r\n");
 }
 
-export function ExportBar({ course, kinds, note }: { course: string | null; kinds: string[]; note?: string }) {
+export function ExportBar({ course, kinds, note }: { course: string | null; kinds: string[]; note?: string }) { const t = useT();
   const [kind, setKind] = useState(kinds[0]!);
   const [preview, setPreview] = useState<Row[] | null>(null);
   const [busy, setBusy] = useState(false);
@@ -56,21 +58,21 @@ export function ExportBar({ course, kinds, note }: { course: string | null; kind
     const blob = new Blob([toCsv(rows)], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `rikaz-${kind}-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); URL.revokeObjectURL(a.href);
   }
-  const meta = () => ({ title: REPORT_LABEL[kind] ?? "تقرير", filters: [REPORT_LABEL[kind] ?? kind], note: kind === "family" ? "تظهر الدرجة بعد حفظ المعلم للتصحيح فقط." : "تقرير اطلاع؛ لا يمنح صلاحية تعديل." });
+  const meta = () => ({ title: REPORT_LABEL[kind] ?? t("ws26.guidance_case_model.672"), filters: [REPORT_LABEL[kind] ?? kind], note: kind === "family" ? t("ws26.homework_export.1162") : t("ws26.homework_export.1163") });
   return (
     <div className="mb-4 space-y-2 rounded-xl border bg-card p-3">
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        <span className="font-semibold">تصدير تقرير</span>
-        <select aria-label="نوع التقرير" className={selectCls(undefined, true)} value={kind} onChange={(e) => { setKind(e.target.value); setPreview(null); }}>
+        <span className="font-semibold">{t("ws26.homework_export.1164")}</span>
+        <select aria-label={t("ws26.homework_export.1165")} className={selectCls(undefined, true)} value={kind} onChange={(e) => { setKind(e.target.value); setPreview(null); }}>
           {kinds.map((k) => <option key={k} value={k}>{REPORT_LABEL[k]}</option>)}
         </select>
-        <Button size="sm" variant="outline" disabled={busy} onClick={load}>معاينة النطاق</Button>
+        <Button size="sm" variant="outline" disabled={busy} onClick={load}>{t("ws26.homework_export.1166")}</Button>
         <Button size="sm" disabled={busy} onClick={async () => { const r = preview ?? (await load()); if (r) { const t = toTable(r); exportXlsx(meta(), t.headers, t.body); } }}><Download className="size-4" /> Excel</Button>
         <Button size="sm" variant="outline" disabled={busy} onClick={async () => { const r = preview ?? (await load()); if (r) { const t = toTable(r); setBusy(true); try { await exportPdf(meta(), t.headers, t.body); } finally { setBusy(false); } } }}><Download className="size-4" /> PDF</Button>
         <Button size="sm" variant="ghost" disabled={busy} onClick={async () => { const r = preview ?? (await load()); if (r) download(r); }}>CSV</Button>
       </div>
-      <p className="text-xs text-muted-foreground">{note ?? "النسبة = الدرجة ÷ الدرجة القصوى × 100؛ الواجبات دون درجة لا تدخل في النسب. لا يتضمن التقرير نصوص التسليمات أو روابط المرفقات."}</p>
-      {preview && <p className="text-xs">{preview.length} صف ضمن صلاحيتك{preview.length ? ` · الأعمدة: ${Object.keys(preview[0]!).join("، ")}` : ""}</p>}
+      <p className="text-xs text-muted-foreground">{note ?? t("ws26.homework_export.1167")}</p>
+      {preview && <p className="text-xs">{preview.length} {" "}{t("ws26.homework_export.1168")}{preview.length ? t("ws26.homework_export.1169", { p0: Object.keys(preview[0]!).join(t("ws26.classrooms_section_id.62")) }) : ""}</p>}
     </div>
   );
 }
