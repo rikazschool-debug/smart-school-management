@@ -11,3 +11,4 @@ registerDict("en", shellEn);
 import "./ws17";
 import "./ws18";
 registerDict("ar", ar19); registerDict("en", en19);
+import "./ws21";
