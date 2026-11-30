@@ -1475,3 +1475,4 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - Nov 30: withdraw-e2e 13/13 — withdrawn student/guardian lose course access, guardian keeps child record and finance read.
 - Nov 30: offered-grades-e2e 8/8; students list gains «العام الدراسي» filter; promotion hides «بقاء» when the grade is not offered.
 - Nov 30: year-transition-e2e 19/19; promo-e2e 12/12 (checks 7/9 updated to the deferred-close rule, guardian-link fixture fixed); school-years 12/12; withdraw 13/13; offered-grades 8/8. Branch gating switched to schools.kind. UI not browser-tested.
+- Nov 30: year-transition 23/23 (server past-year + branch checks), sf-years 14/14 (carry-over re-run), rls 96/96, homework 37/37, promo 12/12, school-years 12/12, withdraw 13/13, offered-grades 8/8; schools-e2e #7 pre-existing.

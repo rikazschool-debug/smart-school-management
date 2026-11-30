@@ -81,8 +81,23 @@ try {
   check("17 revoking the role grant hides it again on the next request", !(await allowed(t1, Y1)));
   const ya = (await t1.c.from("year_access" as never).select("id")).data ?? [];
   check("18 non-owners cannot read access settings", (ya as any[]).length === 0);
+  // server-side: closed-year lists follow the grant (direct table reads, as reports/exports use)
+  const secRead = async (u: typeof t1) => ((await u.c.from("sections").select("id").eq("year_id", Y1)).data ?? []).length;
+  await admin.from("memberships").update({ role: "principal" }).eq("user_id", t1.id).eq("org_id", org);
+  const hidden = await secRead(t1);
+  await owner.c.rpc("year_access_set" as never, { _school: A, _years: [Y1], _user: t1.id, _role: null, _allow: true } as never);
+  const shown = await secRead(t1);
+  check("19a closed-year sections hidden from a principal without grant, shown after grant", hidden === 0 && shown >= 1, { hidden, shown });
+  await owner.c.rpc("year_access_set" as never, { _school: A, _years: [Y1], _user: t1.id, _role: null, _allow: null } as never);
+  check("19b revoking hides them again on the next request", (await secRead(t1)) === 0);
+  check("19c owner still reads closed-year sections", (await secRead(owner)) >= 1);
+  // non-educational branch refuses school data on the server
+  const Bid = (await owner.c.rpc("org_school_save", { _org: org, _id: null, _name: "مستودع", _code: null, _city: null, _stage_type: null })).data as string; tr.addSchool(Bid);
+  await owner.c.rpc("org_school_set_kind" as never, { _id: Bid, _kind: "branch", _activity: "مستودع" } as never);
+  const bs = await owner.c.from("stages").insert({ school_id: Bid, name: "مرحلة" });
+  check("19d branch refuses academic structure on the server", !!bs.error, bs.error);
   const audit = (await admin.from("access_audit").select("id").eq("org_id", org).eq("action", "year_access_set")).data ?? [];
-  check("19 access changes logged", audit.length === 3, audit.length);
+  check("19 access changes logged", audit.length === 5, audit.length);
 } catch (e) { bad++; console.error(e); }
 finally {
   console.log(`\n${ok} passed, ${bad} failed`);
