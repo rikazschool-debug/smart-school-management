@@ -5,11 +5,12 @@ import { Label } from "@/components/ui/label";
 import { selectCls } from "@/components/ui/native-select";
 import { ErrorState, LoadingState } from "@/components/states";
 import { arabicError } from "@/lib/session";
+import { useT } from "@/i18n";
 
 /** One ready-made list per kind. Grades are grouped by stage and fill the form's own «المرحلة» field — no second stage picker. */
 export function AcademicPresetPicker({ kind, org, school, onSelect }: {
   kind: "stage" | "grade"; org: string; school: string; onSelect: (values: Row) => void;
-}) {
+}) { const t = useT();
   const [selected, setSelected] = useState("");
   const stages = useOptions("stages", "name", kind === "grade" ? school : null, { available: true });
   const catalog = useQuery({
@@ -40,16 +41,16 @@ export function AcademicPresetPicker({ kind, org, school, onSelect }: {
   };
   return <section className="space-y-3 border-b pb-4">
     <div className="space-y-1.5">
-      <Label htmlFor="academic-preset-name">{kind === "stage" ? "المرحلة الجاهزة" : "الصف الجاهز"}</Label>
+      <Label htmlFor="academic-preset-name">{kind === "stage" ? t("ws25.co.academic_preset_picker.1") : t("ws25.co.academic_preset_picker.2")}</Label>
       <select id="academic-preset-name" className={selectCls("w-full")} value={selected} onChange={e => pick(e.target.value)}>
-        <option value="">{kind === "stage" ? "اختر المرحلة" : "اختر الصف"}</option>
+        <option value="">{kind === "stage" ? t("ws25.co.academic_preset_picker.3") : t("ws25.co.academic_preset_picker.4")}</option>
         {kind === "stage"
           ? rows.map(r => <option key={r["id"]} value={r["id"]}>{r["name"]}</option>)
           : groups.map(g => <optgroup key={g.stage.value} label={g.stage.label}>
               {g.items.map(r => <option key={r["id"]} value={r["id"]}>{r["name"]}</option>)}
             </optgroup>)}
       </select>
-      {kind === "grade" && <p className="text-xs text-muted-foreground">تُملأ المرحلة تلقائيًا في الحقل أدناه.</p>}
+      {kind === "grade" && <p className="text-xs text-muted-foreground">{t("ws25.co.academic_preset_picker.5")}</p>}
     </div>
   </section>;
 }
@@ -60,7 +61,7 @@ export const stageKey = (n: unknown) => String(n ?? "").trim().replace(/^الم�
 /** Grade name select: lists only the approved grades of the stage chosen in the same form. */
 export function GradeNameSelect({ org, school, value, values, set }: {
   org: string; school: string; value: unknown; values: Row; set: (patch: Row) => void;
-}) {
+}) { const t = useT();
   const stages = useOptions("stages", "name", school);
   const catalog = useQuery({
     queryKey: ["academic-catalog", org],
@@ -81,7 +82,7 @@ export function GradeNameSelect({ org, school, value, values, set }: {
   const known = items.some(r => r["name"] === current);
   return <select id="name" className={selectCls("w-full")} value={current} disabled={!stage || catalog.isLoading}
     onChange={e => { const r = items.find(x => x["name"] === e.target.value); set({ name: e.target.value, sort_order: r?.["sort_order"] ?? null }); }}>
-    <option value="">{!stage ? "اختر المرحلة أولًا" : catalog.isLoading ? "جارٍ التحميل…" : items.length ? "اختر الصف" : "لا توجد صفوف معتمدة لهذه المرحلة"}</option>
+    <option value="">{!stage ? t("ws25.co.academic_preset_picker.6") : catalog.isLoading ? t("ws25.co.academic_preset_picker.7") : items.length ? t("ws25.co.academic_preset_picker.4") : t("ws25.co.academic_preset_picker.8")}</option>
     {current && !known && <option value={current}>{current}</option>}
     {items.map(r => <option key={r["id"]} value={r["name"]}>{r["name"]}</option>)}
   </select>;
