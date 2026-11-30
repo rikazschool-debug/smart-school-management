@@ -5,8 +5,9 @@ import { db, type Row } from "@/components/crud-page";
 import { LoadingState } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { arabicError } from "@/lib/session";
-import { ROLE_AR } from "@/lib/comm";
+import { ROLE_AR } from "@/i18n/ws23";
 
+import { useT } from "@/i18n";
 export type XbState = { mode: "off" | "all" | "scoped"; schools: string[]; roles: string[]; me: boolean; owner: boolean };
 
 /** Cross-branch staff messaging state for the current org (server decides `me`). */
@@ -26,6 +27,7 @@ const STAFF_ROLES = ["principal", "vice_principal", "dept_head", "supervisor", "
 
 /** Org-owner setting «التواصل بين الفروع». */
 export function XbranchSettings({ orgId }: { orgId: string }) {
+  const t = useT();
   const q = useXbranch(orgId);
   const schools = useQuery({
     queryKey: ["xb-schools", orgId],
@@ -46,31 +48,31 @@ export function XbranchSettings({ orgId }: { orgId: string }) {
       const { error } = await db.rpc("xb_save" as never, { _org: orgId, _mode: v.mode, _schools: v.mode === "scoped" ? v.schools : [], _roles: v.mode === "scoped" ? v.roles : [] } as never);
       setBusy(false);
       if (error) return void toast.error(arabicError(error));
-      toast.success("حُفظ إعداد التواصل بين الفروع"); q.refetch();
+      toast.success(t("ws23.xb.1")); q.refetch();
     }}>
-      <h3 className="font-semibold">التواصل بين الفروع</h3>
-      <p className="text-xs text-muted-foreground">يسمح للموظفين والمعلمين بمراسلة زملائهم في فروع المجموعة الأخرى. المراسلة لا تمنح أي وصول لملفات الفرع الآخر أو بيانات طلابه، ولا تشمل الطلاب وأولياء الأمور.</p>
+      <h3 className="font-semibold">{t("ws23.xb.2")}</h3>
+      <p className="text-xs text-muted-foreground">{t("ws23.xb.3")}</p>
       <div className="flex flex-wrap gap-3">
-        {([["off", "متوقف"], ["all", "لكل الموظفين"], ["scoped", "لفروع وأدوار محددة"]] as const).map(([k, l]) => (
+        {([["off", t("ws23.xb.4")], ["all", t("ws23.xb.5")], ["scoped", t("ws23.xb.6")]] as const).map(([k, l]) => (
           <label key={k} className="flex items-center gap-1"><input type="radio" name="xbmode" checked={v.mode === k} onChange={() => setV({ ...v, mode: k })} />{l}</label>
         ))}
       </div>
       {v.mode === "scoped" && (
         <>
-          <fieldset><legend className="font-medium">الفروع المشمولة (بدون اختيار = كل الفروع)</legend>
+          <fieldset><legend className="font-medium">{t("ws23.xb.7")}</legend>
             <div className="mt-1 flex flex-wrap gap-3">{(schools.data ?? []).map((s) => (
               <label key={s["id"]} className="flex items-center gap-1"><input type="checkbox" checked={v.schools.includes(s["id"])} onChange={() => tog("schools", s["id"])} />{s["name"]}</label>
             ))}</div>
           </fieldset>
-          <fieldset><legend className="font-medium">الأدوار المشمولة (بدون اختيار = كل الأدوار)</legend>
+          <fieldset><legend className="font-medium">{t("ws23.xb.8")}</legend>
             <div className="mt-1 flex flex-wrap gap-3">{STAFF_ROLES.map((r) => (
               <label key={r} className="flex items-center gap-1"><input type="checkbox" checked={v.roles.includes(r)} onChange={() => tog("roles", r)} />{ROLE_AR[r] ?? r}</label>
             ))}</div>
           </fieldset>
-          <p className="text-xs text-muted-foreground">يُطبَّق النطاق على المرسل والمستلم معًا من الخادم.</p>
+          <p className="text-xs text-muted-foreground">{t("ws23.xb.9")}</p>
         </>
       )}
-      <Button size="sm" disabled={busy}>{busy ? "جارٍ الحفظ…" : "حفظ"}</Button>
+      <Button size="sm" disabled={busy}>{busy ? t("ws23.xb.10") : t("ws23.xb.11")}</Button>
     </form>
   );
 }

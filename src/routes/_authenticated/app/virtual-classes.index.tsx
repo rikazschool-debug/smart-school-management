@@ -4,19 +4,21 @@ import { EmptyState, ForbiddenState, PageHeader } from "@/components/states";
 import { useSession } from "@/lib/session";
 import { NAV_BY_ROLE } from "@/lib/roles";
 
+import { useT, tr } from "@/i18n";
 export const Route = createFileRoute("/_authenticated/app/virtual-classes/")({
-  head: () => ({ meta: [{ title: "الحصص الافتراضية | ركاز" }, { name: "description", content: "جدولة حصص افتراضية للفصول بالصوت ومشاركة الشاشة مع سجل حضور المعلمين والطلاب" }] }),
+  head: () => ({ meta: [{ title: tr("ws23.vci.1") }, { name: "description", content: tr("ws23.vci.2") }] }),
   component: Page,
 });
 
 function Page() {
+  const t = useT();
   const { active } = useSession();
   if (!active || !NAV_BY_ROLE[active.role].includes("virtual")) return <ForbiddenState />;
-  if (!active.schoolId) return <EmptyState title="اختر مدرسة أولًا" hint="الحصص الافتراضية تُدار لكل مدرسة من قائمة المدارس أعلى الصفحة." />;
+  if (!active.schoolId) return <EmptyState title={t("ws23.vci.3")} hint={t("ws23.vci.4")} />;
   const manage = active.role === "principal" || active.role === "org_owner";
   return (
     <>
-      <PageHeader title="الحصص الافتراضية" desc="صوت جماعي ومشاركة شاشة لطلاب الفصل — جدولة مستقلة عن الجدول المدرسي، مع سجل حضور بالتوقيت." />
+      <PageHeader title={t("ws23.vci.5")} desc={t("ws23.vci.6")} />
       <VirtualClasses school={active.schoolId} canManage={manage} isStudent={active.role === "student"} />
     </>
   );
