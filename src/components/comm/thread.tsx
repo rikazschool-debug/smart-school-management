@@ -142,7 +142,7 @@ export function Thread({ conv, onBack, onChanged }: { conv: Row; onBack: () => v
   return (
     <div className="flex h-full min-h-0 flex-col">
       <header className="flex items-center gap-2 border-b bg-card px-3 py-2.5">
-        <Button variant="ghost" size="icon" className="md:hidden" aria-label={t("ws23.thread.7")} onClick={onBack}><ArrowRight className="size-5" /></Button>
+        <Button variant="ghost" size="icon" className="md:hidden" aria-label={t("ws23.thread.7")} onClick={onBack}><ArrowRight className="size-5 ltr:rotate-180" /></Button>
         <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-secondary font-bold text-secondary-foreground">{String(conv["title"] ?? t("ws23.thread.8")).trim().charAt(0)}</span>
         <div className="min-w-0 flex-1">
           <h2 className="flex min-w-0 items-center gap-2 font-bold leading-tight"><span className="truncate">{conv["title"]}</span>{peer && <PresenceBadge p={peer} />}</h2>

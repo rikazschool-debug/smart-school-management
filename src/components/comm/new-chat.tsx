@@ -13,7 +13,7 @@ import { arabicError, type AppContext } from "@/lib/session";
 import { PeoplePicker, usePeopleByIds } from "@/components/people-picker";
 import { useXbranch } from "@/components/comm/xbranch";
 
-import { useT, tr, localeOf } from "@/i18n";
+import { useT, tr, localeOf, getLang } from "@/i18n";
 const sel = selectCls("w-full");
 
 export function NewChatDialog({ ctx, open, onOpenChange, onCreated }: { ctx: AppContext & { schoolId: string }; open: boolean; onOpenChange: (v: boolean) => void; onCreated: (id: string) => void }) {
@@ -140,7 +140,7 @@ function AdminFamilyStart({ ctx, onCreated }: { ctx: AppContext & { schoolId: st
         const g = r["guardians"]; const e = m.get(g.id) ?? { id: g.id as string, name: g.full_name as string, kids: [] as { id: string; name: string; rel: string }[] };
         e.kids.push({ id: r["student_id"], name: r["students"]?.full_name, rel: r["relationship"] }); m.set(g.id, e);
       }
-      return [...m.values()].sort((a, b) => a.name.localeCompare(b.name, localeOf()));
+      return [...m.values()].sort((a, b) => a.name.localeCompare(b.name, getLang() === "ar" ? "ar" : localeOf()));
     },
   });
   const shown = (list.data ?? []).filter((g) => !q.trim() || g.name.includes(q.trim()) || g.kids.some((k) => k.name?.includes(q.trim())));

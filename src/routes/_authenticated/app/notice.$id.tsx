@@ -23,7 +23,7 @@ function Page() {
     <div className="space-y-4">
       <PageHeader title={t("ws23.notice.3")} />
       {q.isLoading ? <LoadingState rows={2} /> : q.error ? <ErrorState message={arabicError(q.error)} /> : (
-        <Section title={q.data!.title} desc={`${q.data!.ref} · ${q.data!.sender} · ${fmtDateTime(q.data!.sent_at)}`}>
+        <Section title={q.data!.title} desc={`${q.data!.ref} · ${q.data!.sender} · ${fmtDateTime(q.data!.sent_at, "ar-SA", true)}`}>
           <p className="whitespace-pre-wrap text-sm">{q.data!.body}</p>
           <div className="mt-3"><NoticeFiles id={id} editable={false} /></div>
         </Section>

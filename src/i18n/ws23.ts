@@ -1,4 +1,4 @@
-import { fmtDate, fmtTime, registerDict, translate, type Dict } from "./core";
+import { fmtDate, fmtTime, getLang, registerDict, translate, type Dict } from "./core";
 
 /** Communication batch (ws/23): chat, circulars, collaboration, notifications, virtual classes. Registered with one import line in dict.ts. */
 const ar: Dict = {
@@ -914,7 +914,7 @@ const en: Dict = {
   "ws23.circs.38": " • Acknowledgement{p0}",
   "ws23.circs.39": " by {p0}",
   "ws23.circs.40": " • Version {p0}",
-  "ws23.circs.41": "→ All circulars",
+  "ws23.circs.41": "← All circulars",
   "ws23.circs.42": " (published by: {p0})",
   "ws23.circs.43": "• Version",
   "ws23.circs.44": " • Acknowledgement due {p0}",
@@ -1751,12 +1751,24 @@ export const ROLE_AR = lazyMap(() => ({
   student_affairs: tt("ws23.role.student_affairs"), teacher: tt("ws23.role.teacher"), guardian: tt("ws23.role.guardian"), student: tt("ws23.role.student"), counselor: tt("ws23.role.counselor"), nurse: tt("ws23.role.nurse"), security: tt("ws23.role.security"),
 }));
 
-/** Today: time of day; otherwise a short date. Follows the active language, Latin digits. */
+/** Today: time of day; otherwise a short date. Arabic keeps the original browser formatting; English uses en-GB. */
 export function timeLabel(iso: string): string {
   const d = new Date(iso);
-  return fmtDate(d, { day: "numeric", month: "numeric", year: "numeric" }) === fmtDate(new Date(), { day: "numeric", month: "numeric", year: "numeric" })
-    ? fmtTime(d)
-    : fmtDate(d, { day: "numeric", month: "short" });
+  if (getLang() === "ar") {
+    return d.toDateString() === new Date().toDateString()
+      ? d.toLocaleTimeString("ar", { hour: "2-digit", minute: "2-digit" })
+      : d.toLocaleDateString("ar", { day: "numeric", month: "short" });
+  }
+  const dayKey = { day: "numeric", month: "numeric", year: "numeric" } as const;
+  return fmtDate(d, dayKey) === fmtDate(new Date(), dayKey) ? fmtTime(d) : fmtDate(d, { day: "numeric", month: "short" });
 }
-/** Date + time in the active language (replaces toLocaleString("ar")). */
-export const fmtDateTime = (d: Date | string | number) => fmtDate(d, { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
+/** Date + time. In Arabic this is exactly the old toLocaleString(arLocale) call; English uses en-GB. */
+export function fmtDateTime(d: Date | string | number, arLocale = "ar", riyadh = false): string {
+  if (getLang() === "ar") return new Date(d).toLocaleString(arLocale, riyadh ? { timeZone: "Asia/Riyadh" } : undefined);
+  return fmtDate(d, { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
+}
+/** Date only. In Arabic this is exactly the old toLocaleDateString(arLocale) call; English uses en-GB. */
+export function fmtDateOnly(d: Date | string | number, arLocale = "ar"): string {
+  if (getLang() === "ar") return new Date(d).toLocaleDateString(arLocale);
+  return fmtDate(d);
+}

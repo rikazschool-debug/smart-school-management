@@ -16,10 +16,10 @@ import { canPublishCircularWith } from "@/lib/roles";
 import { useSchoolPerms } from "@/lib/school-perms";
 import { DeptPicker } from "@/components/comm/dept-picker";
 import { BUCKET, SafeText, openFile } from "@/lib/comm";
-import { PRIORITY_LABEL, ROLE_AR, fmtDateTime } from "@/i18n/ws23";
+import { PRIORITY_LABEL, ROLE_AR, fmtDateOnly, fmtDateTime } from "@/i18n/ws23";
 import { MemberPicker } from "@/components/comm/member-picker";
 
-import { useT, tr, fmtDate } from "@/i18n";
+import { useT, tr } from "@/i18n";
 const sel = selectCls("w-full");
 const STATUS = (): Record<string, string> => ({ draft: tr("ws23.circs.1"), published: tr("ws23.circs.2"), archived: tr("ws23.circs.3") });
 const SCOPE = (): Record<string, string> => ({ school: tr("ws23.circs.4"), branches: tr("ws23.circs.5"), org: tr("ws23.circs.6") });
@@ -84,7 +84,7 @@ export function CircularsTab({ ctx, focus, onFocus, orgWide = false }: { ctx: Ap
                     {needAck && <span className="rounded-full bg-primary/10 px-2 text-xs text-primary">{t("ws23.circs.36")}</span>}
                     {mine && !mine?.["opened_at"] && <span className="size-2 rounded-full bg-primary" aria-label={t("ws23.circs.37")} />}
                   </div>
-                  <p className="mt-1 text-xs text-muted-foreground">{c["publisher_label"]} • {scopeText(c, schools.data)} • {STATUS()[c["status"]]}{c["requires_ack"] ? t("ws23.circs.38", { p0: c["ack_due"] ? t("ws23.circs.39", { p0: c["ack_due"] }) : "" }) : ""}{c["version"] > 1 ? t("ws23.circs.40", { p0: c["version"] }) : ""}{c["published_at"] ? ` • ${fmtDate(c["published_at"])}` : ""}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">{c["publisher_label"]} • {scopeText(c, schools.data)} • {STATUS()[c["status"]]}{c["requires_ack"] ? t("ws23.circs.38", { p0: c["ack_due"] ? t("ws23.circs.39", { p0: c["ack_due"] }) : "" }) : ""}{c["version"] > 1 ? t("ws23.circs.40", { p0: c["version"] }) : ""}{c["published_at"] ? ` • ${fmtDateOnly(c["published_at"])}` : ""}</p>
                 </button>
               </li>
             );

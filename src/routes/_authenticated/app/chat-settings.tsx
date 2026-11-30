@@ -54,7 +54,7 @@ function Page() {
         <Rules org={org} d={d} />
         <section className="rounded-xl border bg-card p-4">
           <h2 className="mb-2 font-bold">{t("ws23.cset.17")}</h2>
-          {d.log.length ? <ul className="divide-y text-sm">{d.log.map((l, i) => <li key={i} className="flex flex-wrap gap-2 py-1.5"><span>{ENT()[l.entity] ?? l.entity}</span><span className="text-muted-foreground">{l.action === "create" ? t("ws23.cset.18") : t("ws23.cset.19")}</span><span className="ms-auto text-xs text-muted-foreground">{l.actor} · {fmtDateTime(l.at)}</span></li>)}</ul> : <p className="text-sm text-muted-foreground">{t("ws23.cset.20")}</p>}
+          {d.log.length ? <ul className="divide-y text-sm">{d.log.map((l, i) => <li key={i} className="flex flex-wrap gap-2 py-1.5"><span>{ENT()[l.entity] ?? l.entity}</span><span className="text-muted-foreground">{l.action === "create" ? t("ws23.cset.18") : t("ws23.cset.19")}</span><span className="ms-auto text-xs text-muted-foreground">{l.actor} · {fmtDateTime(l.at, "ar-SA")}</span></li>)}</ul> : <p className="text-sm text-muted-foreground">{t("ws23.cset.20")}</p>}
         </section>
       </div>
     </>
@@ -202,7 +202,7 @@ function Rules({ org, d }: { org: string; d: Admin }) {
       )}
       {d.runs.length > 0 && (
         <div className="mt-4"><h3 className="mb-1 text-sm font-bold">{t("ws23.cset.82")}</h3>
-          <ul className="text-xs text-muted-foreground">{d.runs.map((r, i) => <li key={i}>{fmtDateTime(r.at)} — {r.rule}: {r.result === "sent" ? t("ws23.cset.83") : r.result}</li>)}</ul></div>
+          <ul className="text-xs text-muted-foreground">{d.runs.map((r, i) => <li key={i}>{fmtDateTime(r.at, "ar-SA")} — {r.rule}: {r.result === "sent" ? t("ws23.cset.83") : r.result}</li>)}</ul></div>
       )}
     </section>
   );
