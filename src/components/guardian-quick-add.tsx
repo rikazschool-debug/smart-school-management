@@ -11,32 +11,33 @@ import { supabase } from "@/integrations/supabase/client";
 import { autoAccounts, provisionAccounts, type AutoResult } from "@/lib/accounts.functions";
 import { normPhone } from "@/lib/people-import";
 import { arabicError } from "@/lib/session";
+import { useT, t } from "@/i18n";
 
 export const ACCOUNT_STATE: Record<string, string> = {
-  linked: "الحساب جاهز ومربوط",
-  pending_phone: "بانتظار أول دخول بالهوية ورمز التحقق",
-  pending_password: "بانتظار تغيير كلمة المرور الأولية",
-  none: "بلا حساب",
-  review: "يحتاج مراجعة: الجوال/الهوية لحساب شخص آخر — لم يُربط",
-  missing_phone: "بيانات ناقصة: أضف جوال ولي الأمر ليُنشأ حسابه تلقائيًا",
-  missing_id: "بيانات ناقصة: أضف رقم هوية الطالب ليُنشأ حسابه تلقائيًا",
+  get linked() { return t("w28.888"); },
+  get pending_phone() { return t("w28.889"); },
+  get pending_password() { return t("w28.890"); },
+  get none() { return t("w28.873"); },
+  get review() { return t("w28.891"); },
+  get missing_phone() { return t("w28.892"); },
+  get missing_id() { return t("w28.893"); },
 };
 
 /** Stored «account ready» message state (acct_outbox.status) in plain words. */
-export const MSG_STATE: Record<string, string> = { queued: "قيد الإرسال", sending: "قيد الإرسال", waiting_template: "بانتظار القالب", accepted: "أُرسلت رسالة الجوال", failed: "تعذّر — ستُعاد المحاولة", unknown: "غير مؤكد — راجع WATI", skipped: "لم يُرسل (قبل اعتماد القالب)" };
+export const MSG_STATE: Record<string, string> = { get queued() { return t("w28.894"); }, get sending() { return t("w28.894"); }, get waiting_template() { return t("w28.895"); }, get accepted() { return t("w28.896"); }, get failed() { return t("w28.897"); }, get unknown() { return t("w28.898"); }, get skipped() { return t("w28.899"); } };
 
-const MSG: Record<string, string> = { queued: "رسالة الجوال قيد الإرسال", accepted: "أُرسلت رسالة على الجوال", waiting_template: "رسالة الجوال بانتظار اعتماد قالب واتساب", failed: "تعذّر إرسال رسالة الجوال وستُعاد المحاولة" };
+const MSG: Record<string, string> = { get queued() { return t("w28.900"); }, get accepted() { return t("w28.901"); }, get waiting_template() { return t("w28.902"); }, get failed() { return t("w28.903"); } };
 
 /** Plain-language summary of the automatic logins (student + guardians) and the WhatsApp message. */
 export function autoSummary(r: AutoResult): string {
   const parts: string[] = [];
-  if (r.student) parts.push(`الطالب: ${r.student.state === "error" ? r.student.msg ?? "تعذّر" : ACCOUNT_STATE[r.student.state] ?? r.student.state}`);
-  for (const g of r.guardians) parts.push(`ولي الأمر ${g.name}: ${g.state === "error" ? g.msg ?? "تعذّر" : ACCOUNT_STATE[g.state] ?? g.state}${MSG[g.message] ? ` — ${MSG[g.message]}` : ""}`);
+  if (r.student) parts.push(t("w28.904", { p0: r.student.state === "error" ? r.student.msg ?? "تعذّر" : ACCOUNT_STATE[r.student.state] ?? r.student.state }));
+  for (const g of r.guardians) parts.push(t("w28.905", { name: g.name, p1: g.state === "error" ? g.msg ?? "تعذّر" : ACCOUNT_STATE[g.state] ?? g.state, p2: MSG[g.message] ? ` — ${MSG[g.message]}` : "" }));
   return parts.join("\n");
 }
 
 /** Guardian login = mobile + WhatsApp code. Created with no access until the guardian confirms the mobile on first sign-in. */
-export function CreateAccountButton({ guardianId }: { guardianId: string; name?: string | undefined }) {
+export function CreateAccountButton({ guardianId }: { guardianId: string; name?: string | undefined }) { const t = useT();
   const run = useServerFn(provisionAccounts);
   const qc = useQueryClient();
   const [busy, setBusy] = useState(false);
@@ -45,10 +46,10 @@ export function CreateAccountButton({ guardianId }: { guardianId: string; name?:
       setBusy(true);
       try {
         const [r] = await run({ data: { kind: "guardian", ids: [guardianId] } });
-        if (r?.state === "error") toast.error(r.msg ?? "تعذّر إنشاء الحساب"); else toast.success(ACCOUNT_STATE[r?.state ?? "none"]);
+        if (r?.state === "error") toast.error(r.msg ?? t("w28.906")); else toast.success(ACCOUNT_STATE[r?.state ?? "none"]);
         qc.invalidateQueries();
       } catch (e) { toast.error(arabicError(e)); } finally { setBusy(false); }
-    }}><KeyRound className="size-4" /> إنشاء حساب دخول</Button>
+    }}><KeyRound className="size-4" />  {t("w28.907")}</Button>
   );
 }
 
@@ -57,7 +58,7 @@ export function CreateAccountButton({ guardianId }: { guardianId: string; name?:
  * After saving, the student's and the guardian's logins are created automatically (autoAccounts); without a mobile the guardian
  * waits as «بيانات ناقصة» and gets the account + message as soon as the mobile is added.
  */
-export function GuardianQuickAdd({ studentId, onDone }: { studentId: string; studentName?: string | undefined; onDone: () => void }) {
+export function GuardianQuickAdd({ studentId, onDone }: { studentId: string; studentName?: string | undefined; onDone: () => void }) { const t = useT();
   const qc = useQueryClient();
   const auto = useServerFn(autoAccounts);
   const [f, setF] = useState({ name: "", phone: "", nid: "", rel: "father" });
@@ -65,15 +66,15 @@ export function GuardianQuickAdd({ studentId, onDone }: { studentId: string; stu
   const [result, setResult] = useState<string | null>(null);
 
   async function finish() {
-    try { setResult(autoSummary(await auto({ data: { studentId } }))); } catch (err) { setResult(`حُفظت البيانات، وتعذّر إنشاء الحسابات الآن: ${arabicError(err)}`); }
+    try { setResult(autoSummary(await auto({ data: { studentId } }))); } catch (err) { setResult(t("w28.908", { p0: arabicError(err) })); }
     qc.invalidateQueries();
   }
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!f.name.trim()) return void toast.error("أدخل اسم ولي الأمر");
-    if (!/^[12]\d{9}$/.test(f.nid.replace(/\D/g, ""))) return void toast.error("أدخل رقم هوية ولي الأمر أو إقامته (10 أرقام)");
+    if (!f.name.trim()) return void toast.error(t("w28.909"));
+    if (!/^[12]\d{9}$/.test(f.nid.replace(/\D/g, ""))) return void toast.error(t("w28.910"));
     const phone = f.phone.trim() ? normPhone(f.phone) : null;
-    if (f.phone.trim() && !phone) return void toast.error("الجوال بصيغة 05XXXXXXXX أو اتركه فارغًا");
+    if (f.phone.trim() && !phone) return void toast.error(t("w28.911"));
     setBusy(true);
     try {
       const { error } = await supabase.rpc("upsert_student_guardian", { _student: studentId, _name: f.name, _phone: phone ?? "", _national_id: f.nid, _relationship: f.rel });
@@ -85,22 +86,22 @@ export function GuardianQuickAdd({ studentId, onDone }: { studentId: string; stu
   if (result) return (
     <div className="space-y-3">
       <p className="whitespace-pre-line rounded-lg bg-secondary p-3 text-sm">{result}</p>
-      <Button onClick={onDone}>تم</Button>
+      <Button onClick={onDone}>{t("w28.912")}</Button>
     </div>
   );
 
   return (
     <form onSubmit={submit} className="space-y-3">
-      <p className="text-xs text-muted-foreground">إن كان رقم الهوية أو الجوال مسجلًا لولي أمر في المدرسة يُضاف الطالب إلى حسابه نفسه. لا يُربط بالاسم وحده.</p>
-      <div className="space-y-1.5"><Label htmlFor="gq-n">اسم ولي الأمر</Label><Input id="gq-n" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></div>
-      <div className="space-y-1.5"><Label htmlFor="gq-i">رقم هوية ولي الأمر أو إقامته</Label><Input id="gq-i" dir="ltr" inputMode="numeric" value={f.nid} onChange={(e) => setF({ ...f, nid: e.target.value })} /></div>
-      <div className="space-y-1.5"><Label htmlFor="gq-p">جوال ولي الأمر (اختياري — يلزم لرمز الدخول والرسالة)</Label><Input id="gq-p" dir="ltr" inputMode="tel" placeholder="05XXXXXXXX" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /></div>
-      <div className="space-y-1.5"><Label htmlFor="gq-r">صلة القرابة</Label>
+      <p className="text-xs text-muted-foreground">{t("w28.913")}</p>
+      <div className="space-y-1.5"><Label htmlFor="gq-n">{t("w28.370")}</Label><Input id="gq-n" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></div>
+      <div className="space-y-1.5"><Label htmlFor="gq-i">{t("w28.914")}</Label><Input id="gq-i" dir="ltr" inputMode="numeric" value={f.nid} onChange={(e) => setF({ ...f, nid: e.target.value })} /></div>
+      <div className="space-y-1.5"><Label htmlFor="gq-p">{t("w28.915")}</Label><Input id="gq-p" dir="ltr" inputMode="tel" placeholder="05XXXXXXXX" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /></div>
+      <div className="space-y-1.5"><Label htmlFor="gq-r">{t("w28.880")}</Label>
         <select id="gq-r" className={selectCls()} value={f.rel} onChange={(e) => setF({ ...f, rel: e.target.value })}>
-          <option value="father">الأب</option><option value="mother">الأم</option><option value="brother">الأخ</option><option value="sister">الأخت</option><option value="other">أخرى</option>
+          <option value="father">{t("w28.864")}</option><option value="mother">{t("w28.865")}</option><option value="brother">{t("w28.866")}</option><option value="sister">{t("w28.867")}</option><option value="other">{t("w28.291")}</option>
         </select>
       </div>
-      <div className="flex gap-2"><Button type="submit" disabled={busy}>حفظ ولي الأمر وإنشاء الحسابات</Button><Button type="button" variant="ghost" disabled={busy} onClick={() => { setBusy(true); void finish().finally(() => setBusy(false)); }}>لاحقًا (حساب الطالب فقط)</Button></div>
+      <div className="flex gap-2"><Button type="submit" disabled={busy}>{t("w28.916")}</Button><Button type="button" variant="ghost" disabled={busy} onClick={() => { setBusy(true); void finish().finally(() => setBusy(false)); }}>{t("w28.917")}</Button></div>
     </form>
   );
 }

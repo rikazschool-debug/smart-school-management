@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { CheckCircle2, ClipboardList, Headphones, ShieldCheck } from "lucide-react";
+import { useT, t } from "@/i18n";
 
 const STAGES = [["kg", "رياض الأطفال"], ["primary", "ابتدائي"], ["middle", "متوسط"], ["secondary", "ثانوي"], ["intl", "مسار دولي"]] as const;
 const schema = z.object({
@@ -25,7 +26,7 @@ const schema = z.object({
 type F = z.infer<typeof schema>;
 const EMPTY: F = { org_name: "", contact_name: "", job_title: "", phone: "", email: "", city: "", schools_count: "", students_count: "", notes: "" };
 
-export function RegisterForm() {
+export function RegisterForm() { const t = useT();
   const [f, setF] = useState<F>(EMPTY);
   const [stages, setStages] = useState<string[]>([]);
   const [err, setErr] = useState<Partial<Record<keyof F, string>>>({});
@@ -54,11 +55,11 @@ export function RegisterForm() {
   if (ref) return (
     <div className="site-page rounded-3xl border bg-card p-10 text-center shadow-xl">
       <CheckCircle2 className="mx-auto size-14 text-primary" />
-      <h2 className="mt-4 font-display text-2xl">وصل طلبك</h2>
-      <p className="mt-2 text-muted-foreground">رقم الطلب</p>
+      <h2 className="mt-4 font-display text-2xl">{t("w28.1517")}</h2>
+      <p className="mt-2 text-muted-foreground">{t("w28.360")}</p>
       <p className="mt-1 font-display text-4xl tracking-wider text-primary" dir="ltr">{ref}</p>
-      <p className="mt-4 text-sm text-muted-foreground">احتفظ بهذا الرقم، وسيتواصل معك فريق ركاز على الجوال المسجل.</p>
-      <Button asChild className="mt-6"><Link to="/">العودة للرئيسية</Link></Button>
+      <p className="mt-4 text-sm text-muted-foreground">{t("w28.1518")}</p>
+      <Button asChild className="mt-6"><Link to="/">{t("w28.1519")}</Link></Button>
     </div>
   );
 
@@ -71,15 +72,15 @@ export function RegisterForm() {
   );
   return (
     <form onSubmit={submit} className="relative rounded-3xl border bg-card/90 p-6 shadow-xl backdrop-blur md:p-8" noValidate>
-      <h2 className="font-display text-xl">بيانات المؤسسة</h2>
+      <h2 className="font-display text-xl">{t("w28.1520")}</h2>
       <div className="mt-4 grid gap-4 md:grid-cols-2">
-        {field("org_name", "اسم المؤسسة أو المدرسة *")}
-        {field("city", "المدينة")}
-        {field("schools_count", "عدد المدارس / الفروع", { inputMode: "numeric", dir: "ltr" })}
-        {field("students_count", "عدد الطلاب تقريبًا", { inputMode: "numeric", dir: "ltr" })}
+        {field("org_name", t("w28.1521"))}
+        {field("city", t("w28.1522"))}
+        {field("schools_count", t("w28.1523"), { inputMode: "numeric", dir: "ltr" })}
+        {field("students_count", t("w28.1524"), { inputMode: "numeric", dir: "ltr" })}
       </div>
       <div className="mt-4 space-y-1.5">
-        <Label>المراحل الدراسية</Label>
+        <Label>{t("w28.1525")}</Label>
         <div className="flex flex-wrap gap-2">
           {STAGES.map(([k, l]) => { const on = stages.includes(k); return (
             <button key={k} type="button" aria-pressed={on} onClick={() => setStages((s) => on ? s.filter((x) => x !== k) : [...s, k])}
@@ -87,29 +88,29 @@ export function RegisterForm() {
           ); })}
         </div>
       </div>
-      <h2 className="mt-8 font-display text-xl">بيانات المسؤول</h2>
+      <h2 className="mt-8 font-display text-xl">{t("w28.1526")}</h2>
       <div className="mt-4 grid gap-4 md:grid-cols-2">
-        {field("contact_name", "الاسم *")}
-        {field("job_title", "المسمى الوظيفي")}
-        {field("phone", "رقم الجوال *", { inputMode: "tel", dir: "ltr", placeholder: "05xxxxxxxx" })}
-        {field("email", "البريد الإلكتروني", { type: "email", dir: "ltr" })}
+        {field("contact_name", t("w28.1527"))}
+        {field("job_title", t("w28.1102"))}
+        {field("phone", t("w28.1528"), { inputMode: "tel", dir: "ltr", placeholder: "05xxxxxxxx" })}
+        {field("email", t("w28.372"), { type: "email", dir: "ltr" })}
       </div>
       <div className="mt-4 space-y-1.5">
-        <Label htmlFor="notes">ملاحظات أو احتياجات خاصة</Label>
+        <Label htmlFor="notes">{t("w28.1529")}</Label>
         <Textarea id="notes" rows={3} value={f.notes} onChange={set("notes")} />
       </div>
       <div aria-hidden="true" className="absolute -start-[9999px] h-px w-px overflow-hidden">
-        <label htmlFor="website">الموقع</label>
+        <label htmlFor="website">{t("w28.343")}</label>
         <input id="website" name="website" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />
       </div>
-      <Button type="submit" size="lg" className="mt-6 w-full" disabled={busy}>{busy ? "جارٍ الإرسال…" : "إرسال الطلب"}</Button>
-      <p className="mt-3 text-center text-xs text-muted-foreground">لا يُنشأ حساب تلقائيًا؛ يراجع فريق ركاز طلبك ويتواصل معك.</p>
+      <Button type="submit" size="lg" className="mt-6 w-full" disabled={busy}>{busy ? t("w28.1530") : t("w28.1531")}</Button>
+      <p className="mt-3 text-center text-xs text-muted-foreground">{t("w28.1532")}</p>
     </form>
   );
 }
 
 export const REGISTER_POINTS = [
-  { icon: ClipboardList, t: "أرسل بيانات مدارسك", d: "دقيقتان فقط لتعبئة الطلب." },
-  { icon: Headphones, t: "نتواصل معك", d: "يراجع فريق ركاز الطلب ويحدد معك الباقة." },
-  { icon: ShieldCheck, t: "نجهّز حسابك", d: "يُنشأ حساب المالك بدعوة آمنة باسمك." },
+  { icon: ClipboardList, get t() { return t("w28.1533"); }, get d() { return t("w28.1534"); } },
+  { icon: Headphones, get t() { return t("w28.1535"); }, get d() { return t("w28.1536"); } },
+  { icon: ShieldCheck, get t() { return t("w28.1537"); }, get d() { return t("w28.1538"); } },
 ];

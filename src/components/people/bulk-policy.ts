@@ -1,4 +1,5 @@
-export type BulkPermissions = { tags_assign: boolean; accounts: boolean; bulk: boolean };
+
+import { t } from "@/i18n";export type BulkPermissions = { tags_assign: boolean; accounts: boolean; bulk: boolean };
 
 export function bulkActions(kind: string, caps: BulkPermissions, hasTags: boolean, canPlace: boolean) {
   return [
@@ -12,7 +13,7 @@ export function bulkActions(kind: string, caps: BulkPermissions, hasTags: boolea
 export async function placeSelected(ids: string[], place: (id: string) => Promise<void>, describe: (error: unknown) => string) {
   const results: { id: string; status: "ok" | "failed"; reason: string | null }[] = [];
   for (const id of new Set(ids)) {
-    try { await place(id); results.push({ id, status: "ok", reason: "تم التسكين" }); }
+    try { await place(id); results.push({ id, status: "ok", reason: t("w28.1163") }); }
     catch (error) { results.push({ id, status: "failed", reason: describe(error) }); }
   }
   return results;

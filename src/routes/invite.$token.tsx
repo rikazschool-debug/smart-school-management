@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { arabicError } from "@/lib/session";
 import { ROLE_LABELS, type Role } from "@/lib/roles";
 import { Button } from "@/components/ui/button";
+import { useT, t } from "@/i18n";
 
 export const Route = createFileRoute("/invite/$token")({
   head: () => ({
@@ -23,13 +24,13 @@ export const Route = createFileRoute("/invite/$token")({
 type Preview = { school_name: string | null; role: Role | null; email_hint: string | null; status: string; email_matches: boolean; email_confirmed: boolean };
 
 const STATUS_MSG: Record<string, string> = {
-  not_found: "رابط الدعوة غير صحيح.",
-  accepted: "تم استخدام هذه الدعوة مسبقًا.",
-  revoked: "ألغيت هذه الدعوة. اطلب من مدرستك دعوة جديدة.",
-  expired: "انتهت صلاحية هذه الدعوة. اطلب من مدرستك إعادة إرسالها.",
+  get not_found() { return t("w28.2260"); },
+  get accepted() { return t("w28.2261"); },
+  get revoked() { return t("w28.2262"); },
+  get expired() { return t("w28.2263"); },
 };
 
-function InvitePage() {
+function InvitePage() { const t = useT();
   const { token } = Route.useParams();
   const navigate = useNavigate();
   const [state, setState] = useState<"loading" | "signedout" | "ready">("loading");
@@ -56,7 +57,7 @@ function InvitePage() {
     const { error } = await supabase.rpc("accept_invitation", { _token: token });
     setBusy(false);
     if (error) return void toast.error(arabicError(error));
-    toast.success("تم قبول الدعوة");
+    toast.success(t("w28.2264"));
     localStorage.removeItem("rikaz.activeContext");
     navigate({ to: "/app" });
   }
@@ -64,30 +65,30 @@ function InvitePage() {
   return (
     <main className="grid min-h-screen place-items-center bg-background p-6">
       <div className="w-full max-w-md space-y-4 rounded-2xl border bg-card p-6 text-center">
-        <h1 className="text-2xl font-bold">دعوة للانضمام</h1>
-        {state === "loading" && <p className="text-muted-foreground">جارٍ التحقق…</p>}
+        <h1 className="text-2xl font-bold">{t("w28.2265")}</h1>
+        {state === "loading" && <p className="text-muted-foreground">{t("w28.2266")}</p>}
         {state === "signedout" && (
           <>
-            <p className="text-muted-foreground">سجّل الدخول أو أنشئ حسابًا بالبريد الذي وصلته الدعوة لقبولها.</p>
+            <p className="text-muted-foreground">{t("w28.2267")}</p>
             <div className="flex justify-center gap-2">
-              <Button asChild><Link to="/auth" search={{ invite: token }}>تسجيل الدخول</Link></Button>
-              <Button asChild variant="outline"><Link to="/auth" search={{ invite: token, mode: "signup" }}>إنشاء حساب</Link></Button>
+              <Button asChild><Link to="/auth" search={{ invite: token }}>{t("w28.1546")}</Link></Button>
+              <Button asChild variant="outline"><Link to="/auth" search={{ invite: token, mode: "signup" }}>{t("w28.1545")}</Link></Button>
             </div>
           </>
         )}
         {state === "ready" && p && (
           p.status !== "pending" ? <p className="text-destructive">{STATUS_MSG[p.status]}</p> : (
             <>
-              <p>تدعوك <b>{p.school_name}</b> للانضمام بدور <b>{p.role ? ROLE_LABELS[p.role] : ""}</b>.</p>
-              <p className="text-sm text-muted-foreground">الدعوة موجهة إلى <span dir="ltr">{p.email_hint}</span></p>
+              <p>{t("w28.2268")} <b>{p.school_name}</b>  {t("w28.2269")} <b>{p.role ? ROLE_LABELS[p.role] : ""}</b>.</p>
+              <p className="text-sm text-muted-foreground">{t("w28.2270")} <span dir="ltr">{p.email_hint}</span></p>
               {!p.email_matches ? (
-                <p className="text-destructive">أنت مسجل بالبريد <span dir="ltr">{email}</span>، والدعوة لبريد آخر. سجّل الخروج وادخل بالبريد الصحيح.</p>
+                <p className="text-destructive">{t("w28.2271")} <span dir="ltr">{email}</span>{t("w28.2272")}</p>
               ) : !p.email_confirmed ? (
-                <p className="text-destructive">أكّد بريدك الإلكتروني أولًا من الرسالة التي وصلتك، ثم عد لهذا الرابط.</p>
+                <p className="text-destructive">{t("w28.2273")}</p>
               ) : (
-                <Button onClick={accept} disabled={busy}>قبول الدعوة</Button>
+                <Button onClick={accept} disabled={busy}>{t("w28.193")}</Button>
               )}
-              {!p.email_matches && <Button variant="outline" onClick={async () => { await supabase.auth.signOut(); setState("signedout"); }}>تسجيل الخروج</Button>}
+              {!p.email_matches && <Button variant="outline" onClick={async () => { await supabase.auth.signOut(); setState("signedout"); }}>{t("w28.2274")}</Button>}
             </>
           )
         )}

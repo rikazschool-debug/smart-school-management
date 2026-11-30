@@ -9,6 +9,7 @@ import { BranchesOverview } from "@/components/dashboard/branches";
 import { YearPicker } from "@/components/school-years";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { useT } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/school-home")({
   validateSearch: (s: Record<string, unknown>): { s?: string; y?: string } => ({ ...(typeof s["s"] === "string" && s["s"] ? { s: s["s"] } : {}), ...(typeof s["y"] === "string" && s["y"] ? { y: s["y"] } : {}) }),
@@ -16,7 +17,7 @@ export const Route = createFileRoute("/_authenticated/app/school-home")({
   component: Page,
 });
 
-function Page() {
+function Page() { const t = useT();
   const { active, contexts, setActive } = useSession();
   const { s: picked, y } = Route.useSearch();
   const navigate = useNavigate();
@@ -33,27 +34,27 @@ function Page() {
   if (!picked || !target) {
     return (
       <>
-        <PageHeader title="إدارة المدارس" desc={`${active.orgName} — اختر مدرسة أو فرعًا لفتح لوحته`}
+        <PageHeader title={t("w28.942")} desc={t("w28.2168", { orgName: active.orgName })}
           action={<div className="flex flex-wrap gap-2">
-            <Button variant="outline" asChild><Link to="/app/academic-years"><CalendarRange className="size-4" />إدارة الأعوام الدراسية</Link></Button>
+            <Button variant="outline" asChild><Link to="/app/academic-years"><CalendarRange className="size-4" />{t("w28.2169")}</Link></Button>
             <DropdownMenu dir="rtl">
-              <DropdownMenuTrigger asChild><Button><Plus className="size-4" />إضافة مدرسة أو فرع<ChevronDown className="size-4" /></Button></DropdownMenuTrigger>
+              <DropdownMenuTrigger asChild><Button><Plus className="size-4" />{t("w28.2170")}<ChevronDown className="size-4" /></Button></DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem onSelect={() => void navigate({ to: "/app/schools", search: { new: "school" } })}>إضافة مدرسة</DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => void navigate({ to: "/app/schools", search: { new: "branch" } })}>إضافة فرع</DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => void navigate({ to: "/app/schools", search: { new: "school" } })}>{t("w28.2171")}</DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => void navigate({ to: "/app/schools", search: { new: "branch" } })}>{t("w28.2172")}</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>} />
         {active.orgId && <>
-          <Section title="المدارس" desc="المدارس ذات النشاط التعليمي، وتُفتح على عامها الحالي المعتمد."><BranchesOverview orgId={active.orgId} kind="school" /></Section>
-          <Section title="الفروع" desc="الفروع وأنشطتها، ومنها غير التعليمية." className="mt-8"><BranchesOverview orgId={active.orgId} kind="branch" /></Section>
+          <Section title={t("w28.934")} desc={t("w28.2173")}><BranchesOverview orgId={active.orgId} kind="school" /></Section>
+          <Section title={t("w28.1622")} desc={t("w28.2174")} className="mt-8"><BranchesOverview orgId={active.orgId} kind="branch" /></Section>
         </>}
       </>
     );
   }
   return (
     <>
-      <PageHeader title={target.schoolName} desc="لوحة المدرسة"
+      <PageHeader title={target.schoolName} desc={t("w28.2175")}
         action={<YearPicker school={picked} value={y} onChange={(id) => void navigate({ to: "/app/school-home", search: { s: picked, y: id }, replace: true })} />} />
       {active.schoolId === picked ? <StaffHome ctx={active as AppContext & { schoolId: string }} /> : <LoadingState />}
     </>

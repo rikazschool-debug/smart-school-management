@@ -22,10 +22,11 @@ import { provisionAccounts } from "@/lib/accounts.functions";
 import { FIELDS, csmartKey, norm, parseWorkbook, sectionSuggestion, templateBook, validate, type CheckedRow, type Lookups, type PKind, type RawRow } from "@/lib/people-import";
 import { ACCOUNT_STATE } from "@/components/guardian-quick-add";
 import { GuardianSourcePick } from "@/components/guardian-source-pick";
+import { useT, t as tt } from "@/i18n";
 
 type Stage = { ok: boolean; msg: string } | null;
 type Result = { key: string; line: string; name: string; academic: Stage; placement: Stage; guardian: Stage; account: Stage; guardianAccount: Stage; row: CheckedRow };
-const TITLE: Record<PKind, string> = { students: "الطلاب", teachers: "المعلمين" };
+const TITLE: Record<PKind, string> = { get students() { return tt("w28.1012"); }, get teachers() { return tt("w28.1013"); } };
 
 type SecOpt = { id: string; label: string };
 async function loadLookups(kind: PKind, schoolId: string): Promise<Lookups & { secList: SecOpt[] }> {
@@ -81,7 +82,7 @@ function FormSection({ n, title, hint, children }: { n: number; title: string; h
   );
 }
 
-function StudentSingleExtras({ schoolId, v, set, plain }: { schoolId: string; v: Record<string, string>; set: (x: Record<string, string>) => void; plain: (key: string) => React.ReactNode }) {
+function StudentSingleExtras({ schoolId, v, set, plain }: { schoolId: string; v: Record<string, string>; set: (x: Record<string, string>) => void; plain: (key: string) => React.ReactNode }) { const tt = useT();
   const [stages, setStages] = useState<Opt[]>([]), [grades, setGrades] = useState<Opt[]>([]), [secs, setSecs] = useState<Opt[]>([]);
   const [stage, setStage] = useState(""), [grade, setGrade] = useState(""), [sec, setSec] = useState("");
   useEffect(() => {
@@ -105,14 +106,14 @@ function StudentSingleExtras({ schoolId, v, set, plain }: { schoolId: string; v:
   const sel = selectCls("w-full");
   return (
     <div className="space-y-4">
-      <FormSection n={1} title="بيانات الطالب">
+      <FormSection n={1} title={tt("w28.708")}>
         {plain("full_name")}{plain("display_name")}{plain("national_id")}{plain("csmart_no")}
         <div className="space-y-1">
-          <Label>تاريخ الميلاد</Label>
+          <Label>{tt("w28.1014")}</Label>
           <Popover>
             <PopoverTrigger asChild>
               <Button type="button" variant="outline" className={cn("w-full justify-start font-normal", !bd && "text-muted-foreground")}>
-                <CalendarIcon className="size-4" />{bd ? format(bd, "yyyy/MM/dd") : "اختر التاريخ"}
+                <CalendarIcon className="size-4" />{bd ? format(bd, "yyyy/MM/dd") : tt("w28.1015")}
               </Button>
             </PopoverTrigger>
             <PopoverContent className="w-auto p-0" align="start">
@@ -122,61 +123,61 @@ function StudentSingleExtras({ schoolId, v, set, plain }: { schoolId: string; v:
           </Popover>
         </div>
         <div className="space-y-1">
-          <Label htmlFor="ps-gender">الجنس</Label>
+          <Label htmlFor="ps-gender">{tt("w28.1016")}</Label>
           <select id="ps-gender" className={sel} value={v["gender"] ?? ""} onChange={(e) => set({ ...v, gender: e.target.value })}>
-            <option value="">— اختر —</option><option value="ذكر">ذكر</option><option value="أنثى">أنثى</option>
+            <option value="">{tt("w28.1017")}</option><option value="ذكر">{tt("w28.1018")}</option><option value="أنثى">{tt("w28.1019")}</option>
           </select>
         </div>
       </FormSection>
-      <FormSection n={2} title="التسكين" hint="اختياري، ويمكن لاحقًا">
+      <FormSection n={2} title={tt("w28.1020")} hint={tt("w28.1021")}>
         <div className="space-y-1 sm:col-span-2">
-          <Label htmlFor="ps-stage">المرحلة</Label>
+          <Label htmlFor="ps-stage">{tt("w28.363")}</Label>
           <select id="ps-stage" className={sel} value={stage} onChange={(e) => { setStage(e.target.value); setGrade(""); setSec(""); set({ ...v, grade: "", section: "" }); }}>
-            <option value="">— اختر المرحلة —</option>
+            <option value="">{tt("w28.374")}</option>
             {stages.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
           </select>
         </div>
         <div className="space-y-1">
-          <Label htmlFor="ps-grade">الصف</Label>
+          <Label htmlFor="ps-grade">{tt("w28.376")}</Label>
           <select id="ps-grade" className={sel} disabled={!stage} value={grade} onChange={(e) => { setGrade(e.target.value); setSec(""); set({ ...v, grade: name(grades, e.target.value), section: "" }); }}>
-            <option value="">{stage ? "— اختر الصف —" : "اختر المرحلة أولًا"}</option>
+            <option value="">{stage ? tt("w28.1022") : tt("w28.377")}</option>
             {grades.filter((g) => g.parent === stage).map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
           </select>
         </div>
         <div className="space-y-1">
-          <Label htmlFor="ps-sec">الفصل</Label>
+          <Label htmlFor="ps-sec">{tt("w28.290")}</Label>
           <select id="ps-sec" className={sel} disabled={!grade} value={sec} onChange={(e) => { setSec(e.target.value); set({ ...v, section: name(secs, e.target.value) }); }}>
-            <option value="">{grade ? "— اختر الفصل —" : "اختر الصف أولًا"}</option>
+            <option value="">{grade ? tt("w28.1023") : tt("w28.1024")}</option>
             {secs.filter((s) => s.parent === grade).map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
           </select>
         </div>
       </FormSection>
-      <FormSection n={3} title="ولي الأمر" hint="يُربط بالطالب ويُنشأ حسابه تلقائيًا">
+      <FormSection n={3} title={tt("w28.362")} hint={tt("w28.1025")}>
         <GuardianSourcePick schoolId={schoolId} onPick={(g) => set({ ...v, guardian_name: g.name, guardian_id: g.id, guardian_phone: g.phone })} />
         {plain("guardian_name")}{plain("guardian_id")}
         <div className="space-y-1">
-          <Label htmlFor="ps-gphone">جوال ولي الأمر</Label>
+          <Label htmlFor="ps-gphone">{tt("w28.1026")}</Label>
           <div dir="ltr" className="flex">
             <span className="inline-flex items-center rounded-s-md border border-e-0 bg-muted px-3 text-sm text-muted-foreground">966</span>
             <Input id="ps-gphone" dir="ltr" inputMode="numeric" className="rounded-s-none" placeholder="5XXXXXXXX" maxLength={9} value={ph}
               onChange={(e) => { let d = e.target.value.replace(/\D/g, ""); if (d.startsWith("966")) d = d.slice(3); if (d.startsWith("0")) d = d.slice(1); set({ ...v, guardian_phone: d.slice(0, 9) }); }} />
           </div>
-          <p className="text-xs text-muted-foreground">اختياري — يلزم لرمز الدخول ورسالة الجوال</p>
+          <p className="text-xs text-muted-foreground">{tt("w28.1027")}</p>
         </div>
         <div className="space-y-1">
-          <Label htmlFor="ps-rel">صلة القرابة</Label>
+          <Label htmlFor="ps-rel">{tt("w28.880")}</Label>
           <select id="ps-rel" className={sel} value={v["relationship"] ?? ""} onChange={(e) => set({ ...v, relationship: e.target.value })}>
-            <option value="">— اختر —</option>
-            {["أب", "أم", "أخ", "أخت", "أخرى"].map((r) => <option key={r} value={r}>{r}</option>)}
+            <option value="">{tt("w28.1017")}</option>
+            {[tt("w28.1028"), tt("w28.1029"), tt("w28.1030"), tt("w28.1031"), tt("w28.291")].map((r) => <option key={r} value={r}>{r}</option>)}
           </select>
-          {v["relationship"] === "أخرى" && <Input className="mt-2" aria-label="اكتب صلة القرابة" placeholder="اكتب صلة القرابة (مثال: خال، جد)" maxLength={30} value={v["relationship_other"] ?? ""} onChange={(e) => set({ ...v, relationship_other: e.target.value })} />}
+          {v["relationship"] === "أخرى" && <Input className="mt-2" aria-label={tt("w28.1032")} placeholder={tt("w28.1033")} maxLength={30} value={v["relationship_other"] ?? ""} onChange={(e) => set({ ...v, relationship_other: e.target.value })} />}
         </div>
       </FormSection>
     </div>
   );
 }
 
-const AR_VALUE: Record<string, string> = { male: "ذكر", female: "أنثى", father: "أب", mother: "أم", brother: "أخ", sister: "أخت", other: "أخرى" };
+const AR_VALUE: Record<string, string> = { get male() { return tt("w28.1018"); }, get female() { return tt("w28.1019"); }, get father() { return tt("w28.1028"); }, get mother() { return tt("w28.1029"); }, get brother() { return tt("w28.1030"); }, get sister() { return tt("w28.1031"); }, get other() { return tt("w28.291"); } };
 const shown = (key: string, v: unknown) => { const t = String(v ?? ""); return key === "gender" || key === "relationship" ? AR_VALUE[t] ?? t : t; };
 
 // Display name follows the full name (first + last word) until the user types their own.
@@ -187,7 +188,7 @@ function fillDn(cur: Record<string, string>, key: string, val: string): Record<s
   return next;
 }
 
-export function PeopleImport({ kind, schoolId }: { kind: PKind; schoolId: string }) {
+export function PeopleImport({ kind, schoolId }: { kind: PKind; schoolId: string }) { const tt = useT();
   const qc = useQueryClient();
   const provision = useServerFn(provisionAccounts);
   const fields = FIELDS[kind];
@@ -217,12 +218,12 @@ export function PeopleImport({ kind, schoolId }: { kind: PKind; schoolId: string
   async function onFile(f: File, override?: Record<string, number>) {
     setBusy(true);
     try {
-      if (f.size > 5 * 1024 * 1024) throw new Error("الملف أكبر من 5 ميجابايت");
+      if (f.size > 5 * 1024 * 1024) throw new Error(tt("w28.820"));
       const b = await f.arrayBuffer(); setBuf(b);
       const p = parseWorkbook(b, kind, override);
-      if (p.problems.length) throw new Error(p.problems.join("؛ "));
-      if (!p.rows.length) throw new Error("لم يُعثر على صفوف بيانات تحت العناوين");
-      if (p.rows.length > 2000) throw new Error("الحد الأقصى 2000 صف في الدفعة");
+      if (p.problems.length) throw new Error(p.problems.join(tt("w28.821")));
+      if (!p.rows.length) throw new Error(tt("w28.822"));
+      if (p.rows.length > 2000) throw new Error(tt("w28.823"));
       setMap(p.mapping); setHeaders(p.headers); setSheets(p.sheets); setResults(null);
       await check(p.rows);
     } catch (e) { toast.error(arabicError(e)); reset(); } finally { setBusy(false); }
@@ -242,7 +243,7 @@ export function PeopleImport({ kind, schoolId }: { kind: PKind; schoolId: string
       const key = `${r.sheet}:${r.line}`;
       const res: Result = { key, line: `${r.sheet} · ${r.line}`, name: String(r.data["full_name"] ?? ""), academic: null, placement: null, guardian: null, account: null, guardianAccount: null, row: r };
       out.push(res);
-      if (r.errors.length) { res.academic = { ok: false, msg: r.errors.join("، ") }; continue; }
+      if (r.errors.length) { res.academic = { ok: false, msg: r.errors.join(tt("w28.443")) }; continue; }
       const d = r.data;
       let id = r.existingId ?? null;
       if (!id) {
@@ -257,33 +258,33 @@ export function PeopleImport({ kind, schoolId }: { kind: PKind; schoolId: string
           if (!again.data) { res.academic = { ok: false, msg: arabicError(ins.error) }; continue; }
           id = again.data["id"];
         } else id = ins.data["id"];
-        res.academic = { ok: true, msg: "أُضيف" };
+        res.academic = { ok: true, msg: tt("w28.1034") };
       } else if (kind === "students" && d["csmart_no"]) {
         // fill a missing C‑Smart number only; a stored different number was already rejected as a conflict
         const up = await db.from("students").update({ csmart_no: d["csmart_no"] }).eq("id", id).is("csmart_no", null);
-        res.academic = up.error ? { ok: false, msg: arabicError(up.error) } : { ok: true, msg: "موجود مسبقًا" };
+        res.academic = up.error ? { ok: false, msg: arabicError(up.error) } : { ok: true, msg: tt("w28.1035") };
         if (up.error) continue;
       } else if (kind === "teachers" && d["national_id"] && !lookups?.rowNid?.get(id) && !(lookups as { nidLocked?: boolean } | undefined)?.nidLocked) {
         // existing teacher without an ID: record it through the checked server path (refuses an ID owned by someone else)
         const up = await db.rpc("teacher_nid_save", { _teacher: id, _nid: d["national_id"] });
-        res.academic = up.error ? { ok: false, msg: arabicError(up.error) } : { ok: true, msg: "موجود مسبقًا — أُضيفت الهوية" };
+        res.academic = up.error ? { ok: false, msg: arabicError(up.error) } : { ok: true, msg: tt("w28.1036") };
         if (up.error) continue;
-      } else res.academic = { ok: true, msg: "موجود مسبقًا" };
+      } else res.academic = { ok: true, msg: tt("w28.1035") };
       (r as CheckedRow & { savedId?: string }).savedId = id!;
       if (kind === "students") {
         if (r.section) {
           const cur = await db.from("enrollments").select("section_id").eq("student_id", id).eq("year_id", r.section.year_id).eq("status", "active").maybeSingle();
-          if (cur.data?.["section_id"] === r.section.id) res.placement = { ok: true, msg: "مسكّن" };
-          else if (cur.data) res.placement = { ok: false, msg: "مسكّن في شعبة أخرى — انقله من شاشة التسكين" };
+          if (cur.data?.["section_id"] === r.section.id) res.placement = { ok: true, msg: tt("w28.1037") };
+          else if (cur.data) res.placement = { ok: false, msg: tt("w28.1038") };
           else {
             const en = await db.from("enrollments").insert({ student_id: id, section_id: r.section.id, year_id: r.section.year_id, school_id: schoolId });
-            res.placement = en.error ? { ok: false, msg: arabicError(en.error) } : { ok: true, msg: "سُكّن" };
+            res.placement = en.error ? { ok: false, msg: arabicError(en.error) } : { ok: true, msg: tt("w28.1039") };
           }
         }
         if (d["guardian_name"] && (d["guardian_id"] || d["guardian_phone"])) {
           const g = await db.rpc("upsert_student_guardian", { _student: id, _name: d["guardian_name"], _phone: d["guardian_phone"] ?? "", _national_id: d["guardian_id"] ?? "", _relationship: d["relationship"] ?? "father" });
           if (g.error) res.guardian = { ok: false, msg: arabicError(g.error) };
-          else { const gg = (g.data as Row[])[0] ?? {}; (res as Result & { gid?: string }).gid = gg["guardian_id"]; res.guardian = { ok: true, msg: gg["created"] ? "أُضيف ولي الأمر" : "رُبط بولي أمر موجود" }; }
+          else { const gg = (g.data as Row[])[0] ?? {}; (res as Result & { gid?: string }).gid = gg["guardian_id"]; res.guardian = { ok: true, msg: gg["created"] ? tt("w28.1040") : tt("w28.1041") }; }
         }
       }
     }
@@ -296,7 +297,7 @@ export function PeopleImport({ kind, schoolId }: { kind: PKind; schoolId: string
         const part = [...new Set(list.slice(i, i + 50))];
         try {
           const rs = await provision({ data: { kind: k, ids: part } });
-          for (const x of out) { const pid = pick(x); const m = pid ? rs.find((y) => y.id === pid) : undefined; if (m) set(x, m.state === "error" ? { ok: false, msg: m.msg ?? "تعذّر" } : { ok: !["review", "missing_phone", "missing_id"].includes(m.state), msg: ACCOUNT_STATE[m.state] ?? m.state }); }
+          for (const x of out) { const pid = pick(x); const m = pid ? rs.find((y) => y.id === pid) : undefined; if (m) set(x, m.state === "error" ? { ok: false, msg: m.msg ?? tt("w28.1042") } : { ok: !["review", "missing_phone", "missing_id"].includes(m.state), msg: ACCOUNT_STATE[m.state] ?? m.state }); }
         } catch (e) { for (const x of out) if (part.includes(pick(x) ?? "")) set(x, { ok: false, msg: arabicError(e) }); }
       }
     };
@@ -306,7 +307,7 @@ export function PeopleImport({ kind, schoolId }: { kind: PKind; schoolId: string
     setResults(merged); setBusy(false);
     qc.invalidateQueries();
     const failed = merged.filter(hasFailure).length;
-    toast.success(`اكتمل: ${merged.length - failed} صف دون أخطاء، ${failed} يحتاج مراجعة`);
+    toast.success(tt("w28.1043", { p0: merged.length - failed, failed }));
     return merged;
   }
   const hasFailure = (x: Result) => [x.academic, x.placement, x.guardian, x.account, x.guardianAccount].some((s) => s && !s.ok);
@@ -321,25 +322,25 @@ export function PeopleImport({ kind, schoolId }: { kind: PKind; schoolId: string
   function downloadReport() {
     if (!results) return;
     const s = (x: Stage) => (x ? `${x.ok ? "✓" : "✗"} ${x.msg}` : "—");
-    const head = kind === "students" ? ["الورقة · السطر", "الاسم", "الملف الأكاديمي", "التسكين", "ولي الأمر", "حساب الطالب", "حساب ولي الأمر"] : ["الورقة · السطر", "الاسم", "الملف الأكاديمي", "الحساب"];
+    const head = kind === "students" ? [tt("w28.825"), tt("w28.970"), tt("w28.1044"), tt("w28.1020"), tt("w28.362"), tt("w28.1045"), tt("w28.1046")] : [tt("w28.825"), tt("w28.970"), tt("w28.1044"), tt("w28.1047")];
     const body = results.map((x) => kind === "students" ? [x.line, x.name, s(x.academic), s(x.placement), s(x.guardian), s(x.account), s(x.guardianAccount)] : [x.line, x.name, s(x.academic), s(x.account)]);
     const ws = XLSX.utils.aoa_to_sheet([head, ...body]); const wb = XLSX.utils.book_new(); wb.Workbook = { Views: [{ RTL: true }] };
-    XLSX.utils.book_append_sheet(wb, ws, "النتائج"); XLSX.writeFile(wb, `نتائج-${TITLE[kind]}.xlsx`);
+    XLSX.utils.book_append_sheet(wb, ws, tt("w28.830")); XLSX.writeFile(wb, tt("w28.1048", { p0: TITLE[kind] }));
   }
 
   async function addSingle(e: React.FormEvent) {
     e.preventDefault();
     // a single added student is always linked to a guardian (same ID or mobile reuses the existing guardian)
-    if (kind === "students" && (!(single["guardian_name"] ?? "").trim() || !(single["guardian_id"] ?? "").trim())) return void toast.error("أدخل اسم ولي الأمر ورقم هويته ليُربط بالطالب تلقائيًا");
+    if (kind === "students" && (!(single["guardian_name"] ?? "").trim() || !(single["guardian_id"] ?? "").trim())) return void toast.error(tt("w28.1049"));
     setBusy(true);
     try {
-      const raw: RawRow = { sheet: "إضافة فردية", line: 1, values: Object.fromEntries(fields.map((f) => [f.key, single[f.key] ?? ""])), formulas: [] };
+      const raw: RawRow = { sheet: tt("w28.1050"), line: 1, values: Object.fromEntries(fields.map((f) => [f.key, single[f.key] ?? ""])), formulas: [] };
       if (kind === "students") raw.values["guardian_phone"] = single["guardian_phone"] ? "966" + single["guardian_phone"] : "";
       const [r] = validate(kind, [raw], await loadLookups(kind, schoolId));
-      if (r!.errors.length) { setBusy(false); return void toast.error(r!.errors.join("، ")); }
+      if (r!.errors.length) { setBusy(false); return void toast.error(r!.errors.join(tt("w28.443"))); }
       if (kind === "students" && single["relationship"] === "أخرى") {
         const other = (single["relationship_other"] ?? "").replace(/\s+/g, " ").trim().slice(0, 30);
-        if (!other) { setBusy(false); return void toast.error("اكتب صلة القرابة عند اختيار «أخرى»"); }
+        if (!other) { setBusy(false); return void toast.error(tt("w28.1051")); }
         r!.data["relationship"] = other;
       }
       await write([r!]);
@@ -370,43 +371,44 @@ export function PeopleImport({ kind, schoolId }: { kind: PKind; schoolId: string
   const stageCell = (x: Stage) => !x ? <span className="text-muted-foreground">—</span> : <span className={x.ok ? "text-primary" : "text-destructive"}>{x.msg}</span>;
   return (
     <>
-      <Button size="sm" className={kind === "students" ? "order-last" : undefined} onClick={() => { reset(); setSingle({}); setOpen("single"); }}><UserPlus className="size-4" /> {kind === "students" ? "إضافة طالب" : "إضافة"}</Button>
-      <Button variant="outline" size="sm" onClick={() => { reset(); setOpen("import"); }}><FileUp className="size-4" /> استيراد Excel</Button>
+      <Button size="sm" className={kind === "students" ? "order-last" : undefined} onClick={() => { reset(); setSingle({}); setOpen("single"); }}><UserPlus className="size-4" /> {kind === "students" ? tt("w28.1052") : tt("w28.1053")}</Button>
+      <Button variant="outline" size="sm" onClick={() => { reset(); setOpen("import"); }}><FileUp className="size-4" />  {tt("w28.1054")}</Button>
       <Dialog open={!!open} onOpenChange={(o) => { if (!busy && !o) setOpen(null); }}>
         <DialogContent dir="rtl" className="max-h-[92dvh] max-w-5xl overflow-y-auto">
-          <DialogHeader><DialogTitle>{open === "single" ? `إضافة ${kind === "students" ? "طالب" : "معلم"}` : `استيراد ${TITLE[kind]} من Excel`}</DialogTitle></DialogHeader>
+          <DialogHeader><DialogTitle>{open === "single" ? tt("w28.1055", { p0: kind === "students" ? "طالب" : "معلم" }) : tt("w28.1056", { p0: TITLE[kind] })}</DialogTitle></DialogHeader>
           <p className="text-xs text-muted-foreground">
             {kind === "students"
-              ? "يدخل الطالب برقم هويته أو إقامته ورقمه الداخلي في C‑Smart. يُنشأ لولي الأمر حساب واحد لكل أبنائه يدخل به بالهوية أو الإقامة ثم رمز تحقق على جواله المعتمد. الحسابات الموجودة تُربط دون تغيير كلمة مرورها أو صلاحياتها."
-              : "يُنشأ للمعلم حساب بدور معلم فقط يدخل به بالهوية أو الإقامة ثم رمز تحقق على جواله المعتمد، ولا يصل لشيء قبل أول دخول. الحسابات الموجودة تُربط دون تغيير كلمة مرورها أو صلاحياتها."}
+              ? tt("w28.1057")
+              : tt("w28.1058")}
           </p>
           {open === "single" && !results && (
             <form onSubmit={addSingle} className={kind === "students" ? "space-y-4" : "grid gap-3 sm:grid-cols-2"}>
               {kind === "students" ? <StudentSingleExtras schoolId={schoolId} v={single} set={setSingle} plain={plainField} /> : fields.map((f) => plainField(f.key))}
-              <div className="flex justify-end sm:col-span-2"><Button type="submit" disabled={busy}>{busy ? "جارٍ الحفظ…" : kind === "students" ? "حفظ الطالب" : "حفظ"}</Button></div>
+              <div className="flex justify-end sm:col-span-2"><Button type="submit" disabled={busy}>{busy ? tt("w28.54") : kind === "students" ? tt("w28.1059") : tt("w28.985")}</Button></div>
             </form>
           )}
           {open === "import" && !results && (
             <>
               <div className="flex flex-wrap gap-2">
-                <Button variant="outline" size="sm" onClick={() => XLSX.writeFile(templateBook(kind), `قالب-${TITLE[kind]}.xlsx`)}>تنزيل القالب الفارغ</Button>
+                <Button variant="outline" size="sm" onClick={() => XLSX.writeFile(templateBook(kind), tt("w28.1060", { p0: TITLE[kind] }))}>{tt("w28.836")}</Button>
                 <label className="inline-flex cursor-pointer items-center rounded-md border bg-background px-3 py-1.5 text-sm hover:bg-muted">
-                  اختيار ملف .xlsx
-                  <input type="file" accept=".xlsx,.xls" className="sr-only" aria-label="ملف الاستيراد" disabled={busy} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void onFile(f); }} />
+                  
+                  {tt("w28.837")}
+                  <input type="file" accept=".xlsx,.xls" className="sr-only" aria-label={tt("w28.1061")} disabled={busy} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void onFile(f); }} />
                 </label>
               </div>
-              <p className="text-xs text-muted-foreground">يقبل القالب أو تقارير نور كما هي: العناوين والخلايا المدمجة وتعدد الأوراق (ورقة لكل فصل)، ويتجاهل العناوين والتذييل والأسطر الفارغة. خلايا الصيغ مرفوضة.</p>
-              {busy && <p className="text-sm">جارٍ المعالجة…</p>}
+              <p className="text-xs text-muted-foreground">{tt("w28.1062")}</p>
+              {busy && <p className="text-sm">{tt("w28.840")}</p>}
               {map && rows && (
                 <div className="space-y-3">
                   <details open className="rounded-lg border p-2">
-                    <summary className="cursor-pointer text-sm font-medium">ربط الأعمدة ({sheets} ورقة) — عدّل إن لزم</summary>
+                    <summary className="cursor-pointer text-sm font-medium">{tt("w28.1063")}{sheets}  {tt("w28.1064")}</summary>
                     <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                       {fields.map((f) => (
                         <label key={f.key} className="space-y-1 text-xs">
                           <span>{f.label}{f.required ? " *" : ""}</span>
-                          <select aria-label={`عمود ${f.label}`} className={selectCls("w-full", true)} value={map[f.key] ?? ""} onChange={(e) => remap(f.key, e.target.value)}>
-                            <option value="">{kind === "students" && (f.key === "grade" || f.key === "section") ? "من رأس الورقة / غير موجود" : "غير موجود"}</option>
+                          <select aria-label={tt("w28.842", { label: f.label })} className={selectCls("w-full", true)} value={map[f.key] ?? ""} onChange={(e) => remap(f.key, e.target.value)}>
+                            <option value="">{kind === "students" && (f.key === "grade" || f.key === "section") ? tt("w28.1065") : tt("w28.1066")}</option>
                             {Array.from({ length: cols }, (_, c) => <option key={c} value={c}>{colName(c)}</option>)}
                           </select>
                         </label>
@@ -415,42 +417,42 @@ export function PeopleImport({ kind, schoolId }: { kind: PKind; schoolId: string
                   </details>
                   {unmatched.length > 0 && (
                     <div className="space-y-2 rounded-lg border border-destructive/40 p-2">
-                      <p className="text-sm font-medium">شعب في الملف لا تطابق أسماء الشعب في ركاز — اختر المقابل لكل منها صراحة (لا يُفترض أن «1» تعني «أ»):</p>
+                      <p className="text-sm font-medium">{tt("w28.1067")}</p>
                       {unmatched.map((u) => (
                         <label key={u.key} className="flex flex-wrap items-center gap-2 text-xs">
-                          <span className="min-w-40">«{u.grade} / {u.section}» ({u.count} صف){sectionSuggestion(u.section) ? ` — اقتراح: «${sectionSuggestion(u.section)}»` : ""}</span>
-                          <select aria-label={`مقابل ${u.grade} / ${u.section}`} className={selectCls("w-64", true)} value={choice.get(u.key) ?? ""} onChange={(e) => choose(u.key, e.target.value)}>
-                            <option value="">— اختر الشعبة —</option>
+                          <span className="min-w-40">«{u.grade} / {u.section}» ({u.count}  {tt("w28.845")}{sectionSuggestion(u.section) ? tt("w28.1068", { p0: sectionSuggestion(u.section) }) : ""}</span>
+                          <select aria-label={tt("w28.1069", { grade: u.grade, section: u.section })} className={selectCls("w-64", true)} value={choice.get(u.key) ?? ""} onChange={(e) => choose(u.key, e.target.value)}>
+                            <option value="">{tt("w28.1070")}</option>
                             {(lookups?.secList ?? []).map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
                           </select>
                         </label>
                       ))}
                     </div>
                   )}
-                  {choice.size > 0 && <p className="text-xs text-muted-foreground">اخترت مقابل {choice.size} شعبة؛ يظهر ذلك في ملاحظة كل صف.</p>}
-                  <p className="text-sm">المعاينة: <b>{rows.length}</b> صف — <span className="text-primary">{valid} صالح</span> · <span className="text-destructive">{rows.length - valid} به أخطاء</span></p>
+                  {choice.size > 0 && <p className="text-xs text-muted-foreground">{tt("w28.1071")} {choice.size}  {tt("w28.1072")}</p>}
+                  <p className="text-sm">{tt("w28.1073")} <b>{rows.length}</b>  {tt("w28.1074")} <span className="text-primary">{valid}  {tt("w28.1075")}</span> · <span className="text-destructive">{rows.length - valid}  {tt("w28.1076")}</span></p>
                   <div className="max-h-80 overflow-auto rounded-lg border">
-                    <table className="w-full text-xs"><thead className="sticky top-0 bg-muted"><tr><th className="p-1.5 text-start">الورقة · السطر</th>{fields.map((c) => <th key={c.key} className="p-1.5 text-start">{c.label}</th>)}<th className="p-1.5 text-start">الحالة</th></tr></thead>
+                    <table className="w-full text-xs"><thead className="sticky top-0 bg-muted"><tr><th className="p-1.5 text-start">{tt("w28.825")}</th>{fields.map((c) => <th key={c.key} className="p-1.5 text-start">{c.label}</th>)}<th className="p-1.5 text-start">{tt("w28.63")}</th></tr></thead>
                       <tbody>{rows.map((r) => (
                         <tr key={`${r.sheet}:${r.line}`} className={`border-t ${r.errors.length ? "bg-destructive/5" : ""}`}>
                           <td className="whitespace-nowrap p-1.5">{r.sheet} · {r.line}</td>
                           {fields.map((c) => <td key={c.key} className="p-1.5" dir={/phone|national_id|csmart_no|guardian_id/.test(c.key) ? "ltr" : undefined}>{shown(c.key, r.data[c.key] ?? r.values[c.key])}</td>)}
-                          <td className="p-1.5">{r.errors.length ? <span className="text-destructive">{r.errors.join("، ")}</span> : r.notes.length ? <span>{r.notes.join("، ")}</span> : "صالح"}</td>
+                          <td className="p-1.5">{r.errors.length ? <span className="text-destructive">{r.errors.join(tt("w28.443"))}</span> : r.notes.length ? <span>{r.notes.join(tt("w28.443"))}</span> : tt("w28.1075")}</td>
                         </tr>))}</tbody></table>
                   </div>
-                  <Button disabled={busy || !valid} onClick={() => write(rows)}>تأكيد استيراد {valid} صف صالح</Button>
+                  <Button disabled={busy || !valid} onClick={() => write(rows)}>{tt("w28.1077")} {valid}  {tt("w28.859")}</Button>
                 </div>
               )}
             </>
           )}
           {results && (
             <div className="space-y-2">
-              <p className="text-sm">النتيجة: <span className="text-primary">{results.filter((x) => !hasFailure(x)).length} دون أخطاء</span> · <span className="text-destructive">{results.filter(hasFailure).length} يحتاج مراجعة</span></p>
+              <p className="text-sm">{tt("w28.1078")} <span className="text-primary">{results.filter((x) => !hasFailure(x)).length}  {tt("w28.1079")}</span> · <span className="text-destructive">{results.filter(hasFailure).length}  {tt("w28.1080")}</span></p>
               <div className="max-h-80 overflow-auto rounded-lg border">
                 <table className="w-full text-xs"><thead className="sticky top-0 bg-muted"><tr>
-                  <th className="p-1.5 text-start">السطر</th><th className="p-1.5 text-start">الاسم</th><th className="p-1.5 text-start">الملف الأكاديمي</th>
-                  {kind === "students" && <><th className="p-1.5 text-start">التسكين</th><th className="p-1.5 text-start">ولي الأمر</th></>}
-                  <th className="p-1.5 text-start">الحساب</th>{kind === "students" && <th className="p-1.5 text-start">حساب ولي الأمر</th>}
+                  <th className="p-1.5 text-start">{tt("w28.861")}</th><th className="p-1.5 text-start">{tt("w28.970")}</th><th className="p-1.5 text-start">{tt("w28.1044")}</th>
+                  {kind === "students" && <><th className="p-1.5 text-start">{tt("w28.1020")}</th><th className="p-1.5 text-start">{tt("w28.362")}</th></>}
+                  <th className="p-1.5 text-start">{tt("w28.1047")}</th>{kind === "students" && <th className="p-1.5 text-start">{tt("w28.1046")}</th>}
                 </tr></thead>
                   <tbody>{results.map((x) => (
                     <tr key={x.key} className="border-t"><td className="whitespace-nowrap p-1.5">{x.line}</td><td className="p-1.5">{x.name}</td><td className="p-1.5">{stageCell(x.academic)}</td>
@@ -459,11 +461,11 @@ export function PeopleImport({ kind, schoolId }: { kind: PKind; schoolId: string
                     </tr>))}</tbody></table>
               </div>
               <div className="flex flex-wrap gap-2">
-                {results.some(hasFailure) && <Button size="sm" disabled={busy} onClick={retry}>إعادة محاولة الصفوف الفاشلة ({results.filter(hasFailure).length})</Button>}
-                <Button variant="outline" size="sm" onClick={downloadReport}>تنزيل تقرير النتائج</Button>
-                <Button size="sm" variant="ghost" onClick={() => { reset(); setSingle({}); }}>{open === "single" ? "إضافة أخرى" : "دفعة جديدة"}</Button>
+                {results.some(hasFailure) && <Button size="sm" disabled={busy} onClick={retry}>{tt("w28.1081")}{results.filter(hasFailure).length})</Button>}
+                <Button variant="outline" size="sm" onClick={downloadReport}>{tt("w28.839")}</Button>
+                <Button size="sm" variant="ghost" onClick={() => { reset(); setSingle({}); }}>{open === "single" ? tt("w28.1082") : tt("w28.1083")}</Button>
               </div>
-              <p className="text-xs text-muted-foreground">لا يتضمن التقرير كلمات مرور. كلمة المرور الأولية للطالب تُصدر من صفحته عبر «إصدار كلمة مرور أولية».</p>
+              <p className="text-xs text-muted-foreground">{tt("w28.1084")}</p>
             </div>
           )}
         </DialogContent>

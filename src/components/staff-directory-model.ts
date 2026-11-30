@@ -1,6 +1,7 @@
 import { matchesStaffDepartment } from "./staff-department-filter";
+import { t } from "@/i18n";
 
-export const ACCOUNT_LABEL = { linked: "مرتبط", inactive: "موقوف", none: "لا يوجد حساب مرتبط" };
+export const ACCOUNT_LABEL = { get linked() { return t("w28.1174"); }, get inactive() { return t("w28.479"); }, get none() { return t("w28.1566"); } };
 
 type Account = keyof typeof ACCOUNT_LABEL;
 type StaffCategory = "تعليمي" | "إداري" | "أخرى";
@@ -27,9 +28,9 @@ const supportDepartments = new Set(["الخدمات المساندة", "خدما
 const supportTitles = new Set(["دعم الخدمات المساندة", "عامل نظافة", "عاملة نظافة", "حارس امن", "حارسة امن", "حارس مدرسة", "حارسة مدرسة", "سائق حافلة", "سائق حافلة مدرسية", "فني صيانة", "فنية صيانة", "مستخدم", "مستخدمة"]);
 
 function staffCategory(row: StaffFields): StaffCategory {
-  if (row.kind === "تعليمي") return "تعليمي";
-  if (row.kind !== "إداري" || supportDepartments.has(normalizedLabel(row.department).toLowerCase()) || supportTitles.has(normalizedLabel(row.job_title))) return "أخرى";
-  return "إداري";
+  if (row.kind === "تعليمي") return t("w28.1567");
+  if (row.kind !== "إداري" || supportDepartments.has(normalizedLabel(row.department).toLowerCase()) || supportTitles.has(normalizedLabel(row.job_title))) return t("w28.291");
+  return t("w28.517");
 }
 
 export function staffCounts(rows: readonly StaffFields[]) {

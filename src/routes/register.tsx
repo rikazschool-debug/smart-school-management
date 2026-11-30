@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteShell } from "@/components/site/shell";
 import { RegisterForm, REGISTER_POINTS } from "@/components/site/register-form";
+import { useT } from "@/i18n";
 
 export const Route = createFileRoute("/register")({
   head: () => ({
@@ -13,14 +14,14 @@ export const Route = createFileRoute("/register")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  component: () => (
+  component: () => { const t = useT(); return ((
     <SiteShell>
       <section className="site-hero-grad relative overflow-hidden">
         <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 lg:grid-cols-[1fr_1.4fr]">
           <div className="site-page lg:pt-6">
-            <p className="text-sm font-semibold text-primary">إنشاء حساب</p>
-            <h1 className="mt-2 font-display text-4xl leading-tight">ابدأ مع ركاز <span className="text-primary">في ثلاث خطوات</span></h1>
-            <p className="mt-4 text-muted-foreground">أرسل معلومات مؤسستك ومدارسها، وتحصل فورًا على رقم طلب، ويصل الطلب مباشرة إلى فريق المنصة.</p>
+            <p className="text-sm font-semibold text-primary">{t("w28.1545")}</p>
+            <h1 className="mt-2 font-display text-4xl leading-tight">{t("w28.2368")} <span className="text-primary">{t("w28.2369")}</span></h1>
+            <p className="mt-4 text-muted-foreground">{t("w28.2370")}</p>
             <ol className="mt-8 space-y-5">
               {REGISTER_POINTS.map((p, i) => (
                 <li key={p.t} className="flex gap-4">
@@ -34,5 +35,5 @@ export const Route = createFileRoute("/register")({
         </div>
       </section>
     </SiteShell>
-  ),
+  )); },
 });

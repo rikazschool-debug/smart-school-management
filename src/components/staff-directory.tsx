@@ -15,13 +15,14 @@ import { ACCOUNT_LABEL, STAFF_FILTERS, matchesStaffFilters, staffCounts, staffFi
 import { StaffDirectoryFilter } from "@/components/staff-directory-filter";
 import { StaffDirectoryAction, type StaffTools } from "@/components/staff-directory-actions";
 import { supabase } from "@/integrations/supabase/client";
+import { useT } from "@/i18n";
 
 type StaffRow = { employee_id: string; full_name: string; employee_no: string | null; job_title: string | null; assignment_note: string | null; department: string | null; phone: string | null; kind: string; school_name: string | null; account: keyof typeof ACCOUNT_LABEL };
 const EMPTY_STAFF: StaffRow[] = [];
 const staffNumber = new Intl.NumberFormat("ar-SA");
 
 /** Staff directory with branch-scoped HR fields and separately authorized identity. */
-export function StaffDirectory({ schoolId }: { schoolId: string }) {
+export function StaffDirectory({ schoolId }: { schoolId: string }) { const tt = useT();
   const presence = useStaffPresence(schoolId);
   const idView = !!useSchoolPerms(schoolId)?.["people_identity.view"];
   const identity = useQuery({ enabled: idView, queryKey: ["staff-hr-identity", schoolId], queryFn: async () => {
@@ -70,16 +71,16 @@ export function StaffDirectory({ schoolId }: { schoolId: string }) {
   if (q.error) return <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />;
   if (idView && identity.error) return <ErrorState message={arabicError(identity.error)} onRetry={() => identity.refetch()} />;
   const picked = rows.filter((r) => selected.has(r.employee_id));
-  const meta = () => ({ title: "الكادر التعليمي والإداري", school: all[0]?.school_name ?? undefined, filters: [
-    ...(s.trim() ? [`بحث: ${s.trim()}`] : []),
+  const meta = () => ({ title: tt("w28.1568"), school: all[0]?.school_name ?? undefined, filters: [
+    ...(s.trim() ? [tt("w28.83", { p0: s.trim() })] : []),
     ...filterGroups.flatMap(({ key, label, options }) => {
       const names = options.filter(({ value }) => filters[key]?.has(value)).map((option) => option.label);
-      return names.length ? [`${label}: ${names.join("، ")}`] : [];
+      return names.length ? [`${label}: ${names.join(tt("w28.443"))}`] : [];
     }),
-    ...(picked.length ? [`المحددون: ${picked.length}`] : []),
+    ...(picked.length ? [tt("w28.1569", { length: picked.length })] : []),
   ] });
-  const headers = ["الرقم الوظيفي", "الاسم", ...(idView ? ["الهوية"] : []), "رقم الجوال", "القسم", "المسمى الوظيفي", "الإسناد", ...(tagView ? ["الوسوم"] : []), "حساب الدخول"];
-  const body = () => (picked.length ? picked : rows).map((r) => [r.employee_no, r.full_name, ...(idView ? [identity.data?.get(r.employee_id) ?? ""] : []), r.phone, r.department, r.job_title, r.assignment_note, ...(tagView ? [employeeTags(r.employee_id).map((t) => t.name).join("، ")] : []), ACCOUNT_LABEL[r.account]]);
+  const headers = [tt("w28.1570"), tt("w28.970"), ...(idView ? [tt("w28.862")] : []), tt("w28.1571"), tt("w28.1099"), tt("w28.1102"), tt("w28.1572"), ...(tagView ? [tt("w28.1180")] : []), tt("w28.447")];
+  const body = () => (picked.length ? picked : rows).map((r) => [r.employee_no, r.full_name, ...(idView ? [identity.data?.get(r.employee_id) ?? ""] : []), r.phone, r.department, r.job_title, r.assignment_note, ...(tagView ? [employeeTags(r.employee_id).map((t) => t.name).join(tt("w28.443"))] : []), ACCOUNT_LABEL[r.account]]);
   const ready = rows.length > 0 && !q.isFetching && !(idView && identity.isFetching) && !tools.isFetching;
   const output = async (format: "print" | "excel" | "pdf") => {
     try {
@@ -88,7 +89,7 @@ export function StaffDirectory({ schoolId }: { schoolId: string }) {
       else await exportPdf(meta(), headers, body());
     } catch (error) { toast.error(arabicError(error)); }
   };
-  const exportMenu = <Popover><PopoverTrigger asChild><Button variant="outline" size="sm" disabled={!ready}><FileDown className="size-4" />تصدير<ChevronDown className="size-4" /></Button></PopoverTrigger>
+  const exportMenu = <Popover><PopoverTrigger asChild><Button variant="outline" size="sm" disabled={!ready}><FileDown className="size-4" />{tt("w28.1573")}<ChevronDown className="size-4" /></Button></PopoverTrigger>
     <PopoverContent dir="rtl" align="start" className="w-40 space-y-1 p-2">
       <Button className="w-full justify-start" variant="ghost" size="sm" onClick={() => void output("excel")}><FileSpreadsheet className="size-4" />Excel</Button>
       <Button className="w-full justify-start" variant="ghost" size="sm" onClick={() => void output("pdf")}><FileDown className="size-4" />PDF</Button>
@@ -103,28 +104,28 @@ export function StaffDirectory({ schoolId }: { schoolId: string }) {
       </dl>
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative w-full min-w-0 sm:w-auto sm:min-w-56 sm:flex-1"><Search className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input aria-label="بحث في الكادر" placeholder="بحث في الكادر" value={s} onChange={(e) => setS(e.target.value)} className="ps-9" /></div>
+          <Input aria-label={tt("w28.1574")} placeholder={tt("w28.1574")} value={s} onChange={(e) => setS(e.target.value)} className="ps-9" /></div>
         {filterGroups.map(({ key, label, options }) => <StaffDirectoryFilter key={key} label={label} options={options} selected={filters[key]}
           onChange={(values) => setFilters((current) => ({ ...current, [key]: values }))} />)}
         {!picked.length && exportMenu}
       </div>
-      {tools.error && <div role="alert" className="flex flex-wrap items-center gap-2 text-sm text-destructive">تعذّر تحميل الوسوم وإجراءات التعديل <Button variant="outline" size="sm" onClick={() => void tools.refetch()}>إعادة المحاولة</Button></div>}
-      {picked.length > 0 && <div aria-label="إجراءات المحددين" className="flex flex-wrap items-center gap-2 rounded-md border bg-muted/40 p-2">
-        <span className="px-2 text-sm font-medium" aria-live="polite">المحددون: {picked.length}</span>
-        <Button variant="outline" size="sm" disabled={!ready} onClick={() => void output("print")}><Printer className="size-4" />طباعة</Button>
+      {tools.error && <div role="alert" className="flex flex-wrap items-center gap-2 text-sm text-destructive">{tt("w28.1575")} <Button variant="outline" size="sm" onClick={() => void tools.refetch()}>{tt("w28.180")}</Button></div>}
+      {picked.length > 0 && <div aria-label={tt("w28.1576")} className="flex flex-wrap items-center gap-2 rounded-md border bg-muted/40 p-2">
+        <span className="px-2 text-sm font-medium" aria-live="polite">{tt("w28.1577")} {picked.length}</span>
+        <Button variant="outline" size="sm" disabled={!ready} onClick={() => void output("print")}><Printer className="size-4" />{tt("w28.691")}</Button>
         {exportMenu}
-        {picked.every((r) => staffTools?.employees[r.employee_id]?.assignment_edit) && <Button variant="outline" size="sm" onClick={() => openAction("assignment")}><Pencil className="size-4" />الإسناد</Button>}
-        {picked.every((r) => staffTools?.employees[r.employee_id]?.tags_edit) && <Button variant="outline" size="sm" onClick={() => openAction("tags")}><Tags className="size-4" />الوسوم</Button>}
-        <Button variant="ghost" size="sm" className="ms-auto" onClick={() => setSelected(new Set())}>إلغاء التحديد</Button>
+        {picked.every((r) => staffTools?.employees[r.employee_id]?.assignment_edit) && <Button variant="outline" size="sm" onClick={() => openAction("assignment")}><Pencil className="size-4" />{tt("w28.1572")}</Button>}
+        {picked.every((r) => staffTools?.employees[r.employee_id]?.tags_edit) && <Button variant="outline" size="sm" onClick={() => openAction("tags")}><Tags className="size-4" />{tt("w28.1180")}</Button>}
+        <Button variant="ghost" size="sm" className="ms-auto" onClick={() => setSelected(new Set())}>{tt("w28.1146")}</Button>
       </div>}
-      {!rows.length ? <EmptyState title={all.length ? "لا نتائج مطابقة" : "لا يوجد موظفون مكلّفون بهذه المدرسة في الموارد البشرية"} /> : (
+      {!rows.length ? <EmptyState title={all.length ? tt("w28.1578") : tt("w28.1579")} /> : (
         <div className="overflow-x-auto rounded-lg border bg-card">
           <table className="w-full text-sm text-start">
-            <thead className="bg-muted/50 text-muted-foreground"><tr><th className="px-3 py-2"><input type="checkbox" aria-label="تحديد الكادر المعروض" checked={rows.length > 0 && rows.every((r) => selected.has(r.employee_id))} onChange={(e) => setSelected(e.target.checked ? new Set(rows.map((r) => r.employee_id)) : new Set())} /></th>{[...headers, "الحالة"].map((h) => <th key={h} className="px-3 py-2 text-start font-medium">{h}</th>)}</tr></thead>
+            <thead className="bg-muted/50 text-muted-foreground"><tr><th className="px-3 py-2"><input type="checkbox" aria-label={tt("w28.1580")} checked={rows.length > 0 && rows.every((r) => selected.has(r.employee_id))} onChange={(e) => setSelected(e.target.checked ? new Set(rows.map((r) => r.employee_id)) : new Set())} /></th>{[...headers, tt("w28.63")].map((h) => <th key={h} className="px-3 py-2 text-start font-medium">{h}</th>)}</tr></thead>
             <tbody className="divide-y">
               {rows.map((r) => (
                 <tr key={r.employee_id}>
-                  <td className="px-3 py-2"><input type="checkbox" aria-label={`تحديد ${r.full_name}`} checked={selected.has(r.employee_id)} onChange={(e) => setSelected((old) => { const next = new Set(old); if (e.target.checked) next.add(r.employee_id); else next.delete(r.employee_id); return next; })} /></td>
+                  <td className="px-3 py-2"><input type="checkbox" aria-label={tt("w28.1581", { full_name: r.full_name })} checked={selected.has(r.employee_id)} onChange={(e) => setSelected((old) => { const next = new Set(old); if (e.target.checked) next.add(r.employee_id); else next.delete(r.employee_id); return next; })} /></td>
                   <td className="px-3 py-2"><bdi dir="ltr">{r.employee_no || "—"}</bdi></td>
                   <td className="px-3 py-2 font-medium"><bdi>{r.full_name}</bdi></td>
                   {idView && <td className="px-3 py-2"><bdi dir="ltr">{identity.data?.get(r.employee_id) || "—"}</bdi></td>}
