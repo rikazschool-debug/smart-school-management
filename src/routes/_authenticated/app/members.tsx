@@ -16,17 +16,18 @@ import { supabase } from "@/integrations/supabase/client";
 import { ROLE_LABELS, invitableRoles, type Role } from "@/lib/roles";
 import { arabicError, type AppContext } from "@/lib/session";
 import { PresenceBadge, usePresenceOrg } from "@/lib/presence";
+import { localeOf, tr, useLang } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/members")({
-  head: () => ({ meta: [{ title: "المستخدمون والأدوار — ركاز" }, { name: "description", content: "إدارة مستخدمي المؤسسة ودعواتهم وأدوارهم لمالك المؤسسة." }] }),
+  head: () => ({ meta: [{ title: tr("ws24.members.1472") }, { name: "description", content: tr("ws24.members.1473") }] }),
   component: Page,
 });
 
 const sel = selectCls("w-full");
-const KIND: Record<string, string> = { teacher: "معلم", guardian: "ولي أمر", student: "طالب" };
+const KIND: Record<string, string> = { get teacher() { return tr("ws24.members.1474"); }, get guardian() { return tr("ws24.calls.684"); }, get student() { return tr("ws24.panels.185"); } };
 const ACTION: Record<string, string> = {
-  invite_create: "إنشاء دعوة", invite_resend: "تجديد دعوة", invite_revoke: "إلغاء دعوة", invite_review_reissue: "مراجعة وإعادة إصدار دعوة", invite_flag_review: "تعليق دعوة للمراجعة",
-  membership_activate: "تفعيل عضوية", membership_deactivate: "إيقاف عضوية", membership_role_change: "تغيير دور", account_request_approve: "اعتماد طلب حساب", account_request_reject: "رفض طلب حساب",
+  get invite_create() { return tr("ws24.members.1475"); }, get invite_resend() { return tr("ws24.members.1476"); }, get invite_revoke() { return tr("ws24.members.1477"); }, get invite_review_reissue() { return tr("ws24.members.1478"); }, get invite_flag_review() { return tr("ws24.members.1479"); },
+  get membership_activate() { return tr("ws24.members.1480"); }, get membership_deactivate() { return tr("ws24.members.1481"); }, get membership_role_change() { return tr("ws24.members.1482"); }, get account_request_approve() { return tr("ws24.members.1483"); }, get account_request_reject() { return tr("ws24.members.1484"); },
 };
 
 function Page() {
@@ -34,7 +35,7 @@ function Page() {
   return <RequireSchool nav="members">{(ctx) => <Members ctx={ctx} />}</RequireSchool>;
 }
 
-function Members({ ctx }: { ctx: AppContext & { schoolId: string } }) {
+function Members({ ctx }: { ctx: AppContext & { schoolId: string } }) { useLang();
   const qc = useQueryClient();
   const roles = invitableRoles(ctx.role);
   const [email, setEmail] = useState("");
@@ -80,11 +81,11 @@ function Members({ ctx }: { ctx: AppContext & { schoolId: string } }) {
     },
   });
   const mt = useListTools([
-    { key: "role", label: "الدور", options: [...new Set((mem.data ?? []).map((m) => m["role"] as Role))].map((r) => ({ value: r, label: ROLE_LABELS[r] })) },
-    { key: "status", label: "الحالة", options: [{ value: "on", label: "نشط" }, { value: "off", label: "موقوف" }] },
+    { key: "role", label: tr("ws24.members.1485"), options: [...new Set((mem.data ?? []).map((m) => m["role"] as Role))].map((r) => ({ value: r, label: ROLE_LABELS[r] })) },
+    { key: "status", label: tr("ws24.panels.226"), options: [{ value: "on", label: tr("ws24.platformsubs.610") }, { value: "off", label: tr("ws24.resources.294") }] },
   ]);
   const memRows = applyListTools(mt, mem.data ?? [], (m) => `${m["profile"]?.full_name ?? ""} ${m["profile"]?.email ?? ""}`, (m, k) => k === "role" ? m["role"] : m["is_active"] ? "on" : "off");
-  const it = useListTools([{ key: "role", label: "الدور", options: [...new Set((inv.data ?? []).map((i) => i["role"] as Role))].map((r) => ({ value: r, label: ROLE_LABELS[r] })) }]);
+  const it = useListTools([{ key: "role", label: tr("ws24.members.1485"), options: [...new Set((inv.data ?? []).map((i) => i["role"] as Role))].map((r) => ({ value: r, label: ROLE_LABELS[r] })) }]);
   const invRows = applyListTools(it, inv.data ?? [], (i) => i["email"] ?? "", (i) => i["role"]);
   const rpc = async (fn: string, args: Record<string, unknown>, ok: string) => {
     const { error } = await (supabase.rpc as unknown as (f: string, a: Record<string, unknown>) => Promise<{ error: unknown }>)(fn, args);
@@ -94,52 +95,52 @@ function Members({ ctx }: { ctx: AppContext & { schoolId: string } }) {
 
   return (
     <>
-      <PageHeader title="المستخدمون والأدوار" desc="هذا القسم لمالك المؤسسة فقط: الدعوات والأدوار وحالة العضويات في مدارس مؤسستك. لا يمكن لأحد منح نفسه دورًا." />
+      <PageHeader title={tr("ws24.members.1486")} desc={tr("ws24.members.1487")} />
       <form
         className="mb-8 grid gap-3 rounded-2xl border bg-card p-5 sm:grid-cols-4"
         onSubmit={async (e) => {
           e.preventDefault();
-          if (!/^\S+@\S+\.\S+$/.test(email)) return void toast.error("بريد غير صحيح");
-          if (!role) return void toast.error("اختر الدور");
-          const ok = await rpc("invite_member", { _email: email, _school: ctx.schoolId, _role: role, ...(dept ? { _department: dept } : {}) }, "أُنشئت الدعوة. انسخ رابطها من القائمة أدناه وأرسله للمدعو.");
+          if (!/^\S+@\S+\.\S+$/.test(email)) return void toast.error(tr("ws24.members.1488"));
+          if (!role) return void toast.error(tr("ws24.members.1489"));
+          const ok = await rpc("invite_member", { _email: email, _school: ctx.schoolId, _role: role, ...(dept ? { _department: dept } : {}) }, tr("ws24.members.1490"));
           if (ok) { setEmail(""); setRole(""); setDept(""); }
         }}
       >
         <div className="space-y-1.5 sm:col-span-2">
-          <Label htmlFor="em">البريد الإلكتروني</Label>
+          <Label htmlFor="em">{tr("ws24.members.1525")}</Label>
           <Input id="em" dir="ltr" type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="rl">الدور</Label>
+          <Label htmlFor="rl">{tr("ws24.members.1485")}</Label>
           <select id="rl" className={sel} value={role} onChange={(e) => setRole(e.target.value as Role)}>
-            <option value="">— اختر —</option>
+            <option value="">{tr("ws24.members.1526")}</option>
             {roles.map((r) => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}
           </select>
         </div>
         {role === "dept_head" ? (
           <div className="space-y-1.5">
-            <Label htmlFor="dp">القسم</Label>
+            <Label htmlFor="dp">{tr("ws24.resources.288")}</Label>
             <select id="dp" className={sel} value={dept} onChange={(e) => setDept(e.target.value)}>
-              <option value="">— اختر —</option>
+              <option value="">{tr("ws24.members.1526")}</option>
               {depts.data?.map((d) => <option key={d.value} value={d.value}>{d.label}</option>)}
             </select>
           </div>
         ) : <div />}
-        <Button className="sm:col-span-4 sm:w-fit" disabled={roles.length === 0}>إرسال الدعوة</Button>
+        <Button className="sm:col-span-4 sm:w-fit" disabled={roles.length === 0}>{tr("ws24.members.1527")}</Button>
       </form>
 
       {!!reqs.data?.length && (
         <section className="mb-8">
-          <h2 className="mb-1 text-lg font-bold">طلبات حسابات من الإدارة الأكاديمية</h2>
-          <p className="mb-3 text-sm text-muted-foreground">رفعها مدير المدرسة أو شؤون الطلاب لسجلات موجودة. الاعتماد ينشئ دعوة بالدور المطلوب فقط.</p>
+          <h2 className="mb-1 text-lg font-bold">{tr("ws24.members.1528")}</h2>
+          <p className="mb-3 text-sm text-muted-foreground">{tr("ws24.members.1529")}</p>
           <ul className="space-y-2">
             {reqs.data.map((r) => (
               <li key={r["id"]} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-card px-4 py-2 text-sm">
                 <span>{r["full_name"] ?? "—"} — {KIND[r["kind"]]}</span>
                 <span dir="ltr">{r["email"]}</span>
                 <span className="flex gap-1">
-                  <Button size="sm" onClick={() => rpc("decide_account_request", { _id: r["id"], _approve: true }, "اعتُمد الطلب وأُنشئت الدعوة")}>اعتماد</Button>
-                  <Button size="sm" variant="ghost" onClick={async () => { const n = await askText("سبب الرفض (اختياري)"); if (n === null) return; void rpc("decide_account_request", { _id: r["id"], _approve: false, _note: n || null }, "رُفض الطلب"); }}>رفض</Button>
+                  <Button size="sm" onClick={() => rpc("decide_account_request", { _id: r["id"], _approve: true }, tr("ws24.members.1491"))}>{tr("ws24.panels.241")}</Button>
+                  <Button size="sm" variant="ghost" onClick={async () => { const n = await askText(tr("ws24.members.1492")); if (n === null) return; void rpc("decide_account_request", { _id: r["id"], _approve: false, _note: n || null }, tr("ws24.members.1493")); }}>{tr("ws24.panels.242")}</Button>
                 </span>
               </li>
             ))}
@@ -147,12 +148,12 @@ function Members({ ctx }: { ctx: AppContext & { schoolId: string } }) {
         </section>
       )}
 
-      <h2 className="mb-3 text-lg font-bold">الأعضاء</h2>
-      {mem.isLoading ? <LoadingState /> : mem.error ? <ErrorState message={arabicError(mem.error)} onRetry={() => mem.refetch()} /> : !mem.data?.length ? <EmptyState title="لا يوجد أعضاء بعد" /> : (<>
-        <ListTools s={mt} placeholder="ابحث بالاسم أو البريد" count={memRows.length} exp={{ title: "المستخدمون والأدوار", school: ctx.schoolName, headers: ["الاسم", "البريد", "الدور", "القسم", "الحالة"], rows: () => memRows.map((m) => [m["profile"]?.full_name ?? "", m["profile"]?.email ?? "", ROLE_LABELS[m["role"] as Role], m["departments"]?.name ?? "", m["is_active"] ? "نشط" : "موقوف"]) }} />
-        {!memRows.length ? <EmptyState title="لا نتائج مطابقة" hint="غيّر البحث أو امسح الفلاتر." /> : <div className="mb-8 overflow-x-auto rounded-xl border bg-card">
+      <h2 className="mb-3 text-lg font-bold">{tr("ws24.members.1530")}</h2>
+      {mem.isLoading ? <LoadingState /> : mem.error ? <ErrorState message={arabicError(mem.error)} onRetry={() => mem.refetch()} /> : !mem.data?.length ? <EmptyState title={tr("ws24.members.1494")} /> : (<>
+        <ListTools s={mt} placeholder={tr("ws24.members.1495")} count={memRows.length} exp={{ title: tr("ws24.members.1486"), school: ctx.schoolName, headers: [tr("ws24.panels.230"), tr("ws24.members.1496"), tr("ws24.members.1485"), tr("ws24.resources.288"), tr("ws24.panels.226")], rows: () => memRows.map((m) => [m["profile"]?.full_name ?? "", m["profile"]?.email ?? "", ROLE_LABELS[m["role"] as Role], m["departments"]?.name ?? "", m["is_active"] ? tr("ws24.platformsubs.610") : tr("ws24.resources.294")]) }} />
+        {!memRows.length ? <EmptyState title={tr("ws24.members.1497")} hint={tr("ws24.members.1498")} /> : <div className="mb-8 overflow-x-auto rounded-xl border bg-card">
           <Table>
-            <TableHeader><TableRow><TableHead className="text-start">الاسم</TableHead><TableHead className="text-start">البريد</TableHead><TableHead className="text-start">الدور</TableHead><TableHead className="text-start">الحالة</TableHead></TableRow></TableHeader>
+            <TableHeader><TableRow><TableHead className="text-start">{tr("ws24.panels.230")}</TableHead><TableHead className="text-start">{tr("ws24.members.1496")}</TableHead><TableHead className="text-start">{tr("ws24.members.1485")}</TableHead><TableHead className="text-start">{tr("ws24.panels.226")}</TableHead></TableRow></TableHeader>
             <TableBody>
               {memRows.map((m) => (
                 <TableRow key={m["id"]}>
@@ -161,32 +162,32 @@ function Members({ ctx }: { ctx: AppContext & { schoolId: string } }) {
                   <TableCell>
                     {editing && editing.id === m["id"] ? (() => { const ed = editing; return (
                       <div className="flex flex-wrap items-center gap-1">
-                        <select aria-label="الدور الجديد" className={sel + " h-8 w-auto"} value={ed.role} onChange={(e) => setEditing({ ...ed, role: e.target.value as Role })}>
+                        <select aria-label={tr("ws24.members.1499")} className={sel + " h-8 w-auto"} value={ed.role} onChange={(e) => setEditing({ ...ed, role: e.target.value as Role })}>
                           {roles.map((r) => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}
                         </select>
                         {ed.role === "dept_head" && (
-                          <select aria-label="قسم الدور" className={sel + " h-8 w-auto"} value={ed.dept} onChange={(e) => setEditing({ ...ed, dept: e.target.value })}>
-                            <option value="">— القسم —</option>{depts.data?.map((d) => <option key={d.value} value={d.value}>{d.label}</option>)}
+                          <select aria-label={tr("ws24.members.1500")} className={sel + " h-8 w-auto"} value={ed.dept} onChange={(e) => setEditing({ ...ed, dept: e.target.value })}>
+                            <option value="">{tr("ws24.members.1531")}</option>{depts.data?.map((d) => <option key={d.value} value={d.value}>{d.label}</option>)}
                           </select>
                         )}
                         <Button size="sm" onClick={async () => {
-                          const reason = await askText("سبب التغيير", { required: true });
+                          const reason = await askText(tr("ws24.members.1501"), { required: true });
                           if (reason === null) return;
-                          if (await rpc("change_member_role", { _id: m["id"], _role: ed.role, _department: ed.dept || null, _reason: reason || null }, "تم تغيير الدور")) setEditing(null);
-                        }}>حفظ</Button>
-                        <Button size="sm" variant="ghost" onClick={() => setEditing(null)}>إلغاء</Button>
+                          if (await rpc("change_member_role", { _id: m["id"], _role: ed.role, _department: ed.dept || null, _reason: reason || null }, tr("ws24.members.1502"))) setEditing(null);
+                        }}>{tr("ws24.panels.235")}</Button>
+                        <Button size="sm" variant="ghost" onClick={() => setEditing(null)}>{tr("ws24.keys.31")}</Button>
                       </div>
                     ); })() : (
                       <span className="flex items-center gap-2">{ROLE_LABELS[m["role"] as Role]}{m["departments"]?.name ? ` — ${m["departments"].name}` : ""}
-                        {m["role"] !== "org_owner" && <Button size="sm" variant="ghost" onClick={() => setEditing({ id: m["id"], role: m["role"], dept: m["department_id"] ?? "" })}>تغيير</Button>}</span>
+                        {m["role"] !== "org_owner" && <Button size="sm" variant="ghost" onClick={() => setEditing({ id: m["id"], role: m["role"], dept: m["department_id"] ?? "" })}>{tr("ws24.members.1532")}</Button>}</span>
                     )}
                   </TableCell>
                   <TableCell>
                     <Button variant="ghost" size="sm" onClick={async () => {
-                      const reason = await askText(m["is_active"] ? "سبب الإيقاف" : "سبب التفعيل", { required: true });
+                      const reason = await askText(m["is_active"] ? tr("ws24.members.1503") : tr("ws24.members.1504"), { required: true });
                       if (reason === null) return;
-                      void rpc("set_membership_active", { _id: m["id"], _active: !m["is_active"], _reason: reason || null }, m["is_active"] ? "أُوقفت العضوية" : "فُعّلت العضوية");
-                    }}>{m["is_active"] ? "نشط — إيقاف" : "موقوف — تفعيل"}</Button>
+                      void rpc("set_membership_active", { _id: m["id"], _active: !m["is_active"], _reason: reason || null }, m["is_active"] ? tr("ws24.members.1505") : tr("ws24.members.1506"));
+                    }}>{m["is_active"] ? tr("ws24.members.1507") : tr("ws24.members.1508")}</Button>
                   </TableCell>
                 </TableRow>
               ))}
@@ -194,14 +195,14 @@ function Members({ ctx }: { ctx: AppContext & { schoolId: string } }) {
           </Table>
         </div>}
       </>)}
-      <h2 className="mb-1 text-lg font-bold">الدعوات المعلقة</h2>
-      <p className="mb-3 text-sm text-muted-foreground">لا يرسل النظام رسائل بريد للدعوات حاليًا. انسخ الرابط وأرسله للمدعو بنفسك. لا تُفعّل العضوية إلا بعد دخوله بالبريد نفسه وتأكيده.</p>
+      <h2 className="mb-1 text-lg font-bold">{tr("ws24.members.1510")}</h2>
+      <p className="mb-3 text-sm text-muted-foreground">{tr("ws24.members.1533")}</p>
       {inv.data?.length ? (<>
-        <ListTools s={it} placeholder="ابحث بالبريد" count={invRows.length} exp={{ title: "الدعوات المعلقة", school: ctx.schoolName, headers: ["البريد", "الدور", "الحالة", "تنتهي في"], rows: () => invRows.map((i) => [i["email"], ROLE_LABELS[i["role"] as Role], i["needs_review"] ? "بانتظار المراجعة" : i["revoked_at"] ? "ملغاة" : new Date(i["expires_at"]) <= new Date() ? "منتهية" : "صالحة", String(i["expires_at"]).slice(0, 10)]) }} />
-        {!invRows.length ? <EmptyState title="لا نتائج مطابقة" /> : <ul className="mb-8 space-y-2">
+        <ListTools s={it} placeholder={tr("ws24.members.1509")} count={invRows.length} exp={{ title: tr("ws24.members.1510"), school: ctx.schoolName, headers: [tr("ws24.members.1496"), tr("ws24.members.1485"), tr("ws24.panels.226"), tr("ws24.members.1511")], rows: () => invRows.map((i) => [i["email"], ROLE_LABELS[i["role"] as Role], i["needs_review"] ? tr("ws24.members.1512") : i["revoked_at"] ? tr("ws24.calls.649") : new Date(i["expires_at"]) <= new Date() ? tr("ws24.members.1513") : tr("ws24.members.1514"), String(i["expires_at"]).slice(0, 10)]) }} />
+        {!invRows.length ? <EmptyState title={tr("ws24.members.1497")} /> : <ul className="mb-8 space-y-2">
           {invRows.map((i) => {
             const review = !!i["needs_review"];
-            const st = review ? "بانتظار مراجعتك — صدرت من دور لم يعد مخولًا" : i["revoked_at"] ? "ملغاة" : new Date(i["expires_at"]) <= new Date() ? "منتهية" : "صالحة حتى " + new Date(i["expires_at"]).toLocaleDateString("ar");
+            const st = review ? tr("ws24.members.1515") : i["revoked_at"] ? tr("ws24.calls.649") : new Date(i["expires_at"]) <= new Date() ? tr("ws24.members.1513") : tr("ws24.members.1516") + new Date(i["expires_at"]).toLocaleDateString(localeOf());
             const active = !review && !i["revoked_at"] && new Date(i["expires_at"]) > new Date();
             const link = `${window.location.origin}/invite/${i["token"]}`;
             return (
@@ -210,33 +211,33 @@ function Members({ ctx }: { ctx: AppContext & { schoolId: string } }) {
                 <span>{ROLE_LABELS[i["role"] as Role]}</span>
                 <span className={active ? "text-muted-foreground" : "text-destructive"}>{st}</span>
                 <span className="flex gap-1">
-                  {active && <Button size="sm" variant="outline" onClick={async () => { await navigator.clipboard.writeText(link); toast.success("تم نسخ رابط الدعوة"); }}>نسخ الرابط</Button>}
-                  <Button size="sm" variant="ghost" onClick={() => rpc("resend_invitation", { _id: i["id"] }, review ? "اعتمدتَ الدعوة وأُعيد إصدارها برابط جديد" : "تم تجديد الدعوة برابط جديد، والرابط القديم لم يعد يعمل")}>{review ? "اعتماد وإعادة إصدار" : "إعادة إرسال"}</Button>
-                  {(active || review) && <Button size="sm" variant="ghost" onClick={() => rpc("revoke_invitation", { _id: i["id"] }, "أُلغيت الدعوة")}>إلغاء</Button>}
+                  {active && <Button size="sm" variant="outline" onClick={async () => { await navigator.clipboard.writeText(link); toast.success(tr("ws24.members.1517")); }}>{tr("ws24.members.1534")}</Button>}
+                  <Button size="sm" variant="ghost" onClick={() => rpc("resend_invitation", { _id: i["id"] }, review ? tr("ws24.members.1518") : tr("ws24.members.1519"))}>{review ? tr("ws24.members.1520") : tr("ws24.members.1521")}</Button>
+                  {(active || review) && <Button size="sm" variant="ghost" onClick={() => rpc("revoke_invitation", { _id: i["id"] }, tr("ws24.members.1522"))}>{tr("ws24.keys.31")}</Button>}
                 </span>
               </li>
             );
           })}
         </ul>}
-      </>) : <EmptyState title="لا توجد دعوات معلقة" />}
+      </>) : <EmptyState title={tr("ws24.members.1523")} />}
 
-      <h2 className="mb-3 mt-8 text-lg font-bold">سجل تغييرات الصلاحيات</h2>
+      <h2 className="mb-3 mt-8 text-lg font-bold">{tr("ws24.members.1535")}</h2>
       {audit.data?.length ? (
         <ul className="space-y-1 text-sm">
           {audit.data.map((a) => (
             <li key={a["id"]} className="rounded-lg border bg-card px-3 py-1.5">
-              <b>{ACTION[a["action"]] ?? a["action"]}</b> — {new Date(a["created_at"]).toLocaleString("ar")}
-              {a["before"] && <span className="text-muted-foreground"> • قبل: {fmt(a["before"])}</span>}
-              {a["after"] && <span className="text-muted-foreground"> • بعد: {fmt(a["after"])}</span>}
-              {a["reason"] && <span> • السبب: {a["reason"]}</span>}
+              <b>{ACTION[a["action"]] ?? a["action"]}</b> — {new Date(a["created_at"]).toLocaleString(localeOf())}
+              {a["before"] && <span className="text-muted-foreground"> {tr("ws24.members.1536")} {fmt(a["before"])}</span>}
+              {a["after"] && <span className="text-muted-foreground"> {tr("ws24.members.1537")} {fmt(a["after"])}</span>}
+              {a["reason"] && <span> {tr("ws24.members.1538")} {a["reason"]}</span>}
             </li>
           ))}
         </ul>
-      ) : <EmptyState title="لا توجد تغييرات مسجلة بعد" />}
+      ) : <EmptyState title={tr("ws24.members.1524")} />}
     </>
   );
 }
 
 function fmt(v: Record<string, unknown>) {
-  return Object.entries(v).map(([k, x]) => `${k}: ${k === "role" && typeof x === "string" ? ROLE_LABELS[x as Role] ?? x : String(x)}`).join("، ");
+  return Object.entries(v).map(([k, x]) => `${k}: ${k === "role" && typeof x === "string" ? ROLE_LABELS[x as Role] ?? x : String(x)}`).join(tr("ws24.panels.201"));
 }

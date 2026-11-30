@@ -20,19 +20,20 @@ import { SchoolLogo } from "@/components/school-logo";
 import { PlatformSchools } from "@/components/platform/platform-schools";
 import { supabase } from "@/integrations/supabase/client";
 import { SchoolResponsibilitiesDialog } from "@/components/school-responsibilities";
+import { localeOf, tr, useLang } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/schools")({
   validateSearch: (s: Record<string, unknown>): { new?: "school" | "branch" } => (s["new"] === "branch" ? { new: "branch" } : s["new"] === true || s["new"] === "true" || s["new"] === "school" ? { new: "school" } : {}),
-  head: () => ({ meta: [{ title: "المدارس والفروع — ركاز" }, { name: "description", content: "إضافة المدارس وتعديلها وتفعيل الفروع وربط الموظفين." }] }),
+  head: () => ({ meta: [{ title: tr("ws24.schools.1681") }, { name: "description", content: tr("ws24.schools.1682") }] }),
   component: Page,
 });
 
 /** Staff roles linkable from this page (department heads need a department → members page). */
 const LINK_ROLES: Role[] = ["principal", "vice_principal", "supervisor", "student_affairs", "teacher", "counselor", "nurse", "security"];
 
-const ACTIONS: Record<string, string> = { school_create: "إضافة مدرسة", school_update: "تعديل بيانات", school_suspend: "إيقاف فرع", school_activate: "تفعيل فرع", school_logo: "تغيير الشعار" };
+const ACTIONS: Record<string, string> = { get school_create() { return tr("ws24.schools.1683"); }, get school_update() { return tr("ws24.schools.1684"); }, get school_suspend() { return tr("ws24.schools.1685"); }, get school_activate() { return tr("ws24.schools.1686"); }, get school_logo() { return tr("ws24.schools.1687"); } };
 
-const GENDER: Record<string, string> = { boys: "بنين", girls: "بنات", mixed: "بنين وبنات" };
+const GENDER: Record<string, string> = { get boys() { return tr("ws24.schools.1688"); }, get girls() { return tr("ws24.schools.1689"); }, get mixed() { return tr("ws24.schools.1690"); } };
 
 type Draft = { id?: string; name: string; code: string; city: string; stage_type: string; student_gender: string; kind: "school" | "branch"; activity: string };
 
@@ -42,7 +43,7 @@ function Page() {
   return <SchoolsPage />;
 }
 
-function SchoolsPage() {
+function SchoolsPage() { useLang();
   const { active, contexts, setActive, refresh } = useSession();
   const search = Route.useSearch();
   const navigate = useNavigate();
@@ -93,22 +94,22 @@ function SchoolsPage() {
         const k = await db.rpc("org_school_set_kind" as never, { _id: id, _kind: d.kind, _activity: d.kind === "branch" ? d.activity : null } as never); if (k.error) throw k.error;
       }
     },
-    onSuccess: () => { toast.success("تم حفظ بيانات المدرسة"); setDraft(null); done(); },
+    onSuccess: () => { toast.success(tr("ws24.schoolprofil.629")); setDraft(null); done(); },
     onError: (e) => toast.error(arabicError(e)),
   });
 
   async function toggle(s: Row) {
     if (s["is_active"]) {
-      const reason = await askText(`إيقاف «${s["name"]}» يوقف دخول جميع موظفيه وطلابه وأولياء أموره حتى تعيد تفعيله. بياناته تبقى محفوظة. اكتب سبب الإيقاف:`, { required: true, ok: "إيقاف الفرع" });
+      const reason = await askText(tr("ws24.schools.1691", { v0: s["name"] }), { required: true, ok: tr("ws24.schools.1692") });
       if (!reason) return;
       const { data, error } = await db.rpc("org_school_set_active", { _id: s["id"], _active: false, _reason: reason });
       if (error) return void toast.error(arabicError(error));
-      toast.success(`أُوقف الفرع، وعُلّق ${data ?? 0} حساب`);
+      toast.success(tr("ws24.schools.1693", { v0: data ?? 0 }));
     } else {
-      if (!(await ask(`إعادة تفعيل «${s["name"]}» تعيد الدخول لمن أُوقفوا بسبب إيقاف الفرع فقط. متابعة؟`, { ok: "تفعيل" }))) return;
+      if (!(await ask(tr("ws24.schools.1694", { v0: s["name"] }), { ok: tr("ws24.keys.30") }))) return;
       const { data, error } = await db.rpc("org_school_set_active", { _id: s["id"], _active: true, _reason: null });
       if (error) return void toast.error(arabicError(error));
-      toast.success(`فُعّل الفرع، وعاد ${data ?? 0} حساب`);
+      toast.success(tr("ws24.schools.1695", { v0: data ?? 0 }));
     }
     done();
   }
@@ -120,13 +121,13 @@ function SchoolsPage() {
   }
 
   if (!allowed) return <ForbiddenState />;
-  if (!orgId) return <EmptyState title="اختر مؤسسة من شريط السياق" />;
+  if (!orgId) return <EmptyState title={tr("ws24.schools.1696")} />;
   const names = Object.fromEntries((q.data ?? []).map((s) => [s["id"], s["name"]]));
 
   return (
     <>
-      <PageHeader title="المدارس والفروع" desc={`${active.orgName} — الإضافة من شاشة «إدارة المدارس»`} />
-      {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} /> : !q.data?.length ? <EmptyState title="لا توجد مدارس" hint="أضف أول مدرسة أو فرع للمؤسسة." /> : (
+      <PageHeader title={tr("ws24.platformhome.551")} desc={tr("ws24.schools.1697", { orgName: active.orgName })} />
+      {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} /> : !q.data?.length ? <EmptyState title={tr("ws24.schools.1698")} hint={tr("ws24.schools.1699")} /> : (
         <div className="grid gap-4 md:grid-cols-2">
           {q.data.map((s) => {
             const staff = Object.entries((s["staff"] ?? {}) as Record<string, number>);
@@ -136,26 +137,26 @@ function SchoolsPage() {
                   <LogoPicker schoolId={s["id"]} onDone={() => qc.invalidateQueries({ queryKey: ["school-logo", s["id"]] })} />
                   <div className="min-w-0 flex-1">
                     <h2 className="font-bold">{s["name"]}</h2>
-                    <p className="text-sm text-muted-foreground">{[genders.data?.[s["id"]]?.["kind"] === "branch" ? `فرع${genders.data?.[s["id"]]?.["activity"] ? ` (${genders.data?.[s["id"]]?.["activity"]})` : ""}` : "", GENDER[genders.data?.[s["id"]]?.["student_gender"] ?? ""], s["city"], s["stage_type"], s["code"]].filter(Boolean).join(" · ") || "لا توجد بيانات إضافية"}</p>
+                    <p className="text-sm text-muted-foreground">{[genders.data?.[s["id"]]?.["kind"] === "branch" ? tr("ws24.schools.1700", { v0: genders.data?.[s["id"]]?.["activity"] ? ` (${genders.data?.[s["id"]]?.["activity"]})` : "" }) : "", GENDER[genders.data?.[s["id"]]?.["student_gender"] ?? ""], s["city"], s["stage_type"], s["code"]].filter(Boolean).join(" · ") || tr("ws24.schools.1701")}</p>
                   </div>
-                  <span className={"shrink-0 rounded-full px-2 py-0.5 text-xs " + (s["is_active"] ? "bg-success/10 text-success" : "bg-muted text-muted-foreground")}>{s["is_active"] ? "نشطة" : "موقوفة"}</span>
+                  <span className={"shrink-0 rounded-full px-2 py-0.5 text-xs " + (s["is_active"] ? "bg-success/10 text-success" : "bg-muted text-muted-foreground")}>{s["is_active"] ? tr("ws24.platformhome.559") : tr("ws24.platformhome.560")}</span>
                 </div>
                 <div className="flex flex-wrap gap-1.5 text-xs">
-                  <span className="rounded-full bg-secondary px-2 py-1">{s["staff_total"]} موظف</span>
-                  <span className="rounded-full bg-secondary px-2 py-1">{s["students"]} طالب</span>
-                  {Number(s["pending_invites"]) > 0 && <span className="rounded-full bg-warning/15 px-2 py-1">{s["pending_invites"]} دعوة معلقة</span>}
-                  {!s["is_active"] && Number(s["paused"]) > 0 && <span className="rounded-full bg-muted px-2 py-1">{s["paused"]} حساب معلّق بسبب الإيقاف</span>}
+                  <span className="rounded-full bg-secondary px-2 py-1">{s["staff_total"]} {tr("ws24.calls.685")}</span>
+                  <span className="rounded-full bg-secondary px-2 py-1">{s["students"]} {tr("ws24.panels.185")}</span>
+                  {Number(s["pending_invites"]) > 0 && <span className="rounded-full bg-warning/15 px-2 py-1">{s["pending_invites"]} {tr("ws24.schools.1719")}</span>}
+                  {!s["is_active"] && Number(s["paused"]) > 0 && <span className="rounded-full bg-muted px-2 py-1">{s["paused"]} {tr("ws24.schools.1720")}</span>}
                 </div>
                 {staff.length > 0 && (
                   <p className="text-xs text-muted-foreground">{staff.map(([r, n]) => `${ROLE_LABELS[r as Role] ?? r}: ${n}`).join(" · ")}</p>
                 )}
                 <div className="mt-auto flex flex-wrap gap-2 pt-1">
-                  <Button size="sm" variant="outline" onClick={() => setDraft({ id: s["id"], name: s["name"] ?? "", code: s["code"] ?? "", city: s["city"] ?? "", stage_type: s["stage_type"] ?? "", student_gender: genders.data?.[s["id"]]?.["student_gender"] ?? "", kind: genders.data?.[s["id"]]?.["kind"] === "branch" ? "branch" : "school", activity: genders.data?.[s["id"]]?.["activity"] ?? "" })}><PencilLine className="size-4" />تعديل</Button>
-                  <Button size="sm" variant="outline" disabled={!s["is_active"]} onClick={() => setLink(s)}><Link2 className="size-4" />ربط موظف</Button>
-                  <Button size="sm" variant="ghost" disabled={!s["is_active"]} onClick={() => openMembers(s["id"])}><Users className="size-4" />موظفو المدرسة</Button>
-                  {active.role === "org_owner" && <Button size="sm" variant="ghost" disabled={!s["is_active"]} onClick={() => setResp({ id: s["id"], name: s["name"] })}><UserCog className="size-4" />المسؤوليات</Button>}
+                  <Button size="sm" variant="outline" onClick={() => setDraft({ id: s["id"], name: s["name"] ?? "", code: s["code"] ?? "", city: s["city"] ?? "", stage_type: s["stage_type"] ?? "", student_gender: genders.data?.[s["id"]]?.["student_gender"] ?? "", kind: genders.data?.[s["id"]]?.["kind"] === "branch" ? "branch" : "school", activity: genders.data?.[s["id"]]?.["activity"] ?? "" })}><PencilLine className="size-4" />{tr("ws24.keys.27")}</Button>
+                  <Button size="sm" variant="outline" disabled={!s["is_active"]} onClick={() => setLink(s)}><Link2 className="size-4" />{tr("ws24.schools.1721")}</Button>
+                  <Button size="sm" variant="ghost" disabled={!s["is_active"]} onClick={() => openMembers(s["id"])}><Users className="size-4" />{tr("ws24.schools.1722")}</Button>
+                  {active.role === "org_owner" && <Button size="sm" variant="ghost" disabled={!s["is_active"]} onClick={() => setResp({ id: s["id"], name: s["name"] })}><UserCog className="size-4" />{tr("ws24.schools.1723")}</Button>}
                   <Button size="sm" variant={s["is_active"] ? "ghost" : "default"} onClick={() => toggle(s)}>
-                    {s["is_active"] ? <><PauseCircle className="size-4" />إيقاف الفرع</> : <><PlayCircle className="size-4" />تفعيل الفرع</>}
+                    {s["is_active"] ? <><PauseCircle className="size-4" />{tr("ws24.schools.1692")}</> : <><PlayCircle className="size-4" />{tr("ws24.schools.1724")}</>}
                   </Button>
                 </div>
               </article>
@@ -164,15 +165,15 @@ function SchoolsPage() {
         </div>
       )}
 
-      <Section title="سجل التغييرات" desc="كل إضافة أو تعديل أو إيقاف مع المنفّذ والسبب." className="mt-8">
-        {log.isLoading ? <LoadingState rows={2} /> : !log.data?.length ? <p className="text-sm text-muted-foreground">لا توجد تغييرات بعد.</p> : (
+      <Section title={tr("ws24.permissions.1544")} desc={tr("ws24.schools.1702")} className="mt-8">
+        {log.isLoading ? <LoadingState rows={2} /> : !log.data?.length ? <p className="text-sm text-muted-foreground">{tr("ws24.schools.1725")}</p> : (
           <ul className="divide-y rounded-xl border bg-card text-sm">
             {log.data.map((l) => (
               <li key={l["id"]} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-4 py-2.5">
                 <span className="font-semibold">{ACTIONS[l["action"]] ?? l["action"]}</span>
                 <span>{names[l["school_id"]] ?? l["after"]?.name ?? "—"}</span>
-                {l["reason"] && <span className="text-muted-foreground">السبب: {l["reason"]}</span>}
-                <time className="ms-auto text-xs text-muted-foreground" dir="ltr">{new Date(l["created_at"]).toLocaleString("ar-SA", { timeZone: "Asia/Riyadh" })}</time>
+                {l["reason"] && <span className="text-muted-foreground">{tr("ws24.keys.87")} {l["reason"]}</span>}
+                <time className="ms-auto text-xs text-muted-foreground" dir="ltr">{new Date(l["created_at"]).toLocaleString(localeOf(), { timeZone: "Asia/Riyadh" })}</time>
               </li>
             ))}
           </ul>
@@ -181,40 +182,40 @@ function SchoolsPage() {
 
       <Dialog open={!!draft} onOpenChange={(o) => !o && setDraft(null)}>
         <DialogContent dir="rtl">
-          <DialogHeader><DialogTitle>{draft?.id ? (draft.kind === "branch" ? "تعديل بيانات الفرع" : "تعديل بيانات المدرسة") : draft?.kind === "branch" ? "إضافة فرع" : "إضافة مدرسة"}</DialogTitle></DialogHeader>
+          <DialogHeader><DialogTitle>{draft?.id ? (draft.kind === "branch" ? tr("ws24.schools.1703") : tr("ws24.ownerportal.362")) : draft?.kind === "branch" ? tr("ws24.schools.1704") : tr("ws24.schools.1683")}</DialogTitle></DialogHeader>
           {draft && (
             <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); save.mutate(draft); }}>
-              {([["name", "اسم المدرسة أو الفرع"], ["code", "الرمز"], ["city", "المدينة"], ["stage_type", "المراحل (مثال: متوسط وثانوي)"]] as const).map(([k, l]) => (
+              {([["name", tr("ws24.schools.1705")], ["code", tr("ws24.panels.215")], ["city", tr("ws24.schools.1706")], ["stage_type", tr("ws24.schools.1707")]] as const).map(([k, l]) => (
                 <div key={k} className="space-y-1.5">
                   <Label htmlFor={`sc-${k}`}>{l}{k === "name" && " *"}</Label>
                   <Input id={`sc-${k}`} value={draft[k]} required={k === "name"} onChange={(e) => setDraft({ ...draft, [k]: e.target.value })} />
                 </div>
               ))}
               <div className="space-y-1.5">
-                <Label htmlFor="sc-kind">النوع</Label>
+                <Label htmlFor="sc-kind">{tr("ws24.calls.711")}</Label>
                 <select id="sc-kind" className={selectCls()} value={draft.kind} onChange={(e) => setDraft({ ...draft, kind: e.target.value === "branch" ? "branch" : "school" })}>
-                  <option value="school">مدرسة (نشاط تعليمي)</option>
-                  <option value="branch">فرع</option>
+                  <option value="school">{tr("ws24.schools.1726")}</option>
+                  <option value="branch">{tr("ws24.platformhome.565")}</option>
                 </select>
               </div>
               {draft.kind === "branch" && <div className="space-y-1.5">
-                <Label htmlFor="sc-activity">نوع النشاط</Label>
-                <Input id="sc-activity" value={draft.activity} placeholder="مثال: تعليمي، إداري، خدمات مساندة" onChange={(e) => setDraft({ ...draft, activity: e.target.value })} />
-                <p className="text-xs text-muted-foreground">إن لم يكن النشاط تعليميًا تُعرض للفرع الأقسام غير الأكاديمية فقط.</p>
+                <Label htmlFor="sc-activity">{tr("ws24.schools.1727")}</Label>
+                <Input id="sc-activity" value={draft.activity} placeholder={tr("ws24.schools.1708")} onChange={(e) => setDraft({ ...draft, activity: e.target.value })} />
+                <p className="text-xs text-muted-foreground">{tr("ws24.schools.1728")}</p>
               </div>}
               <div className="space-y-1.5">
-                <Label htmlFor="sc-gender">فئة الطلاب</Label>
+                <Label htmlFor="sc-gender">{tr("ws24.schools.1729")}</Label>
                 <select id="sc-gender" className={selectCls()} value={draft.student_gender} onChange={(e) => setDraft({ ...draft, student_gender: e.target.value })}>
-                  <option value="">غير محددة</option>
-                  <option value="boys">بنين</option>
-                  <option value="girls">بنات</option>
-                  <option value="mixed">بنين وبنات</option>
+                  <option value="">{tr("ws24.schools.1730")}</option>
+                  <option value="boys">{tr("ws24.schools.1688")}</option>
+                  <option value="girls">{tr("ws24.schools.1689")}</option>
+                  <option value="mixed">{tr("ws24.schools.1690")}</option>
                 </select>
               </div>
-              {!draft.id && <p className="text-xs text-muted-foreground">تُضاف المدرسة نشطة. اربط مديرها وموظفيها بعد الحفظ من «ربط موظف».</p>}
+              {!draft.id && <p className="text-xs text-muted-foreground">{tr("ws24.schools.1731")}</p>}
               <div className="flex gap-2 pt-1">
-                <Button disabled={save.isPending}>{save.isPending ? "جارٍ الحفظ…" : "حفظ"}</Button>
-                <Button type="button" variant="ghost" onClick={() => setDraft(null)}>إلغاء</Button>
+                <Button disabled={save.isPending}>{save.isPending ? tr("ws24.schoolprofil.633") : tr("ws24.panels.235")}</Button>
+                <Button type="button" variant="ghost" onClick={() => setDraft(null)}>{tr("ws24.keys.31")}</Button>
               </div>
             </form>
           )}
@@ -229,7 +230,7 @@ function SchoolsPage() {
   );
 }
 
-function LinkStaffDialog({ school, onClose, onDone }: { school: Row | null; onClose: () => void; onDone: () => void }) {
+function LinkStaffDialog({ school, onClose, onDone }: { school: Row | null; onClose: () => void; onDone: () => void }) { useLang();
   const [email, setEmail] = useState("");
   const [role, setRole] = useState<Role>("teacher");
   const [busy, setBusy] = useState(false);
@@ -237,30 +238,30 @@ function LinkStaffDialog({ school, onClose, onDone }: { school: Row | null; onCl
   return (
     <Dialog open={!!school} onOpenChange={(o) => !o && onClose()}>
       <DialogContent dir="rtl">
-        <DialogHeader><DialogTitle>ربط موظف بـ «{school?.["name"]}»</DialogTitle></DialogHeader>
+        <DialogHeader><DialogTitle>{tr("ws24.schools.1732")}{school?.["name"]}»</DialogTitle></DialogHeader>
         <form className="space-y-3" onSubmit={async (e) => {
           e.preventDefault();
           setBusy(true);
           const { error } = await db.rpc("invite_member", { _email: email.trim(), _school: school?.["id"], _role: role });
           setBusy(false);
           if (error) return void toast.error(arabicError(error));
-          toast.success("أُرسلت دعوة الربط. يرتبط الحساب عند دخول صاحبه ببريده المؤكد.");
+          toast.success(tr("ws24.schools.1709"));
           onDone(); onClose();
         }}>
           <div className="space-y-1.5">
-            <Label htmlFor="ls-email">البريد الإلكتروني للموظف *</Label>
+            <Label htmlFor="ls-email">{tr("ws24.schools.1733")}</Label>
             <Input id="ls-email" type="email" dir="ltr" required value={email} onChange={(e) => setEmail(e.target.value)} />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="ls-role">الدور في هذه المدرسة</Label>
+            <Label htmlFor="ls-role">{tr("ws24.schools.1734")}</Label>
             <select id="ls-role" className={selectCls("w-full")} value={role} onChange={(e) => setRole(e.target.value as Role)}>
               {LINK_ROLES.map((r) => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}
             </select>
           </div>
-          <p className="text-xs text-muted-foreground">إن كان للموظف حساب في مدرسة أخرى بالمؤسسة يُضاف له دور هنا دون أن يفقد دوره هناك. رئيس القسم يُربط من «موظفو المدرسة» لاختيار قسمه.</p>
+          <p className="text-xs text-muted-foreground">{tr("ws24.schools.1735")}</p>
           <div className="flex gap-2 pt-1">
-            <Button disabled={busy}>{busy ? "جارٍ…" : "إرسال دعوة الربط"}</Button>
-            <Button type="button" variant="ghost" onClick={onClose}>إلغاء</Button>
+            <Button disabled={busy}>{busy ? tr("ws24.schools.1710") : tr("ws24.schools.1711")}</Button>
+            <Button type="button" variant="ghost" onClick={onClose}>{tr("ws24.keys.31")}</Button>
           </div>
         </form>
       </DialogContent>
@@ -269,12 +270,12 @@ function LinkStaffDialog({ school, onClose, onDone }: { school: Row | null; onCl
 }
 
 /** Click the square to upload/replace the school logo (owner or platform admin; checked on the server). */
-function LogoPicker({ schoolId, onDone }: { schoolId: string; onDone: () => void }) {
+function LogoPicker({ schoolId, onDone }: { schoolId: string; onDone: () => void }) { useLang();
   const [busy, setBusy] = useState(false);
   async function pick(f: File | undefined) {
     if (!f) return;
-    if (!/^image\/(png|jpeg|webp|svg\+xml)$/.test(f.type)) return void toast.error("اختر صورة PNG أو JPG أو WEBP أو SVG");
-    if (f.size > 2 * 1024 * 1024) return void toast.error("الحد الأقصى لحجم الشعار 2 ميجابايت");
+    if (!/^image\/(png|jpeg|webp|svg\+xml)$/.test(f.type)) return void toast.error(tr("ws24.schools.1712"));
+    if (f.size > 2 * 1024 * 1024) return void toast.error(tr("ws24.schools.1713"));
     setBusy(true);
     const path = `${schoolId}/${Date.now()}-${f.name.replace(/[^\w.-]/g, "_")}`;
     const up = await supabase.storage.from("school-logos").upload(path, f, { contentType: f.type });
@@ -282,14 +283,14 @@ function LogoPicker({ schoolId, onDone }: { schoolId: string; onDone: () => void
     const { error } = await db.rpc("school_set_logo" as never, { _school: schoolId, _path: path } as never);
     setBusy(false);
     if (error) return void toast.error(arabicError(error));
-    toast.success("تم حفظ الشعار");
+    toast.success(tr("ws24.schools.1714"));
     onDone();
   }
   return (
-    <label className="shrink-0 cursor-pointer" title="تغيير شعار المدرسة">
-      <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" className="sr-only" disabled={busy} aria-label="شعار المدرسة" onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = ""; }} />
+    <label className="shrink-0 cursor-pointer" title={tr("ws24.schools.1715")}>
+      <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" className="sr-only" disabled={busy} aria-label={tr("ws24.schools.1716")} onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = ""; }} />
       <SchoolLogo schoolId={schoolId} className="size-12 rounded-xl border"
-        fallback={<span className="grid size-12 place-items-center rounded-xl border border-dashed text-[10px] text-muted-foreground">{busy ? "جارٍ الرفع" : "+ شعار"}</span>} />
+        fallback={<span className="grid size-12 place-items-center rounded-xl border border-dashed text-[10px] text-muted-foreground">{busy ? tr("ws24.schools.1717") : tr("ws24.schools.1718")}</span>} />
     </label>
   );
 }

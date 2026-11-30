@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { tr } from "@/i18n";
+import { trv } from "@/i18n/ws24";
 
 export const SUPPORT_TOPICS = [
   { id: "academic", name: "شؤون أكاديمية", children: ["الاستفسار عن مستوى الطالب الأكاديمي أو السلوكي", "طلب مقابلة مع المعلم/المرشد", "السؤال عن الواجبات أو المشاريع", "الاعتراض على درجة أو تقييم", "طلب حصص تقوية أو متابعة خاصة"] },
@@ -12,14 +14,16 @@ export const SUPPORT_TOPICS = [
 ] as const;
 
 export const contactSchema = z.object({
-  contact_name: z.string().trim().max(100, "اسم صاحب التواصل لا يتجاوز 100 حرف"),
-  contact_phone: z.string().trim().refine(v => !v || /^\+?[0-9]{7,15}$/.test(v), "اكتب رقم هاتف صحيحًا من 7 إلى 15 رقمًا"),
+  contact_name: z.string().trim(),
+  contact_phone: z.string().trim(),
   topic: z.string(), subtopic: z.string(),
 }).superRefine((v, ctx) => {
+  if (v.contact_name.length > 100) ctx.addIssue({ code: "custom", path: ["contact_name"], message: tr("ws24.ticketmodel.nameMax") });
+  if (v.contact_phone && !/^\+?[0-9]{7,15}$/.test(v.contact_phone)) ctx.addIssue({ code: "custom", path: ["contact_phone"], message: tr("ws24.ticketmodel.phoneBad") });
   const topic = SUPPORT_TOPICS.find(t => t.id === v.topic);
-  if (v.topic && !topic) ctx.addIssue({ code: "custom", path: ["topic"], message: "تصنيف غير صالح" });
-  if ((v.topic && !v.subtopic) || (v.subtopic && !topic?.children.some(c => c === v.subtopic))) ctx.addIssue({ code: "custom", path: ["subtopic"], message: "اختر تصنيفًا فرعيًا تابعًا للتصنيف الرئيسي" });
+  if (v.topic && !topic) ctx.addIssue({ code: "custom", path: ["topic"], message: tr("ws24.ticketmodel.topicBad") });
+  if ((v.topic && !v.subtopic) || (v.subtopic && !topic?.children.some(c => c === v.subtopic))) ctx.addIssue({ code: "custom", path: ["subtopic"], message: tr("ws24.ticketmodel.subBad") });
 });
 export type TicketContact = z.infer<typeof contactSchema>;
 export const EMPTY_CONTACT: TicketContact = { contact_name: "", contact_phone: "", topic: "", subtopic: "" };
-export const topicName = (id: string) => SUPPORT_TOPICS.find(t => t.id === id)?.name ?? id;
+export const topicName = (id: string) => { const n = SUPPORT_TOPICS.find(t => t.id === id)?.name; return n ? trv(n) : id; };

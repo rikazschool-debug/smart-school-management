@@ -8,11 +8,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SchoolLogo } from "@/components/school-logo";
 import { arabicError } from "@/lib/session";
+import { tr, useLang } from "@/i18n";
 
 type S = { id: string; name: string; city: string | null; stage_type: string | null; code: string | null; address: string | null; phone: string | null };
 
 /** School profile shown to the group owner while inside a school; address/phone saved via school_profile_save. */
-export function SchoolProfile({ schoolId }: { schoolId: string }) {
+export function SchoolProfile({ schoolId }: { schoolId: string }) { useLang();
   const qc = useQueryClient();
   const q = useQuery({
     queryKey: ["school-profile", schoolId],
@@ -32,7 +33,7 @@ export function SchoolProfile({ schoolId }: { schoolId: string }) {
     const { error } = await (supabase as any).rpc("school_profile_save", { _school: schoolId, _address: address, _phone: phone });
     setBusy(false);
     if (error) return void toast.error(arabicError(error));
-    toast.success("تم حفظ بيانات المدرسة");
+    toast.success(tr("ws24.schoolprofil.629"));
     void qc.invalidateQueries({ queryKey: ["school-profile", schoolId] });
     void qc.invalidateQueries({ queryKey: ["schools-overview"] });
   }
@@ -40,7 +41,7 @@ export function SchoolProfile({ schoolId }: { schoolId: string }) {
   const s = q.data;
   return (
     <>
-      <PageHeader title="ملف المدرسة" desc="بيانات المدرسة كما تظهر في إدارة المدارس لدى مدير النظام." />
+      <PageHeader title={tr("ws24.schoolprofil.630")} desc={tr("ws24.schoolprofil.631")} />
       {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} /> : s && (
         <div className="max-w-2xl rounded-2xl border bg-card p-6 shadow-sm">
           <div className="mb-6 flex items-center gap-4">
@@ -51,11 +52,11 @@ export function SchoolProfile({ schoolId }: { schoolId: string }) {
             </div>
           </div>
           <div className="grid gap-4">
-            <label className="grid gap-1.5 text-sm"><span className="font-medium">العنوان</span>
-              <Input value={address} maxLength={300} onChange={(e) => setAddress(e.target.value)} placeholder="الحي، الشارع، المدينة" /></label>
-            <label className="grid gap-1.5 text-sm"><span className="font-medium">رقم الهاتف</span>
+            <label className="grid gap-1.5 text-sm"><span className="font-medium">{tr("ws24.platformnoti.583")}</span>
+              <Input value={address} maxLength={300} onChange={(e) => setAddress(e.target.value)} placeholder={tr("ws24.schoolprofil.632")} /></label>
+            <label className="grid gap-1.5 text-sm"><span className="font-medium">{tr("ws24.schoolprofil.634")}</span>
               <Input value={phone} dir="ltr" className="text-right" inputMode="tel" maxLength={16} onChange={(e) => setPhone(e.target.value)} placeholder="0112345678" /></label>
-            <div><Button onClick={save} disabled={busy}>{busy ? "جارٍ الحفظ…" : "حفظ"}</Button></div>
+            <div><Button onClick={save} disabled={busy}>{busy ? tr("ws24.schoolprofil.633") : tr("ws24.panels.235")}</Button></div>
           </div>
         </div>
       )}

@@ -10,6 +10,7 @@ import { SupportSummary } from "@/components/support/summary";
 import { WhatsAppInbox, useWaOrgOk } from "@/components/support/whatsapp";
 import type { MqSection } from "@/components/support/calls";
 import { HoursNote, InfoInbox, NewTicket, SupportReports, SupportSettings, TAB_LABEL, TicketDetail, TicketList } from "@/components/support/support";
+import { tr, useLang } from "@/i18n";
 
 type Search = { p?: "1"; t?: string; tab?: SupportTab | "settings"; st?: string; mq?: MqSection };
 
@@ -21,11 +22,11 @@ export const Route = createFileRoute("/_authenticated/app/support")({
     ...(["live", "calls", "followups", "reports", "settings"].includes(s["mq"] as string) ? { mq: s["mq"] as MqSection } : {}),
     ...(["summary", "mine", "assigned", "following", "info", "manage", "whatsapp", "reports", "settings"].includes(s["tab"] as string) ? { tab: s["tab"] as SupportTab | "settings" } : {}),
   }),
-  head: () => ({ meta: [{ title: "الدعم والمساعدة — ركاز" }, { name: "description", content: "تذاكر الدعم المصنفة وبيانات التواصل والمتابعة في ركاز." }, { property: "og:title", content: "الدعم والمساعدة — ركاز" }, { property: "og:description", content: "تذاكر الدعم المصنفة وبيانات التواصل والمتابعة في ركاز." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: tr("ws24.support.1738") }, { name: "description", content: tr("ws24.support.1739") }, { property: "og:title", content: tr("ws24.support.1738") }, { property: "og:description", content: tr("ws24.support.1739") }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
   component: Page,
 });
 
-function Page() {
+function Page() { useLang();
   const { active, user } = useSession();
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/app/support" });
@@ -48,9 +49,9 @@ function Page() {
   return (
     <div className="space-y-4">
       <PageHeader
-        title="الدعم والمساعدة"
-        desc={ph ? "أرسل تذكرة إلى مالك المنصة وتابع الرد عليها." : active.role === "platform_admin" ? "تذاكر دعم المنصة من ملاك المؤسسات ومديري المدارس." : "أرسل طلب مساعدة وتابع الرد عليه."}
-        action={canCreate && !search.t && !creating ? <Button onClick={() => setCreating(true)}><Plus className="size-4" /> تذكرة جديدة</Button> : undefined}
+        title={tr("ws24.support.1740")}
+        desc={ph ? tr("ws24.support.1741") : active.role === "platform_admin" ? tr("ws24.support.1742") : tr("ws24.support.1743")}
+        action={canCreate && !search.t && !creating ? <Button onClick={() => setCreating(true)}><Plus className="size-4" /> {tr("ws24.support.1138")}</Button> : undefined}
       />
       <>
       <HoursNote orgId={active.role === "platform_admin" ? null : active.orgId} />
@@ -65,7 +66,7 @@ function Page() {
               {[...tabs, ...(settings ? (["settings"] as const) : [])].map((k) => (
                 <button key={k} role="tab" aria-selected={tab === k} onClick={() => go({ tab: k })}
                   className={`-mb-px border-b-2 px-3 py-2 text-sm ${tab === k ? "border-primary font-semibold text-primary" : "border-transparent text-muted-foreground hover:text-foreground"}`}>
-                  {k === "settings" ? "الإعدادات والتصنيفات" : TAB_LABEL[k]}
+                  {k === "settings" ? tr("ws24.support.1744") : TAB_LABEL[k]}
                 </button>
               ))}
             </div>

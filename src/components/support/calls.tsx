@@ -16,38 +16,40 @@ import { exportXlsx } from "@/lib/export";
 import { mqSaveCreds, mqSync, mqTest, mqPreparation } from "@/lib/maqsam.functions";
 import { PRIO, useCategories } from "@/components/support/support";
 import { MQ_LABEL, useMqCaps, mqSections, type MqCaps, type MqSection } from "@/components/support/calls-caps";
+import { tr, useLang } from "@/i18n";
+import { trv } from "@/i18n/ws24";
 export { MQ_LABEL, useMqCaps, mqSections, type MqCaps, type MqSection };
 import { AssigneePicker, type Assignee } from "@/components/support/assignee-picker";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = any;
-const STATE: Record<string, string> = { initiated: "بدأت", in_progress: "جارية", completed: "مكتملة", busy: "مشغول", no_answer: "لم يُرد", canceled: "ملغاة", failed: "فشلت",
-  aborted: "قُطعت", blocked: "محظورة", serviced: "تم الرد", abandoned: "تركها المتصل", dropped: "انقطعت", out_of_hours: "خارج الدوام" };
+const STATE: Record<string, string> = { get initiated() { return tr("ws24.calls.644"); }, get in_progress() { return tr("ws24.calls.645"); }, get completed() { return tr("ws24.calls.646"); }, get busy() { return tr("ws24.calls.647"); }, get no_answer() { return tr("ws24.calls.648"); }, get canceled() { return tr("ws24.calls.649"); }, get failed() { return tr("ws24.calls.650"); },
+  get aborted() { return tr("ws24.calls.651"); }, get blocked() { return tr("ws24.calls.652"); }, get serviced() { return tr("ws24.calls.653"); }, get abandoned() { return tr("ws24.calls.654"); }, get dropped() { return tr("ws24.calls.655"); }, get out_of_hours() { return tr("ws24.calls.656"); } };
 const OUTCOMES = ["تم الحل في المكالمة", "يحتاج متابعة", "طلب معاودة الاتصال", "لم يُرد", "رقم خاطئ", "تحويل إلى قسم آخر"];
 const dur = (s: number) => `${Math.floor((s ?? 0) / 60)}:${String((s ?? 0) % 60).padStart(2, "0")}`;
 const rpc = async (fn: string, args: Record<string, unknown>) => { const { data, error } = await db.rpc(fn, args); if (error) throw error; return data; };
 
-function Dir({ r }: { r: Row }) {
-  if (r.missed) return <span className="inline-flex items-center gap-1 text-destructive"><PhoneMissed className="size-4" /> فائتة</span>;
-  return r.direction === "inbound" ? <span className="inline-flex items-center gap-1"><PhoneIncoming className="size-4" /> واردة</span> : <span className="inline-flex items-center gap-1"><PhoneOutgoing className="size-4" /> صادرة</span>;
+function Dir({ r }: { r: Row }) { useLang();
+  if (r.missed) return <span className="inline-flex items-center gap-1 text-destructive"><PhoneMissed className="size-4" /> {tr("ws24.calls.715")}</span>;
+  return r.direction === "inbound" ? <span className="inline-flex items-center gap-1"><PhoneIncoming className="size-4" /> {tr("ws24.calls.713")}</span> : <span className="inline-flex items-center gap-1"><PhoneOutgoing className="size-4" /> {tr("ws24.calls.714")}</span>;
 }
 
-function SyncBar({ orgId, caps }: { orgId: string; caps: MqCaps }) {
+function SyncBar({ orgId, caps }: { orgId: string; caps: MqCaps }) { useLang();
   const sync = useServerFn(mqSync);
   const qc = useQueryClient();
   const [busy, setBusy] = useState(false);
   const ran = useRef(false);
   const go = async (force: boolean) => {
     setBusy(true);
-    try { const r = await sync({ data: { orgId, force } }); if (!r.skipped) qc.invalidateQueries({ queryKey: ["mq"] }); if (force) toast.success(r.skipped ? "المزامنة جارية بالفعل" : `تمت المزامنة (${r.count ?? 0} سجل)`); }
+    try { const r = await sync({ data: { orgId, force } }); if (!r.skipped) qc.invalidateQueries({ queryKey: ["mq"] }); if (force) toast.success(r.skipped ? tr("ws24.calls.662") : tr("ws24.calls.663", { v0: r.count ?? 0 })); }
     catch (e) { if (force) toast.error(arabicError(e)); }
     finally { setBusy(false); qc.invalidateQueries({ queryKey: ["mq-caps", orgId] }); }
   };
   useEffect(() => { if (!ran.current) { ran.current = true; void go(false); } }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-      <span>آخر مزامنة مع Maqsam: {caps.sync?.at ? fmt(caps.sync.at) : "لم تتم بعد"}{caps.sync?.ok === false ? " — فشلت آخر محاولة (التذاكر تعمل كالمعتاد)" : ""}</span>
-      {caps.manage && <Button size="sm" variant="outline" disabled={busy} onClick={() => go(true)}><RefreshCw className={`size-3 ${busy ? "animate-spin" : ""}`} /> مزامنة الآن</Button>}
+      <span>{tr("ws24.calls.752")} {caps.sync?.at ? fmt(caps.sync.at) : tr("ws24.calls.664")}{caps.sync?.ok === false ? tr("ws24.calls.665") : ""}</span>
+      {caps.manage && <Button size="sm" variant="outline" disabled={busy} onClick={() => go(true)}><RefreshCw className={`size-3 ${busy ? "animate-spin" : ""}`} /> {tr("ws24.calls.753")}</Button>}
     </div>
   );
 }
@@ -55,23 +57,23 @@ function SyncBar({ orgId, caps }: { orgId: string; caps: MqCaps }) {
 type F = { school: string; agent: string; dir: string; kind: string; from: string; to: string; q: string; review: boolean };
 const F0: F = { school: "", agent: "", dir: "", kind: "", from: "", to: "", q: "", review: false };
 
-function Filters({ f, set, caps }: { f: F; set: (f: F) => void; caps: MqCaps }) {
+function Filters({ f, set, caps }: { f: F; set: (f: F) => void; caps: MqCaps }) { useLang();
   return (
     <div className="grid gap-2 rounded-xl border bg-card p-3 sm:grid-cols-4 lg:grid-cols-8">
-      <select aria-label="الفرع" className={selectCls()} value={f.school} onChange={(e) => set({ ...f, school: e.target.value })}><option value="">كل الفروع</option>{caps.schools?.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
-      <select aria-label="الموظف" className={selectCls()} value={f.agent} onChange={(e) => set({ ...f, agent: e.target.value })}><option value="">كل الموظفين</option>{caps.agents?.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</select>
-      <select aria-label="الاتجاه" className={selectCls()} value={f.dir} onChange={(e) => set({ ...f, dir: e.target.value })}><option value="">كل الاتجاهات</option><option value="inbound">واردة</option><option value="outbound">صادرة</option></select>
-      <select aria-label="الحالة" className={selectCls()} value={f.kind} onChange={(e) => set({ ...f, kind: e.target.value })}><option value="">كل الحالات</option><option value="answered">مُجابة</option><option value="missed">فائتة</option></select>
-      <Input aria-label="من تاريخ" type="date" value={f.from} onChange={(e) => set({ ...f, from: e.target.value })} />
-      <Input aria-label="إلى تاريخ" type="date" value={f.to} onChange={(e) => set({ ...f, to: e.target.value })} />
-      <Input aria-label="بحث" placeholder="رقم أو اسم" value={f.q} onChange={(e) => set({ ...f, q: e.target.value })} />
-      <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={f.review} onChange={(e) => set({ ...f, review: e.target.checked })} /> للمراجعة فقط</label>
+      <select aria-label={tr("ws24.calls.666")} className={selectCls()} value={f.school} onChange={(e) => set({ ...f, school: e.target.value })}><option value="">{tr("ws24.calls.754")}</option>{caps.schools?.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
+      <select aria-label={tr("ws24.calls.667")} className={selectCls()} value={f.agent} onChange={(e) => set({ ...f, agent: e.target.value })}><option value="">{tr("ws24.calls.755")}</option>{caps.agents?.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</select>
+      <select aria-label={tr("ws24.keys.74")} className={selectCls()} value={f.dir} onChange={(e) => set({ ...f, dir: e.target.value })}><option value="">{tr("ws24.calls.756")}</option><option value="inbound">{tr("ws24.calls.713")}</option><option value="outbound">{tr("ws24.calls.714")}</option></select>
+      <select aria-label={tr("ws24.panels.226")} className={selectCls()} value={f.kind} onChange={(e) => set({ ...f, kind: e.target.value })}><option value="">{tr("ws24.calls.757")}</option><option value="answered">{tr("ws24.calls.758")}</option><option value="missed">{tr("ws24.calls.715")}</option></select>
+      <Input aria-label={tr("ws24.calls.668")} type="date" value={f.from} onChange={(e) => set({ ...f, from: e.target.value })} />
+      <Input aria-label={tr("ws24.calls.669")} type="date" value={f.to} onChange={(e) => set({ ...f, to: e.target.value })} />
+      <Input aria-label={tr("ws24.calls.670")} placeholder={tr("ws24.calls.671")} value={f.q} onChange={(e) => set({ ...f, q: e.target.value })} />
+      <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={f.review} onChange={(e) => set({ ...f, review: e.target.checked })} /> {tr("ws24.calls.759")}</label>
     </div>
   );
 }
 const args = (orgId: string, f: F) => ({ _org: orgId, _school: f.school || null, _agent: f.agent || null, _dir: f.dir || null, _kind: f.kind || null, _from: f.from || null, _to: f.to || null, _q: f.q.trim() || null, _review: f.review });
 
-export function CallsPanel({ orgId, caps, initial }: { orgId: string; caps: MqCaps; initial?: Partial<F> }) {
+export function CallsPanel({ orgId, caps, initial }: { orgId: string; caps: MqCaps; initial?: Partial<F> }) { useLang();
   const [f, setF] = useState<F>({ ...F0, ...initial });
   const [page, setPage] = useState(0);
   const [open, setOpen] = useState<string | null>(null);
@@ -81,22 +83,22 @@ export function CallsPanel({ orgId, caps, initial }: { orgId: string; caps: MqCa
     <div className="space-y-3">
       <SyncBar orgId={orgId} caps={caps} />
       <Filters f={f} set={(x) => { setF(x); setPage(0); }} caps={caps} />
-      {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} /> : !q.data?.rows.length ? <EmptyState title="لا توجد مكالمات" hint="لا توجد مكالمات ضمن نطاقك والفلاتر المحددة." /> : (
+      {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} /> : !q.data?.rows.length ? <EmptyState title={tr("ws24.calls.672")} hint={tr("ws24.calls.673")} /> : (
         <div className="overflow-x-auto rounded-xl border bg-card">
           <table className="w-full text-sm">
-            <thead className="bg-muted/50 text-muted-foreground"><tr>{["الاتجاه", "الوقت", "الرقم", "المتصل", "الفرع", "الموظف", "المدة", "الحالة", "التذاكر", ""].map((h) => <th key={h} className="p-2 text-start font-medium">{h}</th>)}</tr></thead>
+            <thead className="bg-muted/50 text-muted-foreground"><tr>{[tr("ws24.keys.74"), tr("ws24.panels.210"), tr("ws24.calls.674"), tr("ws24.calls.675"), tr("ws24.calls.666"), tr("ws24.calls.667"), tr("ws24.calls.676"), tr("ws24.panels.226"), tr("ws24.calls.677"), ""].map((h) => <th key={h} className="p-2 text-start font-medium">{h}</th>)}</tr></thead>
             <tbody>{q.data.rows.map((r) => (
               <tr key={r.id} className="cursor-pointer border-t hover:bg-muted/30" onClick={() => setOpen(r.id)}>
                 <td className="p-2"><Dir r={r} /></td><td className="p-2 whitespace-nowrap">{fmt(r.started_at)}</td><td className="p-2" dir="ltr">{r.other_number ?? "—"}</td>
-                <td className="p-2">{r.contact ?? (r.match_count > 1 ? <Pill tone="warn">تطابقات متعددة</Pill> : r.match_count === 1 ? "مطابق" : "غير معروف")}</td>
-                <td className="p-2">{r.school ?? <Pill tone="warn">للمراجعة</Pill>}</td><td className="p-2">{r.agent ?? "—"}</td><td className="p-2">{dur(r.duration)}</td>
-                <td className="p-2">{STATE[r.state] ?? r.state}</td><td className="p-2">{r.tickets || "—"}{r.open_followups ? <span className="ms-1"><Pill tone="warn">متابعة</Pill></span> : null}</td>
-                <td className="p-2 text-primary">فتح</td>
+                <td className="p-2">{r.contact ?? (r.match_count > 1 ? <Pill tone="warn">{tr("ws24.calls.760")}</Pill> : r.match_count === 1 ? tr("ws24.calls.678") : tr("ws24.calls.679"))}</td>
+                <td className="p-2">{r.school ?? <Pill tone="warn">{tr("ws24.calls.761")}</Pill>}</td><td className="p-2">{r.agent ?? "—"}</td><td className="p-2">{dur(r.duration)}</td>
+                <td className="p-2">{STATE[r.state] ?? r.state}</td><td className="p-2">{r.tickets || "—"}{r.open_followups ? <span className="ms-1"><Pill tone="warn">{tr("ws24.keys.7")}</Pill></span> : null}</td>
+                <td className="p-2 text-primary">{tr("ws24.permtree.526")}</td>
               </tr>))}</tbody>
           </table>
           <div className="flex items-center justify-between border-t p-2 text-sm">
-            <span>{q.data.total} مكالمة</span>
-            <div className="flex gap-2"><Button size="sm" variant="outline" disabled={page === 0} onClick={() => setPage(page - 1)}>السابق</Button><Button size="sm" variant="outline" disabled={(page + 1) * 25 >= q.data.total} onClick={() => setPage(page + 1)}>التالي</Button></div>
+            <span>{q.data.total} {tr("ws24.calls.762")}</span>
+            <div className="flex gap-2"><Button size="sm" variant="outline" disabled={page === 0} onClick={() => setPage(page - 1)}>{tr("ws24.calls.763")}</Button><Button size="sm" variant="outline" disabled={(page + 1) * 25 >= q.data.total} onClick={() => setPage(page + 1)}>{tr("ws24.calls.764")}</Button></div>
           </div>
         </div>
       )}
@@ -104,7 +106,7 @@ export function CallsPanel({ orgId, caps, initial }: { orgId: string; caps: MqCa
   );
 }
 
-function CallDetail({ id, caps, onBack }: { id: string; caps: MqCaps; onBack: () => void }) {
+function CallDetail({ id, caps, onBack }: { id: string; caps: MqCaps; onBack: () => void }) { useLang();
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ["mq", "call", id], queryFn: () => rpc("mq_call_get", { _id: id }) });
   const [audio, setAudio] = useState<string | null>(null);
@@ -123,48 +125,48 @@ function CallDetail({ id, caps, onBack }: { id: string; caps: MqCaps; onBack: ()
   };
   return (
     <div className="space-y-4">
-      <Button variant="ghost" size="sm" onClick={onBack}><ArrowRight className="size-4" /> رجوع إلى المكالمات</Button>
+      <Button variant="ghost" size="sm" onClick={onBack}><ArrowRight className="size-4" /> {tr("ws24.calls.765")}</Button>
       <div className="grid gap-3 rounded-xl border bg-card p-4 sm:grid-cols-3">
-        <div><div className="text-xs text-muted-foreground">الاتجاه</div><Dir r={c} /></div>
-        <div><div className="text-xs text-muted-foreground">الرقم</div><div dir="ltr" className="text-end sm:text-start">{c.other_number ?? "—"}</div></div>
-        <div><div className="text-xs text-muted-foreground">الوقت والمدة</div>{fmt(c.started_at)} — {dur(c.duration)}</div>
-        <div><div className="text-xs text-muted-foreground">الحالة</div>{STATE[c.state] ?? c.state}</div>
-        <div><div className="text-xs text-muted-foreground">الموظف</div>{c.agent ?? "غير مربوط بمستخدم في ركاز"}</div>
-        <div><div className="text-xs text-muted-foreground">رقم الخدمة</div><span dir="ltr">{c.service_number ?? "—"}</span></div>
+        <div><div className="text-xs text-muted-foreground">{tr("ws24.keys.74")}</div><Dir r={c} /></div>
+        <div><div className="text-xs text-muted-foreground">{tr("ws24.calls.674")}</div><div dir="ltr" className="text-end sm:text-start">{c.other_number ?? "—"}</div></div>
+        <div><div className="text-xs text-muted-foreground">{tr("ws24.calls.766")}</div>{fmt(c.started_at)} — {dur(c.duration)}</div>
+        <div><div className="text-xs text-muted-foreground">{tr("ws24.panels.226")}</div>{STATE[c.state] ?? c.state}</div>
+        <div><div className="text-xs text-muted-foreground">{tr("ws24.calls.667")}</div>{c.agent ?? tr("ws24.calls.680")}</div>
+        <div><div className="text-xs text-muted-foreground">{tr("ws24.calls.767")}</div><span dir="ltr">{c.service_number ?? "—"}</span></div>
       </div>
 
       <section className="space-y-2 rounded-xl border bg-card p-4">
-        <h3 className="font-semibold">الفرع</h3>
+        <h3 className="font-semibold">{tr("ws24.calls.666")}</h3>
         {c.can.set_school ? (
-          <select aria-label="فرع المكالمة" className={selectCls()} disabled={busy} value={c.school_id ?? ""} onChange={(e) => e.target.value && act(() => rpc("mq_call_set_school", { _id: id, _school: e.target.value }), "تم تحديد الفرع")}>
-            <option value="">— لم يُحدَّد (للمراجعة) —</option>{caps.link_schools?.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+          <select aria-label={tr("ws24.calls.681")} className={selectCls()} disabled={busy} value={c.school_id ?? ""} onChange={(e) => e.target.value && act(() => rpc("mq_call_set_school", { _id: id, _school: e.target.value }), tr("ws24.calls.682"))}>
+            <option value="">{tr("ws24.calls.768")}</option>{caps.link_schools?.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
           </select>
-        ) : <p className="text-sm">{c.school ?? "لم يُحدَّد"}</p>}
-        <p className="text-xs text-muted-foreground">يُحدَّد الفرع من رقم الخدمة، أو يختاره المخوَّل هنا — لا من المدرسة المفتوحة حاليًا.</p>
+        ) : <p className="text-sm">{c.school ?? tr("ws24.calls.683")}</p>}
+        <p className="text-xs text-muted-foreground">{tr("ws24.calls.769")}</p>
       </section>
 
       <section className="space-y-2 rounded-xl border bg-card p-4">
-        <h3 className="font-semibold">المتصل</h3>
-        {c.matches.length === 0 && <p className="text-sm text-muted-foreground">لا يوجد تطابق لهذا الرقم داخل المجموعة.</p>}
-        {c.matches.length > 1 && !c.contact_kind && <p className="text-sm text-accent-foreground">تطابقات متعددة — اختر الصحيح، لا يُربط تلقائيًا.</p>}
+        <h3 className="font-semibold">{tr("ws24.calls.675")}</h3>
+        {c.matches.length === 0 && <p className="text-sm text-muted-foreground">{tr("ws24.calls.770")}</p>}
+        {c.matches.length > 1 && !c.contact_kind && <p className="text-sm text-accent-foreground">{tr("ws24.calls.771")}</p>}
         <ul className="space-y-2">{c.matches.map((m: Row) => (
           <li key={m.kind + m.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border p-2 text-sm">
-            <div><b>{m.name}</b> <Pill>{m.kind === "guardian" ? "ولي أمر" : m.kind === "employee" ? "موظف" : "جهة اتصال"}</Pill> {m.school && <span className="text-muted-foreground">— {m.school}</span>}
-              {m.children?.length ? <div className="text-xs text-muted-foreground">الأبناء: {m.children.map((k: Row) => `${k.name} (${k.school})`).join("، ")}</div> : null}</div>
-            {c.can.link && (c.contact_kind === m.kind && c.contact_id === m.id ? <Pill tone="ok">المتصل المعتمد</Pill> : <Button size="sm" variant="outline" disabled={busy} onClick={() => act(() => rpc("mq_call_set_contact", { _id: id, _kind: m.kind, _cid: m.id }), "تم اعتماد المتصل")}>اعتماد</Button>)}
+            <div><b>{m.name}</b> <Pill>{m.kind === "guardian" ? tr("ws24.calls.684") : m.kind === "employee" ? tr("ws24.calls.685") : tr("ws24.calls.686")}</Pill> {m.school && <span className="text-muted-foreground">— {m.school}</span>}
+              {m.children?.length ? <div className="text-xs text-muted-foreground">{tr("ws24.calls.772")} {m.children.map((k: Row) => `${k.name} (${k.school})`).join(tr("ws24.panels.201"))}</div> : null}</div>
+            {c.can.link && (c.contact_kind === m.kind && c.contact_id === m.id ? <Pill tone="ok">{tr("ws24.calls.773")}</Pill> : <Button size="sm" variant="outline" disabled={busy} onClick={() => act(() => rpc("mq_call_set_contact", { _id: id, _kind: m.kind, _cid: m.id }), tr("ws24.calls.687"))}>{tr("ws24.panels.241")}</Button>)}
           </li>))}</ul>
         {c.can.link && c.phone_norm && <SaveContact id={id} onDone={refresh} />}
       </section>
 
       {(c.can.listen || c.can.download) && (
         <section className="space-y-2 rounded-xl border bg-card p-4">
-          <h3 className="font-semibold">التسجيل</h3>
+          <h3 className="font-semibold">{tr("ws24.calls.774")}</h3>
           <div className="flex flex-wrap gap-2">
-            {c.can.listen && <Button size="sm" variant="outline" onClick={() => rec("listen")}><Play className="size-4" /> استماع</Button>}
-            {c.can.download && <Button size="sm" variant="outline" onClick={() => rec("download")}><Download className="size-4" /> تنزيل</Button>}
+            {c.can.listen && <Button size="sm" variant="outline" onClick={() => rec("listen")}><Play className="size-4" /> {tr("ws24.calls.775")}</Button>}
+            {c.can.download && <Button size="sm" variant="outline" onClick={() => rec("download")}><Download className="size-4" /> {tr("ws24.calls.776")}</Button>}
           </div>
-          {audio && <audio controls autoPlay src={audio} className="w-full" onError={() => toast.error("التسجيل غير متاح لهذه المكالمة")} />}
-          <p className="text-xs text-muted-foreground">يُسجَّل كل استماع وتنزيل. الرابط مؤقت وخاص بك.</p>
+          {audio && <audio controls autoPlay src={audio} className="w-full" onError={() => toast.error(tr("ws24.calls.688"))} />}
+          <p className="text-xs text-muted-foreground">{tr("ws24.calls.777")}</p>
         </section>
       )}
 
@@ -174,44 +176,44 @@ function CallDetail({ id, caps, onBack }: { id: string; caps: MqCaps; onBack: ()
   );
 }
 
-function SaveContact({ id, onDone }: { id: string; onDone: () => void }) {
+function SaveContact({ id, onDone }: { id: string; onDone: () => void }) { useLang();
   const [name, setName] = useState(""); const [note, setNote] = useState(""); const [open, setOpen] = useState(false);
-  if (!open) return <Button size="sm" variant="ghost" onClick={() => setOpen(true)}>تسجيل المتصل كجهة اتصال</Button>;
+  if (!open) return <Button size="sm" variant="ghost" onClick={() => setOpen(true)}>{tr("ws24.calls.778")}</Button>;
   return (
     <div className="grid gap-2 sm:grid-cols-3">
-      <Input placeholder="اسم المتصل" value={name} onChange={(e) => setName(e.target.value)} />
-      <Input placeholder="ملاحظة (اختياري)" value={note} onChange={(e) => setNote(e.target.value)} />
-      <Button size="sm" onClick={async () => { try { await rpc("mq_contact_save", { _id: id, _name: name, _note: note }); toast.success("تم حفظ جهة الاتصال (دون إنشاء حساب دخول)"); setOpen(false); onDone(); } catch (e) { toast.error(arabicError(e)); } }}>حفظ</Button>
+      <Input placeholder={tr("ws24.calls.689")} value={name} onChange={(e) => setName(e.target.value)} />
+      <Input placeholder={tr("ws24.calls.690")} value={note} onChange={(e) => setNote(e.target.value)} />
+      <Button size="sm" onClick={async () => { try { await rpc("mq_contact_save", { _id: id, _name: name, _note: note }); toast.success(tr("ws24.calls.691")); setOpen(false); onDone(); } catch (e) { toast.error(arabicError(e)); } }}>{tr("ws24.panels.235")}</Button>
     </div>
   );
 }
 
-function CallTickets({ c, id, busy, act }: { c: Row; id: string; busy: boolean; act: (fn: () => Promise<unknown>, ok: string) => Promise<void> }) {
+function CallTickets({ c, id, busy, act }: { c: Row; id: string; busy: boolean; act: (fn: () => Promise<unknown>, ok: string) => Promise<void> }) { useLang();
   const [mode, setMode] = useState<"" | "new" | "link">("");
   const [title, setTitle] = useState(""); const [body, setBody] = useState(""); const [prio, setPrio] = useState("normal"); const [s, setS] = useState("");
   const key = useRef(crypto.randomUUID());
   const found = useQuery({ queryKey: ["mq", "tsearch", id, s], enabled: mode === "link", queryFn: () => rpc("mq_ticket_search", { _id: id, _q: s }) as Promise<Row[]> });
   return (
     <section className="space-y-2 rounded-xl border bg-card p-4">
-      <h3 className="font-semibold">التذاكر المرتبطة</h3>
-      {c.tickets.length ? <ul className="space-y-1 text-sm">{c.tickets.map((t: Row) => <li key={t.id}><a className="text-primary underline" href={`/app/support?t=${t.id}`}>{t.ref}</a> — {t.title}</li>)}</ul> : <p className="text-sm text-muted-foreground">لا توجد تذكرة مرتبطة.</p>}
-      <p className="text-xs text-muted-foreground">انتهاء المكالمة لا يغيّر حالة التذكرة.</p>
-      {c.can.link && <PendingForCall callId={id} onLinked={() => act(async () => null, "تم")} />}
+      <h3 className="font-semibold">{tr("ws24.calls.779")}</h3>
+      {c.tickets.length ? <ul className="space-y-1 text-sm">{c.tickets.map((t: Row) => <li key={t.id}><a className="text-primary underline" href={`/app/support?t=${t.id}`}>{t.ref}</a> — {t.title}</li>)}</ul> : <p className="text-sm text-muted-foreground">{tr("ws24.calls.780")}</p>}
+      <p className="text-xs text-muted-foreground">{tr("ws24.calls.781")}</p>
+      {c.can.link && <PendingForCall callId={id} onLinked={() => act(async () => null, tr("ws24.calls.692"))} />}
       {c.can.link && (
         <>
-          <div className="flex gap-2"><Button size="sm" variant="outline" onClick={() => setMode(mode === "new" ? "" : "new")}><Ticket className="size-4" /> تذكرة جديدة من المكالمة</Button><Button size="sm" variant="outline" onClick={() => setMode(mode === "link" ? "" : "link")}>ربط بتذكرة قائمة</Button></div>
+          <div className="flex gap-2"><Button size="sm" variant="outline" onClick={() => setMode(mode === "new" ? "" : "new")}><Ticket className="size-4" /> {tr("ws24.calls.782")}</Button><Button size="sm" variant="outline" onClick={() => setMode(mode === "link" ? "" : "link")}>{tr("ws24.calls.783")}</Button></div>
           {mode === "new" && (
             <div className="space-y-2">
-              {!c.school_id && <p className="text-sm text-destructive">حدّد فرع المكالمة أولًا.</p>}
-              <Input placeholder="عنوان التذكرة" value={title} onChange={(e) => setTitle(e.target.value)} />
-              <Textarea placeholder="التفاصيل" value={body} onChange={(e) => setBody(e.target.value)} />
-              <select aria-label="الأولوية" className={selectCls()} value={prio} onChange={(e) => setPrio(e.target.value)}><option value="low">منخفضة</option><option value="normal">عادية</option><option value="high">عالية</option><option value="urgent">عاجلة</option></select>
-              <Button size="sm" disabled={busy || !c.school_id || title.trim().length < 3} onClick={() => act(() => rpc("mq_call_open_ticket", { _id: id, _title: title.trim(), _body: body.trim() || title.trim(), _priority: prio, _client_key: key.current }), "أُنشئت التذكرة وربطت بالمكالمة").then(() => setMode(""))}>إنشاء التذكرة</Button>
+              {!c.school_id && <p className="text-sm text-destructive">{tr("ws24.calls.784")}</p>}
+              <Input placeholder={tr("ws24.calls.693")} value={title} onChange={(e) => setTitle(e.target.value)} />
+              <Textarea placeholder={tr("ws24.calls.694")} value={body} onChange={(e) => setBody(e.target.value)} />
+              <select aria-label={tr("ws24.calls.695")} className={selectCls()} value={prio} onChange={(e) => setPrio(e.target.value)}><option value="low">{tr("ws24.calls.785")}</option><option value="normal">{tr("ws24.calls.786")}</option><option value="high">{tr("ws24.calls.787")}</option><option value="urgent">{tr("ws24.calls.788")}</option></select>
+              <Button size="sm" disabled={busy || !c.school_id || title.trim().length < 3} onClick={() => act(() => rpc("mq_call_open_ticket", { _id: id, _title: title.trim(), _body: body.trim() || title.trim(), _priority: prio, _client_key: key.current }), tr("ws24.calls.696")).then(() => setMode(""))}>{tr("ws24.calls.789")}</Button>
             </div>)}
           {mode === "link" && (
             <div className="space-y-2">
-              <Input placeholder="ابحث برقم التذكرة أو عنوانها" value={s} onChange={(e) => setS(e.target.value)} />
-              <ul className="space-y-1 text-sm">{(found.data ?? []).map((t) => <li key={t.id} className="flex items-center justify-between gap-2 rounded border p-2"><span>{t.ref} — {t.title} {t.school && <span className="text-muted-foreground">({t.school})</span>}</span><Button size="sm" variant="outline" disabled={busy} onClick={() => act(() => rpc("mq_call_link_ticket", { _id: id, _ticket: t.id }), "تم الربط")}>ربط</Button></li>)}</ul>
+              <Input placeholder={tr("ws24.calls.697")} value={s} onChange={(e) => setS(e.target.value)} />
+              <ul className="space-y-1 text-sm">{(found.data ?? []).map((t) => <li key={t.id} className="flex items-center justify-between gap-2 rounded border p-2"><span>{t.ref} — {t.title} {t.school && <span className="text-muted-foreground">({t.school})</span>}</span><Button size="sm" variant="outline" disabled={busy} onClick={() => act(() => rpc("mq_call_link_ticket", { _id: id, _ticket: t.id }), tr("ws24.calls.698"))}>{tr("ws24.calls.790")}</Button></li>)}</ul>
             </div>)}
         </>
       )}
@@ -219,63 +221,63 @@ function CallTickets({ c, id, busy, act }: { c: Row; id: string; busy: boolean; 
   );
 }
 
-function CallFollowups({ c, id, act }: { c: Row; id: string; act: (fn: () => Promise<unknown>, ok: string) => Promise<void> }) {
+function CallFollowups({ c, id, act }: { c: Row; id: string; act: (fn: () => Promise<unknown>, ok: string) => Promise<void> }) { useLang();
   const [outcome, setOutcome] = useState(OUTCOMES[1]!); const [note, setNote] = useState(""); const [due, setDue] = useState(""); const [who, setWho] = useState("");
   const staff = useQuery({ queryKey: ["mq", "staff", c.school_id], enabled: c.can.link && !!c.school_id, queryFn: async () => {
     const { data } = await db.rpc("support_route_candidates", { _school: c.school_id, _dept: null }); return (data ?? []) as Row[]; } });
   return (
     <section className="space-y-2 rounded-xl border bg-card p-4">
-      <h3 className="font-semibold">نتيجة الاتصال والمتابعة</h3>
+      <h3 className="font-semibold">{tr("ws24.calls.791")}</h3>
       <ul className="space-y-1 text-sm">{c.followups.map((f: Row) => (
         <li key={f.id} className="flex flex-wrap items-center justify-between gap-2 rounded border p-2">
-          <span><b>{f.outcome}</b>{f.note ? ` — ${f.note}` : ""} <span className="text-muted-foreground">({f.by}، {fmt(f.created_at)}{f.due_at ? ` — موعد: ${fmt(f.due_at)}` : ""}{f.assignee ? ` — المسؤول: ${f.assignee}` : ""})</span></span>
-          {f.done_at ? <Pill tone="ok">منجزة</Pill> : f.due_at || f.assignee ? <Button size="sm" variant="outline" onClick={() => act(() => rpc("mq_followup_done", { _id: f.id }), "تم إنجاز المتابعة")}>إنجاز</Button> : null}
+          <span><b>{trv(f.outcome)}</b>{f.note ? ` — ${f.note}` : ""} <span className="text-muted-foreground">({f.by}{tr("ws24.calls.792")} {fmt(f.created_at)}{f.due_at ? tr("ws24.calls.699", { v0: fmt(f.due_at) }) : ""}{f.assignee ? tr("ws24.calls.700", { assignee: f.assignee }) : ""})</span></span>
+          {f.done_at ? <Pill tone="ok">{tr("ws24.calls.793")}</Pill> : f.due_at || f.assignee ? <Button size="sm" variant="outline" onClick={() => act(() => rpc("mq_followup_done", { _id: f.id }), tr("ws24.calls.701"))}>{tr("ws24.calls.794")}</Button> : null}
         </li>))}</ul>
       {c.can.link && (
         <div className="grid gap-2 sm:grid-cols-2">
-          <div><Label>النتيجة</Label><select className={selectCls()} value={outcome} onChange={(e) => setOutcome(e.target.value)}>{OUTCOMES.map((o) => <option key={o}>{o}</option>)}</select></div>
-          <div><Label>موعد المتابعة (اختياري)</Label><Input type="datetime-local" value={due} onChange={(e) => setDue(e.target.value)} /></div>
-          <div><Label>المسؤول عن المتابعة</Label><select className={selectCls()} value={who} onChange={(e) => setWho(e.target.value)}><option value="">— بلا مسؤول —</option>{(staff.data ?? []).map((p) => <option key={p.user_id ?? p.id} value={p.user_id ?? p.id}>{p.full_name ?? p.name}</option>)}</select></div>
-          <div><Label>ملاحظات</Label><Input value={note} onChange={(e) => setNote(e.target.value)} /></div>
-          <Button size="sm" onClick={() => act(() => rpc("mq_followup_add", { _call: id, _outcome: outcome, _note: note, _due: due ? new Date(due).toISOString() : null, _assignee: who || null }), "تم تسجيل النتيجة").then(() => { setNote(""); setDue(""); })}>حفظ النتيجة</Button>
+          <div><Label>{tr("ws24.panels.214")}</Label><select className={selectCls()} value={outcome} onChange={(e) => setOutcome(e.target.value)}>{OUTCOMES.map((o) => <option key={o} value={o}>{trv(o)}</option>)}</select></div>
+          <div><Label>{tr("ws24.calls.795")}</Label><Input type="datetime-local" value={due} onChange={(e) => setDue(e.target.value)} /></div>
+          <div><Label>{tr("ws24.calls.796")}</Label><select className={selectCls()} value={who} onChange={(e) => setWho(e.target.value)}><option value="">{tr("ws24.calls.797")}</option>{(staff.data ?? []).map((p) => <option key={p.user_id ?? p.id} value={p.user_id ?? p.id}>{p.full_name ?? p.name}</option>)}</select></div>
+          <div><Label>{tr("ws24.calls.798")}</Label><Input value={note} onChange={(e) => setNote(e.target.value)} /></div>
+          <Button size="sm" onClick={() => act(() => rpc("mq_followup_add", { _call: id, _outcome: outcome, _note: note, _due: due ? new Date(due).toISOString() : null, _assignee: who || null }), tr("ws24.calls.702")).then(() => { setNote(""); setDue(""); })}>{tr("ws24.calls.799")}</Button>
         </div>)}
     </section>
   );
 }
 
-export function FollowupsPanel({ orgId, onOpenCalls }: { orgId: string; onOpenCalls: () => void }) {
+export function FollowupsPanel({ orgId, onOpenCalls }: { orgId: string; onOpenCalls: () => void }) { useLang();
   const [status, setStatus] = useState("open"); const [mine, setMine] = useState(false);
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ["mq", "fu", orgId, status, mine], queryFn: () => rpc("mq_followups_list", { _org: orgId, _school: null, _status: status, _mine: mine }) as Promise<Row[]> });
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap gap-2">
-        <select aria-label="الحالة" className={selectCls("w-auto")} value={status} onChange={(e) => setStatus(e.target.value)}><option value="open">مفتوحة</option><option value="overdue">متأخرة</option><option value="done">منجزة</option><option value="all">الكل</option></select>
-        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={mine} onChange={(e) => setMine(e.target.checked)} /> المسندة إليّ فقط</label>
+        <select aria-label={tr("ws24.panels.226")} className={selectCls("w-auto")} value={status} onChange={(e) => setStatus(e.target.value)}><option value="open">{tr("ws24.calls.800")}</option><option value="overdue">{tr("ws24.calls.801")}</option><option value="done">{tr("ws24.calls.793")}</option><option value="all">{tr("ws24.panels.237")}</option></select>
+        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={mine} onChange={(e) => setMine(e.target.checked)} /> {tr("ws24.calls.802")}</label>
       </div>
-      {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} /> : !q.data?.length ? <EmptyState title="لا توجد متابعات" hint="تظهر هنا متابعات المكالمات ضمن نطاقك." /> : (
+      {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} /> : !q.data?.length ? <EmptyState title={tr("ws24.calls.703")} hint={tr("ws24.calls.704")} /> : (
         <ul className="space-y-2">{q.data.map((f) => (
           <li key={f.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border bg-card p-3 text-sm">
-            <div><b>{f.outcome}</b> — <span dir="ltr">{f.number}</span>{f.contact ? ` (${f.contact})` : ""} <span className="text-muted-foreground">{f.school ?? "بلا فرع"} · {f.assignee ?? "بلا مسؤول"} · {f.due_at ? fmt(f.due_at) : "بلا موعد"}</span>{f.note && <div className="text-muted-foreground">{f.note}</div>}</div>
-            <div className="flex items-center gap-2">{f.overdue && <Pill tone="bad">متأخرة</Pill>}{f.done_at ? <Pill tone="ok">منجزة</Pill> :
-              <Button size="sm" variant="outline" onClick={async () => { try { await rpc("mq_followup_done", { _id: f.id }); qc.invalidateQueries({ queryKey: ["mq"] }); } catch (e) { toast.error(arabicError(e)); } }}>إنجاز</Button>}</div>
+            <div><b>{trv(f.outcome)}</b> — <span dir="ltr">{f.number}</span>{f.contact ? ` (${f.contact})` : ""} <span className="text-muted-foreground">{f.school ?? tr("ws24.calls.705")} · {f.assignee ?? tr("ws24.calls.706")} · {f.due_at ? fmt(f.due_at) : tr("ws24.calls.707")}</span>{f.note && <div className="text-muted-foreground">{f.note}</div>}</div>
+            <div className="flex items-center gap-2">{f.overdue && <Pill tone="bad">{tr("ws24.calls.801")}</Pill>}{f.done_at ? <Pill tone="ok">{tr("ws24.calls.793")}</Pill> :
+              <Button size="sm" variant="outline" onClick={async () => { try { await rpc("mq_followup_done", { _id: f.id }); qc.invalidateQueries({ queryKey: ["mq"] }); } catch (e) { toast.error(arabicError(e)); } }}>{tr("ws24.calls.794")}</Button>}</div>
           </li>))}</ul>)}
-      <Button variant="ghost" size="sm" onClick={onOpenCalls}>فتح المكالمات</Button>
+      <Button variant="ghost" size="sm" onClick={onOpenCalls}>{tr("ws24.calls.803")}</Button>
     </div>
   );
 }
 
-export function ReportsPanel({ orgId, caps }: { orgId: string; caps: MqCaps }) {
+export function ReportsPanel({ orgId, caps }: { orgId: string; caps: MqCaps }) { useLang();
   const [f, setF] = useState<F>(F0);
   const [drill, setDrill] = useState<Partial<F> | null>(null);
   const q = useQuery({ queryKey: ["mq", "rep", orgId, f.school, f.agent, f.from, f.to], queryFn: () => rpc("mq_report", { _org: orgId, _school: f.school || null, _agent: f.agent || null, _from: f.from || null, _to: f.to || null }) as Promise<Row> });
-  if (drill) return <div className="space-y-2"><Button variant="ghost" size="sm" onClick={() => setDrill(null)}><ArrowRight className="size-4" /> رجوع للتقرير</Button><CallsPanel orgId={orgId} caps={caps} initial={drill} /></div>;
+  if (drill) return <div className="space-y-2"><Button variant="ghost" size="sm" onClick={() => setDrill(null)}><ArrowRight className="size-4" /> {tr("ws24.calls.804")}</Button><CallsPanel orgId={orgId} caps={caps} initial={drill} /></div>;
   const r = q.data;
   const base = { school: f.school, agent: f.agent, from: f.from, to: f.to };
   const exp = async () => {
     if (!r) return;
-    const rows = [...r.by_school.map((x: Row) => ["فرع", x.name, x.total, x.inbound, x.outbound, x.missed, dur(x.duration ?? 0)]), ...r.by_agent.map((x: Row) => ["موظف", x.name, x.total, x.inbound, x.outbound, x.missed, dur(x.duration ?? 0)])];
-    try { await rpc("mq_export_log", { _org: orgId, _what: "calls_report", _rows: rows.length }); exportXlsx({ title: "تقرير الاتصال", filters: [f.from && `من ${f.from}`, f.to && `إلى ${f.to}`].filter(Boolean) as string[] }, ["النوع", "الاسم", "الإجمالي", "واردة", "صادرة", "فائتة", "المدة"], rows); }
+    const rows = [...r.by_school.map((x: Row) => [tr("ws24.platformhome.565"), x.name, x.total, x.inbound, x.outbound, x.missed, dur(x.duration ?? 0)]), ...r.by_agent.map((x: Row) => [tr("ws24.calls.685"), x.name, x.total, x.inbound, x.outbound, x.missed, dur(x.duration ?? 0)])];
+    try { await rpc("mq_export_log", { _org: orgId, _what: "calls_report", _rows: rows.length }); exportXlsx({ title: tr("ws24.calls.708"), filters: [f.from && tr("ws24.calls.709", { from: f.from }), f.to && tr("ws24.calls.710", { to: f.to })].filter(Boolean) as string[] }, [tr("ws24.calls.711"), tr("ws24.panels.230"), tr("ws24.calls.712"), tr("ws24.calls.713"), tr("ws24.calls.714"), tr("ws24.calls.715"), tr("ws24.calls.676")], rows); }
     catch (e) { toast.error(arabicError(e)); }
   };
   const Card = ({ label, v, d }: { label: string; v: number | string; d?: Partial<F> }) => (
@@ -283,21 +285,21 @@ export function ReportsPanel({ orgId, caps }: { orgId: string; caps: MqCaps }) {
   return (
     <div className="space-y-3">
       <div className="grid gap-2 rounded-xl border bg-card p-3 sm:grid-cols-5">
-        <select aria-label="الفرع" className={selectCls()} value={f.school} onChange={(e) => setF({ ...f, school: e.target.value })}><option value="">كل الفروع</option>{caps.schools?.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
-        <select aria-label="الموظف" className={selectCls()} value={f.agent} onChange={(e) => setF({ ...f, agent: e.target.value })}><option value="">كل الموظفين</option>{caps.agents?.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</select>
-        <Input aria-label="من" type="date" value={f.from} onChange={(e) => setF({ ...f, from: e.target.value })} />
-        <Input aria-label="إلى" type="date" value={f.to} onChange={(e) => setF({ ...f, to: e.target.value })} />
-        <Button variant="outline" onClick={exp} disabled={!r}><Download className="size-4" /> تصدير Excel</Button>
+        <select aria-label={tr("ws24.calls.666")} className={selectCls()} value={f.school} onChange={(e) => setF({ ...f, school: e.target.value })}><option value="">{tr("ws24.calls.754")}</option>{caps.schools?.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
+        <select aria-label={tr("ws24.calls.667")} className={selectCls()} value={f.agent} onChange={(e) => setF({ ...f, agent: e.target.value })}><option value="">{tr("ws24.calls.755")}</option>{caps.agents?.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}</select>
+        <Input aria-label={tr("ws24.calls.716")} type="date" value={f.from} onChange={(e) => setF({ ...f, from: e.target.value })} />
+        <Input aria-label={tr("ws24.platformnoti.585")} type="date" value={f.to} onChange={(e) => setF({ ...f, to: e.target.value })} />
+        <Button variant="outline" onClick={exp} disabled={!r}><Download className="size-4" /> {tr("ws24.calls.805")}</Button>
       </div>
       {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} /> : r && (
         <>
           <div className="grid gap-2 sm:grid-cols-3 lg:grid-cols-6">
-            <Card label="الإجمالي" v={r.total} d={{}} /><Card label="واردة" v={r.inbound} d={{ dir: "inbound" }} /><Card label="صادرة" v={r.outbound} d={{ dir: "outbound" }} />
-            <Card label="فائتة" v={r.missed} d={{ kind: "missed" }} /><Card label="إجمالي المدة" v={dur(r.duration)} /><Card label="متابعات مفتوحة / منجزة" v={`${r.followups_open} / ${r.followups_done}`} />
+            <Card label={tr("ws24.calls.712")} v={r.total} d={{}} /><Card label={tr("ws24.calls.713")} v={r.inbound} d={{ dir: "inbound" }} /><Card label={tr("ws24.calls.714")} v={r.outbound} d={{ dir: "outbound" }} />
+            <Card label={tr("ws24.calls.715")} v={r.missed} d={{ kind: "missed" }} /><Card label={tr("ws24.calls.717")} v={dur(r.duration)} /><Card label={tr("ws24.calls.718")} v={`${r.followups_open} / ${r.followups_done}`} />
           </div>
           {(["by_school", "by_agent"] as const).map((k) => (
             <div key={k} className="overflow-x-auto rounded-xl border bg-card">
-              <table className="w-full text-sm"><thead className="bg-muted/50"><tr>{[k === "by_school" ? "الفرع" : "الموظف", "الإجمالي", "واردة", "صادرة", "فائتة", "المدة"].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
+              <table className="w-full text-sm"><thead className="bg-muted/50"><tr>{[k === "by_school" ? tr("ws24.calls.666") : tr("ws24.calls.667"), tr("ws24.calls.712"), tr("ws24.calls.713"), tr("ws24.calls.714"), tr("ws24.calls.715"), tr("ws24.calls.676")].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
                 <tbody>{r[k].map((x: Row) => <tr key={x.id ?? "none"} className="border-t"><td className="p-2">{x.name}</td><td className="p-2">{x.total}</td><td className="p-2">{x.inbound}</td><td className="p-2">{x.outbound}</td><td className="p-2">{x.missed}</td><td className="p-2">{dur(x.duration ?? 0)}</td></tr>)}</tbody></table>
             </div>))}
         </>
@@ -316,7 +318,7 @@ export function MqSettingsPanel({ orgId }: { orgId: string }) {
   );
 }
 
-function LinkCard({ orgId, info }: { orgId: string; info: Row }) {
+function LinkCard({ orgId, info }: { orgId: string; info: Row }) { useLang();
   const qc = useQueryClient();
   const test = useServerFn(mqTest); const save = useServerFn(mqSaveCreds);
   const [base, setBase] = useState<string>(info.base_url ? `https://${info.base_url}` : "https://mq.maqsam.com");
@@ -327,45 +329,45 @@ function LinkCard({ orgId, info }: { orgId: string; info: Row }) {
   const refresh = () => { qc.invalidateQueries({ queryKey: ["mq"] }); qc.invalidateQueries({ queryKey: ["mq-caps", orgId] }); };
   const doTest = async () => {
     setBusy(true); setResult(null);
-    try { const r = await test({ data: { orgId, base, keyId, secret } }); setResult(r.ok ? { ok: true, text: `الاتصال ناجح (${r.agents} موظف في الحساب)${"unsaved" in r && r.unsaved ? " — لم يُحفظ بعد" : ""}` } : { ok: false, text: r.error ?? "فشل الاتصال" }); }
+    try { const r = await test({ data: { orgId, base, keyId, secret } }); setResult(r.ok ? { ok: true, text: tr("ws24.calls.720", { agents: r.agents, v1: "unsaved" in r && r.unsaved ? tr("ws24.calls.719") : "" }) } : { ok: false, text: r.error ?? tr("ws24.calls.721") }); }
     catch (e) { setResult({ ok: false, text: arabicError(e) }); } finally { setBusy(false); refresh(); }
   };
   const doSave = async () => {
     setBusy(true); setResult(null);
-    try { const r = await save({ data: { orgId, base, keyId, secret } }); if (r.ok) { setKeyId(""); setSecret(""); setResult({ ok: true, text: "تم حفظ الربط بعد نجاح الاختبار" }); toast.success("تم حفظ الربط"); } else setResult({ ok: false, text: r.error ?? "تعذّر الحفظ" }); }
+    try { const r = await save({ data: { orgId, base, keyId, secret } }); if (r.ok) { setKeyId(""); setSecret(""); setResult({ ok: true, text: tr("ws24.calls.722") }); toast.success(tr("ws24.calls.723")); } else setResult({ ok: false, text: r.error ?? tr("ws24.calls.724") }); }
     catch (e) { setResult({ ok: false, text: arabicError(e) }); } finally { setBusy(false); refresh(); }
   };
   return (
     <section className="space-y-3 rounded-xl border bg-card p-4 text-sm">
-      <h3 className="font-semibold">ربط حساب Maqsam</h3>
+      <h3 className="font-semibold">{tr("ws24.calls.806")}</h3>
       <p className="text-muted-foreground">
-        {info.has_creds ? <>الربط محفوظ مشفّرًا في الخادم (المفتاح المنتهي بـ <span dir="ltr">{info.key_hint}</span>، حُدّث {fmt(info.creds_updated_at)}). أدخل بيانات جديدة لاستبداله؛ يبقى الربط الحالي حتى تنجح البيانات الجديدة.</>
-          : info.linked ? "الحساب مربوط حاليًا بمفاتيح الإعداد الأولي. احفظ الربط هنا لتصبح بيانات المؤسسة مشفّرة ومستقلة." : "لا يوجد ربط بعد."}
+        {info.has_creds ? <>{tr("ws24.calls.807")} <span dir="ltr">{info.key_hint}</span>{tr("ws24.calls.808")} {fmt(info.creds_updated_at)}{tr("ws24.calls.809")}</>
+          : info.linked ? tr("ws24.calls.725") : tr("ws24.calls.726")}
       </p>
-      <p>آخر اتصال ناجح: <b>{info.last_ok_at ? fmt(info.last_ok_at) : "—"}</b>{info.last_test_ok === false ? <span className="text-destructive"> — فشل آخر اختبار</span> : null}</p>
+      <p>{tr("ws24.calls.810")} <b>{info.last_ok_at ? fmt(info.last_ok_at) : "—"}</b>{info.last_test_ok === false ? <span className="text-destructive"> {tr("ws24.calls.811")}</span> : null}</p>
       <div className="grid gap-3 sm:grid-cols-3">
-        <div className="space-y-1"><Label htmlFor="mq-base">الرابط الأساسي لواجهة API</Label><Input id="mq-base" dir="ltr" placeholder="https://mq.maqsam.com" value={base} onChange={(e) => setBase(e.target.value)} /></div>
-        <div className="space-y-1"><Label htmlFor="mq-key">رقم مفتاح التعريف / Access Key ID</Label><Input id="mq-key" dir="ltr" autoComplete="off" placeholder={info.has_creds ? "محفوظ — اتركه فارغًا للإبقاء" : ""} value={keyId} onChange={(e) => setKeyId(e.target.value)} /></div>
-        <div className="space-y-1"><Label htmlFor="mq-secret">كلمة مرور مفتاح الربط / Access Key Secret</Label><Input id="mq-secret" dir="ltr" type="password" autoComplete="new-password" placeholder={info.has_creds ? "••••••••" : ""} value={secret} onChange={(e) => setSecret(e.target.value)} /></div>
+        <div className="space-y-1"><Label htmlFor="mq-base">{tr("ws24.calls.812")}</Label><Input id="mq-base" dir="ltr" placeholder="https://mq.maqsam.com" value={base} onChange={(e) => setBase(e.target.value)} /></div>
+        <div className="space-y-1"><Label htmlFor="mq-key">{tr("ws24.calls.813")}</Label><Input id="mq-key" dir="ltr" autoComplete="off" placeholder={info.has_creds ? tr("ws24.calls.727") : ""} value={keyId} onChange={(e) => setKeyId(e.target.value)} /></div>
+        <div className="space-y-1"><Label htmlFor="mq-secret">{tr("ws24.calls.814")}</Label><Input id="mq-secret" dir="ltr" type="password" autoComplete="new-password" placeholder={info.has_creds ? "••••••••" : ""} value={secret} onChange={(e) => setSecret(e.target.value)} /></div>
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <Button size="sm" variant="outline" disabled={busy} onClick={doTest}>اختبار الاتصال</Button>
-        <Button size="sm" disabled={busy || !keyId || !secret} onClick={doSave}>حفظ الربط</Button>
+        <Button size="sm" variant="outline" disabled={busy} onClick={doTest}>{tr("ws24.calls.815")}</Button>
+        <Button size="sm" disabled={busy || !keyId || !secret} onClick={doSave}>{tr("ws24.calls.816")}</Button>
         {result && <Pill tone={result.ok ? "ok" : "bad"}>{result.text}</Pill>}
       </div>
-      <p className="text-xs text-muted-foreground">الاختبار طلب قراءة فقط (قائمة الموظفين) ولا يُجري أي مكالمة. بدون بيانات جديدة يُختبر الربط المحفوظ.</p>
+      <p className="text-xs text-muted-foreground">{tr("ws24.calls.817")}</p>
       {info.linked && (
         <div className="space-y-1 border-t pt-3">
-          <Label htmlFor="mq-dialer">عنوان لوحة المكالمات للمؤسسة</Label>
+          <Label htmlFor="mq-dialer">{tr("ws24.calls.818")}</Label>
           <div className="flex gap-2"><Input id="mq-dialer" dir="ltr" value={dialer} onChange={(e) => setDialer(e.target.value)} />
-            <Button size="sm" variant="outline" onClick={async () => { try { await rpc("mq_set_dialer", { _org: orgId, _url: dialer.trim() }); toast.success("تم الحفظ"); refresh(); } catch (e) { toast.error(arabicError(e)); } }}>حفظ</Button></div>
+            <Button size="sm" variant="outline" onClick={async () => { try { await rpc("mq_set_dialer", { _org: orgId, _url: dialer.trim() }); toast.success(tr("ws24.calls.728")); refresh(); } catch (e) { toast.error(arabicError(e)); } }}>{tr("ws24.panels.235")}</Button></div>
         </div>
       )}
     </section>
   );
 }
 
-function MqLinkedSettings({ orgId }: { orgId: string }) {
+function MqLinkedSettings({ orgId }: { orgId: string }) { useLang();
   const qc = useQueryClient();
   const sync = useServerFn(mqSync);
   const preparation = useServerFn(mqPreparation);
@@ -382,55 +384,55 @@ function MqLinkedSettings({ orgId }: { orgId: string }) {
   return (
     <div className="space-y-4">
       <section className="space-y-2 rounded-xl border bg-card p-4 text-sm">
-        <h3 className="font-semibold">المزامنة</h3>
-        <p>آخر مزامنة: {s.last_sync_at ? `${fmt(s.last_sync_at)} (${s.last_sync_count ?? 0} سجل)` : "لم تتم"}{s.last_sync_ok === false ? ` — فشلت آخر محاولة: ${s.last_sync_error ?? ""}` : ""}</p>
-        <p>مكالمات بانتظار المراجعة (فرع غير محدد أو تطابقات متعددة): <b>{s.review}</b></p>
+        <h3 className="font-semibold">{tr("ws24.calls.819")}</h3>
+        <p>{tr("ws24.calls.820")} {s.last_sync_at ? tr("ws24.calls.729", { v0: fmt(s.last_sync_at), v1: s.last_sync_count ?? 0 }) : tr("ws24.calls.730")}{s.last_sync_ok === false ? tr("ws24.calls.731", { v0: s.last_sync_error ?? "" }) : ""}</p>
+        <p>{tr("ws24.calls.821")} <b>{s.review}</b></p>
         <div className="flex flex-wrap gap-2">
-          <Button size="sm" variant="outline" onClick={() => run(() => sync({ data: { orgId, force: true } }), "تمت المزامنة")}><RefreshCw className="size-4" /> مزامنة الآن</Button>
+          <Button size="sm" variant="outline" onClick={() => run(() => sync({ data: { orgId, force: true } }), tr("ws24.calls.732"))}><RefreshCw className="size-4" /> {tr("ws24.calls.753")}</Button>
         </div>
-        <p className="text-xs text-muted-foreground">{setup.data?.manualNumbers ? "تُحفظ المكالمات الجديدة منذ بدء الربط فقط؛ لا يُستورد تاريخ الحساب تلقائيًا. تكرار السجل لا يضيف مكالمة." : "تتم المزامنة تلقائيًا عند فتح شاشة المكالمات (مرة كل دقيقة على الأكثر) مع تداخل زمني لاستدراك أي انقطاع؛ تكرار السجل لا يضيف مكالمة."}</p>
+        <p className="text-xs text-muted-foreground">{setup.data?.manualNumbers ? tr("ws24.calls.733") : tr("ws24.calls.734")}</p>
       </section>
 
       <section className="space-y-2 rounded-xl border bg-card p-4 text-sm">
-        <h3 className="font-semibold">موظفو Maqsam ↔ مستخدمو ركاز</h3>
-        {!s.agents.length && <p className="text-muted-foreground">لا يوجد موظفون بعد — شغّل المزامنة.</p>}
+        <h3 className="font-semibold">{tr("ws24.calls.822")}</h3>
+        {!s.agents.length && <p className="text-muted-foreground">{tr("ws24.calls.823")}</p>}
         {s.agents.map((a: Row) => (
           <div key={a.identifier} className="grid items-center gap-2 sm:grid-cols-3">
-            <span>{a.name} {a.active === false && <Pill>غير نشط</Pill>}</span><span className="text-muted-foreground" dir="ltr">{a.email}</span>
-            <select aria-label={`ربط ${a.name}`} className={selectCls()} value={a.user_id ?? ""} onChange={(e) => run(() => rpc("mq_agent_map", { _org: orgId, _identifier: a.identifier, _user: e.target.value || null }), "تم الربط")}>
-              <option value="">— غير مربوط —</option>{s.staff.map((p: Row) => <option key={p.id} value={p.id}>{p.name}</option>)}
+            <span>{a.name} {a.active === false && <Pill>{tr("ws24.calls.824")}</Pill>}</span><span className="text-muted-foreground" dir="ltr">{a.email}</span>
+            <select aria-label={tr("ws24.calls.735", { name: a.name })} className={selectCls()} value={a.user_id ?? ""} onChange={(e) => run(() => rpc("mq_agent_map", { _org: orgId, _identifier: a.identifier, _user: e.target.value || null }), tr("ws24.calls.698"))}>
+              <option value="">{tr("ws24.calls.825")}</option>{s.staff.map((p: Row) => <option key={p.id} value={p.id}>{p.name}</option>)}
             </select>
           </div>))}
       </section>
 
       <section className="space-y-2 rounded-xl border bg-card p-4 text-sm">
-        <h3 className="font-semibold">أرقام الخدمة ↔ الفروع</h3>
+        <h3 className="font-semibold">{tr("ws24.calls.826")}</h3>
         {setup.data?.manualNumbers && <form className="grid gap-2 sm:grid-cols-3" onSubmit={async (e) => {
           e.preventDefault(); setNumberBusy(true);
-          try { await rpc("mq_number_register", { _org: orgId, _number: number.trim(), _school: numberSchool || null, _label: null }); setNumber(""); toast.success("حُفظ رقم الخدمة دون إجراء مكالمة"); qc.invalidateQueries({ queryKey: ["mq"] }); }
+          try { await rpc("mq_number_register", { _org: orgId, _number: number.trim(), _school: numberSchool || null, _label: null }); setNumber(""); toast.success(tr("ws24.calls.736")); qc.invalidateQueries({ queryKey: ["mq"] }); }
           catch (error) { toast.error(arabicError(error)); } finally { setNumberBusy(false); }
         }}>
-          <Input aria-label="رقم الخدمة الدولي" dir="ltr" value={number} onChange={(e) => setNumber(e.target.value)} placeholder="رقم الخدمة الدولي المملوك للمؤسسة" required maxLength={16} />
-          <select aria-label="فرع رقم الخدمة الجديد" className={selectCls()} value={numberSchool} onChange={(e) => setNumberSchool(e.target.value)}><option value="">رقم مشترك — بلا فرع</option>{s.schools.map((x: Row) => <option key={x.id} value={x.id}>{x.name}</option>)}</select>
-          <Button size="sm" disabled={numberBusy || !number.trim()} type="submit">إضافة رقم خدمة</Button>
-          <p className="text-xs text-muted-foreground sm:col-span-3">أضف الرقم الفعلي من حساب مقسم. هذه الخطوة تسجله في ركاز فقط ولا تشتري رقمًا أو تغيّر توجيه المكالمات.</p>
+          <Input aria-label={tr("ws24.calls.737")} dir="ltr" value={number} onChange={(e) => setNumber(e.target.value)} placeholder={tr("ws24.calls.738")} required maxLength={16} />
+          <select aria-label={tr("ws24.calls.739")} className={selectCls()} value={numberSchool} onChange={(e) => setNumberSchool(e.target.value)}><option value="">{tr("ws24.calls.827")}</option>{s.schools.map((x: Row) => <option key={x.id} value={x.id}>{x.name}</option>)}</select>
+          <Button size="sm" disabled={numberBusy || !number.trim()} type="submit">{tr("ws24.calls.828")}</Button>
+          <p className="text-xs text-muted-foreground sm:col-span-3">{tr("ws24.calls.829")}</p>
         </form>}
-        {!s.numbers.length && <p className="text-muted-foreground">تظهر الأرقام بعد أول مزامنة.</p>}
+        {!s.numbers.length && <p className="text-muted-foreground">{tr("ws24.calls.830")}</p>}
         {s.numbers.map((n: Row) => (
           <div key={n.number} className="grid items-center gap-2 sm:grid-cols-3">
-            <span dir="ltr" className="text-end sm:text-start">{n.number}</span><span className="text-muted-foreground">{n.calls} مكالمة</span>
-            <select aria-label={`فرع ${n.number}`} className={selectCls()} value={n.school_id ?? ""} onChange={(e) => run(() => rpc("mq_number_map", { _org: orgId, _number: n.number, _school: e.target.value || null, _label: null }), "تم الحفظ")}>
-              <option value="">— بلا فرع (للمراجعة) —</option>{s.schools.map((x: Row) => <option key={x.id} value={x.id}>{x.name}</option>)}
+            <span dir="ltr" className="text-end sm:text-start">{n.number}</span><span className="text-muted-foreground">{n.calls} {tr("ws24.calls.762")}</span>
+            <select aria-label={tr("ws24.calls.740", { number: n.number })} className={selectCls()} value={n.school_id ?? ""} onChange={(e) => run(() => rpc("mq_number_map", { _org: orgId, _number: n.number, _school: e.target.value || null, _label: null }), tr("ws24.calls.728"))}>
+              <option value="">{tr("ws24.calls.831")}</option>{s.schools.map((x: Row) => <option key={x.id} value={x.id}>{x.name}</option>)}
             </select>
           </div>))}
-        <p className="text-xs text-muted-foreground">رقم مشترك بين أكثر من فرع: اتركه بلا فرع ليحدد المخوَّل الفرع لكل مكالمة.</p>
+        <p className="text-xs text-muted-foreground">{tr("ws24.calls.832")}</p>
       </section>
 
       <section className="space-y-2 rounded-xl border bg-card p-4 text-sm">
-        <h3 className="font-semibold">فحص الميكروفون</h3>
+        <h3 className="font-semibold">{tr("ws24.calls.833")}</h3>
         <div className="flex flex-wrap gap-2">
-          <Button size="sm" variant="outline" onClick={async () => { try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); st.getTracks().forEach((t) => t.stop()); setMic("مُنح الميكروفون لركاز"); } catch { setMic("رُفض الميكروفون أو غير متاح"); } }}>فحص الميكروفون</Button>
-          {mic && <Pill tone={mic.startsWith("مُنح") ? "ok" : "bad"}>{mic}</Pill>}
+          <Button size="sm" variant="outline" onClick={async () => { try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); st.getTracks().forEach((t) => t.stop()); setMic(tr("ws24.calls.741")); } catch { setMic(tr("ws24.calls.742")); } }}>{tr("ws24.calls.833")}</Button>
+          {mic && <Pill tone={mic === tr("ws24.calls.741") ? "ok" : "bad"}>{mic}</Pill>}
         </div>
       </section>
     </div>
@@ -450,7 +452,7 @@ export function openDialer(url?: string | null): boolean {
   return !!dialerWin;
 }
 
-export function LivePanel({ orgId, caps, assignable }: { orgId: string; caps: MqCaps; assignable: { id: string; name: string }[] }) {
+export function LivePanel({ orgId, caps, assignable }: { orgId: string; caps: MqCaps; assignable: { id: string; name: string }[] }) { useLang();
   const [side, setSide] = useState<"" | "new" | "link">("");
   const [blocked, setBlocked] = useState(false);
   const [open, setOpen] = useState(false);
@@ -460,18 +462,18 @@ export function LivePanel({ orgId, caps, assignable }: { orgId: string; caps: Mq
     <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_420px]">
       <section className="space-y-3 rounded-xl border bg-card p-4">
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="flex-1 font-semibold">لوحة الاتصال (Maqsam)</h3>
-          {caps.link && <><Button size="sm" variant={side === "new" ? "default" : "outline"} onClick={() => setSide(side === "new" ? "" : "new")}><Ticket className="size-4" /> إنشاء تذكرة</Button>
-            <Button size="sm" variant={side === "link" ? "default" : "outline"} onClick={() => setSide(side === "link" ? "" : "link")}>ربط بتذكرة قائمة</Button></>}
+          <h3 className="flex-1 font-semibold">{tr("ws24.calls.834")}</h3>
+          {caps.link && <><Button size="sm" variant={side === "new" ? "default" : "outline"} onClick={() => setSide(side === "new" ? "" : "new")}><Ticket className="size-4" /> {tr("ws24.calls.835")}</Button>
+            <Button size="sm" variant={side === "link" ? "default" : "outline"} onClick={() => setSide(side === "link" ? "" : "link")}>{tr("ws24.calls.783")}</Button></>}
         </div>
         <div className="flex flex-wrap items-center gap-2 text-sm">
-          <Pill tone={open ? "ok" : "bad"}>{open ? "لوحة Maqsam مفتوحة في نافذة مستقلة" : "لوحة Maqsam غير مفتوحة"}</Pill>
-          <Button size="sm" variant={blocked || !open ? "default" : "outline"} onClick={() => { const ok = openDialer(caps.dialer_url); setBlocked(!ok); setOpen(ok); }}>فتح لوحة Maqsam في نافذة مستقلة</Button>
+          <Pill tone={open ? "ok" : "bad"}>{open ? tr("ws24.calls.743") : tr("ws24.calls.744")}</Pill>
+          <Button size="sm" variant={blocked || !open ? "default" : "outline"} onClick={() => { const ok = openDialer(caps.dialer_url); setBlocked(!ok); setOpen(ok); }}>{tr("ws24.calls.836")}</Button>
         </div>
-        {blocked && <p className="text-sm text-destructive">منع المتصفح فتح النافذة تلقائيًا — اضغط الزر أعلاه، أو اسمح بالنوافذ المنبثقة لركاز.</p>}
-        <p className="text-xs text-muted-foreground">تبقى نافذة Maqsam مفتوحة ولا يُعاد تحميلها أثناء فتح نموذج التذكرة أو حفظه. اختر الفرع حسب موضوع المكالمة؛ إن لم يظهر سجل المكالمة بعد تُحفظ التذكرة «بانتظار ربط المكالمة».</p>
+        {blocked && <p className="text-sm text-destructive">{tr("ws24.calls.837")}</p>}
+        <p className="text-xs text-muted-foreground">{tr("ws24.calls.838")}</p>
       </section>
-      {side && <aside aria-label="نموذج التذكرة" className="rounded-xl border bg-card p-3">{side === "new" ? <LiveNew orgId={orgId} caps={caps} assignable={assignable} onClose={() => setSide("")} /> : <LiveLink orgId={orgId} onClose={() => setSide("")} />}</aside>}
+      {side && <aside aria-label={tr("ws24.calls.745")} className="rounded-xl border bg-card p-3">{side === "new" ? <LiveNew orgId={orgId} caps={caps} assignable={assignable} onClose={() => setSide("")} /> : <LiveLink orgId={orgId} onClose={() => setSide("")} />}</aside>}
     </div>
   );
 }
@@ -480,7 +482,7 @@ function useRecent(orgId: string) {
   return useQuery({ queryKey: ["mq", "recent", orgId], refetchInterval: 30_000, queryFn: () => rpc("mq_recent_calls", { _org: orgId, _minutes: 120 }) as Promise<Row[]> });
 }
 
-function LiveNew({ orgId, caps, assignable, onClose }: { orgId: string; caps: MqCaps; assignable: { id: string; name: string }[]; onClose: () => void }) {
+function LiveNew({ orgId, caps, assignable, onClose }: { orgId: string; caps: MqCaps; assignable: { id: string; name: string }[]; onClose: () => void }) { useLang();
   const qc = useQueryClient();
   const schools = caps.link_schools ?? [];
   const [school, setSchool] = useState(schools.length === 1 ? schools[0]!.id : "");
@@ -491,71 +493,71 @@ function LiveNew({ orgId, caps, assignable, onClose }: { orgId: string; caps: Mq
   const cats = useCategories("school", orgId);
   const recent = useRecent(orgId);
   async function save() {
-    if (!school) return void toast.error("اختر الفرع حسب موضوع المكالمة");
+    if (!school) return void toast.error(tr("ws24.calls.746"));
     setBusy(true);
     try {
       const r = (await rpc("mq_live_ticket", { _org: orgId, _school: school, _title: title.trim(), _body: body.trim(), _priority: prio, _category: cat || null, _assignee: who?.user_id ?? null, _call: call || null, _phone: phone || null, _client_key: key.current })) as { ticket: string; pending: boolean };
       setDone(r); qc.invalidateQueries({ queryKey: ["mq"] });
-      toast.success(r.pending ? "حُفظت التذكرة — بانتظار ربط المكالمة" : "حُفظت التذكرة وربطت بالمكالمة");
+      toast.success(r.pending ? tr("ws24.calls.747") : tr("ws24.calls.748"));
     } catch (e) { toast.error(arabicError(e)); } finally { setBusy(false); }
   }
   if (done) return (
     <div className="space-y-2 text-sm">
-      <p className="font-semibold">حُفظت التذكرة</p>
-      {done.pending ? <Pill tone="warn">بانتظار ربط المكالمة</Pill> : <Pill tone="ok">مرتبطة بالمكالمة</Pill>}
-      {done.pending && <p className="text-xs text-muted-foreground">بعد مزامنة المكالمة، اربطها من سجل المكالمات.</p>}
-      <div className="flex gap-2"><a className="text-primary underline" href={`/app/support?t=${done.ticket}`} target="_blank" rel="noreferrer">فتح التذكرة</a>
-        <Button size="sm" variant="outline" onClick={onClose}>إغلاق</Button></div>
+      <p className="font-semibold">{tr("ws24.calls.839")}</p>
+      {done.pending ? <Pill tone="warn">{tr("ws24.calls.840")}</Pill> : <Pill tone="ok">{tr("ws24.calls.841")}</Pill>}
+      {done.pending && <p className="text-xs text-muted-foreground">{tr("ws24.calls.842")}</p>}
+      <div className="flex gap-2"><a className="text-primary underline" href={`/app/support?t=${done.ticket}`} target="_blank" rel="noreferrer">{tr("ws24.calls.843")}</a>
+        <Button size="sm" variant="outline" onClick={onClose}>{tr("ws24.platformsubs.612")}</Button></div>
     </div>
   );
   return (
     <div className="space-y-3">
-      <p className="font-semibold">تذكرة من المكالمة</p>
-      <div className="space-y-1"><Label htmlFor="lv-school">الفرع (حسب موضوع المكالمة)</Label>
-        <select id="lv-school" className={selectCls()} value={school} onChange={(e) => { setSchool(e.target.value); if (who) toast.message("أُزيل الموظف المختار؛ اختره من الفرع الجديد"); setWho(null); }}><option value="">اختر</option>{schools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></div>
-      <div className="space-y-1"><Label htmlFor="lv-title">العنوان</Label><Input id="lv-title" value={title} maxLength={200} onChange={(e) => setTitle(e.target.value)} /></div>
-      <div className="space-y-1"><Label htmlFor="lv-body">الوصف</Label><Textarea id="lv-body" rows={3} value={body} onChange={(e) => setBody(e.target.value)} /></div>
+      <p className="font-semibold">{tr("ws24.calls.844")}</p>
+      <div className="space-y-1"><Label htmlFor="lv-school">{tr("ws24.calls.845")}</Label>
+        <select id="lv-school" className={selectCls()} value={school} onChange={(e) => { setSchool(e.target.value); if (who) toast.message(tr("ws24.calls.749")); setWho(null); }}><option value="">{tr("ws24.calls.846")}</option>{schools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></div>
+      <div className="space-y-1"><Label htmlFor="lv-title">{tr("ws24.platformnoti.583")}</Label><Input id="lv-title" value={title} maxLength={200} onChange={(e) => setTitle(e.target.value)} /></div>
+      <div className="space-y-1"><Label htmlFor="lv-body">{tr("ws24.keys.92")}</Label><Textarea id="lv-body" rows={3} value={body} onChange={(e) => setBody(e.target.value)} /></div>
       <div className="grid gap-2 sm:grid-cols-2">
-        <div className="space-y-1"><Label htmlFor="lv-cat">التصنيف</Label><select id="lv-cat" className={selectCls()} value={cat} onChange={(e) => setCat(e.target.value)}><option value="">بدون</option>{(cats.data ?? []).filter((c) => c.is_active).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></div>
-        <div className="space-y-1"><Label htmlFor="lv-prio">الأولوية</Label><select id="lv-prio" className={selectCls()} value={prio} onChange={(e) => setPrio(e.target.value)}>{Object.entries(PRIO).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
+        <div className="space-y-1"><Label htmlFor="lv-cat">{tr("ws24.calls.847")}</Label><select id="lv-cat" className={selectCls()} value={cat} onChange={(e) => setCat(e.target.value)}><option value="">{tr("ws24.calls.848")}</option>{(cats.data ?? []).filter((c) => c.is_active).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></div>
+        <div className="space-y-1"><Label htmlFor="lv-prio">{tr("ws24.calls.695")}</Label><select id="lv-prio" className={selectCls()} value={prio} onChange={(e) => setPrio(e.target.value)}>{Object.entries(PRIO).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
       </div>
       <AssigneePicker id="lv-who" school={school} canAssign={assignable.some((b) => b.id === school)} who={who} onWho={setWho} />
-      <div className="space-y-1"><Label htmlFor="lv-call">المكالمة</Label>
+      <div className="space-y-1"><Label htmlFor="lv-call">{tr("ws24.calls.750")}</Label>
         <select id="lv-call" className={selectCls()} value={call} onChange={(e) => setCall(e.target.value)}>
-          <option value="">لم تظهر بعد (بانتظار ربط المكالمة)</option>
+          <option value="">{tr("ws24.calls.849")}</option>
           {(recent.data ?? []).map((c) => <option key={c.id} value={c.id}>{c.other_number} · {fmt(c.started_at)}{c.contact_label ? ` · ${c.contact_label}` : ""}</option>)}
         </select></div>
-      {!call && <div className="space-y-1"><Label htmlFor="lv-phone">رقم المتصل (يساعد على الربط لاحقًا)</Label><Input id="lv-phone" dir="ltr" value={phone} onChange={(e) => setPhone(e.target.value)} /></div>}
-      <div className="flex gap-2"><Button disabled={busy || !school || title.trim().length < 3 || body.trim().length < 5} onClick={save}>حفظ التذكرة</Button><Button variant="outline" onClick={onClose}>إلغاء</Button></div>
+      {!call && <div className="space-y-1"><Label htmlFor="lv-phone">{tr("ws24.calls.850")}</Label><Input id="lv-phone" dir="ltr" value={phone} onChange={(e) => setPhone(e.target.value)} /></div>}
+      <div className="flex gap-2"><Button disabled={busy || !school || title.trim().length < 3 || body.trim().length < 5} onClick={save}>{tr("ws24.calls.851")}</Button><Button variant="outline" onClick={onClose}>{tr("ws24.keys.31")}</Button></div>
     </div>
   );
 }
 
-function LiveLink({ orgId, onClose }: { orgId: string; onClose: () => void }) {
+function LiveLink({ orgId, onClose }: { orgId: string; onClose: () => void }) { useLang();
   const qc = useQueryClient();
   const recent = useRecent(orgId);
   const [call, setCall] = useState(""); const [s, setS] = useState(""); const [busy, setBusy] = useState(false);
   const found = useQuery({ queryKey: ["mq", "tsearch", call, s], enabled: !!call, queryFn: () => rpc("mq_ticket_search", { _id: call, _q: s }) as Promise<Row[]> });
   return (
     <div className="space-y-3">
-      <p className="font-semibold">ربط المكالمة بتذكرة قائمة</p>
-      <select aria-label="المكالمة" className={selectCls()} value={call} onChange={(e) => setCall(e.target.value)}><option value="">اختر المكالمة</option>{(recent.data ?? []).map((c) => <option key={c.id} value={c.id}>{c.other_number} · {fmt(c.started_at)}</option>)}</select>
-      {!call && <p className="text-xs text-muted-foreground">إذا لم تظهر المكالمة بعد، أنشئ التذكرة الآن واربطها لاحقًا من سجل المكالمات.</p>}
-      {call && <><Input placeholder="ابحث برقم التذكرة أو عنوانها" value={s} onChange={(e) => setS(e.target.value)} />
+      <p className="font-semibold">{tr("ws24.calls.852")}</p>
+      <select aria-label={tr("ws24.calls.750")} className={selectCls()} value={call} onChange={(e) => setCall(e.target.value)}><option value="">{tr("ws24.calls.853")}</option>{(recent.data ?? []).map((c) => <option key={c.id} value={c.id}>{c.other_number} · {fmt(c.started_at)}</option>)}</select>
+      {!call && <p className="text-xs text-muted-foreground">{tr("ws24.calls.854")}</p>}
+      {call && <><Input placeholder={tr("ws24.calls.697")} value={s} onChange={(e) => setS(e.target.value)} />
         <ul className="space-y-1 text-sm">{(found.data ?? []).map((t) => <li key={t.id} className="flex items-center justify-between gap-2 rounded border p-2"><span>{t.ref} — {t.title}</span>
-          <Button size="sm" variant="outline" disabled={busy} onClick={async () => { setBusy(true); try { await rpc("mq_call_link_ticket", { _id: call, _ticket: t.id }); toast.success("تم الربط"); qc.invalidateQueries({ queryKey: ["mq"] }); onClose(); } catch (e) { toast.error(arabicError(e)); } finally { setBusy(false); } }}>ربط</Button></li>)}</ul></>}
+          <Button size="sm" variant="outline" disabled={busy} onClick={async () => { setBusy(true); try { await rpc("mq_call_link_ticket", { _id: call, _ticket: t.id }); toast.success(tr("ws24.calls.698")); qc.invalidateQueries({ queryKey: ["mq"] }); onClose(); } catch (e) { toast.error(arabicError(e)); } finally { setBusy(false); } }}>{tr("ws24.calls.790")}</Button></li>)}</ul></>}
     </div>
   );
 }
 
-export function PendingForCall({ callId, onLinked }: { callId: string; onLinked: () => void }) {
+export function PendingForCall({ callId, onLinked }: { callId: string; onLinked: () => void }) { useLang();
   const q = useQuery({ queryKey: ["mq", "pending", callId], queryFn: () => rpc("mq_pending_tickets", { _org: null, _call: callId }) as Promise<Row[]> });
   if (!q.data?.length) return null;
   return (
     <div className="space-y-1 rounded-lg border border-dashed p-2 text-sm">
-      <p className="font-medium">تذاكر بانتظار ربط المكالمة</p>
+      <p className="font-medium">{tr("ws24.calls.855")}</p>
       {q.data.map((t) => <div key={t.ticket_id} className="flex items-center justify-between gap-2"><span>{t.ref} — {t.title} <span className="text-muted-foreground">({t.school})</span></span>
-        <Button size="sm" variant="outline" onClick={async () => { try { await rpc("mq_call_link_ticket", { _id: callId, _ticket: t.ticket_id }); toast.success("رُبطت التذكرة بالمكالمة"); q.refetch(); onLinked(); } catch (e) { toast.error(arabicError(e)); } }}>ربط بهذه المكالمة</Button></div>)}
+        <Button size="sm" variant="outline" onClick={async () => { try { await rpc("mq_call_link_ticket", { _id: callId, _ticket: t.ticket_id }); toast.success(tr("ws24.calls.751")); q.refetch(); onLinked(); } catch (e) { toast.error(arabicError(e)); } }}>{tr("ws24.calls.856")}</Button></div>)}
     </div>
   );
 }
