@@ -34,4 +34,5 @@ export function filterRes(list: Resource[], f: ResFilter): Resource[] {
   return list.filter((r) => (!f.kind || r.kind === f.kind) && (!f.domain || r.domain === f.domain) && (!f.subject || r.subjects.includes(f.subject)) && (!f.stage || r.stages.includes(f.stage))
     && (!q || q.split(/\s+/).every((w) => norm(`${r.title} ${r.summary} ${r.keywords.join(" ")} ${r.domain}`).includes(w))));
 }
+/** Splits on Arabic or Latin commas, so it works for input typed in either language. */
 export const splitList = (s: string) => [...new Set(s.split(/[،,]/).map((x) => x.trim()).filter(Boolean))];

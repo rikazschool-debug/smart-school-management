@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { trLabels } from "@/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { tr } from "@/i18n";
 
