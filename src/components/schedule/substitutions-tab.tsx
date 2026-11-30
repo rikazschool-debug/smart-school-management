@@ -10,7 +10,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ExportButtons } from "@/components/list-tools";
 import { arabicError, type AppContext } from "@/lib/session";
-import { DAY_NAMES, slotLabel, todayISO, useCurrentTimetable, useSlots } from "@/lib/schedule";
+import { todayISO, useCurrentTimetable, useSlots } from "@/lib/schedule";
+import { dayNamesL, slotLabelL } from "@/i18n/ws27-labels";
 import { tr, useT } from "@/i18n";
 
 
@@ -56,11 +57,11 @@ export function SubstitutionsTab({ ctx, initialTeacher, initialDate }: { ctx: Ap
       <p className="mb-4 text-sm text-muted-foreground">{tr("w27.1632")}</p>
       <div className="mb-4 flex flex-wrap items-end gap-3">
         <div className="space-y-1"><Label htmlFor="d">{tr("w27.0416")}</Label><Input id="d" type="date" value={date} onChange={(e) => e.target.value && setDate(e.target.value)} /></div>
-        <span className="pb-2 text-sm text-muted-foreground">{DAY_NAMES[dow]} — {todays.length} {tr("w27.1633")} {uncovered.length} {tr("w27.1634")}</span>
+        <span className="pb-2 text-sm text-muted-foreground">{dayNamesL()[dow]} — {todays.length} {tr("w27.1633")} {uncovered.length} {tr("w27.1634")}</span>
         {(subs.data?.length ?? 0) + (absences.data?.length ?? 0) > 0 && <ExportButtons title={tr("w27.1635", { p0: String(date) })} school={ctx.schoolName} filters={[tr("w27.0365", { p0: String(date) })]}
           headers={[tr("w27.1636"), tr("w27.0046"), tr("w27.0048"), tr("w27.0049"), tr("w27.0051"), tr("w27.0195"), tr("w27.0558")]}
           rows={() => todays.filter((sl) => absentIds.has(sl["teacher_id"])).flatMap((sl) => {
-            const l = slotLabel(sl); const hist = (subs.data ?? []).filter((x) => x["slot_id"] === sl["id"]);
+            const l = slotLabelL(sl); const hist = (subs.data ?? []).filter((x) => x["slot_id"] === sl["id"]);
             const base = [l.teacher, sl["periods"]?.name ?? "", l.subject, l.section];
             return hist.length ? hist.map((x) => [...base, x["teachers"]?.full_name ?? "", x["status"] === "active" ? tr("w27.1637") : tr("w27.1069"), x["status"] === "active" ? x["reason"] ?? "" : x["cancel_reason"] ?? ""]) : [[...base, "", tr("w27.1634"), ""]];
           })} />}

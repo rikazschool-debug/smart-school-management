@@ -12,7 +12,8 @@ import { Badge } from "@/components/ui/badge";
 import { selectCls } from "@/components/ui/native-select";
 import { arabicError, type AppContext } from "@/lib/session";
 import { ROLE_LABELS, type Role } from "@/lib/roles";
-import { hm, riyadhToday } from "@/lib/attendance";
+import { riyadhToday } from "@/lib/attendance";
+import { hmL } from "@/i18n/ws27-labels";
 import { getLang, tr, useT } from "@/i18n";
 import { lazyT } from "@/i18n/ws27";
 
@@ -96,7 +97,7 @@ export function CallsTab({ ctx }: { ctx: Ctx }) { useT();
           <ul className="divide-y rounded-xl border bg-card">
             {list.data.map((c) => (
               <li key={c["id"]} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-sm">
-                <span className="min-w-0">{c["announce"]} <span className="text-xs text-muted-foreground">• {hm(c["created_at"])} {tr("w27.0285")} {c["attempts"]}{c["last_error"] ? ` • ${c["last_error"]}` : ""}</span></span>
+                <span className="min-w-0">{c["announce"]} <span className="text-xs text-muted-foreground">• {hmL(c["created_at"])} {tr("w27.0285")} {c["attempts"]}{c["last_error"] ? ` • ${c["last_error"]}` : ""}</span></span>
                 <span className="flex items-center gap-1"><Badge variant={c["status"] === "failed" ? "destructive" : "secondary"}>{CALL_STATUS[c["status"]]}</Badge>
                   {["played", "failed", "skipped"].includes(c["status"]) && <Button size="sm" variant="ghost" onClick={() => act(c["id"], "repeat")}>{tr("w27.0286")}</Button>}
                   {["queued", "failed"].includes(c["status"]) && <Button size="sm" variant="ghost" onClick={() => act(c["id"], "skip")}>{tr("w27.0287")}</Button>}</span>

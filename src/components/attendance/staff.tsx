@@ -16,10 +16,12 @@ import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { selectCls } from "@/components/ui/native-select";
 import { arabicError, type AppContext } from "@/lib/session";
-import { DAY_STATUS, DAY_TONE, RECORD_HEADERS, recordRow, KIND, MOVE_KIND, PICKUP_STATUS, hm, riyadhToday, sectionOf } from "@/lib/attendance";
+import { DAY_STATUS, DAY_TONE, riyadhToday, sectionOf } from "@/lib/attendance";
+import { dayStatusL, hmL, moveKindL, pickupKindL, pickupStatusL, recordHeadersL, recordRowL } from "@/i18n/ws27-labels";
 import { canScanWith } from "@/lib/roles";
 import { useSchoolPerms } from "@/lib/school-perms";
 import { isRtlLang, tr, useT } from "@/i18n";
+import { arrow } from "@/i18n/ws27";
 
 type Ctx = AppContext & { schoolId: string };
 const rpc = async (fn: string, args: Record<string, unknown>, ok?: string) => {
@@ -29,7 +31,7 @@ const rpc = async (fn: string, args: Record<string, unknown>, ok?: string) => {
   return { ok: true as const, data };
 };
 const useRefresh = () => { const qc = useQueryClient(); return () => qc.invalidateQueries({ predicate: (q) => String(q.queryKey[0]).startsWith("att-") }); };
-const Pill = ({ s }: { s: string }) => <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${DAY_TONE[s] ?? "bg-muted"}`}>{DAY_STATUS[s] ?? s}</span>;
+const Pill = ({ s }: { s: string }) => <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${DAY_TONE[s] ?? "bg-muted"}`}>{dayStatusL(s)}</span>;
 
 function useStudents(S: string) {
   return useQuery({
@@ -94,7 +96,7 @@ export function TodayTab({ ctx, canApprove, canRecord = false }: { ctx: Ctx; can
             <ul className="divide-y rounded-xl border bg-card">
               {corr.data.map((c) => (
                 <li key={c["id"]} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-sm">
-                  <span><b>{c["attendance_days"]?.students?.full_name}</b> — {c["attendance_days"]?.date}: {DAY_STATUS[c["old_status"]]} ← {DAY_STATUS[c["new_status"]]}{c["new_status"] === "late" ? tr("w27.0533", { p0: String(c["new_late"]) }) : ""} {tr("w27.0534")} {c["reason"]}</span>
+                  <span><b>{c["attendance_days"]?.students?.full_name}</b> — {c["attendance_days"]?.date}: {dayStatusL(c["old_status"])} {arrow()} {dayStatusL(c["new_status"])}{c["new_status"] === "late" ? tr("w27.0533", { p0: String(c["new_late"]) }) : ""} {tr("w27.0534")} {c["reason"]}</span>
                   <span className="flex gap-1">
                     <Button size="sm" onClick={async () => { const r = await rpc("decide_attendance_correction", { _id: c["id"], _approve: true, _note: null }, tr("w27.0535")); if (r.ok) refresh(); }}>{tr("w27.0389")}</Button>
                     <Button size="sm" variant="ghost" onClick={async () => { const t = await askText(tr("w27.0536"), { required: true }); if (t) { const r = await rpc("decide_attendance_correction", { _id: c["id"], _approve: false, _note: t }, tr("w27.0537")); if (r.ok) refresh(); } }}>{tr("w27.0538")}</Button>
@@ -118,13 +120,13 @@ function PresentNow({ S, withReturn }: { S: string; withReturn?: boolean }) { us
   return (
     <Section title={tr("w27.0540")} desc={tr("w27.0541")}>
       {q.isLoading ? <LoadingState /> : !q.data?.length ? <EmptyState title={tr("w27.0542")} /> : <>
-        <ListTools s={t} placeholder={tr("w27.0543")} count={rows.length} exp={{ title: tr("w27.0544"), headers: [tr("w27.0172"), tr("w27.0049"), tr("w27.0545"), tr("w27.0047")], rows: () => rows.map((r) => [r["student_name"], r["section"], MOVE_KIND[r["last_kind"]], hm(r["last_at"])]) }} />
+        <ListTools s={t} placeholder={tr("w27.0543")} count={rows.length} exp={{ title: tr("w27.0544"), headers: [tr("w27.0172"), tr("w27.0049"), tr("w27.0545"), tr("w27.0047")], rows: () => rows.map((r) => [r["student_name"], r["section"], moveKindL(r["last_kind"]), hmL(r["last_at"])]) }} />
         <ul className="divide-y rounded-xl border bg-card">
           {rows.map((r) => (
             <li key={r["student_id"]} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-sm">
               <span><b>{r["student_name"]}</b> <span className="text-muted-foreground">— {r["section"]}</span></span>
               <span className="flex items-center gap-2">
-                <Badge variant={r["last_kind"] === "out" ? "outline" : "secondary"}>{MOVE_KIND[r["last_kind"]]} {hm(r["last_at"])}</Badge>
+                <Badge variant={r["last_kind"] === "out" ? "outline" : "secondary"}>{moveKindL(r["last_kind"])} {hmL(r["last_at"])}</Badge>
                 {withReturn && r["last_kind"] === "out" && <Button size="sm" variant="outline" onClick={async () => { const n = await askText(tr("w27.0546")); if (n === null) return; const x = await rpc("record_return", { _student: r["student_id"], _note: n || null }, tr("w27.0547")); if (x.ok) refresh(); }}>{tr("w27.0548")}</Button>}
               </span>
             </li>
@@ -222,7 +224,7 @@ export function PickupsTab({ ctx, canApprove, gate }: { ctx: Ctx; canApprove: bo
                       <Button size="sm" variant="ghost" onClick={async () => { const t = await askText(tr("w27.0536"), { required: true }); if (t) await act("decide_pickup", { _id: r["id"], _approve: false, _note: t }, tr("w27.0566")); }}>{tr("w27.0538")}</Button>
                     </span>
                   </div>
-                  <p className="mt-1 text-muted-foreground">{tr("w27.0460")} {r["reason"] ?? "—"}{r["planned_at"] ? tr("w27.0567", { p0: String(hm(r["planned_at"])) }) : ""}</p>
+                  <p className="mt-1 text-muted-foreground">{tr("w27.0460")} {r["reason"] ?? "—"}{r["planned_at"] ? tr("w27.0567", { p0: String(hmL(r["planned_at"])) }) : ""}</p>
                 </li>
               ))}
             </ul>
@@ -235,7 +237,7 @@ export function PickupsTab({ ctx, canApprove, gate }: { ctx: Ctx; canApprove: bo
           <>{gate && <div className="mb-2"><CallQueueBadge /></div>}<ul className="space-y-2">
             {queue.data.map((r) => (
               <li key={r["id"]} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border bg-card p-3 text-sm">
-                <span className="min-w-0"><b>{r["student_name"]}</b>{gate && <CallButton name={r["student_name"]} section={r["section"]} school={S!} pickup={r["id"]} />} — {r["section"]} <Badge variant="outline" className="ms-1">{KIND[r["kind"]]}</Badge> <Badge className="ms-1">{PICKUP_STATUS[r["status"]]}</Badge>
+                <span className="min-w-0"><b>{r["student_name"]}</b>{gate && <CallButton name={r["student_name"]} section={r["section"]} school={S!} pickup={r["id"]} />} — {r["section"]} <Badge variant="outline" className="ms-1">{pickupKindL(r["kind"])}</Badge> <Badge className="ms-1">{pickupStatusL(r["status"])}</Badge>
                   <span className="block text-muted-foreground">{tr("w27.0573")} {r["pickup_name"]}{r["relationship"] ? ` (${r["relationship"]})` : ""} • {r["delegate_mode"] === "one_time" ? tr("w27.0574", { p0: String(r["phone_hint"] ? tr("w27.0575", { p0: String(r["phone_hint"]) }) : "") }) : r["delegate_mode"] === "authorized" ? tr("w27.0576", { p0: String(r["pickup_national_id"] ? tr("w27.0577", { p0: String(r["pickup_national_id"]) }) : "") }) : tr("w27.0578")}</span></span>
                 <span className="flex flex-wrap gap-1">
                   {gate && r["status"] === "approved" && (r["delegate_mode"] === "one_time" && r["delegate_status"] !== "approved"
@@ -280,8 +282,8 @@ function DelegateReviews({ S }: { S: string }) { useT();
         <ul className="space-y-2">
           {q.data.map((r) => (
             <li key={r["id"]} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border bg-card p-3 text-sm">
-              <span><b>{r["student_name"]}</b> — {r["section"]} <Badge variant="outline" className="ms-1">{KIND[r["kind"]]}</Badge> <Badge className="ms-1">{PICKUP_STATUS[r["status"]]}</Badge>
-                <span className="block text-muted-foreground">{tr("w27.0605")} {r["guardian_name"]} {tr("w27.0606")} {r["pickup_name"]} ({r["relationship"]}{tr("w27.0607")} <span dir="ltr">{r["phone"]}</span> {tr("w27.0608")} {r["id_last4"]} {tr("w27.0609")} {hm(r["valid_until"])}</span></span>
+              <span><b>{r["student_name"]}</b> — {r["section"]} <Badge variant="outline" className="ms-1">{pickupKindL(r["kind"])}</Badge> <Badge className="ms-1">{pickupStatusL(r["status"])}</Badge>
+                <span className="block text-muted-foreground">{tr("w27.0605")} {r["guardian_name"]} {tr("w27.0606")} {r["pickup_name"]} ({r["relationship"]}{tr("w27.0607")} <span dir="ltr">{r["phone"]}</span> {tr("w27.0608")} {r["id_last4"]} {tr("w27.0609")} {hmL(r["valid_until"])}</span></span>
               <span className="flex gap-1"><Button size="sm" onClick={() => act(r["id"], true)}>{tr("w27.0610")}</Button><Button size="sm" variant="ghost" onClick={() => act(r["id"], false)}>{tr("w27.0538")}</Button></span>
             </li>
           ))}
@@ -389,7 +391,7 @@ export function RecordsTab({ ctx, canCorrect }: { ctx: Ctx; canCorrect: boolean 
   const q = useQuery({ queryKey: ["att-records", S, from, to], queryFn: async () => { const { data, error } = await db.rpc("att_day_rows", { _school: S, _from: from, _to: to }); if (error) throw error; return data as Row[]; } });
   const sections = [...new Set((q.data ?? []).map((d) => d["section"]))].sort();
   const t = useListTools([
-    { key: "status", label: tr("w27.0195"), options: Object.entries(DAY_STATUS).map(([value, label]) => ({ value, label })) },
+    { key: "status", label: tr("w27.0195"), options: Object.keys(DAY_STATUS).map((value) => ({ value, label: dayStatusL(value) })) },
     { key: "section", label: tr("w27.0049"), options: sections.map((s) => ({ value: s, label: s })) },
   ]);
   const rows = applyListTools(t, q.data ?? [], (d) => d["student_name"] ?? "", (d, k) => (k === "status" ? d["status"] : d["section"]));
@@ -399,13 +401,13 @@ export function RecordsTab({ ctx, canCorrect }: { ctx: Ctx; canCorrect: boolean 
         <div className="space-y-1"><Label htmlFor="rf">{tr("w27.0619")}</Label><Input id="rf" type="date" value={from} onChange={(e) => e.target.value && setFrom(e.target.value)} /></div>
         <div className="space-y-1"><Label htmlFor="rt">{tr("w27.0620")}</Label><Input id="rt" type="date" value={to} onChange={(e) => e.target.value && setTo(e.target.value)} /></div>
       </div>
-      <ListTools s={t} placeholder={tr("w27.0655")} count={rows.length} exp={{ title: tr("w27.0656", { p0: String(from), p1: String(to) }), school: ctx.schoolName, headers: RECORD_HEADERS, rows: () => rows.map((d) => recordRow(d)) }} />
+      <ListTools s={t} placeholder={tr("w27.0655")} count={rows.length} exp={{ title: tr("w27.0656", { p0: String(from), p1: String(to) }), school: ctx.schoolName, headers: recordHeadersL(), rows: () => rows.map((d) => recordRowL(d)) }} />
       {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} /> : !rows.length ? <EmptyState title={q.data?.length ? tr("w27.0657") : tr("w27.0658")} /> : (
         <ul className="divide-y rounded-xl border bg-card">
           {rows.slice(0, 300).map((d) => (
             <li key={d["id"]} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-sm">
               <span><span className="text-muted-foreground">{d["date"]}</span> • <button className="font-semibold hover:text-primary" onClick={() => setTimeline({ id: d["student_id"], name: d["student_name"] })}>{d["student_name"]}</button> <span className="text-muted-foreground">— {d["section"]}</span>{d["escalated_at"] && <Badge variant="outline" className="ms-2 border-warning text-warning" title={d["escalation_note"] ?? ""}>{tr("w27.0509")}</Badge>}</span>
-              <span className="flex items-center gap-2"><Pill s={d["status"]} />{d["status"] === "late" && <span className="text-xs">{d["late_minutes"]} {tr("w27.0343")}</span>}<span className="text-xs text-muted-foreground">{hm(d["first_in_at"])}</span>
+              <span className="flex items-center gap-2"><Pill s={d["status"]} />{d["status"] === "late" && <span className="text-xs">{d["late_minutes"]} {tr("w27.0343")}</span>}<span className="text-xs text-muted-foreground">{hmL(d["first_in_at"])}</span>
                 {canCorrect && d["status"] !== "pending_review" && <Button size="sm" variant="ghost" onClick={async () => {
                   const ns = await askText(tr("w27.0659"), { required: true }); if (!ns) return;
                   const map: Record<string, string> = { "حاضر": "present", "متأخر": "late", "غائب": "absent", "بعذر": "excused", present: "present", late: "late", absent: "absent", excused: "excused" };
@@ -440,9 +442,9 @@ export function StudentTimeline({ studentId, days = 30 }: { studentId: string; d
       const err = d.error ?? m.error; if (err) throw err;
       type E = { at: string; date: string; text: string; tone?: string };
       const ev: E[] = [
-        ...((d.data ?? []) as Row[]).map((x) => ({ at: x["first_in_at"] ?? x["date"] + "T00:00:00Z", date: x["date"], text: tr("w27.0667", { p0: String(DAY_STATUS[x["status"]]), p1: String(x["status"] === "late" ? tr("w27.0668", { p0: String(x["late_minutes"]) }) : ""), p2: String(x["note"] ? ` — ${x["note"]}` : "") }), tone: x["status"] })),
-        ...((m.data ?? []) as Row[]).filter((x) => x["kind"] !== "in").map((x) => ({ at: x["at"], date: x["date"], text: `${MOVE_KIND[x["kind"]]} ${hm(x["at"])}${x["note"] ? ` — ${x["note"]}` : ""}` })),
-        ...((r.data ?? []) as Row[]).map((x) => ({ at: x["created_at"], date: x["req_date"], text: tr("w27.0669", { p0: String(KIND[x["kind"]]), p1: String(PICKUP_STATUS[x["status"]]), p2: String(x["pickup_name"]) }) })),
+        ...((d.data ?? []) as Row[]).map((x) => ({ at: x["first_in_at"] ?? x["date"] + "T00:00:00Z", date: x["date"], text: tr("w27.0667", { p0: String(dayStatusL(x["status"])), p1: String(x["status"] === "late" ? tr("w27.0668", { p0: String(x["late_minutes"]) }) : ""), p2: String(x["note"] ? ` — ${x["note"]}` : "") }), tone: x["status"] })),
+        ...((m.data ?? []) as Row[]).filter((x) => x["kind"] !== "in").map((x) => ({ at: x["at"], date: x["date"], text: `${moveKindL(x["kind"])} ${hmL(x["at"])}${x["note"] ? ` — ${x["note"]}` : ""}` })),
+        ...((r.data ?? []) as Row[]).map((x) => ({ at: x["created_at"], date: x["req_date"], text: tr("w27.0669", { p0: String(pickupKindL(x["kind"])), p1: String(pickupStatusL(x["status"])), p2: String(x["pickup_name"]) }) })),
       ];
       return ev.sort((a, b) => b.at.localeCompare(a.at));
     },
@@ -452,7 +454,7 @@ export function StudentTimeline({ studentId, days = 30 }: { studentId: string; d
   if (!q.data?.length) return <EmptyState title={tr("w27.0670", { p0: String(days) })} />;
   return (
     <ol className="max-h-[60vh] space-y-1 overflow-auto text-sm">
-      {q.data.map((e, i) => <li key={i} className="flex gap-3 rounded border px-3 py-1.5"><span className="w-24 shrink-0 text-muted-foreground">{e.date}</span><span>{e.tone ? <Pill s={e.tone} /> : null} {e.tone ? e.text.replace(DAY_STATUS[e.tone] ?? "", "") : e.text}</span></li>)}
+      {q.data.map((e, i) => <li key={i} className="flex gap-3 rounded border px-3 py-1.5"><span className="w-24 shrink-0 text-muted-foreground">{e.date}</span><span>{e.tone ? <Pill s={e.tone} /> : null} {e.tone ? e.text.replace(dayStatusL(e.tone), "") : e.text}</span></li>)}
     </ol>
   );
 }

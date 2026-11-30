@@ -21,7 +21,8 @@ import { anyPermission, workspacePages } from "@/lib/workspace-perms";
 import { SubstitutionsTab } from "@/components/schedule/substitutions-tab";
 import { SettingsTab } from "@/components/schedule/settings-tab";
 import { GeneratePanel } from "@/components/schedule/generate-panel";
-import { DAY_NAMES, slotLabel, todayISO, useCurrentTimetable, useDaySetup, useSlots, weekDates } from "@/lib/schedule";
+import { todayISO, useCurrentTimetable, useDaySetup, useSlots, weekDates } from "@/lib/schedule";
+import { dayNamesL, slotLabelL } from "@/i18n/ws27-labels";
 import { tr, useT } from "@/i18n";
 import { lazyT } from "@/i18n/ws27";
 
@@ -66,7 +67,7 @@ function ManagerTabs({ ctx }: { ctx: Ctx }) { useT();
 }
 
 function SlotCard({ s, show, sub, problem }: { s: Row; show: ("teacher" | "section")[]; sub?: Row | undefined; problem?: string | undefined }) { useT();
-  const l = slotLabel(s);
+  const l = slotLabelL(s);
   return (
     <div className={`rounded-md p-1.5 text-xs leading-5 ${problem ? "bg-destructive/10 ring-1 ring-destructive" : "bg-primary/10"} ${s["pinned"] ? "border-s-4 border-primary" : ""}`} data-testid="slot" data-pinned={s["pinned"] ? "1" : "0"}>
       <p className="font-semibold text-foreground">{s["pinned"] && <span aria-label={tr("w27.0032")} title={tr("w27.0033")}>📌 </span>}{l.subject}</p>
@@ -80,9 +81,9 @@ function SlotCard({ s, show, sub, problem }: { s: Row; show: ("teacher" | "secti
 }
 
 function Filter({ slots, value, onChange, sectionsOnly, withRooms, names }: { slots: Row[]; value: string; onChange: (v: string) => void; sectionsOnly?: boolean; withRooms?: boolean; names?: Map<string, string[]> | undefined }) { useT();
-  const rms = useMemo(() => [...new Map(slots.filter((s) => s["room_id"]).map((s) => [s["room_id"], slotLabel(s).room])).entries()], [slots]);
-  const secs = useMemo(() => [...new Map(slots.map((s) => [s["section_id"], slotLabel(s).section])).entries()], [slots]);
-  const tchs = useMemo(() => [...new Map(slots.map((s) => [s["teacher_id"], slotLabel(s).teacher])).entries()], [slots]);
+  const rms = useMemo(() => [...new Map(slots.filter((s) => s["room_id"]).map((s) => [s["room_id"], slotLabelL(s).room])).entries()], [slots]);
+  const secs = useMemo(() => [...new Map(slots.map((s) => [s["section_id"], slotLabelL(s).section])).entries()], [slots]);
+  const tchs = useMemo(() => [...new Map(slots.map((s) => [s["teacher_id"], slotLabelL(s).teacher])).entries()], [slots]);
   return (
     <select className={sel + " sm:w-72"} aria-label={tr("w27.0036")} value={value} onChange={(e) => onChange(e.target.value)}>
       <option value="">{tr("w27.0037")}</option>
@@ -95,7 +96,7 @@ function Filter({ slots, value, onChange, sectionsOnly, withRooms, names }: { sl
 function ScheduleExport({ rows, school, title, week, subBySlot, filters = [] }: { rows: Row[]; school: string; title: string; week?: string[]; subBySlot?: Map<string, Row>; filters?: string[] }) { useT();
   const sorted = [...rows].sort((a, b) => a["day"] - b["day"] || String(a["periods"]?.start_time ?? "").localeCompare(String(b["periods"]?.start_time ?? "")));
   return <ExportButtons title={title} school={school} filters={filters} headers={[tr("w27.0045"), tr("w27.0046"), tr("w27.0047"), tr("w27.0048"), tr("w27.0049"), tr("w27.0050"), tr("w27.0051"), tr("w27.0052"), tr("w27.0032")]}
-    rows={() => sorted.map((s) => { const l = slotLabel(s); const sub = week && subBySlot?.get(`${s["id"]}|${week[s["day"]]}`); return [DAY_NAMES[s["day"]], s["periods"]?.name ?? "", tr("w27.0053", { p0: String(s["periods"]?.start_time ?? "").slice(0, 5), p1: String(s["periods"]?.end_time ?? "").slice(0, 5) }), l.subject, l.section, l.teacher, sub ? (sub["teachers"]?.full_name ?? tr("w27.0054")) : "", l.room ?? "", s["pinned"] ? tr("w27.0055") : ""]; })} />;
+    rows={() => sorted.map((s) => { const l = slotLabelL(s); const sub = week && subBySlot?.get(`${s["id"]}|${week[s["day"]]}`); return [dayNamesL()[s["day"]], s["periods"]?.name ?? "", tr("w27.0053", { p0: String(s["periods"]?.start_time ?? "").slice(0, 5), p1: String(s["periods"]?.end_time ?? "").slice(0, 5) }), l.subject, l.section, l.teacher, sub ? (sub["teachers"]?.full_name ?? tr("w27.0054")) : "", l.room ?? "", s["pinned"] ? tr("w27.0055") : ""]; })} />;
 }
 /** day|period -> slots, so each grid cell is a lookup instead of a scan over every slot */
 export const byCell = (slots: Row[]) => { const m = new Map<string, Row[]>(); for (const s of slots) { const k = `${s["day"]}|${s["period_id"]}`; const l = m.get(k); l ? l.push(s) : m.set(k, [s]); } return m; };
@@ -157,7 +158,7 @@ function Manager({ ctx }: { ctx: Ctx }) { useT();
     if (error) return void toast.error(arabicError(error));
     toast.success(tr("w27.0069")); refresh();
   };
-  const filterLabel = !filter ? tr("w27.0037") : filter.startsWith("s:") ? tr("w27.0041", { p0: String(slotLabel(shown[0] ?? {}).section) }) : filter.startsWith("t:") ? tr("w27.0070", { p0: String(slotLabel(shown[0] ?? {}).teacher) }) : tr("w27.0071", { p0: String(slotLabel(shown[0] ?? {}).room) });
+  const filterLabel = !filter ? tr("w27.0037") : filter.startsWith("s:") ? tr("w27.0041", { p0: String(slotLabelL(shown[0] ?? {}).section) }) : filter.startsWith("t:") ? tr("w27.0070", { p0: String(slotLabelL(shown[0] ?? {}).teacher) }) : tr("w27.0071", { p0: String(slotLabelL(shown[0] ?? {}).room) });
   const problemBySlot = new Map((problems ?? []).filter((p) => p["slot_id"]).map((p) => [p["slot_id"], p["message"]]));
 
   return (
@@ -269,7 +270,7 @@ function Manager({ ctx }: { ctx: Ctx }) { useT();
                         )}
                       </div>
                     ))}
-                    {isDraft && can("edit") && <button aria-label={tr("w27.0117", { p0: String(DAY_NAMES[day]), p1: String(p["name"]) })} className="w-full rounded-md border border-dashed py-1 text-xs text-muted-foreground hover:bg-muted" onClick={() => setAdding({ day, period: p })}>+</button>}
+                    {isDraft && can("edit") && <button aria-label={tr("w27.0117", { p0: String(dayNamesL()[day]), p1: String(p["name"]) })} className="w-full rounded-md border border-dashed py-1 text-xs text-muted-foreground hover:bg-muted" onClick={() => setAdding({ day, period: p })}>+</button>}
                   </div>
                 );
               }}
@@ -300,7 +301,7 @@ function AddSlot({ ctx, tt, rooms, target, filter, onClose, onDone }: { ctx: Ctx
   return (
     <Dialog open={!!target} onOpenChange={(o) => !o && onClose()}>
       <DialogContent>
-        <DialogHeader><DialogTitle>{tr("w27.0118")} {target && DAY_NAMES[target.day]} — {target?.period["name"]}</DialogTitle></DialogHeader>
+        <DialogHeader><DialogTitle>{tr("w27.0118")} {target && dayNamesL()[target.day]} — {target?.period["name"]}</DialogTitle></DialogHeader>
         <form className="space-y-3" onSubmit={async (e) => {
           e.preventDefault();
           const a = opts.find((x) => `${x["course_id"]}|${x["teacher_id"]}` === pick);
@@ -431,7 +432,7 @@ function Viewer({ ctx, embedded }: { ctx: Ctx; embedded?: boolean }) { useT();
         <section className="mt-6 rounded-2xl border bg-card p-4">
           <h2 className="mb-2 font-bold">{tr("w27.0147")}</h2>
           <ul className="space-y-1 text-sm">
-            {myCover.map((x) => { const s = allSlots.get(x["slot_id"]); const l = s ? slotLabel(s) : null; return <li key={x["id"]}>{x["date"]} — {s?.["periods"]?.name} — {l?.subject} — {l?.section}</li>; })}
+            {myCover.map((x) => { const s = allSlots.get(x["slot_id"]); const l = s ? slotLabelL(s) : null; return <li key={x["id"]}>{x["date"]} — {s?.["periods"]?.name} — {l?.subject} — {l?.section}</li>; })}
           </ul>
           <p className="mt-2 text-xs text-muted-foreground">{tr("w27.0148")}</p>
         </section>

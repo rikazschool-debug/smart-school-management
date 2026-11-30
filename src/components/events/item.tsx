@@ -26,6 +26,7 @@ import {
   TPL_SOURCE, type Answers, type CoreLabels, type EvtItem, type Field, type Kind, type Session,
 } from "./shared";
 import { tr, useT } from "@/i18n";
+import { arrow } from "@/i18n/ws27";
 
 const sm = selectCls("", true);
 export const useEvtRefresh = () => {
@@ -255,7 +256,7 @@ export function ItemDetail({ id, app, openApp, onClose }: { id: string; app?: st
             {it.description && <p className="whitespace-pre-wrap text-sm">{it.description}</p>}
             {it.conditions && <div className="rounded-lg bg-muted p-3 text-sm"><b>{tr("w27.0897")}</b><p className="whitespace-pre-wrap">{it.conditions}</p></div>}
             <div><p className="mb-1 text-sm font-bold">{tr("w27.0823")}</p>
-              {it.session_list.length ? <ul className="space-y-1 text-sm">{it.session_list.map((s) => <li key={s.id}>{s.title ? `${s.title}: ` : ""}{fmtDT(s.starts_at)}{s.ends_at ? ` ← ${fmtDT(s.ends_at)}` : ""}</li>)}</ul> : <p className="text-sm text-muted-foreground">{tr("w27.0898")}</p>}</div>
+              {it.session_list.length ? <ul className="space-y-1 text-sm">{it.session_list.map((s) => <li key={s.id}>{s.title ? `${s.title}: ` : ""}{fmtDT(s.starts_at)}{s.ends_at ? ` ${arrow()} ${fmtDT(s.ends_at)}` : ""}</li>)}</ul> : <p className="text-sm text-muted-foreground">{tr("w27.0898")}</p>}</div>
           </div>
         ))}
         {tab === "apps" && <AppsTab item={it} status={statusF} setStatus={setStatusF} app={app} openApp={openApp} />}
@@ -283,7 +284,7 @@ export function LogList({ log }: { log: { action: string; at: string; by: string
           {typeof l.details["text"] === "string" && <span>{String(l.details["text"])}</span>}
           {typeof l.details["message"] === "string" && <span>{tr("w27.0902")} {String(l.details["message"])}</span>}
           {l.action === "notify" && <span className="text-xs">{l.details["status"] === "sent" ? tr("w27.0903") : tr("w27.0904")}</span>}
-          {l.action === "attend" && <span className="text-xs">{ATT[String(l.details["from"] ?? "")] ?? "—"} ← {ATT[String(l.details["to"] ?? "")] ?? tr("w27.0905")}</span>}
+          {l.action === "attend" && <span className="text-xs">{ATT[String(l.details["from"] ?? "")] ?? "—"} {arrow()} {ATT[String(l.details["to"] ?? "")] ?? tr("w27.0905")}</span>}
           {typeof l.details["user"] === "string" && <span>{String(l.details["user"])}</span>}
           {typeof l.details["student"] === "string" && <span>{String(l.details["student"])} · {l.details["decision"] === "approved" ? tr("w27.0906") : tr("w27.0538")}</span>}
         </li>

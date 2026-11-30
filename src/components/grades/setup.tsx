@@ -13,6 +13,7 @@ import { arabicError } from "@/lib/session";
 import { PERIOD_STATUS, PLAN_STATUS, contribution } from "./common";
 import { formatAcademicYear } from "@/lib/academic-year";
 import { tr, useT } from "@/i18n";
+import { arrow } from "@/i18n/ws27";
 
 const sel = selectCls("w-full");
 type Item = { name: string; max_score: string; weight: string; source: string };
@@ -177,7 +178,7 @@ export function PeriodsTab({ S, admin }: { S: string; admin: boolean }) { useT()
       {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} /> : !q.data?.length ? <EmptyState title={tr("w27.1284")} /> : (
         <div className="overflow-x-auto rounded-xl border bg-card"><table className="w-full text-sm"><thead className="bg-muted/50"><tr>{[tr("w27.1285"), tr("w27.1286"), tr("w27.1287"), tr("w27.1288"), tr("w27.0322"), tr("w27.1289"), tr("w27.0195"), ""].map((h) => <th key={h} className="px-3 py-2 text-start">{h}</th>)}</tr></thead>
           <tbody>{q.data.map((p) => <tr key={p["id"]} className="border-t">
-            <td className="px-3 py-2 font-medium">{p["name"]}</td><td className="px-3">{p["entry_start"]} ← {p["entry_end"]}</td><td className="px-3">{p["submit_by"] ?? "—"}</td><td className="px-3">{p["review_by"] ?? "—"}</td><td className="px-3">{p["approve_by"] ?? "—"}</td><td className="px-3">{p["publish_by"] ?? "—"}</td>
+            <td className="px-3 py-2 font-medium">{p["name"]}</td><td className="px-3">{p["entry_start"]} {arrow()} {p["entry_end"]}</td><td className="px-3">{p["submit_by"] ?? "—"}</td><td className="px-3">{p["review_by"] ?? "—"}</td><td className="px-3">{p["approve_by"] ?? "—"}</td><td className="px-3">{p["publish_by"] ?? "—"}</td>
             <td className="px-3">{PERIOD_STATUS[p["status"]]}{p["status_reason"] ? <div className="text-xs text-muted-foreground">{p["status_reason"]}</div> : null}</td>
             <td className="px-3">{admin && <div className="flex flex-wrap gap-1">
               <Button size="sm" variant="ghost" onClick={() => setF({ id: p["id"], name: p["name"], year_id: p["year_id"], term_id: p["term_id"] ?? "", entry_start: p["entry_start"], entry_end: p["entry_end"], submit_by: p["submit_by"] ?? "", review_by: p["review_by"] ?? "", approve_by: p["approve_by"] ?? "", publish_by: p["publish_by"] ?? "" })}>{tr("w27.0861")}</Button>

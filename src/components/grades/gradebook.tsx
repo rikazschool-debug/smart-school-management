@@ -11,6 +11,7 @@ import { ExportButtons } from "@/components/list-tools";
 import { arabicError } from "@/lib/session";
 import { CORR_STATUS, ENTRY_STATUS, GB_STATUS, GB_TONE } from "./common";
 import { tr, useT, localeOf } from "@/i18n";
+import { arrow } from "@/i18n/ws27";
 
 const Badge = ({ s }: { s: string }) => <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${GB_TONE[s] ?? "bg-muted"}`} data-testid="gb-status">{GB_STATUS[s] ?? s}</span>;
 
@@ -71,7 +72,7 @@ export function CorrectionsTab({ S, school, period, admin }: { S: string; school
       {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} /> : !q.data?.length ? <EmptyState title={tr("w27.1205")} /> : (
         <div className="overflow-x-auto rounded-xl border bg-card"><table className="w-full text-sm"><thead className="bg-muted/50"><tr>{[tr("w27.0048"), tr("w27.0172"), tr("w27.1194"), tr("w27.1206"), tr("w27.0558"), tr("w27.0195"), ""].map((h) => <th key={h} className="px-3 py-2 text-start">{h}</th>)}</tr></thead>
           <tbody>{q.data.map((r) => <tr key={r["id"]} className="border-t" data-testid="corr-row"><td className="px-3 py-2">{r["course_label"]}</td><td className="px-3">{r["student_name"]}</td><td className="px-3">{r["item_name"]}</td>
-            <td className="px-3">{v(r["old_status"], r["old_score"])} ← <b>{v(r["new_status"], r["new_score"])}</b></td><td className="px-3">{r["reason"]}{r["evidence"] ? <div className="text-xs text-muted-foreground">{r["evidence"]}</div> : null}</td>
+            <td className="px-3">{v(r["old_status"], r["old_score"])} {arrow()} <b>{v(r["new_status"], r["new_score"])}</b></td><td className="px-3">{r["reason"]}{r["evidence"] ? <div className="text-xs text-muted-foreground">{r["evidence"]}</div> : null}</td>
             <td className="px-3">{CORR_STATUS[r["status"]]}{r["decision_note"] ? <div className="text-xs text-muted-foreground">{r["decision_note"]}</div> : null}</td>
             <td className="px-3">{admin && r["status"] === "pending" && <div className="flex gap-1"><Button size="sm" disabled={busy === r["id"]} onClick={() => decide(r, true)}>{tr("w27.0389")}</Button><Button size="sm" variant="outline" disabled={busy === r["id"]} onClick={() => decide(r, false)}>{tr("w27.0538")}</Button></div>}</td></tr>)}</tbody></table></div>
       )}

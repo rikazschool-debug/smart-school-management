@@ -202,7 +202,7 @@ export function GradebookView({ id, school, onBack }: { id: string; school: stri
 
   return (
     <div className="space-y-4">
-      <Button variant="ghost" size="sm" onClick={async () => { if (!dirty.size || (await ask(tr("w27.1320"), { destructive: true }))) onBack(); }}><ArrowRight className="size-4" />{tr("w27.1321")}</Button>
+      <Button variant="ghost" size="sm" onClick={async () => { if (!dirty.size || (await ask(tr("w27.1320"), { destructive: true }))) onBack(); }}><ArrowRight className="size-4 ltr:rotate-180" />{tr("w27.1321")}</Button>
       <Section title={g["course_label"]} desc={tr("w27.1322", { p0: String(period["name"]), p1: String(period["entry_start"]), p2: String(period["entry_end"]), p3: String(plan["name"]), p4: String(plan["version"]), p5: String(plan["total"]) })} action={<Badge s={g["status"]} />}>
         <div className="mb-3 grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-lg border bg-card p-2"><div className="text-xs text-muted-foreground">{tr("w27.1323")}</div><b data-testid="completion">{cellsTotal ? Math.round((1000 * filled) / cellsTotal) / 10 : 0}%</b> <span className="text-xs text-muted-foreground">({filled} {tr("w27.0619")} {cellsTotal} {tr("w27.1324")}</span></div>

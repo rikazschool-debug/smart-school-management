@@ -12,6 +12,8 @@ import { ask, askText } from "@/components/confirm";
 import { riyadhToday } from "@/components/admin/shared";
 import { arabicError } from "@/lib/session";
 import { tr, useT, localeOf } from "@/i18n";
+import { localeArSA } from "@/i18n/ws27-labels";
+import { arrow } from "@/i18n/ws27";
 import { lazyT } from "@/i18n/ws27";
 
 // Lesson attendance (lesson_attendance): draft = everyone present → teacher marks → approves. All rules live in la_* RPCs.
@@ -220,7 +222,7 @@ function Session({ id, onClose, staff }: { id: string; onClose: () => void; staf
               <h3 className="text-lg font-bold">{d.subject} — {d.section}</h3>
               <p className="text-sm text-muted-foreground">{d.period} · {d.date} · {d.teacher}</p>
               {d.exception_reason && <p className="text-xs text-destructive">{tr("w27.0444")} {d.exception_reason}</p>}
-              <p className="mt-1 text-sm"><StatusBadge s={d.status} />{d.approved_at && <span className="ms-2 text-xs text-muted-foreground">{tr("w27.0445")} {d.approved_by ?? tr("w27.0050")} {new Date(d.approved_at).toLocaleTimeString(localeOf(), { hour: "2-digit", minute: "2-digit" })}</span>}</p>
+              <p className="mt-1 text-sm"><StatusBadge s={d.status} />{d.approved_at && <span className="ms-2 text-xs text-muted-foreground">{tr("w27.0445")} {d.approved_by ?? tr("w27.0050")} {new Date(d.approved_at).toLocaleTimeString(localeArSA(), { hour: "2-digit", minute: "2-digit" })}</span>}</p>
             </div>
             <Button size="sm" variant="ghost" onClick={onClose} aria-label={tr("w27.0227")}><X className="size-4" /></Button>
           </div>
@@ -230,7 +232,7 @@ function Session({ id, onClose, staff }: { id: string; onClose: () => void; staf
               {d.marks.map((m) => (
                 <li key={m.student_id} className="flex flex-wrap items-center justify-between gap-2 p-2" data-testid="mark">
                   <span className="font-medium">{m.name}
-                    {m.gate_in ? <span className={`block text-xs ${m.gate_after ? "text-destructive" : "text-muted-foreground"}`}>{tr("w27.0449")} {new Date(m.gate_in).toLocaleTimeString(localeOf(), { hour: "2-digit", minute: "2-digit" })}{m.gate_by ? tr("w27.0450", { p0: String(m.gate_by) }) : tr("w27.0451")}{m.gate_after ? tr("w27.0452") : ""}</span> : null}
+                    {m.gate_in ? <span className={`block text-xs ${m.gate_after ? "text-destructive" : "text-muted-foreground"}`}>{tr("w27.0449")} {new Date(m.gate_in).toLocaleTimeString(localeArSA(), { hour: "2-digit", minute: "2-digit" })}{m.gate_by ? tr("w27.0450", { p0: String(m.gate_by) }) : tr("w27.0451")}{m.gate_after ? tr("w27.0452") : ""}</span> : null}
                     {m.gate_in && marks[m.student_id] === "absent" && <span className="block text-xs font-semibold text-destructive">{tr("w27.0408")}</span>}
                     {m.day_note && <span className="block text-xs text-muted-foreground">{m.day_note}</span>}
                     {staff && d.status === "approved" && d.date === riyadhToday() && (
@@ -266,9 +268,9 @@ function Session({ id, onClose, staff }: { id: string; onClose: () => void; staf
               <ul className="mt-2 space-y-1">
                 {d.events.map((e, i) => (
                   <li key={i} className="rounded-md bg-muted/50 p-2">
-                    <b>{ACT[e.action] ?? e.action}</b> — {e.by ?? "—"} · {new Date(e.at).toLocaleString(localeOf())}
+                    <b>{ACT[e.action] ?? e.action}</b> — {e.by ?? "—"} · {new Date(e.at).toLocaleString(localeArSA())}
                     {e.reason && <span className="block">{tr("w27.0460")} {e.reason}</span>}
-                    {e.action === "correct" && e.changes.map((c, j) => <span key={j} className="block text-xs">{d.marks.find((m) => m.student_id === c.student_id)?.name}: {ST[c.from as Status]?.label} ← {ST[c.to as Status]?.label}</span>)}
+                    {e.action === "correct" && e.changes.map((c, j) => <span key={j} className="block text-xs">{d.marks.find((m) => m.student_id === c.student_id)?.name}: {ST[c.from as Status]?.label} {arrow()} {ST[c.to as Status]?.label}</span>)}
                   </li>
                 ))}
               </ul>

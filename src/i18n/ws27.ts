@@ -1,4 +1,4 @@
-import { registerDict, type Dict } from "./core";
+import { isRtlLang, registerDict, type Dict } from "./core";
 
 /** Web batch ws/27: attendance, schedule, grades and events. Registered by one line in dict.ts. */
 export const ar27: Dict = {
@@ -1656,6 +1656,9 @@ export const ar27: Dict = {
  "w27.1652": "بديل متاح بلا تعارض —",
  "w27.1653": " (نفس القسم)",
  "w27.1654": "سبب/ملاحظة",
+ "w27.1658": "الحصة",
+ "w27.1656": "أسبوعي",
+ "w27.1657": "يومي",
  "w27.1655": "نشر التبديل"
 };
 
@@ -3314,7 +3317,10 @@ export const en27: Dict = {
  "w27.1652": "Available substitute with no conflict —",
  "w27.1653": " (same department)",
  "w27.1654": "Reason/note",
- "w27.1655": "Publish substitution"
+ "w27.1655": "Publish substitution",
+ "w27.1656": "Weekly",
+ "w27.1657": "Daily",
+ "w27.1658": "Period"
 };
 
 registerDict("ar", ar27);
@@ -3335,3 +3341,6 @@ export function lazyT<T extends object>(f: () => T): T {
     },
   });
 }
+
+/** Direction-aware "from to" arrow (the Arabic text used a left arrow). */
+export const arrow = () => (isRtlLang() ? "\u2190" : "\u2192");

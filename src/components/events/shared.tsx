@@ -1,8 +1,8 @@
 // Events (evt_*): every rule lives in SQL RPCs; these are display mirrors only.
 import { useQuery } from "@tanstack/react-query";
 import { rpc } from "@/components/hr/shared";
-import { Pill } from "@/components/admin/shared";
-import { tr, localeOf } from "@/i18n";
+import { Pill, EXEC_STATUS, MEETING_STATUS, TASK_STATUS, dayName as adminDayName } from "@/components/admin/shared";
+import { tr, localeOf, getLang } from "@/i18n";
 import { lazyT } from "@/i18n/ws27";
 
 export type Kind = "trip" | "general" | "course";
@@ -118,3 +118,15 @@ export const newClientKey = () => (typeof crypto !== "undefined" && "randomUUID"
 
 export const ACCEPT: Record<string, string> = lazyT(() => ({ pdf: "PDF", image: tr("w27.1134"), doc: "Word", sheet: "Excel" }));
 export const ACCEPT_MIME: Record<string, string> = { pdf: "application/pdf", image: "image/png,image/jpeg,image/webp", doc: ".docx", sheet: ".xlsx" };
+
+// ws/27: locale adapters over the shared admin status maps. ar delegates to the
+// originals unchanged; only the English output is new.
+const EN_EXEC_STATUS: Record<string, string> = { pending: "Not documented", done: "Carried out", not_done: "Could not be carried out" };
+const EN_MEETING_STATUS: Record<string, string> = { draft: "Draft", scheduled: "Scheduled", cancelled: "Cancelled", held: "Held" };
+const EN_TASK_STATUS: Record<string, string> = { new: "New", in_progress: "In progress", awaiting_confirmation: "Awaiting confirmation", done: "Done", returned: "Returned for completion", cancelled: "Cancelled" };
+export const execStatusL = (s: string) => (getLang() === "ar" ? EXEC_STATUS[s] ?? s : EN_EXEC_STATUS[s] ?? EXEC_STATUS[s] ?? s);
+export const meetingStatusL = (s: string) => (getLang() === "ar" ? MEETING_STATUS[s] ?? s : EN_MEETING_STATUS[s] ?? MEETING_STATUS[s] ?? s);
+export const taskStatusL = (s: string) => (getLang() === "ar" ? TASK_STATUS[s] ?? s : EN_TASK_STATUS[s] ?? TASK_STATUS[s] ?? s);
+const EN_DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+/** Weekday name for a yyyy-mm-dd string; ar delegates to the shared dayName(). */
+export const dayNameL = (d: string) => (getLang() === "ar" ? adminDayName(d) : EN_DAY_NAMES[new Date(d + "T00:00:00Z").getUTCDay()]!);

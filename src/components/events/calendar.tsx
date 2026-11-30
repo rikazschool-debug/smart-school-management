@@ -7,9 +7,10 @@ import { ExportButtons } from "@/components/list-tools";
 import { Button } from "@/components/ui/button";
 import { selectCls } from "@/components/ui/native-select";
 import { rpc } from "@/components/hr/shared";
-import { EXEC_STATUS, MEETING_STATUS, Pill, TASK_STATUS, dayName, hm, riyadhToday } from "@/components/admin/shared";
+import { Pill, hm, riyadhToday } from "@/components/admin/shared";
 import { arabicError } from "@/lib/session";
 import type { Kind } from "@/components/events/shared";
+import { dayNameL, execStatusL, meetingStatusL, taskStatusL } from "@/components/events/shared";
 import { tr, useT, localeOf } from "@/i18n";
 import { lazyT } from "@/i18n/ws27";
 
@@ -35,7 +36,7 @@ export const CAL_KIND: Record<CalKind, { label: string; cls: string; tone: "mute
 const EVT_KINDS: CalKind[] = ["trip", "general", "course"];
 const ADM_KINDS: CalKind[] = ["task", "decision", "duty", "meeting"];
 const EVT_STATUS: Record<string, string> = lazyT(() => ({ draft: tr("w27.0064"), published: tr("w27.0198"), completed: tr("w27.0199"), cancelled: tr("w27.0200") }));
-const statusLabel = (r: CalItem) => (r.kind === "duty" ? EXEC_STATUS[r.status] : r.kind === "meeting" ? MEETING_STATUS[r.status] : ADM_KINDS.includes(r.kind) ? TASK_STATUS[r.status] : EVT_STATUS[r.status]) ?? r.status;
+const statusLabel = (r: CalItem) => (r.kind === "duty" ? execStatusL(r.status) : r.kind === "meeting" ? meetingStatusL(r.status) : ADM_KINDS.includes(r.kind) ? taskStatusL(r.status) : EVT_STATUS[r.status]) ?? r.status;
 const riyadh = (iso: string) => {
   const d = new Date(Date.parse(iso) + 3 * 3600e3).toISOString();
   return { day: d.slice(0, 10), time: d.slice(11, 16) };
@@ -86,9 +87,9 @@ export function UnifiedCalendar({ org, evtSchool, showEvents, personalSchools, s
   return (
     <div className="rounded-2xl border bg-card p-3" aria-label={tr("w27.0715")}>
       <div className="mb-2 flex flex-wrap items-center gap-2">
-        <Button size="icon" variant="ghost" aria-label={tr("w27.0716")} onClick={() => shift(-1)}><ChevronRight className="size-4" /></Button>
+        <Button size="icon" variant="ghost" aria-label={tr("w27.0716")} onClick={() => shift(-1)}><ChevronRight className="size-4 ltr:rotate-180" /></Button>
         <b className="min-w-36 text-center">{new Date(first + "T12:00:00Z").toLocaleDateString(localeOf(undefined, true), { month: "long", year: "numeric" })}</b>
-        <Button size="icon" variant="ghost" aria-label={tr("w27.0717")} onClick={() => shift(1)}><ChevronLeft className="size-4" /></Button>
+        <Button size="icon" variant="ghost" aria-label={tr("w27.0717")} onClick={() => shift(1)}><ChevronLeft className="size-4 ltr:rotate-180" /></Button>
         <Button size="sm" variant="outline" onClick={() => { setMonth(today.slice(0, 7)); setSel(null); }}>{tr("w27.0045")}</Button>
         <select aria-label={tr("w27.0718")} className={selectCls("", true)} value={kind} onChange={(e) => setKind(e.target.value as typeof kind)}>
           <option value="">{tr("w27.0221")}</option>
@@ -96,7 +97,7 @@ export function UnifiedCalendar({ org, evtSchool, showEvents, personalSchools, s
           {kinds.map((k) => <option key={k} value={k}>{CAL_KIND[k].label}</option>)}
         </select>
         <div className="ms-auto"><ExportButtons title={tr("w27.0715")} {...(schoolName ? { school: schoolName } : {})} headers={[tr("w27.0416"), tr("w27.0045"), tr("w27.0208"), tr("w27.0721"), tr("w27.0047"), tr("w27.0195")]} filters={[`${first} — ${last}`]}
-          rows={() => items.map((r) => [r.day, dayName(r.day), CAL_KIND[r.kind].label, r.title, r.start ? `${r.start}${r.end ? `–${r.end}` : ""}` : "", statusLabel(r)])} /></div>
+          rows={() => items.map((r) => [r.day, dayNameL(r.day), CAL_KIND[r.kind].label, r.title, r.start ? `${r.start}${r.end ? `–${r.end}` : ""}` : "", statusLabel(r)])} /></div>
       </div>
       <div className="mb-2 flex flex-wrap gap-2 text-[11px]">{kinds.map((k) => <span key={k} className={`rounded px-1.5 py-0.5 ${CAL_KIND[k].cls}`}>{CAL_KIND[k].label}</span>)}</div>
       {loading ? <LoadingState /> : (
@@ -140,7 +141,7 @@ function AdminDetails({ item, onClose }: { item: CalItem; onClose: () => void })
   });
   const x = d.data ?? {};
   const rows: [string, ReactNode][] = [
-    [tr("w27.0208"), CAL_KIND[item.kind].label], [tr("w27.0416"), `${dayName(item.day)} ${item.day}`],
+    [tr("w27.0208"), CAL_KIND[item.kind].label], [tr("w27.0416"), `${dayNameL(item.day)} ${item.day}`],
     ...(item.start ? [[tr("w27.0047"), `${item.start}${item.end ? ` – ${item.end}` : ""}`] as [string, string]] : []),
     [tr("w27.0195"), statusLabel(item)],
   ];

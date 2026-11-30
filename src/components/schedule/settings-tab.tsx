@@ -10,11 +10,13 @@ import { Label } from "@/components/ui/label";
 import { selectCls } from "@/components/ui/native-select";
 import { ask } from "@/components/confirm";
 import { arabicError, type AppContext } from "@/lib/session";
-import { DAY_NAMES, useDaySetup } from "@/lib/schedule";
+import { useDaySetup } from "@/lib/schedule";
 import { UNAV_KIND } from "@/lib/timetable-model";
 import { useSchoolPerms } from "@/lib/school-perms";
 import { anyPermission } from "@/lib/workspace-perms";
+import { dayNamesL, unavKindL } from "@/i18n/ws27-labels";
 import { tr, useT } from "@/i18n";
+import { arrow } from "@/i18n/ws27";
 
 type Ctx = AppContext & { schoolId: string };
 const sel = selectCls("w-full");
@@ -98,7 +100,7 @@ function DayAndRooms({ S, dayView, dayEdit, roomsView, roomsEdit }: { S: string;
       {dayView && <fieldset disabled={!dayEdit}><Group title={tr("w27.1527")} hint={tr("w27.1528", { p0: String(d.studyDays.length), p1: String(d.periods.filter((x) => x["kind"] === "lesson").length) })} open>
         <h3 className="mb-2 text-sm font-semibold">{tr("w27.0304")}</h3>
         <div className="mb-4 flex flex-wrap gap-2">
-          {DAY_NAMES.map((n, i) => {
+          {dayNamesL().map((n, i) => {
             const on = d.studyDays.includes(i);
             return <Button key={i} size="sm" variant={on ? "default" : "outline"} aria-pressed={on} onClick={() => {
               const days = on ? d.studyDays.filter((x) => x !== i) : [...d.studyDays, i].sort();
@@ -117,12 +119,12 @@ function DayAndRooms({ S, dayView, dayEdit, roomsView, roomsEdit }: { S: string;
                 <span className="flex flex-wrap items-center gap-1">
                   {x["kind"] === "lesson" && d.studyDays.map((dd) => {
                     const on = !pd || pd.includes(dd);
-                    return <button key={dd} type="button" aria-pressed={on} aria-label={tr("w27.1533", { p0: String(x["name"]), p1: String(DAY_NAMES[dd]) })} className={`rounded border px-1.5 py-0.5 text-[11px] ${on ? "bg-primary/10 font-semibold" : "text-muted-foreground line-through"}`}
+                    return <button key={dd} type="button" aria-pressed={on} aria-label={tr("w27.1533", { p0: String(x["name"]), p1: String(dayNamesL()[dd]) })} className={`rounded border px-1.5 py-0.5 text-[11px] ${on ? "bg-primary/10 font-semibold" : "text-muted-foreground line-through"}`}
                       onClick={() => {
                         const cur = pd ?? d.studyDays;
                         const next = on ? cur.filter((z) => z !== dd) : [...cur, dd].sort();
                         run(db.from("periods").update({ days: next.length === d.studyDays.length && d.studyDays.every((z) => next.includes(z)) ? null : next }).eq("id", x["id"]), tr("w27.1534"));
-                      }}>{DAY_NAMES[dd]}</button>;
+                      }}>{dayNamesL()[dd]}</button>;
                   })}
                   <Button size="sm" variant="ghost" onClick={async () => { if (await ask(tr("w27.1535", { p0: String(x["name"]) }))) run(db.from("periods").delete().eq("id", x["id"]), tr("w27.1536")); }}>{tr("w27.0116")}</Button>
                 </span>
@@ -224,7 +226,7 @@ function CourseReqs({ S, year, term }: { S: string; year: string; term: string }
                   <td className="p-1.5"><span className="flex flex-wrap gap-0.5">{(setup.data?.studyDays ?? []).map((d) => {
                     const pr = (c["day_prefs"] as number[] | null) ?? [];
                     const on = pr.includes(d);
-                    return <button key={d} type="button" aria-pressed={on} className={`rounded border px-1 text-[10px] ${on ? "bg-primary/10 font-semibold" : "text-muted-foreground"}`} onClick={() => { const n = on ? pr.filter((x) => x !== d) : [...pr, d].sort(); save(c["id"], { day_prefs: n.length ? n : null }); }}>{DAY_NAMES[d]!.slice(0, 3)}</button>;
+                    return <button key={d} type="button" aria-pressed={on} className={`rounded border px-1 text-[10px] ${on ? "bg-primary/10 font-semibold" : "text-muted-foreground"}`} onClick={() => { const n = on ? pr.filter((x) => x !== d) : [...pr, d].sort(); save(c["id"], { day_prefs: n.length ? n : null }); }}>{dayNamesL()[d]!.slice(0, 3)}</button>;
                   })}</span></td>
                 </tr>
               ))}
@@ -377,8 +379,8 @@ function Availability({ S }: { S: string }) { useT();
         toast.success(tr("w27.1606")); refresh();
       }}>
         <select className={sel} aria-label={tr("w27.1607")} value={f.teacher} onChange={(e) => setF({ ...f, teacher: e.target.value })}><option value="">{tr("w27.1608")}</option>{teachers.data?.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}</select>
-        <select className={sel} aria-label={tr("w27.1609")} value={f.kind} onChange={(e) => setF({ ...f, kind: e.target.value })}>{(Object.keys(UNAV_KIND) as (keyof typeof UNAV_KIND)[]).map((k) => <option key={k} value={k}>{UNAV_KIND[k]}</option>)}</select>
-        <select className={sel} aria-label={tr("w27.1610")} value={f.day} onChange={(e) => setF({ ...f, day: e.target.value })}><option value="">{f.kind === "day" || f.kind === "period" ? tr("w27.1611") : tr("w27.1612")}</option>{setup.data?.studyDays.map((d) => <option key={d} value={d}>{DAY_NAMES[d]}</option>)}</select>
+        <select className={sel} aria-label={tr("w27.1609")} value={f.kind} onChange={(e) => setF({ ...f, kind: e.target.value })}>{(Object.keys(UNAV_KIND) as (keyof typeof UNAV_KIND)[]).map((k) => <option key={k} value={k}>{unavKindL(k)}</option>)}</select>
+        <select className={sel} aria-label={tr("w27.1610")} value={f.day} onChange={(e) => setF({ ...f, day: e.target.value })}><option value="">{f.kind === "day" || f.kind === "period" ? tr("w27.1611") : tr("w27.1612")}</option>{setup.data?.studyDays.map((d) => <option key={d} value={d}>{dayNamesL()[d]}</option>)}</select>
         {f.kind === "period" ? <select className={sel} aria-label={tr("w27.1613")} value={f.period} onChange={(e) => setF({ ...f, period: e.target.value })}><option value="">{tr("w27.1614")}</option>{lessons.map((p) => <option key={p["id"]} value={p["id"]}>{p["name"]}</option>)}</select> : <span />}
         <select className={sel} aria-label={tr("w27.1615")} value={f.hard} onChange={(e) => setF({ ...f, hard: e.target.value })}><option value="1">{tr("w27.1616")}</option><option value="0">{tr("w27.1617")}</option></select>
         <div className="flex items-center gap-1 text-xs"><span>{tr("w27.0619")}</span><Input type="date" aria-label={tr("w27.1618")} min={today} value={f.from} onChange={(e) => setF({ ...f, from: e.target.value })} /></div>
@@ -391,9 +393,9 @@ function Availability({ S }: { S: string }) { useT();
         {rows.map((u) => (
           <li key={u["id"]} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-1.5" data-testid="unav-row">
             <span>
-              <b>{u["teachers"]?.full_name}</b> — {UNAV_KIND[u["kind"] as keyof typeof UNAV_KIND] ?? u["kind"]}{u["kind"] === "period" && ` (${u["periods"]?.name})`} — {u["day"] == null ? tr("w27.1612") : DAY_NAMES[u["day"]]}
+              <b>{u["teachers"]?.full_name}</b> — {unavKindL(u["kind"])}{u["kind"] === "period" && ` (${u["periods"]?.name})`} — {u["day"] == null ? tr("w27.1612") : dayNamesL()[u["day"]]}
               <span className={`ms-2 rounded px-1.5 text-[11px] ${u["hard"] ? "bg-destructive/10 text-destructive" : "bg-muted"}`}>{u["hard"] ? tr("w27.1625") : tr("w27.1626")}</span>
-              {(u["valid_from"] || u["valid_to"]) && <span className="ms-2 text-xs text-muted-foreground">{u["valid_from"] ?? "…"} ← {u["valid_to"] ?? "…"}</span>}
+              {(u["valid_from"] || u["valid_to"]) && <span className="ms-2 text-xs text-muted-foreground">{u["valid_from"] ?? "…"} {arrow()} {u["valid_to"] ?? "…"}</span>}
               {u["reason"] && <span className="ms-2 text-xs text-muted-foreground">— {u["reason"]}</span>}
               {u["valid_to"] && u["valid_to"] < today && <span className="ms-2 text-xs">{tr("w27.1627")}</span>}
             </span>
