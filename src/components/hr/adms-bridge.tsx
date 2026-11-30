@@ -50,7 +50,7 @@ export function AdmsBridge({ org }: { org: string }) {
     mutationFn: () => syncFn({ data: { org } }),
     onSuccess: (r) => {
       if (r.ok) toast.success(t("hr.adm.syncApplied", { n: r.items }));
-      else toast.error(SYNC_MSG[r.code] ? t(SYNC_MSG[r.code]) : t("hr.adm.syncFailed", { code: r.code }));
+      else toast.error(SYNC_MSG[r.code] ? t(SYNC_MSG[r.code]!) : t("hr.adm.syncFailed", { code: r.code }));
       inv();
     },
     onError: err,
@@ -150,7 +150,7 @@ export function AdmsBridge({ org }: { org: string }) {
           <dt className="inline text-muted-foreground">{t("hr.adm.lastSync")}</dt>
           <dd className="inline">
             {o.last_sync_at
-              ? t("hr.adm.syncDetail", { time: dtm(o.last_sync_at), n: o.last_sync_items ?? 0, cursor: o.cursor })
+              ? t("hr.adm.syncDetail", { time: dtm(o.last_sync_at), n: o.last_sync_items ?? 0, cursor: o.cursor ?? "" })
               : "—"}
           </dd>
         </div>

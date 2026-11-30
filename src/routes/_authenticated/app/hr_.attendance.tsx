@@ -368,7 +368,7 @@ function SchoolSites({ org }: { org: string }) {
       <ul className="mt-2 space-y-2 text-sm">{(q.data ?? []).map((s) => (
         <li key={s.school_id} className="rounded-lg bg-secondary/40 p-2">
           <div className="flex flex-wrap items-center gap-2"><span className="flex-1 font-semibold">{s.school}</span>
-            <span className="text-xs text-muted-foreground">{s.lat == null ? t("hr.atb.siteUnset") : <>{t("hr.atb.siteLine", { r: s.radius_m, a: s.max_accuracy_m })} · <bdi dir="ltr">{s.lat.toFixed(5)}, {s.lng!.toFixed(5)}</bdi></>}</span>
+            <span className="text-xs text-muted-foreground">{s.lat == null ? t("hr.atb.siteUnset") : <>{t("hr.atb.siteLine", { r: s.radius_m ?? 0, a: s.max_accuracy_m ?? 0 })} · <bdi dir="ltr">{s.lat.toFixed(5)}, {s.lng!.toFixed(5)}</bdi></>}</span>
             <Button size="sm" variant="outline" onClick={() => setEd({ id: s.school_id, lat: s.lat?.toString() ?? "", lng: s.lng?.toString() ?? "", r: String(s.radius_m ?? 150), a: String(s.max_accuracy_m ?? 50) })}>{s.lat == null ? t("hr.atb.setLocation") : t("hr.c.edit")}</Button></div>
           {ed?.id === s.school_id && (
             <form className="mt-2 grid gap-2 sm:grid-cols-5 sm:items-end" onSubmit={(e) => { e.preventDefault(); if (!save.isPending) save.mutate(); }}>

@@ -117,9 +117,9 @@ function UploadMissing({ org, r, types }: { org: string; r: DocRow; types: DocTy
   const t = useT();
   const [open, setOpen] = useState(false);
   const qc = useQueryClient();
-  const t = types.find((x) => x.id === r.type_id);
-  if (!t) return null;
-  return open ? <DocUploadForm org={org} type={t} employeeId={r.employee_id} onDone={() => { setOpen(false); qc.invalidateQueries({ queryKey: ["hr-docs"] }); }} onCancel={() => setOpen(false)} />
+  const dt = types.find((x) => x.id === r.type_id);
+  if (!dt) return null;
+  return open ? <DocUploadForm org={org} type={dt} employeeId={r.employee_id} onDone={() => { setOpen(false); qc.invalidateQueries({ queryKey: ["hr-docs"] }); }} onCancel={() => setOpen(false)} />
     : <Button size="sm" variant="outline" className="mt-auto self-start" onClick={() => setOpen(true)}><Upload className="size-4" />{t("hr.doc.upload")}</Button>;
 }
 
@@ -128,7 +128,7 @@ function NewUpload({ org, types, onClose }: { org: string; types: DocType[]; onC
   const qc = useQueryClient();
   const [emp, setEmp] = useState(""); const [type, setType] = useState("");
   const emps = useQuery({ queryKey: ["hr-emps-docs", org], queryFn: () => rpc<HrEmp[]>("hr_employee_list", { _org: org }) });
-  const t = types.find((x) => x.id === type);
+  const dt = types.find((x) => x.id === type);
   return (
     <Section title={t("hr.doc.newUploadTitle")}>
       <div className="grid gap-2 sm:grid-cols-2">
@@ -136,7 +136,7 @@ function NewUpload({ org, types, onClose }: { org: string; types: DocType[]; onC
         <div><Label htmlFor="nu-t">{t("hr.doc.docType")}</Label><select id="nu-t" className={selectCls("w-full")} value={type} onChange={(e) => setType(e.target.value)}><option value="">{t("hr.doc.pick")}</option>{types.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select></div>
       </div>
       {emps.isError && <p className="mt-2 text-sm text-muted-foreground">{t("hr.doc.noEmpList")}</p>}
-      {emp && t ? <div className="mt-3"><DocUploadForm org={org} type={t} employeeId={emp} onDone={() => { qc.invalidateQueries({ queryKey: ["hr-docs"] }); onClose(); }} onCancel={onClose} /></div>
+      {emp && dt ? <div className="mt-3"><DocUploadForm org={org} type={dt} employeeId={emp} onDone={() => { qc.invalidateQueries({ queryKey: ["hr-docs"] }); onClose(); }} onCancel={onClose} /></div>
         : <Button className="mt-3" size="sm" variant="ghost" onClick={onClose}>{t("hr.c.close")}</Button>}
     </Section>
   );

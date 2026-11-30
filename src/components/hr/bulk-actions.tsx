@@ -23,7 +23,7 @@ export function HrBulkActions({ org, m, ids, archived, onDone }: { org: string; 
   const a = acts.includes(act) ? act : acts[0]!;
   const run = async (): Promise<void> => {
     if (a === "transfer" && !school) { toast.error(t("hr.bulk.needBranch")); return; }
-    const reason = await askText(t("hr.bulk.reasonTitle", { action: t(LABEL[a]), n: ids.length }) + (a === "archive" ? t("hr.bulk.archiveNote") : ""), { required: true, ok: t("hr.bulk.run") });
+    const reason = await askText(t("hr.bulk.reasonTitle", { action: t(LABEL[a]!), n: ids.length }) + (a === "archive" ? t("hr.bulk.archiveNote") : ""), { required: true, ok: t("hr.bulk.run") });
     if (!reason) return;
     setBusy(true);
     try {
@@ -35,7 +35,7 @@ export function HrBulkActions({ org, m, ids, archived, onDone }: { org: string; 
   };
   return (
     <>
-      <select aria-label={t("hr.bulk.actionAria")} className={selectCls("w-auto")} value={a} onChange={(e) => setAct(e.target.value)}>{acts.map((k) => <option key={k} value={k}>{t(LABEL[k])}</option>)}</select>
+      <select aria-label={t("hr.bulk.actionAria")} className={selectCls("w-auto")} value={a} onChange={(e) => setAct(e.target.value)}>{acts.map((k) => <option key={k} value={k}>{t(LABEL[k]!)}</option>)}</select>
       {a === "transfer" && <>
         <select aria-label={t("hr.bulk.newBranch")} className={selectCls("w-auto")} value={school} onChange={(e) => setSchool(e.target.value)}><option value="">{t("hr.bulk.pickBranch")}</option>{m.schools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
         <Input type="date" aria-label={t("hr.bulk.transferDate")} className="w-40" value={date} onChange={(e) => setDate(e.target.value)} title={t("hr.bulk.transferDateTitle")} />
