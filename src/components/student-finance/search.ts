@@ -12,4 +12,4 @@ export function useStudentSearch(schoolId: string) {
     return t.split(/\s+/).every((w) => hay.includes(w)) || hay.includes(t);
   };
 }
-export const SEARCH_HINT = "بحث باسم الطالب أو ولي الأمر أو الهوية أو الجوال";
+export const SEARCH_HINT_KEY = "sf.532";
