@@ -14,3 +14,4 @@ import "./ws18";
 registerDict("ar", ar19); registerDict("en", en19);
 import "./ws21";
 import "./ws23";
+import "./ws24";

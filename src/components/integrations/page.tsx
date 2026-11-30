@@ -3,11 +3,12 @@ import { LayoutDashboard, KeyRound, Boxes, ScrollText, Webhook, Inbox, Compass, 
 import { KeysTab } from "./keys";
 import { ResourcesTab } from "./resources";
 import { DocsTab, ExplorerTab, InboxTab, LogsTab, OverviewTab, WebhooksTab } from "./panels";
+import { tr } from "@/i18n";
 
 export type IntTab = "overview" | "keys" | "resources" | "logs" | "webhooks" | "inbox" | "explorer" | "docs";
 export const INT_TABS: { k: IntTab; l: string; i: LucideIcon }[] = [
-  { k: "overview", i: LayoutDashboard, l: "نظرة عامة" }, { k: "keys", i: KeyRound, l: "المفاتيح والأنظمة" }, { k: "resources", i: Boxes, l: "إدارة موارد API" }, { k: "logs", i: ScrollText, l: "سجل الطلبات" }, { k: "webhooks", i: Webhook, l: "إشعارات Webhooks" },
-  { k: "inbox", i: Inbox, l: "العمليات الواردة" }, { k: "explorer", i: Compass, l: "مستكشف API" }, { k: "docs", i: BookOpen, l: "التوثيق" },
+  { k: "overview", i: LayoutDashboard, get l() { return tr("ws24.page.110"); } }, { k: "keys", i: KeyRound, get l() { return tr("ws24.page.111"); } }, { k: "resources", i: Boxes, get l() { return tr("ws24.page.112"); } }, { k: "logs", i: ScrollText, get l() { return tr("ws24.page.113"); } }, { k: "webhooks", i: Webhook, get l() { return tr("ws24.page.114"); } },
+  { k: "inbox", i: Inbox, get l() { return tr("ws24.page.115"); } }, { k: "explorer", i: Compass, get l() { return tr("ws24.page.116"); } }, { k: "docs", i: BookOpen, get l() { return tr("ws24.page.117"); } },
 ];
 
 export function IntegrationsPage({ orgId, tab }: { orgId: string; tab: IntTab }) {

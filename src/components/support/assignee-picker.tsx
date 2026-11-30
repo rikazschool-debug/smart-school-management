@@ -3,6 +3,7 @@ import { db } from "@/components/crud-page";
 import { Label } from "@/components/ui/label";
 import { selectCls } from "@/components/ui/native-select";
 import { ROLE_LABELS, type Role } from "@/lib/roles";
+import { tr } from "@/i18n";
 
 export type Assignee = { user_id: string; name: string; role: string };
 
@@ -16,13 +17,13 @@ export function AssigneePicker({ school, canAssign, who, onWho, id = "as-who" }:
   if (!school || !canAssign) return null;
   return (
     <div className="space-y-1">
-      <Label htmlFor={id}>إسناد إلى موظف</Label>
+      <Label htmlFor={id}>{tr("ws24.assigneepick.635")}</Label>
       <select id={id} className={selectCls()} value={who?.user_id ?? ""} onChange={(e) => onWho((list.data ?? []).find((a) => a.user_id === e.target.value) ?? null)}>
-        <option value="">بدون إسناد</option>
+        <option value="">{tr("ws24.assigneepick.636")}</option>
         {(list.data ?? []).map((a) => <option key={a.user_id} value={a.user_id}>{a.name} · {ROLE_LABELS[a.role as Role] ?? a.role}</option>)}
       </select>
-      {list.isLoading && <p className="text-xs text-muted-foreground">جارٍ تحميل موظفي الفرع…</p>}
-      {list.data && !list.data.length && <p className="text-xs text-muted-foreground">لا يوجد موظفون نشطون في هذا الفرع.</p>}
+      {list.isLoading && <p className="text-xs text-muted-foreground">{tr("ws24.assigneepick.637")}</p>}
+      {list.data && !list.data.length && <p className="text-xs text-muted-foreground">{tr("ws24.assigneepick.638")}</p>}
     </div>
   );
 }

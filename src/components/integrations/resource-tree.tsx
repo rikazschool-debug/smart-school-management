@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { ChevronDown, ChevronLeft, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { OP_LABEL, type CatRes, type ScopeType } from "./shared";
+import { tr } from "@/i18n";
 
 export type Scope = { read: boolean; create: boolean; update: boolean; cancel?: boolean; fields: string[]; write_fields: string[]; school_ids?: string[] };
 type Opt = { id: string; name: string };
@@ -9,7 +10,7 @@ const OPS = ["read", "create", "update", "cancel"] as const;
 export const scopeOn = (s?: Scope) => !!s && (s.read || s.create || s.update || !!s.cancel);
 const chip = (on: boolean) => `rounded-full border px-2.5 py-1 text-xs transition-colors ${on ? "border-primary bg-primary text-primary-foreground" : "bg-background hover:border-primary/50 hover:bg-primary/5"}`;
 const mini = (on: boolean) => `rounded-full border px-2 py-0.5 text-[11px] ${on ? "border-primary bg-primary/10 text-primary" : "bg-background text-muted-foreground"}`;
-const AREA: Record<string, string> = { school: "أقسام المدارس", central: "الإدارة المركزية" };
+const AREA: Record<string, string> = { get school() { return tr("ws24.resourcetree.261"); }, get central() { return tr("ws24.keys.16"); } };
 
 /** Searchable area → menu → sub-section tree of API resources; only resources allowed by the key type are listed. */
 export function ResourceTree({ cat, scopeType, scopes, onChange, disabled, schools }: {
@@ -39,12 +40,12 @@ export function ResourceTree({ cat, scopeType, scopes, onChange, disabled, schoo
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2">
-        <div className="relative min-w-[220px] flex-1"><Search className="pointer-events-none absolute start-2.5 top-2.5 h-4 w-4 text-muted-foreground" /><Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحث عن قسم أو مورد أو حقل…" className="ps-8" /></div>
-        <button type="button" className={chip(onlySel)} onClick={() => setOnlySel(!onlySel)}>المحدد فقط</button>
-        <button type="button" className="text-xs text-muted-foreground underline-offset-2 hover:underline" onClick={() => setOpen(Object.fromEntries(tree.map(([k]) => [k, true])))}>توسيع الكل</button>
-        <button type="button" className="text-xs text-muted-foreground underline-offset-2 hover:underline" onClick={() => setOpen({})}>طي الكل</button>
+        <div className="relative min-w-[220px] flex-1"><Search className="pointer-events-none absolute start-2.5 top-2.5 h-4 w-4 text-muted-foreground" /><Input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr("ws24.resourcetree.262")} className="ps-8" /></div>
+        <button type="button" className={chip(onlySel)} onClick={() => setOnlySel(!onlySel)}>{tr("ws24.resourcetree.268")}</button>
+        <button type="button" className="text-xs text-muted-foreground underline-offset-2 hover:underline" onClick={() => setOpen(Object.fromEntries(tree.map(([k]) => [k, true])))}>{tr("ws24.resourcetree.269")}</button>
+        <button type="button" className="text-xs text-muted-foreground underline-offset-2 hover:underline" onClick={() => setOpen({})}>{tr("ws24.resourcetree.270")}</button>
       </div>
-      {!tree.length && <p className="rounded-lg border bg-background p-4 text-center text-xs text-muted-foreground">لا توجد موارد مطابقة</p>}
+      {!tree.length && <p className="rounded-lg border bg-background p-4 text-center text-xs text-muted-foreground">{tr("ws24.resourcetree.271")}</p>}
       {tree.map(([top, subs]) => {
         const [area, menu] = top.split("|");
         const rs = [...subs.values()].flat();
@@ -54,13 +55,13 @@ export function ResourceTree({ cat, scopeType, scopes, onChange, disabled, schoo
           <div key={top} className="overflow-hidden rounded-lg border bg-background">
             <div className="flex items-center justify-between gap-2 bg-muted/50 px-3 py-2">
               <button type="button" className="flex min-w-0 items-center gap-1.5 text-start text-xs font-bold" onClick={() => setOpen({ ...open, [top]: !isOpen })}>
-                {isOpen ? <ChevronDown className="h-4 w-4 shrink-0" /> : <ChevronLeft className="h-4 w-4 shrink-0" />}
+                {isOpen ? <ChevronDown className="h-4 w-4 shrink-0" /> : <ChevronLeft className="h-4 w-4 shrink-0 ltr:rotate-180" />}
                 <span className="truncate">{menu}</span>
                 {scopeType === "mixed" && <span className="rounded bg-background px-1.5 py-0.5 text-[10px] font-normal text-muted-foreground">{AREA[area ?? "school"]}</span>}
               </button>
               <div className="flex items-center gap-2 text-[11px]">
                 <span className={nOn ? "rounded-full bg-primary/10 px-2 py-0.5 text-primary" : "text-muted-foreground"}>{nOn}/{rs.length}</span>
-                <button type="button" className="text-muted-foreground hover:underline" onClick={() => setAll(rs, nOn < rs.length)}>{nOn < rs.length ? "قراءة الكل" : "إلغاء القراءة"}</button>
+                <button type="button" className="text-muted-foreground hover:underline" onClick={() => setAll(rs, nOn < rs.length)}>{nOn < rs.length ? tr("ws24.resourcetree.263") : tr("ws24.resourcetree.264")}</button>
               </div>
             </div>
             {isOpen && [...subs.entries()].map(([sub, list]) => (
@@ -87,13 +88,13 @@ function ResRow({ r, s, off, schools, onChange }: { r: CatRes; s: Scope; off: bo
         <div className="min-w-0">
           <span className="text-sm font-medium">{r.label}</span>
           {r.sens && r.sens !== "عام" && <span className="ms-2 rounded bg-warning/15 px-1.5 py-0.5 text-[10px] text-warning-foreground">{r.sens}</span>}
-          {off && <span className="ms-2 rounded bg-destructive/10 px-1.5 py-0.5 text-[10px] text-destructive">موقوف للتكامل</span>}
+          {off && <span className="ms-2 rounded bg-destructive/10 px-1.5 py-0.5 text-[10px] text-destructive">{tr("ws24.resourcetree.272")}</span>}
           {r.note && <p className="text-[11px] text-muted-foreground">{r.note}</p>}
         </div>
         <div className="flex flex-wrap gap-1.5">
           {ops.map((op) => (
             <button type="button" key={op} disabled={off} onClick={() => onChange({ ...s, [op]: !s[op] })} className={`${chip(!!s[op])} disabled:cursor-not-allowed disabled:opacity-50`}>
-              {op === "create" && r.create_mode === "approval" ? "إضافة (باعتماد)" : OP_LABEL[op]}
+              {op === "create" && r.create_mode === "approval" ? tr("ws24.resourcetree.265") : OP_LABEL[op]}
             </button>
           ))}
         </div>
@@ -102,7 +103,7 @@ function ResRow({ r, s, off, schools, onChange }: { r: CatRes; s: Scope; off: bo
         <div className="mt-2 space-y-2 rounded-md bg-muted/40 p-2">
           {r.approval && <p className="text-[11px] text-muted-foreground">{r.approval}</p>}
           <div>
-            <div className="mb-1 flex justify-between text-[11px] text-muted-foreground"><span>الحقول المقروءة</span><span>{s.fields.filter((f) => f !== "id").length + 1}/{r.fields.length}{nSens ? ` · ${nSens} حساس` : ""}</span></div>
+            <div className="mb-1 flex justify-between text-[11px] text-muted-foreground"><span>{tr("ws24.resourcetree.273")}</span><span>{s.fields.filter((f) => f !== "id").length + 1}/{r.fields.length}{nSens ? tr("ws24.resourcetree.266", { nSens }) : ""}</span></div>
             <div className="flex flex-wrap gap-1">
               {r.fields.map((f) => {
                 const sel = s.fields.includes(f.k) || f.k === "id";
@@ -112,7 +113,7 @@ function ResRow({ r, s, off, schools, onChange }: { r: CatRes; s: Scope; off: bo
           </div>
           {(s.create || s.update) && (
             <div>
-              <div className="mb-1 text-[11px] text-muted-foreground">حقول الكتابة الاختيارية (الحقول الإلزامية مسموحة تلقائيًا)</div>
+              <div className="mb-1 text-[11px] text-muted-foreground">{tr("ws24.resourcetree.274")}</div>
               <div className="flex flex-wrap gap-1">
                 {r.fields.filter((f) => (s.create && f.c && !f.r) || (s.update && f.u)).map((f) => {
                   const sel = s.write_fields.includes(f.k);
@@ -123,7 +124,7 @@ function ResRow({ r, s, off, schools, onChange }: { r: CatRes; s: Scope; off: bo
           )}
           {perSchool && schools.length > 1 && (
             <div>
-              <div className="mb-1 flex justify-between text-[11px] text-muted-foreground"><span>مدارس هذا المورد</span><span>{s.school_ids?.length ? `${s.school_ids.length} مدرسة` : "مدارس المفتاح كلها"}</span></div>
+              <div className="mb-1 flex justify-between text-[11px] text-muted-foreground"><span>{tr("ws24.resourcetree.275")}</span><span>{s.school_ids?.length ? tr("ws24.keys.68", { length: s.school_ids.length }) : tr("ws24.resourcetree.267")}</span></div>
               <div className="flex flex-wrap gap-1">
                 {schools.map((o) => {
                   const sel = !!s.school_ids?.includes(o.id);

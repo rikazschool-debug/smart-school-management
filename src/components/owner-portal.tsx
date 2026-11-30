@@ -6,9 +6,10 @@ import { BookOpen, MessagesSquare, UsersRound, Star, ArrowLeft, Building2, Const
 import { db, type Row } from "@/components/crud-page";
 import { ErrorState, LoadingState } from "@/components/states";
 import { arabicError } from "@/lib/session";
+import { tr } from "@/i18n";
 
 export type SectionKey = "school_admin" | "admissions" | "finance" | "operations" | "hr" | "comm_hub";
-export const SECTION_LABELS: Record<SectionKey, string> = { school_admin: "إدارة المدارس", admissions: "القبول والتسجيل", finance: "المالية والمحاسبة", operations: "النقل المدرسي وصيانة المركبات", hr: "الموارد البشرية", comm_hub: "إدارة الإشعارات" };
+export const SECTION_LABELS: Record<SectionKey, string> = { get school_admin() { return tr("ws24.ownerportal.351"); }, get admissions() { return tr("ws24.ownerportal.352"); }, get finance() { return tr("ws24.ownerportal.353"); }, get operations() { return tr("ws24.ownerportal.354"); }, get hr() { return tr("ws24.ownerportal.355"); }, get comm_hub() { return tr("ws24.ownerportal.356"); } };
 
 /** Section availability set by the platform owner; read fresh from the server (no cache across sessions). */
 export function useOrgSections(orgId: string | null) {
@@ -42,8 +43,8 @@ export function SectionLocked() {
   return (
     <div className="rounded-xl border border-dashed bg-card p-8 text-center">
       <Lock className="mx-auto mb-3 size-8 text-muted-foreground" />
-      <p className="font-bold">{tl("غير مفعّل لمؤسستك")}</p>
-      <p className="mt-1 text-sm text-muted-foreground">{tl("هذا القسم معلّق من مالك المنصة. بياناته محفوظة، ويعود الوصول عند إعادة تفعيله.")}</p>
+      <p className="font-bold">{tr("ws24.ownerportal.449")}</p>
+      <p className="mt-1 text-sm text-muted-foreground">{tr("ws24.ownerportal.450")}</p>
     </div>
   );
 }
@@ -52,8 +53,8 @@ export function UnderConstruction({ title, hint }: { title: string; hint?: strin
   return (
     <div className="rounded-xl border border-dashed bg-card p-8 text-center">
       <Construction className="mx-auto mb-3 size-8 text-muted-foreground" />
-      <p className="font-bold">{title} — {tl("تحت الإنشاء")}</p>
-      <p className="mt-1 text-sm text-muted-foreground">{hint ?? tl("لم تُنفّذ وظائف هذا القسم بعد، ولا تُعرض فيه بيانات.")}</p>
+      <p className="font-bold">{title} {tr("ws24.ownerportal.451")}</p>
+      <p className="mt-1 text-sm text-muted-foreground">{hint ?? tr("ws24.ownerportal.357")}</p>
     </div>
   );
 }
@@ -63,109 +64,109 @@ type Card = { key: string; section?: SectionKey; title: string; desc: string; to
 
 const CARDS: Card[] = [
   {
-    key: "schools", section: "school_admin", title: "إدارة المدارس", icon: Building2, to: "/app/school-home", open: "فتح إدارة المدارس",
-    desc: "مدارس المؤسسة وفروعها، وتشغيلها اليومي: الإعداد الأكاديمي والطلاب والجداول والحضور والتواصل.",
+    key: "schools", section: "school_admin", get title() { return tr("ws24.ownerportal.351"); }, icon: Building2, to: "/app/school-home", get open() { return tr("ws24.ownerportal.358"); },
+    get desc() { return tr("ws24.ownerportal.359"); },
     features: [
-      { icon: Plus, label: "إضافة مدرسة أو فرع", to: "/app/school-home" },
-      { icon: CalendarDays, label: "إدارة الأعوام الدراسية", to: "/app/academic-years" },
-      { icon: PencilLine, label: "تعديل بيانات المدرسة", to: "/app/schools" },
-      { icon: PauseCircle, label: "تفعيل فرع أو إيقافه", to: "/app/schools" },
-      { icon: Link2, label: "ربط الموظفين بالمدرسة", to: "/app/schools" },
-      { icon: UserPlus, label: "القبول والتسجيل", to: "/app/admissions", search: { tab: "apps" } },
-      { icon: Link2, label: "الوثائق والعقود", to: "/app/org-docs", search: { tab: "docs" } },
-      { icon: Link2, label: "زيارات أولياء الأمور", to: "/app/family-visits", search: {} },
-      { icon: CalendarDays, label: "الاجتماعات", to: "/app/admin/meetings" },
-      { icon: MessagesSquare, label: "المجتمع المهني", to: "/app/collaboration", search: { tab: "community" } },
-      { icon: BookOpen, label: "المكتبة الرقمية", to: "/app/collaboration", search: { tab: "library" } },
+      { icon: Plus, get label() { return tr("ws24.ownerportal.360"); }, to: "/app/school-home" },
+      { icon: CalendarDays, get label() { return tr("ws24.ownerportal.361"); }, to: "/app/academic-years" },
+      { icon: PencilLine, get label() { return tr("ws24.ownerportal.362"); }, to: "/app/schools" },
+      { icon: PauseCircle, get label() { return tr("ws24.ownerportal.363"); }, to: "/app/schools" },
+      { icon: Link2, get label() { return tr("ws24.ownerportal.364"); }, to: "/app/schools" },
+      { icon: UserPlus, get label() { return tr("ws24.ownerportal.352"); }, to: "/app/admissions", search: { tab: "apps" } },
+      { icon: Link2, get label() { return tr("ws24.ownerportal.365"); }, to: "/app/org-docs", search: { tab: "docs" } },
+      { icon: Link2, get label() { return tr("ws24.ownerportal.366"); }, to: "/app/family-visits", search: {} },
+      { icon: CalendarDays, get label() { return tr("ws24.ownerportal.367"); }, to: "/app/admin/meetings" },
+      { icon: MessagesSquare, get label() { return tr("ws24.ownerportal.368"); }, to: "/app/collaboration", search: { tab: "community" } },
+      { icon: BookOpen, get label() { return tr("ws24.ownerportal.369"); }, to: "/app/collaboration", search: { tab: "library" } },
     ],
   },
   {
-    key: "transport", section: "operations", title: "النقل المدرسي وصيانة المركبات", icon: Bus, to: "/app/bus-maintenance", open: "فتح النقل والباصات",
-    desc: "سجلات الباصات وحالة تشغيلها وطلبات صيانتها حتى الفحص والعودة للخدمة. المسارات والتوزيع والتتبع مؤجلة.",
+    key: "transport", section: "operations", get title() { return tr("ws24.ownerportal.354"); }, icon: Bus, to: "/app/bus-maintenance", get open() { return tr("ws24.ownerportal.370"); },
+    get desc() { return tr("ws24.ownerportal.371"); },
     features: [
-      { icon: Bus, label: "الباصات وحالة التشغيل", to: "/app/bus-maintenance", search: { tab: "buses" } },
-      { icon: Wrench, label: "طلبات صيانة الباصات", to: "/app/bus-maintenance", search: { tab: "requests" } },
-      { icon: Construction, label: "تشغيل النقل (تحت الإنشاء)", to: "/app/transport" },
+      { icon: Bus, get label() { return tr("ws24.ownerportal.372"); }, to: "/app/bus-maintenance", search: { tab: "buses" } },
+      { icon: Wrench, get label() { return tr("ws24.ownerportal.373"); }, to: "/app/bus-maintenance", search: { tab: "requests" } },
+      { icon: Construction, get label() { return tr("ws24.ownerportal.374"); }, to: "/app/transport" },
     ],
   },
   {
-    key: "school_maint", section: "operations", title: "إدارة صيانة المباني", icon: Wrench, to: "/app/maintenance", open: "فتح صيانة المباني",
-    desc: "طلبات صيانة مباني المدارس وفروعها من الطلب حتى اعتماد الإنجاز.",
+    key: "school_maint", section: "operations", get title() { return tr("ws24.ownerportal.375"); }, icon: Wrench, to: "/app/maintenance", get open() { return tr("ws24.ownerportal.376"); },
+    get desc() { return tr("ws24.ownerportal.377"); },
     features: [
-      { icon: Plus, label: "طلب صيانة جديد", to: "/app/maintenance", search: { new: "1" } },
-      { icon: Wrench, label: "طلبات صيانة المباني", to: "/app/maintenance" },
+      { icon: Plus, get label() { return tr("ws24.ownerportal.378"); }, to: "/app/maintenance", search: { new: "1" } },
+      { icon: Wrench, get label() { return tr("ws24.ownerportal.379"); }, to: "/app/maintenance" },
     ],
   },
   {
-    key: "hr", section: "hr", title: "الموارد البشرية", icon: IdCard, to: "/app/hr", open: "فتح القسم", note: "الحزمة الأولى",
-    desc: "ملفات الموظفين وتعييناتهم في المدارس، مربوطة بحساباتهم وسجلات المعلمين دون تكرار. مع العقود والمستندات والخطابات والإجازات؛ الرواتب تُضاف لاحقًا.",
+    key: "hr", section: "hr", get title() { return tr("ws24.ownerportal.355"); }, icon: IdCard, to: "/app/hr", get open() { return tr("ws24.ownerportal.380"); }, get note() { return tr("ws24.ownerportal.381"); },
+    get desc() { return tr("ws24.ownerportal.382"); },
     features: [
-      { icon: IdCard, label: "ملفات الموظفين", to: "/app/hr" },
-      { icon: Star, label: "نظام التقييم الشامل", to: "/app/evaluation", search: { tab: "summary" } },
-      { icon: IdCard, label: "التدريب والتطوير", to: "/app/hr/training" },
-      { icon: Plus, label: "إضافة موظف", to: "/app/hr", search: { add: "1" } },
-      { icon: IdCard, label: "الخطابات", to: "/app/hr/letters" },
-      { icon: IdCard, label: "الإجازات", to: "/app/hr/leave" },
-      { icon: IdCard, label: "الحضور والانصراف", to: "/app/hr/attendance" },
-      { icon: IdCard, label: "الرواتب والسلف", to: "/app/hr/payroll" },
-      { icon: IdCard, label: "التوظيف", to: "/app/hr/recruit" },
-      { icon: IdCard, label: "العهد العينية", to: "/app/hr/assets" },
-      { icon: IdCard, label: "الأداء الوظيفي", to: "/app/hr/performance" },
-      { icon: IdCard, label: "التأمين الطبي", to: "/app/hr/insurance" },
-      { icon: IdCard, label: "السكن", to: "/app/hr/housing" },
-      { icon: IdCard, label: "تقارير الموارد البشرية", to: "/app/hr/reports" },
+      { icon: IdCard, get label() { return tr("ws24.ownerportal.383"); }, to: "/app/hr" },
+      { icon: Star, get label() { return tr("ws24.ownerportal.384"); }, to: "/app/evaluation", search: { tab: "summary" } },
+      { icon: IdCard, get label() { return tr("ws24.ownerportal.385"); }, to: "/app/hr/training" },
+      { icon: Plus, get label() { return tr("ws24.ownerportal.386"); }, to: "/app/hr", search: { add: "1" } },
+      { icon: IdCard, get label() { return tr("ws24.ownerportal.387"); }, to: "/app/hr/letters" },
+      { icon: IdCard, get label() { return tr("ws24.ownerportal.388"); }, to: "/app/hr/leave" },
+      { icon: IdCard, get label() { return tr("ws24.ownerportal.389"); }, to: "/app/hr/attendance" },
+      { icon: IdCard, get label() { return tr("ws24.ownerportal.390"); }, to: "/app/hr/payroll" },
+      { icon: IdCard, get label() { return tr("ws24.ownerportal.391"); }, to: "/app/hr/recruit" },
+      { icon: IdCard, get label() { return tr("ws24.ownerportal.392"); }, to: "/app/hr/assets" },
+      { icon: IdCard, get label() { return tr("ws24.ownerportal.393"); }, to: "/app/hr/performance" },
+      { icon: IdCard, get label() { return tr("ws24.ownerportal.394"); }, to: "/app/hr/insurance" },
+      { icon: IdCard, get label() { return tr("ws24.ownerportal.395"); }, to: "/app/hr/housing" },
+      { icon: IdCard, get label() { return tr("ws24.ownerportal.396"); }, to: "/app/hr/reports" },
     ],
   },
   {
-    key: "finance", section: "finance", title: "المالية والمحاسبة", icon: Wallet, to: "/app/accounting", open: "فتح المالية",
-    desc: "العهد والمشتريات، وحسابات الطلاب: الرسوم والنقل والخصومات والتحصيل والأرصدة السابقة وسندات القبض.",
+    key: "finance", section: "finance", get title() { return tr("ws24.ownerportal.353"); }, icon: Wallet, to: "/app/accounting", get open() { return tr("ws24.ownerportal.397"); },
+    get desc() { return tr("ws24.ownerportal.398"); },
     features: [
-      { icon: Wallet, label: "العهد والمشتريات", to: "/app/procurement" },
-      { icon: Wallet, label: "حسابات الطلاب", to: "/app/finance" },
+      { icon: Wallet, get label() { return tr("ws24.ownerportal.399"); }, to: "/app/procurement" },
+      { icon: Wallet, get label() { return tr("ws24.ownerportal.400"); }, to: "/app/finance" },
     ],
   },
   {
-    key: "hub", section: "comm_hub", title: "إدارة الإشعارات", icon: Megaphone, to: "/app/hub", open: "فتح إدارة الإشعارات",
-    desc: "إشعارات موجّهة لفروع وفئات وأشخاص محددين مع معاينة وسجل، وتعاميم لكل الفروع أو مدارس محددة.",
+    key: "hub", section: "comm_hub", get title() { return tr("ws24.ownerportal.356"); }, icon: Megaphone, to: "/app/hub", get open() { return tr("ws24.ownerportal.401"); },
+    get desc() { return tr("ws24.ownerportal.402"); },
     features: [
-      { icon: Megaphone, label: "الإشعارات وسجلها", to: "/app/hub" },
-      { icon: Megaphone, label: "التعاميم", to: "/app/hub", search: { tab: "circulars" } },
+      { icon: Megaphone, get label() { return tr("ws24.ownerportal.403"); }, to: "/app/hub" },
+      { icon: Megaphone, get label() { return tr("ws24.ownerportal.404"); }, to: "/app/hub", search: { tab: "circulars" } },
     ],
   },
   {
-    key: "support", title: "الدعم الفني والمساعدة", icon: LifeBuoy, to: "/app/support", open: "فتح الدعم",
-    desc: "صندوق واحد لتذاكر كل مدارس المجموعة: إنشاء وإسناد وتحويل بين الفروع، ومتابعة المهل والتقارير، والمكالمات الهاتفية.",
+    key: "support", get title() { return tr("ws24.ownerportal.405"); }, icon: LifeBuoy, to: "/app/support", get open() { return tr("ws24.ownerportal.406"); },
+    get desc() { return tr("ws24.ownerportal.407"); },
     features: [
-      { icon: LifeBuoy, label: "ملخص الدعم", to: "/app/support", search: { tab: "summary" } },
-      { icon: LifeBuoy, label: "كل التذاكر", to: "/app/support", search: { tab: "manage" } },
-      { icon: Phone, label: "المكالمات الهاتفية", to: "/app/calls", search: { mq: "live" } },
+      { icon: LifeBuoy, get label() { return tr("ws24.ownerportal.408"); }, to: "/app/support", search: { tab: "summary" } },
+      { icon: LifeBuoy, get label() { return tr("ws24.ownerportal.409"); }, to: "/app/support", search: { tab: "manage" } },
+      { icon: Phone, get label() { return tr("ws24.ownerportal.410"); }, to: "/app/calls", search: { mq: "live" } },
     ],
   },
   {
-    key: "integrations", title: "التكاملات وواجهات API", icon: Plug, to: "/app/integrations", open: "فتح التكاملات",
-    desc: "مفاتيح API محددة النطاق للأنظمة الخارجية، وسجل كامل للطلبات، وإشعارات Webhooks، واعتماد العمليات الواردة.",
+    key: "integrations", get title() { return tr("ws24.ownerportal.411"); }, icon: Plug, to: "/app/integrations", get open() { return tr("ws24.ownerportal.412"); },
+    get desc() { return tr("ws24.ownerportal.413"); },
     features: [
-      { icon: KeyRound, label: "المفاتيح والأنظمة", to: "/app/integrations", search: { tab: "keys" } },
-      { icon: Plug, label: "سجل الطلبات", to: "/app/integrations", search: { tab: "logs" } },
-      { icon: Plug, label: "إشعارات Webhooks", to: "/app/integrations", search: { tab: "webhooks" } },
-      { icon: Wallet, label: "العمليات الواردة", to: "/app/integrations", search: { tab: "inbox" } },
+      { icon: KeyRound, get label() { return tr("ws24.page.111"); }, to: "/app/integrations", search: { tab: "keys" } },
+      { icon: Plug, get label() { return tr("ws24.page.113"); }, to: "/app/integrations", search: { tab: "logs" } },
+      { icon: Plug, get label() { return tr("ws24.page.114"); }, to: "/app/integrations", search: { tab: "webhooks" } },
+      { icon: Wallet, get label() { return tr("ws24.page.115"); }, to: "/app/integrations", search: { tab: "inbox" } },
     ],
   },
   {
-    key: "automation", title: "مركز الأتمتة الذكية", icon: Zap, to: "/app/automation", open: "فتح مركز الأتمتة",
-    desc: "مصمم مرئي لقواعد الأتمتة مع محاكاة واعتماد ومراقبة، وقواعد لا تعمل إلا باعتمادك، مع إيقاف طارئ وسجل كامل.",
+    key: "automation", get title() { return tr("ws24.ownerportal.414"); }, icon: Zap, to: "/app/automation", get open() { return tr("ws24.ownerportal.415"); },
+    get desc() { return tr("ws24.ownerportal.416"); },
     features: [
-      { icon: Zap, label: "قواعد الأتمتة", to: "/app/automation", search: { tab: "rules" } },
-      { icon: Zap, label: "المصمم المرئي", to: "/app/automation", search: { tab: "designer" } },
-      { icon: Zap, label: "مراقبة التنفيذ", to: "/app/automation", search: { tab: "monitor" } },
+      { icon: Zap, get label() { return tr("ws24.ownerportal.417"); }, to: "/app/automation", search: { tab: "rules" } },
+      { icon: Zap, get label() { return tr("ws24.ownerportal.418"); }, to: "/app/automation", search: { tab: "designer" } },
+      { icon: Zap, get label() { return tr("ws24.ownerportal.419"); }, to: "/app/automation", search: { tab: "monitor" } },
     ],
   },
   {
-    key: "users", title: "إعداد المستخدمين والصلاحيات", icon: ShieldCheck, to: "/app/permissions", open: "فتح الصلاحيات",
-    desc: "المستخدمون والدعوات، والمسميات والأدوار، وصلاحيات كل شخص ونطاقها.",
+    key: "users", get title() { return tr("ws24.ownerportal.420"); }, icon: ShieldCheck, to: "/app/permissions", get open() { return tr("ws24.ownerportal.421"); },
+    get desc() { return tr("ws24.ownerportal.422"); },
     features: [
-      { icon: Link2, label: "المستخدمون والدعوات", to: "/app/members" },
-      { icon: KeyRound, label: "الأدوار والصلاحيات", to: "/app/permissions" },
+      { icon: Link2, get label() { return tr("ws24.ownerportal.423"); }, to: "/app/members" },
+      { icon: KeyRound, get label() { return tr("ws24.ownerportal.424"); }, to: "/app/permissions" },
     ],
   },
 ];
@@ -173,17 +174,17 @@ const CARDS: Card[] = [
 /** Group-wide figures shown as a strip above the sections (real data from schools overview). */
 function SchoolsStats({ orgId }: { orgId: string | null }) {
   const q = useSchoolsOverview(orgId);
-  if (q.isLoading) return <div className="h-[92px] animate-pulse rounded-2xl bg-secondary/50" aria-label="جارٍ عدّ المدارس" />;
+  if (q.isLoading) return <div className="h-[92px] animate-pulse rounded-2xl bg-secondary/50" aria-label={tr("ws24.ownerportal.425")} />;
   if (q.error || !q.data) return null;
   const active = q.data.filter((s) => s["is_active"]).length;
   const paused = q.data.length - active;
   const staff = q.data.reduce((a, s) => a + Number(s["staff_total"] ?? 0), 0);
   const students = q.data.reduce((a, s) => a + Number(s["students"] ?? 0), 0);
   const items = [
-    { v: active, l: "مدرسة نشطة", icon: Building2 },
-    { v: paused, l: "فرع موقوف", icon: PauseCircle },
-    { v: staff, l: "موظف مرتبط", icon: IdCard },
-    { v: students, l: "طالب", icon: UserPlus },
+    { v: active, l: tr("ws24.ownerportal.426"), icon: Building2 },
+    { v: paused, l: tr("ws24.ownerportal.427"), icon: PauseCircle },
+    { v: staff, l: tr("ws24.ownerportal.428"), icon: IdCard },
+    { v: students, l: tr("ws24.panels.185"), icon: UserPlus },
   ];
   return (
     <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -220,14 +221,14 @@ function SectionCard({ c, locked }: { c: Card; locked: boolean }) {
             {locked ? c.title : <Link to={c.to} className="hover:text-primary focus-visible:outline-none focus-visible:underline">{c.title}</Link>}
           </h2>
           <p className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-background/80 px-2 py-0.5 text-[11px] ring-1 ring-border">
-            {locked ? <span className="text-muted-foreground">غير مفعّل</span>
+            {locked ? <span className="text-muted-foreground">{tr("ws24.ownerportal.452")}</span>
               : c.note ? <><span className="size-1.5 rounded-full bg-warning" /><span className="text-muted-foreground">{c.note}</span></>
-              : <><span className="size-1.5 rounded-full bg-success" /><span className="text-success">متاح</span></>}
+              : <><span className="size-1.5 rounded-full bg-success" /><span className="text-success">{tr("ws24.resources.293")}</span></>}
           </p>
         </div>
       </div>
       <p className="line-clamp-2 min-h-10 px-4 text-xs leading-5 text-muted-foreground" title={c.desc}>{c.desc}</p>
-      {locked ? <p className="mt-auto p-4 text-xs text-muted-foreground">علّقه مالك المنصة؛ بياناته محفوظة.</p> : (
+      {locked ? <p className="mt-auto p-4 text-xs text-muted-foreground">{tr("ws24.ownerportal.453")}</p> : (
         <>
           <ul className="mt-3 flex-1 divide-y border-t px-2">
             {list.map((f) => (
@@ -240,8 +241,8 @@ function SectionCard({ c, locked }: { c: Card; locked: boolean }) {
             ))}
           </ul>
           <div className="flex items-center justify-between gap-2 border-t bg-secondary/30 px-4 py-2.5">
-            {more > 0 ? <button type="button" onClick={() => setAll((v) => !v)} aria-expanded={all} className="text-xs font-semibold text-muted-foreground hover:text-primary">{all ? "عرض أقل" : `+${more} أخرى`}</button> : <span />}
-            <Link to={c.to} className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{c.open}<ArrowLeft className="size-3.5" /></Link>
+            {more > 0 ? <button type="button" onClick={() => setAll((v) => !v)} aria-expanded={all} className="text-xs font-semibold text-muted-foreground hover:text-primary">{all ? tr("ws24.ownerportal.429") : tr("ws24.ownerportal.430", { more })}</button> : <span />}
+            <Link to={c.to} className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{c.open}<ArrowLeft className="size-3.5 ltr:rotate-180" /></Link>
           </div>
         </>
       )}
@@ -258,7 +259,7 @@ export function OwnerPortal({ orgId }: { orgId: string | null }) {
     <div className="space-y-6">
       {schoolsOn && <SchoolsStats orgId={orgId} />}
       <div>
-        <h2 className="mb-3 font-display text-sm font-bold text-muted-foreground">أقسام المجموعة</h2>
+        <h2 className="mb-3 font-display text-sm font-bold text-muted-foreground">{tr("ws24.ownerportal.454")}</h2>
         <div className="grid items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {CARDS.map((c) => <SectionCard key={c.key} c={c} locked={c.section ? q.data?.[c.section]?.["enabled"] === false : false} />)}
         </div>
@@ -270,29 +271,29 @@ export function OwnerPortal({ orgId }: { orgId: string | null }) {
 /** «المالية والمحاسبة» landing: one card per finance sub-section, same look as the owner home (new sub-sections are added here). */
 const FIN_CARDS: Card[] = [
   {
-    key: "procurement", section: "finance", title: "العهد والمشتريات", icon: Wallet, to: "/app/procurement", open: "فتح العهد والمشتريات",
-    desc: "العهد النقدية وطلبات الاحتياج وتسجيل المشتريات والفواتير، بمسار اعتماد مستقل لكل خطوة.",
+    key: "procurement", section: "finance", get title() { return tr("ws24.ownerportal.399"); }, icon: Wallet, to: "/app/procurement", get open() { return tr("ws24.ownerportal.431"); },
+    get desc() { return tr("ws24.ownerportal.432"); },
     features: [
-      { icon: Wallet, label: "الملخص", to: "/app/procurement", search: { tab: "summary" } },
-      { icon: Wallet, label: "العهد", to: "/app/procurement", search: { tab: "custodies" } },
-      { icon: Wallet, label: "الفواتير المسجلة", to: "/app/procurement", search: { tab: "invoices" } },
-      { icon: Wallet, label: "طلبات الاحتياج", to: "/app/procurement", search: { tab: "needs" } },
-      { icon: Wallet, label: "الطلبات", to: "/app/procurement", search: { tab: "requests" } },
-      { icon: Wallet, label: "التقارير", to: "/app/procurement", search: { tab: "reports" } },
-      { icon: Wallet, label: "الأرشيف", to: "/app/procurement", search: { tab: "archive" } },
+      { icon: Wallet, get label() { return tr("ws24.ownerportal.433"); }, to: "/app/procurement", search: { tab: "summary" } },
+      { icon: Wallet, get label() { return tr("ws24.ownerportal.434"); }, to: "/app/procurement", search: { tab: "custodies" } },
+      { icon: Wallet, get label() { return tr("ws24.ownerportal.435"); }, to: "/app/procurement", search: { tab: "invoices" } },
+      { icon: Wallet, get label() { return tr("ws24.ownerportal.436"); }, to: "/app/procurement", search: { tab: "needs" } },
+      { icon: Wallet, get label() { return tr("ws24.ownerportal.437"); }, to: "/app/procurement", search: { tab: "requests" } },
+      { icon: Wallet, get label() { return tr("ws24.ownerportal.438"); }, to: "/app/procurement", search: { tab: "reports" } },
+      { icon: Wallet, get label() { return tr("ws24.ownerportal.439"); }, to: "/app/procurement", search: { tab: "archive" } },
     ],
   },
   {
-    key: "student_accounts", section: "finance", title: "حسابات الطلاب", icon: Wallet, to: "/app/finance", open: "فتح حسابات الطلاب",
-    desc: "الرسوم الدراسية والنقل والخصومات والتحصيل وسندات القبض والأرصدة السابقة، لكل مدرسة وعام دراسي.",
+    key: "student_accounts", section: "finance", get title() { return tr("ws24.ownerportal.400"); }, icon: Wallet, to: "/app/finance", get open() { return tr("ws24.ownerportal.440"); },
+    get desc() { return tr("ws24.ownerportal.441"); },
     features: [
-      { icon: Wallet, label: "لوحة المؤشرات المالية", to: "/app/finance", search: { v: "dashboard" } },
-      { icon: Wallet, label: "التحصيل والسداد", to: "/app/finance", search: { v: "collect" } },
-      { icon: Wallet, label: "سندات القبض", to: "/app/finance", search: { v: "receipts" } },
-      { icon: Wallet, label: "المستحقات والمتأخرات", to: "/app/finance", search: { v: "arrears" } },
-      { icon: Wallet, label: "الحسابات المالية للطلاب", to: "/app/finance", search: { v: "accounts" } },
-      { icon: Wallet, label: "كشوف الحسابات", to: "/app/finance", search: { v: "statements" } },
-      { icon: Wallet, label: "الأرصدة السابقة والمرحلة", to: "/app/finance", search: { v: "previous" } },
+      { icon: Wallet, get label() { return tr("ws24.ownerportal.442"); }, to: "/app/finance", search: { v: "dashboard" } },
+      { icon: Wallet, get label() { return tr("ws24.ownerportal.443"); }, to: "/app/finance", search: { v: "collect" } },
+      { icon: Wallet, get label() { return tr("ws24.ownerportal.444"); }, to: "/app/finance", search: { v: "receipts" } },
+      { icon: Wallet, get label() { return tr("ws24.ownerportal.445"); }, to: "/app/finance", search: { v: "arrears" } },
+      { icon: Wallet, get label() { return tr("ws24.ownerportal.446"); }, to: "/app/finance", search: { v: "accounts" } },
+      { icon: Wallet, get label() { return tr("ws24.ownerportal.447"); }, to: "/app/finance", search: { v: "statements" } },
+      { icon: Wallet, get label() { return tr("ws24.ownerportal.448"); }, to: "/app/finance", search: { v: "previous" } },
     ],
   },
 ];
