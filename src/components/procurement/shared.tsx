@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { db } from "@/components/crud-page";
-import { tr, localeOf } from "@/i18n";
+import { tr, localeOf, getLang } from "@/i18n";
 import { lazyI18n } from "@/i18n/ws22";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -84,4 +84,4 @@ export function calcLine(amount: number, taxable: boolean, rate: number, inclusi
 }
 
 /** Date and time in the active language (Latin digits, Riyadh time). Replaces the Arabic-only admin formatter. */
-export const fmt = (d?: string | null) => (d ? new Date(d).toLocaleString(localeOf(undefined, true), { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }) : "—");
+export const fmt = (d?: string | null) => (d ? new Date(d).toLocaleString(getLang() === "ar" ? "ar-SA" : "en-GB", { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }) : "—");

@@ -18,3 +18,17 @@ describe("ws22 batch", () => {
     setLangMemory("ar");
   });
 });
+
+import { fmt } from "@/components/procurement/shared";
+import { dd } from "@/components/maintenance/shared";
+describe("ws22 Arabic locale parity", () => {
+  it("fmt/dd match original locale strings in Arabic", () => {
+    setLangMemory("ar");
+    const iso = "2026-12-02T09:00:00Z";
+    expect(fmt(iso)).toBe(new Date(iso).toLocaleString("ar-SA", { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }));
+    expect(dd("2026-12-02")).toBe(new Date("2026-12-02T12:00:00").toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { timeZone: "Asia/Riyadh" }));
+    setLangMemory("en");
+    expect(fmt(iso)).toBe(new Date(iso).toLocaleString("en-GB", { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }));
+    setLangMemory("ar");
+  });
+});
