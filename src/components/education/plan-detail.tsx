@@ -139,7 +139,7 @@ export function PlanStatusBar({ r, school, changed }: { r: EduRecord; school: st
   const [busy, setBusy] = useState(false); const [closing, setClosing] = useState(false); const [o, setO] = useState({ outcome: "", outcome_note: "", next_step: "" });
   async function move(status: string, extra: Record<string, string> = {}) {
     setBusy(true);
-    try { await rpc("edu_save", { _school: school, _id: r.id, _rev: r.rev, _p: { kind: r.kind, title: r.title, description: r.description, category: r.category, area: r.area, priority: r.priority, record_date: r.record_date, due_date: r.due_date, actions: r.actions, level: r.level, rating: r.rating, shared: r.shared, student_id: r.student_id, teacher_id: r.teacher_id, course_id: r.course_id, goals: r.goals, plan: { ...(r.plan ?? {}), ...extra }, status } }); toast.success(tx("ws25.edu.plan_detail.143", { p0: PLAN_STATUS[status] })); setClosing(false); changed(); }
+    try { await rpc("edu_save", { _school: school, _id: r.id, _rev: r.rev, _p: { kind: r.kind, title: r.title, description: r.description, category: r.category, area: r.area, priority: r.priority, record_date: r.record_date, due_date: r.due_date, actions: r.actions, level: r.level, rating: r.rating, shared: r.shared, student_id: r.student_id, teacher_id: r.teacher_id, course_id: r.course_id, goals: r.goals, plan: { ...(r.plan ?? {}), ...extra }, status } }); toast.success(tx("ws25.edu.plan_detail.143", { p0: PLAN_STATUS[status] ?? "" })); setClosing(false); changed(); }
     catch (e) { toast.error(arabicError(e)); } finally { setBusy(false); }
   }
   if (r.status === "draft" || r.status === "closed") return null; const n = NEXT[r.status];

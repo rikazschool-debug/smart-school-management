@@ -61,7 +61,7 @@ export function ItemBars({ title, items }: { title: string; items: { label: stri
           const p = pctOf5(i.value);
           return (
             <li key={i.label}>
-              <div className="mb-1 flex items-baseline justify-between gap-2 text-xs"><span className="truncate">{i.label}</span><span className="shrink-0 font-semibold tabular-nums">{i.value == null ? "—" : t("ws25.evalc.charts.2", { p0: Number(i.value).toFixed(2), p })}{i.note && <span className="ms-1 font-normal text-muted-foreground">{i.note}</span>}</span></div>
+              <div className="mb-1 flex items-baseline justify-between gap-2 text-xs"><span className="truncate">{i.label}</span><span className="shrink-0 font-semibold tabular-nums">{i.value == null ? "—" : t("ws25.evalc.charts.2", { p0: Number(i.value).toFixed(2), p: p ?? "" })}{i.note && <span className="ms-1 font-normal text-muted-foreground">{i.note}</span>}</span></div>
               <div className="h-2.5 overflow-hidden rounded-full bg-muted"><div className={"h-full rounded-full " + (p == null ? "" : p >= 80 ? "bg-success" : p >= 60 ? "bg-primary" : "bg-warning")} style={{ width: `${p ?? 0}%` }} /></div>
             </li>
           );

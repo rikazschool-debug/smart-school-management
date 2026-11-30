@@ -50,7 +50,7 @@ export function PlanWizard({ school, row, close }: { school: string; row?: EduRe
   const addGoal = (t?: { goal: string; activity: string; verify: string }) => { setDirty(true); setGoals([...goals, t?.goal ?? ""]); setPlan((o) => ({ ...o, goal_details: [...o.goal_details, { ...EMPTY_GOAL, skill: o.skills[0] ?? "", baseline: baselineText(o.baseline), activity: t?.activity ?? "", verify: t?.verify ?? "", start: v.record_date }] })); };
   const delGoal = (i: number) => { setDirty(true); setGoals(goals.filter((_, j) => j !== i)); setPlan((o) => ({ ...o, goal_details: o.goal_details.filter((_, j) => j !== i) })); };
 
-  const payload = (st: string) => ({ kind: "student_plan", ...v, status: st, due_date: v.due_date || null, title: v.title.trim() || (courseName ? tx("ws25.edu.plan_wizard.3", { p0: courseName.split(" — ")[0] }) : ""), shared: st !== "draft" && v.shared, student_id: student, teacher_id: null, course_id: course, goals: goals.map((g) => g.trim()), plan: { ...plan, share: plan.share ?? DEFAULT_SHARE, share_intent: v.shared } });
+  const payload = (st: string) => ({ kind: "student_plan", ...v, status: st, due_date: v.due_date || null, title: v.title.trim() || (courseName ? tx("ws25.edu.plan_wizard.3", { p0: courseName.split(" — ")[0] ?? "" }) : ""), shared: st !== "draft" && v.shared, student_id: student, teacher_id: null, course_id: course, goals: goals.map((g) => g.trim()), plan: { ...plan, share: plan.share ?? DEFAULT_SHARE, share_intent: v.shared } });
   const issues = planIssues({ description: v.description, goals: goals.map((g) => g.trim()).filter(Boolean), plan }, status === "draft" ? "ready" : status);
   async function save(st: string) {
     if (!student || !course) { toast.error(tx("ws25.edu.plan_wizard.4")); setStep(0); return; }
@@ -130,15 +130,15 @@ export function PlanWizard({ school, row, close }: { school: string; row?: EduRe
         <p className="text-xs text-muted-foreground sm:col-span-2">{tx("ws25.edu.plan_wizard.98")}</p>
       </div>}
       {step === 4 && <div className="space-y-4">
-        <div className="space-y-2"><Label htmlFor="plan-title">{tx("ws25.edu.plan_wizard.99")}</Label><Input id="plan-title" placeholder={courseName ? tx("ws25.edu.plan_wizard.3", { p0: courseName.split(" — ")[0] }) : tx("ws25.edu.plan_wizard.99")} value={v.title} maxLength={200} onChange={(e) => upd({ title: e.target.value })} /></div>
+        <div className="space-y-2"><Label htmlFor="plan-title">{tx("ws25.edu.plan_wizard.99")}</Label><Input id="plan-title" placeholder={courseName ? tx("ws25.edu.plan_wizard.3", { p0: courseName.split(" — ")[0] ?? "" }) : tx("ws25.edu.plan_wizard.99")} value={v.title} maxLength={200} onChange={(e) => upd({ title: e.target.value })} /></div>
         <dl className="grid gap-3 rounded-lg bg-muted/40 p-3 text-sm sm:grid-cols-3">{([[tx("ws25.edu.plan_wizard.14"), studentName], [tx("ws25.edu.plan_wizard.100"), picked?.csmart ?? ""], [tx("ws25.edu.plan_wizard.15"), courseName], [tx("ws25.edu.plan_wizard.101"), plan.skills.join(tx("ws25.edu.plan_wizard.102"))], [tx("ws25.edu.plan_wizard.47"), baselineText(plan.baseline)], [tx("ws25.edu.plan_wizard.45"), plan.evidence.map((e) => EVIDENCE_SOURCES[e]).join(tx("ws25.edu.plan_wizard.102"))], [tx("ws25.edu.plan_wizard.103"), String(goals.length)], [tx("ws25.edu.plan_wizard.104"), v.due_date], [tx("ws25.edu.plan_wizard.105"), v.shared ? tx("ws25.edu.plan_wizard.106") : tx("ws25.edu.plan_wizard.107")]] as [string, string][]).map(([k, x]) => <div key={k}><dt className="text-xs text-muted-foreground">{k}</dt><dd className="font-medium">{x || "—"}</dd></div>)}</dl>
         {issues.length ? <div className="rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-sm"><p className="mb-2 flex items-center gap-2 font-semibold text-destructive"><AlertTriangle className="size-4" />{tx("ws25.edu.plan_wizard.108")}</p><ul className="list-disc space-y-1 ps-6">{issues.map((x) => <li key={x}>{x}</li>)}</ul></div> : <p className="rounded-lg bg-primary/10 p-3 text-sm text-primary">{tx("ws25.edu.plan_wizard.109")}</p>}
       </div>}
     </div>
     <div className="flex flex-wrap items-center justify-start gap-2 pb-20 sm:pb-0">
-      {step < 4 ? <Button disabled={!canNext} onClick={() => setStep(step + 1)}>{tx("ws25.edu.plan_wizard.110")}<ArrowLeft className="size-4" /></Button>
+      {step < 4 ? <Button disabled={!canNext} onClick={() => setStep(step + 1)}>{tx("ws25.edu.plan_wizard.110")}<ArrowLeft className="size-4 ltr:rotate-180" /></Button>
         : <Button disabled={busy || issues.length > 0} onClick={() => void save(status === "draft" ? "ready" : status)}><Check className="size-4" />{busy ? tx("ws25.edu.plan_wizard.111") : status === "draft" ? tx("ws25.edu.plan_wizard.112") : tx("ws25.edu.plan_wizard.113")}</Button>}
-      <Button variant="outline" disabled={step === 0} onClick={() => setStep(step - 1)}><ArrowRight className="size-4" />{tx("ws25.edu.plan_wizard.114")}</Button>
+      <Button variant="outline" disabled={step === 0} onClick={() => setStep(step - 1)}><ArrowRight className="size-4 ltr:rotate-180" />{tx("ws25.edu.plan_wizard.114")}</Button>
     </div>
   </div>;
 }

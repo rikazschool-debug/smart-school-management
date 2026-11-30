@@ -40,7 +40,7 @@ export function Reports({ school, me }: { school: string; me: GtMe }) { const tx
   };
   const rep = buildReport(rid, data);
   const statusOpts: Record<string, string> | null = rid === "inventory" ? CARE_LABEL : rid === "plans" ? PLAN_STATUS : rid === "programs" ? PROG_STATUS : null;
-  const filterText = [f.stage && tx("ws25.gift.reports.1", { stage: f.stage }), f.grade && tx("ws25.gift.reports.2", { grade: f.grade }), f.section && tx("ws25.gift.reports.3", { section: f.section }), f.domain && tx("ws25.gift.reports.4", { p0: GT_DOMAINS[f.domain] }), f.owner && tx("ws25.gift.reports.5", { owner: f.owner }), f.status && statusOpts && tx("ws25.gift.reports.6", { p0: statusOpts[f.status] })].filter((x): x is string => !!x);
+  const filterText = [f.stage && tx("ws25.gift.reports.1", { stage: f.stage }), f.grade && tx("ws25.gift.reports.2", { grade: f.grade }), f.section && tx("ws25.gift.reports.3", { section: f.section }), f.domain && tx("ws25.gift.reports.4", { p0: GT_DOMAINS[f.domain] ?? "" }), f.owner && tx("ws25.gift.reports.5", { owner: f.owner }), f.status && statusOpts && tx("ws25.gift.reports.6", { p0: statusOpts[f.status] ?? "" })].filter((x): x is string => !!x);
   const meta = { title: tx("ws25.gift.reports.7", { title: REPORTS[rid].title }), school: active?.schoolName, filters: filterText, note: tx("ws25.gift.reports.8", { def: REPORTS[rid].def }) };
   async function run(fmt: "pdf" | "xlsx" | "print") {
     setBusy(true);

@@ -15,7 +15,7 @@ import { exportPdf, exportXlsx } from "@/lib/export";
 import { StarPicker, scoreOf, type FormItem } from "@/components/evaluation/stars";
 import { ItemBars, ProcessFlow, ScoreRing, TrendChart, pctOf5 } from "@/components/evaluation/charts";
 import { VISIT_AXES, visitPercent } from "@/lib/visit-form";
-import { useT, t as tr } from "@/i18n";
+import { useT, t as tr, fmtDate } from "@/i18n";
 
 type Tab = "summary" | "guardians" | "visits" | "monthly" | "forms";
 export const Route = createFileRoute("/_authenticated/app/evaluation")({
@@ -107,7 +107,7 @@ function GuardianView() { const tx = useT();
             <div key={t.teacher_id} className="rounded-lg border bg-card p-4">
               <div className="font-semibold">{t.name}</div>
               <div className="mb-2 text-sm text-muted-foreground">{t.subjects}</div>
-              <div className="mb-3 text-sm">{t.rating ? tx("ws25.eval.30", { p0: new Date(t.rating.updated_at).toLocaleDateString("ar-SA") }) : tx("ws25.eval.31")}</div>
+              <div className="mb-3 text-sm">{t.rating ? tx("ws25.eval.30", { p0: fmtDate(t.rating.updated_at, { day: "numeric", month: "numeric", year: "numeric" }) }) : tx("ws25.eval.31")}</div>
               <Button size="sm" onClick={() => { setOpen(t); setAns(t.rating?.answers ?? {}); setComment(t.rating?.comment ?? ""); }}>{t.rating ? tx("ws25.eval.32") : tx("ws25.eval.33")}</Button>
             </div>))}
         </div>)}
@@ -285,7 +285,7 @@ function MonthlyTab({ schools, school, month, dueDay, orgId }: { schools: [strin
           </fieldset>))}
         <Label htmlFor="ev-n">{tx("ws25.eval.122")}</Label>
         <textarea id="ev-n" disabled={!canEdit} className="mb-3 min-h-20 w-full rounded-md border bg-background p-2 text-sm" value={ed.notes} onChange={(e) => setEd({ ...ed, notes: e.target.value })} />
-        <p className="mb-3 text-sm">{tx("ws25.eval.21")} {sc.answered} {tx("ws25.eval.22")} {sc.total} {tx("ws25.eval.123")} {sc.avg ?? "—"} {tx("ws25.eval.124")}{sc.avg != null && tx("ws25.eval.125", { p0: pctOf5(sc.avg) })}{ed.history.length > 0 && tx("ws25.eval.126", { length: ed.history.length })}</p>
+        <p className="mb-3 text-sm">{tx("ws25.eval.21")} {sc.answered} {tx("ws25.eval.22")} {sc.total} {tx("ws25.eval.123")} {sc.avg ?? "—"} {tx("ws25.eval.124")}{sc.avg != null && tx("ws25.eval.125", { p0: pctOf5(sc.avg) ?? "" })}{ed.history.length > 0 && tx("ws25.eval.126", { length: ed.history.length })}</p>
         <div className="flex flex-wrap gap-2">{canEdit && (ed.approved ? (canFix && <Button onClick={() => save(true)}>{tx("ws25.eval.127")}</Button>) : <>{canApprove && <Button onClick={() => save(true)}>{tx("ws25.eval.128")}</Button>}<Button variant="outline" onClick={() => save(false)}>{tx("ws25.eval.129")}</Button></>)}<Button variant="ghost" onClick={() => setEd(null)}>{tx("ws25.eval.26")}</Button></div>
       </>
     );
@@ -327,10 +327,10 @@ function FormsTab({ orgId, owner }: { orgId: string; owner: boolean }) { const t
   if (ed) {
     const set = (i: number, p: Partial<FormItem>) => setEd({ ...ed, items: ed.items.map((x, k) => (k === i ? { ...x, ...p } : x)) });
     const mv = (i: number, d: number) => { const a = [...ed.items]; const j = i + d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j]!, a[i]!]; setEd({ ...ed, items: a }); };
-    if (ed.preview) return (<><h3 className="mb-3 text-lg font-bold">{tx("ws25.eval.140")} {ed.title}</h3>{ed.items.map((i, n) => <fieldset key={i.code} className="mb-2 rounded-lg border bg-card p-3"><legend className="px-1 font-semibold">{n + 1}. {i.text}{(i.weight ?? 1) !== 1 && tx("ws25.eval.141", { weight: i.weight })}</legend>{i.desc && <p className="mb-2 text-sm text-muted-foreground">{i.desc}</p>}<StarPicker label={i.text} value={undefined} onChange={() => {}} naLabel={i.na ? tx("ws25.eval.120") : undefined} /></fieldset>)}<Button variant="outline" onClick={() => setEd({ ...ed, preview: false })}>{tx("ws25.eval.142")}</Button></>);
+    if (ed.preview) return (<><h3 className="mb-3 text-lg font-bold">{tx("ws25.eval.140")} {ed.title}</h3>{ed.items.map((i, n) => <fieldset key={i.code} className="mb-2 rounded-lg border bg-card p-3"><legend className="px-1 font-semibold">{n + 1}. {i.text}{(i.weight ?? 1) !== 1 && tx("ws25.eval.141", { weight: i.weight ?? "" })}</legend>{i.desc && <p className="mb-2 text-sm text-muted-foreground">{i.desc}</p>}<StarPicker label={i.text} value={undefined} onChange={() => {}} naLabel={i.na ? tx("ws25.eval.120") : undefined} /></fieldset>)}<Button variant="outline" onClick={() => setEd({ ...ed, preview: false })}>{tx("ws25.eval.142")}</Button></>);
     return (
       <>
-        <h3 className="mb-2 text-lg font-bold">{tx("ws25.eval.143")} {ed.kind === "guardian" ? tx("ws25.eval.7") : tx("ws25.eval.144", { p0: ROLE_LABEL[ed.role_key] })}</h3>
+        <h3 className="mb-2 text-lg font-bold">{tx("ws25.eval.143")} {ed.kind === "guardian" ? tx("ws25.eval.7") : tx("ws25.eval.144", { p0: ROLE_LABEL[ed.role_key] ?? "" })}</h3>
         <p className="mb-3 text-sm text-muted-foreground">{tx("ws25.eval.145")}</p>
         <div className="mb-3 grid gap-3 sm:grid-cols-2"><div><Label>{tx("ws25.eval.146")}</Label><Input value={ed.title} onChange={(e) => setEd({ ...ed, title: e.target.value })} /></div><div><Label>{tx("ws25.eval.147")}</Label><Input value={ed.description} onChange={(e) => setEd({ ...ed, description: e.target.value })} /></div></div>
         {ed.items.map((i, k) => (
@@ -360,7 +360,7 @@ function FormsTab({ orgId, owner }: { orgId: string; owner: boolean }) { const t
       {groups.map((g) => { const vs = forms.data!.filter((f) => f.kind + "|" + f.role_key === g); const cur = vs.find((f) => f.status === "draft") ?? vs.find((f) => f.status === "published") ?? vs[0]!;
         return (
           <section key={g} className="mb-3 rounded-lg border bg-card p-3">
-            <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold">{cur.kind === "guardian" ? tx("ws25.eval.163") : tx("ws25.eval.164", { p0: ROLE_LABEL[cur.role_key] })}</h3>
+            <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold">{cur.kind === "guardian" ? tx("ws25.eval.163") : tx("ws25.eval.164", { p0: ROLE_LABEL[cur.role_key] ?? "" })}</h3>
               {canEdit && <Button size="sm" onClick={() => setEd({ kind: cur.kind, role_key: cur.role_key, title: cur.title, description: cur.description ?? "", items: cur.items, preview: false })}>{cur.status === "draft" ? tx("ws25.eval.165") : tx("ws25.eval.166")}</Button>}</div>
             <ul className="mt-2 text-sm">{vs.map((f) => <li key={f.id}>{tx("ws25.eval.93")} {f.version} · {f.items.length} {tx("ws25.eval.167")} {f.status === "published" ? tx("ws25.eval.168") : f.status === "draft" ? tx("ws25.eval.107") : tx("ws25.eval.169")}</li>)}</ul>
           </section>); })}

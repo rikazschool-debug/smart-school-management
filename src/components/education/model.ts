@@ -44,7 +44,7 @@ export function goalMark(followups: Follow[], index: number, mark: "activity" | 
 export function planProgress(goals: string[], followups: Follow[]) { return { done: goals.filter((_, i) => goalDone(followups, i)).length, total: goals.length }; }
 export function isOverdue(r: Pick<EduRecord, "due_date" | "status">, today: string) { return !!r.due_date && r.due_date < today && r.status !== "completed" && r.status !== "closed"; }
 export function filterLabels(kind: EduKind, f: EduFilter) {
-  return [f.q && tr("ws25.edu.model.111", { q: f.q }), f.category && EDU_CATEGORIES[kind][f.category], f.area && EDU_AREAS[kind].options[f.area], f.status && statusOptions(kind)[f.status], f.priority && tr("ws25.edu.model.112", { p0: EDU_PRIORITY[f.priority] }), f.from && tr("ws25.edu.model.113", { from: f.from }), f.to && tr("ws25.edu.model.114", { to: f.to }), f.overdue && tr("ws25.edu.model.115")].filter(Boolean) as string[];
+  return [f.q && tr("ws25.edu.model.111", { q: f.q }), f.category && EDU_CATEGORIES[kind][f.category], f.area && EDU_AREAS[kind].options[f.area], f.status && statusOptions(kind)[f.status], f.priority && tr("ws25.edu.model.112", { p0: EDU_PRIORITY[f.priority] ?? "" }), f.from && tr("ws25.edu.model.113", { from: f.from }), f.to && tr("ws25.edu.model.114", { to: f.to }), f.overdue && tr("ws25.edu.model.115")].filter(Boolean) as string[];
 }
 
 /** Plan statuses for student_plan/teacher_plan; must match public._edu_validate. Overdue is derived from due_date, never a status. */

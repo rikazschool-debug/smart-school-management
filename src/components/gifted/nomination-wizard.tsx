@@ -82,8 +82,8 @@ export function NominationWizard({ school, row, close }: { school: string; row?:
       </div>}
     </section>
     <div className="fixed inset-x-0 bottom-0 z-20 border-t bg-background/95 p-3 backdrop-blur"><div className="mx-auto flex max-w-4xl flex-wrap items-center gap-2">
-      <Button variant="outline" disabled={step === 0} onClick={() => setStep(step - 1)}><ArrowRight className="size-4" />{t("ws25.gift.nomination_wizard.36")}</Button>
-      {step < 3 && <Button disabled={!canNext} onClick={() => setStep(step + 1)}>{t("ws25.gift.nomination_wizard.37")}<ArrowLeft className="size-4" /></Button>}
+      <Button variant="outline" disabled={step === 0} onClick={() => setStep(step - 1)}><ArrowRight className="size-4 ltr:rotate-180" />{t("ws25.gift.nomination_wizard.36")}</Button>
+      {step < 3 && <Button disabled={!canNext} onClick={() => setStep(step + 1)}>{t("ws25.gift.nomination_wizard.37")}<ArrowLeft className="size-4 ltr:rotate-180" /></Button>}
       <span className="flex-1" />
       <Button variant="outline" disabled={busy || !student || !domains.length} onClick={() => save("draft")}><Save className="size-4" />{t("ws25.gift.nomination_wizard.38")}</Button>
       {step === 3 && <Button disabled={busy || issues.length > 0} onClick={() => save("sent")}><Send className="size-4" />{t("ws25.gift.nomination_wizard.39")}</Button>}

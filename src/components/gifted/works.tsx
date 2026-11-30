@@ -15,7 +15,7 @@ import { rotated, type Page } from "@/components/education/plan-evidence";
 import { GT_DOMAINS, VERIFY, WORK_KIND, WORK_LEVEL, workStats, type GtMe, type Program, type Work } from "./model";
 import { progQuery } from "./programs";
 import { gtToday } from "./nomination-wizard";
-import { useT, t as tr } from "@/i18n";
+import { useT, t as tr, fmtDate } from "@/i18n";
 
 const BUCKET = "rikaz-files"; const TYPES = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
 export const workQuery = (school: string) => ({ queryKey: ["gt-works", school], queryFn: async () => { const r = await db.rpc("gt_work_list", { _school: school }); if (r.error) throw r.error; return r.data as Work[]; } });
@@ -58,7 +58,7 @@ function WorkDetail({ w, me, onEdit, onDone }: { w: Work; me: GtMe; onEdit: () =
         {w.links.map((l, i) => <li key={i}><a className="inline-flex items-center gap-1 text-primary underline" href={l.url} target="_blank" rel="noreferrer">{l.title || l.url}<ExternalLink className="size-3" /></a></li>)}</ul>
       {preview && <div className="mt-2 space-y-2 rounded-lg border p-2"><div className="flex justify-between"><b className="text-sm">{preview.name}</b><div className="flex gap-1"><Button size="sm" variant="ghost" onClick={() => { const win = window.open(preview.url, "_blank", "noopener"); if (win) setTimeout(() => win.print(), 800); }}><Printer className="size-4" />{t("ws25.gift.works.31")}</Button><Button size="sm" variant="ghost" onClick={() => setPreview(null)}>{t("ws25.gift.works.32")}</Button></div></div>{preview.mime === "application/pdf" ? <iframe title={preview.name} src={preview.url} className="h-96 w-full rounded" /> : <img src={preview.url} alt={preview.name} className="max-h-96 w-full object-contain" />}</div>}
     </div>
-    {w.verify_note && <p className="rounded-lg bg-muted/40 p-2 text-sm">{w.verify_note}</p>}{w.verifier && <p className="text-xs text-muted-foreground">{t("ws25.gift.works.33")} {w.verifier} — {new Date(w.verified_at!).toLocaleDateString("ar-SA")}</p>}
+    {w.verify_note && <p className="rounded-lg bg-muted/40 p-2 text-sm">{w.verify_note}</p>}{w.verifier && <p className="text-xs text-muted-foreground">{t("ws25.gift.works.33")} {w.verifier} — {fmtDate(w.verified_at!, { day: "numeric", month: "numeric", year: "numeric" })}</p>}
     {me.coord && <><Attach w={w} onDone={onDone} /><div className="flex flex-wrap gap-2"><Button variant="outline" onClick={onEdit}><Pencil className="size-4" />{t("ws25.gift.works.34")}</Button>{w.verify !== "verified" && <Button disabled={busy} onClick={() => verify("verified")}><CheckCircle2 className="size-4" />{t("ws25.gift.works.35")}</Button>}{w.verify === "pending" && <Button variant="outline" disabled={busy} onClick={() => verify("rejected")}><XCircle className="size-4" />{t("ws25.gift.works.36")}</Button>}</div></>}
     <p className="text-xs text-muted-foreground">{t("ws25.gift.works.37")}</p>
   </div>;
@@ -113,7 +113,7 @@ function WorkForm({ school, row, close }: { school: string; row?: Work | undefin
       <div className="space-y-1 sm:col-span-2"><Label htmlFor="wk-desc">{t("ws25.gift.works.70")}</Label><Textarea id="wk-desc" rows={3} value={d.description} onChange={(e) => set({ description: e.target.value })} /></div>
     </section>
     <section className="space-y-2 rounded-2xl border bg-card p-4"><h3 className="font-semibold">{t("ws25.gift.works.71")}{d.members.length}){d.members.length > 1 ? t("ws25.gift.works.72") : ""}</h3>
-      {d.members.map((m, i) => <div key={m.student_id} className="flex items-center gap-2"><span className="w-40 truncate text-sm">{names.get(m.student_id) ?? t("ws25.gift.works.73")}</span><Input aria-label={t("ws25.gift.works.74", { p0: names.get(m.student_id) })} placeholder={t("ws25.gift.works.75")} value={m.role} onChange={(e) => set({ members: d.members.map((x, j) => (j === i ? { ...x, role: e.target.value } : x)) })} /><Button size="icon" variant="ghost" aria-label={t("ws25.gift.works.76")} onClick={() => set({ members: d.members.filter((_, j) => j !== i) })}><Trash2 className="size-4" /></Button></div>)}
+      {d.members.map((m, i) => <div key={m.student_id} className="flex items-center gap-2"><span className="w-40 truncate text-sm">{names.get(m.student_id) ?? t("ws25.gift.works.73")}</span><Input aria-label={t("ws25.gift.works.74", { p0: names.get(m.student_id) ?? "" })} placeholder={t("ws25.gift.works.75")} value={m.role} onChange={(e) => set({ members: d.members.map((x, j) => (j === i ? { ...x, role: e.target.value } : x)) })} /><Button size="icon" variant="ghost" aria-label={t("ws25.gift.works.76")} onClick={() => set({ members: d.members.filter((_, j) => j !== i) })}><Trash2 className="size-4" /></Button></div>)}
       <div className="flex flex-wrap gap-1.5">{(studs.data ?? []).filter((s) => !d.members.some((m) => m.student_id === s.id)).map((s) => <button key={s.id} type="button" className="rounded-full border px-2.5 py-1 text-sm hover:bg-muted" onClick={() => set({ members: [...d.members, { student_id: s.id, role: "" }] })}><Plus className="inline size-3" /> {s.name}</button>)}</div>
       {!studs.data?.length && <p className="text-xs text-muted-foreground">{t("ws25.gift.works.77")}</p>}
     </section>

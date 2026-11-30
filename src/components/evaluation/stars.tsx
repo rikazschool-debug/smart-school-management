@@ -5,7 +5,7 @@ import { lazyList } from "@/i18n/ws25";
 
 export const STAR_LABELS = lazyList(["ws25.manual.st1", "ws25.manual.st2", "ws25.manual.st3", "ws25.manual.st4", "ws25.manual.st5"]);
 
-/** Accessible 1–5 star picker + optional «لا أستطيع التقييم»/«غير منطبق». RTL: ArrowLeft = more stars. */
+/** Accessible 1–5 star picker + optional «لا أستطيع التقييم»/«غير منطبق». Toward the end of the line = more stars (ArrowLeft in RTL, ArrowRight in LTR). */
 export function StarPicker({ value, onChange, label, naLabel }: { value: number | "na" | undefined; onChange: (v: number | "na" | undefined) => void; label: string; naLabel?: string | undefined }) { const t = useT();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const cur = typeof value === "number" ? value : 0;
@@ -13,7 +13,7 @@ export function StarPicker({ value, onChange, label, naLabel }: { value: number 
   return (
     <div className="flex flex-wrap items-center gap-2">
       <div role="radiogroup" aria-label={label} className="flex gap-1"
-        onKeyDown={(e) => { if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); move(cur + 1); } if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); move(cur - 1); } }}>
+        onKeyDown={(e) => { const more = document.documentElement.dir === "ltr" ? "ArrowRight" : "ArrowLeft", less = more === "ArrowLeft" ? "ArrowRight" : "ArrowLeft"; if (e.key === more || e.key === "ArrowUp") { e.preventDefault(); move(cur + 1); } if (e.key === less || e.key === "ArrowDown") { e.preventDefault(); move(cur - 1); } }}>
         {[1, 2, 3, 4, 5].map((s) => (
           <button key={s} ref={(el) => { refs.current[s - 1] = el; }} type="button" role="radio" aria-checked={cur === s} aria-label={`${s} — ${STAR_LABELS[s - 1]}`}
             tabIndex={cur === s || (cur === 0 && s === 1) ? 0 : -1} title={STAR_LABELS[s - 1]} onClick={() => onChange(s)}

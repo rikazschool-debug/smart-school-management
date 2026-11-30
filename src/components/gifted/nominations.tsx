@@ -12,7 +12,7 @@ import { arabicError } from "@/lib/session";
 import { askText } from "@/components/confirm";
 import { GT_DOMAINS, GT_SOURCES, GT_STATUS, GT_TONE, nomActions, type GtMe, type Nomination } from "./model";
 import { NominationWizard, gtToday } from "./nomination-wizard";
-import { useT, t as tr } from "@/i18n";
+import { useT, t as tr, fmtDate } from "@/i18n";
 
 export const nomQuery = (school: string) => ({ queryKey: ["gt-noms", school], queryFn: async () => { const r = await db.rpc("gt_nom_list", { _school: school }); if (r.error) throw r.error; return r.data as Nomination[]; } });
 const ACT: Record<string, { label: string; icon: typeof Eye; prompt?: string }> = {
@@ -57,7 +57,7 @@ export function Nominations({ school, me, openId, onSel }: { school: string; me:
       <div className="space-y-4 rounded-2xl border bg-card p-5">
         <div className="flex flex-wrap items-start justify-between gap-2"><div><h3 className="text-lg font-bold">{open.student}</h3><p className="text-xs text-muted-foreground">{[open.stage, open.grade, open.section].filter(Boolean).join(" · ")}{open.csmart ? ` · C‑Smart ${open.csmart}` : ""} · {open.year ?? ""}</p></div><span className={`rounded-full px-2.5 py-1 text-xs ${GT_TONE[open.status]}`}>{GT_STATUS[open.status]}</span></div>
         <dl className="grid gap-2 text-sm sm:grid-cols-2"><div><dt className="text-muted-foreground">{t("ws25.gift.nominations.20")}</dt><dd>{open.nominator ?? "—"}</dd></div><div><dt className="text-muted-foreground">{t("ws25.gift.nominations.21")}</dt><dd>{GT_SOURCES[open.source] ?? open.source}</dd></div>
-          {open.decider && <div className="sm:col-span-2"><dt className="text-muted-foreground">{t("ws25.gift.nominations.22")}</dt><dd>{open.decider} — {new Date(open.decided_at!).toLocaleDateString("ar-SA")}{open.decision_reason ? `: ${open.decision_reason}` : ""}</dd></div>}
+          {open.decider && <div className="sm:col-span-2"><dt className="text-muted-foreground">{t("ws25.gift.nominations.22")}</dt><dd>{open.decider} — {fmtDate(open.decided_at!, { day: "numeric", month: "numeric", year: "numeric" })}{open.decision_reason ? `: ${open.decision_reason}` : ""}</dd></div>}
           {open.request_note && open.status === "needs_info" && <div className="sm:col-span-2 rounded-lg bg-accent/20 p-2"><dt className="font-semibold">{t("ws25.gift.nominations.23")}</dt><dd>{open.request_note}</dd></div>}</dl>
         <div><h4 className="mb-2 text-sm font-semibold">{t("ws25.gift.nominations.24")}{open.indicator_count})</h4>{open.indicators.length ? <ul className="space-y-2">{open.indicators.map((x, i) => <li key={i} className="rounded-lg bg-muted/40 p-2 text-sm"><span className="text-xs text-muted-foreground">{x.date} · {GT_DOMAINS[x.domain] ?? t("ws25.gift.nominations.25")}{x.added ? t("ws25.gift.nominations.26") : ""}</span><p>{x.note}</p></li>)}</ul> : <p className="text-sm text-muted-foreground">{t("ws25.gift.nominations.27")}</p>}</div>
         <p className="rounded-lg border bg-muted/30 p-2 text-xs text-muted-foreground">{t("ws25.gift.nominations.28")}</p>
