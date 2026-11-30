@@ -1,5 +1,11 @@
 import { tl } from "@/i18n";
 
+/** Keep selection tied to the displayed school list; preparing years need an explicit choice. */
+export function selectedAcademicYearId(years: readonly { id?: unknown; is_current?: unknown }[], selected = ""): string {
+  const year = years.find((item) => item.id === selected) ?? years.find((item) => item.is_current === true);
+  return typeof year?.id === "string" ? year.id : "";
+}
+
 /** One display format for school years across Rikaz: «1448/1449 هـ» (Hijri) or «2026/2027 م» (Gregorian).
  *  Stored names stay untouched; this only formats what is shown or newly saved. */
 export function formatAcademicYear(name: string | null | undefined): string {

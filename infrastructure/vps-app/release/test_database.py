@@ -2,7 +2,7 @@
 import concurrent.futures,json,os,pathlib,tempfile,unittest
 from policy import ReleaseError,digest
 from database import Database,apply_pending,dump_backup,verify_backup_restore
-from qa import Sandbox,bootstrap
+from qa import Sandbox,bootstrap,bootstrap_roles
 
 @unittest.skipUnless(os.environ.get('RK_RELEASE_DB_TESTS')=='1','isolated Docker database tests are opt-in')
 class DatabaseReleaseTests(unittest.TestCase):
@@ -66,5 +66,13 @@ class DatabaseReleaseTests(unittest.TestCase):
             db.sql("SELECT vault.create_secret('qa-only-roundtrip','qa-vault-check','isolated fixture');")
             result=db.json("SELECT jsonb_build_object('same',decrypted_secret='qa-only-roundtrip','pgsodium',position('pgsodium' in current_setting('shared_preload_libraries'))>0)FROM vault.decrypted_secrets WHERE name='qa-vault-check'")
             self.assertEqual(result,{'same':True,'pgsodium':True})
+    def test_backup_restores_worker_acl_without_a_login_or_password(self):
+        with Sandbox(self.root)as isolated:
+            bootstrap_roles(isolated,self.root);db=isolated.db
+            db.sql('CREATE SCHEMA worker_restore_qa;CREATE TABLE worker_restore_qa.sentinel(id int);GRANT SELECT ON worker_restore_qa.sentinel TO push_worker;')
+            flags=db.json("SELECT jsonb_build_object('login',rolcanlogin,'superuser',rolsuper,'createRole',rolcreaterole,'createDb',rolcreatedb,'bypassRls',rolbypassrls,'passwordAbsent',rolpassword IS NULL)FROM pg_authid WHERE rolname='push_worker'")
+            self.assertEqual(flags,{'login':False,'superuser':False,'createRole':False,'createDb':False,'bypassRls':False,'passwordAbsent':True})
+            proof=dump_backup(db,self.files/'worker-backup')
+            self.assertTrue(verify_backup_restore(pathlib.Path(proof['file']),self.root)['isolated_restore_verified'])
 
 if __name__=='__main__':unittest.main()

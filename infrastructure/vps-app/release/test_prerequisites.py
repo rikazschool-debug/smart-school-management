@@ -107,4 +107,36 @@ class PrerequisiteTests(unittest.TestCase):
         with self.assertRaisesRegex(ReleaseError,'foreign_migration'):
             validate_history(m,self.base,self.history(m,['20260101000000','20260301000000']),'vps')
 
+    def data_operation_fixture(self):
+        sql="DO $$BEGIN DELETE FROM public.registry WHERE code='synthetic-only';END$$;"
+        self.add('20260701000000',sql)
+        self.data_fixture=self.root/'infrastructure/vps-app/release/fixtures/cloud-data-operation-noop.sql'
+        self.data_fixture.parent.mkdir(parents=True);self.data_fixture.write_text('SELECT 1;')
+        self.data_ops=[{'version':'20260701000000','source_sha256':digest(sql),'kind':'test_organization_cleanup'}]
+        self.data_ops_path=self.root/'infrastructure/vps-app/cloud-data-operations.json';self.save_data_ops()
+    def save_data_ops(self):self.data_ops_path.write_text(canonical(self.data_ops))
+    def test_data_cleanup_excluded_from_vps_and_only_noop_used_in_cloud_qa(self):
+        self.data_operation_fixture();m=self.manifest();self.assertNotIn('20260701000000',[x['version']for x in target_migrations(m,'vps')])
+        item=next(x for x in target_migrations(m,'cloud')if x['version']=='20260701000000')
+        self.assertEqual(item['qa_replay_sha256'],digest('SELECT 1;'))
+    def test_data_operation_source_change_stops_release(self):
+        self.data_operation_fixture();self.add('20260701000000',"DO $$BEGIN DELETE FROM public.registry;END$$;")
+        with self.assertRaisesRegex(ReleaseError,'source_changed'):self.manifest()
+    def test_data_operation_cannot_be_applied_in_vps_ledger(self):
+        self.data_operation_fixture();m=self.manifest()
+        with self.assertRaisesRegex(ReleaseError,'foreign_migration'):
+            validate_history(m,self.base,self.history(m,['20260101000000','20260701000000']),'vps')
+    def test_data_operation_cannot_hide_declarative_changes(self):
+        self.data_operation_fixture();sql='CREATE TABLE public.hidden(id int);';self.add('20260701000000',sql);self.data_ops[0]['source_sha256']=digest(sql);self.save_data_ops()
+        with self.assertRaisesRegex(ReleaseError,'not_reviewed_do'):self.manifest()
+    def test_data_operation_qa_fixture_cannot_execute_data_change(self):
+        self.data_operation_fixture();self.data_fixture.write_text('DELETE FROM public.registry;')
+        with self.assertRaisesRegex(ReleaseError,'fixture_changed'):self.manifest()
+    def test_data_operation_declaration_is_unique(self):
+        self.data_operation_fixture();self.data_ops*=2;self.save_data_ops()
+        with self.assertRaisesRegex(ReleaseError,'reference_invalid'):self.manifest()
+    def test_data_operation_scope_is_frozen_in_manifest(self):
+        self.data_operation_fixture();m=self.manifest();m['cloud_data_operations'][0]['source_sha256']='0'*64
+        with self.assertRaisesRegex(ReleaseError,'digest'):verify_manifest(m)
+
 if __name__=='__main__':unittest.main()

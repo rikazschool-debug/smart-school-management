@@ -49,4 +49,21 @@ class CloudRepairAuditTests(unittest.TestCase):
         self.history[0]['ledger_md5']='different'
         with self.assertRaisesRegex(ReleaseError,'historical_ledger_changed'):self.audit()
 
+    def data_operation(self,applied=True):
+        sql="DO $$BEGIN DELETE FROM public.au_events WHERE code='synthetic-only';END$$;"
+        (self.source/'supabase/migrations/20260601000000_cleanup.sql').write_text(sql)
+        fixture=self.source/'infrastructure/vps-app/release/fixtures/cloud-data-operation-noop.sql';fixture.parent.mkdir(parents=True);fixture.write_text('SELECT 1;')
+        (self.source/'infrastructure/vps-app/cloud-data-operations.json').write_text(canonical([{'version':'20260601000000','source_sha256':digest(sql),'kind':'test_organization_cleanup'}]))
+        self.manifest=make_manifest(self.source,self.sha);item=next(x for x in self.manifest['migrations']if x['version']=='20260601000000')
+        if applied:self.history.append({'version':item['version'],'source_md5':item['source_md5'],'ledger_md5':'unchanged'})
+        key=history_key([x['version']for x in target_migrations(self.manifest,'cloud')]);self.proof['states']={key:{'catalog':self.catalog}}
+    def test_known_data_operations_remain_cloud_only_with_verified_provenance(self):
+        self.data_operation();r=self.audit();self.assertIn('20260601000000',r['operational_cleanup_excluded_from_vps'])
+    def test_data_operation_missing_in_cloud_is_not_invented_or_applied(self):
+        self.data_operation(applied=False)
+        with self.assertRaisesRegex(ReleaseError,'data_operation_history_mismatch'):self.audit()
+    def test_data_operation_with_different_source_is_rejected(self):
+        self.data_operation();self.history[-1]['source_md5']='changed'
+        with self.assertRaisesRegex(ReleaseError,'data_operation_history_mismatch'):self.audit()
+
 if __name__=='__main__':unittest.main()

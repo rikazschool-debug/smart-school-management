@@ -99,6 +99,10 @@ def audit_cloud(trusted_root,work,config):
     applied={m['version']for m in history};missing=common-applied
     if applied-common:raise ReleaseError('cloud_history_not_represented_in_git')
     history_rows={m['version']:m for m in history};items={m['version']:m for m in manifest['migrations']};equivalent=set()
+    for rule in manifest.get('cloud_data_operations',[]):
+        actual=history_rows.get(rule['version'])
+        if not actual or actual.get('source_md5')!=items[rule['version']]['source_md5']:
+            raise ReleaseError('cloud_data_operation_history_mismatch')
     for rule in manifest.get('operational_cloud_migrations',[]):
         if rule['schema_replacement']in missing:
             original=history_rows.get(rule['version'],{})
@@ -117,7 +121,7 @@ def audit_cloud(trusted_root,work,config):
         expected_registry=proof['prerequisite_registry']
         if set(actual_registry)!=set(registry_codes)or any(actual_registry[k]!=expected_registry[k]for k in registry_codes):
             raise ReleaseError('cloud_registry_seed_drift')
-    return {'passed':True,'project':CLOUD_PROJECT,'audited_test_commit':head,'selected_release_kept_separate':True,'queries_read_only':True,'unapplied_noop_registry_repairs':sorted(registry_missing),'unapplied_schema_equivalent_replacements':sorted(equivalent),'existing_registry_rows_verified':len(registry_codes),'operational_cleanup_excluded_from_vps':[r['version']for r in manifest.get('operational_cloud_migrations',[])]}
+    return {'passed':True,'project':CLOUD_PROJECT,'audited_test_commit':head,'selected_release_kept_separate':True,'queries_read_only':True,'unapplied_noop_registry_repairs':sorted(registry_missing),'unapplied_schema_equivalent_replacements':sorted(equivalent),'existing_registry_rows_verified':len(registry_codes),'operational_cleanup_excluded_from_vps':sorted(r['version']for r in manifest.get('operational_cloud_migrations',[])+manifest.get('cloud_data_operations',[]))}
 
 def coordinate(operations,manifest,approved_id,risk_approval_id,receipt):
     """Deterministic phases, tested with injected failures. No database down/reset path exists."""
@@ -172,6 +176,7 @@ class ProductionOperations:
         if self.previous['State'].get('Health',{}).get('Status')!='healthy':raise ReleaseError('current_application_unhealthy')
         self.worker_active=subprocess.run(['systemctl','is-active','--quiet','rikaz-message-worker.timer']).returncode==0
     def validate(self,manifest):
+        self.preserved_runtime=manifest.get('preserved_vps_runtime')
         # SSH stdout is the single final JSON receipt, not hundreds of replay events.
         with(self.work/'isolated-validation.log').open('a')as progress:
             os.chmod(progress.name,0o600)
@@ -180,7 +185,7 @@ class ProductionOperations:
                 self.proof=replay(self.root,manifest,'vps',self.work/'vps-replay.json',applied_versions=[m['version']for m in self.history])
                 key=history_key([m['version']for m in self.history])
                 if key not in self.proof['states']:raise ReleaseError('production_history_not_supported_by_candidate')
-                compare_catalog(self.proof['states'][key]['catalog'],self.db.catalog(self.root))
+                compare_catalog(self.proof['states'][key]['catalog'],self.db.catalog(self.root),self.preserved_runtime)
                 self._build_image(manifest)
     def _build_image(self,manifest):
         values=env_values(pathlib.Path('/etc/rikaz/app/build-public.env'))
@@ -202,7 +207,7 @@ class ProductionOperations:
     def migrate(self):
         for version in apply_pending(self.db,self.root,self.pending,self.history,{}):yield version
         expected=self.proof['states'][history_key([m['version']for m in self.history]+[m['version']for m in self.pending])]['catalog']
-        compare_catalog(expected,self.db.catalog(self.root))
+        compare_catalog(expected,self.db.catalog(self.root),self.preserved_runtime)
     def _compose(self,image,source):
         values=env_values(pathlib.Path('/etc/rikaz/app/build-public.env'));values['RIKAZ_APP_IMAGE']=image
         file=self.work/'public-compose.env';file.write_text(''.join(k+'='+v+'\n'for k,v in values.items()));file.chmod(0o600)
