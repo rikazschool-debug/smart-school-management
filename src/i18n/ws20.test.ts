@@ -7,7 +7,8 @@ const ph = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().
 
 describe("ws20 automation dictionary", () => {
   it("has the same keys in ar and en", () => {
-    expect(Object.keys(ws20Dicts.en).sort()).toEqual(Object.keys(ws20Dicts.ar).sort());
+    const lit = (k: string) => /[\u0600-\u06FF]/.test(k); // Arabic-keyed entries (tl) exist only in en
+    expect(Object.keys(ws20Dicts.en).filter((k) => !lit(k)).sort()).toEqual(Object.keys(ws20Dicts.ar).sort());
   });
   it("keeps the same placeholders in both languages", () => {
     for (const k of Object.keys(ws20Dicts.ar)) expect(ph(ws20Dicts.en[k]!), k).toBe(ph(ws20Dicts.ar[k]!));

@@ -1,3 +1,4 @@
+import { arLoc, flowArrow } from "../lazy";
 import { createContext, memo, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useBlocker } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -44,13 +45,13 @@ function summary(kind: NodeKind, d: Record<string, unknown>, r: Any, meta: RuleM
   const rc = (c: string) => ((r?.recipients ?? []) as Any[]).find((x) => x.code === c)?.label ?? c;
   switch (kind) {
     case "trigger": { const ev = ((r?.events ?? []) as Any[]).find((e) => e.code === meta?.event); return ev ? `${ev.label} · ${SCHED[meta?.schedule?.type] ?? ""}` : tr("au.d_designer.5"); }
-    case "notify": case "reminder": return `${String(d["title"] ?? tr("au.d_designer.6"))} ← ${((d["recipients"] as string[]) ?? []).map(rc).join(tr("au.templates.42")) || tr("au.d_designer.7")}`;
+    case "notify": case "reminder": return `${String(d["title"] ?? tr("au.d_designer.6"))} ${flowArrow()} ${((d["recipients"] as string[]) ?? []).map(rc).join(tr("au.templates.42")) || tr("au.d_designer.7")}`;
     case "escalate": return tr("au.d_designer.8", { p1: d["to"] ? rc(String(d["to"])) : "—" });
-    case "task": return `${String(d["title"] ?? "")} ← ${d["assignee"] ? rc(String(d["assignee"])) : "—"}`;
-    case "review": return `${String(d["title"] ?? "")} ← ${d["to"] ? rc(String(d["to"])) : "—"}`;
+    case "task": return `${String(d["title"] ?? "")} ${flowArrow()} ${d["assignee"] ? rc(String(d["assignee"])) : "—"}`;
+    case "review": return `${String(d["title"] ?? "")} ${flowArrow()} ${d["to"] ? rc(String(d["to"])) : "—"}`;
     case "mt_request": case "report": return `${String(d["title"] ?? tr("au.d_designer.6"))}${d["key"] ? ` · ${String(d["key"])}` : ""}`;
     case "hr_letter": return tr("au.d_designer.9", { p1: String(d["purpose"] ?? "") });
-    case "set": return d["field"] ? `${String(d["field"])} ← ${String(d["value"] ?? "")}` : tr("au.d_designer.10");
+    case "set": return d["field"] ? `${String(d["field"])} ${flowArrow()} ${String(d["value"] ?? "")}` : tr("au.d_designer.10");
     case "wait_until": return d["when"] ? tr("au.d_designer.11", { p1: Math.round(Number(d["max_minutes"] ?? 10080) / 60) }) : tr("au.d_designer.12");
     case "wait": { if (d["until_var"]) return tr("au.d_designer.14", { p1: String(d["until_var"]), p2: Number(d["offset_days"] ?? 0) ? tr("au.d_designer.13", { p1: Number(d["offset_days"]) }) : "" }); const m = Number(d["minutes"] ?? 0); return m >= 1440 && m % 1440 === 0 ? tr("au.templates.46", { p1: m / 1440 }) : m >= 60 && m % 60 === 0 ? tr("au.d_designer.15", { p1: m / 60 }) : tr("au.d_designer.16", { m }); }
     case "filter": case "if": return d["when"] ? tr("au.d_designer.17") : tr("au.d_designer.12");
@@ -300,7 +301,7 @@ function DesignerInner({ orgId, ruleId, me, onRule }: { orgId: string; ruleId?: 
             {info?.risk && RISK[info.risk] && <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-semibold ${RISK[info.risk]![1]}`} title={RISK[info.risk]![2]}>{tr("au.approvals.21", { p1: RISK[info.risk]![0] })}</span>}
             {info?.approved_version && <span className="text-[11px] text-muted-foreground">{tr("au.d_designer.63", { p1: info.approved_version, p2: info.active ? tr("au.d_designer.44") : "" })}</span>}</div>
           {info?.review_note && ["needs_changes", "rejected"].includes(status) && <div className="text-[11px] font-semibold text-destructive">{tr("au.d_designer.64", { p1: info.review_note })}</div>}
-          <div className="text-[11px] text-muted-foreground">{saving ? tr("au.d_designer.45") : dirty ? (ruleId && canSave ? tr("au.d_designer.46") : tr("au.d_designer.47")) : savedAt ? tr("au.d_designer.48", { p1: savedAt.toLocaleTimeString("ar-SA") }) : ruleId ? tr("au.d_designer.49") : tr("au.d_designer.50")}</div>
+          <div className="text-[11px] text-muted-foreground">{saving ? tr("au.d_designer.45") : dirty ? (ruleId && canSave ? tr("au.d_designer.46") : tr("au.d_designer.47")) : savedAt ? tr("au.d_designer.48", { p1: savedAt.toLocaleTimeString(arLoc("ar-SA")) }) : ruleId ? tr("au.d_designer.49") : tr("au.d_designer.50")}</div>
         </div>
         <div className="flex flex-wrap items-center gap-1">
           <TB l={tr("au.d_designer.51")} onClick={undo} disabled={!hist.current.past.length}><Undo2 className="size-4" /></TB>

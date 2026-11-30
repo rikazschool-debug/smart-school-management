@@ -2316,6 +2316,14 @@ const en: Dict = {
   "au.x.needsSetup": "Needs setup",
   "au.x.ready": "Ready to use",
   "au.x.mayTakeMinute": "This may take up to a minute.",
+  "لا يمكن الحذف: السجل مرتبط بسجلات أخرى. أوقفه أو انقل ارتباطاته أولًا.": "Cannot delete: the record is linked to other records. Stop it or move its links first.",
+  "السجل موجود مسبقًا (تكرار غير مسموح).": "The record already exists (duplicates are not allowed).",
+  "ليست لديك صلاحية لهذا الإجراء.": "You do not have permission for this action.",
+  "بيانات الدخول غير صحيحة.": "The login details are incorrect.",
+  "محاولات كثيرة؛ انتظر قليلًا ثم حاول مجددًا.": "Too many attempts; wait a moment and try again.",
+  "لم يتم تأكيد البريد الإلكتروني بعد.": "The email address has not been confirmed yet.",
+  "تعذّر الاتصال بالإنترنت، ولم يُحفظ شيء. ما كتبته باقٍ في الصفحة؛ أعد المحاولة بعد عودة الاتصال.": "Could not connect to the internet and nothing was saved. What you typed is still on the page; try again once you are back online.",
+  "عدّل شخص آخر هذا السجل بعد فتحك له، فلم تُحفظ تعديلاتك حتى لا تُمحى تعديلاته. انسخ ما كتبته ثم أعد فتح السجل.": "Someone else edited this record after you opened it, so your changes were not saved to avoid overwriting theirs. Copy what you typed, then reopen the record.",
 };
 
 registerDict("ar", ar);

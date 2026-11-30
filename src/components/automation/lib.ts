@@ -1,6 +1,7 @@
+import { arLoc } from "./lazy";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { tr, localeOf } from "@/i18n";
+import { tr } from "@/i18n";
 import { lazy } from "./lazy";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -12,8 +13,8 @@ export async function rpc<T>(fn: string, args: Record<string, unknown>): Promise
   if (r.error) throw r.error;
   return r.data;
 }
-export const fmt = (t?: string | null) => (t ? new Date(t).toLocaleString(localeOf(), { timeZone: "Asia/Riyadh", dateStyle: "short", timeStyle: "short" }) : "—");
-export const fmtDay = (t?: string | null) => (t ? new Date(t).toLocaleDateString(localeOf(), { timeZone: "Asia/Riyadh", month: "short", day: "numeric" }) : "—");
+export const fmt = (t?: string | null) => (t ? new Date(t).toLocaleString(arLoc("ar-SA"), { timeZone: "Asia/Riyadh", dateStyle: "short", timeStyle: "short" }) : "—");
+export const fmtDay = (t?: string | null) => (t ? new Date(t).toLocaleDateString(arLoc("ar-SA"), { timeZone: "Asia/Riyadh", month: "short", day: "numeric" }) : "—");
 export const ms = (v?: number | null) => (v == null ? "—" : v >= 60000 ? tr("au.lib.1", { p1: Math.round(v / 60000) }) : v >= 1000 ? tr("au.lib.2", { p1: (v / 1000).toFixed(1) }) : `${v} ms`);
 
 export type AuMe = { owner: boolean; full: boolean; perms: Record<string, boolean>; separate_approver: boolean; delegations: Any[] };

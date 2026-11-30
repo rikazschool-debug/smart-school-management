@@ -1,6 +1,6 @@
 import { Bell, BellRing, Flag, ListChecks, FileSearch, Hourglass, GitBranch, Split, OctagonX, Filter, Zap, Wrench, FileText, BarChart3, PenLine, Timer, type LucideIcon } from "lucide-react";
 import type { NodeKind } from "./flow";
-import { tr } from "@/i18n";
+import { tr, tl } from "@/i18n";
 import { lazy } from "../lazy";
 
 export const KIND = lazy<Record<NodeKind, { l: string; d: string; i: LucideIcon; group: "start" | "cond" | "action" | "flow" }>>(() => ({
@@ -64,5 +64,5 @@ const SERVER = lazy<[RegExp, string][]>(() => ([
 ]));
 export function serverMsg(m: string): string {
   for (const [r, s] of SERVER) { const x = r.exec(m); if (x) return s.replace("$1", x[1] ?? ""); }
-  return m;
+  return tl(m);
 }

@@ -1,6 +1,7 @@
 // Automation reports: data snapshots generated on the server by approved rules (au_reports). Reading is RLS-bound:
 // only people the rule shared the report with (and still active) or the system manager. PDF/Excel are rendered from the
 // stored snapshot by the shared export service (src/lib/export.ts), so school branding stays the same everywhere.
+import { arLoc } from "./lazy";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { FileSpreadsheet, FileText, ChevronLeft, Download } from "lucide-react";
@@ -10,10 +11,10 @@ import { Button } from "@/components/ui/button";
 import { EmptyState, ErrorState, LoadingState, PageHeader } from "@/components/states";
 import { exportPdf, exportXlsx } from "@/lib/export";
 import { rpc, type Any } from "@/components/automation/lib";
-import { tr, useLang, localeOf } from "@/i18n";
+import { tr, useLang } from "@/i18n";
 import { lazy } from "./lazy";
 
-const fmtDate = (s: string) => new Date(s).toLocaleString(localeOf(), { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Riyadh" });
+const fmtDate = (s: string) => new Date(s).toLocaleString(arLoc("ar-SA-u-nu-latn"), { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Riyadh" });
 const cell = (v: unknown) => (v === null || v === undefined ? "—" : typeof v === "boolean" ? (v ? tr("au.templates.37") : tr("au.templates.38")) : typeof v === "number" ? v : String(v));
 const SUM_LABELS = lazy<Record<string, string>>(() => ({ days: tr("au.auto_reports.1"), present: tr("au.auto_reports.2"), late: tr("au.auto_reports.3"), absent: tr("au.auto_reports.4"), excused: tr("au.auto_reports.5"), total: tr("au.auto_reports.6"), absence_rate: tr("au.auto_reports.7"), count: tr("au.auto_reports.8") }));
 export function AutoReportsList({ orgId }: { orgId: string }) { useLang();

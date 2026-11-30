@@ -1,3 +1,4 @@
+import { arLoc } from "./lazy";
 import { useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -19,7 +20,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { ErrorState, ForbiddenState, LoadingState } from "@/components/states";
 import { arabicError } from "@/lib/session";
 import { selectCls } from "@/components/ui/native-select";
-import { tr, useLang, fmtDate, localeOf } from "@/i18n";
+import { tr, useLang, fmtDate } from "@/i18n";
 import { lazy } from "./lazy";
 
 export type AuTab = "overview" | "rules" | "designer" | "approvals" | "events" | "conditions" | "actions" | "schedule" | "simulate" | "monitor" | "failed" | "existing" | "audit" | "channels" | "access" | "settings" | "templates";
@@ -197,7 +198,7 @@ function Schedule({ r }: { r: Any }) { useLang();
 }
 
 function rpc<T>(fn: string, args: Record<string, unknown>) { return supabase.rpc(fn as never, args as never) as unknown as Promise<{ data: T; error: { message: string } | null }>; }
-const fmt = (t?: string | null) => (t ? new Date(t).toLocaleString(localeOf(), { timeZone: "Asia/Riyadh", dateStyle: "short", timeStyle: "short" }) : "—");
+const fmt = (t?: string | null) => (t ? new Date(t).toLocaleString(arLoc("ar-SA"), { timeZone: "Asia/Riyadh", dateStyle: "short", timeStyle: "short" }) : "—");
 const JOB_ST = lazy<Record<string, string>>(() => ({ queued: tr("au.channels_tab.2"), done: tr("au.page.94"), cancelled: tr("au.page.95"), dead: tr("au.page.96") }));
 function EngineHealth({ orgId }: { orgId: string }) { useLang();
   const m = useQuery({ queryKey: ["au-monitor", orgId], refetchInterval: 30000, queryFn: async () => { const r = await rpc<Any>("au_monitor", { _org: orgId }); if (r.error) throw r.error; return r.data; } });
