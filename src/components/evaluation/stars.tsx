@@ -1,10 +1,12 @@
 import { Star } from "lucide-react";
 import { useRef } from "react";
+import { useT } from "@/i18n";
+import { lazyList } from "@/i18n/ws25";
 
-export const STAR_LABELS = ["ضعيف جدًا", "ضعيف", "متوسط", "جيد", "ممتاز"];
+export const STAR_LABELS = lazyList(["ws25.manual.st1", "ws25.manual.st2", "ws25.manual.st3", "ws25.manual.st4", "ws25.manual.st5"]);
 
 /** Accessible 1–5 star picker + optional «لا أستطيع التقييم»/«غير منطبق». RTL: ArrowLeft = more stars. */
-export function StarPicker({ value, onChange, label, naLabel }: { value: number | "na" | undefined; onChange: (v: number | "na" | undefined) => void; label: string; naLabel?: string | undefined }) {
+export function StarPicker({ value, onChange, label, naLabel }: { value: number | "na" | undefined; onChange: (v: number | "na" | undefined) => void; label: string; naLabel?: string | undefined }) { const t = useT();
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const cur = typeof value === "number" ? value : 0;
   const move = (n: number) => { const v = Math.min(5, Math.max(1, n)); onChange(v); refs.current[v - 1]?.focus(); };
@@ -20,7 +22,7 @@ export function StarPicker({ value, onChange, label, naLabel }: { value: number 
           </button>
         ))}
       </div>
-      <span className="min-w-16 text-sm text-muted-foreground" aria-live="polite">{cur ? STAR_LABELS[cur - 1] : value === "na" ? (naLabel ?? "غير منطبق") : "لم يُقيَّم"}</span>
+      <span className="min-w-16 text-sm text-muted-foreground" aria-live="polite">{cur ? STAR_LABELS[cur - 1] : value === "na" ? (naLabel ?? t("ws25.evalc.stars.1")) : t("ws25.evalc.stars.2")}</span>
       {naLabel && (
         <button type="button" aria-pressed={value === "na"} onClick={() => onChange(value === "na" ? undefined : "na")}
           className={"rounded-md border px-2 py-1 text-xs " + (value === "na" ? "bg-secondary font-semibold" : "bg-background")}>{naLabel}</button>

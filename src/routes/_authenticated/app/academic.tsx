@@ -19,18 +19,19 @@ import { SUBJECT_PRESETS } from "@/lib/subject-presets";
 import { selectCls } from "@/components/ui/native-select";
 import { AcademicPresetPicker, GradeNameSelect } from "@/components/academic-preset-picker";
 import { formatAcademicYear } from "@/lib/academic-year";
+import { useT, t as tr } from "@/i18n";
 
 const ACAD_TABS = [
-  { v: "years", label: "السنوات والفصول", hint: "التقويم الدراسي", icon: CalendarDays },
-  { v: "structure", label: "المراحل والصفوف", hint: "هيكل المدرسة", icon: Layers },
-  { v: "sections", label: "الشعب", hint: "الفصول والسعة", icon: LayoutGrid },
-  { v: "subjects", label: "الأقسام والمقررات", hint: "المواد الدراسية", icon: BookOpen },
-  { v: "scopes", label: "نطاق الوكلاء والمشرفين", hint: "توزيع المسؤوليات", icon: UserCog },
-  { v: "fees", label: "الرسوم الدراسية", hint: "الأسعار والنقل والخصومات", icon: Wallet },
+  { v: "years", get label() { return tr("ws25.acad.1"); }, get hint() { return tr("ws25.acad.2"); }, icon: CalendarDays },
+  { v: "structure", get label() { return tr("ws25.acad.3"); }, get hint() { return tr("ws25.acad.4"); }, icon: Layers },
+  { v: "sections", get label() { return tr("ws25.acad.5"); }, get hint() { return tr("ws25.acad.6"); }, icon: LayoutGrid },
+  { v: "subjects", get label() { return tr("ws25.acad.7"); }, get hint() { return tr("ws25.acad.8"); }, icon: BookOpen },
+  { v: "scopes", get label() { return tr("ws25.acad.9"); }, get hint() { return tr("ws25.acad.10"); }, icon: UserCog },
+  { v: "fees", get label() { return tr("ws25.acad.11"); }, get hint() { return tr("ws25.acad.12"); }, icon: Wallet },
 ];
 
 export const Route = createFileRoute("/_authenticated/app/academic")({
-  head: () => ({ meta: [{ title: "الهيكل الأكاديمي — ركاز" }, { name: "description", content: "محددات الدراسة المعتمدة من المالك وتخصيصها للفروع وتكوين الشعب للوكيل." }, { property: "og:title", content: "الهيكل الأكاديمي — ركاز" }, { property: "og:description", content: "محددات المؤسسة والشعب المتاحة للفرع." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: tr("ws25.acad.13") }, { name: "description", content: tr("ws25.acad.14") }, { property: "og:title", content: tr("ws25.acad.13") }, { property: "og:description", content: tr("ws25.acad.15") }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 
@@ -42,7 +43,7 @@ function Page() {
   );
 }
 
-function Academic({ ctx }: { ctx: AppContext & { schoolId: string } }) {
+function Academic({ ctx }: { ctx: AppContext & { schoolId: string } }) { const tx = useT();
         const p = useSchoolPerms(ctx.schoolId);
         const owner = ctx.role === "org_owner" || ctx.role === "platform_admin";
         const vice = ctx.role === "vice_principal";
@@ -60,7 +61,7 @@ const stages = useQuery({ queryKey: ["academic-stage-options", ctx.schoolId], qu
         const s = ctx.schoolId;
         return (
           <>
-            <PageHeader title="الإعداد الأكاديمي" desc={`${ctx.schoolName} — السنوات، المراحل، الصفوف، الشعب، الأقسام والمقررات`} />
+            <PageHeader title={tx("ws25.acad.16")} desc={tx("ws25.acad.17", { schoolName: ctx.schoolName })} />
             {owner && ctx.orgId && <><AcademicCatalogEditor org={ctx.orgId} /><AcademicAllocation school={s} org={ctx.orgId} /></>}
             <Tabs defaultValue={firstTab} key={tabs.join(",")} dir="rtl">
               <TabsList className="mb-6 flex h-auto w-full justify-start gap-2 overflow-x-auto rounded-2xl border bg-card p-2 shadow-sm [scrollbar-width:none] lg:grid lg:grid-cols-6">
@@ -75,55 +76,55 @@ const stages = useQuery({ queryKey: ["academic-stage-options", ctx.schoolId], qu
                 <SchoolYearsStatus school={s} />
               </TabsContent>
               <TabsContent value="structure" className="space-y-10">
-                {access("academic_stages") && <CrudTable title="المراحل" table="stages" schoolId={s} defaults={{ available: true }} filter={owner ? {} : { available: true }} canDelete={false} canWrite={edit("academic_stages")} order="sort_order" searchKeys={["name"]}
+                {access("academic_stages") && <CrudTable title={tx("ws25.acad.18")} table="stages" schoolId={s} defaults={{ available: true }} filter={owner ? {} : { available: true }} canDelete={false} canWrite={edit("academic_stages")} order="sort_order" searchKeys={["name"]}
                   formExtra={ctx.orgId ? (fill) => <AcademicPresetPicker kind="stage" org={ctx.orgId ?? ""} school={s} onSelect={fill} /> : undefined}
-                  fields={[{ key: "name", label: "الاسم", required: true }, { key: "sort_order", label: "الترتيب", type: "number" }, { key: "available", label: "متاح للفرع", type: "checkbox" }]}
-                  columns={[{ label: "المرحلة", render: (r) => r["name"] }, { label: "الترتيب", render: (r) => r["sort_order"] }]} />}
-                {access("academic_grades") && <CrudTable title="الصفوف" table="grades" schoolId={s} defaults={{ available: true }} filter={owner ? {} : { available: true }} canDelete={false} canWrite={edit("academic_grades")} order="sort_order" select="*, stages(name)" searchKeys={["name"]}
-                  filters={[{ key: "stage_id", label: "المرحلة", remote: { table: "stages", label: "name" } }]}
+                  fields={[{ key: "name", label: tx("ws25.acad.19"), required: true }, { key: "sort_order", label: tx("ws25.acad.20"), type: "number" }, { key: "available", label: tx("ws25.acad.21"), type: "checkbox" }]}
+                  columns={[{ label: tx("ws25.acad.22"), render: (r) => r["name"] }, { label: tx("ws25.acad.20"), render: (r) => r["sort_order"] }]} />}
+                {access("academic_grades") && <CrudTable title={tx("ws25.acad.23")} table="grades" schoolId={s} defaults={{ available: true }} filter={owner ? {} : { available: true }} canDelete={false} canWrite={edit("academic_grades")} order="sort_order" select="*, stages(name)" searchKeys={["name"]}
+                  filters={[{ key: "stage_id", label: tx("ws25.acad.22"), remote: { table: "stages", label: "name" } }]}
                   fields={[
-                    { key: "stage_id", label: "المرحلة", type: "select", required: true, options: { table: "stages", label: "name" }, resetFields: ["name", "sort_order"] },
-                    { key: "name", label: "الصف", required: true, custom: (p) => <GradeNameSelect org={ctx.orgId ?? ""} school={s} {...p} /> },
-                    { key: "sort_order", label: "الترتيب", type: "number" },
-                    { key: "available", label: "متاح للفرع", type: "checkbox" },
+                    { key: "stage_id", label: tx("ws25.acad.22"), type: "select", required: true, options: { table: "stages", label: "name" }, resetFields: ["name", "sort_order"] },
+                    { key: "name", label: tx("ws25.acad.24"), required: true, custom: (p) => <GradeNameSelect org={ctx.orgId ?? ""} school={s} {...p} /> },
+                    { key: "sort_order", label: tx("ws25.acad.20"), type: "number" },
+                    { key: "available", label: tx("ws25.acad.21"), type: "checkbox" },
                   ]}
-                  columns={[{ label: "الصف", render: (r) => r["name"] }, { label: "المرحلة", render: (r) => r["stages"]?.name }]} />}
+                  columns={[{ label: tx("ws25.acad.24"), render: (r) => r["name"] }, { label: tx("ws25.acad.22"), render: (r) => r["stages"]?.name }]} />}
               </TabsContent>
               <TabsContent value="sections">
-                {access("academic_sections") && <CrudTable title="الشعب" table="sections" schoolId={s} canWrite={edit("academic_sections")} order="name"
+                {access("academic_sections") && <CrudTable title={tx("ws25.acad.5")} table="sections" schoolId={s} canWrite={edit("academic_sections")} order="name"
                   select="*, grades(name,stage_id), academic_years(name), enrollments(count)" searchKeys={["name"]}
                   fields={[
-                    { key: "year_id", label: "السنة", type: "select", required: true, options: { table: "academic_years", label: "name", filter: { available: true } }, resetFields: ["term_id"] },
-                    { key: "term_id", label: "الفصل الدراسي", type: "select", required: true, options: { table: "terms", label: "name", filter: { available: true } }, dependsOn: { field: "year_id", column: "year_id" } },
-                    { key: "_stage", label: "المرحلة", type: "select", transient: true, initialPath: ["grades", "stage_id"], required: true, options: (stages.data ?? []).map((r) => ({ value: r["id"] as string, label: r["name"] as string })), resetFields: ["grade_id"] },
-                    { key: "grade_id", label: "الصف", type: "select", required: true, options: { table: "grades", label: "name", order: "sort_order", filter: { available: true } }, dependsOn: { field: "_stage", column: "stage_id" } },
-                    { key: "name", label: "اسم الشعبة", required: true },
-                    { key: "capacity", label: "السعة", type: "number", required: true },
+                    { key: "year_id", label: tx("ws25.acad.25"), type: "select", required: true, options: { table: "academic_years", label: "name", filter: { available: true } }, resetFields: ["term_id"] },
+                    { key: "term_id", label: tx("ws25.acad.26"), type: "select", required: true, options: { table: "terms", label: "name", filter: { available: true } }, dependsOn: { field: "year_id", column: "year_id" } },
+                    { key: "_stage", label: tx("ws25.acad.22"), type: "select", transient: true, initialPath: ["grades", "stage_id"], required: true, options: (stages.data ?? []).map((r) => ({ value: r["id"] as string, label: r["name"] as string })), resetFields: ["grade_id"] },
+                    { key: "grade_id", label: tx("ws25.acad.24"), type: "select", required: true, options: { table: "grades", label: "name", order: "sort_order", filter: { available: true } }, dependsOn: { field: "_stage", column: "stage_id" } },
+                    { key: "name", label: tx("ws25.acad.27"), required: true },
+                    { key: "capacity", label: tx("ws25.acad.28"), type: "number", required: true },
                   ]}
                   defaults={{ capacity: 30 }}
                   columns={[
-                    { label: "الشعبة", render: (r) => r["name"] },
-                    { label: "الصف", render: (r) => r["grades"]?.name },
-                    { label: "السنة", render: (r) => formatAcademicYear(r["academic_years"]?.name) },
-                    { label: "المسجلون / السعة", render: (r) => `${r["enrollments"]?.[0]?.count ?? 0} / ${r["capacity"]}` },
+                    { label: tx("ws25.acad.29"), render: (r) => r["name"] },
+                    { label: tx("ws25.acad.24"), render: (r) => r["grades"]?.name },
+                    { label: tx("ws25.acad.25"), render: (r) => formatAcademicYear(r["academic_years"]?.name) },
+                    { label: tx("ws25.acad.30"), render: (r) => `${r["enrollments"]?.[0]?.count ?? 0} / ${r["capacity"]}` },
                   ]} />}
               </TabsContent>
               <TabsContent value="subjects" className="space-y-10">
-                {access("academic_departments") && <CrudTable title="الأقسام التعليمية" table="departments" schoolId={s} canWrite={edit("academic_departments")} order="name" searchKeys={["name"]}
-                  fields={[{ key: "name", label: "اسم القسم", required: true }]}
-                  columns={[{ label: "القسم", render: (r) => r["name"] }]} />}
-                {access("academic_subjects") && <CrudTable title="المقررات" table="subjects" schoolId={s} canWrite={edit("academic_subjects")} order="name" select="*, departments(name)" searchKeys={["name", "code"]}
+                {access("academic_departments") && <CrudTable title={tx("ws25.acad.31")} table="departments" schoolId={s} canWrite={edit("academic_departments")} order="name" searchKeys={["name"]}
+                  fields={[{ key: "name", label: tx("ws25.acad.32"), required: true }]}
+                  columns={[{ label: tx("ws25.acad.33"), render: (r) => r["name"] }]} />}
+                {access("academic_subjects") && <CrudTable title={tx("ws25.acad.34")} table="subjects" schoolId={s} canWrite={edit("academic_subjects")} order="name" select="*, departments(name)" searchKeys={["name", "code"]}
                   fields={[
-                    { key: "_subjectStage", label: "المرحلة", type: "select", transient: true, options: Object.keys(SUBJECT_PRESETS).map(value => ({ value, label: value })), resetFields: ["_subjectGrade", "name"] },
-                    { key: "_subjectGrade", label: "الصف / المستوى", transient: true, custom: ({ value, values, set }) => <select id="_subjectGrade" className={selectCls("w-full")} disabled={!values["_subjectStage"]} value={String(value ?? "")} onChange={e => set({ _subjectGrade: e.target.value, name: "" })}><option value="">{values["_subjectStage"] ? "اختر الصف / المستوى" : "اختر المرحلة أولًا"}</option>{Object.keys(SUBJECT_PRESETS[String(values["_subjectStage"] ?? "")] ?? {}).map(g => <option key={g} value={g}>{g}</option>)}</select> },
-                    { key: "name", label: "المقرر", required: true, custom: (p) => <SubjectNameSelect {...p} /> },
-                    { key: "code", label: "الرمز" },
-                    { key: "department_id", label: "القسم", type: "select", options: { table: "departments", label: "name" } },
+                    { key: "_subjectStage", label: tx("ws25.acad.22"), type: "select", transient: true, options: Object.keys(SUBJECT_PRESETS).map(value => ({ value, label: value })), resetFields: ["_subjectGrade", "name"] },
+                    { key: "_subjectGrade", label: tx("ws25.acad.35"), transient: true, custom: ({ value, values, set }) => <select id="_subjectGrade" className={selectCls("w-full")} disabled={!values["_subjectStage"]} value={String(value ?? "")} onChange={e => set({ _subjectGrade: e.target.value, name: "" })}><option value="">{values["_subjectStage"] ? tx("ws25.acad.36") : tx("ws25.acad.37")}</option>{Object.keys(SUBJECT_PRESETS[String(values["_subjectStage"] ?? "")] ?? {}).map(g => <option key={g} value={g}>{g}</option>)}</select> },
+                    { key: "name", label: tx("ws25.acad.38"), required: true, custom: (p) => <SubjectNameSelect {...p} /> },
+                    { key: "code", label: tx("ws25.acad.39") },
+                    { key: "department_id", label: tx("ws25.acad.33"), type: "select", options: { table: "departments", label: "name" } },
                   ]}
                   columns={[
-                    { label: "المقرر", render: (r) => r["name"] },
-                    { label: "الرمز", render: (r) => r["code"] ?? "—" },
-                    { label: "القسم", render: (r) => r["departments"]?.name ?? "—" },
+                    { label: tx("ws25.acad.38"), render: (r) => r["name"] },
+                    { label: tx("ws25.acad.39"), render: (r) => r["code"] ?? "—" },
+                    { label: tx("ws25.acad.33"), render: (r) => r["departments"]?.name ?? "—" },
                   ]} />}
               </TabsContent>
               {owner && <TabsContent value="fees"><FeeSetup schoolId={s} /></TabsContent>}
