@@ -155,7 +155,7 @@ export function StepProps({ kind, data, set, r, ev, org = "", schools = [], step
   const outKeys = steps.filter((k) => k !== data["key"] && /^[a-z0-9]+$/.test(k));
   const outChips = (key: "title" | "body") => outKeys.flatMap((k) => [["ref", tr("au.page.51")], ["status", tr("au.page.54")], ["count", tr("au.d_props.21")]].map(([f, l]) =>
     <button type="button" key={`out_${k}_${f}`} className="rounded-full border border-dashed px-2 py-0.5 text-[11px] hover:border-primary" title={tr("au.d_props.22")}
-      onClick={() => set({ ...data, [key]: `${String(data[key] ?? "")}{{out_${k}_${f}}}` })}>{tr("au.d_props.95", { l, k })}</button>));
+      onClick={() => set({ ...data, [key]: `${String(data[key] ?? "")}{{out_${k}_${f}}}` })}>{tr("au.d_props.95", { l: l ?? "", k })}</button>));
   const tplField = (key: "title" | "body", label: string, rows = 1) => (
     <Field l={label}>
       {rows > 1 ? <textarea className={inp} rows={rows} maxLength={500} value={String(data[key] ?? "")} onChange={(e) => set({ ...data, [key]: e.target.value })} />
@@ -166,7 +166,7 @@ export function StepProps({ kind, data, set, r, ev, org = "", schools = [], step
       ) : null}
     </Field>
   );
-  const outLabel = (k: string) => { const m = /^out_([a-z0-9]+)_(ref|status|count)$/.exec(k); return m ? tr("au.d_props.23", { p1: { ref: tr("au.page.51"), status: tr("au.page.54"), count: tr("au.d_props.21") }[m[2] as "ref"], p2: m[1] }) : null; };
+  const outLabel = (k: string) => { const m = /^out_([a-z0-9]+)_(ref|status|count)$/.exec(k); return m ? tr("au.d_props.23", { p1: { ref: tr("au.page.51"), status: tr("au.page.54"), count: tr("au.d_props.21") }[m[2] as "ref"], p2: m[1] ?? "" }) : null; };
   const preview = (s: string) => s.replace(/\{\{\s*([a-z0-9_]+)\s*\}\}/g, (_, k: string) => `«${vars.find((v) => v.key === k)?.label ?? outLabel(k) ?? k}»`);
   return (
     <div className="space-y-3">
@@ -237,8 +237,7 @@ const SET_FIELDS = lazy<Record<string, { field: string; label: string; values: [
   "adm.task.overdue": [{ field: "priority", label: tr("au.d_props.45"), values: [["high", tr("au.d_props.46")]] }],
   "ds.maintenance": [{ field: "priority", label: tr("au.d_props.47"), values: [["high", tr("au.d_props.46")], ["urgent", tr("au.d_props.48")]] }],
 }));
-const PRIOS = lazy<[string, string][]>(() => ([["low", tr("au.d_props.49")], ["normal", tr("au.d_props.50")], ["high", tr("au.d_props.46")], ["urgent", tr("au.d_props.48")]];
-));
+const PRIOS = lazy<[string, string][]>(() => ([["low", tr("au.d_props.49")], ["normal", tr("au.d_props.50")], ["high", tr("au.d_props.46")], ["urgent", tr("au.d_props.48")]]));
 function OpsStep({ kind, data, set, r, ev, org, schools, steps }: { kind: NodeKind; data: Record<string, unknown>; set: (d: Record<string, unknown>) => void; r: Any; ev: Any; org: string; schools: { id: string; name: string }[]; steps: string[] }) { useLang();
   const vars = ev ? condVars(r, ev.code) : [];
   const txt = (k: string, l: string, max = 120, rows = 1) => (

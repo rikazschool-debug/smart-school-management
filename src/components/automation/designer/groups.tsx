@@ -14,8 +14,7 @@ export const BY = lazy<[string, string][]>(() => ([
   ["role", tr("au.d_groups.1")], ["person", tr("au.d_groups.2")], ["record", tr("au.d_groups.3")], ["title", tr("au.d_groups.4")],
   ["category", tr("au.d_groups.5")], ["dept", tr("au.d_groups.6")], ["manager", tr("au.d_groups.7")], ["step", tr("au.d_groups.8")],
 ]));
-const MODE = lazy<[string, string][]>(() => ([["all", tr("au.d_groups.9")], ["specific", tr("au.d_groups.10")], ["linked", tr("au.d_groups.11")]];
-));
+const MODE = lazy<[string, string][]>(() => ([["all", tr("au.d_groups.9")], ["specific", tr("au.d_groups.10")], ["linked", tr("au.d_groups.11")]]));
 function useOpts(org: string, kind: string, event?: string) {
   return useQuery({ queryKey: ["au-rcpt-opts", org, kind, event ?? null], enabled: !!org && (kind !== "record" || !!event), staleTime: 60_000,
     queryFn: () => rpc<Any[]>("au_rcpt_options", { _org: org, _kind: kind, _event: event ?? null, _q: null, _limit: 200, _offset: 0 }) });

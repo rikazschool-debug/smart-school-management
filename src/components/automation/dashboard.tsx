@@ -45,7 +45,7 @@ export function Dashboard({ orgId }: { orgId: string }) { useLang();
       </div>
 
       <div className={`flex flex-wrap items-center gap-3 rounded-2xl border p-3 text-sm ${killed ? "border-destructive/40 bg-destructive/5" : "border-primary/30 bg-primary/5"}`}>
-        <span className="inline-flex items-center gap-1.5 font-semibold">{tr("au.dashboard.30", { p1: killed ? <ShieldAlert className="size-4 text-destructive" /> : <Cpu className="size-4 text-primary" />, p2: eng.platform_kill ? tr("au.dashboard.3") : eng.kill ? tr("au.dashboard.4") : tr("au.dashboard.5") })}</span>
+        <span className="inline-flex items-center gap-1.5 font-semibold">{killed ? <ShieldAlert className="size-4 text-destructive" /> : <Cpu className="size-4 text-primary" />}{tr("au.dashboard.30", { p2: eng.platform_kill ? tr("au.dashboard.3") : eng.kill ? tr("au.dashboard.4") : tr("au.dashboard.5") })}</span>
         <span>· {tr("au.x.lastCycle")} {fmt(eng.last_tick)}{eng.last_tick_ms != null ? ` (${ms(eng.last_tick_ms)})` : ""}</span>
         <span>{tr("au.dashboard.31", { p1: sc.job, p2: sc.active ? tr("au.channels_tab.15") : tr("au.dashboard.6"), p3: fmt(sc.last_start), p4: sc.last_status === "succeeded" ? "✓" : sc.last_status ? "✗" : "", p5: fmt(sc.next_expected) })}</span>
         <span>{tr("au.dashboard.32", { p1: sc.runs_24h ?? 0, p2: sc.failed_24h ?? 0 })}</span>

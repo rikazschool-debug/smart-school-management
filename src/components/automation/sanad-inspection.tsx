@@ -74,7 +74,7 @@ export function SanadInspection({ orgId, me }: { orgId: string; me: AuMe }) { us
         {!simulation.ok ? <p className="text-destructive">{simulation.error ?? tr("au.sanad_inspection.7")}</p> : <>
           <p>{tr("au.sanad_inspection.17")}{" "}<b>{simulation.matched}</b>{" "}{tr("au.sanad_inspection.18")}{" "}<b>{simulation.excluded}</b>{" "}{tr("au.sanad_inspection.19")}{" "}<b>{simulation.previewed}</b></p>
           <p className="text-xs text-muted-foreground">{tr("au.sanad_inspection.20")}</p>
-          {simulation.partial && <p className="text-xs text-amber-700 dark:text-amber-400">{tr("au.x.sanadPartial")}</p>}
+          {simulation.partial && <p className="text-xs text-warning-foreground">{tr("au.x.sanadPartial")}</p>}
           <ul className="list-disc space-y-1 ps-5">
             {simulation.noRecipient > 0 && <li>{tr("au.sanad_inspection.21", { p1: simulation.noRecipient, p2: failureAdvice("no_recipient") })}</li>}
             {simulation.conflicts > 0 && <li>{tr("au.sanad_inspection.22", { p1: simulation.conflicts, p2: failureAdvice("conflict") })}</li>}

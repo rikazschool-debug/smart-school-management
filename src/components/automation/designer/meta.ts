@@ -26,8 +26,7 @@ export const START_TYPES = lazy<{ k: string; l: string; types: string[] }[]>(() 
   { k: "condition", l: tr("au.templates.26"), types: ["condition", "on_change"] },
   { k: "schedule", l: tr("au.d_meta.28"), types: ["every_5m", "every_15m", "every_30m", "hourly", "daily", "weekly", "monthly", "at"] },
   { k: "manual", l: tr("au.d_meta.29"), types: ["manual"] },
-];
-));
+]));
 const SERVER = lazy<[RegExp, string][]>(() => ([
   [/forbidden|permission denied|42501/, tr("au.d_meta.30")],
   [/simulate the saved rule first/, tr("au.d_meta.31")], [/submit for approval first/, tr("au.d_meta.32")],

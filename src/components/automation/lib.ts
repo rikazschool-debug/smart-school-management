@@ -72,5 +72,4 @@ const ERR = lazy<[RegExp, string][]>(() => ([
   [/event not ready/, tr("au.lib.52")], [/approval authority lost/, tr("au.lib.53")],
 ]));
 export const jobError = (e?: string | null) => (e ? ERR.find(([r]) => r.test(e))?.[1] ?? e : "—");
-export const DOW = lazy(() => ([tr("au.templates.30"), tr("au.templates.31"), tr("au.templates.32"), tr("au.templates.33"), tr("au.templates.34"), tr("au.templates.35"), tr("au.templates.36")];
-));
+export const DOW = lazy(() => ([tr("au.templates.30"), tr("au.templates.31"), tr("au.templates.32"), tr("au.templates.33"), tr("au.templates.34"), tr("au.templates.35"), tr("au.templates.36")]));

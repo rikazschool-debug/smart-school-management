@@ -64,7 +64,7 @@ export function AutomationNav({ groups, tab, onSelect }: { groups: NavigationGro
               >
                 <item.i className="size-4 shrink-0" aria-hidden="true" />
                 <span className="min-w-0 truncate">{item.l}</span>
-                {current && <ChevronLeft className="ms-auto hidden size-3.5 shrink-0 opacity-70 sm:block" aria-hidden="true" />}
+                {current && <ChevronLeft className="ms-auto hidden size-3.5 ltr:rotate-180 shrink-0 opacity-70 sm:block" aria-hidden="true" />}
               </button>
             );
           })}

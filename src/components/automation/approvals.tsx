@@ -40,7 +40,7 @@ export function ApprovalsTab({ orgId, openDesigner }: { orgId: string; openDesig
               <div className="min-w-0 space-y-1">
                 <div className="flex flex-wrap items-center gap-2"><span className="font-semibold">{x.name}</span>
                   <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${st?.[1]}`}>{st?.[0]}</span>
-                  <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${rk?.[1]}`} title={rk?.[2]}>{tr("au.approvals.21", { p1: rk?.[0] })}</span></div>
+                  <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${rk?.[1]}`} title={rk?.[2]}>{tr("au.approvals.21", { p1: rk?.[0] ?? "" })}</span></div>
                 <div className="text-xs text-muted-foreground">{x.all_schools ? tr("au.approvals.14") : (x.schools as string[]).join(tr("au.templates.42"))} · {tr("au.x.createdBy", { name: x.created_by ?? "—" })} · {tr("au.x.submittedBy", { name: x.submitted_by ?? "—" })} {fmt(x.submitted_at)}{x.reviewed_by ? tr("au.approvals.15", { p1: x.reviewed_by }) : ""}</div>
               </div>
               <div className="flex flex-wrap gap-1.5">

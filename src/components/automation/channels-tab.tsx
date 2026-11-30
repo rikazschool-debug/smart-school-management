@@ -19,8 +19,7 @@ const ST = lazy<Record<string, [string, string]>>(() => ({
   accepted: [tr("au.channels_tab.4"), "bg-primary/15 text-primary"], delivered: [tr("au.channels_tab.5"), "bg-primary/15 text-primary"], read: [tr("au.channels_tab.6"), "bg-primary/15 text-primary"],
   failed: [tr("au.channels_tab.7"), "bg-destructive/10 text-destructive"], unknown: [tr("au.channels_tab.8"), "bg-warning/15 text-warning-foreground"], cancelled: [tr("au.channels_tab.9"), "bg-muted text-muted-foreground"],
 }));
-const READY = lazy<Record<string, string>>(() => ({ ready: tr("au.channels_tab.10"), simulation: tr("au.channels_tab.11"), not_ready: tr("au.channels_tab.12") };
-));
+const READY = lazy<Record<string, string>>(() => ({ ready: tr("au.channels_tab.10"), simulation: tr("au.channels_tab.11"), not_ready: tr("au.channels_tab.12") }));
 export function ChannelsTab({ orgId, canSync }: { orgId: string; canSync: boolean }) { useLang();
   const qc = useQueryClient();
   const sync = useServerFn(auWaSync);

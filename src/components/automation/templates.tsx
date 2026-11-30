@@ -149,7 +149,7 @@ function TemplateDetail({ orgId, t, me, canUse, openDesigner }: { orgId: string;
           ))}
           <label className="block text-xs font-semibold">{tr("au.templates.103")}{" "}<select className={selectCls("mt-1 w-full")} value={school} onChange={(e) => setSchool(e.target.value)}><option value="">{tr("au.templates.104")}</option>{(schools.data ?? []).filter((s) => s.is_active).map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
           <p className="text-[11px] leading-5 text-muted-foreground">{tr("au.templates.105")}</p>
-          {canUse ? <Button className="w-full" disabled={busy || !!t.problem && !params.some(isChoice)} onClick={() => void use()}>{tr("au.templates.106", { p1: busy ? <Loader2 className="size-4 animate-spin" /> : <Copy className="size-4" /> })}</Button>
+          {canUse ? <Button className="w-full" disabled={busy || !!t.problem && !params.some(isChoice)} onClick={() => void use()}>{busy ? <Loader2 className="size-4 animate-spin" /> : <Copy className="size-4" />}{tr("au.templates.106")}</Button>
             : <p className="text-xs text-muted-foreground">{tr("au.templates.107")}</p>}
           {me.owner && t.scope === "org" && (
             <div className="flex flex-wrap gap-2 border-t pt-2">
@@ -188,7 +188,7 @@ function OrgTemplateTools({ orgId }: { orgId: string }) { useLang();
         <textarea aria-label={tr("au.templates.78")} placeholder={tr("au.templates.78")} value={desc} onChange={(e) => setDesc(e.target.value)} className="min-h-16 rounded-xl border bg-background p-3 text-sm md:col-span-2" />
         <input aria-label={tr("au.templates.79")} placeholder={tr("au.templates.80")} value={note} onChange={(e) => setNote(e.target.value)} className="h-10 rounded-xl border bg-background px-3 text-sm md:col-span-2" />
       </div>
-      <Button className="mt-3" disabled={busy || !rule || name.trim().length < 3 || desc.trim().length < 5 || cat.trim().length < 2} onClick={() => void save()}>{tr("au.templates.115", { p1: busy && <Loader2 className="size-4 animate-spin" /> })}</Button>
+      <Button className="mt-3" disabled={busy || !rule || name.trim().length < 3 || desc.trim().length < 5 || cat.trim().length < 2} onClick={() => void save()}>{busy && <Loader2 className="size-4 animate-spin" />}{tr("au.templates.115")}</Button>
       <p className="mt-2 text-[11px] text-muted-foreground">{tr("au.templates.116")}</p>
     </details>
   );
@@ -237,7 +237,7 @@ function SanadPanel({ orgId, me, openDesigner }: { orgId: string; me: AuMe; open
             {res.questions?.length > 0 && <div className="text-xs"><p className="font-semibold">{tr("au.templates.122")}</p><ul className="list-disc ps-5">{(res.questions as string[]).map((x, i) => <li key={i}>{x}</li>)}</ul></div>}
             {res.similar?.length > 0 && <p className="rounded-lg bg-warning/10 p-2 text-xs text-warning-foreground">{tr("au.templates.123", { p1: (res.similar as Any[]).map((s) => s.name).join(tr("au.templates.42")) })}</p>}
             {res.template && <p className="text-xs">{tr("au.templates.124")}{" "}<b>{res.template.name}</b>{" "}{tr("au.templates.125")}</p>}
-            <Button disabled={!res.ok || saving} onClick={() => void save()}>{tr("au.templates.126", { p1: saving && <Loader2 className="size-4 animate-spin" /> })}</Button>
+            <Button disabled={!res.ok || saving} onClick={() => void save()}>{saving && <Loader2 className="size-4 animate-spin" />}{tr("au.templates.126")}</Button>
           </>}
         </div>
       )}

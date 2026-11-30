@@ -39,8 +39,7 @@ const STATUS_CLS: Record<string, string> = {
   done: "ring-2 ring-primary bg-primary/5", then: "ring-2 ring-primary bg-primary/5", else: "ring-2 ring-primary bg-primary/5", stopped: "ring-2 ring-muted-foreground",
   waiting: "ring-2 ring-warning bg-warning/10", skipped: "ring-2 ring-warning bg-warning/10", failed: "ring-2 ring-destructive bg-destructive/5", cancelled: "ring-2 ring-muted-foreground bg-muted",
 };
-const STATUS_L = lazy<Record<string, string>>(() => ({ done: tr("au.runs.24"), then: tr("au.d_designer.1"), else: tr("au.d_designer.2"), stopped: tr("au.d_designer.3"), waiting: tr("au.runs.25"), skipped: tr("au.d_designer.4"), failed: tr("au.page.105"), cancelled: tr("au.runs.27") };
-));
+const STATUS_L = lazy<Record<string, string>>(() => ({ done: tr("au.runs.24"), then: tr("au.d_designer.1"), else: tr("au.d_designer.2"), stopped: tr("au.d_designer.3"), waiting: tr("au.runs.25"), skipped: tr("au.d_designer.4"), failed: tr("au.page.105"), cancelled: tr("au.runs.27") }));
 function summary(kind: NodeKind, d: Record<string, unknown>, r: Any, meta: RuleMeta | null): string {
   const rc = (c: string) => ((r?.recipients ?? []) as Any[]).find((x) => x.code === c)?.label ?? c;
   switch (kind) {
@@ -60,12 +59,12 @@ function summary(kind: NodeKind, d: Record<string, unknown>, r: Any, meta: RuleM
   }
 }
 
-const AuNode = memo(function AuNode({ id, data, selected }: NodeProps<FNode>) { useLang();
+const AuNode = memo(function AuNode({ id, data, selected }: NodeProps<FNode>) { const lang = useLang();
   const { r, meta, status } = useContext(Ctx);
   const k = KIND[data.kind]; const Icon = k.i; const hs = HANDLES[data.kind];
   const st = status?.[id];
   return (
-    <div dir="rtl" className={`w-60 rounded-xl border bg-card text-card-foreground shadow-sm transition-shadow ${selected ? "border-primary shadow-md" : ""} ${data.issue ? "border-destructive" : ""} ${st ? STATUS_CLS[st] ?? "" : ""}`}>
+    <div dir={lang === "ar" ? "rtl" : "ltr"} className={`w-60 rounded-xl border bg-card text-card-foreground shadow-sm transition-shadow ${selected ? "border-primary shadow-md" : ""} ${data.issue ? "border-destructive" : ""} ${st ? STATUS_CLS[st] ?? "" : ""}`}>
       {data.kind !== "trigger" && <Handle type="target" position={Position.Top} className="!size-2.5 !bg-primary" />}
       <div className="flex items-start gap-2 p-2.5">
         <span className={`grid size-8 shrink-0 place-items-center rounded-lg ${data.kind === "trigger" ? "bg-primary text-primary-foreground" : k.group === "cond" ? "bg-accent/30 text-accent-foreground" : k.group === "flow" ? "bg-secondary text-secondary-foreground" : "bg-primary/10 text-primary"}`}><Icon className="size-4" /></span>
@@ -311,7 +310,7 @@ function DesignerInner({ orgId, ruleId, me, onRule }: { orgId: string; ruleId?: 
           <TB l={view === "canvas" ? tr("au.d_designer.55") : tr("au.d_designer.56")} onClick={() => { setView(view === "canvas" ? "steps" : "canvas"); if (view === "steps") setTimeout(() => rf.fitView({ padding: 0.2, maxZoom: 1 }), 50); }}>{view === "canvas" ? <ListOrdered className="size-4" /> : <Workflow className="size-4" />}</TB>
           <TB l={full ? tr("au.d_designer.57") : tr("au.d_designer.58")} onClick={fullscreen}>{full ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}</TB>
           <span className="mx-1 h-6 w-px bg-border" />
-          <button onClick={() => void simulate()} disabled={simBusy} className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-semibold hover:border-primary/50 disabled:opacity-50">{tr("au.d_designer.65", { p1: simBusy ? <Loader2 className="size-4 animate-spin" /> : <PlayCircle className="size-4" /> })}</button>
+          <button onClick={() => void simulate()} disabled={simBusy} className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-semibold hover:border-primary/50 disabled:opacity-50">{simBusy ? <Loader2 className="size-4 animate-spin" /> : <PlayCircle className="size-4" />}{tr("au.d_designer.65")}</button>
           <button onClick={() => void save()} disabled={!canSave || saving || (!dirty && !!ruleId)} className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-semibold hover:border-primary/50 disabled:opacity-50"><Save className="size-4" />{tr("au.d_designer.66")}</button>
           {(caps.edit || caps.create) && <button onClick={() => void check()} disabled={!ruleId || dirty || simBusy || !["draft", "validated", "simulated", "needs_changes", "rejected"].includes(status)} className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-semibold hover:border-primary/50 disabled:opacity-50"><BadgeCheck className="size-4" />{tr("au.d_designer.67")}</button>}
           {caps.submit && <button onClick={() => void submit()} disabled={!ruleId || dirty || status !== "simulated"} className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-semibold hover:border-primary/50 disabled:opacity-50"><Send className="size-4" />{tr("au.d_designer.68")}</button>}

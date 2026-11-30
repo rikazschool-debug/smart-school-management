@@ -14,8 +14,7 @@ import { lazy } from "./lazy";
 
 const DST = lazy<Record<string, [string, string]>>(() => ({ live: [tr("au.access.1"), "bg-primary/15 text-primary"], scheduled: [tr("au.access.2"), "bg-secondary text-secondary-foreground"], expired: [tr("au.access.3"), "bg-muted text-muted-foreground"], revoked: [tr("au.access.4"), "bg-destructive/10 text-destructive"] }));
 const ACTS = lazy<[string, string][]>(() => ([["notify", tr("au.d_nested.1")], ["reminder", tr("au.d_sim.2")], ["escalate", tr("au.d_sim.3")], ["task", tr("au.d_nested.2")], ["review", tr("au.d_sim.5")]]));
-const ROLE = lazy<Record<string, string>>(() => ({ principal: tr("au.access.5"), vice_principal: tr("au.access.6"), teacher: tr("au.access.7"), dept_head: tr("au.access.8"), supervisor: tr("au.access.9"), student_affairs: tr("au.access.10"), counselor: tr("au.access.11"), nurse: tr("au.access.12"), security: tr("au.access.13") };
-));
+const ROLE = lazy<Record<string, string>>(() => ({ principal: tr("au.access.5"), vice_principal: tr("au.access.6"), teacher: tr("au.access.7"), dept_head: tr("au.access.8"), supervisor: tr("au.access.9"), student_affairs: tr("au.access.10"), counselor: tr("au.access.11"), nurse: tr("au.access.12"), security: tr("au.access.13") }));
 /** System manager only: who holds automation permissions (from the permission tree) and their scoped, time-bounded delegations. */
 export function AccessTab({ orgId }: { orgId: string }) { useLang();
   const qc = useQueryClient();

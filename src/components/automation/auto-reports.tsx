@@ -15,8 +15,7 @@ import { lazy } from "./lazy";
 
 const fmtDate = (s: string) => new Date(s).toLocaleString(localeOf(), { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Riyadh" });
 const cell = (v: unknown) => (v === null || v === undefined ? "—" : typeof v === "boolean" ? (v ? tr("au.templates.37") : tr("au.templates.38")) : typeof v === "number" ? v : String(v));
-const SUM_LABELS = lazy<Record<string, string>>(() => ({ days: tr("au.auto_reports.1"), present: tr("au.auto_reports.2"), late: tr("au.auto_reports.3"), absent: tr("au.auto_reports.4"), excused: tr("au.auto_reports.5"), total: tr("au.auto_reports.6"), absence_rate: tr("au.auto_reports.7"), count: tr("au.auto_reports.8") };
-));
+const SUM_LABELS = lazy<Record<string, string>>(() => ({ days: tr("au.auto_reports.1"), present: tr("au.auto_reports.2"), late: tr("au.auto_reports.3"), absent: tr("au.auto_reports.4"), excused: tr("au.auto_reports.5"), total: tr("au.auto_reports.6"), absence_rate: tr("au.auto_reports.7"), count: tr("au.auto_reports.8") }));
 export function AutoReportsList({ orgId }: { orgId: string }) { useLang();
   const q = useQuery({ queryKey: ["au-reports", orgId], queryFn: () => rpc<Any[]>("au_reports_list", { _org: orgId }) });
   return (
@@ -34,7 +33,7 @@ export function AutoReportsList({ orgId }: { orgId: string }) { useLang();
                   <div className="truncate font-semibold">{r.title}</div>
                   <div className="text-xs text-muted-foreground">{[r.school, r.rule && tr("au.auto_reports.13", { p1: r.rule }), tr("au.auto_reports.14", { p1: r.rows }), fmtDate(r.created_at)].filter(Boolean).join(" · ")}</div>
                 </div>
-                <ChevronLeft className="size-4 text-muted-foreground" />
+                <ChevronLeft className="size-4 text-muted-foreground ltr:rotate-180" />
               </Link>
             </li>
           ))}

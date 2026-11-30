@@ -7,8 +7,7 @@ import { lazy } from "../lazy";
 
 const RC = (r: Any, c: string) => ((r?.recipients ?? []) as Any[]).find((x) => x.code === c)?.label ?? c;
 const STEP = lazy<Record<string, string>>(() => ({ notify: tr("au.d_sim.1"), reminder: tr("au.d_sim.2"), escalate: tr("au.d_sim.3"), task: tr("au.d_sim.4"), review: tr("au.d_sim.5") }));
-const EXCL = lazy<Record<string, string>>(() => ({ outside_scope: tr("au.d_sim.6"), condition_false: tr("au.d_sim.7") };
-));
+const EXCL = lazy<Record<string, string>>(() => ({ outside_scope: tr("au.d_sim.6"), condition_false: tr("au.d_sim.7") }));
 /** Read-only rendering of au_simulate_def: the engine computed everything; nothing was sent or written. */
 export function SimResult({ s, r }: { s: Any; r: Any }) { useLang();
   if (!s) return null;
@@ -17,7 +16,7 @@ export function SimResult({ s, r }: { s: Any; r: Any }) { useLang();
   return (
     <div className="space-y-3 text-sm">
       <div className="rounded-lg border border-primary/30 bg-primary/5 p-2 text-xs">{tr("au.d_sim.20")}</div>
-      {s.partial && <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-2 text-xs">{tr("au.x.simPartial")}</div>}
+      {s.partial && <div className="rounded-lg border border-warning/50 bg-warning/10 p-2 text-xs">{tr("au.x.simPartial")}</div>}
       <div className="grid grid-cols-3 gap-2">
         <div className="rounded-lg border p-2"><div className="text-xs text-muted-foreground">{tr("au.d_sim.21")}</div><div className="text-xl font-bold">{s.matched}</div></div>
         <div className="rounded-lg border p-2"><div className="text-xs text-muted-foreground">{tr("au.d_sim.22")}</div><div className="text-xl font-bold">{s.excluded}</div></div>
