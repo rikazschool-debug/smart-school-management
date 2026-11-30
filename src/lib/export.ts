@@ -1,3 +1,4 @@
+import { tl } from "@/i18n";
 // Shared export helpers.
 // XLSX: SheetJS, every user value written as an explicit string/number cell (never a formula), so "=..." stays text
 //        and leading zeros (IDs, phones) are preserved.
@@ -16,8 +17,8 @@ type Cell = string | number | null | undefined;
 const stamp = () => new Date().toLocaleString("ar-SA-u-ca-gregory-nu-latn", { timeZone: "Asia/Riyadh" });
 const fileName = (t: string, ext: string) => `${t.replace(/[\\/:*?"<>|]/g, "-")}-${new Date().toISOString().slice(0, 10)}.${ext}`;
 const metaLines = (m: ExportMeta, n: number) => [
-  `الجهة: ${m.school ?? "—"}`, `تاريخ التصدير: ${stamp()}`, ...(m.details ?? [`الفلاتر: ${m.filters.join("، ") || "بدون"}`]),
-  ...(m.note ? [m.note] : []), ...(m.count === false ? [] : [`عدد السجلات: ${n}`]),
+  `${tl("الجهة")}: ${m.school ?? "—"}`, `${tl("تاريخ التصدير")}: ${stamp()}`, ...(m.details ?? [`${tl("الفلاتر")}: ${m.filters.join("، ") || tl("بدون")}`]),
+  ...(m.note ? [m.note] : []), ...(m.count === false ? [] : [`${tl("عدد السجلات")}: ${n}`]),
 ];
 
 /** "٥٬٠٠٠٫٠٠ ر.س" / "-1,250.50 ر.س" → 5000 / -1250.5; anything without the riyal sign stays text (IDs, phones). */
@@ -66,7 +67,7 @@ export function buildSheet(meta: ExportMeta, headers: string[], rows: Cell[][]) 
 export function exportXlsx(meta: ExportMeta, headers: string[], rows: Cell[][]) {
   const wb = XLSX.utils.book_new();
   wb.Workbook = { Views: [{ RTL: true }] };
-  XLSX.utils.book_append_sheet(wb, buildSheet(meta, headers, rows), "البيانات");
+  XLSX.utils.book_append_sheet(wb, buildSheet(meta, headers, rows), tl("البيانات"));
   XLSX.writeFile(wb, fileName(meta.title, "xlsx"));
 }
 
@@ -109,11 +110,11 @@ export async function exportPdf(meta: ExportMeta, headers: string[], shownRows: 
     const pdf = new jsPDF({ orientation: landscape ? "landscape" : "portrait", unit: "px", format: [W, H], hotfixes: ["px_scaling"] });
     for (let p = 0; p < pages.length; p++) {
       const idx = pages[p]!;
-      const body = idx.length ? idx.map((i) => rowHtml(rows[i]!, i === totalAt)).join("") : `<tr><td colspan="${headers.length}" style="${TD};text-align:center;padding:24px">لا توجد سجلات مطابقة للفلاتر المحددة</td></tr>`;
+      const body = idx.length ? idx.map((i) => rowHtml(rows[i]!, i === totalAt)).join("") : `<tr><td colspan="${headers.length}" style="${TD};text-align:center;padding:24px">${tl("لا توجد سجلات مطابقة للفلاتر المحددة")}</td></tr>`;
       host.innerHTML = `<div style="width:${W}px;height:${H}px;box-sizing:border-box;padding:${PAD}px;position:relative;${CSS}">
-        ${p === 0 ? headerHtml(meta, n) : `<div style="font-size:11px;color:#444">${esc(meta.title)} — تابع</div>`}
+        ${p === 0 ? headerHtml(meta, n) : `<div style="font-size:11px;color:#444">${esc(meta.title)} — ${tl("تابع")}</div>`}
         <table style="${TABLE};margin-top:10px">${theadHtml(headers)}<tbody>${body}</tbody></table>
-        <div style="position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:10px;color:#555">صفحة ${p + 1} من ${pages.length}</div></div>`;
+        <div style="position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:10px;color:#555">${tl("صفحة")} ${p + 1} ${tl("من")} ${pages.length}</div></div>`;
       const png = await toPng(host.firstElementChild as HTMLElement, { pixelRatio: 2, backgroundColor: "#ffffff", width: W, height: H });
       if (p > 0) pdf.addPage([W, H], landscape ? "landscape" : "portrait");
       pdf.addImage(png, "PNG", 0, 0, W, H);
@@ -153,7 +154,7 @@ export async function exportLetterPdf(l: LetterPdf) {
     for (let p = 0; p < pages.length; p++) {
       const body = pages[p]!.map((i) => `<p style="${P}">${para(paras[i])}</p>`).join("");
       host.innerHTML = `<div style="width:${W}px;height:${H}px;box-sizing:border-box;padding:${PT}px ${PX}px 0;position:relative;${CSS}">
-        ${p === 0 ? head : `<div style="font-size:11px;color:#444;margin-bottom:12px">${esc(l.title)} — <bdi dir="ltr">${esc(l.ref)}</bdi> — تابع</div>`}
+        ${p === 0 ? head : `<div style="font-size:11px;color:#444;margin-bottom:12px">${esc(l.title)} — <bdi dir="ltr">${esc(l.ref)}</bdi> — ${tl("تابع")}</div>`}
         <div>${body}</div>
         <div style="position:absolute;bottom:22px;left:${PX}px;right:${PX}px;border-top:1px solid #ccc;padding-top:6px;font-size:10px;color:#555;display:flex;justify-content:space-between">
           <span>صادر من نظام ركاز. لا يتضمن توقيعًا أو ختمًا إلكترونيًا موثقًا من جهة خارجية.</span><span>صفحة ${p + 1} من ${pages.length}</span></div></div>`;
@@ -180,10 +181,10 @@ async function ensureCairo() {
 export function printReport(meta: ExportMeta, headers: string[], shownRows: Cell[][]) {
   const rows = withTotals(meta, headers, shownRows), n = shownRows.length;
   const w = window.open("", "_blank");
-  if (!w) throw new Error("اسمح بالنوافذ المنبثقة للطباعة");
+  if (!w) throw new Error(tl("اسمح بالنوافذ المنبثقة للطباعة"));
   w.document.write(`<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>${esc(meta.title)}</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-<style>@page{size:A4;margin:14mm 10mm 16mm;@bottom-center{content:"صفحة " counter(page) " من " counter(pages);font:10px Cairo}}
+<style>@page{size:A4;margin:14mm 10mm 16mm;@bottom-center{content:"${tl("صفحة")} " counter(page) " ${tl("من")} " counter(pages);font:10px Cairo}}
 body{${CSS};margin:0}thead{display:table-header-group}tr{break-inside:avoid}</style></head><body>
 ${headerHtml(meta, n)}<table style="${TABLE};margin-top:10px">${theadHtml(headers)}<tbody>${rows.map((r, i) => rowHtml(r, i >= n)).join("")}</tbody></table>
 <script>document.fonts.ready.then(()=>setTimeout(()=>print(),300))</script></body></html>`);
@@ -212,7 +213,7 @@ export async function exportPagePdf(title: string, html: string) {
 /** Browser print of the same one-page document. */
 export function printPage(title: string, html: string) {
   const w = window.open("", "_blank");
-  if (!w) throw new Error("اسمح بالنوافذ المنبثقة للطباعة");
+  if (!w) throw new Error(tl("اسمح بالنوافذ المنبثقة للطباعة"));
   w.document.write(`<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>${esc(title)}</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
 <style>@page{size:A4;margin:12mm}body{${CSS};margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body>${html}
