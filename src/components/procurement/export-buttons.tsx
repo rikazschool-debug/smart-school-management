@@ -4,15 +4,19 @@ import { toast } from "sonner";
 import { FileDown, FileSpreadsheet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { exportPdf, exportXlsx, type ExportMeta } from "@/lib/export";
+import { useT } from "@/i18n";
 
 type Cell = string | number | null;
 
 /** One Excel/PDF pair for every procurement section; exports exactly the rows the section shows (already scoped by the server). */
+
+/** One Excel/PDF pair for every procurement section; exports exactly the rows the section shows (already scoped by the server). */
 export function ExportButtons({ meta, headers, rows }: { meta: ExportMeta; headers: string[]; rows: () => Cell[][] }) {
+  const t = useT();
   const [busy, setBusy] = useState(false);
   async function run(kind: "xlsx" | "pdf") {
     const data = rows();
-    if (!data.length) { toast.error(tl("لا بيانات للتصدير")); return; }
+    if (!data.length) { toast.error(t("ws22.pc.exportbuttons.1")); return; }
     setBusy(true);
     try { if (kind === "xlsx") exportXlsx(meta, headers, data as never); else await exportPdf(meta, headers, data as never); }
     catch (e) { toast.error((e as Error).message); }

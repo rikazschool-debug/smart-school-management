@@ -4,22 +4,27 @@ import { AlertTriangle, ArrowLeft, Bus, CheckCircle2, ClipboardCheck, Hammer, In
 import { db } from "@/components/crud-page";
 import { LoadingState } from "@/components/states";
 import { KIND_LABEL, type Kind, type MtMe } from "@/components/maintenance/shared";
+import { useT, tr } from "@/i18n";
+import { lazyI18n } from "@/i18n/ws22";
 
 /** Status groups shown on the maintenance staff home; the same groups drive the request-log buttons. */
-const FOLLOW_GROUPS: { key: string; label: string; status: string; icon: LucideIcon; overdue?: boolean }[] = [
-  { key: "current", label: "الطلبات الحالية", status: "new,awaiting_assign,assigned,in_progress,scheduled,clarify,waiting_parts,returned,awaiting_approval", icon: Hammer },
-  { key: "review", label: "بانتظار تأكيدي", status: "awaiting_approval", icon: ClipboardCheck },
-  { key: "past", label: "الطلبات السابقة", status: "closed,cancelled", icon: CheckCircle2 },
-];
-const MGR_GROUPS: { key: string; label: string; status: string; icon: LucideIcon; overdue?: boolean }[] = [
-  { key: "new", label: "طلبات جديدة", status: "new,awaiting_assign,assigned", icon: Inbox },
-  { key: "work", label: "قيد المعالجة", status: "in_progress,scheduled,clarify,waiting_parts,returned", icon: Hammer },
-  { key: "review", label: "بانتظار تأكيد المتابعة", status: "awaiting_approval", icon: ClipboardCheck },
-  { key: "late", label: "متأخرة", status: "", icon: AlertTriangle, overdue: true },
-  { key: "done", label: "مكتملة", status: "closed", icon: CheckCircle2 },
-];
+
+/** Status groups shown on the maintenance staff home; the same groups drive the request-log buttons. */
+const FOLLOW_GROUPS: { key: string; label: string; status: string; icon: LucideIcon; overdue?: boolean }[] = lazyI18n(() => ([
+  { key: "current", label: tr("ws22.mt.opshome.1"), status: "new,awaiting_assign,assigned,in_progress,scheduled,clarify,waiting_parts,returned,awaiting_approval", icon: Hammer },
+  { key: "review", label: tr("ws22.mt.opshome.2"), status: "awaiting_approval", icon: ClipboardCheck },
+  { key: "past", label: tr("ws22.mt.opshome.3"), status: "closed,cancelled", icon: CheckCircle2 },
+]));
+const MGR_GROUPS: { key: string; label: string; status: string; icon: LucideIcon; overdue?: boolean }[] = lazyI18n(() => ([
+  { key: "new", label: tr("ws22.mt.opshome.4"), status: "new,awaiting_assign,assigned", icon: Inbox },
+  { key: "work", label: tr("ws22.mt.opshome.5"), status: "in_progress,scheduled,clarify,waiting_parts,returned", icon: Hammer },
+  { key: "review", label: tr("ws22.mt.opshome.6"), status: "awaiting_approval", icon: ClipboardCheck },
+  { key: "late", label: tr("ws22.mt.opshome.7"), status: "", icon: AlertTriangle, overdue: true },
+  { key: "done", label: tr("ws22.mt.opshome.8"), status: "closed", icon: CheckCircle2 },
+]));
 
 function KindBlock({ orgId, kind, me }: { orgId: string; kind: Kind; me: MtMe }) {
+  const t = useT();
   const to = kind === "school" ? "/app/maintenance" : "/app/bus-maintenance";
   const c = me.caps![kind];
   const GROUPS = c.execute.length ? MGR_GROUPS : FOLLOW_GROUPS;
@@ -35,7 +40,7 @@ function KindBlock({ orgId, kind, me }: { orgId: string; kind: Kind; me: MtMe })
       return out;
     },
   });
-  const role = c.execute.length ? "تستلم الطلبات وتنفّذها ثم ترسلها للمتابعة." : c.follow.length ? "تنشئ الطلبات وتتابع الحالية والسابقة، وتؤكد الإنجاز أو تعيده بملاحظات." : "تطّلع على الطلبات ضمن صلاحياتك.";
+  const role = c.execute.length ? t("ws22.mt.opshome.9") : c.follow.length ? t("ws22.mt.opshome.10") : t("ws22.mt.opshome.11");
   const Icon = kind === "school" ? Wrench : Bus;
   return (
     <section className="rounded-2xl border bg-card p-5 shadow-sm" aria-labelledby={`ops-${kind}`}>
@@ -43,10 +48,10 @@ function KindBlock({ orgId, kind, me }: { orgId: string; kind: Kind; me: MtMe })
         <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><Icon className="size-5" /></span>
         <div className="min-w-0 flex-1">
           <h2 id={`ops-${kind}`} className="font-display text-lg">{KIND_LABEL[kind]}</h2>
-          <p className="text-sm text-muted-foreground">{role} الفروع: {[...new Set(Object.values(c).flat().map((s) => s.name))].join("، ")}</p>
+          <p className="text-sm text-muted-foreground">{t("ws22.mt.opshome.13", { role, name: [...new Set(Object.values(c).flat().map((s) => s.name))].join(t("ws22.mt.opshome.12")) })}</p>
         </div>
         {c.request.length > 0 && (
-          <Link to={to} search={{ new: "1" }} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90"><Plus className="size-4" />طلب جديد</Link>
+          <Link to={to} search={{ new: "1" }} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:opacity-90"><Plus className="size-4" />{t("ws22.mt.opshome.14")}</Link>
         )}
       </div>
       {q.isLoading ? <LoadingState rows={1} /> : (
@@ -67,27 +72,28 @@ function KindBlock({ orgId, kind, me }: { orgId: string; kind: Kind; me: MtMe })
           })}
         </ul>
       )}
-      <Link to={to} search={{ tab: "requests" }} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">سجل الطلبات كاملًا<ArrowLeft className="size-4" /></Link>
+      <Link to={to} search={{ tab: "requests" }} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">{t("ws22.mt.opshome.15")}<ArrowLeft className="size-4 ltr:rotate-180" /></Link>
     </section>
   );
 }
 
 export function OpsHome({ orgId, me, jobs = [], pc = false }: { orgId: string | null; me: MtMe | undefined; jobs?: string[]; pc?: boolean }) {
+  const t = useT();
   if (!orgId) return null;
   const kinds = me?.caps ? (["school", "bus"] as Kind[]).filter((k) => Object.values(me.caps![k]).some((s) => s.length)) : [];
   return (
     <div className="space-y-5">
       {jobs.length > 1 && (
         <div className="flex flex-wrap items-center gap-2 rounded-2xl border bg-card p-4 text-sm">
-          <span className="font-semibold">أدوارك:</span>{jobs.map((j) => <span key={j} className="rounded-full bg-primary/10 px-3 py-1 text-primary">{j}</span>)}
+          <span className="font-semibold">{t("ws22.mt.opshome.16")}</span>{jobs.map((j) => <span key={j} className="rounded-full bg-primary/10 px-3 py-1 text-primary">{j}</span>)}
         </div>
       )}
       {kinds.map((k) => <KindBlock key={k} orgId={orgId} kind={k} me={me!} />)}
       {pc && (
         <section className="flex flex-wrap items-center gap-3 rounded-2xl border bg-card p-5 shadow-sm">
           <span className="grid size-11 place-items-center rounded-xl bg-primary/10 text-primary"><Wallet className="size-5" /></span>
-          <div className="min-w-0 flex-1"><h2 className="font-display text-lg">المشتريات والعهد</h2><p className="text-sm text-muted-foreground">عهدك وفواتيرها وطلبات الشراء المسندة إليك.</p></div>
-          <Link to="/app/procurement" className="inline-flex items-center gap-1 text-sm font-semibold text-primary">فتح المشتريات<ArrowLeft className="size-4" /></Link>
+          <div className="min-w-0 flex-1"><h2 className="font-display text-lg">{t("ws22.mt.opshome.17")}</h2><p className="text-sm text-muted-foreground">{t("ws22.mt.opshome.18")}</p></div>
+          <Link to="/app/procurement" className="inline-flex items-center gap-1 text-sm font-semibold text-primary">{t("ws22.mt.opshome.19")}<ArrowLeft className="size-4 ltr:rotate-180" /></Link>
         </section>
       )}
     </div>

@@ -13,6 +13,11 @@ import { exportPdf, exportXlsx } from "@/lib/export";
 import { E_STATUS, TONE, day, sar, type PcMe, type Row } from "@/components/procurement/shared";
 import { useInvalidate } from "@/components/procurement/custody";
 import { Panel, TFOOT, THEAD } from "@/components/procurement/ui";
+import { useT } from "@/i18n";
+
+/** Spreadsheet view of every invoice on one custody, for settlement review and the archive.
+ *  Row decisions go through pc_expense_action (server re-checks separation of duties, limits, balance).
+ *  Content changes are never written by the reviewer: "إعادة للتعديل" sends the invoice back to its author. */
 
 /** Spreadsheet view of every invoice on one custody, for settlement review and the archive.
  *  Row decisions go through pc_expense_action (server re-checks separation of duties, limits, balance).
@@ -20,6 +25,7 @@ import { Panel, TFOOT, THEAD } from "@/components/procurement/ui";
 export function SettlementSheet({ orgId, custodyId, title, me, open, readOnly, orgName }: {
   orgId: string; custodyId: string; title: string; me: PcMe; open: (id: string) => void; readOnly?: boolean; orgName: string;
 }) {
+  const t = useT();
   const inv = useInvalidate();
   const [ed, setEd] = useState<Record<string, Row>>({});
   const q = useQuery({
@@ -40,14 +46,14 @@ export function SettlementSheet({ orgId, custodyId, title, me, open, readOnly, o
   async function act(e: Row, action: "approve" | "return" | "reject") {
     let reason: string | null = null;
     if (action === "approve") {
-      if (!(await ask(`اعتماد ${e.ref} بمبلغ ${sar(e.total)}؟`))) return;
+      if (!(await ask(t("ws22.pc.settlementsheet.1", { ref: e.ref, total: sar(e.total) })))) return;
     } else {
-      reason = await askText(action === "return" ? "ما المطلوب تعديله في الفاتورة؟" : "سبب الرفض", { required: true });
+      reason = await askText(action === "return" ? t("ws22.pc.settlementsheet.2") : t("ws22.pc.expense.71"), { required: true });
       if (!reason) return;
     }
     const { error } = await db.rpc("pc_expense_action", { _id: e.id, _action: action, _rev: e.rev, _reason: reason });
     if (error) { toast.error(arabicError(error)); return; }
-    toast.success(action === "approve" ? "اعتُمدت الفاتورة" : action === "return" ? "أُعيدت لمسؤول المشتريات للتعديل" : "رُفضت");
+    toast.success(action === "approve" ? t("ws22.pc.settlementsheet.3") : action === "return" ? t("ws22.pc.settlementsheet.4") : t("ws22.pc.custody.92"));
     inv(); void q.refetch();
   }
 
@@ -56,11 +62,11 @@ export function SettlementSheet({ orgId, custodyId, title, me, open, readOnly, o
     for (const k of ["supplier", "invoice_no", "description", "purchase_date"]) if (d[k] !== undefined && d[k] !== (e[k] ?? "")) p[k] = d[k];
     if (d.amount !== undefined && Number(d.amount) !== Number(e.vat_inclusive ? e.total : e.net)) p.amount = Number(d.amount);
     if (!Object.keys(p).length) { setEd(({ [e.id]: _, ...rest }) => rest); return; }
-    const reason = await askText("سبب التعديل (يُحفظ في السجل ويُبلَّغ به مسؤول المشتريات)", { required: true });
+    const reason = await askText(t("ws22.pc.settlementsheet.5"), { required: true });
     if (!reason) return;
     const { error } = await db.rpc("pc_expense_review_edit" as never, { _id: e.id, _rev: e.rev, _p: p, _reason: reason } as never);
     if (error) { toast.error(arabicError(error)); return; }
-    toast.success("حُفظ التعديل"); setEd(({ [e.id]: _, ...rest }) => rest); inv(); void q.refetch();
+    toast.success(t("ws22.pc.settlementsheet.6")); setEd(({ [e.id]: _, ...rest }) => rest); inv(); void q.refetch();
   }
   const canEdit = (e: Row) => !readOnly && me.caps.approve && ["submitted", "in_review"].includes(e.status);
   const cell = (e: Row, k: string, type = "text") => {
@@ -68,21 +74,21 @@ export function SettlementSheet({ orgId, custodyId, title, me, open, readOnly, o
     if (!d) return k === "purchase_date" ? day(e[k]) : (e[k] ?? "—");
     return <Input type={type} className="h-7 min-w-24 px-1 text-xs" value={d[k] ?? ""} onChange={(x) => setEd({ ...ed, [e.id]: { ...d, [k]: x.target.value } })} />;
   };
-  const H = ["#", "المرجع", "تاريخ الشراء", "الفرع", "المورد", "رقم الفاتورة", "البيان", "التصنيف", "قبل الضريبة", "الضريبة", "الإجمالي", "الحالة"];
+  const H = ["#", t("ws22.mt.requests.20"), t("ws22.pc.expense.3"), t("ws22.mt.requests.22"), t("ws22.pc.expensegrid.16"), t("ws22.pc.expensegrid.17"), t("ws22.pc.custody.81"), t("ws22.mt.requests.23"), t("ws22.pc.expense.5"), t("ws22.pc.expensegrid.19"), t("ws22.pc.branchoverview.10"), t("ws22.mt.requests.26")];
   async function exp(kind: "xlsx" | "pdf") {
     const data = rows.map((e, i) => [i + 1, e.ref, day(e.purchase_date), e.school ?? "", e.supplier, e.invoice_no ?? "", e.description, e.category ?? "", Number(e.net), Number(e.vat), Number(e.total), E_STATUS[e.status] ?? e.status]);
-    data.push(["", "الإجمالي المعتمد", "", "", "", "", "", "", sum(approved, "net"), sum(approved, "vat"), sum(approved, "total"), ""]);
+    data.push(["", t("ws22.pc.settlementsheet.7"), "", "", "", "", "", "", sum(approved, "net"), sum(approved, "vat"), sum(approved, "total"), ""]);
     const meta = { title, school: orgName, filters: [] as string[] };
     if (kind === "xlsx") exportXlsx(meta, H, data); else await exportPdf(meta, H, data);
   }
 
   return (
-    <Panel title={<>{title} <span className="ms-1 text-xs font-normal text-muted-foreground">{rows.length} فاتورة{pending.length ? ` · ${pending.length} بانتظار القرار` : ""}</span></>} flush
+    <Panel title={<>{title} <span className="ms-1 text-xs font-normal text-muted-foreground">{rows.length} {t("ws22.pc.expense.12")}{pending.length ? t("ws22.pc.settlementsheet.8", { pending: pending.length }) : ""}</span></>} flush
       actions={me.caps.export && rows.length > 0 ? <><Button size="sm" variant="outline" onClick={() => void exp("xlsx")}><Download className="size-4" />Excel</Button><Button size="sm" variant="outline" onClick={() => void exp("pdf")}><FileText className="size-4" />PDF</Button></> : undefined}>
-      {!rows.length ? <p className="p-4 text-sm text-muted-foreground">لا فواتير مسجلة على هذه العهدة.</p> : (
+      {!rows.length ? <p className="p-4 text-sm text-muted-foreground">{t("ws22.pc.settlementsheet.9")}</p> : (
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className={`${THEAD} text-xs text-muted-foreground`}><tr>{[...H, ...(readOnly ? [] : ["القرار"])].map((h) => <th key={h} className="whitespace-nowrap px-2 py-2 text-start font-medium">{h}</th>)}</tr></thead>
+            <thead className={`${THEAD} text-xs text-muted-foreground`}><tr>{[...H, ...(readOnly ? [] : [t("ws22.pc.custody.86")])].map((h) => <th key={h} className="whitespace-nowrap px-2 py-2 text-start font-medium">{h}</th>)}</tr></thead>
             <tbody>{rows.map((e, i) => (
               <tr key={e.id} className="border-t hover:bg-muted/30">
                 <td className="px-2 py-1.5 text-muted-foreground">{i + 1}</td>
@@ -95,28 +101,28 @@ export function SettlementSheet({ orgId, custodyId, title, me, open, readOnly, o
                 <td className="px-2 py-1.5"><Pill tone={TONE[e.status] ?? "muted"}>{E_STATUS[e.status]}</Pill></td>
                 {!readOnly && <td className="whitespace-nowrap px-2 py-1.5">{["submitted", "in_review"].includes(e.status) && me.caps.approve ? (
                   <span className="flex gap-1">
-                    {canEdit(e) && (ed[e.id] ? <><Button size="sm" className="h-7 px-2" onClick={() => void saveEdit(e)}>حفظ</Button><Button size="sm" variant="ghost" className="h-7 px-2" onClick={() => setEd(({ [e.id]: _, ...rest }) => rest)}>تراجع</Button></>
-                      : <Button size="sm" variant="outline" className="h-7 px-2" onClick={() => setEd({ ...ed, [e.id]: { supplier: e.supplier ?? "", invoice_no: e.invoice_no ?? "", description: e.description ?? "", purchase_date: e.purchase_date ?? "", amount: String(e.vat_inclusive ? e.total : e.net) } })}>تعديل</Button>)}
+                    {canEdit(e) && (ed[e.id] ? <><Button size="sm" className="h-7 px-2" onClick={() => void saveEdit(e)}>{t("ws22.mt.requests.223")}</Button><Button size="sm" variant="ghost" className="h-7 px-2" onClick={() => setEd(({ [e.id]: _, ...rest }) => rest)}>{t("ws22.pc.settlementsheet.10")}</Button></>
+                      : <Button size="sm" variant="outline" className="h-7 px-2" onClick={() => setEd({ ...ed, [e.id]: { supplier: e.supplier ?? "", invoice_no: e.invoice_no ?? "", description: e.description ?? "", purchase_date: e.purchase_date ?? "", amount: String(e.vat_inclusive ? e.total : e.net) } })}>{t("ws22.mt.requests.198")}</Button>)}
                     {!ed[e.id] && <>
                     
-                    <Button size="sm" variant="outline" className="h-7 px-2" onClick={() => void act(e, "return")}>إعادة للتعديل</Button>
-                    <Button size="sm" variant="ghost" className="h-7 px-2 text-destructive" onClick={() => void act(e, "reject")}>رفض</Button></>}
+                    <Button size="sm" variant="outline" className="h-7 px-2" onClick={() => void act(e, "return")}>{t("ws22.pc.settlementsheet.11")}</Button>
+                    <Button size="sm" variant="ghost" className="h-7 px-2 text-destructive" onClick={() => void act(e, "reject")}>{t("ws22.pc.custody.91")}</Button></>}
                   </span>) : <span className="text-xs text-muted-foreground">—</span>}</td>}
               </tr>
             ))}</tbody>
             <tfoot className={TFOOT}><tr>
-              <td className="px-2 py-2" colSpan={8}>إجمالي الكشف ({rows.length} فاتورة)</td>
+              <td className="px-2 py-2" colSpan={8}>{t("ws22.pc.settlementsheet.12", { rows: rows.length })}</td>
               <td className="px-2 py-2 tabular-nums">{sar(sum(rows, "net"))}</td><td className="px-2 py-2 tabular-nums">{sar(sum(rows, "vat"))}</td><td className="px-2 py-2 tabular-nums">{sar(sum(rows, "total"))}</td>
               <td colSpan={readOnly ? 1 : 2} />
             </tr><tr className="text-xs font-normal">
-              <td className="px-2 py-1.5" colSpan={8}>منها معتمد ({approved.length})</td>
+              <td className="px-2 py-1.5" colSpan={8}>{t("ws22.pc.settlementsheet.13", { approved: approved.length })}</td>
               <td className="px-2 py-1.5 tabular-nums">{sar(sum(approved, "net"))}</td><td className="px-2 py-1.5 tabular-nums">{sar(sum(approved, "vat"))}</td><td className="px-2 py-1.5 tabular-nums">{sar(sum(approved, "total"))}</td>
-              <td colSpan={readOnly ? 1 : 2} className="px-2 py-1.5 text-muted-foreground">{rows.some((r) => ["draft", "returned"].includes(r.status)) ? "توجد مسودات لم يرسلها مسؤول المشتريات" : pending.length ? `بانتظار القرار: ${sar(sum(pending, "total"))}` : ""}</td>
+              <td colSpan={readOnly ? 1 : 2} className="px-2 py-1.5 text-muted-foreground">{rows.some((r) => ["draft", "returned"].includes(r.status)) ? t("ws22.pc.settlementsheet.14") : pending.length ? t("ws22.pc.settlementsheet.15", { pending: sar(sum(pending, "total")) }) : ""}</td>
             </tr></tfoot>
           </table>
         </div>
       )}
-      {!readOnly && <p className="border-t px-4 py-3 text-xs text-muted-foreground">«تعديل» يغيّر بيانات الفاتورة مباشرة مع سبب يُحفظ في السجل (القيم قبل وبعد) ويُبلَّغ به مسؤول المشتريات؛ المبلغ يُعدّل للفاتورة ذات البند الواحد. «إعادة للتعديل» ترجعها له ليعدّلها بنفسه. ولا يمكنك البت في فاتورة أنشأتها أو على عهدتك.</p>}
+      {!readOnly && <p className="border-t px-4 py-3 text-xs text-muted-foreground">{t("ws22.pc.settlementsheet.16")}</p>}
     </Panel>
   );
 }

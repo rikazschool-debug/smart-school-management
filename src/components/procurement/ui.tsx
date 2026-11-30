@@ -4,6 +4,9 @@ import type { LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import { tr, useT } from "@/i18n";
+
+/** One visual language for every procurement screen: toolbar → table/panels → pager; detail = header card + panels. */
 
 /** One visual language for every procurement screen: toolbar → table/panels → pager; detail = header card + panels. */
 
@@ -13,6 +16,8 @@ export const TDN = "px-3 py-2.5 align-middle text-end tabular-nums whitespace-no
 export const THN = "whitespace-nowrap px-3 py-2.5 text-end text-xs font-semibold text-muted-foreground";
 export const TR = "border-t transition-colors hover:bg-muted/40";
 export const TRC = "cursor-pointer border-t transition-colors hover:bg-muted/40";
+
+/** Intro row for the active tab: icon, title, one-line explanation, primary actions. */
 
 /** Intro row for the active tab: icon, title, one-line explanation, primary actions. */
 export function TabIntro({ icon: Icon, title, desc, actions }: { icon: LucideIcon; title: string; desc?: string | undefined; actions?: React.ReactNode }) {
@@ -27,6 +32,8 @@ export function TabIntro({ icon: Icon, title, desc, actions }: { icon: LucideIco
     </div>
   );
 }
+
+/** Filter bar: filters on the start side, export/new actions on the end side. */
 
 /** Filter bar: filters on the start side, export/new actions on the end side. */
 export function Toolbar({ children, actions }: { children: React.ReactNode; actions?: React.ReactNode }) {
@@ -48,8 +55,9 @@ export function Field({ label, children, className }: { label: string; children:
 }
 
 export function SearchBox({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder: string }) {
+  const t = useT();
   return (
-    <Field label={tl("بحث")} className="w-full sm:w-60">
+    <Field label={t("ws22.pc.ui.1")} className="w-full sm:w-60">
       <span className="relative">
         <Search className="pointer-events-none absolute inset-y-0 start-2.5 my-auto size-4 text-muted-foreground" />
         <Input className="h-9 ps-8" placeholder={placeholder} value={value} onChange={(e) => onChange(e.target.value)} />
@@ -58,14 +66,17 @@ export function SearchBox({ value, onChange, placeholder }: { value: string; onC
   );
 }
 
-export function DateRange({ from, to, setFrom, setTo, label = "التاريخ" }: { from: string; to: string; setFrom: (v: string) => void; setTo: (v: string) => void; label?: string }) {
+export function DateRange({ from, to, setFrom, setTo, label = tr("ws22.mt.requests.29") }: { from: string; to: string; setFrom: (v: string) => void; setTo: (v: string) => void; label?: string }) {
+  const t = useT();
   return (
     <>
-      <Field label={`${label} من`}><Input type="date" className="h-9 w-36" value={from} onChange={(e) => setFrom(e.target.value)} /></Field>
-      <Field label="إلى"><Input type="date" className="h-9 w-36" value={to} onChange={(e) => setTo(e.target.value)} /></Field>
+      <Field label={t("ws22.pc.ui.2", { label })}><Input type="date" className="h-9 w-36" value={from} onChange={(e) => setFrom(e.target.value)} /></Field>
+      <Field label={t("ws22.pc.ui.3")}><Input type="date" className="h-9 w-36" value={to} onChange={(e) => setTo(e.target.value)} /></Field>
     </>
   );
 }
+
+/** Card wrapper for data tables; caption row shows count/totals. */
 
 /** Card wrapper for data tables; caption row shows count/totals. */
 export function TableCard({ children, caption, className }: { children: React.ReactNode; caption?: React.ReactNode; className?: string }) {
@@ -80,13 +91,14 @@ export const THEAD = "bg-muted/50";
 export const TFOOT = "border-t-2 bg-muted/40 font-semibold";
 
 export function Pager({ page, total, size, setPage }: { page: number; total: number; size: number; setPage: (p: number) => void }) {
+  const t = useT();
   if (total <= size) return null;
   const pages = Math.ceil(total / size);
   return (
     <div className="flex items-center justify-center gap-3 text-sm">
-      <Button size="sm" variant="outline" disabled={page === 0} onClick={() => setPage(page - 1)}><ChevronRight className="size-4" />السابق</Button>
-      <span className="tabular-nums text-muted-foreground">صفحة {page + 1} من {pages} · {total} سجل</span>
-      <Button size="sm" variant="outline" disabled={page + 1 >= pages} onClick={() => setPage(page + 1)}>التالي<ChevronLeft className="size-4" /></Button>
+      <Button size="sm" variant="outline" disabled={page === 0} onClick={() => setPage(page - 1)}><ChevronRight className="size-4 ltr:rotate-180" />{t("ws22.pc.ui.4")}</Button>
+      <span className="tabular-nums text-muted-foreground">{t("ws22.pc.ui.5")} {page + 1} {t("ws22.pc.ui.6")} {pages} · {total} {t("ws22.pc.ui.7")}</span>
+      <Button size="sm" variant="outline" disabled={page + 1 >= pages} onClick={() => setPage(page + 1)}>{t("ws22.pc.ui.8")}<ChevronLeft className="size-4 ltr:rotate-180" /></Button>
     </div>
   );
 }
@@ -113,6 +125,8 @@ export function StatGrid({ children, cols = 4 }: { children: React.ReactNode; co
 }
 
 /** Titled section card. */
+
+/** Titled section card. */
 export function Panel({ title, count, actions, children, className, flush }: { title: React.ReactNode; count?: number | undefined; actions?: React.ReactNode; children: React.ReactNode; className?: string; flush?: boolean }) {
   return (
     <section className={cn("overflow-hidden rounded-2xl border bg-card", className)}>
@@ -126,9 +140,12 @@ export function Panel({ title, count, actions, children, className, flush }: { t
   );
 }
 
-export function BackLink({ onClick, label = "العودة" }: { onClick: () => void; label?: string }) {
-  return <button type="button" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline" onClick={onClick}><ArrowRight className="size-4" />{label}</button>;
+export function BackLink({ onClick, label = tr("ws22.pc.ui.9") }: { onClick: () => void; label?: string }) {
+  const t = useT();
+  return <button type="button" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline" onClick={onClick}><ArrowRight className="size-4 ltr:rotate-180" />{label}</button>;
 }
+
+/** Header card for any record: ref + status, title, key facts grid, actions. */
 
 /** Header card for any record: ref + status, title, key facts grid, actions. */
 export function DetailHeader({ refText, title, status, facts, actions, children }: {
@@ -154,6 +171,8 @@ export function DetailHeader({ refText, title, status, facts, actions, children 
 }
 
 /** Highlighted inline action form (disburse, return, carry…). */
+
+/** Highlighted inline action form (disburse, return, carry…). */
 export function ActionBox({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="space-y-3 rounded-2xl border border-primary/30 bg-primary/5 p-4">
@@ -162,6 +181,8 @@ export function ActionBox({ title, children }: { title: string; children: React.
     </div>
   );
 }
+
+/** Form shell used by every create/edit form. */
 
 /** Form shell used by every create/edit form. */
 export function FormCard({ title, subtitle, children, wide }: { title: string; subtitle?: React.ReactNode; children: React.ReactNode; wide?: boolean }) {
