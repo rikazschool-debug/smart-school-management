@@ -223,7 +223,7 @@ const ar24: Dict = {
   "ws24.callscaps.640": "المكالمات",
   "ws24.callscaps.641": "المتابعات",
   "ws24.callscaps.642": "تقارير الاتصال",
-  "ws24.callscaps.643": "إعدادات Maqsam",
+  "ws24.callscaps.643": "إعدادات مقسم",
   "ws24.draftfiles.857": "أُلغي الرفع",
   "ws24.draftfiles.858": "فشل الرفع",
   "ws24.draftfiles.859": "اختر الفرع أولًا",
