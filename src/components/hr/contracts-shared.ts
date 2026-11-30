@@ -1,3 +1,5 @@
+import { tr, localeOf } from "@/i18n";
+import { lz } from "@/i18n/ws18";
 // HR contracts types/labels. The server (hr_contract_*) decides scope and strips compensation for people without comp_view.
 export type CompLine = { kind: "basic" | "allowance" | "benefit"; label: string; amount: string; currency: string; period: "monthly" | "annual" | "one_time" };
 export type CData = { kind: string; job_title: string | null; start_date: string; end_date: string | null; probation_days: number | null; probation_terms: string | null; terms: string | null; notes: string | null; assignment_id: string | null; template_id: string | null; template_name?: string; template_version?: number; body?: string; comp?: CompLine[] };
@@ -13,11 +15,11 @@ export type CDetail = {
 };
 export type CCaps = { enabled: boolean; caps: Record<"view" | "draft" | "approve" | "comp_view" | "comp_edit" | "export", boolean>; templates_admin: boolean; schools: { id: string; name: string; draft: boolean }[] };
 
-export const C_STATUS: Record<string, string> = { draft: "مسودة", pending: "بانتظار إقرار الموظف", active: "ساري", terminated: "منتهٍ بالإنهاء", cancelled: "ملغى" };
-export const V_STATUS: Record<string, string> = { draft: "مسودة", issued: "صادر بانتظار الإقرار", accepted: "مقبول (ساري)", superseded: "سابق (استُبدل)", rejected: "مرفوض", withdrawn: "مسحوب" };
-export const KIND: Record<string, string> = { fixed: "محدد المدة", open: "غير محدد المدة", part_time: "دوام جزئي", temporary: "مؤقت" };
-export const COMP_KIND: Record<string, string> = { basic: "أساسي", allowance: "بدل", benefit: "استحقاق تعاقدي" };
-export const PERIOD: Record<string, string> = { monthly: "شهري", annual: "سنوي", one_time: "مرة واحدة" };
-export const EVENT: Record<string, string> = { create: "إنشاء", renewal: "إنشاء تجديد", edit_draft: "تعديل مسودة", redraft: "مسودة جديدة بعد رفض/سحب", amend_draft: "مسودة تعديل", issue: "اعتماد وإصدار", withdraw: "سحب إصدار", "ack:accept": "قبول الموظف", "ack:reject": "رفض الموظف", "ack:accept:paper": "إقرار ورقي بالقبول", "ack:reject:paper": "إقرار ورقي بالرفض", cancel: "إلغاء", terminate: "إنهاء" };
+export const C_STATUS: Record<string, string> = lz({ draft: "cs.1", pending: "cs.2", active: "cs.3", terminated: "cs.4", cancelled: "cs.5" });
+export const V_STATUS: Record<string, string> = lz({ draft: "cs.1", issued: "cs.6", accepted: "cs.7", superseded: "cs.8", rejected: "cs.9", withdrawn: "cs.10" });
+export const KIND: Record<string, string> = lz({ fixed: "cs.11", open: "cs.12", part_time: "cs.13", temporary: "cs.14" });
+export const COMP_KIND: Record<string, string> = lz({ basic: "cs.15", allowance: "cs.16", benefit: "cs.17" });
+export const PERIOD: Record<string, string> = lz({ monthly: "cs.18", annual: "cs.19", one_time: "cs.20" });
+export const EVENT: Record<string, string> = lz({ create: "cs.21", renewal: "cs.22", edit_draft: "cs.23", redraft: "cs.24", amend_draft: "cs.25", issue: "cs.26", withdraw: "cs.27", "ack:accept": "cs.28", "ack:reject": "cs.29", "ack:accept:paper": "cs.30", "ack:reject:paper": "cs.31", cancel: "cs.32", terminate: "cs.33" });
 
-export const money = (l: { amount: string | number; currency: string }) => `${Number(l.amount).toLocaleString("ar-SA-u-nu-latn", { maximumFractionDigits: 2 })} ${l.currency}`;
+export const money = (l: { amount: string | number; currency: string }) => `${Number(l.amount).toLocaleString(localeOf(), { maximumFractionDigits: 2 })} ${l.currency}`;
