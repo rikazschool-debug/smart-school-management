@@ -22,6 +22,16 @@ async function tokenFor(uid: string): Promise<{ token?: string; error?: string }
   return { token: data.properties.hashed_token };
 }
 
+/** Store-review demo login: active only when BOTH env vars are set, and only for that one national ID.
+ *  The fixed code replaces the random one and the WhatsApp send is skipped. Hashing, 5-minute expiry, attempt lock and
+ *  rate limits are the normal ones. Nothing is configured in source; with either variable unset this is a no-op. */
+export function demoLogin(nid: string): string | null {
+  const demoNid = process.env["DEMO_LOGIN_NID"]?.trim(),
+    demoCode = process.env["DEMO_LOGIN_CODE"]?.trim();
+  if (!demoNid || !demoCode || !/^[12]\d{9}$/.test(demoNid) || !/^\d{6}$/.test(demoCode)) return null;
+  return nid === demoNid ? demoCode : null;
+}
+
 function code6() {
   const b = new Uint32Array(1);
   crypto.getRandomValues(b);
@@ -49,7 +59,8 @@ export async function requestIdCode(data: { nid: string; portal: Portal; conn?: 
   if (!/^[12]\d{9}$/.test(data.nid)) return { error: idLoginMessage("invalid") };
   if (!(await connOk(data.conn, "request"))) return { error: idLoginMessage("conn_wait") };
   const sb = await admin();
-  const code = code6();
+  const demoCode = demoLogin(data.nid);
+  const code = demoCode ?? code6();
   const { data: r, error } = await sb.rpc(
     "_idl_issue" as never,
     { _nid: data.nid, _code: code } as never,
@@ -64,6 +75,15 @@ export async function requestIdCode(data: { nid: string; portal: Portal; conn?: 
       { _challenge: res.challenge, _status: "failed", _channel: "portal" } as never,
     );
     return { error: idLoginMessage("not_found") };
+  }
+
+  if (demoCode) {
+    // Demo account: no message is sent; the reviewer enters the fixed code.
+    await sb.rpc(
+      "_idl_mark_sent" as never,
+      { _challenge: res.challenge, _status: "accepted", _channel: "demo" } as never,
+    );
+    return { challenge: res.challenge, masked: maskPhone(res.phone) };
   }
 
   const baseUrl = process.env["WATI_API_BASE_URL"],
