@@ -5,7 +5,7 @@ import { useT, tr as trBase } from "./index";
  * ws/18: HR web batch (contracts, housing, insurance, payroll, performance, recruitment,
  * my-employment, team-leave and the HR components). Keys are file-prefixed (ctr, hou, ins, pay, prf, rec, emp, tl, cs, mon, p10, p8, pp, pd, pf, sh, vc, cm).
  */
-const ar: Record<string, string> = {
+export const ar: Record<string, string> = {
   "w18.arrow": "←",
   "ctr.1": "كل المدارس",
   "ctr.2": "كل الحالات",
@@ -1389,7 +1389,7 @@ const ar: Record<string, string> = {
   "cm.50": "تأكيد الكشف الكامل",
 };
 
-const en: Record<string, string> = {
+export const en: Record<string, string> = {
   "w18.arrow": "→",
   "ctr.1": "All schools",
   "ctr.2": "All statuses",
