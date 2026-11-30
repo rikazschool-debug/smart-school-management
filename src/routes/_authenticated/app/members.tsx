@@ -16,7 +16,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { ROLE_LABELS, invitableRoles, type Role } from "@/lib/roles";
 import { arabicError, type AppContext } from "@/lib/session";
 import { PresenceBadge, usePresenceOrg } from "@/lib/presence";
-import { localeOf, tr } from "@/i18n";
+import { tr } from "@/i18n";
+import { loc } from "@/i18n/ws24";
 
 export const Route = createFileRoute("/_authenticated/app/members")({
   head: () => ({ meta: [{ title: tr("ws24.members.1472") }, { name: "description", content: tr("ws24.members.1473") }] }),
@@ -202,7 +203,7 @@ function Members({ ctx }: { ctx: AppContext & { schoolId: string } }) {
         {!invRows.length ? <EmptyState title={tr("ws24.members.1497")} /> : <ul className="mb-8 space-y-2">
           {invRows.map((i) => {
             const review = !!i["needs_review"];
-            const st = review ? tr("ws24.members.1515") : i["revoked_at"] ? tr("ws24.calls.649") : new Date(i["expires_at"]) <= new Date() ? tr("ws24.members.1513") : tr("ws24.members.1516") + new Date(i["expires_at"]).toLocaleDateString(localeOf());
+            const st = review ? tr("ws24.members.1515") : i["revoked_at"] ? tr("ws24.calls.649") : new Date(i["expires_at"]) <= new Date() ? tr("ws24.members.1513") : tr("ws24.members.1516") + new Date(i["expires_at"]).toLocaleDateString(loc("ar"));
             const active = !review && !i["revoked_at"] && new Date(i["expires_at"]) > new Date();
             const link = `${window.location.origin}/invite/${i["token"]}`;
             return (
@@ -226,7 +227,7 @@ function Members({ ctx }: { ctx: AppContext & { schoolId: string } }) {
         <ul className="space-y-1 text-sm">
           {audit.data.map((a) => (
             <li key={a["id"]} className="rounded-lg border bg-card px-3 py-1.5">
-              <b>{ACTION[a["action"]] ?? a["action"]}</b> — {new Date(a["created_at"]).toLocaleString(localeOf())}
+              <b>{ACTION[a["action"]] ?? a["action"]}</b> — {new Date(a["created_at"]).toLocaleString(loc("ar"))}
               {a["before"] && <span className="text-muted-foreground"> {tr("ws24.members.1536")} {fmt(a["before"])}</span>}
               {a["after"] && <span className="text-muted-foreground"> {tr("ws24.members.1537")} {fmt(a["after"])}</span>}
               {a["reason"] && <span> {tr("ws24.members.1538")} {a["reason"]}</span>}

@@ -9,7 +9,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { arabicError, useSession } from "@/lib/session";
-import { localeOf, tr } from "@/i18n";
+import { tr } from "@/i18n";
+import { loc } from "@/i18n/ws24";
 
 const roleOpts = (): [string, string][] => [["org_owner", tr("ws24.platformnoti.568")], ["principal", tr("ws24.platformnoti.569")], ["vice_principal", tr("ws24.platformnoti.570")], ["teacher", tr("ws24.platformnoti.571")], ["supervisor", tr("ws24.platformnoti.572")], ["student_affairs", tr("ws24.platformnoti.573")], ["guardian", tr("ws24.platformnoti.574")], ["student", tr("ws24.platformnoti.575")]];
 const SCOPE: Record<string, string> = { get all() { return tr("ws24.platformnoti.576"); }, get orgs() { return tr("ws24.platformnoti.577"); }, get schools() { return tr("ws24.platformnoti.578"); } };
@@ -71,7 +72,7 @@ export function PlatformNotices() {
             <ul className="max-h-[32rem] divide-y overflow-auto">
               {log.data.map((n) => (
                 <li key={n["id"]} className="p-4 text-sm"><p className="font-semibold">{n["title"]}</p><p className="mt-1 line-clamp-2 text-muted-foreground">{n["body"]}</p>
-                  <p className="mt-1 text-xs text-muted-foreground">{SCOPE[n["scope"]]} · {n["recipients"]} {tr("ws24.platformnoti.589")} {new Date(n["created_at"]).toLocaleString(localeOf())}</p></li>
+                  <p className="mt-1 text-xs text-muted-foreground">{SCOPE[n["scope"]]} · {n["recipients"]} {tr("ws24.platformnoti.589")} {new Date(n["created_at"]).toLocaleString(loc("ar-SA"))}</p></li>
               ))}
             </ul>
           )}

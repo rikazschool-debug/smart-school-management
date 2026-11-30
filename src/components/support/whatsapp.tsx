@@ -172,12 +172,12 @@ export function WhatsAppInbox() {
         <div className="rounded-lg border bg-card">
           <div className="flex items-center gap-2 border-b p-2">
             <div className="relative flex-1">
-              <Search className="absolute end-2 top-2.5 size-4 text-muted-foreground" />
+              <Search className="absolute start-2 top-2.5 size-4 text-muted-foreground" />
               <Input
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder={tr("ws24.whatsapp.1405")}
-                className="pe-8"
+                className="ps-8"
               />
             </div>
             <Button
@@ -202,7 +202,7 @@ export function WhatsAppInbox() {
                 <li key={c.id}>
                   <button
                     onClick={() => setOpen(c.id)}
-                    className={`w-full p-3 text-start hover:bg-muted ${open === c.id ? "bg-muted" : ""}`}
+                    className={`w-full p-3 text-end hover:bg-muted ${open === c.id ? "bg-muted" : ""}`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="truncate font-medium">

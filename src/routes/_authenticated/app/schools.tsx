@@ -20,7 +20,8 @@ import { SchoolLogo } from "@/components/school-logo";
 import { PlatformSchools } from "@/components/platform/platform-schools";
 import { supabase } from "@/integrations/supabase/client";
 import { SchoolResponsibilitiesDialog } from "@/components/school-responsibilities";
-import { localeOf, tr } from "@/i18n";
+import { tr } from "@/i18n";
+import { loc } from "@/i18n/ws24";
 
 export const Route = createFileRoute("/_authenticated/app/schools")({
   validateSearch: (s: Record<string, unknown>): { new?: "school" | "branch" } => (s["new"] === "branch" ? { new: "branch" } : s["new"] === true || s["new"] === "true" || s["new"] === "school" ? { new: "school" } : {}),
@@ -173,7 +174,7 @@ function SchoolsPage() {
                 <span className="font-semibold">{ACTIONS[l["action"]] ?? l["action"]}</span>
                 <span>{names[l["school_id"]] ?? l["after"]?.name ?? "—"}</span>
                 {l["reason"] && <span className="text-muted-foreground">{tr("ws24.keys.87")} {l["reason"]}</span>}
-                <time className="ms-auto text-xs text-muted-foreground" dir="ltr">{new Date(l["created_at"]).toLocaleString(localeOf(), { timeZone: "Asia/Riyadh" })}</time>
+                <time className="ms-auto text-xs text-muted-foreground" dir="ltr">{new Date(l["created_at"]).toLocaleString(loc("ar-SA"), { timeZone: "Asia/Riyadh" })}</time>
               </li>
             ))}
           </ul>

@@ -6,7 +6,8 @@ import { EmptyState, ErrorState, ForbiddenState, LoadingState, PageHeader } from
 import { useSession } from "@/lib/session";
 import { Button } from "@/components/ui/button";
 import { arabicError } from "@/lib/session";
-import { localeOf, tr } from "@/i18n";
+import { tr } from "@/i18n";
+import { loc } from "@/i18n/ws24";
 
 const ST: Record<string, string> = { get new() { return tr("ws24.platformhome.546"); }, get contacted() { return tr("ws24.platformhome.547"); }, get accepted() { return tr("ws24.platformhome.548"); }, get rejected() { return tr("ws24.panels.173"); } };
 const STG: Record<string, string> = { get kg() { return tr("ws24.signupreques.615"); }, get primary() { return tr("ws24.signupreques.616"); }, get middle() { return tr("ws24.signupreques.617"); }, get secondary() { return tr("ws24.signupreques.618"); }, get intl() { return tr("ws24.signupreques.619"); } };
@@ -33,7 +34,7 @@ export function SignupRequests() {
         <ul className="divide-y">
           {rows.map((r) => (
             <li key={r["id"]} className="grid gap-2 p-4 text-sm md:grid-cols-[110px_1fr_auto]">
-              <div><p className="font-display text-lg text-primary" dir="ltr">{r["ref"]}</p><p className="text-xs text-muted-foreground">{new Date(r["created_at"]).toLocaleDateString(localeOf())}</p></div>
+              <div><p className="font-display text-lg text-primary" dir="ltr">{r["ref"]}</p><p className="text-xs text-muted-foreground">{new Date(r["created_at"]).toLocaleDateString(loc("ar-SA"))}</p></div>
               <div className="space-y-1">
                 <p className="font-semibold">{r["org_name"]}{r["city"] ? ` — ${r["city"]}` : ""}</p>
                 <p>{r["contact_name"]}{r["job_title"] ? ` (${r["job_title"]})` : ""} • <span dir="ltr">{r["phone"]}</span>{r["email"] ? <> • <span dir="ltr">{r["email"]}</span></> : null}</p>

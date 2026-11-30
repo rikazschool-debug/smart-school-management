@@ -12,6 +12,7 @@ import { PermTree, type Grant, type PermCatalog } from "@/components/perm-tree";
 import { arabicError } from "@/lib/session";
 import { ROLE_LABELS, type Role } from "@/lib/roles";
 import { tr } from "@/i18n";
+import { arw } from "@/i18n/ws24";
 
 /** Unsaved draft in the open employee panel; the picker asks before discarding it. */
 export const permDraft = { dirty: false };
@@ -195,7 +196,7 @@ export function Diff({ c, p }: { c: PermCatalog; p: { before: Effective; after: 
             {rows.map(({ a, b: x }) => { const on = isOn(a), was = isOn(x); return (
               <li key={k(a)} className={"flex flex-wrap items-start gap-2 rounded-lg p-2 " + (on && !was ? "bg-success/10" : !on && was ? "bg-destructive/5" : "bg-secondary/40")}>
                 {on && !was ? <Plus className="mt-0.5 size-4 text-success" /> : !on && was ? <Minus className="mt-0.5 size-4 text-destructive" /> : <RotateCcw className="mt-0.5 size-4 text-primary" />}
-                <span className="min-w-0 flex-1"><span className="font-medium">{sec(a.section).label} ← {act(a)}</span>
+                <span className="min-w-0 flex-1"><span className="font-medium">{sec(a.section).label} {arw()} {act(a)}</span>
                   <span className="block text-xs text-muted-foreground">{tr("ws24.permperson.502")} {was ? `${where(c, x)} (${SOURCE[x.source ?? ""] ?? ""})` : x.source === "deny" ? tr("ws24.permperson.478") : tr("ws24.permperson.479")}</span>
                   <span className="block text-xs">{tr("ws24.permperson.503")} {on ? `${where(c, a)} (${SOURCE[a.source ?? ""] ?? ""})` : a.source === "deny" ? tr("ws24.permperson.480") : tr("ws24.permperson.479")}</span></span>
               </li>); })}

@@ -6,7 +6,8 @@ import { db, type Row } from "@/components/crud-page";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { arabicError } from "@/lib/session";
-import { localeOf, tr } from "@/i18n";
+import { tr } from "@/i18n";
+import { loc } from "@/i18n/ws24";
 
 export type CatField = { k: string; l: string; s?: boolean; c?: boolean; r?: boolean; u?: boolean };
 export type CatRes = {
@@ -50,7 +51,7 @@ export const OUTCOME: Record<string, { l: string; cls: string }> = {
 export const KEY_STATUS: Record<string, string> = { get active() { return tr("ws24.shared.338"); }, get paused() { return tr("ws24.shared.339"); }, get revoked() { return tr("ws24.shared.340"); } };
 export const HOOK_STATUS: Record<string, string> = { get active() { return tr("ws24.shared.338"); }, get paused() { return tr("ws24.resources.294"); }, get disabled() { return tr("ws24.shared.341"); } };
 export const DELIVERY_STATUS: Record<string, string> = { get pending() { return tr("ws24.shared.342"); }, get sending() { return tr("ws24.shared.343"); }, get delivered() { return tr("ws24.shared.344"); }, get failed() { return tr("ws24.shared.345"); }, get dead() { return tr("ws24.shared.346"); } };
-export const fmt = (t?: string | null) => (t ? new Date(t).toLocaleString(localeOf(undefined, true), { dateStyle: "short", timeStyle: "short" }) : "—");
+export const fmt = (t?: string | null) => (t ? new Date(t).toLocaleString(loc("ar-SA-u-ca-gregory-nu-latn"), { dateStyle: "short", timeStyle: "short" }) : "—");
 
 export function Badge({ children, cls }: { children: ReactNode; cls?: string | undefined }) {
   return <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${cls ?? "bg-muted text-muted-foreground"}`}>{children}</span>;

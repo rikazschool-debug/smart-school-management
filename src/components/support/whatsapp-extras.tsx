@@ -44,7 +44,7 @@ export function ContactCard({ conv }: { conv: string }) {
   const c = card.data; const a = attrs.data as Row;
   const Sec = ({ t, children, extra }: { t: string; children: React.ReactNode; extra?: React.ReactNode }) => (
     <section className="space-y-1.5 border-b p-3 last:border-0"><div className="flex items-center justify-between text-xs font-bold text-muted-foreground">{t}{extra}</div>{children}</section>);
-  const Line = ({ k, v }: { k: string; v: React.ReactNode }) => <div className="flex justify-between gap-2 text-sm"><span className="text-muted-foreground">{k}</span><span className="text-end font-medium">{v || "—"}</span></div>;
+  const Line = ({ k, v }: { k: string; v: React.ReactNode }) => <div className="flex justify-between gap-2 text-sm"><span className="text-muted-foreground">{k}</span><span className="text-start font-medium">{v || "—"}</span></div>;
   return (
     <aside className="max-h-[78vh] overflow-y-auto rounded-lg border bg-card" aria-label={tr("ws24.whatsappextr.1308")}>
       <Sec t={tr("ws24.whatsappextr.1309")} extra={<span className="text-[10px] font-normal">{tr("ws24.whatsappextr.1346")}</span>}>
@@ -158,13 +158,13 @@ export function Composer({ conv, sending, onSend, owner }: { conv: string; sendi
         <div className="mb-2 max-h-48 overflow-y-auto rounded-md border bg-background">
           <div className="flex items-center justify-between border-b px-2 py-1 text-xs"><span className="flex items-center gap-1 font-bold">{tr("ws24.whatsappextr.1336")} <RikazOnly /></span>{owner && <button className="text-primary" onClick={() => setManage(true)}>{tr("ws24.whatsappextr.1356")}</button>}</div>
           {!list.length ? <p className="p-2 text-xs text-muted-foreground">{tr("ws24.whatsappextr.1357")}{owner ? tr("ws24.whatsappextr.1334") : "."}</p> :
-            list.map((q) => <button key={q.id} onClick={() => { setText(fillOperator(q.body, myName)); setQr(false); }} className="block w-full border-b p-2 text-start text-sm last:border-0 hover:bg-muted"><b>{q.title}</b><span className="block truncate text-xs text-muted-foreground">{q.body}</span></button>)}
+            list.map((q) => <button key={q.id} onClick={() => { setText(fillOperator(q.body, myName)); setQr(false); }} className="block w-full border-b p-2 text-end text-sm last:border-0 hover:bg-muted"><b>{q.title}</b><span className="block truncate text-xs text-muted-foreground">{q.body}</span></button>)}
         </div>)}
       {manage && <QuickManage list={quick.data ?? []} onClose={() => { setManage(false); void qc.invalidateQueries({ queryKey: ["wa-quick"] }); }} />}
       {recSec !== null ? (
         <div className="flex items-center gap-2 rounded-md border border-destructive/40 bg-destructive/5 p-2 text-sm">
           <span className="size-2 animate-pulse rounded-full bg-destructive" />{tr("ws24.whatsappextr.1358")} {recSec} {tr("ws24.whatsappextr.1359")}
-          <Button size="sm" variant="ghost" className="me-auto" onClick={() => stopRec(false)}>{tr("ws24.keys.31")}</Button>
+          <Button size="sm" variant="ghost" className="ms-auto" onClick={() => stopRec(false)}>{tr("ws24.keys.31")}</Button>
           <Button size="sm" onClick={() => stopRec(true)}><Square className="size-4" />{tr("ws24.whatsappextr.1360")}</Button>
         </div>
       ) : (
@@ -200,7 +200,7 @@ function QuickManage({ list, onClose }: { list: Row[]; onClose: () => void }) {
           <div className="flex gap-2"><Button size="sm" onClick={() => void save()}>{tr("ws24.panels.235")}</Button><Button size="sm" variant="ghost" onClick={() => setEd(null)}>{tr("ws24.keys.31")}</Button></div>
         </div>
       ) : (<>
-        {list.map((q) => <button key={q.id} onClick={() => setEd(q)} className="block w-full rounded border p-2 text-start hover:bg-muted"><b>{q.title}</b>{!q.is_active && tr("ws24.whatsappextr.1341")}<span className="block truncate text-xs text-muted-foreground">{q.body}</span></button>)}
+        {list.map((q) => <button key={q.id} onClick={() => setEd(q)} className="block w-full rounded border p-2 text-end hover:bg-muted"><b>{q.title}</b>{!q.is_active && tr("ws24.whatsappextr.1341")}<span className="block truncate text-xs text-muted-foreground">{q.body}</span></button>)}
         <Button size="sm" variant="outline" onClick={() => setEd({ is_active: true })}><Plus className="size-4" />{tr("ws24.whatsappextr.1364")}</Button>
       </>)}
     </div>

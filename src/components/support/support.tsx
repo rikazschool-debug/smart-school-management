@@ -23,7 +23,7 @@ import type { Branch, SupportCaps } from "@/components/support/caps";
 import { TicketFields } from "./ticket-fields";
 import { contactSchema, EMPTY_CONTACT, topicName } from "./ticket-model";
 import { tr } from "@/i18n";
-import { trv } from "@/i18n/ws24";
+import { arw, trv } from "@/i18n/ws24";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = any;
@@ -150,8 +150,8 @@ export function TicketList({ ctx, box, onOpen, initialStatus, caps }: { ctx: Ctx
     <div className="space-y-3">
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
         <div className="relative sm:col-span-2">
-          <Search className="pointer-events-none absolute end-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input aria-label={tr("ws24.calls.670")} className="pe-9" placeholder={tr("ws24.support.1066")} value={q} onChange={(e) => setQ(e.target.value)} />
+          <Search className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input aria-label={tr("ws24.calls.670")} className="ps-9" placeholder={tr("ws24.support.1066")} value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
         <select aria-label={tr("ws24.panels.226")} className={selectCls()} value={status} onChange={(e) => setStatus(e.target.value)}>
           <option value="">{tr("ws24.calls.757")}</option><option value="open">{tr("ws24.support.1128")}</option>{box !== "mine" && <><option value="overdue">{tr("ws24.support.1129")}</option><option value="unassigned">{tr("ws24.calls.706")}</option><option value="waiting">{tr("ws24.summary.1019")}</option><option value="done">{tr("ws24.support.1130")}</option></>}
@@ -462,15 +462,15 @@ export function TicketDetail({ id, ctx, userId, onBack }: { id: string; ctx: Ctx
           {d.events.map((e: Row, i: number) => (
             <li key={i} className="rounded-lg border bg-card p-2.5 text-sm">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span><span className="font-medium">{ACT[e.action] ?? e.action}</span> — {e.actor_name ?? tr("ws24.keys.72")}{e.to && (e.from ? ` · ${STATUS[e.from]} ← ${STATUS[e.to]}` : ` · ${STATUS[e.to]}`)}</span>
+                <span><span className="font-medium">{ACT[e.action] ?? e.action}</span> — {e.actor_name ?? tr("ws24.keys.72")}{e.to && (e.from ? ` · ${STATUS[e.from]} ${arw()} ${STATUS[e.to]}` : ` · ${STATUS[e.to]}`)}</span>
                 <span className="text-xs text-muted-foreground">{fmt(e.created_at)}</span>
               </div>
               {e.details?.reason && <p className="mt-0.5 text-muted-foreground">{e.details.reason}</p>}
-              {e.action === "priority" && <p className="mt-0.5 text-muted-foreground">{PRIO[e.details.from]} ← {PRIO[e.details.to]}</p>}
+              {e.action === "priority" && <p className="mt-0.5 text-muted-foreground">{PRIO[e.details.from]} {arw()} {PRIO[e.details.to]}</p>}
               {e.details?.name && <p className="mt-0.5 text-muted-foreground">{e.details.name}</p>}
-              {e.action === "transfer" && <p className="mt-0.5 text-muted-foreground">{e.details.from_school} ← {e.details.to_school}</p>}
-              {e.action === "department" && <p className="mt-0.5 text-muted-foreground">{e.details.from ?? tr("ws24.handling.885")} ← {e.details.to ?? tr("ws24.handling.885")}</p>}
-              {e.action === "assign" && <p className="mt-0.5 text-muted-foreground">{e.details.from ?? tr("ws24.calls.706")} ← {e.details.to ?? tr("ws24.calls.706")}{e.details.cross_branch ? tr("ws24.support.1093", { v0: e.details.to_school ?? "—" }) : ""}</p>}
+              {e.action === "transfer" && <p className="mt-0.5 text-muted-foreground">{e.details.from_school} {arw()} {e.details.to_school}</p>}
+              {e.action === "department" && <p className="mt-0.5 text-muted-foreground">{e.details.from ?? tr("ws24.handling.885")} {arw()} {e.details.to ?? tr("ws24.handling.885")}</p>}
+              {e.action === "assign" && <p className="mt-0.5 text-muted-foreground">{e.details.from ?? tr("ws24.calls.706")} {arw()} {e.details.to ?? tr("ws24.calls.706")}{e.details.cross_branch ? tr("ws24.support.1093", { v0: e.details.to_school ?? "—" }) : ""}</p>}
               {e.action === "info_requested" && e.details?.to && <p className="mt-0.5 text-muted-foreground">{tr("ws24.platformnoti.585")} {e.details.to}</p>}
               {e.action === "sla_breach" && <p className="mt-0.5 text-muted-foreground">{e.details.kind === "response" ? tr("ws24.support.1094") : tr("ws24.support.1095")}{e.details.to ? tr("ws24.support.1096", { to: e.details.to }) : tr("ws24.support.1097")}</p>}
               {e.action === "escalated" && <p className="mt-0.5 font-mono text-muted-foreground" dir="ltr">{e.details.ref}</p>}

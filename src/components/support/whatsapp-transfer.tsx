@@ -8,12 +8,13 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { selectCls } from "@/components/ui/native-select";
 import { waTransfer, waTransferVerify } from "@/lib/wa-inbox.functions";
-import { localeOf, tr } from "@/i18n";
+import { tr } from "@/i18n";
+import { arw, loc } from "@/i18n/ws24";
 
 type Row = any; // eslint-disable-line @typescript-eslint/no-explicit-any
 const rpc = async (f: string, a: Record<string, unknown>) => { const r = await supabase.rpc(f as never, a as never); if (r.error) throw r.error; return r.data as Row; };
 const ST: Record<string, string> = { get done() { return tr("ws24.whatsapptran.1366"); }, get failed() { return tr("ws24.whatsappacti.1243"); }, get unknown() { return tr("ws24.whatsapptran.1367"); }, get pending() { return tr("ws24.whatsappacti.1241"); } };
-const when = (s: string) => new Date(s).toLocaleString(localeOf(), { timeZone: "Asia/Riyadh", dateStyle: "short", timeStyle: "short" });
+const when = (s: string) => new Date(s).toLocaleString(loc("ar-SA"), { timeZone: "Asia/Riyadh", dateStyle: "short", timeStyle: "short" });
 
 /** «تحويل المحادثة»: options and scope come from wa_transfer_options; success is declared only after WATI re-reads the new assignment. */
 export function TransferBox({ conv }: { conv: string }) {
@@ -60,8 +61,8 @@ export function TransferBox({ conv }: { conv: string }) {
         </div>))}
       {Array.isArray(log.data) && log.data.length > 0 && <details className="text-xs"><summary className="cursor-pointer text-muted-foreground">{tr("ws24.whatsapptran.1386")}{log.data.length})</summary>
         <ul className="mt-1 space-y-1.5">{(log.data as Row[]).map((t) => <li key={t.id} className="rounded border p-1.5">
-          <div className="font-medium">{t.from_user ?? "—"} ← {t.to_user ?? t.to_team ?? "—"} <span className={t.status === "done" ? "text-primary" : "text-destructive"}>· {ST[t.status]}</span></div>
-          <div className="text-muted-foreground">{(t.from_schools ?? []).join(tr("ws24.panels.201")) || "—"} ← {t.to_school} · {t.by} · {when(t.at)}</div>
+          <div className="font-medium">{t.from_user ?? "—"} {arw()} {t.to_user ?? t.to_team ?? "—"} <span className={t.status === "done" ? "text-primary" : "text-destructive"}>· {ST[t.status]}</span></div>
+          <div className="text-muted-foreground">{(t.from_schools ?? []).join(tr("ws24.panels.201")) || "—"} {arw()} {t.to_school} · {t.by} · {when(t.at)}</div>
           {t.note && <div className="text-muted-foreground">{tr("ws24.resources.308")} {t.note}</div>}{t.error && t.status !== "done" && <div className="text-destructive">{t.error}</div>}</li>)}</ul></details>}
     </section>);
 }

@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { Plus, Trash2 } from "lucide-react";
 import { db } from "@/components/crud-page";
 import { tr } from "@/i18n";
+import { arw } from "@/i18n/ws24";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = any; // RPC jsonb rows
 import { Button } from "@/components/ui/button";
@@ -73,7 +74,7 @@ export function SupportHoursPanel({ orgId }: { orgId: string }) {
           <ul className="space-y-1 text-sm">
             {d.holidays.map((r) => (
               <li key={r.id} className="flex items-center justify-between gap-2 rounded-md bg-muted/40 px-2 py-1" data-testid="holiday-row">
-                <span><b>{r.name}</b> · {r.date_from}{r.date_to !== r.date_from ? ` ← ${r.date_to}` : ""} · {r.school ?? tr("ws24.calls.754")}</span>
+                <span><b>{r.name}</b> · {r.date_from}{r.date_to !== r.date_from ? ` ${arw()} ${r.date_to}` : ""} · {r.school ?? tr("ws24.calls.754")}</span>
                 <Button size="sm" variant="ghost" aria-label={tr("ws24.hours.959")} onClick={async () => { if (await ask(tr("ws24.hours.963", { name: r.name }))) call("support_holiday_delete", { _id: r.id }, tr("ws24.hours.961")); }}><Trash2 className="size-4" /></Button>
               </li>
             ))}

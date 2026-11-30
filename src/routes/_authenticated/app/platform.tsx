@@ -13,7 +13,8 @@ import { askText } from "@/components/confirm";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { SECTION_LABELS, useOrgSections, type SectionKey } from "@/components/owner-portal";
-import { localeOf, tr } from "@/i18n";
+import { tr } from "@/i18n";
+import { loc } from "@/i18n/ws24";
 
 export const Route = createFileRoute("/_authenticated/app/platform")({
   head: () => ({ meta: [{ title: tr("ws24.platform.1619") }, { name: "description", content: tr("ws24.platform.1620") }] }),
@@ -61,7 +62,7 @@ function Page() {
                     <span className="font-semibold">{o["schools"]?.length ?? 0}</span>
                     <ul className="mt-1 space-y-0.5 text-xs">{(o["schools"] as Row[] ?? []).map((s) => <li key={s["id"]}>{s["name"]}{s["city"] ? ` — ${s["city"]}` : ""}{!s["is_active"] && <span className="text-destructive"> {tr("ws24.platform.1657")}</span>}</li>)}</ul>
                   </TableCell>
-                  <TableCell>{new Date(o["created_at"]).toLocaleDateString(localeOf())}</TableCell>
+                  <TableCell>{new Date(o["created_at"]).toLocaleDateString(loc("ar-SA"))}</TableCell>
                   <TableCell>{o["is_active"] ? tr("ws24.platformhome.559") : tr("ws24.platformhome.560")}</TableCell>
                   <TableCell className="space-y-1"><EditOrgDialog org={o} /><SectionsDialog org={o} /></TableCell>
                 </TableRow>
@@ -109,7 +110,7 @@ function PlatformOverview() {
 }
 
 const KIND: Record<string, string> = { get stale() { return tr("ws24.platform.1640"); }, get stuck() { return tr("ws24.platform.1641"); }, get failing() { return tr("ws24.platform.1642"); } };
-const t = (v: unknown) => (v ? new Date(String(v)).toLocaleString(localeOf()) : "—");
+const t = (v: unknown) => (v ? new Date(String(v)).toLocaleString(loc("ar")) : "—");
 
 /** Live state of the scheduled file cleanup; checked independently every hour by its own scheduled monitor. */
 function CleanupHealth() {

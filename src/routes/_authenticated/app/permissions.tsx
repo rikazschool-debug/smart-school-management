@@ -20,7 +20,8 @@ import { resetStaffPassword } from "@/lib/accounts.functions";
 import { useServerFn } from "@tanstack/react-start";
 import { BASE_TABS, peopleForTab, type PermPerson } from "@/lib/perm-tabs";
 import { menuOrderedCatalog } from "@/lib/perm-order";
-import { localeOf, tr } from "@/i18n";
+import { tr } from "@/i18n";
+import { arw, loc } from "@/i18n/ws24";
 
 export const Route = createFileRoute("/_authenticated/app/permissions")({
   head: () => ({ meta: [{ title: tr("ws24.permissions.1539") }, { name: "description", content: tr("ws24.permissions.1540") }, { property: "og:title", content: tr("ws24.permissions.1539") }, { property: "og:description", content: tr("ws24.permissions.1541") }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
@@ -273,7 +274,7 @@ function Log({ org }: { org: string }) {
     <Section title={tr("ws24.members.1535")}>
       {q.isLoading ? <LoadingState rows={2} /> : !q.data?.length ? <p className="text-sm text-muted-foreground">{tr("ws24.resources.317")}</p> : (
         <ul className="max-h-72 space-y-1 overflow-auto rounded-xl border bg-card p-3 text-xs">
-          {q.data.map((l, i) => <li key={i}>{new Date(l["at"]).toLocaleString(localeOf(), { timeZone: "Asia/Riyadh" })} — {l["actor"]}: {ACT[l["action"]] ?? l["action"]} {l["role"] ?? ""} {l["target"] ? `← ${l["target"]}` : ""} ({l["reason"]})</li>)}
+          {q.data.map((l, i) => <li key={i}>{new Date(l["at"]).toLocaleString(loc("ar-SA"), { timeZone: "Asia/Riyadh" })} — {l["actor"]}: {ACT[l["action"]] ?? l["action"]} {l["role"] ?? ""} {l["target"] ? `${arw()} ${l["target"]}` : ""} ({l["reason"]})</li>)}
         </ul>
       )}
     </Section>

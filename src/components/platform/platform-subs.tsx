@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { selectCls } from "@/components/ui/native-select";
 import { arabicError, useSession } from "@/lib/session";
 import { tr } from "@/i18n";
+import { arw } from "@/i18n/ws24";
 
 export const PLANS: Record<string, { label: string; sections: string }> = {
   basic: { get label() { return tr("ws24.platformsubs.596"); }, get sections() { return tr("ws24.platformsubs.597"); } },
@@ -66,7 +67,7 @@ export function PlatformSubs() {
                 <div className="flex-1">
                   <div className="font-bold">{String(o["org_name"])}</div>
                   <div className="text-sm text-muted-foreground">
-                    {o["plan"] ? `${PLANS[String(o["plan"])]?.label} · ${String(o["starts_on"])} ← ${String(o["ends_on"])}` : tr("ws24.platformsubs.611")} · {String(o["schools"])} {tr("ws24.platformsubs.614")}
+                    {o["plan"] ? `${PLANS[String(o["plan"])]?.label} · ${String(o["starts_on"])} ${arw()} ${String(o["ends_on"])}` : tr("ws24.platformsubs.611")} · {String(o["schools"])} {tr("ws24.platformsubs.614")}
                   </div>
                 </div>
                 <span className={`rounded-full px-3 py-1 text-xs font-semibold ${st[1]}`}>{st[0]}</span>
