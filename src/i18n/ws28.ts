@@ -4936,3 +4936,10 @@ registerDict("en", en);
 export const tw = (s: string): string => { const k = "w28:" + s; const r = translate(k); return r === k ? s : r; };
 /** Locale for formatting: Arabic keeps exactly the locale the code used before (`arLocale`), English uses en-GB. */
 export const lo = (arLocale: string): string => (localeOf() === "en-GB" ? "en-GB" : arLocale);
+
+registerDict("en", {
+  "w28:رقم الهوية": "National ID",
+  "w28:الجوال المعتمد": "Approved mobile",
+  "w28:رقم C‑Smart": "C-Smart number",
+  "w28:الحالة غير منتظمة": "Status is not active",
+});

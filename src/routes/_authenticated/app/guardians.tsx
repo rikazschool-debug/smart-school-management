@@ -21,7 +21,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { StudentMultiPick } from "@/components/guardian-link-panel";
 import { GuardianImport } from "@/components/guardian-import-dialog";
 import { useT, t, localeOf } from "@/i18n";
-import { lo } from "@/i18n/ws28";
+import { lo, tw } from "@/i18n/ws28";
 
 export const Route = createFileRoute("/_authenticated/app/guardians")({
   component: Page,
@@ -80,8 +80,8 @@ function Guardians({ schoolId, role }: { schoolId: string; role: Parameters<type
           } },
           { label: t("w28.1047"), text: (r) => (r["user_id"] ? t("w28.1174") : t("w28.873")), render: (r) => (r["user_id"] ? <span className="text-primary">{t("w28.1174")}</span> : <span className="text-muted-foreground">{t("w28.873")}</span>) },
           { label: t("w28.2042"), text: (r) => MSG_STATE[msgs.data?.get(r["id"]) ?? ""] ?? "—", render: (r) => <span className="text-xs">{MSG_STATE[msgs.data?.get(r["id"]) ?? ""] ?? "—"}</span> },
-          { label: t("w28.2043"), text: (r) => { const m = guardianReadiness(r); return m.length ? t("w28.2044", { p0: m.join(tt("w28.443")) }) : t("w28.2045"); }, render: (r) => {
-            const m = guardianReadiness(r);
+          { label: t("w28.2043"), text: (r) => { const m = guardianReadiness(r).map(tw); return m.length ? t("w28.2044", { p0: m.join(tt("w28.443")) }) : t("w28.2045"); }, render: (r) => {
+            const m = guardianReadiness(r).map(tw);
             return m.length ? <span className="text-xs text-destructive">{t("w28.2046")} {m.join(t("w28.443"))}</span> : <span className="flex items-center gap-1 text-xs text-primary"><BadgeCheck className="size-3.5" />  {t("w28.2045")}</span>;
           } },
         ]}
