@@ -4942,4 +4942,5 @@ registerDict("en", {
   "w28:الجوال المعتمد": "Approved mobile",
   "w28:رقم C‑Smart": "C-Smart number",
   "w28:الحالة غير منتظمة": "Status is not active",
+  "w28:ينقص": "Missing",
 });
