@@ -1,3 +1,4 @@
+import { tl } from "@/i18n";
 // Guardians + child relationships: Excel template → column mapping → server dry-run preview per row → row-by-row import.
 // The server (import_guardian_row) decides create / link / exists / conflict; imported links stay unverified until approved.
 import { useState } from "react";
@@ -118,12 +119,12 @@ export function GuardianImport({ schoolId }: { schoolId: string }) {
           <DialogHeader><DialogTitle>استيراد أولياء الأمور وعلاقات الأبناء</DialogTitle></DialogHeader>
           <p className="text-xs text-muted-foreground">صف لكل علاقة: كرّر بيانات ولي الأمر في أكثر من صف لربطه بعدة أبناء، ويُعاد استخدام سجله برقم هويته. الابن يُحدَّد بهويته أو رقمه في C‑Smart ويجب أن يكون مستوردًا مسبقًا. كل علاقة جديدة تبقى «بانتظار التوثيق» حتى يعتمدها مدير الطلاب، ولا يرى ولي الأمر بيانات الابن قبل ذلك.</p>
           <div className="flex flex-wrap gap-2">
-            <Button variant="outline" size="sm" onClick={() => XLSX.writeFile(templateBook("guardians"), "قالب-أولياء-الأمور-والعلاقات.xlsx")}>تنزيل القالب الفارغ</Button>
+            <Button variant="outline" size="sm" onClick={() => XLSX.writeFile(templateBook("guardians"), "قالب-أولياء-الأمور-والعلاقات.xlsx")}>{tl("تنزيل القالب الفارغ")}</Button>
             <label className="inline-flex cursor-pointer items-center rounded-md border bg-background px-3 py-1.5 text-sm hover:bg-muted">
               اختيار ملف .xlsx
               <input type="file" accept=".xlsx,.xls" className="sr-only" aria-label="ملف استيراد أولياء الأمور" disabled={busy} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void onFile(f); }} />
             </label>
-            {lines && <Button variant="outline" size="sm" onClick={report}>تنزيل تقرير النتائج</Button>}
+            {lines && <Button variant="outline" size="sm" onClick={report}>{tl("تنزيل تقرير النتائج")}</Button>}
           </div>
           {busy && <p className="text-sm">جارٍ المعالجة…</p>}
           {map && lines && (

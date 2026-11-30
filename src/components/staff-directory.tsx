@@ -1,3 +1,4 @@
+import { tl } from "@/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { BadgeCheck, ChevronDown, FileDown, FileSpreadsheet, Pencil, Printer, Search, Tags, UserX } from "lucide-react";
@@ -70,15 +71,15 @@ export function StaffDirectory({ schoolId }: { schoolId: string }) {
   if (q.error) return <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />;
   if (idView && identity.error) return <ErrorState message={arabicError(identity.error)} onRetry={() => identity.refetch()} />;
   const picked = rows.filter((r) => selected.has(r.employee_id));
-  const meta = () => ({ title: "الكادر التعليمي والإداري", school: all[0]?.school_name ?? undefined, filters: [
-    ...(s.trim() ? [`بحث: ${s.trim()}`] : []),
+  const meta = () => ({ title: tl("الكادر التعليمي والإداري"), school: all[0]?.school_name ?? undefined, filters: [
+    ...(s.trim() ? [`${tl("بحث")}: ${s.trim()}`] : []),
     ...filterGroups.flatMap(({ key, label, options }) => {
       const names = options.filter(({ value }) => filters[key]?.has(value)).map((option) => option.label);
       return names.length ? [`${label}: ${names.join("، ")}`] : [];
     }),
-    ...(picked.length ? [`المحددون: ${picked.length}`] : []),
+    ...(picked.length ? [`${tl("المحددون")}: ${picked.length}`] : []),
   ] });
-  const headers = ["الرقم الوظيفي", "الاسم", ...(idView ? ["الهوية"] : []), "رقم الجوال", "القسم", "المسمى الوظيفي", "الإسناد", ...(tagView ? ["الوسوم"] : []), "حساب الدخول"];
+  const headers = [tl("الرقم الوظيفي"), tl("الاسم"), ...(idView ? [tl("الهوية")] : []), tl("رقم الجوال"), tl("القسم"), tl("المسمى الوظيفي"), tl("الإسناد"), ...(tagView ? [tl("الوسوم")] : []), tl("حساب الدخول")];
   const body = () => (picked.length ? picked : rows).map((r) => [r.employee_no, r.full_name, ...(idView ? [identity.data?.get(r.employee_id) ?? ""] : []), r.phone, r.department, r.job_title, r.assignment_note, ...(tagView ? [employeeTags(r.employee_id).map((t) => t.name).join("، ")] : []), ACCOUNT_LABEL[r.account]]);
   const ready = rows.length > 0 && !q.isFetching && !(idView && identity.isFetching) && !tools.isFetching;
   const output = async (format: "print" | "excel" | "pdf") => {
@@ -88,7 +89,7 @@ export function StaffDirectory({ schoolId }: { schoolId: string }) {
       else await exportPdf(meta(), headers, body());
     } catch (error) { toast.error(arabicError(error)); }
   };
-  const exportMenu = <Popover><PopoverTrigger asChild><Button variant="outline" size="sm" disabled={!ready}><FileDown className="size-4" />تصدير<ChevronDown className="size-4" /></Button></PopoverTrigger>
+  const exportMenu = <Popover><PopoverTrigger asChild><Button variant="outline" size="sm" disabled={!ready}><FileDown className="size-4" />{tl(tl("تصدير"))}<ChevronDown className="size-4" /></Button></PopoverTrigger>
     <PopoverContent dir="rtl" align="start" className="w-40 space-y-1 p-2">
       <Button className="w-full justify-start" variant="ghost" size="sm" onClick={() => void output("excel")}><FileSpreadsheet className="size-4" />Excel</Button>
       <Button className="w-full justify-start" variant="ghost" size="sm" onClick={() => void output("pdf")}><FileDown className="size-4" />PDF</Button>
@@ -103,28 +104,28 @@ export function StaffDirectory({ schoolId }: { schoolId: string }) {
       </dl>
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative w-full min-w-0 sm:w-auto sm:min-w-56 sm:flex-1"><Search className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input aria-label="بحث في الكادر" placeholder="بحث في الكادر" value={s} onChange={(e) => setS(e.target.value)} className="ps-9" /></div>
+          <Input aria-label={tl(tl("بحث في الكادر"))} placeholder={tl(tl("بحث في الكادر"))} value={s} onChange={(e) => setS(e.target.value)} className="ps-9" /></div>
         {filterGroups.map(({ key, label, options }) => <StaffDirectoryFilter key={key} label={label} options={options} selected={filters[key]}
           onChange={(values) => setFilters((current) => ({ ...current, [key]: values }))} />)}
         {!picked.length && exportMenu}
       </div>
-      {tools.error && <div role="alert" className="flex flex-wrap items-center gap-2 text-sm text-destructive">تعذّر تحميل الوسوم وإجراءات التعديل <Button variant="outline" size="sm" onClick={() => void tools.refetch()}>إعادة المحاولة</Button></div>}
-      {picked.length > 0 && <div aria-label="إجراءات المحددين" className="flex flex-wrap items-center gap-2 rounded-md border bg-muted/40 p-2">
-        <span className="px-2 text-sm font-medium" aria-live="polite">المحددون: {picked.length}</span>
-        <Button variant="outline" size="sm" disabled={!ready} onClick={() => void output("print")}><Printer className="size-4" />طباعة</Button>
+      {tools.error && <div role="alert" className="flex flex-wrap items-center gap-2 text-sm text-destructive">{tl("تعذّر تحميل الوسوم وإجراءات التعديل")} <Button variant="outline" size="sm" onClick={() => void tools.refetch()}>{tl("إعادة المحاولة")}</Button></div>}
+      {picked.length > 0 && <div aria-label={tl(tl("إجراءات المحددين"))} className="flex flex-wrap items-center gap-2 rounded-md border bg-muted/40 p-2">
+        <span className="px-2 text-sm font-medium" aria-live="polite">{tl("المحددون")}: {picked.length}</span>
+        <Button variant="outline" size="sm" disabled={!ready} onClick={() => void output("print")}><Printer className="size-4" />{tl(tl("طباعة"))}</Button>
         {exportMenu}
-        {picked.every((r) => staffTools?.employees[r.employee_id]?.assignment_edit) && <Button variant="outline" size="sm" onClick={() => openAction("assignment")}><Pencil className="size-4" />الإسناد</Button>}
-        {picked.every((r) => staffTools?.employees[r.employee_id]?.tags_edit) && <Button variant="outline" size="sm" onClick={() => openAction("tags")}><Tags className="size-4" />الوسوم</Button>}
-        <Button variant="ghost" size="sm" className="ms-auto" onClick={() => setSelected(new Set())}>إلغاء التحديد</Button>
+        {picked.every((r) => staffTools?.employees[r.employee_id]?.assignment_edit) && <Button variant="outline" size="sm" onClick={() => openAction("assignment")}><Pencil className="size-4" />{tl(tl("الإسناد"))}</Button>}
+        {picked.every((r) => staffTools?.employees[r.employee_id]?.tags_edit) && <Button variant="outline" size="sm" onClick={() => openAction("tags")}><Tags className="size-4" />{tl(tl("الوسوم"))}</Button>}
+        <Button variant="ghost" size="sm" className="ms-auto" onClick={() => setSelected(new Set())}>{tl(tl("إلغاء التحديد"))}</Button>
       </div>}
-      {!rows.length ? <EmptyState title={all.length ? "لا نتائج مطابقة" : "لا يوجد موظفون مكلّفون بهذه المدرسة في الموارد البشرية"} /> : (
+      {!rows.length ? <EmptyState title={all.length ? tl("لا نتائج مطابقة") : tl("لا يوجد موظفون مكلّفون بهذه المدرسة في الموارد البشرية")} /> : (
         <div className="overflow-x-auto rounded-lg border bg-card">
           <table className="w-full text-sm text-start">
-            <thead className="bg-muted/50 text-muted-foreground"><tr><th className="px-3 py-2"><input type="checkbox" aria-label="تحديد الكادر المعروض" checked={rows.length > 0 && rows.every((r) => selected.has(r.employee_id))} onChange={(e) => setSelected(e.target.checked ? new Set(rows.map((r) => r.employee_id)) : new Set())} /></th>{[...headers, "الحالة"].map((h) => <th key={h} className="px-3 py-2 text-start font-medium">{h}</th>)}</tr></thead>
+            <thead className="bg-muted/50 text-muted-foreground"><tr><th className="px-3 py-2"><input type="checkbox" aria-label={tl(tl("تحديد الكادر المعروض"))} checked={rows.length > 0 && rows.every((r) => selected.has(r.employee_id))} onChange={(e) => setSelected(e.target.checked ? new Set(rows.map((r) => r.employee_id)) : new Set())} /></th>{[...headers, tl("الحالة")].map((h) => <th key={h} className="px-3 py-2 text-start font-medium">{h}</th>)}</tr></thead>
             <tbody className="divide-y">
               {rows.map((r) => (
                 <tr key={r.employee_id}>
-                  <td className="px-3 py-2"><input type="checkbox" aria-label={`تحديد ${r.full_name}`} checked={selected.has(r.employee_id)} onChange={(e) => setSelected((old) => { const next = new Set(old); if (e.target.checked) next.add(r.employee_id); else next.delete(r.employee_id); return next; })} /></td>
+                  <td className="px-3 py-2"><input type="checkbox" aria-label={`${tl("تحديد")} ${r.full_name}`} checked={selected.has(r.employee_id)} onChange={(e) => setSelected((old) => { const next = new Set(old); if (e.target.checked) next.add(r.employee_id); else next.delete(r.employee_id); return next; })} /></td>
                   <td className="px-3 py-2"><bdi dir="ltr">{r.employee_no || "—"}</bdi></td>
                   <td className="px-3 py-2 font-medium"><bdi>{r.full_name}</bdi></td>
                   {idView && <td className="px-3 py-2"><bdi dir="ltr">{identity.data?.get(r.employee_id) || "—"}</bdi></td>}

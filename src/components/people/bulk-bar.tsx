@@ -1,3 +1,4 @@
+import { tl } from "@/i18n";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { provisionAccounts } from "@/lib/accounts.functions";
@@ -124,17 +125,17 @@ export function BulkBar({ kind, schoolId, caps, tags, count, mode, total, pageCo
   }
   const actions = bulkActions(kind, caps, usable.length > 0, placement.data === true);
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-xl border border-primary/40 bg-primary/5 p-2 text-sm" role="region" aria-label="التحديد">
-      <strong>{mode === "all" ? `جميع النتائج (${total})` : `${count} محدد`}</strong>
-      <Button size="sm" variant="ghost" onClick={onPage}>تحديد هذه الصفحة ({pageCount})</Button>
-      {mode !== "all" && total > pageCount && <Button size="sm" variant="ghost" onClick={onAll}>تحديد جميع النتائج ({total})</Button>}
-      <Button size="sm" variant="ghost" onClick={onClear}>إلغاء التحديد</Button>
+    <div className="flex flex-wrap items-center gap-2 rounded-xl border border-primary/40 bg-primary/5 p-2 text-sm" role="region" aria-label={tl(tl("التحديد"))}>
+      <strong>{mode === "all" ? `${tl("جميع النتائج")} (${total})` : `${count} ${tl("محدد")}`}</strong>
+      <Button size="sm" variant="ghost" onClick={onPage}>{tl("تحديد هذه الصفحة")} ({pageCount})</Button>
+      {mode !== "all" && total > pageCount && <Button size="sm" variant="ghost" onClick={onAll}>{tl("تحديد جميع النتائج")} ({total})</Button>}
+      <Button size="sm" variant="ghost" onClick={onClear}>{tl(tl("إلغاء التحديد"))}</Button>
       <div className="ms-auto flex flex-wrap items-center gap-2">
         {caps.export && <>
-          <select aria-label="صيغة التصدير" className={selectCls()} value={fmt} onChange={(e) => setFmt(e.target.value as typeof fmt)}>
-            <option value="xlsx">Excel</option><option value="pdf">PDF</option><option value="print">طباعة</option>
+          <select aria-label={tl(tl("صيغة التصدير"))} className={selectCls()} value={fmt} onChange={(e) => setFmt(e.target.value as typeof fmt)}>
+            <option value="xlsx">Excel</option><option value="pdf">PDF</option><option value="print">{tl(tl("طباعة"))}</option>
           </select>
-          <Button size="sm" variant="outline" disabled={busy} onClick={() => void exp()}>تصدير المحددين</Button>
+          <Button size="sm" variant="outline" disabled={busy} onClick={() => void exp()}>{tl(tl("تصدير المحددين"))}</Button>
         </>}
         {actions.length > 0 && <>
           <select aria-label="الإجراء الجماعي" disabled={busy} className={selectCls()} value={action} onChange={(e) => setAction(e.target.value)}>

@@ -32,7 +32,7 @@ export { AR_MONTHS, mon, thisMonth, nextMonth } from "@/lib/month";
 import { mon, nextMonth } from "@/lib/month";
 
 export function Pill({ tone, children }: { tone: "ok" | "wait" | "bad" | "muted"; children: React.ReactNode }) {
-  const c = tone === "ok" ? "bg-success/10 text-success" : tone === "wait" ? "bg-warning/15 text-warning-ink" : tone === "bad" ? "bg-destructive/10 text-destructive" : "bg-muted text-muted-foreground";
+  const c = tone === "ok" ? "bg-success/10 text-success" : tone === "wait" ? "bg-warning/10 text-warning dark:bg-warning/15 dark:text-warning-ink" : tone === "bad" ? "bg-destructive/10 text-destructive" : "bg-muted text-muted-foreground";
   return <span className={"inline-block rounded px-1.5 text-xs " + c}>{children}</span>;
 }
 export const advTone = (s: string) => (s === "approved" || s === "closed" ? "ok" : s === "requested" ? "wait" : s === "rejected" ? "bad" : "muted") as "ok" | "wait" | "bad" | "muted";

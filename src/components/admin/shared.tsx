@@ -37,7 +37,7 @@ export function useStaff(school: string) {
 }
 
 export function Pill({ children, tone = "muted" }: { children: React.ReactNode; tone?: "muted" | "warn" | "ok" | "bad" }) {
-  const cls = { muted: "bg-secondary text-secondary-foreground", warn: "bg-warning/15 text-warning-ink", ok: "bg-primary/10 text-primary", bad: "bg-destructive/10 text-destructive" }[tone];
+  const cls = { muted: "bg-secondary text-secondary-foreground", warn: "bg-accent text-accent-foreground dark:bg-warning/15 dark:text-warning-ink", ok: "bg-primary/10 text-primary", bad: "bg-destructive/10 text-destructive" }[tone];
   return <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${cls}`}>{children}</span>;
 }
 
