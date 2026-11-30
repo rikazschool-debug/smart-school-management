@@ -3,6 +3,7 @@ import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { type Cal, parseDate } from "@/lib/hr-fields";
+import { isRtlLang, localeOf, useLang, useT, type Lang } from "@/i18n";
 
 // Calendar for document dates (ID / passport / licence). Hijri uses Umm al-Qura via Intl; the picked value is
 // written as YYYY-MM-DD in the chosen calendar, exactly like a typed value, so the shared validation stays the source.
@@ -37,7 +38,20 @@ function todayIn(cal: Cal): View & { d: number } {
   const d = new Date(t); return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate() };
 }
 
+/** أسماء الأشهر وأيام الأسبوع: العربية تبقى كما هي، والإنجليزية من Intl (أم القرى للهجري). */
+function monthName(cal: Cal, m: number, lang: Lang): string {
+  if (lang === "ar") return (cal === "hijri" ? HM : GM)[m - 1]!;
+  const loc = cal === "hijri" ? "en-US-u-ca-islamic-umalqura-nu-latn" : localeOf(lang, true);
+  const at = cal === "hijri" ? hijriMonthStart(1447, m) : Date.UTC(2024, m - 1, 1);
+  return new Intl.DateTimeFormat(loc, { month: "long", timeZone: "UTC" }).format(new Date(at));
+}
+const wdName = (lang: Lang, i: number): string =>
+  lang === "ar" ? WD[i]! : new Intl.DateTimeFormat(localeOf(lang, true), { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2024, 0, 7 + i)));
+
 export function DocDatePicker({ value, cal, disabled, label, onPick }: { value: string; cal: string; disabled?: boolean; label: string; onPick: (v: string, cal: Cal) => void }) {
+  const t = useT();
+  const lang = useLang();
+  const rtl = isRtlLang(lang);
   const [open, setOpen] = useState(false);
   const parsed = parseDate(value, true);
   const cur = parsed.ok && parsed.date ? { date: parsed.date, cal: (cal || parsed.cal) as Cal } : null;
@@ -60,50 +74,50 @@ export function DocDatePicker({ value, cal, disabled, label, onPick }: { value: 
     return { lead, len, start };
   }, [mode, view]);
   const step = (n: number) => setView((v) => { const k = v.y * 12 + (v.m - 1) + n; return { y: Math.floor(k / 12), m: (k % 12) + 1 }; });
-  const months = mode === "hijri" ? HM : GM;
+  const months = Array.from({ length: 12 }, (_, i) => monthName(mode, i + 1, lang));
   const today = todayIn(mode);
   const years = mode === "hijri" ? { from: 1380, to: 1500 } : { from: 1960, to: 2080 };
   const sel = cur && cur.cal === mode ? cur.date : "";
   return (
     <Popover open={open} onOpenChange={openAt}>
       <PopoverTrigger asChild>
-        <button type="button" disabled={disabled} aria-label={`اختيار ${label} من التقويم`} title="اختيار من التقويم"
+        <button type="button" disabled={disabled} aria-label={t("hr.cal.pickAria", { label })} title={t("hr.cal.pick")}
           className="grid size-10 shrink-0 place-items-center rounded-md border bg-background text-primary transition-colors hover:bg-secondary disabled:pointer-events-none disabled:opacity-50">
           <CalendarDays className="size-4" />
         </button>
       </PopoverTrigger>
-      <PopoverContent align="end" className="pointer-events-auto w-72 p-3" dir="rtl">
-        <div role="radiogroup" aria-label="نوع التقويم" className="mb-3 grid grid-cols-2 rounded-lg bg-secondary p-0.5 text-sm">
+      <PopoverContent align="end" className="pointer-events-auto w-72 p-3" dir={rtl ? "rtl" : "ltr"}>
+        <div role="radiogroup" aria-label={t("hr.cal.type")} className="mb-3 grid grid-cols-2 rounded-lg bg-secondary p-0.5 text-sm">
           {(["gregorian", "hijri"] as const).map((c) => (
             <button key={c} type="button" role="radio" aria-checked={mode === c} onClick={() => switchMode(c)}
-              className={cn("rounded-md py-1 transition-colors", mode === c ? "bg-background font-semibold text-primary shadow-sm" : "text-muted-foreground")}>{c === "hijri" ? "هجري (أم القرى)" : "ميلادي"}</button>
+              className={cn("rounded-md py-1 transition-colors", mode === c ? "bg-background font-semibold text-primary shadow-sm" : "text-muted-foreground")}>{c === "hijri" ? t("hr.cal.hijriUq") : t("hr.sh.cal.gregorian")}</button>
           ))}
         </div>
         <div className="mb-2 flex items-center gap-1">
-          <button type="button" aria-label="الشهر السابق" onClick={() => step(-1)} className="grid size-8 place-items-center rounded-md hover:bg-secondary"><ChevronRight className="size-4" /></button>
-          <select aria-label="الشهر" className="h-8 min-w-0 flex-1 rounded-md border bg-background px-1 text-sm" value={view.m} onChange={(e) => setView((v) => ({ ...v, m: +e.target.value }))}>
+          <button type="button" aria-label={t("hr.cal.prevMonth")} onClick={() => step(-1)} className="grid size-8 place-items-center rounded-md hover:bg-secondary">{rtl ? <ChevronRight className="size-4" /> : <ChevronLeft className="size-4" />}</button>
+          <select aria-label={t("hr.cal.month")} className="h-8 min-w-0 flex-1 rounded-md border bg-background px-1 text-sm" value={view.m} onChange={(e) => setView((v) => ({ ...v, m: +e.target.value }))}>
             {months.map((n, i) => <option key={n} value={i + 1}>{n}</option>)}
           </select>
-          <select aria-label="السنة" className="h-8 w-20 rounded-md border bg-background px-1 text-sm" value={view.y} onChange={(e) => setView((v) => ({ ...v, y: +e.target.value }))}>
+          <select aria-label={t("hr.cal.year")} className="h-8 w-20 rounded-md border bg-background px-1 text-sm" value={view.y} onChange={(e) => setView((v) => ({ ...v, y: +e.target.value }))}>
             {Array.from({ length: years.to - years.from + 1 }, (_, i) => years.from + i).map((y) => <option key={y} value={y}>{y}</option>)}
           </select>
-          <button type="button" aria-label="الشهر التالي" onClick={() => step(1)} className="grid size-8 place-items-center rounded-md hover:bg-secondary"><ChevronLeft className="size-4" /></button>
+          <button type="button" aria-label={t("hr.cal.nextMonth")} onClick={() => step(1)} className="grid size-8 place-items-center rounded-md hover:bg-secondary">{rtl ? <ChevronLeft className="size-4" /> : <ChevronRight className="size-4" />}</button>
         </div>
         <div className="grid grid-cols-7 gap-0.5 text-center" role="grid" aria-label={`${months[view.m - 1]} ${view.y}`}>
-          {WD.map((w) => <span key={w} className="py-1 text-[10px] text-muted-foreground">{w}</span>)}
+          {Array.from({ length: 7 }, (_, i) => wdName(lang, i)).map((w) => <span key={w} className="py-1 text-[10px] text-muted-foreground">{w}</span>)}
           {Array.from({ length: cells.lead }, (_, i) => <span key={`e${i}`} />)}
           {Array.from({ length: cells.len }, (_, i) => {
             const d = i + 1, v = iso(view.y, view.m, d);
             const isSel = sel === v, isToday = today.y === view.y && today.m === view.m && today.d === d;
             const g = mode === "hijri" ? new Date(cells.start + i * DAY) : null;
             return (
-              <button key={d} type="button" aria-pressed={isSel} title={g ? `${g.getUTCDate()} ${GM[g.getUTCMonth()]} ${g.getUTCFullYear()}م` : undefined}
+              <button key={d} type="button" aria-pressed={isSel} title={g ? (lang === "ar" ? `${g.getUTCDate()} ${GM[g.getUTCMonth()]} ${g.getUTCFullYear()}م` : `${g.getUTCDate()} ${monthName("gregorian", g.getUTCMonth() + 1, lang)} ${g.getUTCFullYear()}`) : undefined}
                 onClick={() => { onPick(v, mode); setOpen(false); }}
                 className={cn("h-8 rounded-md text-sm tabular-nums transition-colors", isSel ? "bg-primary font-semibold text-primary-foreground" : isToday ? "border border-primary/40 text-primary" : "hover:bg-secondary")}>{d}</button>
             );
           })}
         </div>
-        <p className="mt-2 text-[11px] text-muted-foreground">{mode === "hijri" ? "مرّر على اليوم لرؤية ما يقابله بالميلادي." : "يمكنك أيضًا كتابة التاريخ في الخانة مباشرة."}</p>
+        <p className="mt-2 text-[11px] text-muted-foreground">{mode === "hijri" ? t("hr.cal.hintHijri") : t("hr.cal.hintGreg")}</p>
       </PopoverContent>
     </Popover>
   );

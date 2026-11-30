@@ -7,6 +7,8 @@ import { askText } from "@/components/confirm";
 import { arabicError } from "@/lib/session";
 import { rpc } from "@/components/hr/shared";
 import { Pill } from "@/components/hr/money";
+import { useT } from "@/i18n";
+import { lab } from "@/i18n/ws17";
 
 type Caps = Record<"view" | "manage" | "approve" | "convert" | "export" | "org" | "sensitive" | "assign" | "review" | "publish" | "evaluator" | "evidence", boolean>;
 export type Ext = {
@@ -29,15 +31,16 @@ export function usePeople(school: string, ext: string) {
 export const today = () => new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
 
 export function Extensions({ org, d }: { org: string; d: Ext }) {
+  const t = useT();
   const qc = useQueryClient();
-  const m = useMutation({ mutationFn: (a: { ext: string; on: boolean; reason: string }) => rpc("hr_ext_set", { _org: org, _ext: a.ext, _on: a.on, _reason: a.reason }), onSuccess: () => { toast.success("حُفظ القرار"); qc.invalidateQueries({ queryKey: ["hr-ext"] }); }, onError: (e) => toast.error(arabicError(e)) });
+  const m = useMutation({ mutationFn: (a: { ext: string; on: boolean; reason: string }) => rpc("hr_ext_set", { _org: org, _ext: a.ext, _on: a.on, _reason: a.reason }), onSuccess: () => { toast.success(t("hr.ext.saved")); qc.invalidateQueries({ queryKey: ["hr-ext"] }); }, onError: (e) => toast.error(arabicError(e)) });
   return (
-    <Section title="امتدادات الموارد البشرية" desc="لكل امتداد علم تفعيل مستقل بقرار المالك. الامتداد الموقوف لا يظهر لأحد ولا تعمل عملياته.">
+    <Section title={t("hr.ext.title")} desc={t("hr.ext.desc")}>
       <ul className="grid gap-2 sm:grid-cols-2">{d.items.map((i) => (
-        <li key={i.ext} className="flex flex-wrap items-center gap-2 rounded-xl border bg-card p-3 text-sm"><span className="flex-1 font-bold">{EXT_L[i.ext]}</span>
-          <Pill tone={i.enabled ? "ok" : "muted"}>{i.enabled ? "مفعّل" : "موقوف"}</Pill>
-          <Button size="sm" variant="outline" disabled={m.isPending} onClick={async () => { const r = await askText(i.enabled ? "سبب الإيقاف" : "سبب التفعيل", { required: true }); if (r) m.mutate({ ext: i.ext, on: !i.enabled, reason: r }); }}>{i.enabled ? "إيقاف" : "تفعيل"}</Button>
-          {i.reason && <p className="w-full text-xs text-muted-foreground">آخر قرار: {i.by} — {i.reason}</p>}</li>
+        <li key={i.ext} className="flex flex-wrap items-center gap-2 rounded-xl border bg-card p-3 text-sm"><span className="flex-1 font-bold">{lab(t, "hr.ext.name." + i.ext, EXT_L[i.ext])}</span>
+          <Pill tone={i.enabled ? "ok" : "muted"}>{i.enabled ? t("hr.sheet.enabled") : t("hr.ext.stopped")}</Pill>
+          <Button size="sm" variant="outline" disabled={m.isPending} onClick={async () => { const r = await askText(i.enabled ? t("hr.ext.stopReason") : t("hr.ext.enableReason"), { required: true }); if (r) m.mutate({ ext: i.ext, on: !i.enabled, reason: r }); }}>{i.enabled ? t("hr.ext.stop") : t("hr.c.enable")}</Button>
+          {i.reason && <p className="w-full text-xs text-muted-foreground">{t("hr.ext.lastDecision", { by: i.by ?? "", reason: i.reason })}</p>}</li>
       ))}</ul>
     </Section>
   );
