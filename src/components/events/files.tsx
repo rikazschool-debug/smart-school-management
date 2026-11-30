@@ -13,7 +13,7 @@ import { uploadItemFile } from "./upload";
 import { tr, useT } from "@/i18n";
 
 type F = { id: string; name: string; size_bytes: number; storage_path: string; field?: string };
-const kb = (n: number) => tr("w27.0742", { p0: Math.max(1, Math.round(n / 1024)) });
+const kb = (n: number) => tr("w27.0742", { p0: String(Math.max(1, Math.round(n / 1024))) });
 
 export function ItemFiles({ item, canEdit }: { item: string; canEdit: boolean }) { useT();
   const qc = useQueryClient();
@@ -36,8 +36,8 @@ export function ItemFiles({ item, canEdit }: { item: string; canEdit: boolean })
           <li key={f.id} className="flex items-center gap-2"><Paperclip className="size-4" />
             <button type="button" className="text-primary underline" onClick={() => void openFile(f)}>{f.name}</button>
             <span className="text-xs text-muted-foreground">{kb(f.size_bytes)}</span>
-            {canEdit && <Button size="icon" variant="ghost" aria-label={tr("w27.0746", { p0: f.name })} onClick={async () => {
-              if (!(await ask(tr("w27.0747", { p0: f.name })))) return;
+            {canEdit && <Button size="icon" variant="ghost" aria-label={tr("w27.0746", { p0: String(f.name) })} onClick={async () => {
+              if (!(await ask(tr("w27.0747", { p0: String(f.name) })))) return;
               try { await rpc("evt_file_remove", { _file: f.id }); reload(); } catch (e) { toast.error(arabicError(e)); }
             }}><Trash2 className="size-3" /></Button>}
           </li>

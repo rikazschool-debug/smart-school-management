@@ -59,7 +59,7 @@ export function SectionForms({ org }: { org: string }) { useT();
               className={`rounded-2xl border bg-card p-4 text-start hover:bg-muted ${open === k ? "ring-2 ring-primary" : ""}`}>
               <p className="font-bold">{TPL_KIND[k][0]}</p>
               <p className="text-sm text-muted-foreground">{TPL_KIND[k][1]}</p>
-              <p className="mt-2 text-xs">{r?.version ? tr("w27.0996", { p0: r.version, p1: fmtDT(r.published_at) }) : tr("w27.0997")} · {r?.fields ?? 0} {tr("w27.0998")}{r?.draft_pending ? tr("w27.0999") : ""}{r?.custom_schools ? tr("w27.1000", { p0: r.custom_schools }) : ""}</p>
+              <p className="mt-2 text-xs">{r?.version ? tr("w27.0996", { p0: String(r.version), p1: String(fmtDT(r.published_at)) }) : tr("w27.0997")} · {r?.fields ?? 0} {tr("w27.0998")}{r?.draft_pending ? tr("w27.0999") : ""}{r?.custom_schools ? tr("w27.1000", { p0: String(r.custom_schools) }) : ""}</p>
             </button>
           );
         })}
@@ -92,7 +92,7 @@ function TplEditor({ org, school, kind, schoolName }: { org: string; school: str
       if (dirty || !q.data?.has_draft) { const s = await rpc<{ draft_rev: number }>("evt_tpl_save", { _org: org, _school: school, _kind: kind, _rev: rev, _body: body }); r = s.draft_rev; setRev(r); }
       return rpc<{ version: number }>("evt_tpl_publish", { _org: org, _school: school, _kind: kind, _rev: r });
     },
-    onSuccess: (r) => { toast.success(tr("w27.1002", { p0: r.version })); refresh(); },
+    onSuccess: (r) => { toast.success(tr("w27.1002", { p0: String(r.version) })); refresh(); },
     onError: (e) => toast.error(arabicError(e)),
   });
   const use = useMutation({
@@ -115,7 +115,7 @@ function TplEditor({ org, school, kind, schoolName }: { org: string; school: str
   };
   const move = (i: number, dir: -1 | 1) => { const j = i + dir; if (j < 0 || j >= fields.length) return; setFields((fs) => { const c = [...fs]; [c[i], c[j]] = [c[j]!, c[i]!]; return c; }); setSel(j); };
   const remove = async (i: number) => {
-    if (!(await ask(tr("w27.1003", { p0: fields[i]!.label }), { destructive: true }))) return;
+    if (!(await ask(tr("w27.1003", { p0: String(fields[i]!.label) }), { destructive: true }))) return;
     setFields((fs) => fs.filter((_, j) => j !== i)); setSel(null);
   };
   const setCore = (id: string, p: { label?: string; help?: string }) => { setBody((b) => ({ ...b, core: { ...b.core, [id]: { ...b.core[id], ...p } } })); setDirty(true); };
@@ -126,7 +126,7 @@ function TplEditor({ org, school, kind, schoolName }: { org: string; school: str
         <div className="min-w-0 flex-1">
           <h2 className="text-lg font-bold">{TPL_KIND[kind][0]} {school ? <span className="text-sm font-normal text-muted-foreground">{tr("w27.1004")} {schoolName}</span> : <span className="text-sm font-normal text-muted-foreground">{tr("w27.1005")}</span>}</h2>
           <p className="text-xs text-muted-foreground">{tr("w27.0755")} <b>{d.version || tr("w27.1006")}</b>{dirty ? tr("w27.1007") : d.has_draft ? tr("w27.1008") : ""}
-            {d.effective && <> {tr("w27.1009")} <b>{TPL_SOURCE[d.effective.source]}</b>{d.effective.version ? tr("w27.1010", { p0: d.effective.version }) : ""}</>}</p>
+            {d.effective && <> {tr("w27.1009")} <b>{TPL_SOURCE[d.effective.source]}</b>{d.effective.version ? tr("w27.1010", { p0: String(d.effective.version) }) : ""}</>}</p>
         </div>
         <Button size="sm" variant="outline" onClick={() => setPreview(preview === "desktop" ? "" : "desktop")}><Monitor className="size-4" /> {tr("w27.0758")}</Button>
         <Button size="sm" variant="outline" onClick={() => setPreview(preview === "mobile" ? "" : "mobile")}><Smartphone className="size-4" /> {tr("w27.0759")}</Button>
@@ -154,8 +154,8 @@ function TplEditor({ org, school, kind, schoolName }: { org: string; school: str
           <p className="mb-2 text-sm font-bold">{tr("w27.1017")}</p>
           <ul className="space-y-2">{d.core.map((c) => (
             <li key={c.id} className="grid gap-2 rounded-lg bg-muted/50 p-2 sm:grid-cols-[1fr_1fr_1.2fr]">
-              <Input aria-label={tr("w27.1018", { p0: c.label })} disabled={!edit} maxLength={80} placeholder={c.label} value={body.core[c.id]?.label ?? ""} onChange={(e) => setCore(c.id, { label: e.target.value })} />
-              <Input aria-label={tr("w27.1019", { p0: c.label })} disabled={!edit} maxLength={300} placeholder={tr("w27.1020")} value={body.core[c.id]?.help ?? ""} onChange={(e) => setCore(c.id, { help: e.target.value })} />
+              <Input aria-label={tr("w27.1018", { p0: String(c.label) })} disabled={!edit} maxLength={80} placeholder={c.label} value={body.core[c.id]?.label ?? ""} onChange={(e) => setCore(c.id, { label: e.target.value })} />
+              <Input aria-label={tr("w27.1019", { p0: String(c.label) })} disabled={!edit} maxLength={300} placeholder={tr("w27.1020")} value={body.core[c.id]?.help ?? ""} onChange={(e) => setCore(c.id, { help: e.target.value })} />
               <p className="flex items-center gap-1 text-xs text-muted-foreground"><Lock className="size-3 shrink-0" /> {tr("w27.1021")} {c.why}</p>
             </li>))}</ul>
         </div>
@@ -223,8 +223,8 @@ function TplEditor({ org, school, kind, schoolName }: { org: string; school: str
 }
 
 export function diffText(d: { added?: string[]; removed?: string[]; changed?: string[]; core?: string[]; reordered?: boolean }) {
-  return [d.added?.length ? tr("w27.1030", { p0: d.added.join(tr("w27.0040")) }) : "", d.removed?.length ? tr("w27.1031", { p0: d.removed.join(tr("w27.0040")) }) : "", d.changed?.length ? tr("w27.1032", { p0: d.changed.join(tr("w27.0040")) }) : "",
-    d.core?.length ? tr("w27.1033", { p0: d.core.length }) : "", d.reordered ? tr("w27.1034") : ""].filter(Boolean).join(" · ");
+  return [d.added?.length ? tr("w27.1030", { p0: String(d.added.join(tr("w27.0040"))) }) : "", d.removed?.length ? tr("w27.1031", { p0: String(d.removed.join(tr("w27.0040"))) }) : "", d.changed?.length ? tr("w27.1032", { p0: String(d.changed.join(tr("w27.0040"))) }) : "",
+    d.core?.length ? tr("w27.1033", { p0: String(d.core.length) }) : "", d.reordered ? tr("w27.1034") : ""].filter(Boolean).join(" · ");
 }
 
 /** Effective section form for a new item (or the item's own version on edit). */
@@ -246,14 +246,14 @@ export function TplUpdate({ item, which, onDone }: { item: EvtItem; which: "item
   const can = which === "apply" ? item.caps["forms"] : item.caps["edit"];
   return (
     <div className="rounded-xl border p-3 text-sm">
-      <p>{which === "apply" ? tr("w27.1036") : tr("w27.1037")}: <b>{info.version ? tr("w27.1038", { p0: info.version }) : tr("w27.1039")}</b> {tr("w27.1040")} {TPL_SOURCE[info.source]}
+      <p>{which === "apply" ? tr("w27.1036") : tr("w27.1037")}: <b>{info.version ? tr("w27.1038", { p0: String(info.version) }) : tr("w27.1039")}</b> {tr("w27.1040")} {TPL_SOURCE[info.source]}
         {info.outdated ? <span className="text-warning-foreground"> {tr("w27.1041")}{info.latest || tr("w27.1039")})</span> : <span className="text-muted-foreground"> {tr("w27.1042")}</span>}</p>
       {info.outdated && can && !["cancelled", "archived", "completed"].includes(item.status) && (
         <div className="mt-2">
           {!show ? <Button size="sm" variant="outline" onClick={() => setShow(true)}>{tr("w27.1043")}</Button> : pv.isLoading ? <LoadingState /> : pv.data && (
             <div className="space-y-2 rounded-lg bg-muted p-2">
               <p>{diffText(pv.data.diff) || tr("w27.1044")}</p>
-              <p className="text-xs text-muted-foreground">{which === "apply" ? tr("w27.1045", { p0: pv.data.apps ?? 0 }) : tr("w27.1046")}</p>
+              <p className="text-xs text-muted-foreground">{which === "apply" ? tr("w27.1045", { p0: String(pv.data.apps ?? 0) }) : tr("w27.1046")}</p>
               <div className="flex gap-2"><Button size="sm" disabled={upd.isPending} onClick={() => upd.mutate()}>{tr("w27.1047")}</Button><Button size="sm" variant="ghost" onClick={() => setShow(false)}>{tr("w27.0246")}</Button></div>
             </div>
           )}

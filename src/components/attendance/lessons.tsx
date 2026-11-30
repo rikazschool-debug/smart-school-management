@@ -166,7 +166,7 @@ function EditWindow({ schoolId }: { schoolId: string }) { useT();
     <div className="flex flex-wrap items-center gap-2 rounded-xl border bg-card p-3 text-sm">
       <span>{tr("w27.0430")}</span>
       <select className={selectCls("w-40")} value={v} disabled={save.isPending} onChange={(e) => save.mutate(Number(e.target.value))} aria-label={tr("w27.0431")}>
-        {[0, 1, 2, 3, 7].map((n) => <option key={n} value={n}>{n === 0 ? tr("w27.0432") : tr("w27.0433", { p0: n })}</option>)}
+        {[0, 1, 2, 3, 7].map((n) => <option key={n} value={n}>{n === 0 ? tr("w27.0432") : tr("w27.0433", { p0: String(n) })}</option>)}
       </select>
       <span className="text-xs text-muted-foreground">{tr("w27.0434")}</span>
     </div>
@@ -202,7 +202,7 @@ function Session({ id, onClose, staff }: { id: string; onClose: () => void; staf
       }
       if (changed.length) rev = await rpc<number>("la_save", { _id: id, _rev: rev, _marks: payload(), _reason: null });
       if (approve) {
-        const ok = await ask(tr("w27.0440", { p0: counts.present, p1: counts.absent, p2: counts.late, p3: counts.excused }), { ok: tr("w27.0389") });
+        const ok = await ask(tr("w27.0440", { p0: String(counts.present), p1: String(counts.absent), p2: String(counts.late), p3: String(counts.excused) }), { ok: tr("w27.0389") });
         if (!ok) return "cancel";
         await rpc("la_approve", { _id: id, _rev: rev });
       }
@@ -230,7 +230,7 @@ function Session({ id, onClose, staff }: { id: string; onClose: () => void; staf
               {d.marks.map((m) => (
                 <li key={m.student_id} className="flex flex-wrap items-center justify-between gap-2 p-2" data-testid="mark">
                   <span className="font-medium">{m.name}
-                    {m.gate_in ? <span className={`block text-xs ${m.gate_after ? "text-destructive" : "text-muted-foreground"}`}>{tr("w27.0449")} {new Date(m.gate_in).toLocaleTimeString(localeOf(), { hour: "2-digit", minute: "2-digit" })}{m.gate_by ? tr("w27.0450", { p0: m.gate_by }) : tr("w27.0451")}{m.gate_after ? tr("w27.0452") : ""}</span> : null}
+                    {m.gate_in ? <span className={`block text-xs ${m.gate_after ? "text-destructive" : "text-muted-foreground"}`}>{tr("w27.0449")} {new Date(m.gate_in).toLocaleTimeString(localeOf(), { hour: "2-digit", minute: "2-digit" })}{m.gate_by ? tr("w27.0450", { p0: String(m.gate_by) }) : tr("w27.0451")}{m.gate_after ? tr("w27.0452") : ""}</span> : null}
                     {m.gate_in && marks[m.student_id] === "absent" && <span className="block text-xs font-semibold text-destructive">{tr("w27.0408")}</span>}
                     {m.day_note && <span className="block text-xs text-muted-foreground">{m.day_note}</span>}
                     {staff && d.status === "approved" && d.date === riyadhToday() && (
@@ -239,7 +239,7 @@ function Session({ id, onClose, staff }: { id: string; onClose: () => void; staf
                         <button type="button" className="rounded border px-1.5 text-xs hover:bg-muted" onClick={() => dayEv.mutate({ st: m.student_id, kind: "left_early" })}>{tr("w27.0454")}</button>
                       </span>)}
                   </span>
-                  <div className="flex gap-1" role="radiogroup" aria-label={tr("w27.0455", { p0: m.name })}>
+                  <div className="flex gap-1" role="radiogroup" aria-label={tr("w27.0455", { p0: String(m.name) })}>
                     {(Object.keys(ST) as Status[]).map((s) => (
                       <button key={s} type="button" role="radio" aria-checked={marks[m.student_id] === s} disabled={!d.can_edit}
                         onClick={() => setMarks((x) => ({ ...x, [m.student_id]: s }))}

@@ -51,7 +51,7 @@ export function PlansTab({ S, admin }: { S: string; admin: boolean }) { useT();
               <div key={p["id"]} className="rounded-xl border bg-card p-4" data-testid="plan-card">
                 <div className="flex items-start justify-between gap-2">
                   <div><div className="font-semibold">{p["name"]} <span className="text-xs text-muted-foreground">{tr("w27.1215")} {p["version"]}</span></div>
-                    <div className="text-xs text-muted-foreground">{formatAcademicYear(p["academic_years"]?.["name"])}{p["terms"] ? ` • ${p["terms"]["name"]}` : ""} • {p["scope"] === "subject" ? tr("w27.1216", { p0: p["subjects"]?.["name"] }) : p["scope"] === "grade" ? tr("w27.1217", { p0: p["grades"]?.["name"] }) : tr("w27.1218")} {tr("w27.0340")} {p["effective_from"]}</div></div>
+                    <div className="text-xs text-muted-foreground">{formatAcademicYear(p["academic_years"]?.["name"])}{p["terms"] ? ` • ${p["terms"]["name"]}` : ""} • {p["scope"] === "subject" ? tr("w27.1216", { p0: String(p["subjects"]?.["name"]) }) : p["scope"] === "grade" ? tr("w27.1217", { p0: String(p["grades"]?.["name"]) }) : tr("w27.1218")} {tr("w27.0340")} {p["effective_from"]}</div></div>
                   <span className="rounded-full bg-muted px-2 py-0.5 text-xs">{PLAN_STATUS[p["status"]]}</span>
                 </div>
                 <table className="mt-3 w-full text-sm"><thead className="text-xs text-muted-foreground"><tr><th className="text-start">{tr("w27.1194")}</th><th className="text-start">{tr("w27.1219")}</th><th className="text-start">{tr("w27.1220")}</th><th className="text-start">{tr("w27.1221")}</th></tr></thead>
@@ -62,7 +62,7 @@ export function PlansTab({ S, admin }: { S: string; admin: boolean }) { useT();
                     <Button size="sm" disabled={busy === p["id"]} onClick={async () => { if (await ask(tr("w27.1232"))) run(p["id"], () => db.rpc("gb_approve_plan", { _id: p["id"] }), tr("w27.1233")); }}>{tr("w27.0389")}</Button></>}
                   {p["status"] !== "draft" && <Button size="sm" variant="outline" disabled={busy === p["id"]} onClick={async () => {
                     const { data } = await db.rpc("gb_plan_impact", { _id: p["id"] });
-                    if (await ask(tr("w27.1234", { p0: data?.gradebooks ?? 0, p1: data?.with_entries ?? 0, p2: data?.locked ?? 0 }))) run(p["id"], () => db.rpc("gb_new_plan_version", { _id: p["id"] }), tr("w27.1235"));
+                    if (await ask(tr("w27.1234", { p0: String(data?.gradebooks ?? 0), p1: String(data?.with_entries ?? 0), p2: String(data?.locked ?? 0) }))) run(p["id"], () => db.rpc("gb_new_plan_version", { _id: p["id"] }), tr("w27.1235"));
                   }}>{tr("w27.1236")}</Button>}
                   {p["status"] !== "retired" && <Button size="sm" variant="ghost" disabled={busy === p["id"]} onClick={async () => { if (await ask(p["status"] === "draft" ? tr("w27.1237") : tr("w27.1238"), { destructive: true })) run(p["id"], () => db.rpc("gb_retire_plan", { _id: p["id"] }), tr("w27.0468")); }}>{p["status"] === "draft" ? tr("w27.0116") : tr("w27.0646")}</Button>}
                 </div>}
@@ -120,10 +120,10 @@ function PlanForm({ S, plan, onDone }: { S: string; plan: Row | null; onDone: ()
         <table className="w-full text-sm"><thead className="bg-muted/50"><tr><th className="px-2 py-2 text-start">{tr("w27.1194")}</th><th className="px-2 text-start">{tr("w27.1260")}</th><th className="px-2 text-start">{tr("w27.1220")}</th><th className="px-2 text-start">{tr("w27.1221")}</th><th className="px-2 text-start">{tr("w27.1261")}</th><th /></tr></thead>
           <tbody>{items.map((it, i) => (
             <tr key={i} className="border-t">
-              <td className="p-1"><Input aria-label={tr("w27.1262", { p0: i + 1 })} value={it.name} onChange={(e) => setItems((s) => s.map((x, j) => j === i ? { ...x, name: e.target.value } : x))} /></td>
-              <td className="p-1"><Input aria-label={tr("w27.1263", { p0: i + 1 })} type="number" value={it.max_score} onChange={(e) => setItems((s) => s.map((x, j) => j === i ? { ...x, max_score: e.target.value } : x))} /></td>
-              <td className="p-1"><Input aria-label={tr("w27.1264", { p0: i + 1 })} type="number" value={it.weight} onChange={(e) => setItems((s) => s.map((x, j) => j === i ? { ...x, weight: e.target.value } : x))} /></td>
-              <td className="p-1"><select aria-label={tr("w27.1265", { p0: i + 1 })} className={sel} value={it.source} onChange={(e) => setItems((s) => s.map((x, j) => j === i ? { ...x, source: e.target.value } : x))}><option value="manual">{tr("w27.1223")}</option><option value="homework">{tr("w27.1266")}</option></select></td>
+              <td className="p-1"><Input aria-label={tr("w27.1262", { p0: String(i + 1) })} value={it.name} onChange={(e) => setItems((s) => s.map((x, j) => j === i ? { ...x, name: e.target.value } : x))} /></td>
+              <td className="p-1"><Input aria-label={tr("w27.1263", { p0: String(i + 1) })} type="number" value={it.max_score} onChange={(e) => setItems((s) => s.map((x, j) => j === i ? { ...x, max_score: e.target.value } : x))} /></td>
+              <td className="p-1"><Input aria-label={tr("w27.1264", { p0: String(i + 1) })} type="number" value={it.weight} onChange={(e) => setItems((s) => s.map((x, j) => j === i ? { ...x, weight: e.target.value } : x))} /></td>
+              <td className="p-1"><select aria-label={tr("w27.1265", { p0: String(i + 1) })} className={sel} value={it.source} onChange={(e) => setItems((s) => s.map((x, j) => j === i ? { ...x, source: e.target.value } : x))}><option value="manual">{tr("w27.1223")}</option><option value="homework">{tr("w27.1266")}</option></select></td>
               <td className="px-2 text-muted-foreground">{Number(it.max_score) > 0 ? contribution(Number(it.max_score), Number(it.max_score), Number(it.weight) || 0) : "—"}</td>
               <td><Button size="icon" variant="ghost" aria-label={tr("w27.1267")} onClick={() => setItems((s) => s.filter((_, j) => j !== i))}><Trash2 className="size-4" /></Button></td>
             </tr>))}</tbody></table>

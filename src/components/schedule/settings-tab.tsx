@@ -95,7 +95,7 @@ function DayAndRooms({ S, dayView, dayEdit, roomsView, roomsEdit }: { S: string;
   const kinds = [...new Set(["general", tr("w27.1523"), tr("w27.1524"), tr("w27.1525"), tr("w27.1526"), ...d.rooms.map((r) => r["kind"] as string)])];
   return (
     <>
-      {dayView && <fieldset disabled={!dayEdit}><Group title={tr("w27.1527")} hint={tr("w27.1528", { p0: d.studyDays.length, p1: d.periods.filter((x) => x["kind"] === "lesson").length })} open>
+      {dayView && <fieldset disabled={!dayEdit}><Group title={tr("w27.1527")} hint={tr("w27.1528", { p0: String(d.studyDays.length), p1: String(d.periods.filter((x) => x["kind"] === "lesson").length) })} open>
         <h3 className="mb-2 text-sm font-semibold">{tr("w27.0304")}</h3>
         <div className="mb-4 flex flex-wrap gap-2">
           {DAY_NAMES.map((n, i) => {
@@ -117,14 +117,14 @@ function DayAndRooms({ S, dayView, dayEdit, roomsView, roomsEdit }: { S: string;
                 <span className="flex flex-wrap items-center gap-1">
                   {x["kind"] === "lesson" && d.studyDays.map((dd) => {
                     const on = !pd || pd.includes(dd);
-                    return <button key={dd} type="button" aria-pressed={on} aria-label={tr("w27.1533", { p0: x["name"], p1: DAY_NAMES[dd] })} className={`rounded border px-1.5 py-0.5 text-[11px] ${on ? "bg-primary/10 font-semibold" : "text-muted-foreground line-through"}`}
+                    return <button key={dd} type="button" aria-pressed={on} aria-label={tr("w27.1533", { p0: String(x["name"]), p1: String(DAY_NAMES[dd]) })} className={`rounded border px-1.5 py-0.5 text-[11px] ${on ? "bg-primary/10 font-semibold" : "text-muted-foreground line-through"}`}
                       onClick={() => {
                         const cur = pd ?? d.studyDays;
                         const next = on ? cur.filter((z) => z !== dd) : [...cur, dd].sort();
                         run(db.from("periods").update({ days: next.length === d.studyDays.length && d.studyDays.every((z) => next.includes(z)) ? null : next }).eq("id", x["id"]), tr("w27.1534"));
                       }}>{DAY_NAMES[dd]}</button>;
                   })}
-                  <Button size="sm" variant="ghost" onClick={async () => { if (await ask(tr("w27.1535", { p0: x["name"] }))) run(db.from("periods").delete().eq("id", x["id"]), tr("w27.1536")); }}>{tr("w27.0116")}</Button>
+                  <Button size="sm" variant="ghost" onClick={async () => { if (await ask(tr("w27.1535", { p0: String(x["name"]) }))) run(db.from("periods").delete().eq("id", x["id"]), tr("w27.1536")); }}>{tr("w27.0116")}</Button>
                 </span>
               </li>
             );
@@ -146,11 +146,11 @@ function DayAndRooms({ S, dayView, dayEdit, roomsView, roomsEdit }: { S: string;
           <Button className="self-end">{tr("w27.0125")}</Button>
         </form>
       </Group></fieldset>}
-      {roomsView && <fieldset disabled={!roomsEdit}><Group title={tr("w27.0044")} hint={tr("w27.1544", { p0: d.rooms.length })}>
+      {roomsView && <fieldset disabled={!roomsEdit}><Group title={tr("w27.0044")} hint={tr("w27.1544", { p0: String(d.rooms.length) })}>
         <ul className="mb-3 space-y-1 text-sm">
           {d.rooms.map((r) => (
             <li key={r["id"]} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-1.5">
-              <span>{r["name"]} — {r["kind"] === "general" ? tr("w27.0723") : r["kind"]}{r["capacity"] ? tr("w27.1545", { p0: r["capacity"] }) : ""}{!r["is_active"] && <b className="ms-2 text-destructive">{tr("w27.1546")}</b>}</span>
+              <span>{r["name"]} — {r["kind"] === "general" ? tr("w27.0723") : r["kind"]}{r["capacity"] ? tr("w27.1545", { p0: String(r["capacity"]) }) : ""}{!r["is_active"] && <b className="ms-2 text-destructive">{tr("w27.1546")}</b>}</span>
               <Button size="sm" variant="ghost" onClick={() => run(db.from("rooms").update({ is_active: !r["is_active"] }).eq("id", r["id"]), tr("w27.1534"))}>{r["is_active"] ? tr("w27.0646") : tr("w27.0647")}</Button>
             </li>
           ))}
@@ -205,7 +205,7 @@ function CourseReqs({ S, year, term }: { S: string; year: string; term: string }
   const rows = (q.data ?? []).filter((c) => !f || String(c["label"]).includes(f));
   const missing = (q.data ?? []).filter((c) => !c["live"].length).length;
   return (
-    <Group title={tr("w27.1553")} hint={q.data ? tr("w27.1554", { p0: q.data.length, p1: missing ? tr("w27.1555", { p0: missing }) : "" }) : ""}>
+    <Group title={tr("w27.1553")} hint={q.data ? tr("w27.1554", { p0: String(q.data.length), p1: String(missing ? tr("w27.1555", { p0: String(missing) }) : "") }) : ""}>
       <p className="mb-2 text-xs text-muted-foreground">{tr("w27.1556")}</p>
       <Input className="mb-3 sm:w-72" placeholder={tr("w27.1557")} aria-label={tr("w27.1558")} value={f} onChange={(e) => setF(e.target.value)} />
       {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} /> : (
@@ -217,10 +217,10 @@ function CourseReqs({ S, year, term }: { S: string; year: string; term: string }
                 <tr key={c["id"]} className="border-t align-top" data-testid="course-req">
                   <td className="p-1.5 font-medium">{c["label"]}</td>
                   <td className="p-1.5">{c["live"].length ? c["live"].map((a: Row) => a["teachers"]?.full_name).join(tr("w27.0040")) : <span className="font-semibold text-destructive">{tr("w27.1564")}</span>}</td>
-                  <td className="p-1.5"><Input aria-label={tr("w27.1565", { p0: c["label"] })} className="h-8 w-16" type="number" min={0} max={20} defaultValue={c["weekly_periods"]} onBlur={(e) => Number(e.target.value) !== c["weekly_periods"] && save(c["id"], { weekly_periods: Number(e.target.value) })} /></td>
-                  <td className="p-1.5"><select aria-label={tr("w27.1566", { p0: c["label"] })} className={selSm} value={c["daily_max"] ?? ""} onChange={(e) => save(c["id"], { daily_max: e.target.value ? Number(e.target.value) : null })}><option value="">{tr("w27.1567")}</option>{[1, 2, 3].map((n) => <option key={n} value={n}>{n}</option>)}</select></td>
-                  <td className="p-1.5"><input type="checkbox" aria-label={tr("w27.1568", { p0: c["label"] })} checked={!!c["needs_double"]} onChange={(e) => save(c["id"], { needs_double: e.target.checked })} /></td>
-                  <td className="p-1.5"><select aria-label={tr("w27.1569", { p0: c["label"] })} className={selSm} value={c["room_kind"] ?? ""} onChange={(e) => save(c["id"], { room_kind: e.target.value || null })}><option value="">{tr("w27.1570")}</option>{kinds.map((k) => <option key={k} value={k}>{k}</option>)}</select></td>
+                  <td className="p-1.5"><Input aria-label={tr("w27.1565", { p0: String(c["label"]) })} className="h-8 w-16" type="number" min={0} max={20} defaultValue={c["weekly_periods"]} onBlur={(e) => Number(e.target.value) !== c["weekly_periods"] && save(c["id"], { weekly_periods: Number(e.target.value) })} /></td>
+                  <td className="p-1.5"><select aria-label={tr("w27.1566", { p0: String(c["label"]) })} className={selSm} value={c["daily_max"] ?? ""} onChange={(e) => save(c["id"], { daily_max: e.target.value ? Number(e.target.value) : null })}><option value="">{tr("w27.1567")}</option>{[1, 2, 3].map((n) => <option key={n} value={n}>{n}</option>)}</select></td>
+                  <td className="p-1.5"><input type="checkbox" aria-label={tr("w27.1568", { p0: String(c["label"]) })} checked={!!c["needs_double"]} onChange={(e) => save(c["id"], { needs_double: e.target.checked })} /></td>
+                  <td className="p-1.5"><select aria-label={tr("w27.1569", { p0: String(c["label"]) })} className={selSm} value={c["room_kind"] ?? ""} onChange={(e) => save(c["id"], { room_kind: e.target.value || null })}><option value="">{tr("w27.1570")}</option>{kinds.map((k) => <option key={k} value={k}>{k}</option>)}</select></td>
                   <td className="p-1.5"><span className="flex flex-wrap gap-0.5">{(setup.data?.studyDays ?? []).map((d) => {
                     const pr = (c["day_prefs"] as number[] | null) ?? [];
                     const on = pr.includes(d);
@@ -298,8 +298,8 @@ function Loads({ S, year, term }: { S: string; year: string; term: string }) { u
   });
   const missingN = all.filter((t) => required.m.get(t["id"]) && !loadOf(t["id"])).length;
   return (
-    <Group title={tr("w27.1574")} hint={data.data ? tr("w27.1575", { p0: all.length, p1: missingN ? tr("w27.1576", { p0: missingN }) : "" }) : ""}>
-      <p className="mb-2 text-xs text-muted-foreground">{tr("w27.1577")} {data.data?.ref ? (data.data.ref["status"] === "draft" ? tr("w27.1578") : tr("w27.1579", { p0: data.data.ref["version"] })) : tr("w27.1580")}{tr("w27.1581")}</p>
+    <Group title={tr("w27.1574")} hint={data.data ? tr("w27.1575", { p0: String(all.length), p1: String(missingN ? tr("w27.1576", { p0: String(missingN) }) : "") }) : ""}>
+      <p className="mb-2 text-xs text-muted-foreground">{tr("w27.1577")} {data.data?.ref ? (data.data.ref["status"] === "draft" ? tr("w27.1578") : tr("w27.1579", { p0: String(data.data.ref["version"]) })) : tr("w27.1580")}{tr("w27.1581")}</p>
       <div className="mb-3 flex flex-wrap gap-2">
         <Input className="sm:w-56" placeholder={tr("w27.0194")} aria-label={tr("w27.1582")} value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })} />
         <select className={selectCls("w-44")} aria-label={tr("w27.1583")} value={f.dept} onChange={(e) => setF({ ...f, dept: e.target.value })}><option value="">{tr("w27.1584")}</option>{depts.data?.map((d) => <option key={d.value} value={d.value}>{d.label}</option>)}</select>
@@ -326,8 +326,8 @@ function LoadRow({ t, ld, req, nCourses, placed, subs, dept, onSave }: { t: Row;
       <td className="p-1.5 font-medium">{t["full_name"]}{t["has_account"] === false && <span className="ms-1 text-[11px] text-muted-foreground">{tr("w27.1592")}</span>}</td>
       <td className="p-1.5">{dept ?? "—"}</td>
       <td className="p-1.5">{t["status"] === "active" ? tr("w27.1593") : tr("w27.1594")}</td>
-      <td className="p-1.5"><Input aria-label={tr("w27.1595", { p0: t["full_name"] })} className="h-8 w-16" type="number" min={0} max={60} value={w} onChange={(e) => setW(e.target.value)} /></td>
-      <td className="p-1.5"><Input aria-label={tr("w27.1566", { p0: t["full_name"] })} className="h-8 w-16" type="number" min={0} max={12} value={d} onChange={(e) => setD(e.target.value)} /></td>
+      <td className="p-1.5"><Input aria-label={tr("w27.1595", { p0: String(t["full_name"]) })} className="h-8 w-16" type="number" min={0} max={60} value={w} onChange={(e) => setW(e.target.value)} /></td>
+      <td className="p-1.5"><Input aria-label={tr("w27.1566", { p0: String(t["full_name"]) })} className="h-8 w-16" type="number" min={0} max={12} value={d} onChange={(e) => setD(e.target.value)} /></td>
       <td className="p-1.5">{nCourses ? req : <span className="text-muted-foreground">{tr("w27.1596")}</span>}</td>
       <td className="p-1.5">{placed}</td>
       <td className="p-1.5">{nCourses ? Math.max(0, req - placed) : "—"}</td>
@@ -364,7 +364,7 @@ function Availability({ S }: { S: string }) { useT();
   const lessons = (setup.data?.periods ?? []).filter((p) => p["kind"] === "lesson");
   const rows = (list.data ?? []).filter((u) => !filter || u["teacher_id"] === filter);
   return (
-    <Group title={tr("w27.1599")} hint={tr("w27.1600", { p0: list.data?.length ?? 0 })}>
+    <Group title={tr("w27.1599")} hint={tr("w27.1600", { p0: String(list.data?.length ?? 0) })}>
       <p className="mb-3 text-xs text-muted-foreground">{tr("w27.1601")}</p>
       <form className="mb-4 grid gap-2 sm:grid-cols-4" onSubmit={async (e) => {
         e.preventDefault();

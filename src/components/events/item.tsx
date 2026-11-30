@@ -82,7 +82,7 @@ export function ItemForm({ kind, school, item, onDone, onClose }: { kind: Kind; 
   const updS = (i: number, p: Partial<Session>) => set({ sessions: d.sessions.map((s, j) => (j === i ? { ...s, ...p } : s)) });
   return (
     <form className="mb-6 space-y-4 rounded-2xl border bg-card p-4" onSubmit={(e) => { e.preventDefault(); save.mutate(); }}>
-      <div className="flex items-center"><h2 className="flex-1 text-lg font-bold">{item ? tr("w27.0813", { p0: KIND[kind] }) : tr("w27.0814", { p0: KIND[kind] })}</h2><Button type="button" size="icon" variant="ghost" aria-label={tr("w27.0227")} onClick={onClose}><X className="size-4" /></Button></div>
+      <div className="flex items-center"><h2 className="flex-1 text-lg font-bold">{item ? tr("w27.0813", { p0: String(KIND[kind]) }) : tr("w27.0814", { p0: String(KIND[kind]) })}</h2><Button type="button" size="icon" variant="ghost" aria-label={tr("w27.0227")} onClick={onClose}><X className="size-4" /></Button></div>
       <fieldset className="grid gap-3 sm:grid-cols-2">
         <legend className="mb-2 text-sm font-bold text-primary">{tr("w27.0815")}</legend>
         <div className="space-y-1 sm:col-span-2"><Label htmlFor="e-title">{L("title", tr("w27.0207"))}</Label>{H("title")}<Input id="e-title" required maxLength={150} value={d.title} onChange={(e) => set({ title: e.target.value })} /></div>
@@ -96,9 +96,9 @@ export function ItemForm({ kind, school, item, onDone, onClose }: { kind: Kind; 
         <legend className="mb-2 text-sm font-bold text-primary">{tr("w27.0822")} {L("sessions", tr("w27.0823"))}</legend>{H("sessions")}
         {d.sessions.map((s, i) => (
           <div key={i} className="grid gap-2 rounded-lg border p-2 sm:grid-cols-[1fr_1fr_1fr_auto]">
-            <Input aria-label={tr("w27.0824", { p0: i + 1 })} placeholder={tr("w27.0825", { p0: i + 1 })} value={s.title ?? ""} onChange={(e) => updS(i, { title: e.target.value })} />
-            <Input aria-label={tr("w27.0826", { p0: i + 1 })} type="datetime-local" value={s.starts_at} onChange={(e) => updS(i, { starts_at: e.target.value })} />
-            <Input aria-label={tr("w27.0827", { p0: i + 1 })} type="datetime-local" value={s.ends_at ?? ""} onChange={(e) => updS(i, { ends_at: e.target.value || null })} />
+            <Input aria-label={tr("w27.0824", { p0: String(i + 1) })} placeholder={tr("w27.0825", { p0: String(i + 1) })} value={s.title ?? ""} onChange={(e) => updS(i, { title: e.target.value })} />
+            <Input aria-label={tr("w27.0826", { p0: String(i + 1) })} type="datetime-local" value={s.starts_at} onChange={(e) => updS(i, { starts_at: e.target.value })} />
+            <Input aria-label={tr("w27.0827", { p0: String(i + 1) })} type="datetime-local" value={s.ends_at ?? ""} onChange={(e) => updS(i, { ends_at: e.target.value || null })} />
             <Button type="button" size="icon" variant="ghost" aria-label={tr("w27.0828")} disabled={d.sessions.length === 1} onClick={() => set({ sessions: d.sessions.filter((_, j) => j !== i) })}><Trash2 className="size-4" /></Button>
           </div>
         ))}
@@ -148,7 +148,7 @@ export function ItemForm({ kind, school, item, onDone, onClose }: { kind: Kind; 
           <FormFields fields={xFields} value={extra} onChange={(v) => { setExtra(v); }} />
         </fieldset>
       )}
-      {!item && eff.data && <p className="text-xs text-muted-foreground">{tr("w27.0849")} {TPL_SOURCE[eff.data.source]}{eff.data.version ? tr("w27.0850", { p0: eff.data.version }) : ""}</p>}
+      {!item && eff.data && <p className="text-xs text-muted-foreground">{tr("w27.0849")} {TPL_SOURCE[eff.data.source]}{eff.data.version ? tr("w27.0850", { p0: String(eff.data.version) }) : ""}</p>}
       <div className="flex gap-2"><Button type="submit" disabled={save.isPending || (!item && !eff.data)}>{save.isPending ? tr("w27.0851") : item ? tr("w27.0852") : tr("w27.0760")}</Button><Button type="button" variant="outline" onClick={onClose}>{tr("w27.0246")}</Button></div>
     </form>
   );
@@ -177,8 +177,8 @@ export function ItemDetail({ id, app, openApp, onClose }: { id: string; app?: st
   const it = q.data; const c = it.caps;
   const url = it.token && typeof window !== "undefined" ? `${window.location.origin}/join/${it.token}` : null;
   const tabs: [ITab, string][] = [["details", tr("w27.0427")],
-    ...(it.kind === "course" && c["apps"] ? [["apps", tr("w27.0853", { p0: it.apps.total })] as [ITab, string]] : []),
-    ...(c["attend"] || c["apps"] || c["export"] ? [["people", it.kind === "course" ? tr("w27.0854", { p0: it.apps.accepted }) : tr("w27.0855")] as [ITab, string]] : []),
+    ...(it.kind === "course" && c["apps"] ? [["apps", tr("w27.0853", { p0: String(it.apps.total) })] as [ITab, string]] : []),
+    ...(c["attend"] || c["apps"] || c["export"] ? [["people", it.kind === "course" ? tr("w27.0854", { p0: String(it.apps.accepted) }) : tr("w27.0855")] as [ITab, string]] : []),
     ...(it.kind === "trip" && c["consents"] ? [["consents", tr("w27.0856")] as [ITab, string]] : []),
     ...(it.kind === "course" ? [["form", tr("w27.0857")] as [ITab, string]] : []),
     ...(it.kind === "course" && it.staff ? [["settings", tr("w27.0858")] as [ITab, string]] : []),
@@ -242,9 +242,9 @@ export function ItemDetail({ id, app, openApp, onClose }: { id: string; app?: st
             <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
               <Dt k={tr("w27.0819")} v={MODE[it.mode] ?? it.mode} /><Dt k={tr("w27.0729")} v={it.location} />
               {it.kind === "course" ? <><Dt k={tr("w27.0884")} v={AUDIENCE[it.audience]} /><Dt k={tr("w27.0885")} v={it.trainer} /><Dt k={tr("w27.0833")} v={fmtDT(it.reg_opens)} /><Dt k={tr("w27.0834")} v={fmtDT(it.reg_closes)} /></>
-                : <><Dt k={tr("w27.0886")} v={it.target?.all ? tr("w27.0838") : tr("w27.0887", { p0: it.target?.sections?.length ?? 0 })} /><Dt k={tr("w27.0888")} v={String(it.targets ?? 0)} /></>}
+                : <><Dt k={tr("w27.0886")} v={it.target?.all ? tr("w27.0838") : tr("w27.0887", { p0: String(it.target?.sections?.length ?? 0) })} /><Dt k={tr("w27.0888")} v={String(it.targets ?? 0)} /></>}
               <Dt k={tr("w27.0214")} v={it.capacity ? String(it.capacity) : tr("w27.0889")} />
-              {it.kind === "trip" && <><Dt k={tr("w27.0890")} v={it.consent_required ? tr("w27.0891", { p0: fmtDT(it.consent_deadline) }) : tr("w27.0892")} /><Dt k={tr("w27.0893")} v={tr("w27.0894", { p0: it.need_emergency ? tr("w27.0895") : "—", p1: it.need_medical ? tr("w27.0845") : "—" })} /></>}
+              {it.kind === "trip" && <><Dt k={tr("w27.0890")} v={it.consent_required ? tr("w27.0891", { p0: String(fmtDT(it.consent_deadline)) }) : tr("w27.0892")} /><Dt k={tr("w27.0893")} v={tr("w27.0894", { p0: String(it.need_emergency ? tr("w27.0895") : "—"), p1: String(it.need_medical ? tr("w27.0845") : "—") })} /></>}
               <Dt k={tr("w27.0896")} v={`${it.created_by} · ${fmtD(it.created_at)}`} />
             </dl>
             {it.extra_fields?.some((f) => f.kind !== "section") && (
@@ -307,7 +307,7 @@ export function AppsList({ org, school, item, status, setStatus, open, showItem 
   const exp = (kind: "x" | "p" | "pr") => {
     const h = [tr("w27.0907"), tr("w27.0908"), tr("w27.0178"), tr("w27.0909"), tr("w27.0884"), tr("w27.0910"), tr("w27.0195"), tr("w27.0911")];
     const r = rows.map((a) => [a.ref, a.item, a.school, a.name, CATEGORY[a.category] ?? a.category, SOURCE[a.source] ?? a.source, APP_STATUS[a.status]?.[0] ?? a.status, fmtDT(a.created_at)]);
-    const m = { title: tr("w27.0231"), filters: [status && APP_STATUS[status]?.[0], cat && CATEGORY[cat], dq && tr("w27.0912", { p0: dq }), from && tr("w27.0913", { p0: from }), to && tr("w27.0914", { p0: to })].filter(Boolean) as string[], note: tr("w27.0915") };
+    const m = { title: tr("w27.0231"), filters: [status && APP_STATUS[status]?.[0], cat && CATEGORY[cat], dq && tr("w27.0912", { p0: String(dq) }), from && tr("w27.0913", { p0: String(from) }), to && tr("w27.0914", { p0: String(to) })].filter(Boolean) as string[], note: tr("w27.0915") };
     if (kind === "x") exportXlsx(m, h, r); else if (kind === "p") void exportPdf(m, h, r); else printReport(m, h, r);
   };
   return (
@@ -369,11 +369,11 @@ export function AppDetail({ id, onClose }: { id: string; onClose: () => void }) 
         <Button size="sm" variant="ghost" onClick={onClose}>{tr("w27.0928")}</Button>
         <h3 className="text-lg font-bold">{a.name}</h3><span dir="ltr" className="text-sm text-muted-foreground">{a.ref}</span><AppPill s={a.status} />
       </div>
-      <p className="text-xs text-muted-foreground">{a.item.title} · {a.item.school} · {CATEGORY[a.category]} · {SOURCE[a.source]} {tr("w27.0929")} {fmtDT(a.created_at)} {tr("w27.0930")} {a.form_version}{a.form_version !== a.current_version ? tr("w27.0931", { p0: a.current_version }) : ""}</p>
+      <p className="text-xs text-muted-foreground">{a.item.title} · {a.item.school} · {CATEGORY[a.category]} · {SOURCE[a.source]} {tr("w27.0929")} {fmtDT(a.created_at)} {tr("w27.0930")} {a.form_version}{a.form_version !== a.current_version ? tr("w27.0931", { p0: String(a.current_version) }) : ""}</p>
       <div className="flex flex-wrap gap-2">
         {a.caps.review && a.status === "new" && <Button size="sm" variant="outline" disabled={busy} onClick={() => act.mutate({ action: "review" })}>{tr("w27.0932")}</Button>}
         {a.caps.review && ["new", "review"].includes(a.status) && <Button size="sm" variant="outline" disabled={busy} onClick={async () => { const m = await askText(tr("w27.0933"), { required: true, ok: tr("w27.0934") }); if (m) act.mutate({ action: "info", message: m }); }}>{tr("w27.0935")}</Button>}
-        {a.caps.decide && open && <Button size="sm" disabled={busy} onClick={async () => { if (await ask(tr("w27.0936", { p0: a.name, p1: a.item.capacity ? ` (${a.item.accepted}/${a.item.capacity})` : "" }))) act.mutate({ action: "accept" }); }}>{tr("w27.0937")}</Button>}
+        {a.caps.decide && open && <Button size="sm" disabled={busy} onClick={async () => { if (await ask(tr("w27.0936", { p0: String(a.name), p1: String(a.item.capacity ? ` (${a.item.accepted}/${a.item.capacity})` : "") }))) act.mutate({ action: "accept" }); }}>{tr("w27.0937")}</Button>}
         {a.caps.decide && open && <Button size="sm" variant="destructive" disabled={busy} onClick={async () => {
           const r = await askText(tr("w27.0938"), { required: true, ok: tr("w27.0926") }); if (!r) return;
           const m = await askText(tr("w27.0939"), { ok: tr("w27.0940") }); if (m === null) return;
@@ -425,15 +425,15 @@ function PeopleTab({ item }: { item: EvtItem }) { useT();
   if (q.isLoading) return <LoadingState />;
   if (q.error || !r) return <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />;
   const exp = (kind: "x" | "p" | "pr") => {
-    const h = [tr("w27.0909"), tr("w27.0884"), tr("w27.0910"), item.kind === "course" ? tr("w27.0907") : tr("w27.0049"), ...r.sessions.map((s, i) => s.title || tr("w27.0825", { p0: i + 1 }))];
+    const h = [tr("w27.0909"), tr("w27.0884"), tr("w27.0910"), item.kind === "course" ? tr("w27.0907") : tr("w27.0049"), ...r.sessions.map((s, i) => s.title || tr("w27.0825", { p0: String(i + 1) }))];
     const rows = r.people.map((p) => [p.name, CATEGORY[p.category] ?? p.category, SOURCE[p.source] ?? p.source, p.extra ?? "", ...r.sessions.map((s) => ATT[markOf.get(`${s.id}|${p.app_id ?? p.student_id}`) ?? ""] ?? "—")]);
-    const m = { title: tr("w27.0954", { p0: item.title }), school: item.school, filters: [] as string[] };
+    const m = { title: tr("w27.0954", { p0: String(item.title) }), school: item.school, filters: [] as string[] };
     if (kind === "x") exportXlsx(m, h, rows); else if (kind === "p") void exportPdf(m, h, rows); else printReport(m, h, rows);
   };
   return (
     <div>
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        {r.sessions.length > 0 && <select aria-label={tr("w27.0955")} className={sm} value={sid} onChange={(e) => setSid(e.target.value)}>{r.sessions.map((s, i) => <option key={s.id} value={s.id}>{s.title || tr("w27.0825", { p0: i + 1 })} — {fmtDT(s.starts_at)}</option>)}</select>}
+        {r.sessions.length > 0 && <select aria-label={tr("w27.0955")} className={sm} value={sid} onChange={(e) => setSid(e.target.value)}>{r.sessions.map((s, i) => <option key={s.id} value={s.id}>{s.title || tr("w27.0825", { p0: String(i + 1) })} — {fmtDT(s.starts_at)}</option>)}</select>}
         <span className="text-sm text-muted-foreground">{r.people.length} {tr("w27.0956")}{item.kind === "trip" && item.consent_required ? tr("w27.0957") : ""}</span>
         <span className="ms-auto flex gap-1"><Button size="sm" variant="outline" disabled={!r.people.length} onClick={() => exp("x")}>Excel</Button><Button size="sm" variant="outline" disabled={!r.people.length} onClick={() => exp("p")}>PDF</Button><Button size="sm" variant="outline" disabled={!r.people.length} onClick={() => exp("pr")}>{tr("w27.0138")}</Button></span>
       </div>
@@ -468,12 +468,12 @@ function ConsentsTab({ item }: { item: EvtItem }) { useT();
   if (q.error || !q.data) return <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />;
   const all = q.data; const n = (d: string | null) => all.filter((x) => x.decision === d).length;
   const rows = all.filter((x) => !f || (f === "none" ? !x.decision : x.decision === f));
-  const exp = () => exportXlsx({ title: tr("w27.0961", { p0: item.title }), school: item.school, filters: [] }, [tr("w27.0172"), tr("w27.0049"), tr("w27.0962"), tr("w27.0171"), tr("w27.0963"), tr("w27.0964"), tr("w27.0243"), tr("w27.0845"), tr("w27.0965")],
+  const exp = () => exportXlsx({ title: tr("w27.0961", { p0: String(item.title) }), school: item.school, filters: [] }, [tr("w27.0172"), tr("w27.0049"), tr("w27.0962"), tr("w27.0171"), tr("w27.0963"), tr("w27.0964"), tr("w27.0243"), tr("w27.0845"), tr("w27.0965")],
     rows.map((x) => [x.student, x.section ?? "", x.decision === "approved" ? tr("w27.0191") : x.decision === "declined" ? tr("w27.0966") : tr("w27.0967"), x.by ?? "", x.at ? fmtDT(x.at) : "", x.emergency_name ?? "", x.emergency_phone ?? "", x.medical_ack ? tr("w27.0055") : "", x.medical_note ?? ""]));
   return (
     <div>
       <div className="mb-3 flex flex-wrap gap-2">
-        {([["", tr("w27.0968", { p0: all.length })], ["approved", tr("w27.0969", { p0: n("approved") })], ["declined", tr("w27.0970", { p0: n("declined") })], ["none", tr("w27.0971", { p0: n(null) })]] as const).map(([k, l]) => (
+        {([["", tr("w27.0968", { p0: String(all.length) })], ["approved", tr("w27.0969", { p0: String(n("approved")) })], ["declined", tr("w27.0970", { p0: String(n("declined")) })], ["none", tr("w27.0971", { p0: String(n(null)) })]] as const).map(([k, l]) => (
           <Button key={k} size="sm" variant={f === k ? "default" : "outline"} onClick={() => setF(k)}>{l}</Button>
         ))}
         <Button size="sm" variant="outline" className="ms-auto" disabled={!rows.length} onClick={exp}>Excel</Button>
@@ -509,7 +509,7 @@ function StaffTab({ item }: { item: EvtItem }) { useT();
       {item.staff?.length ? (
         <ul className="divide-y rounded-xl border bg-card text-sm">{item.staff.map((s) => (
           <li key={s.user_id} className="flex flex-wrap items-center gap-2 p-3"><span className="font-medium">{s.name}</span><span className="text-xs text-muted-foreground">{s.caps.map((c) => STAFF_CAPS[c]).join(tr("w27.0040"))}</span>
-            <Button size="sm" variant="ghost" className="ms-auto" onClick={async () => { if (await ask(tr("w27.0977", { p0: s.name }), { destructive: true })) setS.mutate({ user: s.user_id, caps: [] }); }}>{tr("w27.0978")}</Button></li>
+            <Button size="sm" variant="ghost" className="ms-auto" onClick={async () => { if (await ask(tr("w27.0977", { p0: String(s.name) }), { destructive: true })) setS.mutate({ user: s.user_id, caps: [] }); }}>{tr("w27.0978")}</Button></li>
         ))}</ul>
       ) : <EmptyState title={tr("w27.0979")} />}
       <div className="space-y-3 rounded-xl border p-3">

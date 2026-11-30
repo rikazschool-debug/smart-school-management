@@ -46,7 +46,7 @@ export function FormEditor({ item }: { item: string }) { useT();
       if (dirty) { const s = await rpc<{ draft_rev: number }>("evt_form_save", { _item: item, _rev: rev, _fields: fields }); r = s.draft_rev; setRev(r); }
       return rpc<{ version: number }>("evt_form_publish", { _item: item, _rev: r });
     },
-    onSuccess: (r) => { toast.success(tr("w27.0750", { p0: r.version })); refresh(); },
+    onSuccess: (r) => { toast.success(tr("w27.0750", { p0: String(r.version) })); refresh(); },
     onError: (e) => toast.error(arabicError(e)),
   });
 
@@ -58,7 +58,7 @@ export function FormEditor({ item }: { item: string }) { useT();
     if (!roles.has("name") && q.data?.audience !== "internal") out.push(tr("w27.0751"));
     if (q.data?.audience !== "internal" && !fields.some((f) => f.role === "phone" && f.required)) out.push(tr("w27.0752"));
     for (const f of q.data?.published ?? []) {
-      if (f.role && !roles.has(f.role)) out.push(tr("w27.0753", { p0: ROLE[f.role] }));
+      if (f.role && !roles.has(f.role)) out.push(tr("w27.0753", { p0: String(ROLE[f.role]) }));
     }
     return out;
   }, [fields, q.data]);
@@ -77,7 +77,7 @@ export function FormEditor({ item }: { item: string }) { useT();
   const move = (i: number, dir: -1 | 1) => { const j = i + dir; if (j < 0 || j >= fields.length) return; setFields((fs) => { const c = [...fs]; [c[i], c[j]] = [c[j]!, c[i]!]; return c; }); setSel(j); setDirty(true); };
   const remove = async (i: number) => {
     const f = fields[i]!;
-    if (f.role && !(await ask(tr("w27.0754", { p0: ROLE[f.role] }), { destructive: true }))) return;
+    if (f.role && !(await ask(tr("w27.0754", { p0: String(ROLE[f.role]) }), { destructive: true }))) return;
     setFields((fs) => fs.filter((_, j) => j !== i)); setSel(null); setDirty(true);
   };
 
@@ -115,7 +115,7 @@ export function FormEditor({ item }: { item: string }) { useT();
                   <div className="flex flex-wrap items-center gap-2 p-3">
                     <button type="button" className="flex-1 text-start" onClick={() => setSel(sel === i ? null : i)}>
                       <span className={f.kind === "section" ? "font-bold text-primary" : "font-medium"}>{f.label || tr("w27.0769")}</span>
-                      <span className="ms-2 text-xs text-muted-foreground">{FIELD_KIND[f.kind]}{f.required ? tr("w27.0770") : ""}{f.audience && f.audience !== "all" ? tr("w27.0771", { p0: f.audience === "internal" ? tr("w27.0772") : tr("w27.0773") }) : ""}{f.role ? ` · ${ROLE[f.role]}` : ""}</span>
+                      <span className="ms-2 text-xs text-muted-foreground">{FIELD_KIND[f.kind]}{f.required ? tr("w27.0770") : ""}{f.audience && f.audience !== "all" ? tr("w27.0771", { p0: String(f.audience === "internal" ? tr("w27.0772") : tr("w27.0773")) }) : ""}{f.role ? ` · ${ROLE[f.role]}` : ""}</span>
                     </button>
                     {edit && <>
                       <Button size="icon" variant="ghost" aria-label={tr("w27.0774")} onClick={() => move(i, -1)}><ArrowUp className="size-4" /></Button>

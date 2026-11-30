@@ -54,7 +54,7 @@ export function TodayTab({ ctx, canApprove, canRecord = false }: { ctx: Ctx; can
   const pol = b?.["policy"] as Row | null | undefined;
   const tiles: [string, number | undefined, string][] = [
     [tr("w27.0506"), b?.["expected"], ""], [tr("w27.0507"), b?.["not_yet"], ""],
-    [tr("w27.0384"), b?.["present"], "text-primary"], [tr("w27.0386"), b?.["late"], "text-amber-600"], [tr("w27.0508"), b?.["pending_review"], ""], [tr("w27.0509"), b?.["escalated"], "text-amber-600"],
+    [tr("w27.0384"), b?.["present"], "text-primary"], [tr("w27.0386"), b?.["late"], "text-warning"], [tr("w27.0508"), b?.["pending_review"], ""], [tr("w27.0509"), b?.["escalated"], "text-warning"],
     [tr("w27.0510"), b?.["absent"], "text-destructive"], [tr("w27.0387"), b?.["excused"], ""], [tr("w27.0408"), b?.["in_school_absent"], "text-destructive"], [tr("w27.0511"), b?.["inside"], "text-primary"],
     [tr("w27.0512"), b?.["early_out"], ""], [tr("w27.0513"), b?.["open_requests"], ""],
   ];
@@ -64,7 +64,7 @@ export function TodayTab({ ctx, canApprove, canRecord = false }: { ctx: Ctx; can
         <div className="space-y-1"><Label htmlFor="ad">{tr("w27.0416")}</Label><Input id="ad" type="date" value={date} max={riyadhToday()} onChange={(e) => e.target.value && setDate(e.target.value)} /></div>
         {pol ? <p className="pb-2 text-sm text-muted-foreground">{tr("w27.0514")} {String(pol["day_start"]).slice(0, 5)} {tr("w27.0342")} {pol["grace_minutes"]} {tr("w27.0515")} {pol["late_from"] === "grace_end" ? tr("w27.0329") : tr("w27.0298")} {tr("w27.0516")} {String(pol["absence_review_at"]).slice(0, 5)}</p>
           : board.isSuccess && <p className="pb-2 text-sm text-destructive">{tr("w27.0517")}</p>}
-        {canApprove && <Button variant="outline" className="ms-auto" onClick={async () => { const r = await rpc("build_absence_review", { _school: S, _date: date }); if (r.ok) { toast.success(r.data ? tr("w27.0518", { p0: r.data }) : tr("w27.0519")); refresh(); } }}>{tr("w27.0520")}</Button>}
+        {canApprove && <Button variant="outline" className="ms-auto" onClick={async () => { const r = await rpc("build_absence_review", { _school: S, _date: date }); if (r.ok) { toast.success(r.data ? tr("w27.0518", { p0: String(r.data) }) : tr("w27.0519")); refresh(); } }}>{tr("w27.0520")}</Button>}
       </div>
       {canRecord && <ManualEntry S={S} />}
       {board.isLoading ? <LoadingState /> : board.error ? <ErrorState message={arabicError(board.error)} onRetry={() => board.refetch()} /> : (
@@ -77,7 +77,7 @@ export function TodayTab({ ctx, canApprove, canRecord = false }: { ctx: Ctx; can
           <ul className="divide-y rounded-xl border bg-card">
             {review.data.map((d) => (
               <li key={d["id"]} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-sm">
-                <span><b>{d["student_name"]}</b> <span className="text-muted-foreground">— {d["section"]}</span>{d["escalated_at"] && <Badge variant="outline" className="ms-2 border-amber-500 text-amber-700" title={d["escalation_note"] ?? ""}>{tr("w27.0509")}</Badge>}</span>
+                <span><b>{d["student_name"]}</b> <span className="text-muted-foreground">— {d["section"]}</span>{d["escalated_at"] && <Badge variant="outline" className="ms-2 border-warning text-warning" title={d["escalation_note"] ?? ""}>{tr("w27.0509")}</Badge>}</span>
                 {canApprove && <span className="flex gap-1">
                   <Button size="sm" variant="outline" onClick={async () => { if (await ask(tr("w27.0523"))) { const r = await rpc("resolve_absence", { _day: d["id"], _status: "absent", _reason: null }, tr("w27.0524")); if (r.ok) refresh(); } }}>{tr("w27.0525")}</Button>
                   <Button size="sm" variant="ghost" onClick={async () => { const t = await askText(tr("w27.0526"), { required: true }); if (t) { const r = await rpc("resolve_absence", { _day: d["id"], _status: "excused", _reason: t }, tr("w27.0527")); if (r.ok) refresh(); } }}>{tr("w27.0387")}</Button>
@@ -94,7 +94,7 @@ export function TodayTab({ ctx, canApprove, canRecord = false }: { ctx: Ctx; can
             <ul className="divide-y rounded-xl border bg-card">
               {corr.data.map((c) => (
                 <li key={c["id"]} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-sm">
-                  <span><b>{c["attendance_days"]?.students?.full_name}</b> — {c["attendance_days"]?.date}: {DAY_STATUS[c["old_status"]]} ← {DAY_STATUS[c["new_status"]]}{c["new_status"] === "late" ? tr("w27.0533", { p0: c["new_late"] }) : ""} {tr("w27.0534")} {c["reason"]}</span>
+                  <span><b>{c["attendance_days"]?.students?.full_name}</b> — {c["attendance_days"]?.date}: {DAY_STATUS[c["old_status"]]} ← {DAY_STATUS[c["new_status"]]}{c["new_status"] === "late" ? tr("w27.0533", { p0: String(c["new_late"]) }) : ""} {tr("w27.0534")} {c["reason"]}</span>
                   <span className="flex gap-1">
                     <Button size="sm" onClick={async () => { const r = await rpc("decide_attendance_correction", { _id: c["id"], _approve: true, _note: null }, tr("w27.0535")); if (r.ok) refresh(); }}>{tr("w27.0389")}</Button>
                     <Button size="sm" variant="ghost" onClick={async () => { const t = await askText(tr("w27.0536"), { required: true }); if (t) { const r = await rpc("decide_attendance_correction", { _id: c["id"], _approve: false, _note: t }, tr("w27.0537")); if (r.ok) refresh(); } }}>{tr("w27.0538")}</Button>
@@ -153,7 +153,7 @@ export function GateTab({ ctx, canApprove }: { ctx: Ctx; canApprove: boolean }) 
     if (error) { setLast({ result: "error", message: arabicError(error) }); return; }
     setLast(data as Row); refresh();
   };
-  const tone = last?.["result"] === "present" ? "border-primary bg-primary/5" : last?.["result"] === "late" ? "border-amber-500 bg-amber-500/10" : last?.["result"] === "duplicate" ? "border-muted-foreground/30 bg-muted" : "border-destructive bg-destructive/5";
+  const tone = last?.["result"] === "present" ? "border-primary bg-primary/5" : last?.["result"] === "late" ? "border-warning bg-warning/10" : last?.["result"] === "duplicate" ? "border-muted-foreground/30 bg-muted" : "border-destructive bg-destructive/5";
   return (
     <div className="space-y-6">
       {/* card scanning is the gate account's job only (att_scanner); others keep manual entry, returns and the present list */}
@@ -222,7 +222,7 @@ export function PickupsTab({ ctx, canApprove, gate }: { ctx: Ctx; canApprove: bo
                       <Button size="sm" variant="ghost" onClick={async () => { const t = await askText(tr("w27.0536"), { required: true }); if (t) await act("decide_pickup", { _id: r["id"], _approve: false, _note: t }, tr("w27.0566")); }}>{tr("w27.0538")}</Button>
                     </span>
                   </div>
-                  <p className="mt-1 text-muted-foreground">{tr("w27.0460")} {r["reason"] ?? "—"}{r["planned_at"] ? tr("w27.0567", { p0: hm(r["planned_at"]) }) : ""}</p>
+                  <p className="mt-1 text-muted-foreground">{tr("w27.0460")} {r["reason"] ?? "—"}{r["planned_at"] ? tr("w27.0567", { p0: String(hm(r["planned_at"])) }) : ""}</p>
                 </li>
               ))}
             </ul>
@@ -236,26 +236,26 @@ export function PickupsTab({ ctx, canApprove, gate }: { ctx: Ctx; canApprove: bo
             {queue.data.map((r) => (
               <li key={r["id"]} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border bg-card p-3 text-sm">
                 <span className="min-w-0"><b>{r["student_name"]}</b>{gate && <CallButton name={r["student_name"]} section={r["section"]} school={S!} pickup={r["id"]} />} — {r["section"]} <Badge variant="outline" className="ms-1">{KIND[r["kind"]]}</Badge> <Badge className="ms-1">{PICKUP_STATUS[r["status"]]}</Badge>
-                  <span className="block text-muted-foreground">{tr("w27.0573")} {r["pickup_name"]}{r["relationship"] ? ` (${r["relationship"]})` : ""} • {r["delegate_mode"] === "one_time" ? tr("w27.0574", { p0: r["phone_hint"] ? tr("w27.0575", { p0: r["phone_hint"] }) : "" }) : r["delegate_mode"] === "authorized" ? tr("w27.0576", { p0: r["pickup_national_id"] ? tr("w27.0577", { p0: r["pickup_national_id"] }) : "" }) : tr("w27.0578")}</span></span>
+                  <span className="block text-muted-foreground">{tr("w27.0573")} {r["pickup_name"]}{r["relationship"] ? ` (${r["relationship"]})` : ""} • {r["delegate_mode"] === "one_time" ? tr("w27.0574", { p0: String(r["phone_hint"] ? tr("w27.0575", { p0: String(r["phone_hint"]) }) : "") }) : r["delegate_mode"] === "authorized" ? tr("w27.0576", { p0: String(r["pickup_national_id"] ? tr("w27.0577", { p0: String(r["pickup_national_id"]) }) : "") }) : tr("w27.0578")}</span></span>
                 <span className="flex flex-wrap gap-1">
                   {gate && r["status"] === "approved" && (r["delegate_mode"] === "one_time" && r["delegate_status"] !== "approved"
-                    ? <Badge variant="outline" className="border-amber-500 text-amber-700">{r["delegate_status"] === "rejected" ? tr("w27.0579") : tr("w27.0580")}</Badge>
+                    ? <Badge variant="outline" className="border-warning text-warning">{r["delegate_status"] === "rejected" ? tr("w27.0579") : tr("w27.0580")}</Badge>
                     : <Button size="sm" onClick={async () => {
-                      const who = tr("w27.0581", { p0: r["pickup_name"], p1: r["relationship"] ? tr("w27.0582", { p0: r["relationship"] }) : "" });
-                      if (!(await ask(tr("w27.0583", { p0: who }), { ok: tr("w27.0584") }))) return;
+                      const who = tr("w27.0581", { p0: String(r["pickup_name"]), p1: String(r["relationship"] ? tr("w27.0582", { p0: String(r["relationship"]) }) : "") });
+                      if (!(await ask(tr("w27.0583", { p0: String(who) }), { ok: tr("w27.0584") }))) return;
                       if (r["delegate_mode"] === "one_time") {
-                        const l4 = await askText(tr("w27.0585", { p0: r["pickup_name"] }), { required: true }); if (!l4) return;
+                        const l4 = await askText(tr("w27.0585", { p0: String(r["pickup_name"]) }), { required: true }); if (!l4) return;
                         const { data, error } = await db.rpc("pickup_arrived", { _id: r["id"], _id_last4: l4, _confirmed: true });
                         if (error) return void toast.error(arabicError(error));
                         const d = data as Row;
-                        if (!d?.["ok"]) { toast.error(tr("w27.0586", { p0: d?.["message"] ?? tr("w27.0587"), p1: d?.["attempts_left"] != null ? tr("w27.0588", { p0: d["attempts_left"] }) : "" })); refresh(); return; }
+                        if (!d?.["ok"]) { toast.error(tr("w27.0586", { p0: String(d?.["message"] ?? tr("w27.0587")), p1: String(d?.["attempts_left"] != null ? tr("w27.0588", { p0: String(d["attempts_left"]) }) : "") })); refresh(); return; }
                         toast.success(tr("w27.0589")); refresh(); return;
                       }
                       await act("pickup_arrived", { _id: r["id"], _confirmed: true }, tr("w27.0590"));
                     }}>{tr("w27.0591")}</Button>)}
                   {r["status"] === "arrived" && <Button size="sm" variant="outline" onClick={() => act("pickup_progress", { _id: r["id"], _to: "preparing" }, tr("w27.0592"))}>{tr("w27.0324")}</Button>}
                   {["arrived", "preparing"].includes(r["status"]) && <Button size="sm" variant="outline" onClick={() => act("pickup_progress", { _id: r["id"], _to: "ready" }, tr("w27.0593"))}>{tr("w27.0593")}</Button>}
-                  {gate && r["status"] === "ready" && <Button size="sm" onClick={async () => { if (await ask(tr("w27.0594", { p0: r["student_name"], p1: r["pickup_name"] }))) await act("handover_pickup", { _id: r["id"] }, tr("w27.0595")); }}>{tr("w27.0596")}</Button>}
+                  {gate && r["status"] === "ready" && <Button size="sm" onClick={async () => { if (await ask(tr("w27.0594", { p0: String(r["student_name"]), p1: String(r["pickup_name"]) }))) await act("handover_pickup", { _id: r["id"] }, tr("w27.0595")); }}>{tr("w27.0596")}</Button>}
                   {gate && <Button size="sm" variant="ghost" onClick={async () => { const t = await askText(tr("w27.0597"), { required: true }); if (t) await act("cancel_pickup", { _id: r["id"], _reason: t }, tr("w27.0598")); }}>{tr("w27.0246")}</Button>}
                 </span>
               </li>
@@ -301,7 +301,7 @@ export function CompareTab({ ctx }: { ctx: Ctx }) { useT();
       <div className="mb-3 flex flex-wrap items-end gap-3">
         <div className="space-y-1"><Label htmlFor="cf">{tr("w27.0619")}</Label><Input id="cf" type="date" value={from} max={to} onChange={(e) => e.target.value && setFrom(e.target.value)} /></div>
         <div className="space-y-1"><Label htmlFor="ct">{tr("w27.0620")}</Label><Input id="ct" type="date" value={to} min={from} max={riyadhToday()} onChange={(e) => e.target.value && setTo(e.target.value)} /></div>
-        {q.data && <ExportButtons title={tr("w27.0013")} school={ctx.orgName} filters={[tr("w27.0053", { p0: from, p1: to })]} headers={cols.map(([, l]) => l)} rows={() => (q.data ?? []).map((r) => cols.map(([k]) => r[k] ?? ""))} />}
+        {q.data && <ExportButtons title={tr("w27.0013")} school={ctx.orgName} filters={[tr("w27.0053", { p0: String(from), p1: String(to) })]} headers={cols.map(([, l]) => l)} rows={() => (q.data ?? []).map((r) => cols.map(([k]) => r[k] ?? ""))} />}
       </div>
       {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} /> : !q.data?.length ? <EmptyState title={tr("w27.0222")} /> : (
         <div className="overflow-x-auto rounded-xl border bg-card"><table className="w-full text-sm"><thead className="bg-muted/50"><tr>{cols.map(([k, l]) => <th key={k} className="px-3 py-2 text-start font-semibold">{l}</th>)}</tr></thead>
@@ -325,7 +325,7 @@ export function CardsTab({ ctx }: { ctx: Ctx }) { useT();
     const { default: JsBarcode } = await import("jsbarcode");
     const html = list.map((s) => { const c = byStudent.get(s["id"]); if (!c) return ""; const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); JsBarcode(svg, c["token"], { format: "CODE128", width: 3, height: 70, displayValue: true, fontSize: 14, margin: 6 });
       const h = (x: unknown) => String(x ?? "").replace(/[&<>"']/g, (ch) => `&#${ch.charCodeAt(0)};`);
-      return tr("w27.0624", { p0: h(s["full_name"]), p1: h(ctx.schoolName), p2: h(sectionOf(s)), p3: h(String(s["id"]).slice(0, 8)), p4: svg.outerHTML }); }).join("");
+      return tr("w27.0624", { p0: String(h(s["full_name"])), p1: String(h(ctx.schoolName)), p2: String(h(sectionOf(s))), p3: String(h(String(s["id"]).slice(0, 8))), p4: String(svg.outerHTML) }); }).join("");
     if (!html) return void toast.error(tr("w27.0625"));
     const w = window.open("", "_blank"); if (!w) return void toast.error(tr("w27.0626"));
     w.document.write(`<html dir="${isRtlLang() ? "rtl" : "ltr"}"><head><title>${tr("w27.0629")}</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet"><style>body{font-family:Cairo,sans-serif;display:flex;flex-wrap:wrap;gap:8px}.card{width:85mm;height:54mm;border:1px solid #999;border-radius:8px;padding:8px;box-sizing:border-box;display:flex;flex-direction:column;gap:2px}.n{font-weight:700;font-size:15px}.m{font-size:11px;color:#444}svg{max-width:100%;height:auto;margin-top:auto;align-self:center}.f{font-size:9px;color:#666}@media print{.card{break-inside:avoid}}</style></head><body>${html}<script>setTimeout(()=>print(),600)</script></body></html>`);
@@ -399,12 +399,12 @@ export function RecordsTab({ ctx, canCorrect }: { ctx: Ctx; canCorrect: boolean 
         <div className="space-y-1"><Label htmlFor="rf">{tr("w27.0619")}</Label><Input id="rf" type="date" value={from} onChange={(e) => e.target.value && setFrom(e.target.value)} /></div>
         <div className="space-y-1"><Label htmlFor="rt">{tr("w27.0620")}</Label><Input id="rt" type="date" value={to} onChange={(e) => e.target.value && setTo(e.target.value)} /></div>
       </div>
-      <ListTools s={t} placeholder={tr("w27.0655")} count={rows.length} exp={{ title: tr("w27.0656", { p0: from, p1: to }), school: ctx.schoolName, headers: RECORD_HEADERS, rows: () => rows.map((d) => recordRow(d)) }} />
+      <ListTools s={t} placeholder={tr("w27.0655")} count={rows.length} exp={{ title: tr("w27.0656", { p0: String(from), p1: String(to) }), school: ctx.schoolName, headers: RECORD_HEADERS, rows: () => rows.map((d) => recordRow(d)) }} />
       {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} /> : !rows.length ? <EmptyState title={q.data?.length ? tr("w27.0657") : tr("w27.0658")} /> : (
         <ul className="divide-y rounded-xl border bg-card">
           {rows.slice(0, 300).map((d) => (
             <li key={d["id"]} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-sm">
-              <span><span className="text-muted-foreground">{d["date"]}</span> • <button className="font-semibold hover:text-primary" onClick={() => setTimeline({ id: d["student_id"], name: d["student_name"] })}>{d["student_name"]}</button> <span className="text-muted-foreground">— {d["section"]}</span>{d["escalated_at"] && <Badge variant="outline" className="ms-2 border-amber-500 text-amber-700" title={d["escalation_note"] ?? ""}>{tr("w27.0509")}</Badge>}</span>
+              <span><span className="text-muted-foreground">{d["date"]}</span> • <button className="font-semibold hover:text-primary" onClick={() => setTimeline({ id: d["student_id"], name: d["student_name"] })}>{d["student_name"]}</button> <span className="text-muted-foreground">— {d["section"]}</span>{d["escalated_at"] && <Badge variant="outline" className="ms-2 border-warning text-warning" title={d["escalation_note"] ?? ""}>{tr("w27.0509")}</Badge>}</span>
               <span className="flex items-center gap-2"><Pill s={d["status"]} />{d["status"] === "late" && <span className="text-xs">{d["late_minutes"]} {tr("w27.0343")}</span>}<span className="text-xs text-muted-foreground">{hm(d["first_in_at"])}</span>
                 {canCorrect && d["status"] !== "pending_review" && <Button size="sm" variant="ghost" onClick={async () => {
                   const ns = await askText(tr("w27.0659"), { required: true }); if (!ns) return;
@@ -440,16 +440,16 @@ export function StudentTimeline({ studentId, days = 30 }: { studentId: string; d
       const err = d.error ?? m.error; if (err) throw err;
       type E = { at: string; date: string; text: string; tone?: string };
       const ev: E[] = [
-        ...((d.data ?? []) as Row[]).map((x) => ({ at: x["first_in_at"] ?? x["date"] + "T00:00:00Z", date: x["date"], text: tr("w27.0667", { p0: DAY_STATUS[x["status"]], p1: x["status"] === "late" ? tr("w27.0668", { p0: x["late_minutes"] }) : "", p2: x["note"] ? ` — ${x["note"]}` : "" }), tone: x["status"] })),
+        ...((d.data ?? []) as Row[]).map((x) => ({ at: x["first_in_at"] ?? x["date"] + "T00:00:00Z", date: x["date"], text: tr("w27.0667", { p0: String(DAY_STATUS[x["status"]]), p1: String(x["status"] === "late" ? tr("w27.0668", { p0: String(x["late_minutes"]) }) : ""), p2: String(x["note"] ? ` — ${x["note"]}` : "") }), tone: x["status"] })),
         ...((m.data ?? []) as Row[]).filter((x) => x["kind"] !== "in").map((x) => ({ at: x["at"], date: x["date"], text: `${MOVE_KIND[x["kind"]]} ${hm(x["at"])}${x["note"] ? ` — ${x["note"]}` : ""}` })),
-        ...((r.data ?? []) as Row[]).map((x) => ({ at: x["created_at"], date: x["req_date"], text: tr("w27.0669", { p0: KIND[x["kind"]], p1: PICKUP_STATUS[x["status"]], p2: x["pickup_name"] }) })),
+        ...((r.data ?? []) as Row[]).map((x) => ({ at: x["created_at"], date: x["req_date"], text: tr("w27.0669", { p0: String(KIND[x["kind"]]), p1: String(PICKUP_STATUS[x["status"]]), p2: String(x["pickup_name"]) }) })),
       ];
       return ev.sort((a, b) => b.at.localeCompare(a.at));
     },
   });
   if (q.isLoading) return <LoadingState />;
   if (q.error) return <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />;
-  if (!q.data?.length) return <EmptyState title={tr("w27.0670", { p0: days })} />;
+  if (!q.data?.length) return <EmptyState title={tr("w27.0670", { p0: String(days) })} />;
   return (
     <ol className="max-h-[60vh] space-y-1 overflow-auto text-sm">
       {q.data.map((e, i) => <li key={i} className="flex gap-3 rounded border px-3 py-1.5"><span className="w-24 shrink-0 text-muted-foreground">{e.date}</span><span>{e.tone ? <Pill s={e.tone} /> : null} {e.tone ? e.text.replace(DAY_STATUS[e.tone] ?? "", "") : e.text}</span></li>)}
@@ -470,7 +470,7 @@ export function FollowupTab({ ctx }: { ctx: Ctx }) { useT();
       <div className="flex flex-wrap items-end gap-3">
         <div className="space-y-1"><Label htmlFor="fd">{tr("w27.0672")}</Label><Input id="fd" type="number" min={1} max={180} value={days} onChange={(e) => setDays(Math.max(1, Number(e.target.value) || 30))} className="w-28" /></div>
         <div className="space-y-1"><Label htmlFor="fm">{tr("w27.0673")}</Label><Input id="fm" type="number" min={1} value={min} onChange={(e) => setMin(Math.max(1, Number(e.target.value) || 1))} className="w-28" /></div>
-        {!!q.data?.length && <ExportButtons title={tr("w27.0674")} school={ctx.schoolName} filters={[tr("w27.0675", { p0: days }), tr("w27.0676", { p0: min })]} headers={[tr("w27.0172"), tr("w27.0049"), tr("w27.0677"), tr("w27.0678"), tr("w27.0512")]} rows={() => (q.data ?? []).map((r) => [r["student_name"], r["section"], r["late"], r["absent"], r["early_out"]])} />}
+        {!!q.data?.length && <ExportButtons title={tr("w27.0674")} school={ctx.schoolName} filters={[tr("w27.0675", { p0: String(days) }), tr("w27.0676", { p0: String(min) })]} headers={[tr("w27.0172"), tr("w27.0049"), tr("w27.0677"), tr("w27.0678"), tr("w27.0512")]} rows={() => (q.data ?? []).map((r) => [r["student_name"], r["section"], r["late"], r["absent"], r["early_out"]])} />}
       </div>
       {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} /> : !q.data?.length ? <EmptyState title={tr("w27.0679")} /> : (
         <ul className="divide-y rounded-xl border bg-card">
@@ -489,8 +489,8 @@ function CallButton({ name, section, school, pickup }: { name: string; section?:
       onClick={async () => {
         const text = announceText(name, section);
         if (isQueued(text)) return void toast.info(tr("w27.0684"));
-        setBusy(true); toast.success(tr("w27.0685", { p0: name }));
-        try { await enqueueCall(text, school, pickup); } catch (e) { toast.error(tr("w27.0686", { p0: e instanceof Error ? e.message : e })); } finally { setBusy(false); }
+        setBusy(true); toast.success(tr("w27.0685", { p0: String(name) }));
+        try { await enqueueCall(text, school, pickup); } catch (e) { toast.error(tr("w27.0686", { p0: String(e instanceof Error ? e.message : e) })); } finally { setBusy(false); }
       }}>
       <Volume2 className="size-3.5" />{busy ? tr("w27.0687") : tr("w27.0688")}
     </Button>

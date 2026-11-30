@@ -109,7 +109,7 @@ export const visibleFields = (fields: Field[], cat: "internal" | "external") => 
 export function answerText(f: Field, v: unknown): string {
   if (v === undefined || v === null || v === "") return "—";
   if (f.kind === "checkbox") return v === true ? tr("w27.0055") : tr("w27.0326");
-  if (f.kind === "file") return Array.isArray(v) && v.length ? tr("w27.1133", { p0: v.length }) : "—";
+  if (f.kind === "file") return Array.isArray(v) && v.length ? tr("w27.1133", { p0: String(v.length) }) : "—";
   if (Array.isArray(v)) return v.join(tr("w27.0040"));
   return String(v);
 }

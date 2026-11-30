@@ -63,7 +63,7 @@ export function CallsTab({ ctx }: { ctx: Ctx }) { useT();
         const item = (data as Row[])?.[0]; if (!item) return;
         setNow(item); setFault(null);
         try { if (ac.current) await beep(ac.current); await speak(item["announce"]); await db.rpc("call_result", { _id: item["id"], _action: "played", _error: null }); }
-        catch (e) { const m = e instanceof Error ? e.message : String(e); setFault(tr("w27.0271", { p0: m, p1: item["announce"] })); await db.rpc("call_result", { _id: item["id"], _action: "failed", _error: m }); }
+        catch (e) { const m = e instanceof Error ? e.message : String(e); setFault(tr("w27.0271", { p0: String(m), p1: String(item["announce"]) })); await db.rpc("call_result", { _id: item["id"], _action: "failed", _error: m }); }
         finally { setNow(null); qc.invalidateQueries({ queryKey: ["att-calls", S] }); }
       } finally { busy.current = false; }
     };
@@ -75,7 +75,7 @@ export function CallsTab({ ctx }: { ctx: Ctx }) { useT();
       ac.current = new AudioContext(); await ac.current.resume(); await beep(ac.current);
       await speak(tr("w27.0272"));
       setOn(true); setFault(null); toast.success(tr("w27.0273"));
-    } catch (e) { setFault(tr("w27.0274", { p0: e instanceof Error ? e.message : e })); }
+    } catch (e) { setFault(tr("w27.0274", { p0: String(e instanceof Error ? e.message : e) })); }
   };
   const act = async (id: string, action: string) => { const { error } = await db.rpc("call_result", { _id: id, _action: action, _error: null }); if (error) toast.error(arabicError(error)); else qc.invalidateQueries({ queryKey: ["att-calls", S] }); };
   return (

@@ -110,15 +110,15 @@ export function GradebookView({ id, school, onBack }: { id: string; school: stri
     setBusy("save");
     const { data, error } = await db.rpc("gb_save_entries", { _gb: id, _rows: rows, _source: "manual" });
     setBusy("");
-    if (error) { toast.error(tr("w27.1293", { p0: arabicError(error) }), { action: { label: tr("w27.0474"), onClick: () => void save() } }); return; }
+    if (error) { toast.error(tr("w27.1293", { p0: String(arabicError(error)) }), { action: { label: tr("w27.0474"), onClick: () => void save() } }); return; }
     const failed: Record<string, RowErr> = { ...local };
     for (const e of (data["errors"] as Row[]) ?? []) failed[k(e["student_id"], e["item_id"])] = { code: e["code"], message: e["message"], current: e["current"] };
     const stillDirty = new Set(keys.filter((key) => failed[key]));
     setDirty(stillDirty); setErrs(failed);
     setBases((b) => Object.fromEntries(Object.entries(b).filter(([key]) => stillDirty.has(key))));
     const nf = Object.keys(failed).length;
-    if (nf) { setFilter("errors"); toast.warning(tr("w27.1294", { p0: data["valid"], p1: nf })); }
-    else toast.success(tr("w27.1295", { p0: data["valid"], p1: data["revision"] }));
+    if (nf) { setFilter("errors"); toast.warning(tr("w27.1294", { p0: String(data["valid"]), p1: String(nf) })); }
+    else toast.success(tr("w27.1295", { p0: String(data["valid"]), p1: String(data["revision"]) }));
     refresh();
   };
   const resolve = (key: string, keepMine: boolean) => {
@@ -131,9 +131,9 @@ export function GradebookView({ id, school, onBack }: { id: string; school: stri
     setErrs((x) => { const n = { ...x }; delete n[key]; return n; });
   };
 
-  const template = () => exportXlsx({ title: tr("w27.1296", { p0: g["course_label"] }), school, filters: [period["name"], tr("w27.1297", { p0: plan["name"], p1: plan["version"] })],
+  const template = () => exportXlsx({ title: tr("w27.1296", { p0: String(g["course_label"]) }), school, filters: [period["name"], tr("w27.1297", { p0: String(plan["name"]), p1: String(plan["version"]) })],
     note: tr("w27.1298") },
-    [tr("w27.1299"), tr("w27.0172"), ...items.map((i) => tr("w27.1300", { p0: i["name"], p1: i["max_score"] }))],
+    [tr("w27.1299"), tr("w27.0172"), ...items.map((i) => tr("w27.1300", { p0: String(i["name"]), p1: String(i["max_score"]) }))],
     active.map((s) => [s["id"], s["name"], ...items.map((i) => { const c = server[k(s["id"], i["id"])]; return c?.status === "score" ? Number(c.score) : c?.status === "absent" ? tr("w27.1301") : c?.status === "exempt" ? tr("w27.1302") : ""; })]));
   const readImport = async (file: File) => {
     try {
@@ -163,7 +163,7 @@ export function GradebookView({ id, school, onBack }: { id: string; school: stri
       setImp({ ...imp, errors: (data["errors"] as Row[]).map((e) => ({ line: 0, student: nm(e["student_id"]), item: im(e["item_id"]), message: e["message"] })) });
       return void toast.error(tr("w27.1305"));
     }
-    toast.success(tr("w27.1306", { p0: data["valid"] })); setImp(null); refresh();
+    toast.success(tr("w27.1306", { p0: String(data["valid"]) })); setImp(null); refresh();
   };
   const openPublish = async () => {
     setBusy("pubprev"); const { data, error } = await db.rpc("gb_publish_preview", { _gb: id }); setBusy("");
@@ -179,9 +179,9 @@ export function GradebookView({ id, school, onBack }: { id: string; school: stri
     return (
       <div className={`rounded-md p-1 ${er ? "bg-destructive/10 ring-1 ring-destructive" : dirty.has(key) ? "bg-warning/10" : ""}`} data-testid={er ? "cell-error" : undefined}>
         {can ? <div className="flex gap-1">
-          <select aria-label={tr("w27.1311", { p0: i["name"], p1: s["name"] })} className={selectCls("w-24")} value={c.status} onChange={(e) => setCell(s["id"], i["id"], { status: e.target.value })}>
+          <select aria-label={tr("w27.1311", { p0: String(i["name"]), p1: String(s["name"]) })} className={selectCls("w-24")} value={c.status} onChange={(e) => setCell(s["id"], i["id"], { status: e.target.value })}>
             {Object.entries(ENTRY_STATUS).filter(([v]) => v !== "exempt" || plan["exempt_policy"] === "redistribute").map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
-          {c.status === "score" && <Input aria-label={tr("w27.1312", { p0: i["name"], p1: s["name"] })} className="w-20" type="number" inputMode="decimal" min={0} max={i["max_score"]} step="0.25" value={c.score} onChange={(e) => setCell(s["id"], i["id"], { score: e.target.value })} />}
+          {c.status === "score" && <Input aria-label={tr("w27.1312", { p0: String(i["name"]), p1: String(s["name"]) })} className="w-20" type="number" inputMode="decimal" min={0} max={i["max_score"]} step="0.25" value={c.score} onChange={(e) => setCell(s["id"], i["id"], { score: e.target.value })} />}
         </div> : <button className="text-start disabled:cursor-default" disabled={!(locked && g["is_teacher"])} onClick={() => setCorr({ student: s, item: i })} title={locked && g["is_teacher"] ? tr("w27.0664") : ""}>
           {c.status === "score" ? c.score : <span className="text-muted-foreground">{ENTRY_STATUS[c.status]}</span>}</button>}
         {er && <div className="mt-1 text-xs text-destructive">{er.message}
@@ -198,50 +198,50 @@ export function GradebookView({ id, school, onBack }: { id: string; school: stri
   };
   const noteBtn = (s: Row) => s["note"] || (enter && s["active"] && s["can_enter"]) ? (
     <button className="text-xs text-primary underline-offset-2 hover:underline disabled:text-muted-foreground disabled:no-underline" disabled={!(enter && s["can_enter"])} onClick={() => setNote({ sid: s["id"], text: s["note"] ?? "" })}>
-      {s["note"] ? tr("w27.1318", { p0: s["note"] }) : tr("w27.1319")}</button>) : null;
+      {s["note"] ? tr("w27.1318", { p0: String(s["note"]) }) : tr("w27.1319")}</button>) : null;
 
   return (
     <div className="space-y-4">
       <Button variant="ghost" size="sm" onClick={async () => { if (!dirty.size || (await ask(tr("w27.1320"), { destructive: true }))) onBack(); }}><ArrowRight className="size-4" />{tr("w27.1321")}</Button>
-      <Section title={g["course_label"]} desc={tr("w27.1322", { p0: period["name"], p1: period["entry_start"], p2: period["entry_end"], p3: plan["name"], p4: plan["version"], p5: plan["total"] })} action={<Badge s={g["status"]} />}>
+      <Section title={g["course_label"]} desc={tr("w27.1322", { p0: String(period["name"]), p1: String(period["entry_start"]), p2: String(period["entry_end"]), p3: String(plan["name"]), p4: String(plan["version"]), p5: String(plan["total"]) })} action={<Badge s={g["status"]} />}>
         <div className="mb-3 grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-lg border bg-card p-2"><div className="text-xs text-muted-foreground">{tr("w27.1323")}</div><b data-testid="completion">{cellsTotal ? Math.round((1000 * filled) / cellsTotal) / 10 : 0}%</b> <span className="text-xs text-muted-foreground">({filled} {tr("w27.0619")} {cellsTotal} {tr("w27.1324")}</span></div>
           <div className="rounded-lg border bg-card p-2"><div className="text-xs text-muted-foreground">{tr("w27.1325")}</div>{fmt(g["last_saved_at"])}{g["last_saved_by_name"] ? ` — ${g["last_saved_by_name"]}` : ""}</div>
           <div className="rounded-lg border bg-card p-2"><div className="text-xs text-muted-foreground">{tr("w27.1326")}</div><b data-testid="revision">{g["revision"]}</b>{g["reviewed_revision"] != null && <span className="text-xs text-muted-foreground"> {tr("w27.1327")} {g["reviewed_revision"]}</span>}{g["approved_revision"] != null && <span className="text-xs text-muted-foreground"> {tr("w27.1328")} {g["approved_revision"]}</span>}</div>
-          <div className="rounded-lg border bg-card p-2"><div className="text-xs text-muted-foreground">{tr("w27.1177")}</div>{active.length} {tr("w27.1329")}{students.length > active.length ? tr("w27.1330", { p0: students.length - active.length }) : ""}</div>
+          <div className="rounded-lg border bg-card p-2"><div className="text-xs text-muted-foreground">{tr("w27.1177")}</div>{active.length} {tr("w27.1329")}{students.length > active.length ? tr("w27.1330", { p0: String(students.length - active.length) }) : ""}</div>
         </div>
         {g["dept_missing"] && <Note tone="warning">{tr("w27.1331")}</Note>}
-        {g["return_reason"] && <Note tone="destructive" testid="return-reason">{tr("w27.1332")} {g["return_reason"]}{g["reopen_until"] ? tr("w27.1333", { p0: fmt(g["reopen_until"]) }) : ""}</Note>}
-        {exceptions.length > 0 && <Note tone="info">{tr("w27.1334")} {exceptions.map((x) => tr("w27.1335", { p0: x["student_name"] ?? tr("w27.1336"), p1: fmt(x["expires_at"]), p2: x["reason"] })).join(" • ")}</Note>}
-        {drift.length > 0 && <Note tone="warning" testid="drift">{tr("w27.1337")} {drift.length} {tr("w27.1338")}{drift.slice(0, 3).map((d) => tr("w27.1339", { p0: d["student_name"], p1: d["item_name"], p2: d["stored"], p3: d["current"] ?? tr("w27.1340") })).join(tr("w27.0040"))}{tr("w27.1341")} {locked ? tr("w27.1342") : enter ? tr("w27.1343") : tr("w27.1344")}</Note>}
+        {g["return_reason"] && <Note tone="destructive" testid="return-reason">{tr("w27.1332")} {g["return_reason"]}{g["reopen_until"] ? tr("w27.1333", { p0: String(fmt(g["reopen_until"])) }) : ""}</Note>}
+        {exceptions.length > 0 && <Note tone="info">{tr("w27.1334")} {exceptions.map((x) => tr("w27.1335", { p0: String(x["student_name"] ?? tr("w27.1336")), p1: String(fmt(x["expires_at"])), p2: String(x["reason"]) })).join(" • ")}</Note>}
+        {drift.length > 0 && <Note tone="warning" testid="drift">{tr("w27.1337")} {drift.length} {tr("w27.1338")}{drift.slice(0, 3).map((d) => tr("w27.1339", { p0: String(d["student_name"]), p1: String(d["item_name"]), p2: String(d["stored"]), p3: String(d["current"] ?? tr("w27.1340")) })).join(tr("w27.0040"))}{tr("w27.1341")} {locked ? tr("w27.1342") : enter ? tr("w27.1343") : tr("w27.1344")}</Note>}
         {disabledWhy && <p className="mb-3 text-sm text-muted-foreground" data-testid="entry-disabled">{disabledWhy}</p>}
 
         <div className="mb-3 flex flex-wrap gap-2">
           {enter && <>
-            <Button size="sm" disabled={!dirty.size || !!busy} onClick={save}>{busy === "save" ? tr("w27.0851") : tr("w27.1345", { p0: dirty.size ? ` (${dirty.size})` : "" })}</Button>
+            <Button size="sm" disabled={!dirty.size || !!busy} onClick={save}>{busy === "save" ? tr("w27.0851") : tr("w27.1345", { p0: String(dirty.size ? ` (${dirty.size})` : "") })}</Button>
             <Button size="sm" variant="outline" onClick={template}><FileDown className="size-4" />{tr("w27.1346")}</Button>
             <label className={`inline-flex items-center gap-1 rounded-md border px-3 py-1.5 text-sm ${dirty.size ? "cursor-not-allowed opacity-50" : "cursor-pointer hover:bg-muted"}`} title={dirty.size ? tr("w27.1347") : ""}><FileUp className="size-4" />{tr("w27.1348")}
               <input type="file" accept=".xlsx,.xls" className="hidden" disabled={dirty.size > 0} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void readImport(f); }} /></label>
             <Button size="sm" variant="outline" disabled={!!busy || dirty.size > 0} title={dirty.size ? tr("w27.1347") : ""} onClick={async () => {
               const miss = cellsTotal - filled;
-              if (miss > 0) return void toast.error(tr("w27.1349", { p0: miss }), { action: { label: tr("w27.1350"), onClick: () => setFilter("incomplete") } });
-              if (await ask(tr("w27.1351", { p0: g["revision"] }))) act("submit", () => db.rpc("gb_submit", { _gb: id }), tr("w27.1158")); }}>{busy === "submit" ? "…" : tr("w27.1352")}</Button></>}
+              if (miss > 0) return void toast.error(tr("w27.1349", { p0: String(miss) }), { action: { label: tr("w27.1350"), onClick: () => setFilter("incomplete") } });
+              if (await ask(tr("w27.1351", { p0: String(g["revision"]) }))) act("submit", () => db.rpc("gb_submit", { _gb: id }), tr("w27.1158")); }}>{busy === "submit" ? "…" : tr("w27.1352")}</Button></>}
           {reviewer && <>
-            <Button size="sm" disabled={!!busy} onClick={async () => { if (await ask(tr("w27.1353", { p0: g["revision"] }))) act("rev", () => db.rpc("gb_review", { _gb: id, _accept: true, _reason: null }), tr("w27.1159")); }}>{tr("w27.1354")}</Button>
+            <Button size="sm" disabled={!!busy} onClick={async () => { if (await ask(tr("w27.1353", { p0: String(g["revision"]) }))) act("rev", () => db.rpc("gb_review", { _gb: id, _accept: true, _reason: null }), tr("w27.1159")); }}>{tr("w27.1354")}</Button>
             <Button size="sm" variant="outline" disabled={!!busy} onClick={async () => { const r = await askText(tr("w27.1355"), { required: true }); if (r) act("rev", () => db.rpc("gb_review", { _gb: id, _accept: false, _reason: r }), tr("w27.1160")); }}>{tr("w27.1356")}</Button></>}
           {approver && <>
-            <Button size="sm" disabled={!!busy || drift.length > 0} title={drift.length ? tr("w27.1357") : ""} onClick={async () => { if (await ask(tr("w27.1358", { p0: g["revision"] }))) act("app", () => db.rpc("gb_approve", { _gb: id, _accept: true, _reason: null, _revision: g["revision"] }), tr("w27.1359")); }}>{tr("w27.1360")}</Button>
+            <Button size="sm" disabled={!!busy || drift.length > 0} title={drift.length ? tr("w27.1357") : ""} onClick={async () => { if (await ask(tr("w27.1358", { p0: String(g["revision"]) }))) act("app", () => db.rpc("gb_approve", { _gb: id, _accept: true, _reason: null, _revision: g["revision"] }), tr("w27.1359")); }}>{tr("w27.1360")}</Button>
             <Button size="sm" variant="outline" disabled={!!busy} onClick={async () => { const r = await askText(tr("w27.1361"), { required: true }); if (r) act("app", () => db.rpc("gb_approve", { _gb: id, _accept: false, _reason: r }), tr("w27.1160")); }}>{tr("w27.0809")}</Button></>}
           {g["is_admin"] && g["status"] === "approved" && <Button size="sm" disabled={!!busy} onClick={openPublish}>{busy === "pubprev" ? "…" : tr("w27.1362")}</Button>}
           {g["is_admin"] && ["submitted", "reviewed", "approved", "published"].includes(g["status"]) && <Button size="sm" variant="ghost" disabled={!!busy} onClick={async () => {
             const r = await askText(tr("w27.1363"), { required: true }); if (r) act("reopen", () => db.rpc("gb_reopen", { _gb: id, _reason: r, _hours: 48 }), tr("w27.1364")); }}>{tr("w27.1365")}</Button>}
-          {g["status"] === "published" && pub.data && <ExportButtons title={tr("w27.1366", { p0: g["course_label"] })} school={school}
-            filters={[period["name"], tr("w27.1367", { p0: fmt(pub.data[0]?.["published_at"]) }), tr("w27.1368", { p0: Math.max(0, ...pub.data.map((r) => r["version"] as number)) })]}
-            headers={[tr("w27.0172"), tr("w27.0049"), ...items.map((i) => tr("w27.1300", { p0: i["name"], p1: i["max_score"] })), tr("w27.1369"), tr("w27.0195"), tr("w27.0781"), tr("w27.1370")]}
+          {g["status"] === "published" && pub.data && <ExportButtons title={tr("w27.1366", { p0: String(g["course_label"]) })} school={school}
+            filters={[period["name"], tr("w27.1367", { p0: String(fmt(pub.data[0]?.["published_at"])) }), tr("w27.1368", { p0: String(Math.max(0, ...pub.data.map((r) => r["version"] as number))) })]}
+            headers={[tr("w27.0172"), tr("w27.0049"), ...items.map((i) => tr("w27.1300", { p0: String(i["name"]), p1: String(i["max_score"]) })), tr("w27.1369"), tr("w27.0195"), tr("w27.0781"), tr("w27.1370")]}
             rows={() => pub.data!.map((r) => [r["student_name"], r["section_name"] ?? "", ...items.map((i) => { const x = (r["items"] as Row[]).find((y) => y["name"] === i["name"]); return !x ? "—" : x["status"] === "score" ? Number(x["score"]) : ENTRY_STATUS[x["status"]]!; }),
               r["total"] != null ? `${r["total"]} / ${r["max_total"]}` : tr("w27.1316"), r["complete"] ? tr("w27.0199") : tr("w27.1371"), r["version"], fmt(r["published_at"])])} />}
-          <ExportButtons title={tr("w27.1372", { p0: g["course_label"] })} school={school} filters={[period["name"], GB_STATUS[g["status"]]!, tr("w27.1373", { p0: g["revision"] })]}
-            headers={[tr("w27.0172"), ...items.map((i) => tr("w27.1374", { p0: i["name"], p1: i["max_score"], p2: i["weight"] })), tr("w27.1375", { p0: plan["total"] })]}
+          <ExportButtons title={tr("w27.1372", { p0: String(g["course_label"]) })} school={school} filters={[period["name"], GB_STATUS[g["status"]]!, tr("w27.1373", { p0: String(g["revision"]) })]}
+            headers={[tr("w27.0172"), ...items.map((i) => tr("w27.1374", { p0: String(i["name"]), p1: String(i["max_score"]), p2: String(i["weight"]) })), tr("w27.1375", { p0: String(plan["total"]) })]}
             rows={() => students.map((s) => [s["name"] + (s["active"] ? "" : tr("w27.1376")), ...items.map((i) => { const c = server[k(s["id"], i["id"])]; return c?.status === "score" ? Number(c.score) : ENTRY_STATUS[c?.status ?? "missing"]!; }), s["total"] ?? tr("w27.1316")])} />
         </div>
 
@@ -301,9 +301,9 @@ function PublishPreview({ p, busy, onCancel, onPublish }: { p: Row; busy: boolea
       <div className="mb-2 font-semibold">{tr("w27.1362")}</div>
       <ul className="mb-2 space-y-1">
         <li>{tr("w27.1406")} <b>{p["scope"]}</b> — {p["period"]} {tr("w27.1407")}</li>
-        <li>{tr("w27.1408")} {p["students"]}{p["transferred"] ? tr("w27.1409", { p0: p["transferred"] }) : ""} {tr("w27.1410")} {p["complete"]} {tr("w27.1411")} {inc.length}</li>
+        <li>{tr("w27.1408")} {p["students"]}{p["transferred"] ? tr("w27.1409", { p0: String(p["transferred"]) }) : ""} {tr("w27.1410")} {p["complete"]} {tr("w27.1411")} {inc.length}</li>
         <li>{tr("w27.1412")} {p["recipients"]} {tr("w27.1413")}</li>
-        <li>{tr("w27.1414")} {p["revision"]}{p["result_version"] > 0 ? tr("w27.1415", { p0: p["result_version"] + 1 }) : ""}</li>
+        <li>{tr("w27.1414")} {p["revision"]}{p["result_version"] > 0 ? tr("w27.1415", { p0: String(p["result_version"] + 1) }) : ""}</li>
       </ul>
       {inc.length > 0 && <label className="mb-2 flex items-start gap-2 rounded-lg border border-warning/40 bg-warning/10 p-2"><input type="checkbox" checked={ok} onChange={(e) => setOk(e.target.checked)} className="mt-1" />
         <span>{tr("w27.1416")} {inc.length} {tr("w27.1417")} {inc.slice(0, 6).join(tr("w27.0040"))}{inc.length > 6 ? "…" : ""}</span></label>}
@@ -317,14 +317,14 @@ function ImportReview({ imp, busy, onCancel, onConfirm, school, label }: { imp: 
   return (
     <div className="mb-3 rounded-xl border bg-card p-3 text-sm" data-testid="import-review">
       <div className="mb-1 font-semibold">{tr("w27.1420")} {imp.name}</div>
-      <p className="mb-2 text-muted-foreground">{bad ? tr("w27.1421", { p0: imp.errors.length }) : tr("w27.1422", { p0: imp.diff.length })}</p>
+      <p className="mb-2 text-muted-foreground">{bad ? tr("w27.1421", { p0: String(imp.errors.length) }) : tr("w27.1422", { p0: String(imp.diff.length) })}</p>
       {bad ? <div className="mb-2 max-h-60 overflow-auto rounded border"><table className="w-full text-xs"><thead className="bg-muted/50"><tr>{[tr("w27.1423"), tr("w27.0172"), tr("w27.1424"), tr("w27.1425")].map((h) => <th key={h} className="px-2 py-1 text-start">{h}</th>)}</tr></thead>
         <tbody>{imp.errors.map((e, i) => <tr key={i} className="border-t" data-testid="import-error"><td className="px-2 py-1">{e.line || "—"}</td><td className="px-2">{e.student}</td><td className="px-2">{e.item}</td><td className="px-2 text-destructive">{e.message}</td></tr>)}</tbody></table></div>
         : imp.diff.length > 0 && <div className="mb-2 max-h-60 overflow-auto rounded border"><table className="w-full text-xs"><thead className="bg-muted/50"><tr>{[tr("w27.0172"), tr("w27.1194"), tr("w27.1195"), tr("w27.1426")].map((h) => <th key={h} className="px-2 py-1 text-start">{h}</th>)}</tr></thead>
           <tbody>{imp.diff.map((d, i) => <tr key={i} className="border-t" data-testid="import-diff"><td className="px-2 py-1">{d[0]}</td><td className="px-2">{d[1]}</td><td className="px-2 text-muted-foreground">{d[2]}</td><td className="px-2 font-semibold">{d[3]}</td></tr>)}</tbody></table></div>}
       <div className="flex flex-wrap gap-2">
-        {bad && <Button size="sm" variant="outline" onClick={() => exportXlsx({ title: tr("w27.1427", { p0: label }), school, filters: [imp.name] }, [tr("w27.1423"), tr("w27.0172"), tr("w27.1424"), tr("w27.1425")], imp.errors.map((e) => [e.line || "—", e.student, e.item, e.message]))}><FileDown className="size-4" />{tr("w27.1428")}</Button>}
-        {!bad && <Button size="sm" disabled={busy || !imp.diff.length} onClick={onConfirm}>{busy ? tr("w27.1429") : tr("w27.1430", { p0: imp.diff.length })}</Button>}
+        {bad && <Button size="sm" variant="outline" onClick={() => exportXlsx({ title: tr("w27.1427", { p0: String(label) }), school, filters: [imp.name] }, [tr("w27.1423"), tr("w27.0172"), tr("w27.1424"), tr("w27.1425")], imp.errors.map((e) => [e.line || "—", e.student, e.item, e.message]))}><FileDown className="size-4" />{tr("w27.1428")}</Button>}
+        {!bad && <Button size="sm" disabled={busy || !imp.diff.length} onClick={onConfirm}>{busy ? tr("w27.1429") : tr("w27.1430", { p0: String(imp.diff.length) })}</Button>}
         <Button size="sm" variant="ghost" onClick={onCancel}>{tr("w27.0227")}</Button>
       </div>
     </div>
@@ -367,7 +367,7 @@ function HomeworkLink({ gb, items, homework, usedElsewhere, disabled, onDone }: 
   const run = async (fn: "gb_homework_preview" | "gb_pull_homework") => {
     setBusy(true); const { data, error } = await db.rpc(fn, { _gb: gb, _item: item, _homework: chosen, _method: method, _missing: missing }); setBusy(false);
     if (error) return void toast.error(arabicError(error));
-    if (fn === "gb_homework_preview") setPv(data); else { toast.success(tr("w27.1445", { p0: data })); setPv(null); onDone(); }
+    if (fn === "gb_homework_preview") setPv(data); else { toast.success(tr("w27.1445", { p0: String(data) })); setPv(null); onDone(); }
   };
   const max = items.find((i) => i["id"] === item)?.["max_score"];
   return (
@@ -395,7 +395,7 @@ function HomeworkLink({ gb, items, homework, usedElsewhere, disabled, onDone }: 
 function CorrectionForm({ gb, student, item, current, onClose, onDone }: { gb: string; student: Row; item: Row; current: Cell | undefined; onClose: () => void; onDone: () => void }) { useT();
   const [st, setSt] = useState("score"); const [score, setScore] = useState(""); const [reason, setReason] = useState(""); const [ev, setEv] = useState(""); const [busy, setBusy] = useState(false);
   return (
-    <Section title={tr("w27.1463", { p0: student["name"], p1: item["name"] })} desc={tr("w27.1464", { p0: current?.status === "score" ? current.score : ENTRY_STATUS[current?.status ?? "missing"] })}>
+    <Section title={tr("w27.1463", { p0: String(student["name"]), p1: String(item["name"]) })} desc={tr("w27.1464", { p0: String(current?.status === "score" ? current.score : ENTRY_STATUS[current?.status ?? "missing"]) })}>
       <div className="grid gap-3 md:grid-cols-4">
         <div className="space-y-1"><Label htmlFor="cs">{tr("w27.1465")}</Label><select id="cs" className={sel} value={st} onChange={(e) => setSt(e.target.value)}><option value="score">{tr("w27.1147")}</option><option value="absent">{tr("w27.0385")}</option><option value="exempt">{tr("w27.1148")}</option></select></div>
         {st === "score" && <div className="space-y-1"><Label htmlFor="cv">{tr("w27.1466")} {item["max_score"]})</Label><Input id="cv" type="number" value={score} onChange={(e) => setScore(e.target.value)} /></div>}

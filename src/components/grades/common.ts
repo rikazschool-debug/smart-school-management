@@ -33,7 +33,7 @@ export function parseCell(v: unknown): { status: string; score?: number } | null
   if (s === "غ" || s === "غائب" || u === "A" || u === "ABSENT") return { status: "absent" };
   if (s === "م" || s === "معفى" || u === "E" || u === "EXEMPT") return { status: "exempt" };
   const n = Number(s.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))));
-  if (Number.isNaN(n)) throw new Error(tr("w27.1167", { p0: s }));
+  if (Number.isNaN(n)) throw new Error(tr("w27.1167", { p0: String(s) }));
   return { status: "score", score: n };
 }
 
@@ -84,12 +84,12 @@ export function checkGradeImport(aoa: unknown[][], students: { id: string; name:
     if (!sid) return;
     const st = byId.get(sid);
     if (!st || !st.active) return void errors.push({ line, student: String(r[1] ?? sid), item: "—", message: tr("w27.1172") });
-    if (seen.has(sid)) return void errors.push({ line, student: st.name, item: "—", message: tr("w27.1173", { p0: seen.get(sid) }) });
+    if (seen.has(sid)) return void errors.push({ line, student: st.name, item: "—", message: tr("w27.1173", { p0: String(seen.get(sid)) }) });
     seen.set(sid, line);
     items.forEach((it, j) => {
       try {
         const c = parseCell(r[j + 2]); if (!c) return;
-        if (c.status === "score" && (c.score! < 0 || c.score! > Number(it.max_score))) throw new Error(tr("w27.1174", { p0: it.max_score }));
+        if (c.status === "score" && (c.score! < 0 || c.score! > Number(it.max_score))) throw new Error(tr("w27.1174", { p0: String(it.max_score) }));
         rows.push({ student_id: sid, item_id: it.id, status: c.status, score: c.score ?? null });
       } catch (e) { errors.push({ line, student: st.name, item: it.name, message: (e as Error).message }); }
     });

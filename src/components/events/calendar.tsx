@@ -147,7 +147,7 @@ function AdminDetails({ item, onClose }: { item: CalItem; onClose: () => void })
   if (item.kind === "meeting") {
     if (x.mode) rows.push([tr("w27.0726"), x.mode === "virtual" ? tr("w27.0727") : tr("w27.0728")]);
     if (x.location) rows.push([tr("w27.0729"), x.location]);
-    if (x.duration_min) rows.push([tr("w27.0730"), tr("w27.0731", { p0: x.duration_min })]);
+    if (x.duration_min) rows.push([tr("w27.0730"), tr("w27.0731", { p0: String(x.duration_min) })]);
     if (x.purpose) rows.push([tr("w27.0732"), x.purpose]);
     if (x.agenda) rows.push([tr("w27.0733"), typeof x.agenda === "string" ? x.agenda : (Array.isArray(x.agenda) ? x.agenda.map((a: Row) => (typeof a === "string" ? a : a?.title ?? "")).filter(Boolean).join(tr("w27.0040")) : "")]);
   } else if (item.kind !== "duty") {

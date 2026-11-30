@@ -77,7 +77,7 @@ function Page() { useT();
   const kindTab = cur === "trip" || cur === "general" || cur === "course" ? (cur as Kind) : null;
   return (
     <div>
-      <PageHeader eyebrow={personalOnly ? active.schoolName : family && !staff ? (active.role === "guardian" ? tr("w27.0171") : tr("w27.0172")) : tr("w27.0173", { p0: c.owner ? active.orgName : active.schoolName })} title={tr("w27.0174")}
+      <PageHeader eyebrow={personalOnly ? active.schoolName : family && !staff ? (active.role === "guardian" ? tr("w27.0171") : tr("w27.0172")) : tr("w27.0173", { p0: String(c.owner ? active.orgName : active.schoolName) })} title={tr("w27.0174")}
         desc={personalOnly ? tr("w27.0175") : family && !staff ? tr("w27.0176") : tr("w27.0177")}
         action={staff && <div className="flex flex-wrap items-center gap-2">
           {c.schools.length > 1 && (
@@ -118,7 +118,7 @@ function Row({ r, open }: { r: EvtRow; open: (r: EvtRow) => void }) { useT();
     <li><button type="button" onClick={() => open(r)} className="flex w-full flex-wrap items-center gap-2 p-3 text-start text-sm hover:bg-muted">
       <span className="font-medium">{r.title}</span>
       <span className="text-xs text-muted-foreground">{KIND[r.kind]} · {r.school}{r.first_at ? ` · ${fmtDT(r.first_at)}` : ""} · {MODE[r.mode]}</span>
-      {r.kind === "course" && <span className="text-xs">{tr("w27.0188")} {r.apps.total} {tr("w27.0189")} {r.apps.accepted}{r.capacity ? `/${r.capacity}` : ""}{r.apps.new ? tr("w27.0190", { p0: r.apps.new }) : ""}</span>}
+      {r.kind === "course" && <span className="text-xs">{tr("w27.0188")} {r.apps.total} {tr("w27.0189")} {r.apps.accepted}{r.capacity ? `/${r.capacity}` : ""}{r.apps.new ? tr("w27.0190", { p0: String(r.apps.new) }) : ""}</span>}
       {r.kind === "trip" && r.consents && <span className="text-xs">{tr("w27.0191")} {r.consents.approved} {tr("w27.0192")} {r.consents.declined}</span>}
       <span className="ms-auto flex items-center gap-2">{r.kind === "course" && r.status === "published" && <span className="text-xs text-primary">{REG_STATE[r.reg_state]}</span>}<StatusPill s={r.status} /></span>
     </button>{r.kind === "course" && <LinkActions id={r.id} />}</li>
@@ -138,7 +138,7 @@ function ItemList({ org, school, kind, open }: { org: string; school: string | n
         </select>
       </div>
       {list.isLoading ? <LoadingState /> : list.error ? <ErrorState message={arabicError(list.error)} onRetry={() => list.refetch()} /> : !list.data?.length
-        ? <EmptyState title={tr("w27.0202", { p0: KIND_PLURAL[kind] })} hint={tr("w27.0203")} />
+        ? <EmptyState title={tr("w27.0202", { p0: String(KIND_PLURAL[kind]) })} hint={tr("w27.0203")} />
         : <ul className="divide-y rounded-xl border bg-card">{list.data.map((r) => <Row key={r.id} r={r} open={(x) => open(x.id)} />)}</ul>}
     </div>
   );
@@ -152,7 +152,7 @@ function Summary({ org, school, showEvents, personalSchools, schoolName, open }:
   return (
     <div className="space-y-5">
       {showEvents && <div className="grid gap-3 sm:grid-cols-4">
-        {(["trip", "general", "course"] as Kind[]).map((kind) => <Stat key={kind} label={KIND_PLURAL[kind]} v={k(kind).length} sub={tr("w27.0204", { p0: k(kind).filter((r) => r.status === "published").length })} />)}
+        {(["trip", "general", "course"] as Kind[]).map((kind) => <Stat key={kind} label={KIND_PLURAL[kind]} v={k(kind).length} sub={tr("w27.0204", { p0: String(k(kind).filter((r) => r.status === "published").length) })} />)}
         <Stat label={tr("w27.0205")} v={pending} sub={tr("w27.0206")} />
       </div>}
       <UnifiedCalendar org={org} evtSchool={school} showEvents={showEvents} personalSchools={personalSchools} schoolName={schoolName} openEvent={open} />
@@ -168,7 +168,7 @@ function Reports({ org, school, schoolName }: { org: string; school: string | nu
   const rows = q.data ?? [];
   const head = [tr("w27.0207"), tr("w27.0208"), tr("w27.0178"), tr("w27.0195"), tr("w27.0209"), tr("w27.0210"), tr("w27.0211"), tr("w27.0212"), tr("w27.0213"), tr("w27.0214"), tr("w27.0215"), tr("w27.0216"), tr("w27.0217")];
   const body = rows.map((r) => [r.title, KIND[r.kind], r.school, r.status, r.first_at ? fmtDT(r.first_at) : "", r.apps.total, r.apps.accepted, r.apps.rejected, r.apps.new + r.apps.review + r.apps.info_needed,
-    r.capacity ?? "", r.capacity ? Math.max(0, r.capacity - r.apps.accepted) : "", r.consents ? tr("w27.0218", { p0: r.consents.approved, p1: r.consents.declined }) : "", r.att.marked ? `${Math.round((100 * r.att.present) / r.att.marked)}%` : "—"]);
+    r.capacity ?? "", r.capacity ? Math.max(0, r.capacity - r.apps.accepted) : "", r.consents ? tr("w27.0218", { p0: String(r.consents.approved), p1: String(r.consents.declined) }) : "", r.att.marked ? `${Math.round((100 * r.att.present) / r.att.marked)}%` : "—"]);
   const meta = { title: tr("w27.0219"), school: schoolName ?? tr("w27.0179"), filters: kind ? [KIND[kind]] : [], note: tr("w27.0220") };
   return (
     <div>
@@ -212,7 +212,7 @@ function Family() { useT();
               <div className="flex flex-wrap items-center gap-2"><b>{c.title}</b><span className="text-xs text-muted-foreground">{c.school}{c.category ? ` · ${c.category}` : ""} · {MODE[c.mode]}{c.trainer ? ` · ${c.trainer}` : ""}</span>
                 <Button size="sm" className="ms-auto" onClick={() => setApply(apply === c.id ? null : c.id)}>{apply === c.id ? tr("w27.0227") : tr("w27.0228")}</Button></div>
               {c.description && <p className="mt-1 text-sm">{c.description}</p>}
-              <p className="mt-1 text-xs text-muted-foreground">{c.sessions[0] ? tr("w27.0229", { p0: fmtDT(c.sessions[0].starts_at) }) : ""}{c.reg_closes ? tr("w27.0230", { p0: fmtDT(c.reg_closes) }) : ""}</p>
+              <p className="mt-1 text-xs text-muted-foreground">{c.sessions[0] ? tr("w27.0229", { p0: String(fmtDT(c.sessions[0].starts_at)) }) : ""}{c.reg_closes ? tr("w27.0230", { p0: String(fmtDT(c.reg_closes)) }) : ""}</p>
               {apply === c.id && <ApplyForm item={c.id} kids={f.children} conditions={c.conditions} onDone={() => { setApply(null); void q.refetch(); }} />}
             </li>
           ))}</ul>
@@ -281,7 +281,7 @@ function ApplyForm({ item, kids, conditions, onDone }: { item: string; kids: Fam
   const send = useMutation({
     mutationFn: async () => {
       if (!student) throw new Error(tr("w27.0247"));
-      const m = missingRequired(cur!.fields, ans); if (m) throw new Error(tr("w27.0248", { p0: m }));
+      const m = missingRequired(cur!.fields, ans); if (m) throw new Error(tr("w27.0248", { p0: String(m) }));
       return rpc<Record<string, unknown>>("evt_apply", { _item: item, _student: student, _version: cur!.version, _answers: ans, _client_key: key });
     },
     onSuccess: (r) => {

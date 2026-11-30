@@ -31,7 +31,7 @@ export function FieldTestGuide({ schoolName }: { schoolName: string }) { useT();
   }, []);
   const label = { pass: tr("w27.0361"), fail: tr("w27.0362"), na: tr("w27.0363"), "": "—" } as const;
   const copy = async () => {
-    const lines = [tr("w27.0364", { p0: schoolName }), tr("w27.0365", { p0: new Date().toLocaleString(localeOf(), { timeZone: "Asia/Riyadh" }) }), tr("w27.0366", { p0: device || "—" }), tr("w27.0367", { p0: env.ua }), `BarcodeDetector: ${env.bd}`, "",
+    const lines = [tr("w27.0364", { p0: String(schoolName) }), tr("w27.0365", { p0: String(new Date().toLocaleString(localeOf(), { timeZone: "Asia/Riyadh" })) }), tr("w27.0366", { p0: String(device || "—") }), tr("w27.0367", { p0: String(env.ua) }), `BarcodeDetector: ${env.bd}`, "",
       ...STEPS.map((s, i) => `${i + 1}. ${s.t}: ${label[res[s.k] ?? ""]}${notes[s.k] ? ` — ${notes[s.k]}` : ""}`)];
     try { await navigator.clipboard.writeText(lines.join("\n")); toast.success(tr("w27.0368")); } catch { toast.error(tr("w27.0369")); }
   };
@@ -51,7 +51,7 @@ export function FieldTestGuide({ schoolName }: { schoolName: string }) { useT();
             <p className="font-semibold">{i + 1}. {s.t}</p>
             <p className="mt-1 text-muted-foreground">{s.d}</p>
             <div className="mt-2 flex flex-wrap gap-2">
-              <select aria-label={tr("w27.0375", { p0: s.t })} className={selectCls("w-44")} value={res[s.k] ?? ""} onChange={(e) => setRes({ ...res, [s.k]: e.target.value as Res })}>
+              <select aria-label={tr("w27.0375", { p0: String(s.t) })} className={selectCls("w-44")} value={res[s.k] ?? ""} onChange={(e) => setRes({ ...res, [s.k]: e.target.value as Res })}>
                 <option value="">{tr("w27.0376")}</option><option value="pass">{tr("w27.0361")}</option><option value="fail">{tr("w27.0362")}</option><option value="na">{tr("w27.0363")}</option>
               </select>
               <Input className="min-w-48 flex-1" placeholder={tr("w27.0377")} value={notes[s.k] ?? ""} onChange={(e) => setNotes({ ...notes, [s.k]: e.target.value })} />

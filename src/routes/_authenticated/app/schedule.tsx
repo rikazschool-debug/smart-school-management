@@ -86,7 +86,7 @@ function Filter({ slots, value, onChange, sectionsOnly, withRooms, names }: { sl
   return (
     <select className={sel + " sm:w-72"} aria-label={tr("w27.0036")} value={value} onChange={(e) => onChange(e.target.value)}>
       <option value="">{tr("w27.0037")}</option>
-      <optgroup label={tr("w27.0038")}>{secs.map(([id, n]) => <option key={id} value={"s:" + id}>{names?.get(id as string)?.length ? tr("w27.0039", { p0: names.get(id as string)!.join(tr("w27.0040")), p1: n }) : tr("w27.0041", { p0: n })}</option>)}</optgroup>
+      <optgroup label={tr("w27.0038")}>{secs.map(([id, n]) => <option key={id} value={"s:" + id}>{names?.get(id as string)?.length ? tr("w27.0039", { p0: String(names.get(id as string)!.join(tr("w27.0040"))), p1: String(n) }) : tr("w27.0041", { p0: String(n) })}</option>)}</optgroup>
       {!sectionsOnly && <optgroup label={tr("w27.0042")}>{tchs.map(([id, n]) => <option key={id} value={"t:" + id}>{n || tr("w27.0043")}</option>)}</optgroup>}
       {withRooms && rms.length > 0 && <optgroup label={tr("w27.0044")}>{rms.map(([id, n]) => <option key={id} value={"r:" + id}>{n}</option>)}</optgroup>}
     </select>
@@ -149,15 +149,15 @@ function Manager({ ctx }: { ctx: Ctx }) { useT();
   const isDraft = tt?.["status"] === "draft";
   const shown = applyFilter(slots.data ?? [], filter);
   const cells = byCell(shown);
-  const ttLabel = (t: Row) => `${TT_KINDS[t["kind"] as string] ?? ""} — ` + (t["status"] === "draft" ? (t["based_on"] ? tr("w27.0063") : tr("w27.0064")) : tr("w27.0065", { p0: t["version"], p1: t["is_active"] ? tr("w27.0066") : "" }));
+  const ttLabel = (t: Row) => `${TT_KINDS[t["kind"] as string] ?? ""} — ` + (t["status"] === "draft" ? (t["based_on"] ? tr("w27.0063") : tr("w27.0064")) : tr("w27.0065", { p0: String(t["version"]), p1: String(t["is_active"] ? tr("w27.0066") : "") }));
   const activeTt = tts.data?.find((t) => t["is_active"]);
   const activate = async (t: Row) => {
-    if (!(await ask(activeTt ? tr("w27.0067", { p0: t["name"], p1: activeTt["name"] }) : tr("w27.0068", { p0: t["name"] })))) return;
+    if (!(await ask(activeTt ? tr("w27.0067", { p0: String(t["name"]), p1: String(activeTt["name"]) }) : tr("w27.0068", { p0: String(t["name"]) })))) return;
     const { error } = await db.rpc("tt_activate" as never, { _id: t["id"] } as never);
     if (error) return void toast.error(arabicError(error));
     toast.success(tr("w27.0069")); refresh();
   };
-  const filterLabel = !filter ? tr("w27.0037") : filter.startsWith("s:") ? tr("w27.0041", { p0: slotLabel(shown[0] ?? {}).section }) : filter.startsWith("t:") ? tr("w27.0070", { p0: slotLabel(shown[0] ?? {}).teacher }) : tr("w27.0071", { p0: slotLabel(shown[0] ?? {}).room });
+  const filterLabel = !filter ? tr("w27.0037") : filter.startsWith("s:") ? tr("w27.0041", { p0: String(slotLabel(shown[0] ?? {}).section) }) : filter.startsWith("t:") ? tr("w27.0070", { p0: String(slotLabel(shown[0] ?? {}).teacher) }) : tr("w27.0071", { p0: String(slotLabel(shown[0] ?? {}).room) });
   const problemBySlot = new Map((problems ?? []).filter((p) => p["slot_id"]).map((p) => [p["slot_id"], p["message"]]));
 
   return (
@@ -169,7 +169,7 @@ function Manager({ ctx }: { ctx: Ctx }) { useT();
             {tts.data?.map((t) => <option key={t["id"]} value={t["id"]}>{t["name"]} — {ttLabel(t)}</option>)}
           </select></div>
         <Button variant="outline" size="sm" onClick={() => setVersions((v) => !v)}>{tr("w27.0074")}</Button>
-        {tt && <span className={`rounded-full px-3 py-1 text-xs font-bold ${isDraft ? "bg-accent text-accent-foreground" : "bg-primary/10 text-primary"}`}>{isDraft ? tr("w27.0075") : tr("w27.0076", { p0: tt["version"] })}</span>}
+        {tt && <span className={`rounded-full px-3 py-1 text-xs font-bold ${isDraft ? "bg-accent text-accent-foreground" : "bg-primary/10 text-primary"}`}>{isDraft ? tr("w27.0075") : tr("w27.0076", { p0: String(tt["version"]) })}</span>}
         {tt?.["is_active"] && <span className="rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">{tr("w27.0077")}{tt["activated_at"] ? tr("w27.0078", { p0: String(tt["activated_at"]).slice(0, 10) }) : ""}</span>}
         {tt && !isDraft && !tt["is_active"] && can("publish") && <Button size="sm" onClick={() => activate(tt)}>{tr("w27.0079")}</Button>}
       </div>
@@ -214,10 +214,10 @@ function Manager({ ctx }: { ctx: Ctx }) { useT();
                 <Button variant="outline" onClick={validate}><ShieldCheck className="me-1 size-4" /> {tr("w27.0095")}</Button>
                 <div className="space-y-1"><Label htmlFor="eff">{tr("w27.0096")}</Label><Input id="eff" type="date" value={eff} onChange={(e) => setEff(e.target.value)} /></div>
                 {can("publish") && <Button onClick={async () => {
-                  if (!(await ask(tr("w27.0097", { p0: eff })))) return;
+                  if (!(await ask(tr("w27.0097", { p0: String(eff) })))) return;
                   const { data, error } = await db.rpc("publish_timetable", { _id: tt["id"], _effective_from: eff });
                   if (error) { toast.error(arabicError(error)); return void validate(); }
-                  toast.success(tr("w27.0098", { p0: data })); refresh();
+                  toast.success(tr("w27.0098", { p0: String(data) })); refresh();
                 }}>{tr("w27.0099")}</Button>}
                 {can("edit") && <Button variant="ghost" onClick={async () => {
                   if (!(await ask(tr("w27.0100"), { destructive: true }))) return;
@@ -233,12 +233,12 @@ function Manager({ ctx }: { ctx: Ctx }) { useT();
                 toast.success(tr("w27.0102")); refresh(); setSel(data);
               }}>{tr("w27.0103")}</Button>
             )}
-            <span className="text-sm text-muted-foreground">{slots.data?.length ?? 0} {tr("w27.0104")}{isDraft ? tr("w27.0105", { p0: (slots.data ?? []).filter((x) => x["pinned"]).length }) : ""}</span>
-            <ScheduleExport rows={shown} school={ctx.schoolName} title={tr("w27.0106", { p0: isDraft ? tr("w27.0107") : tr("w27.0108") + (tt["version"] ?? "") + tr("w27.0109") + tt["effective_from"] })} filters={[tt["name"], filterLabel]} />
+            <span className="text-sm text-muted-foreground">{slots.data?.length ?? 0} {tr("w27.0104")}{isDraft ? tr("w27.0105", { p0: String((slots.data ?? []).filter((x) => x["pinned"]).length) }) : ""}</span>
+            <ScheduleExport rows={shown} school={ctx.schoolName} title={tr("w27.0106", { p0: String(isDraft ? tr("w27.0107") : tr("w27.0108") + (tt["version"] ?? "") + tr("w27.0109") + tt["effective_from"]) })} filters={[tt["name"], filterLabel]} />
           </div>
           {problems && (
             <section className={`mb-4 rounded-2xl border p-4 ${problems.length ? "border-destructive/40 bg-destructive/5" : "bg-primary/5"}`} aria-live="polite" data-testid="tt-problems">
-              <h2 className="mb-1 font-bold">{problems.length ? tr("w27.0110", { p0: problems.length }) : tr("w27.0111")}</h2>
+              <h2 className="mb-1 font-bold">{problems.length ? tr("w27.0110", { p0: String(problems.length) }) : tr("w27.0111")}</h2>
               <ul className="max-h-48 space-y-0.5 overflow-y-auto text-sm">{problems.map((p, i) => <li key={i}>• {p["message"]}</li>)}</ul>
             </section>
           )}
@@ -269,7 +269,7 @@ function Manager({ ctx }: { ctx: Ctx }) { useT();
                         )}
                       </div>
                     ))}
-                    {isDraft && can("edit") && <button aria-label={tr("w27.0117", { p0: DAY_NAMES[day], p1: p["name"] })} className="w-full rounded-md border border-dashed py-1 text-xs text-muted-foreground hover:bg-muted" onClick={() => setAdding({ day, period: p })}>+</button>}
+                    {isDraft && can("edit") && <button aria-label={tr("w27.0117", { p0: String(DAY_NAMES[day]), p1: String(p["name"]) })} className="w-full rounded-md border border-dashed py-1 text-xs text-muted-foreground hover:bg-muted" onClick={() => setAdding({ day, period: p })}>+</button>}
                   </div>
                 );
               }}
@@ -402,11 +402,11 @@ function Viewer({ ctx, embedded }: { ctx: Ctx; embedded?: boolean }) { useT();
 
   return (
     <>
-      {!embedded && <PageHeader title={title} desc={tr("w27.0133", { p0: sub_ })} />}
+      {!embedded && <PageHeader title={title} desc={tr("w27.0133", { p0: String(sub_) })} />}
       <div className="mb-4 flex flex-wrap items-end gap-3">
         <div className="space-y-1"><Label htmlFor="dt">{tr("w27.0134")}</Label><Input id="dt" type="date" value={date} onChange={(e) => e.target.value && setDate(e.target.value)} /></div>
         {needsFilter && base.length > 0 && <div className="space-y-1"><Label>{ctx.role === "guardian" ? tr("w27.0135") : tr("w27.0136")}</Label><Filter slots={base} value={filter} onChange={setFilter} sectionsOnly={ctx.role === "guardian"} names={kids.data} /></div>}
-        {cur.data && shown.length > 0 && <ScheduleExport rows={shown} school={ctx.schoolName} title={tr("w27.0137", { p0: title, p1: week[0] })} week={week} subBySlot={subBySlot} filters={[sub_]} />}
+        {cur.data && shown.length > 0 && <ScheduleExport rows={shown} school={ctx.schoolName} title={tr("w27.0137", { p0: String(title), p1: String(week[0]) })} week={week} subBySlot={subBySlot} filters={[sub_]} />}
         {cur.data && shown.length > 0 && <Button size="sm" variant="outline" onClick={() => window.print()}><Printer className="size-4" />{tr("w27.0138")}</Button>}
       </div>
       {(ctx.role === "vice_principal" && scope.data?.length === 0) ? <EmptyState title={tr("w27.0139")} hint={tr("w27.0140")} /> :

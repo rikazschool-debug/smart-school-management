@@ -105,7 +105,7 @@ export function AttendanceScanner({ schoolId, schoolName }: { schoolId: string; 
     } finally { busy.current = false; setPending(false); }
   };
 
-  const tone = last?.["result"] === "present" ? "border-primary bg-primary/5" : last?.["result"] === "late" ? "border-amber-500 bg-amber-500/10" : last?.["result"] === "duplicate" ? "border-muted-foreground/30 bg-muted" : "border-destructive bg-destructive/5";
+  const tone = last?.["result"] === "present" ? "border-primary bg-primary/5" : last?.["result"] === "late" ? "border-warning bg-warning/10" : last?.["result"] === "duplicate" ? "border-muted-foreground/30 bg-muted" : "border-destructive bg-destructive/5";
   return (
     <div className="space-y-4">
       {flash && (
@@ -128,7 +128,7 @@ export function AttendanceScanner({ schoolId, schoolName }: { schoolId: string; 
           <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)} className={`inline-flex flex-1 items-center justify-center gap-1 rounded-lg px-3 py-2 text-sm font-medium ${mode === m ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted"}`}><I className="size-4" />{l}</button>
         ))}
       </div>
-      {!verified && <p role="alert" className="rounded-xl border border-amber-500 bg-amber-500/10 p-3 text-sm">{tr("w27.0481")}</p>}
+      {!verified && <p role="alert" className="rounded-xl border border-warning bg-warning/10 p-3 text-sm">{tr("w27.0481")}</p>}
       {mode === "reader" ? <ReaderInput onCode={submit} /> : <CameraScan onCode={submit} />}
       {pending && <p data-testid="scan-pending" role="status" className="rounded-xl border border-dashed p-3 text-sm text-muted-foreground">{tr("w27.0482")}</p>}
       {last && (
@@ -137,7 +137,7 @@ export function AttendanceScanner({ schoolId, schoolName }: { schoolId: string; 
           <div className="min-w-0">
             {last["name"] && <p className="text-xl font-bold">{last["name"]}</p>}
             {last["student_id"] && <p className="text-sm text-muted-foreground">{tr("w27.0484")} {String(last["student_id"]).slice(0, 8)} • {last["section"]}</p>}
-            <p className="mt-1 flex items-center gap-1 font-semibold">{["present", "late"].includes(last["result"]) ? <CheckCircle2 className="size-5" /> : <XCircle className="size-5" />}{["present", "late"].includes(last["result"]) ? tr("w27.0485", { p0: last["message"] }) : last["message"]}</p>
+            <p className="mt-1 flex items-center gap-1 font-semibold">{["present", "late"].includes(last["result"]) ? <CheckCircle2 className="size-5" /> : <XCircle className="size-5" />}{["present", "late"].includes(last["result"]) ? tr("w27.0485", { p0: String(last["message"]) }) : last["message"]}</p>
             {last["at"] && <p className="text-xs text-muted-foreground">{last["result"] === "duplicate" ? tr("w27.0486") : tr("w27.0487")}: {fmtRiyadh(last["at"])}</p>}
           </div>
         </div>
@@ -238,7 +238,7 @@ function CameraScan({ onCode }: { onCode: (c: string) => Promise<void> }) { useT
     <section className="space-y-3 rounded-2xl border bg-card p-5">
       <div className="flex flex-wrap items-center gap-2">
         {!running ? <Button onClick={() => void start(cam || undefined)}><Camera className="size-4" />{tr("w27.0498")}</Button> : <Button variant="outline" onClick={stop}>{tr("w27.0499")}</Button>}
-        {cams.length > 1 && <select aria-label={tr("w27.0500")} className={selectCls("w-56")} value={cam} onChange={(e) => { setCam(e.target.value); void start(e.target.value); }}>{cams.map((c, i) => <option key={c.deviceId} value={c.deviceId}>{c.label || tr("w27.0501", { p0: i + 1 })}</option>)}</select>}
+        {cams.length > 1 && <select aria-label={tr("w27.0500")} className={selectCls("w-56")} value={cam} onChange={(e) => { setCam(e.target.value); void start(e.target.value); }}>{cams.map((c, i) => <option key={c.deviceId} value={c.deviceId}>{c.label || tr("w27.0501", { p0: String(i + 1) })}</option>)}</select>}
         {running && torch !== null && <Button variant="outline" onClick={toggleTorch}><Flashlight className="size-4" />{torch ? tr("w27.0502") : tr("w27.0503")}</Button>}
         {running && engine && <span className="text-xs text-muted-foreground">{tr("w27.0504")} {engine}</span>}
       </div>
@@ -247,7 +247,7 @@ function CameraScan({ onCode }: { onCode: (c: string) => Promise<void> }) { useT
         <video ref={video} className="size-full object-cover" playsInline muted />
         <div aria-hidden className="pointer-events-none absolute inset-x-8 top-1/2 h-24 -translate-y-1/2 rounded-xl border-4 border-primary/80 shadow-[0_0_0_9999px_rgb(0_0_0/0.35)]" />
       </div>
-      {running && weak && <p className="text-sm text-amber-700">{tr("w27.0505")}</p>}
+      {running && weak && <p className="text-sm text-warning">{tr("w27.0505")}</p>}
     </section>
   );
 }

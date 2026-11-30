@@ -57,7 +57,7 @@ export function SubstitutionsTab({ ctx, initialTeacher, initialDate }: { ctx: Ap
       <div className="mb-4 flex flex-wrap items-end gap-3">
         <div className="space-y-1"><Label htmlFor="d">{tr("w27.0416")}</Label><Input id="d" type="date" value={date} onChange={(e) => e.target.value && setDate(e.target.value)} /></div>
         <span className="pb-2 text-sm text-muted-foreground">{DAY_NAMES[dow]} — {todays.length} {tr("w27.1633")} {uncovered.length} {tr("w27.1634")}</span>
-        {(subs.data?.length ?? 0) + (absences.data?.length ?? 0) > 0 && <ExportButtons title={tr("w27.1635", { p0: date })} school={ctx.schoolName} filters={[tr("w27.0365", { p0: date })]}
+        {(subs.data?.length ?? 0) + (absences.data?.length ?? 0) > 0 && <ExportButtons title={tr("w27.1635", { p0: String(date) })} school={ctx.schoolName} filters={[tr("w27.0365", { p0: String(date) })]}
           headers={[tr("w27.1636"), tr("w27.0046"), tr("w27.0048"), tr("w27.0049"), tr("w27.0051"), tr("w27.0195"), tr("w27.0558")]}
           rows={() => todays.filter((sl) => absentIds.has(sl["teacher_id"])).flatMap((sl) => {
             const l = slotLabel(sl); const hist = (subs.data ?? []).filter((x) => x["slot_id"] === sl["id"]);

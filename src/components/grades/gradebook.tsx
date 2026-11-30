@@ -33,11 +33,11 @@ export function OverviewTab({ S, school, period, onOpen, canOpen }: { S: string;
   const line = (r: Row) => [r["course_label"], r["teacher_name"] ?? "—", GB_STATUS[r["status"]], r["students"] ?? 0, r["filled"] ?? 0, r["missing"] ?? 0,
     r["cells"] ? Math.round((1000 * r["filled"]) / r["cells"]) / 10 : "—", r["computed"] ?? 0, r["average"] ?? "—", r["pending_corrections"] ?? 0];
   return (
-    <Section title={tr("w27.1183", { p0: period["name"] })} desc={tr("w27.1184")}>
+    <Section title={tr("w27.1183", { p0: String(period["name"]) })} desc={tr("w27.1184")}>
       <div className="mb-3 flex flex-wrap items-end gap-2">
         <Input placeholder={tr("w27.1185")} value={search} onChange={(e) => setSearch(e.target.value)} className="max-w-xs" />
         <select aria-label={tr("w27.0195")} className={selectCls("w-44")} value={st} onChange={(e) => setSt(e.target.value)}><option value="">{tr("w27.0917")}</option>{Object.entries(GB_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-        <ExportButtons title={tr("w27.1186", { p0: period["name"] })} school={school} filters={[st ? GB_STATUS[st]! : tr("w27.0917"), search].filter(Boolean)} headers={cols} rows={() => rows.map(line)} />
+        <ExportButtons title={tr("w27.1186", { p0: String(period["name"]) })} school={school} filters={[st ? GB_STATUS[st]! : tr("w27.0917"), search].filter(Boolean)} headers={cols} rows={() => rows.map(line)} />
       </div>
       {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} /> : !rows.length ? <EmptyState title={tr("w27.1187")} /> : (
         <div className="overflow-x-auto rounded-xl border bg-card"><table className="w-full text-sm"><thead className="bg-muted/50"><tr>{cols.map((h) => <th key={h} className="px-3 py-2 text-start font-semibold">{h}</th>)}<th /></tr></thead>
@@ -67,7 +67,7 @@ export function CorrectionsTab({ S, school, period, admin }: { S: string; school
   if (!period) return <EmptyState title={tr("w27.1175")} />;
   return (
     <Section title={tr("w27.1202")} desc={tr("w27.1203")}>
-      <div className="mb-3"><ExportButtons title={tr("w27.1204", { p0: period["name"] })} school={school} headers={cols} rows={() => (q.data ?? []).map((r) => [r["course_label"], r["student_name"], r["item_name"], v(r["old_status"], r["old_score"]), v(r["new_status"], r["new_score"]), r["reason"], r["evidence"] ?? "", CORR_STATUS[r["status"]], r["requested_by"] ?? "", r["requested_at"] ? new Date(r["requested_at"]).toLocaleString(localeOf(undefined, true), { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }) : "", r["decided_by"] ?? "", r["decision_note"] ?? ""])} /></div>
+      <div className="mb-3"><ExportButtons title={tr("w27.1204", { p0: String(period["name"]) })} school={school} headers={cols} rows={() => (q.data ?? []).map((r) => [r["course_label"], r["student_name"], r["item_name"], v(r["old_status"], r["old_score"]), v(r["new_status"], r["new_score"]), r["reason"], r["evidence"] ?? "", CORR_STATUS[r["status"]], r["requested_by"] ?? "", r["requested_at"] ? new Date(r["requested_at"]).toLocaleString(localeOf(undefined, true), { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }) : "", r["decided_by"] ?? "", r["decision_note"] ?? ""])} /></div>
       {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} /> : !q.data?.length ? <EmptyState title={tr("w27.1205")} /> : (
         <div className="overflow-x-auto rounded-xl border bg-card"><table className="w-full text-sm"><thead className="bg-muted/50"><tr>{[tr("w27.0048"), tr("w27.0172"), tr("w27.1194"), tr("w27.1206"), tr("w27.0558"), tr("w27.0195"), ""].map((h) => <th key={h} className="px-3 py-2 text-start">{h}</th>)}</tr></thead>
           <tbody>{q.data.map((r) => <tr key={r["id"]} className="border-t" data-testid="corr-row"><td className="px-3 py-2">{r["course_label"]}</td><td className="px-3">{r["student_name"]}</td><td className="px-3">{r["item_name"]}</td>

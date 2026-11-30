@@ -33,7 +33,7 @@ function FileField({ f, ids, onIds, upload, disabled }: { f: Field; ids: string[
   const add = (list: FileList | null) => {
     if (!list) return;
     for (const file of Array.from(list).slice(0, Math.max(0, max - ups.filter((x) => !x.error).length))) {
-      if ((f.max_mb ?? 5) * 1048576 < file.size) { setUps((l) => [...l, { key: crypto.randomUUID(), file, pct: 0, error: tr("w27.0801", { p0: f.max_mb ?? 5 }) }]); continue; }
+      if ((f.max_mb ?? 5) * 1048576 < file.size) { setUps((l) => [...l, { key: crypto.randomUUID(), file, pct: 0, error: tr("w27.0801", { p0: String(f.max_mb ?? 5) }) }]); continue; }
       const u: Up = { key: crypto.randomUUID(), file, pct: 0 };
       setUps((l) => [...l, u]);
       void run(u);

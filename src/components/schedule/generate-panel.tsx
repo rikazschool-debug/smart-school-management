@@ -96,7 +96,7 @@ export function GeneratePanel({ tt, open, onClose, onApplied }: { tt: Row; open:
     const { data, error } = await db.rpc("tt_gen_apply" as never, { _run: run.id, _slots: res.slots } as never);
     setBusy(false);
     if (error) return void toast.error(arabicError(error));
-    toast.success(tr("w27.1482", { p0: data }));
+    toast.success(tr("w27.1482", { p0: String(data) }));
     setRes(null); setRun(null); onApplied(); onClose();
   };
   const ignore = async () => { if (run) await db.rpc("tt_gen_ignore" as never, { _run: run.id } as never); setRes(null); setRun(null); toast(tr("w27.1483")); };
@@ -135,7 +135,7 @@ export function GeneratePanel({ tt, open, onClose, onApplied }: { tt: Row; open:
         )}
         {busy && prog && (
           <div className="rounded-xl border p-3 text-sm" role="status">
-            <p className="flex items-center gap-2"><Loader2 className="size-4 animate-spin" /> {tr("w27.1496")} {prog.total ? tr("w27.1497", { p0: prog.placed, p1: prog.total }) : ""}</p>
+            <p className="flex items-center gap-2"><Loader2 className="size-4 animate-spin" /> {tr("w27.1496")} {prog.total ? tr("w27.1497", { p0: String(prog.placed), p1: String(prog.total) }) : ""}</p>
             <Button className="mt-2" size="sm" variant="outline" onClick={cancel}>{tr("w27.0246")}</Button>
           </div>
         )}
@@ -148,7 +148,7 @@ export function GeneratePanel({ tt, open, onClose, onApplied }: { tt: Row; open:
             </div>
             <p className="text-sm">{res.note}</p>
             <p className={`flex items-center gap-1 text-sm ${indep.length ? "text-destructive" : "text-primary"}`}>
-              {indep.length ? <XCircle className="size-4" /> : <CheckCircle2 className="size-4" />} {tr("w27.1501")} {indep.length ? tr("w27.1502", { p0: indep.length }) : tr("w27.1503")}
+              {indep.length ? <XCircle className="size-4" /> : <CheckCircle2 className="size-4" />} {tr("w27.1501")} {indep.length ? tr("w27.1502", { p0: String(indep.length) }) : tr("w27.1503")}
             </p>
             {indep.length > 0 && <ul className="text-xs text-destructive">{indep.slice(0, 10).map((x) => <li key={x}>{x}</li>)}</ul>}
             <details open className="rounded-xl border p-2">
