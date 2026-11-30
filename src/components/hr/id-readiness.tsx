@@ -1,3 +1,4 @@
+import { tl } from "@/i18n";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ShieldCheck } from "lucide-react";
@@ -31,7 +32,7 @@ export function HrIdReadiness({ org, school, onOpen }: { org: string; school: st
               <span className="text-xs text-muted-foreground">{r.job_title ?? "بلا مسمى"}</span>
               {r.national_id && <bdi dir="ltr" className="text-xs">{r.national_id}</bdi>}
               <span className="flex-1" />
-              {r.problem && <span className="text-xs text-muted-foreground">{r.state === "missing" ? "ينقص: " : ""}{r.problem}</span>}
+              {r.problem && <span className="text-xs text-muted-foreground">{r.state === "missing" ? tl("ينقص: ") : ""}{r.problem}</span>}
               <span className={"rounded px-1.5 text-xs " + STATE[r.state][1]}>{STATE[r.state][0]}</span>
             </li>
           ))}
