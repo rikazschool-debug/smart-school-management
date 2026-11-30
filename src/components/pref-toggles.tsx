@@ -16,7 +16,7 @@ export function PrefToggles({ outline = false }: { outline?: boolean }) {
         {theme === "dark" ? <Sun className="size-5" /> : <Moon className="size-5" />}
       </Button>
       <Button variant={v} size={outline ? "sm" : "icon"} onClick={() => setLanguage(lang === "ar" ? "en" : "ar")} aria-label={t(lang === "ar" ? "prefs.toEnglish" : "prefs.toArabic")} title={t(lang === "ar" ? "prefs.toEnglish" : "prefs.toArabic")}>
-        <span className="text-xs font-bold" dir="ltr">{lang === "ar" ? "EN" : "ع"}</span>
+        <span className="text-xs font-bold" dir="ltr">{lang === "ar" ? "EN" : "AR"}</span>
       </Button>
     </div>
   );
