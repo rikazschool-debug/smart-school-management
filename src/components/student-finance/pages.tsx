@@ -10,7 +10,7 @@ import { LoadingState, ErrorState } from "@/components/states";
 import { arabicError } from "@/lib/session";
 import { exportPdf, exportXlsx, printReport } from "@/lib/export";
 import { SF_KEY, num } from "@/lib/student-finance/labels";
-import { KIND_LABEL, TERM_LABEL, TRANSPORT_LABEL, TRANSPORT_TYPES, money, lazyMap, fy } from "./sf-i18n";
+import { KIND_LABEL, TERM_LABEL, TRANSPORT_LABEL, TRANSPORT_TYPES, money, lazyMap, fy, fmtStamp } from "./sf-i18n";
 import { StudentFinance } from "./student-finance";
 import { useStudentSearch } from "./search";
 import { useRowSelect } from "./row-select";
