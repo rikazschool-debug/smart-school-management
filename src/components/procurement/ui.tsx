@@ -1,3 +1,4 @@
+import { tl } from "@/i18n";
 import { ArrowRight, ChevronLeft, ChevronRight, Search } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -48,7 +49,7 @@ export function Field({ label, children, className }: { label: string; children:
 
 export function SearchBox({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder: string }) {
   return (
-    <Field label="بحث" className="w-full sm:w-60">
+    <Field label={tl("بحث")} className="w-full sm:w-60">
       <span className="relative">
         <Search className="pointer-events-none absolute inset-y-0 start-2.5 my-auto size-4 text-muted-foreground" />
         <Input className="h-9 ps-8" placeholder={placeholder} value={value} onChange={(e) => onChange(e.target.value)} />
