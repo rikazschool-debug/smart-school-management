@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/site/shell";
 import { useT } from "@/i18n";
 
@@ -57,6 +57,7 @@ function Privacy() { const t = useT();
 
         <H>{t("w28.2359")}</H>
         <p className="text-muted-foreground">{t("w28.2360")}</p>
+        <p className="mt-3 text-muted-foreground">{t("w30.19")} <Link to="/delete-account" className="text-primary underline">{t("w30.20")}</Link>.</p>
 
         <H>{t("w28.584")}</H>
         <p className="text-muted-foreground">{t("w28.2361")} <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary underline" dir="ltr">{CONTACT_EMAIL}</a>.</p>
@@ -74,13 +75,13 @@ function Privacy() { const t = useT();
 
         <section dir="ltr" lang="en" className="text-end">
           <h2 className="mb-3 font-display text-2xl">Privacy Policy (summary in English)</h2>
-          <p className="mb-3 text-muted-foreground">Applies to the Rikaz web platform and mobile app. Last updated: 28 November 2026. The Arabic text above is the full policy.</p>
+          <p className="mb-3 text-muted-foreground">Applies to the Rikaz web platform and mobile app. Last updated: 30 November 2026. The Arabic text above is the full policy.</p>
           <ul className="list-disc space-y-2 ps-6 text-muted-foreground">
             <li>Data we process: account details (name, school-assigned login such as national ID, phone number or email, role); school records (schedules, attendance, homework, grades, messages, files and photos you choose to attach); your device push token and device name if you allow notifications; microphone audio during in-app meetings.</li>
-            <li>Location: web only, at the moment a staff member records an attendance punch. The mobile app does not use location at present. Camera and photos are used only when you choose to attach a picture.</li>
+            <li>Location: on the web, at the moment a staff member records an attendance punch. In the Android app, precise or approximate location is requested only while the app is in use, and only to verify attendance at school; there is no background location. Camera: used only when you attach a photo to homework or messages, or scan a student or school-gate QR code.</li>
             <li>Use: to run accounts and sign-in, show school records to the right people, send messages and notifications, hold meetings, and record staff attendance. We do not sell data, show ads, or use third-party analytics or trackers.</li>
             <li>Service providers: Expo and Google Firebase Cloud Messaging (push notifications), Agora (meetings), WhatsApp via WATI and Maqsam (codes, alerts, calls, when a school enables them), Google Gemini (assistant and voice features on the web), Google Fonts (web pages).</li>
-            <li>Retention and deletion: data is kept while the school account is active and needed. To access, correct or delete your data or account, contact your school administration or the support section in the platform. Deletion requests are processed within 30 days of receipt. You can switch off notifications, microphone and camera in your phone settings at any time.</li>
+            <li>Retention and deletion: data is kept while the school account is active and needed. To access, correct or delete your data or account, contact your school administration or the support section in the platform. Deletion requests are processed within 30 days of receipt. To request deletion, see the <Link to="/delete-account" className="text-primary underline">account deletion request page</Link>. You can switch off notifications, microphone and camera in your phone settings at any time.</li>
             <li>Contact: <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary underline">{CONTACT_EMAIL}</a>.</li>
             <li>Children: student accounts are created and managed by their schools.</li>
           </ul>
