@@ -9,6 +9,7 @@ import { EmptyState, ErrorState, LoadingState, PageHeader, Section } from "@/com
 import { ExportButtons } from "@/components/list-tools";
 import { ENTRY_STATUS } from "@/components/grades/common";
 import { arabicError, type AppContext } from "@/lib/session";
+import { useT } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/results")({
   head: () => ({ meta: [{ title: "النتائج — ركاز" }, { name: "description", content: "النتائج المنشورة للطالب ولأبناء ولي الأمر." },
@@ -22,7 +23,7 @@ function Page() {
 
 // Only the current published version is readable by the family (RLS: superseded_at is null + own child / self).
 // A guardian picks one verified child at a time; results, notes and downloads never mix children.
-function Results({ ctx }: { ctx: AppContext & { schoolId: string } }) {
+function Results({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t = useT();
   const q = useQuery({ queryKey: ["my-results", ctx.schoolId], queryFn: async () => {
     const { data, error } = await db.from("grade_results").select("id, student_id, student_name, section_name, subject_name, period_name, items, total, max_total, complete, version, published_at, change_note, note").is("superseded_at", null).eq("school_id", ctx.schoolId).order("published_at", { ascending: false });
     if (error) throw error; return data as Row[];
@@ -50,23 +51,23 @@ function Results({ ctx }: { ctx: AppContext & { schoolId: string } }) {
   const date = (d: string) => new Date(d).toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { timeZone: "Asia/Riyadh" });
   return (
     <>
-      <PageHeader title="النتائج" desc="تظهر هنا النتائج بعد اعتمادها ونشرها من إدارة المدرسة فقط. لا تُعرض تقديرات نجاح أو رسوب أو ترتيب بين الطلاب." />
-      {q.isLoading || kids.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} /> : !people.length ? <EmptyState title={ctx.role === "guardian" ? "لا يوجد أبناء موثقون للمتابعة" : "لا توجد نتائج منشورة بعد"} /> : <>
+      <PageHeader title={t("ws26.results.1")} desc={t("ws26.results.2")} />
+      {q.isLoading || kids.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} /> : !people.length ? <EmptyState title={ctx.role === "guardian" ? t("ws26.results.3") : t("ws26.results.4")} /> : <>
         <div className="mb-4 flex flex-wrap items-center gap-2">
           {people.length > 1 && people.map(([id, n]) => <Button key={id} size="sm" variant={kid === id ? "default" : "outline"} onClick={() => { setKid(id); setPeriod(""); }}>{n}</Button>)}
-          {periods.length > 1 && <select aria-label="الفترة" className={selectCls("w-48")} value={period} onChange={(e) => setPeriod(e.target.value)}><option value="">كل الفترات</option>{periods.map((p) => <option key={p} value={p}>{p}</option>)}</select>}
+          {periods.length > 1 && <select aria-label={t("ws26.results.5")} className={selectCls("w-48")} value={period} onChange={(e) => setPeriod(e.target.value)}><option value="">{t("ws26.results.6")}</option>{periods.map((p) => <option key={p} value={p}>{p}</option>)}</select>}
         </div>
-        {!rows.length ? <EmptyState title={`لا توجد نتائج منشورة لـ ${name} بعد`} hint="تظهر النتيجة بعد اعتمادها ونشرها من إدارة المدرسة." /> : (
+        {!rows.length ? <EmptyState title={t("ws26.results.7", { name })} hint={t("ws26.results.8")} /> : (
           <Section title={name} desc={rows[0]!["section_name"] ?? ""}
-            action={<ExportButtons title={`كشف نتائج ${name}`} school={ctx.schoolName} filters={[rows[0]!["section_name"] ?? "", period || "كل الفترات", "النتائج المنشورة فقط"].filter(Boolean)} headers={["المقرر", "الفترة", "البنود", "المجموع", "تاريخ النشر", "الإصدار", "ملاحظة المعلم"]}
-              rows={() => rows.map((r) => [r["subject_name"], r["period_name"], (r["items"] as Row[]).map((i) => `${i["name"]}: ${val(i)}`).join(" • "), r["total"] != null ? `${r["total"]} / ${r["max_total"]}` : "غير مكتمل", date(r["published_at"]), r["version"], r["note"] ?? ""])} />}>
+            action={<ExportButtons title={t("ws26.results.9", { name })} school={ctx.schoolName} filters={[rows[0]!["section_name"] ?? "", period || t("ws26.results.6"), t("ws26.results.10")].filter(Boolean)} headers={[t("ws26.results.11"), t("ws26.results.5"), t("ws26.results.12"), t("ws26.results.13"), t("ws26.results.14"), t("ws26.results.15"), t("ws26.results.16")]}
+              rows={() => rows.map((r) => [r["subject_name"], r["period_name"], (r["items"] as Row[]).map((i) => `${i["name"]}: ${val(i)}`).join(" • "), r["total"] != null ? `${r["total"]} / ${r["max_total"]}` : t("ws26.results.17"), date(r["published_at"]), r["version"], r["note"] ?? ""])} />}>
             <div className="grid gap-3 md:grid-cols-2">
               {rows.map((r) => (
                 <div key={r["id"]} className="rounded-xl border bg-card p-4" data-testid="result-card">
-                  <div className="flex items-start justify-between"><div><div className="font-semibold">{r["subject_name"]}</div><div className="text-xs text-muted-foreground">{r["period_name"]} • نُشرت {date(r["published_at"])}{r["version"] > 1 ? ` • محدّثة (إصدار ${r["version"]})` : ""}</div></div>
-                    <div className="text-end text-lg font-bold">{r["total"] != null ? <>{r["total"]}<span className="text-sm font-normal text-muted-foreground"> / {r["max_total"]}</span></> : <span className="text-sm text-muted-foreground">غير مكتمل</span>}</div></div>
+                  <div className="flex items-start justify-between"><div><div className="font-semibold">{r["subject_name"]}</div><div className="text-xs text-muted-foreground">{r["period_name"]} {" "}{t("ws26.results.18")}{" "}{date(r["published_at"])}{r["version"] > 1 ? t("ws26.results.19", { p0: r["version"] }) : ""}</div></div>
+                    <div className="text-end text-lg font-bold">{r["total"] != null ? <>{r["total"]}<span className="text-sm font-normal text-muted-foreground"> / {r["max_total"]}</span></> : <span className="text-sm text-muted-foreground">{t("ws26.results.17")}</span>}</div></div>
                   <ul className="mt-2 space-y-1 text-sm">{(r["items"] as Row[]).map((i, n) => <li key={n} className="flex justify-between border-t pt-1"><span>{i["name"]}</span><span>{val(i)}</span></li>)}</ul>
-                  {r["note"] && <p className="mt-2 rounded-lg bg-muted/50 p-2 text-sm" data-testid="result-note">ملاحظة المعلم: {r["note"]}</p>}
+                  {r["note"] && <p className="mt-2 rounded-lg bg-muted/50 p-2 text-sm" data-testid="result-note">{t("ws26.results.20")}{" "}{r["note"]}</p>}
                   {r["change_note"] && <p className="mt-1 text-xs text-muted-foreground">{r["change_note"]}</p>}
                 </div>
               ))}

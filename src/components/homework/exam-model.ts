@@ -1,19 +1,21 @@
-export const QUESTION_TYPES: Record<string, string> = { single: "اختيار من متعدد", multiple: "اختيارات متعددة", truefalse: "صح أو خطأ", short: "إجابة قصيرة", essay: "مقالي", fill: "إكمال الفراغ", match: "توصيل", numeric: "إجابة عددية", order: "ترتيب" };
+import { tr } from "@/i18n";
+import { lz } from "@/i18n/ws26";
+export const QUESTION_TYPES: Record<string, string> = lz(() => ({ single: tr("ws26.homework_question_fields.1192"), multiple: tr("ws26.homework_exam_model.1219"), truefalse: tr("ws26.homework_exam_model.1220"), short: tr("ws26.homework_question_fields.1194"), essay: tr("ws26.homework_question_fields.1195"), fill: tr("ws26.homework_exam_model.1221"), match: tr("ws26.homework_exam_model.1222"), numeric: tr("ws26.homework_exam_model.1223"), order: tr("ws26.homework_exam_model.1224") }));
 export type ExamQuestion = { type: string; prompt: string; points: number; options: string[]; correct: number[]; answer: string };
 export const blankQuestion = (): ExamQuestion => ({ type: "single", prompt: "", points: 1, options: ["", "", "", ""], correct: [0], answer: "" });
-export const EXAM_DELIVERY = { online: "اختبار إلكتروني", paper: "اختبار ورقي", bubble: "اختبار تظليل" };
+export const EXAM_DELIVERY = lz(() => ({ online: tr("ws26.homework_exam_model.1225"), paper: tr("ws26.homework_exam_paper.1021"), bubble: tr("ws26.homework_exam_paper.1020") }));
 export type ExamDelivery = keyof typeof EXAM_DELIVERY;
 export type ExamForm = { id: string; questions: ExamQuestion[] };
 export function validateQuestions(questions: ExamQuestion[], delivery: ExamDelivery): string | null {
-  if (!questions.length) return "أضف سؤالًا واحدًا على الأقل";
-  if (delivery === "bubble" && questions.length > 35) return "ورقة التظليل تستوعب 35 سؤالًا كحد أقصى";
+  if (!questions.length) return tr("ws26.homework_exam_model.1226");
+  if (delivery === "bubble" && questions.length > 35) return tr("ws26.homework_exam_model.1227");
   for (const [i, q] of questions.entries()) {
-    if (!q.prompt.trim() || !Number.isFinite(q.points) || q.points <= 0) return `أكمل نص ودرجة السؤال ${i + 1}`;
-    if (delivery === "bubble" && !["single", "truefalse"].includes(q.type)) return "التظليل يحتاج إجابة واحدة لكل سؤال";
+    if (!q.prompt.trim() || !Number.isFinite(q.points) || q.points <= 0) return tr("ws26.homework_exam_model.1228", { p0: i + 1 });
+    if (delivery === "bubble" && !["single", "truefalse"].includes(q.type)) return tr("ws26.homework_exam_model.1229");
     if (["single", "multiple", "truefalse"].includes(q.type)) {
-      if (q.options.length < 2 || q.options.length > 6 || q.options.some(o => !o.trim())) return `أكمل بدائل السؤال ${i + 1}`;
-      if (!q.correct.length || new Set(q.correct).size !== q.correct.length || q.correct.some(n => !Number.isInteger(n) || n < 0 || n >= q.options.length) || (q.type !== "multiple" && q.correct.length !== 1)) return `حدد الإجابة الصحيحة للسؤال ${i + 1}`;
-    } else if (!q.answer.trim()) return `أكمل الإجابة النموذجية للسؤال ${i + 1}`;
+      if (q.options.length < 2 || q.options.length > 6 || q.options.some(o => !o.trim())) return tr("ws26.homework_exam_model.1230", { p0: i + 1 });
+      if (!q.correct.length || new Set(q.correct).size !== q.correct.length || q.correct.some(n => !Number.isInteger(n) || n < 0 || n >= q.options.length) || (q.type !== "multiple" && q.correct.length !== 1)) return tr("ws26.homework_exam_model.1231", { p0: i + 1 });
+    } else if (!q.answer.trim()) return tr("ws26.homework_exam_model.1232", { p0: i + 1 });
   }
   return null;
 }
@@ -41,12 +43,12 @@ export function findSheetCorners(image: ImageData): Point[] {
     if (bw >= w * .014 && bh >= h * .009 && bw < w * .09 && bh < h * .09 && bw / bh > .65 && bw / bh < 1.5 && count / (bw * bh) > .8) squares.push({ x: (minX + maxX) / 2, y: (minY + maxY) / 2 });
   }
   // Only fiducials in the lower answer area (the topmost quarter holds identity/QR).
-  const candidates = squares.filter((p) => p.y > h * .2); if (candidates.length !== 4) throw new Error("تعذر تحديد علامات الورقة الأربع؛ صوّر الورقة كاملة وبإضاءة واضحة");
+  const candidates = squares.filter((p) => p.y > h * .2); if (candidates.length !== 4) throw new Error(tr("ws26.homework_exam_model.1233"));
   const sorted = candidates.sort((a, b) => a.y - b.y); const top = sorted.slice(0, 2).sort((a, b) => a.x - b.x); const bottom = sorted.slice(2).sort((a, b) => a.x - b.x); return [...top, ...bottom];
 }
 /** Image position of bubble j of question i, interpolated from the four sheet markers. */
 export function bubblePoint(corners: Point[], i: number, j: number): Point {
-  const [tl, tr, bl, br] = corners; if (!tl || !tr || !bl || !br) throw new Error("علامات الورقة غير مكتملة"); const t = BUBBLE_SHEET;
+  const [tl, trc, bl, br] = corners; if (!tl || !trc || !bl || !br) throw new Error(tr("ws26.homework_exam_model.1234")); const t = BUBBLE_SHEET;
   const u = (t.firstX + j * t.stepX - t.left) / (t.right - t.left), v = (t.firstY + i * t.stepY - t.top) / (t.bottom - t.top);
   return { x: tl.x*(1-u)*(1-v)+tr.x*u*(1-v)+bl.x*(1-u)*v+br.x*u*v, y: tl.y*(1-u)*(1-v)+tr.y*u*(1-v)+bl.y*(1-u)*v+br.y*u*v };
 }
@@ -62,7 +64,7 @@ export function enhanceSheet(image: ImageData, a: SheetAdjust): ImageData {
   return image;
 }
 export function readBubbles(image: ImageData, corners: Point[], questions: ExamQuestion[]): (number | null)[] {
-  const [tl, tr, bl, br] = corners; if (!tl || !tr || !bl || !br) throw new Error("علامات الورقة غير مكتملة"); const t = BUBBLE_SHEET;
+  const [tl, trc, bl, br] = corners; if (!tl || !trc || !bl || !br) throw new Error(tr("ws26.homework_exam_model.1234")); const t = BUBBLE_SHEET;
   return questions.map((q, i) => {
     const densities = q.options.map((_, j) => { const { x, y } = bubblePoint(corners, i, j);
       const radius = Math.max(2, (tr.x - tl.x) / (t.right - t.left) * 5); let dark = 0, pixels = 0;
@@ -76,7 +78,7 @@ export function examAnswersText(body: string): string {
   try {
     const v = JSON.parse(body) as { form?: unknown; answers?: unknown };
     if (typeof v?.form !== "string" || !Array.isArray(v.answers)) return body;
-    const one = (a: unknown) => Array.isArray(a) ? (a.length ? a.map((j) => String.fromCharCode(65 + Number(j))).join("، ") : "بدون إجابة") : a === null ? "غير محسومة" : String(a);
-    return `النموذج ${v.form}\n` + v.answers.map((a, i) => `${i + 1}: ${one(a)}`).join("\n");
+    const one = (a: unknown) => Array.isArray(a) ? (a.length ? a.map((j) => String.fromCharCode(65 + Number(j))).join(tr("ws26.classrooms_section_id.62")) : tr("ws26.homework_exam_model.1235")) : a === null ? tr("ws26.homework_exam_model.1236") : String(a);
+    return tr("ws26.homework_exam_model.1237", { p0: v.form }) + v.answers.map((a, i) => `${i + 1}: ${one(a)}`).join("\n");
   } catch { return body; }
 }

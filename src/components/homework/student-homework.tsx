@@ -8,13 +8,14 @@ import { Button } from "@/components/ui/button";
 import { arabicError } from "@/lib/session";
 import { SUB_STATUS, schoolTime, statusTone } from "@/lib/homework";
 import { usePageMeta } from "@/lib/page-meta";
+import { useT } from "@/i18n";
 
 const Badge = ({ s, map }: { s: string; map: Record<string, string> }) => (
   <span className={`rounded-full px-2 py-0.5 text-xs ${statusTone(s)}`}>{map[s] ?? s}</span>
 );
 
 /** A student's own homework list (student page, guardian page, child overview). Lives outside the route file so routes stay split. */
-export function StudentHomework({ studentId, guardian, kind }: { studentId: string; guardian?: boolean; kind?: "homework" | "test" }) {
+export function StudentHomework({ studentId, guardian, kind }: { studentId: string; guardian?: boolean; kind?: "homework" | "test" }) { const t = useT();
   const [tab, setTab] = useState<"due" | "late" | "done" | "returned" | "all">("due");
   const schoolAppearance = usePageMeta()?.appearance === "school";
   const list = useQuery({
@@ -37,12 +38,12 @@ export function StudentHomework({ studentId, guardian, kind }: { studentId: stri
     done: rows.filter((r) => ["submitted", "resubmitted", "paper"].includes(r["sub_status"])),
     all: rows,
   };
-  const labels = { due: "المطلوب والقادم", late: "فات موعده", returned: "معاد للاستكمال", done: "المسلّم", all: "الكل" };
+  const labels = { due: t("ws26.homework_student_homework.1179"), late: t("ws26.homework_student_homework.1180"), returned: t("ws26.homework_export.1160"), done: t("ws26.homework_student_homework.1181"), all: t("ws26.guidance_referrals.392") };
   const published = kind === "test" && schoolAppearance ? rows.filter((r) => r["result_published"] === true) : [];
   return (
     <>
-      {published.length > 0 && <section aria-label="نتائج الاختبارات المنشورة" className="workspace-feature mb-5 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-lg px-5 py-4 sm:px-7">
-        <div className="min-w-0"><p className="text-sm font-semibold">نتائج الاختبارات المنشورة</p><p className="mt-1 font-display text-3xl tabular-nums">{published.length}</p></div>
+      {published.length > 0 && <section aria-label={t("ws26.homework_student_homework.1182")} className="workspace-feature mb-5 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-lg px-5 py-4 sm:px-7">
+        <div className="min-w-0"><p className="text-sm font-semibold">{t("ws26.homework_student_homework.1182")}</p><p className="mt-1 font-display text-3xl tabular-nums">{published.length}</p></div>
         <TrendingUp aria-hidden className="size-7 shrink-0 text-workspace-feature-accent" />
       </section>}
       <div className="mb-4 flex flex-wrap gap-2">
@@ -50,7 +51,7 @@ export function StudentHomework({ studentId, guardian, kind }: { studentId: stri
           <Button key={k} size="sm" variant={tab === k ? "default" : "outline"} onClick={() => setTab(k)}>{labels[k]} ({groups[k].length})</Button>
         ))}
       </div>
-      {!groups[tab].length ? <EmptyState title={kind === "test" ? "لا توجد اختبارات هنا" : "لا توجد واجبات هنا"} /> : (
+      {!groups[tab].length ? <EmptyState title={kind === "test" ? t("ws26.homework_student_homework.1183") : t("ws26.homework_student_homework.1184")} /> : (
         <ul className={schoolAppearance ? "grid gap-3" : "grid gap-3 md:grid-cols-2"}>
           {groups[tab].map((r) => schoolAppearance ? (
             <li key={r["id"]} className="rounded-lg border bg-card p-4">
@@ -60,17 +61,17 @@ export function StudentHomework({ studentId, guardian, kind }: { studentId: stri
                   <p className="wrap-break-word text-xs text-muted-foreground">{r["subject"]}</p>
                   <Link to="/app/homework/$id" params={{ id: r["id"] }} search={guardian ? { student: studentId } : {}} className="wrap-break-word font-bold hover:text-primary hover:underline">{r["title"]}</Link>
                 </div>
-                <Button asChild variant="ghost" size="icon" className="shrink-0" aria-label={`فتح ${r["title"]}`} title={`فتح ${r["title"]}`}><Link to="/app/homework/$id" params={{ id: r["id"] }} search={guardian ? { student: studentId } : {}}><ArrowLeft aria-hidden /></Link></Button>
+                <Button asChild variant="ghost" size="icon" className="shrink-0" aria-label={t("ws26.homework_student_homework.1185", { p0: r["title"] })} title={t("ws26.homework_student_homework.1185", { p0: r["title"] })}><Link to="/app/homework/$id" params={{ id: r["id"] }} search={guardian ? { student: studentId } : {}}><ArrowLeft aria-hidden /></Link></Button>
               </div>
               <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted-foreground">
                 <Badge s={r["sub_status"]} map={SUB_STATUS} />
-                <span className="inline-flex items-center gap-1"><Clock3 aria-hidden className="size-3 shrink-0" />{schoolTime(r["effective_due"])}{r["effective_due"] !== r["due_at"] && " (ممدد)"}</span>
+                <span className="inline-flex items-center gap-1"><Clock3 aria-hidden className="size-3 shrink-0" />{schoolTime(r["effective_due"])}{r["effective_due"] !== r["due_at"] && t("ws26.homework_student_homework.1186")}</span>
               </div>
-              {r["last_late"] && <p className="mt-2 text-xs text-destructive">سُلّم متأخرًا</p>}
-              {r["removed"] && <p className="mt-2 text-xs text-muted-foreground">انتقل الطالب من الشعبة — السجل للاطلاع</p>}
-              <p className="mt-2 text-sm">{r["result_published"] ? (r["score"] != null ? `الدرجة: ${r["score"]} من ${r["max_score"]}` : "ظهرت الملاحظات") : r["max_score"] == null ? "واجب دون درجة" : "لم تُصحَّح بعد"}</p>
+              {r["last_late"] && <p className="mt-2 text-xs text-destructive">{t("ws26.homework_student_homework.1187")}</p>}
+              {r["removed"] && <p className="mt-2 text-xs text-muted-foreground">{t("ws26.homework_student_homework.1188")}</p>}
+              <p className="mt-2 text-sm">{r["result_published"] ? (r["score"] != null ? t("ws26.homework_id.171", { p0: r["score"], p1: r["max_score"] }) : t("ws26.homework_student_homework.1189")) : r["max_score"] == null ? t("ws26.homework_new.247") : t("ws26.homework_student_homework.1190")}</p>
               {r["result_published"] && r["score"] != null && Number(r["max_score"]) > 0 && (
-                <progress className="workspace-score mt-2 block h-1.5 w-full overflow-hidden rounded-full" aria-label={`درجة ${r["title"]}`} value={Number(r["score"])} max={Number(r["max_score"])} />
+                <progress className="workspace-score mt-2 block h-1.5 w-full overflow-hidden rounded-full" aria-label={t("ws26.homework_student_homework.1191", { p0: r["title"] })} value={Number(r["score"])} max={Number(r["max_score"])} />
               )}
             </li>
           ) : (
@@ -79,11 +80,11 @@ export function StudentHomework({ studentId, guardian, kind }: { studentId: stri
                 <Link to="/app/homework/$id" params={{ id: r["id"] }} search={guardian ? { student: studentId } : {}} className="font-semibold text-primary">{r["title"]}</Link>
                 <Badge s={r["sub_status"]} map={SUB_STATUS} />
               </div>
-              <p className="mt-1 text-sm text-muted-foreground">{r["kind"] === "test" ? "اختبار" : "واجب"} · {r["subject"]}</p>
-              <p className="mt-2 text-sm">الموعد: {schoolTime(r["effective_due"])}{r["effective_due"] !== r["due_at"] && " (ممدد)"}</p>
-              {r["last_late"] && <p className="text-xs text-destructive">سُلّم متأخرًا</p>}
-              {r["removed"] && <p className="text-xs text-muted-foreground">انتقل الطالب من الشعبة — السجل للاطلاع</p>}
-              <p className="mt-1 text-sm">{r["result_published"] ? (r["score"] != null ? `الدرجة: ${r["score"]} من ${r["max_score"]}` : "ظهرت الملاحظات") : r["max_score"] == null ? "واجب دون درجة" : "لم تُصحَّح بعد"}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{r["kind"] === "test" ? t("ws26.homework_new.256") : t("ws26.homework_new.255")} · {r["subject"]}</p>
+              <p className="mt-2 text-sm">{t("ws26.homework_id.205")}{" "}{schoolTime(r["effective_due"])}{r["effective_due"] !== r["due_at"] && t("ws26.homework_student_homework.1186")}</p>
+              {r["last_late"] && <p className="text-xs text-destructive">{t("ws26.homework_student_homework.1187")}</p>}
+              {r["removed"] && <p className="text-xs text-muted-foreground">{t("ws26.homework_student_homework.1188")}</p>}
+              <p className="mt-1 text-sm">{r["result_published"] ? (r["score"] != null ? t("ws26.homework_id.171", { p0: r["score"], p1: r["max_score"] }) : t("ws26.homework_student_homework.1189")) : r["max_score"] == null ? t("ws26.homework_new.247") : t("ws26.homework_student_homework.1190")}</p>
             </li>
           ))}
         </ul>
