@@ -7,7 +7,7 @@ import { bi } from "@/lib/hr-bilingual";
 import { EnHint } from "@/components/hr/en-hint";
 import { DocDatePicker } from "@/components/hr/doc-date-picker";
 import { CAL_LABEL, HR_FIELDS, HR_GROUPS, HR_OPTIONS, ID_TYPES, MID_KEYS, cleanValue, hasIqamaProfession, isNonMidPay, passportDateErr, type Cal, type HrGroup } from "@/lib/hr-fields";
-import { tr, useT } from "@/i18n";
+import { tr, useTr } from "@/i18n/ws18";
 /** shown in the basic form next to the ID number (EmpFields), not in this list */
 export const ID_KEYS = ["id_type", "id_version", "iqama_profession"];
 
@@ -27,7 +27,7 @@ export type Prof = Record<string, string | null | boolean | undefined> & { sensi
 const frozen = (k: string, f: Record<string, string>) => (k.startsWith("licence_") && f["has_licence"] !== "yes") || (MID_KEYS.includes(k) && (!f["pay_method"] || isNonMidPay(f["pay_method"])));
 
 export function ProfileFields({ f, set, sensitive, org, self, only }: { f: Record<string, string>; set: (k: string, v: string) => void; sensitive: boolean; org: string; self?: string; only?: HrGroup }) {
-  const tr = useT();
+  const tr = useTr();
   const emps = useQuery({ queryKey: ["hr-list", org, "", "", "active"], queryFn: () => rpc<HrEmp[]>("hr_employee_list", { _org: org, _school: null, _q: null, _status: "active" }) });
   const owners = useHrOwners(org);
   const ownerEmp = new Set((owners.data ?? []).map((o) => o.employee_id).filter(Boolean));
@@ -115,7 +115,7 @@ export const profileForm = (pr: Prof | undefined | null): Record<string, string>
 };
 
 export function ProfileView({ pr }: { pr: Prof | undefined }) {
-  const tr = useT();
+  const tr = useTr();
   if (!pr) return null;
   return (
     <div className="space-y-2">

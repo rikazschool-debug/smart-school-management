@@ -16,7 +16,7 @@ import { exportXlsx } from "@/lib/export";
 import { rpc } from "@/components/hr/shared";
 import { Pill, sar } from "@/components/hr/money";
 import { Extensions, type Ext } from "@/components/hr/extensions";
-import { tr, useT } from "@/i18n";
+import { tr, useTr } from "@/i18n/ws18";
 import { lz } from "@/i18n/ws18";
 
 type Vac = { id: string; ref: string; school: string; job_title: string; subject: string | null; stage: string | null; seats: number; reason: string; status: string; rev: number; created_by: string; decided_by: string | null; decision_reason: string | null; candidates: number; hired: number; can: { decide: boolean; add: boolean; close: boolean } };
@@ -35,7 +35,7 @@ const OS: Record<string, string> = lz({ draft: "rec.63", approved: "rec.64", acc
 const RES: Record<string, string> = lz({ pass: "rec.69", hold: "rec.70", fail: "rec.71" });
 
 function Page() {
-  const tr = useT();
+  const tr = useTr();
   const { active } = useSession();
   const org = active?.orgId ?? null;
   const q = useQuery({ queryKey: ["hr-ext", org], enabled: !!org, queryFn: () => rpc<Ext>("hr_ext_list", { _org: org }) });
@@ -55,7 +55,7 @@ function Page() {
 }
 
 function Workspace({ org, d }: { org: string; d: Ext }) {
-  const tr = useT();
+  const tr = useTr();
   const qc = useQueryClient();
   const [st, setSt] = useState("");
   const vq = useQuery({ queryKey: ["hr-rc-vac", org, st], queryFn: () => rpc<Vac[]>("hr_rc_vacancies", { _org: org, _f: st ? { status: st } : {} }) });
@@ -100,7 +100,7 @@ function Workspace({ org, d }: { org: string; d: Ext }) {
 }
 
 function Candidates({ vac, open, onOpen, done }: { vac: Vac | undefined; open: string | null; onOpen: (id: string | null) => void; done: (m: string) => void }) {
-  const tr = useT();
+  const tr = useTr();
   const { active } = useSession();
   const org = active!.orgId;
   const lq = useQuery({ queryKey: ["hr-rc-cands", vac?.id, org], enabled: !!vac, queryFn: () => rpc<Cand[]>("hr_rc_candidates", { _org: org, _f: { vacancy: vac!.id } }) });
@@ -126,7 +126,7 @@ function Candidates({ vac, open, onOpen, done }: { vac: Vac | undefined; open: s
 }
 
 function CandPanel({ id, onClose, done }: { id: string; onClose: () => void; done: (m: string) => void }) {
-  const tr = useT();
+  const tr = useTr();
   const q = useQuery({ queryKey: ["hr-rc-cand", id], queryFn: () => rpc<CandD>("hr_rc_candidate_get", { _id: id }) });
   const [iv, setIv] = useState<{ panel: string; result: string; notes: string; criteria: { name: string; score: string }[] } | null>(null);
   const [of, setOf] = useState<{ job_title: string; start_date: string; basic: string; allowances: string; notes: string } | null>(null);

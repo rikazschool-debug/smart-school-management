@@ -1,10 +1,10 @@
 import type React from "react";
 import { useState } from "react";
 import { COMP_KIND, KIND, PERIOD, V_STATUS, money, type CVersion } from "@/components/hr/contracts-shared";
-import { tr, useT } from "@/i18n";
+import { tr, useTr } from "@/i18n/ws18";
 
 export function VersionCard({ v, current }: { v: CVersion; current: boolean }) {
-  const tr = useT();
+  const tr = useTr();
   const [open, setOpen] = useState(current || v.status === "draft" || v.status === "issued");
   const x = v.data;
   return (

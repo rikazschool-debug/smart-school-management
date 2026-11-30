@@ -11,7 +11,7 @@ import { ask, askText } from "@/components/confirm";
 import { EmptyState, ErrorState, LoadingState, Section } from "@/components/states";
 import { arabicError } from "@/lib/session";
 import { rpc } from "@/components/hr/shared";
-import { tr, useT } from "@/i18n";
+import { tr, useTr } from "@/i18n/ws18";
 import { lz } from "@/i18n/ws18";
 
 // P10 screens: employee address, hourly permissions (employee → direct manager → HR), opening balances.
@@ -21,7 +21,7 @@ import { lz } from "@/i18n/ws18";
 type Addr = { city: string | null; district?: string | null; street?: string | null; building?: string | null; postal_code?: string | null; details?: string | null; masked: boolean; updated_at: string };
 const addrF = () => [["city", tr("p10.37")], ["district", tr("p10.38")], ["street", tr("p10.39")], ["building", tr("p10.40")], ["postal_code", tr("p10.41")], ["details", tr("p10.42")]] as const;
 export function AddressCard({ emp }: { emp: string }) {
-  const tr = useT();
+  const tr = useTr();
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ["hr-addr", emp], queryFn: () => rpc<{ address: Addr | null; can_edit: boolean }>("hr_address_get", { _emp: emp }) });
   const [f, setF] = useState<Record<string, string> | null>(null);
@@ -61,13 +61,13 @@ export const PM_STATUS: Record<string, string> = lz({ pending_manager: "p10.57",
 const mins = (m: number | null) => m == null ? "" : m >= 60 ? tr("p10.63", { p: Math.floor(m / 60), p2: m % 60 ? (m % 60) + tr("p10.62") : "" }) : tr("p10.64", { m });
 function when(r: PermRow) {
   const t = (x: string | null) => x ? <bdi dir="ltr">{x}</bdi> : null;
-  if (r.kind === "absence") return <><bdi dir="ltr">{r.date_from}</bdi>{r.date_to && r.date_to !== r.date_from && <> ← <bdi dir="ltr">{r.date_to}</bdi></>}</>;
-  if (r.kind === "mission") return <><bdi dir="ltr">{r.date_from}</bdi> {t(r.time_from)} ← {r.date_to && r.date_to !== r.date_from && <bdi dir="ltr">{r.date_to} </bdi>}{t(r.time_to)}</>;
+  if (r.kind === "absence") return <><bdi dir="ltr">{r.date_from}</bdi>{r.date_to && r.date_to !== r.date_from && <> {tr("w18.arrow")} <bdi dir="ltr">{r.date_to}</bdi></>}</>;
+  if (r.kind === "mission") return <><bdi dir="ltr">{r.date_from}</bdi> {t(r.time_from)} {tr("w18.arrow")} {r.date_to && r.date_to !== r.date_from && <bdi dir="ltr">{r.date_to} </bdi>}{t(r.time_to)}</>;
   if (r.kind === "early_exit") return <><bdi dir="ltr">{r.date_from}</bdi> {tr("p10.6", { p: t(r.time_from) })}</>;
-  return <><bdi dir="ltr">{r.date_from}</bdi> · {t(r.time_from)} ← {t(r.time_to)}</>;
+  return <><bdi dir="ltr">{r.date_from}</bdi> · {t(r.time_from)} {tr("w18.arrow")} {t(r.time_to)}</>;
 }
 export function PermCard({ r, onDecide, onCancel, busy }: { r: PermRow; onDecide?: (d: "approve" | "reject") => void; onCancel?: () => void; busy?: boolean }) {
-  const tr = useT();
+  const tr = useTr();
   return (
     <div className="rounded-xl border bg-card p-3 text-sm">
       <span className="flex flex-wrap items-center gap-2"><b className="flex-1">{r.kind_label}{onDecide && <span className="font-normal text-muted-foreground"> — {r.employee}</span>}</b>
@@ -87,7 +87,7 @@ export function PermCard({ r, onDecide, onCancel, busy }: { r: PermRow; onDecide
 }
 
 export function MyPermissions({ org }: { org: string }) {
-  const tr = useT();
+  const tr = useTr();
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ["hr-pm-my", org], queryFn: () => rpc<{ active: boolean; items: PermRow[] }>("hr_perm_my", { _org: org }) });
   const blank = { kind: "late_arrival", date_from: "", date_to: "", time_from: "", time_to: "", reason: "" };
@@ -128,7 +128,7 @@ export function MyPermissions({ org }: { org: string }) {
 }
 
 export function PermQueue({ org, team }: { org: string; team?: boolean }) {
-  const tr = useT();
+  const tr = useTr();
   const qc = useQueryClient();
   const [status, setStatus] = useState(team ? "" : "pending_hr");
   const [kind, setKind] = useState("");
@@ -169,7 +169,7 @@ const B_STATUS: Record<string, string> = lz({ draft: "p10.100", approved: "p10.1
 const num = (v: unknown) => typeof v === "number" ? v : String(v ?? "").replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).replace(/[,\s]/g, "");
 
 export function OpeningBalances({ org, kind }: { org: string; kind: "leave" | "advance" }) {
-  const tr = useT();
+  const tr = useTr();
   const qc = useQueryClient();
   const file = useRef<HTMLInputElement>(null);
   const [rows, setRows] = useState<Record<string, unknown>[] | null>(null);

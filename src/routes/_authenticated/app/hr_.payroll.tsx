@@ -16,7 +16,7 @@ import { exportPdf, exportXlsx } from "@/lib/export";
 import { rpc } from "@/components/hr/shared";
 import { PayPolicies, TOPIC_L, policySummary, type Pol, type Topic } from "@/components/hr/pay-policies";
 import { ADV_STATUS, AdvanceCard, CAT_L, DEC_STATUS, KIND_L, PAY_STATUS, POST_STATUS, Pill, RUN_STATUS, SRC_L, mon, nextMonth, sar, thisMonth, type Advance, type PayItem } from "@/components/hr/money";
-import { tr, useT } from "@/i18n";
+import { tr, useTr } from "@/i18n/ws18";
 import { lz } from "@/i18n/ws18";
 
 type Caps = { enabled: boolean; owner: boolean; link: boolean; money: Record<"view" | "draft" | "approve" | "items" | "export", boolean>; pay: Record<"view" | "prepare" | "finance_review" | "approve" | "post" | "pay" | "export", boolean> };
@@ -44,7 +44,7 @@ export const Route = createFileRoute("/_authenticated/app/hr_/payroll")({
 const EV: Record<string, string> = lz({ create: "pay.78", prepare: "pay.79", submit: "pay.20", review: "pay.80", return: "pay.23", approve: "pay.81", publish: "pay.24", post: "pay.82", pay: "pay.83", "resolve:exclude": "pay.84", "resolve:confirm": "pay.85", "resolve:clear": "pay.86" });
 
 function Page() {
-  const tr = useT();
+  const tr = useTr();
   const { active } = useSession();
   const org = active?.orgId ?? null;
   const caps = useQuery({ queryKey: ["hr-money-caps", org], enabled: !!org, queryFn: () => rpc<Caps>("hr_money_caps", { _org: org }) });
@@ -61,7 +61,7 @@ function Page() {
 }
 
 function Workspace({ org, k }: { org: string; k: Caps }) {
-  const tr = useT();
+  const tr = useTr();
   const s = Route.useSearch();
   const nav = useNavigate({ from: "/app/hr/payroll" });
   const tabs = ([["runs", tr("pay.89"), k.pay.view], ["decisions", tr("pay.90"), k.money.view], ["advances", tr("pay.91"), k.money.view], ["settings", tr("pay.92"), true]] as const).filter((t) => t[2]);
@@ -82,7 +82,7 @@ function Workspace({ org, k }: { org: string; k: Caps }) {
 
 const runTone = (s: string) => (s === "approved" ? "ok" : s === "finance_review" ? "wait" : "muted") as "ok" | "wait" | "muted";
 function States({ r }: { r: Run }) {
-  const tr = useT();
+  const tr = useTr();
   return <div className="flex flex-wrap gap-1">
     <Pill tone={runTone(r.status)}>{tr("pay.4", { p: RUN_STATUS[r.status], p2: r.status === "finance_review" && r.reviewed_version ? tr("pay.94") : "" })}</Pill>
     <Pill tone={r.posting_status === "posted" ? "ok" : "wait"}>{tr("pay.5", { p: POST_STATUS[r.posting_status] })}</Pill>
@@ -91,7 +91,7 @@ function States({ r }: { r: Run }) {
 }
 
 function Runs({ org, k, open, onOpen }: { org: string; k: Caps; open?: string | undefined; onOpen: (id: string | null) => void }) {
-  const tr = useT();
+  const tr = useTr();
   const qc = useQueryClient();
   const [month, setMonth] = useState(thisMonth());
   const list = useQuery({ queryKey: ["hr-runs", org], queryFn: () => rpc<Run[]>("hr_pay_runs", { _org: org }) });
@@ -126,7 +126,7 @@ function Runs({ org, k, open, onOpen }: { org: string; k: Caps; open?: string | 
 }
 
 function RunPanel({ id, k, onClose }: { id: string; k: Caps; onClose: () => void }) {
-  const tr = useT();
+  const tr = useTr();
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ["hr-run", id], queryFn: () => rpc<RunD>("hr_pay_run_get", { _id: id }) });
   const [openLine, setOpenLine] = useState<string | null>(null);
@@ -224,7 +224,7 @@ function useEmps(org: string) { return useQuery({ queryKey: ["hr-money-people", 
 function useSetup(org: string) { return useQuery({ queryKey: ["hr-pay-setup", org], queryFn: () => rpc<Setup>("hr_pay_setup", { _org: org }) }); }
 
 function Decisions({ org, k }: { org: string; k: Caps }) {
-  const tr = useT();
+  const tr = useTr();
   const qc = useQueryClient();
   const [st, setSt] = useState("");
   const list = useQuery({ queryKey: ["hr-decs", org, st], queryFn: () => rpc<Dec[]>("hr_decision_list", { _org: org, _f: st ? { status: st } : {} }) });
@@ -267,7 +267,7 @@ function Decisions({ org, k }: { org: string; k: Caps }) {
 }
 
 function Advances({ org, k }: { org: string; k: Caps }) {
-  const tr = useT();
+  const tr = useTr();
   const qc = useQueryClient();
   const [st, setSt] = useState("");
   const list = useQuery({ queryKey: ["hr-advs", org, st], queryFn: () => rpc<Advance[]>("hr_advance_list", { _org: org, _f: st ? { status: st } : {} }) });
@@ -313,7 +313,7 @@ function Advances({ org, k }: { org: string; k: Caps }) {
 }
 
 function Settings({ org }: { org: string }) {
-  const tr = useT();
+  const tr = useTr();
   const qc = useQueryClient();
   const q = useSetup(org);
   const [name, setName] = useState(""); const [kind, setKind] = useState("earning");

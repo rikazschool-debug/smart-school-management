@@ -1,4 +1,5 @@
-import { tr, localeOf } from "@/i18n";
+import { localeOf } from "@/i18n";
+import { tr } from "@/i18n/ws18";
 import { lz } from "@/i18n/ws18";
 // HR contracts types/labels. The server (hr_contract_*) decides scope and strips compensation for people without comp_view.
 export type CompLine = { kind: "basic" | "allowance" | "benefit"; label: string; amount: string; currency: string; period: "monthly" | "annual" | "one_time" };

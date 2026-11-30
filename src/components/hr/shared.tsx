@@ -2,7 +2,7 @@ import { ROLE_LABELS, type Role } from "@/lib/roles";
 // HR shared hooks/types. All reads/writes go through hr_* RPCs; the server decides scope and which fields are sent.
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { tr } from "@/i18n";
+import { tr } from "@/i18n/ws18";
 import { lz } from "@/i18n/ws18";
 
 export type HrCaps = { view: boolean; sensitive: boolean; create: boolean; edit: boolean; export: boolean; print?: boolean };

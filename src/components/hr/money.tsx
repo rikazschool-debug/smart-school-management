@@ -30,7 +30,8 @@ export const sar = (n: number | string | null | undefined, cur = "SAR") => tr("m
 export const CAT_L: Record<string, string> = lz({ general: "mon.53", bonus: "mon.54", penalty: "mon.55", promotion: "mon.56", comp_change: "mon.57", overtime: "mon.58", settlement: "mon.59" });
 export { AR_MONTHS, mon, thisMonth, nextMonth } from "@/lib/month";
 import { mon, nextMonth } from "@/lib/month";
-import { tr, useT, localeOf } from "@/i18n";
+import { localeOf } from "@/i18n";
+import { tr, useTr } from "@/i18n/ws18";
 import { lz } from "@/i18n/ws18";
 
 export function Pill({ tone, children }: { tone: "ok" | "wait" | "bad" | "muted"; children: React.ReactNode }) {
@@ -40,7 +41,7 @@ export function Pill({ tone, children }: { tone: "ok" | "wait" | "bad" | "muted"
 export const advTone = (s: string) => (s === "approved" || s === "closed" ? "ok" : s === "requested" ? "wait" : s === "rejected" ? "bad" : "muted") as "ok" | "wait" | "bad" | "muted";
 
 export function AdvanceCard({ a, self, onAct }: { a: Advance; self?: boolean; onAct?: ((action: string) => void) | undefined }) {
-  const tr = useT();
+  const tr = useTr();
   return (
     <div className="space-y-2 rounded-xl border bg-card p-3 text-sm">
       <div className="flex flex-wrap items-center gap-2">
@@ -73,7 +74,7 @@ export async function slipPdf(org: string, s: { month: string; employee: string;
 type Mine = { has_file: boolean; active: boolean; advances: Advance[]; custodies: Custody[]; payslips: Slip[] };
 /** «مالياتي»: the signed-in employee's own advances, installments, custodies and published payslips only. */
 export function MyMoney({ org }: { org: string }) {
-  const tr = useT();
+  const tr = useTr();
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ["hr-my-money", org], queryFn: () => rpc<Mine>("hr_my_money", { _org: org }) });
   const [form, setForm] = useState<{ amount: string; installments: string; start_month: string; reason: string } | null>(null);
@@ -121,7 +122,7 @@ export function MyMoney({ org }: { org: string }) {
 
 type SlipD = { id: string; month: string; employee: string; employee_no: string; job_title: string | null; org: string; items: PayItem[]; gross: number; deductions: number; net: number; currency: string | null; payment_status: string; payment_ref: string | null };
 function SlipPanel({ id, onClose }: { id: string; onClose: () => void }) {
-  const tr = useT();
+  const tr = useTr();
   const q = useQuery({ queryKey: ["hr-slip", id], queryFn: () => rpc<SlipD>("hr_my_payslip", { _id: id }) });
   if (q.isLoading) return <LoadingState />;
   if (q.error) return <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />;

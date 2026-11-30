@@ -15,7 +15,7 @@ import { exportXlsx } from "@/lib/export";
 import { rpc } from "@/components/hr/shared";
 import { Pill } from "@/components/hr/money";
 import { Extensions, today, useExt, usePeople, type Ext } from "@/components/hr/extensions";
-import { tr, useT } from "@/i18n";
+import { tr, useTr } from "@/i18n/ws18";
 import { lz } from "@/i18n/ws18";
 
 export const Route = createFileRoute("/_authenticated/app/hr_/housing")({
@@ -31,7 +31,7 @@ export const KIND: Record<string, string> = lz({ building: "hou.26", apartment: 
 const END: Record<string, string> = lz({ vacated: "hou.16", moved: "hou.30" });
 
 function Page() {
-  const tr = useT();
+  const tr = useTr();
   const { active } = useSession();
   const org = active?.orgId ?? null;
   const q = useExt(org);
@@ -51,7 +51,7 @@ function Page() {
 }
 
 function Workspace({ org, d }: { org: string; d: Ext }) {
-  const tr = useT();
+  const tr = useTr();
   const qc = useQueryClient();
   const [tab, setTab] = useState<"units" | "history">("units");
   const lq = useQuery({ queryKey: ["hr-hs", org], queryFn: () => rpc<Prop[]>("hr_hs_list", { _org: org }) });
@@ -88,7 +88,7 @@ function Workspace({ org, d }: { org: string; d: Ext }) {
 }
 
 function PropertyCard({ p, props, done }: { p: Prop; props: Prop[]; done: (m: string) => void }) {
-  const tr = useT();
+  const tr = useTr();
   const [nu, setNu] = useState<{ label: string; capacity: string } | null>(null);
   const [assign, setAssign] = useState<{ unit: string; emp: string; start: string } | null>(null);
   const people = usePeople(assign ? p.school_id : "", "housing");
@@ -144,7 +144,7 @@ function PropertyCard({ p, props, done }: { p: Prop; props: Prop[]; done: (m: st
 }
 
 function History({ org, canExport }: { org: string; canExport: boolean }) {
-  const tr = useT();
+  const tr = useTr();
   const [f, setF] = useState({ state: "", from: "", to: "" });
   const q = useQuery({ queryKey: ["hr-hs-hist", org, f], queryFn: () => rpc<Hist[]>("hr_hs_history", { _org: org, _f: f }) });
   const rows = q.data ?? [];
@@ -159,7 +159,7 @@ function History({ org, canExport }: { org: string; canExport: boolean }) {
       </div>
       {q.isLoading ? <LoadingState rows={2} /> : q.error ? <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} /> : rows.length === 0 ? <EmptyState title={tr("hou.71")} /> : (
         <ul className="space-y-1.5">{rows.map((r) => <li key={r.id} className="rounded-lg border bg-card p-2 text-sm">
-          <span className="font-semibold">{r.employee}</span> <span className="text-xs text-muted-foreground">· {r.property} / {r.unit} · {r.start_date} ← {r.end_date ?? tr("hou.22")}{r.end_kind ? ` · ${END[r.end_kind]}: ${r.end_reason}` : ""}</span>
+          <span className="font-semibold">{r.employee}</span> <span className="text-xs text-muted-foreground">· {r.property} / {r.unit} · {r.start_date} {tr("w18.arrow")} {r.end_date ?? tr("hou.22")}{r.end_kind ? ` · ${END[r.end_kind]}: ${r.end_reason}` : ""}</span>
         </li>)}</ul>)}
     </div>
   );

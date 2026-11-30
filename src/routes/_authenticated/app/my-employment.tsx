@@ -19,7 +19,7 @@ import { C_STATUS, type CDetail, type CVersion } from "@/components/hr/contracts
 import { EmptyState, ErrorState, LoadingState, PageHeader, Section } from "@/components/states";
 import { arabicError, useSession } from "@/lib/session";
 import { GENDER, STATUS, rpc, type HrAssign, type HrEmp } from "@/components/hr/shared";
-import { tr, useT } from "@/i18n";
+import { tr, useTr } from "@/i18n/ws18";
 
 export const Route = createFileRoute("/_authenticated/app/my-employment")({
   validateSearch: (s: Record<string, unknown>): { tab?: string } => (typeof s["tab"] === "string" ? { tab: s["tab"] as string } : {}),
@@ -33,7 +33,7 @@ type TeamRow = { id: string; employee_no: string; full_name: string; job_title: 
 const tabs = () => [["me", tr("emp.11")], ["contracts", tr("emp.12")], ["docs", tr("emp.13")], ["letters", tr("emp.14")], ["leave", tr("emp.15")], ["permissions", tr("emp.16")], ["attendance", tr("emp.17")], ["money", tr("emp.18")], ["performance", tr("emp.19")], ["insurance", tr("emp.20")], ["housing", tr("emp.21")]] as const;
 
 function Page() {
-  const tr = useT();
+  const tr = useTr();
   const { active } = useSession();
   const tab = Route.useSearch().tab ?? "me";
   const org = active?.orgId ?? null;
@@ -77,7 +77,7 @@ function Page() {
 
 type MyDocs = { employee: boolean; employee_id?: string; documents?: DocRow[]; missing?: { type_id: string; type: string; employee_upload: boolean; needs_number: boolean; needs_expiry: boolean }[]; types?: DocType[] };
 function MyDocuments({ org }: { org: string }) {
-  const tr = useT();
+  const tr = useTr();
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ["hr-my-docs", org], queryFn: () => rpc<MyDocs>("hr_my_documents", { _org: org }) });
   const [open, setOpen] = useState<string | null>(null);
@@ -113,7 +113,7 @@ function MyDocuments({ org }: { org: string }) {
 }
 
 function MyContracts({ org, empty }: { org: string; empty?: boolean }) {
-  const tr = useT();
+  const tr = useTr();
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ["hr-my-contracts", org], queryFn: () => rpc<CDetail[]>("hr_my_contracts", { _org: org }) });
   const ack = useMutation({
@@ -153,7 +153,7 @@ function MyContracts({ org, empty }: { org: string; empty?: boolean }) {
 }
 
 function MyFile({ d }: { d: { employee: HrEmp; assignments: HrAssign[] } }) {
-  const tr = useT();
+  const tr = useTr();
   const e = d.employee;
   const row = (k: string, v: React.ReactNode) => <div className="rounded-lg bg-secondary/40 p-3"><dt className="text-xs text-muted-foreground">{k}</dt><dd className="font-medium">{v || "—"}</dd></div>;
   return (
@@ -170,7 +170,7 @@ function MyFile({ d }: { d: { employee: HrEmp; assignments: HrAssign[] } }) {
             <li key={a.id} className={"rounded-lg border bg-card p-3 text-sm " + (a.active ? "" : "opacity-70")}>
               <span className="block font-semibold">{a.school}{!a.active && tr("emp.57")}</span>
               <span className="block text-xs text-muted-foreground">{[a.job_title, a.department, a.manager && tr("emp.58", { manager: a.manager })].filter(Boolean).join(" · ")}</span>
-              <span className="block text-xs text-muted-foreground"><bdi dir="ltr">{a.start_date}</bdi> ← {a.end_date ? <bdi dir="ltr">{a.end_date}</bdi> : tr("emp.59")}</span>
+              <span className="block text-xs text-muted-foreground"><bdi dir="ltr">{a.start_date}</bdi> {tr("w18.arrow")} {a.end_date ? <bdi dir="ltr">{a.end_date}</bdi> : tr("emp.59")}</span>
             </li>
           ))}
         </ul>

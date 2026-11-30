@@ -11,7 +11,7 @@ import { db } from "@/components/crud-page";
 import { selectCls } from "@/components/ui/native-select";
 import { arabicError } from "@/lib/session";
 import { ctHeaderMap, CT_KEYS, type CtKey } from "@/lib/contract-match";
-import { tr, useT } from "@/i18n";
+import { tr, useTr } from "@/i18n/ws18";
 import { lz } from "@/i18n/ws18";
 
 type Side = { year: string | null; status: string | null; type: string | null };
@@ -29,7 +29,7 @@ async function sha(s: string) {
 }
 
 export function ContractMatch({ schoolId }: { schoolId: string }) {
-  const tr = useT();
+  const tr = useTr();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [year, setYear] = useState("");

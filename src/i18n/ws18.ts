@@ -1,10 +1,12 @@
-import { registerDict, translate } from "./core";
+import { registerDict, translate, type Params } from "./core";
+import { useT, tr as trBase } from "./index";
 
 /**
  * ws/18: HR web batch (contracts, housing, insurance, payroll, performance, recruitment,
  * my-employment, team-leave and the HR components). Keys are file-prefixed (ctr, hou, ins, pay, prf, rec, emp, tl, cs, mon, p10, p8, pp, pd, pf, sh, vc, cm).
  */
 const ar: Record<string, string> = {
+  "w18.arrow": "←",
   "ctr.1": "كل المدارس",
   "ctr.2": "كل الحالات",
   "ctr.3": "كل الأنواع",
@@ -1388,6 +1390,7 @@ const ar: Record<string, string> = {
 };
 
 const en: Record<string, string> = {
+  "w18.arrow": "→",
   "ctr.1": "All schools",
   "ctr.2": "All statuses",
   "ctr.3": "All types",
@@ -2784,4 +2787,18 @@ export function lz<T extends Record<string, string>>(o: T): T {
       return typeof k === "string" && typeof v === "string" ? translate(v) : v;
     },
   });
+}
+
+type Loose = Record<string, unknown>;
+const norm = (p?: Loose): Params | undefined => {
+  if (!p) return undefined;
+  const o: Params = {};
+  for (const k of Object.keys(p)) { const v = p[k]; o[k] = typeof v === "string" || typeof v === "number" ? v : v == null ? "—" : String(v); }
+  return o;
+};
+/** Same as tr()/useT() but accepts nullable values (shown as an em dash). */
+export const tr = (key: string, params?: Loose) => trBase(key, norm(params));
+export function useTr() {
+  const t = useT();
+  return (key: string, params?: Loose) => t(key, norm(params));
 }

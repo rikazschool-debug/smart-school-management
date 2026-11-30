@@ -15,7 +15,7 @@ import { exportXlsx } from "@/lib/export";
 import { rpc } from "@/components/hr/shared";
 import { Pill, sar } from "@/components/hr/money";
 import { Extensions, today, useExt, usePeople, type Ext } from "@/components/hr/extensions";
-import { tr, useT } from "@/i18n";
+import { tr, useTr } from "@/i18n/ws18";
 import { lz } from "@/i18n/ws18";
 
 export const Route = createFileRoute("/_authenticated/app/hr_/insurance")({
@@ -32,7 +32,7 @@ export const REL: Record<string, string> = lz({ spouse: "ins.46", son: "ins.47",
 const tone = (s: string) => (s === "active" ? "ok" : s === "expiring" || s === "pending" ? "wait" : "muted") as "ok" | "wait" | "muted";
 
 function Page() {
-  const tr = useT();
+  const tr = useTr();
   const { active } = useSession();
   const org = active?.orgId ?? null;
   const q = useExt(org);
@@ -52,7 +52,7 @@ function Page() {
 }
 
 function Workspace({ org, d }: { org: string; d: Ext }) {
-  const tr = useT();
+  const tr = useTr();
   const qc = useQueryClient();
   const ov = useQuery({ queryKey: ["hr-in-ov", org], queryFn: () => rpc<Ov>("hr_in_overview", { _org: org }) });
   const [pol, setPol] = useState<string>("");
@@ -97,7 +97,7 @@ function Workspace({ org, d }: { org: string; d: Ext }) {
         {o.policies.length === 0 ? <EmptyState title={tr("ins.70")} hint={o.can_org ? tr("ins.71") : tr("ins.72")} /> : (
           <ul className="grid gap-2 md:grid-cols-2">{o.policies.map((p) => <li key={p.id} className={"space-y-1 rounded-xl border bg-card p-3 text-sm " + (pol === p.id ? "border-primary" : "")}>
             <div className="flex flex-wrap items-center gap-2"><button type="button" className="flex-1 text-start font-bold" aria-expanded={pol === p.id} onClick={() => setPol(pol === p.id ? "" : p.id)}>{p.company} — <bdi dir="ltr">{p.policy_no}</bdi></button><Pill tone={tone(p.state)}>{IN_ST[p.state] ?? p.state}</Pill></div>
-            <p className="text-xs text-muted-foreground">{p.start_date} ← {p.end_date} · {p.members} {tr("ins.40")} {p.classes.map((c) => c.name).join(tr("ins.73"))}{p.renewal_of ? tr("ins.74", { renewal_of: p.renewal_of }) : ""}{p.renewed ? tr("ins.75") : ""}</p>
+            <p className="text-xs text-muted-foreground">{p.start_date} {tr("w18.arrow")} {p.end_date} · {p.members} {tr("ins.40")} {p.classes.map((c) => c.name).join(tr("ins.73"))}{p.renewal_of ? tr("ins.74", { renewal_of: p.renewal_of }) : ""}{p.renewed ? tr("ins.75") : ""}</p>
             {o.can_org && !p.renewed && p.state !== "pending" && rn?.policy !== p.id && <Button size="sm" variant="outline" onClick={() => setRn({ policy: p.id, policy_no: "", start_date: p.end_date, end_date: "", carry: true })}>{tr("ins.18")}</Button>}
             {rn?.policy === p.id && <form aria-label={tr("ins.76")} className="grid gap-2 sm:grid-cols-3" onSubmit={(e) => { e.preventDefault(); if (!renew.isPending) renew.mutate(); }}>
               <Input aria-label={tr("ins.77")} placeholder={tr("ins.77")} dir="ltr" value={rn.policy_no} onChange={(e) => setRn({ ...rn, policy_no: e.target.value })} />
@@ -114,7 +114,7 @@ function Workspace({ org, d }: { org: string; d: Ext }) {
 }
 
 function Members({ org, d, policy, policies }: { org: string; d: Ext; policy: Pol | null; policies: Pol[] }) {
-  const tr = useT();
+  const tr = useTr();
   const qc = useQueryClient();
   const [st, setSt] = useState("");
   const q = useQuery({ queryKey: ["hr-in-mem", org, policy?.id ?? "", st], queryFn: () => rpc<Member[]>("hr_in_members", { _org: org, _f: { policy: policy?.id ?? "", status: st } }) });
@@ -157,7 +157,7 @@ function Members({ org, d, policy, policies }: { org: string; d: Ext; policy: Po
       {q.isLoading ? <LoadingState rows={2} /> : q.error ? <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} /> : rows.length === 0 ? <EmptyState title={tr("ins.99")} /> : (
         <ul className="space-y-1.5">{rows.map((r) => <li key={r.id} className="rounded-lg border bg-card p-2 text-sm">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="flex-1"><b>{r.kind === "employee" ? r.employee : `${r.dep_name} (${REL[r.dep_relation ?? ""] ?? ""} — ${r.employee})`}</b> <span className="text-xs text-muted-foreground">· {r.class} · {r.start_date} ← {r.end_date}{r.member_no ? <> {tr("ins.35")} <bdi dir="ltr">{r.member_no}</bdi></> : null}{r.dep_national_id ? <> {tr("ins.36")} <bdi dir="ltr">{r.dep_national_id}</bdi></> : null}{r.end_reason ? ` · ${r.end_reason}` : ""}</span></span>
+            <span className="flex-1"><b>{r.kind === "employee" ? r.employee : `${r.dep_name} (${REL[r.dep_relation ?? ""] ?? ""} — ${r.employee})`}</b> <span className="text-xs text-muted-foreground">· {r.class} · {r.start_date} {tr("w18.arrow")} {r.end_date}{r.member_no ? <> {tr("ins.35")} <bdi dir="ltr">{r.member_no}</bdi></> : null}{r.dep_national_id ? <> {tr("ins.36")} <bdi dir="ltr">{r.dep_national_id}</bdi></> : null}{r.end_reason ? ` · ${r.end_reason}` : ""}</span></span>
             <Pill tone={tone(r.status)}>{IN_ST[r.status] ?? r.status}</Pill>
             {d.insurance.manage && r.status !== "ended" && !r.end_reason && end?.id !== r.id && <Button size="sm" variant="ghost" onClick={() => setEnd({ id: r.id, date: today(), reason: "" })}>{tr("ins.37")}</Button>}
           </div>

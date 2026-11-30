@@ -12,7 +12,7 @@ import { ask, askText } from "@/components/confirm";
 import { arabicError } from "@/lib/session";
 import { rpc } from "@/components/hr/shared";
 import { Pill, mon, nextMonth } from "@/components/hr/money";
-import { tr, useT } from "@/i18n";
+import { tr, useTr } from "@/i18n/ws18";
 import { lz } from "@/i18n/ws18";
 
 export type Topic = "proration" | "gosi" | "overtime" | "eos" | "unpaid_leave";
@@ -41,7 +41,7 @@ export function policySummary(t: Topic, p: Pol, leaveTypes: { id: string; name: 
 }
 
 export function PayPolicies({ org }: { org: string }) {
-  const tr = useT();
+  const tr = useTr();
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ["hr-pay-policies", org], queryFn: () => rpc<List>("hr_pay_policies_list", { _org: org }) });
   const [edit, setEdit] = useState<{ topic: Topic; status: "set" | "not_applicable"; effective_from: string; reason: string; params: Record<string, any> } | null>(null);

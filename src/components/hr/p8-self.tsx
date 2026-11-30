@@ -7,14 +7,15 @@ import { EmptyState, ErrorState, LoadingState, Section } from "@/components/stat
 import { arabicError } from "@/lib/session";
 import { rpc } from "@/components/hr/shared";
 import { Pill, sar } from "@/components/hr/money";
-import { tr, useT, localeOf } from "@/i18n";
+import { localeOf } from "@/i18n";
+import { tr, useTr } from "@/i18n/ws18";
 import { lz } from "@/i18n/ws18";
 
 const REL: Record<string, string> = lz({ spouse: "p8.13", son: "p8.14", daughter: "p8.15", father: "p8.16", mother: "p8.17", other: "p8.18" });
 const IN_ST: Record<string, string> = lz({ active: "p8.19", expiring: "p8.20", pending: "p8.21", expired: "p8.22", ended: "p8.23" });
 
 export function MyHousing({ org }: { org: string }) {
-  const tr = useT();
+  const tr = useTr();
   const q = useQuery({ queryKey: ["hr-hs-my", org], refetchInterval: 30_000, queryFn: () => rpc<{ enabled: boolean; stays: { property: string; address: string | null; unit: string; start_date: string; end_date: string | null; end_kind: string | null }[] }>("hr_hs_my", { _org: org }) });
   if (q.isLoading) return <LoadingState rows={2} />;
   if (q.error) return <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />;
@@ -31,7 +32,7 @@ export function MyHousing({ org }: { org: string }) {
 }
 
 export function MyInsurance({ org }: { org: string }) {
-  const tr = useT();
+  const tr = useTr();
   const q = useQuery({ queryKey: ["hr-in-my", org], refetchInterval: 30_000, queryFn: () => rpc<{ enabled: boolean; items: { id: string; kind: string; dep_name: string | null; dep_relation: string | null; dep_national_id: string | null; company: string; policy_no: string; class: string; coverage: string | null; annual_limit: number | null; start_date: string; end_date: string; status: string; member_no: string | null }[] }>("hr_in_my", { _org: org }) });
   if (q.isLoading) return <LoadingState rows={2} />;
   if (q.error) return <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />;
@@ -41,7 +42,7 @@ export function MyInsurance({ org }: { org: string }) {
   return (
     <Section title={tr("p8.34")} desc={tr("p8.35")}>
       <ul className="space-y-2">{d.items.map((m) => <li key={m.id} className="flex flex-wrap items-center gap-2 rounded-xl border bg-card p-3 text-sm">
-        <span className="flex-1"><b>{m.kind === "employee" ? tr("p8.36") : `${m.dep_name} (${REL[m.dep_relation ?? ""] ?? ""})`}</b> {tr("p8.2", { company: m.company, class: m.class })}<span className="block text-xs text-muted-foreground">{m.coverage ?? ""}{m.annual_limit ? tr("p8.37", { p: sar(m.annual_limit) }) : ""} · {m.start_date} ← {m.end_date}{m.member_no ? <> {tr("p8.3")} <bdi dir="ltr">{m.member_no}</bdi></> : null}</span></span>
+        <span className="flex-1"><b>{m.kind === "employee" ? tr("p8.36") : `${m.dep_name} (${REL[m.dep_relation ?? ""] ?? ""})`}</b> {tr("p8.2", { company: m.company, class: m.class })}<span className="block text-xs text-muted-foreground">{m.coverage ?? ""}{m.annual_limit ? tr("p8.37", { p: sar(m.annual_limit) }) : ""} · {m.start_date} {tr("w18.arrow")} {m.end_date}{m.member_no ? <> {tr("p8.3")} <bdi dir="ltr">{m.member_no}</bdi></> : null}</span></span>
         <Pill tone={m.status === "active" ? "ok" : m.status === "ended" || m.status === "expired" ? "muted" : "wait"}>{IN_ST[m.status] ?? m.status}</Pill></li>)}</ul>
     </Section>
   );
@@ -49,7 +50,7 @@ export function MyInsurance({ org }: { org: string }) {
 
 type Mine = { id: string; cycle: string; period_start: string; period_end: string; criteria: { key: string; label: string; weight: number; max: number }[]; scores: Record<string, number> | null; total: number | null; comments: string | null; published_at: string; status: string; objection: string | null; resolution: string | null; resolution_note: string | null; final_total: number | null };
 export function MyPerformance({ org }: { org: string }) {
-  const tr = useT();
+  const tr = useTr();
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ["hr-pf-my", org], refetchInterval: 30_000, queryFn: () => rpc<{ enabled: boolean; items: Mine[] }>("hr_pf_my", { _org: org }) });
   const [obj, setObj] = useState<{ id: string; text: string } | null>(null);

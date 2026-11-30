@@ -6,7 +6,7 @@ import { rpc } from "@/components/hr/shared";
 import { LeaveCard, LeavePanel, type LeaveRow } from "@/components/hr/leave";
 import { TeamAttendance } from "@/components/hr/attendance";
 import { PermQueue } from "@/components/hr/p10";
-import { tr, useT } from "@/i18n";
+import { tr, useTr } from "@/i18n/ws18";
 
 export const Route = createFileRoute("/_authenticated/app/team-leave")({
   validateSearch: (s: Record<string, unknown>): { r?: string } => (typeof s["r"] === "string" ? { r: s["r"] as string } : {}),
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/_authenticated/app/team-leave")({
 });
 
 function Page() {
-  const tr = useT();
+  const tr = useTr();
   const { active } = useSession();
   const org = active?.orgId ?? null;
   const { r } = Route.useSearch();

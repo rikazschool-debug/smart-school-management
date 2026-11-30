@@ -7,7 +7,8 @@ import { selectCls } from "@/components/ui/native-select";
 import { arabicError } from "@/lib/session";
 import { exportPdf, exportXlsx, printReport } from "@/lib/export";
 import { cn } from "@/lib/utils";
-import { tr, useT, localeOf } from "@/i18n";
+import { localeOf } from "@/i18n";
+import { tr, useTr } from "@/i18n/ws18";
 import { lz } from "@/i18n/ws18";
 
 export type PdHourRow = { school_id: string; school: string; user_id: string; name: string; program_id: string; program: string; mode: string; session_id: string; starts_at: string; ends_at: string; hours: number };
@@ -29,7 +30,7 @@ export function pdTotals(rows: PdHourRow[]) {
 
 /** HR view of verified professional development hours (attended sessions only, no supervisory notes). Does not replace HR training. */
 export function PdHours({ org }: { org: string }) {
-  const tr = useT();
+  const tr = useTr();
   const t = new Date(); const y = t.getMonth() >= 7 ? t.getFullYear() : t.getFullYear() - 1;
   const [from, setFrom] = useState(`${y}-08-01`); const [to, setTo] = useState(day(t.toISOString()));
   const [school, setSchool] = useState(""); const [prog, setProg] = useState(""); const [q, setQ] = useState(""); const [view, setView] = useState<"sum" | "rows">("sum");

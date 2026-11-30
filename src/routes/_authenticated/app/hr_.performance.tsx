@@ -16,7 +16,8 @@ import { exportXlsx } from "@/lib/export";
 import { rpc } from "@/components/hr/shared";
 import { Pill } from "@/components/hr/money";
 import { Extensions, useExt, usePeople, type Ext } from "@/components/hr/extensions";
-import { tr, useT, localeOf } from "@/i18n";
+import { localeOf } from "@/i18n";
+import { tr, useTr } from "@/i18n/ws18";
 import { lz } from "@/i18n/ws18";
 
 export const Route = createFileRoute("/_authenticated/app/hr_/performance")({
@@ -35,7 +36,7 @@ const CAT: Record<string, string> = lz({ teacher: "prf.58", admin: "prf.59", sup
 const ACT: Record<string, string> = lz({ assign: "prf.62", save: "prf.31", submit: "prf.32", return: "prf.63", review_ok: "prf.42", publish: "prf.64", ack: "prf.65", object: "prf.66", amend: "prf.67", uphold: "prf.46" });
 
 function Page() {
-  const tr = useT();
+  const tr = useTr();
   const { active } = useSession();
   const org = active?.orgId ?? null;
   const q = useExt(org);
@@ -56,7 +57,7 @@ function Page() {
 }
 
 function Workspace({ org, d }: { org: string; d: Ext }) {
-  const tr = useT();
+  const tr = useTr();
   const sq = useQuery({ queryKey: ["hr-pf-setup", org], queryFn: () => rpc<Setup>("hr_pf_setup", { _org: org }) });
   const [tab, setTab] = useState<"reviews" | "setup">("reviews");
   if (sq.isLoading) return <LoadingState />;
@@ -73,7 +74,7 @@ function Workspace({ org, d }: { org: string; d: Ext }) {
 }
 
 function SetupPanel({ org, s }: { org: string; s: Setup }) {
-  const tr = useT();
+  const tr = useTr();
   const qc = useQueryClient();
   const blank = () => ({ id: "", name: "", category: "teacher", criteria: [{ key: "c1", label: "", weight: "50", max: "5" }, { key: "c2", label: "", weight: "50", max: "5" }] });
   const [f, setF] = useState<{ id: string; name: string; category: string; criteria: { key: string; label: string; weight: string; max: string }[] } | null>(null);
@@ -110,14 +111,14 @@ function SetupPanel({ org, s }: { org: string; s: Setup }) {
           <div><Label htmlFor="c-e">{tr("prf.13")}</Label><Input id="c-e" type="date" value={c.period_end} onChange={(e) => setC({ ...c, period_end: e.target.value })} /></div>
           <Button type="submit" disabled={saveC.isPending}>{tr("prf.6")}</Button><Button type="button" variant="ghost" onClick={() => setC(null)}>{tr("prf.7")}</Button>
         </form>}
-        {s.cycles.length === 0 ? <EmptyState title={tr("prf.89")} /> : <ul className="space-y-1">{s.cycles.map((x) => <li key={x.id} className="rounded-lg border bg-card p-2 text-sm"><b>{x.name}</b> <span className="text-xs text-muted-foreground">· {x.period_start} ← {x.period_end} · {x.status === "open" ? tr("prf.90") : tr("prf.91")}</span></li>)}</ul>}
+        {s.cycles.length === 0 ? <EmptyState title={tr("prf.89")} /> : <ul className="space-y-1">{s.cycles.map((x) => <li key={x.id} className="rounded-lg border bg-card p-2 text-sm"><b>{x.name}</b> <span className="text-xs text-muted-foreground">· {x.period_start} {tr("w18.arrow")} {x.period_end} · {x.status === "open" ? tr("prf.90") : tr("prf.91")}</span></li>)}</ul>}
       </Section>
     </div>
   );
 }
 
 function Reviews({ org, s, d }: { org: string; s: Setup; d: Ext }) {
-  const tr = useT();
+  const tr = useTr();
   const qc = useQueryClient();
   const [f, setF] = useState({ cycle: "", status: "", mine: false });
   const q = useQuery({ queryKey: ["hr-pf-list", org, f], queryFn: () => rpc<Rev[]>("hr_pf_list", { _org: org, _f: f }) });
@@ -158,7 +159,7 @@ function Reviews({ org, s, d }: { org: string; s: Setup; d: Ext }) {
 }
 
 function ReviewDetail({ id, onClose }: { id: string; onClose: () => void }) {
-  const tr = useT();
+  const tr = useTr();
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ["hr-pf", id], queryFn: () => rpc<Rev>("hr_pf_get", { _id: id }) });
   const [form, setForm] = useState<{ scores: Record<string, string>; comments: string; evidence: string[] } | null>(null);

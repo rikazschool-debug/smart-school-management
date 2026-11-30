@@ -18,7 +18,8 @@ import { exportPdf, exportXlsx } from "@/lib/export";
 import { rpc, type HrEmp } from "@/components/hr/shared";
 import { VersionCard } from "@/components/hr/version-card";
 import { COMP_KIND, C_STATUS, EVENT, KIND, PERIOD, V_STATUS, money, type CCaps, type CDetail, type CRow, type CompLine, type CVersion } from "@/components/hr/contracts-shared";
-import { tr, useT, localeOf } from "@/i18n";
+import { localeOf } from "@/i18n";
+import { tr, useTr } from "@/i18n/ws18";
 
 type Search = { c?: string; new?: string; edit?: string; renew?: string; tpl?: string };
 export const Route = createFileRoute("/_authenticated/app/hr_/contracts")({
@@ -34,7 +35,7 @@ export const Route = createFileRoute("/_authenticated/app/hr_/contracts")({
 });
 
 function Page() {
-  const tr = useT();
+  const tr = useTr();
   const { active } = useSession();
   const org = active?.orgId ?? null;
   const caps = useQuery({ queryKey: ["hr-c-caps", org], enabled: !!org, queryFn: () => rpc<CCaps>("hr_contract_caps", { _org: org }) });
@@ -49,7 +50,7 @@ function Page() {
 }
 
 function Workspace({ org, k }: { org: string; k: CCaps }) {
-  const tr = useT();
+  const tr = useTr();
   const s = Route.useSearch();
   const nav = useNavigate({ from: "/app/hr/contracts" });
   const [f, setF] = useState({ q: "", school: "", status: "", kind: "", expiring: "" });
@@ -97,7 +98,7 @@ function Workspace({ org, k }: { org: string; k: CCaps }) {
                     <td className="p-2">{r.employee} <span className="text-xs text-muted-foreground"><bdi dir="ltr">{r.employee_no}</bdi></span></td>
                     <td className="p-2">{r.school}</td><td className="p-2">{KIND[r.kind] ?? r.kind}</td>
                     <td className="p-2"><StatusChips r={r} /></td>
-                    <td className="p-2 text-xs"><bdi dir="ltr">{r.start_date}</bdi> ← {r.end_date ? <bdi dir="ltr">{r.end_date}</bdi> : tr("ctr.83")}</td>
+                    <td className="p-2 text-xs"><bdi dir="ltr">{r.start_date}</bdi> {tr("w18.arrow")} {r.end_date ? <bdi dir="ltr">{r.end_date}</bdi> : tr("ctr.83")}</td>
                     {showPay && <td className="p-2">{r.basic ? <>{money(r.basic)} <span className="text-xs text-muted-foreground">{PERIOD[r.basic.period]}</span></> : "—"}</td>}
                   </tr>
                 ))}
@@ -109,7 +110,7 @@ function Workspace({ org, k }: { org: string; k: CCaps }) {
               <li key={r.id}><button type="button" onClick={() => nav({ search: { c: r.id } })} className="w-full rounded-xl border bg-card p-3 text-start text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 <span className="flex items-start justify-between gap-2"><span className="font-semibold">{r.employee}</span><bdi dir="ltr" className="text-xs text-muted-foreground">{r.contract_no}</bdi></span>
                 <span className="block text-xs text-muted-foreground">{r.school} · {KIND[r.kind] ?? r.kind}</span>
-                <span className="block text-xs text-muted-foreground"><bdi dir="ltr">{r.start_date}</bdi> ← {r.end_date ? <bdi dir="ltr">{r.end_date}</bdi> : tr("ctr.83")}{r.basic ? ` · ${money(r.basic)}` : ""}</span>
+                <span className="block text-xs text-muted-foreground"><bdi dir="ltr">{r.start_date}</bdi> {tr("w18.arrow")} {r.end_date ? <bdi dir="ltr">{r.end_date}</bdi> : tr("ctr.83")}{r.basic ? ` · ${money(r.basic)}` : ""}</span>
                 <span className="mt-1 block"><StatusChips r={r} /></span>
               </button></li>
             ))}
@@ -121,7 +122,7 @@ function Workspace({ org, k }: { org: string; k: CCaps }) {
 }
 
 function ContractsReport({ org, k, onPick }: { org: string; k: CCaps; onPick: (p: { status?: string; expiring?: string; school?: string }) => void }) {
-  const tr = useT();
+  const tr = useTr();
   const [open, setOpen] = useState(false);
   const all = useQuery({ queryKey: ["hr-c-list", org, "report"], queryFn: () => rpc<CRow[]>("hr_contract_list", { _org: org, _f: {} }) });
   const rows = all.data ?? [];
@@ -183,7 +184,7 @@ type HrSet = { contract_alert_days: number[]; reviewed: boolean; notify_employee
   active: boolean; decided_at: string | null; decided_by: string | null; decision_reason: string | null; source: "migrated" | "explicit" | null; auto_runs: { job: string; at: string; status: string; message: string | null }[];
   history: { action: string; at: string; by: string | null; reason: string | null }[] };
 function AlertSettings({ org }: { org: string }) {
-  const tr = useT();
+  const tr = useTr();
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ["hr-settings", org], queryFn: () => rpc<HrSet>("hr_settings_get", { _org: org }) });
   const [edit, setEdit] = useState<{ days: string; emp: boolean } | null>(null);
@@ -237,7 +238,7 @@ function AlertSettings({ org }: { org: string }) {
 }
 
 function StatusChips({ r }: { r: CRow }) {
-  const tr = useT();
+  const tr = useTr();
   return (
     <span className="flex flex-wrap gap-1 text-xs">
       <span className={"rounded px-1.5 " + (r.status === "active" && !r.expired ? "bg-success/10 text-success" : r.status === "pending" ? "bg-warning/10 text-warning" : "bg-muted text-muted-foreground")}>{r.expired ? (r.renewed ? tr("ctr.131") : tr("ctr.132")) : C_STATUS[r.status] ?? r.status}</span>{r.renewed && !r.expired && <span className="rounded bg-success/10 px-1.5 text-success">{tr("ctr.20")}</span>}
@@ -251,7 +252,7 @@ function StatusChips({ r }: { r: CRow }) {
 }
 
 function Detail({ id, org, onClose }: { id: string; org: string; onClose: () => void }) {
-  const tr = useT();
+  const tr = useTr();
   const qc = useQueryClient();
   const nav = useNavigate({ from: "/app/hr/contracts" });
   const d = useQuery({ queryKey: ["hr-c", id], queryFn: () => rpc<CDetail>("hr_contract_get", { _id: id }) });
@@ -327,7 +328,7 @@ function EditLoader({ org, k, id, onClose }: { org: string; k: CCaps; id: string
 }
 
 function ContractForm({ org, k, renewOf, editId, amend, compHidden, init, employeeLabel, onClose, onDone }: { org: string; k: CCaps; renewOf: string | null; editId?: string; amend?: boolean; compHidden?: boolean; init?: Form; employeeLabel?: string; onClose: () => void; onDone: (id: string) => void }) {
-  const tr = useT();
+  const tr = useTr();
   const qc = useQueryClient();
   const renew = useQuery({ enabled: !!renewOf, queryKey: ["hr-c", renewOf], queryFn: () => rpc<CDetail>("hr_contract_get", { _id: renewOf }) });
   const emps = useQuery({ enabled: !editId, queryKey: ["hr-list-all", org], queryFn: () => rpc<HrEmp[]>("hr_employee_list", { _org: org, _school: null, _q: null, _status: "active" }) });
@@ -417,7 +418,7 @@ function ContractForm({ org, k, renewOf, editId, amend, compHidden, init, employ
 }
 
 function Templates({ org, admin, onClose }: { org: string; admin: boolean; onClose: () => void }) {
-  const tr = useT();
+  const tr = useTr();
   const qc = useQueryClient();
   const t = useQuery({ queryKey: ["hr-tpl", org], queryFn: () => rpc<Tpl[]>("hr_template_list", { _org: org }) });
   const [f, setF] = useState<{ id: string | null; name: string; body: string; active: boolean } | null>(null);
