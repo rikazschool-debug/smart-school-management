@@ -10,7 +10,7 @@ import { selectCls } from "@/components/ui/native-select";
 import { EmptyState, ErrorState, LoadingState, Section } from "@/components/states";
 import { arabicError } from "@/lib/session";
 import { rpc } from "@/components/hr/shared";
-import { fmtDate, fmtTime, t, useT } from "@/i18n";
+import { fmtDate, getLang, localeOf, t, useT } from "@/i18n";
 import { lab } from "@/i18n/ws17";
 
 export type AttDay = { date: string; status: string; shift: string | null; first_in: string | null; last_out: string | null; late_min: number; early_min: number; worked_min: number; punches: number; duplicates: number; closed: boolean };
@@ -22,7 +22,7 @@ export const AT_STATUS: Record<string, string> = {
 };
 export const SOURCE: Record<string, string> = { manual: "يدوي", import: "استيراد", device: "جهاز", mobile: "جوال", correction: "تصحيح معتمد" };
 export const CORR_STATUS: Record<string, string> = { pending: "قيد المراجعة", applied: "معتمد", rejected: "مرفوض", withdrawn: "مسحوب" };
-export const tm = (s: string | null | undefined) => (s ? fmtTime(s) : "—");
+export const tm = (s: string | null | undefined) => (s ? new Intl.DateTimeFormat(localeOf(getLang()), { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Riyadh" }).format(new Date(s)) : "—");
 export const dtm = (s: string) => fmtDate(s, { dateStyle: "short", timeStyle: "short" });
 export const riyadhToday = () => new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
 export const addDays = (d: string, n: number) => new Date(new Date(d + "T00:00:00Z").getTime() + n * 864e5).toISOString().slice(0, 10);

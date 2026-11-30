@@ -53,7 +53,7 @@ export function LeaveCard({ r, onOpen, self }: { r: LeaveRow; onOpen: () => void
   return (
     <button type="button" onClick={onOpen} className="w-full rounded-xl border bg-card p-3 text-start text-sm hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
       <span className="flex items-center justify-between gap-2"><span className="min-w-0 truncate font-semibold">{self ? r.type : r.employee}</span><LeaveStatus s={r.status} /></span>
-      <span className="block text-xs text-muted-foreground">{self ? "" : `${r.type} · `}<bdi dir="ltr">{r.start_date}</bdi> {isRtlLang(lang) ? "←" : "→"} <bdi dir="ltr">{r.actual_end ?? r.end_date}</bdi> · {daysTxt(r.days)}{r.parent_id ? t("hr.lv.durationChange") : ""}{!self && r.school ? ` · ${r.school}` : ""}</span>
+      <span className="block text-xs text-muted-foreground">{self ? "" : `${r.type} · `}<bdi dir="ltr">{r.start_date}</bdi> {isRtlLang(lang) ? "←" : "→"} <bdi dir="ltr">{r.actual_end ?? r.end_date}</bdi> · <bdi>{daysTxt(r.days)}</bdi>{r.parent_id ? t("hr.lv.durationChange") : ""}{!self && r.school ? ` · ${r.school}` : ""}</span>
       {r.status === "returned" && r.decision_reason && <span className="block text-xs text-destructive">{r.decision_reason}</span>}
     </button>
   );

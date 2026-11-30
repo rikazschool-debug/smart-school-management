@@ -34,7 +34,7 @@ import { CENTRAL, GENDER, HR_DIRECTOR, STATUS, roleLabel, rpc, useHrMe, type HrA
 import { employeeSchoolDefault } from "@/lib/staff-context";
 import { assignmentChange, refreshStaffAssignment } from "@/lib/staff-assignment";
 import { db } from "@/components/crud-page";
-import { fmtDate, tl, useT } from "@/i18n";
+import { fmtDate, getLang, tl, useT } from "@/i18n";
 import { lab } from "@/i18n/ws17";
 
 export const Route = createFileRoute("/_authenticated/app/hr")({
@@ -407,7 +407,7 @@ function SelfAccessCard({ e, org, canEdit, onDone }: { e: HrEmp; org: string; ca
     onSuccess: (_d, on) => { toast.success(on ? t("hr.home.onToast") : t("hr.home.offToast")); onDone(); },
     onError: (x) => { if ((x as Error).message !== "أُلغي") toast.error(arabicError(x)); },
   });
-  const when = (s?: string | null) => (s ? fmtDate(s, { dateStyle: "medium", timeStyle: "short" }) : "");
+  const when = (s?: string | null) => (s ? (getLang() === "ar" ? new Date(s).toLocaleString("ar-SA", { dateStyle: "medium", timeStyle: "short" }) : fmtDate(s, { dateStyle: "medium", timeStyle: "short" })) : "");
   return (
     <div className="rounded-lg border bg-secondary/30 p-3 text-sm" aria-label={t("hr.home.accAria")}>
       <p className="mb-1 font-bold">{t("hr.home.accTitle")}</p>
@@ -512,7 +512,7 @@ function EmployeePanel({ id, org, m, onClose, onPrint }: { id: string; org: stri
       )}
       {events && events.length > 0 && (
         <details className="rounded-lg border p-2 text-sm"><summary className="cursor-pointer font-semibold">{t("hr.home.changeLog", { n: events.length })}</summary>
-          <ul className="mt-2 space-y-1">{events.map((v, i) => <li key={i} className="text-xs"><bdi dir="ltr">{fmtDate(v.at, { dateStyle: "short", timeStyle: "short" })}</bdi> — {v.entity === "assignment" ? t("hr.home.assignPrefix") : ""}{t(ACT[v.action] ?? v.action)} — {v.by}{v.reason ? t("hr.home.reasonSuffix", { reason: v.reason }) : ""}</li>)}</ul>
+          <ul className="mt-2 space-y-1">{events.map((v, i) => <li key={i} className="text-xs"><bdi dir="ltr">{new Date(v.at).toLocaleString("en-GB", { timeZone: "Asia/Riyadh" })}</bdi> — {v.entity === "assignment" ? t("hr.home.assignPrefix") : ""}{t(ACT[v.action] ?? v.action)} — {v.by}{v.reason ? t("hr.home.reasonSuffix", { reason: v.reason }) : ""}</li>)}</ul>
         </details>
       )}
     </section>
