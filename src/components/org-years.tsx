@@ -21,9 +21,9 @@ export function OrgYears({ org, owner }: { org: string; owner: boolean }) {
   const setTerm = (i: number, p: Partial<Term>) => setF({ ...f, terms: f.terms.map((t, j) => j === i ? { ...t, ...p } : t) });
   const save = async () => {
     setBusy(true);
-    const r = await db.rpc("org_year_save", { _org: org, _old: old, _name: f.name, _start: f.start, _end: f.end, _current: f.current, _terms: f.terms.map((t) => ({ name: t.name, start_date: t.start_date || null, end_date: t.end_date || null })) });
+    const r = await db.rpc("org_year_save", { _org: org, _old: old, _name: f.name, _start: f.start, _end: f.end, _current: null, _terms: f.terms.map((t) => ({ name: t.name, start_date: t.start_date || null, end_date: t.end_date || null })) });
     setBusy(false); if (r.error) return void toast.error(arabicError(r.error));
-    toast.success(`حُفظ العام الدراسي وطُبّق على ${r.data} مدرسة`); setOpen(false); void qc.invalidateQueries();
+    toast.success(`حُفظ العام الدراسي وأُضيف إلى ${r.data} مدرسة`); setOpen(false); void qc.invalidateQueries();
   };
   return <section className="space-y-4 rounded-2xl border bg-card p-4">
     <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="flex items-center gap-2 font-bold"><CalendarRange className="size-5 text-primary" />السنوات والفصول الدراسية للمجموعة</h2>
@@ -33,7 +33,7 @@ export function OrgYears({ org, owner }: { org: string; owner: boolean }) {
       <div className="grid gap-3 sm:grid-cols-3"><div><Label htmlFor="oy-name">اسم العام</Label><Input id="oy-name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} placeholder="1448هـ" /></div>
         <div><Label htmlFor="oy-start">البداية</Label><Input id="oy-start" type="date" value={f.start} onChange={(e) => setF({ ...f, start: e.target.value })} /></div>
         <div><Label htmlFor="oy-end">النهاية</Label><Input id="oy-end" type="date" value={f.end} onChange={(e) => setF({ ...f, end: e.target.value })} /></div></div>
-      <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={f.current} onChange={(e) => setF({ ...f, current: e.target.checked })} />العام الحالي في كل المدارس</label>
+      <p className="text-xs text-muted-foreground">يُضاف العام لكل مدرسة «قيد التجهيز»، ويُعتمد عامًا حاليًا لكل مدرسة على حدة.</p>
       <div className="space-y-2"><div className="font-semibold text-sm">الفصول الدراسية</div>
         {f.terms.map((t, i) => <div key={i} className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 sm:grid-cols-[2fr_1fr_1fr_auto]">
           <Input aria-label={`اسم الفصل ${i + 1}`} value={t.name} onChange={(e) => setTerm(i, { name: e.target.value })} placeholder="الفصل الأول" />
@@ -45,7 +45,7 @@ export function OrgYears({ org, owner }: { org: string; owner: boolean }) {
       <div className="flex gap-2"><Button disabled={busy || !f.name.trim() || !f.start || !f.end} onClick={() => void save()}>حفظ وتطبيق على كل المدارس</Button><Button variant="ghost" onClick={() => setOpen(false)}><X className="size-4" />إلغاء</Button></div></div>}
     {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} onRetry={() => void q.refetch()} /> : !q.data?.length ? <p className="text-sm text-muted-foreground">لا توجد سنوات دراسية بعد.</p> :
       <ul className="grid gap-3 md:grid-cols-2">{q.data.map((y) => <li key={y.name} className="rounded-xl border p-3">
-        <div className="flex items-start justify-between gap-2"><div className="min-w-0"><div className="font-semibold">{y.name} {y.is_current && <span className="ms-1 rounded-full bg-primary/10 px-2 py-0.5 text-xs text-primary">الحالي</span>}</div>
+        <div className="flex items-start justify-between gap-2"><div className="min-w-0"><div className="font-semibold">{y.name} </div>
           <div className="text-xs text-muted-foreground">{y.start_date} ← {y.end_date}{owner ? ` · في ${y.schools} مدرسة` : ""}</div></div>
           {owner && <Button variant="ghost" size="icon" aria-label={`تعديل ${y.name}`} onClick={() => edit(y)}><Pencil className="size-4" /></Button>}</div>
         <div className="mt-2 flex flex-wrap gap-1.5">{y.terms.length ? y.terms.map((t) => <span key={t.name} className="rounded-lg bg-muted px-2 py-1 text-xs">{t.name}{t.start_date ? ` (${t.start_date} ← ${t.end_date ?? ""})` : ""}</span>) : <span className="text-xs text-muted-foreground">لا توجد فصول</span>}</div></li>)}</ul>}

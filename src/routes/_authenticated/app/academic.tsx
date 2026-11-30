@@ -1,6 +1,6 @@
 import { CalendarDays, Layers, LayoutGrid, BookOpen, UserCog, Wallet } from "lucide-react";
 import { FeeSetup } from "@/components/student-finance/fee-setup";
-import { OrgYears } from "@/components/org-years";
+import { SchoolYearsStatus } from "@/components/school-years";
 import { createFileRoute } from "@tanstack/react-router";
 import { CrudTable } from "@/components/crud-page";
 import { PageHeader } from "@/components/states";
@@ -70,7 +70,7 @@ const stages = useQuery({ queryKey: ["academic-stage-options", ctx.schoolId], qu
                 ))}
               </TabsList>
               <TabsContent value="years" className="space-y-10">
-                {ctx.orgId && <OrgYears org={ctx.orgId} owner={owner} />}
+                <SchoolYearsStatus school={s} />
               </TabsContent>
               <TabsContent value="structure" className="space-y-10">
                 {access("academic_stages") && <CrudTable title="المراحل" table="stages" schoolId={s} defaults={{ available: true }} filter={owner ? {} : { available: true }} canDelete={false} canWrite={edit("academic_stages")} order="sort_order" searchKeys={["name"]}

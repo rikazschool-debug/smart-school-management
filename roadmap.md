@@ -127,8 +127,8 @@
 - [ ] Real external sending — blocked pending explicit approval; no phase F before report approval
 
 # Schools/branches, academic years, promotion, withdrawal, balance carry-over (brief: docs/schools-years-promotion-withdrawal-brief.md) — test only
-- [ ] 1 Schools screen: schools top / branches bottom, «إدارة الأعوام الدراسية» + «إضافة مدرسة أو فرع», non-educational branches
-- [ ] 2 Group-level academic years (preparing / current / closed per school), year selector on the school dashboard, owner access to all years
+- [~] 1 Schools screen (done: sections, buttons, kind/activity; open: hide academic setup for non-educational branches): schools top / branches bottom, «إدارة الأعوام الدراسية» + «إضافة مدرسة أو فرع», non-educational branches
+- [~] 2 Group-level academic years (done: statuses, per-school approval, years page, structure view, picker on school dashboard; open: picker driving students/sections/assignments/timetables/attendance/grades/finance/reports, per-year offered grades) (preparing / current / closed per school), year selector on the school dashboard, owner access to all years
 - [ ] 3 Import & promote students (promote / repeat / graduate / exclude, receiving school, idempotent batch, capacity)
 - [ ] 4 Withdrawal action + record + «الانسحاب» tab + filter; remove standalone pay icon
 - [ ] 5 Withdrawn enrollment: finance-only access, educational services blocked server-side

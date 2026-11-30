@@ -4,7 +4,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Link2, PauseCircle, PencilLine, PlayCircle, Plus, UserCog, Users } from "lucide-react";
+import { Link2, PauseCircle, PencilLine, PlayCircle, UserCog, Users } from "lucide-react";
 import { db, type Row } from "@/components/crud-page";
 import { ask, askText } from "@/components/confirm";
 import { EmptyState, ErrorState, ForbiddenState, LoadingState, PageHeader, Section } from "@/components/states";
@@ -22,7 +22,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { SchoolResponsibilitiesDialog } from "@/components/school-responsibilities";
 
 export const Route = createFileRoute("/_authenticated/app/schools")({
-  validateSearch: (s: Record<string, unknown>): { new?: boolean } => (s["new"] === true || s["new"] === "true" ? { new: true } : {}),
+  validateSearch: (s: Record<string, unknown>): { new?: "school" | "branch" } => (s["new"] === "branch" ? { new: "branch" } : s["new"] === true || s["new"] === "true" || s["new"] === "school" ? { new: "school" } : {}),
   head: () => ({ meta: [{ title: "المدارس والفروع — ركاز" }, { name: "description", content: "إضافة المدارس وتعديلها وتفعيل الفروع وربط الموظفين." }] }),
   component: Page,
 });
@@ -34,7 +34,7 @@ const ACTIONS: Record<string, string> = { school_create: "إضافة مدرسة"
 
 const GENDER: Record<string, string> = { boys: "بنين", girls: "بنات", mixed: "بنين وبنات" };
 
-type Draft = { id?: string; name: string; code: string; city: string; stage_type: string; student_gender: string };
+type Draft = { id?: string; name: string; code: string; city: string; stage_type: string; student_gender: string; kind: "school" | "branch"; activity: string };
 
 function Page() {
   const { active: a0 } = useSession();
@@ -55,7 +55,7 @@ function SchoolsPage() {
   const [resp, setResp] = useState<{ id: string; name: string } | null>(null);
 
   useEffect(() => {
-    if (search.new) { setDraft({ name: "", code: "", city: "", stage_type: "", student_gender: "" }); navigate({ to: "/app/schools", search: {}, replace: true }); }
+    if (search.new) { setDraft({ name: "", code: "", city: "", stage_type: "", student_gender: "", kind: search.new, activity: "" }); navigate({ to: "/app/schools", search: {}, replace: true }); }
   }, [search.new, navigate]);
 
   const log = useQuery({
@@ -74,9 +74,9 @@ function SchoolsPage() {
     queryKey: ["school-gender", orgId],
     enabled: allowed && !!orgId,
     queryFn: async () => {
-      const { data, error } = await db.from("schools").select("id, student_gender").eq("org_id", orgId);
+      const { data, error } = await db.from("schools").select("id, student_gender, kind, activity").eq("org_id", orgId);
       if (error) throw error;
-      return Object.fromEntries((data as Row[]).map((x) => [x["id"], x["student_gender"] ?? ""])) as Record<string, string>;
+      return Object.fromEntries((data as Row[]).map((x) => [x["id"], x])) as Record<string, Row>;
     },
   });
 
@@ -84,10 +84,13 @@ function SchoolsPage() {
     mutationFn: async (d: Draft) => {
       const { error } = await db.rpc("org_school_save", { _org: orgId, _id: d.id ?? null, _name: d.name, _code: d.code, _city: d.city, _stage_type: d.stage_type });
       if (error) throw error;
-      if (d.id) { const g = await db.rpc("org_school_set_gender" as never, { _id: d.id, _gender: d.student_gender || null } as never); if (g.error) throw g.error; }
-      else if (d.student_gender) {
-        const { data: n } = await db.from("schools").select("id").eq("org_id", orgId).eq("name", d.name.trim()).maybeSingle();
-        if (n) { const g = await db.rpc("org_school_set_gender" as never, { _id: (n as Row)["id"], _gender: d.student_gender } as never); if (g.error) throw g.error; }
+      let id = d.id;
+      if (!id) { const { data: n } = await db.from("schools").select("id").eq("org_id", orgId).eq("name", d.name.trim()).maybeSingle(); id = (n as Row | null)?.["id"]; }
+      if (!id) return;
+      if (d.id || d.student_gender) { const g = await db.rpc("org_school_set_gender" as never, { _id: id, _gender: d.student_gender || null } as never); if (g.error) throw g.error; }
+      const cur = genders.data?.[id];
+      if (!d.id ? d.kind === "branch" : (cur?.["kind"] ?? "school") !== d.kind || (cur?.["activity"] ?? "") !== d.activity) {
+        const k = await db.rpc("org_school_set_kind" as never, { _id: id, _kind: d.kind, _activity: d.kind === "branch" ? d.activity : null } as never); if (k.error) throw k.error;
       }
     },
     onSuccess: () => { toast.success("تم حفظ بيانات المدرسة"); setDraft(null); done(); },
@@ -122,8 +125,7 @@ function SchoolsPage() {
 
   return (
     <>
-      <PageHeader title="المدارس والفروع" desc={active.orgName}
-        action={<Button onClick={() => setDraft({ name: "", code: "", city: "", stage_type: "", student_gender: "" })}><Plus className="size-4" /> مدرسة جديدة</Button>} />
+      <PageHeader title="المدارس والفروع" desc={`${active.orgName} — الإضافة من شاشة «إدارة المدارس»`} />
       {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} /> : !q.data?.length ? <EmptyState title="لا توجد مدارس" hint="أضف أول مدرسة أو فرع للمؤسسة." /> : (
         <div className="grid gap-4 md:grid-cols-2">
           {q.data.map((s) => {
@@ -134,7 +136,7 @@ function SchoolsPage() {
                   <LogoPicker schoolId={s["id"]} onDone={() => qc.invalidateQueries({ queryKey: ["school-logo", s["id"]] })} />
                   <div className="min-w-0 flex-1">
                     <h2 className="font-bold">{s["name"]}</h2>
-                    <p className="text-sm text-muted-foreground">{[GENDER[genders.data?.[s["id"]] ?? ""], s["city"], s["stage_type"], s["code"]].filter(Boolean).join(" · ") || "لا توجد بيانات إضافية"}</p>
+                    <p className="text-sm text-muted-foreground">{[genders.data?.[s["id"]]?.["kind"] === "branch" ? `فرع${genders.data?.[s["id"]]?.["activity"] ? ` (${genders.data?.[s["id"]]?.["activity"]})` : ""}` : "", GENDER[genders.data?.[s["id"]]?.["student_gender"] ?? ""], s["city"], s["stage_type"], s["code"]].filter(Boolean).join(" · ") || "لا توجد بيانات إضافية"}</p>
                   </div>
                   <span className={"shrink-0 rounded-full px-2 py-0.5 text-xs " + (s["is_active"] ? "bg-success/10 text-success" : "bg-muted text-muted-foreground")}>{s["is_active"] ? "نشطة" : "موقوفة"}</span>
                 </div>
@@ -148,7 +150,7 @@ function SchoolsPage() {
                   <p className="text-xs text-muted-foreground">{staff.map(([r, n]) => `${ROLE_LABELS[r as Role] ?? r}: ${n}`).join(" · ")}</p>
                 )}
                 <div className="mt-auto flex flex-wrap gap-2 pt-1">
-                  <Button size="sm" variant="outline" onClick={() => setDraft({ id: s["id"], name: s["name"] ?? "", code: s["code"] ?? "", city: s["city"] ?? "", stage_type: s["stage_type"] ?? "", student_gender: genders.data?.[s["id"]] ?? "" })}><PencilLine className="size-4" />تعديل</Button>
+                  <Button size="sm" variant="outline" onClick={() => setDraft({ id: s["id"], name: s["name"] ?? "", code: s["code"] ?? "", city: s["city"] ?? "", stage_type: s["stage_type"] ?? "", student_gender: genders.data?.[s["id"]]?.["student_gender"] ?? "", kind: genders.data?.[s["id"]]?.["kind"] === "branch" ? "branch" : "school", activity: genders.data?.[s["id"]]?.["activity"] ?? "" })}><PencilLine className="size-4" />تعديل</Button>
                   <Button size="sm" variant="outline" disabled={!s["is_active"]} onClick={() => setLink(s)}><Link2 className="size-4" />ربط موظف</Button>
                   <Button size="sm" variant="ghost" disabled={!s["is_active"]} onClick={() => openMembers(s["id"])}><Users className="size-4" />موظفو المدرسة</Button>
                   {active.role === "org_owner" && <Button size="sm" variant="ghost" disabled={!s["is_active"]} onClick={() => setResp({ id: s["id"], name: s["name"] })}><UserCog className="size-4" />المسؤوليات</Button>}
@@ -179,7 +181,7 @@ function SchoolsPage() {
 
       <Dialog open={!!draft} onOpenChange={(o) => !o && setDraft(null)}>
         <DialogContent dir="rtl">
-          <DialogHeader><DialogTitle>{draft?.id ? "تعديل بيانات المدرسة" : "مدرسة جديدة"}</DialogTitle></DialogHeader>
+          <DialogHeader><DialogTitle>{draft?.id ? (draft.kind === "branch" ? "تعديل بيانات الفرع" : "تعديل بيانات المدرسة") : draft?.kind === "branch" ? "إضافة فرع" : "إضافة مدرسة"}</DialogTitle></DialogHeader>
           {draft && (
             <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); save.mutate(draft); }}>
               {([["name", "اسم المدرسة أو الفرع"], ["code", "الرمز"], ["city", "المدينة"], ["stage_type", "المراحل (مثال: متوسط وثانوي)"]] as const).map(([k, l]) => (
@@ -188,6 +190,18 @@ function SchoolsPage() {
                   <Input id={`sc-${k}`} value={draft[k]} required={k === "name"} onChange={(e) => setDraft({ ...draft, [k]: e.target.value })} />
                 </div>
               ))}
+              <div className="space-y-1.5">
+                <Label htmlFor="sc-kind">النوع</Label>
+                <select id="sc-kind" className={selectCls()} value={draft.kind} onChange={(e) => setDraft({ ...draft, kind: e.target.value === "branch" ? "branch" : "school" })}>
+                  <option value="school">مدرسة (نشاط تعليمي)</option>
+                  <option value="branch">فرع</option>
+                </select>
+              </div>
+              {draft.kind === "branch" && <div className="space-y-1.5">
+                <Label htmlFor="sc-activity">نوع النشاط</Label>
+                <Input id="sc-activity" value={draft.activity} placeholder="مثال: تعليمي، إداري، خدمات مساندة" onChange={(e) => setDraft({ ...draft, activity: e.target.value })} />
+                <p className="text-xs text-muted-foreground">إن لم يكن النشاط تعليميًا تُعرض للفرع الأقسام غير الأكاديمية فقط.</p>
+              </div>}
               <div className="space-y-1.5">
                 <Label htmlFor="sc-gender">فئة الطلاب</Label>
                 <select id="sc-gender" className={selectCls()} value={draft.student_gender} onChange={(e) => setDraft({ ...draft, student_gender: e.target.value })}>

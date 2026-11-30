@@ -22,6 +22,7 @@ import { Route as InviteTokenRouteImport } from './routes/invite.$token'
 import { Route as JoinTokenRouteImport } from './routes/join.$token'
 import { Route as AuthenticatedAppIndexRouteImport } from './routes/_authenticated/app/index'
 import { Route as AuthenticatedAppAcademicRouteImport } from './routes/_authenticated/app/academic'
+import { Route as AuthenticatedAppAcademicYearsRouteImport } from './routes/_authenticated/app/academic-years'
 import { Route as AuthenticatedAppAccountingRouteImport } from './routes/_authenticated/app/accounting'
 import { Route as AuthenticatedAppAdmissionsRouteImport } from './routes/_authenticated/app/admissions'
 import { Route as AuthenticatedAppAttendanceRouteImport } from './routes/_authenticated/app/attendance'
@@ -195,6 +196,12 @@ const AuthenticatedAppAcademicRoute =
   AuthenticatedAppAcademicRouteImport.update({
     id: '/academic',
     path: '/academic',
+    getParentRoute: () => AuthenticatedAppRouteRoute,
+  } as any)
+const AuthenticatedAppAcademicYearsRoute =
+  AuthenticatedAppAcademicYearsRouteImport.update({
+    id: '/academic-years',
+    path: '/academic-years',
     getParentRoute: () => AuthenticatedAppRouteRoute,
   } as any)
 const AuthenticatedAppAccountingRoute =
@@ -837,6 +844,7 @@ export interface FileRoutesByFullPath {
   '/invite/$token': typeof InviteTokenRoute
   '/join/$token': typeof JoinTokenRoute
   '/app/academic': typeof AuthenticatedAppAcademicRoute
+  '/app/academic-years': typeof AuthenticatedAppAcademicYearsRoute
   '/app/accounting': typeof AuthenticatedAppAccountingRoute
   '/app/admissions': typeof AuthenticatedAppAdmissionsRoute
   '/app/attendance': typeof AuthenticatedAppAttendanceRoute
@@ -959,6 +967,7 @@ export interface FileRoutesByTo {
   '/invite/$token': typeof InviteTokenRoute
   '/join/$token': typeof JoinTokenRoute
   '/app/academic': typeof AuthenticatedAppAcademicRoute
+  '/app/academic-years': typeof AuthenticatedAppAcademicYearsRoute
   '/app/accounting': typeof AuthenticatedAppAccountingRoute
   '/app/admissions': typeof AuthenticatedAppAdmissionsRoute
   '/app/attendance': typeof AuthenticatedAppAttendanceRoute
@@ -1084,6 +1093,7 @@ export interface FileRoutesById {
   '/invite/$token': typeof InviteTokenRoute
   '/join/$token': typeof JoinTokenRoute
   '/_authenticated/app/academic': typeof AuthenticatedAppAcademicRoute
+  '/_authenticated/app/academic-years': typeof AuthenticatedAppAcademicYearsRoute
   '/_authenticated/app/accounting': typeof AuthenticatedAppAccountingRoute
   '/_authenticated/app/admissions': typeof AuthenticatedAppAdmissionsRoute
   '/_authenticated/app/attendance': typeof AuthenticatedAppAttendanceRoute
@@ -1209,6 +1219,7 @@ export interface FileRouteTypes {
     | '/invite/$token'
     | '/join/$token'
     | '/app/academic'
+    | '/app/academic-years'
     | '/app/accounting'
     | '/app/admissions'
     | '/app/attendance'
@@ -1331,6 +1342,7 @@ export interface FileRouteTypes {
     | '/invite/$token'
     | '/join/$token'
     | '/app/academic'
+    | '/app/academic-years'
     | '/app/accounting'
     | '/app/admissions'
     | '/app/attendance'
@@ -1455,6 +1467,7 @@ export interface FileRouteTypes {
     | '/invite/$token'
     | '/join/$token'
     | '/_authenticated/app/academic'
+    | '/_authenticated/app/academic-years'
     | '/_authenticated/app/accounting'
     | '/_authenticated/app/admissions'
     | '/_authenticated/app/attendance'
@@ -1685,6 +1698,13 @@ declare module '@tanstack/react-router' {
       path: '/academic'
       fullPath: '/app/academic'
       preLoaderRoute: typeof AuthenticatedAppAcademicRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/academic-years': {
+      id: '/_authenticated/app/academic-years'
+      path: '/academic-years'
+      fullPath: '/app/academic-years'
+      preLoaderRoute: typeof AuthenticatedAppAcademicYearsRouteImport
       parentRoute: typeof AuthenticatedAppRouteRoute
     }
     '/_authenticated/app/accounting': {
@@ -2455,6 +2475,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedAppRouteRouteChildren {
   AuthenticatedAppAcademicRoute: typeof AuthenticatedAppAcademicRoute
+  AuthenticatedAppAcademicYearsRoute: typeof AuthenticatedAppAcademicYearsRoute
   AuthenticatedAppAccountingRoute: typeof AuthenticatedAppAccountingRoute
   AuthenticatedAppAdmissionsRoute: typeof AuthenticatedAppAdmissionsRoute
   AuthenticatedAppAttendanceRoute: typeof AuthenticatedAppAttendanceRoute
@@ -2555,6 +2576,7 @@ interface AuthenticatedAppRouteRouteChildren {
 
 const AuthenticatedAppRouteRouteChildren: AuthenticatedAppRouteRouteChildren = {
   AuthenticatedAppAcademicRoute: AuthenticatedAppAcademicRoute,
+  AuthenticatedAppAcademicYearsRoute: AuthenticatedAppAcademicYearsRoute,
   AuthenticatedAppAccountingRoute: AuthenticatedAppAccountingRoute,
   AuthenticatedAppAdmissionsRoute: AuthenticatedAppAdmissionsRoute,
   AuthenticatedAppAttendanceRoute: AuthenticatedAppAttendanceRoute,

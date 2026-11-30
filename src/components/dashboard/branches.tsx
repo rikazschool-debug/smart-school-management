@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, Briefcase, Building2, GraduationCap, MapPin, Phone, UserCheck, Users } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { db, type Row } from "@/components/crud-page";
 import { useSchoolsOverview } from "@/components/owner-portal";
 import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { arabicError } from "@/lib/session";
@@ -20,12 +22,13 @@ function Stat({ icon: Icon, value, label }: { icon: typeof Users; value: unknown
 }
 
 /** Owner view of every branch in the group; opening one shows that school's details. */
-export function BranchesOverview({ orgId }: { orgId: string }) {
+export function BranchesOverview({ orgId, kind }: { orgId: string; kind?: "school" | "branch" }) {
   const q = useSchoolsOverview(orgId);
-  if (q.isLoading) return <LoadingState />;
+  const kinds = useQuery({ queryKey: ["school-kinds", orgId], queryFn: async () => { const { data, error } = await db.from("schools").select("id,kind,activity").eq("org_id", orgId); if (error) throw error; return Object.fromEntries((data as Row[]).map((r) => [r["id"], r])) as Record<string, Row>; } });
+  if (q.isLoading || kinds.isLoading) return <LoadingState />;
   if (q.error) return <ErrorState message={arabicError(q.error)} />;
-  const rows = q.data ?? [];
-  if (rows.length === 0) return <EmptyState title="لا توجد فروع بعد" />;
+  const rows = (q.data ?? []).filter((s) => !kind || (kinds.data?.[s["id"]]?.["kind"] ?? "school") === kind);
+  if (rows.length === 0) return <EmptyState title={kind === "school" ? "لا توجد مدارس بعد" : "لا توجد فروع بعد"} />;
   return (
     <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
       {rows.map((s) => (
@@ -37,7 +40,7 @@ export function BranchesOverview({ orgId }: { orgId: string }) {
               <SchoolLogo schoolId={s["id"]} className="size-16 shrink-0 rounded-2xl border-2 border-background bg-background object-contain p-1 shadow-md" fallback={<span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-primary text-primary-foreground shadow-md"><Building2 className="size-7" /></span>} />
               <div className="min-w-0 flex-1 pl-14">
                 <h2 className="text-base font-bold leading-snug">{s["name"]}</h2>
-                <p className="mt-1 text-xs text-muted-foreground">{[s["city"], s["stage_type"], s["code"]].filter(Boolean).join(" · ") || "—"}</p>
+                <p className="mt-1 text-xs text-muted-foreground">{[kinds.data?.[s["id"]]?.["activity"], s["city"], s["stage_type"], s["code"]].filter(Boolean).join(" · ") || "—"}</p>
               </div>
             </div>
           </div>
@@ -52,7 +55,7 @@ export function BranchesOverview({ orgId }: { orgId: string }) {
               <Stat icon={Briefcase} value={s["admins"]} label="إداري" />
               <Stat icon={Users} value={s["staff_total"]} label="إجمالي الموظفين" />
             </div>
-            <span className="mt-auto inline-flex items-center gap-1 border-t pt-3 text-sm font-bold text-primary">عرض تفاصيل المدرسة<ArrowLeft className="size-4 transition group-hover:-translate-x-1" /></span>
+            <span className="mt-auto inline-flex items-center gap-1 border-t pt-3 text-sm font-bold text-primary">فتح اللوحة<ArrowLeft className="size-4 transition group-hover:-translate-x-1" /></span>
           </div>
         </Link>
       ))}

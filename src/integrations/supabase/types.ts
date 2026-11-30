@@ -40,6 +40,8 @@ export type Database = {
       }
       academic_years: {
         Row: {
+          approved_at: string | null
+          approved_by: string | null
           available: boolean
           created_at: string
           end_date: string
@@ -48,9 +50,12 @@ export type Database = {
           name: string
           school_id: string
           start_date: string
+          status: string
           updated_at: string
         }
         Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
           available?: boolean
           created_at?: string
           end_date: string
@@ -59,9 +64,12 @@ export type Database = {
           name: string
           school_id: string
           start_date: string
+          status?: string
           updated_at?: string
         }
         Update: {
+          approved_at?: string | null
+          approved_by?: string | null
           available?: boolean
           created_at?: string
           end_date?: string
@@ -70,6 +78,7 @@ export type Database = {
           name?: string
           school_id?: string
           start_date?: string
+          status?: string
           updated_at?: string
         }
         Relationships: [
@@ -20289,12 +20298,14 @@ export type Database = {
       }
       schools: {
         Row: {
+          activity: string | null
           address: string | null
           city: string | null
           code: string | null
           created_at: string
           id: string
           is_active: boolean
+          kind: string
           logo_path: string | null
           name: string
           org_id: string
@@ -20304,12 +20315,14 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          activity?: string | null
           address?: string | null
           city?: string | null
           code?: string | null
           created_at?: string
           id?: string
           is_active?: boolean
+          kind?: string
           logo_path?: string | null
           name: string
           org_id: string
@@ -20319,12 +20332,14 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          activity?: string | null
           address?: string | null
           city?: string | null
           code?: string | null
           created_at?: string
           id?: string
           is_active?: boolean
+          kind?: string
           logo_path?: string | null
           name?: string
           org_id?: string
@@ -34633,6 +34648,10 @@ export type Database = {
         Args: { _gender: string; _id: string }
         Returns: undefined
       }
+      org_school_set_kind: {
+        Args: { _activity: string; _id: string; _kind: string }
+        Returns: undefined
+      }
       org_schools_overview: {
         Args: { _org: string }
         Returns: {
@@ -35471,6 +35490,10 @@ export type Database = {
       }
       school_today: { Args: never; Returns: string }
       school_today_org: { Args: { _org: string }; Returns: string }
+      school_year_approve: {
+        Args: { _school: string; _year: string }
+        Returns: Json
+      }
       search_messages: {
         Args: { _q: string; _school?: string }
         Returns: {

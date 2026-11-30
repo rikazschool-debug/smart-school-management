@@ -65,7 +65,8 @@ const CARDS: Card[] = [
     key: "schools", section: "school_admin", title: "إدارة المدارس", icon: Building2, to: "/app/school-home", open: "فتح إدارة المدارس",
     desc: "مدارس المؤسسة وفروعها، وتشغيلها اليومي: الإعداد الأكاديمي والطلاب والجداول والحضور والتواصل.",
     features: [
-      { icon: Plus, label: "إضافة مدرسة جديدة", to: "/app/schools", search: { new: true } },
+      { icon: Plus, label: "إضافة مدرسة أو فرع", to: "/app/school-home" },
+      { icon: CalendarDays, label: "إدارة الأعوام الدراسية", to: "/app/academic-years" },
       { icon: PencilLine, label: "تعديل بيانات المدرسة", to: "/app/schools" },
       { icon: PauseCircle, label: "تفعيل فرع أو إيقافه", to: "/app/schools" },
       { icon: Link2, label: "ربط الموظفين بالمدرسة", to: "/app/schools" },
