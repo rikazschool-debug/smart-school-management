@@ -24,7 +24,7 @@ export const Route = createFileRoute("/_authenticated/app/admin/requests/$id")({
   component: () => <RequireSchool nav="admin" extra={(p) => workspacePages(p).includes("admin")}>{(ctx) => <Req role={ctx.role} school={ctx.schoolId} />}</RequireSchool>,
 });
 
-function Req({ role, school }: { role: string; school: string }) { const t = useT();
+function Req({ role, school }: { role: string; school: string }) { const tt = useT(); const t = useT();
   const permissions = useSchoolPerms(school);
   const { id } = Route.useParams();
   const { user } = useSession();
@@ -99,7 +99,7 @@ function Req({ role, school }: { role: string; school: string }) { const t = use
 
   return (
     <div className="space-y-6">
-      <PageHeader title={r.form_name} desc={t("w28.1985", { form_version: r.form_version, p1: r.names[r.submitted_by] ?? "مستخدم غير متاح", p2: r.names[r.handler_user] ?? "غير محدد" })}
+      <PageHeader title={r.form_name} desc={t("w28.1985", { form_version: r.form_version, p1: r.names[r.submitted_by] ?? tt("w28.276"), p2: r.names[r.handler_user] ?? tt("w28.340") })}
         action={<div><Pill tone={r.status === "completed" ? "ok" : r.status === "rejected" ? "bad" : "warn"}>{REQ_STATUS[r.status]}</Pill></div>} />
       {r.handler_note && <p className="rounded-lg bg-accent p-3 text-sm">{t("w28.1986")} {r.handler_note}</p>}
       <div className="grid gap-4 md:grid-cols-3">

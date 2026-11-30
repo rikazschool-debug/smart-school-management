@@ -18,10 +18,11 @@ import { FamilyRequests } from "@/components/family/requests";
 export { validateAdSearch, type AdSearch };
 import { ACTION, CHANNEL, ENR, OUTCOME, STATUS, hasAdmissions, tone, useAdMe, type AdMe, type Sch } from "@/components/admissions/shared";
 import { academicYearOptions, formatAcademicYear } from "@/lib/academic-year";
-import { useT, t as tt } from "@/i18n";
+import { useT, t as tt, localeOf } from "@/i18n";
+import { tw } from "@/i18n/ws28";
 
 
-const fmt = (v: unknown) => (v ? new Date(String(v)).toLocaleString("ar-SA-u-ca-gregory-nu-latn", { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }) : "—");
+const fmt = (v: unknown) => (v ? new Date(String(v)).toLocaleString(localeOf(undefined, true), { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }) : "—");
 const day = (v: unknown) => (v ? String(v).slice(0, 10) : "—");
 const Pill = ({ s }: { s: string }) => <span className={"inline-flex rounded-full px-2 py-0.5 text-xs font-semibold " + tone(s)}>{STATUS[s] ?? s}</span>;
 const uniq = (a: Sch[][]) => [...new Map(a.flat().map((s) => [s.id, s])).values()];
@@ -102,7 +103,7 @@ function Summary({ orgId, me, go }: { orgId: string; me: AdMe; go: (s: AdSearch)
           <StatGrid cols={4}>
             <Stat label={tt("w28.335")} value={Number(st["total"] ?? 0)} />
             <Stat label={tt("w28.336")} value={Number(st["enrolled"] ?? 0)} />
-            <Stat label={tt("w28.337")} value={Number(st["missing_capacity"]) > 0 ? "غير مكتملة" : Number(st["capacity"] ?? 0)} hint={Number(st["missing_capacity"]) > 0 ? tt("w28.338", { p0: st["missing_capacity"] }) : undefined} />
+            <Stat label={tt("w28.337")} value={Number(st["missing_capacity"]) > 0 ? tw("غير مكتملة") : Number(st["capacity"] ?? 0)} hint={Number(st["missing_capacity"]) > 0 ? tt("w28.338", { p0: st["missing_capacity"] }) : undefined} />
             <Stat label={tt("w28.339")} value={Number(st["missing_capacity"]) > 0 ? "—" : Math.max(0, Number(st["capacity"]) - Number(st["enrolled"]))} />
           </StatGrid>
         </Panel>
@@ -124,8 +125,8 @@ function AppList({ orgId, orgName, me, sp, go }: { orgId: string; orgName: strin
     const { data, error } = await db.rpc("ad_list", { _org: orgId, _f: { ...f, export: true }, _limit: 5000, _offset: 0 });
     if (error) { toast.error(arabicError(error)); return; }
     const rows = (data as { rows: Row[] }).rows.map(rowCells);
-    const meta = { title: tt("w28.346"), school: orgName, filters: [status && tt("w28.81", { p0: STATUS[status] ?? status }), school && tt("w28.347", { name: schools.find((s) => s.id === school)?.name }), q && tt("w28.348", { q }), sp.assignee && tt("w28.349"), sp.due && tt("w28.350")].filter(Boolean) as string[] };
-    if (kind === "x") exportXlsx(meta, HEAD, rows); else await exportPdf(meta, HEAD, rows);
+    const meta = { title: tt("w28.346"), school: orgName, filters: [status && tt("w28.81", { p0: STATUS[status] ?? status }), school && tt("w28.347", { name: schools.find((s) => s.id === school)?.name ?? "" }), q && tt("w28.348", { q }), sp.assignee && tt("w28.349"), sp.due && tt("w28.350")].filter(Boolean) as string[] };
+    if (kind === "x") exportXlsx(meta, HEAD.map(tw), rows); else await exportPdf(meta, HEAD.map(tw), rows);
   }
   const chips = [sp.assignee === "me" && tt("w28.311"), sp.assignee === "none" && tt("w28.310"), sp.due === "due" && tt("w28.351"), sp.due === "overdue" && tt("w28.319"), sp.pending && tt("w28.321"), sp.linked === "1" && tt("w28.352")].filter(Boolean) as string[];
   return (
@@ -324,7 +325,7 @@ function Students({ orgId, orgName, me }: { orgId: string; orgName: string; me: 
   async function exp(kind: "x" | "p") {
     const { data, error } = await db.rpc("ad_students", { _org: orgId, _f: { ...f, export: true }, _limit: 5000, _offset: 0 });
     if (error) { toast.error(arabicError(error)); return; }
-    const meta = { title: tt("w28.451"), school: orgName, filters: [q && tt("w28.348", { q }), status && tt("w28.452", { p0: ENR[status] })].filter(Boolean) as string[] };
+    const meta = { title: tt("w28.451"), school: orgName, filters: [q && tt("w28.348", { q }), status && tt("w28.452", { p0: ENR[status] ?? status })].filter(Boolean) as string[] };
     const rows = (data as { rows: Row[] }).rows.map(cells); if (kind === "x") exportXlsx(meta, H, rows); else await exportPdf(meta, H, rows);
   }
   const canExp = me.caps!.export.length > 0 || !!me.owner;
@@ -372,7 +373,7 @@ function SettingsTab({ orgId }: { orgId: string }) { const tt = useT();
         <Panel title={tt("w28.461")}>
           <p className="mb-2 text-xs text-muted-foreground">{tt("w28.462")}</p>
           <div className="grid gap-2 sm:grid-cols-2">{FORM_SCHOOLS.map((k) => (
-            <Field key={k} label={`«${k}»`}><select className={selectCls("", true)} value={m[k] ?? ""} onChange={(e) => setMap({ ...m, [k]: e.target.value })}>
+            <Field key={k} label={`«${tw(k)}»`}><select className={selectCls("", true)} value={m[k] ?? ""} onChange={(e) => setMap({ ...m, [k]: e.target.value })}>
               <option value="">{tt("w28.463")}</option>{schools.map((s) => <option key={s["id"]} value={s["id"]}>{s["name"]}</option>)}</select></Field>))}
             <Field label={tt("w28.464")}><Input className="h-9" placeholder={tt("w28.465")} value={year ?? cur["year_label"] ?? ""} onChange={(e) => setYear(e.target.value)} /></Field>
           </div>

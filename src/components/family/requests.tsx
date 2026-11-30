@@ -13,10 +13,10 @@ import { EmptyState, ErrorState, LoadingState, PageHeader } from "@/components/s
 import { arabicError, useSession } from "@/lib/session";
 import { exportPdf, exportXlsx, printReport } from "@/lib/export";
 import { useAdMe } from "@/components/admissions/shared";
-import { useT, t } from "@/i18n";
+import { useT, t, localeOf } from "@/i18n";
 export const FAMILY_REQUEST_KINDS: Record<string, string> = { get mother_account() { return t("w28.753"); }, get withdrawal() { return t("w28.754"); }, get data_change() { return t("w28.755"); }, get other() { return t("w28.291"); } };
 const states: Record<string, string> = { get processing() { return t("w28.756"); }, get accepted() { return t("w28.488"); }, get rejected() { return t("w28.206"); } };
-const date = (v: unknown) => v ? new Date(String(v)).toLocaleString("ar-SA", { timeZone: "Asia/Riyadh" }) : "—";
+const date = (v: unknown) => v ? new Date(String(v)).toLocaleString(localeOf(), { timeZone: "Asia/Riyadh" }) : "—";
 export function FamilyRequests({ staff = false }: { staff?: boolean }) { const t = useT();
   const { active, user } = useSession();
   const qc = useQueryClient();

@@ -9,6 +9,7 @@ import { exportPdf, exportXlsx, printReport } from "@/lib/export";
 import { cn } from "@/lib/utils";
 import { ATT_LABEL, ATT_STATUSES, countBy, isWeekend, iso, monthGrid, type AttRow } from "./attendance-model";
 import { useT } from "@/i18n";
+import { tw } from "@/i18n/ws28";
 
 const ICON: Record<string, { icon: LucideIcon; cls: string }> = {
   present: { icon: CheckCircle2, cls: "bg-primary/10 text-primary" },
@@ -58,12 +59,12 @@ export function AttendanceCalendar({ studentId }: { studentId: string }) { const
       <div className="rounded-xl border bg-card p-4 sm:p-5">
         <div className="mb-3 flex items-center justify-between">
           <button type="button" onClick={() => move(-1)} className="rounded-md border p-1.5" aria-label={tt("w28.677")}><ChevronRight className="size-4" /></button>
-          <p className="font-semibold">{MONTHS[ym.m]} {ym.y}</p>
+          <p className="font-semibold">{tw(MONTHS[ym.m] ?? "")} {ym.y}</p>
           <button type="button" onClick={() => move(1)} className="rounded-md border p-1.5" aria-label={tt("w28.678")}><ChevronLeft className="size-4" /></button>
         </div>
         {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} /> : (
           <div className="grid grid-cols-7 gap-1 text-center" role="grid" aria-label={tt("w28.679")}>
-            {WEEK.map((w) => <div key={w} className="py-1 text-[11px] font-semibold text-muted-foreground">{w}</div>)}
+            {WEEK.map((w) => <div key={w} className="py-1 text-[11px] font-semibold text-muted-foreground">{tw(w)}</div>)}
             {monthGrid(ym.y, ym.m).map((d, i) => {
               if (!d) return <div key={"b" + i} />;
               const r = byDate.get(d); const x = r ? ICON[r.status] : null; const I = x?.icon;
@@ -104,7 +105,7 @@ export function AttendanceReport({ studentId, studentName }: { studentId: string
   const q = useRange(studentId, from, to, !bad);
   const rows = (q.data?.rows ?? []).filter((r) => !st || r.status === st);
   const c = countBy(q.data?.rows ?? []);
-  const meta = () => ({ title: tt("w28.685", { studentName }), filters: [tt("w28.686", { from }), tt("w28.687", { to }), st ? tt("w28.81", { p0: ATT_LABEL[st] }) : tt("w28.64")], note: tt("w28.688") });
+  const meta = () => ({ title: tt("w28.685", { studentName }), filters: [tt("w28.686", { from }), tt("w28.687", { to }), st ? tt("w28.81", { p0: ATT_LABEL[st] ?? st }) : tt("w28.64")], note: tt("w28.688") });
   const H = [tt("w28.21"), tt("w28.63"), tt("w28.428")]; const R = () => rows.map((r) => [r.date, ATT_LABEL[r.status] ?? r.status, r.note ?? ""]);
   return (
     <div className="space-y-4">

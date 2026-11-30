@@ -15,11 +15,12 @@ import { ACCOUNT_LABEL, STAFF_FILTERS, matchesStaffFilters, staffCounts, staffFi
 import { StaffDirectoryFilter } from "@/components/staff-directory-filter";
 import { StaffDirectoryAction, type StaffTools } from "@/components/staff-directory-actions";
 import { supabase } from "@/integrations/supabase/client";
-import { useT } from "@/i18n";
+import { useT, localeOf } from "@/i18n";
+import { tw } from "@/i18n/ws28";
 
 type StaffRow = { employee_id: string; full_name: string; employee_no: string | null; job_title: string | null; assignment_note: string | null; department: string | null; phone: string | null; kind: string; school_name: string | null; account: keyof typeof ACCOUNT_LABEL };
 const EMPTY_STAFF: StaffRow[] = [];
-const staffNumber = new Intl.NumberFormat("ar-SA");
+const staffNumber = { format: (n: number) => new Intl.NumberFormat(localeOf()).format(n) };
 
 /** Staff directory with branch-scoped HR fields and separately authorized identity. */
 export function StaffDirectory({ schoolId }: { schoolId: string }) { const tt = useT();
@@ -57,9 +58,9 @@ export function StaffDirectory({ schoolId }: { schoolId: string }) { const tt = 
   const all = q.data ?? EMPTY_STAFF;
   const counts = useMemo(() => staffCounts(all), [all]);
   const filterGroups = useMemo(() => STAFF_FILTERS.filter(([key]) => key !== "tag" || tagView).map(([key, label, empty]) => ({
-    key, label, options: key === "account" ? Object.entries(ACCOUNT_LABEL).map(([value, label]) => ({ value, label }))
+    key, label: tw(label), options: key === "account" ? Object.entries(ACCOUNT_LABEL).map(([value, label]) => ({ value, label }))
       : key === "tag" ? (staffTools?.tags ?? []).map(({ id, name }) => ({ value: id, label: name }))
-      : staffFilterOptions(all.map((r) => r[key]), empty),
+      : staffFilterOptions(all.map((r) => r[key]), tw(empty)),
   })), [all, tagView, staffTools]);
   useEffect(() => setSelected(new Set()), [schoolId, s, filters]);
   const rows = useMemo(() => {
@@ -99,7 +100,7 @@ export function StaffDirectory({ schoolId }: { schoolId: string }) { const tt = 
     <div dir="rtl" className="min-w-0 space-y-4">
       <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {Object.entries(counts).map(([label, count]) => (
-          <div key={label} className="rounded-lg border bg-card p-4"><dt className="text-sm text-muted-foreground">{label}</dt><dd className="font-display text-2xl tabular-nums">{staffNumber.format(count)}</dd></div>
+          <div key={label} className="rounded-lg border bg-card p-4"><dt className="text-sm text-muted-foreground">{tw(label)}</dt><dd className="font-display text-2xl tabular-nums">{staffNumber.format(count)}</dd></div>
         ))}
       </dl>
       <div className="flex flex-wrap items-center gap-2">

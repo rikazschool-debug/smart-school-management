@@ -10,7 +10,8 @@ import { Panel } from "@/components/dashboard/kit";
 import { CAL_KIND, mergeCalendar, type CalItem } from "@/components/events/calendar";
 import { addDays, riyadhToday } from "@/components/admin/shared";
 import { hasEvents, useEvtCaps } from "@/components/events/shared";
-import { useT } from "@/i18n";
+import { useT, localeOf } from "@/i18n";
+import { tw } from "@/i18n/ws28";
 
 const DAYS = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
 /** Saturday that starts the week holding `d` (Riyadh dates, YYYY-MM-DD). */
@@ -33,7 +34,7 @@ export function WeekCalendar({ org, school }: { org: string | null; school: stri
   const items = useMemo(() => mergeCalendar((showEvents ? evt.data ?? [] : []) as never[], (adm.data ?? []) as never[]), [evt.data, adm.data, showEvents]);
   const days = Array.from({ length: 7 }, (_, i) => addDays(start, i));
   const loading = caps.isLoading || adm.isLoading || (showEvents && evt.isLoading);
-  const label = `${new Date(start + "T12:00:00Z").toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { day: "numeric", month: "short" })} — ${new Date(end + "T12:00:00Z").toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { day: "numeric", month: "short", year: "numeric" })}`;
+  const label = `${new Date(start + "T12:00:00Z").toLocaleDateString(localeOf(undefined, true), { day: "numeric", month: "short" })} — ${new Date(end + "T12:00:00Z").toLocaleDateString(localeOf(undefined, true), { day: "numeric", month: "short", year: "numeric" })}`;
   return (
     <Panel title={t("w28.658")} to="/app/events" cta={t("w28.659")}>
       <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -48,7 +49,7 @@ export function WeekCalendar({ org, school }: { org: string | null; school: stri
             const ev = items.filter((x) => x.day === d);
             return (
               <div key={d} className={`rounded-xl border p-2 sm:min-h-24 ${d === today ? "border-primary bg-primary/5" : "bg-background"}`}>
-                <p className={`mb-1 flex items-baseline justify-between text-xs ${d === today ? "font-bold text-primary" : "text-muted-foreground"}`}><span>{DAYS[i]}</span><span className="tabular-nums">{dayNum(d)}</span></p>
+                <p className={`mb-1 flex items-baseline justify-between text-xs ${d === today ? "font-bold text-primary" : "text-muted-foreground"}`}><span>{tw(DAYS[i] ?? "")}</span><span className="tabular-nums">{dayNum(d)}</span></p>
                 {ev.length === 0 ? <p className="text-[11px] text-muted-foreground/70">—</p> : (
                   <ul className="space-y-1">
                     {ev.slice(0, 5).map((e) => <li key={e.key}><CalLink e={e} /></li>)}

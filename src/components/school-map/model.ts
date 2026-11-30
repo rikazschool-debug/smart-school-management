@@ -1,6 +1,7 @@
 
 import { t } from "@/i18n";/** School map (fm_* RPCs). Pure helpers only — rights are decided on the server (fm_save_room / fm_save_building). */
 export type RoomCat = "classroom" | "lab" | "workshop" | "hall" | "library" | "office" | "staff" | "clinic" | "prayer" | "sports" | "canteen" | "storage" | "restroom" | "other";
+import { tw } from "@/i18n/ws28";
 export const CATS: Record<RoomCat, string> = {
   get classroom() { return t("w28.1386"); }, get lab() { return t("w28.1387"); }, get workshop() { return t("w28.1388"); }, get hall() { return t("w28.1389"); }, get library() { return t("w28.1390"); },
   get office() { return t("w28.1391"); }, get staff() { return t("w28.1392"); }, get clinic() { return t("w28.1393"); }, get prayer() { return t("w28.288"); }, get sports() { return t("w28.1394"); },
@@ -19,7 +20,7 @@ export type MapData = { buildings: Building[]; rooms: Room[] };
 export type Caps = { owner: boolean; schools: { id: string; name: string; view: boolean; create: boolean; edit: boolean }[] };
 
 const ORD = ["الأرضي", "الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر"];
-export const floorLabel = (f: number) => (f < 0 ? t("w28.1401") : f === 0 ? t("w28.1402") : t("w28.1403", { p0: ORD[f] ?? f }));
+export const floorLabel = (f: number) => (f < 0 ? t("w28.1401") : f === 0 ? t("w28.1402") : t("w28.1403", { p0: (ORD[f] ? tw(ORD[f]!) : f) }));
 /** Floors of a building from top to bottom, as drawn on the map. */
 export const floorsOf = (b: Pick<Building, "floors" | "has_basement">) => {
   const out: number[] = [];

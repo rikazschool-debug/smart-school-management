@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, type LucideIcon } from "lucide-react";
 import { Area, AreaChart, Bar, BarChart, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { useT } from "@/i18n";
+import { useT, localeOf } from "@/i18n";
 
 export const CHART = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)"];
 
@@ -29,7 +29,8 @@ export function KpiGrid({ children }: { children: ReactNode }) {
   return <div data-workspace-kpis className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">{children}</div>;
 }
 
-export function Panel({ title, to, cta = t("w28.654"), children, className = "" }: { title: string; to?: string | undefined; cta?: string; children: ReactNode; className?: string }) { const t = useT();
+export function Panel({ title, to, cta, children, className = "" }: { title: string; to?: string | undefined; cta?: string; children: ReactNode; className?: string }) { const t = useT();
+  cta = cta ?? t("w28.654");
   return (
     <section data-workspace-panel className={`flex min-w-0 flex-col rounded-2xl border bg-card p-4 shadow-sm ${className}`}>
       <div className="mb-3 flex items-center justify-between gap-2">
@@ -41,7 +42,7 @@ export function Panel({ title, to, cta = t("w28.654"), children, className = "" 
   );
 }
 
-export const NoData = ({ text = t("w28.655") }: { text?: string }) => { const t = useT(); return (<div className="grid h-full min-h-32 place-items-center text-sm text-muted-foreground">{text}</div>); };
+export const NoData = ({ text }: { text?: string }) => { const t = useT(); text = text ?? t("w28.655"); return (<div className="grid h-full min-h-32 place-items-center text-sm text-muted-foreground">{text}</div>); };
 
 const tip = { contentStyle: { borderRadius: 12, border: "1px solid var(--border)", background: "var(--popover)", color: "var(--popover-foreground)", fontSize: 12, direction: "rtl" as const } };
 
@@ -114,7 +115,7 @@ export function Meter({ rows }: { rows: { name: string; value: number; max: numb
 export function lastDays(n: number) {
   const out: { iso: string; name: string }[] = [];
   const fmt = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Riyadh" });
-  const lbl = new Intl.DateTimeFormat("ar-SA", { timeZone: "Asia/Riyadh", weekday: "short" });
+  const lbl = new Intl.DateTimeFormat(localeOf(), { timeZone: "Asia/Riyadh", weekday: "short" });
   for (let i = n - 1; i >= 0; i--) { const d = new Date(Date.now() - i * 86400000); out.push({ iso: fmt.format(d), name: lbl.format(d) }); }
   return out;
 }

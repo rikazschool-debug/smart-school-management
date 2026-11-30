@@ -317,7 +317,7 @@ function Week({ ctx, manage }: { ctx: Ctx; manage: boolean }) { const t = useT()
 const i = (d: string) => new Date(d + "T00:00:00Z").getUTCDay();
 
 // ---------------- list + reports (lead) ----------------
-function DutyList({ ctx }: { ctx: Ctx }) { const t = useT();
+function DutyList({ ctx }: { ctx: Ctx }) { const tt = useT(); const t = useT();
   const today = riyadhToday();
   const [from, setFrom] = useState(weekStartOf(today));
   const [to, setTo] = useState(addDays(weekStartOf(today), 6));
@@ -338,7 +338,7 @@ function DutyList({ ctx }: { ctx: Ctx }) { const t = useT();
   });
   const total = Number(list.data?.[0]?.total ?? 0);
   const sel = selectCls("", true);
-  const filt = [t("w28.82", { p0: from || "—", p1: to || "—" }), status ? t("w28.81", { p0: DUTY_STATUS[status] ?? EXEC_STATUS[status] ?? "لم يطّلع" }) : t("w28.64"), ...(post ? [t("w28.1760", { name: posts.data?.find((p) => p.id === post)?.name })] : []), ...(q.trim() ? [t("w28.83", { p0: q.trim() })] : [])];
+  const filt = [t("w28.82", { p0: from || "—", p1: to || "—" }), status ? t("w28.81", { p0: DUTY_STATUS[status] ?? EXEC_STATUS[status] ?? tt("w28.1751") }) : t("w28.64"), ...(post ? [t("w28.1760", { name: posts.data?.find((p) => p.id === post)?.name })] : []), ...(q.trim() ? [t("w28.83", { p0: q.trim() })] : [])];
   const reset = () => { setPage(0); };
   return (
     <div className="space-y-4">

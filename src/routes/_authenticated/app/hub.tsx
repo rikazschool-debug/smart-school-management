@@ -16,7 +16,8 @@ import { NoticeFiles } from "@/components/comm/notice-files";
 import { CircularsTab } from "@/components/comm/circulars";
 import { DeptPicker } from "@/components/comm/dept-picker";
 import { SectionLocked, useOrgSections } from "@/components/owner-portal";
-import { useT, t as tt } from "@/i18n";
+import { useT, t as tt, localeOf } from "@/i18n";
+import { tw } from "@/i18n/ws28";
 
 // Notifications & meetings hub. Targeting, eligibility, scope and the recipient list are decided by bc_* RPCs on the server.
 type HubTab = "notices" | "meetings" | "circulars";
@@ -35,7 +36,7 @@ type Item = { id: string; ref: string | null; title: string; status: string; rev
 type Detail = { id: string; ref: string | null; title: string; body: string; status: string; rev: number; target: Target; sent_at: string | null; sender: string; copied_from: string | null; can: { edit: boolean; send: boolean; copy: boolean }; recipients: { name: string; school: string; category_label: string; notified: boolean; read_at: string | null }[] | null; log: { action: string; at: string; by: string }[] };
 const CATS: [string, string][] = [["guardian", "أولياء الأمور"], ["student", "الطلاب"], ["teacher", "المعلمون"], ["staff", "الإداريون"], ["maint_school", "مسؤولو صيانة المدارس"], ["maint_bus", "مسؤولو صيانة الباصات"]];
 const LOG: Record<string, string> = { get draft() { return tt("w28.2067"); }, get edit() { return tt("w28.249"); }, get send() { return tt("w28.1919"); }, get copy() { return tt("w28.2068"); }, get discard() { return tt("w28.2069"); } };
-const dt = (s: string | null) => (s ? new Date(s).toLocaleString("ar-SA-u-nu-latn", { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }) : "—");
+const dt = (s: string | null) => (s ? new Date(s).toLocaleString(localeOf(), { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }) : "—");
 
 function Page() { const tt = useT();
   const { active } = useSession();
@@ -83,7 +84,7 @@ function Notices({ org, open, setOpen }: { org: string; open?: string | undefine
           <Input aria-label={tt("w28.1761")} placeholder={tt("w28.2078")} className="h-9 w-56" value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })} />
           <select aria-label={tt("w28.63")} className={sel} value={f.status} onChange={(e) => setF({ ...f, status: e.target.value })}><option value="">{tt("w28.64")}</option><option value="draft">{tt("w28.202")}</option><option value="sent">{tt("w28.2079")}</option></select>
           <select aria-label={tt("w28.307")} className={sel} value={f.school} onChange={(e) => setF({ ...f, school: e.target.value })}><option value="">{tt("w28.1106")}</option>{k.schools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
-          <select aria-label={tt("w28.1096")} className={sel} value={f.category} onChange={(e) => setF({ ...f, category: e.target.value })}><option value="">{tt("w28.1097")}</option>{CATS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
+          <select aria-label={tt("w28.1096")} className={sel} value={f.category} onChange={(e) => setF({ ...f, category: e.target.value })}><option value="">{tt("w28.1097")}</option>{CATS.map(([v, l0]) => <option key={v} value={v}>{tw(l0)}</option>)}</select>
           <div><Label htmlFor="bf">{tt("w28.73")}</Label><Input id="bf" type="date" className="h-9" value={f.from} onChange={(e) => setF({ ...f, from: e.target.value })} /></div>
           <div><Label htmlFor="bt">{tt("w28.74")}</Label><Input id="bt" type="date" className="h-9" value={f.to} onChange={(e) => setF({ ...f, to: e.target.value })} /></div>
         </div>
@@ -150,7 +151,7 @@ function Composer({ org, k, id, onClose }: { org: string; k: Scope; id: string |
             {draftSchools.map((s) => <label key={s.id} className="flex items-center gap-1"><input type="checkbox" checked={form.t.schools.includes(s.id)} onChange={() => setT({ schools: toggle(form.t.schools, s.id), departments: form.t.departments.filter((d) => deps.find((x) => x.id === d)?.school_id !== s.id || !form.t.schools.includes(s.id)) })} />{s.name}</label>)}
           </div></fieldset>
         <fieldset className="rounded-lg border p-3"><legend className="px-1 text-sm font-semibold">{tt("w28.2091")}</legend>
-          <div className="flex flex-wrap gap-3 text-sm">{CATS.map(([v, l]) => <label key={v} className="flex items-center gap-1"><input type="checkbox" checked={form.t.categories.includes(v)} onChange={() => setT({ categories: toggle(form.t.categories, v) })} />{l}</label>)}</div></fieldset>
+          <div className="flex flex-wrap gap-3 text-sm">{CATS.map(([v, l]) => <label key={v} className="flex items-center gap-1"><input type="checkbox" checked={form.t.categories.includes(v)} onChange={() => setT({ categories: toggle(form.t.categories, v) })} />{tw(l)}</label>)}</div></fieldset>
         {form.t.schools.length > 0 && <fieldset className="rounded-lg border p-3"><legend className="px-1 text-sm font-semibold">{tt("w28.2092")}</legend>
           <DeptPicker org={org} schools={form.t.schools} value={form.t.departments} onChange={(v) => setT({ departments: v })} />
           <p className="mt-1 text-xs text-muted-foreground">{tt("w28.2093")}</p></fieldset>}

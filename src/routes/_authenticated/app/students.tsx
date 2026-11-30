@@ -43,7 +43,7 @@ function Page() {
   return <RequireSchool nav="students" peopleRead extra={(p) => !!p["people_family.view"] || !!p["people_family.edit"]}>{(ctx) => <Students ctx={ctx} />}</RequireSchool>;
 }
 
-function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t = useT();
+function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) { const tt = useT(); const t = useT();
   const qc = useQueryClient();
   const sp = useSchoolPerms(ctx.schoolId);
   // edit = owner or people_family.edit (owner-grantable); principal/vice view only — server re-checks (can_manage_students)
@@ -128,7 +128,7 @@ function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t
           } },
           { label: t("w28.41"), text: (r) => r["student_guardians"]?.length ?? 0, render: (r) => { const n = r["student_guardians"]?.length ?? 0; return <span className={`inline-flex min-w-7 justify-center rounded-full px-2 py-0.5 text-xs font-bold ${n ? "bg-primary/10 text-primary" : "bg-destructive/10 text-destructive"}`}>{n}</span>; } },
           { label: t("w28.63"), text: (r) => studentPresence(r["status"]), render: (r) => <span className="whitespace-nowrap rounded-full bg-secondary px-2 py-0.5 text-xs font-medium">{studentPresence(r["status"])}</span> },
-          { label: t("w28.2043"), text: (r) => { const m = studentReadiness(r); return m.length ? t("w28.2044", { p0: m.join("، ") }) : t("w28.2045"); }, render: (r) => {
+          { label: t("w28.2043"), text: (r) => { const m = studentReadiness(r); return m.length ? t("w28.2044", { p0: m.join(tt("w28.443")) }) : t("w28.2045"); }, render: (r) => {
             const m = studentReadiness(r);
             return m.length ? <span className="text-xs text-destructive">{t("w28.2046")} {m.join(t("w28.443"))}</span> : <span className="flex items-center gap-1 whitespace-nowrap text-xs text-primary"><BadgeCheck className="size-3.5" />  {t("w28.2045")}</span>;
           } },

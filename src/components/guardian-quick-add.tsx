@@ -11,7 +11,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { autoAccounts, provisionAccounts, type AutoResult } from "@/lib/accounts.functions";
 import { normPhone } from "@/lib/people-import";
 import { arabicError } from "@/lib/session";
-import { useT, t } from "@/i18n";
+import { useT, t, t as tt } from "@/i18n";
 
 export const ACCOUNT_STATE: Record<string, string> = {
   get linked() { return t("w28.888"); },
@@ -31,8 +31,8 @@ const MSG: Record<string, string> = { get queued() { return t("w28.900"); }, get
 /** Plain-language summary of the automatic logins (student + guardians) and the WhatsApp message. */
 export function autoSummary(r: AutoResult): string {
   const parts: string[] = [];
-  if (r.student) parts.push(t("w28.904", { p0: r.student.state === "error" ? r.student.msg ?? "تعذّر" : ACCOUNT_STATE[r.student.state] ?? r.student.state }));
-  for (const g of r.guardians) parts.push(t("w28.905", { name: g.name, p1: g.state === "error" ? g.msg ?? "تعذّر" : ACCOUNT_STATE[g.state] ?? g.state, p2: MSG[g.message] ? ` — ${MSG[g.message]}` : "" }));
+  if (r.student) parts.push(t("w28.904", { p0: r.student.state === "error" ? r.student.msg ?? tt("w28.1042") : ACCOUNT_STATE[r.student.state] ?? r.student.state }));
+  for (const g of r.guardians) parts.push(t("w28.905", { name: g.name, p1: g.state === "error" ? g.msg ?? tt("w28.1042") : ACCOUNT_STATE[g.state] ?? g.state, p2: MSG[g.message] ? ` — ${MSG[g.message]}` : "" }));
   return parts.join("\n");
 }
 

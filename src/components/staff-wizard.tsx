@@ -18,6 +18,7 @@ import { PermTree, type PermCatalog, type Grant as TGrant } from "@/components/p
 import { Diff, draftOverrides, toGrants, type Effective } from "@/components/perm-person";
 import { LoadingState, ErrorState } from "@/components/states";
 import { useT, t as tt } from "@/i18n";
+import { tw } from "@/i18n/ws28";
 
 type Grant = { section: string; action: string; scope: string };
 type RoleRow = { role_id: string; all: boolean; school_ids: string[]; limit: string };
@@ -116,7 +117,7 @@ export function StaffWizard({ org, school, grantText, onDone, onCancel, catalog 
       <ol className="flex flex-wrap gap-2" aria-label={tt("w28.1610")}>
         {STEPS.map((t, i) => (
           <li key={t} className={"flex items-center gap-2 rounded-full border px-3 py-1 text-xs " + (i === step ? "border-primary bg-primary/10 font-semibold text-primary" : i < step ? "text-primary" : "text-muted-foreground")}>
-            <span className="grid size-5 place-items-center rounded-full bg-secondary text-[11px]">{i < step ? <Check className="size-3" /> : i + 1}</span>{t}
+            <span className="grid size-5 place-items-center rounded-full bg-secondary text-[11px]">{i < step ? <Check className="size-3" /> : i + 1}</span>{tw(t)}
           </li>
         ))}
       </ol>

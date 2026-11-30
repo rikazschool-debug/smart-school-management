@@ -10,7 +10,8 @@ import { selectCls } from "@/components/ui/native-select";
 import { LoadingState } from "@/components/states";
 import { arabicError } from "@/lib/session";
 import { formatAcademicYear } from "@/lib/academic-year";
-import { useT, t } from "@/i18n";
+import { useT, t, localeOf } from "@/i18n";
+import { tw } from "@/i18n/ws28";
 
 const QS = [["has_file", "هل يوجد ملف الطالب؟"], ["noor", "هل الطالب محجوب في نظام نور؟"], ["promissory", "هل عليه سند لأمر؟"], ["legal", "هل تم الرفع قضائيًا؟"]] as const;
 type Q = (typeof QS)[number][0];
@@ -51,7 +52,7 @@ export function WithdrawForm({ student, onDone }: { student: Row; onDone: () => 
         </select>
         {to === "__ext" && <Input aria-label={t("w28.1660")} placeholder={t("w28.1660")} value={ext} onChange={(x) => setExt(x.target.value)} />}</div>
     </div>
-    <div className="grid gap-2 sm:grid-cols-2">{QS.map(([k, l]) => <fieldset key={k} className="rounded-lg border p-2.5"><legend className="px-1 text-sm font-semibold">{l} *</legend>
+    <div className="grid gap-2 sm:grid-cols-2">{QS.map(([k, l]) => <fieldset key={k} className="rounded-lg border p-2.5"><legend className="px-1 text-sm font-semibold">{tw(l)} *</legend>
       <div className="flex gap-4 text-sm">{[true, false].map((v) => <label key={String(v)} className="flex items-center gap-1.5"><input type="radio" name={`wd-${k}`} checked={a[k] === v} onChange={() => setA({ ...a, [k]: v })} />{yn(v)}</label>)}</div></fieldset>)}</div>
     <div className="space-y-1.5"><Label htmlFor="wd-notes">{t("w28.383")}</Label><Textarea id="wd-notes" value={notes} onChange={(x) => setNotes(x.target.value)} /></div>
     <p className="text-xs text-muted-foreground">{t("w28.1661")}</p>
@@ -68,6 +69,6 @@ export function WithdrawalRecord({ student }: { student: string }) { const t = u
   if (q.isLoading) return <LoadingState rows={2} />;
   if (!q.data?.length) return <p className="pt-3 text-sm text-muted-foreground">{t("w28.1664")}</p>;
   return <div className="space-y-3 pt-3">{q.data.map((r) => <dl key={r["id"]} className="grid gap-2 rounded-xl border p-3 text-sm sm:grid-cols-3">
-    {([[t("w28.380"), formatAcademicYear(r["academic_years"]?.name)], [t("w28.1655"), `${r["sections"]?.grades?.name ?? ""} / ${r["sections"]?.name ?? ""}`], [t("w28.1665"), r["effective_date"]], [t("w28.1657"), r["to"]?.name ?? r["to_school_name"] ?? t("w28.1658")], [t("w28.1666"), yn(r["has_file"])], [t("w28.1667"), yn(r["noor_blocked"])], [t("w28.1668"), yn(r["has_promissory"])], [t("w28.1669"), yn(r["legal_action"])], [t("w28.1670"), names.data?.[r["approved_by"]] ?? "—"], [t("w28.1671"), new Date(r["approved_at"]).toLocaleString("ar-SA", { timeZone: "Asia/Riyadh" })], [t("w28.383"), r["notes"] ?? "—"]] as [string, unknown][]).map(([k, v]) => <div key={k}><dt className="text-xs text-muted-foreground">{k}</dt><dd className="font-medium">{String(v)}</dd></div>)}
+    {([[t("w28.380"), formatAcademicYear(r["academic_years"]?.name)], [t("w28.1655"), `${r["sections"]?.grades?.name ?? ""} / ${r["sections"]?.name ?? ""}`], [t("w28.1665"), r["effective_date"]], [t("w28.1657"), r["to"]?.name ?? r["to_school_name"] ?? t("w28.1658")], [t("w28.1666"), yn(r["has_file"])], [t("w28.1667"), yn(r["noor_blocked"])], [t("w28.1668"), yn(r["has_promissory"])], [t("w28.1669"), yn(r["legal_action"])], [t("w28.1670"), names.data?.[r["approved_by"]] ?? "—"], [t("w28.1671"), new Date(r["approved_at"]).toLocaleString(localeOf(), { timeZone: "Asia/Riyadh" })], [t("w28.383"), r["notes"] ?? "—"]] as [string, unknown][]).map(([k, v]) => <div key={k}><dt className="text-xs text-muted-foreground">{k}</dt><dd className="font-medium">{String(v)}</dd></div>)}
   </dl>)}</div>;
 }

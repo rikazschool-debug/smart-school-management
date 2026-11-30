@@ -10,20 +10,21 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { CheckCircle2, ClipboardList, Headphones, ShieldCheck } from "lucide-react";
 import { useT, t } from "@/i18n";
+import { tw } from "@/i18n/ws28";
 
 const STAGES = [["kg", "رياض الأطفال"], ["primary", "ابتدائي"], ["middle", "متوسط"], ["secondary", "ثانوي"], ["intl", "مسار دولي"]] as const;
-const schema = z.object({
-  org_name: z.string().trim().min(2, "اسم المؤسسة مطلوب").max(150),
-  contact_name: z.string().trim().min(2, "اسم المسؤول مطلوب").max(100),
+const mkSchema = () => z.object({
+  org_name: z.string().trim().min(2, tw("اسم المؤسسة مطلوب")).max(150),
+  contact_name: z.string().trim().min(2, tw("اسم المسؤول مطلوب")).max(100),
   job_title: z.string().trim().max(100),
-  phone: z.string().trim().regex(/^\+?[0-9]{9,15}$/, "رقم الجوال غير صحيح"),
-  email: z.union([z.literal(""), z.string().trim().email("البريد الإلكتروني غير صحيح").max(255)]),
+  phone: z.string().trim().regex(/^\+?[0-9]{9,15}$/, tw("رقم الجوال غير صحيح")),
+  email: z.union([z.literal(""), z.string().trim().email(tw("البريد الإلكتروني غير صحيح")).max(255)]),
   city: z.string().trim().max(80),
-  schools_count: z.string().regex(/^\d{0,3}$/, "عدد غير صحيح"),
-  students_count: z.string().regex(/^\d{0,6}$/, "عدد غير صحيح"),
+  schools_count: z.string().regex(/^\d{0,3}$/, tw("عدد غير صحيح")),
+  students_count: z.string().regex(/^\d{0,6}$/, tw("عدد غير صحيح")),
   notes: z.string().trim().max(1000),
 });
-type F = z.infer<typeof schema>;
+type F = z.infer<ReturnType<typeof mkSchema>>;
 const EMPTY: F = { org_name: "", contact_name: "", job_title: "", phone: "", email: "", city: "", schools_count: "", students_count: "", notes: "" };
 
 export function RegisterForm() { const t = useT();
@@ -43,7 +44,7 @@ export function RegisterForm() { const t = useT();
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    const r = schema.safeParse(f);
+    const r = mkSchema().safeParse(f);
     if (!r.success) { const m: typeof err = {}; for (const i of r.error.issues) m[i.path[0] as keyof F] ??= i.message; setErr(m); return; }
     setErr({}); setBusy(true);
     const { data, error } = await supabase.rpc("signup_request_submit" as never, { _p: { ...r.data, stages, form_token: token, website: trap } } as never);
@@ -84,7 +85,7 @@ export function RegisterForm() { const t = useT();
         <div className="flex flex-wrap gap-2">
           {STAGES.map(([k, l]) => { const on = stages.includes(k); return (
             <button key={k} type="button" aria-pressed={on} onClick={() => setStages((s) => on ? s.filter((x) => x !== k) : [...s, k])}
-              className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${on ? "border-primary bg-primary text-primary-foreground" : "hover:bg-muted"}`}>{l}</button>
+              className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${on ? "border-primary bg-primary text-primary-foreground" : "hover:bg-muted"}`}>{tw(l)}</button>
           ); })}
         </div>
       </div>

@@ -19,6 +19,7 @@ import { archiveDay, archiveDetails, filterArchive, recordCategory, recordType, 
 import { RecordResponsible } from "@/components/school-responsibilities";
 import { ATTACHMENT_ACCEPT, DOCUMENT_TYPES, SERVICE_TYPES, withSavedOption } from "./form-options";
 import { useT, t as tt } from "@/i18n";
+import { tw } from "@/i18n/ws28";
 
 export type OrgDocsTab = "docs" | "contractors" | "archive";
 type Tab = OrgDocsTab;
@@ -29,7 +30,7 @@ const STATUS: Record<string, [string, string]> = {
   expired: ["منتهية", "bg-destructive/10 text-destructive"], none: ["بلا تاريخ انتهاء", "bg-muted text-muted-foreground"],
 };
 
-function Badge({ s }: { s: string }) { const [l, c] = STATUS[s] ?? STATUS["none"]!; return <span className={`rounded-full px-2 py-0.5 text-xs ${c}`}>{l}</span>; }
+function Badge({ s }: { s: string }) { const [l, c] = STATUS[s] ?? STATUS["none"]!; return <span className={`rounded-full px-2 py-0.5 text-xs ${c}`}>{tw(l)}</span>; }
 
 async function openOrgFile(id: string) {
   const { data: f } = await db.from("files").select("storage_path,name").eq("id", id).maybeSingle();
@@ -107,11 +108,11 @@ function ArchivePane({ org }: { org: string }) { const tt = useT();
     const meta = { title: tt("w28.956"), filters: [filters.category, filters.from && tt("w28.686", { from: filters.from }), filters.to && tt("w28.687", { to: filters.to })].filter(Boolean) };
     const data = rows.map((r) => {
       const details = new Map(archiveDetails(r));
-      return [recordType(r), r.name, recordCategory(r), archiveDay(r), STATUS[r.status]?.[0] ?? "—", ...REPORT_FIELDS.slice(5).map((k) => details.get(k) ?? "")];
+      return [recordType(r), r.name, recordCategory(r), archiveDay(r), (STATUS[r.status] ? tw(STATUS[r.status]![0]) : "—"), ...REPORT_FIELDS.slice(5).map((k) => details.get(k) ?? "")];
     });
-    if (format === "excel") return exportXlsx(meta, REPORT_FIELDS, data);
-    if (format === "pdf") return exportPdf(meta, REPORT_FIELDS, data);
-    return printReport(meta, REPORT_FIELDS, data);
+    if (format === "excel") return exportXlsx(meta, REPORT_FIELDS.map(tw), data);
+    if (format === "pdf") return exportPdf(meta, REPORT_FIELDS.map(tw), data);
+    return printReport(meta, REPORT_FIELDS.map(tw), data);
   };
   return <section aria-label={tt("w28.950")} className="space-y-4">
     <div className="flex flex-wrap items-end gap-2">
@@ -203,7 +204,7 @@ function DocForm({ org, caps, init, close }: { org: string; caps: Caps; init: Pa
     <form className="mb-4 rounded-lg border bg-card p-4" onSubmit={(e) => { e.preventDefault(); if (!save.isPending) save.mutate(); }}>
       <div className="mb-3 flex items-center justify-between"><h3 className="font-bold">{init.id ? tt("w28.977") : tt("w28.978")}</h3><Button type="button" size="sm" variant="ghost" onClick={close} aria-label={tt("w28.86")}><X className="size-4" /></Button></div>
       <div className="grid gap-3 sm:grid-cols-2">
-        <div className="space-y-1"><Label htmlFor="od-kind">{tt("w28.979")}</Label><select id="od-kind" className={selectCls("w-full")} value={f.kind} onChange={set("kind")} required><option value="" disabled>{tt("w28.980")}</option>{withSavedOption(DOCUMENT_TYPES, init.kind).map((k) => <option key={k} value={k}>{k}</option>)}</select></div>
+        <div className="space-y-1"><Label htmlFor="od-kind">{tt("w28.979")}</Label><select id="od-kind" className={selectCls("w-full")} value={f.kind} onChange={set("kind")} required><option value="" disabled>{tt("w28.980")}</option>{withSavedOption(DOCUMENT_TYPES, init.kind).map((k) => <option key={k} value={k}>{tw(k)}</option>)}</select></div>
         <div className="space-y-1"><Label htmlFor="od-name">{tt("w28.981")}</Label><Input id="od-name" value={f.name} onChange={set("name")} required minLength={2} /></div>
         <div className="space-y-1"><Label htmlFor="od-no">{tt("w28.982")}</Label><Input id="od-no" value={f.doc_no} onChange={set("doc_no")} /></div>
         <div className="space-y-1"><Label htmlFor="od-issuer">{tt("w28.983")}</Label><Input id="od-issuer" value={f.issuer} onChange={set("issuer")} /></div>
@@ -299,7 +300,7 @@ function ConForm({ org, caps, init, close }: { org: string; caps: Caps; init: Pa
       </div>
       <Section title={tt("w28.998")}>
         <div className="space-y-1"><Label htmlFor="oc-n">{tt("w28.999")}</Label><Input id="oc-n" value={f.name} onChange={set("name")} placeholder={tt("w28.1000")} /></div>
-        <div className="space-y-1"><Label htmlFor="oc-s">{tt("w28.1001")}</Label><select id="oc-s" className={selectCls("w-full")} value={f.service} onChange={set("service")}><option value="" disabled>{tt("w28.991")}</option>{withSavedOption(SERVICE_TYPES, init.service).map((k) => <option key={k} value={k}>{k}</option>)}</select></div>
+        <div className="space-y-1"><Label htmlFor="oc-s">{tt("w28.1001")}</Label><select id="oc-s" className={selectCls("w-full")} value={f.service} onChange={set("service")}><option value="" disabled>{tt("w28.991")}</option>{withSavedOption(SERVICE_TYPES, init.service).map((k) => <option key={k} value={k}>{tw(k)}</option>)}</select></div>
       </Section>
       <Section title={tt("w28.584")}>
         <div className="space-y-1 sm:col-span-2"><Label htmlFor="oc-c">{tt("w28.1002")}</Label><Input id="oc-c" value={f.contact_name} onChange={set("contact_name")} /></div>

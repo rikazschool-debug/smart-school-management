@@ -3,7 +3,8 @@ import { db } from "@/components/crud-page";
 import { toast } from "sonner";
 import { FileList, Uploader } from "@/components/homework/files";
 import { arabicError } from "@/lib/session";
-import { useT, t as tt } from "@/i18n";
+import { useT, t as tt, localeOf } from "@/i18n";
+import { tw } from "@/i18n/ws28";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = any;
 
@@ -42,7 +43,7 @@ export function Pill({ children, tone = "muted" }: { children: React.ReactNode; 
   return <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${cls}`}>{children}</span>;
 }
 
-export const fmt = (d?: string | null) => (d ? new Date(d).toLocaleString("ar-SA", { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }) : "—");
+export const fmt = (d?: string | null) => (d ? new Date(d).toLocaleString(localeOf(), { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }) : "—");
 
 export function useEvents(entity: string, id: string) {
   return useQuery({
@@ -148,7 +149,7 @@ export const riyadhToday = () => new Date(Date.now() + 3 * 3600e3).toISOString()
 export const addDays = (d: string, n: number) => new Date(Date.parse(d + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10);
 export const weekStartOf = (d: string) => addDays(d, -new Date(d + "T00:00:00Z").getUTCDay());
 export const DAY_NAMES = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
-export const dayName = (d: string) => DAY_NAMES[new Date(d + "T00:00:00Z").getUTCDay()]!;
+export const dayName = (d: string) => tw(DAY_NAMES[new Date(d + "T00:00:00Z").getUTCDay()]!);
 export const hm = (t?: string | null) => (t ? t.slice(0, 5) : "");
 export const riyadhDate = (ts: string) => new Date(ts).toLocaleDateString("en-CA", { timeZone: "Asia/Riyadh" });
 export const riyadhTime = (ts: string) => new Date(ts).toLocaleTimeString("en-GB", { timeZone: "Asia/Riyadh", hour: "2-digit", minute: "2-digit" });

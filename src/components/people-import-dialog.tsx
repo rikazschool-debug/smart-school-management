@@ -375,7 +375,7 @@ export function PeopleImport({ kind, schoolId }: { kind: PKind; schoolId: string
       <Button variant="outline" size="sm" onClick={() => { reset(); setOpen("import"); }}><FileUp className="size-4" />  {tt("w28.1054")}</Button>
       <Dialog open={!!open} onOpenChange={(o) => { if (!busy && !o) setOpen(null); }}>
         <DialogContent dir="rtl" className="max-h-[92dvh] max-w-5xl overflow-y-auto">
-          <DialogHeader><DialogTitle>{open === "single" ? tt("w28.1055", { p0: kind === "students" ? "طالب" : "معلم" }) : tt("w28.1056", { p0: TITLE[kind] })}</DialogTitle></DialogHeader>
+          <DialogHeader><DialogTitle>{open === "single" ? tt("w28.1055", { p0: kind === "students" ? tt("w28.515") : tt("w28.516") }) : tt("w28.1056", { p0: TITLE[kind] })}</DialogTitle></DialogHeader>
           <p className="text-xs text-muted-foreground">
             {kind === "students"
               ? tt("w28.1057")
@@ -420,7 +420,7 @@ export function PeopleImport({ kind, schoolId }: { kind: PKind; schoolId: string
                       <p className="text-sm font-medium">{tt("w28.1067")}</p>
                       {unmatched.map((u) => (
                         <label key={u.key} className="flex flex-wrap items-center gap-2 text-xs">
-                          <span className="min-w-40">«{u.grade} / {u.section}» ({u.count}  {tt("w28.845")}{sectionSuggestion(u.section) ? tt("w28.1068", { p0: sectionSuggestion(u.section) }) : ""}</span>
+                          <span className="min-w-40">«{u.grade} / {u.section}» ({u.count}  {tt("w28.845")}{sectionSuggestion(u.section) ? tt("w28.1068", { p0: sectionSuggestion(u.section) ?? "" }) : ""}</span>
                           <select aria-label={tt("w28.1069", { grade: u.grade, section: u.section })} className={selectCls("w-64", true)} value={choice.get(u.key) ?? ""} onChange={(e) => choose(u.key, e.target.value)}>
                             <option value="">{tt("w28.1070")}</option>
                             {(lookups?.secList ?? []).map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}

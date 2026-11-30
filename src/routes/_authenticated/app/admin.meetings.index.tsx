@@ -47,7 +47,7 @@ function Meetings({ ctx }: { ctx: Ctx }) { const t = useT();
   );
 }
 
-function DecisionList({ ctx }: { ctx: Ctx }) { const t = useT();
+function DecisionList({ ctx }: { ctx: Ctx }) { const tt = useT(); const t = useT();
   const [scope, setScope] = useState("mine");
   const [status, setStatus] = useState("open");
   const [q, setQ] = useState("");
@@ -68,7 +68,7 @@ function DecisionList({ ctx }: { ctx: Ctx }) { const t = useT();
           <option value="">{t("w28.64")}</option><option value="open">{t("w28.356")}</option><option value="overdue">{t("w28.1970")}</option>{Object.entries(TASK_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
         <div className="ms-auto"><ExportButtons title={t("w28.1958")} school={ctx.schoolName} headers={[t("w28.1971"), t("w28.1963"), t("w28.1964"), t("w28.1362"), t("w28.63"), t("w28.1972")]}
-          filters={[scope === "mine" ? t("w28.311") : t("w28.62"), status ? t("w28.81", { p0: TASK_STATUS[status] ?? (status === "open" ? "المفتوحة" : "المتأخرة") }) : t("w28.64"), ...(q.trim() ? [t("w28.83", { p0: q.trim() })] : []), t("w28.1973")]}
+          filters={[scope === "mine" ? t("w28.311") : t("w28.62"), status ? t("w28.81", { p0: TASK_STATUS[status] ?? (status === "open" ? tt("w28.356") : tt("w28.1970")) }) : t("w28.64"), ...(q.trim() ? [t("w28.83", { p0: q.trim() })] : []), t("w28.1973")]}
           rows={async () => (await fetchAllRows((o) => db.rpc("adm_decision_list" as never, args(100, o) as never))).map((d) => [d.body, d.assignee_name, d.due_date, PRIORITY[d.priority], TASK_STATUS[d.status], d.meeting_title])} /></div>
       </div>
       <p className="text-xs text-muted-foreground">{t("w28.1974")} {total}  {t("w28.88")}</p>

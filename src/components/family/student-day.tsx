@@ -6,12 +6,12 @@ import { Button } from "@/components/ui/button";
 import { usePageMeta } from "@/lib/page-meta";
 import { useRiyadhNow } from "./timetable-view";
 import type { ChildData } from "./child-overview";
-import { useT } from "@/i18n";
+import { useT, localeOf } from "@/i18n";
 
 const hm = (time: string | null) => time?.slice(0, 5) ?? "";
-const formatDate = new Intl.DateTimeFormat("ar-SA-u-ca-gregory", {
+const formatDate = { format: (d: Date) => new Intl.DateTimeFormat(localeOf(undefined, true), {
   weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Riyadh",
-});
+}).format(d) };
 
 export function StudentDay({ data, work, onAttendance }: { data: ChildData; work: ReactNode; onAttendance: () => void }) { const t = useT();
   const now = useRiyadhNow();

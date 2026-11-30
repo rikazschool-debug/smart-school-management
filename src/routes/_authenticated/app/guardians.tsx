@@ -20,7 +20,7 @@ import { autoAccounts } from "@/lib/accounts.functions";
 import { useServerFn } from "@tanstack/react-start";
 import { StudentMultiPick } from "@/components/guardian-link-panel";
 import { GuardianImport } from "@/components/guardian-import-dialog";
-import { useT, t } from "@/i18n";
+import { useT, t, localeOf } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/guardians")({
   component: Page,
@@ -37,7 +37,7 @@ function Page() {
   );
 }
 
-function Guardians({ schoolId, role }: { schoolId: string; role: Parameters<typeof canManageStudents>[0] }) { const t = useT();
+function Guardians({ schoolId, role }: { schoolId: string; role: Parameters<typeof canManageStudents>[0] }) { const tt = useT(); const t = useT();
   const sp = useSchoolPerms(schoolId);
   const w = role === "org_owner" || !!sp?.["people_family.edit"];
   const [viewing, setViewing] = useState<Row | null>(null);
@@ -79,7 +79,7 @@ function Guardians({ schoolId, role }: { schoolId: string; role: Parameters<type
           } },
           { label: t("w28.1047"), text: (r) => (r["user_id"] ? t("w28.1174") : t("w28.873")), render: (r) => (r["user_id"] ? <span className="text-primary">{t("w28.1174")}</span> : <span className="text-muted-foreground">{t("w28.873")}</span>) },
           { label: t("w28.2042"), text: (r) => MSG_STATE[msgs.data?.get(r["id"]) ?? ""] ?? "—", render: (r) => <span className="text-xs">{MSG_STATE[msgs.data?.get(r["id"]) ?? ""] ?? "—"}</span> },
-          { label: t("w28.2043"), text: (r) => { const m = guardianReadiness(r); return m.length ? t("w28.2044", { p0: m.join("، ") }) : t("w28.2045"); }, render: (r) => {
+          { label: t("w28.2043"), text: (r) => { const m = guardianReadiness(r); return m.length ? t("w28.2044", { p0: m.join(tt("w28.443")) }) : t("w28.2045"); }, render: (r) => {
             const m = guardianReadiness(r);
             return m.length ? <span className="text-xs text-destructive">{t("w28.2046")} {m.join(t("w28.443"))}</span> : <span className="flex items-center gap-1 text-xs text-primary"><BadgeCheck className="size-3.5" />  {t("w28.2045")}</span>;
           } },
@@ -153,7 +153,7 @@ function GuardianDetail({ g, canManage }: { g: Row; canManage: boolean }) { cons
         <div>
           <h3 className="mb-2 font-semibold">{t("w28.2054")}</h3>
           {!log.data?.length ? <p className="text-muted-foreground">{t("w28.2055")}</p> : log.data.map((l, i) => (
-            <p key={i} className="text-xs"><span dir="ltr">{localPhone(l["old_phone"]) || "—"} ← {localPhone(l["new_phone"]) || "—"}</span> · {new Date(l["created_at"]).toLocaleString("ar-SA")}</p>
+            <p key={i} className="text-xs"><span dir="ltr">{localPhone(l["old_phone"]) || "—"} ← {localPhone(l["new_phone"]) || "—"}</span> · {new Date(l["created_at"]).toLocaleString(localeOf())}</p>
           ))}
         </div>
       )}

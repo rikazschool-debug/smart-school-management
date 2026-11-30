@@ -2,6 +2,7 @@ import { BarChart3, Bell, BookOpen, Building2, CalendarClock, ClipboardCheck, Fi
 import { useState } from "react";
 import { Reveal } from "@/components/site/shell";
 import { useT, t as tt } from "@/i18n";
+import { tw } from "@/i18n/ws28";
 
 export type Feature = { icon: LucideIcon; t: string; d: string };
 
@@ -48,7 +49,7 @@ export function RoleTabs() { const tt = useT();
           <ul className="mt-5 space-y-3">
             {tab.points.map((p, i) => (
               <li key={p} className="site-page flex items-start gap-3" style={{ animationDelay: `${i * 80}ms` }}>
-                <span className="mt-1.5 size-2 shrink-0 rounded-full bg-accent" /><span>{p}</span>
+                <span className="mt-1.5 size-2 shrink-0 rounded-full bg-accent" /><span>{tw(p)}</span>
               </li>
             ))}
           </ul>

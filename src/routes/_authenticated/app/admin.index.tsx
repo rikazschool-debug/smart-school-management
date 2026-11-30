@@ -184,7 +184,7 @@ function Tasks({ ctx }: { ctx: Ctx }) { const tt = useT();
         </select>
         <div className="ms-auto flex gap-2">
           <ExportButtons title={tt("w28.548")} school={ctx.schoolName} headers={[tt("w28.9"), tt("w28.364"), tt("w28.1361"), tt("w28.63"), tt("w28.1362"), tt("w28.1843"), tt("w28.1844")]}
-            filters={[scope === "all" ? tt("w28.62") : scope === "mine" ? tt("w28.311") : tt("w28.1839"), status ? tt("w28.81", { p0: TASK_STATUS[status] ?? (status === "open" ? "المفتوحة" : status) }) : tt("w28.64"), ...(priority ? [tt("w28.1845", { p0: PRIORITY[priority] })] : []), ...(q.trim() ? [tt("w28.83", { p0: q.trim() })] : []), tt("w28.1846")]}
+            filters={[scope === "all" ? tt("w28.62") : scope === "mine" ? tt("w28.311") : tt("w28.1839"), status ? tt("w28.81", { p0: TASK_STATUS[status] ?? (status === "open" ? tt("w28.356") : status) }) : tt("w28.64"), ...(priority ? [tt("w28.1845", { p0: PRIORITY[priority] ?? priority })] : []), ...(q.trim() ? [tt("w28.83", { p0: q.trim() })] : []), tt("w28.1846")]}
             rows={async () => {
               const data = await fetchAll((o) => db.rpc("adm_task_list", { _school: ctx.schoolId, _scope: scope, _q: q.trim() || null, _status: status || null, _priority: priority || null, _assignee: null, _dept: null, _from: null, _to: null, _limit: 100, _offset: o }));
               return data.map((t) => [t.title, t.assignee_name, t.assigner_name, TASK_STATUS[t.status], PRIORITY[t.priority], t.start_date, `${t.progress}%`]);
@@ -293,7 +293,7 @@ function Requests({ ctx }: { ctx: Ctx }) { const tt = useT();
           <option value="">{tt("w28.64")}</option><option value="open">{tt("w28.356")}</option>{Object.entries(REQ_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
         <div className="ms-auto"><ExportButtons title={tt("w28.1869")} school={ctx.schoolName} headers={[tt("w28.1368"), tt("w28.972"), tt("w28.1369"), tt("w28.364"), tt("w28.63"), tt("w28.391")]}
-          filters={[scope === "all" ? tt("w28.355") : scope === "mine" ? tt("w28.1867") : tt("w28.1868"), status ? tt("w28.81", { p0: REQ_STATUS[status] ?? "المفتوحة" }) : tt("w28.64"), ...(q.trim() ? [tt("w28.83", { p0: q.trim() })] : []), tt("w28.1870")]}
+          filters={[scope === "all" ? tt("w28.355") : scope === "mine" ? tt("w28.1867") : tt("w28.1868"), status ? tt("w28.81", { p0: REQ_STATUS[status] ?? tt("w28.356") }) : tt("w28.64"), ...(q.trim() ? [tt("w28.83", { p0: q.trim() })] : []), tt("w28.1870")]}
           rows={async () => {
             const data = await fetchAll((o) => db.rpc("adm_request_list", { _school: ctx.schoolId, _scope: scope, _q: q.trim() || null, _status: status || null, _form: null, _limit: 100, _offset: o }));
             return data.map((r) => [r.form_name, tt("w28.1871", { form_version: r.form_version }), r.submitted_by, r.handler, REQ_STATUS[r.status], r.submitted_at ? new Date(r.submitted_at).toLocaleDateString("en-CA", { timeZone: "Asia/Riyadh" }) : ""]);

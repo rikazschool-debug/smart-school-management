@@ -18,7 +18,7 @@ import { rpc } from "@/components/hr/shared";
 import { arabicError, useSession } from "@/lib/session";
 import { printReport } from "@/lib/export";
 import { CATS, CAT_ORDER, ROOM_STATUS, filterRooms, floorLabel, floorsOf, mapPrintScope, mapStats, roomProblems, type Building, type Caps, type MapData, type Room, type RoomCat } from "./model";
-import { useT, t } from "@/i18n";
+import { useT, t, t as tt } from "@/i18n";
 
 const ICON: Record<RoomCat, LucideIcon> = {
   classroom: School, lab: FlaskConical, workshop: Cpu, hall: Presentation, library: Library, office: Briefcase, staff: Coffee, clinic: Stethoscope,
@@ -124,9 +124,9 @@ function printMap(data: MapData, school: string, category: RoomCat | "") {
   }));
   printReport({ title: t("w28.1410"), school, filters: category ? [CATS[category]] : [], count: false, details: [
     t("w28.1428", { length: data.buildings.length, rooms: stats.rooms, maintenance: stats.maintenance, closed: stats.closed, noResp: stats.noResp }),
-    t("w28.1429", { p0: stats.withCapacity ? `${stats.capacity} مقعد في ${stats.withCapacity} غرفة` : "لم تُسجَّل" }),
+    t("w28.1429", { p0: stats.withCapacity ? tt("w28.2377", { capacity: stats.capacity, withCapacity: stats.withCapacity }) : tt("w28.1441") }),
     ...stats.byCat.map(({ cat, count }) => `${CATS[cat]}: ${count}`),
-    ...data.buildings.map((b) => t("w28.1430", { name: b.name, floors: b.floors, p2: b.has_basement ? " + قبو" : "", p3: b.notes ? ` · ملاحظات المبنى: ${b.notes}` : "" })),
+    ...data.buildings.map((b) => t("w28.1430", { name: b.name, floors: b.floors, p2: b.has_basement ? tt("w28.1451") : "", p3: b.notes ? tt("w28.2378", { notes: b.notes }) : "" })),
   ] }, [t("w28.1431"), t("w28.1432"), t("w28.1433"), t("w28.63"), t("w28.1434"), t("w28.1435"), t("w28.1436")], rows);
 }
 

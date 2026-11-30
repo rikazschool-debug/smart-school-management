@@ -16,7 +16,7 @@ import type { ChildTab } from "./search";
 import { TimetableView } from "./timetable-view";
 import { AttendanceCalendar, AttendanceReport } from "./attendance";
 import { StudentDay } from "./student-day";
-import { useT } from "@/i18n";
+import { useT, localeOf } from "@/i18n";
 
 /** One child's (or the student's own) overview. Everything comes from family_child, which checks the link on the server. */
 export type ChildData = {
@@ -132,7 +132,7 @@ export function ChildOverview({ studentId, initialTab, studentHome }: { studentI
   );
 }
 
-const money = (n: number, c: string | null) => new Intl.NumberFormat("ar-SA", { style: "currency", currency: c ?? "SAR" }).format(Math.abs(n));
+const money = (n: number, c: string | null) => new Intl.NumberFormat(localeOf(), { style: "currency", currency: c ?? "SAR" }).format(Math.abs(n));
 
 function Finance({ f }: { f: NonNullable<ChildData["finance"]> }) { const tt = useT();
   return (
@@ -147,10 +147,10 @@ function Finance({ f }: { f: NonNullable<ChildData["finance"]> }) { const tt = u
           <>
             <p className="text-sm text-muted-foreground">{Number(f.balance) > 0 ? tt("w28.723") : Number(f.balance) < 0 ? tt("w28.724") : tt("w28.725")}</p>
             <p className="text-2xl font-bold">{money(Number(f.balance ?? 0), f.currency)}</p>
-            <p className="mt-1 text-xs text-muted-foreground">{tt("w28.726")} {f.synced_at ? new Date(f.synced_at).toLocaleString("ar-SA", { timeZone: "Asia/Riyadh" }) : "—"}</p>
+            <p className="mt-1 text-xs text-muted-foreground">{tt("w28.726")} {f.synced_at ? new Date(f.synced_at).toLocaleString(localeOf(), { timeZone: "Asia/Riyadh" }) : "—"}</p>
             <p className="mb-2 mt-4 font-semibold">{tt("w28.727")}</p>
             {!f.payments.length ? <p className="text-sm text-muted-foreground">{tt("w28.728")}</p> : (
-              <ul className="space-y-1 text-sm">{f.payments.map((p, i) => <li key={i} className="flex justify-between"><span>{new Date(p.paid_at).toLocaleDateString("ar-SA", { timeZone: "Asia/Riyadh" })}{p.ref ? ` · ${p.ref}` : ""}</span><span>{money(p.amount, f.currency)}</span></li>)}</ul>
+              <ul className="space-y-1 text-sm">{f.payments.map((p, i) => <li key={i} className="flex justify-between"><span>{new Date(p.paid_at).toLocaleDateString(localeOf(), { timeZone: "Asia/Riyadh" })}{p.ref ? ` · ${p.ref}` : ""}</span><span>{money(p.amount, f.currency)}</span></li>)}</ul>
             )}
           </>
         )}

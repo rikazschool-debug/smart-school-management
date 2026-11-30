@@ -160,7 +160,7 @@ export function PeoplePicker({ purpose, school, org, post, value, onChange, sing
           ))}
       </ul>
       <p className="text-xs text-muted-foreground">
-        {total > 50 && (task || total > rows.length + exclude.length) ? tt("w28.1111", { total, p1: task ? "ضيّق البحث أو الفلاتر" : "اكتب أحرفًا أكثر لتضييق النتائج" }) : ""}
+        {total > 50 && (task || total > rows.length + exclude.length) ? tt("w28.1111", { total, p1: task ? tt("w28.2375") : tt("w28.2376") }) : ""}
         {!single ? tt("w28.1112", { length: value.length }) : ""}
       </p>
     </div>

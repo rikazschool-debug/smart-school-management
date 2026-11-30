@@ -3,6 +3,7 @@ import { Check, Minus, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal, SectionTitle, SiteShell } from "@/components/site/shell";
 import { useT, t } from "@/i18n";
+import { tw } from "@/i18n/ws28";
 
 export const Route = createFileRoute("/pricing")({
   head: () => ({
@@ -49,7 +50,7 @@ function Pricing() { const t = useT();
                 <p className={`mt-1 text-sm ${p.best ? "text-primary-foreground/80" : "text-muted-foreground"}`}>{p.for}</p>
                 <p className="mt-6 font-display text-xl">{t("w28.2335")}</p>
                 <ul className="mt-6 flex-1 space-y-3 text-sm">
-                  {p.points.map((x) => <li key={x} className="flex items-start gap-2"><Check className={`mt-0.5 size-4 shrink-0 ${p.best ? "text-accent" : "text-primary"}`} />{x}</li>)}
+                  {p.points.map((x) => <li key={x} className="flex items-start gap-2"><Check className={`mt-0.5 size-4 shrink-0 ${p.best ? "text-accent" : "text-primary"}`} />{tw(x)}</li>)}
                 </ul>
                 <Button asChild className="mt-8 w-full" variant={p.best ? "secondary" : "default"}><Link to="/register">{t("w28.2336")}</Link></Button>
               </div>
@@ -65,7 +66,7 @@ function Pricing() { const t = useT();
               <thead className="bg-muted"><tr><th className="p-4 text-start">{t("w28.2339")}</th>{PLANS.map((p) => <th key={p.name} className="p-4">{p.name}</th>)}</tr></thead>
               <tbody className="divide-y">
                 {ROWS.map(([f, ...v]) => (
-                  <tr key={f} className="transition-colors hover:bg-muted/50"><td className="p-4">{f}</td>{v.map((on, i) => <td key={i} className="p-4 text-center">{on ? <Check className="mx-auto size-4 text-success" /> : <Minus className="mx-auto size-4 text-muted-foreground" />}</td>)}</tr>
+                  <tr key={f} className="transition-colors hover:bg-muted/50"><td className="p-4">{tw(f)}</td>{v.map((on, i) => <td key={i} className="p-4 text-center">{on ? <Check className="mx-auto size-4 text-success" /> : <Minus className="mx-auto size-4 text-muted-foreground" />}</td>)}</tr>
                 ))}
               </tbody>
             </table>

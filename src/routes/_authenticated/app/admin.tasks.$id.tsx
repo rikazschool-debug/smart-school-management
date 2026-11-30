@@ -74,7 +74,7 @@ function Task({ role, school }: { role: string; school: string }) { const tt = u
 
   return (
     <div className="space-y-6" dir="rtl">
-      <PageHeader title={t.title} desc={tt("w28.1998", { start_date: t.start_date, p1: PRIORITY[t.priority] })} action={<div><Pill tone={t.status === "done" ? "ok" : "warn"}>{TASK_STATUS[t.status]}</Pill></div>} />
+      <PageHeader title={t.title} desc={tt("w28.1998", { start_date: t.start_date, p1: PRIORITY[t.priority] ?? t.priority })} action={<div><Pill tone={t.status === "done" ? "ok" : "warn"}>{TASK_STATUS[t.status]}</Pill></div>} />
       <div className="grid gap-4 md:grid-cols-3">
         <div className="space-y-3 rounded-xl border bg-card p-4 md:col-span-2">
           {t.description && <p className="whitespace-pre-wrap text-sm">{t.description}</p>}

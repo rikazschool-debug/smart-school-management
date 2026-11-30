@@ -51,7 +51,7 @@ export function MeetingList({ ctx }: { ctx: Ctx }) { const t = useT();
         <Button size="sm" variant="ghost" onClick={() => { setQ(""); setStatus(""); setMode(""); setFrom(""); setTo(""); reset(); }}>{t("w28.75")}</Button>
         <div className="ms-auto flex gap-2">
           <ExportButtons title={t("w28.76")} school={ctx.schoolName || ctx.orgName} headers={[t("w28.9"), t("w28.70"), t("w28.19"), t("w28.21"), t("w28.77"), t("w28.78"), t("w28.79"), t("w28.80"), t("w28.33"), t("w28.63")]}
-            filters={[scope === "mine" ? t("w28.61") : t("w28.62"), status ? t("w28.81", { p0: STATUS_FILTER[status] ?? MEETING_STATUS[status] }) : t("w28.64"), ...(mode ? [mode === "virtual" ? t("w28.72") : t("w28.13")] : []), ...(from || to ? [t("w28.82", { p0: from || "—", p1: to || "—" })] : []), ...(q.trim() ? [t("w28.83", { p0: q.trim() })] : []), t("w28.84")]}
+            filters={[scope === "mine" ? t("w28.61") : t("w28.62"), status ? t("w28.81", { p0: STATUS_FILTER[status] ?? MEETING_STATUS[status] ?? status }) : t("w28.64"), ...(mode ? [mode === "virtual" ? t("w28.72") : t("w28.13")] : []), ...(from || to ? [t("w28.82", { p0: from || "—", p1: to || "—" })] : []), ...(q.trim() ? [t("w28.83", { p0: q.trim() })] : []), t("w28.84")]}
             rows={async () => (await fetchAllRows((o) => db.rpc("adm_meeting_list" as never, args(100, o) as never))).map((m) => [m.title, m.mode === "virtual" ? t("w28.72") : t("w28.13"), m.school_name ?? "", riyadhDate(m.starts_at), riyadhTime(m.starts_at), t("w28.85", { duration_min: m.duration_min }), m.location ?? "", m.organizer_name, m.members, liveLabel(m)])} />
           {canOrganize && <Button size="sm" onClick={() => setCreating((v) => !v)}>{creating ? t("w28.86") : t("w28.87")}</Button>}
         </div>
