@@ -161,6 +161,42 @@ def reviewed_cloud_data_operations(root,files,frozen):
     return rows
 
 
+def preserved_vps_runtime(root):
+    """Fingerprints of existing VPS-only integrations; never DDL or credentials."""
+    path=root/'infrastructure/vps-app/preserved-vps-runtime.json'
+    if not path.exists():return None
+    if path.is_symlink()or path.stat().st_size>256*1024:raise ReleaseError('preserved_runtime_file_invalid')
+    r=json.loads(path.read_text())
+    if not isinstance(r,dict)or set(r)!={'format','source_revision','restore_roles','added_objects','changed_objects','added_privileges'}or r['format']!=1 or not re.fullmatch('[a-f0-9]{40}',r['source_revision']):
+        raise ReleaseError('preserved_runtime_format_invalid')
+    for key in ['restore_roles','added_objects','changed_objects','added_privileges']:
+        if not isinstance(r[key],list):raise ReleaseError('preserved_runtime_format_invalid')
+    if len(set(r['restore_roles']))!=len(r['restore_roles'])or any(not isinstance(x,str)or not re.fullmatch('[a-z_][a-z0-9_]{0,62}',x)for x in r['restore_roles']):
+        raise ReleaseError('preserved_runtime_role_invalid')
+    def obj(x):
+        if not isinstance(x,dict)or set(x)!={'kind','identity','hash'}or not isinstance(x['identity'],str)or not isinstance(x['kind'],str)or not re.fullmatch('[a-f0-9]{32}',x['hash']):
+            raise ReleaseError('preserved_runtime_object_invalid')
+        return(x['kind'],x['identity'])
+    seen=set()
+    for x in r['added_objects']:
+        k=obj(x)
+        if k in seen:raise ReleaseError('preserved_runtime_duplicate_object')
+        seen.add(k)
+    for x in r['changed_objects']:
+        if not isinstance(x,dict)or set(x)!={'before','after'}:raise ReleaseError('preserved_runtime_object_invalid')
+        k=obj(x['before'])
+        if obj(x['after'])!=k or k in seen or x['before']['hash']==x['after']['hash']:raise ReleaseError('preserved_runtime_object_invalid')
+        seen.add(k)
+    grants=set()
+    for x in r['added_privileges']:
+        if not isinstance(x,dict)or set(x)!={'object','grantee','grantor','grantable','privilege'}or not isinstance(x['grantable'],bool)or any(not isinstance(x[k],str)for k in ['object','grantee','grantor','privilege']):
+            raise ReleaseError('preserved_runtime_privilege_invalid')
+        row=canonical(x)
+        if row in grants:raise ReleaseError('preserved_runtime_duplicate_privilege')
+        grants.add(row)
+    return r
+
+
 def make_manifest(root,sha):
     if not re.fullmatch('[0-9a-f]{40}',sha):raise ReleaseError('full_commit_sha_required')
     base=json.loads((root/'infrastructure/vps-app/baseline/manifest.json').read_text())
@@ -213,6 +249,7 @@ def make_manifest(root,sha):
               'migration_prerequisites':prerequisites,
               'operational_cloud_migrations':operational,
               'cloud_data_operations':data_operations,
+              'preserved_vps_runtime':preserved_vps_runtime(root),
               'risks':{m['version']:m['analysis']['risks']for m in additions if m['analysis']['risks']},
               'protected_runtime_files':protected,'database_rollback':'forward_only',
               'application_rollback':'only_after_old_image_new_schema_compatibility',
@@ -265,12 +302,26 @@ def require_approval(manifest,approved_id,risk_approval_id):
     if manifest['risks']and risk_approval_id!=manifest['manifest_id']:
         raise ReleaseError('explicit_database_risk_review_required')
 
-def compare_catalog(expected,actual):
+def compare_catalog(expected,actual,preserved=None):
     left={(x['kind'],x['identity']):x['hash']for x in expected['objects']}
     right={(x['kind'],x['identity']):x['hash']for x in actual['objects']}
+    if preserved:
+        for rule in preserved['changed_objects']:
+            key=(rule['before']['kind'],rule['before']['identity'])
+            if left.get(key)!=rule['before']['hash']:raise ReleaseError('preserved_runtime_source_changed')
+            left[key]=rule['after']['hash']
+        for item in preserved['added_objects']:
+            key=(item['kind'],item['identity'])
+            if key in left:raise ReleaseError('preserved_runtime_source_collision')
+            left[key]=item['hash']
     differences=[{'kind':key[0],'identity':key[1]}for key in sorted(left.keys()|right.keys())if left.get(key)!=right.get(key)]
     for field in ['publications','privileges','default_privileges']:
-        left_rows=sorted(expected.get(field)or[],key=canonical);right_rows=sorted(actual.get(field)or[],key=canonical)
+        rows=list(expected.get(field)or[])
+        if preserved and field=='privileges':
+            known={canonical(x)for x in rows}
+            if any(canonical(x)in known for x in preserved['added_privileges']):raise ReleaseError('preserved_runtime_privilege_collision')
+            rows+=preserved['added_privileges']
+        left_rows=sorted(rows,key=canonical);right_rows=sorted(actual.get(field)or[],key=canonical)
         if left_rows!=right_rows:differences.append({'kind':field,'identity':field})
     if differences:raise ReleaseError('schema_drift:'+canonical(differences[:12]))
 

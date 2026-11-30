@@ -865,6 +865,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 | بيانات الإنتاج والأسرار وMCP | الصلاحيات المعتمدة الحالية محفوظة؛ لا نسخ بيانات أو مفاتيح إلى السحابة، ولا توسيع صلاحيات MCP |
 - 2026-11-30: no capability changes. publish_timetable now re-checks duty conflicts after the new version becomes current (alerts principal/vice once); who may publish is unchanged.
 ### حدود مراجعة تحديث VPS — 2026-11-30
+- فروق خدمة إشعارات الجوال الموجودة: وصف بصمات وصلاحيات قائمة فقط؛ المقارنة صارمة خارجها وتمنع أي تعارض لاحق مع ملفات التطبيق. دور push_worker في الاستعادة المعزولة هوية بلا تسجيل دخول أو كلمة مرور أو عضويات أو تجاوز RLS، وليس تعديلًا للدور الحقيقي. لا تغيير لصلاحيات MCP أو الخدمات.
 | العملية | الحدود |
 |---|---|
 | تنظيف مجموعات اختبار السحابة | سبعة مصادر ثابتة البصمة تخص السحابة فقط، خارج ترحيلات VPS؛ لا تنفيذ حذف في QA، ولا اختراع سجل سحابي مفقود |

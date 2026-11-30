@@ -176,6 +176,7 @@ class ProductionOperations:
         if self.previous['State'].get('Health',{}).get('Status')!='healthy':raise ReleaseError('current_application_unhealthy')
         self.worker_active=subprocess.run(['systemctl','is-active','--quiet','rikaz-message-worker.timer']).returncode==0
     def validate(self,manifest):
+        self.preserved_runtime=manifest.get('preserved_vps_runtime')
         # SSH stdout is the single final JSON receipt, not hundreds of replay events.
         with(self.work/'isolated-validation.log').open('a')as progress:
             os.chmod(progress.name,0o600)
@@ -184,7 +185,7 @@ class ProductionOperations:
                 self.proof=replay(self.root,manifest,'vps',self.work/'vps-replay.json',applied_versions=[m['version']for m in self.history])
                 key=history_key([m['version']for m in self.history])
                 if key not in self.proof['states']:raise ReleaseError('production_history_not_supported_by_candidate')
-                compare_catalog(self.proof['states'][key]['catalog'],self.db.catalog(self.root))
+                compare_catalog(self.proof['states'][key]['catalog'],self.db.catalog(self.root),self.preserved_runtime)
                 self._build_image(manifest)
     def _build_image(self,manifest):
         values=env_values(pathlib.Path('/etc/rikaz/app/build-public.env'))
@@ -206,7 +207,7 @@ class ProductionOperations:
     def migrate(self):
         for version in apply_pending(self.db,self.root,self.pending,self.history,{}):yield version
         expected=self.proof['states'][history_key([m['version']for m in self.history]+[m['version']for m in self.pending])]['catalog']
-        compare_catalog(expected,self.db.catalog(self.root))
+        compare_catalog(expected,self.db.catalog(self.root),self.preserved_runtime)
     def _compose(self,image,source):
         values=env_values(pathlib.Path('/etc/rikaz/app/build-public.env'));values['RIKAZ_APP_IMAGE']=image
         file=self.work/'public-compose.env';file.write_text(''.join(k+'='+v+'\n'for k,v in values.items()));file.chmod(0o600)

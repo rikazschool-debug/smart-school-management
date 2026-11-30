@@ -62,6 +62,12 @@ def bootstrap_roles(sandbox,root):
     # preserve role settings; pgcrypto's gen_random_bytes lives in extensions.
     # Reproduce that managed migration session in QA, without changing live roles.
     lines.append(r'ALTER ROLE postgres SET search_path TO "\$user", public, extensions;')
+    from policy import preserved_vps_runtime
+    runtime=preserved_vps_runtime(root)
+    for name in(runtime or{}).get('restore_roles',[]):
+        if name in{r['name']for r in metadata['roles']}:raise ReleaseError('preserved_runtime_role_collision')
+        # Identity for restoring ACLs only: no password, login, memberships, or elevated attributes.
+        lines.append('CREATE ROLE '+ident(name)+' NOLOGIN NOSUPERUSER NOCREATEROLE NOCREATEDB NOREPLICATION NOBYPASSRLS NOINHERIT;')
     sandbox.db.sql('\n'.join(lines))
     return metadata
 

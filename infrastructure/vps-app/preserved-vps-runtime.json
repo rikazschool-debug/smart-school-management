@@ -1,0 +1,1061 @@
+{
+  "format": 1,
+  "source_revision": "7aafe24e3194be0ef7170cae1e29e66ad92c54b3",
+  "restore_roles": [
+    "push_worker"
+  ],
+  "added_objects": [
+    {
+      "hash": "b26517d74e02b3d76933e46ed870f014",
+      "identity": "public.push_outbox.attempts",
+      "kind": "column"
+    },
+    {
+      "hash": "5ee6d0071baa649572274dd657102704",
+      "identity": "public.push_outbox.body",
+      "kind": "column"
+    },
+    {
+      "hash": "3c4da82449881e0cb8295528b7dd4aa3",
+      "identity": "public.push_outbox.created_at",
+      "kind": "column"
+    },
+    {
+      "hash": "da524857b4379c5f0c73204c532c89fc",
+      "identity": "public.push_outbox.id",
+      "kind": "column"
+    },
+    {
+      "hash": "066479d8ccc2e74d77611afd1f5e726d",
+      "identity": "public.push_outbox.last_error",
+      "kind": "column"
+    },
+    {
+      "hash": "3867aeb49a9087ba7338e9f3b2c3c0f2",
+      "identity": "public.push_outbox.link",
+      "kind": "column"
+    },
+    {
+      "hash": "140cb6cc177d9274b3a312f1db921f2d",
+      "identity": "public.push_outbox.next_attempt_at",
+      "kind": "column"
+    },
+    {
+      "hash": "67ecafb5455b8f6ee8187dec590af526",
+      "identity": "public.push_outbox.notification_id",
+      "kind": "column"
+    },
+    {
+      "hash": "e27f0bf92ec0881216754c4c2c0ca531",
+      "identity": "public.push_outbox.status",
+      "kind": "column"
+    },
+    {
+      "hash": "b48fd61a9627e5a3b76f28e025858a0f",
+      "identity": "public.push_outbox.title",
+      "kind": "column"
+    },
+    {
+      "hash": "13b4c94365420fc1d3f2d447511d5ee2",
+      "identity": "public.push_outbox.updated_at",
+      "kind": "column"
+    },
+    {
+      "hash": "88fe0ff403457ee3327a21cb40c6ca3e",
+      "identity": "public.push_outbox.user_id",
+      "kind": "column"
+    },
+    {
+      "hash": "4cac5c5b9245113e8a95cc78264c3526",
+      "identity": "public.push_tickets.check_after",
+      "kind": "column"
+    },
+    {
+      "hash": "0a5dc8eedf000f93c5dd8dcfd8b0e229",
+      "identity": "public.push_tickets.checked_at",
+      "kind": "column"
+    },
+    {
+      "hash": "d61987105412d0f449c37d20e25eab8d",
+      "identity": "public.push_tickets.created_at",
+      "kind": "column"
+    },
+    {
+      "hash": "07c4452ee141c802e1de6c83e3c2b861",
+      "identity": "public.push_tickets.id",
+      "kind": "column"
+    },
+    {
+      "hash": "47d3aaa833ce4546c688352202c854d3",
+      "identity": "public.push_tickets.notification_id",
+      "kind": "column"
+    },
+    {
+      "hash": "6318d50553712ed9a254a5b259bcba62",
+      "identity": "public.push_tickets.ticket_id",
+      "kind": "column"
+    },
+    {
+      "hash": "ec5a5812e73d611576bfb4f64d703ec9",
+      "identity": "public.push_tickets.token",
+      "kind": "column"
+    },
+    {
+      "hash": "803558c06aee8c736d079dd9e35cb040",
+      "identity": "public.push_tokens.created_at",
+      "kind": "column"
+    },
+    {
+      "hash": "5ee6d0071baa649572274dd657102704",
+      "identity": "public.push_tokens.device_name",
+      "kind": "column"
+    },
+    {
+      "hash": "d5ff474e88deb2b0f5ce7909c078da40",
+      "identity": "public.push_tokens.id",
+      "kind": "column"
+    },
+    {
+      "hash": "449883d603dc9375ce16e97f3de048bc",
+      "identity": "public.push_tokens.last_seen",
+      "kind": "column"
+    },
+    {
+      "hash": "b48fd61a9627e5a3b76f28e025858a0f",
+      "identity": "public.push_tokens.platform",
+      "kind": "column"
+    },
+    {
+      "hash": "ec5a5812e73d611576bfb4f64d703ec9",
+      "identity": "public.push_tokens.token",
+      "kind": "column"
+    },
+    {
+      "hash": "67ecafb5455b8f6ee8187dec590af526",
+      "identity": "public.push_tokens.user_id",
+      "kind": "column"
+    },
+    {
+      "hash": "8bad357bece2bff9259e105f6b174e09",
+      "identity": "public.push_outbox.push_outbox_notification_id_key",
+      "kind": "constraint"
+    },
+    {
+      "hash": "36fb45f017e92d02c76bed4ec6520f00",
+      "identity": "public.push_outbox.push_outbox_pkey",
+      "kind": "constraint"
+    },
+    {
+      "hash": "a201e82cf043b9badbbeaeaa9473fe27",
+      "identity": "public.push_outbox.push_outbox_status_check",
+      "kind": "constraint"
+    },
+    {
+      "hash": "36fb45f017e92d02c76bed4ec6520f00",
+      "identity": "public.push_tickets.push_tickets_pkey",
+      "kind": "constraint"
+    },
+    {
+      "hash": "9170692db1e3f7d6ae9cf0eb0da1f46f",
+      "identity": "public.push_tickets.push_tickets_ticket_id_key",
+      "kind": "constraint"
+    },
+    {
+      "hash": "36fb45f017e92d02c76bed4ec6520f00",
+      "identity": "public.push_tokens.push_tokens_pkey",
+      "kind": "constraint"
+    },
+    {
+      "hash": "b5806b1d8885e7bc993c4d406450e914",
+      "identity": "public.push_tokens.push_tokens_platform_check",
+      "kind": "constraint"
+    },
+    {
+      "hash": "9c371eedacd912ccb77e4432f9e988d1",
+      "identity": "public.push_tokens.push_tokens_token_key",
+      "kind": "constraint"
+    },
+    {
+      "hash": "763f5f924828bad07af969a521df835f",
+      "identity": "public.push_tokens.push_tokens_token_shape",
+      "kind": "constraint"
+    },
+    {
+      "hash": "4e96dddd9cc6835609e2dee77ba8b69a",
+      "identity": "public.push_tokens.push_tokens_user_id_fkey",
+      "kind": "constraint"
+    },
+    {
+      "hash": "c13a55a45156352361cb2ba22c9bc8be",
+      "identity": "public.enqueue_push()",
+      "kind": "function"
+    },
+    {
+      "hash": "18dabaed81decc7f152cefa1dad04a62",
+      "identity": "public.register_push_token(_token text, _platform text, _device_name text)",
+      "kind": "function"
+    },
+    {
+      "hash": "158d8984841cbb71107293da8ab6a61e",
+      "identity": "public.unregister_push_token(_token text)",
+      "kind": "function"
+    },
+    {
+      "hash": "455c443067e66d4f4de303b857bff978",
+      "identity": "public.push_outbox_finished_idx",
+      "kind": "index"
+    },
+    {
+      "hash": "4e6d6d7bd2fb4f494c2d5ca5ff9697ff",
+      "identity": "public.push_outbox_notification_id_key",
+      "kind": "index"
+    },
+    {
+      "hash": "8c27d4c4ad0c2bf756208d3142b6caed",
+      "identity": "public.push_outbox_pending_idx",
+      "kind": "index"
+    },
+    {
+      "hash": "7dd0b6b6732a4fa12764a3387d1688d5",
+      "identity": "public.push_outbox_pkey",
+      "kind": "index"
+    },
+    {
+      "hash": "ce98e032e8c4daefe046c7b8fe543a38",
+      "identity": "public.push_outbox_sending_idx",
+      "kind": "index"
+    },
+    {
+      "hash": "6aaec43dca38054d54f58ac4a8f245f6",
+      "identity": "public.push_tickets_due_idx",
+      "kind": "index"
+    },
+    {
+      "hash": "f38c6eced9e47416234252424fa31032",
+      "identity": "public.push_tickets_pkey",
+      "kind": "index"
+    },
+    {
+      "hash": "d50399a7b68477d5e1db635878d65c65",
+      "identity": "public.push_tickets_ticket_id_key",
+      "kind": "index"
+    },
+    {
+      "hash": "2928ed09035683b97d64af1b5aa684b0",
+      "identity": "public.push_tokens_pkey",
+      "kind": "index"
+    },
+    {
+      "hash": "0b541d62a92ce053786b1c4b1aab92ba",
+      "identity": "public.push_tokens_token_key",
+      "kind": "index"
+    },
+    {
+      "hash": "3bd3e35a2bfcf278b03fa581f6ef6ee8",
+      "identity": "public.push_tokens_user_idx",
+      "kind": "index"
+    },
+    {
+      "hash": "2a3757a1b2247734b5a2d30c4bafbc5c",
+      "identity": "public.push_outbox.push_worker_outbox",
+      "kind": "policy"
+    },
+    {
+      "hash": "2a3757a1b2247734b5a2d30c4bafbc5c",
+      "identity": "public.push_tickets.push_worker_tickets",
+      "kind": "policy"
+    },
+    {
+      "hash": "babf1b800275704eae3a4eb7572f2d11",
+      "identity": "public.push_tokens.push_worker_tokens_del",
+      "kind": "policy"
+    },
+    {
+      "hash": "2c5b6e104efe5bdd1d80c2e6322b65c1",
+      "identity": "public.push_tokens.push_worker_tokens_sel",
+      "kind": "policy"
+    },
+    {
+      "hash": "5964911c06146ce3d598c1c46604f7dc",
+      "identity": "storage.objects.avatars conversation read",
+      "kind": "policy"
+    },
+    {
+      "hash": "b9dc0a23ff74ad2f6c5d6bc7b1a66c66",
+      "identity": "public.push_outbox",
+      "kind": "relation"
+    },
+    {
+      "hash": "a81dbfd8659a7188908928441ce18d38",
+      "identity": "public.push_outbox_id_seq",
+      "kind": "relation"
+    },
+    {
+      "hash": "b9dc0a23ff74ad2f6c5d6bc7b1a66c66",
+      "identity": "public.push_tickets",
+      "kind": "relation"
+    },
+    {
+      "hash": "a81dbfd8659a7188908928441ce18d38",
+      "identity": "public.push_tickets_id_seq",
+      "kind": "relation"
+    },
+    {
+      "hash": "ac932a59df36f79b5ffa99b8838ed252",
+      "identity": "public.push_tokens",
+      "kind": "relation"
+    },
+    {
+      "hash": "f48c38a8e9fca2f0c44202b03290a818",
+      "identity": "public.notifications.trg_notifications_enqueue_push",
+      "kind": "trigger"
+    }
+  ],
+  "changed_objects": [
+    {
+      "before": {
+        "hash": "05d130badf1b1ff4eb3897ea5e555120",
+        "identity": "public.my_conversations(_school uuid)",
+        "kind": "function"
+      },
+      "after": {
+        "hash": "1cf7623c939c2532ffe149bf38082099",
+        "identity": "public.my_conversations(_school uuid)",
+        "kind": "function"
+      }
+    },
+    {
+      "before": {
+        "hash": "3e39fd423bbe75b8653db0a4fe73a320",
+        "identity": "public.staff_directory(_school uuid, _org uuid)",
+        "kind": "function"
+      },
+      "after": {
+        "hash": "91de005e52b6a98f62d3ab0ddbda77f0",
+        "identity": "public.staff_directory(_school uuid, _org uuid)",
+        "kind": "function"
+      }
+    },
+    {
+      "before": {
+        "hash": "f8c1900d8d3abb7cd54a1656f5b165f3",
+        "identity": "public",
+        "kind": "schema"
+      },
+      "after": {
+        "hash": "04973f31767411f0bb672302b31e3437",
+        "identity": "public",
+        "kind": "schema"
+      }
+    }
+  ],
+  "added_privileges": [
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "supabase_admin",
+      "object": "public.enqueue_push()",
+      "privilege": "EXECUTE"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "supabase_admin",
+      "object": "public.enqueue_push()",
+      "privilege": "EXECUTE"
+    },
+    {
+      "grantable": false,
+      "grantee": "supabase_admin",
+      "grantor": "supabase_admin",
+      "object": "public.enqueue_push()",
+      "privilege": "EXECUTE"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox",
+      "privilege": "DELETE"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox",
+      "privilege": "INSERT"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox",
+      "privilege": "MAINTAIN"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox",
+      "privilege": "REFERENCES"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox",
+      "privilege": "SELECT"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox",
+      "privilege": "TRIGGER"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox",
+      "privilege": "TRUNCATE"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox",
+      "privilege": "UPDATE"
+    },
+    {
+      "grantable": false,
+      "grantee": "push_worker",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox",
+      "privilege": "DELETE"
+    },
+    {
+      "grantable": false,
+      "grantee": "push_worker",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox",
+      "privilege": "SELECT"
+    },
+    {
+      "grantable": false,
+      "grantee": "push_worker",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox",
+      "privilege": "UPDATE"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox",
+      "privilege": "DELETE"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox",
+      "privilege": "INSERT"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox",
+      "privilege": "MAINTAIN"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox",
+      "privilege": "REFERENCES"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox",
+      "privilege": "SELECT"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox",
+      "privilege": "TRIGGER"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox",
+      "privilege": "TRUNCATE"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox",
+      "privilege": "UPDATE"
+    },
+    {
+      "grantable": false,
+      "grantee": "supabase_admin",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox",
+      "privilege": "DELETE"
+    },
+    {
+      "grantable": false,
+      "grantee": "supabase_admin",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox",
+      "privilege": "INSERT"
+    },
+    {
+      "grantable": false,
+      "grantee": "supabase_admin",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox",
+      "privilege": "MAINTAIN"
+    },
+    {
+      "grantable": false,
+      "grantee": "supabase_admin",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox",
+      "privilege": "REFERENCES"
+    },
+    {
+      "grantable": false,
+      "grantee": "supabase_admin",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox",
+      "privilege": "SELECT"
+    },
+    {
+      "grantable": false,
+      "grantee": "supabase_admin",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox",
+      "privilege": "TRIGGER"
+    },
+    {
+      "grantable": false,
+      "grantee": "supabase_admin",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox",
+      "privilege": "TRUNCATE"
+    },
+    {
+      "grantable": false,
+      "grantee": "supabase_admin",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox",
+      "privilege": "UPDATE"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox_id_seq",
+      "privilege": "SELECT"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox_id_seq",
+      "privilege": "UPDATE"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox_id_seq",
+      "privilege": "USAGE"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox_id_seq",
+      "privilege": "SELECT"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox_id_seq",
+      "privilege": "UPDATE"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox_id_seq",
+      "privilege": "USAGE"
+    },
+    {
+      "grantable": false,
+      "grantee": "supabase_admin",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox_id_seq",
+      "privilege": "SELECT"
+    },
+    {
+      "grantable": false,
+      "grantee": "supabase_admin",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox_id_seq",
+      "privilege": "UPDATE"
+    },
+    {
+      "grantable": false,
+      "grantee": "supabase_admin",
+      "grantor": "supabase_admin",
+      "object": "public.push_outbox_id_seq",
+      "privilege": "USAGE"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets",
+      "privilege": "DELETE"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets",
+      "privilege": "INSERT"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets",
+      "privilege": "MAINTAIN"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets",
+      "privilege": "REFERENCES"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets",
+      "privilege": "SELECT"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets",
+      "privilege": "TRIGGER"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets",
+      "privilege": "TRUNCATE"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets",
+      "privilege": "UPDATE"
+    },
+    {
+      "grantable": false,
+      "grantee": "push_worker",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets",
+      "privilege": "DELETE"
+    },
+    {
+      "grantable": false,
+      "grantee": "push_worker",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets",
+      "privilege": "INSERT"
+    },
+    {
+      "grantable": false,
+      "grantee": "push_worker",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets",
+      "privilege": "SELECT"
+    },
+    {
+      "grantable": false,
+      "grantee": "push_worker",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets",
+      "privilege": "UPDATE"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets",
+      "privilege": "DELETE"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets",
+      "privilege": "INSERT"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets",
+      "privilege": "MAINTAIN"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets",
+      "privilege": "REFERENCES"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets",
+      "privilege": "SELECT"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets",
+      "privilege": "TRIGGER"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets",
+      "privilege": "TRUNCATE"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets",
+      "privilege": "UPDATE"
+    },
+    {
+      "grantable": false,
+      "grantee": "supabase_admin",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets",
+      "privilege": "DELETE"
+    },
+    {
+      "grantable": false,
+      "grantee": "supabase_admin",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets",
+      "privilege": "INSERT"
+    },
+    {
+      "grantable": false,
+      "grantee": "supabase_admin",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets",
+      "privilege": "MAINTAIN"
+    },
+    {
+      "grantable": false,
+      "grantee": "supabase_admin",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets",
+      "privilege": "REFERENCES"
+    },
+    {
+      "grantable": false,
+      "grantee": "supabase_admin",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets",
+      "privilege": "SELECT"
+    },
+    {
+      "grantable": false,
+      "grantee": "supabase_admin",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets",
+      "privilege": "TRIGGER"
+    },
+    {
+      "grantable": false,
+      "grantee": "supabase_admin",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets",
+      "privilege": "TRUNCATE"
+    },
+    {
+      "grantable": false,
+      "grantee": "supabase_admin",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets",
+      "privilege": "UPDATE"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets_id_seq",
+      "privilege": "SELECT"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets_id_seq",
+      "privilege": "UPDATE"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets_id_seq",
+      "privilege": "USAGE"
+    },
+    {
+      "grantable": false,
+      "grantee": "push_worker",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets_id_seq",
+      "privilege": "USAGE"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets_id_seq",
+      "privilege": "SELECT"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets_id_seq",
+      "privilege": "UPDATE"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets_id_seq",
+      "privilege": "USAGE"
+    },
+    {
+      "grantable": false,
+      "grantee": "supabase_admin",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets_id_seq",
+      "privilege": "SELECT"
+    },
+    {
+      "grantable": false,
+      "grantee": "supabase_admin",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets_id_seq",
+      "privilege": "UPDATE"
+    },
+    {
+      "grantable": false,
+      "grantee": "supabase_admin",
+      "grantor": "supabase_admin",
+      "object": "public.push_tickets_id_seq",
+      "privilege": "USAGE"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "object": "public.push_tokens",
+      "privilege": "DELETE"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "object": "public.push_tokens",
+      "privilege": "INSERT"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "object": "public.push_tokens",
+      "privilege": "MAINTAIN"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "object": "public.push_tokens",
+      "privilege": "REFERENCES"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "object": "public.push_tokens",
+      "privilege": "SELECT"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "object": "public.push_tokens",
+      "privilege": "TRIGGER"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "object": "public.push_tokens",
+      "privilege": "TRUNCATE"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "object": "public.push_tokens",
+      "privilege": "UPDATE"
+    },
+    {
+      "grantable": false,
+      "grantee": "push_worker",
+      "grantor": "postgres",
+      "object": "public.push_tokens",
+      "privilege": "DELETE"
+    },
+    {
+      "grantable": false,
+      "grantee": "push_worker",
+      "grantor": "postgres",
+      "object": "public.push_tokens",
+      "privilege": "SELECT"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "object": "public.push_tokens",
+      "privilege": "DELETE"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "object": "public.push_tokens",
+      "privilege": "INSERT"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "object": "public.push_tokens",
+      "privilege": "MAINTAIN"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "object": "public.push_tokens",
+      "privilege": "REFERENCES"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "object": "public.push_tokens",
+      "privilege": "SELECT"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "object": "public.push_tokens",
+      "privilege": "TRIGGER"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "object": "public.push_tokens",
+      "privilege": "TRUNCATE"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "object": "public.push_tokens",
+      "privilege": "UPDATE"
+    },
+    {
+      "grantable": false,
+      "grantee": "authenticated",
+      "grantor": "postgres",
+      "object": "public.register_push_token(_token text, _platform text, _device_name text)",
+      "privilege": "EXECUTE"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "object": "public.register_push_token(_token text, _platform text, _device_name text)",
+      "privilege": "EXECUTE"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "object": "public.register_push_token(_token text, _platform text, _device_name text)",
+      "privilege": "EXECUTE"
+    },
+    {
+      "grantable": false,
+      "grantee": "authenticated",
+      "grantor": "postgres",
+      "object": "public.unregister_push_token(_token text)",
+      "privilege": "EXECUTE"
+    },
+    {
+      "grantable": false,
+      "grantee": "postgres",
+      "grantor": "postgres",
+      "object": "public.unregister_push_token(_token text)",
+      "privilege": "EXECUTE"
+    },
+    {
+      "grantable": false,
+      "grantee": "service_role",
+      "grantor": "postgres",
+      "object": "public.unregister_push_token(_token text)",
+      "privilege": "EXECUTE"
+    }
+  ]
+}
