@@ -92,7 +92,7 @@ export function EmployeePrintDialog({ org, ids, onClose }: { org: string; ids: s
   const html = q.data ? sheetHtml(items, { org: active?.orgName, roleLabel }) : "";
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-w-4xl">
+      <DialogContent className="max-w-4xl" dir="rtl">
         <DialogHeader>
           <DialogTitle>{t(ids.length > 1 ? "hr.sheet.printTitleMany" : "hr.sheet.printTitle")}</DialogTitle>
           <DialogDescription>{t("hr.sheet.printDesc")}</DialogDescription>

@@ -12,7 +12,7 @@ export const AS_CAT: Record<string, string> = { device: "جهاز", key: "مفت
 export const AS_STATUS: Record<string, string> = { available: "متاح", assigned: "في عهدة", lost: "مفقود", damaged: "تالف", retired: "مستبعد" };
 export const AS_OUT: Record<string, string> = { returned: "أُرجع", transferred: "نُقل لموظف آخر", lost: "فُقد", damaged: "تلف" };
 export type Custody = { id: string; employee_id: string; employee: string; handed_at: string; condition_out: string; ack_at: string | null; closed_at: string | null; outcome: string | null; condition_in: string | null; close_note: string | null };
-const dt = (s: string) => fmtDate(s);
+const dt = (s: string) => fmtDate(s, { dateStyle: "short" });
 
 /** «عهدي»: the signed-in employee's own custody items only. */
 export function MyAssets({ org }: { org: string }) {

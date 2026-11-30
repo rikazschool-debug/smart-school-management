@@ -86,7 +86,7 @@ export function DocDatePicker({ value, cal, disabled, label, onPick }: { value: 
           <CalendarDays className="size-4" />
         </button>
       </PopoverTrigger>
-      <PopoverContent align="end" className="pointer-events-auto w-72 p-3" dir={rtl ? "rtl" : "ltr"}>
+      <PopoverContent align="end" className="pointer-events-auto w-72 p-3" dir="rtl">
         <div role="radiogroup" aria-label={t("hr.cal.type")} className="mb-3 grid grid-cols-2 rounded-lg bg-secondary p-0.5 text-sm">
           {(["gregorian", "hijri"] as const).map((c) => (
             <button key={c} type="button" role="radio" aria-checked={mode === c} onClick={() => switchMode(c)}
