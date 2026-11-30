@@ -6,7 +6,7 @@ import { db } from "@/components/crud-page";
 import { Button } from "@/components/ui/button";
 import { selectCls } from "@/components/ui/native-select";
 import { EmptyState, ErrorState, LoadingState } from "@/components/states";
-import { fmt } from "@/components/admin/shared";
+import { fmt } from "@/components/procurement/shared";
 import { arabicError } from "@/lib/session";
 import { exportPdf, exportXlsx } from "@/lib/export";
 import { C_STATUS, MOVE, day, sar, type PcMe, type Row } from "@/components/procurement/shared";

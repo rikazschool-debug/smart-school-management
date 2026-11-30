@@ -95,9 +95,9 @@ export function Pager({ page, total, size, setPage }: { page: number; total: num
   const pages = Math.ceil(total / size);
   return (
     <div className="flex items-center justify-center gap-3 text-sm">
-      <Button size="sm" variant="outline" disabled={page === 0} onClick={() => setPage(page - 1)}><ChevronRight className="size-4" />{t("ws22.pc.ui.4")}</Button>
+      <Button size="sm" variant="outline" disabled={page === 0} onClick={() => setPage(page - 1)}><ChevronRight className="size-4 ltr:rotate-180" />{t("ws22.pc.ui.4")}</Button>
       <span className="tabular-nums text-muted-foreground">{t("ws22.pc.ui.5")} {page + 1} {t("ws22.pc.ui.6")} {pages} · {total} {t("ws22.pc.ui.7")}</span>
-      <Button size="sm" variant="outline" disabled={page + 1 >= pages} onClick={() => setPage(page + 1)}>{t("ws22.pc.ui.8")}<ChevronLeft className="size-4" /></Button>
+      <Button size="sm" variant="outline" disabled={page + 1 >= pages} onClick={() => setPage(page + 1)}>{t("ws22.pc.ui.8")}<ChevronLeft className="size-4 ltr:rotate-180" /></Button>
     </div>
   );
 }
@@ -141,7 +141,7 @@ export function Panel({ title, count, actions, children, className, flush }: { t
 
 export function BackLink({ onClick, label = tr("ws22.pc.ui.9") }: { onClick: () => void; label?: string }) {
   const t = useT();
-  return <button type="button" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline" onClick={onClick}><ArrowRight className="size-4" />{label}</button>;
+  return <button type="button" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline" onClick={onClick}><ArrowRight className="size-4 ltr:rotate-180" />{label}</button>;
 }
 
 /** Header card for any record: ref + status, title, key facts grid, actions. */

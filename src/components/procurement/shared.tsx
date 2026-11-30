@@ -82,3 +82,6 @@ export function calcLine(amount: number, taxable: boolean, rate: number, inclusi
   if (inclusive) { const t = r2(amount); const n = r2(t / (1 + rate / 100)); return { net: n, vat: r2(t - n), total: t }; }
   const n = r2(amount); const v = r2((n * rate) / 100); return { net: n, vat: v, total: r2(n + v) };
 }
+
+/** Date and time in the active language (Latin digits, Riyadh time). Replaces the Arabic-only admin formatter. */
+export const fmt = (d?: string | null) => (d ? new Date(d).toLocaleString(localeOf(undefined, true), { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }) : "—");

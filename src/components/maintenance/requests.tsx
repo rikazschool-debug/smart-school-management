@@ -17,8 +17,8 @@ import { ActionBox, BackLink, DateRange, DetailHeader, Field, FormActions, FormC
 import { arabicError } from "@/lib/session";
 import { NeedPanel } from "./need-panel";
 import { BUS_STATUS, EVENT, KIND_LABEL, PLACE_TYPES, PRIORITY, placeLabel, STATUS, STATUS_TONE, dd, dt, type Kind, type MtMe } from "./shared";
-import { useT, tr, localeOf } from "@/i18n";
-import { lazyI18n } from "@/i18n/ws22";
+import { useT, tr, localeOf, getLang } from "@/i18n";
+import { lazyI18n, arrow } from "@/i18n/ws22";
 
 const PAGE = 25;
 const sel = selectCls("w-full", true);
@@ -45,7 +45,7 @@ async function run<T>(p: PromiseLike<{ data: T; error: unknown }>, ok?: string):
 /** Request log views: new arrivals vs completed, each shown grouped per branch so branches never mix. */
 const FOLLOW_LOGS: [string, string, string][] = lazyI18n(() => ([["current", tr("ws22.mt.opshome.1"), "new,awaiting_assign,assigned,in_progress,scheduled,clarify,waiting_parts,returned,awaiting_approval"], ["review", tr("ws22.mt.opshome.2"), "awaiting_approval"], ["past", tr("ws22.mt.opshome.3"), "closed,cancelled"]]));
 const MGR_LOGS: [string, string, string][] = lazyI18n(() => ([["", tr("ws22.mt.requests.1"), ""], ["new", tr("ws22.mt.requests.2"), "new,awaiting_assign,assigned"], ["work", tr("ws22.mt.opshome.5"), "in_progress,scheduled,clarify,waiting_parts,returned"], ["review", tr("ws22.mt.opshome.6"), "awaiting_approval"], ["done", tr("ws22.mt.requests.3"), "closed"]]));
-const byBranch = (rows: Row[]) => [...rows].sort((a, b) => String(a.school).localeCompare(String(b.school), localeOf()));
+const byBranch = (rows: Row[]) => [...rows].sort((a, b) => String(a.school).localeCompare(String(b.school), getLang() === "ar" ? "ar" : "en-GB"));
 export function RequestList({ orgId, orgName, kind, me, open, onNew, preset }: {
   orgId: string; orgName: string; kind: Kind; me: MtMe; open: (id: string) => void; onNew?: (() => void) | undefined; preset?: Record<string, string> | undefined;
 }) {
@@ -111,10 +111,10 @@ export function RequestList({ orgId, orgName, kind, me, open, onNew, preset }: {
                   {(i === 0 || a[i - 1]!.school !== r.school) && <tr className="bg-secondary/60"><td colSpan={9} className="px-3 py-1.5 text-xs font-bold text-primary">{t("ws22.mt.requests.44", { school: r.school, school2: a.filter((x) => x.school === r.school).length })}</td></tr>}
                   <tr className={TRC} onClick={() => open(r.id)} tabIndex={0} onKeyDown={(e) => e.key === "Enter" && open(r.id)}>
                     <td className={TD + " whitespace-nowrap font-mono text-xs"} dir="ltr">{r.ref}</td>
-                    <td className={TD}><span className="font-medium">{r.title}</span><span className="block text-xs text-muted-foreground">{r.category}{r.subcategory ? ` ← ${r.subcategory}` : ""}</span></td>
+                    <td className={TD}><span className="font-medium">{r.title}</span><span className="block text-xs text-muted-foreground">{r.category}{r.subcategory ? ` ${arrow()} ${r.subcategory}` : ""}</span></td>
                     <td className={TD}>{r.school}</td><td className={TD}>{r.place ?? "—"}</td>
                     <td className={TD}><PriorityTag p={r.priority} /></td>
-                    <td className={TD}><StatusPill s={r.status} />{r.overdue && <span className="mr-1 text-xs font-semibold text-destructive">{t("ws22.mt.requests.45")}</span>}</td>
+                    <td className={TD}><StatusPill s={r.status} />{r.overdue && <span className="me-1 text-xs font-semibold text-destructive">{t("ws22.mt.requests.45")}</span>}</td>
                     <td className={TD}>{r.assignee ?? <span className="text-muted-foreground">{t("ws22.mt.requests.46")}</span>}</td>
                     <td className={TD + " whitespace-nowrap text-xs"}>{r.visit_at ? dt(r.visit_at) : "—"}</td>
                     <td className={TD + " tabular-nums"}>{r.progress}%</td>
@@ -218,7 +218,7 @@ export function RequestDetail({ id, back }: { id: string; back: () => void }) {
     <div className="space-y-4">
       <BackLink onClick={back} label={t("ws22.mt.requests.78")} />
       <DetailHeader refText={<span dir="ltr">{r.ref}</span>} title={r.title} status={<StatusPill s={r.status} />}
-        facts={[[t("ws22.mt.requests.79"), KIND_LABEL[r.kind as Kind]], [t("ws22.mt.requests.22"), r.school], [t("ws22.mt.requests.23"), `${r.category}${r.subcategory ? ` ← ${r.subcategory}` : ""}`], [t("ws22.mt.requests.25"), PRIORITY[r.priority]],
+        facts={[[t("ws22.mt.requests.79"), KIND_LABEL[r.kind as Kind]], [t("ws22.mt.requests.22"), r.school], [t("ws22.mt.requests.23"), `${r.category}${r.subcategory ? ` ${arrow()} ${r.subcategory}` : ""}`], [t("ws22.mt.requests.25"), PRIORITY[r.priority]],
           [r.kind === "bus" ? t("ws22.mt.requests.40") : t("ws22.mt.requests.41"), r.kind === "bus" ? `${r.bus?.code ?? ""}${r.bus?.plate ? ` — ${r.bus.plate}` : ""} (${BUS_STATUS[r.bus?.op_status] ?? "—"})` : [r.building && t("ws22.mt.requests.80", { building: r.building }), r.floor && t("ws22.mt.requests.81", { floor: r.floor }), placeLabel(r.place_type), r.place].filter(Boolean).join(" · ")],
           [t("ws22.mt.requests.28"), r.requester], [t("ws22.mt.requests.27"), r.assignee ?? t("ws22.mt.requests.46")], [t("ws22.mt.requests.82"), r.visit_at ? dt(r.visit_at) : "—"], [t("ws22.mt.requests.83"), dd(r.expected_done)],
           [t("ws22.mt.requests.43"), `${r.progress}%`], [t("ws22.mt.requests.84"), r.est_cost != null ? t("ws22.mt.requests.85", { est_cost: r.est_cost }) : "—"], [t("ws22.mt.requests.86"), r.actual_cost != null ? t("ws22.mt.requests.87", { actual_cost: r.actual_cost }) : "—"]]}
@@ -317,7 +317,7 @@ export function RequestDetail({ id, back }: { id: string; back: () => void }) {
                     {e.internal && <span className="rounded bg-secondary px-1.5">{t("ws22.mt.requests.160")}</span>}
                   </div>
                   {e.body && <p className="mt-1 whitespace-pre-wrap">{e.body}</p>}
-                  {e.action === "reschedule" && e.before?.visit_at && <p className="mt-1 text-xs text-muted-foreground">{t("ws22.mt.requests.161", { visit_at: dt(e.before.visit_at), visit_at2: dt(e.after?.visit_at) })}</p>}
+                  {e.action === "reschedule" && e.before?.visit_at && <p className="mt-1 text-xs text-muted-foreground">{t("ws22.mt.requests.161", { visit_at: dt(e.before.visit_at), arrow: arrow(), visit_at2: dt(e.after?.visit_at) })}</p>}
                   {(e.action === "progress" || e.action === "waiting") && <p className="mt-1 text-xs text-muted-foreground">{t("ws22.mt.requests.162", { progress: e.after?.progress })}</p>}
                 </li>
               ))}
@@ -377,7 +377,7 @@ export function BusesTab({ orgId, orgName, me }: { orgId: string; orgName: strin
                   <td className={TD}>{b.school}</td>
                   <td className={TD}><span className={"rounded-full px-2 py-0.5 text-xs " + (b.op_status === "available" ? "bg-success/10 text-success" : b.op_status === "stopped" ? "bg-destructive/10 text-destructive" : "bg-warning/15 text-warning-foreground")}>{BUS_STATUS[b.op_status]}</span></td>
                   <td className={TD + " tabular-nums"}>{b.odometer ?? "—"}</td>
-                  <td className={TD}>{[b.next_service_date && dd(b.next_service_date), b.next_service_km && t("ws22.mt.requests.195", { next_service_km: b.next_service_km })].filter(Boolean).join(" / ") || "—"}{b.service_due && <span className="mr-1 text-xs font-semibold text-destructive">{t("ws22.mt.requests.197")}</span>}</td>
+                  <td className={TD}>{[b.next_service_date && dd(b.next_service_date), b.next_service_km && t("ws22.mt.requests.195", { next_service_km: b.next_service_km })].filter(Boolean).join(" / ") || "—"}{b.service_due && <span className="me-1 text-xs font-semibold text-destructive">{t("ws22.mt.requests.197")}</span>}</td>
                   <td className={TD}><DocState d={b.inspection_date} s={b.inspection_state} /></td>
                   <td className={TD}><DocState d={b.license_expiry} s={b.license_state} /></td>
                   <td className={TD + " tabular-nums"}>{b.open_requests}</td>

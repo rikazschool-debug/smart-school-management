@@ -7,4 +7,3 @@ import "./ws22";
 registerDict("ar", ar);
 registerDict("en", en);
 registerDict("en", shellEn);
-import "./ws22";

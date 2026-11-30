@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { selectCls } from "@/components/ui/native-select";
 import { ask, askText } from "@/components/confirm";
 import { LoadingState } from "@/components/states";
-import { fmt } from "@/components/admin/shared";
+import { fmt } from "@/components/procurement/shared";
 import { arabicError } from "@/lib/session";
 import { usePcForms, type Row } from "@/components/procurement/shared";
 import { useInvalidate } from "@/components/procurement/custody";

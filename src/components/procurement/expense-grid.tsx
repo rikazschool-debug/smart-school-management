@@ -85,8 +85,8 @@ export function ExpenseGrid({ orgId, me, onDone, onCancel }: { orgId: string; me
   }
 
   const cell = "h-9 rounded-none border-0 bg-transparent px-2 shadow-none focus-visible:ring-1";
-  const th = "whitespace-nowrap border-b border-l px-2 py-2 text-start text-xs font-medium text-muted-foreground";
-  const td = "border-b border-l p-0";
+  const th = "whitespace-nowrap border-b border-s px-2 py-2 text-start text-xs font-medium text-muted-foreground";
+  const td = "border-b border-s p-0";
   return (
     <div className="space-y-4 rounded-2xl border bg-card p-5">
       <div className="flex flex-wrap items-center gap-2 border-b pb-3">

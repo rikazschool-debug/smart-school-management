@@ -1,6 +1,6 @@
 // Web dictionary for ws/22: Procurement, Maintenance, Operations, Transport.
 // Registered with ONE line in dict.ts (import "./ws22").
-import { registerDict } from "./core";
+import { registerDict, getLang } from "./core";
 
 const ar: Record<string, string> = {
   "ws22.mt.needpanel.1": "مسودة لدى المدير",
@@ -214,7 +214,7 @@ const ar: Record<string, string> = {
   "ws22.mt.requests.158": "أُسند الطلب",
   "ws22.mt.requests.159": "السجل والمحادثة",
   "ws22.mt.requests.160": "داخلية للفريق",
-  "ws22.mt.requests.161": "الموعد السابق: {visit_at} ← الجديد: {visit_at2}",
+  "ws22.mt.requests.161": "الموعد السابق: {visit_at} {arrow} الجديد: {visit_at2}",
   "ws22.mt.requests.162": "التقدم: {progress}%",
   "ws22.mt.requests.163": "اكتب التوضيح المطلوب",
   "ws22.mt.requests.164": "اكتب ردًا أو ملاحظة",
@@ -1124,8 +1124,8 @@ const en: Record<string, string> = {
   "ws22.mt.requests.109": "The expected completion date has passed.",
   "ws22.mt.requests.110": "Urgent request. It does not replace direct emergency procedures.",
   "ws22.mt.requests.111": "Reopen request from {name} awaiting the follow-up decision: {reason}",
-  "ws22.mt.requests.112": "Handling cycle number",
-  "ws22.mt.requests.113": "The previous completion and closure are kept in the log.",
+  "ws22.mt.requests.112": "Handling cycle",
+  "ws22.mt.requests.113": "— the previous completion and closure are kept in the log.",
   "ws22.mt.requests.114": "Cancellation reason: {cancel_reason}",
   "ws22.mt.requests.115": "Fault type: {other_text}",
   "ws22.mt.requests.116": "Impact: {impact}",
@@ -1173,7 +1173,7 @@ const en: Record<string, string> = {
   "ws22.mt.requests.158": "The request was assigned",
   "ws22.mt.requests.159": "Log and conversation",
   "ws22.mt.requests.160": "Internal to the team",
-  "ws22.mt.requests.161": "Previous appointment: {visit_at} → New: {visit_at2}",
+  "ws22.mt.requests.161": "Previous appointment: {visit_at} {arrow} New: {visit_at2}",
   "ws22.mt.requests.162": "Progress: {progress}%",
   "ws22.mt.requests.163": "Write the clarification needed",
   "ws22.mt.requests.164": "Write a reply or note",
@@ -1331,7 +1331,7 @@ const en: Record<string, string> = {
   "ws22.pc.custody.27": "No custodies",
   "ws22.pc.custody.28": "Request a new custody to get started.",
   "ws22.pc.custody.29": "No custodies within your scope.",
-  "ws22.pc.custody.30": "Custody",
+  "ws22.pc.custody.30": "custodies",
   "ws22.pc.custody.31": "Amounts on this page {amount}",
   "ws22.pc.custody.32": "Balance {book}",
   "ws22.pc.custody.33": "Available",
@@ -1420,7 +1420,7 @@ const en: Record<string, string> = {
   "ws22.pc.expensegrid.6": "{sent} invoices sent for review",
   "ws22.pc.expensegrid.7": "Entry statement",
   "ws22.pc.expensegrid.8": "Form: version {version}",
-  "ws22.pc.expensegrid.9": "Invoice ·",
+  "ws22.pc.expensegrid.9": "invoices ·",
   "ws22.pc.expensegrid.10": "On custody",
   "ws22.pc.expensegrid.11": "From employee's own money",
   "ws22.pc.expensegrid.12": "Custody",
@@ -1441,7 +1441,7 @@ const en: Record<string, string> = {
   "ws22.pc.expensegrid.27": "Notes {p}",
   "ws22.pc.expensegrid.28": "Delete row {p}",
   "ws22.pc.expensegrid.29": "Total:",
-  "ws22.pc.expensegrid.30": "Invoice · before tax",
+  "ws22.pc.expensegrid.30": "invoices · before tax",
   "ws22.pc.expensegrid.31": "· Tax",
   "ws22.pc.expensegrid.32": "Available in the custody {available}",
   "ws22.pc.expensegrid.33": "Row",
@@ -1689,7 +1689,7 @@ const en: Record<string, string> = {
   "ws22.pc.requests.10": "All types",
   "ws22.pc.requests.11": "No requests",
   "ws22.pc.requests.12": "Top-ups, settlements, advance purchases, variance adjustments and custody transfers are requested from here or from inside the custody.",
-  "ws22.pc.requests.13": "Request",
+  "ws22.pc.requests.13": "requests",
   "ws22.pc.requests.14": "The draft was saved. You can attach documents before sending",
   "ws22.pc.requests.15": "Raises the balance only after approval and then actual disbursement with proof.",
   "ws22.pc.requests.16": "The custody becomes \"Under settlement\". It is closed later, after reconciliation and zeroing the remainder.",
@@ -1831,7 +1831,7 @@ const en: Record<string, string> = {
   "ws22.pc.ui.4": "Previous",
   "ws22.pc.ui.5": "Page",
   "ws22.pc.ui.6": "of",
-  "ws22.pc.ui.7": "Log",
+  "ws22.pc.ui.7": "records",
   "ws22.pc.ui.8": "Next",
   "ws22.pc.ui.9": "Back",
   "ws22.pc.workspace.1": "No tasks awaiting you",
@@ -1934,6 +1934,8 @@ export function lazyI18n<T extends object>(build: () => T): T {
     get: (_t, p) => { const v = Reflect.get(build() as object, p); return typeof v === "function" ? v.bind(build()) : v; },
     has: (_t, p) => Reflect.has(build(), p),
     ownKeys: () => Reflect.ownKeys(build()),
-    getOwnPropertyDescriptor: (_t, p) => { const d = Reflect.getOwnPropertyDescriptor(build(), p); return d ? { ...d, configurable: true } : d; },
+    getOwnPropertyDescriptor: (t0, p) => { const own = Reflect.getOwnPropertyDescriptor(t0, p); if (own && own.configurable === false) return own; const d = Reflect.getOwnPropertyDescriptor(build(), p); return d ? { ...d, configurable: true } : d; },
   }) as T;
 }
+
+export const arrow = () => (getLang() === "ar" ? "←" : "→");

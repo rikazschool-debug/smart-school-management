@@ -72,7 +72,7 @@ function KindBlock({ orgId, kind, me }: { orgId: string; kind: Kind; me: MtMe })
           })}
         </ul>
       )}
-      <Link to={to} search={{ tab: "requests" }} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">{t("ws22.mt.opshome.15")}<ArrowLeft className="size-4" /></Link>
+      <Link to={to} search={{ tab: "requests" }} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">{t("ws22.mt.opshome.15")}<ArrowLeft className="size-4 ltr:rotate-180" /></Link>
     </section>
   );
 }
@@ -93,7 +93,7 @@ export function OpsHome({ orgId, me, jobs = [], pc = false }: { orgId: string | 
         <section className="flex flex-wrap items-center gap-3 rounded-2xl border bg-card p-5 shadow-sm">
           <span className="grid size-11 place-items-center rounded-xl bg-primary/10 text-primary"><Wallet className="size-5" /></span>
           <div className="min-w-0 flex-1"><h2 className="font-display text-lg">{t("ws22.mt.opshome.17")}</h2><p className="text-sm text-muted-foreground">{t("ws22.mt.opshome.18")}</p></div>
-          <Link to="/app/procurement" className="inline-flex items-center gap-1 text-sm font-semibold text-primary">{t("ws22.mt.opshome.19")}<ArrowLeft className="size-4" /></Link>
+          <Link to="/app/procurement" className="inline-flex items-center gap-1 text-sm font-semibold text-primary">{t("ws22.mt.opshome.19")}<ArrowLeft className="size-4 ltr:rotate-180" /></Link>
         </section>
       )}
     </div>
