@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 import { rpc } from "@/components/hr/shared";
 import { Pill, addDays, dayName, riyadhToday } from "@/components/admin/shared";
 import { arabicError } from "@/lib/session";
-import { useT, tr, localeOf, getLang } from "@/i18n";
+import { useT, tr } from "@/i18n";
+import { lc } from "@/i18n/ws19-locale";
 import { lz } from "@/i18n/lazy";
 
 /** Guardian visits (gv_*): every rule lives in SQL; these are display mirrors only. */
@@ -100,7 +101,7 @@ export function CalendarSlotPicker({ school, value, onChange }: { school: string
   const cells: (string | null)[] = [...Array(lead).fill(null), ...Array.from({ length: daysIn }, (_, i) => `${month}-${String(i + 1).padStart(2, "0")}`)];
   const shift = (n: number) => { const d = new Date(Date.UTC(y, m - 1 + n, 1)); setMonth(d.toISOString().slice(0, 7)); };
   const minM = from.slice(0, 7), maxM = to.slice(0, 7);
-  const title = first.toLocaleDateString(localeOf(getLang(), true), { month: "long", year: "numeric", timeZone: "UTC" });
+  const title = first.toLocaleDateString(lc("ar-SA-u-ca-gregory"), { month: "long", year: "numeric", timeZone: "UTC" });
   return (
     <div className="grid gap-3 rounded-lg border p-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <div role="group" aria-label={tr("ws19.shared.44")}>

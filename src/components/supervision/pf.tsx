@@ -13,10 +13,11 @@ import { riyadhText, type SvMe, type SvSearch } from "./model";
 import { sv4 as call } from "./pd-api";
 import { useLo } from "./lo";
 import { filterPf, groupPf, NO_TERM, NO_YEAR, PF_DOMAIN, PF_HEADERS, PF_LOG, PF_NOTE, PF_SOURCE, PF_STATUS, pfRows, sourceLink, type PfCandidate, type PfFilter, type PfItem } from "./pf-model";
-import { useT, localeOf, getLang, tl } from "@/i18n";
+import { useT, tl } from "@/i18n";
+import { lc } from "@/i18n/ws19-locale";
 
 type Go = (s: SvSearch, replace?: boolean) => void;
-const uniq = (xs: string[]) => [...new Set(xs)].filter(Boolean).sort((a, b) => a.localeCompare(b, localeOf()));
+const uniq = (xs: string[]) => [...new Set(xs)].filter(Boolean).sort((a, b) => a.localeCompare(b, lc("ar")));
 
 /** «الملف المهني» — the teacher proposes permitted work, someone in scope verifies. All rules live in sv5_pf_*. */
 export function Portfolio({ org, me, go }: { org: string; me: SvMe; go: Go }) { const tr = useT();
@@ -27,8 +28,8 @@ export function Portfolio({ org, me, go }: { org: string; me: SvMe; go: Go }) { 
   if (list.isLoading) return <LoadingState />;
   if (list.error) return <ErrorState message={arabicError(list.error)} onRetry={() => list.refetch()} />;
   const all = list.data ?? []; const rows = filterPf(all, f); const pending = all.filter((x) => x.can_review);
-  const teachers = [...new Map(all.map((x) => [x.teacher_id, x.teacher])).entries()].sort((a, b) => a[1].localeCompare(b[1], localeOf()));
-  const meta = (): ExportMeta => ({ title: tr("ws19.pf.1"), school: uniq(rows.map((x) => x.school)).join(tr("ws19.pf.2")) || undefined, filters: [f.teacher && tr("ws19.pf.3", { p: String(teachers.find((t) => t[0] === f.teacher)?.[1] ?? "") }), f.year && tr("ws19.pf.4", { year: String(f.year) }), f.term && tr("ws19.pf.5", { term: String(f.term) }), f.domain && tr("ws19.pf.6", { p: String(PF_DOMAIN[f.domain]) }), f.status && tr("ws19.pf.7", { p: String(PF_STATUS[f.status]) })].filter(Boolean) as string[], note: PF_NOTE });
+  const teachers = [...new Map(all.map((x) => [x.teacher_id, x.teacher])).entries()].sort((a, b) => a[1].localeCompare(b[1], lc("ar")));
+  const meta = (): ExportMeta => ({ title: tr("ws19.pf.1"), school: uniq(rows.map((x) => x.school)).join(tr("ws19.pf.2")) || undefined, filters: [f.teacher && tr("ws19.pf.3", { p: String(teachers.find((t) => t[0] === f.teacher)?.[1] ?? "") }), f.year && tr("ws19.pf.4", { year: String(f.year) }), f.term && tr("ws19.pf.5", { term: String(f.term) }), f.domain && tr("ws19.pf.6", { p: String(PF_DOMAIN[f.domain]) }), f.status && tr("ws19.pf.7", { p: String(PF_STATUS[f.status]) })].filter(Boolean) as string[], note: PF_NOTE() });
   return <div className="space-y-4">
     <p className="rounded bg-muted px-3 py-2 text-sm">{tr("ws19.pf.8", { PF_NOTE: String(PF_NOTE()) })}</p>
     <div className="flex flex-wrap items-center gap-2">

@@ -24,7 +24,7 @@ export function Dashboard({ org, go }: { org: string; go: Go }) { const tr = use
   const [openKey, setOpenKey] = useState<string | null>(null);
   const q = useLo<Dash>(["dash", org, f], "sv5_dash", { _org: org, _school: f.school || null, _from: f.from, _to: f.to }, !!f.from && !!f.to);
   const d = q.data;
-  const meta = (title: string): ExportMeta => ({ title, school: d?.schools.map((s) => s.name).join(tr("ws19.dash.31")), filters: [tr("ws19.dash.32", { from: String(f.from), to: String(f.to) }), f.school ? tr("ws19.dash.33", { p: String(d?.schools.find((s) => s.id === f.school)?.name ?? "") }) : tr("ws19.dash.34"), tr("ws19.dash.35", { p: String(d?.scope ?? "") }), tr("ws19.dash.36", { p: String(riyadhText(d?.generated_at)) })], note: DASH_NOTE });
+  const meta = (title: string): ExportMeta => ({ title, school: d?.schools.map((s) => s.name).join(tr("ws19.dash.31")), filters: [tr("ws19.dash.32", { from: String(f.from), to: String(f.to) }), f.school ? tr("ws19.dash.33", { p: String(d?.schools.find((s) => s.id === f.school)?.name ?? "") }) : tr("ws19.dash.34"), tr("ws19.dash.35", { p: String(d?.scope ?? "") }), tr("ws19.dash.36", { p: String(riyadhText(d?.generated_at)) })], note: DASH_NOTE() });
   const open = d?.indicators.find((i) => i.key === openKey) ?? null;
   return <div className="space-y-4">
     <p className="rounded bg-muted px-3 py-2 text-sm">{DASH_NOTE()}</p>

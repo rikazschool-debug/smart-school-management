@@ -19,7 +19,8 @@ import { filterRes, INTERNAL_NOTE, OFFICIAL_CLAIM, RES_KIND, RES_LOG, RES_STATUS
 import { riyadhText, type SvMe, type SvSearch } from "./model";
 import { sv4 as call } from "./pd-api";
 import { useLo } from "./lo";
-import { useT, tr, localeOf, getLang } from "@/i18n";
+import { useT, tr } from "@/i18n";
+import { lc } from "@/i18n/ws19-locale";
 
 type Go = (s: SvSearch, replace?: boolean) => void;
 /** «الموارد والتقارير» — supervisory bulletins and resources (draft → review → publish, versioned). Every rule is enforced by sv5_res_*. */
@@ -48,7 +49,7 @@ export function Resources({ org, me, sp, go }: { org: string; me: SvMe; sp: SvSe
 
 function Library({ list, open }: { list: Resource[]; open: (id: string) => void }) { const tr = useT();
   const [f, setF] = useState({ kind: "", domain: "", subject: "", stage: "", q: "" });
-  const uniq = (xs: string[]) => [...new Set(xs)].filter(Boolean).sort((a, b) => a.localeCompare(b, localeOf()));
+  const uniq = (xs: string[]) => [...new Set(xs)].filter(Boolean).sort((a, b) => a.localeCompare(b, lc("ar")));
   const rows = filterRes(list, f);
   return <div className="space-y-3">
     <div className="flex flex-wrap gap-2">
@@ -122,7 +123,7 @@ function ResourceDetailView({ id, onBack, onOpen }: { id: string; onBack: () => 
   const r = q.data;
   async function run(fn: string, args: Record<string, unknown>, msg: string) { setBusy(true); try { const out = await call(fn, args, msg); await qc.invalidateQueries({ queryKey: ["sv5"] }); return out; } catch { await q.refetch(); return null; } finally { setBusy(false); } }
   async function withNote(fn: string, args: Record<string, unknown>, label: string, msg: string) { const n = await askText(label, { required: true, long: true }); if (n !== null) await run(fn, { ...args, _note: n }, msg); }
-  const print = () => printReport({ title: `${RES_KIND[r.kind]}: ${r.title}`, school: r.scope, filters: [], count: false, details: [tr("ws19.res.54", { version: String(r.version), p: String(RES_STATUS[r.status]), p2: String(r.published_at ? tr("ws19.res.94", { p: String(riyadhText(r.published_at)) }) : "") }), tr("ws19.res.55", { domain: String(r.domain), p: String(r.subjects.join(tr("ws19.res.95")) || "—"), p2: String(r.stages.join(tr("ws19.res.95")) || "—") }), tr("ws19.res.56", { source: String(r.source), usage_rights: String(r.usage_rights) })], note: INTERNAL_NOTE },
+  const print = () => printReport({ title: `${RES_KIND[r.kind]}: ${r.title}`, school: r.scope, filters: [], count: false, details: [tr("ws19.res.54", { version: String(r.version), p: String(RES_STATUS[r.status]), p2: String(r.published_at ? tr("ws19.res.94", { p: String(riyadhText(r.published_at)) }) : "") }), tr("ws19.res.55", { domain: String(r.domain), p: String(r.subjects.join(tr("ws19.res.95")) || "—"), p2: String(r.stages.join(tr("ws19.res.95")) || "—") }), tr("ws19.res.56", { source: String(r.source), usage_rights: String(r.usage_rights) })], note: INTERNAL_NOTE() },
     [tr("ws19.res.57"), tr("ws19.res.58")], [[tr("ws19.res.46"), r.summary], ...r.body.split(/\n{2,}/).filter(Boolean).map((t, i) => [i ? "" : tr("ws19.res.48"), t] as string[]), ...r.file_list.map((f) => [tr("ws19.res.59"), f.name] as string[])]);
   return <div className="space-y-4">
     <div className="flex flex-wrap items-center gap-2"><Button variant="ghost" onClick={onBack}><ArrowRight />{tr("ws19.res.60")}</Button><Button className="ms-auto" variant="outline" size="sm" onClick={print}><Printer />{tr("ws19.res.61")}</Button></div>

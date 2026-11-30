@@ -1,6 +1,7 @@
 // Forms library — pure helpers (filters, version comparison, fill progress). Tested in src/test/supervision-forms.test.ts.
 import { missingFields, shown, type SvField, type SvForm, type SvSpec } from "./model";
-import { tr, localeOf, getLang } from "@/i18n";
+import { tr } from "@/i18n";
+import { lc } from "@/i18n/ws19-locale";
 import { lz } from "@/i18n/lazy";
 
 export const DOMAINS: Record<string, string> = lz(() => ({ teaching: tr("ws19.forms_model.1"), planning: tr("ws19.forms_model.2"), pd: tr("ws19.forms_model.3"), outcomes: tr("ws19.forms_model.4"), meetings: tr("ws19.forms_model.5"), reports: tr("ws19.forms_model.6") }));
@@ -32,7 +33,7 @@ export function formCards(all: SvForm[]): FormCard[] {
     const newerTemplate = orgPub && template && template.id !== orgPub.based_on && (!basedOn || basedOn.org_id || template.version > basedOn.version) ? template : undefined;
     const approval: Approval = orgPub ? "adopted" : main.org_id && main.school_id ? "branch" : pending.length ? "pending" : "template";
     return { key, main, versions: sorted, pending, template, newerTemplate, approval };
-  }).sort((a, b) => a.main.title.localeCompare(b.main.title, localeOf()));
+  }).sort((a, b) => a.main.title.localeCompare(b.main.title, lc("ar")));
 }
 
 export type FormFilter = { q: string; domain: string; purpose: string; approval: string };

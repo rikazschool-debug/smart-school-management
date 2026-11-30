@@ -1,4 +1,5 @@
-import { tr, localeOf, getLang } from "@/i18n";
+import { tr } from "@/i18n";
+import { lc } from "@/i18n/ws19-locale";
 import { lz } from "@/i18n/lazy";
 // Educational supervision (sv_*) — shared client model. missingFields mirrors private._sv_missing on the server.
 export type FieldType = "text" | "textarea" | "date" | "datetime" | "number" | "select" | "goals" | "actions" | "recs" | "list" | "indicators";
@@ -67,7 +68,7 @@ export function toRiyadhInput(iso: string | null | undefined): string {
 }
 export function fromRiyadhInput(v: string): string | null { return v ? new Date(`${v}:00+03:00`).toISOString() : null; }
 export function riyadhText(iso: string | null | undefined): string {
-  if (!iso) return "—"; return new Intl.DateTimeFormat(localeOf(getLang(), true), { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }).format(new Date(iso)) + tr("ws19.model.41");
+  if (!iso) return "—"; return new Intl.DateTimeFormat(lc("ar-SA-u-ca-gregory-nu-latn"), { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }).format(new Date(iso)) + tr("ws19.model.41");
 }
 export type SvTab = "records" | "assign" | "forms" | "deleg" | "work" | "pd" | "outcomes" | "resources";
 export type SvSearch = { tab?: SvTab; id?: string; view?: "plans" | "visits"; pd?: "teachers" | "devplans" | "programs"; lo?: "measures" | "compare" | "mastery" | "actions"; rs?: "library" | "manage" | "portfolio" | "dashboard"; use?: string };

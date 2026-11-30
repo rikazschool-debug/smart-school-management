@@ -1,6 +1,7 @@
 // Professional portfolio (sv5_pf_*) — client model. Every rule is enforced by the server; these helpers only group and report permitted rows.
 import type { SvSearch } from "./model";
-import { tr, localeOf, getLang } from "@/i18n";
+import { tr } from "@/i18n";
+import { lc } from "@/i18n/ws19-locale";
 import { lz } from "@/i18n/lazy";
 
 export const PF_DOMAIN: Record<string, string> = lz(() => ({ planning: tr("ws19.pf_model.1"), instruction: tr("ws19.pf_model.2"), assessment: tr("ws19.pf_model.3"), outcomes: tr("ws19.pf_model.4"), pd: tr("ws19.pf_model.5"), community: tr("ws19.pf_model.6") }));
@@ -28,7 +29,7 @@ export function groupPf(items: PfItem[]): PfGroup[] {
     const y = x.year ?? NO_YEAR; const t = x.term ?? NO_TERM;
     const ty = years.get(y) ?? new Map(); years.set(y, ty); const dm = ty.get(t) ?? new Map(); ty.set(t, dm); const l = dm.get(x.domain) ?? []; dm.set(x.domain, l); l.push(x);
   }
-  const ys = [...years.keys()].sort((a, b) => (a === NO_YEAR ? 1 : b === NO_YEAR ? -1 : b.localeCompare(a, localeOf())));
+  const ys = [...years.keys()].sort((a, b) => (a === NO_YEAR ? 1 : b === NO_YEAR ? -1 : b.localeCompare(a, lc("ar"))));
   return ys.map((y) => { const ty = years.get(y)!; const termDate = (t: string) => [...ty.get(t)!.values()].flat().reduce((m, i) => (i.source_date < m ? i.source_date : m), "9999");
     return { year: y, terms: [...ty.keys()].sort((a, b) => (a === NO_TERM ? 1 : b === NO_TERM ? -1 : termDate(a).localeCompare(termDate(b)))).map((t) => ({ term: t, domains: [...ty.get(t)!.entries()].sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0])).map(([domain, l]) => ({ domain, items: [...l].sort((a, b) => a.source_date.localeCompare(b.source_date)) })) })) }; });
 }

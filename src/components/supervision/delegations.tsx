@@ -10,7 +10,7 @@ import { askText } from "@/components/confirm";
 import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { arabicError } from "@/lib/session";
 import { DELEG_KIND, fromRiyadhInput, riyadhText, toRiyadhInput, type SvAssignment, type SvDelegation, type SvForm, type SvMe } from "./model";
-import { useT, tr } from "@/i18n";
+import { useT, tr, getLang } from "@/i18n";
 import { lz } from "@/i18n/lazy";
 
 type Staff = { user_id: string; school_id: string; role: string; name: string };
@@ -30,7 +30,7 @@ export function Delegations({ org, me }: { org: string; me: SvMe }) { const tr =
       : <ul className="grid gap-3 md:grid-cols-2">{rows.map((d) => <li key={d.id} className="rounded-2xl border bg-card p-4">
         <div className="flex justify-between gap-2"><b>{DELEG_KIND[d.kind]}</b><span className={`rounded-full px-2 py-0.5 text-xs ${d.live ? "bg-success/15 text-success" : "bg-muted"}`}>{d.revoked_at ? tr("ws19.delegations.13") : d.live ? tr("ws19.delegations.14") : tr("ws19.delegations.15")}</span></div>
         <p className="mt-1 text-sm">{d.delegate}{d.school ? ` — ${d.school}` : tr("ws19.delegations.16")}{d.form_key ? tr("ws19.delegations.17", { form_key: String(d.form_key) }) : ""}{d.record_id ? tr("ws19.delegations.18") : ""}</p>
-        <p className="text-xs text-muted-foreground">{riyadhText(d.starts_at)} ← {riyadhText(d.ends_at)}</p>
+        <p className="text-xs text-muted-foreground">{riyadhText(d.starts_at)} {getLang() === "ar" ? "←" : "→"} {riyadhText(d.ends_at)}</p>
         <p className="text-xs text-muted-foreground">{tr("ws19.delegations.35", { reason: String(d.reason), p: String(d.granter ? tr("ws19.delegations.20", { granter: String(d.granter) }) : "") })}</p>
         {me.owner && !d.revoked_at && <Button className="mt-2" size="sm" variant="outline" onClick={() => revoke(d)}><XCircle className="size-4" />{tr("ws19.delegations.21")}</Button>}
       </li>)}</ul>}

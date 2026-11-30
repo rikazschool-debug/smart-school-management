@@ -15,12 +15,13 @@ import { formPrintHtml } from "./form-print";
 import { PrintPreview, StepFiller } from "./form-ui";
 import { APPROVAL, canUse, diffSpecs, DOMAINS, filterCards, formCards, formDomain, formPurpose, PURPOSES, type FormFilter } from "./forms-model";
 import { FORM_STATUS, missingFields, riyadhText, type SvForm, type SvMe, type SvSearch, type SvSource } from "./model";
-import { useT, tr, localeOf, getLang } from "@/i18n";
+import { useT, tr } from "@/i18n";
+import { lc } from "@/i18n/ws19-locale";
 import { lz } from "@/i18n/lazy";
 
 const ROLE_ROWS: [string, string][] = lz(() => ([["create", tr("ws19.forms.1")], ["edit", tr("ws19.forms.2")], ["review", tr("ws19.forms.3")], ["approve", tr("ws19.forms.4")], ["view", tr("ws19.forms.5")], ["export", tr("ws19.forms.6")]]));
 const REF_KIND: Record<string, string> = lz(() => ({ saudi: tr("ws19.forms.7"), intl: tr("ws19.forms.8"), internal: tr("ws19.forms.9") }));
-const day = (iso: string | null | undefined) => (iso ? new Intl.DateTimeFormat(localeOf(getLang(), true), { timeZone: "Asia/Riyadh", dateStyle: "medium" }).format(new Date(iso)) : "—");
+const day = (iso: string | null | undefined) => (iso ? new Intl.DateTimeFormat(lc("ar-SA-u-ca-gregory-nu-latn"), { timeZone: "Asia/Riyadh", dateStyle: "medium" }).format(new Date(iso)) : "—");
 const srcLine = (s: SvSource) => (s.type === "official" ? tr("ws19.forms.10", { title: String(s.title), issuer: String(s.issuer) }) : s.refs?.length ? tr("ws19.forms.11") : tr("ws19.forms.12"));
 type Go = (s: SvSearch, replace?: boolean) => void;
 

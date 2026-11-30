@@ -16,7 +16,8 @@ import { askText } from "@/components/confirm";
 import { supabase } from "@/integrations/supabase/client";
 import { PeoplePicker } from "@/components/people-picker";
 import { DAYS, EVENT, REASONS, SOURCE, STATUS, SlotPicker, CalendarSlotPicker, StatusPill, awaitingText, type Caps, type Visit, type VisitDetail } from "@/components/family-visits/shared";
-import { useT, tr, localeOf, getLang } from "@/i18n";
+import { useT, tr } from "@/i18n";
+import { lc } from "@/i18n/ws19-locale";
 import { lz } from "@/i18n/lazy";
 
 type Tab = "calendar" | "mine" | "school" | "reception" | "settings";
@@ -194,8 +195,8 @@ function ReceptionTab({ school, open }: { school: string; open: (id: string) => 
               {r.status === "confirmed" && <Button size="sm" disabled={act.isPending} onClick={() => act.mutate({ id: r.id, rev: r.rev, a: "arrive" })}>{tr("ws19.family_visits.41")}</Button>}
               {r.status === "confirmed" && <Button size="sm" variant="outline" disabled={act.isPending} onClick={() => act.mutate({ id: r.id, rev: r.rev, a: "no_show" })}>{tr("ws19.family_visits.42")}</Button>}
               {r.status === "arrived" && <Button size="sm" disabled={act.isPending} onClick={() => act.mutate({ id: r.id, rev: r.rev, a: "depart" })}>{tr("ws19.family_visits.43")}</Button>}
-              {r.arrived_at && <span className="text-xs text-muted-foreground">{tr("ws19.family_visits.44", { p: String(new Date(r.arrived_at).toLocaleTimeString(localeOf(getLang(), true), { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Riyadh" })) })}</span>}
-              {r.left_at && <span className="text-xs text-muted-foreground">{tr("ws19.family_visits.45", { p: String(new Date(r.left_at).toLocaleTimeString(localeOf(getLang(), true), { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Riyadh" })) })}</span>}
+              {r.arrived_at && <span className="text-xs text-muted-foreground">{tr("ws19.family_visits.44", { p: String(new Date(r.arrived_at).toLocaleTimeString(lc("ar-SA"), { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Riyadh" })) })}</span>}
+              {r.left_at && <span className="text-xs text-muted-foreground">{tr("ws19.family_visits.45", { p: String(new Date(r.left_at).toLocaleTimeString(lc("ar-SA"), { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Riyadh" })) })}</span>}
             </span>
           </li>
         ))}</ul>
@@ -281,7 +282,7 @@ function Detail({ id, onClose }: { id: string; onClose: () => void }) { const tr
           <summary className="cursor-pointer text-sm font-semibold">{tr("ws19.family_visits.80")}</summary>
           <ol className="mt-2 space-y-1 text-xs">{v.events.map((e, i) => (
             <li key={i} className="flex flex-wrap gap-2 rounded-md bg-muted/50 p-2">
-              <span className="text-muted-foreground">{new Date(e.at).toLocaleString(localeOf(getLang(), true), { timeZone: "Asia/Riyadh", dateStyle: "short", timeStyle: "short" })}</span>
+              <span className="text-muted-foreground">{new Date(e.at).toLocaleString(lc("ar-SA"), { timeZone: "Asia/Riyadh", dateStyle: "short", timeStyle: "short" })}</span>
               <span className="font-medium">{EVENT[e.action] ?? e.action}</span><span>{e.by ?? ""}</span>
               {typeof e.details["slot_date"] === "string" && <span>{tr("ws19.family_visits.81", { p: String(String(e.details["slot_date"])), p2: String(String(e.details["slot_time"] ?? "")) })}</span>}
               {typeof e.details["reason"] === "string" && <span>{tr("ws19.family_visits.82", { p: String(String(e.details["reason"])) })}</span>}
