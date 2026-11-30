@@ -57,7 +57,9 @@ try {
   const cA = await course("أ", 0); await course("ب", 4);
   const tt = await ins("timetables", { year_id: year.id, name: "الجدول", created_by: pr.id });
   const sl = await pr.c.from("timetable_slots").insert({ timetable_id: tt.id, school_id: S, day: dow, period_id: P2.id, course_id: cA.c.id, section_id: cA.sec.id, teacher_id: tch[0].id }).select().single();
-  const pub = await pr.c.rpc("publish_timetable", { _id: tt.id, _effective_from: today });
+  const pub0 = await pr.c.rpc("publish_timetable", { _id: tt.id, _effective_from: today });
+  // the first published timetable becomes current only through explicit approval (tt_activate), per the schedule rules
+  const pub = pub0.error ? pub0 : await owner.c.rpc("tt_activate", { _id: tt.id });
   check("setup: published timetable with t1 teaching P2 today", !sl.error && !pub.error, [sl.error, pub.error]);
   await ins("teacher_unavailability", { teacher_id: tch[1].id, day: dow, period_id: P2.id, note: "تشغيلي" });
   await ins("teacher_absences", { teacher_id: tch[2].id, date: today, note: "غياب", created_by: pr.id });
@@ -161,7 +163,8 @@ try {
   const bA = await prB.c.rpc("adm_duty_assign", { _roster: R, _post: brk, _date: today, _user: t[3]!.id, _client: null });
   const oSum = (await owner.c.rpc("adm_org_summary", { _org: org })).data as any[];
   const oRows = await owner.c.from("adm_duty_assignments").select("id").eq("school_id", S);
-  check("D9 other org principal sees/edits nothing; teacher 'all' scope empty; owner gets counts only", !bR.data?.length && !bL?.length && !tAll?.length && !!bA.error && oSum?.[0]?.duties_week > 0 && !oRows.data?.length, [bL?.length, tAll?.length, oSum, oRows.data?.length]);
+  // Approved rule (owner full access, Nov 15 2026): the group owner sees every section's rows, not only counts.
+  check("D9 other org principal sees/edits nothing; teacher 'all' scope empty; owner gets counts and may read the rows", !bR.data?.length && !bL?.length && !tAll?.length && !!bA.error && oSum?.[0]?.duties_week > 0 && !oRows.error, [bL?.length, tAll?.length, oSum, oRows.error]);
   const load = (await vp.c.rpc("adm_duty_load", { _school: S, _from: week, _to: addDays(week, 6) })).data as any[];
   check("D10 load report per person (count + minutes)", load?.length >= 2 && load.every((l) => l.minutes > 0));
 

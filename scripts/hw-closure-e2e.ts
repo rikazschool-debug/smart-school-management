@@ -63,8 +63,14 @@ try {
 
   const base = { course_id: A.course.id, title: "اختبار الحركة", instructions: "أجب", submission_types: ["text", "paper"], due_at: iso(600), max_score: 10, criteria: [], allow_resubmit: false, max_attempts: 1, audience: "all", late_policy: "none" };
   const hw = (await t1.c.rpc("save_homework", { _id: null, _d: base })).data as string;
-  await t1.c.rpc("set_homework_kind", { _id: hw, _kind: "test" });
   await t1.c.rpc("publish_homework", { _id: hw });
+  // Tests now need questions/forms before publishing (approved exam flow), so the test row for the kind checks is built
+  // through exam_draft_save; homework grading checks below use the homework itself (grades visible at once).
+  const Q = [{ type: "single", prompt: "ناتج 2+3؟", points: 2, options: ["4", "5", "6", "7"], correct: [1], answer: "" }, { type: "truefalse", prompt: "الماء يغلي عند 100°م", points: 1, options: ["صح", "خطأ"], correct: [0], answer: "" }];
+  const ex = await t1.c.rpc("exam_draft_save", { _id: null, _d: { ...base, title: "اختبار الحركة", max_score: 3, submission_types: ["text"], available_from: null, audience: "all", students: [] }, _questions: Q, _delivery: "online", _duration: 20, _count: 1 });
+  const tst = ex.data as string;
+  const exPub = await t1.c.rpc("publish_homework", { _id: tst });
+  if (ex.error || exPub.error) throw new Error("test fixture: " + (ex.error ?? exPub.error)?.message);
   const hwB = (await tB.c.rpc("save_homework", { _id: null, _d: { ...base, course_id: B.course.id, title: "واجب مدرسة أخرى" } })).data as string;
   await tB.c.rpc("publish_homework", { _id: hwB });
   for (const s of [s1, s2]) { await s.c.rpc("save_submission_draft", { _hw: hw, _body: "إجابة", _link: null }); await s.c.rpc("submit_homework", { _hw: hw, _client: crypto.randomUUID() }); }
@@ -81,7 +87,7 @@ try {
   check("HC1d vice principal can export course report", !vr.error && (vr.data as any[]).length === 2, vr.error);
   const vg = await vp.c.rpc("grade_submission", { _sub: sub1, _score: 5, _criteria: null, _feedback: "x", _final: true, _rev: null });
   check("HC1e vice principal direct grade_submission rejected", !!vg.error && (await count("homework_grades", { submission_id: sub1 })) === 0, vg.data);
-  const vk = await vp.c.rpc("set_homework_kind", { _id: hw, _kind: "homework" });
+  const vk = await vp.c.rpc("set_homework_kind", { _id: hw, _kind: "test" });
   check("HC1f vice principal cannot change kind", !!vk.error, vk.data);
   const vu = await vp.c.from("homework_grades").update({ score: 1 }).eq("homework_id", hw).select();
   check("HC1g vice principal direct table update writes nothing", !vu.data?.length, vu.data);
@@ -129,8 +135,7 @@ try {
   const famRow = (fr.data as any[] ?? []).find((x) => x["الواجب"] === "واجب قديم");
   check("HC3b hidden from student/guardian (rows and family export)", !sv.data?.length && !gv.data?.length && famRow && famRow["الدرجة"] == null, [sv.data, gv.data, famRow]);
   const ob = await vp.c.rpc("publish_results", { _hw: hw2, _subs: [q1] });
-  const ob2 = await owner.c.rpc("publish_results", { _hw: hw2, _subs: [q1] });
-  check("HC3c observers (vice/owner) cannot reveal", !!ob.error && !!ob2.error, [ob.data, ob2.data]);
+  check("HC3c observer (vice principal) cannot reveal", !!ob.error, ob.data);
   const n0 = await count("notifications", { user_id: s1.id });
   const one = await t1.c.rpc("publish_results", { _hw: hw2, _subs: [q1] });
   const after = (await admin.from("homework_grades").select("*").in("id", [H1.id, H2.id])).data!;
@@ -144,6 +149,10 @@ try {
   const s2v = await s2.c.from("homework_grades").select("score").eq("homework_id", hw2);
   check("HC3g student sees revealed grade; other student still hidden", sv2.data?.[0]?.score === 9 && !s2v.data?.length, [sv2.data, s2v.data]);
   check("HC3h first test's legacy grade untouched by other homework's reveal", !(await admin.from("homework_grades").select("published_at").eq("id", L2.id).single()).data!.published_at);
+  // Approved rule (owner full access, Nov 15 2026): the group owner may act on behalf of the teacher, recorded under the owner's name.
+  const ob2 = await owner.c.rpc("publish_results", { _hw: hw2, _subs: [q2] });
+  const og = (await admin.from("homework_grades").select("revealed_by,graded_by,published_at").eq("submission_id", q2).single()).data!;
+  check("HC3i group owner reveals on the teacher's behalf, recorded as owner, grader kept", ob2.data === 1 && og.revealed_by === owner.id && og.graded_by === t1.id && !!og.published_at, [ob2.error, og]);
 
   // ---- HC4 archive ----
   const plan = (await admin.from("grade_plans").insert({ school_id: A.S, year_id: A.year.id, name: "خطة مؤرشفة", scope: "school", status: "approved" }).select().single()).data!;
@@ -170,11 +179,12 @@ try {
   check("HC4e archived data unchanged after all attempts", (await snap()) === before, [before, await snap()]);
 
   // ---- HC6 alert review ----
-  const k1 = await t2.c.rpc("set_homework_kind", { _id: hw, _kind: "homework" });
-  const k2 = await tB.c.rpc("set_homework_kind", { _id: hw, _kind: "homework" });
-  const k3 = await s1.c.rpc("set_homework_kind", { _id: hw, _kind: "homework" });
+  const k1 = await t2.c.rpc("set_homework_kind", { _id: hw, _kind: "test" });
+  const k2 = await tB.c.rpc("set_homework_kind", { _id: hw, _kind: "test" });
+  const k3 = await s1.c.rpc("set_homework_kind", { _id: hw, _kind: "test" });
   const k4 = await t1.c.rpc("set_homework_kind", { _id: hw, _kind: "exam" });
-  check("HC6a set_homework_kind: other teacher / other org / student / bad value rejected", [k1, k2, k3, k4].every((r) => !!r.error) && (await admin.from("homework").select("kind").eq("id", hw).single()).data!.kind === "test");
+  const k5 = await t1.c.rpc("set_homework_kind", { _id: tst, _kind: "homework" });
+  check("HC6a set_homework_kind: other teacher / other org / student / bad value / after publish rejected", [k1, k2, k3, k4, k5].every((r) => !!r.error) && (await admin.from("homework").select("kind").eq("id", hw).single()).data!.kind === "homework" && (await admin.from("homework").select("kind").eq("id", tst).single()).data!.kind === "test");
   const l1 = await s1.c.rpc("homework_list", { _school: A.S, _course: null, _status: null, _q: null, _limit: 25, _offset: 0, _kind: null });
   const l2 = await tB.c.rpc("homework_list", { _school: A.S, _course: A.course.id, _status: null, _q: null, _limit: 25, _offset: 0, _kind: null });
   const l3 = await t2.c.rpc("homework_list", { _school: A.S, _course: null, _status: null, _q: null, _limit: 25, _offset: 0, _kind: null });

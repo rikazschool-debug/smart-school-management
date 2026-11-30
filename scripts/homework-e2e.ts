@@ -28,7 +28,8 @@ try {
   const owner = await user("owner"), pr = await user("pr"), t1 = await user("t1"), t2 = await user("t2"), s1 = await user("s1"), s2 = await user("s2"), g1 = await user("g1"), dhO = await user("dho"), sup = await user("sup");
   org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة الواجبات", _school_name: "فرع" })).data;
   const S = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(S);
-  const ins = async (t: string, v: any) => { const r = await owner.c.from(t).insert({ ...v, school_id: S }).select().single(); if (r.error) console.log(t, r.error); return r.data; };
+  // fixture rows only: teacher records are created with the service role (authenticated has no direct read on teachers), as in homework2-e2e
+  const ins = async (t: string, v: any) => { const r = await (t === "teachers" ? admin : owner.c).from(t).insert({ ...v, school_id: S }).select().single(); if (r.error) console.log(t, r.error); return r.data; };
   const year = await ins("academic_years", { name: "1448", start_date: "2026-08-20", end_date: "2027-06-10", is_current: true });
   // academic setup follows the owner-only central catalog (stage/grade names, a term for every section)
   const stage = await ins("stages", { name: "الثانوية" }); const grade = await ins("grades", { name: "أول", stage_id: stage.id });
@@ -192,22 +193,21 @@ try {
   // 11 files: submission file readable by teacher only after submit
   const f2 = await s1.c.rpc("create_submission_file", { _hw: hw, _name: "b.pdf", _mime: "application/pdf", _size: 50 });
   check("11 closed attempt budget blocks new uploads too", !!f2.error);
-  // 12 simplified flow on a "test" targeted to one student
-  const tst = (await t1.c.rpc("save_homework", { _id: null, _d: { ...base, title: "اختبار قصير", due_at: iso(120), criteria: [], audience: "selected", students: [st1.id], submission_types: ["paper"] } })).data as string;
-  const kd = await t1.c.rpc("set_homework_kind", { _id: tst, _kind: "test" });
-  const kdBad = await pr.c.rpc("set_homework_kind", { _id: tst, _kind: "homework" });
+  // 12 paper homework targeted to one student. (The old "test" variant of this block is superseded: since Nov 16 2026 tests
+  // need questions/forms and follow preliminary result → review → approval → publication, covered by exam-e2e.)
+  const tst = (await t1.c.rpc("save_homework", { _id: null, _d: { ...base, title: "واجب ورقي قصير", due_at: iso(120), criteria: [], audience: "selected", students: [st1.id], submission_types: ["paper"] } })).data as string;
+  const kdBad = await pr.c.rpc("set_homework_kind", { _id: tst, _kind: "test" });
   await t1.c.rpc("publish_homework", { _id: tst });
   const s2sees = ((await s2.c.rpc("student_homework", { _student: st2.id })).data as any[]).some((r) => r.id === tst);
   const s1row = ((await s1.c.rpc("student_homework", { _student: st1.id })).data as any[]).find((r) => r.id === tst);
-  check("12a test kind saved by teacher only; non-targeted student does not see it", !kd.error && !!kdBad.error && !s2sees && s1row?.kind === "test", [kd.error, s2sees, s1row]);
-  const pap = await t1.c.rpc("record_paper_submission", { _hw: tst, _student: st1.id, _received: new Date().toISOString(), _note: "ورقة الاختبار" });
+  check("12a kind changed by the course teacher only; non-targeted student does not see it", !!kdBad.error && !s2sees && s1row?.kind === "homework", [kdBad.error, s2sees, s1row]);
+  const pap = await t1.c.rpc("record_paper_submission", { _hw: tst, _student: st1.id, _received: new Date().toISOString(), _note: "الورقة" });
   const tsub = (await admin.from("homework_submissions").select("id").eq("homework_id", tst).eq("student_id", st1.id).single()).data?.id;
   const tgr = tsub ? await t1.c.rpc("grade_submission", { _sub: tsub, _score: 7, _criteria: null, _feedback: "", _final: true, _rev: null }) : { error: "no sub" };
   const tgOver = tsub ? await t1.c.rpc("grade_submission", { _sub: tsub, _score: 99, _criteria: null, _feedback: "", _final: true, _rev: 1 }) : { error: null };
   const guSees = ((await g1.c.rpc("student_homework", { _student: st1.id })).data as any[]).find((r) => r.id === tst);
-  const ownList = ((await owner.c.rpc("homework_list", { _school: S, _course: null, _status: null, _q: null, _limit: 50, _offset: 0, _kind: "test" })).data as any[]) ?? [];
-  const ownEdit = tsub ? await owner.c.rpc("grade_submission", { _sub: tsub, _score: 1, _criteria: null, _feedback: "", _final: true, _rev: 1 }) : { error: "x" };
-  check("12b paper test graded -> guardian sees 7 at once; above max rejected; owner monitors (kind filter) but cannot edit", !(pap as any).error && !tgr.error && !!tgOver.error && guSees?.score == 7 && ownList.length === 1 && ownList[0].published_results === 1 && !!ownEdit.error, [(pap as any).error, tgr.error, guSees, ownList.length, ownEdit.error]);
+  const ownList = ((await owner.c.rpc("homework_list", { _school: S, _course: null, _status: null, _q: null, _limit: 50, _offset: 0, _kind: "homework" })).data as any[]) ?? [];
+  check("12b paper homework graded -> guardian sees 7 at once; above max rejected; owner monitors it", !(pap as any).error && !tgr.error && !!tgOver.error && guSees?.score == 7 && ownList.some((r) => r.id === tst), [(pap as any).error, tgr.error, guSees, ownList.length]);
   await admin.from("teacher_assignments").update({ end_date: "2026-09-01" }).eq("id", a1.id);
   const lateG = tsub ? await t1.c.rpc("grade_submission", { _sub: tsub, _score: 6, _criteria: null, _feedback: "", _final: true, _rev: 1 }) : { error: null };
   check("12c ended assignment blocks new grading by the former teacher", !!lateG.error, lateG.error);

@@ -95,7 +95,7 @@ async function main() {
   for (const k of ["support_visit", "work_review", "program", "minutes", "pd_need", "teacher_ack"]) { const t = tpl.find((f) => f.key === k); const a = await owner.c.rpc("sv_form_adopt", { _org: org, _template: t.id }); check("owner adopts " + k, !a.error, a.error); }
   const twice = await owner.c.rpc("sv_form_adopt", { _org: org, _template: vb.id }); check("adopting twice refused", err(twice, /إصدار معتمد/), twice.error);
   const ad = (must(await owner.c.rpc("sv_form_list", { _org: org }), "ad") as any[]).find((f) => f.key === "support_visit" && f.org_id === org);
-  check("adopted copy is fixed, records adopter and date", ad.status === "published" && ad.version === 2 && ad.adopter && ad.adopted_at && ad.based_on === vb.id, ad);
+  check("adopted copy is fixed, records adopter and date", ad.status === "published" && ad.version === vb.version + 1 && ad.adopter && ad.adopted_at && ad.based_on === vb.id, ad);
 
   // ---- 3. branch isolation ----
   const recB = await sup.c.rpc("sv_rec_save", { _id: null, _rev: null, _p: { school_id: B, form_key: "support_visit", teacher_id: teB.id, data: {} } }); check("supervisor refused in branch B (server call)", err(recB, /صلاحية/), recB.error);
@@ -143,8 +143,9 @@ async function main() {
   const inPlace = await admin.from("sv_forms").update({ title: "تغيير" }).eq("id", draft); check("published version cannot change in place (even service)", !!inPlace.error, inPlace.error);
   const r2 = must(await sup.c.rpc("sv_rec_save", { _id: null, _rev: null, _p: { school_id: A, form_key: "support_visit", teacher_id: te1.id, data: {} } }), "v2rec") as string;
   const g1 = must(await sup.c.rpc("sv_rec_get", { _id: r1 }), "g1") as any, g2 = must(await sup.c.rpc("sv_rec_get", { _id: r2 }), "g2") as any;
-  check("old record keeps adopted version 2 and its labels", g1.form_version === 2 && g1.form_snapshot.spec.sections[0].fields[2].label === "الدرس أو الحصة", g1.form_version);
-  check("new record uses version 3", g2.form_version === 3 && g2.form_snapshot.spec.sections[0].fields[2].label === "الدرس (إصدار 2)", g2.form_version);
+  // versions are relative to the platform template, which may itself be revised over time
+  check("old record keeps the adopted version and its labels", g1.form_version === ad.version && g1.form_snapshot.spec.sections[0].fields[2].label === "الدرس أو الحصة", g1.form_version);
+  check("new record uses the next version", g2.form_version === ad.version + 1 && g2.form_snapshot.spec.sections[0].fields[2].label === "الدرس (إصدار 2)", g2.form_version);
   const prProp = must(await pr.c.rpc("sv_form_draft", { _org: org, _from: visitBase.id, _school: A }), "prop") as string;
   const propRow = (must(await pr.c.rpc("sv_form_list", { _org: org }), "l") as any[]).find((f) => f.id === prProp);
   check("principal branch proposal stays draft (not in force)", propRow?.status === "draft" && propRow.school_id === A, propRow?.status);
@@ -154,8 +155,10 @@ async function main() {
   // ---- 5. incomplete draft, submit refused with missing list ----
   const sub0 = await sup.c.rpc("sv_rec_act", { _id: r1, _rev: g1.rev, _action: "submit", _text: null });
   check("incomplete draft submit refused with missing fields", err(sub0, /حقول ناقصة: .*الموعد المجدول.*التغذية الراجعة/), sub0.error);
-  const full = { scheduled_at: iso(-3600), actual_at: iso(-3000), lesson: "الخلية", visit_kind: "مجدولة", feedback: "تغذية راجعة وصفية", feedback_at: iso(-2000),
-    obs: { o1: { level: "متمكن" }, o2: { state: "nl" }, o3: { level: "في طور النمو" }, o4: { state: "na", reason: "" }, o5: { level: "متمكن" }, o6: { level: "متمكن" } }, recs: [{ text: "تنويع أسئلة التقويم", follow_due: "2026-12-01" }] };
+  // the current support-visit template also requires an agreed focus, strengths, improvements and the observed evidence per rated practice
+  const obsEv = "شاهد ملاحظ في الحصة";
+  const full = { scheduled_at: iso(-3600), actual_at: iso(-3000), lesson: "الخلية", visit_kind: "مجدولة", focus: "استراتيجيات التدريس", strengths: "تفاعل الطلاب", improvements: "تنويع أسئلة التقويم", feedback: "تغذية راجعة وصفية", feedback_at: iso(-2000),
+    obs: { o1: { level: "متمكن", evidence: obsEv }, o2: { state: "nl" }, o3: { level: "في طور النمو", evidence: obsEv }, o4: { state: "na", reason: "" }, o5: { level: "متمكن", evidence: obsEv }, o6: { level: "متمكن", evidence: obsEv } }, recs: [{ text: "تنويع أسئلة التقويم", follow_due: "2026-12-01" }] };
   const sv1 = await sup.c.rpc("sv_rec_save", { _id: r1, _rev: g1.rev, _p: { data: full } }); check("draft saved", !sv1.error, sv1.error);
   const sub1 = await sup.c.rpc("sv_rec_act", { _id: r1, _rev: g1.rev + 1, _action: "submit", _text: null }); check("«لا ينطبق» without reason refused", err(sub1, /سبب «لا ينطبق»/), sub1.error);
   full.obs.o4.reason = "لا يوجد تقويم في هذه الحصة";
@@ -186,7 +189,7 @@ async function main() {
   const prBRead = await prB.c.rpc("sv_rec_get", { _id: r1 }); check("principal of branch B cannot read branch A record", err(prBRead), prBRead.error);
 
   // ---- 7. self-approval and delegations ----
-  const prog = must(await pr.c.rpc("sv_rec_save", { _id: null, _rev: null, _p: { school_id: A, form_key: "program", data: { title: "ورشة التقويم", kind: "ورشة", starts: "2026-12-10", hours: 3, target: "معلمو العلوم" } } }), "prog") as string;
+  const prog = must(await pr.c.rpc("sv_rec_save", { _id: null, _rev: null, _p: { school_id: A, form_key: "program", data: { title: "ورشة التقويم", kind: "ورشة", starts: "2026-12-10", hours: 3, target: "معلمو العلوم", need_link: "احتياج التقويم البنائي", goals: "تصميم أسئلة تقويم أثناء التعلم", followup_plan: "زيارة متابعة بعد أسبوعين" } } }), "prog") as string;
   let gp = must(await pr.c.rpc("sv_rec_get", { _id: prog }), "gp") as any;
   check("principal submits own program", !(await pr.c.rpc("sv_rec_act", { _id: prog, _rev: gp.rev, _action: "submit", _text: null })).error);
   const selfAp = await pr.c.rpc("sv_rec_act", { _id: prog, _rev: gp.rev + 1, _action: "approve", _text: null }); check("principal cannot approve own program", err(selfAp, /لا يعتمد/), selfAp.error);
@@ -200,7 +203,7 @@ async function main() {
   check("owner grants scoped substitute", !(await owner.c.rpc("sv_deleg_save", { _p: { org_id: org, school_id: A, delegate_id: dlg.id, kind: "approve", form_key: "program", record_id: prog, starts_at: iso(-10), ends_at: iso(3600), reason: "بديل مستقل" } })).error);
   const okAp = await dlg.c.rpc("sv_rec_act", { _id: prog, _rev: gp.rev + 1, _action: "approve", _text: null }); check("independent substitute approves within scope", !okAp.error, okAp.error);
   // group minutes need the owner
-  const mins = must(await pr.c.rpc("sv_rec_save", { _id: null, _rev: null, _p: { school_id: A, form_key: "minutes", data: { meeting_kind: "اجتماع المجموعة", held_at: iso(-100), attendees: "الجميع", items: "بند", decisions: "قرار" } } }), "min") as string;
+  const mins = must(await pr.c.rpc("sv_rec_save", { _id: null, _rev: null, _p: { school_id: A, form_key: "minutes", data: { meeting_kind: "اجتماع المجموعة", held_at: iso(-100), attendees: "الجميع", agenda: ["مراجعة خطة الفصل"], items: "بند", decisions: "قرار" } } }), "min") as string;
   check("minutes submitted", !(await pr.c.rpc("sv_rec_act", { _id: mins, _rev: 1, _action: "submit", _text: null })).error);
   const minPr = await pr.c.rpc("sv_rec_act", { _id: mins, _rev: 2, _action: "approve", _text: null }); check("editor cannot approve own minutes", err(minPr), minPr.error);
   check("owner approves group minutes", !(await owner.c.rpc("sv_rec_act", { _id: mins, _rev: 2, _action: "approve", _text: null })).error);

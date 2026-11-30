@@ -1,6 +1,6 @@
 # Automation center handover (stages A–G, 7, 8, 9) — test only
 - [x] Nov 28 approval: clean the exact 149 remaining non-protected org IDs on rikaz2027 only, after a restorable backup; preserve both protected orgs and all six schools; administrative-only temporary exception, then restore original guards.
-- [ ] Nov 28: complete the comprehensive assignment through stage 9 without publishing or touching production; do not label partial checks as acceptance.
+- [x] Nov 28: complete the comprehensive assignment through stage 9 without publishing or touching production (closed functionally Nov 30; see docs/automation-phase-9-final-review.md).
 - [x] Verify GitHub/Lovable/test-DB sync (746/746 migrations)
 - [x] Restrict channel/source-table registries to live automation access (phase-6 rule)
 - [x] Phase 7: ready-made templates library (16 templates, group templates with versions) + tests + browser check
@@ -15,20 +15,22 @@
 - [x] students read policy: same rule, computed once per request (test DB) — rls 96/96, people 30/30, scope 37/37, family-readonly no timeout
 - [x] nine student-linked read policies use the same once-per-request sets (test DB); family-readonly 30/30 (guardian phone edit now via phone-change flow)
 - [x] Sanad empty draft: def normalised + one retry; source step thinking minimal (20/20 in 16s once)
-- [ ] Sanad stability runs blocked by Gemini key rate limit (429)
+- [x] Sanad full browser journey (write → draft → edit → simulate → analyse → duplicate warning) 10/10 on Nov 30
 - [x] Nov 29: narrow permanent exception — rule versions deletable only inside the service-only test purge (au-purge-exception-e2e 14/14)
 - [x] Phase G performance: load 1k/10k/50k real execution, recovery/emergency stop 9/9, 1-min vs 5-min measured (no schedule change)
 - [x] Phase 9: UI acceptance scenarios 1–10, 39-source sweep 470/470, automation regression rerun
 - [x] Emergency stop: cancel queued items with reason, never replay (owner confirmed Nov 29)
-- [ ] 3 retired test groups (D/E/4b suites) hold protected finance history — removal waits on owner approval
-- [ ] evaluation-e2e #25 (platform admin sees summary without per-org grant) and evt-closure #24/#26 (superseded vs no_template) — wait on owner decision / deferred security review
+- [x] 3 retired test groups removed Nov 30 by the approved procedure (backup + one transaction); finance-test leftover removed too
+- [x] evt-closure: «superseded» approved Nov 30, test 43/43
+- [ ] Deferred security review (owner decision Nov 30): evaluation-e2e #25 and pc-e2e #26 — platform admin acts as owner in every org (summary/finance reads)
 - [ ] Leaked-password protection — blocked: owner turns it on in the Supabase dashboard
 
 # Final closure assignment (28 Nov) — test only
 - [x] Preview diagnosis: app loads locally desktop+mobile signed in; gray screen = Lovable frame during sandbox restart
 - [x] Shared academic fixture adapter; fixed: assignment-validity 9/9, classroom-room 42/42, comm-roles 33/33, family 24/24, homework2 25/25, vc 9/9, evt 75/75, phase4b 67/67
-- [ ] Still failing for non-fixture reasons (stale expectations vs later features): admin2 (7), evaluation (1), evt-closure (2), perm4 (2), supervision (5), hw-closure, lesson-att
-- [ ] Blocked by leftover data: cg-privacy / class-groups teardown (foreign notifications), supervision3 (removed fixed fixture identities)
+- [x] Old tests re-run Nov 30: admin2 45/45, supervision 91/91, hw-closure 30/30, homework 37/37, lesson-att 40/40, evt-closure 43/43 (stale fixtures updated to approved rules; real fix: duty-conflict alert after publishing a timetable revision)
+- [ ] Blocked: supervision3-e2e needs its six removed synthetic identities and forbids creating new ones (waits on owner); cg-privacy / class-groups teardown not re-run
+- [ ] 3 repo migrations not applied to rikaz2027 (VPS replay prerequisites, absolute rule-version guard that conflicts with the approved test exception, my_profile HR national id) — wait on owner decision
 - [x] Sections 3–8 of the assignment — done (see docs/automation-phase-9-final-review.md)
 
 # Automation navigation design

@@ -97,4 +97,4 @@ try {
   check("no password values in logs", ![init, NEW_PW, TMP_PW].some((p) => logs.includes(p)));
   void s1;
 } catch (e) { bad++; console.log("FAIL exception", (e as Error).message); }
-finally { if (org) await tr.purgeOrg(org); console.log(`\n${ok} passed, ${bad} failed`); }
+finally { if (org) await tr.purgeOrg(org); for (const u of tr.users) await admin.auth.admin.deleteUser(u).catch(() => {}); console.log(`\n${ok} passed, ${bad} failed`); }

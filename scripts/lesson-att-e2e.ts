@@ -68,6 +68,8 @@ async function main() {
   const P2 = await ins("periods", { sort_order: 2, name: "الحصة الثانية", start_time: "08:20", end_time: "09:05" });
   const sl2 = await pr.c.from("timetable_slots").insert({ timetable_id: tt.id, school_id: S, day: dow, period_id: P2.id, course_id: c.id, section_id: sec.id, teacher_id: tch.id }).select().single(); if (sl2.error) throw sl2.error;
   const pb = await pr.c.rpc("publish_timetable", { _id: tt.id, _effective_from: today }); if (pb.error) throw pb.error;
+  // the first published timetable becomes current only through explicit approval (tt_activate), per the schedule rules
+  const av = await owner.c.rpc("tt_activate", { _id: tt.id }); if (av.error) throw av.error;
   const slot = sl.data.id as string;
 
   const mine = await t1.c.rpc("la_my_lessons", { _date: today });
