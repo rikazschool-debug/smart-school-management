@@ -1,4 +1,3 @@
-import { tl } from "@/i18n";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { provisionAccounts } from "@/lib/accounts.functions";
@@ -13,25 +12,26 @@ import { pp, type PersonKind, type PpCaps, type Tag } from "./shared";
 import { supabase } from "@/integrations/supabase/client";
 import { bulkActions, placeSelected } from "./bulk-policy";
 import { formatAcademicYear } from "@/lib/academic-year";
+import { useT, t as tt } from "@/i18n";
 
 type Result = { id: string; status: "ok" | "refused" | "failed"; reason: string | null };
 type Out = { repeat: boolean; ok: number; refused: number; failed: number; results: Result[] };
 const ACTION: Record<string, string> = {
-  tag_add: "إسناد وسم", tag_remove: "إزالة وسم",
-  account_off: "تعليق الوصول لهذه المدرسة", account_on: "إعادة الوصول لهذه المدرسة",
-  org_login_off: "إيقاف الدخول على مستوى المؤسسة", org_login_on: "إعادة الدخول على مستوى المؤسسة",
-  login_create: "إنشاء حسابات دخول", place: "التسكين",
+  get tag_add() { return tt("w28.1113"); }, get tag_remove() { return tt("w28.1114"); },
+  get account_off() { return tt("w28.1115"); }, get account_on() { return tt("w28.1116"); },
+  get org_login_off() { return tt("w28.1117"); }, get org_login_on() { return tt("w28.1118"); },
+  get login_create() { return tt("w28.1119"); }, get place() { return tt("w28.1020"); },
 };
-const STATE: Record<string, string> = { linked: "أُنشئ/رُبط", pending_phone: "بانتظار تأكيد الجوال", already: "له حساب مسبقًا", missing_id: "ينقص رقم الهوية", missing_phone: "ينقص الجوال", error: "تعذّر" };
+const STATE: Record<string, string> = { get linked() { return tt("w28.1120"); }, get pending_phone() { return tt("w28.1121"); }, get already() { return tt("w28.1122"); }, get missing_id() { return tt("w28.1123"); }, get missing_phone() { return tt("w28.1124"); }, get error() { return tt("w28.1042"); } };
 type Preview = { records: number; with_login: number; without_login: number; memberships: number; other_schools: number; other_roles: number };
 /** Effect text for the confirmation window; numbers come from the server (pp_access_preview), never guessed here. */
 function effectText(action: string, p: Preview) {
-  const lines = [`السجلات المحددة: ${p.records} · لها حساب دخول: ${p.with_login} · بلا حساب (ستُرفض): ${p.without_login}`];
-  if (action === "account_off") lines.push(`سيُعلَّق وصول ${p.memberships} حساب إلى هذه المدرسة بهذه الصفة فقط.`, "يبقى الدخول إلى المدارس الأخرى والصفات الأخرى (مثل ولي أمر) كما هو.");
-  else if (action === "account_on") lines.push(`سيُعاد وصول ${p.memberships} حساب إلى هذه المدرسة بهذه الصفة.`);
-  else if (action === "org_login_off") lines.push(`سيُوقف ${p.memberships} وصول في كل المؤسسة، منها ${p.other_schools} مدرسة أخرى و${p.other_roles} صفة أخرى.`, "لن يستطيع صاحب الحساب الدخول إلى أي فرع.");
-  else lines.push(`سيُعاد ${p.memberships} وصول أوقفه «إيقاف الدخول على مستوى المؤسسة» فقط؛ التعليق الخاص بمدرسة يبقى.`);
-  lines.push("لا يتغير السجل الدراسي أو الوظيفي. يُسجَّل المنفّذ والسبب.");
+  const lines = [tt("w28.1125", { records: p.records, with_login: p.with_login, without_login: p.without_login })];
+  if (action === "account_off") lines.push(tt("w28.1126", { memberships: p.memberships }), tt("w28.1127"));
+  else if (action === "account_on") lines.push(tt("w28.1128", { memberships: p.memberships }));
+  else if (action === "org_login_off") lines.push(tt("w28.1129", { memberships: p.memberships, other_schools: p.other_schools, other_roles: p.other_roles }), tt("w28.1130"));
+  else lines.push(tt("w28.1131", { memberships: p.memberships }));
+  lines.push(tt("w28.1132"));
   return lines.join("\n");
 }
 
@@ -40,7 +40,7 @@ export function BulkBar({ kind, schoolId, caps, tags, count, mode, total, pageCo
   kind: PersonKind; schoolId: string; caps: PpCaps; tags: Tag[]; count: number; mode: "ids" | "all"; total: number; pageCount: number;
   onPage: () => void; onAll: () => void; onClear: () => void; resolveIds: () => Promise<string[]>; nameOf: (id: string) => string | undefined;
   onExport: (ids: string[], kind: "xlsx" | "pdf" | "print") => Promise<void>;
-}) {
+}) { const tt = useT();
   const qc = useQueryClient();
   const [action, setAction] = useState("");
   const [tag, setTag] = useState("");
@@ -60,16 +60,16 @@ export function BulkBar({ kind, schoolId, caps, tags, count, mode, total, pageCo
   const usable = tags.filter((t) => t.kinds.includes(kind));
   async function run() {
     if (!action || busy) return;
-    if (!bulkActions(kind, caps, usable.length > 0, placement.data === true).includes(action)) return void toast.error("لا تملك هذا الإجراء");
-    if (action.startsWith("tag") && !tag) return void toast.error("اختر الوسم");
+    if (!bulkActions(kind, caps, usable.length > 0, placement.data === true).includes(action)) return void toast.error(tt("w28.1133"));
+    if (action.startsWith("tag") && !tag) return void toast.error(tt("w28.1134"));
     const label = `${ACTION[action]}${action.startsWith("tag") ? ` «${usable.find((t) => t.id === tag)?.name}»` : ""}`;
     const n = mode === "all" ? total : count;
     let reason: string | null = null;
     let ids: string[] | null = null;
     if (action === "place") {
       const target = sections.data?.find((s) => s.id === section);
-      if (!target) return void toast.error("اختر الشعبة");
-      if (!(await ask(`تسكين ${n} طالب في ${target.grades?.name ?? ""} / ${target.name}؟\nيُنهي التسكين السابق في السنة نفسها؛ يُرفض الطالب غير المصرح به أو عند امتلاء الشعبة دون فقد تسكينه السابق.`, { ok: "تنفيذ" }))) return;
+      if (!target) return void toast.error(tt("w28.1135"));
+      if (!(await ask(tt("w28.1136", { n, p1: target.grades?.name ?? "", name: target.name }), { ok: tt("w28.1137") }))) return;
       setBusy(true);
       try {
         const results = await placeSelected(await resolveIds(), async (id) => {
@@ -82,7 +82,7 @@ export function BulkBar({ kind, schoolId, caps, tags, count, mode, total, pageCo
       return;
     }
     if (action === "login_create") {
-      if (!(await ask(`${label} لـ ${n} سجل؟\nالسجلات التي لها حساب تُربط دون تغيير كلمة المرور، والناقصة (هوية/جوال) تُرفض مع السبب.`, { ok: "تنفيذ" }))) return;
+      if (!(await ask(tt("w28.1138", { label, n }), { ok: tt("w28.1137") }))) return;
       setBusy(true);
       try {
         const all = [...new Set(await resolveIds())];
@@ -107,9 +107,9 @@ export function BulkBar({ kind, schoolId, caps, tags, count, mode, total, pageCo
       try { ids = await resolveIds(); p = await pp<Preview>("pp_access_preview", { _school: schoolId, _kind: kind, _ids: ids, _action: action }); }
       catch (e) { setBusy(false); return void toast.error(arabicError(e)); }
       setBusy(false);
-      reason = await askText(`${label}\n${effectText(action, p)}\n\nاكتب السبب:`, { required: true, ok: "تنفيذ", long: true });
+      reason = await askText(tt("w28.1139", { label, p1: effectText(action, p) }), { required: true, ok: tt("w28.1137"), long: true });
       if (reason == null) return;
-    } else if (!(await ask(`${label} لـ ${n} سجل؟`, { ok: "تنفيذ" }))) return;
+    } else if (!(await ask(tt("w28.1140", { label, n }), { ok: tt("w28.1137") }))) return;
     setBusy(true);
     try {
       ids ??= await resolveIds();
@@ -125,47 +125,47 @@ export function BulkBar({ kind, schoolId, caps, tags, count, mode, total, pageCo
   }
   const actions = bulkActions(kind, caps, usable.length > 0, placement.data === true);
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-xl border border-primary/40 bg-primary/5 p-2 text-sm" role="region" aria-label={tl(tl("التحديد"))}>
-      <strong>{mode === "all" ? `${tl("جميع النتائج")} (${total})` : `${count} ${tl("محدد")}`}</strong>
-      <Button size="sm" variant="ghost" onClick={onPage}>{tl("تحديد هذه الصفحة")} ({pageCount})</Button>
-      {mode !== "all" && total > pageCount && <Button size="sm" variant="ghost" onClick={onAll}>{tl("تحديد جميع النتائج")} ({total})</Button>}
-      <Button size="sm" variant="ghost" onClick={onClear}>{tl(tl("إلغاء التحديد"))}</Button>
+    <div className="flex flex-wrap items-center gap-2 rounded-xl border border-primary/40 bg-primary/5 p-2 text-sm" role="region" aria-label={tt("w28.1141")}>
+      <strong>{mode === "all" ? tt("w28.1142", { total }) : tt("w28.1143", { count })}</strong>
+      <Button size="sm" variant="ghost" onClick={onPage}>{tt("w28.1144")}{pageCount})</Button>
+      {mode !== "all" && total > pageCount && <Button size="sm" variant="ghost" onClick={onAll}>{tt("w28.1145")}{total})</Button>}
+      <Button size="sm" variant="ghost" onClick={onClear}>{tt("w28.1146")}</Button>
       <div className="ms-auto flex flex-wrap items-center gap-2">
         {caps.export && <>
-          <select aria-label={tl(tl("صيغة التصدير"))} className={selectCls()} value={fmt} onChange={(e) => setFmt(e.target.value as typeof fmt)}>
-            <option value="xlsx">Excel</option><option value="pdf">PDF</option><option value="print">{tl(tl("طباعة"))}</option>
+          <select aria-label={tt("w28.1147")} className={selectCls()} value={fmt} onChange={(e) => setFmt(e.target.value as typeof fmt)}>
+            <option value="xlsx">Excel</option><option value="pdf">PDF</option><option value="print">{tt("w28.691")}</option>
           </select>
-          <Button size="sm" variant="outline" disabled={busy} onClick={() => void exp()}>{tl(tl("تصدير المحددين"))}</Button>
+          <Button size="sm" variant="outline" disabled={busy} onClick={() => void exp()}>{tt("w28.1148")}</Button>
         </>}
         {actions.length > 0 && <>
-          <select aria-label="الإجراء الجماعي" disabled={busy} className={selectCls()} value={action} onChange={(e) => setAction(e.target.value)}>
-            <option value="">اتخاذ إجراء</option>
+          <select aria-label={tt("w28.1149")} disabled={busy} className={selectCls()} value={action} onChange={(e) => setAction(e.target.value)}>
+            <option value="">{tt("w28.1150")}</option>
             {actions.map((a) => <option key={a} value={a}>{ACTION[a]}</option>)}
           </select>
-          {action === "place" && <select aria-label="شعبة التسكين الجماعي" disabled={busy || sections.isLoading} className={selectCls()} value={section} onChange={(e) => setSection(e.target.value)}>
-            <option value="">{sections.error ? "تعذّر تحميل الشعب" : "اختر الشعبة"}</option>
+          {action === "place" && <select aria-label={tt("w28.1151")} disabled={busy || sections.isLoading} className={selectCls()} value={section} onChange={(e) => setSection(e.target.value)}>
+            <option value="">{sections.error ? tt("w28.1152") : tt("w28.1135")}</option>
             {sections.data?.map((s) => <option key={s.id} value={s.id}>{formatAcademicYear(s.academic_years?.name)} · {s.grades?.name} / {s.name}</option>)}
           </select>}
           {action.startsWith("tag") && (
-            <select aria-label="الوسم" className={selectCls()} value={tag} onChange={(e) => setTag(e.target.value)}>
-              <option value="">الوسم…</option>
-              {usable.filter((t) => t.active || action === "tag_remove").map((t) => <option key={t.id} value={t.id}>{t.name}{t.active ? "" : " (معطل)"}</option>)}
+            <select aria-label={tt("w28.1153")} className={selectCls()} value={tag} onChange={(e) => setTag(e.target.value)}>
+              <option value="">{tt("w28.1154")}</option>
+              {usable.filter((t) => t.active || action === "tag_remove").map((t) => <option key={t.id} value={t.id}>{t.name}{t.active ? "" : tt("w28.1155")}</option>)}
             </select>
           )}
-          <Button size="sm" disabled={busy || !action} onClick={() => void run()}>{busy ? "جارٍ التنفيذ…" : "تنفيذ"}</Button>
+          <Button size="sm" disabled={busy || !action} onClick={() => void run()}>{busy ? tt("w28.1156") : tt("w28.1137")}</Button>
         </>}
       </div>
       <Dialog open={!!report} onOpenChange={(o) => !o && setReport(null)}>
         <DialogContent dir="rtl" className="max-h-[85vh] overflow-y-auto">
-          <DialogHeader><DialogTitle>نتيجة: {report?.title}</DialogTitle></DialogHeader>
+          <DialogHeader><DialogTitle>{tt("w28.1157")} {report?.title}</DialogTitle></DialogHeader>
           {report && <>
-            {report.out.repeat && <p className="text-sm text-muted-foreground">نُفذ هذا الطلب سابقًا؛ عُرضت نتيجته دون تكرار الأثر.</p>}
-            <p className="text-sm">نجح {report.out.ok} · رُفض {report.out.refused} · تعذّر {report.out.failed}</p>
+            {report.out.repeat && <p className="text-sm text-muted-foreground">{tt("w28.1158")}</p>}
+            <p className="text-sm">{tt("w28.1159")} {report.out.ok}  {tt("w28.1160")} {report.out.refused}  {tt("w28.1161")} {report.out.failed}</p>
             <ul className="divide-y text-sm">
               {report.out.results.map((r) => (
                 <li key={r.id} className="flex gap-2 py-1">
-                  <span className="flex-1">{nameOf(r.id) ?? "سجل"}</span>
-                  <span className={r.status === "ok" ? "text-primary" : "text-destructive"}>{r.status === "ok" ? "نجح" : r.status === "refused" ? "رُفض" : "تعذّر"}</span>
+                  <span className="flex-1">{nameOf(r.id) ?? tt("w28.1162")}</span>
+                  <span className={r.status === "ok" ? "text-primary" : "text-destructive"}>{r.status === "ok" ? tt("w28.1159") : r.status === "refused" ? tt("w28.240") : tt("w28.1042")}</span>
                   {r.reason && <span className="text-xs text-muted-foreground">{r.reason}</span>}
                 </li>
               ))}

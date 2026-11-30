@@ -6,10 +6,11 @@ import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { arabicError } from "@/lib/session";
+import { useT } from "@/i18n";
 
 /** «نطاق الوكلاء والمشرفين»: the principal sets each vice's departments/teachers and each supervisor's teachers.
  *  Writes only through set_staff_scope (principal level, audited); the scope is re-checked on every request by vice_teacher_ids / supervised_teacher_ids. */
-export function StaffScopes({ schoolId, canWrite = true }: { schoolId: string; canWrite?: boolean }) {
+export function StaffScopes({ schoolId, canWrite = true }: { schoolId: string; canWrite?: boolean }) { const tt = useT();
   const q = useQuery({
     queryKey: ["staff-scopes", schoolId],
     queryFn: async () => {
@@ -26,16 +27,16 @@ export function StaffScopes({ schoolId, canWrite = true }: { schoolId: string; c
   if (q.error) return <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />;
   if (!q.data) return <LoadingState />;
   const { people, depts, teachers } = q.data;
-  if (!people.length) return <EmptyState title="لا يوجد وكلاء أو مشرفون نشطون في المدرسة" hint="يضيف مالك المؤسسة الحسابات والأدوار من «المستخدمون والأدوار»." />;
+  if (!people.length) return <EmptyState title={tt("w28.1582")} hint={tt("w28.1583")} />;
   return (
     <div className="space-y-4">
-      <p className="text-sm text-muted-foreground">تشابه الدور لا يعني تشابه النطاق: لكل وكيل أقسامه ومعلموه، ولكل مشرف معلموه المسندون إليه. يُطبَّق التغيير فورًا على الجدول والتكليفات والبيانات.</p>
+      <p className="text-sm text-muted-foreground">{tt("w28.1584")}</p>
       {people.map((p) => <ScopeCard key={`${p["user_id"]}-${p["kind"]}`} schoolId={schoolId} p={p} depts={depts} teachers={teachers} canWrite={canWrite} />)}
     </div>
   );
 }
 
-function ScopeCard({ schoolId, p, depts, teachers, canWrite }: { schoolId: string; p: Row; depts: Row[]; teachers: Row[]; canWrite: boolean }) {
+function ScopeCard({ schoolId, p, depts, teachers, canWrite }: { schoolId: string; p: Row; depts: Row[]; teachers: Row[]; canWrite: boolean }) { const tt = useT();
   const qc = useQueryClient();
   const vice = p["kind"] === "vice";
   const [d, setD] = useState<string[]>(p["departments"] ?? []);
@@ -52,20 +53,20 @@ function ScopeCard({ schoolId, p, depts, teachers, canWrite }: { schoolId: strin
     <section className="rounded-2xl border bg-card p-4" data-testid="scope-card">
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <h3 className="font-bold">{p["full_name"]}</h3>
-        <span className="rounded-full bg-secondary px-2 py-0.5 text-xs">{vice ? "وكيل" : "مشرف تربوي"}</span>
-        <span className="text-xs text-muted-foreground">{total ? `${total} معلم ضمن النطاق` : "لا يوجد نطاق — لا يرى أي معلم"}</span>
+        <span className="rounded-full bg-secondary px-2 py-0.5 text-xs">{vice ? tt("w28.1086") : tt("w28.1088")}</span>
+        <span className="text-xs text-muted-foreground">{total ? tt("w28.1585", { total }) : tt("w28.1586")}</span>
         <Button size="sm" className="ms-auto" disabled={!canWrite || !dirty || busy} onClick={async () => {
           setBusy(true);
           const { error } = await db.rpc("set_staff_scope" as never, { _school: schoolId, _user: p["user_id"], _kind: p["kind"], _departments: vice ? d : [], _teachers: t } as never);
           setBusy(false);
           if (error) return void toast.error(arabicError(error));
-          toast.success("حُفظ النطاق"); qc.invalidateQueries({ queryKey: ["staff-scopes", schoolId] });
-        }}>{busy ? "جارٍ الحفظ…" : "حفظ النطاق"}</Button>
+          toast.success(tt("w28.1587")); qc.invalidateQueries({ queryKey: ["staff-scopes", schoolId] });
+        }}>{busy ? tt("w28.54") : tt("w28.1588")}</Button>
       </div>
       {vice && (
         <div className="mb-3">
-          <p className="mb-1 text-sm font-medium">الأقسام (كل معلمي القسم)</p>
-          {!depts.length ? <p className="text-xs text-muted-foreground">لا توجد أقسام بعد.</p> : (
+          <p className="mb-1 text-sm font-medium">{tt("w28.1589")}</p>
+          {!depts.length ? <p className="text-xs text-muted-foreground">{tt("w28.1590")}</p> : (
             <div className="flex flex-wrap gap-2">
               {depts.map((x) => (
                 <label key={x["id"]} className="flex items-center gap-1 rounded-md border px-2 py-1 text-xs">
@@ -76,15 +77,15 @@ function ScopeCard({ schoolId, p, depts, teachers, canWrite }: { schoolId: strin
           )}
         </div>
       )}
-      <p className="mb-1 text-sm font-medium">{vice ? "معلمون إضافيون بالاسم" : "المعلمون المسندون"}</p>
-      <Input className="mb-2 sm:w-64" placeholder="ابحث باسم المعلم" aria-label="بحث المعلمين" value={filter} onChange={(e) => setFilter(e.target.value)} />
+      <p className="mb-1 text-sm font-medium">{vice ? tt("w28.1591") : tt("w28.1592")}</p>
+      <Input className="mb-2 sm:w-64" placeholder={tt("w28.1593")} aria-label={tt("w28.1594")} value={filter} onChange={(e) => setFilter(e.target.value)} />
       <div className="flex max-h-48 flex-wrap gap-2 overflow-y-auto">
         {shown.map((x) => {
           const inherited = vice && viaDept.has(x["id"]);
           return (
             <label key={x["id"]} className={`flex items-center gap-1 rounded-md border px-2 py-1 text-xs ${inherited ? "bg-primary/5" : ""}`}>
               <input type="checkbox" checked={inherited || t.includes(x["id"])} disabled={!canWrite || inherited} onChange={() => toggle(t, setT, x["id"])} />
-              {x["full_name"]}{x["status"] && x["status"] !== "active" ? " (غير نشط)" : ""}{inherited ? " — عبر القسم" : ""}
+              {x["full_name"]}{x["status"] && x["status"] !== "active" ? tt("w28.1595") : ""}{inherited ? tt("w28.1596") : ""}
             </label>
           );
         })}

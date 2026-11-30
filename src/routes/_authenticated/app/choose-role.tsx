@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useSession } from "@/lib/session";
 import { ROLE_LABELS } from "@/lib/roles";
 import { LoadingState } from "@/components/states";
+import { useT } from "@/i18n";
 
 // After ID sign-in: a person with more than one role (e.g. staff + guardian) picks which one to open.
 // Choosing only changes the displayed workspace; every permission is still checked by the server for that membership.
@@ -14,7 +15,7 @@ export const Route = createFileRoute("/_authenticated/app/choose-role")({
   component: ChooseRole,
 });
 
-function ChooseRole() {
+function ChooseRole() { const t = useT();
   const { contexts, setActive, loading } = useSession();
   const navigate = useNavigate();
   const roles = new Set(contexts.map((c) => c.role));
@@ -35,14 +36,14 @@ function ChooseRole() {
   return (
     <div className="mx-auto max-w-3xl py-8">
       <div className="mb-8 text-center">
-        <h1 className="text-3xl font-bold">أهلًا بك في ركاز</h1>
-        <p className="mt-2 text-muted-foreground">لديك أكثر من صفة. اختر الصفة التي تريد الدخول بها، ويمكنك التبديل لاحقًا من شريط السياق.</p>
+        <h1 className="text-3xl font-bold">{t("w28.2025")}</h1>
+        <p className="mt-2 text-muted-foreground">{t("w28.2026")}</p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         {contexts.map((c) => {
           const label = titles.data?.[c.key] ?? ROLE_LABELS[c.role];
           const Icon = c.role === "guardian" ? Users : c.role === "student" ? GraduationCap : Briefcase;
-          const kind = c.role === "guardian" ? "حساب الأسرة" : c.role === "student" ? "حساب الطالب" : "حساب الموظف";
+          const kind = c.role === "guardian" ? t("w28.2027") : c.role === "student" ? t("w28.1045") : t("w28.2028");
           return (
             <button key={c.key} type="button" onClick={() => { setActive(c.key); void navigate({ to: "/app" }); }}
               className="group relative overflow-hidden rounded-2xl border bg-card p-6 text-start shadow-sm transition hover:-translate-y-0.5 hover:border-primary hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">

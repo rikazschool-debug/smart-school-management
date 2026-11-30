@@ -20,6 +20,7 @@ import {
   ADM_PAGE, AdminFiles, DAY_NAMES, DUTY_KIND, DUTY_STATUS, EXEC_STATUS, PagerBar, Pill, STAFF_ROLES, Timeline,
   addDays, dayName, fetchAllRows, fmt, hm, isLead, riyadhToday, useStaff, weekStartOf,
 } from "@/components/admin/shared";
+import { useT } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/admin/duties")({
   head: () => ({ meta: [{ title: "المناوبات والإشراف اليومي | ركاز" }, { name: "description", content: "جداول المناوبة الأسبوعية والتغطية ومناوباتي" }] }),
@@ -28,25 +29,25 @@ export const Route = createFileRoute("/_authenticated/app/admin/duties")({
 
 type Ctx = AppContext & { schoolId: string };
 
-function Duties({ ctx }: { ctx: Ctx }) {
+function Duties({ ctx }: { ctx: Ctx }) { const t = useT();
   const p = useSchoolPerms(ctx.schoolId);
   const lead = p ? !!(p["duty_rosters.view"] || p["duty_rosters.edit"]) : isLead(ctx.role);
   const manage = !!p?.["duty_rosters.edit"];
   const setupView = !!(p?.["duty_setup.view"] || p?.["duty_setup.edit"]);
   const setupEdit = !!p?.["duty_setup.edit"];
-  const tabs = [["mine", "مناوباتي"], ...(lead ? [["week", "جدول الأسبوع"], ["list", "القائمة والتقارير"], ["changes", "طلبات الاعتذار والتغيير"]] : []), ...(setupView ? [["setup", "الإعداد والسياسة"]] : [])] as const;
+  const tabs = [["mine", t("w28.1672")], ...(lead ? [["week", t("w28.1673")], ["list", t("w28.1674")], ["changes", t("w28.1675")]] : []), ...(setupView ? [["setup", t("w28.1676")]] : [])] as const;
   const [picked, setTab] = useState<string | null>(null);
   const tab = picked && tabs.some(([k]) => k === picked) ? picked : lead ? "week" : "mine";
   return (
     <div>
-      <PageHeader eyebrow={ctx.schoolName} title="المناوبات والإشراف اليومي" desc={lead ? "اقتراح التوزيع والتعديل والنشر والتغطية والبدلاء." : "مناوباتك المنشورة، والإقرار وتوثيق التنفيذ."} />
+      <PageHeader eyebrow={ctx.schoolName} title={t("w28.1677")} desc={lead ? t("w28.1678") : t("w28.1679")} />
       <div role="tablist" className="mb-4 flex flex-wrap gap-2 border-b pb-2">
         {tabs.map(([k, l]) => (
           <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={`min-h-10 rounded-lg px-4 text-sm font-semibold ${tab === k ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`}>{l}</button>
         ))}
       </div>
       {tab === "mine" && <MyDuties ctx={ctx} />}
-      {(tab === "week" || tab === "changes" || tab === "setup") && ((tab === "setup" && !setupEdit) || (tab !== "setup" && !manage)) && <p className="mb-3 rounded-lg border bg-muted/40 p-3 text-sm text-muted-foreground">صلاحيتك هنا للعرض فقط.</p>}
+      {(tab === "week" || tab === "changes" || tab === "setup") && ((tab === "setup" && !setupEdit) || (tab !== "setup" && !manage)) && <p className="mb-3 rounded-lg border bg-muted/40 p-3 text-sm text-muted-foreground">{t("w28.1680")}</p>}
       {tab === "week" && lead && <Week ctx={ctx} manage={manage} />}
       {tab === "list" && lead && <DutyList ctx={ctx} />}
       {tab === "changes" && lead && <Changes ctx={ctx} manage={manage} />}
@@ -72,7 +73,7 @@ function useRun() {
 }
 
 // ---------------- my duties ----------------
-function MyDuties({ ctx }: { ctx: Ctx }) {
+function MyDuties({ ctx }: { ctx: Ctx }) { const t = useT();
   const { user } = useSession();
   const today = riyadhToday();
   const [range, setRange] = useState("week");
@@ -91,12 +92,12 @@ function MyDuties({ ctx }: { ctx: Ctx }) {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2">
-        <select aria-label="الفترة" className={selectCls("", true)} value={range} onChange={(e) => setRange(e.target.value)}>
-          <option value="week">هذا الأسبوع</option><option value="upcoming">القادمة (60 يومًا)</option><option value="past">السابقة (30 يومًا)</option>
+        <select aria-label={t("w28.1681")} className={selectCls("", true)} value={range} onChange={(e) => setRange(e.target.value)}>
+          <option value="week">{t("w28.662")}</option><option value="upcoming">{t("w28.1682")}</option><option value="past">{t("w28.1683")}</option>
         </select>
-        <span className="text-xs text-muted-foreground">تظهر هنا المناوبات المنشورة فقط. الاعتذار لا يلغي المناوبة؛ يراجعه الوكيل.</span>
+        <span className="text-xs text-muted-foreground">{t("w28.1684")}</span>
       </div>
-      {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} /> : !q.data?.length ? <EmptyState title="لا توجد مناوبات" hint="ستظهر مناوباتك هنا بعد نشر الجدول." /> : (
+      {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} /> : !q.data?.length ? <EmptyState title={t("w28.1685")} hint={t("w28.1686")} /> : (
         <ul className="space-y-2">
           {q.data.map((d) => {
             const live = d.status === "assigned";
@@ -106,24 +107,24 @@ function MyDuties({ ctx }: { ctx: Ctx }) {
                   <span className="font-semibold">{d.post}</span>
                   <span className="text-sm text-muted-foreground">{dayName(d.date)} {d.date} · {hm(d.start_time)}–{hm(d.end_time)}</span>
                   <Pill tone={live ? "ok" : "muted"}>{DUTY_STATUS[d.status]}</Pill>
-                  {d.substitute && <Pill tone="warn">بديل</Pill>}
+                  {d.substitute && <Pill tone="warn">{t("w28.1687")}</Pill>}
                   {live && <Pill tone={d.exec_status === "done" ? "ok" : d.exec_status === "not_done" ? "bad" : "muted"}>{EXEC_STATUS[d.exec_status]}</Pill>}
-                  {live && <Pill tone={d.ack_at ? "ok" : "warn"}>{d.ack_at ? "اطّلعت" : "لم تطّلع بعد"}</Pill>}
-                  {d.open_change && <Pill tone="warn">{d.open_change === "excuse" ? "اعتذار قيد المراجعة" : "طلب تغيير قيد المراجعة"}</Pill>}
+                  {live && <Pill tone={d.ack_at ? "ok" : "warn"}>{d.ack_at ? t("w28.1688") : t("w28.1689")}</Pill>}
+                  {d.open_change && <Pill tone="warn">{d.open_change === "excuse" ? t("w28.1690") : t("w28.1691")}</Pill>}
                 </div>
-                {d.cancel_reason && <p className="mt-1 text-sm text-muted-foreground">السبب: {d.cancel_reason}</p>}
-                {d.exec_note && <p className="mt-1 text-sm text-muted-foreground">ملاحظة التنفيذ: {d.exec_note}</p>}
+                {d.cancel_reason && <p className="mt-1 text-sm text-muted-foreground">{t("w28.1692")} {d.cancel_reason}</p>}
+                {d.exec_note && <p className="mt-1 text-sm text-muted-foreground">{t("w28.1693")} {d.exec_note}</p>}
                 {live && (
                   <div className="mt-3 flex flex-wrap gap-2">
-                    {!d.ack_at && <Button size="sm" disabled={busy} onClick={() => run("adm_duty_ack", { _id: d.id }, "سُجّل اطلاعك")}>إقرار الاستلام</Button>}
-                    {d.date <= today && d.exec_status === "pending" && <Button size="sm" variant="outline" disabled={busy} onClick={async () => { const n = await askText("ملاحظة التنفيذ (اختيارية)"); if (n !== null) run("adm_duty_exec", { _id: d.id, _status: "done", _note: n, _rev: d.rev }, "وُثّق التنفيذ"); }}>نُفذت</Button>}
-                    {d.date <= today && d.exec_status === "pending" && <Button size="sm" variant="outline" disabled={busy} onClick={async () => { const n = await askText("سبب تعذر التنفيذ", { required: true }); if (n) run("adm_duty_exec", { _id: d.id, _status: "not_done", _note: n, _rev: d.rev }, "وُثّق التعذر"); }}>تعذر التنفيذ</Button>}
-                    {!d.open_change && d.date >= today && <Button size="sm" variant="outline" disabled={busy} onClick={async () => { const n = await askText("سبب الاعتذار", { required: true }); if (n) run("adm_duty_request_change", { _id: d.id, _kind: "excuse", _reason: n }, "أُرسل الاعتذار للوكيل"); }}>اعتذار</Button>}
-                    {!d.open_change && d.date >= today && <Button size="sm" variant="outline" disabled={busy} onClick={async () => { const n = await askText("ما التغيير المطلوب؟", { required: true }); if (n) run("adm_duty_request_change", { _id: d.id, _kind: "change", _reason: n }, "أُرسل طلب التغيير"); }}>طلب تغيير</Button>}
-                    <Button size="sm" variant="ghost" onClick={() => setFiles(files === d.id ? null : d.id)}>{files === d.id ? "إخفاء المرفقات" : "المرفقات"}</Button>
+                    {!d.ack_at && <Button size="sm" disabled={busy} onClick={() => run("adm_duty_ack", { _id: d.id }, t("w28.1694"))}>{t("w28.1695")}</Button>}
+                    {d.date <= today && d.exec_status === "pending" && <Button size="sm" variant="outline" disabled={busy} onClick={async () => { const n = await askText(t("w28.1696")); if (n !== null) run("adm_duty_exec", { _id: d.id, _status: "done", _note: n, _rev: d.rev }, t("w28.1697")); }}>{t("w28.258")}</Button>}
+                    {d.date <= today && d.exec_status === "pending" && <Button size="sm" variant="outline" disabled={busy} onClick={async () => { const n = await askText(t("w28.1698"), { required: true }); if (n) run("adm_duty_exec", { _id: d.id, _status: "not_done", _note: n, _rev: d.rev }, t("w28.1699")); }}>{t("w28.259")}</Button>}
+                    {!d.open_change && d.date >= today && <Button size="sm" variant="outline" disabled={busy} onClick={async () => { const n = await askText(t("w28.1700"), { required: true }); if (n) run("adm_duty_request_change", { _id: d.id, _kind: "excuse", _reason: n }, t("w28.1701")); }}>{t("w28.195")}</Button>}
+                    {!d.open_change && d.date >= today && <Button size="sm" variant="outline" disabled={busy} onClick={async () => { const n = await askText(t("w28.1702"), { required: true }); if (n) run("adm_duty_request_change", { _id: d.id, _kind: "change", _reason: n }, t("w28.1703")); }}>{t("w28.261")}</Button>}
+                    <Button size="sm" variant="ghost" onClick={() => setFiles(files === d.id ? null : d.id)}>{files === d.id ? t("w28.1704") : t("w28.275")}</Button>
                   </div>
                 )}
-                {files === d.id && <div className="mt-3"><AdminFiles entity="duty" id={d.id} userId={user.id} canAdd={live && d.exec_status === "pending"} title="مرفقات المناوبة" /></div>}
+                {files === d.id && <div className="mt-3"><AdminFiles entity="duty" id={d.id} userId={user.id} canAdd={live && d.exec_status === "pending"} title={t("w28.1705")} /></div>}
               </li>
             );
           })}
@@ -134,7 +135,7 @@ function MyDuties({ ctx }: { ctx: Ctx }) {
 }
 
 // ---------------- week roster (lead) ----------------
-function Week({ ctx, manage }: { ctx: Ctx; manage: boolean }) {
+function Week({ ctx, manage }: { ctx: Ctx; manage: boolean }) { const t = useT();
   const qc = useQueryClient();
   const [week, setWeek] = useState(() => weekStartOf(riyadhToday()));
   const [day, setDay] = useState("");
@@ -165,10 +166,10 @@ function Week({ ctx, manage }: { ctx: Ctx; manage: boolean }) {
   const [picks, setPicks] = useState<string[]>([]);
   const refresh = () => { qc.invalidateQueries({ queryKey: ["duty"] }); setPreview(null); };
 
-  async function open() { const r = await run("adm_duty_roster_open", { _school: ctx.schoolId, _week: week }, "أُنشئ جدول الأسبوع كمسودة"); if (r) refresh(); }
+  async function open() { const r = await run("adm_duty_roster_open", { _school: ctx.schoolId, _week: week }, t("w28.1706")); if (r) refresh(); }
   async function suggest() {
-    if (asg.data?.some((a) => a.status === "assigned") && !(await ask("سيُستبدل كل ما اقترحه النظام سابقًا في هذه المسودة، ويبقى ما أسندته يدويًا. متابعة؟"))) return;
-    const r = await run("adm_duty_suggest", { _roster: R!.id, _rev: R!.rev }, "اكتمل الاقتراح");
+    if (asg.data?.some((a) => a.status === "assigned") && !(await ask(t("w28.1707")))) return;
+    const r = await run("adm_duty_suggest", { _roster: R!.id, _rev: R!.rev }, t("w28.1708"));
     if (r) refresh();
   }
   async function showPreview() {
@@ -176,23 +177,23 @@ function Week({ ctx, manage }: { ctx: Ctx; manage: boolean }) {
     if (error) return void toast.error(arabicError(error));
     setPreview(data as Row);
   }
-  async function publish() { const r = await run("adm_duty_publish", { _roster: R!.id, _rev: R!.rev }, "نُشر الجدول وأُشعر الموظفون المعنيون"); if (r) refresh(); }
+  async function publish() { const r = await run("adm_duty_publish", { _roster: R!.id, _rev: R!.rev }, t("w28.1709")); if (r) refresh(); }
   async function add() {
     if (!adding || !picks.length) return;
     let ok = 0;
-    for (const u of picks) { const r = await run("adm_duty_assign", { _roster: R!.id, _post: adding.post_id, _date: adding.date, _user: u, _client: crypto.randomUUID() }, picks.length > 1 ? `أُسندت المناوبة (${ok + 1}/${picks.length})` : "أُسندت المناوبة"); if (r) ok++; }
+    for (const u of picks) { const r = await run("adm_duty_assign", { _roster: R!.id, _post: adding.post_id, _date: adding.date, _user: u, _client: crypto.randomUUID() }, picks.length > 1 ? t("w28.1710", { p0: ok + 1, length: picks.length }) : t("w28.1711")); if (r) ok++; }
     if (ok === picks.length) { setAdding(null); setPicks([]); }
   }
   async function remove(a: Row) {
-    if (R!.status === "draft") { if (await ask(`حذف ${a.user_name} من هذه المناوبة؟`)) run("adm_duty_remove", { _id: a.id, _reason: null }, "حُذفت من المسودة"); return; }
-    const r = await askText("سبب إلغاء المناوبة (يُبلغ الموظف)", { required: true });
-    if (r) run("adm_duty_remove", { _id: a.id, _reason: r }, "أُلغيت المناوبة وأُبلغ الموظف");
+    if (R!.status === "draft") { if (await ask(t("w28.1712", { user_name: a.user_name }))) run("adm_duty_remove", { _id: a.id, _reason: null }, t("w28.1713")); return; }
+    const r = await askText(t("w28.1714"), { required: true });
+    if (r) run("adm_duty_remove", { _id: a.id, _reason: r }, t("w28.1715"));
   }
   async function substitute() {
     if (!subFor || !pick) return;
-    const r = await askText("سبب تعيين البديل", { required: true });
+    const r = await askText(t("w28.1716"), { required: true });
     if (!r) return;
-    const ok = await run("adm_duty_substitute", { _id: subFor.id, _user: pick, _reason: r, _client: crypto.randomUUID() }, "عُيّن البديل لهذا اليوم فقط");
+    const ok = await run("adm_duty_substitute", { _id: subFor.id, _user: pick, _reason: r, _client: crypto.randomUUID() }, t("w28.1717"));
     if (ok) { setSubFor(null); setPick(""); }
   }
 
@@ -204,65 +205,65 @@ function Week({ ctx, manage }: { ctx: Ctx; manage: boolean }) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-end gap-2">
-        <Button size="sm" variant="outline" onClick={() => setWeek(addDays(week, -7))}>الأسبوع السابق</Button>
-        <div><Label htmlFor="wk">بداية الأسبوع (الأحد)</Label><Input id="wk" type="date" value={week} onChange={(e) => e.target.value && setWeek(weekStartOf(e.target.value))} className="h-9 w-44" /></div>
-        <Button size="sm" variant="outline" onClick={() => setWeek(addDays(week, 7))}>الأسبوع التالي</Button>
-        <select aria-label="عرض يوم" className={selectCls("", true)} value={day} onChange={(e) => setDay(e.target.value)}>
-          <option value="">عرض أسبوعي</option>
+        <Button size="sm" variant="outline" onClick={() => setWeek(addDays(week, -7))}>{t("w28.660")}</Button>
+        <div><Label htmlFor="wk">{t("w28.1718")}</Label><Input id="wk" type="date" value={week} onChange={(e) => e.target.value && setWeek(weekStartOf(e.target.value))} className="h-9 w-44" /></div>
+        <Button size="sm" variant="outline" onClick={() => setWeek(addDays(week, 7))}>{t("w28.661")}</Button>
+        <select aria-label={t("w28.1719")} className={selectCls("", true)} value={day} onChange={(e) => setDay(e.target.value)}>
+          <option value="">{t("w28.1720")}</option>
           {Array.from({ length: 7 }, (_, i) => addDays(week, i)).map((d) => <option key={d} value={d}>{DAY_NAMES[i(d)]} {d}</option>)}
         </select>
       </div>
       <fieldset disabled={!manage} className="min-w-0 space-y-4">
       {roster.isLoading ? <LoadingState /> : roster.error ? <ErrorState message={arabicError(roster.error)} /> : !R ? (
-        <EmptyState title="لا يوجد جدول مناوبات لهذا الأسبوع" {...(manage ? { hint: "أنشئ مسودة ثم اقترح التوزيع أو أسند يدويًا.", action: <Button onClick={open} disabled={busy}>إنشاء جدول الأسبوع</Button> } : {})} />
+        <EmptyState title={t("w28.1721")} {...(manage ? { hint: t("w28.1722"), action: <Button onClick={open} disabled={busy}>{t("w28.1723")}</Button> } : {})} />
       ) : (
         <>
           <div className="flex flex-wrap items-center gap-2 rounded-xl border bg-card p-4">
-            <Pill tone={R.status === "published" ? "ok" : "warn"}>{R.status === "published" ? `منشور — إصدار ${R.version}` : "مسودة (لا يراها الموظفون)"}</Pill>
-            {R.effective_from && <span className="text-xs text-muted-foreground">سريان من {R.effective_from} · نُشر {fmt(R.published_at)}</span>}
-            <span className="text-sm">النقص في التغطية: <b>{gapsTotal}</b></span>
-            {conflicts.length > 0 && <Pill tone="bad">{conflicts.length} تعارض</Pill>}
+            <Pill tone={R.status === "published" ? "ok" : "warn"}>{R.status === "published" ? t("w28.1724", { version: R.version }) : t("w28.1725")}</Pill>
+            {R.effective_from && <span className="text-xs text-muted-foreground">{t("w28.1726")} {R.effective_from}  {t("w28.1727")} {fmt(R.published_at)}</span>}
+            <span className="text-sm">{t("w28.1728")} <b>{gapsTotal}</b></span>
+            {conflicts.length > 0 && <Pill tone="bad">{conflicts.length}  {t("w28.817")}</Pill>}
             <div className="ms-auto flex flex-wrap gap-2">
-              {R.status === "draft" && <Button size="sm" variant="outline" disabled={busy} onClick={suggest}>اقتراح توزيع</Button>}
-              {R.status === "draft" && <Button size="sm" disabled={busy} onClick={showPreview}>معاينة قبل النشر</Button>}
-              <ExportButtons title={`جدول المناوبات — أسبوع ${week}`} school={ctx.schoolName} headers={["اليوم", "التاريخ", "الموقع", "الوقت", "المطلوب", "المسند", "الأسماء", "النقص"]}
-                filters={[R.status === "published" ? `منشور — إصدار ${R.version}` : "مسودة", day ? `يوم ${day}` : "الأسبوع كاملًا"]}
+              {R.status === "draft" && <Button size="sm" variant="outline" disabled={busy} onClick={suggest}>{t("w28.252")}</Button>}
+              {R.status === "draft" && <Button size="sm" disabled={busy} onClick={showPreview}>{t("w28.1729")}</Button>}
+              <ExportButtons title={t("w28.1730", { week })} school={ctx.schoolName} headers={[t("w28.810"), t("w28.21"), t("w28.343"), t("w28.77"), t("w28.1731"), t("w28.1732"), t("w28.1733"), t("w28.1734")]}
+                filters={[R.status === "published" ? t("w28.1724", { version: R.version }) : t("w28.202"), day ? t("w28.1735", { day }) : t("w28.1736")]}
                 rows={() => rows.map((c) => [dayName(c.date), c.date, c.post, `${hm(c.start_time)}–${hm(c.end_time)}`, c.required, c.assigned, c.names ?? "", Math.max(c.required - c.assigned, 0)])} />
             </div>
           </div>
           {preview && (
             <div className="space-y-2 rounded-xl border-2 border-primary bg-card p-4">
-              <p className="font-semibold">معاينة النشر</p>
-              <p className="text-sm">سيُشعر {preview.recipients.length} موظفًا فقط (المسندة إليهم مناوبات):</p>
+              <p className="font-semibold">{t("w28.1737")}</p>
+              <p className="text-sm">{t("w28.1738")} {preview.recipients.length}  {t("w28.1739")}</p>
               <ul className="flex flex-wrap gap-2 text-xs">{preview.recipients.map((r: Row) => <li key={r.user_id} className="rounded-md border px-2 py-1">{r.name} — {r.count}</li>)}</ul>
-              <p className="text-sm">النقص في التغطية: {preview.gaps}</p>
+              <p className="text-sm">{t("w28.1728")} {preview.gaps}</p>
               {preview.conflicts.length > 0 ? (
                 <div className="rounded-lg bg-destructive/10 p-2 text-sm text-destructive">
-                  <p className="font-medium">تعارضات تمنع النشر:</p>
+                  <p className="font-medium">{t("w28.1740")}</p>
                   <ul>{preview.conflicts.map((c: Row) => <li key={c.id}>{c.name} — {c.post} {c.date}: {c.reason}</li>)}</ul>
                 </div>
-              ) : <p className="text-sm text-primary">لا توجد تعارضات.</p>}
-              <div className="flex gap-2"><Button disabled={busy || preview.conflicts.length > 0} onClick={publish}>نشر الجدول</Button><Button variant="outline" onClick={() => setPreview(null)}>إغلاق</Button></div>
+              ) : <p className="text-sm text-primary">{t("w28.1741")}</p>}
+              <div className="flex gap-2"><Button disabled={busy || preview.conflicts.length > 0} onClick={publish}>{t("w28.1742")}</Button><Button variant="outline" onClick={() => setPreview(null)}>{t("w28.86")}</Button></div>
             </div>
           )}
           {report?.method && (
             <details className="rounded-xl border bg-card p-4 text-sm">
-              <summary className="cursor-pointer font-semibold">طريقة الاقتراح وما لم يُغطَّ ({report.gaps?.length ?? 0})</summary>
+              <summary className="cursor-pointer font-semibold">{t("w28.1743")}{report.gaps?.length ?? 0})</summary>
               <p className="mt-2 text-muted-foreground">{report.method}</p>
               {report.gaps?.length > 0 && (
                 <ul className="mt-2 space-y-1">{report.gaps.map((g: Row, k: number) => (
-                  <li key={k} className="rounded-md bg-accent p-2">{dayName(g.date)} {g.date} — {g.post} {hm(g.start)}: ينقص {g.missing} من المؤهلين ({g.eligible}). الأسباب: {Object.entries(g.reasons ?? {}).map(([r, n]) => `${r} (${n})`).join("، ") || "—"}</li>
+                  <li key={k} className="rounded-md bg-accent p-2">{dayName(g.date)} {g.date} — {g.post} {hm(g.start)}{t("w28.1744")} {g.missing}  {t("w28.1745")}{g.eligible}{t("w28.1746")} {Object.entries(g.reasons ?? {}).map(([r, n]) => `${r} (${n})`).join(t("w28.443")) || "—"}</li>
                 ))}</ul>
               )}
             </details>
           )}
           {conflicts.length > 0 && (
             <div className="rounded-xl border border-destructive bg-destructive/5 p-4 text-sm">
-              <p className="font-semibold text-destructive">تعارضات حالية (لم يُغيَّر أي شيء تلقائيًا)</p>
+              <p className="font-semibold text-destructive">{t("w28.1747")}</p>
               <ul className="mt-1">{conflicts.map((a) => <li key={a.id}>{a.user_name} — {a.post} {a.date}: {a.conflict}</li>)}</ul>
             </div>
           )}
-          {cov.isLoading || asg.isLoading ? <LoadingState /> : !rows.length ? <EmptyState title="لا توجد مواقع مناوبة فعالة في أيام الدراسة" hint="يضيف مدير المدرسة المواقع من تبويب الإعداد." /> : (
+          {cov.isLoading || asg.isLoading ? <LoadingState /> : !rows.length ? <EmptyState title={t("w28.1748")} hint={t("w28.1749")} /> : (
             <div className="space-y-2">
               {rows.map((c) => {
                 const people = byKey(c);
@@ -273,32 +274,32 @@ function Week({ ctx, manage }: { ctx: Ctx; manage: boolean }) {
                       <span className="font-semibold">{dayName(c.date)} {c.date}</span>
                       <span>{c.post}</span><span className="text-xs text-muted-foreground">{DUTY_KIND[c.kind]} · {hm(c.start_time)}–{hm(c.end_time)}</span>
                       <Pill tone={short > 0 ? "bad" : "ok"}>{c.assigned}/{c.required}</Pill>
-                      <Button size="sm" variant="outline" className="ms-auto" onClick={() => { setAdding({ post_id: c.post_id, date: c.date }); setPicks([]); }}>إسناد</Button>
+                      <Button size="sm" variant="outline" className="ms-auto" onClick={() => { setAdding({ post_id: c.post_id, date: c.date }); setPicks([]); }}>{t("w28.414")}</Button>
                     </div>
                     <ul className="mt-2 flex flex-wrap gap-2">
                       {people.map((a) => (
                         <li key={a.id} className={`flex items-center gap-1 rounded-md border px-2 py-1 text-xs ${a.conflict ? "border-destructive" : ""}`}>
                           <span>{a.user_name}</span>
-                          {a.substitute && <Pill tone="warn">بديل</Pill>}
-                          {R.status === "published" && <span className="text-muted-foreground">· {a.ack_at ? "اطّلع" : "لم يطّلع"} · {EXEC_STATUS[a.exec_status]}</span>}
-                          {a.open_change && <Pill tone="warn">{a.open_change === "excuse" ? "اعتذار" : "طلب تغيير"}</Pill>}
-                          {R.status === "published" && c.date >= riyadhToday() && <button className="text-primary underline" onClick={() => { setSubFor(a); setPick(""); }}>بديل</button>}
-                          <button className="text-destructive underline" onClick={() => remove(a)}>{R.status === "draft" ? "حذف" : "إلغاء"}</button>
+                          {a.substitute && <Pill tone="warn">{t("w28.1687")}</Pill>}
+                          {R.status === "published" && <span className="text-muted-foreground">· {a.ack_at ? t("w28.1750") : t("w28.1751")} · {EXEC_STATUS[a.exec_status]}</span>}
+                          {a.open_change && <Pill tone="warn">{a.open_change === "excuse" ? t("w28.195") : t("w28.261")}</Pill>}
+                          {R.status === "published" && c.date >= riyadhToday() && <button className="text-primary underline" onClick={() => { setSubFor(a); setPick(""); }}>{t("w28.1687")}</button>}
+                          <button className="text-destructive underline" onClick={() => remove(a)}>{R.status === "draft" ? t("w28.955") : t("w28.57")}</button>
                         </li>
                       ))}
                     </ul>
                     {adding && adding.post_id === c.post_id && adding.date === c.date && (
                       <div className="mt-2 flex flex-wrap items-center gap-2">
-                        <div className="w-full"><PeoplePicker purpose="duty" school={ctx.schoolId} post={c.post_id} label="الموظفون (يمكن اختيار أكثر من شخص)" compact exclude={people.map((p) => p.user_id)} value={picks} onChange={setPicks} /></div>
-                        <Button size="sm" disabled={busy || !picks.length} onClick={add}>إسناد{picks.length > 1 ? ` (${picks.length})` : ""}</Button><Button size="sm" variant="ghost" onClick={() => setAdding(null)}>إلغاء</Button>
-                        <span className="text-xs text-muted-foreground">يرفض النظام أي شخص لديه حصة أو غياب أو عدم توافر أو مناوبة متداخلة.</span>
+                        <div className="w-full"><PeoplePicker purpose="duty" school={ctx.schoolId} post={c.post_id} label={t("w28.1752")} compact exclude={people.map((p) => p.user_id)} value={picks} onChange={setPicks} /></div>
+                        <Button size="sm" disabled={busy || !picks.length} onClick={add}>{t("w28.414")}{picks.length > 1 ? ` (${picks.length})` : ""}</Button><Button size="sm" variant="ghost" onClick={() => setAdding(null)}>{t("w28.57")}</Button>
+                        <span className="text-xs text-muted-foreground">{t("w28.1753")}</span>
                       </div>
                     )}
                     {subFor && people.some((p) => p.id === subFor.id) && (
                       <div className="mt-2 flex flex-wrap items-center gap-2 rounded-lg bg-accent p-2">
-                        <span className="text-sm">بديل عن {subFor.user_name} ليوم {c.date} فقط:</span>
-                        <div className="w-full"><PeoplePicker purpose="duty" school={ctx.schoolId} post={c.post_id} label="البديل" single compact exclude={[subFor.user_id]} value={pick ? [pick] : []} onChange={(v) => setPick(v[0] ?? "")} /></div>
-                        <Button size="sm" disabled={busy || !pick} onClick={substitute}>تعيين البديل</Button><Button size="sm" variant="ghost" onClick={() => setSubFor(null)}>إلغاء</Button>
+                        <span className="text-sm">{t("w28.1754")} {subFor.user_name}  {t("w28.1755")} {c.date}  {t("w28.1756")}</span>
+                        <div className="w-full"><PeoplePicker purpose="duty" school={ctx.schoolId} post={c.post_id} label={t("w28.1757")} single compact exclude={[subFor.user_id]} value={pick ? [pick] : []} onChange={(v) => setPick(v[0] ?? "")} /></div>
+                        <Button size="sm" disabled={busy || !pick} onClick={substitute}>{t("w28.1758")}</Button><Button size="sm" variant="ghost" onClick={() => setSubFor(null)}>{t("w28.57")}</Button>
                       </div>
                     )}
                   </div>
@@ -306,7 +307,7 @@ function Week({ ctx, manage }: { ctx: Ctx; manage: boolean }) {
               })}
             </div>
           )}
-          <section><h2 className="mb-2 font-semibold">سجل الجدول</h2><Timeline entity="duty" id={R.id} /></section>
+          <section><h2 className="mb-2 font-semibold">{t("w28.1759")}</h2><Timeline entity="duty" id={R.id} /></section>
         </>
       )}
       </fieldset>
@@ -316,7 +317,7 @@ function Week({ ctx, manage }: { ctx: Ctx; manage: boolean }) {
 const i = (d: string) => new Date(d + "T00:00:00Z").getUTCDay();
 
 // ---------------- list + reports (lead) ----------------
-function DutyList({ ctx }: { ctx: Ctx }) {
+function DutyList({ ctx }: { ctx: Ctx }) { const tt = useT(); const t = useT();
   const today = riyadhToday();
   const [from, setFrom] = useState(weekStartOf(today));
   const [to, setTo] = useState(addDays(weekStartOf(today), 6));
@@ -337,34 +338,34 @@ function DutyList({ ctx }: { ctx: Ctx }) {
   });
   const total = Number(list.data?.[0]?.total ?? 0);
   const sel = selectCls("", true);
-  const filt = [`من ${from || "—"} إلى ${to || "—"}`, status ? `الحالة: ${DUTY_STATUS[status] ?? EXEC_STATUS[status] ?? "لم يطّلع"}` : "كل الحالات", ...(post ? [`الموقع: ${posts.data?.find((p) => p.id === post)?.name}`] : []), ...(q.trim() ? [`بحث: ${q.trim()}`] : [])];
+  const filt = [t("w28.82", { p0: from || "—", p1: to || "—" }), status ? t("w28.81", { p0: DUTY_STATUS[status] ?? EXEC_STATUS[status] ?? tt("w28.1751") }) : t("w28.64"), ...(post ? [t("w28.1760", { name: posts.data?.find((p) => p.id === post)?.name })] : []), ...(q.trim() ? [t("w28.83", { p0: q.trim() })] : [])];
   const reset = () => { setPage(0); };
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-end gap-2">
-        <Input aria-label="بحث" placeholder="بحث بالاسم أو الموقع" value={q} onChange={(e) => { setQ(e.target.value); reset(); }} className="h-9 w-48" />
-        <div><Label htmlFor="df">من</Label><Input id="df" type="date" value={from} onChange={(e) => { setFrom(e.target.value); reset(); }} className="h-9" /></div>
-        <div><Label htmlFor="dt">إلى</Label><Input id="dt" type="date" value={to} onChange={(e) => { setTo(e.target.value); reset(); }} className="h-9" /></div>
-        <select aria-label="الحالة" className={sel} value={status} onChange={(e) => { setStatus(e.target.value); reset(); }}>
-          <option value="">كل الحالات</option>{Object.entries(DUTY_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-          {Object.entries(EXEC_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}<option value="unacknowledged">لم يطّلع</option>
+        <Input aria-label={t("w28.1761")} placeholder={t("w28.1762")} value={q} onChange={(e) => { setQ(e.target.value); reset(); }} className="h-9 w-48" />
+        <div><Label htmlFor="df">{t("w28.73")}</Label><Input id="df" type="date" value={from} onChange={(e) => { setFrom(e.target.value); reset(); }} className="h-9" /></div>
+        <div><Label htmlFor="dt">{t("w28.74")}</Label><Input id="dt" type="date" value={to} onChange={(e) => { setTo(e.target.value); reset(); }} className="h-9" /></div>
+        <select aria-label={t("w28.63")} className={sel} value={status} onChange={(e) => { setStatus(e.target.value); reset(); }}>
+          <option value="">{t("w28.64")}</option>{Object.entries(DUTY_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+          {Object.entries(EXEC_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}<option value="unacknowledged">{t("w28.1751")}</option>
         </select>
-        <select aria-label="الموقع" className={sel} value={post} onChange={(e) => { setPost(e.target.value); reset(); }}>
-          <option value="">كل المواقع</option>{posts.data?.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+        <select aria-label={t("w28.343")} className={sel} value={post} onChange={(e) => { setPost(e.target.value); reset(); }}>
+          <option value="">{t("w28.1763")}</option>{posts.data?.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
         </select>
-        <Button size="sm" variant="ghost" onClick={() => { setQ(""); setStatus(""); setPost(""); setFrom(weekStartOf(today)); setTo(addDays(weekStartOf(today), 6)); reset(); }}>مسح الفلاتر</Button>
-        <div className="ms-auto"><ExportButtons title="المناوبات" school={ctx.schoolName} headers={["التاريخ", "اليوم", "الموقع", "الوقت", "الموظف", "الحالة", "الاطلاع", "التنفيذ", "ملاحظة/سبب", "الجدول"]} filters={filt}
-          rows={async () => (await fetchAllRows((o) => db.rpc("adm_duty_list" as never, args(100, o) as never))).map((d) => [d.date, dayName(d.date), d.post, `${hm(d.start_time)}–${hm(d.end_time)}`, d.user_name + (d.substitute ? " (بديل)" : ""), DUTY_STATUS[d.status], d.ack_at ? "نعم" : "لا", EXEC_STATUS[d.exec_status], d.exec_note ?? d.cancel_reason ?? "", d.roster_status === "published" ? "منشور" : "مسودة"])} /></div>
+        <Button size="sm" variant="ghost" onClick={() => { setQ(""); setStatus(""); setPost(""); setFrom(weekStartOf(today)); setTo(addDays(weekStartOf(today), 6)); reset(); }}>{t("w28.75")}</Button>
+        <div className="ms-auto"><ExportButtons title={t("w28.1764")} school={ctx.schoolName} headers={[t("w28.21"), t("w28.810"), t("w28.343"), t("w28.77"), t("w28.1765"), t("w28.63"), t("w28.1766"), t("w28.1767"), t("w28.1768"), t("w28.700")]} filters={filt}
+          rows={async () => (await fetchAllRows((o) => db.rpc("adm_duty_list" as never, args(100, o) as never))).map((d) => [d.date, dayName(d.date), d.post, `${hm(d.start_time)}–${hm(d.end_time)}`, d.user_name + (d.substitute ? t("w28.1769") : ""), DUTY_STATUS[d.status], d.ack_at ? t("w28.344") : t("w28.345"), EXEC_STATUS[d.exec_status], d.exec_note ?? d.cancel_reason ?? "", d.roster_status === "published" ? t("w28.523") : t("w28.202")])} /></div>
       </div>
-      <p className="text-xs text-muted-foreground">{total} نتيجة</p>
-      {list.isLoading ? <LoadingState /> : list.error ? <ErrorState message={arabicError(list.error)} /> : !list.data?.length ? <EmptyState title="لا توجد مناوبات مطابقة" /> : (
+      <p className="text-xs text-muted-foreground">{total}  {t("w28.88")}</p>
+      {list.isLoading ? <LoadingState /> : list.error ? <ErrorState message={arabicError(list.error)} /> : !list.data?.length ? <EmptyState title={t("w28.1770")} /> : (
         <div className="overflow-x-auto rounded-xl border bg-card">
           <table className="w-full min-w-[720px] text-sm">
-            <thead className="bg-muted/50 text-right"><tr>{["التاريخ", "الموقع", "الوقت", "الموظف", "الحالة", "الاطلاع", "التنفيذ"].map((h) => <th key={h} className="p-2 font-semibold">{h}</th>)}</tr></thead>
+            <thead className="bg-muted/50 text-start"><tr>{[t("w28.21"), t("w28.343"), t("w28.77"), t("w28.1765"), t("w28.63"), t("w28.1766"), t("w28.1767")].map((h) => <th key={h} className="p-2 font-semibold">{h}</th>)}</tr></thead>
             <tbody>{list.data.map((d) => (
               <tr key={d.id} className="border-t"><td className="p-2">{dayName(d.date)} {d.date}</td><td className="p-2">{d.post}</td><td className="p-2">{hm(d.start_time)}–{hm(d.end_time)}</td>
-                <td className="p-2">{d.user_name}{d.substitute ? " (بديل)" : ""}{d.conflict ? <span className="block text-xs text-destructive">{d.conflict}</span> : null}</td>
-                <td className="p-2">{DUTY_STATUS[d.status]}{d.roster_status === "draft" ? " · مسودة" : ""}</td><td className="p-2">{d.ack_at ? "نعم" : "لا"}</td><td className="p-2">{EXEC_STATUS[d.exec_status]}</td></tr>
+                <td className="p-2">{d.user_name}{d.substitute ? t("w28.1769") : ""}{d.conflict ? <span className="block text-xs text-destructive">{d.conflict}</span> : null}</td>
+                <td className="p-2">{DUTY_STATUS[d.status]}{d.roster_status === "draft" ? t("w28.1771") : ""}</td><td className="p-2">{d.ack_at ? t("w28.344") : t("w28.345")}</td><td className="p-2">{EXEC_STATUS[d.exec_status]}</td></tr>
             ))}</tbody>
           </table>
         </div>
@@ -372,14 +373,14 @@ function DutyList({ ctx }: { ctx: Ctx }) {
       <PagerBar page={page} total={total} setPage={setPage} />
       <section className="space-y-2">
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="font-semibold">عبء المناوبات لكل موظف</h2>
-          <div className="ms-auto"><ExportButtons title="عبء المناوبات" school={ctx.schoolName} headers={["الموظف", "عدد المناوبات", "الدقائق", "نُفذت", "تعذرت", "لم توثق", "طلبات اعتذار/تغيير"]} filters={[`من ${from} إلى ${to}`, "الجداول المنشورة فقط"]}
+          <h2 className="font-semibold">{t("w28.1772")}</h2>
+          <div className="ms-auto"><ExportButtons title={t("w28.1773")} school={ctx.schoolName} headers={[t("w28.1765"), t("w28.1774"), t("w28.1775"), t("w28.258"), t("w28.1776"), t("w28.1777"), t("w28.1778")]} filters={[t("w28.1779", { from, to }), t("w28.1780")]}
             rows={() => (load.data ?? []).map((l) => [l.user_name, l.duties, l.minutes, l.done, l.not_done, l.pending, l.changes])} /></div>
         </div>
-        <p className="text-xs text-muted-foreground">العبء = عدد المناوبات المسندة القائمة ومجموع دقائقها في الجداول المنشورة للفترة. التغطية = المسند ÷ المطلوب لكل موقع في أيام الدراسة. لا تُحسب أي مخالفة أو خصم من هذه الأرقام.</p>
-        {!load.data?.length ? <p className="text-sm text-muted-foreground">لا توجد مناوبات منشورة في الفترة.</p> : (
+        <p className="text-xs text-muted-foreground">{t("w28.1781")}</p>
+        {!load.data?.length ? <p className="text-sm text-muted-foreground">{t("w28.1782")}</p> : (
           <div className="overflow-x-auto rounded-xl border bg-card"><table className="w-full text-sm">
-            <thead className="bg-muted/50 text-right"><tr>{["الموظف", "المناوبات", "الدقائق", "نُفذت", "تعذرت", "لم توثق"].map((h) => <th key={h} className="p-2">{h}</th>)}</tr></thead>
+            <thead className="bg-muted/50 text-start"><tr>{[t("w28.1765"), t("w28.1764"), t("w28.1775"), t("w28.258"), t("w28.1776"), t("w28.1777")].map((h) => <th key={h} className="p-2">{h}</th>)}</tr></thead>
             <tbody>{load.data.map((l) => <tr key={l.user_id} className="border-t"><td className="p-2">{l.user_name}</td><td className="p-2">{l.duties}</td><td className="p-2">{l.minutes}</td><td className="p-2">{l.done}</td><td className="p-2">{l.not_done}</td><td className="p-2">{l.pending}</td></tr>)}</tbody>
           </table></div>
         )}
@@ -389,26 +390,26 @@ function DutyList({ ctx }: { ctx: Ctx }) {
 }
 
 // ---------------- excuse/change requests (lead) ----------------
-function Changes({ ctx, manage }: { ctx: Ctx; manage: boolean }) {
+function Changes({ ctx, manage }: { ctx: Ctx; manage: boolean }) { const t = useT();
   const [status, setStatus] = useState("open");
   const q = useQuery({ queryKey: ["duty", "changes", ctx.schoolId, status], queryFn: async () => ((await db.rpc("adm_duty_change_list" as never, { _school: ctx.schoolId, _status: status || null } as never)).data ?? []) as Row[] });
   const { run, busy } = useRun();
   return (
     <div className="space-y-3">
-      <select aria-label="الحالة" className={selectCls("", true)} value={status} onChange={(e) => setStatus(e.target.value)}>
-        <option value="open">قيد المراجعة</option><option value="accepted">مقبولة</option><option value="declined">مرفوضة</option><option value="">الكل</option>
+      <select aria-label={t("w28.63")} className={selectCls("", true)} value={status} onChange={(e) => setStatus(e.target.value)}>
+        <option value="open">{t("w28.1783")}</option><option value="accepted">{t("w28.316")}</option><option value="declined">{t("w28.1784")}</option><option value="">{t("w28.355")}</option>
       </select>
-      <p className="text-xs text-muted-foreground">القبول لا يلغي المناوبة؛ عيّن بديلًا من «جدول الأسبوع» عند الحاجة (تعيين البديل يقبل الطلب تلقائيًا).</p>
-      {!q.data?.length ? <EmptyState title="لا توجد طلبات" /> : (
+      <p className="text-xs text-muted-foreground">{t("w28.1785")}</p>
+      {!q.data?.length ? <EmptyState title={t("w28.1786")} /> : (
         <ul className="space-y-2">{q.data.map((c) => (
           <li key={c.id} className="rounded-xl border bg-card p-4">
             <div className="flex flex-wrap items-center gap-2"><span className="font-semibold">{c.user_name}</span><span className="text-sm">{c.post} — {dayName(c.date)} {c.date}</span>
-              <Pill tone="warn">{c.kind === "excuse" ? "اعتذار" : "طلب تغيير"}</Pill><Pill tone={c.status === "accepted" ? "ok" : c.status === "declined" ? "bad" : "muted"}>{c.status === "open" ? "قيد المراجعة" : c.status === "accepted" ? "مقبول" : "مرفوض"}</Pill></div>
+              <Pill tone="warn">{c.kind === "excuse" ? t("w28.195") : t("w28.261")}</Pill><Pill tone={c.status === "accepted" ? "ok" : c.status === "declined" ? "bad" : "muted"}>{c.status === "open" ? t("w28.1783") : c.status === "accepted" ? t("w28.488") : t("w28.206")}</Pill></div>
             <p className="mt-1 text-sm">{c.reason}</p>
-            {c.decision_note && <p className="text-xs text-muted-foreground">القرار: {c.decision_note}</p>}
+            {c.decision_note && <p className="text-xs text-muted-foreground">{t("w28.1787")} {c.decision_note}</p>}
             {c.status === "open" && manage && <div className="mt-2 flex gap-2">
-              <Button size="sm" disabled={busy} onClick={async () => { const n = await askText("ملاحظة (اختيارية)"); if (n !== null) run("adm_duty_decide_change", { _id: c.id, _accept: true, _note: n }, "قُبل الطلب"); }}>قبول</Button>
-              <Button size="sm" variant="outline" disabled={busy} onClick={async () => { const n = await askText("سبب الرفض", { required: true }); if (n) run("adm_duty_decide_change", { _id: c.id, _accept: false, _note: n }, "رُفض الطلب"); }}>رفض</Button>
+              <Button size="sm" disabled={busy} onClick={async () => { const n = await askText(t("w28.1788")); if (n !== null) run("adm_duty_decide_change", { _id: c.id, _accept: true, _note: n }, t("w28.262")); }}>{t("w28.409")}</Button>
+              <Button size="sm" variant="outline" disabled={busy} onClick={async () => { const n = await askText(t("w28.760"), { required: true }); if (n) run("adm_duty_decide_change", { _id: c.id, _accept: false, _note: n }, t("w28.263")); }}>{t("w28.194")}</Button>
             </div>}
           </li>
         ))}</ul>
@@ -418,7 +419,7 @@ function Changes({ ctx, manage }: { ctx: Ctx; manage: boolean }) {
 }
 
 // ---------------- setup (principal) ----------------
-function Setup({ ctx }: { ctx: Ctx }) {
+function Setup({ ctx }: { ctx: Ctx }) { const t = useT();
   const qc = useQueryClient();
   const staff = useStaff(ctx.schoolId);
   const { run, busy } = useRun();
@@ -432,61 +433,61 @@ function Setup({ ctx }: { ctx: Ctx }) {
   const [exU, setExU] = useState(""); const [exR, setExR] = useState(""); const [exD, setExD] = useState("");
   const nm = (u: string) => staff.data?.find((s) => s.user_id === u)?.full_name ?? "—";
   async function savePost() {
-    const r = await run("adm_duty_save_post", { _id: edit!.id ?? null, _school: ctx.schoolId, _d: edit }, "حُفظ الموقع");
+    const r = await run("adm_duty_save_post", { _id: edit!.id ?? null, _school: ctx.schoolId, _d: edit }, t("w28.1789"));
     if (r) { setEdit(null); qc.invalidateQueries({ queryKey: ["duty"] }); }
   }
   const s = settings.data ?? {};
   return (
     <div className="space-y-6">
       <section className="space-y-2 rounded-xl border bg-card p-4">
-        <h2 className="font-semibold">سياسة العبء</h2>
+        <h2 className="font-semibold">{t("w28.1790")}</h2>
         <div className="flex flex-wrap items-end gap-2">
-          <div><Label htmlFor="cap">الحد الأقصى للمناوبات أسبوعيًا للشخص</Label><Input id="cap" type="number" min={1} max={30} value={cap === "" ? s.max_per_week ?? 3 : cap} onChange={(e) => setCap(Number(e.target.value))} className="h-9 w-32" /></div>
-          <div><Label htmlFor="lw">أسابيع العبء السابق المحتسبة</Label><Input id="lw" type="number" min={0} max={26} value={lw === "" ? s.load_weeks ?? 4 : lw} onChange={(e) => setLw(Number(e.target.value))} className="h-9 w-32" /></div>
-          <Button size="sm" disabled={busy} onClick={() => run("adm_duty_save_settings", { _school: ctx.schoolId, _max: cap === "" ? s.max_per_week ?? 3 : cap, _weeks: lw === "" ? s.load_weeks ?? 4 : lw }, "حُفظت السياسة")}>حفظ</Button>
+          <div><Label htmlFor="cap">{t("w28.1791")}</Label><Input id="cap" type="number" min={1} max={30} value={cap === "" ? s.max_per_week ?? 3 : cap} onChange={(e) => setCap(Number(e.target.value))} className="h-9 w-32" /></div>
+          <div><Label htmlFor="lw">{t("w28.1792")}</Label><Input id="lw" type="number" min={0} max={26} value={lw === "" ? s.load_weeks ?? 4 : lw} onChange={(e) => setLw(Number(e.target.value))} className="h-9 w-32" /></div>
+          <Button size="sm" disabled={busy} onClick={() => run("adm_duty_save_settings", { _school: ctx.schoolId, _max: cap === "" ? s.max_per_week ?? 3 : cap, _weeks: lw === "" ? s.load_weeks ?? 4 : lw }, t("w28.1793"))}>{t("w28.985")}</Button>
         </div>
-        <p className="text-xs text-muted-foreground">لا ترتبط المناوبات بالإجازات أو الأجور أو الخصومات.</p>
+        <p className="text-xs text-muted-foreground">{t("w28.1794")}</p>
       </section>
       <section className="space-y-2">
-        <div className="flex items-center gap-2"><h2 className="font-semibold">مواقع المناوبة</h2><Button size="sm" className="ms-auto" onClick={() => setEdit({ ...blank })}>موقع جديد</Button></div>
+        <div className="flex items-center gap-2"><h2 className="font-semibold">{t("w28.1795")}</h2><Button size="sm" className="ms-auto" onClick={() => setEdit({ ...blank })}>{t("w28.1796")}</Button></div>
         {edit && (
           <div className="grid gap-3 rounded-xl border bg-card p-4 md:grid-cols-3">
-            <div><Label htmlFor="pn">اسم الموقع</Label><Input id="pn" value={edit.name} onChange={(e) => setEdit({ ...edit, name: e.target.value })} /></div>
-            <div><Label htmlFor="pk">النوع</Label><select id="pk" className={selectCls("w-full")} value={edit.kind} onChange={(e) => setEdit({ ...edit, kind: e.target.value })}>{Object.entries(DUTY_KIND).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
-            <div><Label htmlFor="pr">العدد المطلوب</Label><Input id="pr" type="number" min={1} max={20} value={edit.required} onChange={(e) => setEdit({ ...edit, required: Number(e.target.value) })} /></div>
-            <div><Label htmlFor="ps">من</Label><Input id="ps" type="time" value={hm(edit.start_time)} onChange={(e) => setEdit({ ...edit, start_time: e.target.value })} /></div>
-            <div><Label htmlFor="pe">إلى</Label><Input id="pe" type="time" value={hm(edit.end_time)} onChange={(e) => setEdit({ ...edit, end_time: e.target.value })} /></div>
-            <label className="flex items-center gap-2 self-end text-sm"><input type="checkbox" checked={edit.active} onChange={(e) => setEdit({ ...edit, active: e.target.checked })} />فعال</label>
-            <div className="md:col-span-3"><Label>الأيام</Label><div className="mt-1 flex flex-wrap gap-2">{DAY_NAMES.map((d, k) => (
+            <div><Label htmlFor="pn">{t("w28.1797")}</Label><Input id="pn" value={edit.name} onChange={(e) => setEdit({ ...edit, name: e.target.value })} /></div>
+            <div><Label htmlFor="pk">{t("w28.70")}</Label><select id="pk" className={selectCls("w-full")} value={edit.kind} onChange={(e) => setEdit({ ...edit, kind: e.target.value })}>{Object.entries(DUTY_KIND).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
+            <div><Label htmlFor="pr">{t("w28.1798")}</Label><Input id="pr" type="number" min={1} max={20} value={edit.required} onChange={(e) => setEdit({ ...edit, required: Number(e.target.value) })} /></div>
+            <div><Label htmlFor="ps">{t("w28.73")}</Label><Input id="ps" type="time" value={hm(edit.start_time)} onChange={(e) => setEdit({ ...edit, start_time: e.target.value })} /></div>
+            <div><Label htmlFor="pe">{t("w28.74")}</Label><Input id="pe" type="time" value={hm(edit.end_time)} onChange={(e) => setEdit({ ...edit, end_time: e.target.value })} /></div>
+            <label className="flex items-center gap-2 self-end text-sm"><input type="checkbox" checked={edit.active} onChange={(e) => setEdit({ ...edit, active: e.target.checked })} />{t("w28.1799")}</label>
+            <div className="md:col-span-3"><Label>{t("w28.1800")}</Label><div className="mt-1 flex flex-wrap gap-2">{DAY_NAMES.map((d, k) => (
               <label key={k} className="flex items-center gap-1 rounded-md border px-2 py-1 text-xs"><input type="checkbox" checked={edit.days.includes(k)} onChange={(e) => setEdit({ ...edit, days: e.target.checked ? [...edit.days, k] : edit.days.filter((x: number) => x !== k) })} />{d}</label>
             ))}</div></div>
-            <div className="md:col-span-3"><Label>الفئات المؤهلة</Label><div className="mt-1 flex flex-wrap gap-2">{Object.entries(STAFF_ROLES).map(([k, v]) => (
+            <div className="md:col-span-3"><Label>{t("w28.1801")}</Label><div className="mt-1 flex flex-wrap gap-2">{Object.entries(STAFF_ROLES).map(([k, v]) => (
               <label key={k} className="flex items-center gap-1 rounded-md border px-2 py-1 text-xs"><input type="checkbox" checked={edit.eligible_roles.includes(k)} onChange={(e) => setEdit({ ...edit, eligible_roles: e.target.checked ? [...edit.eligible_roles, k] : edit.eligible_roles.filter((x: string) => x !== k) })} />{v}</label>
             ))}</div></div>
-            <div className="flex gap-2 md:col-span-3"><Button disabled={busy} onClick={savePost}>حفظ الموقع</Button><Button variant="outline" onClick={() => setEdit(null)}>إلغاء</Button></div>
+            <div className="flex gap-2 md:col-span-3"><Button disabled={busy} onClick={savePost}>{t("w28.1802")}</Button><Button variant="outline" onClick={() => setEdit(null)}>{t("w28.57")}</Button></div>
           </div>
         )}
-        {!posts.data?.length ? <EmptyState title="لا توجد مواقع" hint="أضف مواقع مثل الفسحة والبوابة والممرات." /> : (
+        {!posts.data?.length ? <EmptyState title={t("w28.1803")} hint={t("w28.1804")} /> : (
           <ul className="space-y-2">{posts.data.map((p) => (
             <li key={p.id} className="flex flex-wrap items-center gap-2 rounded-xl border bg-card p-3 text-sm">
-              <span className="font-semibold">{p.name}</span><span>{DUTY_KIND[p.kind]}</span><span>{hm(p.start_time)}–{hm(p.end_time)}</span><span>المطلوب {p.required}</span>
-              <span className="text-xs text-muted-foreground">{(p.days as number[]).map((d) => DAY_NAMES[d]).join("، ")} · {(p.eligible_roles as string[]).map((r) => STAFF_ROLES[r] ?? r).join("، ")}</span>
-              {!p.active && <Pill>غير فعال</Pill>}
-              <Button size="sm" variant="outline" className="ms-auto" onClick={() => setEdit({ ...p })}>تعديل</Button>
+              <span className="font-semibold">{p.name}</span><span>{DUTY_KIND[p.kind]}</span><span>{hm(p.start_time)}–{hm(p.end_time)}</span><span>{t("w28.1731")} {p.required}</span>
+              <span className="text-xs text-muted-foreground">{(p.days as number[]).map((d) => DAY_NAMES[d]).join(t("w28.443"))} · {(p.eligible_roles as string[]).map((r) => STAFF_ROLES[r] ?? r).join(t("w28.443"))}</span>
+              {!p.active && <Pill>{t("w28.1805")}</Pill>}
+              <Button size="sm" variant="outline" className="ms-auto" onClick={() => setEdit({ ...p })}>{t("w28.249")}</Button>
             </li>
           ))}</ul>
         )}
       </section>
       <section className="space-y-2 rounded-xl border bg-card p-4">
-        <h2 className="font-semibold">الاستثناءات التشغيلية</h2>
+        <h2 className="font-semibold">{t("w28.1806")}</h2>
         <div className="flex flex-wrap items-end gap-2">
-          <div className="w-full"><PeoplePicker purpose="duty" school={ctx.schoolId} label="الموظف المستثنى" single compact value={exU ? [exU] : []} onChange={(v) => setExU(v[0] ?? "")} /></div>
-          <Input aria-label="السبب" placeholder="السبب" value={exR} onChange={(e) => setExR(e.target.value)} className="h-9 w-56" />
-          <div><Label htmlFor="exd">حتى (اختياري)</Label><Input id="exd" type="date" value={exD} onChange={(e) => setExD(e.target.value)} className="h-9" /></div>
-          <Button size="sm" disabled={busy || !exU} onClick={async () => { const r = await run("adm_duty_set_exempt", { _school: ctx.schoolId, _user: exU, _reason: exR, _until: exD || null, _remove: false }, "أُضيف الاستثناء"); if (r) { setExU(""); setExR(""); setExD(""); } }}>إضافة</Button>
+          <div className="w-full"><PeoplePicker purpose="duty" school={ctx.schoolId} label={t("w28.1807")} single compact value={exU ? [exU] : []} onChange={(v) => setExU(v[0] ?? "")} /></div>
+          <Input aria-label={t("w28.829")} placeholder={t("w28.829")} value={exR} onChange={(e) => setExR(e.target.value)} className="h-9 w-56" />
+          <div><Label htmlFor="exd">{t("w28.1808")}</Label><Input id="exd" type="date" value={exD} onChange={(e) => setExD(e.target.value)} className="h-9" /></div>
+          <Button size="sm" disabled={busy || !exU} onClick={async () => { const r = await run("adm_duty_set_exempt", { _school: ctx.schoolId, _user: exU, _reason: exR, _until: exD || null, _remove: false }, t("w28.1809")); if (r) { setExU(""); setExR(""); setExD(""); } }}>{t("w28.1053")}</Button>
         </div>
         <ul className="space-y-1 text-sm">{ex.data?.map((x) => (
-          <li key={x.user_id} className="flex items-center gap-2">{nm(x.user_id)} — {x.reason}{x.until ? ` (حتى ${x.until})` : ""}<button className="text-destructive underline" onClick={() => run("adm_duty_set_exempt", { _school: ctx.schoolId, _user: x.user_id, _reason: null, _until: null, _remove: true }, "أُزيل الاستثناء")}>إزالة</button></li>
+          <li key={x.user_id} className="flex items-center gap-2">{nm(x.user_id)} — {x.reason}{x.until ? t("w28.1810", { until: x.until }) : ""}<button className="text-destructive underline" onClick={() => run("adm_duty_set_exempt", { _school: ctx.schoolId, _user: x.user_id, _reason: null, _until: null, _remove: true }, t("w28.1811"))}>{t("w28.170")}</button></li>
         ))}</ul>
       </section>
     </div>

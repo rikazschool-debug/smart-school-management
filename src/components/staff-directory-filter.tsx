@@ -1,15 +1,15 @@
-import { tl } from "@/i18n";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import type { StaffFilterOption } from "./staff-directory-model";
+import { useT } from "@/i18n";
 
 export function StaffDirectoryFilter({ label, options, selected, onChange }: {
   label: string;
   options: StaffFilterOption[];
   selected: ReadonlySet<string | null> | undefined;
   onChange: (values: ReadonlySet<string | null>) => void;
-}) {
+}) { const t = useT();
   const count = selected?.size ?? 0;
   return <Popover>
     <PopoverTrigger asChild>
@@ -20,7 +20,7 @@ export function StaffDirectoryFilter({ label, options, selected, onChange }: {
     <PopoverContent dir="rtl" aria-label={label} className="max-w-[calc(100vw-2rem)] space-y-2 p-3">
       <div className="flex items-center justify-between gap-2">
         <span className="text-sm font-semibold">{label}</span>
-        <Button size="sm" variant="ghost" disabled={!count} onClick={() => onChange(new Set())}>{tl(tl("مسح التحديد"))}</Button>
+        <Button size="sm" variant="ghost" disabled={!count} onClick={() => onChange(new Set())}>{t("w28.1564")}</Button>
       </div>
       <div className="max-h-60 space-y-1 overflow-y-auto">
         {options.map(({ value, label: optionLabel }) => (
@@ -34,7 +34,7 @@ export function StaffDirectoryFilter({ label, options, selected, onChange }: {
             <bdi className="min-w-0 break-words">{optionLabel}</bdi>
           </label>
         ))}
-        {!options.length && <p className="text-sm text-muted-foreground">{tl(tl("لا توجد خيارات"))}</p>}
+        {!options.length && <p className="text-sm text-muted-foreground">{t("w28.1565")}</p>}
       </div>
     </PopoverContent>
   </Popover>;

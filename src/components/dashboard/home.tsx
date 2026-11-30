@@ -19,6 +19,8 @@ import { WorkToday } from "@/components/work-today";
 import { OpsHome } from "@/components/maintenance/ops-home";
 import { useOpsStaff } from "@/lib/ops-staff";
 import { CentralHrHome } from "@/components/dashboard/central-hr";
+import { useT, t, localeOf } from "@/i18n";
+import { lo } from "@/i18n/ws28";
 
 
 async function count(table: string, schoolId: string, extra?: (q: ReturnType<typeof db.from>) => unknown) {
@@ -29,19 +31,19 @@ async function count(table: string, schoolId: string, extra?: (q: ReturnType<typ
   return c ?? 0;
 }
 
-const today = () => new Intl.DateTimeFormat("ar-SA", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Riyadh" }).format(new Date());
+const today = () => new Intl.DateTimeFormat(lo("ar-SA"), { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Riyadh" }).format(new Date());
 
 const QUICK: Partial<Record<NavKey, { label: string; hint: string; to: string; icon: LucideIcon }>> = {
-  students: { label: "الطلاب والتسكين", hint: "إضافة طالب وتسكينه في شعبة", to: "/app/students", icon: GraduationCap },
-  teachers: { label: "الكادر التعليمي", hint: "ملفات المعلمين التعليمية", to: "/app/teachers", icon: UsersRound },
-  courses: { label: "المقررات والتكليفات", hint: "توزيع المعلمين واعتماده", to: "/app/courses", icon: BookOpen },
-  schedule: { label: "الجدول المدرسي", hint: "إعداد الجدول ونشره", to: "/app/schedule", icon: CalendarDays },
-  communication: { label: "التواصل", hint: "الرسائل والمجموعات والتعاميم", to: "/app/communication", icon: MessagesSquare },
-  homework: { label: "الواجبات", hint: "متابعة الواجبات والنتائج", to: "/app/homework", icon: ClipboardList },
+  students: { get label() { return t("w28.576"); }, get hint() { return t("w28.577"); }, to: "/app/students", icon: GraduationCap },
+  teachers: { get label() { return t("w28.578"); }, get hint() { return t("w28.579"); }, to: "/app/teachers", icon: UsersRound },
+  courses: { get label() { return t("w28.580"); }, get hint() { return t("w28.581"); }, to: "/app/courses", icon: BookOpen },
+  schedule: { get label() { return t("w28.582"); }, get hint() { return t("w28.583"); }, to: "/app/schedule", icon: CalendarDays },
+  communication: { get label() { return t("w28.584"); }, get hint() { return t("w28.585"); }, to: "/app/communication", icon: MessagesSquare },
+  homework: { get label() { return t("w28.586"); }, get hint() { return t("w28.587"); }, to: "/app/homework", icon: ClipboardList },
 };
 
 /** Role home dashboard for /app (kept outside the route file so the route stays code-split). */
-export function Home() {
+export function Home() { const t = useT();
   const { active, user } = useSession();
   const ops = useOpsStaff(active ?? null, user?.id);
   const opsOnly = ops.opsOnly;
@@ -50,13 +52,13 @@ export function Home() {
   if (active.role === "student" && active.schoolId) return <StudentHome schoolId={active.schoolId} />;
   return (
     <>
-      <PageHeader eyebrow={today()} title="لوحة التحكم المركزية" desc={`${ops.title ?? ROLE_LABELS[active.role]} · ${active.schoolName}`} />
+      <PageHeader eyebrow={today()} title={t("w28.588")} desc={`${ops.title ?? ROLE_LABELS[active.role]} · ${active.schoolName}`} />
       {!active.schoolId && ops.central ? (
         <CentralHrHome orgId={active.orgId ?? ""} />
       ) : active.role === "platform_admin" && !active.schoolId ? (
         <PlatformHome />
       ) : !active.schoolId ? (
-        <EmptyState title="اختر مدرسة من شريط السياق" hint={active.role === "platform_admin" ? "أو افتح صفحة المؤسسات." : "أو أضف مدرسة من صفحة المدارس."} />
+        <EmptyState title={t("w28.589")} hint={active.role === "platform_admin" ? t("w28.590") : t("w28.591")} />
       ) : active.role === "org_owner" ? (
         <OwnerPortal orgId={active.orgId} />
       ) : (
@@ -69,7 +71,7 @@ export function Home() {
       ) : active.role === "guardian" ? (
         <GuardianHome />
       ) : (
-        <EmptyState title="لا توجد مؤشرات إضافية لهذا الدور بعد" hint="سجلات هذا الدور الخاصة (الزيارات، الانصراف…) ستُبنى في حزم لاحقة؛ أعمالك المعلّقة تظهر أعلاه." />
+        <EmptyState title={t("w28.592")} hint={t("w28.593")} />
       )}
         </div>
       )}
@@ -77,7 +79,7 @@ export function Home() {
   );
 }
 
-const HW_STATUS: Record<string, string> = { draft: "مسودة", scheduled: "مجدول", published: "منشور", closed: "مغلق", cancelled: "ملغى" };
+const HW_STATUS: Record<string, string> = { get draft() { return t("w28.202"); }, get scheduled() { return t("w28.296"); }, get published() { return t("w28.523"); }, get closed() { return t("w28.491"); }, get cancelled() { return t("w28.201"); } };
 
 function tally<T>(rows: T[], key: (r: T) => string | null | undefined) {
   const m = new Map<string, number>();
@@ -85,7 +87,7 @@ function tally<T>(rows: T[], key: (r: T) => string | null | undefined) {
   return m;
 }
 
-export function StaffHome({ ctx }: { ctx: AppContext & { schoolId: string } }) {
+export function StaffHome({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t = useT();
   const s = ctx.schoolId;
   const nav = NAV_BY_ROLE[ctx.role];
   const has = (k: NavKey) => nav.includes(k);
@@ -121,12 +123,12 @@ export function StaffHome({ ctx }: { ctx: AppContext & { schoolId: string } }) {
       const per = tally(enr, (r) => r["section_id"]);
       const sections = secs.map((x) => ({ name: `${x["grades"]?.name ? x["grades"].name + " / " : ""}${x["name"]}`, value: per.get(x["id"]) ?? 0, max: x["capacity"] ?? 0 })).sort((a, b) => b.value - a.value);
       const g = tally(studs, (r) => r["gender"]);
-      const gender = [{ name: "ذكور", value: g.get("male") ?? 0 }, { name: "إناث", value: g.get("female") ?? 0 }, { name: "غير محدد", value: (g.get("—") ?? 0) }].filter((x) => x.value);
+      const gender = [{ name: t("w28.594"), value: g.get("male") ?? 0 }, { name: t("w28.595"), value: g.get("female") ?? 0 }, { name: t("w28.340"), value: (g.get("—") ?? 0) }].filter((x) => x.value);
       const r = att.filter((a) => a["date"] === todayIso);
       const today = { present: r.filter((a) => a["status"] === "present").length, late: r.filter((a) => a["status"] === "late").length, absent: r.filter((a) => a["status"] === "absent" || a["status"] === "in_school_absent").length };
       const now = Date.now();
       const dueSoon = hw.filter((h) => h["status"] === "published" && h["due_at"] && new Date(h["due_at"]).getTime() > now && new Date(h["due_at"]).getTime() < now + 7 * 86400000).length;
-      const spec = [...tally(tch, (r) => (r["specialization"] || "غير محدد") as string)].map(([name, value]) => ({ name, value })).sort((a, b) => b.value - a.value).slice(0, 8);
+      const spec = [...tally(tch, (r) => (r["specialization"] || t("w28.340")) as string)].map(([name, value]) => ({ name, value })).sort((a, b) => b.value - a.value).slice(0, 8);
       const genderKeys = [...g.keys()].filter((k) => k === "male" || k === "female");
       return { sections, gender, genderKeys, today, dueSoon, spec, hw };
     },
@@ -139,21 +141,21 @@ export function StaffHome({ ctx }: { ctx: AppContext & { schoolId: string } }) {
   return (
     <div className="space-y-6">
       <KpiGrid>
-        <Kpi tone={0} label="طالب منتظم" value={d?.students} icon={GraduationCap} to={go("students", "/app/students")} hint={d ? `${d.students - d.unplaced} مسكّن في شعبة` : undefined} />
-        <Kpi tone={1} label="معلم نشط" value={d?.teachers} icon={UsersRound} to={go("teachers", "/app/teachers")} hint={d && d.teachers ? `${(d.students / d.teachers).toFixed(1)} طالب لكل معلم` : undefined} />
-        <Kpi tone={2} label="شعبة" value={d?.sections} icon={Layers} to={go("academic", "/app/academic")} />
-        <Kpi tone={3} label="مقرر" value={d?.courses} icon={BookOpen} to={go("courses", "/app/courses")} hint={d?.pending ? `${d.pending} تكليف بانتظار الاعتماد` : undefined} />
-        <Kpi tone={4} label="حضور اليوم" value={rate == null ? "—" : `${rate}%`} icon={CalendarCheck} to={go("attendance", "/app/attendance")} hint={c ? `${c.today.present + c.today.late} حاضر · ${c.today.absent} غائب` : undefined} />
-        <Kpi tone={0} label="واجبات هذا الأسبوع" value={c?.dueSoon} icon={ClipboardList} to={go("homework", "/app/homework")} />
+        <Kpi tone={0} label={t("w28.596")} value={d?.students} icon={GraduationCap} to={go("students", "/app/students")} hint={d ? t("w28.597", { p0: d.students - d.unplaced }) : undefined} />
+        <Kpi tone={1} label={t("w28.598")} value={d?.teachers} icon={UsersRound} to={go("teachers", "/app/teachers")} hint={d && d.teachers ? t("w28.599", { p0: (d.students / d.teachers).toFixed(1) }) : undefined} />
+        <Kpi tone={2} label={t("w28.600")} value={d?.sections} icon={Layers} to={go("academic", "/app/academic")} />
+        <Kpi tone={3} label={t("w28.601")} value={d?.courses} icon={BookOpen} to={go("courses", "/app/courses")} hint={d?.pending ? t("w28.602", { pending: d.pending }) : undefined} />
+        <Kpi tone={4} label={t("w28.603")} value={rate == null ? "—" : `${rate}%`} icon={CalendarCheck} to={go("attendance", "/app/attendance")} hint={c ? t("w28.604", { p0: c.today.present + c.today.late, absent: c.today.absent }) : undefined} />
+        <Kpi tone={0} label={t("w28.605")} value={c?.dueSoon} icon={ClipboardList} to={go("homework", "/app/homework")} />
       </KpiGrid>
       <HomeFinance schoolId={s} />
       <div className="grid gap-4 lg:grid-cols-3">
         <FollowUpCenter school={s} className="lg:col-span-2" staffEnabled={manager} studentsEnabled={has("attendance") || has("students")} genders={c?.genderKeys ?? []} hrAttendance={ctx.role === "org_owner"} org={ctx.orgId} adminEnabled={has("admin")} eventsEnabled={has("events")}
           items={d ? [
-            ...(has("students") ? [{ text: "طالب منتظم بلا تسكين في شعبة", to: "/app/students", cta: "تسكين", level: 2 as const, count: d.unplaced }] : []),
-            ...(has("courses") ? [{ text: "تكليف معلم بانتظار الاعتماد", to: "/app/courses", cta: "مراجعة", level: 2 as const, count: d.pending }] : []),
+            ...(has("students") ? [{ text: t("w28.606"), to: "/app/students", cta: t("w28.607"), level: 2 as const, count: d.unplaced }] : []),
+            ...(has("courses") ? [{ text: t("w28.608"), to: "/app/courses", cta: t("w28.609"), level: 2 as const, count: d.pending }] : []),
           ] : []} />
-        <Panel title="انتقال سريع">
+        <Panel title={t("w28.610")}>
           <div className="grid gap-2">
             {quick.slice(0, 6).map((x) => (
               <Link key={x.to} to={x.to} className="group flex items-center gap-3 rounded-xl border p-2.5 transition-colors hover:border-primary/40 hover:bg-secondary/40">
@@ -168,15 +170,15 @@ export function StaffHome({ ctx }: { ctx: AppContext & { schoolId: string } }) {
       <WeekCalendar org={ctx.orgId} school={s} />
       <div className="grid gap-4 lg:grid-cols-3">
         <WorkPanel rows={c?.hw} homework={has("homework")} tests={has("tests")} />
-        <Panel title="تسكين الشعب (الطلاب / السعة)" to={go("students", "/app/students")} className="lg:col-span-2">
+        <Panel title={t("w28.611")} to={go("students", "/app/students")} className="lg:col-span-2">
           {!c ? <LoadingState rows={3} /> : <Meter rows={c.sections.slice(0, 8)} />}
         </Panel>
       </div>
       <div className="grid gap-4 lg:grid-cols-3">
-        <Panel title="الطلاب حسب الجنس" to={go("students", "/app/students")}>
-          {!c ? <LoadingState rows={3} /> : <Donut data={c.gender} center="طالب" />}
+        <Panel title={t("w28.612")} to={go("students", "/app/students")}>
+          {!c ? <LoadingState rows={3} /> : <Donut data={c.gender} center={t("w28.515")} />}
         </Panel>
-        <Panel title="المعلمون حسب التخصص" to={go("teachers", "/app/teachers")} className="lg:col-span-2">
+        <Panel title={t("w28.613")} to={go("teachers", "/app/teachers")} className="lg:col-span-2">
           {!c ? <LoadingState rows={3} /> : <Bars data={c.spec} color={1} />}
         </Panel>
       </div>
@@ -184,7 +186,7 @@ export function StaffHome({ ctx }: { ctx: AppContext & { schoolId: string } }) {
   );
 }
 
-function TeacherHome({ schoolId }: { schoolId: string }) {
+function TeacherHome({ schoolId }: { schoolId: string }) { const t = useT();
   const q = useQuery({
     queryKey: ["my-assignments", schoolId],
     queryFn: async () => {
@@ -215,7 +217,7 @@ function TeacherHome({ schoolId }: { schoolId: string }) {
       const now = Date.now();
       const due = rows.filter((r) => r["status"] === "published" && r["due_at"] && new Date(r["due_at"]).getTime() > now).length;
       const byStatus = [...tally(rows, (r) => r["status"])].map(([k, v]) => ({ name: HW_STATUS[k] ?? k, value: v }));
-      const byKind = [...tally(rows, (r) => (r["kind"] === "test" ? "اختبار" : "واجب"))].map(([name, value]) => ({ name, value }));
+      const byKind = [...tally(rows, (r) => (r["kind"] === "test" ? t("w28.614") : t("w28.615")))].map(([name, value]) => ({ name, value }));
       return { total: rows.length, due, toGrade, graded, byStatus, byKind };
     },
   });
@@ -227,19 +229,19 @@ function TeacherHome({ schoolId }: { schoolId: string }) {
   return (
     <div className="space-y-6">
       <KpiGrid>
-        <Kpi tone={0} label="مقرر معتمد" value={approved.length} icon={BookOpen} to="/app/classrooms" />
-        <Kpi tone={1} label="شعبة أدرّسها" value={sections} icon={Layers} to="/app/classrooms" />
-        <Kpi tone={2} label="واجبات واختبارات" value={h?.total} icon={ClipboardList} to="/app/homework" />
-        <Kpi tone={3} label="مفتوحة الآن" value={h?.due} icon={CalendarDays} to="/app/homework" />
-        <Kpi tone={4} label="تسليمات بانتظار التصحيح" value={h?.toGrade} icon={ClipboardList} to="/app/homework" />
-        <Kpi tone={0} label="التواصل" value="←" icon={MessagesSquare} to="/app/communication" hint="الرسائل والمجموعات" />
+        <Kpi tone={0} label={t("w28.616")} value={approved.length} icon={BookOpen} to="/app/classrooms" />
+        <Kpi tone={1} label={t("w28.617")} value={sections} icon={Layers} to="/app/classrooms" />
+        <Kpi tone={2} label={t("w28.618")} value={h?.total} icon={ClipboardList} to="/app/homework" />
+        <Kpi tone={3} label={t("w28.619")} value={h?.due} icon={CalendarDays} to="/app/homework" />
+        <Kpi tone={4} label={t("w28.620")} value={h?.toGrade} icon={ClipboardList} to="/app/homework" />
+        <Kpi tone={0} label={t("w28.584")} value="←" icon={MessagesSquare} to="/app/communication" hint={t("w28.621")} />
       </KpiGrid>
       <div className="grid gap-4 lg:grid-cols-2">
-        <Panel title="واجباتي حسب الحالة" to="/app/homework">{!h ? <LoadingState rows={3} /> : <Donut data={h.byStatus} center="عنصر" />}</Panel>
-        <Panel title="الواجبات مقابل الاختبارات" to="/app/homework">{!h ? <LoadingState rows={3} /> : <Bars data={h.byKind} color={2} height={160} />}</Panel>
+        <Panel title={t("w28.622")} to="/app/homework">{!h ? <LoadingState rows={3} /> : <Donut data={h.byStatus} center={t("w28.623")} />}</Panel>
+        <Panel title={t("w28.624")} to="/app/homework">{!h ? <LoadingState rows={3} /> : <Bars data={h.byKind} color={2} height={160} />}</Panel>
       </div>
-      <Panel title="مقرراتي وشعبي" to="/app/classrooms" cta="الفصول الرقمية">
-        {!q.data?.length ? <EmptyState title="لا توجد مقررات مكلف بها" hint="تظهر هنا المقررات والشعب بعد اعتماد تكليفك." /> : (
+      <Panel title={t("w28.625")} to="/app/classrooms" cta={t("w28.626")}>
+        {!q.data?.length ? <EmptyState title={t("w28.627")} hint={t("w28.628")} /> : (
           <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {q.data.map((a) => {
               const c = a["courses"];
@@ -248,10 +250,10 @@ function TeacherHome({ schoolId }: { schoolId: string }) {
               return (
                 <div key={a["id"]} className="flex flex-col rounded-xl border bg-background p-4">
                   <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0"><p className="font-bold">{c?.subjects?.name}</p><p className="text-sm text-muted-foreground">{c?.sections?.grades?.name} / شعبة {c?.sections?.name}</p></div>
-                    <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ${ok ? "bg-success/15 text-success" : "bg-warning/20 text-warning-foreground"}`}>{ok ? "معتمد" : "بانتظار الاعتماد"}</span>
+                    <div className="min-w-0"><p className="font-bold">{c?.subjects?.name}</p><p className="text-sm text-muted-foreground">{c?.sections?.grades?.name}  {t("w28.629")} {c?.sections?.name}</p></div>
+                    <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ${ok ? "bg-success/15 text-success" : "bg-warning/20 text-warning-foreground"}`}>{ok ? t("w28.522") : t("w28.630")}</span>
                   </div>
-                  {room && <Link to="/app/classrooms/$id" params={{ id: room.id }} className="mt-4 inline-flex min-h-9 items-center gap-1 self-start rounded-lg bg-secondary px-3 text-sm font-semibold text-secondary-foreground hover:bg-secondary/70">فتح الفصل الرقمي <ArrowLeft className="size-4" /></Link>}
+                  {room && <Link to="/app/classrooms/$id" params={{ id: room.id }} className="mt-4 inline-flex min-h-9 items-center gap-1 self-start rounded-lg bg-secondary px-3 text-sm font-semibold text-secondary-foreground hover:bg-secondary/70">{t("w28.631")} <ArrowLeft className="size-4" /></Link>}
                 </div>
               );
             })}
@@ -262,7 +264,7 @@ function TeacherHome({ schoolId }: { schoolId: string }) {
   );
 }
 
-function GuardianHome() {
+function GuardianHome() { const t = useT();
   // first screen: every child linked to this account in all schools of the group (server: family_children)
   const kids = useQuery({
     queryKey: ["family-children"],
@@ -302,22 +304,22 @@ function GuardianHome() {
   return (
     <div className="space-y-6">
       <KpiGrid>
-        <Kpi tone={0} label="أبناء مرتبطون" value={kids.data?.length ?? 0} icon={GraduationCap} hint={`${open.length} موثّق`} />
-        <Kpi tone={1} label="نسبة الحضور (30 يومًا)" value={avg == null ? "—" : `${avg}%`} icon={CalendarCheck} to={first ? `/app/child/${first}` : undefined} />
-        <Kpi tone={2} label="أيام غياب (30 يومًا)" value={st?.absent ?? (ids.length ? undefined : 0)} icon={CalendarDays} to={first ? `/app/child/${first}` : undefined} />
-        <Kpi tone={3} label="الرصيد المالي" value={fam.isLoading ? undefined : due == null ? "—" : money(due)} icon={Wallet} hint={due == null ? "لا توجد رسوم مهيأة للعام الحالي" : "إجمالي المطلوب سداده (العام الحالي والأرصدة السابقة)"} />
-        <Kpi tone={4} label="الفعاليات والرحلات" value="←" icon={PartyPopper} to="/app/events" />
-        <Kpi tone={0} label="التواصل مع المدرسة" value="←" icon={MessagesSquare} to="/app/communication" />
+        <Kpi tone={0} label={t("w28.632")} value={kids.data?.length ?? 0} icon={GraduationCap} hint={t("w28.633", { length: open.length })} />
+        <Kpi tone={1} label={t("w28.634")} value={avg == null ? "—" : `${avg}%`} icon={CalendarCheck} to={first ? `/app/child/${first}` : undefined} />
+        <Kpi tone={2} label={t("w28.635")} value={st?.absent ?? (ids.length ? undefined : 0)} icon={CalendarDays} to={first ? `/app/child/${first}` : undefined} />
+        <Kpi tone={3} label={t("w28.636")} value={fam.isLoading ? undefined : due == null ? "—" : money(due)} icon={Wallet} hint={due == null ? t("w28.637") : t("w28.638")} />
+        <Kpi tone={4} label={t("w28.639")} value="←" icon={PartyPopper} to="/app/events" />
+        <Kpi tone={0} label={t("w28.640")} value="←" icon={MessagesSquare} to="/app/communication" />
       </KpiGrid>
       {!!st?.per.length && (
-        <Panel title="حضور الأبناء خلال 30 يومًا">
+        <Panel title={t("w28.641")}>
           <Meter rows={st.per.map((p) => ({ name: open.find((k) => k["student_id"] === p.id)?.["student"] ?? "", value: p.rate ?? 0, max: 100 }))} />
         </Panel>
       )}
       {open.length > 0 && <FamilyFinance />}
       <section>
-        <h2 className="mb-3 text-lg font-bold">أبنائي</h2>
-        {!kids.data?.length ? <EmptyState title="لا يوجد أبناء مرتبطون بحسابك" hint="تواصل مع المدرسة لربط أبنائك بحسابك." /> : (
+        <h2 className="mb-3 text-lg font-bold">{t("w28.642")}</h2>
+        {!kids.data?.length ? <EmptyState title={t("w28.643")} hint={t("w28.644")} /> : (
           <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
             {kids.data.map((k) => {
               const ok = k["verified"] && k["can_follow"];
@@ -326,11 +328,11 @@ function GuardianHome() {
                 <>
                   <div className="flex items-center gap-3">
                     <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary font-display text-lg text-primary-foreground">{String(k["student"] ?? "؟").trim().charAt(0)}</span>
-                    <div className="min-w-0"><p className="truncate font-bold">{k["student"] ?? "بانتظار توثيق العلاقة"}</p><p className="truncate text-sm text-muted-foreground">{k["school"]}</p></div>
+                    <div className="min-w-0"><p className="truncate font-bold">{k["student"] ?? t("w28.645")}</p><p className="truncate text-sm text-muted-foreground">{k["school"]}</p></div>
                   </div>
-                  {ok && <p className="mt-3 text-sm">{k["grade"] ? `${k["grade"]} / شعبة ${k["section"]}` : "لم يُسكَّن في شعبة بعد"}</p>}
-                  {ok && p?.rate != null && <p className="text-xs text-muted-foreground">الحضور: {p.rate}% · غياب {p.absent} يوم</p>}
-                  <p className="mt-2 text-xs text-primary">{ok ? "الجدول · الواجبات · الدرجات · الزيارات · البيانات المالية ←" : "ستظهر البيانات بعد توثيق المدرسة للعلاقة"}</p>
+                  {ok && <p className="mt-3 text-sm">{k["grade"] ? t("w28.646", { p0: k["grade"], p1: k["section"] }) : t("w28.647")}</p>}
+                  {ok && p?.rate != null && <p className="text-xs text-muted-foreground">{t("w28.648")} {p.rate}{t("w28.649")} {p.absent}  {t("w28.332")}</p>}
+                  <p className="mt-2 text-xs text-primary">{ok ? t("w28.650") : t("w28.651")}</p>
                 </>
               );
               return (
@@ -347,7 +349,7 @@ function GuardianHome() {
   );
 }
 
-function StudentHome({ schoolId }: { schoolId: string }) {
+function StudentHome({ schoolId }: { schoolId: string }) { const t = useT();
   const me = useQuery({
     queryKey: ["me-student", schoolId],
     queryFn: async () => {
@@ -360,6 +362,6 @@ function StudentHome({ schoolId }: { schoolId: string }) {
   });
   if (me.isLoading) return <LoadingState />;
   if (me.error) return <ErrorState message={arabicError(me.error)} onRetry={() => me.refetch()} />;
-  if (!me.data) return <EmptyState title="لم يُربط ملفك بعد" hint="تواصل مع إدارة المدرسة." />;
+  if (!me.data) return <EmptyState title={t("w28.652")} hint={t("w28.653")} />;
   return <ChildOverview key={me.data["id"]} studentId={me.data["id"]} studentHome={<WorkToday schoolId={schoolId} />} />;
 }

@@ -16,6 +16,8 @@ import type { ChildTab } from "./search";
 import { TimetableView } from "./timetable-view";
 import { AttendanceCalendar, AttendanceReport } from "./attendance";
 import { StudentDay } from "./student-day";
+import { useT, localeOf } from "@/i18n";
+import { lo } from "@/i18n/ws28";
 
 /** One child's (or the student's own) overview. Everything comes from family_child, which checks the link on the server. */
 export type ChildData = {
@@ -46,25 +48,25 @@ export function useChild(studentId: string) {
 
 type Tab = ChildTab;
 
-export function ChildOverview({ studentId, initialTab, studentHome }: { studentId: string; initialTab?: ChildTab | undefined; studentHome?: ReactNode }) {
+export function ChildOverview({ studentId, initialTab, studentHome }: { studentId: string; initialTab?: ChildTab | undefined; studentHome?: ReactNode }) { const tt = useT();
   const q = useChild(studentId);
   const [want, setTab] = useState<Tab>(initialTab ?? "attendance");
   const tabListId = useId();
   if (q.isLoading) return <LoadingState />;
   if (q.error) return (q.error as { code?: string }).code === "42501" || /not_allowed/.test(String((q.error as Error).message))
-    ? <EmptyState title="لا يمكنك فتح هذا الملف" hint="يظهر فقط الأبناء المرتبطون بحسابك بعلاقة موثقة من المدرسة." />
+    ? <EmptyState title={tt("w28.695")} hint={tt("w28.696")} />
     : <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />;
   const d = q.data;
-  if (!d) return <EmptyState title="لا يوجد ملف متاح للعرض" />;
+  if (!d) return <EmptyState title={tt("w28.697")} />;
   const guardian = d.viewer === "guardian";
   const tabs: { k: Tab; label: string; icon: typeof BookOpen }[] = [
-    { k: "attendance", label: "الحضور", icon: CalendarCheck },
-    { k: "att_report", label: "تقارير الحضور والمواظبة", icon: BarChart3 },
-    { k: "schedule", label: "الجدول", icon: CalendarDays },
-    { k: "classrooms", label: "الفصل الرقمي", icon: School },
-    { k: "homework", label: "الواجبات", icon: ClipboardList },
-    { k: "gifted", label: "رعاية الموهبة", icon: Sparkles },
-    ...(guardian ? [{ k: "visits" as Tab, label: "الزيارات", icon: UserRound }, { k: "finance" as Tab, label: "البيانات المالية", icon: Landmark }, { k: "health" as Tab, label: "الملف الصحي", icon: HeartPulse }, { k: "guidance" as Tab, label: "رسائل المتابعة", icon: HeartHandshake }] : []),
+    { k: "attendance", label: tt("w28.698"), icon: CalendarCheck },
+    { k: "att_report", label: tt("w28.699"), icon: BarChart3 },
+    { k: "schedule", label: tt("w28.700"), icon: CalendarDays },
+    { k: "classrooms", label: tt("w28.701"), icon: School },
+    { k: "homework", label: tt("w28.586"), icon: ClipboardList },
+    { k: "gifted", label: tt("w28.702"), icon: Sparkles },
+    ...(guardian ? [{ k: "visits" as Tab, label: tt("w28.703"), icon: UserRound }, { k: "finance" as Tab, label: tt("w28.704"), icon: Landmark }, { k: "health" as Tab, label: tt("w28.705"), icon: HeartPulse }, { k: "guidance" as Tab, label: tt("w28.706"), icon: HeartHandshake }] : []),
   ];
   const tab: Tab = tabs.some((t) => t.k === want) ? want : "attendance";
   return (
@@ -73,22 +75,22 @@ export function ChildOverview({ studentId, initialTab, studentHome }: { studentI
         setTab("attendance");
         document.getElementById(tabListId)?.querySelector<HTMLElement>("[role=tab]")?.focus();
       }} />}
-      <div className="rounded-2xl border bg-gradient-to-l from-primary/10 via-card to-card p-5" aria-label={guardian ? "الابن المختار" : "بيانات الطالب"}>
+      <div className="rounded-2xl border bg-gradient-to-l from-primary/10 via-card to-card p-5" aria-label={guardian ? tt("w28.707") : tt("w28.708")}>
         <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4">
           <div className="grid size-14 shrink-0 place-items-center rounded-2xl bg-primary text-xl font-bold text-primary-foreground">{d.student.name.trim().charAt(0)}</div>
           <div className="min-w-0">
-            {guardian && <p className="text-xs text-muted-foreground">تتابع الآن</p>}
+            {guardian && <p className="text-xs text-muted-foreground">{tt("w28.709")}</p>}
             <p className="truncate text-xl font-bold">{d.student.name}</p>
             <div className="mt-2 flex flex-wrap gap-1.5 text-xs">
               <span className="rounded-full border bg-background px-2.5 py-1">{d.student.school}</span>
               {d.student.grade && <span className="rounded-full border bg-background px-2.5 py-1">{d.student.grade}</span>}
-              <span className="rounded-full border bg-background px-2.5 py-1">{d.student.section ? `شعبة ${d.student.section}` : "لم يُسكَّن في شعبة بعد"}</span>
-              <span className="rounded-full border bg-background px-2.5 py-1">C‑Smart: {d.student.csmart_no ?? "غير مسجّل"}</span>
+              <span className="rounded-full border bg-background px-2.5 py-1">{d.student.section ? tt("w28.710", { section: d.student.section }) : tt("w28.647")}</span>
+              <span className="rounded-full border bg-background px-2.5 py-1">C‑Smart: {d.student.csmart_no ?? tt("w28.711")}</span>
             </div>
           </div>
         </div>
       </div>
-      <div id={tabListId} role="tablist" aria-label={guardian ? "أقسام الابن" : "أقسام الطالب"} className="sticky top-0 z-10 -mx-1 scroll-mt-28 overflow-x-auto rounded-2xl border bg-card/95 p-1.5 backdrop-blur">
+      <div id={tabListId} role="tablist" aria-label={guardian ? tt("w28.712") : tt("w28.713")} className="sticky top-0 z-10 -mx-1 scroll-mt-28 overflow-x-auto rounded-2xl border bg-card/95 p-1.5 backdrop-blur">
         <div className="flex min-w-max gap-1">
         {tabs.map((t) => (
           <button key={t.k} role="tab" aria-selected={tab === t.k} onClick={() => setTab(t.k)}
@@ -103,9 +105,9 @@ export function ChildOverview({ studentId, initialTab, studentHome }: { studentI
       {tab === "schedule" && <TimetableView rows={d.timetable} />}
       {tab === "gifted" && <FamilyGifted studentId={d.student.id} />}
       {tab === "guidance" && guardian && <FamilyGuidance studentId={d.student.id} />}
-      {tab === "classrooms" && (!d.room || !d.classrooms.length ? <EmptyState title="لا يوجد فصل رقمي لشعبته بعد" /> : (
+      {tab === "classrooms" && (!d.room || !d.classrooms.length ? <EmptyState title={tt("w28.714")} /> : (
         <div className="rounded-xl border bg-card p-4">
-          <Link to="/app/classrooms/section/$id" params={{ id: d.room.id }} className="font-semibold text-primary">فصل {d.room.title} ←</Link>
+          <Link to="/app/classrooms/section/$id" params={{ id: d.room.id }} className="font-semibold text-primary">{tt("w28.715")} {d.room.title} ←</Link>
           <ul className="mt-3 flex flex-wrap gap-2">
             {d.classrooms.map((c) => (
               <li key={c.id}><Link to="/app/classrooms/section/$id" params={{ id: d.room!.id }} search={{ subject: c.id }} className="inline-block rounded-full border px-3 py-1.5 text-sm hover:border-primary/40">{c.subject}</Link></li>
@@ -116,53 +118,53 @@ export function ChildOverview({ studentId, initialTab, studentHome }: { studentI
       {tab === "homework" && <StudentHomework studentId={d.student.id} guardian={guardian} />}
       {tab === "visits" && guardian && (
         <div className="space-y-3">
-          <Link to="/app/family-visits" className="inline-block rounded-md border px-3 py-1.5 text-sm text-primary">طلب زيارة أو إدارة المواعيد ←</Link>
-          {!d.visits?.length ? <EmptyState title="لا توجد زيارات لهذا الابن" /> : (
+          <Link to="/app/family-visits" className="inline-block rounded-md border px-3 py-1.5 text-sm text-primary">{tt("w28.716")}</Link>
+          {!d.visits?.length ? <EmptyState title={tt("w28.717")} /> : (
             <ul className="space-y-2">{d.visits.map((v) => (
               <li key={v.id} className="flex items-center justify-between rounded-xl border bg-card p-3 text-sm">
-                <span>{v.date} · {String(v.time).slice(0, 5)} · {v.source === "school" ? "استدعاء من المدرسة" : "طلب منك"}</span><StatusPill s={v.status} />
+                <span>{v.date} · {String(v.time).slice(0, 5)} · {v.source === "school" ? tt("w28.718") : tt("w28.719")}</span><StatusPill s={v.status} />
               </li>))}</ul>
           )}
         </div>
       )}
-      {tab === "finance" && guardian && <div className="space-y-4"><ChildFinance studentId={d.student.id} />{d.finance?.linked && <><p className="text-sm font-semibold">الرصيد في النظام المحاسبي (وافق)</p><Finance f={d.finance} /></>}</div>}
+      {tab === "finance" && guardian && <div className="space-y-4"><ChildFinance studentId={d.student.id} />{d.finance?.linked && <><p className="text-sm font-semibold">{tt("w28.720")}</p><Finance f={d.finance} /></>}</div>}
       {tab === "health" && guardian && <HealthFile studentId={d.student.id} />}
     </div>
   );
 }
 
-const money = (n: number, c: string | null) => new Intl.NumberFormat("ar-SA", { style: "currency", currency: c ?? "SAR" }).format(Math.abs(n));
+const money = (n: number, c: string | null) => new Intl.NumberFormat(lo("ar-SA"), { style: "currency", currency: c ?? "SAR" }).format(Math.abs(n));
 
-function Finance({ f }: { f: NonNullable<ChildData["finance"]> }) {
+function Finance({ f }: { f: NonNullable<ChildData["finance"]> }) { const tt = useT();
   return (
     <div className="space-y-4">
       <div className="rounded-xl border bg-card p-5">
         {!f.linked ? (
           <>
-            <p className="font-bold">بانتظار الربط المالي</p>
-            <p className="mt-1 text-sm text-muted-foreground">سيظهر هنا المستحق أو الرصيد الدائن وسجل السداد وآخر تحديث عند ربط النظام المالي للمدرسة.</p>
+            <p className="font-bold">{tt("w28.721")}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{tt("w28.722")}</p>
           </>
         ) : (
           <>
-            <p className="text-sm text-muted-foreground">{Number(f.balance) > 0 ? "المستحق" : Number(f.balance) < 0 ? "رصيد دائن" : "لا يوجد مستحق"}</p>
+            <p className="text-sm text-muted-foreground">{Number(f.balance) > 0 ? tt("w28.723") : Number(f.balance) < 0 ? tt("w28.724") : tt("w28.725")}</p>
             <p className="text-2xl font-bold">{money(Number(f.balance ?? 0), f.currency)}</p>
-            <p className="mt-1 text-xs text-muted-foreground">آخر تحديث: {f.synced_at ? new Date(f.synced_at).toLocaleString("ar-SA", { timeZone: "Asia/Riyadh" }) : "—"}</p>
-            <p className="mb-2 mt-4 font-semibold">سجل السداد</p>
-            {!f.payments.length ? <p className="text-sm text-muted-foreground">لا توجد عمليات سداد مسجلة.</p> : (
-              <ul className="space-y-1 text-sm">{f.payments.map((p, i) => <li key={i} className="flex justify-between"><span>{new Date(p.paid_at).toLocaleDateString("ar-SA", { timeZone: "Asia/Riyadh" })}{p.ref ? ` · ${p.ref}` : ""}</span><span>{money(p.amount, f.currency)}</span></li>)}</ul>
+            <p className="mt-1 text-xs text-muted-foreground">{tt("w28.726")} {f.synced_at ? new Date(f.synced_at).toLocaleString(lo("ar-SA"), { timeZone: "Asia/Riyadh" }) : "—"}</p>
+            <p className="mb-2 mt-4 font-semibold">{tt("w28.727")}</p>
+            {!f.payments.length ? <p className="text-sm text-muted-foreground">{tt("w28.728")}</p> : (
+              <ul className="space-y-1 text-sm">{f.payments.map((p, i) => <li key={i} className="flex justify-between"><span>{new Date(p.paid_at).toLocaleDateString(lo("ar-SA"), { timeZone: "Asia/Riyadh" })}{p.ref ? ` · ${p.ref}` : ""}</span><span>{money(p.amount, f.currency)}</span></li>)}</ul>
             )}
           </>
         )}
       </div>
       {(f.banks.length > 0 || f.links.length > 0) && (
         <div className="rounded-xl border bg-card p-5">
-          <p className="mb-2 font-semibold">طرق السداد المعتمدة لمدرسة الابن</p>
+          <p className="mb-2 font-semibold">{tt("w28.729")}</p>
           {f.banks.map((b, i) => <p key={i} className="text-sm">{b.bank} — {b.holder} — <span dir="ltr" className="font-mono">{b.iban}</span></p>)}
           <div className="mt-3 flex flex-wrap gap-2">
             {f.links.map((l, i) => <a key={i} href={l.url} target="_blank" rel="noopener noreferrer" className="rounded-md border px-3 py-1.5 text-sm text-primary">{l.label} ↗</a>)}
           </div>
           {f.note && <p className="mt-2 text-sm text-muted-foreground">{f.note}</p>}
-          <p className="mt-3 text-xs text-muted-foreground">فتح رابط السداد لا يعني اكتمال الدفع؛ تظهر العملية في السجل بعد تأكيدها من النظام المالي.</p>
+          <p className="mt-3 text-xs text-muted-foreground">{tt("w28.730")}</p>
         </div>
       )}
     </div>

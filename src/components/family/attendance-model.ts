@@ -1,9 +1,10 @@
-/** Pure helpers for the family attendance calendar/report (no React). Days with no record stay «لم يُرصد», never «غائب». */
+
+import { t } from "@/i18n";/** Pure helpers for the family attendance calendar/report (no React). Days with no record stay «لم يُرصد», never «غائب». */
 export type AttRow = { date: string; status: string; note: string | null; recorded_at: string; updated_at: string };
 export const ATT_STATUSES = ["present", "late", "excused", "absent", "in_school_absent", "pending_review"] as const;
 export const ATT_LABEL: Record<string, string> = {
-  present: "حاضر", late: "متأخر", excused: "غائب بعذر", absent: "غائب",
-  in_school_absent: "دخل المدرسة ولم يحضر الفصل", pending_review: "بانتظار تحقق المدرسة",
+  get present() { return t("w28.673"); }, get late() { return t("w28.545"); }, get excused() { return t("w28.674"); }, get absent() { return t("w28.544"); },
+  get in_school_absent() { return t("w28.546"); }, get pending_review() { return t("w28.675"); },
 };
 /** Saudi school week: Friday (5) and Saturday (6) are weekend. */
 export const isWeekend = (iso: string) => { const d = new Date(iso + "T00:00:00Z").getUTCDay(); return d === 5 || d === 6; };

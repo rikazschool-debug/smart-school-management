@@ -10,6 +10,9 @@ import { Panel } from "@/components/dashboard/kit";
 import { CAL_KIND, mergeCalendar, type CalItem } from "@/components/events/calendar";
 import { addDays, riyadhToday } from "@/components/admin/shared";
 import { hasEvents, useEvtCaps } from "@/components/events/shared";
+import { useT, localeOf } from "@/i18n";
+import { tw } from "@/i18n/ws28";
+import { lo } from "@/i18n/ws28";
 
 const DAYS = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
 /** Saturday that starts the week holding `d` (Riyadh dates, YYYY-MM-DD). */
@@ -18,7 +21,7 @@ const dayNum = (d: string) => Number(d.slice(8, 10));
 
 /** Weekly view of the same calendar as «الأنشطة والفعاليات ← تقويم الأنشطة»: event sessions (evt_calendar)
  *  + the viewer's administrative items (adm_calendar); both server-filtered per user. */
-export function WeekCalendar({ org, school }: { org: string | null; school: string }) {
+export function WeekCalendar({ org, school }: { org: string | null; school: string }) { const t = useT();
   const today = riyadhToday();
   const [start, setStart] = useState(() => satWeekStart(today));
   const end = addDays(start, 6);
@@ -32,26 +35,26 @@ export function WeekCalendar({ org, school }: { org: string | null; school: stri
   const items = useMemo(() => mergeCalendar((showEvents ? evt.data ?? [] : []) as never[], (adm.data ?? []) as never[]), [evt.data, adm.data, showEvents]);
   const days = Array.from({ length: 7 }, (_, i) => addDays(start, i));
   const loading = caps.isLoading || adm.isLoading || (showEvents && evt.isLoading);
-  const label = `${new Date(start + "T12:00:00Z").toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { day: "numeric", month: "short" })} — ${new Date(end + "T12:00:00Z").toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { day: "numeric", month: "short", year: "numeric" })}`;
+  const label = `${new Date(start + "T12:00:00Z").toLocaleDateString(lo("ar-SA-u-ca-gregory-nu-latn"), { day: "numeric", month: "short" })} — ${new Date(end + "T12:00:00Z").toLocaleDateString(lo("ar-SA-u-ca-gregory-nu-latn"), { day: "numeric", month: "short", year: "numeric" })}`;
   return (
-    <Panel title="تقويم الأسبوع" to="/app/events" cta="تقويم الأنشطة">
+    <Panel title={t("w28.658")} to="/app/events" cta={t("w28.659")}>
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <Button size="icon" variant="ghost" aria-label="الأسبوع السابق" onClick={() => setStart(addDays(start, -7))}><ChevronRight className="size-4" /></Button>
+        <Button size="icon" variant="ghost" aria-label={t("w28.660")} onClick={() => setStart(addDays(start, -7))}><ChevronRight className="size-4" /></Button>
         <b className="min-w-40 text-center text-sm">{label}</b>
-        <Button size="icon" variant="ghost" aria-label="الأسبوع التالي" onClick={() => setStart(addDays(start, 7))}><ChevronLeft className="size-4" /></Button>
-        {start !== satWeekStart(today) && <Button size="sm" variant="outline" onClick={() => setStart(satWeekStart(today))}>هذا الأسبوع</Button>}
+        <Button size="icon" variant="ghost" aria-label={t("w28.661")} onClick={() => setStart(addDays(start, 7))}><ChevronLeft className="size-4" /></Button>
+        {start !== satWeekStart(today) && <Button size="sm" variant="outline" onClick={() => setStart(satWeekStart(today))}>{t("w28.662")}</Button>}
       </div>
       {loading ? <LoadingState rows={3} /> : (
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-7" aria-label="أيام الأسبوع">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-7" aria-label={t("w28.663")}>
           {days.map((d, i) => {
             const ev = items.filter((x) => x.day === d);
             return (
               <div key={d} className={`rounded-xl border p-2 sm:min-h-24 ${d === today ? "border-primary bg-primary/5" : "bg-background"}`}>
-                <p className={`mb-1 flex items-baseline justify-between text-xs ${d === today ? "font-bold text-primary" : "text-muted-foreground"}`}><span>{DAYS[i]}</span><span className="tabular-nums">{dayNum(d)}</span></p>
+                <p className={`mb-1 flex items-baseline justify-between text-xs ${d === today ? "font-bold text-primary" : "text-muted-foreground"}`}><span>{tw(DAYS[i] ?? "")}</span><span className="tabular-nums">{dayNum(d)}</span></p>
                 {ev.length === 0 ? <p className="text-[11px] text-muted-foreground/70">—</p> : (
                   <ul className="space-y-1">
                     {ev.slice(0, 5).map((e) => <li key={e.key}><CalLink e={e} /></li>)}
-                    {ev.length > 5 && <li><Link to="/app/events" search={{ tab: "summary" }} className="text-[11px] font-semibold text-primary">+{ev.length - 5} أخرى</Link></li>}
+                    {ev.length > 5 && <li><Link to="/app/events" search={{ tab: "summary" }} className="text-[11px] font-semibold text-primary">+{ev.length - 5}  {t("w28.291")}</Link></li>}
                   </ul>
                 )}
               </div>
@@ -59,7 +62,7 @@ export function WeekCalendar({ org, school }: { org: string | null; school: stri
           })}
         </div>
       )}
-      {!loading && items.length === 0 && <p className="mt-2 text-xs text-muted-foreground">لا توجد أنشطة أو مهام مسجلة في هذا الأسبوع.</p>}
+      {!loading && items.length === 0 && <p className="mt-2 text-xs text-muted-foreground">{t("w28.664")}</p>}
     </Panel>
   );
 }

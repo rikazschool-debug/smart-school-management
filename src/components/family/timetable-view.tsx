@@ -3,6 +3,7 @@ import { CalendarDays, Clock, LayoutGrid, List, UserRound } from "lucide-react";
 import { EmptyState } from "@/components/states";
 import { DAYS_AR } from "@/lib/timetable-model";
 import { cn } from "@/lib/utils";
+import { useT } from "@/i18n";
 
 type Slot = { day: number; period: string; sort: number; start: string | null; end: string | null; subject: string; teacher: string | null };
 const TONES = ["bg-chart-1/15 border-chart-1/40", "bg-chart-2/15 border-chart-2/40", "bg-chart-3/15 border-chart-3/40", "bg-chart-4/15 border-chart-4/40", "bg-chart-5/15 border-chart-5/40", "bg-accent border-accent-foreground/20", "bg-secondary border-secondary-foreground/20"];
@@ -24,7 +25,7 @@ export function useRiyadhNow() {
 }
 
 /** Weekly timetable grid (days × periods) for students and guardians, with today/current-period highlight and a details panel. */
-export function TimetableView({ rows }: { rows: Slot[] }) {
+export function TimetableView({ rows }: { rows: Slot[] }) { const tt = useT();
   const now = useRiyadhNow();
   const days = useMemo(() => [...new Set(rows.map((r) => r.day))].sort((a, b) => a - b), [rows]);
   const periods = useMemo(() => {
@@ -37,7 +38,7 @@ export function TimetableView({ rows }: { rows: Slot[] }) {
   const [day, setDay] = useState<number | null>(null);
   const [sel, setSel] = useState<Slot | null>(null);
   useEffect(() => { if (window.matchMedia("(max-width: 640px)").matches) setView("day"); }, []);
-  if (!rows.length) return <EmptyState title="لا يوجد جدول منشور لشعبته بعد" />;
+  if (!rows.length) return <EmptyState title={tt("w28.800")} />;
   const today = now && days.includes(now.day) ? now.day : null;
   const shownDay = day ?? today ?? days[0]!;
   const isNow = (s: Slot) => !!now && s.day === now.day && !!s.start && !!s.end && hm(s.start) <= now.time && now.time < hm(s.end);
@@ -58,20 +59,20 @@ export function TimetableView({ rows }: { rows: Slot[] }) {
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-3 gap-2 sm:gap-3">
-        <div className="rounded-xl border bg-card p-3 sm:p-4"><p className="text-[11px] text-muted-foreground sm:text-xs">الحصة الآن</p><p className="mt-1 text-sm font-bold sm:text-base">{current ? `${current.subject} · ${current.period}` : "لا توجد حصة الآن"}</p></div>
-        <div className="rounded-xl border bg-card p-3 sm:p-4"><p className="text-[11px] text-muted-foreground sm:text-xs">الحصة التالية اليوم</p><p className="mt-1 text-sm font-bold sm:text-base">{next ? `${next.subject} · ${hm(next.start)}` : "—"}</p></div>
-        <div className="rounded-xl border bg-card p-3 sm:p-4"><p className="text-[11px] text-muted-foreground sm:text-xs">الأسبوع</p><p className="mt-1 text-sm font-bold sm:text-base">{rows.length} حصة · {subjects} مادة</p></div>
+        <div className="rounded-xl border bg-card p-3 sm:p-4"><p className="text-[11px] text-muted-foreground sm:text-xs">{tt("w28.801")}</p><p className="mt-1 text-sm font-bold sm:text-base">{current ? `${current.subject} · ${current.period}` : tt("w28.802")}</p></div>
+        <div className="rounded-xl border bg-card p-3 sm:p-4"><p className="text-[11px] text-muted-foreground sm:text-xs">{tt("w28.803")}</p><p className="mt-1 text-sm font-bold sm:text-base">{next ? `${next.subject} · ${hm(next.start)}` : "—"}</p></div>
+        <div className="rounded-xl border bg-card p-3 sm:p-4"><p className="text-[11px] text-muted-foreground sm:text-xs">{tt("w28.804")}</p><p className="mt-1 text-sm font-bold sm:text-base">{rows.length}  {tt("w28.805")} {subjects}  {tt("w28.806")}</p></div>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="inline-flex rounded-lg border bg-card p-1" role="tablist" aria-label="طريقة العرض">
-          {([["week", "الأسبوع", LayoutGrid], ["day", "يوم", List]] as const).map(([k, l, I]) => (
+        <div className="inline-flex rounded-lg border bg-card p-1" role="tablist" aria-label={tt("w28.807")}>
+          {([["week", tt("w28.804"), LayoutGrid], ["day", tt("w28.332"), List]] as const).map(([k, l, I]) => (
             <button key={k} role="tab" aria-selected={view === k} onClick={() => setView(k)} className={cn("inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm", view === k ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted")}><I className="size-4" />{l}</button>
           ))}
         </div>
         {view === "day" && (
           <div className="flex flex-wrap gap-1">{days.map((d) => (
-            <button key={d} onClick={() => setDay(d)} className={cn("rounded-full border px-3 py-1 text-xs", shownDay === d ? "border-primary bg-primary/10 font-semibold text-primary" : "bg-card")}>{DAYS_AR[d]}{d === today ? " · اليوم" : ""}</button>
+            <button key={d} onClick={() => setDay(d)} className={cn("rounded-full border px-3 py-1 text-xs", shownDay === d ? "border-primary bg-primary/10 font-semibold text-primary" : "bg-card")}>{DAYS_AR[d]}{d === today ? tt("w28.808") : ""}</button>
           ))}</div>
         )}
       </div>
@@ -80,8 +81,8 @@ export function TimetableView({ rows }: { rows: Slot[] }) {
         <div className="overflow-x-auto rounded-xl border bg-card p-3">
           <table className="w-full min-w-[640px] border-separate border-spacing-1.5 text-sm">
             <thead><tr>
-              <th className="w-28 text-start text-xs font-semibold text-muted-foreground">الحصة</th>
-              {days.map((d) => <th key={d} className={cn("rounded-lg py-2 text-center font-bold", d === today ? "bg-primary text-primary-foreground" : "bg-muted")}>{DAYS_AR[d]}{d === today && <span className="block text-[10px] font-normal">اليوم</span>}</th>)}
+              <th className="w-28 text-start text-xs font-semibold text-muted-foreground">{tt("w28.809")}</th>
+              {days.map((d) => <th key={d} className={cn("rounded-lg py-2 text-center font-bold", d === today ? "bg-primary text-primary-foreground" : "bg-muted")}>{DAYS_AR[d]}{d === today && <span className="block text-[10px] font-normal">{tt("w28.810")}</span>}</th>)}
             </tr></thead>
             <tbody>{periods.map((p) => (
               <tr key={p.period}>
@@ -95,20 +96,20 @@ export function TimetableView({ rows }: { rows: Slot[] }) {
         <ol className="space-y-2">{periods.map((p) => { const s = at(shownDay, p.period); return (
           <li key={p.period} className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-stretch gap-2">
             <div className="rounded-lg bg-muted p-2 text-center"><p className="text-xs font-semibold">{p.period}</p>{p.start && <p dir="ltr" className="text-[11px] text-muted-foreground">{hm(p.start)}–{hm(p.end)}</p>}</div>
-            {s ? <Cell s={s} /> : <div className="flex items-center rounded-lg border border-dashed px-3 text-xs text-muted-foreground">فراغ</div>}
+            {s ? <Cell s={s} /> : <div className="flex items-center rounded-lg border border-dashed px-3 text-xs text-muted-foreground">{tt("w28.811")}</div>}
           </li>); })}</ol>
       )}
 
       {sel && (
-        <div className="rounded-xl border bg-card p-4" aria-label="تفاصيل الحصة">
+        <div className="rounded-xl border bg-card p-4" aria-label={tt("w28.812")}>
           <div className="flex items-start justify-between gap-2">
             <p className="text-lg font-bold">{sel.subject}</p>
-            <button onClick={() => setSel(null)} className="text-xs text-muted-foreground hover:underline">إغلاق</button>
+            <button onClick={() => setSel(null)} className="text-xs text-muted-foreground hover:underline">{tt("w28.86")}</button>
           </div>
           <div className="mt-2 grid gap-2 text-sm sm:grid-cols-3">
             <p className="flex items-center gap-1.5"><CalendarDays className="size-4 text-muted-foreground" />{DAYS_AR[sel.day]} · {sel.period}</p>
             <p className="flex items-center gap-1.5"><Clock className="size-4 text-muted-foreground" /><span dir="ltr">{sel.start ? `${hm(sel.start)}–${hm(sel.end)}` : "—"}</span></p>
-            <p className="flex items-center gap-1.5"><UserRound className="size-4 text-muted-foreground" />{sel.teacher ?? "لم يُحدد المعلم"}</p>
+            <p className="flex items-center gap-1.5"><UserRound className="size-4 text-muted-foreground" />{sel.teacher ?? tt("w28.813")}</p>
           </div>
         </div>
       )}

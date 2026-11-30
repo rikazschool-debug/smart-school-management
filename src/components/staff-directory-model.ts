@@ -1,6 +1,7 @@
 import { matchesStaffDepartment } from "./staff-department-filter";
+import { t } from "@/i18n";
 
-export const ACCOUNT_LABEL = { linked: "مرتبط", inactive: "موقوف", none: "لا يوجد حساب مرتبط" };
+export const ACCOUNT_LABEL = { get linked() { return t("w28.1174"); }, get inactive() { return t("w28.479"); }, get none() { return t("w28.1566"); } };
 
 type Account = keyof typeof ACCOUNT_LABEL;
 type StaffCategory = "تعليمي" | "إداري" | "أخرى";

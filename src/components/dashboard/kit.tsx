@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, type LucideIcon } from "lucide-react";
 import { Area, AreaChart, Bar, BarChart, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { useT, localeOf } from "@/i18n";
+import { lo } from "@/i18n/ws28";
 
 export const CHART = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)"];
 
@@ -28,7 +30,8 @@ export function KpiGrid({ children }: { children: ReactNode }) {
   return <div data-workspace-kpis className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">{children}</div>;
 }
 
-export function Panel({ title, to, cta = "فتح القسم", children, className = "" }: { title: string; to?: string | undefined; cta?: string; children: ReactNode; className?: string }) {
+export function Panel({ title, to, cta, children, className = "" }: { title: string; to?: string | undefined; cta?: string; children: ReactNode; className?: string }) { const t = useT();
+  cta = cta ?? t("w28.654");
   return (
     <section data-workspace-panel className={`flex min-w-0 flex-col rounded-2xl border bg-card p-4 shadow-sm ${className}`}>
       <div className="mb-3 flex items-center justify-between gap-2">
@@ -40,7 +43,7 @@ export function Panel({ title, to, cta = "فتح القسم", children, classNam
   );
 }
 
-export const NoData = ({ text = "لا توجد بيانات بعد" }: { text?: string }) => <div className="grid h-full min-h-32 place-items-center text-sm text-muted-foreground">{text}</div>;
+export const NoData = ({ text }: { text?: string }) => { const t = useT(); text = text ?? t("w28.655"); return (<div className="grid h-full min-h-32 place-items-center text-sm text-muted-foreground">{text}</div>); };
 
 const tip = { contentStyle: { borderRadius: 12, border: "1px solid var(--border)", background: "var(--popover)", color: "var(--popover-foreground)", fontSize: 12, direction: "rtl" as const } };
 
@@ -55,14 +58,14 @@ export function Donut({ data, center }: { data: { name: string; value: number }[
       </div>
       <ul className="min-w-0 flex-1 space-y-1.5 text-sm">
         {data.map((d, i) => (
-          <li key={d.name} className="flex items-center gap-2"><span className="size-2.5 shrink-0 rounded-full" style={{ background: CHART[i % 5] }} /><span className="min-w-0 flex-1 truncate">{d.name}</span><b className="tabular-nums">{d.value}</b><span className="w-10 text-left text-xs text-muted-foreground">{Math.round((d.value / total) * 100)}%</span></li>
+          <li key={d.name} className="flex items-center gap-2"><span className="size-2.5 shrink-0 rounded-full" style={{ background: CHART[i % 5] }} /><span className="min-w-0 flex-1 truncate">{d.name}</span><b className="tabular-nums">{d.value}</b><span className="w-10 text-end text-xs text-muted-foreground">{Math.round((d.value / total) * 100)}%</span></li>
         ))}
       </ul>
     </div>
   );
 }
 
-export function Bars({ data, color = 0, height = 200 }: { data: { name: string; value: number }[]; color?: number; height?: number }) {
+export function Bars({ data, color = 0, height = 200 }: { data: { name: string; value: number }[]; color?: number; height?: number }) { const t = useT();
   if (!data.length || !data.some((d) => d.value)) return <NoData />;
   return (
     <div style={{ height }} dir="ltr">
@@ -70,14 +73,14 @@ export function Bars({ data, color = 0, height = 200 }: { data: { name: string; 
         <XAxis dataKey="name" tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} interval={0} />
         <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: "var(--muted-foreground)" }} axisLine={false} tickLine={false} />
         <Tooltip {...tip} cursor={{ fill: "var(--muted)" }} />
-        <Bar dataKey="value" name="العدد" radius={[6, 6, 0, 0]} fill={CHART[color % 5]} maxBarSize={36} />
+        <Bar dataKey="value" name={t("w28.656")} radius={[6, 6, 0, 0]} fill={CHART[color % 5]} maxBarSize={36} />
       </BarChart></ResponsiveContainer>
     </div>
   );
 }
 
-export function Trend({ data, keys, height = 200 }: { data: Record<string, number | string>[]; keys: { key: string; name: string }[]; height?: number }) {
-  if (!data.length || !data.some((d) => keys.some((k) => Number(d[k.key]) > 0))) return <NoData text="لا توجد سجلات في هذه الفترة" />;
+export function Trend({ data, keys, height = 200 }: { data: Record<string, number | string>[]; keys: { key: string; name: string }[]; height?: number }) { const t = useT();
+  if (!data.length || !data.some((d) => keys.some((k) => Number(d[k.key]) > 0))) return <NoData text={t("w28.657")} />;
   return (
     <div style={{ height }} dir="ltr">
       <ResponsiveContainer><AreaChart data={data} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
@@ -113,7 +116,7 @@ export function Meter({ rows }: { rows: { name: string; value: number; max: numb
 export function lastDays(n: number) {
   const out: { iso: string; name: string }[] = [];
   const fmt = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Riyadh" });
-  const lbl = new Intl.DateTimeFormat("ar-SA", { timeZone: "Asia/Riyadh", weekday: "short" });
+  const lbl = new Intl.DateTimeFormat(lo("ar-SA"), { timeZone: "Asia/Riyadh", weekday: "short" });
   for (let i = n - 1; i >= 0; i--) { const d = new Date(Date.now() - i * 86400000); out.push({ iso: fmt.format(d), name: lbl.format(d) }); }
   return out;
 }

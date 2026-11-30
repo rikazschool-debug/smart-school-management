@@ -1,12 +1,14 @@
-/** School map (fm_* RPCs). Pure helpers only — rights are decided on the server (fm_save_room / fm_save_building). */
+
+import { t } from "@/i18n";/** School map (fm_* RPCs). Pure helpers only — rights are decided on the server (fm_save_room / fm_save_building). */
 export type RoomCat = "classroom" | "lab" | "workshop" | "hall" | "library" | "office" | "staff" | "clinic" | "prayer" | "sports" | "canteen" | "storage" | "restroom" | "other";
+import { tw } from "@/i18n/ws28";
 export const CATS: Record<RoomCat, string> = {
-  classroom: "الفصول الدراسية", lab: "المختبرات", workshop: "المعامل", hall: "القاعات", library: "المكتبة ومصادر التعلم",
-  office: "المكاتب الإدارية", staff: "غرف المعلمين", clinic: "العيادة", prayer: "المصلى", sports: "الصالات والملاعب",
-  canteen: "المقصف", storage: "المستودعات", restroom: "دورات المياه", other: "أخرى",
+  get classroom() { return t("w28.1386"); }, get lab() { return t("w28.1387"); }, get workshop() { return t("w28.1388"); }, get hall() { return t("w28.1389"); }, get library() { return t("w28.1390"); },
+  get office() { return t("w28.1391"); }, get staff() { return t("w28.1392"); }, get clinic() { return t("w28.1393"); }, get prayer() { return t("w28.288"); }, get sports() { return t("w28.1394"); },
+  get canteen() { return t("w28.1395"); }, get storage() { return t("w28.1396"); }, get restroom() { return t("w28.1397"); }, get other() { return t("w28.291"); },
 };
 export const CAT_ORDER = Object.keys(CATS) as RoomCat[];
-export const ROOM_STATUS: Record<string, string> = { ready: "جاهزة", maintenance: "تحت الصيانة", closed: "مغلقة" };
+export const ROOM_STATUS: Record<string, string> = { get ready() { return t("w28.1398"); }, get maintenance() { return t("w28.1399"); }, get closed() { return t("w28.1400"); } };
 
 export type Building = { id: string; name: string; floors: number; has_basement: boolean; notes: string | null; image_file_id: string | null; image_name: string | null; image_mime: string | null; updated_at: string };
 export type Room = {
@@ -18,7 +20,7 @@ export type MapData = { buildings: Building[]; rooms: Room[] };
 export type Caps = { owner: boolean; schools: { id: string; name: string; view: boolean; create: boolean; edit: boolean }[] };
 
 const ORD = ["الأرضي", "الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر"];
-export const floorLabel = (f: number) => (f < 0 ? "القبو" : f === 0 ? "الدور الأرضي" : `الدور ${ORD[f] ?? f}`);
+export const floorLabel = (f: number) => (f < 0 ? t("w28.1401") : f === 0 ? t("w28.1402") : t("w28.1403", { p0: (ORD[f] ? tw(ORD[f]!) : f) }));
 /** Floors of a building from top to bottom, as drawn on the map. */
 export const floorsOf = (b: Pick<Building, "floors" | "has_basement">) => {
   const out: number[] = [];
@@ -64,11 +66,11 @@ export function mapPrintScope(data: MapData, category: RoomCat | ""): MapData {
 /** Client mirror of fm_save_room checks, so the form explains problems before sending. */
 export function roomProblems(p: { name: string; floor: number; capacity: string; area: string; resp_user?: string; resp_title?: string; resp_notes?: string }, b: Pick<Building, "floors" | "has_basement"> | undefined): string[] {
   const out: string[] = [];
-  if (!b) out.push("اختر المبنى");
-  if (!p.name.trim()) out.push("اكتب اسم الغرفة");
-  if (b && (p.floor >= b.floors || (p.floor < 0 && !b.has_basement) || p.floor < -1)) out.push("الدور غير موجود في هذا المبنى");
-  if (p.capacity && (!/^\d+$/.test(p.capacity) || Number(p.capacity) > 5000)) out.push("السعة رقم صحيح من 0 إلى 5000");
-  if (p.area && !(Number(p.area) > 0)) out.push("المساحة رقم أكبر من صفر");
-  if (!p.resp_user && (p.resp_title?.trim() || p.resp_notes?.trim())) out.push("اختر اسم المخوَّل من منسوبي الفرع");
+  if (!b) out.push(t("w28.1404"));
+  if (!p.name.trim()) out.push(t("w28.1405"));
+  if (b && (p.floor >= b.floors || (p.floor < 0 && !b.has_basement) || p.floor < -1)) out.push(t("w28.1406"));
+  if (p.capacity && (!/^\d+$/.test(p.capacity) || Number(p.capacity) > 5000)) out.push(t("w28.1407"));
+  if (p.area && !(Number(p.area) > 0)) out.push(t("w28.1408"));
+  if (!p.resp_user && (p.resp_title?.trim() || p.resp_notes?.trim())) out.push(t("w28.1409"));
   return out;
 }
