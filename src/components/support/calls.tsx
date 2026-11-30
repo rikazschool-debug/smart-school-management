@@ -11,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { selectCls } from "@/components/ui/native-select";
 import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { Pill } from "@/components/admin/shared";
-import { tl, tr, trLabels } from "@/i18n";
+import { tl, trLabels } from "@/i18n";
 import { fmtDT as fmt } from "@/i18n/ws29";
 import { arabicError } from "@/lib/session";
 import { exportXlsx } from "@/lib/export";

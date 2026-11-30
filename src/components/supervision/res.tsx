@@ -15,13 +15,13 @@ import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { askText } from "@/components/confirm";
 import { arabicError } from "@/lib/session";
 import { printReport } from "@/lib/export";
-import { filterRes, internalNote, OFFICIAL_CLAIM, RES_KIND, RES_LOG, RES_STATUS, resMissing, splitList, type Resource, type ResourceDetail, type ResView } from "./res-model";
+import { filterRes, INTERNAL_NOTE, OFFICIAL_CLAIM, RES_KIND, RES_LOG, RES_STATUS, resMissing, splitList, type Resource, type ResourceDetail, type ResView } from "./res-model";
 import { type SvMe, type SvSearch } from "./model";
 import { riyadhDT as riyadhText } from "@/i18n/ws29";
 import { getLang, tl, tr } from "@/i18n";
 import { sv4 as call } from "./pd-api";
 import { useLo } from "./lo";
-import { useT, tr } from "@/i18n";
+import { useT } from "@/i18n";
 import { lc } from "@/i18n/ws19-locale";
 
 type Go = (s: SvSearch, replace?: boolean) => void;
