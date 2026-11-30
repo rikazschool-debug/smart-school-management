@@ -125,3 +125,12 @@
 - [ ] Automatic file-worker scheduling — preserve all existing scheduled jobs; deployment/secret setup requires approval
 - [ ] Remaining E gaps: full change-event coverage (12/39 wired), channel file attachments/output mapping, full server export logo/layout parity; E is not accepted as complete
 - [ ] Real external sending — blocked pending explicit approval; no phase F before report approval
+
+# Schools/branches, academic years, promotion, withdrawal, balance carry-over (brief: docs/schools-years-promotion-withdrawal-brief.md) — test only
+- [ ] 1 Schools screen: schools top / branches bottom, «إدارة الأعوام الدراسية» + «إضافة مدرسة أو فرع», non-educational branches
+- [ ] 2 Group-level academic years (preparing / current / closed per school), year selector on the school dashboard, owner access to all years
+- [ ] 3 Import & promote students (promote / repeat / graduate / exclude, receiving school, idempotent batch, capacity)
+- [ ] 4 Withdrawal action + record + «الانسحاب» tab + filter; remove standalone pay icon
+- [ ] 5 Withdrawn enrollment: finance-only access, educational services blocked server-side
+- [ ] 6 Previous-balance carry-over once, linked to origin year
+- [ ] 7 Full test cycle on two schools + one report (web; app repo separate)
