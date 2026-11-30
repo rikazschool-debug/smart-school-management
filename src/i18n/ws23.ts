@@ -1733,8 +1733,8 @@ registerDict("en", en);
 // ---- helpers (language-aware replacements for Arabic-only constants of lib/comm) ----
 
 /** Object that re-reads its entries on every access, so it follows the language switch. */
-function lazyMap<T extends Record<string, string>>(make: () => T): T {
-  return new Proxy({} as T, {
+function lazyMap(make: () => Record<string, string>): Record<string, string> {
+  return new Proxy({} as Record<string, string>, {
     get: (_t, k) => (make() as Record<string | symbol, string>)[k],
     has: (_t, k) => k in make(),
     ownKeys: () => Reflect.ownKeys(make()),

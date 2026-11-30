@@ -28,7 +28,7 @@ function useSchools(orgId: string | undefined) {
 }
 function scopeText(c: Row, schools: Row[] | undefined) {
   const names = ((c["target_schools"] as string[]) ?? []).map((id) => schools?.find((s) => s["id"] === id)?.["name"]).filter(Boolean);
-  return c["scope"] === "school" ? tr("ws23.circs.7", { p0: names[0] ? `: ${names[0]}` : "" }) : tr("ws23.circs.8", { p0: SCOPE()[c["scope"]], p1: names.length });
+  return c["scope"] === "school" ? tr("ws23.circs.7", { p0: names[0] ? `: ${names[0]}` : "" }) : tr("ws23.circs.8", { p0: SCOPE()[c["scope"]] ?? "", p1: names.length });
 }
 
 // orgWide (hub, opened from the owner home): list and target the whole organization; the last visited school is only a default, never a limit.
@@ -66,7 +66,7 @@ export function CircularsTab({ ctx, focus, onFocus, orgWide = false }: { ctx: Ap
         <Input aria-label={t("ws23.circs.19")} type="date" value={f.to} onChange={(e) => setF({ ...f, to: e.target.value })} />
       </div>
       {list.length > 0 && <div className="flex flex-wrap items-center gap-2"><span className="text-xs text-muted-foreground">{list.length} {t("ws23.circs.20")}</span>
-        <ExportButtons title={t("ws23.circs.21")} school={ctx.schoolName} filters={[f.q && t("ws23.circs.22", { p0: f.q }), f.status && t("ws23.circs.23", { p0: STATUS()[f.status] }), f.scope && t("ws23.circs.24", { p0: SCOPE()[f.scope] }), f.from && t("ws23.circs.25", { p0: f.from }), f.to && t("ws23.circs.26", { p0: f.to })].filter(Boolean) as string[]}
+        <ExportButtons title={t("ws23.circs.21")} school={ctx.schoolName} filters={[f.q && t("ws23.circs.22", { p0: f.q }), f.status && t("ws23.circs.23", { p0: STATUS()[f.status] ?? "" }), f.scope && t("ws23.circs.24", { p0: SCOPE()[f.scope] ?? "" }), f.from && t("ws23.circs.25", { p0: f.from }), f.to && t("ws23.circs.26", { p0: f.to })].filter(Boolean) as string[]}
           headers={[t("ws23.circs.27"), t("ws23.circs.28"), t("ws23.circs.12"), t("ws23.circs.29"), t("ws23.circs.30"), t("ws23.circs.31"), t("ws23.circs.32")]}
           rows={() => list.map((c) => { const r = (c["circular_recipients"] ?? []) as Row[]; return [c["title"], c["publisher_label"] ?? "", STATUS()[c["status"]] ?? c["status"], SCOPE()[c["scope"]] ?? c["scope"], String(c["published_at"] ?? "").slice(0, 10), r.length, r.filter((x) => x["opened_at"]).length]; })} />
       </div>}
