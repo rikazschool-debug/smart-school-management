@@ -1,14 +1,15 @@
 import { useMemo, useState } from "react";
 import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { tr } from "@/i18n/ws18";
 import { cn } from "@/lib/utils";
 import { type Cal, parseDate } from "@/lib/hr-fields";
 
 // Calendar for document dates (ID / passport / licence). Hijri uses Umm al-Qura via Intl; the picked value is
 // written as YYYY-MM-DD in the chosen calendar, exactly like a typed value, so the shared validation stays the source.
-const HM = ["محرم", "صفر", "ربيع الأول", "ربيع الآخر", "جمادى الأولى", "جمادى الآخرة", "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة"];
-const GM = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
-const WD = ["أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"];
+const HM = ["dh.1", "dh.2", "dh.3", "dh.4", "dh.5", "dh.6", "dh.7", "dh.8", "dh.9", "dh.10", "dh.11", "dh.12"];
+const GM = ["dg.1", "dg.2", "dg.3", "dg.4", "dg.5", "dg.6", "dg.7", "dg.8", "dg.9", "dg.10", "dg.11", "dg.12"];
+const WD = ["dw.1", "dw.2", "dw.3", "dw.4", "dw.5", "dw.6", "dw.7"];
 const DAY = 86400000;
 const hfmt = new Intl.DateTimeFormat("en-US-u-ca-islamic-umalqura-nu-latn", { year: "numeric", month: "numeric", day: "numeric", timeZone: "UTC" });
 /** Hijri (Umm al-Qura) parts of a UTC date */
@@ -67,43 +68,43 @@ export function DocDatePicker({ value, cal, disabled, label, onPick }: { value: 
   return (
     <Popover open={open} onOpenChange={openAt}>
       <PopoverTrigger asChild>
-        <button type="button" disabled={disabled} aria-label={`اختيار ${label} من التقويم`} title="اختيار من التقويم"
+        <button type="button" disabled={disabled} aria-label={tr("dp.1", { label })} title={tr("dp.2")}
           className="grid size-10 shrink-0 place-items-center rounded-md border bg-background text-primary transition-colors hover:bg-secondary disabled:pointer-events-none disabled:opacity-50">
           <CalendarDays className="size-4" />
         </button>
       </PopoverTrigger>
       <PopoverContent align="end" className="pointer-events-auto w-72 p-3" dir="rtl">
-        <div role="radiogroup" aria-label="نوع التقويم" className="mb-3 grid grid-cols-2 rounded-lg bg-secondary p-0.5 text-sm">
+        <div role="radiogroup" aria-label={tr("dp.3")} className="mb-3 grid grid-cols-2 rounded-lg bg-secondary p-0.5 text-sm">
           {(["gregorian", "hijri"] as const).map((c) => (
             <button key={c} type="button" role="radio" aria-checked={mode === c} onClick={() => switchMode(c)}
-              className={cn("rounded-md py-1 transition-colors", mode === c ? "bg-background font-semibold text-primary shadow-sm" : "text-muted-foreground")}>{c === "hijri" ? "هجري (أم القرى)" : "ميلادي"}</button>
+              className={cn("rounded-md py-1 transition-colors", mode === c ? "bg-background font-semibold text-primary shadow-sm" : "text-muted-foreground")}>{c === "hijri" ? tr("dp.4") : tr("dp.5")}</button>
           ))}
         </div>
         <div className="mb-2 flex items-center gap-1">
-          <button type="button" aria-label="الشهر السابق" onClick={() => step(-1)} className="grid size-8 place-items-center rounded-md hover:bg-secondary"><ChevronRight className="size-4" /></button>
-          <select aria-label="الشهر" className="h-8 min-w-0 flex-1 rounded-md border bg-background px-1 text-sm" value={view.m} onChange={(e) => setView((v) => ({ ...v, m: +e.target.value }))}>
-            {months.map((n, i) => <option key={n} value={i + 1}>{n}</option>)}
+          <button type="button" aria-label={tr("dp.6")} onClick={() => step(-1)} className="grid size-8 place-items-center rounded-md hover:bg-secondary"><ChevronRight className="size-4 ltr:rotate-180" /></button>
+          <select aria-label={tr("dp.7")} className="h-8 min-w-0 flex-1 rounded-md border bg-background px-1 text-sm" value={view.m} onChange={(e) => setView((v) => ({ ...v, m: +e.target.value }))}>
+            {months.map((n, i) => <option key={n} value={i + 1}>{tr(n)}</option>)}
           </select>
-          <select aria-label="السنة" className="h-8 w-20 rounded-md border bg-background px-1 text-sm" value={view.y} onChange={(e) => setView((v) => ({ ...v, y: +e.target.value }))}>
+          <select aria-label={tr("dp.8")} className="h-8 w-20 rounded-md border bg-background px-1 text-sm" value={view.y} onChange={(e) => setView((v) => ({ ...v, y: +e.target.value }))}>
             {Array.from({ length: years.to - years.from + 1 }, (_, i) => years.from + i).map((y) => <option key={y} value={y}>{y}</option>)}
           </select>
-          <button type="button" aria-label="الشهر التالي" onClick={() => step(1)} className="grid size-8 place-items-center rounded-md hover:bg-secondary"><ChevronLeft className="size-4" /></button>
+          <button type="button" aria-label={tr("dp.9")} onClick={() => step(1)} className="grid size-8 place-items-center rounded-md hover:bg-secondary"><ChevronLeft className="size-4 ltr:rotate-180" /></button>
         </div>
-        <div className="grid grid-cols-7 gap-0.5 text-center" role="grid" aria-label={`${months[view.m - 1]} ${view.y}`}>
-          {WD.map((w) => <span key={w} className="py-1 text-[10px] text-muted-foreground">{w}</span>)}
+        <div className="grid grid-cols-7 gap-0.5 text-center" role="grid" aria-label={`${tr(months[view.m - 1] ?? "")} ${view.y}`}>
+          {WD.map((w) => <span key={w} className="py-1 text-[10px] text-muted-foreground">{tr(w)}</span>)}
           {Array.from({ length: cells.lead }, (_, i) => <span key={`e${i}`} />)}
           {Array.from({ length: cells.len }, (_, i) => {
             const d = i + 1, v = iso(view.y, view.m, d);
             const isSel = sel === v, isToday = today.y === view.y && today.m === view.m && today.d === d;
             const g = mode === "hijri" ? new Date(cells.start + i * DAY) : null;
             return (
-              <button key={d} type="button" aria-pressed={isSel} title={g ? `${g.getUTCDate()} ${GM[g.getUTCMonth()]} ${g.getUTCFullYear()}م` : undefined}
+              <button key={d} type="button" aria-pressed={isSel} title={g ? tr("dp.10", { d: g.getUTCDate(), m: tr(GM[g.getUTCMonth()] ?? ""), y: g.getUTCFullYear() }) : undefined}
                 onClick={() => { onPick(v, mode); setOpen(false); }}
                 className={cn("h-8 rounded-md text-sm tabular-nums transition-colors", isSel ? "bg-primary font-semibold text-primary-foreground" : isToday ? "border border-primary/40 text-primary" : "hover:bg-secondary")}>{d}</button>
             );
           })}
         </div>
-        <p className="mt-2 text-[11px] text-muted-foreground">{mode === "hijri" ? "مرّر على اليوم لرؤية ما يقابله بالميلادي." : "يمكنك أيضًا كتابة التاريخ في الخانة مباشرة."}</p>
+        <p className="mt-2 text-[11px] text-muted-foreground">{mode === "hijri" ? tr("dp.11") : tr("dp.12")}</p>
       </PopoverContent>
     </Popover>
   );
