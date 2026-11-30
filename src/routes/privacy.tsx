@@ -72,7 +72,7 @@ function Privacy() { const t = useT();
 
         <hr className="my-12" />
 
-        <section dir="ltr" lang="en" className="text-left">
+        <section dir="ltr" lang="en" className="text-end">
           <h2 className="mb-3 font-display text-2xl">Privacy Policy (summary in English)</h2>
           <p className="mb-3 text-muted-foreground">Applies to the Rikaz web platform and mobile app. Last updated: 28 November 2026. The Arabic text above is the full policy.</p>
           <ul className="list-disc space-y-2 ps-6 text-muted-foreground">

@@ -361,7 +361,7 @@ function DutyList({ ctx }: { ctx: Ctx }) { const tt = useT(); const t = useT();
       {list.isLoading ? <LoadingState /> : list.error ? <ErrorState message={arabicError(list.error)} /> : !list.data?.length ? <EmptyState title={t("w28.1770")} /> : (
         <div className="overflow-x-auto rounded-xl border bg-card">
           <table className="w-full min-w-[720px] text-sm">
-            <thead className="bg-muted/50 text-right"><tr>{[t("w28.21"), t("w28.343"), t("w28.77"), t("w28.1765"), t("w28.63"), t("w28.1766"), t("w28.1767")].map((h) => <th key={h} className="p-2 font-semibold">{h}</th>)}</tr></thead>
+            <thead className="bg-muted/50 text-start"><tr>{[t("w28.21"), t("w28.343"), t("w28.77"), t("w28.1765"), t("w28.63"), t("w28.1766"), t("w28.1767")].map((h) => <th key={h} className="p-2 font-semibold">{h}</th>)}</tr></thead>
             <tbody>{list.data.map((d) => (
               <tr key={d.id} className="border-t"><td className="p-2">{dayName(d.date)} {d.date}</td><td className="p-2">{d.post}</td><td className="p-2">{hm(d.start_time)}–{hm(d.end_time)}</td>
                 <td className="p-2">{d.user_name}{d.substitute ? t("w28.1769") : ""}{d.conflict ? <span className="block text-xs text-destructive">{d.conflict}</span> : null}</td>
@@ -380,7 +380,7 @@ function DutyList({ ctx }: { ctx: Ctx }) { const tt = useT(); const t = useT();
         <p className="text-xs text-muted-foreground">{t("w28.1781")}</p>
         {!load.data?.length ? <p className="text-sm text-muted-foreground">{t("w28.1782")}</p> : (
           <div className="overflow-x-auto rounded-xl border bg-card"><table className="w-full text-sm">
-            <thead className="bg-muted/50 text-right"><tr>{[t("w28.1765"), t("w28.1764"), t("w28.1775"), t("w28.258"), t("w28.1776"), t("w28.1777")].map((h) => <th key={h} className="p-2">{h}</th>)}</tr></thead>
+            <thead className="bg-muted/50 text-start"><tr>{[t("w28.1765"), t("w28.1764"), t("w28.1775"), t("w28.258"), t("w28.1776"), t("w28.1777")].map((h) => <th key={h} className="p-2">{h}</th>)}</tr></thead>
             <tbody>{load.data.map((l) => <tr key={l.user_id} className="border-t"><td className="p-2">{l.user_name}</td><td className="p-2">{l.duties}</td><td className="p-2">{l.minutes}</td><td className="p-2">{l.done}</td><td className="p-2">{l.not_done}</td><td className="p-2">{l.pending}</td></tr>)}</tbody>
           </table></div>
         )}

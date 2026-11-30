@@ -48,7 +48,7 @@ function OrgSummary({ orgId }: { orgId: string }) { const tt = useT();
       {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} /> : !q.data?.length ? <EmptyState title={tt("w28.1814")} /> : (
         <div className="overflow-x-auto rounded-xl border bg-card">
           <table className="w-full text-sm">
-            <thead className="bg-muted/50 text-right"><tr>{[tt("w28.307"), tt("w28.1815"), tt("w28.1384"), tt("w28.1816"), tt("w28.1817"), tt("w28.1818"), tt("w28.1819"), tt("w28.1820"), tt("w28.1821"), tt("w28.1822")].map((h) => <th key={h} className="p-3 font-semibold">{h}</th>)}</tr></thead>
+            <thead className="bg-muted/50 text-start"><tr>{[tt("w28.307"), tt("w28.1815"), tt("w28.1384"), tt("w28.1816"), tt("w28.1817"), tt("w28.1818"), tt("w28.1819"), tt("w28.1820"), tt("w28.1821"), tt("w28.1822")].map((h) => <th key={h} className="p-3 font-semibold">{h}</th>)}</tr></thead>
             <tbody>{q.data.map((r) => (
               <tr key={r.school_id} className="border-t"><td className="p-3 font-medium">{r.school}</td><td className="p-3">{r.tasks_open}</td><td className="p-3">{r.tasks_overdue}</td><td className="p-3">{r.tasks_done_30d}</td><td className="p-3">{r.requests_open}</td><td className="p-3">{r.requests_closed_30d}</td><td className="p-3">{r.duties_week}</td><td className="p-3">{r.duty_gaps_week}</td><td className="p-3">{r.meetings_upcoming}</td><td className="p-3">{r.decisions_open}</td></tr>
             ))}</tbody>
@@ -100,7 +100,7 @@ function Summary({ school, onPick }: { school: string; onPick: (t: string) => vo
   return (
     <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-5">
       {cards.map(([l, v, t]) => (
-        <button key={l} onClick={() => onPick(t)} className="rounded-xl border bg-card p-4 text-right hover:border-primary">
+        <button key={l} onClick={() => onPick(t)} className="rounded-xl border bg-card p-4 text-start hover:border-primary">
           <p className="text-xs text-muted-foreground">{l}</p>
           <p className="mt-1 text-2xl font-bold">{q.isLoading ? "…" : (v ?? 0)}</p>
         </button>

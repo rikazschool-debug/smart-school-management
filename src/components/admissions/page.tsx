@@ -302,10 +302,10 @@ function AppDetail({ id, back }: { id: string; back: () => void }) { const tt = 
           <li key={e["id"]} className="border-s-2 border-primary/30 ps-3">
             <div className="flex flex-wrap gap-2"><b>{ACTION[e["action"]] ?? e["action"]}</b>
               {e["channel"] && <span>{CHANNEL[e["channel"]]} · {OUTCOME[e["outcome"]]}</span>}
-              {e["after"]?.["status"] && <span>← {STATUS[e["after"]["status"]]}</span>}
-              {e["after"]?.["assignee"] !== undefined && <span>← {e["after"]["assignee"] ?? tt("w28.341")}</span>}
-              {e["after"]?.["school"] && <span>← {e["after"]["school"]}</span>}
-              {e["after"]?.["student"] && <span>← {e["after"]["student"]}</span>}
+              {e["after"]?.["status"] && <span><i className="not-italic ltr:hidden">← </i><i className="not-italic rtl:hidden">→ </i>{STATUS[e["after"]["status"]]}</span>}
+              {e["after"]?.["assignee"] !== undefined && <span><i className="not-italic ltr:hidden">← </i><i className="not-italic rtl:hidden">→ </i>{e["after"]["assignee"] ?? tt("w28.341")}</span>}
+              {e["after"]?.["school"] && <span><i className="not-italic ltr:hidden">← </i><i className="not-italic rtl:hidden">→ </i>{e["after"]["school"]}</span>}
+              {e["after"]?.["student"] && <span><i className="not-italic ltr:hidden">← </i><i className="not-italic rtl:hidden">→ </i>{e["after"]["student"]}</span>}
               {e["after"]?.["next_follow"] && <span>{tt("w28.440")} {e["after"]["next_follow"]}</span>}
               <span className="text-xs text-muted-foreground">{e["actor"] ?? tt("w28.441")} · {fmt(e["at"])}</span></div>
             {e["body"] && <p className="text-muted-foreground">{e["body"]}</p>}

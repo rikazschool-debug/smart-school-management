@@ -57,7 +57,7 @@ export function Donut({ data, center }: { data: { name: string; value: number }[
       </div>
       <ul className="min-w-0 flex-1 space-y-1.5 text-sm">
         {data.map((d, i) => (
-          <li key={d.name} className="flex items-center gap-2"><span className="size-2.5 shrink-0 rounded-full" style={{ background: CHART[i % 5] }} /><span className="min-w-0 flex-1 truncate">{d.name}</span><b className="tabular-nums">{d.value}</b><span className="w-10 text-left text-xs text-muted-foreground">{Math.round((d.value / total) * 100)}%</span></li>
+          <li key={d.name} className="flex items-center gap-2"><span className="size-2.5 shrink-0 rounded-full" style={{ background: CHART[i % 5] }} /><span className="min-w-0 flex-1 truncate">{d.name}</span><b className="tabular-nums">{d.value}</b><span className="w-10 text-end text-xs text-muted-foreground">{Math.round((d.value / total) * 100)}%</span></li>
         ))}
       </ul>
     </div>
