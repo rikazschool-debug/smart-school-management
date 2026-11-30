@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { ChevronLeft, type LucideIcon } from "lucide-react";
 import type { AuTab } from "./page";
+import { tr, useLang } from "@/i18n";
 
 type NavigationTab = { k: AuTab; l: string; i: LucideIcon };
 export type NavigationGroup = { l: string; d: string; i: LucideIcon; tabs: NavigationTab[] };
 
 /** Compact two-level navigation; permissions and route state remain owned by AutomationPage. */
-export function AutomationNav({ groups, tab, onSelect }: { groups: NavigationGroup[]; tab: AuTab; onSelect: (tab: AuTab) => void }) {
+export function AutomationNav({ groups, tab, onSelect }: { groups: NavigationGroup[]; tab: AuTab; onSelect: (tab: AuTab) => void }) { useLang();
   const currentGroupLabel = groups.find((group) => group.tabs.some((item) => item.k === tab))?.l ?? groups[0]?.l ?? "";
   const [openGroup, setOpenGroup] = useState(currentGroupLabel);
 
@@ -16,8 +17,8 @@ export function AutomationNav({ groups, tab, onSelect }: { groups: NavigationGro
   if (!selected) return null;
 
   return (
-    <nav aria-label="أقسام مركز الأتمتة" className="overflow-hidden rounded-2xl border bg-card shadow-sm">
-      <div className="grid grid-cols-2 gap-2 p-2 md:grid-cols-4" aria-label="مجموعات المركز">
+    <nav aria-label={tr("au.navigation.1")} className="overflow-hidden rounded-2xl border bg-card shadow-sm">
+      <div className="grid grid-cols-2 gap-2 p-2 md:grid-cols-4" aria-label={tr("au.navigation.2")}>
         {groups.map((group) => {
           const active = selected.l === group.l;
           const containsCurrent = group.tabs.some((item) => item.k === tab);
@@ -37,7 +38,7 @@ export function AutomationNav({ groups, tab, onSelect }: { groups: NavigationGro
                 <span className="block truncate text-sm font-bold">{group.l}</span>
                 <span className="mt-0.5 block truncate text-[11px] font-normal text-muted-foreground">{group.d}</span>
               </span>
-              <span className={`grid size-5 shrink-0 place-items-center rounded-full text-[10px] font-bold ${containsCurrent ? "bg-primary/15 text-primary" : "bg-muted text-muted-foreground"}`} aria-label={`${group.tabs.length} أقسام`}>
+              <span className={`grid size-5 shrink-0 place-items-center rounded-full text-[10px] font-bold ${containsCurrent ? "bg-primary/15 text-primary" : "bg-muted text-muted-foreground"}`} aria-label={tr("au.navigation.3", { p1: group.tabs.length })}>
                 {group.tabs.length}
               </span>
             </button>
@@ -47,10 +48,10 @@ export function AutomationNav({ groups, tab, onSelect }: { groups: NavigationGro
 
       <div id="automation-group-sections" className="border-t bg-muted/25 p-2.5 sm:p-3">
         <div className="mb-2 flex items-center justify-between gap-3 px-1">
-          <h2 className="truncate text-xs font-bold text-muted-foreground">أقسام {selected.l}</h2>
-          <span className="shrink-0 text-[11px] text-muted-foreground">اختر قسمًا لعرض بياناته</span>
+          <h2 className="truncate text-xs font-bold text-muted-foreground">{tr("au.navigation.4", { p1: selected.l })}</h2>
+          <span className="shrink-0 text-[11px] text-muted-foreground">{tr("au.navigation.5")}</span>
         </div>
-        <div className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap" aria-label={`أقسام ${selected.l}`}>
+        <div className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap" aria-label={tr("au.navigation.4", { p1: selected.l })}>
           {selected.tabs.map((item) => {
             const current = tab === item.k;
             return (
@@ -63,7 +64,7 @@ export function AutomationNav({ groups, tab, onSelect }: { groups: NavigationGro
               >
                 <item.i className="size-4 shrink-0" aria-hidden="true" />
                 <span className="min-w-0 truncate">{item.l}</span>
-                {current && <ChevronLeft className="ms-auto hidden size-3.5 shrink-0 opacity-70 sm:block" aria-hidden="true" />}
+                {current && <ChevronLeft className="ms-auto hidden size-3.5 ltr:rotate-180 shrink-0 opacity-70 sm:block" aria-hidden="true" />}
               </button>
             );
           })}

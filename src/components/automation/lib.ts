@@ -1,5 +1,8 @@
+import { arLoc } from "./lazy";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { tr } from "@/i18n";
+import { lazy } from "./lazy";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type Any = any;
@@ -10,9 +13,9 @@ export async function rpc<T>(fn: string, args: Record<string, unknown>): Promise
   if (r.error) throw r.error;
   return r.data;
 }
-export const fmt = (t?: string | null) => (t ? new Date(t).toLocaleString("ar-SA", { timeZone: "Asia/Riyadh", dateStyle: "short", timeStyle: "short" }) : "—");
-export const fmtDay = (t?: string | null) => (t ? new Date(t).toLocaleDateString("ar-SA", { timeZone: "Asia/Riyadh", month: "short", day: "numeric" }) : "—");
-export const ms = (v?: number | null) => (v == null ? "—" : v >= 60000 ? `${Math.round(v / 60000)} د` : v >= 1000 ? `${(v / 1000).toFixed(1)} ث` : `${v} ms`);
+export const fmt = (t?: string | null) => (t ? new Date(t).toLocaleString(arLoc("ar-SA"), { timeZone: "Asia/Riyadh", dateStyle: "short", timeStyle: "short" }) : "—");
+export const fmtDay = (t?: string | null) => (t ? new Date(t).toLocaleDateString(arLoc("ar-SA"), { timeZone: "Asia/Riyadh", month: "short", day: "numeric" }) : "—");
+export const ms = (v?: number | null) => (v == null ? "—" : v >= 60000 ? tr("au.lib.1", { p1: Math.round(v / 60000) }) : v >= 1000 ? tr("au.lib.2", { p1: (v / 1000).toFixed(1) }) : `${v} ms`);
 
 export type AuMe = { owner: boolean; full: boolean; perms: Record<string, boolean>; separate_approver: boolean; delegations: Any[] };
 /** Caller's automation permissions (server-computed). `enabled` false skips the call (owner/family contexts). */
@@ -32,42 +35,42 @@ export function useOrgSchools(orgId: string) {
   });
 }
 
-export const RULE_ST: Record<string, [string, string, string]> = {
-  draft: ["مسودة", "bg-muted text-muted-foreground", "تُعدَّل بحرية، ولا تعمل."],
-  validated: ["تم التحقق", "bg-secondary text-secondary-foreground", "اجتازت فحص الخادم؛ المحاكاة هي الخطوة التالية."],
-  simulated: ["تمت المحاكاة", "bg-secondary text-secondary-foreground", "جُرّبت على البيانات الحالية دون إرسال؛ جاهزة للإرسال للاعتماد."],
-  pending_review: ["بانتظار المراجعة", "bg-warning/15 text-warning-foreground", "متوسطة أو عالية الخطورة؛ تحتاج مراجعة قبل الاعتماد."],
-  pending_approval: ["بانتظار الاعتماد", "bg-warning/15 text-warning-foreground", "تنتظر معتمدًا مخوّلًا غير منشئها."],
-  needs_changes: ["تحتاج إلى تعديل", "bg-destructive/10 text-destructive", "أُعيدت مع ملاحظات؛ عدّلها ثم أعد التحقق والمحاكاة."],
-  rejected: ["مرفوضة", "bg-destructive/10 text-destructive", "رُفضت مع السبب؛ يمكن تعديلها وإعادة إرسالها."],
-  approved: ["معتمدة", "bg-primary/10 text-primary", "لها إصدار معتمد، ولا تعمل حتى تفعيلها."],
-  paused: ["متوقفة مؤقتًا", "bg-secondary text-secondary-foreground", "سبق تفعيلها ثم أوقفت؛ الإصدار المعتمد محفوظ."],
-  active: ["مفعّلة", "bg-primary/15 text-primary", "الإصدار المعتمد يعمل الآن."],
-  archived: ["مؤرشفة", "bg-muted text-muted-foreground", "متوقفة ومخفية من القوائم؛ سجلات تنفيذها محفوظة."],
-};
-export const RISK: Record<string, [string, string, string]> = {
-  low: ["منخفضة", "bg-primary/10 text-primary", "إشعار داخلي روتيني في مدرسة واحدة: اعتماد مباشر بعد الإرسال."],
-  medium: ["متوسطة", "bg-warning/15 text-warning-foreground", "مهام أو تصعيد أو أولياء أمور أو عدة مدارس: مراجعة ثم اعتماد."],
-  high: ["عالية", "bg-destructive/10 text-destructive", "مالية أو موارد بشرية أو مقيدة أو واسعة: لا يعتمدها ولا يفعّلها إلا مدير النظام."],
-};
-export const JOB_ST: Record<string, [string, string]> = {
-  queued: ["بالانتظار", "bg-secondary text-secondary-foreground"], done: ["منفّذة", "bg-primary/15 text-primary"],
-  cancelled: ["ملغاة", "bg-muted text-muted-foreground"], dead: ["فاشلة — معزولة", "bg-destructive/10 text-destructive"],
-};
-export const SCHED: Record<string, string> = {
-  event: "فوري عند وقوع الحدث", condition: "عند تحقق الشرط", every_5m: "كل 5 دقائق", every_15m: "كل 15 دقيقة", every_30m: "كل 30 دقيقة",
-  hourly: "كل ساعة", daily: "يوميًا", weekly: "أسبوعيًا", monthly: "شهريًا", at: "موعد مخصص", manual: "يدوي", on_change: "فور تغيّر السجلات (خلال دقيقة)",
-};
-export const AUDIT_ACT: Record<string, string> = {
-  save_draft: "حفظ مسودة", approve: "اعتماد إصدار", activate: "تفعيل", deactivate: "إيقاف", run_now: "تشغيل يدوي", retry: "إعادة محاولة",
-  kill_switch: "الإيقاف الطارئ", clone: "نسخ قاعدة", archive: "أرشفة", unarchive: "استرجاع من الأرشيف", restore_version: "استرجاع إصدار سابق", settings: "تعديل الإعدادات",
-  validate: "تحقق", simulate: "محاكاة", submit: "إرسال للاعتماد", review_pass: "اجتياز المراجعة", return: "إعادة للتعديل", reject: "رفض", create: "إنشاء",
-  delegation_create: "منح تفويض", delegation_revoke: "سحب تفويض", policy: "تعديل سياسة الاعتماد", denied: "محاولة وصول مرفوضة", platform_kill: "إيقاف المنصة الطارئ",
-};
-const ERR: [RegExp, string][] = [
-  [/condition no longer true/, "انتهى المسار: لم يعد السجل مطابقًا (مثل إنجاز التكليف)"], [/rule condition false/, "لم يعد شرط القاعدة متحققًا"],
-  [/rule inactive\/changed or killed/, "القاعدة أوقفت أو تغيّر إصدارها أو الإيقاف الطارئ مفعّل"], [/school out of scope/, "الفرع خارج النطاق أو موقوف"],
-  [/event not ready/, "الحدث لم يعد جاهزًا"], [/approval authority lost/, "أُلغي: لم يعد من اعتمد القاعدة أو فعّلها مخوّلًا"],
-];
+export const RULE_ST = lazy<Record<string, [string, string, string]>>(() => ({
+  draft: [tr("au.templates.5"), "bg-muted text-muted-foreground", tr("au.lib.3")],
+  validated: [tr("au.lib.4"), "bg-secondary text-secondary-foreground", tr("au.lib.5")],
+  simulated: [tr("au.lib.6"), "bg-secondary text-secondary-foreground", tr("au.lib.7")],
+  pending_review: [tr("au.lib.8"), "bg-warning/15 text-warning-foreground", tr("au.lib.9")],
+  pending_approval: [tr("au.lib.10"), "bg-warning/15 text-warning-foreground", tr("au.lib.11")],
+  needs_changes: [tr("au.lib.12"), "bg-destructive/10 text-destructive", tr("au.lib.13")],
+  rejected: [tr("au.lib.14"), "bg-destructive/10 text-destructive", tr("au.lib.15")],
+  approved: [tr("au.lib.16"), "bg-primary/10 text-primary", tr("au.lib.17")],
+  paused: [tr("au.lib.18"), "bg-secondary text-secondary-foreground", tr("au.lib.19")],
+  active: [tr("au.sanad_inspection.5"), "bg-primary/15 text-primary", tr("au.lib.20")],
+  archived: [tr("au.lib.21"), "bg-muted text-muted-foreground", tr("au.lib.22")],
+}));
+export const RISK = lazy<Record<string, [string, string, string]>>(() => ({
+  low: [tr("au.d_props.49"), "bg-primary/10 text-primary", tr("au.lib.23")],
+  medium: [tr("au.lib.24"), "bg-warning/15 text-warning-foreground", tr("au.lib.25")],
+  high: [tr("au.d_props.46"), "bg-destructive/10 text-destructive", tr("au.lib.26")],
+}));
+export const JOB_ST = lazy<Record<string, [string, string]>>(() => ({
+  queued: [tr("au.channels_tab.2"), "bg-secondary text-secondary-foreground"], done: [tr("au.page.94"), "bg-primary/15 text-primary"],
+  cancelled: [tr("au.page.103"), "bg-muted text-muted-foreground"], dead: [tr("au.lib.27"), "bg-destructive/10 text-destructive"],
+}));
+export const SCHED = lazy<Record<string, string>>(() => ({
+  event: tr("au.lib.28"), condition: tr("au.templates.26"), every_5m: tr("au.lib.29"), every_15m: tr("au.lib.30"), every_30m: tr("au.lib.31"),
+  hourly: tr("au.templates.28"), daily: tr("au.templates.23"), weekly: tr("au.templates.24"), monthly: tr("au.templates.25"), at: tr("au.lib.32"), manual: tr("au.lib.33"), on_change: tr("au.lib.34"),
+}));
+export const AUDIT_ACT = lazy<Record<string, string>>(() => ({
+  save_draft: tr("au.lib.35"), approve: tr("au.lib.36"), activate: tr("au.d_designer.38"), deactivate: tr("au.d_designer.69"), run_now: tr("au.d_meta.29"), retry: tr("au.lib.37"),
+  kill_switch: tr("au.lib.38"), clone: tr("au.lib.39"), archive: tr("au.templates.110"), unarchive: tr("au.rules.27"), restore_version: tr("au.lib.40"), settings: tr("au.lib.41"),
+  validate: tr("au.d_cond.8"), simulate: tr("au.channels_tab.1"), submit: tr("au.d_designer.68"), review_pass: tr("au.approvals.2"), return: tr("au.approvals.7"), reject: tr("au.approvals.6"), create: tr("au.lib.42"),
+  delegation_create: tr("au.lib.43"), delegation_revoke: tr("au.lib.44"), policy: tr("au.lib.45"), denied: tr("au.lib.46"), platform_kill: tr("au.lib.47"),
+}));
+const ERR = lazy<[RegExp, string][]>(() => ([
+  [/condition no longer true/, tr("au.lib.48")], [/rule condition false/, tr("au.lib.49")],
+  [/rule inactive\/changed or killed/, tr("au.lib.50")], [/school out of scope/, tr("au.lib.51")],
+  [/event not ready/, tr("au.lib.52")], [/approval authority lost/, tr("au.lib.53")],
+]));
 export const jobError = (e?: string | null) => (e ? ERR.find(([r]) => r.test(e))?.[1] ?? e : "—");
-export const DOW = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+export const DOW = lazy(() => ([tr("au.templates.30"), tr("au.templates.31"), tr("au.templates.32"), tr("au.templates.33"), tr("au.templates.34"), tr("au.templates.35"), tr("au.templates.36")]));

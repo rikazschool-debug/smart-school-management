@@ -3,6 +3,7 @@ import { ar } from "./ar";
 import { en } from "./en";
 import { shellEn } from "./shell";
 import { ar19, en19 } from "./ws19";
+import "./ws20";
 
 registerDict("ar", ar);
 registerDict("en", en);
