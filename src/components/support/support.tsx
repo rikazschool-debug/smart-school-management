@@ -22,7 +22,7 @@ import { SupportHoursPanel } from "@/components/support/hours";
 import type { Branch, SupportCaps } from "@/components/support/caps";
 import { TicketFields } from "./ticket-fields";
 import { contactSchema, EMPTY_CONTACT, topicName } from "./ticket-model";
-import { tr } from "@/i18n";
+import { tl, tr } from "@/i18n";
 import { arw, trv } from "@/i18n/ws24";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -80,8 +80,8 @@ export function HoursNote({ orgId }: { orgId: string | null }) {
   if (!s.data) return null;
   return (
     <div className="rounded-xl border bg-card p-3 text-sm">
-      <p>{tr("ws24.support.1125")} <span className="text-muted-foreground">{tr("ws24.support.1126")} {s.data.work_hours}.</span></p>
-      <p className="text-muted-foreground">{s.data.response_note} {tr("ws24.support.1127")}</p>
+      <p>{tr("ws24.support.1125")} <span className="text-muted-foreground">{tr("ws24.support.1126")} {tl(s.data.work_hours)}.</span></p>
+      <p className="text-muted-foreground">{tl(s.data.response_note)} {tr("ws24.support.1127")}</p>
     </div>
   );
 }
