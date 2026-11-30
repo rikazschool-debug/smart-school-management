@@ -1,4 +1,6 @@
 // Visual workflow <-> engine definition. The engine (au_validate / _au_check_def) stays the only authority;
+import { tr } from "@/i18n";
+import { lazy } from "../lazy";
 // this module only converts the drawn graph into the same {when, steps} shape and flags drawing mistakes early.
 
 export type Cond = { all: Cond[] } | { any: Cond[] } | { not: Cond } | { var: string; op: string; value?: unknown };
@@ -16,7 +18,7 @@ export const HANDLES: Record<NodeKind, string[]> = {
   mt_request: ["out"], hr_letter: ["out"], report: ["out"], set: ["out"], wait_until: ["out"],
   if: ["then", "else", "next"], parallel: ["b0", "b1", "b2", "next"], stop: [],
 };
-export const HANDLE_LABEL: Record<string, string> = { then: "إذا تحقق", else: "إذا لم يتحقق", next: "بعد ذلك", b0: "فرع 1", b1: "فرع 2", b2: "فرع 3", out: "" };
+export const HANDLE_LABEL = lazy<Record<string, string>>(() => ({ then: tr("au.d_flow.1"), else: tr("au.d_flow.2"), next: tr("au.d_flow.3"), b0: tr("au.d_flow.4"), b1: tr("au.d_flow.5"), b2: tr("au.d_flow.6"), out: "" }));
 /** Registry action code behind each element (au_actions). */
 export const ACTION_CODE: Partial<Record<NodeKind, string>> = {
   notify: "notify_internal", reminder: "reminder", escalate: "escalate", task: "create_followup_task", review: "request_review",
@@ -52,35 +54,35 @@ function nodeIssues(n: GNode): string[] {
   const title = String(d["title"] ?? "").trim();
   const days = Number(d["due_in_days"] ?? 0);
   switch (n.kind) {
-    case "filter": case "if": if (!condComplete(d["when"] as Cond)) out.push("أكمل الشرط (المتغير والمقارنة والقيمة)"); break;
+    case "filter": case "if": if (!condComplete(d["when"] as Cond)) out.push(tr("au.d_flow.7")); break;
     case "notify": case "reminder":
-      if (title.length < 2) out.push("اكتب عنوان الإشعار");
-      if (!hasGroups(d) && (!Array.isArray(d["recipients"]) || (d["recipients"] as unknown[]).length === 0)) out.push("اختر مستلمًا واحدًا على الأقل");
+      if (title.length < 2) out.push(tr("au.d_flow.8"));
+      if (!hasGroups(d) && (!Array.isArray(d["recipients"]) || (d["recipients"] as unknown[]).length === 0)) out.push(tr("au.d_flow.9"));
       break;
-    case "escalate": if (!d["to"] && !hasGroups(d)) out.push("اختر جهة التصعيد"); if (title.length < 2) out.push("اكتب عنوان التصعيد"); break;
-    case "task": if (!d["assignee"] && !hasGroups(d)) out.push("اختر المكلَّف"); if (title.length < 2) out.push("اكتب عنوان المهمة"); if (!(days >= 1 && days <= 30)) out.push("مدة الإنجاز من 1 إلى 30 يومًا"); break;
+    case "escalate": if (!d["to"] && !hasGroups(d)) out.push(tr("au.d_flow.10")); if (title.length < 2) out.push(tr("au.d_flow.11")); break;
+    case "task": if (!d["assignee"] && !hasGroups(d)) out.push(tr("au.d_flow.12")); if (title.length < 2) out.push(tr("au.d_flow.13")); if (!(days >= 1 && days <= 30)) out.push(tr("au.d_flow.14")); break;
     case "review":
-      if (!d["to"] && !hasGroups(d)) out.push("اختر المراجع"); if (title.length < 2) out.push("اكتب عنوان الطلب");
-      if (String(d["reason"] ?? "").trim().length < 3) out.push("اكتب سبب المراجعة"); if (!(days >= 1 && days <= 30)) out.push("مدة المراجعة من 1 إلى 30 يومًا"); break;
-    case "wait": { if (d["until_var"]) { const o = Number(d["offset_days"] ?? 0); if (!(o >= -90 && o <= 90)) out.push("الإزاحة من -90 إلى 90 يومًا"); break; }
-      const m = Number(d["minutes"] ?? 0); if (!(m >= 5 && m <= 43200)) out.push("مدة الانتظار من 5 دقائق إلى 30 يومًا"); break; }
-    case "wait_until": if (!condComplete(d["when"] as Cond)) out.push("أكمل شرط الانتظار"); break;
+      if (!d["to"] && !hasGroups(d)) out.push(tr("au.d_flow.15")); if (title.length < 2) out.push(tr("au.d_flow.16"));
+      if (String(d["reason"] ?? "").trim().length < 3) out.push(tr("au.d_flow.17")); if (!(days >= 1 && days <= 30)) out.push(tr("au.d_flow.18")); break;
+    case "wait": { if (d["until_var"]) { const o = Number(d["offset_days"] ?? 0); if (!(o >= -90 && o <= 90)) out.push(tr("au.d_flow.19")); break; }
+      const m = Number(d["minutes"] ?? 0); if (!(m >= 5 && m <= 43200)) out.push(tr("au.d_flow.20")); break; }
+    case "wait_until": if (!condComplete(d["when"] as Cond)) out.push(tr("au.d_flow.21")); break;
     case "mt_request":
-      if (String(d["title"] ?? "").trim().length < 3) out.push("اكتب عنوان طلب الصيانة");
-      if (String(d["description"] ?? "").trim().length < 5) out.push("اكتب وصف العطل");
-      if (d["kind"] === "bus") { if (!d["bus"]) out.push("اختر الباص"); }
-      else if (String(d["place"] ?? "").trim().length < 2) out.push("حدد المكان");
-      if (!d["category"]) out.push("اختر تصنيف الصيانة");
+      if (String(d["title"] ?? "").trim().length < 3) out.push(tr("au.d_flow.22"));
+      if (String(d["description"] ?? "").trim().length < 5) out.push(tr("au.d_flow.23"));
+      if (d["kind"] === "bus") { if (!d["bus"]) out.push(tr("au.d_flow.24")); }
+      else if (String(d["place"] ?? "").trim().length < 2) out.push(tr("au.d_flow.25"));
+      if (!d["category"]) out.push(tr("au.d_flow.26"));
       break;
-    case "hr_letter": if (!d["template"]) out.push("اختر قالب الخطاب"); if (String(d["purpose"] ?? "").trim().length < 3) out.push("اكتب الغرض من الخطاب"); break;
+    case "hr_letter": if (!d["template"]) out.push(tr("au.d_flow.27")); if (String(d["purpose"] ?? "").trim().length < 3) out.push(tr("au.d_flow.28")); break;
     case "report":
-      if (String(d["title"] ?? "").trim().length < 3) out.push("اكتب عنوان التقرير");
-      if (!d["source"]) out.push("اختر مصدر التقرير");
-      else if (d["source"] === "doc") { if (String(d["body"] ?? "").trim().length < 10) out.push("أكمل نص المستند"); }
-      else if (d["source"] !== "rep.attendance_week" && !(Array.isArray(d["fields"]) && (d["fields"] as unknown[]).length)) out.push("اختر حقول التقرير");
-      if (!(Array.isArray(d["share"]) && (d["share"] as unknown[]).length)) out.push("اختر من يطّلع على التقرير");
+      if (String(d["title"] ?? "").trim().length < 3) out.push(tr("au.d_flow.29"));
+      if (!d["source"]) out.push(tr("au.d_flow.30"));
+      else if (d["source"] === "doc") { if (String(d["body"] ?? "").trim().length < 10) out.push(tr("au.d_flow.31")); }
+      else if (d["source"] !== "rep.attendance_week" && !(Array.isArray(d["fields"]) && (d["fields"] as unknown[]).length)) out.push(tr("au.d_flow.32"));
+      if (!(Array.isArray(d["share"]) && (d["share"] as unknown[]).length)) out.push(tr("au.d_flow.33"));
       break;
-    case "set": if (!d["field"] || !d["value"]) out.push("اختر الحقل والقيمة"); break;
+    case "set": if (!d["field"] || !d["value"]) out.push(tr("au.d_flow.34")); break;
   }
   return out;
 }
@@ -97,10 +99,10 @@ export function compile(nodes: GNode[], edges: GEdge[]): { def: Def; issues: Iss
     outs.set(k, [...(outs.get(k) ?? []), e]);
     ins.set(e.target, (ins.get(e.target) ?? 0) + 1);
   }
-  for (const [k, list] of outs) if (list.length > 1) issues.push({ node: k.split("|")[0], level: "error", msg: "مخرج واحد مرتبط بأكثر من عنصر — استخدم «فروع متوازية» للتفرع" });
-  for (const [id, n] of ins) if (n > 1) issues.push({ node: id, level: "error", msg: "العنصر له أكثر من مدخل؛ دمج المسارات غير مدعوم" });
+  for (const [k, list] of outs) if (list.length > 1) issues.push({ node: k.split("|")[0], level: "error", msg: tr("au.d_flow.35") });
+  for (const [id, n] of ins) if (n > 1) issues.push({ node: id, level: "error", msg: tr("au.d_flow.36") });
   const triggers = nodes.filter((n) => n.kind === "trigger");
-  if (triggers.length !== 1) issues.push({ level: "error", msg: triggers.length === 0 ? "أضف عنصر البداية" : "مسموح بعنصر بداية واحد فقط" });
+  if (triggers.length !== 1) issues.push({ level: "error", msg: triggers.length === 0 ? tr("au.d_flow.37") : tr("au.d_flow.38") });
   const next = (id: string, h: string) => outs.get(`${id}|${h}`)?.[0]?.target;
   const seen = new Set<string>();
   let count = 0, tooDeep = false;
@@ -109,18 +111,18 @@ export function compile(nodes: GNode[], edges: GEdge[]): { def: Def; issues: Iss
     const steps: Step[] = [];
     let cur = start;
     while (cur) {
-      if (seen.has(cur)) { issues.push({ node: cur, level: "error", msg: "المسار يعود إلى عنصر سابق (حلقة لا نهائية)" }); break; }
+      if (seen.has(cur)) { issues.push({ node: cur, level: "error", msg: tr("au.d_flow.39") }); break; }
       seen.add(cur);
       const n = byId.get(cur);
       if (!n) break;
-      if (n.kind === "trigger") { issues.push({ node: cur, level: "error", msg: "لا يمكن الرجوع إلى البداية" }); break; }
-      if (n.kind === "filter") { issues.push({ node: cur, level: "error", msg: "شرط القاعدة يأتي مباشرة بعد البداية فقط؛ استخدم «إعادة التحقق» داخل المسار" }); cur = next(cur, "out"); continue; }
+      if (n.kind === "trigger") { issues.push({ node: cur, level: "error", msg: tr("au.d_flow.40") }); break; }
+      if (n.kind === "filter") { issues.push({ node: cur, level: "error", msg: tr("au.d_flow.41") }); cur = next(cur, "out"); continue; }
       for (const m of nodeIssues(n)) issues.push({ node: n.id, level: "error", msg: m });
       count++;
       if (n.kind === "if") {
         if (depth + 1 > MAX_DEPTH) tooDeep = true;
         const th = chain(next(n.id, "then"), depth + 1);
-        if (th.length === 0) issues.push({ node: n.id, level: "error", msg: "مسار «إذا تحقق» فارغ" });
+        if (th.length === 0) issues.push({ node: n.id, level: "error", msg: tr("au.d_flow.42") });
         const el = next(n.id, "else") ? chain(next(n.id, "else"), depth + 1) : [];
         steps.push({ type: "if", when: n.data["when"], then: th, ...(el.length ? { else: el } : {}) });
         cur = next(n.id, "next");
@@ -129,7 +131,7 @@ export function compile(nodes: GNode[], edges: GEdge[]): { def: Def; issues: Iss
       if (n.kind === "parallel") {
         if (depth + 1 > MAX_DEPTH) tooDeep = true;
         const br = ["b0", "b1", "b2"].map((h) => next(n.id, h)).filter(Boolean).map((t) => chain(t, depth + 1)).filter((b) => b.length);
-        if (br.length < 2) issues.push({ node: n.id, level: "error", msg: "الفروع المتوازية تحتاج فرعين على الأقل" });
+        if (br.length < 2) issues.push({ node: n.id, level: "error", msg: tr("au.d_flow.43") });
         steps.push({ type: "parallel", branches: br });
         cur = next(n.id, "next");
         continue;
@@ -137,7 +139,7 @@ export function compile(nodes: GNode[], edges: GEdge[]): { def: Def; issues: Iss
       steps.push({ type: n.kind, ...clean(n.data) } as Step);
       if (n.kind === "stop") break;
       cur = next(n.id, "out");
-      if (!cur && n.kind === "wait") issues.push({ node: n.id, level: "warning", msg: "انتظار في نهاية المسار لا أثر له" });
+      if (!cur && n.kind === "wait") issues.push({ node: n.id, level: "warning", msg: tr("au.d_flow.44") });
     }
     return steps;
   };
@@ -148,21 +150,21 @@ export function compile(nodes: GNode[], edges: GEdge[]): { def: Def; issues: Iss
   if (t) {
     seen.add(t.id);
     let first = next(t.id, "out");
-    if (!first) issues.push({ node: t.id, level: "error", msg: "اربط البداية بالخطوة الأولى" });
+    if (!first) issues.push({ node: t.id, level: "error", msg: tr("au.d_flow.45") });
     const f = first ? byId.get(first) : undefined;
     if (f?.kind === "filter") {
       seen.add(f.id);
-      if (!condComplete(f.data["when"] as Cond)) issues.push({ node: f.id, level: "error", msg: "أكمل شرط القاعدة" });
+      if (!condComplete(f.data["when"] as Cond)) issues.push({ node: f.id, level: "error", msg: tr("au.d_flow.46") });
       else when = f.data["when"] as Cond;
       first = next(f.id, "out");
     }
     steps = chain(first, 0);
-    if (steps.length === 0 && first === undefined && f) issues.push({ node: f.id, level: "error", msg: "أضف إجراءً بعد الشرط" });
+    if (steps.length === 0 && first === undefined && f) issues.push({ node: f.id, level: "error", msg: tr("au.d_flow.47") });
   }
-  for (const n of nodes) if (!seen.has(n.id)) issues.push({ node: n.id, level: "error", msg: "عنصر غير مرتبط بالمسار" });
-  if (count > MAX_STEPS) issues.push({ level: "error", msg: `عدد الخطوات ${count} يتجاوز الحد (${MAX_STEPS})` });
-  if (tooDeep) issues.push({ level: "error", msg: `التداخل يتجاوز ${MAX_DEPTH} مستويات` });
-  if (when && condLeaves(when) > 20) issues.push({ level: "error", msg: "الشروط تتجاوز 20 شرطًا" });
+  for (const n of nodes) if (!seen.has(n.id)) issues.push({ node: n.id, level: "error", msg: tr("au.d_flow.48") });
+  if (count > MAX_STEPS) issues.push({ level: "error", msg: tr("au.d_flow.49", { count, MAX_STEPS }) });
+  if (tooDeep) issues.push({ level: "error", msg: tr("au.d_flow.50", { MAX_DEPTH }) });
+  if (when && condLeaves(when) > 20) issues.push({ level: "error", msg: tr("au.d_flow.51") });
   return { def: { ...(when ? { when } : {}), steps }, issues, count };
 }
 
