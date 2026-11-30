@@ -51,7 +51,7 @@ import { NAV_DESC, PageMetaProvider, pickNavKey, type PageMeta } from "@/lib/pag
 import { PageHeader } from "@/components/states";
 import { usesSchoolAppearance } from "@/lib/workspace-appearance";
 import { PrefToggles } from "@/components/pref-toggles";
-import { isRtlLang, useLang, useT } from "@/i18n";
+import { isRtlLang, tl, useLang, useT } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app")({
   head: () => ({ meta: [{ title: "لوحة ركاز — إدارة المدرسة" }, { name: "description", content: "إدارة شؤون المدرسة وأقسامها في منصة ركاز." }, { property: "og:title", content: "لوحة ركاز — إدارة المدرسة" }, { property: "og:description", content: "إدارة شؤون المدرسة وأقسامها في منصة ركاز." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
@@ -125,6 +125,8 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   hub_circulars: { to: "/app/hub", tab: "circulars", label: "التعاميم", icon: Megaphone },
   reports: { to: "/app/reports", label: "منشئ التقارير", icon: FileBarChart },
 };
+
+for (const e of Object.values(NAV)) { const raw = e.label; Object.defineProperty(e, "label", { get: () => tl(raw), enumerable: true }); }
 
 /** Procurement sub-sections shown under its menu entry (the page re-checks each tab). */
 const PC_SUB = [["summary", "الملخص"], ["needs", "طلبات الاحتياج"], ["custodies", "العهد"], ["expenses", "تسجيل المشتريات"], ["invoices", "الفواتير المسجلة"], ["requests", "الطلبات"], ["reports", "التقارير"], ["archive", "الأرشيف"], ["settings", "الإعدادات"]] as const;
@@ -221,7 +223,7 @@ function Shell() {
     const k = `rikaz-login-toast:${user.id}`;
     if (sessionStorage.getItem(k)) return;
     sessionStorage.setItem(k, "1");
-    toast.success("تم تسجيل الدخول", { description: active.schoolName });
+    toast.success(tl("تم تسجيل الدخول"), { description: active.schoolName });
   }, [active, user.id]);
   const [headers, setHeaders] = useState(0);
   const register = useCallback(() => { setHeaders((n) => n + 1); return () => setHeaders((n) => n - 1); }, []);
@@ -287,16 +289,16 @@ function Shell() {
   };
   const activeGroup = groups.find((g) => g.keys.some(navActive))?.label ?? null;
   const curKey = pickNavKey(cleanPath, navEntries, supTab ?? null);
-  const navLabel = (k: NavKey) => k === "home" && schoolAppearance ? "الرئيسية" : k === "schedule" ? scheduleLabel(active.role) : k === "teachers" ? teachersLabel(active.role) : k === "support" && ops.cs ? "خدمة العملاء" : NAV[k].label;
-  const curGroup = curKey ? groups.find((g) => g.keys.includes(curKey))?.label ?? (owner && section ? OWNER_SECTION_LABELS[section] : null) : null;
+  const navLabel = (k: NavKey) => k === "home" && schoolAppearance ? tl("الرئيسية") : k === "schedule" ? scheduleLabel(active.role) : k === "teachers" ? teachersLabel(active.role) : k === "support" && ops.cs ? tl("خدمة العملاء") : NAV[k].label;
+  const curGroup = curKey ? tl(groups.find((g) => g.keys.includes(curKey))?.label ?? "") || (owner && section ? OWNER_SECTION_LABELS[section] : null) : null;
   const meta: PageMeta = { group: curGroup, label: curKey ? navLabel(curKey) : null, desc: curKey ? NAV_DESC[curKey] ?? null : null, exact: !!curKey && cleanPath === NAV[curKey].to, register, ...(schoolAppearance ? { appearance: "school" as const, visible: nav } : {}) };
   const initial = (user.email ?? "?").trim().charAt(0).toUpperCase();
   const sidebar = (
-    <nav aria-label="القائمة الرئيسية" className="flex h-full flex-col">
+    <nav aria-label={tl("القائمة الرئيسية")} className="flex h-full flex-col">
       <div className="flex items-center gap-3 px-5 py-5">
         {groupView && myAvatar.data ? <img src={myAvatar.data} alt={active.orgName} className="size-10 shrink-0 rounded-xl border bg-card object-contain" /> : <SchoolLogo schoolId={groupView ? null : active.schoolId} className="size-10 shrink-0 rounded-xl border" fallback={<RikazLogo className="size-10" />} />}
         <div className="min-w-0">
-          <p className="font-display text-xl leading-none text-foreground">ركاز {!schoolAppearance && <span className="text-sm font-normal text-muted-foreground">| مدارس تُدار بذكاء</span>}</p>
+          <p className="font-display text-xl leading-none text-foreground">{tl("ركاز")} {!schoolAppearance && <span className="text-sm font-normal text-muted-foreground">| {tl("مدارس تُدار بذكاء")}</span>}</p>
           <ExportBrandSync name={(groupView ? active.orgName : active.schoolName) ?? ""} schoolId={groupView ? null : active.schoolId} groupLogo={groupView ? myAvatar.data ?? null : null} /><p data-school-name className="mt-1 truncate text-xs text-muted-foreground">{groupView ? active.orgName : active.schoolName}</p>
         </div>
       </div>
@@ -318,66 +320,66 @@ function Shell() {
                     onClick={() => setOpen(false)}
                     className="group relative flex min-h-10 items-center gap-3 rounded-md px-3 text-sm text-sidebar-foreground transition-colors hover:bg-sidebar-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring data-[status=active]:bg-sidebar-accent data-[status=active]:font-semibold data-[status=active]:text-sidebar-primary"
                   >
-                    <span aria-hidden data-workspace-nav-marker className="absolute inset-y-2 right-0 w-1 rounded-l-full bg-sidebar-primary opacity-0 group-data-[status=active]:opacity-100" />
+                    <span aria-hidden data-workspace-nav-marker className="absolute inset-y-2 end-0 w-1 rounded-s-full bg-sidebar-primary opacity-0 group-data-[status=active]:opacity-100" />
                     <n.icon className="size-[18px] shrink-0 opacity-80 group-data-[status=active]:opacity-100" /> <span className="min-w-0 whitespace-normal py-2 leading-5">{navLabel(k)}</span>
                     <SectionBadge n={secCount(k)} label={n.label} />
                   </Link>;
                 const submenu = <>
-                  {k === "collaboration" && <div className="mr-6 mt-0.5 space-y-0.5 border-r border-sidebar-border pr-2">{([["community", "المجتمع المهني"], ["library", "المكتبة الرقمية"]] as const).map(([t, label]) => <Link key={t} to="/app/collaboration" search={{ tab: t }} activeOptions={{ includeSearch: true }} onClick={() => setOpen(false)} className={SUB_CLS}>{label}</Link>)}</div>}
-                  {k === "finance" && <div className="mr-4 mt-0.5"><SfNav current={path.startsWith("/app/finance") ? ((sfView || "dashboard") as SfView) : null} onPick={() => setOpen(false)} itemCls={SUB_CLS} owner={owner} /></div>}
+                  {k === "collaboration" && <div className="me-6 mt-0.5 space-y-0.5 border-e border-sidebar-border pe-2">{([["community", "المجتمع المهني"], ["library", "المكتبة الرقمية"]] as const).map(([t, label]) => <Link key={t} to="/app/collaboration" search={{ tab: t }} activeOptions={{ includeSearch: true }} onClick={() => setOpen(false)} className={SUB_CLS}>{tl(label)}</Link>)}</div>}
+                  {k === "finance" && <div className="me-4 mt-0.5"><SfNav current={path.startsWith("/app/finance") ? ((sfView || "dashboard") as SfView) : null} onPick={() => setOpen(false)} itemCls={SUB_CLS} owner={owner} /></div>}
                   {k === "procurement" && (
-                    <div className="mr-6 mt-0.5 space-y-0.5 border-r border-sidebar-border pr-2">
+                    <div className="me-6 mt-0.5 space-y-0.5 border-e border-sidebar-border pe-2">
                       {PC_SUB.filter(([t]) => (pcNeedsOnly ? t === "needs" : t !== "settings" || owner || pc.data?.caps.settings === "org")).map(([t, label]) => (
                         <Link key={t} to="/app/procurement" search={{ tab: t }} activeOptions={{ includeSearch: true }} onClick={() => setOpen(false)}
-                          className="flex min-h-8 items-center rounded-md px-3 text-[13px] text-sidebar-foreground/80 hover:bg-sidebar-accent data-[status=active]:bg-sidebar-accent data-[status=active]:font-semibold data-[status=active]:text-sidebar-primary">{label}</Link>
+                          className="flex min-h-8 items-center rounded-md px-3 text-[13px] text-sidebar-foreground/80 hover:bg-sidebar-accent data-[status=active]:bg-sidebar-accent data-[status=active]:font-semibold data-[status=active]:text-sidebar-primary">{tl(label)}</Link>
                       ))}
                     </div>
                   )}
                   {k === "evaluation" && evStaff && (
-                    <div className="mr-6 mt-0.5 space-y-0.5 border-r border-sidebar-border pr-2">
+                    <div className="me-6 mt-0.5 space-y-0.5 border-e border-sidebar-border pe-2">
                       {EV_SUB.filter(([t]) => evCan(t)).map(([t, label]) => t === "visits" ? (
-                        <Link key={t} to="/app/visits" onClick={() => setOpen(false)} className={SUB_CLS}>{label}</Link>
+                        <Link key={t} to="/app/visits" onClick={() => setOpen(false)} className={SUB_CLS}>{tl(label)}</Link>
                       ) : (
                         <Link key={t} to="/app/evaluation" search={{ tab: t }} onClick={() => setOpen(false)}
-                          activeOptions={{ includeSearch: true }} className={SUB_CLS + (path.startsWith("/app/evaluation") && evTab === t ? " bg-sidebar-accent font-semibold text-sidebar-primary" : "")}>{label}</Link>
+                          activeOptions={{ includeSearch: true }} className={SUB_CLS + (path.startsWith("/app/evaluation") && evTab === t ? " bg-sidebar-accent font-semibold text-sidebar-primary" : "")}>{tl(label)}</Link>
                       ))}
                     </div>
                   )}
                   {k === "support" && inSupport && !platformHelp && (active.role === "platform_admin" || sCaps.data) && (
-                    <div className="mr-6 mt-0.5 space-y-0.5 border-r border-sidebar-border pr-2">
+                    <div className="me-6 mt-0.5 space-y-0.5 border-e border-sidebar-border pe-2">
                       {[...supportTabs(active.role, (sCaps.data?.view.length ?? 0) > 0), ...(waOk.data === true ? (["whatsapp"] as const) : []), ...(active.role === "platform_admin" || sCaps.data?.settings ? (["settings"] as const) : [])].map((t, i) => (
                         <Link key={t} to="/app/support" search={{ tab: t }} activeOptions={{ includeSearch: true }} onClick={() => setOpen(false)} className={SUB_CLS + (supTab === t || (!supTab && i === 0) ? " bg-sidebar-accent font-semibold text-sidebar-primary" : "")}>
-                          {t === "settings" ? "الإعدادات والتصنيفات" : SUPPORT_TAB_LABELS[t]}
+                          {t === "settings" ? tl("الإعدادات والتصنيفات") : SUPPORT_TAB_LABELS[t]}
                         </Link>
                       ))}
                     </div>
                   )}
                   {k === "calls" && (
-                    <div className="mr-6 mt-0.5 space-y-0.5 border-r border-sidebar-border pr-2">
+                    <div className="me-6 mt-0.5 space-y-0.5 border-e border-sidebar-border pe-2">
                       {mqSecs.map((t, i) => (
                         <Link key={t} to="/app/calls" search={{ mq: t }} onClick={() => setOpen(false)} className={SUB_CLS + (mqTab === t || (!mqTab && i === 0) ? " bg-sidebar-accent font-semibold text-sidebar-primary" : "")}>{MQ_LABEL[t]}</Link>
                       ))}
                     </div>
                   )}
                   {k === "classrooms" && path.startsWith("/app/classrooms/section/") && (
-                    <div className="mr-6 mt-0.5 space-y-0.5 border-r border-sidebar-border pr-2">
+                    <div className="me-6 mt-0.5 space-y-0.5 border-e border-sidebar-border pe-2">
                       {roomTabsForRole(active.role).map((t) => (
-                        <Link key={t} to="/app/classrooms/section/$id" params={{ id: path.split("/")[4] ?? "" }} search={{ tab: t }} activeOptions={{ includeSearch: true }} onClick={() => setOpen(false)} className={SUB_CLS}>{ROOM_TABS.find(([x]) => x === t)![1]}</Link>
+                        <Link key={t} to="/app/classrooms/section/$id" params={{ id: path.split("/")[4] ?? "" }} search={{ tab: t }} activeOptions={{ includeSearch: true }} onClick={() => setOpen(false)} className={SUB_CLS}>{tl(ROOM_TABS.find(([x]) => x === t)![1])}</Link>
                       ))}
                     </div>
                   )}
                   {k === "events" && !["guardian", "student"].includes(active.role) && (
                     <div className="space-y-0.5">
                       {EVT_SUB.filter(([t]) => t === "summary" || !pcRole || ["principal", "vice_principal"].includes(active.role) || hasEvents(evt.data)).map(([t, label]) => (
-                        <Link key={t} to="/app/events" search={{ tab: t }} activeOptions={{ includeSearch: true }} onClick={() => setOpen(false)} className="flex min-h-10 items-center gap-3 rounded-md px-3 text-sm text-sidebar-foreground transition-colors hover:bg-sidebar-accent data-[status=active]:bg-sidebar-accent data-[status=active]:font-semibold data-[status=active]:text-sidebar-primary">{label}</Link>
+                        <Link key={t} to="/app/events" search={{ tab: t }} activeOptions={{ includeSearch: true }} onClick={() => setOpen(false)} className="flex min-h-10 items-center gap-3 rounded-md px-3 text-sm text-sidebar-foreground transition-colors hover:bg-sidebar-accent data-[status=active]:bg-sidebar-accent data-[status=active]:font-semibold data-[status=active]:text-sidebar-primary">{tl(label)}</Link>
                       ))}
                     </div>
                   )}
                   {k === "admissions" && (
-                    <div className="mr-6 mt-0.5 space-y-0.5 border-r border-sidebar-border pr-2">
+                    <div className="me-6 mt-0.5 space-y-0.5 border-e border-sidebar-border pe-2">
                       {AD_SUB.filter(([t]) => t !== "settings" || owner || !!ad.data?.org_level || !!ad.data?.caps?.settings.length).map(([t, label]) => (
                         <Link key={t} to="/app/admissions" search={{ tab: t }} activeOptions={{ includeSearch: true }} onClick={() => setOpen(false)}
-                          className="flex min-h-8 items-center rounded-md px-3 text-[13px] text-sidebar-foreground/80 hover:bg-sidebar-accent data-[status=active]:bg-sidebar-accent data-[status=active]:font-semibold data-[status=active]:text-sidebar-primary">{label}</Link>
+                          className="flex min-h-8 items-center rounded-md px-3 text-[13px] text-sidebar-foreground/80 hover:bg-sidebar-accent data-[status=active]:bg-sidebar-accent data-[status=active]:font-semibold data-[status=active]:text-sidebar-primary">{tl(label)}</Link>
                       ))}
                     </div>
                   )}
@@ -390,14 +392,14 @@ function Shell() {
             </div>;
           // a group holding one entry of the same name, «الرئيسية» and alerts show their links directly (no second fold)
           const flat = familyAppearance || !g.label || g.label === "التنبيهات والدعم" || g.label === "الرئيسية";
-          return !flat ? <NavigationSection key={g.label} label={g.label} active={g.keys.some(navActive)} open={(openGroup ?? activeGroup) === g.label} onOpenChange={(v) => setOpenGroup(v ? g.label : "")} routeKey={path + supTab} badge={<SectionBadge n={g.keys.reduce((a, k) => a + secCount(k), 0)} label={g.label} />}>{content}</NavigationSection> : <div key={g.label}>{content}</div>;
+          return !flat ? <NavigationSection key={g.label} label={tl(g.label)} active={g.keys.some(navActive)} open={(openGroup ?? activeGroup) === g.label} onOpenChange={(v) => setOpenGroup(v ? g.label : "")} routeKey={path + supTab} badge={<SectionBadge n={g.keys.reduce((a, k) => a + secCount(k), 0)} label={tl(g.label)} />}>{content}</NavigationSection> : <div key={g.label}>{content}</div>;
         })}
       </div>
       <div className="border-t border-sidebar-border p-3">
         <div className={`flex items-center gap-3 rounded-lg px-2 py-2${schoolAppearance ? " bg-secondary text-secondary-foreground" : ""}`}>
           {myAvatar.data ? <img src={myAvatar.data} alt="" className="size-9 shrink-0 rounded-full border bg-card object-cover" /> : <span className="grid size-9 shrink-0 place-items-center rounded-full bg-secondary text-sm font-bold text-secondary-foreground">{initial}</span>}
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold">{ops.title === "عملي" ? "متعدد الأدوار" : ops.title ?? ROLE_LABELS[active.role]}</p>
+            <p className="truncate text-sm font-semibold">{ops.title === "عملي" ? tl("متعدد الأدوار") : tl(ops.title ?? "") || ROLE_LABELS[active.role]}</p>
             <p className="truncate text-xs text-muted-foreground" dir="ltr">{user.email}</p>
           </div>
           <Button variant="ghost" size="icon" onClick={signOut} aria-label={t("header.signOut")} title={t("header.signOut")}><LogOut className="size-4" /></Button>
@@ -448,7 +450,7 @@ function Shell() {
             >
               {contexts.map((c) => (
                 <option key={c.key} value={c.key}>
-                  {opsOnly && c.schoolId === active.schoolId && c.role === active.role ? (ops.title === "عملي" ? "متعدد الأدوار" : ops.title) : ROLE_LABELS[c.role]} · {c.schoolName}
+                  {opsOnly && c.schoolId === active.schoolId && c.role === active.role ? (ops.title === "عملي" ? tl("متعدد الأدوار") : tl(ops.title ?? "")) : ROLE_LABELS[c.role]} · {c.schoolName}
                 </option>
               ))}
             </select>}
@@ -500,11 +502,11 @@ function Onboarding({ onSignOut }: { onSignOut: () => void }) {
   if (paused) return (
     <div className="flex min-h-screen items-center justify-center p-6">
       <div className="w-full max-w-lg space-y-4 rounded-2xl border bg-card p-8 shadow-sm">
-        <h1 className="font-display text-2xl">وصولك موقوف حاليًا</h1>
-        <p className="text-sm text-muted-foreground">أوقفت إدارة المؤسسة وصول حسابك. سجلك في المدرسة لم يتغير. تواصل مع الإدارة لإعادة الوصول، ثم اضغط «تحديث».</p>
+        <h1 className="font-display text-2xl">{tl("وصولك موقوف حاليًا")}</h1>
+        <p className="text-sm text-muted-foreground">{tl("أوقفت إدارة المؤسسة وصول حسابك. سجلك في المدرسة لم يتغير. تواصل مع الإدارة لإعادة الوصول، ثم اضغط «تحديث».")}</p>
         <div className="flex gap-2">
-          <Button type="button" variant="outline" onClick={refresh}>تحديث</Button>
-          <Button type="button" variant="ghost" onClick={onSignOut}>خروج</Button>
+          <Button type="button" variant="outline" onClick={refresh}>{tl("تحديث")}</Button>
+          <Button type="button" variant="ghost" onClick={onSignOut}>{tl("خروج")}</Button>
         </div>
       </div>
     </div>
@@ -512,11 +514,11 @@ function Onboarding({ onSignOut }: { onSignOut: () => void }) {
   if (pending) return (
     <div className="flex min-h-screen items-center justify-center p-6">
       <div className="w-full max-w-lg space-y-4 rounded-2xl border bg-card p-8 shadow-sm">
-        <h1 className="font-display text-2xl">حسابك بانتظار استكمال الربط</h1>
-        <p className="text-sm text-muted-foreground">دخلت بنجاح، لكن حسابك غير مرتبط بعد بسجلك في المدرسة. تواصل مع إدارة المدرسة لاستكمال الربط، ثم اضغط «تحديث».</p>
+        <h1 className="font-display text-2xl">{tl("حسابك بانتظار استكمال الربط")}</h1>
+        <p className="text-sm text-muted-foreground">{tl("دخلت بنجاح، لكن حسابك غير مرتبط بعد بسجلك في المدرسة. تواصل مع إدارة المدرسة لاستكمال الربط، ثم اضغط «تحديث».")}</p>
         <div className="flex gap-2">
-          <Button type="button" variant="outline" onClick={refresh}>تحديث</Button>
-          <Button type="button" variant="ghost" onClick={onSignOut}>خروج</Button>
+          <Button type="button" variant="outline" onClick={refresh}>{tl("تحديث")}</Button>
+          <Button type="button" variant="ghost" onClick={onSignOut}>{tl("خروج")}</Button>
         </div>
       </div>
     </div>
@@ -525,9 +527,9 @@ function Onboarding({ onSignOut }: { onSignOut: () => void }) {
     <div className="flex min-h-screen items-center justify-center p-6">
       <div className="w-full max-w-lg space-y-6 rounded-2xl border bg-card p-8 shadow-sm">
         <div>
-          <h1 className="font-display text-2xl">مرحبًا بك في ركاز</h1>
+          <h1 className="font-display text-2xl">{tl("مرحبًا بك في ركاز")}</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            لا توجد لك عضوية بعد. إن كانت مدرستك قد دعتك، اطلب منهم التأكد من بريدك ثم حدّث الصفحة. أو سجّل مؤسستك الآن لتصبح مالكها.
+            {tl("لا توجد لك عضوية بعد. إن كانت مدرستك قد دعتك، اطلب منهم التأكد من بريدك ثم حدّث الصفحة. أو سجّل مؤسستك الآن لتصبح مالكها.")}
           </p>
         </div>
         <form
@@ -539,23 +541,23 @@ function Onboarding({ onSignOut }: { onSignOut: () => void }) {
             const { error } = await supabase.rpc("create_organization", { _org_name: org, _school_name: school });
             setBusy(false);
             if (error) return void setErr(arabicError(error));
-            toast.success("تم إنشاء المؤسسة والمدرسة");
+            toast.success(tl("تم إنشاء المؤسسة والمدرسة"));
             refresh();
           }}
         >
           <div className="space-y-1.5">
-            <Label htmlFor="org">اسم المؤسسة أو المجموعة التعليمية</Label>
+            <Label htmlFor="org">{tl("اسم المؤسسة أو المجموعة التعليمية")}</Label>
             <Input id="org" value={org} onChange={(e) => setOrg(e.target.value)} required />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="school">اسم أول مدرسة أو فرع</Label>
+            <Label htmlFor="school">{tl("اسم أول مدرسة أو فرع")}</Label>
             <Input id="school" value={school} onChange={(e) => setSchool(e.target.value)} required />
           </div>
           {err && <ErrorState message={err} />}
           <div className="flex gap-2">
-            <Button disabled={busy}>{busy ? "جارٍ…" : "تسجيل المؤسسة"}</Button>
-            <Button type="button" variant="outline" onClick={refresh}>تحديث</Button>
-            <Button type="button" variant="ghost" onClick={onSignOut}>خروج</Button>
+            <Button disabled={busy}>{busy ? tl("جارٍ…") : tl("تسجيل المؤسسة")}</Button>
+            <Button type="button" variant="outline" onClick={refresh}>{tl("تحديث")}</Button>
+            <Button type="button" variant="ghost" onClick={onSignOut}>{tl("خروج")}</Button>
           </div>
         </form>
       </div>

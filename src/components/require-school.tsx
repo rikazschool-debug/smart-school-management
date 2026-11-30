@@ -1,3 +1,4 @@
+import { tl } from "@/i18n";
 import type { ReactNode } from "react";
 import { useSession, type AppContext } from "@/lib/session";
 import { NAV_BY_ROLE, type NavKey, type SchoolPerms } from "@/lib/roles";
@@ -13,7 +14,7 @@ export function RequireSchool({ nav, extra, peopleRead = false, children }: { na
   if (!active) return <ForbiddenState />;
   const byRole = NAV_BY_ROLE[active.role].includes(nav);
   if (!byRole) {
-    if (!active.schoolId) return <EmptyState title="اختر مدرسة من شريط السياق أولًا" />;
+    if (!active.schoolId) return <EmptyState title={tl("اختر مدرسة من شريط السياق أولًا")} />;
     if (peopleRead && read.isLoading) return <LoadingState />;
     if (!(peopleRead && read.data === true)) {
       if (!extra) return <ForbiddenState />;
@@ -21,6 +22,6 @@ export function RequireSchool({ nav, extra, peopleRead = false, children }: { na
       if (!extra(perms)) return <ForbiddenState />;
     }
   }
-  if (!active.schoolId) return <EmptyState title="اختر مدرسة من شريط السياق أولًا" />;
+  if (!active.schoolId) return <EmptyState title={tl("اختر مدرسة من شريط السياق أولًا")} />;
   return <>{children(active as AppContext & { schoolId: string })}</>;
 }

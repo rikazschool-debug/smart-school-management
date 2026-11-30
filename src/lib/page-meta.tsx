@@ -1,3 +1,4 @@
+import { trLabels } from "@/i18n";
 import { createContext, useContext, useLayoutEffect, useEffect } from "react";
 import type { NavKey } from "@/lib/roles";
 
@@ -27,7 +28,7 @@ export function pickNavKey(path: string, entries: { key: NavKey; to: string; tab
 }
 
 /** Short purpose line for pages that do not supply their own description. */
-export const NAV_DESC: Partial<Record<NavKey, string>> = {
+export const NAV_DESC: Partial<Record<NavKey, string>> = trLabels({
   collaboration: "مساحة مهنية للكادر لتبادل الخبرات ومواد المكتبة الرقمية.",
   family_requests: "طلبات أولياء الأمور المقدَّمة للمدرسة ومتابعة حالتها والرد عليها.",
   signup_requests: "طلبات الانضمام إلى المنصة ومراجعتها واتخاذ القرار بشأنها.",
@@ -60,4 +61,4 @@ export const NAV_DESC: Partial<Record<NavKey, string>> = {
   permissions: "أدوار المستخدمين وصلاحياتهم في كل قسم.",
   operations: "بوابة النقل المدرسي وصيانة المركبات.",
   transport: "سجلات المركبات الأساسية.",
-};
+});

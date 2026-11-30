@@ -1,3 +1,4 @@
+import { isRtlLang, tl } from "@/i18n";
 import { useEffect, useState } from "react";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { Input } from "@/components/ui/input";
@@ -26,9 +27,9 @@ export function ConfirmHost() {
   const blocked = !!req?.input?.required && text.trim().length < 3;
   return (
     <AlertDialog open={!!req} onOpenChange={(o) => { if (!o) close(req?.input ? null : false); }}>
-      <AlertDialogContent dir="rtl" className="max-w-[calc(100vw-2rem)] sm:max-w-md">
+      <AlertDialogContent dir={isRtlLang() ? "rtl" : "ltr"} className="max-w-[calc(100vw-2rem)] sm:max-w-md">
         <AlertDialogHeader className="text-start sm:text-start">
-          <AlertDialogTitle>{req?.input ? "مطلوب توضيح" : "تأكيد الإجراء"}</AlertDialogTitle>
+          <AlertDialogTitle>{req?.input ? tl("مطلوب توضيح") : tl("تأكيد الإجراء")}</AlertDialogTitle>
           <AlertDialogDescription className="whitespace-pre-line">{req?.message}</AlertDialogDescription>
         </AlertDialogHeader>
         {req?.input && (
@@ -36,13 +37,13 @@ export function ConfirmHost() {
             {req.input.long
               ? <textarea autoFocus aria-label={req.input.label} className="min-h-24 w-full rounded-md border bg-background p-2 text-sm" value={text} onChange={(e) => setText(e.target.value)} maxLength={2000} />
               : <Input autoFocus aria-label={req.input.label} value={text} onChange={(e) => setText(e.target.value)} maxLength={500} />}
-            {req.input.required && <p className="text-xs text-muted-foreground">ثلاثة أحرف على الأقل.</p>}
+            {req.input.required && <p className="text-xs text-muted-foreground">{tl("ثلاثة أحرف على الأقل.")}</p>}
           </div>
         )}
         <AlertDialogFooter className="gap-2 sm:gap-2">
-          <AlertDialogCancel className="min-h-10" onClick={() => close(req?.input ? null : false)}>إلغاء</AlertDialogCancel>
+          <AlertDialogCancel className="min-h-10" onClick={() => close(req?.input ? null : false)}>{tl("إلغاء")}</AlertDialogCancel>
           <AlertDialogAction className={buttonVariants({ variant: req?.destructive ? "destructive" : "default", className: "min-h-10" })} disabled={blocked}
-            onClick={(e) => { if (blocked) { e.preventDefault(); return; } close(req?.input ? text.trim() : true); }}>{req?.ok ?? "تأكيد"}</AlertDialogAction>
+            onClick={(e) => { if (blocked) { e.preventDefault(); return; } close(req?.input ? text.trim() : true); }}>{req?.ok ?? tl("تأكيد")}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

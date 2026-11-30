@@ -1,3 +1,4 @@
+import { tl } from "@/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -20,5 +21,5 @@ export function useSchoolLogo(schoolId: string | null | undefined) {
 export function SchoolLogo({ schoolId, className, fallback }: { schoolId: string | null | undefined; className?: string; fallback: React.ReactNode }) {
   const q = useSchoolLogo(schoolId);
   if (!q.data) return <>{fallback}</>;
-  return <img src={q.data} alt="شعار المدرسة" className={"object-contain bg-card " + (className ?? "")} />;
+  return <img src={q.data} alt={tl("شعار المدرسة")} className={"object-contain bg-card " + (className ?? "")} />;
 }

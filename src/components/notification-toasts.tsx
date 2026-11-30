@@ -1,3 +1,4 @@
+import { tl } from "@/i18n";
 import { useEffect, useRef } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -52,7 +53,7 @@ export function NotificationToasts({ list }: { list: UnreadRow[] | undefined }) 
           <span className="min-w-0 flex-1">
             <span className="block font-semibold leading-6">{n.title}</span>
             {n.body && <span className="mt-0.5 line-clamp-3 block text-sm text-muted-foreground">{n.body}</span>}
-            <span className="mt-1 block text-xs text-primary">اضغط لفتح القسم</span>
+            <span className="mt-1 block text-xs text-primary">{tl("اضغط لفتح القسم")}</span>
           </span>
         </button>
       ), { toasterId: TOASTER, id: `notif-${n.id}`, duration: 6000 });
@@ -63,7 +64,7 @@ export function NotificationToasts({ list }: { list: UnreadRow[] | undefined }) 
 
 export function SectionBadge({ n, label }: { n: number; label?: string }) {
   if (!n) return null;
-  return <span aria-label={`${n} إشعار جديد${label ? ` في ${label}` : ""}`} className="ms-auto min-w-5 shrink-0 rounded-full bg-destructive px-1.5 text-center text-[11px] font-bold leading-5 text-destructive-foreground">{n > 99 ? "99+" : n}</span>;
+  return <span aria-label={`${n} ${tl("إشعار جديد")}${label ? ` ${tl("في")} ${label}` : ""}`} className="ms-auto min-w-5 shrink-0 rounded-full bg-destructive px-1.5 text-center text-[11px] font-bold leading-5 text-destructive-foreground">{n > 99 ? "99+" : n}</span>;
 }
 
 /** Opening a section clears its counter: marks that section's unread notifications read once. */

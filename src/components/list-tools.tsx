@@ -1,3 +1,4 @@
+import { tl } from "@/i18n";
 // Shared search/filter/export bar for custom (non-CrudTable) screens.
 // Rows are already fetched with the RLS-bound client, so filtering here never widens access; export uses
 // exactly the filtered rows the user sees (src/lib/export.ts).
@@ -31,18 +32,18 @@ export function ListTools({ s, placeholder, count, exp }: {
   exp?: { title: string; school?: string; headers: string[]; rows: () => Cell[][] };
 }) {
   const [busy, setBusy] = useState(false);
-  const filterDesc = [s.q.trim() && `بحث: ${s.q.trim()}`, ...s.filters.map((f) => {
+  const filterDesc = [s.q.trim() && `${tl("بحث")}: ${s.q.trim()}`, ...s.filters.map((f) => {
     const v = s.vals[f.key]; return v ? `${f.label}: ${f.options.find((o) => o.value === v)?.label ?? v}` : "";
   })].filter(Boolean) as string[];
   const run = async (kind: "xlsx" | "pdf") => {
     if (!exp) return;
     const rows = exp.rows();
-    if (!rows.length) return void toast.error("لا توجد سجلات للتصدير");
+    if (!rows.length) return void toast.error(tl("لا توجد سجلات للتصدير"));
     setBusy(true);
     try {
       const meta = { title: exp.title, school: exp.school, filters: filterDesc };
       if (kind === "xlsx") exportXlsx(meta, exp.headers, rows); else await exportPdf(meta, exp.headers, rows);
-    } catch { toast.error("تعذر التصدير، حاول مرة أخرى"); } finally { setBusy(false); }
+    } catch { toast.error(tl("تعذر التصدير، حاول مرة أخرى")); } finally { setBusy(false); }
   };
   return (
     <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border bg-card p-2">
@@ -52,15 +53,15 @@ export function ListTools({ s, placeholder, count, exp }: {
       </div>
       {s.filters.map((f) => (
         <select key={f.key} aria-label={f.label} className={selectCls("w-auto")} value={s.vals[f.key] ?? ""} onChange={(e) => s.setVals({ ...s.vals, [f.key]: e.target.value })}>
-          <option value="">{f.label}: الكل</option>
+          <option value="">{f.label}: {tl("الكل")}</option>
           {f.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
         </select>
       ))}
-      {s.active && <Button size="sm" variant="ghost" onClick={() => { s.setQ(""); s.setVals({}); }}><X className="size-4" />مسح الفلاتر</Button>}
-      <span className="text-xs text-muted-foreground">{count} نتيجة</span>
+      {s.active && <Button size="sm" variant="ghost" onClick={() => { s.setQ(""); s.setVals({}); }}><X className="size-4" />{tl("مسح الفلاتر")}</Button>}
+      <span className="text-xs text-muted-foreground">{count} {tl("نتيجة")}</span>
       {exp && <>
         <Button size="sm" variant="outline" disabled={busy} onClick={() => run("xlsx")}><Download className="size-4" />Excel</Button>
-        <Button size="sm" variant="outline" disabled={busy} onClick={() => run("pdf")}><FileText className="size-4" />تنزيل PDF</Button>
+        <Button size="sm" variant="outline" disabled={busy} onClick={() => run("pdf")}><FileText className="size-4" />{tl("تنزيل PDF")}</Button>
       </>}
     </div>
   );
@@ -72,15 +73,15 @@ export function ExportButtons({ title, school, headers, rows, filters = [] }: { 
   const run = async (kind: "xlsx" | "pdf") => {
     setBusy(true);
     let r: Cell[][];
-    try { r = await rows(); } catch { setBusy(false); return void toast.error("تعذر جلب السجلات للتصدير"); }
-    if (!r.length) { setBusy(false); return void toast.error("لا توجد سجلات للتصدير"); }
+    try { r = await rows(); } catch { setBusy(false); return void toast.error(tl("تعذر جلب السجلات للتصدير")); }
+    if (!r.length) { setBusy(false); return void toast.error(tl("لا توجد سجلات للتصدير")); }
     try { const meta = { title, school, filters }; if (kind === "xlsx") exportXlsx(meta, headers, r); else await exportPdf(meta, headers, r); }
-    catch { toast.error("تعذر التصدير، حاول مرة أخرى"); } finally { setBusy(false); }
+    catch { toast.error(tl("تعذر التصدير، حاول مرة أخرى")); } finally { setBusy(false); }
   };
   return (
     <span className="flex gap-1">
       <Button size="sm" variant="outline" disabled={busy} onClick={() => run("xlsx")}><Download className="size-4" />Excel</Button>
-      <Button size="sm" variant="outline" disabled={busy} onClick={() => run("pdf")}><FileText className="size-4" />تنزيل PDF</Button>
+      <Button size="sm" variant="outline" disabled={busy} onClick={() => run("pdf")}><FileText className="size-4" />{tl("تنزيل PDF")}</Button>
     </span>
   );
 }

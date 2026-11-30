@@ -1,5 +1,6 @@
+import { isRtlLang, tl } from "@/i18n";
 import { useEffect, useId, useState, type ReactNode } from "react";
-import { ChevronDown, ChevronLeft } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 /** Presentation state only: callers supply already-authorized links. */
@@ -20,14 +21,14 @@ export function NavigationSection({ label, active, routeKey, children, trigger, 
   const setExpanded = (f: (v: boolean) => boolean) => { const v = f(expanded); if (onOpenChange) onOpenChange(v); else setOwn(v); };
   const id = useId();
   useEffect(() => { if (active && open === undefined) setOwn(true); }, [active, routeKey, open]);
-  const Chevron = expanded ? ChevronDown : ChevronLeft;
+  const Chevron = expanded ? ChevronDown : isRtlLang() ? ChevronLeft : ChevronRight;
   return (
     <div>
       <div className="flex min-w-0 items-center gap-1">
         {trigger && <div className="min-w-0 flex-1">{trigger}</div>}
         <Button type="button" variant="ghost" size={trigger ? "icon" : "sm"}
-          aria-label={`${expanded ? "طي" : "فتح"} ${label}`} aria-expanded={expanded} aria-controls={id}
-          title={`${expanded ? "طي" : "فتح"} ${label}`}
+          aria-label={`${tl(expanded ? "طي" : "فتح")} ${label}`} aria-expanded={expanded} aria-controls={id}
+          title={`${tl(expanded ? "طي" : "فتح")} ${label}`}
           onClick={() => setExpanded((value) => !value)}
           className={trigger ? "size-8 shrink-0 text-muted-foreground" : "mb-1 h-auto min-h-11 w-full justify-between whitespace-normal rounded-lg px-3 py-2 text-start text-[15px] font-bold leading-6 text-primary hover:bg-sidebar-accent"}>
           {!trigger && <span className="min-w-0 flex-1">{label}</span>}

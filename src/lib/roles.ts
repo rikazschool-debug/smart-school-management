@@ -1,3 +1,4 @@
+import { tl, trLabels } from "@/i18n";
 export type Role =
   | "platform_admin"
   | "org_owner"
@@ -13,7 +14,7 @@ export type Role =
   | "nurse"
   | "security";
 
-export const ROLE_LABELS: Record<Role, string> = {
+export const ROLE_LABELS: Record<Role, string> = trLabels({
   platform_admin: "أدمن المنصة",
   org_owner: "مدير النظام",
   principal: "مدير المدرسة",
@@ -27,7 +28,7 @@ export const ROLE_LABELS: Record<Role, string> = {
   counselor: "المرشد الطلابي",
   nurse: "التوجيه الصحي",
   security: "الأمن والاستقبال",
-};
+});
 
 export type NavKey =
   | "student_guidance"
@@ -98,7 +99,7 @@ export type NavKey =
 
 /** Owner home is split into four sections; each section shows only its own side menu. */
 export type OwnerSection = "school_admin" | "evaluation" | "admissions" | "finance" | "student_accounts" | "operations" | "maintenance" | "hr" | "users" | "hub" | "support" | "calls";
-export const OWNER_SECTION_LABELS: Record<OwnerSection, string> = { school_admin: "إدارة المدارس", evaluation: "نظام التقييم الشامل", admissions: "القبول والتسجيل", finance: "العهد والمشتريات", student_accounts: "حسابات الطلاب", operations: "النقل المدرسي وصيانة المركبات", maintenance: "إدارة صيانة المباني", hr: "الموارد البشرية", users: "المستخدمون والصلاحيات", hub: "إدارة الإشعارات", support: "الدعم الفني والمساعدة", calls: "المكالمات الهاتفية" };
+export const OWNER_SECTION_LABELS: Record<OwnerSection, string> = trLabels({ school_admin: "إدارة المدارس", evaluation: "نظام التقييم الشامل", admissions: "القبول والتسجيل", finance: "العهد والمشتريات", student_accounts: "حسابات الطلاب", operations: "النقل المدرسي وصيانة المركبات", maintenance: "إدارة صيانة المباني", hr: "الموارد البشرية", users: "المستخدمون والصلاحيات", hub: "إدارة الإشعارات", support: "الدعم الفني والمساعدة", calls: "المكالمات الهاتفية" });
 const OWNER_SECTION_KEYS: Record<OwnerSection, NavKey[]> = {
   school_admin: ["school_home", "schools", "academic", "teachers", "courses", "students", "guardians", "tags", "classrooms", "homework", "tests", "student_guidance", "gifted_care", "remedial_plans", "supervision", "results", "schedule", "attendance", "pickup", "station", "admin", "duties", "meetings", "communication", "comm_groups", "circulars", "comm_manage", "chat_settings", "admissions", "org_docs", "school_map", "family_visits", "health", "events", "collaboration", "reports"],
   // evaluation is its own owner section: only its sub-menu (guardians, visits, monthly, forms) shows inside it
@@ -208,7 +209,7 @@ export const NAV_BY_ROLE = Object.fromEntries(Object.entries(NAV_BY_ROLE_RAW).ma
 })) as Record<Role, NavKey[]>;
 
 /** Menu labels (same as the side menu) for previewing a base role's dashboard. */
-export const NAV_LABELS: Partial<Record<NavKey, string>> = {
+export const NAV_LABELS: Partial<Record<NavKey, string>> = trLabels({
   automation: "مركز الأتمتة الذكية",
   student_guidance: "التوجيه الطلابي", gifted_care: "رعاية الموهوبين", remedial_plans: "الخطط العلاجية", supervision: "الإشراف التربوي", tests: "الاختبارات",
   collaboration: "التعاون",
@@ -224,11 +225,11 @@ export const NAV_LABELS: Partial<Record<NavKey, string>> = {
   attendance: "المواظبة والاستئذان", station: "المسح والبوابة والنداء", pickup: "الخروج والاستئذان", admin: "التكليفات", duties: "المناوبات", meetings: "الاجتماعات",
   communication: "التواصل", circulars: "التعاميم", comm_groups: "المجموعات", comm_manage: "إدارة المجموعات", notifications: "الإشعارات", support: "الدعم والمساعدة", calls: "المكالمات الهاتفية",
   procurement: "المشتريات والعهد", school_home: "لوحة المدرسة", maintenance: "إدارة صيانة المباني", bus_maintenance: "إدارة تشغيل وصيانة الباصات", admissions: "القبول والتسجيل",
-};
+});
 
 /** Shared menu label; it does not grant directory access. Teachers keep the teaching-only label. */
 export function teachersLabel(role: Role | "platform_admin"): string {
-  return role === "teacher" ? "الكادر التعليمي" : "الكادر التعليمي والإداري";
+  return tl(role === "teacher" ? "الكادر التعليمي" : "الكادر التعليمي والإداري");
 }
 /** Principal-level roles see the read-only HR staff directory (mirrors school_staff_directory → is_school_principal). */
 export function seesStaffDirectory(role: Role | "platform_admin"): boolean {
@@ -277,7 +278,7 @@ export function scheduleTabs(role: Role): ScheduleTab[] {
   return [];
 }
 export function scheduleLabel(role: Role) {
-  return canEditSchedule(role) || role === "vice_principal" ? "الجدول المدرسي" : "جدولي";
+  return canEditSchedule(role) || role === "vice_principal" ? tl("الجدول المدرسي") : tl("جدولي");
 }
 
 /** Card/camera/name check-in is for the gate account only (mirrors att_scanner). */
@@ -308,14 +309,14 @@ export function commTabs(role: Role): CommTab[] {
   return canManage(role) ? [...base, "manage"] : base;
 }
 export function commTabLabel(role: Role, t: CommTab): string {
-  if (role === "student") return ({ inbox: "رسائلي", archive: "الأرشيف" } as Record<string, string>)[t] ?? t;
+  if (role === "student") return tl(({ inbox: "رسائلي", archive: "الأرشيف" } as Record<string, string>)[t] ?? t);
   const L: Record<CommTab, string> = { inbox: "الوارد", mine: "محادثاتي الخاصة", groups: "المجموعات الإدارية", classes: "مجموعات الفصول", circulars: "التعاميم", meetings: "الاجتماعات", archive: "الأرشيف", manage: "إدارة المجموعات والإعدادات" };
-  return L[t];
+  return tl(L[t]);
 }
 export function commTitle(role: Role): { title: string; desc: string } {
-  if (role === "student") return { title: "التواصل مع إدارة المدرسة", desc: "راسل إدارة مدرستك أو المرشد الطلابي. مجموعة فصلك داخل الفصل الافتراضي." };
-  if (role === "guardian") return { title: "التواصل مع المدرسة", desc: "إدارة مدرسة الابن والمرشد الطلابي والتعاميم الموجهة إليك. مجموعات الفصول داخل الفصول الافتراضية." };
-  return { title: "التواصل", desc: "لا يطّلع أحد على محادثة لست طرفًا فيها." };
+  if (role === "student") return { title: tl("التواصل مع إدارة المدرسة"), desc: tl("راسل إدارة مدرستك أو المرشد الطلابي. مجموعة فصلك داخل الفصل الافتراضي.") };
+  if (role === "guardian") return { title: tl("التواصل مع المدرسة"), desc: tl("إدارة مدرسة الابن والمرشد الطلابي والتعاميم الموجهة إليك. مجموعات الفصول داخل الفصول الافتراضية.") };
+  return { title: tl("التواصل"), desc: tl("لا يطّلع أحد على محادثة لست طرفًا فيها.") };
 }
 /** Roles that start family conversations from the teacher side. */
 export function canStartFamilyChat(role: Role) {
@@ -343,7 +344,7 @@ export function attTabs(role: Role): AttTab[] {
 }
 
 export type SupportTab = "summary" | "mine" | "assigned" | "following" | "info" | "manage" | "whatsapp" | "reports";
-export const SUPPORT_TAB_LABELS: Record<SupportTab, string> = { summary: "الملخص", mine: "تذاكري", assigned: "المسندة إليّ", following: "أتابعها", info: "طلبات الإفادة", manage: "التذاكر", whatsapp: "واتساب", reports: "التقارير" };
+export const SUPPORT_TAB_LABELS: Record<SupportTab, string> = trLabels({ summary: "الملخص", mine: "تذاكري", assigned: "المسندة إليّ", following: "أتابعها", info: "طلبات الإفادة", manage: "التذاكر", whatsapp: "واتساب", reports: "التقارير" });
 /** «الدعم والمساعدة» tabs. `canView` = the person holds support.view in at least one branch (support_caps; owner/principal by default).
  *  Mirror only — support_manager/support_can_read decide on the server. Platform admin manages platform tickets only. */
 export function supportTabs(role: Role, canView = role === "org_owner" || role === "principal"): SupportTab[] {

@@ -24,6 +24,28 @@ export function applyDirection(l: Lang): void {
   const rtl = isRtlLang(l);
   document.documentElement.dir = rtl ? "rtl" : "ltr";
   document.documentElement.lang = l;
+  syncHardcodedDir(rtl);
+}
+
+let dirObserver: MutationObserver | null = null;
+/** Many components hardcode dir="rtl" (dialogs, sheets, popovers). In English they must follow the document, so
+ *  flip them to ltr as they mount. Elements that must stay RTL can carry data-keep-dir. */
+function syncHardcodedDir(rtl: boolean): void {
+  dirObserver?.disconnect();
+  dirObserver = null;
+  if (rtl) {
+    document.querySelectorAll('[dir="ltr"][data-was-rtl]').forEach((e) => { e.setAttribute("dir", "rtl"); e.removeAttribute("data-was-rtl"); });
+    return;
+  }
+  const run = (root: ParentNode) => root.querySelectorAll('[dir="rtl"]:not([data-keep-dir])').forEach((e) => { e.setAttribute("data-was-rtl", ""); e.setAttribute("dir", "ltr"); });
+  run(document.body ?? document);
+  dirObserver = new MutationObserver((muts) => {
+    for (const m of muts) {
+      if (m.type === "attributes") { const e = m.target as Element; if (e.getAttribute("dir") === "rtl" && !e.hasAttribute("data-keep-dir")) { e.setAttribute("data-was-rtl", ""); e.setAttribute("dir", "ltr"); } }
+      else m.addedNodes.forEach((n) => { if (n instanceof Element) { if (n.getAttribute("dir") === "rtl" && !n.hasAttribute("data-keep-dir")) { n.setAttribute("data-was-rtl", ""); n.setAttribute("dir", "ltr"); } run(n); } });
+    }
+  });
+  dirObserver.observe(document.body ?? document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["dir"] });
 }
 
 /** يحفظ التفضيل ويغيّر اللغة فورًا. */
@@ -45,3 +67,10 @@ export function useT() {
 export const t = (key: string, params?: Params) => translate(key, params);
 /** اسم بديل مطابق لتطبيق الجوال. */
 export const tr = t;
+
+/** Literal-key translate: pass the Arabic source string; English comes from the dictionary, Arabic stays as is. Safe where `t` is shadowed. */
+export const tl = (s: string) => translate(s);
+/** Wraps a record of Arabic labels so reads are translated at access time (the app remounts on language change). */
+export function trLabels<T extends object>(o: T): T {
+  return new Proxy(o, { get: (target, k, r) => { const v = Reflect.get(target, k, r); return typeof v === "string" ? translate(v) : v; } });
+}
