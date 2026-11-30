@@ -1465,3 +1465,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - UI: «إدارة المدارس» split into المدارس/الفروع with «إدارة الأعوام الدراسية» and «إضافة مدرسة أو فرع»; new /app/academic-years; «عام دراسي جديد» removed from الهيكل الأكاديمي; year picker on the school dashboard.
 - Evidence: school-years-e2e 12/12 (منفّذ ومختَبَر); typecheck clean. Browser journey not run (no signed-in session available) — منفّذ دون اختبار للواجهة.
 - schools-e2e 12/13: check 7 (staff_total 0 vs role counts) fails in org_schools_overview, untouched by this change.
+
+## 2026-11-30 — Student withdrawal (stage 4, test DB)
+- student_withdrawals + student_withdraw; «انسحاب الطالب» action, «الانسحاب» tab, «الحالة» filter; standalone «سداد الرسوم» icon removed (payment stays in «ولي الأمر والمالية»).
+- Evidence: withdraw-e2e 9/9 (منفّذ ومختَبَر); typecheck clean; browser UI منفّذ دون اختبار (no signed-in session).

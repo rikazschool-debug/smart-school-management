@@ -5,7 +5,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
-import { BadgeCheck, CreditCard, MapPin, Users, Wallet, UserRound, ShieldCheck } from "lucide-react";
+import { BadgeCheck, UserMinus, LogOut, MapPin, Users, Wallet, UserRound, ShieldCheck } from "lucide-react";
 import { CrudTable, db, RecordForm, type Row } from "@/components/crud-page";
 import { PageHeader } from "@/components/states";
 import { RequireSchool } from "@/components/require-school";
@@ -26,6 +26,7 @@ import { studentPresence, STUDENT_PRESENCE, STUDENT_PRESENCE_VALUES } from "@/li
 import { arabicError, type AppContext } from "@/lib/session";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { StudentFinance } from "@/components/student-finance/student-finance";
+import { WithdrawForm, WithdrawalRecord } from "@/components/student-withdraw";
 
 export const Route = createFileRoute("/_authenticated/app/students")({ component: Page, head: () => ({ meta: [{ title: "الطلاب والتسكين — ركاز" }, { name: "description", content: "سجلات الطلاب وتسكينهم في الشعب حسب الصلاحيات." }, { property: "og:title", content: "الطلاب والتسكين — ركاز" }, { property: "og:description", content: "سجلات الطلاب وتسكينهم في الشعب حسب الصلاحيات." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }) });
 
@@ -51,7 +52,7 @@ function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) {
   const [placing, setPlacing] = useState<Row | null>(null);
   const [viewing, setViewing] = useState<Row | null>(null);
   const [payMode, setPayMode] = useState(false);
-  const canPay = useQuery({ queryKey: ["sf-can-collect", ctx.schoolId], enabled: !!ctx.schoolId, queryFn: async () => { const { data, error } = await db.rpc("sf_can", { _school: ctx.schoolId, _action: "collect" }); if (error) return false; return data === true; } });
+  const [withdrawing, setWithdrawing] = useState<Row | null>(null);
   const [guarding, setGuarding] = useState<Row | null>(null);
   // contract filters list every value present in this school (+ «لا يوجد» for empty)
   const ctVals = useQuery({ queryKey: ["ct-vals", ctx.schoolId], queryFn: async () => {
@@ -88,6 +89,7 @@ function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) {
           { key: "stage", label: "المرحلة", multi: true, remote: { table: "stages", label: "name", order: "sort_order" }, path: "enrollments.sections.grades.stage_id", inner: "enrollments,sections,grades", extra: { "enrollments.status": "active" } },
           { key: "grade", label: "الصف", multi: true, cascade: { parent: "stage", column: "stage_id" }, remote: { table: "grades", label: "name", order: "sort_order" }, path: "enrollments.sections.grade_id", inner: "enrollments,sections", extra: { "enrollments.status": "active" } },
           { key: "section", label: "الشعبة", multi: true, cascade: { parent: "grade", column: "grade_id" }, remote: { table: "sections", label: "name" }, path: "enrollments.section_id", inner: "enrollments", extra: { "enrollments.status": "active" } },
+          { key: "status", label: "الحالة", options: STATUS },
           { key: "contract_type", label: "نوع العقد", multi: true, options: ctVals.data?.type ?? [{ value: "__none", label: "لا يوجد" }] },
         ]}
         canCreate={false}
@@ -139,7 +141,7 @@ function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) {
         extraActions={(r) => (
           <>
             <Button variant="ghost" size="icon" title="ولي الأمر والمالية" aria-label="ولي الأمر والمالية" onClick={() => { setPayMode(false); setViewing(r); }}><Wallet className="size-4" /></Button>
-            {canPay.data && <Button variant="ghost" size="icon" title="سداد الرسوم" aria-label="سداد الرسوم" onClick={() => { setPayMode(true); setViewing(r); }}><CreditCard className="size-4" /></Button>}
+            {w && (r["enrollments"] as Row[] | undefined)?.some((x) => x["status"] === "active") && <Button variant="ghost" size="icon" title="انسحاب الطالب" aria-label="انسحاب الطالب" onClick={() => setWithdrawing(r)}><UserMinus className="size-4" /></Button>}
             {placeCan.data && <Button variant="ghost" size="icon" title="تسكين" aria-label="تسكين" onClick={() => setPlacing(r)}><MapPin className="size-4" /></Button>}
             {w && <>
             <Button variant="ghost" size="icon" title="أولياء الأمر المرتبطون" aria-label="أولياء الأمر المرتبطون" onClick={() => setLinking(r)}><Users className="size-4" /></Button>
@@ -156,6 +158,13 @@ function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) {
               fields={[{ key: "section_id", label: "الشعبة", type: "select", required: true, options: { table: "sections", label: "name" } }]} />
           )}
           <p className="text-xs text-muted-foreground">يُنهى التسكين النشط السابق في نفس السنة تلقائيًا، ويُرفض إن امتلأت الشعبة.</p>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={!!withdrawing} onOpenChange={(o) => !o && setWithdrawing(null)}>
+        <DialogContent dir="rtl" className="max-h-[92vh] max-w-2xl overflow-y-auto">
+          <DialogHeader><DialogTitle>انسحاب الطالب</DialogTitle></DialogHeader>
+          {withdrawing && <WithdrawForm student={withdrawing} onDone={() => setWithdrawing(null)} />}
         </DialogContent>
       </Dialog>
 
@@ -178,9 +187,10 @@ function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) {
         <DialogContent dir="rtl" className="max-h-[92vh] w-[96vw] max-w-6xl overflow-y-auto sm:max-w-6xl">
           <DialogHeader className="border-b pb-4"><DialogTitle className="flex min-w-0 items-center gap-3"><span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><UserRound className="size-5" /></span><span className="min-w-0 break-words">{viewing?.["full_name"]}</span></DialogTitle></DialogHeader>
           {viewing && <Tabs defaultValue={payMode ? "finance" : "family"} dir="rtl">
-            <TabsList className="grid h-auto w-full grid-cols-2 sm:w-fit"><TabsTrigger className="gap-2 py-2.5" value="family"><Users className="size-4 shrink-0" />ولي الأمر والحساب</TabsTrigger><TabsTrigger className="gap-2 py-2.5" value="finance"><Wallet className="size-4 shrink-0" />المالية والنقل</TabsTrigger></TabsList>
+            <TabsList className="grid h-auto w-full grid-cols-3 sm:w-fit"><TabsTrigger className="gap-2 py-2.5" value="family"><Users className="size-4 shrink-0" />ولي الأمر والحساب</TabsTrigger><TabsTrigger className="gap-2 py-2.5" value="finance"><Wallet className="size-4 shrink-0" />المالية والنقل</TabsTrigger><TabsTrigger className="gap-2 py-2.5" value="withdraw"><LogOut className="size-4 shrink-0" />الانسحاب</TabsTrigger></TabsList>
             <TabsContent value="family"><StudentLinks studentId={viewing["id"]} schoolId={ctx.schoolId} canWrite={w} email={viewing["email"]} hasAccount={!!viewing["user_id"]} role={ctx.role} /></TabsContent>
             <TabsContent value="finance"><StudentFinance studentId={viewing["id"]} startCollect={payMode} /></TabsContent>
+            <TabsContent value="withdraw"><WithdrawalRecord student={viewing["id"]} /></TabsContent>
           </Tabs>}
         </DialogContent>
       </Dialog>

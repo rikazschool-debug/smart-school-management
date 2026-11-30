@@ -21761,6 +21761,109 @@ export type Database = {
           },
         ]
       }
+      student_withdrawals: {
+        Row: {
+          approved_at: string
+          approved_by: string
+          created_at: string
+          effective_date: string
+          enrollment_id: string
+          has_file: boolean
+          has_promissory: boolean
+          id: string
+          legal_action: boolean
+          noor_blocked: boolean
+          notes: string | null
+          school_id: string
+          section_id: string | null
+          student_id: string
+          to_school_id: string | null
+          to_school_name: string | null
+          year_id: string
+        }
+        Insert: {
+          approved_at?: string
+          approved_by: string
+          created_at?: string
+          effective_date: string
+          enrollment_id: string
+          has_file: boolean
+          has_promissory: boolean
+          id?: string
+          legal_action: boolean
+          noor_blocked: boolean
+          notes?: string | null
+          school_id: string
+          section_id?: string | null
+          student_id: string
+          to_school_id?: string | null
+          to_school_name?: string | null
+          year_id: string
+        }
+        Update: {
+          approved_at?: string
+          approved_by?: string
+          created_at?: string
+          effective_date?: string
+          enrollment_id?: string
+          has_file?: boolean
+          has_promissory?: boolean
+          id?: string
+          legal_action?: boolean
+          noor_blocked?: boolean
+          notes?: string | null
+          school_id?: string
+          section_id?: string | null
+          student_id?: string
+          to_school_id?: string | null
+          to_school_name?: string | null
+          year_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "student_withdrawals_enrollment_id_fkey"
+            columns: ["enrollment_id"]
+            isOneToOne: true
+            referencedRelation: "enrollments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "student_withdrawals_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "student_withdrawals_section_id_fkey"
+            columns: ["section_id"]
+            isOneToOne: false
+            referencedRelation: "sections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "student_withdrawals_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "student_withdrawals_to_school_id_fkey"
+            columns: ["to_school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "student_withdrawals_year_id_fkey"
+            columns: ["year_id"]
+            isOneToOne: false
+            referencedRelation: "academic_years"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       students: {
         Row: {
           birth_date: string | null
@@ -35918,6 +36021,20 @@ export type Database = {
       }
       student_place: {
         Args: { _section: string; _student: string }
+        Returns: string
+      }
+      student_withdraw: {
+        Args: {
+          _effective: string
+          _enrollment: string
+          _has_file: boolean
+          _legal: boolean
+          _noor: boolean
+          _notes: string
+          _promissory: boolean
+          _to_name: string
+          _to_school: string
+        }
         Returns: string
       }
       submit_homework: {

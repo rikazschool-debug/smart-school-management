@@ -187,3 +187,4 @@
 - scripts/au-acceptance-journey.py (ONLY=<tag> for one scenario) and scripts/au-perm-journey.py: UI acceptance scenarios 1–9 on au-d-browser-fixture (which also makes a second isolated group); always run teardown after.
 - scripts/au-stability-journey.py: UI acceptance scenario 10 (emergency stop with reason → overview stopped → audit → resume → engine running) on au-d-browser-fixture; scripts/au-sanad-draft-journey.py also edits, simulates, has Sanad explain/analyse, and checks the duplicate warning on a repeat request.
 - scripts/school-years-e2e.ts: group years per school (preparing→current→closed, owner-only approval, isolation, audit) + school/branch kind (12 checks).
+- scripts/withdraw-e2e.ts: student withdrawal (rights, dates, answers, enrollment end, record, no double approval, audit; 9 checks).
