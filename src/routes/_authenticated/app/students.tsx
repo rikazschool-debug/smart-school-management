@@ -51,6 +51,8 @@ function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t
     const enrollments = (row["enrollments"] ?? []) as Row[];
     return enrollments.find((entry) => entry["status"] === "active") ?? (scope?.year?.status === "closed" ? enrollments[0] : undefined);
   };
+  const openYear = (scope?.year?.id as string | undefined) ?? null;
+  const yearSections = useQuery({ queryKey: ["place-sections", ctx.schoolId, openYear], enabled: !!openYear, queryFn: async () => { const { data, error } = await db.from("sections").select("id,name,grades(name)").eq("school_id", ctx.schoolId).eq("year_id", openYear as string).order("name"); if (error) throw error; return (data as Row[]).map((r) => ({ value: r["id"] as string, label: `${r["grades"]?.name ?? ""} / ${r["name"]}` })); } });
   const qc = useQueryClient();
   const sp = useSchoolPerms(ctx.schoolId);
   // edit = owner or people_family.edit (owner-grantable); principal/vice view only — server re-checks (can_manage_students)
@@ -75,13 +77,13 @@ function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t
   const place = useMutation({
     mutationFn: async (v: Row) => {
       const sid = placing?.["id"];
-      if (!sid || !v["section_id"]) throw new Error(t("w28.2178"));
+      if (!sid || !v["section_id"] || !openYear) throw new Error(t("w28.2178"));
       const { data: cur } = await db.from("enrollments").select("section_id, sections(name, grades(name))").eq("student_id", sid).eq("status", "active").maybeSingle();
       if (cur) {
         if (cur["section_id"] === v["section_id"]) throw new Error(t("w28.2179"));
         if (!(await ask(t("w28.2180", { p0: placementLabel(cur as Row) }), { ok: t("w28.2181") }))) throw new Error("__cancel");
       }
-      const { error } = await db.rpc("student_place", { _student: sid, _section: v["section_id"] });
+      const { error } = await db.rpc("student_place_year", { _student: sid, _section: v["section_id"], _year: openYear ?? "" });
       if (error) throw error;
     },
     onSuccess: () => { toast.success(t("w28.1163")); setPlacing(null); qc.invalidateQueries(); },
@@ -162,9 +164,10 @@ function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t
         <DialogContent dir="rtl" className="max-w-xl">
           <DialogHeader><DialogTitle>{t("w28.607")} {placing?.["full_name"]}</DialogTitle></DialogHeader>
           {placing && <PlacementHistory studentId={placing["id"]} />}
-          {placing && (
-            <RecordForm schoolId={ctx.schoolId} initial={{}} submitting={place.isPending} onSubmit={(v) => place.mutate(v)}
-              fields={[{ key: "section_id", label: t("w28.445"), type: "select", required: true, options: { table: "sections", label: "name" } }]} />
+          {placing && !yearSections.isLoading && !yearSections.data?.length && <p className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">لا توجد شُعب مهيّأة للعام المحدد</p>}
+          {placing && !!yearSections.data?.length && (
+            <RecordForm key={openYear ?? ""} schoolId={ctx.schoolId} initial={{}} submitting={place.isPending} onSubmit={(v) => place.mutate(v)}
+              fields={[{ key: "section_id", label: t("w28.445"), type: "select", required: true, options: yearSections.data }]} />
           )}
           <p className="text-xs text-muted-foreground">{t("w28.2195")}</p>
         </DialogContent>

@@ -36326,6 +36326,10 @@ export type Database = {
         Args: { _section: string; _student: string }
         Returns: string
       }
+      student_place_year: {
+        Args: { _section: string; _student: string; _year: string }
+        Returns: string
+      }
       student_withdraw: {
         Args: {
           _effective: string

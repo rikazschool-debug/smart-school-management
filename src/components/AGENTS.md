@@ -16,3 +16,4 @@
 - Branch academics refused by trigger _no_branch_academics (stages/grades/sections/enrollments/courses/homework/timetables); closed-year rows of sections/enrollments/courses/homework/timetables need year_allowed (RESTRICTIVE select). Why: server enforcement of branch and past-year rules.
 
 - Historical finance reports retain original-school obligations after transfers; collections authorize each original obligation school and prohibit mixed-school allocations, while family year resolution follows original tuition years. Why: moving a student must not copy debt or erase repayment history.
+- Academic setup (years/terms/stages/grades and per-school allocation) is edited only on /app/academic-years (owner); the school «الهيكل الأكاديمي» shows them read-only, sections stay school-managed. Why: one authority for structure.

@@ -7,10 +7,11 @@ vi.mock("@tanstack/react-start", () => ({ useServerFn: () => mocks.provision }))
 vi.mock("@/lib/accounts.functions", () => ({ provisionAccounts: vi.fn() }));
 vi.mock("@/components/confirm", () => ({ ask: mocks.ask, askText: vi.fn() }));
 vi.mock("@/lib/session", () => ({ arabicError: (error: unknown) => String(error) }));
+vi.mock("@/lib/workspace-year", () => ({ useWorkspaceYear: () => ({ year: { id: "year" } }) }));
 vi.mock("./shared", () => ({ pp: mocks.rpc }));
 vi.mock("@/integrations/supabase/client", () => ({ supabase: {
   rpc: async (fn: string, args: unknown) => fn === "can_place_students" ? { data: mocks.canPlace, error: null } : mocks.rpc(fn, args),
-  from: () => ({ select: () => ({ eq: () => ({ order: async () => ({ data: [{ id: "section", name: "A", grades: { name: "1" }, academic_years: { name: "QA" } }], error: null }) }) }) }),
+  from: () => ({ select: () => ({ eq: () => ({ eq: () => ({ order: async () => ({ data: [{ id: "section", name: "A", grades: { name: "1" }, academic_years: { name: "QA" } }], error: null }) }) }) }) }),
 } }));
 import { BulkBar } from "./bulk-bar";
 
@@ -52,7 +53,7 @@ describe("confirmed bulk student flow with no live accounts or provider requests
     open(); await choosePlacement(); fireEvent.click(screen.getByRole("button", { name: "تنفيذ" }));
     await waitFor(() => expect(screen.getByText("نجح 1 · رُفض 0 · تعذّر 1")).toBeInTheDocument());
     expect(mocks.rpc.mock.calls.map(([fn, args]) => [fn, args])).toEqual([
-      ["student_place", { _student: "first", _section: "section" }], ["student_place", { _student: "second", _section: "section" }],
+      ["student_place_year", { _student: "first", _section: "section", _year: "year" }], ["student_place_year", { _student: "second", _section: "section", _year: "year" }],
     ]);
     expect(screen.getByText("school denied")).toBeInTheDocument(); expect(mocks.provision).not.toHaveBeenCalled();
   });

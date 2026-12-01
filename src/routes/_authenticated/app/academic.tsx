@@ -11,13 +11,12 @@ import { useSchoolPerms } from "@/lib/school-perms";
 import { ACADEMIC_PARTS, academicAccess } from "@/lib/workspace-perms";
 import type { AppContext } from "@/lib/session";
 import { ForbiddenState, LoadingState } from "@/components/states";
-import { AcademicAllocation, AcademicCatalogEditor } from "@/components/academic-allocation";
 import { useQuery } from "@tanstack/react-query";
 import { db, type Row } from "@/components/crud-page";
 import { SubjectNameSelect } from "@/components/subject-preset-picker";
 import { SUBJECT_PRESETS } from "@/lib/subject-presets";
 import { selectCls } from "@/components/ui/native-select";
-import { AcademicPresetPicker, GradeNameSelect } from "@/components/academic-preset-picker";
+import { GradeNameSelect } from "@/components/academic-preset-picker";
 import { displayAcademicYear } from "@/lib/academic-year";
 import { useT, t as tr } from "@/i18n";
 
@@ -62,7 +61,7 @@ const stages = useQuery({ queryKey: ["academic-stage-options", ctx.schoolId], qu
         return (
           <>
             <PageHeader title={tx("ws25.acad.16")} desc={tx("ws25.acad.17", { schoolName: ctx.schoolName })} />
-            {owner && ctx.orgId && <><AcademicCatalogEditor org={ctx.orgId} /><AcademicAllocation school={s} org={ctx.orgId} /></>}
+            {owner && <p className="mb-4 rounded-xl border bg-muted/40 p-3 text-sm text-muted-foreground">الأعوام والفصول والمراحل والصفوف تُهيّأ من «إدارة المدارس والفروع ← إدارة الأعوام الدراسية»، وتُعرض هنا للقراءة فقط.</p>}
             <Tabs defaultValue={firstTab} key={tabs.join(",")} dir="rtl">
               <TabsList className="mb-6 flex h-auto w-full justify-start gap-2 overflow-x-auto rounded-2xl border bg-card p-2 shadow-sm [scrollbar-width:none] lg:grid lg:grid-cols-6">
                 {ACAD_TABS.filter((t) => (tabs as string[]).includes(t.v)).map((t) => (
@@ -76,11 +75,10 @@ const stages = useQuery({ queryKey: ["academic-stage-options", ctx.schoolId], qu
                 <SchoolYearsStatus school={s} />
               </TabsContent>
               <TabsContent value="structure" className="space-y-10">
-                {access("academic_stages") && <CrudTable title={tx("ws25.acad.18")} table="stages" schoolId={s} defaults={{ available: true }} filter={owner ? {} : { available: true }} canDelete={false} canWrite={edit("academic_stages")} order="sort_order" searchKeys={["name"]}
-                  formExtra={ctx.orgId ? (fill) => <AcademicPresetPicker kind="stage" org={ctx.orgId ?? ""} school={s} onSelect={fill} /> : undefined}
+                {access("academic_stages") && <CrudTable title={tx("ws25.acad.18")} table="stages" schoolId={s} defaults={{ available: true }} filter={owner ? {} : { available: true }} canDelete={false} canWrite={false} order="sort_order" searchKeys={["name"]}
                   fields={[{ key: "name", label: tx("ws25.acad.19"), required: true }, { key: "sort_order", label: tx("ws25.acad.20"), type: "number" }, { key: "available", label: tx("ws25.acad.21"), type: "checkbox" }]}
                   columns={[{ label: tx("ws25.acad.22"), render: (r) => r["name"] }, { label: tx("ws25.acad.20"), render: (r) => r["sort_order"] }]} />}
-                {access("academic_grades") && <CrudTable title={tx("ws25.acad.23")} table="grades" schoolId={s} defaults={{ available: true }} filter={owner ? {} : { available: true }} canDelete={false} canWrite={edit("academic_grades")} order="sort_order" select="*, stages(name)" searchKeys={["name"]}
+                {access("academic_grades") && <CrudTable title={tx("ws25.acad.23")} table="grades" schoolId={s} defaults={{ available: true }} filter={owner ? {} : { available: true }} canDelete={false} canWrite={false} order="sort_order" select="*, stages(name)" searchKeys={["name"]}
                   filters={[{ key: "stage_id", label: tx("ws25.acad.22"), remote: { table: "stages", label: "name" } }]}
                   fields={[
                     { key: "stage_id", label: tx("ws25.acad.22"), type: "select", required: true, options: { table: "stages", label: "name" }, resetFields: ["name", "sort_order"] },

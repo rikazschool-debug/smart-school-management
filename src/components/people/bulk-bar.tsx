@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useWorkspaceYear } from "@/lib/workspace-year";
 import { useServerFn } from "@tanstack/react-start";
 import { provisionAccounts } from "@/lib/accounts.functions";
 import { toast } from "sonner";
@@ -45,12 +46,14 @@ export function BulkBar({ kind, schoolId, caps, tags, count, mode, total, pageCo
   const [action, setAction] = useState("");
   const [tag, setTag] = useState("");
   const [section, setSection] = useState("");
+  const yearId = (useWorkspaceYear(schoolId)?.year?.id as string | undefined) ?? null;
+  useEffect(() => { setSection(""); }, [yearId]);
   const placement = useQuery({ queryKey: ["can-place-students", schoolId], enabled: kind === "student", queryFn: async () => {
     const { data, error } = await supabase.rpc("can_place_students", { _school: schoolId });
     if (error) throw error; return !!data;
   } });
-  const sections = useQuery({ queryKey: ["bulk-placement-sections", schoolId], enabled: kind === "student" && placement.data === true && action === "place", queryFn: async () => {
-    const { data, error } = await supabase.from("sections").select("id, name, grades(name), academic_years(name)").eq("school_id", schoolId).order("name");
+  const sections = useQuery({ queryKey: ["bulk-placement-sections", schoolId, yearId], enabled: kind === "student" && placement.data === true && action === "place" && !!yearId, queryFn: async () => {
+    const { data, error } = await supabase.from("sections").select("id, name, grades(name), academic_years(name)").eq("school_id", schoolId).eq("year_id", yearId as string).order("name");
     if (error) throw error; return data;
   } });
   const [busy, setBusy] = useState(false);
@@ -73,7 +76,7 @@ export function BulkBar({ kind, schoolId, caps, tags, count, mode, total, pageCo
       setBusy(true);
       try {
         const results = await placeSelected(await resolveIds(), async (id) => {
-          const { error } = await supabase.rpc("student_place", { _student: id, _section: section });
+          const { error } = await supabase.rpc("student_place_year", { _student: id, _section: section, _year: yearId as string });
           if (error) throw error;
         }, arabicError);
         setReport({ title: label, out: { repeat: false, ok: results.filter((r) => r.status === "ok").length, refused: 0, failed: results.filter((r) => r.status === "failed").length, results } });
@@ -142,7 +145,8 @@ export function BulkBar({ kind, schoolId, caps, tags, count, mode, total, pageCo
             <option value="">{tt("w28.1150")}</option>
             {actions.map((a) => <option key={a} value={a}>{ACTION[a]}</option>)}
           </select>
-          {action === "place" && <select aria-label={tt("w28.1151")} disabled={busy || sections.isLoading} className={selectCls()} value={section} onChange={(e) => setSection(e.target.value)}>
+          {action === "place" && !sections.isLoading && (!yearId || sections.data?.length === 0) && <span className="text-sm text-destructive">لا توجد شُعب مهيّأة للعام المحدد</span>}
+          {action === "place" && <select aria-label={tt("w28.1151")} disabled={busy || sections.isLoading || !sections.data?.length} className={selectCls()} value={section} onChange={(e) => setSection(e.target.value)}>
             <option value="">{sections.error ? tt("w28.1152") : tt("w28.1135")}</option>
             {sections.data?.map((s) => <option key={s.id} value={s.id}>{formatAcademicYear(s.academic_years?.name)} · {s.grades?.name} / {s.name}</option>)}
           </select>}

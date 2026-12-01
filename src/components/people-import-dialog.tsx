@@ -1,3 +1,4 @@
+import { useWorkspaceYear } from "@/lib/workspace-year";
 // Students / teachers: Excel import (ministry reports or the blank template) and single add — one set of rules (src/lib/people-import.ts).
 // Academic rows are written row by row with the RLS client; logins are created/linked by provisionAccounts (fixed roles only).
 import { useEffect, useState } from "react";
@@ -29,11 +30,11 @@ type Result = { key: string; line: string; name: string; academic: Stage; placem
 const TITLE: Record<PKind, string> = { get students() { return tt("w28.1012"); }, get teachers() { return tt("w28.1013"); } };
 
 type SecOpt = { id: string; label: string };
-async function loadLookups(kind: PKind, schoolId: string): Promise<Lookups & { secList: SecOpt[] }> {
+async function loadLookups(kind: PKind, schoolId: string, yearId: string | null): Promise<Lookups & { secList: SecOpt[] }> {
   if (kind === "students") {
     const [ex, secs, enr] = await Promise.all([
       db.from("students").select("id, national_id, csmart_no").eq("school_id", schoolId).limit(20000),
-      db.from("sections").select("id, name, capacity, year_id, grades(name), academic_years!inner(is_current)").eq("school_id", schoolId).eq("academic_years.is_current", true),
+      (yearId ? db.from("sections").select("id, name, capacity, year_id, grades(name)").eq("school_id", schoolId).eq("year_id", yearId) : db.from("sections").select("id, name, capacity, year_id, grades(name), academic_years!inner(is_current)").eq("school_id", schoolId).eq("academic_years.is_current", true)),
       db.from("enrollments").select("section_id").eq("school_id", schoolId).eq("status", "active").limit(50000),
     ]);
     if (ex.error) throw ex.error; if (secs.error) throw secs.error;
@@ -83,6 +84,7 @@ function FormSection({ n, title, hint, children }: { n: number; title: string; h
 }
 
 function StudentSingleExtras({ schoolId, v, set, plain }: { schoolId: string; v: Record<string, string>; set: (x: Record<string, string>) => void; plain: (key: string) => React.ReactNode }) { const tt = useT();
+  const yearId = (useWorkspaceYear(schoolId)?.year?.id as string | undefined) ?? null;
   const [stages, setStages] = useState<Opt[]>([]), [grades, setGrades] = useState<Opt[]>([]), [secs, setSecs] = useState<Opt[]>([]);
   const [stage, setStage] = useState(""), [grade, setGrade] = useState(""), [sec, setSec] = useState("");
   useEffect(() => {
@@ -91,7 +93,7 @@ function StudentSingleExtras({ schoolId, v, set, plain }: { schoolId: string; v:
       const [st, gr, se] = await Promise.all([
         db.from("stages").select("id, name, sort_order").eq("school_id", schoolId).order("sort_order"),
         db.from("grades").select("id, name, stage_id, sort_order").eq("school_id", schoolId).order("sort_order"),
-        db.from("sections").select("id, name, grade_id, academic_years!inner(is_current)").eq("school_id", schoolId).eq("academic_years.is_current", true).order("name"),
+        (yearId ? db.from("sections").select("id, name, grade_id").eq("school_id", schoolId).eq("year_id", yearId).order("name") : db.from("sections").select("id, name, grade_id, academic_years!inner(is_current)").eq("school_id", schoolId).eq("academic_years.is_current", true).order("name")),
       ]);
       if (off) return;
       setStages(((st.data ?? []) as Row[]).map((x) => ({ id: x["id"], name: x["name"], parent: null })));
@@ -99,7 +101,7 @@ function StudentSingleExtras({ schoolId, v, set, plain }: { schoolId: string; v:
       setSecs(((se.data ?? []) as Row[]).map((x) => ({ id: x["id"], name: x["name"], parent: x["grade_id"] })));
     })();
     return () => { off = true; };
-  }, [schoolId]);
+  }, [schoolId, yearId]);
   const name = (l: Opt[], id: string) => l.find((x) => x.id === id)?.name ?? "";
   const bd = v["birth_date"] ? new Date(v["birth_date"] + "T00:00:00") : undefined;
   const ph = v["guardian_phone"] ?? "";
@@ -189,6 +191,7 @@ function fillDn(cur: Record<string, string>, key: string, val: string): Record<s
 }
 
 export function PeopleImport({ kind, schoolId }: { kind: PKind; schoolId: string }) { const tt = useT();
+  const yearId = (useWorkspaceYear(schoolId)?.year?.id as string | undefined) ?? null;
   const qc = useQueryClient();
   const provision = useServerFn(provisionAccounts);
   const fields = FIELDS[kind];
@@ -207,7 +210,7 @@ export function PeopleImport({ kind, schoolId }: { kind: PKind; schoolId: string
   const reset = () => { setBuf(null); setMap(null); setRows(null); setResults(null); setHeaders([]); setSheets(0); setLookups(null); setChoice(new Map()); setRaw([]); };
 
   async function check(list: RawRow[], ch = choice) {
-    const lk = lookups ?? await loadLookups(kind, schoolId);
+    const lk = lookups ?? await loadLookups(kind, schoolId, yearId);
     setLookups(lk); setRaw(list);
     setRows(validate(kind, list, { ...lk, sectionChoice: ch }));
   }
@@ -314,7 +317,7 @@ export function PeopleImport({ kind, schoolId }: { kind: PKind; schoolId: string
 
   async function retry() {
     if (!results) return;
-    const fresh = await loadLookups(kind, schoolId);
+    const fresh = await loadLookups(kind, schoolId, yearId);
     const again = validate(kind, results.filter(hasFailure).map((x) => x.row), { ...fresh, sectionChoice: choice });
     await write(again, results);
   }
@@ -336,7 +339,7 @@ export function PeopleImport({ kind, schoolId }: { kind: PKind; schoolId: string
     try {
       const raw: RawRow = { sheet: tt("w28.1050"), line: 1, values: Object.fromEntries(fields.map((f) => [f.key, single[f.key] ?? ""])), formulas: [] };
       if (kind === "students") raw.values["guardian_phone"] = single["guardian_phone"] ? "966" + single["guardian_phone"] : "";
-      const [r] = validate(kind, [raw], await loadLookups(kind, schoolId));
+      const [r] = validate(kind, [raw], await loadLookups(kind, schoolId, yearId));
       if (r!.errors.length) { setBusy(false); return void toast.error(r!.errors.join(tt("w28.443"))); }
       if (kind === "students" && single["relationship"] === "أخرى") {
         const other = (single["relationship_other"] ?? "").replace(/\s+/g, " ").trim().slice(0, 30);
