@@ -67,7 +67,7 @@ export function FamilyGifted({ studentId }: { studentId: string }) { const t = u
         {tried && issues.map((i) => <p key={i} className="text-xs text-destructive">{i}</p>)}
         <Button disabled={busy} onClick={() => void send()}>{busy ? t("ws25.gift.family.43") : t("ws25.gift.family.44")}</Button>
       </> : <p className="text-sm text-muted-foreground">{t("ws25.gift.family.45")}</p>}
-      {!!d.notes.length && <ul className="divide-y pt-2">{d.notes.map((n) => <li key={n.id} className="py-2 text-sm"><p className="text-xs text-muted-foreground">{n.at.slice(0, 10)} · {n.by_role === "student" ? t("ws25.gift.family.46") : t("ws25.gift.family.47")} · {NOTE_STATUS[n.status]}</p><p className="whitespace-pre-wrap">{n.body}</p>{n.review_note && <p className="text-xs text-muted-foreground">{t("ws25.gift.family.48")} {n.review_note}</p>}</li>)}</ul>}
+      {!!d.notes.length && <ul className="divide-y pt-2">{d.notes.map((n) => <li key={n.id} className="py-2 text-sm"><p className="text-xs text-muted-foreground">{n.at.slice(0, 10)} · {n.by_role === "student" ? t("ws25.gift.family.46") : t("ws25.gift.family.47")} �� {NOTE_STATUS[n.status]}</p><p className="whitespace-pre-wrap">{n.body}</p>{n.review_note && <p className="text-xs text-muted-foreground">{t("ws25.gift.family.48")} {n.review_note}</p>}</li>)}</ul>}
     </section>
   </div>;
 }

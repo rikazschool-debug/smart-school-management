@@ -55,7 +55,7 @@ async def main():
                 await g.get_by_role("button", name="تأكيد").first.click(); await g.get_by_role("button", name="تراجع").wait_for(timeout=20000)
                 await g.get_by_role("button", name="تراجع").click(); a = o.get_by_role("alertdialog"); await a.get_by_role("textbox").fill("لم تكتمل الأنشطة"); await a.get_by_role("button", name="تسجيل التراجع").click()
                 await g.get_by_text("لم تكتمل الأنشطة").wait_for(timeout=20000); check("[desktop] documented undo shows who and why", True); await o.screenshot(path=SH + "goals.png")
-                await dlg.get_by_role("tab", name="سجل الإجراءات").click(); lg = await dlg.inner_text(); check("[desktop] action log lists session, measure and undo", "تسجيل جلسة متابعة" in lg and "تسجيل قياس" in lg and "تراجع موثّق" in lg, lg[-600:])
+                await dlg.get_by_role("tab", name="سجل الإجراءات").click(); lg = await dlg.inner_text(); check("[desktop] action log lists session, measure and undo", "تسجيل جلسة متابعة" in lg and "تس��يل قياس" in lg and "تراجع موثّق" in lg, lg[-600:])
                 await dlg.get_by_role("tab", name="الأدلة").click(); await o.locator("#ev-title").fill("ورقة الاختبار القصير")
                 await o.get_by_label("اختيار صور أو PDF").set_input_files(["/tmp/browser/plan/page-a.png", "/tmp/browser/plan/page-b.png"])
                 await dlg.get_by_role("button", name="تدوير الصفحة 1").click(); await dlg.get_by_role("button", name="تأخير الصفحة 1").click()

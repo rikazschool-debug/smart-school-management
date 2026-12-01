@@ -15,7 +15,7 @@ import { tr, useT, localeOf } from "@/i18n";
 import { lazyT } from "@/i18n/ws27";
 
 /**
- * One calendar inside «الفعاليات ← الملخص والتقويم»: event sessions (evt_calendar, filtered by _evt_ok)
+ * One calendar inside «الفعالي��ت �� الملخص والتقويم»: event sessions (evt_calendar, filtered by _evt_ok)
  * + the user's own administrative items (adm_calendar: tasks, decisions, published duties, invited meetings).
  * Both sources are server-filtered per user; rows are de-duplicated by kind+id.
  */

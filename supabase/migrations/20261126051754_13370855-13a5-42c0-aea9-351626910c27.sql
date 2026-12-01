@@ -106,7 +106,7 @@ insert into public.au_operators values
  ('contains','يحتوي',array['text'],'one'),('not_contains','لا يحتوي',array['text'],'one'),('in','ضمن القائمة',array['status','text','uuid'],'list'),
  ('between','بين قيمتين',array['number','percent','date'],'two'),('empty','فارغ',array['number','percent','text','status','date','uuid'],'none'),
  ('not_empty','غير فارغ',array['number','percent','text','status','date','uuid'],'none'),('before','قبل تاريخ',array['date'],'one'),('after','بعد تاريخ',array['date'],'one'),
- ('within_days','خل��ل مدة (أيام)',array['date'],'one');
+ ('within_days','خلال مدة (أيام)',array['date'],'one');
 create table public.au_variables (event_code text not null references public.au_events(code) on delete cascade, key text not null, label text not null,
   type text not null check (type in ('number','percent','text','status','date','bool','uuid')), options text[], source text not null, primary key(event_code,key));
 insert into public.au_variables values

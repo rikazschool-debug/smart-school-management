@@ -2,7 +2,7 @@ CREATE OR REPLACE FUNCTION public.hr_guardian_candidates(_school uuid, _q text)
 RETURNS TABLE(id uuid, full_name text, employee_no text, national_id text, phone text, email text, job_title text)
 LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = public AS $$
 BEGIN
-  IF NOT public.can_edit_students(_school) THEN RAISE EXCEPTION 'غير مصرح'; END IF;
+  IF NOT public.can_edit_students(_school) THEN RAISE EXCEPTION 'غير ��صر��'; END IF;
   IF length(coalesce(trim(_q),'')) < 2 THEN RETURN; END IF;
   RETURN QUERY
   SELECT e.id, e.full_name, e.employee_no::text, e.national_id::text, e.phone::text, e.email::text, e.job_title::text

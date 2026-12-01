@@ -432,7 +432,7 @@ declare sch uuid := nullif(_f->>'school','')::uuid; fr date := nullif(_f->>'from
 begin
   case _key
   when 'R04' then
-    cols := '["الرقم","الاسم","المدرسة","المدينة","الحي","الشارع","المبنى","الرمز ال��ريدي"]';
+    cols := '["الرقم","الاسم","المدرسة","المدينة","الحي","الشارع","المبنى","الرمز البريدي"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.employee_no,e.full_name,(select name from schools where id=_hr_emp_school(e.id)),coalesce(a.city,'غير مسجل'),
         case when a.district is null then null when z.s then a.district else '••••' end, case when a.street is null then null when z.s then a.street else '••••' end,
         case when a.building is null then null when z.s then a.building else '••••' end, case when a.postal_code is null then null when z.s then a.postal_code else '••••' end) order by e.full_name),'[]'),

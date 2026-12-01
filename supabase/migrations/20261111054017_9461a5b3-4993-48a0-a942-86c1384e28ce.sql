@@ -80,7 +80,7 @@ begin
   return jsonb_build_object('wati_conv_id', c.wati_conv_id, 'wa_id', c.wa_id);
 end $$;
 
--- new inbound message �� notify the connected org's owners (not platform admins)
+-- new inbound message → notify the connected org's owners (not platform admins)
 create or replace function public._wa_process(_ev uuid) returns boolean language plpgsql security definer set search_path=public as $$
 declare e wa_webhook_events; p jsonb; t text; _conv uuid; _mid uuid; _st text; _new boolean; a record; _o uuid;
 begin

@@ -84,7 +84,7 @@ try {
   const won = [sA, sB].filter((x) => !x.error).length;
   check("13 concurrent submissions: only one reserves; pending is reserved but not counted as approved/spent", won === 1 && Number(g.lines[0].remaining) === 0 && Number(g.lines[0].approved) === 6 && Number(g.net_spent) === 62, [sA.error, sB.error, g.lines?.[0], g.net_spent]);
   const pend = sA.error ? dB.data : dA.data, loser = sA.error ? dA.data : dB.data;
-  const rj = await rej(apr.c, pend, "سعر غير مط��بق");
+  const rj = await rej(apr.c, pend, "سعر غير مطابق");
   g = (await get(pri.c, N)).data;
   check("14 rejection releases the reservation", !rj.error && Number(g.lines[0].remaining) === 4, [rj.error, g.lines?.[0]]);
   await off.c.rpc("pc_expense_action", { _id: loser, _action: "cancel", _rev: (await eget(owner.c, loser)).rev, _reason: "مكرر" });

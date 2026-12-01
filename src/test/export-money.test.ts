@@ -3,7 +3,7 @@ import { buildSheet, moneyValue } from "@/lib/export";
 
 describe("Excel money cells", () => {
   it("parses Arabic-digit riyal amounts", () => {
-    expect(moneyValue("٥٬٠٠٠٫٠٠ ر.س")).toBe(5000);
+    expect(moneyValue("٥��٠٠٠٫٠٠ ر.س")).toBe(5000);
     expect(moneyValue("٤٬٩٩٠٫٠٠ ر.س")).toBe(4990);
     expect(moneyValue("-1,250.50 ر.س")).toBe(-1250.5);
   });

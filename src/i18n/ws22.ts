@@ -529,7 +529,7 @@ const ar: Record<string, string> = {
   "ws22.pc.expense.37": "خاضع",
   "ws22.pc.expense.38": "ضريبة {vat} · ",
   "ws22.pc.expense.39": "الإجمالي {total}",
-  "ws22.pc.expense.40": "(معاينة — يحسب الخادم القيمة النهائية)",
+  "ws22.pc.expense.40": "(معا��نة — يحسب الخادم القيمة النهائية)",
   "ws22.pc.expense.41": "للتخفيض استخدم مبلغًا سالبًا (مثل −15).",
   "ws22.pc.expense.42": "تصحيح المصروف {ref}",
   "ws22.pc.expense.43": "تسجيل مصروف / فاتورة",
