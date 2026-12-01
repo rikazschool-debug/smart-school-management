@@ -216,7 +216,7 @@
 | تسجيل غياب طالب (`att.student.absent`) | att_tick + إشعار الأسرة القائم |
 | إنشاء طلب استئذان (`gate.exit.requested`) | قائم في البوابة |
 | اعتماد أو رفض إجازة (`hr.leave.decided`) | إشعار قائم |
-| عدم تنفي�� واجب (`edu.homework.missed`) | hw_tick |
+| عدم تنفيذ واجب (`edu.homework.missed`) | hw_tick |
 | نشر واجب أو اختبار (`edu.homework.published`) | hw_tick يُشعر الطلاب |
 | طلب زيارة ولي أمر (`gv.visit.requested`) | قائم |
 | زيارة صفية مجدولة (`ev.visit.scheduled`) | قائم |
@@ -227,7 +227,7 @@
 | قرار تكليف معلم بمقرر (`course.assignment.decided`) | decide_assignment |
 | طلب صيانة باص (`mt.bus.request`) | قائم |
 | تسجيل عملية سداد (`fin.payment.recorded`) | إشعار ولي الأمر قائم |
-| إنشاء تذكرة دعم (`sup.ticket.created`) | support_* يُشعر المعالج |
+| إنشاء تذكر�� دعم (`sup.ticket.created`) | support_* يُشعر المعالج |
 
 ## حدود المرحلة E
 

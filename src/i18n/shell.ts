@@ -79,7 +79,7 @@ export const shellEn: Dict = {
   "وصولك موقوف حاليًا": "Your access is currently suspended", "أوقفت إدارة المؤسسة وصول حسابك. سجلك في المدرسة لم يتغير. تواصل مع الإدارة لإعادة الوصول، ثم اضغط «تحديث».": "The organization has suspended your account access. Your school record is unchanged. Contact administration to restore access, then press “Refresh”.",
   "تحديث": "Refresh", "خروج": "Sign out", "حسابك بانتظار استكمال الربط": "Your account is waiting to be linked", "دخلت بنجاح، لكن حسابك غير مرتبط بعد بسجلك في المدرسة. تواصل مع إدارة المدرسة لاستكمال الربط، ثم اضغط «تحديث».": "You signed in, but your account is not yet linked to your school record. Contact the school administration to finish linking, then press “Refresh”.",
   "مرحبًا بك في ركاز": "Welcome to Rikaz", "لا توجد لك عضوية بعد. إن كانت مدرستك قد دعتك، اطلب منهم التأكد من بريدك ثم حدّث الصفحة. أو سجّل مؤسستك الآن لتصبح مالكها.": "You have no membership yet. If your school invited you, ask them to check your email, then refresh the page. Or register your organization now to become its owner.",
-  "تم إنشاء ا��مؤسسة والمدرسة": "Organization and school created", "اسم المؤسسة أو المجموعة التعليمية": "Organization or education group name", "اسم أول مدرسة أو فرع": "Name of the first school or branch",
+  "تم إنشاء المؤسسة والمدرسة": "Organization and school created", "اسم المؤسسة أو المجموعة التعليمية": "Organization or education group name", "اسم أول مدرسة أو فرع": "Name of the first school or branch",
   "جارٍ…": "Working…", "تسجيل المؤسسة": "Register organization",
   // shared components
   "جارٍ التحميل…": "Loading…", "إعادة المحاولة": "Try again", "ليست لديك صلاحية لهذه الصفحة في السياق الحالي.": "You do not have permission for this page in the current context.",
@@ -108,7 +108,7 @@ export const shellEn: Dict = {
   "الأحد–الخميس، 7:00 ص – 3:00 م": "Sunday–Thursday, 7:00 AM – 3:00 PM", "نرد عادة خلال يوم عمل واحد.": "We usually reply within one working day.",
   "المساعد سند": "Sanad assistant", "سند": "Sanad", "يجيب من سجلاتك فقط": "Answers from your records only", "إغلاق": "Close",
   "مرحبًا، أنا سند. اسألني عن بيانات لوحتك أو عن طريقة استخدام أقسام ركاز.": "Hi, I'm Sanad. Ask me about your dashboard data or how to use Rikaz sections.",
-  "سند يراجع سجلاتك…": "Sanad is checking your records…", "اكتب سؤالك…": "Type your question…", "سؤال لسند": "Question for Sanad", "إرسال السؤال": "Send question", "تعذر الوصول إلى المساعد": "Could not reach the assistant",
+  "سند يراجع سجلاتك��": "Sanad is checking your records…", "اكتب سؤالك…": "Type your question…", "سؤال لسند": "Question for Sanad", "إرسال السؤال": "Send question", "تعذر الوصول إلى المساعد": "Could not reach the assistant",
   "ما الذي يمكنك مساعدتي فيه؟": "What can you help me with?", "لخّص لي أهم الأرقام في لوحتي": "Summarize the key numbers on my dashboard",
   "ما آخر درجات أبنائي؟": "What are my children's latest grades?", "هل توجد رحلات أو فعاليات قادمة؟": "Are there upcoming trips or events?", "كم الرسوم المتبقية على أبنائي؟": "How much is still owed for my children?",
   "كم عدد المعلمين وتخصصاتهم؟": "How many teachers are there and what do they teach?", "ما الشعب وعدد الطلاب في كل شعبة؟": "What are the sections and how many students in each?", "ما الواجبات المستحقة هذا الأسبوع؟": "What homework is due this week?",

@@ -14,7 +14,7 @@ alter table public.hr_title_roles enable row level security;
 revoke all on public.hr_title_roles from anon, authenticated;
 
 create or replace function public._hr_title_norm(_t text) returns text language sql immutable as $$
-  select regexp_replace(translate(lower(btrim(coalesce(_t,''))),'أإآةى','ااا��ي'),'\s+',' ','g') $$;
+  select regexp_replace(translate(lower(btrim(coalesce(_t,''))),'أإآةى','اااهي'),'\s+',' ','g') $$;
 
 create or replace function public.hr_title_role_list(_org uuid) returns jsonb
 language plpgsql stable security definer set search_path to 'public' as $$

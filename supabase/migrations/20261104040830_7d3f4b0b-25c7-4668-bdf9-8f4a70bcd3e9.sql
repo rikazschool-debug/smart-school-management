@@ -236,7 +236,7 @@ declare me uuid := auth.uid(); b mt_buses;
 begin
   select * into b from mt_buses where id=_bus for update;
   if b.id is null then raise exception 'الباص غير موجود'; end if;
-  if not _mt_ok(me,b.school_id,'bus','fleet') then raise exception 'تغيير حالة ا��باص لمسؤول الحركة أو المالك' using errcode='42501'; end if;
+  if not _mt_ok(me,b.school_id,'bus','fleet') then raise exception 'تغيير حالة الباص لمسؤول الحركة أو المالك' using errcode='42501'; end if;
   if _status not in ('available','stopped','inspection') then raise exception 'حالة غير معروفة'; end if;
   if b.op_status = _status then return; end if;
   if length(trim(coalesce(_note,''))) < 3 then raise exception 'اكتب سبب التغيير أو نتيجة الفحص'; end if;

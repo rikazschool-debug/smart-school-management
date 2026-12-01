@@ -643,7 +643,7 @@ declare i evt_items; c text[]; begin
   insert into evt_staff(item_id, user_id, caps, granted_by) values (_item, _user, c, auth.uid())
     on conflict (item_id, user_id) do update set caps=excluded.caps, granted_by=excluded.granted_by;
   perform _evt_log(_item, null, 'staff_set', jsonb_build_object('user', _evt_name(_user), 'caps', c));
-  perform _notify(_user, i.school_id, 'event', 'فُوّضت لإدارة دورة', i.title, '/app/events?item=' || i.id, 'evt-staff:' || i.id || ':' || array_to_string(c, ','));
+  perform _notify(_user, i.school_id, 'event', 'فُوّضت لإدارة دو��ة', i.title, '/app/events?item=' || i.id, 'evt-staff:' || i.id || ':' || array_to_string(c, ','));
 end $$;
 
 -- ============ forms ============

@@ -3,7 +3,7 @@ import { waTplAutofill, waTplCheck, waTplFromWati } from "./wa-template";
 
 const base = { id: "t1", name: "open_chat_v2", category: "MARKETING", status: "approved", type: "template", language_option: { text: "Arabic" },
   body_original: "أهلاً {{name}} — {{branch}} — رقم {{2}}", header: { type: "none" }, buttons: [{ type: "quick_reply", parameter: { text: "متابعة الطلب" } }],
-  custom_params: [{ name: "name", value: "ع��دالله" }, { name: "branch", value: "قناديل" }, { name: "2", value: "123" }], carousel_cards: [] };
+  custom_params: [{ name: "name", value: "عبدالله" }, { name: "branch", value: "قناديل" }, { name: "2", value: "123" }], carousel_cards: [] };
 
 describe("WhatsApp templates", () => {
   it("excludes authentication / login-code templates", () => {

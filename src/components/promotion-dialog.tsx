@@ -55,7 +55,7 @@ function Promotion({ schoolId, onDone }: { schoolId: string; onDone: () => void 
     setBusy(false);
     if (error) return void toast.error(arabicError(error));
     const d = data as unknown as { done: number; skipped: Row[] };
-    toast.success(`اعتُمدت الدفعة: ${d.done} طالب${d.skipped.length ? ` — استُبعد ${d.skipped.length} (منسحب أو معالج سابقًا)` : ""}`);
+    toast.success(`اعتُمدت الدفعة: ${d.done} ط��لب${d.skipped.length ? ` — استُبعد ${d.skipped.length} (منسحب أو معالج سابقًا)` : ""}`);
     void qc.invalidateQueries(); onDone();
   };
   if (years.isLoading) return <LoadingState />;

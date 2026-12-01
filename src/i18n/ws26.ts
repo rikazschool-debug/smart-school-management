@@ -528,7 +528,7 @@ const ar: Dict = {
   "ws26.guidance_cases.510": "إضافة مرفق",
   "ws26.guidance_cases.511": "مشاركة ملخص مع ولي الأمر",
   "ws26.guidance_cases.512": "سحب ملخص من ولي الأمر",
-  "ws26.guidance_cases.513": "سجل الاطلاع على الملف",
+  "ws26.guidance_cases.513": "سجل الاطلاع على الم��ف",
   "ws26.guidance_cases.514": "من فتح هذه الحالة ومتى (مرة كل 10 دقائق لكل شخص).",
   "ws26.guidance_cases.515": "لا يوجد.",
   "ws26.guidance_cases.516": "تعذر فتح الإحالة المرتبطة.",
