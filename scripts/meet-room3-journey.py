@@ -53,7 +53,7 @@ async def main():
         await t.screenshot(path=str(SH / "r_t_before_req.png"))
         await t.get_by_role("button", name="طلب مشاركة الشاشة").click(); await host.wait_for_timeout(2500)
         await host.screenshot(path=str(SH / "r_host_before_grant.png"))
-        if not await host.get_by_role("button", name="السماح بمشاركة الشاشة").count(): await host.get_by_role("button", name="المشاركون").click()
+        if not await host.get_by_role("button", name="السماح بمش��ركة الشاشة").count(): await host.get_by_role("button", name="المشاركون").click()
         await host.get_by_role("button", name="السماح بمشاركة الشاشة").click(); await t.wait_for_timeout(3000)
         await t.get_by_role("button", name="مشاركة الشاشة").click()
         await t.get_by_test_id("my-screen-preview").wait_for(timeout=20000); await t.wait_for_timeout(6000)
@@ -68,7 +68,7 @@ async def main():
         await host.screenshot(path=str(SH / "r2_host_view.png"))
         await host.get_by_role("button", name="سحب إذن الشاشة").click(); await t.wait_for_timeout(6000)
         gone = await t.get_by_test_id("my-screen-preview").count() == 0 and await pr.get_by_test_id("screen-view").count() == 0
-        btn = await t.get_by_role("button", name="مشاركة الشاشة", exact=True).count()
+        btn = await t.get_by_role("button", name="��شاركة الشاشة", exact=True).count()
         check("6 revoking permission stops the share for everyone and removes the share button", gone and btn == 0, [gone, btn, await t.get_by_test_id("my-screen-preview").count(), await pr.get_by_test_id("screen-view").count()])
         # remove principal, cannot return
         await host.get_by_test_id("person-مديرة الفرع ب").get_by_role("button", name="إزالة").click(); await confirm(host)

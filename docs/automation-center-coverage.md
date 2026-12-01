@@ -115,7 +115,7 @@
 | الحدث | القسم | المصدر | النوع | التوقيت | الحساسية | منع التكرار | الأتمتة القائمة | الحالة |
 |---|---|---|---|---|---|---|---|---|
 | إلغاء عملية سداد (`fin.payment.cancelled`) | student_finance | `sf_events (سجل الأحداث المالية المركزي)` | trigger | فوري | sensitive | collection_id | — | مرتبط ومختبَر — مدير النظام يُشعَر أصلًا عبر _sf_owners_notify والأسرة عبر _sf_notify_guardians — لا تكرار؛ المتاح: المحاسب ومدير المدرسة ومهام وطلبات مراجعة |
-| تسجيل خصم أو تسوية (`fin.discount.applied`) | student_finance | `sf_events (سجل الأحداث المالية المركزي)` | trigger | فوري | sensitive | discount_id | — | مرتبط ومختبَر — مدير النظام يُشعَر أصلًا عبر _sf_owners_notify والأسرة عبر _sf_notify_guardians — لا تكرار؛ المتاح: المحاسب ومدير المدرسة ومهام وطلبات مراجعة |
+| تسجيل خصم أو تسوية (`fin.discount.applied`) | student_finance | `sf_events (سجل الأحداث المالية المركزي)` | trigger | فوري | sensitive | discount_id | — | مرتبط ومختبَر — مدير النظام يُشعَر أصلًا عبر _sf_owners_notify والأسرة عبر _sf_notify_guardians — لا تكرار؛ المتاح: المحاسب ومدير ��لم��رسة ومهام وطلبات مراجعة |
 | نشر النتائج (`edu.results.published`) | bt_homework | `homework_grades (published_at)` | trigger | فوري | sensitive | homework_id | — | مرتبط ومختبَر — الأسرة تُشعَر أصلًا عبر _hw_notify — غير متاحة هنا |
 | بداية التسجيل في فعالية (`evt.registration.opened`) | evt_general | `evt_items + evt_sessions` | scan | عند الموعد | normal | item | — | مرتبط ومختبَر — الأسر تُبلَّغ عبر مسار الفعاليات القائم — للمنظمين والإدارة فقط |
 | قرب موعد فعالية (`evt.item.upcoming`) | evt_general | `evt_items + evt_sessions` | scan | يومي | normal | item+day | — | مرتبط ومختبَر — الأسر تُبلَّغ عبر مسار الفعاليات القائم — للمنظمين والإدارة فقط |
@@ -146,7 +146,7 @@
 | تسجيل عملية سداد (`fin.payment.recorded`) | student_finance | `sf_collections` | trigger | فوري | sensitive | collection_id | إشعار ولي الأمر قائم | مغطى بوظيفة قائمة / ممنوع — إشعار داخلي فقط؛ لا مبالغ في النص — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | إنشاء طلب تسجيل (`ad.application.created`) | admissions | `ad_applications` | trigger | فوري | sensitive | application_id | _ad_notify قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تغيير حالة طلب التسجيل (`ad.application.status`) | admissions | `ad_events` | trigger | فوري | sensitive | application_id+status | _ad_notify | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
-| تقديم طلب إجازة (`hr.leave.requested`) | hr_leave | `hr_leave_requests` | trigger | فوري | restricted | request_id | مسار الإجازات يُشعر المدير | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى الم��ار الحالي لمنع التكرار |
+| تقديم طلب إجازة (`hr.leave.requested`) | hr_leave | `hr_leave_requests` | trigger | فوري | restricted | request_id | مسار الإجازات يُشعر المدير | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تكليف إداري متأخر (`adm.task.overdue`) | admin_tasks | `adm_tasks` | scan | حسب جدولة القاعدة | normal | task+due_date | adm_daily_reminders يذكّر المكلَّف قبل الموعد بيوم — لا تداخل | مرتبط ومختبَر |
 | طلب إداري بلا معالجة (`adm.request.stale`) | admin_requests | `adm_requests` | scan | حسب جدولة القاعدة | normal | request+submitted | — | مرتبط ومختبَر — لا تداخل مع إشعار التقديم القائم |
 | اعتماد أو رفض إجازة (`hr.leave.decided`) | hr_leave | `hr_leave_moves` | trigger | فوري | restricted | request_id+stage | إشعار قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
@@ -170,7 +170,7 @@
 | انخفاض نسبة التحصيل (`fin.collection.low`) | student_finance | `sf_obligations + sf_allocations` | scan | حسب جدولة القاعدة | sensitive | school+ISO week | — | مرتبط ومختبَر — تجميعي للإدارة فقط |
 | اشتراك طالب في النقل (`fin.transport.subscribed`) | student_finance | `sf_transport` | trigger | فوري بعد حفظ المعاملة | normal | transport row | — | مرتبط ومختبَر |
 | تسجيل طالب جديد (`people.student.created`) | people_family | `students` | trigger | فوري بعد حفظ المعاملة | sensitive | student | — | مرتبط ومختبَر |
-| تأخر تنفيذ خطة علاجية (`edu.remedial.late`) | remedial_plans | `edu_programs` | scan | حسب جدولة القاعدة | sensitive | program+end_date | — | مرتبط ومختبَر |
+| تأخر تنفيذ خطة علاجية (`edu.remedial.late`) | remedial_plans | `edu_programs` | scan | حسب جدولة القاعد�� | sensitive | program+end_date | — | مرتبط ومختبَر |
 | انتهاء التسجيل (`evt.registration.closed`) | evt_general | `evt_items` | scan | حسب جدولة القاعدة | normal | item | — | مرتبط ومختبَر |
 | اكتمال العدد المسموح (`evt.capacity.full`) | evt_general | `evt_applications` | trigger | فوري بعد حفظ المعاملة | normal | item | — | مرتبط ومختبَر |
 | قرب انتهاء صلاحية مفتاح API (`api.key.expiring`) | _owner_integrations | `api_keys` | scan | حسب جدولة القاعدة | sensitive | key+expires_at | _api_alert جزئيًا | مرتبط ومختبَر |

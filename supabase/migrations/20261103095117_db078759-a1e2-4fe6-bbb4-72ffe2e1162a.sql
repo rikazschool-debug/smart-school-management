@@ -158,7 +158,7 @@ begin
   if not is_org_owner(_org) then raise exception 'إدارة الصلاحيات لمالك المؤسسة' using errcode='42501'; end if;
   if _user = auth.uid() then raise exception 'لا يمكن تعديل صلاحياتك بنفسك'; end if;
   if _assign then
-    if not _perm_staff(_org,_user) then raise exception 'حسابات الطلاب وأولياء الأمور لا ��ُمنح أدوارًا إدارية'; end if;
+    if not _perm_staff(_org,_user) then raise exception 'حسابات الطلاب وأولياء الأمور لا تُمنح أدوارًا إدارية'; end if;
     if not exists(select 1 from perm_roles where id=_role and archived_at is null and (org_id is null or org_id=_org)) then raise exception 'الدور غير متاح'; end if;
     if _school_ids is not null and exists(select 1 from unnest(_school_ids) s where school_org(s) is distinct from _org) then raise exception 'فرع خارج المؤسسة'; end if;
     if _limit is not null and _limit < 0 then raise exception 'حد الاعتماد غير صالح'; end if;

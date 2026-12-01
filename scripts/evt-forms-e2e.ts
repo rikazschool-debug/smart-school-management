@@ -35,7 +35,7 @@ try {
     const o = (await c.rpc("create_organization", { _org_name: name, _school_name: school })).data as string;
     orgs.push(o); const s = (await admin.from("schools").select("id").eq("org_id", o).single()).data!.id; S.push(s); tr.addSchool(s); return o;
   };
-  const OA = await mk("ownerA", "مجموعة تجربة النماذج", "مدرس�� النماذج الأولى");
+  const OA = await mk("ownerA", "مجموعة تجربة النماذج", "مدرسة النماذج الأولى");
   const S1 = S[0]!;
   const S2 = (await admin.from("schools").insert({ org_id: OA, name: "مدرسة النماذج الثانية" }).select("id").single()).data!.id; S.push(S2); tr.addSchool(S2);
   const OB = await mk("ownerB", "مؤسسة أخرى للنماذج", "مدرسة المؤسسة الأخرى");

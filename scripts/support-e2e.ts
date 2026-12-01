@@ -31,7 +31,7 @@ try {
   const org2 = (await owner2.c.rpc("create_organization", { _org_name: "مؤسسة أخرى", _school_name: "فرع س" })).data; orgs.push(org2);
   const C = (await owner2.c.from("schools").select("id").eq("org_id", org2).single()).data!.id; tr.addSchool(C);
   for (const [u, r, s] of [[pr1, "principal", A], [pr2, "principal", B], [tch, "teacher", A], [stu, "student", A], [gua, "guardian", A]] as any[]) await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: s, role: r });
-  const kid = (await admin.from("students").insert({ school_id: A, full_name: "ابن الاختبار", user_id: stu.id }).select().single()).data!;
+  const kid = (await admin.from("students").insert({ school_id: A, full_name: "ابن الاختبا��", user_id: stu.id }).select().single()).data!;
   const other = (await admin.from("students").insert({ school_id: A, full_name: "طالب آخر" }).select().single()).data!;
   const g = (await admin.from("guardians").insert({ school_id: A, full_name: "ولي الاختبار", user_id: gua.id }).select().single()).data!;
   await admin.from("student_guardians").insert({ school_id: A, student_id: kid.id, guardian_id: g.id, relationship: "father", can_follow: true, verified: true });
@@ -102,7 +102,7 @@ try {
 
   // 14 platform scope
   const tP = await tch.c.rpc("support_create", { _scope: "platform", _school: A, _title: "مشكلة منصة", _body: "لا يعمل", _priority: "normal", _category: null, _student: null, _client_key: null });
-  const pOk = await owner.c.rpc("support_create", { _scope: "platform", _school: A, _title: "مشكلة في المنصة", _body: "تأخر التحميل", _priority: "high", _category: null, _student: null, _client_key: null });
+  const pOk = await owner.c.rpc("support_create", { _scope: "platform", _school: A, _title: "مشك��ة في المنصة", _body: "تأخر التحميل", _priority: "high", _category: null, _student: null, _client_key: null });
   const paL = ids(await list(pa, "manage")), prL = ids(await list(pr1, "manage"));
   check("14 platform support only from owners/principals; platform admin sees it but never internal tickets; principals don't see owner's platform ticket",
     !!tP.error && !pOk.error && paL.includes(pOk.data) && !paL.includes(T) && !prL.includes(pOk.data), [tP.error?.message, pOk.error, paL.length]);

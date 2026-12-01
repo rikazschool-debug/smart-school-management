@@ -175,7 +175,7 @@ try {
   const bad1 = await owner.c.rpc("pc_form_save", { _org: org, _core: [], _fields: [{ label: "=HYPERLINK(1)", type: "text" }], _note: null });
   const bad2 = await owner.c.rpc("pc_form_save", { _org: org, _core: [{ key: "lines", label: "البنود", required: false }, { key: "total_override", label: "x" }], _fields: [], _note: null });
   const offForm = await off.c.rpc("pc_form_save", { _org: org, _core: [], _fields: [], _note: null });
-  const sv = await owner.c.rpc("pc_form_save", { _org: org, _core: [{ key: "supplier", label: "اسم المورد", help: "كما في الفاتورة" }, { key: "lines", label: "الأصناف", required: false }, { key: "invoice_date", label: "تاريخ الفاتورة", required: true }],
+  const sv = await owner.c.rpc("pc_form_save", { _org: org, _core: [{ key: "supplier", label: "اسم المورد", help: "كما في الفاتورة" }, { key: "lines", label: "الأصناف", required: false }, { key: "invoice_date", label: "تاريخ الفات��رة", required: true }],
     _fields: [{ label: "رقم أمر العمل", type: "text", required: true }, { label: "نوع الشراء", type: "choice", options: ["عاجل", "عادي"], required: true }, { label: "صورة المنتج", type: "file", required: true }], _note: "تجربة" });
   const fg0 = (await off.c.rpc("pc_form_get", { _org: org })).data as any;
   const ePre = await expense(off.c, C3, 10);
@@ -185,7 +185,7 @@ try {
   const linesCore = pub.core.find((c: any) => c.key === "lines");
   check("11 form: formulas/unknown fields/staff edits refused; draft hidden from staff until published; protected fields stay required", !!bad1.error && !!bad2.error && !!offForm.error && !sv.error
     && !fg0.versions.some((v: any) => v.status === "draft") && linesCore.required === true && pub.core.find((c: any) => c.key === "supplier").label === "اسم المورد", [bad1.error, bad2.error, offForm.error, sv.error]);
-  const eNew = await off.c.rpc("pc_expense_save", { _org: org, _id: null, _d: { custody_id: C3, purchase_date: today, description: "بنموذج", supplier: "مورد النموذج", lines: [{ description: "x", amount: 20 }], custom: { [pub.fields[0].key]: "=cmd()" } }, _rev: 0, _key: k() });
+  const eNew = await off.c.rpc("pc_expense_save", { _org: org, _id: null, _d: { custody_id: C3, purchase_date: today, description: "بنموذج", supplier: "مورد ا��نموذج", lines: [{ description: "x", amount: 20 }], custom: { [pub.fields[0].key]: "=cmd()" } }, _rev: 0, _key: k() });
   const eNew2 = await off.c.rpc("pc_expense_save", { _org: org, _id: null, _d: { custody_id: C3, purchase_date: today, description: "بنموذج", supplier: "مورد النموذج", lines: [{ description: "x", amount: 20 }], custom: { [pub.fields[0].key]: "WO-77" } }, _rev: 0, _key: k() });
   await file(off.c, "expense", eNew2.data);
   let ng = await eget(off.c, eNew2.data);

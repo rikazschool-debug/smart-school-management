@@ -217,7 +217,7 @@ declare g sv4_programs; s sv4_sessions; st timestamptz:=(_p->>'starts_at')::time
  if _id is null then insert into sv4_sessions(program_id,starts_at,ends_at,location) values(_program,st,en,nullif(trim(_p->>'location'),'')) returning id into nid;
  else select * into s from sv4_sessions where id=_id and program_id=_program for update; if s.id is null or s.status<>'scheduled' then raise exception 'الجلسة غير متاحة'; end if;
   if s.rev is distinct from (_p->>'rev')::int then raise exception 'تغيّرت النسخة؛ أعد التحميل'; end if;
-  if exists(select 1 from sv4_attendance where session_id=_id) then raise exception 'سُجل حضور الجلسة؛ لا يُغيّر وقتها'; end if;
+  if exists(select 1 from sv4_attendance where session_id=_id) then raise exception 'سُجل حضور الجلسة؛ لا يُغ��ّر وقتها'; end if;
   update sv4_sessions set starts_at=st,ends_at=en,location=nullif(trim(_p->>'location'),''),rev=rev+1 where id=_id; nid:=_id; end if;
  perform private._sv_ev(g.org_id,g.school_id,'sv4_program',_program,'session',jsonb_build_object('session',nid)); return nid; end $$;
 create or replace function private.sv4_session_cancel(_id uuid, _reason text) returns void language plpgsql security definer set search_path=public as $$

@@ -295,7 +295,7 @@ end $$;
 create or replace function public.adm_duty_remove(_id uuid, _reason text) returns void language plpgsql security definer set search_path=public as $$
 declare a adm_duty_assignments; ro adm_duty_rosters; begin
   select * into a from adm_duty_assignments where id=_id for update;
-  if a.id is null then raise exception 'غير م��جود'; end if;
+  if a.id is null then raise exception 'غير موجود'; end if;
   ro := _duty_roster_for(a.roster_id, null);
   if a.status <> 'assigned' then raise exception 'المناوبة ليست قائمة'; end if;
   if ro.status = 'draft' then
