@@ -753,7 +753,7 @@ const ar: Dict = {
   "ws26.guidance_board.735": "لا يوجد ما يحتاج إجراءً الآن.",
   "ws26.guidance_board.736": " · الموعد {p0}",
   "ws26.guidance_board.737": "الأعداد من سجلات التوجيه ضمن صلاحيتك فقط.",
-  "ws26.guidance_hub.738": "اليو�� والمواعيد",
+  "ws26.guidance_hub.738": "اليوم والمواعيد",
   "ws26.guidance_hub.739": "لوحة العمل والمواعيد",
   "ws26.guidance_hub.740": "طلبات المعلمين",
   "ws26.guidance_hub.741": "الإحالات الطلابية",

@@ -44,7 +44,7 @@ declare d jsonb; begin
   begin d := _au_tpl_fill(t.def, t.params, _au_tpl_defaults(_org, t.params));
   exception when others then
     if exists (select 1 from jsonb_array_elements(t.params) p where p->>'type'='letter_template') then return 'لا يوجد قالب خطاب مفعّل في المجموعة؛ أضِف قالبًا من قسم الموارد البشرية أولًا'; end if;
-    if exists (select 1 from jsonb_array_elements(t.params) p where p->>'type'='mt_category') then return 'لا توجد فئة صيانة مفعّل�� في المجموعة؛ أضِف فئة من إعدادات الصيانة أولًا'; end if;
+    if exists (select 1 from jsonb_array_elements(t.params) p where p->>'type'='mt_category') then return 'لا توجد فئة صيانة مفعّلة في المجموعة؛ أضِف فئة من إعدادات الصيانة أولًا'; end if;
     return sqlerrm; end;
   return _au_tpl_check(t.event_code, d); end $function$;
 
@@ -74,7 +74,7 @@ insert into public.au_templates(org_id,code,name,description,goal,category,secti
  '[{"key": "cat", "label": "فئة الصيانة", "type": "mt_category"}, {"key": "days", "label": "أيام الانتظار قبل المتابعة", "type": "days_n", "default": 3, "min": 1, "max": 60, "unit": "يوم"}]'::jsonb,'active',1),
 (null,'evt.registration_opened','إشعار بدء التسجيل في فعالية','يبلغ منظم الفعالية وشؤون الطلاب عند فتح التسجيل.','متابعة فتح التسجيل في وقته','الأنشطة والفعاليات','evt_general','evt.registration.opened','low',
  '{"schedule": {"type": "condition", "quiet": false}, "steps": [{"type": "notify", "title": "بدأ التسجيل في فعالية", "body": "السعة: {{capacity}}", "recipients": ["organizer", "student_affairs"]}]}'::jsonb,'[]'::jsonb,'active',1),
-(null,'evt.upcoming_reminder','تذكير بفعالية قريبة','يذكّر منظم الفعالية قبل موعدها بالمدة المحددة مع عدد المسجلين.','الاستعداد المبكر للفعاليات','الأنشطة والفعاليات','evt_general','evt.item.upcoming','low',
+(null,'evt.upcoming_reminder','تذكير بفعالية قريبة','يذكّر منظم الفعالية قبل موعدها بالمدة المحددة مع عدد المسجلي��.','الاستعداد المبكر للفعاليات','الأنشطة والفعاليات','evt_general','evt.item.upcoming','low',
  '{"schedule": {"type": "daily", "at": "07:00", "quiet": false}, "when": {"var": "days_left", "op": "lte", "value": "$p:days"}, "steps": [{"type": "reminder", "title": "فعالية بعد {{days_left}} يوم", "body": "عدد المسجلين: {{registered}}", "recipients": ["organizer"]}]}'::jsonb,
  '[{"key": "days", "label": "التذكير قبل الموعد", "type": "days_n", "default": 3, "min": 1, "max": 60, "unit": "يوم"}]'::jsonb,'active',1),
 (null,'evt.trip_low_registration','متابعة رحلة قريبة قليلة التسجيل','يذكّر منظم الرحلة قبل موعدها، ويصعّد لمدير المدرسة إن بقي عدد المسجلين أقل من الحد.','قرار مبكر بشأن الرحلات ضعيفة الإقبال','الأنشطة والفعاليات','evt_trips','evt.trip.upcoming','low',

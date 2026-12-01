@@ -115,7 +115,7 @@ try {
     ids(s1).length === 0 && ids(s2).length === 0 && !JSON.stringify(s3.data).includes("سرّيxyz") && !JSON.stringify(st.data).includes("سرّيxyz") && !JSON.stringify(allN).includes("سرّيxyz"), [ids(s1), ids(s2)]);
   const reassign = await act(owner, T6, "assign", pr2.id);
   const newNotes = (((await get(pr2, T6)).data?.notes ?? []) as any[]).map((n) => n.body), oldA = await get(tchB, T6);
-  check("8 a new person in charge does not inherit the private note; the old one loses access", !reassign.error && !newNotes.some((b) => b.includes("سرّيxyz")) && !!oldA.error, [reassign.error, newNotes]);
+  check("8 a new person in charge does not inherit the private note; the old one loses access", !reassign.error && !newNotes.some((b) => b.includes("سر��يxyz")) && !!oldA.error, [reassign.error, newNotes]);
 
   // 9 platform admin + direct access
   const paInt = await get(pa, T6), paList = await list(pa, "manage", {});

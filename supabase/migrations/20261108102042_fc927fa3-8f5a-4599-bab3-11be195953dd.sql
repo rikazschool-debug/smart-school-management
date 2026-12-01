@@ -33,7 +33,7 @@ select pg_temp.patch('public._evt_check_answers(jsonb,jsonb,text)', array[
         continue;
       end if;
       if jsonb_array_length(v) > coalesce((f->>'max_files')::int, 1) then raise exception 'عدد الملفات في «%» أكبر من المسموح (%)', lbl, coalesce((f->>'max_files')::int, 1); end if;
-      if exists(select 1 from jsonb_array_elements(v) x where jsonb_typeof(x) <> 'string' or (x#>>'{}') !~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') then raise exception 'ملف غير صالح في ��%»', lbl; end if;
+      if exists(select 1 from jsonb_array_elements(v) x where jsonb_typeof(x) <> 'string' or (x#>>'{}') !~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') then raise exception 'ملف غير صالح في «%»', lbl; end if;
       if (select count(distinct x#>>'{}') from jsonb_array_elements(v) x) <> jsonb_array_length(v) then raise exception 'ملف مكرر في «%»', lbl; end if;
       outp := outp || jsonb_build_object(fid, v);
       continue;

@@ -98,7 +98,7 @@ try {
   const fields = [
     { id: "sec1", kind: "section", label: "بيانات المشارك" },
     { id: "pname", kind: "text", label: "اسم المشارك", required: true, role: "name" },
-    { id: "bdate", kind: "date", label: "��اريخ الميلاد", required: true, role: "birth_date" },
+    { id: "bdate", kind: "date", label: "تاريخ الميلاد", required: true, role: "birth_date" },
     { id: "gphone", kind: "phone", label: "جوال ولي الأمر", required: true, role: "phone", audience: "external" },
     { id: "level", kind: "select", label: "المستوى", options: ["مبتدئ", "متوسط"], required: true },
     { id: "agree", kind: "checkbox", label: "أوافق على الشروط", required: true },

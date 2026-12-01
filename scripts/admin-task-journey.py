@@ -29,7 +29,7 @@ async def main():
             return "مستخدم غير متاح" not in dl and "أصدر التكليف" in dl and "\n—" not in dl
         chk("N1 assignee sees party names", await names_ok(t1))
         chk("N0 assigner sees party names", await names_ok(vp))
-        await t1.get_by_role("button", name="اطلعت على التكليف").click(); chk("B2 assignee acknowledges", await toast(t1, "سُجّل اطلاعك"))
+        await t1.get_by_role("button", name="اطلع�� على التكليف").click(); chk("B2 assignee acknowledges", await toast(t1, "سُجّل اطلاعك"))
         await t1.fill("#pg", "40"); await t1.fill("#nt", "بدأت"); await t1.get_by_role("button", name="حفظ التقدم").click(); chk("B3 progress saved", await toast(t1, "حُدّث التقدم"))
         await t1.fill("#cm", "سؤال عن الصيغة"); await t1.get_by_role("button", name="طلب توضيح").click(); await t1.wait_for_timeout(1500)
         await t1.get_by_role("button", name="الإبلاغ عن عائق").click(); await reason(t1, "بانتظار بيانات"); chk("B4 blocker reported", await toast(t1, "أُبلغ المكلِّف بالعائق"))

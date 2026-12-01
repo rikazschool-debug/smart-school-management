@@ -24,7 +24,7 @@ const perms = async (c: any, s: string) => ((await c.rpc("perm_my_school", { _sc
 const today = new Date().toISOString().slice(0, 10);
 try {
   const owner = await user("owner"), v1 = await user("vice1"), v2 = await user("vice2"), vsa = await user("vicesa"), prin = await user("prin");
-  const { data: org } = await owner.c.rpc("create_organization", { _org_name: "مؤسسة و��يل", _school_name: "فرع أ" }); orgs.push(org);
+  const { data: org } = await owner.c.rpc("create_organization", { _org_name: "مؤسسة وكيل", _school_name: "فرع أ" }); orgs.push(org);
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
   const B = (await admin.from("schools").insert({ org_id: org, name: "فرع ب" }).select("id").single()).data!.id; tr.addSchool(B);
   await admin.from("memberships").insert([

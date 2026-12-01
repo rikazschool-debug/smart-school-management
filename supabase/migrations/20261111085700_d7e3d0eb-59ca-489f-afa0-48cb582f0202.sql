@@ -19,7 +19,7 @@ AS $function$
 declare o uuid := _wa_org(); b text; e text := lower(nullif(trim(_email),''));
 begin
   if not _wa_can(o) then raise exception 'forbidden'; end if;
-  if e is not null and e !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'بريد غير ��الح'; end if;
+  if e is not null and e !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'بريد غير صالح'; end if;
   select wati_email into b from wa_operator_links where org_id=o and wati_id=_code;
   if not found then raise exception 'اربط الكود بموظف أولًا'; end if;
   update wa_operator_links set wati_email=e, updated_by=auth.uid(), updated_at=now() where org_id=o and wati_id=_code;

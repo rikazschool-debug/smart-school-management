@@ -62,7 +62,7 @@ as $$
 declare nid uuid; po adm_duty_posts; begin
   if _client is not null then select id into nid from adm_duty_quick where created_by=auth.uid() and client_id=_client; if nid is not null then return nid; end if; end if;
   if not _adm_duty_manage(_school) then raise exception 'لا تملك صلاحية إدارة جداول المناوبة' using errcode='42501'; end if;
-  if _date is null or _date < school_today() then raise exception 'اختر تاريخًا من اليو�� فصاعدًا'; end if;
+  if _date is null or _date < school_today() then raise exception 'اختر تاريخًا من اليوم فصاعدًا'; end if;
   select * into po from adm_duty_posts where id=_post and school_id=_school;
   if po.id is null then raise exception 'اختر الموقع'; end if;
   if not exists(select 1 from memberships m where m.school_id=_school and m.user_id=_user and m.is_active and not coalesce(m.branch_suspended,false) and m.role not in ('student','guardian','org_owner')) then raise exception 'اختر معلمًا أو إداريًا من الفرع'; end if;
