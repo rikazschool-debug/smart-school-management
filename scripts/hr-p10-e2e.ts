@@ -135,7 +135,7 @@ try {
   check("approval refused when total ≠ source (63.5 vs 60)", has(await hr2.c.rpc("hr_open_approve", { _id: LB, _rev: 1 }), "لا يطابق"));
   check("no moves written before approval", (await admin.from("hr_leave_moves").select("id").eq("org_id", org)).data!.length === 0);
   await hr.c.rpc("hr_open_cancel", { _id: LB, _rev: 1, _reason: "إجمالي المصدر خطأ" });
-  const LB2 = (await hr.c.rpc("hr_open_save", { _org: org, _kind: "leave", _p: { title: "أرصد�� 2026", source_ref: "نظام سابق.xlsx", source_rows: 3, source_total: 63.5, rows: good } })).data as string;
+  const LB2 = (await hr.c.rpc("hr_open_save", { _org: org, _kind: "leave", _p: { title: "أرصدة 2026", source_ref: "نظام سابق.xlsx", source_rows: 3, source_total: 63.5, rows: good } })).data as string;
   const ap = await hr2.c.rpc("hr_open_approve", { _id: LB2, _rev: 1 });
   check("second person approves matching batch", !ap.error && (ap.data as any).status === "approved", ap.error);
   const mv = (await admin.from("hr_leave_moves").select("days, kind").eq("org_id", org)).data!;

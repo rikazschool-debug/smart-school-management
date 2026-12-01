@@ -129,7 +129,7 @@ function PresentNow({ S, withReturn }: { S: string; withReturn?: boolean }) { us
         <ul className="divide-y rounded-xl border bg-card">
           {rows.map((r) => (
             <li key={r["student_id"]} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-sm">
-              <span><b>{r["student_name"]}</b> <span className="text-muted-foreground">�� {r["section"]}</span></span>
+              <span><b>{r["student_name"]}</b> <span className="text-muted-foreground">— {r["section"]}</span></span>
               <span className="flex items-center gap-2">
                 <Badge variant={r["last_kind"] === "out" ? "outline" : "secondary"}>{moveKindL(r["last_kind"])} {hmL(r["last_at"])}</Badge>
                 {withReturn && r["last_kind"] === "out" && <Button size="sm" variant="outline" onClick={async () => { const n = await askText(tr("w27.0546")); if (n === null) return; const x = await rpc("record_return", { _student: r["student_id"], _note: n || null }, tr("w27.0547")); if (x.ok) refresh(); }}>{tr("w27.0548")}</Button>}

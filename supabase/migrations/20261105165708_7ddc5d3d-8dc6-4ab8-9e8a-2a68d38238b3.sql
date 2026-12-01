@@ -20,7 +20,7 @@ create or replace function public._hr_rep_sec(_org uuid, _sec text, _action text
 -- static catalog R01–R29: data source, filters, module permission, extension, availability
 create or replace function public._hr_rep_meta() returns jsonb language sql immutable set search_path=public as $$ select '[
  {"key":"R01","title":"البيانات الأساسية للموظفين","sec":"hr_employees","source":"ملفات الموظفين","filters":["school","status"],"rule":"الهوية مختصرة إلا بصلاحية البيانات الحساسة؛ لا بنك ولا راتب"},
- {"key":"R02","title":"الموظفو�� حسب النوع والحالة","sec":"hr_employees","source":"ملفات الموظفين","filters":["school"],"rule":"الجنسية لا تظهر إلا بصلاحية البيانات الحساسة"},
+ {"key":"R02","title":"الموظفون حسب النوع والحالة","sec":"hr_employees","source":"ملفات الموظفين","filters":["school"],"rule":"الجنسية لا تظهر إلا بصلاحية البيانات الحساسة"},
  {"key":"R03","title":"كشف المستندات للجهات الحكومية","sec":"hr_documents","source":"المستندات المعتمدة","filters":["school"],"rule":"كشف داخلي لا يساوي إرسالًا رسميًا؛ المستندات السرية بصلاحية مستقلة"},
  {"key":"R04","title":"عناوين الموظفين","sec":"hr_employees","source":"—","filters":[],"unavailable":"لا يوجد حقل عنوان في الملف الوظيفي حاليًا؛ يُضاف عند اعتماد جمعه"},
  {"key":"R05","title":"انتهاء المستندات","sec":"hr_documents","source":"المستندات المعتمدة","filters":["school","from","to"],"rule":"حسب النوع وتاريخ الانتهاء"},

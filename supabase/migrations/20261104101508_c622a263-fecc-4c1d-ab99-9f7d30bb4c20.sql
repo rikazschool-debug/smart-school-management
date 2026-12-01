@@ -39,7 +39,7 @@ begin
         jsonb_build_object('closed_at',r.closed_at,'closed_by',_adm_name(r.closed_by),'completed_by',_adm_name(r.completed_by),'completion_note',r.completion_note,'actual_cost',r.actual_cost,'request',r.reopen_pending),
         jsonb_build_object('cycle',n.reopen_cycle+1));
       perform _mt_note(n, (r.reopen_pending->>'by')::uuid, 'قُبل طلب إعادة الفتح', 'reopen-ok:'||n.rev);
-      if n.assignee_id is not null then perform _mt_note(n, n.assignee_id, 'أُعيد فتح طلب للاستكمال', 'reopen:'||n.rev); end if;
+      if n.assignee_id is not null then perform _mt_note(n, n.assignee_id, 'أُعيد ��تح طلب للاستكمال', 'reopen:'||n.rev); end if;
     else
       update mt_requests set reopen_pending=null, rev=rev+1, updated_at=now() where id=_id returning * into n;
       perform _mt_ev(_id,'reopen_reject','public',body,jsonb_build_object('request',r.reopen_pending),null);

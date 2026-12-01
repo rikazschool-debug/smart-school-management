@@ -287,7 +287,7 @@ declare outp jsonb := '[]'; e jsonb; k text; fid text; ids text[] := '{}'; roles
   for e in select * from jsonb_array_elements(_f) loop
     if jsonb_typeof(e) <> 'object' then raise exception 'صيغة النموذج غير صحيحة'; end if;
     k := e->>'kind'; fid := e->>'id';
-    if k is null or k not in ('section','text','textarea','number','date','phone','email','select','multi','checkbox') then raise exception 'نوع ��قل غير معروف'; end if;
+    if k is null or k not in ('section','text','textarea','number','date','phone','email','select','multi','checkbox') then raise exception 'نوع حقل غير معروف'; end if;
     if coalesce(fid,'') !~ '^[a-z0-9_]{1,40}$' then raise exception 'معرّف حقل غير صالح'; end if;
     if fid = any(ids) then raise exception 'معرّف الحقل «%» مكرر', fid; end if;
     if fid in ('id','ref','status','submitted_at','course','item_id','form_version') then raise exception 'المعرّف «%» محجوز لبيانات النظام', fid; end if;

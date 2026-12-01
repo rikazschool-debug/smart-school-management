@@ -29,7 +29,7 @@ declare org uuid; r text; t support_tickets; existing uuid; begin
   else raise exception 'إنشاء التذاكر الموجّهة لمالك المجموعة ومدير المدرسة'; end if;
   if coalesce(_priority,'') not in ('low','normal','high','urgent') then raise exception 'أولوية غير صالحة'; end if;
   if length(trim(coalesce(_title,''))) < 3 then raise exception 'اكتب عنوانًا واضحًا'; end if;
-  if length(trim(coalesce(_body,''))) < 5 then raise exception '��كتب وصفًا للمشكلة'; end if;
+  if length(trim(coalesce(_body,''))) < 5 then raise exception 'اكتب وصفًا للمشكلة'; end if;
   if _category is not null and not exists(select 1 from support_categories c where c.id=_category and c.is_active and c.org_id=org) then raise exception 'تصنيف غير صالح'; end if;
   if _assignee is not null and not exists(select 1 from support_new_candidates(_school, null) c where c.user_id=_assignee) then raise exception 'لا يمكن الإسناد لهذا الشخص'; end if;
   insert into support_tickets(scope, org_id, school_id, requester, requester_role, category_id, title, body, priority, client_key, assignee, status)

@@ -62,7 +62,7 @@ begin
     if m.id is null or m.course_id is distinct from _course then raise exception 'الحصة غير موجودة'; end if;
     if m.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
     if not (_vc_manage(m.school_id) or m.organizer = me) then raise exception 'غير مصرح' using errcode='42501'; end if;
-    if m.status <> 'scheduled' or m.live_status <> 'idle' then raise exception 'لا تُعدّل حصة بدأت أو انتهت أو أُلغيت'; end if;
+    if m.status <> 'scheduled' or m.live_status <> 'idle' then raise exception 'لا تُعدّل حص�� بدأت أو انتهت أو أُلغيت'; end if;
     update adm_meetings set title=left(t,200), organizer=_teacher, starts_at=_starts, duration_min=_duration, rev=rev+1, updated_at=now() where id=_id;
     mid := _id;
   end if;
