@@ -4,7 +4,7 @@ const fail=(ok,code)=>{if(!ok)throw new Refusal(422,code);};
 const stamp=n=>n?new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Riyadh',dateStyle:'short',timeStyle:'medium'}).format(new Date(n)):'—';
 const yn=n=>n?'فعال':'موقوف';
 const states={local:'محفوظ محليًا',pending:'معلق',sending:'قيد الإرسال',retry:'إعادة محاولة',delivered:'تم التسليم',review:'تحتاج مراجعة',held:'محجوب'};
-const quality={valid:'صا��ح',old_clock:'وقت قديم',future_clock:'وقت مستقبلي',invalid_time:'وقت غير صالح',legacy_review:'مستورد للمراجعة'};
+const quality={valid:'صالح',old_clock:'وقت قديم',future_clock:'وقت مستقبلي',invalid_time:'وقت غير صالح',legacy_review:'مستورد للمراجعة'};
 const datasets=['overview','organizations','sites','devices','connections','records','trial','attempts','errors','integration','diagnostics','all'];
 const MAX_EXPORT=50000;
 export function reportFilters(url,store){

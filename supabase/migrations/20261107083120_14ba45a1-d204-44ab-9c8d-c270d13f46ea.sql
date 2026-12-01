@@ -17,7 +17,7 @@ CREATE OR REPLACE FUNCTION public._guardian_norm_trg() RETURNS trigger LANGUAGE 
 DECLARE d text;
 BEGIN
   IF NEW.national_id IS NOT NULL THEN
-    NEW.national_id := regexp_replace(translate(NEW.national_id, '٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷��۹', '01234567890123456789'), '\D', '', 'g');
+    NEW.national_id := regexp_replace(translate(NEW.national_id, '٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789'), '\D', '', 'g');
     IF NEW.national_id = '' THEN NEW.national_id := NULL;
     ELSIF NEW.national_id !~ '^[12]\d{9}$' THEN RAISE EXCEPTION 'هوية ولي الأمر 10 أرقام تبدأ بـ1 أو 2' USING ERRCODE = '22023'; END IF;
   END IF;

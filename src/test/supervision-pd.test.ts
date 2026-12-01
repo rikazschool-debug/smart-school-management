@@ -45,7 +45,7 @@ describe("stage-4 report filters and dates", () => {
   it("prints only the filters that shaped each report, with Arabic status labels", () => {
     const f = { school: "s", teacher: "t", status: "open", from: "2026-11-01" };
     const n = { school: "فرع أ", teacher: "معلم ب" };
-    expect(reportFilters("programs", "programs", f, n)).toEqual(["الفرع: فرع أ", "حالة البرنامج: التسجيل مفتوح", "الفترة: 2026-11-01 — …"]);
+    expect(reportFilters("programs", "programs", f, n)).toEqual(["الفرع: فرع أ", "حالة البرنامج: ال��سج��ل مفتوح", "الفترة: 2026-11-01 — …"]);
     expect(reportFilters("meetings", "programs", f, n)).toEqual(["الفرع: فرع أ", "الفترة: 2026-11-01 — …"]);
     expect(reportFilters("needs", "programs", f, n)).toEqual(["الفرع: فرع أ", "المعلم: معلم ب", "الفترة: 2026-11-01 — …"]);
   });

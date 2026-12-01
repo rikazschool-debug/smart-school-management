@@ -63,7 +63,7 @@ async def main():
         body = await o.locator("table").inner_text()
         check("4 preview: Arabic names shown", "سارة بنت عبدالله العتيبي" in body and "خالد بن محمد القحطاني" in body)
         check("5 preview flags missing name, unknown school, in-file duplicate, bad date",
-              "الاسم مطلوب" in body and "مدرسة غير معروفة" in body and "مكرر في الملف" in body and "��اريخ التعيين غير صحيح" in body, body)
+              "الاسم مطلوب" in body and "مدرسة غير معروفة" in body and "مكرر في الملف" in body and "تاريخ التعيين غير صحيح" in body, body)
         check("6 owner: branch B row valid (org scope) → 3 ready", await o.get_by_role("button", name="حفظ 3 صفًا صالحًا").count() == 1)
         await o.screenshot(path=SH + "1_owner_preview.png")
         # network failure on the first save → automatic retry, no duplicate

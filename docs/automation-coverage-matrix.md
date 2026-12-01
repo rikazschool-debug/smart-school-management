@@ -68,7 +68,7 @@
 | الشؤون التعليمية | حصص الجداول المعتمدة | `timetable_slots` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | الشؤون التعليمية | قاعات الجدول المدرسي | `schedule_rooms` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | الشؤون التعليمية | حصص الانتظار | `substitutions` | منفّذ ومختَبَر | ds.api.substitutions | _api_rows_all:substitutions |
-| الشؤون التعليمية | الفصول الرقمية | `classrooms` | مستبعد | — | م��توى الفصول الرقمية خاص بالمشاركين |
+| الشؤون التعليمية | الفصول الرقمية | `classrooms` | مستبعد | — | محتوى الفصول الرقمية خاص بالمشاركين |
 | الشؤون التعليمية | الواجبات والاختبارات المنشورة | `homework` | منفّذ ومختَبَر | ds.api.homework | _api_rows_all:homework |
 | شؤون الطلاب | الحضور والغياب | `attendance` | مغطى بمصدر قائم | ds.student_absence | مرتبط عبر «غياب الطلاب» |
 | شؤون الطلاب | حركة البوابة والاستئذان | `gate_movements` | منفّذ ومختَبَر | ds.api.gate_movements | _api_rows_all:gate_movements |
@@ -190,7 +190,7 @@
 | قرب انتهاء وثائق المركبة (`mt.bus.docs_expiring`) | mt_alerts_tick |
 | تأخر تنفيذ الصيانة (`mt.request.late`) | mt_alerts_tick |
 | تأخر الرد على تذكرة (`sup.ticket.late_reply`) | support_sla_tick |
-| تأخر حل التذكرة (`sup.ticket.late_resolve`) | support_sla_tick |
+| تأخر ��ل التذكرة (`sup.ticket.late_resolve`) | support_sla_tick |
 | محادثة جديدة (`comm.conversation.new`) | إشعار الرسائل القائم |
 | تأخر الرد على محادثة عميل (`cs.reply.late`) | support_sla_tick |
 | تسجيل حالة صحية (`health.event.recorded`) | — |

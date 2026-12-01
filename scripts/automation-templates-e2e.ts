@@ -12,7 +12,7 @@ const orgs: string[] = [];
 try {
   const owner = await mk("owner"), fin = await mk("fin"), plain = await mk("plain"), ownerB = await mk("ownerb");
   const org = (await owner.c.rpc("create_organization", { _org_name: "قوالب " + run, _school_name: "فرع" })).data as string; orgs.push(org);
-  const orgB = (await ownerB.c.rpc("create_organization", { _org_name: "قوالب ب " + run, _school_name: "فرع ب" })).data as string; orgs.push(orgB);
+  const orgB = (await ownerB.c.rpc("create_organization", { _org_name: "��والب ب " + run, _school_name: "فرع ب" })).data as string; orgs.push(orgB);
   const S = (await admin.from("schools").select("id").eq("org_id", org).single()).data.id; tr.addSchool(S);
   tr.addSchool((await admin.from("schools").select("id").eq("org_id", orgB).single()).data.id);
   for (const u of [fin, plain]) await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: S, role: "teacher" });
@@ -97,7 +97,7 @@ try {
   check("delegate with view-only grant cannot create drafts", !!fu.error);
 
   // ---- group templates ----
-  const ts = await owner.c.rpc("au_tpl_save", { _org: org, _id: null, _rule: c1.data, _name: "��طالبة المجموعة", _description: "نسخة المجموعة المعتمدة للمطالبة", _category: "المالية والمحاسبة", _note: "أول نسخة" });
+  const ts = await owner.c.rpc("au_tpl_save", { _org: org, _id: null, _rule: c1.data, _name: "مطالبة المجموعة", _description: "نسخة المجموعة المعتمدة للمطالبة", _category: "المالية والمحاسبة", _note: "أول نسخة" });
   check("owner saves a group template from a draft", !ts.error && !!ts.data, ts.error);
   const ts2 = await owner.c.rpc("au_tpl_save", { _org: org, _id: ts.data, _rule: c1.data, _name: "مطالبة المجموعة", _description: "نسخة المجموعة المعتمدة للمطالبة", _category: "المالية والمحاسبة", _note: "تحديث" });
   const row = (await admin.from("au_templates").select("version,status,org_id").eq("id", ts.data).single()).data;

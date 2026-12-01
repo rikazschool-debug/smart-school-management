@@ -444,7 +444,7 @@ begin
     update mt_requests set status='returned', closed_at=null, closed_by=null, reopen_until=null, rev=rev+1, updated_at=now() where id=_id returning * into n;
     perform _mt_ev(_id,'reopen','public',body,null,null);
     perform _mt_notify_follow(n,'أُعيد فتح طلب','reopen:'||n.rev);
-    if n.assignee_id is not null then perform _mt_note(n, n.assignee_id, 'أُعيد فتح طلب', 'reopen:'||n.rev); end if;
+    if n.assignee_id is not null then perform _mt_note(n, n.assignee_id, 'أ��عيد فتح طلب', 'reopen:'||n.rev); end if;
 
   elsif _action = 'cancel' then
     if r.status in ('closed','cancelled') then raise exception 'الطلب منتهٍ'; end if;
