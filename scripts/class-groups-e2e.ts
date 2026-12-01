@@ -127,7 +127,7 @@ async function main() {
   await admin.from("memberships").update({ is_active: false }).eq("user_id", staff.id).eq("school_id", S);
   ok("28 manual member removed when membership ends", one(await mem(gA), staff.id).length === 0);
   const log = await owner.c.rpc("class_group_log", { _conv: gA });
-  ok("29 log records actor and reason", (log.data ?? []).some((x: any) => x.action === "class_member_remove" && x.details?.reason === "طلب ولي الأ��ر"));
+  ok("29 log records actor and reason", (log.data ?? []).some((x: any) => x.action === "class_member_remove" && x.details?.reason === "طلب ولي الأمر"));
   // new subject reuses section group
   await ins("courses", { year_id: year.id, subject_id: (await ins("subjects", { name: "لغتي" })).id, section_id: A.id, weekly_periods: 1 });
   ok("30 new subject keeps two groups", ((await admin.from("conversations").select("id").eq("school_id", S).eq("group_type", "class")).data ?? []).length === 2);

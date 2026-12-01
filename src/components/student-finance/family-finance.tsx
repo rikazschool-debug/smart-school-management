@@ -17,7 +17,7 @@ type Family = { children: Fin[]; years: string[] };
 const sumOf = (os: Obligation[], k: keyof Obligation["balance"]) => os.reduce((s, o) => s + num(o.balance[k]), 0);
 const prevSum = (f: Fin, k: keyof Obligation["balance"]) => (f.previous ?? []).reduce((s, p) => s + num(p.obligation.balance[k]), 0);
 
-/** One family finance source (sf_family) shared by the home «الرصيد المال��» box and the detailed accounts. */
+/** One family finance source (sf_family) shared by the home «الرصيد المالي» box and the detailed accounts. */
 export function useFamilyFinance(year: string | null) {
   return useQuery({ queryKey: [...SF_KEY, "family", year ?? ""], queryFn: async () => { const { data, error } = await db.rpc("sf_family", { _year: year }); if (error) throw error; return data as Family; }, retry: false });
 }

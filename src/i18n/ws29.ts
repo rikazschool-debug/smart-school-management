@@ -479,7 +479,7 @@ const en: Dict = {
   "لا دعوات في الفترة.": "No invitations in the period.",
   "الطالب": "Student",
   "مدعو": "Invited",
-  "نسبة الحضو��": "Attendance rate",
+  "نسبة الحضور": "Attendance rate",
   "آخر دخول": "Last joined",
 };
 for (const [k, v] of Object.entries(en)) if (translate(k, undefined, "en") !== k) delete en[k];

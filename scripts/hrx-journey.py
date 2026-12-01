@@ -63,7 +63,7 @@ async def main():
         o = await login(br, "owner")
         await open_import(o, "employees-row4.xlsx")
         check("1 file with headers on row 4: reads 14 employees", await o.get_by_text("employees-row4.xlsx — 14 صف").count() == 1)
-        check("2 employee sheet chosen (not contracts), header row 4", await o.get_by_label("ورقة العمل").input_value() == "البيانات الأساسية" and await o.get_by_label("صف ا��عناوين").input_value() == "4")
+        check("2 employee sheet chosen (not contracts), header row 4", await o.get_by_label("ورقة العمل").input_value() == "البيانات الأساسية" and await o.get_by_label("صف العناوين").input_value() == "4")
         body = await o.locator("table").inner_text()
         check("3 unmatched branch asks for a school", "«فرع غير موجود» غير مطابق" in body, body[-600:])
         check("4 13 ready before picking", await o.get_by_role("button", name="إضافة 13 موظفًا").count() == 1)

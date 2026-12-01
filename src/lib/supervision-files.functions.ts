@@ -4,7 +4,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { validateSupervisionFile } from "./supervision-file-validation";
 type Meta = { id: string; path: string; name: string; mime: string; size: number; hash: string | null };
 export const uploadSupervisionEvidence = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator((d: FormData) => {
-  if (!(d instanceof FormData)) throw Error("طلب رفع غير صالح"); return d;
+  if (!(d instanceof FormData)) throw Error("طلب رفع غير صال��"); return d;
 }).handler(async ({ data, context }) => {
   setResponseHeader("Cache-Control", "no-store");
   const file = data.get("file"), id = data.get("id");

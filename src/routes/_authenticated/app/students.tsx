@@ -143,7 +143,7 @@ function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t
           { label: t("w28.1003"), text: (r) => r["contract_year"] ?? t("w28.2177"), render: (r) => {
             const none = !r["contract_year"] && !r["contract_status"] && !r["contract_type"];
             if (none) return <span className="whitespace-nowrap text-xs text-muted-foreground">{t("w28.2189")}</span>;
-            return <div className="min-w-[8rem] space-y-0.5 text-xs"><div className={r["contract_year"] === "يحتاج تحديث" ? "font-medium text-destructive" : "font-medium"}>{r["contract_year"] ?? "—"}</div><div className="text-muted-foreground">{[r["contract_status"], r["contract_type"]].filter(Boolean).join(" · ") || "���"}</div></div>;
+            return <div className="min-w-[8rem] space-y-0.5 text-xs"><div className={r["contract_year"] === "يحتاج تحديث" ? "font-medium text-destructive" : "font-medium"}>{r["contract_year"] ?? "—"}</div><div className="text-muted-foreground">{[r["contract_status"], r["contract_type"]].filter(Boolean).join(" · ") || "—"}</div></div>;
           } },
           { label: t("w28.2190"), exportOnly: true, text: (r) => r["contract_status"] ?? t("w28.2177"), render: () => null },
           { label: t("w28.2191"), exportOnly: true, text: (r) => r["contract_type"] ?? t("w28.2177"), render: () => null },
