@@ -22,7 +22,7 @@ const TAB_ICON: Record<RoomTab, typeof School> = { subjects: BookOpen, students:
 const REL: Record<string, string> = lz(() => ({ father: tr("ws26.classrooms_section_id.49"), mother: tr("ws26.classrooms_section_id.50"), brother: tr("ws26.classrooms_section_id.51"), sister: tr("ws26.classrooms_section_id.52"), other: tr("ws26.classrooms_section_id.53") }));
 
 export const Route = createFileRoute("/_authenticated/app/classrooms/section/$id")({
-  head: () => ({ meta: [{ title: "فصل الشعبة — ركاز" }, { name: "description", content: "الفصل الرقمي للشعبة: المقررات والمعلمون والطلاب وأولياء الأمور ومجموعة الفصل." }] }),
+  head: () => ({ meta: [{ title: "فصل ��لشعبة — ركاز" }, { name: "description", content: "الفصل الرقمي للشعبة: المقررات والمعلمون والطلاب وأولياء الأمور ومجموعة الفصل." }] }),
   validateSearch: (s: Record<string, unknown>): { subject?: string; tab?: RoomTab } => ({
     ...(s["subject"] ? { subject: String(s["subject"]) } : {}),
     ...(ROOM_TABS.some(([k]) => k === s["tab"]) ? { tab: s["tab"] as RoomTab } : {}),

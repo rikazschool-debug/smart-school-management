@@ -1,7 +1,7 @@
 create or replace function public._bc_target(_org uuid, _t jsonb, _action text) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare sc uuid[]; allowed uuid[] := _bc_schools(_org, _action); cats text[]; deps uuid[]; us uuid[]; md text;
 begin
-  if jsonb_typeof(coalesce(_t,'{}'::jsonb)) <> 'object' then raise exception 'صيغة الاستهداف غير صحيحة'; end if;
+  if jsonb_typeof(coalesce(_t,'{}'::jsonb)) <> 'object' then raise exception 'صيغة الاستهداف ��ير صحيحة'; end if;
   begin
     sc := array(select distinct x::uuid from jsonb_array_elements_text(coalesce(_t->'schools','[]')) x);
     deps := array(select distinct x::uuid from jsonb_array_elements_text(coalesce(_t->'departments','[]')) x);

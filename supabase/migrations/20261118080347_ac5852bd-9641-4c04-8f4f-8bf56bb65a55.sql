@@ -40,7 +40,7 @@ begin
        join courses c on c.id=ta.course_id join sections se on se.id=c.section_id
        join grades g on g.id=se.grade_id join stages st on st.id=g.stage_id
        where ta.teacher_id=m.tid and c.school_id=_school and public.assignment_live(ta.start_date,ta.end_date)),
-      -- 2) a branch stage named in the HR assignment title (e.g. «وكيل المرحلة المتوسطة»)
+      -- 2) a branch stage named in the HR assignment title (e.g. «وكيل المرحلة المتوس��ة»)
       (select string_agg(distinct st.name,'، ' order by st.name) from stages st
        where m.eid is not null and st.school_id=_school and st.available and length(public._stage_key(st.name))>=3
          and position(public._stage_key(st.name) in translate(coalesce(m.jt,''),'أإآ','ااا'))>0),

@@ -229,7 +229,7 @@ function rikaz_adm_page() {
 		echo '<p>الطلبات المحفوظة قبل تفعيل الإضافة لا تُرسل تلقائيًا. حدد ما تريد إرساله ثم أكّد.</p>';
 		$q = get_posts( array( 'post_type' => RIKAZ_ADM_PT, 'post_status' => 'publish', 'posts_per_page' => 200, 'date_query' => array( array( 'before' => gmdate( 'Y-m-d H:i:s', (int) $s['activated_at'] ), 'column' => 'post_date_gmt' ) ),
 			'meta_query' => array( array( 'key' => '_rikaz_status', 'compare' => 'NOT EXISTS' ) ) ) );
-		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" onsubmit="return confirm(\'إرسال ��لط��بات المحددة إلى ركاز؟\');"><input type="hidden" name="action" value="rikaz_adm_retry"><input type="hidden" name="history" value="1">';
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" onsubmit="return confirm(\'إرسال الطلبات المحددة إلى ركاز؟\');"><input type="hidden" name="action" value="rikaz_adm_retry"><input type="hidden" name="history" value="1">';
 		wp_nonce_field( 'rikaz_adm_retry' );
 		echo '<table class="widefat striped"><thead><tr><th></th><th>الطلب</th><th>الطالب</th><th>المدرسة</th><th>التاريخ</th></tr></thead><tbody>';
 		foreach ( $q as $p ) {
