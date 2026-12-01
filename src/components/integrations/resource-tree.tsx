@@ -87,7 +87,7 @@ function ResRow({ r, s, off, schools, onChange }: { r: CatRes; s: Scope; off: bo
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="min-w-0">
           <span className="text-sm font-medium">{r.label}</span>
-          {r.sens && r.sens !== "ع��م" && <span className="ms-2 rounded bg-warning/15 px-1.5 py-0.5 text-[10px] text-warning-foreground">{r.sens}</span>}
+          {r.sens && r.sens !== "عام" && <span className="ms-2 rounded bg-warning/15 px-1.5 py-0.5 text-[10px] text-warning-foreground">{r.sens}</span>}
           {off && <span className="ms-2 rounded bg-destructive/10 px-1.5 py-0.5 text-[10px] text-destructive">{tr("ws24.resourcetree.272")}</span>}
           {r.note && <p className="text-[11px] text-muted-foreground">{r.note}</p>}
         </div>

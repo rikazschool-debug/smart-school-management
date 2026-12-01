@@ -159,7 +159,7 @@ end $$;
 create or replace function public.hr_hs_vacate(_stay uuid, _date date, _reason text) returns void language plpgsql security definer set search_path=public as $$
 declare s hr_hs_stays; spr uuid;
 begin
-  select * into s from hr_hs_stays where id=_stay for update; if not found then raise exception 'غير م��جود'; end if;
+  select * into s from hr_hs_stays where id=_stay for update; if not found then raise exception 'غير موجود'; end if;
   select p.school_id into spr from hr_hs_units u join hr_hs_properties p on p.id=u.property_id where u.id=s.unit_id;
   if not _hr_hs_ok(spr,'manage') then raise exception 'غير مصرح'; end if;
   if s.end_date is not null then raise exception 'التسكين مغلق'; end if;

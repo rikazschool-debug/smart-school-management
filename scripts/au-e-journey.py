@@ -90,7 +90,7 @@ async def main():
         check('created rule left inactive', await page.get_by_text('مسودة',exact=True).count()>0)
         await page.goto(B+f'/app/automation?tab=designer&rule={F["busRule"]}')
         await page.get_by_label('اسم القاعدة',exact=True).wait_for(timeout=30000)
-        await page.locator('.react-flow__node').filter(has=page.get_by_text('طلب صيانة',exact=True)).click()
+        await page.locator('.react-flow__node').filter(has=page.get_by_text('طلب صيان��',exact=True)).click()
         check('bus request properties show bus kind and linked record', await field(panel,page,'نوع الصيانة','select').input_value()=='bus' and await field(panel,page,'الباص','select').input_value()=='record')
         await page.wait_for_function('''() => [...document.querySelectorAll('label')].some(l=>l.textContent.includes('التصنيف') && l.querySelector('select')?.value)''')
         check('saved bus category is available through the existing maintenance service',bool(await field(panel,page,'التصنيف','select').input_value()))

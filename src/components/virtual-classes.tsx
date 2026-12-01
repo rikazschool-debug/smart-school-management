@@ -113,7 +113,7 @@ function ScheduleForm({ school, courses, canManage, onDone }: { school: string; 
     } catch (e) { toast.error(arabicError(e)); } finally { setBusy(false); }
   }
   void school;
-  if (!usable.length) return <EmptyState title={tl("لا مقررات بمعلم مسند")} hint={tl("تُجدول الحصة لمقرر له معلم مسند حاليًا.")} />;
+  if (!usable.length) return <EmptyState title={tl("لا مقررات بمعلم م��ند")} hint={tl("تُجدول الحصة لمقرر له معلم مسند حاليًا.")} />;
   return (
     <div className="space-y-3 rounded-2xl border bg-card p-4">
       <div className="grid gap-3 sm:grid-cols-2">
@@ -123,7 +123,7 @@ function ScheduleForm({ school, courses, canManage, onDone }: { school: string; 
         <div><Label>{tl("الموعد")}</Label><Input type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} /></div>
         <div><Label>{tl("المدة (دقيقة)")}</Label><Input type="number" min={5} max={600} value={dur} onChange={(e) => setDur(e.target.value)} /></div>
       </div>
-      <p className="text-xs text-muted-foreground">{tl("يُدعى طلاب الشعبة ا��مسجّلون تلقائيًا ويصلهم إشعار. الجلسة صوت جماعي ومشاركة شاشة؛ يبدؤها المعلم قبل الموعد بثلاثين دقيقة كحد أقصى.")}</p>
+      <p className="text-xs text-muted-foreground">{tl("يُدعى طلاب الشعبة المسجّلون تلقائيًا ويصلهم إشعار. الجلسة صوت جماعي ومشاركة شاشة؛ يبدؤها المعلم قبل الموعد بثلاثين دقيقة كحد أقصى.")}</p>
       <div className="flex flex-wrap gap-2">
         <Button disabled={busy} onClick={() => void save(false)}>{tl("جدولة")}</Button>
         {!canManage || sel?.teachers.some((t: Row) => t.user_id === tch) ? <Button disabled={busy} variant="outline" onClick={() => void save(true)}><Radio className="size-4" />{tl("بدء جلسة فورية الآن")}</Button> : null}

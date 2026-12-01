@@ -5,7 +5,7 @@
 - مصدر الجوال: `rikazschool-debug/rikaz`، الإصدار `4151a6900767244bed0241b7ef5e45de3e1d8274`، الحزمة `docs/vps-auth-overlay` والتعليمات `docs/VPS_CONNECTION.md`.
 - قاعدة الدمج: `smart-school-management` عند `e0d66d18aaad9c8acb7aec77666f0598b7bf9e30`؛ هي أيضًا نسخة التطبيق الفعلية على VPS وقت الفحص، والحاوية سليمة. مصدر التطبيق الداخلي `127.0.0.1:3100` فقط.
 - لا نشر أو ترحيلات أو تغيير أسرار أو صلاحيات أو إرسال فعلي في هذه المراجعة. لا تعديل لمشروع الجوال أو إعداداته، وتبقى `EXPO_PUBLIC_MOBILE_ID_LOGIN=0`.
-- لا اعتماديات جديدة ولا تعديل لقفل الحزم. دوال `_idl_issue`, `_idl_verify`, `_idl_portal_ok`, `_idl_student`, `_idl_student_finish`, `_idl_mark_sent`, `_rk_delivery_identity`, `_rk_register_id_otp` موجودة فعلي��ا على VPS، واستدعاؤها مقصور على `service_role`؛ فُحص تعريفها وصلاحياتها فقط دون تنفيذها.
+- لا اعتماديات جديدة ولا تعديل لقفل الحزم. دوال `_idl_issue`, `_idl_verify`, `_idl_portal_ok`, `_idl_student`, `_idl_student_finish`, `_idl_mark_sent`, `_rk_delivery_identity`, `_rk_register_id_otp` موجودة فعليًا على VPS، واستدعاؤها مقصور على `service_role`؛ فُحص تعريفها وصلاحياتها فقط دون تنفيذها.
 
 ## ما دُمج وما حُفظ
 

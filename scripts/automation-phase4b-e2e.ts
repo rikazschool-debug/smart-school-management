@@ -289,7 +289,7 @@ try {
     const res = await Promise.all([raw(), raw(), raw()]);
     for (let i = 0; i < 4; i++) await tick();
     M["parallel_ticks"] = res;
-    check("parallel workers: no duplicates (150 records → 150 notifications)", (await notes(vp.id, "تزام��")).length === 150, (await notes(vp.id, "تزامن")).length);
+    check("parallel workers: no duplicates (150 records → 150 notifications)", (await notes(vp.id, "تزامن")).length === 150, (await notes(vp.id, "تزامن")).length);
     check("parallel workers: at most one runs, the others report 'locked' or find nothing left", res.filter((x) => x.skipped === "locked").length >= 1 || res.filter((x) => (x.done ?? 0) > 0).length <= 1, res);
     await off(r); }
 

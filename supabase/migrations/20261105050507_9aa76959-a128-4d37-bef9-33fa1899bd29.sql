@@ -335,7 +335,7 @@ begin
   vals := _hr_l_values(l.employee_id, l.addressee, l.purpose, 'pending');
   r := _hr_l_render(tv.body, vals, false);
   if jsonb_array_length(r->'missing') > 0 then
-    raise exception 'بيانات ناقصة تمنع الإصدار: %', (select string_agg(coalesce((select x->>'label' from jsonb_array_elements(hr_letter_vars()) x where x->>'key'=m), m), '، ') from jsonb_array_elements_text(r->'missing') m);
+    raise exception 'بيانات ناقصة ت��نع الإصدار: %', (select string_agg(coalesce((select x->>'label' from jsonb_array_elements(hr_letter_vars()) x where x->>'key'=m), m), '، ') from jsonb_array_elements_text(r->'missing') m);
   end if;
   insert into hr_letter_counters(org_id,year,n) values(l.org_id,y,1) on conflict (org_id,year) do update set n=hr_letter_counters.n+1 returning hr_letter_counters.n into n;
   ref := 'L-' || y || '-' || lpad(n::text, 4, '0');

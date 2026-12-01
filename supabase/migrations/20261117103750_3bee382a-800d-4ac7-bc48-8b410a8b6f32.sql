@@ -87,7 +87,7 @@ begin
       {"key":"source_ref","label":"مصدر الإجراء","type":"text","help":"مثل: توصية زيارة، أو إجراء في خطة، أو قرار اجتماع."},
       {"key":"owner","label":"المسؤول","type":"text","required":true},
       {"key":"due","label":"الموعد","type":"date","required":true},
-      {"key":"state","label":"الحال��","type":"select","required":true,"options":["مفتوح","مُنجز","تعذّر الإغلاق"]},
+      {"key":"state","label":"الحالة","type":"select","required":true,"options":["مفتوح","مُنجز","تعذّر الإغلاق"]},
       {"key":"evidence","label":"الشاهد","type":"textarea","required":true,"when":{"field":"state","eq":"مُنجز"}},
       {"key":"closed_at","label":"تاريخ الإغلاق","type":"date","required":true,"when":{"field":"state","eq":"مُنجز"}},
       {"key":"blocker","label":"سبب التعذر وما يلزم","type":"textarea","required":true,"when":{"field":"state","eq":"تعذّر الإغلاق"}}]}]}},
@@ -150,7 +150,7 @@ begin
     {"title":"التطبيق","fields":[
       {"key":"application","label":"التطبيق في الصف","type":"select","required":true,"options":["طُبّق","طُبّق جزئيًا","لم يُطبّق","لم يُتابع بعد"]},
       {"key":"observed_via","label":"كيف لوحظ التطبيق؟","type":"select","required":true,"options":["زيارة صفية","عينة من أعمال الطلاب","تقرير المعلم","أخرى"],"when":{"field":"application","in":["طُبّق","طُبّق جزئيًا"]}},
-      {"key":"application_note","label":"ملاحظة التطبيق","type":"textarea"}]},
+      {"key":"application_note","label":"مل��حظة التطبيق","type":"textarea"}]},
     {"title":"الأثر","fields":[
       {"key":"impact","label":"الأثر","type":"select","required":true,"options":["لم يُقس بعد","لم يتحقق","تحقق جزئيًا","تحقق"]},
       {"key":"impact_evidence","label":"دليل الأثر","type":"textarea","required":true,"when":{"field":"impact","in":["تحقق","تحقق جزئيًا"]},"help":"قياس لتعلم الطلاب، لا الحضور ولا الرضا."}]}]}},

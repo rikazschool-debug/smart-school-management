@@ -26,7 +26,7 @@ const PLANS = [
 ];
 
 const ROWS: [string, boolean, boolean, boolean][] = [
-  ["الحضور والواجبات والتواصل", true, true, true],
+  ["الحض��ر والواجبات والتواصل", true, true, true],
   ["الجدول المدرسي والاحتياط", false, true, true],
   ["الاجتماعات والمناوبات", false, true, true],
   ["الصيانة والدعم الفني", false, true, true],
