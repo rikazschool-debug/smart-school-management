@@ -333,7 +333,7 @@ begin
   elsif e.user_id is distinct from auth.uid() then raise exception 'غير موجود أو غير مصرح';
   end if;
   select * into v from hr_contract_versions where contract_id=c.id and version=_version for update;
-  if not found then raise exception 'الإصدار غير موجود'; end if;
+  if not found then raise exception 'الإصدار غير موج��د'; end if;
   if v.status <> 'issued' then raise exception 'تم البت في هذا الإصدار سابقًا أو تغيّر؛ حدّث الصفحة'; end if;
   if _decision='reject' and nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر سبب الرفض'; end if;
   if _decision='accept' then

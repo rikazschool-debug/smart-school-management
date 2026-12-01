@@ -8,7 +8,7 @@ with src as (select
   '{"type":"internal","note":"نموذج داخلي مقترح — لا يستند إلى وثيقة رسمية متحقق منها"}'::jsonb intl),
 lv as (select '["يحتاج دعمًا","في طور النمو","متمكن","ممارسة متقدمة"]'::jsonb l),
 d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (values
-('improvement_plan','خطة التحسين الإشرافية','تخطيط تحسين مجال من مجالات ال��مارسات الإشرافية في الفرع','plan',true,
+('improvement_plan','خطة التحسين الإشرافية','تخطيط تحسين مجال من مجالات الممارسات الإشرافية في الفرع','plan',true,
  '{"create":["supervisor","principal"],"approve":"principal","autofill":["الفرع","المعد","التاريخ"],"sections":[
   {"title":"المجال والأولوية","fields":[{"key":"domain","label":"المجال","type":"select","required":true,"options":["التدريس","نواتج التعلم","التوجيه الطلابي","الأنشطة المدرسية"]},{"key":"priority","label":"الأولوية ومبرّرها","type":"textarea","required":true},{"key":"period_from","label":"بداية الخطة","type":"date","required":true},{"key":"period_to","label":"نهاية الخطة","type":"date","required":true}]},
   {"title":"الأهداف","fields":[{"key":"goals","label":"الأهداف","type":"goals","required":true,"help":"لكل هدف مؤشر وخط أساس ومستهدف"}]},
@@ -37,7 +37,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  'الاطلاع لا يغيّر حالة الاعتماد','اطلاع وتعقيب داخل السجل'),
 ('work_review','مراجعة عمل المعلم','ملاحظة المشرف على عمل من أعمال المعلم مع طلب استكمال عند الحاجة','review',false,
  '{"teacher":true,"create":["supervisor"],"approve":"none","sections":[
-  {"title":"العمل","fields":[{"key":"work_kind","label":"نوع العمل","type":"select","required":true,"options":["تحضير","ورقة عمل","اختبار","واجب","أخرى"]},{"key":"work_ref","label":"مرجع العمل الأصلي","type":"text","required":true,"help":"رابط أو معرّف السجل الأصلي؛ لا يُنسخ"}]},
+  {"title":"العمل","fields":[{"key":"work_kind","label":"نوع العمل","type":"select","required":true,"options":["تحضير","ورقة عمل","اختبار","واجب","أخرى"]},{"key":"work_ref","label":"مرجع العمل الأصلي","type":"text","required":true,"help":"رابط ��و معرّف السجل الأصلي؛ لا يُنسخ"}]},
   {"title":"الملاحظة","fields":[{"key":"observation","label":"الملاحظة","type":"textarea","required":true},{"key":"needs","label":"هل يلزم استكمال؟","type":"select","required":true,"options":["لا يلزم استكمال","يلزم استكمال"]},{"key":"needed","label":"المطلوب استكماله","type":"textarea","required":true,"when":{"field":"needs","eq":"يلزم استكمال"}},{"key":"due","label":"موعد الاستكمال","type":"date","required":true,"when":{"field":"needs","eq":"يلزم استكمال"}}]}]}',
  '{"create":"المشرف","review":"المشرف","approve":"لا يوجد اعتماد","view":"المعلم والمدير","export":"المشرف"}',
  'يبقى العمل الأصلي دون تغيير','ملاحظة مراجعة'),

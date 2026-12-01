@@ -85,7 +85,7 @@ declare b fm_buildings; sch uuid := nullif(_p->>'school_id','')::uuid; fid uuid 
     select * into b from fm_buildings where id=(_p->>'id')::uuid and org_id=_org;
     if b.id is null or not private._fm_ok(_org, b.school_id, 'edit') then raise exception 'لا تملك صلاحية التعديل' using errcode='42501'; end if;
     if exists(select 1 from fm_rooms r where r.building_id=b.id and (r.floor >= fl or (r.floor < 0 and not coalesce((_p->>'has_basement')::boolean,false)))) then
-      raise exception 'ت��جد غرف في أدوار ستُحذف؛ انقلها أولًا'; end if;
+      raise exception 'توجد غرف في أدوار ستُحذف؛ انقلها أولًا'; end if;
     if fid is distinct from b.image_file_id and fid is not null then perform _od_claim(_org, fid); end if;
     update fm_buildings set name=trim(_p->>'name'), floors=fl, has_basement=coalesce((_p->>'has_basement')::boolean,false), notes=nullif(trim(_p->>'notes'),''),
       image_file_id=case when coalesce((_p->>'remove_image')::boolean,false) then null else coalesce(fid, b.image_file_id) end, updated_by=auth.uid(), updated_at=now()

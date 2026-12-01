@@ -82,7 +82,7 @@ begin
    "note":"نموذج داخلي من إعداد ركاز.",
    "refs":[],
    "spec":{"approve":"principal","create":["supervisor","principal"],"sections":[
-    {"title":"الإج��اء","fields":[
+    {"title":"الإجراء","fields":[
       {"key":"action","label":"الإجراء","type":"text","required":true},
       {"key":"source_ref","label":"مصدر الإجراء","type":"text","help":"مثل: توصية زيارة، أو إجراء في خطة، أو قرار اجتماع."},
       {"key":"owner","label":"المسؤول","type":"text","required":true},

@@ -110,7 +110,7 @@ try {
   check("19 suspended: records preserved", (kept ?? 0) >= 6);
   const lg = (await plat.c.rpc("platform_section_log", { _org: org })).data as any[];
   check("20 audit log has the suspension", lg?.some((l) => l.section === "comm_hub" && l.after === false), lg);
-  await plat.c.rpc("platform_set_section", { _org: org, _section: "comm_hub", _enabled: true, _reason: "إ��اد�� تفعيل" });
+  await plat.c.rpc("platform_set_section", { _org: org, _section: "comm_hub", _enabled: true, _reason: "إعادة تفعيل" });
   const bs2 = (await owner.c.rpc("bc_scope", { _org: org })).data as any;
   const rn2 = await g1.c.rpc("adm_live_join", { _id: M, _kind: "join" });
   check("21 re-enabled: notices scope and room access return", bs2?.any && !rn2.error, [bs2, rn2.error]);

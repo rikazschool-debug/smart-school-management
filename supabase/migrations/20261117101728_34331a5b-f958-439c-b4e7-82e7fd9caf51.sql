@@ -47,7 +47,7 @@ create or replace function private._sv_missing(_spec jsonb, _data jsonb) returns
  goals:=_data->'goals'; if jsonb_typeof(goals) is distinct from 'array' or jsonb_array_length(goals)=0 then miss:=array_append(miss,'الأهداف'); else
  for row in select * from jsonb_array_elements(goals) loop i:=i+1;
  if trim(coalesce(row->>'goal',''))='' or trim(coalesce(row->>'indicator',''))='' or trim(coalesce(row->>'owner',''))='' or trim(coalesce(row->>'due',''))='' then miss:=miss||('الأهداف '||i||': الوصف والمؤشر والمسؤول والموعد'); end if; end loop; end if;
- if nullif(_data->>'period_from','') is not null and nullif(_data->>'period_to','') is not null and (_data->>'period_to')::date<(_data->>'period_from')::date then miss:=array_append(miss,'ن��اية الخطة قبل بدايتها'); end if;
+ if nullif(_data->>'period_from','') is not null and nullif(_data->>'period_to','') is not null and (_data->>'period_to')::date<(_data->>'period_from')::date then miss:=array_append(miss,'نهاية الخطة قبل بدايتها'); end if;
  end if;
  for sec in select * from jsonb_array_elements(coalesce(_spec->'sections','[]')) loop
    for f in select * from jsonb_array_elements(coalesce(sec->'fields','[]')) loop
@@ -117,7 +117,7 @@ begin
        {"code":"o6","label":"توظيف مصادر التعلم والتقنية","look_for":"يستخدم مصادر أو تقنية تخدم الهدف وتزيد مشاركة الطلاب، لا لمجرد العرض."}]},
      {"key":"evidence_more","label":"شواهد إضافية","type":"list","help":"وصف مختصر لما رُئي أو سُمع أو جُمع (مثل: عينة من أعمال الطلاب). لا تكتب أسماء طلاب."}]},
    {"title":"نقاط القوة وفرص التحسين","fields":[
-     {"key":"strengths","label":"نقاط القوة الملاحظة","type":"textarea","required":true,"example":"أسئلة التحقق من الفهم في منتصف الحصة كشفت خطأً شائعًا وعالجه المعلم مباشرة."},
+     {"key":"strengths","label":"نقاط القوة الملاحظة","type":"textarea","required":true,"example":"أسئلة التحقق من الفهم ف�� منتصف الحصة كشفت خطأً شائعًا وعالجه المعلم مباشرة."},
      {"key":"improvements","label":"فرص التحسين","type":"textarea","required":true,"help":"مرتبطة بالمحور المتفق عليه وبالشواهد، دون أحكام عامة."},
      {"key":"feedback","label":"التغذية الراجعة المقدمة للمعلم","type":"textarea","required":true},
      {"key":"feedback_at","label":"وقت تقديم التغذية الراجعة","type":"datetime","required":true},
@@ -155,7 +155,7 @@ begin
   select * into v1 from sv_forms where org_id is null and key='pd_plan' and version=1;
   insert into sv_forms(org_id, school_id, key, version, title, purpose, kind, source, spec, roles, acceptance, outputs, status, based_on, created_by, updated_by, published_at)
   values (null, null, 'pd_plan', 2, 'خطة التطوير الفردية', 'خطة تطوير مهني لمعلم تبدأ من احتياج موثّق بدليل، وتحدد الأهداف والأنشطة والمسؤوليات، وكيف يظهر التطبيق في الصف وكيف يُقاس الأثر.',
-    v1.kind, src, spec, v1.roles, 'احتياج بمصدره ودليله، وهدف واحد على الأقل بمؤشر وخط أساس ومستهدف، ونشاط بمسؤول وم��عد وشاهد، وطريقة التطبيق وقياس الأثر وموعد المراجعة.', v1.outputs, 'published', v1.id, null, null, now());
+    v1.kind, src, spec, v1.roles, 'احتياج بمصدره ودليله، وهدف واحد على الأقل بمؤشر وخط أساس ومستهدف، ونشاط بمسؤول وموعد وشاهد، وطريقة التطبيق وقياس الأثر وموعد المراجعة.', v1.outputs, 'published', v1.id, null, null, now());
 
   -- program_eval (select questions keep the same scale; new options only extend it)
   spec := $j${"approve":"none","create":["supervisor","principal","teacher"],

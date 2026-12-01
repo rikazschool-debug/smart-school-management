@@ -27,7 +27,7 @@ async def main():
         # employee before site set
         ectx, e = await login(br, "emp", "/app/my-employment?tab=attendance", 390, 844, geo=IN)
         await e.get_by_role("button", name="تسجيل بصمة الآن").click(); await e.wait_for_timeout(3000)
-        check("2 no school site → clear reason + retry", "لم يُضبط موقع المدرسة" in await e.get_by_role("alert").inner_text() and await e.get_by_role("button", name="إعادة المحاولة").count() == 1)
+        check("2 no school site → clear reason + retry", "لم يُضبط موق�� المدرسة" in await e.get_by_role("alert").inner_text() and await e.get_by_role("button", name="إعادة المحاولة").count() == 1)
         # owner sets the site
         _, o = await login(br, "owner", "/app/hr/attendance?tab=shifts")
         if await o.get_by_role("button", name="ضبط الموقع").count() == 0:

@@ -23,7 +23,7 @@ async def main():
             await p.get_by_role("button", name="إيقاف طارئ", exact=True).click()
             await p.get_by_role("alertdialog").get_by_label("سبب الإيقاف الطارئ").fill(REASON)
             await p.get_by_role("alertdialog").get_by_role("button", name="إيقاف كل الأتمتة").click()
-            await expect(p.get_by_text(f"مفعّل — لا تُنفَّذ أي قاعدة. السبب: {REASON}")).to_be_visible()
+            await expect(p.get_by_text(f"مفعّل — لا تُنفَّذ أ�� قاعدة. السبب: {REASON}")).to_be_visible()
             check("emergency stop turned on from the settings screen with a reason", True); await p.screenshot(path=f"{D}/1-stop-on.png")
             await p.goto(f"{B}/app/automation?tab=overview")
             await expect(p.get_by_text("المحرك المركزي: الإيقاف الطارئ مفعّل للمجموعة")).to_be_visible(timeout=30_000)
