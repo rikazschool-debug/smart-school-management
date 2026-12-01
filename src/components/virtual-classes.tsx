@@ -45,7 +45,7 @@ export function VirtualClasses({ school, canManage, isStudent }: { school: strin
       {form && <ScheduleForm school={school} courses={courses.data ?? []} canManage={canManage} onDone={() => setForm(false)} />}
       {tab === "report" && canManage ? <Report school={school} from={from} to={to} /> : att ? <Attendance s={att} back={() => setAtt(null)} /> :
         list.isLoading ? <LoadingState /> : list.error ? <ErrorState message={arabicError(list.error)} /> : !list.data.length ? (
-          <EmptyState title={tl("لا توجد حصص افتراضية")} hint={isStudent ? tl("ستظهر ه��ا الحصص التي يجدولها معلموك، ويصلك إشعار بموعدها.") : tl("جدول حصة لفصل، أو ابدأ جلسة فورية: صوت جماعي ومشاركة شاشة لطلاب الشعبة.")} />
+          <EmptyState title={tl("لا توجد حصص افتراضية")} hint={isStudent ? tl("ستظهر هنا الحصص التي يجدولها معلموك، ويصلك إشعار بموعدها.") : tl("جدول حصة لفصل، أو ابدأ جلسة فورية: صوت جماعي ومشاركة شاشة لطلاب الشعبة.")} />
         ) : <SessionList rows={list.data} onAttendance={setAtt} />}
     </div>
   );

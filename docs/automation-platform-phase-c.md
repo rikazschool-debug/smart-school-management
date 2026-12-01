@@ -23,7 +23,7 @@
 
 ### المسؤوليات الدائمة
 - `school_responsibilities`: محاسب، صيانة، نقل، موارد بشرية، وثائق — لكل مدرسة شخص واحد.
-- `org_docs.responsible_user` و`mt_buses.responsible_user` لمسؤول الوثيقة والمركبة.
+- `org_docs.responsible_user` و`mt_buses.responsible_user` ��مسؤول الوثيقة والمركبة.
 - التحديد عبر دوال لمدير النظام فقط (`school_resp_set`, `org_doc_set_responsible`, `mt_bus_set_responsible`) ويجب أن يكون الموظف نشطًا في المدرسة نفسها؛ كل تغيير يُسجّل.
 - الواجهة: زر «المسؤوليات» في بطاقة كل مدرسة (صفحة المدارس والفروع) لمدير النظام.
 

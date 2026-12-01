@@ -514,7 +514,7 @@ function Onboarding({ onSignOut }: { onSignOut: () => void }) {
   if (pending) return (
     <div className="flex min-h-screen items-center justify-center p-6">
       <div className="w-full max-w-lg space-y-4 rounded-2xl border bg-card p-8 shadow-sm">
-        <h1 className="font-display text-2xl">{tl("حسابك بانتظار استكم��ل الربط")}</h1>
+        <h1 className="font-display text-2xl">{tl("حسابك بانتظار استكمال الربط")}</h1>
         <p className="text-sm text-muted-foreground">{tl("دخلت بنجاح، لكن حسابك غير مرتبط بعد بسجلك في المدرسة. تواصل مع إدارة المدرسة لاستكمال الربط، ثم اضغط «تحديث».")}</p>
         <div className="flex gap-2">
           <Button type="button" variant="outline" onClick={refresh}>{tl("تحديث")}</Button>

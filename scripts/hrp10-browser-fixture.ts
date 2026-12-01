@@ -20,7 +20,7 @@ const env = Object.fromEntries(readFileSync("/dev-server/.env", "utf8").split("\
 const PK = env.VITE_SUPABASE_PUBLISHABLE_KEY;
 const shim = (input: any, init: any = {}) => { const h = new Headers(init.headers); if (h.get("Authorization") === `Bearer ${PK}`) h.delete("Authorization"); h.set("apikey", PK); return fetch(input, { ...init, headers: h }); };
 const run = Date.now(), pw = "Test-" + crypto.randomUUID(); const users: Record<string, { id: string; email: string }> = {};
-const NAMES: Record<string, string> = { owner: "مالك الترحيل", hr2: "معتمد الأرصدة", mgr: "مدير القسم", emp: "معلمة الاستئذان" };
+const NAMES: Record<string, string> = { owner: "مالك الترحيل", hr2: "��عتمد الأرصدة", mgr: "مدير القسم", emp: "معلمة الاستئذان" };
 for (const t of Object.keys(NAMES)) {
   const email = `hpb-${t}-${run}@rikaz.test`;
   const r = await admin.auth.admin.createUser({ email, password: pw, email_confirm: true, user_metadata: { full_name: NAMES[t] } });
@@ -39,7 +39,7 @@ for (const a of ["view", "approve", "balances"]) await oc.rpc("perm_override_set
 const mk = async (u: string | null, n: string, no: string) => { const r = await oc.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: n, school_id: A, user_id: u ? users[u]!.id : null, job_title: "معلمة", hire_date: "2023-09-01", employee_no: no } }); if (r.error) throw r.error; if (u) await oc.rpc("hr_self_access_set", { _emp: r.data, _active: true }); return r.data as string; };
 const MG = await mk("mgr", NAMES.mgr!, "P-100"); const E = await mk("emp", NAMES.emp!, "P-101"); await mk(null, "موظف بلا حساب", "P-102");
 await admin.from("hr_assignments").update({ manager_id: MG }).eq("employee_id", E);
-await oc.rpc("hr_address_save", { _emp: E, _p: { city: "الرياض", district: "الياسمين", street: "شارع ��لتجربة", postal_code: "13325" } });
+await oc.rpc("hr_address_save", { _emp: E, _p: { city: "الرياض", district: "الياسمين", street: "شارع التجربة", postal_code: "13325" } });
 await oc.rpc("hr_leave_type_save", { _org: org, _id: null, _name: "سنوية", _active: true });
 mkdirSync(DIR, { recursive: true });
 const yr = new Date().getFullYear();

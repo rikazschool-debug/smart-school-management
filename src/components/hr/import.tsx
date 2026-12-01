@@ -63,7 +63,7 @@ export function HrImport({ org, m, existing, onClose, onDone }: { org: string; m
     const sample = head.map((h, k) => (k === 0 ? 1 : h === "الفرع" ? schools[0]?.name ?? "" : h === "الجنس" ? "ذكر" : ""));
     const ws = XLSX.utils.aoa_to_sheet([top, head, sample]); ws["!merges"] = merges;
     ws["!cols"] = head.map((_, k) => ({ wch: k === 0 ? 5 : 20 })); const b = XLSX.utils.book_new(); b.Workbook = { Views: [{ RTL: true }] };
-    XLSX.utils.book_append_sheet(b, ws, "البيانات الأساسية"); XLSX.writeFile(b, "قالب-بيانات-الموظفين.xlsx");
+    XLSX.utils.book_append_sheet(b, ws, "الب��انات الأساسية"); XLSX.writeFile(b, "قالب-بيانات-الموظفين.xlsx");
   };
 
   const grid = useMemo(() => {

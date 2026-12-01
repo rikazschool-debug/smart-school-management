@@ -5,7 +5,7 @@ begin
   if new.manager_id = new.employee_id then raise exception 'لا يكون الشخص مسؤولًا مباشرًا لنفسه'; end if;
   select status, org_id into st, mo from hr_employees where id = new.manager_id;
   if mo is distinct from new.org_id then raise exception 'المسؤول المباشر من مؤسسة أخرى'; end if;
-  if st is distinct from 'active' then raise exception 'ال��سؤول المباشر غير مؤهل (ملفه غير نشط)'; end if;
+  if st is distinct from 'active' then raise exception 'المسؤول المباشر غير مؤهل (ملفه غير نشط)'; end if;
   -- walk up the chain: the new manager must not (indirectly) report to this employee
   cur := new.manager_id;
   while cur is not null and n < 50 loop

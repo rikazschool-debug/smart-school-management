@@ -8,7 +8,7 @@ const spec: SvSpec = { create: ["supervisor"], sections: [{ title: "a", fields: 
   { key: "goals", label: "الأهداف", type: "goals", required: true },
   { key: "acts", label: "الإجراءات", type: "actions", required: true },
   { key: "obs", label: "المؤشرات", type: "indicators", required: true, items: [{ code: "o1", label: "م1" }, { code: "o2", label: "م2" }] },
-  { key: "note", label: "��لاحظة", type: "textarea" },
+  { key: "note", label: "ملاحظة", type: "textarea" },
 ] }] };
 
 describe("supervision missingFields (mirrors private._sv_missing)", () => {

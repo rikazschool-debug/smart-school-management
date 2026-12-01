@@ -7,7 +7,7 @@ do $$ declare d text; begin
       jsonb_build_object('key','hr_insurance','label','التأمين الطبي','parent','hr','actions',jsonb_build_array('view','manage','sensitive','export'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض الوثائق والتغطيات','manage','إدارة الشركات والوثائق والفئات والإسناد','sensitive','عرض هوية التابعين وأرقام العضوية','export','تصدير'),'sensitive',true),
       jsonb_build_object('key','hr_performance','label','الأداء الوظيفي','parent','hr','actions',jsonb_build_array('view','assign','evaluate','review','publish','evidence','export'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض التقييمات','assign','إدارة النماذج والدورات وتحديد المقيّم','evaluate','التقييم عند التكليف','review','مراجعة التقييم والبت في الاعتراض','publish','نشر النتيجة للموظف','evidence','الاطلاع على الأدلة','export','تصدير'),'sensitive',true),
+        'labels',jsonb_build_object('view','عرض التقييمات','assign','إدارة النماذج والدورات وتحديد المقيّم','evaluate','التقييم عند التكليف','review','مراجعة التقييم والبت في الاعتراض','publish','نشر النتيجة لل��وظف','evidence','الاطلاع على الأدلة','export','تصدير'),'sensitive',true),
       jsonb_build_object('key','hr_money',$q$);
   if d not like '%hr_housing%' then raise exception 'catalog patch failed'; end if;
   execute d;
@@ -314,7 +314,7 @@ end $$;
 create or replace function public.hr_in_member_add(_class uuid, _emp uuid, _p jsonb) returns uuid language plpgsql security definer set search_path=public as $$
 declare c hr_in_classes; p hr_in_policies; e hr_employees; k text := coalesce(nullif(_p->>'kind',''),'employee'); s date := nullif(_p->>'start_date','')::date; en date := nullif(_p->>'end_date','')::date; nid uuid; sch uuid;
 begin
-  select * into c from hr_in_classes where id=_class; if not found then raise exception 'الفئة غي�� موجودة'; end if;
+  select * into c from hr_in_classes where id=_class; if not found then raise exception 'الفئة غير موجودة'; end if;
   select * into p from hr_in_policies where id=c.policy_id;
   select * into e from hr_employees where id=_emp; if not found or e.org_id<>p.org_id then raise exception 'الموظف غير موجود في المؤسسة'; end if;
   sch := _hr_emp_school(e.id);

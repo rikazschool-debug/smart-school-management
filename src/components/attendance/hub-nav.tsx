@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { CalendarCheck, ScanLine } from "lucide-react";
 import { tr, useT } from "@/i18n";
 
-/** One «المواظبة والاستئذان» section: switches between the daily/attendance page and the gate/scan page (same pages, same permissions). */
+/** One «��لم��اظبة والاستئذان» section: switches between the daily/attendance page and the gate/scan page (same pages, same permissions). */
 export function AttHubNav({ current, station }: { current: "main" | "station"; station: boolean }) { useT();
   if (!station) return null;
   const items = [

@@ -281,7 +281,7 @@ begin
   elsif _action in ('approve','reject','return') then
     if c.status <> 'submitted' then raise exception 'العهدة ليست بانتظار القرار'; end if;
     if me in (c.holder_id, c.created_by) then raise exception 'لا يمكنك البت في عهدة أنت مستلمها أو مقدّمها؛ تبقى بانتظار معتمد آخر'; end if;
-    if not _pc_ok(c.org_id, me, 'approve', c.school_id, null, null) then raise exception 'لا تملك صلاحية الاعتماد لهذا الفرع' using errcode='42501'; end if;
+    if not _pc_ok(c.org_id, me, 'approve', c.school_id, null, null) then raise exception 'لا تملك صل��حية الاعتماد لهذا الفرع' using errcode='42501'; end if;
     if _action = 'approve' then
       lim := _pc_limit(c.org_id, me);
       if lim is not null and c.amount > lim then raise exception 'المبلغ يتجاوز حد اعتمادك (% ريال)؛ تبقى بانتظار معتمد بحد أعلى', lim; end if;
@@ -460,7 +460,7 @@ begin
     end if;
     nxt := 'submitted';
   elsif _action = 'review' then
-    if e.status <> 'submitted' then raise exception 'المصروف ليس مقدّمًا'; end if;
+    if e.status <> 'submitted' then raise exception 'ا��مصروف ليس مقدّمًا'; end if;
     if me in (e.created_by, holder) then raise exception 'لا تراجع مصروفك'; end if;
     if not _pc_ok(e.org_id, me, 'review', e.school_id, null, null) then raise exception 'لا تملك صلاحية المراجعة' using errcode='42501'; end if;
     nxt := 'in_review';

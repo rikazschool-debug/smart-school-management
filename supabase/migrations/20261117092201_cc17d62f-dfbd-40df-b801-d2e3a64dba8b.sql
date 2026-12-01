@@ -52,7 +52,7 @@ declare r text[]:='{}'; begin
 create or replace function private._sv5_link_title(_kind text, _ref uuid, _school uuid) returns text language plpgsql stable security definer set search_path=public as $$
 declare t text; begin
  if _kind='sv_plan' then select coalesce(nullif(r.data->>'title',''), r.form_snapshot->>'title', 'خطة إشرافية') into t from sv_records r where r.id=_ref and r.school_id=_school and private._sv3_record_read(r);
- elsif _kind='dev_plan' then select 'خطة تطوير مهني — إصدار '||p.version||coalesce(' — '||(select full_name from teachers where id=p.teacher_id),'') into t from sv4_dev_plans p where p.id=_ref and p.school_id=_school and private._sv4_plan_read(p);
+ elsif _kind='dev_plan' then select 'خط�� تطوير مهني — إصدار '||p.version||coalesce(' — '||(select full_name from teachers where id=p.teacher_id),'') into t from sv4_dev_plans p where p.id=_ref and p.school_id=_school and private._sv4_plan_read(p);
  elsif _kind='remedial' then select e.title into t from edu_records e where e.id=_ref and e.school_id=_school and e.kind in ('student_plan','teacher_plan') and public._edu_read(e); end if;
  return t; end $$;
 

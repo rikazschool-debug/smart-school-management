@@ -344,7 +344,7 @@ create or replace function public.gb_submit(_gb uuid) returns void language plpg
 declare g gradebooks; miss int; u uuid;
 begin
   select * into g from gradebooks where id=_gb;
-  if not public._gb_teacher(g.course_id) then raise exception 'الإرسال لمعلم المقرر بتكليف ساري'; end if;
+  if not public._gb_teacher(g.course_id) then raise exception 'الإرسال لمعلم الم��رر بتكليف ساري'; end if;
   if g.status not in ('draft','returned') then raise exception 'السجل ليس مسودة أو معادًا'; end if;
   select count(*) into miss from public._gb_roster(_gb) x cross join grade_plan_items i
     left join gradebook_entries e on e.gradebook_id=_gb and e.student_id=x.student_id and e.item_id=i.id
@@ -366,7 +366,7 @@ declare g gradebooks;
 begin
   select * into g from gradebooks where id=_gb;
   if not (public._gb_dept(g.course_id) or (not public._gb_has_dept(g.course_id) and public._gb_admin(g.school_id))) then raise exception 'المراجعة لرئيس قسم المادة فقط'; end if;
-  if g.status <> 'submitted' then raise exception 'السجل ليس بانت��ار المراجعة'; end if;
+  if g.status <> 'submitted' then raise exception 'السجل ليس بانتظار المراجعة'; end if;
   if not _accept and coalesce(trim(_reason),'')='' then raise exception 'سبب الإعادة مطلوب'; end if;
   update gradebooks set status=case when _accept then 'reviewed' else 'returned' end, return_reason=case when _accept then null else trim(_reason) end,
     reviewed_by=auth.uid(), reviewed_at=now(), updated_at=now() where id=_gb;

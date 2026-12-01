@@ -30,7 +30,7 @@ async def main():
             await pick(p, "ولي الأمر"); t = await sender_of(p)
             check(f"{w}px guardian capacity: student shown as «طالب»", t.startswith("طالب") and "· طالب" not in t)
             await pick(p, "المعلم"); t = await sender_of(p)
-            check(f"{w}px teacher capacity with explicit grant: real name + role", "· ط��لب" in t)
+            check(f"{w}px teacher capacity with explicit grant: real name + role", "· طالب" in t)
             await pick(p, "ولي الأمر"); t = await sender_of(p)
             check(f"{w}px back to guardian: identity hidden again (no stale cache)", "· طالب" not in t)
             await p.screenshot(path=f"{OUT}/switch_{w}.png"); await ctx.close()

@@ -292,7 +292,7 @@ const en: Dict = {
   "أنهيت الاجتماع للجميع.": "You ended the meeting for everyone.",
   "إنهاء للجميع": "End for everyone",
   "المشاركون ({a} حاضر من {b})": "Participants ({a} present of {b})",
-  "المضيف": "Host",
+  "ال��ضيف": "Host",
   "يتحدث": "Speaking",
   "مكتوم من المضيف": "Muted by host",
   "✋ رفع يده": "✋ Hand raised",
