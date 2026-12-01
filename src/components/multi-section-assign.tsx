@@ -89,7 +89,7 @@ export function MultiSectionAssign({ schoolId, canCreateCourses, canApprove = fa
     }
     setBusy(false);
     qc.invalidateQueries();
-    if (ok) toast.success([made ? `أُنشئ ${made} مقرر` : "", teacher ? (approved ? `اعتُمد ${approved} تكليف — يظهر المعلم الآن في الفصل الرقمي لكل شعبة` : `أُرسل ${ok} تكليف للاعتماد — يظهر المعلم في الفصل الرقمي لكل شعبة بعد الاعتماد`) : ""].filter(Boolean).join(" · ") || "تم");
+    if (ok) toast.success([made ? `أُنشئ ${made} مقرر` : "", teacher ? (approved ? `اعتُمد ${approved} تكليف — يظهر المعلم الآن في الفصل الرقمي لكل شعبة` : `أُرسل ${ok} تكليف للاعتما�� — يظهر المعلم في الفصل الرقمي لكل شعبة بعد الاعتماد`) : ""].filter(Boolean).join(" · ") || "تم");
     if (fails.length) toast.error(fails.join("\n"), { duration: 10000 });
     if (!fails.length) { setOpen(false); setPicked(new Set()); }
   }

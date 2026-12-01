@@ -35,7 +35,7 @@ try {
     { user_id: st.id, org_id: org, school_id: A, role: "student" }]);
   const roles = (await owner.c.rpc("perm_roles_list", { _org: org })).data as any[];
   const tpl = (n: string) => roles.find((r) => r.name === n);
-  const names = ["مسؤول مشتريات", "مسؤول صيانة مدارس", "مسؤول صيانة باصات", "مسؤول متابعة صيانة المدارس", "مسؤول متابعة صيانة الباصات", "مسؤول متابعة الصيانة", "مسؤول حركة النقل بالمدرسة"];
+  const names = ["مسؤول مشتريات", "مسؤول صيانة مدارس", "مسؤول صيانة باصات", "مسؤول متابعة صيانة المدارس", "مسؤول ��تابعة صيانة الباصات", "مسؤول متابعة الصيانة", "مسؤول حركة النقل بالمدرسة"];
   check("1 all maintenance/transport templates exist once (procurement officer reused)", names.every((n) => roles.filter((r) => r.name === n).length === 1), roles.map((r) => r.name));
   check("2 principal base: school request+view, bus view only; teacher nothing",
     (await can(prin.c, A, "maint_school", "request")) && (await can(prin.c, A, "maint_bus", "view")) && !(await can(prin.c, A, "maint_bus", "request"))

@@ -24,7 +24,7 @@
 - Target: whole measure, chosen classes, or chosen students — only from that measure's targeted list; students are visible only to readers of the measure scope (course teacher of that course, branch leads, covering supervisor).
 - Goals, up to 8 indicators with baseline/target (no weights), due date, responsible person chosen from the server pool (principals, covering supervisors, course teacher, calling owner).
 - Draft may be incomplete; submit checks private._sv5_act_missing (mirrored by actMissing in act-model.ts). Principal/owner approves or returns with a reason; nobody approves an action they wrote or are responsible for.
-- Execution (start / follow-up / done / cancel) is separate from impact. Impact is recorded by someone in scope who is not the responsible person, against a later measure of the same branch and subject; an incomparable measure can only be recorded as «غير قابل للمقارنة»; point difference and percent change stay separate; indicator actual values stored.
+- Execution (start / follow-up / done / cancel) is separate from impact. Impact is recorded by someone in scope who is not the responsible person, against a later measure of the same branch and subject; an incomparable measure can only be recorded as «غير ��ابل للمقارنة»; point difference and percent change stay separate; indicator actual values stored.
 - Links to supervisor plans, PD plans and remedial plans by reference only; candidates and titles only where the caller can already read the item; another reader sees «عنصر خارج صلاحيتك».
 - Every change appended to the log; stale revision refused. List filters (branch, status, overdue, impact, search) and Excel/PDF/print of list and of one action (labelled «نموذج داخلي»).
 

@@ -266,7 +266,7 @@ function StudentStart({ onCreated }: { onCreated: (id: string) => void }) {
       <p className="rounded-lg bg-muted px-3 py-2 text-xs text-muted-foreground">{t("ws23.nc.34")}</p>
       {contacts.isLoading ? <LoadingState /> : !contacts.data?.length ? <EmptyState title={t("ws23.nc.35")} /> : (
         <div className="space-y-1">
-          <label className="text-sm font-medium" htmlFor="st-to">{t("ws23.nc.26")}{school ? ` �� ${school}` : ""}</label>
+          <label className="text-sm font-medium" htmlFor="st-to">{t("ws23.nc.26")}{school ? ` — ${school}` : ""}</label>
           <select id="st-to" className={sel} value={to} onChange={(e) => setTo(e.target.value)}>
             <option value="">{t("ws23.nc.23")}</option>{contacts.data.map((c) => <option key={c["user_id"]} value={c["user_id"]}>{c["full_name"]} — {c["label"]}</option>)}
           </select>

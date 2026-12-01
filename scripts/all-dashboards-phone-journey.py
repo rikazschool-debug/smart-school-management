@@ -20,7 +20,7 @@ async def one(b,email,w):
     await pg.screenshot(path=str(S/f"{email.split('@')[0]}-{w}.png"))
     menu_ok=True
     if w<400:
-        btn=pg.get_by_role("button",name=re.compile("ال��ائمة|فتح القائمة|menu",re.I)).first
+        btn=pg.get_by_role("button",name=re.compile("القائمة|فتح القائمة|menu",re.I)).first
         if await btn.count(): await btn.click(); await pg.wait_for_timeout(800); menu_ok=await pg.get_by_role("link").count()>3
     chk(f"{email} @{w}: home has content, width {sw}, menu, no errors", sw<=w+2 and len(main.strip())>20 and menu_ok and not errs, [sw,len(main),menu_ok,errs[:2]])
     await ctx.close()
