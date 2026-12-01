@@ -324,7 +324,7 @@ begin
   if k='employee' then
     if e.status<>'active' then raise exception 'الموظف ليس على رأس العمل'; end if;
     if exists(select 1 from hr_in_members m join hr_in_policies q on q.id=m.policy_id where m.employee_id=_emp and m.kind='employee'
-       and m.start_date <= coalesce(en,p.end_date) and coalesce(m.end_date,q.end_date) >= s) then raise exception 'للموظف تغطية متداخلة في الفترة نفسها'; end if;
+       and m.start_date <= coalesce(en,p.end_date) and coalesce(m.end_date,q.end_date) >= s) then raise exception 'للموظف تغطية متداخلة في ��لفترة نفسها'; end if;
     insert into hr_in_members(org_id,policy_id,class_id,employee_id,kind,member_no,start_date,end_date,created_by)
       values(p.org_id,p.id,_class,_emp,'employee',nullif(btrim(coalesce(_p->>'member_no','')),''),s,en,auth.uid()) returning id into nid;
   else

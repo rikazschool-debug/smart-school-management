@@ -326,7 +326,7 @@ begin
   if k is null or k not in ('topup','settlement','purchase','adjust','transfer') then raise exception 'نوع الطلب غير صالح'; end if;
   if v_custody is not null then
     select * into c from pc_custodies where id=v_custody and org_id=_org;
-    if c.id is null then raise exception 'العهدة غير موجودة'; end if;
+    if c.id is null then raise exception 'العهدة غير مو��ودة'; end if;
     if not (me = c.holder_id or _pc_ok(_org, me, 'create', c.school_id, c.holder_id, null)) or perm_scope(_org, me, 'procurement', 'create') is null then
       raise exception 'لا تملك تقديم طلب على هذه العهدة' using errcode='42501'; end if;
     v_school := c.school_id;

@@ -282,7 +282,7 @@ const en: Dict = {
   "رفع اليد": "Raise hand",
   "إيقاف المشاركة": "Stop sharing",
   "مشاركة الشاشة": "Share screen",
-  "مع صوت التبويب (حسب دعم المتصفح)": "With tab audio (depends on browser support)",
+  "مع صوت التبويب (حسب دع�� المتصفح)": "With tab audio (depends on browser support)",
   "طُلب الإذن": "Permission requested",
   "طلب مشاركة الشاشة": "Request screen sharing",
   "مشاركة الشاشة غير مدعومة في متصفح هذا الجهاز؛ يمكنك الاستماع والمشاهدة.": "Screen sharing is not supported in this device's browser; you can listen and watch.",

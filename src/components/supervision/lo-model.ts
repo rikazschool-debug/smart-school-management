@@ -43,7 +43,7 @@ export function guessField(header: string, itemCodes: string[]): Field {
   if (/سيسمارت|csmart|نور|رقمالطالب/.test(h)) return "csmart_no";
   if (/اسم|name/.test(h)) return "name";
   if (/درجه|score|مجموع|نتيجه|total/.test(h)) return "score";
-  if (/حاله|status|حضور/.test(h)) return "status";
+  if (/��اله|status|حضور/.test(h)) return "status";
   return "skip";
 }
 export type ImportRow = { row: number; national_id?: string; csmart_no?: string; name?: string; score?: string; status?: string; items?: Record<string, string> };

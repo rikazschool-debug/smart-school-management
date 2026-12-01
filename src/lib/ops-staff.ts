@@ -27,7 +27,7 @@ export function opsTitle(me: MtMe | undefined): string {
 export function opsTitles(me: MtMe | undefined, pc: boolean, ad = false): string[] {
   const c = me?.caps; const out: string[] = [];
   if (c?.school.execute.length) out.push("مدير صيانة المدارس");
-  if (c?.bus.execute.length) out.push("مدي�� صيانة الباصات");
+  if (c?.bus.execute.length) out.push("مدير صيانة الباصات");
   if (c?.school.follow.length && !c.school.execute.length) out.push("مسؤول متابعة صيانة المدارس");
   if (c?.bus.follow.length && !c.bus.execute.length) out.push("مسؤول متابعة صيانة الباصات");
   if (c?.bus.fleet.length && !c.bus.execute.length) out.push("مسؤول حركة النقل");

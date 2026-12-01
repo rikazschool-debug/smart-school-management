@@ -36,7 +36,7 @@
 
 | المهمة | الجدول (UTC) | الدالة | متوسط/أقصى زمن (48 ساعة) |
 |---|---|---|---|
-| rikaz-attendance-tick | `*/10 * * * *` | `att_tick()` — إق��ال الحضور وإشعار أولياء الأمور `_att_notify_guardians` | 46 / 212 ms |
+| rikaz-attendance-tick | `*/10 * * * *` | `att_tick()` — إقفال الحضور وإشعار أولياء الأمور `_att_notify_guardians` | 46 / 212 ms |
 | rikaz-homework-tick | `*/15 * * * *` | `hw_tick(); support_sla_tick(); ev_monthly_tick(); mq_followup_tick();` | 52 / 717 ms |
 | rikaz-file-cleanup | `7 * * * *` | `run_file_cleanup()` | 38 / 138 ms |
 | rikaz-cleanup-monitor | `37 * * * *` | `check_cleanup_health()` | 18 / 51 ms |
@@ -172,7 +172,7 @@
  RPC قائمة (adm_*, mt_*, sf_* ...)
         │ تكتب كالعادة
         ▼
- سجل أحداث الق��م (adm_events, mt_events ...)
+ سجل أحداث القسم (adm_events, mt_events ...)
         │ AFTER INSERT trigger خفيف: يخرج فورًا إن لم توجد قاعدة نشطة لهذا الحدث
         ▼
  au_outbox  (نفس المعاملة → لا فقد للأحداث)

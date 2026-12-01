@@ -189,7 +189,7 @@ async function main() {
   const prBRead = await prB.c.rpc("sv_rec_get", { _id: r1 }); check("principal of branch B cannot read branch A record", err(prBRead), prBRead.error);
 
   // ---- 7. self-approval and delegations ----
-  const prog = must(await pr.c.rpc("sv_rec_save", { _id: null, _rev: null, _p: { school_id: A, form_key: "program", data: { title: "ورشة التقويم", kind: "ورشة", starts: "2026-12-10", hours: 3, target: "معلمو العلوم", need_link: "احتياج التقويم البنائي", goals: "تصميم أسئ��ة تقويم أثناء التعلم", followup_plan: "زيارة متابعة بعد أسبوعين" } } }), "prog") as string;
+  const prog = must(await pr.c.rpc("sv_rec_save", { _id: null, _rev: null, _p: { school_id: A, form_key: "program", data: { title: "ورشة التقويم", kind: "ورشة", starts: "2026-12-10", hours: 3, target: "معلمو العلوم", need_link: "احتياج التقويم البنائي", goals: "تصميم أسئلة تقويم أثناء التعلم", followup_plan: "زيارة متابعة بعد أسبوعين" } } }), "prog") as string;
   let gp = must(await pr.c.rpc("sv_rec_get", { _id: prog }), "gp") as any;
   check("principal submits own program", !(await pr.c.rpc("sv_rec_act", { _id: prog, _rev: gp.rev, _action: "submit", _text: null })).error);
   const selfAp = await pr.c.rpc("sv_rec_act", { _id: prog, _rev: gp.rev + 1, _action: "approve", _text: null }); check("principal cannot approve own program", err(selfAp, /لا يعتمد/), selfAp.error);

@@ -189,7 +189,7 @@ try {
   const d1 = (await admin.from("attendance_days").select("id,status").eq("student_id", s1.id).single()).data!;
   const corr = await sec.c.rpc("request_attendance_correction", { _day: d1.id, _new_status: "present", _new_late: 0, _reason: "عطل القارئ" });
   check("correction requested", !corr.error, corr.error?.message);
-  const dup = await sec.c.rpc("request_attendance_correction", { _day: d1.id, _new_status: "present", _new_late: 0, _reason: "مرة ثانية" });
+  const dup = await sec.c.rpc("request_attendance_correction", { _day: d1.id, _new_status: "present", _new_late: 0, _reason: "مرة ثا��ية" });
   check("second pending correction refused", !!dup.error);
   const secDec = await sec.c.rpc("decide_attendance_correction", { _id: corr.data, _approve: true, _note: null });
   check("security cannot approve corrections", !!secDec.error);

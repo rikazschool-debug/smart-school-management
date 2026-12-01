@@ -60,5 +60,5 @@ export const NAV_DESC: Partial<Record<NavKey, string>> = trLabels({
   my_hr: "بياناتك الوظيفية وطلباتك لدى الموارد البشرية.",
   permissions: "أدوار المستخدمين وصلاحياتهم في كل قسم.",
   operations: "بوابة النقل المدرسي وصيانة المركبات.",
-  transport: "سجلات المركبات الأساسية.",
+  transport: "سجلات الم��كب��ت الأساسية.",
 });

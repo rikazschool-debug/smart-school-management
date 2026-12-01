@@ -4,7 +4,7 @@ language plpgsql stable security definer set search_path to 'public' as $$
 declare d date := school_today(); _branch text;
 begin
   if auth.uid() is null or not (public.is_platform_admin() or public.is_org_owner(public.school_org(_school))
-     or public.perm_allows(_school,'people_staff','view') or public.can_edit_staff(_school)) then raise exception 'غ��ر مصرح'; end if;
+     or public.perm_allows(_school,'people_staff','view') or public.can_edit_staff(_school)) then raise exception 'غير مصرح'; end if;
   -- staff without live teaching assignments cover the whole branch: one stage → its name, several → one label
   select case when count(*)=1 then max(st.name) when count(*)>1 then 'جميع مراحل الفرع' end into _branch
     from stages st where st.school_id=_school and st.available;

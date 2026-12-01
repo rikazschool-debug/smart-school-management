@@ -240,7 +240,7 @@ returns void language plpgsql security definer set search_path=public as $$
 declare r support_info_requests; t support_tickets; begin
   select * into r from support_info_requests where id=_req for update;
   if r.id is null or r.asked_to<>auth.uid() then raise exception 'غير مصرح'; end if;
-  if r.status<>'open' then raise exception 'أُغلق طلب الإفادة'; end if;
+  if r.status<>'open' then raise exception 'أُغ��ق طلب الإفادة'; end if;
   if length(trim(coalesce(_answer,''))) < 1 then raise exception 'اكتب الإفادة'; end if;
   select * into t from support_tickets where id=r.ticket_id for update;
   if not exists(select 1 from memberships m where m.user_id=auth.uid() and m.org_id=t.org_id and m.is_active) then raise exception 'غير مصرح'; end if;

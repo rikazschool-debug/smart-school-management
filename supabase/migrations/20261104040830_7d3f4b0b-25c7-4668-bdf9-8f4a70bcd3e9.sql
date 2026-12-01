@@ -395,7 +395,7 @@ begin
 
   elsif _action = 'progress' then
     if not is_exec or r.status not in ('assigned','in_progress','scheduled','returned','waiting_parts') then raise exception 'تحديث التقدم للمسؤول المسند'; end if;
-    if nullif(_data->>'progress','') is null or (_data->>'progress')::int not between 0 and 100 then raise exception 'نسبة ا��تقدم بين 0 و100'; end if;
+    if nullif(_data->>'progress','') is null or (_data->>'progress')::int not between 0 and 100 then raise exception 'نسبة التقدم بين 0 و100'; end if;
     if body is null then raise exception 'اكتب ما نُفذ أو العائق'; end if;
     update mt_requests set progress=(_data->>'progress')::int,
       status=case when coalesce((_data->>'waiting')::boolean,false) then 'waiting_parts' else 'in_progress' end,
