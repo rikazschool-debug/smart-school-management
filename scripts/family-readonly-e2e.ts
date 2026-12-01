@@ -65,7 +65,7 @@ try {
   const enr = must(await admin.from("enrollments").select("status").eq("student_id", kid).single()) as any;
   const prof = must(await admin.from("profiles").select("id, full_name").in("id", [users.g1, users.s1])) as any[];
   check("original records unchanged after attempts", kidRow.full_name === "ابن القراءة" && kidRow.status === "active" && gRow.phone === "966501110091" && enr.status === "active"
-    && prof.every((p) => p.full_name !== "اسم جديد"), { kidRow, gRow, enr, prof });
+    && prof.every((p) => p.full_name !== "��سم جديد"), { kidRow, gRow, enr, prof });
 
   // own action stays available and writes only its own field
   check("guardian can still set own photo", !(await G.rpc("set_my_avatar", { _path: `${users.g1}/avatar-${run}.png` })).error);

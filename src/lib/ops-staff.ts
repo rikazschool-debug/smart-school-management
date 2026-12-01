@@ -20,7 +20,7 @@ export function opsTitle(me: MtMe | undefined): string {
   if (c.school.follow.length) return "مسؤول متابعة صيانة المدارس";
   if (c.bus.follow.length) return "مسؤول متابعة صيانة الباصات";
   if (c.bus.fleet.length) return "مسؤول حركة النقل";
-  return "موظف ��شغيل وصيانة";
+  return "موظف تشغيل وصيانة";
 }
 
 /** Every operations job the account holds (from server capabilities), without repeats. */

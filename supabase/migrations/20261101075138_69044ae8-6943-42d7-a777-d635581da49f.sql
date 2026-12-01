@@ -101,7 +101,7 @@ declare h record; due timestamptz; begin
         values (h.id, new.student_id, h.school_id, case when due > h.due_at then due end, case when due > h.due_at then 'مهلة انضمام بعد النشر (' || h.join_days || ' أيام)' end, 'added', now())
         on conflict do nothing;
       perform _hw_event(h.id, new.student_id, 'late_join_added', jsonb_build_object('due', due));
-      if h.status='published' then perform _hw_notify(h.id, new.student_id, 'homework', 'واجب جديد: ' || h.title, 'موعدك: ' || to_char(due at time zone 'Asia/Riyadh', 'YYYY-MM-DD HH24:MI'), 'join:' || h.id || ':' || new.student_id); end if;
+      if h.status='published' then perform _hw_notify(h.id, new.student_id, 'homework', 'و��جب جديد: ' || h.title, 'موعدك: ' || to_char(due at time zone 'Asia/Riyadh', 'YYYY-MM-DD HH24:MI'), 'join:' || h.id || ':' || new.student_id); end if;
     else
       insert into homework_targets(homework_id, student_id, school_id, removed_at, removed_reason, join_status, joined_at)
         values (h.id, new.student_id, h.school_id, now(), 'pending_join', 'pending', now()) on conflict do nothing;

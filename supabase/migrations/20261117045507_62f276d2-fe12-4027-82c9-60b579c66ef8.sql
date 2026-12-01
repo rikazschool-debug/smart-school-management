@@ -79,7 +79,7 @@ create function public.sv3_plan_save(_id uuid,_rev int,_p jsonb) returns uuid la
  declare r sv_records; id uuid:=_id; sch uuid; par sv_records; k text:=coalesce(_p->>'kind','annual'); y uuid:=nullif(_p->>'year_id','')::uuid; t uuid:=nullif(_p->>'term_id','')::uuid; parent uuid:=nullif(_p->>'parent_id','')::uuid; d jsonb:=coalesce(_p->'data','{}');
  begin
  if k not in ('annual','term','weekly') then raise exception 'نوع الخطة غير صالح'; end if;
- if jsonb_typeof(d) is distinct from 'object' or length(d::text)>200000 then raise exception 'بيانات الخطة غ��ر صالحة'; end if;
+ if jsonb_typeof(d) is distinct from 'object' or length(d::text)>200000 then raise exception 'بيانات الخطة غير صالحة'; end if;
  if id is null then sch:=(_p->>'school_id')::uuid;
  else select * into r from sv_records where sv_records.id=id for update; sch:=r.school_id;
  if not private._sv3_record_work(r) or not exists(select 1 from sv_plan_details where record_id=id) then raise exception 'لا تملك تعديل الخطة'; end if;

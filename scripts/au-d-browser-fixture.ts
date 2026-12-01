@@ -57,7 +57,7 @@ await admin.from("au_report_access").insert({ report_id: rep.data.id, user_id: p
 const out = await mk("out", "مدير مجموعة أخرى");
 const c2 = createClient(URL, PK, { auth: { persistSession: false }, global: { fetch: shim(PK) as any } });
 await c2.auth.signInWithPassword({ email: out.email, password: pw });
-const org2 = (await c2.rpc("create_organization", { _org_name: "مجموعة معزولة D", _school_name: "فرع ��عز��ل D" })).data;
+const org2 = (await c2.rpc("create_organization", { _org_name: "مجموعة معزولة D", _school_name: "فرع معزول D" })).data;
 const school2 = (await c2.from("schools").select("id").eq("org_id", org2).single()).data!.id;
 await admin.from("account_setup").delete().in("user_id", users);
 writeFileSync(F, JSON.stringify({ org, school, org2, school2, outsider: out.email, users, owner: owner.email, pr: pr.email, pw, rule: rule.data, report: rep.data.id }));

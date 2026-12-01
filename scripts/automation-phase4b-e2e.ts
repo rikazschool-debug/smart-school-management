@@ -62,7 +62,7 @@ try {
   const secA = await insO("sections", { school_id: S, grade_id: grd.id, year_id: yr.id, term_id: term.id, name: "أ" }); const secB = await insO("sections", { school_id: S, grade_id: grd.id, year_id: yr.id, term_id: term.id, name: "ب" });
   const subj = await insO("subjects", { school_id: S, name: "رياضيات" });
   const crsB = await insO("courses", { school_id: S, year_id: yr.id, term_id: term.id, subject_id: subj.id, section_id: secB.id });
-  const tRow = await ins("teachers", { school_id: S, full_name: "معلم الشعبة ب", user_id: te.id });
+  const tRow = await ins("teachers", { school_id: S, full_name: "معلم الشع��ة ب", user_id: te.id });
   await ins("teacher_assignments", { school_id: S, course_id: crsB.id, teacher_id: tRow.id, start_date: day(-30), status: "approved" });
   await ins("supervisor_teachers", { school_id: S, supervisor_user_id: sup.id, teacher_id: tRow.id });
   const st1 = await ins("students", { school_id: S, full_name: "طالب أول سري" }); const st2 = await ins("students", { school_id: S, full_name: "طالب ثان" });
