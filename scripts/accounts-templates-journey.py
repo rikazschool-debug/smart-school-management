@@ -22,7 +22,7 @@ async def download(page, path):
         await page.get_by_role("button", name="تنزيل القالب الفارغ").click()
     await (await dl.value).save_as(str(path)); return path
 def inspect(path):
-    wb = openpyxl.load_workbook(path); ws = wb["البيانات"]
+    wb = openpyxl.load_workbook(path); ws = wb["ا��بيانات"]
     heads = [c.value for c in ws[1] if c.value]
     data = [r for r in ws.iter_rows(min_row=2, values_only=True) if any(v not in (None, "") for v in r)]
     return wb, ws, heads, data, ws.cell(2, 2).number_format

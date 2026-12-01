@@ -25,7 +25,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
       jsonb_build_object('key','operations','label','النقل المدرسي والصيانة'),
       jsonb_build_object('key','hr','label','الموارد البشرية','soon',true)),
     'sections', jsonb_build_array(
-      jsonb_build_object('key','meetings','label','الاجتماعات','parent','school_admin','actions',jsonb_build_array('organize'),'scopes',jsonb_build_array('branch','org'),
+      jsonb_build_object('key','meetings','label','ال��جتماعات','parent','school_admin','actions',jsonb_build_array('organize'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('organize','تنظيم الاجتماعات ودعوة الموظفين')),
       jsonb_build_object('key','circulars','label','تعاميم المدرسة','parent','school_admin','actions',jsonb_build_array('publish'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('publish','إنشاء ونشر تعاميم على مستوى الفرع')),
@@ -354,7 +354,7 @@ begin
     perform _ad_ev(_id,'reopen',reason,jsonb_build_object('status',a.status,'decision_note',a.decision_note),jsonb_build_object('status','following'),_key);
   elsif _action='assign' then
     t := nullif(_p->>'user','')::uuid;
-    if t is not null and not (_ad_ok(t,a.school_id,'view') or _ad_ok(t,a.school_id,'view_branch')) then raise exception 'الموظف لا يملك صلاحية القب��ل في هذا الفرع'; end if;
+    if t is not null and not (_ad_ok(t,a.school_id,'view') or _ad_ok(t,a.school_id,'view_branch')) then raise exception 'الموظف لا يملك صلاحية القبول في هذا الفرع'; end if;
     update ad_applications set assignee=t where id=_id;
     perform _ad_ev(_id,'assign',reason,jsonb_build_object('assignee',_adm_name(a.assignee)),jsonb_build_object('assignee',_adm_name(t)),_key);
     if t is not null then perform _ad_notify(a, t, 'طلب قبول مسند إليك', 'ad-assign:'||a.id||':'||t||':'||(a.rev+1)); end if;

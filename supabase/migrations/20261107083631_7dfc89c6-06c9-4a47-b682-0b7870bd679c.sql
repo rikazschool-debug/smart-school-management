@@ -1,7 +1,7 @@
 CREATE OR REPLACE FUNCTION public.import_guardian_row(_school uuid, _row jsonb, _dry boolean DEFAULT true)
 RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
 DECLARE
-  tr constant text := '٠١٢٣٤٥٦٧٨٩۰۱۲��۴۵۶۷۸۹';
+  tr constant text := '٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹';
   la constant text := '01234567890123456789';
   nm text := btrim(regexp_replace(coalesce(_row->>'full_name',''), '\s+', ' ', 'g'));
   nid text := nullif(regexp_replace(translate(coalesce(_row->>'national_id',''), tr, la), '\D', '', 'g'), '');

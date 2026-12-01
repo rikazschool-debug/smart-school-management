@@ -216,7 +216,7 @@ end $$;
 create or replace function public.hr_pay_setup(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare s hr_pay_settings;
 begin
-  if not (_hr_mn_any(_org,'view') or _hr_py_ok(_org,'view') or is_org_owner(_org)) then raise exception 'غير مصرح'; end if;
+  if not (_hr_mn_any(_org,'view') or _hr_py_ok(_org,'view') or is_org_owner(_org)) then raise exception 'غي�� مصرح'; end if;
   select * into s from hr_pay_settings where org_id=_org;
   return jsonb_build_object(
     'items', coalesce((select jsonb_agg(jsonb_build_object('id',i.id,'name',i.name,'kind',i.kind,'is_active',i.is_active) order by i.kind, i.name) from hr_pay_items i where i.org_id=_org),'[]'),

@@ -73,7 +73,7 @@
 
 # 5 تطبيق نظام التصميم وليس توثيقه فقط
 
-استخد�� docs/design-system.md وdocs/screens-register.md كأساس، ثم طابقهما بالكود الفعلي.
+استخدم docs/design-system.md وdocs/screens-register.md كأساس، ثم طابقهما بالكود الفعلي.
 
 ابدأ بالمكونات المشتركة:
 - الألوان والخطوط والمسافات.

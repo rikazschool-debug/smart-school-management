@@ -393,7 +393,7 @@ const ar: Record<string, string> = {
   "ws22.pc.custody.48": "أقسام الصيانة",
   "ws22.pc.custody.49": "الفرع المقيّدة عليه العهدة",
   "ws22.pc.custody.50": "المبلغ (ريال سعودي)",
-  "ws22.pc.custody.51": "فروع مستفيدة أخرى (اختيا��ي)",
+  "ws22.pc.custody.51": "فروع مستفيدة أخرى (اختياري)",
   "ws22.pc.custody.52": "مستلم العهدة (من له صلاحية استلام العهد في الفرع)",
   "ws22.pc.custody.53": "مستلم العهدة (مدير أو مسؤول صيانة الباصات)",
   "ws22.pc.custody.54": "مستلم العهدة (مدير أو مسؤول صيانة المدارس)",
@@ -518,7 +518,7 @@ const ar: Record<string, string> = {
   "ws22.pc.expense.26": "بدون",
   "ws22.pc.expense.27": "الفرع المستفيد",
   "ws22.pc.expense.28": "فرع العهدة",
-  "ws22.pc.expense.29": " (سبب التصحيح — إلزامي)",
+  "ws22.pc.expense.29": " (سبب ��لتصحيح — إلزامي)",
   "ws22.pc.expense.30": "البنود",
   "ws22.pc.expense.31": "بيان البند",
   "ws22.pc.expense.32": "بند الاحتياج {p}",
@@ -959,7 +959,7 @@ const ar: Record<string, string> = {
   "ws22.rt.maintenance.1": "إدارة صيانة المباني — ركاز",
   "ws22.rt.maintenance.2": "طلبات صيانة المدارس ومتابعتها حتى اعتماد الإنجاز.",
   "ws22.rt.busmaintenance.1": "إدارة تشغيل وصيانة الباصات — ركاز",
-  "ws22.rt.busmaintenance.2": "سجلات الباصات وحالة التشغيل وطلبات صيانتها.",
+  "ws22.rt.busmaintenance.2": "سجلات الباصات وحالة التشغيل وطلبات ص��انتها.",
 };
 const en: Record<string, string> = {
   "ws22.mt.needpanel.1": "Draft with the principal",

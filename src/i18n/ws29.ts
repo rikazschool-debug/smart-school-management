@@ -267,7 +267,7 @@ const en: Dict = {
   "جارٍ قطع الاتصال": "Disconnecting",
   "غير متصل": "Disconnected",
   "أنت المضيف": "You are the host",
-  "الكاميرا ��التسجيل غير متاحين في هذه الاجتماعات": "Camera and recording are not available in these meetings",
+  "الكاميرا والتسجيل غير متاحين في هذه الاجتماعات": "Camera and recording are not available in these meetings",
   "يطلب المضيف تشغيل الميكروفون.": "The host asks you to turn on your microphone.",
   "تشغيل الميكروفون": "Turn on microphone",
   "تجاهل": "Dismiss",

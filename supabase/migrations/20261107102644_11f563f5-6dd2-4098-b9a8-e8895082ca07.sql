@@ -144,7 +144,7 @@ begin
     st := m->>'status';
     if st not in ('present','absent','late','excused') then raise exception 'حالة غير صحيحة'; end if;
     select status into old from lesson_attendance_marks where session_id=_id and student_id=(m->>'student_id')::uuid;
-    if not found then raise exception 'الطالب ليس في هذه الحصة'; end if;
+    if not found then raise exception 'الطالب ليس في هذه الح��ة'; end if;
     if old is distinct from st or (m ? 'note') then
       update lesson_attendance_marks set status=st, note=nullif(trim(coalesce(m->>'note','')),'') where session_id=_id and student_id=(m->>'student_id')::uuid;
       if old is distinct from st then ch := ch || jsonb_build_object('student_id', m->>'student_id', 'from', old, 'to', st); end if;

@@ -441,7 +441,7 @@ begin
     if length(btrim(coalesce(_reason,'')))<5 then raise exception 'اكتب سبب الإعادة'; end if;
     update sv_forms set status='draft', return_reason=_reason, rev=rev+1, updated_at=now() where id=_id;
   elsif _action='publish' then
-    if f.status<>'review' then raise exception 'يُنشر النموذج بعد المراجعة فقط'; end if;
+    if f.status<>'review' then raise exception 'يُنشر النموذج بعد ا��مراجعة فقط'; end if;
     if not private._sv_forms_admin(f.org_id) then raise exception 'ينشر النماذج مالك المجموعة أو مفوَّضه'; end if;
     if auth.uid() = f.created_by or auth.uid() = f.updated_by then raise exception 'لا يعتمد أحد عمله: يحتاج النشر شخصًا غير من أعدّ الإصدار'; end if;
     update sv_forms set status='archived', archived_at=now(), rev=rev+1 where key=f.key and org_id=f.org_id and school_id is not distinct from f.school_id and status='published';
@@ -494,7 +494,7 @@ create or replace function public.sv_rec_act(_id uuid, _rev int, _action text, _
 declare r sv_records; miss text[]; u record; _none boolean;
 begin
   select * into r from sv_records where id=_id for update; if not found then raise exception 'السجل غير موجود'; end if;
-  if r.rev<>_rev then raise exception 'تغيّر هذا السجل ��ن مستخدم آخر؛ أعد تحميله'; end if;
+  if r.rev<>_rev then raise exception 'تغيّر هذا السجل من مستخدم آخر؛ أعد تحميله'; end if;
   _none := coalesce(r.form_snapshot->'spec'->>'approve','principal')='none';
   if _action='submit' then
     if not private._sv_can_work(r) then raise exception 'لا تملك صلاحية إرسال هذا السجل'; end if;

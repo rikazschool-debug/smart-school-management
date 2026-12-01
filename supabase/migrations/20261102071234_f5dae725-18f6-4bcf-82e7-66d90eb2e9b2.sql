@@ -56,7 +56,7 @@ begin
   if coalesce(trim(_reason),'')='' then raise exception 'سبب الاستثناء مطلوب'; end if;
   if _until is null or _until <= now() then raise exception 'تاريخ انتهاء الاستثناء يجب أن يكون في المستقبل'; end if;
   if _until > now() + interval '30 days' then raise exception 'مدة الاستثناء لا تتجاوز 30 يومًا'; end if;
-  if (select status from grade_periods where id=g.period_id)='locked' then raise exception 'الفتر�� مقفلة؛ لا تُمنح استثناءات عليها'; end if;
+  if (select status from grade_periods where id=g.period_id)='locked' then raise exception 'الفترة مقفلة؛ لا تُمنح استثناءات عليها'; end if;
   if _student is not null and not exists(select 1 from public._gb_roster(_gb) r where r.student_id=_student and r.active) then raise exception 'الطالب ليس ضمن طلاب المقرر'; end if;
   insert into grade_exceptions(gradebook_id, student_id, reason, expires_at, created_by) values (_gb, _student, trim(_reason), _until, auth.uid()) returning id into xid;
   perform public._gb_log(_gb, 'exception_granted', jsonb_build_object('exception', xid, 'student', _student, 'reason', trim(_reason), 'until', _until));

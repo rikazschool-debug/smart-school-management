@@ -304,7 +304,7 @@ declare m adm_meetings; did uuid; tid uuid; mid uuid; due date; who uuid; body t
   if _client is not null then select id into did from adm_decisions where created_by=auth.uid() and client_id=_client; if did is not null then return did; end if; end if;
   select * into m from adm_meetings where id=_meeting;
   if m.id is null or m.organizer <> auth.uid() then raise exception 'تسجيل القرارات لمنظم الاجتماع فقط'; end if;
-  if m.status not in ('scheduled','held') then raise exception 'القرارات لاجتماع منعقد أو مجدول'; end if;
+  if m.status not in ('scheduled','held') then raise exception 'القرار��ت لاجتماع منعقد أو مجدول'; end if;
   body := btrim(coalesce(_d->>'body',''));
   if length(body) < 2 then raise exception 'اكتب نص القرار'; end if;
   ex := coalesce(nullif(_d->>'school_id','')::uuid, m.school_id);
@@ -359,7 +359,7 @@ declare m adm_meetings; r text; u int; x adm_meeting_members; pr adm_meeting_pre
   if m.id is null or r is null then raise exception 'لست مدعوًا لهذا الاجتماع أو أُوقف وصولك'; end if;
   if m.mode <> 'virtual' or m.status <> 'scheduled' then raise exception 'الاجتماع غير متاح للانضمام'; end if;
   if m.live_status = 'ended' then raise exception 'انتهى الاجتماع'; end if;
-  if m.live_status <> 'live' then raise exception '��م يبدأ المضيف الاجتماع بعد'; end if;
+  if m.live_status <> 'live' then raise exception 'لم يبدأ المضيف الاجتماع بعد'; end if;
   if _kind not in ('join','renew','screen') then raise exception 'طلب غير صالح'; end if;
   select * into x from adm_meeting_members where meeting_id=_id and user_id=auth.uid();
   if _kind = 'screen' and m.screen_sharer is distinct from auth.uid() then raise exception 'لا تملك مشاركة الشاشة الآن'; end if;
