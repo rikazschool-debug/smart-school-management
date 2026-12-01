@@ -155,6 +155,7 @@
 - [x] 1. (code done, browser untested) Academic setup (years/terms/stages/grades per school+year) only in group «إدارة الأعوام الدراسية»; school view read-only; remove in-school create/edit entries
 - [~] 2. (tabs done; phone check pending) Years screen in four tabs (years & terms / per-school approval / stages & grades / past-year access), desktop + phone
 - [x] 3. (code+unit test; browser untested) Section picker scoped to open school+year, server checks school/year/grade/capacity, single + bulk
-- [ ] 4. Promotion target = page's open year; empty-eligible message; receiving-school transfer from preview; teacher roster continuity
-- [ ] 5. Accountant payments: bank transfer pending approval → one receipt on approval; other methods immediate
+- [x] 4. (server 12/12; browser partial) Promotion target = page's open year; empty-eligible message; receiving-school transfer from preview; teacher roster continuity
+- [x] 5. (server 14/14; browser untested) Accountant payments: bank transfer pending approval → one receipt on approval; other methods immediate
 - [ ] Remaining items per brief
+- [ ] 6. Remaining: accountant/print browser journeys, phone check with loaded data, promotion preview with a preparing year in browser

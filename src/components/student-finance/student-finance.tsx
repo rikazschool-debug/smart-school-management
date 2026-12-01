@@ -20,7 +20,7 @@ import { t as tx, useT } from "@/i18n";
 export type Prev = { carry_id: string; direction: "debit" | "credit"; carried_amount: number; carried_at: string; year: string; school: string; days_late: number | null; obligation: Obligation & { due_date?: string | null } };
 type Fin = { student: Row; caps: Record<string, boolean>; years: Row[]; obligations: Obligation[]; previous: Prev[]; credit_moves: Row[]; transport: Row[]; discounts: Row[]; collections: Row[]; summary: Record<string, Row>; events: Row[]; available_discounts: Row[]; buses: Row[] };
 
-const EVENT_LABEL: Record<string, string> = lazyMap(() => ({ transfer_attach: tx("sf.567"), obligation_create: tx("sf.568"), discount_apply: tx("sf.569"), transport_save: tx("sf.570"), collection_record: tx("sf.571"), collection_reverse: tx("sf.572"), discount_edit: tx("sf.144"), discount_remove: tx("sf.573"), exception_clear: tx("sf.417"), transport_edit: tx("sf.418"), transport_exempt: tx("sf.419"), transport_cancel: tx("sf.574"), sibling_ineligible: tx("sf.575"), reprice: tx("sf.576"), auto_no_price: tx("sf.577"), auto_create_failed: tx("sf.287"), carry_apply: tx("sf.578"), credit_apply: tx("sf.422"), credit_refund: tx("sf.423"), due_apply: tx("sf.579") }));
+const EVENT_LABEL: Record<string, string> = lazyMap(() => ({ transfer_attach: tx("sf.567"), obligation_create: tx("sf.568"), discount_apply: tx("sf.569"), transport_save: tx("sf.570"), collection_record: tx("sf.571"), collection_reverse: tx("sf.572"), discount_edit: tx("sf.144"), discount_remove: tx("sf.573"), exception_clear: tx("sf.417"), transport_edit: tx("sf.418"), transport_exempt: tx("sf.419"), transport_cancel: tx("sf.574"), sibling_ineligible: tx("sf.575"), reprice: tx("sf.576"), auto_no_price: tx("sf.577"), auto_create_failed: tx("sf.287"), carry_apply: tx("sf.578"), credit_apply: tx("sf.422"), credit_refund: tx("sf.423"), due_apply: tx("sf.579"), transfer_pending: "حوالة بانتظار الاعتماد", transfer_approved: "اعتماد حوالة", transfer_rejected: "رفض حوالة" }));
 
 /** Finance tab inside the existing student side panel. Every action is re-checked by sf_* RPCs. */
 export function StudentFinance({ studentId, startCollect = false, initialYear }: { studentId: string; startCollect?: boolean; initialYear?: string }) { const tx = useT();
@@ -88,6 +88,7 @@ export function StudentFinance({ studentId, startCollect = false, initialYear }:
           </span>}
         </div>)) : <EmptyDetail text={tx("sf.598")} />}</Section>
 
+      <PendingTransfers school={String(f.student["school_id"] ?? "")} studentId={studentId} onChange={() => void refresh()} />
       <Section title={tx("sf.599")} count={f.collections.length}>{f.collections.length ? f.collections.map((c) => (
         <div key={c["id"]} className="rounded-lg border bg-card p-4 text-sm">
           <div className="flex flex-wrap items-start justify-between gap-3">
@@ -182,6 +183,11 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
   const total = rows.reduce((s, r) => s + r.amount, 0);
   const m = useMutation({
     mutationFn: async () => {
+      if (v.method === "bank") {
+        // bank transfers wait for approval: no balance change and no receipt until approved
+        const t = await db.rpc("sf_transfer_submit" as never, { _student: studentId, _request_key: key, _p: { ...v, allocations: rows } } as never); if (t.error) throw t.error;
+        return "pending" as const;
+      }
       const { data, error } = await db.rpc("sf_collect", { _student: studentId, _request_key: key, _p: { ...v, allocations: rows } }); if (error) throw error;
       // the transfer image is optional and attached after the payment exists; a failed upload never undoes the payment
       if (v.method === "bank" && transfer.length) { const failed = await attachTransfer(String(data), transfer); if (failed) toast.error(failed); }
@@ -189,7 +195,7 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
       const r = await db.rpc("sf_student_receipts", { _student: studentId });
       return ((r.data as Row[] | null) ?? []).find((x) => x["collection_id"] === data) ?? null;
     },
-    onSuccess: (r) => { toast.success(r ? tx("sf.t48", { p0: r["number"] }) : tx("sf.612")); if (r) setReceipt(r); else onDone(); }, onError: (e) => toast.error(arabicError(e)),
+    onSuccess: (r) => { if (r === "pending") { toast.success("سُجّلت الحوالة: بانتظار الاعتماد"); onDone(); return; } toast.success(r ? tx("sf.t48", { p0: r["number"] }) : tx("sf.612")); if (r) setReceipt(r); else onDone(); }, onError: (e) => toast.error(arabicError(e)),
   });
   if (receipt) return (
     <Dialog open onOpenChange={(o) => !o && onDone()}>
@@ -228,7 +234,8 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
               <div className="space-y-1"><Label htmlFor="cd">{tx("sf.258")}</Label><Input id="cd" className="h-11" dir="ltr" type="date" value={v.paid_at} onChange={(e) => setV({ ...v, paid_at: e.target.value })} /></div>
               <div className="space-y-1"><Label htmlFor="cr">{tx("sf.m_refno")} {v.method === "cash" && <span className="text-muted-foreground">{tx("sf.651")}</span>}</Label><Input id="cr" className="h-11" value={v.ref} onChange={(e) => setV({ ...v, ref: e.target.value })} /></div>
               <div className="space-y-1"><Label htmlFor="cp">{tx("sf.265")}</Label><Input id="cp" value={v.payer} readOnly disabled className="h-11 bg-muted" /></div>
-              {v.method === "bank" && <div className="flex flex-wrap items-center gap-2 rounded-lg border border-dashed p-2 text-xs sm:col-span-2"><span className="text-muted-foreground">{tx("sf.652")}</span>
+              {v.method === "bank" && <p className="rounded-lg border border-amber-300 bg-amber-50 p-2 text-xs text-amber-900 sm:col-span-2">تُسجَّل الحوالة بانتظار الاعتماد؛ لا يتغير الرصيد ولا يصدر سند القبض إلا بعد اعتمادها، وتُرفق صورتها من السداد بعد الاعتماد.</p>}
+              {v.method === "bank" && transfer.length > 0 && <div className="flex flex-wrap items-center gap-2 rounded-lg border border-dashed p-2 text-xs sm:col-span-2"><span className="text-muted-foreground">{tx("sf.652")}</span>
                 {transfer.map((x, i) => <span key={i} className="flex items-center gap-1 rounded bg-muted px-1.5 py-0.5">{x.name}<button type="button" aria-label={tx("sf.t50", { p0: x.name })} className="text-destructive" onClick={() => setTransfer(transfer.filter((_, j) => j !== i))}>×</button></span>)}
                 {transfer.length < 3 && <TransferPick label={transfer.length ? tx("sf.614") : tx("sf.615")} onPick={(fl) => setTransfer([...transfer, ...fl].slice(0, 3))} />}</div>}
               <div className="space-y-1 sm:col-span-2"><Label htmlFor="cn">{tx("sf.160")}</Label><Input id="cn" className="h-11" value={v.notes} onChange={(e) => setV({ ...v, notes: e.target.value })} /></div>
@@ -377,4 +384,30 @@ function CreditDialog({ f, studentId, p, refund, onClose, onDone }: { f: Fin; st
     <Input aria-label={tx("sf.038")} placeholder={tx("sf.628")} value={reason} onChange={(e) => setReason(e.target.value)} />
     <Button disabled={!ok || busy} onClick={() => void save()}>{refund ? tx("sf.629") : tx("sf.630")}</Button>
   </DialogContent></Dialog>;
+}
+
+/** Bank transfers recorded by staff wait here; approval (server: sf_transfer_decide) records the payment and issues one receipt. */
+function PendingTransfers({ school, studentId, onChange }: { school: string; studentId: string; onChange: () => void }) {
+  const q = useQuery({ queryKey: ["sf-transfers", school, studentId], enabled: !!school, queryFn: async () => { const { data, error } = await db.rpc("sf_transfers_list" as never, { _school: school, _student: studentId } as never); if (error) throw error; return (data ?? []) as unknown as Row[]; } });
+  const [busy, setBusy] = useState("");
+  const rows = (q.data ?? []).filter((r) => r["status"] !== "approved");
+  if (!rows.length) return null;
+  const decide = async (r: Row, approve: boolean) => {
+    const reason = approve ? null : await askText("سبب رفض الحوالة", { required: true }); if (!approve && !reason) return;
+    if (approve && !(await ask(`اعتماد حوالة بمبلغ ${money(r["amount"])}؟ سيُحدَّث الرصيد ويصدر سند قبض.`, { ok: "اعتماد" }))) return;
+    setBusy(String(r["id"]));
+    const { error } = await db.rpc("sf_transfer_decide" as never, { _id: r["id"], _approve: approve, _reason: reason } as never);
+    setBusy("");
+    if (error) return void toast.error(arabicError(error));
+    toast.success(approve ? "اعتُمدت الحوالة وصدر سند القبض" : "رُفضت الحوالة"); void q.refetch(); onChange();
+  };
+  return <Section title="الحوالات البنكية" count={rows.length}>{rows.map((r) => (
+    <div key={r["id"]} className="flex flex-wrap items-center gap-2 rounded-lg border bg-card p-3 text-sm">
+      <b className="tabular-nums">{money(r["amount"])}</b>
+      <span className={r["status"] === "pending" ? "rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-900" : "rounded-full bg-muted px-2 py-0.5 text-xs"}>{r["status"] === "pending" ? "بانتظار الاعتماد" : "مرفوضة"}</span>
+      <span className="text-xs text-muted-foreground" dir="ltr">{r["paid_at"]}</span>{r["ref"] && <bdi className="text-xs">{r["ref"]}</bdi>}{r["reason"] && <span className="text-xs text-muted-foreground">{r["reason"]}</span>}
+      {r["status"] === "pending" && r["can_decide"] && <span className="ms-auto flex gap-2">
+        <Button size="sm" disabled={!!busy} onClick={() => void decide(r, true)}>اعتماد</Button>
+        <Button size="sm" variant="outline" disabled={!!busy} onClick={() => void decide(r, false)}>رفض</Button></span>}
+    </div>))}</Section>;
 }

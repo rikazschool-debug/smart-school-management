@@ -21348,6 +21348,89 @@ export type Database = {
           },
         ]
       }
+      sf_pending_transfers: {
+        Row: {
+          amount: number
+          collection_id: string | null
+          created_at: string
+          created_by: string
+          decided_at: string | null
+          decided_by: string | null
+          id: string
+          org_id: string
+          payload: Json
+          reason: string | null
+          request_key: string
+          school_id: string
+          status: string
+          student_id: string
+          updated_at: string
+        }
+        Insert: {
+          amount: number
+          collection_id?: string | null
+          created_at?: string
+          created_by?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          id?: string
+          org_id: string
+          payload: Json
+          reason?: string | null
+          request_key: string
+          school_id: string
+          status?: string
+          student_id: string
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          collection_id?: string | null
+          created_at?: string
+          created_by?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          id?: string
+          org_id?: string
+          payload?: Json
+          reason?: string | null
+          request_key?: string
+          school_id?: string
+          status?: string
+          student_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sf_pending_transfers_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: false
+            referencedRelation: "sf_collections"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sf_pending_transfers_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sf_pending_transfers_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sf_pending_transfers_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sf_price_versions: {
         Row: {
           changed_by: string | null
@@ -36197,7 +36280,31 @@ export type Database = {
         }
         Returns: Json
       }
+      sf_transfer_decide: {
+        Args: { _approve: boolean; _id: string; _reason?: string }
+        Returns: string
+      }
       sf_transfer_files: { Args: { _student: string }; Returns: Json }
+      sf_transfer_submit: {
+        Args: { _p: Json; _request_key: string; _student: string }
+        Returns: string
+      }
+      sf_transfers_list: {
+        Args: { _school: string; _student?: string }
+        Returns: {
+          amount: number
+          can_decide: boolean
+          collection_id: string
+          created_at: string
+          id: string
+          paid_at: string
+          reason: string
+          ref: string
+          status: string
+          student_id: string
+          student_name: string
+        }[]
+      }
       sf_transport_accounts: {
         Args: { _school: string; _year: string }
         Returns: Json

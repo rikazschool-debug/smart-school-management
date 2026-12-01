@@ -10,6 +10,7 @@ import { LoadingState, ErrorState } from "@/components/states";
 import { arabicError } from "@/lib/session";
 import { formatAcademicYear } from "@/lib/academic-year";
 import { useSchoolYears, YEAR_STATUS } from "@/components/school-years";
+import { useWorkspaceYear } from "@/lib/workspace-year";
 
 const ACT: Record<string, string> = { promote: "ترقية", repeat: "بقاء في نفس الصف", graduate: "تخرج", exclude: "استبعاد من الدفعة" };
 type Pick = { action: string; section: string; receiving?: string };
@@ -31,7 +32,9 @@ function Promotion({ schoolId, onDone }: { schoolId: string; onDone: () => void 
   const years = useSchoolYears(schoolId);
   const ys = years.data ?? [];
   const [to, setTo] = useState(""); const [from, setFrom] = useState("");
-  const toY = to || String(ys.find((y) => y["status"] === "preparing")?.["id"] ?? "");
+  const open = useWorkspaceYear(schoolId)?.year;
+  const openTarget = open && open["status"] !== "closed" && !open["is_current"] ? String(open["id"]) : "";
+  const toY = to || openTarget || String(ys.find((y) => y["status"] === "preparing")?.["id"] ?? "");
   const fromY = from || String(ys.find((y) => y["is_current"] && y["id"] !== toY)?.["id"] ?? ys.find((y) => y["id"] !== toY)?.["id"] ?? "");
   const pv = useQuery({ queryKey: ["promo-preview", schoolId, fromY, toY], enabled: !!fromY && !!toY && fromY !== toY, queryFn: async () => { const { data, error } = await db.rpc("promo_preview" as never, { _school: schoolId, _from_year: fromY, _to_year: toY } as never); if (error) throw error; return data as unknown as Row[]; } });
   const secs = useQuery({ queryKey: ["promo-sections", toY], enabled: !!toY, queryFn: async () => { const { data, error } = await db.from("sections").select("id,name,grade_id,capacity,enrollments(count)").eq("year_id", toY).eq("enrollments.status", "active").order("name"); if (error) throw error; return data as Row[]; } });
@@ -62,8 +65,9 @@ function Promotion({ schoolId, onDone }: { schoolId: string; onDone: () => void 
       <div className="space-y-1.5"><label htmlFor="pr-from" className="text-sm font-semibold">العام المصدر</label><select id="pr-from" className={selectCls("w-full")} value={fromY} onChange={(e) => { setFrom(e.target.value); setPicks({}); }}>{ys.filter((y) => y["id"] !== toY).map(yOpt)}</select></div>
       <div className="space-y-1.5"><label htmlFor="pr-to" className="text-sm font-semibold">العام الجديد</label><select id="pr-to" className={selectCls("w-full")} value={toY} onChange={(e) => { setTo(e.target.value); setPicks({}); }}>{ys.filter((y) => y["status"] !== "closed").map(yOpt)}</select></div>
     </div>
+    {toY && fromY && toY !== fromY && <p className="rounded-lg border border-primary/30 bg-primary/5 p-3 text-sm font-semibold">من {formatAcademicYear(ys.find((y) => y["id"] === fromY)?.["name"])} إلى {formatAcademicYear(ys.find((y) => y["id"] === toY)?.["name"])}</p>}
     {!toY || !fromY || toY === fromY ? <p className="text-sm text-muted-foreground">يلزم عام جديد مُهيّأ (قيد التجهيز) وعام مصدر مختلف.</p> :
-     pv.isLoading ? <LoadingState /> : pv.error ? <ErrorState message={arabicError(pv.error)} onRetry={() => void pv.refetch()} /> : !rows.length ? <p className="text-sm text-muted-foreground">لا يوجد طلاب في العام المصدر.</p> :
+     pv.isLoading ? <LoadingState /> : pv.error ? <ErrorState message={arabicError(pv.error)} onRetry={() => void pv.refetch()} /> : !rows.length ? <p className="rounded-lg border bg-muted/40 p-3 text-sm">لا يوجد طلاب مسكّنون مؤهلون للترقية في العام المصدر</p> :
      <div className="overflow-x-auto rounded-xl border"><table className="w-full text-sm"><thead className="bg-muted/50"><tr>{["الطالب", "الصف والشعبة السابقان", "الصف المقترح", "الإجراء", "الشعبة في العام الجديد"].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
       <tbody>{rows.map((r) => { const p = pick(r); const dest = receiver(r, p); const g = dest?.["grade"] ?? target(r, p.action); const done = r["done"] as string | null;
         const options = (receiving.data ?? []).filter((o) => o["source_grade_id"] === r["grade_id"]);
