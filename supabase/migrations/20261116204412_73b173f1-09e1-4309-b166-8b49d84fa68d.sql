@@ -44,7 +44,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
 ('pd_need','الاحتياج التدريبي','توثيق احتياج مهني من مصدر موثّق','need',false,
  '{"teacher":true,"create":["supervisor","principal","teacher"],"approve":"principal","sections":[
   {"title":"المصدر","fields":[{"key":"source","label":"مصدر الاحتياج","type":"select","required":true,"options":["زيارة","تحليل نتائج","مر��جعة أعمال","طلب المعلم","احتياج تخصصي معتمد"]},{"key":"source_ref","label":"مرجع المصدر","type":"text","required":true}]},
-  {"title":"الاحتياج","fields":[{"key":"need","label":"وصف الاحتياج","type":"textarea","required":true},{"key":"domain","label":"المجال","type":"select","options":["التدريس","نواتج التعلم","الت��جيه الطلابي","الأنشطة المدرسية"]},{"key":"priority","label":"الأولوية","type":"select","options":["عالية","متوسطة","منخفضة"]}]}]}',
+  {"title":"الاحتياج","fields":[{"key":"need","label":"وصف الاحتياج","type":"textarea","required":true},{"key":"domain","label":"المجال","type":"select","options":["التدريس","نواتج التعلم","التوجيه الطلابي","الأنشطة المدرسية"]},{"key":"priority","label":"الأولوية","type":"select","options":["عالية","متوسطة","منخفضة"]}]}]}',
  '{"create":"المشرف أو المدير أو المعلم بطلبه","review":"المشرف","approve":"المدير","view":"المعلم","export":"المدير"}',
  'المصدر إلزامي ولا يُشترط وجود زيارة','احتياج معتمد'),
 ('pd_plan','خطة التطوير الفردية','خطة لمعالجة احتياج مهني موثّق','pd_plan',false,
@@ -73,7 +73,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  '{"teacher":true,"create":["supervisor","principal"],"approve":"principal","sections":[
   {"title":"قياس التعلم","fields":[{"key":"program_ref","label":"البرنامج","type":"text","required":true},{"key":"tool","label":"أداة القياس","type":"text","required":true},{"key":"pre","label":"النتيجة قبل","type":"number"},{"key":"post","label":"النتيجة بعد","type":"number"}]},
   {"title":"التطبيق","fields":[{"key":"application","label":"التطبيق في الصف","type":"select","required":true,"options":["طُبّق","طُبّق جزئيًا","لم يُطبّق","لم يُتابع بعد"]},{"key":"application_note","label":"ملاحظة التطبيق","type":"textarea"}]},
-  {"title":"الأثر","fields":[{"key":"impact","label":"الأثر","type":"select","required":true,"options":["لم يُقس بعد","لم يتحقق","تحقق جزئيًا","تحقق"]},{"key":"impact_evidence","label":"دليل الأثر","type":"textarea","required":true,"when":{"field":"impact","in":["تحقق","تحقق جزئيًا"]}}]}]}',
+  {"title":"الأث��","fields":[{"key":"impact","label":"الأثر","type":"select","required":true,"options":["لم يُقس بعد","لم يتحقق","تحقق جزئيًا","تحقق"]},{"key":"impact_evidence","label":"دليل الأثر","type":"textarea","required":true,"when":{"field":"impact","in":["تحقق","تحقق جزئيًا"]}}]}]}',
  '{"create":"المشرف","approve":"المدير","view":"المعلم","export":"المدير"}',
  'التعلم والتطبيق والأثر ثلاث قيم منفصلة','سجل أثر'),
 ('action_close','متابعة الإجراء وإغلاقه','متابعة إجراء حتى إغلاقه بشاهد','action',false,

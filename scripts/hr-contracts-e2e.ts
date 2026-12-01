@@ -78,7 +78,7 @@ try {
   check("previous pay kept as superseded version", after.length === 2 && after[0].status === "superseded" && JSON.stringify(after[0].data).includes("8000") && after[1].status === "accepted" && after[1].effective_from === "2027-01-01", after);
   check("approver sees comp history", JSON.stringify(noComp.data).includes("8000") && JSON.stringify(noComp.data).includes("9000"), null);
   const ov = await drafter.c.rpc("hr_contract_save", { _org: org, _id: null, _p: { ...p, template_id: null, start_date: "2027-03-01", end_date: "2027-12-31" } });
-  const ovi = await approver.c.rpc("hr_contract_issue", { _id: ov.data, _version: 1 }); check("overlapping second contract cannot be issued", has(ovi, "الفترة نفسها"), ovi.error);
+  const ovi = await approver.c.rpc("hr_contract_issue", { _id: ov.data, _version: 1 }); check("overlapping second contract cannot be issued", has(ovi, "ال��تر�� نفسها"), ovi.error);
   const cn = await approver.c.rpc("hr_contract_end", { _id: ov.data, _action: "cancel", _date: null, _reason: "تداخل" }); check("never-in-force contract cancelled with reason", !cn.error, cn.error);
   const del = await admin.from("hr_contracts").delete().eq("id", ov.data); check("contracts are never physically deleted", !!del.error, del);
   const nl = await drafter.c.rpc("hr_contract_save", { _org: org, _id: null, _p: { ...p, employee_id: NL, template_id: null } });

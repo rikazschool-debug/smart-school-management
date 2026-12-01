@@ -35,7 +35,7 @@ try {
   const mem = (u: string, s: string, role: string) => ({ user_id: users[u], org_id: org, school_id: s, role });
   must(await admin.from("memberships").insert([mem("p1", s0, "principal"), mem("p2", S[1]!, "principal"), mem("t1", s0, "teacher"), mem("t2", s0, "teacher"), mem("t3", s0, "teacher"), mem("s1", s0, "student"), mem("s2", s0, "student"), mem("g1", s0, "guardian")]));
   const y = (await ins("academic_years", { school_id: s0, name: "1448", start_date: "2026-08-01", end_date: "2027-06-30" })).id;
-  const st = (await ins("stages", { school_id: s0, name: "متوسط" })).id;
+  const st = (await ins("stages", { school_id: s0, name: "��توسط" })).id;
   const gr = (await ins("grades", { school_id: s0, stage_id: st, name: "الأول" })).id;
   const A = (await ins("sections", { school_id: s0, grade_id: gr, year_id: y, name: "أ" })).id;
   const B = (await ins("sections", { school_id: s0, grade_id: gr, year_id: y, name: "ب" })).id;

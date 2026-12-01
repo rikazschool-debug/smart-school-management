@@ -13,7 +13,7 @@ begin
     having count(*) = 3 and bool_and(l.status = 'absent')
   loop
     for u in select distinct m.user_id from memberships m where m.school_id = r.school_id and m.is_active and not coalesce(m.branch_suspended,false) and m.role in ('principal','counselor') loop
-      perform _notify(u.user_id, r.school_id, 'sanad', 'تنبيه سند: غياب ��تتالٍ', 'الطالب '||r.full_name||' غاب 3 أيام متتالية حتى '||to_char(r.last_date,'YYYY-MM-DD'), '/app/attendance', 'sanad:abs3:'||r.student_id||':'||r.last_date);
+      perform _notify(u.user_id, r.school_id, 'sanad', 'تنبيه سند: غياب متتالٍ', 'الطالب '||r.full_name||' غاب 3 أيام متتالية حتى '||to_char(r.last_date,'YYYY-MM-DD'), '/app/attendance', 'sanad:abs3:'||r.student_id||':'||r.last_date);
       n := n + 1;
     end loop;
   end loop;

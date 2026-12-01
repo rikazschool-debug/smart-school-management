@@ -30,7 +30,7 @@ begin
        where ta.teacher_id=m.tid and c.school_id=_school and public.assignment_live(ta.start_date,ta.end_date)),
       case when m.eid is not null then coalesce(
         (select string_agg(distinct st.name,'، ' order by st.name) from stages st where st.school_id=_school and st.available),
-        case s.stage_type when 'primary' then 'المرحلة الابتدائية' when 'middle' then 'المرحلة المتوسطة' when 'secondary' then 'المرحلة الثانوية' when 'kindergarten' then 'رياض الأطفال' end
+        case s.stage_type when 'primary' then 'المرحلة الابتدائية' when 'middle' then 'المرحلة المتوسطة' when 'secondary' then 'المرحلة ال��ان��ية' when 'kindergarten' then 'رياض الأطفال' end
       ) end)
   from m join schools s on s.id=_school;
 end $$;

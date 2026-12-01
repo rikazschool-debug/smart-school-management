@@ -143,7 +143,7 @@ declare p sv4_dev_plans; nid uuid; a uuid; begin select * into p from sv4_dev_pl
  if p.id is null or p.status<>'approved' or not private._sv4_work(p.school_id,p.teacher_id) or private._sv_is_teacher(p.teacher_id) then raise exception 'الإصدار الجديد لخطة معتمدة ضمن نطاقك'; end if;
  if p.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ أعد التحميل'; end if;
  if length(trim(coalesce(_reason,'')))<5 then raise exception 'سبب الإصدار الجديد مطلوب'; end if;
- if exists(select 1 from sv4_dev_plans where version_of=_id) then raise exception 'يوج�� إصدار جديد لهذه الخطة بالفعل'; end if;
+ if exists(select 1 from sv4_dev_plans where version_of=_id) then raise exception 'يوجد إصدار جديد لهذه الخطة بالفعل'; end if;
  if not private._sv4_lead(p.school_id) then select x.id into a from private._sv_live(p.school_id) x where p.teacher_id=any(x.teacher_ids) order by x.ends_at desc limit 1; end if;
  insert into sv4_dev_plans(org_id,school_id,teacher_id,author_id,assignment_id,version,version_of,revision_reason,data) values(p.org_id,p.school_id,p.teacher_id,auth.uid(),a,p.version+1,p.id,trim(_reason),p.data) returning id into nid;
  perform private._sv_ev(p.org_id,p.school_id,'sv4_plan',nid,'revision',jsonb_build_object('of',p.id,'reason',_reason)); return nid; end $$;

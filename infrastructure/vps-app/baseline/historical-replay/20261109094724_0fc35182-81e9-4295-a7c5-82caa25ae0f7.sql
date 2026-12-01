@@ -266,7 +266,7 @@ create or replace function public.mq_number_map(_org uuid, _number text, _school
 begin
   if not _mq_ok(_org,null,'manage') or (_school is not null and school_org(_school) is distinct from _org) then raise exception 'غير مصرح'; end if;
   update mq_numbers set school_id=_school, label=nullif(trim(_label),''), updated_at=now() where org_id=_org and number=_number;
-  if not found then raise exception 'الرقم غير موجود'; end if;
+  if not found then raise exception 'الرق�� غير موجود'; end if;
   update mq_calls set school_id=_school where org_id=_org and service_number=_number and coalesce(school_source,'number')='number';
   perform _mq_log(_org,'number_map',null,jsonb_build_object('number',_number,'school',_school));
 end $$;

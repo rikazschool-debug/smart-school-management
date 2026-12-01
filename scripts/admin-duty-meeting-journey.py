@@ -37,7 +37,7 @@ async def main():
         t2 = await login(br, "t2"); await t2.goto(B + "/app/admin/duties"); await t2.wait_for_timeout(2500)
         u7a = await t2.get_by_text("الفسحة الكبرى").count(); u7b = await t2.get_by_role("tab", name="جدول الأسبوع").count()
         chk("U7 teacher sees own published duties only, no management tabs", u7a > 0 and u7b == 0, [u7a, u7b])
-        await t2.get_by_role("button", name="إقرا�� الاستلام").first.click(); chk("U8 acknowledge", await toast(t2, "سُجّل اطلاعك")); await t2.wait_for_timeout(1500)
+        await t2.get_by_role("button", name="إقرار الاستلام").first.click(); chk("U8 acknowledge", await toast(t2, "سُجّل اطلاعك")); await t2.wait_for_timeout(1500)
         await t2.get_by_role("button", name="نُفذت").first.click(); await dialog(t2, "تمت المناوبة"); chk("U9 execution documented", await toast(t2, "وُثّق التنفيذ"))
         # exports
         await vp.get_by_role("tab", name="القائمة والتقارير").click(); await vp.wait_for_timeout(2500)
@@ -59,7 +59,7 @@ async def main():
         await pr.get_by_role("button", name="معاينة وإرسال الدعوة").click(); await pr.get_by_role("button", name="إرسال", exact=True).click(); chk("U13 invitations sent", await toast(pr, "أُرسلت الدعوات"))
         await t2.goto(murl); await t2.wait_for_timeout(2500); await t2.get_by_role("button", name="قبول الدعوة").click(); chk("U14 invitee accepts", await toast(t2, "سُجّل قبولك"))
         await pr.reload(); await pr.wait_for_timeout(2500)
-        await pr.get_by_label("حضر").first.check(); await pr.get_by_role("button", name="حفظ الحضور").click(); chk("U15 actual attendance recorded", await toast(pr, "سُجّل الحضور")); await pr.wait_for_timeout(1500)
+        await pr.get_by_label("حضر").first.check(); await pr.get_by_role("button", name="حفظ الحضور").click(); chk("U15 actual attendance recorded", await toast(pr, "سُجّ�� الحضور")); await pr.wait_for_timeout(1500)
         await pr.get_by_role("button", name="كتابة المحضر").click(); await pr.get_by_label("الموضوع 1").fill("الحالة الأولى"); await pr.get_by_label("المناقشة 1").fill("نوقشت وتقرر التواصل")
         await pr.get_by_role("button", name="حفظ المسودة").click(); mt = await toast(pr, "حُفظت مسودة المحضر"); await pr.wait_for_timeout(1500)
         await pr.get_by_role("button", name="تثبيت الإصدار").first.click(); await dialog(pr); chk("U16 minutes confirmed by organizer", await toast(pr, "ثُبّت المحضر")); await pr.wait_for_timeout(1500)

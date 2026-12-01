@@ -408,7 +408,7 @@ declare h record; begin
   if h.status not in ('published','closed') then raise exception 'التمديد متاح للواجب المنشور أو المغلق فقط'; end if;
   if _due is null or _due <= now() then raise exception 'الموعد الجديد يجب أن يكون في المستقبل'; end if;
   if _student is null then
-    if _due <= h.due_at then raise exception 'التمديد يجب أن يكون بعد الموعد الحالي'; end if;
+    if _due <= h.due_at then raise exception 'التمد��د يجب أن يكون بعد الموعد الحالي'; end if;
     update homework set due_at=_due, status='published', closed_at=null, late_until=case when late_until is not null and late_until <= _due then null else late_until end,
       late_policy=case when late_policy='until' and (late_until is null or late_until <= _due) then 'none' else late_policy end where id=_id;
     perform _hw_snapshot(_id, coalesce(nullif(_reason,''), 'تمديد للجميع'));

@@ -142,7 +142,7 @@ declare c record; n int := 0; r record; begin
   for r in select x.user_id, x.school_id from circular_recipients x where x.circular_id=_id and x.ack_required_version is not null
       and exists(select 1 from memberships m where m.user_id=x.user_id and m.school_id=x.school_id and m.is_active)
       and not exists(select 1 from circular_acks a where a.circular_id=_id and a.user_id=x.user_id and a.version>=x.ack_required_version) loop
-    perform _notify(r.user_id, r.school_id, 'circular', 'تذكير: إقرار مطلوب على تعميم ' || c.title, null, '/app/communication?tab=circulars&circular=' || _id, 'circ-remind:' || _id || ':' || c.version || ':' || current_date);
+    perform _notify(r.user_id, r.school_id, 'circular', 'تذكير: إقرا�� مطلوب على تعميم ' || c.title, null, '/app/communication?tab=circulars&circular=' || _id, 'circ-remind:' || _id || ':' || c.version || ':' || current_date);
     n := n + 1;
   end loop;
   perform _audit(c.org_id, c.school_id, null, _id, 'circular_remind', jsonb_build_object('count', n));

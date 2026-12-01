@@ -59,7 +59,7 @@ BEGIN
  IF _id IS NOT NULL THEN
   SELECT * INTO r FROM edu_records WHERE id=_id;
   IF r.id IS NOT NULL THEN
-   IF r.status NOT IN ('draft','needs_info') THEN RAISE EXCEPTION 'الإحالة لدى الموجّه؛ لا تُعدّل بعد ��لإرسال'; END IF;
+   IF r.status NOT IN ('draft','needs_info') THEN RAISE EXCEPTION 'الإحالة لدى الموجّه؛ لا تُعدّل بعد الإرسال'; END IF;
    FOREACH k IN ARRAY private._edu_ref_keys() LOOP IF r.plan ? k THEN pl := pl||jsonb_build_object(k,r.plan->k); END IF; END LOOP;
    _p := _p||jsonb_build_object('priority',r.priority,'due_date',r.due_date);
   END IF;
