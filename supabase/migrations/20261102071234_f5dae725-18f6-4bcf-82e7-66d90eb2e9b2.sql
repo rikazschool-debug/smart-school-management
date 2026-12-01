@@ -182,7 +182,7 @@ begin
   if coalesce(array_length(_homework,1),0)=0 then raise exception 'اختر واجبًا واحدًا على الأقل'; end if;
   if (select count(distinct x) from unnest(_homework) x) <> array_length(_homework,1) then raise exception 'الواجب نفسه مختار أكثر من مرة'; end if;
   if _method not in ('average','sum') or _missing not in ('available','require_all') then raise exception 'طريقة حساب غير صالحة'; end if;
-  if exists(select 1 from unnest(_homework) x where not exists(select 1 from homework h where h.id=x and h.course_id=g.course_id and h.max_score is not null)) then raise exception 'يجب أن تكون الواجبات من المقرر نفسه وبدرجة قصوى'; end if;
+  if exists(select 1 from unnest(_homework) x where not exists(select 1 from homework h where h.id=x and h.course_id=g.course_id and h.max_score is not null)) then raise exception 'يجب أن تكون الواجبات من المقر�� نفسه وبدرجة قصوى'; end if;
   select string_agg(distinct h.title || ' ← ' || i.name, '، ') into dup from gradebook_entries e join grade_plan_items i on i.id=e.item_id
     join homework h on h.id = any(e.homework_ids) where e.gradebook_id=_gb and e.item_id <> _item and h.id = any(_homework);
   if dup is not null then raise exception 'واجبات محسوبة مسبقًا في بند آخر من السجل نفسه (%)؛ لا يُحتسب الواجب مرتين', dup; end if;

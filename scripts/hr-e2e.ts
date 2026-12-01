@@ -70,7 +70,7 @@ try {
   check("5 teacher login mismatch / wrong school refused", err(d4).includes("حساب دخول") && err(d5).includes("لا يتبع"), [err(d4), err(d5)]);
   const e2 = (await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "معلم ب", school_id: B, teacher_id: te2.id, user_id: t2.id, national_id: "1111111111" } })).data as string;
   await owner.c.rpc("hr_self_access_set", { _emp: e2, _active: true });
-  const e3 = (await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "موظف بلا ��خول", school_id: A, teacher_id: teNo.id } })).data as string;
+  const e3 = (await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "موظف بلا دخول", school_id: A, teacher_id: teNo.id } })).data as string;
   check("6 employee without login + teacher record without login allowed", !!e2 && !!e3);
 
   // 7 principal: no default HR access (owner decision 2026-11-05); an explicit branch grant gives own branch only, masked ID, no create

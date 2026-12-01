@@ -50,7 +50,7 @@ begin
   end if;
 
   if _rev is not null and _rev <> r.rev then raise exception 'تم تحديث الطلب من مستخدم آخر؛ أعد التحميل' using errcode='40001'; end if;
-  if body is null then raise exception 'السبب مطلوب'; end if;
+  if body is null then raise exception 'ا��سبب مطلوب'; end if;
   if _action = 'reopen' then
     if me <> r.requested_by and not is_owner then raise exception 'طلب إعادة الفتح لمقدم الطلب' using errcode='42501'; end if;
     if r.status <> 'closed' or r.reopen_until is null or now() > r.reopen_until then raise exception 'انتهت مهلة إعادة الفتح'; end if;

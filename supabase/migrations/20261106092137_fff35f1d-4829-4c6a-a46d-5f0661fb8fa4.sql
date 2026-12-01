@@ -304,7 +304,7 @@ begin
       begin am := round(nullif(x->>'amount','')::numeric,2); rm := round(nullif(x->>'remaining','')::numeric,2); ia := round(nullif(x->>'installment_amount','')::numeric,2);
         sm := _hr_month(x->>'start_month'); exception when others then sm := null; end;
       if am is null or am <= 0 then errs := errs || 'مبلغ السلفة الأصلي غير صحيح'; end if;
-      if rm is null or rm <= 0 then errs := errs || 'الرصيد المت��قي غير صحيح';
+      if rm is null or rm <= 0 then errs := errs || 'الرصيد المتبقي غير صحيح';
       elsif am is not null and rm > am then errs := errs || 'المتبقي أكبر من مبلغ السلفة'; end if;
       if ia is null or ia <= 0 then errs := errs || 'قيمة القسط غير صحيحة'; end if;
       if sm is null then errs := errs || 'شهر بداية الاستقطاع غير صحيح'; elsif sm < cm then errs := errs || 'شهر بداية الاستقطاع مضى'; end if;

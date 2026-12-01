@@ -20,7 +20,7 @@ async def main():
     async with async_playwright() as pw:
         br = await pw.chromium.launch(headless=True)
         r0 = await login(br, "rc")
-        check("1 before the owner switch: officer sees «not enabled»", "امتداد التوظيف غير مفعّل" in await r0.locator("main").inner_text())
+        check("1 before the owner switch: officer sees «not enabled»", "امتداد التوظ��ف غير مفعّل" in await r0.locator("main").inner_text())
         o = await login(br, "owner")
         await o.get_by_role("button", name="تفعيل", exact=True).click(); await o.wait_for_timeout(800); await dialog(o, "قرار المالك للتجربة")
         t = await o.locator("main").inner_text()

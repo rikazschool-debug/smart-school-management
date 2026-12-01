@@ -43,7 +43,7 @@ async function main() {
   const S = must(await owner.c.from("schools").select("id").eq("org_id", org).single(), "school")!.id;
   const ins = async (t: string, v: any) => must(await (["teachers","students","guardians","enrollments"].includes(t) ? admin : owner.c).from(t).insert({ ...v, school_id: S }).select().single(), t) as any;
   const year = await ins("academic_years", { name: "1448/1449", start_date: "2026-08-20", end_date: "2027-06-10", is_current: true });
-  const term = await ins("terms", { year_id: year.id, name: "الفصل الأول", start_date: "2026-08-20", end_date: "2027-01-10" });
+  const term = await ins("terms", { year_id: year.id, name: "��لفصل الأول", start_date: "2026-08-20", end_date: "2027-01-10" });
   const stage = await ins("stages", { name: "المتوسطة" }); const grade = await ins("grades", { name: "ثاني", stage_id: stage.id });
   const secA = await ins("sections", { name: "أ", grade_id: grade.id, year_id: year.id, term_id: term.id, capacity: 30 });
   const dep = await ins("departments", { name: "العلوم" }); const subj = await ins("subjects", { name: "علوم", department_id: dep.id });

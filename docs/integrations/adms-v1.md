@@ -29,7 +29,7 @@
 - المعاينة: المسار يرد 503 `intake_disabled` على POST و405 على GET. لم يُرسل أي طلب إلى الجسر الحي أو قاعدة الإنتاج.
 
 ## الأسرار المطلوبة لاحقًا (لا تُرسل في المحادثة)
-تُضاف كأسرار خادمية في المشروع عند قرار التفعيل:
+تُضاف كأسرار خادمية في المشروع عند ��رار التفعيل:
 - `ADMS_REGISTRY_KEYS` — مصفوفة JSON لكل مؤسسة: `rikaz_org_id`, `bridge_org_id`, `base_url` (`https://attendance.kalmalki.com`), `key_id`, `secret` (≥32).
 - `ADMS_INGEST_KEYS` — مصفوفة JSON: `key_id`, `secret`, `bridge_org_id`, `rikaz_org_id`, `scope: "events:ingest"`, `enabled`, واختياريًا `not_before`/`expires_at` (يسمح بمفتاحين أثناء التدوير).
 - `ADMS_EVENTS_INTAKE=enabled` — يفتح المستقبل. بدونه 503.
@@ -51,5 +51,5 @@
 
 ## ما يحتاجه Codex للاختبار المشترك
 1. تشغيل `scripts/adms-v1-isolated.ts` محليًا مع `BRIDGE_SRC` يشير إلى `bridge/service` (Node 22 لـ node:sqlite) وPostgres محلي مؤقت.
-2. لاختبار عبر الشبكة: مشروع Supabase اختباري منفصل يُطبّق عليه `isolated-stubs.sql` أو المخطط الكامل ثم `adms_v1.sql`، ونسخة ركاز موجهة إ��يه، وأسرار اصطناعية مختلفة للاتجاهين بقناة آمنة، ومؤسسة/موقع/جهاز اختباري في الجسر؛ ثم health/sync، ودفعات اصطناعية إلى مستقبل الاختبار فقط مع `delivery_mode=https` وallowlist لعنوانه.
+2. لاختبار عبر الشبكة: مشروع Supabase اختباري منفصل يُطبّق عليه `isolated-stubs.sql` أو المخطط الكامل ثم `adms_v1.sql`، ونسخة ركاز موجهة إليه، وأسرار اصطناعية مختلفة للاتجاهين بقناة آمنة، ومؤسسة/موقع/جهاز اختباري في الجسر؛ ثم health/sync، ودفعات اصطناعية إلى مستقبل الاختبار فقط مع `delivery_mode=https` وallowlist لعنوانه.
 3. اختبارات يجب تكرارها هناك: تدوير المفتاح (مفتاحان نشطان ثم إبطال القديم)، قطع الاتصال بعد COMMIT، قبول جزئي، 409 replay، rejected لمؤسسة أخرى.

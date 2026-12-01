@@ -262,7 +262,7 @@ declare ro adm_duty_rosters; cap int; lw int; sdays int[]; d date; po adm_duty_p
     end loop;
   end loop;
   rep := jsonb_build_object('generated_at', now(), 'made', made, 'gaps', gaps, 'cap', cap, 'load_weeks', lw,
-    'method', 'يُستبعد من لديه حصة في الجدول المنشور الساري لذلك التاريخ (عدا الحصص المغطاة ببديل)، أو حصة انتظار، أو غياب مسجل، أو عدم توافر، أو إعفاء، أو مناوبة متداخلة، أو بلغ الحد الأسبوعي (' || cap || '). ثم يُختار الأقل مناوبات في هذا الأسبوع، ثم الأقل دقائق مناوبة في آخر ' || lw || ' أسابيع منشورة، ثم بالاسم. لا يضمن ذلك تساويًا تامًا في العبء.');
+    'method', 'يُستبعد من لديه حصة في ��لجدول المنشور الساري لذلك التاريخ (عدا الحصص المغطاة ببديل)، أو حصة انتظار، أو غياب مسجل، أو عدم توافر، أو إعفاء، أو مناوبة متداخلة، أو بلغ الحد الأسبوعي (' || cap || '). ثم يُختار الأقل مناوبات في هذا الأسبوع، ثم الأقل دقائق مناوبة في آخر ' || lw || ' أسابيع منشورة، ثم بالاسم. لا يضمن ذلك تساويًا تامًا في العبء.');
   update adm_duty_rosters set report=rep, rev=rev + 1, updated_at=now() where id=_roster;
   perform _adm_log(ro.school_id, 'duty', _roster, 'suggested', jsonb_build_object('made', made, 'gaps', jsonb_array_length(gaps)));
   return rep || jsonb_build_object('rev', ro.rev + 1);

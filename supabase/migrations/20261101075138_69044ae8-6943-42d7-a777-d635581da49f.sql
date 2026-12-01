@@ -151,7 +151,7 @@ declare co record; r jsonb; begin
   if _kind='family' then
     select coalesce(jsonb_agg(x order by x->>'الطالب', x->>'الموعد'), '[]') into r from (
       select jsonb_build_object('الطالب', st.full_name, 'الواجب', h.title, 'الموعد', to_char(coalesce(t.extended_due, h.due_at) at time zone 'Asia/Riyadh', 'YYYY-MM-DD HH24:MI'),
-        'الحالة', coalesce(s.status, 'لم يُسلَّم'), 'متأخر', case when (select a.is_late from homework_attempts a where a.submission_id=s.id order by a.attempt_no desc limit 1) then 'نعم' else 'لا' end,
+        'الحا��ة', coalesce(s.status, 'لم يُسلَّم'), 'متأخر', case when (select a.is_late from homework_attempts a where a.submission_id=s.id order by a.attempt_no desc limit 1) then 'نعم' else 'لا' end,
         'الدرجة', case when g.published_at is not null then g.score::text end, 'من', h.max_score) x
       from homework h join homework_targets t on t.homework_id=h.id and t.removed_at is null join students st on st.id=t.student_id
         left join homework_submissions s on s.homework_id=h.id and s.student_id=t.student_id left join homework_grades g on g.submission_id=s.id

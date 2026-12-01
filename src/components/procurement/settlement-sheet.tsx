@@ -94,7 +94,7 @@ export function SettlementSheet({ orgId, custodyId, title, me, open, readOnly, o
                 <td className="px-2 py-1.5 text-muted-foreground">{i + 1}</td>
                 <td className="px-2 py-1.5"><button className="font-mono text-xs text-primary" onClick={() => open(e.id)}>{e.ref}</button></td>
                 <td className="whitespace-nowrap px-2 py-1.5">{cell(e, "purchase_date", "date")}</td>
-                <td className="px-2 py-1.5">{e.school ?? "���"}</td>
+                <td className="px-2 py-1.5">{e.school ?? "—"}</td>
                 <td className="px-2 py-1.5">{cell(e, "supplier")}</td><td className="px-2 py-1.5">{cell(e, "invoice_no")}</td>
                 <td className="max-w-48 truncate px-2 py-1.5">{cell(e, "description")}</td><td className="px-2 py-1.5">{e.category ?? "—"}</td>
                 <td className="px-2 py-1.5 tabular-nums">{sar(e.net)}</td><td className="px-2 py-1.5 tabular-nums">{sar(e.vat)}</td><td className="px-2 py-1.5 font-medium tabular-nums">{ed[e.id] ? cell(e, "amount", "number") : sar(e.total)}</td>

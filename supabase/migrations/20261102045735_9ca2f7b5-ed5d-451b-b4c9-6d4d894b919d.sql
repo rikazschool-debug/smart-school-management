@@ -115,7 +115,7 @@ begin
         from memberships m where m.school_id=r.school_id and m.is_active and m.role in ('vice_principal','principal','student_affairs');
         return jsonb_build_object('ok', false, 'locked', true, 'message', 'أُوقف التفويض بعد 3 محاولات غير مطابقة — لا تسلّم الطالب');
       end if;
-      return jsonb_build_object('ok', false, 'attempts_left', 3 - (r.delegate_failed_attempts+1), 'message', 'المستلم غير مطابق لبيانات التفويض — لا تسلّم الطالب');
+      return jsonb_build_object('ok', false, 'attempts_left', 3 - (r.delegate_failed_attempts+1), 'message', 'المستلم غير مطابق لبيانات التفويض ��� لا تسلّم الطالب');
     end if;
   end if;
   p := public._att_default_policy(r.school_id);

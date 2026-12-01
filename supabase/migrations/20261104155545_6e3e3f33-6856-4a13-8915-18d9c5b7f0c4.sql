@@ -171,7 +171,7 @@ declare v cv_visits;
 begin
   select * into v from cv_visits where id=_id for update;
   if v.id is null or not _cv_can(v,'approve') then raise exception 'لا تملك صلاحية اعتماد هذه الزيارة'; end if;
-  if v.status <> 'submitted' then raise exception 'ا��زيارة ليست بانتظار الاعتماد'; end if;
+  if v.status <> 'submitted' then raise exception 'الزيارة ليست بانتظار الاعتماد'; end if;
   if not _approve and coalesce(trim(_reason),'')='' then raise exception 'سبب الإعادة مطلوب'; end if;
   update cv_visits set status=case when _approve then 'approved' else 'returned' end, return_reason=case when _approve then null else _reason end,
     decided_by=auth.uid(), decided_at=now(), updated_at=now() where id=_id;
@@ -320,7 +320,7 @@ begin
   if not section_enabled(_org,'evaluation') then raise exception 'القسم غير متاح'; end if;
   if _kind not in ('guardian','monthly') then raise exception 'نوع غير صالح'; end if;
   if _kind='guardian' then _role := ''; elsif _role not in ('vice','supervisor','admin','teacher') then raise exception 'دور غير صالح'; end if;
-  if coalesce(trim(_title),'')='' or jsonb_typeof(_items)<>'array' or jsonb_array_length(_items)=0 then raise exception 'العنوان والبنود مطلوبة'; end if;
+  if coalesce(trim(_title),'')='' or jsonb_typeof(_items)<>'array' or jsonb_array_length(_items)=0 then raise exception 'العنوان و��لب��ود مطلوبة'; end if;
   for i in select * from jsonb_array_elements(_items) loop
     if coalesce(i->>'code','')='' or coalesce(trim(i->>'text'),'')='' then raise exception 'لكل بند رمز ونص'; end if;
     if i->>'code' = any(codes) then raise exception 'رمز بند مكرر'; end if; codes := codes || (i->>'code');

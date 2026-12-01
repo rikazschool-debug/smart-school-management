@@ -35,7 +35,7 @@ try {
     { user_id: idle.id, org_id: org, school_id: B, role: "teacher", is_active: false }]);
 
   const roles = (await owner.c.rpc("perm_roles_list", { _org: org })).data as any[];
-  const offRole = roles.find((r) => r.name === "مسؤول م��تريات")?.id;
+  const offRole = roles.find((r) => r.name === "مسؤول مشتريات")?.id;
   const asg = await owner.c.rpc("perm_assign", { _org: org, _user: off.id, _role: offRole, _assign: true, _school_ids: [A], _limit: null, _reason: "تكليف" }); if (asg.error) console.log("assign", asg.error.message);
   // Owner limits
   const selfA = await owner.c.rpc("pc_custody_save_approve", { _org: org, _school: A, _school_ids: [A], _holder: owner.id, _purpose: "عهدة لنفسي", _amount: 100, _due: DUE, _key: crypto.randomUUID() });

@@ -7,7 +7,7 @@ language sql stable security definer set search_path to 'public' as $$
 create or replace function public._bt_guard(_section text, _action text) returns boolean
 language plpgsql stable security definer set search_path to 'public' as $$
 begin
-  if _bt_off(_section,_action) then raise exception 'هذه الأداة موقوفة لحسابك من مالك المؤسسة' using errcode='42501'; end if;
+  if _bt_off(_section,_action) then raise exception 'هذه الأداة موقوفة لحسابك م�� مالك المؤسسة' using errcode='42501'; end if;
   return true;
 end $$;
 revoke all on function public._bt_guard(text,text) from public, anon;

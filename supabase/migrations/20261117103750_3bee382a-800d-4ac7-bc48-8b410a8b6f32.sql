@@ -102,7 +102,7 @@ begin
     {"title":"المصدر","fields":[
       {"key":"source","label":"مصدر الاحتياج","type":"select","required":true,"options":["زيارة","تحليل نتائج","مراجعة أعمال","طلب المعلم","احتياج تخصصي معتمد"]},
       {"key":"source_ref","label":"مرجع المصدر","type":"text","required":true,"example":"زيارة SV-1A2B3C4D بتاريخ 10/11"},
-      {"key":"need_evidence","label":"الدليل على الاحتياج","type":"textarea","required":true,"help":"ما ا��ذي لوحظ أو قيس؟ لا تكتب حكمًا عامًا."}]},
+      {"key":"need_evidence","label":"الدليل على الاحتياج","type":"textarea","required":true,"help":"ما الذي لوحظ أو قيس؟ لا تكتب حكمًا عامًا."}]},
     {"title":"الاحتياج","fields":[
       {"key":"need","label":"وصف الاحتياج","type":"textarea","required":true},
       {"key":"domain","label":"المجال","type":"select","options":["التدريس","نواتج التعلم","التوجيه الطلابي","الأنشطة المدرسية"]},
@@ -214,11 +214,11 @@ begin
     {"title":"المصدر والحقوق","fields":[
       {"key":"source_kind","label":"مصدر المحتوى","type":"select","required":true,"options":["محتوى داخلي","مقتبس من مرجع منشور"]},
       {"key":"references","label":"المراجع","type":"textarea","required":true,"when":{"field":"source_kind","eq":"مقتبس من مرجع منشور"}},
-      {"key":"rights","label":"حقوق الاستخدام","type":"textarea","required":true,"when":{"field":"source_kind","eq":"مقتبس من مرجع منشور"},"help":"مثل: اقتباس قصير مع الإحالة، أو رخصة مفتوحة."}]}]}},
+      {"key":"rights","label":"حقوق الاستخدام","type":"textarea","required":true,"when":{"field":"source_kind","eq":"مقتبس من ��رجع منشور"},"help":"مثل: اقتباس قصير مع الإحالة، أو رخصة مفتوحة."}]}]}},
 
   {"key":"periodic_report","title":"التقرير الإشرافي الدوري",
    "purpose":"تقرير فترة مبني على السجلات المعتمدة فقط: الإنجازات والعوائق والتوصيات، دون عدّ الشيء نفسه مرتين.",
-   "acceptance":"فترة صحيحة، وملخص، وإنجازات، وسجلات معتمدة مرتبطة؛ «لا توجد بيانات» تُكتب نص��ا ولا تُستبدل بصفر.",
+   "acceptance":"فترة صحيحة، وملخص، وإنجازات، وسجلات معتمدة مرتبطة؛ «لا توجد بيانات» تُكتب نصًا ولا تُستبدل بصفر.",
    "note":"نموذج داخلي من إعداد ركاز.",
    "refs":[{"s":"moe","use":"تقارير الإشراف الدورية","limits":"صياغة داخلية."}],
    "spec":{"approve":"principal","create":["supervisor"],"steps":true,"sections":[

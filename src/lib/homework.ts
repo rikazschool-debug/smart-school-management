@@ -4,7 +4,7 @@ export const HW_STATUS: Record<string, string> = {
   draft: "مسودة",
   scheduled: "مجدول",
   published: "منشور",
-  closed: "مغلق للتسليم",
+  closed: "مغلق للت��لي��",
   archived: "مؤرشف",
   cancelled: "ملغى",
 };
