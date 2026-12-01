@@ -109,7 +109,7 @@
 
 ### 1.9 الصلاحيات والنطاقات
 
-- `perm_roles`, `perm_role_grants`, `perm_assignments`, `perm_overrides`, `perm_log`؛ الفحص `perm_allows(_school,_section,_action)` = `_perm_base` + منح − منع.
+- `perm_roles`, `perm_role_grants`, `perm_assignments`, `perm_overrides`, `perm_log`؛ الف��ص `perm_allows(_school,_section,_action)` = `_perm_base` + منح − منع.
 - تفعيل الأقسام لكل منظمة: `org_sections` + `section_enabled(_org,_section)` (الافتراضي مفعّل)، سجل `org_section_log`.
 - المالك: `is_org_owner`؛ مدير المنصة: `platform_admins`.
 - الواجهة: `src/components/perm-tree.tsx` (شجرة واحدة لكل محرر).
@@ -215,7 +215,7 @@
 | تسلسلي/متوازي | الخطوات مرتبة داخل الوظيفة؛ «متوازي» = وظائف مستقلة بنفس run |
 | Idempotency | `au_outbox.dedupe_key` فريد + `au_jobs.idem_key = rule_version:entity:action:period` فريد + `_notify` يمنع التكرار بـ `dedupe_key` |
 | التزامن | `SKIP LOCKED` + `pg_try_advisory_xact_lock(hash(org))` لمنع تشغيلين متداخلين للمنظمة نفسها |
-| إعادة المحاولة | تأخير أُس��ي 1، 5، 30 دقيقة، أقصى 3 محاولات |
+| إعادة المحاولة | تأخير أُسّي 1، 5، 30 دقيقة، أقصى 3 محاولات |
 | DLQ | `status='dead'` بعد آخر محاولة + إشعار مدير النظام مرة واحدة يوميًا |
 | التعارضات والأولويات | `priority` على القاعدة؛ قاعدة واحدة لكل (حدث، كيان، إجراء، مستلم) خلال نافذة `cooldown` |
 | منع الحلقات | أحداث يولدها المحرك تحمل `origin='automation'` و`depth`؛ الحد الأقصى depth = 2، ولا تُطابَق القواعد على أحداث المحرك في المرحلة الأولى أصلًا |

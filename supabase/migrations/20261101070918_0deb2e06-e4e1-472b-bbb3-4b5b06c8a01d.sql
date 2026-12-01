@@ -495,7 +495,7 @@ declare h record; t record; s record; eff timestamptz; cutoff timestamptz; reaso
     when t is null then 'غير مستهدف'
     when t.removed_at is not null then 'لم يعد الطالب ضمن الشعبة؛ السجل محفوظ للاطلاع'
     when not online then 'هذا الواجب يُسلَّم ورقيًا للمعلم'
-    when h.available_from > now() then 'لم ��ُف��ح الإتاحة بعد'
+    when h.available_from > now() then 'لم تُفتح الإتاحة بعد'
     when h.status not in ('published','closed','scheduled','archived','cancelled') then 'الواجب غير متاح'
     when h.status='closed' and not t.reopened then 'أُغلق التسليم'
     when h.status in ('archived','cancelled') then 'الواجب ' || case h.status when 'archived' then 'مؤرشف' else 'ملغى' end
@@ -688,7 +688,7 @@ declare g record; h record; sc numeric; nr int; begin
   select * into h from homework where id=g.homework_id;
   if g is null or not is_course_teacher(h.course_id) then raise exception 'غير مصرح'; end if;
   if g.published_at is null then raise exception 'النتيجة غير منشورة؛ عدّلها مباشرة'; end if;
-  if coalesce(btrim(_reason),'')='' then raise exception 'اذكر سبب تعد��ل النتيجة المنشورة'; end if;
+  if coalesce(btrim(_reason),'')='' then raise exception 'اذكر سبب تعديل النتيجة المنشورة'; end if;
   if g.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا التصحيح في جلسة أخرى؛ أعد تحميل الصفحة'; end if;
   sc := _hw_check_score(h, _score, _criteria);
   insert into homework_grade_history(grade_id, old_score, new_score, old_feedback, new_feedback, reason, actor) values (g.id, g.score, sc, g.feedback, nullif(_feedback,''), _reason, auth.uid());

@@ -15,7 +15,7 @@ async def seen(p, t, ms=8000):
     except: return False
 async def tab(p, name): await p.goto(B + "/app/admin"); await p.wait_for_timeout(1500); await p.get_by_role("tab", name=name).click(); await p.wait_for_timeout(1200)
 async def new_req(p, form):
-    await tab(p, "تقديم طلب"); card = p.locator("div.rounded-xl", has_text=form).last
+    await tab(p, "تقدي�� طلب"); card = p.locator("div.rounded-xl", has_text=form).last
     await card.get_by_role("button", name="بدء طلب").click(); await p.wait_for_url("**/admin/requests/**"); await p.wait_for_timeout(2000); return p.url
 async def main():
     async with async_playwright() as pw:

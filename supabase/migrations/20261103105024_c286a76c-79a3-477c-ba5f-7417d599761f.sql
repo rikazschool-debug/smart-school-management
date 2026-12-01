@@ -552,7 +552,7 @@ begin
   if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
   ref := _pc_ref(a.org_id, 'move', 'MV');
   insert into pc_moves(org_id, custody_id, kind, amount, ref, doc_date, note, actor, idem_key) values (a.org_id, a.id, 'carry_out', -_amount, ref, _pc_today(), 'ترحيل إلى ' || t.ref || ' — ' || btrim(_reason), me, _key) returning id into mid;
-  insert into pc_moves(org_id, custody_id, kind, amount, ref, doc_date, note, actor) values (a.org_id, t.id, 'carry_in', _amount, ref, _pc_today(), 'ترحيل ��ن ' || a.ref || ' — ' || btrim(_reason), me);
+  insert into pc_moves(org_id, custody_id, kind, amount, ref, doc_date, note, actor) values (a.org_id, t.id, 'carry_in', _amount, ref, _pc_today(), 'ترحيل من ' || a.ref || ' — ' || btrim(_reason), me);
   if t.status = 'approved' then update pc_custodies set status='disbursed', rev=rev+1, updated_at=now() where id=t.id; end if;
   perform _pc_log(a.org_id, 'custody', a.id, 'carry_out', null, jsonb_build_object('to', t.id, 'amount', _amount, 'move', mid), _reason);
   perform _pc_log(a.org_id, 'custody', t.id, 'carry_in', jsonb_build_object('status', t.status), jsonb_build_object('from', a.id, 'amount', _amount), _reason);

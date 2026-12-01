@@ -22,7 +22,7 @@ const fx = JSON.parse(readFileSync("/tmp/browser/tt/fixture.json", "utf8"));
 const mk = async (org: string, actor: string, tag: string) => { const email = `b13x-${tag}-${run}@rikaz.test`; const u = (await admin.auth.admin.createUser({ email, password: pw, email_confirm: true })).data.user!; tr.addUser(u.id); await admin.from("hr_login_pending").insert({ user_id: u.id, org_id: org, actor, national_id: String(nid + tag.length) }); return { id: u.id, email }; };
 const fo = await signIn(fx.users.owner.email, fx.pw);
 const a = await mk(fx.org, fo.id, "asst");
-const r1 = await fo.c.rpc("hr_employee_create_login", { _org: fx.org, _uid: a.id, _base: "tpl:مساع�� إداري", _p: { full_name: "مساعد إداري تجريبي", school_id: fx.school, national_id: String(nid + 4), phone: "05" + String(run + 1).slice(-8) } });
+const r1 = await fo.c.rpc("hr_employee_create_login", { _org: fx.org, _uid: a.id, _base: "tpl:مساعد إداري", _p: { full_name: "مساعد إداري تجريبي", school_id: fx.school, national_id: String(nid + 4), phone: "05" + String(run + 1).slice(-8) } });
 if (r1.error) throw r1.error;
 const oe = `b13x-owner-${run}@rikaz.test`; const ou = (await admin.auth.admin.createUser({ email: oe, password: pw, email_confirm: true })).data.user!; tr.addUser(ou.id);
 const owner = await signIn(oe, pw);

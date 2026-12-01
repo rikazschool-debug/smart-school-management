@@ -353,7 +353,7 @@ begin
   select * into c from attendance_corrections where id=_id for update;
   if c.id is null or not public.att_approver(c.school_id) then raise exception 'الاعتماد للمخولين فقط'; end if;
   if c.status <> 'pending' then raise exception 'تم البت في الطلب مسبقًا'; end if;
-  if c.requested_by = auth.uid() and not public.can_manage_school(c.school_id) then raise exception 'لا يعتمد مقدم الطلب طلبه'; end if;
+  if c.requested_by = auth.uid() and not public.can_manage_school(c.school_id) then raise exception 'لا ي��تمد مقدم الطلب طلبه'; end if;
   update attendance_corrections set status=case when _approve then 'approved' else 'rejected' end, decided_by=auth.uid(), decided_at=now(), decision_note=_note where id=_id;
   if _approve then
     select * into day from attendance_days where id=c.day_id for update;

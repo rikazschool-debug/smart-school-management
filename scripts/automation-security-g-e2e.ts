@@ -38,7 +38,7 @@ try {
     check(`${t}: principal without delegation reads nothing`, (await rows(pr.c, t)) === 0);
     check(`${t}: teacher member reads nothing`, (await rows(te.c, t)) === 0);
   }
-  const base = { org_id: org, user_id: pr.id, school_ids: [A], reason: "��ختبار G", created_by: owner.id };
+  const base = { org_id: org, user_id: pr.id, school_ids: [A], reason: "اختبار G", created_by: owner.id };
   const d = await ins("au_delegations", { ...base, starts_at: new Date(Date.now() + 3600e3).toISOString() });
   check("future delegation does not open the registry", (await rows(pr.c, "au_channels")) === 0);
   await admin.from("au_delegations").update({ starts_at: new Date(Date.now() - 60e3).toISOString() }).eq("id", d.id);

@@ -21,7 +21,7 @@ async function termFor(owner: Any, school: string, year: string): Promise<string
   let id: string | undefined = ex.data?.[0]?.id;
   if (!id) {
     const y = (await owner.from("academic_years").select("start_date,end_date").eq("id", year).single()).data;
-    const r = await owner.from("terms").insert({ school_id: school, year_id: year, name: "الفصل الدراسي الأول", ...(y ? { start_date: y.start_date, end_date: y.end_date } : {}) }).select("id").single();
+    const r = await owner.from("terms").insert({ school_id: school, year_id: year, name: "ا��فصل الدراسي الأول", ...(y ? { start_date: y.start_date, end_date: y.end_date } : {}) }).select("id").single();
     if (r.error) throw new Error("terms: " + r.error.message);
     id = r.data.id as string;
   }

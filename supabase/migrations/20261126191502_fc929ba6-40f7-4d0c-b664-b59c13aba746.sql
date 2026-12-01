@@ -306,7 +306,7 @@ declare n int; begin
   on conflict (name) do update set category=excluded.category, language=excluded.language, status=excluded.status, body=excluded.body, header=excluded.header,
      buttons=excluded.buttons, params=excluded.params, usable=excluded.usable, reason=excluded.reason, synced_at=now();
   get diagnostics n = row_count;
-  update au_wa_templates set usable=false, reason='لم يعد موجودًا في الحساب المرتبط', synced_at=now()
+  update au_wa_templates set usable=false, reason='لم يعد موجودًا ��ي الحساب المرتبط', synced_at=now()
    where name not in (select x->>'name' from jsonb_array_elements(_rows) x) and usable;
   return n;
 end $$;
@@ -493,7 +493,7 @@ begin
    if u is not null then
      update mt_requests set status='assigned', assignee_id=u where id=rid returning * into r;
      perform _au_mt_ev(rid, boss, 'auto_assign', jsonb_build_object('assignee',u,'source','automation'));
-     perform _mt_note(r, u, 'أُسند إليك طلب صيانة', 'assign:'||u);
+     perform _mt_note(r, u, 'أُسند إليك ��لب صيانة', 'assign:'||u);
    else
      update mt_requests set status='awaiting_assign' where id=rid returning * into r;
      perform _mt_notify_follow(r, 'طلب جديد بانتظار الإسناد', 'new');

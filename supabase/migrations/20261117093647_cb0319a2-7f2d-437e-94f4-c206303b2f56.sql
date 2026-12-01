@@ -111,7 +111,7 @@ declare r sv5_resources; begin r:=private._sv5_res_get(_id); if r.rev is distinc
  if _decision='return' then if length(trim(coalesce(_note,'')))<5 then raise exception 'اكتب سبب الإعادة'; end if;
   update sv5_resources set status='draft',review_note=trim(_note),rev=rev+1,updated_at=now() where id=r.id; perform private._sv5_res_log(r.id,'return',trim(_note)); return; end if;
  if _decision<>'publish' then raise exception 'قرار غير معروف'; end if;
- if cardinality(private._sv5_res_missing(r))>0 then raise exception 'المورد غير مك��مل'; end if;
+ if cardinality(private._sv5_res_missing(r))>0 then raise exception 'المورد غير مكتمل'; end if;
  update sv5_resources set status='retired',retired_at=now(),rev=rev+1 where series_id=r.series_id and status='published' and id<>r.id;
  update sv5_resources set status='published',published_by=auth.uid(),published_at=now(),review_note=nullif(trim(coalesce(_note,'')),''),rev=rev+1,updated_at=now() where id=r.id;
  perform private._sv5_res_log(r.id,'publish',nullif(trim(coalesce(_note,'')),'')); end $$;

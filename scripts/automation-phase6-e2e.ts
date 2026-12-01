@@ -182,7 +182,7 @@ try {
   await auTick(admin); await auTick(admin);
   const n1 = ((await admin.from("notifications").select("id").eq("user_id", prA.id).like("dedupe_key", "au:%")).data ?? []).length;
   check("active rule approved by the vice delivers while the delegation is live", n1 >= 1, n1);
-  const rv = (await owner.c.rpc("au_deleg_revoke", { _id: dV, _reason: "انتهاء ال��همة" })).data;
+  const rv = (await owner.c.rpc("au_deleg_revoke", { _id: dV, _reason: "انتهاء المهمة" })).data;
   check("revoking the approver's delegation reports the blocked active rules", rv?.blocked_active >= 1, rv);
   await ins("adm_tasks", { school_id: A, title: "تكليف 2", assignee: tA.id, assigner: prA.id, due_date: day(-3), status: "new" });
   await auTick(admin); await auTick(admin);
