@@ -7,7 +7,7 @@ insert into public.au_sections(key,label,parent,area,status,reason)
   select s->>'key', s->>'label', s->>'parent', 'school', 'pending', 'أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة'
   from jsonb_array_elements(public.perm_catalog()->'sections') s on conflict do nothing;
 insert into public.au_sections(key,label,parent,area,status,reason) values
- ('_owner_integrations','التكاملات وواجهات API','_owner','central','pending','أحداث المفاتيح وفشل Webhooks مسجلة؛ الربط في المرحلة الرابعة'),
+ ('_owner_integrations','التكاملات وواجهات API','_owner','central','pending','أحداث المفاتيح وفشل Webhooks مسجلة؛ الربط ��ي المرحلة الرابعة'),
  ('_owner_subscriptions','الاشتراكات وأقسام المنصة','_owner','central','excluded','تغييرات الاشتراك تخص مالك المنصة ولا تُؤتمت'),
  ('_owner_schools','المدارس والفروع','_owner','central','excluded','تفعيل/إيقاف الفروع قرار بشري لمدير النظام فقط'),
  ('_owner_automation','مركز الأتمتة','_owner','central','excluded','منع الحلقات: الأتمتة لا تُطلق أتمتة من سجلاتها');
@@ -32,7 +32,7 @@ alter table public.au_events add constraint au_events_status check (status in ('
 alter table public.au_events add constraint au_events_kind check (source_kind in ('trigger','scan','existing_job'));
 alter table public.au_events add constraint au_events_sens check (sensitivity in ('normal','sensitive','restricted'));
 update public.au_events set section='admin_tasks', source='adm_tasks', source_kind='scan', timing='كل 15 دقيقة (فحص مفهرس school_id,status,due_date)',
-  dedupe='task_id + due_date', status='tested', existing='adm_daily_reminders يذكّر المكلَّف قبل ا��مو��د بيوم — لا تداخل', recipients=array['assigner','assignee'] where code='adm.task.overdue';
+  dedupe='task_id + due_date', status='tested', existing='adm_daily_reminders يذكّر المكلَّف قبل الموعد بيوم — لا تداخل', recipients=array['assigner','assignee'] where code='adm.task.overdue';
 insert into public.au_events(code,label,recipients,section,area,source,source_kind,timing,sensitivity,dedupe,existing,status,note) values
  ('adm.task.created','إنشاء تكليف إداري',array['assigner','assignee'],'admin_tasks','school','adm_tasks','trigger','فوري عند الإدراج','normal','task_id','adm_task_create يُشعر المكلَّف','registered','تكرار مع إشعار قائم'),
  ('adm.task.due_soon','قرب موعد تكليف',array['assignee'],'admin_tasks','school','adm_tasks','scan','يومي','normal','task_id+due_date','adm_daily_reminders (18:00)','blocked','مغطى بالكامل بوظيفة قائمة'),

@@ -7,7 +7,7 @@ begin
   srcs := jsonb_build_object(
     'moe', jsonb_build_object('kind','saudi','issuer','وزارة التعليم','title','النموذج الإشرافي في ضوء تمكين المدرسة','version','الإصدار الثاني 1446هـ',
       'url','https://www.moe.gov.sa/media/uploads/93/93360b271632bd063826c5f17390a2e8ed522f89897b200fae1a6210523cbc51.pdf','checked_on','2026-11-17'),
-    'etec', jsonb_build_object('kind','saudi','issuer','هيئة تقويم ��لتعليم والتدريب','title','معايير التقويم والاعتماد المدرسي','version','لم يُتحقق من رقم الإصدار النافذ من الوثيقة الأصلية',
+    'etec', jsonb_build_object('kind','saudi','issuer','هيئة تقويم التعليم والتدريب','title','معايير التقويم والاعتماد المدرسي','version','لم يُتحقق من رقم الإصدار النافذ من الوثيقة الأصلية',
       'url','https://se.etec.gov.sa/','checked_on','2026-11-17'),
     'lf', jsonb_build_object('kind','intl','issuer','Learning Forward','title','Standards for Professional Learning','version','الإصدار المعدّل — أبريل 2022',
       'url','https://standards.learningforward.org/standards-for-professional-learning/','checked_on','2026-11-17'));
@@ -119,7 +119,7 @@ begin
            {"s":"moe","use":"التطوير المهني ضمن مهام الإشراف","limits":"صياغة داخلية."}],
    "spec":{"approve":"principal","create":["supervisor","principal"],"steps":true,"sections":[
     {"title":"البرنامج","fields":[
-      {"key":"title","label":"عنوا�� البرنامج","type":"text","required":true},
+      {"key":"title","label":"عنوان البرنامج","type":"text","required":true},
       {"key":"kind","label":"النوع","type":"select","required":true,"options":["ورشة","درس تطبيقي","تبادل زيارات","دورة","مجتمع تعلم","قراءة موجهة"]},
       {"key":"starts","label":"التاريخ","type":"date","required":true},
       {"key":"ends","label":"تاريخ الانتهاء","type":"date"},
@@ -178,7 +178,7 @@ begin
       {"key":"actions","label":"الإجراءات المقترحة","type":"textarea"}]}]}},
 
   {"key":"minutes","title":"محضر الاجتماع أو مجتمع التعلم",
-   "purpose":"توثيق اجتماع: جدول الأعمال والحضور والقرارات والمسؤوليات ومواعيدها؛ المحرّر لا يعتمد محضره.",
+   "purpose":"توثيق اجتماع: جدول الأعمال والحضور والقرارات والمسؤوليات ومواعيدها؛ المحرّر ل�� يعتمد محضره.",
    "acceptance":"نوع ووقت وجدول أعمال وحضور وبنود وقرارات؛ لمجتمع التعلم سؤال التعلم والبيانات المناقشة؛ لا يعتمد المحرّر محضره.",
    "note":"نموذج داخلي من إعداد ركاز.",
    "refs":[{"s":"lf","use":"مجتمعات التعلم المهني تتمحور حول سؤال تعلم وبيانات من أعمال الطلاب","limits":"ممارسة دولية استرشادية."}],

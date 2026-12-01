@@ -58,7 +58,7 @@ async def main():
         po = await dl(o, "PDF", D + "own-report.pdf"); chk("E11 owner report PDF opens", pdf_pages(po, "own-report") >= 1)
         t = await login(br, "tch")
         await t.goto(B + "/app/support?tab=reports"); await t.wait_for_timeout(3000)
-        chk("E12 teacher has no reports tab/export", await t.get_by_role("button", name="Excel").count() == 0 or "التقارير" not in await t.content(), "")
+        chk("E12 teacher has no reports tab/export", await t.get_by_role("button", name="Excel").count() == 0 or "ا��تقارير" not in await t.content(), "")
         await br.close()
     print(f"{sum(res)}/{len(res)} passed")
 asyncio.run(main())

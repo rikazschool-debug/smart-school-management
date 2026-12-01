@@ -114,7 +114,7 @@ declare a sv5_actions; m sv5_measures; secs uuid[]; studs uuid[]; tk text:=coale
  if jsonb_typeof(ind)<>'array' or jsonb_array_length(ind)>8 then raise exception 'المؤشرات قائمة من 8 بنود على الأكثر'; end if;
  ind:=(select coalesce(jsonb_agg(jsonb_build_object('label',trim(coalesce(i->>'label','')),'baseline',trim(coalesce(i->>'baseline','')),'target',trim(coalesce(i->>'target','')),'unit',trim(coalesce(i->>'unit','')))),'[]') from jsonb_array_elements(ind) i);
  if own is not null and own not in (select user_id from private._sv5_act_people(m)) then raise exception 'المسؤول يجب أن يكون ضمن من يملكون نطاق هذا المقياس'; end if;
- if nullif(_p->>'due_on','') is not null and (_p->>'due_on')::date < m.measured_on then raise exception 'الم��عد قبل تاريخ القياس'; end if;
+ if nullif(_p->>'due_on','') is not null and (_p->>'due_on')::date < m.measured_on then raise exception 'الموعد قبل تاريخ القياس'; end if;
  if _id is null then
   snap:=private.sv5_analysis(m.id, nullif(_p->>'mastery_id','')::uuid, nullif(_p->>'section_id','')::uuid) - 'measure' - 'items';
   insert into sv5_actions(org_id,school_id,measure_id,subject_id,course_id,teacher_id,title,evidence,result_snapshot,target_kind,section_ids,student_ids,goals,indicators,due_on,owner_id,created_by)

@@ -13,7 +13,7 @@ begin
   if auth.uid() is null then raise exception 'يجب تسجيل الدخول'; end if;
   if exists(select 1 from account_setup a where a.user_id=auth.uid())
      or exists(select 1 from auth.users u where u.id=auth.uid() and coalesce(u.email,'')='') then
-    raise exception 'هذا الحساب أنشأته المدرسة ولا يمكنه تسجيل ��ؤسسة. تواصل مع الإدارة لاستكمال الربط';
+    raise exception 'هذا الحساب أنشأته المدرسة ولا يمكنه تسجيل مؤسسة. تواصل مع الإدارة لاستكمال الربط';
   end if;
   if coalesce(trim(_org_name),'')='' or coalesce(trim(_school_name),'')='' then raise exception 'اسم المؤسسة والمدرسة مطلوبان'; end if;
   insert into organizations(name, created_by) values (trim(_org_name), auth.uid()) returning id into oid;

@@ -20,7 +20,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
   select jsonb_build_object(
     'areas', jsonb_build_array(
       jsonb_build_object('key','school_admin','label','إدارة المدارس'),
-      jsonb_build_object('key','admissions','label','القبول والتسجيل'),
+      jsonb_build_object('key','admissions','label','الق��ول والتسجيل'),
       jsonb_build_object('key','finance','label','المالية والمحاسبة'),
       jsonb_build_object('key','operations','label','النقل المدرسي والصيانة'),
       jsonb_build_object('key','hr','label','الموارد البشرية','soon',true)),
@@ -334,7 +334,7 @@ begin
   elsif _action='status' then
     if a.status = any(closed) then raise exception 'الطلب منتهٍ — أعد فتحه أولًا'; end if;
     if s not in ('following','incomplete','evaluating','waitlist','withdrawn','closed') then raise exception 'حالة غير مسموحة'; end if;
-    if s='incomplete' and length(trim(coalesce(_p->>'missing',''))) < 3 then raise exception 'وضّح البيان��ت أو المستندات الناقصة'; end if;
+    if s='incomplete' and length(trim(coalesce(_p->>'missing',''))) < 3 then raise exception 'وضّح البيانات أو المستندات الناقصة'; end if;
     if s in ('withdrawn','closed') and reason is null then raise exception 'السبب مطلوب'; end if;
     update ad_applications set status=s, missing=case when s='incomplete' then trim(_p->>'missing') else null end,
       first_taken_at=coalesce(first_taken_at,now()) where id=_id;
@@ -366,7 +366,7 @@ begin
     if dflt is not null and not (_ad_ok(dflt,t,'view') or _ad_ok(dflt,t,'view_branch')) then dflt := null; end if;
     update ad_applications set school_id=t, assignee=dflt where id=_id;
     perform _ad_ev(_id,'transfer',reason,jsonb_build_object('school',(select name from schools where id=a.school_id)),jsonb_build_object('school',(select name from schools where id=t)),_key);
-    if dflt is not null then select * into a from ad_applications where id=_id; perform _ad_notify(a, dflt, 'طلب قبول محوّل إلى فرعك', 'ad-assign:'||a.id||':'||dflt||':'||a.rev); end if;
+    if dflt is not null then select * into a from ad_applications where id=_id; perform _ad_notify(a, dflt, 'طلب قبول محوّل إلى فرع��', 'ad-assign:'||a.id||':'||dflt||':'||a.rev); end if;
   elsif _action='set_branch' then
     t := nullif(_p->>'school','')::uuid;
     if a.school_id is not null then raise exception 'الفرع محدد مسبقًا'; end if;

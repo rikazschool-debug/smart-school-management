@@ -8,7 +8,7 @@ begin
   if _kind not in ('teacher','student','guardian') or _action not in ('tag_add','tag_remove','account_on','account_off','org_login_on','org_login_off') then raise exception 'إجراء غير معروف'; end if;
   if not (is_org_owner(o) or perm_allows(_school,'people','bulk')) then raise exception 'ليست لديك صلاحية لهذا الإجراء'; end if;
   if _ids is null or cardinality(_ids) = 0 or cardinality(_ids) > 2000 then raise exception 'حدد من 1 إلى 2000 سجل'; end if;
-  if _action not like 'tag_%' and rsn is null then raise exception 'السبب مطلوب'; end if;
+  if _action not like 'tag_%' and rsn is null then raise exception 'ال��بب مطلوب'; end if;
   if _action in ('tag_add','tag_remove') and _tag is null then raise exception 'اختر الوسم'; end if;
   insert into pp_ops(org_id,school_id,actor,client_key,kind,action,tag_id,reason,total) values(o,_school,me,_key,_kind,_action,_tag,rsn,cardinality(_ids))
     on conflict (actor,client_key) do nothing returning * into op;

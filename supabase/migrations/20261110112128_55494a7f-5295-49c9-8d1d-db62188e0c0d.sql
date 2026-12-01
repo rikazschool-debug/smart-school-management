@@ -1,7 +1,7 @@
 create or replace function public._section_auto_room_trg() returns trigger language plpgsql security definer set search_path = public as $$
 declare t text;
 begin
-  select g.name || ' �� شعبة ' || new.name || coalesce(' — ' || y.name, '') into t
+  select g.name || ' — شع��ة ' || new.name || coalesce(' — ' || y.name, '') into t
     from grades g left join academic_years y on y.id = new.year_id where g.id = new.grade_id;
   insert into section_rooms (school_id, section_id, year_id, title)
     values (new.school_id, new.id, new.year_id, coalesce(t, new.name))

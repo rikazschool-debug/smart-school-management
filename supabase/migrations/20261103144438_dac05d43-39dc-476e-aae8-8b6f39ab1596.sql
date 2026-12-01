@@ -41,9 +41,9 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
         'labels',jsonb_build_object('create','إنشاء مجموعات تواصل في الفرع')),
       jsonb_build_object('key','attendance','label','الحضور والمواظبة','parent','school_admin','actions',jsonb_build_array('approve','follow'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('approve','اعتماد الحضور والتصحيحات','follow','متابعة المواظبة (الإرشاد)'),'sensitive',true),
-      jsonb_build_object('key','gate','label','البوابة والاستلام','parent','school_admin','actions',jsonb_build_array('operate','scan'),'scopes',jsonb_build_array('branch','org'),
+      jsonb_build_object('key','gate','label','البوابة و��لاستلام','parent','school_admin','actions',jsonb_build_array('operate','scan'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('operate','تشغيل البوابة والاستلام والنداء','scan','مسح بطاقات الحضور'),'sensitive',true),
-      jsonb_build_object('key','procurement','label','المشتريات والعهد المال��ة','parent','finance',
+      jsonb_build_object('key','procurement','label','المشتريات والعهد المالية','parent','finance',
         'actions',jsonb_build_array('view','create','edit','review','approve','disburse','cancel','export','settings'),'scopes',jsonb_build_array('own','assigned','branch','org'))),
     'actions', jsonb_build_object('view','عرض','create','إنشاء','edit','تعديل','assign','إسناد','review','مراجعة','approve','اعتماد','publish','نشر','disburse','صرف','cancel','إلغاء','export','تصدير','settings','إدارة إعدادات','organize','تنظيم','follow','متابعة','operate','تشغيل','scan','مسح'),
     'scopes', jsonb_build_object('own','سجلاته فقط','assigned','المسند إليه','branch','فروعه','org','المؤسسة كاملة'),
@@ -210,7 +210,7 @@ end $$;
 -- ---------- ready-made templates mirroring today's role rules (nobody holds them automatically) ----------
 insert into public.perm_roles(key,name,description,base_role) values
  ('base_principal','مدير مدرسة','ما يملكه مدير المدرسة اليوم في الأقسام المرنة','principal'),
- ('base_vice','وكيل','ما يملكه الوكيل اليوم: التعاميم، اعتماد الحضور، البوابة','vice_principal'),
+ ('base_vice','وكيل','ما يملكه الوكيل اليوم: التعاميم، اعتماد الحضور، ��لبوابة','vice_principal'),
  ('base_student_affairs','شؤون الطلاب','اعتماد الحضور (حسب سياسة المدرسة) وتشغيل البوابة','student_affairs'),
  ('base_security','أمن واستقبال','تشغيل البوابة ومسح البطاقات','security'),
  ('base_gate','البوابة والاستلام','تشغيل البوابة والاستلام والنداء دون مسح البطاقات',null),

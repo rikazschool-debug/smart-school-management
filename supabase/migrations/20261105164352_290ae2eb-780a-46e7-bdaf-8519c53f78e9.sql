@@ -7,7 +7,7 @@ do $$ declare d text; begin
       jsonb_build_object('key','hr_insurance','label','التأمين الطبي','parent','hr','actions',jsonb_build_array('view','manage','sensitive','export'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض الوثائق والتغطيات','manage','إدارة الشركات والوثائق والفئات والإسناد','sensitive','عرض هوية التابعين وأرقام العضوية','export','تصدير'),'sensitive',true),
       jsonb_build_object('key','hr_performance','label','الأداء الوظيفي','parent','hr','actions',jsonb_build_array('view','assign','evaluate','review','publish','evidence','export'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض التقييمات','assign','إدارة النماذج والدورات وتحديد المقيّم','evaluate','التقييم عند التكليف','review','مراجعة التقييم والبت في الاعتراض','publish','نشر النتيجة للموظف','evidence','الاطلاع على الأدلة','export','تصدير'),'sensitive',true),
+        'labels',jsonb_build_object('view','ع��ض التقييمات','assign','إدارة النماذج والدورات وتحديد المقيّم','evaluate','التقييم عند التكليف','review','مراجعة التقييم والبت في الاعتراض','publish','نشر النتيجة للموظف','evidence','الاطلاع على الأدلة','export','تصدير'),'sensitive',true),
       jsonb_build_object('key','hr_money',$q$);
   if d not like '%hr_housing%' then raise exception 'catalog patch failed'; end if;
   execute d;
@@ -361,7 +361,7 @@ create or replace function public.hr_in_policy_renew(_policy uuid, _p jsonb, _ca
 declare p hr_in_policies; nid uuid; s date := nullif(_p->>'start_date','')::date; e date := nullif(_p->>'end_date','')::date; map jsonb := '{}'; c hr_in_classes; ncl uuid; m hr_in_members;
 begin
   select * into p from hr_in_policies where id=_policy; if not found or not _hr_in_org(p.org_id,'manage') then raise exception 'غير مصرح'; end if;
-  if s is null or s <= p.start_date then raise exception 'سريان التجديد بعد سريان الوثيقة الحالي��'; end if;
+  if s is null or s <= p.start_date then raise exception 'سريان التجديد بعد سريان الوثيقة الحالية'; end if;
   if exists(select 1 from hr_in_policies where renewal_of=_policy) then raise exception 'جُدّدت هذه الوثيقة سابقًا'; end if;
   nid := hr_in_policy_save(p.org_id, null, jsonb_build_object('company_id',p.company_id,'policy_no',_p->>'policy_no','start_date',s,'end_date',e,'alert_days',coalesce(_p->>'alert_days',p.alert_days::text),'renewal_of',_policy));
   for c in select * from hr_in_classes where policy_id=_policy loop

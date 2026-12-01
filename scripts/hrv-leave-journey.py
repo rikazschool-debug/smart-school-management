@@ -33,7 +33,7 @@ async def main():
         await o.get_by_label("اسم نوع جديد").fill("إجازة اعتيادية"); await o.get_by_role("button", name="إضافة نوع").click(); await o.wait_for_timeout(2500)
         check("2 type added; no policy yet → warning", await o.get_by_text("لا توجد سياسة سارية اليوم").count() == 1)
         await o.get_by_role("button", name="نسخة سياسة جديدة").click()
-        await o.get_by_label("تاريخ السريان").fill("2026-01-01")
+        await o.get_by_label("��اريخ السريان").fill("2026-01-01")
         await o.get_by_label("يُخصم من رصيد؟").select_option("yes"); await o.get_by_label("الاستحقاق السنوي (يوم)").fill("30")
         await o.get_by_role("button", name="حفظ النسخة").click(); await o.wait_for_timeout(2000)
         check("3 missing counting rule refused (nothing guessed)", await o.get_by_text("حدد طريقة احتساب الأيام").count() >= 1)

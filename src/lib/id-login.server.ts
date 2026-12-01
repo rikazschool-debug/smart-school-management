@@ -42,7 +42,7 @@ async function portalOk(uid: string, portal: Portal) {
 }
 const WRONG_PORTAL = {
   guardian: "هذا الحساب ليس حساب ولي أمر. استخدم بوابة «الإدارة والموظفون».",
-  staff: "هذا الحساب ليس حساب موظف. استخدم بوابة «ولي الأمر» أو «الطالب».",
+  staff: "هذا الحساب ليس حساب موظف. استخدم بوابة «ولي الأمر» أو «الطالب��.",
 };
 
 export async function requestIdCode(data: { nid: string; portal: Portal; conn?: string | undefined }) {

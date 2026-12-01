@@ -648,7 +648,7 @@ end $$;
 create or replace function public.hr_leave_list(_org uuid, _f jsonb default '{}'::jsonb) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare q text := nullif(btrim(coalesce(_f->>'q','')),'');
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخ��ل'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
   return coalesce((select jsonb_agg(x order by x->>'start_date' desc) from (
     select _hr_lv_row(r,false) x from hr_leave_requests r join hr_employees e on e.id=r.employee_id

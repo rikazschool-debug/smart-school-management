@@ -34,7 +34,7 @@ async def main():
         sec = await p.locator("[role=dialog] .font-mono").first.inner_text()
         check("2 secret shown once in the dialog (rk_test_…)", sec.startswith("rk_test_"), sec[:12])
         await p.screenshot(path=f"{D}/3_secret.png")
-        await p.get_by_role("button", name="حفظته في مكان آمن").click(); await p.wait_for_timeout(1500)
+        await p.get_by_role("button", name="��فظته في مكان آمن").click(); await p.wait_for_timeout(1500)
         check("3 key card listed with masked hint", await p.get_by_text("مفتاح المتصفح").count() > 0 and await p.get_by_text(sec).count() == 0)
         await p.screenshot(path=f"{D}/4_keys.png")
         await p.goto("http://localhost:8080/app/integrations?tab=explorer", wait_until="domcontentloaded"); await p.wait_for_timeout(4500)

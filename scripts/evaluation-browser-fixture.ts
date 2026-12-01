@@ -26,7 +26,7 @@ const env = Object.fromEntries(readFileSync("/dev-server/.env", "utf8").split("\
 const PK = env.VITE_SUPABASE_PUBLISHABLE_KEY;
 const oc = createClient(env.VITE_SUPABASE_URL, PK, { auth: { persistSession: false }, global: { fetch: ((input: any, init: any = {}) => { const h = new Headers(init.headers); if (h.get("Authorization") === `Bearer ${PK}`) h.delete("Authorization"); h.set("apikey", PK); return fetch(input, { ...init, headers: h }); }) as any } });
 await oc.auth.signInWithPassword({ email: users.owner!.email, password: pw });
-const orgId = (await oc.rpc("create_organization", { _org_name: "مؤسسة ت��ربة التقييم", _school_name: "فرع تجربة التقييم" })).data as string;
+const orgId = (await oc.rpc("create_organization", { _org_name: "مؤسسة تجربة التقييم", _school_name: "فرع تجربة التقييم" })).data as string;
 const o = { id: orgId };
 const S = (await admin.from("schools").select("id").eq("org_id", orgId).single()).data!.id; tr.addSchool(S);
 for (const [u, r] of [["pr", "principal"], ["vice", "vice_principal"], ["t1", "teacher"], ["g", "guardian"]]) await admin.from("memberships").insert({ user_id: users[u]!.id, org_id: o!.id, school_id: S, role: r });
