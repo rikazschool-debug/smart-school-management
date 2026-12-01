@@ -245,7 +245,7 @@ begin
   end if;
   if school_org(_school) is distinct from _org then raise exception 'الفرع خارج المؤسسة'; end if;
   ben := array(select distinct x from unnest(coalesce(_school_ids,'{}') || array[_school]) x);
-  if exists(select 1 from unnest(ben) x where school_org(x) is distinct from _org) then raise exception 'فرع مستفيد خارج المؤسسة'; end if;
+  if exists(select 1 from unnest(ben) x where school_org(x) is distinct from _org) then raise exception 'فر�� مستفيد خارج المؤسسة'; end if;
   if _holder is null or not _perm_staff(_org, _holder) then raise exception 'المستلم يجب أن يكون موظفًا نشطًا في المؤسسة'; end if;
   if not _pc_ok(_org, me, 'create', _school, _holder, null) then raise exception 'لا تملك صلاحية إنشاء عهدة لهذا المستلم أو الفرع' using errcode='42501'; end if;
   if length(btrim(coalesce(_purpose,''))) < 3 then raise exception 'الغرض مطلوب'; end if;

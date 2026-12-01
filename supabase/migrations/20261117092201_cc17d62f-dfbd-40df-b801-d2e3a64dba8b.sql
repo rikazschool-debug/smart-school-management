@@ -142,7 +142,7 @@ declare a sv5_actions; ns text; begin a:=private._sv5_act_get(_id); if a.rev is 
  perform private._sv5_act_log(a.id,_decision,nullif(trim(coalesce(_note,'')),''),jsonb_build_object('status',a.status),jsonb_build_object('status',ns)); end $$;
 
 create or replace function private.sv5_act_progress(_id uuid, _rev int, _kind text, _note text) returns void language plpgsql security definer set search_path=public as $$
-declare a sv5_actions; ns text; begin a:=private._sv5_act_get(_id); if a.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ حدّث الصف��ة'; end if;
+declare a sv5_actions; ns text; begin a:=private._sv5_act_get(_id); if a.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ حدّث الصفحة'; end if;
  if _kind='cancel' then
   if a.status in ('done','cancelled') or not (a.created_by=auth.uid() or private._sv4_lead(a.school_id)) then raise exception 'لا يمكن إلغاء هذا الإجراء'; end if;
   if length(trim(coalesce(_note,'')))<5 then raise exception 'اكتب سبب الإلغاء'; end if; ns:='cancelled';

@@ -47,6 +47,6 @@ L.push("", "## حدود المرحلة E", "", "- خدمة حفظ ملفات PDF
   "- مرفقات واتساب/البريد وربط مخرجات الملفات داخل القوالب غير مكتملة؛ قوالب الترويسة الإعلامية مستبعدة صراحة.",
   "- المستند العام من قالب القاعدة المعتمد ليس خطابًا رسميًا؛ طلبات خطابات HR تبقى بشرية المراجعة.",
   "- لا محتوى محادثات أو صحة فردية أو تقييمات أسرية فردية؛ لا تعديل أرصدة أو اعتماد سداد أو حذف أو منح صلاحيات.",
-  "- تقرير الأدلة والاختبارات والقرارات: docs/automation-platform-phase-e.md؛ لا انتقال إلى F قبل اعتماده.");
+  "- تقرير الأدلة والاختبارات والقرارات: docs/automation-platform-phase-e.md؛ لا انتقال إلى F قبل اعتماد��.");
 writeFileSync("/dev-server/docs/automation-coverage-matrix.md", L.join("\n")+"\n");
 console.log(`Coverage written: ${catalog.length} API resources, ${sources.length} sources, ${wired.length} change-wired sources`);

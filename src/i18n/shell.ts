@@ -123,7 +123,7 @@ export const shellEn: Dict = {
   "غير مفعّل لمؤسستك": "Not enabled for your organization", "هذا القسم معلّق من مالك المنصة. بياناته محفوظة، ويعود الوصول عند إعادة تفعيله.": "This section is suspended by the platform owner. Its data is kept and access returns when it is re-enabled.",
   "تحت الإنشاء": "under construction", "لم تُنفّذ وظائف هذا القسم بعد، ولا تُعرض فيه بيانات.": "This section's features are not built yet and no data is shown.",
   "تعذر فتح الملف أو ليست لديك صلاحية": "Could not open the file or you lack permission", "ك.ب": "KB", "حذف": "Delete", "إرفاق ملف": "Attach a file", "أُلغي الرفع": "Upload cancelled",
-  "فشل رفع الملف؛ أعد المحاولة": "File upload failed; try again", "اكتمل رفع الملف": "File uploaded", "جارٍ رفع": "Uploading", "الرفع وحده لا يعني التسليم": "uploading alone does not mean submitting", "إلغاء الرفع": "Cancel upload",
+  "فشل رفع الملف؛ أعد المحاولة": "File upload failed; try again", "اكتمل رفع الملف": "File uploaded", "��ارٍ رفع": "Uploading", "الرفع وحده لا يعني التسليم": "uploading alone does not mean submitting", "إلغاء الرفع": "Cancel upload",
   // crud / lists / pickers
   "— اختر —": "— Select —", "حقل": "Field", "مطلوب": "is required", "مطلوبة": "are required", "جارٍ الحفظ…": "Saving…", "حفظ": "Save", "تم الحفظ": "Saved", "تم الحذف": "Deleted",
   "لا توجد سجلات مطابقة للتصدير": "No matching records to export", "صُدّر": "Exported", "سجل": "records", "معطل": "inactive",

@@ -51,7 +51,7 @@ async function main() {
   }
   const ins = async (tb: string, v: any) => { const r = await admin.from(tb).insert({ school_id: S, ...v }).select().single(); if (r.error) throw new Error(tb + ": " + r.error.message); return r.data as any; };
   const st = await ins("students", { full_name: "طالب الإشارات" });
-  const gd = await ins("guardians", { full_name: "ولي", user_id: g.id });
+  const gd = await ins("guardians", { full_name: "و��ي", user_id: g.id });
   const base = Number((await admin.from("live_signals").select("id").order("id", { ascending: false }).limit(1)).data?.[0]?.id ?? 0);
 
   // realtime receipt for the principal

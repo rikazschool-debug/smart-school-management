@@ -56,7 +56,7 @@ try {
   const NID = "10" + String(run).slice(-8);
   const C1 = (await rc.c.rpc("hr_rc_candidate_save", { _vac: V, _p: { full_name: "مرشحة الرياضيات", national_id: NID, email: "cand@example.test", phone: "0500000000", education: "بكالوريوس رياضيات", experience: "5 سنوات", languages: "العربية، الإنجليزية" } })).data;
   check("candidate saved", !!C1);
-  const dupC = await rc.c.rpc("hr_rc_candidate_save", { _vac: V, _p: { full_name: "مكررة", national_id: NID } }); check("same ID twice on one vacancy refused", has(dupC, "مسجل مسبقًا"), dupC.error);
+  const dupC = await rc.c.rpc("hr_rc_candidate_save", { _vac: V, _p: { full_name: "مكررة", national_id: NID } }); check("same ID twice on one vacancy refused", has(dupC, "مسجل مسبقً��"), dupC.error);
   const vSens = await viewer.c.rpc("hr_rc_candidate_get", { _id: C1 });
   check("viewer sees masked ID and no contact", !vSens.error && vSens.data.national_id.startsWith("••••") && vSens.data.email === null && vSens.data.phone === null, vSens.data);
   const strangerGet = await stranger.c.rpc("hr_rc_candidate_get", { _id: C1 }); check("other organisation cannot open the candidate", !!strangerGet.error, strangerGet.error);

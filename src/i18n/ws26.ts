@@ -827,7 +827,7 @@ const ar: Dict = {
   "ws26.guidance_case_run.809": "نوع المستند",
   "ws26.guidance_case_run.810": "الجلسة (اختياري)",
   "ws26.guidance_case_run.811": "بدون جلسة",
-  "ws26.guidance_case_run.812": "تصوير بالكاميرا",
+  "ws26.guidance_case_run.812": "تصوير ب��لكاميرا",
   "ws26.guidance_case_run.813": "تصوير مستند بالكاميرا",
   "ws26.guidance_case_run.814": "اختيار صور أو PDF",
   "ws26.guidance_case_run.815": "صفحات المرفق",

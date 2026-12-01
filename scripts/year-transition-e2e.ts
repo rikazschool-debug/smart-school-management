@@ -37,7 +37,7 @@ try {
   const s1 = (await owner.c.from("sections").insert({ school_id: A, year_id: Y1, term_id: await term(Y1), grade_id: g1, name: "أ", capacity: 30 }).select("id").single()).data!.id;
   const s2 = (await owner.c.from("sections").insert({ school_id: A, year_id: Y2, term_id: await term(Y2), grade_id: g2, name: "أ", capacity: 30 }).select("id").single()).data!.id;
   const mkStu = async (n: string, i: number) => (await admin.from("students").insert({ school_id: A, full_name: n, national_id: String(i) + String(run).slice(-9), status: "active" }).select("id").single()).data!.id as string;
-  const a = await mkStu("طالب يُرقّى", 3), b = await mkStu("طالب د��ن شعبة", 4), c = await mkStu("طالب يتخرج", 5);
+  const a = await mkStu("طالب يُرقّى", 3), b = await mkStu("طالب دون شعبة", 4), c = await mkStu("طالب يتخرج", 5);
   await admin.from("students").update({ user_id: su.id }).eq("id", a);
   const e0: Record<string, string> = {};
   for (const x of [a, b, c]) e0[x] = (await admin.from("enrollments").insert({ school_id: A, student_id: x, section_id: s1, year_id: Y1, status: "active", start_date: "2026-08-10" }).select("id").single()).data!.id;

@@ -213,7 +213,7 @@ create or replace function public.create_group(_org uuid, _school uuid, _title t
 declare cid uuid; org uuid := coalesce(school_org(_school), _org); owner uuid := coalesce(_owner, auth.uid()); u uuid; begin
   if _school is not null and _org is not null and school_org(_school)<>_org then raise exception 'المدرسة لا تتبع المؤسسة'; end if;
   if org is null or not _can_create_group(org, _school) then raise exception 'إنشاء المجموعات لمالك المؤسسة أو مدير المدرسة فقط'; end if;
-  if coalesce(_group_type,'custom')='class' then raise exception 'مجموعات الفصو�� ينشئها النظام تلقائيًا'; end if;
+  if coalesce(_group_type,'custom')='class' then raise exception 'مجموعات الفصول ينشئها النظام تلقائيًا'; end if;
   if length(btrim(coalesce(_title,''))) < 2 then raise exception 'اسم المجموعة مطلوب'; end if;
   if _membership_mode='derived' and (_department is null or _school is null) then raise exception 'العضوية المشتقة تتطلب قسمًا داخل مدرسة'; end if;
   if _department is not null and not exists(select 1 from departments d where d.id=_department and d.school_id=_school) then raise exception 'القسم لا يتبع هذه المدرسة'; end if;
