@@ -102,7 +102,7 @@ begin
   for l in select * from jsonb_array_elements(_d->'lines') loop
     i := i + 1;
     q := nullif(l->>'qty','')::numeric; up := nullif(l->>'unit_price','')::numeric; cat := nullif(l->>'category_id','')::uuid;
-    if length(btrim(coalesce(l->>'description',''))) < 2 or not _pc_safe(l->>'description') then raise exception 'وصف البند % م��لو��', i; end if;
+    if length(btrim(coalesce(l->>'description',''))) < 2 or not _pc_safe(l->>'description') then raise exception 'وصف البند % مطلوب', i; end if;
     if q is null or q <= 0 or q <> round(q,2) then raise exception 'كمية البند % غير صالحة', i; end if;
     if up is not null and (up < 0 or up <> round(up,2)) then raise exception 'سعر البند % غير صالح', i; end if;
     if cat is not null and not exists(select 1 from pc_categories where id=cat and org_id=_org and archived_at is null) then raise exception 'تصنيف البند % غير صالح', i; end if;

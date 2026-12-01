@@ -67,7 +67,7 @@ declare pol record; lim bigint; fid uuid := gen_random_uuid(); p text; n int; nm
     return jsonb_build_object('error', 'invalid', 'message', 'نوع الملف غير مسموح في «' || (_field->>'label') || '»'); end if;
   lim := least(coalesce((_field->>'max_mb')::int, 5)::bigint * 1048576, pol.max_bytes);
   if _size is null or _size <= 0 or _size > lim then
-    return jsonb_build_object('error', 'invalid', 'message', 'حجم الملف يتج��وز الحد المسموح (' || (lim / 1048576) || ' ميغابايت)'); end if;
+    return jsonb_build_object('error', 'invalid', 'message', 'حجم الملف يتجاوز الحد المسموح (' || (lim / 1048576) || ' ميغابايت)'); end if;
   select count(*) into n from files where source_type='evt_pending' and source_id=_item.id and category=_key;
   if n >= coalesce((_field->>'max_files')::int, 1) * 3 + 2 then return jsonb_build_object('error', 'rate'); end if;
   p := _item.school_id || '/evt/' || fid;
@@ -164,7 +164,7 @@ language plpgsql security definer set search_path to 'public' as $$
 declare i evt_items; pol record; fid uuid := gen_random_uuid(); p text; begin
   select * into i from evt_items x where x.id = _item;
   if i.id is null or not _evt_ok(i.id, 'edit') then raise exception 'ليست لديك صلاحية إرفاق ملف هنا' using errcode='42501'; end if;
-  if i.status in ('cancelled','archived') then raise exception 'لا يمكن الإرفاق في فعالية ملغاة أو مؤرشفة'; end if;
+  if i.status in ('cancelled','archived') then raise exception 'لا يمكن الإرفاق في فعالية ملغاة أو مؤرش��ة'; end if;
   if (select count(*) from files f where f.source_type = 'evt_item' and f.source_id = i.id) >= 10 then raise exception 'الحد الأقصى 10 مرفقات'; end if;
   if btrim(coalesce(_name,'')) = '' then raise exception 'اسم الملف مطلوب'; end if;
   select * into pol from _file_policy(i.school_id);

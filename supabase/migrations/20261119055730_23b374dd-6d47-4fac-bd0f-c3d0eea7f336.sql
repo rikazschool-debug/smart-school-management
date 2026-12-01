@@ -87,7 +87,7 @@ begin
   if _p ? 'manager_no' or _p ? 'manager_id' or _p ? 'manager_owner' then
     mno := nullif(btrim(coalesce(_p->>'manager_no','')),'');
     if mno is not null then select id into mgr from hr_employees where org_id=_org and employee_no=mno;
-      if mgr is null then raise exception 'المسؤول المباشر غير موجود بهذا الرقم الوظيفي'; end if;
+      if mgr is null then raise exception 'المسؤول ال��باشر غير موجود بهذا الرقم الوظيفي'; end if;
     elsif nullif(_p->>'manager_owner','') is not null then
       if (_p->>'manager_owner')::uuid = e.user_id then raise exception 'لا يكون الشخص مسؤولًا مباشرًا لنفسه'; end if;
       mgr := _hr_owner_emp(_org, (_p->>'manager_owner')::uuid);

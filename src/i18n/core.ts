@@ -22,7 +22,7 @@ export function setLangMemory(l: Lang) {
 }
 export const subscribeLang = (f: () => void) => { listeners.add(f); return () => { listeners.delete(f); }; };
 
-/** t("auth.welcome") أو t("auth.hello", { name }). الاحتياط: اللغة الحالية ثم العربية ثم المفتاح نفسه. */
+/** t("auth.welcome") أو t("auth.hello", { name }). الاحتياط: ال��غة الحالية ثم العربية ثم المفتاح نفسه. */
 export function translate(key: string, params?: Params, lang: Lang = current): string {
   const raw = dicts[lang]?.[key] ?? dicts.ar?.[key] ?? key;
   if (!params) return raw;

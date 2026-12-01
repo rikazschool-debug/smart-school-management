@@ -94,7 +94,7 @@ create or replace function public._hr_login_roles(_org uuid, _school uuid) retur
 language sql stable security definer set search_path to 'public' as $$
   select case
     when is_org_owner(_org) and _school is null then array['principal','vice_principal','dept_head','supervisor','student_affairs','teacher','counselor','nurse','security',
-      'tpl:مسؤول صيانة مدارس','tpl:مسؤول صيانة باصات','tpl:مسؤول متابعة صيانة المدارس','tpl:مسؤول مشتريات','tpl:مسؤول متابعة صيانة الباصات','tpl:مسؤول حركة النقل بالمدرسة','tpl:مسؤول القبول والتسجيل',
+      'tpl:مسؤول صيانة مدارس','tpl:مسؤول صيانة باصات','tpl:مسؤول متابعة صيانة المدارس','tpl:مسؤول مشتريات','tpl:مسؤو�� متابعة صيانة الباصات','tpl:مسؤول حركة النقل بالمدرسة','tpl:مسؤول القبول والتسجيل',
       'tpl:مساعد إداري','tpl:مدير إدارة الموارد البشرية']
     when is_org_owner(_org) then array['principal','vice_principal','dept_head','supervisor','student_affairs','teacher','counselor','nurse','security',
       'tpl:مسؤول صيانة مدارس','tpl:مسؤول صيانة باصات','tpl:مسؤول متابعة صيانة المدارس','tpl:مسؤول مشتريات','tpl:مسؤول متابعة صيانة الباصات','tpl:مسؤول حركة النقل بالمدرسة','tpl:مسؤول القبول والتسجيل',
@@ -182,7 +182,7 @@ begin
   if pl->>'action' <> 'link_guardian' or (pl->>'user_id')::uuid <> _uid then raise exception 'تغيّر وضع الحساب؛ أعد المعاينة'; end if;
   if _base like 'tpl:%' then
     select id into tpl from perm_roles where org_id is null and archived_at is null and name = substr(_base,5) limit 1;
-    if tpl is null then raise exception 'قالب ا��صل��حيات غير موجود'; end if;
+    if tpl is null then raise exception 'قالب الصلاحيات غير موجود'; end if;
   end if;
   -- the guardian membership, guardian rows and children links stay as they are; only a staff membership is added
   insert into memberships(user_id, org_id, school_id, role, is_active)

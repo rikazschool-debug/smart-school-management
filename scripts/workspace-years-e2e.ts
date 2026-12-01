@@ -91,7 +91,7 @@ try {
   const students: Fixture["students"] = {};
   for (const [tag, name, school, year, section, uid] of [
     ["old", "طالب العام السابق", A, ay["old"], sections["A-old"], null],
-    ["current", "طالب العام الحالي", A, ay["current"], sections["A-current"], student.id],
+    ["current", "طالب العام الح��لي", A, ay["current"], sections["A-current"], student.id],
     ["sibling", "أخ منتظم", A, ay["current"], sections["A-current"], null],
     ["B", "طالب المدرسة ب", B, by["current"], sections["B-current"], null],
   ] as const) {

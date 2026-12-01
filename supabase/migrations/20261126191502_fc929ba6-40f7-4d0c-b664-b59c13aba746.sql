@@ -5,7 +5,7 @@ alter table public.au_channels enable row level security;
 create policy "channels readable" on public.au_channels for select to authenticated using (true);
 insert into public.au_channels values
  ('internal','إشعار داخلي في ركاز','ready','_notify (notifications)', null),
- ('whatsapp','واتساب عبر WATI','simulation','خدمة WATI القائمة (قوالب v3 المعتمدة)', 'الإرسال الحقيقي معطّل حتى الموافقة الصريحة؛ تُسج��ل الرسائل كمحاكاة'),
+ ('whatsapp','واتساب عبر WATI','simulation','خدمة WATI القائمة (قوالب v3 المعتمدة)', 'الإرسال الحقيقي معطّل حتى الموافقة الصريحة؛ تُسجّل الرسائل كمحاكاة'),
  ('email','البريد الإلكتروني','not_ready', null, 'لا توجد خدمة بريد مفعّلة في المنصة')
 on conflict (code) do update set label=excluded.label, readiness=excluded.readiness, service=excluded.service, note=excluded.note;
 

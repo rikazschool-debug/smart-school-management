@@ -555,7 +555,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 ## التواصل (تحديث Nov 10 2026)
 | الدور | مجموعة الفصل | محادثة جديدة | محادثات المعلم السابقة |
 |---|---|---|---|
-| الطالب | تبويب في فصله | إدارة مدرسته + المرشد الطلابي | قراءة فقط |
+| الطالب | تبويب في فصله | إدارة مدرسته + المرشد الطلا��ي | قراءة فقط |
 | ولي الأمر | تبويب في فصول أبنائه | إدارة مدرسة الابن المختار + المرشد الطلابي | قراءة فقط |
 | المعلم | فصوله المسندة | كما كان | يرسل |
 | المدير/المالك | يفتحها من الفصول ويديرها | كما كان | — |
@@ -654,7 +654,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 ## التوجيه الطلابي — البرامج والتقارير والتدقيق (2026-11-16، المرحلة 4)
 | الدور | البرامج والخطة السنوية | التقرير التشغيلي (بالأسماء) | التقرير الإحصائي | التصدير | سجل الاطلاع والتصدير |
 | --- | --- | --- | --- | --- | --- |
-| الموجّه / من مُنح إدارة التوجيه / المالك | إنشاء وتعديل وتنفيذ وإلغاء وإعادة فتح | نعم | نعم (أعداد كاملة) | التشغيلي بصلاحية تصدير صريحة؛ الإحصائي والخطة نعم | نعم |
+| الموجّه / من مُنح إدارة التوجيه / المالك | إنشاء وتعديل وتنفيذ وإلغاء وإعادة فتح | نعم | نعم (أعداد كاملة) | التشغيلي بصلاحية تصدير صريحة؛ الإحصائي وا��خطة نعم | نعم |
 | المدير / الوكيل | قراءة فقط | لا | نعم، والأعداد الأقل من 3 مخفية في المجال والنتيجة | الإحصائي والخطة (المدير) | لا |
 | المعلم، ولي الأمر، الطالب، مؤسسة أخرى | لا | لا | لا | لا | لا |
 
@@ -772,7 +772,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 
 2026-11-24 bridge acceptance clock: test fixtures align successful ADMS delivery to whole-second device timestamps. The millisecond activation cutoff remains strict; a record 50ms before it is retained locally and is not queued. No receiver, device authentication, raw-delivery or attendance-processing permission changes.
 
-### Student finance (sf_*) �� Nov 24 2026
+### Student finance (sf_*) — Nov 24 2026
 - Org owner: price/discount setup, obligations, overrides, reversals, view/collect/discount/transport/export.
 - Others: only via perm section `student_finance` actions view/collect/discount/transport/export (catalog entry not yet added — غير مكتملة). Guardians: read own verified children via sf_get/sf_children. Teachers/anon: denied (verified live).
 
@@ -874,7 +874,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 - تصحيح تحميل قواميس اللغة: إعداد حزم الواجهة واختبار إنتاج مصغر فقط؛ تبديل اللغة لا يغير السياق أو الأدوار أو RLS أو البيانات. تُعرض أسماء المدارس والأشخاص المسجلة كما هي، ولا تُترجم بيانات المستخدمين آليًا.
 - اختبار توقيت الجسر ثابت عبر حواف المللي ثانية؛ لا تغيير لصلاحية الاستقبال أو التفعيل أو حارس الحركات قبل حد الاعتماد. التعديل يخص بيانات الاختبار فقط.
 - فروق خدمة إشعارات الجوال الموجودة: وصف بصمات وصلاحيات قائمة فقط؛ المقارنة صارمة خارجها وتمنع أي تعارض لاحق مع ملفات التطبيق. دور push_worker في الاستعادة المعزولة هوية بلا تسجيل دخول أو كلمة مرور أو عضويات أو تجاوز RLS، وليس تعديلًا للدور الحقيقي. لا تغيير لصلاحيات MCP أو الخدمات.
-| العملية | الحدود |
+| العملية | الحدو�� |
 |---|---|
 | تنظيف مجموعات اختبار السحابة | سبعة مصادر ثابتة البصمة تخص السحابة فقط، خارج ترحيلات VPS؛ لا تنفيذ حذف في QA، ولا اختراع سجل سحابي مفقود |
 | اختيار سنة المقرر متعدد الشعب | خيارات المدرسة المقروءة بالصلاحيات الحالية فقط؛ لا اعتماد تلقائي لسنة قيد التجهيز، ولا تغيير لعام المدرسة الحالي |

@@ -18,7 +18,7 @@ begin
   if _kind='bus' then
     select * into b from mt_buses x where x.id=nullif(_data->>'bus_id','')::uuid and x.school_id=_school and x.active for update;
     if b.id is null then raise exception 'اختر باصًا من باصات الفرع'; end if;
-    if nullif(_data->>'odometer','') is not null and b.odometer is not null and (_data->>'odometer')::int < b.odometer then raise exception 'قراءة العداد أقل من آخر قراءة مسجلة (%)', b.odometer; end if;
+    if nullif(_data->>'odometer','') is not null and b.odometer is not null and (_data->>'odometer')::int < b.odometer then raise exception 'قراءة العداد أقل من آخر قراءة ��سجلة (%)', b.odometer; end if;
   else
     if length(trim(coalesce(_data->>'place',''))) < 2 then raise exception 'حدد المكان'; end if;
   end if;
