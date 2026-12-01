@@ -227,7 +227,7 @@ declare r record; b text := btrim(coalesce(_body,'')); nid uuid;
 begin
   select * into r from _pp_rec(_kind,_id);
   if r.org is null then raise exception 'السجل غير موجود'; end if;
-  if b = '' or length(b) > 2000 then raise exception 'نص الملاحظ�� مطلوب (حتى 2000 حرف)'; end if;
+  if b = '' or length(b) > 2000 then raise exception 'نص الملاحظة مطلوب (حتى 2000 حرف)'; end if;
   if _school is null then
     if not is_org_owner(r.org) then raise exception 'اختر المدرسة'; end if;
   elsif not (_school = any(r.schools)) or not (is_org_owner(r.org) or (perm_allows(_school,'people','notes_add') and r.uid is distinct from auth.uid())) then

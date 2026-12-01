@@ -36,7 +36,7 @@ create or replace function public._hr_rep_meta() returns jsonb language sql immu
  {"key":"R15","title":"الصرف المالي للمسيرات","sec":"hr_payroll","source":"مسيرات الرواتب","filters":["from","to"],"rule":"الاعتماد منفصل عن الصرف المؤكد"},
  {"key":"R16","title":"تغيير الورديات","sec":"hr_attendance","source":"إسناد الورديات","filters":["school","from","to"],"rule":"السريان والوردية والمدرسة"},
  {"key":"R17","title":"الحركة الإدارية (القرارات)","sec":"hr_money","source":"القرارات المالية والإدارية","filters":["school","status"],"rule":"لمن يملك صلاحية القرارات فقط"},
- {"key":"R18","title":"العمل الإضافي","sec":"hr_money","source":"قرارات العمل الإضافي","filters":["school","status"],"rule":"الساعات المعتمدة ومبلغها"},
+ {"key":"R18","title":"العمل الإ��افي","sec":"hr_money","source":"قرارات العمل الإضافي","filters":["school","status"],"rule":"الساعات المعتمدة ومبلغها"},
  {"key":"R19","title":"الاستحقاقات والاستقطاعات","sec":"hr_money","source":"القرارات المالية","filters":["school","status"],"rule":"المصدر والاعتماد"},
  {"key":"R20","title":"حركة الرواتب الشهرية","sec":"hr_payroll","source":"مسيرات الرواتب","filters":["from","to"],"rule":"نسخة وفترة"},
  {"key":"R21","title":"مفردات الراتب","sec":"hr_payroll","source":"بنود قسائم المسير","filters":["month"],"rule":"الموظف يرى قسيمته من خدماتي؛ لا إرسال خارجي"},
@@ -153,7 +153,7 @@ begin
   when 'R22' then
     cols := '["الشهر","المدرسة","عدد الموظفين","الإجمالي","الاستقطاعات","الصافي"]';
     select coalesce(jsonb_agg(jsonb_build_array(m,s,n,g,dd,nt) order by m desc, s),'[]'), jsonb_build_object('gross',coalesce(sum(g),0),'deductions',coalesce(sum(dd),0),'net',coalesce(sum(nt),0)) into rows, tot from (
-      select to_char(r.month,'YYYY-MM') m, coalesce((select name from schools where id=_hr_emp_school(l.employee_id)),'���') s, count(*) n, sum(l.gross) g, sum(l.deductions) dd, sum(l.net) nt
+      select to_char(r.month,'YYYY-MM') m, coalesce((select name from schools where id=_hr_emp_school(l.employee_id)),'—') s, count(*) n, sum(l.gross) g, sum(l.deductions) dd, sum(l.net) nt
       from hr_pay_runs r join hr_pay_lines l on l.run_id=r.id where r.org_id=_org and r.status='approved' and l.status='included'
         and (fr is null or r.month >= date_trunc('month',fr)::date) and (t is null or r.month <= t) group by 1,2) z;
     note := 'مجاميع فقط دون تفصيل فردي.';

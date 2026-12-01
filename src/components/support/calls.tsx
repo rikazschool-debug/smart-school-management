@@ -451,7 +451,7 @@ let dialerWin: Window | null = null;
 export function openDialer(url?: string | null): boolean {
   if (dialerWin && !dialerWin.closed) { dialerWin.focus(); return true; }
   const w = 380, h = 720, left = Math.max(0, window.screenX + window.outerWidth - w - 40), top = Math.max(0, window.screenY + 80);
-  // named target ����� the browser reuses the same window even after a page reload; no reload when it already exists
+  // named target ��� the browser reuses the same window even after a page reload; no reload when it already exists
   dialerWin = window.open(url || DIALER, "rikaz-maqsam-dialer", `popup=yes,width=${w},height=${h},left=${left},top=${top}`);
   return !!dialerWin;
 }

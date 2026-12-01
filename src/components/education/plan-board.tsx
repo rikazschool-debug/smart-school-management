@@ -18,7 +18,7 @@ type Opt = { id: string; name: string; stage_id?: string; grade_id?: string; sec
 type Opts = { stages: Opt[]; grades: Opt[]; sections: Opt[]; courses: Opt[]; teachers: Opt[] };
 const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Riyadh", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 
-const progress = (r: EduRecord) => r.goals.length ? tr("ws25.edu.plan_board.1", { p0: r.goals_done ?? 0, length: r.goals.length, p2: r.mastered ?? 0, length_: r.goals.length }) : "���";
+const progress = (r: EduRecord) => r.goals.length ? tr("ws25.edu.plan_board.1", { p0: r.goals_done ?? 0, length: r.goals.length, p2: r.mastered ?? 0, length_: r.goals.length }) : "—";
 const cells = (kind: EduKind, r: EduRecord) => [r.person, r.title, r.course ? `${r.course}${r.section_label ? ` (${r.section_label})` : ""}` : "", r.skill || (EDU_CATEGORIES[kind][r.category] ?? ""), r.responsible || r.owner_name || "", PLAN_STATUS[r.status] ?? r.status, r.next_date ?? "", progress(r), r.last_session ?? tr("ws25.edu.plan_board.2")];
 
 /** Remedial/teacher plan dashboard: tabs, filters, clickable counters and a follow-up table. */

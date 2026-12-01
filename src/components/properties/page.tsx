@@ -139,7 +139,7 @@ function FormBody({ org, init, onClose }: { org: string; init: Prop | null; onCl
       <Field label="قيمة الإيجار (ر.س)"><Input type="number" min="0" step="0.01" value={f["rent_amount"]} onChange={set("rent_amount")} /></Field>
       <Field label="دورة السداد"><select className={selectCls()} value={f["rent_period"]} onChange={set("rent_period")}>{Object.entries(PERIOD).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></Field>
     </fieldset>}
-    <Field label="ملاحظ��ت"><textarea className="min-h-20 rounded-md border border-input bg-background p-2 text-sm" value={f["notes"]} onChange={set("notes")} /></Field>
+    <Field label="ملاحظات"><textarea className="min-h-20 rounded-md border border-input bg-background p-2 text-sm" value={f["notes"]} onChange={set("notes")} /></Field>
     {err && <p className="text-sm text-destructive">{err}</p>}
     <div className="flex gap-2"><Button type="submit" disabled={!!err || save.isPending}>{save.isPending ? "جارٍ الحفظ…" : "حفظ"}</Button><Button type="button" variant="outline" onClick={onClose}>إلغاء</Button></div>
   </form>;

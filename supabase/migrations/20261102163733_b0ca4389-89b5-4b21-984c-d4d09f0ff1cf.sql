@@ -450,7 +450,7 @@ $$;
 create or replace function public.adm_daily_reminders() returns jsonb language plpgsql security definer set search_path=public as $$
 declare tmr date := school_today() + 1; n int := 0; r record; begin
   for r in select t.* from adm_tasks t where t.due_date=tmr and t.status in ('new','in_progress','returned') loop
-    perform _notify(r.assignee, r.school_id, 'admin', 'ت��كير: تكليف مس��حق غدًا', r.title, '/app/admin/tasks/' || r.id, 'adm:rem:task:' || r.id || ':' || tmr); n := n + 1;
+    perform _notify(r.assignee, r.school_id, 'admin', 'ت��كير: تكليف مستحق غدًا', r.title, '/app/admin/tasks/' || r.id, 'adm:rem:task:' || r.id || ':' || tmr); n := n + 1;
   end loop;
   for r in select a.*, po.name pn from adm_duty_assignments a join adm_duty_posts po on po.id=a.post_id join adm_duty_rosters ro on ro.id=a.roster_id
       where a.date=tmr and a.status='assigned' and ro.status='published' loop
