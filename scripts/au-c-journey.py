@@ -35,7 +35,7 @@ async def main():
         await p.get_by_text("خالد مسؤول النقل").first.click(); await p.wait_for_timeout(2500)
         t = await p.locator("main").inner_text()
         check("bus responsible saved and shown", "خالد مسؤول النقل" in t, t[:400])
-        await p.get_by_text("مسؤول المركبة").first.scroll_into_view_if_needed(); await p.screenshot(path=f"{D}/4_bus_saved.png")
+        await p.get_by_text("مسؤول الم��كبة").first.scroll_into_view_if_needed(); await p.screenshot(path=f"{D}/4_bus_saved.png")
         # school responsibilities
         await p.goto("http://localhost:8080/app/schools", wait_until="domcontentloaded"); await p.wait_for_timeout(6000)
         await p.get_by_role("button", name="المسؤوليات").first.click(); await p.wait_for_timeout(2500)

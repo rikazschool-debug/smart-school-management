@@ -19,7 +19,7 @@ begin
   if nullif(_p->>'passport_issue','') is not null and nullif(_p->>'passport_expiry','') is not null
      and coalesce(_p->>'passport_issue_cal','') = coalesce(_p->>'passport_expiry_cal','') and (_p->>'passport_expiry') < (_p->>'passport_issue') then
     raise exception 'تاريخ انتهاء الجواز يسبق تاريخ إصداره'; end if;
-  if nullif(_p->>'has_licence','') is not null and _p->>'has_licence' <> 'yes' then raise exception 'قيمة رخصة القيادة غير صحيحة'; end if;
+  if nullif(_p->>'has_licence','') is not null and _p->>'has_licence' <> 'yes' then raise exception 'قيمة رخصة القي��دة غير صحيحة'; end if;
   if _p ? 'has_licence' and nullif(_p->>'has_licence','') is null and (nullif(_p->>'licence_type','') is not null or nullif(_p->>'licence_expiry','') is not null) then
     raise exception 'حدد «لديه رخصة قيادة» قبل إدخال بيانات الرخصة'; end if;
   select * into p from hr_employee_profile where employee_id=e.id for update;$n$);

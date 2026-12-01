@@ -61,7 +61,7 @@ CREATE OR REPLACE FUNCTION private.edu_measure_add(_id uuid, _p jsonb) RETURNS u
 DECLARE r edu_records; g int:=nullif(_p->>'goal_index','')::int; ph text:=_p->>'phase'; sc text:=_p->>'scale'; s numeric; t numeric; smp int:=nullif(_p->>'sample','')::int; d date:=coalesce(nullif(_p->>'measured_on','')::date,school_today()); mid uuid; BEGIN
  r:=private._edu_plan_lock(_id,CASE WHEN ph='pre' THEN ARRAY['ready','active','review'] ELSE ARRAY['active','review'] END);
  IF ph NOT IN ('pre','formative','post') THEN RAISE EXCEPTION 'نوع القياس غير صالح'; END IF;
- IF g IS NOT NULL AND (g<0 OR g>=jsonb_array_length(r.goals)) THEN RAISE EXCEPTION 'هدف غير صالح'; END IF;
+ IF g IS NOT NULL AND (g<0 OR g>=jsonb_array_length(r.goals)) THEN RAISE EXCEPTION 'ه��ف غير صالح'; END IF;
  IF d>school_today() THEN RAISE EXCEPTION 'لا يُسجل قياس بتاريخ مستقبلي'; END IF;
  IF length(trim(coalesce(_p->>'tool',''))) NOT BETWEEN 2 AND 300 THEN RAISE EXCEPTION 'حدد أداة القياس'; END IF;
  IF smp IS NOT NULL AND smp<1 THEN RAISE EXCEPTION 'حجم العينة غير صالح'; END IF;

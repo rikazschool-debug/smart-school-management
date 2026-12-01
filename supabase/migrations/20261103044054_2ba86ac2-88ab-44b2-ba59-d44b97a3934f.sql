@@ -99,7 +99,7 @@ declare s record; mid uuid; was boolean; org uuid; begin
   update memberships set is_active=false where id=mid;
   update students set user_id=null where id=_student;
   insert into access_audit(org_id, school_id, actor, action, target_user, target_membership, after, reason)
-  values (org, s.school_id, _actor, 'student_password_issued', _uid, mid, jsonb_build_object('student', _student), 'كلمة مرور أولية مؤقتة — يلزم تغييرها قبل الوصول');
+  values (org, s.school_id, _actor, 'student_password_issued', _uid, mid, jsonb_build_object('student', _student), 'كلمة مرور أولية مؤقتة — ي��زم تغييرها قبل الوصول');
 end $$;
 revoke execute on function public._stage_student_password(uuid,uuid,uuid) from public, anon, authenticated;
 grant execute on function public._stage_student_password(uuid,uuid,uuid) to service_role;

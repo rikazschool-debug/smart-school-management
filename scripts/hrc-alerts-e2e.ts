@@ -99,7 +99,7 @@ try {
   check("cancelled renewal: original alerts resume", (await notes(drafter)).length === before + 1, await notes(drafter));
 
   // separation of duties: owner cannot approve own draft; waiting-for-approver signal
-  const E2 = (await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "موظف ثان", school_id: B } })).data;
+  const E2 = (await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "موظ�� ثان", school_id: B } })).data;
   const oc = (await owner.c.rpc("hr_contract_save", { _org: org, _id: null, _p: { ...p, employee_id: E2, school_id: B } })).data;
   const oi = await owner.c.rpc("hr_contract_issue", { _id: oc, _version: 1 });
   check("owner cannot issue a draft they prepared", String(oi.error?.message ?? "").includes("مراجع آخر"), oi.error);
