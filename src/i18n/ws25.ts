@@ -669,7 +669,7 @@ export const ar: Record<string, string> = {
   "ws25.edu.plan_detail.21": "سُجل التراجع",
   "ws25.edu.plan_detail.22": "مصدر الاحتياج",
   "ws25.edu.plan_detail.23": "الزيارة المرتبطة",
-  "ws25.edu.plan_detail.24": "زيارة مرتبطة غير متاحة لك",
+  "ws25.edu.plan_detail.24": "زيارة مرتبطة غير م��احة لك",
   "ws25.edu.plan_detail.25": "نقاط القوة",
   "ws25.edu.plan_detail.26": "فرصة التحسين",
   "ws25.edu.plan_detail.27": "الاحتياج",

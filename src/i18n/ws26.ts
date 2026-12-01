@@ -255,7 +255,7 @@ const ar: Dict = {
   "ws26.homework_new.236": "تعديل مسودة الاختبار",
   "ws26.homework_new.237": "تعديل مسودة الواجب",
   "ws26.homework_new.238": "اختبار جديد",
-  "ws26.homework_new.239": "واجب أو اختبار جديد",
+  "ws26.homework_new.239": "واجب أو اختبار جدي��",
   "ws26.homework_new.240": "الأوقات بتوقيت المدرسة (الرياض).",
   "ws26.homework_new.241": "معاينة كما يراها الطالب",
   "ws26.homework_new.242": "بلا عنوان",

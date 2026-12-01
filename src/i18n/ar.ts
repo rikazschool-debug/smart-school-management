@@ -32,7 +32,7 @@ export const ar: Dict = {
   "error.title": "تعذر تحميل الصفحة",
   "error.desc": "حدث خطأ. حاول التحديث أو العودة للرئيسية.",
 
-  "profile.title": "الملف الشخصي",
+  "profile.title": "المل�� الشخصي",
   "profile.desc": "بياناتك كما سجلتها المدرسة. لتصحيح أي بيان تواصل مع إدارة المدرسة.",
   "profile.noAccount": "لا يوجد حساب نشط",
   "profile.photoAlt": "الصورة الشخصية",

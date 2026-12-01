@@ -27,7 +27,7 @@ import { AssigneePicker, type Assignee } from "@/components/support/assignee-pic
 type Row = any;
 const STATE: Record<string, string> = { get initiated() { return tr("ws24.calls.644"); }, get in_progress() { return tr("ws24.calls.645"); }, get completed() { return tr("ws24.calls.646"); }, get busy() { return tr("ws24.calls.647"); }, get no_answer() { return tr("ws24.calls.648"); }, get canceled() { return tr("ws24.calls.649"); }, get failed() { return tr("ws24.calls.650"); },
   get aborted() { return tr("ws24.calls.651"); }, get blocked() { return tr("ws24.calls.652"); }, get serviced() { return tr("ws24.calls.653"); }, get abandoned() { return tr("ws24.calls.654"); }, get dropped() { return tr("ws24.calls.655"); }, get out_of_hours() { return tr("ws24.calls.656"); } };
-const OUTCOMES = ["تم الحل في المكالمة", "يحتاج متابعة", "طلب معاودة الاتصال", "لم يُرد", "رقم خاطئ", "تحويل إلى قسم آخر"];
+const OUTCOMES = ["تم الحل في المكالمة", "يحتاج مت��بعة", "طلب معاودة الاتصال", "لم يُرد", "رقم خاطئ", "تحويل إلى قسم آخر"];
 const dur = (s: number) => `${Math.floor((s ?? 0) / 60)}:${String((s ?? 0) % 60).padStart(2, "0")}`;
 const rpc = async (fn: string, args: Record<string, unknown>) => { const { data, error } = await db.rpc(fn, args); if (error) throw error; return data; };
 

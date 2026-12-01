@@ -40,7 +40,7 @@ async def main():
         await p.get_by_role("button", name="الأعضاء", exact=True).click(); await p.wait_for_timeout(1500)
         check("added staff appears with «إضافة يدوية»", await p.locator("aside li", has_text=name).get_by_text("إضافة يدوية").count() > 0)
         g1row = p.locator("aside li", has_text="ولي ابنين").first
-        await g1row.get_by_role("button", name="إزالة").click(); await reason(p, "طلب ولي الأمر")
+        await g1row.get_by_role("button", name="إزالة").click(); await reason(p, "طلب ولي ال��مر")
         try: await p.get_by_text("أزالهم المدير").wait_for(timeout=10000); seen = True
         except Exception: seen = False
         check("removed member listed under «أزالهم المدير»", seen)
