@@ -253,7 +253,7 @@ declare x sv5_mastery; src sv5_mastery; nid uuid; begin
    case when src.id is null then 1 else (select max(version)+1 from sv5_mastery where id=coalesce(src.version_of,src.id) or version_of=coalesce(src.version_of,src.id)) end, coalesce(src.version_of,src.id),auth.uid(),auth.uid()) returning id into nid;
   perform private._sv_ev(_org,null,'sv5_mastery',nid,'create',null); return nid; end if;
  select * into x from sv5_mastery where id=_id and org_id=_org for update; if x.id is null or x.status<>'draft' then raise exception 'المستويات المنشورة لا تُعدّل؛ أنشئ إصدارًا جديدًا'; end if;
- if x.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء'; end if;
+ if x.rev is distinct from _rev then raise exception 'تغيّ��ت النسخة؛ لم يُحفظ شيء'; end if;
  update sv5_mastery set title=trim(_title),levels=(select jsonb_agg(jsonb_build_object('label',trim(e->>'label'),'min_pct',(e->>'min_pct')::numeric) order by (e->>'min_pct')::numeric desc) from jsonb_array_elements(_levels) e),note=nullif(trim(_note),''),updated_by=auth.uid(),rev=rev+1 where id=x.id;
  perform private._sv_ev(_org,null,'sv5_mastery',x.id,'save',null); return x.id; end $$;
 create or replace function private.sv5_mastery_publish(_id uuid, _rev int) returns void language plpgsql security definer set search_path=public as $$

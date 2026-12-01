@@ -67,7 +67,7 @@ async def main():
         u2 = await new_req(t2, "طلب صيانة رحلة"); await t2.locator("input[type=text], textarea").first.fill("طلب ثانٍ"); await t2.get_by_role("button", name="تقديم الطلب").click(); await seen(t2, "قُدّم الطلب")
         await t1.goto(u2); await t1.wait_for_timeout(2500); await t1.get_by_role("button", name="رفض").click(); await reason(t1, "خارج الاختصاص")
         chk("R6c separate request rejected with reason", await seen(t1, "حُدّث الطلب"))
-        u3 = await new_req(t2, "طلب صيانة رحلة"); await t2.locator("input[type=text], textarea").first.fill("طلب ثالث"); await t2.get_by_role("button", name="تقديم الطلب").click(); await seen(t2, "قُدّم الطلب")
+        u3 = await new_req(t2, "طل�� صيانة رحلة"); await t2.locator("input[type=text], textarea").first.fill("طلب ثالث"); await t2.get_by_role("button", name="تقديم الطلب").click(); await seen(t2, "قُدّم الطلب")
         await pr.goto(u3); await pr.wait_for_timeout(2500); await pr.select_option("#re", value=F["users"]["vp"]["id"]); await pr.get_by_role("button", name="تحويل").click(); await reason(pr, "إعادة توزيع")
         chk("R7a principal reassigns", await seen(pr, "حُوّل الطلب"))
         vp = await login(br, "vp"); await vp.goto(u3); await vp.wait_for_timeout(2500); chk("R7b new handler can act", await vp.get_by_role("button", name="بدء المعالجة").count() > 0)

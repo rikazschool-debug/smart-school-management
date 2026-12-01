@@ -450,7 +450,7 @@ async function caps(sb: unknown, conv: string) {
 async function begin(sb: unknown, a: { conv: string; kind: "template" | "bot"; ref: string; label: string; params: unknown; key: string }) {
   const r = await (sb as { rpc: (f: never, a: never) => PromiseLike<{ data: unknown; error: { message?: string } | null }> })
     .rpc("wa_act_begin" as never, { _conv: a.conv, _kind: a.kind, _ref: a.ref, _label: a.label, _params: a.params, _key: a.key } as never);
-  if (r.error) throw new Error(r.error.message ?? "غير مصرح");
+  if (r.error) throw new Error(r.error.message ?? "غ��ر مصرح");
   return r.data as { id: string; repeat: boolean; status: string; error?: string };
 }
 /** Non-owners: re-read the WATI assignment first so a chat transferred away cannot be acted on. */

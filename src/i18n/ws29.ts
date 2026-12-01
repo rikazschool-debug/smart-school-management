@@ -286,7 +286,7 @@ const en: Dict = {
   "طُلب الإذن": "Permission requested",
   "طلب مشاركة الشاشة": "Request screen sharing",
   "مشاركة الشاشة غير مدعومة في متصفح هذا الجهاز؛ يمكنك الاستماع والمشاهدة.": "Screen sharing is not supported in this device's browser; you can listen and watch.",
-  "المشاركون": "Participants",
+  "ال��شاركون": "Participants",
   "مغادرة": "Leave",
   "إنهاء الاجتماع للجميع؟ ستُغلق الاتصالات لكل المشاركين.": "End the meeting for everyone? Connections will close for all participants.",
   "أنهيت الاجتماع للجميع.": "You ended the meeting for everyone.",
