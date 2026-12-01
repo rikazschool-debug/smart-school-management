@@ -14,7 +14,7 @@ create or replace function public._hr_prof_json(_emp uuid, _sens boolean) return
     (to_jsonb(p) - 'org_id' - 'updated_by' - 'employee_id' - 'passport_no' - 'iban' - 'mid_iban' - 'mid_bank' - 'mid_name' - 'mid_id' - 'sponsor_name' - 'sponsor_no')
     || case when _sens then jsonb_build_object('passport_no',p.passport_no,'iban',p.iban,'mid_iban',p.mid_iban,'mid_bank',p.mid_bank,'mid_name',p.mid_name,'mid_id',p.mid_id,'sponsor_name',p.sponsor_name,'sponsor_no',p.sponsor_no)
        else jsonb_build_object('passport_no',case when p.passport_no is null then null else '••••'||right(p.passport_no,2) end,
-                               'iban',case when p.iban is null then null else '••••'||right(p.iban,4) end) end
+                               'iban',case when p.iban is null then null else '��•••'||right(p.iban,4) end) end
     || jsonb_build_object('sensitive',_sens) end
   from (select 1) x left join hr_employee_profile p on p.employee_id=_emp $$;
 revoke all on function public._hr_prof_json(uuid,boolean) from public, anon, authenticated;

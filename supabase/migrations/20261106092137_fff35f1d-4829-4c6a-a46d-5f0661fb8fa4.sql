@@ -107,7 +107,7 @@ begin
   if k = 'early_exit' then
     if tf is null then raise exception 'حدد ساعة الخروج'; end if; tt := null;
   elsif k in ('late_arrival','out_return') then
-    if tf is null or tt is null then raise exception 'حدد وقت البداية والنهاية'; end if;
+    if tf is null or tt is null then raise exception 'حدد وقت الب��اية والنهاية'; end if;
     if tt <= tf then raise exception 'وقت النهاية يجب أن يكون بعد البداية في اليوم نفسه'; end if;
   elsif k = 'mission' then
     if tf is null or tt is null or nullif(_p->>'date_to','') is null then raise exception 'حدد تاريخ ووقت البداية والنهاية'; end if;
@@ -289,7 +289,7 @@ begin
     if e.id is not null then sn := coalesce((select name from schools where id=_hr_emp_school(e.id)),'بلا مدرسة'); end if;
     if _kind='leave' then
       select id into ty from hr_leave_types where org_id=_org and is_active and btrim(name)=btrim(coalesce(x->>'type',''));
-      if ty is null then errs := errs || 'نوع الإجازة غير معروف'; end if;
+      if ty is null then errs := errs || 'نوع الإج��زة غير معروف'; end if;
       begin yr := nullif(x->>'year','')::int; exception when others then yr := null; end;
       if yr is null or yr < 2000 or yr > extract(year from _hr_today())::int + 1 then errs := errs || 'السنة غير صحيحة'; end if;
       begin dy := round(nullif(x->>'days','')::numeric,2); exception when others then dy := null; end;

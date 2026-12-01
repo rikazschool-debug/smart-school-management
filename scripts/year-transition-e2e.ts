@@ -32,7 +32,7 @@ try {
   await owner.c.rpc("school_year_approve" as never, { _school: A, _year: Y1 } as never);
   const term = async (y: string) => (await admin.from("terms").select("id").eq("year_id", y).limit(1).single()).data!.id;
   const st = (await owner.c.from("stages").insert({ school_id: A, name: "المتوسطة" }).select("id").single()).data!.id;
-  const g1 = (await owner.c.from("grades").insert({ school_id: A, stage_id: st, name: "��ول", sort_order: 1 }).select("id").single()).data!.id;
+  const g1 = (await owner.c.from("grades").insert({ school_id: A, stage_id: st, name: "أول", sort_order: 1 }).select("id").single()).data!.id;
   const g2 = (await owner.c.from("grades").insert({ school_id: A, stage_id: st, name: "ثاني", sort_order: 2 }).select("id").single()).data!.id;
   const s1 = (await owner.c.from("sections").insert({ school_id: A, year_id: Y1, term_id: await term(Y1), grade_id: g1, name: "أ", capacity: 30 }).select("id").single()).data!.id;
   const s2 = (await owner.c.from("sections").insert({ school_id: A, year_id: Y2, term_id: await term(Y2), grade_id: g2, name: "أ", capacity: 30 }).select("id").single()).data!.id;

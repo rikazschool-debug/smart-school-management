@@ -27,7 +27,7 @@ function mount(single: boolean) {
 it.each([true, false])("sends branch academic filters and the employee-number search for task picker (single=%s)", async (single) => {
   rpc.mockImplementation(async (_method, args) => ({ data: args._facets ? facets : [], error: null }));
   const { group, label } = mount(single);
-  await group.findByRole("option", { name: "الابتدائية" });
+  await group.findByRole("option", { name: "��لابتدائية" });
   fireEvent.change(group.getByRole("combobox", { name: "الفئة" }), { target: { value: "teacher" } });
   fireEvent.change(group.getByRole("combobox", { name: "القسم التعليمي" }), { target: { value: "science" } });
   fireEvent.change(group.getByRole("combobox", { name: "المرحلة التعليمية" }), { target: { value: "primary" } });

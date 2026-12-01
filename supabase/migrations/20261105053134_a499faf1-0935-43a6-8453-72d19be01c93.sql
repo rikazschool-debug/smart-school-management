@@ -511,7 +511,7 @@ begin
   if not section_enabled(r.org_id,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
   if e.user_id = auth.uid() then raise exception 'لا يبت الموظف في طلب إجازته'; end if;
   if r.status = 'pending_manager' then
-    if r.manager_emp is null or (select user_id from hr_employees where id=r.manager_emp) is distinct from auth.uid() then raise exception 'غير موجود أو غير مصرح'; end if;
+    if r.manager_emp is null or (select user_id from hr_employees where id=r.manager_emp) is distinct from auth.uid() then raise exception 'غير موجود أو غير مصر��'; end if;
   elsif r.status = 'pending_hr' then
     if not _hr_lv_ok(r.employee_id,'approve') then raise exception 'غير موجود أو غير مصرح'; end if;
     if r.manager_by = auth.uid() then raise exception 'اعتمدتَ الطلب مديرًا مباشرًا؛ يلزم معتمد آخر من الموارد البشرية'; end if;
