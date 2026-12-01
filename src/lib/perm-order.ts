@@ -18,7 +18,7 @@ export const PERM_GROUPS: { key: string; label: string; sections: string[] }[] =
   { key: "g_account", label: "الحساب", sections: ["bt_my_employment", "personal_info"] },
   { key: "g_support", label: "التنبيهات والدعم", sections: ["support", "customer_service", "cs_comm", "wa_inbox", "calls"] },
 ];
-const OTHER = { key: "g_other", label: "أ��سام أخرى" };
+const OTHER = { key: "g_other", label: "أقسام أخرى" };
 
 /** Regroup a server catalog in menu order; unknown new sections are never dropped (they go to «أقسام أخرى»). */
 export function menuOrderedCatalog(c: PermCatalog): PermCatalog {

@@ -922,7 +922,7 @@ declare i evt_items; en text; ep text; ma boolean; mn text; begin
   if i.id is null or i.kind <> 'trip' or not _evt_guardian_of(_student, auth.uid()) or not exists(select 1 from _evt_targets(_item) t where t.student_id=_student) then
     raise exception 'الرحلة غير متاحة لهذا الابن' using errcode='42501'; end if;
   if i.status <> 'published' or not i.consent_required then raise exception 'الرحلة لا تستقبل الردود الآن'; end if;
-  if i.consent_deadline is not null and now() > i.consent_deadline then raise exception 'انتهى موعد ��لرد'; end if;
+  if i.consent_deadline is not null and now() > i.consent_deadline then raise exception 'انتهى موعد الرد'; end if;
   if _decision not in ('approved','declined') then raise exception 'اختر موافقة أو رفض'; end if;
   en := _evt_clean(_p->>'emergency_name', 120, 'اسم جهة الطوارئ'); ep := _evt_phone(_p->>'emergency_phone');
   ma := coalesce(_p->>'medical_ack','false') = 'true'; mn := _evt_clean(_p->>'medical_note', 1000, 'الملاحظات الصحية');
@@ -1075,7 +1075,7 @@ declare a evt_applications; i evt_items; chk jsonb; b jsonb; begin
   b := chk->'bind';
   begin
     update evt_applications set answers=chk->'answers', participant_name=coalesce(b->>'name', participant_name), phone=coalesce(b->>'phone', phone), email=b->>'email',
-      birth_date=(b->>'birth_date')::date, guardian_name=b->>'guardian_name', status='review', applicant_message='استلمنا البيانات المستكملة وطلبك قيد المراجعة.', rev=rev+1, updated_at=now()
+      birth_date=(b->>'birth_date')::date, guardian_name=b->>'guardian_name', status='review', applicant_message='استلمنا البيانات المستكملة وطلبك قيد ال��راجعة.', rev=rev+1, updated_at=now()
     where id=a.id returning * into a;
   exception when unique_violation then return jsonb_build_object('error', 'duplicate'); end;
   insert into evt_log(item_id, app_id, action, details) values (i.id, a.id, 'complete_info', '{}');

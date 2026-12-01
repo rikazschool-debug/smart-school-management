@@ -117,7 +117,7 @@ try {
   const M1n = nm.find((m: any) => m.employee === "موظفة أولى" && m.kind === "employee").id;
   check("end needs reason", has(await ins.c.rpc("hr_in_member_end", { _id: M1n, _date: day(30), _reason: "" }), "سبب"));
   const ended = (await ins.c.rpc("hr_in_member_end", { _id: M1n, _date: day(30), _reason: "انتهاء الخدمة" })).data; check("ending employee ends dependents too", ended === 2, ended);
-  check("ended coverage cannot end again", has(await ins.c.rpc("hr_in_member_end", { _id: M1n, _date: day(31), _reason: "مرة أخرى" }), "منتهية"));
+  check("ended coverage cannot end again", has(await ins.c.rpc("hr_in_member_end", { _id: M1n, _date: day(31), _reason: "مرة أخرى" }), "منته��ة"));
   check("coverage rows cannot be deleted", !!(await admin.from("hr_in_members").delete().eq("id", M1n)).error || (await admin.from("hr_in_members").select("id").eq("id", M1n)).data!.length === 1);
   const money = (await admin.from("hr_decisions").select("id").eq("org_id", org)).data!; check("no payroll decision created", money.length === 0);
   const ev = (await admin.from("hr_events").select("entity, action").eq("org_id", org)).data!.map((x: any) => x.entity + ":" + x.action);

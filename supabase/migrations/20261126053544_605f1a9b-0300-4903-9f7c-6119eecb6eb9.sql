@@ -499,7 +499,7 @@ insert into public.au_variables(event_code,key,label,type,options,source) values
  ('fin.collection.low','paid_amount','المسدد','number',null,'sf_allocations.amount'),('fin.collection.low','school','المدرسة','uuid',null,'schools.id'),
  ('hr.attendance.absent','status','الحالة','status',array['absent','late'],'hr_att_days.status'),('hr.attendance.absent','late_min','دقائق التأخر','number',null,'hr_att_days.late_min'),
  ('hr.attendance.absent','school','المدرسة','uuid',null,'hr_att_days.school_id'),
- ('hr.leave.pending_long','days_pending','أيام الانتظار','number',null,'requested_at'),('hr.leave.pending_long','status','مرحلة الاعتماد','status',array['pending_manager','pending_hr'],'hr_leave_requests.status'),
+ ('hr.leave.pending_long','days_pending','أيام الان��ظار','number',null,'requested_at'),('hr.leave.pending_long','status','مرحلة الاعتماد','status',array['pending_manager','pending_hr'],'hr_leave_requests.status'),
  ('hr.leave.pending_long','days','مدة الإجازة (أيام)','number',null,'hr_leave_requests.days'),('hr.leave.pending_long','start','تاريخ البداية','date',null,'hr_leave_requests.start_date'),
  ('edu.remedial.late','days_late','أيام التأخر','number',null,'school_today() - end_date'),('edu.remedial.late','status','الحالة','status',array['planned','in_progress'],'edu_programs.status'),
  ('edu.remedial.late','kind','نوع الخطة','text',null,'edu_programs.kind'),('edu.remedial.late','school','المدرسة','uuid',null,'edu_programs.school_id'),

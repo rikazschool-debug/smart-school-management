@@ -102,7 +102,7 @@ begin
   if a.status <> 'draft' then raise exception 'الكشف معتمد مسبقًا'; end if;
   if a.date <> school_today() then raise exception 'انتهى يوم الرصد'; end if;
   w := public._la_writer(a);
-  if w is null then raise exception 'لست معلم الحصة الأولى لهذه الشعبة'; end if;
+  if w is null then raise exception 'لست معلم ال��صة الأولى لهذه الشعبة'; end if;
   if a.rev <> _rev then raise exception 'تغيّر الكشف من جلسة أخرى، أعد التحميل'; end if;
   update lesson_attendance set status='approved', approved_by=auth.uid(), approved_at=now(), rev=rev+1, updated_at=now() where id=_id;
   insert into lesson_attendance_events(session_id, action, actor, reason, changes)

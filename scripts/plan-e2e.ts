@@ -142,7 +142,7 @@ async function main() {
   check("other teacher cannot upload into the evidence path", !!(await t2.c.storage.from("rikaz-files").upload(path0.replace(/[^/]+$/, crypto.randomUUID()), png, { contentType: "image/png" })).error);
   check("non image/PDF refused", !!(await t1.c.rpc("edu_evidence_add", { _id: p2, _p: { kind: "upload", title: "ملف", files: [{ name: "x.exe", mime: "application/x-msdownload", size: 10 }] } })).error);
   check("link to an item outside the course refused", !!(await t1.c.rpc("edu_evidence_add", { _id: p2, _p: { kind: "link", title: "واجب", link_type: "homework", link_id: crypto.randomUUID() } })).error);
-  check("evidence on a draft refused", !!(await t1.c.rpc("edu_evidence_add", { _id: d2, _p: { kind: "upload", title: "��رقة", files: [{ name: "p.png", mime: "image/png", size: 10 }] } })).error);
+  check("evidence on a draft refused", !!(await t1.c.rpc("edu_evidence_add", { _id: d2, _p: { kind: "upload", title: "ورقة", files: [{ name: "p.png", mime: "image/png", size: 10 }] } })).error);
   const c4 = must(await t1.c.rpc("edu_detail", { _id: p2 }), "c4") as any;
   check("evidence pages kept in order with goal link", c4.evidence[0]?.files.map((f: any) => f.name).join() === "p1.png,p2.png" && c4.evidence[0].goal_index === 0, c4.evidence);
   check("guardian detail lists no unshared evidence", (must(await g1.c.rpc("edu_detail", { _id: p2 }), "g4") as any).evidence.length === 0);

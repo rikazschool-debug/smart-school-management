@@ -101,7 +101,7 @@ export function MultiSectionAssign({ schoolId, canCreateCourses, canApprove = fa
       <Dialog open={open} onOpenChange={(o) => !busy && setOpen(o)}>
         <DialogContent dir="rtl" className="max-h-[90dvh] max-w-2xl overflow-y-auto">
           <DialogHeader><DialogTitle>{isCourse ? "إضافة مقرر لعدة شعب" : "تكليف معلم بعدة شعب"}</DialogTitle></DialogHeader>
-          <p className="text-xs text-muted-foreground">{isCourse ? "اختر السنة والمقرر ثم الشعب، ويُنشأ مقرر لكل شعبة. اختر المعلم الآن ليُكلَّف بها كلها ويظهر في الفصل الرقمي لكل شعبة، أو اتركه وكلّفه لاحقًا." : "اختر المعلم والمقرر ثم كل الشعب التي يدرّسها. يُنشأ تكلي�� مستقل لكل شعبة، وبعد الاعتماد يظهر المعلم في الفصل الرقمي لكل شعبة."}</p>
+          <p className="text-xs text-muted-foreground">{isCourse ? "اختر السنة والمقرر ثم الشعب، ويُنشأ مقرر لكل شعبة. اختر المعلم الآن ليُكلَّف بها كلها ويظهر في الفصل الرقمي لكل شعبة، أو اتركه وكلّفه لاحقًا." : "اختر المعلم والمقرر ثم كل الشعب التي يدرّسها. يُنشأ تكليف مستقل لكل شعبة، وبعد الاعتماد يظهر المعلم في الفصل الرقمي لكل شعبة."}</p>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1"><Label htmlFor="ma-t">{isCourse ? "المعلم (اختياري)" : "المعلم *"}</Label>
               <select id="ma-t" className={sel} disabled={!canAssign} value={teacher} onChange={(e) => { setTeacher(e.target.value); setPicked(new Set()); }}>
@@ -119,7 +119,7 @@ export function MultiSectionAssign({ schoolId, canCreateCourses, canApprove = fa
             <div className="space-y-1"><Label htmlFor="ma-p">الحصص الأسبوعية{isCourse ? "" : " (للمقررات الجديدة)"}</Label><Input id="ma-p" type="number" min={0} value={periods} onChange={(e) => setPeriods(e.target.value)} /></div>
             {teacher && <><div className="space-y-1"><Label htmlFor="ma-st">بداية السريان *</Label><Input id="ma-st" type="date" value={start} onChange={(e) => setStart(e.target.value)} /></div>
             <div className="space-y-1"><Label htmlFor="ma-en">نهاية السريان</Label><Input id="ma-en" type="date" value={end} onChange={(e) => setEnd(e.target.value)} /></div>
-            {canApprove && <label className="flex items-center gap-2 text-sm sm:col-span-2"><input type="checkbox" checked={approveNow} onChange={(e) => setApproveNow(e.target.checked)} />اعتماد التكليف مباشرة (يظهر المعلم في الفصل الرقمي فورًا)</label>}</>}
+            {canApprove && <label className="flex items-center gap-2 text-sm sm:col-span-2"><input type="checkbox" checked={approveNow} onChange={(e) => setApproveNow(e.target.checked)} />اعتماد التكليف مباشرة (يظهر المعلم في الفصل الر��مي فورًا)</label>}</>}
           </div>
           <div className="space-y-3">
             <div className="flex items-center justify-between"><Label>الشعب *</Label><span className="text-xs text-muted-foreground">المختار: {picked.size}</span></div>

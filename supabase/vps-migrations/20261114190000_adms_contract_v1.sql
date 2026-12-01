@@ -450,11 +450,11 @@ declare d adms_devices; s adms_sites; o uuid; e hr_employees; p text := btrim(co
 begin
   select * into d from adms_devices where id = _device; select org_id into o from adms_orgs where bridge_org_id = d.bridge_org_id;
   if d.id is null or not _adms_ok(o) then raise exception 'غير مصرح'; end if;
-  if p = '' or length(p) > 40 then raise exception 'رقم المستخدم في الجهاز مطلوب'; end if;
+  if p = '' or length(p) > 40 then raise exception 'رقم المستخدم في الجهاز مطل��ب'; end if;
   select * into e from hr_employees where id = _emp and org_id = o; if e.id is null then raise exception 'الموظف ليس من المؤسسة'; end if;
   if e.status <> 'active' then raise exception 'ملف الموظف غير نشط'; end if;
   select * into s from adms_sites where id = d.site_id;
-  if s.school_id is not null and _hr_emp_school(e.id) is distinct from s.school_id then raise exception 'الموظ�� ليس في فرع هذا الجهاز'; end if;
+  if s.school_id is not null and _hr_emp_school(e.id) is distinct from s.school_id then raise exception 'الموظف ليس في فرع هذا الجهاز'; end if;
   if exists (select 1 from adms_pins where device_id = _device and employee_id = _emp and pin <> p) then raise exception 'هذا الموظف مربوط برقم آخر في الجهاز نفسه'; end if;
   if exists (select 1 from adms_pins where device_id = _device and pin = p and employee_id <> _emp) then raise exception 'الرقم مربوط بموظف آخر'; end if;
   insert into adms_pins(org_id, device_id, pin, employee_id, created_by) values (o, _device, p, _emp, auth.uid()) on conflict (device_id, pin) do nothing;

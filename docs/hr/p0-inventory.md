@@ -31,7 +31,7 @@ Reference: user-uploaded «مخطط الموارد البشرية لمنصة ر�
 
 ## 3. Current people data (live)
 - Real org «مجموعة المالكي التعليمية»: 4 branches, 5 staff memberships, 0 teachers.
-- Demo org «مجموعة ركاز التجريبية»: 1 school, 18 staff memberships, 2 teachers.
+- Demo org «مجمو��ة ركاز التجريبية»: 1 school, 18 staff memberships, 2 teachers.
 - Other orgs are test leftovers (kept by owner decision).
 - Matching rule for P2: employee = (org, user_id) when a login exists, else (org, national_id) with a manual confirmation step; teacher rows attach to the employee, never duplicated. Nothing is created automatically.
 

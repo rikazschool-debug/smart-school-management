@@ -118,9 +118,9 @@ begin
     if dt < df then raise exception 'تاريخ النهاية قبل البداية'; end if;
     if dt - df > 30 then raise exception 'الغياب أطول من 31 يومًا'; end if;
   end if;
-  if df < td - 30 or df > td + 180 then raise exception 'التاريخ خارج المد�� المسموح (30 يومًا ماضية حتى 180 يومًا قادمة)'; end if;
+  if df < td - 30 or df > td + 180 then raise exception 'التاريخ خارج المدى المسموح (30 يومًا ماضية حتى 180 يومًا قادمة)'; end if;
   if length(rs) < 3 then raise exception 'اكتب السبب'; end if;
-  if length(rs) > 500 then raise exception 'السبب أطول من المسموح'; end if;
+  if length(rs) > 500 then raise exception '��لس��ب أطول من المسموح'; end if;
   rg := _hr_pm_range(k, df, dt, tf, tt);
   if exists(select 1 from hr_perm_requests r where r.employee_id=_emp and r.id is distinct from _except and r.status in ('pending_manager','pending_hr','approved')
             and _hr_pm_range(r.kind, r.date_from, r.date_to, r.time_from, r.time_to) && rg) then raise exception 'يتداخل مع استئذان آخر لك'; end if;
