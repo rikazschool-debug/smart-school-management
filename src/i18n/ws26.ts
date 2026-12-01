@@ -1327,7 +1327,7 @@ const ar: Dict = {
   "ws26.homework_submissions.1310": "ملاحظة الاستلام الورقي (اختياري)",
   "ws26.homework_submissions.1311": "سُجل الاستلام الورقي",
   "ws26.homework_submissions.1312": "مرفقات الملاحظات",
-  "ws26.homework_submissions.1313": "منشورة؛ أي تعديل يُسجل في سجل الواجب",
+  "ws26.homework_submissions.1313": "منشورة؛ ��ي تعديل يُسجل في سجل الواجب",
   "ws26.homework_submissions.1314": "لا تظهر للطالب أو الأسرة قبل نشر النتيجة",
   "ws26.homework_submissions.1315": "حُذف مرفق الملاحظات",
   "ws26.homework_submissions.1316": "إرفاق ملف ملاحظات",

@@ -577,7 +577,7 @@ declare st uuid; sid uuid; s record; h record; d record; js jsonb; aid uuid; nfi
   select * into d from homework_drafts where submission_id=sid;
   select count(*), count(*) filter (where not exists(select 1 from storage.objects o where o.bucket_id='rikaz-files' and o.name=f.storage_path))
     into nfiles, missing from homework_submission_files sf join files f on f.id=sf.file_id where sf.submission_id=sid and sf.attempt_no is null;
-  if missing > 0 then raise exception 'بعض المرفقات لم يكتمل رفعها؛ انتظر اكتمال الرفع أو احذفه�� ثم سلّم'; end if;
+  if missing > 0 then raise exception 'بعض المرفقات لم يكتمل رفعها؛ انتظر اكتمال الرفع أو احذفها ثم سلّم'; end if;
   if coalesce(btrim(d.body),'') = '' and d.link_url is null and nfiles = 0 then raise exception 'لا يوجد محتوى للتسليم'; end if;
   eff := (js->>'effective_due')::timestamptz;
   n := s.attempt_count + 1;
@@ -659,7 +659,7 @@ declare s record; h record; g record; sc numeric; begin
   select * into g from homework_grades where submission_id=_sub for update;
   if g is not null then
     if g.rev <> coalesce(_rev, -1) then raise exception 'عُدّل هذا التصحيح في جلسة أخرى؛ أعد تحميل الصفحة'; end if;
-    if g.published_at is not null then raise exception 'النتيجة منشورة؛ استخدم «تعديل نتيجة منشورة» مع ذكر السبب'; end if;
+    if g.published_at is not null then raise exception 'النتيجة منشورة؛ استخدم «تعد��ل نتيجة منشورة» مع ذكر السبب'; end if;
     update homework_grades set score=sc, criteria_scores=coalesce(_criteria,'[]'), feedback=nullif(_feedback,''), status=case when _final then 'graded' else 'in_progress' end,
       attempt_no=s.attempt_count, rubric_version=h.version, needs_review=false, graded_by=auth.uid(), graded_at=now(), rev=rev+1 where id=g.id returning rev into g.rev;
     return g.rev;

@@ -119,7 +119,7 @@ try {
   const finDef = { mode: "batch", batch: { sum: "remaining" }, schedule: daily, when: { var: "remaining", op: "gte", value: 2000 }, steps: [
     { type: "task", key: "acc", title: "متابعة {{batch_count}} طالبًا متبقٍ عليهم {{batch_total}} ريال", due_in_days: 3, groups: [{ by: "record", code: "school_accountant" }] },
     { type: "wait", minutes: 5 },
-    { type: "if", when: { var: "batch_count", op: "gt", value: 0 }, then: [{ type: "escalate", title: "ما زال {{batch_count}} طالبًا دون سداد", groups: [{ by: "role", role: "principal" }] }] }] };
+    { type: "if", when: { var: "batch_count", op: "gt", value: 0 }, then: [{ type: "escalate", title: "ما زال {{batch_count}} طال��ًا دون سداد", groups: [{ by: "role", role: "principal" }] }] }] };
   const colBefore = (await admin.from("sf_collections").select("id", { count: "exact", head: true }).in("student_id", Object.values(F))).count;
   await allOff(); const fs = await save("متابعة المتبقي ≥ 2000", "ds.student_accounts", finDef); if (fs.error) throw new Error("fin save " + fs.error.message);
   const FR = fs.data as string; await go(FR); await due(FR);

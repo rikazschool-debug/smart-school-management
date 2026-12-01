@@ -54,7 +54,7 @@ export async function runSync(orgId: string, force: boolean) {
   } catch (e) {
     const msg = e instanceof Error ? e.message : "خطأ";
     await supabaseAdmin.rpc("_mq_sync_end" as never, { _org: orgId, _ok: false, _err: msg, _n: 0 } as never);
-    throw new Error("تعذّر الاتصال بـ Maqsam — التذاكر تعمل كالمعتاد. " + msg.replace(/Basic\s+\S+/g, ""));
+    throw new Error("تعذّ�� الاتصال بـ Maqsam — التذاكر تعمل كالمعتاد. " + msg.replace(/Basic\s+\S+/g, ""));
   }
 }
 

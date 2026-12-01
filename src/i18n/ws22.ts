@@ -61,7 +61,7 @@ const ar: Record<string, string> = {
   "ws22.mt.requests.5": "الحالة: {status}",
   "ws22.mt.requests.6": "الأولوية: {priority}",
   "ws22.mt.requests.7": "الفرع: {name}",
-  "ws22.mt.requests.8": "المسند إليّ",
+  "ws22.mt.requests.8": "المسند إلي��",
   "ws22.mt.requests.9": "طلباتي",
   "ws22.mt.requests.10": "المتأخرة",
   "ws22.mt.requests.11": "من {from}",

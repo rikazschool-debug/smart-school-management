@@ -525,7 +525,7 @@ begin
   if _amount is null or _amount <= 0 or _amount <> round(_amount,2) then raise exception 'المبلغ غير صالح'; end if;
   select coalesce(sum(amount),0) into used from pc_refunds where expense_id=_expense and status in ('pending','collected');
   if used + _amount > e.total then raise exception 'المسترد يتجاوز قيمة المصروف الأصلي (المتبقي % ريال)', e.total - used; end if;
-  if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'ا��سبب مطلوب'; end if;
+  if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
   insert into pc_refunds(org_id, expense_id, custody_id, amount, reason, created_by, idem_key) values (e.org_id, _expense, c.id, _amount, btrim(_reason), me, _key) returning id into rid;
   perform _pc_log(e.org_id, 'expense', _expense, 'refund_request', null, jsonb_build_object('refund', rid, 'amount', _amount), _reason);
   perform _pc_notify_can(e.org_id, c.school_id, 'disburse', array[me, c.holder_id], 'استرداد بانتظار تأكيد التحصيل', e.ref || ' — ' || _amount || ' ريال', 'pc-r-sub:' || rid);

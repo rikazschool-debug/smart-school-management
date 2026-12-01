@@ -43,7 +43,7 @@ try {
     { school_id: B, student_id: b2, guardian_id: GB, verified: true, relationship: "أب" }, { school_id: C, student_id: c1, guardian_id: GX, verified: true, relationship: "أب" }]);
   if (sg.error) throw sg.error;
 
-  const dA = (await admin.from("departments").insert({ school_id: A, name: "قسم العلوم أ" }).select("id").single()).data!.id;
+  const dA = (await admin.from("departments").insert({ school_id: A, name: "قسم ال��لوم أ" }).select("id").single()).data!.id;
   const dB = (await admin.from("departments").insert({ school_id: B, name: "قسم العلوم ب" }).select("id").single()).data!.id;
   await admin.from("memberships").update({ department_id: dA }).eq("user_id", tA.id).eq("school_id", A);
   await admin.from("memberships").update({ department_id: dB }).eq("user_id", sB.id).eq("school_id", B);
