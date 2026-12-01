@@ -24,7 +24,7 @@ begin
         k := 'open:' || e.id || ':' || ty || ':' || yr;
         if k = any(seen) then errs := errs || 'مكرر في الملف (الموظف والنوع والسنة)'::text; end if;
         if exists(select 1 from hr_leave_moves m where m.org_id=_org and m.key=k) then st := 'dup'; end if;
-        if exists(select 1 from hr_open_batches b, jsonb_array_elements(b.rows) r where b.org_id=_org and b.kind='leave' and b.status='draft' and r->>'key'=k and _stage='prepare') then errs := errs || 'الصف موجود في دفعة أخرى بانتظار الاعتماد'::text; end if;
+        if exists(select 1 from hr_open_batches b, jsonb_array_elements(b.rows) r where b.org_id=_org and b.kind='leave' and b.status='draft' and r->>'key'=k and _stage='prepare') then errs := errs || 'الصف موج��د في دفعة أخرى بانتظار الاعتماد'::text; end if;
       end if;
     else
       begin am := round(nullif(x->>'amount','')::numeric,2); rm := round(nullif(x->>'remaining','')::numeric,2); ia := round(nullif(x->>'installment_amount','')::numeric,2);

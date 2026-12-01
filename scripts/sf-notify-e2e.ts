@@ -1,5 +1,5 @@
 import "./lib/user-pool.ts";
-// Financial notifications on the shared test DB (synthetic org «اختبار ا��مالية …», never Al-Malek). In-app only, no WhatsApp/SMS.
+// Financial notifications on the shared test DB (synthetic org «اختبار المالية …», never Al-Malek). In-app only, no WhatsApp/SMS.
 // Run: NODE_PATH=node_modules bun scripts/sf-notify-e2e.ts
 import { createClient } from "@supabase/supabase-js";
 import { readFileSync } from "fs";

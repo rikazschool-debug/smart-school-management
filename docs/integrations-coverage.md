@@ -63,7 +63,7 @@
 | المدارس | التقارير | إحصائيات المدارس | متوسط تقييمات أولياء الأمور لكل مدرسة (`guardian_rating_stats`) | `/api/public/v1/guardian_rating_stats` | قراءة | `id` `school_id` `year_id` `ratings` `avg_score` `suppressed` | evaluation | متوسط عام لكل مدرسة وعام دراسي فقط؛ لا يظهر أي معلم أو ولي أمر أو طالب أو تعليق، ويحجب المتوسط والعدد إذا قلت التقييمات عن 5 |
 | المدارس | الإعدادات | المدارس والفروع | المدارس والفروع (`schools`) | `/api/public/v1/schools` | قراءة | `id` `name` `code` `city` `stage_type` `student_gender` `address` `phone` `is_active` `updated_at` | — |  |
 | الإدارة المركزية | إدارة المدارس | لوحة المجموعة | مؤشرات ا��مج��وعة (`org_summary`) | `/api/public/v1/org_summary` | قراءة | `id` `name` `schools` `students_active` `staff` `employees` `open_maintenance` `open_tickets` `pending_admissions` | — |  |
-| الإدارة المركزية | المالية والمحاسبة | حسابات الطلاب | ملخص حسابات الطلاب لكل مدرسة (`fin_summary`) | `/api/public/v1/fin_summary` | قراءة | `id` `school_id` `school_name` ●`obligations` ●`collected` ●`remaining` `students` | finance |  |
+| الإدارة المركزية | المالية والمحاسبة | حسابات ال��لاب | ملخص حسابات الطلاب لكل مدرسة (`fin_summary`) | `/api/public/v1/fin_summary` | قراءة | `id` `school_id` `school_name` ●`obligations` ●`collected` ●`remaining` `students` | finance |  |
 | الإدارة المركزية | المالية والمحاسبة | حسابات الطلاب | الخصومات المعتمدة (`discounts`) | `/api/public/v1/discounts` | قراءة | `id` `year_key` `name` `description` `kind` `value_type` `value` `starts` `ends` `automatic` `active` `updated_at` | finance |  |
 | الإدارة المركزية | المالية والمحاسبة | العهد والمشتريات | طلبات المشتريات والعهد (`procurement_requests`) | `/api/public/v1/procurement_requests` | قراءة | `id` `school_id` `ref` `kind` ●`amount` `purpose` `supplier` `status` `submitted_at` `decided_at` `updated_at` | finance |  |
 | الإدارة المركزية | إدارة المدارس | الوثائق والعقود | وثائق المجموعة وتواريخ انتهائها (`org_documents`) | `/api/public/v1/org_documents` | قراءة | `id` `school_id` `kind` `name` ●`doc_no` `issuer` `issued_on` `expires_on` `days_left` `updated_at` | — | بيانات الوثيقة وتاريخ انتهائها فقط؛ الملفات والوثائق المؤرشفة لا تظهر |
@@ -138,7 +138,7 @@
 | مستندات الموظفين (`hr_documents`) | مستبعد | وثائق شخصية |
 | ملفات الموظفين (`hr_employees`) | مغطى | ملفات الموظفين، التكليفات الوظيفية |
 | التأمين الطبي (`hr_insurance`) | مستبعد | بيانات التأمين الطبي صحية وشخصية |
-| الاجتماعات (البوابة) (`hub_meetings`) | مستبعد | الاجتماعات المركزية بروابط افتراضية وقوائم مدعوين؛ غير متاحة |
+| الاجتماعات (البوابة) (`hub_meetings`) | مستبعد | الاجتماعات المركزية بروابط افتراضية وقوائم مدعوين؛ غي�� متاحة |
 | صيانة المدارس (`maint_school`) | مغطى | طلبات صيانة المباني، تصنيفات الصيانة |
 | المستخدمون والدعوات (`members_info`) | مستبعد | الحسابات والعضويات لا تُتاح؛ منع رفع الصلاحيات |
 | الكادر التعليمي والإداري (`people_staff`) | مغطى | بيانات الموظفين |

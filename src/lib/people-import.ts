@@ -226,7 +226,7 @@ export function parseWorkbook(buf: ArrayBuffer, kind: IKind, override?: Record<s
       rows.push({ sheet: name, line: r + 1, values, formulas });
     }
   }
-  if (!sheets) problems.push("لم يُعثر على صف عناوين معروف (يلزم عمود ال��سم وعمود آخر على الأقل)");
+  if (!sheets) problems.push("لم يُعثر على صف عناوين معروف (يلزم عمود الاسم وعمود آخر على الأقل)");
   return { rows, mapping, headers, sheets, problems };
 }
 

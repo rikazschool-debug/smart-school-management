@@ -120,7 +120,7 @@ begin
     values(o,n,NEW.display_name,uid,nid,TG_TABLE_NAME,NEW.id) on conflict (org_id,norm) do nothing;
   select * into c from person_display_names where org_id=o and norm=n;
   if not (c.src_id = NEW.id or _dn_same(c,uid,nid)) then
-    raise exception 'الاسم ا��معروض غير متاح' using errcode='23505', hint = 'مقترح: '||_dn_suggest(o,NEW.display_name,uid,nid);
+    raise exception 'الاسم المعروض غير متاح' using errcode='23505', hint = 'مقترح: '||_dn_suggest(o,NEW.display_name,uid,nid);
   end if;
   update person_display_names set user_id=coalesce(user_id,uid), national_id=coalesce(national_id,nid) where org_id=o and norm=n;
   if TG_OP='UPDATE' and oldn is not null and _dn_norm(oldn) <> n then

@@ -46,7 +46,7 @@ try {
   const term = await ins(owner.c, A, "terms", { year_id: year.id, name: "الفصل الأول", start_date: "2026-01-01", end_date: "2027-12-31" });
   const secA = await ins(owner.c, A, "sections", { name: "أ", grade_id: grade.id, year_id: year.id, term_id: term.id, capacity: 30 });
   const mkStudent = async (n: string, email?: string) => { const s = await ins(owner.c, A, "students", { full_name: n, gender: "male", ...(email ? { email } : {}) }); await ins(owner.c, A, "enrollments", { student_id: s.id, section_id: secA.id, year_id: year.id }); return s; };
-  const s1 = await mkStudent("خالد المسح"), s2 = await mkStudent("سعد الثاني"), s3 = await mkStudent("غير المرتبط"), sSelf = await mkStudent("طالب الح��اب", stu.email);
+  const s1 = await mkStudent("خالد المسح"), s2 = await mkStudent("سعد الثاني"), s3 = await mkStudent("غير المرتبط"), sSelf = await mkStudent("طالب الحساب", stu.email);
   for (const [u, role] of [[vp, "vice_principal"], [sec, "security"], [co, "counselor"], [te, "teacher"], [gu, "guardian"], [gu2, "guardian"], [stu, "student"]] as const) {
     await owner.c.rpc("invite_member", { _email: u.email, _school: A, _role: role }); await u.c.rpc("accept_my_invitations");
   }

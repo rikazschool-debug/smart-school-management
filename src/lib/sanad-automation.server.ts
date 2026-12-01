@@ -82,7 +82,7 @@ export async function buildAutomationDraft(sb: SupabaseClient, orgId: string, te
   if (s1.json?.refuse) return { refused: String(s1.json.refuse).slice(0, 400) };
   const ev = events.find((e) => e.code === s1.json?.event);
   const q1 = (Array.isArray(s1.json?.questions) ? s1.json.questions : []).map(String).slice(0, 4);
-  if (!ev) return { questions: q1.length ? q1 : ["لم أجد مصدر بيانات متاحًا لك يطابق الطلب؛ حدّد القسم أو نوع السجلات المطلوب متابعتها"] };
+  if (!ev) return { questions: q1.length ? q1 : ["لم أجد مصدر ��يانات متاحًا لك يطابق الطلب؛ حدّد القسم أو نوع السجلات المطلوب متابعتها"] };
   const template = tplList.find((t) => t.id === s1.json?.template && t.event === ev.code) ?? null;
 
   const vars = ((r.variables ?? []) as Any[]).filter((v) => v.event_code === ev.code).map((v) => ({ key: v.key, label: v.label, type: v.type, unit: v.unit ?? undefined }));
@@ -96,7 +96,7 @@ export async function buildAutomationDraft(sb: SupabaseClient, orgId: string, te
   const sys2 = `أنت «سند». حوّل طلب المستخدم إلى مسودة قاعدة أتمتة للمراجعة فقط (لن تُحفظ أو تُفعّل تلقائيًا).
 ${GRAMMAR}
 ${ctx}
-أعد JSON: {"name":"اسم عربي 3..80 حرفًا","description":"وصف قصير","def":{...},"summary":"ش��ح عربي مختصر بنقاط يبدأ كل سطر بـ - لما ستفعله القاعدة","questions":["معلومات ناقصة ومؤثرة فقط"]}`;
+أعد JSON: {"name":"اسم عربي 3..80 حرفًا","description":"وصف قصير","def":{...},"summary":"شرح عربي مختصر بنقاط يبدأ كل سطر بـ - لما ستفعله القاعدة","questions":["معلومات ناقصة ومؤثرة فقط"]}`;
   // The model sometimes returns def as a JSON string or under another key; an empty def was the intermittent
   // "empty draft". Normalise, and retry once when no definition came back at all.
   const defOf = (x: Any): Any => { let d = x?.def ?? x?.definition ?? x?.rule?.def ?? x?.rule ?? null; if (typeof d === "string") { try { d = JSON.parse(d); } catch { d = null; } } return d && typeof d === "object" && Array.isArray(d.steps) && d.steps.length ? d : null; };
