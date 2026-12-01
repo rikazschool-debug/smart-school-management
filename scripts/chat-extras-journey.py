@@ -45,7 +45,7 @@ async def main():
         t, tp, terr = await login(br, "t1")
         await open_conv(tp, F["family"])
         box = tp.get_by_label("نص الرسالة"); await box.fill(""); await box.type("/شك"); await tp.wait_for_timeout(1500)
-        menu = tp.get_by_role("listbox", name="الردود المحفوظة")
+        menu = tp.get_by_role("listbox", name="ال��دود المحفوظة")
         check("teacher: typing «/» shows the saved replies list", await menu.count() == 1 and "شكر للتواصل" in await menu.inner_text())
         await tp.keyboard.press("Enter"); await tp.wait_for_timeout(800)
         v = await box.input_value()

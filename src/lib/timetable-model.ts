@@ -18,7 +18,7 @@ export type TTInput = {
 };
 
 export const DAYS_AR = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
-export const UNAV_KIND: Record<TTUnav["kind"], string> = { day: "يوم كامل", period: "حصة محددة", first: "أول حصة", last: "آخر حصة", last2: "آخر حصتين" };
+export const UNAV_KIND: Record<TTUnav["kind"], string> = { day: "يوم ك��مل", period: "حصة محددة", first: "أول حصة", last: "آخر حصة", last2: "آخر حصتين" };
 
 export class Model {
   readonly days: number[];

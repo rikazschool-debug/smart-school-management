@@ -180,7 +180,7 @@ const ar: Dict = {
   "hr.atb.assignTitle": "تعيين وردية",
   "hr.atb.assignedToast": "عُيّنت الوردية لـ {n}",
   "hr.atb.badFmt": "سطر {line}: التا��يخ YYYY-MM-DD والوقت HH:MM",
-  "hr.atb.breakLbl": "الراحة (د)",
+  "hr.atb.breakLbl": "ا��را��ة (د)",
   "hr.atb.closeBtn": "إغلاق اليوم",
   "hr.atb.closeConfirm": "إغلاق {date} — {school}؟ بعد الإغلاق لا تُقبل بصمات يدوية ولا تصحيحات لهذا اليوم إلا بإعادة فتحه.",
   "hr.atb.closedBadge": "اليوم مغلق",
@@ -878,7 +878,7 @@ const ar: Dict = {
   "hr.imp.needsSens": " (يحتاج صلاحية البيانات الحساسة)",
   "hr.imp.noGaps": "لا توجد بيانات ناقصة يمكن استكمالها",
   "hr.imp.pick": "— اختر —",
-  "hr.imp.pickCols": "حدد عمود: {cols}",
+  "hr.imp.pickCols": "��دد عمود: {cols}",
   "hr.imp.pickFile": "اختيار ملف",
   "hr.imp.pickMgr": "اختر المسؤول المباشر",
   "hr.imp.pickRole": "اختر دور الدخول",
@@ -1377,7 +1377,7 @@ const ar: Dict = {
   "hr.tr.now": "المتاح الآن",
   "hr.tr.pdHours": "ساعات التطوير المهني الموثقة",
   "hr.tr.perfDesc": "دورات تقييم الأداء ونماذجها.",
-  "hr.tr.perfTitle": "تقييم الأداء الوظيفي",
+  "hr.tr.perfTitle": "تقييم الأداء الوظ��في",
   "hr.tr.title": "التدريب والتطوير",
 };
 

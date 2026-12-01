@@ -80,7 +80,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('cs.reply.late','تأخر الرد على محادثة عميل',array['handler','principal'],'customer_service','school','wa_conversations','existing_job','كل 15 دقيقة','sensitive','conversation+window','support_sla_tick','blocked','مغطى بوظيفة قائمة'),
  ('evt.item.upcoming','قرب موعد فعالية',array['organizer'],'evt_general','school','evt_items','scan','يومي','normal','item+day',null,'registered',null),
  ('evt.registration.opened','بداية التسجيل في فعالية',array['organizer'],'evt_general','school','evt_items','scan','عند الموعد','normal','item',null,'registered',null),
- ('evt.registration.closed','انتهاء التسجيل',array['organizer'],'evt_general','school','evt_items','scan','عند الموعد','normal','item',null,'registered',null),
+ ('evt.registration.closed','انتهاء التسجيل',array['organizer'],'evt_general','school','evt_items','scan','ع��د الموعد','normal','item',null,'registered',null),
  ('evt.capacity.full','اكتمال العدد المسموح',array['organizer'],'evt_general','school','evt_applications','trigger','فوري','normal','item',null,'registered',null),
  ('sup.ticket.created','إنشاء تذكرة دعم',array['handler'],'support','shared','support_tickets','trigger','فوري','normal','ticket_id','support_* يُشعر المعالج','registered',null),
  ('sup.ticket.late_reply','تأخر الرد على تذكرة',array['handler','principal'],'support','shared','support_tickets','existing_job','كل 15 دقيقة','normal','ticket+window','support_sla_tick','blocked','مغطى بوظيفة قائمة'),

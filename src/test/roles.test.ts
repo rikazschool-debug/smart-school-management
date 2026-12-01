@@ -105,7 +105,7 @@ describe("staff scope rules (package next, item 1)", () => {
   });
   it("the vice views the published timetable and keeps daily substitutes, without settings", () => {
     expect(scheduleTabs("vice_principal")).toEqual(["timetable", "subs"]);
-    expect(scheduleLabel("vice_principal")).toBe("الجدول المدرسي");
+    expect(scheduleLabel("vice_principal")).toBe("الجدول ا��مدرسي");
   });
   it("card scanning and the scanning station are for the gate account only", () => {
     expect(ALL.filter(canScanAttendance)).toEqual(["security"]);

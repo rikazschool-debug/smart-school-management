@@ -24,7 +24,7 @@ const orgs: string[] = []; let plat = "";
 try {
   const owner = await user("owner"), pr = await user("pr"), ag = await user("agent"), t = await user("t"), p = await user("plat");
   plat = p.id; await admin.from("platform_admins").insert({ user_id: p.id });
-  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة خدمة", _school_name: "فرع" })).data; orgs.push(org);
+  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤس��ة خدمة", _school_name: "فرع" })).data; orgs.push(org);
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
   await admin.from("memberships").insert([{ user_id: pr.id, org_id: org, school_id: A, role: "principal" }, { user_id: ag.id, org_id: org, school_id: A, role: "teacher" }, { user_id: t.id, org_id: org, school_id: A, role: "teacher" }]);
   const ro = (await owner.c.rpc("_hr_login_roles", { _org: org, _school: A })).data as string[] | null;

@@ -424,7 +424,7 @@ const ar: Dict = {
   "ws26.guidance_referrals.406": "فتح حالة",
   "ws26.guidance_referrals.407": "توصيات صفية للمعلم",
   "ws26.guidance_referrals.408": "إغلاق الإحالة",
-  "ws26.guidance_referrals.409": "الإحالات",
+  "ws26.guidance_referrals.409": "الإحالا��",
   "ws26.guidance_referrals.410": "لا يمكن فتح هذه الإحالة",
   "ws26.guidance_referrals.411": "الرابط غير صحيح أو لا تملك صلاحية الاطلاع عليها.",
   "ws26.guidance_referrals.412": "ما الذي يحتاج المعلم استكماله؟",

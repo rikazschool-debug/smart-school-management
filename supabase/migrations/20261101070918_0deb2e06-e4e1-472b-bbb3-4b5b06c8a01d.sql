@@ -604,7 +604,7 @@ declare h record; t record; sid uuid; s record; eff timestamptz; n int; aid uuid
   if at > now() + interval '1 minute' then raise exception 'تاريخ الاستلام لا يكون في المستقبل'; end if;
   sid := _hw_ensure_submission(_hw, _student);
   select * into s from homework_submissions where id=sid for update;
-  if s.attempt_count >= h.max_attempts and s.status <> 'returned' then raise exception 'نفدت المحاولات المتاحة'; end if;
+  if s.attempt_count >= h.max_attempts and s.status <> 'returned' then raise exception 'نفدت المحاولات المتاح��'; end if;
   eff := coalesce(t.extended_due, h.due_at); n := s.attempt_count + 1;
   insert into homework_attempts(submission_id, homework_id, student_id, attempt_no, kind, submitted_at, due_applied, is_late, homework_version, recorded_by, note)
   values (sid, _hw, _student, n, 'paper', at, eff, at > eff, h.version, auth.uid(), nullif(_note,'')) returning id into aid;

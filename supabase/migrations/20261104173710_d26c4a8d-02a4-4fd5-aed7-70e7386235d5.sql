@@ -5,7 +5,7 @@ do $$ declare d text; begin
   d := replace(d, $q$      jsonb_build_object('key','procurement',$q$, $q$      jsonb_build_object('key','hr_employees','label','ملفات الموظفين','parent','hr','actions',jsonb_build_array('view','sensitive','create','edit','export'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض ملفات الموظفين وتعييناتهم','sensitive','عرض البيانات الحساسة (الهوية وتاريخ الميلاد)','create','إضافة موظف وربطه بحسابه أو سجل المعلم','edit','تعديل الملف والتعيينات','export','تصدير قائمة الموظفين'),'sensitive',true),
       jsonb_build_object('key','procurement',$q$);
-  d := replace(d, $q$'students','الطلاب الحاليون')$q$, $q$'students','الطلاب الحاليون','sensitive','البيانات الحساسة')$q$);
+  d := replace(d, $q$'students','الطلاب الحاليون')$q$, $q$'students','الطلاب الحاليون','sensitive','البي��نات الحساسة')$q$);
   execute d;
   d := pg_get_functiondef('public._perm_valid(text,text,text)'::regprocedure);
   d := replace(d, $q$    else false end$q$, $q$    when 'hr_employees' then _action in ('view','sensitive','create','edit','export') and (_scope is null or _scope in ('branch','org'))

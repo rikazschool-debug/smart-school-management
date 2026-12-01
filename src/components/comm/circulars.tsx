@@ -130,7 +130,7 @@ function CircularView({ c, me, manager: schoolManager, onBack, onChanged, onEdit
     <article className="space-y-3 rounded-2xl border bg-card p-4">
       <Button size="sm" variant="ghost" onClick={onBack}>{t("ws23.circs.41")}</Button>
       <h2 className="text-xl font-bold">{c["title"]}</h2>
-      <p className="text-xs text-muted-foreground">{c["publisher_label"]}{actual.data ? t("ws23.circs.42", { p0: actual.data }) : ""} • {PRIORITY_LABEL[c["priority"]]} • {STATUS()[c["status"]]} {t("ws23.circs.43")} {c["version"] || "—"}{c["ack_due"] ? t("ws23.circs.44", { p0: c["ack_due"] }) : ""}</p>
+      <p className="text-xs text-muted-foreground">{c["publisher_label"]}{actual.data ? t("ws23.circs.42", { p0: actual.data }) : ""} • {PRIORITY_LABEL[c["priority"]]} • {STATUS()[c["status"]]} {t("ws23.circs.43")} {c["version"] || "���"}{c["ack_due"] ? t("ws23.circs.44", { p0: c["ack_due"] }) : ""}</p>
       {mine && c["version"] > (mine["first_version"] ?? 1) && <p className="rounded-md bg-muted p-2 text-xs">{t("ws23.circs.45")} {c["version"]}).{acked ? "" : mine["ack_required_version"] === c["version"] ? t("ws23.circs.46") : ""}</p>}
       <div className="text-sm"><SafeText text={c["body"]} /></div>
       {files.data && files.data.length > 0 && (
