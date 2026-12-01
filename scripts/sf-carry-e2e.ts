@@ -85,7 +85,7 @@ const big = await owner.c.rpc("sf_credit_use", { _student: P, _request_key: cryp
 check("using more credit than available is refused", !!big.error);
 const ck = crypto.randomUUID();
 must(await owner.c.rpc("sf_credit_use", { _student: P, _request_key: ck, _source: o1, _target: target, _amount: 600, _reason: "تسوية رصيد دائن" }), "credit use");
-must(await owner.c.rpc("sf_credit_use", { _student: P, _request_key: ck, _source: o1, _target: target, _amount: 600, _reason: "تسوية رصيد دائن" }), "credit retry");
+must(await owner.c.rpc("sf_credit_use", { _student: P, _request_key: ck, _source: o1, _target: target, _amount: 600, _reason: "تسوية رصي�� دائن" }), "credit retry");
 f = must(await owner.c.rpc("sf_get", { _student: P, _year: Y }), "get y3");
 const t1 = f.obligations.find((o: any) => o.id === target);
 const cr = f.previous.find((p: any) => p.direction === "credit");

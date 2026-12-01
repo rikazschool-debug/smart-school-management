@@ -45,7 +45,7 @@ async function gemini(key: string, system: string, user: string, fast = false): 
 
 const GRAMMAR = `صيغة تعريف القاعدة (JSON) التي يقبلها المحرك:
 { "schedule": {"type":"daily","at":"07:00","quiet":false} | {"type":"weekly","dow":0..6,"at":"07:00","quiet":false} | {"type":"monthly","day":1..28,"at":"07:00","quiet":false} | {"type":"condition","quiet":true},
-  "mode": "batch" (اختياري: معالجة مجمعة لمصادر ��لب��انات ds.* فقط؛ الافتراضي معالجة كل سجل مستقلًا),
+  "mode": "batch" (اختياري: معالجة مجمعة لمصادر البيانات ds.* فقط؛ الافتراضي معالجة كل سجل مستقلًا),
   "params": {...} (اختياري: إعدادات المصدر المسموحة فقط من قائمة params),
   "when": {"var":"<مفتاح متغير>","op":"<عامل>","value":<قيمة>} | {"all":[...]} | {"any":[...]} (اختياري),
   "steps": [ خطوات ] }
@@ -107,7 +107,7 @@ ${ctx}
   const check = async (def: Any) => { const v = await sb.rpc("au_validate" as never, { _org: orgId, _event: ev.code, _def: def } as never); if (v.error) return v.error.message.includes("forbidden") ? "لا تملك صلاحية إنشاء قواعد لهذا المصدر" : v.error.message; const d = v.data as Any; return d?.ok ? null : String(d?.error ?? "غير صالح"); };
   let problem = s2.json?.def ? await check(s2.json.def) : "لم يُكوّن تعريف";
   if (problem && !problem.startsWith("لا تملك")) {
-    const fix = await gemini(key, sys2, `طلب المستخدم: ${text}\nالمسودة السابقة: ${JSON.stringify(s2.json?.def ?? null)}\nرفضها المحرك بالسبب: ${problem}\nصحّحها مع الالتزام بالقوائم فقط.`);
+    const fix = await gemini(key, sys2, `طلب المستخدم: ${text}\nالمسودة السابقة: ${JSON.stringify(s2.json?.def ?? null)}\n��فضها المحرك بالسبب: ${problem}\nصحّحها مع الالتزام بالقوائم فقط.`);
     if (fix.json?.def) { const p2 = await check(fix.json.def); if (!p2 || !s2.json?.def) { s2 = fix; problem = p2; } }
   }
   const j = s2.json ?? {};

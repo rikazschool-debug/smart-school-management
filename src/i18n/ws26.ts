@@ -112,7 +112,7 @@ const ar: Dict = {
   "ws26.homework_id.93": "تمديد للجميع",
   "ws26.homework_id.94": "أُغلق التسليم",
   "ws26.homework_id.95": "إغلاق التسليم",
-  "ws26.homework_id.96": "أُرشف الواج��",
+  "ws26.homework_id.96": "أُرشف الواجب",
   "ws26.homework_id.97": "أرشفة",
   "ws26.homework_id.98": "إلغاء",
   "ws26.homework_id.99": "نسخ كقالب",

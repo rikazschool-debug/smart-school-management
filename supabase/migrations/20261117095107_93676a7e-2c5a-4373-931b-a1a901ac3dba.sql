@@ -72,7 +72,7 @@ create or replace function private.sv5_pf_list(_org uuid) returns jsonb language
 
 create or replace function private.sv5_pf_get(_id uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare p sv5_portfolio; begin select * into p from sv5_portfolio where id=_id;
- if p.id is null or not private._sv5_pf_read(p) then raise exception 'عنصر الملف المهني غير متاح لصلاحيتك'; end if;
+ if p.id is null or not private._sv5_pf_read(p) then raise exception 'عنصر الملف المهني غير متاح لصلاحي��ك'; end if;
  return private._sv5_pf_json(p,true); end $$;
 
 create or replace function private.sv5_pf_candidates(_school uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$

@@ -561,7 +561,7 @@ end $$;
 create or replace function public.hr_att_my(_org uuid, _from date, _to date) returns jsonb language plpgsql security definer set search_path=public as $$
 declare emp uuid := _hr_me_emp(_org);
 begin
-  if auth.uid() is null then raise exception 'يلزم ت��جيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if emp is null or not _hr_lv_self(emp) then return jsonb_build_object('employee',false); end if;
   return hr_att_emp_days(emp,_from,_to) || jsonb_build_object('employee',true,'allow_self_punch',coalesce((select allow_self_punch from hr_att_settings where org_id=_org),false));
 end $$;

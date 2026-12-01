@@ -29,7 +29,7 @@ if (!uid) {
 // server-side checks
 t("4 active branches", schools.length === 4 && schools.every((s: any) => s.is_active));
 t("city empty, category set", schools.every((s: any) => !s.city && ["boys", "girls", "mixed"].includes(s.student_gender)));
-t("only Dahiya boys is boys", schools.filter((s: any) => s.student_gender === "boys").map((s: any) => s.name).join() === "مدارس الضاحية الأهلية للبنين");
+t("only Dahiya boys is boys", schools.filter((s: any) => s.student_gender === "boys").map((s: any) => s.name).join() === "مدارس الضاحية الأ��لية للبنين");
 t("single owner, not demo", (chk(await a.from("memberships").select("user_id").eq("org_id", ORG).eq("role", "org_owner")) as any[]).length === 1);
 const map = chk(await a.from("ad_settings").select("school_map").eq("org_id", ORG).single()).school_map;
 t("form map → 4 own branches", Object.keys(map).length === 4 && Object.values(map).every((v) => ids.includes(v)));

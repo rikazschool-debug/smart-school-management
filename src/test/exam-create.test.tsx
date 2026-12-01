@@ -47,7 +47,7 @@ it("does not query a roster until a course is selected, then loads only its sect
   await screen.findByLabelText("تحديد طالب اختبار");
   expect(calls.enrollmentQueries).toHaveBeenCalledTimes(1);
   expect(calls.enrollmentFilters.mock.calls).toEqual([["section_id", "section"], ["year_id", "year"], ["status", "active"]]);
-  expect(screen.getByLabelText("بحث ��ي الطلاب")).toBeEnabled();
+  expect(screen.getByLabelText("بحث في الطلاب")).toBeEnabled();
 });
 it("keeps the scoped roster available after a search finds no students", async () => {
   await openTargeting();

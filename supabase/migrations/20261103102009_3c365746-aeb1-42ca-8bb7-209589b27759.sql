@@ -281,7 +281,7 @@ begin
   elsif _action in ('approve','reject','return') then
     if c.status <> 'submitted' then raise exception 'العهدة ليست بانتظار القرار'; end if;
     if me in (c.holder_id, c.created_by) then raise exception 'لا يمكنك البت في عهدة أنت مستلمها أو مقدّمها؛ تبقى بانتظار معتمد آخر'; end if;
-    if not _pc_ok(c.org_id, me, 'approve', c.school_id, null, null) then raise exception 'لا تملك صلاحية الاعت��اد لهذا الفرع' using errcode='42501'; end if;
+    if not _pc_ok(c.org_id, me, 'approve', c.school_id, null, null) then raise exception 'لا تملك صلاحية الاعتماد لهذا الفرع' using errcode='42501'; end if;
     if _action = 'approve' then
       lim := _pc_limit(c.org_id, me);
       if lim is not null and c.amount > lim then raise exception 'المبلغ يتجاوز حد اعتمادك (% ريال)؛ تبقى بانتظار معتمد بحد أعلى', lim; end if;
@@ -452,7 +452,7 @@ begin
   if _action = 'submit' then
     if e.status not in ('draft','returned') then raise exception 'المصروف ليس مسودة'; end if;
     if e.created_by <> me then raise exception 'غير مصرح' using errcode='42501'; end if;
-    if c.id is not null and c.status not in ('disbursed','settling') then raise exception 'العهدة لم تعد مفتوحة للمصروفات'; end if;
+    if c.id is not null and c.status not in ('disbursed','settling') then raise exception 'العهدة لم تعد مفتوحة للمصروفا��'; end if;
     if nfiles = 0 and st.require_attachment and length(coalesce(e.no_attachment_reason,'')) < 5 then raise exception 'المرفق مطلوب للتقديم، أو اكتب سبب الاستثناء'; end if;
     if c.id is not null then
       select * into b from _pc_bal(c.id, _id);

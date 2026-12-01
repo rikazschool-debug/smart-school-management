@@ -243,7 +243,7 @@ select public._b13_patch('public.hr_employee_profile_save(uuid,uuid,jsonb,text,t
       if (_p->>'manager_owner')::uuid = e.user_id then raise exception 'لا يكون الشخص مسؤولًا مباشرًا لنفسه'; end if;
       mgr := _hr_owner_emp(_org, (_p->>'manager_owner')::uuid);
     else mgr := nullif(_p->>'manager_id','')::uuid; end if;
-    if mgr is not null and mgr = e.id then raise exception 'لا يكون الشخص مسؤولًا مباشرًا لنفسه'; end if;$n$);
+    if mgr is not null and mgr = e.id then raise exception 'لا يكون الشخص مسؤو��ًا مباشرًا لنفسه'; end if;$n$);
 select public._b13_patch('public.hr_employee_profile_save(uuid,uuid,jsonb,text,text)'::regprocedure,
   $o$or not _hr_emp_ok(mgr,'view'))$o$, $n$or (not _hr_emp_ok(mgr,'view') and not _hr_is_owner_emp(mgr)))$n$);
 

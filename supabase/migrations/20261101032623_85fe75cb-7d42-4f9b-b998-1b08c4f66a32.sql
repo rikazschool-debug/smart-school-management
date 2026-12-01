@@ -769,7 +769,7 @@ create or replace function public.publish_circular(_id uuid) returns integer lan
 declare c record; n int; u uuid; begin
   select * into c from circulars where id=_id for update;
   if c is null or not can_manage_school(c.school_id) then raise exception 'غير مصرح'; end if;
-  if c.status<>'draft' then raise exception 'التعميم منشور مسبقًا'; end if;
+  if c.status<>'draft' then raise exception 'التعميم منشور مسب��ًا'; end if;
   insert into circular_recipients(circular_id, user_id, first_version, ack_required_version)
     select _id, a, 1, case when c.requires_ack then 1 else null end from _circular_audience(c.school_id, c.audience) a on conflict do nothing;
   get diagnostics n = row_count;
