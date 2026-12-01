@@ -16,7 +16,7 @@ const orgResult=await c.rpc("create_organization",{_org_name:"اختبار تص�
 const org=orgResult.data;
 const sch=await admin.from("schools").select("id").eq("org_id",org).single(); if(sch.error)throw sch.error;
 const school=sch.data.id;
-const base={mode:"internal",school,title:"اختبار حفظ بيانات التواصل",body:"طلب تجريبي معزول للتصنيفات وبيانات صاحب التواصل",priority:"normal",client_key:crypto.randomUUID(),contact_name:"صاحب تواصل تجريبي",contact_phone:"0500000000",topic:"academic",subtopic:"طلب مقابلة مع المعل��/المرشد",files:[]};
+const base={mode:"internal",school,title:"اختبار حفظ بيانات التواصل",body:"طلب تجريبي معزول للتصنيفات وبيانات صاحب التواصل",priority:"normal",client_key:crypto.randomUUID(),contact_name:"صاحب تواصل تجريبي",contact_phone:"0500000000",topic:"academic",subtopic:"طلب مقابلة مع المعلم/المرشد",files:[]};
 let checks=0;
 function check(ok:unknown,label:string){if(!ok)throw new Error(label);checks++;console.log("PASS",label);}
 const topics=await c.rpc("support_topics");check(JSON.stringify(topics.data)===JSON.stringify(SUPPORT_TOPICS),"server/client taxonomy match all 31 children");

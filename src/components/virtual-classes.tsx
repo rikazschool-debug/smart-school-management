@@ -80,7 +80,7 @@ function SessionList({ rows, onAttendance }: { rows: Row[]; onAttendance: (s: Ro
             {open && s.my_role === "member" && (s.live_status === "live"
               ? <Button size="sm" asChild><Link to="/app/virtual-classes/room/$id" params={{ id: s.id }}><Radio className="size-4" />{tl("انضمام")}</Link></Button>
               : <span className="text-xs text-muted-foreground">{tl("بانتظار بدء المعلم")}</span>)}
-            {s.can_manage && s.my_role !== "member" && <Button size="sm" variant="outline" onClick={() => onAttendance(s)}><Users className="size-4" />{tl("الحضور")}</Button>}
+            {s.can_manage && s.my_role !== "member" && <Button size="sm" variant="outline" onClick={() => onAttendance(s)}><Users className="size-4" />{tl("الح��ور")}</Button>}
             {s.can_manage && s.status === "scheduled" && s.live_status === "idle" && <Button size="sm" variant="ghost" onClick={() => void cancel(s)}>{tl("إلغاء")}</Button>}
           </li>
         );
@@ -123,7 +123,7 @@ function ScheduleForm({ school, courses, canManage, onDone }: { school: string; 
         <div><Label>{tl("الموعد")}</Label><Input type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} /></div>
         <div><Label>{tl("المدة (دقيقة)")}</Label><Input type="number" min={5} max={600} value={dur} onChange={(e) => setDur(e.target.value)} /></div>
       </div>
-      <p className="text-xs text-muted-foreground">{tl("يُدعى طلاب الشعبة المسجّلون تلقائيًا ويصلهم إشعار. الجلسة صوت جماعي وم��اركة شاشة؛ يبدؤها المعلم قبل الموعد بثلاثين دقيقة كحد أقصى.")}</p>
+      <p className="text-xs text-muted-foreground">{tl("يُدعى طلاب الشعبة المسجّلون تلقائيًا ويصلهم إشعار. الجلسة صوت جماعي ومشاركة شاشة؛ يبدؤها المعلم قبل الموعد بثلاثين دقيقة كحد أقصى.")}</p>
       <div className="flex flex-wrap gap-2">
         <Button disabled={busy} onClick={() => void save(false)}>{tl("جدولة")}</Button>
         {!canManage || sel?.teachers.some((t: Row) => t.user_id === tch) ? <Button disabled={busy} variant="outline" onClick={() => void save(true)}><Radio className="size-4" />{tl("بدء جلسة فورية الآن")}</Button> : null}

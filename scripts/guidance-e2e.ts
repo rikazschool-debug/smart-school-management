@@ -170,7 +170,7 @@ async function main() {
   check("achieved without written evidence refused", !!(await co.c.rpc("edu_case_follow", { _id: caseId, _rev: k.rev, _p: { goal_index: 0, progress: "achieved", note: "حضر" } })).error);
   check("goal follow-up needs a progress level", !!(await co.c.rpc("edu_case_follow", { _id: caseId, _rev: k.rev, _p: { goal_index: 0, note: "متابعة" } })).error);
   check("stale revision refused", !!(await co.c.rpc("edu_case_follow", { _id: caseId, _rev: k.rev - 1, _p: { goal_index: 0, progress: "partial", note: "تحسن بسيط" } })).error);
-  check("partial progress recorded", !(await co.c.rpc("edu_case_follow", { _id: caseId, _rev: k.rev, _p: { goal_index: 0, progress: "partial", note: "تأخر مرة واحدة هذا الأسبوع" } })).error);
+  check("partial progress recorded", !(await co.c.rpc("edu_case_follow", { _id: caseId, _rev: k.rev, _p: { goal_index: 0, progress: "partial", note: "تأخر مر�� واحدة هذا الأسبوع" } })).error);
   k = must(await co.c.rpc("edu_detail", { _id: caseId }), "k6") as any;
   check("achieved with indicator evidence recorded", !(await co.c.rpc("edu_case_follow", { _id: caseId, _rev: k.rev, _p: { goal_index: 0, progress: "achieved", note: "سجل الحضور: لا تأخر خلال أربعة أسابيع متتالية" } })).error);
   k = must(await co.c.rpc("edu_detail", { _id: caseId }), "k7") as any;

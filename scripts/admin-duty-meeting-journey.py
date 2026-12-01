@@ -43,7 +43,7 @@ async def main():
         await vp.get_by_role("tab", name="القائمة والتقارير").click(); await vp.wait_for_timeout(2500)
         async with vp.expect_download() as dl: await vp.get_by_role("button", name="Excel").first.click()
         x = "/tmp/browser/adm2/duties.xlsx"; await (await dl.value).save_as(x); wb = openpyxl.load_workbook(x); txt = "\n".join(str(c.value) for r in wb.active.iter_rows() for c in r if c.value is not None)
-        chk("U10 duties Excel opens with Arabic names, dates and execution", "الفسحة ا��كبرى" in txt and T in txt and "نُفذت" in txt, txt[:300])
+        chk("U10 duties Excel opens with Arabic names, dates and execution", "الفسحة الكبرى" in txt and T in txt and "نُفذت" in txt, txt[:300])
         async with vp.expect_download() as dl: await vp.get_by_role("button", name="تنزيل PDF").first.click()
         pdf = open(await (await dl.value).path(), "rb").read(); chk("U11 duties PDF downloads", pdf[:4] == b"%PDF" and len(pdf) > 2000)
         # meetings (organized by the principal; vice principals no longer organize — scope-e2e 6a)

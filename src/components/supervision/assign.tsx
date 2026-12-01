@@ -31,7 +31,7 @@ export function Assignments({ org, me }: { org: string; me: SvMe }) { const tr =
     {!rows.length ? <EmptyState title={tr("ws19.assign.10")} hint={manage.length ? tr("ws19.assign.11") : me.owner ? "" : tr("ws19.assign.12")} />
       : <ul className="grid gap-3 lg:grid-cols-2">{rows.map((a) => <li key={a.id} className="rounded-2xl border bg-card p-4">
         <div className="flex items-start justify-between gap-2"><div><p className="font-bold">{a.supervisor}</p><p className="text-xs text-muted-foreground">{a.school}</p></div><span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${stTone[a.state]}`}>{ASG_STATE[a.state]}</span></div>
-        <p className="mt-2 flex items-center gap-1 text-xs"><CalendarClock className="size-3.5" />{riyadhText(a.starts_at)} {getLang() === "ar" ? "←" : "��"} {riyadhText(a.ends_at)}</p>
+        <p className="mt-2 flex items-center gap-1 text-xs"><CalendarClock className="size-3.5" />{riyadhText(a.starts_at)} {getLang() === "ar" ? "←" : "→"} {riyadhText(a.ends_at)}</p>
         <p className="mt-2 text-sm"><b>{tr("ws19.assign.13")}</b> {a.teachers.map((t) => t.name).join(tr("ws19.assign.14")) || "—"}</p>
         {a.courses.length > 0 && <p className="text-sm"><b>{tr("ws19.assign.15")}</b> {a.courses.map((t) => t.name).join(tr("ws19.assign.14"))}</p>}
         {a.subjects.length > 0 && <p className="text-sm"><b>{tr("ws19.assign.16")}</b> {a.subjects.map((t) => t.name).join(tr("ws19.assign.14"))}</p>}

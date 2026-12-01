@@ -85,7 +85,7 @@ async function main() {
   check("complete plan becomes ready and shared", !ready.error, ready.error);
   r = must(await t1.c.rpc("edu_detail", { _id: id }), "detail2") as any;
   check("diagnosis and goal details persisted", r.status === "ready" && r.plan.goal_details[0].mastery === goal.mastery && r.plan.baseline.total === "5", r.plan);
-  check("stale revision refused (concurrent edit)", !!(await t1.c.rpc("edu_save", { _school: S, _id: id, _rev: r.rev - 1, _p: P({ status: "ready", shared: true, description: "تعديل", goals: ["يج��ع كسرين"], plan }) })).error);
+  check("stale revision refused (concurrent edit)", !!(await t1.c.rpc("edu_save", { _school: S, _id: id, _rev: r.rev - 1, _p: P({ status: "ready", shared: true, description: "تعديل", goals: ["يجمع كسرين"], plan }) })).error);
   check("ready plan cannot go back to draft", !!(await t1.c.rpc("edu_save", { _school: S, _id: id, _rev: r.rev, _p: P({ status: "draft", description: "x", goals: ["يجمع كسرين"], plan }) })).error);
   const base = { ...r, kind: "student_plan" }; const mv = async (status: string, extra: any = {}) => { const cur = must(await t1.c.rpc("edu_detail", { _id: id }), "cur") as any; return t1.c.rpc("edu_save", { _school: S, _id: id, _rev: cur.rev, _p: { ...base, status, plan: { ...cur.plan, ...extra } } }); };
   check("ready → active", !(await mv("active")).error); check("active → review", !(await mv("review")).error);

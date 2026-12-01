@@ -13,7 +13,7 @@ begin
     returning id, school_id into inbox, sch;
     if inbox is null then
       if exists (select 1 from api_inbox where id = _id and key_id = k.id) then return _api_err(409, 'not_pending', 'لا يمكن إلغاء طلب اتُّخذ فيه قرار'); end if;
-      return _api_err(404, 'not_found', 'الطلب غير موجود أو لا يخص هذا المفتاح');
+      return _api_err(404, 'not_found', 'الطلب غير موجود أو ل�� يخص هذا المفتاح');
     end if;
     return jsonb_build_object('status', 200, 'body', jsonb_build_object('data', jsonb_build_object('id', inbox, 'status', 'cancelled')), 'rid', inbox, 'sid', sch, 'changes', jsonb_build_object('cancelled', inbox));
   end if;

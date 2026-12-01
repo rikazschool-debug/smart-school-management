@@ -20,7 +20,7 @@ try {
   const cases: [string, string, string, (d: any) => boolean][] = [
     ["finance", "أريد كل يوم متابعة الطلاب الذين عليهم متأخرات أكبر من 2000 ريال، وإرسال إشعار لولي أمر كل طالب، ثم إعادة التحقق بعد ثلاثة أيام، وإذا ظل الطالب مطابقًا للشروط يتم التصعيد إلى مدير المدرسة.", "ds.student_accounts",
       (d) => JSON.stringify(d.def).includes("2000") && JSON.stringify(d.def).includes("4320") && JSON.stringify(d.def).includes("guardian")],
-    ["documents", "نبهني قبل انتهاء تراخيص ووثائق المدارس بثلاثين يومًا وأرسل الإشعار لمسؤول الو��يقة", "", (d) => /org_docs|adm\.doc/.test(d.event)],
+    ["documents", "نبهني قبل انتهاء تراخيص ووثائق المدارس بثلاثين يومًا وأرسل الإشعار لمسؤول الوثيقة", "", (d) => /org_docs|adm\.doc/.test(d.event)],
     ["hr", "تابع عقود الموظفين التي تنتهي خلال 45 يومًا وأشعر مسؤول الموارد البشرية في المدرسة", "", (d) => /hr_docs/.test(d.event)],
     ["maintenance", "إذا تأخر طلب صيانة أكثر من 3 أيام صعّده إلى مدير المدرسة", "", (d) => /maintenance/.test(d.event)],
     ["report", "أريد تقريرًا أسبوعيًا مجمعًا بطلبات الصيانة المفتوحة لكل مدرسة يُشارك مع مدير المدرسة دون إرسال رسائل", "", (d) => d.def?.mode === "batch" && JSON.stringify(d.def).includes("report")],

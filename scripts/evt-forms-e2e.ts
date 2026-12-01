@@ -64,7 +64,7 @@ try {
   check("new trip gets newest published form", eff.d.version === 1 && eff.d.source === "group" && eff.d.body.fields[0].label === "وسيلة النقل" && eff.d.body.core.title.label === "اسم الرحلة", eff.d);
 
   // 3. create trip with transport answer → saved & shown in details
-  const base = (kind: string, school: string, extra: any, tv: any) => ({ _p: { kind, school_id: school, title: "رحلة تجر��ة النماذج", target: { all: true }, sessions: [{ starts_at: soon(48) }], extra, tpl_version: tv,
+  const base = (kind: string, school: string, extra: any, tv: any) => ({ _p: { kind, school_id: school, title: "رحلة تجربة النماذج", target: { all: true }, sessions: [{ starts_at: soon(48) }], extra, tpl_version: tv,
     ...(kind === "course" ? { audience: "both" } : {}) } });
   const miss = await R(p1, "evt_save", base("trip", S1, {}, eff.d.version_id));
   check("required custom field enforced", !!miss.e && /وسيلة النقل/.test(miss.e.message), miss);

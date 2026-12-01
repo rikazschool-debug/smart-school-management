@@ -83,7 +83,7 @@ try {
   check("cross branch student is refused", !!(await place(vp.c, foreign, s1)).error);
   const tag = must(await owner.c.rpc("pp_tag_save", { _org: org, _id: null, _name: "متابعة التسكين", _color: "green", _kinds: ["student"], _active: true }));
   check("vice assigns tag without record edit", !(await vp.c.rpc("pp_tag_set", { _kind: "student", _id: kid, _tag: tag, _on: true })).error);
-  check("tag grant cannot manage dictionary", !!(await vp.c.rpc("pp_tag_save", { _org: org, _id: null, _name: "غير مسموح", _color: "green", _kinds: ["student"], _active: true })).error);
+  check("tag grant cannot manage dictionary", !!(await vp.c.rpc("pp_tag_save", { _org: org, _id: null, _name: "غير م��موح", _color: "green", _kinds: ["student"], _active: true })).error);
   check("tag branch isolation", !!(await vp.c.rpc("pp_tag_set", { _kind: "student", _id: foreign, _tag: tag, _on: true })).error);
   must(await owner.c.rpc("perm_override_set", { _org: org, _user: vp.id, _section: "people_family", _action: "place", _effect: "deny", _scope: null, _reason: "تجربة المنع" }));
   check("explicit deny defeats role", !!(await place(vp.c, kid, s1)).error);

@@ -229,7 +229,7 @@ create or replace function public.gv_slots(_school uuid, _from date, _to date, _
 returns table(day date, at text, free boolean) language plpgsql stable security definer set search_path to 'public' as $$
 declare s gv_settings; nowl timestamp := now() at time zone 'Asia/Riyadh'; f date := greatest(coalesce(_from, school_today()), school_today()); t date; begin
   if not (_gv_ok(_school,'manage') or exists(select 1 from students st join student_guardians sg on sg.student_id=st.id join guardians g on g.id=sg.guardian_id
-       where st.school_id=_school and g.user_id=auth.uid() and sg.verified and sg.can_follow)) then raise exception 'غ��ر مصرح' using errcode='42501'; end if;
+       where st.school_id=_school and g.user_id=auth.uid() and sg.verified and sg.can_follow)) then raise exception 'غير مصرح' using errcode='42501'; end if;
   select * into s from gv_settings where school_id=_school;
   if s.school_id is null or not s.enabled then return; end if;
   t := least(coalesce(_to, f + 13), f + 30, school_today() + 90);
