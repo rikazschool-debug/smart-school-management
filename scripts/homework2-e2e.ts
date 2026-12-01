@@ -122,7 +122,7 @@ try {
   const after = (await admin.from("homework_targets").select("join_status, removed_at, extended_due").eq("homework_id", hw).eq("student_id", st4.id).single()).data;
   check("H13g approved joiner becomes target with own due", !dec.error && after?.join_status === "added" && !after?.removed_at, [dec.error, after]);
   await t1.c.rpc("set_homework_status", { _id: hwA, _status: "closed", _reason: null });
-  const st6 = await ins("students", { full_name: "بعد الإغلاق" });
+  const st6 = await ins("students", { full_name: "بعد ال��غلاق" });
   await admin.from("enrollments").insert({ school_id: S, student_id: st6.id, section_id: sec.id, year_id: year.id, start_date: "2026-11-01" });
   check("H13h closed homework never attaches new joiners", !(await admin.from("homework_targets").select("student_id").eq("homework_id", hwA).eq("student_id", st6.id)).data!.length);
   // H14 reports

@@ -47,7 +47,7 @@ async function rows(n: number) {
   return (await db.query<{ name: string }>("select name from academic_catalog order by name")).rows;
 }
 it.each([1, 2, 9])("approved owner, school member or platform admin %i reads shared reference values", async n => {
-  expect((await rows(n)).map(row => row.name)).toEqual(["1448/1449", "الفصل الدراسي الأول"]);
+  expect((await rows(n)).map(row => row.name)).toEqual(["1448/1449", "الفصل ا��دراسي الأول"]);
 });
 it("authentication without approved membership does not grant catalog access", async () => {
   expect(await rows(8)).toEqual([]);

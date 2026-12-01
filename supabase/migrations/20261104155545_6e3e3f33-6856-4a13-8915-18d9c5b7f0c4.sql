@@ -372,7 +372,7 @@ begin
   if t.id is null or t.user_id = auth.uid() then raise exception 'غير مصرح'; end if;
   gv := _ev_ok(t.school_id,'ev_guardian','view');
   vv := _ev_ok(t.school_id,'ev_visits','view') and (_ev_wide(t.school_id,'ev_visits','view') or _ev_assigned(t.id));
-  if not (gv or vv) then raise exception 'غير م��رح'; end if;
+  if not (gv or vv) then raise exception 'غير مصرح'; end if;
   return jsonb_build_object('teacher', jsonb_build_object('id',t.id,'name',t.full_name), 'can', jsonb_build_object('guardian',gv,'visits',vv),
     'guardian', case when not gv then jsonb_build_object('ratings',0,'raters',0,'students',0,'by_version','[]'::jsonb,'comments','[]'::jsonb) else jsonb_build_object(
       'ratings',(select count(*) from ev_guardian where teacher_id=_teacher),

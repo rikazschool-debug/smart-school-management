@@ -628,7 +628,7 @@ begin
     select jsonb_agg(to_jsonb(x) - 'run_id' order by x.employee_id) into snap from hr_pay_lines x where x.run_id=_id;
     update hr_pay_runs set status='finance_review', version=version+1, submitted_by=auth.uid(), submitted_at=now(), reviewed_version=null, reviewed_by=null, reviewed_at=null, return_reason=null, rev=rev+1 where id=_id returning * into r;
     insert into hr_pay_snapshots(run_id,version,lines,totals,by_user) values(_id,r.version,snap,r.totals,auth.uid());
-    perform _hr_py_notify(r.org_id,'finance_review',ttl||' بانتظار المراجعة المالية','النسخة '||r.version,'/app/hr/payroll?r='||_id,'hr-run:'||_id||':v'||r.version||':review',auth.uid());
+    perform _hr_py_notify(r.org_id,'finance_review',ttl||' بانتظار المراجعة المالية','��لنسخة '||r.version,'/app/hr/payroll?r='||_id,'hr-run:'||_id||':v'||r.version||':review',auth.uid());
   elsif _action='review' then
     if r.status <> 'finance_review' or r.reviewed_version is not null or not _hr_py_ok(r.org_id,'finance_review') then raise exception 'غير مصرح بالمراجعة المالية'; end if;
     if r.submitted_by = auth.uid() then raise exception 'لا يراجع المسير من أعدّه'; end if;

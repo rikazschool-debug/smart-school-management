@@ -803,7 +803,7 @@ const ar: Record<string, string> = {
   "ws22.pc.requests.83": "أُغلقت {closed_at} — {closed_by}",
   "ws22.pc.requests.84": "التسوية (مغلقة)",
   "ws22.pc.requests.85": "مطابقة التسوية",
-  "ws22.pc.requests.86": "المصروفات المعتمدة: {approved} · قبل الضريبة {net} · الضريبة {vat} · الإجمالي {total} · المعاد {returned} · المرحّل {carried} �� الفروق المعالجة {adjusted}",
+  "ws22.pc.requests.86": "المصروفات المعتمدة: {approved} · قبل الضريبة {net} · الضريبة {vat} · الإجمالي {total} · المعاد {returned} · المرحّل {carried} · الفروق المعالجة {adjusted}",
   "ws22.pc.requests.87": "إغلاق العهدة",
   "ws22.pc.requests.88": "ملاحظة الإغلاق (المطابقة الفعلية)",
   "ws22.pc.requests.89": "أُغلقت العهدة",

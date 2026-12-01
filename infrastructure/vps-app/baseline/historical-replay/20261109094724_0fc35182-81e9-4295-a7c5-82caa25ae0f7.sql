@@ -264,7 +264,7 @@ begin
 end $$;
 create or replace function public.mq_number_map(_org uuid, _number text, _school uuid, _label text) returns void language plpgsql security definer set search_path=public as $$
 begin
-  if not _mq_ok(_org,null,'manage') or (_school is not null and school_org(_school) is distinct from _org) then raise exception 'غير مصرح'; end if;
+  if not _mq_ok(_org,null,'manage') or (_school is not null and school_org(_school) is distinct from _org) then raise exception '��ير مصرح'; end if;
   update mq_numbers set school_id=_school, label=nullif(trim(_label),''), updated_at=now() where org_id=_org and number=_number;
   if not found then raise exception 'الرقم غير موجود'; end if;
   update mq_calls set school_id=_school where org_id=_org and service_number=_number and coalesce(school_source,'number')='number';

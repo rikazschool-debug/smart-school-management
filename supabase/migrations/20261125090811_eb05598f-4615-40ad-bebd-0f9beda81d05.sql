@@ -261,7 +261,7 @@ begin
   if op = 'delete' then return _api_err(405, 'delete_not_supported', 'الحذف غير متاح عبر API؛ الإلغاء والتسويات تتم داخل ركاز بالإجراءات المعتمدة'); end if;
   if not coalesce((r->'ops'->>op)::boolean, false) then return _api_err(405, 'operation_not_supported', 'هذه العملية غير مدعومة لهذا المورد'); end if;
   if op = 'create' and _path[2] is not null then return _api_err(405, 'method_not_allowed', 'الإضافة تتم على المورد دون معرّف'); end if;
-  if op = 'update' and _path[2] is null then return _api_err(405, 'method_not_allowed', 'التعديل يتطلب معرّف السجل'); end if;
+  if op = 'update' and _path[2] is null then return _api_err(405, 'method_not_allowed', 'التعديل يتطلب معرّف ال��جل'); end if;
   if op = 'read' and k.direction = 'in' then return _api_err(403, 'direction_denied', 'المفتاح مخصص لاستقبال البيانات في ركاز فقط'); end if;
   if op <> 'read' and k.direction = 'out' then return _api_err(403, 'direction_denied', 'المفتاح مخصص لإرسال البيانات من ركاز فقط'); end if;
   sc := coalesce(k.scopes->res, '{}'::jsonb);
@@ -407,7 +407,7 @@ begin
     end if;
   end if;
   if out is null and _idem is not null and op in ('create', 'update') then
-    if _idem !~ '^[A-Za-z0-9_.:-]{8,100}$' then out := _api_err(400, 'bad_idempotency_key', 'Idempotency-Key: من 8 إلى 100 خانة (حروف إنجليز��ة وأرقام و _ . : -)');
+    if _idem !~ '^[A-Za-z0-9_.:-]{8,100}$' then out := _api_err(400, 'bad_idempotency_key', 'Idempotency-Key: من 8 إلى 100 خانة (حروف إنجليزية وأرقام و _ . : -)');
     else
       h := encode(digest(_method || ' ' || array_to_string(_path, '/') || ' ' || coalesce(_body::text, ''), 'sha256'), 'hex');
       insert into api_idem(key_id, idem_key, req_hash) values (k.id, _idem, h) on conflict do nothing;

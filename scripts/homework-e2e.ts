@@ -36,7 +36,7 @@ try {
   const term = await ins("terms", { name: "الفصل الدراسي الأول", year_id: year.id, start_date: "2026-08-20", end_date: "2027-01-15" });
   const sec = await ins("sections", { name: "أ", grade_id: grade.id, year_id: year.id, term_id: term.id, capacity: 30 });
   const sec2 = await ins("sections", { name: "ب", grade_id: grade.id, year_id: year.id, term_id: term.id, capacity: 30 });
-  const dA = await ins("departments", { name: "الع��وم" }), dB = await ins("departments", { name: "اللغات" });
+  const dA = await ins("departments", { name: "العلوم" }), dB = await ins("departments", { name: "اللغات" });
   const subj = await ins("subjects", { name: "فيزياء", department_id: dA.id });
   const course = await ins("courses", { year_id: year.id, subject_id: subj.id, section_id: sec.id });
   const course2 = await ins("courses", { year_id: year.id, subject_id: subj.id, section_id: sec2.id });

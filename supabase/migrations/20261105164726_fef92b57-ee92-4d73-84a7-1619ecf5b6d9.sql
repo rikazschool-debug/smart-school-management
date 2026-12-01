@@ -84,7 +84,7 @@ begin
   if cy.status<>'open' then raise exception 'الدورة مغلقة'; end if;
   select * into e from hr_employees where id=_emp; if not found or e.org_id<>cy.org_id then raise exception 'الموظف غير موجود في المؤسسة'; end if;
   sch := _hr_emp_school(e.id);
-  if sch is null or not _hr_pf_ok(sch,'assign') then raise exception 'غير مصرح'; end if;
+  if sch is null or not _hr_pf_ok(sch,'assign') then raise exception 'غير مص��ح'; end if;
   select * into f from hr_pf_forms where id=_form and org_id=cy.org_id and active; if not found then raise exception 'النموذج غير متاح'; end if;
   select * into v from hr_pf_form_versions where form_id=f.id and version=f.current_version;
   if _evaluator is null or _evaluator = e.user_id then raise exception 'لا يقيّم الموظف نفسه'; end if;

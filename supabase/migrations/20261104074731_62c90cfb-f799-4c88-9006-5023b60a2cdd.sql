@@ -87,7 +87,7 @@ begin
     return jsonb_build_object('ok',true,'ref',a.ref,'duplicate',true);
   end;
   insert into ad_events(app_id, actor, action, body) values (a.id, null, 'create', 'ورد من نموذج الموقع ('||s.name||')'||case when sch is null then ' — بانتظار تحديد الفرع' else '' end);
-  if dflt is not null then perform _ad_notify(a, dflt, 'طلب قبول جديد مسن�� إليك', 'ad-assign:'||a.id||':'||dflt); end if;
+  if dflt is not null then perform _ad_notify(a, dflt, 'طلب قبول جديد مسند إليك', 'ad-assign:'||a.id||':'||dflt); end if;
   if sch is null then
     for owner in select user_id from memberships where org_id=s.org_id and role='org_owner' and is_active loop
       perform _notify(owner, null, 'admissions', 'طلب قبول بانتظار تحديد الفرع', a.ref||' — '||coalesce(a.raw_school,''), '/app/admissions?r='||a.id, 'ad-pending:'||a.id||':'||owner);

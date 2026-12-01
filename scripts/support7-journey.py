@@ -22,7 +22,7 @@ async def main():
         await o.fill("#sf-q", "إداري"); await o.wait_for_timeout(2500)
         c = o.get_by_label("المؤهلون للمتابعة")
         txt = await c.inner_text() if await c.count() else ""
-        check("2 candidates show branch staff only with role and branch", "إداري الأولى" in txt and "إداري الثانية" not in txt and "مدرسة الأولى" in txt, txt)
+        check("2 candidates show branch staff only with role and branch", "إدار�� الأولى" in txt and "إداري الثانية" not in txt and "مدرسة الأولى" in txt, txt)
         await c.get_by_role("button").first.click(); await o.wait_for_timeout(2500)
         check("3 follower added and listed", "إداري الأولى" in await panel.inner_text())
         await o.screenshot(path=SH + "s7_owner.png")

@@ -72,7 +72,7 @@ create or replace function public._evt_core(_kind text) returns jsonb language s
   select jsonb_build_array(
     jsonb_build_object('id','title','label','الاسم','why','يُستخدم في القوائم والإشعارات والتقارير'),
     jsonb_build_object('id','description','label','الوصف','why','يظهر للمستهدفين وفي صفحة التسجيل'),
-    jsonb_build_object('id','location','label','المكان أو ا��رابط','why','يُرسل في الإشعارات'),
+    jsonb_build_object('id','location','label','المكان أو الرابط','why','يُرسل في الإشعارات'),
     jsonb_build_object('id','sessions','label','المواعيد','why','يعتمد عليها الحضور والتقويم والتنبيهات'))
   || case _kind
     when 'course' then jsonb_build_array(
@@ -91,7 +91,7 @@ create or replace function public._evt_core(_kind text) returns jsonb language s
 
 create or replace function public._evt_tpl_default(_kind text) returns jsonb language sql immutable set search_path to 'public' as $$
   select case when _kind='apply' then jsonb_build_object('core','{}'::jsonb,'fields',jsonb_build_array(
-      jsonb_build_object('id','full_name','kind','text','label','اسم المشارك','required',true,'role','name','audience','all'),
+      jsonb_build_object('id','full_name','kind','text','label','اسم المشا��ك','required',true,'role','name','audience','all'),
       jsonb_build_object('id','phone','kind','phone','label','جوال التواصل','required',true,'role','phone','audience','all'),
       jsonb_build_object('id','email','kind','email','label','البريد الإلكتروني','required',false,'role','email','audience','all'),
       jsonb_build_object('id','notes','kind','textarea','label','ملاحظات','required',false,'audience','all')))

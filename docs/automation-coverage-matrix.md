@@ -198,7 +198,7 @@
 | تقديم طلب إداري (`adm.request.submitted`) | إشعار للمعالج قائم |
 | إنشاء تكليف إداري (`adm.task.created`) | adm_task_create يُشعر المكلَّف |
 | قرب موعد تكليف (`adm.task.due_soon`) | adm_daily_reminders (18:00) |
-| إرسال إشعار من الب��ابة (`bc.notice.sent`) | bc_* يرسل بنفسه |
+| إرسال إشعار من البوابة (`bc.notice.sent`) | bc_* يرسل بنفسه |
 | اجتماع بوابة قادم (`bc.meeting.upcoming`) | adm_daily_reminders |
 | إنشاء طلب تسجيل (`ad.application.created`) | _ad_notify قائم |
 | تأخر استكمال طلب التسجيل (`ad.application.stale`) | ad_alerts_tick |

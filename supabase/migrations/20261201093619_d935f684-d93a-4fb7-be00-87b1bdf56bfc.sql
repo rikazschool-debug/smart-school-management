@@ -37,7 +37,7 @@ BEGIN
   IF dup IS NOT NULL THEN RAISE EXCEPTION 'المرحلة «%» مهيأة بالفعل في هذه المدرسة وهذا العام', dup USING errcode='23505'; END IF;
  ELSE
   SELECT coalesce(x.label,g.name) INTO dup FROM school_year_grades x JOIN grades g ON g.id=x.grade_id WHERE x.year_id=_year AND x.school_id=_school AND g.stage_id=_stage AND _academic_name_key(coalesce(x.label,g.name))=_academic_name_key(n) LIMIT 1;
-  IF dup IS NOT NULL THEN RAISE EXCEPTION 'الصف «%» مهيأ بالفعل في هذه المرحلة وهذا العام', dup USING errcode='23505'; END IF;
+  IF dup IS NOT NULL THEN RAISE EXCEPTION 'الصف «%» مهيأ ب��لفعل في هذه المرحلة وهذا العام', dup USING errcode='23505'; END IF;
  END IF;
  SELECT sort_order INTO k FROM (SELECT sort_order FROM academic_catalog WHERE kind=_kind AND name=n AND (_kind<>'grade' OR _academic_stage_key(stage)=_academic_stage_key(sn)) UNION ALL SELECT sort_order FROM org_academic_catalog WHERE org_id=o AND kind=_kind AND name=n AND (_kind<>'grade' OR _academic_stage_key(stage)=_academic_stage_key(sn))) c LIMIT 1;
  IF _kind='stage' THEN

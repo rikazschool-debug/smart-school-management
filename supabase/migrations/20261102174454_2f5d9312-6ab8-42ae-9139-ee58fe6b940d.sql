@@ -117,7 +117,7 @@ declare m adm_meetings; mem uuid[]; old uuid[]; nid uuid; p uuid; ts timestamptz
     if m.id is null or m.organizer <> auth.uid() then raise exception 'تعديل الاجتماع لمنظمه فقط'; end if;
     if m.status in ('cancelled','held') then raise exception 'لا يُعدّل اجتماع ملغى أو منعقد'; end if;
     if m.live_status = 'live' then raise exception 'لا يُعدّل الاجتماع أثناء البث'; end if;
-    if m.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذ�� الاجتماع من نافذة أخرى؛ أعد التحميل'; end if;
+    if m.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا الاجتماع من نافذة أخرى؛ أعد التحميل'; end if;
     if m.scope = 'org' and _school is not null and _school <> m.school_id and is_org_owner(m.org_id) and school_org(_school) = m.org_id then null; else _school := m.school_id; end if;
     sc := coalesce(_d->>'scope', m.scope);
   end if;
