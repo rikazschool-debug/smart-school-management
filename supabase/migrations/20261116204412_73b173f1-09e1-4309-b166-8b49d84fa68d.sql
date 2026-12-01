@@ -50,7 +50,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
 ('pd_plan','خطة التطوير الفردية','خطة لمعالجة احتياج مهني موثّق','pd_plan',false,
  '{"teacher":true,"create":["supervisor","principal"],"approve":"principal","sections":[
   {"title":"الاحتياج","fields":[{"key":"need_ref","label":"الاحتياج المرتبط","type":"text","required":true}]},
-  {"title":"ال��هداف","fields":[{"key":"goals","label":"الأهداف","type":"goals","required":true}]},
+  {"title":"الأهداف","fields":[{"key":"goals","label":"الأهداف","type":"goals","required":true}]},
   {"title":"الأنشطة","fields":[{"key":"actions","label":"الأنشطة","type":"actions","required":true},{"key":"review_date","label":"موعد المراجعة","type":"date"}]}]}',
  '{"create":"المشرف مع المعلم","approve":"المدير","view":"المعلم","export":"المدير"}',
  'مرتبطة باحتياج واحد على الأقل','خطة تطوير'),
@@ -68,7 +68,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  '{"create":["supervisor","principal","teacher"],"approve":"none","sections":[
   {"title":"التقييم","fields":[{"key":"program_ref","label":"البرنامج","type":"text","required":true},{"key":"trainer","label":"المدرب","type":"text","required":true},{"key":"q1","label":"وضوح العرض","type":"select","required":true,"options":["موافق","محايد","غير موافق"]},{"key":"q2","label":"التفاعل مع المشاركين","type":"select","required":true,"options":["موافق","محايد","غير موافق"]},{"key":"comments","label":"ملاحظات","type":"textarea"}]}]}',
  '{"create":"المشاركون أو المشرف","approve":"لا يوجد","view":"المشرف والمدير"}',
- 'منفصل عن تقييم البرنامج','آراء في المدرب'),
+ 'منفصل عن تقييم البرن��مج','آراء في المدرب'),
 ('learning_impact','قياس التعلم والتطبيق والأثر','قياس ما تعلّمه المشارك ومتابعة تطبيقه وأثره','impact',false,
  '{"teacher":true,"create":["supervisor","principal"],"approve":"principal","sections":[
   {"title":"قياس التعلم","fields":[{"key":"program_ref","label":"البرنامج","type":"text","required":true},{"key":"tool","label":"أداة القياس","type":"text","required":true},{"key":"pre","label":"النتيجة قبل","type":"number"},{"key":"post","label":"النتيجة بعد","type":"number"}]},

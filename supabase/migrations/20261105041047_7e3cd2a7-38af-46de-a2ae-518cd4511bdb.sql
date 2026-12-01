@@ -170,7 +170,7 @@ create or replace function public.hr_doc_type_save(_org uuid, _id uuid, _p jsonb
 declare t hr_doc_types; nm text := nullif(btrim(coalesce(_p->>'name','')),''); kinds text[]; days int[];
 begin
   if auth.uid() is null or not _hrs_org(_org,'hr_documents','settings') then raise exception 'غير مصرح'; end if;
-  if nm is null then raise exception 'اسم النوع مطلوب'; end if;
+  if nm is null then raise exception 'اسم النوع م��لوب'; end if;
   select coalesce(array_agg(x),'{}') into kinds from jsonb_array_elements_text(coalesce(_p->'required_kinds','[]')) x;
   if exists(select 1 from unnest(kinds) k where k not in ('fixed','open','part_time','temporary')) then raise exception 'نوع عقد غير صحيح'; end if;
   select coalesce(array_agg(distinct x::int order by x::int desc),'{}') into days from jsonb_array_elements_text(coalesce(_p->'alert_days','[]')) x;

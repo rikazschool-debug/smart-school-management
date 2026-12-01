@@ -418,7 +418,7 @@ begin
   select * into f from sv_forms where id=_id for update; if not found or f.org_id is null then raise exception 'النموذج غير موجود'; end if;
   if f.status<>'draft' then raise exception 'تُعدَّل المسودة فقط'; end if;
   if not (case when f.school_id is null then private._sv_forms_admin(f.org_id) else private._sv_principal(f.school_id) or private._sv_forms_admin(f.org_id) end) then raise exception 'غير مصرح'; end if;
-  if f.rev<>_rev then raise exception 'تغيّرت المسودة من مستخدم آخر؛ أعد تحميلها'; end if;
+  if f.rev<>_rev then raise exception 'تغيّرت المسودة من مستخدم آخر؛ أع�� تحميلها'; end if;
   perform private._sv_spec_ok(coalesce(_p->'spec', f.spec));
   update sv_forms set title=coalesce(nullif(btrim(_p->>'title'),''), title), purpose=coalesce(nullif(btrim(_p->>'purpose'),''), purpose), spec=coalesce(_p->'spec', spec),
     acceptance=coalesce(_p->>'acceptance', acceptance), outputs=coalesce(_p->>'outputs', outputs), source=coalesce(_p->'source', source),

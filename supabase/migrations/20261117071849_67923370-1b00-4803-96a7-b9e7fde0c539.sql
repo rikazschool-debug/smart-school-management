@@ -51,7 +51,7 @@ declare n sv4_needs; sch uuid; tid uuid; src text:=coalesce(_p->>'source',''); s
  if not exists(select 1 from teachers where id=tid and school_id=sch) then raise exception 'المعلم خارج الفرع'; end if;
  self:=private._sv_is_teacher(tid) and private._sv3_enabled(sch);
  if not (self or private._sv4_work(sch,tid)) then raise exception 'لا تملك نطاقًا ساريًا لهذا المعلم'; end if;
- if self and not private._sv4_work(sch,tid) then src:='teacher_request'; elsif src not in ('visit','recommendation','evidence','results','specialty') then raise exception 'اقتراح الاحتياج يستند إلى ��يارة أو توصية أو دليل أو تحليل نتائج أو احتياج تخصصي'; end if;
+ if self and not private._sv4_work(sch,tid) then src:='teacher_request'; elsif src not in ('visit','recommendation','evidence','results','specialty') then raise exception 'اقتراح الاحتياج يستند إلى زيارة أو توصية أو دليل أو تحليل نتائج أو احتياج تخصصي'; end if;
  if src<>'teacher_request' and length(trim(coalesce(_p->>'source_note','')))<3 then raise exception 'اذكر مرجع المصدر'; end if;
  if src='visit' and ref is not null and not exists(select 1 from sv_scheduled_visits where id=ref and school_id=sch and teacher_id=tid) then raise exception 'الزيارة المرجعية ليست لهذا المعلم'; end if;
  if src='recommendation' and ref is not null and not exists(select 1 from sv_recommendations r join sv_scheduled_visits v on v.id=r.visit_id where r.id=ref and v.school_id=sch and v.teacher_id=tid) then raise exception 'التوصية المرجعية ليست لهذا المعلم'; end if;
@@ -69,7 +69,7 @@ create or replace function private.sv4_need_review(_id uuid, _rev int, _decision
 declare n sv4_needs; begin select * into n from sv4_needs where id=_id for update;
  if n.id is null or not private._sv4_work(n.school_id,n.teacher_id) then raise exception 'مراجعة الاحتياج للمشرف ضمن إسناده أو إدارة الفرع'; end if;
  if n.created_by=auth.uid() or private._sv_is_teacher(n.teacher_id) then raise exception 'لا يراجع أحد احتياجًا سجّله أو يخصه'; end if;
- if n.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ أعد التحميل'; end if;
+ if n.rev is distinct from _rev then raise exception 'ت��يّ��ت النسخة؛ أعد التحميل'; end if;
  if n.status<>'proposed' or _decision not in ('accepted','declined') then raise exception 'قرار غير صالح لحالة الاحتياج'; end if;
  if _decision='declined' and length(trim(coalesce(_note,'')))<5 then raise exception 'سبب عدم الاعتماد مطلوب'; end if;
  update sv4_needs set status=_decision,review_note=nullif(trim(_note),''),reviewed_by=auth.uid(),reviewed_at=now(),rev=rev+1,updated_at=now() where id=_id;

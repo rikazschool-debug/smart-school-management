@@ -15,7 +15,7 @@ BEGIN
       s := (r->>'school_id')::uuid; d := (r->>'date')::date;
       IF TG_TABLE_NAME='lesson_attendance' THEN
         SELECT year_id INTO y FROM sections WHERE id=(r->>'section_id')::uuid;
-        IF NOT year_writable(y) THEN RAISE EXCEPTION 'العام الدراسي مغلق: لديك صلاحية العرض فقط' USING ERRCODE='42501'; END IF;
+        IF NOT year_writable(y) THEN RAISE EXCEPTION 'العام ا��دراسي مغلق: لديك صلاحية العرض فقط' USING ERRCODE='42501'; END IF;
       END IF;
     END IF;
     IF EXISTS(SELECT 1 FROM academic_years a WHERE a.school_id=s AND d BETWEEN a.start_date AND a.end_date AND NOT year_writable(a.id)) THEN

@@ -85,7 +85,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
       jsonb_build_object('key','ev_summary','label','الملخص والمؤشرات','parent','evaluation','actions',jsonb_build_array('view','export'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض الملخص والمؤشرات','export','تصدير الملخص (Excel/PDF)')),
       jsonb_build_object('key','ev_guardian','label','تقييمات أولياء الأمور','parent','evaluation','actions',jsonb_build_array('view','export'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض تقييما�� أولياء الأمور وملفات المعلمين','export','تصدير التقييمات'),'sensitive',true),
+        'labels',jsonb_build_object('view','عرض تقييمات أولياء الأمور وملفات المعلمين','export','تصدير التقييمات'),'sensitive',true),
       jsonb_build_object('key','ev_visits','label','الزيارات الصفية','parent','evaluation','actions',jsonb_build_array('view','execute','approve','edit'),'scopes',jsonb_build_array('assigned','branch','org'),
         'labels',jsonb_build_object('view','عرض الزيارات الصفية','execute','تنفيذ زيارات صفية','approve','اعتماد الزيارات أو إعادتها','edit','تصحيح زيارة معتمدة بسبب')),
       jsonb_build_object('key','ev_monthly','label','التقييم الشهري','parent','evaluation','actions',jsonb_build_array('view','execute','approve','edit','export'),'scopes',jsonb_build_array('branch','org'),
@@ -407,7 +407,7 @@ create or replace function public.ev_me(_school uuid) returns jsonb language sql
 create or replace function public.ev_settings_save(_org uuid, _due_day int, _reminders boolean) returns void language plpgsql security definer set search_path=public as $$
 begin
   if not is_org_owner(_org) then raise exception 'إعدادات دورة التقييم للمالك فقط'; end if;
-  if _due_day is null or _due_day < 1 or _due_day > 28 then raise exception '��وم الاستحقاق من 1 إلى 28'; end if;
+  if _due_day is null or _due_day < 1 or _due_day > 28 then raise exception 'يوم الاستحقاق من 1 إلى 28'; end if;
   insert into ev_settings(org_id,due_day,reminders,updated_by) values(_org,_due_day,coalesce(_reminders,true),auth.uid())
     on conflict (org_id) do update set due_day=excluded.due_day, reminders=excluded.reminders, updated_by=auth.uid(), updated_at=now();
   insert into ev_log(org_id,action,details) values(_org,'settings',jsonb_build_object('due_day',_due_day,'reminders',_reminders));

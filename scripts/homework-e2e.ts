@@ -26,7 +26,7 @@ const iso = (min: number) => new Date(Date.now() + min * 60000).toISOString();
 let org = "";
 try {
   const owner = await user("owner"), pr = await user("pr"), t1 = await user("t1"), t2 = await user("t2"), s1 = await user("s1"), s2 = await user("s2"), g1 = await user("g1"), dhO = await user("dho"), sup = await user("sup");
-  org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة الواجبات", _school_name: "فر��" })).data;
+  org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة الواجبات", _school_name: "فرع" })).data;
   const S = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(S);
   // fixture rows only: teacher records are created with the service role (authenticated has no direct read on teachers), as in homework2-e2e
   const ins = async (t: string, v: any) => { const r = await (t === "teachers" ? admin : owner.c).from(t).insert({ ...v, school_id: S }).select().single(); if (r.error) console.log(t, r.error); return r.data; };

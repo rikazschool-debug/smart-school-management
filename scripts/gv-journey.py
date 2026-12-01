@@ -41,7 +41,7 @@ async def main():
         await p.get_by_label("تفاصيل الزيارة").get_by_role("button", name="تأكيد الموعد").last.click(); await p.wait_for_timeout(3500)
         await p.screenshot(path=SH + "2_principal_confirmed.png")
         txt = await p.get_by_label("تفاصيل الزيارة").inner_text()
-        check("4 principal confirms with a host", "مؤكدة" in txt and "المع��م المستقبِل" in txt, txt)
+        check("4 principal confirms with a host", "مؤكدة" in txt and "المعلم المستقبِل" in txt, txt)
         await g.goto(B + "/app/family-visits"); await g.wait_for_timeout(4000)
         await g.screenshot(path=SH + "3_guardian_calendar.png")
         cal = await g.locator("main").inner_text()

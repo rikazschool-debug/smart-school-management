@@ -487,7 +487,7 @@ begin
   perform 1 from hr_employees where id=r.employee_id for update;
   select * into r from hr_leave_requests where id=_id for update;
   if r.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
-  if r.status not in ('pending_manager','returned') then raise exception 'لا يمكن تعديل الطلب في حال��ه الحالية'; end if;
+  if r.status not in ('pending_manager','returned') then raise exception 'لا يمكن تعديل الطلب في حالته الحالية'; end if;
   if length(coalesce(_note,'')) > 500 then raise exception 'الملاحظة أطول من المسموح'; end if;
   if r.parent_id is not null and _from <> r.start_date then raise exception 'تعديل إجازة معتمدة يغيّر تاريخ النهاية فقط'; end if;
   c := _hr_lv_check(r.employee_id,r.type_id,_from,_to,r.id,r.parent_id,false);

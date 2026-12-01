@@ -236,7 +236,7 @@ begin
     if school_org(sch) is distinct from _org then raise exception 'المدرسة لا تتبع المؤسسة'; end if;
     if not (_hr_org_ok(_org,'create') or _hr_school_ok(sch,'create')) then raise exception 'غير مصرح بإضافة موظف في هذه المدرسة'; end if;
     sens := _hr_org_ok(_org,'sensitive') or _hr_school_ok(sch,'sensitive');
-    if not sens and (nid is not null or nullif(_p->>'birth_date','') is not null or nullif(_p->>'nationality','') is not null) then raise exception 'إدخال البيانات الحساسة يحتاج صلاحية مستقلة'; end if;
+    if not sens and (nid is not null or nullif(_p->>'birth_date','') is not null or nullif(_p->>'nationality','') is not null) then raise exception 'إد��ال البيانات الحساسة يحتاج صلاحية مستقلة'; end if;
     if no is null then
       perform pg_advisory_xact_lock(hashtext('hr_no:'||_org));
       select 'E'||lpad((coalesce(max(nullif(regexp_replace(employee_no,'\D','','g'),'')::int),0)+1)::text,4,'0') into no from hr_employees where org_id=_org and employee_no ~ '^E[0-9]+$';
