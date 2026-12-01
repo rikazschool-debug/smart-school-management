@@ -114,7 +114,7 @@ begin
       into rows, tot from hr_hs_units u join hr_hs_properties p on p.id=u.property_id cross join lateral (select count(*)::int n from hr_hs_stays s where s.unit_id=u.id and s.end_date is null) o
       where u.org_id=_org and _hr_hs_ok(p.school_id,'view') and (sch is null or p.school_id=sch);
   when 'R10' then
-    cols := '["الموظف","المدرسة","ال��ورة","المقيّم","الحالة","النتيجة المنشورة","النهائية","اعتراض"]';
+    cols := '["الموظف","المدرسة","الدورة","المقيّم","الحالة","النتيجة المنشورة","النهائية","اعتراض"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.full_name,(select name from schools where id=r.school_id),c.name,_hr_name(r.evaluator),r.status,r.published_total,r.final_total,r.objection is not null) order by c.period_start desc, e.full_name),'[]')
       into rows from hr_pf_reviews r join hr_employees e on e.id=r.employee_id join hr_pf_cycles c on c.id=r.cycle_id
       where r.org_id=_org and _hr_pf_ok(r.school_id,'view') and e.user_id is distinct from auth.uid() and (sch is null or r.school_id=sch) and (st is null or r.status=st);

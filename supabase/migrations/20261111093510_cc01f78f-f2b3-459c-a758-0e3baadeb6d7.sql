@@ -105,7 +105,7 @@ begin
   if exists(select 1 from wa_transfers where conversation_id=c.id and status in ('pending','unknown')) then
     raise exception 'يوجد تحويل لم تتأكد نتيجته بعد، تحقّق منه أولًا'; end if;
   sc := _wa_transfer_scope(c, _school);
-  if sc is null then raise exception 'غير مصرح بالتحوي�� إلى هذا الفرع' using errcode='42501'; end if;
+  if sc is null then raise exception 'غير مصرح بالتحويل إلى هذا الفرع' using errcode='42501'; end if;
   if _kind = 'operator' then
     select l.user_id, l.wati_email into tu, em from wa_operator_links l where l.org_id=c.org_id and l.wati_id=_code and _wa_op_in(c.org_id, l.user_id, _school);
     if tu is null then raise exception 'الموظف غير مرتبط بـWATI في هذا الفرع'; end if;

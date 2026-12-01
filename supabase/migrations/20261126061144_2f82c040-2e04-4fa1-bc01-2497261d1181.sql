@@ -599,7 +599,7 @@ update au_sections set status='wired' where key in ('bt_homework','evt_trips','e
 
 update au_recipients set available=true, resolver='المعلمون المسندون فعليًا لشعبة الطالب أو منشئ الواجب (teacher_assignments حية) — لا بث جماعي' where code='teacher';
 update au_recipients set available=true, resolver='المشرف المسند لمعلمي السياق عبر supervisor_teachers في نفس المدرسة' where code='supervisor';
-update au_recipients set available=true, resolver='المدير المباشر من hr_assignments.manager_id النشط — مسارات الاعتماد الق��ئمة لا تتغير' where code='manager';
+update au_recipients set available=true, resolver='المدير المباشر من hr_assignments.manager_id النشط — مسارات الاعتماد القائمة لا تتغير' where code='manager';
 update au_recipients set available=true, resolver='ولي أمر الطالب في السياق: رابط student_guardians (can_follow) + عضوية ولي أمر نشطة في نفس المدرسة؛ إشعار داخلي فقط' where code='guardian';
 
 update au_actions set enabled=true, readiness='ready', side_effects='adm_tasks (needs_confirmation) + notifications', service='adm_tasks + _adm_log + _notify — مسار التأكيد القائم',
@@ -630,7 +630,7 @@ insert into au_variables(event_code,key,label,type,options,source) values
  ('edu.achievement.low','graded_count','عدد الدرجات','number',null,'homework_grades'),
  ('edu.achievement.low','school','المدرسة','uuid',null,'homework.school_id'),
  ('evt.item.upcoming','days_left','الأيام المتبقية','number',null,'evt_sessions.starts_at'),
- ('evt.item.upcoming','hours_left','الساعات المتبقية','number',null,'evt_sessions.starts_at'),
+ ('evt.item.upcoming','hours_left','الساعات المتب��ية','number',null,'evt_sessions.starts_at'),
  ('evt.item.upcoming','registered','عدد المسجلين','number',null,'evt_applications'),
  ('evt.item.upcoming','mode','نمط الحضور','status','{in_person,online,hybrid}','evt_items.mode'),
  ('evt.item.upcoming','school','المدرسة','uuid',null,'evt_items.school_id'),

@@ -54,7 +54,7 @@ BEGIN
   IF it->>'action'<>'promote' THEN RAISE EXCEPTION 'النقل للصف التالي فقط'; END IF;
   IF EXISTS(SELECT 1 FROM sections se WHERE se.id=en.section_id AND _grade_offered(_to_year,_promo_next_grade(_school,se.grade_id))) THEN RAISE EXCEPTION 'الصف التالي متاح في المدرسة الحالية'; END IF;
   SELECT x INTO opt FROM jsonb_array_elements(opts) x WHERE (x->>'school')::uuid=(it->>'receiving_school')::uuid AND (x->>'source_grade_id')::uuid=(SELECT grade_id FROM sections WHERE id=en.section_id) LIMIT 1;
-  IF opt IS NULL OR NOT EXISTS(SELECT 1 FROM jsonb_array_elements(opt->'sections') x WHERE x->>'id'=it->>'section') THEN RAISE EXCEPTION 'اختر مدرسة وشعبة استقبال متاحتين'; END IF;
+  IF opt IS NULL OR NOT EXISTS(SELECT 1 FROM jsonb_array_elements(opt->'sections') x WHERE x->>'id'=it->>'section') THEN RAISE EXCEPTION 'اختر مدرسة وشعبة ��ستقبال متاحتين'; END IF;
   INSERT INTO promo_items(school_id,student_id,from_year_id,to_year_id,from_enrollment_id,action,to_grade_id,to_section_id,decided_by,receiving_school_id,receiving_year_id) VALUES(_school,st.id,_from_year,_to_year,en.id,'promote',(opt->>'grade')::uuid,(it->>'section')::uuid,auth.uid(),(opt->>'school')::uuid,(opt->>'year')::uuid);
   n:=n+1;
   PERFORM _access_audit(school_org(_school),_school,'promo_transfer_prepare',st.user_id,null,null,null,jsonb_build_object('student',st.id,'school',opt->>'school','year',opt->>'year'),'تجهيز انتقال العام');
