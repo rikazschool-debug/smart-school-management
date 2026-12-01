@@ -65,7 +65,7 @@ async def main():
         await e.reload(); await e.wait_for_timeout(3000)
         check("11 employee sees manager reason", await e.get_by_text("اجعلها تبدأ الإثنين").count() >= 1)
         await e.locator("li button").filter(has_text="إجازة اعتيادية").first.click(); await e.wait_for_timeout(2000)
-        await e.get_by_role("button", name="تعديل ا��طلب").click()
+        await e.get_by_role("button", name="تعديل الطلب").click()
         await e.locator("#lv-ef").fill("2026-11-16"); await e.get_by_role("button", name="حفظ وإعادة الإرسال").click(); await e.wait_for_timeout(3000)
         await m.reload(); await m.wait_for_timeout(3000)
         await m.get_by_role("button").filter(has_text="معلمة الإجازات").first.click(); await m.wait_for_timeout(2500)

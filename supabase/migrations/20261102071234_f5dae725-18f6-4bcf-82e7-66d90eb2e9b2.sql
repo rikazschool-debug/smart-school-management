@@ -142,7 +142,7 @@ create or replace function public.gb_set_note(_gb uuid, _student uuid, _note tex
 begin
   if not public._gb_can_enter_student(_gb, _student) then raise exception 'الملاحظة متاحة لمعلم المقرر أثناء الرصد فقط'; end if;
   if not exists(select 1 from public._gb_roster(_gb) x where x.student_id=_student and x.active) then raise exception 'الطالب ليس ضمن طلاب المقرر'; end if;
-  if length(coalesce(_note,'')) > 500 then raise exception 'الملاحظة أطول من 500 حرف'; end if;
+  if length(coalesce(_note,'')) > 500 then raise exception 'الملاحظ�� أطول من 500 حرف'; end if;
   if coalesce(trim(_note),'')='' then delete from gradebook_notes where gradebook_id=_gb and student_id=_student;
   else insert into gradebook_notes(gradebook_id, student_id, note, updated_by) values (_gb, _student, trim(_note), auth.uid())
     on conflict (gradebook_id, student_id) do update set note=excluded.note, updated_by=excluded.updated_by, updated_at=now(); end if;

@@ -16,7 +16,7 @@ declare org uuid := coalesce(_org, school_org(_school)); er text[]; begin
       if er is null then raise exception 'موقع غير صالح'; end if;
     end if;
   elsif _purpose in ('meeting','decision') then
-    if _school is null or not _adm_can_organize(_school) then raise exception 'اختيار المدعوين لمنظمي الاجتماعات فقط'; end if;
+    if _school is null or not _adm_can_organize(_school) then raise exception 'اختيار ا��مد��وين لمنظمي الاجتماعات فقط'; end if;
     if _purpose = 'meeting' and _org is not null and not is_org_owner(org) then raise exception 'الاجتماع بين الفروع لمالك المؤسسة فقط'; end if;
   else raise exception 'غرض غير معروف';
   end if;

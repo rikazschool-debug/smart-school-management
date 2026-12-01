@@ -16,7 +16,7 @@ declare sch uuid[]; r1 jsonb; r2 jsonb; r3 jsonb; r4 jsonb; h numeric; r5 jsonb;
  if cardinality(sch)=0 then raise exception 'لا يوجد فرع ضمن صلاحيتك في الإشراف التربوي'; end if;
  scope:=case when is_org_owner(_org) then 'المالك: كل الفروع المختارة'
   when exists(select 1 from unnest(sch) x where private._sv_principal(x)) then 'مدير الفرع: فرعك'
-  when exists(select 1 from unnest(sch) x where exists(select 1 from private._sv_live(x))) then 'المشرف: المعلمون في إسنادك الساري فقط'
+  when exists(select 1 from unnest(sch) x where exists(select 1 from private._sv_live(x))) then 'المشرف: المعلمون ف�� إسنادك الساري فقط'
   else 'المعلم: بياناتك فقط' end;
 
  select coalesce(jsonb_agg(jsonb_build_object('id',r.id,'title',coalesce(r.form_snapshot->>'title','سجل')||' — '||coalesce(private._sv_name(private._sv4_teacher_user(r.teacher_id)),'—'),'school',sc.name,'date',(r.submitted_at at time zone tz)::date,'status',r.status,'hit',r.status='approved','upd',r.updated_at)),'[]') into r1

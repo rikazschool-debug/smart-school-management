@@ -4,7 +4,7 @@ DECLARE o uuid:=school_org(_school); yn text;
 BEGIN
  IF auth.uid() IS NULL OR NOT can_place_students(_school) OR NOT year_allowed(_from_year) OR NOT year_writable(_to_year) THEN RAISE EXCEPTION 'ليست لديك صلاحية التسكين' USING ERRCODE='42501'; END IF;
  SELECT name INTO yn FROM academic_years WHERE id=_to_year AND school_id=_school AND status<>'closed';
- IF yn IS NULL OR NOT EXISTS(SELECT 1 FROM academic_years WHERE id=_from_year AND school_id=_school) THEN RAISE EXCEPTION 'عام غير صا��ح'; END IF;
+ IF yn IS NULL OR NOT EXISTS(SELECT 1 FROM academic_years WHERE id=_from_year AND school_id=_school) THEN RAISE EXCEPTION 'عام غير صالح'; END IF;
  RETURN coalesce((WITH source AS (
   SELECT DISTINCT sec.grade_id,g.name grade_name,g.sort_order grade_order,st.name stage_name,st.sort_order stage_order FROM enrollments e JOIN sections sec ON sec.id=e.section_id JOIN grades g ON g.id=sec.grade_id JOIN stages st ON st.id=g.stage_id WHERE e.year_id=_from_year AND e.school_id=_school
  ), catalog AS (

@@ -74,7 +74,7 @@ export const HR_FIELDS: HrField[] = [
   { key: "id_version", label: "رقم النسخة", group: "docs", kind: "text", where: "prof", sensitive: true, syn: ["رقم نسخة الهوية", "id version", "id version number"] },
   { key: "iqama_profession", label: "المهنة في الإقامة", group: "docs", kind: "text", where: "prof", sensitive: true, syn: [] },
   { key: "display_name", label: "الاسم المعروض", group: "personal", kind: "text", where: "base", syn: ["اسم العرض", "display name"] },
-  { key: "category", label: "الت��ني�� الوظيفي", group: "job", kind: "category", where: "meta", syn: ["التصنيف", "category"] },
+  { key: "category", label: "التصنيف الوظيفي", group: "job", kind: "category", where: "meta", syn: ["التصنيف", "category"] },
   { key: "hire_date", label: "تاريخ المباشرة", group: "job", kind: "date", where: "base", syn: ["تاريخ التعيين", "hire date"] },
 ];
 /** Excel template columns = the «إضافة موظف» tabs 1–6 in the same order (computed rows and the Iqama profession excluded).

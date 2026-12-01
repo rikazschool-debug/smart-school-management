@@ -7,7 +7,7 @@ export const LEGACY_ORG = "a9a4b7e2-ab44-4bcf-a1bf-ebce6489f074";
 
 async function aesKey() {
   const raw = process.env["MQ_CRED_KEY"];
-  if (!raw) throw new Error("مفتاح التشفير غير مضبو��");
+  if (!raw) throw new Error("مفتاح التشفير غير مضبوط");
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw));
   return crypto.subtle.importKey("raw", d, "AES-GCM", false, ["encrypt", "decrypt"]);
 }

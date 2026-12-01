@@ -645,7 +645,7 @@ begin
     if r.status <> 'finance_review' or not _hr_py_ok(r.org_id,'approve') then raise exception 'غير مصرح باعتماد المسير'; end if;
     if r.reviewed_version is distinct from r.version then raise exception 'تعتمد الإدارة النسخة التي راجعتها المالية فقط؛ هذه النسخة لم تُراجع'; end if;
     if r.reviewed_by = auth.uid() or r.submitted_by = auth.uid() then raise exception 'يعتمد المسير شخص غير من أعدّه أو راجعه'; end if;
-    if not exists(select 1 from hr_pay_snapshots where run_id=_id and version=r.version) then raise exception 'لا توجد نسخة مراجعة محفوظة'; end if;
+    if not exists(select 1 from hr_pay_snapshots where run_id=_id and version=r.version) then raise exception 'لا توجد نس��ة مراجعة محفوظة'; end if;
     update hr_pay_runs set status='approved', approved_by=auth.uid(), approved_at=now(), approved_version=version, rev=rev+1 where id=_id;
     for l in select * from hr_pay_lines where run_id=_id and status='included' loop
       for it in select * from jsonb_array_elements(l.items) loop

@@ -6,7 +6,7 @@
 
 ## 1. الوضع الحالي (بالأدلة)
 
-| المكوّن | الموجود | المصدر |
+| المك��ّن | الموجود | المصدر |
 |---|---|---|
 | المحرك | محرك Postgres واحد: قواعد `{schedule, when, steps}`، طابور دائم `au_jobs` (`SKIP LOCKED`)، مفاتيح منع تكرار، إعادة محاولة، عزل، حدود (`max_per_user_day`, `family_max_day`, `per_org_batch`)، تأجيل ثم إلغاء بسبب | `_au_exec`, `au_jobs`, `au_settings` |
 | التشغيل | العامل المركزي `rikaz-automation` كل دقيقة + `rikaz-homework-tick`؛ لا Cron لكل قاعدة | `au_job_catalog` (14 وظيفة) |
