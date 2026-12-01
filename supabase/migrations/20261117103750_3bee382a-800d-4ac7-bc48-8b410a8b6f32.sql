@@ -168,7 +168,7 @@ begin
       {"key":"period","label":"الفترة","type":"text","required":true},
       {"key":"scope","label":"النطاق (الصفوف/المواد)","type":"text","required":true}]},
     {"title":"العينة والحدود","fields":[
-      {"key":"sample","label":"العينة","type":"textarea","required":true,"example":"84 طالبً�� مقيسًا من 90؛ 4 غائبون و2 معفيان (لا يُحتسبون صفرًا)."},
+      {"key":"sample","label":"العينة","type":"textarea","required":true,"example":"84 طالبًا مقيسًا من 90؛ 4 غائبون و2 معفيان (لا يُحتسبون صفرًا)."},
       {"key":"skills_map","label":"ربط النتائج بالمهارات","type":"select","required":true,"options":["يوجد ربط موثّق","لا يوجد ربط موثّق"]},
       {"key":"skills","label":"المهارات وفق الربط الموثّق","type":"textarea","required":true,"when":{"field":"skills_map","eq":"يوجد ربط موثّق"}},
       {"key":"limits","label":"حدود المقارنة","type":"textarea","required":true,"help":"مثل اختلاف الاختبار أو المقياس أو العينة بين فترتين."}]},
@@ -228,7 +228,7 @@ begin
     {"title":"المحتوى","fields":[
       {"key":"summary","label":"الملخص","type":"textarea","required":true},
       {"key":"achievements","label":"الإنجازات","type":"textarea","required":true},
-      {"key":"linked","label":"السجلات المعتمدة المرتبطة","type":"list","required":true,"help":"اذكر كل سجل مرة واحدة برقمه."},
+      {"key":"linked","label":"السجلات المعتمدة المرتبطة","type":"list","required":true,"help":"اذكر كل سجل مر�� واحدة برقمه."},
       {"key":"obstacles","label":"العوائق","type":"textarea"},
       {"key":"no_data","label":"مجالات لا توجد لها بيانات","type":"textarea","help":"اكتب «لا توجد بيانات» بدل الصفر."},
       {"key":"recommendations","label":"التوصيات","type":"textarea"},

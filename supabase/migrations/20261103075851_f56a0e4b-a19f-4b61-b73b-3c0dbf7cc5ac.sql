@@ -117,7 +117,7 @@ declare names text[] := array['الأحد','الاثنين','الثلاثاء','
       raise exception 'أوقات الاستجابة والحل يجب أن تكون موجبة، ووقت الرد لا يتجاوز وقت الحل'; end if;
   end loop;
   if _escalate is not null and (_org is null or not exists(select 1 from memberships m where m.user_id=_escalate and m.org_id=_org and m.is_active and m.role not in ('student','guardian'))) then
-    raise exception 'مسؤول التصعيد يجب أن يكون موظفًا نشطًا في ا��مؤ��سة'; end if;
+    raise exception 'مسؤول التصعيد يجب أن يكون موظفًا نشطًا في المؤسسة'; end if;
   select string_agg(names[d+1], '، ' order by d) into txt from unnest(_days) d;
   txt := txt || '، ' || to_char(_start, 'HH24:MI') || ' – ' || to_char(_end, 'HH24:MI');
   if exists(select 1 from support_settings where org_id is not distinct from _org) then

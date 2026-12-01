@@ -5,7 +5,7 @@ export function storageIsSafe(config){
  if(config.storage_only===true)return config.delivery_enabled===false&&!config.delivery_url;
  return config.raw_delivery_only===true&&config.production_delivery_approved===true&&config.delivery_mode==='unix'&&config.receiver_socket===RECEIVER_SOCKET;
 }
-const reasons={receiver_not_prepared:'لم يكتمل اعتماد ��ستقبل ركاز ومفتاح المؤسسة.',local_only:'الموقع مخصص للحفظ المحلي ولا يُرسل إلى ركاز.',inactive_scope:'المؤسسة أو الموقع أو الجهاز غير فعال إداريًا.',binding_mismatch:'ربط مؤسسة الجسر لا يطابق مؤسسة ركاز المعتمدة.',not_approved:'لم يُعتمد إرسال الحركات الجديدة لهذا الجهاز.',registry_not_synced:'لم يقرأ ركاز سجل المواقع والأجهزة بعد؛ زامن من شاشة مصادر الحضور أولًا.'};
+const reasons={receiver_not_prepared:'لم يكتمل اعتماد مستقبل ركاز ومفتاح المؤسسة.',local_only:'الموقع مخصص للحفظ المحلي ولا يُرسل إلى ركاز.',inactive_scope:'المؤسسة أو الموقع أو الجهاز غير فعال إداريًا.',binding_mismatch:'ربط مؤسسة الجسر لا يطابق مؤسسة ركاز المعتمدة.',not_approved:'لم يُعتمد إرسال الحركات الجديدة لهذا الجهاز.',registry_not_synced:'لم يقرأ ركاز سجل المواقع والأجهزة بعد؛ زامن من شاشة مصادر الحضور أولًا.'};
 export function deliveryStatus(store,config,keys,deviceId){
  const d=store.device(deviceId);requireValue(d,'device_missing',404);const s=store.site(d.site_id),o=store.org(d.org_id),credential=keys.delivery?.[d.org_id];
  const ready=storageIsSafe(config)&&config.raw_delivery_only===true&&config.delivery_enabled===true&&credential?.enabled===true;

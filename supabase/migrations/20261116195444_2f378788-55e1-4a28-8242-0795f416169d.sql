@@ -62,7 +62,7 @@ DECLARE r gt_programs; ns text;
 BEGIN
  SELECT * INTO r FROM gt_programs WHERE id=_id FOR UPDATE;
  IF NOT FOUND OR NOT private._gt_coord(r.school_id) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
- IF r.rev<>_rev THEN RAISE EXCEPTION 'عدّل شخص آخر هذا البرنامج، حدّث الصفحة ثم أعد المحاولة'; END IF;
+ IF r.rev<>_rev THEN RAISE EXCEPTION 'عدّل شخص آخر هذا البرنام��، حدّث الصفحة ثم أعد المحاولة'; END IF;
  ns:=CASE WHEN _action='close' AND r.status='open' THEN 'closed' WHEN _action='cancel' AND r.status='open' THEN 'cancelled' WHEN _action='reopen' AND r.status='closed' THEN 'open' END;
  IF ns IS NULL THEN RAISE EXCEPTION 'لا يمكن تنفيذ هذا الإجراء في الحالة الحالية'; END IF;
  UPDATE gt_programs SET status=ns,rev=rev+1,updated_at=now() WHERE id=_id;

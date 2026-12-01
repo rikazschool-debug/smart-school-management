@@ -20,7 +20,7 @@ export const shellEn: Dict = {
   "النقل المدرسي": "School transport", "إدارة صيانة المباني": "Building maintenance", "إدارة تشغيل وصيانة الباصات": "Bus operations & maintenance", "طلبات القبول والتسجيل": "Admission requests",
   "مركز الأتمتة الذكية": "Smart automation center", "الوثائق والعقود": "Documents & contracts", "الخريطة المدرسية": "School map", "التدريب والتطوير": "Training & development",
   "الزيارات الصفية": "Classroom visits", "الزيارات": "Visits", "الصحة المدرسية": "School health", "الأنشطة والفعاليات": "Activities & events", "نظام التقييم الشامل": "Comprehensive evaluation",
-  "منشئ التقارير": "Report builder", "الإعداد الأكاديمي": "Academic setup", "المقررات والتكليفات": "Courses & assignments", "الطلاب والتسكين": "Students & placement", "التواصل": "Communication",
+  "منشئ التقاري��": "Report builder", "الإعداد الأكاديمي": "Academic setup", "المقررات والتكليفات": "Courses & assignments", "الطلاب والتسكين": "Students & placement", "التواصل": "Communication",
   "المجموعات الإدارية": "Admin groups", "الفعاليات": "Events", "التعاون": "Collaboration", "القبول والتسجيل": "Admissions", "المشتريات والعهد": "Procurement & custody", "الكادر التعليمي والإداري": "Teaching & admin staff",
   "جدولي": "My timetable", "خدمة العملاء": "Customer service", "الرئيسية": "Home",
   // groups
@@ -61,7 +61,7 @@ export const shellEn: Dict = {
   "زيارات الإشراف التربوي ونماذجها واعتمادها.": "Educational supervision visits, their forms and approval.",
   "نتائج الطلاب المنشورة.": "Published student results.",
   "الجدول المدرسي المعتمد وحصص كل شعبة ومعلم.": "The approved timetable and the lessons of each section and teacher.",
-  "تسجيل ��لحضور والغياب والاستئذان ومتابعته.": "Record and follow attendance, absence and permissions.",
+  "تسجيل الحضور والغياب والاستئذان ومتابعته.": "Record and follow attendance, absence and permissions.",
   "مسح بطاقات الطلاب عند البوابة ونداء الانصراف.": "Scan student cards at the gate and call dismissal.",
   "طلبات خروج الطلاب واستئذانهم وتسليمهم.": "Student exit requests, permissions and handover.",
   "مواقع المناوبة والإشراف اليومي وجدول توزيعها.": "Duty locations, daily supervision and the roster.",

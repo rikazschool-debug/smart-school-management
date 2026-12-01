@@ -1674,7 +1674,7 @@ const en: Dict = {
   "ws23.thread.62": "Recording preview:",
   "ws23.thread.63": "Send audio",
   "ws23.thread.64": "Message text",
-  "ws23.thread.65": "Type your message…",
+  "ws23.thread.65": "Type your message��",
   "ws23.thread.66": "Attach a file",
   "ws23.thread.67": "Send",
   "ws23.thread.68": "The conversation moved to the section group — open the active section group",

@@ -134,7 +134,7 @@ async function main() {
   const draft = must(await owner.c.rpc("sv_form_draft", { _org: org, _from: visitBase.id, _school: null }), "draft") as string;
   const spec2 = JSON.parse(JSON.stringify(visitBase.spec)); spec2.sections[0].fields[2].label = "الدرس (إصدار 2)";
   const fw = must(await owner.c.rpc("sv_form_list", { _org: org }), "f") as any[]; const d0 = fw.find((f) => f.id === draft);
-  const wBad = await owner.c.rpc("sv_form_save", { _id: draft, _rev: d0.rev, _p: { spec: { sections: [{ title: "x", fields: [{ key: "w", label: "وزن", type: "score" }] }] } } }); check("weighted/score field refused", err(wBad, /أوزان|نوع/), wBad.error);
+  const wBad = await owner.c.rpc("sv_form_save", { _id: draft, _rev: d0.rev, _p: { spec: { sections: [{ title: "x", fields: [{ key: "w", label: "وزن", type: "score" }] }] } } }); check("weighted/score field refused", err(wBad, /أوزان|��وع/), wBad.error);
   check("draft saved", !(await owner.c.rpc("sv_form_save", { _id: draft, _rev: d0.rev, _p: { spec: spec2 } })).error);
   check("sent to review", !(await owner.c.rpc("sv_form_act", { _id: draft, _rev: d0.rev + 1, _action: "review", _reason: null })).error);
   const selfPub = await owner.c.rpc("sv_form_act", { _id: draft, _rev: d0.rev + 2, _action: "publish", _reason: null }); check("author cannot publish own version", err(selfPub, /لا يعتمد/), selfPub.error);

@@ -114,7 +114,7 @@ end $f$;
 CREATE OR REPLACE FUNCTION public.vc_attendance(_id uuid) RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path TO 'public' AS $f$
 declare m adm_meetings; begin
   select * into m from adm_meetings where id=_id;
-  if m.id is null or m.course_id is null or not (_vc_manage(m.school_id) or m.organizer=auth.uid()) then raise exception 'غير مصرح' using errcode='42501'; end if;
+  if m.id is null or m.course_id is null or not (_vc_manage(m.school_id) or m.organizer=auth.uid()) then raise exception 'غير م��رح' using errcode='42501'; end if;
   return coalesce((select jsonb_agg(z order by z.is_teacher desc, z.full_name) from (
     select u.user_id, _adm_name(u.user_id) full_name, u.is_teacher, p.first_joined_at, coalesce(p.left_at, p.last_seen_at) last_at, p.joins,
       case when p.user_id is null then 0 else greatest(0, round(extract(epoch from (coalesce(p.left_at, p.last_seen_at) - p.first_joined_at)) / 60)) end minutes,

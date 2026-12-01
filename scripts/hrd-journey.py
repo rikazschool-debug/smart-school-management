@@ -33,7 +33,7 @@ async def main():
         await r.screenshot(path=SH + "3_rejected.png")
         check("5 reviewer rejects with reason", await r.get_by_text("سبب الرفض: الصورة غير واضحة").count() >= 1)
         await e.reload(); await e.wait_for_timeout(3500)
-        check("6 employee sees rejection reason", await e.get_by_text("سبب الرفض: الصورة غير واضحة").count() >= 1)
+        check("6 employee sees rejection reason", await e.get_by_text("سبب الرفض: الصورة غير ��اضحة").count() >= 1)
         await e.get_by_role("button", name="التفاصيل").first.click(); await e.wait_for_timeout(2000)
         await e.get_by_role("button", name="رفع نسخة جديدة").click(); await e.wait_for_timeout(500)
         await e.get_by_label("تاريخ الانتهاء *").fill("2028-06-01"); await e.set_input_files("#df", SH + "id.pdf"); await e.get_by_role("button", name="رفع وإرسال للمراجعة").click(); await e.wait_for_timeout(4000)
