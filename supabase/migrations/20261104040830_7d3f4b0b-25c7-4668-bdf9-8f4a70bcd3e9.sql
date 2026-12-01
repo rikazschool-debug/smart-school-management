@@ -75,7 +75,7 @@ begin
     ('school',2,'سباكة ودورات مياه',false,array['تسريب','انسداد','خلاطات وأدوات صحية','خزانات ومضخات']),
     ('school',3,'كهرباء',false,array['إنارة','أفياش ومفاتيح','لوحات وقواطع','انقطاع']),
     ('school',4,'تكييف',false,array['لا يبرد','تسريب ماء','صوت أو اهتزاز','صيانة دورية']),
-    ('school',5,'أجهزة وتجهيزات',false,array['أجهزة عرض','حاسبات وشبكات','أثاث','أجهزة مختب��']),
+    ('school',5,'أجهزة وتجهيزات',false,array['أجهزة عرض','حاسبات وشبكات','أثاث','أجهزة مختبر']),
     ('school',9,'أخرى',true,array[]::text[]),
     ('bus',1,'محرك',false,array['لا يعمل','حرارة','تسريب زيت']),
     ('bus',2,'فرامل',false,array['ضعف الفرامل','صوت','فرامل اليد']),
@@ -554,7 +554,7 @@ begin
     or not _mt_can_read(_id, me) then raise exception 'غير مصرح بإرفاق ملف هنا' using errcode='42501'; end if;
   select * into pol from _file_policy(r.school_id);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
-  if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
+  if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد ا��مسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
   p := r.school_id || '/mt/' || fid;
   insert into files(id, school_id, storage_path, name, mime_type, size_bytes, source_type, source_id, category, uploaded_by)
     values (fid, r.school_id, p, left(_name,200), _mime, _size, 'maint', _id, r.kind, me);

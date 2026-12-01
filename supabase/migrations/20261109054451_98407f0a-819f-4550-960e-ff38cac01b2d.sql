@@ -1,6 +1,6 @@
 do $$ declare d text; begin
   d := pg_get_functiondef('public._ct_plan(uuid,uuid,jsonb)'::regprocedure);
-  d := replace(d, $x$_ct_txt(e->>'status') st, _ct_txt(e->>'type') ty$x$, $x$coalesce(_ct_txt(e->>'status'),'لا يوجد') st, coalesce(_ct_txt(e->>'type'),'لا ي��جد') ty$x$);
+  d := replace(d, $x$_ct_txt(e->>'status') st, _ct_txt(e->>'type') ty$x$, $x$coalesce(_ct_txt(e->>'status'),'لا يوجد') st, coalesce(_ct_txt(e->>'type'),'لا يوجد') ty$x$);
   if position('لا يوجد'') st' in d) = 0 then raise exception 'patch failed'; end if;
   execute d;
 end $$;

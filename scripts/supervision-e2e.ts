@@ -123,7 +123,7 @@ async function main() {
   const rd = await owner.c.rpc("sv_deleg_save", { _p: { org_id: org, school_id: A, delegate_id: sup2.id, kind: "read", assignment_id: s2.id, starts_at: iso(-5), ends_at: iso(3600), reason: "تسليم الأعمال" } }); check("owner grants scoped read handover", !rd.error, rd.error);
   const readNow = await sup2.c.rpc("sv_rec_get", { _id: inWin.data }); check("read delegation opens only that assignment's records (read)", !readNow.error, readNow.error);
   const stillNoEdit = await sup2.c.rpc("sv_rec_save", { _id: inWin.data, _rev: 1, _p: { data: {} } }); check("read delegation does not allow edits", err(stillNoEdit), stillNoEdit.error);
-  const ho = await pr.c.rpc("sv_handover", { _id: inWin.data, _to: sup.id, _reason: "تسليم لمشرفة حالية" }); check("handover refused to supervisor not covering the teacher", err(ho, /ليس/), ho.error);
+  const ho = await pr.c.rpc("sv_handover", { _id: inWin.data, _to: sup.id, _reason: "تسليم لمشرفة حالية" }); check("handover refused to supervisor not covering the teacher", err(ho, /ل��س/), ho.error);
   const ho2 = await pr.c.rpc("sv_handover", { _id: inWin.data, _to: pr.id, _reason: "يتابعها المدير" }); check("principal hands the follow-up to an authorized person", !ho2.error, ho2.error);
 
   // ---- 4. form versions ----

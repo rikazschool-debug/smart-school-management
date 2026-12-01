@@ -305,7 +305,7 @@ function ApplyForm({ item, kids, conditions, onDone }: { item: string; kids: Fam
 }
 
 
-/** «نسخ رابط التسجيل» / «معاينة ص��حة التسجيل» in the course list (the token is returned only to link/publish holders). */
+/** «نسخ رابط التسجيل» / «معاينة صفحة التسجيل» in the course list (the token is returned only to link/publish holders). */
 function LinkActions({ id }: { id: string }) { useT();
   const get = async () => {
     let it = await rpc<{ token: string | null }>("evt_get", { _id: id });

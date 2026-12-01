@@ -21,7 +21,7 @@
 - [x] Phase 9: UI acceptance scenarios 1–10, 39-source sweep 470/470, automation regression rerun
 - [x] Emergency stop: cancel queued items with reason, never replay (owner confirmed Nov 29)
 - [x] 3 retired test groups removed Nov 30 by the approved procedure (backup + one transaction); finance-test leftover removed too
-- [x] evt-closure: «superseded�� approved Nov 30, test 43/43
+- [x] evt-closure: «superseded» approved Nov 30, test 43/43
 - [ ] Deferred security review (owner decision Nov 30): evaluation-e2e #25 and pc-e2e #26 — platform admin acts as owner in every org (summary/finance reads)
 - [ ] Leaked-password protection — blocked: owner turns it on in the Supabase dashboard
 

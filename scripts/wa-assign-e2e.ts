@@ -63,7 +63,7 @@ try {
   await grant(A.id, "mine"); await link("op", opX, A.id);
   const expMine = convs!.filter((c) => c.wati_assignee === opX).map((c) => c.id).sort();
   const la = (await list(A.c, "mine"))!;
-  ok("A «محادثاتي» = exactly the chats WATI assigns to A's code", JSON.stringify(la.map((x) => x.id).sort()) === JSON.stringify(expMine), `${la.length}/${expMine.length}`);
+  ok("A «م��ادثاتي» = exactly the chats WATI assigns to A's code", JSON.stringify(la.map((x) => x.id).sort()) === JSON.stringify(expMine), `${la.length}/${expMine.length}`);
   ok("A sees nothing else without «محادثات الفرع»", ((await list(A.c))!).every((x) => expMine.includes(x.id)));
 
   await grant(B.id, "branch"); await link("team", t1, sB.id); await link("team", t2, sA.id);

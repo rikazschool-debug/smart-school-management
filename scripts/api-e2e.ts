@@ -146,7 +146,7 @@ try {
   check("23 overview: automatic dispatch off, pending delivery counted", ov?.auto_dispatch === false && ov?.deliveries?.pending >= 1, ov);
 
   // explorer
-  const ex = await owner.c.rpc("api_explore", { _key: lid, _method: "POST", _path: "admissions", _q: {}, _body: { school_id: A, external_id: "ext-9", student_name: "من المست��شف", guardian_phone: "0559998888" } });
+  const ex = await owner.c.rpc("api_explore", { _key: lid, _method: "POST", _path: "admissions", _q: {}, _body: { school_id: A, external_id: "ext-9", student_name: "من المستكشف", guardian_phone: "0559998888" } });
   const cnt2 = (await admin.from("ad_applications").select("id", { count: "exact", head: true }).eq("org_id", org)).count;
   const exPr = await pr.c.rpc("api_explore", { _key: lid, _method: "GET", _path: "students", _q: {}, _body: null });
   const logs = (await owner.c.rpc("api_requests_list", { _org: org, _key: lid, _outcome: null, _limit: 200, _before: null })).data as any[];

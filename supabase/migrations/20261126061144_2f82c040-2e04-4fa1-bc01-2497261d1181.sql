@@ -570,7 +570,7 @@ insert into au_job_catalog(job,section,purpose,recipients,settings,manage,reason
  ('rikaz-sanad-alerts','المالية','تنبيهات السندات والتحويلات بانتظار المراجعة','المحاسبون ومدير النظام','sf_*','later','مسار مالي معتمد — لا نقل دون اعتماد المالية'),
  ('rikaz-sf-due','المالية','تذكير الأسر بالمستحقات (08:30 الرياض)','أولياء الأمور','إعدادات الرسوم','keep','رسائل للأسر وقد تمر بواتساب — خارج نطاق المحرك'),
  ('rikaz-homework-tick','الواجبات والدعم','نشر الواجبات وتذكيرها، مهل الدعم، التقييم الشهري، متابعة الاجتماعات، وتشغيل المحرك','الطلاب والأسر والموظفون','homework, support, ev_settings','keep','يغيّر حالات الواجبات والتذاكر — ويبقى مسار احتياط لتشغيل المحرك'),
- ('rikaz-automation','مركز الأتمتة','العامل المركزي للمحرك','حسب القواعد المعتمدة','au_settings','engine','قفل تشغيل واحد يمنع ازدواج التنفيذ مع المهمة كل 15 دقيقة')
+ ('rikaz-automation','مركز ال��تمتة','العامل المركزي للمحرك','حسب القواعد المعتمدة','au_settings','engine','قفل تشغيل واحد يمنع ازدواج التنفيذ مع المهمة كل 15 دقيقة')
 on conflict (job) do update set section=excluded.section, purpose=excluded.purpose, recipients=excluded.recipients, settings=excluded.settings, manage=excluded.manage, reason=excluded.reason;
 
 update au_events set delivery = case when source_kind='trigger' then 'captured_instant' else 'scheduled_scan' end;
@@ -590,7 +590,7 @@ update au_events set status='wired', label='ترشيح موهوب بانتظار
  where code='gifted.nomination';
 update au_events set status='wired', note='عهدة مفتوحة لموظف انتهت خدمته أو لم يُقر بها خلال 7 أيام', recipients='{hr_officer,manager,owner}', source='hr_asset_custodies', source_kind='scan', delivery='scheduled_scan'
  where code='hr.asset.unreturned';
-update au_events set status='wired', note='تقييمات مسندة لم تُرفع وقرب نه��ية الدورة — الحالة والموعد فقط، بلا درجات', recipients='{handler,manager,hr_officer}', source='hr_pf_reviews + hr_pf_cycles', source_kind='scan', dedupe='review+cycle+week', delivery='scheduled_scan'
+update au_events set status='wired', note='تقييمات مسندة لم تُرفع وقرب نهاية الدورة — الحالة والموعد فقط، بلا درجات', recipients='{handler,manager,hr_officer}', source='hr_pf_reviews + hr_pf_cycles', source_kind='scan', dedupe='review+cycle+week', delivery='scheduled_scan'
  where code='hr.performance.due';
 update au_events set recipients = recipients || '{teacher,supervisor,guardian}'::text[] where code='att.student.repeated' and not 'guardian' = any(recipients);
 update au_events set recipients = recipients || '{manager}'::text[] where code in ('hr.attendance.absent','hr.leave.pending_long') and not 'manager' = any(recipients);

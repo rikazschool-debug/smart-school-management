@@ -373,7 +373,7 @@ begin
     select * into c from pc_custodies where id=v_custody and org_id=_org for update;
     if c.id is null then raise exception 'العهدة غير موجودة'; end if;
     if c.status not in ('disbursed','settling') then raise exception 'المصروف يُسجَّل على عهدة مصروفة فقط'; end if;
-    if not _pc_ok(_org, me, 'create', c.school_id, c.holder_id, null) then raise exception 'لا تملك تسجيل مصروف على هذه العهدة' using errcode='42501'; end if;
+    if not _pc_ok(_org, me, 'create', c.school_id, c.holder_id, null) then raise exception 'لا تم��ك تسجيل مصروف على هذه العهدة' using errcode='42501'; end if;
     v_school := c.school_id;
     v_ben := coalesce(nullif(_d->>'benefit_school_id','')::uuid, c.school_id);
     if not (v_ben = any(c.school_ids || array[c.school_id])) then raise exception 'الفرع المستفيد ليس ضمن فروع العهدة'; end if;
