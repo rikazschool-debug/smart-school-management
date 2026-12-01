@@ -59,7 +59,7 @@
 - كاتب واحد: `_notify(_user,_school,_kind,_title,_body,_link,_key)` — `insert … on conflict do nothing` (قاعدة المشروع: الإشعارات تُدرج فقط من SECURITY DEFINER).
 - الواجهة: `src/components/notification-bell.tsx`, `notification-toasts.tsx`، والتحديث الحي عبر `live_signals` (`src/lib/live-signals.ts`).
 - دوال تغليف لكل قسم: `_ad_notify`, `_att_notify_guardians`, `_gb_notify_teacher`, `_health_notify_staff`, `_hr_l_notify`, `_hr_lv_notify_emp/_hr`, `_hr_pm_notify`, `_hr_py_notify`, `_hw_notify`, `_mt_notify_follow`, `_pc_notify(_can)`, `_pc_need_notify_owners`, `_sf_notify_guardians`, `_sf_owners_notify`, `_support_notify(_one)`, `_wa_notify_targets`, `notify_post`, `remind_circular_ack`, `sf_remind`.
-- توزيع الأنواع الحالي (اختبار): finance 343، message 133، group 100، support 88، supervision 59، maintenance 52، integrations 41، procurement 31، admin 24، hr 21، substitution 16، evaluation 14، circular 13، timetable 11، وغيرها.
+- توزيع الأنواع الحالي (اختبار): finance 343، message 133، group 100، support 88، supervision 59، maintenance 52، integrations 41، procurement 31، admin 24، hr 21�� substitution 16، evaluation 14، circular 13، timetable 11، وغيرها.
 
 ### 1.4 الأحداث الناتجة عن الإنشاء والتعديل والاعتماد
 
@@ -129,7 +129,7 @@
 
 | القسم | أحداث محفزة (مصدرها) | شروط ممكنة | إجراءات تلقائية مسموحة | تحتاج موافقة بشرية | ممنوعة تلقائيًا | قائم يُعاد استخدامه / لا يُكرر |
 |---|---|---|---|---|---|---|
-| الإدارة المدرسية (تكليفات/طلبات/نماذج) | `adm_events` created/done/returned/blocked؛ تجاوز `due_date` | المدرسة، القسم، الأ��لوية، عدد أيام التأخير | إشعار للمُسنِد/مدير المدرسة؛ إنشاء مهمة متابعة | إعادة إسناد التكليف | إغلاق التكليف أو تغيير حالته | `adm_daily_reminders` (تذكير قبل يوم للمكلَّف) — لا يُكرر |
+| الإدارة المدرسية (تكليفات/طلبات/نماذج) | `adm_events` created/done/returned/blocked؛ تجاوز `due_date` | المدرسة، القسم، الأولوية، عدد أيام التأخير | إشعار للمُسنِد/مدير المدرسة؛ إنشاء مهمة متابعة | إعادة إسناد التكليف | إغلاق التكليف أو تغيير حالته | `adm_daily_reminders` (تذكير قبل يوم للمكلَّف) — لا يُكرر |
 | المناوبات | `adm_events` duty published/cancelled | الموقع، اليوم | إشعار احتياط | تبديل المناوب | تعديل الجدول المنشور | تذكير المناوبة في `adm_daily_reminders` |
 | الاجتماعات والقرارات | meeting created/minutes_confirmed/decision_added | نوع القرار | مهمة متابعة لتنفيذ القرار | — | تعديل المحضر | `_adm_*` |
 | الحضور والغياب (طلاب) | `attendance_days` / `attendance_events` | عدد أيام الغياب، المرحلة، الجنس | إشعار المرشد/الوكيل، مهمة متابعة | تواصل مع ولي الأمر خارجيًا | تعديل سجل الحضور | `att_tick`, `_att_notify_guardians`, `sanad_alerts_tick` (غياب 3 أيام) — لا يُكرر |
@@ -270,7 +270,7 @@
 
 - «سند» يحول نص المستخدم إلى **مسودة قاعدة JSON** مقيدة بالدليل (`au_event_types`/`au_action_types`)، ثم تمر بنفس `au_rule_validate` والمحاكاة والاعتماد.
 - لا يُستدعى الذكاء الاصطناعي أثناء التنفيذ إطلاقًا؛ المحرك حتمي.
-- لا تُفعَّل أي قاعدة مقترحة دون مراجع�� واعتماد مدير النظام. يُسجل مصدر المسودة `origin='sanad'`.
+- لا تُفعَّل أي قاعدة مقترحة دون مراجعة واعتماد مدير النظام. يُسجل مصدر المسودة `origin='sanad'`.
 - النموذج: Lovable AI Gateway أو المفتاح الحالي `GEMINI_API_KEY` المستخدم في `askSanad` — قرار يُتخذ في المرحلة 8.
 
 ---

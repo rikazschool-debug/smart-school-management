@@ -326,7 +326,7 @@ begin
       next_follow=case when _p ? 'next_follow' then nullif(_p->>'next_follow','')::date else next_follow end where id=_id;
     perform _ad_ev(_id,'contact',left(_p->>'note',2000),null,case when _p ? 'next_follow' then jsonb_build_object('next_follow',_p->>'next_follow') end,_key,_p->>'channel',_p->>'outcome');
   elsif _action='note' then
-    if length(trim(coalesce(_p->>'note',''))) < 2 then raise exception 'اكتب الملاحظة'; end if;
+    if length(trim(coalesce(_p->>'note',''))) < 2 then raise exception 'اكتب الملا��ظة'; end if;
     perform _ad_ev(_id,'note',left(_p->>'note',2000),null,null,_key);
   elsif _action='follow' then
     update ad_applications set next_follow=nullif(_p->>'next_follow','')::date where id=_id;

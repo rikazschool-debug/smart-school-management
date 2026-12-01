@@ -82,7 +82,7 @@ it('closed-year setup rejects owner tuition edits using the applied migration', 
 });
 it('closed-year transport edits cannot bypass the lock', async () => {
   await user();
-  await expect(rpc('sf_setup_save', [id(11), 'price', { ...price('transport'), id: transport, term1: 99 }])).rejects.toThrow('العام مغ��ق');
+  await expect(rpc('sf_setup_save', [id(11), 'price', { ...price('transport'), id: transport, term1: 99 }])).rejects.toThrow('العام مغلق');
 });
 it('closed-year bulk price edits cannot bypass the lock', async () => {
   await expect(inspect('update sf_prices set term1=99 where year_id=$1', [id(30)])).rejects.toThrow('العام مغلق');

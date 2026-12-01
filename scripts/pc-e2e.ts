@@ -147,7 +147,7 @@ try {
   const big1 = await ex({ description: "كبير", supplier: "مورد", lines: [{ description: "x", amount: 700 }], no_attachment_reason: "شراء عاجل بلا فاتورة" });
   const bgx = (await off.c.rpc("pc_expense_get", { _id: big1.data })).data as any;
   const over = await off.c.rpc("pc_expense_action", { _id: big1.data, _action: "submit", _rev: bgx.rev, _reason: null });
-  check("16 spending above the available balance is refused", !!over.error && /المت��ح/.test(over.error.message), over.error);
+  check("16 spending above the available balance is refused", !!over.error && /المتاح/.test(over.error.message), over.error);
   // invoice without any attachment: submitted and approved with no reason or exception
   const na = await ex({ description: "بلا مرفق", supplier: "بقالة", lines: [{ description: "ماء", amount: 20 }] });
   let nag = (await off.c.rpc("pc_expense_get", { _id: na.data })).data as any;

@@ -22,7 +22,7 @@ BEGIN
   IF snid IS NOT NULL THEN SELECT id INTO sa FROM students WHERE school_id=_school AND national_id=snid; END IF;
   IF scs IS NOT NULL THEN SELECT id INTO sb FROM students WHERE school_id=_school AND csmart_no=scs; END IF;
   IF sa IS NOT NULL AND sb IS NOT NULL AND sa <> sb THEN RETURN jsonb_build_object('action','conflict','reason','هوية الابن ورقمه في C‑Smart لطالبين مختلفين'); END IF;
-  IF snid IS NOT NULL AND scs IS NOT NULL AND (sa IS NULL) <> (sb IS NULL) THEN RETURN jsonb_build_object('action','conflict','reason','هوية الابن ورقم C‑Smart لا يطابقان السجل نفسه'); END IF;
+  IF snid IS NOT NULL AND scs IS NOT NULL AND (sa IS NULL) <> (sb IS NULL) THEN RETURN jsonb_build_object('action','conflict','reason','هوية ��لابن ورقم C‑Smart لا يطابقان السجل نفسه'); END IF;
   st := coalesce(sa, sb);
   IF st IS NULL THEN RETURN jsonb_build_object('action','error','reason','الابن غير موجود في هذه المدرسة — استورده في قالب الطلاب أولًا'); END IF;
 

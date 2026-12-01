@@ -34,7 +34,7 @@ begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if not _hrs_org(_org,'hr_contracts','approve') then raise exception 'غير مصرح'; end if;
   select array_agg(distinct x order by x desc) into clean from unnest(coalesce(_days,'{}')) x;
-  if clean is null or array_length(clean,1) > 6 then raise exception 'حدد من موعد واحد إلى ستة مواعيد'; end if;
+  if clean is null or array_length(clean,1) > 6 then raise exception 'حد�� من موعد واحد إلى ستة مواعيد'; end if;
   if exists(select 1 from unnest(clean) x where x < 1 or x > 365) then raise exception 'المواعيد بين 1 و365 يومًا'; end if;
   old := _hr_settings(_org);
   insert into hr_settings(org_id, contract_alert_days, alert_days_reviewed, notify_employee_expiry, updated_by, updated_at)

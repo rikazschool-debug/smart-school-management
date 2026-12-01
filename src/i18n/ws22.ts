@@ -781,7 +781,7 @@ const ar: Record<string, string> = {
   "ws22.pc.requests.61": "طلب شراء مسبق",
   "ws22.pc.requests.62": "تسوية ومراجعة العهدة",
   "ws22.pc.requests.63": "نقل لشخص آخر",
-  "ws22.pc.requests.64": "استلام مبلغ م��اد",
+  "ws22.pc.requests.64": "استلام مبلغ معاد",
   "ws22.pc.requests.65": "عهدة جديدة يُضاف إليها المتبقي",
   "ws22.pc.requests.66": "استلام المتبقي من {holder} (المتاح {available})",
   "ws22.pc.requests.67": "الطريقة",

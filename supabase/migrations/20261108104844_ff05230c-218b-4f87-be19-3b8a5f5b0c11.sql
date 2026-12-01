@@ -239,7 +239,7 @@ create or replace function public.evt_tpl_use(_school uuid, _kind text, _custom 
 declare t evt_tpls; o uuid := school_org(_school); begin
   if not _evt_tpl_can(o, _school, 'edit') then raise exception 'ليست لديك صلاحية تخصيص نموذج المدرسة' using errcode='42501'; end if;
   select * into t from evt_tpls where org_id=o and school_id=_school and kind=_kind for update;
-  if t.id is null or (t.version = 0 and _custom) then raise exception 'انشر تخصيص المدرسة أولًا'; end if;
+  if t.id is null or (t.version = 0 and _custom) then raise exception 'انشر تخصيص المدرسة ��ولًا'; end if;
   update evt_tpls set use_custom=_custom, updated_by=auth.uid(), updated_at=now() where id=t.id;
   insert into evt_tpl_log(tpl_id, action, actor, details) values (t.id, case when _custom then 'use_school' else 'use_group' end, auth.uid(), '{}');
 end $$;

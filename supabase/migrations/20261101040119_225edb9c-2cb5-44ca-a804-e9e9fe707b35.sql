@@ -207,7 +207,7 @@ do $$ declare sid uuid; begin for sid in select id from public.sections loop per
 create or replace function public.conv_send_block(_conv uuid) returns text language plpgsql stable security definer set search_path=public as $$
 declare c record; m record; begin
   select * into c from conversations where id=_conv;
-  if c is null then return 'ال��حا��ثة غير موجودة'; end if;
+  if c is null then return 'المحادثة غير موجودة'; end if;
   select * into m from conversation_members where conversation_id=_conv and user_id=auth.uid() and left_at is null;
   if m is null or not conv_access_ok(_conv) then return 'لست عضوًا في هذه المحادثة'; end if;
   if c.status='archived' then return case when c.group_type='section' then 'أُرشف العام الدراسي أو المجموعة؛ الإرسال متوقف' else 'المحادثة مؤرشفة؛ الإرسال متوقف' end; end if;

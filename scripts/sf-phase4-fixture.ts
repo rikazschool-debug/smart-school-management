@@ -2,7 +2,7 @@ import "./lib/user-pool.ts";
 // Phase-4 finance fixture (Sanad answers, filters, documents): isolated org with a logo school (two stages, three grades,
 // four sections, two years), three verified siblings + another family, sibling discount, transport, due dates, a carried
 // debit and a carried credit, and one receipt shared between two years. Branch B holds a student the branch-A accountant must not see.
-// Run: NODE_PATH=node_modules bun scripts/sf-phase4-fixture.ts setup|teardown  (state �� /tmp/browser/sfp4/fixture.json)
+// Run: NODE_PATH=node_modules bun scripts/sf-phase4-fixture.ts setup|teardown  (state → /tmp/browser/sfp4/fixture.json)
 import { createClient } from "@supabase/supabase-js";
 import { readFileSync, writeFileSync, mkdirSync } from "fs";
 const env = Object.fromEntries(readFileSync("/dev-server/.env", "utf8").split("\n").filter((l) => l.includes("=")).map((l) => { const i = l.indexOf("="); return [l.slice(0, i), l.slice(i + 1).replace(/^"|"$/g, "")]; }));
