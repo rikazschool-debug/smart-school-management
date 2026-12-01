@@ -19,7 +19,7 @@ type Pick = { action: string; section: string; receiving?: string };
 export function PromotionButton({ schoolId }: { schoolId: string }) {
   const [open, setOpen] = useState(false);
   return <>
-    <Button variant="outline" onClick={() => setOpen(true)}><ArrowUpCircle className="size-4" />استيراد وترقية الطلاب</Button>
+    <Button variant="outline" onClick={() => setOpen(true)}><ArrowUpCircle className="size-4" />استيراد ��ترقية الطلاب</Button>
     <Dialog open={open} onOpenChange={setOpen}><DialogContent dir="rtl" className="max-h-[92vh] w-[96vw] max-w-6xl overflow-y-auto sm:max-w-6xl">
       <DialogHeader><DialogTitle>استيراد وترقية الطلاب</DialogTitle></DialogHeader>
       {open && <Promotion schoolId={schoolId} onDone={() => setOpen(false)} />}

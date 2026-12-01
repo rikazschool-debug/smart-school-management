@@ -341,7 +341,7 @@ begin
   select * into day from attendance_days where id=_day;
   if day.id is null or not (public.att_gate(day.school_id) or public.att_approver(day.school_id)) then raise exception 'غير مصرح'; end if;
   if coalesce(trim(_reason),'')='' then raise exception 'سبب التصحيح مطلوب'; end if;
-  if day.status='pending_review' then raise exception 'عالج المراجعة أولًا'; end if;
+  if day.status='pending_review' then raise exception 'عالج الم��اج��ة أولًا'; end if;
   insert into attendance_corrections(school_id, day_id, old_status, new_status, old_late, new_late, reason, requested_by)
   values (day.school_id, _day, day.status, _new_status, day.late_minutes, case when _new_status='late' then greatest(coalesce(_new_late,0),1) else 0 end, _reason, auth.uid()) returning id into nid;
   return nid;

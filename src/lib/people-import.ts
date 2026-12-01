@@ -22,7 +22,7 @@ export const FIELDS: Record<IKind, Field[]> = {
     { key: "relationship", label: "صلة القرابة", hint: "أب / أم / أخ / أخت / أخرى", syn: ["صلة القرابة", "القرابة", "صلة ولي الأمر"] },
   ],
   guardians: [
-    { key: "full_name", label: "اسم ولي الأمر", required: true, hint: "مطلوب", syn: ["اسم ولي الأمر", "ولي الأم��", "اسم ولي الامر", "الاسم"] },
+    { key: "full_name", label: "اسم ولي الأمر", required: true, hint: "مطلوب", syn: ["اسم ولي الأمر", "ولي الأمر", "اسم ولي الامر", "الاسم"] },
     { key: "display_name", label: "الاسم المعروض", hint: "اختياري — يُملأ تلقائيًا بالاسم الأول والأخير، ويجب ألا يتكرر لشخص آخر في المؤسسة", syn: ["الاسم المعروض", "اسم العرض", "display name"] },
     { key: "national_id", label: "هوية ولي الأمر أو إقامته", required: true, hint: "مطلوب — 10 أرقام، يُكتب نصًا", syn: ["هوية ولي الأمر أو إقامته", "هوية ولي الأمر", "رقم هوية ولي الأمر", "هوية ولي الامر", "رقم الهوية"] },
     { key: "phone", label: "الجوال المعتمد", required: true, hint: "مطلوب — 05XXXXXXXX، يُرسل إليه رمز الدخول", syn: ["الجوال المعتمد", "جوال ولي الأمر", "الجوال", "رقم الجوال", "جوال ولي الامر"] },
@@ -300,7 +300,7 @@ export function checkGuardianRows(rows: RawRow[], schoolName: string): GuardianC
     if ((v["school"] ?? "").trim() && norm(v["school"]) !== norm(schoolName)) e.push(`المدرسة «${v["school"]}» ليست المدرسة الحالية — استورد صفوفها من مدرستها`);
     if (nid && ph) { const p = phoneOf.get(nid); if (p && p !== ph) e.push("ولي الأمر نفسه بجوالين مختلفين في الملف"); phoneOf.set(nid, ph); }
     const pair = `${nid}|${snid || scs}`;
-    if (nid && (snid || scs)) { if (pairs.has(pair)) e.push("العلاقة نفسها مكررة في الملف"); pairs.add(pair); }
+    if (nid && (snid || scs)) { if (pairs.has(pair)) e.push("العلاقة نفس��ا مكررة في الملف"); pairs.add(pair); }
     return { errors: e, payload: { full_name: (v["full_name"] ?? "").replace(/\s+/g, " ").trim(), display_name: (v["display_name"] ?? "").replace(/\s+/g, " ").trim(), national_id: nid, phone: ph ?? "", email: (v["email"] ?? "").trim(), relationship: rel, student_nid: snid, student_csmart: scs ?? "" } };
   });
 }

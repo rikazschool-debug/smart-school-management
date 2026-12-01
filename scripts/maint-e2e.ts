@@ -75,7 +75,7 @@ try {
   await act(ex1.c, R, "note", { body: "ملاحظة داخلية للفريق" });
   check("7 internal note hidden from requester, visible to follow-up", !(await get(prin.c, R)).events.some((e: any) => e.internal) && (await get(fol.c, R)).events.some((e: any) => e.internal));
 
-  await act(ex1.c, R, "submit_completion", { body: "استبدال القاطع واختبار الإنارة" });
+  await act(ex1.c, R, "submit_completion", { body: "استبدال القاطع واخت��ار الإنارة" });
   const selfA = await act(ex1.c, R, "approve");
   const ret0 = await act(fol.c, R, "return", {});
   const ret = await act(fol.c, R, "return", { body: "ما زال مصباح لا يعمل" });

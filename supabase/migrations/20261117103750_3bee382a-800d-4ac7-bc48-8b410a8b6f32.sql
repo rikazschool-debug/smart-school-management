@@ -40,7 +40,7 @@ begin
            {"s":"etec","use":"بناء خطة التحسين على نتائج التقويم","limits":"استرشادي؛ ليس أداة التقويم الخارجي."}],
    "spec":{"approve":"principal","autofill":["الفرع","المعد","التاريخ"],"create":["supervisor","principal"],"steps":true,"sections":[
     {"title":"المجال والأولوية","fields":[
-      {"key":"domain","label":"المجال","type":"select","required":true,"options":["التدريس","نواتج التعلم","الت��جيه الطلابي","الأنشطة المدرسية"]},
+      {"key":"domain","label":"المجال","type":"select","required":true,"options":["التدريس","نواتج التعلم","التوجيه الطلابي","الأنشطة المدرسية"]},
       {"key":"priority","label":"الأولوية ومبرّرها","type":"textarea","required":true,"example":"ضعف توظيف التقويم أثناء التعلم في الصفوف العليا؛ ظهر في 7 من 10 زيارات هذا الفصل."},
       {"key":"data_source","label":"مصدر البيانات","type":"select","required":true,"options":["زيارات صفية","نتائج اختبارات","تقويم ذاتي للمدرسة","تقويم خارجي","استبانات","أخرى"]},
       {"key":"need_evidence","label":"الدليل الذي بُنيت عليه الأولوية","type":"textarea","required":true,"help":"صف البيانات باختصار. إن لم تتوفر بيانات كافية فاكتب ذلك صراحة."},
@@ -227,7 +227,7 @@ begin
       {"key":"period_to","label":"إلى","type":"date","required":true}]},
     {"title":"المحتوى","fields":[
       {"key":"summary","label":"الملخص","type":"textarea","required":true},
-      {"key":"achievements","label":"الإنجازات","type":"textarea","required":true},
+      {"key":"achievements","label":"الإنج��زات","type":"textarea","required":true},
       {"key":"linked","label":"السجلات المعتمدة المرتبطة","type":"list","required":true,"help":"اذكر كل سجل مرة واحدة برقمه."},
       {"key":"obstacles","label":"العوائق","type":"textarea"},
       {"key":"no_data","label":"مجالات لا توجد لها بيانات","type":"textarea","help":"اكتب «لا توجد بيانات» بدل الصفر."},

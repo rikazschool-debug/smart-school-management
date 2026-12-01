@@ -136,7 +136,7 @@ try {
   check("D6 one-day substitute keeps original row (replaced) and date; retry → same row; second substitute refused", !s1.error && s1.data === s2.data && !!s3.error && orig.status === "replaced" && orig.date === today && chg.status === "accepted", [s1.error, s3.error, orig, chg]);
   const futureOther = (await admin.from("adm_duty_assignments").select("id").eq("roster_id", R).eq("user_id", t[4]!.id).eq("status", "assigned").gt("date", today)).data ?? [];
   const cx = futureOther[0] ? await vp.c.rpc("adm_duty_remove", { _id: futureOther[0].id, _reason: "" }) : { error: null };
-  const cy = futureOther[0] ? await vp.c.rpc("adm_duty_remove", { _id: futureOther[0].id, _reason: "نشاط خارجي" }) : { error: "none" };
+  const cy = futureOther[0] ? await vp.c.rpc("adm_duty_remove", { _id: futureOther[0].id, _reason: "نشاط خا��جي" }) : { error: "none" };
   check("D6b cancelling a published duty needs a reason and notifies", !!cx.error && !cy.error && (await notes(t[4]!.id, "أُلغيت مناوبتك")) === 1, [cx.error, cy.error]);
   // ---- timetable change after publish → conflict alert, no silent change ----
   const sub6t = await ins("teachers", { full_name: "t6", user_id: sub6.id });
