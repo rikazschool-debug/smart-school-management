@@ -20,7 +20,7 @@ begin
       and ((x.next_service_date is not null and x.next_service_date <= today + 7) or (x.next_service_km is not null and x.odometer is not null and x.odometer >= x.next_service_km)) loop
     for u in select distinct v from (select _mt_users(b.school_id, 'bus', 'follow') v union select _mt_users(b.school_id, 'bus', 'execute')) s where v is not null loop
       if b.next_service_date is not null and b.next_service_date < today then
-        perform _notify(u, b.school_id, 'maintenance', 'تجاوز الباص ' || b.code || ' موعد الصيانة الدورية', 'كان الموعد ' || b.next_service_date, '/app/bus-maintenance?tab=buses', 'mt-bus-od:' || b.id || ':' || b.next_service_date);
+        perform _notify(u, b.school_id, 'maintenance', 'تجاوز الباص ' || b.code || ' موعد الصيانة الدورية', '��ان الموعد ' || b.next_service_date, '/app/bus-maintenance?tab=buses', 'mt-bus-od:' || b.id || ':' || b.next_service_date);
       elsif b.next_service_date is not null and b.next_service_date <= today + 7 then
         perform _notify(u, b.school_id, 'maintenance', 'اقترب موعد صيانة الباص ' || b.code, 'الموعد ' || b.next_service_date, '/app/bus-maintenance?tab=buses', 'mt-bus-due:' || b.id || ':' || b.next_service_date);
       end if;

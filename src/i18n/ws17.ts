@@ -160,7 +160,7 @@ const ar: Dict = {
   "hr.asr.thEmployee": "الموظف",
   "hr.asr.thHanded": "تاريخ التسليم",
   "hr.asr.thItem": "الصنف",
-  "hr.asr.thSerial": "ا��رقم التسلسلي",
+  "hr.asr.thSerial": "الرقم التسلسلي",
   "hr.asr.thType": "النوع",
   "hr.asr.title": "العهد العينية",
   "hr.asr.transfer": "نقل لموظف آخر",

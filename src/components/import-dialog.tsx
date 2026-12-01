@@ -22,7 +22,7 @@ const SPEC: Record<ImportKind, { title: string; cols: Col[]; sample: string[] }>
       { h: "تاريخ الميلاد", key: "birth_date", hint: "YYYY-MM-DD" },
       { h: "الجنس", key: "gender", hint: "ذكر / أنثى" },
       { h: "البريد", key: "email", hint: "اختياري" },
-      { h: "الشعبة", key: "section", hint: "اسم الصف/اسم الشعبة مثل الأول/أ (اختياري)" },
+      { h: "الشع��ة", key: "section", hint: "اسم الصف/اسم الشعبة مثل الأول/أ (اختياري)" },
     ],
     sample: ["محمد أحمد العتيبي", "1100000001", "2012-05-14", "ذكر", "", "الأول/أ"],
   },

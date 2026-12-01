@@ -147,7 +147,7 @@
 | التعاميم والإشعارات المركزية | `bc_notices`, `circular_*` | عدم الإقرار | تذكير إقرار داخلي | النشر | النشر التلقائي | `remind_circular_ack` |
 | خدمة العملاء والمحادثات | `support_events`, `wa_webhook_events` | SLA | تصعيد داخلي | — | رسالة واتساب جديدة | `support_sla_tick`, `cs_auto_rules` |
 | زيارات أولياء الأمور/التقييم | `gv_events`, `cv_events`, `ev_*` | — | إشعار | — | كشف تقييم فردي | `gv_expire_due`, `ev_monthly_tick` |
-| الجداول والاحتياط | `substitutions` RPCs | غياب معلم | إشعار الوكيل | تعيين البديل | تعديل الجدول | `record_absence/assign_substitute` |
+| الجداول وال��حتياط | `substitutions` RPCs | غياب معلم | إشعار الوكيل | تعيين البديل | تعديل الجدول | `record_absence/assign_substitute` |
 | الملفات | `files` | — | — | — | حذف ملفات | `run_file_cleanup` |
 | الصلاحيات والحسابات | `perm_log`, `access_audit` | تغيير صلاحية حساسة | إشعار مدير النظام | — | **منح/سحب صلاحية أو إنشاء حساب** | — |
 | التكاملات | `api_requests`, `api_inbox` | فشل متكرر، طلب معلق | إشعار مدير النظام | اعتماد الوارد | إرسال Webhook | `_api_alert` |

@@ -40,7 +40,7 @@ begin
   else return _api_err(422, 'school_required', 'school_id مطلوب لهذا المفتاح');
   end if;
   ttl := btrim(_body->>'title'); dsc := btrim(coalesce(_body->>'description', _body->>'body', '')); pri := coalesce(nullif(btrim(coalesce(_body->>'priority', '')), ''), 'normal');
-  if length(ttl) not between 3 and 200 then return _api_err(422, 'invalid_field', 'title: من 3 إلى 200 حرف'); end if;
+  if length(ttl) not between 3 and 200 then return _api_err(422, 'invalid_field', 'title: من 3 إلى 200 حر��'); end if;
   if length(dsc) not between 5 and 4000 then return _api_err(422, 'invalid_field', 'الوصف: من 5 إلى 4000 حرف'); end if;
   if pri not in ('low', 'normal', 'high', 'urgent') then return _api_err(422, 'invalid_field', 'priority: low|normal|high|urgent'); end if;
   if _res = 'support_tickets' then

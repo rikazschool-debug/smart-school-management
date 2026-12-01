@@ -89,7 +89,7 @@ async def main():
         check("15 owner home has evaluation card", await o.get_by_text("نظام التقييم الشامل").count() >= 1)
         await o.goto(B + "/app/evaluation?tab=summary"); await o.wait_for_timeout(2500)
         oside = o.get_by_role("navigation", name="القائمة الرئيسية")
-        check("15b owner evaluation menu shows only evaluation sub-sections", await oside.get_by_role("link", name="التقييم الشهري").count() == 1 and await oside.get_by_role("link", name="ا��إعداد الأكاديمي").count() == 0 and await oside.get_by_role("link", name="المعلمون").count() == 0)
+        check("15b owner evaluation menu shows only evaluation sub-sections", await oside.get_by_role("link", name="التقييم الشهري").count() == 1 and await oside.get_by_role("link", name="الإعداد الأكاديمي").count() == 0 and await oside.get_by_role("link", name="المعلمون").count() == 0)
         await o.screenshot(path=SH + "5a_owner_menu.png")
         await o.goto(B + "/app/evaluation?tab=forms"); await o.wait_for_timeout(2500)
         sec = o.locator("section").filter(has_text="تقييم ولي الأمر للمعلم")
