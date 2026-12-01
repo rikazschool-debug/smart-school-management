@@ -15,7 +15,7 @@ begin
   if jsonb_typeof(coalesce(_p->'scopes', '{}')) <> 'object' then raise exception 'الصلاحيات غير صالحة'; end if;
   for e in select key, value from jsonb_each(coalesce(_p->'scopes', '{}')) loop
     r := _api_res(e.key);
-    if r is null then raise exception 'مورد ��ير معروف: %', e.key; end if;
+    if r is null then raise exception 'مورد غير معروف: %', e.key; end if;
     one := jsonb_build_object();
     foreach op in array array['read', 'create', 'update', 'cancel'] loop
       if coalesce((e.value->>op)::boolean, false) then

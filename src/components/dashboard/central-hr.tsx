@@ -63,7 +63,7 @@ export function CentralHrHome({ orgId }: { orgId: string }) { const tt = useT();
             {!lastRun ? <NoData /> : (
               <div className="grid grid-cols-3 gap-3 text-center">
                 <div className="rounded-xl bg-secondary/50 p-3"><Wallet className="mx-auto size-5 text-primary" /><p className="mt-1 text-xs text-muted-foreground">{tt("w28.537")}</p><p className="font-bold">{lastRun.month}</p></div>
-                <div className="rounded-xl bg-secondary/50 p-3"><Users className="mx-auto size-5 text-primary" /><p className="mt-1 text-xs text-muted-foreground">{tt("w28.538")}</p><p className="font-bold">{lastRun.totals?.employees ?? "—"}</p></div>
+                <div className="rounded-xl bg-secondary/50 p-3"><Users className="mx-auto size-5 text-primary" /><p className="mt-1 text-xs text-muted-foreground">{tt("w28.538")}</p><p className="font-bold">{lastRun.totals?.employees ?? "��"}</p></div>
                 <div className="rounded-xl bg-secondary/50 p-3"><Building2 className="mx-auto size-5 text-primary" /><p className="mt-1 text-xs text-muted-foreground">{tt("w28.63")}</p><p className="font-bold">{PAY[lastRun.status] ?? lastRun.status}</p></div>
                 <p className="col-span-3 text-sm">{tt("w28.539")} <b>{lastRun.totals?.net != null ? Number(lastRun.totals.net).toLocaleString(lo("ar-SA")) + tt("w28.540") : "—"}</b></p>
               </div>)}

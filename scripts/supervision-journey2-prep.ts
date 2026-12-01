@@ -9,7 +9,7 @@ async function as(who: string) { const c = createClient(URL, PK, { auth: { persi
 const iso = (sec: number) => new Date(Date.now() + sec * 1000).toISOString();
 const te1 = (await admin.from("teachers").select("id").eq("school_id", FX.A).eq("email", FX.users.t1).single()).data!.id;
 const sup = await as("sup"), pr = await as("pr"), owner = await as("owner");
-const full = { scheduled_at: iso(-3600), actual_at: iso(-3000), lesson: "ال��سبة والتناسب", visit_kind: "مجدولة", feedback: "تغذية راجعة وصفية للمعلمة", feedback_at: iso(-2000),
+const full = { scheduled_at: iso(-3600), actual_at: iso(-3000), lesson: "النسبة والتناسب", visit_kind: "مجدولة", feedback: "تغذية راجعة وصفية للمعلمة", feedback_at: iso(-2000),
   obs: { o1: { level: "متمكن" }, o2: { state: "nl" }, o3: { level: "في طور النمو" }, o4: { state: "na", reason: "لا يوجد تقويم في هذه الحصة" }, o5: { level: "متمكن" }, o6: { level: "متمكن" } }, recs: [{ text: "تنويع أسئلة التقويم", follow_due: "2026-12-15" }] };
 const r2 = await sup.rpc("sv_rec_save", { _id: null, _rev: null, _p: { school_id: FX.A, form_key: "support_visit", teacher_id: te1, data: full } });
 if (r2.error) throw r2.error;

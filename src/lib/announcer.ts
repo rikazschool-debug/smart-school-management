@@ -29,7 +29,7 @@ function playUrl(url: string) {
 
 function sayOnce(text: string) {
   return new Promise<void>((res, rej) => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return rej(new Error("المتصفح لا يدعم ال��طق"));
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return rej(new Error("المتصفح لا يدعم النطق"));
     const voices = speechSynthesis.getVoices().filter((x) => x.lang.toLowerCase().startsWith("ar"));
     if (!voices.length) return rej(new Error("لا يوجد صوت عربي في هذا الجهاز"));
     const u = new SpeechSynthesisUtterance(text);

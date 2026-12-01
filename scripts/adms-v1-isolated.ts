@@ -23,7 +23,7 @@ await sql.unsafe(readFileSync("scripts/adms/isolated-stubs.sql", "utf8"));
 await sql.unsafe(readFileSync("supabase/vps-migrations/20261114190000_adms_contract_v1.sql", "utf8"));
 
 let pass = 0, fail = 0;
-const check = (name: string, ok: boolean, info?: unknown) => { if (ok) pass++; else fail++; console.log(`${ok ? "✔" : "✘"} ${name}${ok || info === undefined ? "" : " → " + JSON.stringify(info)}`); };
+const check = (name: string, ok: boolean, info?: unknown) => { if (ok) pass++; else fail++; console.log(`${ok ? "���" : "✘"} ${name}${ok || info === undefined ? "" : " → " + JSON.stringify(info)}`); };
 const id = () => crypto.randomUUID();
 const one = async <T = Record<string, unknown>>(q: string, ...p: unknown[]) => ((await sql.unsafe(q, p as never[])) as T[])[0]!;
 async function asUser<T>(uid: string, q: string, ...p: unknown[]): Promise<{ ok: true; v: T } | { ok: false; e: string }> {

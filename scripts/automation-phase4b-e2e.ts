@@ -158,7 +158,7 @@ try {
     const rT = async (u: string) => (await notes(u, "نُشرت نتائج اختبار")).filter((n) => n.body === "اختبار قصير");
     check("homework (visible at save) also counts as published results", (await notes(te.id, "نُشرت نتائج اختبار")).some((n) => n.body === "واجب"));
     if (check("results published: teacher and principal once each for the test", once(await rT(te.id)) && once(await rT(pr.id)), [await rT(pr.id), await skips(rr)])) passedEvents.push("edu.results.published");
-    const low = check("low achievement (avg 25%): guardian and teacher once each", once(await notes(g1.id, "انخفاض التحصيل")) && once(await notes(te.id, "ا��خفاض التحصيل")));
+    const low = check("low achievement (avg 25%): guardian and teacher once each", once(await notes(g1.id, "انخفاض التحصيل")) && once(await notes(te.id, "انخفاض التحصيل")));
     check("low achievement: counselor only with the homework-section permission (delivered or logged)", once(await notes(co.id, "انخفاض التحصيل")) || (await skips(rl)).some((x) => x.user_id === co.id));
     if (check("low achievement: student without grades / other family not notified", (await notes(g2.id, "انخفاض التحصيل")).length === 0) && low) passedEvents.push("edu.achievement.low");
     await off(rr); await off(rl); }

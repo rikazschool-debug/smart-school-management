@@ -100,7 +100,7 @@ try {
 
   // decline / reassign / concurrent claim (two executors now)
   await as(ex2, "مسؤول صيانة مدارس");
-  const c2 = await prin.c.rpc("mt_create", { _school: A, _kind: "school", _data: { ...d, title: "تسريب م��اه" }, _key: null }); const R2 = c2.data as string;
+  const c2 = await prin.c.rpc("mt_create", { _school: A, _kind: "school", _data: { ...d, title: "تسريب مياه" }, _key: null }); const R2 = c2.data as string;
   check("11 two officers → awaiting assignment; both may see it to claim", (await get(prin.c, R2)).status === "awaiting_assign" && !!(await get(ex2.c, R2)));
   const g2 = await get(ex1.c, R2);
   const [k1, k2] = await Promise.all([ex1.c.rpc("mt_action", { _id: R2, _rev: g2.rev, _action: "claim", _data: {} }), ex2.c.rpc("mt_action", { _id: R2, _rev: g2.rev, _action: "claim", _data: {} })]);

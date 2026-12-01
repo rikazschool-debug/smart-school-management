@@ -7,7 +7,7 @@ BEGIN
  SELECT * INTO h FROM homework WHERE id=_hw FOR UPDATE;
  IF h.id IS NULL OR h.kind<>'test' OR NOT is_course_teacher(h.course_id) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
  IF h.status<>'draft' THEN RAISE EXCEPTION 'النماذج ثابتة بعد النشر'; END IF;
- IF _delivery NOT IN ('online','paper','bubble') OR _count NOT BETWEEN 1 AND 3 OR (_duration IS NOT NULL AND _duration NOT BETWEEN 1 AND 300) THEN RAISE EXCEPTION 'إعدادات اختبار غير صالحة'; END IF;
+ IF _delivery NOT IN ('online','paper','bubble') OR _count NOT BETWEEN 1 AND 3 OR (_duration IS NOT NULL AND _duration NOT BETWEEN 1 AND 300) THEN RAISE EXCEPTION 'إعدادا�� اختبار غير صالحة'; END IF;
  SELECT * INTO p FROM exam_papers WHERE homework_id=_hw;
  n:=jsonb_array_length(coalesce(p.questions,'[]'));
  IF n=0 THEN RAISE EXCEPTION 'أضف الأسئلة أولًا'; END IF;

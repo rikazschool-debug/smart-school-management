@@ -41,7 +41,7 @@ async function provisionCore(ctx: Ctx, kind: Kind, ids: string[]): Promise<ProvO
     const id = r["id"]!, school = r["school_id"]!;
     try {
       if (!allowed.has(school)) allowed.set(school, await mayProvision(ctx, kind, school));
-      if (!allowed.get(school)) throw new Error(kind === "teacher" ? "إنشاء حسابات الكادر لمدير النظام" : "لا تملك صلاحية تعديل بيانات الطلاب وأولياء الأمور");
+      if (!allowed.get(school)) throw new Error(kind === "teacher" ? "إنشاء حسابات الكادر لمد��ر النظام" : "لا تملك صلاحية تعديل بيانات الطلاب وأولياء الأمور");
       if (r["user_id"]) { out.push({ id, state: "linked" }); continue; }
       if (kind === "guardian" || kind === "teacher") {
         // A staged login belongs to the school record, even when its mobile has changed.

@@ -284,7 +284,7 @@ begin
     if not _pc_ok(c.org_id, me, 'approve', c.school_id, null, null) then raise exception 'لا تملك صلاحية الاعتماد لهذا الفرع' using errcode='42501'; end if;
     if _action = 'approve' then
       lim := _pc_limit(c.org_id, me);
-      if lim is not null and c.amount > lim then raise exception 'المبلغ يتجاوز حد اعتمادك (% ريال)؛ تبقى بانتظار معتمد بحد أعلى', lim; end if;
+      if lim is not null and c.amount > lim then raise exception 'ال��بلغ يتجاوز حد اعتمادك (% ريال)؛ تبقى بانتظار معتمد بحد أعلى', lim; end if;
       st := _pc_settings(c.org_id); od := _pc_overdue(c.org_id, c.holder_id, c.id);
       if st.block_overdue and od > 0 then
         if length(btrim(coalesce(_exception,''))) < 5 then raise exception 'للمستلم % عهدة متأخرة التسوية؛ الاعتماد يتطلب سبب استثناء', od; end if;
@@ -462,7 +462,7 @@ begin
   elsif _action = 'review' then
     if e.status <> 'submitted' then raise exception 'المصروف ليس مقدّمًا'; end if;
     if me in (e.created_by, holder) then raise exception 'لا تراجع مصروفك'; end if;
-    if not _pc_ok(e.org_id, me, 'review', e.school_id, null, null) then raise exception 'لا تملك صلاحية المراجعة' using errcode='42501'; end if;
+    if not _pc_ok(e.org_id, me, 'review', e.school_id, null, null) then raise exception 'لا تمل�� صلاحية المراجعة' using errcode='42501'; end if;
     nxt := 'in_review';
   elsif _action in ('return','reject') then
     if e.status not in ('submitted','in_review') then raise exception 'المصروف ليس قيد القرار'; end if;

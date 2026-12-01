@@ -269,7 +269,7 @@ begin
     return c.id;
   end if;
   if c.in_force is not null then
-    if eff < (select effective_from from hr_contract_versions where contract_id=c.id and version=c.in_force) then raise exception 'تاريخ السريا�� قبل الإصدار الساري'; end if;
+    if eff < (select effective_from from hr_contract_versions where contract_id=c.id and version=c.in_force) then raise exception 'تاريخ السريان قبل الإصدار الساري'; end if;
     if (d->>'start_date')::date <> c.start_date then raise exception 'لا تُغيَّر بداية عقد ساري؛ استخدم التجديد'; end if;
   end if;
   update hr_contract_versions set data=d, effective_from=eff, updated_by=auth.uid(), reason=coalesce(nullif(btrim(coalesce(_reason,'')),''),reason) where id=v.id;

@@ -45,7 +45,7 @@ async def main():
         # 3. owner adopts the template in the UI: adopter + date shown, no second adopt
         c, p, errs = await ctx(b, "owner", path="/app/supervision?tab=forms")
         await p.get_by_text(F2["tpl_title"]).first.click(); await p.wait_for_timeout(1200)
-        check("owner sees template marked view-only", await p.get_by_text("قالب عام للاطلاع والمعاينة فقط").count() > 0)
+        check("owner sees template marked view-only", await p.get_by_text("قالب عام ل��اطلاع والمعاينة فقط").count() > 0)
         await p.get_by_role("button", name="اعتماد للمؤسسة").click(); await confirm(p)
         check("adopted copy shows adopter and date", await p.get_by_text("اعتمده للمؤسسة").count() > 0)
         check("adopted copy is a fixed published version", await p.get_by_text("— منشور").count() > 0)

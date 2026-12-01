@@ -132,7 +132,7 @@ declare x jsonb; out jsonb := '[]'; keys text[] := '{}'; k text; begin
   if jsonb_array_length(_f) > 30 then raise exception 'الحد الأقصى 30 حقلًا'; end if;
   for x in select * from jsonb_array_elements(_f) loop
     if coalesce(btrim(x->>'label'),'') = '' then raise exception 'لكل حقل اسم'; end if;
-    if not (x->>'type' = any(array['text','longtext','choice','date','number','file'])) then raise exception 'نوع حقل غير م��عوم: %', x->>'type'; end if;
+    if not (x->>'type' = any(array['text','longtext','choice','date','number','file'])) then raise exception 'نوع حقل غير مدعوم: %', x->>'type'; end if;
     if x->>'type'='choice' and (jsonb_typeof(x->'options')<>'array' or jsonb_array_length(x->'options') < 2) then raise exception 'حقل الاختيار «%» يحتاج خيارين على الأقل', x->>'label'; end if;
     k := coalesce(nullif(x->>'key',''), 'f' || (jsonb_array_length(out)+1));
     if k = any(keys) then k := k || '_' || (jsonb_array_length(out)+1); end if;
