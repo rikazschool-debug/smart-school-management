@@ -86,7 +86,7 @@ try {
 
   // ---------- external course + form ----------
   const sessions = [{ title: "الأولى", starts_at: soon(72), ends_at: soon(74) }, { title: "الثانية", starts_at: soon(96), ends_at: soon(98) }];
-  const c1 = await R(p1, "evt_save", { _p: { kind: "course", school_id: S1, title: "دورة البرمجة للناشئين", audience: "both", capacity: "2", mode: "in_person", location: "معمل الحاسب", sessions } });
+  const c1 = await R(p1, "evt_save", { _p: { kind: "course", school_id: S1, title: "دورة البرمجة للن��شئين", audience: "both", capacity: "2", mode: "in_person", location: "معمل الحاسب", sessions } });
   check("5 principal creates course draft", !c1.e && !!c1.d?.id, c1.e);
   const C1 = c1.d.id; let rev = c1.d.rev;
   // legacy per-course form flow: drop the form auto-applied from section settings (covered by evt-forms-e2e)

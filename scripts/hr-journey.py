@@ -24,7 +24,7 @@ async def main():
         await o.get_by_label("ربط بحساب موجود (اختياري)").select_option(label=t); await o.wait_for_timeout(600)
         tv = await o.get_by_label("ربط بسجل معلم موجود في المدرسة (اختياري)").input_value()
         check("3 picking the account pre-selects its school and existing teacher record", tv != "" and await o.get_by_label("الاسم الكامل").input_value() == "معلم التجربة")
-        await o.get_by_label("رقم الهوية / الإقامة").fill("0012345678"); await o.get_by_label("تاريخ المباشرة").fill("2026-08-20")
+        await o.get_by_label("رقم الهوية / الإقامة").fill("0012345678"); await o.get_by_label("ت��ريخ المباشرة").fill("2026-08-20")
         await o.get_by_role("button", name="حفظ الموظف").click(); await o.wait_for_timeout(3000)
         await o.screenshot(path=SH + "1_owner_file.png")
         panel = o.get_by_role("region", name="ملف معلم التجربة")

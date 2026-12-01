@@ -32,7 +32,7 @@ export function ProcessFlow({ title, steps }: { title: string; steps: FlowStep[]
   );
 }
 
-/** Donut showing a percentage; null renders an empty ring with «—��. */
+/** Donut showing a percentage; null renders an empty ring with «—». */
 export function ScoreRing({ pct, label, sub }: { pct: number | null; label: string; sub?: string | undefined }) { const t = useT();
   const r = 34, c = 2 * Math.PI * r, v = pct == null ? 0 : Math.max(0, Math.min(100, pct));
   const tone = pct == null ? "text-muted-foreground" : v >= 80 ? "text-success" : v >= 60 ? "text-primary" : "text-warning";

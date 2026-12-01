@@ -30,7 +30,7 @@
 - `scripts/automation-registry-e2e.ts`: 39/39.
 - `scripts/automation-e2e.ts`: 30/30.
 - `scripts/admin-e2e.ts`: 51/51.
-- تشغيل فع��ي للمهمة المجدولة `rikaz-homework-tick` في 05:15 UTC: نجح، والمهمة كاملة استغرقت 52 ms.
+- تشغيل فعلي للمهمة المجدولة `rikaz-homework-tick` في 05:15 UTC: نجح، والمهمة كاملة استغرقت 52 ms.
 
 ## الأداء
 - عند عدم وجود قواعد مفعّلة يخرج المحرك فورًا.

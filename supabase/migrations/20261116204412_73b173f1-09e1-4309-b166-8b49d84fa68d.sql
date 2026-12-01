@@ -13,7 +13,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
   {"title":"المجال والأولوية","fields":[{"key":"domain","label":"المجال","type":"select","required":true,"options":["التدريس","نواتج التعلم","التوجيه الطلابي","الأنشطة المدرسية"]},{"key":"priority","label":"الأولوية ومبرّرها","type":"textarea","required":true},{"key":"period_from","label":"بداية الخطة","type":"date","required":true},{"key":"period_to","label":"نهاية الخطة","type":"date","required":true}]},
   {"title":"الأهداف","fields":[{"key":"goals","label":"الأهداف","type":"goals","required":true,"help":"لكل هدف مؤشر وخط أساس ومستهدف"}]},
   {"title":"الإجراءات","fields":[{"key":"actions","label":"الإجراءات","type":"actions","required":true,"help":"لكل إجراء مسؤول وموعد وشاهد متوقع"},{"key":"resources","label":"الموارد اللازمة","type":"textarea"}]}]}',
- '{"create":"المشرف أ�� المدير","review":"المدير","approve":"المدير، أو المالك إن كان الكاتب هو المدير","view":"المعنيون في الفرع والمالك","export":"المدير والمالك"}',
+ '{"create":"المشرف أو المدير","review":"المدير","approve":"المدير، أو المالك إن كان الكاتب هو المدير","view":"المعنيون في الفرع والمالك","export":"المدير والمالك"}',
  'لا تُرسل خطة فيها هدف بلا مؤشر وخط أساس ومستهدف، أو إجراء بلا مسؤول وموعد وشاهد','خطة معتمدة قابلة للتصدير'),
 ('plan_followup','متابعة تنفيذ الخطة','متابعة إنجاز إجراءات الخطة مع فصل الإنجاز عن تحقق الأثر','followup',true,
  '{"create":["supervisor","principal"],"approve":"principal","autofill":["الخطة","الموعد"],"sections":[
@@ -79,7 +79,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
 ('action_close','متابعة الإجراء وإغلاقه','متابعة إجراء حتى إغلاقه بشاهد','action',false,
  '{"create":["supervisor","principal"],"approve":"principal","sections":[
   {"title":"الإجراء","fields":[{"key":"action","label":"الإجراء","type":"text","required":true},{"key":"owner","label":"المسؤول","type":"text","required":true},{"key":"due","label":"الموعد","type":"date","required":true},{"key":"state","label":"الحالة","type":"select","required":true,"options":["مفتوح","مُنجز"]},{"key":"evidence","label":"الشاهد","type":"textarea","required":true,"when":{"field":"state","eq":"مُنجز"}}]}]}',
- '{"create":"مسؤول الإجراء","review":"الم��رف","approve":"المدير يغلق","view":"المعنيون"}',
+ '{"create":"مسؤول الإجراء","review":"المشرف","approve":"المدير يغلق","view":"المعنيون"}',
  'لا يُغلق بلا شاهد؛ التأخر يُحسب من الموعد','إجراء مغلق'),
 ('outcomes_analysis','تحليل نواتج التعلم','تحليل نتائج من مصدر محدد دون دمج الداخلي بالرسمي','analysis',true,
  '{"create":["supervisor","principal"],"approve":"principal","sections":[

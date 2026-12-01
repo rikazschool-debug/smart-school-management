@@ -117,7 +117,7 @@ BEGIN
  IF r.rev IS DISTINCT FROM _rev THEN RAISE EXCEPTION 'عُدل السجل؛ أعد فتحه'; END IF;
  old := r.status;
  IF pr IS NOT NULL AND pr NOT IN ('low','normal','high','urgent') THEN RAISE EXCEPTION 'أولوية غير صالحة'; END IF;
- IF length(note)>2000 OR length(tips)>2000 THEN RAISE EXCEPTION 'النص طويل جدًا'; END IF;
+ IF length(note)>2000 OR length(tips)>2000 THEN RAISE EXCEPTION 'النص ��ويل جدًا'; END IF;
  CASE _action
   WHEN 'triage' THEN IF old<>'sent' THEN RAISE EXCEPTION 'الفرز للإحالات المرسلة فقط'; END IF; nw:='triage';
   WHEN 'accept' THEN IF old NOT IN ('sent','triage') THEN RAISE EXCEPTION 'لا يمك�� قبول الإحالة في مرحلتها الحالية'; END IF; nw:='accepted';

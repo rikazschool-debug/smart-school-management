@@ -180,7 +180,7 @@ begin
   if it.id is null then raise exception 'بند غير تابع لخطة السجل'; end if;
   if it.source <> 'homework' then raise exception 'هذا البند يدوي وليس مرتبطًا بالواجبات'; end if;
   if coalesce(array_length(_homework,1),0)=0 then raise exception 'اختر واجبًا واحدًا على الأقل'; end if;
-  if (select count(distinct x) from unnest(_homework) x) <> array_length(_homework,1) then raise exception 'الواجب نفسه مختار أكثر من مرة'; end if;
+  if (select count(distinct x) from unnest(_homework) x) <> array_length(_homework,1) then raise exception 'الواجب نفسه مختار أ��ثر من مرة'; end if;
   if _method not in ('average','sum') or _missing not in ('available','require_all') then raise exception 'طريقة حساب غير صالحة'; end if;
   if exists(select 1 from unnest(_homework) x where not exists(select 1 from homework h where h.id=x and h.course_id=g.course_id and h.max_score is not null)) then raise exception 'يجب أن تكون الواجبات من المقرر نفسه وبدرجة قصوى'; end if;
   select string_agg(distinct h.title || ' ← ' || i.name, '، ') into dup from gradebook_entries e join grade_plan_items i on i.id=e.item_id
