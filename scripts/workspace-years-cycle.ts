@@ -12,7 +12,7 @@ const must = (r:any,label:string):any=>{if(r.error)throw new Error(label+": "+r.
 async function login(tag:string){const account=fx.users[tag];if(!account?.email.endsWith("@rikaz.test"))throw new Error("synthetic account required");const c=make();must(await c.auth.signInWithPassword({email:account.email,password:account.password}),"login");return c;}
 const owner=await login("owner"), teacher=await login("teacher"), student=await login("student"), guardian=await login("guardian"), accountant=await login("accountant");
 let passed=0,failed=0;
-const check=(path:string,ok:boolean,expected:string)=>{fx.results.push({path,expected,actual:ok?expected:"did not match",status:ok?"نجح":"فشل"});ok?passed++:failed++;console.log(ok?"PASS":"FAIL",path);};
+const check=(path:string,ok:boolean,expected:string)=>{fx.results.push({path,expected,actual:ok?expected:"did not match",status:ok?"نجح":"��شل"});ok?passed++:failed++;console.log(ok?"PASS":"FAIL",path);};
 const S=fx.schools.A,Y=fx.years.A,P=fx.students.current;
 const scoped=must(await admin.from("schools").select("org_id").eq("id",S).single(),"scope");if(scoped.org_id!==fx.org)throw new Error("fixture scope mismatch");
 const grade=must(await admin.from("sections").select("grade_id").eq("id",fx.sections["A-current"]).single(),"grade").grade_id;

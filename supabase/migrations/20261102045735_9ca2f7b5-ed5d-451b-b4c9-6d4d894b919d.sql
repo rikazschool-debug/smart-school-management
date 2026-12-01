@@ -109,7 +109,7 @@ begin
     if coalesce(trim(_id_last4),'') <> r.delegate_id_last4 then
       update pickup_requests set delegate_failed_attempts=delegate_failed_attempts+1,
         delegate_locked_at=case when delegate_failed_attempts+1 >= 3 then now() end, updated_at=now() where id=_id;
-      perform public._att_event(r.school_id, 'pickup', _id, case when r.delegate_failed_attempts+1 >= 3 then 'delegate_locked' else 'delegate_mismatch' end, null, jsonb_build_object('attempt', r.delegate_failed_attempts+1), 'بيان��ت المستلم غير مطابقة');
+      perform public._att_event(r.school_id, 'pickup', _id, case when r.delegate_failed_attempts+1 >= 3 then 'delegate_locked' else 'delegate_mismatch' end, null, jsonb_build_object('attempt', r.delegate_failed_attempts+1), 'بيانات المستلم غير مطابقة');
       if r.delegate_failed_attempts+1 >= 3 then
         perform public._notify(m.user_id, r.school_id, 'pickup', 'إيقاف تفويض استلام', 'ثلاث محاولات غير مطابقة لهوية المستلم ' || coalesce(r.pickup_name,''), '/app/pickup', 'pickup-lock:' || _id || ':' || m.user_id)
         from memberships m where m.school_id=r.school_id and m.is_active and m.role in ('vice_principal','principal','student_affairs');

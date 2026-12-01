@@ -212,7 +212,7 @@
 | اجتماع قادم (`adm.meeting.upcoming`) | adm_daily_reminders |
 | طلب شراء بانتظار الاعتماد (`pc.request.pending`) | pc_alerts_tick (ساعيًا) |
 | قرب موعد الاستحقاق (`fin.due.soon`) | sf_due_tick (08:30) يذكّر الأسر |
-| تسجيل مخالفة سلوكية (`beh.violation.recorded`) | edu_records يُشعر المرشد |
+| تسجيل مخالفة سلوكية (`beh.violation.recorded`) | edu_records يُشع�� المرشد |
 | تسجيل غياب طالب (`att.student.absent`) | att_tick + إشعار الأسرة القائم |
 | إنشاء طلب استئذان (`gate.exit.requested`) | قائم في البوابة |
 | اعتماد أو رفض إجازة (`hr.leave.decided`) | إشعار قائم |

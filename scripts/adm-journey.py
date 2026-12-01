@@ -52,7 +52,7 @@ async def main():
         # Principal decides
         ctx, pg, errs = await login(b, "pr")
         await pg.goto(B + f"/app/admissions?r={F['ids'][0]}"); await pg.wait_for_timeout(4000)
-        await pg.get_by_role("button", name="قبول", exact=True).click(); await answer(pg, "مستوفٍ بعد الاس��كم��ل")
+        await pg.get_by_role("button", name="قبول", exact=True).click(); await answer(pg, "مستوفٍ بعد الاستكمال")
         t = await pg.inner_text("body"); await pg.screenshot(path=str(OUT / "4_principal_decided.png"))
         check("8 principal accepts; status «مقبول» and still linked", "مقبول" in t and "مستوفٍ بعد الاستكمال" in t)
         await ctx.close()

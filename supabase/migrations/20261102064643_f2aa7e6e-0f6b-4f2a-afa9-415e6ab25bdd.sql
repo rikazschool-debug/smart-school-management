@@ -265,7 +265,7 @@ create or replace function public.gb_open(_course uuid, _period uuid) returns uu
 declare c courses; per grade_periods; pl uuid; gid uuid; gr uuid;
 begin
   select * into c from courses where id=_course; select * into per from grade_periods where id=_period;
-  if c.id is null or per.id is null or per.school_id <> c.school_id or per.year_id <> c.year_id then raise exception 'المقرر لا يتبع هذه الفترة'; end if;
+  if c.id is null or per.id is null or per.school_id <> c.school_id or per.year_id <> c.year_id then raise exception 'المقرر لا يتبع ه��ه الفترة'; end if;
   select id into gid from gradebooks where course_id=_course and period_id=_period; if gid is not null then return gid; end if;
   if not (public._gb_teacher(_course) or public._gb_admin(c.school_id)) then raise exception 'فتح سجل الدرجات لمعلم المقرر بتكليف ساري أو للإدارة'; end if;
   select se.grade_id into gr from sections se where se.id=c.section_id;

@@ -105,7 +105,7 @@ declare m sv5_measures; sch uuid; g grades; secs uuid[]; crs courses; tid uuid; 
  if not exists(select 1 from academic_years where id=(_p->>'year_id')::uuid and school_id=sch) then raise exception 'اختر العام الدراسي'; end if;
  if nullif(_p->>'term_id','') is not null and not exists(select 1 from terms where id=(_p->>'term_id')::uuid and year_id=(_p->>'year_id')::uuid) then raise exception 'الفصل الدراسي ليس من العام المختار'; end if;
  sub:=(_p->>'subject_id')::uuid; if not exists(select 1 from subjects where id=sub and school_id=sch) then raise exception 'اختر المادة'; end if;
- if nullif(_p->>'course_id','') is not null then select * into crs from courses where id=(_p->>'course_id')::uuid and school_id=sch and subject_id=sub; if crs.id is null then raise exception 'المقرر ليس من المادة والفرع'; end if;
+ if nullif(_p->>'course_id','') is not null then select * into crs from courses where id=(_p->>'course_id')::uuid and school_id=sch and subject_id=sub; if crs.id is null then raise exception 'المقرر ليس من الماد�� والفرع'; end if;
   select teacher_id into tid from teacher_assignments where course_id=crs.id and status='approved' order by start_date desc limit 1; end if;
  if not private._sv5_scope(sch,sub,crs.id,tid) then raise exception 'لا تملك نطاقًا ساريًا لهذه المادة في الفرع'; end if;
  if coalesce(_p->>'kind','') not in ('school','diagnostic','formative','final','nafes','qudrat','tahsili') then raise exception 'اختر نوع المقياس'; end if;
@@ -233,7 +233,7 @@ declare m sv5_measures; begin m:=private._sv5_get(_measure,false);
 -- mastery levels: drafted by owner/principal, published by the owner (not the last editor); published sets are frozen
 create or replace function private._sv5_levels_ok(_l jsonb) returns void language plpgsql immutable as $$
 declare n int; begin
- if jsonb_typeof(_l)<>'array' then raise exception 'المستويا�� غير صالحة'; end if; n:=jsonb_array_length(_l);
+ if jsonb_typeof(_l)<>'array' then raise exception 'المستويات غير صالحة'; end if; n:=jsonb_array_length(_l);
  if n<2 or n>6 then raise exception 'من مستويين إلى ستة مستويات'; end if;
  if exists(select 1 from jsonb_array_elements(_l) x where length(trim(coalesce(x->>'label','')))<2 or (x->>'min_pct') is null or (x->>'min_pct')::numeric<0 or (x->>'min_pct')::numeric>100) then raise exception 'لكل مستوى اسم وحد أدنى بين 0 و100'; end if;
  if (select count(distinct (x->>'min_pct')::numeric) from jsonb_array_elements(_l) x)<>n then raise exception 'الحدود الدنيا يجب أن تختلف'; end if;

@@ -189,7 +189,7 @@ declare c hr_asset_custodies; a hr_assets; e hr_employees; nid uuid;
 begin
   select * into c from hr_asset_custodies where id=_custody for update; if not found then raise exception 'غير موجود'; end if;
   select * into a from hr_assets where id=c.asset_id for update;
-  if not _hr_as_ok(a.school_id,'manage') then raise exception 'غير مص��ح'; end if;
+  if not _hr_as_ok(a.school_id,'manage') then raise exception 'غير مصرح'; end if;
   if c.closed_at is not null then raise exception 'العهدة مغلقة مسبقًا'; end if;
   if _outcome not in ('returned','transferred','lost','damaged') then raise exception 'نوع الإغلاق غير صالح'; end if;
   if nullif(btrim(coalesce(_condition,'')),'') is null and _outcome<>'lost' then raise exception 'حالة الصنف عند الاستلام مطلوبة'; end if;

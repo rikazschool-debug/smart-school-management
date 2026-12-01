@@ -40,7 +40,7 @@ async function gemini(key: string, system: string, user: string, fast = false): 
     let out = JSON.parse(text.replace(/^```(?:json)?\s*|\s*```$/g, ""));
     if (Array.isArray(out)) out = out[0];
     return { json: out };
-  } catch { console.error("sanad-automation unparsable", j.candidates?.[0]?.finishReason, text.length); return { error: "لم يُكوّن سند مسودة صالحة، أعد صياغة الطلب" }; }
+  } catch { console.error("sanad-automation unparsable", j.candidates?.[0]?.finishReason, text.length); return { error: "لم يُكوّن سند مسودة ��الحة، أعد صياغة الطلب" }; }
 }
 
 const GRAMMAR = `صيغة تعريف القاعدة (JSON) التي يقبلها المحرك:
