@@ -195,7 +195,7 @@ try {
   const accGet = await acc.c.rpc("au_report_get", { _id: att?.id });
   const accList = must(await acc.c.rpc("au_reports_list", { _org: org }), "acc list") as any[];
   check("accountant cannot open the attendance report (not shared)", !!accGet.error && !accList.some((r) => r.id === att?.id), accGet.data);
-  check("accountant opens the balances report shared with them", accList.length === 1 && accList[0].title === "أرصدة الطلاب", { accList, sk: await skips(RR) });
+  check("accountant opens the balances report shared with them", accList.length === 1 && accList[0].title === "أرصد�� الطلاب", { accList, sk: await skips(RR) });
   check("staff who may see students but not balances are refused the balances report (logged)", (await skips(RR)).some((x) => x.user_id === te.id && x.reason === "not_allowed:report_source"), await skips(RR));
   const teGet = await te.c.rpc("au_report_get", { _id: att?.id }), obGet = await ownerB.c.rpc("au_report_get", { _id: att?.id });
   check("other staff and another organization's owner are refused", !!teGet.error && !!obGet.error);

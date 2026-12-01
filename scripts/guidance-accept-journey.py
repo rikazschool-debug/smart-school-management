@@ -50,7 +50,7 @@ async def main():
                     await o.get_by_label("الأهداف").fill("تدريب الطلاب على إدارة الوقت"); await o.get_by_label("مؤشر النجاح").fill("انتظام الحضور")
                     await o.context.set_offline(True); await expect(o.get_by_text("لا يوجد اتصال بالإنترنت")).to_be_visible(timeout=10000); check("offline: warning shown", True)
                     await o.get_by_role("button", name="حفظ البرنامج").click()
-                    await expect(o.get_by_text("تعذّر الاتصال بالإنترنت، ولم يُحفظ شيء").first).to_be_visible(timeout=20000); check("offline: save refused with a clear message", True)
+                    await expect(o.get_by_text("تعذّر الات��ال بالإنترنت، ولم يُحفظ شيء").first).to_be_visible(timeout=20000); check("offline: save refused with a clear message", True)
                     check("offline: typed title still in the form", await o.get_by_label("عنوان البرنامج").input_value() == f"برنامج دون اتصال {U}")
                     await o.screenshot(path=SH + "accept_offline.png"); await o.context.set_offline(False)
                     await expect(o.get_by_text("لا يوجد اتصال بالإنترنت")).to_have_count(0, timeout=10000); check("online again: warning gone", True)

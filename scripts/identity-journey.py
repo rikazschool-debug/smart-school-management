@@ -33,7 +33,7 @@ async def main():
         await row.get_by_role("button", name="الهوية").click(); await o.wait_for_timeout(800)
         ar = F["nidA"][:-2] + "٩٩"; await o.fill("#t-nid", ar); await o.get_by_role("button", name="حفظ").click(); await o.wait_for_timeout(2500)
         check("3 edit ID (Arabic digits) saved", await o.get_by_text("حُفظت الهوية").count() >= 1)
-        await o.wait_for_timeout(2500); row = o.locator("tr", has_text="معلم المت��فح أ")
+        await o.wait_for_timeout(2500); row = o.locator("tr", has_text="معلم المتصفح أ")
         await row.get_by_role("button", name="الهوية").click(); await o.wait_for_timeout(800)
         await o.fill("#t-nid", F["nidB"]); await o.get_by_role("button", name="حفظ").click(); await o.wait_for_timeout(2500)
         check("4 another teacher's ID refused", await o.get_by_text("تعارض").count() >= 1 or await o.get_by_text("مسجلة").count() >= 1)

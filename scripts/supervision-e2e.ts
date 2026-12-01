@@ -91,7 +91,7 @@ async function main() {
   // the platform template catalogue grows over time: every template must be view-only (at least the original 17)
   check("templates flagged view-only", tpl.filter((f) => f.is_template).length >= 17 && tpl.filter((f) => f.is_template).every((f) => !f.usable), tpl.length);
   const vb = tpl.find((f) => f.key === "support_visit");
-  const prAdopt = await pr.c.rpc("sv_form_adopt", { _org: org, _template: vb.id }); check("principal cannot adopt a template", err(prAdopt, /مالك|مدير النظام/), prAdopt.error);
+  const prAdopt = await pr.c.rpc("sv_form_adopt", { _org: org, _template: vb.id }); check("principal cannot adopt a template", err(prAdopt, /مالك|مدير النظا��/), prAdopt.error);
   for (const k of ["support_visit", "work_review", "program", "minutes", "pd_need", "teacher_ack"]) { const t = tpl.find((f) => f.key === k); const a = await owner.c.rpc("sv_form_adopt", { _org: org, _template: t.id }); check("owner adopts " + k, !a.error, a.error); }
   const twice = await owner.c.rpc("sv_form_adopt", { _org: org, _template: vb.id }); check("adopting twice refused", err(twice, /إصدار معتمد/), twice.error);
   const ad = (must(await owner.c.rpc("sv_form_list", { _org: org }), "ad") as any[]).find((f) => f.key === "support_visit" && f.org_id === org);

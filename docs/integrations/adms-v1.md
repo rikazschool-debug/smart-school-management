@@ -6,7 +6,7 @@
 
 | الجزء | الملف | الحالة |
 |---|---|---|
-| قواعد العقد (التوقيع، المخططات�� تحويل وقت الرياض) | `src/lib/adms/contract.ts` | في الكود |
+| قواعد العقد (التوقيع، المخططات، تحويل وقت الرياض) | `src/lib/adms/contract.ts` | في الكود |
 | مستقبل الحركات `POST /api/integrations/adms/v1/events` | `src/routes/api/integrations/adms/v1/events.ts` + `src/lib/adms/receiver.ts` | منشور في المعاينة **ومغلق**: يرد 503 `intake_disabled` ما لم يُضبط `ADMS_EVENTS_INTAKE=enabled` |
 | مزامنة المواقع والأجهزة (health ثم sync بصفحات) | `src/lib/adms/sync.ts` + `src/lib/adms.functions.ts` (`admsSyncNow`) | زر «مزامنة الآن»؛ لا مزامنة دورية مفعّلة |
 | الجداول والدوال | `supabase/pending/adms_v1.sql` | **غير مطبّق** — يُطبّق لاحقًا عبر أداة الترحيل بعد موافقة |

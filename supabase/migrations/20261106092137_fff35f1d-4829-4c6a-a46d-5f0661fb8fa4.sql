@@ -349,7 +349,7 @@ create or replace function public.hr_open_save(_org uuid, _kind text, _p jsonb) 
 declare c jsonb; nid uuid; ttl text := btrim(coalesce(_p->>'title','')); ref text := btrim(coalesce(_p->>'source_ref','')); srows int; stot numeric;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
-  if _kind not in ('leave','advance') then raise exception 'نوع غير معروف'; end if;
+  if _kind not in ('leave','advance') then raise exception '��وع غير معروف'; end if;
   if not _hr_open_gate(_org,_kind, case _kind when 'leave' then 'balances' else 'draft' end) then raise exception 'غير مصرح'; end if;
   if length(ttl) < 3 then raise exception 'اكتب عنوان الدفعة'; end if;
   if length(ref) < 2 then raise exception 'اذكر مرجع المصدر (اسم الملف أو النظام السابق)'; end if;
@@ -413,7 +413,7 @@ end $$;
 
 create or replace function public.hr_open_list(_org uuid, _kind text) returns jsonb language plpgsql stable security definer set search_path=public as $$
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجي�� الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if not (_hr_open_gate(_org,_kind,case _kind when 'leave' then 'balances' else 'draft' end) or (_kind='advance' and _hr_open_gate(_org,_kind,'approve'))) then raise exception 'غير مصرح'; end if;
   return coalesce((select jsonb_agg(_hr_open_json(b) order by b.created_at desc) from hr_open_batches b where b.org_id=_org and b.kind=_kind),'[]');
 end $$;

@@ -95,7 +95,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  'لا يعتمد المحرّر محضره، ورئيس القسم لا يعتمد إلا بتفويض صريح','محضر معتمد'),
 ('periodic_report','التقرير الإشرافي الدوري','تقرير فترة مبني على السجلات المعتمدة فقط','report',false,
  '{"create":["supervisor"],"approve":"principal","sections":[
-  {"title":"الفترة","fields":[{"key":"period_from","label":"من","type":"date","required":true},{"key":"period_to","label":"إ��ى","type":"date","required":true}]},
+  {"title":"الفترة","fields":[{"key":"period_from","label":"من","type":"date","required":true},{"key":"period_to","label":"إلى","type":"date","required":true}]},
   {"title":"المحتوى","fields":[{"key":"summary","label":"الملخص","type":"textarea","required":true},{"key":"linked","label":"السجلات المعتمدة المرتبطة","type":"list","required":true},{"key":"recommendations","label":"التوصيات","type":"textarea"}]}]}',
  '{"create":"المشرف","approve":"المدير","view":"المالك","export":"المدير والمالك"}',
  'لا يُعدّ الشيء نفسه مرتين','تقرير معتمد'),
@@ -107,7 +107,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
 ('portfolio','ملخص ملف إنجاز المعلم','روابط لسجلات المعلم الأصلية دون نسخها','portfolio',false,
  '{"teacher":true,"create":["teacher","supervisor"],"approve":"none","sections":[
   {"title":"البنود","fields":[{"key":"items","label":"روابط السجلات الأصلية","type":"list","required":true},{"key":"teacher_note","label":"ملاحظة المعلم","type":"textarea"}]}]}',
- '{"create":"المعلم أو المشرف","review":"المشرف","approve":"لا يوجد","view":"المعلم والمدير"}',
+ '{"create":"المعلم أو المشرف","review":"المشرف","approve":"لا يوجد","view":"ا��معلم والمدير"}',
  'كل بند يفتح سجله الأصلي','ملخص ملف')
 )
 insert into public.sv_forms(org_id, school_id, key, version, title, purpose, kind, source, spec, roles, acceptance, outputs, status, published_at)

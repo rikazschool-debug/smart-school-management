@@ -119,7 +119,7 @@ try {
     const sk = await skips(rid);
     check("group without anyone and without fallback logged as no recipient (no random pick)", sk.some((x) => x.reason === "no_recipient:group2") && (await notes(pr.id, T)) === 0 && (await notes(te.id, T)) === 0, sk);
     await owner.c.rpc("school_resp_set", { _school: S, _kind: "hr", _user: hrU.id });
-    const T2 = "بديل غير مستخدم";
+    const T2 = "��ديل غير مستخدم";
     await scenario(T2, [{ type: "notify", title: T2, groups: [{ by: "record", code: "school_hr", fallback: { by: "role", role: "vice" } }] }]);
     check("primary responsibility used once assigned; fallback not used", (await notes(hrU.id, T2)) === 1 && (await notes(vp.id, T2)) === 0);
   }

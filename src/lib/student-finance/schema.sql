@@ -232,7 +232,7 @@ create function public.sf_create_tuition(_student uuid,_year uuid) returns void 
 create function public.sf_transport_save(_student uuid,_year uuid,_term integer,_p jsonb) returns void language plpgsql security definer set search_path=public as $$
  declare st students; b mt_buses; old sf_transport; price sf_prices; ob sf_obligations; a boolean; val numeric; n integer; begin
  select * into st from students where id=_student for update; perform _sf_guard(st.school_id,'transport');
- if _term not in(1,2) or not exists(select 1 from enrollments where student_id=st.id and year_id=_year and status='active') then raise exception 'تسجيل الطالب أو الفصل غير ص��لح'; end if;
+ if _term not in(1,2) or not exists(select 1 from enrollments where student_id=st.id and year_id=_year and status='active') then raise exception 'تسجيل الطالب أو الفصل غير صالح'; end if;
  select * into old from sf_transport where student_id=st.id and year_id=_year and term=_term;
  a:=coalesce((_p->>'active')::boolean,false);
  if a then

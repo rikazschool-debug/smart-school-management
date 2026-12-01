@@ -213,7 +213,7 @@ insert into public.perm_roles(key,name,description,base_role) values
  ('base_vice','وكيل','ما يملكه الوكيل اليوم: التعاميم، اعتماد الحضور، البوابة','vice_principal'),
  ('base_student_affairs','شؤون الطلاب','اعتماد الحضور (حسب سياسة المدرسة) وتشغيل البوابة','student_affairs'),
  ('base_security','أمن واستقبال','تشغيل البوابة ومسح البطاقات','security'),
- ('base_gate','ال��وابة والاستلام','تشغيل البوابة والاستلام والنداء دون مسح البطاقات',null),
+ ('base_gate','البوابة والاستلام','تشغيل البوابة والاستلام والنداء دون مسح البطاقات',null),
  ('base_counselor','مرشد طلابي','متابعة المواظبة والسجلات','counselor')
 on conflict (key) where org_id is null do nothing;
 insert into public.perm_role_grants(role_id,section,action,scope)
