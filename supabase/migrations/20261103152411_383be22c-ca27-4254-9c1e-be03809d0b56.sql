@@ -132,7 +132,7 @@ begin
     return;
   elsif _action = 'assign' then
     if r.status not in ('awaiting_assignment','in_progress') then raise exception 'لا يُسند الطلب في حالته الحالية'; end if;
-    if _user is null then raise exception 'اختر مسؤول المش��ريات'; end if;
+    if _user is null then raise exception 'اختر مسؤول المشتريات'; end if;
     if not owner then
       if _user <> me or r.status <> 'awaiting_assignment' then raise exception 'الإسناد لمالك المؤسسة؛ يمكن للمسؤول المخوّل استلام الطلب لنفسه فقط' using errcode='42501'; end if;
     end if;

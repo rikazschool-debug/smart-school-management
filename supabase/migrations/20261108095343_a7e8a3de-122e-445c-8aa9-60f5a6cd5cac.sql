@@ -283,7 +283,7 @@ create or replace function public._evt_check_fields(_f jsonb) returns jsonb
 language plpgsql immutable set search_path to 'public' as $$
 declare outp jsonb := '[]'; e jsonb; k text; fid text; ids text[] := '{}'; roles text[] := '{}'; r text; o text; opts jsonb; lbl text; aud text; begin
   if _f is null or jsonb_typeof(_f) <> 'array' then raise exception 'صيغة النموذج غير صحيحة'; end if;
-  if jsonb_array_length(_f) > 80 then raise exception 'عدد البنود أكبر من المسموح (80)'; end if;
+  if jsonb_array_length(_f) > 80 then raise exception 'عدد البنود أكبر من المسمو�� (80)'; end if;
   for e in select * from jsonb_array_elements(_f) loop
     if jsonb_typeof(e) <> 'object' then raise exception 'صيغة النموذج غير صحيحة'; end if;
     k := e->>'kind'; fid := e->>'id';

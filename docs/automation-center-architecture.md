@@ -109,7 +109,7 @@
 
 ### 1.9 الصلاحيات والنطاقات
 
-- `perm_roles`, `perm_role_grants`, `perm_assignments`, `perm_overrides`, `perm_log`؛ الفح�� `perm_allows(_school,_section,_action)` = `_perm_base` + منح − منع.
+- `perm_roles`, `perm_role_grants`, `perm_assignments`, `perm_overrides`, `perm_log`؛ الفحص `perm_allows(_school,_section,_action)` = `_perm_base` + منح − منع.
 - تفعيل الأقسام لكل منظمة: `org_sections` + `section_enabled(_org,_section)` (الافتراضي مفعّل)، سجل `org_section_log`.
 - المالك: `is_org_owner`؛ مدير المنصة: `platform_admins`.
 - الواجهة: `src/components/perm-tree.tsx` (شجرة واحدة لكل محرر).
@@ -175,7 +175,7 @@
  سجل أحداث القسم (adm_events, mt_events ...)
         │ AFTER INSERT trigger خفيف: يخرج فورًا إن لم توجد قاعدة نشطة لهذا الحدث
         ▼
- au_outbox  (نفس المعاملة → لا فقد للأحداث)
+ au_outbox  (نفس المعاملة → لا فقد للأح��اث)
         │ automation_tick() — FOR UPDATE SKIP LOCKED, دفعات
         ▼
  مطابقة القواعد (au_rule_versions المعتمدة) → تقييم الشروط (JSON محدود)
@@ -337,7 +337,7 @@
 
 **الاعتماديات**
 - اعتماد هذه الخطة.
-- قرار المستخدم بشأن زمن الاستجابة (15 دقيقة مقبولة أم مهمة كل 5 دقائق = 288 تشغيل/يوم).
+- قرار المستخدم بشأ�� زمن الاستجابة (15 دقيقة مقبولة أم مهمة كل 5 دقائق = 288 تشغيل/يوم).
 - لا اعتماد على وافق أو واتساب أو API الخارجية في المراحل 2–7.
 
 **المتطلبات التقنية**

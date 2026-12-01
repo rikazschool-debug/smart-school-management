@@ -279,7 +279,7 @@ begin
     update attendance_days set status='late', late_minutes=r.late_minutes, first_in_at=now(), source='scan', policy_id=p.id, recorded_by=auth.uid(), updated_at=now() where id=day.id returning * into day;
   end if;
   insert into gate_movements(school_id, student_id, date, kind, by_user) values (_school, s.id, d, 'in', auth.uid());
-  if p.notify_arrival then perform public._att_notify_guardians(s.id, _school, 'وصل ابنك إلى المدرسة', s.full_name || ' — ' || to_char(now() at time zone 'Asia/Riyadh','HH24:MI') || case when day.status='late' then ' (متأخر ' || day.late_minutes || ' دقي��ة)' else '' end, 'arrive:' || s.id || ':' || d); end if;
+  if p.notify_arrival then perform public._att_notify_guardians(s.id, _school, 'وصل ابنك إلى المدرسة', s.full_name || ' — ' || to_char(now() at time zone 'Asia/Riyadh','HH24:MI') || case when day.status='late' then ' (متأخر ' || day.late_minutes || ' دقيقة)' else '' end, 'arrive:' || s.id || ':' || d); end if;
   return info || jsonb_build_object('result', day.status, 'late_minutes', day.late_minutes, 'message', case when day.status='late' then 'متأخر ' || day.late_minutes || ' دقيقة' else 'حاضر' end);
 end $$;
 

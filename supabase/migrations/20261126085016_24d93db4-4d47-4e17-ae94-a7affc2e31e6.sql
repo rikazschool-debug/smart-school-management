@@ -80,7 +80,7 @@ insert into public.au_variables(event_code,key,label,type,options,source,lookup,
  ('ds.org_docs','expired','منتهية','bool',null,'expires_on < اليوم',null,null,'{group}'),
  ('ds.org_docs','has_expiry','لها تاريخ انتهاء','bool',null,'expires_on is not null',null,null,'{group}'),
 
- ('ds.student_absence','student','الطالب','uuid',null,'attendance_days.student_id','students',null,'{}'),
+ ('ds.student_absence','student','الط��لب','uuid',null,'attendance_days.student_id','students',null,'{}'),
  ('ds.student_absence','student_name','اسم الطالب','text',null,'students.display_name',null,null,'{family}'),
  ('ds.student_absence','school','المدرسة','uuid',null,'attendance_days.school_id','schools',null,'{group}'),
  ('ds.student_absence','school_name','اسم المدرسة','text',null,'schools.name',null,null,'{family}'),

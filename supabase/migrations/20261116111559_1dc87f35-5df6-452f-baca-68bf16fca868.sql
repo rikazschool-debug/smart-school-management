@@ -57,7 +57,7 @@ DECLARE r edu_records; nid uuid; BEGIN
  SELECT * INTO r FROM edu_records WHERE id=_id;
  IF r.id IS NULL OR r.kind<>'teacher_plan' OR NOT _edu_read(r) OR NOT EXISTS(SELECT 1 FROM teachers t WHERE t.id=r.teacher_id AND t.user_id=auth.uid()) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
  IF r.status NOT IN ('ready','active','review') THEN RAISE EXCEPTION 'غير متاح في حالة الخطة الحالية'; END IF;
- IF _goal IS NOT NULL AND (_goal<0 OR _goal>=jsonb_array_length(r.goals)) THEN RAISE EXCEPTION 'هدف غير صالح'; END IF;
+ IF _goal IS NOT NULL AND (_goal<0 OR _goal>=jsonb_array_length(r.goals)) THEN RAISE EXCEPTION 'هدف غي�� صالح'; END IF;
  IF length(trim(coalesce(_note,''))) NOT BETWEEN 2 AND 3000 THEN RAISE EXCEPTION 'اكتب الملاحظة'; END IF;
  INSERT INTO edu_self_notes(record_id,goal_index,note) VALUES(_id,_goal,trim(_note)) RETURNING id INTO nid;
  INSERT INTO edu_events(record_id,action,details) VALUES(_id,'self_note',jsonb_build_object('note_id',nid,'goal',_goal));

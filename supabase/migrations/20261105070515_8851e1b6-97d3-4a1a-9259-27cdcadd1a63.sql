@@ -5,7 +5,7 @@ begin
   if _kind not in ('punch','excuse') then raise exception 'نوع غير صالح'; end if;
   if _date is null or _date > _hr_today() or _date < _hr_today() - 60 then raise exception 'التاريخ خارج المدة المسموحة (60 يومًا)'; end if;
   if _kind='punch' and (_at is null or _at > now() or abs(extract(epoch from (_at - ((_date)::timestamp at time zone 'Asia/Riyadh'))))/3600 > 36) then raise exception 'وقت البصمة لا يطابق اليوم'; end if;
-  if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'السبب مطلوب'; end if;
+  if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'السبب م��لوب'; end if;
   if _hr_at_closed(_hr_emp_school(emp),_date) then raise exception 'يوم الحضور مغلق؛ تواصل مع الموارد البشرية'; end if;
   if exists(select 1 from hr_att_corrections where employee_id=emp and date=_date and kind=_kind and status='pending' and (_kind='excuse' or at=_at)) then raise exception 'يوجد طلب مماثل قيد المراجعة'; end if;
   insert into hr_att_corrections(org_id,employee_id,date,kind,at,reason,requested_by) values(_org,emp,_date,_kind,case when _kind='punch' then _at end,btrim(_reason),auth.uid()) returning id into nid;

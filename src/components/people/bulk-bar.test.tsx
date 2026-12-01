@@ -60,7 +60,7 @@ describe("confirmed bulk student flow with no live accounts or provider requests
   it("tags are confirmed and reuse the existing bulk function", async () => {
     mocks.ask.mockResolvedValue(true);
     mocks.rpc.mockResolvedValue({ repeat: false, ok: 2, refused: 0, failed: 0, results: [{ id: "first", status: "ok", reason: null }, { id: "second", status: "ok", reason: null }] });
-    open(); fireEvent.change(screen.getByLabelText("الإجر��ء الجماعي"), { target: { value: "tag_add" } });
+    open(); fireEvent.change(screen.getByLabelText("الإجراء الجماعي"), { target: { value: "tag_add" } });
     fireEvent.change(screen.getByLabelText("الوسم"), { target: { value: "tag" } });
     fireEvent.click(screen.getByRole("button", { name: "تنفيذ" }));
     await waitFor(() => expect(mocks.rpc).toHaveBeenCalledWith("pp_bulk", expect.objectContaining({ _school: "qa-school", _ids: ["first", "second"], _action: "tag_add", _tag: "tag" })));

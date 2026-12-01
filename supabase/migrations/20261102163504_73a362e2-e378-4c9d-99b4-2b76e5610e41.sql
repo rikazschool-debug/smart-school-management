@@ -284,7 +284,7 @@ declare ro adm_duty_rosters; po adm_duty_posts; nid uuid; why text; begin
   insert into adm_duty_assignments(school_id, roster_id, post_id, date, start_time, end_time, user_id, source, client_id)
     values (ro.school_id, _roster, _post, _date, po.start_time, po.end_time, _user, 'manual', _client) returning id into nid;
   update adm_duty_rosters set rev=rev + 1, updated_at=now() where id=_roster;
-  perform _adm_log(ro.school_id, 'duty', _roster, 'assigned', jsonb_build_object('note', _adm_name(_user) || ' — ' || po.name || ' ' || _date));
+  perform _adm_log(ro.school_id, 'duty', _roster, 'assigned', jsonb_build_object('note', _adm_name(_user) || ' ��� ' || po.name || ' ' || _date));
   if ro.status = 'published' then
     perform _duty_snapshot(_roster);
     perform _notify(_user, ro.school_id, 'admin', 'أُسندت إليك مناوبة', po.name || ' — ' || _date || ' ' || to_char(po.start_time, 'HH24:MI'), '/app/admin/duties', 'adm:duty:' || nid || ':new');
