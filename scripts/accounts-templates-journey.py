@@ -76,7 +76,7 @@ async def main():
         await page.get_by_placeholder(re.compile("بحث")).first.fill("")
         # old template (before display name / C-Smart columns): still read by header names
         ow = openpyxl.Workbook(); os_ = ow.active; os_.title = "البيانات"
-        for j, h in enumerate(["اسم الطالب", "رقم الهوية", "تاريخ الميلاد", "الجنس", "الصف", "الفصل"]): os_.cell(1, j + 1, h)
+        for j, h in enumerate(["اس�� الطالب", "رقم الهوية", "تاريخ الميلاد", "الجنس", "الصف", "الفصل"]): os_.cell(1, j + 1, h)
         for j, v in enumerate(["طالب قالب قديم", nid(7), "2015-06-01", "ذكر", "الأول الابتدائي", "أ"]): os_.cell(2, j + 1, v)
         ow.save(D / "old-template.xlsx")
         await page.get_by_role("button", name="استيراد Excel").click()
@@ -111,7 +111,7 @@ async def main():
         gp = await download(page, D / "tpl-guardians.xlsx")
         wb, ws, heads, data, _ = inspect(gp); col = lambda name: heads.index(name) + 1
         check("8b blank guardian template has display name and child columns", "الاسم المعروض" in heads and "هوية الابن" in heads and not data, heads)
-        for k, v in {"اسم ولي الأمر": "ولية قالب الاستيراد", "الاسم المعروض": "أم القالب", "هوية و��ي الأمر أو إقامته": nid(4)[:9] + "1", "الجوال المعتمد": ph(4)[:9] + "1", "صلة القرابة": "أم", "هوية الابن": nid(8)}.items():
+        for k, v in {"اسم ولي الأمر": "ولية قالب الاستيراد", "الاسم المعروض": "أم القالب", "هوية ولي الأمر أو إقامته": nid(4)[:9] + "1", "الجوال المعتمد": ph(4)[:9] + "1", "صلة القرابة": "أم", "هوية الابن": nid(8)}.items():
             ws.cell(2, col(k), v)
         wb.save(D / "tpl-guardians-filled.xlsx")
         dlg = page.locator("[role=dialog]")

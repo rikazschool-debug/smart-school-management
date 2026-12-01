@@ -1,4 +1,4 @@
-// Removes leftover synthetic load-test orgs («حمل الأت��تة <run>») whose own cleanup timed out. TEST database only.
+// Removes leftover synthetic load-test orgs («حمل الأتمتة <run>») whose own cleanup timed out. TEST database only.
 // Refuses anything not named like a load org or created by a non-@rikaz.test account. Deletes students in chunks
 // (one big delete hits the statement timeout), then hands the org to the service-only _purge_test_org.
 import { createClient } from "@supabase/supabase-js";

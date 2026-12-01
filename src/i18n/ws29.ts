@@ -241,7 +241,7 @@ const en: Dict = {
   "إعدادات Maqsam": "Maqsam settings",
   "رُفض إذن الميكروفون. اسمح به من إعدادات المتصفح (رمز القفل بجانب العنوان) ثم أعد المحاولة.": "Microphone permission denied. Allow it in the browser settings (lock icon next to the address) and try again.",
   "لا يوجد ميكروفون متاح على هذا الجهاز.": "No microphone is available on this device.",
-  "الميكروفون مستخدم في تطبيق آخر. أغلقه ثم أعد المحاولة.": "The microphone is in use by another app. Close it and try again.",
+  "الم��كروفون مستخدم في تطبيق آخر. أغلقه ثم أعد المحاولة.": "The microphone is in use by another app. Close it and try again.",
   "تعذّر تشغيل الميكروفون. أعد المحاولة.": "Could not start the microphone. Try again.",
   "أُغلق الاجتماع للجميع.": "The meeting was closed for everyone.",
   "أوقف المضيف أو النظام وصولك إلى الاجتماع.": "The host or the system stopped your access to the meeting.",

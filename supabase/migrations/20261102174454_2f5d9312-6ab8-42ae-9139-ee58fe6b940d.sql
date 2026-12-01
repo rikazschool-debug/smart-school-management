@@ -123,7 +123,7 @@ declare m adm_meetings; mem uuid[]; old uuid[]; nid uuid; p uuid; ts timestamptz
   end if;
   org := school_org(_school);
   if sc not in ('school','org') then raise exception 'نطاق غير صالح'; end if;
-  if sc = 'org' and not is_org_owner(org) then raise exception 'الاجتماع بين الفروع لمالك المؤسسة فقط'; end if;
+  if sc = 'org' and not is_org_owner(org) then raise exception 'الاجتماع بين الفروع ل��الك المؤسسة فقط'; end if;
   md := coalesce(_d->>'mode', m.mode, 'in_person');
   if md not in ('in_person','virtual') then raise exception 'نوع اجتماع غير صالح'; end if;
   if coalesce(btrim(_d->>'title'),'') = '' then raise exception 'اكتب عنوان الاجتماع'; end if;
@@ -356,7 +356,7 @@ create or replace function public.adm_live_join(_id uuid, _kind text) returns js
 declare m adm_meetings; r text; u int; x adm_meeting_members; pr adm_meeting_presence; begin
   select * into m from adm_meetings where id=_id;
   r := _adm_live_role(_id);
-  if m.id is null or r is null then raise exception 'لست مدعوًا لهذا الاجتماع أو أُوقف وصول��'; end if;
+  if m.id is null or r is null then raise exception 'لست مدعوًا لهذا الاجتماع أو أُوقف وصولك'; end if;
   if m.mode <> 'virtual' or m.status <> 'scheduled' then raise exception 'الاجتماع غير متاح للانضمام'; end if;
   if m.live_status = 'ended' then raise exception 'انتهى الاجتماع'; end if;
   if m.live_status <> 'live' then raise exception 'لم يبدأ المضيف الاجتماع بعد'; end if;

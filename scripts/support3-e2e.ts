@@ -31,7 +31,7 @@ const hoursFrom = (a: string, b: string) => (new Date(b).getTime() - new Date(a)
 const notifs = async (uid: string, T: string) => ((await admin.from("notifications").select("title, body").eq("user_id", uid).like("link", `%${T}%`)).data ?? []) as any[];
 const past = (h: number) => new Date(Date.now() - h * 3600e3).toISOString();
 try {
-  // 1 working-hours arithmetic (Asia/Riyadh): Thu 14:00 + 2h with Sun–Thu 07��15 → Sun 08:00
+  // 1 working-hours arithmetic (Asia/Riyadh): Thu 14:00 + 2h with Sun–Thu 07–15 → Sun 08:00
   const w = await admin.rpc("_support_add_work", { _start: "2026-11-05T11:00:00Z", _hours: 2, _days: [0, 1, 2, 3, 4], _s: "07:00", _e: "15:00" });
   const w2 = await admin.rpc("_support_add_work", { _start: "2026-11-06T09:00:00Z", _hours: 3, _days: [0, 1, 2, 3, 4], _s: "07:00", _e: "15:00" });
   check("1 targets count working hours only: Thu 14:00 + 2h → Sun 08:00; Fri 12:00 + 3h → Sun 10:00", new Date(w.data).toISOString() === "2026-11-08T05:00:00.000Z" && new Date(w2.data).toISOString() === "2026-11-08T07:00:00.000Z", [w.data, w2.data, w.error]);

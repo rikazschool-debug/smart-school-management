@@ -461,7 +461,7 @@ end $$;
 create or replace function public.remove_admin_file(_file uuid) returns void language plpgsql security definer set search_path=public as $$
 declare f files; begin
   select * into f from files where files.id=_file for update;
-  if f.id is null or f.source_type<>'admin' or f.uploaded_by<>auth.uid() then raise exception 'يحذف الملف من رفعه فقط'; end if;
+  if f.id is null or f.source_type<>'admin' or f.uploaded_by<>auth.uid() then raise exception 'يحذف الملف من رفعه ف��ط'; end if;
   if f.category='request' and exists(select 1 from adm_requests r where r.id=f.source_id and r.status not in ('draft','returned')) then raise exception 'لا تُحذف مرفقات طلب مقدم'; end if;
   if f.category='task' and exists(select 1 from adm_tasks t where t.id=f.source_id and t.status in ('done','awaiting_confirmation')) then raise exception 'لا تُحذف مرفقات تكليف منجز'; end if;
   update files set source_type='cleanup_due' where id=_file;

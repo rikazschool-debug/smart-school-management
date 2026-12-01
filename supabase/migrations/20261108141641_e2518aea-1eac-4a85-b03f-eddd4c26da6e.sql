@@ -129,7 +129,7 @@ declare b cs_auto_rules; a cs_auto_rules; begin
   if _cs_clean(_name,80)='' or _cs_clean(_body,1000)='' then raise exception 'الاسم والنص مطلوبان'; end if;
   if exists(select 1 from unnest(coalesce(_schools,'{}')) s where not exists(select 1 from schools x where x.id=s and x.org_id=_org)) then raise exception 'مدرسة خارج المؤسسة'; end if;
   if _cooldown < 1 or _cooldown > 720 then raise exception 'مهلة التكرار بين ساعة و30 يومًا'; end if;
-  if _kind='off_hours' and not (_hours ? 'days' and _hours ? 'start' and _hours ? 'end' and (_hours->>'start') ~ '^\d\d:\d\d$' and (_hours->>'end') ~ '^\d\d:\d\d$' and (_hours->>'start') < (_hours->>'end')) then raise exception '��اعات العمل غير صالحة'; end if;
+  if _kind='off_hours' and not (_hours ? 'days' and _hours ? 'start' and _hours ? 'end' and (_hours->>'start') ~ '^\d\d:\d\d$' and (_hours->>'end') ~ '^\d\d:\d\d$' and (_hours->>'start') < (_hours->>'end')) then raise exception 'ساعات العمل غير صالحة'; end if;
   if _id is null then
     insert into cs_auto_rules(org_id,kind,name,body,school_ids,recipient_roles,priority,cooldown_hours,hours,sender_label,active,activated_at,created_by,updated_by)
       values (_org,_kind,_cs_clean(_name,80),_cs_clean(_body,1000),coalesce(_schools,'{}'),coalesce(_roles,'{}'),coalesce(_priority,100),_cooldown,coalesce(_hours,'{}'),coalesce(nullif(_cs_clean(_label,60),''),'رد آلي — إدارة المدرسة'),coalesce(_active,false),case when _active then now() end,auth.uid(),auth.uid()) returning * into a;

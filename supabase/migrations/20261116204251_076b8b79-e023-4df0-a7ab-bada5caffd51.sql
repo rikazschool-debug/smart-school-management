@@ -299,7 +299,7 @@ begin
 create or replace function public.sv_asg_end(_id uuid, _rev int, _reason text) returns void language plpgsql security definer set search_path=public as $$
 declare a sv_assignments;
 begin
-  select * into a from sv_assignments where id=_id for update; if not found then raise exception 'الإسناد ��ير موجود'; end if;
+  select * into a from sv_assignments where id=_id for update; if not found then raise exception 'الإسناد غير موجود'; end if;
   if not private._sv_can_assign(a.school_id) then raise exception 'لا تملك صلاحية إدارة الإسناد في هذا الفرع'; end if;
   if a.rev<>_rev then raise exception 'تغيّر هذا الإسناد من مستخدم آخر؛ أعد تحميله'; end if;
   if a.cancelled_at is not null or a.ends_at<=now() then raise exception 'الإسناد منتهٍ بالفعل'; end if;
