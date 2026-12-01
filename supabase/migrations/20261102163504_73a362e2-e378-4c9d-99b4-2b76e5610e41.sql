@@ -209,7 +209,7 @@ end $$;
 create or replace function public._duty_roster_for(_roster uuid, _rev int) returns adm_duty_rosters language plpgsql security definer set search_path=public as $$
 declare ro adm_duty_rosters; begin
   select * into ro from adm_duty_rosters where id=_roster for update;
-  if ro.id is null or not _adm_lead(ro.school_id) then raise exception 'إدارة جداول المناوبة لمدير المدرسة والوكيل'; end if;
+  if ro.id is null or not _adm_lead(ro.school_id) then raise exception 'إدارة جداول المناوبة لمدير المدرسة وا��وكيل'; end if;
   if ro.status = 'archived' then raise exception 'الجدول مؤرشف'; end if;
   if _rev is not null and ro.rev <> _rev then raise exception 'عُدّل هذا الجدول من نافذة أخرى؛ أعد التحميل'; end if;
   return ro;

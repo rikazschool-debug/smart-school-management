@@ -243,7 +243,7 @@ begin
         and ((x.mode='once' and x.from_month=ms) or (x.mode='monthly' and x.from_month<=ms and (x.to_month is null or x.to_month>=ms))) order by x.created_at loop
       if d.category = 'overtime' then
         if p_ot.status is distinct from 'set' then
-          blk := blk || jsonb_build_array(jsonb_build_object('code','overtime_policy','msg','قرار عم�� إضافي ('||d.hours||' ساعة) معلق حتى تُضبط سياسة العمل الإضافي'));
+          blk := blk || jsonb_build_array(jsonb_build_object('code','overtime_policy','msg','قرار عمل إضافي ('||d.hours||' ساعة) معلق حتى تُضبط سياسة العمل الإضافي'));
         else
           base := case when p_ot.params->>'base' = 'basic' then basic else allm end;
           amt := round(d.hours * base / ((p_ot.params->>'month_days')::numeric * (p_ot.params->>'day_hours')::numeric) * (p_ot.params->>'multiplier')::numeric, 2);

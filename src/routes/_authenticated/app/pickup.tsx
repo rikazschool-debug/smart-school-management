@@ -20,7 +20,7 @@ import { useT, t as tt, localeOf } from "@/i18n";
 import { lo } from "@/i18n/ws28";
 
 export const Route = createFileRoute("/_authenticated/app/pickup")({
-  head: () => ({ meta: [{ title: "الخروج والاستئذان — ركاز" }, { name: "description", content: "طلبات استلام الأبناء والاستئذان ومتابعتها، وسجل ��لحضور." }] }),
+  head: () => ({ meta: [{ title: "الخروج والاستئذان — ركاز" }, { name: "description", content: "طلبات استلام الأبناء والاستئذان ومتابعتها، وسجل الحضور." }] }),
   component: Page,
 });
 

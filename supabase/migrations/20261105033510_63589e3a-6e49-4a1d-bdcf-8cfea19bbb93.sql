@@ -65,7 +65,7 @@ create trigger hr_cv_upd before update on public.hr_contract_versions for each r
 
 create or replace function public._hr_cv_guard() returns trigger language plpgsql set search_path=public as $$
 begin
-  if tg_op='DELETE' then raise exception 'لا يُحذف إصدار عقد؛ استخدم ال��لغ��ء'; end if;
+  if tg_op='DELETE' then raise exception 'لا يُحذف إصدار عقد؛ استخدم الإلغاء'; end if;
   if old.status <> 'draft' and (new.data is distinct from old.data or new.effective_from is distinct from old.effective_from or new.version <> old.version) then
     raise exception 'إصدار العقد مقفل بعد إصداره'; end if;
   return new;

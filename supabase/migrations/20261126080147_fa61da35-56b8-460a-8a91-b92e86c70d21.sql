@@ -41,7 +41,7 @@ comment on table public.au_delegations is 'Automation scoped, time-bounded deleg
 create or replace function public._au_perm_list() returns table(sec text, sec_label text, o int, act text, label text, ao int)
 language sql immutable set search_path=public as $$
  values
- ('au_view','مركز الأتمتة ��� العرض',1,'center','الدخول إلى مركز الأتمتة',1),
+ ('au_view','مركز الأتمتة — العرض',1,'center','الدخول إلى مركز الأتمتة',1),
  ('au_view','مركز الأتمتة — العرض',1,'dashboard','لوحة المؤشرات',2),
  ('au_view','مركز الأتمتة — العرض',1,'rules','قواعد الأتمتة',3),
  ('au_view','مركز الأتمتة — العرض',1,'events','دليل الأحداث',4),

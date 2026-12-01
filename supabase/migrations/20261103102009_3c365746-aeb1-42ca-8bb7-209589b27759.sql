@@ -443,7 +443,7 @@ returns void language plpgsql security definer set search_path=public as $$
 declare me uuid := auth.uid(); e pc_expenses; c pc_custodies; b record; lim numeric; st pc_settings; nfiles int; nxt text; holder uuid; mid uuid;
 begin
   select * into e from pc_expenses where id=_id for update;
-  if e.id is null or not _pc_can_expense(_id, 'view') then raise exception 'المصروف غير موجود' using errcode='42501'; end if;
+  if e.id is null or not _pc_can_expense(_id, 'view') then raise exception 'المصروف غير ��وجود' using errcode='42501'; end if;
   if e.custody_id is not null then select * into c from pc_custodies where id=e.custody_id for update; end if;
   holder := coalesce(c.holder_id, e.created_by);
   if e.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
@@ -453,7 +453,7 @@ begin
     if e.status not in ('draft','returned') then raise exception 'المصروف ليس مسودة'; end if;
     if e.created_by <> me then raise exception 'غير مصرح' using errcode='42501'; end if;
     if c.id is not null and c.status not in ('disbursed','settling') then raise exception 'العهدة لم تعد مفتوحة للمصروفات'; end if;
-    if nfiles = 0 and st.require_attachment and length(coalesce(e.no_attachment_reason,'')) < 5 then raise exception 'المرفق مطلوب ل��تقديم، أو اكتب سبب الاستثناء'; end if;
+    if nfiles = 0 and st.require_attachment and length(coalesce(e.no_attachment_reason,'')) < 5 then raise exception 'المرفق مطلوب للتقديم، أو اكتب سبب الاستثناء'; end if;
     if c.id is not null then
       select * into b from _pc_bal(c.id, _id);
       if e.total > b.available then raise exception 'المبلغ يتجاوز المتاح التقديري (% ريال)؛ استخدم مسار «من مال الموظف» أو اطلب تعزيزًا', b.available; end if;

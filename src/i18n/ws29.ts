@@ -75,7 +75,7 @@ const en: Dict = {
   "ولي أمر": "Guardian",
   "موظف": "Employee",
   "جهة اتصال": "Contact",
-  "الأبناء:": "Children:",
+  "الأ��ناء:": "Children:",
   "، ": ", ",
   "المتصل المعتمد": "Confirmed caller",
   "تم اعتماد المتصل": "Caller confirmed",

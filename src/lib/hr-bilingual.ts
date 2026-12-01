@@ -33,7 +33,7 @@ const DICT: Record<string, string> = {
   "ممرض": "Nurse", "ممرضه": "Nurse", "امين مكتبه": "Librarian", "فني": "Technician", "فني صيانه": "Maintenance Technician", "مسؤول صيانه": "Maintenance Officer",
   "مسؤول مشتريات": "Procurement Officer", "مسؤول القبول والتسجيل": "Admissions Officer", "مدير الموارد البشريه": "HR Manager", "مدير اداره الموارد البشريه": "HR Director",
   "موارد بشريه": "Human Resources", "الموارد البشريه": "Human Resources", "رئيس قسم": "Head of Department", "منسق": "Coordinator", "منسقه": "Coordinator",
-  "مدرب": "Trainer", "مدربه": "Trainer", "مالك المجموعه": "Group Owner", "مشرف نقل": "Transport Supervisor", "مسؤول حركه النقل": "Transport Officer",
+  "مدرب": "Trainer", "مدربه": "Trainer", "مالك المجموعه": "Group Owner", "م��رف نقل": "Transport Supervisor", "مسؤول حركه النقل": "Transport Officer",
   // marital status
   "اعزب": "Single", "عزباء": "Single", "متزوج": "Married", "متزوجه": "Married", "مطلق": "Divorced", "مطلقه": "Divorced", "ارمل": "Widowed", "ارمله": "Widowed",
   // gender / status
@@ -55,7 +55,7 @@ const DICT: Record<string, string> = {
   "الشؤون التعليميه": "Academic Affairs", "شؤون الطلاب": "Student Affairs", "الماليه": "Finance", "الصيانه": "Maintenance", "النقل": "Transport", "المشتريات": "Procurement",
   // payment / banks
   "تحويل بنكي": "Bank Transfer", "نقدي": "Cash", "نقدا": "Cash", "شيك": "Cheque", "مصرف الراجحي": "Al Rajhi Bank", "الراجحي": "Al Rajhi Bank", "البنك الاهلي": "Saudi National Bank",
-  "الاهلي": "Saudi National Bank", "��نك الرياض": "Riyad Bank", "بنك البلاد": "Bank Albilad", "بنك الانماء": "Alinma Bank", "مصرف الانماء": "Alinma Bank", "البنك السعودي الفرنسي": "Banque Saudi Fransi",
+  "الاهلي": "Saudi National Bank", "بنك الرياض": "Riyad Bank", "بنك البلاد": "Bank Albilad", "بنك الانماء": "Alinma Bank", "مصرف الانماء": "Alinma Bank", "البنك السعودي الفرنسي": "Banque Saudi Fransi",
   "البنك العربي الوطني": "Arab National Bank", "بنك الجزيره": "Bank AlJazira", "البنك السعودي للاستثمار": "Saudi Investment Bank", "ساب": "SAB",
 };
 const DN = new Map(Object.entries(DICT).map(([k, v]) => [norm(k), v]));

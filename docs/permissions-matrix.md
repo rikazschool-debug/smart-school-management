@@ -163,7 +163,7 @@ Vice principals and supervisors are scoped individually: same role ≠ same acce
 | Capability | Org owner | Principal | Vice principal | Supervisor | Student affairs | Security (gate) | Others |
 |---|---|---|---|---|---|---|---|
 | Set vice scope (departments/teachers) and supervisor teachers (`set_staff_scope`, audited) | ✔ | ✔ own school | ✘ | ✘ | ✘ | ✘ | ✘ |
-| Academic setup writes (years, terms, stages, grades, sections, departments, subjects, courses, teachers, assignments, periods, rooms, loads, availability) | ��� | ��� | ✘ read only | ✘ | ✘ | ✘ | ✘ |
+| Academic setup writes (years, terms, stages, grades, sections, departments, subjects, courses, teachers, assignments, periods, rooms, loads, availability) | ✔ | ✔ | ✘ read only | ✘ | ✘ | ✘ | ✘ |
 | Timetable setup/generate/edit/publish/revise | ✔ | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ |
 | Published timetable view | school | school | scope teachers only | assigned teachers | school | ✘ | own (unchanged) |
 | Daily substitutes (absence, assign, cancel) | ✔ | ✔ | ✔ unchanged | ✘ | ✘ | ✘ | ✘ |
@@ -329,7 +329,7 @@ Pending-branch applications: owner or settings at org scope only. Platform can p
 | تعديل الملف والتعيينات | الفرع، المؤسسة | المالك فقط |
 | التصدير | الفرع، المؤسسة | المالك فقط |
 
-الموظف يرى ملفه كاملًا ��لا يعدّله. المدير المباشر يرى الاسم والرقم والوظيفة والحالة لفريقه فقط. الطالب وولي الأمر: لا وصول. إنهاء الخدمة لا يغيّر الحساب؛ يُبلَّغ المالك.
+الموظف يرى ملفه كاملًا ولا يعدّله. المدير المباشر يرى الاسم والرقم والوظيفة والحالة لفريقه فقط. الطالب وولي الأمر: لا وصول. إنهاء الخدمة لا يغيّر الحساب؛ يُبلَّغ المالك.
 
 ## HR contracts (hr_contracts) — 2026-11-04
 | Action | Who | Notes |
@@ -696,7 +696,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 - من يملك نطاق المقياس (المالك، مدير الفرع، مشرف بإسناد ساري): ينشئ الإجراء من نتيجة المقياس، ويختار الطلاب من مستهدفيه فقط، ويربطه بخطط يملك قراءتها.
 - مدير الفرع أو المالك: يعتمد أو يعيد بسبب؛ لا يعتمد إجراءً كتبه أو هو المسؤول عن تنفيذه.
 - المسؤول عن التنفيذ (من مجموعة الخادم: مدير، مشرف مسند، معلم المقرر): يبدأ التنفيذ ويسجل المتابعة وينهيه؛ لا يقيس أثر إجرائه.
-- قياس الأثر: من يملك النطاق ��لي�� المسؤول، مقابل قياس لاحق من المادة والفرع نفسيهما؛ غير القابل للمقارنة يُسجل «غير قابل للمقارنة» فقط.
+- قياس الأثر: من يملك النطاق وليس المسؤول، مقابل قياس لاحق من المادة والفرع نفسيهما؛ غير القابل للمقارنة يُسجل «غير قابل للمقارنة» فقط.
 - معلم المقرر: يقرأ إجراءات مقرره (عدا المسودات) وطلابها؛ معلم آخر ومدير فرع آخر ومشرف بلا إسناد: مرفوضون.
 
 ## الإشراف التربوي — المرحلة 5: الموارد والنشرات (2026-11-17)
@@ -879,6 +879,6 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 | هوية HR في my_profile | هوية صاحب الجلسة نفسه من الملف النشط عند غياب هويته السابقة؛ لا تعديل بيانات، ولا تنفيذ للزائر؛ الترحيلة البديلة لا تُطبق مرتين |
 
 ### موجز 579 — اختبار فقط
-- النقل يتطلب can_place_students في المدرستين وكتابة العامين؛ لا ينشئ حسابًا أو رابط أسرة جديدًا.
+- النقل يتطلب can_place_students في المدرستين وكتابة العامين؛ لا ينشئ ��سابًا أو رابط أسرة جديدًا.
 - كتابة الحضور وأصل المطالبة تتطلب year_writable؛ السداد يتحقق من مدرسة كل مطالبة ويمنع خلط مدارس في تحصيل واحد.
 - الأسرة تقرأ المطالبات الأصلية عبر رابطها المتحقق؛ التقرير يحتفظ بتاريخ المدرسة الأصلية. وصول واجهة المحاسب بعد النقل غير مكتمل.

@@ -434,7 +434,7 @@ function Viewer({ ctx, embedded }: { ctx: Ctx; embedded?: boolean }) { useT();
         <section className="mt-6 rounded-2xl border bg-card p-4">
           <h2 className="mb-2 font-bold">{tr("w27.0147")}</h2>
           <ul className="space-y-1 text-sm">
-            {myCover.map((x) => { const s = allSlots.get(x["slot_id"]); const l = s ? slotLabelL(s) : null; return <li key={x["id"]}>{x["date"]} — {s?.["periods"]?.name} �� {l?.subject} — {l?.section}</li>; })}
+            {myCover.map((x) => { const s = allSlots.get(x["slot_id"]); const l = s ? slotLabelL(s) : null; return <li key={x["id"]}>{x["date"]} — {s?.["periods"]?.name} — {l?.subject} — {l?.section}</li>; })}
           </ul>
           <p className="mt-2 text-xs text-muted-foreground">{tr("w27.0148")}</p>
         </section>

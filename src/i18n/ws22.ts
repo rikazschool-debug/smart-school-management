@@ -356,7 +356,7 @@ const ar: Record<string, string> = {
   "ws22.pc.custody.11": "المتاح للصرف",
   "ws22.pc.custody.12": "الدفتري ناقص المعلّق",
   "ws22.pc.custody.13": "سجل العمليات",
-  "ws22.pc.custody.14": "سجل العهد ا��مالية",
+  "ws22.pc.custody.14": "سجل العهد المالية",
   "ws22.pc.custody.15": "عهدي فقط",
   "ws22.pc.custody.16": "المصروف",
   "ws22.pc.custody.17": "المعلّق",

@@ -7,7 +7,7 @@
 | الإعداد | Lovable / قاعدة الاختبار | VPS |
 | --- | --- | --- |
 | البناء | vite.config.ts وbuild الحاليان دون تعديل | نفس الإعداد؛ Docker يحدد NITRO_PRESET=node-server |
-| المتصفح | متغيرات مشروع المعاينة الحالية | VITE_SUPABASE_URL=https://api.kalmalki.com، ومفتاح anon الخاص بنفس VPS وقت البناء |
+| المتصفح | متغيرات مشروع المعاينة الحالية | VITE_SUPABASE_URL=https://api.kalmalki.com، ومفتاح anon الخاص بنفس VPS ��قت البناء |
 | الخادم | إعداد الخادم الخاص بالمعاينة | SUPABASE_URL=http://api-gw:8000 على شبكة Docker القائمة، ونفس مفتاح anon مع المفتاح الخدمي وقت التشغيل فقط |
 | CSRF | أصل الطلب عند غياب RIKAZ_PUBLIC_ORIGIN | أصل HTTPS ثابت مضبوط خادميًا، دون الوثوق بترويسات عميل |
 | الإرسال | لا يتغير أي متغير بمشروع المعاينة | RIKAZ_OUTBOUND_ENABLED=false قبل المطالبة بطوابير الإرسال أثناء القبول |
