@@ -158,7 +158,7 @@ create trigger slot_delete_guard before delete on public.timetable_slots for eac
 create or replace function public.check_timetable() returns trigger language plpgsql security definer set search_path=public as $$
 begin
   if (select school_id from academic_years where id=new.year_id) <> new.school_id then raise exception 'السنة لا تتبع المدرسة'; end if;
-  if new.term_id is not null and (select year_id from terms where id=new.term_id) <> new.year_id then raise exception 'الفصل الدراسي لا يتبع السنة'; end if;
+  if new.term_id is not null and (select year_id from terms where id=new.term_id) <> new.year_id then raise exception '��لفصل الدراسي لا يتبع السنة'; end if;
   if tg_op='UPDATE' and old.status='draft' and new.status='published' and current_setting('rikaz.publishing', true) is distinct from 'on' then raise exception 'النشر يتم عبر زر النشر فقط'; end if;
   return new; end $$;
 create trigger timetable_check before insert or update on public.timetables for each row execute function public.check_timetable();

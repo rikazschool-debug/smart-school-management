@@ -54,7 +54,7 @@ export const askSanad = createServerFn({ method: "POST" })
       return { name: st["name"], school: st["school"], academic_year: x["year_key"] ?? "كل الأعوام", placement: place ?? (st["placed"] ? undefined : "غير مسكّن حاليًا"),
         fees, discounts: A(x["discounts"]).map(R).filter((d) => d["active"] !== false).map((d) => ({ name: d["name"], sibling_discount: R(d["snapshot"])["sibling_min"] != null, fee: KIND[String(d["kind"])], term: d["term"], amount: N(d["amount"]) })),
         transport: A(x["transport"]).map(R).filter((t) => t["active"] || t["exempt"]).map((t) => ({ term: t["term"], type: TT[String(t["transport_type"])] ?? t["transport_type"], bus: R(t["bus"])["code"], exempt: !!t["exempt"] })),
-        previous_balances: prev, credit_moves: A(x["credit_moves"]).map(R).map((m) => ({ kind: m["kind"] === "refund" ? "استرداد" : "استخدام رصيد دائن", amount: N(m["amount"]), date: String(m["created_at"] ?? "").slice(0, 10) })),
+        previous_balances: prev, credit_moves: A(x["credit_moves"]).map(R).map((m) => ({ kind: m["kind"] === "refund" ? "استرداد" : "استخدام رصيد دا��ن", amount: N(m["amount"]), date: String(m["created_at"] ?? "").slice(0, 10) })),
         totals: { this_year_discounts: sum(fees, "discount"), this_year_net: sum(fees, "net"), this_year_paid: sum(fees, "paid"), this_year_remaining: sum(fees, "remaining"), previous_due: prevDue, total_due: sum(fees, "remaining") + prevDue, credit_available: credit, overdue: [...fees, ...prev].filter((o) => o.overdue).reduce((a, o) => a + N(o.remaining), 0) },
         last_payment: last ? { date: last["paid_at"], amount: N(last["amount"]), method: METHOD[String(last["method"])] ?? last["method"] } : null,
         receipts: A(rc.data).slice(0, 8).map((r) => { const y = R(r), sn = R(y["snapshot"]); return { number: y["number"], date: sn["paid_at"], amount: N(sn["amount"]), status: y["status"] === "valid" ? "ساري" : "ملغى" }; }),
@@ -168,7 +168,7 @@ ${staff ? "" : "- المستخدم ولي أمر/طالب: أجب فقط عن ب
 - ارفض بلطف أي سؤال خارج المنصة أو خارج صلاحيات هذا المستخدم (أخبار، برمجة، مواضيع عامة...)، ولا تذكر أي طالب غير وارد في السجلات.
 - الأعداد count هي العدد الكلي، وrows عينة قد تكون مقتطعة.
 - total_due لكل طالب = المتبقي من رسوم العام + الرصيد السابق المدين. إذا سُئلت عن طلاب عليهم أكثر من مبلغ فاعتمد students_due_more_than_amount كما هو (العدد والقائمة) ولا تجمع بنفسك؛ وإن كانت القائمة أقصر من العدد فاذكر العدد الكلي.
-- الأرقام المالية تؤخذ كما هي من السجلات المالية لركاز (تشغيلية وليست مستندات وافق الرسمية)؛ الرصيد السابق منفصل عن رسوم العام، ولا تُظهر رسومًا غير مهيأة على أنها صفر.
+- الأرقام المالية تؤخذ كما هي من السجلات المالية لركاز (تشغيلية وليست مستندات وافق الرسمية)؛ الرصيد السابق منفصل عن رسوم العام، ولا تُظهر رسومً�� غير مهيأة على أنها صفر.
 - إذا طُلب منك تسجيل سداد أو خصم أو تعديل أو إلغاء فاعتذر: «لا أستطيع تنفيذ عمليات مالية؛ يمكنك ذلك من صفحة حسابات الطلاب لمن لديه الصلاحية».
 - لا تنفذ أي عملية سداد أو تعديل؛ للاطلاع فقط.
 - لا تذكر أرقام الهوية أو الجوال أو المعرفات الداخلية (id).

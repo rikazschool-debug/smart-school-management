@@ -199,7 +199,7 @@
 - مجموعة معلمي القسم والمكتبة المشتركة والتعاميم والاجتماعات.
 - خطط التحسين وتقارير أداء القسم.
 
-إنشاء مجموعة القسم أو إدارة أعضائها يحتاج تفويضًا صريحًا من الإدارة. صلاحية تقييم زيارة صفية ليست تلقائية باسم رئيس القسم؛ تحددها سياسة التقييم والتخصص.
+إنشاء مجموعة القسم أو إدارة أعضائها يحتاج تفويضًا صريحًا من الإدارة. صلاحية تقييم زيارة صفية ليست تلقائ��ة باسم رئيس القسم؛ تحددها سياسة التقييم والتخصص.
 
 ## 11 لوحة المشرف التربوي D06
 
@@ -550,7 +550,7 @@
 | الإشراف | lesson_plans، visit_rubrics، visits، improvement_plans، meetings | معلم ومقرر ومراجع مخول |
 | القبول | applications، application_documents، decisions، seat_reservations | طلب ومقعد وترحيل غير مالي |
 | الإرشاد | referrals، counseling_cases، case_notes | سرية وعضوية حالة |
-| الصحة | health_profiles، clinic_visits، care_permissions | صلاحيات صحية مس��قلة |
+| الصحة | health_profiles، clinic_visits، care_permissions | صلاحيات صحية مستقلة |
 | الأمن | visitors، gate_passes، pickup_authorizations، dismissal_calls | تحقق مستلم وصلاحية مؤقتة |
 | المشتركات | files، notifications، delivery_attempts، audit_events، outbox_events | مصادر وربط وتدقيق وتسليم أحداث |
 

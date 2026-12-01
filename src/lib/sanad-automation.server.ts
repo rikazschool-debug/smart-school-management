@@ -92,7 +92,7 @@ export async function buildAutomationDraft(sb: SupabaseClient, orgId: string, te
 إعدادات المصدر params المسموحة: ${JSON.stringify(src?.params ?? null)}
 رموز المستلمين المسموحة لهذا الحدث فقط (في recipients): ${JSON.stringify(((r.recipients ?? []) as Any[]).filter((x) => ((allEvents.find((e) => e.code === ev.code)?.recipients ?? []) as string[]).includes(x.code)).map((x) => ({ code: x.code, label: x.label })))}
 بديل للمستلمين: "groups":[{"by":"role","role":"principal|vice_principal|student_affairs|counselor|teacher"}] عند الحاجة لدور غير موجود في القائمة.
-العوام��: ${JSON.stringify(((r.operators ?? []) as Any[]).map((o) => o.code))}`;
+العوامل: ${JSON.stringify(((r.operators ?? []) as Any[]).map((o) => o.code))}`;
   const sys2 = `أنت «سند». حوّل طلب المستخدم إلى مسودة قاعدة أتمتة للمراجعة فقط (لن تُحفظ أو تُفعّل تلقائيًا).
 ${GRAMMAR}
 ${ctx}

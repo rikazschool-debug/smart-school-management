@@ -26,7 +26,7 @@ async def main():
                 await o.goto(f"{G}?tab=referrals&id={F['referral']}"); await expect(o.get_by_text("REF-").first).to_be_visible(timeout=20000)
                 check(f"{tag}: counselor direct referral link opens the referral", await o.get_by_label("بحث في الإحالات").count() == 0)
                 await o.goto(f"{G}?tab=cases&id=not-a-uuid"); await expect(o.get_by_label("بحث في الحالات")).to_be_visible(timeout=20000); check(f"{tag}: malformed link falls back to the list", True)
-                await o.goto(f"{G}?tab=cases&id={F['referral']}"); await expect(o.get_by_text("لا يمكن فتح ه��ه الحالة")).to_be_visible(timeout=20000); check(f"{tag}: referral id under the cases tab is refused", True)
+                await o.goto(f"{G}?tab=cases&id={F['referral']}"); await expect(o.get_by_text("لا يمكن فتح هذه الحالة")).to_be_visible(timeout=20000); check(f"{tag}: referral id under the cases tab is refused", True)
                 if tag == "phone": w = await o.evaluate("document.documentElement.scrollWidth"); check("phone: no sideways page scroll", w <= 392, w)
                 await o.screenshot(path=SH + f"accept_refused_{tag}.png")
                 t = await login(br, vp, "t1"); await t.goto(f"{G}?tab=cases&id={F['case']}")

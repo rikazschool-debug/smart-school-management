@@ -330,7 +330,7 @@ declare i evt_items; eff jsonb; f evt_forms; begin
   select * into i from evt_items where id=_item for update;
   if i.id is null or not _evt_ok(_item, case when _which='apply' then 'forms' else 'edit' end) then raise exception 'ليست لديك صلاحية تحديث النموذج' using errcode='42501'; end if;
   if i.rev <> _rev then raise exception 'تغيّرت الفعالية من شخص آخر؛ حدّث الصفحة'; end if;
-  if i.status in ('cancelled','archived','completed') then raise exception 'لا يمكن تحديث نموذج ��نص�� منتهٍ'; end if;
+  if i.status in ('cancelled','archived','completed') then raise exception 'لا يمكن تحديث نموذج عنصر منتهٍ'; end if;
   if _which='apply' then
     if i.kind <> 'course' then raise exception 'غير متاح'; end if;
     eff := _evt_tpl_eff(i.school_id, 'apply');
