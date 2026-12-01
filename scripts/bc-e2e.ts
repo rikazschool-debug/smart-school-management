@@ -34,7 +34,7 @@ try {
   const org2 = (await x.c.rpc("create_organization", { _org_name: "أخرى", _school_name: "س" })).data; orgs.push(org2);
   tr.addSchool((await admin.from("schools").select("id").eq("org_id", org2).single()).data!.id);
   const mem = (u: any, s: string, role: string, dept: string | null = null) => admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: s, role, department_id: dept });
-  const MATH = (await admin.from("departments").insert({ school_id: A, name: "الرياضيات" }).select("id").single()).data!.id;
+  const MATH = (await admin.from("departments").insert({ school_id: A, name: "الرياضيا��" }).select("id").single()).data!.id;
   const SCI = (await admin.from("departments").insert({ school_id: A, name: "العلوم" }).select("id").single()).data!.id;
   await mem(staffA, A, "student_affairs"); await mem(pr, A, "principal"); await mem(t1, A, "teacher", MATH); await mem(t2, A, "teacher", SCI);
   await mem(tB, B, "teacher"); await mem(vp, B, "vice_principal"); await mem(g1, A, "guardian"); await mem(g2, A, "guardian"); await mem(g1, B, "guardian"); await mem(stu, A, "student");

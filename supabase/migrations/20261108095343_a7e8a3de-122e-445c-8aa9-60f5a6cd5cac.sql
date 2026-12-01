@@ -290,7 +290,7 @@ declare outp jsonb := '[]'; e jsonb; k text; fid text; ids text[] := '{}'; roles
     if k is null or k not in ('section','text','textarea','number','date','phone','email','select','multi','checkbox') then raise exception 'نوع حقل غير معروف'; end if;
     if coalesce(fid,'') !~ '^[a-z0-9_]{1,40}$' then raise exception 'معرّف حقل غير صالح'; end if;
     if fid = any(ids) then raise exception 'معرّف الحقل «%» مكرر', fid; end if;
-    if fid in ('id','ref','status','submitted_at','course','item_id','form_version') then raise exception 'المعرّف «%» محجوز لبيانات النظام', fid; end if;
+    if fid in ('id','ref','status','submitted_at','course','item_id','form_version') then raise exception 'المعرّف «%» محجوز ��بيانات النظام', fid; end if;
     ids := ids || fid;
     lbl := _evt_clean(e->>'label', 200, 'اسم الحقل');
     if lbl is null then raise exception 'كل بند يحتاج اسمًا'; end if;
@@ -971,7 +971,7 @@ create or replace function public.evt_apply_form(_item uuid) returns jsonb
 language plpgsql stable security definer set search_path to 'public' as $$
 declare i evt_items; f evt_forms; begin
   select * into i from evt_items where id=_item;
-  if i.id is null or i.kind <> 'course' or i.audience = 'external' or _evt_reg_state(_item) <> 'open' then raise exception 'التسجيل غير متاح لهذه ��لدورة'; end if;
+  if i.id is null or i.kind <> 'course' or i.audience = 'external' or _evt_reg_state(_item) <> 'open' then raise exception 'التسجيل غير متاح لهذه الدورة'; end if;
   select * into f from evt_forms where item_id=_item;
   return jsonb_build_object('version', f.version, 'fields', _evt_fields_for((select fields from evt_form_versions where form_id=f.id and version=f.version), 'internal'));
 end $$;

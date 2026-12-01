@@ -34,7 +34,7 @@ begin
   select * into y from academic_years where id=_year and school_id=_school for update;
   if y.id is null then raise exception 'العام غير موجود في هذه المدرسة'; end if;
   if y.is_current then return jsonb_build_object('ok',true,'already',true); end if;
-  if y.status = 'closed' then raise exception 'لا يمكن اعتماد عام مغلق'; end if;
+  if y.status = 'closed' then raise exception 'ل�� يمكن اعتماد عام مغلق'; end if;
   select id into prev from academic_years where school_id=_school and is_current for update;
   if prev is not null then update academic_years set is_current=false, status='closed' where id=prev; end if;
   update academic_years set is_current=true, status='current', approved_at=now(), approved_by=auth.uid() where id=_year;

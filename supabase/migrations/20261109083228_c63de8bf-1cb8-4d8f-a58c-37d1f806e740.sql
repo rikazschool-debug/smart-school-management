@@ -5,7 +5,7 @@ declare me uuid := auth.uid(); sch uuid := nullif(_p->>'school_id','')::uuid; n 
 begin
   if me is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if central then
-    if not (_base = any(hr_login_central_roles(_org))) then raise exception 'اختر مدرسة من المؤسسة'; end if;
+    if not (_base = any(hr_login_central_roles(_org))) then raise exception 'ا��تر مدرسة من المؤسسة'; end if;
   else
     if school_org(sch) is distinct from _org then raise exception 'اختر مدرسة من المؤسسة'; end if;
     if not (_hr_org_ok(_org,'sensitive') or _hr_school_ok(sch,'sensitive')) then raise exception 'يلزم صلاحية البيانات الحساسة' using errcode='42501'; end if;

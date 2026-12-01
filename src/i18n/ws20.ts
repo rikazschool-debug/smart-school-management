@@ -783,7 +783,7 @@ const ar: Dict = {
   "au.d_meta.22": "انتظار",
   "au.d_meta.23": "يؤجل بقية المسار ثم يعيد التحقق من السجل",
   "au.d_meta.24": "فروع متوازية",
-  "au.d_meta.25": "��رعان أو ثلاثة تُنفذ معًا",
+  "au.d_meta.25": "فرعان أو ثلاثة تُنفذ معًا",
   "au.d_meta.26": "يوقف المسار هنا",
   "au.d_meta.27": "فور وقوع الحدث",
   "au.d_meta.28": "تشغيل مجدول",
@@ -973,7 +973,7 @@ const ar: Dict = {
   "au.sanad_inspection.13": "{total} قاعدة",
   "au.sanad_inspection.14": "شرح القاعدة",
   "au.sanad_inspection.15": "تحليل المحاكاة",
-  "au.sanad_inspection.16": "تلخيص التنفيذ",
+  "au.sanad_inspection.16": "��لخ��ص التنفيذ",
   "au.sanad_inspection.17": "المطابقة:",
   "au.sanad_inspection.18": "· المستبعدة:",
   "au.sanad_inspection.19": "· السجلات المعاينة:",
@@ -1010,7 +1010,7 @@ const ar: Dict = {
   "au.dashboard.23": "أكثر القواعد تنفيذًا",
   "au.dashboard.24": "عمليات",
   "au.dashboard.25": "التوزيع حسب المدارس",
-  "au.dashboard.26": "التوزيع حسب الأق��ام",
+  "au.dashboard.26": "التوزيع حسب الأقسام",
   "au.dashboard.27": "الإجراءات الأكثر استخدامًا في القواعد المعتمدة",
   "au.dashboard.28": "مرات الاستخدام",
   "au.dashboard.29": "لا توجد بيانات في الفترة المختارة.",
@@ -2323,7 +2323,7 @@ const en: Dict = {
   "محاولات كثيرة؛ انتظر قليلًا ثم حاول مجددًا.": "Too many attempts; wait a moment and try again.",
   "لم يتم تأكيد البريد الإلكتروني بعد.": "The email address has not been confirmed yet.",
   "تعذّر الاتصال بالإنترنت، ولم يُحفظ شيء. ما كتبته باقٍ في الصفحة؛ أعد المحاولة بعد عودة الاتصال.": "Could not connect to the internet and nothing was saved. What you typed is still on the page; try again once you are back online.",
-  "عدّل شخص آخر هذا السجل بعد فتحك له، فلم تُ��فظ تعديلاتك حتى لا تُمحى تعديلاته. انسخ ما كتبته ثم أعد فتح السجل.": "Someone else edited this record after you opened it, so your changes were not saved to avoid overwriting theirs. Copy what you typed, then reopen the record.",
+  "عدّل شخص آخر هذا السجل بعد فتحك له، فلم تُحفظ تعديلاتك حتى لا تُمحى تعديلاته. انسخ ما كتبته ثم أعد فتح السجل.": "Someone else edited this record after you opened it, so your changes were not saved to avoid overwriting theirs. Copy what you typed, then reopen the record.",
 };
 
 registerDict("ar", ar);

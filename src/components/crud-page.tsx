@@ -299,7 +299,7 @@ export function CrudTable({
     for (const f of active) { if (f.ids) continue; const col = f.path ?? f.key; const grouped = f.valueGroups?.[fv[f.key] ?? ""];
       if (f.multi) {
         const vals = fv[f.key]!.split(MULTI_SEP).filter(Boolean); const rest = vals.filter((v) => v !== "__none");
-        qq = vals.includes("__none") ? qq.or([`${col}.is.null`, `${col}.eq.لا ي��جد`, ...(rest.length ? [`${col}.in.(${rest.map(pgQuote).join(",")})`] : [])].join(",")) : qq.in(col, rest);
+        qq = vals.includes("__none") ? qq.or([`${col}.is.null`, `${col}.eq.لا يوجد`, ...(rest.length ? [`${col}.in.(${rest.map(pgQuote).join(",")})`] : [])].join(",")) : qq.in(col, rest);
         for (const [k, v] of Object.entries(f.extra ?? {})) qq = qq.eq(k, v);
         continue;
       }

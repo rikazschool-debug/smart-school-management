@@ -267,7 +267,7 @@ $post_school = $_POST['school'] ?? '';
               <?php foreach ( $schools as $s ) : ?>
                 <option value="<?php echo esc_attr( $s['short'] ); ?>"
                   <?php selected( $post_school, $s['short'] ); ?>>
-                  <?php echo esc_html( $s['short'] ); ?> ��� <?php echo esc_html( $s['name'] ); ?>
+                  <?php echo esc_html( $s['short'] ); ?> — <?php echo esc_html( $s['name'] ); ?>
                 </option>
               <?php endforeach; ?>
             </select>

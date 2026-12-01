@@ -41,7 +41,7 @@ declare me uuid := auth.uid(); g uuid; a jsonb; b jsonb := null;
 begin
   if not is_org_owner(_org) then raise exception 'إدارة الصلاحيات لمالك المؤسسة' using errcode='42501'; end if;
   if _uid is not null then
-    if _uid = me then raise exception 'لا يمكن تعديل حسابك بنفسك'; end if;
+    if _uid = me then raise exception 'لا يمكن تعديل حس��بك بنفسك'; end if;
     b := perm_effective(_org,_uid);
   end if;
   begin

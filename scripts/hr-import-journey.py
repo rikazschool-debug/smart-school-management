@@ -136,7 +136,7 @@ async def main():
             else:
                 await d.goto(B + "/app/hr"); await d.wait_for_timeout(3000)
                 t = await d.locator("body").inner_text()
-                check("21 phone: employee list without IDs (no 0012300001)", "هند المطيري" in t and "0012300001" not in t, t[:400])
+                check("21 phone: employee list without IDs (no 0012300001)", "هند المط��ري" in t and "0012300001" not in t, t[:400])
                 sw = await d.evaluate("document.documentElement.scrollWidth"); check("22 phone: no horizontal overflow", sw <= 392, sw)
                 await d.screenshot(path=SH + "4_nosens_phone.png")
         await br.close()

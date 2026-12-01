@@ -2,7 +2,7 @@
 do $$ declare d text; begin
   d := pg_get_functiondef('public.perm_catalog()'::regprocedure);
   d := replace(d, $q$      jsonb_build_object('key','procurement',$q$, $q$      jsonb_build_object('key','hr_contracts','label','العقود والتعويض','parent','hr','actions',jsonb_build_array('view','draft','approve','comp_view','comp_edit','export'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض العقود وإصداراتها (دون مبالغ)','draft','إنشاء مسودات العقود وتعديلها','approve','مراجعة العقود واعتماد إصدارها','comp_view','عرض تفاصيل التعويض','comp_edit','تعديل التعويض في المسودات','export','تصدير العقود'),'sensitive',true),
+        'labels',jsonb_build_object('view','عرض العقود وإصداراتها (دون مبالغ)','draft','إن��اء مسودات العقود وتعديلها','approve','مراجعة العقود واعتماد إصدارها','comp_view','عرض تفاصيل التعويض','comp_edit','تعديل التعويض في المسودات','export','تصدير العقود'),'sensitive',true),
       jsonb_build_object('key','procurement',$q$);
   if d not like '%hr_contracts%' then raise exception 'catalog patch failed'; end if;
   execute d;
@@ -97,7 +97,7 @@ begin
       if coalesce(l->>'currency','') !~ '^[A-Z]{3}$' then raise exception 'العملة مطلوبة (رمز من ثلاثة أحرف)'; end if;
       if l->>'kind'='basic' then basics := basics+1; end if;
     end loop;
-    if basics > 1 then raise exception 'يس��ح ببند أساسي واحد فقط'; end if;
+    if basics > 1 then raise exception 'يسمح ببند أساسي واحد فقط'; end if;
   else
     comp := coalesce(_keep->'comp','[]'::jsonb);
   end if;

@@ -38,7 +38,7 @@ async def main():
         p = await login(br, "p1")
         await p.goto(B + "/app/support?tab=manage&t=" + X["T"]); await p.wait_for_timeout(4000)
         check("8 principal sees the follower list", "إداري الأولى" in await p.get_by_label("المتابعون").inner_text())
-        await o.get_by_role("button", name="إزالة إداري الأولى").click(); await o.wait_for_timeout(800)
+        await o.get_by_role("button", name="��زالة إداري الأولى").click(); await o.wait_for_timeout(800)
         await o.get_by_role("button", name="تأكيد").last.click(); await o.wait_for_timeout(2500)
         check("9 owner removes the follower", "لا يوجد متابعون" in await panel.inner_text())
         await a.reload(); await a.wait_for_timeout(4000)

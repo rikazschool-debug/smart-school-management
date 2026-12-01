@@ -357,7 +357,7 @@ begin
   update attendance_corrections set status=case when _approve then 'approved' else 'rejected' end, decided_by=auth.uid(), decided_at=now(), decision_note=_note where id=_id;
   if _approve then
     select * into day from attendance_days where id=c.day_id for update;
-    if day.status <> c.old_status then raise exception 'تغيّر السجل بعد تقديم الطلب؛ أعد تقديمه'; end if;
+    if day.status <> c.old_status then raise exception 'تغيّر السجل بعد تقديم الطلب؛ أعد ت��ديمه'; end if;
     update attendance_days set status=c.new_status, late_minutes=coalesce(c.new_late,0), updated_at=now() where id=c.day_id;
     perform public._att_event(c.school_id, 'day', c.day_id, 'correction', to_jsonb(day), jsonb_build_object('status', c.new_status, 'late_minutes', c.new_late), c.reason);
   end if;

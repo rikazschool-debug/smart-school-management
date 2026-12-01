@@ -25,7 +25,7 @@ const yes = async (c: any, fn: string, args: object) => (await c.rpc(fn, args)).
 try {
   const owner = await user("owner"), owner2 = await user("owner2"), t = await user("teacher"), sec = await user("security"), vice = await user("vice"),
     prin = await user("principal"), sa = await user("affairs"), co = await user("counselor"), st = await user("student");
-  const { data: org } = await owner.c.rpc("create_organization", { _org_name: "مؤسس�� ص6", _school_name: "فرع أ" }); orgs.push(org);
+  const { data: org } = await owner.c.rpc("create_organization", { _org_name: "مؤسسة ص6", _school_name: "فرع أ" }); orgs.push(org);
   const { data: org2 } = await owner2.c.rpc("create_organization", { _org_name: "مؤسسة ص6ب", _school_name: "فرع خ" }); orgs.push(org2);
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
   const B = (await admin.from("schools").insert({ org_id: org, name: "فرع ب" }).select("id").single()).data!.id; tr.addSchool(B);
