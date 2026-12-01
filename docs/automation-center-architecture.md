@@ -165,7 +165,7 @@
 
 ### 3.1 القرار التقني
 
-**محرك داخل Postgres** (SQL + plpgsql + SECURITY DEFINER) مع واجهة TanStack تقرأ/تكتب عبر RPCs مالك/مفوَّض فقط.
+**محرك داخل Postgres** (SQL + plpgsql + SECURITY DEFINER) ��ع واجهة TanStack تقرأ/تكتب عبر RPCs مالك/مفوَّض فقط.
 السبب: كل الإجراءات الداخلية المسموحة أصلًا دوال SQL (`_notify`, `adm_*`)، الصلاحيات في RLS، والخادم يعمل على Cloudflare Workers (بلا عمليات طويلة ولا طوابير مدمجة). لا Redis، لا خدمة طوابير خارجية، لا pg_net للأتم��ة الداخلية، لا ذكاء اصطناعي في التنفيذ.
 
 ```text
@@ -192,7 +192,7 @@
 | الجدول | الغرض |
 |---|---|
 | `au_event_types` | دليل الأحداث (code، القسم، الجدول المصدر، المتغيرات المتاحة وأنواعها، حساسية كل متغير، `psec` لربط `section_enabled`) |
-| `au_action_types` | دليل الإجراءات المغلق (code، الدالة المنفذة، مستوى الخطر، `requires_approval`، الحد ال��قصى لكل تشغيل) |
+| `au_action_types` | دليل الإجراءات المغلق (code، الدالة المنفذة، مستوى الخطر، `requires_approval`، الحد الأقصى لكل تشغيل) |
 | `au_rules` | القاعدة (org، النطاق: مدارس محددة/جميع المدارس صراحة، الحالة draft/active/paused/archived، `current_version`) |
 | `au_rule_versions` | نسخ غير قابلة للتعديل بعد الاعتماد: trigger، conditions (شجرة AND/OR محدودة العمق ≤ 4)، actions (≤ 10، تسلسلي/متوازي)، delay، approved_by/at، fingerprint |
 | `au_outbox` | الأحداث الواردة (event_type، org، school، entity_id، payload مختصر، `dedupe_key` فريد، depth) |

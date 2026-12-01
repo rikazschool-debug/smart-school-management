@@ -41,7 +41,7 @@ async def main():
         await r.fill("#c-full_name", "سارة المرشحة"); await r.fill("#c-education", "بكالوريوس كيمياء"); await r.fill("#c-national_id", "1098765432"); await r.fill("#c-email", "sara@example.test")
         await r.get_by_role("button", name="حفظ").click(); await r.wait_for_timeout(3000)
         await r.get_by_role("button").filter(has_text="سارة المرشحة").click(); await r.wait_for_timeout(2500)
-        panel = r.get_by_role("region", name="ملف المرشح سارة المرشحة")
+        panel = r.get_by_role("region", name="ملف ال��رش�� سارة المرشحة")
         check("6 officer with sensitive sees full ID", "1098765432" in await panel.inner_text())
         await panel.get_by_role("button", name="بدء الفرز").click(); await r.wait_for_timeout(2500)
         await panel.get_by_role("button", name="تسجيل مقابلة").click()

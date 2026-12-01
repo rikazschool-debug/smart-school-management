@@ -546,7 +546,7 @@ $post_school = $_POST['school'] ?? '';
 </style>
 
 <script>
-/* ══ SUCCESS MODAL ══════════════════════════════════════════ */
+/* ══ SUCCESS MODAL ══════════════════════════════════��═══════ */
 (function(){
   var trigger = document.getElementById('reg-success-trigger');
   if (!trigger) return;

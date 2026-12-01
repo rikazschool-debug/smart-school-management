@@ -88,7 +88,7 @@ create or replace function private._sv_form_guard() returns trigger language plp
 begin
   if old.status in ('published','archived') and (new.spec is distinct from old.spec or new.title is distinct from old.title or new.purpose is distinct from old.purpose
      or new.source is distinct from old.source or new.roles is distinct from old.roles or new.acceptance is distinct from old.acceptance or new.outputs is distinct from old.outputs or new.version<>old.version or new.key<>old.key) then
-    raise exception 'الإصدار المنشور لا يُعدَّل؛ أن��ئ إصدارًا جديدًا'; end if;
+    raise exception 'الإصدار المنشور لا يُعدَّل؛ أنشئ إصدارًا جديدًا'; end if;
   if old.status='archived' and new.status<>'archived' then raise exception 'الإصدار المؤرشف لا يعود'; end if;
   return new; end $$;
 create trigger sv_form_guard before update on public.sv_forms for each row execute function private._sv_form_guard();
@@ -267,7 +267,7 @@ begin
     select * into a from sv_assignments where id=_id for update; if not found then raise exception 'الإسناد غير موجود'; end if;
     _school := a.school_id; _sup := a.supervisor_id;
     if a.rev<>_rev then raise exception 'تغيّر هذا الإسناد من مستخدم آخر؛ أعد تحميله'; end if;
-    if a.cancelled_at is not null or a.ends_at<=now() then raise exception 'الإسناد المنته�� لا يُعدَّل'; end if;
+    if a.cancelled_at is not null or a.ends_at<=now() then raise exception 'الإسناد المنتهي لا يُعدَّل'; end if;
     if a.starts_at<=now() and _st is distinct from a.starts_at then raise exception 'لا تتغير بداية إسناد بدأ'; end if;
   end if;
   if _school is null or not private._sv_can_assign(_school) then raise exception 'لا تملك صلاحية إدارة الإسناد في هذا الفرع'; end if;

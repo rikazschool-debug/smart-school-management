@@ -63,7 +63,7 @@ try {
   const rj2 = await t1.c.rpc("adm_meeting_rsvp", { _id: P, _rsvp: "rejected", _note: "لدي حصة" });
   check("2b reject saved with reason; organizer notified once (retry safe)", !rj.error && !rj2.error && (await notes(pr.id, "رفض دعوة اجتماع")) === n0 + 1, rj.error);
   const ex = await t2.c.rpc("adm_meeting_rsvp", { _id: P, _rsvp: "declined", _note: "إجازة" });
-  check("2c excuse saved separately from reject", !ex.error && (await notes(pr.id, "اعتذار عن اجتماع")) === 1);
+  check("2c excuse saved separately from reject", !ex.error && (await notes(pr.id, "��عت��ار عن اجتماع")) === 1);
   const ac = await t1.c.rpc("adm_meeting_rsvp", { _id: P, _rsvp: "accepted", _note: "ignored" });
   const mem = (await admin.from("adm_meeting_members").select("user_id, rsvp, rsvp_note, attended").eq("meeting_id", P)).data ?? [];
   const m1 = mem.find((x) => x.user_id === t1.id), m2 = mem.find((x) => x.user_id === t2.id);

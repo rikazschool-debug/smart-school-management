@@ -51,7 +51,7 @@ try {
   await contract(org, A, MT, "2024-09-01", [{ kind: "basic", label: "الأجر الأساسي", amount: "5000", currency: "SAR", period: "monthly" }]);
 
   // ---- P6 items + decisions
-  const it0 = await hr.c.rpc("hr_pay_item_save", { _org: org, _id: null, _name: "مكافأة", _kind: "earning", _active: true }); check("items need hr_money items permission", has(it0, "غير ��صرح"), it0.error);
+  const it0 = await hr.c.rpc("hr_pay_item_save", { _org: org, _id: null, _name: "مكافأة", _kind: "earning", _active: true }); check("items need hr_money items permission", has(it0, "غير مصرح"), it0.error);
   const IB = (await mn.c.rpc("hr_pay_item_save", { _org: org, _id: null, _name: "مكافأة تميز", _kind: "earning", _active: true })).data;
   const ID = (await mn.c.rpc("hr_pay_item_save", { _org: org, _id: null, _name: "جزاء تأخير", _kind: "deduction", _active: true })).data;
   check("pay items saved", !!IB && !!ID);

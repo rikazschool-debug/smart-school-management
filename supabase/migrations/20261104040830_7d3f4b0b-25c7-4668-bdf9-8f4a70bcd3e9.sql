@@ -373,7 +373,7 @@ begin
       perform _mt_ev(_id,'reply','public',body,null,null);
     end if;
     if me <> n.requested_by then perform _mt_note(n, n.requested_by, 'رد جديد على طلبك', 'reply:'||n.rev); end if;
-    if n.assignee_id is not null then perform _mt_note(n, n.assignee_id, 'رد جديد على الطلب', 'reply:'||n.rev); end if;
+    if n.assignee_id is not null then perform _mt_note(n, n.assignee_id, 'ر�� جديد على الطلب', 'reply:'||n.rev); end if;
 
   elsif _action = 'note' then
     if not _mt_team(r, me) then raise exception 'الملاحظات الداخلية لفريق الصيانة' using errcode='42501'; end if;

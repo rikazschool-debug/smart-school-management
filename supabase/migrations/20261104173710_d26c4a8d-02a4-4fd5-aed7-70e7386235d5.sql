@@ -183,7 +183,7 @@ end $$;
 
 create or replace function public.hr_candidates(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تس��يل الدخول'; end if;
   if not (_hr_org_ok(_org,'create') or exists(select 1 from schools s where s.org_id=_org and _hr_school_ok(s.id,'create'))) then raise exception 'غير مصرح'; end if;
   return jsonb_build_object(
     'accounts', coalesce((select jsonb_agg(x order by x->>'name') from (
