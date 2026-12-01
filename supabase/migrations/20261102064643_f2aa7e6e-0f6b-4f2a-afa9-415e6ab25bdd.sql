@@ -422,7 +422,7 @@ create or replace function public.gb_reopen(_gb uuid, _reason text, _hours int) 
 declare g gradebooks;
 begin
   select * into g from gradebooks where id=_gb;
-  if not public._gb_admin(g.school_id) then raise exception 'إعادة الفتح لم��ير المدرسة أو الوكيل فقط'; end if;
+  if not public._gb_admin(g.school_id) then raise exception 'إعادة الفتح لمدير المدرسة أو الوكيل فقط'; end if;
   if coalesce(trim(_reason),'')='' then raise exception 'سبب إعادة الفتح مطلوب'; end if;
   if coalesce(_hours,0) < 1 or _hours > 168 then raise exception 'مدة إعادة الفتح من ساعة إلى 7 أيام'; end if;
   if g.status not in ('approved','published','submitted','reviewed') then raise exception 'السجل مفتوح بالفعل'; end if;

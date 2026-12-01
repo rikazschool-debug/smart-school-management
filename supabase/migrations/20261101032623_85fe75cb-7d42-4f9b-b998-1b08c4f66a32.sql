@@ -787,7 +787,7 @@ create or replace function public.revise_circular(_id uuid, _title text, _body t
 declare c record; v int; u uuid; begin
   select * into c from circulars where id=_id for update;
   if c is null or not can_manage_school(c.school_id) then raise exception 'غير مصرح'; end if;
-  if c.status<>'published' then raise exception 'الإصدار المعدّل للتعاميم ا��منشورة فقط'; end if;
+  if c.status<>'published' then raise exception 'الإصدار المعدّل للتعاميم المنشورة فقط'; end if;
   v := c.version + 1;
   insert into circular_versions(circular_id, version, title, body, requires_ack, ack_due, audience, published_by) values (_id, v, btrim(_title), coalesce(_body,''), c.requires_ack or coalesce(_requires_new_ack,false), c.ack_due, c.audience, auth.uid());
   update circulars set title=btrim(_title), body=coalesce(_body,''), version=v, requires_ack=c.requires_ack or coalesce(_requires_new_ack,false) where id=_id;

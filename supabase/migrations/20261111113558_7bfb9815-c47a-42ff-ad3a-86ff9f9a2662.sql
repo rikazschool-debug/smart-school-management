@@ -18,7 +18,7 @@ create function public._ws_sections() returns jsonb language sql immutable set s
  ('admin_tasks','التكليفات الإدارية','admin_workspace',jsonb_build_array('view','create','manage'),'{"view":"عرض التكليفات ضمن النطاق","create":"إنشاء تكليف ضمن نطاق المستلمين","manage":"تعديل وإدارة التكليفات المسموح بها"}'::jsonb),
  ('admin_requests','الطلبات الإدارية','admin_workspace',jsonb_build_array('view','submit','manage'),'{"view":"عرض الطلبات المسموح بها","submit":"تقديم طلب وتعديل طلباتي","manage":"معالجة الطلبات المسندة إليّ"}'::jsonb),
  ('admin_forms','نماذج الطلبات','admin_workspace',jsonb_build_array('view','edit'),'{"view":"عرض إعداد نماذج الطلبات","edit":"إعداد النماذج وإصدارها وتفعيلها"}'::jsonb),
- ('schedule_drafts','المسودات والتوليد والنشر','schedule_workspace',jsonb_build_array('view','create','edit','generate','publish','revise'),'{"view":"عرض مسودات الجدول","create":"��نشاء مسودة جدول","edit":"تعديل المسودة والحصص والتثبيت","generate":"توليد الجدول وتطبيق النتيجة","publish":"نشر الجدول المدرسي","revise":"بدء نسخة تعديل من جدول منشور"}'::jsonb),
+ ('schedule_drafts','المسودات والتوليد والنشر','schedule_workspace',jsonb_build_array('view','create','edit','generate','publish','revise'),'{"view":"عرض مسودات الجدول","create":"إنشاء مسودة جدول","edit":"تعديل المسودة والحصص والتثبيت","generate":"توليد الجدول وتطبيق النتيجة","publish":"نشر الجدول المدرسي","revise":"بدء نسخة تعديل من جدول منشور"}'::jsonb),
  ('schedule_day','اليوم الدراسي والحصص والفسح','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض إعدادات اليوم الدراسي","edit":"تعديل أيام الدراسة والحصص والفسح"}'::jsonb),
  ('schedule_rooms','القاعات','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض القاعات","edit":"إضافة القاعات وتعديلها وحذفها"}'::jsonb),
  ('schedule_requirements','متطلبات المقررات','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض متطلبات توزيع المقررات","edit":"تعديل متطلبات المقررات للتوليد"}'::jsonb),
@@ -32,7 +32,7 @@ grant execute on function public._ws_sections() to authenticated,service_role;
 
 create function public.perm_catalog() returns jsonb language sql stable security definer set search_path=public as $$
  with b as (select _perm_catalog_pre334() c offset 0)
- select jsonb_set(jsonb_set(c,'{areas}',(c->'areas') || '[{"key":"academic_setup","label":"الإعداد الأكاديمي"},{"key":"course_workspace","label":"المقررات والتكليفات"},{"key":"admin_workspace","label":"التكليفات والطلبات"},{"key":"schedule_workspace","label":"الجدول المدرسي"}]'::jsonb),'{sections}',
+ select jsonb_set(jsonb_set(c,'{areas}',(c->'areas') || '[{"key":"academic_setup","label":"الإعد��د الأكاديمي"},{"key":"course_workspace","label":"المقررات والتكليفات"},{"key":"admin_workspace","label":"التكليفات والطلبات"},{"key":"schedule_workspace","label":"الجدول المدرسي"}]'::jsonb),'{sections}',
  (select jsonb_agg(case when s->>'key' like 'bt\_%' then (s-'base_only'-'locked_reason') || jsonb_build_object('scopes',jsonb_build_array('branch','org'))
  when s->>'key'='school_schedule' then (s-'children') || jsonb_build_object('parent','schedule_workspace') else s end)
  from jsonb_array_elements(c->'sections') s where s->>'key' not in ('academic_setup_info','course_assignments_info','admin_work_info')) || _ws_sections()) from b

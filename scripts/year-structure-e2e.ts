@@ -73,7 +73,7 @@ try {
   check("15 configured grade can create a section", true);
   const otherTerm = must(await admin.from("terms").select("id").eq("year_id", other).limit(1).single(), "other term").id;
   check("16 unconfigured year refuses section grade", !!(await owner.c.from("sections").insert({ school_id: A, year_id: other, term_id: otherTerm, grade_id: grade, name: "مرفوضة", capacity: 30 })).error);
-  const reused = must(await add("stage", "الابتدائ��ة", null, other), "reuse stage") as string;
+  const reused = must(await add("stage", "الابتدائية", null, other), "reuse stage") as string;
   const reusedGrade = must(await add("grade", "أول", reused, other), "reuse grade") as string;
   check("17 existing definitions reused across years", reused === stage && reusedGrade === grade);
   check("18 unselected grade stays outside other year", (await structure(A, other)).grades.length === 1);

@@ -56,7 +56,7 @@ export function ChannelsTab({ orgId, canSync }: { orgId: string; canSync: boolea
             <table className="w-full text-sm"><thead className="bg-muted/60"><tr><th className="px-3 py-2 text-start">{tr("au.templates.75")}</th><th className="px-3 py-2 text-start">{tr("au.channels_tab.32")}</th><th className="px-3 py-2 text-start">{tr("au.channels_tab.27")}</th></tr></thead>
               <tbody>{((tpls.data?.items ?? []) as Any[]).map((t) => (
                 <tr key={t.name} className="border-t border-border align-top"><td className="px-3 py-2"><div className="font-medium" dir="ltr">{t.name}</div><div className="line-clamp-2 max-w-md text-xs text-muted-foreground">{t.body}</div></td>
-                  <td className="px-3 py-2 text-xs" dir="ltr">{((t.params ?? []) as string[]).map((p) => `{{${p}}}`).join(" ") || "—"}</td>
+                  <td className="px-3 py-2 text-xs" dir="ltr">{((t.params ?? []) as string[]).map((p) => `{{${p}}}`).join(" ") || "���"}</td>
                   <td className="px-3 py-2 text-xs">{t.usable ? <span className="text-primary">{tr("au.channels_tab.33")}</span> : <span className="text-muted-foreground">{t.reason}</span>}</td></tr>))}</tbody></table>
           </div>)}
       </section>
