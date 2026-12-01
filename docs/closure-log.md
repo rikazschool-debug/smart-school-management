@@ -449,7 +449,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - Gate pickup list: «نداء» beside each student; queued Arabic call ×3 on the gate device (announcer.ts).
 - Login toast «تم تسجيل الدخول إلى حساب <الدور>» (verified with demo teacher).
 - /app/profile for every account via my_profile(_school) (caller's own data only): name, photo (private avatars bucket, own folder), ID, mobile as 966…, teacher specialization/department/stages, vice stages, student class, guardian children. Verified with demo teacher.
-- Menu group «التواصل والعمل»: التواصل / الاجتماعات / التعميمات (/app/circulars); chat page no longer shows circulars/meetings tabs.
+- Menu group «التواصل والعمل»: التواصل / الاجتماع��ت / التعميمات (/app/circulars); chat page no longer shows circulars/meetings tabs.
 - Single student add now requires guardian name + mobile → auto-linked via upsert_student_guardian (import already linked when guardian columns filled).
 - create_organization refuses school-provisioned/phone-only logins; they see «حسابك بانتظار استكمال الربط».
 
@@ -632,7 +632,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 
 ## 2026-11-04 (d) — Closure list continued (prompt-124)
 - Live-session withdrawal (browser, pc-revoke-journey 8/8): owner withdraws the approver role while the approver's page is open → stale «اعتماد» refused, invoice stays pending; the same session token loses attachment records and approve capability; direct link shows no data/action. Invoice with no file approved with confirmation only.
-- Duties/substitutes: admin2-e2e 45/45; browser duty+meeting journey 24/24 (journey updated: meetings organized by the principal per scope-e2e 6a, «حفظ ��سودة» label, people picker for decision executor); timetable-e2e 30/30 (substitutes included).
+- Duties/substitutes: admin2-e2e 45/45; browser duty+meeting journey 24/24 (journey updated: meetings organized by the principal per scope-e2e 6a, «حفظ مسودة» label, people picker for decision executor); timetable-e2e 30/30 (substitutes included).
 - Class visits / teacher evaluation: gap analysis in docs/gap-class-visits.md — module not built; needs owner go-ahead (new scope).
 - Imports & grades: accounts-e2e 23/23, browser import templates 10/10, homework2-e2e 25/25, hw-closure-e2e 29/29.
 - Screens/phone: all 19 demo dashboards at 390px and 1280px — 38/38 (content, no sideways scroll, menu, no page errors).
@@ -925,7 +925,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - لا يعدّل أحد بيانات الطلاب أو أولياء الأمور أو الكادر غير مالك المجموعة، أو من يمنحه المالك «تعديل» في شجرة الصلاحيات (people_family.edit / people_staff.edit). أُزيل التعديل الافتراضي عن شؤون الطلاب (القاعدة الأساسية + قالب «شؤون الطلاب»)؛ يبقى العرض. الاختبار: staff-dir-e2e 24/24، accounts-e2e 23/23.
 
 ## Nov 10 2026 — إنشاء حسابات الدخول
-- إنشاء الحسابات يدويًا (حسابات الكادر، إصدار كلمة مرور الطالب، زر «إنشاء حساب دخول») لمالك المجموعة فقط، ويُرفض من الخادم لغيره. إضافة طالب تضيف ولي الأمر (الاسم + الهوية إلزاميان، الجوال اختياري) وتنشئ الحسابين تلقائيًا بالهوية لمن لديه صلاحية تعديل الطلاب. ولي أمر بلا جوال = «بيانات ناقصة» حتى يُضاف الجوال فيُنشأ حسابه وتُرسل رسالة واتساب واحدة (acct_outbox). تحقق المتصفح: الم��لك أضاف طالبًا بلا جوال لولي الأمر ثم أضاف الجوال (رسالة بانتظار القالب)؛ المدير وشؤون الطلاب رُفضوا من الخادم. accounts-e2e 23/23، people-import 20/20.
+- إنشاء الحسابات يدويًا (حسابات الكادر، إصدار كلمة مرور الطالب، زر «إنشاء حساب دخول») لمالك المجموعة فقط، ويُرفض من الخادم لغيره. إضافة طالب تضيف ولي الأمر (الاسم + الهوية إلزاميان، الجوال اختياري) وتنشئ الحسابين تلقائيًا بالهوية لمن لديه صلاحية تعديل الطلاب. ولي أمر بلا جوال = «بيانات ناقصة» حتى يُضاف الجوال فيُنشأ حسابه وتُرسل رسالة واتساب واحدة (acct_outbox). تحقق المتصفح: المالك أضاف طالبًا بلا جوال لولي الأمر ثم أضاف الجوال (رسالة بانتظار القالب)؛ المدير وشؤون الطلاب رُفضوا من الخادم. accounts-e2e 23/23، people-import 20/20.
 
 ## Nov 10 2026 — الفصول الرقمية: الأقسام والعضوية
 - داخل الفصل الرقمي أربعة أقسام في الصفحة والقائمة الجانبية: المواد والمعلمون، الطلاب، أولياء الأمور، مجموعة الفصل. المدير/المالك/الوكيل/شؤون الطلاب يرون الأربعة؛ المعلم بلا قائمة أولياء الأمور؛ ولي الأمر والطالب «المواد والمعلمون» فقط، ويحجب الخادم قوائم الطلاب وأولياء الأمور عنهم. ولي الأمر يدخل الفصل تلقائيًا بالعلاقة الموثّقة وتسكين ابنه، ويتبعه عند النقل، ويدخل أكثر من فصل إن تعدد الأبناء. رابط مجموعة الفصل يظهر لأعضائها فقط ولا يضيف أعضاء. classroom-room-e2e 42/42؛ تحقق المتصفح: مدير وولي أمر.
@@ -1007,7 +1007,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 
 ## 2026-11-11 — تنظيم شجرة الصلاحيات (prompt-337)
 - فحص الكتالوج الفعلي: 14 قسمًا رئيسيًا و86 قسمًا فرعيًا؛ لا مفاتيح مكررة ولا أسماء فرعية مكررة داخل نفس القسم الرئيسي.
-- إزالة قائمة التخصيص المكررة من شاشة الموظف، واعتماد شجرة مشتركة واحدة ذات تنقل رئيسي وعدّادات وبحث عام وأقسام فرعية قابلة للطي وإلغاء مؤكد؛ لا تغيير لصلاحيات ��لحسابات أو قواعد الخدمة.
+- إزالة قائمة التخصيص المكررة من شاشة الموظف، واعتماد شجرة مشتركة واحدة ذات تنقل رئيسي وعدّادات وبحث عام وأقسام فرعية قابلة للطي وإلغاء مؤكد؛ لا تغيير لصلاحيات الحسابات أو قواعد الخدمة.
 - الأدلة: 11 اختبارًا ناجحًا للاختيار والإلغاء والتصفية والقواعد؛ فحص معزول للشجرة على الكمبيوتر والجوال دون تجاوز عرض الشاشة. آخر فحص للمعاينة ناجح؛ رحلة الحفظ بحساب فعلي غير متاحة للتحقق في Supabase الخارجي.
 
 ## 2026-11-12 — إعادة تنسيق الموارد البشرية (prompt-339)
@@ -1252,7 +1252,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 ## prompt-506 — تصميم صفحات المستخدمين
 - رموز ألوان محلية لواجهات المدرسة: خلفية نعناعية، تمييز تركوازي للقائمة والأزرار، ولمسات ذهبية للعناوين. رؤوس الصفحات، بطاقات المؤشرات، وشريط التنقل مشتركة؛ واجهتا مدير النظام وأدمن المنصة تبقيان على التصميم الحالي.
 - رئيسية الطالب تستعمل جدوله وأعماله الحالية؛ بطاقات الاختبارات تعرض الدرجات المنشورة فقط. لا تغيير في الأقسام أو قواعد الوصول أو قاعدة البيانات، ولم يُنشر التحديث.
-- متحقق محليًا ببيانات محاكاة: رئيسية الطالب ومسار الحضور والاختبارات على الكمبيوتر والجوال، رئيسية ولي الأمر والمدير، واستثناء دورَي المالك. نجح اختبار استثناء المالكين. في الاختبارات الأوسع ظهر إخفاقان سابقان في ترتيب الخريطة المدرسية وتسمية الكادر للوكيل. الاتصال بجلسة فعلية غير متحقق.
+- متحقق محليًا ببيانات محاكاة: رئيسية الطالب ومسار الحضور والاختبارات على الكمبيوتر والجوال، رئيسية و��ي الأمر والمدير، واستثناء دورَي المالك. نجح اختبار استثناء المالكين. في الاختبارات الأوسع ظهر إخفاقان سابقان في ترتيب الخريطة المدرسية وتسمية الكادر للوكيل. الاتصال بجلسة فعلية غير متحقق.
 
 - prompt-507: خلفية الصفحات المدرسية في الوضع الفاتح ‎#F7F4ED‎. تحقق اللون في معاينة المتصفح ببيانات محاكاة على الكمبيوتر والجوال، مع بقاء القائمة الجانبية والوضع الداكن وواجهتَي المالك دون تغيير. لا نشر.
 
@@ -1424,7 +1424,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - غير مغلق: تشغيل عامل الملفات آليًا ينتظر إعداد اختبار مصرحًا به؛ المرفقات، هوية ملفات الخادم الكاملة والتفاعل الفوري لكل المصادر غير مكتملة. الملاحظات الأمنية السابقة1451 ليست محل هذه الجولة. التفاصيل: docs/automation-platform-phase-e.md؛ مصفوفة التغطية مولدة من السجل الحالي.
 - لم يُلمس الإنتاج أو النشر أو الأسرار أو WATI أو المهام الـ13 أو `_sf_balance`، ولا إرسال خارجي أو قواعد حقيقية نشطة؛ لم تبدأ F.
 
-## 2026-11-27 — تحسين قائمة مركز الأتمتة (واجهة فقط)
+## 2026-11-27 — ��حسين قائمة مركز الأتمتة (واجهة فقط)
 - قائمة من مستويين: أربع مجموعات واضحة بأيقونات ووصف وعدد الأقسام، ثم أقسام المجموعة المختارة فقط؛ إبراز القسم الحالي وتباين وتركيز لوحة مفاتيح واضحان.
 - لا تغيير للروابط أو `tabAllowed` أو البيانات أو قاعدة البيانات. بناء المعاينة ناجح، ورحلة Playwright بحساب اختبار معزول نجحت على سطح المكتب والجوال (390px): التنقل بين الإدارة والأدلة والتشغيل والضبط، الحالات النشطة، عدم وجود تمرير أفقي أو أخطاء تشغيل؛ حُذفت بيانات الاختبار بعدها.
 

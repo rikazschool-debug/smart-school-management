@@ -258,7 +258,7 @@ begin
     return c.id;
   end if;
   select * into c from pc_custodies where id=_id and org_id=_org for update;
-  if c.id is null then raise exception 'العهدة غير مو��ودة'; end if;
+  if c.id is null then raise exception 'العهدة غير موجودة'; end if;
   if c.status <> 'draft' then raise exception 'لا تُعدّل العهدة بعد تقديمها'; end if;
   if me not in (c.created_by, c.holder_id) then raise exception 'غير مصرح' using errcode='42501'; end if;
   if c.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;

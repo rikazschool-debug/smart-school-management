@@ -14,7 +14,7 @@ export type DraftResult =
   | { event: string; event_label: string; name: string; description: string; def: Any; ok: boolean; problem: string | null;
       summary: string; questions: string[]; template: { id: string; name: string } | null; similar: { id: string; name: string; status: string }[] };
 
-const FORBIDDEN = /(احذف|حذف|امسح|مسح السجلات|عدّل الرصيد|عدل الرصيد|غيّر الرصيد|اعتمد السداد|اعتماد السداد|امنح صلاحي|منح صلاحي|فعّل القاعدة|فعل القاعدة|فعّلها|اعتمد القاعدة|webhook|ويب هوك)/;
+const FORBIDDEN = /(احذف|حذف|امسح|مسح السجلات|عدّل الرصيد|عدل الرصيد|غيّر الرصيد|اعتمد السداد|اعتماد السداد|امن�� صلاحي|منح صلاحي|فعّل القاعدة|فعل القاعدة|فعّلها|اعتمد القاعدة|webhook|ويب هوك)/;
 
 async function gemini(key: string, system: string, user: string, fast = false): Promise<{ json?: Any; error?: string }> {
   // fast = the short source-picking step: same model, no thinking budget (a lighter model picked wrong sources in tests)
@@ -58,7 +58,7 @@ const GRAMMAR = `صيغة تعريف القاعدة (JSON) التي يقبلها
 - {"type":"stop"}
 - {"type":"report","key":"r1","title":"...","source":"<رمز الحدث نفسه إن كان ds.*>","fields":["<مفاتيح متغيرات>"],"share":[{"by":"role","role":"principal"}],"notify":true} (مع mode batch)
 - يمكن الإشارة لمتغيرات السجل داخل العنوان والنص بالشكل {{key}}.
-ق��اعد صارمة: استخدم فقط رموز المتغيرات والمستلمين والعوامل الواردة في القوائم. القناة "internal" فقط (لا واتساب ولا بريد). لا تخترع حقولًا. العنوان 2..120 حرفًا والنص حتى 500.
+قواعد صارمة: استخدم فقط رموز المتغيرات والمستلمين والعوامل الواردة في القوائم. القناة "internal" فقط (لا واتساب ولا بريد). لا تخترع حقولًا. العنوان 2..120 حرفًا والنص حتى 500.
 مثال صحيح لمتأخرات أكثر من 2000 مع إعادة تحقق بعد 3 أيام:
 {"schedule":{"type":"daily","at":"07:00","quiet":false},"params":{"year":"current","term":"all","fee_kind":"all","repeat":"once"},"when":{"var":"overdue","op":"gt","value":2000},"steps":[{"type":"notify","key":"claim","title":"مطالبة رسوم: {{student_name}}","body":"المتأخر {{overdue}} ريال — {{school_name}}","recipients":["guardian"],"channels":["internal"]},{"type":"wait","minutes":4320},{"type":"if","when":{"var":"overdue","op":"gt","value":2000},"then":[{"type":"escalate","title":"متأخرات قائمة: {{student_name}}","to":"principal"}],"else":[{"type":"stop"}]}]}`;
 

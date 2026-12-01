@@ -198,7 +198,7 @@ declare g sv4_programs; sch uuid; md text:=coalesce(_p->>'mode',''); u text:=nul
  select coalesce(array_agg(value::uuid),'{}') into needs from jsonb_array_elements_text(coalesce(_p->'need_ids','[]'));
  foreach x in array needs loop if not exists(select 1 from sv4_needs where id=x and school_id=sch and status in ('accepted','linked')) then raise exception 'الاحتياج المرتبط غير معتمد في الفرع'; end if; end loop;
  if _id is null then insert into sv4_programs(org_id,school_id,title,objectives,need_ids,audience,trainer_name,mode,location,meeting_url,created_by) values(school_org(sch),sch,trim(_p->>'title'),trim(_p->>'objectives'),needs,coalesce(trim(_p->>'audience'),''),trim(_p->>'trainer_name'),md,nullif(trim(_p->>'location'),''),u,auth.uid()) returning id into nid;
- else if g.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء وما كتبته باقٍ أمامك'; end if; if g.status in ('closed','cancelled') then raise exception 'البرنامج مغلق'; end if;
+ else if g.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء وما كتبته ��اق�� أمامك'; end if; if g.status in ('closed','cancelled') then raise exception 'البرنامج مغلق'; end if;
   update sv4_programs set title=trim(_p->>'title'),objectives=trim(_p->>'objectives'),need_ids=needs,audience=coalesce(trim(_p->>'audience'),''),trainer_name=trim(_p->>'trainer_name'),mode=md,location=nullif(trim(_p->>'location'),''),meeting_url=u,rev=rev+1,updated_at=now() where id=_id; nid:=_id; end if;
  update sv4_needs set status='linked',updated_at=now() where id=any(needs) and status='accepted';
  perform private._sv_ev(school_org(sch),sch,'sv4_program',nid,case when _id is null then 'create' else 'save' end,null); return nid; end $$;

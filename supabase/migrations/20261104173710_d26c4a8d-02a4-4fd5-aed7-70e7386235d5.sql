@@ -229,7 +229,7 @@ begin
     raise exception 'الحساب المختار ليس موظفًا في هذه المؤسسة'; end if;
   if uid is not null and exists(select 1 from hr_employees where org_id=_org and user_id=uid and id is distinct from _id) then raise exception 'هذا الحساب مرتبط بملف موظف آخر'; end if;
   if nid is not null and exists(select 1 from hr_employees where org_id=_org and national_id=nid and id is distinct from _id) then raise exception 'رقم الهوية مسجل لموظف آخر في المؤسسة'; end if;
-  if no is not null and exists(select 1 from hr_employees where org_id=_org and employee_no=no and id is distinct from _id) then raise exception 'الرقم الوظيفي مستخدم'; end if;
+  if no is not null and exists(select 1 from hr_employees where org_id=_org and employee_no=no and id is distinct from _id) then raise exception 'ال��قم الوظيفي مستخدم'; end if;
 
   if _id is null then
     if sch is null then raise exception 'اختر مدرسة التعيين الأول'; end if;

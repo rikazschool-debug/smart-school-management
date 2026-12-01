@@ -439,7 +439,7 @@ const ar: Record<string, string> = {
   "ws22.pc.custody.94": "أُلغيت",
   "ws22.pc.custody.95": "تسجيل مصروف",
   "ws22.pc.custody.96": "استثناء عهدة متأخرة: {overdue_exception}",
-  "ws22.pc.custody.97": "لا يمكنك البت ��يها (مقدّمها/مستلمها أو تتجاوز حدّك",
+  "ws22.pc.custody.97": "لا يمكنك البت فيها (مقدّمها/مستلمها أو تتجاوز حدّك",
   "ws22.pc.custody.98": "صُرف لك {amount} — أكّد استلامك للمبل��.",
   "ws22.pc.custody.99": "تأكيد استلام {amount}",
   "ws22.pc.custody.100": "تم تأكيد الاستلام",

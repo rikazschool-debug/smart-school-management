@@ -166,7 +166,7 @@ declare t support_tickets; mgr boolean; me boolean; to_s text; days int; d jsonb
     if not ((me and t.status in ('new','in_progress','waiting_requester','waiting_internal')) or mgr) then raise exception 'إجراء غير متاح'; end if;
     if mgr and not me and length(trim(coalesce(_reason,''))) < 3 then raise exception 'اذكر سبب الإلغاء'; end if;
     to_s := 'cancelled'; update support_tickets set status='cancelled', closed_at=now() where id=_ticket;
-  else raise exception 'إجراء غير معروف'; end if;
+  else raise exception 'إجراء غير م��روف'; end if;
   update support_tickets set rev=rev+1, updated_at=now() where id=_ticket;
   perform _support_event(_ticket, _action, t.status, case when to_s<>t.status then to_s end, d);
   select * into t from support_tickets where id=_ticket;

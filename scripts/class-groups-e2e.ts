@@ -12,7 +12,7 @@ const shim = (key: string) => (input: any, init: any = {}) => { const h = new He
 const admin = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } });
 const run = Date.now(), pw = "Cge-" + crypto.randomUUID();
 let pass = 0, fail = 0;
-const ok = (n: string, c: boolean, extra = "") => { c ? pass++ : fail++; console.log(`${c ? "✓" : "���"} ${n}${extra ? " — " + extra : ""}`); };
+const ok = (n: string, c: boolean, extra = "") => { c ? pass++ : fail++; console.log(`${c ? "✓" : "✗"} ${n}${extra ? " — " + extra : ""}`); };
 async function teardown() {
   const { data: list } = await admin.auth.admin.listUsers({ perPage: 1000 });
   const uids = (list?.users ?? []).filter((u) => u.email?.startsWith("cge-")).map((u) => u.id);

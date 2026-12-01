@@ -44,7 +44,7 @@ try {
 
   // HR creates file without login, then links it by hand
   const PR = (await hr.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "مديرة المدرسة", school_id: A, job_title: "مديرة" } })).data as string;
-  const link = await hr.c.rpc("hr_employee_save", { _org: org, _id: PR, _p: { full_name: "مديرة المدرسة", user_id: pr.id, job_title: "مديرة" } });
+  const link = await hr.c.rpc("hr_employee_save", { _org: org, _id: PR, _p: { full_name: "مديرة المدر��ة", user_id: pr.id, job_title: "مديرة" } });
   check("HR links file to principal account", !link.error, link.error);
   const row = (await admin.from("hr_employees").select("self_access, self_linked_by").eq("id", PR).single()).data!;
   check("link alone does not activate", row.self_access === false && row.self_linked_by === hr.id, row);

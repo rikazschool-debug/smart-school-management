@@ -358,7 +358,7 @@ end $$;
 create or replace function public.edit_message(_id uuid, _body text) returns void language plpgsql security definer set search_path=public as $$
 declare m record; win int; b text := btrim(coalesce(_body,'')); begin
   select * into m from messages where id=_id;
-  if m is null or m.sender_id<>auth.uid() or not can_read_conv_at(m.conversation_id, m.created_at) then raise exception 'لا يمكنك ت��دي�� هذه الرسالة'; end if;
+  if m is null or m.sender_id<>auth.uid() or not can_read_conv_at(m.conversation_id, m.created_at) then raise exception 'لا يمكنك تعديل هذه الرسالة'; end if;
   if m.deleted_at is not null then raise exception 'الرسالة محذوفة'; end if;
   if conv_send_block(m.conversation_id) is not null then raise exception '%', conv_send_block(m.conversation_id); end if;
   win := coalesce((select edit_window_minutes from comm_settings where school_id=m.school_id), 15);

@@ -61,7 +61,7 @@ begin
   ef := _hr_month(_p->>'effective_from');
   if length(btrim(coalesce(_p->>'reason',''))) < 3 then raise exception 'اكتب سبب ضبط السياسة أو مرجعها'; end if;
   if exists(select 1 from hr_pay_runs r where r.org_id=_org and r.month >= ef and r.status='approved') then raise exception 'يوجد مسير معتمد في شهر السريان أو بعده؛ لا يُغيّر المعتمد بصمت — اختر شهرًا لاحقًا'; end if;
-  if exists(select 1 from hr_pay_runs r where r.org_id=_org and r.month >= ef and r.status='finance_review') then raise exception 'يوجد مسير تحت المراجعة الم��لية متأثر؛ يُعاد للتعديل أولًا'; end if;
+  if exists(select 1 from hr_pay_runs r where r.org_id=_org and r.month >= ef and r.status='finance_review') then raise exception 'يوجد مسير تحت المراجعة المالية متأثر؛ يُعاد للتعديل أولًا'; end if;
   if st = 'set' then
     if _topic = 'proration' then
       if coalesce(x->>'method','') not in ('calendar','fixed') then raise exception 'حدد طريقة الاحتساب الجزئي'; end if;
@@ -205,7 +205,7 @@ begin
       fac := least(days, den)::numeric / den;
       notes := notes || jsonb_build_array('احتساب جزئي وفق سياسة معتمدة (الإصدار '||p_pro.version||'): '||least(days,den)||' من '||den||' يوم');
     elsif partial and p_pro.status = 'not_applicable' then
-      notes := notes || jsonb_build_array('شهر جزئي ('||days||' يوم): السياسة المعتمدة لا تطبق احتسابًا جزئيًا (الإصدار '||p_pro.version||')');
+      notes := notes || jsonb_build_array('شهر جزئي ('||days||' يوم): الس��اسة المعتمدة لا تطبق احتسابًا جزئيًا (الإصدار '||p_pro.version||')');
     end if;
     for l in select * from jsonb_array_elements(coalesce(v.data->'comp','[]')) loop
       if l->>'period' = 'monthly' then
