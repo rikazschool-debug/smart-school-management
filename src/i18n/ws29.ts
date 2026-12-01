@@ -145,7 +145,7 @@ const en: Dict = {
   "إلى": "To",
   "تصدير Excel": "Export Excel",
   "إجمالي المدة": "Total duration",
-  "متابعات مفتوحة / منجزة": "Open / completed follow-ups",
+  "متابعات مفتوحة / منجز��": "Open / completed follow-ups",
   "الاتصال ناجح ({n} موظف في الحساب)": "Connection successful ({n} agents in the account)",
   " — لم يُحفظ بعد": " — not saved yet",
   "فشل الاتصال": "Connection failed",

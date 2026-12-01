@@ -258,7 +258,7 @@ begin
   end if;
 
   select * into e from hr_employees where id=_id and org_id=_org for update;
-  if not found then raise exception 'غير موجود أو ��ير مصرح'; end if;
+  if not found then raise exception 'غير موجود أو غير مصرح'; end if;
   if not _hr_emp_ok(e.id,'edit') then raise exception 'غير مصرح بتعديل هذا الملف'; end if;
   if e.user_id = auth.uid() and not is_org_owner(_org) then raise exception 'لا يعدّل الموظف ملفه الوظيفي بنفسه'; end if;
   sens := _hr_emp_ok(e.id,'sensitive');

@@ -645,7 +645,7 @@ insert into au_variables(event_code,key,label,type,options,source) values
  ('evt.course.upcoming','school','المدرسة','uuid',null,'evt_items.school_id'),
  ('evt.registration.opened','hours_open','ساعات منذ الفتح','number',null,'evt_items.reg_opens'),
  ('evt.registration.opened','capacity','السعة','number',null,'evt_items.capacity'),
- ('evt.registration.opened','kind','الن��ع','status','{general,course,trip}','evt_items.kind'),
+ ('evt.registration.opened','kind','النوع','status','{general,course,trip}','evt_items.kind'),
  ('evt.registration.opened','school','المدرسة','uuid',null,'evt_items.school_id'),
  ('gifted.nomination','days_pending','أيام الانتظار','number',null,'gt_nominations.updated_at'),
  ('gifted.nomination','status','الحالة','status','{sent,review,needs_info}','gt_nominations.status'),

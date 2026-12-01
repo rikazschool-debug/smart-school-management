@@ -56,7 +56,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('people.student.placed','تسكين الطالب',array['principal'],'people_family','school','enrollments','trigger','فوري','sensitive','enrollment_id',null,'registered',null),
  ('people.student.transferred','انتقال الطالب',array['principal'],'people_family','school','enrollments','trigger','فوري','sensitive','enrollment_id',null,'registered',null),
  ('hr.contract.expiring','قرب انتهاء عقد موظف',array['hr_officer'],'hr_contracts','school','hr_contracts','existing_job','يومي','restricted','contract_id+expiry','hr_contract_alerts_tick','blocked','مغطى بوظيفة قائمة'),
- ('hr.document.expiring','قرب انتهاء وثيقة م��ظف',array['hr_officer'],'hr_documents','school','hr_documents','existing_job','يومي','restricted','document_id+expiry','hr_doc_alerts_tick','blocked','مغطى بوظيفة قائمة'),
+ ('hr.document.expiring','قرب انتهاء وثيقة موظف',array['hr_officer'],'hr_documents','school','hr_documents','existing_job','يومي','restricted','document_id+expiry','hr_doc_alerts_tick','blocked','مغطى بوظيفة قائمة'),
  ('hr.insurance.expiring','قرب انتهاء التأمين',array['hr_officer'],'hr_insurance','school','hr_*','existing_job','يومي','restricted','policy+expiry','hr_in_alerts_tick','blocked','مغطى بوظيفة قائمة'),
  ('hr.attendance.absent','غياب أو تأخر موظف',array['hr_officer','principal'],'hr_attendance','school','hr_att_days','trigger','عند إقفال اليوم','restricted','employee+day',null,'registered',null),
  ('hr.leave.requested','تقديم طلب إجازة',array['manager','hr_officer'],'hr_leave','school','hr_leave_requests','trigger','فوري','restricted','request_id','مسار الإجازات يُشعر المدير','registered',null),
@@ -131,7 +131,7 @@ update public.au_actions set service='_notify (notifications, unique user_id+ded
   risk='low', retry='5 محاولات بمهلة 2^n دقيقة ثم عزل', dedupe='rule:event:recipient', readiness='ready' where code='notify_internal';
 insert into public.au_actions(code,label,enabled,side_effects,service,required,optional,risk,needs_human,retry,dedupe,readiness,note) values
  ('create_followup_task','إنشاء مهمة متابعة',false,'adm_tasks row','adm_task_create','{assignee,title,due_in_days}','{priority}','medium',false,'محاولة واحدة','rule:entity','registered','المرحلة الرابعة'),
- ('reminder','إرسال تذكير',false,'notifications','_notify','{recipients,title}','{}','low',false,'كما الإشعار','rule:entity:day','registered','يُبنى على notify_internal مع نافذة تكرار'),
+ ('reminder','إرسال تذكير',false,'notifications','_notify','{recipients,title}','{}','low',false,'كم�� الإشعار','rule:entity:day','registered','يُبنى على notify_internal مع نافذة تكرار'),
  ('escalate','تصعيد للمسؤول الأعلى',false,'notifications','_notify + هيكل الأدوار','{level}','{}','medium',false,'كما الإشعار','rule:entity:level','registered',null),
  ('request_review','إنشاء طلب مراجعة أو اعتماد',false,'adm_requests row','adm_request_submit','{form,handler}','{}','medium',true,'محاولة واحدة','rule:entity','registered',null),
  ('report','إنشاء تقرير من مصدر معتمد',false,'none','RPCs تقارير قائمة','{report}','{}','low',false,null,'rule:period','registered',null),

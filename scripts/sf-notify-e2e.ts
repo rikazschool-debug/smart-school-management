@@ -32,7 +32,7 @@ const T2 = must(await owner.c.from("terms").insert({ school_id: S, year_id: Y, n
 const SECB = must(await owner.c.from("sections").insert({ school_id: S, grade_id: G, year_id: Y, term_id: T2, name: "أ2", capacity: 30 }).select("id").single(), "section t2")!.id;
 must(await admin.from("enrollments").insert({ school_id: S, student_id: P, section_id: SEC, year_id: Y, status: "ended" }), "enrollment t1");
 must(await admin.from("enrollments").insert({ school_id: S, student_id: P, section_id: SECB, year_id: Y, status: "active" }), "enrollment t2");
-const GU = must(await admin.from("guardians").insert({ school_id: S, full_name: "ولي أمر ت��ريبي", user_id: parent.id }).select("id").single(), "guardian")!.id;
+const GU = must(await admin.from("guardians").insert({ school_id: S, full_name: "ولي أمر تجريبي", user_id: parent.id }).select("id").single(), "guardian")!.id;
 must(await admin.from("student_guardians").insert({ school_id: S, student_id: P, guardian_id: GU, relationship: "father", verified: true, can_follow: true }), "link");
 
 const mine = async () => must(await parent.c.from("notifications").select("title,body,kind,dedupe_key").like("body", `%${run}%`).order("created_at"), "notifs") as any[];

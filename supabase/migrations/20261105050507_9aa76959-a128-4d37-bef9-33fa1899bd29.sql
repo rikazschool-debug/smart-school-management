@@ -273,7 +273,7 @@ end $$;
 create or replace function public.hr_letter_create(_org uuid, _employee uuid, _template uuid, _purpose text, _addressee text) returns uuid
 language plpgsql security definer set search_path=public as $$
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل ا��دخول'; end if;
   if not exists(select 1 from hr_employees where id=_employee and org_id=_org and status <> 'ended') or not _hr_l_ok(_employee,'create') then raise exception 'غير مصرح'; end if;
   if _hr_l_self(_employee) then raise exception 'اطلب خطابك من خدماتي الوظيفية'; end if;
   return _hr_l_new(_org, _employee, _template, _purpose, _addressee, null);
@@ -366,7 +366,7 @@ begin
   if l.status not in ('requested','approved','returned','issued') then raise exception 'لا يمكن الإلغاء في الحالة الحالية'; end if;
   update hr_letters set status='cancelled', rev=rev+1, cancelled_by=auth.uid(), cancelled_at=now(), cancel_reason=btrim(_reason) where id=_id;
   perform _hr_log(l.org_id,'letter',_id,'cancel',jsonb_build_object('status',l.status),null,_reason);
-  if l.status='issued' then perform _hr_l_notify(l,'employee','أُلغي خطاب صا��ر','hr-l-can:' || l.id); end if;
+  if l.status='issued' then perform _hr_l_notify(l,'employee','أُلغي خطاب صادر','hr-l-can:' || l.id); end if;
 end $$;
 
 create or replace function public.hr_letter_reissue(_id uuid, _reason text) returns uuid

@@ -26,7 +26,7 @@ async def main():
         check("1 principal menu has no «الموارد البشرية» but has own file", "الموارد البشرية" not in nav and await pr.get_by_role("link", name="ملفي الوظيفي").count() > 0, nav[:400])
         # employee before site set
         ectx, e = await login(br, "emp", "/app/my-employment?tab=attendance", 390, 844, geo=IN)
-        await e.get_by_role("button", name="تسجيل ب��مة الآن").click(); await e.wait_for_timeout(3000)
+        await e.get_by_role("button", name="تسجيل بصمة الآن").click(); await e.wait_for_timeout(3000)
         check("2 no school site → clear reason + retry", "لم يُضبط موقع المدرسة" in await e.get_by_role("alert").inner_text() and await e.get_by_role("button", name="إعادة المحاولة").count() == 1)
         # owner sets the site
         _, o = await login(br, "owner", "/app/hr/attendance?tab=shifts")

@@ -19,7 +19,7 @@ begin
   if not is_org_owner(_org) then raise exception 'محددات الدراسة من صلاحية مالك المجموعة فقط'; end if;
   if coalesce(trim(_name), '') = '' then raise exception 'اكتب اسم العام الدراسي'; end if;
   if _start is null or _end is null or _end <= _start then raise exception 'حدد تواريخ العام الصحيحة'; end if;
-  if jsonb_typeof(coalesce(_terms, '[]'::jsonb)) <> 'array' then raise exception 'قائمة الفصول ��ير صالحة'; end if;
+  if jsonb_typeof(coalesce(_terms, '[]'::jsonb)) <> 'array' then raise exception 'قائمة الفصول غير صالحة'; end if;
   select coalesce(array_agg(trim(x->>'name')), '{}') into names from jsonb_array_elements(coalesce(_terms, '[]'::jsonb)) x;
   if exists(select 1 from unnest(names) v where v = '') then raise exception 'اكتب اسم كل فصل دراسي'; end if;
   if (select count(distinct v) from unnest(names) v) <> cardinality(names) then raise exception 'أسماء الفصول مكررة'; end if;

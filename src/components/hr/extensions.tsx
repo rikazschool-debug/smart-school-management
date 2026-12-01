@@ -19,7 +19,7 @@ export type Ext = {
   insurance: Caps; insurance_schools: { id: string; name: string }[];
   performance: Caps;
 };
-export const EXT_L: Record<string, string> = { recruit: "التوظيف", performance: "الأداء الوظيفي", insurance: "التأمين الطبي", housing: "السكن" };
+export const EXT_L: Record<string, string> = { recruit: "التوظيف", performance: "الأداء الوظيفي", insurance: "التأمين الطبي", housing: "السك��" };
 export type Person = { id: string; name: string; employee_no: string; job_title: string | null };
 
 export function useExt(org: string | null) {

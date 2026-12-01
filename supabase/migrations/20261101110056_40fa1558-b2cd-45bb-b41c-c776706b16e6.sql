@@ -260,7 +260,7 @@ begin
   if c.status <> 'active' then return info || jsonb_build_object('result','rejected','message','البطاقة ملغاة — راجع شؤون الطلاب'); end if;
   if s.status <> 'active' then return info || jsonb_build_object('result','rejected','message','الطالب غير نشط'); end if;
   p := public.attendance_policy(_school, d);
-  if p.id is null then return info || jsonb_build_object('result','rejected','message','لم تُعتمد سياسة الحضور لهذه المدرسة بعد'); end if;
+  if p.id is null then return info || jsonb_build_object('result','rejected','message','لم تُعتمد سياسة الحضو�� لهذه المدرسة بعد'); end if;
   if not public.att_is_school_day(p, d) then return info || jsonb_build_object('result','rejected','message','اليوم ليس يوم دراسة'); end if;
   if lt < p.arrival_open then return info || jsonb_build_object('result','rejected','message','لم يبدأ وقت استقبال الطلاب'); end if;
   select * into day from attendance_days where student_id=s.id and date=d for update;

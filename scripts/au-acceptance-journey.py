@@ -19,7 +19,7 @@ if not K.startswith("sb_"): H["Authorization"] = "Bearer " + K
 def rule(rid): return requests.get(os.environ["SUPABASE_URL"] + f"/rest/v1/au_rules?id=eq.{rid}&select=name,active,approved_version,stage", headers=H).json()[0]
 results = []
 async def designer_cycle(p, tag):
-    await expect(p.get_by_role("button", name="تحقق ومحاكاة")).to_be_visible(timeout=30_000)
+    await expect(p.get_by_role("button", name="تحقق ومحاك��ة")).to_be_visible(timeout=30_000)
     rid = re.search(r"rule=([0-9a-f-]{36})", p.url).group(1)
     name = p.get_by_label("اسم القاعدة") if await p.get_by_label("اسم القاعدة").count() else None
     if name is None:

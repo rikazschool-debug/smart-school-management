@@ -4,7 +4,7 @@ do $$ declare d text; begin
   d := replace(d, $q$'actions',jsonb_build_array('view','draft','approve','comp_view','comp_edit','export'),$q$, $q$'actions',jsonb_build_array('view','draft','approve','comp_view','comp_edit','export','settings'),$q$);
   d := replace(d, $q$'export','تصدير العقود'),'sensitive',true),$q$, $q$'export','تصدير العقود','settings','إعدادات تنبيه العقود'),'sensitive',true),
       jsonb_build_object('key','hr_documents','label','مستندات الموظفين','parent','hr','actions',jsonb_build_array('view','sensitive','upload','review','download','export','settings'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض قائمة المستندات','sensitive','المستندات السرية','upload','رفع المستندات','review','مر��جع�� المستندات وقبولها أو رفضها','download','فتح الملفات وتنزيلها','export','تصدير التقارير','settings','إدارة أنواع المستندات ومتطلباتها'),'sensitive',true),$q$);
+        'labels',jsonb_build_object('view','عرض قائمة المستندات','sensitive','المستندات السرية','upload','رفع المستندات','review','مراجعة المستندات وقبولها أو رفضها','download','فتح الملفات وتنزيلها','export','تصدير التقارير','settings','إدارة أنواع المستندات ومتطلباتها'),'sensitive',true),$q$);
   if d not like '%hr_documents%' or d not like '%إعدادات تنبيه العقود%' then raise exception 'catalog patch failed'; end if;
   execute d;
   d := pg_get_functiondef('public._perm_valid(text,text,text)'::regprocedure);
@@ -263,7 +263,7 @@ begin
   if t.needs_expiry and nullif(_p->>'expires_on','') is null then raise exception 'تاريخ الانتهاء مطلوب لهذا النوع'; end if;
   if nullif(_p->>'issued_on','') is not null and nullif(_p->>'expires_on','') is not null and (_p->>'expires_on')::date < (_p->>'issued_on')::date then raise exception 'تاريخ الانتهاء قبل تاريخ الإصدار'; end if;
   cid := nullif(_p->>'contract_id','')::uuid;
-  if cid is not null and not exists(select 1 from hr_contracts where id=cid and employee_id=e.id) then raise exception 'العقد لا يخص هذا الموظف'; end if;
+  if cid is not null and not exists(select 1 from hr_contracts where id=cid and employee_id=e.id) then raise exception 'العقد لا يخص هذ�� الموظف'; end if;
   sch := _hr_emp_school(e.id);
   select * into pol from _file_policy(sch);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;

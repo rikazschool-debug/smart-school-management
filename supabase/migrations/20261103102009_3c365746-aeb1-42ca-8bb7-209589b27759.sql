@@ -338,7 +338,7 @@ begin
     values (c.org_id, _id, 'disburse', c.amount, _pc_ref(c.org_id, 'move', 'MV'), _method, nullif(btrim(coalesce(_external_ref,'')),''), _file, _doc_date, nullif(btrim(coalesce(_note,'')),''), me, _key) returning id into mid;
   update pc_custodies set status='disbursed', rev=rev+1, updated_at=now() where id=_id;
   perform _pc_log(c.org_id, 'custody', _id, 'disburse', jsonb_build_object('status', c.status), jsonb_build_object('status','disbursed','move',mid,'amount',c.amount,'method',_method), _note);
-  perform _pc_notify(c.holder_id, c.school_id, 'صُرفت عهدتك — أكّد الاستلام', c.ref || ' — ' || c.amount || ' ريال', 'pc-c-paid:' || mid);
+  perform _pc_notify(c.holder_id, c.school_id, 'صُرفت عهدتك — أكّد ا��استلام', c.ref || ' — ' || c.amount || ' ريال', 'pc-c-paid:' || mid);
   return mid;
 end $$;
 
@@ -450,7 +450,7 @@ begin
   st := _pc_settings(e.org_id);
   select count(*) into nfiles from files where source_type='pc' and category='expense' and source_id=_id;
   if _action = 'submit' then
-    if e.status not in ('draft','returned') then raise exception 'المصروف ليس م��ودة'; end if;
+    if e.status not in ('draft','returned') then raise exception 'المصروف ليس مسودة'; end if;
     if e.created_by <> me then raise exception 'غير مصرح' using errcode='42501'; end if;
     if c.id is not null and c.status not in ('disbursed','settling') then raise exception 'العهدة لم تعد مفتوحة للمصروفات'; end if;
     if nfiles = 0 and st.require_attachment and length(coalesce(e.no_attachment_reason,'')) < 5 then raise exception 'المرفق مطلوب للتقديم، أو اكتب سبب الاستثناء'; end if;
