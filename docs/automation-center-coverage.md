@@ -68,7 +68,7 @@
 | hr | التدريب والتطوير (`hr_training_info`) | school | مستثنى | — | غير مبني بعد |
 | operations | صيانة الباصات (`maint_bus`) | school | بانتظار الربط | `mt.bus.docs_expiring` `mt.bus.request` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | operations | صيانة المدارس (`maint_school`) | school | بانتظار الربط | `mt.request.late` `mt.request.created` `mt.request.status` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
-| operations | النقل المدرسي (المسارات والتوزيع والتتبع) (`transport_info`) | school | مستثنى | — | التتبع مؤجل حسب النطاق |
+| operations | النقل المدرسي (المسارات والتوزيع والتتبع) (`transport_info`) | school | مستثنى | — | التتبع مؤجل ح��ب النطاق |
 | schedule_workspace | توفر المعلمين (`schedule_availability`) | school | مستثنى | — | إعداد ثابت |
 | schedule_workspace | اليوم الدراسي والحصص والفسح (`schedule_day`) | school | مستثنى | — | إعداد ثابت |
 | schedule_workspace | المسودات والتوليد والنشر (`schedule_drafts`) | school | بانتظار الربط | `tt.timetable.published` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
@@ -97,7 +97,7 @@
 | school_admin | الوسوم وبطاقات الأشخاص والملاحظات (`people`) | school | مستثنى | — | وسوم وملاحظات شخصية حساسة |
 | school_admin | أولياء الأمور والطلاب (`people_family`) | school | مرتبط | `people.student.created` `people.student.placed` `people.student.transferred` |  |
 | school_admin | هويات الدخول (المعلمون والموظفون) (`people_identity`) | school | مستثنى | — | هويات الدخول حساسة؛ لا أتمتة |
-| school_admin | الكادر التعليمي والإداري (`people_staff`) | school | مستثنى | — | يغ��يه حدث الموظفين في الموارد البشرية |
+| school_admin | الكادر التعليمي والإداري (`people_staff`) | school | مستثنى | — | يغطيه حدث الموظفين في الموارد البشرية |
 | school_admin | الخطط العلاجية (`remedial_plans`) | school | مرتبط | `edu.remedial.late` |  |
 | school_admin | النتائج (`results_info`) | school | مستثنى | ��� | أرشيف للقراءة فقط |
 | school_admin | الخريطة المدرسية (`school_map`) | school | مستثنى | — | بيانات مرجعية |

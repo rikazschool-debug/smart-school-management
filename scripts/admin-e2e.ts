@@ -51,7 +51,7 @@ try {
   // ---- requests ----
   const sx = await st.c.rpc("adm_save_request", { _id: null, _form: f1, _answers: {}, _rev: null });
   check("R1 student cannot file staff form", !!sx.error);
-  const rq = (await t1.c.rpc("adm_save_request", { _id: null, _form: f1, _answers: { f1: "رحلة علم��ة" }, _rev: null })).data as any;
+  const rq = (await t1.c.rpc("adm_save_request", { _id: null, _form: f1, _answers: { f1: "رحلة علمية" }, _rev: null })).data as any;
   const miss = await t1.c.rpc("adm_submit_request", { _id: rq.id, _rev: rq.rev });
   check("R2 submit blocked when required field missing", !!miss.error && /مطلوب/.test(miss.error.message), miss.error);
   const badChoice = await t1.c.rpc("adm_save_request", { _id: rq.id, _form: null, _answers: { f1: "رحلة", f2: "2026-12-01", f3: "سياسي" }, _rev: rq.rev });

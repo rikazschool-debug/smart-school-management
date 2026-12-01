@@ -30,7 +30,7 @@ async def main():
         check("result: 1 ok", "نجح 1" in rep, rep[:200])
         after = await teacher_view(br, "off")
         print("TEACHER OFF:", after[:300].replace("\n"," | "))
-        check("suspended teacher signs in and sees 'access paused', no create-organization form", "وصولك م��قوف" in after and "تسجيل المؤسسة" not in after, after[:300])
+        check("suspended teacher signs in and sees 'access paused', no create-organization form", "وصولك موقوف" in after and "تسجيل المؤسسة" not in after, after[:300])
         txt2, rep2, _ = await run_owner(br, "org_login_on", "اختبار إعادة")
         check("restore confirmation explains it reopens only org-level stops", "التعليق الخاص بمدرسة يبقى" in txt2, txt2)
         back = await teacher_view(br, "on")

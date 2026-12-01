@@ -72,7 +72,7 @@ begin
   update cv_visits set status=case when _approve then 'approved' else 'returned' end, return_reason=case when _approve then null else _reason end,
     decided_by=auth.uid(), decided_at=now(), updated_at=now() where id=_id;
   insert into cv_events(visit_id,actor,action,details) values(_id,auth.uid(), case when _approve then 'approve' else 'return' end, jsonb_build_object('reason',_reason));
-  perform _notify(v.evaluator_id, v.school_id, 'visit', case when _approve then 'اعتُمدت الزيارة الصفية' else 'أعيدت ال��يارة الصفية للتعديل' end, _reason, '/app/visits?id='||_id, 'cv-dec-'||_id||'-'||extract(epoch from now())::bigint);
+  perform _notify(v.evaluator_id, v.school_id, 'visit', case when _approve then 'اعتُمدت الزيارة الصفية' else 'أعيدت الزيارة الصفية للتعديل' end, _reason, '/app/visits?id='||_id, 'cv-dec-'||_id||'-'||extract(epoch from now())::bigint);
 end $$;
 
 create or replace function public.cv_list(_school uuid) returns jsonb language sql stable security definer set search_path=public as $$

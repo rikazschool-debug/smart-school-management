@@ -24,7 +24,7 @@ describe("read-only Sanad inspection", () => {
     expect(JSON.stringify(r)).not.toContain("sensitive-value");
   });
   it("does not recommend automatic retries after unknown delivery", () => {
-    expect(failureAdvice("network:unknown")).toContain("لا تُعد المحاولة تلقائيًا");
+    expect(failureAdvice("network:unknown")).toContain("لا تُعد المحاولة ��لقائيًا");
   });
   it("does not invent a recipient fallback or force a false condition", () => {
     expect(failureAdvice("no_recipient:group1")).toContain("لا يُختار شخص عشوائي");

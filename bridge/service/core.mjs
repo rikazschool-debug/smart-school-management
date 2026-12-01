@@ -7,7 +7,7 @@ import {migrateIngress,approveSiteSources,configureDeviceIngress,ingressStatus,a
 import {RECEIVER_SOCKET} from './delivery-policy.mjs';
 export {Refusal,equal,sha,checkPassword,sourceAllowed};
 export const VERSION='rikaz-adms-2.5.0',CONTRACT='1';
-export const REQUESTED_SITES=['الضاحية الأهلية للبنات','الضاحية الأهل��ة للبنين','قناديل الشرق','أجيال المعالي','مكتب الإدارة المالية','مكتب البواخر'];
+export const REQUESTED_SITES=['الضاحية الأهلية للبنات','الضاحية الأهلية للبنين','قناديل الشرق','أجيال المعالي','مكتب الإدارة المالية','مكتب البواخر'];
 const uuid=()=>crypto.randomUUID(),iso=n=>new Date(n).toISOString();
 export function requireValue(ok,code,status=422){if(!ok)throw new Refusal(status,code);}
 export function id(value){requireValue(typeof value==='string'&&/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(value),'invalid_id');return value;}
@@ -57,7 +57,7 @@ export class Store extends LegacyStore{
  recordIngressAttempt(deviceId,peer,transport,error=null){return recordIngressAttempt(this,deviceId,peer,transport,error);}
  importLegacy(){
   const now=Date.now(),orgs=new Set([...this.db.prepare('SELECT org_id FROM sites').all(),...this.db.prepare('SELECT org_id FROM devices').all()].map(x=>x.org_id));
-  for(const org of orgs)this.db.prepare('INSERT INTO bridge_orgs(id,name,created_at,updated_at)VALUES(?,?,?,?)').run(org,'مؤسسة مستوردة — تحتاج م��اجعة',now,now);
+  for(const org of orgs)this.db.prepare('INSERT INTO bridge_orgs(id,name,created_at,updated_at)VALUES(?,?,?,?)').run(org,'مؤسسة مستوردة — تحتاج مراجعة',now,now);
   for(const s of this.db.prepare('SELECT * FROM sites').all())this.db.prepare("INSERT INTO bridge_sites(id,org_id,name,mode,local_lock,active,timezone,created_at,updated_at)VALUES(?,?,?,'local',?,1,'Asia/Riyadh',?,?)").run(s.id,s.org_id,s.name,Number(boats(s.name)),now,now);
   for(const d of this.db.prepare('SELECT * FROM devices').all()){
    const site=this.db.prepare('SELECT id FROM bridge_sites WHERE id=? AND org_id=?').get(d.school_id,d.org_id)?.id||null;

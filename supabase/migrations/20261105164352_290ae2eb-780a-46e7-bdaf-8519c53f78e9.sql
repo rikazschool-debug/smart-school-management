@@ -269,7 +269,7 @@ create or replace function public._hr_in_status(m hr_in_members) returns text la
 create or replace function public.hr_in_company_save(_org uuid, _id uuid, _p jsonb) returns uuid language plpgsql security definer set search_path=public as $$
 declare nid uuid;
 begin
-  if not _hr_in_org(_org,'manage') then raise exception 'إدارة شركات التأمين تحتاج ص��احية على مستوى المؤسسة'; end if;
+  if not _hr_in_org(_org,'manage') then raise exception 'إدارة شركات التأمين تحتاج صلاحية على مستوى المؤسسة'; end if;
   if length(btrim(coalesce(_p->>'name',''))) < 2 then raise exception 'اكتب اسم الشركة'; end if;
   if _id is null then insert into hr_in_companies(org_id,name,contact,notes) values(_org,btrim(_p->>'name'),nullif(btrim(coalesce(_p->>'contact','')),''),nullif(btrim(coalesce(_p->>'notes','')),'')) returning id into nid;
   else update hr_in_companies set name=btrim(_p->>'name'), contact=nullif(btrim(coalesce(_p->>'contact','')),''), notes=nullif(btrim(coalesce(_p->>'notes','')),''), active=coalesce((_p->>'active')::boolean,active) where id=_id and org_id=_org returning id into nid;

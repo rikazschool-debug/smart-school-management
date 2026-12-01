@@ -368,7 +368,7 @@ try {
   check("no exceptions on a locked period", !!lockedEx.error);
 
   // ---- alternative review path: department without an active head ----
-  const depArt = await ins(owner.c, A, "departments", { name: "الفنون" });
+  const depArt = await ins(owner.c, A, "departments", { name: "��لفنون" });
   const art = await ins(owner.c, A, "subjects", { name: "فنية", department_id: depArt.id });
   const cArt = await ins(owner.c, A, "courses", { year_id: year.id, term_id: term.id, subject_id: art.id, section_id: secA.id });
   const asgArt = await ins(owner.c, A, "teacher_assignments", { course_id: cArt.id, teacher_id: tRow.id, start_date: day(-30) });
