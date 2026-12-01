@@ -1,7 +1,7 @@
 import { useCallback, useSyncExternalStore } from "react";
 
 // أساس المظهر للويب: افتراضي فاتح، «داكن» يفعّل صنف .dark على <html> فتسري رموز CSS الداكنة
-// الموجودة في styles.css (.dark و .dark .school-workspace). نفس فكرة theme في تطبيق الجوال.
+// الموجودة في styles.css (.dark و .dark .school-workspace). نفس ��كرة theme في تطبيق الجوال.
 export type Theme = "light" | "dark";
 export const DEFAULT_THEME: Theme = "light";
 const KEY = "rikaz.theme";

@@ -357,7 +357,7 @@ declare v gv_visits; side text; mgr boolean; rec boolean; d date; t time; why te
   elsif _action = 'arrive' then
     if not rec or v.status <> 'confirmed' or v.slot_date <> nowl::date then raise exception 'تسجيل الوصول لزيارات اليوم المؤكدة فقط'; end if;
     update gv_visits set status='arrived', arrived_at=now(), rev=rev+1, updated_at=now() where id=v.id returning * into v;
-    tell_school := false; title := 'وصل ولي الأمر لل��يارة';
+    tell_school := false; title := 'وصل ولي الأمر للزيارة';
   elsif _action = 'no_show' then
     if not rec or v.status <> 'confirmed' or v.slot_date <> nowl::date then raise exception 'لزيارات اليوم المؤكدة فقط'; end if;
     if nowl < (v.slot_date + v.slot_time) then raise exception 'لم يحن موعد الزيارة بعد'; end if;

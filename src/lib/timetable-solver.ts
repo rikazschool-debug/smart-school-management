@@ -230,7 +230,7 @@ export function solve(input: TTInput, opt: SolveOptions): SolveResult {
   const status: SolveResult["status"] = complete ? "done" : proven ? (out.length ? "partial" : "infeasible") : timedOut ? "timeout" : "partial";
   const note = status === "done" ? "اكتمل التوزيع وفق كل القيود الإلزامية."
     : status === "timeout" ? "انتهى وقت البحث؛ هذا لا يعني استحالة الحل. يمكن إعادة التوليد."
-    : proven ? "بعض الحصص لا موضع لها وفق القيود الإلزامية؛ الأسباب أ��ناه. النتيجة جزئية ولا تخالف أي قيد إلزامي."
+    : proven ? "بعض الحصص لا موضع لها وفق القيود الإلزامية؛ الأسباب أدناه. النتيجة جزئية ولا تخالف أي قيد إلزامي."
     : "تعذر إكمال التوزيع ضمن حدود البحث؛ النتيجة جزئية ولا تخالف أي قيد إلزامي.";
   return { status, slots: out, kept, perCourse, teacherLoads, softMisses: [...new Set(softMisses)], nodes: iter, ms: Date.now() - t0, note };
 }

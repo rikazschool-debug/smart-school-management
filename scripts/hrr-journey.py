@@ -15,7 +15,7 @@ async def login(br, who, w=1280, h=1800):
 async def dialog(p, text=None):
     d = p.get_by_role("alertdialog")
     if text is not None: await d.locator("textarea, input").first.fill(text)
-    await d.get_by_role("button").filter(has_text="تأكي��").or_(d.get_by_role("button").filter(has_text="موافق")).first.click(); await p.wait_for_timeout(2500)
+    await d.get_by_role("button").filter(has_text="تأكيد").or_(d.get_by_role("button").filter(has_text="موافق")).first.click(); await p.wait_for_timeout(2500)
 async def main():
     async with async_playwright() as pw:
         br = await pw.chromium.launch(headless=True)

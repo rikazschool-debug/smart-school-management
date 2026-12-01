@@ -16,7 +16,7 @@ async def main():
         errs = []; p.on("pageerror", lambda e: errs.append(str(e)))
         await sign_in(p, B, F["pr"], F["pw"], "/app/auto-reports"); await p.wait_for_timeout(7000)
         await p.screenshot(path=f"{D}/1_list.png")
-        check("principal sees the shared report in the list", await p.get_by_text("��قرير الحضور الأسبوعي").count() > 0, (await p.locator("main").inner_text())[:300])
+        check("principal sees the shared report in the list", await p.get_by_text("تقرير الحضور الأسبوعي").count() > 0, (await p.locator("main").inner_text())[:300])
         await p.get_by_text("تقرير الحضور الأسبوعي").first.click(); await p.wait_for_timeout(4000)
         t = await p.locator("main").inner_text()
         check("report view shows columns, totals and rows", "حاضر" in t and "نسبة الغياب" in t and t.count("\n") > 10, t[:400])

@@ -75,7 +75,7 @@ begin
     insert into ev_forms(org_id,kind,role_key,version,title,items,status,published_at) values(_org,'guardian','',1,'تقييم ولي الأمر للمعلم', jsonb_build_array(
       jsonb_build_object('code','g1','text','التواصل والرد','desc','مدى رضاك عن تواصل المعلم معك واستجابته لاستفساراتك','na',true),
       jsonb_build_object('code','g2','text','وضوح الملاحظات والتصحيح','desc','تقييمك لمتابعة المعلم لواجبات واختبارات ابنك وتقديم ملاحظات مفيدة','na',true),
-      jsonb_build_object('code','g3','text','تشجيع الطالب وتحفيزه','desc','مدى قدرة المعلم على تحفيز ابنك وحبه للمادة الدراسية','na',true),
+      jsonb_build_object('code','g3','text','تشجيع الطالب وتحفيزه','desc','مدى قدرة المعلم على تحفيز ابنك وحبه لل��ادة الدراسية','na',true),
       jsonb_build_object('code','g4','text','حجم الواجبات والمهام','desc','مدى ملاءمة حجم الواجبات المنزلية والمهام التي يطلبها المعلم بدون إرهاق للطالب','na',true),
       jsonb_build_object('code','g5','text','الرضا العام عن تطور الطالب','desc','تقييمك الإجمالي للأثر الإيجابي للمعلم على مستوى ابنك الدراسي وسلوكه','na',true),
       jsonb_build_object('code','g6','text','وضوح الشرح','desc','مدى وضوح شرح المعلم للمادة كما ينعكس على فهم ابنك وقدرته على أداء مهامه','na',true),
