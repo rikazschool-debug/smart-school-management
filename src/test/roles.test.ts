@@ -194,7 +194,7 @@ describe("events menu", () => {
 describe("staff directory", () => {
   it("only the principal (and owner) get the unified teaching+administrative directory", () => {
     expect(ALL.filter((r) => seesStaffDirectory(r)).sort()).toEqual(["org_owner", "principal"]);
-    expect(teachersLabel("principal")).toBe("��لكادر التعليمي والإداري");
+    expect(teachersLabel("principal")).toBe("الكادر التعليمي والإداري");
   });
   it("uses the unified menu label without granting the unified HR directory", () => {
     for (const role of ALL) {

@@ -30,7 +30,7 @@ try {
   const yr = async (n: string) => (await admin.from("academic_years").select("id").eq("school_id", A).eq("name", n).single()).data!.id;
   const Y1 = await yr("OG-2026"), Y2 = await yr("OG-2027");
   const term = async (y: string) => (await admin.from("terms").select("id").eq("year_id", y).limit(1).single()).data!.id;
-  const st = (await owner.c.from("stages").insert({ school_id: A, name: "المت��سطة" }).select("id").single()).data!.id;
+  const st = (await owner.c.from("stages").insert({ school_id: A, name: "المتوسطة" }).select("id").single()).data!.id;
   const g1 = (await owner.c.from("grades").insert({ school_id: A, stage_id: st, name: "أول", sort_order: 1 }).select("id").single()).data!.id;
   const g2 = (await owner.c.from("grades").insert({ school_id: A, stage_id: st, name: "ثاني", sort_order: 2 }).select("id").single()).data!.id;
   const unconfigured = await owner.c.from("sections").insert({ school_id: A, year_id: Y1, term_id: await term(Y1), grade_id: g1, name: "غير مهيأة", capacity: 30 });

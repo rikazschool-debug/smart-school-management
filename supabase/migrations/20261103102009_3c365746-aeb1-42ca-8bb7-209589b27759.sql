@@ -420,7 +420,7 @@ begin
     if e.id is null or e.created_by <> me then raise exception 'غير مصرح' using errcode='42501'; end if;
     if e.status not in ('draft','returned') then raise exception 'لا يُعدّل المصروف بعد تقديمه؛ التصحيح بحركة مرتبطة'; end if;
     if e.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
-    if e.custody_id is distinct from v_custody or e.corrects_id is distinct from v_corr then raise exception 'لا يُغيّر ارتباط المصروف بعد إنشائه'; end if;
+    if e.custody_id is distinct from v_custody or e.corrects_id is distinct from v_corr then raise exception 'لا يُغيّر ارتباط المصروف بع�� إنشائه'; end if;
     amt := e.total;
     update pc_expenses set benefit_school_id=v_ben, description=btrim(_d->>'description'), supplier=btrim(_d->>'supplier'), invoice_no=v_inv, invoice_date=v_id, purchase_date=v_pd,
         category_id=v_cat, tax_invoice=v_tax, vat_inclusive=v_incl, vat_rate=st.vat_rate, net=tn, vat=tv, total=tt, notes=nullif(btrim(coalesce(_d->>'notes','')),''),

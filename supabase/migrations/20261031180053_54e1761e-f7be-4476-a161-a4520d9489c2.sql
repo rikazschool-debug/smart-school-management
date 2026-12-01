@@ -335,7 +335,7 @@ end $$;
 create or replace function public.end_assignment(_id uuid) returns void language plpgsql security definer set search_path=public as $$
 declare a record; begin
   select * into a from teacher_assignments where id=_id;
-  if a is null or not can_manage_school(a.school_id) then raise exception 'غير مصرح'; end if;
+  if a is null or not can_manage_school(a.school_id) then raise exception 'غ��ر مصرح'; end if;
   update teacher_assignments set status='ended', end_date=coalesce(end_date,current_date) where id=_id;
 end $$;
 

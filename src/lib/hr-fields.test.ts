@@ -12,7 +12,7 @@ describe("employee data rules", () => {
     expect(profilePayload({ id_type: "resident", iqama_profession: profession }, false).p).not.toHaveProperty("iqama_profession");
   });
   it("template columns follow the «إضافة موظف» sections in order", () => {
-    expect(TEMPLATE_SECTIONS.map((x) => x.label)).toEqual(["البيانات الشخصية", "الهوية والوثائق", "البيانات الوظيفية", "المؤهلات", "بيانات التواصل", "البيانات البنكية والدفع"]);
+    expect(TEMPLATE_SECTIONS.map((x) => x.label)).toEqual(["البيانات ال��خصية", "الهوية والوثائق", "البيانات الوظيفية", "المؤهلات", "بيانات التواصل", "البيانات البنكية والدفع"]);
     expect(TEMPLATE_HEAD[0]).toBe("#");
     expect(TEMPLATE_HEAD[1]).toBe("اسم الموظف");
     expect(TEMPLATE_HEAD.length).toBe(43);

@@ -3,7 +3,7 @@ create or replace function public.support_get(_ticket uuid) returns jsonb
 language plpgsql stable security definer set search_path=public as $$
 declare t support_tickets; mgr boolean; h boolean; begin
   select * into t from support_tickets where id=_ticket;
-  if t.id is null or not support_can_read(_ticket) then raise exception 'غير مصر��'; end if;
+  if t.id is null or not support_can_read(_ticket) then raise exception 'غير مصرح'; end if;
   mgr := support_manager(t); h := support_handler(t);
   return jsonb_build_object(
     'ticket', to_jsonb(t) - 'client_key' - 'linked_ticket' - 'response_alerted_at' - 'resolve_alerted_at' || jsonb_build_object(

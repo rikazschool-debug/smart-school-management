@@ -110,7 +110,7 @@ declare m sv5_measures; sch uuid; g grades; secs uuid[]; crs courses; tid uuid; 
  if not private._sv5_scope(sch,sub,crs.id,tid) then raise exception 'لا تملك نطاقًا ساريًا لهذه المادة في الفرع'; end if;
  if coalesce(_p->>'kind','') not in ('school','diagnostic','formative','final','nafes','qudrat','tahsili') then raise exception 'اختر نوع المقياس'; end if;
  scale:=nullif(_p->>'scale_max','')::numeric; if scale is null or scale<=0 or scale>1000 then raise exception 'حدد الدرجة العظمى لسلم القياس (أكبر من صفر)'; end if;
- if length(trim(coalesce(_p->>'title','')))<3 or length(trim(coalesce(_p->>'source_note','')))<3 or length(trim(coalesce(_p->>'period_label','')))<2 or nullif(_p->>'measured_on','') is null then raise exception 'أكمل العنوان ومصدر البيانات وال��ترة وتاريخ القياس'; end if;
+ if length(trim(coalesce(_p->>'title','')))<3 or length(trim(coalesce(_p->>'source_note','')))<3 or length(trim(coalesce(_p->>'period_label','')))<2 or nullif(_p->>'measured_on','') is null then raise exception 'أكمل العنوان ومصدر البيانات والفترة وتاريخ القياس'; end if;
  if _id is not null and scale<>m.scale_max and exists(select 1 from sv5_results where measure_id=m.id) then raise exception 'لا يتغير سلم الدرجات بعد إدخال نتائج'; end if;
  if _id is null then
   insert into sv5_measures(org_id,school_id,origin,kind,title,source_note,measured_on,year_id,term_id,period_label,stage_id,grade_id,section_ids,subject_id,course_id,teacher_id,scale_max,scale_note,created_by)
