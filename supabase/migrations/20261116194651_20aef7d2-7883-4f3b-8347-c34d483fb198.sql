@@ -172,7 +172,7 @@ END $$;
 
 CREATE OR REPLACE FUNCTION public.gt_students(_school uuid) RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=public AS $$
 BEGIN
- IF NOT private._gt_viewer(_school) THEN RAISE EXCEPTION 'غ��ر مصرح' USING ERRCODE='42501'; END IF;
+ IF NOT private._gt_viewer(_school) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
  RETURN (SELECT coalesce(jsonb_agg(x ORDER BY x->>'name'),'[]') FROM (SELECT jsonb_build_object('id',s.id,'name',s.full_name,'csmart',s.csmart_no,'grade',en.grade,'section',en.section,'stage',en.stage,
    'domains',(SELECT coalesce(jsonb_agg(DISTINCT d),'[]') FROM gt_nominations n, unnest(n.domains) d WHERE n.student_id=s.id AND n.status='approved'),
    'care',CASE WHEN EXISTS(SELECT 1 FROM gt_plan_students ps JOIN gt_plans p ON p.id=ps.plan_id WHERE ps.student_id=s.id AND p.status IN ('running','review')) THEN 'active'

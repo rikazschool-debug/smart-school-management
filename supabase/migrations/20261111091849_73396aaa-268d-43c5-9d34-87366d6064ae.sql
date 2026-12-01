@@ -113,7 +113,7 @@ begin
   if sc is null then raise exception 'غير مصرح بالتحويل إلى هذا الفرع' using errcode='42501'; end if;
   if _kind = 'operator' then
     select l.user_id, l.wati_email into tu, em from wa_operator_links l where l.org_id=c.org_id and l.wati_id=_code and _wa_op_in(c.org_id, l.user_id, _school);
-    if tu is null then raise exception 'الموظف غير مرتبط بـWATI في هذا الفرع'; end if;
+    if tu is null then raise exception 'الموظف غير مر��بط بـWATI في هذا الفرع'; end if;
     if em is null then raise exception 'لم يُسجَّل بريد هذا الموظف في WATI'; end if;
     if _code = c.wati_assignee then raise exception 'المحادثة مسندة لهذا الموظف أصلًا'; end if;
   elsif _kind = 'team' then

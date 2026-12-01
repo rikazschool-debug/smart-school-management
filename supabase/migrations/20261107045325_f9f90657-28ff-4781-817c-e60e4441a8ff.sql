@@ -104,7 +104,7 @@ returns table(id uuid, storage_path text) language plpgsql security definer set 
 declare fid uuid := gen_random_uuid(); p text; sch uuid; begin
   if not (_od_ok(_org, case when _school is null then '{}'::uuid[] else array[_school] end, 'create', false)
        or _od_ok(_org, case when _school is null then '{}'::uuid[] else array[_school] end, 'edit', false)) then raise exception 'غير مصرح' using errcode='42501'; end if;
-  if _mime not in ('application/pdf','image/png','image/jpeg') then raise exception 'الملف يجب أن يكون PDF أو صورة'; end if;
+  if _mime not in ('application/pdf','image/png','image/jpeg') then raise exception 'الملف يجب ��ن يكون PDF أو صورة'; end if;
   if _size > 20*1048576 then raise exception 'حجم الملف يتجاوز 20 ميغابايت'; end if;
   sch := coalesce(_school, (select s.id from schools s where s.org_id=_org order by s.created_at limit 1));
   p := 'org/' || _org || '/' || fid;

@@ -68,7 +68,7 @@ try {
   const t1 = await req(off.c, { kind: "topup", custody_id: C, amount: 500, purpose: "تعزيز لشراء أدوات" });
   await act(off.c, t1.data, "submit");
   const selfApr = await act(off.c, t1.data, "approve");
-  const big = await req(off.c, { kind: "topup", custody_id: C, amount: 2500, purpose: "تعزي�� كبير" }); await act(off.c, big.data, "submit");
+  const big = await req(off.c, { kind: "topup", custody_id: C, amount: 2500, purpose: "تعزيز كبير" }); await act(off.c, big.data, "submit");
   const overLim = await act(apr.c, big.data, "approve");
   const a1 = await act(apr.c, t1.data, "approve");
   let g = await get(off.c, C);
