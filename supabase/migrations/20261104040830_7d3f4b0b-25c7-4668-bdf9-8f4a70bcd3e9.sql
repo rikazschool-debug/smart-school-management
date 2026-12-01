@@ -236,7 +236,7 @@ declare me uuid := auth.uid(); b mt_buses;
 begin
   select * into b from mt_buses where id=_bus for update;
   if b.id is null then raise exception 'الباص غير موجود'; end if;
-  if not _mt_ok(me,b.school_id,'bus','fleet') then raise exception 'تغيير حالة ��لب��ص لمسؤول الحركة أو المالك' using errcode='42501'; end if;
+  if not _mt_ok(me,b.school_id,'bus','fleet') then raise exception 'تغيير حالة الباص لمسؤول الحركة أو المالك' using errcode='42501'; end if;
   if _status not in ('available','stopped','inspection') then raise exception 'حالة غير معروفة'; end if;
   if b.op_status = _status then return; end if;
   if length(trim(coalesce(_note,''))) < 3 then raise exception 'اكتب سبب التغيير أو نتيجة الفحص'; end if;
@@ -413,7 +413,7 @@ begin
     if _mt_notify_follow(n,'طلب اعتماد إنجاز','done:'||n.rev) = 0 then null; end if;
 
   elsif _action = 'approve' then
-    if not is_follow or r.status <> 'awaiting_approval' then raise exception 'ا��تماد الإنجاز لمسؤول المتابعة' using errcode='42501'; end if;
+    if not is_follow or r.status <> 'awaiting_approval' then raise exception 'اعتماد الإنجاز لمسؤول المتابعة' using errcode='42501'; end if;
     if me = r.completed_by or me = r.assignee_id then raise exception 'لا يعتمد المنفذ إنجازه بنفسه' using errcode='42501'; end if;
     select reopen_days into days from mt_settings where org_id=r.org_id;
     update mt_requests set status='closed', closed_at=now(), closed_by=me, actual_cost=coalesce(nullif(_data->>'actual_cost','')::numeric, actual_cost),

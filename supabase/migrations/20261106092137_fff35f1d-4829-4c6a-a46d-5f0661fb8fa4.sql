@@ -202,7 +202,7 @@ begin
     raise exception 'تم البت في هذا الطلب سابقًا';
   end if;
   if not _hr_pm_can_decide(r) then
-    if r.status='pending_hr' and r.manager_by = auth.uid() then raise exception 'وافقتَ مديرًا مباش��ًا؛ يلزم معتمد آخر من الموارد البشرية'; end if;
+    if r.status='pending_hr' and r.manager_by = auth.uid() then raise exception 'وافقتَ مديرًا مباشرًا؛ يلزم معتمد آخر من الموارد البشرية'; end if;
     raise exception 'غير موجود أو غير مصرح';
   end if;
   if r.rev <> _rev then raise exception 'تغيّر الطلب؛ ��دّث الصفحة'; end if;
@@ -351,7 +351,7 @@ begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if _kind not in ('leave','advance') then raise exception 'نوع غير معروف'; end if;
   if not _hr_open_gate(_org,_kind, case _kind when 'leave' then 'balances' else 'draft' end) then raise exception 'غير مصرح'; end if;
-  if length(ttl) < 3 then raise exception 'اكتب عنوان الدفعة'; end if;
+  if length(ttl) < 3 then raise exception 'اكتب عن��ان الدفعة'; end if;
   if length(ref) < 2 then raise exception 'اذكر مرجع المصدر (اسم الملف أو النظام السابق)'; end if;
   begin srows := (_p->>'source_rows')::int; stot := round((_p->>'source_total')::numeric,2); exception when others then raise exception 'عدد صفوف المصدر وإجماليه مطلوبان'; end;
   if srows is null or stot is null then raise exception 'عدد صفوف المصدر وإجماليه مطلوبان'; end if;

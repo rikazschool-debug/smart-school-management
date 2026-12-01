@@ -24,7 +24,7 @@ async def main():
         check("1 employee sees own full address", await e.get_by_text("شارع التجربة").count() >= 1)
         await e.goto(B + "/app/my-employment?tab=permissions"); await e.wait_for_timeout(3000)
         await e.get_by_role("button", name="طلب استئذان").click()
-        await e.get_by_label("التاريخ").fill(tomorrow); await e.get_by_label("من الساعة").fill("07:00"); await e.get_by_label("��اعة الوصول").fill("06:30")
+        await e.get_by_label("التاريخ").fill(tomorrow); await e.get_by_label("من الساعة").fill("07:00"); await e.get_by_label("ساعة الوصول").fill("06:30")
         await e.get_by_label("السبب").fill("موعد مستشفى"); await e.get_by_role("button", name="إرسال").click(); await e.wait_for_timeout(2500)
         check("2 end before start refused with a clear message", await e.get_by_text("بعد البداية").count() >= 1)
         await e.get_by_label("ساعة الوصول").fill("08:30"); await e.get_by_role("button", name="إرسال").click(); await e.wait_for_timeout(3000)

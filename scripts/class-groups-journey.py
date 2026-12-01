@@ -45,7 +45,7 @@ async def main():
         except Exception: seen = False
         check("removed member listed under «أزالهم المدير»", seen)
         resync(); await p.reload(); await p.wait_for_timeout(9000); await p.locator("#class-pick").select_option(F["gA"]); await p.wait_for_timeout(2000)
-        check("removal respected after resync", await p.get_by_text("أزالهم المدير").is_visible() and await p.locator("aside li", has_text="السبب: طلب ولي الأمر").count() == 1)
+        check("removal respected after resync", await p.get_by_text("أزالهم المدير").is_visible() and await p.locator("aside li", has_text="السبب: طلب ��لي الأمر").count() == 1)
         await p.locator("aside li", has_text="السبب: طلب ولي الأمر").get_by_role("button", name="إعادة").click(); await p.wait_for_timeout(2500)
         check("restore brings member back", await p.get_by_text("أزالهم المدير").count() == 0 and await p.locator("aside li", has_text="ولي ابنين").count() > 0)
         await p.get_by_role("button", name="إعدادات المجموعة").click(); await p.wait_for_timeout(500)

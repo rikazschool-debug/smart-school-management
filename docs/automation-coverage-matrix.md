@@ -66,7 +66,7 @@
 | الشؤون التعليمية | إسناد المعلمين | `teacher_assignments` | منفّذ ومختَبَر | ds.api.teacher_assignments | _api_rows_all:teacher_assignments |
 | الشؤون التعليمية | الجداول الدراسية المعتمدة | `timetables` | منفّذ ومختَبَر | ds.api.timetables | _api_rows_all:timetables |
 | الشؤون التعليمية | حصص الجداول المعتمدة | `timetable_slots` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
-| الشؤون التعليمية | قاعات الجدول المدرسي | `schedule_rooms` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
+| الشؤون التعليمية | قاعات الجدول المدرسي | `schedule_rooms` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم د��خل الشروط |
 | الشؤون التعليمية | حصص الانتظار | `substitutions` | منفّذ ومختَبَر | ds.api.substitutions | _api_rows_all:substitutions |
 | الشؤون التعليمية | الفصول الرقمية | `classrooms` | مستبعد | — | محتوى الفصول الرقمية خاص بالمشاركين |
 | الشؤون التعليمية | الواجبات والاختبارات المنشورة | `homework` | منفّذ ومختَبَر | ds.api.homework | _api_rows_all:homework |
@@ -79,7 +79,7 @@
 | شؤون الطلاب | مؤشرات زيارات أولياء الأمور (مجمعة) | `guardian_visit_stats` | غير مكتمل — يحتاج خدمة | — | مصدر مجمّع؛ يحتاج خدمة تجميع بحد أدنى للعدد قبل استخدامه في الأتمتة |
 | شؤون الطلاب | المفوضون بالاستلام | `authorized_pickups` | مستبعد | — | بيانات المفوضين بالاستلام حساسة أمنيًا |
 | الأنشطة والفعاليات | الأنشطة والفعاليات | `events` | منفّذ ومختَبَر | ds.api.events | _api_rows_all:events |
-| الأنشطة وا��فعاليات | مواعيد جلسات الفعاليات | `event_sessions` | منفّذ ومختَبَر | ds.api.event_sessions | _api_rows_all:event_sessions |
+| الأنشطة والفعاليات | مواعيد جلسات الفعاليات | `event_sessions` | منفّذ ومختَبَر | ds.api.event_sessions | _api_rows_all:event_sessions |
 | الأنشطة والفعاليات | طلبات المشاركة | `event_applications` | منفّذ ومختَبَر | ds.api.event_applications | _api_rows_all:event_applications |
 | التواصل والتعاون | التعاميم المنشورة | `circulars` | منفّذ ومختَبَر | ds.api.circulars | _api_rows_all:circulars |
 | التقارير | التقارير والإحصائيات | `reports` | غير مكتمل — مؤجل | — | مؤجل لمرحلة التقارير (D) |
@@ -217,7 +217,7 @@
 | إنشاء طلب استئذان (`gate.exit.requested`) | قائم في البوابة |
 | اعتماد أو رفض إجازة (`hr.leave.decided`) | إشعار قائم |
 | عدم تنفيذ واجب (`edu.homework.missed`) | hw_tick |
-| نشر واجب أو اختبار (`edu.homework.published`) | hw_tick يُشعر الطلاب |
+| نشر واجب أو اختبار (`edu.homework.published`) | hw_tick يُشعر ال��لا�� |
 | طلب زيارة ولي أمر (`gv.visit.requested`) | قائم |
 | زيارة صفية مجدولة (`ev.visit.scheduled`) | قائم |
 | نشر الجدول المدرسي (`tt.timetable.published`) | إشعار قائم |

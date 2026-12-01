@@ -22,7 +22,7 @@ async def main():
             await co.screenshot(path=SH + "board.png")
             await co.get_by_role("button", name="قيد الفرز").first.click()
             await expect(co.get_by_role("tab", name="قيد الفرز")).to_have_attribute("aria-selected", "true", timeout=20000)
-            await co.get_by_role("button", name="سارة المحالة").first.click()
+            await co.get_by_role("button", name="سارة ال��حالة").first.click()
             await expect(co.get_by_role("heading", name="قرار الموجّه")).to_be_visible(timeout=20000)
             check("referral page shows history and decision tools", "سجل الإجراءات" in await co.locator("main").inner_text())
             await co.screenshot(path=SH + "referral_counselor.png")

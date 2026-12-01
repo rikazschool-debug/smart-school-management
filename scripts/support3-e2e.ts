@@ -56,7 +56,7 @@ try {
   const mk = async (u: any, school: string, prio = "urgent", title = "تذكرة") => (await u.c.rpc("support_create", { _scope: "school", _school: school, _title: title, _body: "وصف التذكرة", _priority: prio, _category: null, _student: null, _client_key: null })).data as string;
   const T = await mk(tch, A);
   let t = (await get(pr1, T)).data.ticket;
-  check("3 urgent ticket gets response due ≈1h and resolution due ≈2h", Math.abs(hoursFrom(t.created_at, t.response_due) - 1) < 0.05 && Math.abs(hoursFrom(t.created_at, t.resolve_due) - 2) < 0.05, t);
+  check("3 urgent ticket gets response due ≈1h and resolution due ���2h", Math.abs(hoursFrom(t.created_at, t.response_due) - 1) < 0.05 && Math.abs(hoursFrom(t.created_at, t.resolve_due) - 2) < 0.05, t);
   await act(pr1, T, "priority", "low");
   t = (await get(pr1, T)).data.ticket;
   const lowOk = Math.abs(hoursFrom(t.created_at, t.response_due) - 24) < 0.1;

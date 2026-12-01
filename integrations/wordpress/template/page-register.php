@@ -376,7 +376,7 @@ $post_school = $_POST['school'] ?? '';
           </div>
           <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;">
             <?php foreach([
-              'اجتياز ا��طالب لاختبارات القبول والمقابلة الشخصية.',
+              'اجتياز الطالب لاختبارات القبول والمقابلة الشخصية.',
               'توفر مقاعد شاغرة في المرحلة أو الصف المطلوب.',
               'الالتزام بسداد الرسوم الدراسية وفق الجداول المحددة.',
               'تقديم جميع المستندات المطلوبة بشكل كامل وصحيح.',
@@ -546,7 +546,7 @@ $post_school = $_POST['school'] ?? '';
 </style>
 
 <script>
-/* ══ SUCCESS MODAL ══════════════════════════════════════════ */
+/* ══ SUCCESS MODAL ══════════════════════════��═══════════════ */
 (function(){
   var trigger = document.getElementById('reg-success-trigger');
   if (!trigger) return;

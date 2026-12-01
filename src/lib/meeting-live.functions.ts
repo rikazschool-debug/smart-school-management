@@ -69,7 +69,7 @@ export const meetingAction = createServerFn({ method: "POST" })
 export const meetingBeat = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: { id: string }) => {
-    if (!UUID.test(d?.id ?? "")) throw new Error("طلب غير ��ال��");
+    if (!UUID.test(d?.id ?? "")) throw new Error("طلب غير صالح");
     return d;
   })
   .handler(async ({ data, context }) => {

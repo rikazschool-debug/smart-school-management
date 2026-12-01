@@ -51,7 +51,7 @@ export const askSanad = createServerFn({ method: "POST" })
       const sum = (l: ReturnType<typeof ob>[], k: "net" | "paid" | "remaining" | "discount") => l.reduce((a, o) => a + N(o[k]), 0);
       const prevDue = prev.filter((p) => p.direction.startsWith("رصيد مدين")).reduce((a, p) => a + N(p.remaining), 0);
       const credit = [...fees, ...prev].reduce((a, o) => a + N(o.credit), 0);
-      return { name: st["name"], school: st["school"], academic_year: x["year_key"] ?? "كل الأعوام", placement: place ?? (st["placed"] ? undefined : "غير مسكّن حاليًا"),
+      return { name: st["name"], school: st["school"], academic_year: x["year_key"] ?? "كل الأعوام", placement: place ?? (st["placed"] ? undefined : "غير م��كّن حاليًا"),
         fees, discounts: A(x["discounts"]).map(R).filter((d) => d["active"] !== false).map((d) => ({ name: d["name"], sibling_discount: R(d["snapshot"])["sibling_min"] != null, fee: KIND[String(d["kind"])], term: d["term"], amount: N(d["amount"]) })),
         transport: A(x["transport"]).map(R).filter((t) => t["active"] || t["exempt"]).map((t) => ({ term: t["term"], type: TT[String(t["transport_type"])] ?? t["transport_type"], bus: R(t["bus"])["code"], exempt: !!t["exempt"] })),
         previous_balances: prev, credit_moves: A(x["credit_moves"]).map(R).map((m) => ({ kind: m["kind"] === "refund" ? "استرداد" : "استخدام رصيد دائن", amount: N(m["amount"]), date: String(m["created_at"] ?? "").slice(0, 10) })),
