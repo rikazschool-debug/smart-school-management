@@ -44,7 +44,7 @@ try {
   const cSci = await ins("courses", { year_id: year.id, subject_id: sSci.id, section_id: sec.id });
   const cMath = await ins("courses", { year_id: year.id, subject_id: sMath.id, section_id: sec.id });
   const cMath2 = await ins("courses", { year_id: year.id, subject_id: sMath2.id, section_id: sec.id });
-  const teSci = await ins("teachers", { full_name: "معلم علوم", email: tSci.email, department_id: sci.id });
+  const teSci = await ins("teachers", { full_name: "معلم علو��", email: tSci.email, department_id: sci.id });
   const teMath = await ins("teachers", { full_name: "معلم رياضيات", email: tMath.email, department_id: math.id });
   const stu = await ins("students", { full_name: "طالب", email: `stu-${run}@rikaz.test` });
   const inv = async (u: { c: any; email: string }, s: string, role: string, dept?: string) => { const r = await owner.c.rpc("invite_member", { _email: u.email, _school: s, _role: role, ...(dept ? { _department: dept } : {}) }); await u.c.rpc("accept_my_invitations"); return r; };

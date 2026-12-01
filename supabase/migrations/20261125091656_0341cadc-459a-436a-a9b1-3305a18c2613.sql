@@ -121,7 +121,7 @@ begin
   if old.id is null then raise exception 'المفتاح غير موجود'; end if;
   perform _api_owner(old.org_id);
   if _status not in ('active', 'paused', 'revoked') then raise exception 'حالة غير صالحة'; end if;
-  if old.status = 'revoked' then raise exception 'ا��مفتاح ملغى نهائيًا'; end if;
+  if old.status = 'revoked' then raise exception 'المفتاح ملغى نهائيًا'; end if;
   if length(btrim(coalesce(_reason, ''))) < 3 then raise exception 'السبب مطلوب'; end if;
   if old.status = _status then return _api_key_view(old); end if;
   update api_keys set status = _status, prev_hash = case when _status = 'revoked' then null else prev_hash end, prev_until = case when _status = 'revoked' then null else prev_until end, rev = rev + 1, updated_at = now()

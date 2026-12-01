@@ -113,7 +113,7 @@ create or replace function public._sf_credit_move(_student uuid,_request_key uui
  if _kind='apply' then
   select * into tg from sf_obligations where id=_target and student_id=_student for update;
   if tg.id is null or tg.id=src.id or tg.status<>'pending' then raise exception 'اختر مستحقًا قائمًا للطالب'; end if;
-  if _amount>(_sf_balance(tg.id)->>'remaining')::numeric then raise exception 'المبلغ يتجاوز المتبقي على المستحق'; end if;
+  if _amount>(_sf_balance(tg.id)->>'remaining')::numeric then raise exception 'المبلغ يتجاوز الم��بقي على المستحق'; end if;
  end if;
  insert into sf_credit_moves(org_id,request_key,student_id,source_obligation_id,target_obligation_id,kind,amount,method,reason) values(o,_request_key,_student,_source,case when _kind='apply' then _target end,_kind,_amount,_method,_reason) returning id into v;
  perform _sf_event(st.school_id,_student,'credit_'||_kind,v,null,jsonb_build_object('amount',_amount,'source',_source,'source_year',(select name from academic_years where id=src.year_id),'target',_target,'kind',tg.kind,'term',tg.term,'method',_method),_reason);

@@ -73,7 +73,7 @@ create or replace function public.hr_hs_property_save(_org uuid, _id uuid, _p js
 declare sc uuid := nullif(_p->>'school_id','')::uuid; r hr_hs_properties; nid uuid;
 begin
   if _id is not null then select * into r from hr_hs_properties where id=_id and org_id=_org; if not found then raise exception 'غير موجود أو غير مصرح'; end if; sc := coalesce(sc, r.school_id); end if;
-  if sc is null or school_org(sc) is distinct from _org or not _hr_hs_ok(sc,'manage') or (_id is not null and not _hr_hs_ok(r.school_id,'manage')) then raise exception 'غير مصرح'; end if;
+  if sc is null or school_org(sc) is distinct from _org or not _hr_hs_ok(sc,'manage') or (_id is not null and not _hr_hs_ok(r.school_id,'manage')) then raise exception '��ير مصرح'; end if;
   if length(btrim(coalesce(_p->>'name',''))) < 2 then raise exception 'اكتب اسم العقار'; end if;
   if _id is null then
     insert into hr_hs_properties(org_id,school_id,name,kind,address,notes,created_by) values(_org,sc,btrim(_p->>'name'),coalesce(nullif(_p->>'kind',''),'building'),nullif(btrim(coalesce(_p->>'address','')),''),nullif(btrim(coalesce(_p->>'notes','')),''),auth.uid()) returning id into nid;

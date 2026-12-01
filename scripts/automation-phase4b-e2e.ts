@@ -237,7 +237,7 @@ try {
     const hi = await rule("عالية", "adm.task.overdue", cond(["assigner"], "أولوية عالية", { priority: 1 }));
     await go(lo); await go(hi); await owner.c.rpc("au_rule_run_now", { _id: lo }); await tick(); await tick();
     check("two rules on the same record and person: higher priority delivers", once(await notes(vp.id, "أولوية عالية")));
-    check("lower priority is skipped and the conflict is logged (not silent)", (await notes(vp.id, "أو��وية منخفضة")).length === 0 && (await skips(lo)).some((s) => s.reason === "conflict:other_rule_first"), await skips(lo));
+    check("lower priority is skipped and the conflict is logged (not silent)", (await notes(vp.id, "أولوية منخفضة")).length === 0 && (await skips(lo)).some((s) => s.reason === "conflict:other_rule_first"), await skips(lo));
     await off(lo); await off(hi); }
 
   // ---------- daily cap: defer, deliver later, cancel stale, documented cancel ----------

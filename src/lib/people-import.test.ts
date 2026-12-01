@@ -78,7 +78,7 @@ describe("ministry report parsing", () => {
   });
   it("blank template has only column names", () => {
     const t = XLSX.read(buf(templateBook("teachers")), { type: "array" });
-    const rows = XLSX.utils.sheet_to_json<string[]>(t.Sheets["البيانات"]!, { header: 1, blankrows: false }).filter((r) => r.some((c) => String(c ?? "").trim()));
+    const rows = XLSX.utils.sheet_to_json<string[]>(t.Sheets["ال��يانات"]!, { header: 1, blankrows: false }).filter((r) => r.some((c) => String(c ?? "").trim()));
     expect(rows).toEqual([FIELDS.teachers.map((f) => f.label)]);
   });
 });
