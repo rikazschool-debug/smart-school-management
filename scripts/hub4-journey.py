@@ -73,7 +73,7 @@ async def main():
             if await nb.count(): await nb.first.click(); await o.wait_for_timeout(1500)
             await o.select_option("#m-scope", "org"); await o.wait_for_timeout(800)
             hv = await o.locator("#m-host option", has_text="مدرسة الأولى").get_attribute("value"); await o.select_option("#m-host", hv)
-            await o.get_by_label("جميع ا��مطابقين").check(); await o.wait_for_timeout(800)
+            await o.get_by_label("جميع المطابقين").check(); await o.wait_for_timeout(800)
             fr = o.get_by_label("فروع الدعوة")
             if await fr.get_by_label("جميع الفروع").is_checked(): await fr.get_by_label("جميع الفروع").uncheck()
             for sn in ["مدرسة الأولى", "مدرسة الثانية"]: await fr.get_by_label(sn, exact=True).check()

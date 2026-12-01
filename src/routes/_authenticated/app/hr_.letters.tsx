@@ -29,7 +29,7 @@ export const Route = createFileRoute("/_authenticated/app/hr_/letters")({
     if (s["new"]) o.new = "1";
     return o;
   },
-  head: () => ({ meta: [{ title: "الخطابات — الموارد البشرية — ركاز" }, { name: "description", content: "قوالب الخطابات الوظيفية وطلباتها ومراجعتها وإصدارها برقم مرجعي." }, { property: "og:title", content: "الخطابات — ركاز" }, { property: "og:description", content: "إدارة الخطابات ا��وظيفية في ركاز." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "الخطابات — الموارد البشرية — ركاز" }, { name: "description", content: "قوالب الخطابات الوظيفية وطلباتها ومراجعتها وإصدارها برقم مرجعي." }, { property: "og:title", content: "الخطابات — ركاز" }, { property: "og:description", content: "إدارة الخطابات الوظيفية في ركاز." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

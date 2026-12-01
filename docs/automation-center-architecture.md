@@ -111,7 +111,7 @@
 
 - `perm_roles`, `perm_role_grants`, `perm_assignments`, `perm_overrides`, `perm_log`؛ الفحص `perm_allows(_school,_section,_action)` = `_perm_base` + منح − منع.
 - تفعيل الأقسام لكل منظمة: `org_sections` + `section_enabled(_org,_section)` (الافتراضي مفعّل)، سجل `org_section_log`.
-- المالك: `is_org_owner`؛ مدير المنصة: `platform_admins`.
+- ��لمالك: `is_org_owner`؛ مدير المنصة: `platform_admins`.
 - الواجهة: `src/components/perm-tree.tsx` (شجرة واحدة لكل محرر).
 
 ### 1.10 الخدمات المركزية والخلفية
@@ -166,7 +166,7 @@
 ### 3.1 القرار التقني
 
 **محرك داخل Postgres** (SQL + plpgsql + SECURITY DEFINER) مع واجهة TanStack تقرأ/تكتب عبر RPCs مالك/مفوَّض فقط.
-السبب: كل الإجراءات الداخلية المسموحة أصلًا دوال SQL (`_notify`, `adm_*`)، الصلاحيات في RLS، والخادم يعمل على Cloudflare Workers (بلا عمليات طويلة ولا طوابير مدمجة). لا Redis، لا خدمة طوابير خارجية، لا pg_net للأتم��ة ا��داخلية، لا ذكاء اصطناعي في التنفيذ.
+السبب: كل الإجراءات الداخلية المسموحة أصلًا دوال SQL (`_notify`, `adm_*`)، الصلاحيات في RLS، والخادم يعمل على Cloudflare Workers (بلا عمليات طويلة ولا طوابير مدمجة). لا Redis، لا خدمة طوابير خارجية، لا pg_net للأتم��ة الداخلية، لا ذكاء اصطناعي في التنفيذ.
 
 ```text
  RPC قائمة (adm_*, mt_*, sf_* ...)

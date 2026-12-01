@@ -133,7 +133,7 @@ Since the homework/tests simplification, term gradebooks are a read-only adminis
 | See own published duties, acknowledge, document done/not done, request excuse/change | ✔ | ✔ | ✔ | ✔ | ✘ | ✘ |
 | Decide excuse/change requests | ✔ | ✔ | ✘ | ✘ | ✘ | ✘ |
 | Organize meeting (create/edit/send/cancel/confirm minutes/add decisions) | ✔ (own school only) | ✘ (since 2026-11-03) | ✘ (since 2026-11-03) | ✘ | ✔ one branch or several branches of own org (host branch + room) | ✘ |
-| Invitees allowed | active staff of own school | same | same | �� | active staff of any branch in own org | never invited |
+| Invitees allowed | active staff of own school | same | same | — | active staff of any branch in own org | never invited |
 | Draft minutes | organizer or assigned writer | | | writer if assigned | ✘ | ✘ |
 | Read normal meeting | ✔ | ✔ | own department | invited | ✘ | ✘ |
 | Invitee whose branch membership is deactivated or suspended | ✘ (since 2026-11-24) | ✘ | ✘ | ✘ | ✘ | ✘ |
@@ -296,7 +296,7 @@ Request access: owner (all, no execution), requester, current assignee (lost on 
 - Permission edits per employee: owner only via perm_apply (atomic); perm_preview is read-only (rolled back). Staff cannot edit their own permissions.
 
 ## Admissions (admissions.*)
-| Action | Owner | Principal (base) | مسؤو�� القبول | موظف متابعة القبول |
+| Action | Owner | Principal (base) | مسؤول القبول | موظف متابعة القبول |
 |---|---|---|---|---|
 | view (assigned) / view_branch | org | branch | branch | assigned only |
 | create, edit | org | grant | branch | — |
@@ -316,7 +316,7 @@ Pending-branch applications: owner or settings at org scope only. Platform can p
 | تقييمات أولياء الأمور | عرض (مع ملف المعلم)، تصدير | الفرع، المؤسسة | المدير لفرعه |
 | تقييمات أولياء الأمور عبر API | قراءة متوسط لكل مدرسة وعام فقط (5 تقييمات فأكثر، دون معلم) | مفتاح يمنحه مدير النظام صراحة | لا شيء دون منح |
 | الزيارات الصفية | عرض، تنفيذ، اعتماد، تصحيح | المعلمون المسندون، الفرع، المؤسسة | المدير لفرعه؛ المشرف تنفيذ لمعلميه |
-| التقييم الشهري | عرض، إجراء، اعتماد، تصحيح، تصدير | الفرع، المؤسسة | المدير لفرعه |
+| التقييم الشهري | عرض، إجراء، اعتماد، تصحيح، تص��ير | الفرع، المؤسسة | المدير لفرعه |
 | النماذج والإعدادات | عرض، تحرير، نشر | المؤسسة | المالك وحده |
 
 تحديد القسم يمنح العرض فقط. لا يُقيّم أحد نفسه ولا يرى تقييمه. ولي الأمر لمعلمي أبنائه الحاليين فقط (خارج الشجرة). المنع الصريح يغلب الأساس. التذكيرات لمن يملك «إجراء التقييم الشهري» فقط، بالأعداد.
@@ -485,7 +485,7 @@ A deny override removes even the base rule. Tests: scripts/identity-e2e.ts, iden
 | الإجراء | مالك المجموعة | مدير المدرسة | بمنح صريح |
 |---|---|---|---|
 | عرض | ✓ | ✓ (عرض فقط) | view |
-| تعديل نماذج المجموعة (مسودة) | ✓ | — | edit بنطاق المؤسسة |
+| تعديل ن��اذج المجموعة (مسودة) | ✓ | — | edit بنطاق المؤسسة |
 | نشر نماذج المجموعة | ✓ | — | publish بنطاق المؤسسة |
 | تخصيص نموذج للمدرسة | ✓ | — | customize بنطاق الفرع |
 
@@ -577,7 +577,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 - واتساب — القوالب والبوت: «إرسال قوالب واتساب» (wa_inbox.send_template) و«تشغيل بوت واتساب» (wa_inbox.run_bot) صلاحيتان مستقلتان يمنحهما مالك المجموعة؛ تلزمان الوصول للمحادثة نفسها (الإسناد أو الفرع) مع المنح على فرعها، ويتحقق الخادم من الإسناد في WATI قبل التنفيذ. المالك يملكهما على كل المحادثات. قوالب المصادقة ورموز الدخول لا تُرسل يدويًا.
 
 ## Nov 11 2026 — شجرة منطقة العمل والتسكين (prompt-332)
-- «أولياء الأمور و��لطلاب ← تسكين الطلاب ونقلهم بين الشعب» (people_family.place) يمنحه المالك للموظف أو لدور مخصص بنطاق الفرع/المجموعة. لا يمنح تعديل ملفات الطلاب أو أولياء الأمور أو ربطهم؛ يحتاج الموظف أيضًا صلاحية عرض الطلاب إن لم يكن العرض ضمن دوره.
+- «أولياء الأمور والطلاب ← تسكين الطلاب ونقلهم بين الشعب» (people_family.place) يمنحه المالك للموظف أو لدور مخصص بنطاق الفرع/المجموعة. لا يمنح تعديل ملفات الطلاب أو أولياء الأمور أو ربطهم؛ يحتاج الموظف أيضًا صلاحية عرض الطلاب إن لم يكن العرض ضمن دوره.
 - تفويض people_family.edit القائم يحتفظ بالتسكين للتوافق؛ منع place الصريح يوقف التسكين حتى مع edit. الوكيل بلا تفويض لا يسكّن.
 - الوسوم تحت «الوسوم وبطاقات الأشخاص والملاحظات»: عرض البطاقة people.view، تعيين/إزالة الوسوم people.tags_assign، إدارة القاموس people.tags_manage (المجموعة فقط). لا تعديل ملفات أو إنشاء حسابات بسبب تفويض الوسوم.
 - الإعداد الأكاديمي والمقررات/التكليفات والتكليفات/الطلبات والنتائج تظهر مع أقسامها الفرعية وقيد الدور الحالي. هذه عناصر توضيحية مقفلة، وليست منحًا جديدًا لإدارة الأكاديميات أو الجدول أو النماذج. عرض الجدول المنشور لكل المدرسة يبقى تفويض school_schedule.view المستقل.
@@ -674,7 +674,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 | إسناد مشرف (فرع واحد، معلمون/مقررات/تخصصات، مدة) | — | — | قراءة فرعه | ينشئ ويعدّل وينهي في فرعه | — | الكل |
 | منح/إلغاء التفويضات | — | — | — | — | — | فقط |
 | إنشاء سجل | داخل إسناد ساري ولمعلميه | نماذج المعلم لنفسه | نماذج المدير | — | — | قراءة |
-| تعديل مسودة/مستكمل | صاحبه ما دام الإسناد ساريًا | صاحبه | صاحبه أ�� المستلَم | — | — | — |
+| تعديل مسودة/مستكمل | صاحبه ما دام الإسناد ساريًا | صاحبه | صاحبه أو المستلَم | — | — | — |
 | طلب استكمال / اعتماد | لا | لا | ما لم يكتبه | — | في نطاقه ومدته، ولا ما كتبه | إن كان الكاتب المدير، ومحاضر المجموعة |
 | اطلاع وتعقيب | — | صاحب السجل بعد الإرسال | — | — | — | — |
 | إصدار النماذج المشتركة | — | — | يقترح تخصيص فرعه (مسودة) | — | مفوَّض النماذج ينشر ما لم يُعدّه | يعدّ ويرسل؛ لا ينشر ما أعدّه |
@@ -778,7 +778,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 - Org owner: price/discount setup, obligations, overrides, reversals, view/collect/discount/transport/export.
 - Others: only via perm section `student_finance` actions view/collect/discount/transport/export (catalog entry not yet added — غير مكتملة). Guardians: read own verified children via sf_get/sf_children. Teachers/anon: denied (verified live).
 
-- صورة الحوال�� في سداد الرسوم: يرفقها من يملك صلاحية التحصيل (للتحويل البنكي فقط، حتى 3 ملفات)، ويطّلع عليها من يملك عرض المالية؛ ولي الأمر والمعلم لا يرونها.
+- صورة الحوالة في سداد الرسوم: يرفقها من يملك صلاحية التحصيل (للتحويل البنكي فقط، حتى 3 ملفات)، ويطّلع عليها من يملك عرض المالية؛ ولي الأمر والمعلم لا يرونها.
 
 - المالية (عرض): الخصومات المطبقة/حسابات النقل/التسويات/التقارير/مؤشرات لوحة الفرع — من يملك student_finance.view فقط؛ ولي الأمر والمعلم مرفوضون.
 

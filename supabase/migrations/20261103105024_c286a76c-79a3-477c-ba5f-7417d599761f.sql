@@ -387,7 +387,7 @@ begin
     elsif r.kind = 'transfer' then
       select * into b from _pc_bal(c.id);
       if b.pending > 0 then raise exception 'لا تُنقل العهدة وعليها مصروفات قيد المراجعة'; end if;
-      if b.book <= 0 then raise exception 'لا رصي�� لنقله'; end if;
+      if b.book <= 0 then raise exception 'لا رصيد لنقله'; end if;
     elsif r.kind = 'topup' and c.status <> 'disbursed' then raise exception 'العهدة ليست مفتوحة';
     end if;
     nxt := 'submitted';
@@ -521,7 +521,7 @@ begin
   if _amount is null or _amount <= 0 or _amount <> round(_amount,2) then raise exception 'المبلغ غير صالح'; end if;
   select * into b from _pc_bal(c.id);
   if _amount > b.available then raise exception 'المبلغ يتجاوز المتاح (% ريال)', b.available; end if;
-  if _method is null or _method not in ('cash','transfer','cheque','other') then raise exception 'طريقة الإعادة مطلوبة'; end if;
+  if _method is null or _method not in ('cash','transfer','cheque','other') then raise exception 'طريقة ال��عادة مطلوبة'; end if;
   if _file is null or not exists(select 1 from files where id=_file and source_type='pc' and category='custody' and source_id=_custody and uploaded_by=me) then raise exception 'إثبات الاستلام مطلوب'; end if;
   if _doc_date is null or _doc_date > _pc_today() then raise exception 'تا��يخ الاستلام غير صالح'; end if;
   insert into pc_moves(org_id, custody_id, kind, amount, ref, method, file_id, doc_date, note, actor, idem_key)

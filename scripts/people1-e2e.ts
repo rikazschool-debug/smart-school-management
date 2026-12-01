@@ -80,7 +80,7 @@ try {
   check("…and the same person's teacher record follows", (await admin.from("teachers").select("display_name").eq("user_id", multi.id).single()).data!.display_name === "أبو عبدالله");
 
   // concurrency: two different people claim the same typed name at once → exactly one wins
-  const rs = await Promise.all([1, 2].map((i) => admin.from("teachers").insert({ school_id: i === 1 ? A : B, full_name: "م��زامن " + i, display_name: "اسم متزامن" })));
+  const rs = await Promise.all([1, 2].map((i) => admin.from("teachers").insert({ school_id: i === 1 ? A : B, full_name: "متزامن " + i, display_name: "اسم متزامن" })));
   check("concurrent identical names: exactly one saved", rs.filter((r) => !r.error).length === 1, rs.map((r) => r.error?.message));
 
   const chk = (await teacher.c.rpc("people_dn_check", { _org: org, _name: "أم سالم", _user: null, _nid: null })).data as any;

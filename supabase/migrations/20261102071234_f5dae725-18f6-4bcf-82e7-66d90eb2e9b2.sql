@@ -320,7 +320,7 @@ begin
       tot, (select total from grade_plans where id=g.plan_id), tot is not null, _note,
       (select n2.note from gradebook_notes n2 where n2.gradebook_id=_gb and n2.student_id=r.student_id));
     n := n + 1;
-    perform public._notify(u, g.school_id, 'grades', case when v > 1 then 'تحدي�� نتيجة ' else 'نُشرت نتيجة ' end || subj, per, '/app/results', 'gr-' || _gb || '-' || r.student_id || '-' || v)
+    perform public._notify(u, g.school_id, 'grades', case when v > 1 then 'تحديث نتيجة ' else 'نُشرت نتيجة ' end || subj, per, '/app/results', 'gr-' || _gb || '-' || r.student_id || '-' || v)
       from (select s.user_id u from students s where s.id=r.student_id and s.user_id is not null union select gd.user_id from student_guardians sg join guardians gd on gd.id=sg.guardian_id where sg.student_id=r.student_id and sg.verified and sg.can_follow and gd.user_id is not null) q;
   end loop;
   return n;

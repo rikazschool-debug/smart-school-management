@@ -40,7 +40,7 @@ try {
   tr.addSchool((await ownerB.c.from("schools").select("id").eq("org_id", orgB).single()).data!.id);
   for (const [u, s, r] of [[prA, A, "principal"], [viceA, A, "vice_principal"], [tA, A, "teacher"], [prB, B, "principal"]] as any[]) await ins("memberships", { user_id: u.id, org_id: org, school_id: s, role: r });
   const grant = async (u: any, keys: string[], effect: string | null = "grant") => { for (const k of keys) { const [s, a] = k.split("."); const r = await owner.c.rpc("perm_override_set", { _org: org, _user: u.id, _section: s, _action: a, _effect: effect, _scope: "org", _reason: "تجربة المرحلة 6" }); if (r.error) throw new Error(k + " " + r.error.message); } };
-  const deleg = (u: any, o: any = {}) => owner.c.rpc("au_deleg_save", { _org: org, _user: u.id, _schools: [A], _central: false, _sections: ["admin_tasks"], _events: null, _actions: null, _recipients: null, _starts: null, _ends: null, _reason: "تفويض تجريبي", ...o });
+  const deleg = (u: any, o: any = {}) => owner.c.rpc("au_deleg_save", { _org: org, _user: u.id, _schools: [A], _central: false, _sections: ["admin_tasks"], _events: null, _actions: null, _recipients: null, _starts: null, _ends: null, _reason: "تف��يض تجريبي", ...o });
 
   // ---------- 1. permission tree integration, no automatic grants ----------
   const cat = (await owner.c.rpc("perm_catalog")).data;

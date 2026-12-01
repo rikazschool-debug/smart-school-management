@@ -78,7 +78,7 @@ declare p sv5_portfolio; begin select * into p from sv5_portfolio where id=_id;
 create or replace function private.sv5_pf_candidates(_school uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare t uuid; tu uuid; begin
  if not private._sv3_enabled(_school) then raise exception 'الإشراف التربوي غير متاح في هذا الفرع'; end if;
- t:=private._sv4_school_teacher(_school); if t is null then raise exception '��قت��اح عناصر الملف المهني للمعلم نفسه فقط'; end if; tu:=auth.uid();
+ t:=private._sv4_school_teacher(_school); if t is null then raise exception 'اقتراح عناصر الملف المهني للمعلم نفسه فقط'; end if; tu:=auth.uid();
  return coalesce((select jsonb_agg(jsonb_build_object('kind',c.kind,'id',c.id,'source',c.src)||coalesce(private._sv5_pf_period(_school,(c.src->>'date')::date),'{}') order by c.src->>'date' desc)
   from (select x.kind, x.id, private._sv5_pf_src(x.kind,x.id,t) src from (
      select 'record' kind, r.id from sv_records r where r.teacher_id=t and r.status='approved'
@@ -93,7 +93,7 @@ declare p sv5_portfolio; sch uuid; t uuid; src jsonb; per jsonb; ttl text:=btrim
  if length(refl)>3000 then raise exception 'التأمل أطول من المسموح'; end if;
  if _id is null then
   sch:=(_p->>'school_id')::uuid; if not private._sv3_enabled(sch) then raise exception 'الإشراف التربوي غير متاح في هذا الفرع'; end if;
-  t:=private._sv4_school_teacher(sch); if t is null then raise exception 'اقتراح عناصر الملف المهني للمعلم نفسه فقط'; end if;
+  t:=private._sv4_school_teacher(sch); if t is null then raise exception 'اقتراح عناصر ال��لف المهني للمعلم نفسه فقط'; end if;
   src:=private._sv5_pf_src(_p->>'source_kind',(_p->>'source_id')::uuid,t);
   if src is null then raise exception 'المصدر غير متاح: يُقترح فقط عمل معتمد أو موثّق يخصك'; end if;
   if exists(select 1 from sv5_portfolio where teacher_id=t and source_kind=_p->>'source_kind' and source_id=(_p->>'source_id')::uuid and status<>'withdrawn') then raise exception 'هذا المصدر موجود في ملفك المهني'; end if;

@@ -75,7 +75,7 @@ try {
   // staff login: server gate + real session revocation
   const uname = `p7u${String(run).slice(-6)}`, init = "Init-" + run + "a";
   const cu = await admin.auth.admin.createUser({ email: `${uname}@staff.rikaz.app`, password: init, email_confirm: true }); tr.addUser(cu.data.user!.id);
-  const pr = await admin.rpc("_staff_provision", { _actor: owner.id, _org: org, _uid: cu.data.user!.id, _is_new: true, _username: uname, _name: "موظف p7", _base: "teacher", _schools: [S], _roles: [{ role_id: MS, school_ids: null, limit: null }], _reason: "��ختبار" });
+  const pr = await admin.rpc("_staff_provision", { _actor: owner.id, _org: org, _uid: cu.data.user!.id, _is_new: true, _username: uname, _name: "موظف p7", _base: "teacher", _schools: [S], _roles: [{ role_id: MS, school_ids: null, limit: null }], _reason: "اختبار" });
   check("staff provisioned", !pr.error, pr.error);
   const sc = client(); const s1 = await sc.auth.signInWithPassword({ email: `${uname}@staff.rikaz.app`, password: init });
   const gated = await sc.rpc("mt_list", { _org: org, _f: { kind: "school", limit: 1 } });

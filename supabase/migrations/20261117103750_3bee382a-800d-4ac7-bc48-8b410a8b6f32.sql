@@ -5,7 +5,7 @@ do $mig$
 declare v1 sv_forms; f jsonb; r jsonb; refs jsonb; srcs jsonb; forms jsonb;
 begin
   srcs := jsonb_build_object(
-    'moe', jsonb_build_object('kind','saudi','issuer','وزارة التعليم','title','النموذج الإشرافي في ضوء تمكين المدرسة','version','الإصدار الثاني 1446ه��',
+    'moe', jsonb_build_object('kind','saudi','issuer','وزارة التعليم','title','النموذج الإشرافي في ضوء تمكين المدرسة','version','الإصدار الثاني 1446هـ',
       'url','https://www.moe.gov.sa/media/uploads/93/93360b271632bd063826c5f17390a2e8ed522f89897b200fae1a6210523cbc51.pdf','checked_on','2026-11-17'),
     'etec', jsonb_build_object('kind','saudi','issuer','هيئة تقويم التعليم والتدريب','title','معايير التقويم والاعتماد المدرسي','version','لم يُتحقق من رقم الإصدار النافذ من الوثيقة الأصلية',
       'url','https://se.etec.gov.sa/','checked_on','2026-11-17'),
@@ -116,7 +116,7 @@ begin
    "acceptance":"عنوان ونوع وتاريخ وساعات، واحتياج مرتبط، وأهداف تعلم، وطريقة متابعة التطبيق؛ رابط الاجتماع https فقط.",
    "note":"نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة.",
    "refs":[{"s":"lf","use":"معياري Learning Designs وImplementation: تصميم التعلم والمتابعة بعد البرنامج","limits":"ممارسة دولية استرشادية."},
-           {"s":"moe","use":"التطوير المهني ضمن مهام الإشراف","limits":"صي��غة داخلية."}],
+           {"s":"moe","use":"التطوير المهني ضمن مهام الإشراف","limits":"صياغة داخلية."}],
    "spec":{"approve":"principal","create":["supervisor","principal"],"steps":true,"sections":[
     {"title":"البرنامج","fields":[
       {"key":"title","label":"عنوان البرنامج","type":"text","required":true},
@@ -130,7 +130,7 @@ begin
     {"title":"الاحتياج والأهداف","fields":[
       {"key":"target","label":"الفئة المستهدفة والاحتياج","type":"textarea","required":true},
       {"key":"need_link","label":"الاحتياج المرتبط","type":"text","required":true,"help":"مرجع احتياج موثّق."},
-      {"key":"goals","label":"ما الذي سيتعلمه المشاركون؟","type":"textarea","required":true,"example":"تصميم بطاقة خروج من ثلاثة أسئلة تكشف الفهم الخاطئ."}]},
+      {"key":"goals","label":"ما الذي سيتعلمه المشاركون؟","type":"textarea","required":true,"example":"تصميم ب��اقة خروج من ثلاثة أسئلة تكشف الفهم الخاطئ."}]},
     {"title":"المتابعة","fields":[
       {"key":"followup_plan","label":"كيف سيُتابع التطبيق بعد البرنامج؟","type":"textarea","required":true,"help":"الحضور والرضا لا يدلان على التطبيق أو الأثر."}]}]}},
 

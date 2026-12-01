@@ -51,7 +51,7 @@ async def main():
         o = await login(br, "owner")
         await o.goto(B + "/app/support?tab=manage"); await o.wait_for_timeout(4000)
         Ro = xrows(await dl(o, "Excel", D + "own-list.xlsx"))
-        chk("E9 owner list Excel has both branches (135) and nothing from the other org", len(data_rows(Ro, "تذكرة فرع")) == 135 and not data_rows(Ro, "تذكرة م��سسة"), len(data_rows(Ro, "تذكرة فرع")))
+        chk("E9 owner list Excel has both branches (135) and nothing from the other org", len(data_rows(Ro, "تذكرة فرع")) == 135 and not data_rows(Ro, "تذكرة مؤسسة"), len(data_rows(Ro, "تذكرة فرع")))
         await o.goto(B + "/app/support?tab=reports"); await o.wait_for_timeout(4000)
         Rro = json.dumps(xrows(await dl(o, "Excel", D + "own-report.xlsx")), ensure_ascii=False, default=str)
         chk("E10 owner report Excel covers both branches", "فرع أ التجريبي" in Rro and "فرع ب التجريبي" in Rro and "135" in Rro, Rro[:400])

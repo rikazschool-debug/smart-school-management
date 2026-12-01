@@ -41,7 +41,7 @@ async def main():
                 async with o.expect_download(timeout=30000) as dl: await o.get_by_role("button", name="Excel").click()
                 check(f"{tag}: Excel downloads", (await dl.value).suggested_filename.endswith(".xlsx"))
             except Exception as e: check(f"{tag}: Excel downloads", False, e)
-            await o.get_by_role("tab", name="الإنجازات").click()
+            await o.get_by_role("tab", name="الإ��جازات").click()
             try:
                 async with o.expect_download(timeout=60000) as dl: await o.get_by_role("button", name="PDF").click()
                 check(f"{tag}: PDF downloads", (await dl.value).suggested_filename.endswith(".pdf"))
