@@ -90,7 +90,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
         'labels',jsonb_build_object('view','عرض الزيارات الصفية','execute','تنفيذ زيارات صفية','approve','اعتماد الزيارات أو إعادتها','edit','تصحيح زيارة معتمدة بسبب')),
       jsonb_build_object('key','ev_monthly','label','التقييم الشهري','parent','evaluation','actions',jsonb_build_array('view','execute','approve','edit','export'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض التقييمات الشهرية','execute','إجراء التقييم الشهري (مسودة)','approve','اعتماد التقييم الشهري','edit','تصحيح تقييم معتمد بسبب','export','تصدير التقييم الشهري')),
-      jsonb_build_object('key','ev_forms','label','النماذج والإعدادات','parent','evaluation','actions',jsonb_build_array('view','edit','publish'),'scopes',jsonb_build_array('org'),
+      jsonb_build_object('key','ev_forms','label','النماذج والإعداد��ت','parent','evaluation','actions',jsonb_build_array('view','edit','publish'),'scopes',jsonb_build_array('org'),
         'labels',jsonb_build_object('view','عرض النماذج وإصداراتها','edit','تحرير النماذج (مسودة)','publish','نشر إصدار جديد من النموذج')),
       jsonb_build_object('key','admissions','label','طلبات القبول','parent','admissions',
         'actions',jsonb_build_array('view','view_branch','create','edit','contact','assign','transfer','decide','export','link','students','settings'),'scopes',jsonb_build_array('branch','org'),
@@ -171,7 +171,7 @@ declare v cv_visits;
 begin
   select * into v from cv_visits where id=_id for update;
   if v.id is null or not _cv_can(v,'approve') then raise exception 'لا تملك صلاحية اعتماد هذه الزيارة'; end if;
-  if v.status <> 'submitted' then raise exception 'الزيارة ليست بان��ظا�� الاعتماد'; end if;
+  if v.status <> 'submitted' then raise exception 'الزيارة ليست بانتظار الاعتماد'; end if;
   if not _approve and coalesce(trim(_reason),'')='' then raise exception 'سبب الإعادة مطلوب'; end if;
   update cv_visits set status=case when _approve then 'approved' else 'returned' end, return_reason=case when _approve then null else _reason end,
     decided_by=auth.uid(), decided_at=now(), updated_at=now() where id=_id;

@@ -7,7 +7,7 @@ export const Route = createFileRoute("/features")({
   head: () => ({
     meta: [
       { title: "مميزات ركاز — إدارة المدرسة والتعليم والتواصل والتشغيل" },
-      { name: "description", content: "تعرّف على أقسام ركاز: الجدول والحضور، الواجبات، التواصل، الموارد البشرية، الصيانة، المشتريات وال��عم." },
+      { name: "description", content: "تعرّف على أقسام ركاز: الجدول والحضور، الواجبات، التواصل، الموارد البشرية، الصيانة، المشتريات والدعم." },
       { property: "og:title", content: "مميزات ركاز" },
       { property: "og:description", content: "كل أقسام المدرسة والمجموعة التعليمية في منصة عربية واحدة." },
       { property: "og:type", content: "website" },

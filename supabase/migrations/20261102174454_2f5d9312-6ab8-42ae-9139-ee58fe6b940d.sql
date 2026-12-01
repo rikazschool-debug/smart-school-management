@@ -343,7 +343,7 @@ declare m adm_meetings; begin
   select * into m from adm_meetings where id=_id for update;
   if m.id is null or _adm_live_role(_id) is distinct from 'host' then raise exception 'بدء الاجتماع لمضيفه فقط'; end if;
   if m.mode <> 'virtual' then raise exception 'الاجتماع الحضوري لا يملك غرفة صوت'; end if;
-  if m.status <> 'scheduled' then raise exception 'أرسل الدعوات قبل بدء الاجتماع'; end if;
+  if m.status <> 'scheduled' then raise exception 'أرسل الدعوات قبل بد�� الاجتماع'; end if;
   if m.live_status = 'ended' then raise exception 'انتهى هذا الاجتماع'; end if;
   if m.live_status = 'live' then return; end if;
   if now() < m.starts_at - interval '30 minutes' then raise exception 'يمكن البدء قبل الموعد بثلاثين دقيقة فقط'; end if;

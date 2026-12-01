@@ -146,7 +146,7 @@ end $$;
 create or replace function public.adm_save_form(_id uuid, _school uuid, _d jsonb) returns uuid language plpgsql security definer set search_path=public as $$
 declare f adm_forms; nid uuid; aud text[]; begin
   if _id is not null then select * into f from adm_forms where id=_id for update; _school := f.school_id; end if;
-  if _school is null or not _adm_principal(_school) then raise exception 'إعداد النماذج لمدير المدرسة فقط'; end if;
+  if _school is null or not _adm_principal(_school) then raise exception 'إعداد النماذج لمدير ��لمدرسة فقط'; end if;
   if not _adm_staff(_school, (_d->>'handler_user')::uuid) then raise exception 'المسؤول عن الاستقبال يجب أن يكون من موظفي المدرسة'; end if;
   select coalesce(array_agg(x), '{}') into aud from jsonb_array_elements_text(coalesce(_d->'audience','[]')) x where x = any(array['principal','vice_principal','dept_head','supervisor','student_affairs','teacher','counselor','nurse','security']);
   if cardinality(aud)=0 then raise exception 'حدد الجمهور المسموح من الموظفين'; end if;
@@ -386,7 +386,7 @@ declare t adm_tasks; ns text; begin
   elsif _action='return' and t.status in ('awaiting_confirmation','done') then
     ns := 'returned'; if coalesce(btrim(_reason),'')='' then raise exception 'اكتب سبب الإعادة'; end if;
   elsif _action='cancel' and t.status not in ('done') then
-    ns := 'cancelled'; if coalesce(btrim(_reason),'')='' then raise exception 'اكتب سبب ا��إلغاء'; end if;
+    ns := 'cancelled'; if coalesce(btrim(_reason),'')='' then raise exception 'اكتب سبب الإلغاء'; end if;
   else raise exception 'الإجراء غير متاح في الحالة الحالية'; end if;
   update adm_tasks set status=ns, done_at=case when ns='done' then now() end, progress=case when ns='returned' then least(progress, 90) else progress end, rev=rev+1, updated_at=now() where id=_id;
   perform _adm_log(t.school_id, 'task', t.id, ns, jsonb_build_object('reason', nullif(btrim(_reason),'')));

@@ -825,7 +825,7 @@ declare a evt_applications; i evt_items; target text; need text; ri text := _evt
   if _action = 'accept' then
     if i.status in ('cancelled','archived') then raise exception 'الدورة ملغاة أو مؤرشفة'; end if;
     select count(*) into n from evt_applications where item_id=i.id and status='accepted';
-    if i.capacity is not null and n >= i.capacity then raise exception 'اكتملت المقاعد (% من %)', n, i.capacity; end if;
+    if i.capacity is not null and n >= i.capacity then raise exception '��كتملت المقاعد (% من %)', n, i.capacity; end if;
   end if;
   begin
     update evt_applications set status=target, rev=rev+1, updated_at=now(),

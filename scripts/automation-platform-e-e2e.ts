@@ -195,7 +195,7 @@ try {
   check("guardian without a registered phone: internal notice only, WhatsApp skipped with a reason", (await notes(g3.id, "مطالبة رسوم%")).length === 1 && sk.some((s) => s.user_id === g3.id && s.reason === "wa:no_registered_phone"), sk);
   check("opted-out guardian: no WhatsApp, reason logged, internal notice kept", of(g4.id).length === 0 && sk.some((s) => s.user_id === g4.id && s.reason === "wa:no_consent") && (await notes(g4.id, "مطالبة رسوم%")).length === 1, sk);
   check("guardian not allowed to follow the student receives nothing", (await notes(g5.id, "مطالبة%")).length === 0 && of(g5.id).length === 0);
-  check("claim already sent today by the existing fee service is not repeated on any channel", of(g6.id).length === 0 && (await notes(g6.id, "مطال��ة رسوم%")).length === 0 && sk.some((s) => s.user_id === g6.id && s.reason === "covered_by_existing:sf_due"), sk);
+  check("claim already sent today by the existing fee service is not repeated on any channel", of(g6.id).length === 0 && (await notes(g6.id, "مطالبة رسوم%")).length === 0 && sk.some((s) => s.user_id === g6.id && s.reason === "covered_by_existing:sf_due"), sk);
   const n1 = await notes(g1.id, "مطالبة رسوم%");
   check("internal notices personalized (student, overdue, school, year)", n1.length === 2 && n1.every((n) => /3000/.test(n.body) && /فرع E/.test(n.body) && /1448/.test(n.body)), n1);
   check("other organization's family untouched", (await admin.from("au_msgs").select("id").eq("user_id", gB.id)).data?.length === 0 && ((await admin.from("notifications").select("id").eq("user_id", gB.id).like("dedupe_key", "au:%")).data ?? []).length === 0);

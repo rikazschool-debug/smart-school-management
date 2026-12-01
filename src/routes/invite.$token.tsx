@@ -11,7 +11,7 @@ export const Route = createFileRoute("/invite/$token")({
   head: () => ({
     meta: [
       { title: "قبول دعوة — ركاز" },
-      { name: "description", content: "قبول دعوة الانضمام إلى مدرسة على منصة ركاز." },
+      { name: "description", content: "قبول ��عوة الانضمام إلى مدرسة على منصة ركاز." },
       { property: "og:title", content: "قبول دعوة — ركاز" },
       { property: "og:description", content: "قبول دعوة الانضمام إلى مدرسة على منصة ركاز." },
       { property: "og:type", content: "website" },

@@ -602,7 +602,7 @@ update au_recipients set available=true, resolver='المشرف المسند ل�
 update au_recipients set available=true, resolver='المدير المباشر من hr_assignments.manager_id النشط — مسارات الاعتماد القائمة لا تتغير' where code='manager';
 update au_recipients set available=true, resolver='ولي أمر الطالب في السياق: رابط student_guardians (can_follow) + عضوية ولي أمر نشطة في نفس المدرسة؛ إشعار داخلي فقط' where code='guardian';
 
-update au_actions set enabled=true, readiness='ready', side_effects='adm_tasks (needs_confirmation) + notifications', service='adm_tasks + _adm_log + _notify — مسار التأكيد القائم',
+update au_actions set enabled=true, readiness='ready', side_effects='adm_tasks (needs_confirmation) + notifications', service='adm_tasks + _adm_log + _notify — مسار التأكيد ال��ائم',
   required=array['to','title','reason'], optional=array['due_in_days'], risk='medium', needs_human=true, retry='5 محاولات ثم عزل', dedupe='client_id = md5(job+step)',
   note='باسم النظام مع اسم القاعدة وإصدارها؛ المُسنِد هو من اعتمد القاعدة؛ يتطلب تأكيدًا بشريًا قبل الإغلاق' where code='request_review';
 update au_actions set note='غير جاهز: لا يوجد مخزن تقارير معتمد على الخادم (التصدير الحالي في المتصفح). العقد المقترح: {report_code, scope, recipients} عبر منشئ التقارير المستقبلي' where code='report';

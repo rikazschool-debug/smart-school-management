@@ -108,7 +108,7 @@ BEGIN
   decided_by=CASE WHEN ns IN ('approved','rejected') THEN auth.uid() ELSE decided_by END,
   decided_at=CASE WHEN ns IN ('approved','rejected') THEN now() ELSE decided_at END WHERE id=_id;
  PERFORM private._gt_ev(r.school_id,'nomination',_id,ns);
- IF ns<>'review' THEN PERFORM _notify(r.nominated_by,r.school_id,'gifted','تحديث على ترشيح موهبة','يوجد تحديث على ترشيح أرسلته','/app/gifted-care?tab=nominations&id='||_id,'gt_nom_'||ns||':'||_id||':'||r.rev); END IF;
+ IF ns<>'review' THEN PERFORM _notify(r.nominated_by,r.school_id,'gifted','تحديث على تر��يح موهبة','يوجد تحديث على ترشيح أرسلته','/app/gifted-care?tab=nominations&id='||_id,'gt_nom_'||ns||':'||_id||':'||r.rev); END IF;
 END $$;
 
 CREATE OR REPLACE FUNCTION public.gt_nom_list(_school uuid) RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=public AS $$

@@ -20,7 +20,7 @@ try {
   // a synthetic active letter template for this org only (the contract-letter template needs one)
   const LT = await admin.from("hr_letter_templates").insert({ org_id: org, name: "تجديد عقد (اختبار)", kind: "contract_renewal", body: "نص اختباري {{employee_name}}", is_active: true }).select("id").single();
   if (LT.error) throw new Error("letter template: " + LT.error.message);
-  const LTB = await admin.from("hr_letter_templates").insert({ org_id: orgB, name: "قالب مجموعة أخرى", kind: "contract_renewal", body: "نص", is_active: true }).select("id").single();
+  const LTB = await admin.from("hr_letter_templates").insert({ org_id: orgB, name: "ق��لب مجموعة أخرى", kind: "contract_renewal", body: "نص", is_active: true }).select("id").single();
   // ---- library ----
   const L = await owner.c.rpc("au_tpl_list", { _org: org });
   const list = (L.data ?? []) as any[];

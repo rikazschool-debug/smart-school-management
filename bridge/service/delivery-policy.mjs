@@ -13,7 +13,7 @@ export function deliveryStatus(store,config,keys,deviceId){
  const mismatch=o?.rikaz_org_id&&o.rikaz_org_id!==credential?.rikaz_org_id;
  const reason=!ready?'receiver_not_prepared':!o?.active||!s?.active||!d.active?'inactive_scope':s.mode!=='rikaz'||s.local_lock?'local_only':mismatch?'binding_mismatch':!synced?'registry_not_synced':!d.delivery_from||!s.delivery_from||!o.delivery_from?'not_approved':null;
  const counts=store.db.prepare('SELECT state,count(*)n FROM bridge_outbox q JOIN bridge_events e USING(event_id)WHERE e.device_id=?GROUP BY state').all(d.id);
- return {prepared:Boolean(ready&&!mismatch),enabled:reason===null,reason,reason_ar:reason?reasons[reason]:'الحركات الجديدة مؤهلة للتسليم الخام إلى ركاز؛ احتساب الحضور خطوة ��ستقلة.',approved_from:d.delivery_from,registry_synced:synced,raw_only:true,transport:config.delivery_mode==='unix'?'Unix socket محلي مقيّد + HMAC':'غير معتمد',counts:Object.fromEntries(counts.map(x=>[x.state,x.n]))};
+ return {prepared:Boolean(ready&&!mismatch),enabled:reason===null,reason,reason_ar:reason?reasons[reason]:'الحركات الجديدة مؤهلة للتسليم الخام إلى ركاز؛ احتساب الحضور خطوة مستقلة.',approved_from:d.delivery_from,registry_synced:synced,raw_only:true,transport:config.delivery_mode==='unix'?'Unix socket محلي مقيّد + HMAC':'غير معتمد',counts:Object.fromEntries(counts.map(x=>[x.state,x.n]))};
 }
 export function configureDelivery(store,config,keys,data,actor,now=Date.now()){
  requireValue(typeof data.enabled==='boolean','invalid_boolean',422);const d=store.device(data.device_id);requireValue(d,'device_missing',404);

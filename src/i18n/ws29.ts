@@ -273,7 +273,7 @@ const en: Dict = {
   "تجاهل": "Dismiss",
   "شاشة {n}": "{n}'s screen",
   "مشارك": "Participant",
-  "تكبير ��لشاشة": "Enlarge screen",
+  "تكبير الشاشة": "Enlarge screen",
   "معاينة شاشتك — يراها جميع المشاركين": "Preview of your screen: all participants can see it",
   "يبدأ {n} مشاركة الشاشة…": "{n} is starting screen sharing…",
   "لا توجد شاشة مشتركة الآن.": "No screen is being shared right now.",

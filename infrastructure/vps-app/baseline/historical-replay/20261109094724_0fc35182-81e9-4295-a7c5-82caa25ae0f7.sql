@@ -132,7 +132,7 @@ declare c mq_calls; x jsonb; begin
   if c.id is null or not _mq_can(c,'link') then raise exception 'غير مصرح'; end if;
   if _kind is null then update mq_calls set contact_kind=null, contact_id=null, contact_label=null where id=_id; return; end if;
   select e into x from jsonb_array_elements(_mq_matches(c.org_id,c.phone_norm)) e where e->>'kind'=_kind and (e->>'id')::uuid=_cid;
-  if x is null then raise exception 'جهة الاتصال لا تطابق رقم المتصل'; end if;
+  if x is null then raise exception '��هة الاتصال لا تطابق رقم المتصل'; end if;
   update mq_calls set contact_kind=_kind, contact_id=_cid, contact_label=x->>'name' where id=_id;
   perform _mq_log(c.org_id,'set_contact',_id,jsonb_build_object('kind',_kind,'id',_cid));
 end $$;
