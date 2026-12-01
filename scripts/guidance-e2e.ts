@@ -172,7 +172,7 @@ async function main() {
   check("stale revision refused", !!(await co.c.rpc("edu_case_follow", { _id: caseId, _rev: k.rev - 1, _p: { goal_index: 0, progress: "partial", note: "تحسن بسيط" } })).error);
   check("partial progress recorded", !(await co.c.rpc("edu_case_follow", { _id: caseId, _rev: k.rev, _p: { goal_index: 0, progress: "partial", note: "تأخر مرة واحدة هذا الأسبوع" } })).error);
   k = must(await co.c.rpc("edu_detail", { _id: caseId }), "k6") as any;
-  check("achieved with indicator evidence recorded", !(await co.c.rpc("edu_case_follow", { _id: caseId, _rev: k.rev, _p: { goal_index: 0, progress: "achieved", note: "سجل الحضور: لا ت��خر خلال أربعة أسابيع متتالية" } })).error);
+  check("achieved with indicator evidence recorded", !(await co.c.rpc("edu_case_follow", { _id: caseId, _rev: k.rev, _p: { goal_index: 0, progress: "achieved", note: "سجل الحضور: لا تأخر خلال أربعة أسابيع متتالية" } })).error);
   k = must(await co.c.rpc("edu_detail", { _id: caseId }), "k7") as any;
   check("events log without copying text", k.events.some((e: any) => e.action === "case_follow") && k.events.every((e: any) => !JSON.stringify(e.details).includes("سجل الحضور")), k.events.slice(0, 3));
   // attachments
@@ -274,7 +274,7 @@ async function main() {
   check("direct case link refused for the guardian", (await g1.c.rpc("edu_detail", { _id: caseId })).error?.code === "42501");
   check("other teacher cannot open the referral link", (await t2.c.rpc("edu_detail", { _id: id })).error?.code === "42501");
   const cur = must(await co.c.rpc("edu_detail", { _id: id }), "cc") as any;
-  const [a1, a2] = await Promise.all([co.c.rpc("edu_ref_act", { _id: id, _rev: cur.rev, _action: "tips", _p: { class_tips: "اجلسه قرب السبورة" } }), owner.c.rpc("edu_ref_act", { _id: id, _rev: cur.rev, _action: "tips", _p: { class_tips: "امنحه مهمة قيادية" } })]);
+  const [a1, a2] = await Promise.all([co.c.rpc("edu_ref_act", { _id: id, _rev: cur.rev, _action: "tips", _p: { class_tips: "اجلسه قرب السبورة" } }), owner.c.rpc("edu_ref_act", { _id: id, _rev: cur.rev, _action: "tips", _p: { class_tips: "امنحه م��مة قيادية" } })]);
   check("two simultaneous edits on the same revision: exactly one saved, the other told to reopen", [a1, a2].filter((x) => !x.error).length === 1 && [a1, a2].some((x) => /عُدل السجل/.test(x.error?.message ?? "")), [a1.error, a2.error]);
   console.log(`\n${ok} passed, ${bad} failed`);
   const fx = { run, pw, org, school: S, referral: id, case: caseId, student: st[0].id, users: Object.fromEntries(Object.entries({ owner, co, t1, t2, g1, pr }).map(([k, v]) => [k, v.email])) };

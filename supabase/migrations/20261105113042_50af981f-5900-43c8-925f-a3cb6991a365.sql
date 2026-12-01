@@ -228,7 +228,7 @@ begin
         exc := jsonb_build_object('kind','partial','reason',res.reason,'by',_hr_name(res.by_user),'at',res.at,
           'effect','صُرفت البنود الشهرية كاملة دون احتساب جزئي ('||days||' يوم خدمة من '||mdays||')');
       elsif res.mode is not distinct from 'confirm' then
-        blk := blk || jsonb_build_array(jsonb_build_object('code','partial','msg','المؤسسة لا تسمح باستثناء الشهر الجزئي؛ يبقى الراتب معلقًا حتى تُعتمد سياسة الاحتساب الجزئي'));
+        blk := blk || jsonb_build_array(jsonb_build_object('code','partial','msg','المؤسسة لا تسمح باستثناء الشهر الجزئي؛ يبقى الراتب معلقًا حتى تُعتمد سياسة الاحتساب الجزئ��'));
       else
         blk := blk || jsonb_build_array(jsonb_build_object('code','partial','msg','معلّق للمراجعة: شهر جزئي ('||days||' يوم خدمة من '||mdays||') ولا توجد سياسة احتساب جزئي معتمدة'
           || case when coalesce(s.allow_partial_exception,false) then '؛ يمكن تسجيل استثناء موثق أو الاستبعاد' else '؛ اضبط السياسة أو استبعد الموظف' end));
@@ -291,7 +291,7 @@ begin
     select count(*) filter (where status='absent') ab, coalesce(sum(late_min),0) lt, count(*) filter (where status='incomplete') inc into att
       from hr_att_days where employee_id=e.id and date between ms and me;
     if att.ab > 0 or att.lt > 0 or att.inc > 0 then
-      notes := notes || jsonb_build_array('مدخل مراجعة من الحضور: غياب '||att.ab||' يوم، تأخر '||att.lt||' دقيقة، ناقص '||att.inc||' — لا أثر مالي إلا بقرار معتمد وفق ال��ياسة');
+      notes := notes || jsonb_build_array('مدخل مراجعة من الحضور: غياب '||att.ab||' يوم، تأخر '||att.lt||' دقيقة، ناقص '||att.inc||' — لا أثر مالي إلا بقرار معتمد وفق السياسة');
     end if;
     gross := coalesce((select sum((x->>'amount')::numeric) from jsonb_array_elements(items) x where x->>'kind'='earning'),0);
     ded := coalesce((select sum((x->>'amount')::numeric) from jsonb_array_elements(items) x where x->>'kind'='deduction'),0);

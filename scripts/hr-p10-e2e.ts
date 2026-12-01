@@ -54,7 +54,7 @@ try {
   check("edit needs reason", has(await hr.c.rpc("hr_address_save", { _emp: E, _p: { city: "جدة" } }), "سبب"));
   await hr.c.rpc("hr_address_save", { _emp: EB, _p: { city: "الدمام", street: "طريق الملك" } });
   const av = (await view.c.rpc("hr_address_get", { _emp: E })).data as any;
-  check("view-only sees city only", av.address.city === "الرياض" && av.address.masked === true && !("street" in av.address), av);
+  check("view-only sees city only", av.address.city === "��لرياض" && av.address.masked === true && !("street" in av.address), av);
   check("view-only (branch A) cannot open branch B address", has(await view.c.rpc("hr_address_get", { _emp: EB }), "غير مصرح"));
   check("employee sees own full address", ((await emp.c.rpc("hr_address_get", { _emp: E })).data as any)?.address?.street === "شارع 15");
   check("employee cannot open colleague address", has(await emp.c.rpc("hr_address_get", { _emp: EB }), "غير مصرح"));

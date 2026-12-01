@@ -25,7 +25,7 @@ async def main():
         # add
         await o.get_by_role("button", name="إضافة", exact=True).click(); await o.wait_for_timeout(1000)
         await o.fill("#ps-full_name", "معلم مضاف"); await o.fill("#ps-national_id", F["nidNew"]); await o.fill("#ps-phone", "05" + F["sfx"] + "66")
-        await o.get_by_role("button", name="حفظ").click(); await o.wait_for_timeout(4000)
+        await o.get_by_role("button", name="��فظ").click(); await o.wait_for_timeout(4000)
         check("2 add teacher with ID saved", await o.get_by_text("أُضيف").count() >= 1, await o.locator("[role=dialog]").inner_text())
         await o.keyboard.press("Escape"); await o.wait_for_timeout(500)
         # edit with Arabic digits, then conflict
@@ -52,7 +52,7 @@ async def main():
         check("8 HR shows non-teacher readiness", await sec.count() == 1)
         await sec.get_by_role("button", name="عرض التفاصيل").click(); await o.wait_for_timeout(500)
         t = await sec.inner_text()
-        check("9 missing ID/phone/account named for the guard", "��ارس المتصفح" in t and "رقم الهوية" in t and "حساب الدخول" in t, t)
+        check("9 missing ID/phone/account named for the guard", "حارس المتصفح" in t and "رقم الهوية" in t and "حساب الدخول" in t, t)
         await o.screenshot(path=SH + "9_hr.png")
         check("10 owner pages without script errors", not o.errs, o.errs)
         v = await login(br, "vice", 390, 844)

@@ -523,7 +523,7 @@ function Onboarding({ onSignOut }: { onSignOut: () => void }) {
         <p className="text-sm text-muted-foreground">{tl("دخلت بنجاح، لكن حسابك غير مرتبط بعد بسجلك في المدرسة. تواصل مع إدارة المدرسة لاستكمال الربط، ثم اضغط «تحديث».")}</p>
         <div className="flex gap-2">
           <Button type="button" variant="outline" onClick={refresh}>{tl("تحديث")}</Button>
-          <Button type="button" variant="ghost" onClick={onSignOut}>{tl("خروج")}</Button>
+          <Button type="button" variant="ghost" onClick={onSignOut}>{tl("خرو��")}</Button>
         </div>
       </div>
     </div>

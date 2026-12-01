@@ -365,7 +365,7 @@ $post_school = $_POST['school'] ?? '';
         </div>
       </div>
 
-      <!-- الشروط ال��امة -->
+      <!-- الشروط العامة -->
       <div class="col-lg-4 cond-card" data-delay="240">
         <div style="background:#fff;border-radius:20px;padding:28px 24px;height:100%;box-shadow:0 6px 24px rgba(2,48,127,.08);border-top:4px solid #c1b678;">
           <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">

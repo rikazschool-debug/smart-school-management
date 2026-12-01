@@ -32,7 +32,7 @@ try {
   const ro2 = (await owner.c.rpc("hr_login_roles", { _org: org, _school: A })).data as string[] | null;
   check("owner may grant «مسؤول خدمة العملاء» in a school", !!(ro2 ?? ro)?.includes(ROLE), ro2 ?? ro);
   check("principal without HR create cannot grant it", !(rp ?? []).includes(ROLE), rp);
-  const ts = await owner.c.rpc("hr_title_role_set", { _org: org, _title: "مسؤولة خدمة عملاء", _base: ROLE });
+  const ts = await owner.c.rpc("hr_title_role_set", { _org: org, _title: "م��ؤو��ة خدمة عملاء", _base: ROLE });
   check("owner maps title «مسؤولة خدمة عملاء» to the role", !ts.error, ts.error);
   const tl = JSON.stringify((await owner.c.rpc("hr_title_role_list", { _org: org })).data);
   check("mapping is listed for import suggestions", tl.includes(ROLE), tl.slice(0, 200));

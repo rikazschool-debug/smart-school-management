@@ -131,7 +131,7 @@ function SlipPanel({ id, onClose }: { id: string; onClose: () => void }) {
     <section aria-label={tr("mon.19", { p: mon(s.month) })} className="mt-3 space-y-2 rounded-xl border bg-card p-4 text-sm">
       <div className="flex items-center gap-2"><p className="flex-1 font-bold">{tr("mon.21", { p: mon(s.month), employee: s.employee })}</p><Button size="icon" variant="ghost" aria-label={tr("mon.80")} onClick={onClose}><X className="size-4" /></Button></div>
       <div className="overflow-x-auto"><table className="w-full text-sm"><tbody>
-        {s.items.map((i, k) => <tr key={k} className="border-b"><td className="py-1">{i.label}</td><td className="text-muted-foreground">{SRC_L[i.source] ?? i.source}</td><td className={"text-end " + (i.kind === "deduction" ? "text-destructive" : "")}>{i.kind === "deduction" ? "���" : ""}{sar(i.amount, cur)}</td></tr>)}
+        {s.items.map((i, k) => <tr key={k} className="border-b"><td className="py-1">{i.label}</td><td className="text-muted-foreground">{SRC_L[i.source] ?? i.source}</td><td className={"text-end " + (i.kind === "deduction" ? "text-destructive" : "")}>{i.kind === "deduction" ? "−" : ""}{sar(i.amount, cur)}</td></tr>)}
         <tr><td className="pt-2 font-bold">{tr("mon.22")}</td><td /><td className="pt-2 text-end font-bold">{sar(s.net, cur)}</td></tr>
       </tbody></table></div>
       <p className="text-xs text-muted-foreground">{tr("mon.28")} {PAY_STATUS[s.payment_status]}{s.payment_ref ? <> {tr("mon.23")} <bdi dir="ltr">{s.payment_ref}</bdi></> : null}</p>

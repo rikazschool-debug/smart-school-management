@@ -159,7 +159,7 @@ export function GradebookView({ id, school, onBack }: { id: string; school: stri
     setBusy("");
     if (error) return void toast.error(arabicError(error));
     if ((data["errors"] as Row[]).length) {
-      const nm = (sid: string) => students.find((s) => s["id"] === sid)?.["name"] ?? "—"; const im = (iid: string) => items.find((i) => i["id"] === iid)?.["name"] ?? "���";
+      const nm = (sid: string) => students.find((s) => s["id"] === sid)?.["name"] ?? "—"; const im = (iid: string) => items.find((i) => i["id"] === iid)?.["name"] ?? "—";
       setImp({ ...imp, errors: (data["errors"] as Row[]).map((e) => ({ line: 0, student: nm(e["student_id"]), item: im(e["item_id"]), message: e["message"] })) });
       return void toast.error(tr("w27.1305"));
     }

@@ -212,7 +212,7 @@ create or replace function public.create_group(_org uuid, _school uuid, _title t
  returns uuid language plpgsql security definer set search_path=public as $$
 declare cid uuid; org uuid := coalesce(school_org(_school), _org); owner uuid := coalesce(_owner, auth.uid()); u uuid; begin
   if _school is not null and _org is not null and school_org(_school)<>_org then raise exception 'المدرسة لا تتبع المؤسسة'; end if;
-  if org is null or not _can_create_group(org, _school) then raise exception 'إنشاء المجموعات ��ما��ك المؤسسة أو مدير المدرسة فقط'; end if;
+  if org is null or not _can_create_group(org, _school) then raise exception 'إنشاء المجموعات لمالك المؤسسة أو مدير المدرسة فقط'; end if;
   if coalesce(_group_type,'custom')='class' then raise exception 'مجموعات الفصول ينشئها النظام تلقائيًا'; end if;
   if length(btrim(coalesce(_title,''))) < 2 then raise exception 'اسم المجموعة مطلوب'; end if;
   if _membership_mode='derived' and (_department is null or _school is null) then raise exception 'العضوية المشتقة تتطلب قسمًا داخل مدرسة'; end if;
@@ -383,7 +383,7 @@ declare c record; n int; r record; tg uuid[]; lbl text; begin
       (select string_agg(distinct m.role::text, ',') from memberships m where m.user_id=a.user_id and m.school_id=a.school_id and m.is_active), 'publish', auth.uid()
     from _circ_audience_multi(tg, c.audience) a on conflict do nothing;
   get diagnostics n = row_count;
-  if n = 0 then raise exception 'لا يوجد مستلمون مطابقون للجمهور المحدد'; end if;
+  if n = 0 then raise exception 'ل�� يوجد مستلمون مطابقون للجمهور المحدد'; end if;
   insert into circular_versions(circular_id, version, title, body, requires_ack, ack_due, audience, published_by, scope, target_schools, publisher_label) values (_id, 1, c.title, c.body, c.requires_ack, c.ack_due, c.audience, auth.uid(), c.scope, tg, lbl);
   update circulars set status='published', version=1, published_at=now(), target_schools=tg, publisher_label=lbl where id=_id;
   for r in select user_id, school_id from circular_recipients where circular_id=_id and user_id<>auth.uid() loop

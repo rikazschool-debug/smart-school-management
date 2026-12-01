@@ -45,7 +45,7 @@ describe("validateRows", () => {
   });
   it("rejects an invalid date", () => expect(validateRows("students", [{ "الاسم الكامل": "أ", "تاريخ الميلاد": "2012-13-40" }], none, lk)[0]!.errors).toContain("تاريخ الميلاد بصيغة YYYY-MM-DD"));
   it("resolves only known current-year sections", () => {
-    expect(validateRows("students", [{ "الاسم الكامل": "أ", "الشعبة": "الأول / أ" }], none, lk)[0]!.section_id).toBe("s1");
+    expect(validateRows("students", [{ "الاسم ��لكامل": "أ", "الشعبة": "الأول / أ" }], none, lk)[0]!.section_id).toBe("s1");
     expect(validateRows("students", [{ "الاسم الكامل": "أ", "الشعبة": "الثاني/ب" }], none, lk)[0]!.errors).toContain("الشعبة غير موجودة في السنة الحالية");
   });
   it("teachers: duplicate email case-insensitive, unknown department", () => {

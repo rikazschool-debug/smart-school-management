@@ -134,7 +134,7 @@ begin
     if r.status not in ('awaiting_assignment','in_progress') then raise exception 'لا يُسند الطلب في حالته الحالية'; end if;
     if _user is null then raise exception 'اختر مسؤول المشتريات'; end if;
     if not owner then
-      if _user <> me or r.status <> 'awaiting_assignment' then raise exception '��لإ��ناد لمالك المؤسسة؛ يمكن للمسؤول المخوّل استلام الطلب لنفسه فقط' using errcode='42501'; end if;
+      if _user <> me or r.status <> 'awaiting_assignment' then raise exception 'الإسناد لمالك المؤسسة؛ يمكن للمسؤول المخوّل استلام الطلب لنفسه فقط' using errcode='42501'; end if;
     end if;
     if _user in (r.created_by, r.need_approved_by) then raise exception 'لا يُسند الشراء لمن طلب الاحتياج أو اعتمده'; end if;
     if not exists(select 1 from _pc_need_officers(r.org_id, r.school_id) x where x=_user) then raise exception 'الشخص لا يملك صلاحية الشراء لهذا الفرع'; end if;

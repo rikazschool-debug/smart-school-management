@@ -33,7 +33,7 @@
 
 خدمات Supabase تبقى على `https://api.kalmalki.com` منفصلة عن هذه الخدمات. لا فتح لـ`/api/public/auth/send-sms` أو مسارات إدارة Auth، ولا تغيير للمفتاح العام أو أسرار الإنتاج.
 
-**عائق التوجيه الحالي مثبت:** كتلة HTTPS لل��طبيق في `/etc/nginx/sites-enabled/rikaz-domains.conf` تحتوي `location ^~ /api/public/ { return 503; }`، مع استثناءات قائمة للخدمات المعتمدة. GET للمسارات الثلاثة أعاد 503 من الخارج. لا يكفي نشر كود routes وحده.
+**عائق التوجيه الحالي مثبت:** كتلة HTTPS للتطبيق في `/etc/nginx/sites-enabled/rikaz-domains.conf` تحتوي `location ^~ /api/public/ { return 503; }`، مع استثناءات قائمة للخدمات المعتمدة. GET للمسارات الثلاثة أعاد 503 من الخارج. لا يكفي نشر كود routes وحده.
 
 جُهزت ثلاثة ملفات مراجعة في `infrastructure/vps-app/mobile-auth/`، لا تُثبّت تلقائيًا:
 
