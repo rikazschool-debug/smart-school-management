@@ -274,7 +274,7 @@ create or replace function public.gb_review(_gb uuid, _accept boolean, _reason t
 declare g gradebooks;
 begin
   select * into g from gradebooks where id=_gb for update;
-  if not (public._gb_dept(g.course_id) or (not public._gb_has_dept(g.course_id) and public._gb_admin(g.school_id))) then raise exception '��لم��اجعة لرئيس قسم المادة فقط'; end if;
+  if not (public._gb_dept(g.course_id) or (not public._gb_has_dept(g.course_id) and public._gb_admin(g.school_id))) then raise exception 'المراجعة لرئيس قسم المادة فقط'; end if;
   if g.status <> 'submitted' then raise exception 'السجل ليس بانتظار المراجعة'; end if;
   if not _accept and coalesce(trim(_reason),'')='' then raise exception 'سبب الإعادة مطلوب'; end if;
   update gradebooks set status=case when _accept then 'reviewed' else 'returned' end, return_reason=case when _accept then null else trim(_reason) end,

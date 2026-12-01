@@ -193,7 +193,7 @@ GRANT EXECUTE ON FUNCTION public._edu_section(text),public._edu_ok(uuid,text,tex
 GRANT EXECUTE ON FUNCTION public._edu_validate(jsonb),public._edu_section(text),public._edu_ok(uuid,text,text),public._edu_manage(public.edu_records),public._edu_read(public.edu_records),public.edu_save(uuid,uuid,integer,jsonb),public.edu_list(uuid,text,text,integer),public.edu_detail(uuid),public.edu_follow(uuid,integer,integer,boolean,text),public.edu_ack(uuid,integer),public.edu_pool(uuid,text,text),public.edu_courses(uuid),public.edu_staff_presence(uuid) TO service_role;
 -- Stateless invariant tests: no business data, accounts or notifications are created.
 DO $$ BEGIN
- PERFORM _edu_validate('{"kind":"student_plan","title":"خط�� اختبار","description":"قصور في القراءة","goals":["قراءة فقرة"],"shared":true}'::jsonb);
+ PERFORM _edu_validate('{"kind":"student_plan","title":"خطة اختبار","description":"قصور في القراءة","goals":["قراءة فقرة"],"shared":true}'::jsonb);
  BEGIN PERFORM _edu_validate('{"kind":"case","title":"حالة اختبار","shared":true}'::jsonb); RAISE EXCEPTION 'test failed: secret sharing allowed'; EXCEPTION WHEN OTHERS THEN IF SQLERRM='test failed: secret sharing allowed' THEN RAISE; END IF; END;
  BEGIN PERFORM _edu_validate('{"kind":"teacher_plan","title":"خطة اختبار","description":"وصف","goals":[]}'::jsonb); RAISE EXCEPTION 'test failed: empty goals allowed'; EXCEPTION WHEN OTHERS THEN IF SQLERRM='test failed: empty goals allowed' THEN RAISE; END IF; END;
  IF _edu_ok(NULL,'case','view') THEN RAISE EXCEPTION 'test failed: anonymous access'; END IF;

@@ -421,7 +421,7 @@ language sql stable security definer set search_path=public as $$
         or (_status='overdue' and t.status in ('new','in_progress','returned') and t.due_date < school_today()))
   )
   select b.id, b.body, _adm_name(b.assignee), b.due_date, b.priority, b.ts, b.task_id, b.meeting_id,
-    case when b.cr or b.mp='normal' then b.mtitle else 'اجتماع مقيد' end, b.cr,
+    case when b.cr or b.mp='normal' then b.mtitle else '��جتماع مقيد' end, b.cr,
     b.ts in ('new','in_progress','returned') and b.due_date < school_today(), b.created_at, count(*) over ()
   from base b order by b.due_date, b.created_at, b.id limit least(coalesce(_limit, 25), 100) offset coalesce(_offset, 0)
 $$;

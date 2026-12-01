@@ -61,7 +61,7 @@ async function main() {
   const a = await mk(A), b = await mk(B);
   const subj2 = await ins(A, "subjects", { name: "رياضيات", department_id: a.dep.id }); const course2 = await ins(A, "courses", { year_id: a.year.id, subject_id: subj2.id, section_id: a.sec.id });
   const te1 = await ins(A, "teachers", { full_name: "أ. نورة المعلمة", email: t1.email }), te2 = await ins(A, "teachers", { full_name: "أ. هند", email: t2.email });
-  const teB = await ins(B, "teachers", { full_name: "معلم الفرع ب" });
+  const teB = await ins(B, "teachers", { full_name: "معلم الفرع ��" });
   await admin.from("teachers").update({ user_id: t1.id }).eq("id", te1.id); await admin.from("teachers").update({ user_id: t2.id }).eq("id", te2.id);
   await admin.from("teacher_assignments").insert([{ school_id: A, course_id: a.course.id, teacher_id: te1.id, start_date: "2026-08-20", status: "approved" },
     { school_id: A, course_id: course2.id, teacher_id: te2.id, start_date: "2026-08-20", status: "approved" }, { school_id: B, course_id: b.course.id, teacher_id: teB.id, start_date: "2026-08-20", status: "approved" }]);

@@ -36,7 +36,7 @@ const c = createClient(URL, PK, { auth: { persistSession: false }, global: { fet
 await c.auth.signInWithPassword({ email: owner.email, password: pw });
 const org = (await c.rpc("create_organization", { _org_name: "مجموعة شاشات D", _school_name: "فرع الشاشات D" })).data;
 const school = (await c.from("schools").select("id").eq("org_id", org).single()).data!.id;
-const pr = await mk("pr", "منى مديرة المدر��ة");
+const pr = await mk("pr", "منى مديرة المدرسة");
 await admin.from("memberships").insert({ user_id: pr.id, org_id: org, school_id: school, role: "principal" });
 await admin.from("account_setup").delete().in("user_id", users);
 const cat = (await admin.from("mt_categories").select("id").eq("kind", "school").is("parent_id", null).eq("active", true).is("org_id", null).eq("is_other", false).limit(1).single()).data!.id;

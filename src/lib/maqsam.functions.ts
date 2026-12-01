@@ -52,7 +52,7 @@ export async function runSync(orgId: string, force: boolean) {
     await supabaseAdmin.rpc("_mq_sync_end" as never, { _org: orgId, _ok: true, _err: null, _n: total } as never);
     return { skipped: false, count: total, heldHistorical };
   } catch (e) {
-    const msg = e instanceof Error ? e.message : "خط��";
+    const msg = e instanceof Error ? e.message : "خطأ";
     await supabaseAdmin.rpc("_mq_sync_end" as never, { _org: orgId, _ok: false, _err: msg, _n: 0 } as never);
     throw new Error("تعذّر الاتصال بـ Maqsam — التذاكر تعمل كالمعتاد. " + msg.replace(/Basic\s+\S+/g, ""));
   }

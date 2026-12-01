@@ -296,7 +296,7 @@ begin
       nxt := case when _action='reject' then 'rejected' else 'draft' end;
     end if;
   elsif _action = 'cancel' then
-    if c.status not in ('draft','submitted','approved') then raise exception 'بعد الصرف تُعالج العهدة بالتسوية أو بحركة تصحيحية، لا بالإلغاء'; end if;
+    if c.status not in ('draft','submitted','approved') then raise exception 'بعد الصرف تُعالج العهدة بالتسوية أو بحركة تصحيحي��، لا بالإلغاء'; end if;
     if me not in (c.created_by, c.holder_id) and not _pc_ok(c.org_id, me, 'cancel', c.school_id, null, null) then raise exception 'غير مصرح' using errcode='42501'; end if;
     if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
     nxt := 'cancelled';
@@ -785,7 +785,7 @@ end $$;
 create or replace function public.pc_settings_log(_org uuid) returns jsonb
 language plpgsql stable security definer set search_path=public as $$
 begin
-  if perm_scope(_org, auth.uid(), 'procurement', 'settings') is null then raise exception 'غير م��رح' using errcode='42501'; end if;
+  if perm_scope(_org, auth.uid(), 'procurement', 'settings') is null then raise exception 'غير مصرح' using errcode='42501'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('at', at, 'actor', _pc_name(actor), 'action', action, 'reason', reason, 'before', before, 'after', after) order by at desc)
     from (select * from pc_log where org_id=_org and entity='settings' order by at desc limit 100) l),'[]');
 end $$;

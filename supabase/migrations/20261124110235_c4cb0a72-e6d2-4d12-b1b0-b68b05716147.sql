@@ -337,7 +337,7 @@ create function public.sf_get(_student uuid,_year uuid default null) returns jso
  declare st students; s schools; family boolean; staff boolean; r jsonb; begin
  select * into st from students where id=_student; select * into s from schools where id=st.school_id;
  staff:=coalesce(_sf_ok(st.school_id,'view'),false); family:=auth.uid() is not null and coalesce(is_guardian_of(st.id),false) and exists(select 1 from enrollments where student_id=st.id and status='active');
- if st.id is null or not s.is_active or not section_enabled(s.org_id,'finance') or not (staff or family) then raise exception 'غ��ر مصرح' using errcode='42501'; end if;
+ if st.id is null or not s.is_active or not section_enabled(s.org_id,'finance') or not (staff or family) then raise exception 'غير مصرح' using errcode='42501'; end if;
  r:=jsonb_build_object('student',jsonb_build_object('id',st.id,'name',st.full_name,'school_id',s.id,'school',s.name),'mode','operational','accounting_status','disabled','updated_at',now(),
  'caps',jsonb_build_object('setup',staff and _sf_ok(s.id,'setup'),'collect',staff and _sf_ok(s.id,'collect'),'discount',staff and _sf_ok(s.id,'discount'),'transport',staff and _sf_ok(s.id,'transport'),'export',staff and _sf_ok(s.id,'export')),
  'years',coalesce((select jsonb_agg(jsonb_build_object('id',y.id,'name',y.name)) from academic_years y where y.school_id=s.id),'[]'),
