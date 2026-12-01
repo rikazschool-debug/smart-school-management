@@ -6,7 +6,6 @@ import { SectionLocked, useOrgSections } from "@/components/owner-portal";
 import { useSession, type AppContext } from "@/lib/session";
 import { StaffHome } from "@/components/dashboard/home";
 import { BranchesOverview } from "@/components/dashboard/branches";
-import { YearPicker } from "@/components/school-years";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useT } from "@/i18n";
@@ -19,7 +18,7 @@ export const Route = createFileRoute("/_authenticated/app/school-home")({
 
 function Page() { const t = useT();
   const { active, contexts, setActive } = useSession();
-  const { s: picked, y } = Route.useSearch();
+  const { s: picked } = Route.useSearch();
   const navigate = useNavigate();
   const sec = useOrgSections(active?.orgId ?? null);
   const target = picked ? contexts.find((c) => c.role === "org_owner" && c.orgId === active?.orgId && c.schoolId === picked) : undefined;
@@ -54,8 +53,7 @@ function Page() { const t = useT();
   }
   return (
     <>
-      <PageHeader title={target.schoolName} desc={t("w28.2175")}
-        action={<YearPicker school={picked} value={y} onChange={(id) => void navigate({ to: "/app/school-home", search: { s: picked, y: id }, replace: true })} />} />
+      <PageHeader title={target.schoolName} desc={t("w28.2175")} />
       {active.schoolId === picked ? <StaffHome ctx={active as AppContext & { schoolId: string }} /> : <LoadingState />}
     </>
   );

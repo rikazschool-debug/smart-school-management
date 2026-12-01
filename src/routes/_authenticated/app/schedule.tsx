@@ -25,6 +25,7 @@ import { todayISO, useCurrentTimetable, useDaySetup, useSlots, weekDates } from 
 import { dayNamesL, slotLabelL } from "@/i18n/ws27-labels";
 import { tr, useT } from "@/i18n";
 import { lazyT } from "@/i18n/ws27";
+import { useWorkspaceYear } from "@/lib/workspace-year";
 
 export const Route = createFileRoute("/_authenticated/app/schedule")({
   validateSearch: (s: Record<string, unknown>): { tab?: ScheduleTab | undefined; teacher?: string | undefined; date?: string | undefined } => ({
@@ -32,7 +33,7 @@ export const Route = createFileRoute("/_authenticated/app/schedule")({
     teacher: typeof s["teacher"] === "string" && s["teacher"] ? s["teacher"] : undefined,
     date: typeof s["date"] === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s["date"]) ? s["date"] : undefined,
   }),
-  head: () => ({ meta: [{ title: tr("w27.0024") }, { name: "description", content: tr("w27.0025") }] }),
+  head: () => ({ meta: [{ title: tr("w27.0024") }, { name: "description", content: tr("w27.0025") }, { property: "og:title", content: "الجداول الدراسية — ركاز" }, { property: "og:description", content: "جداول المدرسة حسب العام الدراسي والصلاحيات." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 const TAB_LABEL: Record<ScheduleTab, string> = lazyT(() => ({ timetable: tr("w27.0026"), subs: tr("w27.0027"), settings: tr("w27.0012") }));
@@ -109,6 +110,7 @@ const TT_KINDS: Record<string, string> = lazyT(() => ({ basic: tr("w27.0056"), p
 /* ============ Manager: drafts, editor, generation, validation, publish, versions ============ */
 function Manager({ ctx }: { ctx: Ctx }) { useT();
   const S = ctx.schoolId;
+  const year = useWorkspaceYear(S)?.year?.id ?? "00000000-0000-0000-0000-000000000000";
   const permissions = useSchoolPerms(S);
   const can = (action: string) => !!permissions?.[`schedule_drafts.${action}`];
   const qc = useQueryClient();
@@ -116,9 +118,9 @@ function Manager({ ctx }: { ctx: Ctx }) { useT();
   const years = useOptions("academic_years", "name", S);
   const terms = useOptions("terms", "name", S);
   const tts = useQuery({
-    queryKey: ["timetables", S],
+    queryKey: ["timetables", S, year],
     queryFn: async () => {
-      const { data, error } = await db.from("timetables").select("*").eq("school_id", S).neq("status", "discarded").order("created_at", { ascending: false });
+      const { data, error } = await db.from("timetables").select("*").eq("school_id", S).eq("year_id", year).neq("status", "discarded").order("created_at", { ascending: false });
       if (error) throw error;
       return data as Row[];
     },

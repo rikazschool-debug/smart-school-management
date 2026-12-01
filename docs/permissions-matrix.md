@@ -2,6 +2,8 @@
 
 Enforced in the database (RLS + SECURITY DEFINER RPCs). The UI only mirrors it.
 
+2026-12-01 (partial year acceptance): workspace selection never grants authority. New workspace_day_allowed preserves existing attendance gates and hides denied closed-year dates; family_attendance additionally requires a live enrollment. Grade period/plan/book table reads add restrictive year access, with books deriving their year from period_id. homework_list_year keeps hw_staff and year_allowed checks before pagination/counts. Both new SECURITY DEFINER functions intentionally retain authenticated EXECUTE (boolean-only policy helper and guarded list RPC); anon EXECUTE is absent. Existing finance RPCs and balances remain unchanged and their closed-year coverage is still incomplete. No production or role-default changes.
+
 2026-11-24 (integrated finance review only): Existing fin_* tables remain RPC-only, finance/family RPCs deny anonymous execution, and fin_pay_save checks organization ownership for branch bank/payment-link settings, not payment collection. Requested owner-only setup/overrides and school-scoped delegated collection are requirements, not newly implemented grants. No policy, role, membership or database changes; see .lovable/reviews/financial-system-review.md.
 
 2026-11-19 (prompt-495): Both task pickers use the existing task-recipient pool and `admin_tasks.create` scope. The task-only search exposes employee number and job title for eligible people in the selected school, not contact or identity data. Academic stage and department labels honor existing explicit view denials; existing task write and participant rules are unchanged.

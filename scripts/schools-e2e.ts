@@ -47,7 +47,14 @@ try {
   check("6 suspension needs a reason", !!nr.error);
 
   const ov = ((await owner.c.rpc("org_schools_overview", { _org: org })).data as any[]).find((s) => s.id === B);
-  check("7 overview counts staff by role", ov?.staff_total === 2 && ov?.staff?.principal === 1 && ov?.staff?.teacher === 1, ov);
+  check("7a staff accounts alone are not HR employees", ov?.staff_total === 0 && ov?.staff?.principal === 1 && ov?.staff?.teacher === 1);
+  const teacherRow = await admin.from("teachers").insert({ school_id: B, user_id: t.id, full_name: "معلم اختبار العدّاد", status: "active" }).select("id").single();
+  if (teacherRow.error || !teacherRow.data) throw new Error("counter teacher fixture failed");
+  const principalEmployee = await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "إداري اختبار العدّاد", user_id: p.id, school_id: B, job_title: "إداري" } });
+  const teacherEmployee = await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "معلم اختبار العدّاد", user_id: t.id, school_id: B, teacher_id: teacherRow.data.id, job_title: "معلم" } });
+  if (principalEmployee.error || teacherEmployee.error) throw new Error("counter HR fixture failed");
+  const hrOverview = ((await owner.c.rpc("org_schools_overview", { _org: org })).data as any[]).find((row) => row.id === B);
+  check("7b overview counts actual active HR staff once: 1 teacher and 1 administrator", hrOverview?.staff_total === 2 && hrOverview?.teachers === 1 && hrOverview?.admins === 1);
 
   const su = await owner.c.rpc("org_school_set_active", { _id: B, _active: false, _reason: "إغلاق مؤقت" });
   const mem = (await admin.from("memberships").select("user_id, is_active, branch_suspended").eq("school_id", B)).data as any[];

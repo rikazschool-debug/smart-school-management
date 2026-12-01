@@ -21,6 +21,7 @@ import { useOpsStaff } from "@/lib/ops-staff";
 import { CentralHrHome } from "@/components/dashboard/central-hr";
 import { useT, t, localeOf } from "@/i18n";
 import { lo } from "@/i18n/ws28";
+import { useWorkspaceYear } from "@/lib/workspace-year";
 
 
 async function count(table: string, schoolId: string, extra?: (q: ReturnType<typeof db.from>) => unknown) {
@@ -89,35 +90,50 @@ function tally<T>(rows: T[], key: (r: T) => string | null | undefined) {
 
 export function StaffHome({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t = useT();
   const s = ctx.schoolId;
+  const scope = useWorkspaceYear(s);
+  const year = scope?.year?.id ?? "00000000-0000-0000-0000-000000000000";
   const nav = NAV_BY_ROLE[ctx.role];
   const has = (k: NavKey) => nav.includes(k);
   const go = (k: NavKey, to: string) => (has(k) ? to : undefined);
   const q = useQuery({
-    queryKey: ["stats", s],
+    queryKey: ["stats", s, year],
     queryFn: async () => {
+      const ids = new Set<string>();
+      for (const table of ["enrollments", "promo_items"]) {
+        for (let offset = 0; ; offset += 1000) {
+          let query = db.from(table).select("student_id").eq("school_id", s).eq(table === "promo_items" ? "to_year_id" : "year_id", year).order("id");
+          if (table === "promo_items") query = query.in("action", ["promote", "repeat"]);
+          const { data, error } = await query.range(offset, offset + 999);
+          if (error) throw error;
+          for (const row of (data ?? []) as Row[]) ids.add(String(row["student_id"]));
+          if ((data ?? []).length < 1000) break;
+        }
+      }
       const [students, teachers, sections, courses, pending, classrooms, enrolled] = await Promise.all([
-        count("students", s, (q) => q.eq("status", "active")),
+        ids.size,
         count("teachers", s, (q) => q.eq("status", "active")),
-        count("sections", s),
-        count("courses", s),
-        count("teacher_assignments", s, (q) => q.eq("status", "pending")),
-        count("classrooms", s),
-        count("enrollments", s, (q) => q.eq("status", "active")),
+        count("sections", s, (q) => q.eq("year_id", year)),
+        count("courses", s, (q) => q.eq("year_id", year)),
+        (async () => { const result = await db.from("teacher_assignments").select("id,courses!inner(year_id)", { count: "exact", head: true }).eq("school_id", s).eq("status", "pending").eq("courses.year_id", year); if (result.error) throw result.error; return result.count ?? 0; })(),
+        (async () => { const result = await db.from("classrooms").select("id,courses!inner(year_id)", { count: "exact", head: true }).eq("school_id", s).eq("courses.year_id", year); if (result.error) throw result.error; return result.count ?? 0; })(),
+        count("enrollments", s, (q) => q.eq("year_id", year).eq("status", "active")),
       ]);
-      return { students, teachers, sections, courses, pending, classrooms, unplaced: Math.max(0, students - enrolled) };
+      const overview = ctx.role === "org_owner" ? await db.rpc("org_schools_overview", { _org: ctx.orgId }) : null;
+      const staff = ((overview?.data ?? []) as Row[]).find((row) => row["id"] === s)?.["staff_total"];
+      return { students, teachers: staff ?? teachers, sections, courses, pending, classrooms, unplaced: Math.max(0, students - enrolled) };
     },
   });
-  const todayIso = lastDays(1)[0]!.iso;
+  const todayIso = lastDays(1)[0]?.iso ?? "";
   const charts = useQuery({
-    queryKey: ["dash-charts", s, todayIso],
+    queryKey: ["dash-charts", s, todayIso, year],
     queryFn: async () => {
       const safe = async <T,>(p: PromiseLike<{ data: T | null; error: unknown }>) => { const r = await p; return r.error ? ([] as unknown as T) : ((r.data ?? []) as T); };
       const [secs, enr, studs, att, hw, tch] = await Promise.all([
-        safe<Row[]>(db.from("sections").select("id,name,capacity,grades(name)").eq("school_id", s).limit(200)),
-        safe<Row[]>(db.from("enrollments").select("section_id").eq("school_id", s).eq("status", "active").limit(5000)),
-        safe<Row[]>(db.from("students").select("gender").eq("school_id", s).eq("status", "active").limit(5000)),
-        safe<Row[]>(db.from("attendance_days").select("date,status").eq("school_id", s).eq("date", todayIso).limit(10000)),
-        safe<Row[]>(db.from("homework").select("status,kind,due_at").eq("school_id", s).limit(3000)),
+        safe<Row[]>(db.from("sections").select("id,name,capacity,grades(name)").eq("school_id", s).eq("year_id", year).limit(200)),
+        safe<Row[]>(db.from("enrollments").select("section_id").eq("school_id", s).eq("year_id", year).eq("status", "active").limit(5000)),
+        safe<Row[]>(db.from("students").select("gender,enrollments!inner(year_id)").eq("school_id", s).eq("enrollments.year_id", year).limit(5000)),
+        safe<Row[]>(db.from("attendance_days").select("date,status").eq("school_id", s).eq("date", todayIso).gte("date", scope?.year?.start_date ?? "9999-01-01").lte("date", scope?.year?.end_date ?? "9999-01-01").limit(10000)),
+        safe<Row[]>(db.from("homework").select("status,kind,due_at").eq("school_id", s).eq("year_id", year).limit(3000)),
         safe<Row[]>(db.from("teachers").select("specialization").eq("school_id", s).eq("status", "active").limit(1000)),
       ]);
       const per = tally(enr, (r) => r["section_id"]);

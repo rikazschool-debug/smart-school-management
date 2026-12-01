@@ -30,6 +30,7 @@ import { PromotionButton } from "@/components/promotion-dialog";
 import { WithdrawForm, WithdrawalRecord } from "@/components/student-withdraw";
 import { useT, t } from "@/i18n";
 import { tw } from "@/i18n/ws28";
+import { useWorkspaceYear } from "@/lib/workspace-year";
 
 export const Route = createFileRoute("/_authenticated/app/students")({ component: Page, head: () => ({ meta: [{ title: "الطلاب والتسكين — ركاز" }, { name: "description", content: "سجلات الطلاب وتسكينهم في الشعب حسب الصلاحيات." }, { property: "og:title", content: "الطلاب والتسكين — ركاز" }, { property: "og:description", content: "سجلات الطلاب وتسكينهم في الشعب حسب الصلاحيات." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }) });
 
@@ -45,6 +46,11 @@ function Page() {
 }
 
 function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) { const tt = useT(); const t = useT();
+  const scope = useWorkspaceYear(ctx.schoolId);
+  const placement = (row: Row) => {
+    const enrollments = (row["enrollments"] ?? []) as Row[];
+    return enrollments.find((entry) => entry["status"] === "active") ?? (scope?.year?.status === "closed" ? enrollments[0] : undefined);
+  };
   const qc = useQueryClient();
   const sp = useSchoolPerms(ctx.schoolId);
   // edit = owner or people_family.edit (owner-grantable); principal/vice view only — server re-checks (can_manage_students)
@@ -89,7 +95,6 @@ function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t
         select="*, enrollments(status, sections(name, grades(name))), student_guardians(id)"
         searchKeys={["full_name", "display_name", "national_id"]} searchPlaceholder={t("w28.2183")} multiTags
         filters={[
-          { key: "year", label: t("w28.380"), remote: { table: "academic_years", label: "name", order: "start_date" }, path: "enrollments.year_id", inner: "enrollments" },
           { key: "stage", label: t("w28.363"), multi: true, remote: { table: "stages", label: "name", order: "sort_order" }, path: "enrollments.sections.grades.stage_id", inner: "enrollments,sections,grades", extra: { "enrollments.status": "active" } },
           { key: "grade", label: t("w28.376"), multi: true, cascade: { parent: "stage", column: "stage_id" }, remote: { table: "grades", label: "name", order: "sort_order" }, path: "enrollments.sections.grade_id", inner: "enrollments,sections", extra: { "enrollments.status": "active" } },
           { key: "section", label: t("w28.445"), multi: true, cascade: { parent: "grade", column: "grade_id" }, remote: { table: "sections", label: "name" }, path: "enrollments.section_id", inner: "enrollments", extra: { "enrollments.status": "active" } },
@@ -123,8 +128,8 @@ function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t
           { label: t("w28.2188"), text: (r) => r["national_id"] ?? "", render: (r) => (
             <div className="space-y-0.5 whitespace-nowrap text-xs" dir="ltr"><div className="font-medium text-foreground">{r["national_id"] ?? "—"}</div><div className="text-muted-foreground">{r["csmart_no"] ? `C‑Smart ${r["csmart_no"]}` : "C‑Smart —"}</div></div>) },
           { label: t("w28.1205"), exportOnly: true, text: (r) => r["csmart_no"] ?? "", render: () => null },
-          { label: t("w28.1655"), text: (r) => { const e = (r["enrollments"] as Row[] | undefined)?.find((x) => x["status"] === "active"); return e ? `${e["sections"]?.grades?.name} / ${e["sections"]?.name}` : t("w28.509"); }, render: (r) => {
-            const e = (r["enrollments"] as Row[] | undefined)?.find((x) => x["status"] === "active");
+          { label: t("w28.1655"), text: (r) => { const e = placement(r); return e ? `${e["sections"]?.grades?.name} / ${e["sections"]?.name}` : t("w28.509"); }, render: (r) => {
+            const e = placement(r);
             return e ? <div className="whitespace-nowrap text-xs"><div className="font-medium">{e["sections"]?.grades?.name}</div><span className="mt-0.5 inline-block rounded-md bg-muted px-1.5 py-0.5">{t("w28.600")} {e["sections"]?.name}</span></div> : <span className="whitespace-nowrap rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">{t("w28.509")}</span>;
           } },
           { label: t("w28.41"), text: (r) => r["student_guardians"]?.length ?? 0, render: (r) => { const n = r["student_guardians"]?.length ?? 0; return <span className={`inline-flex min-w-7 justify-center rounded-full px-2 py-0.5 text-xs font-bold ${n ? "bg-primary/10 text-primary" : "bg-destructive/10 text-destructive"}`}>{n}</span>; } },

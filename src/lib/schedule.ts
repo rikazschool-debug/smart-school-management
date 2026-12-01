@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { db, type Row } from "@/components/crud-page";
+import { useWorkspaceYear } from "@/lib/workspace-year";
 
 export const DAY_NAMES = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
 
@@ -69,11 +70,19 @@ export function useSlots(timetableId: string | null | undefined) {
 }
 
 export function useCurrentTimetable(schoolId: string, date: string) {
+  const scope = useWorkspaceYear(schoolId);
+  const year = scope?.year?.id;
   return useQuery({
-    queryKey: ["current-tt", schoolId, date],
+    queryKey: ["current-tt", schoolId, date, year],
     queryFn: async () => {
+      if (scope && !year) return null;
       const { data, error } = await db.rpc("current_timetable", { _school: schoolId, _date: date });
       if (error) throw error;
+      if (year && data) {
+        const result = await db.from("timetables").select("id").eq("id", data).eq("year_id", year).maybeSingle();
+        if (result.error) throw result.error;
+        return (result.data?.id as string | undefined) ?? null;
+      }
       return (data as string | null) ?? null;
     },
   });

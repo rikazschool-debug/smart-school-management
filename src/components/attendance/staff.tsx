@@ -22,6 +22,7 @@ import { canScanWith } from "@/lib/roles";
 import { useSchoolPerms } from "@/lib/school-perms";
 import { isRtlLang, tr, useT } from "@/i18n";
 import { arrow } from "@/i18n/ws27";
+import { useWorkspaceYear } from "@/lib/workspace-year";
 
 type Ctx = AppContext & { schoolId: string };
 const rpc = async (fn: string, args: Record<string, unknown>, ok?: string) => {
@@ -34,10 +35,11 @@ const useRefresh = () => { const qc = useQueryClient(); return () => qc.invalida
 const Pill = ({ s }: { s: string }) => <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${DAY_TONE[s] ?? "bg-muted"}`}>{dayStatusL(s)}</span>;
 
 function useStudents(S: string) {
+  const year = useWorkspaceYear(S)?.year?.id ?? "00000000-0000-0000-0000-000000000000";
   return useQuery({
-    queryKey: ["att-students", S],
+    queryKey: ["att-students", S, year],
     queryFn: async () => {
-      const { data, error } = await db.from("students").select("id, full_name, status, enrollments(status, sections(name, grades(name)))").eq("school_id", S).eq("status", "active").order("full_name");
+      const { data, error } = await db.from("students").select("id, full_name, status, enrollments!inner(status, year_id, sections(name, grades(name)))").eq("school_id", S).eq("enrollments.year_id", year).eq("enrollments.status", "active").order("full_name");
       if (error) throw error;
       return data as Row[];
     },
@@ -47,7 +49,10 @@ function useStudents(S: string) {
 /* ================= Today board ================= */
 export function TodayTab({ ctx, canApprove, canRecord = false }: { ctx: Ctx; canApprove: boolean; canRecord?: boolean }) { useT();
   const S = ctx.schoolId;
-  const [date, setDate] = useState(riyadhToday());
+  const scope = useWorkspaceYear(S);
+  const year = scope?.year;
+  const current = !scope || year?.is_current === true;
+  const [date, setDate] = useState(year && !year.is_current ? year.end_date < riyadhToday() ? year.end_date : year.start_date : riyadhToday());
   const refresh = useRefresh();
   const board = useQuery({ queryKey: ["att-board", S, date], refetchInterval: 15000, queryFn: async () => { const { data, error } = await db.rpc("attendance_board", { _school: S, _date: date }); if (error) throw error; return data as Row | null; } });
   const review = useQuery({ queryKey: ["att-review", S, date], queryFn: async () => { const { data, error } = await db.rpc("att_day_rows", { _school: S, _from: date, _to: date, _status: "pending_review" }); if (error) throw error; return data as Row[]; } });
@@ -107,7 +112,7 @@ export function TodayTab({ ctx, canApprove, canRecord = false }: { ctx: Ctx; can
           )}
         </Section>
       )}
-      <PresentNow S={S} />
+      {current && <PresentNow S={S} />}
     </div>
   );
 }
@@ -386,9 +391,15 @@ function Persons({ student }: { student: Row }) { useT();
 /* ================= Records (search/filters/export) + timeline + corrections ================= */
 export function RecordsTab({ ctx, canCorrect }: { ctx: Ctx; canCorrect: boolean }) { useT();
   const S = ctx.schoolId;
-  const [from, setFrom] = useState(riyadhToday()); const [to, setTo] = useState(riyadhToday());
+  const year = useWorkspaceYear(S)?.year;
+  const [from, setFrom] = useState(year?.start_date ?? riyadhToday()); const [to, setTo] = useState(year ? year.end_date < riyadhToday() ? year.end_date : riyadhToday() : riyadhToday());
   const [timeline, setTimeline] = useState<Row | null>(null);
-  const q = useQuery({ queryKey: ["att-records", S, from, to], queryFn: async () => { const { data, error } = await db.rpc("att_day_rows", { _school: S, _from: from, _to: to }); if (error) throw error; return data as Row[]; } });
+  const q = useQuery({ queryKey: ["att-records", S, from, to, year?.id], queryFn: async () => {
+    const start = year && from < year.start_date ? year.start_date : from;
+    const end = year && to > year.end_date ? year.end_date : to;
+    if (start > end) return [];
+    const { data, error } = await db.rpc("att_day_rows", { _school: S, _from: start, _to: end }); if (error) throw error; return data as Row[];
+  } });
   const sections = [...new Set((q.data ?? []).map((d) => d["section"]))].sort();
   const t = useListTools([
     { key: "status", label: tr("w27.0195"), options: Object.keys(DAY_STATUS).map((value) => ({ value, label: dayStatusL(value) })) },
@@ -398,8 +409,8 @@ export function RecordsTab({ ctx, canCorrect }: { ctx: Ctx; canCorrect: boolean 
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-end gap-3">
-        <div className="space-y-1"><Label htmlFor="rf">{tr("w27.0619")}</Label><Input id="rf" type="date" value={from} onChange={(e) => e.target.value && setFrom(e.target.value)} /></div>
-        <div className="space-y-1"><Label htmlFor="rt">{tr("w27.0620")}</Label><Input id="rt" type="date" value={to} onChange={(e) => e.target.value && setTo(e.target.value)} /></div>
+        <div className="space-y-1"><Label htmlFor="rf">{tr("w27.0619")}</Label><Input id="rf" type="date" value={from} min={year?.start_date} max={year?.end_date} onChange={(e) => e.target.value && setFrom(e.target.value)} /></div>
+        <div className="space-y-1"><Label htmlFor="rt">{tr("w27.0620")}</Label><Input id="rt" type="date" value={to} min={year?.start_date} max={year?.end_date} onChange={(e) => e.target.value && setTo(e.target.value)} /></div>
       </div>
       <ListTools s={t} placeholder={tr("w27.0655")} count={rows.length} exp={{ title: tr("w27.0656", { p0: String(from), p1: String(to) }), school: ctx.schoolName, headers: recordHeadersL(), rows: () => rows.map((d) => recordRowL(d)) }} />
       {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} /> : !rows.length ? <EmptyState title={q.data?.length ? tr("w27.0657") : tr("w27.0658")} /> : (

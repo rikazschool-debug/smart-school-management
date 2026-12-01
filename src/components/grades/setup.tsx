@@ -14,22 +14,25 @@ import { PERIOD_STATUS, PLAN_STATUS, contribution } from "./common";
 import { formatAcademicYear } from "@/lib/academic-year";
 import { tr, useT } from "@/i18n";
 import { arrow } from "@/i18n/ws27";
+import { useWorkspaceYear } from "@/lib/workspace-year";
 
 const sel = selectCls("w-full");
 type Item = { name: string; max_score: string; weight: string; source: string };
 
 export function usePeriods(S: string) {
-  return useQuery({ queryKey: ["gb-periods", S], queryFn: async () => {
-    const { data, error } = await db.from("grade_periods").select("*").eq("school_id", S).order("entry_start", { ascending: false });
+  const year = useWorkspaceYear(S)?.year?.id ?? "00000000-0000-0000-0000-000000000000";
+  return useQuery({ queryKey: ["gb-periods", S, year], queryFn: async () => {
+    const { data, error } = await db.from("grade_periods").select("*").eq("school_id", S).eq("year_id", year).order("entry_start", { ascending: false });
     if (error) throw error; return data as Row[];
   } });
 }
 
 /* ================= Assessment plans ================= */
 export function PlansTab({ S, admin }: { S: string; admin: boolean }) { useT();
+  const year = useWorkspaceYear(S)?.year?.id ?? "00000000-0000-0000-0000-000000000000";
   const qc = useQueryClient();
-  const q = useQuery({ queryKey: ["gb-plans", S], queryFn: async () => {
-    const { data, error } = await db.from("grade_plans").select("*, grade_plan_items(*), academic_years(name), terms(name), grades(name), subjects(name)").eq("school_id", S).order("created_at", { ascending: false });
+  const q = useQuery({ queryKey: ["gb-plans", S, year], queryFn: async () => {
+    const { data, error } = await db.from("grade_plans").select("*, grade_plan_items(*), academic_years(name), terms(name), grades(name), subjects(name)").eq("school_id", S).eq("year_id", year).order("created_at", { ascending: false });
     if (error) throw error; return data as Row[];
   } });
   const [edit, setEdit] = useState<Row | "new" | null>(null);

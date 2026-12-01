@@ -25,7 +25,7 @@ import { loc } from "@/i18n/ws24";
 
 export const Route = createFileRoute("/_authenticated/app/schools")({
   validateSearch: (s: Record<string, unknown>): { new?: "school" | "branch" } => (s["new"] === "branch" ? { new: "branch" } : s["new"] === true || s["new"] === "true" || s["new"] === "school" ? { new: "school" } : {}),
-  head: () => ({ meta: [{ title: tr("ws24.schools.1681") }, { name: "description", content: tr("ws24.schools.1682") }] }),
+  head: () => ({ meta: [{ title: tr("ws24.schools.1681") }, { name: "description", content: tr("ws24.schools.1682") }, { property: "og:title", content: "المدارس والفروع — ركاز" }, { property: "og:description", content: "إدارة المدارس والفروع غير التعليمية حسب الصلاحيات." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 
@@ -186,7 +186,7 @@ function SchoolsPage() {
           <DialogHeader><DialogTitle>{draft?.id ? (draft.kind === "branch" ? tr("ws24.schools.1703") : tr("ws24.ownerportal.362")) : draft?.kind === "branch" ? tr("ws24.schools.1704") : tr("ws24.schools.1683")}</DialogTitle></DialogHeader>
           {draft && (
             <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); save.mutate(draft); }}>
-              {([["name", tr("ws24.schools.1705")], ["code", tr("ws24.panels.215")], ["city", tr("ws24.schools.1706")], ["stage_type", tr("ws24.schools.1707")]] as const).map(([k, l]) => (
+              {([["name", tr("ws24.schools.1705")], ["code", tr("ws24.panels.215")], ["city", tr("ws24.schools.1706")], ...(draft.kind === "school" ? [["stage_type", tr("ws24.schools.1707")]] : [])] as ["name" | "code" | "city" | "stage_type", string][]).map(([k, l]) => (
                 <div key={k} className="space-y-1.5">
                   <Label htmlFor={`sc-${k}`}>{l}{k === "name" && " *"}</Label>
                   <Input id={`sc-${k}`} value={draft[k]} required={k === "name"} onChange={(e) => setDraft({ ...draft, [k]: e.target.value })} />
@@ -204,7 +204,7 @@ function SchoolsPage() {
                 <Input id="sc-activity" value={draft.activity} placeholder={tr("ws24.schools.1708")} onChange={(e) => setDraft({ ...draft, activity: e.target.value })} />
                 <p className="text-xs text-muted-foreground">{tr("ws24.schools.1728")}</p>
               </div>}
-              <div className="space-y-1.5">
+              {draft.kind === "school" && <div className="space-y-1.5">
                 <Label htmlFor="sc-gender">{tr("ws24.schools.1729")}</Label>
                 <select id="sc-gender" className={selectCls()} value={draft.student_gender} onChange={(e) => setDraft({ ...draft, student_gender: e.target.value })}>
                   <option value="">{tr("ws24.schools.1730")}</option>
@@ -212,7 +212,7 @@ function SchoolsPage() {
                   <option value="girls">{tr("ws24.schools.1689")}</option>
                   <option value="mixed">{tr("ws24.schools.1690")}</option>
                 </select>
-              </div>
+              </div>}
               {!draft.id && <p className="text-xs text-muted-foreground">{tr("ws24.schools.1731")}</p>}
               <div className="flex gap-2 pt-1">
                 <Button disabled={save.isPending}>{save.isPending ? tr("ws24.schoolprofil.633") : tr("ws24.panels.235")}</Button>

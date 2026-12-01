@@ -14,6 +14,7 @@ import { useSchoolPerms } from "@/lib/school-perms";
 import { anyPermission, workspacePages } from "@/lib/workspace-perms";
 import { arabicError, type AppContext } from "@/lib/session";
 import { displayAcademicYear } from "@/lib/academic-year";
+import { useWorkspaceYear } from "@/lib/workspace-year";
 import { useT, t as tr } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/courses")({ head: () => ({ meta: [{ title: tr("ws25.courses.1") }, { name: "description", content: tr("ws25.courses.2") }, { property: "og:title", content: tr("ws25.courses.1") }, { property: "og:description", content: tr("ws25.courses.3") }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }), component: Page });
@@ -29,6 +30,7 @@ function Page() {
 }
 
 function Courses({ ctx }: { ctx: AppContext & { schoolId: string } }) { const tx = useT();
+  const year = useWorkspaceYear(ctx.schoolId)?.year?.id ?? "00000000-0000-0000-0000-000000000000";
   const qc = useQueryClient();
   const p = useSchoolPerms(ctx.schoolId);
   const manage = !!p?.["course_setup.edit"];
@@ -45,12 +47,13 @@ function Courses({ ctx }: { ctx: AppContext & { schoolId: string } }) { const tx
   const coursesView = anyPermission(p, ["course_setup.view", "course_setup.create", "course_setup.edit"]) && p?.["course_setup.view"] !== false;
 
   const pending = useQuery({
-    queryKey: ["assignments", ctx.schoolId],
+    queryKey: ["assignments", ctx.schoolId, year],
     queryFn: async () => {
       const { data, error } = await db
         .from("teacher_assignments")
-        .select("*, teachers(full_name), courses(subjects(name, department_id), sections(name, grades(name)))")
+        .select("*, teachers(full_name), courses!inner(year_id, subjects(name, department_id), sections(name, grades(name)))")
         .eq("school_id", ctx.schoolId)
+        .eq("courses.year_id", year)
         .order("created_at", { ascending: false });
       if (error) throw error;
       return data as Row[];

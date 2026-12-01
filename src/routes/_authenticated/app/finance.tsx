@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { AppliedDiscounts, TransportAccounts, Adjustments } from "@/components/student-finance/pages";
 import { ReportsCatalog } from "@/components/student-finance/reports";
 import { useQuery } from "@tanstack/react-query";
+import { useWorkspaceYear } from "@/lib/workspace-year";
 import { SchoolExportBrand } from "@/components/student-finance/school-brand";
 import { db, type Row } from "@/components/crud-page";
 import { ForbiddenState, LoadingState, PageHeader } from "@/components/states";
@@ -38,13 +39,14 @@ function Page() { const tx = useT();
   const perms = useSchoolPerms(!isOwner ? active?.schoolId ?? null : null);
   const sid = !isOwner ? active?.schoolId ?? null : search.b && (schools.data ?? []).some((x) => x["id"] === search.b) ? search.b : (active?.schoolId ?? String(schools.data?.[0]?.["id"] ?? "")) || null;
   const years = useFinanceYears(sid);
+  const scope = useWorkspaceYear(sid);
   if (!active) return null;
   const owner = active.role === "org_owner";
   // granted staff (perm student_finance.view) use only their active branch; sf_* RPCs re-check every read/action
   if (!owner && !perms) return <LoadingState />;
   if (!owner && !perms?.["student_finance.view"]) return <ForbiddenState />;
   const view: SfView = search.v && (owner || !SF_OWNER_VIEWS.includes(search.v)) ? search.v : "dashboard";
-  const yearId = search.y && (years.data ?? []).some((y) => y["id"] === search.y) ? search.y : defaultYearId(years.data);
+  const yearId = scope ? scope.year?.id ?? "" : search.y ? (years.data ?? []).some((y) => y["id"] === search.y) ? search.y : "" : defaultYearId(years.data);
   const yearName = String((years.data ?? []).find((y) => y["id"] === yearId)?.["name"] ?? "");
   const group = (() => { const l = SF_GROUPS.find((g) => g.items.some((i) => i[0] === view))?.label; return l ? tx(l) : undefined; })();
   const yearless = view === "previous" || view === "pay";
@@ -77,7 +79,7 @@ function Page() { const tx = useT();
             {!sid && <option value="">{tx("sf.676")}</option>}
             {(schools.data ?? []).map((x) => <option key={x["id"]} value={x["id"]}>{x["name"]}{x["is_active"] === false ? tx("sf.673") : ""}</option>)}</select>}
           {sid && ys.length > 0 && <><span className="ms-2 text-sm font-semibold">{tx("sf.063")}</span>
-          {ys.length > 1 ? <select aria-label={tx("sf.063")} className={selectCls("min-w-44", true)} value={yearId} onChange={(e) => void navigate({ search: (p: Search) => ({ ...p, y: e.target.value }), replace: true })}>
+          {!scope && ys.length > 1 ? <select aria-label={tx("sf.063")} className={selectCls("min-w-44", true)} value={yearId} onChange={(e) => void navigate({ search: (p: Search) => ({ ...p, y: e.target.value }), replace: true })}>
             {ys.map((y) => <option key={y["id"]} value={y["id"]}>{fy(y["name"])}{y["is_current"] ? tx("sf.016") : ""}</option>)}</select>
             : <span className="rounded-full bg-secondary px-3 py-1 text-sm font-bold text-primary">{fy(yearName)}</span>}
           <span className="text-xs text-muted-foreground">{tx("sf.677")}</span></>}

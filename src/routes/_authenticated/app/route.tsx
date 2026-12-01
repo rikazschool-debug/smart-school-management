@@ -17,6 +17,8 @@ import { ClipboardCheck, Award, Briefcase,
 import { supabase } from "@/integrations/supabase/client";
 import { endPresence, usePresenceBeat } from "@/lib/presence";
 import { SessionProvider, arabicError, useSession } from "@/lib/session";
+import { WorkspaceYearProvider } from "@/lib/workspace-year";
+import { WorkspaceYearContent, WorkspaceYearSelect, workspaceYearPage } from "@/components/workspace-year-select";
 import { Sanad } from "@/components/sanad";
 import { usePcMe } from "@/components/procurement/shared";
 import { SfNav } from "@/components/student-finance/sf-nav";
@@ -144,7 +146,7 @@ function AppLayout() {
   const { user } = Route.useRouteContext();
   return (
     <SessionProvider user={user}>
-      <Shell />
+      <WorkspaceYearProvider><Shell /></WorkspaceYearProvider>
     </SessionProvider>
   );
 }
@@ -267,7 +269,7 @@ function Shell() {
   // platform owner on the platform account: platform menu only; picking a branch switches to the group context (full group menu)
   if (active.role === "platform_admin") nav = nav.filter((k) => ["home", "profile", "platform", "platform_subs", "signup_requests", "platform_notices", "schools", "notifications", "support", "collaboration"].includes(k));
   const branchOnly = unitKind.data === "branch" && !groupView;
-  if (branchOnly) nav = nav.filter((k) => ["home", "org_docs", "profile", "support", "notifications"].includes(k));
+  if (branchOnly) nav = nav.filter((k) => k === "org_docs");
   // class visits live under the evaluation sub-menu for roles that have both
   if (evStaff && nav.includes("evaluation")) nav = nav.filter((k) => k !== "visits");
   // one «الحضور والمواظبة» entry: exit/permission and gate/scan pages become its sub-items (same pages and permissions, no duplicate menu entries)
@@ -475,8 +477,9 @@ function Shell() {
         </header>
         <main className={`mx-auto w-full flex-1 px-4 py-6 sm:px-6 md:py-8 ${schoolAppearance ? "min-w-0 max-w-7xl lg:px-8" : "max-w-6xl"}`}>
           <PageMetaProvider value={meta}>
+            {!branchOnly && workspaceYearPage(cleanPath) && !(cleanPath === "/app/school-home" && !schoolPicked) && <WorkspaceYearSelect />}
             {headers === 0 && meta.exact && curKey !== "home" && curKey !== "school_home" && meta.label && <AutoHeader />}
-            {branchOnly && (cleanPath === "/app" || cleanPath === "/app/school-home") ? <BranchHome name={active.schoolName} /> : branchOnly && !["/app/org-docs", "/app/profile", "/app/support", "/app/notifications"].includes(cleanPath) ? <ForbiddenState /> : <Outlet />}
+            {branchOnly && (cleanPath === "/app" || cleanPath === "/app/school-home") ? <BranchHome name={active.schoolName} /> : branchOnly && !["/app/org-docs", "/app/profile", "/app/support", "/app/notifications"].includes(cleanPath) ? <ForbiddenState /> : workspaceYearPage(cleanPath) && !(cleanPath === "/app/school-home" && !schoolPicked) ? <WorkspaceYearContent><Outlet /></WorkspaceYearContent> : <Outlet />}
           </PageMetaProvider>
           <ConfirmHost />
         </main>

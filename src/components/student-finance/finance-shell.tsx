@@ -21,6 +21,13 @@ export const SF_VIEW_LABEL = lazyMap(() => Object.fromEntries(ITEMS.map(([k, key
 
 /** Academic years of the branch from the academic structure (no separate year registry). */
 export function useFinanceYears(schoolId: string | null) {
-  return useQuery({ enabled: !!schoolId, queryKey: ["sf-years", schoolId], queryFn: async () => { const { data, error } = await db.from("academic_years").select("id,name,is_current,start_date").eq("school_id", schoolId!).order("start_date", { ascending: false }); if (error) throw error; return data as Row[]; } });
+  return useQuery({ enabled: !!schoolId, queryKey: ["sf-years", schoolId], refetchInterval: 10_000, queryFn: async () => {
+    if (!schoolId) return [];
+    const { data, error } = await db.from("academic_years").select("id,name,is_current,start_date").eq("school_id", schoolId).order("start_date", { ascending: false });
+    if (error) throw error;
+    const rows = data as Row[];
+    const allowed = await Promise.all(rows.map(async (row) => { const result = await db.rpc("year_allowed", { _year: row["id"] }); if (result.error) throw result.error; return result.data === true; }));
+    return rows.filter((_, index) => allowed[index]);
+  } });
 }
 export const defaultYearId = (years: Row[] | undefined) => String((years?.find((y) => y["is_current"]) ?? years?.[0])?.["id"] ?? "");

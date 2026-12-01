@@ -33801,6 +33801,41 @@ export type Database = {
           unpublished: number
         }[]
       }
+      homework_list_year: {
+        Args: {
+          _course: string
+          _kind?: string
+          _limit: number
+          _offset: number
+          _q: string
+          _school: string
+          _status: string
+          _year: string
+        }
+        Returns: {
+          available_from: string
+          avg_pct: number
+          course_id: string
+          due_at: string
+          id: string
+          is_teacher: boolean
+          kind: string
+          late: number
+          max_score: number
+          not_submitted: number
+          published_at: string
+          published_results: number
+          section: string
+          status: string
+          subject: string
+          submitted: number
+          targets: number
+          title: string
+          to_grade: number
+          total: number
+          unpublished: number
+        }[]
+      }
       homework_people: {
         Args: { _hw: string }
         Returns: {
@@ -37181,6 +37216,10 @@ export type Database = {
       wa_transfer_get: { Args: { _id: string }; Returns: Json }
       wa_transfer_log: { Args: { _conv: string }; Returns: Json }
       wa_transfer_options: { Args: { _conv: string }; Returns: Json }
+      workspace_day_allowed: {
+        Args: { _date: string; _school: string }
+        Returns: boolean
+      }
       workspace_teacher_accounts: {
         Args: { _school: string }
         Returns: {

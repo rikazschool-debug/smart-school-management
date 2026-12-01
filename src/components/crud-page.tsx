@@ -10,6 +10,8 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { exportPdf, exportXlsx, printReport } from "@/lib/export";
 import { supabase } from "@/integrations/supabase/client";
 import { arabicError } from "@/lib/session";
+import { useWorkspaceYear } from "@/lib/workspace-year";
+import { YEAR_TABLES } from "@/lib/workspace-year-model";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -64,11 +66,14 @@ const PAGE = 25;
 const clean = (s: string) => s.replace(/[,()*%\\]/g, " ").trim();
 
 export function useOptions(table: string, label: string, schoolId: string | null, filter?: Record<string, unknown>, order?: string) {
+  const scope = useWorkspaceYear(schoolId);
+  const year = scope && YEAR_TABLES.has(table) ? scope.year?.id ?? "00000000-0000-0000-0000-000000000000" : null;
   return useQuery({
-    queryKey: ["opts", table, schoolId, filter, order],
+    queryKey: ["opts", table, schoolId, filter, order, year],
     enabled: !!schoolId,
     queryFn: async () => {
       let q = db.from(table).select(`id, ${label}`).eq("school_id", schoolId);
+      if (year) q = q.eq("year_id", year);
       for (const [k, v] of Object.entries(filter ?? {})) q = q.eq(k, v);
       // stages always list in school order (KG → secondary), never alphabetically
       const { data, error } = await q.order(order ?? (table === "stages" ? "sort_order" : label));
@@ -207,6 +212,22 @@ export function CrudTable({
   /** shown above the add form; `fill` merges values into it (e.g. copy from an HR file) */ formExtra?: ((fill: (v: Row) => void, close: () => void) => ReactNode) | undefined;
 }) {
   const qc = useQueryClient();
+  const scope = useWorkspaceYear(schoolId);
+  const year = scope?.year?.id ?? (scope ? "00000000-0000-0000-0000-000000000000" : null);
+  const roster = useQuery({ queryKey: ["workspace-roster", schoolId, year], enabled: table === "students" && !!year, queryFn: async () => {
+    const ids = new Set<string>();
+    for (const source of ["enrollments", "promo_items"]) {
+      for (let offset = 0; ; offset += 1000) {
+        let query = db.from(source).select("student_id").eq("school_id", schoolId).eq(source === "promo_items" ? "to_year_id" : "year_id", year).order("id");
+        if (source === "promo_items") query = query.in("action", ["promote", "repeat"]);
+        const { data, error } = await query.range(offset, offset + 999);
+        if (error) throw error;
+        for (const row of (data ?? []) as Row[]) ids.add(String(row["student_id"]));
+        if ((data ?? []).length < 1000) break;
+      }
+    }
+    return [...ids];
+  } });
   const [input, setInput] = useState("");
   const [search, setSearch] = useState("");
   const [fv, setFv] = useState<Record<string, string>>({});
@@ -266,8 +287,11 @@ export function CrudTable({
 
   const build = (head = false, onlyIds?: string[], pick?: string) => {
     let sel = pick ?? select;
+    if (table === "students" && year && !sel.includes("enrollments(")) sel += ",enrollments(year_id)";
     for (const f of active) for (const inn of (f.inner ?? "").split(",").filter(Boolean)) sel = sel.replace(new RegExp(`\\b${inn}\\(`), `${inn}!inner(`);
     let qq = db.from(table).select(sel, { count: "exact", head }).eq("school_id", schoolId);
+    if (year && YEAR_TABLES.has(table)) qq = qq.eq("year_id", year);
+    if (year && table === "students") qq = qq.in("id", roster.data?.length ? roster.data : ["00000000-0000-0000-0000-000000000000"]).eq("enrollments.year_id", year);
     for (const [k, v] of Object.entries(filter ?? {})) qq = qq.eq(k, v);
     if (idDefs.length) qq = qq.in("id", idSets.data?.length ? idSets.data : ["00000000-0000-0000-0000-000000000000"]);
     for (const f of active) { if (f.ids) continue; const col = f.path ?? f.key; const grouped = f.valueGroups?.[fv[f.key] ?? ""];
@@ -285,19 +309,19 @@ export function CrudTable({
   };
   // the key carries every parameter, so a slow older response can never overwrite the newer one
   const q = useQuery({
-    queryKey: [table, schoolId, select, filter, search, fv, page, tagF, tagIds.data, idSets.data],
-    enabled: (!tagF || !!tagIds.data) && (idDefs.length === 0 || !!idSets.data),
-    placeholderData: keepPreviousData,
+    queryKey: [table, schoolId, select, filter, search, fv, page, tagF, tagIds.data, idSets.data, year, roster.data],
+    enabled: (!tagF || !!tagIds.data) && (idDefs.length === 0 || !!idSets.data) && (table !== "students" || !year || !!roster.data),
+    ...(year ? {} : { placeholderData: keepPreviousData }),
     queryFn: async () => {
       const { data, error, count } = await build().range(page * PAGE, page * PAGE + PAGE - 1);
       if (error) throw error;
       return { rows: data as Row[], count: (count ?? 0) as number };
     },
   });
-  const total = useQuery({ queryKey: [table, schoolId, filter, "total"], queryFn: async () => {
-    let qq = db.from(table).select("id", { count: "exact", head: true }).eq("school_id", schoolId);
-    for (const [k, v] of Object.entries(filter ?? {})) qq = qq.eq(k, v);
-    const { count } = await qq; return (count ?? 0) as number;
+  const total = useQuery({ queryKey: [table, schoolId, filter, "total", year, roster.data, search, fv], enabled: table !== "students" || !year || !!roster.data, queryFn: async () => {
+    const { count, error } = await build(true);
+    if (error) throw error;
+    return (count ?? 0) as number;
   } });
   const save = useMutation({
     mutationFn: async (v: Row) => {
@@ -335,7 +359,7 @@ export function CrudTable({
       if (!all.length) { toast.error(tl("لا توجد سجلات مطابقة للتصدير")); return; }
       const headers = columns.map((c) => c.label);
       const rows = all.map((r) => columns.map((c) => plain(c, r)));
-      const meta = { title, school: document.querySelector("[data-school-name]")?.textContent ?? undefined, filters: filterText() };
+      const meta = { title, school: document.querySelector("[data-school-name]")?.textContent ?? undefined, filters: [...(scope?.year ? [`العام الدراسي: ${scope.year.name}`] : []), ...filterText()] };
       if (kind === "xlsx") exportXlsx(meta, headers, rows); else if (kind === "pdf") await exportPdf(meta, headers, rows); else printReport(meta, headers, rows);
       toast.success(`${tl("صُدّر")} ${all.length} ${tl("سجل")}`);
     } catch (e) { toast.error(arabicError(e)); } finally { setExporting(false); }

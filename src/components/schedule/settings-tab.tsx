@@ -17,6 +17,7 @@ import { anyPermission } from "@/lib/workspace-perms";
 import { dayNamesL, unavKindL } from "@/i18n/ws27-labels";
 import { tr, useT } from "@/i18n";
 import { arrow } from "@/i18n/ws27";
+import { useWorkspaceYear } from "@/lib/workspace-year";
 
 type Ctx = AppContext & { schoolId: string };
 const sel = selectCls("w-full");
@@ -35,15 +36,16 @@ function Group({ title, hint, children, open }: { title: string; hint?: string; 
 }
 
 export function useYearTerm(S: string) {
+  const scope = useWorkspaceYear(S);
   const years = useQuery({
-    queryKey: ["tt-years", S],
+    queryKey: ["tt-years", S, scope?.year?.id],
     queryFn: async () => {
       const [y, t] = await Promise.all([
         db.from("academic_years").select("id, name, is_current, start_date").eq("school_id", S).order("start_date", { ascending: false }),
         db.from("terms").select("id, name, year_id, start_date").eq("school_id", S).order("start_date"),
       ]);
       if (y.error) throw y.error;
-      return { years: (y.data ?? []) as Row[], terms: (t.data ?? []) as Row[] };
+      return { years: ((y.data ?? []) as Row[]).filter((row) => !scope || row["id"] === scope.year?.id), terms: ((t.data ?? []) as Row[]).filter((row) => !scope || row["year_id"] === scope.year?.id) };
     },
   });
   return years;

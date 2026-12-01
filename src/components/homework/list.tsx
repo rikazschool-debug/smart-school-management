@@ -14,6 +14,7 @@ import { ExportBar } from "@/components/homework/export";
 import { StudentHomework } from "@/components/homework/student-homework";
 import { HW_STATUS, SUB_STATUS, schoolTime, statusTone } from "@/lib/homework";
 import { useT } from "@/i18n";
+import { useWorkspaceYear } from "@/lib/workspace-year";
 
 export function HomeworkList({ kind = "homework", initialCourse = "" }: { kind?: "homework" | "test"; initialCourse?: string }) { const t = useT();
   const ctx = useSchool();
@@ -30,6 +31,7 @@ const Badge = ({ s, map }: { s: string; map: Record<string, string> }) => (
 );
 
 function StaffList({ schoolId, author, kind, initialCourse }: { schoolId: string; author: boolean; kind: "homework" | "test"; initialCourse: string }) { const t = useT();
+  const year = useWorkspaceYear(schoolId)?.year?.id ?? "00000000-0000-0000-0000-000000000000";
   const [course, setCourse] = useState(initialCourse);
   const [status, setStatus] = useState("");
 
@@ -37,17 +39,17 @@ function StaffList({ schoolId, author, kind, initialCourse }: { schoolId: string
   const [page, setPage] = useState(0);
   useEffect(() => setPage(0), [course, status, q, kind]);
   const courses = useQuery({
-    queryKey: ["hw-courses", schoolId],
+    queryKey: ["hw-courses", schoolId, year],
     queryFn: async () => {
-      const { data, error } = await db.from("courses").select("id, subjects(name), sections(name)").eq("school_id", schoolId);
+      const { data, error } = await db.from("courses").select("id, subjects(name), sections(name)").eq("school_id", schoolId).eq("year_id", year);
       if (error) throw error;
       return data as Row[];
     },
   });
   const list = useQuery({
-    queryKey: ["hw-list", schoolId, course, status, q, page, kind],
+    queryKey: ["hw-list", schoolId, course, status, q, page, kind, year],
     queryFn: async () => {
-      const { data, error } = await db.rpc("homework_list", { _school: schoolId, _course: course || null, _status: status || null, _q: q || null, _limit: 20, _offset: page * 20, _kind: kind || null });
+      const { data, error } = await db.rpc("homework_list_year", { _year: year, _school: schoolId, _course: course || null, _status: status || null, _q: q || null, _limit: 20, _offset: page * 20, _kind: kind || null });
       if (error) throw error;
       return data as Row[];
     },
