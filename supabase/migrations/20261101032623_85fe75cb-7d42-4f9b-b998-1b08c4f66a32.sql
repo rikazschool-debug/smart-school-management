@@ -375,7 +375,7 @@ declare m record; win int; is_mod boolean; begin
   if m.deleted_at is not null then return; end if;
   is_mod := exists(select 1 from conversation_members x join conversations c on c.id=x.conversation_id where x.conversation_id=m.conversation_id and x.user_id=auth.uid() and x.left_at is null and x.role in ('owner','moderator') and c.kind='group');
   win := coalesce((select edit_window_minutes from comm_settings where school_id=m.school_id), 15);
-  if not ((m.sender_id=auth.uid() and m.created_at >= now() - make_interval(mins => win)) or is_mod) then raise exception 'لا يمكنك حذف هذه الرسالة (مهلة الحذف % دقيقة لصاحبها، أو مشرف المجموعة)', win; end if;
+  if not ((m.sender_id=auth.uid() and m.created_at >= now() - make_interval(mins => win)) or is_mod) then raise exception 'لا يمكنك حذف هذه الرسال�� (مهلة الحذف % دقيقة لصاحبها، أو مشرف المجموعة)', win; end if;
   insert into message_revisions(message_id, body, action, actor) values (_id, m.body, 'delete', auth.uid());
   update messages set body='', deleted_at=now(), deleted_by=auth.uid() where id=_id;
   if is_mod and m.sender_id<>auth.uid() then
@@ -484,7 +484,7 @@ declare g record; kind text; st record; cid uuid; key text; begin
   if g is null or st is null then raise exception 'بيانات غير صالحة'; end if;
   if auth.uid() not in (_staff_user, g.user_id) then raise exception 'لا يمكنك بدء محادثة باسم مستخدم آخر'; end if;
   kind := case when _family_ok(_student, _guardian, _staff_user, 'teacher') then 'teacher' when _family_ok(_student, _guardian, _staff_user, 'admin') then 'admin' else null end;
-  if kind is null then raise exception 'لا توجد علاقة تعليمية أو أسرية سارية تسمح بهذه المحادثة'; end if;
+  if kind is null then raise exception 'لا توجد علاقة تعليمية أو أسرية ��ارية تسمح بهذه المحادثة'; end if;
   key := 'family:' || _student || ':' || _guardian || ':' || _staff_user;
   insert into conversations(org_id, school_id, kind, student_id, guardian_id, staff_user_id, staff_kind, dedupe_key, created_by)
     values (school_org(st.school_id), st.school_id, 'family', _student, _guardian, _staff_user, kind, key, auth.uid())
@@ -674,7 +674,7 @@ language plpgsql security definer set search_path=public as $$
 declare c record; begin
   select * into c from conversations where id=_conv for update;
   if c is null or not _group_admin(_conv) then raise exception 'غير مصرح'; end if;
-  if c.updated_at <> _expected then raise exception 'عدّل مستخدم آخر الإعدادات للتو؛ حدّث الصفحة وأعد المحاولة'; end if;
+  if c.updated_at <> _expected then raise exception 'عدّل مستخدم آخر الإعدادات للتو؛ حدّث الصفحة و��عد المحاولة'; end if;
   if length(btrim(coalesce(_title,''))) < 2 then raise exception 'اسم المجموعة مطلوب'; end if;
   if _post_policy not in ('all','moderators') or _history_policy not in ('from_join','full') then raise exception 'إعداد غير صالح'; end if;
   update conversations set title=btrim(_title), description=_description, post_policy=_post_policy, allow_attachments=coalesce(_allow_attachments,false) and school_id is not null,
@@ -749,7 +749,7 @@ end $$;
 create or replace function public.save_circular(_id uuid, _school uuid, _title text, _body text, _publisher text, _priority text, _requires_ack boolean, _ack_due date, _aud jsonb) returns uuid
 language plpgsql security definer set search_path=public as $$
 declare cid uuid := _id; c record; begin
-  if not can_manage_school(_school) then raise exception 'إنشاء التعاميم للإدارة المخولة'; end if;
+  if not can_manage_school(_school) then raise exception 'إنشاء التعامي�� للإدارة المخولة'; end if;
   if length(btrim(coalesce(_title,''))) < 3 then raise exception 'عنوان التعميم مطلوب'; end if;
   if length(coalesce(_body,'')) > 20000 then raise exception 'المحتوى طويل جدًا'; end if;
   if cid is null then

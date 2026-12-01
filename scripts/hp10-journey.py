@@ -37,7 +37,7 @@ async def main():
         check("4 manager approved → awaiting HR", await m.get_by_text("بانتظار الموارد البشرية").count() >= 1)
         o = await login(br, "owner")
         await o.goto(B + "/app/hr/leave?tab=permissions"); await o.wait_for_timeout(3500)
-        await o.get_by_role("button", name="م��اف��ة").first.click(); await confirm(o)
+        await o.get_by_role("button", name="موافقة").first.click(); await confirm(o)
         await o.get_by_label("الحالة").select_option("approved"); await o.wait_for_timeout(2500)
         check("5 HR approved", await o.get_by_text("معتمد", exact=True).count() >= 1)
         await o.screenshot(path=SH + "2_hr_perm.png")

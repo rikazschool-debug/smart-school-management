@@ -22,7 +22,7 @@ do $$ declare def text; begin
   def := replace(def, 'if cur = _uid then return ''linked''; end if;', 'if cur = _uid then return ''linked''; end if;
   if _identity_conflict(_kind, _subject, _uid) then
     insert into access_audit(org_id, school_id, actor, action, target_user, after, reason)
-    select s.org_id, sch, _actor, ''account_link_review'', _uid, jsonb_build_object(''kind'', _kind, ''subject'', _subject), ''تعارض الهوية مع حساب قائم — لم يُربط'' from schools s where s.id=sch;
+    select s.org_id, sch, _actor, ''account_link_review'', _uid, jsonb_build_object(''kind'', _kind, ''subject'', _subject), ''تعارض الهوية ��ع حساب قائم — لم يُربط'' from schools s where s.id=sch;
     return ''review'';
   end if;');
   execute def;

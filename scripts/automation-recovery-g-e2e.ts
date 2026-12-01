@@ -69,7 +69,7 @@ try {
   check("B: every item not sent is cancelled with a recorded reason (no silent loss)", cancelled === N - partB, { cancelled, expected: N - partB });
   const k2 = await c.rpc("au_set_kill", { _org: org, _on: false, _reason: null }); if (k2.error) throw new Error(k2.error.message);
   await auTick(admin); await admin.from("au_rules").update({ next_run_at: new Date(Date.now() - 1000).toISOString() }).eq("id", Bid); await auTick(admin); await auTick(admin);
-  const allB = await notes("طارئ %");
+  const allB = await notes("��ار�� %");
   check("B: after release no stale item is sent later and nothing is duplicated", allB.length === partB && new Set(allB).size === partB, { total: allB.length, partB });
   const failed = (await jobs(A, "failed")) + (await jobs(Bid, "failed"));
   check("no job ended in failure", failed === 0, { failed });

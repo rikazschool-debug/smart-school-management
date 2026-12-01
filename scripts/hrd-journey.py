@@ -42,7 +42,7 @@ async def main():
         await r.get_by_role("button", name="قبول النسخة 2").click(); await r.wait_for_timeout(500)
         await r.locator("[role=alertdialog],[role=dialog]").get_by_role("button", name="قبول", exact=True).click(); await r.wait_for_timeout(3000)
         await r.screenshot(path=SH + "4_accepted.png")
-        check("8 reviewer accepts; history keeps version 1", await r.get_by_text("مقبولة").count() >= 1 and await r.get_by_text("مرفوضة").count() >= 1)
+        check("8 reviewer accepts; history keeps version 1", await r.get_by_text("م��بو��ة").count() >= 1 and await r.get_by_text("مرفوضة").count() >= 1)
         signed = []
         r.on("response", lambda resp: signed.append(resp.status) if "/object/sign/" in resp.url else None)
         r.context.on("page", lambda pg: None)

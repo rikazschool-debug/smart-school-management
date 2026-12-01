@@ -34,7 +34,7 @@ async function main() {
   if (process.argv[2] === "teardown") return teardown();
   await teardown();
   const owner = await user("owner", "مالك"), pr = await user("pr", "مدير"), t1 = await user("t1", "معلم"), sa = await user("sa", "شؤون طلاب"), o2 = await user("o2", "مالك آخر");
-  const { data: org, error } = await owner.c.rpc("create_organization", { _org_name: "مؤسسة ض��ط المحادثات", _school_name: "مدرسة الضبط" }); if (error) throw error;
+  const { data: org, error } = await owner.c.rpc("create_organization", { _org_name: "مؤسسة ضبط المحادثات", _school_name: "مدرسة الضبط" }); if (error) throw error;
   const { data: org2 } = await o2.c.rpc("create_organization", { _org_name: "مؤسسة أخرى", _school_name: "مدرسة أخرى" });
   const S = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id;
   for (const [u, r] of [[pr, "principal"], [t1, "teacher"], [sa, "student_affairs"]] as any[]) {
@@ -56,7 +56,7 @@ async function main() {
   ok("6 owner creates reply (shortcut normalized)", !r1.error);
   ok("7 duplicate shortcut (case-insensitive) refused", !!(await owner.c.rpc("cs_reply_save", { _org: org, _id: null, _title: "مكرر", _shortcut: "HELLO", _body: "x", _roles: ["all"], _active: true })).error);
   ok("8 shortcut with spaces refused", !!(await owner.c.rpc("cs_reply_save", { _org: org, _id: null, _title: "س", _shortcut: "a b", _body: "x", _roles: ["all"], _active: true })).error);
-  const r2 = await sa.c.rpc("cs_reply_save", { _org: org, _id: null, _title: "للمديرين", _shortcut: "pr1", _body: "نص للمدير", _roles: ["principal"], _active: true });
+  const r2 = await sa.c.rpc("cs_reply_save", { _org: org, _id: null, _title: "ل��مديرين", _shortcut: "pr1", _body: "نص للمدير", _roles: ["principal"], _active: true });
   ok("9 delegated person creates role-limited reply", !r2.error);
   const dm = await t1.c.rpc("start_direct_conversation", { _school: S, _other: pr.id }); if (dm.error) throw dm.error;
   const conv = (typeof dm.data === "string" ? dm.data : dm.data?.[0]?.id ?? dm.data?.id) as string;

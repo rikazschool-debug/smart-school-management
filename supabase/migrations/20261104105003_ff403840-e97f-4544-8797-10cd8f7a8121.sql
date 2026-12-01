@@ -49,7 +49,7 @@ begin
     return _mt_action_core(_id,_rev,_action,_data);
   end if;
 
-  if _rev is not null and _rev <> r.rev then raise exception 'تم تحديث الطلب من مستخدم آخر؛ أع�� التحميل' using errcode='40001'; end if;
+  if _rev is not null and _rev <> r.rev then raise exception 'تم تحديث الطلب من مستخدم آخر؛ أعد التحميل' using errcode='40001'; end if;
   if body is null then raise exception 'السبب مطلوب'; end if;
   if _action = 'reopen' then
     if me <> r.requested_by and not is_owner then raise exception 'طلب إعادة الفتح لمقدم الطلب' using errcode='42501'; end if;

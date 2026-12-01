@@ -125,7 +125,7 @@ begin
   if exists(select 1 from hr_perm_requests r where r.employee_id=_emp and r.id is distinct from _except and r.status in ('pending_manager','pending_hr','approved')
             and _hr_pm_range(r.kind, r.date_from, r.date_to, r.time_from, r.time_to) && rg) then raise exception 'يتداخل مع استئذان آخر لك'; end if;
   if exists(select 1 from hr_leave_requests l where l.employee_id=_emp and l.status in ('pending_manager','pending_hr','approved')
-            and l.start_date <= dt and coalesce(l.actual_end, l.end_date) >= df) then raise exception 'يتداخل مع إجازة لك في الفترة نفسها'; end if;
+            and l.start_date <= dt and coalesce(l.actual_end, l.end_date) >= df) then raise exception 'يتداخل مع إجازة لك في الفترة نفسه��'; end if;
   mins := case when k in ('late_arrival','out_return','mission') then (extract(epoch from (upper(rg) - lower(rg))) / 60)::int end;
   return jsonb_build_object('kind',k,'date_from',df,'date_to',dt,'time_from',tf,'time_to',tt,'minutes',mins,'reason',rs);
 end $$;
@@ -307,7 +307,7 @@ begin
       if rm is null or rm <= 0 then errs := errs || 'الرصيد المتبقي غير صحيح';
       elsif am is not null and rm > am then errs := errs || 'المتبقي أكبر من مبلغ السلفة'; end if;
       if ia is null or ia <= 0 then errs := errs || 'قيمة القسط غير صحيحة'; end if;
-      if sm is null then errs := errs || 'شهر بداية الاستقطاع غير صحيح'; elsif sm < cm then errs := errs || 'شهر بداية الاستقطاع مضى'; end if;
+      if sm is null then errs := errs || 'شهر بداية الاس��قطاع غير صحيح'; elsif sm < cm then errs := errs || 'شهر بداية الاستقطاع مضى'; end if;
       if e.id is not null then
         k := 'open-adv:' || e.id;
         if k = any(seen) then errs := errs || 'الموظف مكرر في الملف'; end if;

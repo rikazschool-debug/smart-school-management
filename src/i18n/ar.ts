@@ -69,7 +69,7 @@ export const ar: Dict = {
   "auth.tabStaff": "الإدارة والموظفون",
   "auth.titleStudent": "الدخول إلى حساب الطالب",
   "auth.titleGuardian": "الدخول إلى حساب ولي الأمر",
-  "auth.titleStaff": "الدخول إلى حساب الإدارة والموظفين",
+  "auth.titleStaff": "الدخول إلى حساب الإدارة و��لموظفين",
   "auth.descStudent": "برقم الهوية أو الإقامة ورقم الطالب في C‑Smart",
   "auth.descGuardian": "برقم الهوية أو الإقامة ورمز يصل إلى جوالك المسجل في المدرسة",
   "auth.descStaff": "برقم الهوية أو الإقامة ورمز يصل إلى جوالك المسجل",

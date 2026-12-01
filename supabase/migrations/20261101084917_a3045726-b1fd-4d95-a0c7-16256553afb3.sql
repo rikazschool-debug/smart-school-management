@@ -7,7 +7,7 @@ declare r record; m record; begin
   if _status not in ('resolved','dismissed','open') then raise exception 'حالة غير صالحة'; end if;
   if length(btrim(coalesce(_decision,''))) < 3 then raise exception 'اذكر سبب القرار'; end if;
   -- one decision per open report (double click / two reviewers); reopening only from a decided state
-  if _status <> 'open' and r.status <> 'open' then raise exception 'سبق اتخاذ قرار في هذا البلاغ'; end if;
+  if _status <> 'open' and r.status <> 'open' then raise exception '��بق اتخاذ قرار في هذا البلاغ'; end if;
   if _status = 'open' and r.status = 'open' then raise exception 'البلاغ مفتوح بالفعل'; end if;
   update message_reports set status=_status, decision=_decision, reviewed_by=auth.uid(), reviewed_at=now() where id=_id;
   if _hide and _status<>'open' then

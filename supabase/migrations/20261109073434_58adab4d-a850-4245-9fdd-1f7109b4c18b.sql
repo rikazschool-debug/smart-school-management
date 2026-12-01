@@ -172,7 +172,7 @@ language plpgsql security definer set search_path to 'public' as $$
 declare me uuid := auth.uid(); sch uuid := nullif(_p->>'school_id','')::uuid; n text := _idl_nid(_p->>'national_id'); ph text := _idl_phone(_p->>'phone');
   pl jsonb; tpl uuid; tid uuid; mid uuid; rid uuid; nm text := btrim(coalesce(_p->>'full_name',''));
 begin
-  if me is null then raise exception 'يلزم تس��يل الدخول'; end if;
+  if me is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if sch is null or school_org(sch) is distinct from _org then raise exception 'اختر مدرسة من المؤسسة'; end if;
   if not (_hr_org_ok(_org,'sensitive') or _hr_school_ok(sch,'sensitive')) then raise exception 'يلزم صلاحية البيانات الحساسة' using errcode='42501'; end if;
   if not (_base = any(_hr_login_roles(_org, sch))) then raise exception 'لا يمكنك منح هذا الدور' using errcode='42501'; end if;
