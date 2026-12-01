@@ -51,7 +51,7 @@ async def main():
         await cb("عرض مكالمات الفرع ومتابعاتها").uncheck(); await cb("محادثاتي (المسندة إليّ في WATI)").uncheck()
         await save(p, "تجربة إلغاء من المتصفح", "c_revoke")
         check("3 removing them in the browser takes the rights away", eff("calls.view") == 0 and eff("wa_inbox.mine") == 0, (eff("calls.view"), eff("wa_inbox.mine")))
-        await open_person(p); await p.get_by_text("الدعم ال��ني — المكالمات (Maqsam)", exact=True).first.click(); await p.wait_for_timeout(800)
+        await open_person(p); await p.get_by_text("الدعم الفني — المكالمات (Maqsam)", exact=True).first.click(); await p.wait_for_timeout(800)
         check("4 reopened tree shows them unticked", not await cb("عرض مكالمات الفرع ومتابعاتها").is_checked())
         await p.goto("http://localhost:8080/app/permissions", wait_until="domcontentloaded"); await p.wait_for_timeout(3000)
         await p.get_by_text("سجل التغييرات", exact=True).first.click(); await p.wait_for_timeout(3000)

@@ -11,7 +11,7 @@ begin
   is_owner := _perm_owner(me, r.org_id);
   is_follow := is_owner or _mt_ok(me, r.school_id, r.kind, 'follow');
   is_exec := r.assignee_id = me and _mt_ok(me, r.school_id, r.kind, 'execute');
-  if r.reopen_pending is not null and _action not in ('reply','note','reopen','reopen_decide') then raise exception 'يوجد طلب إعادة فتح بانتظار القرار'; end if;
+  if r.reopen_pending is not null and _action not in ('reply','note','reopen','reopen_decide') then raise exception 'يوجد طلب إعادة فتح با��تظار القرار'; end if;
 
   -- bus: assignment by the group owner or the bus maintenance staff (forward), never by follow-up
   if r.kind='bus' and _action='assign' then

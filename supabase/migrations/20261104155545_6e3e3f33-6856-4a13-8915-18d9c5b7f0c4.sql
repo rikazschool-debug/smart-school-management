@@ -105,7 +105,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
         'labels',jsonb_build_object('request','تقديم طلبات صيانة الباصات','execute','تنفيذ صيانة الباصات المسندة','follow','متابعة الإسناد واعتماد الإنجاز','view','عرض طلبات باصات الفرع','fleet','بيانات الباصات وإعادتها للخدمة'))),
     'actions', jsonb_build_object('view','عرض','view_branch','عرض الفرع','create','إنشاء','edit','تعديل','assign','إسناد','review','مراجعة','approve','اعتماد','publish','نشر','disburse','صرف','cancel','إلغاء','export','تصدير','settings','إدارة إعدادات','organize','تنظيم','follow','متابعة','operate','تشغيل','scan','مسح','request','تقديم طلب','execute','تنفيذ','fleet','إدارة الباصات','contact','تواصل','transfer','تحويل','decide','قرار','link','ربط','students','الطلاب الحاليون'),
     'scopes', jsonb_build_object('own','سجلاته فقط','assigned','المعلمون المسندون','branch','فروعه','org','المؤسسة كاملة'),
-    'locked', jsonb_build_array('إدارة المستخدمين والأدوار والدعوات (للمالك وحده)','الإعداد الأكاديمي والجدول (لمدير المدرسة)','سجلات الطلاب وأولياء الأمور خارج الأقسام أعلاه','التقييم الذاتي والاطلاع على تقييم الشخص نفسه (لا يُمنح لأحد)'))
+    'locked', jsonb_build_array('إدارة المستخدمين والأدوار والدعوات (للمالك وحده)','الإعداد الأكاديمي والجدول (لمدير المدرسة)','سجلات الطلاب وأولياء الأمور خارج الأقسام أعلاه','التقييم الذاتي والاطلاع على تقييم الشخص نفسه (لا يُمنح لأ��د)'))
 $$;
 
 -- ===== monthly cycle settings =====
@@ -281,7 +281,7 @@ begin
   for k in select key from jsonb_each_text(coalesce(_answers,'{}')) where value='na' loop
     if coalesce(trim(_na->>k),'')='' then raise exception 'اذكر سبب «غير منطبق»'; end if; end loop;
   select * into m from ev_monthly where school_id=_school and staff_user=_user and role_key=_role and month=_mo for update;
-  if m.status='approved' and not _ev_ok(_school,'ev_monthly','edit') then raise exception 'تصحيح التقييم ا��معتمد يحتاج صلاحية «تصحيح تقييم معتمد»'; end if;
+  if m.status='approved' and not _ev_ok(_school,'ev_monthly','edit') then raise exception 'تصحيح التقييم المعتمد يحتاج صلاحية «تصحيح تقييم معتمد»'; end if;
   if _approve and coalesce(m.status,'draft')<>'approved' and not _ev_ok(_school,'ev_monthly','approve') then raise exception 'الاعتماد يحتاج صلاحية «اعتماد التقييم الشهري»'; end if;
   if m.id is null then
     f := _ev_form(school_org(_school),'monthly',_role);

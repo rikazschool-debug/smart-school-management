@@ -9,7 +9,7 @@ it("can be expanded, collapsed and reopened when navigating into it", () => {
   expect(screen.getByRole("link", { name: "وجهة" })).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "طي قسم" }));
   expect(screen.queryByRole("link", { name: "وجهة" })).toBeNull();
-  rerender(<NavigationSection label="قسم" active={true} routeKey="b"><a href="/destination">وجهة</a></NavigationSection>);
+  rerender(<NavigationSection label="قسم" active={true} routeKey="b"><a href="/destination">وج��ة</a></NavigationSection>);
   expect(screen.getByRole("link", { name: "وجهة" })).toBeTruthy();
 });
 

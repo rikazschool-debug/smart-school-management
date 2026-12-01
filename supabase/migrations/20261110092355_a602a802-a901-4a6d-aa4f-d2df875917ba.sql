@@ -15,7 +15,7 @@ returns jsonb language sql stable security definer set search_path = public as $
   select jsonb_set(b, '{sections}', (b->'sections') || jsonb_build_array(
     jsonb_build_object('key','calls','label','الدعم الفني — المكالمات (Maqsam)','parent','school_admin',
       'actions',jsonb_build_array('view','own','link','listen','download','export'),'scopes',jsonb_build_array('branch','org'),
-      'labels',jsonb_build_object('view','عرض مكالمات الفرع ومتابعاتها','own','عرض مكالماتي فقط','link','ربط المكالمة بتذكرة وتسجيل المتابعة وتحديد الفرع والمتصل',
+      'labels',jsonb_build_object('view','عرض مكال��ات الفرع ومتابعاتها','own','عرض مكالماتي فقط','link','ربط المكالمة بتذكرة وتسجيل المتابعة وتحديد الفرع والمتصل',
         'listen','الاستماع للتسجيلات','download','تنزيل التسجيلات','export','عرض تقارير الاتصال وتصديرها'))))
   from (select _perm_catalog_v14() b offset 0) x $$;
 

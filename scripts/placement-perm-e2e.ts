@@ -81,7 +81,7 @@ try {
   check("placement grant cannot create guardians", !!(await vp.c.from("guardians").insert({ school_id: a, full_name: "غير مسموح" })).error);
   check("another vice also inherits default placement", !(await place(other.c, kid, s1)).error);
   check("cross branch student is refused", !!(await place(vp.c, foreign, s1)).error);
-  const tag = must(await owner.c.rpc("pp_tag_save", { _org: org, _id: null, _name: "متابعة التسكين", _color: "green", _kinds: ["student"], _active: true }));
+  const tag = must(await owner.c.rpc("pp_tag_save", { _org: org, _id: null, _name: "متابعة ال��سكين", _color: "green", _kinds: ["student"], _active: true }));
   check("vice assigns tag without record edit", !(await vp.c.rpc("pp_tag_set", { _kind: "student", _id: kid, _tag: tag, _on: true })).error);
   check("tag grant cannot manage dictionary", !!(await vp.c.rpc("pp_tag_save", { _org: org, _id: null, _name: "غير مسموح", _color: "green", _kinds: ["student"], _active: true })).error);
   check("tag branch isolation", !!(await vp.c.rpc("pp_tag_set", { _kind: "student", _id: foreign, _tag: tag, _on: true })).error);

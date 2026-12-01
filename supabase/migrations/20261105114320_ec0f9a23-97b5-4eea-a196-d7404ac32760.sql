@@ -280,7 +280,7 @@ begin
     if _action='decline' and length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اكتب سبب الاعتذار'; end if;
     update hr_rc_offers set status=case when _action='accept' then 'accepted' else 'declined' end, response_ref=btrim(_ref), responded_by=auth.uid(), responded_at=now(), response_reason=nullif(btrim(coalesce(_reason,'')),'') where id=_offer;
     update hr_rc_candidates set stage=case when _action='accept' then 'accepted' else 'rejected' end, stage_reason=case when _action='decline' then 'اعتذر عن العرض: '||btrim(_reason) end, rev=rev+1 where id=c.id;
-  else raise exception 'إجراء غير معروف'; end if;
+  else raise exception 'إ��راء غير معروف'; end if;
   perform _hr_log(c.org_id,'offer',_offer,_action,null,null,coalesce(_reason,_ref));
 end $$;
 
