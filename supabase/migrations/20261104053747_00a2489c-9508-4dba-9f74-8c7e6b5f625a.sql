@@ -70,7 +70,7 @@ declare s uuid; mid uuid; mids uuid[] := '{}'; r jsonb; added int := 0; br app_r
   end loop;
   for r in select * from jsonb_array_elements(coalesce(_roles,'[]'::jsonb)) loop
     if not exists(select 1 from perm_roles where id=(r->>'role_id')::uuid and archived_at is null and (org_id is null or org_id=_org)) then raise exception 'الدور غير متاح'; end if;
-    if r->'school_ids' is not null and jsonb_typeof(r->'school_ids')='array' and exists(select 1 from jsonb_array_elements_text(r->'school_ids') x where school_org(x::uuid) is distinct from _org) then raise exception 'فرع خارج المؤسسة'; end if;
+    if r->'school_ids' is not null and jsonb_typeof(r->'school_ids')='array' and exists(select 1 from jsonb_array_elements_text(r->'school_ids') x where school_org(x::uuid) is distinct from _org) then raise exception 'فرع خارج المؤسس��'; end if;
     insert into perm_assignments(org_id,user_id,role_id,school_ids,approval_limit,created_by)
       values (_org,_uid,(r->>'role_id')::uuid,
         case when jsonb_typeof(r->'school_ids')='array' then array(select x::uuid from jsonb_array_elements_text(r->'school_ids') x) end,

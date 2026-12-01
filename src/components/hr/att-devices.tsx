@@ -73,7 +73,7 @@ export function DeviceCard({ org, d, schools, onToggle }: { org: string; d: Devi
             {(unm.data ?? []).length === 0 ? <p className="text-xs text-muted-foreground">{t("hr.dev.unmatchedEmpty")}</p> : (
               <ul className="mt-1 space-y-1">{unm.data!.map((u) => (
                 <li key={u.pin} className="flex flex-wrap items-center gap-2 rounded-lg bg-secondary/40 p-2 text-xs">
-                  <span className="font-mono" dir="ltr">#{u.pin}</span><span>{t(REASON[u.reason])} · {t("hr.dev.records", { n: u.count })} �� {t("hr.dev.lastOf", { date: dtm(u.last_at) })}</span>
+                  <span className="font-mono" dir="ltr">#{u.pin}</span><span>{t(REASON[u.reason])} · {t("hr.dev.records", { n: u.count })} · {t("hr.dev.lastOf", { date: dtm(u.last_at) })}</span>
                   <select aria-label={t("hr.dev.empOfPin", { pin: u.pin })} className={selectCls("w-48")} value={pick[u.pin] ?? ""} onChange={(e) => setPick({ ...pick, [u.pin]: e.target.value })}>
                     <option value="">{t("hr.c.pickEmployee")}</option>{(emps.data ?? []).map((e) => <option key={e.id} value={e.id}>{e.full_name} ({e.employee_no})</option>)}</select>
                   <Button size="sm" disabled={!pick[u.pin] || link.isPending} onClick={() => link.mutate({ pin: u.pin, emp: pick[u.pin]! })}>{t("hr.dev.linkMove")}</Button>

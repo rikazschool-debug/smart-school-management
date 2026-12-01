@@ -375,7 +375,7 @@ create or replace function private._sv3_file_ok(_file uuid, _write boolean DEFAU
 create or replace function private.sv4_file_create(_p jsonb) returns jsonb language plpgsql security definer set search_path=public as $$
 declare dp sv4_dev_plans; idx int:=(_p->>'activity_idx')::int; fid uuid:=gen_random_uuid(); eid uuid:=gen_random_uuid(); path text; mime text:=_p->>'mime'; size bigint:=(_p->>'size')::bigint; begin
  select * into dp from sv4_dev_plans where id=(_p->>'dev_plan_id')::uuid;
- if dp.id is null or dp.status<>'approved' or idx is null or dp.data->'activities'->idx is null then raise exception 'الشاهد لنشاط في خطة معتمدة'; end if;
+ if dp.id is null or dp.status<>'approved' or idx is null or dp.data->'activities'->idx is null then raise exception 'الشاهد لنشاط ف�� خطة معتمدة'; end if;
  if not (private._sv4_plan_work(dp) or private._sv_is_teacher(dp.teacher_id) or dp.data->'activities'->idx->>'owner'=auth.uid()::text) or not private._sv3_enabled(dp.school_id) then raise exception 'رفع الشاهد للمعلم أو مسؤول النشاط أو المخوّل'; end if;
  if mime not in ('image/jpeg','image/png','image/webp','application/pdf','application/vnd.openxmlformats-officedocument.wordprocessingml.document') or size is null or size<=0 or size>10485760 or length(trim(coalesce(_p->>'name','')))=0 then raise exception 'الملف: JPEG وPNG وWebP وPDF وDOCX فقط، بحد أقصى 10 ميغابايت'; end if;
  path:=dp.school_id::text||'/sv/'||fid::text;

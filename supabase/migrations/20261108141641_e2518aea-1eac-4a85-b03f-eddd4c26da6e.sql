@@ -231,7 +231,7 @@ declare c record; s cs_settings; blk text; fid uuid := gen_random_uuid(); path t
   if _duration <= 0 or _duration > s.voice_max_sec then raise exception 'مدة التسجيل تتجاوز الحد (% ثانية)', s.voice_max_sec; end if;
   if (select count(*) from files f where f.uploaded_by=auth.uid() and f.source_type='message_pending' and f.created_at > now()-interval '1 hour') >= 30 then raise exception 'تجاوزت حد المرفقات المؤقتة، حاول لاحقًا'; end if;
   sch := coalesce(c.school_id, (select mm.school_id from memberships mm where mm.user_id=auth.uid() and mm.is_active and mm.org_id=c.org_id and mm.school_id is not null order by mm.created_at limit 1));
-  if sch is null then raise exception 'لا يوجد فرع سارٍ لك في هذه المؤسسة لحفظ المرفق'; end if;
+  if sch is null then raise exception 'لا يوجد فرع ��ارٍ لك في هذه المؤسسة لحفظ المرفق'; end if;
   path := sch || '/m/' || _conv || '/' || fid;
   insert into files(id, school_id, storage_path, name, mime_type, size_bytes, source_type, source_id, duration_sec)
     values (fid, sch, path, 'رسالة صوتية', m, _size, 'message_pending', _conv, _duration);
