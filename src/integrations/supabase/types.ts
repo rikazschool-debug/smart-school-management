@@ -16762,6 +16762,48 @@ export type Database = {
         }
         Relationships: []
       }
+      int_service_checks: {
+        Row: {
+          created_at: string
+          last_test_at: string | null
+          last_test_error: string | null
+          last_test_ok: boolean | null
+          org_id: string
+          provider: string
+          tested_by: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          last_test_at?: string | null
+          last_test_error?: string | null
+          last_test_ok?: boolean | null
+          org_id: string
+          provider: string
+          tested_by?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          last_test_at?: string | null
+          last_test_error?: string | null
+          last_test_ok?: boolean | null
+          org_id?: string
+          provider?: string
+          tested_by?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "int_service_checks_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       invitations: {
         Row: {
           accepted_at: string | null
@@ -30910,6 +30952,16 @@ export type Database = {
         Args: { _challenge: string; _code: string }
         Returns: Json
       }
+      _int_check_put: {
+        Args: {
+          _err: string
+          _ok: boolean
+          _org: string
+          _provider: string
+          _user: string
+        }
+        Returns: undefined
+      }
       _invite_valid: {
         Args: {
           r: Omit<
@@ -30960,6 +31012,10 @@ export type Database = {
             Database["public"]["Tables"]["mq_calls"]["ComputedFields"]
           >
         }
+        Returns: boolean
+      }
+      _mq_creds_base: {
+        Args: { _base: string; _org: string; _user: string }
         Returns: boolean
       }
       _mq_creds_get: { Args: { _org: string }; Returns: Json }
@@ -35874,6 +35930,7 @@ export type Database = {
         Args: { _section: string; _year: string }
         Returns: boolean
       }
+      int_services_status: { Args: { _org: string }; Returns: Json }
       invitation_preview: {
         Args: { _token: string }
         Returns: {
