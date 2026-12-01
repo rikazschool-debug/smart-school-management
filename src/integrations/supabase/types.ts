@@ -20178,6 +20178,8 @@ export type Database = {
           from_enrollment_id: string | null
           from_year_id: string
           id: string
+          receiving_school_id: string | null
+          receiving_year_id: string | null
           school_id: string
           student_id: string
           to_enrollment_id: string | null
@@ -20192,6 +20194,8 @@ export type Database = {
           from_enrollment_id?: string | null
           from_year_id: string
           id?: string
+          receiving_school_id?: string | null
+          receiving_year_id?: string | null
           school_id: string
           student_id: string
           to_enrollment_id?: string | null
@@ -20206,6 +20210,8 @@ export type Database = {
           from_enrollment_id?: string | null
           from_year_id?: string
           id?: string
+          receiving_school_id?: string | null
+          receiving_year_id?: string | null
           school_id?: string
           student_id?: string
           to_enrollment_id?: string | null
@@ -20224,6 +20230,20 @@ export type Database = {
           {
             foreignKeyName: "promo_items_from_year_id_fkey"
             columns: ["from_year_id"]
+            isOneToOne: false
+            referencedRelation: "academic_years"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "promo_items_receiving_school_id_fkey"
+            columns: ["receiving_school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "promo_items_receiving_year_id_fkey"
+            columns: ["receiving_year_id"]
             isOneToOne: false
             referencedRelation: "academic_years"
             referencedColumns: ["id"]
@@ -30350,6 +30370,7 @@ export type Database = {
         Args: { _grade: string; _school: string }
         Returns: string
       }
+      _promo_receiving_finalize: { Args: { _year: string }; Returns: undefined }
       _provision_link: {
         Args: {
           _actor: string
@@ -35660,11 +35681,24 @@ export type Database = {
         }
         Returns: Json
       }
+      promo_apply_with_transfers: {
+        Args: {
+          _from_year: string
+          _items: Json
+          _school: string
+          _to_year: string
+        }
+        Returns: Json
+      }
       promo_place: {
         Args: { _item: string; _section: string }
         Returns: string
       }
       promo_preview: {
+        Args: { _from_year: string; _school: string; _to_year: string }
+        Returns: Json
+      }
+      promo_receiving_options: {
         Args: { _from_year: string; _school: string; _to_year: string }
         Returns: Json
       }

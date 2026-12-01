@@ -193,6 +193,7 @@ function Shell() {
   // non-educational branch (schools.kind = 'branch'): documents only for now
   const unitKind = useQuery({ queryKey: ["unit-kind", active?.schoolId], enabled: !!active?.schoolId, staleTime: 60_000, queryFn: async () => { const { data } = await supabase.from("schools").select("kind").eq("id", active!.schoolId!).maybeSingle(); return String((data as { kind?: string } | null)?.kind ?? "school"); } });
   const schoolPicked = useRouterState({ select: (r) => !!(r.location.search as Record<string, unknown>)["s"] });
+  const openingSchool = useRouterState({ select: (r) => String((r.location.search as Record<string, unknown>)["s"] ?? "") });
   useEffect(() => {
     const cp = path.replace(/\/+$/, "") || "/";
     if (cp === "/app" || (cp === "/app/school-home" && !schoolPicked)) setOwnerInSchool(false);
@@ -268,7 +269,7 @@ function Shell() {
     nav = [...new Set(baseNav)].filter((k) => ["home", "profile"].includes(k));
   // platform owner on the platform account: platform menu only; picking a branch switches to the group context (full group menu)
   if (active.role === "platform_admin") nav = nav.filter((k) => ["home", "profile", "platform", "platform_subs", "signup_requests", "platform_notices", "schools", "notifications", "support", "collaboration"].includes(k));
-  const branchOnly = unitKind.data === "branch" && !groupView;
+  const branchOnly = unitKind.data === "branch" && !(cleanPath === "/app/school-home" && (!schoolPicked || openingSchool !== active.schoolId)) && (section === "school_admin" || cleanPath === "/app/org-docs" || workspaceYearPage(cleanPath));
   if (branchOnly) nav = nav.filter((k) => k === "org_docs");
   // class visits live under the evaluation sub-menu for roles that have both
   if (evStaff && nav.includes("evaluation")) nav = nav.filter((k) => k !== "visits");
