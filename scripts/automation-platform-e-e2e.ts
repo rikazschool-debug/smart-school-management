@@ -225,7 +225,7 @@ try {
     { type: "task", key: "acc", title: "متابعة {{batch_count}} طالبًا متأخرًا بمبلغ {{batch_total}}", due_in_days: 3, groups: [{ by: "record", code: "school_accountant" }] }] };
   const bsim = must(await owner.c.rpc("au_simulate_def", { _org: org, _event: "ds.student_accounts", _schools: null, _def: bDef }), "bsim") as any;
   M["bsim"] = bsim.items;
-  const BR = await start("متابعة مجمعة", "ds.student_accounts", bDef);
+  const BR = await start("مت��بعة مجمعة", "ds.student_accounts", bDef);
   const bt = ((await admin.from("adm_tasks").select("title,assignee").eq("auto_rule_id", BR)).data ?? []) as any[];
   check("grouped preview shows one item per school with the same count/total as the real run", bsim.matched === 1 && bsim.items[0]?.grouped === true && bt.length === 1
     && bt[0].title.includes(`متابعة ${bsim.items[0].count} طالبًا`) && bt[0].title.includes(String(bsim.items[0].total)) && bt[0].assignee === acc.id, { items: bsim.items, bt });

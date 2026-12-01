@@ -197,7 +197,7 @@ function rikaz_adm_page() {
 	$s = rikaz_adm_settings();
 	$tab = isset( $_GET['tab'] ) && $_GET['tab'] === 'history' ? 'history' : 'main';
 	$labels = array( 'pending' => 'معلّق', 'success' => 'نجح', 'failed' => 'فشل', 'held' => 'محفوظ للمراجعة' );
-	echo '<div class="wrap" dir="rtl"><h1>ربط طلبات التسجيل مع ركاز</h1>';
+	echo '<div class="wrap" dir="rtl"><h1>ربط طلبات التسجيل مع ركا��</h1>';
 	echo '<p>التسليم: <strong>' . ( ! empty( $s['enabled'] ) ? 'مفعّل للجديد فقط' : 'متوقف — حفظ نموذج الموقع لا يتأثر' ) . '</strong> · آخر نبضة: ' . esc_html( $s['last_tick'] ? wp_date( 'Y-m-d H:i', (int) $s['last_tick'] ) : 'لم تثبت بعد' ) . '</p>';
 	if ( isset( $_GET['saved'] ) ) { echo '<div class="notice notice-success"><p>حُفظت الإعدادات.</p></div>'; }
 	if ( isset( $_GET['retried'] ) ) { echo '<div class="notice notice-info"><p>أُعيدت محاولة ' . (int) $_GET['retried'] . ' طلب.</p></div>'; }

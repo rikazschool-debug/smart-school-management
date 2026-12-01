@@ -48,7 +48,7 @@ try {
 
   // ---------- 1. build the required workflow in the designer model ----------
   const nodes = [n("t", "trigger"), n("f", "filter", { when: { var: "days_overdue", op: "gt", value: 0 } }),
-    n("a", "notify", { title: "تكليف متأخر {{days_overdue}} يوم: {{title}}", recipients: ["assigner"] }), n("w", "wait", { minutes: 1440 }),
+    n("a", "notify", { title: "تكليف م��أخ�� {{days_overdue}} يوم: {{title}}", recipients: ["assigner"] }), n("w", "wait", { minutes: 1440 }),
     n("i", "if", { when: { all: [{ var: "days_overdue", op: "gt", value: 0 }, { var: "status", op: "in", value: ["new", "in_progress", "returned"] }] } }),
     n("k", "task", { title: "متابعة التكليف المتأخر", assignee: "principal", due_in_days: 2 }), n("s1", "stop"), n("s2", "stop")];
   const edges = [e("t", "out", "f"), e("f", "out", "a"), e("a", "out", "w"), e("w", "out", "i"), e("i", "then", "k"), e("k", "out", "s1"), e("i", "else", "s2")];

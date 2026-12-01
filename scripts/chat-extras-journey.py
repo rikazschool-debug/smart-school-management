@@ -52,7 +52,7 @@ async def main():
         check("choosing a reply puts its text in the box (editable, not sent)", "شكرًا لتواصلكم" in v and (await tp.locator("body").inner_text()).count("شكرًا لتواصلكم") <= 1, v)
         await box.fill(v + " — أ. معلم"); await tp.keyboard.press("Enter"); await tp.wait_for_timeout(2500)
         check("edited reply sent once (box cleared, shown in the thread)", await box.input_value() == "" and await tp.locator("li, article, div.rounded-2xl", has_text="سنعود إليكم قريبًا. — أ. معلم").count() >= 1)
-        await tp.get_by_role("button", name="الردود المحف��ظة").click(); await tp.wait_for_timeout(1000)
+        await tp.get_by_role("button", name="الردود المحفوظة").click(); await tp.wait_for_timeout(1000)
         check("saved replies button opens the same list", await tp.get_by_role("listbox", name="الردود المحفوظة").count() == 1)
         await tp.get_by_role("button", name="الردود المحفوظة").click(); await tp.wait_for_timeout(500)
         check("pressing the button again closes the list", await tp.get_by_role("listbox", name="الردود المحفوظة").count() == 0)

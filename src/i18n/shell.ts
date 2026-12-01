@@ -76,7 +76,7 @@ export const shellEn: Dict = {
   "سجلات المركبات الأساسية.": "Core vehicle records.",
   // shell
   "القائمة الرئيسية": "Main menu", "مدارس تُدار بذكاء": "Smartly managed schools", "ركاز": "Rikaz", "تم تسجيل الدخول": "Signed in", "عملي": "My work", "متعدد الأدوار": "Multiple roles",
-  "وصولك موقوف حاليًا": "Your access is currently suspended", "أوقفت إدارة المؤ��سة وصول حسابك. سجلك في المدرسة لم يتغير. تواصل مع الإدارة لإعادة الوصول، ثم اضغط «تحديث».": "The organization has suspended your account access. Your school record is unchanged. Contact administration to restore access, then press “Refresh”.",
+  "وصولك موقوف حاليًا": "Your access is currently suspended", "أوقفت إدارة المؤسسة وصول حسابك. سجلك في المدرسة لم يتغير. تواصل مع الإدارة لإعادة الوصول، ثم اضغط «تحديث».": "The organization has suspended your account access. Your school record is unchanged. Contact administration to restore access, then press “Refresh”.",
   "تحديث": "Refresh", "خروج": "Sign out", "حسابك بانتظار استكمال الربط": "Your account is waiting to be linked", "دخلت بنجاح، لكن حسابك غير مرتبط بعد بسجلك في المدرسة. تواصل مع إدارة المدرسة لاستكمال الربط، ثم اضغط «تحديث».": "You signed in, but your account is not yet linked to your school record. Contact the school administration to finish linking, then press “Refresh”.",
   "مرحبًا بك في ركاز": "Welcome to Rikaz", "لا توجد لك عضوية بعد. إن كانت مدرستك قد دعتك، اطلب منهم التأكد من بريدك ثم حدّث الصفحة. أو سجّل مؤسستك الآن لتصبح مالكها.": "You have no membership yet. If your school invited you, ask them to check your email, then refresh the page. Or register your organization now to become its owner.",
   "تم إنشاء المؤسسة والمدرسة": "Organization and school created", "اسم المؤسسة أو المجموعة التعليمية": "Organization or education group name", "اسم أول مدرسة أو فرع": "Name of the first school or branch",
@@ -123,7 +123,7 @@ export const shellEn: Dict = {
   "غير مفعّل لمؤسستك": "Not enabled for your organization", "هذا القسم معلّق من مالك المنصة. بياناته محفوظة، ويعود الوصول عند إعادة تفعيله.": "This section is suspended by the platform owner. Its data is kept and access returns when it is re-enabled.",
   "تحت الإنشاء": "under construction", "لم تُنفّذ وظائف هذا القسم بعد، ولا تُعرض فيه بيانات.": "This section's features are not built yet and no data is shown.",
   "تعذر فتح الملف أو ليست لديك صلاحية": "Could not open the file or you lack permission", "ك.ب": "KB", "حذف": "Delete", "إرفاق ملف": "Attach a file", "أُلغي الرفع": "Upload cancelled",
-  "فشل رفع الملف؛ أعد المحاولة": "File upload failed; try again", "اكتمل رفع الملف": "File uploaded", "جارٍ رفع": "Uploading", "الرفع وحده لا يعني التسليم": "uploading alone does not mean submitting", "إلغاء الرفع": "Cancel upload",
+  "فشل رفع الملف؛ أعد المحاولة": "File upload failed; try again", "اكتمل رفع الملف": "File uploaded", "جارٍ رفع": "Uploading", "الرف�� وحده لا يعني التسليم": "uploading alone does not mean submitting", "إلغاء الرفع": "Cancel upload",
   // crud / lists / pickers
   "— اختر —": "— Select —", "حقل": "Field", "مطلوب": "is required", "مطلوبة": "are required", "جارٍ الحفظ…": "Saving…", "حفظ": "Save", "تم الحفظ": "Saved", "تم الحذف": "Deleted",
   "لا توجد سجلات مطابقة للتصدير": "No matching records to export", "صُدّر": "Exported", "سجل": "records", "معطل": "inactive",

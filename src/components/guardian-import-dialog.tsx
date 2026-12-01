@@ -172,7 +172,7 @@ export function GuardianImport({ schoolId }: { schoolId: string }) { const tt = 
                         <td className="p-1.5">{l.payload["full_name"]}</td>
                         <td className="p-1.5" dir="ltr">{l.payload["national_id"]}</td>
                         <td className="p-1.5" dir="ltr">{l.payload["phone"]}</td>
-                        <td className="p-1.5" dir="ltr">{l.payload["student_nid"] || "—"} / {l.payload["student_csmart"] || "—"}</td>
+                        <td className="p-1.5" dir="ltr">{l.payload["student_nid"] || "—"} / {l.payload["student_csmart"] || "��"}</td>
                         <td className={`p-1.5 ${TONE[l.preview.action]}`}>{LABEL[l.preview.action]}</td>
                         <td className={`p-1.5 ${l.result ? TONE[l.result.action] : ""}`}>{l.result ? LABEL[l.result.action] : ""}</td>
                         <td className="p-1.5">{o.reason}</td>

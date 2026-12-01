@@ -412,7 +412,7 @@ const ar: Dict = {
   "ws26.guidance_referrals.394": "المسودات",
   "ws26.guidance_referrals.395": "إحالة جديدة",
   "ws26.guidance_referrals.396": "بحث في الإحالات",
-  "ws26.guidance_referrals.397": "رقم الإحالة أو اسم ا��طالب أو C‑Smart",
+  "ws26.guidance_referrals.397": "رقم الإحالة أو اسم الطالب أو C‑Smart",
   "ws26.guidance_referrals.398": "لا توجد إحالات في هذا التبويب",
   "ws26.guidance_referrals.399": "لا توجد إحالات بعد",
   "ws26.guidance_referrals.400": "لم ترسل أي إحالة بعد",

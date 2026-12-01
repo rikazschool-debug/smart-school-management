@@ -63,7 +63,7 @@ try {
   const r2 = php({ settings, meta: meta(101, { s: "طالب الموقع الأول", p: "0551112223", sc: "قناديل الشرق" }), send: [101] });
   const cnt = (await admin.from("ad_applications").select("id,status").eq("source_key", `wp:${src.id}:101`)).data!;
   check("4 resend of the same post → same ref, one row, staff status kept", r2.meta[101]._rikaz_status === "success" && r2.meta[101]._rikaz_ref === app1.ref && cnt.length === 1 && cnt[0].status === "received", [r2.meta[101], cnt]);
-  const r3 = php({ settings, meta: meta(102, { s: "طالب مدرسة غير مربوطة", p: "0551112224", sc: "مدرسة مجهولة" }), send: [102] });
+  const r3 = php({ settings, meta: meta(102, { s: "طالب مدرسة غير ��ربوطة", p: "0551112224", sc: "مدرسة مجهولة" }), send: [102] });
   const app3 = (await admin.from("ad_applications").select("school_id,raw_school").eq("source_key", `wp:${src.id}:102`).single()).data;
   const offSees = await off.c.rpc("ad_list", { _org: org, _f: { pending: "1" } });
   const ownN = (await admin.from("notifications").select("id").eq("user_id", owner.id).like("dedupe_key", "ad-pending:%")).data?.length;

@@ -307,7 +307,7 @@ const en: Dict = {
   "طلب تشغيل الميكروفون": "Ask to turn on microphone",
   "السماح بالعودة": "Allow back in",
   "إزالة {n} من الاجتماع ومنع عودته؟": "Remove {n} from the meeting and block them from returning?",
-  "إزال��": "Remove",
+  "إزالة": "Remove",
   "قبل الانضمام": "Before joining",
   "تنضم بميكروفون مكتوم؛ لا يُشغَّل الصوت ولا الشاشة إلا بضغطك.": "You join with the microphone muted; audio and screen are only turned on when you press.",
   "إعادة فحص الميكروفون": "Re-check microphone",

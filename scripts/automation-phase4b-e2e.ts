@@ -103,7 +103,7 @@ try {
     const tOk = check("transferred: teacher of the new section notified", once(await notes(te.id, "انتقل الطالب لشعبة جديدة")))
       & +check("transferred: supervisor of that teacher notified", once(await notes(sup.id, "انتقل الطالب لشعبة جديدة")))
       & +check("transferred: guardian notified", once(await notes(g1.id, "انتقل الطالب لشعبة جديدة")))
-      & +check("transfer is not reported as a new placement", (await notes(sa.id, "تم تسكين ال��الب")).length === 1);
+      & +check("transfer is not reported as a new placement", (await notes(sa.id, "تم تسكين الطالب")).length === 1);
     check("teacher not linked to the student gets nothing", (await notes(mgr.id)).length === 0);
     if (tOk) passedEvents.push("people.student.transferred");
     await off(rp); await off(rt); }

@@ -106,7 +106,7 @@ function Body({ kind, id, org }: { kind: PersonKind; id: string; org: string | n
             {c.events.map((e, i) => (
               <li key={i} className="text-sm">
                 <div className="font-medium">{e.link ? <Link className="text-primary hover:underline" to={e.link}>{EV_TITLE[e.title] ?? e.title}</Link> : (EV_TITLE[e.title] ?? e.title)}</div>
-                <div className="text-xs text-muted-foreground">{when(e.at)} · {e.by}{e.status ? ` · ${e.status}` : ""}</div>
+                <div className="text-xs text-muted-foreground">{when(e.at)} �� {e.by}{e.status ? ` · ${e.status}` : ""}</div>
               </li>
             ))}
           </ol>

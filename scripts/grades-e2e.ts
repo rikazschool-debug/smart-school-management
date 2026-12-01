@@ -119,7 +119,7 @@ try {
   check("real zero + absent(zero policy) = 0, not null", Number(tot(s2.id)) === 0, tot(s2.id));
   check("missing exam keeps result incomplete (not zero)", tot(s3.id) === null, tot(s3.id));
   const sub1 = await te.c.rpc("gb_submit", { _gb: G });
-  check("submit blocked while cells are not entered", !!sub1.error && /غ��ر مرصودة/.test(sub1.error.message), sub1.error?.message);
+  check("submit blocked while cells are not entered", !!sub1.error && /غير مرصودة/.test(sub1.error.message), sub1.error?.message);
   await te.c.rpc("gb_set_entries", { _gb: G, _rows: [{ student_id: s3.id, item_id: iExam, status: "score", score: 80 }] });
   sh = (await te.c.rpc("gb_sheet", { _gb: G })).data;
   check("exempt item redistributes declared weight: 80/100×70 ×100/70 = 80", Number(tot(s3.id)) === 80, tot(s3.id));
