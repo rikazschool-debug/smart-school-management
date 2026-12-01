@@ -6,7 +6,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
       jsonb_build_object('key','support','label','تذاكر الدعم الداخلية','parent','support',
         'actions',jsonb_build_array('view','create','assign','transfer','status','follow','followers','export','settings'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض صندوق التذاكر','create','إنشاء تذكرة داخلية','assign','الإسناد وإعادة الإسناد','transfer','التحويل بين الفروع',
-          'status','إدارة الحالات والمعالجة','follow','متابعة تذكرة بنفسه','followers','إدارة المتابعين','export','التصدير','settings','الإعدادات والتصنيفات'))))
+          'status','إدارة الحالات والمعالجة','follow','متابعة تذكرة بنفسه','followers','إدارة المتاب��ين','export','التصدير','settings','الإعدادات والتصنيفات'))))
   from (select _perm_catalog_v2() b) x $$;
 grant execute on function public.perm_catalog() to authenticated;
 

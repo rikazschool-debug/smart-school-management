@@ -198,7 +198,7 @@ begin
 create or replace function private._sv_spec_ok(_spec jsonb) returns void language plpgsql immutable as $$
 declare f jsonb; keys text[] := '{}';
 begin
-  if jsonb_typeof(_spec->'sections') is distinct from 'array' or jsonb_array_length(_spec->'sections')=0 then raise exception 'النموذج يحتاج قسمًا وا��دًا على الأقل'; end if;
+  if jsonb_typeof(_spec->'sections') is distinct from 'array' or jsonb_array_length(_spec->'sections')=0 then raise exception 'النموذج يحتاج قسمًا واحدًا على الأقل'; end if;
   for f in select x from jsonb_array_elements(_spec->'sections') s, jsonb_array_elements(s->'fields') x loop
     if coalesce(f->>'key','')='' or coalesce(f->>'label','')='' then raise exception 'كل حقل يحتاج مفتاحًا وتسمية'; end if;
     if f->>'key' = any(keys) then raise exception 'مفتاح حقل مكرر: %', f->>'key'; end if; keys := keys || (f->>'key');
@@ -538,7 +538,7 @@ create or replace function public.sv_handover(_id uuid, _to uuid, _reason text) 
 declare r sv_records;
 begin
   select * into r from sv_records where id=_id for update; if not found then raise exception 'السجل غير موجود'; end if;
-  if not (private._sv_principal(r.school_id) or is_org_owner(r.org_id)) then raise exception 'التسليم يحدده المدير أو المالك'; end if;
+  if not (private._sv_principal(r.school_id) or is_org_owner(r.org_id)) then raise exception 'التسليم يحد��ه المدير أو المالك'; end if;
   if r.status not in ('draft','needs_info') then raise exception 'لا يحتاج هذا السجل تسليمًا'; end if;
   if length(btrim(coalesce(_reason,'')))<3 then raise exception 'سبب التسليم مطلوب'; end if;
   if not (exists(select 1 from memberships where user_id=_to and school_id=r.school_id and role='principal' and is_active)

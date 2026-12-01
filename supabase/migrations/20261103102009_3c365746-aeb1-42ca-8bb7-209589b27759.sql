@@ -296,7 +296,7 @@ begin
       nxt := case when _action='reject' then 'rejected' else 'draft' end;
     end if;
   elsif _action = 'cancel' then
-    if c.status not in ('draft','submitted','approved') then raise exception 'بعد الصرف تُعال�� العهدة بالتسوية أو بحركة تصحيحية، لا بالإلغاء'; end if;
+    if c.status not in ('draft','submitted','approved') then raise exception 'بعد الصرف تُعالج العهدة بالتسوية أو بحركة تصحيحية، لا بالإلغاء'; end if;
     if me not in (c.created_by, c.holder_id) and not _pc_ok(c.org_id, me, 'cancel', c.school_id, null, null) then raise exception 'غير مصرح' using errcode='42501'; end if;
     if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
     nxt := 'cancelled';

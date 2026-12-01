@@ -320,7 +320,7 @@ export function validate(kind: PKind, rows: RawRow[], lk: Lookups): CheckedRow[]
     const nid = latinDigits(v["national_id"]).replace(/\D/g, "");
     if (nid && !isNationalId(nid)) e.push("رقم الهوية 10 أرقام يبدأ بـ1 أو 2");
     data["national_id"] = nid || null;
-    if (nid) { if (seenId.has(nid)) e.push("ر��م الهوية مكرر في الملف"); seenId.add(nid); }
+    if (nid) { if (seenId.has(nid)) e.push("رقم الهوية مكرر في الملف"); seenId.add(nid); }
     if (kind === "students") {
       if (!nid) e.push("رقم الهوية مطلوب (يدخل به الطالب)");
       const cs = normCsmart(v["csmart_no"]);

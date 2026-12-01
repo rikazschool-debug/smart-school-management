@@ -315,7 +315,7 @@ declare h record; n int; begin
   if h.status in ('published','scheduled') then return h.status; end if;
   if h.status <> 'draft' then raise exception 'لا يمكن نشر واجب بحالة %', h.status; end if;
   if _hw_year_archived(h.year_id) then raise exception 'العام الدراسي مؤرشف'; end if;
-  if h.due_at <= now() then raise exception '��وعد التسليم مضى؛ عدّله قبل النشر'; end if;
+  if h.due_at <= now() then raise exception 'موعد التسليم مضى؛ عدّله قبل النشر'; end if;
   if h.audience='all' then
     insert into homework_targets(homework_id, student_id, school_id)
     select h.id, e.student_id, h.school_id from enrollments e where e.section_id=h.section_id and e.year_id=h.year_id and e.status='active' on conflict do nothing;

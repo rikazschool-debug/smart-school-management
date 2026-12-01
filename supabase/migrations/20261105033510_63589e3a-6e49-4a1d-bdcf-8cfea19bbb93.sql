@@ -334,7 +334,7 @@ begin
   end if;
   select * into v from hr_contract_versions where contract_id=c.id and version=_version for update;
   if not found then raise exception 'الإصدار غير موجود'; end if;
-  if v.status <> 'issued' then raise exception 'تم البت في هذا الإصدار سابقًا أو تغيّر؛ حدّث الصفحة'; end if;
+  if v.status <> 'issued' then raise exception 'ت�� البت في هذا الإصدار سابقًا أو تغيّر؛ حدّث الصفحة'; end if;
   if _decision='reject' and nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر سبب الرفض'; end if;
   if _decision='accept' then
     update hr_contract_versions set status='superseded' where contract_id=c.id and status='accepted';

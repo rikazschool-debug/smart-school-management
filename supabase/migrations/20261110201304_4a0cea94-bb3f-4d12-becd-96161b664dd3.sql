@@ -28,7 +28,7 @@ begin
     for u in select distinct x.uid from (
         select m.user_id uid from memberships m where m.school_id = r.school_id and m.is_active and not coalesce(m.branch_suspended,false) and m.role = 'principal'
         union select r.created_by where r.created_by is not null) x loop
-      perform _notify(u.uid, r.school_id, 'sanad', 'تنبيه سند: تسليمات بلا تصحيح', r.cnt||' تسليم في «'||r.title||'» بانتظار التصحيح منذ أكثر من أسبوع', '/app/homework', 'sanad:hw7:'||r.id||':'||to_char(now() at time zone 'Asia/Riyadh','IYYY-IW'));
+      perform _notify(u.uid, r.school_id, 'sanad', 'تنبيه سند: تسليمات بلا تصح��ح', r.cnt||' تسليم في «'||r.title||'» بانتظار التصحيح منذ أكثر من أسبوع', '/app/homework', 'sanad:hw7:'||r.id||':'||to_char(now() at time zone 'Asia/Riyadh','IYYY-IW'));
       n := n + 1;
     end loop;
   end loop;

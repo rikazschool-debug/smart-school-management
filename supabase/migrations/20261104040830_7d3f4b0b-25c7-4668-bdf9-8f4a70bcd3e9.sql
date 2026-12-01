@@ -538,7 +538,7 @@ language plpgsql stable security definer set search_path=public as $$
 declare r mt_requests;
 begin
   select * into r from mt_requests where id=_id;
-  if r.id is null or not (_perm_owner(auth.uid(), r.org_id) or _mt_ok(auth.uid(), r.school_id, r.kind, 'follow')) then raise exception 'غير مصرح' using errcode='42501'; end if;
+  if r.id is null or not (_perm_owner(auth.uid(), r.org_id) or _mt_ok(auth.uid(), r.school_id, r.kind, 'follow')) then raise exception 'غير مص��ح' using errcode='42501'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('id',u,'name',_adm_name(u),
       'open',(select count(*) from mt_requests x where x.assignee_id=u and x.status not in ('closed','cancelled'))) order by _adm_name(u))
     from _mt_users(r.school_id, r.kind, 'execute') u),'[]');

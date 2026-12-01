@@ -28,7 +28,7 @@ begin
         end loop;
       elsif _action in ('suspend','activate','archive','restore') then
         if _action='suspend' and e.status<>'active' then raise exception 'الموظف ليس على رأس العمل'; end if;
-        if _action='activate' and e.status<>'suspended' then raise exception 'الموظف ليس ��وقوفًا'; end if;
+        if _action='activate' and e.status<>'suspended' then raise exception 'الموظف ليس موقوفًا'; end if;
         if _action='restore' and e.status<>'archived' then raise exception 'الموظف ليس في الأرشيف'; end if;
         if _action='archive' and e.status='archived' then raise exception 'في الأرشيف مسبقًا'; end if;
         update hr_employees set status = case _action when 'suspend' then 'suspended' when 'archive' then 'archived' else 'active' end,

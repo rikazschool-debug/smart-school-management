@@ -52,7 +52,7 @@ declare pol record; fid uuid := gen_random_uuid(); p text; begin
   if not _support_route_ok(_school, null) then raise exception 'غير مصرح بإرفاق ملف هنا'; end if;
   select * into pol from _file_policy(_school);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
-  if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
+  if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد ��لمسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
   p := _school || '/' || fid;
   insert into files(id, school_id, storage_path, name, mime_type, size_bytes, source_type, source_id, category, uploaded_by)
     values (fid, _school, p, left(_name,200), _mime, _size, 'support_pending', _school, 'ticket', auth.uid());

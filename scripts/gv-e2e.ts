@@ -76,7 +76,7 @@ check("24 principal calls the guardian", !C.error, C.error);
 const V3 = C.data as string;
 check("25 school call requires a linked guardian", !!(await p1.rpc("gv_create", { _p: { source: "school", student_id: K.k3, guardian_id: (await p1.rpc("gv_guardians", { _student: K.k1 })).data[0].id, reason_cat: "behavior", host_id: id.h1, slot_date: tmr, slot_time: "09:40" } })).error);
 const pr = await act(g1, V3, await rev(V3), "propose", { slot_date: tmr, slot_time: "09:20" });
-check("26 guardian requests a change → proposed, awaiting school", !pr.error && pr.data.status === "proposed" && pr.data.awaiting === "school", pr.error ?? pr.data);
+check("26 guardian requests a change �� proposed, awaiting school", !pr.error && pr.data.status === "proposed" && pr.data.awaiting === "school", pr.error ?? pr.data);
 check("27 taken slot cannot be proposed", !!(await act(p1, V3, await rev(V3), "propose", { slot_date: tmr, slot_time: "08:00" })).error);
 const cf = await act(p1, V3, await rev(V3), "confirm");
 check("28 school accepts the new time", !cf.error && cf.data.status === "confirmed" && cf.data.slot_time === "09:20", cf.error ?? cf.data);
