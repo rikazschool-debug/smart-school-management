@@ -331,7 +331,7 @@ end $$;
 create or replace function public.hr_team(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare me uuid := _hr_me_emp(_org);
 begin
-  if auth.uid() is null then raise exception 'يلزم تس��يل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if me is null or not section_enabled(_org,'hr') then return '[]'; end if;
   return coalesce((select jsonb_agg(distinct jsonb_build_object('id',e.id,'employee_no',e.employee_no,'full_name',e.full_name,'job_title',coalesce(a.job_title,e.job_title),'school',s.name,'status',e.status))
     from hr_assignments a join hr_employees e on e.id=a.employee_id join schools s on s.id=a.school_id

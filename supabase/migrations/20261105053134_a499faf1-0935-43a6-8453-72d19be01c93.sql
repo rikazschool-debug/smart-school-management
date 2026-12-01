@@ -185,7 +185,7 @@ begin
     bal := _hr_lv_balance(_emp,_type,y);
     if _parent is not null then ptaken := _hr_lv_taken(_parent); end if;
     pend := case when _final then 0 else _hr_lv_pending(_emp,_type,y,_self) end;
-    if d > bal + ptaken - pend then raise exception 'الرصيد غير كافٍ: المتاح % يوم (بعد الطلبات المعلقة) والمطلوب % يوم', bal + ptaken - pend, d; end if;
+    if d > bal + ptaken - pend then raise exception 'الرصيد غير كافٍ: المتاح % يوم (بعد الطلبات المعلقة) والم��لوب % يوم', bal + ptaken - pend, d; end if;
   end if;
   return jsonb_build_object('policy', p.id, 'days', d, 'uses_balance', p.uses_balance, 'count_mode', p.count_mode);
 end $$;
@@ -337,7 +337,7 @@ begin
   perform 1 from hr_leave_types where id=_type for update;
   select * into prev from hr_leave_policies where type_id=_type and school_id is not distinct from sch order by version desc limit 1;
   if prev.id is not null then
-    if f <= prev.effective_from then raise exception 'تاريخ السريان يجب أن يكون بع�� سريان النسخة السابقة (%)', prev.effective_from; end if;
+    if f <= prev.effective_from then raise exception 'تاريخ السريان يجب أن يكون بعد سريان النسخة السابقة (%)', prev.effective_from; end if;
     if f <= _hr_today() and exists(select 1 from hr_leave_requests r where r.type_id=_type and r.status in ('pending_manager','pending_hr','returned','approved') and r.end_date >= f
         and (sch is null or _hr_emp_school(r.employee_id)=sch)) then
       raise exception 'توجد طلبات ضمن الفترة؛ اجعل سريان النسخة الجديدة من الغد أو بعده'; end if;

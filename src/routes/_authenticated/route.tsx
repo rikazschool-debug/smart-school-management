@@ -69,7 +69,7 @@ function FirstPassword({ onDone }: { onDone: () => void }) {
   return (
     <Center>
       <h1 className="text-lg font-bold">غيّر كلمة المرور الأولية</h1>
-      <p className="text-sm text-muted-foreground">هذه كلمة مرور مؤقتة. لن تصل إلى ركاز قبل اختيار كلمة مرور جديدة خاصة بك.</p>
+      <p className="text-sm text-muted-foreground">هذه كلمة مرور مؤقتة. لن تصل إلى ركا�� قبل اختيار كلمة مرور جديدة خاصة بك.</p>
       <form onSubmit={submit} className="space-y-3">
         <div className="space-y-1"><Label htmlFor="np1">كلمة المرور الجديدة</Label><PasswordInput id="np1" autoComplete="new-password" value={p1} onChange={(e) => setP1(e.target.value)} /></div>
         <div className="space-y-1"><Label htmlFor="np2">تأكيد كلمة المرور</Label><PasswordInput id="np2" autoComplete="new-password" value={p2} onChange={(e) => setP2(e.target.value)} /></div>

@@ -71,7 +71,7 @@ begin
   end if;
   if old.issued_at is not null and (new.body_snapshot is distinct from old.body_snapshot or new.vars_snapshot is distinct from old.vars_snapshot
       or new.ref_no is distinct from old.ref_no or new.issued_at is distinct from old.issued_at or new.issued_by is distinct from old.issued_by) then
-    raise exception 'الخطاب الصادر مقفل؛ استخدم التصحيح أو إعادة ال��صدار'; end if;
+    raise exception 'الخطاب الصادر مقفل؛ استخدم التصحيح أو إعادة الإصدار'; end if;
   return new;
 end $$;
 create trigger hr_l_guard before update or delete on public.hr_letters for each row execute function public._hr_l_guard();
@@ -102,7 +102,7 @@ select jsonb_build_array(
   jsonb_build_object('key','job_title','label','المسمى الوظيفي'),
   jsonb_build_object('key','department','label','القسم'),
   jsonb_build_object('key','hire_date','label','تاريخ المباشرة'),
-  jsonb_build_object('key','school_name','label','المدرسة / الفرع'),
+  jsonb_build_object('key','school_name','label','المدرسة / الفر��'),
   jsonb_build_object('key','org_name','label','اسم المؤ��سة'),
   jsonb_build_object('key','contract_kind','label','نوع العقد'),
   jsonb_build_object('key','contract_start','label','بداية العقد'),

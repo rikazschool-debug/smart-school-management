@@ -148,7 +148,7 @@ select $j$[
   "fields":[{"k":"id","l":"المعرّف"},{"k":"school_id","l":"المدرسة"},{"k":"name","l":"المرحلة"},{"k":"sort_order","l":"الترتيب"},{"k":"updated_at","l":"آخر تحديث"}]},
  {"key":"grades","label":"الصفوف","group":"المدارس والهيكل","ops":{"read":true},"search":"name","sortable":["name","sort_order"],"filters":["school_id","stage_id"],
   "fields":[{"k":"id","l":"المعرّف"},{"k":"school_id","l":"المدرسة"},{"k":"stage_id","l":"المرحلة"},{"k":"name","l":"الصف"},{"k":"sort_order","l":"الترتيب"},{"k":"updated_at","l":"آخر تحديث"}]},
- {"key":"sections","label":"الشعب","group":"المدارس واله��كل","ops":{"read":true},"search":"name","sortable":["name","updated_at"],"filters":["school_id","grade_id","stage_id","year_id","term_id"],
+ {"key":"sections","label":"الشعب","group":"المدارس والهيكل","ops":{"read":true},"search":"name","sortable":["name","updated_at"],"filters":["school_id","grade_id","stage_id","year_id","term_id"],
   "fields":[{"k":"id","l":"المعرّف"},{"k":"school_id","l":"المدرسة"},{"k":"stage_id","l":"المرحلة"},{"k":"grade_id","l":"الصف"},{"k":"year_id","l":"العام"},{"k":"term_id","l":"الفصل الدراسي"},{"k":"name","l":"الشعبة"},{"k":"capacity","l":"السعة"},{"k":"updated_at","l":"آخر تحديث"}]},
  {"key":"students","label":"بيانات الطلاب","group":"الأشخاص","ops":{"read":true},"search":"full_name","sortable":["full_name","updated_at"],"filters":["school_id","status","gender","section_id","grade_id","stage_id"],
   "events":["student.created","student.updated"],
@@ -184,7 +184,7 @@ select $j$[
   "fields":[{"k":"id","l":"المعرّف"},{"k":"school_id","l":"المدرسة"},{"k":"student_id","l":"الطالب","c":true,"r":true},{"k":"amount","l":"المبلغ","s":true},{"k":"method","l":"طريقة السداد","c":true,"r":true},{"k":"paid_at","l":"تاريخ السداد","c":true,"r":true},{"k":"ref","l":"مرجع العملية","s":true,"c":true},{"k":"payer","l":"اسم الدافع","s":true,"c":true},{"k":"notes","l":"ملاحظات","c":true},{"k":"allocations","l":"توزيع المبلغ على المستحقات","c":true,"r":true},{"k":"status","l":"الحالة"},{"k":"receipt_number","l":"رقم السند"},{"k":"created_at","l":"تاريخ التسجيل"}]},
  {"key":"payment_requests","label":"طلبات السداد الواردة","group":"المالية","ops":{"read":true},"sortable":["created_at"],"filters":["status","student_id"],"own_key_only":true,
   "fields":[{"k":"id","l":"المعرّف"},{"k":"school_id","l":"المدرسة"},{"k":"student_id","l":"الطالب"},{"k":"amount","l":"المبلغ","s":true},{"k":"status","l":"الحالة"},{"k":"collection_id","l":"عملية السداد المعتمدة"},{"k":"reason","l":"سبب الرفض"},{"k":"created_at","l":"تاريخ الورود"},{"k":"decided_at","l":"تاريخ القرار"}]},
- {"key":"reports","label":"التقارير والإحصائيات","group":"التقارير","ops":{"read":true},"sortable":["school_name"],"filters":["school_id"],
+ {"key":"reports","label":"التقارير والإحصائيات","group":"ا��تق��رير","ops":{"read":true},"sortable":["school_name"],"filters":["school_id"],
   "fields":[{"k":"id","l":"المعرّف (المدرسة)"},{"k":"school_id","l":"المدرسة"},{"k":"school_name","l":"اسم المدرسة"},{"k":"students_active","l":"الطلاب النشطون"},{"k":"staff","l":"الكادر"},{"k":"sections","l":"الشعب"},{"k":"attendance_date","l":"تاريخ الحضور"},{"k":"present","l":"الحاضرون اليوم"},{"k":"late","l":"المتأخرون اليوم"},{"k":"absent","l":"الغائبون اليوم"}]}
 ]$j$::jsonb
 $c$;

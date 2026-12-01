@@ -54,7 +54,7 @@ CREATE OR REPLACE FUNCTION private._edu_ref_keys() RETURNS text[] LANGUAGE sql I
 CREATE OR REPLACE FUNCTION private._edu_ref_check(_id uuid, _p jsonb) RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path TO 'public' AS $$
 DECLARE r edu_records; st text:=coalesce(nullif(_p->>'status',''),'draft'); pl jsonb:=coalesce(_p->'plan','{}'); k text;
 BEGIN
- IF st NOT IN ('draft','sent') THEN RAISE EXCEPTION 'تُحفظ الإحالة مسودة أو تُرسل فقط؛ الفرز للموجّه'; END IF;
+ IF st NOT IN ('draft','sent') THEN RAISE EXCEPTION 'تُحفظ الإحالة مسودة أو تُرس�� فقط؛ الفرز للموجّه'; END IF;
  FOREACH k IN ARRAY private._edu_ref_keys() LOOP pl := pl-k; END LOOP;
  IF _id IS NOT NULL THEN
   SELECT * INTO r FROM edu_records WHERE id=_id;
@@ -121,7 +121,7 @@ BEGIN
  CASE _action
   WHEN 'triage' THEN IF old<>'sent' THEN RAISE EXCEPTION 'الفرز للإحالات المرسلة فقط'; END IF; nw:='triage';
   WHEN 'accept' THEN IF old NOT IN ('sent','triage') THEN RAISE EXCEPTION 'لا يمكن قبول الإحالة في مرحلتها الحالية'; END IF; nw:='accepted';
-  WHEN 'needs_info' THEN IF old NOT IN ('sent','triage') THEN RAISE EXCEPTION 'لا يمكن ط��ب الاستكمال في هذه المرحلة'; END IF; IF length(note)<3 THEN RAISE EXCEPTION 'اكتب ما يحتاج المعلم استكماله'; END IF; nw:='needs_info';
+  WHEN 'needs_info' THEN IF old NOT IN ('sent','triage') THEN RAISE EXCEPTION 'لا يمكن طلب الاستكمال في هذه المرحلة'; END IF; IF length(note)<3 THEN RAISE EXCEPTION 'اكتب ما يحتاج المعلم استكماله'; END IF; nw:='needs_info';
    r.plan := r.plan||jsonb_build_object('request_note',note);
   WHEN 'close' THEN IF old IN ('closed','draft') THEN RAISE EXCEPTION 'الإحالة مغلقة أو مسودة'; END IF; IF length(note)<3 THEN RAISE EXCEPTION 'اكتب سبب الإغلاق'; END IF; nw:='closed';
    r.plan := r.plan||jsonb_build_object('close_reason',note);
