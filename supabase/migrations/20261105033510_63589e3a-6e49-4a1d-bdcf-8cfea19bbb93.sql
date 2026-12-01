@@ -221,7 +221,7 @@ begin
     d := _hr_c_data(_p, '{}'::jsonb, ce);
     if nullif(d->>'assignment_id','') is not null and not exists(select 1 from hr_assignments where id=(d->>'assignment_id')::uuid and employee_id=e.id and school_id=sch) then
       raise exception 'التعيين المختار لا يخص هذا الموظف في هذه المدرسة'; end if;
-    if nullif(_p->>'parent_id','') is not null and not exists(select 1 from hr_contracts where id=(_p->>'parent_id')::uuid and employee_id=e.id) then raise exception 'العقد الأصلي لا يخص هذا الموظف'; end if;
+    if nullif(_p->>'parent_id','') is not null and not exists(select 1 from hr_contracts where id=(_p->>'parent_id')::uuid and employee_id=e.id) then raise exception 'العقد الأصلي لا يخص هذا ��لموظف'; end if;
     no := nullif(btrim(coalesce(_p->>'contract_no','')),'');
     if no is null then
       perform pg_advisory_xact_lock(hashtext('hr_cno:'||_org));

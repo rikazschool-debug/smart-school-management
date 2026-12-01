@@ -332,7 +332,7 @@ const en: Dict = {
   "كلمات مفتاحية": "Keywords",
   "نوع المورد": "Resource type",
   "كل الأنواع": "All types",
-  "ا��مجال": "Domain",
+  "المجال": "Domain",
   "كل المجالات": "All domains",
   "المادة": "Subject",
   "كل المواد": "All subjects",

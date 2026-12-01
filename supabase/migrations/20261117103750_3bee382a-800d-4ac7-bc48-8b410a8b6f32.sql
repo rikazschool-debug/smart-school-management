@@ -120,7 +120,7 @@ begin
    "spec":{"approve":"principal","create":["supervisor","principal"],"steps":true,"sections":[
     {"title":"البرنامج","fields":[
       {"key":"title","label":"عنوان البرنامج","type":"text","required":true},
-      {"key":"kind","label":"النوع","type":"select","required":true,"options":["ورشة","د��س تطبيقي","تبادل زيارات","دورة","مجتمع تعلم","قراءة موجهة"]},
+      {"key":"kind","label":"النوع","type":"select","required":true,"options":["ورشة","درس تطبيقي","تبادل زيارات","دورة","مجتمع تعلم","قراءة موجهة"]},
       {"key":"starts","label":"التاريخ","type":"date","required":true},
       {"key":"ends","label":"تاريخ الانتهاء","type":"date"},
       {"key":"hours","label":"الساعات المخططة","type":"number","required":true,"help":"الساعات المعتمدة تُحسب من الحضور الفعلي فقط."},

@@ -8,7 +8,7 @@ create or replace function private._sv_form_for(_org uuid, _school uuid, _key te
 create or replace function public.sv_form_adopt(_org uuid, _template uuid) returns uuid language plpgsql security definer set search_path=public as $$
 declare b sv_forms; _id uuid; _v int;
 begin
-  if not private._sv_forms_admin(_org) then raise exception 'يعتمد النماذج للمؤسسة مالك المجموعة أ�� مفوَّضه'; end if;
+  if not private._sv_forms_admin(_org) then raise exception 'يعتمد النماذج للمؤسسة مالك المجموعة أو مفوَّضه'; end if;
   select * into b from sv_forms where id=_template and org_id is null and school_id is null and status='published';
   if not found then raise exception 'القالب غير موجود أو غير متاح'; end if;
   if exists(select 1 from sv_forms where org_id=_org and key=b.key and status in ('published','draft','review')) then raise exception 'للمؤسسة إصدار معتمد أو مسودة لهذا النموذج؛ أنشئ إصدارًا جديدًا منه'; end if;

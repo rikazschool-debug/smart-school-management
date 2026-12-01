@@ -131,7 +131,7 @@ declare m adm_meetings; mem uuid[]; old uuid[]; nid uuid; p uuid; ts timestamptz
   dur := coalesce((_d->>'duration_min')::int, 60);
   if _d ? 'ends_at' and nullif(_d->>'ends_at','') is not null then
     dur := (extract(epoch from ((_d->>'ends_at')::timestamptz - ts)) / 60)::int;
-    if dur < 5 then raise exception 'وقت النهاية يجب أن يكون بعد البداية بخمس دقائ�� على الأقل'; end if;
+    if dur < 5 then raise exception 'وقت النهاية يجب أن يكون بعد البداية بخمس دقائق على الأقل'; end if;
   end if;
   if md = 'in_person' and _d ? 'mode' and coalesce(btrim(_d->>'location'),'') = '' then raise exception 'حدد القاعة أو المكان للاجتماع الحضوري'; end if;
   if coalesce(_d->>'privacy','normal') not in ('normal','restricted') then raise exception 'مستوى خصوصية غير صالح'; end if;
@@ -313,7 +313,7 @@ declare m adm_meetings; did uuid; tid uuid; mid uuid; due date; who uuid; body t
   if not _adm_staff(ex, who) then raise exception 'مسؤول التنفيذ يجب أن يكون من موظفي فرع التنفيذ'; end if;
   due := (_d->>'due_date')::date;
   if due is null or due < school_today() then raise exception 'حدد موعدًا من اليوم فصاعدًا'; end if;
-  if coalesce(_d->>'priority','normal') not in ('low','normal','high') then raise exception 'أولوية غير صالحة'; end if;
+  if coalesce(_d->>'priority','normal') not in ('low','normal','high') then raise exception 'أولوية غير صال��ة'; end if;
   select id into mid from adm_minutes where meeting_id=_meeting order by version desc limit 1;
   did := gen_random_uuid();
   insert into adm_tasks(school_id, department_id, title, description, assignee, assigner, due_date, priority, decision_id)

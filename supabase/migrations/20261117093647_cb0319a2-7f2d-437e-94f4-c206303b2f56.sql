@@ -66,7 +66,7 @@ create or replace function private._sv5_res_json(r sv5_resources) returns jsonb 
 create or replace function private.sv5_res_list(_org uuid) returns jsonb language sql stable security definer set search_path=public as $$
  select coalesce(jsonb_agg(private._sv5_res_json(r) - 'body' order by coalesce(r.published_at,r.updated_at) desc),'[]') from sv5_resources r where r.org_id=_org and private._sv5_res_read(r) $$;
 create or replace function private.sv5_res_get(_id uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
-declare r sv5_resources; begin select * into r from sv5_resources where id=_id; if r.id is null or not private._sv5_res_read(r) then raise exception 'المورد غير متاح لصلاحيتك'; end if;
+declare r sv5_resources; begin select * into r from sv5_resources where id=_id; if r.id is null or not private._sv5_res_read(r) then raise exception '��لمورد غير متاح لصلاحيتك'; end if;
  return private._sv5_res_json(r) || jsonb_build_object(
   'file_list',(select coalesce(jsonb_agg(jsonb_build_object('id',f.id,'name',f.name,'mime_type',f.mime_type,'size_bytes',f.size_bytes,'storage_path',f.storage_path,'source_type',f.source_type) order by x.added_at),'[]') from sv5_resource_files x join files f on f.id=x.file_id where x.resource_id=r.id),
   'versions',(select coalesce(jsonb_agg(jsonb_build_object('id',v.id,'version',v.version,'status',v.status,'published_at',v.published_at) order by v.version desc),'[]') from sv5_resources v where v.series_id=r.series_id and private._sv5_res_read(v)),

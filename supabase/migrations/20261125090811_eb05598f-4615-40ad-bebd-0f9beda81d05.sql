@@ -341,7 +341,7 @@ begin
     qtext := replace(replace(replace(qtext, '\', '\\'), '%', '\%'), '_', '\_');
   end if;
   if _q ? 'updated_since' then
-    if not 'updated_at' = any(cat_f) then return _api_err(400, 'bad_parameter', 'updated_since غير مد��وم لهذا المورد'); end if;
+    if not 'updated_at' = any(cat_f) then return _api_err(400, 'bad_parameter', 'updated_since غير مدعوم لهذا المورد'); end if;
     upd := _api_tstz(_q->>'updated_since'); if upd is null then return _api_err(400, 'bad_parameter', 'updated_since: تاريخ ووقت ISO 8601'); end if;
   end if;
   if _q ? 'date_from' or _q ? 'date_to' then

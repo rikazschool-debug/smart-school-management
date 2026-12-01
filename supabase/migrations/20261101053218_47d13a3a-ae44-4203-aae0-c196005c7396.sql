@@ -63,7 +63,7 @@ create or replace function public.resend_invitation(_id uuid) returns uuid langu
 declare r record; t uuid := gen_random_uuid(); begin
   select * into r from invitations where id=_id for update;
   if r is null or not is_org_owner(r.org_id) then raise exception 'غير مصرح: الدعوات لمالك المؤسسة فقط'; end if;
-  if r.accepted_at is not null then raise exception 'الدعوة مقبولة مسبقًا'; end if;
+  if r.accepted_at is not null then raise exception '��لدعوة مقبولة مسبقًا'; end if;
   update invitations set token=t, expires_at=now()+interval '7 days', revoked_at=null, resent_count=resent_count+1,
     needs_review=false, reviewed_by=case when r.needs_review then auth.uid() else reviewed_by end, reviewed_at=case when r.needs_review then now() else reviewed_at end where id=_id;
   perform _access_audit(r.org_id, r.school_id, case when r.needs_review then 'invite_review_reissue' else 'invite_resend' end, null, null, _id,

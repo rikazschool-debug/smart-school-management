@@ -185,7 +185,7 @@ $$ select coalesce(_hrs_org(_org,'hr_payroll',_action), false) $$;
 create or replace function public._hr_month(_m text) returns date language plpgsql immutable as $$
 declare d date;
 begin
-  if _m is null or _m !~ '^\d{4}-\d{2}(-01)?$' then raise exception 'الشهر غير صحي�� (YYYY-MM)'; end if;
+  if _m is null or _m !~ '^\d{4}-\d{2}(-01)?$' then raise exception 'الشهر غير صحيح (YYYY-MM)'; end if;
   d := (left(_m,7) || '-01')::date; return d;
 end $$;
 create or replace function public._hr_adv_left(_adv uuid) returns numeric language sql stable security definer set search_path=public as

@@ -6,7 +6,7 @@ AS $function$
 declare c org_contractors; sc uuid[]; fs uuid[]; f uuid; cp boolean := coalesce((_p->>'community_partner')::boolean, false); begin
   sc := coalesce((select array_agg(distinct x::uuid) from jsonb_array_elements_text(coalesce(_p->'school_ids','[]')) x), '{}');
   fs := coalesce((select array_agg(distinct x::uuid) from jsonb_array_elements_text(coalesce(_p->'file_ids','[]')) x), '{}');
-  if array_length(sc,1) is null then raise exception 'اختر مدرسة واحدة على الأقل'; end if;
+  if array_length(sc,1) is null then raise exception 'اختر مدرسة ��احدة على الأقل'; end if;
   if length(trim(coalesce(_p->>'name',''))) < 2 or length(trim(coalesce(_p->>'service',''))) < 2 then raise exception 'اكتب اسم المتعهد ونوع الخدمة'; end if;
   if (_p->>'starts_on') is not null and (_p->>'ends_on') is not null and (_p->>'ends_on')::date < (_p->>'starts_on')::date then raise exception 'تاريخ الانتهاء قبل تاريخ السريان'; end if;
   if nullif(_p->>'id','') is null then

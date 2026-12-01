@@ -10,7 +10,7 @@ import { tr, useTr } from "@/i18n/ws18";
 
 export const Route = createFileRoute("/_authenticated/app/team-leave")({
   validateSearch: (s: Record<string, unknown>): { r?: string } => (typeof s["r"] === "string" ? { r: s["r"] as string } : {}),
-  head: () => ({ meta: [{ title: "طلبات فريقي — ركاز" }, { name: "description", content: "طلبات إجازة الموظفين الذين أنت مديرهم المباشر." }, { property: "og:title", content: "طلبات فريقي — ركاز" }, { property: "og:description", content: "��وافقة المدير المباشر على إجازات فريقه." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "طلبات فريقي — ركاز" }, { name: "description", content: "طلبات إجازة الموظفين الذين أنت مديرهم المباشر." }, { property: "og:title", content: "طلبات فريقي — ركاز" }, { property: "og:description", content: "موافقة المدير المباشر على إجازات فريقه." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

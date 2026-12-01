@@ -1,5 +1,5 @@
 # Unified employee data journey (needs: bun ./scripts/hrx-browser-fixture.ts setup). Synthetic XLSX with the reference
-# structure: 14 rows over 4 schools, headers on row 4, second sheet «الع��ود"; repeated with headers on row 1.
+# structure: 14 rows over 4 schools, headers on row 4, second sheet «العقود"; repeated with headers on row 1.
 import asyncio, json, os, subprocess
 import xlsxwriter, requests
 from playwright.async_api import async_playwright
