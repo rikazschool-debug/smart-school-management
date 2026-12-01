@@ -75,7 +75,7 @@ async def main():
         body = await t2.locator("main").inner_text(); chk("U21 duty teacher's calendar shows duty and meeting", "مناوبة" in body and "لجنة متابعة الحالات" in body, body[:300])
         await vp.goto(B + "/app/admin/meetings"); await vp.wait_for_timeout(1500)
         if await vp.get_by_label("النطاق").count(): await vp.get_by_label("النطاق").first.select_option("all"); await vp.wait_for_timeout(2000)
-        chk("U22 non-invited vice principal does not see the restricted meeting in search", await vp.get_by_text("لجنة متابعة الحالات").count() == 0)
+        chk("U22 non-invited vice principal does not see the restricted meeting in search", await vp.get_by_text("ل��نة متابعة الحالات").count() == 0)
         m = await login(br, "t2", 390); await m.goto(B + "/app/admin/duties"); await m.wait_for_timeout(2500); await m.screenshot(path=SH + "mobile_duties.png")
         sw = await m.evaluate("document.documentElement.scrollWidth"); chk("U23 my duties on a phone without horizontal scroll", sw <= 392, sw)
         await m.goto(murl); await m.wait_for_timeout(2500); await m.screenshot(path=SH + "mobile_meeting.png")

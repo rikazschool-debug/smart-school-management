@@ -22,7 +22,7 @@ insert into public.au_operators(code,label,types,arity) values ('not_in','ليس
 
 -- ===== six data-source events =====
 insert into public.au_events(code,label,recipients,section,area,source,source_kind,timing,sensitivity,dedupe,status,note,delivery) values
- ('ds.student_accounts','مصدر بيانات: حسابات الطلاب','{accountant,principal,owner,staff}','student_finance','school','sf_obligations + _sf_balance + sf_carries','scan','حسب جدولة القاعدة','sensitive','rule+student+year:term:kind (+تكرار)','wired','قراءة فقط عبر _sf_balance؛ لا تعديل أرصدة','scheduled_scan'),
+ ('ds.student_accounts','مصدر بيانات: حسابات الطلاب','{accountant,principal,owner,staff}','student_finance','school','sf_obligations + _sf_balance + sf_carries','scan','حسب جدولة القاعدة','sensitive','rule+student+year:term:kind (+تكرار)','wired','قراء�� فقط عبر _sf_balance؛ لا تعديل أرصدة','scheduled_scan'),
  ('ds.org_docs','مصدر بيانات: وثائق المجموعة والمدارس','{owner,principal,staff}','org_docs','shared','org_docs','scan','حسب جدولة القاعدة','normal','rule+doc+expires_on (+تكرار)','wired',null,'scheduled_scan'),
  ('ds.student_absence','مصدر بيانات: غياب الطلاب','{counselor,student_affairs,vice,principal,owner,staff}','attendance','school','attendance_days','scan','حسب جدولة القاعدة','sensitive','rule+student+range (+تكرار)','wired','تعريفات نظام الحضور: غياب = absent/in_school_absent، بعذر = excused','scheduled_scan'),
  ('ds.maintenance','مصدر بيانات: الصيانة (المباني والمركبات)','{handler,requester,principal,maint_officer,transport_officer,owner,staff}','maint_school','school','mt_requests','scan','حسب جدولة القاعدة','normal','rule+request+expected_done (+تكرار)','wired',null,'scheduled_scan'),

@@ -12,7 +12,7 @@ const BUCKET = "rikaz-files";
 /** Opens a private file through a 60-second signed URL (storage RLS checks can_read_file). */
 export async function openFile(f: Row) {
   const { data, error } = await db.storage.from(BUCKET).createSignedUrl(f["storage_path"], 60, { download: f["name"] });
-  if (error) { toast.error(tl("تعذر ف��ح الملف أو ليست لديك صلاحية")); return; }
+  if (error) { toast.error(tl("تعذر فتح الملف أو ليست لديك صلاحية")); return; }
   window.open(data.signedUrl, "_blank", "noopener");
 }
 

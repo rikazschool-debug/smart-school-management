@@ -129,7 +129,7 @@ begin
   select * into e from hr_employees where id=_emp and org_id=d.org_id; if not found then raise exception 'الموظف ليس من المؤسسة'; end if;
   if e.status <> 'active' then raise exception 'ملف الموظف غير نشط'; end if;
   if d.school_id is not null and _hr_emp_school(e.id) is distinct from d.school_id then raise exception 'الموظف ليس في مدرسة هذا الجهاز'; end if;
-  if exists(select 1 from hr_att_device_pins where device_id=_dev and employee_id=_emp and pin<>p) then raise exception 'هذا الموظف مربوط برقم آخر في الجهاز نف��ه'; end if;
+  if exists(select 1 from hr_att_device_pins where device_id=_dev and employee_id=_emp and pin<>p) then raise exception 'هذا الموظف مربوط برقم آخر في الجهاز نفسه'; end if;
   insert into hr_att_device_pins(org_id,device_id,pin,employee_id,created_by) values(d.org_id,_dev,p,_emp,auth.uid())
     on conflict (device_id,pin) do update set employee_id=excluded.employee_id, created_by=excluded.created_by, created_at=now();
   for u in select * from hr_att_unmatched where device_id=_dev and pin=p and status='open' order by at loop

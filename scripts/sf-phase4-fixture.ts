@@ -41,7 +41,7 @@ must(await owner.c.rpc("perm_apply", { _org: org, _user: acc.id, _changes: { ove
 const year = async (sid: string, name: string, start: string, end: string, cur: boolean) => {
   const Y = must(await owner.c.from("academic_years").insert({ school_id: sid, name, start_date: start, end_date: end, is_current: cur }).select("id").single(), "year")!.id as string;
   const mid = start.slice(0, 4) === "2025" ? ["2026-01-15", "2026-01-16"] : ["2027-01-15", "2027-01-16"];
-  const T = must(await owner.c.from("terms").insert([{ school_id: sid, year_id: Y, name: "الفص�� الدراسي الأول", start_date: start, end_date: mid[0] }, { school_id: sid, year_id: Y, name: "الفصل الدراسي الثاني", start_date: mid[1], end_date: end }]).select("id,start_date").order("start_date"), "terms") as any[];
+  const T = must(await owner.c.from("terms").insert([{ school_id: sid, year_id: Y, name: "الفصل الدراسي الأول", start_date: start, end_date: mid[0] }, { school_id: sid, year_id: Y, name: "الفصل الدراسي الثاني", start_date: mid[1], end_date: end }]).select("id,start_date").order("start_date"), "terms") as any[];
   return { Y, T1: T[0].id as string, T2: T[1].id as string };
 };
 const YA1 = await year(A, "1447/1448", "2025-08-01", "2026-07-31", false), YA2 = await year(A, "1448/1449", "2026-08-01", "2027-07-31", true);

@@ -138,7 +138,7 @@ BEGIN
  IF p.program_id IS NULL OR r.status<>'open' THEN RAISE EXCEPTION 'غير متاح'; END IF;
  IF _decision='ack' THEN UPDATE gt_participants SET ack_at=now(),ack_by=auth.uid() WHERE program_id=_program AND student_id=_student;
  ELSE
-  IF NOT r.needs_consent OR p.nom_status<>'approved' THEN RAISE EXCEPTION 'لا تحتاج هذه المشاركة موافقة'; END IF;
+  IF NOT r.needs_consent OR p.nom_status<>'approved' THEN RAISE EXCEPTION 'ل�� تحتاج هذه المشاركة موافقة'; END IF;
   IF _decision NOT IN ('granted','refused') THEN RAISE EXCEPTION 'قرار غير صالح'; END IF;
   IF p.reg_status='registered' AND _decision='refused' THEN RAISE EXCEPTION 'الطالب مسجّل؛ تواصل مع المدرسة لسحب المشاركة'; END IF;
   UPDATE gt_participants SET consent=_decision,consent_by=auth.uid(),consent_at=now(),rev=rev+1,updated_at=now() WHERE program_id=_program AND student_id=_student;
