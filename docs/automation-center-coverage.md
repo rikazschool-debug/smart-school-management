@@ -115,7 +115,7 @@
 | الحدث | القسم | المصدر | النوع | التوقيت | الحساسية | منع التكرار | الأتمتة القائمة | الحالة |
 |---|---|---|---|---|---|---|---|---|
 | إلغاء عملية سداد (`fin.payment.cancelled`) | student_finance | `sf_events (سجل الأحداث المالية المركزي)` | trigger | فوري | sensitive | collection_id | — | مرتبط ومختبَر — مدير النظام يُشعَر أصلًا عبر _sf_owners_notify والأسرة عبر _sf_notify_guardians — لا تكرار؛ المتاح: المحاسب ومدير المدرسة ومهام وطلبات مراجعة |
-| تسجيل خصم أو تسوية (`fin.discount.applied`) | student_finance | `sf_events (سجل الأحداث المالية المركزي)` | trigger | فوري | sensitive | discount_id | — | مرتبط ومختبَر — مدير النظام يُشعَر أصلًا عبر _sf_owners_notify والأسرة عبر _sf_notify_guardians — لا تكرار؛ المتاح: المحاسب ومدير المدرسة ومهام وطلبات مراجعة |
+| تسجيل خصم أو تسوية (`fin.discount.applied`) | student_finance | `sf_events (سجل الأحداث المالية المركزي)` | trigger | فوري | sensitive | discount_id | — | مرتبط ومختبَر �� مدير النظام يُشعَر أصلًا عبر _sf_owners_notify والأسرة عبر _sf_notify_guardians — لا تكرار؛ المتاح: المحاسب ومدير المدرسة ومهام وطلبات مراجعة |
 | نشر النتائج (`edu.results.published`) | bt_homework | `homework_grades (published_at)` | trigger | فوري | sensitive | homework_id | — | مرتبط ومختبَر — الأسرة تُشعَر أصلًا عبر _hw_notify — غير متاحة هنا |
 | بداية التسجيل في فعالية (`evt.registration.opened`) | evt_general | `evt_items + evt_sessions` | scan | عند الموعد | normal | item | — | مرتبط ومختبَر — الأسر تُبلَّغ عبر مسار الفعاليات القائم — للمنظمين والإدارة فقط |
 | قرب موعد فعالية (`evt.item.upcoming`) | evt_general | `evt_items + evt_sessions` | scan | يومي | normal | item+day | — | مرتبط ومختبَر — الأسر تُبلَّغ عبر مسار الفعاليات القائم — للمنظمين والإدارة فقط |
@@ -132,7 +132,7 @@
 | قرب انتهاء التأمين (`hr.insurance.expiring`) | hr_insurance | `hr_*` | existing_job | يومي | restricted | policy+expiry | hr_in_alerts_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | تأخر تنفيذ الصيانة (`mt.request.late`) | maint_school | `mt_requests` | existing_job | يومي | normal | request_id+day | mt_alerts_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | قرب انتهاء وثائق المركبة (`mt.bus.docs_expiring`) | maint_bus | `mt_buses` | existing_job | يومي | normal | bus+doc+expiry | mt_alerts_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
-| محادثة جديدة (`comm.conversation.new`) | bt_chat_direct | `conversations` | trigger | فوري | restricted | conversation_id | إشعار الرسائل القائم | مغطى بو��يفة قائمة / ممنوع — محتوى المحادثات خاص؛ لا أتمتة |
+| محادثة جديدة (`comm.conversation.new`) | bt_chat_direct | `conversations` | trigger | فوري | restricted | conversation_id | إشعار الرسائل القائم | مغطى بوظيفة قائمة / ممنوع — محتوى المحادثات خاص؛ لا أتمتة |
 | تأخر الرد على محادثة عميل (`cs.reply.late`) | customer_service | `wa_conversations` | existing_job | كل 15 دقيقة | sensitive | conversation+window | support_sla_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | تأخر الرد على تذكرة (`sup.ticket.late_reply`) | support | `support_tickets` | existing_job | كل 15 دقيقة | normal | ticket+window | support_sla_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | تأخر حل التذكرة (`sup.ticket.late_resolve`) | support | `support_tickets` | existing_job | كل 15 دقيقة | normal | ticket+window | support_sla_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
@@ -195,7 +195,7 @@
 | واتساب (`whatsapp`) | message-delivery.server (WATI) | high | نعم | registered | قوالب معتمدة فقط؛ لا تشغيل في هذه المرحلة |
 | Webhook (`webhook`) | api_deliveries | high | نعم | registered | الإرسال يدوي حتى اعتماد أول تكامل |
 | تحديث سجل تشغيلي (`update_record`) | RPCs القسم | high | نعم | registered | حالة بحالة |
-| تعديل أرصدة أو اعتماد سداد (`finance_write`) | — | critical | ��عم | forbidden | ممنوع: لا تعديل أرصدة أو اعتماد سداد |
+| تعديل أرصدة أو اعتماد سداد (`finance_write`) | — | critical | نعم | forbidden | ممنوع: لا تعديل أرصدة أو اعتماد سداد |
 | حذف سجلات (`delete_record`) | — | critical | نعم | forbidden | ممنوع |
 | منح صلاحيات (`grant_permission`) | — | critical | نعم | forbidden | ممنوع: الصلاحيات للمالك فقط |
 | إرسال تذكير (`reminder`) | _notify (نافذة تكرار عبر dedupe الحدث) | low | لا | ready | يُستخدم مع الانتظار لتذكير متكرر |

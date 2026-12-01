@@ -53,7 +53,7 @@ async def main():
         chk("J5 cross-branch info request: the teacher sees only the question, not the title/description", "فرع ب؟" in ib and BODY not in ib, ib[:300])
         await b.get_by_label("إفادتك").first.fill("نعم ظهرت يوم الأحد"); await b.get_by_role("button", name="إرسال الإفادة").first.click(); await b.wait_for_timeout(3000)
         await go(p1, f"?t={T}")
-        chk("J6 handler sees the answer", "نعم ظهرت يوم الأحد" in await body(p1), "")
+        chk("J6 handler sees the answer", "نعم ظهرت يوم ��لأحد" in await body(p1), "")
         await go(t, f"?t={T}"); tb = await body(t)
         chk("J7 requester sees none of the internal notes/questions/answers", TITLE in tb and not any(x in tb for x in ["سري-ج", "ملاحظة-فريق-ج", "فرع ب؟", "نعم ظهرت"]), "")
         o = P["owner"]; await go(o, f"?t={T}")

@@ -5,7 +5,7 @@ export const DAY_TONE: Record<string, string> = {
   absent: "bg-destructive/10 text-destructive", excused: "bg-secondary text-secondary-foreground", in_school_absent: "bg-destructive/10 text-destructive",
 };
 export const DAY_SOURCE: Record<string, string> = { scan: "مسح", manual: "يدوي", review: "مراجعة", class: "كشف الفصل" };
-export const RECORD_HEADERS = ["التاريخ", "الطالب", "الشعبة", "الحالة", "دقائق التأخر", "وقت الدخول", "المصدر", "ملاحظة"];
+export const RECORD_HEADERS = ["التاريخ", "��لطالب", "الشعبة", "الحالة", "دقائق التأخر", "وقت الدخول", "المصدر", "ملاحظة"];
 type DayRow = { date?: string; student_name?: string; section?: string; status?: string; late_minutes?: number | null; first_in_at?: string | null; source?: string | null; note?: string | null };
 /** One records row exactly as shown on screen — the same function feeds Excel and PDF so files match the screen. */
 export const recordRow = (d: DayRow) => [

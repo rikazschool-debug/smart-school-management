@@ -332,7 +332,7 @@ create or replace function public.hr_open_preview(_org uuid, _kind text, _rows j
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if _kind not in ('leave','advance') then raise exception 'نوع غير معروف'; end if;
-  if not _hr_open_gate(_org,_kind, case _kind when 'leave' then 'balances' else 'draft' end) then raise exception 'غير مص��ح'; end if;
+  if not _hr_open_gate(_org,_kind, case _kind when 'leave' then 'balances' else 'draft' end) then raise exception 'غير مصرح'; end if;
   return _hr_open_check(_org,_kind,_rows,'prepare');
 end $$;
 
@@ -447,7 +447,7 @@ begin
       into rows, tot from hr_perm_requests r join hr_employees e on e.id=r.employee_id
       where r.org_id=_org and _hr_lv_ok(e.id,'view') and (sch is null or _hr_emp_school(e.id)=sch) and (st is null or r.status=st)
         and (fr is null or r.date_to >= fr) and (t is null or r.date_from <= t);
-    note := 'الاستئذان لا يغيّر الراتب ولا رصيد الإجازات دون سياسة معتمدة. الخروج المبكر والغياب بلا دقائق محسوبة لعدم ربطهما بوردية.';
+    note := 'الاستئذان لا يغيّر الراتب ولا رص��د الإجازات دون سياسة معتمدة. الخروج المبكر والغياب بلا دقائق محسوبة لعدم ربطهما بوردية.';
   when 'R28' then
     cols := '["الموظف","المبلغ","الأقساط","قيمة القسط","الحالة","الصرف","المسدد","المتبقي"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.full_name,a.amount,a.installments,a.installment_amount,a.status,coalesce(a.payment_status,'—'),x.paid,x.left_) order by a.requested_at desc),'[]'),

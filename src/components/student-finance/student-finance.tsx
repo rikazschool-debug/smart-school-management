@@ -404,7 +404,7 @@ function PendingTransfers({ school, studentId, onChange }: { school: string; stu
   return <Section title="الحوالات البنكية" count={rows.length}>{rows.map((r) => (
     <div key={r["id"]} className="flex flex-wrap items-center gap-2 rounded-lg border bg-card p-3 text-sm">
       <b className="tabular-nums">{money(r["amount"])}</b>
-      <span className={r["status"] === "pending" ? "rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-900" : "rounded-full bg-muted px-2 py-0.5 text-xs"}>{r["status"] === "pending" ? "بانتظار الاعتماد" : "مرفوضة"}</span>
+      <span className={r["status"] === "pending" ? "rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-900" : "rounded-full bg-muted px-2 py-0.5 text-xs"}>{r["status"] === "pending" ? "بانتظار الاع��ماد" : "مرفوضة"}</span>
       <span className="text-xs text-muted-foreground" dir="ltr">{r["paid_at"]}</span>{r["ref"] && <bdi className="text-xs">{r["ref"]}</bdi>}{r["reason"] && <span className="text-xs text-muted-foreground">{r["reason"]}</span>}
       {r["status"] === "pending" && r["can_decide"] && <span className="ms-auto flex gap-2">
         <Button size="sm" disabled={!!busy} onClick={() => void decide(r, true)}>اعتماد</Button>

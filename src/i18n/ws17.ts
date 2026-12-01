@@ -891,7 +891,7 @@ const ar: Dict = {
   "hr.imp.repRow": "الصف",
   "hr.imp.repSheet": "النتائج",
   "hr.imp.reportBtn": "تقرير النتائج",
-  "hr.imp.roleNotAllowed": "دور ال��سمى «{title}» لا يحق لك منحه في هذه المدرسة — اختر دورًا",
+  "hr.imp.roleNotAllowed": "دور المسمى «{title}» لا يحق لك منحه في هذه المدرسة — اختر دورًا",
   "hr.imp.rowRoleAria": "دور الصف {row}",
   "hr.imp.rowSchoolAria": "مدرسة الصف {row}",
   "hr.imp.rowsCount": "{n} صف",

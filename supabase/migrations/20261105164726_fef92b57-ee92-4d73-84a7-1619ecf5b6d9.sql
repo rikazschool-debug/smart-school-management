@@ -219,7 +219,7 @@ begin
   update hr_pf_reviews set status='resolved', resolution=case when _amend then 'amended' else 'upheld' end, resolution_note=btrim(_note), resolved_by=auth.uid(), resolved_at=now(),
     final_total=case when _amend then round(_total,2) else r.published_total end where id=_id;
   perform _hr_log(r.org_id,'pf_review',_id,case when _amend then 'amend' else 'uphold' end,jsonb_build_object('total',r.published_total),jsonb_build_object('total',case when _amend then _total else r.published_total end),btrim(_note));
-  if e.user_id is not null and e.self_access then perform _notify(e.user_id, r.school_id, 'hr', 'صدر�� نتيجة اعتراضك على تقييم الأداء', btrim(_note), '/app/my-employment?tab=performance', 'hr-pf-res:'||_id); end if;
+  if e.user_id is not null and e.self_access then perform _notify(e.user_id, r.school_id, 'hr', 'صدرت نتيجة اعتراضك على تقييم الأداء', btrim(_note), '/app/my-employment?tab=performance', 'hr-pf-res:'||_id); end if;
 end $$;
 
 create or replace function public.hr_pf_my(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
