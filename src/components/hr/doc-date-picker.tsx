@@ -41,13 +41,13 @@ function todayIn(cal: Cal): View & { d: number } {
 
 /** أسماء الأشهر وأيام الأسبوع: العربية تبقى كما هي، والإنجليزية من Intl (أم القرى للهجري). */
 function monthName(cal: Cal, m: number, lang: Lang): string {
-  if (lang === "ar") return (cal === "hijri" ? HM : GM)[m - 1]!;
+  if (lang === "ar") return tr((cal === "hijri" ? HM : GM)[m - 1]!);
   const loc = cal === "hijri" ? "en-US-u-ca-islamic-umalqura-nu-latn" : localeOf(lang, true);
   const at = cal === "hijri" ? hijriMonthStart(1447, m) : Date.UTC(2024, m - 1, 1);
   return new Intl.DateTimeFormat(loc, { month: "long", timeZone: "UTC" }).format(new Date(at));
 }
 const wdName = (lang: Lang, i: number): string =>
-  lang === "ar" ? WD[i]! : new Intl.DateTimeFormat(localeOf(lang, true), { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2024, 0, 7 + i)));
+  lang === "ar" ? tr(WD[i]!) : new Intl.DateTimeFormat(localeOf(lang, true), { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2024, 0, 7 + i)));
 
 export function DocDatePicker({ value, cal, disabled, label, onPick }: { value: string; cal: string; disabled?: boolean; label: string; onPick: (v: string, cal: Cal) => void }) {
   const t = useT();
@@ -112,7 +112,7 @@ export function DocDatePicker({ value, cal, disabled, label, onPick }: { value: 
             const isSel = sel === v, isToday = today.y === view.y && today.m === view.m && today.d === d;
             const g = mode === "hijri" ? new Date(cells.start + i * DAY) : null;
             return (
-              <button key={d} type="button" aria-pressed={isSel} title={g ? (lang === "ar" ? `${g.getUTCDate()} ${GM[g.getUTCMonth()]} ${g.getUTCFullYear()}م` : `${g.getUTCDate()} ${monthName("gregorian", g.getUTCMonth() + 1, lang)} ${g.getUTCFullYear()}`) : undefined}
+              <button key={d} type="button" aria-pressed={isSel} title={g ? (lang === "ar" ? `${g.getUTCDate()} ${tr(GM[g.getUTCMonth()]!)} ${g.getUTCFullYear()}م` : `${g.getUTCDate()} ${monthName("gregorian", g.getUTCMonth() + 1, lang)} ${g.getUTCFullYear()}`) : undefined}
                 onClick={() => { onPick(v, mode); setOpen(false); }}
                 className={cn("h-8 rounded-md text-sm tabular-nums transition-colors", isSel ? "bg-primary font-semibold text-primary-foreground" : isToday ? "border border-primary/40 text-primary" : "hover:bg-secondary")}>{d}</button>
             );
