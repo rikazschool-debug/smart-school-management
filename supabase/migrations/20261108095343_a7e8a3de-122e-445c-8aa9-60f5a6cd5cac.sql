@@ -196,7 +196,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
         'labels',jsonb_build_object('view','عرض الهوية وجاهزية الدخول','edit','تعديل الهوية واعتمادها')),
       jsonb_build_object('key','evt_trips','label','الفعاليات — الرحلات المدرسية','parent','school_admin',
         'actions',jsonb_build_array('view','create','edit','publish','consents','attend','export'),'scopes',jsonb_build_array('branch'),
-        'labels',jsonb_build_object('view','عرض الرحلات','create','إنشاء رحلة','edit','تعديل الرحلة','publish','النشر والإلغاء والإكمال','consents','متابعة موافقات أولياء ا��أمور وبيانات الطوارئ','attend','تسجيل الحضور','export','الطباعة والتصدير')),
+        'labels',jsonb_build_object('view','عرض الرحلات','create','إنشاء رحلة','edit','تعديل الرحلة','publish','النشر والإلغاء والإكمال','consents','متابعة موافقات أولياء الأمور وبيانات الطوارئ','attend','تسجيل الحضور','export','الطباعة والتصدير')),
       jsonb_build_object('key','evt_general','label','الفعاليات — الفعاليات العامة','parent','school_admin',
         'actions',jsonb_build_array('view','create','edit','publish','attend','export'),'scopes',jsonb_build_array('branch'),
         'labels',jsonb_build_object('view','عرض الفعاليات','create','إنشاء فعالية','edit','تعديل الفعالية','publish','النشر والإلغاء والإكمال','attend','تسجيل الحضور','export','الطباعة والتصدير')),
@@ -927,7 +927,7 @@ declare i evt_items; en text; ep text; ma boolean; mn text; begin
   en := _evt_clean(_p->>'emergency_name', 120, 'اسم جهة الطوارئ'); ep := _evt_phone(_p->>'emergency_phone');
   ma := coalesce(_p->>'medical_ack','false') = 'true'; mn := _evt_clean(_p->>'medical_note', 1000, 'الملاحظات الصحية');
   if _decision = 'approved' then
-    if i.need_emergency and (en is null or ep is null) then raise exception 'أدخل اسم ورقم جوال للطوارئ'; end if;
+    if i.need_emergency and (en is null or ep is null) then raise exception 'أدخل اسم ورقم جوا�� للطوارئ'; end if;
     if i.need_medical and not ma then raise exception 'يلزم الإقرار الطبي للموافقة'; end if;
   end if;
   insert into evt_consents(item_id, student_id, guardian_user, decision, emergency_name, emergency_phone, medical_ack, medical_note, decided_at)

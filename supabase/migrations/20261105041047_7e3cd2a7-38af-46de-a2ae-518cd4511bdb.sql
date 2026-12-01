@@ -172,7 +172,7 @@ begin
   if auth.uid() is null or not _hrs_org(_org,'hr_documents','settings') then raise exception 'غير مصرح'; end if;
   if nm is null then raise exception 'اسم النوع مطلوب'; end if;
   select coalesce(array_agg(x),'{}') into kinds from jsonb_array_elements_text(coalesce(_p->'required_kinds','[]')) x;
-  if exists(select 1 from unnest(kinds) k where k not in ('fixed','open','part_time','temporary')) then raise exception 'نوع عقد غير صحيح'; end if;
+  if exists(select 1 from unnest(kinds) k where k not in ('fixed','open','part_time','temporary')) then raise exception '��وع عقد غير صحيح'; end if;
   select coalesce(array_agg(distinct x::int order by x::int desc),'{}') into days from jsonb_array_elements_text(coalesce(_p->'alert_days','[]')) x;
   if exists(select 1 from unnest(days) x where x < 1 or x > 365) or array_length(days,1) > 6 then raise exception 'مواعيد التنبيه بين 1 و365 يومًا (ستة على الأكثر)'; end if;
   if array_length(days,1) > 0 and not coalesce((_p->>'needs_expiry')::boolean,false) then raise exception 'التنبيه يحتاج تفعيل تاريخ الانتهاء'; end if;

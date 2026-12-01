@@ -103,7 +103,7 @@ try {
   // ---------- finance fixture ----------
   const Y = must(await owner.c.from("academic_years").insert({ school_id: S, name: "1448/1449", start_date: "2026-08-01", end_date: "2027-07-31", is_current: true }).select("id").single(), "year")!.id as string;
   const st = must(await owner.c.from("stages").insert({ school_id: S, name: "المتوسطة" }).select("id").single(), "stage")!.id;
-  const g = must(await owner.c.from("grades").insert({ school_id: S, stage_id: st, name: "أول" }).select("id").single(), "grade")!.id;
+  const g = must(await owner.c.from("grades").insert({ school_id: S, stage_id: st, name: "أ��ل" }).select("id").single(), "grade")!.id;
   const t1 = must(await owner.c.from("terms").insert({ school_id: S, year_id: Y, name: "الفصل الدراسي الأول", start_date: "2026-08-01", end_date: "2027-01-15" }).select("id").single(), "term")!.id;
   const sec = must(await owner.c.from("sections").insert({ school_id: S, grade_id: g, year_id: Y, term_id: t1, name: "أ", capacity: 40 }).select("id").single(), "sec")!.id;
   const P = must(await owner.c.rpc("sf_setup_save", { _school: S, _kind: "price", _p: { year_id: Y, kind: "tuition", grade_id: g, term1: 3000, term2: 2000, status: "approved" } }), "price") as string;

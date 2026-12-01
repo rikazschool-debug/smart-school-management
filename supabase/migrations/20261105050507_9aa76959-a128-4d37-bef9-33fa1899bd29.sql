@@ -287,7 +287,7 @@ begin
   select * into l from hr_letters where id=_id for update;
   if not found or l.requested_by <> auth.uid() then raise exception 'غير موجود أو غير مصرح'; end if;
   if l.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
-  if l.status not in ('requested','returned') then raise exception 'ل�� يمكن تعديل الطلب في حالته الحالية'; end if;
+  if l.status not in ('requested','returned') then raise exception 'لا يمكن تعديل الطلب في حالته الحالية'; end if;
   select * into t from hr_letter_templates where id=l.template_id;
   update hr_letters set purpose=nullif(btrim(coalesce(_purpose,'')),''), addressee=nullif(btrim(coalesce(_addressee,'')),''), status='requested', rev=rev+1,
     template_version=t.version, has_comp=t.has_comp, reviewed_by=null, reviewed_at=null where id=_id;

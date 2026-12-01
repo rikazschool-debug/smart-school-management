@@ -110,7 +110,7 @@ export async function exportPdf(meta: ExportMeta, headers: string[], shownRows: 
     const pdf = new jsPDF({ orientation: landscape ? "landscape" : "portrait", unit: "px", format: [W, H], hotfixes: ["px_scaling"] });
     for (let p = 0; p < pages.length; p++) {
       const idx = pages[p]!;
-      const body = idx.length ? idx.map((i) => rowHtml(rows[i]!, i === totalAt)).join("") : `<tr><td colspan="${headers.length}" style="${TD};text-align:center;padding:24px">${tl("لا توجد سجلات مطابقة للفلاتر المحددة")}</td></tr>`;
+      const body = idx.length ? idx.map((i) => rowHtml(rows[i]!, i === totalAt)).join("") : `<tr><td colspan="${headers.length}" style="${TD};text-align:center;padding:24px">${tl("لا توجد سجلات مطابقة للفلاتر ��لمحددة")}</td></tr>`;
       host.innerHTML = `<div style="width:${W}px;height:${H}px;box-sizing:border-box;padding:${PAD}px;position:relative;${CSS}">
         ${p === 0 ? headerHtml(meta, n) : `<div style="font-size:11px;color:#444">${esc(meta.title)} — ${tl("تابع")}</div>`}
         <table style="${TABLE};margin-top:10px">${theadHtml(headers)}<tbody>${body}</tbody></table>

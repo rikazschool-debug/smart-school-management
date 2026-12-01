@@ -210,7 +210,7 @@ begin
   if _user is null then delete from wa_operator_links where org_id=o and wati_id=_code;
   else
     if not exists(select 1 from memberships m join schools s on s.id=m.school_id where m.user_id=_user and m.is_active and s.org_id=o and m.role not in ('student','guardian')) then
-      raise exception 'المو��ف ليس ضمن المجموعة'; end if;
+      raise exception 'الموظف ليس ضمن المجموعة'; end if;
     insert into wa_operator_links(org_id, wati_id, user_id, updated_by) values (o, _code, _user, auth.uid())
       on conflict (org_id, wati_id) do update set user_id=excluded.user_id, updated_by=excluded.updated_by, updated_at=now();
   end if;

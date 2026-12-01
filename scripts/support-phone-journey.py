@@ -32,7 +32,7 @@ async def main():
         await screen(br, "tchB", "?tab=info", "info-inbox", ["هل تظهر المشكلة لديكم؟"])
         await screen(br, "pa", f"?t={P}", "platform-detail", ["مقتطف"])
         await screen(br, "pr1", "?tab=reports", "reports", ["Excel"])
-        await screen(br, "tch", f"?t={T}", "requester-detail", ["تذكرة ا��تبار الجوال"])
+        await screen(br, "tch", f"?t={T}", "requester-detail", ["تذكرة اختبار الجوال"])
         await br.close()
     print(f"{sum(res)}/{len(res)} passed")
 asyncio.run(main())

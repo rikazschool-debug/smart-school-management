@@ -193,7 +193,7 @@ export function ImportButton({ kind, schoolId }: { kind: ImportKind; schoolId: s
           {busy && <p className="text-sm">جارٍ المعالجة…</p>}
           {rows && !results && (
             <div className="space-y-2">
-              <p className="text-sm">المعاينة: <b>{rows.length}</b> صف — <span className="text-primary">{valid} صالح</span> · <span className="text-destructive">{rows.length - valid} به أخط��ء</span></p>
+              <p className="text-sm">المعاينة: <b>{rows.length}</b> صف — <span className="text-primary">{valid} صالح</span> · <span className="text-destructive">{rows.length - valid} به أخطاء</span></p>
               <div className="max-h-72 overflow-auto rounded-lg border">
                 <table className="w-full text-xs"><thead className="sticky top-0 bg-muted"><tr><th className="p-1.5 text-start">السطر</th>{s.cols.map((c) => <th key={c.key} className="p-1.5 text-start">{c.h}</th>)}<th className="p-1.5 text-start">الحالة</th></tr></thead>
                   <tbody>{rows.map((r) => (

@@ -55,7 +55,7 @@ try {
   check("2 single officer → auto-assigned; same key returns same request; ref MS-", !c1.error && c1b.data === R && g.status === "assigned" && g.assignee_id === ex1.id && /^MS-\d{4}-\d{4}$/.test(g.ref), [c1.error, g?.status]);
   check("3 unassigned officer and outsider cannot read it", !(await get(ex2.c, R)) && !(await get(outsider.c, R)) && !(await get(owner2.c, R)));
 
-  // clarify ��� reply returns previous status
+  // clarify → reply returns previous status
   await act(ex1.c, R, "accept");
   const cl = await act(ex1.c, R, "clarify", { body: "أي جهة في الفصل؟" });
   g = await get(prin.c, R); const st1 = g.status;

@@ -120,7 +120,7 @@ begin
      {"key":"strengths","label":"نقاط القوة الملاحظة","type":"textarea","required":true,"example":"أسئلة التحقق من الفهم في منتصف الحصة كشفت خطأً شائعًا وعالجه المعلم مباشرة."},
      {"key":"improvements","label":"فرص التحسين","type":"textarea","required":true,"help":"مرتبطة بالمحور المتفق عليه وبالشواهد، دون أحكام عامة."},
      {"key":"feedback","label":"التغذية الراجعة المقدمة للمعلم","type":"textarea","required":true},
-     {"key":"feedback_at","label":"وقت تقديم التغذية الراجعة","type":"datetime","required":true},
+     {"key":"feedback_at","label":"وقت تق��يم التغذية الراجعة","type":"datetime","required":true},
      {"key":"recs","label":"التوصيات","type":"recs","required":true,"help":"رتّب التوصيات حسب الأولوية، ولكل توصية موعد متابعة."},
      {"key":"sup_notes","label":"ملاحظات داخلية للمشرف","type":"textarea","private":true,"help":"لا تظهر في نسخة المعلم ولا في طباعته."}]}]}$j$::jsonb;
   src := jsonb_build_object('type','internal','note','نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة دون ادعاء اعتماد رسمي أو توافق كامل.',

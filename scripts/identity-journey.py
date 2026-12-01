@@ -48,7 +48,7 @@ async def main():
         await o.keyboard.press("Escape"); await o.reload(); await o.wait_for_timeout(4500)
         check("7 list shows edited, added and imported IDs", all([await o.get_by_text(x).count() >= 1 for x in [F["nidA"][:-2] + "99", F["nidNew"], F["nidImp"]]]))
         await o.goto(B + "/app/hr"); await o.wait_for_timeout(4500)
-        sec = o.get_by_label("جاه��ية الدخول بالهوية")
+        sec = o.get_by_label("جاهزية الدخول بالهوية")
         check("8 HR shows non-teacher readiness", await sec.count() == 1)
         await sec.get_by_role("button", name="عرض التفاصيل").click(); await o.wait_for_timeout(500)
         t = await sec.inner_text()

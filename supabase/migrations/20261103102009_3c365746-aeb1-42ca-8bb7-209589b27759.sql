@@ -324,7 +324,7 @@ declare me uuid := auth.uid(); c pc_custodies; mid uuid; st pc_settings;
 begin
   if _key is not null then select id into mid from pc_moves where idem_key=_key and actor=me; if mid is not null then return mid; end if; end if;
   select * into c from pc_custodies where id=_id for update;
-  if c.id is null or not _pc_ok(c.org_id, me, 'disburse', c.school_id, null, null) then raise exception 'لا تم��ك صلاحية الصرف لهذا الفرع' using errcode='42501'; end if;
+  if c.id is null or not _pc_ok(c.org_id, me, 'disburse', c.school_id, null, null) then raise exception 'لا تملك صلاحية الصرف لهذا الفرع' using errcode='42501'; end if;
   if c.holder_id = me then raise exception 'لا يمكنك صرف عهدة لنفسك'; end if;
   if c.status <> 'approved' then raise exception 'الصرف لعهدة معتمدة فقط'; end if;
   if c.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
@@ -762,7 +762,7 @@ begin
   if perm_scope(_org, auth.uid(), 'procurement', 'settings') is distinct from 'org' then raise exception 'إعدادات القسم لمن يملك صلاحية الإعدادات على المؤسسة' using errcode='42501'; end if;
   s := _pc_settings(_org);
   if s.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
-  if _vat_rate is null or _vat_rate < 0 or _vat_rate > 100 then raise exception 'نسبة الضريبة غير صالحة'; end if;
+  if _vat_rate is null or _vat_rate < 0 or _vat_rate > 100 then raise exception 'نس��ة الضريبة غير صالحة'; end if;
   if _low_balance is null or _low_balance < 0 then raise exception 'حد انخفاض الرصيد غير صالح'; end if;
   if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
   update pc_settings set vat_rate=_vat_rate, vat_inclusive=_vat_inclusive, require_attachment=_require_attachment, block_overdue=_block_overdue, low_balance=_low_balance, rev=rev+1, updated_by=auth.uid(), updated_at=now() where org_id=_org;

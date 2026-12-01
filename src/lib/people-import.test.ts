@@ -121,7 +121,7 @@ describe("validation rules (import and single add)", () => {
   });
   it("guardian needs a name and a valid mobile; never matched by name alone", () => {
     const r = validate("students", [raw({ full_name: "أ", national_id: "1000000013", guardian_name: "ولي", guardian_phone: "123" })], lk)[0]!;
-    expect(r.errors.join()).toMatch(/ج��ال ولي الأمر/);
+    expect(r.errors.join()).toMatch(/جوال ولي الأمر/);
   });
   it("guardian with name + ID and no mobile is accepted (login waits for the mobile)", () => {
     const r = validate("students", [raw({ full_name: "أ", national_id: "1000000014", guardian_name: "ولي", guardian_id: "1000000022" })], lk)[0]!;
