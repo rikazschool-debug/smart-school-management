@@ -31,7 +31,7 @@ process.on("uncaughtException", async (e) => { console.error("setup failed:", e.
 const owner = await user("owner", "مدير نظام المرحلة الرابعة"), acc = await user("accountant", "محاسب المرحلة الرابعة"), parent = await user("guardian", "منصور ولي أمر تجريبي");
 const org = must(await owner.c.rpc("create_organization", { _org_name: `المرحلة الرابعة تجريبي ${run}`, _school_name: "مدرسة سند التجريبية" }), "org") as string;
 const A = must(await admin.from("schools").select("id").eq("org_id", org).single(), "school")!.id as string;
-const B = must(await admin.from("schools").insert({ org_id: org, name: "مد��سة الفرع الآخر التجريبية" }).select("id").single(), "schoolB")!.id as string;
+const B = must(await admin.from("schools").insert({ org_id: org, name: "مدرسة الفرع الآخر التجريبية" }).select("id").single(), "schoolB")!.id as string;
 // school logo through the same path the schools page uses
 const path = `${A}/${run}-logo.png`;
 must(await owner.c.storage.from("school-logos").upload(path, new Blob([readFileSync("/tmp/browser/sfp4-logo.png")], { type: "image/png" }), { contentType: "image/png" }), "logo upload");

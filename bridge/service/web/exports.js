@@ -3,7 +3,7 @@
 // as Rikaz's src/lib/export.ts. Assets are pinned and served locally, never CDN at runtime.
 (()=>{
  const scripts=new Map();
- function load(name){if(scripts.has(name))return scripts.get(name);const promise=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='/assets/vendor/'+name;s.onload=resolve;s.onerror=()=>{scripts.delete(name);s.remove();reject(Error('تعذّر تحميل أداة التصدير المحلية. أعد المحاولة.'));};document.head.append(s);});scripts.set(name,promise);return promise;}
+ function load(name){if(scripts.has(name))return scripts.get(name);const promise=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='/assets/vendor/'+name;s.onload=resolve;s.onerror=()=>{scripts.delete(name);s.remove();reject(Error('��عذّر تحميل أداة التصدير المحلية. أعد المحاولة.'));};document.head.append(s);});scripts.set(name,promise);return promise;}
  const escape=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const date=report=>new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{timeZone:'Asia/Riyadh',dateStyle:'medium',timeStyle:'short'}).format(new Date(report.generated_at));
  const filename=(report,ext)=>'ركاز-'+report.title.replace(/[\\/:*?"<>|]/g,'-')+'-'+new Date(Date.parse(report.generated_at)+10800000).toISOString().slice(0,10)+'.'+ext;
@@ -15,7 +15,7 @@
   }return book;
  }
  const cell=x=>'<bdi dir="'+(/^[0-9A-Za-z]/.test(String(x??''))?'ltr':'auto')+'">'+escape(x)+'</bdi>';
- function header(report,section){return '<div class="export-letterhead"><div><div class="export-brand-name">'+escape(report.brand)+'</div><div class="export-origin">مركز إدار�� الحضور · تقرير إداري</div></div><div class="export-wordmark">ركاز</div></div><h1 class="export-title">'+escape(section.title)+'</h1><div class="export-meta">تاريخ الاستخراج — الرياض: '+escape(date(report))+' · عدد السجلات: '+section.rows.length+'</div><div class="export-meta">'+escape(report.filters.join(' · '))+'</div><div class="export-meta">'+escape(report.date_basis)+'</div>';}
+ function header(report,section){return '<div class="export-letterhead"><div><div class="export-brand-name">'+escape(report.brand)+'</div><div class="export-origin">مركز إدارة الحضور · تقرير إداري</div></div><div class="export-wordmark">ركاز</div></div><h1 class="export-title">'+escape(section.title)+'</h1><div class="export-meta">تاريخ الاستخراج — الرياض: '+escape(date(report))+' · عدد السجلات: '+section.rows.length+'</div><div class="export-meta">'+escape(report.filters.join(' · '))+'</div><div class="export-meta">'+escape(report.date_basis)+'</div>';}
  function tableHead(section){return '<thead><tr>'+section.columns.map(c=>'<th scope="col">'+escape(c)+'</th>').join('')+'</tr></thead>';}
  const rowHTML=row=>'<tr>'+row.map(v=>'<td>'+cell(v)+'</td>').join('')+'</tr>';
  function pageHTML(report,section,rows,page,total){return header(report,section)+'<table>'+tableHead(section)+'<tbody>'+(rows.length?rows.map(rowHTML).join(''):'<tr><td colspan="'+section.columns.length+'" class="export-empty">لا توجد سجلات مطابقة للفلاتر المحددة</td></tr>')+'</tbody></table><div class="export-footer"><span>ركاز · تقرير إداري لا يعتمد حضورًا أو رواتب</span><span>صفحة '+page+' من '+total+'</span></div>';}

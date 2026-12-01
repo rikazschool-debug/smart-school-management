@@ -85,7 +85,7 @@ begin
     if not (x->>'type' = any(array['text','longtext','number','date','choice','file'])) then raise exception 'نوع حقل غير مدعوم: %', x->>'type'; end if;
     if not _pc_safe(x->>'label') or not _pc_safe(x->>'help') then raise exception 'لا تُقبل الرموز أو الصيغ في «%»', x->>'label'; end if;
     if x->>'type'='choice' then
-      if jsonb_typeof(x->'options')<>'array' or jsonb_array_length(x->'options') < 2 then raise exception 'القائمة «%» تحتاج خيارين على الأقل', x->>'label'; end if;
+      if jsonb_typeof(x->'options')<>'array' or jsonb_array_length(x->'options') < 2 then raise exception 'القائمة «%» ��حتاج خيارين على الأقل', x->>'label'; end if;
       for o in select * from jsonb_array_elements(x->'options') loop
         if jsonb_typeof(o) <> 'string' or btrim(o #>> '{}') = '' or not _pc_safe(o #>> '{}') then raise exception 'خيار غير صالح في «%»', x->>'label'; end if;
       end loop;

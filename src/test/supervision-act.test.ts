@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { actMissing, evidenceText, overdue } from "@/components/supervision/act-model";
 
-const full = { evidence: "متوسط المهارة منخفض في التشخيصي", target_kind: "students", section_ids: [], student_ids: ["s1"], goals: "رفع الإتقان", indicators: [{ label: "متوسط المها��ة", baseline: "50٪", target: "70٪" }], due_on: "2026-12-15", owner_id: "u1" };
+const full = { evidence: "متوسط المهارة منخفض في التشخيصي", target_kind: "students", section_ids: [], student_ids: ["s1"], goals: "رفع الإتقان", indicators: [{ label: "متوسط المهارة", baseline: "50٪", target: "70٪" }], due_on: "2026-12-15", owner_id: "u1" };
 
 describe("improvement action completeness (mirrors _sv5_act_missing)", () => {
   it("a complete action has nothing missing", () => expect(actMissing(full)).toEqual([]));

@@ -77,9 +77,9 @@
 | شؤون الطلاب | التقويم الصحي التوعوي | `health_calendar` | منفّذ ومختَبَر | ds.api.health_calendar | _api_rows_all:health_calendar |
 | شؤون الطلاب | مؤشرات العيادة المدرسية (مجمعة) | `health_stats` | غير مكتمل — يحتاج خدمة | — | مصدر مجمّع؛ يحتاج خدمة تجميع بحد أدنى للعدد قبل استخدامه في الأتمتة |
 | شؤون الطلاب | مؤشرات زيارات أولياء الأمور (مجمعة) | `guardian_visit_stats` | غير مكتمل — يحتاج خدمة | — | مصدر مجمّع؛ يحتاج خدمة تجميع بحد أدنى للعدد قبل استخدامه في الأتمتة |
-| شؤون الطلاب | المفوضون بالاستل��م | `authorized_pickups` | مستبعد | — | بيانات المفوضين بالاستلام حساسة أمنيًا |
+| شؤون الطلاب | المفوضون بالاستلام | `authorized_pickups` | مستبعد | — | بيانات المفوضين بالاستلام حساسة أمنيًا |
 | الأنشطة والفعاليات | الأنشطة والفعاليات | `events` | منفّذ ومختَبَر | ds.api.events | _api_rows_all:events |
-| الأنشطة والفعاليات | مواعيد جلسات الفعاليات | `event_sessions` | منفّذ ومختَبَر | ds.api.event_sessions | _api_rows_all:event_sessions |
+| الأنشطة وا��فعاليات | مواعيد جلسات الفعاليات | `event_sessions` | منفّذ ومختَبَر | ds.api.event_sessions | _api_rows_all:event_sessions |
 | الأنشطة والفعاليات | طلبات المشاركة | `event_applications` | منفّذ ومختَبَر | ds.api.event_applications | _api_rows_all:event_applications |
 | التواصل والتعاون | التعاميم المنشورة | `circulars` | منفّذ ومختَبَر | ds.api.circulars | _api_rows_all:circulars |
 | التقارير | التقارير والإحصائيات | `reports` | غير مكتمل — مؤجل | — | مؤجل لمرحلة التقارير (D) |

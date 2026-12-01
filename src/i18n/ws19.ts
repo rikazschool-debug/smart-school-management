@@ -1719,7 +1719,7 @@ export const ar19: Dict = {
   "ws19.records.32": "تم: {p}",
   "ws19.records.33": "تم",
   "ws19.records.34": "أكمل قبل الإرسال: {p}",
-  "ws19.records.35": "مستند إ��ى: {title} — {issuer}",
+  "ws19.records.35": "مستند إلى: {title} — {issuer}",
   "ws19.records.36": "نموذج داخلي مستأنس بمراجع: {p} — دون ادعاء اعتماد رسمي.",
   "ws19.records.37": "نموذج داخلي — لا يدّعي اعتمادًا رسميًا.",
   "ws19.records.38": "مسودة",

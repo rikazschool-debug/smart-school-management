@@ -1003,7 +1003,7 @@ export const ar: Record<string, string> = {
   "ws25.edu.stats.13": "أكثر المعلمين سجلات",
   "ws25.edu.stats.14": "أكثر الطلاب سجلات",
   "ws25.edu.teacher_plan.1": "لديك تغييرات غير محفوظة في الخطة. هل تريد المغادرة دون حفظ؟",
-  "ws25.edu.teacher_plan.2": "مغ��درة دون حفظ",
+  "ws25.edu.teacher_plan.2": "مغادرة دون حفظ",
   "ws25.edu.teacher_plan.3": "اختر المعلم أولًا",
   "ws25.edu.teacher_plan.4": "اكتب نص كل هدف أو احذفه",
   "ws25.edu.teacher_plan.5": "خطة تحسين الأداء المهني",

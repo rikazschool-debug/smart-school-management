@@ -616,7 +616,7 @@ language plpgsql security definer set search_path to 'public' as $$
 declare i evt_items; begin
   select * into i from evt_items where id=_id for update;
   if i.id is null or i.kind <> 'course' or not _evt_ok(_id, 'link') then raise exception 'ليست لديك صلاحية إدارة رابط التسجيل' using errcode='42501'; end if;
-  if i.rev <> _rev then raise exception 'تغيّرت الدورة من شخص آخر؛ حدّث الصفحة ثم أعد ا��محاولة'; end if;
+  if i.rev <> _rev then raise exception 'تغيّرت الدورة من شخص آخر؛ حدّث الصفحة ثم أعد المحاولة'; end if;
   if _action = 'enable' then update evt_items set link_active=true, public_token=coalesce(public_token, encode(extensions.gen_random_bytes(18),'hex')), rev=rev+1, updated_at=now() where id=_id returning * into i;
   elsif _action = 'disable' then update evt_items set link_active=false, rev=rev+1, updated_at=now() where id=_id returning * into i;
   elsif _action = 'renew' then update evt_items set public_token=encode(extensions.gen_random_bytes(18),'hex'), link_active=true, rev=rev+1, updated_at=now() where id=_id returning * into i;

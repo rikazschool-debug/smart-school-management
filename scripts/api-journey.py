@@ -30,7 +30,7 @@ async def main():
         await row.get_by_label("قراءة").check(); await p.wait_for_timeout(300)
         await row.get_by_role("button", name="الاسم", exact=True).click()
         await p.screenshot(path=f"{D}/2_form.png")
-        await dlg.get_by_role("button", name="إنشاء المفتاح").click(); await p.wait_for_timeout(3000)
+        await dlg.get_by_role("button", name="إنشاء ا��مفتاح").click(); await p.wait_for_timeout(3000)
         sec = await p.locator("[role=dialog] .font-mono").first.inner_text()
         check("2 secret shown once in the dialog (rk_test_…)", sec.startswith("rk_test_"), sec[:12])
         await p.screenshot(path=f"{D}/3_secret.png")

@@ -288,7 +288,7 @@ declare a record; s record; tt record; xid uuid; u uuid; per text; begin
     if (select substitute_teacher_id from substitutions where id=xid)=_substitute then return xid; end if;
     raise exception 'يوجد بديل معين لهذه الحصة؛ ألغه أولًا';
   end if;
-  if not exists(select 1 from available_substitutes(_slot, a.date) v where v.teacher_id=_substitute) then raise exception 'البديل غير متاح (لديه حصة أو تبديل آخر أو غائب في هذا الوقت)'; end if;
+  if not exists(select 1 from available_substitutes(_slot, a.date) v where v.teacher_id=_substitute) then raise exception 'البديل غير متاح (ل��يه حصة أو تبديل آخر أو غائب في هذا الوقت)'; end if;
   insert into substitutions(school_id, absence_id, slot_id, date, substitute_teacher_id, reason) values (a.school_id, _absence, _slot, a.date, _substitute, _reason) returning id into xid;
   select name into per from periods where id=s.period_id;
   select * into tt from timetables where id=s.timetable_id;
