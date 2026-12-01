@@ -525,7 +525,7 @@ A deny override removes even the base rule. Tests: scripts/identity-e2e.ts, iden
 | export (reports + Excel, logged) | yes | granted branches |
 | manage (link, agents, numbers) | owner only | never |
 Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an already issued token.
-- 2026-12-01: «manage» (ربط مقسم، اختبار الاتصال، الموظفون، الأرقام) وحالة/اختبار واتي وربط موظفي وفرق واتي تُدار من «التكاملات وواجهات API ← الخدمات المتصلة» فقط — مدير النظام وحده (int_services_status / mq_owner_check، ويُرفض للموظف ولمدير مجموعة أخرى). صلاحيات المو��فين في المكالمات وواتساب لم تتغير.
+- 2026-12-01: «manage» (ربط مقسم، اختبار الاتصال، الموظفون، الأرقام) وحالة/اختبار واتي وربط موظفي وفرق واتي تُدار من «التكاملات وواجهات API ← الخدمات المتصلة» فقط — مدير النظام وحده (int_services_status / mq_owner_check، ويُرفض للموظف ولمدير مجموعة أخرى). صلاحيات الموظفين في المكالمات وواتساب لم تتغير.
 - 2026-12-01: اعتمد المستخدم «عرض واختبار فقط» لربط واتي؛ لا استبدال للمفتاح من الصفحة، ولا تعديل للقيم السرية ضمن هذا القرار.
 
 - Support: new internal ticket assignment = owner or support.assign on that branch, branch staff only. In-call ticket = calls.link on chosen branch.
@@ -665,7 +665,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 | --- | --- | --- | --- |
 | الموجّه / المالك | يفتح الحالة | يفتح الإحالة | — |
 | المعلم المحيل | يُعرض أول قسم متاح دون أي حالة | يفتح إحالته بالعرض المحدود | — |
-| معلم آخر / المدير / الوكيل / ولي الأمر | مرفوض بنفس رد «غير موجود» | مرفوض | ولي الأمر الموثّق فقط: صفحة الابن على «رسائل المتابعة» |
+| معلم آخر / المدير / الوكيل / ولي الأمر | مرفوض بنفس رد «غير موجود» | مرفوض | ولي الأمر الموثّق فقط: صفحة ��لابن على «رسائل المتابعة» |
 - رعاية الموهوبين (الأسرة): الطالب نفسه وولي الأمر الموثّق المخوّل بالمتابعة يقرآن ملف رعاية الابن فقط (خطط معتمدة، برامج مُقرّة، أعمال متحقق منها؛ بلا مقاييس أو ترشيحات) ويرسلان ملاحظات/روابط بانتظار المراجعة؛ ولي الأمر وحده يوافق على المشاركة. المنسق وحده يراجع مشاركات الأسرة. المنسق والمدير/الوكيل المخوّل يصدّرون التقارير (يُسجّل كل تصدير).
 
 ## الإشراف التربوي — المرحلة 2 (2026-11-16)
@@ -720,7 +720,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 - لا تُقرأ حالات التوجيه النفسي أو الاجتماعي في اللوحة لأي دور، بما فيها المالك. لا ترتيب للمعلمين أو الفروع.
 
 ### مكتبة نماذج الإشراف (2026-11-17)
-| الإجراء | المالك/م��وَّض النماذج | المدير | المشرف | المعلم |
+| الإجراء | المالك/مفوَّض النماذج | المدير | المشرف | المعلم |
 |---|---|---|---|---|
 | معاينة القوالب والمقارنة والطباعة الفارغة | نعم | نعم | نعم | — |
 | اعتماد قالب للمؤسسة / مسودة من قالب أحدث | نعم | لا | لا | لا |
@@ -884,7 +884,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 
 ### موجز 579 — اختبار فقط
 - النقل يتطلب can_place_students في المدرستين وكتابة العامين؛ لا ينشئ حسابًا أو رابط أسرة جديدًا.
-- كتابة الحضور وأصل المطالبة تتطلب year_writable؛ السداد يتحقق من مدرسة كل مطالبة ويمنع خلط مدارس في تحصيل واحد.
+- كتابة الحضو�� وأصل المطالبة تتطلب year_writable؛ السداد يتحقق من مدرسة كل مطالبة ويمنع خلط مدارس في تحصيل واحد.
 - الأسرة تقرأ المطالبات الأصلية عبر رابطها المتحقق؛ التقرير يحتفظ بتاريخ المدرسة الأصلية. وصول واجهة المحاسب بعد النقل غير مكتمل.
 
 2026-12-01 (stages/grades rename/remove, course save): school_year_structure_rename/_remove are SECURITY DEFINER with live is_org_owner plus open-year checks (anon/PUBLIC revoked; non-owner refused in test). subject_save is SECURITY INVOKER, so subjects RLS (_ws_ok_schools academic_subjects edit) still decides writers; it only adds the school/year stage-grade check.

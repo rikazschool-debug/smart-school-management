@@ -119,7 +119,7 @@ try {
   check("13 date range narrows the period figures but keeps the current open/overdue", rng.data.created === 0 && rng.data.open === sO.data.open, rng.data);
 
   // 14 reopen gives a fresh resolution window
-  await act(tch, T, "reopen", null, "عادت المشكلة");
+  await act(tch, T, "reopen", null, "عاد�� المشكلة");
   t = (await get(pr1, T)).data.ticket;
   check("14 reopening sets a fresh resolution target in the future", new Date(t.resolve_due) > new Date(), t.resolve_due);
 } catch (e) { bad++; console.log("FAIL exception", e); }

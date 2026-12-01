@@ -30,7 +30,7 @@ create or replace function public.perm_preview(_org uuid, _user uuid, _changes j
  returns jsonb language plpgsql security definer set search_path to 'public' as $$
 declare b jsonb; a jsonb;
 begin
-  if not is_org_owner(_org) then raise exception 'إدارة الصلاحيات لمالك المؤسسة' using errcode='42501'; end if;
+  if not is_org_owner(_org) then raise exception 'إدارة الصلاحيات لما��ك المؤسسة' using errcode='42501'; end if;
   b := perm_effective(_org, _user);
   begin
     perform perm_apply(_org, _user, _changes, 'معاينة');

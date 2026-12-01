@@ -40,7 +40,7 @@ begin
   if _kind = 'bot' then
     select * into rb from wa_actions where conversation_id=c.id and kind='bot' and status='accepted' and created_at > now() - interval '5 minutes' order by created_at desc limit 1;
     if found then
-      raise exception 'شُغّل بوت «%» على هذه المحادثة الساعة %؛ يُسمح بتشغيل بوت آخر بعد الساعة % (منعًا لتداخل البوتات)',
+      raise exception 'شُغّل بوت «%» على هذه الم��ادثة الساعة %؛ يُسمح بتشغيل بوت آخر بعد الساعة % (منعًا لتداخل البوتات)',
         rb.ref_label, to_char(rb.created_at at time zone 'Asia/Riyadh', 'HH24:MI'), to_char((rb.created_at + interval '5 minutes') at time zone 'Asia/Riyadh', 'HH24:MI');
     end if;
   end if;

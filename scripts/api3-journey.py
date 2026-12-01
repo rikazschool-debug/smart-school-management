@@ -39,7 +39,7 @@ async def main():
         row = dlg.locator("div.border-t").filter(has=p.get_by_text("نماذج الطلبات المفعّلة", exact=True)).last
         await row.get_by_role("button", name="قراءة", exact=True).click(); await p.wait_for_timeout(400)
         await row.scroll_into_view_if_needed(); await p.screenshot(path=f"{D}/3_dialog.png")
-        await dlg.get_by_role("button", name="إن��اء المفتاح").click(); await p.wait_for_timeout(3000)
+        await dlg.get_by_role("button", name="إنشاء المفتاح").click(); await p.wait_for_timeout(3000)
         await p.screenshot(path=f"{D}/3b_after_create.png")
         print("toasts:", await p.locator("[data-sonner-toast]").all_inner_texts())
         sec = await p.locator("[role=dialog] .font-mono").first.inner_text()

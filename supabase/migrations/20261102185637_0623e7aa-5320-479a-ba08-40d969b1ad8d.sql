@@ -291,7 +291,7 @@ end $$;
 create or replace function public.tt_gen_apply(_run uuid, _slots jsonb) returns int language plpgsql security definer set search_path=public as $$
 declare r record; t record; x jsonb; n int := 0; begin
   select * into r from tt_gen_runs where id=_run for update;
-  if r.id is null or not can_manage_school(r.school_id) then raise exception 'غير ��صرح'; end if;
+  if r.id is null or not can_manage_school(r.school_id) then raise exception 'غير مصرح'; end if;
   if r.status not in ('done','partial','timeout') then raise exception 'لا توجد نتيجة قابلة للتطبيق لهذا التشغيل'; end if;
   select * into t from timetables where id=r.timetable_id for update;
   if t.status <> 'draft' then raise exception 'المسودة لم تعد مسودة'; end if;

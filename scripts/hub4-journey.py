@@ -17,7 +17,7 @@ async def open_hub(o, tab=None):
 async def circular(o, title, scope, branches=(), role=None, groups=False):
     await open_hub(o, "التعاميم")
     await o.get_by_role("button", name="تعميم جديد").click(); await o.wait_for_timeout(1500)
-    await o.get_by_label("ال��نوان").fill(title); await o.get_by_label("المحتوى").fill("نص التعميم")
+    await o.get_by_label("العنوان").fill(title); await o.get_by_label("المحتوى").fill("نص التعميم")
     await o.get_by_label(scope, exact=True).check(); await o.wait_for_timeout(800)
     for b in branches: await o.get_by_label(b, exact=True).first.check()
     await o.wait_for_timeout(2500)

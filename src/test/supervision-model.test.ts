@@ -36,7 +36,7 @@ describe("supervision missingFields (mirrors private._sv_missing)", () => {
     expect(m).toContain("المؤشرات: سبب «لا ينطبق» في م2");
   });
   it("a complete record has nothing missing", () => {
-    expect(missingFields(spec, { kind: "ب", why: "س", goals: [{ goal: "g", indicator: "i", baseline: "40", target: "60" }], acts: [{ action: "a", owner: "o", due: "2026-12-01", evidence: "e" }], obs: { o1: { level: "متمكن" }, o2: { state: "na", reason: "لا ي��جد" } } })).toEqual([]);
+    expect(missingFields(spec, { kind: "ب", why: "س", goals: [{ goal: "g", indicator: "i", baseline: "40", target: "60" }], acts: [{ action: "a", owner: "o", due: "2026-12-01", evidence: "e" }], obs: { o1: { level: "متمكن" }, o2: { state: "na", reason: "لا يوجد" } } })).toEqual([]);
   });
   it("shown() hides fields whose condition is not met", () => { expect(shown(spec.sections[0]!.fields[1]!, { kind: "أ" })).toBe(false); });
 });

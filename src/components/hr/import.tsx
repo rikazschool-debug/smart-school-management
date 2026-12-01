@@ -284,7 +284,7 @@ export function HrImport({ org, m, existing, onClose, onDone }: { org: string; m
       const id = ids.get(r.i); if (!id || out.get(r.i)?.state === "fail") continue;
       const mp = mgrPayload(r.mgr, ids); if (mp === null) continue;
       if (typeof mp === "string") { out.set(r.i, { ...out.get(r.i)!, mgrFail: true, msg: t("hr.imp.savedPrefix") + mp }); continue; }
-      try { await call("hr_employee_profile_save", { _org: org, _emp: id, _p: mp, _mode: "fill", _reason: `${why} — المسؤول المباشر للصف ${r.i}` }); }
+      try { await call("hr_employee_profile_save", { _org: org, _emp: id, _p: mp, _mode: "fill", _reason: `${why} — المسؤ��ل المباشر للصف ${r.i}` }); }
       catch (x) { out.set(r.i, { ...out.get(r.i)!, mgrFail: true, msg: t("hr.imp.savedMgrFailed", { err: arabicError(x) }) }); }
     }
     const list = [...out.values()].map((x) => ({ ...x, match: x.match ?? ids.get(x.i) }));

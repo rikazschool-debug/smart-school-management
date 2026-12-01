@@ -208,7 +208,7 @@ begin
   end if;
   -- Large result pages (exports) need the export permission, checked on the server.
   for d in select pg_get_functiondef(p) from unnest(array['public.pc_custody_list(uuid,text,text,uuid,boolean,int,int)'::regprocedure, 'public.pc_expense_list(uuid,text,text,uuid,uuid,uuid,date,date,int,int)'::regprocedure]) p loop
-    if position('ال��صد��ر غير مصرح' in d) = 0 then
+    if position('التصدير غير مصرح' in d) = 0 then
       d := replace(d, $x$if perm_scope(_org, me, 'procurement', 'view') is null then raise exception 'غير مصرح' using errcode='42501'; end if;$x$,
         $x$if perm_scope(_org, me, 'procurement', 'view') is null then raise exception 'غير مصرح' using errcode='42501'; end if;
   if coalesce(_limit,50) > 200 and perm_scope(_org, me, 'procurement', 'export') is null then raise exception 'التصدير غير مصرح' using errcode='42501'; end if;$x$);
