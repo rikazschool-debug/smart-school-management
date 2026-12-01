@@ -56,7 +56,7 @@ it("keeps the scoped roster available after a search finds no students", async (
   fireEvent.change(screen.getByLabelText("بحث في الطلاب"), { target: { value: "1010" } });
   expect(screen.queryByLabelText("تحديد طالب اختبار")).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "مسح البحث" }));
-  expect(screen.getByLabelText("تحديد ��الب اختبار")).toBeInTheDocument();
+  expect(screen.getByLabelText("تحديد طالب اختبار")).toBeInTheDocument();
   expect(calls.enrollmentQueries).toHaveBeenCalledTimes(1);
 });
 it("does not fabricate targets for an empty scoped enrollment", async () => {

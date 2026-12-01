@@ -265,7 +265,7 @@ begin
           on conflict (assigner, client_id) where client_id is not null do nothing returning id into tid;
         if tid is not null then
           perform _adm_log(o.school_id, 'task', tid, 'create', jsonb_build_object('source','automation','kind',t,'rule',ru.id,'version',j.version));
-          perform _notify(u, o.school_id, 'admin', case when t='review' then 'طلب مر��جعة من النظام' else 'تكليف جديد' end, st->>'title', '/app/admin/tasks/'||tid, 'au:'||t||':'||tid);
+          perform _notify(u, o.school_id, 'admin', case when t='review' then 'طلب مراجعة من النظام' else 'تكليف جديد' end, st->>'title', '/app/admin/tasks/'||tid, 'au:'||t||':'||tid);
         end if;
       end if;
     end if;
@@ -605,7 +605,7 @@ update au_recipients set available=true, resolver='ولي أمر الطالب ف
 update au_actions set enabled=true, readiness='ready', side_effects='adm_tasks (needs_confirmation) + notifications', service='adm_tasks + _adm_log + _notify — مسار التأكيد القائم',
   required=array['to','title','reason'], optional=array['due_in_days'], risk='medium', needs_human=true, retry='5 محاولات ثم عزل', dedupe='client_id = md5(job+step)',
   note='باسم النظام مع اسم القاعدة وإصدارها؛ المُسنِد هو من اعتمد القاعدة؛ يتطلب تأكيدًا بشريًا قبل الإغلاق' where code='request_review';
-update au_actions set note='غير جاهز: لا يوجد مخزن تقارير معتمد على الخادم (التصدير الحالي في المتصفح). العقد المقترح: {report_code, scope, recipients} عبر منشئ التقارير المستقبلي' where code='report';
+update au_actions set note='غير جاهز: لا يوجد مخزن تقارير معتمد على الخادم (التصدير الحا��ي في المتصفح). العقد المقترح: {report_code, scope, recipients} عبر منشئ التقارير المستقبلي' where code='report';
 
 insert into au_variables(event_code,key,label,type,options,source) values
  ('fin.payment.cancelled','amount','مبلغ الدفعة الملغاة','number',null,'sf_events.before_data.amount'),

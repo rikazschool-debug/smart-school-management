@@ -65,7 +65,7 @@ try {
   must(await admin.from("hr_employees").update({ national_id: nid(1), phone: "966509999999" }).eq("id", hrT));
   s = new Map((must(await oc.rpc("teacher_id_status", { _school: S })) as any[]).map((x) => [x.teacher_id, x]));
   check("13 phone differing from HR file shown as conflict", s.get(t1)?.state === "conflict" && /الجوال/.test(s.get(t1)?.problem), s.get(t1));
-  const hrO = must(await admin.from("hr_employees").insert({ org_id: org, employee_no: "O" + sfx, full_name: "موظف آخر", user_id: users.e1, national_id: nid(7), status: "active" }).select("id").single())!.id;
+  const hrO = must(await admin.from("hr_employees").insert({ org_id: org, employee_no: "O" + sfx, full_name: "م��ظف آخر", user_id: users.e1, national_id: nid(7), status: "active" }).select("id").single())!.id;
   must(await admin.from("hr_assignments").insert({ org_id: org, employee_id: hrO, school_id: S, start_date: "2026-01-01" }));
   check("14 saving another person's HR ID on a teacher refused", !!(await oc.rpc("teacher_nid_save", { _teacher: t1, _nid: nid(7) })).error);
   const keep = must(await admin.from("teachers").select("user_id, national_id").eq("id", t1).single()) as any;

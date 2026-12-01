@@ -339,7 +339,7 @@ declare _org uuid := (_p->>'org_id')::uuid; _school uuid := nullif(_p->>'school_
   _st timestamptz := (_p->>'starts_at')::timestamptz; _en timestamptz := (_p->>'ends_at')::timestamptz; _why text := btrim(coalesce(_p->>'reason','')); _id uuid;
   _asg uuid := nullif(_p->>'assignment_id','')::uuid; _rec uuid := nullif(_p->>'record_id','')::uuid; _form text := nullif(_p->>'form_key','');
 begin
-  if not is_org_owner(_org) then raise exception 'التفويض يمنحه مالك ال��جموعة فقط'; end if;
+  if not is_org_owner(_org) then raise exception 'التفويض يمنحه مالك المجموعة فقط'; end if;
   if _who is null or _who=auth.uid() then raise exception 'لا يفوَّض المستخدم نفسه'; end if;
   if _school is not null and school_org(_school) is distinct from _org then raise exception 'الفرع خارج المجموعة'; end if;
   if _kind not in ('assign','forms','approve','read') then raise exception 'نوع تفويض غير معروف'; end if;
@@ -500,7 +500,7 @@ begin
     if not private._sv_can_work(r) then raise exception 'لا تملك صلاحية إرسال هذا السجل'; end if;
     if r.status not in ('draft','needs_info') then raise exception 'السجل مرسل بالفعل'; end if;
     miss := private._sv_missing(r.form_snapshot->'spec', r.data);
-    if cardinality(miss)>0 then raise exception 'حقول ناقصة: %', array_to_string(miss, '، '); end if;
+    if cardinality(miss)>0 then raise exception 'ح��ول ناقصة: %', array_to_string(miss, '، '); end if;
     update sv_records set status='submitted', submitted_at=now(), needs_reason=null, rev=rev+1, updated_at=now() where id=_id returning * into r;
     if not _none then
       for u in select distinct m.user_id from memberships m where m.school_id=r.school_id and m.role='principal' and m.is_active and m.user_id<>r.author_id loop
