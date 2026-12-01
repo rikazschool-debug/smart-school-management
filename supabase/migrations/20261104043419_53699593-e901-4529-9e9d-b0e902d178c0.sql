@@ -25,7 +25,7 @@ begin
         perform _notify(u, b.school_id, 'maintenance', 'اقترب موعد صيانة الباص ' || b.code, 'الموعد ' || b.next_service_date, '/app/bus-maintenance?tab=buses', 'mt-bus-due:' || b.id || ':' || b.next_service_date);
       end if;
       if b.next_service_km is not null and b.odometer is not null and b.odometer >= b.next_service_km then
-        perform _notify(u, b.school_id, 'maintenance', 'بل�� الباص ' || b.code || ' مسافة الصيانة', 'العداد ' || b.odometer || ' كم — الصيانة عند ' || b.next_service_km || ' كم', '/app/bus-maintenance?tab=buses', 'mt-bus-km:' || b.id || ':' || b.next_service_km);
+        perform _notify(u, b.school_id, 'maintenance', 'بلغ الباص ' || b.code || ' مسافة الصيانة', 'العداد ' || b.odometer || ' كم — الصيانة عند ' || b.next_service_km || ' كم', '/app/bus-maintenance?tab=buses', 'mt-bus-km:' || b.id || ':' || b.next_service_km);
       end if;
     end loop;
     n := n + 1;

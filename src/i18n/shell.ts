@@ -102,7 +102,7 @@ export const shellEn: Dict = {
   "بيانات الدخول غير صحيحة.": "Incorrect login details.",
   "محاولات كثيرة؛ انتظر قليلًا ثم حاول مجددًا.": "Too many attempts. Wait a moment and try again.",
   "لم يتم تأكيد البريد الإلكتروني بعد.": "Email address not confirmed yet.",
-  "تعذّر الاتصال بالإنترنت، ولم يُحفظ شيء. ��ا كتبته باقٍ في الصفحة؛ أعد المحاولة بعد عودة الاتصال.": "Could not reach the internet and nothing was saved. What you typed is still on the page; try again when you are back online.",
+  "تعذّر الاتصال بالإنترنت، ولم يُحفظ شيء. ما كتبته باقٍ في الصفحة؛ أعد المحاولة بعد عودة الاتصال.": "Could not reach the internet and nothing was saved. What you typed is still on the page; try again when you are back online.",
   "عدّل شخص آخر هذا السجل بعد فتحك له، فلم تُحفظ تعديلاتك حتى لا تُمحى تعديلاته. انسخ ما كتبته ثم أعد فتح السجل.": "Someone else edited this record after you opened it, so your changes were not saved to avoid erasing theirs. Copy what you wrote and reopen the record.",
   // sanad
   "الأحد–الخميس، 7:00 ص – 3:00 م": "Sunday–Thursday, 7:00 AM – 3:00 PM", "نرد عادة خلال يوم عمل واحد.": "We usually reply within one working day.",
@@ -131,7 +131,7 @@ export const shellEn: Dict = {
   "يفتح نافذة الطباعة في المتصفح": "Opens the browser print dialog", "طباعة": "Print", "إضافة": "Add", "ابحث في": "Search", "الوسم": "Tag", "الوسوم: لا توجد بعد": "Tags: none yet", "الوسم: الكل": "Tag: all",
   "الفلاتر": "Filters", "فلاتر": "Filters", "جارٍ التحديث…": "Refreshing…", "التحديد": "Selection", "جميع النتائج": "All results", "محدد": "selected", "تحديد هذه الصفحة": "Select this page",
   "تحديد جميع النتائج": "Select all results", "إلغاء التحديد": "Clear selection", "صيغة التصدير": "Export format", "تصدير المحددين": "Export selected", "لا نتائج مطابقة": "No matching results",
-  "غيّر البحث أو امسح الفلاتر.": "Change the search or clear the filters.", "لا توجد سجلات": "No records", "ابدأ بإضافة أول سجل.": "Start by adding the first record.", "إجراءات": "Actions", "تحديد": "Select",
+  "غ��ّر البحث أو امسح الفلاتر.": "Change the search or clear the filters.", "لا توجد سجلات": "No records", "ابدأ بإضافة أول سجل.": "Start by adding the first record.", "إجراءات": "Actions", "تحديد": "Select",
   "السابق": "Previous", "التالي": "Next", "صفحة": "Page", "من": "of", "تعديل": "Edit", "أدخل البيانات ثم اضغط «حفظ». الحقول المميزة بعلامة": "Enter the data then press “Save”. Fields marked with",
   "تُحفظ فور الضغط": "saved as soon as you tap", "لا توجد وسوم لهذا النوع بعد — أضفها من قسم «الوسوم» في القائمة الجانبية.": "No tags for this type yet. Add them from “Tags” in the side menu.",
   "تأكيد الحذف؟ لن يُحذف السجل إن كان مرتبطًا بسجلات أخرى.": "Confirm delete? The record will not be deleted if it is linked to other records.", "مسح التحديد": "Clear selection", "لا توجد خيارات": "No options",

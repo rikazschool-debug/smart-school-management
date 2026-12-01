@@ -143,7 +143,7 @@ try {
     const rid = await scenario(T3, [{ type: "notify", title: T3, groups: [{ by: "manager", of_user: te.id, level: 3 }] }]);
     check("missing third manager is logged, nobody guessed", (await skips(rid)).some((x) => x.reason === "no_recipient:group1"), await skips(rid));
     const T4 = "مسمى وظيفي";
-    await scenario(T4, [{ type: "notify", title: T4, groups: [{ by: "title", title: "منسق إداري" }] }]);
+    await scenario(T4, [{ type: "notify", title: T4, groups: [{ by: "title", title: "من��ق إداري" }] }]);
     check("job title selection reaches only holders of that title", (await notes(m1.id, T4)) === 1 && (await notes(te.id, T4)) === 0);
     const opt = await owner.c.rpc("au_rcpt_options", { _org: org, _kind: "title", _event: null, _q: null, _limit: 50, _offset: 0 });
     check("title options list current titles", !opt.error && JSON.stringify(opt.data).includes("منسق إداري"), opt);

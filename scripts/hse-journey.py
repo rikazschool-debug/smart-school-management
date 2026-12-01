@@ -33,7 +33,7 @@ async def main():
         # HR links
         _, h = await login(br, "hr", "/app/hr")
         await open_emp(h, "مديرة المدرسة")
-        card = h.get_by_label("الوصول إلى الملف ال��ظي��ي")
+        card = h.get_by_label("الوصول إلى الملف الوظيفي")
         await h.screenshot(path=SH + "hr_before_link.png")
         for _ in range(20):
             if any("مديرة المدرسة" in o for o in await card.locator("option").all_inner_texts()): break

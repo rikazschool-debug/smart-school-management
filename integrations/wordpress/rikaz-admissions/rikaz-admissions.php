@@ -202,7 +202,7 @@ function rikaz_adm_page() {
 	if ( isset( $_GET['saved'] ) ) { echo '<div class="notice notice-success"><p>حُفظت الإعدادات.</p></div>'; }
 	if ( isset( $_GET['retried'] ) ) { echo '<div class="notice notice-info"><p>أُعيدت محاولة ' . (int) $_GET['retried'] . ' طلب.</p></div>'; }
 	echo '<h2 class="nav-tab-wrapper"><a class="nav-tab ' . ( $tab === 'main' ? 'nav-tab-active' : '' ) . '" href="' . esc_url( admin_url( 'options-general.php?page=rikaz-admissions' ) ) . '">الإعدادات والحالة</a>';
-	echo '<a class="nav-tab ' . ( $tab === 'history' ? 'nav-tab-active' : '' ) . '" href="' . esc_url( admin_url( 'options-general.php?page=rikaz-admissions&tab=history' ) ) . '">ا��طلبات السابقة</a></h2>';
+	echo '<a class="nav-tab ' . ( $tab === 'history' ? 'nav-tab-active' : '' ) . '" href="' . esc_url( admin_url( 'options-general.php?page=rikaz-admissions&tab=history' ) ) . '">الطلبات السابقة</a></h2>';
 
 	if ( $tab === 'main' ) {
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="rikaz_adm_save">';

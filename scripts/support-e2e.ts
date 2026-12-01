@@ -25,7 +25,7 @@ const list = (u: any, box: string, school: string | null = null) => u.c.rpc("sup
 const ids = (r: any) => ((r.data ?? []) as any[]).map((x) => x.id);
 try {
   const owner = await user("owner"), pr1 = await user("pr1"), pr2 = await user("pr2"), tch = await user("tch"), stu = await user("stu"), gua = await user("gua"), pa = await user("pa"), owner2 = await user("owner2");
-  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة الد��م", _school_name: "فرع أ" })).data; orgs.push(org);
+  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة الدعم", _school_name: "فرع أ" })).data; orgs.push(org);
   const A = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
   const B = (await admin.from("schools").insert({ org_id: org, name: "فرع ب" }).select().single()).data!.id; tr.addSchool(B);
   const org2 = (await owner2.c.rpc("create_organization", { _org_name: "مؤسسة أخرى", _school_name: "فرع س" })).data; orgs.push(org2);
