@@ -252,7 +252,7 @@ function Week({ ctx, manage }: { ctx: Ctx; manage: boolean }) { const t = useT()
               <p className="mt-2 text-muted-foreground">{report.method}</p>
               {report.gaps?.length > 0 && (
                 <ul className="mt-2 space-y-1">{report.gaps.map((g: Row, k: number) => (
-                  <li key={k} className="rounded-md bg-accent p-2">{dayName(g.date)} {g.date} — {g.post} {hm(g.start)}{t("w28.1744")} {g.missing}  {t("w28.1745")}{g.eligible}{t("w28.1746")} {Object.entries(g.reasons ?? {}).map(([r, n]) => `${r} (${n})`).join(t("w28.443")) || "���"}</li>
+                  <li key={k} className="rounded-md bg-accent p-2">{dayName(g.date)} {g.date} — {g.post} {hm(g.start)}{t("w28.1744")} {g.missing}  {t("w28.1745")}{g.eligible}{t("w28.1746")} {Object.entries(g.reasons ?? {}).map(([r, n]) => `${r} (${n})`).join(t("w28.443")) || "—"}</li>
                 ))}</ul>
               )}
             </details>

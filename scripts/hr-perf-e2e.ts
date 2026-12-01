@@ -44,7 +44,7 @@ try {
   await owner.c.rpc("hr_ext_set", { _org: org, _ext: "performance", _on: true, _reason: "تجربة الأداء" });
   check("bad criteria refused", has(await hr.c.rpc("hr_pf_form_save", { _org: org, _id: null, _p: { name: "نموذج", criteria: [{ key: "a", label: "تخطيط", weight: 0, max: 5 }] } }), "وزن"));
   check("evaluator cannot create forms", has(await evu.c.rpc("hr_pf_form_save", { _org: org, _id: null, _p: { name: "نموذج", criteria: [{ key: "a", label: "تخطيط", weight: 1, max: 5 }] } }), "غير مصرح"));
-  const F = (await hr.c.rpc("hr_pf_form_save", { _org: org, _id: null, _p: { name: "نموذج المعلمين", category: "teacher", criteria: [{ key: "plan", label: "التخطيط", weight: 40, max: 5 }, { key: "class", label: "إدارة الصف", weight: 60, max: 5 }] } })).data as string;
+  const F = (await hr.c.rpc("hr_pf_form_save", { _org: org, _id: null, _p: { name: "نموذج ا��معلمين", category: "teacher", criteria: [{ key: "plan", label: "التخطيط", weight: 40, max: 5 }, { key: "class", label: "إدارة الصف", weight: 60, max: 5 }] } })).data as string;
   const CY = (await hr.c.rpc("hr_pf_cycle_save", { _org: org, _id: null, _p: { name: "الفصل الأول 2026", period_start: "2026-09-01", period_end: "2026-12-31" } })).data as string;
   check("form + cycle created", !!F && !!CY);
   const evs = (await hr.c.rpc("hr_pf_evaluators", { _school: A })).data as any[];

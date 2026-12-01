@@ -112,7 +112,7 @@ try {
   const lockPol = await admin.from("hr_pay_policies").update({ reason: "x" }).eq("org_id", org); check("policy versions cannot be edited", !!lockPol.error, lockPol.error);
   const ph = (await owner.c.rpc("hr_pay_policies_list", { _org: org })).data; check("policy history keeps both versions", ph.history.filter((h: any) => h.topic === "gosi").length === 2, ph.history);
   await owner.c.rpc("hr_pay_policy_save", { _org: org, _topic: "eos", _p: { status: "not_applicable", effective_from: M0, reason: "سياسة اختبار", params: {} } });
-  await owner.c.rpc("hr_pay_policy_save", { _org: org, _topic: "unpaid_leave", _p: { status: "not_applicable", effective_from: M0, reason: "سياس�� اختبار", params: {} } });
+  await owner.c.rpc("hr_pay_policy_save", { _org: org, _topic: "unpaid_leave", _p: { status: "not_applicable", effective_from: M0, reason: "سياسة اختبار", params: {} } });
   await reGet();
   check("after v2 GOSI no longer held and not deducted → net back to 7566.67", !gl(r, E).blockers.length && Number(gl(r, E).net) === 7566.67, gl(r, E));
 

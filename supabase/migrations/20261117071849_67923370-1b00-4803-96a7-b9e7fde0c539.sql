@@ -129,7 +129,7 @@ declare p sv4_dev_plans; m text[]; x jsonb; begin select * into p from sv4_dev_p
   update sv4_dev_plans set status='submitted',submitted_at=now(),needs_reason=null,rev=rev+1,updated_at=now() where id=_id;
  elsif _action in ('return','approve') then
   if p.status<>'submitted' then raise exception 'تُراجع الخطة المرسلة فقط'; end if;
-  if not (private._sv4_lead(p.school_id) or private._sv_deleg('approve',p.org_id,p.school_id,'pd_plan',p.id)) then raise exception 'الاعتماد لمدير الفرع أو الم��لك أو مفوض محدد'; end if;
+  if not (private._sv4_lead(p.school_id) or private._sv_deleg('approve',p.org_id,p.school_id,'pd_plan',p.id)) then raise exception 'الاعتماد لمدير الفرع أو المالك أو مفوض محدد'; end if;
   if p.author_id=auth.uid() or p.handled_by=auth.uid() or private._sv_is_teacher(p.teacher_id) then raise exception 'لا يعتمد أحد خطة كتبها أو تخصه'; end if;
   if _action='return' then if length(trim(coalesce(_text,'')))<5 then raise exception 'حدد المطلوب استكماله'; end if;
    update sv4_dev_plans set status='needs_info',needs_reason=_text,rev=rev+1,updated_at=now() where id=_id;
@@ -281,7 +281,7 @@ declare g sv4_programs; f sv_forms; a jsonb; m text[]; nid uuid; begin select * 
 exception when unique_violation then raise exception 'سجّلت هذا التقييم من قبل'; end $$;
 create or replace function private.sv4_feedback_summary(_program uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare g sv4_programs; res jsonb:='[]'; k text; f sv_forms; n int; att int; begin select * into g from sv4_programs where id=_program;
- if g.id is null or not private._sv4_prog_manage(g.school_id) then raise exception 'ملخص التقييم لإدارة البرنامج'; end if;
+ if g.id is null or not private._sv4_prog_manage(g.school_id) then raise exception 'ملخص الت��ييم لإدارة البرنامج'; end if;
  select count(distinct x.user_id) into att from sv4_attendance x join sv4_sessions s on s.id=x.session_id where s.program_id=_program and x.status='present';
  foreach k in array array['program_eval','trainer_eval'] loop
   select count(*) into n from sv4_feedback where program_id=_program and kind=k;

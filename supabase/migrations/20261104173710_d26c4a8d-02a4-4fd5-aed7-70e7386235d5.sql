@@ -167,7 +167,7 @@ begin
   self := e.user_id = auth.uid();
   hr := _hr_emp_ok(e.id,'view');
   mgr := exists(select 1 from hr_assignments a where a.employee_id=e.id and a.manager_id=_hr_me_emp(e.org_id) and (a.end_date is null or a.end_date>=_hr_today()));
-  if not (self or hr or mgr) then raise exception 'غير موجود أو غير مصرح'; end if;
+  if not (self or hr or mgr) then raise exception 'غير ��وجود أو غير مصرح'; end if;
   if hr then
     return jsonb_build_object('view','hr','employee',_hr_emp_json(e, self or _hr_emp_ok(e.id,'sensitive')),'assignments',_hr_assign_json(e.id,false),
       'can_edit', _hr_emp_ok(e.id,'edit') and (not self or is_org_owner(e.org_id)),

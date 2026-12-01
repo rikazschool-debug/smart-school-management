@@ -60,7 +60,7 @@ begin
   if st is null or st not in ('set','not_applicable') then raise exception 'حدد حالة السياسة'; end if;
   ef := _hr_month(_p->>'effective_from');
   if length(btrim(coalesce(_p->>'reason',''))) < 3 then raise exception 'اكتب سبب ضبط السياسة أو مرجعها'; end if;
-  if exists(select 1 from hr_pay_runs r where r.org_id=_org and r.month >= ef and r.status='approved') then raise exception 'يوجد مسير معتمد في شهر السريان أو بعده؛ لا يُغيّر المعتمد بصمت — اختر ش��رً�� لاحقًا'; end if;
+  if exists(select 1 from hr_pay_runs r where r.org_id=_org and r.month >= ef and r.status='approved') then raise exception 'يوجد مسير معتمد في شهر السريان أو بعده؛ لا يُغيّر المعتمد بصمت — اختر شهرًا لاحقًا'; end if;
   if exists(select 1 from hr_pay_runs r where r.org_id=_org and r.month >= ef and r.status='finance_review') then raise exception 'يوجد مسير تحت المراجعة المالية متأثر؛ يُعاد للتعديل أولًا'; end if;
   if st = 'set' then
     if _topic = 'proration' then
@@ -138,7 +138,7 @@ begin
   if cat not in ('general','bonus','penalty','promotion','comp_change','overtime','settlement') then raise exception 'نوع القرار غير معروف'; end if;
   select * into it from hr_pay_items where id=nullif(_p->>'item_id','')::uuid and org_id=_org and is_active;
   if it.id is null then raise exception 'اختر بندًا فعالًا من بنود الاستحقاق والاستقطاع'; end if;
-  if cat = 'penalty' and it.kind <> 'deduction' then raise exception 'الجزاء يُسجل على بند استقطاع'; end if;
+  if cat = 'penalty' and it.kind <> 'deduction' then raise exception 'الجزاء يُسجل ع��ى بند استقطاع'; end if;
   if cat in ('bonus','overtime','promotion') and it.kind <> 'earning' then raise exception 'هذا النوع يُسجل على بند استحقاق'; end if;
   if cat = 'overtime' then
     hrs := round(nullif(_p->>'hours','')::numeric, 2);

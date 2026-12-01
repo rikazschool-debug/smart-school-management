@@ -322,7 +322,7 @@ function Students({ orgId, orgName, me }: { orgId: string; orgName: string; me: 
   const f: Row = { ...(q ? { q } : {}), ...(school ? { school } : {}), ...(status ? { status } : {}) };
   const l = useQuery({ queryKey: ["ad-students", orgId, f, page], queryFn: async () => { const { data, error } = await db.rpc("ad_students", { _org: orgId, _f: f, _limit: 25, _offset: (page - 1) * 25 }); if (error) throw error; return data as { total: number; rows: Row[] }; } });
   const H = [tt("w28.361"), tt("w28.307"), tt("w28.444"), tt("w28.363"), tt("w28.376"), tt("w28.445"), tt("w28.446"), tt("w28.447"), tt("w28.448")];
-  const cells = (r: Row) => [r["full_name"], r["school_name"], (r["year_name"] ? formatAcademicYear(r["year_name"]) : "—"), r["stage_name"] ?? "—", r["grade_name"] ?? "—", r["section_name"] ?? "—", ENR[r["enr_status"] ?? "none"] ?? r["enr_status"], r["has_login"] ? tt("w28.449") : tt("w28.450"), r["app_ref"] ?? "—"];
+  const cells = (r: Row) => [r["full_name"], r["school_name"], (r["year_name"] ? formatAcademicYear(r["year_name"]) : "—"), r["stage_name"] ?? "—", r["grade_name"] ?? "���", r["section_name"] ?? "—", ENR[r["enr_status"] ?? "none"] ?? r["enr_status"], r["has_login"] ? tt("w28.449") : tt("w28.450"), r["app_ref"] ?? "—"];
   async function exp(kind: "x" | "p") {
     const { data, error } = await db.rpc("ad_students", { _org: orgId, _f: { ...f, export: true }, _limit: 5000, _offset: 0 });
     if (error) { toast.error(arabicError(error)); return; }

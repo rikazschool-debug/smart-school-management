@@ -94,7 +94,7 @@ check("33 guardian cancels with reason; calendar drops it", !cn.error && !((awai
 check("34 cancelled visit cannot be confirmed", !!(await act(p1, V3, await rev(V3), "confirm")).error);
 
 // reception (today's confirmed visits, inserted as past-time fixtures)
-const base = { org_id: f.org, school_id: S1, guardian_user: id.g1, source: "school", reason_cat: "health", details: "تفاصيل صحية سرية", host_id: id.h1, slot_date: today, status: "confirmed", created_by: id.p1 };
+const base = { org_id: f.org, school_id: S1, guardian_user: id.g1, source: "school", reason_cat: "health", details: "تفاصيل صحية س��ية", host_id: id.h1, slot_date: today, status: "confirmed", created_by: id.p1 };
 const gidRow = (await admin.from("student_guardians").select("guardian_id").eq("student_id", K.k1).single()).data!.guardian_id;
 const T1 = (await admin.from("gv_visits").insert({ ...base, student_id: K.k1, guardian_id: gidRow, slot_time: "07:00", conf_date: today, conf_time: "07:00" }).select("id").single()).data!.id;
 const T2 = (await admin.from("gv_visits").insert({ ...base, student_id: K.k1, guardian_id: gidRow, slot_time: "07:20", conf_date: today, conf_time: "07:20" }).select("id").single()).data!.id;

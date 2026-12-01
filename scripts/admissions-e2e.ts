@@ -96,7 +96,7 @@ try {
   await admin.from("perm_overrides").insert({ org_id: org, user_id: off.id, section: "admissions", action: "view", effect: "deny", reason: "سحب", created_by: owner.id });
   const w1 = await off.c.rpc("ad_list", { _org: org, _f: {} }); const w2 = await off.c.rpc("ad_get", { _id: sib.data });
   check("14 withdrawal applies in the open session (list empty, detail refused)", !(w1.data as any)?.rows?.length && !!w2.error, [w1.data, w2.error]);
-  await admin.from("org_sections").upsert({ org_id: org, section: "admissions", enabled: false, reason: "اخت��ار" });
+  await admin.from("org_sections").upsert({ org_id: org, section: "admissions", enabled: false, reason: "اختبار" });
   const s1 = await owner.c.rpc("ad_list", { _org: org, _f: {} }); const s2 = (await owner.c.rpc("ad_me", { _org: org })).data as any;
   await admin.from("org_sections").delete().eq("org_id", org);
   const s3 = await owner.c.rpc("ad_list", { _org: org, _f: {} });

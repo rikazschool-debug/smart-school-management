@@ -17,7 +17,7 @@ export const MASKED = "محجوب — يحتاج صلاحية البيانات �
 const GENDER: Record<string, string> = { male: "ذكر", female: "أنثى" };
 const STATUS: Record<string, string> = { active: "على رأس العمل", suspended: "موقوف مؤقتًا", ended: "انتهت الخدمة" };
 
-/** field order inside each section (keys from HR_FIELDS; a few computed rows use «@») */
+/** field order inside each section (keys from HR_FIELDS; a few computed rows use «@��) */
 const ORDER: Record<string, string[]> = {
   personal: ["full_name", "display_name", "name_en", "gender", "birth_date", "nationality", "marital_status", "religion", "address"],
   docs: ["id_type", "national_id", "id_version", "iqama_profession", "id_expiry", "passport_no", "passport_issue", "passport_expiry", "passport_place", "sponsor_name", "sponsor_no", "has_licence", "licence_type", "licence_expiry"],
@@ -42,7 +42,7 @@ export function buildSheet(it: SheetItem, roleLabel: (r: string) => string = (r)
     if (k === "iqama_profession" && (!p["sensitive"] || !hasIqamaProfession(p["id_type"]))) return null;
     if (k === "@schools") return { label: "الفرع", value: asg.map((a) => a.school).join("، ") };
     if (k === "@manager") return { label: "المسؤول المباشر", value: str(p["manager"]) ? `${str(p["manager"])}${str(p["manager_no"]) ? ` (${str(p["manager_no"])})` : ""}` : p["manager_kind"] === "owner" ? "مدير النظام" : "الموارد البشرية (افتراضي)" };
-    if (k === "@status") return { label: "ال��الة", value: STATUS[str(e["status"])] ?? str(e["status"]) };
+    if (k === "@status") return { label: "الحالة", value: STATUS[str(e["status"])] ?? str(e["status"]) };
     if (k === "@end_date") return e["status"] === "ended" ? { label: "تاريخ انتهاء الخدمة", value: str(e["end_date"]), ltr: true } : null;
     const f = field(k); if (!f) return null;
     const src = f.where === "base" ? e : p;

@@ -74,7 +74,7 @@ async function main() {
   check("send without factual notes refused", !!(await t1.c.rpc("edu_save", { _school: S, _id: id, _rev: r.rev, _p: R({ status: "sent", plan: { observed_on: today } }) })).error);
   check("future observation date refused", !!(await t1.c.rpc("edu_save", { _school: S, _id: id, _rev: r.rev, _p: R({ status: "sent", description: "تأخر عن الحصة الأولى أربع مرات", plan: { observed_on: "2099-01-01" } }) })).error);
   check("teacher cannot set a triage status", !!(await t1.c.rpc("edu_save", { _school: S, _id: id, _rev: r.rev, _p: R({ status: "accepted", description: "تأخر عن الحصة الأولى أربع مرات", plan: { observed_on: today } }) })).error);
-  const sent = await t1.c.rpc("edu_save", { _school: S, _id: id, _rev: r.rev, _p: R({ status: "sent", description: "تأخر عن الحصة الأولى أربع مرات خلال أسبوعين", plan: { observed_on: today, context: "class", frequency: "repeated", prior_support: "حديث فردي" } }) });
+  const sent = await t1.c.rpc("edu_save", { _school: S, _id: id, _rev: r.rev, _p: R({ status: "sent", description: "تأخر ��ن الحصة الأولى أربع مرات خلال أسبوعين", plan: { observed_on: today, context: "class", frequency: "repeated", prior_support: "حديث فردي" } }) });
   check("complete referral is sent", !sent.error, sent.error);
   r = must(await t1.c.rpc("edu_detail", { _id: id }), "d2") as any;
   check("teacher cannot edit after sending", !!(await t1.c.rpc("edu_save", { _school: S, _id: id, _rev: r.rev, _p: R({ status: "sent", description: "تعديل بعد الإرسال للطالب", plan: { observed_on: today } }) })).error);

@@ -399,7 +399,7 @@ begin
     perform _hr_log(_org,'contract_template',t.id,'create',null,jsonb_build_object('version',1),null);
   else
     select * into t from hr_contract_templates where id=_id and org_id=_org for update;
-    if not found then raise exception 'غير مو��ود'; end if;
+    if not found then raise exception 'غير موجود'; end if;
     update hr_contract_templates set name=btrim(_name), body=_body, is_active=coalesce(_active,true),
       version=version + case when body is distinct from _body then 1 else 0 end where id=t.id returning * into t;
     perform _hr_log(_org,'contract_template',t.id,'update',null,jsonb_build_object('version',t.version),null);
