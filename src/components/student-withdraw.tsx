@@ -14,7 +14,7 @@ import { useT, t, localeOf } from "@/i18n";
 import { tw } from "@/i18n/ws28";
 import { lo } from "@/i18n/ws28";
 
-const QS = [["has_file", "هل يوجد ملف الطا��ب؟"], ["noor", "هل الطالب محجوب في نظام نور؟"], ["promissory", "هل عليه سند لأمر؟"], ["legal", "هل تم الرفع قضائيًا؟"]] as const;
+const QS = [["has_file", "هل يوجد ملف الطالب؟"], ["noor", "هل الطالب محجوب في نظام نور؟"], ["promissory", "هل عليه سند لأمر؟"], ["legal", "هل تم الرفع قضائيًا؟"]] as const;
 type Q = (typeof QS)[number][0];
 const yn = (v: unknown) => (v ? t("w28.344") : t("w28.345"));
 

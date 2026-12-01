@@ -283,7 +283,7 @@ declare nid uuid; s date := nullif(_p->>'start_date','')::date; e date := nullif
 begin
   if not _hr_in_org(_org,'manage') then raise exception 'إدارة الوثائق تحتاج صلاحية على مستوى المؤسسة'; end if;
   if not exists(select 1 from hr_in_companies where id=c and org_id=_org) then raise exception 'اختر شركة التأمين'; end if;
-  if length(btrim(coalesce(_p->>'policy_no',''))) < 1 then raise exception 'اكتب رق�� الوثيقة'; end if;
+  if length(btrim(coalesce(_p->>'policy_no',''))) < 1 then raise exception 'اكتب رقم الوثيقة'; end if;
   if s is null or e is null or e <= s then raise exception 'تاريخ الانتهاء بعد تاريخ السريان'; end if;
   if _id is null then
     insert into hr_in_policies(org_id,company_id,policy_no,start_date,end_date,alert_days,notes,renewal_of,created_by)

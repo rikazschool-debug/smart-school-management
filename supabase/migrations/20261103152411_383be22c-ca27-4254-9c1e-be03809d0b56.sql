@@ -307,7 +307,7 @@ begin
       end if;
     else
       update pc_requests set status='done', done_by=auth.uid(), done_at=now(), rev=rev+1, updated_at=now() where id=e.purchase_request_id and status='approved';
-      if not found and e.corrects_id is null and (select purchase_request_above from pc_settings where org_id=e.org_id) < e.total then raise exception 'طلب الشراء المسبق لم يعد معتمدًا'; end if;
+      if not found and e.corrects_id is null and (select purchase_request_above from pc_settings where org_id=e.org_id) < e.total then raise exception 'طلب ��لشراء المسبق لم يعد معتمدًا'; end if;
     end if;
   end if;
   if e.custody_id is not null then perform _pc_low_check(e.custody_id); end if;

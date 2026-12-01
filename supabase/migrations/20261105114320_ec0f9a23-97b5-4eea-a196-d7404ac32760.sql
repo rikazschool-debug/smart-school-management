@@ -248,7 +248,7 @@ declare c hr_rc_candidates; v hr_rc_vacancies; nid uuid; ver int; t jsonb; b num
 begin
   select * into c from hr_rc_candidates where id=_cand for update; select * into v from hr_rc_vacancies where id=c.vacancy_id;
   if c.id is null or not _hr_rc_ok(v.school_id,'manage') then raise exception 'غير مصرح'; end if;
-  if c.rev <> _rev then raise exception 'تغير السجل؛ حدّث الصفحة'; end if;
+  if c.rev <> _rev then raise exception 'تغير ا��سجل؛ حدّث الصفحة'; end if;
   if c.stage not in ('interview','offer') then raise exception 'يُعدّ العرض بعد المقابلة'; end if;
   if not exists(select 1 from hr_rc_interviews where candidate_id=_cand and result='pass') then raise exception 'لا توجد مقابلة ناجحة لهذا المرشح'; end if;
   if v.status <> 'open' then raise exception 'الشاغر غير مفتوح'; end if;

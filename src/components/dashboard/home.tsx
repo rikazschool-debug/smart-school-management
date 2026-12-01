@@ -293,7 +293,7 @@ function GuardianHome() { const t = useT();
       return { per, absent: per.reduce((s, x) => s + x.absent, 0) };
     },
   });
-  // Same source and year as the family accounts below, so the box always equals their «إجمالي المطلوب سداده��.
+  // Same source and year as the family accounts below, so the box always equals their «إجمالي المطلوب سداده».
   const fam = useFamilyFinance(null);
   const due = familyDue(fam.data);
   if (kids.isLoading) return <LoadingState />;

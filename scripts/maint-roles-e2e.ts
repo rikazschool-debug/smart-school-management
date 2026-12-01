@@ -44,7 +44,7 @@ try {
   const r1 = await as(m, "مسؤول صيانة مدارس", [A]);
   check("3 school maintenance officer executes in branch A only, not B, not buses, not follow", !r1.error && (await can(m.c, A, "maint_school", "execute"))
     && !(await can(m.c, B, "maint_school", "execute")) && !(await can(m.c, A, "maint_bus", "execute")) && !(await can(m.c, A, "maint_school", "follow")), r1.error);
-  await as(f, "مسؤول متابعة صيانة الباصات", [A]);
+  await as(f, "مسؤول متابعة صيا��ة الباصات", [A]);
   check("4 bus follow-up: follows buses only, not schools; does not execute", (await can(f.c, A, "maint_bus", "follow")) && !(await can(f.c, A, "maint_school", "follow")) && !(await can(f.c, A, "maint_bus", "execute")));
   await as(f, "مسؤول متابعة الصيانة", [A]);
   check("5 combined follow-up role covers both", (await can(f.c, A, "maint_bus", "follow")) && (await can(f.c, A, "maint_school", "follow")));

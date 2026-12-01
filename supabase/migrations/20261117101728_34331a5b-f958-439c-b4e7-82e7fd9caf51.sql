@@ -5,7 +5,7 @@ begin
   if jsonb_typeof(_spec->'sections') is distinct from 'array' or jsonb_array_length(_spec->'sections')=0 then raise exception 'النموذج يحتاج قسمًا واحدًا على الأقل'; end if;
   if exists(select 1 from jsonb_array_elements(_spec->'sections') s where coalesce(btrim(s->>'title'),'')='') then raise exception 'كل قسم يحتاج عنوانًا'; end if;
   if exists(select 1 from jsonb_array_elements(_spec->'sections') s where jsonb_typeof(s->'fields') is distinct from 'array' or jsonb_array_length(s->'fields')=0) then raise exception 'كل قسم يحتاج حقلًا واحدًا على الأقل'; end if;
-  if _spec::text ~* '"(weight|weights|score|scores|points|total_score)"\s*:' then raise exception 'لا أوزان ولا درجات إجمالية في النماذج'; end if;
+  if _spec::text ~* '"(weight|weights|score|scores|points|total_score)"\s*:' then raise exception 'لا أوزان ولا درجات إجمالية ف�� النماذج'; end if;
   if _spec ? 'steps' and jsonb_typeof(_spec->'steps')<>'boolean' then raise exception 'إعداد الخطوات غير صالح'; end if;
   if _spec ? 'print' and jsonb_typeof(_spec->'print')<>'object' then raise exception 'إعدادات الطباعة غير صالحة'; end if;
   for f in select x from jsonb_array_elements(_spec->'sections') s, jsonb_array_elements(s->'fields') x loop
@@ -125,7 +125,7 @@ begin
      {"key":"sup_notes","label":"ملاحظات داخلية للمشرف","type":"textarea","private":true,"help":"لا تظهر في نسخة المعلم ولا في طباعته."}]}]}$j$::jsonb;
   src := jsonb_build_object('type','internal','note','نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة دون ادعاء اعتماد رسمي أو توافق كامل.',
     'refs', jsonb_build_array(src_moe || jsonb_build_object('use','توجيه الزيارة نحو الدعم والتمكين ضمن مجال «التدريس»','limits','لم تُنسخ أدوات الوثيقة؛ بنود الملاحظة وسلّمها صياغة داخلية.'),
-      src_etec || jsonb_build_object('use','اتجاه الممارسات الصفية الملاحظة في مجال «التعليم والتعلم»','limits','اس��رش��دي؛ ليس أداة التقويم الخارجي ولا مؤشراتها.')));
+      src_etec || jsonb_build_object('use','اتجاه الممارسات الصفية الملاحظة في مجال «التعليم والتعلم»','limits','استرشادي؛ ليس أداة التقويم الخارجي ولا مؤشراتها.')));
   select * into v1 from sv_forms where org_id is null and key='support_visit' and version=1;
   insert into sv_forms(org_id, school_id, key, version, title, purpose, kind, source, spec, roles, acceptance, outputs, status, based_on, created_by, updated_by, published_at)
   values (null, null, 'support_visit', 2, 'زيارة الدعم الصفي', 'توثيق زيارة دعم مهني لمحور متفق عليه: سياقها، والممارسات الملاحظة بشواهدها، ونقاط القوة وفرص التحسين، والتوصيات ومتابعتها. ليست تقييمًا وظيفيًا.',

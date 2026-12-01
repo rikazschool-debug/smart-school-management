@@ -431,7 +431,7 @@ begin
     if a.status <> 'approved' or a.payment_status <> 'pending_link' then raise exception 'السلفة ليست بانتظار تأكيد الصرف'; end if;
     if not _hr_py_ok(a.org_id,'pay') then raise exception 'غير مصرح بتأكيد الصرف'; end if;
     select finance_link into lk from hr_pay_settings where org_id=a.org_id;
-    if lk is null then raise exception 'بانتظار إعداد الربط المالي: لا يُؤك�� الصرف قبل أن يسجل المالك الربط المعتمد'; end if;
+    if lk is null then raise exception 'بانتظار إعداد الربط المالي: لا يُؤكد الصرف قبل أن يسجل المالك الربط المعتمد'; end if;
     if length(btrim(coalesce(_ref,''))) < 2 then raise exception 'اكتب مرجع الصرف'; end if;
     update hr_advances set payment_status='paid', payment_ref=btrim(_ref), paid_by=auth.uid(), paid_at=now(), rev=rev+1 where id=_id;
     perform _hr_log(a.org_id,'advance',_id,'pay',null,jsonb_build_object('ref',btrim(_ref)),null);
@@ -536,7 +536,7 @@ begin
   update hr_pay_runs set totals=jsonb_build_object('employees',n_inc,'gross',tg,'deductions',td,'net',tn,'currencies',to_jsonb(curs),
       'blocked',(select count(*) from hr_pay_lines where run_id=_run and status='included' and jsonb_array_length(blockers)>0),
       'excluded',(select count(*) from hr_pay_lines where run_id=_run and status='excluded')),
-    notes=jsonb_build_array('التأمينات الاجتماعية ومكافأة نهاية الخدمة والعمل الإضافي لا تُحتسب حتى تُعتمد سياساتها','بنود العقد السنوية ولمرة واحدة تُضاف بقرار','التقريب لأقرب هللة (منزلتان عشريتان)'),
+    notes=jsonb_build_array('التأمينات الاجتماعية ومكافأة نهاية الخدمة والعمل الإضافي لا تُحتسب حتى تُعتمد سياساتها','بنود العقد السنوية ولمرة واحدة تُضاف بقرار','التقريب لأقرب هللة (منزلتا�� عشريتان)'),
     prepared_by=auth.uid(), prepared_at=now() where id=_run;
 end $$;
 

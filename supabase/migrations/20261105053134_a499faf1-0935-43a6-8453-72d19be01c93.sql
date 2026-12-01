@@ -311,7 +311,7 @@ begin
     perform _hr_log(_org,'leave_type',t.id,'create',null,jsonb_build_object('name',nm),null);
   else
     select * into t from hr_leave_types where id=_id and org_id=_org for update;
-    if not found then raise exception 'غير موجود'; end if;
+    if not found then raise exception '��ير موجود'; end if;
     update hr_leave_types set name=nm, is_active=coalesce(_active,true), updated_by=auth.uid() where id=_id;
     perform _hr_log(_org,'leave_type',_id,'update',jsonb_build_object('name',t.name,'is_active',t.is_active),jsonb_build_object('name',nm,'is_active',coalesce(_active,true)),null);
   end if;
