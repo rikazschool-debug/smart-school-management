@@ -187,7 +187,7 @@
 - scripts/automation-sources39-e2e.ts: every tested ds.* source through save→simulate→approve→activate→real engine (each + batch; 470 checks). scripts/automation-recovery-g-e2e.ts: resume after an interrupted run + emergency stop mid-run (9 checks). scripts/automation-load-g-e2e.ts [1000,10000,50000]: real grouped execution at scale.
 - scripts/au-acceptance-journey.py (ONLY=<tag> for one scenario) and scripts/au-perm-journey.py: UI acceptance scenarios 1–9 on au-d-browser-fixture (which also makes a second isolated group); always run teardown after.
 - scripts/au-stability-journey.py: UI acceptance scenario 10 (emergency stop with reason → overview stopped → audit → resume → engine running) on au-d-browser-fixture; scripts/au-sanad-draft-journey.py also edits, simulates, has Sanad explain/analyse, and checks the duplicate warning on a repeat request.
-- scripts/school-years-e2e.ts: group years per school (preparing→current→closed, owner-only approval, isolation, audit) + school/branch kind (12 checks).
+- scripts/school-years-e2e.ts: group years per school (preparing→current���closed, owner-only approval, isolation, audit) + school/branch kind (12 checks).
 - scripts/withdraw-e2e.ts: student withdrawal (rights, dates, answers, enrollment end, record, no double approval, audit; 9 checks).
 - scripts/promo-e2e.ts: promotion batch (preview, grade/capacity, last grade, withdrawn re-check, no duplicate, same record + guardian links; 12 checks).
 - scripts/offered-grades-e2e.ts: per-year offered grades (owner-only, sections refused, promotion preview, audit; 8 checks).

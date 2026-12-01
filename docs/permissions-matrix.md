@@ -398,7 +398,7 @@ Pending-branch applications: owner or settings at org scope only. Platform can p
 
 | hr_assets | view / manage / export | owner + granted (branch/org) | employee sees and acknowledges own items only; loss/damage has no automatic money effect |
 | School site for mobile punch | location, radius, accuracy limit | owner + hr_attendance `settings` | |
-| Principal and HR | — | no default access since 2026-11-05 | own file via «ملفي ال��ظي��ي»; HR screens only by explicit grant |
+| Principal and HR | — | no default access since 2026-11-05 | own file via «ملفي الوظيفي»; HR screens only by explicit grant |
 
 | Personal HR file access (self_access) | HR with hr_employees.edit in scope (or owner) links + activates/suspends; the employee/principal cannot change own access; linked-but-inactive sees nothing of own file |
 | HR address (full) | hr_employees.sensitive (+ edit to change); view = city only; employee reads own |
@@ -532,7 +532,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 | ولي الأمر / الطالب | عرض بياناته (أو بيانات أبنائه المرتبطين) فقط؛ لا تعديل للسجلات المعروضة؛ إجراءاته الخاصة تحفظ ردًا/طلبًا مستقلًا |
 | مدير المدرسة | دليل «الكادر التعليمي والإداري» من الموارد البشرية للاطلاع فقط (بلا رواتب/هوية/مستندات/بنك) |
 | الوكيل والأدوار المشابهة | «الكادر التعليمي» و«الطلاب» و«أولياء الأمور» وفق الصلاحيات الحالية؛ لا وصول للدليل الموحّد |
-| مدير المدرسة (افتراضي) | الكادر التعليمي والإداري + أولياء الأمور والطلاب: عرض وتصدير فقط؛ التعديل بمنح من المالك |
+| مدير المدرسة (افتراضي) | الكادر التعليمي والإداري + أولياء ال��مور والطلاب: عرض وتصدير فقط؛ التعديل بمنح من المالك |
 
 ## Nov 10 2026 — التقويم الموحّد داخل الفعاليات
 - أُزيل «تقويمي» من القوائم؛ /app/admin/calendar يحوّل إلى «الفعاليات ← الملخص والتقويم». يجمع التقويم الفعاليات (حسب صلاحيات evt_*) مع تكليفات/قرارات/مناوبات/اجتماعات المستخدم نفسه (adm_calendar)، دون تكرار. الكادر بلا صلاحيات فعاليات يرى تبويب الملخص بعناصره الشخصية فقط؛ ولي الأمر والطالب دون تغيير. تحقق المتصفح: معلم، ممرض، مدير، ولي أمر.

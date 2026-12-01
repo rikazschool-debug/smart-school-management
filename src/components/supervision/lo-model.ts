@@ -1,6 +1,6 @@
 import { tr } from "@/i18n";
 import { lz } from "@/i18n/lazy";
-// Stage 5 «ن��ات�� التعلم» — client model. The server (sv5_*) decides scope, checks every row and computes all numbers;
+// Stage 5 «نواتج التعلم» — client model. The server (sv5_*) decides scope, checks every row and computes all numbers;
 // this file only maps spreadsheet columns, labels values and keeps «لا توجد بيانات» / «صفر» / «لم يُقس» distinct.
 export type LoView = "measures" | "compare" | "mastery" | "actions";
 export const LO_VIEWS: Record<LoView, string> = lz(() => ({ measures: tr("ws19.lo_model.1"), compare: tr("ws19.lo_model.2"), mastery: tr("ws19.lo_model.3"), actions: tr("ws19.lo_model.4") }));

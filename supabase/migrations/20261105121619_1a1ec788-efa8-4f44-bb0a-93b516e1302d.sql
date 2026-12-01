@@ -75,7 +75,7 @@ begin
   if not found then raise exception 'لم يُضبط موقع المدرسة بعد؛ تواصل مع الموارد البشرية'; end if;
   if _lat is null or _lng is null or _accuracy is null or _read_at is null then raise exception 'تعذّر الحصول على موقعك؛ اسمح بالوصول للموقع وأعد المحاولة'; end if;
   if _read_at > t + interval '10 seconds' or _read_at < t - interval '60 seconds' then raise exception 'قراءة الموقع قديمة؛ أعد المحاولة'; end if;
-  if _accuracy > st.max_accuracy_m then raise exception 'دقة الموقع ضع��فة (% م، المسموح % م)؛ انتقل لمكان مفتوح وأعد المحاولة', round(_accuracy), st.max_accuracy_m; end if;
+  if _accuracy > st.max_accuracy_m then raise exception 'دقة الموقع ضعيفة (% م، المسموح % م)؛ انتقل لمكان مفتوح وأعد المحاولة', round(_accuracy), st.max_accuracy_m; end if;
   dist := _hr_geo_m(st.lat,st.lng,_lat,_lng);
   if dist > st.radius_m then raise exception 'أنت خارج نطاق المدرسة (% م، المسموح % م)', round(dist), st.radius_m; end if;
   if _hr_at_closed(_school,_hr_today()) then raise exception 'يوم الحضور مغلق'; end if;

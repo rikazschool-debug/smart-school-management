@@ -212,7 +212,7 @@ try {
   await ins("hr_assignments", { org_id: org, employee_id: E.id, school_id: S, start_date: day(-100), is_primary: true, job_title: "معلمة" });
   await ins("hr_contracts", { org_id: org, employee_id: E.id, school_id: S, contract_no: `CD-${run}`, status: "active", start_date: day(-300), end_date: day(20) });
   const T = must(await owner.c.rpc("hr_letter_template_save", { _org: org, _id: null, _p: { name: "تعريف بالعمل D", kind: "employment", body: "تشهد {{org_name}} بأن {{employee_name}} تعمل لدينا.", needs_review: true } }), "tpl") as string;
-  const HRR = await start("خطاب تج��يد العقد", "ds.hr_docs", { schedule: daily, params: { record: "contract" }, when: { var: "days_left", op: "lte", value: 30 }, steps: [
+  const HRR = await start("خطاب تجديد العقد", "ds.hr_docs", { schedule: daily, params: { record: "contract" }, when: { var: "days_left", op: "lte", value: 30 }, steps: [
     { type: "hr_letter", key: "let", template: T, purpose: "تجديد عقد {{employee_name}}" },
     { type: "wait_until", when: { var: "out_let_status", op: "neq", value: "requested" }, every_minutes: 15, max_minutes: 1440 },
     { type: "notify", title: "تمت مراجعة طلب خطاب {{employee_name}}", groups: [{ by: "role", role: "owner" }] }] });

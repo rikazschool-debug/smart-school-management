@@ -100,7 +100,7 @@ export function EmployeePrintDialog({ org, ids, onClose }: { org: string; ids: s
         {q.isLoading ? <LoadingState rows={3} /> : q.error ? <ErrorState message={arabicError(q.error)} /> : (
           <div className="space-y-2">
             <p className="text-sm">{t("hr.sheet.ready", { n: items.length })}{q.data!.refused ? <span className="ms-2 rounded bg-warning/15 px-2 py-0.5 text-xs">{t("hr.sheet.excluded", { n: q.data!.refused })}</span> : null}</p>
-            {items.length > 0 && <iframe ref={frame} title={t("hr.sheet.previewTitle")} sandbox="allow-same-origin allow-modals" srcDoc={html} className="h-[65vh] w-full rounded-lg border bg-card" />}
+            {items.length > 0 && <iframe ref={frame} title={t("hr.sheet.previewTitle")} srcDoc={html} className="h-[65vh] w-full rounded-lg border bg-card" />}
             <div className="flex gap-2">
               <Button disabled={!items.length} onClick={() => frame.current?.contentWindow?.print()}><Printer className="size-4" />{t("hr.c.print")}</Button>
               <Button variant="ghost" onClick={onClose}>{t("hr.c.close")}</Button>

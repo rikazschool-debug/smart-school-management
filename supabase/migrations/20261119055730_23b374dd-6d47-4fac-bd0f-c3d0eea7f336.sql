@@ -48,7 +48,7 @@ begin
     if nullif(btrim(coalesce(_p->>'iqama_profession','')),'') is not null and
        (case when _mode='fill' then coalesce(p.id_type,nullif(btrim(_p->>'id_type'),''))
              when _p ? 'id_type' then nullif(btrim(_p->>'id_type'),'') else p.id_type end) is distinct from 'resident' then
-      raise exception 'المهنة في الإقامة متاحة لهوية المقيم فقط';
+      raise exception 'المهنة في الإقامة ��تاحة لهوية المقيم فقط';
     end if;
   end if;
   foreach k in array prof loop
@@ -70,7 +70,7 @@ begin
       if v is null or (to_jsonb(e)->>k) is not null then continue; end if;
       if k='national_id' then
         if v !~ '^[0-9]{5,20}$' then raise exception 'رقم الهوية يقبل أرقامًا فقط (5–20 خانة)'; end if;
-        if exists(select 1 from hr_employees where org_id=_org and national_id=v and id<>e.id) then raise exception 'رقم ��لهوية مسجل لموظف آخر في المؤسسة'; end if;
+        if exists(select 1 from hr_employees where org_id=_org and national_id=v and id<>e.id) then raise exception 'رقم الهوية مسجل لموظف آخر في المؤسسة'; end if;
       end if;
       if k='gender' and v not in ('male','female') then raise exception 'الجنس غير صحيح'; end if;
       bp := bp || jsonb_build_object(k, v);

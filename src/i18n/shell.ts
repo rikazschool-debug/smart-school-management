@@ -10,7 +10,7 @@ export const shellEn: Dict = {
   "لوحة التحكم المركزية": "Central dashboard", "المجتمع المهني والمكتبة": "Professional community & library", "طلبات ولي الأمر": "Guardian requests", "المجموعات والصلاحيات": "Groups & permissions",
   "طلبات التسجيل": "Sign-up requests", "إشعارات المنصة": "Platform notices", "الاشتراكات والصلاحيات": "Subscriptions & permissions", "المدارس والفروع": "Schools & branches",
   "المستخدمون والأدوار": "Users & roles", "الهيكل الأكاديمي": "Academic structure", "الكادر التعليمي": "Teaching staff", "المقررات الدراسية وإسنادها": "Courses & assignments",
-  "الطلاب": "Students", "أولياء الأمور": "Guardians", "الوسوم": "Tags", "ضبط المحادثات": "Chat settings", "الفصول الرقمية": "Digital classrooms", "الحصص الافتراضية": "Virtual classes",
+  "ا��طلاب": "Students", "أولياء الأمور": "Guardians", "الوسوم": "Tags", "ضبط المحادثات": "Chat settings", "الفصول الرقمية": "Digital classrooms", "الحصص الافتراضية": "Virtual classes",
   "مذكرة الواجبات": "Homework", "الاختبارات": "Tests", "التوجيه الطلابي": "Student guidance", "رعاية الموهوبين": "Gifted care", "الخطط العلاجية": "Remedial plans",
   "الإشراف التربوي": "Educational supervision", "أرشيف الدرجات الفصلية": "Term grades archive", "النتائج": "Results", "الجدول المدرسي": "School timetable", "المواظبة والاستئذان": "Attendance & permissions",
   "المسح والبوابة والنداء": "Scan, gate & dismissal call", "الخروج والاستئذان": "Exit & permissions", "التكليفات": "Assignments", "المناوبات": "Duty rosters", "الاجتماعات": "Meetings",
@@ -73,7 +73,7 @@ export const shellEn: Dict = {
   "بياناتك الوظيفية وطلباتك لدى الموارد البشرية.": "Your employment data and HR requests.",
   "أدوار المستخدمين وصلاحياتهم في كل قسم.": "User roles and their permissions in each section.",
   "بوابة النقل المدرسي وصيانة المركبات.": "School transport and vehicle maintenance portal.",
-  "سجل��ت المركبات الأساسية.": "Core vehicle records.",
+  "سجلات المركبات الأساسية.": "Core vehicle records.",
   // shell
   "القائمة الرئيسية": "Main menu", "مدارس تُدار بذكاء": "Smartly managed schools", "ركاز": "Rikaz", "تم تسجيل الدخول": "Signed in", "عملي": "My work", "متعدد الأدوار": "Multiple roles",
   "وصولك موقوف حاليًا": "Your access is currently suspended", "أوقفت إدارة المؤسسة وصول حسابك. سجلك في المدرسة لم يتغير. تواصل مع الإدارة لإعادة الوصول، ثم اضغط «تحديث».": "The organization has suspended your account access. Your school record is unchanged. Contact administration to restore access, then press “Refresh”.",

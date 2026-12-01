@@ -49,7 +49,7 @@ declare m text[]:='{}'; begin
  if length(trim(r.domain))<2 then m:=array_append(m,'المجال'::text); end if;
  if length(trim(r.source))<3 then m:=array_append(m,'المصدر'::text); end if;
  if length(trim(r.usage_rights))<3 then m:=array_append(m,'حقوق الاستخدام'::text); end if;
- if not r.no_personal_data then m:=array_append(m,'تأكيد خلو المورد من ب��انات الطلاب والشواهد الشخصية'::text); end if;
+ if not r.no_personal_data then m:=array_append(m,'��أكيد خلو المورد من ب��انات الطلاب والشواهد الشخصية'::text); end if;
  return m; end $$;
 
 create or replace function private._sv5_res_json(r sv5_resources) returns jsonb language sql stable security definer set search_path=public as $$
