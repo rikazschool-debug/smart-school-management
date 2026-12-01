@@ -54,7 +54,7 @@ CREATE OR REPLACE FUNCTION private._edu_ref_keys() RETURNS text[] LANGUAGE sql I
 CREATE OR REPLACE FUNCTION private._edu_ref_check(_id uuid, _p jsonb) RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path TO 'public' AS $$
 DECLARE r edu_records; st text:=coalesce(nullif(_p->>'status',''),'draft'); pl jsonb:=coalesce(_p->'plan','{}'); k text;
 BEGIN
- IF st NOT IN ('draft','sent') THEN RAISE EXCEPTION 'تُحفظ الإحال�� مسودة أو تُرسل فقط؛ الفرز للموجّه'; END IF;
+ IF st NOT IN ('draft','sent') THEN RAISE EXCEPTION 'تُحفظ الإحالة مسودة أو تُرسل فقط؛ الفرز للموجّه'; END IF;
  FOREACH k IN ARRAY private._edu_ref_keys() LOOP pl := pl-k; END LOOP;
  IF _id IS NOT NULL THEN
   SELECT * INTO r FROM edu_records WHERE id=_id;

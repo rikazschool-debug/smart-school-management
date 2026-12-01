@@ -144,7 +144,7 @@ try {
   check("17 tracking link lists the applicant's own file", tf.length === 1 && tf[0].id === s1.id);
   check("18 wrong tracking code lists nothing", ((await admin.rpc("_evt_public_app_files", { _code: "0".repeat(48) })).data as any[]).length === 0);
 
-  // ---------- info request �� upload via tracking → decision ----------
+  // ---------- info request → upload via tracking → decision ----------
   const info = await R(p1, "evt_app_act", { _id: A1.id, _rev: A1.rev, _action: "info", _message: "أرفق صفحة الهوية الخلفية" });
   check("19 info requested", !info.e, info.e);
   const s2 = await slot("_evt_public_file_track", { _code: ok1.track, _ip: "ip-c", _field: "idcopy", _name: "خلفية.pdf", _mime: "application/pdf", _size: 2000 });

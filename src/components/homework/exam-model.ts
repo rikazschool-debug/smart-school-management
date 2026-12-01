@@ -53,7 +53,7 @@ export function bubblePoint(corners: Point[], i: number, j: number): Point {
   return { x: tl.x*(1-u)*(1-v)+trc.x*u*(1-v)+bl.x*(1-u)*v+br.x*u*v, y: tl.y*(1-u)*(1-v)+trc.y*u*(1-v)+bl.y*(1-u)*v+br.y*u*v };
 }
 export type SheetAdjust = { auto: boolean; brightness: number; contrast: number };
-/** In-place clean-up of a photographed sheet: grayscale, optional auto-levels (0.2nd–98th percentile; ink covers little of a sheet), then brightness (-100..100) and contrast (-100..100). */
+/** In-place clean-up of a photographed sheet: grayscale, optional auto-levels (0.2nd���98th percentile; ink covers little of a sheet), then brightness (-100..100) and contrast (-100..100). */
 export function enhanceSheet(image: ImageData, a: SheetAdjust): ImageData {
   const d = image.data, n = d.length / 4, gray = new Uint8ClampedArray(n);
   for (let i = 0; i < n; i++) gray[i] = 0.299 * (d[i*4] ?? 0) + 0.587 * (d[i*4+1] ?? 0) + 0.114 * (d[i*4+2] ?? 0);

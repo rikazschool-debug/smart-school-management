@@ -41,7 +41,7 @@ async def main():
         p = await login(br, "pr")
         await p.goto(B + "/app/evaluation?tab=guardians"); await p.wait_for_timeout(3000)
         await p.screenshot(path=SH + "3_principal_guardians.png")
-        row = p.get_by_role("row").filter(has_text="معلم ال��جربة")
+        row = p.get_by_role("row").filter(has_text="معلم التجربة")
         txt = await row.inner_text() if await row.count() else ""
         check("8 principal: one current rating after edit (no inflation), avg 3.67", "\t1\t1\t1\t" in txt and "3.67" in txt, txt)
         await row.get_by_role("button", name="ملف التقييم").click(); await p.wait_for_timeout(2000)

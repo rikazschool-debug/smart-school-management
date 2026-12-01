@@ -25,7 +25,7 @@
 
 كل المسارات التالية على **أصل التطبيق** `https://app.kalmalki.com`:
 
-| المسار | طلب POST | النتيجة عند الن��اح |
+| المسار | طلب POST | النتيجة عند النجاح |
 |---|---|---|
 | `/api/public/auth/request-code` | `nid`, `portal` | `challenge`, `masked` فقط |
 | `/api/public/auth/verify-code` | `challenge`, `code`, `portal` | `token` لمرة واحدة |

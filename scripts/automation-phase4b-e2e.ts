@@ -170,7 +170,7 @@ try {
     await mk("general", "فعالية بعيدة", pr.id).then(async (it) => admin.from("evt_sessions").update({ starts_at: new Date(Date.now() + 20 * 864e5).toISOString() }).eq("item_id", it.id));
     await ins("evt_items", { org_id: org, school_id: S, kind: "course", title: "تسجيل مفتوح", created_by: sa.id, status: "published", reg_opens: ago(1), reg_closes: new Date(Date.now() + 5 * 864e5).toISOString() });
     const ids: string[] = [];
-    for (const [ev, rc, t] of [["evt.item.upcoming", "organizer", "قرب فعالية"], ["evt.trip.upcoming", "organizer", "قرب رحلة"], ["evt.course.upcoming", "organizer", "قرب دورة"], ["evt.registration.opened", "organizer", "فُتح التسجيل"]] as const) {
+    for (const [ev, rc, t] of [["evt.item.upcoming", "organizer", "قرب فعالية"], ["evt.trip.upcoming", "organizer", "قرب ��حلة"], ["evt.course.upcoming", "organizer", "قرب دورة"], ["evt.registration.opened", "organizer", "فُتح التسجيل"]] as const) {
       const id = await rule(t, ev, cond([rc], t, ev === "evt.registration.opened" ? {} : { when: { var: "days_left", op: "lte", value: 3 } })); await go(id); ids.push(id); }
     await tick(); await tick();
     if (check("event upcoming (≤3 days): organizer once; far event skipped by condition", once(await notes(pr.id, "قرب فعالية")), [await notes(pr.id, "قرب فعالية"), await skips(ids[0]!)])) passedEvents.push("evt.item.upcoming");

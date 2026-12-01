@@ -140,7 +140,7 @@ end $$;
 
 create or replace function public.gb_set_note(_gb uuid, _student uuid, _note text) returns void language plpgsql security definer set search_path=public as $$
 begin
-  if not public._gb_can_enter_student(_gb, _student) then raise exception 'الملاحظة متاحة لمعلم المقرر أثناء الرصد ��قط'; end if;
+  if not public._gb_can_enter_student(_gb, _student) then raise exception 'الملاحظة متاحة لمعلم المقرر أثناء الرصد فقط'; end if;
   if not exists(select 1 from public._gb_roster(_gb) x where x.student_id=_student and x.active) then raise exception 'الطالب ليس ضمن طلاب المقرر'; end if;
   if length(coalesce(_note,'')) > 500 then raise exception 'الملاحظة أطول من 500 حرف'; end if;
   if coalesce(trim(_note),'')='' then delete from gradebook_notes where gradebook_id=_gb and student_id=_student;
@@ -320,7 +320,7 @@ begin
       tot, (select total from grade_plans where id=g.plan_id), tot is not null, _note,
       (select n2.note from gradebook_notes n2 where n2.gradebook_id=_gb and n2.student_id=r.student_id));
     n := n + 1;
-    perform public._notify(u, g.school_id, 'grades', case when v > 1 then 'تحديث نتيجة ' else 'نُشرت نتيجة ' end || subj, per, '/app/results', 'gr-' || _gb || '-' || r.student_id || '-' || v)
+    perform public._notify(u, g.school_id, 'grades', case when v > 1 then 'ت��ديث نتيجة ' else 'نُشرت نتيجة ' end || subj, per, '/app/results', 'gr-' || _gb || '-' || r.student_id || '-' || v)
       from (select s.user_id u from students s where s.id=r.student_id and s.user_id is not null union select gd.user_id from student_guardians sg join guardians gd on gd.id=sg.guardian_id where sg.student_id=r.student_id and sg.verified and sg.can_follow and gd.user_id is not null) q;
   end loop;
   return n;
