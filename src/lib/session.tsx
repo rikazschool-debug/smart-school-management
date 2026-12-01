@@ -1,3 +1,4 @@
+import type React from "react";
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { User } from "@supabase/supabase-js";
@@ -24,7 +25,9 @@ type SessionValue = {
   loading: boolean;
 };
 
-const Ctx = createContext<SessionValue | null>(null);
+// Keep one context across hot reloads so an edited session module never orphans the live provider.
+const g = globalThis as { __rikazSessionCtx?: React.Context<SessionValue | null> };
+const Ctx = (g.__rikazSessionCtx ??= createContext<SessionValue | null>(null));
 const STORAGE = "rikaz.activeContext";
 
 async function loadContexts(): Promise<AppContext[]> {
