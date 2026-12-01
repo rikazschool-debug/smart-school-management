@@ -43,7 +43,7 @@ begin
   if vals->>'postal_code' is not null and vals->>'postal_code' !~ '^[0-9]{5}$' then raise exception 'الرمز البريدي 5 أرقام'; end if;
   if vals->>'city' is null and (vals->>'district' is not null or vals->>'street' is not null or vals->>'building' is not null) then raise exception 'المدينة مطلوبة'; end if;
   select * into old from hr_employee_addresses where employee_id=_emp for update;
-  if old.employee_id is not null and nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر سبب تعديل ا��عن��ان'; end if;
+  if old.employee_id is not null and nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر سبب تعديل العنوان'; end if;
   foreach k in array array['city','district','street','building','postal_code','details'] loop
     if (to_jsonb(old)->>k) is distinct from (vals->>k) then changed := changed || k; end if;
   end loop;
@@ -112,7 +112,7 @@ begin
   elsif k = 'mission' then
     if tf is null or tt is null or nullif(_p->>'date_to','') is null then raise exception 'حدد تاريخ ووقت البداية والنهاية'; end if;
     if dt + tt <= df + tf then raise exception 'نهاية المأمورية يجب أن تكون بعد بدايتها'; end if;
-    if dt - df > 30 then raise exception 'المأمورية أطول من 31 يومًا؛ استخدم قرارًا إداريًا'; end if;
+    if dt - df > 30 then raise exception 'المأمورية أطول من 31 يومًا؛ استخدم قرارًا ��دا��يًا'; end if;
   else
     tf := null; tt := null;
     if dt < df then raise exception 'تاريخ النهاية قبل البداية'; end if;
@@ -447,7 +447,7 @@ begin
       into rows, tot from hr_perm_requests r join hr_employees e on e.id=r.employee_id
       where r.org_id=_org and _hr_lv_ok(e.id,'view') and (sch is null or _hr_emp_school(e.id)=sch) and (st is null or r.status=st)
         and (fr is null or r.date_to >= fr) and (t is null or r.date_from <= t);
-    note := 'الاستئذان لا يغيّر الراتب ولا رصيد الإجازات دون سياسة معتمدة. الخروج المبكر والغياب بلا دقائق محسوبة لعدم ربطهما بوردية.';
+    note := 'الاستئذان لا يغيّر الراتب ولا رصيد الإجازات دون سياسة معتمدة. الخروج المبكر والغياب بلا دقائق محسوبة ل��دم ربطهما بوردية.';
   when 'R28' then
     cols := '["الموظف","المبلغ","الأقساط","قيمة القسط","الحالة","الصرف","المسدد","المتبقي"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.full_name,a.amount,a.installments,a.installment_amount,a.status,coalesce(a.payment_status,'—'),x.paid,x.left_) order by a.requested_at desc),'[]'),

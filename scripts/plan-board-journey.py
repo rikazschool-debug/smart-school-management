@@ -23,7 +23,7 @@ async def main():
         await o.get_by_label("المقرر", exact=True).select_option(index=1); await o.locator("table tbody tr").first.wait_for(timeout=20000); check("course filter keeps the course's plans", await o.locator("table tbody tr").count() > 0)
         async with o.expect_download(timeout=30000) as dl: await o.get_by_role("button", name="Excel").first.click()
         check("dashboard Excel export downloads", (await dl.value).suggested_filename.endswith(".xlsx"))
-        await o.get_by_text("خطة المرحلة 2").first.click(); d = o.get_by_role("dialog"); await d.get_by_role("button", name="تق��ير PDF").wait_for(timeout=20000)
+        await o.get_by_text("خطة المرحلة 2").first.click(); d = o.get_by_role("dialog"); await d.get_by_role("button", name="تقرير PDF").wait_for(timeout=20000)
         async with o.expect_download(timeout=40000) as dl: await d.get_by_role("button", name="تقرير PDF").click()
         check("single-plan PDF report downloads", (await dl.value).suggested_filename.endswith(".pdf"))
         async with o.expect_download(timeout=40000) as dl: await d.get_by_role("button", name="ورقة متابعة").click()

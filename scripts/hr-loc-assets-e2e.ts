@@ -99,7 +99,7 @@ try {
   const lst = (await mgr.c.rpc("hr_asset_list", { _org: org })).data as any[]; check("asset available again with 2-entry history", lst[0].status === "available" && lst[0].history.length === 2 && lst[0].open === null, lst[0]);
   const C3 = (await mgr.c.rpc("hr_asset_hand", { _asset: AS, _emp: E1, _condition: "خدش بسيط" })).data;
   const lost = await mgr.c.rpc("hr_asset_close", { _custody: C3, _outcome: "lost", _condition: null, _note: "فُقد في رحلة" }); check("loss documented", !lost.error, lost.error);
-  const st = (await mgr.c.rpc("hr_asset_list", { _org: org })).data as any[]; check("lost asset cannot be handed", st[0].status === "lost" && has(await mgr.c.rpc("hr_asset_hand", { _asset: AS, _emp: E2, _condition: "x" }), "غير متاح"), st[0].status);
+  const st = (await mgr.c.rpc("hr_asset_list", { _org: org })).data as any[]; check("lost asset cannot be handed", st[0].status === "lost" && has(await mgr.c.rpc("hr_asset_hand", { _asset: AS, _emp: E2, _condition: "x" }), "غير ��تا��"), st[0].status);
   const money = (await admin.from("hr_decisions").select("id").eq("org_id", org)).data!; check("loss creates no financial decision automatically", money.length === 0, money);
   const xorg = await stranger.c.rpc("hr_asset_list", { _org: org }); check("other org sees nothing", (xorg.data as any[]).length === 0, xorg);
   const ev = (await admin.from("hr_events").select("action").eq("org_id", org).eq("entity", "asset_custody")).data!.map((x: any) => x.action);

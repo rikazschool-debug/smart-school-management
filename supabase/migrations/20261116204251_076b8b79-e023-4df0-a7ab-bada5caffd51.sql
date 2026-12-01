@@ -264,7 +264,7 @@ declare a sv_assignments; _school uuid := (_p->>'school_id')::uuid; _sup uuid :=
 begin
   if auth.uid() is null then raise exception 'غير مصرح'; end if;
   if _id is not null then
-    select * into a from sv_assignments where id=_id for update; if not found then raise exception 'الإسناد غير موجود'; end if;
+    select * into a from sv_assignments where id=_id for update; if not found then raise exception 'الإسناد ��ير موجود'; end if;
     _school := a.school_id; _sup := a.supervisor_id;
     if a.rev<>_rev then raise exception 'تغيّر هذا الإسناد من مستخدم آخر؛ أعد تحميله'; end if;
     if a.cancelled_at is not null or a.ends_at<=now() then raise exception 'الإسناد المنتهي لا يُعدَّل'; end if;

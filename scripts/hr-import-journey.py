@@ -81,7 +81,7 @@ async def main():
         check("7 save result: 3 added after a dropped request + double click", body.count("أُضيف") == 3, body)
         rows = db("")
         names = [r["full_name"] for r in rows]
-        check("8 database: each valid row saved once", sorted(names) == sorted(["سارة بنت عبدالله العتيبي", "خالد بن محمد القحطاني", "ريم الدوسري"]), names)
+        check("8 database: each valid row saved once", sorted(names) == sorted(["سارة بنت عب��الله العتيبي", "خالد بن محمد القحطاني", "ريم الدوسري"]), names)
         s = next((r for r in rows if r["employee_no"] == "E0100"), {})
         k = next((r for r in rows if r["employee_no"] == "E0101"), {})
         check("9 leading zeros kept (ID + phone), dd/mm/yyyy date parsed", s.get("national_id") == "0012300001" and s.get("phone") == "0501234567" and k.get("national_id") == "0098700002" and k.get("hire_date") == "2026-09-01", (s, k))

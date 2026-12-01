@@ -9,7 +9,7 @@ create trigger health_calendar_touch before update on public.health_calendar for
 create or replace function public.health_calendar_list(_school uuid,_year integer) returns jsonb language plpgsql stable security definer set search_path=public as $$ begin if not _health_calendar_ok(_school) then raise exception 'غير مصرح'; end if; return coalesce((select jsonb_agg(to_jsonb(h) order by starts_on,title) from health_calendar h where source_year=_year),'[]'::jsonb); end $$;
 revoke all on function public.health_calendar_list(uuid,integer) from public,anon; grant execute on function public.health_calendar_list(uuid,integer) to authenticated,service_role;
 insert into public.health_calendar(title,starts_on,ends_on,source_year,source_url,description) values
-('اليوم العالمي للسرطان','2026-02-04','2026-02-04',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','مناسبة توعوية للوقاية من السرطان والكشف ��لمبكر.'),
+('اليوم العالمي للسرطان','2026-02-04','2026-02-04',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','مناسبة توعوية للوقاية من السرطان والكشف المبكر.'),
 ('اليوم العالمي للسمع','2026-03-03','2026-03-03',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','التوعية بصحة السمع والوقاية من فقدانه.'),
 ('اليوم العالمي للسمنة','2026-03-04','2026-03-04',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','التوعية بالوقاية من السمنة والعادات الصحية.'),
 ('اليوم العالمي لمتلازمة داون','2026-03-21','2026-03-21',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','تعزيز الوعي والدعم والدمج.'),

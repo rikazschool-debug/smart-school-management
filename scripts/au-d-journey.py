@@ -30,7 +30,7 @@ async def main():
         await sign_in(p2, B, F["owner"], F["pw"], f"/app/automation?tab=designer&rule={F['rule']}"); await p2.wait_for_timeout(9000)
         await p2.screenshot(path=f"{D}/3_designer.png")
         t2 = await p2.locator("main").inner_text()
-        check("designer shows the new steps on the canvas", "طلب صيانة" in t2 and "انتظار حتى شرط" in t2 and "تقرير" in t2, t2[:500])
+        check("designer shows the new steps on the canvas", "طلب ص��انة" in t2 and "انتظار حتى شرط" in t2 and "تقرير" in t2, t2[:500])
         await p2.get_by_text("فحص طفايات الحريق").first.click(); await p2.wait_for_timeout(1500)
         t3 = await p2.locator("main").inner_text()
         check("maintenance step properties open (category, priority, assignment)", "التصنيف" in t3 and "الأولوية" in t3 and "الإسناد إلى" in t3, t3[-600:])

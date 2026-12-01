@@ -20,7 +20,7 @@ const c1 = await owner.rpc("support_new_candidates", { _school: S3, _q: null });
 const names = ((c1.data ?? []) as any[]);
 check("1 candidates: org staff with role + branch, no guardian/owner", names.some((x) => x.user_id === id.t3 && x.school_name) && !names.some((x) => x.user_id === id.g1 || x.user_id === id.owner), c1.error);
 const key = crypto.randomUUID();
-const o1 = await owner.rpc("support_open", { _school: S1, _title: "عطل الطابعة", _body: "الطابعة لا تعمل في غرفة المعلمين", _priority: "high", _assignee: id.t1, _client_key: key });
+const o1 = await owner.rpc("support_open", { _school: S1, _title: "عطل ا��طا��عة", _body: "الطابعة لا تعمل في غرفة المعلمين", _priority: "high", _assignee: id.t1, _client_key: key });
 const T = o1.data as string;
 const again = await owner.rpc("support_open", { _school: S1, _title: "عطل الطابعة", _body: "الطابعة لا تعمل في غرفة المعلمين", _priority: "high", _assignee: id.t1, _client_key: key });
 check("2 owner opens internal ticket assigned to a teacher; retry returns the same ticket", !o1.error && again.data === T, o1.error);

@@ -19,7 +19,7 @@ import { tr, useTr } from "@/i18n/ws18";
 import { lz } from "@/i18n/ws18";
 
 export const Route = createFileRoute("/_authenticated/app/hr_/housing")({
-  head: () => ({ meta: [{ title: "السكن — الموارد البشرية — ركاز" }, { name: "description", content: "العقارات والوحدات والسعة والإشغال، وتسكين الموظفين ونقلهم وإخلاؤهم بتواريخ سريان وسجل محفوظ." }, { property: "og:title", content: "السكن — ركاز" }, { property: "og:description", content: "سجل السكن والإشغال في ركاز." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "السكن — الموارد البشرية — ركاز" }, { name: "description", content: "ا��عق��رات والوحدات والسعة والإشغال، وتسكين الموظفين ونقلهم وإخلاؤهم بتواريخ سريان وسجل محفوظ." }, { property: "og:title", content: "السكن — ركاز" }, { property: "og:description", content: "سجل السكن والإشغال في ركاز." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

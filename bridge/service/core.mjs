@@ -12,7 +12,7 @@ const uuid=()=>crypto.randomUUID(),iso=n=>new Date(n).toISOString();
 export function requireValue(ok,code,status=422){if(!ok)throw new Refusal(status,code);}
 export function id(value){requireValue(typeof value==='string'&&/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(value),'invalid_id');return value;}
 function label(value,max=160){requireValue(typeof value==='string'&&value.trim().length>0&&value.length<=max&&!/[\x00-\x1f]/.test(value),'invalid_name');return value.trim();}
-function boats(name){return name.replace(/[\u0640\s]/g,'')==='مكتبا��بواخر';}
+function boats(name){return name.replace(/[\u0640\s]/g,'')==='م��تبا��بواخر';}
 function boolean(value){requireValue(typeof value==='boolean','invalid_boolean');return Number(value);}
 export function decodeAttlog(text,device,receivedAt=Date.now()){
  requireValue(device.timezone==='Asia/Riyadh','timezone_not_supported');const result=[];

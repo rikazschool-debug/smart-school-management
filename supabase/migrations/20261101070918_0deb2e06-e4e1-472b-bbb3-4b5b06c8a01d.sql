@@ -459,7 +459,7 @@ end $$;
 create or replace function public.create_homework_file(_hw uuid, _name text, _mime text, _size bigint) returns table(id uuid, storage_path text) language plpgsql security definer set search_path=public as $$
 declare h record; pol record; fid uuid := gen_random_uuid(); p text; begin
   select * into h from homework where homework.id=_hw;
-  if h is null or not is_course_teacher(h.course_id) or h.status not in ('draft','scheduled','published') then raise exception 'غير مصرح بإرفاق ملف لهذا الواجب'; end if;
+  if h is null or not is_course_teacher(h.course_id) or h.status not in ('draft','scheduled','published') then raise exception 'غير مصرح بإرفاق ملف لهذا الواج��'; end if;
   select * into pol from _file_policy(h.school_id);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
   if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;

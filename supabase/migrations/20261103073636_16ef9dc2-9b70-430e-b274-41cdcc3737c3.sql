@@ -386,4 +386,4 @@ grant execute on function public.support_create(text,uuid,text,text,text,uuid,uu
 
 insert into public.support_settings(org_id) values (null);
 insert into public.support_categories(org_id, name, sort) values (null,'مشكلة تقنية',1),(null,'الحساب والدخول',2),(null,'طلب ميزة',3),(null,'أخرى',9);
-insert into public.support_categories(org_id, name, sort) select o.id, x.n, x.s from organizations o cross join (values ('تقني',1),('أكاديمي',2),('إداري',3),('الحساب والدخول',4),('أخرى',9)) x(n,s);
+insert into public.support_categories(org_id, name, sort) select o.id, x.n, x.s from organizations o cross join (values ('تقني',1),('أكاديمي',2),('إد��ري',3),('الحساب والدخول',4),('أخرى',9)) x(n,s);
