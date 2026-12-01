@@ -316,7 +316,7 @@ declare c hr_in_classes; p hr_in_policies; e hr_employees; k text := coalesce(nu
 begin
   select * into c from hr_in_classes where id=_class; if not found then raise exception 'الفئة غير موجودة'; end if;
   select * into p from hr_in_policies where id=c.policy_id;
-  select * into e from hr_employees where id=_emp; if not found or e.org_id<>p.org_id then raise exception 'الموظف غير موجود في المؤسسة'; end if;
+  select * into e from hr_employees where id=_emp; if not found or e.org_id<>p.org_id then raise exception '��لموظف غير موجود في المؤسسة'; end if;
   sch := _hr_emp_school(e.id);
   if not (_hr_in_ok(sch,'manage') or _hr_in_org(p.org_id,'manage')) then raise exception 'غير مصرح'; end if;
   if s is null then s := greatest(p.start_date,_hr_today()); end if;

@@ -107,7 +107,7 @@ declare r fm_rooms; b fm_buildings; fl int := coalesce(nullif(_p->>'floor','')::
   if cap is not null and (cap < 0 or cap > 5000) then raise exception 'السعة غير صحيحة'; end if;
   if ar is not null and (ar <= 0 or ar > 100000) then raise exception 'المساحة غير صحيحة'; end if;
   if ru is not null and not exists(select 1 from memberships m where m.user_id=ru and m.school_id=b.school_id and m.is_active
-       and not coalesce(m.branch_suspended,false) and m.role not in ('student','guardian')) then raise exception 'المسؤول ليس من منسوبي هذا ال��رع'; end if;
+       and not coalesce(m.branch_suspended,false) and m.role not in ('student','guardian')) then raise exception 'المسؤول ليس من منسوبي هذا الفرع'; end if;
   if nullif(_p->>'id','') is null then
     if not private._fm_ok(_org, b.school_id, 'create') then raise exception 'لا تملك صلاحية الإضافة لهذا الفرع' using errcode='42501'; end if;
     insert into fm_rooms(org_id, school_id, building_id, category, name, code, floor, capacity, area, status, resp_user, resp_title, resp_phone, resp_notes, equipment, notes, created_by, updated_by)
@@ -175,7 +175,7 @@ declare org uuid; begin
   end if;
   if _purpose = 'xbranch' then
     org := coalesce(_org, school_org(_school));
-    if org is null or not _xb_ok(org, auth.uid()) then raise exception 'التواصل بين الفروع غير مفعّل لحسابك' using errcode='42501'; end if;
+    if org is null or not _xb_ok(org, auth.uid()) then raise exception 'التواصل بين الفروع غير مفع��ل لحسابك' using errcode='42501'; end if;
     return query select m.user_id, m.school_id, m.role::text from memberships m join schools s on s.id=m.school_id
       where m.is_active and not coalesce(m.branch_suspended,false) and s.org_id=org and m.role not in ('student','guardian','org_owner')
         and m.user_id <> auth.uid() and _xb_ok(org, m.user_id);

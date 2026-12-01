@@ -19,7 +19,7 @@ export function useLo<T>(key: unknown[], fn: string, args: Record<string, unknow
   return useQuery({ queryKey: ["sv5", ...key], enabled, retry: false, queryFn: async () => { const r = await db.rpc(fn, args); if (r.error) throw r.error; return r.data as T; } });
 }
 
-/** «ن��اتج التعلم» — measures from existing tests or documented files; every number comes from sv5_* on the server. */
+/** «نواتج التعلم» — measures from existing tests or documented files; every number comes from sv5_* on the server. */
 export function LearningOutcomes({ org, me, sp, go }: { org: string; me: SvMe; sp: SvSearch; go: (s: SvSearch, replace?: boolean) => void }) { const tr = useT();
   const view: LoView = sp.lo ?? "measures";
   const list = useLo<Measure[]>(["list", org], "sv5_measure_list", { _org: org });

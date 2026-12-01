@@ -4,7 +4,7 @@ export type CtKey = (typeof CT_KEYS)[number];
 
 const n = (s: string) => s.replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/\s+/g, " ").trim().toLowerCase();
 const SYN: Record<CtKey, string[]> = {
-  nid: ["رقم الهويه", "الهويه", "رقم الاقامه", "الاقامه", "رقم الهويه/الاقامه", "السجل المدني", "national id", "id number"],
+  nid: ["رقم الهو��ه", "الهويه", "رقم الاقامه", "الاقامه", "رقم الهويه/الاقامه", "السجل المدني", "national id", "id number"],
   status: ["حاله العقد", "contract status"],
   type: ["نوع العقد", "contract type"],
   year: ["العام الدراسي", "السنه الدراسيه", "academic year"],

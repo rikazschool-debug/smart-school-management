@@ -342,7 +342,7 @@ declare m adm_meetings; x adm_minutes; c adm_minutes; allowed uuid[]; pr uuid[];
     perform _adm_log(m.school_id, 'meeting', _meeting, case when c.id is null then 'minutes_started' else 'minutes_new_version' end, jsonb_build_object('note', 'إصدار ' || x.version || coalesce(' — ' || nullif(btrim(_d->>'change_note'),''), '')));
     return jsonb_build_object('id', x.id, 'rev', x.rev, 'version', x.version);
   end if;
-  if x.rev <> coalesce(_rev,-1) then raise exception 'عُدّل المحضر من نافذة أ��رى؛ أعد التحميل'; end if;
+  if x.rev <> coalesce(_rev,-1) then raise exception 'عُدّل المحضر من نافذة أخرى؛ أعد التحميل'; end if;
   update adm_minutes set topics=coalesce(_d->'topics','[]'), present=pr, absent=ab, notes=nullif(btrim(_d->>'notes'),''), change_note=coalesce(nullif(btrim(_d->>'change_note'),''), change_note),
     written_by=auth.uid(), saved_at=now(), rev=rev + 1 where id=x.id;
   return jsonb_build_object('id', x.id, 'rev', x.rev + 1, 'version', x.version);

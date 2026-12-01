@@ -11,7 +11,7 @@ $x$, '');
 
   d := pg_get_functiondef('public.pc_request_action'::regproc); o := d;
   d := replace(d, 'mid uuid; label text;', 'mid uuid; label text; xe record;');
-  d := replace(d, $x$if exists(select 1 from pc_expenses where custody_id=c.id and status in ('draft','returned','submitted','in_review')) then raise exception 'بتّ في كل فواتير كشف التسوية (اعتما�� أو رفض) قبل اعتماد التسوية'; end if;$x$,
+  d := replace(d, $x$if exists(select 1 from pc_expenses where custody_id=c.id and status in ('draft','returned','submitted','in_review')) then raise exception 'بتّ في كل فواتير كشف التسوية (اعتماد أو رفض) قبل اعتماد التسوية'; end if;$x$,
     $x$for xe in select id, rev from pc_expenses where custody_id=c.id and status in ('submitted','in_review') order by created_at loop
           perform pc_expense_action(xe.id, 'approve', xe.rev, coalesce(nullif(btrim(coalesce(_reason,'')),''), 'اعتُمدت ضمن كشف التسوية'));
         end loop;

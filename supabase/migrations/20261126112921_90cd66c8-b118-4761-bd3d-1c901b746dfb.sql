@@ -289,7 +289,7 @@ declare ev au_events; q text := nullif(btrim(coalesce(_q,'')),''); lim int := le
    return coalesce((select jsonb_agg(jsonb_build_object('v',r.code,'l',r.label) order by r.label) from au_recipients r where r.code = any(_au_rec_codes(ev))),'[]'::jsonb);
  elsif _kind='role' then
    return (select jsonb_agg(jsonb_build_object('v',t.v,'l',t.l,'linked',t.k) order by t.o) from (values
-     (1,'owner','مدير النظام',false),(2,'principal','مدير المدرسة',true),(3,'vice','وكيل المدرسة',true),(4,'accountant','المحاسب',true),(5,'hr_officer','مسؤول الموارد البشرية',true),
+     (1,'owner','مدير النظام',false),(2,'principal','مدير المدرسة',true),(3,'vice','وكيل المدرسة',true),(4,'accountant','المحاس��',true),(5,'hr_officer','مسؤول الموارد البشرية',true),
      (6,'maint_officer','مسؤول الصيانة',true),(7,'transport_officer','مسؤول النقل',true),(8,'dept_head','رئيس القسم',true),(9,'counselor','المرشد الطلابي',true),
      (10,'student_affairs','شؤون الطلاب',true),(11,'nurse','التوجيه الصحي',true),(12,'teacher','المعلم',true),(13,'supervisor','المشرف التربوي',true)) t(o,v,l,k));
  elsif _kind='title' then

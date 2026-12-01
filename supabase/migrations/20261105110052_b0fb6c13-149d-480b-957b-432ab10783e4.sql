@@ -294,7 +294,7 @@ begin
   if not _hr_mn_ok(emp,'draft') then raise exception 'غير مصرح بإعداد القرارات لهذا الموظف'; end if;
   if e.user_id = auth.uid() then raise exception 'لا يمكنك إعداد قرار مالي لنفسك'; end if;
   select * into it from hr_pay_items where id=nullif(_p->>'item_id','')::uuid and org_id=_org and is_active;
-  if it.id is null then raise exception 'اختر بندًا فعالًا من بنود الاستحقاق والاستقطاع'; end if;
+  if it.id is null then raise exception 'اختر بندًا فعالًا من بنود الاستحقاق والاست��طا��'; end if;
   am := round(nullif(_p->>'amount','')::numeric, 2);
   if am is null or am <= 0 then raise exception 'المبلغ يجب أن يكون أكبر من صفر'; end if;
   if md not in ('once','monthly') then raise exception 'حدد التكرار'; end if;
@@ -313,7 +313,7 @@ create or replace function public.hr_decision_act(_id uuid, _rev int, _action te
 declare d hr_decisions; e hr_employees;
 begin
   select * into d from hr_decisions where id=_id for update;
-  if d.id is null then raise exception 'القرار غير مو��ود'; end if;
+  if d.id is null then raise exception 'القرار غير موجود'; end if;
   if d.rev <> _rev then raise exception 'تغير القرار؛ حدّث الصفحة'; end if;
   select * into e from hr_employees where id=d.employee_id;
   if _action='approve' then
@@ -642,7 +642,7 @@ begin
     update hr_pay_runs set status='draft', reviewed_version=null, reviewed_by=null, reviewed_at=null, return_reason=btrim(_reason), rev=rev+1 where id=_id;
     if r.submitted_by is not null then perform _notify(r.submitted_by,(select id from schools where org_id=r.org_id order by created_at limit 1),'hr',ttl||' أُعيد للتعديل',btrim(_reason),'/app/hr/payroll?r='||_id,'hr-run:'||_id||':v'||r.version||':return'); end if;
   elsif _action='approve' then
-    if r.status <> 'finance_review' or not _hr_py_ok(r.org_id,'approve') then raise exception 'غير مصرح باعتماد المسير'; end if;
+    if r.status <> 'finance_review' or not _hr_py_ok(r.org_id,'approve') then raise exception 'غ��ر مصرح باعتماد المسير'; end if;
     if r.reviewed_version is distinct from r.version then raise exception 'تعتمد الإدارة النسخة التي راجعتها المالية فقط؛ هذه النسخة لم تُراجع'; end if;
     if r.reviewed_by = auth.uid() or r.submitted_by = auth.uid() then raise exception 'يعتمد المسير شخص غير من أعدّه أو راجعه'; end if;
     if not exists(select 1 from hr_pay_snapshots where run_id=_id and version=r.version) then raise exception 'لا توجد نسخة مراجعة محفوظة'; end if;

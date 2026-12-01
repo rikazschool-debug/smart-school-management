@@ -68,7 +68,7 @@ async def main():
         # principal of branch B: direct link to branch A record refused
         c, p, errs = await ctx(b, "prB", path=f"/app/supervision?tab=records&id={FX['visit']}")
         await p.wait_for_timeout(4000); await p.screenshot(path=OUT + "6_prB.png"); print((await p.inner_text("main"))[-300:]); check("other-branch principal refused by direct link", await p.get_by_text("لا تملك صلاحية عرضه").count() > 0)
-        check("other-branch principal has no deleg tab", await p.get_by_role("button", name="التفويض��ت").count() == 0)
+        check("other-branch principal has no deleg tab", await p.get_by_role("button", name="التفويضات").count() == 0)
         await c.close(); await b.close()
     print(f"\n{ok} passed, {bad} failed")
 asyncio.run(main())

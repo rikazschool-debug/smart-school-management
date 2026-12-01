@@ -37,7 +37,7 @@ export const shellEn: Dict = {
   "الدورات": "Courses", "طلبات المشاركة": "Participation requests", "إعدادات النماذج": "Form settings", "الملخص والمؤشرات": "Summary & indicators", "تقييمات أولياء الأمور": "Guardian ratings",
   "التقييم الشهري": "Monthly evaluation", "النماذج والإعدادات": "Forms & settings", "المجتمع المهني": "Professional community", "المكتبة الرقمية": "Digital library",
   // comm
-  "رسائلي": "My messages", "الوارد": "Inbox", "محادثاتي الخاصة": "My private chats", "مجموعات الفصول": "Class groups", "إدارة المجموعات والإعدادات": "Manage groups & settings",
+  "رسائلي": "My messages", "الوارد": "Inbox", "محادثاتي الخاصة": "My private chats", "مجموعات الفصول": "Class groups", "إدار�� المجموعات والإعدادات": "Manage groups & settings",
   "التواصل مع إدارة المدرسة": "Contact school administration", "راسل إدارة مدرستك أو المرشد الطلابي. مجموعة فصلك داخل الفصل الافتراضي.": "Message your school administration or counselor. Your class group is inside the virtual class.",
   "التواصل مع المدرسة": "Contact the school", "إدارة مدرسة الابن والمرشد الطلابي والتعاميم الموجهة إليك. مجموعات الفصول داخل الفصول الافتراضية.": "Your child's school administration, the counselor, and circulars addressed to you. Class groups are inside the virtual classes.",
   "لا يطّلع أحد على محادثة لست طرفًا فيها.": "No one can read a conversation you are not part of.",
@@ -144,7 +144,7 @@ export const shellEn: Dict = {
   "يناير": "January", "فبراير": "February", "مارس": "March", "أبريل": "April", "مايو": "May", "يونيو": "June", "يوليو": "July", "أغسطس": "August", "سبتمبر": "September", "أكتوبر": "October", "نوفمبر": "November", "ديسمبر": "December",
   "الكادر التعليمي والإداري ": "Teaching & admin staff", "الرقم الوظيفي": "Employee no.", "الاسم": "Name", "الهوية": "National ID", "رقم الجوال": "Mobile", "المسمى الوظيفي ": "Job title", "الإسناد": "Assignment",
   "بحث في الكادر": "Search staff", "إجراءات المحددين": "Actions for selected", "لا يوجد موظفون مكلّفون بهذه المدرسة في الموارد البشرية": "No HR employees are assigned to this school", "تحديد الكادر المعروض": "Select shown staff",
-  "الحالة": "Status", "تصدير": "Export", "��لمحددون": "Selected", "تعذّر تحميل الوسوم وإجراءات التعديل": "Could not load tags and edit actions",
+  "الحالة": "Status", "تصدير": "Export", "المحددون": "Selected", "تعذّر تحميل الوسوم وإجراءات التعديل": "Could not load tags and edit actions",
   "تنزيل القالب": "Download template", "تنزيل تقرير النتائج": "Download results report", "دفعة جديدة": "New batch", "تنزيل القالب الفارغ": "Download blank template", "تنزيل تقرير الأخطاء": "Download errors report",
   "الجهة": "Organization", "تاريخ التصدير": "Export date", "بدون": "None", "عدد السجلات": "Record count", "البيانات": "Data", "لا توجد سجلات مطابقة للفلاتر المحددة": "No records match the selected filters", "تابع": "continued", "اسمح بالنوافذ المنبثقة للطباعة": "Allow pop-up windows to print", "حُفظ التغيير لـ": "Change saved for", "من الكادر": "staff member(s)", "تعديل الإسناد": "Edit assignment", "إدارة الوسوم": "Manage tags", "من الكادر المحدد": "selected staff member(s)", " · يُحفظ في البيانات الوظيفية للموظف. اتركه فارغًا لمسحه.": " · Saved in the employee's job data. Leave empty to clear it.", "الإسناد الجديد": "New assignment", "سبب التعديل": "Reason for change", "الإجراء": "Action", "إضافة وسم": "Add tag", "إزالة وسم": "Remove tag", "اختر الوسم": "Choose tag", "لا توجد وسوم متاحة": "No tags available",
   "ينقص: ": "Missing: ",

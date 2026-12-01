@@ -79,7 +79,7 @@ begin
   if not section_enabled(_org, 'finance') then raise exception 'القسم غير مفعّل' using errcode='42501'; end if;
   if _id is not null then
     select * into r from pc_requests where id=_id and org_id=_org and kind='need' for update;
-    if r.id is null or r.created_by <> me then raise exception 'غير م��رح' using errcode='42501'; end if;
+    if r.id is null or r.created_by <> me then raise exception 'غير مصرح' using errcode='42501'; end if;
     if r.status <> 'draft' then raise exception 'لا يُعدّل الطلب بعد اعتماده'; end if;
     if r.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
     v_school := r.school_id;
@@ -253,7 +253,7 @@ begin
     end loop;
   end if;
   if pr.kind = 'need' then
-    if not exists(select 1 from pc_expense_lines where expense_id=_eid and need_line_id is not null) then raise exception 'اربط بندًا واحدًا على الأقل ببنود ��لب الاحتياج'; end if;
+    if not exists(select 1 from pc_expense_lines where expense_id=_eid and need_line_id is not null) then raise exception 'اربط بندًا واحدًا على الأقل ببنود طلب الاحتياج'; end if;
     for nl in select n.* from pc_need_lines n where n.request_id=v and n.id in (select need_line_id from pc_expense_lines where expense_id=_eid) loop
       if _pc_need_used(nl.id, false) > nl.qty then raise exception 'الكمية لبند «%» تتجاوز المتبقي (% من %)', nl.description, nl.qty - (_pc_need_used(nl.id, false) - (select sum(qty) from pc_expense_lines where expense_id=_eid and need_line_id=nl.id)), nl.qty; end if;
     end loop;
