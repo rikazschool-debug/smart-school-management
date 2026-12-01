@@ -135,3 +135,11 @@
 - [~] 5 Withdrawn enrollment: courses closed (ended enrollment fails can_view_course), guardian keeps child + finance read — withdraw-e2e 13/13; homework/attendance/chat not separately checked
 - [~] 6 Previous-balance carry-over (existing sf_carry mechanism reused; not re-tested in this phase) once, linked to origin year
 - [ ] 7 Full test cycle on two schools + one report (web; app repo separate)
+
+## موجز v3 (docs/workspace-years-brief-v3.md) — مفتوح
+- [~] ١ تسميات «إدارة المدارس والفروع» (البطاقة والعنوان تمّا؛ بطاقة الفرع غير التعليمي، نموذج الفرع، القائمة الجانبية — مفتوح)
+- [ ] ٢ حصر أثر العام داخل المدرسة (الأقسام المركزية لا ترث العام)
+- [ ] ٣ صلاحيات الأعوام السابقة لكل مستخدم: مغلق / عرض فقط / عرض وتعديل، وإلغاء منح الأدوار
+- [ ] ٤ النقل من معاينة الترقية + اختبار المتصفح بالمعلم والطالب
+- [ ] ٥ ظهور المرقّى بلا رسوم، السجل المالي السابق، المتخرج المدين، بطاقة «الرصيد السابق المتبقي»
+- [ ] ٦ اختبارات المتصفح والخادم والتقرير النهائي
