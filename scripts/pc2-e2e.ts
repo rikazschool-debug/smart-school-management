@@ -122,7 +122,7 @@ try {
   const C2 = await openCustody(off, 200);
   const carrySelf = await off.c.rpc("pc_carry", { _from: C, _to: C2, _amount: 300, _reason: "ترحيل", _key: k() });
   const carryOther = await apr.c.rpc("pc_carry", { _from: C, _to: (await openCustody(off2, 50)), _amount: 10, _reason: "شخص آخر", _key: k() });
-  const carry = await apr.c.rpc("pc_carry", { _from: C, _to: C2, _amount: 300, _reason: "ترحيل ا��متبقي للفصل التالي", _key: k() });
+  const carry = await apr.c.rpc("pc_carry", { _from: C, _to: C2, _amount: 300, _reason: "ترحيل المتبقي للفصل التالي", _key: k() });
   const g2 = await get(off.c, C2);
   g = await get(off.c, C);
   check("7 carry-over: two opposite moves, new custody funded without fake disbursement; holder cannot self-carry; other person refused", !carry.error && !!carrySelf.error && !!carryOther.error

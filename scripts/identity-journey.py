@@ -29,7 +29,7 @@ async def main():
         check("2 add teacher with ID saved", await o.get_by_text("أُضيف").count() >= 1, await o.locator("[role=dialog]").inner_text())
         await o.keyboard.press("Escape"); await o.wait_for_timeout(500)
         # edit with Arabic digits, then conflict
-        row = o.locator("tr", has_text="معلم المتصفح أ")
+        row = o.locator("tr", has_text="معلم ��لمتصفح أ")
         await row.get_by_role("button", name="الهوية").click(); await o.wait_for_timeout(800)
         ar = F["nidA"][:-2] + "٩٩"; await o.fill("#t-nid", ar); await o.get_by_role("button", name="حفظ").click(); await o.wait_for_timeout(2500)
         check("3 edit ID (Arabic digits) saved", await o.get_by_text("حُفظت الهوية").count() >= 1)

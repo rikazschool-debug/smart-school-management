@@ -44,7 +44,7 @@ try {
   const noSet = await hr.c.rpc("hr_leave_type_save", { _org: org, _id: null, _name: "سنوية", _active: true }); check("settings need their own permission", has(noSet, "غير مصرح"), noSet.error);
   const TY = (await owner.c.rpc("hr_leave_type_save", { _org: org, _id: null, _name: "إجازة سنوية", _active: true })).data;
   const pol = { effective_from: "2026-01-01", uses_balance: true, annual_days: 30, count_mode: "work", max_days: 15 };
-  const noWd = await owner.c.rpc("hr_leave_policy_save", { _org: org, _type: TY, _p: pol }); check("work-day policy blocked until work days are set", has(noWd, "أيام العم��"), noWd.error);
+  const noWd = await owner.c.rpc("hr_leave_policy_save", { _org: org, _type: TY, _p: pol }); check("work-day policy blocked until work days are set", has(noWd, "أيام العمل"), noWd.error);
   const guess = await owner.c.rpc("hr_leave_policy_save", { _org: org, _type: TY, _p: { effective_from: "2026-01-01", uses_balance: true, count_mode: "calendar" } }); check("no entitlement is guessed", has(guess, "الاستحقاق"), guess.error);
   await owner.c.rpc("hr_leave_workdays_save", { _org: org, _days: [0, 1, 2, 3, 4] });
   const P1 = await owner.c.rpc("hr_leave_policy_save", { _org: org, _type: TY, _p: pol }); check("owner saves dated policy", !P1.error, P1.error);

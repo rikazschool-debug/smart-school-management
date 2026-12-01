@@ -226,7 +226,7 @@ begin
   if st='ended' and nullif(_p->>'end_date','') is null then raise exception 'تاريخ انتهاء الخدمة مطلوب'; end if;
   if nullif(_p->>'gender','') is not null and _p->>'gender' not in ('male','female') then raise exception 'الجنس غير صحيح'; end if;
   if uid is not null and not exists(select 1 from memberships where org_id=_org and user_id=uid and role not in ('student','guardian')) then
-    raise exception 'الحساب المختار ليس موظفًا في هذه المؤسسة'; end if;
+    raise exception 'الحساب المختار ليس موظفًا في هذه ��لمؤسسة'; end if;
   if uid is not null and exists(select 1 from hr_employees where org_id=_org and user_id=uid and id is distinct from _id) then raise exception 'هذا الحساب مرتبط بملف موظف آخر'; end if;
   if nid is not null and exists(select 1 from hr_employees where org_id=_org and national_id=nid and id is distinct from _id) then raise exception 'رقم الهوية مسجل لموظف آخر في المؤسسة'; end if;
   if no is not null and exists(select 1 from hr_employees where org_id=_org and employee_no=no and id is distinct from _id) then raise exception 'الرقم الوظيفي مستخدم'; end if;

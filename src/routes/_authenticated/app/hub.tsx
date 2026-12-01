@@ -187,7 +187,7 @@ function Composer({ org, k, id, onClose }: { org: string; k: Scope; id: string |
         {pv && (
           <div className="space-y-2 rounded-lg border-2 border-primary/30 p-3 text-sm" aria-label={tt("w28.828")}>
             <p className="font-bold">{pv.count}  {tt("w28.2102")}</p>
-            <p className="text-xs text-muted-foreground">{tt("w28.2103")} {Object.entries(pv.by_school).map(([s, c]) => `${s} ${c}`).join(" · ") || "—"}  {tt("w28.2104")} {Object.entries(pv.by_category).map(([s, c]) => `${s} ${c}`).join(" · ") || "—"}</p>
+            <p className="text-xs text-muted-foreground">{tt("w28.2103")} {Object.entries(pv.by_school).map(([s, c]) => `${s} ${c}`).join(" �� ") || "—"}  {tt("w28.2104")} {Object.entries(pv.by_category).map(([s, c]) => `${s} ${c}`).join(" · ") || "—"}</p>
             {pv.dropped.length > 0 && <p className="rounded bg-warning/15 p-2 text-xs">{tt("w28.2105")} {pv.dropped.map((d) => d.name).join(tt("w28.443"))}</p>}
             {pv.people && <ul className="max-h-48 overflow-auto text-xs">{pv.people.map((p) => <li key={p.user_id}>{p.name} — {p.category_label} · {p.school}</li>)}</ul>}
             {pv.count === 0 && <p className="text-destructive">{tt("w28.2106")}</p>}

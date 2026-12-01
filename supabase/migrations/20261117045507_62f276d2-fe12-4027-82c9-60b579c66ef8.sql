@@ -100,7 +100,7 @@ create function public.sv3_plan_execution(_id uuid,_rev int,_state text) returns
  declare r sv_records; begin select * into r from sv_records where id=_id for update;
  if not private._sv3_record_work(r) or not exists(select 1 from sv_plan_details where record_id=_id) then raise exception 'غير مصرح'; end if;
  if r.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ أعد تحميلها'; end if;
- if r.status<>'approved' or _state not in ('not_started','ongoing','completed','blocked') then raise exception 'يُسجّل التنفيذ بعد اعتماد الخطة وب��الة صالحة'; end if;
+ if r.status<>'approved' or _state not in ('not_started','ongoing','completed','blocked') then raise exception 'يُسجّل التنفيذ بعد اعتماد الخطة وبحالة صالحة'; end if;
  update sv_plan_details set execution=_state,updated_at=now() where record_id=_id;
  update sv_records set rev=rev+1,updated_at=now() where id=_id;
  perform private._sv_ev(r.org_id,r.school_id,'record',r.id,'execution',jsonb_build_object('state',_state)); end $$;
