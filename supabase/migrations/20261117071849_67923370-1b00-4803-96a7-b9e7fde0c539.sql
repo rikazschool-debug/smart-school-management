@@ -271,7 +271,7 @@ create or replace function private.sv4_hr_hours(_school uuid) returns jsonb lang
 create or replace function private.sv4_feedback_save(_program uuid, _kind text, _named boolean, _answers jsonb) returns uuid language plpgsql security definer set search_path=public as $$
 declare g sv4_programs; f sv_forms; a jsonb; m text[]; nid uuid; begin select * into g from sv4_programs where id=_program;
  if g.id is null or _kind not in ('program_eval','trainer_eval') or _named is null then raise exception 'طلب غير صالح'; end if;
- if not exists(select 1 from sv4_attendance x join sv4_sessions s on s.id=x.session_id where s.program_id=_program and x.user_id=auth.uid() and x.status='present') then raise exception 'التقييم لمن حضر جلسة واحدة على الأ��ل'; end if;
+ if not exists(select 1 from sv4_attendance x join sv4_sessions s on s.id=x.session_id where s.program_id=_program and x.user_id=auth.uid() and x.status='present') then raise exception 'التقييم لمن حضر جلسة واحدة على الأقل'; end if;
  f:=private._sv_form_for(g.org_id,g.school_id,_kind); if f.id is null then raise exception 'لم يعتمد المالك أو مفوضه نموذج التقييم بعد'; end if;
  if jsonb_typeof(_answers) is distinct from 'object' then raise exception 'الإجابات غير صالحة'; end if;
  a:=_answers||jsonb_build_object('program_ref',g.title)||case when _kind='trainer_eval' then jsonb_build_object('trainer',g.trainer_name) else '{}'::jsonb end;
@@ -293,7 +293,7 @@ declare g sv4_programs; res jsonb:='[]'; k text; f sv_forms; n int; att int; beg
  return res; end $$;
 create or replace function private.sv4_outcome_plan(_program uuid, _user uuid, _kind text, _due date, _tool text) returns uuid language plpgsql security definer set search_path=public as $$
 declare g sv4_programs; nid uuid; begin select * into g from sv4_programs where id=_program;
- if g.id is null or not private._sv4_prog_manage(g.school_id) or _kind not in ('learning','application','impact') or _due is null then raise exception 'تحديد المتابعة لإدارة البرنامج'; end if;
+ if g.id is null or not private._sv4_prog_manage(g.school_id) or _kind not in ('learning','application','impact') or _due is null then raise exception 'تحديد المتابعة ل��دارة البرنامج'; end if;
  if _user=auth.uid() then raise exception 'لا تُحدد متابعة لنفسك'; end if;
  if not exists(select 1 from sv4_attendance x join sv4_sessions s on s.id=x.session_id where s.program_id=_program and x.user_id=_user and x.status='present') then raise exception 'المتابعة لمن حضر البرنامج'; end if;
  if _kind='learning' and length(trim(coalesce(_tool,'')))<3 then raise exception 'تحقق التعلم يحتاج أداة قياس محددة'; end if;

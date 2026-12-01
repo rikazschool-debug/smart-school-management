@@ -81,7 +81,7 @@ begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if not _hrs_org(_org,'hr_contracts','settings') then raise exception 'غير مصرح'; end if;
   old := _hr_settings(_org);
-  if old.alerts_active = coalesce(_active,false) then raise exception 'الحالة مطبقة بالفعل؛ حدّث الصفحة'; end if;
+  if old.alerts_active = coalesce(_active,false) then raise exception 'الحالة مطب��ة بالفعل؛ حدّث الصفحة'; end if;
   if _active and not old.alert_days_reviewed then raise exception 'راجع مواعيد التنبيه واحفظها أولًا قبل التفعيل'; end if;
   if not _active and nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر سبب إيقاف التنبيهات'; end if;
   insert into hr_settings(org_id, contract_alert_days, alert_days_reviewed, notify_employee_expiry, alerts_active, alerts_decided_by, alerts_decided_at, alerts_decision_reason)

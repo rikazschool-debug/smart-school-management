@@ -10,7 +10,7 @@ lv as (select '["يحتاج دعمًا","في طور النمو","متمكن","�
 d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (values
 ('improvement_plan','خطة التحسين الإشرافية','تخطيط تحسين مجال من مجالات الممارسات الإشرافية في الفرع','plan',true,
  '{"create":["supervisor","principal"],"approve":"principal","autofill":["الفرع","المعد","التاريخ"],"sections":[
-  {"title":"المجال والأولوية","fields":[{"key":"domain","label":"المجال","type":"select","required":true,"options":["التدريس","نواتج التعلم","التوجيه الطلابي","الأنشطة المدرسية"]},{"key":"priority","label":"الأولوية ��مبرّرها","type":"textarea","required":true},{"key":"period_from","label":"بداية الخطة","type":"date","required":true},{"key":"period_to","label":"نهاية الخطة","type":"date","required":true}]},
+  {"title":"المجال والأولوية","fields":[{"key":"domain","label":"المجال","type":"select","required":true,"options":["التدريس","نواتج التعلم","التوجيه الطلابي","الأنشطة المدرسية"]},{"key":"priority","label":"الأولوية ومبرّرها","type":"textarea","required":true},{"key":"period_from","label":"بداية الخطة","type":"date","required":true},{"key":"period_to","label":"نهاية الخطة","type":"date","required":true}]},
   {"title":"الأهداف","fields":[{"key":"goals","label":"الأهداف","type":"goals","required":true,"help":"لكل هدف مؤشر وخط أساس ومستهدف"}]},
   {"title":"الإجراءات","fields":[{"key":"actions","label":"الإجراءات","type":"actions","required":true,"help":"لكل إجراء مسؤول وموعد وشاهد متوقع"},{"key":"resources","label":"الموارد اللازمة","type":"textarea"}]}]}',
  '{"create":"المشرف أو المدير","review":"المدير","approve":"المدير، أو المالك إن كان الكاتب هو المدير","view":"المعنيون في الفرع والمالك","export":"المدير والمالك"}',
@@ -76,7 +76,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
   {"title":"الأثر","fields":[{"key":"impact","label":"الأثر","type":"select","required":true,"options":["لم يُقس بعد","لم يتحقق","تحقق جزئيًا","تحقق"]},{"key":"impact_evidence","label":"دليل الأثر","type":"textarea","required":true,"when":{"field":"impact","in":["تحقق","تحقق جزئيًا"]}}]}]}',
  '{"create":"المشرف","approve":"المدير","view":"المعلم","export":"المدير"}',
  'التعلم والتطبيق والأثر ثلاث قيم منفصلة','سجل أثر'),
-('action_close','متابعة الإجراء وإغلاقه','��تابعة إجراء حتى إغلاقه بشاهد','action',false,
+('action_close','متابعة الإجراء وإغلاقه','متابعة إجراء حتى إغلاقه بشاهد','action',false,
  '{"create":["supervisor","principal"],"approve":"principal","sections":[
   {"title":"الإجراء","fields":[{"key":"action","label":"الإجراء","type":"text","required":true},{"key":"owner","label":"المسؤول","type":"text","required":true},{"key":"due","label":"الموعد","type":"date","required":true},{"key":"state","label":"الحالة","type":"select","required":true,"options":["مفتوح","مُنجز"]},{"key":"evidence","label":"الشاهد","type":"textarea","required":true,"when":{"field":"state","eq":"مُنجز"}}]}]}',
  '{"create":"مسؤول الإجراء","review":"المشرف","approve":"المدير يغلق","view":"المعنيون"}',

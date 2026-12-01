@@ -91,7 +91,7 @@ try {
   const ap = await auApprove(owner.c, rid);
   g = (await call(owner, "au_rule_get", { _id: rid })).data;
   check("approval creates version 1 and does not activate", ap.data === 1 && g.status === "approved" && g.active === false, g.status);
-  await call(owner, "au_rule_save_full", { _org: org, _id: rid, _name: "متابعة التكليفات المتأخرة (تجريبية)", _description: "��عديل", _event: "adm.task.overdue", _schools: [S], _def: { ...def, priority: 4 }, _layout: layout });
+  await call(owner, "au_rule_save_full", { _org: org, _id: rid, _name: "متابعة التكليفات المتأخرة (تجريبية)", _description: "تعديل", _event: "adm.task.overdue", _schools: [S], _def: { ...def, priority: 4 }, _layout: layout });
   g = (await call(owner, "au_rule_get", { _id: rid })).data;
   check("editing an approved rule marks changes awaiting approval; approved version unchanged", g.status === "draft" && g.approved_version === 1, g.status);
   await call(owner, "au_rule_restore_version", { _id: rid, _version: 1 });

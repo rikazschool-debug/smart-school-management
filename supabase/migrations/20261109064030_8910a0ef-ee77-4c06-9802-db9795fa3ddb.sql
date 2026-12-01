@@ -37,7 +37,7 @@ do $$ declare d text; begin
   d := pg_get_functiondef('public.hr_employee_profile_save(uuid,uuid,jsonb,text,text)'::regprocedure);
   d := replace(d, '  update hr_employee_profile set updated_by=auth.uid()',
 '  if _p ? ''manager_kind'' and a.id is not null and nullif(_p->>''manager_kind'','''') is not null then
-    if _p->>''manager_kind'' not in (''hr'',''owner'') then raise exception ''نوع المسؤول المباشر غير صحيح''; end if;
+    if _p->>''manager_kind'' not in (''hr'',''owner'') then raise exception ''نوع المسؤول المباشر غ��ر صحيح''; end if;
     if _mode=''set'' or (a.manager_id is null and a.manager_kind is null) then
       update hr_assignments set manager_id=null, manager_kind=_p->>''manager_kind'' where id=a.id
         and (manager_id is not null or manager_kind is distinct from _p->>''manager_kind'');

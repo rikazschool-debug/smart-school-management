@@ -149,7 +149,7 @@ try {
   check("buses are a central-area source: refused while the delegation excludes central data", denied(await q(vice.c, { _event: B, _schools: [S1] })));
   await admin.from("au_delegations").update({ include_central: true }).eq("org_id", org).eq("user_id", vice.id);
   const vq: any = await q(vice.c, { _event: B, _schools: [S1] });
-  check("with the real action granted (maint_bus.view): delegated school A works ��� 2 buses", !vq.error && vq.data.matched === 2, vq.error?.message ?? vq.data?.matched);
+  check("with the real action granted (maint_bus.view): delegated school A works → 2 buses", !vq.error && vq.data.matched === 2, vq.error?.message ?? vq.data?.matched);
   check("meetings source uses the real action «organize» (no invented «view»)", !(await q(vice.c, { _event: "ds.api.admin_meetings", _schools: [S1] })).error);
   check("delegate cannot reach school B / all schools / undelegated sections (HR, finance)", denied(await q(vice.c, { _event: B, _schools: [S2] })) && denied(await q(vice.c, { _event: B, _schools: null }))
     && denied(await q(vice.c, { _event: "ds.api.hr_employees", _schools: [S1] })) && denied(await q(vice.c, { _event: "ds.api.transport", _schools: [S1] })));

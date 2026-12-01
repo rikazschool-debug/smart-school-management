@@ -26,7 +26,7 @@ const get = (u: any, T: string) => u.c.rpc("support_get", { _ticket: T });
 const act = async (u: any, T: string, a: string, value: string | null, reason: string | null = null) =>
   u.c.rpc("support_action", { _ticket: T, _action: a, _rev: (await get(u, T)).data.ticket.rev, _reason: reason, _value: value });
 const sla = (r: number, v: number) => ({ urgent: { response: r, resolve: v }, high: { response: 4, resolve: 24 }, normal: { response: 8, resolve: 40 }, low: { response: 24, resolve: 80 } });
-const settings = (u: any, org: string | null, extra: any = {}) => u.c.rpc("support_save_settings", { _org: org, _note: "نرد خل��ل ساعة", _reopen: 7, _days: [0, 1, 2, 3, 4, 5, 6], _start: "00:00", _end: "23:59", _sla: sla(1, 2), _escalate: null, ...extra });
+const settings = (u: any, org: string | null, extra: any = {}) => u.c.rpc("support_save_settings", { _org: org, _note: "نرد خلال ساعة", _reopen: 7, _days: [0, 1, 2, 3, 4, 5, 6], _start: "00:00", _end: "23:59", _sla: sla(1, 2), _escalate: null, ...extra });
 const hoursFrom = (a: string, b: string) => (new Date(b).getTime() - new Date(a).getTime()) / 3600e3;
 const notifs = async (uid: string, T: string) => ((await admin.from("notifications").select("title, body").eq("user_id", uid).like("link", `%${T}%`)).data ?? []) as any[];
 const past = (h: number) => new Date(Date.now() - h * 3600e3).toISOString();

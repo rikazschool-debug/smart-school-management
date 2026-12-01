@@ -203,7 +203,7 @@ create or replace function public._hr_lv_notify_emp(r hr_leave_requests, _title 
 declare e hr_employees;
 begin
   select * into e from hr_employees where id=r.employee_id;
-  if e.user_id is not null then perform _notify(e.user_id, _hr_emp_school(e.id), 'hr', _title, (select name from hr_leave_types where id=r.type_id) || ' ' || r.start_date || ' ← ' || r.end_date, '/app/my-employment?tab=leave', _key); end if;
+  if e.user_id is not null then perform _notify(e.user_id, _hr_emp_school(e.id), 'hr', _title, (select name from hr_leave_types where id=r.type_id) || ' ' || r.start_date || ' �� ' || r.end_date, '/app/my-employment?tab=leave', _key); end if;
 end $$;
 create or replace function public._hr_lv_route(r hr_leave_requests, _key text) returns void language plpgsql security definer set search_path=public as $$
 declare mu uuid;
@@ -380,7 +380,7 @@ begin
   if not found or not _hr_lv_ok(_emp,'balances') then raise exception 'غير مصرح'; end if;
   if e.user_id = auth.uid() then raise exception 'لا يسوّي الموظف رصيده'; end if;
   if _days is null or _days = 0 or abs(_days) > 365 then raise exception 'عدد الأيام غير صحيح'; end if;
-  if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر سبب التسوية'; end if;
+  if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر سبب ا��تسوية'; end if;
   if nullif(btrim(coalesce(_key,'')),'') is null then raise exception 'مفتاح العملية مطلوب'; end if;
   if not exists(select 1 from hr_leave_types where id=_type and org_id=e.org_id) then raise exception 'غير موجود'; end if;
   perform 1 from hr_employees where id=_emp for update;

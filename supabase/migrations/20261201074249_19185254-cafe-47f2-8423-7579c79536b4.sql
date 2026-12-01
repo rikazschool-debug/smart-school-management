@@ -76,7 +76,7 @@ begin
     perform set_config('rikaz.sf_transfer_ok','',true);
     update sf_pending_transfers set status='approved',collection_id=cid,decided_by=auth.uid(),decided_at=now(),updated_at=now() where id=t.id;
   else
-    if coalesce(btrim(_reason),'')='' then raise exception 'سبب الرفض مطلوب'; end if;
+    if coalesce(btrim(_reason),'')='' then raise exception 'سبب الرفض م��لوب'; end if;
     update sf_pending_transfers set status='rejected',reason=_reason,decided_by=auth.uid(),decided_at=now(),updated_at=now() where id=t.id;
   end if;
   perform _sf_event(t.school_id,t.student_id,case when _approve then 'transfer_approved' else 'transfer_rejected' end,t.id,null,jsonb_build_object('amount',t.amount,'collection',cid));

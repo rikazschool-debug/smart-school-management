@@ -182,7 +182,7 @@ begin
   if new.status='published' and (tg_op='INSERT' or old.status <> 'published') then
     select c.section_id, c.year_id into co from classrooms cl join courses c on c.id=cl.course_id where cl.id=new.classroom_id;
     for u in select _section_users(co.section_id, co.year_id, new.audience='students_guardians') loop
-      perform _notify(u, new.school_id, 'post', 'منشور جديد: ' || new.title, left(new.body,140), '/app/classrooms/' || new.classroom_id, 'post:' || new.id);
+      perform _notify(u, new.school_id, 'post', 'من��ور جديد: ' || new.title, left(new.body,140), '/app/classrooms/' || new.classroom_id, 'post:' || new.id);
     end loop;
   end if;
   return null; end $$;

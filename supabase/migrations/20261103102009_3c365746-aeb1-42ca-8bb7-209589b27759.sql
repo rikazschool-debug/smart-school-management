@@ -284,7 +284,7 @@ begin
     if not _pc_ok(c.org_id, me, 'approve', c.school_id, null, null) then raise exception 'لا تملك صلاحية الاعتماد لهذا الفرع' using errcode='42501'; end if;
     if _action = 'approve' then
       lim := _pc_limit(c.org_id, me);
-      if lim is not null and c.amount > lim then raise exception 'المبلغ يتجاوز حد اعتمادك (% ريال)؛ تبقى بانتظار معتمد بحد أعلى', lim; end if;
+      if lim is not null and c.amount > lim then raise exception 'المبلغ يتجاوز حد اعتمادك (% ريال)؛ تبقى بانتظار معتمد ب��د أعلى', lim; end if;
       st := _pc_settings(c.org_id); od := _pc_overdue(c.org_id, c.holder_id, c.id);
       if st.block_overdue and od > 0 then
         if length(btrim(coalesce(_exception,''))) < 5 then raise exception 'للمستلم % عهدة متأخرة التسوية؛ الاعتماد يتطلب سبب استثناء', od; end if;
@@ -446,7 +446,7 @@ begin
   if e.id is null or not _pc_can_expense(_id, 'view') then raise exception 'المصروف غير موجود' using errcode='42501'; end if;
   if e.custody_id is not null then select * into c from pc_custodies where id=e.custody_id for update; end if;
   holder := coalesce(c.holder_id, e.created_by);
-  if e.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث ��لصفحة'; end if;
+  if e.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
   st := _pc_settings(e.org_id);
   select count(*) into nfiles from files where source_type='pc' and category='expense' and source_id=_id;
   if _action = 'submit' then

@@ -12,7 +12,7 @@
 | CSRF | أصل الطلب عند غياب RIKAZ_PUBLIC_ORIGIN | أصل HTTPS ثابت مضبوط خادميًا، دون الوثوق بترويسات عميل |
 | الإرسال | لا يتغير أي متغير بمشروع المعاينة | RIKAZ_OUTBOUND_ENABLED=false قبل المطالبة بطوابير الإرسال أثناء القبول |
 
-لا تض�� المفتاح الخدمي أو كلمة مرور PostgreSQL في VITE_* أو build args. لا تنسخ .env السحابي إلى إنتاج VPS. حزمة Lovable المثبتة تضبط هدفها داخل بيئتها؛ لا تضف Nitro أو TanStack أو React plugins مرة ثانية.
+لا تضع المفتاح الخدمي أو كلمة مرور PostgreSQL في VITE_* أو build args. لا تنسخ .env السحابي إلى إنتاج VPS. حزمة Lovable المثبتة تضبط هدفها داخل بيئتها؛ لا تضف Nitro أو TanStack أو React plugins مرة ثانية.
 
 أُزيل ضخ الطابور العام. شاشة القرار تستدعي وظيفة موثقة لطلب واحد مع فحص صلاحية SQL، والتسجيل العام يمرر قدرة طلبه فقط. رسائل الحسابات تمرر الصفوف المنشأة في العملية. عامل مؤسسات مستقل يستكمل الصفوف الجديدة المعلقة، ولا يطالب بسجلات أقدم من حد التسليم أو يعيد النتيجة المجهولة. التفاصيل والأدلة في docs/vps-integrations-review.md.
 
@@ -26,7 +26,7 @@
 - app-location.nginx.conf.example: مرجع لجزء app الحالي دون HTTP Basic. تبقى لوحتا الإدارة مستقلتين ومحميتين.
 - isolated-smoke.mjs: اختبار تغليف بحاوية بلا شبكة أو مفاتيح حقيقية؛ لا يغني عن قبول Auth/RLS/Storage المعزول.
 - integrations.env.example وsupabase-wati-hook.override.yml.example: إعدادات مستقلة لخدمات VPS وAuth SMS الخاص؛ لا تُطبّق آليًا ولا تحتوي مفاتيح.
-- message-worker.py ووحدتا systemd: عامل localhost بمستخدم مؤقت وLoadCredential وقائمة مؤسسات خادمية. لا يشغل مجرد إضافتها أي مهمة. cloud-message-worker.sql.example مرجع جدولة مستقل للاختبار السحابي، دون تغيير المهام الحالية.
+- message-worker.py ووحدتا systemd: عامل localhost بمستخدم مؤقت وLoadCredential وقائمة مؤسسات ��ادمية. لا يشغل مجرد إضافتها أي مهمة. cloud-message-worker.sql.example مرجع جدولة مستقل للاختبار السحابي، دون تغيير المهام الحالية.
 
 لا تطبع ملفات الاعتماد أو docker compose config الموسع، ولا تضع بيانات دخول في التوثيق. SITE_URL والتحويلات وVault والتخزين إعدادات بيئة تُراجع مستقلًا؛ لا تستبدل ملف Supabase الكامل أو تغير مفاتيحه القائمة.
 
