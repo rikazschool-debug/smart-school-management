@@ -299,7 +299,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 - لم يُختبر في المتصفح بعد: إعادة التسليم بعد الإعادة، التسليم المتأخر، الواجب المغلق/المؤرشف، التمديد بأثره، فشل الحفظ ثم إعادة المحاولة.
 - إغلاق P12.1 (المتصفح + تحقق خادمي على بيانات معزولة، g4 18/21 + g5 9/9 بعد تصحيح أداة الاختبار):
   - إعادة التسليم: السبب ظاهر للطالب، الضغط المزدوج أنشأ محاولة واحدة (1،2)، الدرجة السابقة لم تنتقل وعُلّمت «محاولة جديدة تحتاج مراجعة».
-  - فشل الحفظ (قطع الطلب): الإدخال ��اق��، زر «إعادة المحاولة»، الحفظ تم مرة واحدة (rev 1→2).
+  - فشل الحفظ (قطع الطلب): الإدخال باقٍ، زر «إعادة المحاولة»، الحفظ تم مرة واحدة (rev 1→2).
   - التمديد لطالب واحد: الآخر لم يتأثر، السبب محفوظ، المحاولة السابقة لم يتغير وسمها، لا إشعار مكرر عند التكرار.
   - التأخر: سياسة «لا يُقبل» ترفض بـ«انتهى وقت التسليم»؛ «يُقبل» يحفظ موسومًا متأخرًا دون خصم؛ الطالب الممدد له غير متأخر.
   - الإغلاق والأرشفة: الطلب المباشر مرفوض في الحالتين، أفعال المعلم مخفية في المؤرشف، والطالب يقرأ الواجب.
@@ -414,7 +414,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
   Browser (headless Chromium, fake mic/screen, real Agora network): audio 5/5 — three accounts from two branches each send and receive; moderation 17/17 — request/grant/revoke screen, one sharer, host share/stop, mute (cannot self-unmute), ask-to-unmute, network drop→reconnect with one attendance row, removal, leave≠end, end for all, missing-mic message; provider 2/2 — a client ignoring the app is cut by Agora (DISCONNECTED:UID_BANNED) on removal and on account suspension; phone emulation 2/2; form/communication 6/6.
   Not verified: real phones/microphones/speakers, tab-audio sharing, the browser's own "stop sharing" bar (code path track-ended only), the first real 15:00 UTC reminder cron run (job created after today's slot), meetings XLSX/PDF files not opened.
 - [2026-11-02] scripts/admin-rpc-scope-e2e.ts 13/13: every signed-in-callable duty/meeting/minutes/decision/calendar/live RPC tried as other-org principal, student and uninvited teacher (27 writes + 13 reads each), invited teacher as organizer (8), 27 malformed inputs. Found+fixed: adm_minutes_save / adm_meeting_attendance / adm_task_comment NULL-bypass in permission check (no minutes writer → outsider could save minutes). Meetings XLSX/PDF downloaded and opened: headers, filters, no links or room secrets.
-- [2026-11-02] Timetable package (TT1–TT8): one «الجدول المدرسي» link with tabs الجدول / البدلاء / الإعدادات (old school-day/substitutes links redirect; «جدولي» for other roles); settings for periods per day, rooms/types, course requirements, yearly/term loads, availability (hard/soft, dated), substitute daily policy; readiness report; deterministic constraint solver in a Web Worker with server-owned runs (start/finish/apply/ignore, input-hash freshness, 10-minute expiry); pins, fill vs redistribute (fill rebuilds a broken double); server check_slot on every edit and tt_validate on publish.
+- [2026-11-02] Timetable package (TT1–TT8): one «الجدول المدرسي» link with tabs الجدول / البدلاء / ��لإعدادات (old school-day/substitutes links redirect; «جدولي» for other roles); settings for periods per day, rooms/types, course requirements, yearly/term loads, availability (hard/soft, dated), substitute daily policy; readiness report; deterministic constraint solver in a Web Worker with server-owned runs (start/finish/apply/ignore, input-hash freshness, 10-minute expiry); pins, fill vs redistribute (fill rebuilds a broken double); server check_slot on every edit and tt_validate on publish.
   Evidence: scripts/timetable-e2e.ts 29/29 (demo 5 sections, 10+1 teachers, 5 days, 7/6 lessons + break, lab: 160/160 placed in ~45 ms solver / ~450 ms incl. server; independent DB re-check clean). Vitest 50/50 (solver 8/8). rls-e2e 94/94, admin2-e2e 44/44 (fixtures updated for full-count publish). Browser journey 17/17 (principal settings→generate→apply→delete→check→fill→Excel/PDF→publish revision; teacher, student, guardian on a 390px phone with child names; no page errors). PDF opened: 7 pages, times read «من 07:00 إلى 07:45».
   Not verified: very large schools (performance beyond the demo size), real phones.
 
@@ -1167,7 +1167,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - الأدلة: /tmp/browser/fm (fm_api 13 فحصًا، fm_ui رحلة المالك: الخريطة، رفع الصورة، تفاصيل المختبر، إضافة غرفة، تحويل الرابط القديم؛ المعلم ممنوع). اختبارات: src/test/school-map-model.test.ts (4)، navigation-groups (+1).
 
 ## 2026-11-17 — المتعهدون: شراكات مجتمعية
-- org_contractors.community_partner (od_save_contractor/od_list)؛ شارة «موثوق» في البطاقة؛ نموذج إدخال بأقسام وتبويبات علوية جديدة. الدليل: /tmp/browser/fm/od.py (رفض الحفظ الفارغ، ��ضافة متعهد بالعلامة وظهور الشارة).
+- org_contractors.community_partner (od_save_contractor/od_list)؛ شارة «موثوق» في البطاقة؛ نموذج إدخال بأقسام وتبويبات علوية جديدة. الدليل: /tmp/browser/fm/od.py (رفض الحفظ الفارغ، إضافة متعهد بالعلامة وظهور الشارة).
 
 ## 2026-11-17 — prompt-465: حذف قسم صورة المبنى
 - أزيل عرض صورة المبنى ورفعها من الخريطة المدرسية، دون حذف الملفات المحفوظة أو تغيير بيانات المباني والغرف والصلاحيات.
@@ -1414,7 +1414,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - automation-platform-c-e2e 43/43؛ تفاصيل في docs/automation-platform-phase-c.md. لا تفعيل ولا إرسال خارجي ولا تغيير للمهام المجدولة.
 
 ## الأتمتة — المرحلة D (العمليات التشغيلية والتقارير) — اختبار فقط
-- إجراءات: طلب صيانة (مسار mt_create وترقيم MS-)، طلب خطاب بانتظار مراجعة بشرية، تحديث حقول محددة، تقارير خادمية مشتركة (PDF/Excel عند الفتح)، انتظار حتى شرط/تاريخ، مسارات فشل ومهلة، مخرجات خطو��ت، تجميع لكل مدرسة بإعادة عد حية.
+- إجراءات: طلب صيانة (مسار mt_create وترقيم MS-)، طلب خطاب بانتظار مراجعة بشرية، تحديث حقول محددة، تقارير خادمية مشتركة (PDF/Excel عند الفتح)، انتظار حتى شرط/تاريخ، مسارات فشل ومهلة، مخرجات خطوات، تجميع لكل مدرسة بإعادة عد حية.
 - automation-platform-d-e2e 50/50، au-d-journey 7/7، flow.test 10/10، وانحدار الأتمتة؛ تفاصيل في docs/automation-platform-phase-d.md. لا تفعيل ولا إرسال خارجي ولا تغيير للمهام المجدولة أو `_sf_balance`.
 
 ## 2026-11-26 — الأتمتة E وإغلاق نواقص C/D (اختبار فقط؛ إغلاق جزئي)
@@ -1486,7 +1486,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - schools-e2e 12/13: check 7 (staff_total 0 vs role counts) fails in org_schools_overview, untouched by this change.
 
 ## 2026-11-30 — Student withdrawal (stage 4, test DB)
-- student_withdrawals + student_withdraw; «انسحاب الطالب» action, «الانسحاب» tab, «الحالة» filter; standalone «سداد الرسوم» icon removed (payment stays in «��لي الأمر والمالية»).
+- student_withdrawals + student_withdraw; «انسحاب الطالب» action, «الانسحاب» tab, «الحالة» filter; standalone «سداد الرسوم» icon removed (payment stays in «ولي الأمر والمالية»).
 - Evidence: withdraw-e2e 9/9 (منفّذ ومختَبَر); typecheck clean; browser UI منفّذ دون اختبار (no signed-in session).
 
 ## 2026-11-30 — Promotion (stage 3, test DB)

@@ -37,7 +37,7 @@ alter table public.hr_pay_policies enable row level security;
 create or replace function public._hr_pol_immutable() returns trigger language plpgsql set search_path=public as $$
 begin
   if tg_op = 'DELETE' and current_setting('rikaz.hr_purge', true) = old.org_id::text then return old; end if;
-  raise exception 'سياسات الأجور تُحفظ بإصدا��ات ولا تُعدّل أو تُحذف';
+  raise exception 'سياسات الأجور تُحفظ بإصدارات ولا تُعدّل أو تُحذف';
 end $$;
 create trigger hr_pol_lock before update or delete on public.hr_pay_policies for each row execute function public._hr_pol_immutable();
 
@@ -190,7 +190,7 @@ begin
     else v := null; end if;
     if c.id is null or v.id is null then
       insert into hr_pay_lines(run_id,org_id,employee_id,status,exclude_reason,exception) values(_run,r.org_id,e.id,'excluded','لا يوجد عقد ساري مقبول في هذا الشهر',
-        jsonb_build_object('kind','no_contract','reason','لا يوجد عقد ساري مقبول','effect','لا يُحتسب له مستحق ��ي هذا المسير حتى يُعتمد عقده'));
+        jsonb_build_object('kind','no_contract','reason','لا يوجد عقد ساري مقبول','effect','لا يُحتسب له مستحق في هذا المسير حتى يُعتمد عقده'));
       n_exc := n_exc + 1; continue;
     end if;
     cend := coalesce(c.ended_on, c.end_date);

@@ -122,7 +122,7 @@
 | قرب موعد رحلة مدرسية (`evt.trip.upcoming`) | evt_trips | `evt_items + evt_sessions` | scan | يومي | normal | item+day | — | مرتبط ومختبَر — الأسر تُبلَّغ عبر مسار الفعاليات القائم — للمنظمين والإدارة فقط |
 | قرب موعد دورة (`evt.course.upcoming`) | evt_courses | `evt_items + evt_sessions` | scan | يومي | normal | item+day | — | مرتبط ومختبَر — الأسر تُبلَّغ عبر مسار الفعاليات القائم — للمنظمين والإدارة فقط |
 | قرب انتهاء وثيقة مدرسية (`adm.doc.expiring`) | org_docs | `org_docs` | scan | حسب جدولة القاعدة | normal | doc+expires_on | — | مرتبط ومختبَر |
-| قرب موعد تكليف (`adm.task.due_soon`) | admin_tasks | `adm_tasks` | scan | يومي | normal | task_id+due_date | adm_daily_reminders (18:00) | مغطى بوظيفة قائمة / ممنوع — مغطى بالكامل بوظيفة قائمة |
+| قرب موعد تكليف (`adm.task.due_soon`) | admin_tasks | `adm_tasks` | scan | يومي | normal | task_id+due_date | adm_daily_reminders (18:00) | مغطى بو��يفة قائمة / ممنوع — مغطى بالكامل بوظيفة قائمة |
 | اجتماع قادم (`adm.meeting.upcoming`) | meetings | `adm_meetings` | scan | يومي | normal | meeting_id+day | adm_daily_reminders | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | قرب موعد الاستحقاق (`fin.due.soon`) | student_finance | `sf_obligations` | existing_job | يومي 08:30 | sensitive | obligation_id+due | sf_due_tick (08:30) يذكّر الأسر | مغطى بوظيفة قائمة / ممنوع — لا تكرار تذكير الأسر |
 | طلب شراء بانتظار الاعتماد (`pc.request.pending`) | procurement | `pc_requests` | scan | كل 15 دقيقة | sensitive | request_id+day | pc_alerts_tick (ساعيًا) | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
@@ -141,7 +141,7 @@
 | إرسال إشعار من البوابة (`bc.notice.sent`) | notices | `bc_notices` | trigger | فوري | normal | notice_id | bc_* يرسل بنفسه | مغطى بوظيفة قائمة / ممنوع — الأتمتة لا تعيد إرسال إشعار مرسل |
 | اجتماع بوابة قادم (`bc.meeting.upcoming`) | hub_meetings | `adm_meetings` | scan | يومي | normal | meeting+day | adm_daily_reminders | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | إنشاء تكليف إداري (`adm.task.created`) | admin_tasks | `adm_tasks` | trigger | فوري عند الإدراج | normal | task_id | adm_task_create يُشعر المكلَّف | مغطى بوظيفة قائمة / ممنوع — تكرار مع إشعار قائم — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
-| تقديم طلب إداري (`adm.request.submitted`) | admin_requests | `adm_requests` | trigger | فوري | normal | request_id | إشعار للمعالج قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى ا��مسار الحالي لمنع التكرار |
+| تقديم طلب إداري (`adm.request.submitted`) | admin_requests | `adm_requests` | trigger | فوري | normal | request_id | إشعار للمعالج قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تغيير مناوبة (`adm.duty.changed`) | duty_rosters | `adm_duty_changes` | trigger | فوري | normal | change_id | إشعار قائم عند الاستبدال | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تسجيل عملية سداد (`fin.payment.recorded`) | student_finance | `sf_collections` | trigger | فوري | sensitive | collection_id | إشعار ولي الأمر قائم | مغطى بوظيفة قائمة / ممنوع — إشعار داخلي فقط؛ لا مبالغ في النص — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | إنشاء طلب تسجيل (`ad.application.created`) | admissions | `ad_applications` | trigger | فوري | sensitive | application_id | _ad_notify قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
@@ -179,7 +179,7 @@
 | موعد نشاط توعوي صحي (`health.awareness.upcoming`) | health | `health_calendar` | scan | حسب جدولة القاعدة | normal | calendar+school | — | مرتبط ومختبَر — تشغيلي فقط؛ لا بيانات صحية للطلاب |
 | انتقال الطالب (`people.student.transferred`) | people_family | `enrollments (student_place)` | trigger | فوري | sensitive | enrollment_id | — | مرتبط ومختبَر |
 | انخفاض مستوى التحصيل (`edu.achievement.low`) | bt_homework | `homework_grades (المرئية فقط)` | scan | أسبوعي | sensitive | student+week | — | مرتبط ومختبَر |
-| تكرار الغياب أو التأخر (`att.student.repeated`) | attendance | `attendance_days` | scan | حسب جدولة القاعدة | sensitive | student+ISO week | — | مرتبط ومختبَر — للإدارة والمرشد فقط؛ لا إشعار للأسرة |
+| تكرار الغياب أو التأخر (`att.student.repeated`) | attendance | `attendance_days` | scan | حس�� جدولة القاعدة | sensitive | student+ISO week | — | مرتبط ومختبَر — للإدارة والمرشد فقط؛ لا إشعار للأسرة |
 | غياب أو تأخر موظف (`hr.attendance.absent`) | hr_attendance | `hr_att_days` | scan | حسب جدولة القاعدة (اليوم السابق) | restricted | employee+date | — | مرتبط ومختبَر |
 | طلب إجازة متأخر الاعتماد (`hr.leave.pending_long`) | hr_leave | `hr_leave_requests` | scan | حسب جدولة القاعدة | restricted | request+requested_at | — | مرتبط ومختبَر — لا يكرر إشعار تقديم الطلب القائم |
 | ترشيح موهوب بانتظار القرار (`gifted.nomination`) | gifted_care | `gt_nominations (الحالة فقط)` | scan | يومي | restricted | nomination+status+week | — | مرتبط ومختبَر — متابعة الحالة فقط: رقم الترشيح وحالته ومدة الانتظار — بلا اسم أو مجالات أو مؤشرات؛ لا يصل للأسرة |

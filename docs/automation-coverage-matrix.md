@@ -113,7 +113,7 @@
 
 | المصدر | الحدث | الحالة | السبب / الخدمة |
 |---|---|---|---|
-| التكليفات الإدارية | ds.admin_tasks | منفّذ ومختَبَر | adm_tasks |
+| التكليفات الإدارية | ds.admin_tasks | منفّذ ��مختَبَر | adm_tasks |
 | وثائق المجموعة والمدارس | ds.org_docs | منفّذ ومختَبَر | org_docs (غير المؤرشفة) |
 | وثائق وعقود الموظفين | ds.hr_docs | منفّذ ومختَبَر | hr_documents (النسخة المعتمدة) + hr_contracts |
 | صيانة المباني والمركبات | ds.maintenance | منفّذ ومختَبَر | mt_requests |
@@ -195,7 +195,7 @@
 | تأخر الرد على محادثة عميل (`cs.reply.late`) | support_sla_tick |
 | تسجيل حالة صحية (`health.event.recorded`) | — |
 | موعد التقييم الشهري (`ev.monthly.due`) | ev_monthly_tick |
-| تقدي�� طلب إداري (`adm.request.submitted`) | إشعار للمعالج قائم |
+| تقديم طلب إداري (`adm.request.submitted`) | إشعار للمعالج قائم |
 | إنشاء تكليف إداري (`adm.task.created`) | adm_task_create يُشعر المكلَّف |
 | قرب موعد تكليف (`adm.task.due_soon`) | adm_daily_reminders (18:00) |
 | إرسال إشعار من البوابة (`bc.notice.sent`) | bc_* يرسل بنفسه |

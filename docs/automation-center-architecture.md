@@ -109,7 +109,7 @@
 
 ### 1.9 الصلاحيات والنطاقات
 
-- `perm_roles`, `perm_role_grants`, `perm_assignments`, `perm_overrides`, `perm_log`؛ الف��ص `perm_allows(_school,_section,_action)` = `_perm_base` + منح − منع.
+- `perm_roles`, `perm_role_grants`, `perm_assignments`, `perm_overrides`, `perm_log`؛ الفحص `perm_allows(_school,_section,_action)` = `_perm_base` + منح − منع.
 - تفعيل الأقسام لكل منظمة: `org_sections` + `section_enabled(_org,_section)` (الافتراضي مفعّل)، سجل `org_section_log`.
 - المالك: `is_org_owner`؛ مدير المنصة: `platform_admins`.
 - الواجهة: `src/components/perm-tree.tsx` (شجرة واحدة لكل محرر).

@@ -49,7 +49,7 @@ async def main():
         eid = e[0]["id"] if e else None
         # edit: national ID + version with leading zero, passport, licence
         await p.goto(B + "/app/hr?emp=" + json.dumps(eid)); await p.wait_for_timeout(4000)
-        await p.get_by_role("button", name="ت��ديل الملف").click(); await p.wait_for_timeout(1000)
+        await p.get_by_role("button", name="تعديل الملف").click(); await p.wait_for_timeout(1000)
         await p.select_option("#hr-id_type", "national"); await p.fill("#hr-national_id", "1098765432"); await p.fill("#hr-id_version", "0042")
         await p.fill("#hp-passport_no", "N1234567"); await p.fill("#hp-passport_issue", "2030-01-01"); await p.fill("#hp-passport_expiry", "2029-01-01"); await p.wait_for_timeout(300)
         err = await p.get_by_role("alert").filter(has_text="تاريخ انتهاء الجواز يسبق تاريخ إصداره").count()

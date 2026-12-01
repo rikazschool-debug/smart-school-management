@@ -91,7 +91,7 @@ try {
   check("student blocked from another student", !!(await S1.rpc("family_child", { _student: k3 })).error);
   check("student cannot read payment settings", !!(await S1.rpc("fin_pay_get", { _school: S[0] })).error);
 
-  const good = { banks: [{ bank: "بنك تجربة", holder: "مدرسة الأسرة", iban: "SA03 8000 0000 6080 1016 7519" }], links: [{ label: "سداد الرسوم", url: "https://pay.example.com/s1" }], note: "تجربة" };
+  const good = { banks: [{ bank: "بنك تجربة", holder: "مدرسة الأسر��", iban: "SA03 8000 0000 6080 1016 7519" }], links: [{ label: "سداد الرسوم", url: "https://pay.example.com/s1" }], note: "تجربة" };
   check("owner saves branch bank + payment link", !(await oc.rpc("fin_pay_save", { _school: S[0], _p: good })).error);
   check("invalid IBAN refused", !!(await oc.rpc("fin_pay_save", { _school: S[0], _p: { ...good, banks: [{ bank: "x", holder: "y", iban: "SA12" }] } })).error);
   check("non-https link refused", !!(await oc.rpc("fin_pay_save", { _school: S[0], _p: { ...good, links: [{ label: "x", url: "http://pay.example.com" }] } })).error);

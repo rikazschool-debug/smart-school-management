@@ -19,7 +19,7 @@ async def main():
             pick = box.get_by_label("القاعدة التي يراجعها سند")
             await expect(pick.locator("option", has_text="صيانة قبل تجديد الشهادات")).to_have_count(1)
             await pick.select_option(F["rule"]); print("check 1 ok: saved rule listed and selected")
-            await box.get_by_role("button", name="شرح القاعدة").click()
+            await box.get_by_role("button", name="شرح القاعد��").click()
             await expect(box.get_by_text("المصدر:")).to_be_visible()
             await expect(box.get_by_text("غير مفعّلة", exact=False)).to_be_visible()
             steps = await box.locator("ol li").count(); print("check 2 ok: explanation shown, inactive, steps:", steps)
