@@ -163,7 +163,7 @@ declare t support_tickets; mgr boolean; me boolean; to_s text; days int; d jsonb
     to_s := 'in_progress'; update support_tickets set status='in_progress', resolved_at=null, closed_at=null where id=_ticket;
   elsif _action='cancel' then
     if t.status in ('closed','cancelled') then raise exception 'إجراء غير متاح'; end if;
-    if not ((me and t.status in ('new','in_progress','waiting_requester','waiting_internal')) or mgr) then raise exception 'إجراء غ��ر متاح'; end if;
+    if not ((me and t.status in ('new','in_progress','waiting_requester','waiting_internal')) or mgr) then raise exception 'إجراء غير متاح'; end if;
     if mgr and not me and length(trim(coalesce(_reason,''))) < 3 then raise exception 'اذكر سبب الإلغاء'; end if;
     to_s := 'cancelled'; update support_tickets set status='cancelled', closed_at=now() where id=_ticket;
   else raise exception 'إجراء غير معروف'; end if;

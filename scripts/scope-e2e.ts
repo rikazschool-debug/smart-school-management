@@ -163,7 +163,7 @@ try {
   check("7c the vice keeps attendance records", !man.error, man.error?.message);
 
   // ---- 8. groups/users unchanged: vice cannot create groups or manage roles ----
-  const g = await v1.c.rpc("create_group", { _org: org, _school: S, _title: "مجموعة الوكيل", _description: null, _group_type: "staff", _membership_mode: "manual", _department: null, _post_policy: "all", _allow_attachments: true, _history_policy: "all", _expires_at: null, _year: null, _members: [], _moderators: [], _owner: null, _request_key: null });
+  const g = await v1.c.rpc("create_group", { _org: org, _school: S, _title: "مجمو��ة الوكيل", _description: null, _group_type: "staff", _membership_mode: "manual", _department: null, _post_policy: "all", _allow_attachments: true, _history_policy: "all", _expires_at: null, _year: null, _members: [], _moderators: [], _owner: null, _request_key: null });
   check("8a the vice cannot create manual groups", !!g.error);
   const inv = await pr.c.rpc("invite_member", { _email: `x-${run}@rikaz.test`, _school: S, _role: "teacher", _department: null });
   check("8b the principal cannot manage users/roles (owner only)", !!inv.error || inv.data === null);

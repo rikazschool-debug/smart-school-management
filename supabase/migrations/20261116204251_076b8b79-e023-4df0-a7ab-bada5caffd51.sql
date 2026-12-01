@@ -558,7 +558,7 @@ end $$;
 create or replace function public.sv_rec_get(_id uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare r sv_records;
 begin
-  select * into r from sv_records where id=_id; if not found or not private._sv_can_read(r) then raise exception 'ا��سج�� غير موجود أو لا تملك صلاحية عرضه'; end if;
+  select * into r from sv_records where id=_id; if not found or not private._sv_can_read(r) then raise exception 'السجل غير موجود أو لا تملك صلاحية عرضه'; end if;
   return private._sv_rec_json(r) || jsonb_build_object('form_snapshot', r.form_snapshot,
     'missing', to_jsonb(private._sv_missing(r.form_snapshot->'spec', r.data)),
     'events', coalesce((select jsonb_agg(jsonb_build_object('action', e.action, 'actor', private._sv_name(e.actor), 'at', e.at, 'details', e.details) order by e.at desc) from sv_events e where e.entity='record' and e.entity_id=_id),'[]'));

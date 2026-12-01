@@ -49,7 +49,7 @@ try {
   // ---------- addresses (R04)
   check("view-only cannot save address", has(await view.c.rpc("hr_address_save", { _emp: E, _p: { city: "الرياض" } }), "غير مصرح"));
   check("bad postal code refused", has(await hr.c.rpc("hr_address_save", { _emp: E, _p: { city: "الرياض", postal_code: "12" } }), "5 أرقام"));
-  check("district without city refused", has(await hr.c.rpc("hr_address_save", { _emp: E, _p: { district: "النخيل" } }), "المدينة"));
+  check("district without city refused", has(await hr.c.rpc("hr_address_save", { _emp: E, _p: { district: "الن��يل" } }), "المدينة"));
   check("HR saves address", !(await hr.c.rpc("hr_address_save", { _emp: E, _p: { city: "الرياض", district: "النخيل", street: "شارع 15", building: "12", postal_code: "12345" } })).error);
   check("edit needs reason", has(await hr.c.rpc("hr_address_save", { _emp: E, _p: { city: "جدة" } }), "سبب"));
   await hr.c.rpc("hr_address_save", { _emp: EB, _p: { city: "الدمام", street: "طريق الملك" } });

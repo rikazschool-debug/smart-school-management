@@ -51,7 +51,7 @@ BEGIN
   SELECT * INTO en FROM enrollments WHERE student_id=st.id AND year_id=_from_year ORDER BY (status='active') DESC,created_at DESC LIMIT 1 FOR UPDATE;
   IF en.id IS NULL THEN RAISE EXCEPTION 'لا يوجد قيد مصدر'; END IF;
   IF st.status IN ('withdrawn','graduated','transferred') OR EXISTS(SELECT 1 FROM student_withdrawals WHERE enrollment_id=en.id) OR EXISTS(SELECT 1 FROM promo_items WHERE student_id=st.id AND to_year_id=_to_year) THEN skipped:=skipped||jsonb_build_object('student',st.id,'reason','unavailable'); CONTINUE; END IF;
-  IF it->>'action'<>'promote' THEN RAISE EXCEPTION 'النقل للصف ال��ال�� فقط'; END IF;
+  IF it->>'action'<>'promote' THEN RAISE EXCEPTION 'النقل للصف التالي فقط'; END IF;
   IF EXISTS(SELECT 1 FROM sections se WHERE se.id=en.section_id AND _grade_offered(_to_year,_promo_next_grade(_school,se.grade_id))) THEN RAISE EXCEPTION 'الصف التالي متاح في المدرسة الحالية'; END IF;
   SELECT x INTO opt FROM jsonb_array_elements(opts) x WHERE (x->>'school')::uuid=(it->>'receiving_school')::uuid AND (x->>'source_grade_id')::uuid=(SELECT grade_id FROM sections WHERE id=en.section_id) LIMIT 1;
   IF opt IS NULL OR NOT EXISTS(SELECT 1 FROM jsonb_array_elements(opt->'sections') x WHERE x->>'id'=it->>'section') THEN RAISE EXCEPTION 'اختر مدرسة وشعبة استقبال متاحتين'; END IF;

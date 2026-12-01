@@ -24,7 +24,7 @@ export const askSanad = createServerFn({ method: "POST" })
   })
   .handler(async ({ data, context }) => {
     const key = process.env["GEMINI_API_KEY"];
-    if (!key) return { error: "لم ��ُض��ط مفتاح Gemini بعد" };
+    if (!key) return { error: "لم يُضبط مفتاح Gemini بعد" };
     const sb = context.supabase;
     const sc = <T,>(q: T) => (data.schoolId ? (q as unknown as { eq: (c: string, v: string) => T }).eq("school_id", data.schoolId) : q);
     const pick = async (label: string, q: PromiseLike<{ data: unknown; error: unknown; count?: number | null }>) => {
@@ -150,7 +150,7 @@ export const askSanad = createServerFn({ method: "POST" })
       pick("درجات الواجبات", sb.from("homework_grades").select("homework_id,student_id,score,status").limit(150)),
       pick("الحضور (آخر الأيام)", sc(sb.from("attendance_days").select("student_id,date,status,late_minutes").order("date", { ascending: false }).limit(150))),
       pick("الفعاليات والرحلات", sc(sb.from("evt_items").select("title,kind,status,reg_opens,reg_closes,location").order("created_at", { ascending: false }).limit(30))),
-      pick("المؤشرات والحسابات المالية (ركاز)", financeFacts()),
+      pick("المؤشرات والحسابا�� المالية (ركاز)", financeFacts()),
       pick("حصص الجدول", sc(sb.from("timetable_slots").select("day,period_id,section_id,teacher_id,course_id", { count: "exact" }).limit(120))),
     ]);
     const facts = Object.fromEntries(parts.filter(Boolean) as [string, unknown][]);

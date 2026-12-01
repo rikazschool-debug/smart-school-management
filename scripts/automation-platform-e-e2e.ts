@@ -235,7 +235,7 @@ try {
   const bus = await ins("mt_buses", { org_id: org, school_id: S, code: "BUS-E-" + run, plate: "ر ك ز " + (run % 10000), created_by: owner.id, odometer: 120000 });
   const BCAT = must(await admin.from("mt_categories").select("id").eq("kind", "bus").is("parent_id", null).eq("active", true).is("org_id", null).eq("is_other", false).limit(1).single(), "bcat").id;
   const busDef = { schedule: daily, when: { var: "code", op: "contains", value: "BUS-E-" }, steps: [
-    { type: "mt_request", kind: "bus", bus: "record", key: "br", title: "صيانة دورية للباص {{code}}", description: "فحص دوري بعد تجاوز العداد", category: BCAT, priority: "normal" },
+    { type: "mt_request", kind: "bus", bus: "record", key: "br", title: "صيانة دورية للباص {{code}}", description: "فحص دو��ي بعد تجاوز العداد", category: BCAT, priority: "normal" },
     { type: "wait_until", when: { var: "out_br_status", op: "in", value: ["completed", "closed"] }, every_minutes: 15, max_minutes: 60 }] };
   check("bus request needs a bus category", !!(await rejects("ds.api.buses", { ...busDef, steps: [{ ...busDef.steps[0], category: crypto.randomUUID() }] })));
   const MB = await start("صيانة الباصات", "ds.api.buses", busDef);

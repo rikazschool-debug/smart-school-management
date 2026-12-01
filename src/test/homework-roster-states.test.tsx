@@ -33,7 +33,7 @@ it("homework selection loads active students only after choosing the course and 
   await screen.findByLabelText("المقرر والشعبة");
   fireEvent.change(screen.getByLabelText("المستهدفون"), { target: { value: "selected" } });
   expect(state.queries.mock.calls.filter(([table]) => table === "enrollments")).toHaveLength(0);
-  fireEvent.change(screen.getByLabelText("المقرر والشعبة"), { target: { value: "course" } });
+  fireEvent.change(screen.getByLabelText("الم��رر والشعبة"), { target: { value: "course" } });
   await screen.findByLabelText("طالب اصطناعي");
   expect(state.filters.mock.calls.filter(([table]) => table === "enrollments")).toEqual([["enrollments", "section_id", "section"], ["enrollments", "year_id", "year"], ["enrollments", "status", "active"]]);
 });

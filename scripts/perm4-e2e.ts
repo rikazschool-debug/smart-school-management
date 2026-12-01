@@ -59,7 +59,7 @@ try {
   check("1 owner creates a group in a branch and across branches", !g1.error && !g2.error, [g1.error, g2.error]);
   const gp = await pA.c.rpc("create_group", grp(org, A, "لجنة المدير"));
   const gpB = await pA.c.rpc("create_group", grp(org, B, "مدير في فرع آخر"));
-  const gpO = await pA.c.rpc("create_group", grp(org, null, "مدير ��بر الفروع"));
+  const gpO = await pA.c.rpc("create_group", grp(org, null, "مدير عبر الفروع"));
   check("2 principal creates in own school only", !gp.error && !!gpB.error && !!gpO.error, [gp.error, gpB.data, gpO.data]);
   const denied = await Promise.all([vp, dh, sa, tSci].map((u) => u.c.rpc("create_group", grp(org, A, "محاولة"))));
   check("3 vice principal, dept head, student affairs and teacher cannot create a group (direct RPC)", denied.every((d) => !!d.error), denied.map((d) => d.data));

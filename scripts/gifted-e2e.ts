@@ -168,7 +168,7 @@ async function main() {
   check("verification stored with verifier", w0.verify === "verified" && !!w0.verifier && w0.files.length === 1 && w0.members.length === 2, w0);
   const achCount = wl.filter((w) => w.kind === "achievement").length, partCount = wl.filter((w) => w.kind === "participation").length;
   check("group achievement stored once; participation separate", achCount === 1 && partCount === 1 && wl.some((w) => w.id === part), [achCount, partCount]);
-  const ed = await co.c.rpc("gt_work_save", { _school: S, _id: W, _rev: 3, _p: { ...ach, result: "المركز الأ��ل مكرر" } }); const w1 = ((await co.c.rpc("gt_work_list", { _school: S })).data as any[]).find((w) => w.id === W);
+  const ed = await co.c.rpc("gt_work_save", { _school: S, _id: W, _rev: 3, _p: { ...ach, result: "المركز الأول مكرر" } }); const w1 = ((await co.c.rpc("gt_work_list", { _school: S })).data as any[]).find((w) => w.id === W);
   check("editing verified work returns it to pending", !ed.error && w1.verify === "pending", [ed.error, w1?.verify]);
   check("stale work rev refused", !!(await co.c.rpc("gt_work_save", { _school: S, _id: W, _rev: 3, _p: ach })).error);
   check("kind cannot change", !!(await co.c.rpc("gt_work_save", { _school: S, _id: W, _rev: 4, _p: { ...ach, kind: "project" } })).error);
