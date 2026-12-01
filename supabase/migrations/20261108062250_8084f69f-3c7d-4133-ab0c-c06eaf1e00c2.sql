@@ -74,7 +74,7 @@ begin
     raise exception 'لست معلم الحصة الأولى لهذه الشعبة';
   end if;
   if a.rev <> _rev then raise exception 'تغيّر الكشف من جلسة أخرى، أعد التحميل'; end if;
-  if a.status='approved' and coalesce(length(trim(_reason)),0) < 3 then raise exception 'سبب التعديل مطلوب ب��د الاعتماد'; end if;
+  if a.status='approved' and coalesce(length(trim(_reason)),0) < 3 then raise exception 'سبب التعديل مطلوب بعد الاعتماد'; end if;
   for m in select * from jsonb_array_elements(coalesce(_marks,'[]')) loop
     st := m->>'status';
     if st not in ('present','absent','late','excused') then raise exception 'حالة غير صحيحة'; end if;

@@ -195,7 +195,7 @@ function CollectDialog({ f, studentId, onClose, onDone }: { f: Fin; studentId: s
       const r = await db.rpc("sf_student_receipts", { _student: studentId });
       return ((r.data as Row[] | null) ?? []).find((x) => x["collection_id"] === data) ?? null;
     },
-    onSuccess: (r) => { if (r === "pending") { toast.success("سُجّلت الحوالة: بانتظار الاعتماد"); onDone(); return; } toast.success(r ? tx("sf.t48", { p0: r["number"] }) : tx("sf.612")); if (r) setReceipt(r); else onDone(); }, onError: (e) => toast.error(arabicError(e)),
+    onSuccess: (r) => { if (r === "pending") { toast.success("سُجّلت الحوالة: ��انتظار الاعتماد"); onDone(); return; } toast.success(r ? tx("sf.t48", { p0: r["number"] }) : tx("sf.612")); if (r) setReceipt(r); else onDone(); }, onError: (e) => toast.error(arabicError(e)),
   });
   if (receipt) return (
     <Dialog open onOpenChange={(o) => !o && onDone()}>

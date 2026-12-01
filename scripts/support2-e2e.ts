@@ -104,7 +104,7 @@ try {
   const trP = await act(pr1, T, "transfer", B, "اختصاص فرع ب");
   const trNo = await act(owner, T, "transfer", B, null);
   const r0 = await rev(owner, T);
-  const trOk = await act(owner, T, "transfer", B, "الم��لم المختص في فرع ب", r0);
+  const trOk = await act(owner, T, "transfer", B, "المعلم المختص في فرع ب", r0);
   const trDup = await act(owner, T, "transfer", A, "إعادة", r0);
   const [p1, p2, ow, a2] = await Promise.all([get(pr1, T), get(pr2, T), get(owner, T), get(tchA2, T)]);
   const ev = (ow.data?.events ?? []).find((e: any) => e.action === "transfer");

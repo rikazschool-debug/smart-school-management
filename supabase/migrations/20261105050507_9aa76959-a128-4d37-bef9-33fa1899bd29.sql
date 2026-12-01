@@ -373,7 +373,7 @@ create or replace function public.hr_letter_reissue(_id uuid, _reason text) retu
 language plpgsql security definer set search_path=public as $$
 declare l hr_letters; nid uuid;
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم ت��جيل الدخول'; end if;
   select * into l from hr_letters where id=_id for update;
   if not found or not _hr_l_ok(l.employee_id,'issue') or _hr_l_self(l.employee_id) then raise exception 'غير موجود أو غير مصرح'; end if;
   if l.status <> 'issued' then raise exception 'إعادة الإصدار للخطابات الصادرة فقط'; end if;

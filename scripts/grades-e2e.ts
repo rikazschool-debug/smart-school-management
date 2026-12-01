@@ -296,7 +296,7 @@ try {
   const pulled = await te.c.rpc("gb_pull_homework", { _gb: G2, _item: hA, _homework: hws, _method: "sum", _missing: "require_all" });
   check("pull writes only computable students (1)", pulled.data === 1, pulled);
   const twice = await te.c.rpc("gb_homework_preview", { _gb: G2, _item: hB, _homework: [hw2.data!.id] });
-  check("homework already counted in another item refused", !!twice.error && /��رت��ن/.test(twice.error.message), twice.error?.message);
+  check("homework already counted in another item refused", !!twice.error && /مرتين/.test(twice.error.message), twice.error?.message);
   const src = (await te.c.from("gradebook_entries").select("hw_method, hw_source").eq("gradebook_id", G2).eq("student_id", s1.id).eq("item_id", hA).single()).data;
   check("source method and grade versions stored", src?.hw_method === "sum:require_all" && src?.hw_source?.length === 2, src);
 
