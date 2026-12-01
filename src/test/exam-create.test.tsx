@@ -4,7 +4,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 import { ExamCreate } from "@/components/homework/exam-create";
 const calls = vi.hoisted(() => ({ save: vi.fn(), navigate: vi.fn(), enrollmentQueries: vi.fn(), enrollmentFilters: vi.fn(), emptyRoster: false }));
 vi.mock("@tanstack/react-router", () => ({ Link: ({ children }: { children: React.ReactNode }) => <span>{children}</span>, useNavigate: () => calls.navigate }));
-vi.mock("@/lib/session", () => ({ useSchool: () => ({ schoolId: "school", schoolName: "مدرسة اختبار" }), arabicError: (e: Error) => e.message }));
+vi.mock("@/lib/session", () => ({ useSchool: () => ({ schoolId: "school", schoolName: "مد��سة اختبار" }), arabicError: (e: Error) => e.message }));
 vi.mock("@/lib/school-perms", () => ({ useSchoolPerms: () => ({ "bt_homework.create": true, "bt_homework.view": true }) }));
 vi.mock("@/components/crud-page", () => ({ db: {
   from: (table: string) => { if (table === "enrollments") calls.enrollmentQueries(); const result = { data: table === "courses" ? [{ id: "course", section_id: "section", year_id: "year", subjects: { name: "الرياضيات" }, academic_years: { name: "1448" }, terms: { name: "الأول" }, sections: { name: "أ", grade_id: "grade", grades: { name: "الخامس", stage_id: "stage", stages: { name: "الابتدائية" } } } }] : calls.emptyRoster ? [] : [{ student_id: "student", students: { full_name: "طالب اختبار", csmart_no: null } }], error: null }; const query = { select: () => query, eq: (key: string, value: unknown) => { if (table === "enrollments") calls.enrollmentFilters(key, value); return query; }, then: (resolve: (r: object) => void) => Promise.resolve(result).then(resolve) }; return query; },

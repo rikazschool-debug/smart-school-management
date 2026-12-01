@@ -670,7 +670,7 @@ begin
     if lk is null then raise exception 'بانتظار إعداد الربط المالي: لا يُؤكد القيد أو الصرف قبل أن يسجل المالك الربط المعتمد'; end if;
     if length(btrim(coalesce(_ref,''))) < 2 then raise exception 'اكتب المرجع'; end if;
     if _action='post' then
-      if r.posting_status='posted' then raise exception 'القيد مُرحّل'; end if;
+      if r.posting_status='posted' then raise exception 'القيد مُرحّ��'; end if;
       update hr_pay_runs set posting_status='posted', posting_ref=btrim(_ref), posted_by=auth.uid(), posted_at=now(), rev=rev+1 where id=_id;
     else
       if r.payment_status='paid' then raise exception 'المسير مدفوع'; end if;

@@ -9,7 +9,7 @@ begin
   if _spec ? 'steps' and jsonb_typeof(_spec->'steps')<>'boolean' then raise exception 'إعداد الخطوات غير صالح'; end if;
   if _spec ? 'print' and jsonb_typeof(_spec->'print')<>'object' then raise exception 'إعدادات الطباعة غير صالحة'; end if;
   for f in select x from jsonb_array_elements(_spec->'sections') s, jsonb_array_elements(s->'fields') x loop
-    if coalesce(f->>'key','')='' or coalesce(btrim(f->>'label'),'')='' then raise exception 'كل حقل يحتاج مفتاحًا وتسمية'; end if;
+    if coalesce(f->>'key','')='' or coalesce(btrim(f->>'label'),'')='' then raise exception 'ك�� حقل يحتاج مفتاحًا وتسمية'; end if;
     if f->>'key' !~ '^[a-z][a-z0-9_]{0,39}$' then raise exception 'مفتاح الحقل «%» يقبل حروفًا لاتينية صغيرة وأرقامًا فقط', f->>'label'; end if;
     if f->>'key' = any(keys) then raise exception 'مفتاح حقل مكرر: %', f->>'key'; end if;
     if f->>'type' not in ('text','textarea','date','datetime','number','select','goals','actions','recs','list','indicators') then raise exception 'نوع حقل غير معروف: %', f->>'type'; end if;
@@ -142,7 +142,7 @@ begin
      {"key":"goals","label":"الأهداف","type":"goals","required":true,"help":"لكل هدف مؤشر تحقق وخط أساس ومستهدف. إن لم يتوفر خط الأساس اكتب «غير متوفر — يُجمع في أول متابعة»."}]},
    {"title":"الأنشطة والدعم","fields":[
      {"key":"actions","label":"الأنشطة","type":"actions","required":true,"help":"رتّبها حسب التسلسل؛ لكل نشاط مسؤول وموعد وشاهد متوقع."},
-     {"key":"support_kind","label":"نوع الدعم الأساسي","type":"select","options":["برنامج تدريبي","تدريس مصغر","زيارة تبادلية","قراءة موجهة","��جتمع تعلم مهني","إرشاد فردي"]}]},
+     {"key":"support_kind","label":"نوع الدعم الأساسي","type":"select","options":["برنامج تدريبي","تدريس مصغر","زيارة تبادلية","قراءة موجهة","مجتمع تعلم مهني","إرشاد فردي"]}]},
    {"title":"التطبيق والأثر","fields":[
      {"key":"application_evidence","label":"كيف سيظهر التطبيق في الصف؟","type":"textarea","required":true,"example":"يستخدم المعلم بطاقات الخروج في ثلاث حصص أسبوعيًا ويعدّل خطة الحصة التالية بناءً عليها."},
      {"key":"impact_measure","label":"كيف سيُقاس الأثر في تعلم الطلاب؟","type":"textarea","required":true,"help":"قياس يناسب الهدف. لا يُستنتج الأثر من الحضور أو الرضا."},

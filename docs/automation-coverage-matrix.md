@@ -42,7 +42,7 @@
 | إدارة المدرسة | جداول المناوبة المنشورة | `duty_rosters` | منفّذ ومختَبَر | ds.api.duty_rosters | _api_rows_all:duty_rosters |
 | إدارة المدرسة | تكليفات المناوبة | `duty_assignments` | منفّذ ومختَبَر | ds.api.duty_assignments | _api_rows_all:duty_assignments |
 | إدارة المدرسة | الاجتماعات المدرسية | `admin_meetings` | منفّذ ومختَبَر | ds.api.admin_meetings | _api_rows_all:admin_meetings |
-| إدارة المدرسة | قرارات الاجتماعات | `admin_decisions` | منفّذ ومختَبَر | ds.api.admin_decisions | _api_rows_all:admin_decisions |
+| إدارة ال��در��ة | قرارات الاجتماعات | `admin_decisions` | منفّذ ومختَبَر | ds.api.admin_decisions | _api_rows_all:admin_decisions |
 | إدارة المدرسة | المباني | `school_buildings` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | إدارة المدرسة | المرافق والقاعات | `school_rooms` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | الطلاب والقبول | طلبات التسجيل | `admissions` | منفّذ ومختَبَر | ds.api.admissions | _api_rows_all:admissions |
@@ -138,7 +138,7 @@
 
 ## التفاعل بعد حفظ المعاملة
 
-التفاعل خلال دورة العامل التالي مربوط حاليًا لـ39 مصدرًا من 39 مصدر بيانات مختبر. بقية المصادر تبقى على المسح المجدول؛ التغطية الفورية الكاملة غير مكتملة.
+التفاعل خلال دورة العامل التالي مربوط حاليًا لـ39 مصدرًا من 39 مصدر بيانات مختبر. ب��ية المصادر تبقى على المسح المجدول؛ التغطية الفورية الكاملة غير مكتملة.
 
 - `ds.admin_tasks`
 - `ds.api.admin_decisions`

@@ -27,7 +27,7 @@ async function wati(path: string, init?: RequestInit) {
   return JSON.parse(text || "{}") as Record<string, unknown>;
 }
 /** WATI workspace (tenant) id, needed only by legacy v1 routes (voice notes). */
-function tenant() { const t = process.env["WATI_TENANT_ID"] ?? "1056520"; if (!/^\d+$/.test(t)) throw new Error("رقم حساب WATI غير صالح"); return t; }
+function tenant() { const t = process.env["WATI_TENANT_ID"] ?? "1056520"; if (!/^\d+$/.test(t)) throw new Error("رقم ح��اب WATI غير صالح"); return t; }
 async function admin() { return (await import("@/integrations/supabase/client.server")).supabaseAdmin; }
 async function mustAdmin(sb: { rpc: (f: never, a?: never) => PromiseLike<{ data: unknown; error: unknown }> }) {
   const { data, error } = await sb.rpc("wa_ok" as never);
@@ -464,7 +464,7 @@ export const waTemplates = createServerFn({ method: "POST" })
   .middleware([requireWatiInboxAuth])
   .inputValidator((d: { conv: string }) => { if (!UUID.test(d.conv)) throw new Error("bad"); return d; })
   .handler(async ({ data, context }) => {
-    if (!(await caps(context.supabase, data.conv)).template) throw new Error("لا تملك صلاحي�� «إرسال قوالب واتساب» لهذه المحادثة");
+    if (!(await caps(context.supabase, data.conv)).template) throw new Error("لا تملك صلاحية «إرسال قوالب واتساب» لهذه المحادثة");
     try { return { ok: true as const, templates: await liveTemplates() }; }
     catch (e) { return { ok: false as const, templates: [] as WaTpl[], error: e instanceof Error ? e.message.slice(0, 160) : "WATI" }; }
   });

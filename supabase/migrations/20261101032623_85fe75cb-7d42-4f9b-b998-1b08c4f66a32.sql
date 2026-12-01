@@ -793,7 +793,7 @@ declare c record; v int; u uuid; begin
   update circulars set title=btrim(_title), body=coalesce(_body,''), version=v, requires_ack=c.requires_ack or coalesce(_requires_new_ack,false) where id=_id;
   if coalesce(_requires_new_ack,false) then update circular_recipients set ack_required_version=v where circular_id=_id; end if;
   for u in select user_id from circular_recipients where circular_id=_id and user_id<>auth.uid() loop
-    perform _notify(u, c.school_id, 'circular', 'تحديث تعميم (الإصدار ' || v || '): ' || btrim(_title), case when _requires_new_ack then 'يتطلب إقرارًا جديدًا' else null end, '/app/communication?tab=circulars&circular=' || _id, 'circ:' || _id || ':' || v);
+    perform _notify(u, c.school_id, 'circular', 'تحديث تعميم (الإص��ار ' || v || '): ' || btrim(_title), case when _requires_new_ack then 'يتطلب إقرارًا جديدًا' else null end, '/app/communication?tab=circulars&circular=' || _id, 'circ:' || _id || ':' || v);
   end loop;
   perform _audit(c.org_id, c.school_id, null, _id, 'circular_revise', jsonb_build_object('version', v, 'new_ack', _requires_new_ack));
   return v;

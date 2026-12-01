@@ -272,7 +272,7 @@ export function canEditSchedule(role: Role) {
 
 export type ScheduleTab = "timetable" | "subs" | "settings";
 /** «الجدول المدرسي» tabs: principal builds/substitutes/settings; the vice views the published timetable of their scope and keeps daily substitutes;
- *  everyone else sees only «جدولي» (their scoped view). */
+ *  everyone else sees only «��دولي» (their scoped view). */
 export function scheduleTabs(role: Role): ScheduleTab[] {
   if (canEditSchedule(role)) return ["timetable", "subs", "settings"];
   if (role === "vice_principal") return ["timetable", "subs"];

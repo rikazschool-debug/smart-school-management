@@ -815,7 +815,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 |---|---|---|---|---|
 | العرض والإدارة (au_view / au_manage) | كامل | بمنح من الشجرة + تفويض نشط فقط | بمنح من الشجرة + تفويض نشط فقط | لا |
 | المراجعة والرفض والإيقاف وإعادة التشغيل | كامل | بمنح + تفويض | بمنح + تفويض | لا |
-| الاعتماد والتفعيل | كامل (والعالية الخطورة له وحده) | بمنح + تفويض، ليس لقاعدته، وليس للعالية | لا (حتى لو مُنحت) | لا |
+| الاعتماد والتفعيل | كامل (والعالية الخطورة له وحده) | بمنح + ��فويض، ليس لقاعدته، وليس للعالية | لا (حتى لو مُنحت) | لا |
 | الإعدادات والإيقاف الطارئ والتفويض والمصفوفة | فقط | لا | لا | لا |
 
 
@@ -823,7 +823,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 | الإجراء | من يستطيع |
 |---|---|
 | الاستعلام عن مصدر (au_query) والقوائم (au_lookup) | مدير النظام؛ أو صاحب au_manage (designer/create/edit/simulate) مع تفويض ساري يغطي المدرسة والقسم، **و** صلاحية عرض القسم الأصلي للمصدر في كل مدرسة ضمن الطلب |
-| الاستعلام على «كل المدارس» أو الوثائق المركزية | مدير النظام، أو تفويض بلا قيد مدارس |
+| الاستعلام على «كل المدارس» أو الوثائق الم��كزية | مدير النظام، أو تفويض بلا قيد مدارس |
 | قراءة الدليل (au_sources) | عبر au_registry فقط وبالشروط نفسها؛ لا وصول مباشر للجدول |
 | الدوال الداخلية _au_ds/_au_srcp/_au_check_params/_sf_balances | لا أحد من المستخدمين (الخادم فقط) |
 | مصادر دليل التكاملات (ds.api.*، 33 مصدرًا) | كما في au_query؛ ويُشترط الإجراء الحقيقي لقسم المصدر في كل مدرسة (مثل meetings:organize، circulars:publish، gate:operate، وإلا view)؛ المصادر المركزية تتطلب تفويضًا يشمل البيانات المركزية؛ إيقاف القسم منصّيًا يُخفي البيانات |
@@ -885,6 +885,6 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 ### موجز 579 — اختبار فقط
 - النقل يتطلب can_place_students في المدرستين وكتابة العامين؛ لا ينشئ حسابًا أو رابط أسرة جديدًا.
 - كتابة الحضور وأصل المطالبة تتطلب year_writable؛ السداد يتحقق من مدرسة كل مطالبة ويمنع خلط مدارس في تحصيل واحد.
-- الأسرة تقرأ المطالبات الأصلية عبر رابطها المتحقق؛ التقرير يحتفظ بتاريخ المدرسة الأصلية. وصول واجهة المحاسب بعد النقل غير ��كتمل.
+- الأسرة تقرأ المطالبات الأصلية عبر رابطها المتحقق؛ التقرير يحتفظ بتاريخ المدرسة الأصلية. وصول واجهة المحاسب بعد النقل غير مكتمل.
 
 2026-12-01 (stages/grades rename/remove, course save): school_year_structure_rename/_remove are SECURITY DEFINER with live is_org_owner plus open-year checks (anon/PUBLIC revoked; non-owner refused in test). subject_save is SECURITY INVOKER, so subjects RLS (_ws_ok_schools academic_subjects edit) still decides writers; it only adds the school/year stage-grade check.

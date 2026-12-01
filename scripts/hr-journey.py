@@ -27,7 +27,7 @@ async def main():
         await o.get_by_label("رقم الهوية / الإقامة").fill("0012345678"); await o.get_by_label("تاريخ المباشرة").fill("2026-08-20")
         await o.get_by_role("button", name="حفظ الموظف").click(); await o.wait_for_timeout(3000)
         await o.screenshot(path=SH + "1_owner_file.png")
-        panel = o.get_by_role("region", name="ملف معلم التجربة")
+        panel = o.get_by_role("region", name="ملف مع��م التجربة")
         check("4 saved file opens: number, full ID with leading zeros, teacher link", await panel.count() == 1 and await panel.get_by_text("E0001").count() >= 1 and await panel.get_by_text("0012345678").count() == 1 and await panel.get_by_text("سجل المعلم: معلم التجربة").count() == 1)
         # second branch assignment
         await panel.get_by_role("button", name="تعيين جديد").click()

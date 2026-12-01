@@ -4,14 +4,14 @@
 
 - المعاينة التي قدّمها المستخدم: `https://de465eba-d58f-4044-a96f-e509a0f51668-00-2hirn3vv6u77u.expo.sisko.replit.dev/`؛ السماح للأصل فقط، دون `/` أو مسار أو معاملات.
 - فحص HTTPS الخارجي للمسارات الثلاثة الحالية، باستخدام هذا Origin وطلب POST و`Access-Control-Request-Headers: content-type`، أعاد OPTIONS=405 و`Allow: POST` دون أي ترويسات CORS. هذا يمنع المتصفح من إرسال طلب JSON التالي.
-- HTML وحزمة JavaScript الفعلية للمعاينة أعادا 200؛ `callPlatform` يستعمل POST مع `Content-Type: application/json` و`Accept: application/json` دون credentials أو Authorization. `Accept` ترويسة آمنة لا تحتاج إضافة إلى Allow-Headers؛ المطلوب Content-Type وحده.
+- HTML وحزمة JavaScript الفعلية للم��اي��ة أعادا 200؛ `callPlatform` يستعمل POST مع `Content-Type: application/json` و`Accept: application/json` دون credentials أو Authorization. `Accept` ترويسة آمنة لا تحتاج إضافة إلى Allow-Headers؛ المطلوب Content-Type وحده.
 - الإنتاج عند الفحص هو صورة `c3b14b15f3e991146e7169c6d5202cca49d59723`، سليمة. فرع المراجعة بدأ من main عند `080d95659ed557a93004638f4278305bee3669b2`؛ ملفات دخول الجوال وتوجيه Nginx متطابقة بينهما. توجد تعديلات أخرى في main؛ هذا التغيير لا يعتمد نشرها تلقائيًا.
 
 ## التغيير المحدد
 
 في طبقة HTTP الخاصة بـ`request-code` و`verify-code` و`student-login` فقط:
 
-- مقارنة Origin بالنص الكامل المعتمد، دون `*` أ�� مطابقة suffix/نطاق Replit كامل أو الثقة بترويسات forwarded.
+- مقارنة Origin بالنص الكامل المعتمد، دون `*` أو مطابقة suffix/نطاق Replit كامل أو الثقة بترويسات forwarded.
 - OPTIONS المطابق للأصل وPOST والترويسة Content-Type يعيد 204 وجسمًا فارغًا، قبل قراءة جسم الطلب أو تحميل وحدة الدخول أو استدعاء قاعدة/مزود إرسال.
 - ترويسات النجاح: `Access-Control-Allow-Origin` للأصل المحدد، و`Access-Control-Allow-Methods: POST` و`Access-Control-Allow-Headers: Content-Type`؛ لا Allow-Credentials ولا Expose-Headers ولا Max-Age.
 - أي أصل آخر أو طلب طريقة/ترويسة غير معتمد في preflight يعاد 403 دون ترويسات سماح. OPTIONS غير المرتبط بالمعاينة يحتفظ بسلوك المنع القائم.
