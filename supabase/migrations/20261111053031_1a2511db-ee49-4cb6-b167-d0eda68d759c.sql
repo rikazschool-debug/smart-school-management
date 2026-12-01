@@ -11,5 +11,5 @@ up as (update memberships m set school_id=(select id from b) from mv where m.id=
 insert into access_audit(org_id, school_id, action, target_user, target_membership, before, after, reason)
 select (select org_id from b), (select id from b), 'membership_branch_fix', up.user_id, up.id,
   jsonb_build_object('school_id', up.old_school), jsonb_build_object('school_id',(select id from b)),
-  'مطابقة فرع حساب الدخول مع ملف الموارد البشرية (طلب ��لمالك)'
+  'مطابقة فرع حساب الدخول مع ملف الموارد البشرية (طلب المالك)'
 from up;

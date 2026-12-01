@@ -199,7 +199,7 @@ begin
     if not _bc_visible(n) then raise exception 'غير مصرح' using errcode='42501'; end if;
     return jsonb_build_object('ref',n.ref,'count',n.recipient_count,'already',true);
   end if;
-  if n.status <> 'draft' then raise exception 'المسودة ملغاة'; end if;
+  if n.status <> 'draft' then raise exception 'المسودة م��غاة'; end if;
   if _rev is distinct from n.rev then raise exception 'تغيّرت المسودة؛ راجع المعاينة من جديد'; end if;
   t := _bc_target(n.org_id, n.target, 'send');
   if not _bc_can_all(t,'send') then raise exception 'لا تملك صلاحية الإرسال لكل الفروع المختارة' using errcode='42501'; end if;

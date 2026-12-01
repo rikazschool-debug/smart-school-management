@@ -330,7 +330,7 @@ begin
   if f is null then raise exception 'تاريخ السريان مطلوب'; end if;
   if ub is null then raise exception 'حدد هل يُخصم النوع من رصيد'; end if;
   if cm is null or cm not in ('calendar','work') then raise exception 'حدد طريقة احتساب الأيام'; end if;
-  if ub and ad is null then raise exception 'حدد الاستحقاق السنوي ��ال��يام'; end if;
+  if ub and ad is null then raise exception 'حدد الاستحقاق السنوي بالأيام'; end if;
   if ad is not null and (ad < 0 or ad > 365) then raise exception 'الاستحقاق السنوي غير صحيح'; end if;
   if mx is not null and (mx <= 0 or mx > 365) then raise exception 'الحد الأعلى للطلب غير صحيح'; end if;
   if cm='work' and not exists(select 1 from hr_leave_settings where org_id=_org and cardinality(work_days) > 0) then raise exception 'حدد أيام العمل أولًا قبل سياسة تحتسب أيام العمل'; end if;

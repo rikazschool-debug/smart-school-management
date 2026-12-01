@@ -95,7 +95,7 @@ begin
   spec := $j${"teacher":true,"ack":true,"approve":"principal","create":["supervisor"],"autofill":["الفرع","المعلم","المشرف"],"steps":true,"print":{"section_breaks":false},
   "sections":[
    {"title":"سياق الزيارة","fields":[
-     {"key":"scheduled_at","label":"المو��د المجدول","type":"datetime","required":true},
+     {"key":"scheduled_at","label":"الموعد المجدول","type":"datetime","required":true},
      {"key":"actual_at","label":"الوقت الفعلي للزيارة","type":"datetime","required":true},
      {"key":"lesson","label":"الدرس أو الحصة","type":"text","required":true,"example":"رياضيات — الثاني المتوسط/2 — الحصة الثالثة — الكسور العشرية"},
      {"key":"visit_kind","label":"نوع الزيارة","type":"select","required":true,"options":["مجدولة","بطلب المعلم","متابعة"]},

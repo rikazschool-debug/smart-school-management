@@ -28,7 +28,7 @@
 - `ADMS_TEST_DB_URL=postgres://postgres@127.0.0.1:55432/postgres BRIDGE_SRC=<bridge/service> NODE_PATH=node_modules bun scripts/adms-v1-isolated.ts` — **53/53** على Postgres محلي مؤقت (ليس قاعدة المشروع) بأسرار اصطناعية، منها **5 فحوص مشتركة مع كود الجسر الحقيقي** (Store + Worker + API القراءة الموقّع من حزمة التسليم 2.0.0): مزامنة موقّعة، عدم ظهور مكتب البواخر، تسليم حركتين بإيصالات دائمة، فقد الإقرار بعد COMMIT ← retry بالمعرف نفسه ← delivered بالإيصال نفسه دون صف ثانٍ.
 - المعاينة: المسار يرد 503 `intake_disabled` على POST و405 على GET. لم يُرسل أي طلب إلى الجسر الحي أو قاعدة الإنتاج.
 
-## الأسرار المطلوبة لاحقًا (لا تُرسل في الم��ادثة)
+## الأسرار المطلوبة لاحقًا (لا تُرسل في المحادثة)
 تُضاف كأسرار خادمية في المشروع عند قرار التفعيل:
 - `ADMS_REGISTRY_KEYS` — مصفوفة JSON لكل مؤسسة: `rikaz_org_id`, `bridge_org_id`, `base_url` (`https://attendance.kalmalki.com`), `key_id`, `secret` (≥32).
 - `ADMS_INGEST_KEYS` — مصفوفة JSON: `key_id`, `secret`, `bridge_org_id`, `rikaz_org_id`, `scope: "events:ingest"`, `enabled`, واختياريًا `not_before`/`expires_at` (يسمح بمفتاحين أثناء التدوير).

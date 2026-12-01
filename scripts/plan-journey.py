@@ -26,7 +26,7 @@ async def main():
             await o.locator("#plan-course").wait_for(timeout=20000); await o.locator("#plan-course").select_option(index=1)
             await o.screenshot(path=SH + f"step1_{tag}.png")
             await nxt(o); await o.locator("#plan-skill").fill("جمع الكسور"); await o.locator("#plan-skill").press("Enter")
-            await o.locator("#plan-need").fill("يخطئ في توحيد المقامات"); await o.get_by_label("ا��تب��ر تشخيصي").check(); await o.get_by_label("عدد الإجابات الصحيحة من إجمالي").check()
+            await o.locator("#plan-need").fill("يخطئ في توحيد المقامات"); await o.get_by_label("اختبار تشخيصي").check(); await o.get_by_label("عدد الإجابات الصحيحة من إجمالي").check()
             await o.get_by_label("الإجابات الصحيحة", exact=True).fill("1"); await o.get_by_label("إجمالي الأسئلة").fill("5"); await o.screenshot(path=SH + f"step2_{tag}.png")
             # leaving with unsaved changes asks first
             links = o.locator("aside a[href^='/app']")

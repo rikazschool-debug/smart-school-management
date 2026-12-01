@@ -375,7 +375,7 @@ export const waTransfer = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     if (data.kind === "operator") { try { await syncOperatorEmails(await admin()); } catch { /* keep stored emails */ } }
     const b = await context.supabase.rpc("wa_transfer_begin" as never, { _conv: data.conv, _school: data.school, _kind: data.kind, _code: data.code, _note: data.note ?? null, _key: data.key } as never);
-    if (b.error) throw new Error((b.error as { message?: string }).message ?? "غير مصرح");
+    if (b.error) throw new Error((b.error as { message?: string }).message ?? "غير ��صرح");
     const t = b.data as unknown as { id: string; repeat: boolean; status: string };
     const a = await admin();
     if (t.repeat && t.status !== "pending") return { id: t.id, status: t.status };

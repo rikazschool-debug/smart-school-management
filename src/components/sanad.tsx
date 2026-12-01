@@ -66,7 +66,7 @@ export function Sanad({ schoolId, role, roleLabel }: { schoolId: string | null; 
         <div role="dialog" aria-label={tl("المساعد سند")} className="fixed inset-x-2 bottom-2 z-50 flex h-[75vh] flex-col overflow-hidden rounded-2xl border bg-card shadow-2xl sm:inset-x-auto sm:end-5 sm:bottom-5 sm:w-[400px]">
           <div className="flex items-center gap-3 border-b bg-primary px-4 py-3 text-primary-foreground">
             <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary-foreground/15"><Bot className="size-5" /></span>
-            <div className="min-w-0 flex-1"><p className="font-semibold">{tl("سند")}</p><p className="truncate text-xs opacity-80">{tl("��جيب من سجلاتك فقط")} · {roleLabel}</p></div>
+            <div className="min-w-0 flex-1"><p className="font-semibold">{tl("سند")}</p><p className="truncate text-xs opacity-80">{tl("يجيب من سجلاتك فقط")} · {roleLabel}</p></div>
             <button type="button" onClick={() => setOpen(false)} aria-label={tl("إغلاق")}><X className="size-5" /></button>
           </div>
           <div className="flex-1 space-y-3 overflow-y-auto p-4">

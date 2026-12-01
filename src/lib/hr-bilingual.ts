@@ -49,13 +49,13 @@ const DICT: Record<string, string> = {
   "بكالوريوس": "Bachelor's", "ماجستير": "Master's", "دكتوراه": "PhD", "دبلوم": "Diploma", "ثانوي": "High School", "ثانويه عامه": "High School", "متوسط": "Intermediate", "ابتدائي": "Primary",
   // specialization / department
   "رياضيات": "Mathematics", "الرياضيات": "Mathematics", "لغه عربيه": "Arabic Language", "اللغه العربيه": "Arabic Language", "لغه انجليزيه": "English Language",
-  "اللغه الانجليزيه": "English Language", "علوم": "Science", "العلوم": "Science", "فيزياء": "Physics", "كيمياء": "Chemistry", "احياء": "Biology", "حاسب الي": "Computer Science",
+  "اللغه الانجليزيه": "English Language", "علوم": "Science", "العلوم": "Science", "فيزياء": "Physics", "كيمي��ء": "Chemistry", "احياء": "Biology", "حاسب الي": "Computer Science",
   "الحاسب الالي": "Computer Science", "دراسات اسلاميه": "Islamic Studies", "الدراسات الاسلاميه": "Islamic Studies", "اجتماعيات": "Social Studies", "تربيه بدنيه": "Physical Education",
   "تربيه فنيه": "Art Education", "رياض اطفال": "Kindergarten", "اداره اعمال": "Business Administration", "تعليم": "Education", "الاداره": "Administration",
   "الشؤون التعليميه": "Academic Affairs", "شؤون الطلاب": "Student Affairs", "الماليه": "Finance", "الصيانه": "Maintenance", "النقل": "Transport", "المشتريات": "Procurement",
   // payment / banks
   "تحويل بنكي": "Bank Transfer", "نقدي": "Cash", "نقدا": "Cash", "شيك": "Cheque", "مصرف الراجحي": "Al Rajhi Bank", "الراجحي": "Al Rajhi Bank", "البنك الاهلي": "Saudi National Bank",
-  "الاهلي": "Saudi National Bank", "بنك الرياض": "Riyad Bank", "بنك البلاد": "Bank Albilad", "بنك الانماء": "Alinma Bank", "مصرف الانماء": "Alinma Bank", "البنك ا��سعودي الفرنسي": "Banque Saudi Fransi",
+  "الاهلي": "Saudi National Bank", "بنك الرياض": "Riyad Bank", "بنك البلاد": "Bank Albilad", "بنك الانماء": "Alinma Bank", "مصرف الانماء": "Alinma Bank", "البنك السعودي الفرنسي": "Banque Saudi Fransi",
   "البنك العربي الوطني": "Arab National Bank", "بنك الجزيره": "Bank AlJazira", "البنك السعودي للاستثمار": "Saudi Investment Bank", "ساب": "SAB",
 };
 const DN = new Map(Object.entries(DICT).map(([k, v]) => [norm(k), v]));

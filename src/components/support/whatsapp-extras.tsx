@@ -93,7 +93,7 @@ type SendFile = { name: string; mime: string; b64: string; caption?: string; voi
 const toB64 = async (b: Blob) => { const buf = new Uint8Array(await b.arrayBuffer()); let s = ""; for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode(...buf.subarray(i, i + 0x8000)); return btoa(s); };
 const VOICE_MIME = () => (typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported?.("audio/ogg;codecs=opus") ? "audio/ogg;codecs=opus" : null);
 
-/** Composer with two clearly separate modes: «رد واتساب» (goes to the customer) and «ملا��ظة داخلية» (Rikaz only, never sent). */
+/** Composer with two clearly separate modes: «رد واتساب» (goes to the customer) and «ملاحظة داخلية» (Rikaz only, never sent). */
 export function Composer({ conv, sending, onSend, owner }: { conv: string; sending: boolean; owner: boolean; onSend: (p: { text?: string; file?: SendFile }) => Promise<boolean> }) {
   const qc = useQueryClient();
   const [mode, setMode] = useState<"reply" | "note">("reply");
