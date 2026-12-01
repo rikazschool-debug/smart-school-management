@@ -12,7 +12,7 @@ begin
   if exists(select 1 from pp_tags where org_id=_org and lower(name)=lower(n) and id is distinct from _id) then raise exception 'يوجد وسم بالاسم نفسه'; end if;
   if _id is null then insert into pp_tags(org_id,name,color,kinds,active,created_by) values(_org,n,_color,_kinds,coalesce(_active,true),auth.uid()) returning id into r;
   else update pp_tags set name=n,color=_color,kinds=_kinds,active=coalesce(_active,true),updated_at=now() where id=_id and org_id=_org returning id into r;
-    if r is null then raise exception 'الوسم ��ير موجود'; end if; end if;
+    if r is null then raise exception 'الوسم غير موجود'; end if; end if;
   return r;
 end $$;
 create or replace function public.pp_caps(_school uuid) returns jsonb language sql stable security definer set search_path to 'public' as $$

@@ -276,7 +276,7 @@ declare c record; h record; nid uuid; types text[]; crit jsonb; csum numeric; mx
   if att > 10 then raise exception 'الحد الأقصى للمحاولات 10'; end if;
   select * into pol from _file_policy(c.school_id);
   ftypes := case when _d ? 'file_types' and jsonb_typeof(_d->'file_types')='array' and jsonb_array_length(_d->'file_types')>0 then array(select jsonb_array_elements_text(_d->'file_types')) else null end;
-  if ftypes is not null and not (ftypes <@ pol.allowed_types) then raise exception 'أنواع الملفات يجب أن تكون ضمن سيا��ة المدرسة'; end if;
+  if ftypes is not null and not (ftypes <@ pol.allowed_types) then raise exception 'أنواع الملفات يجب أن تكون ضمن سياسة المدرسة'; end if;
   fmax := nullif(_d->>'file_max_bytes','')::bigint;
   if fmax is not null and (fmax <= 0 or fmax > pol.max_bytes) then raise exception 'حجم الملف يتجاوز سياسة المدرسة'; end if;
   sel := array(select jsonb_array_elements_text(coalesce(_d->'students','[]'))::uuid);
@@ -658,7 +658,7 @@ declare s record; h record; g record; sc numeric; begin
   sc := _hw_check_score(h, _score, _criteria);
   select * into g from homework_grades where submission_id=_sub for update;
   if g is not null then
-    if g.rev <> coalesce(_rev, -1) then raise exception 'عُدّل هذا التصحيح في جلسة أخرى؛ أعد تحمي�� الصفحة'; end if;
+    if g.rev <> coalesce(_rev, -1) then raise exception 'عُدّل هذا التصحيح في جلسة أخرى؛ أعد تحميل الصفحة'; end if;
     if g.published_at is not null then raise exception 'النتيجة منشورة؛ استخدم «تعديل نتيجة منشورة» مع ذكر السبب'; end if;
     update homework_grades set score=sc, criteria_scores=coalesce(_criteria,'[]'), feedback=nullif(_feedback,''), status=case when _final then 'graded' else 'in_progress' end,
       attempt_no=s.attempt_count, rubric_version=h.version, needs_review=false, graded_by=auth.uid(), graded_at=now(), rev=rev+1 where id=g.id returning rev into g.rev;

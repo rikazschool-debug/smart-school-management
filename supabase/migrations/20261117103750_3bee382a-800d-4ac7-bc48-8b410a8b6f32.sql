@@ -57,7 +57,7 @@ begin
 
   {"key":"plan_followup","title":"متابعة تنفيذ الخطة",
    "purpose":"متابعة إنجاز إجراء من إجراءات الخطة، مع فصل حالة الإنجاز عن الشاهد وعن تحقق الأثر.",
-   "acceptance":"حا��ة إنجاز، وسبب عند التأخر أو التعذر، ووصف الدليل إن وُجد، وحالة أثر مستقلة؛ غياب الدليل ليس ضعفًا في الأداء.",
+   "acceptance":"حالة إنجاز، وسبب عند التأخر أو التعذر، ووصف الدليل إن وُجد، وحالة أثر مستقلة؛ غياب الدليل ليس ضعفًا في الأداء.",
    "note":"نموذج داخلي من إعداد ركاز.",
    "refs":[{"s":"moe","use":"متابعة تنفيذ الخطط الإشرافية","limits":"صياغة داخلية."}],
    "spec":{"approve":"principal","autofill":["الخطة","الموعد"],"create":["supervisor","principal"],"steps":true,"sections":[
@@ -120,7 +120,7 @@ begin
    "spec":{"approve":"principal","create":["supervisor","principal"],"steps":true,"sections":[
     {"title":"البرنامج","fields":[
       {"key":"title","label":"عنوان البرنامج","type":"text","required":true},
-      {"key":"kind","label":"النوع","type":"select","required":true,"options":["ورشة","درس تطبيقي","تبادل زيارات","دورة","مجتمع تعلم","قراءة موجهة"]},
+      {"key":"kind","label":"النوع","type":"select","required":true,"options":["ورشة","درس تطبيقي","تبادل زيارات","دورة","مجتمع تعلم","قراءة موج��ة"]},
       {"key":"starts","label":"التاريخ","type":"date","required":true},
       {"key":"ends","label":"تاريخ الانتهاء","type":"date"},
       {"key":"hours","label":"الساعات المخططة","type":"number","required":true,"help":"الساعات المعتمدة تُحسب من الحضور الفعلي فقط."},

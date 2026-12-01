@@ -277,7 +277,7 @@ function AddEmployee({ org, m, onClose, onDone }: { org: string; m: HrMe; onClos
                   </select>
                   <p className="mt-1 text-xs text-muted-foreground">{t("hr.home.rolesNote")}</p></div>
               </> : <div className="grid gap-3 md:grid-cols-2">
-                <div><Label htmlFor="hr-acc">{bi("account", "الحساب الموجود")}</Label>
+                <div><Label htmlFor="hr-acc">{bi("account", "الحساب الموجو��")}</Label>
                   <select id="hr-acc" className={selectCls("mt-1 w-full")} value={f.user_id} onChange={(e) => e.target.value ? pickAccount(e.target.value) : set("user_id", "")}>
                     <option value="">{t("hr.home.noAcc")}</option>{cand.data!.accounts.map((a) => <option key={a.user_id} value={a.user_id}>{a.name} — {(a.schools ?? []).map((s) => s.name).join("، ")}</option>)}
                   </select></div>
@@ -374,7 +374,7 @@ function EmpFields({ f, set, sensitive, withStatus, loginPhone, px, setPx, only,
       {on("job") && <>
         {withNo && F("employee_no", "الرقم الوظيفي", "text", { dir: "ltr", placeholder: t("hr.home.empNoPh") })}
         {F("job_title", "المسمى الوظيفي")}
-        {F("hire_date", only ? "تاريخ الالتحاق" : "تاريخ الم��اش��ة", "date")}
+        {F("hire_date", only ? "تاريخ الالتحاق" : "تاريخ المباشرة", "date")}
       </>}
       {on("contact") && <>
         {F("phone", loginPhone ? "رقم الجوال المعتمد للدخول" : "الجوال", "tel", { dir: "ltr", inputMode: "tel", placeholder: "05xxxxxxxx" })}

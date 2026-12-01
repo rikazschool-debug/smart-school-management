@@ -69,7 +69,7 @@ async def main():
         await page.get_by_role("button", name=re.compile("تأكيد استيراد 1")).click()
         await page.get_by_text("النتيجة:").wait_for(timeout=60000)
         r2 = await page.locator("[role=dialog]").inner_text()
-        check("5 uploading the same file again reuses records (no duplicates)", r2.count("موجود مسبقًا") >= 1, r2[:700])
+        check("5 uploading the same file again reuses records (no duplicates)", r2.count("م��جود مسبقًا") >= 1, r2[:700])
         await page.keyboard.press("Escape"); await page.wait_for_timeout(500)
         await page.get_by_placeholder(re.compile("بحث")).first.fill("طالب قالب أول"); await page.wait_for_timeout(2500)
         check("5b display name typed in the file is what the list shows", await page.get_by_text("طالب القالب").count() >= 1)

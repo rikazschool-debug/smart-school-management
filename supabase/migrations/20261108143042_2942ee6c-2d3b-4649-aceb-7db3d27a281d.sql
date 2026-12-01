@@ -5,7 +5,7 @@ returns jsonb language plpgsql security definer set search_path=public as $$
 declare me uuid := auth.uid(); o uuid := school_org(_school); op pp_ops; res jsonb := '[]'; i uuid; r record; s text; st text; msg text; m record; nok int := 0; nref int := 0; nfail int := 0; rsn text := nullif(btrim(coalesce(_reason,'')),''); hit boolean;
 begin
   if me is null or o is null then raise exception 'ليست لديك صلاحية لهذا الإجراء'; end if;
-  if _kind not in ('teacher','student','guardian') or _action not in ('tag_add','tag_remove','account_on','account_off','org_login_on','org_login_off') then raise exception 'إجراء غير معر��ف'; end if;
+  if _kind not in ('teacher','student','guardian') or _action not in ('tag_add','tag_remove','account_on','account_off','org_login_on','org_login_off') then raise exception 'إجراء غير معروف'; end if;
   if not (is_org_owner(o) or perm_allows(_school,'people','bulk')) then raise exception 'ليست لديك صلاحية لهذا الإجراء'; end if;
   if _ids is null or cardinality(_ids) = 0 or cardinality(_ids) > 2000 then raise exception 'حدد من 1 إلى 2000 سجل'; end if;
   if _action not like 'tag_%' and rsn is null then raise exception 'السبب مطلوب'; end if;

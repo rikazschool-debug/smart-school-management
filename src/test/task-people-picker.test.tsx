@@ -51,7 +51,7 @@ it("visit host picker filters by academic stage and job title, without functiona
   const ui = render(<QueryClientProvider client={client}><PeoplePicker purpose="visit_host" label="المسؤول" school="branch" single compact value={[]} onChange={vi.fn()} /></QueryClientProvider>);
   const group = within(ui.getByRole("group", { name: "المسؤول" }));
   await group.findByRole("option", { name: "الابتدائية" });
-  expect(group.queryByRole("combobox", { name: "القسم التعليمي" })).toBeNull();
+  expect(group.queryByRole("combobox", { name: "القسم ال��عليمي" })).toBeNull();
   fireEvent.change(group.getByRole("combobox", { name: "المرحلة التعليمية" }), { target: { value: "primary" } });
   fireEvent.change(group.getByRole("combobox", { name: "المسمى الوظيفي" }), { target: { value: "معلم علوم" } });
   await waitFor(() => expect(rpc).toHaveBeenCalledWith("people_pick_visit_host", expect.objectContaining({ _school: "branch", _stage: "primary", _title: "معلم علوم", _dept: null })));

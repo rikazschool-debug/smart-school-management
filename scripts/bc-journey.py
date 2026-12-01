@@ -38,7 +38,7 @@ async def main():
         await g.goto(B + "/app/notifications"); await g.wait_for_timeout(3500)
         check("4 guardian (phone) sees it once", await g.get_by_text("اجتماع أولياء الأمور").count() == 1)
         await g.screenshot(path=SH + "2_guardian_phone.png")
-        await g.get_by_text("اجتماع أولياء الأمور").first.click(); await g.wait_for_timeout(3500)
+        await g.get_by_text("اجتماع أ��لي��ء الأمور").first.click(); await g.wait_for_timeout(3500)
         check("4a guardian opens the notice page with its attachment", "/app/notice/" in g.url and await g.get_by_label("تنزيل agenda.pdf").count() == 1, g.url)
         reqs = []; g.context.on("request", lambda r: reqs.append(r.url))
         await g.get_by_label("تنزيل agenda.pdf").click(); await g.wait_for_timeout(5000)

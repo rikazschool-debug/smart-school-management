@@ -106,7 +106,7 @@ async def main():
         cp=await browser.new_context(locale='ar'); p=await cp.new_page()
         p.on('pageerror',lambda e:errors.append(str(e)))
         await sign_in(p,B,F['principal'],F['password'],f'/app/auto-reports/{F["document"]}')
-        await p.get_by_text('الملفات المحفوظة ��لى الخادم:',exact=True).wait_for(timeout=30000)
+        await p.get_by_text('الملفات المحفوظة على الخادم:',exact=True).wait_for(timeout=30000)
         check('principal opens only the shared document', await p.get_by_text('يرجى البدء بإجراءات التجديد.',exact=False).count()>0)
         async with p.expect_popup() as new:
             await p.get_by_role('button',name='PDF',exact=True).click()
