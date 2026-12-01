@@ -29,7 +29,7 @@ create or replace function public._wa_conv_ok(_conv uuid) returns public.wa_conv
 declare c wa_conversations;
 begin
   select * into c from wa_conversations where id=_conv;
-  if not found or _wa_access(c) is null then raise exception 'غير مصرح' using errcode='42501'; end if;
+  if not found or _wa_access(c) is null then raise exception 'غ��ر مصرح' using errcode='42501'; end if;
   return c;
 end $$;
 

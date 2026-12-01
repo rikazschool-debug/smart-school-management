@@ -51,7 +51,7 @@ async def main():
                 ["طالب قالب رابع", "0" + nid(6)[1:], "05/04/2015", "ذكر", "الأول الابتدائي", "أ"]]
         for i, r in enumerate(rows):
             for j, v in enumerate(r): ws.cell(i + 2, col(K[j]), v)
-        ws.cell(2, col("الاسم الم��روض"), "طالب القالب")
+        ws.cell(2, col("الاسم المعروض"), "طالب القالب")
         wb.save(D / "tpl-students-filled.xlsx")
         tv = await run_import(page, D / "tpl-students-filled.xlsx")
         await page.screenshot(path=str(SH / "t1_students_preview.png"))
@@ -71,7 +71,7 @@ async def main():
         r2 = await page.locator("[role=dialog]").inner_text()
         check("5 uploading the same file again reuses records (no duplicates)", r2.count("موجود مسبقًا") >= 1, r2[:700])
         await page.keyboard.press("Escape"); await page.wait_for_timeout(500)
-        await page.get_by_placeholder(re.compile("بحث")).first.fill("طالب قالب أول"); await page.wait_for_timeout(2500)
+        await page.get_by_placeholder(re.compile("ب��ث")).first.fill("طالب قالب أول"); await page.wait_for_timeout(2500)
         check("5b display name typed in the file is what the list shows", await page.get_by_text("طالب القالب").count() >= 1)
         await page.get_by_placeholder(re.compile("بحث")).first.fill("")
         # old template (before display name / C-Smart columns): still read by header names

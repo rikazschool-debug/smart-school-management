@@ -29,7 +29,7 @@ async function provision(actor: string, org: string, p: { uid?: string; username
     if (c.error) return { error: c.error.message };
     uid = c.data.user!.id; created = true; tr.addUser(uid);
   }
-  const r = await admin.rpc("_staff_provision", { _actor: actor, _org: org, _uid: uid, _is_new: created, _username: p.username ?? null, _name: "موظف " + p.username, _base: p.base, _schools: p.schools, _roles: p.roles, _reason: "اختب��ر" });
+  const r = await admin.rpc("_staff_provision", { _actor: actor, _org: org, _uid: uid, _is_new: created, _username: p.username ?? null, _name: "موظف " + p.username, _base: p.base, _schools: p.schools, _roles: p.roles, _reason: "اختبار" });
   if (r.error && created) await admin.auth.admin.deleteUser(uid!);
   return { uid, error: r.error?.message };
 }

@@ -134,7 +134,7 @@ const a2old = await outsider.c.rpc("accept_invitation", { _token: t2 });
 check("old token dead after resend", !!a2old.error, a2old.error);
 await admin.from("invitations").update({ expires_at: new Date(Date.now() - 1000).toISOString() }).eq("id", i2.data);
 const a3 = await outsider.c.rpc("accept_invitation", { _token: r2.data });
-check("reject expired invite", !!a3.error && a3.error.message.includes("ان��هت"), a3.error);
+check("reject expired invite", !!a3.error && a3.error.message.includes("انتهت"), a3.error);
 const auto = await outsider.c.rpc("accept_my_invitations");
 check("expired not auto-accepted", auto.data === 0, auto);
 await owner.c.rpc("resend_invitation", { _id: i2.data });

@@ -107,7 +107,7 @@ begin
   for x in select * from jsonb_array_elements(coalesce(_fields,'[]')) loop
     v := nullif(btrim(coalesce(_a->>(x->>'key'), '')), '');
     if v is null then
-      if _strict and (x->>'required')::boolean then raise exception '��لحقل «%» مطلوب', x->>'label'; end if;
+      if _strict and (x->>'required')::boolean then raise exception 'الحقل «%» مطلوب', x->>'label'; end if;
       continue;
     end if;
     if x->>'type'='number' and v !~ '^-?\d+(\.\d+)?$' then raise exception 'الحقل «%» يقبل رقمًا', x->>'label'; end if;

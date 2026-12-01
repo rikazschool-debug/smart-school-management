@@ -154,7 +154,7 @@ declare org uuid; r text; t support_tickets; existing uuid; begin
   insert into support_tickets(scope, org_id, school_id, requester, requester_role, student_id, category_id, title, body, priority, client_key)
     values (_scope, org, _school, auth.uid(), r, _student, _category, left(trim(_title),200), left(trim(_body),8000), _priority, _client_key) returning * into t;
   perform _support_event(t.id, 'created', null, 'new', jsonb_build_object('priority', _priority));
-  perform _support_notify(t, true, 'support', 'تذكرة دعم جديدة', 'created');
+  perform _support_notify(t, true, 'support', 'ت��كرة دعم جديدة', 'created');
   return t.id;
 end $$;
 

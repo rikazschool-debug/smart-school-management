@@ -135,7 +135,7 @@ async function main() {
   const stc = await user("stc", "طالب لاحق");
   await owner.c.rpc("invite_member", { _email: stc.email, _school: S, _role: "student" }); await stc.c.rpc("accept_my_invitations");
   const C = await ins("sections", { name: "ج", grade_id: grade.id, year_id: year.id, capacity: 30 });
-  const s5 = await ins("students", { full_name: "طالب بلا حساب" }); await ins("enrollments", { student_id: s5.id, section_id: C.id, year_id: year.id });
+  const s5 = await ins("students", { full_name: "طالب ب��ا حساب" }); await ins("enrollments", { student_id: s5.id, section_id: C.id, year_id: year.id });
   const gC = (await admin.from("conversations").select("id").eq("section_id", C.id).eq("group_type", "class").single()).data!.id;
   ok("31 group without eligible accounts has only the principal", (await mem(gC)).every((x) => x.reasons.includes("principal")) && one(await mem(gC), stc.id).length === 0);
   await admin.from("students").update({ user_id: stc.id }).eq("id", s5.id);

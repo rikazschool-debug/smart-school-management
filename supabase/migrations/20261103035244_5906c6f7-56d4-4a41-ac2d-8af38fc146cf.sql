@@ -33,7 +33,7 @@ declare before jsonb; after jsonb; org uuid := school_org(_school); begin
   if _kind not in ('vice','supervisor') then raise exception 'نوع نطاق غير صالح'; end if;
   if not exists(select 1 from memberships m where m.user_id=_user and m.school_id=_school and m.is_active
       and m.role = (case _kind when 'vice' then 'vice_principal' else 'supervisor' end)::app_role) then
-    raise exception 'المستخدم لا يحمل هذا الدور ��ي المدرسة'; end if;
+    raise exception 'المستخدم لا يحمل ه��ا الدور ��ي المدرسة'; end if;
   if exists(select 1 from unnest(coalesce(_teachers,'{}')) x where not exists(select 1 from teachers t where t.id=x and t.school_id=_school)) then raise exception 'معلم من خارج المدرسة'; end if;
   if exists(select 1 from unnest(coalesce(_departments,'{}')) x where not exists(select 1 from departments d where d.id=x and d.school_id=_school)) then raise exception 'قسم من خارج المدرسة'; end if;
   if _kind='vice' then

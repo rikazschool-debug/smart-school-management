@@ -31,7 +31,7 @@ grant all on public.sv5_imports to service_role; alter table public.sv5_imports 
 grant all on public.sv5_mastery to service_role; alter table public.sv5_mastery enable row level security;
 
 create or replace function private._sv5_mastery_guard() returns trigger language plpgsql set search_path=public as $$ begin
- if old.status in ('published','retired') and (new.levels is distinct from old.levels or new.title is distinct from old.title or new.version is distinct from old.version or new.published_at is distinct from old.published_at) then raise exception 'مستويات الإتقان المنشورة لا تُعدّل؛ أنشئ إصدارًا جديدًا'; end if;
+ if old.status in ('published','retired') and (new.levels is distinct from old.levels or new.title is distinct from old.title or new.version is distinct from old.version or new.published_at is distinct from old.published_at) then raise exception 'مستويات الإتقان المن��ور�� لا تُعدّل؛ أنشئ إصدارًا جديدًا'; end if;
  return new; end $$;
 create trigger sv5_mastery_guard before update on public.sv5_mastery for each row execute function private._sv5_mastery_guard();
 

@@ -40,7 +40,7 @@ begin
            {"s":"etec","use":"بناء خطة التحسين على نتائج التقويم","limits":"استرشادي؛ ليس أداة التقويم الخارجي."}],
    "spec":{"approve":"principal","autofill":["الفرع","المعد","التاريخ"],"create":["supervisor","principal"],"steps":true,"sections":[
     {"title":"المجال والأولوية","fields":[
-      {"key":"domain","label":"المجال","type":"select","required":true,"options":["التدريس","نواتج التعل��","التوجيه الطلابي","الأنشطة المدرسية"]},
+      {"key":"domain","label":"المجال","type":"select","required":true,"options":["التدريس","نواتج التعلم","التوجيه الطلابي","الأنشطة المدرسية"]},
       {"key":"priority","label":"الأولوية ومبرّرها","type":"textarea","required":true,"example":"ضعف توظيف التقويم أثناء التعلم في الصفوف العليا؛ ظهر في 7 من 10 زيارات هذا الفصل."},
       {"key":"data_source","label":"مصدر البيانات","type":"select","required":true,"options":["زيارات صفية","نتائج اختبارات","تقويم ذاتي للمدرسة","تقويم خارجي","استبانات","أخرى"]},
       {"key":"need_evidence","label":"الدليل الذي بُنيت عليه الأولوية","type":"textarea","required":true,"help":"صف البيانات باختصار. إن لم تتوفر بيانات كافية فاكتب ذلك صراحة."},
@@ -152,7 +152,7 @@ begin
       {"key":"observed_via","label":"كيف لوحظ التطبيق؟","type":"select","required":true,"options":["زيارة صفية","عينة من أعمال الطلاب","تقرير المعلم","أخرى"],"when":{"field":"application","in":["طُبّق","طُبّق جزئيًا"]}},
       {"key":"application_note","label":"ملاحظة التطبيق","type":"textarea"}]},
     {"title":"الأثر","fields":[
-      {"key":"impact","label":"الأثر","type":"select","required":true,"options":["لم يُقس بعد","لم يتحقق","تحقق جزئيًا","ت��قق"]},
+      {"key":"impact","label":"الأثر","type":"select","required":true,"options":["لم يُقس بعد","لم يتحقق","تحقق جزئيًا","تحقق"]},
       {"key":"impact_evidence","label":"دليل الأثر","type":"textarea","required":true,"when":{"field":"impact","in":["تحقق","تحقق جزئيًا"]},"help":"قياس لتعلم الطلاب، لا الحضور ولا الرضا."}]}]}},
 
   {"key":"outcomes_analysis","title":"تحليل نواتج التعلم",
@@ -174,7 +174,7 @@ begin
       {"key":"limits","label":"حدود المقارنة","type":"textarea","required":true,"help":"مثل اختلاف الاختبار أو المقياس أو العينة بين فترتين."}]},
     {"title":"التحليل","fields":[
       {"key":"findings","label":"النتائج والملاحظات","type":"textarea","required":true},
-      {"key":"conclusions","label":"الاستنتاجات","type":"textarea","required":true,"help":"ما تسمح به البيانات فقط، دون ترتيب للمعلمين أو الفروع."},
+      {"key":"conclusions","label":"الاستنتاجات","type":"textarea","required":true,"help":"ما تسمح به ��لبيانات فقط، دون ترتيب للمعلمين أو الفروع."},
       {"key":"actions","label":"الإجراءات المقترحة","type":"textarea"}]}]}},
 
   {"key":"minutes","title":"محضر الاجتماع أو مجتمع التعلم",
