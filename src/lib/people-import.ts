@@ -373,7 +373,7 @@ export function validate(kind: PKind, rows: RawRow[], lk: Lookups): CheckedRow[]
       }
     } else {
       const ph = normPhone(v["phone"]);
-      if (!ph) e.push("الجوال مطلوب بصيغة 05XXXXXXXX (يدخل به الم��لم برمز واتساب)");
+      if (!ph) e.push("الجوال مطلوب بصيغة 05XXXXXXXX (يدخل به المعلم برمز واتساب)");
       data["phone"] = ph;
       if (ph) { if (seenPhone.has(ph)) e.push("الجوال مكرر في الملف"); seenPhone.add(ph); }
       const byId = nid ? lk.existingIds.get(nid) : undefined, byPhone = ph ? lk.existingPhones.get(ph) : undefined;

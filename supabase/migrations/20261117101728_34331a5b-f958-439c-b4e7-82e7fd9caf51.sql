@@ -101,7 +101,7 @@ begin
      {"key":"visit_kind","label":"نوع الزيارة","type":"select","required":true,"options":["مجدولة","بطلب المعلم","متابعة"]},
      {"key":"teacher_request","label":"ما طلبه المعلم","type":"textarea","required":true,"when":{"field":"visit_kind","eq":"بطلب المعلم"},"help":"الجانب الذي طلب المعلم الدعم فيه بكلماته."},
      {"key":"followup_of","label":"التوصية السابقة التي تتابعها الزيارة","type":"textarea","required":true,"when":{"field":"visit_kind","eq":"متابعة"}},
-     {"key":"focus","label":"محور الملاحظة المتفق عليه","type":"select","required":true,"options":["تخطيط التعلم","استراتيجيات التدريس","التقويم أثناء التعلم","بيئة التعلم وإدارة الصف","مراعاة الفروق الفردية","توظيف مصادر التعلم والتقنية"],"help":"الزيارة دعم مهني لمحور متفق علي��، وليست تقييمًا وظيفيًا."},
+     {"key":"focus","label":"محور الملاحظة المتفق عليه","type":"select","required":true,"options":["تخطيط التعلم","استراتيجيات التدريس","التقويم أثناء التعلم","بيئة التعلم وإدارة الصف","مراعاة الفروق الفردية","توظيف مصادر التعلم والتقنية"],"help":"الزيارة دعم مهني لمحور متفق عليه، وليست تقييمًا وظيفيًا."},
      {"key":"pre_meeting","label":"اللقاء القبلي مع المعلم","type":"select","options":["عُقد","لم يُعقد"]}]},
    {"title":"الممارسات الملاحظة","fields":[
      {"key":"obs","label":"الممارسات","type":"indicators","required":true,"evidence":"required",
@@ -151,7 +151,7 @@ begin
   src := jsonb_build_object('type','internal','note','نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة دون ادعاء اعتماد رسمي أو توافق كامل.',
     'refs', jsonb_build_array(
       src_etec || jsonb_build_object('use','ربط التطوير المهني بالاحتياجات ونتائج التقويم (معيار التطوير المؤسسي)','limits','النص منشور في منصة استطلاع؛ لم يُتحقق من مطابقته للإصدار النافذ.'),
-      src_lf || jsonb_build_object('use','معايير Evidence وLearning Designs وImplementation: الاحتياج من البيانات، أهداف التعلم، التطبيق والمتابعة، قياس الأثر','limits','ممارسة دولية استرشادية؛ ليست متطلبًا سعوديًا ولم يُنسخ نصها.')));
+      src_lf || jsonb_build_object('use','معايير Evidence وLearning Designs وImplementation: الاحتياج من البيا��ات، أهداف التعلم، التطبيق والمتابعة، قياس الأثر','limits','ممارسة دولية استرشادية؛ ليست متطلبًا سعوديًا ولم يُنسخ نصها.')));
   select * into v1 from sv_forms where org_id is null and key='pd_plan' and version=1;
   insert into sv_forms(org_id, school_id, key, version, title, purpose, kind, source, spec, roles, acceptance, outputs, status, based_on, created_by, updated_by, published_at)
   values (null, null, 'pd_plan', 2, 'خطة التطوير الفردية', 'خطة تطوير مهني لمعلم تبدأ من احتياج موثّق بدليل، وتحدد الأهداف والأنشطة والمسؤوليات، وكيف يظهر التطبيق في الصف وكيف يُقاس الأثر.',

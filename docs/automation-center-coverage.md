@@ -128,7 +128,7 @@
 | طلب شراء بانتظار الاعتماد (`pc.request.pending`) | procurement | `pc_requests` | scan | كل 15 دقيقة | sensitive | request_id+day | pc_alerts_tick (ساعيًا) | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | تأخر استكمال طلب التسجيل (`ad.application.stale`) | admissions | `ad_applications` | existing_job | يومي | sensitive | application_id+day | ad_alerts_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | قرب انتهاء عقد موظف (`hr.contract.expiring`) | hr_contracts | `hr_contracts` | existing_job | يومي | restricted | contract_id+expiry | hr_contract_alerts_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
-| قرب انتهاء وثيقة موظف (`hr.document.expiring`) | hr_documents | `hr_documents` | existing_job | يومي | restricted | document_id+expiry | hr_doc_alerts_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قا��مة |
+| قرب انتهاء وثيقة موظف (`hr.document.expiring`) | hr_documents | `hr_documents` | existing_job | يومي | restricted | document_id+expiry | hr_doc_alerts_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | قرب انتهاء التأمين (`hr.insurance.expiring`) | hr_insurance | `hr_*` | existing_job | يومي | restricted | policy+expiry | hr_in_alerts_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | تأخر تنفيذ الصيانة (`mt.request.late`) | maint_school | `mt_requests` | existing_job | يومي | normal | request_id+day | mt_alerts_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | قرب انتهاء وثائق المركبة (`mt.bus.docs_expiring`) | maint_bus | `mt_buses` | existing_job | يومي | normal | bus+doc+expiry | mt_alerts_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
@@ -147,7 +147,7 @@
 | إنشاء طلب تسجيل (`ad.application.created`) | admissions | `ad_applications` | trigger | فوري | sensitive | application_id | _ad_notify قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تغيير حالة طلب التسجيل (`ad.application.status`) | admissions | `ad_events` | trigger | فوري | sensitive | application_id+status | _ad_notify | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تقديم طلب إجازة (`hr.leave.requested`) | hr_leave | `hr_leave_requests` | trigger | فوري | restricted | request_id | مسار الإجازات يُشعر المدير | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
-| تكليف إداري متأخر (`adm.task.overdue`) | admin_tasks | `adm_tasks` | scan | حسب جدولة القاعدة | normal | task+due_date | adm_daily_reminders يذكّر المكلَّف قبل الموعد بيوم — لا تداخل | مرتبط ومختبَر |
+| تكليف إداري متأخر (`adm.task.overdue`) | admin_tasks | `adm_tasks` | scan | حسب جدولة القاعدة | normal | task+due_date | adm_daily_reminders يذكّر المكلَّف قبل الموعد بيوم — لا تداخل | م��تب�� ومختبَر |
 | طلب إداري بلا معالجة (`adm.request.stale`) | admin_requests | `adm_requests` | scan | حسب جدولة القاعدة | normal | request+submitted | — | مرتبط ومختبَر — لا تداخل مع إشعار التقديم القائم |
 | اعتماد أو رفض إجازة (`hr.leave.decided`) | hr_leave | `hr_leave_moves` | trigger | فوري | restricted | request_id+stage | إشعار قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | نشر واجب أو اختبار (`edu.homework.published`) | bt_homework | `homework` | trigger | فوري | normal | homework_id | hw_tick يُشعر الطلاب | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |

@@ -47,7 +47,7 @@ export function buildOpenApi(cat: SpecRes[], base: string) {
   }
   return {
     openapi: "3.0.3",
-    info: { title: "Rikaz API", version: "1.0", description: "الحذف غير متاح. مفاتيح rk_test_ تتحقق دون حفظ. كل مفتاح يرى الموارد والحقول الممنوحة له فقط." },
+    info: { title: "Rikaz API", version: "1.0", description: "الحذف غير متاح. مفاتيح rk_test_ تتحقق دون حفظ. كل مفتاح يرى الموارد والحقول الممنوحة ل�� فقط." },
     servers: [{ url: base }],
     security: [{ bearer: [] }],
     components: {

@@ -371,7 +371,7 @@ begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into b from hr_open_batches where id=_id for update;
   if not found or not _hr_open_gate(b.org_id,b.kind,case b.kind when 'leave' then 'balances' else 'approve' end) then raise exception 'غير موجود أو غير مصرح'; end if;
-  if b.rev <> _rev then raise exception 'تغيّرت ��لدفعة؛ حدّث الصفحة'; end if;
+  if b.rev <> _rev then raise exception 'تغيّرت الدفعة؛ حدّث الصفحة'; end if;
   if b.status <> 'draft' then raise exception 'الدفعة ليست مسودة'; end if;
   if b.prepared_by = auth.uid() then raise exception 'ي��تمد الدفعة شخص غير من أعدّها'; end if;
   -- re-validate on the approver's scope; totals must equal the source before anything is posted

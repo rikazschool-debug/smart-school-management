@@ -21,7 +21,7 @@ export function validateSupervisionFile(bytes: Uint8Array, mime: string, name: s
       expanded += view.getUint32(24, true);
       if (expanded > 30 * 1024 * 1024 || (view.getUint16(8, true) & 1)) throw Error("مستند مضغوط كبير أو مشفر غير مدعوم");
     }
-    if (!expanded) throw Error("بنية المستند غير ص��لح��");
+    if (!expanded) throw Error("بنية المستند غير صالحة");
     const entries = unzipSync(bytes);
     valid = !!entries["[Content_Types].xml"] && !!entries["word/document.xml"] && !Object.keys(entries).some((n) => /vba|embeddings|\.exe$|\.bin$|\.\.\//i.test(n)) && !Object.entries(entries).some(([n, b]) => n.endsWith(".rels") && /TargetMode\s*=\s*["']External/i.test(new TextDecoder().decode(b)));
   }

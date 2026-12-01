@@ -15,7 +15,7 @@ async def main():
    target='http://localhost:8080/app/supervision?tab=work&view='+path
    if who in ['t1','t2']:target+='&id='+FX['visit' if who=='t1' else 'peerVisit']
    await page.goto(target)
-   await page.get_by_role('button',name='الخطط والزيارات',exact=True).wait_for()
+   await page.get_by_role('button',name='الخطط والزيارا��',exact=True).wait_for()
    await page.screenshot(path='/tmp/browser/sv3/'+who+'.png')
    print(who,'authenticated page visible','overflow',await page.evaluate('document.documentElement.scrollWidth>innerWidth'))
    if who=='sup2':

@@ -13,7 +13,7 @@ export const STAFF_FILTERS = [
   ["job_title", "المسمى الوظيفي", "بلا مسمى وظيفي"],
   ["assignment_note", "الإسناد", "بلا إسناد"],
   ["tag", "الوسوم", ""],
-  ["account", "حالة حساب الدخول", ""],
+  ["account", "حالة حساب ال��خو��", ""],
 ] as const;
 
 export type StaffFilterKey = (typeof STAFF_FILTERS)[number][0];

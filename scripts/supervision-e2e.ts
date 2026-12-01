@@ -161,7 +161,7 @@ async function main() {
     obs: { o1: { level: "متمكن", evidence: obsEv }, o2: { state: "nl" }, o3: { level: "في طور النمو", evidence: obsEv }, o4: { state: "na", reason: "" }, o5: { level: "متمكن", evidence: obsEv }, o6: { level: "متمكن", evidence: obsEv } }, recs: [{ text: "تنويع أسئلة التقويم", follow_due: "2026-12-01" }] };
   const sv1 = await sup.c.rpc("sv_rec_save", { _id: r1, _rev: g1.rev, _p: { data: full } }); check("draft saved", !sv1.error, sv1.error);
   const sub1 = await sup.c.rpc("sv_rec_act", { _id: r1, _rev: g1.rev + 1, _action: "submit", _text: null }); check("«لا ينطبق» without reason refused", err(sub1, /سبب «لا ينطبق»/), sub1.error);
-  full.obs.o4.reason = "لا يوجد تقويم ف�� هذه الحصة";
+  full.obs.o4.reason = "لا يوجد تقويم في هذه الحصة";
   // ---- 8. stale concurrent edit ----
   const stale = await sup.c.rpc("sv_rec_save", { _id: r1, _rev: g1.rev, _p: { data: { lesson: "قديم" } } }); check("stale edit refused", err(stale, /تغيّر/), stale.error);
   const afterStale = must(await sup.c.rpc("sv_rec_get", { _id: r1 }), "g") as any; check("stale edit lost nothing", afterStale.data.lesson === "الخلية" && afterStale.data.feedback, afterStale.data.lesson);

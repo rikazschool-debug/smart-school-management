@@ -1391,7 +1391,7 @@ export const ar: Record<string, string> = {
   "ws25.gift.nominations.30": "إرفاق شاهد إضافي",
   "ws25.gift.nominations.31": "مجال الشاهد",
   "ws25.gift.nominations.32": "— المجال —",
-  "ws25.gift.nominations.33": "تاريخ الشاه��",
+  "ws25.gift.nominations.33": "تاريخ الشاهد",
   "ws25.gift.nominations.34": "وصف الشاهد",
   "ws25.gift.nominations.35": "وصف الشاهد الجديد (10 أحرف على الأقل)",
   "ws25.gift.nominations.36": "إضافة الشاهد",
