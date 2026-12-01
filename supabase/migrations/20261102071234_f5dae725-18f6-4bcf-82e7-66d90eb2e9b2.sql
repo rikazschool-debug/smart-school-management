@@ -347,7 +347,7 @@ begin
   select * into g from gradebooks where id=_gb for update;
   if g.id is null or not public._gb_admin(g.school_id) then raise exception 'النشر لمدير المدرسة أو الوكيل فقط'; end if;
   if g.status='published' then return 0; end if;
-  if g.status <> 'approved' then raise exception 'لا يُنشر إلا سجل معتمد'; end if;
+  if g.status <> 'approved' then raise exception 'لا يُنشر ��لا سجل معتمد'; end if;
   if g.approved_revision is not null and g.approved_revision <> g.revision then raise exception 'تغيّر السجل بعد الاعتماد؛ أعد اعتماده قبل النشر'; end if;
   select count(*) into inc from public._gb_roster(_gb) x where public._gb_total(_gb, x.student_id) is null;
   if inc > 0 and not coalesce(_allow_incomplete,false) then raise exception 'توجد % نتيجة غير مكتملة؛ أكّد النشر مع إظهارها «غير مكتملة» صراحة', inc; end if;

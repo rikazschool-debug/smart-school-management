@@ -217,7 +217,7 @@ declare c hr_rc_candidates; v hr_rc_vacancies;
 begin
   select * into c from hr_rc_candidates where id=_id for update; select * into v from hr_rc_vacancies where id=c.vacancy_id;
   if c.id is null or not _hr_rc_ok(v.school_id,'manage') then raise exception 'غير مصرح'; end if;
-  if c.rev <> _rev then raise exception 'تغير السجل؛ حدّث الصفحة'; end if;
+  if c.rev <> _rev then raise exception 'تغير السجل�� حدّث الصفحة'; end if;
   if c.stage in ('converted','rejected','withdrawn') then raise exception 'المرشح في حالة نهائية'; end if;
   if _stage not in ('screening','shortlisted','interview','rejected','withdrawn') then raise exception 'المرحلة تُحدد من الفرز أو المقابلة؛ العرض والقبول عبر العرض'; end if;
   if _stage in ('rejected','withdrawn') and length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اكتب السبب'; end if;

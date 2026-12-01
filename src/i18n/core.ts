@@ -32,7 +32,7 @@ export function translate(key: string, params?: Params, lang: Lang = current): s
 /** العزل ثنائي الاتجاه للأرقام والهواتف داخل نص عربي (U+2066 ... U+2069). */
 export const isolate = (s: string | number) => `\u2066${s}\u2069`;
 
-/** رمز اللغ�� للتنسيق. الأرقام لاتينية دائمًا (مثل تطبيق الجوال). */
+/** رمز اللغة للتنسيق. الأرقام لاتينية دائمًا (مثل تطبيق الجوال). */
 export const localeOf = (l: Lang = current, gregorian = false) => (l === "ar" ? (gregorian ? "ar-SA-u-ca-gregory-nu-latn" : "ar-SA-u-nu-latn") : "en-GB");
 const TZ = "Asia/Riyadh";
 export const fmtDate = (d: Date | string | number, o: Intl.DateTimeFormatOptions = { day: "numeric", month: "long", year: "numeric" }, l: Lang = current) =>

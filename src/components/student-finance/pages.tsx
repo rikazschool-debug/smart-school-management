@@ -29,7 +29,7 @@ export function Kpis({ items }: { items: [string, string, ("bad" | "good")?][] }
 function Sel({ label, value, onChange, opts }: { label: string; value: string; onChange: (v: string) => void; opts: [string, string][] }) {
   return <select aria-label={label} className={selectCls("min-w-32", true)} value={value} onChange={(e) => onChange(e.target.value)}><option value="">{label}: {tx("sf.m_all")}</option>{opts.map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>;
 }
-/** Shared list body: filters bar, exports from the same rows, table, «فتح ��لحساب» dialog on the unified student finance panel. */
+/** Shared list body: filters bar, exports from the same rows, table, «فتح الحساب» dialog on the unified student finance panel. */
 function ListPage({ title, note, kpis, filters, headers, rows, ids, names, empty, count }: { title: string; note?: string; kpis: ReactNode; filters: ReactNode; headers: string[]; rows: Cell[][]; ids: string[]; names: string[]; empty: string; count: string[] }) { const tx = useT();
   const [open, setOpen] = useState<number | null>(null); const rs = useRowSelect(rows.length);
   const meta = { title, filters: count, totals: true }; const out = rs.pick(rows);

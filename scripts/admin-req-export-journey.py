@@ -51,7 +51,7 @@ async def main():
         for r in R: ver[r[1]] = ver.get(r[1], 0) + 1
         chk("Q2 versions correct (80 v1 / 30 v2)", ver.get("إصدار 1") == 80 and ver.get("إصدار 2") == 30, ver)
         names = {r[2] for r in R}; handlers = {r[3] for r in R}; st = {r[4] for r in R}
-        chk("Q3 Arabic names of submitters/handlers", names == {"موظف مشارك", "وكيل الإدارة"} and handlers == {"موظف مس��ول", "وكيل الإدارة"}, (names, handlers))
+        chk("Q3 Arabic names of submitters/handlers", names == {"موظف مشارك", "وكيل الإدارة"} and handlers == {"موظف مسؤول", "وكيل الإدارة"}, (names, handlers))
         chk("Q4 Arabic statuses only", st and all(re.search("[a-z]", s or "") is None for s in st), st)
         from datetime import datetime, timezone, timedelta
         today = datetime.now(timezone(timedelta(hours=3))).strftime("%Y-%m-%d")

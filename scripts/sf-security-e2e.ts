@@ -22,7 +22,7 @@ async function user(tag: string) {
 try {
   const owner = await user("owner"), acc = await user("accountant"), reg = await user("registrar"), teacher = await user("teacher"), parent = await user("parent"), outsider = await user("outsider");
   const org = must(await owner.c.rpc("create_organization", { _org_name: `اختبار المالية ${run}`, _school_name: "فرع الأمان" }), "org") as string;
-  must(await outsider.c.rpc("create_organization", { _org_name: `اختبار المالية خارجي ${run}`, _school_name: "فرع خارجي" }), "org2");
+  must(await outsider.c.rpc("create_organization", { _org_name: `اختبار المالية خارجي ${run}`, _school_name: "فرع خار��ي" }), "org2");
   const S = must(await admin.from("schools").select("id").eq("org_id", org).single(), "school")!.id as string;
   for (const u of [acc, reg, teacher]) must(await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: S, role: "teacher" }), "membership");
   const grant = (u: { id: string }, acts: string[]) => owner.c.rpc("perm_apply", { _org: org, _user: u.id, _changes: { overrides: acts.map((action) => ({ section: "student_finance", action, effect: "grant", scope: "branch" })) }, _reason: "اختبار صلاحيات مالية" });

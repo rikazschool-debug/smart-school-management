@@ -36,7 +36,7 @@ select _support_patch('public.support_action(uuid,text,integer,text,text)'::regp
       raise exception ''لا يمكن الإسناد لهذا الشخص (خارج المؤسسة أو موقوف)''; end if;',
   'if nu is not null and nu = t.requester then raise exception ''لا يُسند الطلب لمقدّمه''; end if;
     if nu is not null and _support_assign_target(t, nu) is null then
-      raise exception ''لا يمكن الإسناد لهذا الشخص: خارج الفرع ولا تملك صلاحية الإحالة لفرعه، أو الحساب موقوف'' using errcode=''42501''; end if;
+      raise exception ''لا يمكن الإسناد لهذا الشخص: خارج الفرع ولا تملك صلاحية الإحالة لفرعه، أو الحساب موقو��'' using errcode=''42501''; end if;
     if nu is not null and _support_assign_target(t, nu) = ''cross'' then
       d := d || jsonb_build_object(''cross_branch'', true, ''to_school'', (select string_agg(distinct s.name, ''، '') from memberships m join schools s on s.id=m.school_id
         where m.user_id=nu and m.is_active and s.org_id=t.org_id and s.id<>t.school_id)); end if;'

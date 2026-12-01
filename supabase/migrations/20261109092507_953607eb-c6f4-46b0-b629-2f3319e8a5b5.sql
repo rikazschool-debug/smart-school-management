@@ -106,7 +106,7 @@ end $$;
 create or replace function public.hr_att_device_rotate(_id uuid) returns jsonb language plpgsql security definer set search_path=public as $$
 declare d hr_att_devices; sec text := encode(extensions.gen_random_bytes(24),'hex');
 begin
-  select * into d from hr_att_devices where id=_id; if not found or not _hrs_org(d.org_id,'hr_attendance','settings') then raise exception 'غير مصرح'; end if;
+  select * into d from hr_att_devices where id=_id; if not found or not _hrs_org(d.org_id,'hr_attendance','settings') then raise exception 'غير مصر��'; end if;
   update hr_att_devices set secret=sec, secret_rotated_at=now() where id=_id;
   perform _hr_log(d.org_id,'att_device',_id,'rotate_secret',null,null,null);
   return jsonb_build_object('id',_id,'secret',sec);

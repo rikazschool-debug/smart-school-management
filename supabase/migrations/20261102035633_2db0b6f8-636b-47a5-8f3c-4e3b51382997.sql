@@ -61,7 +61,7 @@ declare day attendance_days; sname text;
 begin
   select * into day from attendance_days where id=_day for update;
   if day.id is null or not public.att_approver(day.school_id) then raise exception 'غير مصرح'; end if;
-  if day.status <> 'pending_review' then raise exception 'السجل ليس بانتظار المراجعة'; end if;
+  if day.status <> 'pending_review' then raise exception 'السجل ليس بانتظار المر��جعة'; end if;
   if coalesce(trim(_reason),'')='' then raise exception 'سبب التصعيد مطلوب'; end if;
   if day.escalated_at is not null then raise exception 'صُعّد مسبقًا'; end if;
   update attendance_days set escalated_at=now(), escalated_by=auth.uid(), escalation_note=_reason, updated_at=now() where id=_day;
