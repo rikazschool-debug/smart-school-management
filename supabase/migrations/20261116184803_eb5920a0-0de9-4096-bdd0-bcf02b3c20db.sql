@@ -24,7 +24,7 @@ begin
   if exists(select 1 from unnest(names) v where v = '') then raise exception 'اكتب اسم كل فصل دراسي'; end if;
   if (select count(distinct v) from unnest(names) v) <> cardinality(names) then raise exception 'أسماء الفصول مكررة'; end if;
   for t in select * from jsonb_array_elements(coalesce(_terms, '[]'::jsonb)) loop
-    if (t->>'start_date') is not null and (t->>'end_date') is not null and (t->>'end_date')::date < (t->>'start_date')::date then raise exception 'تاريخ نهاية الفصل قبل بدايت��'; end if;
+    if (t->>'start_date') is not null and (t->>'end_date') is not null and (t->>'end_date')::date < (t->>'start_date')::date then raise exception 'تاريخ نهاية الفصل قبل بدايته'; end if;
     if (t->>'start_date')::date < _start or (t->>'end_date')::date > _end then raise exception 'تواريخ الفصل خارج العام الدراسي'; end if;
   end loop;
   if _old is not null and _old <> trim(_name) and exists(select 1 from academic_years y join schools sc on sc.id = y.school_id where sc.org_id = _org and y.name = trim(_name)) then raise exception 'يوجد عام دراسي بهذا الاسم'; end if;

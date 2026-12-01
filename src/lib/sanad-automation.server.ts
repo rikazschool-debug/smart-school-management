@@ -33,7 +33,7 @@ async function gemini(key: string, system: string, user: string, fast = false): 
     if (res && ![404, 429, 500, 503, 504].includes(res.status)) break;
   }
   if (!res) return { error: "تأخر رد سند، حاول مرة أخرى" };
-  if (!res.ok) { console.error("sanad-automation HTTP", res.status, (await res.text().catch(() => "")).slice(0, 300)); return { error: res.status === 429 ? "خدمة سند مزدحم�� الآن، حاول بعد دقيقة" : "تعذر الوصول إلى سند" }; }
+  if (!res.ok) { console.error("sanad-automation HTTP", res.status, (await res.text().catch(() => "")).slice(0, 300)); return { error: res.status === 429 ? "خدمة سند مزدحمة الآن، حاول بعد دقيقة" : "تعذر الوصول إلى سند" }; }
   const j = (await res.json()) as { candidates?: { finishReason?: string; content?: { parts?: { text?: string; thought?: boolean }[] } }[] };
   const text = (j.candidates?.[0]?.content?.parts ?? []).filter((p) => !p.thought).map((p) => p.text ?? "").join("").trim();
   try {

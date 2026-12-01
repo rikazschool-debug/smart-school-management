@@ -616,7 +616,7 @@ language plpgsql security definer set search_path to 'public' as $$
 declare i evt_items; begin
   select * into i from evt_items where id=_id for update;
   if i.id is null or i.kind <> 'course' or not _evt_ok(_id, 'link') then raise exception 'ليست لديك صلاحية إدارة رابط التسجيل' using errcode='42501'; end if;
-  if i.rev <> _rev then raise exception 'تغيّرت الد��رة من شخص آخر؛ حدّث الصفحة ثم أعد المحاولة'; end if;
+  if i.rev <> _rev then raise exception 'تغيّرت الدورة من شخص آخر؛ حدّث الصفحة ثم أعد المحاولة'; end if;
   if _action = 'enable' then update evt_items set link_active=true, public_token=coalesce(public_token, encode(extensions.gen_random_bytes(18),'hex')), rev=rev+1, updated_at=now() where id=_id returning * into i;
   elsif _action = 'disable' then update evt_items set link_active=false, rev=rev+1, updated_at=now() where id=_id returning * into i;
   elsif _action = 'renew' then update evt_items set public_token=encode(extensions.gen_random_bytes(18),'hex'), link_active=true, rev=rev+1, updated_at=now() where id=_id returning * into i;
@@ -830,7 +830,7 @@ declare a evt_applications; i evt_items; target text; need text; ri text := _evt
   begin
     update evt_applications set status=target, rev=rev+1, updated_at=now(),
       reason_internal=case when _action in ('reject','cancel','reconsider') then ri else reason_internal end,
-      applicant_message=case when _action in ('info','accept','reject','cancel') then coalesce(msg, case _action when 'accept' then 'تم قبول طلبك.' when 'reject' then 'نعتذر، لم يُقبل طلبك.' when 'cancel' then 'أُلغي تسجيلك.' end)
+      applicant_message=case when _action in ('info','accept','reject','cancel') then coalesce(msg, case _action when 'accept' then 'تم قبول طلبك.' when 'reject' then 'نعتذر، لم يُقبل طلبك.' when 'cancel' then 'أُ��غي تسجيلك.' end)
         when _action = 'reconsider' then 'طلبك قيد المراجعة.' else applicant_message end,
       decided_by=case when _action in ('accept','reject','cancel') then auth.uid() else decided_by end,
       decided_at=case when _action in ('accept','reject','cancel') then now() else decided_at end

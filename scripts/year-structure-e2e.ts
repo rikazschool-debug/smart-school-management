@@ -58,7 +58,7 @@ try {
   const ordered = await structure(A, y);
   check("3 grades sorted academically despite reverse addition", ordered.grades[0]?.name === "أول" && ordered.grades[1]?.name === "ثاني");
   check("4 stage counter source contains exactly two grades", ordered.grades.length === 2 && ordered.stages.length === 1);
-  check("5 duplicate stage refused", !!(await add("stage", "الابتدائية")).error);
+  check("5 duplicate stage refused", !!(await add("stage", "ا��ابتدائية")).error);
   check("6 duplicate grade refused", !!(await add("grade", "أول", stage)).error);
   check("7 other school remains unconfigured", (await structure(B, by)).grades.length === 0 && (await structure(B, by)).stages.length === 0);
   check("8 other year remains unconfigured", (await structure(A, other)).stages.length === 0);

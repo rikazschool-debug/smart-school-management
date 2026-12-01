@@ -86,7 +86,7 @@ async def main():
         h1 = await id_login(br, "h1", "الدخول إلى حساب الإدارة والموظفين", PHONE, wrong_first=True)
         t2 = await id_login(br, "t2", "الدخول ��لى حساب الإدارة والموظفين", PHONE)
         r1 = await id_login(br, "r1", "الدخول إلى حساب الإدارة والموظفين", PHONE)
-        g1 = await id_login(br, "g1", "ال��خول إلى حساب ولي الأمر", PHONE)
+        g1 = await id_login(br, "g1", "الدخول إلى حساب ولي الأمر", PHONE)
 
         # ---- B. reception: arrival + departure of today's confirmed visit ----
         await r1.goto(B + "/app/family-visits?tab=reception"); await r1.wait_for_timeout(4000)

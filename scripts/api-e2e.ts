@@ -136,7 +136,7 @@ try {
   check("20 webhook URL guard (http/IP/localhost) and event needs key read scope", !!wBad.error && !!wLoc.error && !!wEv.error, [wBad.error?.message, wEv.error?.message]);
   const w = await owner.c.rpc("api_webhook_save", { _org: org, _id: null, _p: { name: "استقبال الطلاب", key_id: lid, url: "https://example.com/rikaz-hook", events: ["student.updated"], include_data: true } });
   const wid = (w.data as any)?.webhook?.id;
-  await admin.from("students").update({ display_name: "اسم عرض ��ديد" }).eq("id", sa);
+  await admin.from("students").update({ display_name: "اسم عرض جديد" }).eq("id", sa);
   await admin.from("students").update({ display_name: "خارج النطاق" }).eq("id", sb);
   const dl = (await admin.from("api_deliveries").select("payload,status").eq("webhook_id", wid)).data ?? [];
   check("21 update queues one delivery for in-scope student only; data limited to key fields", !w.error && dl.length === 1 && dl[0]!.payload.record_id === sa && dl[0]!.status === "pending" && !("national_id" in (dl[0]!.payload.data ?? {})) && "full_name" in (dl[0]!.payload.data ?? {}), [w.error?.message, dl]);

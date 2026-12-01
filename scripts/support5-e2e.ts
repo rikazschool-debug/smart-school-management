@@ -60,7 +60,7 @@ const sm = (await owner.rpc("support_summary", { _school: null })).data as any;
 const un = await owner.rpc("support_list", { _box: "manage", _status: "unassigned" });
 check("16 unassigned ticket counted and filtered", sm?.unassigned >= 1 && ((un.data ?? []) as any[]).some((r) => r.id === o2.data) && sm.resolved >= 1, sm);
 // principal + isolation
-const pp = await p1.rpc("support_open", { _school: S2, _title: "تجاوز", _body: "فرع آخر لا أد��ره", _client_key: crypto.randomUUID() });
+const pp = await p1.rpc("support_open", { _school: S2, _title: "تجاوز", _body: "فرع آخر لا أديره", _client_key: crypto.randomUUID() });
 check("17 principal cannot open tickets for another branch", !!pp.error);
 const pc = await p1.rpc("support_new_candidates", { _school: S1, _q: null });
 check("18 principal sees only own-branch candidates", !pc.error && ((pc.data ?? []) as any[]).every((x) => x.school_name === "مدرسة الأولى"), pc.error);

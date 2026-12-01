@@ -174,7 +174,7 @@ begin
   for k in select jsonb_object_keys(coalesce(_scores,'{}')) loop
     if not k = any(_cv_codes()) then raise exception 'بند غير معروف'; end if;
     s := (_scores->>k)::int; if s < 1 or s > 5 then raise exception 'الدرجة من 1 إلى 5'; end if; end loop;
-  if (select count(*) from jsonb_object_keys(_scores)) < 24 then raise exception 'أكمل جميع البنود'; end if;
+  if (select count(*) from jsonb_object_keys(_scores)) < 24 then raise exception '��كمل جميع البنود'; end if;
   insert into cv_events(visit_id,actor,action,details) values(_id,auth.uid(),'correct',jsonb_build_object('reason',_reason,'old_version',v.version,'old_scores',v.scores,'old_notes',v.notes,'old_summary',v.summary));
   update cv_visits set scores=_scores, notes=coalesce(_notes,'{}'), summary=_summary, version=version+1, updated_at=now() where id=_id;
 end $$;

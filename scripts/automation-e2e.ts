@@ -48,7 +48,7 @@ try {
   check("closed recipient list enforced", !!bad1.error);
   const xs = await owner.c.rpc("au_rule_save", { _org: org, _id: null, _name: "x", _event: "adm.task.overdue", _schools: [SB], _def: def });
   check("school of another org rejected", !!xs.error);
-  const sv = await owner.c.rpc("au_rule_save", { _org: org, _id: null, _name: "متابعة التكليفات المتأخرة", _event: "adm.task.overdue", _schools: null, _def: def });
+  const sv = await owner.c.rpc("au_rule_save", { _org: org, _id: null, _name: "متابعة ��لتكليفات المتأخرة", _event: "adm.task.overdue", _schools: null, _def: def });
   check("owner saves draft", !sv.error, sv.error); const R = sv.data as string;
   const rr = (await admin.from("au_rules").select("active,approved_version").eq("id", R).single()).data!;
   check("new rule inactive and unapproved", rr.active === false && rr.approved_version === null, rr);

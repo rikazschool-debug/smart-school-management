@@ -23,7 +23,7 @@ describe("employee data rules", () => {
     for (const f of TEMPLATE_SECTIONS.flatMap((x) => x.fields)) expect(fieldForHeader(f.label)).toBe(f.key);
   });
   it("accepts synonyms", () => {
-    expect(fieldForHeader("ا��اسم الكامل")).toBe("full_name");
+    expect(fieldForHeader("الاسم الكامل")).toBe("full_name");
     expect(fieldForHeader("المدرسة")).toBe("school");
     expect(fieldForHeader("الفرع")).toBe("school");
   });

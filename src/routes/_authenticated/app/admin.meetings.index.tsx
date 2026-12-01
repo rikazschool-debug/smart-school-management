@@ -18,7 +18,7 @@ import { ADM_PAGE, MEETING_STATUS, PRIORITY, PagerBar, Pill, RSVP, TASK_STATUS, 
 import { useT } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/admin/meetings/")({
-  head: () => ({ meta: [{ title: "الاجتماعات والقرارات | ركاز" }, { name: "description", content: "الاجتماعات المدرسية والمحاضر والقرارات ومتابعتها" }] }),
+  head: () => ({ meta: [{ title: "الاجتماعات والقرارات | ركاز" }, { name: "description", content: "الاجتماعات المدرسية والمحاضر والقرارات ومت��بعتها" }] }),
   component: Page,
 });
 
