@@ -97,7 +97,7 @@ async function main() {
   const pv2 = await owner.c.rpc("cs_rule_preview", { _org: org, _school: S, _role: "teacher", _first: true, _at: null });
   ok("22 preview picks priority rule (welcome over off-hours) without sending", pv1.data?.match && pv1.data?.kind === "welcome" && pv2.data?.kind === "off_hours");
   ok("23 delegated replies-only person cannot manage rules", !!(await sa.c.rpc("cs_rule_save", { _org: org, _id: null, _kind: "welcome", _name: "x", _body: "x", _schools: [], _roles: [], _priority: 1, _cooldown: 1, _hours: {}, _label: "", _active: true })).error);
-  await owner.c.rpc("cs_rule_save", { _org: org, _id: ruleO.data, _kind: "off_hours", _name: "خارج الدوام", _body: "نرد في وقت الدوام", _schools: [S], _roles: [], _priority: 20, _cooldown: 1, _hours: { days: [], start: "07:00", end: "14:00" }, _label: "", _active: false });
+  await owner.c.rpc("cs_rule_save", { _org: org, _id: ruleO.data, _kind: "off_hours", _name: "خارج الدوام", _body: "ن��د في وقت الدوام", _schools: [S], _roles: [], _priority: 20, _cooldown: 1, _hours: { days: [], start: "07:00", end: "14:00" }, _label: "", _active: false });
   await owner.c.rpc("cs_rule_save", { _org: org, _id: ruleW.data, _kind: "welcome", _name: "استقبال", _body: "شكرًا لتواصلك", _schools: [], _roles: ["principal"], _priority: 10, _cooldown: 12, _hours: {}, _label: "", _active: false });
   const dm3 = await t1.c.rpc("start_direct_conversation", { _school: S, _other: sa.id }); const conv3 = (typeof dm3.data === "string" ? dm3.data : dm3.data?.[0]?.id ?? dm3.data?.id) as string;
   await t1.c.rpc("send_message", { _conv: conv3, _body: "بعد التعطيل", _client_id: crypto.randomUUID(), _reply_to: null, _files: [] });

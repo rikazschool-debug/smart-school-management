@@ -393,7 +393,7 @@ end $$;
 
 create or replace function public.hr_advance_list(_org uuid, _f jsonb) returns jsonb language plpgsql stable security definer set search_path=public as $$
 begin
-  if not _hr_mn_any(_org,'view') then raise exception 'غير مصرح'; end if;
+  if not _hr_mn_any(_org,'view') then raise exception 'غي�� مصرح'; end if;
   return coalesce((select jsonb_agg(_hr_adv_row(a,false) order by a.requested_at desc) from hr_advances a join hr_employees e on e.id=a.employee_id
     where a.org_id=_org and _hr_mn_ok(a.employee_id,'view')
       and (nullif(_f->>'status','') is null or a.status=_f->>'status')
@@ -621,7 +621,7 @@ begin
     perform _hr_pay_build(_id);
     update hr_pay_runs set rev=rev+1 where id=_id;
   elsif _action='submit' then
-    if r.status <> 'draft' or not _hr_py_ok(r.org_id,'prepare') then raise exception 'غي�� مصرح بإرسال المسير'; end if;
+    if r.status <> 'draft' or not _hr_py_ok(r.org_id,'prepare') then raise exception 'غير مصرح بإرسال المسير'; end if;
     perform _hr_pay_build(_id);
     if not exists(select 1 from hr_pay_lines where run_id=_id and status='included') then raise exception 'لا يوجد موظف مشمول في المسير'; end if;
     if exists(select 1 from hr_pay_lines where run_id=_id and status='included' and jsonb_array_length(blockers)>0) then raise exception 'يوجد موظفون بموانع يجب حلها قبل الإرسال'; end if;

@@ -104,7 +104,7 @@ begin
   op := case _method when 'GET' then 'read' when 'POST' then case when _path[3] is not null then 'action' else 'create' end when 'PATCH' then 'update' when 'PUT' then 'update' when 'DELETE' then 'delete' end;
   if op = 'action' then
     act := _path[3];
-    if not exists (select 1 from jsonb_array_elements_text(coalesce(r->'actions', '[]'::jsonb)) x where x = act) then return _api_err(404, 'unknown_action', 'الإجراء غير موجود لهذا المورد'); end if;
+    if not exists (select 1 from jsonb_array_elements_text(coalesce(r->'actions', '[]'::jsonb)) x where x = act) then return _api_err(404, 'unknown_action', 'الإجراء غ��ر موجود لهذا المورد'); end if;
     op := act;
   end if;
   if op is null then return _api_err(405, 'method_not_allowed', 'العملية غير مدعومة'); end if;

@@ -45,7 +45,7 @@ try {
   const asA = await ins("teacher_assignments", { course_id: cA.id, teacher_id: te1.id, start_date: "2026-08-20", status: "approved" });
   await ins("teacher_assignments", { course_id: cB.id, teacher_id: te1.id, start_date: "2026-08-20", status: "approved" });
   await ins("teacher_assignments", { course_id: cC.id, teacher_id: te2.id, start_date: "2026-08-20", status: "approved" });
-  const st1 = await ins("students", { full_name: "الابن الأول" }), st2 = await ins("students", { full_name: "الابن ��لثاني" }), st3 = await ins("students", { full_name: "طالب آخر" });
+  const st1 = await ins("students", { full_name: "الابن الأول" }), st2 = await ins("students", { full_name: "الابن الثاني" }), st3 = await ins("students", { full_name: "طالب آخر" });
   for (const s of [st1, st2]) await ins("enrollments", { student_id: s.id, section_id: sec.id, year_id: year.id, start_date: "2026-08-20" });
   await ins("enrollments", { student_id: st3.id, section_id: sec2.id, year_id: year.id, start_date: "2026-08-20" });
   const gu = await ins("guardians", { full_name: "ولي الأمر", user_id: g.id }), gu2 = await ins("guardians", { full_name: "ولية الأمر", user_id: g2.id });

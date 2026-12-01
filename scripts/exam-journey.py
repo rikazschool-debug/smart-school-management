@@ -34,7 +34,7 @@ async def main():
             check(f"[{tag}] student sees how to hand in a bubble test, without its questions, models or print", "كيف يتم التسليم" in x and "ناتج 2+3" not in x and await s.locator("select[aria-label='النموذج للطباعة والتصحيح']").count() == 0 and await s.get_by_role("button", name="طباعة الاختبار").count() == 0, x[:500])
             u = await page_for(br, "s2", phone); x = await open_hw(u, F["hw_online"], "غير"); await u.screenshot(path=SH + f"untargeted_{tag}.png")
             check(f"[{tag}] untargeted student cannot open the test", "ناتج 2+3" not in x and "عاصمة السعودية" not in x, x[:300])
-            g = await page_for(br, "g1", phone); x = await open_hw(g, F["hw_online"], "اختب��ر إلكتروني"); await g.screenshot(path=SH + f"guardian_{tag}.png")
+            g = await page_for(br, "g1", phone); x = await open_hw(g, F["hw_online"], "اختبار إلكتروني"); await g.screenshot(path=SH + f"guardian_{tag}.png")
             check(f"[{tag}] guardian sees the child's test result", "اختبار إلكتروني" in x, x[:400])
             for o in (t, s, u, g): check(f"[{tag}] no page errors", not o.errs, o.errs)
         await br.close()

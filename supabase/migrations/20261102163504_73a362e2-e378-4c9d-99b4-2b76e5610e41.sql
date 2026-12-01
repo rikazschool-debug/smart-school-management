@@ -277,7 +277,7 @@ declare ro adm_duty_rosters; po adm_duty_posts; nid uuid; why text; begin
   if _date not between ro.week_start and ro.week_start + 6 then raise exception 'التاريخ خارج أسبوع الجدول'; end if;
   if not (extract(dow from _date)::int = any(po.days)) then raise exception 'هذا الموقع لا يعمل في هذا اليوم'; end if;
   if ro.status = 'published' and _date < school_today() then raise exception 'لا تُعدّل مناوبة تاريخها مضى'; end if;
-  if not exists(select 1 from memberships m where m.school_id=ro.school_id and m.user_id=_user and m.is_active and m.role::text = any(po.eligible_roles)) then raise exception 'الموظف غير مؤهل لهذا الموقع'; end if;
+  if not exists(select 1 from memberships m where m.school_id=ro.school_id and m.user_id=_user and m.is_active and m.role::text = any(po.eligible_roles)) then raise exception 'المو��ف غير مؤهل لهذا الموقع'; end if;
   if (select count(*) from adm_duty_assignments a where a.post_id=_post and a.date=_date and a.status='assigned') >= po.required then raise exception 'اكتمل العدد المطلوب لهذا الموقع'; end if;
   why := _duty_busy(ro.school_id, _user, _date, po.start_time, po.end_time, null);
   if why is not null then raise exception 'لا يمكن الإسناد: %', why; end if;
