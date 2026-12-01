@@ -509,7 +509,7 @@ A deny override removes even the base rule. Tests: scripts/identity-e2e.ts, iden
 
 - Base-role tools (bt_*): come with the base role only; the owner may stop them per employee (deny) or follow the role; never granted or put in templates. Deny currently applies to the employee in all branches of the org.
 
-- Administrative assistant (template «مس��عد إداري», school scope): school_schedule.view (whole published timetable, read-only), attendance.view (today board, records), attendance.record (manual exceptional entry with reason). No lesson sheets, pickups, approvals or HR.
+- Administrative assistant (template «مساعد إداري», school scope): school_schedule.view (whole published timetable, read-only), attendance.view (today board, records), attendance.record (manual exceptional entry with reason). No lesson sheets, pickups, approvals or HR.
 - HR director (template «مدير إدارة الموارد البشرية», org scope): HR files view/create/edit/sensitive, leave/permission approval, payroll preparation, in every school; may sit in the central administration (no school). Created only by the owner. Cannot approve own leave.
 - Direct manager may be a named group-owner account (owner approves first, then a separate HR approver); nobody can be their own manager.
 
@@ -532,7 +532,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 - الوكيل والحضور والمواظبة (نوفمبر 2026): لا وصول افتراضي للحضور أو البوابة؛ مالك المجموعة يمنح العرض أو التسجيل أو المتابعة أو الاعتماد أو تشغيل البوابة كلًّا على حدة، لفرع أو للمجموعة.
 
 | ولي الأمر / الطالب | عرض بياناته (أو بيانات أبنائه المرتبطين) فقط؛ لا تعديل للسجلات المعروضة؛ إجراءاته الخاصة تحفظ ردًا/طلبًا مستقلًا |
-| مدير المدرسة | دليل «الكادر التعليمي والإداري» من الموارد البشرية للاطلاع فقط (بلا رواتب/هوية/مستندات/بنك) |
+| مدير المدرسة | دليل «الكادر التعليمي والإداري» من ال��وارد البشرية للاطلاع فقط (بلا رواتب/هوية/مستندات/بنك) |
 | الوكيل والأدوار المشابهة | «الكادر التعليمي» و«الطلاب» و«أولياء الأمور» وفق الصلاحيات الحالية؛ لا وصول للدليل الموحّد |
 | مدير المدرسة (افتراضي) | الكادر التعليمي والإداري + أولياء الأمور والطلاب: عرض وتصدير فقط؛ التعديل بمنح من المالك |
 
@@ -731,7 +731,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 | قراءة البنود الداخلية في السجل | المعد/المتابع/المعتمد | نعم | المعد | لا (تُحذف في الخادم) |
 
 ### الخريطة المدرسية — prompt-465 (2026-11-17)
-- إزالة قسم صورة المبنى من العرض فقط؛ صلاحيات قراءة وتعديل المباني والغرف لم تتغير، ولا حذف للصور المحفوظة.
+- إزالة قسم صورة المبنى من العرض فقط؛ صلاحيات قراءة وتعديل المباني والغرف لم تتغير، ولا حذف للصور ال��حفوظة.
 2026-11-17 (mobile auth review only): Three bounded public HTTP login routes delegate to the existing service-only `_idl_*` proof and account-token flow shared with the web. No database/RLS/role grants or account creation were added. Staff/guardian portal checks and VPS/cloud delivery namespaces remain intact. Student credentials are national ID plus `students.csmart_no`, not a Supabase password. Nginx exact-route proposals remain unapplied; see docs/integrations/mobile-auth-overlay-20261117.md.
 
 ### school_map (الخريطة المدرسية) — independent since 2026-11-17
@@ -841,7 +841,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 | الإجراء | من |
 |---|---|
 | فتح تقرير أتمتة وتنزيله PDF/Excel | من شاركته القاعدة معه وما زال نشطًا ويملك قراءة مصدر التقرير، ومدير النظام |
-| إنشاء طلب صيانة / طلب خطاب / تحديث حقل آليًا | قاعدة معتمدة فقط، بصلاحية من اعتمدها لحظة التنفيذ؛ طلب الخطاب لا يصدر آليًا ويراجعه شخص آخر |
+| إنشاء طلب صيانة / طلب خطاب / تحديث حقل آليًا | قاعدة معتمدة فقط، بصلاحية من اعتمدها لح��ة التنفيذ؛ طلب الخطاب لا يصدر آليًا ويراجعه شخص آخر |
 
 ### مركز الأتمتة — المرحلة E (اختبار فقط)
 | العملية | من يملكها / القيود |
@@ -855,7 +855,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 
 - 2026-11-27: إعادة تنظيم قائمة أقسام مركز الأتمتة بصريًا إلى مجموعات رئيسية وأقسام فرعية. ما زال إظهار كل قسم محكومًا بـ`tabAllowed` وبالصلاحيات والتفويض نفسيهما؛ لا تغيير للوصول أو المسارات أو قاعدة البيانات.
 
-### مركز الأتم��ة — القوالب الجاهزة وسند (اختبار فقط، 2026-11-27)
+### مركز الأتمتة — القوالب الجاهزة وسند (اختبار فقط، 2026-11-27)
 | الإجراء | من يملكه |
 |---|---|
 | عرض مكتبة القوالب | مدير النظام، أو `au_view.center` مع تفويض ساري؛ تظهر قوالب الأحداث المسموحة له فقط |

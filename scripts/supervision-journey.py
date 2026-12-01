@@ -60,7 +60,7 @@ async def main():
         check("owner sees delegations", await p.get_by_text("اعتماد بديل").count() > 0)
         await p.screenshot(path=OUT + "5_owner_deleg.png")
         await p.goto(BASE + "/app/supervision?tab=forms"); await p.wait_for_timeout(2500)
-        check("library labels unadopted templates view-only", await p.get_by_text("قالب للاطلاع — غير معتمد للمؤسسة").count() > 0)
+        check("library labels unadopted templates view-only", await p.get_by_text("قالب للاطلاع — غير مع��مد للمؤسسة").count() > 0)
         check("library labels adopted forms", await p.get_by_text("معتمد للمؤسسة", exact=True).count() > 0)
         await p.get_by_text("قالب للاطلاع — غير معتمد للمؤسسة").first.click(); await p.wait_for_timeout(1200)
         check("owner sees adopt button on a template", await p.get_by_role("button", name="اعتماد للمؤسسة").count() > 0)

@@ -497,7 +497,7 @@ begin
   if r.rev<>_rev then raise exception 'تغيّر هذا السجل من مستخدم آخر؛ أعد تحميله'; end if;
   _none := coalesce(r.form_snapshot->'spec'->>'approve','principal')='none';
   if _action='submit' then
-    if not private._sv_can_work(r) then raise exception '��ا تملك صلاحية إرسال هذا السجل'; end if;
+    if not private._sv_can_work(r) then raise exception 'لا تملك صلاحية إرسال هذا السجل'; end if;
     if r.status not in ('draft','needs_info') then raise exception 'السجل مرسل بالفعل'; end if;
     miss := private._sv_missing(r.form_snapshot->'spec', r.data);
     if cardinality(miss)>0 then raise exception 'حقول ناقصة: %', array_to_string(miss, '، '); end if;

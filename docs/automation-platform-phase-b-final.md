@@ -99,7 +99,7 @@
 | 23 | `api:duty_rosters` جداول المناوبة المنشورة | إدارة المدرسة / المناوبات | مربوط ومختَبَر | ds.api.duty_rosters | duty_rosters | 11 | — |  |
 | 24 | `api:enrollments` التسكين في الشعب | الطلاب والقبول / الطلاب وأولياء الأمور | مغطى | ds.api.students | — | — | — | علاقة داخل المصادر المرتبطة (ولي الأمر، الشعبة، التكليف الوظيفي، الموظفون) |
 | 25 | `api:event_applications` طلبات المشاركة | الأنشطة والفعاليات / الفعاليات والرحلات والدورات | مربوط ومختَبَر | ds.api.event_applications | evt_general | 10 | participant_name، phone، email |  |
-| 26 | `api:event_sessions` مواعيد جلسات الفعا��يا�� | الأنشطة والفعاليات / الفعاليات والرحلات والدورات | مربوط ومختَبَر | ds.api.event_sessions | evt_general | 10 | — |  |
+| 26 | `api:event_sessions` مواعيد جلسات الفعاليات | الأنشطة والفعاليات / الفعاليات والرحلات والدورات | مربوط ومختَبَر | ds.api.event_sessions | evt_general | 10 | — |  |
 | 27 | `api:events` الأنشطة والفعاليات | الأنشطة والفعاليات / الفعاليات والرحلات والدورات | مربوط ومختَبَر | ds.api.events | evt_general | 21 | description |  |
 | 28 | `api:fee_prices` قوائم الرسوم المعتمدة | الطلاب والقبول / رسوم الطلاب والنقل | مغطى | ds.student_accounts | — | — | — | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | 29 | `api:fin_obligations` الحسابات المالية (المستحقات) | الطلاب والقبول / رسوم الطلاب والنقل | مغطى | ds.student_accounts | — | — | — | مرتبط عبر «حسابات الطلاب» لكل طالب |
@@ -159,6 +159,6 @@
 | 83 | `int:payroll` مسيرات الرواتب | الموارد البشرية / الرواتب | مستبعد | — | hr_payroll | — | — | رواتب — مستبعدة |
 | 84 | `int:remedial_plans` الخطط العلاجية | الشؤون التعليمية / الخطط العلاجية | يحتاج خدمة | — | remedial_plans | — | — | لا يوجد قارئ معتمد مغلق بعد؛ يحتاج خدمة تراعي سرية الإرشاد قبل الربط |
 | 85 | `maintenance` صيانة المباني والمركبات | الصيانة / طلبات الصيانة | مربوط ومختَبَر | ds.maintenance | maint_school، maint_bus | 18 | est_cost/actual_cost، contact |  |
-| 86 | `org_docs` وثائق المجموعة والمدارس | إدارة المدارس / الوثائق والعقود | مربوط ومختَبَر | ds.org_docs | org_docs | 13 | file_id، owner |  |
+| 86 | `org_docs` وثائق المجموعة والمدارس | إدارة المدارس / الوثائق والعق��د | مربوط ومختَبَر | ds.org_docs | org_docs | 13 | file_id، owner |  |
 | 87 | `student_absence` غياب الطلاب (لكل طالب) | شؤون الطلاب / الحضور والمواظبة | مربوط ومختَبَر | ds.student_absence | attendance | 22 | note، escalation_note |  |
 | 88 | `student_accounts` حسابات الطلاب (لكل طالب) | المالية والمحاسبة / حسابات الطلاب | مربوط ومختَبَر | ds.student_accounts | student_finance | 32 | national_id، payer/iban، wafeq_id |  |

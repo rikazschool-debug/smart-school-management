@@ -120,7 +120,7 @@ async function main() {
   ok("22b staff capacity + explicit staff grant in group → real sender", by(await view(g2), mS)?.sender_id === st.id);
   await g2.c.rpc("set_active_context", { _role: "guardian", _school: S });
   ok("22c switching back to guardian capacity masks again (old msgs, search)", by(await view(g2), mS)?.sender_id == null
-    && (((await g2.c.rpc("search_messages", { _q: "رسالة طالب " + run, _school: S })).data ?? []) as any[])[0]?.sender_name === "طالب");
+    && (((await g2.c.rpc("search_messages", { _q: "رسالة طالب " + run, _school: S })).data ?? []) as any[])[0]?.sender_name === "طال��");
   const fake = await g2.c.rpc("set_active_context", { _role: "principal", _school: S });
   ok("22d cannot claim a capacity one does not hold", !!fake.error);
   const st2Again = by(await view(st2), mG);

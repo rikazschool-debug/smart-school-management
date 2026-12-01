@@ -167,7 +167,7 @@ begin
     rid := _api_uuid(_path[2]);
     if rid is null then return _api_err(404, 'not_found', 'السجل غير موجود'); end if;
     select x into one from _api_rows_all(res, k.org_id, _sch, _all, _yrs, _terms, _secs, stg, grd, _stu, rid, k.id) x limit 1;
-    if one is null then return _api_err(404, 'not_found', 'السجل غير موجود أو خارج نطاق المفتاح'); end if;
+    if one is null then return _api_err(404, 'not_found', 'السجل غير موجود أو خارج ن��اق المفتاح'); end if;
     return jsonb_build_object('status', 200, 'body', jsonb_build_object('data', _api_pick(one, f)), 'rid', rid, 'sid', one->>'school_id');
   end if;
 

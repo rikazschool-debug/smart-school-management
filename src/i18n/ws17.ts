@@ -717,7 +717,7 @@ const ar: Dict = {
   "hr.home.filterAllSchools": "كل المدارس المصرح بها",
   "hr.home.filterSearch": "بحث: {q}",
   "hr.home.hasAcc": " (له حساب)",
-  "hr.home.idSens": "نوع الهوية ورقمها تحتاج صلاحية «البيانات الحساسة».",
+  "hr.home.idSens": "نوع الهوية ورقمها تحتاج صلاحية «البيان��ت الحساسة».",
   "hr.home.importXlsx": "استيراد Excel",
   "hr.home.lastChange": "آخر تغيير",
   "hr.home.linkAcc": "ربط بحساب: {name}",
