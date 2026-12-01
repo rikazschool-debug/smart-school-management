@@ -101,7 +101,7 @@ begin
   if _p ? 'manager_no' or _p ? 'manager_id' then
     mno := nullif(btrim(coalesce(_p->>'manager_no','')),'');
     if mno is not null then select id into mgr from hr_employees where org_id=_org and employee_no=mno;
-      if mgr is null then raise exception 'المسؤول المباشر غير موجود ��هذا الرقم الوظيفي'; end if;
+      if mgr is null then raise exception 'المسؤول المباشر غير موجود بهذا الرقم الوظيفي'; end if;
     else mgr := nullif(_p->>'manager_id','')::uuid; end if;
     if mgr is not null and (mgr=e.id or not exists(select 1 from hr_employees where id=mgr and org_id=_org) or not _hr_emp_ok(mgr,'view')) then raise exception 'المسؤول المباشر خارج النطاق المسموح'; end if;
     if a.id is null and mgr is not null then raise exception 'لا يوجد تعيين قائم لربط المسؤول المباشر'; end if;

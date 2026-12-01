@@ -94,7 +94,7 @@ create or replace function public._hr_login_roles(_org uuid, _school uuid) retur
 language sql stable security definer set search_path to 'public' as $$
   select case
     when is_org_owner(_org) and _school is null then array['principal','vice_principal','dept_head','supervisor','student_affairs','teacher','counselor','nurse','security',
-      'tpl:مسؤول صيانة مدارس','tpl:مسؤول صيانة باصات','tpl:مسؤول متابعة صيانة المدارس','tpl:مسؤول مشتريات','tpl:مسؤول متابعة صيانة الباصات','tpl:مسؤول حركة النقل بالمدرسة','tpl:مسؤول القبول والتسجيل',
+      'tpl:مسؤول صيانة مدارس','tpl:مسؤول صيانة باصات','tpl:مسؤول متابعة صيانة المدارس','tpl:مسؤول مشتريات','tpl:مسؤول متابعة صيانة الباصات','tpl:��سؤول حركة النقل بالمدرسة','tpl:مسؤول القبول والتسجيل',
       'tpl:مساعد إداري','tpl:مدير إدارة الموارد البشرية']
     when is_org_owner(_org) then array['principal','vice_principal','dept_head','supervisor','student_affairs','teacher','counselor','nurse','security',
       'tpl:مسؤول صيانة مدارس','tpl:مسؤول صيانة باصات','tpl:مسؤول متابعة صيانة المدارس','tpl:مسؤول مشتريات','tpl:مسؤول متابعة صيانة الباصات','tpl:مسؤول حركة النقل بالمدرسة','tpl:مسؤول القبول والتسجيل',
@@ -153,7 +153,7 @@ begin
   if not (_ph = any(coalesce(gph,'{}'))) then return jsonb_build_object('action','review','why','الجوال لا يطابق جوال ولي الأمر المسجّل'); end if;
   if exists(select 1 from org_owner_identity where _idl_nid(national_id)=_n) then return jsonb_build_object('action','review','why','الهوية مسجلة لمالك مؤسسة'); end if;
   if exists(select 1 from hr_employees where user_id=u) then return jsonb_build_object('action','review','why','الحساب مرتبط بملف موظف آخر'); end if;
-  if exists(select 1 from hr_employees where org_id<>_org and _idl_nid(national_id)=_n) then return jsonb_build_object('action','review','why','الهوية ��سجلة في مؤسسة أخرى'); end if;
+  if exists(select 1 from hr_employees where org_id<>_org and _idl_nid(national_id)=_n) then return jsonb_build_object('action','review','why','الهوية مسجلة في مؤسسة أخرى'); end if;
   if exists(select 1 from memberships where user_id=u and org_id=_org and role not in ('student','guardian')) then
     return jsonb_build_object('action','review','why','للحساب صفة موظف سابقة في المؤسسة — راجعه من المستخدمين'); end if;
   select coalesce(nullif(full_name,''),'—') into nm from profiles where id=u;

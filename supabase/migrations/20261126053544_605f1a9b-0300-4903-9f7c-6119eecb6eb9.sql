@@ -496,7 +496,7 @@ insert into public.au_variables(event_code,key,label,type,options,source) values
  ('fin.due.overdue','overdue_count','عدد المستحقات المتأخرة','number',null,'sf_obligations'),('fin.due.overdue','overdue_amount','المبلغ المتبقي المتأخر','number',null,'amount - allocations'),
  ('fin.due.overdue','max_days_overdue','أطول مدة تأخير (أيام)','number',null,'school_today() - due_date'),('fin.due.overdue','school','المدرسة','uuid',null,'schools.id'),
  ('fin.collection.low','collection_rate','نسبة التحصيل','percent',null,'paid / due'),('fin.collection.low','due_amount','المستحق حتى اليوم','number',null,'sf_obligations.amount'),
- ('fin.collection.low','paid_amount','المسدد','number',null,'sf_allocations.amount'),('fin.collection.low','school','المدرسة','uuid',null,'schools.id'),
+ ('fin.collection.low','paid_amount','المسدد','number',null,'sf_allocations.amount'),('fin.collection.low','school','ا��مدرسة','uuid',null,'schools.id'),
  ('hr.attendance.absent','status','الحالة','status',array['absent','late'],'hr_att_days.status'),('hr.attendance.absent','late_min','دقائق التأخر','number',null,'hr_att_days.late_min'),
  ('hr.attendance.absent','school','المدرسة','uuid',null,'hr_att_days.school_id'),
  ('hr.leave.pending_long','days_pending','أيام الانتظار','number',null,'requested_at'),('hr.leave.pending_long','status','مرحلة الاعتماد','status',array['pending_manager','pending_hr'],'hr_leave_requests.status'),

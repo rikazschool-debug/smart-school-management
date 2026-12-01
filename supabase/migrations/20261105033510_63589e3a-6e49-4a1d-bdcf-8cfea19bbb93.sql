@@ -392,7 +392,7 @@ create or replace function public.hr_template_save(_org uuid, _id uuid, _name te
 language plpgsql security definer set search_path=public as $$
 declare t hr_contract_templates;
 begin
-  if not _hrs_org(_org,'hr_contracts','approve') then raise exception 'إدارة القوالب لصاحب صلاحية الاعتماد على مستو�� المؤسسة'; end if;
+  if not _hrs_org(_org,'hr_contracts','approve') then raise exception 'إدارة القوالب لصاحب صلاحية الاعتماد على مستوى المؤسسة'; end if;
   if nullif(btrim(coalesce(_name,'')),'') is null or nullif(btrim(coalesce(_body,'')),'') is null then raise exception 'الاسم والنص مطلوبان'; end if;
   if _id is null then
     insert into hr_contract_templates(org_id,name,body,is_active,created_by) values(_org,btrim(_name),_body,coalesce(_active,true),auth.uid()) returning * into t;

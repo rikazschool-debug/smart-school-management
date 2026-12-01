@@ -15,7 +15,7 @@
 | المسمى الوظيفي (`title`) | `hr_assignments.job_title` السارية |
 | التصنيف الوظيفي (`category`) | `hr_assignments.category_id` ← `hr_job_categories` |
 | القسم (`dept`) رئيسي أو أكاديمي | `hr_assignments.department` / `memberships.department_id` |
-| المدير المباشر وما فوقه 1–3 (`manager`) | سلسلة `hr_assignments.manager_id` |
+| ا��مدير المباشر وما فوقه 1–3 (`manager`) | سلسلة `hr_assignments.manager_id` |
 | المسؤول المرتبط بالسجل (`record`) | المسؤوليات الدائمة للمدرسة، مسؤول الوثيقة، مسؤول المركبة، رئيس القسم، والعلاقات الموجودة (المكلَّف، المعلم، ولي الأمر…) |
 | مستلمو خطوة سابقة (`step`) | جدول `au_step_people` لكل تنفيذ |
 

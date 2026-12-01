@@ -15,7 +15,7 @@ export const shellEn: Dict = {
   "الإشراف التربوي": "Educational supervision", "أرشيف الدرجات الفصلية": "Term grades archive", "النتائج": "Results", "الجدول المدرسي": "School timetable", "المواظبة والاستئذان": "Attendance & permissions",
   "المسح والبوابة والنداء": "Scan, gate & dismissal call", "الخروج والاستئذان": "Exit & permissions", "التكليفات": "Assignments", "المناوبات": "Duty rosters", "الاجتماعات": "Meetings",
   "المحادثات": "Chats", "المجموعات": "Groups", "التعاميم": "Circulars", "إدارة المجموعات": "Manage groups", "الملف الشخصي": "Profile", "الإشعارات": "Notifications",
-  "الدعم والمساعدة": "Help & support", "المكالمات الهاتفية": "Phone calls", "العهد والمشتريات": "Custody & procurement", "لوحة المدرسة": "School dashboard", "حسابات ا��طلاب": "Student accounts",
+  "الدعم والمساعدة": "Help & support", "المكالمات الهاتفية": "Phone calls", "العهد والمشتريات": "Custody & procurement", "لوحة المدرسة": "School dashboard", "حسابات الطلاب": "Student accounts",
   "الموارد البشرية": "Human resources", "ملفي الوظيفي": "My employment file", "الأدوار والصلاحيات": "Roles & permissions", "بوابة النقل والصيانة": "Transport & maintenance portal",
   "النقل المدرسي": "School transport", "إدارة صيانة المباني": "Building maintenance", "إدارة تشغيل وصيانة الباصات": "Bus operations & maintenance", "طلبات القبول والتسجيل": "Admission requests",
   "مركز الأتمتة الذكية": "Smart automation center", "الوثائق والعقود": "Documents & contracts", "الخريطة المدرسية": "School map", "التدريب والتطوير": "Training & development",

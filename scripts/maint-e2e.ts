@@ -123,7 +123,7 @@ try {
   const busP = await prin.c.rpc("mt_bus_save", { _id: null, _school: A, _data: { code: "B-02" } });
   check("16 transport officer adds bus; principal cannot", !bus.error && !!busP.error, bus.error);
   const bcats = (await tro.c.rpc("mt_categories_list", { _org: org, _kind: "bus" })).data as any[];
-  const brakes = bcats.find((c) => c.name === "فرا��ل");
+  const brakes = bcats.find((c) => c.name === "فرامل");
   const odoBad = await tro.c.rpc("mt_create", { _school: A, _kind: "bus", _data: { title: "ضعف الفرامل", description: "الفرامل ضعيفة", category_id: brakes.id, bus_id: bus.data, odometer: 40000 }, _key: null });
   const pb = await prin.c.rpc("mt_create", { _school: A, _kind: "bus", _data: { title: "ضعف الفرامل", description: "الفرامل ضعيفة", category_id: brakes.id, bus_id: bus.data }, _key: null });
   const b1 = await tro.c.rpc("mt_create", { _school: A, _kind: "bus", _data: { title: "ضعف الفرامل", description: "الفرامل ضعيفة", category_id: brakes.id, bus_id: bus.data, odometer: 50500, stop_bus: true }, _key: null });

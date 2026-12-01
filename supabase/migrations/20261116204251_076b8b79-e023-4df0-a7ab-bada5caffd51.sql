@@ -276,7 +276,7 @@ begin
   if not exists(select 1 from memberships where user_id=_sup and school_id=_school and role='supervisor' and is_active) then raise exception 'المشرف ليس مشرفًا نشطًا في هذا الفرع'; end if;
   if cardinality(_t)=0 then raise exception 'اختر معلمًا واحدًا على الأقل'; end if;
   if exists(select 1 from unnest(_t) x where not exists(select 1 from teachers where id=x and school_id=_school)) then raise exception 'معلم خارج نطاق الفرع'; end if;
-  if exists(select 1 from unnest(_s) x where not exists(select 1 from subjects where id=x and school_id=_school)) then raise exception 'تخصص أو مادة خارج نطاق الفرع'; end if;
+  if exists(select 1 from unnest(_s) x where not exists(select 1 from subjects where id=x and school_id=_school)) then raise exception 'تخصص ��و مادة خارج نطاق الفرع'; end if;
   if exists(select 1 from unnest(_c) x where not exists(select 1 from courses where id=x and school_id=_school)) then raise exception 'مقرر خارج نطاق الفرع'; end if;
   if exists(select 1 from unnest(_c) x where not exists(select 1 from teacher_assignments ta where ta.course_id=x and ta.status='approved' and ta.teacher_id = any(_t))) then raise exception 'مقرر لا يدرّسه أي من المعلمين المختارين'; end if;
   if _st is null or _en is null or _en<=_st then raise exception 'حدّد بداية ونهاية صحيحتين (النهاية بعد البداية)'; end if;
@@ -430,7 +430,7 @@ create or replace function public.sv_form_act(_id uuid, _rev int, _action text, 
 declare f sv_forms;
 begin
   select * into f from sv_forms where id=_id for update; if not found or f.org_id is null then raise exception 'النموذج غير موجود'; end if;
-  if f.rev<>_rev then raise exception 'تغيّر النموذج من مستخدم آخر؛ أعد تحميله'; end if;
+  if f.rev<>_rev then raise exception 'تغيّر النموذج من مستخد�� آخر؛ أعد تحميله'; end if;
   if _action='review' then
     if f.status<>'draft' then raise exception 'تُرسل المسودة فقط للمراجعة'; end if;
     if not (case when f.school_id is null then private._sv_forms_admin(f.org_id) else private._sv_principal(f.school_id) or private._sv_forms_admin(f.org_id) end) then raise exception 'غير مصرح'; end if;
