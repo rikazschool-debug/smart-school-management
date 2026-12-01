@@ -483,7 +483,7 @@ declare r hr_leave_requests; c jsonb; mgr uuid;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into r from hr_leave_requests where id=_id;
-  if not found or r.requested_by <> auth.uid() or not _hr_lv_self(r.employee_id) then raise exception 'غير موجود أو غير مصرح'; end if;
+  if not found or r.requested_by <> auth.uid() or not _hr_lv_self(r.employee_id) then raise exception 'غير ��وجود أو غير مصرح'; end if;
   perform 1 from hr_employees where id=r.employee_id for update;
   select * into r from hr_leave_requests where id=_id for update;
   if r.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
@@ -611,7 +611,7 @@ begin
   perform 1 from hr_employees where id=r.employee_id for update;
   select * into r from hr_leave_requests where id=_id for update;
   if r.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
-  if r.status <> 'approved' or r.actual_end is not null then raise exception 'تسجيل العودة لإج��زة معتمدة لم تُسجل عودتها'; end if;
+  if r.status <> 'approved' or r.actual_end is not null then raise exception 'تسجيل العودة لإجازة معتمدة لم تُسجل عودتها'; end if;
   if _back is null or _back <= r.start_date or _back > r.end_date then raise exception 'تاريخ العودة يجب أن يكون بعد بداية الإجازة وحتى نهايتها'; end if;
   if _back > _hr_today() then raise exception 'لا تُسجل عودة في تاريخ لاحق'; end if;
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر سبب العودة المبكرة'; end if;

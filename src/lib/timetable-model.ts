@@ -137,7 +137,7 @@ export function readiness(input: TTInput, mode: "fill" | "redistribute"): ReadyI
   for (const [tid, n] of need) {
     const t = m.teacher.get(tid);
     if (!t) continue;
-    if (t.weekly_max == null || t.daily_max == null) { out.push({ level: "block", text: `${t.name}: النصاب الأسبوعي أو اليومي ��ير محدد` }); continue; }
+    if (t.weekly_max == null || t.daily_max == null) { out.push({ level: "block", text: `${t.name}: النصاب الأسبوعي أو اليومي غير محدد` }); continue; }
     if (n > t.weekly_max) out.push({ level: "block", text: `${t.name}: حصص مقرراته ${n} تتجاوز نصابه ${t.weekly_max}` });
     let free = 0;
     for (const d of m.days) {

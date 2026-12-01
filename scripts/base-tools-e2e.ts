@@ -38,7 +38,7 @@ try {
   check("nurse has no homework/schedule but has private chats", !on(en, "bt_homework", "create") && !on(en, "bt_schedule", "view") && on(en, "bt_chat_direct", "use"));
   check("base tool can be granted to another staff role", !(await apply(n.id, [{ section: "bt_homework", action: "create", effect: "grant", scope: "branch" }])).error);
   check("grant reads back as effective", on(await eff(n.id), "bt_homework", "create"));
-  check("role template accepts base tool", !(await owner.c.rpc("perm_role_save", { _org: org, _id: null, _name: "دور bt", _description: null, _grants: [{ section: "bt_schedule", action: "view", scope: "branch" }], _reason: "��خت��ار" })).error);
+  check("role template accepts base tool", !(await owner.c.rpc("perm_role_save", { _org: org, _id: null, _name: "دور bt", _description: null, _grants: [{ section: "bt_schedule", action: "view", scope: "branch" }], _reason: "اختبار" })).error);
 
   // before any deny: homework save fails for another reason (bad input), chat starts
   const hw0 = await t.c.rpc("save_homework", { _id: null, _d: {} });

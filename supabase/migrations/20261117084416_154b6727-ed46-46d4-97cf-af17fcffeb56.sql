@@ -234,7 +234,7 @@ declare m sv5_measures; begin m:=private._sv5_get(_measure,false);
 create or replace function private._sv5_levels_ok(_l jsonb) returns void language plpgsql immutable as $$
 declare n int; begin
  if jsonb_typeof(_l)<>'array' then raise exception 'المستويات غير صالحة'; end if; n:=jsonb_array_length(_l);
- if n<2 or n>6 then raise exception 'من مستويين إلى ستة مستويات'; end if;
+ if n<2 or n>6 then raise exception 'من مستويين إلى ستة م��تويات'; end if;
  if exists(select 1 from jsonb_array_elements(_l) x where length(trim(coalesce(x->>'label','')))<2 or (x->>'min_pct') is null or (x->>'min_pct')::numeric<0 or (x->>'min_pct')::numeric>100) then raise exception 'لكل مستوى اسم وحد أدنى بين 0 و100'; end if;
  if (select count(distinct (x->>'min_pct')::numeric) from jsonb_array_elements(_l) x)<>n then raise exception 'الحدود الدنيا يجب أن تختلف'; end if;
  if not exists(select 1 from jsonb_array_elements(_l) x where (x->>'min_pct')::numeric=0) then raise exception 'يجب أن يبدأ أدنى مستوى من 0'; end if; end $$;

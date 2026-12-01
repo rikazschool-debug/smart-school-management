@@ -390,7 +390,7 @@ declare t adm_tasks; ns text; begin
   else raise exception 'الإجراء غير متاح في الحالة الحالية'; end if;
   update adm_tasks set status=ns, done_at=case when ns='done' then now() end, progress=case when ns='returned' then least(progress, 90) else progress end, rev=rev+1, updated_at=now() where id=_id;
   perform _adm_log(t.school_id, 'task', t.id, ns, jsonb_build_object('reason', nullif(btrim(_reason),'')));
-  perform _notify(t.assignee, t.school_id, 'admin', case ns when 'done' then 'تأكد إنجاز تك��يف: ' when 'returned' then 'أُعيد تكليف للاستكمال: ' else 'أُلغي تكليف: ' end || t.title,
+  perform _notify(t.assignee, t.school_id, 'admin', case ns when 'done' then 'تأكد إنجاز تكليف: ' when 'returned' then 'أُعيد تكليف للاستكمال: ' else 'أُلغي تكليف: ' end || t.title,
     coalesce(nullif(btrim(_reason),''), ''), '/app/admin/tasks/' || t.id, 'adm:task:' || t.id || ':r' || (t.rev+1));
   return t.rev+1;
 end $$;

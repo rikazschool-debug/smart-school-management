@@ -40,7 +40,7 @@ describe("readSheet", () => {
 describe("validateRows", () => {
   it("requires a name", () => expect(validateRows("students", [{ "الاسم الكامل": "" }], none, lk)[0]!.errors).toContain("الاسم مطلوب"));
   it("flags duplicate national id in file and against existing", () => {
-    expect(validateRows("students", [{ "الاسم الكامل": "أ", "رقم الهوية": "1" }, { "الاسم الكامل": "ب", "رقم الهوية": "1" }], none, lk)[1]!.errors).toContain("رقم الهوية مكرر");
+    expect(validateRows("students", [{ "الاسم الكامل": "أ", "رقم الهوية": "1" }, { "الاسم الكامل": "ب", "رقم الهوية": "1" }], none, lk)[1]!.errors).toContain("رقم الهوية مك��ر");
     expect(validateRows("students", [{ "الاسم الكامل": "أ", "رقم الهوية": "9" }], { ids: new Set(["9"]), emails: new Set() }, lk)[0]!.errors).toContain("رقم الهوية مكرر");
   });
   it("rejects an invalid date", () => expect(validateRows("students", [{ "الاسم الكامل": "أ", "تاريخ الميلاد": "2012-13-40" }], none, lk)[0]!.errors).toContain("تاريخ الميلاد بصيغة YYYY-MM-DD"));

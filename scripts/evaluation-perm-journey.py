@@ -47,7 +47,7 @@ async def main():
         await o.screenshot(path=SH + "users_section.png")
         # vice keeps the same open session
         await v.goto(B + "/app"); await v.wait_for_timeout(3500)
-        check("5 open session picks up the grant: monthly + forms in menu, no guardian ratings", await side.get_by_role("link", name="التقييم الشهري").count() == 1 and await side.get_by_role("link", name="النماذج والإعدادات").count() == 1 and await side.get_by_role("link", name="تقييمات أولياء الأمور").count() == 0)
+        check("5 open session picks up the grant: monthly + forms in menu, no guardian ratings", await side.get_by_role("link", name="��لتقييم الشهري").count() == 1 and await side.get_by_role("link", name="النماذج والإعدادات").count() == 1 and await side.get_by_role("link", name="تقييمات أولياء الأمور").count() == 0)
         await v.goto(B + "/app/evaluation?tab=monthly"); await v.wait_for_timeout(3000)
         rows = await v.get_by_role("row").count()
         await v.screenshot(path=SH + "vice_monthly.png")

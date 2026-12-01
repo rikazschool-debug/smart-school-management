@@ -140,7 +140,7 @@ try {
   const vrow = (await admin.from("cv_visits").select("version,scores").eq("id", vid).single()).data!;
   const evs = (await admin.from("cv_events").select("details").eq("visit_id", vid).eq("action", "correct")).data!;
   check("21 approved visit corrected only with a reason; new version, old scores kept", !!nr.error && !cr.error && vrow.version === 2 && vrow.scores.c1 === 5 && evs[0]?.details?.old_scores?.c1 === 3, [nr.data, cr.error, vrow]);
-  const plan = await pr.c.rpc("cv_plan", { _id: vid, _plan: "خطة تحسين", _follow: "2026-10-01", _subject: "رياضيا��", _section: "أ", _type: "مجدولة" });
+  const plan = await pr.c.rpc("cv_plan", { _id: vid, _plan: "خطة تحسين", _follow: "2026-10-01", _subject: "رياضيات", _section: "أ", _type: "مجدولة" });
   const ff = (await pr.c.rpc("ev_teacher_file", { _teacher: te1.id })).data as any;
   check("22 teacher file shows visit record with plan and follow-up", !plan.error && ff.visits.length === 1 && ff.visits[0].plan === "خطة تحسين" && ff.visits[0].version === 2, ff?.visits);
 
