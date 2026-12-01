@@ -49,7 +49,7 @@ try {
   // academic setup is owner-only and follows the central catalog (stage/grade names, a term for every section)
   const insO = async (tb: string, v: any) => { const r = await owner.c.from(tb).insert({ school_id: S, ...v }).select().single(); if (r.error) throw new Error(tb + ": " + r.error.message); return r.data as any; };
   const year = await insO("academic_years", { name: "1448", start_date: today, end_date: "2027-07-01", is_current: true });
-  const stage = await insO("stages", { name: "��لمتوسطة" }), grade = await insO("grades", { name: "أول", stage_id: stage.id });
+  const stage = await insO("stages", { name: "المتوسطة" }), grade = await insO("grades", { name: "أول", stage_id: stage.id });
   const term = await insO("terms", { name: "الفصل الدراسي الأول", year_id: year.id, start_date: today, end_date: "2027-01-15" });
   const sct = await insO("sections", { name: "أ", grade_id: grade.id, year_id: year.id, term_id: term.id, capacity: 30 });
   await ins("school_day_settings", { study_days: [0, 1, 2, 3, 4] });

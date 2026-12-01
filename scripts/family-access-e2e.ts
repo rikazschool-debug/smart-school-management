@@ -58,7 +58,7 @@ try {
   const link = must(await admin.from("student_guardians").select("id").eq("guardian_id", imp.guardian_id).single())!.id;
   must(await oc.rpc("verify_guardian_link", { _id: link }));
   const kids1 = must(await G.rpc("family_children")) as any[];
-  check("after approval: child card shows name and C‑Smart number", kids1[0]?.student === "ابن الوصول" && kids1[0]?.csmart_no === "00077" && kids1[0]?.section === "أ", kids1);
+  check("after approval: child card shows name and C‑Smart number", kids1[0]?.student === "ابن الوصو��" && kids1[0]?.csmart_no === "00077" && kids1[0]?.section === "أ", kids1);
   const ov = must(await G.rpc("family_child", { _student: kid })) as any;
   check("after approval: section classroom reachable automatically", (ov.classrooms ?? []).some((c: any) => c.id === rA), ov.classrooms);
   check("after approval: course A visible, B not", (await can(coA)) && !(await can(coB)));

@@ -472,7 +472,7 @@ begin
   if m ? 'ext' and not _hr_ext_on(_org, m->>'ext') then raise exception 'الامتداد غير مفعّل'; end if;
   if not _hr_rep_sec(_org, m->>'sec', 'view') then raise exception 'غير مصرح'; end if;
   if _mode = 'export' and not _hr_rep_sec(_org, m->>'sec', 'export') then raise exception 'التصدير يحتاج صلاحية تصدير مستقلة'; end if;
-  if _mode = 'print' and not _hr_rep_sec(_org, 'hr_reports', 'print') then raise exception 'الطباعة تحتاج ��لاحية طباعة مستقلة'; end if;
+  if _mode = 'print' and not _hr_rep_sec(_org, 'hr_reports', 'print') then raise exception 'الطباعة تحتاج صلاحية طباعة مستقلة'; end if;
   if _mode not in ('view','export','print') then raise exception 'وضع غير معروف'; end if;
   r := case when _key in ('R04','R14','R28') then _hr_rep_rows_x(_org, _key, coalesce(_f,'{}')) else _hr_rep_rows(_org, _key, coalesce(_f,'{}')) end;
   if _mode <> 'view' then
