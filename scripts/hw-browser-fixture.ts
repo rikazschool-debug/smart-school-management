@@ -103,7 +103,7 @@ async function setup() {
   const fam1 = must(await t1.c.rpc("start_family_conversation", { _student: st[0].id, _guardian: gu.id, _staff_user: t1.id }), "fam1");
   const fam2 = must(await t2.c.rpc("start_family_conversation", { _student: st4.id, _guardian: gu.id, _staff_user: t2.id }), "fam2");
   await t1.c.rpc("send_message", { _conv: fam1, _body: "رسالة عن خالد", _client_id: crypto.randomUUID() });
-  await t2.c.rpc("send_message", { _conv: fam2, _body: "��سالة عن سلمى", _client_id: crypto.randomUUID() });
+  await t2.c.rpc("send_message", { _conv: fam2, _body: "رسالة عن سلمى", _client_id: crypto.randomUUID() });
   // copied template (author t1) for the name test
   const cp = must(await t1.c.rpc("copy_homework_template", { _id: hw, _course: course.id, _title: "نسخة للاختبار", _available_from: iso(-5), _due_at: iso(600) }), "copy") as string;
   // late joiner after publish (review policy → pending)

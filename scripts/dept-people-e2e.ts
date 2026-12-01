@@ -36,7 +36,7 @@ try {
   const st = async (s: string, n: string) => (await admin.from("students").insert({ school_id: s, full_name: n, status: "active" }).select("id").single()).data!.id;
   const gd = async (s: string, u: string, n: string) => (await admin.from("guardians").insert({ school_id: s, user_id: u, full_name: n }).select("id").single()).data!.id;
   const a1 = await st(A, "ابن1"), a2 = await st(A, "ابن2"), b1 = await st(B, "ابن3"), b2 = await st(B, "ابن4"), c1 = await st(C, "ابن5");
-  const G1 = await gd(A, g1.id, "ولية1"), G1b = await gd(B, g1.id, "ولية1"), G2 = await gd(A, g2.id, "ولي2"), GB = await gd(B, gB.id, "ولي3"), GX = await gd(C, gX.id, "ولي4");
+  const G1 = await gd(A, g1.id, "ولية1"), G1b = await gd(B, g1.id, "و��ية1"), G2 = await gd(A, g2.id, "ولي2"), GB = await gd(B, gB.id, "ولي3"), GX = await gd(C, gX.id, "ولي4");
   const sg = await admin.from("student_guardians").insert([
     { school_id: A, student_id: a1, guardian_id: G1, verified: true, relationship: "أم" }, { school_id: A, student_id: a2, guardian_id: G1, verified: true, relationship: "أم" },
     { school_id: B, student_id: b1, guardian_id: G1b, verified: true, relationship: "أم" }, { school_id: A, student_id: a2, guardian_id: G2, verified: true, relationship: "أب" },

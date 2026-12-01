@@ -37,7 +37,7 @@ export function ForbiddenState() {
     <div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed px-6 py-12 text-center">
       <span className="mb-1 grid size-12 place-items-center rounded-full bg-muted"><Lock className="size-6 text-muted-foreground" /></span>
       <p className="font-semibold">{tl("ليست لديك صلاحية لهذه الصفحة في السياق الحالي.")}</p>
-      <p className="text-sm text-muted-foreground">{tl("بدّل الدور أو المدرسة من الشريط العلو��.")}</p>
+      <p className="text-sm text-muted-foreground">{tl("بدّل الدور أو المدرسة من الشريط العلوي.")}</p>
     </div>
   );
 }

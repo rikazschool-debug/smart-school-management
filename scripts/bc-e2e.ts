@@ -48,7 +48,7 @@ try {
   const G2 = (await admin.from("guardians").insert({ school_id: A, user_id: g2.id, full_name: "سعيد ولي أمر" }).select("id").single()).data!.id;
   await admin.from("student_guardians").insert([
     { school_id: A, student_id: s1, guardian_id: G1, verified: true, relationship: "أم" }, { school_id: A, student_id: s2, guardian_id: G1, verified: true, relationship: "أم" },
-    { school_id: B, student_id: s3, guardian_id: G1b, verified: true, relationship: "أم" }, { school_id: A, student_id: s4, guardian_id: G2, verified: false, relationship: "��ب" }]).then((r) => { if (r.error) console.log("sg", r.error.message); });
+    { school_id: B, student_id: s3, guardian_id: G1b, verified: true, relationship: "أم" }, { school_id: A, student_id: s4, guardian_id: G2, verified: false, relationship: "أب" }]).then((r) => { if (r.error) console.log("sg", r.error.message); });
   for (const a of ["view", "draft"]) await owner.c.rpc("perm_override_set", { _org: org, _user: staffA.id, _section: "notices", _action: a, _effect: "grant", _scope: "branch", _reason: "تجربة" }).then((r: any) => { if (r.error) console.log("perm", r.error.message); });
 
   const cat = (await owner.c.rpc("perm_catalog")).data as any;

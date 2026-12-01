@@ -86,7 +86,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
   {"title":"المصدر","fields":[{"key":"source","label":"نوع المصدر","type":"select","required":true,"options":["داخلي","رسمي"]},{"key":"source_name","label":"اسم المصدر","type":"text","required":true},{"key":"period","label":"الفترة","type":"text","required":true},{"key":"scope","label":"النطاق (الصفوف/المواد)","type":"text","required":true}]},
   {"title":"التحليل","fields":[{"key":"findings","label":"النتائج والملاحظات","type":"textarea","required":true},{"key":"actions","label":"الإجراءات المقترحة","type":"textarea"}]}]}',
  '{"create":"المشرف أو المدير","approve":"المدير","view":"المعلمون المعنيون","export":"المدير"}',
- 'الداخلي منفصل عن ال��سمي ولا تتغير أي درجة','تقرير تحليل'),
+ 'الداخلي منفصل عن الرسمي ولا تتغير أي درجة','تقرير تحليل'),
 ('minutes','محضر الاجتماع أو مجتمع التعلم','توثيق اجتماع وقراراته؛ المحرّر لا يعتمد محضره','minutes',true,
  '{"create":["supervisor","principal","dept_head"],"approve":"principal","sections":[
   {"title":"الاجتماع","fields":[{"key":"meeting_kind","label":"نوع الاجتماع","type":"select","required":true,"options":["اجتماع مدرسي","اجتماع إشرافي","مجتمع تعلم","اجتماع المجموعة"],"help":"محاضر المجموعة يعتمدها المالك أو مفوّضه"},{"key":"held_at","label":"وقت الانعقاد","type":"datetime","required":true},{"key":"attendees","label":"الحضور","type":"textarea","required":true}]},

@@ -244,7 +244,7 @@ begin
     select full_name into nm from teachers where id=coalesce(t.teacher_id,(select teacher_id from hr_assignments where employee_id=_emp and teacher_id is not null limit 1));
     for u in select distinct m.user_id from memberships m where m.is_active and m.role in ('principal','vice_principal') and m.school_id=coalesce(t.school_id,_hr_emp_school(_emp)) loop
       perform _notify(u, coalesce(t.school_id,_hr_emp_school(_emp)), 'substitution',
-        case when added > 0 then 'إجازة معلم معتمدة — تحتاج تعيين بديل' else 'تغيّرت إجازة معل�� — راجع البدلاء' end,
+        case when added > 0 then 'إجازة معلم معتمدة — تحتاج تعيين بديل' else 'تغيّرت إجازة معلم — راجع البدلاء' end,
         coalesce(nm,e.full_name) || case when _from is not null then ' ' || _from || ' ← ' || _to else ' (أُلغيت)' end || case when kept > 0 then ' · ' || kept || ' يوم عليه بديل معيّن: ألغِ البديل إن لم يعد لازمًا' else '' end,
         '/app/schedule?tab=subs', 'hr-lv-abs:' || coalesce(_new,_old) || ':' || coalesce(_from::text,'x') || ':' || coalesce(_to::text,'x'));
     end loop;
@@ -621,7 +621,7 @@ begin
   if _hr_lv_taken(r.id) > 0 then perform _hr_lv_settle(r, d, 'ret:' || r.id, 'عودة مبكرة'); end if;
   perform _hr_lv_sync(r.employee_id, r.id, r.id, r.start_date, _back - 1);
   perform _hr_log(r.org_id,'leave',_id,'early_return',jsonb_build_object('end',r.end_date),jsonb_build_object('back',_back,'days_used',d),_reason);
-  perform _hr_lv_notify_emp(r, 'سُجلت عودتك من الإجازة', 'hr-lv-ret:' || r.id);
+  perform _hr_lv_notify_emp(r, 'سُجلت عودتك من ا��إجازة', 'hr-lv-ret:' || r.id);
 end $$;
 
 create or replace function public.hr_leave_my(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$

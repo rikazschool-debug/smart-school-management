@@ -109,7 +109,7 @@ declare r fm_rooms; b fm_buildings; fl int := coalesce(nullif(_p->>'floor','')::
   if ru is not null and not exists(select 1 from memberships m where m.user_id=ru and m.school_id=b.school_id and m.is_active
        and not coalesce(m.branch_suspended,false) and m.role not in ('student','guardian')) then raise exception 'المسؤول ليس من منسوبي هذا الفرع'; end if;
   if nullif(_p->>'id','') is null then
-    if not private._fm_ok(_org, b.school_id, 'create') then raise exception 'لا تملك صلاحية الإضافة لهذا الفرع' using errcode='42501'; end if;
+    if not private._fm_ok(_org, b.school_id, 'create') then raise exception 'لا تملك ص��احية الإضافة لهذا الفرع' using errcode='42501'; end if;
     insert into fm_rooms(org_id, school_id, building_id, category, name, code, floor, capacity, area, status, resp_user, resp_title, resp_phone, resp_notes, equipment, notes, created_by, updated_by)
       values (_org, b.school_id, b.id, _p->>'category', trim(_p->>'name'), nullif(trim(_p->>'code'),''), fl, cap, ar, coalesce(_p->>'status','ready'), ru,
         nullif(trim(_p->>'resp_title'),''), nullif(trim(_p->>'resp_phone'),''), nullif(trim(_p->>'resp_notes'),''), nullif(trim(_p->>'equipment'),''), nullif(trim(_p->>'notes'),''), auth.uid(), auth.uid())

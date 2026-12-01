@@ -353,7 +353,7 @@ declare st record; cid uuid; key text; sec uuid; begin
   select * into st from students where id=_student;
   if st is null then raise exception 'بيانات غير صالحة'; end if;
   if st.user_id is null then raise exception 'المراسلة المباشرة غير متاحة حتى تفعيل حساب الطالب وربطه'; end if;
-  if not _student_ok(_student, auth.uid()) then raise exception 'لا يمكنك مراسلة طالب خارج نطاق تكليفك'; end if;
+  if not _student_ok(_student, auth.uid()) then raise exception 'لا يمكنك مراسلة طالب خا��ج نطاق تكليفك'; end if;
   select e.section_id into sec from enrollments e where e.student_id=_student and e.status='active' and _teaches_section(e.section_id, auth.uid()) limit 1;
   key := 'student:' || _student || ':' || auth.uid();
   insert into conversations(org_id, school_id, kind, student_id, staff_user_id, staff_kind, section_id, dedupe_key, created_by)

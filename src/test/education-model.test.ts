@@ -20,7 +20,7 @@ describe("student plan readiness", () => {
   it("a complete plan is ready", () => { expect(planIssues(full(), "ready")).toEqual([]); });
   it("readiness needs a skill, evidence, baseline and goal details", () => { const p = full(); p.plan.skills = []; p.plan.evidence = []; p.plan.goal_details[0]!.mastery = ""; expect(planIssues(p, "ready")).toHaveLength(3); });
   it("baseline correct answers cannot exceed the total, even in a draft", () => { const p = full(); p.plan.baseline = { type: "count", score: "6", total: "5" }; expect(planIssues(p, "draft")).toHaveLength(1); });
-  it("closing needs an outcome with evidence", () => { expect(planIssues(full(), "closed")).toHaveLength(1); const p = full(); p.plan.outcome = "partial"; p.plan.outcome_note = "��لقياس البعدي 3 من 5"; expect(planIssues(p, "closed")).toEqual([]); });
+  it("closing needs an outcome with evidence", () => { expect(planIssues(full(), "closed")).toHaveLength(1); const p = full(); p.plan.outcome = "partial"; p.plan.outcome_note = "القياس البعدي 3 من 5"; expect(planIssues(p, "closed")).toEqual([]); });
 });
 import { compareMeasures, type Measure } from "@/components/education/model";
 const M = (p: Partial<Measure>): Measure => ({ id: Math.random().toString(), goal_index: 0, phase: "formative", scale: "count", score: 1, total: 5, level: "", scale_label: "", tool: "اختبار قصير", sample: 5, measured_on: "2026-11-01", note: "", actor_name: "م", created_at: "2026-11-01T08:00:00Z", ...p });

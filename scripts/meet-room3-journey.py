@@ -77,7 +77,7 @@ async def main():
         await pr.goto(ROOM); await pr.wait_for_timeout(5000)
         again = await pr.get_by_role("button", name="انضمام").count()
         if again: await pr.get_by_role("button", name="انضمام").click(); await pr.wait_for_timeout(5000)
-        check("7 removed participant is cut off and cannot rejoin", removed and await pr.get_by_role("button", name="مغادرة").count() == 0, await pr.inner_text("body"))
+        check("7 removed participant is cut off and cannot rejoin", removed and await pr.get_by_role("button", name="��غادرة").count() == 0, await pr.inner_text("body"))
         # end for all, devices released
         await host.get_by_role("button", name="إنهاء للجميع").click(); await confirm(host)
         await t.wait_for_timeout(8000)
