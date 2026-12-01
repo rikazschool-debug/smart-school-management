@@ -126,7 +126,7 @@ export const shellEn: Dict = {
   "فشل رفع الملف؛ أعد المحاولة": "File upload failed; try again", "اكتمل رفع الملف": "File uploaded", "جارٍ رفع": "Uploading", "الرفع وحده لا يعني التسليم": "uploading alone does not mean submitting", "إلغاء الرفع": "Cancel upload",
   // crud / lists / pickers
   "— اختر —": "— Select —", "حقل": "Field", "مطلوب": "is required", "مطلوبة": "are required", "جارٍ الحفظ…": "Saving…", "حفظ": "Save", "تم الحفظ": "Saved", "تم الحذف": "Deleted",
-  "لا توجد سجلات مطابقة للتصدير": "No matching records to export", "صُدّر": "Exported", "سجل": "records", "معطل": "inactive",
+  "لا توجد سجل��ت مطابقة للتصدير": "No matching records to export", "صُدّر": "Exported", "سجل": "records", "معطل": "inactive",
   "لا توجد وسوم بعد — أضفها من صفحة المدارس (قاموس الوسوم)": "No tags yet. Add them from the Schools page (tag dictionary).", "تنزيل Excel": "Download Excel", "جارٍ التجهيز…": "Preparing…",
   "يفتح نافذة الطباعة في المتصفح": "Opens the browser print dialog", "طباعة": "Print", "إضافة": "Add", "ابحث في": "Search", "الوسم": "Tag", "الوسوم: لا توجد بعد": "Tags: none yet", "الوسم: الكل": "Tag: all",
   "الفلاتر": "Filters", "فلاتر": "Filters", "جارٍ التحديث…": "Refreshing…", "التحديد": "Selection", "جميع النتائج": "All results", "محدد": "selected", "تحديد هذه الصفحة": "Select this page",

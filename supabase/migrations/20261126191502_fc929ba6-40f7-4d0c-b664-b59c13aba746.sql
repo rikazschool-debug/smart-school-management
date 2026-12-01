@@ -6,7 +6,7 @@ create policy "channels readable" on public.au_channels for select to authentica
 insert into public.au_channels values
  ('internal','إشعار داخلي في ركاز','ready','_notify (notifications)', null),
  ('whatsapp','واتساب عبر WATI','simulation','خدمة WATI القائمة (قوالب v3 المعتمدة)', 'الإرسال الحقيقي معطّل حتى الموافقة الصريحة؛ تُسجّل الرسائل كمحاكاة'),
- ('email','البريد الإلكتروني','not_ready', null, 'لا توجد خدمة بريد مفعّلة في المنصة')
+ ('email','البريد الإلكتروني','not_ready', null, 'لا توجد خدمة بريد مفعّلة في ��لمنصة')
 on conflict (code) do update set label=excluded.label, readiness=excluded.readiness, service=excluded.service, note=excluded.note;
 
 alter table public.au_platform add column if not exists wa_live boolean not null default false;

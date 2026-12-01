@@ -562,7 +562,7 @@ const ar: Dict = {
   "ws26.guidance_programs.544": "البرنامج",
   "ws26.guidance_programs.545": "الفئة المستهدفة",
   "ws26.guidance_programs.546": "البداية",
-  "ws26.guidance_programs.547": "النهاي��",
+  "ws26.guidance_programs.547": "النهاية",
   "ws26.guidance_programs.548": "مؤشر النجاح",
   "ws26.guidance_programs.549": "ما تحقق",
   "ws26.guidance_programs.550": "المستفيدون",

@@ -215,7 +215,7 @@ declare st uuid; src text; ed text;
 begin
   if _kind='condition' then select student_id, source into st, src from health_conditions where id=_id and active;
   elsif _kind='med' then select student_id, source into st, src from health_meds where id=_id and active;
-  else raise exception 'نوع غي�� معروف'; end if;
+  else raise exception 'نوع غير معروف'; end if;
   if st is null then raise exception 'السجل غير موجود'; end if;
   ed := _health_editor(st);
   if ed is null or (ed='guardian' and src<>'guardian') then raise exception 'لا يمكنك حذف هذا السجل'; end if;

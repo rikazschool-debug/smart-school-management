@@ -84,7 +84,7 @@ const pr2 = await act(p1, V3, await rev(V3), "propose", { slot_date: tmr, slot_t
 check("29 change proposed on a confirmed visit keeps the last confirmed time", !pr2.error && pr2.data.status === "proposed" && pr2.data.conf_time === "09:20", pr2.error ?? pr2.data);
 const kp = await act(g1, V3, await rev(V3), "keep");
 check("30 guardian keeps the confirmed time", !kp.error && kp.data.status === "confirmed" && kp.data.slot_time === "09:20", kp.error ?? kp.data);
-await act(p1, V3, await rev(V3), "note", { note: "ملاحظة داخلية حساسة" });
+await act(p1, V3, await rev(V3), "note", { note: "��لا��ظة داخلية حساسة" });
 const fam = (await get(g1, V3)).data;
 check("31 guardian never sees the internal note or internal events", fam && !("internal_note" in fam) && !fam.events.some((e: any) => e.internal), fam);
 const full = (await get(p1, V3)).data;

@@ -60,7 +60,7 @@ export function HealthFile({ studentId }: { studentId: string }) { const t = use
             <p className="text-sm text-muted-foreground">{f.student.section ?? t("ws26.guidance_referral_wizard.626")}{f.student.birth_date ? t("ws26.health_health_file.921", { p0: f.student.birth_date }) : ""}{staff && f.student.national_id ? ` · ${f.student.national_id}` : ""}</p>
           </div>
           <div className="grid grid-cols-3 gap-2 text-center">
-            <Stat label={t("ws26.health_health_desk.851")} value={String(f.profile?.["blood_type"] ?? "���")} />
+            <Stat label={t("ws26.health_health_desk.851")} value={String(f.profile?.["blood_type"] ?? "—")} />
             <Stat label={t("ws26.guidance_cases.519")} value={String(f.conditions.length)} />
             <Stat label={t("ws26.health_health_file.922")} value={String(f.meds.length)} />
           </div>

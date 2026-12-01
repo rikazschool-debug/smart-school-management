@@ -196,7 +196,7 @@
 | تسجيل حالة صحية (`health.event.recorded`) | — |
 | موعد التقييم الشهري (`ev.monthly.due`) | ev_monthly_tick |
 | تقديم طلب إداري (`adm.request.submitted`) | إشعار للمعالج قائم |
-| إنشاء تكليف إداري (`adm.task.created`) | adm_task_create يُشعر المك��َّ�� |
+| إنشاء تكليف إداري (`adm.task.created`) | adm_task_create يُشعر المكلَّف |
 | قرب موعد تكليف (`adm.task.due_soon`) | adm_daily_reminders (18:00) |
 | إرسال إشعار من البوابة (`bc.notice.sent`) | bc_* يرسل بنفسه |
 | اجتماع بوابة قادم (`bc.meeting.upcoming`) | adm_daily_reminders |

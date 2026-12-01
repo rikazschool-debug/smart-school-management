@@ -98,7 +98,7 @@ async def main():
         await row.get_by_role("button", name="تسجيل الوصول").click(); await r1.wait_for_timeout(3000)
         check("B3 arrival recorded (departure now offered)", await r1.get_by_role("button", name="تسجيل المغادرة").count() > 0)
         await r1.screenshot(path=SH + "b2_arrived.png")
-        await r1.get_by_role("button", name="تسجيل المغادرة").first.click(); await r1.wait_for_timeout(1500)
+        await r1.get_by_role("button", name="تسج��ل المغادرة").first.click(); await r1.wait_for_timeout(1500)
         dlg = r1.get_by_role("alertdialog").or_(r1.get_by_role("dialog"))
         if await dlg.count():
             await dlg.get_by_role("button").filter(has_text="تسجيل المغادرة").or_(dlg.get_by_role("button", name="تأكيد")).last.click(); await r1.wait_for_timeout(2500)

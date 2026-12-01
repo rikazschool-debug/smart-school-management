@@ -90,7 +90,7 @@ begin
       {"key":"state","label":"الحالة","type":"select","required":true,"options":["مفتوح","مُنجز","تعذّر الإغلاق"]},
       {"key":"evidence","label":"الشاهد","type":"textarea","required":true,"when":{"field":"state","eq":"مُنجز"}},
       {"key":"closed_at","label":"تاريخ الإغلاق","type":"date","required":true,"when":{"field":"state","eq":"مُنجز"}},
-      {"key":"blocker","label":"سبب التعذر وما يلزم","type":"textarea","required":true,"when":{"field":"state","eq":"تعذّر ��لإغلاق"}}]}]}},
+      {"key":"blocker","label":"سبب التعذر وما يلزم","type":"textarea","required":true,"when":{"field":"state","eq":"تعذّر الإغلاق"}}]}]}},
 
   {"key":"pd_need","title":"الاحتياج التدريبي",
    "purpose":"توثيق احتياج مهني من مصدر موثّق بدليله، دون اشتراط زيارة.",
@@ -207,7 +207,7 @@ begin
    "spec":{"approve":"principal","create":["supervisor"],"sections":[
     {"title":"النشرة","fields":[
       {"key":"title","label":"العنوان","type":"text","required":true},
-      {"key":"audience","label":"الجمهور","type":"select","required":true,"options":["المعلمون المسندون","ال��سم","الفرع"]},
+      {"key":"audience","label":"الجمهور","type":"select","required":true,"options":["المعلمون المسندون","القسم","الفرع"]},
       {"key":"purpose","label":"الهدف من النشرة","type":"textarea","required":true},
       {"key":"body","label":"المحتوى","type":"textarea","required":true},
       {"key":"practice","label":"تطبيق مقترح في الصف","type":"textarea","example":"جرّب بطاقة خروج من سؤالين في حصتين هذا الأسبوع."}]},
