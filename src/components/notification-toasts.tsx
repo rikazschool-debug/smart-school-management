@@ -53,7 +53,7 @@ export function NotificationToasts({ list }: { list: UnreadRow[] | undefined }) 
           <span className="min-w-0 flex-1">
             <span className="block font-semibold leading-6">{n.title}</span>
             {n.body && <span className="mt-0.5 line-clamp-3 block text-sm text-muted-foreground">{n.body}</span>}
-            <span className="mt-1 block text-xs text-primary">{tl("اضغ�� لفتح القسم")}</span>
+            <span className="mt-1 block text-xs text-primary">{tl("اضغط لفتح القسم")}</span>
           </span>
         </button>
       ), { toasterId: TOASTER, id: `notif-${n.id}`, duration: 6000 });

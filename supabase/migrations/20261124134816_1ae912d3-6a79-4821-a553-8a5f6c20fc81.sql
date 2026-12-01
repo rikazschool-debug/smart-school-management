@@ -29,7 +29,7 @@ declare nm text; a jsonb:=coalesce(new.after_data,'{}'); b jsonb:=coalesce(new.b
   when 'transport_cancel' then t:='إلغاء اشتراك النقل'; m:='أُلغي اشتراك النقل للطالب '||nm||' في '||case when ob.term=1 then 'الفصل الأول' else 'الفصل الثاني' end||'.';
   when 'transport_save' then
    if coalesce((a->>'active')::boolean,false) and coalesce((b->>'active')::boolean,false) then t:='تعديل اشتراك النقل';
-   elsif coalesce((a->>'active')::boolean,false) then t:='تسجيل اشتراك النقل';
+   elsif coalesce((a->>'active')::boolean,false) then t:='تسجيل ا��تراك النقل';
    elsif coalesce((b->>'active')::boolean,false) then t:='إلغاء اشتراك النقل'; end if;
    if t is not null then m:=t||' للطالب '||nm||' في '||case when (a->>'term')='1' then 'الفصل الأول' else 'الفصل الثاني' end||'.'; end if;
   else null;

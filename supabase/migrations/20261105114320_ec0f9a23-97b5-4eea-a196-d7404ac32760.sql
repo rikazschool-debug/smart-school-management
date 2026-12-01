@@ -102,7 +102,7 @@ end $$;
 
 create or replace function public.hr_ext_set(_org uuid, _ext text, _on boolean, _reason text) returns void language plpgsql security definer set search_path=public as $$
 begin
-  if not (is_org_owner(_org) and section_enabled(_org,'hr')) then raise exception 'تفعيل امتدادات الموارد البشرية قرار المالك'; end if;
+  if not (is_org_owner(_org) and section_enabled(_org,'hr')) then raise exception 'تفعيل امتدادات الموارد البشرية ��را�� المالك'; end if;
   if _ext not in ('recruit','performance','insurance','housing') then raise exception 'امتداد غير معروف'; end if;
   if _ext in ('performance','insurance','housing') and _on then raise exception 'هذا الامتداد لم يُبنَ بعد في ركاز؛ لا يمكن تفعيله'; end if;
   if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اكتب سبب القرار'; end if;
@@ -209,7 +209,7 @@ begin
     nullif(btrim(coalesce(_p->>'education','')),''),nullif(btrim(coalesce(_p->>'experience','')),''),nullif(btrim(coalesce(_p->>'languages','')),''),nullif(btrim(coalesce(_p->>'notes','')),''),auth.uid()) returning id into nid;
   perform _hr_log(v.org_id,'candidate',nid,'create',null,jsonb_build_object('vacancy',_vac,'name',_p->>'full_name'),null);
   return nid;
-exception when unique_violation then raise exception 'المرشح مسجل مسبقًا له��ا الشاغر (نفس الهوية)';
+exception when unique_violation then raise exception 'المرشح مسجل مسبقًا لهذا الشاغر (نفس الهوية)';
 end $$;
 
 create or replace function public.hr_rc_candidate_stage(_id uuid, _rev int, _stage text, _reason text) returns void language plpgsql security definer set search_path=public as $$

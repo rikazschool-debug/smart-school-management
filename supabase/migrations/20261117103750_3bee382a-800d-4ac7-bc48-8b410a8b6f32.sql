@@ -20,7 +20,7 @@ begin
    "refs":[{"s":"lf","use":"معيار Evidence: فصل الرضا عن التعلم والتطبيق والأثر","limits":"ممارسة دولية استرشادية؛ الأسئلة صياغة داخلية."}],
    "spec":{"approve":"none","create":["supervisor","principal","teacher"],"sections":[
     {"title":"البرنامج والمقدم","fields":[
-      {"key":"program_ref","label":"البرنامج","type":"text","required":true,"help":"يُعبّأ تلقائيًا من البرنامج."},
+      {"key":"program_ref","label":"البرنامج","type":"text","required":true,"help":"يُعبّأ تل��ائيًا من البرنامج."},
       {"key":"trainer","label":"المقدم","type":"text","required":true,"help":"يُعبّأ تلقائيًا من البرنامج."}]},
     {"title":"أداء المقدم","fields":[
       {"key":"q1","label":"كان عرض المحتوى واضحًا ومنظمًا","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
@@ -96,7 +96,7 @@ begin
    "purpose":"توثيق احتياج مهني من مصدر موثّق بدليله، دون اشتراط زيارة.",
    "acceptance":"مصدر ومرجع ودليل ووصف للاحتياج؛ رأي المعلم اختياري ويُحفظ منفصلًا.",
    "note":"نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة.",
-   "refs":[{"s":"lf","use":"معيار Evidence: بناء التعلم المهني على بيانات","limits":"ممارسة دولية استرشادية."},
+   "refs":[{"s":"lf","use":"معيار Evidence: بناء ��لتعلم المهني على بيانات","limits":"ممارسة دولية استرشادية."},
            {"s":"etec","use":"دعم التطوير المهني وفق نتائج التقويم والاحتياجات","limits":"النص من ملحق استطلاع؛ لم يُتحقق من الإصدار النافذ."}],
    "spec":{"approve":"principal","teacher":true,"create":["supervisor","principal","teacher"],"steps":true,"sections":[
     {"title":"المصدر","fields":[

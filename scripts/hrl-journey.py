@@ -23,7 +23,7 @@ nid = lambda n: f"1{sfx}{n:02d}"; ph = lambda n: f"05{sfx}{n}"
 SCH = ["مدارس الأفق - بنين", "مدارس الأفق - بنات", "مدارس النخبة", "مدارس الروّاد"]
 FAHD = db("const r=(await a.from('teachers').select('id,phone,user_id').like('phone','%536649779')).data; console.log(JSON.stringify(r))")
 seed = db(f"""const u=(await a.auth.admin.createUser({{email:'hrl-exist-{sfx}@rikaz.test',email_confirm:true,user_metadata:{{full_name:'معلم موجود'}}}})).data.user.id;
-await a.from('profiles').upsert({{id:u,full_name:'م��لم موجود'}});
+await a.from('profiles').upsert({{id:u,full_name:'معلم موجود'}});
 await a.from('memberships').insert({{user_id:u,org_id:org,school_id:S[3],role:'teacher'}});
 await a.from('teachers').insert({{school_id:S[3],user_id:u,full_name:'معلم موجود',national_id:'{nid(4)}',phone:'+966{ph(4)[1:]}'}});
 console.log(JSON.stringify(u))""")

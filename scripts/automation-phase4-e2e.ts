@@ -286,7 +286,7 @@ try {
     M["stress"] = grades;
     // fairness: a busy org does not starve a small one
     await admin.from("adm_tasks").update({ status: "done" }).eq("school_id", S);
-    const ob2 = await ownerB.c.rpc("au_rule_save", { _org: orgB, _id: null, _name: "صغيرة", _event: "adm.task.overdue", _schools: null, _def: { steps: [{ type: "notify", recipients: ["owner"], title: "عدا��ة" }], schedule: { type: "condition", quiet: false } } });
+    const ob2 = await ownerB.c.rpc("au_rule_save", { _org: orgB, _id: null, _name: "صغيرة", _event: "adm.task.overdue", _schools: null, _def: { steps: [{ type: "notify", recipients: ["owner"], title: "عدالة" }], schedule: { type: "condition", quiet: false } } });
     await admin.from("adm_tasks").insert({ school_id: SB, title: "مهمة B", assignee: ownerB.id, assigner: ownerB.id, due_date: day(-2), status: "new" });
     await admin.from("adm_tasks").insert(Array.from({ length: 1500 }, (_, k) => ({ school_id: S, title: "عدالة " + k, assignee: t1.id, assigner: pr.id, due_date: day(-2), status: "new" })));
     const big = await rule("كبيرة", "adm.task.overdue", { steps: [{ type: "notify", recipients: ["assigner"], title: "عدالة-أ" }], schedule: { type: "condition", quiet: false } }); await go(big);

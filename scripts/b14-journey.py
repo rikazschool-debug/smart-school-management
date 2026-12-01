@@ -70,7 +70,7 @@ async def main():
         body = await p.locator("table").inner_text()
         check("7 unknown manager number stops the row", "رقم المسؤول المباشر غير موجود" in body and await p.get_by_role("button", name="إضافة 4 موظفًا").count() == 1, body[-500:])
         await pick(p, 5, "سالم", "سالم مدير الدفعة")
-        check("8 after choosing, the row becomes ready", await p.get_by_role("button", name="إضافة 5 موظفًا").count() == 1)
+        check("8 after choosing, the row becomes ready", await p.get_by_role("button", name="إضافة 5 موظفً��").count() == 1)
         await p.screenshot(path=SH + "b14-preview.png")
         await p.get_by_role("button", name="إضافة 5 موظفًا").click(); await p.wait_for_timeout(9000)
         d = db("const e=(await a.from('hr_employees').select('id,employee_no,user_id').eq('org_id',org)).data; const s=(await a.from('hr_assignments').select('employee_id,manager_id').eq('org_id',org)).data; const o=(await a.from('memberships').select('user_id').eq('org_id',org).eq('role','org_owner').limit(1).single()).data; console.log(JSON.stringify({e,s,o:o.user_id}))")

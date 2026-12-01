@@ -146,7 +146,7 @@ end $$;
 create or replace function public.adm_save_form(_id uuid, _school uuid, _d jsonb) returns uuid language plpgsql security definer set search_path=public as $$
 declare f adm_forms; nid uuid; aud text[]; begin
   if _id is not null then select * into f from adm_forms where id=_id for update; _school := f.school_id; end if;
-  if _school is null or not _adm_principal(_school) then raise exception 'إعداد النماذج لمدير المدرسة فقط'; end if;
+  if _school is null or not _adm_principal(_school) then raise exception 'إعداد النماذج ��مدير المدرسة فقط'; end if;
   if not _adm_staff(_school, (_d->>'handler_user')::uuid) then raise exception 'المسؤول عن الاستقبال يجب أن يكون من موظفي المدرسة'; end if;
   select coalesce(array_agg(x), '{}') into aud from jsonb_array_elements_text(coalesce(_d->'audience','[]')) x where x = any(array['principal','vice_principal','dept_head','supervisor','student_affairs','teacher','counselor','nurse','security']);
   if cardinality(aud)=0 then raise exception 'حدد الجمهور المسموح من الموظفين'; end if;
@@ -463,7 +463,7 @@ declare f files; begin
   select * into f from files where files.id=_file for update;
   if f.id is null or f.source_type<>'admin' or f.uploaded_by<>auth.uid() then raise exception 'يحذف الملف من رفعه فقط'; end if;
   if f.category='request' and exists(select 1 from adm_requests r where r.id=f.source_id and r.status not in ('draft','returned')) then raise exception 'لا تُحذف مرفقات طلب مقدم'; end if;
-  if f.category='task' and exists(select 1 from adm_tasks t where t.id=f.source_id and t.status in ('done','awaiting_confirmation')) then raise exception 'لا تُحذف م��فقات تكليف منجز'; end if;
+  if f.category='task' and exists(select 1 from adm_tasks t where t.id=f.source_id and t.status in ('done','awaiting_confirmation')) then raise exception 'لا تُحذف مرفقات تكليف منجز'; end if;
   update files set source_type='cleanup_due' where id=_file;
   perform _adm_log(f.school_id, f.category, f.source_id, 'file_removed', jsonb_build_object('name', f.name));
 end $$;

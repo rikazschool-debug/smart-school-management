@@ -48,7 +48,7 @@ it("adds a second participant to the same task without including its lead", asyn
 it("visit host picker filters by academic stage and job title, without functional departments", async () => {
   rpc.mockImplementation(async (_method, args) => ({ data: args._facets ? facets : [], error: null }));
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  const ui = render(<QueryClientProvider client={client}><PeoplePicker purpose="visit_host" label="��لمسؤول" school="branch" single compact value={[]} onChange={vi.fn()} /></QueryClientProvider>);
+  const ui = render(<QueryClientProvider client={client}><PeoplePicker purpose="visit_host" label="المسؤول" school="branch" single compact value={[]} onChange={vi.fn()} /></QueryClientProvider>);
   const group = within(ui.getByRole("group", { name: "المسؤول" }));
   await group.findByRole("option", { name: "الابتدائية" });
   expect(group.queryByRole("combobox", { name: "القسم التعليمي" })).toBeNull();
