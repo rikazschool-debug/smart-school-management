@@ -37,7 +37,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
         'labels',jsonb_build_object('operate','تشغيل البوابة والاستلام والنداء','scan','مسح بطاقات الحضور'),'sensitive',true),
       jsonb_build_object('key','admissions','label','طلبات القبول','parent','admissions',
         'actions',jsonb_build_array('view','view_branch','create','edit','contact','assign','transfer','decide','export','link','students','settings'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض الطلبات المسندة إليه','view_branch','عرض جميع طلبات الفرع','create','إضافة طلب يدويًا','edit','تعديل البيانات وتحديث الحالة',
+        'labels',jsonb_build_object('view','عرض الطلبات المسندة إل��ه','view_branch','عرض جميع طلبات الفرع','create','إضافة طلب يدويًا','edit','تعديل البيانات وتحديث الحالة',
           'contact','تسجيل التواصل والملاحظات والمتابعة','assign','الإسناد وإعادة الإسناد','transfer','التحويل بين الفروع','decide','قرار القبول أو عدم القبول',
           'export','تصدير الطلبات','link','ربط الطلب بسجل طالب','students','عرض الطلاب الحاليين (قراءة)','settings','إعدادات القبول والربط'),'sensitive',true),
       jsonb_build_object('key','procurement','label','المشتريات والعهد المالية','parent','finance',
@@ -225,7 +225,7 @@ language plpgsql stable security definer set search_path=public as $$
 declare me uuid := auth.uid(); q text := nullif(trim(coalesce(_f->>'q','')),''); exp boolean := coalesce((_f->>'export')::boolean,false);
   today date := (now() at time zone 'Asia/Riyadh')::date; tot int; rows jsonb;
 begin
-  if not section_enabled(_org,'admissions') then raise exception 'القسم معلّق لمؤسستك' using errcode='42501'; end if;
+  if not section_enabled(_org,'admissions') then raise exception 'القسم معلّق لمؤسست��' using errcode='42501'; end if;
   if exp then _limit := least(greatest(_limit,1),5000); else _limit := least(greatest(_limit,1),200); end if;
   with v as (
     select a.* from ad_applications a where a.org_id=_org and _ad_read(a, me)

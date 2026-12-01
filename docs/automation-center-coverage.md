@@ -66,7 +66,7 @@
 | hr | التوظيف (`hr_recruit`) | school | مستثنى | — | مسار توظيف بشري |
 | hr | طباعة تقارير الموارد البشرية (`hr_reports`) | school | مستثنى | — | طباعة فقط |
 | hr | التدريب والتطوير (`hr_training_info`) | school | مستثنى | — | غير مبني بعد |
-| operations | صيانة الباصات (`maint_bus`) | school | بانتظار الربط | `mt.bus.docs_expiring` `mt.bus.request` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
+| operations | صيانة الباصات (`maint_bus`) | school | بانتظار الرب�� | `mt.bus.docs_expiring` `mt.bus.request` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | operations | صيانة المدارس (`maint_school`) | school | بانتظار الربط | `mt.request.late` `mt.request.created` `mt.request.status` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | operations | النقل المدرسي (المسارات والتوزيع والتتبع) (`transport_info`) | school | مستثنى | — | التتبع مؤجل حسب النطاق |
 | schedule_workspace | توفر المعلمين (`schedule_availability`) | school | مستثنى | — | إعداد ثابت |
@@ -88,7 +88,7 @@
 | school_admin | الفعاليات — الفعاليات العامة (`evt_general`) | school | مرتبط | `evt.registration.opened` `evt.item.upcoming` `evt.registration.closed` `evt.capacity.full` |  |
 | school_admin | الفعاليات — الرحلات المدرسية (`evt_trips`) | school | مرتبط | `evt.trip.upcoming` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | school_admin | البوابة والاستلام (`gate`) | school | بانتظار الربط | `gate.exit.requested` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
-| school_admin | رعاية الموهوبين (`gifted_care`) | school | مرتبط | `gifted.nomination` | أحداث�� مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
+| school_admin | رعاية الموهوبين (`gifted_care`) | school | مرتبط | `gifted.nomination` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | school_admin | مجموعات المدرسة (`groups`) | school | مستثنى | — | محادثات جماعية خاصة؛ لا أتمتة على محتواها |
 | school_admin | زيارات أولياء الأمور (`guardian_visits`) | school | بانتظار الربط | `gv.visit.requested` | أحداثه مسجلة أو مرشحة؛ الربط في المر��لة الرابعة |
 | school_admin | الصحة المدرسية — الملف الصحي للطلاب (`health`) | school | مرتبط | `health.event.recorded` `health.awareness.upcoming` |  |
@@ -154,7 +154,7 @@
 | عدم تنفيذ واجب (`edu.homework.missed`) | bt_homework | `homework_targets` | scan | بعد الموعد | sensitive | homework+student | hw_tick | مغطى بوظيفة قائمة / ممنوع — لا تنبيه للأسرة في هذه المرحلة — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تسجيل غياب طالب (`att.student.absent`) | attendance | `attendance_days` | trigger | عند الاعتماد | sensitive | student+day | att_tick + إشعار الأسرة القائم | مغطى بوظيفة قائمة / ممنوع — لا تكرار إشعار الأسرة — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تسجيل مخالفة سلوكية (`beh.violation.recorded`) | student_guidance | `edu_records` | trigger | فوري | restricted | record_id | edu_records يُشعر المرشد | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
-| ��نشاء طلب استئذان (`gate.exit.requested`) | gate | `gate_movements` | trigger | فوري | sensitive | movement_id | قائم في البوابة | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمن�� التكرار |
+| ��نشاء طلب استئذان (`gate.exit.requested`) | gate | `gate_movements` | trigger | فوري | sensitive | movement_id | قائم في البوابة | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | إنشاء طلب صيانة (`mt.request.created`) | maint_school | `mt_requests` | trigger | فوري | normal | request_id | mt_events يُشعر المسؤول | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تغيير حالة طلب صيانة (`mt.request.status`) | maint_school | `mt_events` | trigger | فوري | normal | request_id+status | قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | طلب صيانة باص (`mt.bus.request`) | maint_bus | `mt_requests` | trigger | فوري | normal | request_id | قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |

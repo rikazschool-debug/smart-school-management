@@ -42,7 +42,7 @@ const iso = (sec: number) => new Date(Date.now() + sec * 1000).toISOString();
 const err = (r: any, re?: RegExp) => !!r.error && (!re || re.test(r.error.message));
 
 async function main() {
-  const owner = await user("owner", "مالك الإشراف"), pr = await user("pr", "مديرة الفرع أ"), sup = await user("sup", "أ. سلمى المشرفة"), sup2 = await user("sup2", "أ. ريم مشرفة ثانية");
+  const owner = await user("owner", "مالك الإشراف"), pr = await user("pr", "مديرة الفرع أ"), sup = await user("sup", "أ. سلمى المشرفة"), sup2 = await user("sup2", "أ. ريم مش��فة ثانية");
   const t1 = await user("t1", "أ. نورة المعلمة"), t2 = await user("t2", "أ. هند غير مسندة"), prB = await user("prb", "مدير الفرع ب"), dlg = await user("dlg", "وكيلة مفوَّضة"), x = await user("x", "مالك مؤسسة أخرى");
   const org = must(await owner.c.rpc("create_organization", { _org_name: `مؤسسة إشراف ${run}`, _school_name: "الفرع أ" }), "org") as string;
   must(await x.c.rpc("create_organization", { _org_name: `مؤسسة أخرى ${run}`, _school_name: "فرع آخر" }), "org2");
@@ -137,7 +137,7 @@ async function main() {
   const wBad = await owner.c.rpc("sv_form_save", { _id: draft, _rev: d0.rev, _p: { spec: { sections: [{ title: "x", fields: [{ key: "w", label: "وزن", type: "score" }] }] } } }); check("weighted/score field refused", err(wBad, /أوزان|نوع/), wBad.error);
   check("draft saved", !(await owner.c.rpc("sv_form_save", { _id: draft, _rev: d0.rev, _p: { spec: spec2 } })).error);
   check("sent to review", !(await owner.c.rpc("sv_form_act", { _id: draft, _rev: d0.rev + 1, _action: "review", _reason: null })).error);
-  const selfPub = await owner.c.rpc("sv_form_act", { _id: draft, _rev: d0.rev + 2, _action: "publish", _reason: null }); check("author cannot publish own version", err(selfPub, /لا ��عتمد/), selfPub.error);
+  const selfPub = await owner.c.rpc("sv_form_act", { _id: draft, _rev: d0.rev + 2, _action: "publish", _reason: null }); check("author cannot publish own version", err(selfPub, /لا يعتمد/), selfPub.error);
   check("owner delegates forms publishing", !(await owner.c.rpc("sv_deleg_save", { _p: { org_id: org, school_id: null, delegate_id: dlg.id, kind: "forms", starts_at: iso(-5), ends_at: iso(3600), reason: "اعتماد النماذج" } })).error);
   const pub = await dlg.c.rpc("sv_form_act", { _id: draft, _rev: d0.rev + 2, _action: "publish", _reason: null }); check("independent delegate publishes v2", !pub.error, pub.error);
   const inPlace = await admin.from("sv_forms").update({ title: "تغيير" }).eq("id", draft); check("published version cannot change in place (even service)", !!inPlace.error, inPlace.error);

@@ -233,7 +233,7 @@ declare g sv4_programs; u uuid:=coalesce(_user,auth.uid()); mgr boolean; self bo
  if not exists(select 1 from teachers where school_id=g.school_id and user_id=u) then raise exception 'المشارك يجب أن يكون معلمًا في الفرع'; end if;
  if not (mgr or (self and private._sv3_enabled(g.school_id))) then raise exception 'غير مصرح'; end if;
  select * into cur from sv4_enrollments where program_id=_program and user_id=u for update;
- if _action='nominate' then if not mgr or g.status not in ('draft','open') then raise exception 'الترشيح لإدارة البرنامج قبل إغلاقه'; end if; if cur.id is not null and cur.status in ('registered','nominated') then raise exception 'المعلم مرشح أو مسجل بالفعل'; end if; st:='nominated';
+ if _action='nominate' then if not mgr or g.status not in ('draft','open') then raise exception 'الترشيح لإدارة البرنام�� قبل إغلاقه'; end if; if cur.id is not null and cur.status in ('registered','nominated') then raise exception 'المعلم مرشح أو مسجل بالفعل'; end if; st:='nominated';
  elsif _action='register' then if g.status<>'open' then raise exception 'التسجيل متاح عند فتح البرنامج فقط'; end if; if cur.status='registered' then raise exception 'مسجل بالفعل؛ لا يتكرر التسجيل'; end if; st:='registered';
  elsif _action='excuse' then if cur.id is null or cur.status not in ('nominated','registered') or length(trim(coalesce(_reason,'')))<3 then raise exception 'الاعتذار يحتاج سببًا لتسجيل قائم'; end if; st:='excused';
  elsif _action='cancel' then if not mgr or cur.id is null or length(trim(coalesce(_reason,'')))<5 then raise exception 'إلغاء التسجيل لإدارة البرنامج بسبب'; end if; st:='cancelled';

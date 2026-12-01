@@ -35,7 +35,7 @@ try {
   await g(viewer, "view");
 
   // switch
-  const off = await rc.c.rpc("hr_rc_vacancy_save", { _org: org, _p: { school_id: A, job_title: "معلمة رياضيات", reason: "نقص" } }); check("recruitment off by default (owner switch)", has(off, "��ير مصرح"), off.error);
+  const off = await rc.c.rpc("hr_rc_vacancy_save", { _org: org, _p: { school_id: A, job_title: "معلمة رياضيات", reason: "نقص" } }); check("recruitment off by default (owner switch)", has(off, "غير مصرح"), off.error);
   const nonOwner = await rc.c.rpc("hr_ext_set", { _org: org, _ext: "recruit", _on: true, _reason: "تفعيل" }); check("only the owner switches extensions", has(nonOwner, "المالك"), nonOwner.error);
   const notBuilt = await owner.c.rpc("hr_ext_set", { _org: org, _ext: "housing", _on: true, _reason: "تفعيل" }); check("unbuilt extensions cannot be switched on", has(notBuilt, "لم يُبنَ"), notBuilt.error);
   const on = await owner.c.rpc("hr_ext_set", { _org: org, _ext: "recruit", _on: true, _reason: "قرار المالك" }); check("owner switches recruitment on with reason", !on.error, on.error);

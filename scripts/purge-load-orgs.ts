@@ -9,7 +9,7 @@ const admin: any = createClient(URL, process.env["SUPABASE_SERVICE_ROLE_KEY"]!, 
 const { data: orgs, error } = await admin.from("organizations").select("id,name,created_by").like("name", "حمل الأتمتة %");
 if (error) throw error;
 for (const o of orgs ?? []) {
-  if (!/^حمل الأت��تة \d+$/.test(o.name)) { console.log("skip", o.name); continue; }
+  if (!/^حمل الأتمتة \d+$/.test(o.name)) { console.log("skip", o.name); continue; }
   const u = o.created_by ? (await admin.auth.admin.getUserById(o.created_by)).data?.user : null;
   if (u && !u.email?.endsWith("@rikaz.test")) { console.log("skip non-test creator", o.name); continue; }
   const schools = ((await admin.from("schools").select("id").eq("org_id", o.id)).data ?? []).map((s: any) => s.id);

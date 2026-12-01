@@ -411,7 +411,7 @@ end $$;
 
 create or replace function public.class_group_rollback(_school uuid) returns jsonb language plpgsql security definer set search_path to 'public' as $$
 declare b jsonb; a jsonb; begin
-  if not is_school_principal(_school) then raise exception 'التراجع لمدير المدرسة أو المالك فقط'; end if;
+  if not is_school_principal(_school) then raise exception 'ا��تر��جع لمدير المدرسة أو المالك فقط'; end if;
   b := _cg_counts(_school);
   update conversations c set status='active', updated_at=now() from courses co join academic_years y on y.id=co.year_id and y.is_current
     where c.school_id=_school and c.group_type='course' and c.status='archived' and co.id=c.course_id;

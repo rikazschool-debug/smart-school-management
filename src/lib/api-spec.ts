@@ -35,7 +35,7 @@ export function buildOpenApi(cat: SpecRes[], base: string) {
     }
     if (r.ops.create) {
       const body = r.fields.filter((f) => f.c);
-      coll["post"] = { tags: [tag], summary: r.create_mode === "approval" ? `إرسال طلب إلى ${r.label} (ينتظر ال��عتماد)` : `إضافة إلى ${r.label}`, description: desc,
+      coll["post"] = { tags: [tag], summary: r.create_mode === "approval" ? `إرسال طلب إلى ${r.label} (ينتظر الاعتماد)` : `إضافة إلى ${r.label}`, description: desc,
         parameters: [{ name: "Idempotency-Key", in: "header", schema: { type: "string" } }],
         requestBody: { required: true, content: { "application/json": { schema: { ...schemaOf(body), required: body.filter((f) => f.r).map((f) => f.k) } } } },
         responses: { "201": { description: "أُنشئ" }, "202": { description: "استُلم وينتظر الاعتماد" }, "403": ERR, "422": ERR } };

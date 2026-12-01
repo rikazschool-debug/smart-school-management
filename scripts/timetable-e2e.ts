@@ -346,7 +346,7 @@ try {
   check("13 substitute assigned and cancelled without touching the base timetable; a busy teacher is refused; hard last-two and daily cap respected",
     !!as.data && !!badSub.error && baseBefore === baseAfter && (!lastMon || !cand6.some((x) => x.teacher_id === T[5].id)) && (t8mon < 1 || !candCap.some((x) => x.teacher_id === T[7].id)),
     [as.error?.message, badSub.error?.message, baseBefore === baseAfter, cand6.map((x) => x.full_name), t8mon, candCap.map((x) => x.full_name)]);
-  // Regression for the old intermittent «busy teacher�� step: the refusal must come from a real, teaching-at-that-period teacher
+  // Regression for the old intermittent «busy teacher» step: the refusal must come from a real, teaching-at-that-period teacher
   // (not an undefined id), must name the conflict, and every teacher busy at that period must be absent from the suggestions.
   const busyPick = busyBad.find((x) => x !== T[0].id);
   const candBad = ((await pr.c.rpc("available_substitutes", { _slot: badSlot.slot_id, _date: absDay })).data ?? []) as any[];

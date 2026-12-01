@@ -28,7 +28,7 @@ declare sec text; want boolean; prev boolean;
 begin
   if not is_platform_admin() then raise exception 'إدارة الاشتراكات لمالك المنصة فقط' using errcode='42501'; end if;
   if _plan not in ('basic','advanced','enterprise') then raise exception 'باقة غير معروفة'; end if;
-  if _start is null or _end is null or _end < _start then raise exception 'تاريخ النهاية ��جب أن يكون بعد البداية'; end if;
+  if _start is null or _end is null or _end < _start then raise exception 'تاريخ النهاية يجب أن يكون بعد البداية'; end if;
   if not exists(select 1 from organizations where id=_org) then raise exception 'المجموعة غير موجودة'; end if;
   insert into org_subscriptions(org_id,plan,starts_on,ends_on,note,updated_by,updated_at)
     values(_org,_plan,_start,_end,nullif(trim(coalesce(_note,'')),''),auth.uid(),now())

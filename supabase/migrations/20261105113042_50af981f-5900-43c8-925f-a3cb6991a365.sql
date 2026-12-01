@@ -235,7 +235,7 @@ begin
       end if;
     end if;
     if ending then
-      if p_eos.id is null then blk := blk || jsonb_build_array(jsonb_build_object('code','eos_policy','msg','انتهاء ��دمة داخل الشهر: التسوية معلقة حتى تُضبط سياسة نهاية الخدمة'));
+      if p_eos.id is null then blk := blk || jsonb_build_array(jsonb_build_object('code','eos_policy','msg','انتهاء خدمة داخل الشهر: التسوية معلقة حتى تُضبط سياسة نهاية الخدمة'));
       elsif p_eos.status = 'set' then notes := notes || jsonb_build_array('انتهاء خدمة: التسوية بقرار مستقل وفق السياسة (الإصدار '||p_eos.version||')');
       end if;
     end if;
@@ -324,7 +324,7 @@ begin
   if _mode = 'clear' then delete from hr_pay_resolutions where run_id=_run and employee_id=_emp;
   else
     if _mode not in ('exclude','confirm') then raise exception 'إجراء غير معروف'; end if;
-    if _mode = 'confirm' and not coalesce((select allow_partial_exception from hr_pay_settings where org_id=r.org_id), false) then raise exception 'المؤسسة لا تسمح باستثناء الشهر الجزئي؛ يبقى الراتب معلقًا حتى تُعتمد سياسة الاحتساب الجزئي أو يُستبعد'; end if;
+    if _mode = 'confirm' and not coalesce((select allow_partial_exception from hr_pay_settings where org_id=r.org_id), false) then raise exception 'المؤسسة لا تسمح باستثناء الشهر الجزئي؛ يبقى الراتب معلقًا حتى ت��عتمد سياسة الاحتساب الجزئي أو يُستبعد'; end if;
     if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اكتب السبب'; end if;
     insert into hr_pay_resolutions(run_id,employee_id,mode,reason,by_user) values(_run,_emp,_mode,btrim(_reason),auth.uid())
     on conflict (run_id,employee_id) do update set mode=excluded.mode, reason=excluded.reason, by_user=excluded.by_user, at=now();

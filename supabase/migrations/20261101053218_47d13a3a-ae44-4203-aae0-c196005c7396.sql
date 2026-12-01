@@ -138,7 +138,7 @@ create or replace function public.change_member_role(_id uuid, _role app_role, _
 language plpgsql security definer set search_path=public as $$
 declare m record; begin
   select * into m from memberships where id=_id for update;
-  if m is null or not is_org_owner(m.org_id) then raise exception 'إدارة الأدوار لمالك المؤسسة فقط'; end if;
+  if m is null or not is_org_owner(m.org_id) then raise exception 'إدارة الأدوا�� لمالك المؤسسة فقط'; end if;
   if m.role='org_owner' or _role='org_owner' then raise exception 'تغيير الملكية يتم عبر مسار نقل الملكية المحمي فقط'; end if;
   if m.school_id is null then raise exception 'عضوية بلا مدرسة'; end if;
   if _role='dept_head' and _department is null then raise exception 'حدد القسم لرئيس القسم'; end if;
@@ -183,7 +183,7 @@ declare sch uuid; em text; nm text; rid uuid; uid uuid; begin
   if rid is not null then return rid; end if;
   insert into account_requests(org_id, school_id, kind, record_id, email, full_name, requested_by) values (school_org(sch), sch, _kind, _record, em, nm, auth.uid()) returning id into rid;
   for uid in select m.user_id from memberships m where m.org_id=school_org(sch) and m.role='org_owner' and m.is_active loop
-    perform _notify(uid, sch, 'account', 'طلب حساب جديد: ' || coalesce(nm, em), 'ب��نتظار مراجعتك في المستخدمين والأدوار', '/app/members', 'acct:' || rid || ':' || uid);
+    perform _notify(uid, sch, 'account', 'طلب حساب جديد: ' || coalesce(nm, em), 'بانتظار مراجعتك في المستخدمين والأدوار', '/app/members', 'acct:' || rid || ':' || uid);
   end loop;
   return rid;
 end $$;

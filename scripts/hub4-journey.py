@@ -59,7 +59,7 @@ async def main():
             # C. notice for one school
             await open_hub(o)
             await o.get_by_role("button", name="إشعار جديد").click(); await o.wait_for_timeout(1000)
-            check(f"{rnd}.5 notice composer lists all four schools", all([await o.get_by_label(s, exact=True).count() == 1 for s in ["مدرسة الأولى", "مدرسة الثانية", "مدرسة الثالثة", "مدرسة الرابعة"]]))
+            check(f"{rnd}.5 notice composer lists all four schools", all([await o.get_by_label(s, exact=True).count() == 1 for s in ["مدرسة الأولى", "مدرسة الثانية", "مد��سة الثالثة", "مدرسة الرابعة"]]))
             await o.get_by_label("العنوان").fill(f"إشعار مدرسة {rnd}-{RUN}"); await o.get_by_label("النص").fill("نص الإشعار")
             await o.get_by_label("مدرسة الثالثة", exact=True).check(); await o.get_by_label("المعلمون").check()
             await o.get_by_role("button", name="معاينة المستلمين").click(); await o.wait_for_timeout(2500)
