@@ -322,7 +322,7 @@ begin
     d := replace(d, $x$  if r.custody_id is not null then select * into c from pc_custodies where id=r.custody_id for update; end if;$x$,
       $x$  if r.kind = 'need' then raise exception 'طلبات الاحتياج تُدار من شاشتها'; end if;
   if r.custody_id is not null then select * into c from pc_custodies where id=r.custody_id for update; end if;$x$);
-    if position('طلبات الاحتياج ت��دار' in d) = 0 then raise exception 'pc_request_action patch anchor'; end if;
+    if position('طلبات الاحتياج تُدار' in d) = 0 then raise exception 'pc_request_action patch anchor'; end if;
     execute d;
   end if;
 end $do$;

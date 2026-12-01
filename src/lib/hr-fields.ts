@@ -5,7 +5,7 @@ import { normPhone } from "@/lib/people-import";
 export type HrGroup = "personal" | "docs" | "job" | "qual" | "contact" | "pay";
 /** Order and names = the approved «إضافة موظف» tabs (1–6); tabs 7 (account) and 8 (review) have no data fields. */
 export const HR_GROUPS: { key: HrGroup; label: string }[] = [
-  { key: "personal", label: "البيانات الشخصية" },
+  { key: "personal", label: "البيا��ات الشخصية" },
   { key: "docs", label: "الهوية والوثائق" },
   { key: "job", label: "البيانات الوظيفية" },
   { key: "qual", label: "المؤهلات" },

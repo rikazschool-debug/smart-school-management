@@ -336,7 +336,7 @@ create or replace function public.class_group_candidates(_conv uuid, _q text def
 returns table(user_id uuid, full_name text, label text) language sql stable security definer set search_path to 'public' as $$
   with c as (select * from conversations where id=_conv and group_type='class' and is_school_principal(school_id))
   select distinct on (m.user_id) m.user_id, coalesce(p.full_name,'مستخدم'),
-    case m.role when 'principal' then 'مدير' when 'vice_principal' then 'وكيل' when 'teacher' then 'معلم' when 'student_affairs' then 'شؤون الطلاب' when 'counselor' then 'موجه' when 'supervisor' then 'مشرف' else 'موظف' end
+    case m.role when 'principal' then 'مدير' when 'vice_principal' then 'وكيل' when 'teacher' then 'معلم' when 'student_affairs' then 'شؤون الطلاب' when 'counselor' then 'مو��ه' when 'supervisor' then 'مشرف' else 'موظف' end
   from c join memberships m on m.school_id=c.school_id and m.is_active and m.role not in ('student','guardian') left join profiles p on p.id=m.user_id
   where not exists(select 1 from conversation_members x where x.conversation_id=c.id and x.user_id=m.user_id and x.left_at is null)
     and (coalesce(_q,'')='' or p.full_name ilike '%' || _q || '%')

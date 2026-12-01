@@ -93,7 +93,7 @@ describe("validation rules (import and single add)", () => {
     expect(r[2]!.errors.join()).toMatch(/مكرر/);
   });
   it("existing student is reused, not duplicated", () => {
-    const r = validate("students", [raw({ full_name: "��ديم", national_id: "1000000005" })], lk)[0]!;
+    const r = validate("students", [raw({ full_name: "قديم", national_id: "1000000005" })], lk)[0]!;
     expect(r.existingId).toBe("OLD"); expect(r.errors).toEqual([]);
   });
   it("section number is never mapped to a letter automatically; an explicit choice is required", () => {

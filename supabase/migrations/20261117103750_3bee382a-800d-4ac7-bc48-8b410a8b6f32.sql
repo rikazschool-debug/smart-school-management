@@ -104,7 +104,7 @@ begin
       {"key":"source_ref","label":"مرجع المصدر","type":"text","required":true,"example":"زيارة SV-1A2B3C4D بتاريخ 10/11"},
       {"key":"need_evidence","label":"الدليل على الاحتياج","type":"textarea","required":true,"help":"ما الذي لوحظ أو قيس؟ لا تكتب حكمًا عامًا."}]},
     {"title":"الاحتياج","fields":[
-      {"key":"need","label":"وصف الاحت��اج","type":"textarea","required":true},
+      {"key":"need","label":"وصف الاحتياج","type":"textarea","required":true},
       {"key":"domain","label":"المجال","type":"select","options":["التدريس","نواتج التعلم","التوجيه الطلابي","الأنشطة المدرسية"]},
       {"key":"scope","label":"يشمل","type":"select","options":["معلمًا واحدًا","مجموعة معلمين","قسمًا","الفرع"]},
       {"key":"priority","label":"الأولوية","type":"select","options":["عالية","متوسطة","منخفضة"]},
@@ -158,7 +158,7 @@ begin
   {"key":"outcomes_analysis","title":"تحليل نواتج التعلم",
    "purpose":"قراءة نتيجة من مصدر محدد بعينتها وحدودها، دون دمج الداخلي بالرسمي ودون تغيير أي درجة.",
    "acceptance":"مصدر ونوعه، والعينة ومن لم يُقس، وحدود المقارنة، واستنتاجات وإجراءات مقترحة؛ الغائب والمعفى لا يُحتسبان صفرًا؛ لا ترتيب للمعلمين.",
-   "note":"نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة.",
+   "note":"نموذج داخلي من إعداد ركاز�� مستأنس بالمراجع المذكورة.",
    "refs":[{"s":"moe","use":"مجال نواتج التعلم","limits":"صياغة داخلية."},
            {"s":"etec","use":"مجال نواتج التعلم في معايير التقويم المدرسي","limits":"استرشادي؛ لا يمثل نتائج رسمية."}],
    "spec":{"approve":"principal","create":["supervisor","principal"],"steps":true,"sections":[

@@ -83,7 +83,7 @@
 - Unit: src/test/supervision-dash.test.ts (5).
 
 ### Not verified
-- «صفر» state with live data (covered by unit test only); PDF file contents of the dashboard.
+- «صفر�� state with live data (covered by unit test only); PDF file contents of the dashboard.
 
 ## Remaining stage-5 batches («غير مكتملة»)
  portfolio, periodic reports and dashboard.

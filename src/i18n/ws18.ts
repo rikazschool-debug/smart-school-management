@@ -1286,7 +1286,7 @@ export const ar: Record<string, string> = {
   "pp.51": "حصة الموظف {employee_rate}% · صاحب العمل {employer_rate}% من {p}{p2}{p3}",
   "pp.52": "البنود الشهرية",
   "pp.53": "أجر الساعة = {p} ÷ ({month_days} × {day_hours}) × {multiplier}",
-  "pp.54": "تسوية مستقلة بقرار — {basis}",
+  "pp.54": "تسوية مستقلة بقرار ��� {basis}",
   "pp.55": "نوع",
   "pp.56": "{p} · اليوم = الأساسي ÷ {divisor}",
   "pp.57": "حُفظت السياسة كإصدار جديد",

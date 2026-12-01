@@ -157,7 +157,7 @@ export async function exportLetterPdf(l: LetterPdf) {
         ${p === 0 ? head : `<div style="font-size:11px;color:#444;margin-bottom:12px">${esc(l.title)} — <bdi dir="ltr">${esc(l.ref)}</bdi> — ${tl("تابع")}</div>`}
         <div>${body}</div>
         <div style="position:absolute;bottom:22px;left:${PX}px;right:${PX}px;border-top:1px solid #ccc;padding-top:6px;font-size:10px;color:#555;display:flex;justify-content:space-between">
-          <span>صادر من نظام ركاز. لا يتضمن توقيعًا أو ختمًا إلكترونيًا موثقًا من جهة خارجية.</span><span>صفحة ${p + 1} من ${pages.length}</span></div></div>`;
+          <span>صادر من نظام ركاز. لا يتضمن توقيعًا أو ختمًا إلكترونيًا موثق��ا من جهة خارجية.</span><span>صفحة ${p + 1} من ${pages.length}</span></div></div>`;
       const img = await toJpeg(host.firstElementChild as HTMLElement, { quality: 0.9, pixelRatio: 2, backgroundColor: "#ffffff", width: W, height: H });
       if (p > 0) pdf.addPage([W, H], "portrait");
       pdf.addImage(img, "JPEG", 0, 0, W, H, undefined, "FAST");

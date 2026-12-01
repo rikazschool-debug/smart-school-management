@@ -22,7 +22,7 @@ create or replace function public.org_school_save(_org uuid, _id uuid, _name tex
 returns uuid language plpgsql security definer set search_path=public as $$
 declare r schools; nid uuid; nm text := nullif(trim(coalesce(_name,'')),'');
 begin
-  if nm is null then raise exception 'اسم المدرسة مطلوب'; end if;
+  if nm is null then raise exception 'اسم الم��رسة مطلوب'; end if;
   if _id is null then
     if not (is_platform_admin() or is_org_owner(_org)) then raise exception 'ليست لديك صلاحية لهذا الإجراء'; end if;
     if exists(select 1 from schools where org_id=_org and lower(name)=lower(nm)) then raise exception 'توجد مدرسة بالاسم نفسه في المؤسسة'; end if;

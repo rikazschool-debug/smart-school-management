@@ -68,7 +68,7 @@ export function RecordResponsible({ kind, id, school, org, userId, name, onSaved
     const args = kind === "doc" ? { _doc: id, _user: user } : { _bus: id, _user: user };
     const { error } = await db.rpc(fn as never, args as never);
     if (error) return void toast.error(arabicError(error));
-    toast.success(user ? "حُفظ المسؤول" : "أُزيل المسؤول"); setOpen(false); onSaved();
+    toast.success(user ? "حُفظ ال��سؤول" : "أُزيل المسؤول"); setOpen(false); onSaved();
   }
   return (
     <div className="space-y-2 rounded-lg border bg-muted/30 p-3 text-sm">
