@@ -11,7 +11,7 @@ it("fills only the selected subject name and requires a fresh grade after stage 
   expect(fill).toHaveBeenLastCalledWith("التفكير الناقد");
   fireEvent.change(screen.getByLabelText("المرحلة"), { target: { value: "رياض الأطفال" } });
   expect(screen.getByLabelText("الصف / المستوى")).toHaveValue("");
-  expect(screen.getByLabelText("المقرر ال��اهز")).toBeDisabled();
+  expect(screen.getByLabelText("المقرر الجاهز")).toBeDisabled();
   expect(fill).toHaveBeenLastCalledWith("");
   fireEvent.change(screen.getByLabelText("الصف / المستوى"), { target: { value: "KG1" } });
   fireEvent.change(screen.getByLabelText("المقرر الجاهز"), { target: { value: "اللقاء الأخير" } });

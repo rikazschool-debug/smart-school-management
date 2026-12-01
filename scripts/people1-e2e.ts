@@ -38,7 +38,7 @@ try {
   const list = (await owner.c.rpc("hr_cat_list", { _org: org })).data as any[];
   check("list shows both categories", list.length === 2 && list.some((x) => x.name === "مدير مد��سة"), list);
 
-  const E = await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "خالد عبدالله سعد العتيبي", school_id: A, category_id: c1.data, user_id: multi.id, job_title: "مدير" } });
+  const E = await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "خالد عبدالل�� سعد العتيبي", school_id: A, category_id: c1.data, user_id: multi.id, job_title: "مدير" } });
   check("employee saved with school + category", !E.error, E.error);
   const asg = (await admin.from("hr_assignments").select("category_id").eq("employee_id", E.data)).data!;
   check("first assignment carries the category", asg[0]?.category_id === c1.data, asg);

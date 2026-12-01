@@ -56,14 +56,14 @@ const GRAMMAR = `صيغة تعريف القاعدة (JSON) التي يقبلها
 - {"type":"wait","minutes":<عدد الدقائق؛ اليوم 1440>}
 - {"type":"if","when":<شرط>,"then":[خطوات],"else":[خطوات]}
 - {"type":"stop"}
-- {"type":"report","key":"r1","title":"...","source":"<رمز الحدث نفسه ��ن كان ds.*>","fields":["<مفاتيح متغيرات>"],"share":[{"by":"role","role":"principal"}],"notify":true} (مع mode batch)
+- {"type":"report","key":"r1","title":"...","source":"<رمز الحدث نفسه إن كان ds.*>","fields":["<مفاتيح متغيرات>"],"share":[{"by":"role","role":"principal"}],"notify":true} (مع mode batch)
 - يمكن الإشارة لمتغيرات السجل داخل العنوان والنص بالشكل {{key}}.
 قواعد صارمة: استخدم فقط رموز المتغيرات والمستلمين والعوامل الواردة في القوائم. القناة "internal" فقط (لا واتساب ولا بريد). لا تخترع حقولًا. العنوان 2..120 حرفًا والنص حتى 500.
 مثال صحيح لمتأخرات أكثر من 2000 مع إعادة تحقق بعد 3 أيام:
 {"schedule":{"type":"daily","at":"07:00","quiet":false},"params":{"year":"current","term":"all","fee_kind":"all","repeat":"once"},"when":{"var":"overdue","op":"gt","value":2000},"steps":[{"type":"notify","key":"claim","title":"مطالبة رسوم: {{student_name}}","body":"المتأخر {{overdue}} ريال — {{school_name}}","recipients":["guardian"],"channels":["internal"]},{"type":"wait","minutes":4320},{"type":"if","when":{"var":"overdue","op":"gt","value":2000},"then":[{"type":"escalate","title":"متأخرات قائمة: {{student_name}}","to":"principal"}],"else":[{"type":"stop"}]}]}`;
 
 export async function buildAutomationDraft(sb: SupabaseClient, orgId: string, text: string, key: string): Promise<DraftResult> {
-  if (FORBIDDEN.test(text)) return { refused: "لا يستطيع سند إنشاء قواعد تحذف السجلات أو تعدّل الأرصدة أو تعتمد السداد أو تمنح الصلاحيات أو تفعّل القواعد أو ترسل Webhooks. يمكنه إعداد مسودة متابعة أو إشعار أو تقرير فقط، وتبقى المراجعة والاعتماد والتفعيل لك ولمن يخوّله النظام." };
+  if (FORBIDDEN.test(text)) return { refused: "لا يستطيع سند إنشاء قواعد تحذف السجلات أو تعدّل الأرصدة أو تعتمد السداد أو تمنح الصلاحيات أو تفعّل القواعد أو ترسل Webhooks. يمكنه إعداد مسودة متابعة أو إشعار أو تقرير فقط، وتبقى المراجعة والاعتم��د والتفعيل لك ولمن يخوّله النظام." };
   const reg = await sb.rpc("au_registry" as never, { _org: orgId } as never);
   if (reg.error) return { error: "لا تملك صلاحية استخدام مركز الأتمتة في هذه المجموعة" };
   const r = reg.data as Any;

@@ -402,7 +402,7 @@ begin
       if r.kind = 'adjust' then
         if c.status not in ('disbursed','settling') then raise exception 'العهدة ليست مفتوحة'; end if;
         select * into b from _pc_bal(c.id);
-        if b.book + r.amount < b.pending then raise exception 'العجز يتجاوز الرصيد بعد المعلّق'; end if;
+        if b.book + r.amount < b.pending then raise exception 'العجز يتجاوز الرصيد بعد ال��علّق'; end if;
         insert into pc_moves(org_id, custody_id, kind, amount, ref, doc_date, note, actor)
           values (r.org_id, c.id, 'adjust', r.amount, r.ref, _pc_today(), (case when r.amount < 0 then 'عجز: ' else 'زيادة: ' end) || r.purpose, me) returning id into mid;
         perform _pc_log(r.org_id, 'custody', c.id, 'adjust', null, jsonb_build_object('move', mid, 'amount', r.amount, 'request', r.id), r.purpose);

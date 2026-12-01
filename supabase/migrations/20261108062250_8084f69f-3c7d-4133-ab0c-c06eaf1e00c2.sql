@@ -146,7 +146,7 @@ create or replace function public.att_day_event(_student uuid, _kind text, _reas
 declare ad attendance_days; d date := school_today(); sch uuid; t text := to_char(now() at time zone 'Asia/Riyadh', 'HH24:MI');
 begin
   select school_id into sch from students where id=_student;
-  if sch is null or not public.can_manage_school(sch) then raise exception 'غير مصرح'; end if;
+  if sch is null or not public.can_manage_school(sch) then raise exception '��ير مصرح'; end if;
   if _kind not in ('late_arrival','left_early') then raise exception 'نوع غير صحيح'; end if;
   if coalesce(length(trim(_reason)),0) < 3 then raise exception 'السبب مطلوب'; end if;
   select * into ad from attendance_days where student_id=_student and date=d for update;
