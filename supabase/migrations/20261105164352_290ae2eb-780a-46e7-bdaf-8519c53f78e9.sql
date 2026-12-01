@@ -112,7 +112,7 @@ begin
   select * into e from hr_employees where id=_emp; if not found or e.org_id<>pr.org_id then raise exception 'الموظف غير موجود في المؤسسة'; end if;
   if e.status<>'active' then raise exception 'الموظف ليس على رأس العمل'; end if;
   if _start is null then raise exception 'حدد تاريخ السريان'; end if;
-  if exists(select 1 from hr_hs_stays where employee_id=_emp and end_date is null) then raise exception 'الموظف مسكّن حاليًا؛ استخدم الن��ل أو الإخلاء أولًا'; end if;
+  if exists(select 1 from hr_hs_stays where employee_id=_emp and end_date is null) then raise exception 'الموظف مسكّن حاليًا؛ استخدم النقل أو الإخلاء أولًا'; end if;
   select max(end_date) into last from hr_hs_stays where employee_id=_emp;
   if last is not null and _start < last then raise exception 'تاريخ التسكين يسبق آخر إخلاء (%)', last; end if;
   select count(*) into occ from hr_hs_stays where unit_id=_unit and end_date is null;

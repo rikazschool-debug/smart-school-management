@@ -99,7 +99,7 @@ CREATE OR REPLACE FUNCTION private.edu_pool(_school uuid, _kind text, _q text DE
 AS $function$
 DECLARE q text:=trim(coalesce(_q,''));
 BEGIN
- IF NOT (_edu_ok(_school,_kind,'record') OR _edu_ok(_school,_kind,'manage')) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
+ IF NOT (_edu_ok(_school,_kind,'record') OR _edu_ok(_school,_kind,'manage')) THEN RAISE EXCEPTION 'غي�� مصرح' USING ERRCODE='42501'; END IF;
  IF _kind IN ('teacher_plan','supervision') THEN
  RETURN (SELECT coalesce(jsonb_agg(x),'[]') FROM (SELECT t.id,t.full_name name FROM teachers t WHERE t.school_id=_school AND t.status='active' AND (is_org_owner(school_org(_school)) OR (_kind='supervision' AND has_school_role(_school,ARRAY['principal']::app_role[])) OR (has_school_role(_school,ARRAY['supervisor']::app_role[]) AND t.id IN (SELECT supervised_teacher_ids()))) AND t.full_name ILIKE '%'||q||'%' ORDER BY t.full_name LIMIT 50) x);
  END IF;

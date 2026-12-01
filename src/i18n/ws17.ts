@@ -705,7 +705,7 @@ const ar: Dict = {
   "hr.home.dupTitle": "التحقق من عدم تكرار الرقم الوظيفي أو رقم الهوية",
   "hr.home.editFile": "تعديل الملف",
   "hr.home.empNoPh": "اتركه فارغًا ليُولَّد تلقائيًا",
-  "hr.home.emptyHintCreate": "أضف الموظفين من حساباتهم أو سجلات المعلمين الموجودة.",
+  "hr.home.emptyHintCreate": "أضف الموظفين من حساباتهم أو سجلات المعلمين ا��موجودة.",
   "hr.home.emptyHintNo": "لا توجد ملفات موظفين في نطاقك.",
   "hr.home.emptyTitle": "لا يوجد موظفون مطابقون",
   "hr.home.enableBtn": "تفعيل الوصول",

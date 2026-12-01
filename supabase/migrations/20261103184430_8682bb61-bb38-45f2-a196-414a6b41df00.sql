@@ -28,7 +28,7 @@ begin
     if amt is null or amt <= 0 then raise exception 'المبلغ غير صالح'; end if;
     select count(*) into n from pc_expense_lines where expense_id=_id;
     select * into l from pc_expense_lines where expense_id=_id limit 1;
-    if n <> 1 or l.need_line_id is not null then raise exception 'تعديل المبلغ مت��ح للفاتورة ذات البند الواحد غير المرتبط بطلب احتياج؛ أعدها لمسؤول المشتريات'; end if;
+    if n <> 1 or l.need_line_id is not null then raise exception 'تعديل المبلغ متاح للفاتورة ذات البند الواحد غير المرتبط بطلب احتياج؛ أعدها لمسؤول المشتريات'; end if;
     select * into x from _pc_calc(amt, l.taxable and e.tax_invoice, e.vat_rate, e.vat_inclusive);
     if c.id is not null then
       select * into b from _pc_bal(c.id, _id);

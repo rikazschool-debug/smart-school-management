@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 import { subjectPresets } from "@/lib/subject-presets";
 
 it.each(["KG1", "KG2", "KG3"])("kindergarten %s has all nine supplied subjects", grade => {
-  expect(subjectPresets("رياض الأطفال", grade)).toEqual(["اللغة العربية", "الرياضيات", "اللغة الإنجليزية", "ا��حاسب الآلي", "الحلقة", "المناطق التعليمية", "اللعب في الخارج", "القراءة الجهرية", "اللقاء الأخير"]);
+  expect(subjectPresets("رياض الأطفال", grade)).toEqual(["اللغة العربية", "الرياضيات", "اللغة الإنجليزية", "الحاسب الآلي", "الحلقة", "المناطق التعليمية", "اللعب في الخارج", "القراءة الجهرية", "اللقاء الأخير"]);
 });
 it.each(["أول", "ثاني", "ثالث"])("lower primary %s preserves enrichment and ten subjects", grade => {
   expect(subjectPresets("الابتدائية", grade)).toEqual(["التربية الإسلامية", "لغتي", "الرياضيات", "العلوم", "اللغة الإنجليزية", "التربية البدنية", "التربية الفنية", "المهارات الحياتية", "النشاط", "الحاسب الآلي (إثرائي)"]);

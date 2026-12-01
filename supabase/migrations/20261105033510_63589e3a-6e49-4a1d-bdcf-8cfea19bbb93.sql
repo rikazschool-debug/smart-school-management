@@ -2,7 +2,7 @@
 do $$ declare d text; begin
   d := pg_get_functiondef('public.perm_catalog()'::regprocedure);
   d := replace(d, $q$      jsonb_build_object('key','procurement',$q$, $q$      jsonb_build_object('key','hr_contracts','label','العقود والتعويض','parent','hr','actions',jsonb_build_array('view','draft','approve','comp_view','comp_edit','export'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض العقود وإصداراتها (دون مبالغ)','draft','إنشاء مسودات العقود وتعديلها','approve','مراجعة العقود واعتماد إصدارها','comp_view','عرض ��فا��يل التعويض','comp_edit','تعديل التعويض في المسودات','export','تصدير العقود'),'sensitive',true),
+        'labels',jsonb_build_object('view','عرض العقود وإصداراتها (دون مبالغ)','draft','إنشاء مسودات العقود وتعديلها','approve','مراجعة العقود واعتماد إصدارها','comp_view','عرض تفاصيل التعويض','comp_edit','تعديل التعويض في المسودات','export','تصدير العقود'),'sensitive',true),
       jsonb_build_object('key','procurement',$q$);
   if d not like '%hr_contracts%' then raise exception 'catalog patch failed'; end if;
   execute d;
@@ -300,7 +300,7 @@ begin
   if c.in_force is null then update hr_contracts set status='pending' where id=c.id; end if;
   perform _hr_log(c.org_id,'contract',c.id,'issue',null,jsonb_build_object('version',v.version,'self_owner',v.created_by=auth.uid()),_reason);
   if e.user_id is not null then
-    perform _notify(e.user_id, c.school_id, 'hr', 'عقد بانتظار إقرارك', 'العقد '||c.contract_no||' (الإصدار '||v.version||') بانتظار قبولك أو رفضك.', '/app/my-employment', 'hr-c-issue:'||v.id);
+    perform _notify(e.user_id, c.school_id, 'hr', 'عقد بانتظار إقرارك', 'العقد '||c.contract_no||' (الإصدار '||v.version||') ��انتظار قبولك أو رفضك.', '/app/my-employment', 'hr-c-issue:'||v.id);
   end if;
 end $$;
 
@@ -376,7 +376,7 @@ end $$;
 
 create or replace function public.hr_my_contracts(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 begin
-  if auth.uid() is null then raise exception 'يلزم ��سج��ل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if not section_enabled(_org,'hr') then return '[]'; end if;
   return coalesce((select jsonb_agg(public.hr_my_contract(c.id) order by c.start_date desc) from hr_contracts c join hr_employees e on e.id=c.employee_id
      where c.org_id=_org and e.user_id=auth.uid() and exists(select 1 from hr_contract_versions v where v.contract_id=c.id and v.status in ('issued','accepted','superseded','rejected'))),'[]');

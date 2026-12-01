@@ -51,7 +51,7 @@ CREATE OR REPLACE FUNCTION public.gt_plan_save(_school uuid,_id uuid,_rev int,_p
 DECLARE r gt_plans; nid uuid; stu uuid[]:=ARRAY(SELECT DISTINCT (jsonb_array_elements_text(coalesce(_p->'students','[]')))::uuid);
 BEGIN
  IF NOT private._gt_coord(_school) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
- IF length(trim(coalesce(_p->>'title','')))<3 THEN RAISE EXCEPTION 'اكتب عنوان الخطة'; END IF;
+ IF length(trim(coalesce(_p->>'title','')))<3 THEN RAISE EXCEPTION 'اكتب ��نوان الخطة'; END IF;
  IF coalesce(_p->>'kind','individual') NOT IN ('individual','group') THEN RAISE EXCEPTION 'نوع غير صالح'; END IF;
  IF jsonb_typeof(coalesce(_p->'goals','[]'))<>'array' OR jsonb_typeof(coalesce(_p->'activities','[]'))<>'array' THEN RAISE EXCEPTION 'بيانات غير صالحة'; END IF;
  IF EXISTS(SELECT 1 FROM unnest(stu) s WHERE NOT EXISTS(SELECT 1 FROM students x WHERE x.id=s AND x.school_id=_school)) THEN RAISE EXCEPTION 'طالب خارج المدرسة'; END IF;

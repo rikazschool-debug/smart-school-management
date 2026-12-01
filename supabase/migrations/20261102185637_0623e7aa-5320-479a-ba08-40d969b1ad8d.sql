@@ -197,7 +197,7 @@ create or replace function public.publish_timetable(_id uuid, _effective_from da
 declare t record; latest uuid; v int; bad record; u uuid; pr record;
 begin
   select * into t from timetables where id=_id for update;
-  if t is null or not can_manage_school(t.school_id) then raise exception 'غير مصرح'; end if;
+  if t is null or not can_manage_school(t.school_id) then raise exception 'غي�� مصرح'; end if;
   if t.status <> 'draft' then raise exception 'هذا الجدول ليس مسودة (ربما نُشر مسبقًا)'; end if;
   if _effective_from is null then raise exception 'حدد تاريخ السريان'; end if;
   perform pg_advisory_xact_lock(hashtext('tt:' || t.school_id || t.year_id || coalesce(t.term_id::text,'')));

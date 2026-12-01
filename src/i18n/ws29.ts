@@ -397,7 +397,7 @@ const en: Dict = {
   "إصدار جديد": "New version",
   "سبب الإيقاف": "Reason for withdrawing",
   "أُوقف المورد": "Resource withdrawn",
-  "إي��اف النشر": "Withdraw from publication",
+  "إيقاف النشر": "Withdraw from publication",
   "قبل الإرسال أكمل:": "Before submitting, complete:",
   "المرفقات": "Attachments",
   "المرفقات ({n})": "Attachments ({n})",

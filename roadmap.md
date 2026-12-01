@@ -1,7 +1,7 @@
 # Prompt 6 — central management of Maqsam & WATI (test only)
 - [x] Review current links (settings, keys, functions, event receivers, screens) before changing
 - [x] «الخدمات المتصلة» cards: configured vs verified, last test + date, last error; «إدارة التكامل» opens the existing settings
-- [x] Calls/WhatsApp screens: settings replaced by «إدارة التكامل» (owner); staff use unchanged; page independent of school year
+- [x] Calls/WhatsApp screens: settings replaced by «إد��رة التكامل» (owner); staff use unchanged; page independent of school year
 - [x] Continuity: replay tests (rollback 6/6), browser journey 22/22, receivers unchanged
 - [ ] Real provider connection — blocked: saved values in this copied environment are not the working ones (Maqsam key cannot be read with this environment's encryption key; WATI server address invalid); needs the real values re-entered
 - [x] WATI management decision — owner approved view + read-only connection testing only; no key replacement from the page (2026-12-01).

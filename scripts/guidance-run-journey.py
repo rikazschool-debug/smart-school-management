@@ -39,7 +39,7 @@ async def main():
                 r2 = await rs.value; check(f"{tag}: attachment opens through a short-lived signed link", r2.status == 200, r2.status)
                 await o.get_by_role("button", name="الإحالات والتواصل").click()
                 await expect(o.get_by_text("مرفقات المعلم مع الإحالة")).to_be_visible(timeout=20000); check(f"{tag}: linked referral shown", True)
-                await o.get_by_label("الملخص المشت��ك").fill(f"نشكر تعاونكم؛ نتابع مع ابنتكم تنظيم الحضور الصباحي ({U})")
+                await o.get_by_label("الملخص المشترك").fill(f"نشكر تعاونكم؛ نتابع مع ابنتكم تنظيم الحضور الصباحي ({U})")
                 await o.get_by_text("أؤكد أن النص").click(); await o.get_by_role("button", name="مشاركة مع ولي الأمر").click()
                 await expect(o.get_by_text("لم يُطّلع عليه بعد").first).to_be_visible(timeout=20000); check(f"{tag}: summary shared", True)
                 await o.screenshot(path=SH + f"case_share_{tag}.png")

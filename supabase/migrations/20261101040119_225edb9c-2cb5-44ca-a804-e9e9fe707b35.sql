@@ -292,7 +292,7 @@ declare c record; begin
   if c is null or not _group_admin(_conv) then raise exception 'غير مصرح'; end if;
   if c.updated_at <> _expected then raise exception 'عدّل مستخدم آخر الإعدادات للتو؛ حدّث الصفحة وأعد المحاولة'; end if;
   if length(btrim(coalesce(_title,''))) < 2 then raise exception 'اسم المجموعة مطلوب'; end if;
-  if _post_policy not in ('all','moderators') or _history_policy not in ('from_join','full') then raise exception 'إعداد غير صالح'; end if;
+  if _post_policy not in ('all','moderators') or _history_policy not in ('from_join','full') then raise exception 'إ��دا�� غير صالح'; end if;
   update conversations set title=case when group_type='section' then title else btrim(_title) end, description=_description, post_policy=_post_policy, allow_attachments=coalesce(_allow_attachments,false),
     history_policy=_history_policy, expires_at=case when group_type='section' then null else _expires_at end where id=_conv returning * into c;
   perform _audit(c.org_id, c.school_id, _conv, null, 'settings_update', jsonb_build_object('post_policy', _post_policy, 'history_policy', _history_policy, 'attachments', _allow_attachments));
