@@ -45,7 +45,7 @@ try {
   check("10 principal sees only own-branch doc (no group, no other branch)", pl.length === 1 && pl[0].id === D1.data, pl);
   const sig = await p1.storage.from("rikaz-files").createSignedUrl(fd.path, 60);
   check("11 view without download cannot open the file", !!sig.error || !sig.data?.signedUrl, sig.data);
-  await owner.rpc("perm_override_set", { _org: org, _user: id.p1, _section: "org_docs", _action: "download", _effect: "grant", _scope: "branch", _reason: "اخت��ار الوثائق" });
+  await owner.rpc("perm_override_set", { _org: org, _user: id.p1, _section: "org_docs", _action: "download", _effect: "grant", _scope: "branch", _reason: "اختبار الوثائق" });
   const sig2 = await p1.storage.from("rikaz-files").createSignedUrl(fd.path, 60);
   check("12 download right opens the file", !sig2.error && !!sig2.data?.signedUrl, sig2.error);
   check("13 view+download still cannot edit", !!(await p1.rpc("od_save_doc", { _org: org, _p: { id: D1.data, kind: "ترخيص تعليمي", name: "تغيير", school_id: S1 } })).error);

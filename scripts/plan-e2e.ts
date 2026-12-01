@@ -166,7 +166,7 @@ async function main() {
   gv5 = must(await g1.c.rpc("edu_detail", { _id: p2 }), "gv5b") as any;
   check("guardian sees the shared evidence and can open it", gv5.evidence.length === 1 && !!(await g1.c.storage.from("rikaz-files").createSignedUrl(path0, 60)).data?.signedUrl);
   check("other guardian still cannot open it", !(await g2.c.storage.from("rikaz-files").createSignedUrl(path0, 60)).data?.signedUrl);
-  check("guardian adds a home note", !(await g1.c.rpc("edu_home_note", { _id: p2, _note: "تابعنا 3 أيام في ا��بيت" })).error);
+  check("guardian adds a home note", !(await g1.c.rpc("edu_home_note", { _id: p2, _note: "تابعنا 3 أيام في البيت" })).error);
   check("other guardian cannot add a note", !!(await g2.c.rpc("edu_home_note", { _id: p2, _note: "ملاحظة" })).error);
   check("guardian ack is dated and tied to the current version", !(await g1.c.rpc("edu_ack", { _id: p2, _rev: gv5.rev })).error && (must(await g1.c.rpc("edu_detail", { _id: p2 }), "ack") as any).acks.length === 1);
   const tv5 = must(await t1.c.rpc("edu_detail", { _id: p2 }), "tv5") as any;

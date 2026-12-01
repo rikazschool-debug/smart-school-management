@@ -207,7 +207,7 @@ create or replace function public.hr_letter_templates(_org uuid) returns jsonb l
 declare adm boolean := _hrs_org(_org,'hr_letters','templates'); comp boolean := _hrs_org(_org,'hr_letters','comp'); staff boolean := _hr_l_any(_org,'view') or _hr_l_any(_org,'create') or _hr_l_any(_org,'issue');
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
-  if not (adm or staff or _hr_me_emp(_org) is not null) then raise exception 'غ��ر مصرح'; end if;
+  if not (adm or staff or _hr_me_emp(_org) is not null) then raise exception 'غير مصرح'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('id',t.id,'name',t.name,'kind',t.kind,'version',t.version,'needs_review',t.needs_review,'employee_request',t.employee_request,
       'has_comp',t.has_comp,'is_active',t.is_active,'updated_at',t.updated_at,
       'body', case when adm and (not t.has_comp or comp) then t.body end) order by t.name)

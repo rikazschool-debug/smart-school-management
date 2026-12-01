@@ -272,7 +272,7 @@ begin
 
   _all := k.school_ids is null;
   _sch := array(select s.id from schools s where s.org_id = k.org_id and (_all or s.id = any(k.school_ids)));
-  if coalesce((r->>'all_schools_only')::boolean, false) and not _all then return _api_err(403, 'out_of_scope', 'هذا المورد ��تا�� فقط لمفاتيح جميع المدارس'); end if;
+  if coalesce((r->>'all_schools_only')::boolean, false) and not _all then return _api_err(403, 'out_of_scope', 'هذا المورد متاح فقط لمفاتيح جميع المدارس'); end if;
   if _q ? 'school_id' then
     vs := _api_uuid(_q->>'school_id');
     if vs is null or not vs = any(_sch) then return _api_err(403, 'out_of_scope', 'المدرسة خارج نطاق المفتاح'); end if;

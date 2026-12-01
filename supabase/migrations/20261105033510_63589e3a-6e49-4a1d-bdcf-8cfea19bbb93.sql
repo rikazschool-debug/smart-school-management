@@ -216,7 +216,7 @@ begin
     if e.user_id = auth.uid() then raise exception 'لا ينشئ الموظف عقده بنفسه'; end if;
     if e.status = 'ended' then raise exception 'خدمة الموظف منتهية'; end if;
     if sch is null or school_org(sch) is distinct from _org then raise exception 'اختر مكان العمل'; end if;
-    if not (_hrs_org(_org,'hr_contracts','draft') or _hrs_school(sch,'hr_contracts','draft')) then raise exception 'غير مصرح بإنشاء عقد في هذه المدرسة'; end if;
+    if not (_hrs_org(_org,'hr_contracts','draft') or _hrs_school(sch,'hr_contracts','draft')) then raise exception 'غير مصرح بإنشاء عقد في هذه ا��مدرسة'; end if;
     ce := _hrs_org(_org,'hr_contracts','comp_edit') or _hrs_school(sch,'hr_contracts','comp_edit');
     d := _hr_c_data(_p, '{}'::jsonb, ce);
     if nullif(d->>'assignment_id','') is not null and not exists(select 1 from hr_assignments where id=(d->>'assignment_id')::uuid and employee_id=e.id and school_id=sch) then

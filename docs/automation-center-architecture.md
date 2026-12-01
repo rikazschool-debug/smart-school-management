@@ -64,7 +64,7 @@
 ### 1.4 الأحداث الناتجة عن الإنشاء والتعديل والاعتماد
 
 **سجلات أحداث لكل قسم (append-only)** — مصدر جاهز لمحرك الأحداث دون تعديل الأقسام:
-`adm_events` (نماذج/طلبات/تكلي��ات/مناوبات/اجتماعات)، `attendance_events`, `lesson_attendance_events`, `homework_events`, `gradebook_events`, `mt_events`, `mt_bus_events`, `pc_log`, `sf_events`, `hr_events`, `support_events`, `sv_events`, `edu_events`, `edu_program_events`, `gt_events`, `gv_events`, `cv_events`, `ev_log`, `ad_events`, `evt_log`, `health_log`, `perm_log`, `access_audit`, `comm_audit`, `org_section_log`, `wa_webhook_events`.
+`adm_events` (نماذج/طلبات/تكليفات/مناوبات/اجتماعات)، `attendance_events`, `lesson_attendance_events`, `homework_events`, `gradebook_events`, `mt_events`, `mt_bus_events`, `pc_log`, `sf_events`, `hr_events`, `support_events`, `sv_events`, `edu_events`, `edu_program_events`, `gt_events`, `gv_events`, `cv_events`, `ev_log`, `ad_events`, `evt_log`, `health_log`, `perm_log`, `access_audit`, `comm_audit`, `org_section_log`, `wa_webhook_events`.
 
 **Triggers تفاعلية قائمة على الأحداث** (`pg_trigger`):
 - `_api_emit_trg` على: `students`, `attendance_days`, `ad_applications`, `bc_notices`, `sf_collections`, `sf_transport` → `api_deliveries`.
@@ -209,7 +209,7 @@
 |---|---|
 | Event Bus | triggers على سجلات الأحداث القائمة (لا تعديل في RPCs الأقسام)؛ الفحص الأول `exists(select 1 from au_rules where active and event=…)` بفهرس جزئي، مثل `_api_emit` |
 | Transactional Outbox | الإدراج في `au_outbox` داخل نفس معاملة الحدث؛ إذا تراجعت المعاملة لا يوجد حدث |
-| Job Queue | `au_jobs` + `FOR UPDATE SKIP LOCKED` + دفعات (افتراضي 200) + حد زمني ��لتشغيل (≤ 3 ثوانٍ ثم يتوقف ويكمل في الدورة التالية) |
+| Job Queue | `au_jobs` + `FOR UPDATE SKIP LOCKED` + دفعات (افتراضي 200) + حد زمني للتشغيل (≤ 3 ثوانٍ ثم يتوقف ويكمل في الدورة التالية) |
 | الشروط المتفرعة | مُقيِّم plpgsql لشجرة JSON بمشغلات محدودة (=, ≠, >, <, in, between, is_empty, contains) على متغيرات من الدليل فقط — لا SQL ديناميكي من المستخدم إطلاقًا |
 | التنفيذ الفوري/المؤجل | `run_at = now()` أو `now() + delay`؛ «فوري» = الدورة التالية |
 | تسلسلي/متوازي | الخطوات مرتبة داخل الوظيفة؛ «متوازي» = وظائف مستقلة بنفس run |
@@ -217,7 +217,7 @@
 | التزامن | `SKIP LOCKED` + `pg_try_advisory_xact_lock(hash(org))` لمنع تشغيلين متداخلين للمنظمة نفسها |
 | إعادة المحاولة | تأخير أُسّي 1، 5، 30 دقيقة، أقصى 3 محاولات |
 | DLQ | `status='dead'` بعد آخر محاولة + إشعار مدير النظام مرة واحدة يوميًا |
-| التعارضات والأولويات | `priority` على القاعدة؛ قاعدة واحدة لكل (حدث، كيان، إجراء، مستلم) خلال نافذة `cooldown` |
+| التعارضات والأولويا�� | `priority` على القاعدة؛ قاعدة واحدة لكل (حدث، كيان، إجراء، مستلم) خلال نافذة `cooldown` |
 | منع الحلقات | أحداث يولدها المحرك تحمل `origin='automation'` و`depth`؛ الحد الأقصى depth = 2، ولا تُطابَق القواعد على أحداث المحرك في المرحلة الأولى أصلًا |
 | الإصدارات | `au_rule_versions` غير قابلة للتعديل بعد الاعتماد؛ التعديل = مسودة جديدة؛ التنفيذ يقرأ النسخة المعتمدة المثبتة في الوظيفة |
 | الإيقاف الطارئ | `au_settings.kill_switch` لكل منظمة + مفتاح منصة؛ يفحصه `automation_tick` وكل وظيفة قبل التنفيذ |

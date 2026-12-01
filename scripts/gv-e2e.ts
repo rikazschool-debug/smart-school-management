@@ -39,7 +39,7 @@ const cl = (await p1.rpc("gv_settings_get", { _school: S1 })).data.closures[0]; 
 const R = await g1.rpc("gv_create", { _p: { source: "guardian", student_id: K.k1, reason_cat: "academic", details: "متابعة المستوى في الرياضيات", slot_date: tmr, slot_time: "08:00" } });
 check("8 guardian requests a visit for own child", !R.error, R.error);
 const V1 = R.data as string;
-check("9 request for a student not linked to the guardian is refused", !!(await g1.rpc("gv_create", { _p: { source: "guardian", student_id: K.k3, reason_cat: "academic", details: "محاولة", slot_date: tmr, slot_time: "10:00" } })).error);
+check("9 request for a student not linked to the guardian is refused", !!(await g1.rpc("gv_create", { _p: { source: "guardian", student_id: K.k3, reason_cat: "academic", details: "مح��ولة", slot_date: tmr, slot_time: "10:00" } })).error);
 check("10 off-grid time refused", !!(await g1.rpc("gv_create", { _p: { source: "guardian", student_id: K.k1, reason_cat: "academic", details: "وقت غير صحيح", slot_date: tmr, slot_time: "08:05" } })).error);
 const n1 = (await admin.from("notifications").select("id").eq("user_id", id.p1).eq("kind", "visit")).data ?? [];
 check("11 principal notified of the new request", n1.length >= 1, n1);

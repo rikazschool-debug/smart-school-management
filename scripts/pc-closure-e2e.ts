@@ -151,7 +151,7 @@ try {
   await file(off.c, "expense", ex.data); await eact(off.c, ex.data, "submit"); await eact(apr.c, ex.data, "approve");
   await tick(); await tick();
   const low2 = await keys(`pc-low:${D}`);
-  const t = await off.c.rpc("pc_request_save", { _org: org, _id: null, _d: { kind: "topup", custody_id: D, amount: 200, purpose: "تعزيز" }, _rev: 0, _key: k() });
+  const t = await off.c.rpc("pc_request_save", { _org: org, _id: null, _d: { kind: "topup", custody_id: D, amount: 200, purpose: "تعز��ز" }, _rev: 0, _key: k() });
   await off.c.rpc("pc_request_action", { _id: t.data, _action: "submit", _rev: (await off.c.rpc("pc_request_get", { _id: t.data })).data.rev, _reason: null });
   await apr.c.rpc("pc_request_action", { _id: t.data, _action: "approve", _rev: (await apr.c.rpc("pc_request_get", { _id: t.data })).data.rev, _reason: null });
   const tf = await dis.c.rpc("create_pc_file", { _entity: "request", _id: t.data, _name: "s.pdf", _mime: "application/pdf", _size: 10 });

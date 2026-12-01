@@ -79,7 +79,7 @@ create or replace function public.sf_carry_apply(_org uuid,_request_key uuid,_fr
  if _request_key is null or length(btrim(coalesce(_reason,'')))<3 then raise exception 'سبب الترحيل مطلوب'; end if;
  p:=jsonb_build_object('from',_from,'to',_to,'schools',coalesce(to_jsonb(_schools),'[]'),'students',coalesce(to_jsonb(_students),'[]'),'dirs',to_jsonb(_dirs));
  select * into old from sf_carry_runs where org_id=_org and request_key=_request_key;
- if old.id is not null then if old.scope<>p then raise exception 'مفتاح إعادة المحاولة مس��خد�� لعملية أخرى'; end if; return to_jsonb(old); end if;
+ if old.id is not null then if old.scope<>p then raise exception 'مفتاح إعادة المحاولة مستخدم لعملية أخرى'; end if; return to_jsonb(old); end if;
  -- Lock the students first (same lock as collection), then re-read live balances.
  perform 1 from students where id in (select q.student_id from _sf_carry_rows(_org,_from,_to,_schools,_students,_dirs) q) order by id for update;
  insert into sf_carry_runs(org_id,request_key,from_key,to_key,scope,reason) values(_org,_request_key,_from,_to,p,_reason) returning id into rid;
@@ -276,7 +276,7 @@ declare nm text; a jsonb:=coalesce(new.after_data,'{}'); b jsonb:=coalesce(new.b
  end case;
  if t is not null then perform _sf_notify_guardians(new.student_id,new.school_id,t,m,k); end if;
  if new.action='auto_create_failed' then
-  perform _sf_owners_notify(new.school_id,null,'تعذر إنشاء رسوم طالب','تعذر إنشاء رسوم الطالب '||nm||' تلقائيًا عند التسكين. راجع «طلاب بانتظار إنشاء الرسوم».','sf_fail:'||new.student_id||':'||_sf_today());
+  perform _sf_owners_notify(new.school_id,null,'تعذر إنشاء رسوم طالب','تعذر إنشاء رسوم الطالب '||nm||' تلقائيًا عند التسكين. راجع «طلاب بانتظار إنشاء الرسوم��.','sf_fail:'||new.student_id||':'||_sf_today());
  elsif new.action in ('collection_reverse','discount_edit','discount_remove','transport_edit','transport_exempt','transport_cancel','credit_apply','credit_refund') then
   perform _sf_owners_notify(new.school_id,new.actor,case when new.action='collection_reverse' then 'إلغاء دفعة' else 'تسوية مالية' end,
    'عملية «'||case new.action when 'collection_reverse' then 'إلغاء دفعة' when 'discount_edit' then 'تعديل خصم' when 'discount_remove' then 'إلغاء خصم' when 'transport_edit' then 'تعديل رسوم النقل' when 'transport_exempt' then '��عفاء من النقل' when 'credit_apply' then 'استخدام رصيد دائن' when 'credit_refund' then 'استرداد رصيد دائن' else 'إلغاء النقل' end||'» للطالب '||nm||coalesce(' — السبب: '||new.reason,'')||'.','sf_adm:'||new.id);

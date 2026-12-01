@@ -106,7 +106,7 @@ async function main() {
   ok("15 cannot approve twice", !!ap2.error);
   const nr = await t1.c.rpc("la_save", { _id: id, _rev: d.rev, _marks: [{ student_id: studs[0].id, status: "excused" }], _reason: null });
   ok("16 correction without reason rejected", !!nr.error);
-  const cr = await t1.c.rpc("la_save", { _id: id, _rev: d.rev, _marks: [{ student_id: studs[0].id, status: "excused" }], _reason: "قدّم ��ذرًا طبيًا" });
+  const cr = await t1.c.rpc("la_save", { _id: id, _rev: d.rev, _marks: [{ student_id: studs[0].id, status: "excused" }], _reason: "قدّم عذرًا طبيًا" });
   ok("17 correction with reason saved", !cr.error, cr.error?.message);
   d = (await t1.c.rpc("la_get", { _id: id })).data as any;
   const ev = d.events.find((e: any) => e.action === "correct");

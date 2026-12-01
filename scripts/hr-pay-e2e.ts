@@ -86,7 +86,7 @@ try {
   const le = r.lines.find((x: any) => x.employee_id === E), lm = r.lines.find((x: any) => x.employee_id === MT), ln = r.lines.find((x: any) => x.employee_id === N);
   check("line = contract monthly (6000+1500) + approved bonus 500 − monthly deduction 100 → net 7900", Number(le.gross) === 8000 && Number(le.deductions) === 100 && Number(le.net) === 7900, le);
   check("annual contract item not added automatically (noted)", le.notes.some((n: string) => n.includes("سنوي")), le.notes);
-  check("unpaid advance not deducted (noted)", !le.items.some((i: any) => i.source === "advance") && le.notes.some((n: string) => n.includes("بانتظار تأكيد الصرف")), le);
+  check("unpaid advance not deducted (noted)", !le.items.some((i: any) => i.source === "advance") && le.notes.some((n: string) => n.includes("بانت��ار تأكيد الصرف")), le);
   check("employee without contract excluded with reason", ln.status === "excluded" && ln.exclude_reason.includes("عقد"), ln);
   check("run totals: 2 employees, net 12900", r.totals.employees === 2 && Number(r.totals.net) === 12900, r.totals);
   check("states start separate: draft / posting pending link / payment pending link", r.status === "draft" && r.posting_status === "pending_link" && r.payment_status === "pending_link", r);
