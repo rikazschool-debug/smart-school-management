@@ -207,7 +207,7 @@ function rikaz_adm_page() {
 	if ( $tab === 'main' ) {
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="rikaz_adm_save">';
 		wp_nonce_field( 'rikaz_adm_save' );
-		echo '<table class="form-table"><tr><th>عنوان الاستقبا�� في ركاز</th><td><input class="regular-text ltr" dir="ltr" name="endpoint" value="' . esc_attr( $s['endpoint'] ) . '" placeholder="https://…/api/public/admissions/wordpress"></td></tr>';
+		echo '<table class="form-table"><tr><th>عنوان الاستقبال في ركاز</th><td><input class="regular-text ltr" dir="ltr" name="endpoint" value="' . esc_attr( $s['endpoint'] ) . '" placeholder="https://…/api/public/admissions/wordpress"></td></tr>';
 		echo '<tr><th>معرّف الربط</th><td><input class="regular-text ltr" dir="ltr" name="source" value="' . esc_attr( $s['source'] ) . '"></td></tr>';
 		echo '<tr><th>المفتاح السري</th><td><input type="password" autocomplete="new-password" class="regular-text ltr" dir="ltr" name="secret" value="" placeholder="' . ( $s['secret'] ? esc_attr( '•••• ' . substr( $s['secret'], -4 ) . ' (محفوظ — اتركه فارغًا للإبقاء)' ) : 'الصقه من ركاز' ) . '"></td></tr>';
 		echo '<tr><th>عام التقديم</th><td><input class="regular-text" name="year" value="' . esc_attr( $s['year'] ) . '" placeholder="مثال 1448"><p class="description">يُستخدم في القالب المعدّل لمنع التكرار داخل العام نفسه فقط.</p></td></tr></table>';

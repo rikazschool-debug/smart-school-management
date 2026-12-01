@@ -118,7 +118,7 @@ begin
   if tg_op='DELETE' and tg_table_name='hr_att_close_log' and not exists(select 1 from schools s where s.id=old.school_id) then return old; end if;
   if tg_op='UPDATE' and tg_table_name='hr_att_punches' and new.device_id is null and old.device_id is not null
      and (new.id,new.employee_id,new.at,new.source,new.key) is not distinct from (old.id,old.employee_id,old.at,old.source,old.key) then return new; end if;
-  raise exception 'سجل الحضور الخام وسجل الإغلاق لا يُعدلان ولا يُحذفان؛ أضف تصحيحًا مؤرخًا';
+  raise exception 'سجل الحضور الخام وسجل الإغلاق لا يُع��لان ولا يُحذفان؛ أضف تصحيحًا مؤرخًا';
 end $$;
 create trigger hr_atp_guard before update or delete on public.hr_att_punches for each row execute function public._hr_at_guard();
 create trigger hr_atc_guard before update or delete on public.hr_att_close_log for each row execute function public._hr_at_guard();

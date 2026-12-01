@@ -8,7 +8,7 @@
 
 ## الموارد
 
-| المنطقة | القسم الرئيسي | القسم الفرعي | المورد | نقطة الوصول | العمليات | الحقول (● حساس) | قسم المنصة | ملاحظات |
+| المنطقة | القسم الرئيسي | القسم الفرعي | المورد | نقطة الوصول | العمليات | الحقول (��� ح��اس) | قسم المنصة | ملاحظات |
 |---|---|---|---|---|---|---|---|---|
 | المدارس | إدارة المدرسة | الموظفون | بيانات الموظفين (`staff`) | `/api/public/v1/staff` | قراءة | `id` `school_id` `full_name` `display_name` `specialization` `status` ●`phone` ●`email` ●`national_id` `updated_at` | — |  |
 | المدارس | إدارة المدرسة | المهام | المهام الإدارية (`admin_tasks`) | `/api/public/v1/admin_tasks` | قراءة | `id` `school_id` `title` `description` `priority` `status` `progress` `start_date` `due_date` `done_at` `updated_at` | school_admin |  |
@@ -58,7 +58,7 @@
 | المدارس | الأنشطة والفعاليات | الفعاليات والرحلات والدورات | مواعيد جلسات الفعاليات (`event_sessions`) | `/api/public/v1/event_sessions` | قراءة | `id` `school_id` `item_id` `seq` `title` `starts_at` `ends_at` `location` | — | جلسات الفعاليات المنشورة أو المكتملة فقط |
 | المدارس | الأنشطة والفعاليات | الفعاليات والرحلات والدورات | طلبات المشاركة (`event_applications`) | `/api/public/v1/event_applications` | قراءة | `id` `school_id` `item_id` `ref` `category` `student_id` ●`participant_name` ●`phone` ●`email` `status` `created_at` `updated_at` | — | إجابات النماذج والبيانات الصحية لا تُتاح |
 | المدارس | التواصل والتعاون | التعاميم | التعاميم المنشورة (`circulars`) | `/api/public/v1/circulars` | قراءة | `id` `school_id` `title` `body` `publisher_label` `priority` `requires_ack` `ack_due` `published_at` `updated_at` | — |  |
-| المدارس | التقارير | إحصائيات المدارس | التقارير والإحصائيات (`reports`) | `/api/public/v1/reports` | قراءة | `id` `school_id` `school_name` `students_active` `staff` `sections` `attendance_date` `present` `late` `absent` | — |  |
+| ال��دارس | التقارير | إحصائيات المدارس | التقارير والإحصائيات (`reports`) | `/api/public/v1/reports` | قراءة | `id` `school_id` `school_name` `students_active` `staff` `sections` `attendance_date` `present` `late` `absent` | — |  |
 | المدارس | التقارير | إحصائيات المدارس | مؤشرات الزيارات الصفية (أعداد) (`class_visit_stats`) | `/api/public/v1/class_visit_stats` | قراءة | `id` `school_id` `month` `visit_type` `status` `visits` | — | عدد الزيارات المرفوعة والمعتمدة فقط؛ المعلم والمقيّم والدرجات والملاحظات لا تظهر |
 | المدارس | التقارير | إحصائيات المدارس | متوسط تقييمات أولياء الأمور لكل مدرسة (`guardian_rating_stats`) | `/api/public/v1/guardian_rating_stats` | قراءة | `id` `school_id` `year_id` `ratings` `avg_score` `suppressed` | evaluation | متوسط عام لكل مدرسة وعام دراسي فقط؛ لا يظهر أي معلم أو ولي أمر أو طالب أو تعليق، ويحجب المتوسط والعدد إذا قلت التقييمات عن 5 |
 | المدارس | الإعدادات | المدارس والفروع | المدارس والفروع (`schools`) | `/api/public/v1/schools` | قراءة | `id` `name` `code` `city` `stage_type` `student_gender` `address` `phone` `is_active` `updated_at` | — |  |
@@ -133,7 +133,7 @@
 | المستخدمون والصلاحيات (`_owner_users`) | مستبعد | المستخدمون والصلاحيات لا تُتاح؛ لا إنشاء حسابات أو رفع صلاحيات عبر API |
 | الفصول الرقمية (`bt_classroom`) | مغطى جزئيًا | الفصول الرقمية — محجوب: المنشورات والمواد والمحادثات والتفاعلات |
 | المقررات (`course_setup`) | مغطى | المقررات |
-| جداول المناوبة (`duty_rosters`) | مغطى جزئيًا | جداول المناوبة المنشورة، تكليفات المناوبة — محجوب: المسودات وتقرير التوزيع وأسباب الإلغاء وملاحظات التنفيذ والمناوبات السريعة |
+| جداول المناوبة (`duty_rosters`) | مغطى ج��ئيًا | جداول المناوبة المنشورة، تكليفات المناوبة — محجوب: المسودات وتقرير التوزيع وأسباب الإلغاء وملاحظات التنفيذ والمناوبات السريعة |
 | العقود والتعويض (`hr_contracts`) | مستبعد | عقود ورواتب فردية سرية |
 | مستندات الموظفين (`hr_documents`) | مستبعد | وثائق شخصية |
 | ملفات الموظفين (`hr_employees`) | مغطى | ملفات الموظفين، التكليفات الوظيفية |
@@ -177,7 +177,7 @@
 | الصلاحيات والأدوار (`permissions_info`) | مستبعد | الصلاحيات لا تُتاح ولا تُعدّل عبر API |
 | التوجيه الطلابي (`student_guidance`) | مغطى جزئيًا | برامج التوجيه الطلابي — محجوب: ملفات الطلاب الإرشادية والجلسات والإجراءات والمتابعات والفئة المستهدفة والنتائج النصية |
 | الإشراف التربوي (`supervision_info`) | مستبعد | الإشراف التربوي تقييمات وظيفية سرية |
-| نظام التقي��م الشامل (`_owner_evaluation`) | مستبعد | نتائج تقييم فردية للموظفين؛ لا تظهر إلا بمنح صريح داخل ركاز |
+| نظام التقييم الشامل (`_owner_evaluation`) | مستبعد | نتائج تقييم فردية للموظفين؛ لا تظهر إلا بمنح صريح داخل ركاز |
 | الشعب (`academic_sections`) | مغطى | الشعب |
 | المواد (`academic_subjects`) | مغطى | المواد الدراسية |
 | المجتمع المهني (`co_community_info`) | مستبعد | قسم إرشادي بلا سجلات بيانات |

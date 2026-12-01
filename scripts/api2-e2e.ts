@@ -140,7 +140,7 @@ try {
   const off = await owner.c.rpc("api_resource_set", { _org: org, _resource: "students", _enabled: false, _reason: "إيقاف للاختبار" });
   const offR = await call(k1.secret, "GET", ["students"]);
   const offS = await save({ scope_type: "schools", school_ids: [A], scopes: { students: { read: true } } });
-  await owner.c.rpc("api_resource_set", { _org: org, _resource: "students", _enabled: true, _reason: "إعادة التفع��ل" });
+  await owner.c.rpc("api_resource_set", { _org: org, _resource: "students", _enabled: true, _reason: "إعادة التفعيل" });
   const onR = await call(k1.secret, "GET", ["students"]);
   const ev = ((await owner.c.rpc("api_resource_directory", { _org: org })).data as any)?.events ?? [];
   check("14 owner-only resource switch: off → 403 resource_disabled + cannot be granted; on → works; changes logged", !!offPr.error && !off.error && offR.status === 403 && offR.body.error.code === "resource_disabled" && !!offS.error && onR.status === 200 && ev.length >= 2, [offPr.error?.message, offR.status, offS.error?.message, onR.status, ev.length]);

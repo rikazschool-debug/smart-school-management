@@ -5,7 +5,7 @@ export const shellEn: Dict = {
   // roles
   "أدمن المنصة": "Platform admin", "مدير النظام": "System owner", "مدير المدرسة": "Principal", "الوكيل": "Vice principal", "رئيس القسم": "Department head",
   "المشرف التربوي": "Educational supervisor", "شؤون الطلاب والقبول": "Student affairs & admissions", "المعلم": "Teacher", "ولي الأمر": "Guardian", "الطالب": "Student",
-  "الم��شد الطلابي": "Student counselor", "التوجيه الصحي": "School nurse", "الأمن والاستقبال": "Security & reception",
+  "المرشد الطلابي": "Student counselor", "التوجيه الصحي": "School nurse", "الأمن والاستقبال": "Security & reception",
   // nav labels
   "لوحة التحكم المركزية": "Central dashboard", "المجتمع المهني والمكتبة": "Professional community & library", "طلبات ولي الأمر": "Guardian requests", "المجموعات والصلاحيات": "Groups & permissions",
   "طلبات التسجيل": "Sign-up requests", "إشعارات المنصة": "Platform notices", "الاشتراكات والصلاحيات": "Subscriptions & permissions", "المدارس والفروع": "Schools & branches",
@@ -92,7 +92,7 @@ export const shellEn: Dict = {
   "الدخول بالهوية أو الإقامة ثم رمز تحقق يصل إلى الجوال المعتمد.": "Sign in with national ID or iqama, then a verification code sent to the registered mobile.",
   "تعذّر": "Failed", "إنشاء حساب الدخول": "Create login account", "إصدار كلمة مرور أولية جديدة يوقف دخول الطالب الحالي حتى يغيّرها. متابعة؟": "Issuing a new initial password blocks the student's current login until they change it. Continue?",
   "إصدار": "Issue", "استعادة الحساب (كلمة مرور أولية جديدة)": "Recover account (new initial password)", "إصدار كلمة مرور أولية": "Issue initial password",
-  "سلّمها للطالب الآن — لن تظهر مرة أخرى ولا تُحفظ:": "Hand it to the student now. It will not be shown again or stored:", "اسم الدخول (رقم الهوية): ": "Login name (ID number): ", "كلمة المرور الأولية: ": "Initial password: ",
+  "سلّمها للطالب الآن — لن تظهر مرة أخرى ولا تُحفظ:": "Hand it to the student now. It will not be shown again or stored:", "ا��م الدخول (رقم الهوية): ": "Login name (ID number): ", "كلمة المرور الأولية: ": "Initial password: ",
   "نُسخت": "Copied", "نسخ": "Copy", "اختر مدرسة من شريط السياق أولًا": "Choose a school from the context bar first", "شعار المدرسة": "School logo",
   // errors
   "الاسم المعروض غير متاح": "Display name is not available",

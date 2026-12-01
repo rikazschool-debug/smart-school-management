@@ -76,7 +76,7 @@ create function public.can_read_file(_file uuid) returns boolean language sql st
 create function public.sv3_file_create(_p jsonb) returns jsonb language plpgsql security definer set search_path=public as $$
  declare pid uuid:=nullif(_p->>'plan_id','')::uuid; vid uuid:=nullif(_p->>'visit_id','')::uuid; recid uuid:=nullif(_p->>'recommendation_id','')::uuid; v sv_scheduled_visits; r sv_records; rec sv_recommendations; sch uuid; fid uuid:=gen_random_uuid(); eid uuid:=gen_random_uuid(); path text; mime text:=_p->>'mime'; size bigint:=(_p->>'size')::bigint; shared boolean:=coalesce((_p->>'teacher_visible')::boolean,false);
  begin
- if (pid is null)=(vid is null) then raise exception 'اربط المرفق بخطة أو زيارة واحدة'; end if;
+ if (pid is null)=(vid is null) then raise exception 'اربط المرفق بخطة أو زي��رة واحدة'; end if;
  if pid is not null then select * into r from sv_records where id=pid; if not private._sv3_record_work(r) or not exists(select 1 from sv_plan_details where record_id=pid) then raise exception 'غير مصرح برفع شاهد للخطة'; end if; sch:=r.school_id;
  else select * into v from sv_scheduled_visits where id=vid; select * into rec from sv_recommendations where id=recid;
  if recid is not null and rec.visit_id is distinct from vid then raise exception 'التوصية ليست من الزيارة'; end if;

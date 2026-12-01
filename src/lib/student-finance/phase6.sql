@@ -79,7 +79,7 @@ create or replace function public.sf_carry_apply(_org uuid,_request_key uuid,_fr
  if _request_key is null or length(btrim(coalesce(_reason,'')))<3 then raise exception 'سبب الترحيل مطلوب'; end if;
  p:=jsonb_build_object('from',_from,'to',_to,'schools',coalesce(to_jsonb(_schools),'[]'),'students',coalesce(to_jsonb(_students),'[]'),'dirs',to_jsonb(_dirs));
  select * into old from sf_carry_runs where org_id=_org and request_key=_request_key;
- if old.id is not null then if old.scope<>p then raise exception 'مفتاح إعادة المحاولة مستخدم لعملية أخرى'; end if; return to_jsonb(old); end if;
+ if old.id is not null then if old.scope<>p then raise exception 'مفتاح إعادة المحاولة مست��دم لعملية أخرى'; end if; return to_jsonb(old); end if;
  -- Lock the students first (same lock as collection), then re-read live balances.
  perform 1 from students where id in (select q.student_id from _sf_carry_rows(_org,_from,_to,_schools,_students,_dirs) q) order by id for update;
  insert into sf_carry_runs(org_id,request_key,from_key,to_key,scope,reason) values(_org,_request_key,_from,_to,p,_reason) returning id into rid;
@@ -120,7 +120,7 @@ create or replace function public._sf_credit_move(_student uuid,_request_key uui
  return v; end$$;
 create or replace function public.sf_credit_use(_student uuid,_request_key uuid,_source uuid,_target uuid,_amount numeric,_reason text) returns uuid language sql security definer set search_path=public as $$ select _sf_credit_move(_student,_request_key,'apply',_source,_target,_amount,null,_reason) $$;
 create or replace function public.sf_credit_refund(_student uuid,_request_key uuid,_source uuid,_amount numeric,_method text,_reason text) returns uuid language plpgsql security definer set search_path=public as $$begin
- if _method not in ('cash','bank','other') then raise exception '��ري��ة الاسترداد غير صالحة'; end if;
+ if _method not in ('cash','bank','other') then raise exception 'طريقة الاسترداد غير صالحة'; end if;
  return _sf_credit_move(_student,_request_key,'refund',_source,null,_amount,_method,_reason); end$$;
 
 -- Student finance: year view + previous balances carried into it (live balance of the original obligation).

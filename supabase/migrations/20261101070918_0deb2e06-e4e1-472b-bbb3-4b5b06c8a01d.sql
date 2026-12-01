@@ -396,7 +396,7 @@ declare h record; has_att boolean; important boolean := false; nd timestamptz; l
   select * into h from homework where id=_id;
   perform _hw_event(_id, null, 'revised', jsonb_build_object('version', h.version, 'note', _note, 'important', important));
   if important and h.status='published' then
-    perform _hw_notify(_id, null, 'homework', 'تعديل عل�� الواجب: ' || h.title, _note, 'v' || h.version);
+    perform _hw_notify(_id, null, 'homework', 'تعديل على الواجب: ' || h.title, _note, 'v' || h.version);
   end if;
   return h.version;
 end $$;
@@ -599,7 +599,7 @@ declare h record; t record; sid uuid; s record; eff timestamptz; n int; aid uuid
   if not ('paper' = any(h.submission_types)) then raise exception 'هذا الواجب لا يقبل التسليم الورقي'; end if;
   if h.status not in ('published','closed') then raise exception 'الواجب غير منشور'; end if;
   select * into t from homework_targets where homework_id=_hw and student_id=_student;
-  if t is null then raise exception 'الطالب ليس ض��ن المستهدفين'; end if;
+  if t is null then raise exception 'الطالب ليس ضمن المستهدفين'; end if;
   at := coalesce(_received, now());
   if at > now() + interval '1 minute' then raise exception 'تاريخ الاستلام لا يكون في المستقبل'; end if;
   sid := _hw_ensure_submission(_hw, _student);

@@ -194,7 +194,7 @@ begin
           || case when tid is not null then jsonb_build_object('teacher_id', tid) else '{}'::jsonb end, _reason);
   if tpl is not null then perform perm_assign(_org, _uid, tpl, true, array[sch], null, coalesce(_reason,'إضافة صفة وظيفية لحساب ولي أمر')); end if;
   insert into access_audit(org_id, school_id, actor, action, target_user, target_membership, after, reason)
-    values (_org, sch, me, 'hr_linked_guardian', _uid, mid, jsonb_build_object('employee', rid, 'base', _base, 'teacher', tid), coalesce(_reason,'ربط ملف موظف بحساب ولي أمر وإضافة الصفة الوظيف��ة'));
+    values (_org, sch, me, 'hr_linked_guardian', _uid, mid, jsonb_build_object('employee', rid, 'base', _base, 'teacher', tid), coalesce(_reason,'ربط ملف موظف بحساب ولي أمر وإضافة الصفة الوظيفية'));
   return rid;
 end $$;
 revoke all on function public.hr_employee_link_guardian(uuid,uuid,text,jsonb,text) from public, anon;

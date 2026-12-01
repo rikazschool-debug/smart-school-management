@@ -275,7 +275,7 @@ create or replace function public.gv_create(_p jsonb) returns uuid
 language plpgsql security definer set search_path to 'public' as $$
 declare st students; g guardians; v gv_visits; src text := _p->>'source'; d date := nullif(_p->>'slot_date','')::date; t time := nullif(_p->>'slot_time','')::time;
   host uuid := nullif(_p->>'host_id','')::uuid; cat text := _p->>'reason_cat'; det text := nullif(btrim(coalesce(_p->>'details','')),''); err text; begin
-  if auth.uid() is null then raise exception 'سجّل الدخول أولًا'; end if;
+  if auth.uid() is null then raise exception 'سجّل الدخول أولً��'; end if;
   select * into st from students where id=nullif(_p->>'student_id','')::uuid;
   if st.id is null then raise exception 'اختر الطالب'; end if;
   if cat is null or cat not in ('academic','behavior','attendance','health','admin','other') then raise exception 'اختر تصنيف السبب'; end if;
