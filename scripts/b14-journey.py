@@ -18,7 +18,7 @@ const org = '{F['org']}';
     try: return json.loads(r.stdout.strip() or "null")
     except Exception: print(r.stdout, r.stderr); return None
 db("const o=(await a.from('memberships').select('user_id').eq('org_id',org).eq('role','org_owner').limit(1).single()).data; await a.from('profiles').update({full_name:'عبدالرحمن المالك'}).eq('id',o.user_id); console.log('1')")
-HEAD = ["الرقم الوظيفي", "اسم الموظف", "المسمى الوظيفي", "الفرع", "اسم المسؤول المباشر", "رقم المسؤول المباشر"]
+HEAD = ["الرقم الوظيفي", "اسم الموظف", "المسمى الوظيفي", "الفرع", "اسم المسؤول المباشر", "رقم ا��مسؤول المباشر"]
 ROWS = [["Z-1", "زياد التجريبي", "معلم", "مدارس الأفق - بنين", "", ""],
         ["B-1", "سالم مدير الدفعة", "مدير", "مدارس الأفق - بنين", "", ""],
         ["B-2", "تابع ضمن الدفعة", "معلم", "مدارس النخبة", "سالم مدير الدفعة", "B-1"],

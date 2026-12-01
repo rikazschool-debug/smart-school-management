@@ -144,7 +144,7 @@ begin
   if not _wa_can(o) then raise exception 'forbidden'; end if;
   if t is null then raise exception 'عنوان الخيار مطلوب'; end if;
   k := coalesce(nullif(trim(coalesce(_id,'')),''), 't:'||_wa_norm(t));
-  if _school is not null and not exists(select 1 from schools where id=_school and org_id=o) then raise exception 'الفرع ليس من هذه المجم��عة'; end if;
+  if _school is not null and not exists(select 1 from schools where id=_school and org_id=o) then raise exception 'الفرع ليس من هذه المجموعة'; end if;
   select * into old from wa_bot_branches where org_id=o and choice_key=k;
   -- the title key is kept alongside the id so WATI history rows (text only, no id) map the same way
   delete from wa_bot_branches where org_id=o and choice_key in (k, 't:'||_wa_norm(t));

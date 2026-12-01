@@ -29,7 +29,7 @@
 | المدارس | الطلاب والقبول | رسوم الطلاب والنقل | السداد وسندات القبض (`payments`) | `/api/public/v1/payments` | قراءة، إضافة باعتماد | `id` `school_id` `student_id` ●`amount` `method` `paid_at` ●`ref` ●`payer` `notes` `allocations` `status` `receipt_number` `created_at` | finance | كل عملية سداد واردة تنتظر اعتماد مدير النظام ثم تُسجل عبر مسار التحصيل نفسه؛ لا حذف ولا تعديل |
 | المدارس | الطلاب والقبول | رسوم الطلاب والنقل | طلبات السداد الواردة (`payment_requests`) | `/api/public/v1/payment_requests` | قراءة، إلغاء طلب | `id` `school_id` `student_id` ●`amount` `status` `collection_id` `reason` `created_at` `decided_at` | finance | يمكن للنظام المرسل إلغاء طلبه ما دام بانتظار الاعتماد |
 | المدارس | الطلاب والقبول | رسوم الطلاب والنقل | سندات القبض (`receipts`) | `/api/public/v1/receipts` | قراءة | `id` `school_id` `student_id` `collection_id` `number` `issued_at` | finance | السندات للقراءة فقط ولا تحذف |
-| المدارس | الطلاب وال��بول | رسوم الطلاب والنقل | قوائم الرسوم المعتمدة (`fee_prices`) | `/api/public/v1/fee_prices` | قراءة | `id` `school_id` `year_id` `kind` `grade_id` `transport_type` `term1` `term2` `due1` `due2` `updated_at` | finance | القوائم المعتمدة فقط؛ المسودات لا تظهر |
+| المدارس | الطلاب والقبول | رسوم الطلاب والنقل | قوائم الرسوم المعتمدة (`fee_prices`) | `/api/public/v1/fee_prices` | قراءة | `id` `school_id` `year_id` `kind` `grade_id` `transport_type` `term1` `term2` `due1` `due2` `updated_at` | finance | القوائم المعتمدة فقط؛ المسودات لا تظهر |
 | المدارس | الطلاب والقبول | رسوم الطلاب والنقل | النقل المدرسي (`transport`) | `/api/public/v1/transport` | قراءة | `id` `school_id` `student_id` `year_id` `term` `transport_type` `bus_id` `starts` `active` `exempt` `updated_at` | finance |  |
 | المدارس | الشؤون التعليمية | الإعداد الأكاديمي | الأعوام الدراسية (`academic_years`) | `/api/public/v1/academic_years` | قراءة | `id` `school_id` `name` `start_date` `end_date` `is_current` `updated_at` | — |  |
 | المدارس | الشؤون التعليمية | الإعداد الأكاديمي | الفصول الدراسية (`terms`) | `/api/public/v1/terms` | قراءة | `id` `school_id` `year_id` `name` `start_date` `end_date` `available` `updated_at` | — |  |
@@ -48,7 +48,7 @@
 | المدارس | الشؤون التعليمية | الواجبات والاختبارات | الواجبات والاختبارات المنشورة (`homework`) | `/api/public/v1/homework` | قراءة | `id` `school_id` `section_id` `year_id` `term_id` `kind` `title` `available_from` `due_at` `max_score` `status` `updated_at` | — |  |
 | المدارس | شؤون الطلاب | الحضور والمواظبة | الحضور والغياب (`attendance`) | `/api/public/v1/attendance` | قراءة | `id` `school_id` `student_id` `date` `status` `late_minutes` `first_in_at` `source` `updated_at` | — |  |
 | المدارس | شؤون الطلاب | البوابة والاستئذان | حركة البوابة والاستئذان (`gate_movements`) | `/api/public/v1/gate_movements` | قراءة | `id` `school_id` `student_id` `date` `kind` `at` ●`note` | — |  |
-| المدارس | شؤون الطلاب | التوجيه الطلابي | برامج التوجيه الطلابي (`guidance_programs`) | `/api/public/v1/guidance_programs` | قراءة | `id` `school_id` `kind` `domain` `title` `objectives` `start_date` `end_date` `status` `participants` `updated_at` | — | البرامج العامة فقط؛ ملفات الطلاب والجلسات والفئة المستهدفة والنتائج النصية لا تظهر |
+| المدارس | شؤون الطلاب | التوجيه الطلابي | برامج التوجيه الطلابي (`guidance_programs`) | `/api/public/v1/guidance_programs` | قراءة | `id` `school_id` `kind` `domain` `title` `objectives` `start_date` `end_date` `status` `participants` `updated_at` | — | البرامج العامة فقط؛ ملفات الطلاب والجلسات والفئة المستهدفة والنتائج ��لنصية لا تظهر |
 | المدارس | شؤون الطلاب | رعاية الموهوبين | برامج رعاية الموهوبين (`gifted_programs`) | `/api/public/v1/gifted_programs` | قراءة | `id` `school_id` `kind` `title` `domain` `organizer` `audience` `starts_on` `ends_on` `apply_by` `seats` `needs_consent` `source_url` `status` `updated_at` | — | البرامج المفتوحة والمغلقة فقط؛ الترشيحات والمشاركون والخطط والأعمال لا تظهر |
 | المدارس | شؤون الطلاب | الصحة المدرسية | التقويم الصحي التوعوي (`health_calendar`) | `/api/public/v1/health_calendar` | قراءة | `id` `title` `starts_on` `ends_on` `description` `source_url` `updated_at` | — | تقويم مرجعي موحد لا يحتوي بيانات طلاب |
 | المدارس | شؤون الطلاب | الصحة المدرسية | مؤشرات العيادة المدرسية (مجمعة) (`health_stats`) | `/api/public/v1/health_stats` | قراءة | `id` `school_id` `month` `kind` `visits` `suppressed` | — | أعداد شهرية لكل مدرسة فقط؛ لا أسماء ولا تفاصيل صحية، والأعداد الأقل من 5 تحجب |
@@ -105,7 +105,7 @@
 | واتساب — المحادثات (`wa_inbox`) | مستبعد | محتوى المحادثات وأرقام التواصل شخصية، والمحادثات على مستوى المجموعة دون ربط موثوق بالمدرسة |
 | تعاميم المدرسة (`circulars`) | مغطى | التعاميم المنشورة |
 | مطابقة العقود — الطلاب (`contracts`) | مستبعد | مطابقة العقود إجراء داخلي بالهوية الوطنية |
-| الزيارات الصفية (`ev_visits`) | مغطى جزئيًا | مؤشرات الزيارات الصفية (أعداد) — محجوب: المعلم والمقيّم والدرجات والملاحظات والخطط العلاجية |
+| الزيارات الصفية (`ev_visits`) | مغطى جزئيًا | مؤش��ات الزيارات الصفية (أعداد) — محجوب: المعلم والمقيّم والدرجات والملاحظات والخطط العلاجية |
 | الفعاليات — إعدادات النماذج (`evt_forms`) | مستبعد | قوالب نماذج داخلية |
 | الفعاليات — الرحلات المدرسية (`evt_trips`) | مغطى | الأنشطة والفعاليات، طلبات المشاركة، مواعيد جلسات الفعاليات |
 | العهد العينية (`hr_assets`) | مغطى | الأصول والعهد العينية |
@@ -172,7 +172,7 @@
 | الجدول المدرسي — عرض المدرسة كاملة (`school_schedule`) | مغطى | الجداول الدراسية المعتمدة، حصص الجداول المعتمدة |
 | رسوم الطلاب والنقل (`student_finance`) | مغطى | الحسابات المالية (المستحقات)، السداد وسندات القبض، طلبات السداد الواردة، سندات القبض، النقل المدرسي، الخصومات المعتمدة، ملخص حسابات الطلاب لكل مدرسة، قوائم الرسوم المعتمدة |
 | خدمات الموظف الذاتية (`bt_my_employment`) | مستبعد | بيانات شخصية لصاحب الحساب |
-| خدمة العملاء (`customer_service`) | مستبعد | محتوى المحادثات وأرقام التواصل شخصية، والمحادثات على مستوى المجموعة دون ربط م��ثوق بالمدرسة |
+| خدمة العملاء (`customer_service`) | مستبعد | محتوى المحادثات وأرقام التواصل شخصية، والمحادثات على مستوى المجموعة دون ربط موثوق بالمدرسة |
 | التدريب والتطوير (`hr_training_info`) | مستبعد | قسم إرشادي بلا سجلات بيانات |
 | الصلاحيات والأدوار (`permissions_info`) | مستبعد | الصلاحيات لا تُتاح ولا تُعدّل عبر API |
 | التوجيه الطلابي (`student_guidance`) | مغطى جزئيًا | برامج التوجيه الطلابي — محجوب: ملفات الطلاب الإرشادية والجلسات والإجراءات والمتابعات والفئة المستهدفة والنتائج النصية |

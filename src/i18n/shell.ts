@@ -64,7 +64,7 @@ export const shellEn: Dict = {
   "تسجيل الحضور والغياب والاستئذان ومتابعته.": "Record and follow attendance, absence and permissions.",
   "مسح بطاقات الطلاب عند البوابة ونداء الانصراف.": "Scan student cards at the gate and call dismissal.",
   "طلبات خروج الطلاب واستئذانهم وتسليمهم.": "Student exit requests, permissions and handover.",
-  "مواقع المناوبة والإشراف اليوم�� وجدول توزيعها.": "Duty locations, daily supervision and the roster.",
+  "مواقع المناوبة والإشراف اليومي وجدول توزيعها.": "Duty locations, daily supervision and the roster.",
   "كل التنبيهات الواردة إليك في مكان واحد.": "All your alerts in one place.",
   "تذاكر الدعم الفني ومتابعة طلبات المساعدة.": "Support tickets and help requests.",
   "سجل المكالمات الهاتفية وقوائم الانتظار.": "Phone call log and waiting queues.",

@@ -21,7 +21,7 @@ if (!uid) {
   const c = await a.auth.admin.createUser({ email: `${USER}@staff.rikaz.app`, password: crypto.randomUUID() + "Aa1!", email_confirm: true, ban_duration: "876000h", user_metadata: { full_name: NAME } });
   if (c.error) throw c.error; uid = c.data.user!.id;
   const r = await a.rpc("_staff_provision", { _actor: owner, _org: ORG, _uid: uid, _is_new: true, _username: USER, _name: NAME, _base: "teacher", _schools: ids,
-    _roles: [{ role_id: role, school_ids: ids }], _reason: "إنشاء حساب مسؤول القبول", _overrides: [] });
+    _roles: [{ role_id: role, school_ids: ids }], _reason: "إنشاء حس��ب مسؤول القبول", _overrides: [] });
   if (r.error) { await a.auth.admin.deleteUser(uid); throw r.error; }
   chk(await a.auth.admin.updateUserById(uid, { ban_duration: "none" }));
 }

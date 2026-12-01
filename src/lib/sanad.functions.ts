@@ -24,7 +24,7 @@ export const askSanad = createServerFn({ method: "POST" })
   })
   .handler(async ({ data, context }) => {
     const key = process.env["GEMINI_API_KEY"];
-    if (!key) return { error: "لم يُضبط مفتاح Gemini بعد" };
+    if (!key) return { error: "لم ��ُض��ط مفتاح Gemini بعد" };
     const sb = context.supabase;
     const sc = <T,>(q: T) => (data.schoolId ? (q as unknown as { eq: (c: string, v: string) => T }).eq("school_id", data.schoolId) : q);
     const pick = async (label: string, q: PromiseLike<{ data: unknown; error: unknown; count?: number | null }>) => {

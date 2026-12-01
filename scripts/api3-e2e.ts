@@ -48,7 +48,7 @@ try {
   const fd = await ins("adm_forms", { school_id: A, root_id: crypto.randomUUID(), name: "نموذج مسودة", handler_user: owner.id, created_by: owner.id, fields, status: "draft" });
   const rq = await ins("adm_requests", { school_id: A, form_id: fa, form_version: 1, form_name: "طلب إجازة قصيرة", fields, answers: { f1: "ظرف عائلي خاص" }, handler_user: owner.id, handler_note: "ملاحظة داخلية", submitted_by: pr.id, status: "submitted", submitted_at: new Date().toISOString() });
   const rqd = await ins("adm_requests", { school_id: A, form_id: fa, form_version: 1, form_name: "طلب إجازة قصيرة", fields, answers: {}, handler_user: owner.id, submitted_by: pr.id, status: "draft" });
-  const pA = await ins("adm_duty_posts", { school_id: A, name: "البوابة الرئيسية", start_time: "06:30", end_time: "07:15" });
+  const pA = await ins("adm_duty_posts", { school_id: A, name: "البوابة الرئيس��ة", start_time: "06:30", end_time: "07:15" });
   const pB = await ins("adm_duty_posts", { school_id: B, name: "الساحة", start_time: "09:30", end_time: "10:00" });
   const rp = await ins("adm_duty_rosters", { school_id: A, week_start: "2026-11-22", status: "published", published_at: new Date().toISOString() });
   const rd = await ins("adm_duty_rosters", { school_id: A, week_start: "2026-11-29", status: "draft" });
@@ -56,7 +56,7 @@ try {
   const ad = await ins("adm_duty_assignments", { school_id: A, roster_id: rd, post_id: pA, date: "2026-11-30", start_time: "06:30", end_time: "07:15", user_id: pr.id });
   const room = await ins("rooms", { school_id: A, name: "مختبر العلوم", capacity: 30 });
   const gp = await ins("edu_programs", { school_id: A, kind: "preventive", domain: "behavioral", title: "برنامج الانضباط", target: "طالب محدد", outcome: "نتيجة نصية", created_by: owner.id, start_date: "2026-11-01", end_date: "2026-11-30" });
-  const go = await ins("gt_programs", { school_id: A, title: "أولمبياد الري��ضيات", created_by: owner.id, status: "open" });
+  const go = await ins("gt_programs", { school_id: A, title: "أولمبياد الرياضيات", created_by: owner.id, status: "open" });
   const gc = await ins("gt_programs", { school_id: A, title: "برنامج ملغى", created_by: owner.id, status: "cancelled" });
   const st = await ins("students", { school_id: A, full_name: "طالب صحة" });
   const stX = await ins("students", { school_id: X, full_name: "طالب خارجي" });

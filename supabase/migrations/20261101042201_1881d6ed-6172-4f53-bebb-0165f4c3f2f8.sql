@@ -77,7 +77,7 @@ create or replace function public.preview_circular_audience(_school uuid, _aud j
 returns table(user_id uuid, full_name text, role text, school_id uuid, school_name text, included boolean, reason text)
 language plpgsql stable security definer set search_path = public as $$
 declare org uuid := school_org(_school); tg uuid[]; begin
-  if org is null or not _can_circ_scope(org, coalesce(_scope,'school'), _school) then raise exception 'غير مصرح'; end if;
+  if org is null or not _can_circ_scope(org, coalesce(_scope,'school'), _school) then raise exception '��ير مصرح'; end if;
   tg := _circ_targets(org, coalesce(_scope,'school'), _school, _schools);
   return query
   with inc as (select * from _circ_audience_multi(tg, _aud))

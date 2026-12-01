@@ -169,7 +169,7 @@ try {
   const rd = await call(live.secret, "GET", ["building_maintenance"]);
   check("18 only the owner approves; approval creates exactly one maintenance request through mt_create; approved request can't be cancelled; it is readable via API", !!prA.error && (ap.data as any)?.status === "approved" && mt.length === 1 && mt[0]!.school_id === A && mt[0]!.kind === "school" && cAfter.status === 409 && rd.body.data?.length === 1,
     [prA.error?.message, ap.data, ap.error?.message, mt, cAfter.status, rd.body]);
-  const t1 = await call(live.secret, "POST", ["support_tickets"], {}, { school_id: A, title: "مشكلة دخول", body: "لا يستطيع ولي الأمر الدخول" }, "idem-st-0001");
+  const t1 = await call(live.secret, "POST", ["support_tickets"], {}, { school_id: A, title: "مشكلة دخول", body: "لا يس��طيع ولي الأمر الدخول" }, "idem-st-0001");
   const tap = await owner.c.rpc("api_inbox_decide", { _id: t1.body?.data?.id, _approve: true, _reason: null });
   const tk = (await admin.from("support_tickets").select("id").eq("org_id", org)).data ?? [];
   const tRead = await call(live.secret, "GET", ["support_tickets"]);

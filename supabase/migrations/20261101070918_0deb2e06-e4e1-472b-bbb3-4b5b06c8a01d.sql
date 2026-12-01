@@ -333,7 +333,7 @@ declare h record; n int; begin
   end if;
   update homework set status='published', published_at=now() where id=h.id;
   perform _hw_event(h.id, null, 'published', jsonb_build_object('targets', n));
-  perform _hw_notify(h.id, null, 'homework', 'واجب جديد: ' || h.title, 'موعد التسليم ' || to_char(h.due_at at time zone 'Asia/Riyadh','YYYY-MM-DD HH24:MI'), 'new');
+  perform _hw_notify(h.id, null, 'homework', 'واجب جديد: ' || h.title, 'موعد التس��يم ' || to_char(h.due_at at time zone 'Asia/Riyadh','YYYY-MM-DD HH24:MI'), 'new');
   return 'published';
 end $$;
 
