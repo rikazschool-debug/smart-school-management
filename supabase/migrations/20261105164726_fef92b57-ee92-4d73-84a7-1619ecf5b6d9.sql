@@ -94,7 +94,7 @@ begin
   perform _hr_log(cy.org_id,'pf_review',nid,'assign',null,jsonb_build_object('employee',_emp,'form',f.id,'version',v.version,'evaluator',_evaluator),null);
   perform _notify(_evaluator, sch, 'hr', 'تكليف بتقييم أداء', 'كُلّفت بتقييم '||e.full_name||' في '||cy.name||'.', '/app/hr/performance', 'hr-pf-as:'||nid);
   return nid;
-exception when unique_violation then raise exception 'للموظف تقييم في هذه الدورة';
+exception when unique_violation then raise exception 'للموظف ت��ييم في هذه الدورة';
 end $$;
 
 -- authorized teacher-evaluation results that can be referenced as evidence

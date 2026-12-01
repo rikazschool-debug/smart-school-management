@@ -16,7 +16,7 @@ async def main():
                 await o.get_by_role("button", name="الحالات ودراسة الحالة").click()
                 await o.get_by_role("button", name="فتح حالة").click()
                 await o.get_by_role("button", name="ليان").first.click(); await o.get_by_role("button", name="التالي").click()
-                await o.get_by_role("button", name="تعثر دراسي").click(); await o.get_by_label("و��ف الاحتياج").fill("يحتاج دعمًا في تنظيم المذاكرة")
+                await o.get_by_role("button", name="تعثر دراسي").click(); await o.get_by_label("وصف الاحتياج").fill("يحتاج دعمًا في تنظيم المذاكرة")
                 await o.get_by_role("button", name="حفظ مسودة").click()
                 await expect(o.get_by_role("button", name="متابعة المسودة")).to_be_visible(timeout=20000); check(f"{tag}: draft saved and case page opens", True)
                 await o.get_by_role("button", name="متابعة المسودة").click()

@@ -299,7 +299,7 @@ create or replace function public.hr_letter_decide(_id uuid, _rev int, _decision
 language plpgsql security definer set search_path=public as $$
 declare l hr_letters; t hr_letter_templates; e hr_employees; st text;
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception '��لزم تسجيل الدخول'; end if;
   if _decision not in ('approve','return','reject') then raise exception 'قرار غير صحيح'; end if;
   select * into l from hr_letters where id=_id for update;
   if not found or not _hr_l_ok(l.employee_id,'review') then raise exception 'غير موجود أو غير مصرح'; end if;

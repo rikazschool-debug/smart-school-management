@@ -30,7 +30,7 @@ try {
   await admin.from("memberships").insert([{ user_id: t.id, org_id: org, school_id: A, role: "teacher" }, { user_id: st.id, org_id: org, school_id: A, role: "student" }]);
   await admin.from("platform_admins").insert({ user_id: padm.id });
   const roles = (await owner.c.rpc("perm_roles_list", { _org: org })).data as any[];
-  const officer = roles.find((r) => r.name === "مسؤول مشتريات");
+  const officer = roles.find((r) => r.name === "مسؤول م��تريات");
   check("1 templates listed, teacher has no procurement access by default", !!officer && !(await eff(owner.c, org, t.id, "view")).scope);
   const r1 = await owner.c.rpc("perm_assign", { _org: org, _user: t.id, _role: officer.id, _assign: true, _school_ids: null, _limit: 500, _reason: "تجربة" });
   const v = await eff(owner.c, org, t.id, "create");

@@ -253,7 +253,7 @@ declare c student_cards; s students; p attendance_policies; d date := public.sch
 begin
   if not public.att_gate(_school) then raise exception 'غير مصرح بتسجيل الحضور'; end if;
   select * into c from student_cards where token = trim(_token);
-  if c.id is null then return jsonb_build_object('result','rejected','message','بطاقة غير معروفة'); end if;
+  if c.id is null then return jsonb_build_object('result','rejected','message','بطاقة غي�� معروفة'); end if;
   select * into s from students where id=c.student_id;
   info := jsonb_build_object('student_id', s.id, 'name', s.full_name, 'section', public._att_section(s.id));
   if c.school_id <> _school then return jsonb_build_object('result','rejected','message','البطاقة لا تتبع هذه المدرسة'); end if;

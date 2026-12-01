@@ -163,7 +163,7 @@ create or replace function public.gb_save_plan(_id uuid, _d jsonb) returns uuid 
 declare p grade_plans; sch uuid := (_d->>'school_id')::uuid; pid uuid; it jsonb; n int := 0;
 begin
   if _id is not null then select * into p from grade_plans where id=_id; if not found then raise exception 'الخطة غير موجودة'; end if; sch := p.school_id;
-    if p.status <> 'draft' then raise exception 'الخطة معتمدة؛ أنشئ إصدارًا جديدً�� بدل تعديلها'; end if; end if;
+    if p.status <> 'draft' then raise exception 'الخطة معتمدة؛ أنشئ إصدارًا جديدًا بدل تعديلها'; end if; end if;
   if not public._gb_admin(sch) then raise exception 'إعداد خطط التقييم لمدير المدرسة أو الوكيل فقط'; end if;
   if coalesce(trim(_d->>'name'),'') = '' then raise exception 'اسم الخطة مطلوب'; end if;
   if _id is null then
@@ -328,7 +328,7 @@ begin
   if it.id is null then raise exception 'بند غير تابع لخطة السجل'; end if;
   if it.source <> 'homework' then raise exception 'هذا البند يدوي وليس مرتبطًا بالواجبات'; end if;
   if coalesce(array_length(_homework,1),0)=0 then raise exception 'اختر واجبًا واحدًا على الأقل'; end if;
-  if exists(select 1 from unnest(_homework) x where not exists(select 1 from homework h where h.id=x and h.course_id=g.course_id and h.max_score is not null)) then raise exception 'يجب ��ن تكون الواجبات من ا��مقرر نفسه وبدرجة قصوى'; end if;
+  if exists(select 1 from unnest(_homework) x where not exists(select 1 from homework h where h.id=x and h.course_id=g.course_id and h.max_score is not null)) then raise exception 'يجب أن تكون الواجبات من ا��مقرر نفسه وبدرجة قصوى'; end if;
   for r in select x.student_id, avg(hg.score / h.max_score) pct from public._gb_roster(_gb) x
       join homework_grades hg on hg.student_id=x.student_id and hg.homework_id = any(_homework) and hg.published_at is not null and hg.score is not null
       join homework h on h.id=hg.homework_id group by x.student_id loop

@@ -1,7 +1,7 @@
 -- C-Smart: keep the stored number as written; normalization (digits, spaces) never folds letter case for MATCHING.
 -- _csmart_key (case-folded) stays only to detect near-duplicates; any case-only difference is rejected with an explanation.
 CREATE OR REPLACE FUNCTION public._csmart_exact(_s text) RETURNS text LANGUAGE sql IMMUTABLE SET search_path = public AS $$
-  select nullif(regexp_replace(translate(coalesce(_s,''), '٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789'), '[\s\u200e\u200f]', '', 'g'), '') $$;
+  select nullif(regexp_replace(translate(coalesce(_s,''), '٠١٢��٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789'), '[\s\u200e\u200f]', '', 'g'), '') $$;
 
 DO $$ DECLARE d text; BEGIN
   d := pg_get_functiondef('public._idl_student'::regproc);
