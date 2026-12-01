@@ -63,7 +63,7 @@ begin
     elsif v !~ '^[1-5]$' then raise exception 'الدرجة من 1 إلى 5'; end if;
   end loop;
   if _complete and exists(select 1 from jsonb_array_elements(_items) i where coalesce(i->>'type','item')='item' and coalesce((i->>'required')::boolean,true) and not (_answers ? (i->>'code'))) then
-    raise exception 'أكمل جميع البنود الإلزامية'; end if;
+    raise exception 'أكمل جميع البنود ال��لزامية'; end if;
 end $$;
 create or replace function public._ev_form(_org uuid, _kind text, _role text) returns ev_forms language sql stable security definer set search_path=public as $$
   select * from ev_forms where org_id=_org and kind=_kind and role_key=coalesce(_role,'') and status='published' order by version desc limit 1 $$;

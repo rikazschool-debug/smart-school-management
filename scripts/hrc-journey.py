@@ -41,7 +41,7 @@ async def main():
         check("6 list hides pay column for principal", await p.get_by_text("الأساسي").count() == 0 and await p.get_by_text("معلمة العقد").count() >= 1)
         t = await login(br, "t1", 390, 844)
         await t.goto(B + "/app/my-employment"); await t.wait_for_timeout(3500)
-        check("7 employee sees own pending contract with own pay (phone)", await t.get_by_text("بانتظار ��رارك").count() == 1 and await t.get_by_text("7,500 SAR").count() >= 1)
+        check("7 employee sees own pending contract with own pay (phone)", await t.get_by_text("بانتظار قرارك").count() == 1 and await t.get_by_text("7,500 SAR").count() >= 1)
         await t.get_by_role("button", name="قبول", exact=True).click(); await t.wait_for_timeout(700)
         await t.get_by_role("alertdialog").get_by_role("button", name="قبول").click(); await t.wait_for_timeout(3000)
         await t.screenshot(path=SH + "3_employee_phone.png")

@@ -290,7 +290,7 @@ create or replace function public.hr_decision_save(_org uuid, _p jsonb) returns 
 declare emp uuid := nullif(_p->>'employee_id','')::uuid; it hr_pay_items; am numeric; md text := _p->>'mode'; fm date; tm date; nid uuid; e hr_employees;
 begin
   select * into e from hr_employees where id=emp and org_id=_org;
-  if e.id is null then raise exception 'الموظف غير موجود'; end if;
+  if e.id is null then raise exception 'ال��وظف غير موجود'; end if;
   if not _hr_mn_ok(emp,'draft') then raise exception 'غير مصرح بإعداد القرارات لهذا الموظف'; end if;
   if e.user_id = auth.uid() then raise exception 'لا يمكنك إعداد قرار مالي لنفسك'; end if;
   select * into it from hr_pay_items where id=nullif(_p->>'item_id','')::uuid and org_id=_org and is_active;

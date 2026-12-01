@@ -28,7 +28,7 @@ async def main():
         o = await login(br, "owner")
         await o.goto(B + "/app/hr/leave?tab=settings"); await o.wait_for_timeout(3500)
         check("1 owner: work days not set → visible blocker, no default", await o.get_by_text("لم تُحدد بعد").count() == 1)
-        for d in ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس"]: await o.get_by_label(d).check()
+        for d in ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "ال��مي��"]: await o.get_by_label(d).check()
         await o.get_by_role("button", name="حفظ أيام العمل").click(); await o.wait_for_timeout(2500)
         await o.get_by_label("اسم نوع جديد").fill("إجازة اعتيادية"); await o.get_by_role("button", name="إضافة نوع").click(); await o.wait_for_timeout(2500)
         check("2 type added; no policy yet → warning", await o.get_by_text("لا توجد سياسة سارية اليوم").count() == 1)

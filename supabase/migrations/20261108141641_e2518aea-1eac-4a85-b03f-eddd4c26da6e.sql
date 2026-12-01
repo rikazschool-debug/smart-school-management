@@ -81,7 +81,7 @@ declare s cs_settings; begin
     'replies', coalesce((select jsonb_agg(to_jsonb(r) - 'created_by' - 'updated_by' order by r.title) from cs_replies r where r.org_id=_org), '[]'),
     'rules', coalesce((select jsonb_agg((to_jsonb(r) - 'created_by' - 'updated_by') || jsonb_build_object('runs',(select count(*) from cs_auto_runs x where x.rule_id=r.id and x.result='sent')) order by r.priority, r.name) from cs_auto_rules r where r.org_id=_org), '[]'),
     'schools', coalesce((select jsonb_agg(jsonb_build_object('id',id,'name',name) order by name) from schools where org_id=_org), '[]'),
-    'log', coalesce((select jsonb_agg(jsonb_build_object('at',l.created_at,'entity',l.entity,'action',l.action,'actor',coalesce(p.full_name,'مستخدم'),'before',l.before,'after',l.after) order by l.created_at desc)
+    'log', coalesce((select jsonb_agg(jsonb_build_object('at',l.created_at,'entity',l.entity,'action',l.action,'actor',coalesce(p.full_name,'مست��دم'),'before',l.before,'after',l.after) order by l.created_at desc)
       from (select * from cs_log where org_id=_org order by created_at desc limit 100) l left join profiles p on p.id=l.actor), '[]'),
     'runs', coalesce((select jsonb_agg(jsonb_build_object('at',x.created_at,'rule',r.name,'result',x.result) order by x.created_at desc)
       from (select * from cs_auto_runs where org_id=_org order by created_at desc limit 50) x join cs_auto_rules r on r.id=x.rule_id), '[]'));

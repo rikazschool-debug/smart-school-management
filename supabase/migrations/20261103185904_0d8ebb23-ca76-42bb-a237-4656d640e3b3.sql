@@ -80,7 +80,7 @@ end $f$;
 CREATE OR REPLACE FUNCTION public.vc_cancel(_id uuid, _reason text) RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public' AS $f$
 declare m adm_meetings; begin
   select * into m from adm_meetings where id=_id for update;
-  if m.id is null or m.course_id is null then raise exception 'الحصة غير موجودة'; end if;
+  if m.id is null or m.course_id is null then raise exception 'الحصة غير موجود��'; end if;
   if not (_vc_manage(m.school_id) or m.organizer = auth.uid()) then raise exception 'غير مصرح' using errcode='42501'; end if;
   if m.status <> 'scheduled' or m.live_status <> 'idle' then raise exception 'تُلغى الحصة قبل بدئها فقط؛ الحصة الجارية يُنهيها المعلم من الغرفة'; end if;
   if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'سبب الإلغاء مطلوب'; end if;

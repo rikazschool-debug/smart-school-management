@@ -185,7 +185,7 @@ try {
   const lastTwo = (d: number) => (d === 4 ? [P[4].id, P[5].id] : [P[5].id, P[6].id]);
   const t5bad = db1.filter((s) => s.teacher_id === T[4].id && lastTwo(s.day).includes(s.period_id)).length;
   const t4wed = db1.filter((s) => s.teacher_id === T[3].id && s.day === 3).length;
-  const labOk = db1.filter((s) => courses.find((c) => c.id === s.course_id).subject === "علوم").every((s) => s.room_id === lab.id);
+  const labOk = db1.filter((s) => courses.find((c) => c.id === s.course_id).subject === "عل��م").every((s) => s.room_id === lab.id);
   const loadsOk = T.every((t) => db1.filter((s) => s.teacher_id === t.id).length <= 24 && [0, 1, 2, 3, 4].every((d) => db1.filter((s) => s.teacher_id === t.id && s.day === d).length <= 6));
   const asgOk = db1.every((s) => courses.find((c) => c.id === s.course_id).teacher.id === s.teacher_id);
   check("5 independent checks: no teacher/section/room overlap, assignments, last-two, day off, lab, loads; verifier and server validation both clean",

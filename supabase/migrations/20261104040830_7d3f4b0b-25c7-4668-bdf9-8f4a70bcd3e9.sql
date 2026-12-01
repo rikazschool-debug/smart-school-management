@@ -83,7 +83,7 @@ begin
     ('bus',4,'كهرباء',false,array['بطارية','إنارة','حساسات']),
     ('bus',5,'تكييف',false,array['لا يبرد','تسريب']),
     ('bus',6,'هيكل',false,array['أبواب','زجاج','مقاعد','صدمات']),
-    ('bus',7,'صيانة دورية',false,array['تغيير زيت','ف��ص دوري','فلاتر']),
+    ('bus',7,'صيانة دورية',false,array['تغيير زيت','فحص دوري','فلاتر']),
     ('bus',9,'أخرى',true,array[]::text[])) v(kind,sort,name,oth,subs) loop
     insert into mt_categories(kind,name,is_other,sort) values (r.kind,r.name,r.oth,r.sort) returning id into c;
     foreach s in array r.subs loop insert into mt_categories(kind,parent_id,name) values (r.kind,c,s); end loop;
@@ -328,7 +328,7 @@ begin
     if not is_follow then raise exception 'الإسناد لمسؤول المتابعة' using errcode='42501'; end if;
     if r.status in ('closed','cancelled','awaiting_approval') then raise exception 'لا يمكن الإسناد في هذه الحالة'; end if;
     u := (_data->>'user')::uuid;
-    if u is null or not _mt_ok(u, r.school_id, r.kind, 'execute') or _perm_owner(u, r.org_id) then raise exception 'الموظف غير مخول بتنفيذ هذا النوع في الفرع'; end if;
+    if u is null or not _mt_ok(u, r.school_id, r.kind, 'execute') or _perm_owner(u, r.org_id) then raise exception 'الموظف غير مخول بتنفي�� هذا النوع في الفرع'; end if;
     if r.assignee_id is not null and body is null then raise exception 'سبب إعادة الإسناد مطلوب'; end if;
     if r.assignee_id = u then raise exception 'الطلب مسند لهذا الموظف بالفعل'; end if;
     update mt_requests set assignee_id=u, status='assigned', accepted_at=null, rev=rev+1, updated_at=now() where id=_id returning * into n;

@@ -46,7 +46,7 @@ try {
 
   // templates
   const tNo = await hr.c.rpc("hr_letter_template_save", { _org: org, _id: null, _p: { name: "x", body: "نص طويل بما يكفي للقالب" } }); check("templates need their own permission", has(tNo, "غير مصرح"), tNo.error);
-  const unk = await owner.c.rpc("hr_letter_template_save", { _org: org, _id: null, _p: { name: "��طأ", body: "إلى {{addressee}} — {{salary_total}} نص" } }); check("unknown variable refused", has(unk, "متغيرات غير معروفة"), unk.error);
+  const unk = await owner.c.rpc("hr_letter_template_save", { _org: org, _id: null, _p: { name: "خطأ", body: "إلى {{addressee}} — {{salary_total}} نص" } }); check("unknown variable refused", has(unk, "متغيرات غير معروفة"), unk.error);
   const html = await owner.c.rpc("hr_letter_template_save", { _org: org, _id: null, _p: { name: "وسوم", body: "<script>alert(1)</script> {{employee_name}}" } }); check("HTML tags refused", has(html, "HTML"), html.error);
   const T1 = (await owner.c.rpc("hr_letter_template_save", { _org: org, _id: null, _p: { name: "تعريف بالعمل", kind: "employment", body: "إلى {{addressee}}\nتشهد {{org_name}} بأن {{employee_name}} ({{employee_no}}) تعمل لدينا بوظيفة {{job_title}} في {{school_name}} منذ {{hire_date}}.\nالغرض: {{purpose}}\nالرقم: {{ref_no}} — التاريخ: {{today}}", needs_review: true, employee_request: true } })).data;
   const T2 = (await owner.c.rpc("hr_letter_template_save", { _org: org, _id: null, _p: { name: "تعريف بالراتب", kind: "salary", body: "تشهد {{org_name}} بأن {{employee_name}} يتقاضى راتبًا أساسيًا قدره {{basic_salary}}. الرقم {{ref_no}}", needs_review: true, employee_request: true } })).data;

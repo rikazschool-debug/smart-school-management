@@ -330,7 +330,7 @@ create or replace function public.gb_publish_preview(_gb uuid) returns jsonb lan
 declare g gradebooks;
 begin
   select * into g from gradebooks where id=_gb;
-  if g.id is null or not public._gb_admin(g.school_id) then raise exception 'معاي��ة النشر لمدير المدرسة أو الوكيل فقط'; end if;
+  if g.id is null or not public._gb_admin(g.school_id) then raise exception 'معاينة النشر لمدير المدرسة أو الوكيل فقط'; end if;
   return jsonb_build_object('scope', public._gb_course_label(g.course_id), 'period', (select name from grade_periods where id=g.period_id), 'status', g.status,
     'revision', g.revision, 'approved_revision', g.approved_revision, 'result_version', g.result_version,
     'students', (select count(*) from public._gb_roster(_gb)), 'transferred', (select count(*) from public._gb_roster(_gb) x where not x.active),
