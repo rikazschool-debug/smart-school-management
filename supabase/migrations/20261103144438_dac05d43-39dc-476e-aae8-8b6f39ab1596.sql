@@ -35,7 +35,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
     'sections', jsonb_build_array(
       jsonb_build_object('key','meetings','label','الاجتماعات','parent','school_admin','actions',jsonb_build_array('organize'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('organize','تنظيم الاجتماعات ودعوة الموظفين')),
-      jsonb_build_object('key','circulars','label','تعا��يم المدرسة','parent','school_admin','actions',jsonb_build_array('publish'),'scopes',jsonb_build_array('branch','org'),
+      jsonb_build_object('key','circulars','label','تعاميم المدرسة','parent','school_admin','actions',jsonb_build_array('publish'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('publish','إنشاء ونشر تعاميم على مستوى الفرع')),
       jsonb_build_object('key','groups','label','مجموعات المدرسة','parent','school_admin','actions',jsonb_build_array('create'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('create','إنشاء مجموعات تواصل في الفرع')),
@@ -182,7 +182,7 @@ begin
   if not is_org_owner(_org) then raise exception 'إدارة الصلاحيات لمالك المؤسسة' using errcode='42501'; end if;
   if _user = auth.uid() then raise exception 'لا يمكن تعديل صلاحياتك بنفسك'; end if;
   if _perm_owner(_user,_org) then raise exception 'مالك المؤسسة يملك جميع الصلاحيات ولا تُقيَّد صلاحياته'; end if;
-  if not _perm_staff(_org,_user) then raise exception 'حسابات الطلاب وأولياء الأمور لا تُمنح صلاحيات إدارية'; end if;
+  if not _perm_staff(_org,_user) then raise exception 'ح��ابات الطلاب وأولياء الأمور لا تُمنح صلاحيات إدارية'; end if;
   if not _perm_valid(_section,_action,_scope) then raise exception 'صلاحية غير مدعومة'; end if;
   if _effect is not null and length(trim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
   if _effect='grant' and _scope is null then raise exception 'حدد النطاق'; end if;

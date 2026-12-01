@@ -104,7 +104,7 @@ begin
      {"key":"focus","label":"محور الملاحظة المتفق عليه","type":"select","required":true,"options":["تخطيط التعلم","استراتيجيات التدريس","التقويم أثناء التعلم","بيئة التعلم وإدارة الصف","مراعاة الفروق الفردية","توظيف مصادر التعلم والتقنية"],"help":"الزيارة دعم مهني لمحور متفق عليه، وليست تقييمًا وظيفيًا."},
      {"key":"pre_meeting","label":"اللقاء القبلي مع المعلم","type":"select","options":["عُقد","لم يُعقد"]}]},
    {"title":"الممارسات الملاحظة","fields":[
-     {"key":"obs","label":"الممارسات","type":"indicators","required":true,"evidence":"required",
+     {"key":"obs","label":"الممارس��ت","type":"indicators","required":true,"evidence":"required",
       "help":"اختر المستوى الذي يصف ما شاهدته فعلًا، واكتب الشاهد. «لم يُلاحظ» تعني غياب الدليل في هذه الحصة، وليست ضعفًا.",
       "levels":["يحتاج دعمًا","في طور النمو","متمكن","ممارسة متقدمة"],
       "level_desc":{"يحتاج دعمًا":"لم تظهر الممارسة بوضوح مع أن الموقف يناسبها، ويحتاج المعلم دعمًا مباشرًا.","في طور النمو":"ظهرت الممارسة جزئيًا أو مع بعض الطلاب، وتحتاج اتساقًا.","متمكن":"ظهرت الممارسة بوضوح واتساق، وأثرها ملحوظ في تعلم معظم الطلاب.","ممارسة متقدمة":"ظهرت الممارسة بثبات ويوظفها الطلاب أنفسهم، ويمكن مشاركتها نموذجًا مع الزملاء."},
@@ -154,7 +154,7 @@ begin
       src_lf || jsonb_build_object('use','معايير Evidence وLearning Designs وImplementation: الاحتياج من البيانات، أهداف التعلم، التطبيق والمتابعة، قياس الأثر','limits','ممارسة دولية استرشادية؛ ليست متطلبًا سعوديًا ولم يُنسخ نصها.')));
   select * into v1 from sv_forms where org_id is null and key='pd_plan' and version=1;
   insert into sv_forms(org_id, school_id, key, version, title, purpose, kind, source, spec, roles, acceptance, outputs, status, based_on, created_by, updated_by, published_at)
-  values (null, null, 'pd_plan', 2, 'خطة التطوير الفردي��', 'خطة تطوير مهني لمعلم تبدأ من احتياج موثّق بدليل، وتحدد الأهداف والأنشطة والمسؤوليات، وكيف يظهر التطبيق في الصف وكيف يُقاس الأثر.',
+  values (null, null, 'pd_plan', 2, 'خطة التطوير الفردية', 'خطة تطوير مهني لمعلم تبدأ من احتياج موثّق بدليل، وتحدد الأهداف والأنشطة والمسؤوليات، وكيف يظهر التطبيق في الصف وكيف يُقاس الأثر.',
     v1.kind, src, spec, v1.roles, 'احتياج بمصدره ودليله، وهدف واحد على الأقل بمؤشر وخط أساس ومستهدف، ونشاط بمسؤول وموعد وشاهد، وطريقة التطبيق وقياس الأثر وموعد المراجعة.', v1.outputs, 'published', v1.id, null, null, now());
 
   -- program_eval (select questions keep the same scale; new options only extend it)

@@ -355,7 +355,7 @@ const en: Dict = {
   "حُفظت المسودة": "Draft saved",
   "بيانات المورد": "Resource details",
   "تعديل المسودة — إصدار {n}": "Edit draft, version {n}",
-  "النطاق": "Scope",
+  "الن��اق": "Scope",
   "مثال: التدريس، التقويم": "Example: teaching, assessment",
   "المواد (يفصلها فاصلة)": "Subjects (separate with commas)",
   "المواد": "Subjects",

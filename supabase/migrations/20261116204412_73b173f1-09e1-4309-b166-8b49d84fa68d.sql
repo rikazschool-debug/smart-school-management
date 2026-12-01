@@ -5,7 +5,7 @@ alter function private._sv_spec_ok(jsonb) set search_path = public;
 
 with src as (select
   '{"type":"official","issuer":"وزارة التعليم","title":"النموذج الإشرافي في ضوء تمكين المدرسة","version":"الإصدار الثاني 1446هـ","url":"https://www.moe.gov.sa/media/uploads/93/93360b271632bd063826c5f17390a2e8ed522f89897b200fae1a6210523cbc51.pdf","checked_on":"2026-11-16","limits":"استُخدم اسم الاستمارة ومجالاتها من الوثيقة؛ حقولها التفصيلية داخلية مقترحة. لم يُتحقق من وجود إصدار أحدث."}'::jsonb off,
-  '{"type":"internal","note":"نموذج داخلي مقترح — لا يستند إلى وثيقة رسمية م��حقق منها"}'::jsonb intl),
+  '{"type":"internal","note":"نموذج داخلي مقترح — لا يستند إلى وثيقة رسمية متحقق منها"}'::jsonb intl),
 lv as (select '["يحتاج دعمًا","في طور النمو","متمكن","ممارسة متقدمة"]'::jsonb l),
 d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (values
 ('improvement_plan','خطة التحسين الإشرافية','تخطيط تحسين مجال من مجالات الممارسات الإشرافية في الفرع','plan',true,
@@ -72,7 +72,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
 ('learning_impact','قياس التعلم والتطبيق والأثر','قياس ما تعلّمه المشارك ومتابعة تطبيقه وأثره','impact',false,
  '{"teacher":true,"create":["supervisor","principal"],"approve":"principal","sections":[
   {"title":"قياس التعلم","fields":[{"key":"program_ref","label":"البرنامج","type":"text","required":true},{"key":"tool","label":"أداة القياس","type":"text","required":true},{"key":"pre","label":"النتيجة قبل","type":"number"},{"key":"post","label":"النتيجة بعد","type":"number"}]},
-  {"title":"التطبيق","fields":[{"key":"application","label":"التطبيق ف�� الصف","type":"select","required":true,"options":["طُبّق","طُبّق جزئيًا","لم يُطبّق","لم يُتابع بعد"]},{"key":"application_note","label":"ملاحظة التطبيق","type":"textarea"}]},
+  {"title":"التطبيق","fields":[{"key":"application","label":"التطبيق في الصف","type":"select","required":true,"options":["طُبّق","طُبّق جزئيًا","لم يُطبّق","لم يُتابع بعد"]},{"key":"application_note","label":"ملاحظة التطبيق","type":"textarea"}]},
   {"title":"الأثر","fields":[{"key":"impact","label":"الأثر","type":"select","required":true,"options":["لم يُقس بعد","لم يتحقق","تحقق جزئيًا","تحقق"]},{"key":"impact_evidence","label":"دليل الأثر","type":"textarea","required":true,"when":{"field":"impact","in":["تحقق","تحقق جزئيًا"]}}]}]}',
  '{"create":"المشرف","approve":"المدير","view":"المعلم","export":"المدير"}',
  'التعلم والتطبيق والأثر ثلاث قيم منفصلة','سجل أثر'),
@@ -103,7 +103,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  '{"create":["supervisor"],"approve":"principal","sections":[
   {"title":"النشرة","fields":[{"key":"title","label":"العنوان","type":"text","required":true},{"key":"audience","label":"الجمهور","type":"select","required":true,"options":["المعلمون المسندون","القسم","الفرع"]},{"key":"body","label":"المحتوى","type":"textarea","required":true},{"key":"references","label":"المراجع","type":"textarea"}]}]}',
  '{"create":"المشرف","review":"المدير","approve":"المدير قبل النشر","view":"الجمهور المحدد"}',
- 'لا تُنشر قبل الاعتماد','نشرة معتمدة'),
+ '��ا تُنشر قبل الاعتماد','نشرة معتمدة'),
 ('portfolio','ملخص ملف إنجاز المعلم','روابط لسجلات المعلم الأصلية دون نسخها','portfolio',false,
  '{"teacher":true,"create":["teacher","supervisor"],"approve":"none","sections":[
   {"title":"البنود","fields":[{"key":"items","label":"روابط السجلات الأصلية","type":"list","required":true},{"key":"teacher_note","label":"ملاحظة المعلم","type":"textarea"}]}]}',

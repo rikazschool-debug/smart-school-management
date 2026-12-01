@@ -200,7 +200,7 @@ $post_school = $_POST['school'] ?? '';
       </p>
 
       <?php if ( $success ) : ?>
-        <!-- بيانات النجا�� للـ JS -->
+        <!-- بيانات النجاح للـ JS -->
         <div id="reg-success-trigger"
              data-wa="<?php echo esc_attr( $wa_url ); ?>"
              data-back="<?php echo esc_attr( get_permalink() ); ?>"

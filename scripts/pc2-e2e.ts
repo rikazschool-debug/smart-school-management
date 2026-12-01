@@ -146,7 +146,7 @@ try {
   check("9 close only by an independent approver after reconciliation; closed custody accepts nothing", !!cSelf.error && !cl.error && g.status === "closed" && stDone.status === "done" && !!expAfter.error, [cSelf.error, cl.error, g.status, expAfter.error]);
 
   // 10 transfer: holder hands over, approver approves, recipient accepts → new custody, old closed
-  const tr1 = await req(off.c, { kind: "transfer", custody_id: C2, to_holder: off2.id, purpose: "��نتقال المسؤول إلى فرع آخر" });
+  const tr1 = await req(off.c, { kind: "transfer", custody_id: C2, to_holder: off2.id, purpose: "انتقال المسؤول إلى فرع آخر" });
   await act(off.c, tr1.data, "submit");
   const accEarly = await off2.c.rpc("pc_transfer_accept", { _id: tr1.data });
   await act(apr.c, tr1.data, "approve");

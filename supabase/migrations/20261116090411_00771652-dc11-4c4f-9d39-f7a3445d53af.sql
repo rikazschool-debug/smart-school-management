@@ -10,7 +10,7 @@ BEGIN
  IF _delivery NOT IN ('online','paper','bubble') OR _count NOT BETWEEN 1 AND 3 OR (_duration IS NOT NULL AND _duration NOT BETWEEN 1 AND 300) THEN RAISE EXCEPTION 'إعدادات اختبار غير صالحة'; END IF;
  SELECT * INTO p FROM exam_papers WHERE homework_id=_hw;
  n:=jsonb_array_length(coalesce(p.questions,'[]'));
- IF n=0 THEN RAISE EXCEPTION 'أضف ��لأسئلة أولًا'; END IF;
+ IF n=0 THEN RAISE EXCEPTION 'أضف الأسئلة أولًا'; END IF;
  IF _delivery='bubble' AND (n>35 OR EXISTS(SELECT 1 FROM jsonb_array_elements(p.questions) x WHERE x->>'type' NOT IN ('single','truefalse') OR jsonb_array_length(x->'options')>6)) THEN RAISE EXCEPTION 'التظليل يدعم حتى 35 سؤالًا بإجابة واحدة وحتى ستة بدائل'; END IF;
  FOR k IN 0.._count-1 LOOP
   qs:='[]';

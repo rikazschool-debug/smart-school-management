@@ -284,7 +284,7 @@ const ar: Record<string, string> = {
   "ws22.mt.shared.5": "مسند وبانتظار الاستلام",
   "ws22.mt.shared.6": "مطلوب توضيح",
   "ws22.mt.shared.7": "زيارة مجدولة",
-  "ws22.mt.shared.8": "قيد ال��نف��ذ",
+  "ws22.mt.shared.8": "قيد التنفيذ",
   "ws22.mt.shared.9": "مغلق بإنجاز معتمد",
   "ws22.mt.shared.10": "معاد للاستكمال",
   "ws22.mt.shared.11": "ملغى بسبب",
