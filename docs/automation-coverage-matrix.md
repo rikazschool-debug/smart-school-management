@@ -45,7 +45,7 @@
 | إدارة المدرسة | قرارات الاجتماعات | `admin_decisions` | منفّذ ومختَبَر | ds.api.admin_decisions | _api_rows_all:admin_decisions |
 | إدارة المدرسة | المباني | `school_buildings` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | إدارة المدرسة | المرافق والقاعات | `school_rooms` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
-| الطلاب والقبول | طلبات التسجيل | `admissions` | منفّذ ومختَبَر | ds.api.admissions | _api_rows_all:admissions |
+| ا��طلاب والقبول | طلبات التسجيل | `admissions` | منفّذ ومختَبَر | ds.api.admissions | _api_rows_all:admissions |
 | الطلاب والقبول | بيانات الطلاب | `students` | منفّذ ومختَبَر | ds.api.students | _api_rows_all:students |
 | الطلاب والقبول | بيانات أولياء الأمور | `guardians` | مغطى بمصدر قائم | ds.api.students | علاقة داخل المصادر المرتبطة (ولي الأمر، الشعبة، التكليف الوظيفي، الموظفون) |
 | الطلاب والقبول | التسكين في الشعب | `enrollments` | مغطى بمصدر قائم | ds.api.students | علاقة داخل المصادر المرتبطة (ولي الأمر، الشعبة، التكليف الوظيفي، الموظفون) |
@@ -227,7 +227,7 @@
 | قرار تكليف معلم بمقرر (`course.assignment.decided`) | decide_assignment |
 | طلب صيانة باص (`mt.bus.request`) | قائم |
 | تسجيل عملية سداد (`fin.payment.recorded`) | إشعار ولي الأمر قائم |
-| إنشاء تذكر�� دعم (`sup.ticket.created`) | support_* يُشعر المعالج |
+| إنشاء تذكرة دعم (`sup.ticket.created`) | support_* يُشعر المعالج |
 
 ## حدود المرحلة E
 

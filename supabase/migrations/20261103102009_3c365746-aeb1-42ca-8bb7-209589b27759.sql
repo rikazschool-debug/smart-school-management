@@ -247,7 +247,7 @@ begin
   ben := array(select distinct x from unnest(coalesce(_school_ids,'{}') || array[_school]) x);
   if exists(select 1 from unnest(ben) x where school_org(x) is distinct from _org) then raise exception 'فرع مستفيد خارج المؤسسة'; end if;
   if _holder is null or not _perm_staff(_org, _holder) then raise exception 'المستلم يجب أن يكون موظفًا نشطًا في المؤسسة'; end if;
-  if not _pc_ok(_org, me, 'create', _school, _holder, null) then raise exception 'لا تملك صلاحية إنشاء عهدة لهذا المستلم أو الفرع' using errcode='42501'; end if;
+  if not _pc_ok(_org, me, 'create', _school, _holder, null) then raise exception 'لا تملك صلاحية إنشاء عهدة لهذا الم��تلم أو الفرع' using errcode='42501'; end if;
   if length(btrim(coalesce(_purpose,''))) < 3 then raise exception 'الغرض مطلوب'; end if;
   if _amount is null or _amount <= 0 or _amount <> round(_amount, 2) then raise exception 'المبلغ غير صالح (موجب وبحد أقصى منزلتين عشريتين)'; end if;
   if _due is null or _due < _pc_today() then raise exception 'موعد التسوية يجب ألا يسبق اليوم'; end if;
@@ -574,7 +574,7 @@ begin
   end if;
   if not coalesce(ok,false) then raise exception 'غير مصرح بإرفاق ملف هنا' using errcode='42501'; end if;
   select * into pol from _file_policy(sch);
-  if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسم��ح'; end if;
+  if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
   if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
   p := sch || '/pc/' || fid;
   insert into files(id, school_id, storage_path, name, mime_type, size_bytes, source_type, source_id, category, uploaded_by)

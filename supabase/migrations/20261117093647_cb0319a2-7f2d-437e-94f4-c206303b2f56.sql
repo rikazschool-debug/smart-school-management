@@ -107,7 +107,7 @@ create or replace function private.sv5_res_review(_id uuid, _rev int, _decision 
 declare r sv5_resources; begin r:=private._sv5_res_get(_id); if r.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ حدّث الصفحة'; end if;
  if r.status<>'review' then raise exception 'المورد ليس بانتظار المراجعة'; end if;
  if not private._sv5_res_lead(r) then raise exception 'ينشر المورد المالك أو مدير الفرع لموارد فرعه'; end if;
- if auth.uid() in (r.created_by,r.updated_by) then raise exception 'لا ينشر أحد مورد��ا كتبه أو عدّله'; end if;
+ if auth.uid() in (r.created_by,r.updated_by) then raise exception 'لا ينشر أحد موردًا كتبه أو عدّله'; end if;
  if _decision='return' then if length(trim(coalesce(_note,'')))<5 then raise exception 'اكتب سبب الإعادة'; end if;
   update sv5_resources set status='draft',review_note=trim(_note),rev=rev+1,updated_at=now() where id=r.id; perform private._sv5_res_log(r.id,'return',trim(_note)); return; end if;
  if _decision<>'publish' then raise exception 'قرار غير معروف'; end if;

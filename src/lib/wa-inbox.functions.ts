@@ -13,7 +13,7 @@ const MAX_UP = 5 * 1024 * 1024;
 const MAX_DOWN = 16 * 1024 * 1024;
 
 function cfg() {
-  if (!inboxPolicy(process.env).enabled) throw new Error("محادثات WATI غير مفعلة في هذه البي��ة");
+  if (!inboxPolicy(process.env).enabled) throw new Error("محادثات WATI غير مفعلة في هذه البيئة");
   const base = process.env["WATI_API_BASE_URL"],
     token = process.env["WATI_API_TOKEN"];
   if (!base || !token) throw new Error("ربط WATI غير مُعدّ");
@@ -495,7 +495,7 @@ export const waSendTemplate = createServerFn({ method: "POST" })
       const rec = ((res["recipients"] as Record<string, unknown>[] | undefined) ?? []).find((r) => r["local_message_id"] === job.key || r["target"] === job.wa_id || r["phone_number"] === job.wa_id);
       const errs = (rec?.["errors"] as string[] | undefined) ?? [];
       if (res["success"] === false) { status = "failed"; err = `WATI: ${String(res["error"] ?? "رفض الإرسال").slice(0, 200)}`; }
-      else if (!rec) { status = "unknown"; err = "لم يُرجع WATI نتيجة لهذا الرق��"; }
+      else if (!rec) { status = "unknown"; err = "لم يُرجع WATI نتيجة لهذا الرقم"; }
       else if (errs.length) { status = "failed"; err = `WATI: ${errs.join("، ").slice(0, 200)}`; }
       else status = "accepted";
     } catch (e) {
