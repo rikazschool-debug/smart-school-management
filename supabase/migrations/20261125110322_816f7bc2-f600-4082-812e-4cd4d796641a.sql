@@ -39,7 +39,7 @@ left join (values
   ('duty_setup', '["duty_posts"]', 'إعدادات الاستثناء والتوزيع الآلي'),
   ('duty_rosters', '["duty_rosters","duty_assignments"]', 'المسودات وتقرير التوزيع وأسباب الإلغاء وملاحظات التنفيذ والمناوبات السريعة'),
   ('schedule_rooms', '["schedule_rooms"]', null),
-  ('bt_classroom', '["classrooms"]', 'المنشورات والمواد والمحادثات والتفاعلات'),
+  ('bt_classroom', '["classrooms"]', 'المنشورات والمواد والمحادثات والتفاعل��ت'),
   ('student_guidance', '["guidance_programs"]', 'ملفات الطلاب الإرشادية والجلسات والإجراءات والمتابعات والفئة المستهدفة والنتائج النصية'),
   ('gifted_care', '["gifted_programs"]', 'الترشيحات والمشاركون والخطط والأعمال والملاحظات'),
   ('health', '["health_calendar","health_stats"]', 'الملفات الصحية والحالات والأدوية وتفاصيل الزيارات الفردية'),

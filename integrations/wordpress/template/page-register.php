@@ -141,7 +141,7 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' && isset( $_POST['almalki_register_no
                 $success = true;
 
             } else {
-                $error = 'حدث خطأ أثناء حفظ ال��لب. يرجى المحاولة مرة أخرى.';
+                $error = 'حدث خطأ أثناء حفظ الطلب. يرجى المحاولة مرة أخرى.';
             }
 
             } // end: duplicate-check else

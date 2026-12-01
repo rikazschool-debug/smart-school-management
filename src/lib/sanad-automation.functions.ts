@@ -4,7 +4,7 @@ import { buildAutomationDraft } from "./sanad-automation.server";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
-/** «سن��» drafts an automation rule from Arabic text, as the signed-in user (RLS client); it never saves, approves or activates. */
+/** «سند» drafts an automation rule from Arabic text, as the signed-in user (RLS client); it never saves, approves or activates. */
 export const sanadAutomationDraft = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: { orgId: string; text: string }) => {

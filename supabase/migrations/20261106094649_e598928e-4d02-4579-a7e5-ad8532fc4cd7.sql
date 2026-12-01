@@ -221,7 +221,7 @@ create or replace function public.bc_discard(_id uuid, _rev int) returns void la
 declare n bc_notices;
 begin
   select * into n from bc_notices where id=_id for update;
-  if n.id is null or n.status <> 'draft' then raise exception 'ل�� تُلغى إلا المسودة'; end if;
+  if n.id is null or n.status <> 'draft' then raise exception 'لا تُلغى إلا المسودة'; end if;
   if n.created_by <> auth.uid() and not _bc_can_all(n.target,'draft') then raise exception 'غير مصرح' using errcode='42501'; end if;
   if _rev is distinct from n.rev then raise exception 'حدّث الصفحة'; end if;
   update bc_notices set status='discarded', rev=rev+1, updated_at=now() where id=_id;

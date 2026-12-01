@@ -151,7 +151,7 @@ async function main() {
   const secret = "ملاحظة-داخلية-سرية";
   check("guardian home note refused before teacher allows it", !!(await g1.c.rpc("edu_home_note", { _id: p2, _note: "تابعنا في البيت" })).error);
   let c5 = must(await t1.c.rpc("edu_detail", { _id: p2 }), "c5") as any;
-  const upd5 = await t1.c.rpc("edu_save", { _school: S, _id: p2, _rev: c5.rev, _p: { ...c5, kind: "student_plan", actions: secret, plan: { ...c5.plan, notes: secret, strengths: secret, home_activities: "حل 3 مسائل يوميًا", share: { goals: true, home: true, dates: false, progress: true, home_notes: true } } } });
+  const upd5 = await t1.c.rpc("edu_save", { _school: S, _id: p2, _rev: c5.rev, _p: { ...c5, kind: "student_plan", actions: secret, plan: { ...c5.plan, notes: secret, strengths: secret, home_activities: "حل 3 مسائل يوم��ًا", share: { goals: true, home: true, dates: false, progress: true, home_notes: true } } } });
   check("teacher sets what the guardian sees", !upd5.error, upd5.error);
   let gv5 = must(await g1.c.rpc("edu_detail", { _id: p2 }), "gv5") as any; const gj = JSON.stringify(gv5);
   check("guardian view hides internal notes, sessions, measures and log", !gj.includes(secret) && !gj.includes("تحسن") && gv5.sessions.length === 0 && gv5.events.length === 0 && gv5.guardian_view === true, gj.slice(0, 300));

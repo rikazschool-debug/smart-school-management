@@ -124,7 +124,7 @@ try {
   const c2 = await sa.c.rpc("upsert_student_guardian", { _student: st.id, _name: "x", _phone: phone(5), _national_id: nB, _relationship: "father" });
   const c3 = await sa.c.rpc("upsert_student_guardian", { _student: st.id, _name: "x", _phone: phone(0), _national_id: nA, _relationship: "father" });
   const linksSt = ((await admin.from("student_guardians").select("guardian_id").eq("student_id", st.id)).data ?? []).map((x) => x.guardian_id);
-  check("4d ID→one guardian + mobile→another, mobile with other ID, ID with other mobile: all stopped for review, no link made", !g3.error && /تعارض/.test(c1.error?.message ?? "") && /تعارض/.test(c2.error?.message ?? "") && /تعارض/.test(c3.error?.message ?? "") && !linksSt.includes((g3.data as any[])[0].guardian_id), [c1.error?.message, c2.error?.message, c3.error?.message]);
+  check("4d ID→one guardian + mobile→another, mobile with other ID, ID with other mobile: all stopped for review, no link made", !g3.error && /تعارض/.test(c1.error?.message ?? "") && /تعارض/.test(c2.error?.message ?? "") && /تع��رض/.test(c3.error?.message ?? "") && !linksSt.includes((g3.data as any[])[0].guardian_id), [c1.error?.message, c2.error?.message, c3.error?.message]);
   const gu = await admin.auth.admin.createUser({ phone: phone(6), phone_confirm: false }); tr.addUser(gu.data.user!.id);
   await admin.rpc("_provision_link", { _kind: "guardian", _subject: gid, _uid: gu.data.user!.id, _actor: sa.id, _pending: true });
   const gEarly = await admin.rpc("is_guardian_of" as any, { _student: st.id });

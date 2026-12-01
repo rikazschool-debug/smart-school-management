@@ -199,7 +199,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
         'labels',jsonb_build_object('view','عرض الرحلات','create','إنشاء رحلة','edit','تعديل الرحلة','publish','النشر والإلغاء والإكمال','consents','متابعة موافقات أولياء الأمور وبيانات الطوارئ','attend','تسجيل الحضور','export','الطباعة والتصدير')),
       jsonb_build_object('key','evt_general','label','الفعاليات — الفعاليات العامة','parent','school_admin',
         'actions',jsonb_build_array('view','create','edit','publish','attend','export'),'scopes',jsonb_build_array('branch'),
-        'labels',jsonb_build_object('view','عرض الفعاليا��','create','إنشاء فعالية','edit','تعديل الفعالية','publish','النشر والإلغاء والإكمال','attend','تسجيل الحضور','export','الطباعة والتصدير')),
+        'labels',jsonb_build_object('view','عرض الفعاليات','create','إنشاء فعالية','edit','تعديل الفعالية','publish','النشر والإلغاء والإكمال','attend','تسجيل الحضور','export','الطباعة والتصدير')),
       jsonb_build_object('key','evt_courses','label','الفعاليات — الدورات','parent','school_admin',
         'actions',jsonb_build_array('view','create','edit','publish','link','forms','apps','review','decide','files','attend','export','settings'),'scopes',jsonb_build_array('branch'),
         'labels',jsonb_build_object('view','عرض الدورات','create','إنشاء دورة','edit','تعديل الدورة','publish','النشر وفتح التسجيل وإغلاقه والإلغاء','link','إدارة رابط التسجيل','forms','تحرير نماذج التسجيل','apps','عرض الطلبات','review','مراجعة الطلبات وطلب الاستكمال','decide','القبول والرفض وإعادة النظر','files','عرض المرفقات','attend','تسجيل الحضور','export','الطباعة والتصدير','settings','الإعدادات وتفويض الموظفين'))))

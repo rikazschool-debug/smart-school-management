@@ -5,7 +5,7 @@ create function public.perm_catalog() returns jsonb language sql stable security
   select jsonb_set(b, '{sections}', (b->'sections') || jsonb_build_array(
     jsonb_build_object('key','customer_service','label','خدمة العملاء','parent','school_admin',
       'actions',jsonb_build_array('handle'),'scopes',jsonb_build_array('branch','org'),
-      'labels',jsonb_build_object('handle','عرض التذاكر المسندة إليه والرد عليها وتحديث حالتها'))))
+      'labels',jsonb_build_object('handle','عرض التذاكر الم��ندة إليه والرد عليها وتحديث حالتها'))))
   from (select _perm_catalog_v12() b) x $$;
 grant execute on function public.perm_catalog() to authenticated;
 

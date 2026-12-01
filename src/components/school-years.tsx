@@ -152,7 +152,7 @@ export function YearAccess({ org }: { org: string }) { const t = useT();
     if (!users.length) return void toast.error(t("ws25.co.school_years.29"));
     let okAll = true;
     for (const u of users) okAll = (await run(years, u, level)) && okAll;
-    if (okAll) toast.success("��ُفظ مستوى الوصول");
+    if (okAll) toast.success("حُفظ مستوى الوصول");
   };
   const lvOf = (r: Row) => (!r["allow"] ? "closed" : r["can_edit"] ? "edit" : "view");
   return <section className="space-y-3 rounded-2xl border bg-card p-4">

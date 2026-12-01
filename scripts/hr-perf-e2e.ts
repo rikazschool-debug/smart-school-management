@@ -50,7 +50,7 @@ try {
   const evs = (await hr.c.rpc("hr_pf_evaluators", { _school: A })).data as any[];
   check("evaluator list = holders of evaluate", evs.some((x: any) => x.user_id === evu.id) && !evs.some((x: any) => x.user_id === viewer.id), evs);
   check("self-evaluation refused", has(await hr.c.rpc("hr_pf_assign", { _cycle: CY, _emp: E2, _form: F, _evaluator: emp2.id }), "نفسه"));
-  check("evaluator without perm refused", has(await hr.c.rpc("hr_pf_assign", { _cycle: CY, _emp: E, _form: F, _evaluator: viewer.id }), "صلاحية ا��تقييم"));
+  check("evaluator without perm refused", has(await hr.c.rpc("hr_pf_assign", { _cycle: CY, _emp: E, _form: F, _evaluator: viewer.id }), "صلاحية التقييم"));
   const R = (await hr.c.rpc("hr_pf_assign", { _cycle: CY, _emp: E, _form: F, _evaluator: evu.id })).data as string; check("assigned", !!R);
   check("duplicate in cycle refused", has(await hr.c.rpc("hr_pf_assign", { _cycle: CY, _emp: E, _form: F, _evaluator: evu.id }), "في هذه الدورة"));
   // form edit → new version; assigned review keeps old snapshot

@@ -292,7 +292,7 @@ begin
   select * into e from hr_employees where id=emp and org_id=_org;
   if e.id is null then raise exception 'الموظف غير موجود'; end if;
   if not _hr_mn_ok(emp,'draft') then raise exception 'غير مصرح بإعداد القرارات لهذا الموظف'; end if;
-  if e.user_id = auth.uid() then raise exception 'لا يمكنك إعداد قرار مالي لنفسك'; end if;
+  if e.user_id = auth.uid() then raise exception 'لا يمكنك إعداد قرار مال�� لنفسك'; end if;
   select * into it from hr_pay_items where id=nullif(_p->>'item_id','')::uuid and org_id=_org and is_active;
   if it.id is null then raise exception 'اختر بندًا فعالًا من بنود الاستحقاق والاستقطاع'; end if;
   am := round(nullif(_p->>'amount','')::numeric, 2);
@@ -478,7 +478,7 @@ begin
       if l->>'period' = 'monthly' then
         items := items || jsonb_build_array(jsonb_build_object('label', coalesce(nullif(l->>'label',''), case l->>'kind' when 'basic' then 'الأجر الأساسي' else 'بدل' end), 'kind','earning','amount',round((l->>'amount')::numeric,2),'source','contract'));
         if l->>'kind'='basic' and basic is null then basic := (l->>'amount')::numeric; end if;
-        if cur is null then cur := l->>'currency'; elsif cur <> l->>'currency' then blk := blk || jsonb_build_array(jsonb_build_object('code','currency','msg','عم��ات مختلفة في بنود العقد')); end if;
+        if cur is null then cur := l->>'currency'; elsif cur <> l->>'currency' then blk := blk || jsonb_build_array(jsonb_build_object('code','currency','msg','عملات مختلفة في بنود العقد')); end if;
       else
         notes := notes || jsonb_build_array('بند «' || coalesce(l->>'label','') || '» ' || case l->>'period' when 'annual' then 'سنوي' else 'لمرة واحدة' end || ' لا يدخل المس��ر آليًا؛ يُضاف بقرار عند استحقاقه');
       end if;

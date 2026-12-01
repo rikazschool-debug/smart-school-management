@@ -55,7 +55,7 @@ begin
     begin perform x::cidr; exception when others then raise exception 'عنوان IP غير صالح: %', x; end;
   end loop;
   st := coalesce(_api_tstz(_p->>'starts_at'), now()); ex := _api_tstz(nullif(_p->>'expires_at', ''));
-  if ex is not null and ex <= st then raise exception 'تاريخ الانتهاء يجب أن ي��ون بعد البداية'; end if;
+  if ex is not null and ex <= st then raise exception 'تاريخ الانتهاء يجب أن يكون بعد البداية'; end if;
   if coalesce(_p->>'direction', 'out') not in ('out', 'in', 'both') or coalesce(_p->>'master', 'rikaz') not in ('rikaz', 'external') or coalesce(_p->>'on_conflict', 'reject') not in ('reject', 'overwrite') then raise exception 'إعداد غير صالح'; end if;
   return jsonb_build_object('name', btrim(coalesce(_p->>'name', '')), 'system_name', btrim(coalesce(_p->>'system_name', '')), 'description', coalesce(_p->>'description', ''),
     'scope_type', styp, 'all_schools', alls,

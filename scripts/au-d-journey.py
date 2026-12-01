@@ -33,7 +33,7 @@ async def main():
         check("designer shows the new steps on the canvas", "طلب صيانة" in t2 and "انتظار حتى شرط" in t2 and "تقرير" in t2, t2[:500])
         await p2.get_by_text("فحص طفايات الحريق").first.click(); await p2.wait_for_timeout(1500)
         t3 = await p2.locator("main").inner_text()
-        check("maintenance step properties open (category, priority, assignment)", "��لتصنيف" in t3 and "الأولوية" in t3 and "الإسناد إلى" in t3, t3[-600:])
+        check("maintenance step properties open (category, priority, assignment)", "التصنيف" in t3 and "الأولوية" in t3 and "الإسناد إلى" in t3, t3[-600:])
         await p2.screenshot(path=f"{D}/4_mt_props.png")
         check("no page errors", not errs, errs[:3])
         await b.close()

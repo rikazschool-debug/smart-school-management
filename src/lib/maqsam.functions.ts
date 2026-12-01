@@ -42,7 +42,7 @@ export async function runSync(orgId: string, force: boolean) {
       const calls = currentMaqsamCalls(batch, cutoff); heldHistorical += batch.length - calls.length;
       if (calls.length) {
         const r = await supabaseAdmin.rpc("_mq_ingest" as never, { _org: orgId, _calls: calls, _agents: page === 1 ? agents : [] } as never);
-        if (r.error) throw new Error("تعذّر حف�� المكالمات");
+        if (r.error) throw new Error("تعذّر حفظ المكالمات");
         total += calls.length;
       } else if (page === 1) {
         await supabaseAdmin.rpc("_mq_ingest" as never, { _org: orgId, _calls: [], _agents: agents } as never);
