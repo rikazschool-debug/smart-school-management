@@ -122,7 +122,7 @@ try {
   const money = (await admin.from("hr_decisions").select("id").eq("org_id", org)).data!; check("no payroll decision created", money.length === 0);
   const ev = (await admin.from("hr_events").select("entity, action").eq("org_id", org)).data!.map((x: any) => x.entity + ":" + x.action);
   check("actions logged", ["hs_stay:assign", "hs_stay:move", "hs_stay:vacate", "in_member:add", "in_member:end", "in_policy:renew"].every((a) => ev.includes(a)), ev);
-  await owner.c.rpc("hr_ext_set", { _org: org, _ext: "housing", _on: false, _reason: "إيقاف تجربة" });
+  await owner.c.rpc("hr_ext_set", { _org: org, _ext: "housing", _on: false, _reason: "إيقا�� تجربة" });
   check("switching off hides housing", has(await hs.c.rpc("hr_hs_list", { _org: org }), "غير مصرح"));
 } catch (e) { bad++; console.log("FAIL crash", e); }
 finally { for (const o of orgs) await tr.purgeOrg(o).catch((e: unknown) => console.log("cleanup", e)); for (const u of tr.users) await admin.auth.admin.deleteUser(u); }

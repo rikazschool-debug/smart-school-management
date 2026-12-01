@@ -148,7 +148,7 @@ begin
   if v is not null then
     select * into pr from pc_requests where id=v;
     if pr.id is null or pr.org_id <> e.org_id or pr.kind <> 'purchase' or pr.status <> 'approved' or (pr.custody_id is not null and pr.custody_id is distinct from e.custody_id) then
-      raise exception 'طلب الشراء المسبق غي�� صالح أو غير معتمد'; end if;
+      raise exception 'طلب الشراء المسبق غير صالح أو غير معتمد'; end if;
   end if;
   update pc_expenses set custom=_pc_check_answers(flds, coalesce(_d->'custom','{}'), false, _eid), purchase_request_id=v where id=_eid;
 end $$;
@@ -449,7 +449,7 @@ begin
     if nxt = 'approved' and r.kind = 'topup' then
       perform _pc_notify_can(r.org_id, r.school_id, 'disburse', array[holder], 'تعزيز معتمد بانتظار الصرف', r.ref || ' — ' || r.amount || ' ريال', 'pc-q-dis:' || _id);
     elsif nxt = 'approved' and r.kind = 'transfer' then
-      perform _pc_notify(r.to_holder, r.school_id, 'عهدة منقولة إليك بانتظار تسلّمك', r.ref || ' — من ' || _pc_name(holder), 'pc-q-tr:' || _id);
+      perform _pc_notify(r.to_holder, r.school_id, 'عهدة منقولة إليك بانتظ��ر تسلّمك', r.ref || ' — من ' || _pc_name(holder), 'pc-q-tr:' || _id);
     end if;
   end if;
 end $$;

@@ -40,7 +40,7 @@ BEGIN
  SELECT pg_get_functiondef('private.edu_save(uuid,uuid,integer,jsonb)'::regprocedure) INTO d;
  IF position(' PERFORM private.edu_plan_check(_p);' in d)=0 THEN RAISE EXCEPTION 'edu_save pattern'; END IF;
  d:=replace(d,' PERFORM private.edu_plan_check(_p);',$x$ PERFORM private.edu_plan_check(_p);
- IF k='teacher_plan' AND nullif(_p->'plan'->>'visit_id','') IS NOT NULL AND NOT private._edu_visit_ok((_p->'plan'->>'visit_id')::uuid, te) THEN RAISE EXCEPTION 'الزيارة المرتبطة ليست لهذا الم��لم أو ليست ضمن صلاحيتك'; END IF;$x$);
+ IF k='teacher_plan' AND nullif(_p->'plan'->>'visit_id','') IS NOT NULL AND NOT private._edu_visit_ok((_p->'plan'->>'visit_id')::uuid, te) THEN RAISE EXCEPTION 'الزيارة المرتبطة ليست لهذا المعلم أو ليست ضمن صلاحيتك'; END IF;$x$);
  EXECUTE d;
  SELECT pg_get_functiondef('private.edu_detail(uuid)'::regprocedure) INTO d;
  IF position($x$ 'acks',coalesce($x$ in d)=0 THEN RAISE EXCEPTION 'detail pattern'; END IF;

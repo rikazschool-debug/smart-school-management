@@ -1625,7 +1625,7 @@ export const ar: Record<string, string> = {
   "ws25.gift.students.14": "المجالات المقرّة",
   "ws25.gift.students.15": "آخر متابعة",
   "ws25.gift.students.16": "، ",
-  "ws25.gift.students.17": "هذا الملف غير ��تاح لحسابك.",
+  "ws25.gift.students.17": "هذا الملف غير متاح لحسابك.",
   "ws25.gift.students.18": "حُفظت نتيجة المقياس",
   "ws25.gift.students.19": "ملف الطالب",
   "ws25.gift.students.20": "ملف",

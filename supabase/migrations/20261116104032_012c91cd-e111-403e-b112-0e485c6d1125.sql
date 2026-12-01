@@ -77,7 +77,7 @@ BEGIN
   IF NOT _edu_manage(r) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
  END IF;
  IF k IN ('case','referral','talent','student_plan') THEN
-  IF st IS NULL OR te IS NOT NULL OR NOT EXISTS(SELECT 1 FROM students WHERE id=st AND school_id=_school) THEN RAISE EXCEPTION 'اختر طالبًا من الفرع'; END IF;
+  IF st IS NULL OR te IS NOT NULL OR NOT EXISTS(SELECT 1 FROM students WHERE id=st AND school_id=_school) THEN RAISE EXCEPTION 'اختر طالبًا من الف��ع'; END IF;
  ELSE
   IF te IS NULL OR st IS NOT NULL OR NOT EXISTS(SELECT 1 FROM teachers WHERE id=te AND school_id=_school) THEN RAISE EXCEPTION 'اختر معلمًا من الفرع'; END IF;
  END IF;

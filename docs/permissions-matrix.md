@@ -117,7 +117,7 @@ Since the homework/tests simplification, term gradebooks are a read-only adminis
 | Capability | Principal / Vice | Dept head | Teacher | Supervisor | Org owner | Student / Guardian | Platform admin, counselor, nurse, security |
 |---|---|---|---|---|---|---|---|
 | Assessment plans & grading periods | create/approve/version/lock | read | read | read | read | — | — |
-| Enter / import / link homework marks, family note | — | �� | own live-assignment courses, open period, reopen or live exception only | — | — | — | — |
+| Enter / import / link homework marks, family note | — | — | own live-assignment courses, open period, reopen or live exception only | — | — | — | — |
 | Deadline exception (course or one student, reason, expiry ≤30 days, revoke) | yes (not on a locked period) | — | — | — | — | — | — |
 | Review (accept / return with reason) | only if the subject's department has no active head (flagged) | own department only | — | — | — | — | — |
 | Approve (bound to the reviewed version, blocked on homework source drift) + lock, publish preview/publish (incomplete needs confirmation, repeat = no-op), reopen one gradebook (reason) | yes | — | — | — | — | — | — |
@@ -438,7 +438,7 @@ Pending-branch applications: owner or settings at org scope only. Platform can p
 | Capability | Guardian | Student | Owner | Principal / staff |
 |---|---|---|---|---|
 | List own linked children (all schools) | yes (unverified link: name hidden) | — | — | — |
-| Child overview (timetable, classroom, homework, visits) | verified + can_follow only | own record only (no visits) | ��� | — |
+| Child overview (timetable, classroom, homework, visits) | verified + can_follow only | own record only (no visits) | — | — |
 | Child financial data | read (own verified children) | never | — | — |
 | Branch bank accounts / payment links | read via child's school | never | edit (logged) | no |
 
@@ -725,7 +725,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 | معاينة القوالب والمقارنة والطباعة الفارغة | نعم | نعم | نعم | — |
 | اعتماد قالب للمؤسسة / مسودة من قالب أحدث | نعم | لا | لا | لا |
 | تحرير مسودة مشتركة | نعم | لا | لا | لا |
-| اقتراح تخصيص لفرعه (مسودة) | نعم | نعم | لا | لا |
+| اقتراح تخصيص لفرعه (مسودة) | نع�� | نعم | لا | لا |
 | اعتماد ونشر إصدار | نعم، ليس من أعدّه | لا | لا | لا |
 | «استخدام النموذج» | لنسخة معتمدة فقط وحسب دور الإنشاء | = | = بإسناد ساري | = |
 | قراءة البنود الداخلية في السجل | المعد/المتابع/المعتمد | نعم | المعد | لا (تُحذف في الخادم) |
@@ -835,7 +835,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 |---|---|---|---|
 | الاجتماعات والقرارات / التعاميم / حركة البوابة | مدير النظام دائمًا؛ غيره بمنح صريح من مدير النظام فقط | استخدام بيانات القسم كمصدر في قواعد الأتمتة (قراءة) | تنظيم الاجتماعات، نشر التعاميم، تشغيل البوابة |
 
-- مسؤوليات المدرسة (محاسب/صيانة/نقل/موارد بشرية/وثائق) ومسؤول الوثيقة والمركبة: يحددها مدير النظام فقط، لموظف نشط في المدرسة نفسها، مع سجل. قوائم مستلمي الأتمتة: مدير النظام أو مفوَّض حي بصلاحية au_manage، أسماء ومسميات فقط.
+- مسؤوليات المدرسة (محاسب/صيانة/نقل/موارد بشرية/وثائق) ومسؤول الوثيقة والمركبة: يحددها مد��ر النظام فقط، لموظف نشط في المدرسة نفسها، مع سجل. قوائم مستلمي الأتمتة: مدير النظام أو مفوَّض حي بصلاحية au_manage، أسماء ومسميات فقط.
 
 ### تقارير الأتمتة (au_reports، المرحلة D)
 | الإجراء | من |
@@ -880,7 +880,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 |---|---|
 | تنظيف مجموعات اختبار السحابة | سبعة مصادر ثابتة البصمة تخص السحابة فقط، خارج ترحيلات VPS؛ لا تنفيذ حذف في QA، ولا اختراع سجل سحابي مفقود |
 | اختيار سنة المقرر متعدد الشعب | خيارات المدرسة المقروءة بالصلاحيات الحالية فقط؛ لا اعتماد تلقائي لسنة قيد التجهيز، ولا تغيير لعام المدرسة الحالي |
-| هوية HR في my_profile | هوية صاحب الجلسة نفسه من الملف النشط عند غياب هويته السابقة؛ لا تعديل بيانات، ولا تنفيذ للزائر؛ الترحيلة البديلة لا تُطبق ��رتين |
+| هوية HR في my_profile | هوية صاحب الجلسة نفسه من الملف النشط عند غياب هويته السابقة؛ لا تعديل بيانات، ولا تنفيذ للزائر؛ الترحيلة البديلة لا تُطبق مرتين |
 
 ### موجز 579 — اختبار فقط
 - النقل يتطلب can_place_students في المدرستين وكتابة العامين؛ لا ينشئ حسابًا أو رابط أسرة جديدًا.

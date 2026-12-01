@@ -95,7 +95,7 @@ async def main():
         await open_import(o, "employees-row4.xlsx")
         await o.get_by_label("مدرسة الصف 18").select_option(label=SCH[2]) if await o.get_by_label("مدرسة الصف 18").count() else None
         t = await o.locator("body").inner_text()
-        check("15 re-upload: all 14 already exist, nothing to add", "موجود مسبقًا: 14" in t and await o.get_by_role("button", name="إضافة 0 مو��فًا").is_disabled(), t[-600:])
+        check("15 re-upload: all 14 already exist, nothing to add", "موجود مسبقًا: 14" in t and await o.get_by_role("button", name="إضافة 0 موظفًا").is_disabled(), t[-600:])
         # completion on a version with headers on row 1
         db(f"await a.from('hr_employee_profile').update({{religion:null, team:null}}).eq('employee_id','{E['01003']['id']}'); console.log('null')")
         await open_import(o, "employees-row1.xlsx")

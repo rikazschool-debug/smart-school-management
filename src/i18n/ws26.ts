@@ -1102,7 +1102,7 @@ const ar: Dict = {
   "ws26.homework_exam_create.1084": "الدرجات والإعدادات",
   "ws26.homework_exam_create.1085": "المعاينة والاعتماد",
   "ws26.homework_exam_create.1086": "هذا الاختبار ليس مسودة قابلة للتعديل",
-  "ws26.homework_exam_create.1087": "أدخل اسم ا��اخ��بار",
+  "ws26.homework_exam_create.1087": "أدخل اسم الاختبار",
   "ws26.homework_exam_create.1088": "اختر المقرر والشعبة",
   "ws26.homework_exam_create.1089": "حدد نهاية الاختبار",
   "ws26.homework_exam_create.1090": "النهاية يجب أن تكون بعد بداية الاختبار",

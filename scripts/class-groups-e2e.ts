@@ -150,7 +150,7 @@ async function main() {
     const s4 = await ins("students", { full_name: "ابن رابع" }); await ins("enrollments", { student_id: s4.id, section_id: A.id, year_id: year.id });
     await ins("student_guardians", { student_id: s4.id, guardian_id: G2.id, ...v });
     // archived subject group with old members (st left section A, t1 still teaches A)
-    const old = (await admin.from("conversations").insert({ org_id: org, school_id: S, kind: "group", group_type: "custom", title: "علوم — أول مت��سط — شعبة أ", course_id: cA1.id, section_id: A.id, year_id: year.id, membership_mode: "manual", dedupe_key: "course:" + cA1.id, created_by: owner.id }).select().single()).data!;
+    const old = (await admin.from("conversations").insert({ org_id: org, school_id: S, kind: "group", group_type: "custom", title: "علوم — أول متوسط — شعبة أ", course_id: cA1.id, section_id: A.id, year_id: year.id, membership_mode: "manual", dedupe_key: "course:" + cA1.id, created_by: owner.id }).select().single()).data!;
     await admin.from("conversation_members").insert([{ conversation_id: old.id, user_id: t1.id, role: "moderator", source: "manual" }, { conversation_id: old.id, user_id: st.id, role: "member", source: "manual" }]);
     await admin.from("conversations").update({ group_type: "course", status: "archived" }).eq("id", old.id);
     const fs = await import("fs"); { fs.mkdirSync("/tmp/browser/cg", { recursive: true }); fs.writeFileSync("/tmp/browser/cg/fixture.json", JSON.stringify({ pw, school: S, gA, gB, principal: pr2.email, oldPrincipal: pr.email, teacher: t2.email, teacher1: t1.email, guardian1: g1.email, old: old.id, guardian: g2.email, student: st.email, staff: staff.email })); }

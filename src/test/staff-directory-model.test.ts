@@ -11,7 +11,7 @@ it("counts each employee once, with support staff and unmatched categories in أ
     { ...sample, kind: "متعاون" },
   ]);
   expect(counts).toEqual({ "إجمالي الكادر": 5, "تعليمي": 1, "إداري": 1, "أخرى": 3 });
-  expect(counts["تعليمي"] + counts["إداري"] + counts["أخرى"]).toBe(counts["إجمالي الكادر"]);
+  expect(counts["تعليمي"] + counts["إداري"] + counts["أخرى"]).toBe(counts["إجمالي ا��كادر"]);
 });
 
 it.each([
