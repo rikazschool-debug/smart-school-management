@@ -255,7 +255,7 @@ create or replace function public.gb_set_period_status(_id uuid, _status text, _
 declare p grade_periods;
 begin
   select * into p from grade_periods where id=_id; if not public._gb_admin(p.school_id) then raise exception 'غير مسموح'; end if;
-  if _status not in ('open','closed','locked') then raise exception 'حالة غير صالحة'; end if;
+  if _status not in ('open','closed','locked') then raise exception 'حالة غي�� صالحة'; end if;
   if p.status='locked' and _status <> 'locked' and coalesce(trim(_reason),'')='' then raise exception 'إعادة فتح فترة مقفلة تتطلب سببًا'; end if;
   update grade_periods set status=_status, status_reason=nullif(trim(_reason),''), updated_at=now() where id=_id;
 end $$;

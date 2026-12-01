@@ -306,7 +306,7 @@ declare o sv4_outcomes; g sv4_programs; mgr boolean; imp text:=coalesce(_p->>'im
  if o.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ أعد التحميل'; end if; if o.state='verified' then raise exception 'تم التحقق من هذه المتابعة'; end if;
  if o.kind='application' then if o.user_id<>auth.uid() or length(trim(coalesce(_p->>'evidence','')))<3 then raise exception 'يقدم المشارك شاهد التطبيق بنفسه'; end if;
   update sv4_outcomes set evidence=trim(_p->>'evidence'),note=nullif(trim(_p->>'note'),''),state='submitted',submitted_at=now(),rev=rev+1 where id=_id;
- elsif o.kind='learning' then if not mgr or o.user_id=auth.uid() or length(trim(coalesce(_p->>'post','')))<1 then raise exception 'تسجيل نتيجة أداة التعلم لإدارة البرنامج'; end if;
+ elsif o.kind='learning' then if not mgr or o.user_id=auth.uid() or length(trim(coalesce(_p->>'post','')))<1 then raise exception 'تسجيل نت��جة أداة التعلم لإدارة البرنامج'; end if;
   update sv4_outcomes set pre=nullif(trim(_p->>'pre'),''),post=trim(_p->>'post'),note=nullif(trim(_p->>'note'),''),state='submitted',submitted_at=now(),rev=rev+1 where id=_id;
  else if not mgr or o.user_id=auth.uid() or imp not in ('not_measured','not_met','partial','met') or (imp<>'not_measured' and length(trim(coalesce(_p->>'evidence','')))<3) then raise exception 'إثبات الأثر يحتاج دليلًا ويسجله المخوّل'; end if;
   update sv4_outcomes set impact=imp,evidence=nullif(trim(_p->>'evidence'),''),note=nullif(trim(_p->>'note'),''),state='submitted',submitted_at=now(),rev=rev+1 where id=_id; end if;

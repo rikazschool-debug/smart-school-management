@@ -194,7 +194,7 @@ async function main() {
   check("principal submits own program", !(await pr.c.rpc("sv_rec_act", { _id: prog, _rev: gp.rev, _action: "submit", _text: null })).error);
   const selfAp = await pr.c.rpc("sv_rec_act", { _id: prog, _rev: gp.rev + 1, _action: "approve", _text: null }); check("principal cannot approve own program", err(selfAp, /لا يعتمد/), selfAp.error);
   const dlgNo = await dlg.c.rpc("sv_rec_act", { _id: prog, _rev: gp.rev + 1, _action: "approve", _text: null }); check("vice without delegation cannot approve", err(dlgNo), dlgNo.error);
-  const expired = must(await owner.c.rpc("sv_deleg_save", { _p: { org_id: org, school_id: A, delegate_id: dlg.id, kind: "approve", form_key: "program", record_id: prog, starts_at: iso(-10), ends_at: iso(3), reason: "بديل مؤ��ت" } }), "dexp") as string;
+  const expired = must(await owner.c.rpc("sv_deleg_save", { _p: { org_id: org, school_id: A, delegate_id: dlg.id, kind: "approve", form_key: "program", record_id: prog, starts_at: iso(-10), ends_at: iso(3), reason: "بديل مؤقت" } }), "dexp") as string;
   await sleep(4000);
   const expAp = await dlg.c.rpc("sv_rec_act", { _id: prog, _rev: gp.rev + 1, _action: "approve", _text: null }); check("expired delegation refused", err(expAp), expAp.error);
   const wrongForm = await owner.c.rpc("sv_deleg_save", { _p: { org_id: org, school_id: A, delegate_id: dlg.id, kind: "approve", form_key: "minutes", starts_at: iso(-10), ends_at: iso(3600), reason: "نطاق آخر" } });

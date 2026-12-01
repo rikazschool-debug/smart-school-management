@@ -323,7 +323,7 @@ declare m adm_meetings; did uuid; tid uuid; mid uuid; due date; who uuid; body t
   insert into adm_decisions(id, school_id, meeting_id, minutes_id, body, assignee, due_date, priority, task_id, client_id)
     values (did, m.school_id, _meeting, mid, body, who, due, coalesce(_d->>'priority','normal'), tid, _client);
   perform _adm_log(m.school_id, 'meeting', _meeting, 'decision_added', jsonb_build_object('note', left(body, 200) || ' — ' || _adm_name(who)));
-  perform _adm_log(ex, 'task', tid, 'created', jsonb_build_object('note', 'من قرار اجتماع'));
+  perform _adm_log(ex, 'task', tid, 'created', jsonb_build_object('note', 'من ق��ار اجتماع'));
   perform _notify(who, ex, 'admin', 'قرار مسند إليك', left(body, 120) || ' — الموعد ' || due, '/app/admin/tasks/' || tid, 'adm:dec:' || did);
   return did;
 end $$;

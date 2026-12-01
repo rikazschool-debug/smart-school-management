@@ -134,7 +134,7 @@ begin
      perform _mt_note(r, u, 'أُسند إليك طلب صيانة', 'assign:'||u);
    else
      update mt_requests set status='awaiting_assign' where id=rid returning * into r;
-     perform _mt_notify_follow(r, 'طلب جدي�� بانتظار الإسناد', 'new');
+     perform _mt_notify_follow(r, 'طلب جديد بانتظار الإسناد', 'new');
    end if;
  end if;
  perform _au_out_put(o.id, ru.id, k, 'mt_request', rid, '{}');

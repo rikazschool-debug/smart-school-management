@@ -26,7 +26,7 @@ async def main():
         await sign_in(q, B, F["outsider"], F["pw"], f"/app/automation?tab=designer&rule={F['rule']}")
         await expect(q.get_by_role("button", name="تحقق ومحاكاة").or_(q.get_by_text("ليست لديك صلاحية لهذه الصفحة في السياق الحالي.")).or_(q.get_by_role("alert")).first).to_be_visible(timeout=30_000)
         await expect(q.get_by_text("صيانة قبل تجديد الشهادات")).to_have_count(0)
-        await expect(q.get_by_text("ليست لديك صلاحية لهذا الإجراء.").or_(q.get_by_text("ليست لديك صلاحية له��ه الصفحة في السياق الحالي.")).first).to_be_visible(timeout=15_000)
+        await expect(q.get_by_text("ليست لديك صلاحية لهذا الإجراء.").or_(q.get_by_text("ليست لديك صلاحية لهذه الصفحة في السياق الحالي.")).first).to_be_visible(timeout=15_000)
         check("another group's manager cannot open the first group's rule by link", True); await q.screenshot(path=f"{D}/3-outsider-rule.png")
         await q.goto(f"{B}/app/auto-reports/{F['report']}")
         await expect(q.get_by_role("link", name="الشاشة الرئيسية").or_(q.get_by_role("button", name="الشاشة الرئيسية")).first).to_be_visible(timeout=30_000)

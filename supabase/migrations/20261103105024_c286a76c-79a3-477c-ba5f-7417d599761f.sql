@@ -345,7 +345,7 @@ begin
     if exists(select 1 from pc_requests x where x.custody_id=c.id and x.kind='settlement' and x.status in ('draft','submitted','approved') and x.id is distinct from _id) then raise exception 'يوجد طلب تسوية مفتوح لهذه العهدة'; end if;
     v_amount := null;
   elsif k = 'purchase' then
-    if v_amount is null or v_amount <= 0 or v_amount <> round(v_amount,2) then raise exception 'المبلغ ��لتقديري غير صالح'; end if;
+    if v_amount is null or v_amount <= 0 or v_amount <> round(v_amount,2) then raise exception 'المبلغ التقديري غير صالح'; end if;
     if v_custody is not null and c.status not in ('approved','disbursed','settling') then raise exception 'العهدة غير مفتوحة'; end if;
   elsif k = 'adjust' then
     if c.status not in ('disbursed','settling') then raise exception 'المعالجة لعهدة مصروفة فقط'; end if;

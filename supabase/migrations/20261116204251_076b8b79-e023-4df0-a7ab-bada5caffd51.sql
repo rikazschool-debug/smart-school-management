@@ -203,7 +203,7 @@ begin
     if coalesce(f->>'key','')='' or coalesce(f->>'label','')='' then raise exception 'كل حقل يحتاج مفتاحًا وتسمية'; end if;
     if f->>'key' = any(keys) then raise exception 'مفتاح حقل مكرر: %', f->>'key'; end if; keys := keys || (f->>'key');
     if f->>'type' not in ('text','textarea','date','datetime','number','select','goals','actions','recs','list','indicators') then raise exception 'نوع حقل غير معروف: %', f->>'type'; end if;
-    if f ? 'weight' or f->>'type'='score' then raise exception 'لا أ��زان ولا درجات إجمالية في النماذج'; end if;
+    if f ? 'weight' or f->>'type'='score' then raise exception 'لا أوزان ولا درجات إجمالية في النماذج'; end if;
   end loop; end $$;
 
 create or replace function private._sv_form_for(_org uuid, _school uuid, _key text) returns public.sv_forms language sql stable security definer set search_path=public as $$
@@ -494,7 +494,7 @@ create or replace function public.sv_rec_act(_id uuid, _rev int, _action text, _
 declare r sv_records; miss text[]; u record; _none boolean;
 begin
   select * into r from sv_records where id=_id for update; if not found then raise exception 'السجل غير موجود'; end if;
-  if r.rev<>_rev then raise exception 'تغيّر هذا السجل من مستخدم آخر؛ أعد تحميله'; end if;
+  if r.rev<>_rev then raise exception 'تغيّر هذا السجل م�� مستخدم آخر؛ أعد تحميله'; end if;
   _none := coalesce(r.form_snapshot->'spec'->>'approve','principal')='none';
   if _action='submit' then
     if not private._sv_can_work(r) then raise exception 'لا تملك صلاحية إرسال هذا السجل'; end if;

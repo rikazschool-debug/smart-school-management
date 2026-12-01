@@ -17,7 +17,7 @@ it("opens private plain text after access-checked fetch and downloads real blob"
  fireEvent.click(screen.getByRole("button",{name:"تنزيل"}));expect(mocks.download).toHaveBeenCalledWith("synthetic");expect(click).toHaveBeenCalledOnce();expect(create).toHaveBeenCalledWith(blob);
 });
 it("access denial exposes neither download nor file content",async()=>{
- mocks.download.mockResolvedValue({data:null,error:Error("Access denied")});render(<MaterialFileViewer file={{id:"denied",name:"private.txt",mime_type:"text/plain",storage_path:"foreign"}}/>,{wrapper});fireEvent.click(screen.getByRole("button",{name:"private.txt"}));await screen.findByText("Access denied");expect(screen.queryByRole("button",{name:"��نزيل"})).toBeNull();
+ mocks.download.mockResolvedValue({data:null,error:Error("Access denied")});render(<MaterialFileViewer file={{id:"denied",name:"private.txt",mime_type:"text/plain",storage_path:"foreign"}}/>,{wrapper});fireEvent.click(screen.getByRole("button",{name:"private.txt"}));await screen.findByText("Access denied");expect(screen.queryByRole("button",{name:"تنزيل"})).toBeNull();
 });
 it("editing section derives its stage and never persists transient selector",async()=>{
  const save=vi.fn();render(<RecordForm schoolId="school" initial={{grades:{stage_id:"stage"},grade_id:"grade",available:true}} fields={[{key:"_stage",label:"Stage",type:"select",transient:true,initialPath:["grades","stage_id"],options:[{value:"stage",label:"Stage"}]},{key:"grade_id",label:"Grade"},{key:"available",label:"Available",type:"checkbox"}]} submitting={false} onSubmit={save}/>,{wrapper});
