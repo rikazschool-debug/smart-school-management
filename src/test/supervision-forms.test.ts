@@ -33,7 +33,7 @@ describe("supervision forms library", () => {
   });
   it("teacher copy drops internal fields, in print too", () => {
     expect(printable(obs, true).sections.map((s) => s.title)).toEqual(["الممارسات"]);
-    const html = formPrintHtml(obs, { sup_notes: "سري جدًا" }, { title: "ز", version: 2, branch: "ف", recordId: "12345678-aaaa-bbbb-cccc-000000000000", teacherCopy: true, source: "داخلي" });
+    const html = formPrintHtml(obs, { sup_notes: "سري جدًا" }, { title: "ز", version: 2, branch: "ف", recordId: "12345678-aaaa-bbbb-cccc-000000000000", teacherCopy: true, source: "د��خلي" });
     expect(html).not.toContain("سري جدًا"); expect(html).toContain("SV-12345678");
     expect(recordNo("abcdef12-0000-0000-0000-000000000000")).toBe("SV-ABCDEF12");
   });

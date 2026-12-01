@@ -189,7 +189,7 @@ begin
       select * into v from hr_contract_versions where contract_id=c.id and status in ('accepted','superseded') and effective_from <= me order by version desc limit 1;
     else v := null; end if;
     if c.id is null or v.id is null then
-      insert into hr_pay_lines(run_id,org_id,employee_id,status,exclude_reason,exception) values(_run,r.org_id,e.id,'excluded','لا يوجد عقد ساري مقبول في هذا الشهر',
+      insert into hr_pay_lines(run_id,org_id,employee_id,status,exclude_reason,exception) values(_run,r.org_id,e.id,'excluded','لا يوجد عقد ساري مقبول في ه��ا الشهر',
         jsonb_build_object('kind','no_contract','reason','لا يوجد عقد ساري مقبول','effect','لا يُحتسب له مستحق في هذا المسير حتى يُعتمد عقده'));
       n_exc := n_exc + 1; continue;
     end if;

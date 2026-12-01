@@ -211,7 +211,7 @@ begin
   if r.status='pending_manager' then
     select user_id into mu from hr_employees where id=r.manager_emp;
     perform _notify(mu, _hr_emp_school(r.employee_id), 'hr', 'طلب إجازة من فريقك بانتظار قرارك', (select full_name from hr_employees where id=r.employee_id), '/app/team-leave?r=' || r.id, _key);
-  elsif r.status='pending_hr' then perform _hr_lv_notify_hr(r, 'طلب إجازة بانتظار اعتماد الموارد البشرية', _key);
+  elsif r.status='pending_hr' then perform _hr_lv_notify_hr(r, 'طلب إجازة بانتظار اع��ماد الموارد البشرية', _key);
   end if;
 end $$;
 
@@ -393,7 +393,7 @@ end $$;
 create or replace function public.hr_leave_balances(_org uuid, _f jsonb default '{}'::jsonb) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare y int := coalesce(nullif(_f->>'year','')::int, extract(year from _hr_today())::int); q text := nullif(btrim(coalesce(_f->>'q','')),'');
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الد��ول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
   return coalesce((select jsonb_agg(z order by z->>'employee', z->>'type') from (
     select jsonb_build_object('employee_id',e.id,'employee',e.full_name,'employee_no',e.employee_no,'school',(select name from schools where id=_hr_emp_school(e.id)),
@@ -567,7 +567,7 @@ begin
   if r.status in ('pending_manager','pending_hr','returned') then
     if not self then raise exception 'يلغي الموظف طلبه المعلق أو يرفضه المعتمد'; end if;
   elsif r.status = 'approved' then
-    if self and r.start_date <= _hr_today() then raise exception 'بدأت الإجازة؛ اطلب تعديلها أو تواصل مع الموارد البشرية لتسجيل العودة'; end if;
+    if self and r.start_date <= _hr_today() then raise exception 'بدأت الإجازة؛ اطلب تعديلها أو تواصل مع الموارد البشرية لتسج��ل العودة'; end if;
   else raise exception 'لا يمكن الإلغاء في الحالة الحالية'; end if;
   if r.status='approved' then
     perform _hr_lv_settle(r, 0, 'cancel:' || r.id, 'إلغاء إجازة معتمدة');

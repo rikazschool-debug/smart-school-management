@@ -45,7 +45,7 @@ async def main():
         b2 = await a.locator("main").inner_text()
         check("10 removed follower is refused on reload (same session)", "رد علني من المالك" not in b2, b2[:200])
         await a.goto(B + "/app/support?tab=following"); await a.wait_for_timeout(3500)
-        check("11 ticket gone from «أتابعها»", await a.get_by_text(X["title"]).count() == 0)
+        check("11 ticket gone from «أتابع��ا»", await a.get_by_text(X["title"]).count() == 0)
         check("12 no page errors", not o.errs and not a.errs and not p.errs, o.errs[:2] + a.errs[:2] + p.errs[:2])
         await br.close()
     print(f"\n{ok}/{ok + bad}")

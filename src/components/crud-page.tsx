@@ -404,7 +404,7 @@ export function CrudTable({
           {toolbar}
           {exportable && (<>
             <Button variant="outline" size="sm" disabled={exporting || !count} onClick={() => doExport("xlsx")}><FileSpreadsheet className="size-4" /> {tl("تنزيل Excel")}</Button>
-            <Button variant="outline" size="sm" disabled={exporting || !count} onClick={() => doExport("pdf")}><FileDown className="size-4" /> {exporting ? tl("جارٍ التجهيز…") : tl("تنزيل PDF")}</Button>
+            <Button variant="outline" size="sm" disabled={exporting || !count} onClick={() => doExport("pdf")}><FileDown className="size-4" /> {exporting ? tl("جارٍ التجهيز��") : tl("تنزيل PDF")}</Button>
             <Button variant="ghost" size="sm" disabled={exporting || !count} onClick={() => doExport("print")} title={tl("يفتح نافذة الطباعة في المتصفح")}><Printer className="size-4" /> {tl("طباعة")}</Button>
           </>)}
           {canWrite && canCreate && <Button size="sm" onClick={() => setEditing({ ...(defaults ?? {}) })}><Plus className="size-4" /> {tl("إضافة")}</Button>}
@@ -552,7 +552,7 @@ export function CrudTable({
     return (<>
       {extraActions?.(r)}
       {canWrite && <Button variant="ghost" size="icon" aria-label={tl("تعديل")} onClick={() => setEditing(r)}><Pencil className="size-4" /></Button>}
-      {canDelete && <Button variant="ghost" size="icon" aria-label={tl("حذف")} onClick={async () => { if (await ask("تأكيد الحذف؟ لن يُحذف السجل إن كان مرتبطًا بسجلات أخرى.", { destructive: true, ok: tl("ح��ف") })) del.mutate(r["id"]); }}><Trash2 className="size-4 text-destructive" /></Button>}
+      {canDelete && <Button variant="ghost" size="icon" aria-label={tl("حذف")} onClick={async () => { if (await ask("تأكيد الحذف؟ لن يُحذف السجل إن كان مرتبطًا بسجلات أخرى.", { destructive: true, ok: tl("حذف") })) del.mutate(r["id"]); }}><Trash2 className="size-4 text-destructive" /></Button>}
     </>);
   }
 }

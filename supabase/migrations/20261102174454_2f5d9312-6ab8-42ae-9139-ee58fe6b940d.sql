@@ -178,7 +178,7 @@ declare m adm_meetings; mem uuid[]; old uuid[]; nid uuid; p uuid; ts timestamptz
       end if;
     end loop;
     foreach p in array old loop
-      if not (p = any(mem)) then perform _notify(p, _school, 'admin', 'أُزلت من دعوة اجتماع', case when m.privacy='restricted' then '' else m.title end, '/app/admin/meetings', 'adm:meet:' || nid || ':rm' || nr || ':' || p); end if;
+      if not (p = any(mem)) then perform _notify(p, _school, 'admin', 'أُزلت من دعوة ��جتماع', case when m.privacy='restricted' then '' else m.title end, '/app/admin/meetings', 'adm:meet:' || nid || ':rm' || nr || ':' || p); end if;
     end loop;
   end if;
   return jsonb_build_object('id', nid, 'rev', nr);
@@ -189,7 +189,7 @@ declare m adm_meetings; x record; begin
   select * into m from adm_meetings where id=_id for update;
   if m.id is null or m.organizer <> auth.uid() then raise exception 'إرسال الدعوة لمنظم الاجتماع فقط'; end if;
   if m.status = 'scheduled' and m.rev = coalesce(_rev,-1) + 1 then return m.rev; end if;
-  if m.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا الاجتماع من نافذ�� أخرى؛ أعد التحميل'; end if;
+  if m.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا الاجتماع من نافذة أخرى؛ أعد التحميل'; end if;
   if m.status <> 'draft' then raise exception 'أُرسلت الدعوة مسبقًا'; end if;
   if not exists(select 1 from adm_meeting_members where meeting_id=_id) then raise exception 'أضف مشاركًا واحدًا على الأقل'; end if;
   update adm_meetings set status='scheduled', sent_at=now(), rev=rev + 1, updated_at=now() where id=_id;

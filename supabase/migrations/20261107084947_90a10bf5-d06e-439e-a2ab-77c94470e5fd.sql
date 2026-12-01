@@ -33,7 +33,7 @@ BEGIN
     CASE
       WHEN c.nid IS NOT NULL AND c.hnid IS NOT NULL AND c.nid <> c.hnid THEN 'الهوية تختلف عن ملف الموارد البشرية'
       WHEN coalesce(c.nid, c.hnid) IS NOT NULL AND c.other_owner THEN 'الهوية مسجلة لحساب شخص آخر'
-      WHEN c.ph IS NOT NULL AND c.hph IS NOT NULL AND c.ph <> c.hph THEN 'الجوال يختلف عن ��لف الموارد البشرية'
+      WHEN c.ph IS NOT NULL AND c.hph IS NOT NULL AND c.ph <> c.hph THEN 'الجوال يختلف عن ملف الموارد البشرية'
       ELSE concat_ws('، ',
         CASE WHEN c.nid IS NULL AND c.hnid IS NOT NULL THEN 'الهوية متاحة من ملف الموارد البشرية — اعتمدها'
              WHEN c.nid IS NULL THEN 'رقم الهوية' END,

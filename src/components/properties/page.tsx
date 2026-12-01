@@ -133,7 +133,7 @@ function FormBody({ org, init, onClose }: { org: string; init: Prop | null; onCl
       <Field label="رقم الصك"><Input value={f["deed_no"]} onChange={set("deed_no")} /></Field>
       <Field label="المدرسة المرتبطة (اختياري)"><select className={selectCls()} value={f["school_id"]} onChange={set("school_id")}><option value="">بدون</option>{(schools.data ?? []).map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select></Field>
     </fieldset>
-    {rented && <fieldset className="grid gap-3 sm:grid-cols-2"><legend className="mb-2 font-semibold">ب��انات الإيجار</legend>
+    {rented && <fieldset className="grid gap-3 sm:grid-cols-2"><legend className="mb-2 font-semibold">بيانات الإيجار</legend>
       <Field label="اسم المستأجر"><Input value={f["tenant_name"]} onChange={set("tenant_name")} /></Field>
       <Field label="جوال المستأجر"><Input dir="ltr" inputMode="tel" value={f["tenant_phone"]} onChange={set("tenant_phone")} /></Field>
       <Field label="قيمة الإيجار (ر.س)"><Input type="number" min="0" step="0.01" value={f["rent_amount"]} onChange={set("rent_amount")} /></Field>

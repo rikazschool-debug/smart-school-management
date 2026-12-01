@@ -93,7 +93,7 @@ try {
   const h = await get(tchA2, T);
   check("9 only the asked person answers, once; the ticket waits internally and returns to in-progress; the handler sees the answer",
     st1 === "waiting_internal" && !!ansOther.error && !ans.error && !!ans2.error && h.data.ticket.status === "in_progress" && h.data.info[0]?.answer === "نعم كنت حاضرًا", [st1, ansOther.error?.message, ans.error, h.data?.ticket?.status]);
-  const outside = await tchA2.c.rpc("support_request_info", { _ticket: T, _to: owner2.id, _question: "سؤال", _client_key: null });
+  const outside = await tchA2.c.rpc("support_request_info", { _ticket: T, _to: owner2.id, _question: "سؤ��ل", _client_key: null });
   const byStu = await stu.c.rpc("support_request_info", { _ticket: T, _to: gua.id, _question: "سؤال", _client_key: null });
   const reqView = await get(tch, T);
   const reqEv = ((reqView.data?.events ?? []) as any[]).map((e) => e.action);

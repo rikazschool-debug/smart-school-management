@@ -48,7 +48,7 @@ try {
   await t.c.rpc("presence_beat", { _tab: tabB });
   await t.c.rpc("presence_end", { _tab: tabA });
   po = await owner.c.rpc("presence_org", { _org: org });
-  check("one device signs out, another stays active ��� still online", get(po.data, t.id)?.online === true, po.data);
+  check("one device signs out, another stays active → still online", get(po.data, t.id)?.online === true, po.data);
 
   await t.c.rpc("presence_end", { _tab: tabB });
   po = await owner.c.rpc("presence_org", { _org: org });

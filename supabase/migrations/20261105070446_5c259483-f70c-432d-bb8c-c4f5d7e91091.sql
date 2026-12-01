@@ -439,7 +439,7 @@ begin
   if not coalesce((select allow_self_punch from hr_att_settings where org_id=_org),false) then raise exception 'تسجيل الحضور من الجوال غير مفعّل لمؤسستك'; end if;
   if _hr_at_closed(_hr_emp_school(emp),_hr_today()) then raise exception 'يوم الحضور مغلق'; end if;
   k := 'mobile:' || left(btrim(coalesce(_key,'')),120);
-  if k = 'mobile:' then raise exception 'مفت��ح العملية مطلوب'; end if;
+  if k = 'mobile:' then raise exception 'مفتاح العملية مطلوب'; end if;
   insert into hr_att_punches(org_id,employee_id,at,source,key,created_by) values(_org,emp,t,'mobile',k,auth.uid()) on conflict (org_id,key) do nothing;
   if not found then return jsonb_build_object('duplicate',true); end if;
   perform _hr_at_punch_days(emp,t);
