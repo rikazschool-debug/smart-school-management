@@ -91,7 +91,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
       jsonb_build_object('key','ev_monthly','label','التقييم الشهري','parent','evaluation','actions',jsonb_build_array('view','execute','approve','edit','export'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض التقييمات الشهرية','execute','إجراء التقييم الشهري (مسودة)','approve','اعتماد التقييم الشهري','edit','تصحيح تقييم معتمد بسبب','export','تصدير التقييم الشهري')),
       jsonb_build_object('key','ev_forms','label','النماذج والإعدادات','parent','evaluation','actions',jsonb_build_array('view','edit','publish'),'scopes',jsonb_build_array('org'),
-        'labels',jsonb_build_object('view','عرض ال��ماذج وإصداراتها','edit','تحرير النماذج (مسودة)','publish','نشر إصدار جديد من النموذج')),
+        'labels',jsonb_build_object('view','عرض النماذج وإصداراتها','edit','تحرير النماذج (مسودة)','publish','نشر إصدار جديد من النموذج')),
       jsonb_build_object('key','admissions','label','طلبات القبول','parent','admissions',
         'actions',jsonb_build_array('view','view_branch','create','edit','contact','assign','transfer','decide','export','link','students','settings'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض الطلبات المسندة إليه','view_branch','عرض جميع طلبات الفرع','create','إضافة طلب يدويًا','edit','تعديل البيانات وتحديث الحالة',

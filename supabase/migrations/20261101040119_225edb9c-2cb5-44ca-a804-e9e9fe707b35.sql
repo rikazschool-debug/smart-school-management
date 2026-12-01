@@ -136,7 +136,7 @@ declare c record; n int := 0; u uuid; begin
       and exists(select 1 from memberships m where m.user_id=t.user_id and m.school_id=c.school_id and m.is_active)
       and not exists(select 1 from conversation_members x where x.conversation_id=_conv and x.user_id=t.user_id and x.left_at is null) loop
     insert into conversation_members(conversation_id, user_id, role, source, visible_from) values (_conv, u, 'member', 'derived', case when c.history_policy='full' then '-infinity'::timestamptz else now() end);
-    perform _notify(u, c.school_id, 'group', 'أُضفت إلى مجموعة: ' || c.title, 'عضوية تلقائية من ال��سم', _conv_link(_conv), 'grp-add:' || _conv || ':' || u || ':' || extract(epoch from now())::bigint);
+    perform _notify(u, c.school_id, 'group', 'أُضفت إلى مجموعة: ' || c.title, 'عضوية تلقائية من القسم', _conv_link(_conv), 'grp-add:' || _conv || ':' || u || ':' || extract(epoch from now())::bigint);
     insert into comm_audit(org_id, school_id, conversation_id, action, details) values (c.org_id, c.school_id, _conv, 'derived_add', jsonb_build_object('user', u));
     n := n + 1;
   end loop;
@@ -409,7 +409,7 @@ declare m record; c record; rid uuid; u uuid; roles app_role[]; begin
   select * into c from conversations where id=m.conversation_id;
   insert into message_reports(org_id, school_id, message_id, file_id, reason) values (c.org_id, c.school_id, _message, _file, left(btrim(_reason), 500))
     on conflict (message_id, reporter_id) do nothing returning id into rid;
-  if rid is null then raise exception 'سبق أن أبلغت عن هذه الرسالة'; end if;
+  if rid is null then raise exception 'سبق أ�� أبلغت عن هذه الرسالة'; end if;
   roles := coalesce((select report_reviewer_roles from comm_settings where school_id=c.school_id), '{principal,vice_principal}');
   for u in select distinct mm.user_id from memberships mm where mm.is_active and mm.user_id<>m.sender_id and
       ((c.school_id is not null and mm.school_id=c.school_id and mm.role = any(roles)) or (c.school_id is null and mm.org_id=c.org_id and mm.role='org_owner')) loop

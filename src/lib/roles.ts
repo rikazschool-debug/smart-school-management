@@ -222,7 +222,7 @@ export const NAV_LABELS: Partial<Record<NavKey, string>> = trLabels({
   hr_training: "التدريب والتطوير",
   home: "لوحة التحكم المركزية", academic: "الإعداد الأكاديمي", teachers: "الكادر التعليمي", courses: "المقررات والتكليفات", students: "الطلاب والتسكين", guardians: "أولياء الأمور", tags: "الوسوم", chat_settings: "ضبط المحادثات",
   classrooms: "الفصول الرقمية", virtual: "الحصص الافتراضية", homework: "مذكرة الواجبات", grades: "أرشيف الدرجات الفصلية", results: "النتائج", schedule: "الجدول المدرسي",
-  attendance: "المواظبة والاستئذان", station: "المسح والبوابة والندا��", pickup: "الخروج والاستئذان", admin: "التكليفات", duties: "المناوبات", meetings: "الاجتماعات",
+  attendance: "المواظبة والاستئذان", station: "المسح والبوابة والنداء", pickup: "الخروج والاستئذان", admin: "التكليفات", duties: "المناوبات", meetings: "الاجتماعات",
   communication: "التواصل", circulars: "التعاميم", comm_groups: "المجموعات", comm_manage: "إدارة المجموعات", notifications: "الإشعارات", support: "الدعم والمساعدة", calls: "المكالمات الهاتفية",
   procurement: "المشتريات والعهد", school_home: "لوحة المدرسة", maintenance: "إدارة صيانة المباني", bus_maintenance: "إدارة تشغيل وصيانة الباصات", admissions: "القبول والتسجيل",
 });
@@ -278,7 +278,7 @@ export function scheduleTabs(role: Role): ScheduleTab[] {
   return [];
 }
 export function scheduleLabel(role: Role) {
-  return canEditSchedule(role) || role === "vice_principal" ? tl("الجدول المدرسي") : tl("جدولي");
+  return canEditSchedule(role) || role === "vice_principal" ? tl("الجد��ل المدرسي") : tl("جدولي");
 }
 
 /** Card/camera/name check-in is for the gate account only (mirrors att_scanner). */

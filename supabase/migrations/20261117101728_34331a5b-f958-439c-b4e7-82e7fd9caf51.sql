@@ -47,7 +47,7 @@ create or replace function private._sv_missing(_spec jsonb, _data jsonb) returns
  goals:=_data->'goals'; if jsonb_typeof(goals) is distinct from 'array' or jsonb_array_length(goals)=0 then miss:=array_append(miss,'الأهداف'); else
  for row in select * from jsonb_array_elements(goals) loop i:=i+1;
  if trim(coalesce(row->>'goal',''))='' or trim(coalesce(row->>'indicator',''))='' or trim(coalesce(row->>'owner',''))='' or trim(coalesce(row->>'due',''))='' then miss:=miss||('الأهداف '||i||': الوصف والمؤشر والمسؤول والموعد'); end if; end loop; end if;
- if nullif(_data->>'period_from','') is not null and nullif(_data->>'period_to','') is not null and (_data->>'period_to')::date<(_data->>'period_from')::date then miss:=array_append(miss,'نهاية الخطة قبل بدايتها'); end if;
+ if nullif(_data->>'period_from','') is not null and nullif(_data->>'period_to','') is not null and (_data->>'period_to')::date<(_data->>'period_from')::date then miss:=array_append(miss,'نهاي�� الخطة قبل بدايتها'); end if;
  end if;
  for sec in select * from jsonb_array_elements(coalesce(_spec->'sections','[]')) loop
    for f in select * from jsonb_array_elements(coalesce(sec->'fields','[]')) loop
@@ -124,7 +124,7 @@ begin
      {"key":"recs","label":"التوصيات","type":"recs","required":true,"help":"رتّب التوصيات حسب الأولوية، ولكل توصية موعد متابعة."},
      {"key":"sup_notes","label":"ملاحظات داخلية للمشرف","type":"textarea","private":true,"help":"لا تظهر في نسخة المعلم ولا في طباعته."}]}]}$j$::jsonb;
   src := jsonb_build_object('type','internal','note','نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة دون ادعاء اعتماد رسمي أو توافق كامل.',
-    'refs', jsonb_build_array(src_moe || jsonb_build_object('use','توجيه الزيارة نحو الدعم والتمكين ضمن مجال «التدريس»','limits','لم تُنسخ أدوات ��لوثيقة؛ بنود الملاحظة وسلّمها صياغة داخلية.'),
+    'refs', jsonb_build_array(src_moe || jsonb_build_object('use','توجيه الزيارة نحو الدعم والتمكين ضمن مجال «التدريس»','limits','لم تُنسخ أدوات الوثيقة؛ بنود الملاحظة وسلّمها صياغة داخلية.'),
       src_etec || jsonb_build_object('use','اتجاه الممارسات الصفية الملاحظة في مجال «التعليم والتعلم»','limits','استرشادي؛ ليس أداة التقويم الخارجي ولا مؤشراتها.')));
   select * into v1 from sv_forms where org_id is null and key='support_visit' and version=1;
   insert into sv_forms(org_id, school_id, key, version, title, purpose, kind, source, spec, roles, acceptance, outputs, status, based_on, created_by, updated_by, published_at)

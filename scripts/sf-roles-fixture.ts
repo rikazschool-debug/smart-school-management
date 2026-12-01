@@ -35,7 +35,7 @@ async function school(sid: string) {
   const Y = must(await owner.c.from("academic_years").insert({ school_id: sid, name: "1448/1449", start_date: "2026-08-01", end_date: "2027-07-31", is_current: true }).select("id").single(), "year")!.id as string;
   const STG = must(await owner.c.from("stages").insert({ school_id: sid, name: "الثانوية" }).select("id").single(), "stage")!.id;
   const G = must(await owner.c.from("grades").insert({ school_id: sid, stage_id: STG, name: "أول" }).select("id").single(), "grade")!.id;
-  const T = must(await owner.c.from("terms").insert({ school_id: sid, year_id: Y, name: "الفصل الدراسي الأول", start_date: "2026-08-01", end_date: "2027-07-31" }).select("id").single(), "term")!.id;
+  const T = must(await owner.c.from("terms").insert({ school_id: sid, year_id: Y, name: "ال��صل الدراسي الأول", start_date: "2026-08-01", end_date: "2027-07-31" }).select("id").single(), "term")!.id;
   const SEC = must(await owner.c.from("sections").insert({ school_id: sid, grade_id: G, year_id: Y, term_id: T, name: "1", capacity: 30 }).select("id").single(), "section")!.id;
   must(await owner.c.rpc("sf_setup_save", { _school: sid, _kind: "price", _p: { year_id: Y, kind: "tuition", grade_id: G, term1: 5000, term2: 5000, status: "approved" } }), "price");
   return { Y, SEC };

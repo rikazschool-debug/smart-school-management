@@ -35,7 +35,7 @@ async def main():
         t1 = await login(br, "t1", {"width": 1280, "height": 1800})
         try:
             await expect(t1.get_by_role("button", name="إحالة جديدة")).to_be_visible(timeout=30000)
-            check("teacher sees only referrals (no board/cases)", await t1.get_by_role("button", name="لوحة العمل والمواعيد").count() == 0 and await t1.get_by_text("الحالات ودراسة الحالة").count() == 0)
+            check("teacher sees only referrals (no board/cases)", await t1.get_by_role("button", name="لوحة ال��مل والمواعيد").count() == 0 and await t1.get_by_text("الحالات ودراسة الحالة").count() == 0)
             await t1.get_by_role("button", name="سارة المحالة").first.click()
             await expect(t1.get_by_text("ملف التوجيه سري")).to_be_visible(timeout=20000)
             tt = await t1.locator("main").inner_text()

@@ -157,7 +157,7 @@ $post_school = $_POST['school'] ?? '';
 <section class="page-hero py-5 text-white text-center">
   <div class="container">
     <h1 class="display-4 fw-bolder mb-2">سجل ابنك معنا</h1>
-    <p class="lead opacity-90">اختر المدرسة المناسبة وابدأ رحلة تعليمية متميزة</p>
+    <p class="lead opacity-90">اخت�� المدرسة المناسبة وابدأ رحلة تعليمية متميزة</p>
   </div>
 </section>
 
