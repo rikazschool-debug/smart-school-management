@@ -304,10 +304,10 @@ declare a sv5_measures; b sv5_measures; why text[]:='{}'; warn text[]:='{}'; sa 
  a:=private._sv5_get(_a,false); b:=private._sv5_get(_b,false);
  if a.id=b.id then raise exception 'اختر مقياسين مختلفين'; end if;
  if a.subject_id<>b.subject_id then why:=why||'المادة مختلفة'; end if;
- if a.scale_max<>b.scale_max then why:=why||format('سلم الدرجات مختلف (%s مقاب�� %s)',a.scale_max,b.scale_max); end if;
+ if a.scale_max<>b.scale_max then why:=why||format('سلم الدرجات مختلف (%s مقابل %s)',a.scale_max,b.scale_max); end if;
  if (a.kind=any(std) or b.kind=any(std)) and a.kind<>b.kind then why:=why||'نوع القياس مختلف (اختبار وطني/معياري مقابل اختبار آخر)'; end if;
  if a.grade_id<>b.grade_id then warn:=warn||'الصف مختلف: الفئة ليست نفسها'; end if;
- if a.kind<>b.kind and not (a.kind=any(std) or b.kind=any(std)) then warn:=warn||'نوعا الاختبار مختلفان؛ تأكد أن الأداتين تقيسان المحتوى نفسه'; end if;
+ if a.kind<>b.kind and not (a.kind=any(std) or b.kind=any(std)) then warn:=warn||'نوعا الاختبار مختلفا��؛ تأكد أن الأداتين تقيسان المحتوى نفسه'; end if;
  select count(*) filter (where status='present'), avg(score) filter (where status='present') into pa, ma from private._sv5_scores(a.id);
  select count(*) filter (where status='present'), avg(score) filter (where status='present') into pb, mb from private._sv5_scores(b.id);
  select count(*), avg(y.score-x.score) into paired, pdiff from private._sv5_scores(a.id) x join private._sv5_scores(b.id) y on y.student_id=x.student_id where x.status='present' and y.status='present';

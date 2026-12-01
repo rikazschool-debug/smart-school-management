@@ -10,12 +10,12 @@ begin
  if not readable and not (owner_txt = me::text and private._sv3_enabled(r.school_id)) then raise exception 'لا تملك صلاحية على هذه الخطة'; end if;
  if r.status<>'approved' then raise exception 'تُتابع الأنشطة بعد اعتماد الخطة فقط'; end if;
  if _state not in ('not_started','ongoing','submitted','completed','blocked') then raise exception 'حالة النشاط غير صالحة'; end if;
- if act is null then raise exception 'النشاط غير موجود في الخطة المعتمدة'; end if;
+ if act is null then raise exception 'النشاط غير م��جود في الخطة المعتمدة'; end if;
  work := readable and private._sv3_record_work(r);
  verifier := work or (readable and (is_org_owner(r.org_id) or private._sv_principal(r.school_id)));
  if _state='completed' then
    if not verifier then raise exception 'التحقق من الإنجاز للمخوّل فقط'; end if;
-   if owner_txt = me::text then raise exception 'لا يتحقق ��سؤول النشاط من نشاطه'; end if;
+   if owner_txt = me::text then raise exception 'لا يتحقق مسؤول النشاط من نشاطه'; end if;
  elsif not (work or owner_txt = me::text) then raise exception 'تحديث النشاط لمسؤوله أو صاحب الخطة فقط'; end if;
  if _state in ('submitted','completed','blocked') and length(trim(coalesce(_note,'')))<3 then raise exception 'هذه الحالة تحتاج دليلًا أو سببًا'; end if;
  insert into sv_plan_progress(record_id,action_index,state,note,actor) values (r.id,_index,_state,nullif(trim(_note),''),me) returning id into nid;

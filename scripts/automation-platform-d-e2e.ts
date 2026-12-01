@@ -138,7 +138,7 @@ try {
   check("after payment: no escalation to the principal", (await notes(pr.id, "تصعيد%")).length + (await notes(pr.id, "ما زال%")).length === 0);
 
   // ================= Scenario 2: documents — task to the document owner, renewal ends the follow-up =================
-  const D1 = await ins("org_docs", { org_id: org, school_id: S, kind: "سجل تجاري", name: "سجل الفرع D", expires_on: day(20), responsible_user: docU.id });
+  const D1 = await ins("org_docs", { org_id: org, school_id: S, kind: "سجل تجاري", name: "سجل ��لفرع D", expires_on: day(20), responsible_user: docU.id });
   const DR = await start("متابعة الوثائق", "ds.org_docs", docDef([
     { type: "task", key: "ren", title: "تجديد {{name}} قبل {{expires_on}}", due_in_days: 5, groups: [{ by: "record", code: "doc_owner" }] },
     { type: "wait", minutes: 5 },

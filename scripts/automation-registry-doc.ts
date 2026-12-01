@@ -5,7 +5,7 @@ const a = createClient(process.env["SUPABASE_URL"]!, process.env["SUPABASE_SERVI
 const get = async (t: string) => { const r = await a.from(t).select("*"); if (r.error) throw r.error; return r.data as any[]; };
 const [sec, ev, vars, acts] = [await get("au_sections"), await get("au_events"), await get("au_variables"), await get("au_actions")];
 const gaps = (await a.rpc("au_registry_gaps")).data as any;
-const ST: any = { wired: "مرتبط", pending: "بانتظار الربط", excluded: "مستثنى", tested: "مر��بط ومختبَر", registered: "مسجل — بانتظار الربط", blocked: "مغطى بوظيفة قائمة / ممنوع" };
+const ST: any = { wired: "مرتبط", pending: "بانتظار الربط", excluded: "مستثنى", tested: "مرتبط ومختبَر", registered: "مسجل — بانتظار الربط", blocked: "مغطى بوظيفة قائمة / ممنوع" };
 const L: string[] = ["# مصفوفة تغطية مركز الأتمتة", "", `مولّدة آليًا من الدليل الفعلي على قاعدة الاختبار بتاريخ ${new Date().toISOString().slice(0, 10)} (scripts/automation-registry-doc.ts). لا تُحرَّر يدويًا.`, "",
   `- الأقسام: ${sec.length} (مرتبط ${sec.filter((s) => s.status === "wired").length}، بانتظار الربط ${sec.filter((s) => s.status === "pending").length}، مستثنى ${sec.filter((s) => s.status === "excluded").length}) ضمن ${new Set(sec.map((s) => s.parent)).size} قسمًا رئيسيًا.`,
   `- الأحداث: ${ev.length} — جاهز للتشغيل ${ev.filter((e) => ["wired", "tested"].includes(e.status)).length}، بانتظار الربط ${ev.filter((e) => e.status === "registered").length}، مغطى بوظيفة قائمة/ممنوع ${ev.filter((e) => e.status === "blocked").length}.`,

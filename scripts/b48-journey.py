@@ -126,7 +126,7 @@ async def main():
         await du.scroll_into_view_if_needed(); await du.click(); await h1.wait_for_timeout(2000)
         dt2 = await h1.get_by_label("تفاصيل الحدث").inner_text()
         await h1.get_by_label("تفاصيل الحدث").scroll_into_view_if_needed(); await h1.screenshot(path=SH + "c3_duty_details.png")
-        check("C4 duty details open (type and time)", "مناوبة" in dt2 and "ا��وق��" in dt2, dt2)
+        check("C4 duty details open (type and time)", "مناوبة" in dt2 and "الوقت" in dt2, dt2)
         await t2.goto(B + "/app/admin/calendar"); await t2.wait_for_timeout(4500)
         await t2.screenshot(path=SH + "c5_other_teacher.png")
         check("C5 non-invited teacher does not see the meeting", await t2.locator(f"button[title='{F['meeting']}']").count() == 0)

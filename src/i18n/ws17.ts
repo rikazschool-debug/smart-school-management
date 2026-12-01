@@ -306,7 +306,7 @@ const ar: Dict = {
   "hr.atb.th.no": "الرقم الوظيفي",
   "hr.atb.th.present": "حاضر",
   "hr.atb.th.school": "المدرسة",
-  "hr.atb.th.worked": "ساعا�� العمل",
+  "hr.atb.th.worked": "ساعات العمل",
   "hr.atb.title": "الحضور والانصراف",
   "hr.atb.toFilter": "إلى {d}",
   "hr.atb.toOptional": "إلى (اختياري)",

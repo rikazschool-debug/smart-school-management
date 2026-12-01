@@ -325,7 +325,7 @@ create or replace function public._mq_linked_orgs() returns setof uuid language 
 create or replace function public.mq_followup_tick() returns int language plpgsql security definer set search_path=public as $$
 declare f record; n int := 0; begin
   for f in select f.*, c.other_number from mq_followups f join mq_calls c on c.id=f.call_id where f.done_at is null and f.alerted_at is null and f.assignee is not null and f.due_at <= now() limit 500 loop
-    perform _notify(f.assignee, f.school_id, 'support', 'موعد متابعة مكالمة', 'حان موعد متابعة المكالمة مع '||coalesce(f.other_number,'متصل')||' — '||f.outcome, '/app/support?mq=followups', 'mqf:'||f.id);
+    perform _notify(f.assignee, f.school_id, 'support', 'موعد متابعة مكالمة', 'حان موعد متابعة ا��مكالمة مع '||coalesce(f.other_number,'متصل')||' — '||f.outcome, '/app/support?mq=followups', 'mqf:'||f.id);
     update mq_followups set alerted_at=now() where id=f.id; n := n+1;
   end loop; return n;
 end $$;

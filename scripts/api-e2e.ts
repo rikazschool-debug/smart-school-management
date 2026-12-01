@@ -84,7 +84,7 @@ try {
   const pf = await call(lsec, "POST", ["admissions"], {}, { ...body, external_id: "ext-3", stage: "x" }, "idem-adm-0002");
   check("11 protected/unauthorised write field refused", pf.status === 403, pf);
 
-  // payments → inbox → approval
+  // payments → inbox �� approval
   const yq = await owner.c.from("academic_years").insert({ school_id: A, name: "عام اختبار API", start_date: "2026-08-01", end_date: "2027-06-30" }).select("id").single();
   if (yq.error) console.log("year:", yq.error.message);
   const yr = yq.data?.id ?? (await admin.from("academic_years").select("id").eq("school_id", A).limit(1).maybeSingle()).data?.id;
