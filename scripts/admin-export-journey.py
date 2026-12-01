@@ -36,7 +36,7 @@ async def main():
         chk("E4 PDF multi-page", pages >= 2, pages)
         out = await login(br, "out"); await out.goto(B + "/app/admin"); await out.wait_for_timeout(2500)
         await out.select_option("select[aria-label='النطاق']", "all"); await out.wait_for_timeout(1500)
-        try: await dl(out, "Excel", D + "out.xlsx"); leaked = any("تكليف تصدير" in str(c.value) for r in load_workbook(D + "out.xlsx").active.iter_rows() for c in r)
+        try: await dl(out, "Excel", D + "out.xlsx"); leaked = any("تكليف تصدي��" in str(c.value) for r in load_workbook(D + "out.xlsx").active.iter_rows() for c in r)
         except Exception: leaked = False
         chk("E5 outsider export reveals no tasks", not leaked)
         await br.close()

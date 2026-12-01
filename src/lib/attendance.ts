@@ -10,7 +10,7 @@ type DayRow = { date?: string; student_name?: string; section?: string; status?:
 /** One records row exactly as shown on screen — the same function feeds Excel and PDF so files match the screen. */
 export const recordRow = (d: DayRow) => [
   d.date ?? "", d.student_name ?? "", d.section ?? "", DAY_STATUS[d.status ?? ""] ?? d.status ?? "",
-  d.late_minutes || "", hm(d.first_in_at), DAY_SOURCE[d.source ?? ""] ?? "مراجعة", d.note ?? "",
+  d.late_minutes || "", hm(d.first_in_at), DAY_SOURCE[d.source ?? ""] ?? "مراج��ة", d.note ?? "",
 ];
 export const PICKUP_STATUS: Record<string, string> = {
   submitted: "مقدم", under_review: "تحت المراجعة", approved: "معتمد", rejected: "مرفوض", arrived: "وصل المستلم",

@@ -162,7 +162,7 @@ declare p sv4_dev_plans; act jsonb; me text:=auth.uid()::text; teacher boolean; 
  act:=p.data->'activities'->_idx; if act is null then raise exception 'النشاط غير موجود في الخطة المعتمدة'; end if;
  teacher:=private._sv_is_teacher(p.teacher_id); work:=private._sv4_plan_work(p) or private._sv4_lead(p.school_id);
  if _state in ('completed','reopened') then if not work or teacher or act->>'owner'=me then raise exception 'التحقق من الإنجاز للمخوّل فقط ولا يتحقق مسؤول النشاط من نشاطه'; end if;
- elsif _state in ('ongoing','submitted','blocked') then if not (teacher or act->>'owner'=me or work) then raise exception '��حديث النشاط للمعلم أو مسؤوله'; end if;
+ elsif _state in ('ongoing','submitted','blocked') then if not (teacher or act->>'owner'=me or work) then raise exception 'تحديث النشاط للمعلم أو مسؤوله'; end if;
  else raise exception 'حالة غير صالحة'; end if;
  if _state<>'ongoing' and length(trim(coalesce(_note,'')))<3 then raise exception 'هذه الحالة تحتاج شاهدًا أو سببًا'; end if;
  if _state='completed' and coalesce((select state from sv4_activity_log where plan_id=_plan and idx=_idx order by at desc limit 1),'')<>'submitted' then raise exception 'يُتحقق من نشاط قُدّم بشاهد فقط'; end if;

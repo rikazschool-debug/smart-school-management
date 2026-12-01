@@ -62,7 +62,7 @@ begin
    "refs":[{"s":"moe","use":"متابعة تنفيذ الخطط الإشرافية","limits":"صياغة داخلية."}],
    "spec":{"approve":"principal","autofill":["الخطة","الموعد"],"create":["supervisor","principal"],"steps":true,"sections":[
     {"title":"الإجراء","fields":[
-      {"key":"plan_ref","label":"ا��خطة المرتبطة","type":"text","required":true},
+      {"key":"plan_ref","label":"الخطة المرتبطة","type":"text","required":true},
       {"key":"action","label":"الإجراء المتابَع","type":"text","required":true},
       {"key":"followup_date","label":"تاريخ المتابعة","type":"date","required":true},
       {"key":"done","label":"ما نُفّذ","type":"textarea","required":true,"example":"نُفذت ورشتان من ثلاث؛ حضر 9 من 11 معلمًا."},

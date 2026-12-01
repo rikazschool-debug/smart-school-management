@@ -134,7 +134,7 @@ declare c record; m record; begin
   end if;
   if c.kind='direct' then
     if not coalesce((select staff_direct_enabled from comm_settings where school_id=c.school_id), true) and not can_manage_school(c.school_id) then return 'أوقفت الإدارة الرسائل الخاصة بين الموظفين؛ مجموعات العمل متاحة'; end if;
-    if exists(select 1 from conversation_members o where o.conversation_id=_conv and o.left_at is null and not _eligible_staff(c.org_id, c.school_id, o.user_id)) then return 'الطرف الآخر لم يعد عضوًا ساريًا في المدرسة'; end if;
+    if exists(select 1 from conversation_members o where o.conversation_id=_conv and o.left_at is null and not _eligible_staff(c.org_id, c.school_id, o.user_id)) then return 'ال��رف الآخر لم يعد عضوًا ساريًا في المدرسة'; end if;
   end if;
   return null;
 end $function$;

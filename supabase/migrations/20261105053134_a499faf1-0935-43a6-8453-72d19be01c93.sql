@@ -1,7 +1,7 @@
 -- ===== permission catalog: hr_leave =====
 do $$ declare d text; begin
   d := pg_get_functiondef('public.perm_catalog()'::regprocedure);
-  d := replace(d, $q$'templates','إدارة قوالب الخطابات','export','تصدير التقارير'),'sensitive',true),$q$, $q$'templates','إدارة قوالب الخطابات','export','تصدير التقارير'),'sensitive',true),
+  d := replace(d, $q$'templates','إدارة قوالب الخطابات','export','تصدير التقارير'),'sensitive',true),$q$, $q$'templates','إدارة قوالب الخطابات','export','��صد��ر التقارير'),'sensitive',true),
       jsonb_build_object('key','hr_leave','label','الإجازات','parent','hr','actions',jsonb_build_array('view','approve','balances','settings','export'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض طلبات الإجازات والأرصدة','approve','اعتماد الموارد البشرية للإجازات وإلغاؤها وتسجيل العودة','balances','منح الأرصدة وتسويتها','settings','إعداد أنواع الإجازات وسياساتها وأيام العمل','export','تصدير التقارير'),'sensitive',true),$q$);
   if d not like '%hr_leave%' then raise exception 'catalog patch failed'; end if;
@@ -561,7 +561,7 @@ begin
   perform 1 from hr_employees where id=r.employee_id for update;
   select * into r from hr_leave_requests where id=_id for update;
   self := _hr_lv_self(r.employee_id); appr := not self and _hr_lv_ok(r.employee_id,'approve');
-  if not (self or appr) then raise exception 'غير موجود أو غير مصرح'; end if;
+  if not (self or appr) then raise exception 'غير موجود أو غير مصر��'; end if;
   if r.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر سبب الإلغاء'; end if;
   if r.status in ('pending_manager','pending_hr','returned') then
@@ -666,7 +666,7 @@ declare r hr_leave_requests; mgr boolean;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into r from hr_leave_requests where id=_id;
-  if not found or not section_enabled(r.org_id,'hr') then raise exception 'غير موجو�� أو غير مصرح'; end if;
+  if not found or not section_enabled(r.org_id,'hr') then raise exception 'غير موجود أو غير مصرح'; end if;
   mgr := (r.manager_emp is not null and (select user_id from hr_employees where id=r.manager_emp)=auth.uid())
       or exists(select 1 from hr_assignments a join hr_employees m on m.id=a.manager_id where a.employee_id=r.employee_id and m.user_id=auth.uid() and (a.end_date is null or a.end_date >= _hr_today()));
   if not (_hr_lv_ok(r.employee_id,'view') or _hr_lv_self(r.employee_id) or mgr) then raise exception 'غير موجود أو غير مصرح'; end if;
