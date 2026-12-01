@@ -82,6 +82,7 @@ export type NavKey =
   | "my_hr"
   | "operations"
   | "maintenance"
+  | "properties"
   | "bus_maintenance"
   | "transport"
   | "admissions"
@@ -109,7 +110,7 @@ const OWNER_SECTION_KEYS: Record<OwnerSection, NavKey[]> = {
   finance: ["procurement"],
   student_accounts: ["finance"],
   operations: ["operations", "transport", "bus_maintenance"],
-  maintenance: ["maintenance"],
+  maintenance: ["maintenance", "properties"],
   // evaluation admin entry and training live inside HR for the owner
   hr: ["hr", "evaluation", "hr_training"],
   users: ["members", "permissions"],
@@ -139,7 +140,7 @@ export function ownerSection(path: string, prev: OwnerSection | null = null): Ow
   if (p === "/app/calls") return "support"; // phone calls live inside the support section
   if (p.startsWith("/app/evaluation") || p.startsWith("/app/visits")) return "hr";
   if (p.startsWith("/app/admissions")) return "school_admin"; // admissions is a sub-tab of school administration
-  if (p.startsWith("/app/maintenance")) return "maintenance";
+  if (p.startsWith("/app/maintenance") || p.startsWith("/app/properties")) return "maintenance";
   if (p.startsWith("/app/operations") || p.startsWith("/app/bus-maintenance") || p.startsWith("/app/transport")) return "operations";
   if (p.startsWith("/app/permissions") || p.startsWith("/app/members")) return "users";
   return "school_admin";
@@ -147,7 +148,7 @@ export function ownerSection(path: string, prev: OwnerSection | null = null): Ow
 
 /** Side-menu keys an owner sees inside a section (filtered further by what the role may open). */
 export function ownerSectionNav(section: OwnerSection, allowed: NavKey[]): NavKey[] {
-  const own = OWNER_SECTION_KEYS[section].filter((k) => allowed.includes(k) || k === "school_home" || k === "finance" || k === "hr" || k === "permissions" || k === "procurement" || k === "operations" || k === "transport" || k === "maintenance" || k === "bus_maintenance" || k === "admissions" || k === "org_docs" || k === "school_map" || k === "family_visits" || k === "health" || k === "tags" || k === "chat_settings" || k === "events" || k === "evaluation" || k === "hr_training" || section === "hub");
+  const own = OWNER_SECTION_KEYS[section].filter((k) => allowed.includes(k) || k === "school_home" || k === "finance" || k === "hr" || k === "permissions" || k === "procurement" || k === "operations" || k === "transport" || k === "maintenance" || k === "properties" || k === "bus_maintenance" || k === "admissions" || k === "org_docs" || k === "school_map" || k === "family_visits" || k === "health" || k === "tags" || k === "chat_settings" || k === "events" || k === "evaluation" || k === "hr_training" || section === "hub");
   // "calls" is added to `allowed` only when mq_caps grants a section
   return [...new Set([...own, ...(section === "hub" ? OWNER_COMMON : OWNER_COMMON.filter((k) => k !== "notifications" && k !== "support"))])];
 }
@@ -224,7 +225,7 @@ export const NAV_LABELS: Partial<Record<NavKey, string>> = trLabels({
   classrooms: "الفصول الرقمية", virtual: "الحصص الافتراضية", homework: "مذكرة الواجبات", grades: "أرشيف الدرجات الفصلية", results: "النتائج", schedule: "الجدول المدرسي",
   attendance: "المواظبة والاستئذان", station: "المسح والبوابة والنداء", pickup: "الخروج والاستئذان", admin: "التكليفات", duties: "المناوبات", meetings: "الاجتماعات",
   communication: "التواصل", circulars: "التعاميم", comm_groups: "المجموعات", comm_manage: "إدارة المجموعات", notifications: "الإشعارات", support: "الدعم والمساعدة", calls: "المكالمات الهاتفية",
-  procurement: "المشتريات والعهد", school_home: "لوحة المدرسة", maintenance: "إدارة العقارات وصيانة المباني", bus_maintenance: "إدارة المواصلات وصيانة المركبات", admissions: "القبول والتسجيل",
+  procurement: "المشتريات والعهد", school_home: "لوحة المدرسة", maintenance: "إدارة العقارات وصيانة المباني", properties: "العقارات", bus_maintenance: "إدارة المواصلات وصيانة المركبات", admissions: "القبول والتسجيل",
 });
 
 /** Shared menu label; it does not grant directory access. Teachers keep the teaching-only label. */

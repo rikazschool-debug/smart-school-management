@@ -427,7 +427,7 @@ const en: Dict = {
   "حُذف ملف": "File removed",
   "ال��حتوى أو ملف مرفق": "Content or an attached file",
   "تأكيد خلو المورد من بيانات الطلاب والشواهد الشخصية": "Confirmation that the resource has no student data or personal evidence",
-  "جارية الآن": "Live now",
+  "جارية ال��ن": "Live now",
   "انتهت": "Ended",
   "مجدولة": "Scheduled",
   "{n} د": "{n} min",

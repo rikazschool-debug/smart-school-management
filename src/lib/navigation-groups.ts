@@ -11,7 +11,7 @@ const NAVIGATION_GROUPS: { label: string; keys: NavKey[] }[] = [
   { label: "التقارير", keys: ["reports", "results", "grades", "visits", "evaluation"] },
   { label: "الإعدادات", keys: ["tags", "chat_settings", "comm_manage", "members", "permissions", "automation"] },
   // Keep additional authorised workspaces; regrouping never drops a role's pages.
-  { label: "الموارد والخدمات", keys: ["hr", "hr_training", "finance", "procurement", "operations", "transport", "maintenance", "bus_maintenance"] },
+  { label: "الموارد والخدمات", keys: ["hr", "hr_training", "finance", "procurement", "operations", "transport", "maintenance", "properties", "bus_maintenance"] },
   { label: "إدارة المنصة", keys: ["platform", "platform_subs", "signup_requests", "platform_notices"] },
   { label: "الحساب", keys: ["profile", "my_hr"] },
   { label: "التنبيهات والدعم", keys: ["notifications", "support", "calls"] },

@@ -33,7 +33,7 @@ const nid0 = 1700000000 + (run % 90000000), ph = (k: number) => "05" + String(ru
 const ASST = "tpl:مساعد إداري", HRD = "tpl:مدير إدارة الموارد البشرية";
 const orgs: string[] = [];
 try {
-  // ── administrative assistant inside the published-timetable fixture school ─��
+  // ── administrative assistant inside the published-timetable fixture school ──
   const fx = JSON.parse(readFileSync("/tmp/browser/tt/fixture.json", "utf8"));
   const fo = await signIn(fx.users.owner.email, fx.pw), t1 = await signIn(fx.users.t1.email, fx.pw);
   const fr = (await fo.c.rpc("hr_login_roles", { _org: fx.org, _school: fx.school })).data as string[];

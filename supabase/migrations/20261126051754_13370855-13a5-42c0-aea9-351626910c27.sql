@@ -4,7 +4,7 @@ create table public.au_sections (key text primary key, label text not null, pare
   status text not null default 'pending' check (status in ('wired','pending','excluded')), reason text, existing text);
 grant all on public.au_sections to service_role; alter table public.au_sections enable row level security;
 insert into public.au_sections(key,label,parent,area,status,reason)
-  select s->>'key', s->>'label', s->>'parent', 'school', 'pending', 'أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة'
+  select s->>'key', s->>'label', s->>'parent', 'school', 'pending', 'أحداثه مسجلة أو مرشحة؛ الربط ف�� المرحلة الرابعة'
   from jsonb_array_elements(public.perm_catalog()->'sections') s on conflict do nothing;
 insert into public.au_sections(key,label,parent,area,status,reason) values
  ('_owner_integrations','التكاملات وواجهات API','_owner','central','pending','أحداث المفاتيح وفشل Webhooks مسجلة؛ الربط في المرحلة الرابعة'),

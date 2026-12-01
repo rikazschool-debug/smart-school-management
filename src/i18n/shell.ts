@@ -38,7 +38,7 @@ export const shellEn: Dict = {
   "التقييم الشهري": "Monthly evaluation", "النماذج والإعدادات": "Forms & settings", "المجتمع المهني": "Professional community", "المكتبة الرقمية": "Digital library",
   // comm
   "رسائلي": "My messages", "الوارد": "Inbox", "محادثاتي الخاصة": "My private chats", "مجموعات الفصول": "Class groups", "إدارة المجموعات والإعدادات": "Manage groups & settings",
-  "التواصل مع إدارة المدرسة": "Contact school administration", "راسل إدارة مدرستك أو المرشد الطلابي. مجموعة فصلك داخل الفصل الافتراضي.": "Message your school administration or counselor. Your class group is inside the virtual class.",
+  "التوا��ل مع إدارة المدرسة": "Contact school administration", "راسل إدارة مدرستك أو المرشد الطلابي. مجموعة فصلك داخل الفصل الافتراضي.": "Message your school administration or counselor. Your class group is inside the virtual class.",
   "التواصل مع المدرسة": "Contact the school", "إدارة مدرسة الابن والمرشد الطلابي والتعاميم الموجهة إليك. مجموعات الفصول داخل الفصول الافتراضية.": "Your child's school administration, the counselor, and circulars addressed to you. Class groups are inside the virtual classes.",
   "لا يطّلع أحد على محادثة لست طرفًا فيها.": "No one can read a conversation you are not part of.",
   // nav desc
@@ -119,7 +119,7 @@ export const shellEn: Dict = {
   "الفئة": "Category", "كل الفئات": "All categories", "القسم التعليمي": "Academic department", "القسم": "Department", "كل الأقسام التعليمية": "All academic departments", "كل الأقسام": "All departments",
   "المسمى الوظيفي": "Job title", "كل المسميات الوظيفية": "All job titles", "المرحلة التعليمية": "Education stage", "كل المراحل التعليمية": "All stages", "الفرع": "Branch", "كل الفروع": "All branches",
   "المختارون": "Selected", "غير متاح ضمن النطاق": "Not available in scope", "إزالة": "Remove", "لا يوجد أشخاص مطابقون ضمن صلاحيتك": "No matching people within your permissions",
-  "يظهر أول 50 من": "Showing the first 50 of", "ضيّق البحث أو الفلاتر": "narrow the search or filters", "اكتب أحرفًا أكثر لتضييق النتائج": "type more letters to narrow the results", "المختار": "Selected",
+  "يظهر أول 50 من": "Showing the first 50 of", "ضيّق البحث أو الفلاتر": "narrow the search or filters", "اكتب أحرفًا أكثر لتضييق الن��ائج": "type more letters to narrow the results", "المختار": "Selected",
   "غير مفعّل لمؤسستك": "Not enabled for your organization", "هذا القسم معلّق من مالك المنصة. بياناته محفوظة، ويعود الوصول عند إعادة تفعيله.": "This section is suspended by the platform owner. Its data is kept and access returns when it is re-enabled.",
   "تحت الإنشاء": "under construction", "لم تُنفّذ وظائف هذا القسم بعد، ولا تُعرض فيه بيانات.": "This section's features are not built yet and no data is shown.",
   "تعذر فتح الملف أو ليست لديك صلاحية": "Could not open the file or you lack permission", "ك.ب": "KB", "حذف": "Delete", "إرفاق ملف": "Attach a file", "أُلغي الرفع": "Upload cancelled",

@@ -62,6 +62,7 @@ import { Route as AuthenticatedAppPlatformNoticesRouteImport } from './routes/_a
 import { Route as AuthenticatedAppPlatformSubsRouteImport } from './routes/_authenticated/app/platform-subs'
 import { Route as AuthenticatedAppProcurementRouteImport } from './routes/_authenticated/app/procurement'
 import { Route as AuthenticatedAppProfileRouteImport } from './routes/_authenticated/app/profile'
+import { Route as AuthenticatedAppPropertiesRouteImport } from './routes/_authenticated/app/properties'
 import { Route as AuthenticatedAppRemedialPlansRouteImport } from './routes/_authenticated/app/remedial-plans'
 import { Route as AuthenticatedAppReportsRouteImport } from './routes/_authenticated/app/reports'
 import { Route as AuthenticatedAppResultsRouteImport } from './routes/_authenticated/app/results'
@@ -427,6 +428,12 @@ const AuthenticatedAppProfileRoute = AuthenticatedAppProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => AuthenticatedAppRouteRoute,
 } as any)
+const AuthenticatedAppPropertiesRoute =
+  AuthenticatedAppPropertiesRouteImport.update({
+    id: '/properties',
+    path: '/properties',
+    getParentRoute: () => AuthenticatedAppRouteRoute,
+  } as any)
 const AuthenticatedAppRemedialPlansRoute =
   AuthenticatedAppRemedialPlansRouteImport.update({
     id: '/remedial-plans',
@@ -890,6 +897,7 @@ export interface FileRoutesByFullPath {
   '/app/platform-subs': typeof AuthenticatedAppPlatformSubsRoute
   '/app/procurement': typeof AuthenticatedAppProcurementRoute
   '/app/profile': typeof AuthenticatedAppProfileRoute
+  '/app/properties': typeof AuthenticatedAppPropertiesRoute
   '/app/remedial-plans': typeof AuthenticatedAppRemedialPlansRoute
   '/app/reports': typeof AuthenticatedAppReportsRoute
   '/app/results': typeof AuthenticatedAppResultsRoute
@@ -1014,6 +1022,7 @@ export interface FileRoutesByTo {
   '/app/platform-subs': typeof AuthenticatedAppPlatformSubsRoute
   '/app/procurement': typeof AuthenticatedAppProcurementRoute
   '/app/profile': typeof AuthenticatedAppProfileRoute
+  '/app/properties': typeof AuthenticatedAppPropertiesRoute
   '/app/remedial-plans': typeof AuthenticatedAppRemedialPlansRoute
   '/app/reports': typeof AuthenticatedAppReportsRoute
   '/app/results': typeof AuthenticatedAppResultsRoute
@@ -1141,6 +1150,7 @@ export interface FileRoutesById {
   '/_authenticated/app/platform-subs': typeof AuthenticatedAppPlatformSubsRoute
   '/_authenticated/app/procurement': typeof AuthenticatedAppProcurementRoute
   '/_authenticated/app/profile': typeof AuthenticatedAppProfileRoute
+  '/_authenticated/app/properties': typeof AuthenticatedAppPropertiesRoute
   '/_authenticated/app/remedial-plans': typeof AuthenticatedAppRemedialPlansRoute
   '/_authenticated/app/reports': typeof AuthenticatedAppReportsRoute
   '/_authenticated/app/results': typeof AuthenticatedAppResultsRoute
@@ -1268,6 +1278,7 @@ export interface FileRouteTypes {
     | '/app/platform-subs'
     | '/app/procurement'
     | '/app/profile'
+    | '/app/properties'
     | '/app/remedial-plans'
     | '/app/reports'
     | '/app/results'
@@ -1392,6 +1403,7 @@ export interface FileRouteTypes {
     | '/app/platform-subs'
     | '/app/procurement'
     | '/app/profile'
+    | '/app/properties'
     | '/app/remedial-plans'
     | '/app/reports'
     | '/app/results'
@@ -1518,6 +1530,7 @@ export interface FileRouteTypes {
     | '/_authenticated/app/platform-subs'
     | '/_authenticated/app/procurement'
     | '/_authenticated/app/profile'
+    | '/_authenticated/app/properties'
     | '/_authenticated/app/remedial-plans'
     | '/_authenticated/app/reports'
     | '/_authenticated/app/results'
@@ -1991,6 +2004,13 @@ declare module '@tanstack/react-router' {
       path: '/profile'
       fullPath: '/app/profile'
       preLoaderRoute: typeof AuthenticatedAppProfileRouteImport
+      parentRoute: typeof AuthenticatedAppRouteRoute
+    }
+    '/_authenticated/app/properties': {
+      id: '/_authenticated/app/properties'
+      path: '/properties'
+      fullPath: '/app/properties'
+      preLoaderRoute: typeof AuthenticatedAppPropertiesRouteImport
       parentRoute: typeof AuthenticatedAppRouteRoute
     }
     '/_authenticated/app/remedial-plans': {
@@ -2534,6 +2554,7 @@ interface AuthenticatedAppRouteRouteChildren {
   AuthenticatedAppPlatformSubsRoute: typeof AuthenticatedAppPlatformSubsRoute
   AuthenticatedAppProcurementRoute: typeof AuthenticatedAppProcurementRoute
   AuthenticatedAppProfileRoute: typeof AuthenticatedAppProfileRoute
+  AuthenticatedAppPropertiesRoute: typeof AuthenticatedAppPropertiesRoute
   AuthenticatedAppRemedialPlansRoute: typeof AuthenticatedAppRemedialPlansRoute
   AuthenticatedAppReportsRoute: typeof AuthenticatedAppReportsRoute
   AuthenticatedAppResultsRoute: typeof AuthenticatedAppResultsRoute
@@ -2636,6 +2657,7 @@ const AuthenticatedAppRouteRouteChildren: AuthenticatedAppRouteRouteChildren = {
   AuthenticatedAppPlatformSubsRoute: AuthenticatedAppPlatformSubsRoute,
   AuthenticatedAppProcurementRoute: AuthenticatedAppProcurementRoute,
   AuthenticatedAppProfileRoute: AuthenticatedAppProfileRoute,
+  AuthenticatedAppPropertiesRoute: AuthenticatedAppPropertiesRoute,
   AuthenticatedAppRemedialPlansRoute: AuthenticatedAppRemedialPlansRoute,
   AuthenticatedAppReportsRoute: AuthenticatedAppReportsRoute,
   AuthenticatedAppResultsRoute: AuthenticatedAppResultsRoute,

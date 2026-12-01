@@ -664,7 +664,7 @@ begin
       perform _notify(l.user_id,_hr_emp_school(l.emp),'hr','قسيمة راتب '||to_char(r.month,'YYYY-MM'),'نُشرت قسيمة راتبك','/app/my-employment?tab=money','hr-slip:'||l.id);
     end loop;
   elsif _action in ('post','pay') then
-    if r.status <> 'approved' then raise exception 'لا يُؤكد القيد أو الصرف قبل اعتماد الإدارة العامة'; end if;
+    if r.status <> 'approved' then raise exception 'لا يُؤكد القيد أو الصرف قبل اعتماد الإدارة ال��ام��'; end if;
     if not _hr_py_ok(r.org_id,_action) then raise exception 'غير مصرح'; end if;
     select finance_link into lk from hr_pay_settings where org_id=r.org_id;
     if lk is null then raise exception 'بانتظار إعداد الربط المالي: لا يُؤكد القيد أو الصرف قبل أن يسجل المالك الربط المعتمد'; end if;

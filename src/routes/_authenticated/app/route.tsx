@@ -26,7 +26,7 @@ import { type SfView } from "@/components/student-finance/finance-shell";
 import { canFleet, hasKind, useMtMe } from "@/components/maintenance/shared";
 import { useSchoolPerms } from "@/lib/school-perms";
 import { workspacePages } from "@/lib/workspace-perms";
-import { Workflow } from "lucide-react";
+import { Workflow, Building } from "lucide-react";
 import { HeartPulse, FileText, IdCard, Tags, PartyPopper, UserPlus, FileBarChart, Map as MapIcon } from "lucide-react";
 import { hasEvents, useEvtCaps } from "@/components/events/shared";
 import { ROOM_TABS, roomTabsForRole } from "@/components/classroom-room-tabs";
@@ -111,6 +111,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   operations: { to: "/app/operations", label: "بوابة النقل والصيانة", icon: Bus },
   transport: { to: "/app/transport", label: "المواصلات", icon: Construction },
   maintenance: { to: "/app/maintenance", label: "إدارة العقارات وصيانة المباني", icon: Wrench },
+  properties: { to: "/app/properties", label: "العقارات", icon: Building },
   bus_maintenance: { to: "/app/bus-maintenance", label: "إدارة المواصلات وصيانة المركبات", icon: Bus },
   admissions: { to: "/app/admissions", label: "طلبات القبول والتسجيل", icon: UserPlus },
   automation: { to: "/app/automation", label: "مركز الأتمتة الذكية", icon: Workflow },
@@ -244,7 +245,7 @@ function Shell() {
   const groupView = owner && !ownerInSchool && !(cleanPath === "/app/school-home" && schoolPicked);
   // Owner home has no side menu; inside a section only that section's menu shows; shared pages (profile…) keep the last section.
   const noSidebar = owner && section === null;
-  const baseNav = [...NAV_BY_ROLE[active.role], "profile", "support", ...(ct.includes("circulars") ? ["circulars"] : []), ...(ct.includes("groups") ? ["comm_groups"] : []), ...(ct.includes("manage") ? ["comm_manage"] : []), ...(pcRole && pc.data?.enabled && (pc.data.caps.view || active.role === "principal") ? ["procurement"] : []), ...(pcRole && hasKind(mt.data, "school") ? ["maintenance"] : []), ...(pcRole && (hasKind(mt.data, "bus") || canFleet(mt.data)) ? ["bus_maintenance"] : []), ...(pcRole && hasAdmissions(ad.data) ? ["admissions"] : []),
+  const baseNav = [...NAV_BY_ROLE[active.role], "profile", "support", ...(ct.includes("circulars") ? ["circulars"] : []), ...(ct.includes("groups") ? ["comm_groups"] : []), ...(ct.includes("manage") ? ["comm_manage"] : []), ...(pcRole && pc.data?.enabled && (pc.data.caps.view || active.role === "principal") ? ["procurement"] : []), ...(pcRole && hasKind(mt.data, "school") ? ["maintenance", "properties"] : []), ...(pcRole && (hasKind(mt.data, "bus") || canFleet(mt.data)) ? ["bus_maintenance"] : []), ...(pcRole && hasAdmissions(ad.data) ? ["admissions"] : []),
     // owner-granted school permissions (perm_my_school) add their pages; the server re-checks every action
     ...(sp?.["gate.operate"] || sp?.["attendance.approve"] || sp?.["attendance.follow"] || sp?.["attendance.view"] || sp?.["attendance.record"] ? ["attendance"] : []), ...(sp?.["gate.operate"] ? ["station"] : []), ...(!owner && (sp?.["notices.view"] || sp?.["notices.send"]) ? ["hub_notices"] : []), ...(owner || sp?.["org_docs.view"] ? ["org_docs"] : []), ...(owner || sp?.["school_map.view"] ? ["school_map"] : []), ...(sp?.["health.view"] || sp?.["health.record"] || sp?.["health.manage"] ? ["health"] : []), ...(owner || sp?.["people.view"] ? ["tags"] : []), ...(owner || ["view", "replies", "autoreply", "media"].some((a) => sp?.[`chat_settings.${a}`]) ? ["chat_settings"] : []), ...(sp?.["groups.create"] ? ["comm_manage"] : []), ...(evGranted && active.role !== "guardian" ? ["evaluation"] : []), ...(hrGranted ? ["hr", "hr_training"] : []), ...(myHr.data && !(myHr.data as { pending?: boolean }).pending ? ["my_hr"] : []), ...(hasEvents(evt.data) ? ["events"] : []), ...(!owner && sp?.["student_finance.view"] ? ["finance"] : [])] as NavKey[];
   // base-role tools the owner stopped for this person (perm_my_school bt_*; the server blocks them too)
@@ -258,7 +259,7 @@ function Shell() {
   }
   const opsOnly = ops.opsOnly;
   if (ops.central) baseNav.push("hr");
-  if (opsOnly) baseNav.splice(0, baseNav.length, ...baseNav.filter((k) => ["home", "finance", "profile", "support", "notifications", "communication", "procurement", "maintenance", "bus_maintenance", "admissions", "evaluation", "hr", "my_hr", "events", "automation", ...delegatedPages, ...(peopleRead.data === true || sp?.["people_family.view"] || sp?.["people_family.edit"] ? ["students", "guardians"] : []), ...(sp?.["people.view"] ? ["tags"] : []), ...(ops.asst ? ["schedule", "attendance"] : [])].includes(k)));
+  if (opsOnly) baseNav.splice(0, baseNav.length, ...baseNav.filter((k) => ["home", "finance", "profile", "support", "notifications", "communication", "procurement", "maintenance", "properties", "bus_maintenance", "admissions", "evaluation", "hr", "my_hr", "events", "automation", ...delegatedPages, ...(peopleRead.data === true || sp?.["people_family.view"] || sp?.["people_family.edit"] ? ["students", "guardians"] : []), ...(sp?.["people.view"] ? ["tags"] : []), ...(ops.asst ? ["schedule", "attendance"] : [])].includes(k)));
   if (ops.asst && !sp?.["school_schedule.view"] && !delegatedPages.includes("schedule")) baseNav.splice(0, baseNav.length, ...baseNav.filter((k) => k !== "schedule"));
   if (ops.asst && !(sp?.["attendance.view"] || sp?.["attendance.record"])) baseNav.splice(0, baseNav.length, ...baseNav.filter((k) => k !== "attendance"));
   if (mqSecs.length || mqCaps.data?.owner) baseNav.push("calls");

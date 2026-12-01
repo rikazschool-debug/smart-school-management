@@ -18,7 +18,7 @@ async def main():
         await o.screenshot(path=SH + "board_desktop.png")
         n_active = await o.locator("table tbody tr").count()
         await o.get_by_role("button", name="خططي").click(); await o.wait_for_function(f"document.querySelectorAll('table tbody tr').length > {n_active}", timeout=20000); check("clicking «خططي» card includes drafts", True)
-        await o.get_by_role("button", name="المغلقة").click(); await o.wait_for_function("[...document.querySelectorAll('table tbody tr')].every(r => r.innerText.includes('مغلقة')) || document.body.innerText.includes('لا توجد خطط مطابقة')", timeout=20000); check("closed card shows only closed plans", True)
+        await o.get_by_role("button", name="المغلقة").click(); await o.wait_for_function("[...document.querySelectorAll('table tbody tr')].every(r => r.innerText.includes('مغلقة')) || document.body.innerText.includes('لا توجد خطط مط��بق��')", timeout=20000); check("closed card shows only closed plans", True)
         await o.get_by_role("button", name="المغلقة").click(); await o.locator("table tbody tr").first.wait_for(timeout=20000)
         await o.get_by_label("المقرر", exact=True).select_option(index=1); await o.locator("table tbody tr").first.wait_for(timeout=20000); check("course filter keeps the course's plans", await o.locator("table tbody tr").count() > 0)
         async with o.expect_download(timeout=30000) as dl: await o.get_by_role("button", name="Excel").first.click()

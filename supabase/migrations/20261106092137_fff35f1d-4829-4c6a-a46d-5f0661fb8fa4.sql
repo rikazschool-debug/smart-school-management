@@ -37,7 +37,7 @@ begin
   if e.user_id = auth.uid() and not exists(select 1 from memberships m where m.org_id=e.org_id and m.user_id=auth.uid() and m.role='org_owner' and m.is_active) then raise exception 'لا يعدّل الموظف عنوانه من هنا'; end if;
   foreach k in array array['city','district','street','building','postal_code','details'] loop
     v := nullif(btrim(coalesce(_p->>k,'')),'');
-    if v is not null and length(v) > (case when k='details' then 300 else 100 end) then raise exception 'قيمة الحقل % أطول من المسموح', k; end if;
+    if v is not null and length(v) > (case when k='details' then 300 else 100 end) then raise exception 'قيمة الحقل % أطول م�� المسموح', k; end if;
     vals := vals || jsonb_build_object(k, v);
   end loop;
   if vals->>'postal_code' is not null and vals->>'postal_code' !~ '^[0-9]{5}$' then raise exception 'الرمز البريدي 5 أرقام'; end if;

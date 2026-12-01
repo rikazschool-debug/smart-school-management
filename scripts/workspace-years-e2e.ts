@@ -100,7 +100,7 @@ try {
     must(await admin.from("enrollments").insert({ school_id: school, student_id: id, year_id: year, section_id: section, status: labelStatus(tag), start_date: tag === "old" ? "2025-08-01" : "2026-08-01" }).select("id"), "enrollment");
   }
   function labelStatus(tag: string) { return tag === "old" ? "ended" : "active"; }
-  const guardianId = must(await admin.from("guardians").insert({ school_id: A, full_name: "ولي أمر القبول", user_id: guardian.id }).select("id").single(), "guardian").id;
+  const guardianId = must(await admin.from("guardians").insert({ school_id: A, full_name: "ولي أم�� القبول", user_id: guardian.id }).select("id").single(), "guardian").id;
   for (const tag of ["current", "sibling"]) must(await admin.from("student_guardians").insert({ school_id: A, student_id: students[tag], guardian_id: guardianId, relationship: "father", verified: true, can_follow: true }).select("id"), "guardian link");
   const subject = must(await admin.from("subjects").insert({ school_id: A, name: "علوم" }).select("id").single(), "subject").id;
   const term = must(await admin.from("terms").select("id").eq("year_id", ay["current"]).limit(1).single(), "current term").id;

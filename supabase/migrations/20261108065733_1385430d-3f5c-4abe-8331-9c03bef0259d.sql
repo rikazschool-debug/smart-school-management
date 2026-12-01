@@ -400,7 +400,7 @@ language sql stable security definer set search_path to 'public' as $$
 
 create or replace function public.class_group_migrate(_school uuid) returns jsonb language plpgsql security definer set search_path to 'public' as $$
 declare b jsonb; a jsonb; begin
-  if not is_school_principal(_school) then raise exception 'ا��انتقال لمدير المدرسة أو المالك فقط'; end if;
+  if not is_school_principal(_school) then raise exception 'الانتقال لمدير المدرسة أو المالك فقط'; end if;
   b := _cg_counts(_school);
   perform _sync_school_classes(_school);
   update conversations set status='archived', updated_at=now() where school_id=_school and group_type='course' and status='active';

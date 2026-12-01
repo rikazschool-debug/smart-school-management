@@ -672,7 +672,7 @@ end $$;
 create or replace function public.publish_results(_hw uuid, _subs uuid[]) returns int language plpgsql security definer set search_path=public as $$
 declare h record; g record; n int := 0; begin
   select * into h from homework where id=_hw;
-  if h is null or not is_course_teacher(h.course_id) then raise exception 'غير مصرح'; end if;
+  if h is null or not is_course_teacher(h.course_id) then raise exception 'غ��ر مصرح'; end if;
   for g in select * from homework_grades where homework_id=_hw and status='graded' and published_at is null and not needs_review and (_subs is null or submission_id = any(_subs)) for update loop
     update homework_grades set status='published', published_at=now() where id=g.id;
     perform _hw_event(_hw, g.student_id, 'result_published', jsonb_build_object('score', g.score));

@@ -207,7 +207,7 @@ do $$ declare sid uuid; begin for sid in select id from public.sections loop per
 create or replace function public.conv_send_block(_conv uuid) returns text language plpgsql stable security definer set search_path=public as $$
 declare c record; m record; begin
   select * into c from conversations where id=_conv;
-  if c is null then return 'المحادثة غير موجودة'; end if;
+  if c is null then return 'ال��حا��ثة غير موجودة'; end if;
   select * into m from conversation_members where conversation_id=_conv and user_id=auth.uid() and left_at is null;
   if m is null or not conv_access_ok(_conv) then return 'لست عضوًا في هذه المحادثة'; end if;
   if c.status='archived' then return case when c.group_type='section' then 'أُرشف العام الدراسي أو المجموعة؛ الإرسال متوقف' else 'المحادثة مؤرشفة؛ الإرسال متوقف' end; end if;
@@ -215,7 +215,7 @@ declare c record; m record; begin
   if c.kind='group' and c.post_policy='moderators' and m.role not in ('owner','moderator') then
     return case when c.group_type='section' then 'المجموعة لإعلانات المعلمين فقط' else 'النشر في هذه المجموعة للمشرفين فقط' end; end if;
   if c.kind='family' and not _family_ok(c.student_id, c.guardian_id, c.staff_user_id, c.staff_kind) then return 'انتهت العلاقة التعليمية أو الأسرية التي قامت عليها المحادثة؛ متاحة للقراءة فقط'; end if;
-  if c.kind='student' and not _student_ok(c.student_id, c.staff_user_id) then return '��نتهت العلاقة التعليمية بين المعلم والطالب؛ المحادثة للقراءة فقط'; end if;
+  if c.kind='student' and not _student_ok(c.student_id, c.staff_user_id) then return 'انتهت العلاقة التعليمية بين المعلم والطالب؛ المحادثة للقراءة فقط'; end if;
   if c.kind='direct' then
     if not coalesce((select staff_direct_enabled from comm_settings where school_id=c.school_id), true) and not can_manage_school(c.school_id) then return 'أوقفت الإدارة الرسائل الخاصة بين الموظفين؛ مجموعات العمل متاحة'; end if;
     if exists(select 1 from conversation_members o where o.conversation_id=_conv and o.left_at is null and not _eligible_staff(c.org_id, c.school_id, o.user_id)) then return 'الطرف الآخر لم يعد عضوًا ساريًا في المدرسة'; end if;
