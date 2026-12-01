@@ -31,7 +31,7 @@ const PK = env.VITE_SUPABASE_PUBLISHABLE_KEY;
 const shim = (input: any, init: any = {}) => { const h = new Headers(init.headers); if (h.get("Authorization") === `Bearer ${PK}`) h.delete("Authorization"); h.set("apikey", PK); return fetch(input, { ...init, headers: h }); };
 const run = Date.now(), pw = "Test-" + crypto.randomUUID();
 const NAMES: Record<string, string> = { owner: "مالك المجموعة", other: "مالك مؤسسة أخرى", p1: "مدير المدرسة الأولى", g1: "ولي أمر الأولى",
-  t1: "معلم الأولى", t2: "معلم الثانية", t3: "معلم ا��ثالثة", t4: "معلم الرابعة", x1: "معلم خارج المجموعة 1", x2: "معلم خارج المجموعة 2", a1: "إداري الأولى", a2: "إداري الثانية" };
+  t1: "معلم الأولى", t2: "معلم الثانية", t3: "معلم الثالثة", t4: "معلم الرابعة", x1: "معلم خارج المجموعة 1", x2: "معلم خارج المجموعة 2", a1: "إداري الأولى", a2: "إداري الثانية" };
 const users: Record<string, { id: string; email: string }> = {};
 mkdirSync(DIR, { recursive: true });
 const orgs: string[] = []; const S: string[] = []; const groups: string[] = [];
@@ -52,7 +52,7 @@ async function mkOrg(who: string, name: string, first: string) {
 }
 const org = await mkOrg("owner", "مجموعة تجربة الفروع الأربعة", "مدرسة الأولى");
 S.push((await admin.from("schools").select("id").eq("org_id", org).single()).data!.id);
-for (const n of ["مدرسة الثانية", "مدرسة الثالثة", "مدرسة الرابعة"]) S.push((await admin.from("schools").insert({ org_id: org, name: n }).select("id").single()).data!.id);
+for (const n of ["مدرسة الثانية", "مدرسة الثالثة", "مدرسة الرابع��"]) S.push((await admin.from("schools").insert({ org_id: org, name: n }).select("id").single()).data!.id);
 S.forEach((s) => tr.addSchool(s)); save();
 const other = await mkOrg("other", "مؤسسة أخرى للتجربة", "مدرسة خارجية");
 const OS = (await admin.from("schools").select("id").eq("org_id", other).single()).data!.id; S.push(OS); tr.addSchool(OS); save();

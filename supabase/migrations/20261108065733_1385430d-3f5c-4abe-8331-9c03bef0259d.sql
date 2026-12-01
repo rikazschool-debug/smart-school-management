@@ -111,7 +111,7 @@ declare s record; y record; cid uuid; c record; u record; key text := 'class:' |
     else
       insert into conversation_members(conversation_id, user_id, role, source, reasons, visible_from)
         values (cid, u.uid, u.r, case when u.reasons='{manual}' then 'manual' else 'derived' end, u.reasons, case when c.history_policy='full' then '-infinity'::timestamptz else now() end);
-      perform _notify(u.uid, s.school_id, 'group', 'أُضفت إلى مجموعة الفصل: ' || c.title, 'عضوية تلق��ئية من التسكين أو التكليف أو العلاقة', _conv_link(cid), 'cls-add:' || cid || ':' || u.uid || ':' || extract(epoch from now())::bigint);
+      perform _notify(u.uid, s.school_id, 'group', 'أُضفت إلى مجموعة الفصل: ' || c.title, 'عضوية تلقائية من التسكين أو التكليف أو العلاقة', _conv_link(cid), 'cls-add:' || cid || ':' || u.uid || ':' || extract(epoch from now())::bigint);
       insert into comm_audit(org_id, school_id, conversation_id, action, details) values (c.org_id, s.school_id, cid, 'derived_add', jsonb_build_object('user', u.uid, 'reasons', u.reasons));
     end if;
   end loop;

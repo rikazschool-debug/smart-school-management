@@ -50,7 +50,7 @@ async def main():
         check("6 HR activates; shows who/when", "مفعّل" in await card.inner_text() and "مسؤولة الموارد البشرية" in await card.inner_text(), await card.inner_text())
         await h.screenshot(path=SH + "hr_active.png")
         await pr.reload(); await pr.wait_for_timeout(2500); await settle(pr); t = await pr.locator("main").inner_text()
-        check("7 active: own file + menu item", "مديرة مدرسة" in t and await pr.get_by_role("link", name="ملفي ��لوظيفي").count() > 0, t[:300])
+        check("7 active: own file + menu item", "مديرة مدرسة" in t and await pr.get_by_role("link", name="ملفي الوظيفي").count() > 0, t[:300])
         check("8 active: still no HR menu", "الموارد البشرية" not in await nav_text(pr))
         _, m = await login(br, "pr", "/app/my-employment", 390, 844); await settle(m)
         t = await m.locator("main").inner_text(); sw = await m.evaluate("document.documentElement.scrollWidth")

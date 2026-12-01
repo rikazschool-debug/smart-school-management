@@ -152,7 +152,7 @@ async function main() {
   check("done session in the future refused", !!(await co.c.rpc("edu_case_session_save", { _p: { case_ids: [caseId], mode: "individual", status: "done", session_date: tomorrow, activity: "جلسة" } })).error);
   check("teacher cannot add a case session", !!(await t1.c.rpc("edu_case_session_save", { _p: { case_ids: [caseId], mode: "individual", status: "planned", session_date: tomorrow, activity: "جلسة" } })).error);
   check("group session with one case refused", !!(await co.c.rpc("edu_case_session_save", { _p: { case_ids: [caseId], mode: "group", topic: "مهارات", status: "planned", session_date: tomorrow, activity: "x y" } })).error);
-  const ap = await co.c.rpc("edu_case_session_save", { _p: { case_ids: [caseId], mode: "individual", status: "planned", session_date: tomorrow, start_time: "09:30", place: "مكتب الت��جيه", activity: "مراجعة الانتظام", goal_index: 0 } });
+  const ap = await co.c.rpc("edu_case_session_save", { _p: { case_ids: [caseId], mode: "individual", status: "planned", session_date: tomorrow, start_time: "09:30", place: "مكتب التوجيه", activity: "مراجعة الانتظام", goal_index: 0 } });
   check("counselor books an individual appointment", !ap.error, ap.error); const apId = (ap.data as any)?.ids?.[0];
   const gr = await co.c.rpc("edu_case_session_save", { _p: { case_ids: [caseId, c2], mode: "group", topic: "إدارة الوقت", status: "done", session_date: today, activity: "نشاط جماعي عن تنظيم الوقت", per: { [c2]: { attended: false } } } });
   check("group session recorded for two cases with per-student attendance", !gr.error && (gr.data as any).ids.length === 2, gr.error);

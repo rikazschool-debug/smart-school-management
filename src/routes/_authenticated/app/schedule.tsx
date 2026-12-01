@@ -71,7 +71,7 @@ function SlotCard({ s, show, sub, problem }: { s: Row; show: ("teacher" | "secti
   const l = slotLabelL(s);
   return (
     <div className={`rounded-md p-1.5 text-xs leading-5 ${problem ? "bg-destructive/10 ring-1 ring-destructive" : "bg-primary/10"} ${s["pinned"] ? "border-s-4 border-primary" : ""}`} data-testid="slot" data-pinned={s["pinned"] ? "1" : "0"}>
-      <p className="font-semibold text-foreground">{s["pinned"] && <span aria-label={tr("w27.0032")} title={tr("w27.0033")}>📌 </span>}{l.subject}</p>
+      <p className="font-semibold text-foreground">{s["pinned"] && <span aria-label={tr("w27.0032")} title={tr("w27.0033")}>�� </span>}{l.subject}</p>
       {problem && <p className="font-semibold text-destructive">⚠ {problem}</p>}
       {show.includes("section") && <p>{l.section}</p>}
       {show.includes("teacher") && <p className={sub ? "line-through opacity-60" : ""}>{l.teacher}</p>}

@@ -51,7 +51,7 @@ declare s uuid; mid uuid; mids uuid[] := '{}'; r jsonb; added int := 0; br app_r
   if coalesce(array_length(_schools,1),0) = 0 then raise exception 'اختر فرعًا واحدًا على الأقل'; end if;
   if exists(select 1 from unnest(_schools) x where school_org(x) is distinct from _org) then raise exception 'فرع خارج المؤسسة'; end if;
   if exists(select 1 from memberships m where m.user_id=_uid and m.role in ('student','guardian')) then raise exception 'حسابات الطلاب وأولياء الأمور لا تُمنح أدوار الموظفين'; end if;
-  if exists(select 1 from memberships m where m.user_id=_uid and m.org_id is distinct from _org) then raise exception 'الحساب مرتبط ��مؤسسة أخرى'; end if;
+  if exists(select 1 from memberships m where m.user_id=_uid and m.org_id is distinct from _org) then raise exception 'الحساب مرتبط بمؤسسة أخرى'; end if;
   if _is_new then
     if _username !~ '^[a-z0-9][a-z0-9._-]{2,29}$' then raise exception 'اسم المستخدم غير صالح'; end if;
     if exists(select 1 from staff_logins where lower(username)=lower(_username)) then raise exception 'اسم المستخدم مستخدم من قبل؛ اختر اسمًا آخر'; end if;

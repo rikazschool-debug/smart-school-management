@@ -80,7 +80,7 @@ begin
     ('bus',1,'محرك',false,array['لا يعمل','حرارة','تسريب زيت']),
     ('bus',2,'فرامل',false,array['ضعف الفرامل','صوت','فرامل اليد']),
     ('bus',3,'إطارات',false,array['ثقب','تآكل','ضبط زوايا']),
-    ('bus',4,'كهرباء',false,array['بطارية','إنارة','حساسات']),
+    ('bus',4,'كهرباء',false,array['بطارية','إنارة','حساسا��']),
     ('bus',5,'تكييف',false,array['لا يبرد','تسريب']),
     ('bus',6,'هيكل',false,array['أبواب','زجاج','مقاعد','صدمات']),
     ('bus',7,'صيانة دورية',false,array['تغيير زيت','فحص دوري','فلاتر']),
@@ -406,7 +406,7 @@ begin
     if n.status='waiting_parts' and r.status<>'waiting_parts' then perform _mt_note(n, n.requested_by, 'بانتظار قطع أو جهة خارجية', 'wait:'||n.rev); end if;
 
   elsif _action = 'submit_completion' then
-    if not is_exec or r.status not in ('in_progress','scheduled','returned','waiting_parts') then raise exception 'طلب اعتماد الإنجاز ل��مس��ول المسند بعد البدء'; end if;
+    if not is_exec or r.status not in ('in_progress','scheduled','returned','waiting_parts') then raise exception 'طلب اعتماد الإنجاز للمسؤول المسند بعد البدء'; end if;
     if body is null or length(body) < 5 then raise exception 'صف الأعمال المنفذة'; end if;
     update mt_requests set status='awaiting_approval', progress=100, completed_by=me, completion_note=body, submitted_at=now(), rev=rev+1, updated_at=now() where id=_id returning * into n;
     perform _mt_ev(_id,'submit_completion','public',body,null,jsonb_build_object('test_notes',_data->>'test_notes'));

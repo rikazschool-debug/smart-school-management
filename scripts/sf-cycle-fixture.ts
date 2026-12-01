@@ -30,7 +30,7 @@ process.on("uncaughtException", async (e) => { console.error("setup failed:", e.
 const owner = await user("owner", "مدير النظام التجريبي"), acc = await user("accountant", "محاسب تجريبي"), parent = await user("guardian", "عبدالله ولي أمر تجريبي");
 const org = must(await owner.c.rpc("create_organization", { _org_name: `دورة مالية تجريبية ${run}`, _school_name: "مدرسة الدورة أ" }), "org") as string;
 const A = must(await admin.from("schools").select("id").eq("org_id", org).single(), "school")!.id as string;
-const B = must(await admin.from("schools").insert({ org_id: org, name: "مدرسة الدورة ب" }).select("id").single(), "schoolB")!.id as string;
+const B = must(await admin.from("schools").insert({ org_id: org, name: "��درسة الدورة ب" }).select("id").single(), "schoolB")!.id as string;
 must(await admin.from("memberships").insert({ user_id: acc.id, org_id: org, school_id: A, role: "teacher" }), "m-acc");
 must(await owner.c.rpc("perm_apply", { _org: org, _user: acc.id, _changes: { overrides: ["view", "collect", "discount", "transport", "export"].map((action) => ({ section: "student_finance", action, effect: "grant", scope: "branch" })) }, _reason: "اختبار دورة المالية" }), "grant");
 async function year(sid: string, name: string, start: string, end: string, cur: boolean, mid: string) {

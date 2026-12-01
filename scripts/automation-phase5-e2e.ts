@@ -172,7 +172,7 @@ try {
   check("another group's owner cannot reach this group", deniedB === fns.length, deniedB);
   check("signed-out callers are refused", deniedAnon === fns.length, deniedAnon);
   check("signed-in users cannot read the trace or pool tables directly", ((await pr.c.from("au_trace").select("id")).data ?? []).length === 0 && ((await pr.c.from("test_pool_claims").select("user_id")).data ?? []).length === 0);
-  check("layout size is bounded", !!(await call(owner, "au_rule_save_full", { _org: org, _id: null, _name: "كبير", _description: "", _event: "adm.task.overdue", _schools: null, _def: def, _layout: { v: 1, pad: "x".repeat(120000) } })).error);
+  check("layout size is bounded", !!(await call(owner, "au_rule_save_full", { _org: org, _id: null, _name: "كبي��", _description: "", _event: "adm.task.overdue", _schools: null, _def: def, _layout: { v: 1, pad: "x".repeat(120000) } })).error);
 
   // ---------- 10. load ----------
   const big = Array.from({ length: 200 }, (_, i) => n(`a${i}`, "notify", { title: "إشعار", recipients: ["assigner"] }));

@@ -40,7 +40,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
     'sections', jsonb_build_array(jsonb_build_object('key','procurement','label','المشتريات والعهد المالية','parent','finance',
       'actions', jsonb_build_array('view','create','edit','review','approve','disburse','cancel','export','settings'))),
     'actions', jsonb_build_object('view','عرض','create','إنشاء','edit','تعديل','assign','إسناد','review','مراجعة','approve','اعتماد','publish','نشر','disburse','صرف','cancel','إلغاء','export','تصدير','settings','إدارة إعدادات'),
-    'scopes', jsonb_build_object('own','سجلاته فقط','assigned','المسند إليه','branch','فروع مح��دة','org','المؤسسة كاملة'))
+    'scopes', jsonb_build_object('own','سجلاته فقط','assigned','المسند إليه','branch','فروع محددة','org','المؤسسة كاملة'))
 $$;
 create or replace function public._perm_valid(_section text, _action text, _scope text) returns boolean language sql immutable as $$
   select _section='procurement'

@@ -9,7 +9,7 @@ def check(n, c, e=""):
 async def editor(br):
     ctx = await br.new_context(viewport={"width": 1280, "height": 1800}); o = await ctx.new_page(); o.errs = []; o.on("pageerror", lambda e: o.errs.append(str(e)))
     await sign_in(o, B, F["users"]["sup"], F["pw"]); await o.wait_for_function("location.pathname.startsWith('/app')", timeout=30000); await o.goto(B + "/app/remedial-plans")
-    await o.get_by_role("tab", name="خطط المعلمين").click(); await o.get_by_text("خطة تحس��ن", exact=True).first.click()
+    await o.get_by_role("tab", name="خطط المعلمين").click(); await o.get_by_text("خطة تحسين", exact=True).first.click()
     await o.get_by_role("dialog").get_by_role("button", name="تعديل").click(); await o.locator("#tp-title").wait_for(timeout=20000); return ctx, o
 async def toasts(o): return " ".join(await o.locator("[data-sonner-toast]").all_inner_texts())
 async def main():

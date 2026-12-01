@@ -232,7 +232,7 @@ create function public.sf_create_tuition(_student uuid,_year uuid) returns void 
 create function public.sf_transport_save(_student uuid,_year uuid,_term integer,_p jsonb) returns void language plpgsql security definer set search_path=public as $$
  declare st students; b mt_buses; old sf_transport; price sf_prices; ob sf_obligations; a boolean; val numeric; n integer; begin
  select * into st from students where id=_student for update; perform _sf_guard(st.school_id,'transport');
- if _term not in(1,2) or not exists(select 1 from enrollments where student_id=st.id and year_id=_year and status='active') then raise exception 'تسجيل الطالب أو الفصل غير صالح'; end if;
+ if _term not in(1,2) or not exists(select 1 from enrollments where student_id=st.id and year_id=_year and status='active') then raise exception 'تسجيل الطالب أو الفصل غير ص��لح'; end if;
  select * into old from sf_transport where student_id=st.id and year_id=_year and term=_term;
  a:=coalesce((_p->>'active')::boolean,false);
  if a then
@@ -337,7 +337,7 @@ create function public.sf_get(_student uuid,_year uuid default null) returns jso
  declare st students; s schools; family boolean; staff boolean; r jsonb; begin
  select * into st from students where id=_student; select * into s from schools where id=st.school_id;
  staff:=coalesce(_sf_ok(st.school_id,'view'),false); family:=auth.uid() is not null and coalesce(is_guardian_of(st.id),false) and exists(select 1 from enrollments where student_id=st.id and status='active');
- if st.id is null or not s.is_active or not section_enabled(s.org_id,'finance') or not (staff or family) then raise exception 'غ��ر مصرح' using errcode='42501'; end if;
+ if st.id is null or not s.is_active or not section_enabled(s.org_id,'finance') or not (staff or family) then raise exception 'غير مصرح' using errcode='42501'; end if;
  r:=jsonb_build_object('student',jsonb_build_object('id',st.id,'name',st.full_name,'school_id',s.id,'school',s.name),'mode','operational','accounting_status','disabled','updated_at',now(),
  'caps',jsonb_build_object('setup',staff and _sf_ok(s.id,'setup'),'collect',staff and _sf_ok(s.id,'collect'),'discount',staff and _sf_ok(s.id,'discount'),'transport',staff and _sf_ok(s.id,'transport'),'export',staff and _sf_ok(s.id,'export')),
  'years',coalesce((select jsonb_agg(jsonb_build_object('id',y.id,'name',y.name)) from academic_years y where y.school_id=s.id),'[]'),

@@ -395,7 +395,7 @@ begin
   p := public.attendance_policy(s.school_id, d);
   if p.id is null or not public.att_is_school_day(p, d) then raise exception 'اليوم ليس يوم دراسة'; end if;
   if _kind not in ('quick','permission') then raise exception 'نوع غير صحيح'; end if;
-  if _kind='quick' and lt < p.day_end then raise exception 'الاستلام السريع بع�� نهاية الدوام (%). أثناء الدوام قدّم استئذانًا', to_char(p.day_end,'HH24:MI'); end if;
+  if _kind='quick' and lt < p.day_end then raise exception 'الاستلام السريع بعد نهاية الدوام (%). أثناء الدوام قدّم استئذانًا', to_char(p.day_end,'HH24:MI'); end if;
   if _kind='permission' and coalesce(trim(_reason),'')='' then raise exception 'سبب الاستئذان مطلوب'; end if;
   if _person is null then pname := g.full_name;
   else

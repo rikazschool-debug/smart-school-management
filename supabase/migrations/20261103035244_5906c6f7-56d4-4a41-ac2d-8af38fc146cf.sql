@@ -42,7 +42,7 @@ declare before jsonb; after jsonb; org uuid := school_org(_school); begin
     insert into vice_scopes(school_id, vice_user_id, department_id) select _school, _user, x from (select distinct unnest(coalesce(_departments,'{}')) x) d;
     insert into vice_scopes(school_id, vice_user_id, teacher_id) select _school, _user, x from (select distinct unnest(coalesce(_teachers,'{}')) x) d;
   else
-    if coalesce(array_length(_departments,1),0) > 0 then raise exception 'نطاق المشرف معلمون محددون فقط'; end if;
+    if coalesce(array_length(_departments,1),0) > 0 then raise exception 'نطاق المشرف مع��مون محددون فقط'; end if;
     select jsonb_build_object('teachers', coalesce(jsonb_agg(teacher_id),'[]')) into before from supervisor_teachers where school_id=_school and supervisor_user_id=_user;
     delete from supervisor_teachers where school_id=_school and supervisor_user_id=_user;
     insert into supervisor_teachers(school_id, supervisor_user_id, teacher_id) select _school, _user, x from (select distinct unnest(coalesce(_teachers,'{}')) x) d;
