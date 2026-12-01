@@ -76,7 +76,7 @@ create function public.perm_catalog() returns jsonb language sql stable security
  s as (select coalesce(jsonb_agg(jsonb_build_object('key',sec,'label',sl,'parent','automation','actions',acts,'scopes','["org"]'::jsonb,'labels',labs,'sensitive',sec='au_control') order by o),'[]'::jsonb) j
        from (select sec, min(sec_label) sl, min(o) o, jsonb_agg(act order by ao) acts, jsonb_object_agg(act,label) labs from _au_perm_list() group by sec) q)
  select jsonb_set(jsonb_set(b.c,'{sections}', coalesce(b.c->'sections','[]'::jsonb) || s.j
-          || jsonb_build_array(jsonb_build_object('key','au_settings_info','label','مركز الأتمتة — الإعدادات والإيقاف الطارئ','parent','automation','actions','[]'::jsonb,'scopes','[]'::jsonb,
+          || jsonb_build_array(jsonb_build_object('key','au_settings_info','label','مركز الأتمتة — الإعدادات والإيقاف ا��طارئ','parent','automation','actions','[]'::jsonb,'scopes','[]'::jsonb,
              'locked_reason','إعدادات المحرك والإيقاف الطارئ لمدير النظام فقط ولا تُفوَّض'))),
         '{areas}', coalesce(b.c->'areas','[]'::jsonb) || '[{"key":"automation","label":"مركز الأتمتة الذكية"}]'::jsonb)
  from b, s

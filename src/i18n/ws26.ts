@@ -477,7 +477,7 @@ const ar: Dict = {
   "ws26.guidance_cases.459": "اسم الطالب أو C‑Smart",
   "ws26.guidance_cases.460": "شعبة {p0}",
   "ws26.guidance_cases.461": "مصدر الحالة",
-  "ws26.guidance_cases.462": "الأولوية",
+  "ws26.guidance_cases.462": "الأول��ية",
   "ws26.guidance_cases.463": "مجال الاحتياج",
   "ws26.guidance_cases.464": "المجال تصنيف عمل تربوي، وليس تشخيصًا طبيًا أو نفسيًا.",
   "ws26.guidance_cases.465": "ما الذي يحتاجه الطالب من دعم؟ اكتفِ بالحد الأدنى اللازم من المعلومات.",

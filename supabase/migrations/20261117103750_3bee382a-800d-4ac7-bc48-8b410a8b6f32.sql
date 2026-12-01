@@ -106,7 +106,7 @@ begin
     {"title":"الاحتياج","fields":[
       {"key":"need","label":"وصف الاحتياج","type":"textarea","required":true},
       {"key":"domain","label":"المجال","type":"select","options":["التدريس","نواتج التعلم","التوجيه الطلابي","الأنشطة المدرسية"]},
-      {"key":"scope","label":"يشمل","type":"select","options":["معلمًا واحدًا","مجموعة معلمين","قسمًا","الفرع"]},
+      {"key":"scope","label":"يشم��","type":"select","options":["معلمًا واحدًا","مجموعة معلمين","قسمًا","الفرع"]},
       {"key":"priority","label":"الأولوية","type":"select","options":["عالية","متوسطة","منخفضة"]},
       {"key":"proposed_support","label":"الدعم المقترح","type":"select","options":["برنامج تدريبي","تدريس مصغر","زيارة تبادلية","قراءة موجهة","مجتمع تعلم مهني","إرشاد فردي"]},
       {"key":"teacher_view","label":"رأي المعلم","type":"textarea","help":"اختياري؛ لا يغيّر حالة الاحتياج."}]}]}},
@@ -207,7 +207,7 @@ begin
    "spec":{"approve":"principal","create":["supervisor"],"sections":[
     {"title":"النشرة","fields":[
       {"key":"title","label":"العنوان","type":"text","required":true},
-      {"key":"audience","label":"الجمهور","type":"select","required":true,"options":["المعلم��ن المسندون","القسم","الفرع"]},
+      {"key":"audience","label":"الجمهور","type":"select","required":true,"options":["المعلمون المسندون","القسم","الفرع"]},
       {"key":"purpose","label":"الهدف من النشرة","type":"textarea","required":true},
       {"key":"body","label":"المحتوى","type":"textarea","required":true},
       {"key":"practice","label":"تطبيق مقترح في الصف","type":"textarea","example":"جرّب بطاقة خروج من سؤالين في حصتين هذا الأسبوع."}]},

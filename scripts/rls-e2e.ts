@@ -222,7 +222,7 @@ const r1 = await owner.c.rpc("start_timetable_revision", { _id: tt.id });
 const rv2 = await owner.c.rpc("start_timetable_revision", { _id: tt.id });
 check("revision draft idempotent", !!r1.data && r1.data === rv2.data, [r1, rv2]);
 await owner.c.from("timetable_slots").update({ period_id: p2.id, day: 1 }).eq("timetable_id", r1.data).eq("course_id", course.id);
-const stale = await ins("timetables", { year_id: year.id, name: "م��ودة قديمة" });
+const stale = await ins("timetables", { year_id: year.id, name: "مسودة قديمة" });
 const stalePub = await owner.c.rpc("publish_timetable", { _id: stale.id, _effective_from: D });
 check("unbased draft cannot overwrite published", !!stalePub.error, stalePub.error);
 const pub2 = await owner.c.rpc("publish_timetable", { _id: r1.data, _effective_from: D2 });

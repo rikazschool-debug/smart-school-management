@@ -48,7 +48,7 @@ const teacher = teachers[0], peer = teachers[1]; if (!teacher || !peer) throw Er
 const assignment = await rpc("owner", "sv_asg_save", { _id: null, _rev: null, _p: { school_id: school, supervisor_id: getUser("sup2").id, teacher_ids: teachers, course_ids: [course.id], subject_ids: [subject.id], starts_at: new Date(Date.now() - 60000).toISOString(), ends_at: new Date(Date.now() + 86400000).toISOString(), reason: "اختبار المرحلة الثالثة فقط" } });
 const forms = await rpc("owner", "sv_form_list", { _org: org });
 for (const key of ["improvement_plan", "support_visit"]) { const f = forms.find((f: any) => f.key === key && f.is_template); if (!f) throw Error("template missing"); await rpc("owner", "sv_form_adopt", { _org: org, _template: f.id }); }
-const planData = { domain: "التدريس", priority: "تنويع التقويم الصفي", period_from: "2026-11-17", period_to: "2026-12-30", goals: [{ goal: "تنويع أسئلة التقويم", indicator: "شواهد صفية موثقة", owner: "المشرف", due: "2026-12-15" }], actions: [{ action: "زيارة ��متابعة", owner: "المشرف", due: "2026-12-10", evidence: "ملاحظة وصفية" }] };
+const planData = { domain: "التدريس", priority: "تنويع التقويم الصفي", period_from: "2026-11-17", period_to: "2026-12-30", goals: [{ goal: "تنويع أسئلة التقويم", indicator: "شواهد صفية موثقة", owner: "المشرف", due: "2026-12-15" }], actions: [{ action: "زيارة ومتابعة", owner: "المشرف", due: "2026-12-10", evidence: "ملاحظة وصفية" }] };
 const payload = { school_id: school, kind: "annual", year_id: year.id, data: {} };
 const plan = await rpc("sup2", "sv3_plan_save", { _id: null, _rev: null, _p: payload });
 let rec = await rpc("sup2", "sv_rec_get", { _id: plan }); check("incomplete draft saved and restored", rec.status === "draft" && Object.keys(rec.data).length === 0);

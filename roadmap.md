@@ -8,7 +8,7 @@
 - [x] Recheck repeated mobile-hook TS2686 report: current hook imports useState/useEffect explicitly; its only production consumer (sidebar) explicitly imports React; hook test passes; live / has no page errors or Vite error overlay. Report not reproduced; no code or secret changes.
 
 # Automation center handover (stages A–G, 7, 8, 9) — test only
-## Prompt 5 — closed-year financial setup (test only)
+## Prompt 5 ��� closed-year financial setup (test only)
 - [x] Freeze tuition/transport/discount configuration on the server and central UI; server 9/9, UI rules tested locally (signed-in presentation unverified).
 - [x] Verify 1,000 SAR historical debt → 400 SAR cash → 600 SAR and one internal receipt without repricing (live rollback + isolated delegated accountant).
 - [x] Server recheck: stage/grade management, KG course choices, two-school/year setup parity 4/4; seven-table 278-row baseline unchanged; targeted tests 66/66.

@@ -7,7 +7,7 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 create or replace function public._contact_label(_r app_role) returns text language sql immutable set search_path = public as $$
-  select case _r when 'principal' then 'مدير المدرسة' when 'vice_principal' then 'ا��وكيل' when 'student_affairs' then 'شؤون الطلاب'
+  select case _r when 'principal' then 'مدير المدرسة' when 'vice_principal' then 'الوكيل' when 'student_affairs' then 'شؤون الطلاب'
     when 'counselor' then 'المرشد الطلابي / الموجّه الطلابي' when 'org_owner' then 'إدارة المجموعة' else _r::text end
 $$;
 
