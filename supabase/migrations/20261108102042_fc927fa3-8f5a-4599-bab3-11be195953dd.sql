@@ -111,7 +111,7 @@ declare i evt_items; f evt_forms; r jsonb; begin
   select * into f from evt_forms where item_id = i.id;
   r := _evt_file_slot(i, _evt_file_field(_evt_fields_for((select fields from evt_form_versions where form_id=f.id and version=f.version), 'internal'), _field),
     'k:' || _client_key || ':' || _field, auth.uid(), _name, _mime, _size);
-  if r ? 'error' then raise exception '%', coalesce(r->>'message', 'محاولا�� كثيرة؛ انتظر قليلًا'); end if;
+  if r ? 'error' then raise exception '%', coalesce(r->>'message', 'محاولات كثيرة؛ انتظر قليلًا'); end if;
   return r;
 end $$;
 

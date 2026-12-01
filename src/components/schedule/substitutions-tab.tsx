@@ -154,7 +154,7 @@ function AffectedSlot({ s, a, date, history, onDone }: { s: Row; a: Row; date: s
         }}>
           {avail.isLoading ? <LoadingState /> : (
             <select className={sel + " sm:col-span-2"} aria-label={tr("w27.0051")} value={pick} onChange={(e) => setPick(e.target.value)}>
-              <option value="">��� {avail.data?.length ?? 0} {tr("w27.1652")}</option>
+              <option value="">— {avail.data?.length ?? 0} {tr("w27.1652")}</option>
               {avail.data?.map((t) => <option key={t["teacher_id"]} value={t["teacher_id"]}>{t["full_name"]}{t["same_department"] ? tr("w27.1653") : ""}</option>)}
             </select>
           )}

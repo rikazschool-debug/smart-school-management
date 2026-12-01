@@ -82,7 +82,7 @@ try {
   // ---- insurance
   check("branch-only cannot add company", has(await insB.c.rpc("hr_in_company_save", { _org: org, _id: null, _p: { name: "شركة" } }), "مستوى المؤسسة"));
   const C = (await ins.c.rpc("hr_in_company_save", { _org: org, _id: null, _p: { name: "شركة التأمين الوطنية", contact: "0110000000" } })).data as string;
-  check("bad policy dates refused", has(await ins.c.rpc("hr_in_policy_save", { _org: org, _id: null, _p: { company_id: C, policy_no: "P-1", start_date: day(10), end_date: day(5) } }), "الانتهاء"));
+  check("bad policy dates refused", has(await ins.c.rpc("hr_in_policy_save", { _org: org, _id: null, _p: { company_id: C, policy_no: "P-1", start_date: day(10), end_date: day(5) } }), "الانت��اء"));
   const POL = (await ins.c.rpc("hr_in_policy_save", { _org: org, _id: null, _p: { company_id: C, policy_no: "P-1", start_date: day(-100), end_date: day(20), alert_days: 30, classes: [{ name: "VIP", coverage: "شامل", annual_limit: 500000 }, { name: "B", coverage: "أساسي", annual_limit: 100000 }] } })).data as string;
   const ov = (await ins.c.rpc("hr_in_overview", { _org: org })).data as any;
   const pol = ov.policies.find((p: any) => p.id === POL); const VIP = pol.classes.find((c: any) => c.name === "VIP").id, CB = pol.classes.find((c: any) => c.name === "B").id;

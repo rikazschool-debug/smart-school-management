@@ -112,7 +112,7 @@ create function public._sf_validate() returns trigger language plpgsql set searc
   if new.term not in (1,2) or new.kind not in ('tuition','transport') or new.amount<0 or new.original<0 or new.amount='NaN'::numeric or new.original='NaN'::numeric or new.status not in ('pending','exempt','void') then raise exception 'مستحق غير صالح'; end if;
   if not exists(select 1 from students where id=new.student_id and school_id=new.school_id) or not exists(select 1 from academic_years where id=new.year_id and school_id=new.school_id) then raise exception 'نطاق مستحق غير صالح'; end if;
  elsif tg_table_name='sf_applied' then
-  if new.amount<0 or new.amount='NaN'::numeric then raise exception 'خصم ��ير صالح'; end if;
+  if new.amount<0 or new.amount='NaN'::numeric then raise exception 'خصم غير صالح'; end if;
  elsif tg_table_name='sf_transport' then
   if new.term not in (1,2) or (new.active and (new.bus_id is null or new.transport_type not in ('round_trip','outbound','return'))) then raise exception 'اشتراك غير صالح'; end if;
  elsif tg_table_name='sf_settings' then

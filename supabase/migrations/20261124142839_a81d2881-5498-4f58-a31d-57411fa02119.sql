@@ -61,7 +61,7 @@ create or replace function public._sf_carry_rows(_org uuid,_from text,_to text,_
 
 create or replace function public._sf_carry_check(_org uuid,_from text,_to text,_dirs text[]) returns void language plpgsql stable security definer set search_path=public as $$begin
  if auth.uid() is null or not coalesce(is_org_owner(_org),false) or not section_enabled(_org,'finance') then raise exception 'ترحيل الأرصدة لمدير النظام فقط' using errcode='42501'; end if;
- if _from is null or _to is null or _from=_to or _sf_year_start(_org,_from) is null or _sf_year_start(_org,_to) is null then raise exception 'اختر عامين دراسيين مختلفين من ا��هيكل الأكاديمي'; end if;
+ if _from is null or _to is null or _from=_to or _sf_year_start(_org,_from) is null or _sf_year_start(_org,_to) is null then raise exception 'اختر عامين دراسيين مختلفين من الهيكل الأكاديمي'; end if;
  if _sf_year_start(_org,_to)<=_sf_year_start(_org,_from) then raise exception 'العام المستهدف يجب أن يكون بعد العام المصدر'; end if;
  if coalesce(cardinality(_dirs),0)=0 or not _dirs <@ array['debit','credit'] then raise exception 'اختر نوع الأرصدة'; end if; end$$;
 

@@ -66,7 +66,7 @@ try {
   const badScore = await rc.c.rpc("hr_rc_interview_add", { _cand: C1, _p: { panel: "لجنة", result: "pass", criteria: [{ name: "التمكن", score: 9 }] } }); check("criteria scores 1–5", has(badScore, "1 إلى 5"), badScore.error);
   const iv = await rc.c.rpc("hr_rc_interview_add", { _cand: C1, _p: { panel: "المديرة + المشرفة", result: "pass", criteria: [{ name: "التمكن العلمي", score: 5 }, { name: "إدارة الصف", score: 4 }] } }); check("interview recorded", !iv.error, iv.error);
   cd = (await rc.c.rpc("hr_rc_candidate_get", { _id: C1 })).data;
-  const O1 = (await rc.c.rpc("hr_rc_offer_save", { _cand: C1, _rev: cd.rev, _p: { start_date: "2027-01-10", basic: 7000, allowances: "سكن 1500" } })).data;
+  const O1 = (await rc.c.rpc("hr_rc_offer_save", { _cand: C1, _rev: cd.rev, _p: { start_date: "2027-01-10", basic: 7000, allowances: "س��ن 1500" } })).data;
   cd = (await rc.c.rpc("hr_rc_candidate_get", { _id: C1 })).data;
   const O2 = (await rc.c.rpc("hr_rc_offer_save", { _cand: C1, _rev: cd.rev, _p: { start_date: "2027-01-10", basic: 7200, allowances: "سكن 1500" } })).data;
   cd = (await rc.c.rpc("hr_rc_candidate_get", { _id: C1 })).data;

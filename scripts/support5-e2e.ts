@@ -22,7 +22,7 @@ check("1 candidates: org staff with role + branch, no guardian/owner", names.som
 const key = crypto.randomUUID();
 const o1 = await owner.rpc("support_open", { _school: S1, _title: "عطل الطابعة", _body: "الطابعة لا تعمل في غرفة المعلمين", _priority: "high", _assignee: id.t1, _client_key: key });
 const T = o1.data as string;
-const again = await owner.rpc("support_open", { _school: S1, _title: "عطل الطابعة", _body: "الطابعة لا تعمل في غرفة المعلمين", _priority: "high", _assignee: id.t1, _client_key: key });
+const again = await owner.rpc("support_open", { _school: S1, _title: "عطل الطابعة", _body: "الطابعة لا تعمل في ��رف�� المعلمين", _priority: "high", _assignee: id.t1, _client_key: key });
 check("2 owner opens internal ticket assigned to a teacher; retry returns the same ticket", !o1.error && again.data === T, o1.error);
 const notif = (await admin.from("notifications").select("id").eq("user_id", id.t1).like("dedupe_key", `support:${T}:assign:%`)).data ?? [];
 check("3 assignee notified once", notif.length === 1);

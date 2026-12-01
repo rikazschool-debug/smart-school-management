@@ -402,7 +402,7 @@ export function CrudTable({
             <SheetContent side="bottom" dir="rtl" className="space-y-3">
               <SheetHeader><SheetTitle>{tl("فلاتر")} {title}</SheetTitle></SheetHeader>
               <div className="grid gap-2">{selects}</div>
-              {(active.length > 0 || !!tagF) && <Button variant="ghost" onClick={clearAll}>{tl("مسح ال��لاتر")}</Button>}
+              {(active.length > 0 || !!tagF) && <Button variant="ghost" onClick={clearAll}>{tl("مسح الفلاتر")}</Button>}
             </SheetContent>
           </Sheet>
         </>)}

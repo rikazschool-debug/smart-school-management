@@ -40,7 +40,7 @@ try {
   const grade = await ins("grades", { name: "أول", stage_id: stage.id });
   const sec = await ins("sections", { name: "أ", grade_id: grade.id, year_id: year.id, capacity: 30 });
   const sci = await ins("departments", { name: "العلوم" }), math = await ins("departments", { name: "الرياضيات" });
-  const sSci = await ins("subjects", { name: "علوم", department_id: sci.id }), sMath = await ins("subjects", { name: "رياضيات", department_id: math.id }), sMath2 = await ins("subjects", { name: "إحصاء", department_id: math.id });
+  const sSci = await ins("subjects", { name: "علوم", department_id: sci.id }), sMath = await ins("subjects", { name: "رياضيات", department_id: math.id }), sMath2 = await ins("subjects", { name: "إحص��ء", department_id: math.id });
   const cSci = await ins("courses", { year_id: year.id, subject_id: sSci.id, section_id: sec.id });
   const cMath = await ins("courses", { year_id: year.id, subject_id: sMath.id, section_id: sec.id });
   const cMath2 = await ins("courses", { year_id: year.id, subject_id: sMath2.id, section_id: sec.id });

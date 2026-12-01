@@ -474,7 +474,7 @@ update public.au_events e set status='wired', source_kind=v.kind, recipients=v.r
  ('api.webhook.failed','scan',array['owner'],'حسب جدولة القاعدة',null,'central',null,'org+day','الإرسال يبقى يدويًا')) v(code,kind,rc,tm,sec,area,src,dd,nt) where e.code=v.code;
 insert into public.au_events(code,label,recipients,section,area,source,source_kind,timing,sensitivity,dedupe,status,note) values
  ('hr.leave.pending_long','طلب إجازة متأخر الاعتماد',array['hr_officer'],'hr_leave','school','hr_leave_requests','scan','حسب جدولة القاعدة','restricted','request+requested_at','wired','لا يكرر إشعار تقديم الطلب القائم'),
- ('health.awareness.upcoming','موعد نشاط توعوي ��حي',array['nurse','student_affairs'],'health','school','health_calendar','scan','حسب جدولة القاعدة','normal','calendar+school','wired','تشغيلي فقط؛ لا بيانات صحية للطلاب')
+ ('health.awareness.upcoming','موعد نشاط توعوي صحي',array['nurse','student_affairs'],'health','school','health_calendar','scan','حسب جدولة القاعدة','normal','calendar+school','wired','تشغيلي فقط؛ لا بيانات صحية للطلاب')
  on conflict (code) do nothing;
 update public.au_sections set status='pending', reason='التوعية الصحية التشغيلية فقط؛ الملفات والتشخيصات مستثناة' where key='health';
 update public.au_events set status='blocked', note=coalesce(note||' — ','')||'إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار'

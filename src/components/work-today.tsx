@@ -51,7 +51,7 @@ export function WorkToday({ schoolId }: { schoolId: string }) {
   return (
     <section aria-labelledby="work-today" className="space-y-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="work-today" className="text-lg font-bold">{tw("عملي اليوم")}</h2>
+        <h2 id="work-today" className="text-lg font-bold">{tw("عملي ��ليوم")}</h2>
         <span className="flex items-center gap-2 text-xs text-muted-foreground">
           {tw("آخر تحديث")} {new Date(d.at).toLocaleTimeString(lo("ar-SA"), { hour: "numeric", minute: "2-digit", timeZone: "Asia/Riyadh" })}
           <button type="button" aria-label={tw("تحديث")} onClick={() => void q.refetch()} className="grid size-8 place-items-center rounded-lg hover:bg-secondary"><RefreshCw className={"size-4 " + (q.isFetching ? "animate-spin" : "")} /></button>
