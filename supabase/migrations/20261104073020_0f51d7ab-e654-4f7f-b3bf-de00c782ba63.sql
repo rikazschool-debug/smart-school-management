@@ -317,7 +317,7 @@ begin
   elsif _action='claim' then
     if a.assignee is not null then raise exception 'الطلب مسند لشخص آخر'; end if;
     update ad_applications set assignee=me where id=_id;
-    perform _ad_ev(_id,'assign','استلم الطلب لنفسه',null,jsonb_build_object('assignee',_adm_name(me)),_key);
+    perform _ad_ev(_id,'assign','��ستلم الطلب لنفسه',null,jsonb_build_object('assignee',_adm_name(me)),_key);
   elsif _action='contact' then
     if coalesce(_p->>'channel','') not in ('call','whatsapp','sms','email','visit','other') then raise exception 'اختر وسيلة التواصل'; end if;
     if coalesce(_p->>'outcome','') not in ('reached','no_answer','wrong_number','callback','other') then raise exception 'اختر نتيجة التواصل'; end if;

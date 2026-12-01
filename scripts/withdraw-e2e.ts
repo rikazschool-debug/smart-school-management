@@ -38,7 +38,7 @@ try {
   await admin.from("students").update({ user_id: su.id }).eq("id", stu.data.id);
   const subj = (await admin.from("subjects").insert({ school_id: A, name: "رياضيات" }).select("id").single()).data!.id;
   const crs = (await admin.from("courses").insert({ school_id: A, year_id: Y, term_id: term, subject_id: subj, section_id: sec.data.id }).select("id").single()); if (crs.error) throw crs.error;
-  const g = (await admin.from("guardians").insert({ school_id: A, user_id: gu.id, full_name: "��لي أمر" }).select("id").single()).data!.id;
+  const g = (await admin.from("guardians").insert({ school_id: A, user_id: gu.id, full_name: "ولي أمر" }).select("id").single()).data!.id;
   await admin.from("student_guardians").insert({ school_id: A, student_id: stu.data.id, guardian_id: g, relationship: "أب", can_follow: true, verified: true });
   const seesCourse = async (c: typeof su.c) => ((await c.from("courses").select("id").eq("id", crs.data.id)).data ?? []).length === 1;
   check("0 before withdrawal student and guardian see the course", (await seesCourse(su.c)) && (await seesCourse(gu.c)));

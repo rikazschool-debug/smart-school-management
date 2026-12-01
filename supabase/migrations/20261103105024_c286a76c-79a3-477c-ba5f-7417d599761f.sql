@@ -162,7 +162,7 @@ begin
   perform _pc_check_answers(f.fields, e.custom, true, _eid);
   for x in select * from jsonb_array_elements(coalesce(f.core, _pc_core_default())) loop
     if (x->>'required')::boolean then
-      if x->>'key'='invoice_date' and e.invoice_date is null then raise exception 'الحقل «%» مطلوب', x->>'label'; end if;
+      if x->>'key'='invoice_date' and e.invoice_date is null then raise exception 'الحقل «%» مط��وب', x->>'label'; end if;
       if x->>'key'='invoice_no' and e.invoice_no is null then raise exception 'الحقل «%» مطلوب', x->>'label'; end if;
       if x->>'key'='category' and e.category_id is null then raise exception 'الحقل «%» مطلوب', x->>'label'; end if;
       if x->>'key'='notes' and e.notes is null then raise exception 'الحقل «%» مطلوب', x->>'label'; end if;
@@ -172,7 +172,7 @@ begin
   if st.purchase_request_above is not null and e.corrects_id is null and e.total > st.purchase_request_above then
     select * into pr from pc_requests where id=e.purchase_request_id;
     if pr.id is null or pr.status <> 'approved' or pr.amount < e.total then
-      raise exception 'المصروف يتجاوز % ريال: يلزم طلب شراء مسبق معتمد لا يقل عن قيمته', st.purchase_request_above; end if;
+      raise exception 'المصروف يتجاوز % ريال: يلزم طلب شرا�� مسبق معتمد لا يقل عن قيمته', st.purchase_request_above; end if;
   end if;
 end $$;
 
@@ -423,7 +423,7 @@ begin
     if length(btrim(coalesce(_reason,''))) < 3 then raise exception '��لسبب مطلوب'; end if;
     nxt := 'rejected';
   elsif _action = 'cancel' then
-    if r.status not in ('draft','submitted','approved') then raise exception 'لا يُلغى هذ�� الطلب'; end if;
+    if r.status not in ('draft','submitted','approved') then raise exception 'لا يُلغى هذا الطلب'; end if;
     if me <> r.created_by and not _pc_ok(r.org_id, me, 'cancel', r.school_id, null, null) then raise exception 'غير مصرح' using errcode='42501'; end if;
     if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
     if r.kind = 'settlement' and c.status = 'settling' then

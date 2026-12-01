@@ -30,7 +30,7 @@ const DICT: Record<string, string> = {
   "مرشد": "Counselor", "مشرف": "Supervisor", "مشرفه": "Supervisor", "محاسب": "Accountant", "محاسبه": "Accountant", "سكرتير": "Secretary", "سكرتيره": "Secretary",
   "اداري": "Administrator", "اداريه": "Administrator", "مساعد اداري": "Administrative Assistant", "مساعده اداريه": "Administrative Assistant",
   "حارس": "Security Guard", "حارس امن": "Security Guard", "سائق": "Driver", "عامل": "Worker", "عامله": "Worker", "عامل نظافه": "Cleaner", "عامله نظافه": "Cleaner",
-  "ممرض": "Nurse", "ممرضه": "Nurse", "امين مكتبه": "Librarian", "فني": "Technician", "فني صيانه": "Maintenance Technician", "مسؤول صيانه": "Maintenance Officer",
+  "مم��ض": "Nurse", "ممرضه": "Nurse", "امين مكتبه": "Librarian", "فني": "Technician", "فني صيانه": "Maintenance Technician", "مسؤول صيانه": "Maintenance Officer",
   "مسؤول مشتريات": "Procurement Officer", "مسؤول القبول والتسجيل": "Admissions Officer", "مدير الموارد البشريه": "HR Manager", "مدير اداره الموارد البشريه": "HR Director",
   "موارد بشريه": "Human Resources", "الموارد البشريه": "Human Resources", "رئيس قسم": "Head of Department", "منسق": "Coordinator", "منسقه": "Coordinator",
   "مدرب": "Trainer", "مدربه": "Trainer", "مالك المجموعه": "Group Owner", "مشرف نقل": "Transport Supervisor", "مسؤول حركه النقل": "Transport Officer",

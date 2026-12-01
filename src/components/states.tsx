@@ -4,7 +4,7 @@ import { AlertTriangle, Inbox, Lock } from "lucide-react";
 import { usePageMeta, useRegisterHeader } from "@/lib/page-meta";
 
 /** Skeleton rows instead of a spinner box — keeps the page layout stable while loading. */
-export function LoadingState({ label = tl("جارٍ التحمي��…"), rows = 3 }: { label?: string; rows?: number }) {
+export function LoadingState({ label = tl("جارٍ التحميل…"), rows = 3 }: { label?: string; rows?: number }) {
   return (
     <div role="status" aria-live="polite" className="space-y-3">
       <span className="sr-only">{label}</span>

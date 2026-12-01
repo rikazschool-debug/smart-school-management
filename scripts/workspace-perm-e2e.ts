@@ -91,7 +91,7 @@ try {
   check("cannot self-grant permissions", !!(await delegate.c.rpc("perm_role_save", { _org: org, _id: null, _name: "ممنوع", _description: "", _grants: grants, _reason: "ممنوع" })).error);
   must(await owner.c.rpc("perm_assign", { _org: org, _user: delegate.id, _role: role, _assign: false, _school_ids: [a], _limit: null, _reason: "اختبار السحب" }));
   check("role withdrawal stops writes immediately", !!(await delegate.c.from("academic_years").insert({ school_id: a, name: "ممنوع", start_date: "2026-08-01", end_date: "2027-07-31" })).error);
-  must(await owner.c.rpc("perm_assign", { _org: org, _user: delegate.id, _role: role, _assign: true, _school_ids: [a], _limit: null, _reason: "تحقق الم��صفح" }));
+  must(await owner.c.rpc("perm_assign", { _org: org, _user: delegate.id, _role: role, _assign: true, _school_ids: [a], _limit: null, _reason: "تحقق المتصفح" }));
   must(await owner.c.rpc("set_active_context", { _role: "org_owner", _school: a }));
   must(await delegate.c.rpc("set_active_context", { _role: "nurse", _school: a }));
   if (process.argv.includes("--keep") && !failed) {

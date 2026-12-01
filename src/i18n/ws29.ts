@@ -158,7 +158,7 @@ const en: Dict = {
   "). أدخل بيانات جديدة لاستبداله؛ يبقى الربط الحالي حتى تنجح البيانات الجديدة.": "). Enter new details to replace it; the current link stays until the new details work.",
   "الحساب مربوط حاليًا بمفاتيح الإعداد الأولي. احفظ الربط هنا لتصبح بيانات المؤسسة مشفّرة ومستقلة.": "The account is linked with the initial setup keys. Save the link here so the organisation's credentials are encrypted and independent.",
   "لا يوجد ربط بعد.": "No link yet.",
-  "��خر اتصال ناجح:": "Last successful connection:",
+  "آخر اتصال ناجح:": "Last successful connection:",
   "— فشل آخر اختبار": "— last test failed",
   "الرابط الأساسي لواجهة API": "API base URL",
   "رقم مفتاح التعريف / Access Key ID": "Access Key ID",
