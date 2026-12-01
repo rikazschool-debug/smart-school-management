@@ -210,7 +210,7 @@ UPDATE public.au_sources SET status='deferred', reason='مؤجل لمرحلة ا
 
 INSERT INTO public.au_sources(key, api_key, event_code, menu, sub, label, service, perm_sections, area, relations, aggs, params, excluded, status, reason, batch, max_rows)
 VALUES
- ('int:remedial_plans', null, null, 'الشؤون التعليمية', 'الخطط العلاجية', 'الخطط العلاجية', 'edu_programs', '{remedial_plans}', 'school', '{}', '{}', '[]', '[]', 'needs_service', 'لا يوجد قارئ معتم�� مغلق بعد؛ يحتاج خدمة تراعي سرية الإرشاد قبل الربط', 1000, 20000),
+ ('int:remedial_plans', null, null, 'الشؤون التعليمية', 'الخطط العلاجية', 'الخطط العلاجية', 'edu_programs', '{remedial_plans}', 'school', '{}', '{}', '[]', '[]', 'needs_service', 'لا يوجد قارئ معتمد مغلق بعد؛ يحتاج خدمة تراعي سرية الإرشاد قبل الربط', 1000, 20000),
  ('int:circular_acks', null, null, 'إدارة المدرسة', 'التعاميم', 'إقرارات استلام التعاميم', 'circular_recipients/circular_acks', '{circulars:publish}', 'school', '{}', '{}', '[]', '[]', 'needs_service', 'يحتاج قارئًا لنسبة الإقرار لكل تعميم؛ الحدث القائم adm.circular.unacked يغطي التذكير', 1000, 20000),
  ('int:class_visits', null, null, 'الإشراف', 'زيارات صفية', 'الزيارات الصفية', 'cv_visits', '{ev_visits}', 'school', '{}', '{}', '[]', '[]', 'needs_service', 'التقييم سري؛ تجميع فقط عبر خدمة إحصاءات بحد أدنى', 1000, 20000),
  ('int:gifted_nominations', null, null, 'الشؤون التعليمية', 'الموهوبون', 'ترشيحات الموهوبين', 'gt_nominations', '{gifted_care}', 'school', '{}', '{}', '[]', '[]', 'excluded', 'مخفية عن الأسرة؛ لا تُتاح للأتمتة في هذه المرحلة', 1000, 20000),

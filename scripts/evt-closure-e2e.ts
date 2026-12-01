@@ -121,7 +121,7 @@ try {
   const sUn = await slot("_evt_public_file", { ...base(K1), _name: "لم يكتمل.pdf", _mime: "application/pdf", _size: 2000 });
   check("8 unfinished upload refused at submit", /لم يكتمل/.test((await sub(K1, [s1.id, sUn.id])).message ?? ""));
   const K2 = crypto.randomUUID();
-  check("9 file from another form fill refused", /غ��ر صالح/.test((await sub(K2, [s1.id], "شخص آخر")).message ?? ""));
+  check("9 file from another form fill refused", /غير صالح/.test((await sub(K2, [s1.id], "شخص آخر")).message ?? ""));
   const sBig = await slot("_evt_public_file", { ...base(K2), _name: "كبير.pdf", _mime: "application/pdf", _size: 1000 });
   await put(sBig, 1048576 + 5000);
   check("10 real object bigger than declared/limit refused", /يتجاوز/.test((await sub(K2, [sBig.id], "شخص آخر")).message ?? ""));

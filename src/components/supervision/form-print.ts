@@ -1,5 +1,5 @@
 // A4 Arabic print of a supervision record or a blank form version. The same HTML feeds the on-screen preview (iframe)
-// and the print / «Save as PDF�� dialog, so preview, PDF and print always match. No signatures are generated.
+// and the print / «Save as PDF» dialog, so preview, PDF and print always match. No signatures are generated.
 import { brandHeaderHtml, getExportBrand } from "@/lib/export-brand";
 import { NA, NL, riyadhText, shown, type SvField, type SvSpec } from "./model";
 import { printable, recordNo } from "./forms-model";

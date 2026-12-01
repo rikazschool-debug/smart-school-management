@@ -48,7 +48,7 @@ begin
     jsonb_build_object('self_access',e.self_access), jsonb_build_object('self_access',_active), nullif(btrim(coalesce(_reason,'')),''));
   perform _notify(e.user_id, _hr_emp_school(e.id), 'hr',
     case when _active then 'فُعّل ملفك الوظيفي' else 'أُوقف الوصول إلى ملفك الوظيفي' end,
-    case when _active then 'يمكنك الآن الاطلاع على ملفك الوظيفي من «خدماتي الوظيفية».' else 'راجع الموارد البشرية لمعرفة التفاصيل.' end,
+    case when _active then 'يمكنك الآن الاطلاع على ملفك الوظيفي من «خدماتي الوظيفية».' else 'راجع الموارد البشرية لم��رفة التفاصيل.' end,
     '/app/my-employment', 'hr-self:'||e.id||':'||extract(epoch from now())::bigint);
   return jsonb_build_object('id',e.id,'self_access',_active);
 end $$;

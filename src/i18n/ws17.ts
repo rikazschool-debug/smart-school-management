@@ -923,7 +923,7 @@ const ar: Dict = {
   "hr.imp.titleNoRole": "المسمى «{title}» غير مربوط بدور — اختر الدور",
   "hr.imp.titleRoleAria": "دور المسمى {title}",
   "hr.imp.values": "القيم",
-  "hr.imp.withLogin": "إنشاء حسابات الدخول مع الملفات",
+  "hr.imp.withLogin": "إنشاء حسابات الدخول مع ��لملفات",
   "hr.imp.wontSave": "أعمدة لن يُحفظ محتواها: {cols}",
   "hr.lt.addressee": "الجهة: ",
   "hr.lt.addresseeLbl": "الجهة الموجه إليها",

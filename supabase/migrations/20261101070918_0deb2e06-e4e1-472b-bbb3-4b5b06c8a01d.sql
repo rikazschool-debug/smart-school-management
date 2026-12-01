@@ -556,7 +556,7 @@ end $$;
 create or replace function public.remove_submission_file(_file uuid) returns void language plpgsql security definer set search_path=public as $$
 declare r record; begin
   select sf.*, s.student_id into r from homework_submission_files sf join homework_submissions s on s.id=sf.submission_id where sf.file_id=_file;
-  if r is null or not is_student_self(r.student_id) then raise exception 'غير مصرح'; end if;
+  if r is null or not is_student_self(r.student_id) then raise exception 'غير مص��ح'; end if;
   if r.attempt_no is not null then raise exception 'الملف جزء من محاولة مُسلَّمة ولا يمكن حذفه'; end if;
   delete from homework_submission_files where file_id=_file;
   update files set source_type='cleanup_due' where id=_file;
