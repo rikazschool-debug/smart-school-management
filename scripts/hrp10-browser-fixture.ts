@@ -43,7 +43,7 @@ await oc.rpc("hr_address_save", { _emp: E, _p: { city: "الرياض", district:
 await oc.rpc("hr_leave_type_save", { _org: org, _id: null, _name: "سنوية", _active: true });
 mkdirSync(DIR, { recursive: true });
 const yr = new Date().getFullYear();
-const ws = XLSX.utils.aoa_to_sheet([["الرقم الوظيفي", "نوع الإجازة", "السنة", "الرصيد الافتتاحي (أيام)"], ["P-101", "سنوية", yr, 18], ["P-102", "سنوية", yr, 9.5], ["P-999", "سنوية", yr, 4]]);
+const ws = XLSX.utils.aoa_to_sheet([["الرقم الوظيفي", "نوع الإجازة", "السنة", "الرصيد الافتتاحي (أيام)"], ["P-101", "سنوية", yr, 18], ["P-102", "س��وية", yr, 9.5], ["P-999", "سنوية", yr, 4]]);
 const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "الأرصدة"); writeFileSync(DIR + "/opening-bad.xlsx", XLSX.write(wb, { type: "buffer", bookType: "xlsx" }));
 const ws2 = XLSX.utils.aoa_to_sheet([["الرقم الوظيفي", "نوع الإجازة", "السنة", "الرصيد الافتتاحي (أيام)"], ["P-101", "سنوية", yr, 18], ["P-102", "سنوية", yr, 9.5]]);
 const wb2 = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb2, ws2, "الأرصدة"); writeFileSync(DIR + "/opening.xlsx", XLSX.write(wb2, { type: "buffer", bookType: "xlsx" }));

@@ -66,7 +66,7 @@ BEGIN
  ELSE _p := _p||jsonb_build_object('priority','normal','due_date',null);
  END IF;
  IF st='sent' THEN
-  IF length(trim(coalesce(_p->>'description','')))<10 THEN RAISE EXCEPTION 'ا��تب الملاحظات الواقعية (10 أحرف على الأقل) قبل الإرسال'; END IF;
+  IF length(trim(coalesce(_p->>'description','')))<10 THEN RAISE EXCEPTION 'اكتب الملاحظات الواقعية (10 أحرف على الأقل) قبل الإرسال'; END IF;
   IF nullif(pl->>'observed_on','') IS NULL THEN RAISE EXCEPTION 'حدّد تاريخ الملاحظة قبل الإرسال'; END IF;
   IF (pl->>'observed_on')::date > school_today() THEN RAISE EXCEPTION 'تاريخ الملاحظة لا يكون في المستقبل'; END IF;
  END IF;

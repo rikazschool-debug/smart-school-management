@@ -29,7 +29,7 @@ try {
   const owner = await user("owner"), owner2 = await user("owner2"), pA = await user("pA"), pB = await user("pB"), vp = await user("vp"), dh = await user("dh"), dh0 = await user("dh0"), sa = await user("sa"),
     tSci = await user("tsci"), tMath = await user("tmath"), late = await user("late"), multi = await user("multi");
   const { data: org } = await owner.c.rpc("create_organization", { _org_name: "مؤسسة الصلاحيات", _school_name: "فرع أ" }); orgs.push(org);
-  const { data: org2 } = await owner2.c.rpc("create_organization", { _org_name: "مؤسسة ثانية", _school_name: "فرع خ" }); orgs.push(org2);
+  const { data: org2 } = await owner2.c.rpc("create_organization", { _org_name: "مؤسسة ثا��ية", _school_name: "فرع خ" }); orgs.push(org2);
   const A = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id;
   const B = (await admin.from("schools").insert({ org_id: org, name: "فرع ب" }).select("id").single()).data!.id; // branches are created by the owner via org_school_save in the app; fixture uses the service role
   const X = (await owner2.c.from("schools").select("id").eq("org_id", org2).single()).data!.id;

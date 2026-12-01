@@ -5,7 +5,7 @@ import { normPhone } from "@/lib/people-import";
 export type HrGroup = "personal" | "docs" | "job" | "qual" | "contact" | "pay";
 /** Order and names = the approved «إضافة موظف» tabs (1–6); tabs 7 (account) and 8 (review) have no data fields. */
 export const HR_GROUPS: { key: HrGroup; label: string }[] = [
-  { key: "personal", label: "البيا��ات الشخصية" },
+  { key: "personal", label: "البيانات الشخصية" },
   { key: "docs", label: "الهوية والوثائق" },
   { key: "job", label: "البيانات الوظيفية" },
   { key: "qual", label: "المؤهلات" },
@@ -19,7 +19,7 @@ export const HR_OPTIONS: Record<string, string[]> = {
   religion: ["مسلم", "غير مسلم"],
   pay_method: ["تحويل بنكي", "نقداً", "وسيط"],
 };
-/** the intermediary (وسيط) bank fields are open only when the payment method is «وسيط» */
+/** the intermediary (وسيط) bank fields are open only when the payment method is ��وسيط» */
 export const MID_KEYS = ["mid_name", "mid_id", "mid_bank", "mid_iban"];
 export const isMidPay = (v: string | undefined) => norm(v) === norm("وسيط");
 /** a fixed non-intermediary method (bank transfer / cash) was picked → intermediary data is not used */

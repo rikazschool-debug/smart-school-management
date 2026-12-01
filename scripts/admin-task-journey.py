@@ -45,7 +45,7 @@ async def main():
         chk("B9 unauthorized staff gets no task", await out.get_by_text("غير موجود أو لا تملك").count() > 0)
         await vp.reload(); await vp.get_by_role("button", name="إعادة للاستكمال").click(); await reason(vp, "أضف الجدول"); chk("B10 assigner returns with reason", await toast(vp, "أُعيد التكليف"))
         await t1.reload(); await t1.get_by_role("button", name="تم الإنجاز").click(); await toast(t1, "أُرسل للتأكيد")
-        await vp.reload(); await vp.get_by_role("button", name="تأكيد الإنجاز").click(); chk("B11 assigner confirms → done", await toast(vp, "أُ��ّد الإنجاز"))
+        await vp.reload(); await vp.get_by_role("button", name="تأكيد الإنجاز").click(); chk("B11 assigner confirms → done", await toast(vp, "أُكّد الإنجاز"))
         await t1.reload(); await t1.wait_for_timeout(1500)
         async with t1.expect_file_chooser() as fc: await t1.get_by_text("إرفاق ملف").first.click()
         open("/tmp/browser/adm/addendum.pdf","wb").write(b"%PDF-1.4\n%add\n"); await (await fc.value).set_files("/tmp/browser/adm/addendum.pdf"); await toast(t1, "اكتمل رفع الملف"); await t1.wait_for_timeout(1500)

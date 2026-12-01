@@ -449,7 +449,7 @@ function Hero({ h }: { h: Row }) { const t = useT();
       <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
         <span className="rounded-full bg-secondary px-2.5 py-1 font-semibold text-secondary-foreground">{h["courses"]?.["subjects"]?.["name"]} {" "}{t("ws26.homework_id.227")}{" "}{h["sections"]?.["name"]}</span>
         <span className={`rounded-full px-2.5 py-1 font-medium ${statusTone(h["status"])}`}>{HW_STATUS[h["status"]]}</span>
-        <span className="text-muted-foreground">{t("ws26.results.15")}{" "}{h["version"] || "���"} {" "}{t("ws26.homework_id.228")}{" "}{schoolTime(h["available_from"])}</span>
+        <span className="text-muted-foreground">{t("ws26.results.15")}{" "}{h["version"] || "—"} {" "}{t("ws26.homework_id.228")}{" "}{schoolTime(h["available_from"])}</span>
       </div>
       <h1 className="mt-2 break-words font-display text-2xl leading-tight sm:text-[1.75rem]">{h["title"]}</h1>
       <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 border-t pt-4 text-sm md:grid-cols-3">

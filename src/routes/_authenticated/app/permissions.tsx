@@ -366,7 +366,7 @@ function UsersBySection({ org, c }: { org: string; c: Catalog }) {
                 <button type="button" aria-current={area === a.key ? "true" : undefined} onClick={() => { setArea(a.key); setSec(""); }}
                   className={"flex w-full items-center justify-between gap-2 whitespace-nowrap rounded-lg border px-3 py-2 text-sm md:border-transparent " + (area === a.key ? "border-primary bg-primary/10 font-semibold text-primary" : "bg-card hover:bg-secondary md:bg-transparent")}>
                   <span className="truncate">{a.label}</span>
-                  <span className="text-xs text-muted-foreground">{a.soon ? tr("ws24.permtree.538") : locked ? tr("ws24.permissions.1585") : a.key !== "all" && secsLoading ? "���" : n}</span>
+                  <span className="text-xs text-muted-foreground">{a.soon ? tr("ws24.permtree.538") : locked ? tr("ws24.permissions.1585") : a.key !== "all" && secsLoading ? "…" : n}</span>
                 </button>
               </li>);
           })}

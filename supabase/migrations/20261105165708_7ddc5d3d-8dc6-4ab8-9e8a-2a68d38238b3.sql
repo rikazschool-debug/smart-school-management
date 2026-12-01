@@ -92,7 +92,7 @@ begin
         and (_key='R03' or (v.expires_on is not null and (fr is null or v.expires_on >= fr) and (t is null or v.expires_on <= t)));
     if _key='R03' then note := 'كشف داخلي للمراجعة؛ لا يعني إرسالًا رسميًا لأي جهة.'; end if;
   when 'R06' then
-    cols := '["الصنف","الفئة","الرقم التسلسلي","المدرسة","الموظف","تاريخ التسليم","الإقرار","الإغلاق","النتيجة"]';
+    cols := '["الصنف","الفئة","الرقم التسلسلي","المدرسة","الموظف","تاري�� التسليم","الإقرار","الإغلاق","النتيجة"]';
     select coalesce(jsonb_agg(jsonb_build_array(a.name,a.category,a.serial,(select name from schools where id=a.school_id),e.full_name,c.handed_at::date,c.ack_at::date,c.closed_at::date,coalesce(c.outcome,'مفتوحة')) order by c.handed_at desc),'[]')
       into rows from hr_asset_custodies c join hr_assets a on a.id=c.asset_id join hr_employees e on e.id=c.employee_id
       where c.org_id=_org and _hr_as_ok(a.school_id,'view') and (sch is null or a.school_id=sch) and (st is null or (st='open' and c.closed_at is null) or (st='closed' and c.closed_at is not null));

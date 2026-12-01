@@ -227,7 +227,7 @@ AS $f$ declare r record; t text := st->>'type'; tid uuid; n int := 0; k text := 
              case when t='review' then 'طلب مراجعة: ' else '' end || _au_render(st->>'title', ctx, o.event_code),
              case when t='review' then 'أنشأه النظام آليًا بموجب قاعدة الأتمتة «'||ru.name||'» (الإصدار '||j.version||').'||E'\n'||'السبب: '||coalesce(nullif(btrim(st->>'reason'),''),'—')
                   ||E'\n'||'المرجع: '||coalesce(ctx->>'label','')||' '||coalesce(ctx->>'link','')
-                  else coalesce(ctx->>'label','')||E'\n'||'أنشئت آليًا بموجب قا��دة «'||ru.name||'».' end,
+                  else coalesce(ctx->>'label','')||E'\n'||'أنشئت آليًا بموجب قاعدة «'||ru.name||'».' end,
              r.user_id, boss, school_today(), school_today() + coalesce((st->>'due_in_days')::int, 3),
              case when t='review' then 'high' else 'normal' end, 'new', t='review', md5(j.idem_key||p||r.user_id::text)::uuid, ru.id)
      on conflict (assigner, client_id) where client_id is not null do nothing returning id into tid;

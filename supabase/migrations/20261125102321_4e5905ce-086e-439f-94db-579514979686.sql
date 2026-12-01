@@ -27,7 +27,7 @@ begin
   bad := array(select key from jsonb_object_keys(_body) key where not exists (select 1 from jsonb_array_elements(_r->'fields') f where f->>'k' = key));
   if cardinality(bad) > 0 then return _api_err(422, 'unknown_field', 'حقول غير معروفة: ' || array_to_string(bad, '، ')); end if;
   bad := array(select key from jsonb_object_keys(_body) key where not key = any(allowed));
-  if cardinality(bad) > 0 then return _api_err(403, 'protected_field', 'حقول محمي�� لا يمكن إرسالها: ' || array_to_string(bad, '، ')); end if;
+  if cardinality(bad) > 0 then return _api_err(403, 'protected_field', 'حقول محمية لا يمكن إرسالها: ' || array_to_string(bad, '، ')); end if;
   bad := array(select key from jsonb_object_keys(_body) key where not key = any(reqd) and not key = any(wf));
   if cardinality(bad) > 0 then return _api_err(403, 'forbidden_write_field', 'لا يملك المفتاح صلاحية كتابة: ' || array_to_string(bad, '، ')); end if;
   bad := array(select y from unnest(reqd) y where not _body ? y or nullif(btrim(coalesce(_body->>y, '')), '') is null);
@@ -134,7 +134,7 @@ begin
   if coalesce((r->>'all_schools_only')::boolean, false) and not _all then return _api_err(403, 'out_of_scope', 'هذا المورد متاح فقط لمفاتيح جميع المدارس'); end if;
   if _q ? 'school_id' then
     vs := _api_uuid(_q->>'school_id');
-    if vs is null or not vs = any(_sch) then return _api_err(403, 'out_of_scope', 'المدرسة خارج نطاق المفتاح'); end if;
+    if vs is null or not vs = any(_sch) then return _api_err(403, 'out_of_scope', 'المدرسة خارج نط��ق المفتاح'); end if;
     _sch := array[vs]; _all := false;
   end if;
   _yrs := case when central then null else k.year_ids end;

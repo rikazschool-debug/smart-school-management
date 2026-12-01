@@ -604,7 +604,7 @@ declare i evt_items; r text := _evt_clean(_reason, 1000, 'السبب'); u uuid; 
     if i.status <> 'published' then raise exception 'الإكمال للفعاليات المنشورة فقط'; end if;
     update evt_items set status='completed', reg_open=false, rev=rev+1, updated_at=now() where id=_id returning * into i;
   elsif _action = 'archive' then
-    if i.status not in ('completed','cancelled') then raise exception 'الأرشفة بعد الإكمال أو الإلغاء'; end if;
+    if i.status not in ('completed','cancelled') then raise exception 'الأرشفة بعد الإك��ال أو الإلغاء'; end if;
     update evt_items set status='archived', rev=rev+1, updated_at=now() where id=_id returning * into i;
   else raise exception 'إجراء غير معروف'; end if;
   perform _evt_log(i.id, null, _action, jsonb_strip_nulls(jsonb_build_object('reason', r)));
