@@ -209,7 +209,7 @@ begin
     nullif(btrim(coalesce(_p->>'education','')),''),nullif(btrim(coalesce(_p->>'experience','')),''),nullif(btrim(coalesce(_p->>'languages','')),''),nullif(btrim(coalesce(_p->>'notes','')),''),auth.uid()) returning id into nid;
   perform _hr_log(v.org_id,'candidate',nid,'create',null,jsonb_build_object('vacancy',_vac,'name',_p->>'full_name'),null);
   return nid;
-exception when unique_violation then raise exception 'المرشح مسجل مسبقًا لهذا الشاغر (نفس الهو��ة)';
+exception when unique_violation then raise exception 'المرشح مسجل مسبقًا لهذا الشاغر (نفس الهوية)';
 end $$;
 
 create or replace function public.hr_rc_candidate_stage(_id uuid, _rev int, _stage text, _reason text) returns void language plpgsql security definer set search_path=public as $$

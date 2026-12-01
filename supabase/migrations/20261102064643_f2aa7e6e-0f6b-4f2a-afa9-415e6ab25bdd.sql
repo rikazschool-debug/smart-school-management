@@ -303,7 +303,7 @@ begin
   select p.* into pl from gradebooks g join grade_plans p on p.id=g.plan_id where g.id=_gb;
   for r in select * from jsonb_array_elements(_rows) loop
     select * into it from grade_plan_items where id=(r->>'item_id')::uuid and plan_id=pl.id;
-    if it.id is null then raise exception 'بند غير تابع لخطة السجل'; end if;
+    if it.id is null then raise exception 'بند غير تابع لخطة ال��جل'; end if;
     if not exists(select 1 from public._gb_roster(_gb) x where x.student_id=(r->>'student_id')::uuid) then raise exception 'الطالب ليس ضمن طلاب المقرر'; end if;
     st := coalesce(r->>'status','score'); sc := nullif(r->>'score','')::numeric;
     if st not in ('missing','score','absent','exempt') then raise exception 'حالة غير صالحة'; end if;

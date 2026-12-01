@@ -107,7 +107,7 @@ end $$;
 
 -- templates
 insert into perm_roles(key, name, description) values
- ('admissions_officer','مسؤول القبول والتسجي��','يستلم طلبات القبول في فروعه ويسجل التواصل والمتابعة ويحدّث الحالة'),
+ ('admissions_officer','مسؤول القبول والتسجيل','يستلم طلبات القبول في فروعه ويسجل التواصل والمتابعة ويحدّث الحالة'),
  ('admissions_follow','موظف متابعة القبول','يتابع الطلبات المسندة إليه ويسجل التواصل')
 on conflict do nothing;
 insert into perm_role_grants(role_id, section, action, scope)
@@ -306,7 +306,7 @@ begin
     when 'transfer' then 'transfer' when 'link' then 'link' when 'unlink' then 'link' when 'reopen' then 'edit' when 'set_branch' then 'org' else null end;
   if need is null then raise exception 'إجراء غير معروف'; end if;
   if need='org' or a.school_id is null then
-    if not _ad_org_level(me,a.org_id) then raise exception 'غير مصر��' using errcode='42501'; end if;
+    if not _ad_org_level(me,a.org_id) then raise exception 'غير مصرح' using errcode='42501'; end if;
     if a.school_id is null and _action not in ('set_branch','edit','note','contact') then raise exception 'حدّد الفرع أولًا'; end if;
   elsif not _ad_ok(me, a.school_id, need) then raise exception 'لا تملك هذا الإجراء' using errcode='42501'; end if;
 

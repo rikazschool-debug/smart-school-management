@@ -444,7 +444,7 @@ begin
   if nxt = 'submitted' then
     perform _pc_notify_can(r.org_id, r.school_id, 'approve', array[r.created_by, holder], 'طلب ' || label || ' بانتظار الاعتماد', r.ref || coalesce(' — ' || r.amount || ' ريال', ''), 'pc-q-sub:' || _id || ':' || r.rev);
   elsif nxt in ('approved','done','rejected','draft') and _action <> 'decline' then
-    perform _pc_notify(r.created_by, r.school_id, case nxt when 'rejected' then 'رُفض طلب ' || label when 'draft' then 'أُعيد طلب ' || label || ' للاستكمال' else 'اع��ُمد طلب ' || label end,
+    perform _pc_notify(r.created_by, r.school_id, case nxt when 'rejected' then 'رُفض طلب ' || label when 'draft' then 'أُعيد طلب ' || label || ' للاستكمال' else 'اعتُمد طلب ' || label end,
       r.ref || coalesce(' — ' || btrim(_reason), ''), 'pc-q-' || nxt || ':' || _id || ':' || r.rev);
     if nxt = 'approved' and r.kind = 'topup' then
       perform _pc_notify_can(r.org_id, r.school_id, 'disburse', array[holder], 'تعزيز معتمد بانتظار الصرف', r.ref || ' — ' || r.amount || ' ريال', 'pc-q-dis:' || _id);
@@ -598,7 +598,7 @@ begin
   update pc_custodies set status='closed', closed_at=now(), closed_by=me, rev=rev+1, updated_at=now() where id=_id;
   update pc_requests set status='done', done_by=me, done_at=now(), rev=rev+1, updated_at=now() where id=(chk->>'settle_request')::uuid;
   perform _pc_log(c.org_id, 'custody', _id, 'close', jsonb_build_object('status','settling'), jsonb_build_object('status','closed','check', chk->'items'), _reason);
-  perform _pc_notify(c.holder_id, c.school_id, 'سُوّيت عه��تك وأُغلقت', c.ref, 'pc-close:' || _id);
+  perform _pc_notify(c.holder_id, c.school_id, 'سُوّيت عهدتك وأُغلقت', c.ref, 'pc-close:' || _id);
 end $$;
 
 create or replace function public.pc_custody_caps(_id uuid) returns jsonb

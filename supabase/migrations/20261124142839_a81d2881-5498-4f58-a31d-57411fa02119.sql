@@ -254,7 +254,7 @@ declare nm text; a jsonb:=coalesce(new.after_data,'{}'); b jsonb:=coalesce(new.b
   when 'discount_apply' then t:=case when a->>'discount' like '%الإخوة%' then 'تطبيق خصم الإخوة' else 'تطبيق خصم' end;
    m:='طُبّق '||coalesce(a->>'discount','خصم')||' بمبلغ '||_sf_money((a->>'amount')::numeric)||' على '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||'.';
   when 'sibling_ineligible' then t:='إيقاف خصم الإخوة'; m:='توقف خصم الإخوة على '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||' لعدم استيفاء شروطه.';
-  when 'discount_edit' then t:='تعديل خصم'; m:='عُدّل الخصم على '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||' إلى '||_sf_money((a->>'amount')::numeric)||'.';
+  when 'discount_edit' then t:='تعديل ��صم'; m:='عُدّل الخصم على '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||' إلى '||_sf_money((a->>'amount')::numeric)||'.';
   when 'discount_remove' then t:='إلغاء خصم'; m:='أُلغي خصم على '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||'.';
   when 'reprice' then t:='تعديل الرسوم الدراسية'; m:='عُدّلت '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||' من '||_sf_money((b->>'amount')::numeric)||' إلى '||_sf_money((a->>'amount')::numeric)||'.';
   when 'due_apply' then t:='تعديل تاريخ الاستحقاق'; m:='أصبح تاريخ استحقاق '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||': '||coalesce(a->>'due_date','بلا تاريخ')||'.';

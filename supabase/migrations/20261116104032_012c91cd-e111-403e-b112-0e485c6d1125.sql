@@ -5,7 +5,7 @@ CREATE OR REPLACE FUNCTION public._edu_validate(_p jsonb)
 AS $function$
 DECLARE k text:=_p->>'kind'; g jsonb; st text:=coalesce(_p->>'status', CASE WHEN _p->>'kind' IN ('student_plan','teacher_plan') THEN 'draft' ELSE 'open' END);
 BEGIN
- IF k IS NULL OR k NOT IN ('case','referral','talent','student_plan','teacher_plan','supervision') THEN RAISE EXCEPTION 'نوع سجل غير صا��ح'; END IF;
+ IF k IS NULL OR k NOT IN ('case','referral','talent','student_plan','teacher_plan','supervision') THEN RAISE EXCEPTION 'نوع سجل غير صالح'; END IF;
  IF length(trim(coalesce(_p->>'title',''))) NOT BETWEEN 2 AND 200 OR length(coalesce(_p->>'description',''))>12000 THEN RAISE EXCEPTION 'أدخل عنوانًا ووصفًا صالحين'; END IF;
  IF k IN ('student_plan','teacher_plan') THEN
   IF st NOT IN ('draft','ready','active','review','closed') THEN RAISE EXCEPTION 'حالة غير صالحة'; END IF;

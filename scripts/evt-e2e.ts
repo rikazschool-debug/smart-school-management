@@ -26,7 +26,7 @@ async function teardown(f: { orgs: string[]; schools: string[]; users: string[] 
 if (process.argv[2] === "teardown") { await teardown(JSON.parse(readFileSync(FX, "utf8"))); process.exit(0); }
 
 const run = Date.now(), pw = "Test-" + crypto.randomUUID();
-const NAMES: Record<string, string> = { ownerA: "مالك مجموعة الفعاليات", p1: "مدير مدرسة الفعاليات", p2: "مدير المدرسة الثانية", v1: "وكيل مدرسة الفعاليات", t1: "معلم مفوض", g1: "ولي أمر لأخوين", g2: "ولي أمر آخر", ownerB: "مالك مؤسسة أخرى", pB: "مدير مؤسسة أخرى" };
+const NAMES: Record<string, string> = { ownerA: "مالك مجموعة الفعاليات", p1: "مدير ��درسة الفعاليات", p2: "مدير المدرسة الثانية", v1: "وكيل مدرسة الفعاليات", t1: "معلم مفوض", g1: "ولي أمر لأخوين", g2: "ولي أمر آخر", ownerB: "مالك مؤسسة أخرى", pB: "مدير مؤسسة أخرى" };
 const users: Record<string, { id: string; email: string }> = {};
 const orgs: string[] = [], S: string[] = [], kids: Record<string, string> = {};
 const save = () => { mkdirSync(DIR, { recursive: true }); writeFileSync(FX, JSON.stringify({ orgs, schools: S, kids, users: Object.values(users).map((u) => u.id), pw, ...Object.fromEntries(Object.entries(users).map(([k, v]) => [k, v.email])) })); };
@@ -155,7 +155,7 @@ try {
   const rj = await R(p1, "evt_app_act", { _id: lr.id, _rev: lr.rev, _action: "reject", _internal: "اكتمال العدد", _message: "نعتذر لاكتمال المقاعد" });
   check("29 reject with internal reason + applicant message", rj.d?.status === "rejected", rj.e);
   const lrow = (await admin.from("evt_applications").select("reason_internal,applicant_message,rev").eq("id", lr.id).single()).data!;
-  check("30 internal reason kept separate from applicant message", lrow.reason_internal === "اكتمال العدد" && lrow.applicant_message === "نع��ذر لاكتمال المقاعد", lrow);
+  check("30 internal reason kept separate from applicant message", lrow.reason_internal === "اكتمال العدد" && lrow.applicant_message === "نعتذر لاكتمال المقاعد", lrow);
   const rc = await R(p1, "evt_app_act", { _id: lr.id, _rev: lrow.rev, _action: "reconsider", _internal: "مراجعة بعد اعتذار" });
   check("31 reconsider returns to review with a reason", rc.d?.status === "review", rc.e);
   const lrev = (await admin.from("evt_applications").select("rev").eq("id", lr.id).single()).data!.rev;

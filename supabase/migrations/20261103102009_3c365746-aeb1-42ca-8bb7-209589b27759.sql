@@ -338,7 +338,7 @@ begin
     values (c.org_id, _id, 'disburse', c.amount, _pc_ref(c.org_id, 'move', 'MV'), _method, nullif(btrim(coalesce(_external_ref,'')),''), _file, _doc_date, nullif(btrim(coalesce(_note,'')),''), me, _key) returning id into mid;
   update pc_custodies set status='disbursed', rev=rev+1, updated_at=now() where id=_id;
   perform _pc_log(c.org_id, 'custody', _id, 'disburse', jsonb_build_object('status', c.status), jsonb_build_object('status','disbursed','move',mid,'amount',c.amount,'method',_method), _note);
-  perform _pc_notify(c.holder_id, c.school_id, 'صُرفت عه��تك — أكّد الاستلام', c.ref || ' — ' || c.amount || ' ريال', 'pc-c-paid:' || mid);
+  perform _pc_notify(c.holder_id, c.school_id, 'صُرفت عهدتك — أكّد الاستلام', c.ref || ' — ' || c.amount || ' ريال', 'pc-c-paid:' || mid);
   return mid;
 end $$;
 
@@ -391,7 +391,7 @@ begin
   end if;
   if length(btrim(coalesce(_d->>'description',''))) < 2 then raise exception 'البيان مطلوب'; end if;
   if length(btrim(coalesce(_d->>'supplier',''))) < 2 then raise exception 'المورد مطلوب'; end if;
-  if v_tax and v_inv is null then raise exception 'رقم الفاتورة مطلوب للفاتورة الضريبية'; end if;
+  if v_tax and v_inv is null then raise exception 'رقم الفاتو��ة مطلوب للفاتورة الضريبية'; end if;
   if v_pd is null or v_pd > _pc_today() then raise exception 'تاريخ الشراء غير صالح'; end if;
   if v_id is not null and v_id > _pc_today() then raise exception 'تاريخ الفاتورة لا يتجاوز اليوم'; end if;
   if v_cat is not null and not exists(select 1 from pc_categories where id=v_cat and org_id=_org) then raise exception 'تصنيف غير صالح'; end if;
@@ -519,7 +519,7 @@ declare me uuid := auth.uid(); e pc_expenses; c pc_custodies; rid uuid; used num
 begin
   if _key is not null then select id into rid from pc_refunds where idem_key=_key and created_by=me; if rid is not null then return rid; end if; end if;
   select * into e from pc_expenses where id=_expense for update;
-  if e.id is null or e.custody_id is null or e.status <> 'approved' then raise exception 'الاسترد��د يرتبط بمصروف معتمد على عهدة'; end if;
+  if e.id is null or e.custody_id is null or e.status <> 'approved' then raise exception 'الاسترداد يرتبط بمصروف معتمد على عهدة'; end if;
   select * into c from pc_custodies where id=e.custody_id;
   if not _pc_ok(e.org_id, me, 'create', c.school_id, c.holder_id, null) then raise exception 'غير مصرح' using errcode='42501'; end if;
   if _amount is null or _amount <= 0 or _amount <> round(_amount,2) then raise exception 'المبلغ غير صالح'; end if;

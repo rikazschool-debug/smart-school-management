@@ -34,7 +34,7 @@ declare c record; ex record; blk text; r record; reply_sender uuid; nseq bigint;
     reply_sender := r.sender_id;
   end if;
   foreach f in array coalesce(_files,'{}') loop
-    if not exists(select 1 from files x where x.id=f and x.source_type='message_pending' and x.source_id=_conv and x.uploaded_by=auth.uid()) then raise exception 'مر��ق غير صالح لهذه المحادثة'; end if;
+    if not exists(select 1 from files x where x.id=f and x.source_type='message_pending' and x.source_id=_conv and x.uploaded_by=auth.uid()) then raise exception 'مرفق غير صالح لهذه المحادثة'; end if;
     if not exists(select 1 from storage.objects o join files x on x.storage_path=o.name where x.id=f and o.bucket_id='rikaz-files') then raise exception 'المرفق لم يكتمل رفعه؛ أعد المحاولة'; end if;
   end loop;
   update conversations set last_seq=last_seq+1, last_message_at=now() where conversations.id=_conv returning * into c;

@@ -215,7 +215,7 @@ declare cid uuid; org uuid := coalesce(school_org(_school), _org); owner uuid :=
   if org is null or not _can_create_group(org, _school) then raise exception 'إنشاء المجموعات لمالك المؤسسة أو مدير المدرسة فقط'; end if;
   if coalesce(_group_type,'custom')='class' then raise exception 'مجموعات الفصول ينشئها النظام تلقائيًا'; end if;
   if length(btrim(coalesce(_title,''))) < 2 then raise exception 'اسم المجموعة مطلوب'; end if;
-  if _membership_mode='derived' and (_department is null or _school is null) then raise exception '��لع��وية المشتقة تتطلب قسمًا داخل مدرسة'; end if;
+  if _membership_mode='derived' and (_department is null or _school is null) then raise exception 'العضوية المشتقة تتطلب قسمًا داخل مدرسة'; end if;
   if _department is not null and not exists(select 1 from departments d where d.id=_department and d.school_id=_school) then raise exception 'القسم لا يتبع هذه المدرسة'; end if;
   if _request_key is not null then select id into cid from conversations where dedupe_key='group:' || auth.uid() || ':' || _request_key; if cid is not null then return cid; end if; end if;
   if not _eligible_staff(org, _school, owner) then raise exception 'المالك المختار خارج نطاق المجموعة'; end if;

@@ -71,7 +71,7 @@ export function MultiSectionAssign({ schoolId, canCreateCourses, canApprove = fa
       try {
         let cid = courseOf(sec)?.["id"] as string | undefined;
         if (!cid) {
-          if (!canCreateCourses) throw new Error("هذا المقرر غير مُنشأ لهذه الشعبة؛ تطلب إنشاءه من الإدارة");
+          if (!canCreateCourses) throw new Error("هذا ال��قرر غير مُنشأ لهذه الشعبة؛ تطلب إنشاءه من الإدارة");
           const c = await db.from("courses").insert({ school_id: schoolId, year_id: yearId, subject_id: subject, section_id: sec, weekly_periods: Number(periods) || null }).select("id").single();
           if (c.error) throw c.error; cid = c.data.id as string; made++;
         }
