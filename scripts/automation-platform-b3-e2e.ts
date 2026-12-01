@@ -48,7 +48,7 @@ try {
   await ins("hr_att_days", emps.map((e) => ({ org_id: org, school_id: S, employee_id: e.id, date: today, status: "present" })));
   counts["hr_attendance"] = emps.map((e) => `${e.id}_${today}`);
   counts["hr_assets"] = (await ins("hr_assets", [0, 1, 2].map((i) => ({ org_id: org, school_id: S, name: `عهدة اصطناعية ${i}`, status: "available" })))).map((r) => r.id);
-  counts["notices"] = (await ins("bc_notices", [0, 1, 2, 3].map((i) => ({ org_id: org, title: `إشعار اصطناعي ${i}`, body: "نص اصطناعي للاختبار", created_by: U, status: i < 3 ? "sent" : "draft", ...(i < 3 ? { sent_at: new Date().toISOString() } : {}) })))).slice(0, 3).map((r) => r.id);
+  counts["notices"] = (await ins("bc_notices", [0, 1, 2, 3].map((i) => ({ org_id: org, title: `إشعار اصطناعي ${i}`, body: "نص اصطناعي للا��تبار", created_by: U, status: i < 3 ? "sent" : "draft", ...(i < 3 ? { sent_at: new Date().toISOString() } : {}) })))).slice(0, 3).map((r) => r.id);
   const q = (c: any, ev: string, a: any = {}) => c.rpc("au_query", { _org: org, _event: ev, _schools: null, _params: null, _where: null, _group: null, _aggs: null, _sort: null, _desc: false, _limit: 50, _offset: 0, _entity: null, ...a });
   const vars = must(await admin.from("au_variables").select("event_code,key").like("event_code", "ds.api.%"), "vars") as any[];
   const md5uuid = async (s: string) => { const h = (await import("crypto")).createHash("md5").update(s).digest("hex"); return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`; };

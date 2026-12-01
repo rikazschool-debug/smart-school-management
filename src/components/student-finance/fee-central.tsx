@@ -19,6 +19,6 @@ export function FeeCentral({ org, initialSchool = "", initialYear = "", section 
     {picked ? <>
       <p className="rounded-xl border border-primary/30 bg-primary/5 p-3 text-sm">التهيئة تُحفظ على: <b>{picked["name"]}</b> والعام الظاهر أدناه.</p>
       <FeeSetup key={school} schoolId={school} schoolName={String(picked["name"])} initialYear={school === initialSchool ? initialYear : ""} section={section} />
-    </> : <p className="rounded-xl border bg-card p-6 text-center text-sm text-muted-foreground">اختر المدرسة لعرض تهي��ة الرسوم والنقل والخصومات.</p>}
+    </> : <p className="rounded-xl border bg-card p-6 text-center text-sm text-muted-foreground">اختر المدرسة لعرض تهيئة الرسوم والنقل والخصومات.</p>}
   </div>;
 }

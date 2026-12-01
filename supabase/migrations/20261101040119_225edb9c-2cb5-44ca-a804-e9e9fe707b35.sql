@@ -66,7 +66,7 @@ $$;
 
 -- ===== class (section) groups =====
 create or replace function public._section_title(_section uuid) returns text language sql stable security definer set search_path=public as $$
-  select 'مجموعة الفصل: ' || g.name || ' / ' || s.name || ' — ' || y.name || ' — ' || sc.name
+  select 'مج��وعة الفصل: ' || g.name || ' / ' || s.name || ' — ' || y.name || ' — ' || sc.name
   from sections s join grades g on g.id=s.grade_id join academic_years y on y.id=s.year_id join schools sc on sc.id=s.school_id where s.id=_section
 $$;
 

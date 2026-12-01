@@ -33,7 +33,7 @@ const en: Dict = {
   "مزامنة الآن": "Sync now",
   "الفرع": "Branch",
   "كل الفروع": "All branches",
-  "الموظف": "Agent",
+  "الموظ��": "Agent",
   "كل الموظفين": "All agents",
   "الاتجاه": "Direction",
   "كل الاتجاهات": "All directions",

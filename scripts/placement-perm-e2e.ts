@@ -65,7 +65,7 @@ try {
   check("vice reads own branch teachers", must(await vp.c.from("teachers").select("id").eq("id", staff)).some(x => x.id === staff));
   check("vice reads own branch students", must(await vp.c.from("students").select("id").eq("id", kid)).some(x => x.id === kid));
   const grants = [{ section: "people_family", action: "place", scope: "branch" }, { section: "people", action: "view", scope: "branch" }, { section: "people", action: "tags_assign", scope: "branch" }];
-  const role = must(await owner.c.rpc("perm_role_save", { _org: org, _id: null, _name: "تسكين ووسوم فقط", _description: "لا تعديل للملفات", _grants: grants, _reason: "تجربة تفويض" }));
+  const role = must(await owner.c.rpc("perm_role_save", { _org: org, _id: null, _name: "تسكين ووسوم فقط", _description: "لا تعديل للملفات", _grants: grants, _reason: "تجربة تفو��ض" }));
   must(await owner.c.rpc("perm_assign", { _org: org, _user: vp.id, _role: role, _assign: true, _school_ids: [a], _limit: null, _reason: "تجربة تفويض" }));
   const first = must(await place(vp.c, kid, s1));
   check("vice places after owner grant", typeof first === "string");

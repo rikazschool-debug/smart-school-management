@@ -2,7 +2,7 @@
 
 الحالة: **المرحلة A منفّذة (مراجعة وحصر وخطة) — لا تعديل على المحرك أو المصمم أو قاعدة البيانات.** العمل على بيئة الاختبار فقط. التاريخ 2026-11-26.
 
-الملفات المرافقة: `docs/automation-data-sources.md` · `docs/automation-action-registry.md` · `docs/automation-coverage-matrix.md` (مولّدة من البيانات الفعلية).
+الملفات المرافقة: `docs/automation-data-sources.md` · `docs/automation-action-registry.md` · `docs/automation-coverage-matrix.md` (مولّدة من البيا��ات الفعلية).
 
 ## 1. الوضع الحالي (بالأدلة)
 

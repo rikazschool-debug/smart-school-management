@@ -282,7 +282,7 @@ $post_school = $_POST['school'] ?? '';
 
           <!-- Row 4: notes -->
           <div class="col-12">
-            <label class="form-label fw-bold">ملاحظات</label>
+            <label class="form-label fw-bold">ملاحظا��</label>
             <textarea name="notes" class="form-control rounded-3" rows="3"
                       placeholder="أي معلومات إضافية تودّ إضافتها (اختياري)"><?php echo esc_textarea( $_POST['notes'] ?? '' ); ?></textarea>
           </div>

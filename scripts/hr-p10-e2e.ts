@@ -92,7 +92,7 @@ try {
   check("manager sees team requests with decide", team.length === 5 && team.every((x: any) => x.can.decide), team.length);
   for (const id of [P1, P2, P3, P5]) await mgr.c.rpc("hr_perm_decide", { _id: id, _rev: rev(id), _decision: "approve" });
   check("reject needs reason", has(await mgr.c.rpc("hr_perm_decide", { _id: P4, _rev: rev(P4), _decision: "reject" }), "سبب"));
-  await mgr.c.rpc("hr_perm_decide", { _id: P4, _rev: rev(P4), _decision: "reject", _reason: "يوم اخت��ار��ت" });
+  await mgr.c.rpc("hr_perm_decide", { _id: P4, _rev: rev(P4), _decision: "reject", _reason: "يوم اختبارات" });
   check("stale revision refused", has(await hr.c.rpc("hr_perm_decide", { _id: P1, _rev: rev(P1), _decision: "approve" }), "حدّث"));
   const hl = (await hr.c.rpc("hr_perm_list", { _org: org, _f: { status: "pending_hr" } })).data as any[];
   check("HR list shows 4 awaiting HR", hl.length === 4, hl.length);

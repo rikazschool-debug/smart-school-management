@@ -400,7 +400,7 @@ begin
       lim := _pc_limit(r.org_id, me);
       if lim is not null and r.kind in ('topup','purchase','adjust') and abs(r.amount) > lim then raise exception 'المبلغ يتجاوز حد اعتمادك (% ريال)', lim; end if;
       if r.kind = 'adjust' then
-        if c.status not in ('disbursed','settling') then raise exception 'ال��هدة ليست مفتوحة'; end if;
+        if c.status not in ('disbursed','settling') then raise exception 'العهدة ليست مفتوحة'; end if;
         select * into b from _pc_bal(c.id);
         if b.book + r.amount < b.pending then raise exception 'العجز يتجاوز الرصيد بعد المعلّق'; end if;
         insert into pc_moves(org_id, custody_id, kind, amount, ref, doc_date, note, actor)

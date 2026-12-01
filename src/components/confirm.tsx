@@ -29,7 +29,7 @@ export function ConfirmHost() {
     <AlertDialog open={!!req} onOpenChange={(o) => { if (!o) close(req?.input ? null : false); }}>
       <AlertDialogContent dir={isRtlLang() ? "rtl" : "ltr"} className="max-w-[calc(100vw-2rem)] sm:max-w-md">
         <AlertDialogHeader className="text-start sm:text-start">
-          <AlertDialogTitle>{req?.input ? tl("مطلوب توضي��") : tl("تأكيد الإجراء")}</AlertDialogTitle>
+          <AlertDialogTitle>{req?.input ? tl("مطلوب توضيح") : tl("تأكيد الإجراء")}</AlertDialogTitle>
           <AlertDialogDescription className="whitespace-pre-line">{req?.message}</AlertDialogDescription>
         </AlertDialogHeader>
         {req?.input && (

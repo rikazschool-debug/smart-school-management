@@ -27,7 +27,7 @@ async def main():
         _,a=await login(b,"approver")
         await go(a,f"/app/procurement?tab=custodies&c={cid}")
         await a.get_by_role("button",name="عهدة جديدة يُضاف إليها المتبقي").click(); await a.wait_for_timeout(800)
-        box=a.locator("div.rounded-2xl").filter(has_text="ترحيل إلى عهدة أخرى").last
+        box=a.locator("div.rounded-2xl").filter(has_text="ترحيل إل�� عهدة أخرى").last
         await box.locator("select").first.select_option(tid)
         ins=box.locator("input"); await ins.nth(0).fill("300"); await ins.nth(1).fill("ترحيل المتبقي للفصل الثاني")
         await a.screenshot(path=str(S/"1_carry_form.png"))
