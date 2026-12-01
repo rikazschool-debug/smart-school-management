@@ -162,7 +162,7 @@ const en: Dict = {
   "— فشل آخر اختبار": "— last test failed",
   "الرابط الأساسي لواجهة API": "API base URL",
   "رقم مفتاح التعريف / Access Key ID": "Access Key ID",
-  "محفوظ ��� اتركه فارغًا للإبقاء": "Saved: leave empty to keep it",
+  "محفوظ — اتركه فارغًا للإبقاء": "Saved: leave empty to keep it",
   "كلمة مرور مفتاح الربط / Access Key Secret": "Access Key Secret",
   "اختبار الاتصال": "Test connection",
   "حفظ الربط": "Save link",

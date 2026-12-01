@@ -78,7 +78,7 @@ create or replace function public.decide_delegate(_id uuid, _approve boolean, _n
 declare r pickup_requests;
 begin
   select * into r from pickup_requests where id=_id for update;
-  if r.id is null or not public.att_approver(r.school_id) then raise exception 'اعتماد التفو��ض للمخولين فقط'; end if;
+  if r.id is null or not public.att_approver(r.school_id) then raise exception 'اعتماد التفويض للمخولين فقط'; end if;
   if r.delegate_mode <> 'one_time' or r.delegate_status <> 'pending' then raise exception 'لا يوجد تفويض بانتظار القرار'; end if;
   if r.status in ('handed_over','cancelled','rejected') then raise exception 'الطلب مغلق'; end if;
   if not _approve and coalesce(trim(_note),'')='' then raise exception 'سبب رفض التفويض مطلوب'; end if;

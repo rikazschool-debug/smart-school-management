@@ -138,7 +138,7 @@ try {
   check("homework link uses only published grades (1 student)", link.data === 1, link);
   const e1 = (await te.c.from("gradebook_entries").select("score, source").eq("gradebook_id", G).eq("student_id", s1.id).eq("item_id", iWork).single()).data;
   const e2 = (await te.c.from("gradebook_entries").select("score, source").eq("gradebook_id", G).eq("student_id", s2.id).eq("item_id", iWork).single()).data;
-  check("linked 8/10 → 40/50 marked homework; unpublished student untouched", Number(e1?.score) === 40 && e1?.source === "homework" && Number(e2?.score) === 0 && e2?.source === "manual", { e1, e2 });
+  check("linked 8/10 �� 40/50 marked homework; unpublished student untouched", Number(e1?.score) === 40 && e1?.source === "homework" && Number(e2?.score) === 0 && e2?.source === "manual", { e1, e2 });
 
   // ---- 6. visibility before publish ----
   const coSee = (await co.c.from("gradebook_entries").select("id").eq("gradebook_id", G)).data ?? [];

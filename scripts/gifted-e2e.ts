@@ -36,7 +36,7 @@ const iso = (min: number) => new Date(Date.now() + min * 60000).toISOString();
 
 
 async function main() {
-  const owner = await user("owner", "مالك التوجي��"), co = await user("co", "أ. منى الموجّهة"), t1 = await user("t1", "أ. نورة المعلمة"), t2 = await user("t2", "أ. هند معلمة أخرى");
+  const owner = await user("owner", "مالك التوجيه"), co = await user("co", "أ. منى الموجّهة"), t1 = await user("t1", "أ. نورة المعلمة"), t2 = await user("t2", "أ. هند معلمة أخرى");
   const s1 = await user("s1", "سارة"), g1 = await user("g1", "ولي أمر سارة"), pr = await user("pr", "مديرة الفرع"), x = await user("x", "مالك مؤسسة أخرى");
   const org = must(await owner.c.rpc("create_organization", { _org_name: `مؤسسة موهوبين ${run}`, _school_name: "فرع الموهوبين" }), "org") as string;
   must(await x.c.rpc("create_organization", { _org_name: `مؤسسة أخرى ${run}`, _school_name: "فرع آخر" }), "org2");

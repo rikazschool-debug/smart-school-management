@@ -57,7 +57,7 @@ check("17 settings refused without support.settings", !!(await a1.rpc("support_s
 // explicit deny of view for the principal
 await g(id.p1, "view", "deny");
 check("18 explicit deny removes the principal's default view", (((await p1.rpc("support_caps", { _org: org })).data as any)?.view ?? []).length === 0);
-await owner.rpc("perm_override_clear" as never, { _org: org, _user: id.p1, _section: "support", _action: "view", _reason: "إعادة" } as never);
+await owner.rpc("perm_override_clear" as never, { _org: org, _user: id.p1, _section: "support", _action: "view", _reason: "إعا��ة" } as never);
 await admin.from("perm_overrides").delete().eq("org_id", org).eq("user_id", id.p1).eq("section", "support");
 check("19 principal default restored after removing the deny", (((await p1.rpc("support_caps", { _org: org })).data as any)?.view ?? []).length === 1);
 // reassign back to t1
