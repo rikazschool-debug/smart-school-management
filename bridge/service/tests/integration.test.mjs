@@ -23,7 +23,7 @@ function postServer(handler){const server=http.createServer(handler);return new 
 function body(req){return new Promise(resolve=>{let raw='';req.on('data',x=>raw+=x);req.on('end',()=>resolve(raw));});}
 test('authoritative registry, privacy and immutable history',async t=>{
  await t.test('stable identities, global serial uniqueness, administrative sites and local boats lock',()=>{
-  const f=fixture(),s=f.store;const boat=s.saveSite({org_id:f.org.id,name:'مكتب ا��بواخر',mode:'rikaz',active:true});assert.equal(boat.mode,'local');assert.equal(boat.local_lock,1);
+  const f=fixture(),s=f.store;const boat=s.saveSite({org_id:f.org.id,name:'مكتب البواخر',mode:'rikaz',active:true});assert.equal(boat.mode,'local');assert.equal(boat.local_lock,1);
   const updated=s.saveSite({...boat,name:'Renamed',mode:'rikaz',active:true});assert.equal(updated.mode,'local');assert.equal(updated.id,boat.id);
   const office=s.saveSite({org_id:f.org.id,name:'مكتب الإدارة المالية',mode:'rikaz',active:true});assert.equal(office.timezone,'Asia/Riyadh');assert.equal(office.delivery_from,null);
   assert.throws(()=>s.saveDevice({...f.device,id:undefined,org_id:f.other.id,site_id:f.site.id}),/organization_scope_mismatch/);

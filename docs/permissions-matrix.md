@@ -57,7 +57,7 @@ Follow-up: homework creation uses the same scoped cache dimensions and explicit 
 | Subject group (course+section) | monitor | monitor | — | — | — | moderator if assigned | member if enrolled | ✘ | — | — |
 | Add/remove manual group members | ✔ org | ✔ own school | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ |
 | Publisher label | derived from scope: «إدارة المدرسة — <school>» / «إدارة المؤسسة — <org>»; free text ignored; stored on each version with `published_by` | | | | | | | | | |
-| Cleanup health & alerts | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ��� read |
+| Cleanup health & alerts | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ read |
 
 Protections: the last active owner cannot be deactivated or demoted; ownership changes are not possible through role change; roles never carry across organizations; invitations issued by a role that is no longer authorized are flagged `needs_review` and grant nothing until the owner re-issues them; each change is written to `access_audit` (before/after/reason). Open screens re-check the user's roles every 30 s and on focus; when they change, cached data and live subscriptions are dropped.
 
@@ -841,8 +841,8 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 | قنوات وقوالب الأتمتة | مدير النظام أو صاحب عرض المركز وتفويضه الساري؛ مزامنة WATI بعد تحقق au_manage؛ لا إرسال من المتصفح |
 | سجل الرسائل | au_view.runs مع تفويض ونطاق القاعدة؛ نص المعاينة الكامل لمدير النظام فقط؛ دون أرقام الهواتف |
 | تنزيل ملف PDF/Excel محفوظ | قراء التقرير المسموحون بـRLS فقط، برابط 60 ثانية؛ السحب لا يبطل رابطًا صدر قبل أقل من دقيقة |
-| الموافقة على التواصل | تسجيل مدير النظام فقط؛ وجود الهاتف وحده لا يُعد موافقة؛ يعاد فحصها قبل الإرسال |
-| إعادة حسم رسالة غير مؤكدة | م��ير النظام في المجموعة فقط، بعد التحقق من المزود؛ لا إعادة إرسال آلية |
+| الموافقة على التواصل | تسجيل مدير النظام فقط؛ وجود الهاتف وحده ��ا يُعد موافقة؛ يعاد فحصها قبل الإرسال |
+| إعادة حسم رسالة غير مؤكدة | مدير النظام في المجموعة فقط، بعد التحقق من المزود؛ لا إعادة إرسال آلية |
 | العامل الخادمي | سر خادمي ثم دوال داخلية خدمية؛ عامل الإرسال يحتاج بوابتين حيتين مطفأتين حاليًا؛ لا تغيير لصلاحيات التشغيل الأصلية |
 
 - 2026-11-27: إعادة تنظيم قائمة أقسام مركز الأتمتة بصريًا إلى مجموعات رئيسية وأقسام فرعية. ما زال إظهار كل قسم محكومًا بـ`tabAllowed` وبالصلاحيات والتفويض نفسيهما؛ لا تغيير للوصول أو المسارات أو قاعدة البيانات.

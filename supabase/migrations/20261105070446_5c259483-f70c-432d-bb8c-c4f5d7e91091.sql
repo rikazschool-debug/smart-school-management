@@ -470,7 +470,7 @@ create or replace function public.hr_att_corr_withdraw(_id uuid) returns void la
 declare c hr_att_corrections;
 begin
   select * into c from hr_att_corrections where id=_id for update; if not found or not _hr_lv_self(c.employee_id) then raise exception 'غير مصرح'; end if;
-  if c.status <> 'pending' then raise exception 'تم البت في الطلب'; end if;
+  if c.status <> 'pending' then raise exception 'ت�� البت في الطلب'; end if;
   update hr_att_corrections set status='withdrawn', decided_by=auth.uid(), decided_at=now() where id=_id;
 end $$;
 

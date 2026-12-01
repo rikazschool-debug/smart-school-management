@@ -15,7 +15,7 @@ export function opsTitle(me: MtMe | undefined): string {
   const c = me?.caps;
   if (!c) return "موظف تشغيل وصيانة";
   if (c.school.execute.length) return "مدير صيانة المدارس";
-  if (c.bus.execute.length) return "مدير صيانة ا��باصات";
+  if (c.bus.execute.length) return "مدير صيانة الباصات";
   if (c.school.follow.length && c.bus.follow.length) return "مسؤول متابعة الصيانة";
   if (c.school.follow.length) return "مسؤول متابعة صيانة المدارس";
   if (c.bus.follow.length) return "مسؤول متابعة صيانة الباصات";

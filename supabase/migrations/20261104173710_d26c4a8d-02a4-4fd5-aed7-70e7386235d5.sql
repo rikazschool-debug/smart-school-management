@@ -293,7 +293,7 @@ begin
   select * into e from hr_employees where id=_employee;
   if not found or not _hr_emp_ok(e.id,'edit') and not _hr_org_ok(e.org_id,'edit') then raise exception 'غير موجود أو غير مصرح'; end if;
   if e.user_id = auth.uid() and not is_org_owner(e.org_id) then raise exception 'لا يعدّل الموظف تعييناته بنفسه'; end if;
-  if sch is null or sd is null then raise exception 'المدرسة وتاريخ البداية مط��وبان'; end if;
+  if sch is null or sd is null then raise exception 'المدرسة وتاريخ البداية مطلوبان'; end if;
   if school_org(sch) is distinct from e.org_id then raise exception 'المدرسة لا تتبع المؤسسة'; end if;
   if not (_hr_org_ok(e.org_id,'edit') or _hr_school_ok(sch,'edit')) then raise exception 'غير مصرح بالتعيين في هذه المدرسة'; end if;
   if ed is not null and ed < sd then raise exception 'تاريخ النهاية قبل البداية'; end if;

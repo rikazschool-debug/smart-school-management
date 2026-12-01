@@ -62,7 +62,7 @@ END $$;
 CREATE OR REPLACE FUNCTION public.hr_id_readiness(_org uuid, _school uuid DEFAULT NULL)
 RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = public AS $$
 BEGIN
-  IF auth.uid() IS NULL THEN RAISE EXCEPTION 'يلزم تسجيل الدخول'; END IF;
+  IF auth.uid() IS NULL THEN RAISE EXCEPTION 'يلزم تسجيل الدخو��'; END IF;
   IF NOT section_enabled(_org,'hr') THEN RAISE EXCEPTION 'قسم الموارد البشرية موقوف لهذه المؤسسة'; END IF;
   RETURN coalesce((
     WITH e AS (
