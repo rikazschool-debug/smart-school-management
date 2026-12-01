@@ -793,7 +793,7 @@ declare c record; v int; u uuid; begin
   update circulars set title=btrim(_title), body=coalesce(_body,''), version=v, requires_ack=c.requires_ack or coalesce(_requires_new_ack,false) where id=_id;
   if coalesce(_requires_new_ack,false) then update circular_recipients set ack_required_version=v where circular_id=_id; end if;
   for u in select user_id from circular_recipients where circular_id=_id and user_id<>auth.uid() loop
-    perform _notify(u, c.school_id, 'circular', 'تحديث تعميم (الإص��ار ' || v || '): ' || btrim(_title), case when _requires_new_ack then 'يتطلب إقرارًا جديدًا' else null end, '/app/communication?tab=circulars&circular=' || _id, 'circ:' || _id || ':' || v);
+    perform _notify(u, c.school_id, 'circular', 'تحديث تعميم (الإصدار ' || v || '): ' || btrim(_title), case when _requires_new_ack then 'يتطلب إقرارًا جديدًا' else null end, '/app/communication?tab=circulars&circular=' || _id, 'circ:' || _id || ':' || v);
   end loop;
   perform _audit(c.org_id, c.school_id, null, _id, 'circular_revise', jsonb_build_object('version', v, 'new_ack', _requires_new_ack));
   return v;
@@ -842,7 +842,7 @@ declare c record; n int := 0; u uuid; begin
   if c is null or not can_manage_school(c.school_id) or c.status<>'published' then raise exception 'غير مصرح'; end if;
   for u in select r.user_id from circular_recipients r where r.circular_id=_id and r.ack_required_version is not null
       and not exists(select 1 from circular_acks a where a.circular_id=_id and a.user_id=r.user_id and a.version>=r.ack_required_version) loop
-    perform _notify(u, c.school_id, 'circular', 'تذكير: إقرار مطلوب على تعميم ' || c.title, null, '/app/communication?tab=circulars&circular=' || _id, 'circ-remind:' || _id || ':' || c.version || ':' || current_date);
+    perform _notify(u, c.school_id, 'circular', 'تذك��ر: إقرار مطلوب على تعميم ' || c.title, null, '/app/communication?tab=circulars&circular=' || _id, 'circ-remind:' || _id || ':' || c.version || ':' || current_date);
     n := n + 1;
   end loop;
   return n;

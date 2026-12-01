@@ -18,7 +18,7 @@ begin
   oid := school_org(_school);
   if oid is null then raise exception 'مدرسة غير موجودة'; end if;
   if em !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'بريد غير صالح'; end if;
-  if not can_invite(_school, _role) then raise exception 'ليست لديك صلاحية دعوة هذا الدور'; end if;
+  if not can_invite(_school, _role) then raise exception '��يس�� لديك صلاحية دعوة هذا الدور'; end if;
   if _department is not null and not exists(select 1 from departments where id=_department and school_id=_school) then raise exception 'القسم لا يتبع المدرسة'; end if;
   select id into iid from invitations where lower(email)=em and school_id=_school and role=_role and accepted_at is null and revoked_at is null and expires_at>now();
   if iid is not null then return iid; end if;

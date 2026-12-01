@@ -58,7 +58,7 @@ try {
   check("used shift times are frozen", has(edit, "مستخدمة"), edit.error);
 
   // punches
-  const P = (emp_: string, at: string, key: string) => rec.c.rpc("hr_att_punch_add", { _emp: emp_, _at: at, _source: "manual", _reason: "تسجيل يدوي", _key: key });
+  const P = (emp_: string, at: string, key: string) => rec.c.rpc("hr_att_punch_add", { _emp: emp_, _at: at, _source: "manual", _reason: "تسجيل ي��وي", _key: key });
   await P(E, T("2026-11-01", "07:05"), "k1"); await P(E, T("2026-11-01", "14:00"), "k2");
   const again = await P(E, T("2026-11-01", "14:00"), "k2"); check("retry with same key adds nothing", again.data?.duplicate === true, again);
   await P(E, T("2026-11-02", "07:30"), "k3"); await P(E, T("2026-11-02", "07:31"), "k4"); await P(E, T("2026-11-02", "13:00"), "k5");

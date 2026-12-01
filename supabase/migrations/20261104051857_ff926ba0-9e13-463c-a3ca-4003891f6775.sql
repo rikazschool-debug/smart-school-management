@@ -4,7 +4,7 @@ declare me uuid := auth.uid(); _id uuid; c pc_custodies;
 begin
   -- Only the org owner may create-and-approve in one step, and never for himself (holder = procurement officer).
   if not _perm_owner(me, _org) then raise exception 'الحفظ مع الاعتماد متاح لمالك المؤسسة فقط' using errcode='42501'; end if;
-  if _holder is null or _holder = me then raise exception 'اختر مسؤول المشتريات المستفيد؛ لا تُعتمد عهدة باسم المالك نفسه'; end if;
+  if _holder is null or _holder = me then raise exception 'اختر مسؤول ��لمشتريات المستفيد؛ لا تُعتمد عهدة باسم المالك نفسه'; end if;
   _id := pc_custody_save(_org, null, _school, _school_ids, _holder, _purpose, _amount, _due, 0, _key);
   select * into c from pc_custodies where id = _id for update;
   if c.status = 'approved' then return _id; end if; -- idempotent retry

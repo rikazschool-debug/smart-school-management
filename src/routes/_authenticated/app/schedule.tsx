@@ -33,7 +33,7 @@ export const Route = createFileRoute("/_authenticated/app/schedule")({
     teacher: typeof s["teacher"] === "string" && s["teacher"] ? s["teacher"] : undefined,
     date: typeof s["date"] === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s["date"]) ? s["date"] : undefined,
   }),
-  head: () => ({ meta: [{ title: tr("w27.0024") }, { name: "description", content: tr("w27.0025") }, { property: "og:title", content: "الجداول الدراسية — ركاز" }, { property: "og:description", content: "جداول المدرسة حسب العام الدراسي والصلاحيات." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: tr("w27.0024") }, { name: "description", content: tr("w27.0025") }, { property: "og:title", content: "الجداول الدراسية — ركاز" }, { property: "og:description", content: "جداول المدرسة حسب العام الدراسي والصل��حيات." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 const TAB_LABEL: Record<ScheduleTab, string> = lazyT(() => ({ timetable: tr("w27.0026"), subs: tr("w27.0027"), settings: tr("w27.0012") }));

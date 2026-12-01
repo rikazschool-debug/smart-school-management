@@ -123,7 +123,7 @@ BEGIN
  END IF;
  IF k='student_plan' AND (c IS NULL OR NOT EXISTS(SELECT 1 FROM courses cr JOIN enrollments e ON e.section_id=cr.section_id AND e.year_id=cr.year_id WHERE cr.id=c AND cr.school_id=_school AND e.student_id=st AND e.status='active')) THEN RAISE EXCEPTION 'المقرر ليس ضمن تسكين الطالب'; END IF;
  IF k<>'student_plan' AND c IS NOT NULL THEN RAISE EXCEPTION 'المقرر خاص بخطة الطالب'; END IF;
- IF k='case' AND coalesce(_p->>'category','') NOT IN ('social','psychological','behavioral','borderline') THEN RAISE EXCEPTION 'اختر نوع ال��الة'; END IF;
+ IF k='case' AND coalesce(_p->>'category','') NOT IN ('social','psychological','behavioral','borderline') THEN RAISE EXCEPTION 'اختر نوع الحالة'; END IF;
  IF k='talent' AND coalesce(_p->>'category','') NOT IN ('inventory','care_plan','program','achievement') THEN RAISE EXCEPTION 'اختر محور رعاية الموهوبين'; END IF;
  IF _id IS NULL THEN
  INSERT INTO edu_records(school_id,kind,category,student_id,teacher_id,course_id,title,description,record_date,goals,shared,status)

@@ -52,7 +52,7 @@ try {
   const badR = await owner.c.rpc("hr_att_site_save", { _school: A, _lat: LAT, _lng: LNG, _radius: 5, _accuracy: 30 }); check("radius bounds validated", has(badR, "النطاق"), badR.error);
   await owner.c.rpc("hr_att_settings_save", { _org: org, _self: true });
   const P = (u: any, k: string, o: Partial<Record<string, unknown>> = {}) => u.c.rpc("hr_att_self_punch", { _org: org, _key: k + run, _school: A, _lat: LAT, _lng: LNG, _accuracy: 10, _read_at: new Date().toISOString(), ...o });
-  const unset = await P(e1, "u"); check("school without approved site refuses mobile punch", has(unset, "لم يُضبط ��وقع"), unset.error);
+  const unset = await P(e1, "u"); check("school without approved site refuses mobile punch", has(unset, "لم يُضبط موقع"), unset.error);
   const s1 = await owner.c.rpc("hr_att_site_save", { _school: A, _lat: LAT, _lng: LNG, _radius: 100, _accuracy: 30 }); check("owner saves school site", !s1.error, s1.error);
   const sl = (await owner.c.rpc("hr_att_sites_list", { _org: org })).data as any[]; check("sites list: A set, B unset", sl.find((x) => x.school_id === A)?.radius_m === 100 && sl.find((x) => x.school_id === B)?.lat === null, sl);
 

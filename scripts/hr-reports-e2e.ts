@@ -65,7 +65,7 @@ try {
   check("print logged with actor and row count; refused attempts not logged", log.length === 1 && log[0].action === "print" && log[0].actor === pr.id && (log[0].after as any).rows === 1, log);
 
   const bPay = await br.c.rpc("hr_report", { _org: org, _key: "R20", _f: {}, _mode: "view" }); check("payroll report refused without payroll view", has(bPay, "غير مصرح"), bPay.error);
-  const bAud = await br.c.rpc("hr_report", { _org: org, _key: "R27", _f: {}, _mode: "view" }); check("audit trail report refused for branch viewer", has(bAud, "غير ��صرح"), bAud.error);
+  const bAud = await br.c.rpc("hr_report", { _org: org, _key: "R27", _f: {}, _mode: "view" }); check("audit trail report refused for branch viewer", has(bAud, "غير مصرح"), bAud.error);
   const ext = await owner.c.rpc("hr_report", { _org: org, _key: "R08", _f: {}, _mode: "view" }); check("extension report refused while switched off", has(ext, "الامتداد"), ext.error);
   const bogus = await owner.c.rpc("hr_report", { _org: org, _key: "R99; drop", _f: {}, _mode: "view" }); check("tampered report key refused", has(bogus, "غير معروف"), bogus.error);
   const mode = await owner.c.rpc("hr_report", { _org: org, _key: "R01", _f: {}, _mode: "admin" }); check("unknown mode refused", has(mode, "وضع"), mode.error);
