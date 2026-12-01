@@ -8,7 +8,7 @@ begin
   if tg_op='DELETE' then
     if current_setting('rikaz.hr_purge', true) is not null and current_setting('rikaz.hr_purge', true) <> ''
        and exists(select 1 from hr_contracts c where c.id=old.contract_id and c.org_id::text=current_setting('rikaz.hr_purge', true)) then return old; end if;
-    raise exception 'لا يُحذف إصدار عقد؛ استخدم الإلغاء';
+    raise exception 'لا يُحذف إصدار عقد؛ استخدم ��لإلغاء';
   end if;
   if old.status <> 'draft' and (new.data is distinct from old.data or new.effective_from is distinct from old.effective_from or new.version <> old.version) then
     raise exception 'إصدار العقد مقفل بعد إصداره'; end if;

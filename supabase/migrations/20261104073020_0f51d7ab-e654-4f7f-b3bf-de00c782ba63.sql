@@ -491,7 +491,7 @@ begin
   for k, v in select * from jsonb_each_text(coalesce(_defaults,'{}')) loop
     if school_org(k::uuid) is distinct from _org then raise exception 'فرع خارج المؤسسة'; end if;
     if not (_ad_org_level(me,_org) or _ad_ok(me,k::uuid,'settings')) then raise exception 'لا تملك إعدادات هذا الفرع' using errcode='42501'; end if;
-    if nullif(v,'') is not null and not (_ad_ok(v::uuid,k::uuid,'view') or _ad_ok(v::uuid,k::uuid,'view_branch')) then raise exception 'المسؤول الافتراضي لا يملك صلاحية القبول في الفرع'; end if;
+    if nullif(v,'') is not null and not (_ad_ok(v::uuid,k::uuid,'view') or _ad_ok(v::uuid,k::uuid,'view_branch')) then raise exception 'المسؤول الافتراضي لا يملك ��لاحية القبول في الفرع'; end if;
     d := case when nullif(v,'') is null then d - k else d || jsonb_build_object(k, v) end;
   end loop;
   if (_school_map is not null or _stage_map is not null or _year is not null) and not _ad_org_level(me,_org) then raise exception 'ربط النموذج على مستوى المؤسسة فقط' using errcode='42501'; end if;

@@ -54,7 +54,7 @@ try {
   const mm = (await pr.c.rpc("hr_my_money", { _org: org })).data as any; check("linked not active: no payslips/advances", mm?.active === false && mm.payslips.length === 0 && mm.advances.length === 0, mm);
 
   // import with login also stays inactive
-  const IMP = (await hr.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "مستورد", school_id: A, user_id: view.id }, _reason: "استيراد Excel" })).data as string;
+  const IMP = (await hr.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "مستورد", school_id: A, user_id: view.id }, _reason: "است��راد Excel" })).data as string;
   check("import with login stays inactive", (await admin.from("hr_employees").select("self_access").eq("id", IMP).single()).data!.self_access === false);
 
   // who may activate

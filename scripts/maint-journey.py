@@ -38,7 +38,7 @@ async def main(kind,path):
     if kind=="bus":
         await p.wait_for_timeout(2000); bs=p.locator("main select").filter(has_text=BUS)
         await bs.select_option(label=next(o for o in await bs.locator("option").all_inner_texts() if BUS in o))
-        await p.get_by_label("إيقاف الباص عن الخدمة حتى ا��إصلاح").check()
+        await p.get_by_label("إيقاف الباص عن الخدمة حتى الإصلاح").check()
     if False:
         for i in range(await sels.count()):
             o=await sels.nth(i).locator("option").all_inner_texts()

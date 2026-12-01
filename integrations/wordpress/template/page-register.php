@@ -196,7 +196,7 @@ $post_school = $_POST['school'] ?? '';
       <h2 class="h4 fw-bold mb-1 text-center" style="color:var(--almalki-primary);">نموذج التسجيل</h2>
       <p class="text-center text-muted mb-4 small">
         <i class="bi bi-whatsapp ms-1" style="color:#25d366;"></i>
-        سيُحفَظ طلبكم في ا��نظام ويُرسَل مباشرةً عبر واتساب
+        سيُحفَظ طلبكم في النظام ويُرسَل مباشرةً عبر واتساب
       </p>
 
       <?php if ( $success ) : ?>
@@ -437,7 +437,7 @@ $post_school = $_POST['school'] ?? '';
 </section>
 <!-- /قسم الشروط -->
 
-<!-- ═════════════════════════════════��════════════════════
+<!-- ══════════════════════════════════════════════════════
      SUCCESS MODAL
 ══════════════════════════════════════════════════════ -->
 <div id="reg-success-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" dir="rtl"

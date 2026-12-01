@@ -17,7 +17,7 @@ import { Pill } from "@/components/hr/money";
 import { fmtNumber, useT } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/hr_/reports")({
-  head: () => ({ meta: [{ title: "تقارير الموارد البشرية — ركاز" }, { name: "description", content: "كتالوج تقارير الموارد البشرية الموحد: الفلاتر نفسها للعرض والطباعة والتصدير، والنطاق والحقول الحساسة من الخادم." }, { property: "og:title", content: "تقارير ا��موارد البشرية — ركاز" }, { property: "og:description", content: "كتالوج تقارير الموارد البشرية في ركاز." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "تقارير الموارد البشرية — ركاز" }, { name: "description", content: "كتالوج تقارير الموارد البشرية الموحد: الفلاتر نفسها للعرض والطباعة والتصدير، والنطاق والحقول الحساسة من الخادم." }, { property: "og:title", content: "تقارير الموارد البشرية — ركاز" }, { property: "og:description", content: "كتالوج تقارير الموارد البشرية في ركاز." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

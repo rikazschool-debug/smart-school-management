@@ -85,7 +85,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('sup.ticket.created','إنشاء تذكرة دعم',array['handler'],'support','shared','support_tickets','trigger','فوري','normal','ticket_id','support_* يُشعر المعالج','registered',null),
  ('sup.ticket.late_reply','تأخر الرد على تذكرة',array['handler','principal'],'support','shared','support_tickets','existing_job','كل 15 دقيقة','normal','ticket+window','support_sla_tick','blocked','مغطى بوظيفة قائمة'),
  ('sup.ticket.late_resolve','تأخر حل التذكرة',array['handler','principal'],'support','shared','support_tickets','existing_job','كل 15 دقيقة','normal','ticket+window','support_sla_tick','blocked','مغطى بوظيفة قائمة'),
- ('gv.visit.requested','طلب زيارة ولي أمر',array['handler'],'guardian_visits','school','gv_visits','trigger','فور��','sensitive','visit_id','قائم','registered',null),
+ ('gv.visit.requested','طلب زيارة ولي أمر',array['handler'],'guardian_visits','school','gv_visits','trigger','فوري','sensitive','visit_id','قائم','registered',null),
  ('health.event.recorded','تسجيل حالة صحية',array['nurse'],'health','school','health_events','trigger','فوري','restricted','event_id',null,'blocked','بيانات صحية؛ لا أتمتة'),
  ('gifted.nomination','ترشيح موهوب',array['counselor'],'gifted_care','school','gt_nominations','trigger','فوري','restricted','nomination_id',null,'registered','لا يظهر للأسرة'),
  ('ev.visit.scheduled','زيارة صفية مجدولة',array['teacher'],'ev_visits','school','cv_visits','trigger','فوري','sensitive','visit_id','قائم','registered',null),
@@ -153,7 +153,7 @@ insert into public.au_recipients values
  ('counselor','المرشد الطلابي','counselor',false),('supervisor','المشرف التربوي','supervisor_teachers',false),('teacher','المعلم','teacher_assignments',false),
  ('staff','موظف محدد','people_pick',false),('requester','منشئ الطلب','payload.requester',false),('handler','المعالج','payload.handler',false),
  ('organizer','المنظم','payload.organizer',false),('manager','المدير المباشر','hr_assignments',false),('employee','الموظف','payload.employee',false),('nurse','التوجيه الصحي','nurse',false),
- ('guardian','ولي الأمر','student_guardians — إجراءات مصرح بها فقط',false);
+ ('guardian','ولي ال��مر','student_guardians — إجراءات مصرح بها فقط',false);
 create table public.au_trigger_types (code text primary key, label text not null, available boolean not null default false, note text);
 insert into public.au_trigger_types values
  ('event','فوري عند وقوع الحدث',false,'_au_emit جاهز؛ يحتاج ربط triggers في المرحلة الرابعة'),('condition','عند تحقق الشرط',true,'يُقيَّم في كل دورة'),

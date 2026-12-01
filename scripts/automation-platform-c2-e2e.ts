@@ -86,7 +86,7 @@ try {
   await grant(pr, ["au_view.center", "au_view.rules", "au_manage.create", "au_manage.edit", "au_manage.designer", "au_manage.simulate"]);
   check("grant alone (no delegation): option lists still denied", denied(await opt(pr.c)));
   check("grant alone: automation people pool empty", emptyOrDenied(await pick(pr.c, A)));
-  const dl = await owner.c.rpc("au_deleg_save", { _org: org, _user: pr.id, _schools: [A], _central: false, _sections: ["admin_tasks"], _events: null, _actions: null, _recipients: null, _starts: null, _ends: null, _reason: "تفويض C2" });
+  const dl = await owner.c.rpc("au_deleg_save", { _org: org, _user: pr.id, _schools: [A], _central: false, _sections: ["admin_tasks"], _events: null, _actions: null, _recipients: null, _starts: null, _ends: null, _reason: "ت��ويض C2" });
   check("owner delegates principal for branch A", !dl.error, dl.error);
   check("delegated: option lists allowed", !denied(await opt(pr.c)));
   const pA = await pick(pr.c, A);
@@ -96,7 +96,7 @@ try {
   const tB = await pr.c.rpc("au_people_titles", { _org: org, _ids: [bstaff.id] });
   check("delegated to A: titles of branch B people hidden", !JSON.stringify(tB.data ?? []).includes("مسمى فرع ب"), tB.data);
   const oT = await opt(pr.c, "title");
-  check("delegated to A: title options exclude branch B titles", !JSON.stringify(oT.data ?? []).includes("م��مى فرع ب"), oT.data);
+  check("delegated to A: title options exclude branch B titles", !JSON.stringify(oT.data ?? []).includes("مسمى فرع ب"), oT.data);
   check("delegated: still cannot set responsibilities (owner only)", denied(await pr.c.rpc("school_resp_set", { _school: A, _kind: "accountant", _user: te.id })));
   const bad1 = await pr.c.rpc("au_rule_save", { _org: org, _id: null, _name: "تجاوز", _event: "adm.task.overdue", _schools: [A], _def: { schedule: { type: "condition", quiet: false }, steps: [{ type: "notify", title: "تجاوز", groups: [{ by: "person", users: [bstaff.id] }] }] } });
   check("delegated to A: rule naming a branch B person rejected", !!bad1.error, bad1.data);

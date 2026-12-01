@@ -61,7 +61,7 @@ export function buildSheet(it: SheetItem, roleLabel: (r: string) => string = (r)
     { label: "الوصول إلى «ملفي الوظيفي»", value: (acc?.self_access ?? e["self_access"]) ? "مفعّل" : "غير مفعّل" },
   ];
   if (acc) {
-    rows.push({ label: "الأدوار", value: acc.roles.map((r) => `${r.role === "teacher" && acc.is_teacher === false ? (acc.templates[0] ?? "موظف إداري") : roleLabel(r.role)}${r.school ? ` — ${r.school}` : ""}${r.active ? "" : " (موقوف)"}`).join("، ") });
+    rows.push({ label: "ال��دوار", value: acc.roles.map((r) => `${r.role === "teacher" && acc.is_teacher === false ? (acc.templates[0] ?? "موظف إداري") : roleLabel(r.role)}${r.school ? ` — ${r.school}` : ""}${r.active ? "" : " (موقوف)"}`).join("، ") });
     if (acc.templates.length) rows.push({ label: "قوالب الصلاحيات", value: acc.templates.join("، ") });
   }
   out.push({ key: "account", title: ACCOUNT_TITLE, rows });

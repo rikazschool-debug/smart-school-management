@@ -144,7 +144,7 @@ export function RecordForm({
         e.preventDefault();
         for (const f of fields)
           if (f.required && !f.hideInForm && (v[f.key] === undefined || v[f.key] === "" || v[f.key] === null))
-            return void toast.error(`${tl("حقل")} «${f.label}» ${tl("��طلوب")}`);
+            return void toast.error(`${tl("حقل")} «${f.label}» ${tl("مطلوب")}`);
         const out: Row = {};
         for (const f of fields) {
           if (f.hideInForm || f.transient) continue;

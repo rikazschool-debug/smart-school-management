@@ -514,7 +514,7 @@ begin
     if r.manager_emp is null or (select user_id from hr_employees where id=r.manager_emp) is distinct from auth.uid() then raise exception 'غير موجود أو غير مصرح'; end if;
   elsif r.status = 'pending_hr' then
     if not _hr_lv_ok(r.employee_id,'approve') then raise exception 'غير موجود أو غير مصرح'; end if;
-    if r.manager_by = auth.uid() then raise exception 'اعتمدتَ الطلب مديرًا مباشرًا؛ يلزم معتمد آخر م�� الموارد البشرية'; end if;
+    if r.manager_by = auth.uid() then raise exception 'اعتمدتَ الطلب مديرًا مباشرًا؛ يلزم معتمد آخر من الموارد البشرية'; end if;
   else
     if r.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
     raise exception 'تم البت في هذا الطلب سابقًا';
