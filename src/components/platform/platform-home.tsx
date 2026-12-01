@@ -55,7 +55,7 @@ export function PlatformHome() {
                   <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-secondary font-bold text-primary">{String(o["name"] ?? tr("ws24.platformhome.557")).slice(0, 1)}</span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-semibold">{o["name"]}</p>
-                    <p className="truncate text-xs text-muted-foreground">{tr("ws24.platformhome.564")} {owner?.["name"] ?? tr("ws24.platformhome.558")} · {sc.length} {tr("ws24.platformhome.565")}{sc.length ? ` ��� ${sc.map((s) => s["name"]).join(tr("ws24.panels.201"))}` : ""}</p>
+                    <p className="truncate text-xs text-muted-foreground">{tr("ws24.platformhome.564")} {owner?.["name"] ?? tr("ws24.platformhome.558")} · {sc.length} {tr("ws24.platformhome.565")}{sc.length ? ` — ${sc.map((s) => s["name"]).join(tr("ws24.panels.201"))}` : ""}</p>
                   </div>
                   <span className={"rounded-full px-2.5 py-0.5 text-xs font-semibold " + (o["is_active"] ? "bg-primary/10 text-primary" : "bg-destructive/10 text-destructive")}>{o["is_active"] ? tr("ws24.platformhome.559") : tr("ws24.platformhome.560")}</span>
                 </li>); })}

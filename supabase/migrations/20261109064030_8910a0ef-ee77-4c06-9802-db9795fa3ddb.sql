@@ -1,7 +1,7 @@
 alter table public.hr_assignments add column if not exists manager_kind text;
 create or replace function public._hr_mgr_kind_trg() returns trigger language plpgsql set search_path to 'public' as $$
 begin
-  if new.manager_kind is not null and new.manager_kind not in ('hr','owner') then raise exception 'نوع المسؤول ��لمباشر غير صحيح'; end if;
+  if new.manager_kind is not null and new.manager_kind not in ('hr','owner') then raise exception 'نوع المسؤول المباشر غير صحيح'; end if;
   if new.manager_id is not null then new.manager_kind := null; end if;
   return new;
 end $$;

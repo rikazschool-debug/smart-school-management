@@ -418,7 +418,7 @@ function SelfAccessCard({ e, org, canEdit, onDone }: { e: HrEmp; org: string; ca
             <div className="flex flex-wrap items-end gap-2">
               <label className="min-w-56 flex-1"><span className="text-xs text-muted-foreground">{t("hr.home.accLbl")}</span>
                 <select className={selectCls("mt-1 w-full")} value={uid} onChange={(x) => setUid(x.target.value)} aria-label={t("hr.home.pickAccAria")}>
-                  <option value="">{t("hr.home.pickAcc")}</option>{cand.data.accounts.map((a) => <option key={a.user_id} value={a.user_id}>{a.name} — {(a.schools ?? []).map((s) => s.name).join("، ")}</option>)}
+                  <option value="">{t("hr.home.pickAcc")}</option>{cand.data.accounts.map((a) => <option key={a.user_id} value={a.user_id}>{a.name} ��� {(a.schools ?? []).map((s) => s.name).join("، ")}</option>)}
                 </select></label>
               <Button size="sm" disabled={!uid || link.isPending} onClick={() => link.mutate()}>{link.isPending ? "…" : t("hr.home.linkBtn")}</Button>
             </div>

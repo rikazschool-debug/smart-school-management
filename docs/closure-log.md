@@ -56,7 +56,7 @@ Updated: 2026-11-01.
 - New: exam_paper_grade (server-side paper/bubble scoring by model; refuses untargeted, unknown model, unresolved marks, second sheet; retry-safe). Photo screen now calls it; unclear marks must be resolved manually.
 - Student solve form hidden after submission; test history/answers shown with Arabic labels.
 - Evidence: scripts/exam-e2e.ts 39/39 PASS; scripts/exam-journey.py 18/18 PASS (teacher, targeted/untargeted student, guardian; 1280 + 390). Vitest exam suites 22/22.
-- غير متحقق: real phone camera on a printed sheet; GitHub checks for this commit. غير ��كت��لة: model assignment per student, multi-section, server timer, signed QR, stored sheet image.
+- غير متحقق: real phone camera on a printed sheet; GitHub checks for this commit. غير مكتملة: model assignment per student, multi-section, server timer, signed QR, stored sheet image.
 - Cleanup leaves empty synthetic orgs (academic_years owner guard) — existing issue.
 
 ## 2026-11-16 — Missing students in exam targeting
@@ -244,7 +244,7 @@ Isolated fixture: scripts/comm-browser-fixture.ts (own org + 6 `cbx-` users; tea
 
 | # | Journey | Browser | Server | Result |
 |---|---|---|---|---|
-| 1 | Reply to a deleted message (guardian msg + image, teacher reply, guardian deletes) | reply stays; marker «رد على: رسالة محذوفة»; original shows «حُذفت هذه الرسالة» with no text/attachment | stored body ''; teacher cannot see the file row; signed URL refused | Pass |
+| 1 | Reply to a deleted message (guardian msg + image, teacher reply, guardian deletes) | reply stays; marker «رد على: رسالة محذوفة»; original shows «حُذفت هذه ال��سالة» with no text/attachment | stored body ''; teacher cannot see the file row; signed URL refused | Pass |
 | 2 | Mute + read on two devices (guardian desktop + phone) | reading on desktop cleared the phone's unread badge live; mute on desktop shown on phone; unmute on phone shown on desktop | no notification while muted (5→5), one after unmute (5→6) | Pass |
 | 3 | Notification after access revoked (owner deactivates counselor while their page is open) | clicking the notification without reload → «المحادثة غير متاحة», message not shown | revoked user reads 0 messages; send refused | Pass. Note: the page frame stays until the 30 s role re-check; no content leaks |
 | 4 | Report → decision | guardian reports on phone; teacher has no reports tab; principal views (audited) and hides+closes; guardian no longer sees message | teacher list 0 + report_detail refused; guardian decide refused; status resolved + decision + reviewer saved; audit report_view, report_decide | Pass |
@@ -323,7 +323,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 
 
 ## حزمة الحضور والمواظبة والخروج (2026-11-01)
-- الخادم: scripts/attendance-e2e.ts 66/66 (بيانات معزولة): حدود السماح 07:10:59 حاضر و07:11 متأخر 11 د، احتساب من نهاية السماح، عطلة ترفض المسح، مسح مكرر بلا حركة إضافية، بطاقة ملغاة/مدرسة أخرى مرفوضة، مراجعة الغياب ثم وصول متأخر مع حفظ الحالة السابقة، تسجيل يدوي بسبب، تصحيح معتمد يحفظ الأصل، ولي أمر لابن غير مرتبط/مستلم غير مفوض مرف��ض، طلبان متزامنان ← واحد، الأمن لا يعتمد ولا يرى السبب، المرشد يقرأ فقط، الطالب لا يطلب خروجًا، تسليم مرة واحدة متزامنًا، الخروج المبكر ليس غيابًا، عودة مستقلة، إلغاء يزيل النداء، فشل الصوت يُسجل، عزل مؤسسة أخرى. rls-e2e 94/94، vitest 27/27.
+- الخادم: scripts/attendance-e2e.ts 66/66 (بيانات معزولة): حدود السماح 07:10:59 حاضر و07:11 متأخر 11 د، احتساب من نهاية السماح، عطلة ترفض المسح، مسح مكرر بلا حركة إضافية، بطاقة ملغاة/مدرسة أخرى مرفوضة، مراجعة الغياب ثم وصول متأخر مع حفظ الحالة السابقة، تس��يل يدوي بسبب، تصحيح معتمد يحفظ الأصل، ولي أمر لابن غير مرتبط/مستلم غير مفوض مرفوض، طلبان متزامنان ← واحد، الأمن لا يعتمد ولا يرى السبب، المرشد يقرأ فقط، الطالب لا يطلب خروجًا، تسليم مرة واحدة متزامنًا، الخروج المبكر ليس غيابًا، عودة مستقلة، إلغاء يزيل النداء، فشل الصوت يُسجل، عزل مؤسسة أخرى. rls-e2e 94/94، vitest 27/27.
 - المتصفح: 25/25 رحلة بأدوار المالك/الأمن/ولي الأمر/الوكيل/المعلم/المرشد على مدرسة معزولة حُذفت بعد الاختبار؛ ملفا XLSX وPDF فُتحا وتحقق العربية والعدد.
 - الأجهزة: لم يُختبر قارئ باركود فعلي (المحاكاة بإدخال الرمز + Enter كما يفعل القارئ). لم تُختبر سماعات فعلية؛ في المتصفح الآلي فشل النطق وظهر العطل والبديل اليدوي كما هو مصمم — الاختبار الميداني ما زال مطلوبًا.
 - حدود: صورة الطالب غير متوفرة في السجلات (البطاقة والبوابة تعرضان الاسم والشعبة)، مقارنة الفروع للمالك تتم بالتبديل بين المدارس لا بلوح�� واحدة، المرفق في طلب الاستئذان غير مُنفّذ.
@@ -779,7 +779,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 ## B3.11 — ساعات عمل الدعم (prompt-185)
 - إجازات بالاسم والتاريخ لكل الفروع أو لفرع واحد؛ أيامها لا تُحتسب في موعد الرد والحل؛ لا تُكرر الإجازة نفسها.
 - ساعات خاصة لفرع أو لقسم داخل فرع؛ التذكرة تتبع قسمها ثم فرعها ثم الساعات العامة.
-- «طلب معلومات» (إيقاف المهلة) يتطلب سببًا يظ��ر في التذكرة ويُسجّل، ويُمسح عند الاستئناف.
+- «طلب معلومات» (إيقاف المهلة) يتطلب سببًا يظهر في التذكرة ويُسجّل، ويُمسح عند الاستئناف.
 - support9-e2e 19/19؛ رجعي: support3 14/14 (أُصلح خطوة إسناد قديمة لفرع آخر صارت تتطلب المالك)، support4 10/10، support2 18/18؛ المتصفح: المالك أضاف ساعات فرع وإجازة، والمدير على الجوال أوقف تذكرة بسبب ظهر فيها.
 
 ## B3.12 — القبول الشامل (prompt-186، 7 نوفمبر 2026، النسخة التجريبية فقط)
@@ -1370,7 +1370,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - automation-phase4-e2e 105/105، automation-e2e 30/30، automation-registry-e2e 39/39، admin-e2e 51/51. لا قاعدة مفعّلة. التفاصيل: docs/automation-center-phase4.md.
 
 ## مركز الأتمتة — استكمال المرحلة الرابعة (اختبار فقط، 2026-11-26)
-- رُبطت الأحداث الـ13 المتبقية (لا حدث بانتظار الربط)، فصار عدد الأحداث المختبَرة 29. المستلمون 22/22: أضيف المعلم والمشرف والمدير المباشر وولي الأمر (داخل التطبيق فقط). أصبح طل�� المراجعة جاهزًا عبر adm_tasks باسم النظام.
+- رُبطت الأحداث الـ13 المتبقية (لا حدث بانتظار الربط)، فصار عدد الأحداث المختبَرة 29. المستلمون 22/22: أضيف المعلم والمشرف والمدير المباشر وولي الأمر (داخل التطبيق فقط). أصبح طلب المراجعة جاهزًا عبر adm_tasks باسم النظام.
 - لا إسقاط صامت: au_skips تسجل التعارض بالأولوية، والتأجيل بالحد اليومي، والإلغاء الموثق. أضيف كتالوج الوظائف القائمة au_job_catalog وعرض الأحداث المغلقة حسب القسم. العامل يعود خاملًا فورًا.
 - automation-phase4b-e2e 67/67، automation-phase4-e2e 105/105، automation-registry-e2e 40/40، automation-e2e 30/30، admin-e2e 51/51. rikaz-automation: 57 تشغيلًا، 0 فشل، متوسط 40 ms. القواعد المفعّلة: 0.
 
@@ -1448,7 +1448,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - المدقق ينبّه أن المستخدم المسجّل يستطيع استدعاء الدوال الجديدة؛ ذلك لازم لقواعد القراءة، ولا تُرجع إلا معرّفات يراها المستخدم أصلًا.
 ## 2026-11-28 — فحص إصدار VPS بعد تحديثات Lovable
 - نقطة المراجعة: `938bb2f0f140c132fd503bee104744463d00064b` مقابل إصدار الإنتاج `42a1fe3ba443b658a330086574694b1a5b427ee6` (130 commit، 536 ملفًا، 146 ملف ترحيل جديدًا قبل إصلاحات هذه المراجعة). لا تعديل لملفات الترحيلات القديمة أو سجلها.
-- سبب فشل GitHub المثبت: سجل أحداث الأتمتة يحتوي أربعة أحداث موجودة في السحابة ولم تُسجّل إضافتها في ترحيلة؛ أضيفت ترحيلة أمامية صريحة قابلة لإعادة المحاولة، بترتيب معلن قبل أول اعتماد عليها. لا تغيير على السحابة.
+- سبب فشل GitHub المثبت: سجل أ��داث الأتمتة يحتوي أربعة أحداث موجودة في السحابة ولم تُسجّل إضافتها في ترحيلة؛ أضيفت ترحيلة أمامية صريحة قابلة لإعادة المحاولة، بترتيب معلن قبل أول اعتماد عليها. لا تغيير على السحابة.
 - عُزلت ترحيلة تنظيف اختبارات لمرة واحدة `20261128081647` عن VPS؛ بقي ملفها الأصلي كما هو، واستُخرجت تعليمات البنية والحماية الست فقط في ترحيلة مشتركة جديدة، مع تحقق البصمات وتطابق شجرة SQL. لا تنفيذ لحذف بيانات الاختبار على الإنتاج، ولا بيانات اصطناعية لإخفاء فشل الحماية.
 - عامل ملفات الأتمتة في VPS يُهيّأ بعنوان الإنتاج الداخلي، بسر مستقل جديد عند غيابه فقط. لا نسخ لأسرار أو وجهات Lovable. إرسال الأتمتة يبقى خلف بوابتَي التفعيل؛ لا قواعد نشطة ولا تفريغ طوابير قديمة. لا نسخ للجدولة اليدوية كل دقيقة من السحابة.
 - بيئة الفحص المعزولة صارت تمثّل إعداد Vault وpgsodium ومسار البحث المثبتين في البيئتين، بمفتاح مؤقت مستقل داخل tmpfs، دون قراءة أو نسخ مفتاح حي. أُضيف مساعد اختبار cleanup-policy المحدد فقط إلى صورة التحقق.

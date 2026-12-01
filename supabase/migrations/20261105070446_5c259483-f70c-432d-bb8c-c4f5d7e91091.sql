@@ -282,7 +282,7 @@ begin
   select * into s from hr_shifts where id=_shift and org_id=_org; if not found then raise exception 'الوردية غير موجودة'; end if;
   if not s.is_active then raise exception 'الوردية موقوفة'; end if;
   if _from is null then raise exception 'تاريخ السريان مطلوب'; end if;
-  if _to is not null and _to < _from then raise exception 'ت��ريخ النهاية قبل البداية'; end if;
+  if _to is not null and _to < _from then raise exception 'تاريخ النهاية قبل البداية'; end if;
   if coalesce(cardinality(_emps),0)=0 then raise exception 'اختر موظفًا واحدًا على الأقل'; end if;
   for e in select * from hr_employees where id = any(_emps) order by id for update loop
     if e.org_id <> _org then raise exception 'موظف من مؤسسة أخرى'; end if;
@@ -452,7 +452,7 @@ declare emp uuid := _hr_me_emp(_org); nid uuid; mgr uuid; u uuid;
 begin
   if emp is null or not _hr_lv_self(emp) then raise exception 'غير مصرح'; end if;
   if _kind not in ('punch','excuse') then raise exception 'نوع غير صالح'; end if;
-  if _date is null or _date > _hr_today() or _date < _hr_today() - 60 then raise exception 'التاريخ خارج المدة المسموحة (60 يومًا)'; end if;
+  if _date is null or _date > _hr_today() or _date < _hr_today() - 60 then raise exception 'التاريخ خارج ال��دة المسموحة (60 يومًا)'; end if;
   if _kind='punch' and (_at is null or _at > now() or abs(extract(epoch from (_at - ((_date)::timestamp at time zone 'Asia/Riyadh'))))/3600 > 36) then raise exception 'وقت البصمة لا يطابق اليوم'; end if;
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'السبب مطلوب'; end if;
   if _hr_at_closed(_hr_emp_school(emp),_date) then raise exception 'يوم الحضور مغلق؛ تواصل مع الموارد البشرية'; end if;

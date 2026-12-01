@@ -342,7 +342,7 @@ begin
     if v_amount is null or v_amount <= 0 or v_amount <> round(v_amount,2) then raise exception 'المبلغ غير صالح'; end if;
   elsif k = 'settlement' then
     if c.status <> 'disbursed' then raise exception 'طلب التسوية لعهدة مصروفة مفتوحة فقط'; end if;
-    if exists(select 1 from pc_requests x where x.custody_id=c.id and x.kind='settlement' and x.status in ('draft','submitted','approved') and x.id is distinct from _id) then raise exception 'يوجد طلب تسوية مفتوح لهذه الع��دة'; end if;
+    if exists(select 1 from pc_requests x where x.custody_id=c.id and x.kind='settlement' and x.status in ('draft','submitted','approved') and x.id is distinct from _id) then raise exception 'يوجد طلب تسوية مفتوح لهذه العهدة'; end if;
     v_amount := null;
   elsif k = 'purchase' then
     if v_amount is null or v_amount <= 0 or v_amount <> round(v_amount,2) then raise exception 'المبلغ التقديري غير صالح'; end if;

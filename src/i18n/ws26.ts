@@ -1114,7 +1114,7 @@ const ar: Dict = {
   "ws26.homework_exam_create.1096": "طريقة تقديم الاختبار",
   "ws26.homework_exam_create.1097": "التاريخ ووقت البداية — الرياض",
   "ws26.homework_exam_create.1098": "وقت النهاية",
-  "ws26.homework_exam_create.1099": "ا��مدة بالدقائق",
+  "ws26.homework_exam_create.1099": "المدة بالدقائق",
   "ws26.homework_exam_create.1100": "كل الم��احل المخوّلة",
   "ws26.homework_exam_create.1101": "كل الصفوف المخوّلة",
   "ws26.homework_exam_create.1102": "المستهدفون:",

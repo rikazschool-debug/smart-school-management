@@ -91,7 +91,7 @@ export const TEMPLATE_SECTIONS = HR_GROUPS.map((g) => ({ key: g.key, label: g.la
 export const TEMPLATE_HEAD = ["#", ...TEMPLATE_SECTIONS.flatMap((s) => s.fields.map((f) => f.label))];
 export const PROF_KEYS = HR_FIELDS.filter((f) => f.where === "prof").map((f) => f.key);
 
-export const norm = (s: unknown) => String(s ?? "").trim().replace(/\s+/g, " ").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[��]/g, "").toLowerCase();
+export const norm = (s: unknown) => String(s ?? "").trim().replace(/\s+/g, " ").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[ـ]/g, "").toLowerCase();
 export const toLatinDigits = (s: string) => s.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)));
 const SYN = new Map<string, string>();
 for (const f of HR_FIELDS) for (const s of [f.label, ...f.syn]) if (!SYN.has(norm(s))) SYN.set(norm(s), f.key);
