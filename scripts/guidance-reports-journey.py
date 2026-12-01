@@ -47,7 +47,7 @@ async def main():
                 await expect(p.get_by_text(f"برنامج مهارات المذاكرة {U}")).to_be_visible(timeout=20000)
                 check(f"{tag}: principal sees programs read-only", await p.get_by_role("button", name="برنامج جديد").count() == 0)
                 await p.get_by_role("button", name="ال��قارير", exact=True).click(); await expect(p.get_by_text("مستفيدو البرامج")).to_be_visible(timeout=20000)
-                body = await p.locator("main").inner_text(); check(f"{tag}: principal statistics show no names or case numbers", "س��رة" not in body and "CASE-" not in body and "تقرير تشغيلي" not in body, body[:200])
+                body = await p.locator("main").inner_text(); check(f"{tag}: principal statistics show no names or case numbers", "سارة" not in body and "CASE-" not in body and "تقرير تشغيلي" not in body, body[:200])
                 await p.screenshot(path=SH + f"principal_{tag}.png"); check(f"{tag}: no page errors (principal)", not perr, perr); await p.context.close()
             except Exception:
                 print((await o.locator("body").aria_snapshot())[:3000]); await o.screenshot(path=SH + f"fail_{tag}.png"); raise

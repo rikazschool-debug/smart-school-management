@@ -100,7 +100,7 @@ CREATE OR REPLACE FUNCTION public.gt_plan_follow(_plan uuid,_student uuid,_p jso
 DECLARE r gt_plans; ps gt_plan_students; c jsonb; gs jsonb; acts int[]; nid uuid; ng int;
 BEGIN
  SELECT * INTO r FROM gt_plans WHERE id=_plan;
- IF NOT FOUND OR NOT private._gt_coord(r.school_id) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
+ IF NOT FOUND OR NOT private._gt_coord(r.school_id) THEN RAISE EXCEPTION 'غير ��صرح' USING ERRCODE='42501'; END IF;
  IF r.status NOT IN ('running','review') THEN RAISE EXCEPTION 'تُسجَّل المتابعة على خطة جارية فقط'; END IF;
  SELECT * INTO ps FROM gt_plan_students WHERE plan_id=_plan AND student_id=_student FOR UPDATE;
  IF NOT FOUND THEN RAISE EXCEPTION 'الطالب ليس ضمن الخطة'; END IF;

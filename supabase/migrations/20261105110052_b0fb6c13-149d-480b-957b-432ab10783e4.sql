@@ -508,7 +508,7 @@ begin
         if s.day_divisor is null then
           blk := blk || jsonb_build_array(jsonb_build_object('code','unpaid_policy','msg','إجازة غير مدفوعة ('||ud||' يوم) ولم يحدد المالك أساس احتساب اليوم'));
         else
-          items := items || jsonb_build_array(jsonb_build_object('label','إجا��ة غير مدفوعة ('||ud||' يوم)','kind','deduction','amount',round(basic / s.day_divisor * ud, 2),'source','leave'));
+          items := items || jsonb_build_array(jsonb_build_object('label','إجازة غير مدفوعة ('||ud||' يوم)','kind','deduction','amount',round(basic / s.day_divisor * ud, 2),'source','leave'));
         end if;
       end if;
     end if;

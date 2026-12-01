@@ -420,7 +420,7 @@ begin
     end if;
   elsif _action = 'decline' then
     if r.kind <> 'transfer' or r.status <> 'approved' or r.to_holder is distinct from me then raise exception 'غير مصرح' using errcode='42501'; end if;
-    if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
+    if length(btrim(coalesce(_reason,''))) < 3 then raise exception '��لسبب مطلوب'; end if;
     nxt := 'rejected';
   elsif _action = 'cancel' then
     if r.status not in ('draft','submitted','approved') then raise exception 'لا يُلغى هذا الطلب'; end if;

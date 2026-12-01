@@ -25,7 +25,7 @@ describe("supervision forms library", () => {
     expect(filterCards([c!], { q: "", domain: "", purpose: "", approval: "template" })).toHaveLength(0);
   });
   it("version diff names added, removed and changed fields", () => {
-    const a: SvSpec = { sections: [{ title: "أ", fields: [{ key: "x", label: "س", type: "text" }, { key: "y", label: "ص", type: "text" }] }] };
+    const a: SvSpec = { sections: [{ title: "أ", fields: [{ key: "x", label: "��", type: "text" }, { key: "y", label: "ص", type: "text" }] }] };
     const b: SvSpec = { sections: [{ title: "أ", fields: [{ key: "x", label: "س٢", type: "text", required: true }, { key: "z", label: "ع", type: "date" }] }] };
     const d = diffSpecs(a, b);
     expect(d.map((c) => c.kind).sort()).toEqual(["added", "changed", "removed"]);

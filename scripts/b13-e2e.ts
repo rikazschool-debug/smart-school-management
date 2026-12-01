@@ -76,7 +76,7 @@ try {
   const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة ب13", _school_name: "فرع أ" })).data; orgs.push(org);
   await admin.from("profiles").update({ full_name: "عبدالرحمن المالك" }).eq("id", owner.id);
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
-  const B = (await admin.from("schools").insert({ org_id: org, name: "فر�� ب" }).select("id").single()).data!.id; tr.addSchool(B);
+  const B = (await admin.from("schools").insert({ org_id: org, name: "فرع ب" }).select("id").single()).data!.id; tr.addSchool(B);
   await admin.from("memberships").insert({ user_id: hr2.id, org_id: org, school_id: A, role: "teacher" });
   for (const a of ["view", "approve"]) await owner.c.rpc("perm_override_set", { _org: org, _user: hr2.id, _section: "hr_leave", _action: a, _effect: "grant", _scope: "org", _reason: "اختبار" });
   const central = (await owner.c.rpc("hr_login_central_roles", { _org: org })).data as string[];

@@ -5,11 +5,11 @@ BEGIN
  IF coalesce(pl->>'track','') NOT IN ('','school','specialist') THEN RAISE EXCEPTION 'نوع المتابعة غير صالح'; END IF;
  IF jsonb_typeof(coalesce(pl->'reports','[]'))<>'array' THEN RAISE EXCEPTION 'التقارير يجب أن تكون قائمة'; END IF;
  FOR d IN SELECT value FROM jsonb_array_elements(coalesce(pl->'reports','[]')) LOOP
-  IF length(trim(coalesce(d->>'source','')))=0 OR nullif(d->>'date','') IS NULL THEN RAISE EXCEPTION 'التقرير التخصصي يحتاج الجهة المختصة والتاريخ'; END IF;
+  IF length(trim(coalesce(d->>'source','')))=0 OR nullif(d->>'date','') IS NULL THEN RAISE EXCEPTION 'التق��ير التخصصي يحتاج الجهة المختصة والتاريخ'; END IF;
  END LOOP;
  IF _old='closed' AND st<>'closed' AND length(trim(coalesce(pl->>'reopen_reason','')))<3 THEN RAISE EXCEPTION 'اكتب سبب إعادة فتح الحالة'; END IF;
  IF st='draft' THEN RETURN; END IF;
- IF length(trim(coalesce(_p->>'description','')))<10 THEN RAISE EXCEPTION 'صف ��لا��تياج قبل اعتماد الحالة'; END IF;
+ IF length(trim(coalesce(_p->>'description','')))<10 THEN RAISE EXCEPTION 'صف الاحتياج قبل اعتماد الحالة'; END IF;
  IF length(trim(coalesce(pl->>'assessment','')))<10 THEN RAISE EXCEPTION 'اكتب التقدير المهني قبل اعتماد الحالة'; END IF;
  IF n=0 OR jsonb_array_length(coalesce(pl->'goal_details','[]'))<>n THEN RAISE EXCEPTION 'أضف هدفًا واحدًا على الأقل بتفاصيله'; END IF;
  FOR d IN SELECT value FROM jsonb_array_elements(pl->'goal_details') LOOP

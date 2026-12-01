@@ -84,7 +84,7 @@ async def main():
         # ---- A. sign-in through the ID screens ----
         await student_login(br, PHONE)
         h1 = await id_login(br, "h1", "الدخول إلى حساب الإدارة والموظفين", PHONE, wrong_first=True)
-        t2 = await id_login(br, "t2", "الدخول إلى حساب الإدارة والموظفين", PHONE)
+        t2 = await id_login(br, "t2", "الدخول ��لى حساب الإدارة والموظفين", PHONE)
         r1 = await id_login(br, "r1", "الدخول إلى حساب الإدارة والموظفين", PHONE)
         g1 = await id_login(br, "g1", "الدخول إلى حساب ولي الأمر", PHONE)
 

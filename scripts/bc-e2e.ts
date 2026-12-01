@@ -26,7 +26,7 @@ const orgs: string[] = [];
 const rpc = async (c: any, f: string, a: any) => { const r = await c.rpc(f, a); return r; };
 try {
   const owner = await user("owner", "مالك الإشعارات"), staffA = await user("sa", "منسقة الفرع أ"), pr = await user("pr", "مدير بلا صلاحية"), x = await user("x", "غريب");
-  const g1 = await user("g1", "سعاد ولية أمر"), g2 = await user("g2", "سعيد ولي أمر"), stu = await user("st", "طالب الفرع أ");
+  const g1 = await user("g1", "سعاد ولية أمر"), g2 = await user("g2", "سعيد ��لي أمر"), stu = await user("st", "طالب الفرع أ");
   const t1 = await user("t1", "معلمة الرياضيات"), t2 = await user("t2", "معلم العلوم"), tB = await user("tb", "معلمة الفرع ب"), vp = await user("vp", "وكيلة الفرع ب");
   const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة الإشعارات", _school_name: "فرع أ" })).data; orgs.push(org);
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
@@ -39,7 +39,7 @@ try {
   await mem(staffA, A, "student_affairs"); await mem(pr, A, "principal"); await mem(t1, A, "teacher", MATH); await mem(t2, A, "teacher", SCI);
   await mem(tB, B, "teacher"); await mem(vp, B, "vice_principal"); await mem(g1, A, "guardian"); await mem(g2, A, "guardian"); await mem(g1, B, "guardian"); await mem(stu, A, "student");
   await admin.from("teachers").insert([{ school_id: A, user_id: t1.id, full_name: "معلمة الرياضيات", department_id: MATH, status: "active" }, { school_id: A, user_id: t2.id, full_name: "معلم العلوم", department_id: SCI, status: "active" }]);
-  const s1 = (await admin.from("students").insert({ school_id: A, full_name: "ابن أو��", status: "active", user_id: stu.id }).select("id").single()).data!.id;
+  const s1 = (await admin.from("students").insert({ school_id: A, full_name: "ابن أول", status: "active", user_id: stu.id }).select("id").single()).data!.id;
   const s2 = (await admin.from("students").insert({ school_id: A, full_name: "ابن ثان", status: "active" }).select("id").single()).data!.id;
   const s3 = (await admin.from("students").insert({ school_id: B, full_name: "ابن في ب", status: "active" }).select("id").single()).data!.id;
   const s4 = (await admin.from("students").insert({ school_id: A, full_name: "ابن غير موثق", status: "active" }).select("id").single()).data!.id;

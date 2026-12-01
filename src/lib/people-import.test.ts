@@ -66,7 +66,7 @@ describe("ministry report parsing", () => {
   });
   it("finds the ID under a two-line merged header and the sheet's grade/section", () => {
     expect(p.rows[0]!.values["national_id"]).toBe("1000000001");
-    expect(p.rows[2]!.values["grade"]).toBe("الثاني الابتدائي");
+    expect(p.rows[2]!.values["grade"]).toBe("الثاني الابتدائ��");
     expect(p.rows[2]!.values["section"]).toBe("2");
   });
   it("reports formula cells instead of trusting them", () => {

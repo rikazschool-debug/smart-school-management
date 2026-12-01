@@ -30,7 +30,7 @@ CREATE OR REPLACE FUNCTION public.gt_prog_save(_school uuid,_id uuid,_rev int,_p
 DECLARE r gt_programs; nid uuid; k text:=coalesce(_p->>'kind','school'); st date:=nullif(_p->>'starts_on','')::date; en date:=nullif(_p->>'ends_on','')::date; ab date:=nullif(_p->>'apply_by','')::date; seats int:=nullif(_p->>'seats','')::int;
 BEGIN
  IF NOT private._gt_coord(_school) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
- IF length(trim(coalesce(_p->>'title','')))<3 THEN RAISE EXCEPTION 'اكتب اسم البرنامج'; END IF;
+ IF length(trim(coalesce(_p->>'title','')))<3 THEN RAISE EXCEPTION 'اكتب اسم البرنام��'; END IF;
  IF k NOT IN ('school','external') THEN RAISE EXCEPTION 'نوع غير صالح'; END IF;
  IF st IS NULL THEN RAISE EXCEPTION 'حدّد تاريخ البدء'; END IF;
  IF en IS NOT NULL AND en<st THEN RAISE EXCEPTION 'تاريخ الانتهاء قبل البدء'; END IF;
