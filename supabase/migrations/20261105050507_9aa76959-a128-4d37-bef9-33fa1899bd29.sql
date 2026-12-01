@@ -1,7 +1,7 @@
 -- ===== permission catalog: hr_letters =====
 do $$ declare d text; begin
   d := pg_get_functiondef('public.perm_catalog()'::regprocedure);
-  d := replace(d, $q$'settings','إدارة أنواع المستندات ومتطلباتها'),'sensitive',true),$q$, $q$'settings','إدارة أنواع المستندات ومتطلباتها'),'sensitive',true),
+  d := replace(d, $q$'settings','إدارة أنواع ال��ستندات ومتطلباتها'),'sensitive',true),$q$, $q$'settings','إدارة أنواع المستندات ومتطلباتها'),'sensitive',true),
       jsonb_build_object('key','hr_letters','label','الخطابات','parent','hr','actions',jsonb_build_array('view','create','review','issue','comp','templates','export'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض طلبات الخطابات وسجلها','create','إنشاء طلب خطاب لموظف','review','مراجعة الطلبات واعتمادها أو إرجاعها','issue','إصدار الخطابات وإلغاؤها','comp','الخطابات التي تتضمن الراتب','templates','إدارة قوالب الخطابات','export','تصدير التقارير'),'sensitive',true),$q$);
   if d not like '%hr_letters%' then raise exception 'catalog patch failed'; end if;

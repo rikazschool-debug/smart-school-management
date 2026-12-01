@@ -133,7 +133,7 @@ INSERT INTO public.au_recipients(code,label,resolver,available) VALUES
  ('school_docs','مسؤول الوثائق في المدرسة','school_responsibilities kind documents',true),
  ('doc_owner','مسؤول الوثيقة','org_docs.responsible_user للوثيقة في السجل',true),
  ('bus_owner','مسؤول المركبة','mt_buses.responsible_user للمركبة في السجل',true),
- ('dept_owner','رئيس القسم المرتبط بالسجل','memberships dept_head بنفس قسم السجل',true)
+ ('dept_owner','رئيس القسم المرتبط با��سجل','memberships dept_head بنفس قسم السجل',true)
 ON CONFLICT (code) DO NOTHING;
 
 UPDATE public.au_events SET recipients = recipients || '{guardian}'::text[]

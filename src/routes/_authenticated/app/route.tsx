@@ -116,7 +116,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   automation: { to: "/app/automation", label: "مركز الأتمتة الذكية", icon: Workflow },
   org_docs: { to: "/app/org-docs", label: "الوثائق والعقود", icon: FileText },
   school_map: { to: "/app/school-map", label: "الخريطة المدرسية", icon: MapIcon },
-  hr_training: { to: "/app/hr/training", label: "التدريب والتطوير", icon: GraduationCap },
+  hr_training: { to: "/app/hr/training", label: "التد��يب والتطوير", icon: GraduationCap },
   visits: { to: "/app/visits", label: "الزيارات الصفية", icon: ClipboardList },
   family_visits: { to: "/app/family-visits", label: "الزيارات", icon: CalendarDays },
   health: { to: "/app/health", label: "الصحة المدرسية", icon: HeartPulse },

@@ -310,7 +310,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
   طُبق تلقائيًا على: الطلاب (حالة/جنس/شعبة)، المعلمون (قسم/حالة)، أولياء الأمور، الإعداد الأكاديمي، المقررات.
   لم يُعمم بعد: الجدول، البدلاء، المستخدمون والدعوات، الفصول الرقمية، التعاميم (شاشات مخصصة خارج CrudTable).
 - الاستيراد: قالبا XLSX (بيانات + تعليمات)، رفع، تحقق (مطلوب، صيغة ��لتاريخ، الجنس، البريد، تكرار داخل الملف ومع الموجود، الشعبة في السنة الحالية، القسم)، معاينة، استيراد صف بصف عبر العميل المقيد بـRLS، تسكين يخضع للسعة، تقرير نتائج XLSX. ملف المعلم لا ينشئ دورًا أو دعوة.
-- التصدير: XLSX حقيقي (RTL، رأس بالعنوان والجهة والتاريخ والفلاتر، حماية الصيغ) وتقرير PDF ع��بي مستقل (رؤوس متكررة، أرقام صفحات، التفاف) عبر «حفظ كـPDF» في المتصفح؛ يصدّر كل النتائج المطابقة لا الصفحة فقط.
+- التصدير: XLSX حقيقي (RTL، رأس بالعنوان والجهة والتاريخ والفلاتر، حماية الصيغ) وتقرير PDF عربي مستقل (رؤوس متكررة، أرقام صفحات، التفاف) عبر «حفظ كـPDF» في المتصفح؛ يصدّر كل النتائج المطابقة لا الصفحة فقط.
 - اختبار المتصفح (بيانات معزولة): 19/20 للطلاب (36 صفًا: 32 ناجح/4 مرفوض بأسباب، إعادة الاستيراد = 0 صالح، ترقيم، بحث، فلتر الشعبة، مسح، XLSX مفلتر ومفتوح، تقرير PDF، الهاتف)، والمعلمون (تكرار البريد بلا حساسية حالة، قسم غير موجود، تقرير PDF مقروء). البند الفاشل كان صيغة Excel حقيقية في ملف الاختبار (تُقرأ قيمتها)؛ حماية النص المكتوب مختبرة بوحدة.
 - اختبارات وحدة: 19/19 (import-export.test.ts).
 - حد: PDF يعتمد طباعة المتصفح (يحتاج السماح بالنوافذ المنبثقة)؛ أرقام الصفحات تظهر في Chrome/Edge الحديثة.
@@ -864,7 +864,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 
 ## 2026-11-08 — إدارة الأشخاص الدفعة 1 (الإغلاق)
 - الربط: الاسم المعروض يتوحد فقط بالحساب الموثق نفسه؛ تطابق رقم الهوية دون ربط يوقف الحفظ للمراجعة. people1-e2e 28/28.
-- البطاقة وا��أح��اث والملاحظات والوسوم والإجراءات الجماعية وصلاحيات `people`: people2-e2e 48/48.
+- البطاقة والأحداث والملاحظات والوسوم والإجراءات الجماعية وصلاحيات `people`: people2-e2e 48/48.
 - إصلاح: قائمة المعلمين كانت لا تقرأ عمود الاسم المعروض (منع وصول) فلا تُحمَّل؛ مُنحت القراءة لهذا العمود فقط.
 - المتصفح (people-journey.py): مالك سطح مكتب، مدير فرع ب جوال، مدير فرع أ، عرض فقط، معلم/ولي أمر/طالب جوال — 22/23 ثم فُحص ملف التصدير يدويًا: 30 صفًا، بلا ملاحظات أو وسوم (الفحص الآلي صُحّح).
 - الاستيراد: عمود الاسم المعروض (معلمون/طلاب/أولياء أمور) والتصنيف + الاسم المعروض (الموارد البشرية) في القوالب والمعاينة وتقرير النتائج؛ اختبارات الوحدة 28/28؛ لم يُجرَّب رفع ملف في المتصفح.
@@ -984,7 +984,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - 2026-11-11 — read-only block investigation (prompt-331; no bot starts, messages or status writes): WATI event 6af444d258770675dd49e40e at 10:34:58.861Z identifies flow «اختيار الفرع», trigger_source API; block event 6af444d3b57c168edcb08d9e at 10:34:59.390Z has detailed_event_description {type:8, actor:Bot, status:blocked}, without flow/step/rule/request identity; end event 6af444d3b57c168edcb08da4 at 10:34:59.480Z identifies that flow, trigger_source API. The previous diagnostic scripts/logs show status solved (200) at 10:34:29, status open (200) before the successful legacy start, and status open (200) afterwards, producing unblock event 6af444e6c21639736df18345 at 10:35:18.374Z. No direct block request appears in those scripts/logs; opening by API is itself labelled actor Bot, so that label cannot distinguish automation from API actions. The documented chatbot list returns only id/name/created, not flow nodes or automation-rule provenance: exact block origin remains unverified. Fresh WATI query at 10:44:28.321Z reports status open and session_state open; latest block-state event is unblocked, contact_status valid and allow_broadcast true. No additional unblock needed or performed. Prior claim of a confirmed blocking flow step is withdrawn; inspect WATI flow execution/automation audit before modifying flow settings or any new test.
 
 ## 2026-11-11 — WhatsApp bot repeat guard clarity
-- Report: «شُغّل بوت على هذه المحادثة قبل أقل من 5 دقائق» when trying Welcome. Cause (wa_actions): «شرح الخدمة» was accepted on the test chat at 13:37 Riyadh; the 5-minute bot guard worked as designed.
+- Report: «شُغّل بوت على هذ�� المحادثة قبل أقل من 5 دقائق» when trying Welcome. Cause (wa_actions): «شرح الخدمة» was accepted on the test chat at 13:37 Riyadh; the 5-minute bot guard worked as designed.
 - wa_act_caps now returns recent_bot (label, at, until, by); BotDialog shows it and disables confirm until the window passes; wa_act_begin error names the bot, its time and the allowed time. Sync timeout note shown in Arabic.
 
 ## 2026-11-11 — Workspace permission tree and student placement (prompt-332)
@@ -1261,7 +1261,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## prompt-509 — لوحة المدرسة والتنقل والقبول
 - منفّذ ومختَبَر (معاينة ببيانات محاكاة + اختبارات وحدات): المراحل/الصفوف/العام في طلب القبول من الهيكل الأكاديمي؛ إزالة روابط الرجوع الداخلية؛ اسم المدرسة فقط في المبدّل؛ تبديل فرع مدير النظام يفتح لوحة الفرع مباشرة؛ تقويم أسبوعي؛ تبديل الواجبات/الاختبارات؛ «يحتاج إلى متابعة» مع ��لطلاب وتصفية الجنس وغياب الكادر → البدلاء بالمعلم والتاريخ.
-- منفّذ دون اختبار: dash_staff_absence على بيانات بصمة حقيقية (قاعدة ال��ختبار بلا ورديات).
+- منفّذ دون اختبار: dash_staff_absence على بيانات بصمة حقيقية (قاعدة الاختبار بلا ورديات).
 - صلاحية جديدة: مدير المدرسة ومن يدير المدرسة يرى أسماء الكادر الغائب/غير المبصم اليوم فقط (دون ملفات الموارد البشرية).
 
 - 2026-11-24: قالب Excel للموظفين بأقسام «إضافة موظف» — hr-fields.test.ts (12 ناجحة) + تجربة إنشاء/قراءة القالب (42/42 عمودًا، صف العناوين 2).
@@ -1433,7 +1433,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - أمان: `au_channels`/`au_source_tables` صارتا تتبعان التفويض الساري، وليس مجرد العضوية.
 - قوالب: `au_templates`/`au_template_versions` وRPCs `au_tpl_*` و16 قالبًا عامًا. اختبار `automation-templates-e2e` 36/36. متصفح: المكتبة والتصفية والمعاينة وإنشاء المسودة وفتح المصمم والجوال.
 - سند: `sanadAutomationDraft` (جلسة المستخدم، بيانات الدليل فقط، فحص المحرك، لا حفظ ذاتي). اختبار `automation-sanad-e2e` 20/20.
-- انحدار: phase6 82/82، registry 42/42، E 61/61. ل�� إنتاج ولا نشر ولا إرسال ولا تفعيل. المهام الـ13 و`_sf_balance` وWATI دون تغيير.
+- انحدار: phase6 82/82، registry 42/42، E 61/61. لا إنتاج ولا نشر ولا إرسال ولا تفعيل. المهام الـ13 و`_sf_balance` وWATI دون تغيير.
 
 ## 28 نوفمبر 2026 — تسريع قراءة جدول الطلاب (الاختبار فقط)
 - قاعدة «student read» صارت تحسب مرة واحدة لكل طلب: `_student_read_schools()` (staff_view أو مالك المدرسة) و`_student_read_ids()` (معلم بإسناد ساري، ولي أمر موثّق متابع، الطالب نفسه، مشرف). الشروط منقولة حرفيًا من `can_view_student` و`is_supervised_student`؛ لم يتغير من يرى ماذا.
@@ -1443,7 +1443,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 ## 28 نوفمبر 2026 — تسريع قراءة تسعة جداول مرتبطة بالطلاب (الاختبار فقط)
 - الجداول: الحضور اليومي، حركة البوابة، التسجيل، روابط أولياء الأمور، أولياء الأمور، المفوَّضون بالاستلام، طلبات الاستلام، طلبات الأسرة، درجات حضور الحصة.
 - كل قاعدة قراءة صارت تستخدم مجموعات `_sv_*` المحسوبة مرة لكل طلب، وكل مجموعة تستدعي الدالة الأصلية نفسها (staff_view, can_manage_students, att_counselor, att_gate, att_approver, _ad_me_ok) أو تنسخ شروط is_teacher_of_student/is_guardian_of/is_student_self/is_supervised_student حرفيًا. لم يتغير من يرى ماذا.
-- الدليل: rls 96/96، الحضور 106/106، قراءة الأسرة 30/30، الأسرة 24/24، الأشخاص 30/30، النطاقات 37/37، القبول 18/18، مجموعة الفصل 54/54؛ صفحات الطلاب والحضور فتحت دون أخطاء على الكمبيوتر والجوال.
+- الدليل: rls 96/96، الحضور 106/106، قراءة الأسرة 30/30، الأسرة 24/24، الأشخاص 30/30، النطاقات 37/37، القبول 18/18، مجموعة الفصل 54/54؛ صفحات ا��طلاب والحضور فتحت دون أخطاء على الكمبيوتر والجوال.
 - فحص «المالك يعدّل ولي الأمر» كان يغيّر الجوال مباشرة، وهذا ترفضه حماية تغيير الجوال عمدًا؛ صار الفحص يعدّل الاسم.
 - المدقق ينبّه أن المستخدم المسجّل يستطيع استدعاء الدوال الجديدة؛ ذلك لازم لقواعد القراءة، ولا تُرجع إلا معرّفات يراها المستخدم أصلًا.
 ## 2026-11-28 — فحص إصدار VPS بعد تحديثات Lovable
@@ -1503,7 +1503,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - عُزلت سبع عمليات تنظيف مجموعات اختبار سحابية عن مسار VPS صراحةً في `cloud-data-operations.json`. الملفات الأصلية لم تتغير؛ بصمة المصدر ونوع العملية مثبتان في manifest، وإعادة البناء المعزولة تسجل مكانها بفحص عديم الأثر، ولا تنفذ حذفًا أو تعطيل حراس. تدقيق السحابة يشترط وجود كل عملية في سجلها بالمصدر نفسه. الاختبارات ترفض تغيير المصدر أو إعادة إدخال العملية إلى سجل VPS أو إدخال أثر في ملف QA.
 - استُبدل ملف `20261129094500` غير المطبق في القاعدتين بملف `20261130101938` المطابق لمحتواه في commit جديد من Lovable. تحقق مستقل للقراءة من السحابة: النسخة الجديدة واحدة، القديمة صفر، مقطع HR حاضر؛ anon ممنوع وauthenticated/service_role يحتفظان بالتنفيذ. لا حسابات حقيقية أو OTP للاختبار.
 - تصحيح نموذج المقرر متعدد الشعب: قيمة السنة مرتبطة بخيارات المدرسة الحالية، ومع غياب العام الحالي يظهر اختيار صريح؛ اختيار سنة قيد التجهيز لا يعتمدها أو يغيّر القاعدة. أضيفت أربع حالات تحقق للسنة الحالية، والقيد التجهيزي، والاختيار الصريح، وتغيير المدرسة. وضع «مدرسة الاختبار» الحالي قُرئ دون تعديل: سنة حالية واحدة وبها شعبة.
-- فحوص الحراسة الأولية: 112 فحصًا، 102 ناجحًا و10 Docker مؤجلة إلى فحوص GitHub الكاملة، بينها استعادة فعلية لامتياز العامل بدور بلا تسجيل دخول أو كلمة مرور. بناء البيئتين واستعادة النسخة وتجربة الترحيلات ومقارنة البنية وفحص main تظل متطلبات قبل النشر؛ هذه الفقرة لا تدّعي نشرًا أو فحص رحلة مسجل دخول فعلية.
+- فحوص الحراسة الأولية: 112 فحصًا، 102 ناجحًا و10 Docker مؤجلة إلى فحوص GitHub الكاملة، بينها استعادة فعلية لامتياز العامل بدور بلا تسجيل دخول أو كلمة مرور. بناء البيئتين واستعادة النسخة وتجربة الترحيلات ومقارنة البنية وفحص main تظل متطلبات قبل النشر؛ هذه الفقرة لا تدّعي نش��ًا أو فحص رحلة مسجل دخول فعلية.
 
 ## 2026-12-01 — موجز 579
 اختبار فقط: حماية الكتابة 14/14، انتقال الأعوام 27/27، النقل 11/11، المالية بعد النقل 9/9، الترقية 12/12، RLS 96/96، sf-years 14/14. المتصفح أثبت 600/3600 ثم 1000/4000 وExcel؛ رحلة الفصل بعد النقل ورحلة المحاسب لم تغلقا. التقرير المفصل docs/workspace-579-results.md؛ لا قبول كامل ولا نشر.

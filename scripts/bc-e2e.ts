@@ -63,7 +63,7 @@ try {
   const T1 = { schools: [A], categories: ["guardian"], mode: "all" };
   const p1 = (await owner.c.rpc("bc_preview", { _org: org, _t: T1 })).data as any;
   check("guardians of A: one (verified) guardian, though two children", p1.count === 1 && p1.people[0].name === "سعاد ولية أمر", p1);
-  const d1 = (await owner.c.rpc("bc_save", { _org: org, _id: null, _p: { title: "اجتماع أو��ياء الأمور", body: "يسرنا دعوتكم", target: T1 }, _client: crypto.randomUUID() })).data as any;
+  const d1 = (await owner.c.rpc("bc_save", { _org: org, _id: null, _p: { title: "اجتماع أولياء الأمور", body: "يسرنا دعوتكم", target: T1 }, _client: crypto.randomUUID() })).data as any;
   const snd = await owner.c.rpc("bc_send", { _id: d1.id, _rev: d1.rev, _fingerprint: p1.fingerprint });
   check("send 1 ok with ref", !snd.error && /^N-\d{4}-00001$/.test((snd.data as any).ref), snd);
   const again = await owner.c.rpc("bc_send", { _id: d1.id, _rev: d1.rev, _fingerprint: p1.fingerprint });

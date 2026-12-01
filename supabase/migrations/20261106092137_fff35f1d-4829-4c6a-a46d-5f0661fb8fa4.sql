@@ -283,7 +283,7 @@ begin
     i := i + 1; errs := '{}'; st := 'ok'; e := null; ty := null; k := null; sn := null;
     select * into e from hr_employees where org_id=_org and lower(btrim(employee_no)) = lower(btrim(coalesce(x->>'employee_no',''))) and btrim(coalesce(x->>'employee_no','')) <> '';
     if e.id is null then errs := errs || 'الرقم الوظيفي غير موجود في المؤسسة';
-    elsif not _hr_open_row_ok(_kind, e.id, _stage) then errs := errs || 'الموظف خارج نطاق صلاحي��ك'; e := null;
+    elsif not _hr_open_row_ok(_kind, e.id, _stage) then errs := errs || 'الموظف خارج نطاق صلاحيتك'; e := null;
     elsif e.user_id = auth.uid() then errs := errs || 'لا يُدخل الموظف رصيده'; 
     elsif e.status = 'ended' then errs := errs || 'خدمة الموظف منتهية'; end if;
     if e.id is not null then sn := coalesce((select name from schools where id=_hr_emp_school(e.id)),'بلا مدرسة'); end if;
@@ -441,7 +441,7 @@ begin
       where e.org_id=_org and e.status <> 'ended' and _hr_emp_ok(e.id,'view') and (sch is null or _hr_emp_school(e.id)=sch);
     note := 'التفاصيل غير المدينة مخفية لمن لا يملك صلاحية البيانات الحساسة.';
   when 'R14' then
-    cols := '["الموظف","المدرسة","النوع","من ت��ري��","إلى تاريخ","من الساعة","إلى الساعة","الدقائق","الحالة"]';
+    cols := '["الموظف","المدرسة","النوع","من تاريخ","إلى تاريخ","من الساعة","إلى الساعة","الدقائق","الحالة"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.full_name,(select name from schools where id=_hr_emp_school(e.id)),_hr_pm_label(r.kind),r.date_from,r.date_to,to_char(r.time_from,'HH24:MI'),to_char(r.time_to,'HH24:MI'),r.minutes,r.status) order by r.date_from desc, e.full_name),'[]'),
       jsonb_build_object('count',count(*),'approved',count(*) filter (where r.status='approved'),'approved_minutes',coalesce(sum(r.minutes) filter (where r.status='approved'),0))
       into rows, tot from hr_perm_requests r join hr_employees e on e.id=r.employee_id

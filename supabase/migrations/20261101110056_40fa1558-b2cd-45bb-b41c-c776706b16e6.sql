@@ -214,7 +214,7 @@ begin
   on conflict (org_id, school_id, effective_from) do nothing returning id into nid;
   if nid is null then raise exception 'يوجد إصدار بنفس تاريخ السريان؛ اختر تاريخًا آخر'; end if;
   if (select grace_minutes from attendance_policies where id=nid) not between 0 and 120 then raise exception 'فترة السماح بين 0 و120 دقيقة'; end if;
-  if (select day_start <= arrival_open or day_end <= day_start from attendance_policies where id=nid) then raise exception 'ترتيب الأوقات غير صحيح'; end if;
+  if (select day_start <= arrival_open or day_end <= day_start from attendance_policies where id=nid) then raise exception 'ترتيب الأوقات غير ��حيح'; end if;
   return nid;
 end $$;
 

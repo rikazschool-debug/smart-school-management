@@ -254,7 +254,7 @@ const en: Dict = {
   "لم يوفّر المتصفح صوت التبويب؛ تُشارك الصورة فقط.": "The browser did not provide tab audio; only the picture is shared.",
   "أنهى المضيف الاجتماع للجميع.": "The host ended the meeting for everyone.",
   "أزالك المضيف من الاجتماع.": "The host removed you from the meeting.",
-  "كتمك المضي��": "The host muted you",
+  "كتمك المضيف": "The host muted you",
   "أُوقفت مشاركة شاشتك": "Your screen sharing was stopped",
   "أزالك المضيف من الاجتماع أو لم يعد لديك وصول إليه.": "The host removed you from the meeting, or you no longer have access to it.",
   "انتهى الاجتماع.": "The meeting has ended.",

@@ -581,7 +581,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 - الإعداد الأكاديمي والمقررات/التكليفات والتكليفات/الطلبات والنتائج تظهر مع أقسامها الفرعية وقيد الدور الحالي. هذه عناصر توضيحية مقفلة، وليست منحًا جديدًا لإدارة الأكاديميات أو الجدول أو النماذج. عرض الجدول المنشور لكل المدرسة يبقى تفويض school_schedule.view المستقل.
 - لم تُعدل صلاحيات أي موظف فعلي تلقائيًا. تحقق: placement-perm-e2e 21/21، rls-e2e 94/94، رحلة مالك للشجرة ووكيل تجريبي للتسكين على الكمبيوتر والجوال.
 
-- شجرة الصلاحيات (prompt-334/335): الإعد��د الأكاديمي (ثمانية أقسام)، المقررات وتكليفات المعلمين، التكليفات والطلبات والنماذج، والمسودات وإعدادات الجدول لها إجراءات مستقلة قابلة للمنح والمنع من المالك. صفحات الدور الأساسي تقبل التفويض مع بقاء هوية المعلم ونطاق سجلاته الخاصة. المستخدمون والفروع والصلاحيات تبقى للمالك؛ المحاسبة العامة والنقل مؤجلان.
+- شجرة الصلاحيات (prompt-334/335): الإعداد الأكاديمي (ثمانية أقسام)، المقررات وتكليفات المعلمين، التكليفات والطلبات والنماذج، والمسودات وإعدادات الجدول لها إجراءات مستقلة قابلة للمنح والمنع من المالك. صفحات الدور الأساسي تقبل التفويض مع بقاء هوية المعلم ونطاق سجلاته الخاصة. المستخدمون والفروع والصلاحيات تبقى للمالك؛ المحاسبة العامة والنقل مؤجلان.
 - تنظيم الشجرة (prompt-337): قائمة تخصيص واحدة للأشخاص والقوالب وإضافة الموظفين؛ التنقل والبحث والتصفية لا يغيرون المنح، ومنح العرض لا يمنح التعديل. الإلغاء الجماعي يتطلب تأكيدًا ويبقى مسودة حتى المعاينة والحفظ؛ لم تتغير قواعد الوصول.
 - الموارد البشرية (prompt-339): تغيير عرض فقط؛ استعادة بطاقات الموظفين، وبطاقات تنقل مستقلة للأقسام. فتح الملف والتحديد والطباعة والتصدير والإجراءات تخضع لنفس الصلاحيات دون تغيير.
 
@@ -681,7 +681,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 - Supervision stage 3: sv3_* uses current exact assignment/branch checks. Principal and owner coordinate visits; supervisor works within live assigned teachers/courses/subjects. Peer teacher writes only own reflection, not confidential documentation. Recommendation owner submits; independent coordinator verifies. Internal evidence denied to teachers and other branches, including signed-link creation after assignment ends.
 
 ## الإشراف التربوي — المرحلة 4: المعلمون والتطوير المهني (2026-11-17)
-- المشرف: داخل فرعه وإسناده الساري فقط — يقترح احتياجات ويراجع احتياجات غيره، يبني خطط التطوير ويرسلها، يدير البرامج وا��جلسات والحضور والمتابعات، يتحقق من أنشطة لا يملكها. ينقطع كل ذلك فور انتهاء الإسناد.
+- المشرف: داخل فرعه وإسناده الساري فقط — يقترح احتياجات ويراجع احتياجات غيره، يبني خطط التطوير ويرسلها، يدير البرامج والجلسات والحضور والمتابعات، يتحقق من أنشطة لا يملكها. ينقطع كل ذلك فور انتهاء الإسناد.
 - مدير الفرع: كل ما سبق في فرعه، ويعتمد الخطط أو يعيدها (ليس خطة كتبها)، ويسلّم الخطط يدويًا لمستلم مطابق.
 - المالك: كل الفروع بفلاتر، اعتماد نماذج التقييم الداخلية (أو مفوض النماذج)، ويرى برامج كل الفروع.
 - المعلم: ملفه وما شُورك معه دون الملاحظات الداخلية؛ يسجل احتياجه، يحدّث أنشطته ويرفع شواهدها، يسجل/يعتذر، يقيّم إن حضر، يقدم شاهد التطبيق؛ لا يعتمد ولا يتحقق من نفسه.
@@ -689,7 +689,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 
 ## الإشراف التربوي — المرحلة 5: نواتج التعلم (2026-11-17)
 - مالك المجموعة ومدير الفرع: إنشاء المقاييس واستيراد النتائج وتحليلها ومقارنتها داخل فروعهم.
-- المشرف: داخل إسناده الساري فقط (المادة أو المقرر أو المعلم)؛ ينتهي الوصول بانتهاء الإسناد.
+- المشرف: داخل إسناده الساري فقط (المادة أو المقر�� أو المعلم)؛ ينتهي الوصول بانتهاء الإسناد.
 - المعلم: قراءة مقاييس مقرراته فقط، دون استيراد.
 - مستويات الإتقان: يقترحها المالك أو مدير فرع، وينشرها المالك بشرط ألا يكون كاتبها أو آخر من عدّلها؛ المنشور لا يُعدّل.
 - مدير فرع آخر ومعلم آخر ومشرف بلا إسناد ساري: مرفوضون من الخادم.
@@ -789,12 +789,12 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 2026-11-25 (phase 6): Visitors (not signed in) have no direct table access at all; the registration form works only through signup_request_token + signup_request_submit with server-side limits. Task recipients never include the creator. Activating a timetable notifies its teachers, students and guardians once.
 2026-11-25: System role templates equal the real role's branch rights (non-delegable items excluded); «مطابقة العقود» can be granted/denied per person or template (branch/org).
 2026-11-25: Calls, WhatsApp inbox, customer service, school schedule view and contracts can be granted/denied per branch or group; chat settings and tags management group-wide only.
-2026-11-25: Academic years �� create/edit/close owner only; others select/view; delete refused when linked data exists. ID sign-in limits per device + per ID, temporary only.
+2026-11-25: Academic years — create/edit/close owner only; others select/view; delete refused when linked data exists. ID sign-in limits per device + per ID, temporary only.
 2026-11-25: Integrations & API — keys, scopes, logs, webhooks, inbox and explorer are owner-only (platform admin acting as owner); external systems act only through a key; principals and other roles have no access.
 
 - Integrations v2 (Nov 25 2026): only the org owner manages API keys, resource on/off switches and approves incoming payments/maintenance/support requests; external systems can only read granted fields, submit approval-queued requests and cancel their own pending ones; no delete.
 
-| مركز الأتمتة (au_*) | مدير النظام: الدليل، التحقق، المسودة/المحاكاة/الاعتماد/التفعيل/التشغيل الآن، المراقبة وإعادة العمليات المعزولة، الإعدادات، الإيقاف الطارئ؛ مالك المنصة: إيقاف عام؛ بقية الأدوار: لا شيء (يستلمون الإشعارات فقط ضمن صلاحياتهم؛ المعلم/المشرف للسجلات المرتبطة بهم فقط؛ ولي الأمر داخل التطبيق لابنه المتابَع وفي الأحداث غير المقيدة فقط؛ مدير المدرسة يستلم طلب المراجعة كتكليف يحتاج تأكيده) |
+| مركز الأتمتة (au_*) | مدير النظام: الدليل، التحقق، المسودة/المحاكاة/الاعتماد/التفعيل/التشغيل الآن، المراقبة وإعادة العمليات المعزولة، الإعدادات، الإيقاف الطارئ؛ مالك المنصة: إيقاف عام؛ بقية الأدوار: لا شيء (يستلمون الإشعارات فقط ضمن صلاحياتهم؛ المعلم/المشرف للسجلات المرتبطة بهم فقط؛ ولي الأمر داخل التطبيق لابنه المتابَع وفي الأحداث غير المقيدة فقط؛ مدير المدرسة يست��م طلب المراجعة كتكليف يحتاج تأكيده) |
 
 ### مركز الأتمتة — المرحلة الخامسة (المصمم المرئي والإدارة)
 | الإجراء | مدير النظام | مدير المدرسة / باقي الأدوار | زائر |

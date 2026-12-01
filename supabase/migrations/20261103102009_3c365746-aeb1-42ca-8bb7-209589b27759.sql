@@ -403,7 +403,7 @@ begin
     select * into r from _pc_calc(amt, v_tax and coalesce((l->>'taxable')::boolean, true), st.vat_rate, v_incl);
     tn := tn + r.net; tv := tv + r.vat; tt := tt + r.total;
   end loop;
-  if tt = 0 then raise exception 'الإجمالي لا يكون صفرًا'; end if;
+  if tt = 0 then raise exception 'الإجمالي لا ��كون صفرًا'; end if;
   if v_inv is not null and v_corr is null then
     select x.id into dup from pc_expenses x where x.org_id=_org and lower(btrim(x.supplier))=lower(btrim(_d->>'supplier')) and lower(btrim(x.invoice_no))=lower(v_inv)
       and x.status not in ('rejected','cancelled') and x.corrects_id is null and x.id is distinct from _id limit 1;
@@ -528,7 +528,7 @@ begin
   if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
   insert into pc_refunds(org_id, expense_id, custody_id, amount, reason, created_by, idem_key) values (e.org_id, _expense, c.id, _amount, btrim(_reason), me, _key) returning id into rid;
   perform _pc_log(e.org_id, 'expense', _expense, 'refund_request', null, jsonb_build_object('refund', rid, 'amount', _amount), _reason);
-  perform _pc_notify_can(e.org_id, c.school_id, 'disburse', array[me, c.holder_id], 'استرداد بانتظار تأكيد التحص��ل', e.ref || ' — ' || _amount || ' ريال', 'pc-r-sub:' || rid);
+  perform _pc_notify_can(e.org_id, c.school_id, 'disburse', array[me, c.holder_id], 'استرداد بانتظار تأكيد التحصيل', e.ref || ' — ' || _amount || ' ريال', 'pc-r-sub:' || rid);
   return rid;
 end $$;
 
