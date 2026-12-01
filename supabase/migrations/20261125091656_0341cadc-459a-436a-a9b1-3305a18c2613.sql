@@ -39,7 +39,7 @@ begin
   if stg is not null and exists (select 1 from unnest(stg) i where not exists (select 1 from stages t join schools s on s.id = t.school_id where t.id = i and s.org_id = _org and (sch is null or s.id = any(sch)))) then raise exception 'مرحلة خارج النطاق'; end if;
   if grd is not null and exists (select 1 from unnest(grd) i where not exists (select 1 from grades t join schools s on s.id = t.school_id where t.id = i and s.org_id = _org and (sch is null or s.id = any(sch)))) then raise exception 'صف خارج النطاق'; end if;
   if sec is not null and exists (select 1 from unnest(sec) i where not exists (select 1 from sections t join schools s on s.id = t.school_id where t.id = i and s.org_id = _org and (sch is null or s.id = any(sch)))) then raise exception 'شعبة خارج النطاق'; end if;
-  if jsonb_typeof(coalesce(_p->'scopes', '{}')) <> 'object' then raise exception 'ال��لاحيات غير صالحة'; end if;
+  if jsonb_typeof(coalesce(_p->'scopes', '{}')) <> 'object' then raise exception 'الصلاحيات غير صالحة'; end if;
   for e in select key, value from jsonb_each(coalesce(_p->'scopes', '{}')) loop
     r := _api_res(e.key);
     if r is null then raise exception 'مورد غير معروف: %', e.key; end if;

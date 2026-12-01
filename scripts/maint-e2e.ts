@@ -42,7 +42,7 @@ try {
   const act = async (c: any, id: string, action: string, data: object = {}) => { const g = await get(c, id); return c.rpc("mt_action", { _id: id, _rev: g?.rev ?? null, _action: action, _data: data }); };
 
   // 1 validation: «أخرى» needs description; teacher cannot request; other-branch refused
-  const bad1 = await prin.c.rpc("mt_create", { _school: A, _kind: "school", _data: { title: "عطل", description: "وصف ا��عطل", category_id: other.id, place: "فصل 1" }, _key: null });
+  const bad1 = await prin.c.rpc("mt_create", { _school: A, _kind: "school", _data: { title: "عطل", description: "وصف العطل", category_id: other.id, place: "فصل 1" }, _key: null });
   const bad2 = await outsider.c.rpc("mt_create", { _school: A, _kind: "school", _data: { title: "عطل", description: "وصف العطل", category_id: elec.id, place: "فصل 1" }, _key: null });
   const bad3 = await prin.c.rpc("mt_create", { _school: B, _kind: "school", _data: { title: "عطل", description: "وصف العطل", category_id: elec.id, place: "فصل 1" }, _key: null });
   check("1 «أخرى» needs description; teacher and other-branch requests refused", !!bad1.error && !!bad2.error && !!bad3.error);

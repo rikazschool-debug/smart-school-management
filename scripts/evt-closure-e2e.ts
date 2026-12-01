@@ -181,7 +181,7 @@ try {
   for (const r of again) await admin.rpc("_evt_outbox_done", { _id: r.id, _status: "waiting_template", _detail: "test" });
 
   // ---------- event attachments ----------
-  const tp = await R(p1, "evt_save", { _p: { kind: "trip", school_id: S1, title: "رحلة المرصد", target: { all: true }, location: "المرصد", consent_required: true, consent_deadline: soon(24), need_emergency: false, need_medical: false, sessions: [{ starts_at: soon(30) }] } });
+  const tp = await R(p1, "evt_save", { _p: { kind: "trip", school_id: S1, title: "رحلة المرصد", target: { all: true }, location: "المر��د", consent_required: true, consent_deadline: soon(24), need_emergency: false, need_medical: false, sessions: [{ starts_at: soon(30) }] } });
   const T = tp.d.id;
   const cf = await R(p1, "create_evt_file", { _item: T, _name: "خطة الرحلة.pdf", _mime: "application/pdf", _size: 2000 });
   const fr = cf.d?.[0];

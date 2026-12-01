@@ -236,7 +236,7 @@ begin
   if coalesce(_p->>'result','') not in ('pass','hold','fail') then raise exception 'حدد نتيجة المقابلة'; end if;
   if length(btrim(coalesce(_p->>'panel',''))) < 2 then raise exception 'اكتب لجنة المقابلة'; end if;
   cr := coalesce((select jsonb_agg(jsonb_build_object('name',btrim(x->>'name'),'score',(x->>'score')::int)) from jsonb_array_elements(coalesce(_p->'criteria','[]')) x where btrim(coalesce(x->>'name','')) <> ''),'[]');
-  if exists(select 1 from jsonb_array_elements(cr) x where (x->>'score')::int not between 1 and 5) then raise exception 'درجة كل مع��ار من 1 إلى 5'; end if;
+  if exists(select 1 from jsonb_array_elements(cr) x where (x->>'score')::int not between 1 and 5) then raise exception 'درجة كل معيار من 1 إلى 5'; end if;
   insert into hr_rc_interviews(candidate_id,org_id,held_on,panel,criteria,result,notes,by_user) values(_cand,c.org_id,coalesce(nullif(_p->>'held_on','')::date,school_today()),btrim(_p->>'panel'),cr,_p->>'result',nullif(btrim(coalesce(_p->>'notes','')),''),auth.uid()) returning id into nid;
   update hr_rc_candidates set stage='interview', rev=rev+1 where id=_cand and stage in ('screening','shortlisted');
   perform _hr_log(c.org_id,'candidate',_cand,'interview',null,jsonb_build_object('result',_p->>'result','criteria',cr),null);

@@ -116,7 +116,7 @@ begin
    "acceptance":"عنوان ونوع وتاريخ وساعات، واحتياج مرتبط، وأهداف تعلم، وطريقة متابعة التطبيق؛ رابط الاجتماع https فقط.",
    "note":"نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة.",
    "refs":[{"s":"lf","use":"معياري Learning Designs وImplementation: تصميم التعلم والمتابعة بعد البرنامج","limits":"ممارسة دولية استرشادية."},
-           {"s":"moe","use":"التطوير المهني ضم�� مهام الإشراف","limits":"صياغة داخلية."}],
+           {"s":"moe","use":"التطوير المهني ضمن مهام الإشراف","limits":"صياغة داخلية."}],
    "spec":{"approve":"principal","create":["supervisor","principal"],"steps":true,"sections":[
     {"title":"البرنامج","fields":[
       {"key":"title","label":"عنوان البرنامج","type":"text","required":true},

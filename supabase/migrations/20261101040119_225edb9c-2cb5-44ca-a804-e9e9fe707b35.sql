@@ -213,7 +213,7 @@ declare c record; m record; begin
   if c.status='archived' then return case when c.group_type='section' then 'أُرشف العام الدراسي أو المجموعة؛ الإرسال متوقف' else 'المحادثة مؤرشفة؛ الإرسال متوقف' end; end if;
   if c.expires_at is not null and c.expires_at < current_date then return 'انتهت مدة هذه المجموعة'; end if;
   if c.kind='group' and c.post_policy='moderators' and m.role not in ('owner','moderator') then
-    return case when c.group_type='section' then 'المجموعة لإعلانات المعلمين فقط' else 'النشر في هذه المجموعة للم��رف��ن فقط' end; end if;
+    return case when c.group_type='section' then 'المجموعة لإعلانات المعلمين فقط' else 'النشر في هذه المجموعة للمشرفين فقط' end; end if;
   if c.kind='family' and not _family_ok(c.student_id, c.guardian_id, c.staff_user_id, c.staff_kind) then return 'انتهت العلاقة التعليمية أو الأسرية التي قامت عليها المحادثة؛ متاحة للقراءة فقط'; end if;
   if c.kind='student' and not _student_ok(c.student_id, c.staff_user_id) then return 'انتهت العلاقة التعليمية بين المعلم والطالب؛ المحادثة للقراءة فقط'; end if;
   if c.kind='direct' then

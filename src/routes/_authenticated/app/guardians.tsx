@@ -162,7 +162,7 @@ function GuardianDetail({ g, canManage }: { g: Row; canManage: boolean }) { cons
   );
 }
 
-/** «هل ولي الأمر موظف لدينا؟» — copies name/ID/mobile/email from the group's HR file (server-checked: can_edit_students, same group). */
+/** «هل ولي الأمر موظف لد��نا؟» — copies name/ID/mobile/email from the group's HR file (server-checked: can_edit_students, same group). */
 function HrPick({ schoolId, onDone }: { schoolId: string; onDone: () => void }) { const t = useT();
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);

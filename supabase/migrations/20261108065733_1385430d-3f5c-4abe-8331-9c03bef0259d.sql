@@ -426,7 +426,7 @@ drop function if exists public.conversation_people(uuid);
 create function public.conversation_people(_conv uuid)
 returns table(user_id uuid, full_name text, role text, source text, joined_at timestamptz, last_read_seq bigint, label text)
 language sql stable security definer set search_path to 'public' as $$
-  select m.user_id, coalesce(p.full_name,'مستخد��'), m.role, m.source, m.joined_at, m.last_read_seq, _cg_label(m.reasons)
+  select m.user_id, coalesce(p.full_name,'مستخدم'), m.role, m.source, m.joined_at, m.last_read_seq, _cg_label(m.reasons)
   from conversation_members m left join profiles p on p.id=m.user_id
   where m.conversation_id=_conv and m.left_at is null
     and (is_conv_member(_conv) or exists(select 1 from conversations c where c.id=_conv and c.kind='group' and _scope_manager(c.org_id, c.school_id)))

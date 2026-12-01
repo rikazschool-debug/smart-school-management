@@ -157,7 +157,7 @@ try {
   // ---- HC4 archive ----
   const plan = (await admin.from("grade_plans").insert({ school_id: A.S, year_id: A.year.id, name: "خطة مؤرشفة", scope: "school", status: "approved" }).select().single()).data!;
   const item = (await admin.from("grade_plan_items").insert({ plan_id: plan.id, name: "اختبار", max_score: 100, weight: 100 }).select().single()).data!;
-  const per = (await admin.from("grade_periods").insert({ school_id: A.S, year_id: A.year.id, name: "الفترة الأولى", entry_start: "2026-08-20", entry_end: "2026-10-01" }).select().single()).data!;
+  const per = (await admin.from("grade_periods").insert({ school_id: A.S, year_id: A.year.id, name: "��لفترة الأولى", entry_start: "2026-08-20", entry_end: "2026-10-01" }).select().single()).data!;
   const gb = (await admin.from("gradebooks").insert({ school_id: A.S, course_id: A.course.id, period_id: per.id, plan_id: plan.id, status: "approved" }).select().single()).data!;
   await admin.from("gradebook_entries").insert({ gradebook_id: gb.id, student_id: st1.id, item_id: item.id, status: "score", score: 77 });
   await admin.from("grade_results").insert({ gradebook_id: gb.id, school_id: A.S, student_id: st1.id, version: 1, student_name: "طالب 1", total: 77, max_total: 100, published_at: new Date().toISOString() });

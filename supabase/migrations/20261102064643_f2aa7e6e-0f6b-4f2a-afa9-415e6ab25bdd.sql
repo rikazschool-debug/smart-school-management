@@ -304,7 +304,7 @@ begin
   for r in select * from jsonb_array_elements(_rows) loop
     select * into it from grade_plan_items where id=(r->>'item_id')::uuid and plan_id=pl.id;
     if it.id is null then raise exception 'بند غير تابع لخطة السجل'; end if;
-    if not exists(select 1 from public._gb_roster(_gb) x where x.student_id=(r->>'student_id')::uuid) then raise exception 'الطالب ليس ضمن طلاب الم��رر'; end if;
+    if not exists(select 1 from public._gb_roster(_gb) x where x.student_id=(r->>'student_id')::uuid) then raise exception 'الطالب ليس ضمن طلاب المقرر'; end if;
     st := coalesce(r->>'status','score'); sc := nullif(r->>'score','')::numeric;
     if st not in ('missing','score','absent','exempt') then raise exception 'حالة غير صالحة'; end if;
     if st='score' and (sc is null or sc < 0 or sc > it.max_score) then raise exception 'الدرجة في بند «%» يجب أن تكون بين 0 و%', it.name, it.max_score; end if;

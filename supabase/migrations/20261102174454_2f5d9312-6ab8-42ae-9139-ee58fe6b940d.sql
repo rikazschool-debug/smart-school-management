@@ -362,7 +362,7 @@ declare m adm_meetings; r text; u int; x adm_meeting_members; pr adm_meeting_pre
   if m.live_status <> 'live' then raise exception 'لم يبدأ المضيف الاجتماع بعد'; end if;
   if _kind not in ('join','renew','screen') then raise exception 'طلب غير صالح'; end if;
   select * into x from adm_meeting_members where meeting_id=_id and user_id=auth.uid();
-  if _kind = 'screen' and m.screen_sharer is distinct from auth.uid() then raise exception 'لا تملك مشاركة الشاشة الآن'; end if;
+  if _kind = 'screen' and m.screen_sharer is distinct from auth.uid() then raise exception 'لا تملك مشاركة الشاش�� الآن'; end if;
   select * into pr from adm_meeting_presence where meeting_id=_id and user_id=auth.uid() for update;
   if pr.user_id is null then
     if _kind <> 'join' then raise exception 'انضم إلى الاجتماع أولًا'; end if;

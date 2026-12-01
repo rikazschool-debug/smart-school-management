@@ -147,7 +147,7 @@ end $$;
 
 create or replace function public.hr_asset_list(_org uuid, _school uuid default null, _q text default null, _status text default null) returns jsonb language plpgsql stable security definer set search_path=public as $$
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلز�� تسجيل الدخول'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('id',a.id,'school_id',a.school_id,'school',s.name,'name',a.name,'category',a.category,'serial',a.serial,'notes',a.notes,'status',a.status,
       'can_manage',_hr_as_ok(a.school_id,'manage'),
       'open',(select _hr_as_json(c) from hr_asset_custodies c where c.asset_id=a.id and c.closed_at is null),
