@@ -45,7 +45,7 @@ describe("supervision plans and visits", () => {
 import { impactLine, impactNeedsEvidence } from "@/components/supervision/work-model";
 describe("follow-up impact states", () => {
   it("an unmeasured impact is shown as unmeasured, never as improvement or failure", () => {
-    expect(impactLine("not_measured", "anything")).toBe("لم يُقس الأثر بعد");
+    expect(impactLine("not_measured", "anything")).toBe("لم يُقس ا��أثر بعد");
     expect(impactNeedsEvidence("not_measured", "")).toBe(false);
   });
   it("met, partial and not met each require documented evidence", () => {

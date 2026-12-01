@@ -15,7 +15,7 @@ def rest(method, table, body=None, q=""):
     r.raise_for_status(); return r.json()
 owner = F["users"]["owner"]["id"]
 rest("POST", "cs_replies", {"org_id": F["org"], "title": "شكر للتواصل", "shortcut": "شكر", "body": "شكرًا لتواصلكم، سنعود إليكم قريبًا.", "roles": ["teacher"], "active": True, "created_by": owner})
-rest("POST", "cs_auto_rules", {"org_id": F["org"], "kind": "welcome", "name": "ترحيب", "body": "مرحبًا بكم، استلمنا رسالتكم.", "school_ids": [], "recipient_roles": [], "priority": 1, "cooldown_hours": 24, "sender_label": "رد آلي", "active": True, "activated_at": "2020-01-01T00:00:00Z", "created_by": owner})
+rest("POST", "cs_auto_rules", {"org_id": F["org"], "kind": "welcome", "name": "ترحيب", "body": "مرحبًا ��كم، استلمنا رسالتكم.", "school_ids": [], "recipient_roles": [], "priority": 1, "cooldown_hours": 24, "sender_label": "رد آلي", "active": True, "activated_at": "2020-01-01T00:00:00Z", "created_by": owner})
 def session(who):
     return requests.post(f"{URL}/auth/v1/token?grant_type=password", headers={"apikey": PK}, json={"email": F["users"][who]["email"], "password": F["pw"]}).json()
 async def login(br, who, mobile=False):
@@ -58,7 +58,7 @@ async def main():
         check("pressing the button again closes the list", await tp.get_by_role("listbox", name="الردود المحفوظة").count() == 0)
         # real recording with the fake microphone
         await tp.get_by_role("button", name="تسجيل رسالة صوتية").click(); await tp.wait_for_timeout(3500)
-        await tp.get_by_role("button", name="إيقاف التسج��ل").click(); await tp.wait_for_timeout(1500)
+        await tp.get_by_role("button", name="إيقاف التسجيل").click(); await tp.wait_for_timeout(1500)
         await tp.screenshot(path=S + "2-teacher-voice-preview.png")
         has_prev = await tp.get_by_role("button", name="تشغيل الرسالة الصوتية").count() >= 1
         check("teacher: recording stops into a preview player before sending", has_prev)

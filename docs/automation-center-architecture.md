@@ -89,7 +89,7 @@
 
 - `adm_tasks` (status: new/in_progress/returned/blocked/done، due_date، assigner، assignee، rev) — كتابة عبر `adm_*` RPCs فقط (`src/components/admin/AGENTS.md`).
 - `adm_duty_*` (المناوبات)، `adm_meetings`, `adm_minutes`, `adm_decisions` (القرارات قد تولّد تكليفات).
-- `edu_followups`, `gt_followups`, `mt_*` (أوامر عمل الصيانة)، `support_tickets` (SLA عبر `support_sla_tick`).
+- `edu_followups`, `gt_followups`, `mt_*` (أوامر عمل الص��ان��)، `support_tickets` (SLA عبر `support_sla_tick`).
 
 ### 1.7 واتساب والبريد والقنوات الخارجية
 

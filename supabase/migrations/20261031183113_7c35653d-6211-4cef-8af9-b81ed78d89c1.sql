@@ -131,7 +131,7 @@ begin
   new.section_id := co.section_id;
   select * into per from periods where id=new.period_id;
   if per.school_id <> tt.school_id then raise exception 'الحصة لا تتبع المدرسة'; end if;
-  if per.kind <> 'lesson' then raise exception 'لا يمكن وضع حصة في فترة راحة'; end if;
+  if per.kind <> 'lesson' then raise exception 'لا يمكن وضع ��صة في فترة راحة'; end if;
   select study_days into days from school_day_settings where school_id=tt.school_id;
   if not (new.day = any(coalesce(days,'{0,1,2,3,4}'))) then raise exception 'اليوم % ليس يوم دراسة', dn[new.day+1]; end if;
   if new.room_id is not null and (select school_id from rooms where id=new.room_id) <> tt.school_id then raise exception 'القاعة لا تتبع المدرسة'; end if;

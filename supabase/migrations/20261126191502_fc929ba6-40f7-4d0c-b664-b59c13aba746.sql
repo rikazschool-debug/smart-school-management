@@ -306,7 +306,7 @@ declare n int; begin
   on conflict (name) do update set category=excluded.category, language=excluded.language, status=excluded.status, body=excluded.body, header=excluded.header,
      buttons=excluded.buttons, params=excluded.params, usable=excluded.usable, reason=excluded.reason, synced_at=now();
   get diagnostics n = row_count;
-  update au_wa_templates set usable=false, reason='لم يعد موجودًا في الحساب المرتبط', synced_at=now()
+  update au_wa_templates set usable=false, reason='لم يعد موجودًا في الحساب المرت��ط', synced_at=now()
    where name not in (select x->>'name' from jsonb_array_elements(_rows) x) and usable;
   return n;
 end $$;

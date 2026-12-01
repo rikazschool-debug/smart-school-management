@@ -104,7 +104,7 @@ Every screen must load without trying to use React features that were not import
 - `src/test/package-ui.test.tsx`: type-only references; no unimported runtime React use.
 
 ## Exhaustive source inventory
-All files below were read now. “No runtime namespace��� means no runtime React.namespace reference was found; it is not a claim that every unrelated flow in that file has been tested.
+All files below were read now. “No runtime namespace” means no runtime React.namespace reference was found; it is not a claim that every unrelated flow in that file has been tested.
 
 | Source file | Rule assessment |
 | --- | --- |

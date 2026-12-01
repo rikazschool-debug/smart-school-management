@@ -207,7 +207,7 @@ function NoticeDetail({ id, onClose, onEdit, onCopied }: { id: string; onClose: 
   if (d.error) return <ErrorState message={arabicError(d.error)} />;
   const n = d.data!;
   return (
-    <Section title={n.title} desc={`${n.ref ?? tt("w28.202")} · ${n.sender} �� ${dt(n.sent_at)}${n.copied_from ? tt("w28.2108", { copied_from: n.copied_from }) : ""}`} action={<Button size="sm" variant="ghost" onClick={onClose} aria-label={tt("w28.86")}><X className="size-4" /></Button>}>
+    <Section title={n.title} desc={`${n.ref ?? tt("w28.202")} · ${n.sender} · ${dt(n.sent_at)}${n.copied_from ? tt("w28.2108", { copied_from: n.copied_from }) : ""}`} action={<Button size="sm" variant="ghost" onClick={onClose} aria-label={tt("w28.86")}><X className="size-4" /></Button>}>
       <p className="whitespace-pre-wrap text-sm">{n.body}</p>
       <div className="mt-3"><NoticeFiles id={n.id} editable={false} /></div>
       <div className="mt-3 flex flex-wrap gap-2">

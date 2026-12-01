@@ -427,7 +427,7 @@ language plpgsql stable security definer set search_path = public as $$
 declare d adms_devices; o uuid;
 begin
   select * into d from adms_devices where id = _device; select org_id into o from adms_orgs where bridge_org_id = d.bridge_org_id;
-  if d.id is null or not _adms_ok(o) then raise exception 'غير مصرح'; end if;
+  if d.id is null or not _adms_ok(o) then raise exception 'غ��ر مصرح'; end if;
   return coalesce((select jsonb_agg(t order by t->>'pin') from (
     select jsonb_build_object('pin', e.device_pin, 'count', count(*), 'first_at', min(e.occurred_at), 'last_at', max(e.occurred_at),
       'suggest', (select jsonb_build_object('id', h.id, 'name', h.full_name, 'employee_no', h.employee_no) from hr_employees h where h.org_id = o and h.status = 'active' and h.employee_no = e.device_pin limit 1)) t
