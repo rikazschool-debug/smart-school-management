@@ -1629,7 +1629,7 @@ export const ar: Record<string, string> = {
   "ws25.gift.students.18": "حُفظت نتيجة المقياس",
   "ws25.gift.students.19": "ملف الطالب",
   "ws25.gift.students.20": "ملف",
-  "ws25.gift.students.21": "الترشيحات وقرا��اتها",
+  "ws25.gift.students.21": "الترشيحات وقراراتها",
   "ws25.gift.students.22": "شواهد",
   "ws25.gift.students.23": "لا ترشيحات مرسلة.",
   "ws25.gift.students.24": "خطط الرعاية",

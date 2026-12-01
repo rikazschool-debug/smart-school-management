@@ -24,7 +24,7 @@ declare sch uuid[]; cats text[]; deps uuid[]; begin
   end if;
   if coalesce(array_length(sch,1),0)=0 then raise exception 'اختر فرعًا واحدًا على الأقل'; end if;
   select array_agg(distinct x) into cats from jsonb_array_elements_text(coalesce(_t->'categories','[]')) x;
-  if coalesce(array_length(cats,1),0)=0 then raise exception 'اختر فئة واحدة على الأقل'; end if;
+  if coalesce(array_length(cats,1),0)=0 then raise exception 'اختر فئة واحدة ��لى الأقل'; end if;
   if exists(select 1 from unnest(cats) c where c not in ('guardian','teacher','staff')) then raise exception 'فئة غير مسموحة في الاجتماعات (الطلاب لا يُدعون)'; end if;
   select array_agg(distinct x::uuid) into deps from jsonb_array_elements_text(coalesce(_t->'departments','[]')) x;
   if exists(select 1 from unnest(coalesce(deps,'{}')) d where not exists(select 1 from departments z where z.id=d and z.school_id = any(sch))) then raise exception 'قسم غير صالح'; end if;
@@ -219,7 +219,7 @@ declare m adm_meetings; mem uuid[]; old uuid[]; nid uuid; p uuid; ts timestamptz
   end if;
   org := school_org(_school);
   if sc not in ('school','org') then raise exception 'نطاق غير صالح'; end if;
-  if sc = 'org' and not is_org_owner(org) then raise exception 'الاجتماع بين الفروع لمالك المؤسسة فقط'; end if;
+  if sc = 'org' and not is_org_owner(org) then raise exception 'الاجتما�� بين الفروع لمالك المؤسسة فقط'; end if;
   if sc = 'org' and not section_enabled(org,'comm_hub') then raise exception 'بوابة الإشعارات والاجتماعات معلّقة لهذه المؤسسة' using errcode='42501'; end if;
   md := coalesce(_d->>'mode', m.mode, 'in_person');
   if md not in ('in_person','virtual') then raise exception 'نوع اجتماع غير صالح'; end if;

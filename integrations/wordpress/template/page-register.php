@@ -113,7 +113,7 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' && isset( $_POST['almalki_register_no
 
                 /* ---- Confirmation to parent (if email provided) ---- */
                 if ( ! empty( $email ) ) {
-                    $c_subject = 'تم استلام طلب التسجيل — ' . get_bloginfo( 'name' );
+                    $c_subject = 'تم ا��تل��م طلب التسجيل — ' . get_bloginfo( 'name' );
                     $c_message = "السلام عليكم ورحمة الله وبركاته،\n\n"
                                . "عزيزي/عزيزتي {$parent_name}،\n\n"
                                . "تم استلام طلب تسجيل {$student_name} في {$school} بنجاح.\n"
@@ -439,7 +439,7 @@ $post_school = $_POST['school'] ?? '';
 
 <!-- ══════════════════════════════════════════════════════
      SUCCESS MODAL
-════════════════════════════════���═════════════════════ -->
+══════════════════════════════════════════════════════ -->
 <div id="reg-success-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" dir="rtl"
      style="display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;padding:16px;">
   <!-- Backdrop -->

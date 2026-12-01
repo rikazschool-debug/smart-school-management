@@ -340,7 +340,7 @@ begin
       first_taken_at=coalesce(first_taken_at,now()) where id=_id;
     perform _ad_ev(_id,'status',coalesce(reason,_p->>'missing'),jsonb_build_object('status',a.status),jsonb_build_object('status',s),_key);
   elsif _action='decide' then
-    if a.status = any(closed) then raise exception 'الطلب منتهٍ — أع�� فتحه أولًا'; end if;
+    if a.status = any(closed) then raise exception 'الطلب منتهٍ — أعد فتحه أولًا'; end if;
     if _p->>'decision' not in ('accepted','rejected') then raise exception 'اختر القرار'; end if;
     if _p->>'decision'='rejected' and reason is null then raise exception 'سبب عدم القبول مطلوب'; end if;
     update ad_applications set status=_p->>'decision', decision=_p->>'decision', decision_note=coalesce(reason,nullif(trim(coalesce(_p->>'note','')),'')),

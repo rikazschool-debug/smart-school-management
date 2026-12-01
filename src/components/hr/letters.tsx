@@ -31,7 +31,7 @@ export const L_STATUS: Record<string, string> = {
   requested: "بانتظار المراجعة", approved: "معتمد — بانتظار الإصدار", returned: "أُعيد للتعديل", rejected: "مرفوض",
   issued: "صادر", cancelled: "ملغى", superseded: "استُبدل بتصحيح",
 };
-export const L_KIND: Record<string, string> = { employment: "تعريف بالعمل", salary: "تعريف بالراتب", experience: "شهادة خبرة", other: "أخ��ى" };
+export const L_KIND: Record<string, string> = { employment: "تعريف بالعمل", salary: "تعريف بالراتب", experience: "شهادة خبرة", other: "أخرى" };
 const EVENT: Record<string, string> = { request: "hr.lt.ev.request", resubmit: "hr.lt.ev.resubmit", "review:approve": "hr.lt.ev.review:approve", "review:return": "hr.lt.ev.review:return", "review:reject": "hr.lt.ev.review:reject", issue: "hr.lt.ev.issue", cancel: "hr.lt.ev.cancel", reissue: "hr.lt.ev.reissue", open: "hr.lt.ev.open" };
 const dt = (s: string | null | undefined) => (s ? s.slice(0, 16).replace("T", " ") : "");
 

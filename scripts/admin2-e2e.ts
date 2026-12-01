@@ -90,7 +90,7 @@ try {
   check("D1b gate slot (06:45–07:15) is staffed", !!gate, gate);
   check("D3a draft hidden from teachers", !(await t[3]!.c.from("adm_duty_assignments").select("id")).data?.length);
   const direct = await vp.c.rpc("adm_duty_assign", { _roster: R, _post: brk, _date: today, _user: t[0]!.id, _client: crypto.randomUUID() });
-  check("D1c manual assign of a teacher with a class is refused with reason", !!direct.error && /حص��/.test(direct.error.message), direct.error);
+  check("D1c manual assign of a teacher with a class is refused with reason", !!direct.error && /حصة/.test(direct.error.message), direct.error);
   // ---- publish ----
   ro = (await vp.c.from("adm_duty_rosters").select("*").eq("id", R).single()).data!;
   const tp = await t[3]!.c.rpc("adm_duty_publish", { _roster: R, _rev: ro.rev });

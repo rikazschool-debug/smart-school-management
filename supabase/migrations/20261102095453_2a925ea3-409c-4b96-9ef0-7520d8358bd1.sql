@@ -463,7 +463,7 @@ declare f files; begin
   select * into f from files where files.id=_file for update;
   if f.id is null or f.source_type<>'admin' or f.uploaded_by<>auth.uid() then raise exception 'يحذف الملف من رفعه فقط'; end if;
   if f.category='request' and exists(select 1 from adm_requests r where r.id=f.source_id and r.status not in ('draft','returned')) then raise exception 'لا تُحذف مرفقات طلب مقدم'; end if;
-  if f.category='task' and exists(select 1 from adm_tasks t where t.id=f.source_id and t.status in ('done','awaiting_confirmation')) then raise exception 'لا تُحذف مرفقات تكليف منجز'; end if;
+  if f.category='task' and exists(select 1 from adm_tasks t where t.id=f.source_id and t.status in ('done','awaiting_confirmation')) then raise exception 'لا تُحذف مرفقات ��كليف منجز'; end if;
   update files set source_type='cleanup_due' where id=_file;
   perform _adm_log(f.school_id, f.category, f.source_id, 'file_removed', jsonb_build_object('name', f.name));
 end $$;

@@ -29,7 +29,7 @@ language plpgsql security definer set search_path to 'public' as $$
 declare n text := _hr_title_norm(_title); old text;
 begin
   if not is_org_owner(_org) then raise exception 'ربط المسميات بأدوار الدخول للمالك فقط' using errcode='42501'; end if;
-  if n = '' then raise exception 'المسمى مط��وب'; end if;
+  if n = '' then raise exception 'المسمى مطلوب'; end if;
   select base into old from hr_title_roles where org_id=_org and title_norm=n;
   if nullif(_base,'') is null then
     delete from hr_title_roles where org_id=_org and title_norm=n;

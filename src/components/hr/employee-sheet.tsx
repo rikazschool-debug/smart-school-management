@@ -33,7 +33,7 @@ const VAL_KEY: Record<string, string> = {
   "على رأس العمل": "hr.sh.st.active",
   "موقوف مؤقتًا": "hr.sh.st.suspended",
   "انتهت الخدمة": "hr.sh.st.ended",
-  "مرت��ط": "hr.sheet.linked",
+  "مرتبط": "hr.sheet.linked",
   "لا يوجد حساب مرتبط": "hr.sheet.notLinked",
   "مفعّل": "hr.sheet.enabled",
   "غير مفعّل": "hr.sheet.notEnabled",

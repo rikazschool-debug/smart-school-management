@@ -418,7 +418,7 @@ const en: Dict = {
   "بانتظار المراجعة": "Awaiting review",
   "منشور": "Published",
   "إصدار سابق": "Previous version",
-  "نموذج داخلي — إعداد المؤسسة وليس اعتمادًا رسميًا من الوزارة أو أي جهة.": "Internal template, prepared by the organisation, not an official approval from the Ministry or any body.",
+  "نموذ�� داخلي — إعداد المؤسسة وليس اعتمادًا رسميًا من الوزارة أو أي جهة.": "Internal template, prepared by the organisation, not an official approval from the Ministry or any body.",
   "أُنشئ": "Created",
   "عُدّل": "Edited",
   "نُشر": "Published",

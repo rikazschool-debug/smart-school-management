@@ -21,7 +21,7 @@ begin
      NEW.contract_year is distinct from OLD.contract_year or NEW.contract_status is distinct from OLD.contract_status
      or NEW.contract_type is distinct from OLD.contract_type or NEW.contract_year_start is distinct from OLD.contract_year_start
      or NEW.contract_synced_at is distinct from OLD.contract_synced_at or NEW.contract_batch is distinct from OLD.contract_batch) then
-    raise exception 'حقول العقد تتغير فقط عبر مطابقة العقو��';
+    raise exception 'حقول العقد تتغير فقط عبر مطابقة العقود';
   end if;
   return NEW;
 end $$;

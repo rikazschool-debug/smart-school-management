@@ -377,7 +377,7 @@ create or replace function public.gb_approve(_gb uuid, _accept boolean, _reason 
 declare g gradebooks;
 begin
   select * into g from gradebooks where id=_gb;
-  if not public._gb_admin(g.school_id) then raise exception 'الاعتماد لمدير المدرسة أو الوكيل فقط'; end if;
+  if not public._gb_admin(g.school_id) then raise exception 'الاعتماد ل��دي�� المدرسة أو الوكيل فقط'; end if;
   if not (g.status='reviewed' or (g.status='submitted' and not public._gb_has_dept(g.course_id))) then raise exception 'السجل لم يُراجع بعد'; end if;
   if not _accept and coalesce(trim(_reason),'')='' then raise exception 'سبب الإعادة مطلوب'; end if;
   update gradebooks set status=case when _accept then 'approved' else 'returned' end, return_reason=case when _accept then null else trim(_reason) end,
@@ -428,7 +428,7 @@ begin
   if g.status not in ('approved','published','submitted','reviewed') then raise exception 'السجل مفتوح بالفعل'; end if;
   update gradebooks set status='returned', reopen_until=now() + make_interval(hours => _hours), reopen_reason=trim(_reason), return_reason=trim(_reason), updated_at=now() where id=_gb;
   perform public._gb_log(_gb, 'reopened', jsonb_build_object('reason', trim(_reason), 'hours', _hours, 'previous', g.status));
-  perform public._gb_notify_teacher(_gb, 'أُعيد فتح سجل ��لدرجات', trim(_reason));
+  perform public._gb_notify_teacher(_gb, 'أُعيد فتح سجل الدرجات', trim(_reason));
 end $$;
 -- corrections after lock
 create or replace function public.gb_request_correction(_gb uuid, _student uuid, _item uuid, _status text, _score numeric, _reason text, _evidence text) returns uuid language plpgsql security definer set search_path=public as $$

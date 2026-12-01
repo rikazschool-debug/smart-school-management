@@ -34,7 +34,7 @@ async def main():
         await g.get_by_role("button", name="حفظ التقييم").click(); await g.wait_for_timeout(2000)
         check("6 saved; card shows edit", await g.get_by_role("button", name="تعديل التقييم").count() == 1)
         await g.get_by_role("button", name="تعديل التقييم").click(); await g.wait_for_timeout(600)
-        check("7 reopening keeps previous answers", await g.get_by_role("radiogroup").nth(0).get_by_role("radio", name="4 ��� جيد").get_attribute("aria-checked") == "true")
+        check("7 reopening keeps previous answers", await g.get_by_role("radiogroup").nth(0).get_by_role("radio", name="4 — جيد").get_attribute("aria-checked") == "true")
         await g.get_by_role("radiogroup").nth(4).get_by_role("radio", name="5 — ممتاز").click()
         await g.get_by_role("button", name="حفظ التقييم").click(); await g.wait_for_timeout(1500)
         # principal desktop
