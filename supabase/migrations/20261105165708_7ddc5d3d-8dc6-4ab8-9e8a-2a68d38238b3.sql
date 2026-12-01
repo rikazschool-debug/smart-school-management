@@ -102,7 +102,7 @@ begin
       into rows from hr_hs_stays s join hr_hs_units u on u.id=s.unit_id join hr_hs_properties p on p.id=u.property_id join hr_employees e on e.id=s.employee_id
       where s.org_id=_org and _hr_hs_ok(p.school_id,'view') and (sch is null or p.school_id=sch) and (fr is null or coalesce(s.end_date,'9999-12-31') >= fr) and (t is null or s.start_date <= t);
   when 'R08' then
-    cols := '["ا��عقار","النوع","الفرع","العنوان","الوحدات","السعة","المشغول","نشط"]';
+    cols := '["العقار","النوع","الفرع","العنوان","الوحدات","السعة","المشغول","نشط"]';
     select coalesce(jsonb_agg(jsonb_build_array(p.name,p.kind,(select name from schools where id=p.school_id),p.address,
         (select count(*) from hr_hs_units u where u.property_id=p.id),(select coalesce(sum(capacity),0) from hr_hs_units u where u.property_id=p.id and u.active),
         (select count(*) from hr_hs_stays s join hr_hs_units u on u.id=s.unit_id where u.property_id=p.id and s.end_date is null),p.active) order by p.name),'[]')

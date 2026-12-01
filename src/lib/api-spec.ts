@@ -25,7 +25,7 @@ export function buildOpenApi(cat: SpecRes[], base: string) {
     "/me": { get: { summary: "بيانات المفتاح وصلاحياته", responses: { "200": { description: "نجاح" }, "401": ERR } } },
   };
   for (const r of cat) {
-    const tag = [r.area === "central" ? "الإدارة المركزية" : "المدار��", r.menu].filter(Boolean).join(" — ");
+    const tag = [r.area === "central" ? "الإدارة المركزية" : "المدارس", r.menu].filter(Boolean).join(" — ");
     const desc = [r.sub, r.note, r.approval].filter(Boolean).join(" · ");
     const coll: Record<string, unknown> = {};
     const item: Record<string, unknown> = {};

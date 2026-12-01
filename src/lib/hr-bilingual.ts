@@ -55,7 +55,7 @@ const DICT: Record<string, string> = {
   "الشؤون التعليميه": "Academic Affairs", "شؤون الطلاب": "Student Affairs", "الماليه": "Finance", "الصيانه": "Maintenance", "النقل": "Transport", "المشتريات": "Procurement",
   // payment / banks
   "تحويل بنكي": "Bank Transfer", "نقدي": "Cash", "نقدا": "Cash", "شيك": "Cheque", "مصرف الراجحي": "Al Rajhi Bank", "الراجحي": "Al Rajhi Bank", "البنك الاهلي": "Saudi National Bank",
-  "الاهلي": "Saudi National Bank", "بنك الرياض": "Riyad Bank", "بنك البلاد": "Bank Albilad", "بنك الانماء": "Alinma Bank", "مصرف الانماء": "Alinma Bank", "البنك السعودي الفرنسي": "Banque Saudi Fransi",
+  "الاهلي": "Saudi National Bank", "بنك الرياض": "Riyad Bank", "بنك ��لبلاد": "Bank Albilad", "بنك الانماء": "Alinma Bank", "مصرف الانماء": "Alinma Bank", "البنك السعودي الفرنسي": "Banque Saudi Fransi",
   "البنك العربي الوطني": "Arab National Bank", "بنك الجزيره": "Bank AlJazira", "البنك السعودي للاستثمار": "Saudi Investment Bank", "ساب": "SAB",
 };
 const DN = new Map(Object.entries(DICT).map(([k, v]) => [norm(k), v]));

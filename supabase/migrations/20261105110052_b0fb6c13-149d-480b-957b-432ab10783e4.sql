@@ -321,7 +321,7 @@ begin
     if not _hr_mn_ok(d.employee_id,'approve') then raise exception 'غير مصرح بالاعتماد'; end if;
     if d.created_by = auth.uid() then raise exception 'لا يعتمد القرار من أعدّه'; end if;
     if e.user_id = auth.uid() then raise exception 'لا يمكنك اعتماد قرار يخصك'; end if;
-    if exists(select 1 from hr_pay_runs r where r.org_id=d.org_id and r.month=d.from_month and r.status='approved') and d.mode='once' then raise exception 'مسير شهر القرار معتمد؛ أنشئ قرارًا لشهر لاحق'; end if;
+    if exists(select 1 from hr_pay_runs r where r.org_id=d.org_id and r.month=d.from_month and r.status='approved') and d.mode='once' then raise exception 'مسير شهر القرار ��عتمد؛ أنشئ قرارًا لشهر لاحق'; end if;
     update hr_decisions set status='approved', approved_by=auth.uid(), approved_at=now(), rev=rev+1 where id=_id;
     perform _hr_log(d.org_id,'decision',_id,'approve',null,null,_reason);
   elsif _action='cancel' then
@@ -633,7 +633,7 @@ begin
     if r.status <> 'finance_review' or r.reviewed_version is not null or not _hr_py_ok(r.org_id,'finance_review') then raise exception 'غير مصرح بالمراجعة المالية'; end if;
     if r.submitted_by = auth.uid() then raise exception 'لا يراجع المسير من أعدّه'; end if;
     update hr_pay_runs set reviewed_version=version, reviewed_by=auth.uid(), reviewed_at=now(), rev=rev+1 where id=_id;
-    perform _hr_py_notify(r.org_id,'approve',ttl||' روجع ماليًا وبانتظار اعتماد الإدارة','ا��نسخة '||r.version,'/app/hr/payroll?r='||_id,'hr-run:'||_id||':v'||r.version||':approve',auth.uid());
+    perform _hr_py_notify(r.org_id,'approve',ttl||' روجع ماليًا وبانتظار اعتماد الإدارة','النسخة '||r.version,'/app/hr/payroll?r='||_id,'hr-run:'||_id||':v'||r.version||':approve',auth.uid());
   elsif _action='return' then
     if r.status <> 'finance_review' then raise exception 'المسير ليس قيد المراجعة'; end if;
     if not ((r.reviewed_version is null and _hr_py_ok(r.org_id,'finance_review')) or (r.reviewed_version is not null and _hr_py_ok(r.org_id,'approve'))) then raise exception 'غير مصرح بالإرجاع'; end if;

@@ -765,7 +765,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 
 ## B3.12 — القبول الشامل (prompt-186، 7 نوفمبر 2026، النسخة التجريبية فقط)
 - تشغيل متتابع على قاعدة الاختبار: rls 94/94، idl 23/23، identity 23/23، teacher-id 9/9، accounts 23/23، family 24/24، family-access 16/16، guardian-import 17/17، classroom-room 29/29، lesson-att 26/26، live-signals 11/11، support9 19/19، support2 18/18، support3 14/14، support4 10/10، gv 45/45، gv-live 8/8، gv-viewonly 14/14، perm6 20/20، perm7 20/20، people 30/30، staff 23/23. Vitest 113/113.
-- رحلات المتصفح بحسابات منفصلة (كمبيوتر 1280 وجوال 390): identity-journey 13/13، family-journey 24/24، batch1-journey 13/13، gv-journey 7/7 (خ��وة الاستقبال تُتخطى عندما لا يقع الموعد المختار اليوم)، all-dashboards 38/38 (19 لوحة × مقاسان).
+- رحلات المتصفح بحسابات منفصلة (كمبيوتر 1280 وجوال 390): identity-journey 13/13، family-journey 24/24، batch1-journey 13/13، gv-journey 7/7 (خطوة الاستقبال تُتخطى عندما لا يقع الموعد المختار اليوم)، all-dashboards 38/38 (19 لوحة × مقاسان).
 - الرحلات القديمة كانت تدخل عبر نموذج البريد/كلمة المرور الذي أزيل في B3.8؛ صارت تدخل باستعادة جلسة حقيقية عبر scripts/lib/session_login.py. أُضيفت انتظارات تحميل في ثلاث رحلات (التوقيت فقط، لا تغيير في التطبيق).
 - بيانات الاختبار أزيلت (teardown لكل fixture).
 - ما زال منفصلًا: اختبار واتساب الحقيقي (ينتظر رقمًا بموافقة صاحبه)، والنشر — لم يُنشر.
@@ -872,7 +872,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - 2026-11-09 B11b: empty contract cells → «لا يوجد»; manual edit via ct_set (logged ct_manual_log); browser-tested, test effects restored.
 - 2026-11-09 B13 admin assistant + central HR director + guardian-account linking + named owner manager: scripts/b13-e2e.ts 38/38; hr-login-e2e 17/17; hr-leave-e2e 54/54; perm7 20/20; attendance-e2e blocked pre-existing (direct teachers insert revoked). Browser: assistant menu/timetable (all sections and teachers)/today board + manual entry; HR director central home and HR files; test data removed.
 
-- B14 (2026-11-09): المسؤول المباشر يُختار لكل صف في معاينة Excel (موظف نشط، حساب المالك، مدير ضمن الدفعة)؛ الخادم يرفض اختيار النفس ومؤسسة أخر�� والملف غير النشط والحلقة الإدارية؛ صلاحية التعديل في الموارد البشرية مطلوبة. الإجازة: المسؤول المختار أولًا ثم الموارد. b14-e2e 20/20، b14-journey 19/19.
+- B14 (2026-11-09): المسؤول المباشر يُختار لكل صف في معاينة Excel (موظف نشط، حساب المالك، مدير ضمن الدفعة)؛ الخادم يرفض اختيار النفس ومؤسسة أخرى والملف غير النشط والحلقة الإدارية؛ صلاحية التعديل في الموارد البشرية مطلوبة. الإجازة: المسؤول المختار أولًا ثم الموارد. b14-e2e 20/20، b14-journey 19/19.
 - 2026-11-09 Fix: «إعداد المستخدمين والصلاحيات» blank screen (UsersBySection read undefined after perm_section_people hit the statement timeout). Cause: perm_catalog layers re-evaluated their parent per reference (exponential, ~3.5s per call); patched with `offset 0` (now ~0.1s, same 49 sections/9 areas). Page now loads section counts per section (perm_section_people(_org,_sections[]), owner-only, ≤12 keys, 3 in parallel) and the user list never waits on them. Browser: demo owner, 49/49 requests 200, counts in 6.4s, no page errors.
 - 2026-11-09 ZKTeco ADMS link: bridge (bridge/adms-bridge.mjs) + _hr_att_ingest2, serial binding, PIN mapping, unmatched review, device status (last contact / device contact / last record), key rotation. scripts/adms-e2e.ts 21/21 (real bridge process + simulated device pushes); hr-att-e2e 52/52. Physical device not tested yet.
 - 2026-11-09 Maqsam calls in support (B17): calls/follow-ups/reports/settings tabs; keys bound to مجموعة المالكي only (DB mq_link + server constant); real read-only sync pulled 1196 calls (30 days), 5 agents, 1 service number — none mapped yet. maqsam-e2e 39/39, maqsam-journey 10/10 (owner desktop + viewer 390px), support-platform-e2e 10/10. Dialer probe: iframe opens Maqsam sign-in page; employee sign-in inside the frame and microphone inside the frame not tested; voice item open until a real inbound + outbound call from inside Rikaz.
@@ -1030,7 +1030,7 @@ Added a dedicated owner-portal card and sidebar subsection links with persisted 
 
 Added «أخرى» to the shared creation/filter/detail/export kind catalog. New test-only migration `20261115110158_9ae245e2-25c2-4c4e-a467-2e977e239516.sql` extends the existing guard without changing prior migrations, records, permissions or downstream actions. Isolated PostgreSQL tests cover free-text preservation, school scope, admissions visibility, unrelated-child rejection and invalid details/types alongside the original request regression suite. Actual authenticated UI acceptance remains unavailable for the external Supabase session. The React hook already imports React and was not changed; no observed TS2686 failure. The migration introduced no linter findings; 1167 findings predate it. No production/VPS changes, accounts, messages or publishing.
 
-- 15 Nov 2026 — إصلاح «التعاون» لمالك المجموعة: `_co_ok` كان يشترط تطابق فرع السياق مع عضوية المالك (الفرع فارغ في العضوية)، فرُفض المالك عند فتح أي فرع. ترحيلة جديدة تسمح ��عضوية المالك على مستوى المجموعة بأي فرع نشط من المؤسسة نفسها فقط؛ تحقق: محاكاة الشرط على سياق المالك الفعلي في قاعدة الاختبار = مسموح. لم يُختبر من الواجهة بجلسة فعلية.
+- 15 Nov 2026 — إصلاح «التعاون» لمالك المجموعة: `_co_ok` كان يشترط تطابق فرع السياق مع عضوية المالك (الفرع فارغ في العضوية)، فرُفض المالك عند فتح أي فرع. ترحيلة جديدة تسمح لعضوية المالك على مستوى المجموعة بأي فرع نشط من المؤسسة نفسها فقط؛ تحقق: محاكاة الشرط على سياق المالك الفعلي في قاعدة الاختبار = مسموح. لم يُختبر من الواجهة بجلسة فعلية.
 
 ## 15 Nov 2026 — Grade presets: single stage field
 - Removed the duplicate «مرحلة الصف الجاهز» selector; ready grades are one list grouped by stage and fill the form's own stage field. Test: academic-preset-picker (2 passed).
@@ -1098,7 +1098,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - 2026-11-16 رعاية الموهوبين م3 (البرامج والمشاركات): scripts/gifted-e2e.ts 74/74، gifted-model 16/16. الواجهة غير مجرَّبة بالمتصفح.
 - 2026-11-16 رعاية الموهوبين م4 (الأعمال والإنجازات والشواهد): scripts/gifted-e2e.ts 96/96، gifted-model 17/17. الواجهة والكاميرا غير مجرَّبتين.
 - 2026-11-16 رعاية الموهوبين المرحلة 5: عرض الطالب/ولي الأمر (gt_family)، مشاركات الأسرة بمراجعة المنسق، لوحة عمل بمؤشرات جديدة، تقارير بتعريفات وتصدير PDF/Excel/طباعة مسجّل. أدلة: gifted-e2e 125/125، gifted-model 26/26، gifted-family-journey 40/40 (سطح مكتب + جوال).
-- 2026-11-16 الإشراف التربوي المرحلة 2 (الأساس المشترك): ترحيلتان جديدتان (sv_assignments، sv_delegations، sv_forms، sv_records، sv_record_versions، sv_events + 17 تعريفًا منشورًا ��1). scripts/supervision-e2e.ts 80/80، src/test/supervision-model.test.ts 11/11، scripts/supervision-journey.py 21/21 (مشرف، معلم على الجوال 390px، مدير، مالك، مدير فرع آخر). المرفقات غير ضمن هذه المرحلة. VPS لم يُلمس.
+- 2026-11-16 الإشراف التربوي المرحلة 2 (الأساس المشترك): ترحيلتان جديدتان (sv_assignments، sv_delegations، sv_forms، sv_records، sv_record_versions، sv_events + 17 تعريفًا منشورًا إ1). scripts/supervision-e2e.ts 80/80، src/test/supervision-model.test.ts 11/11، scripts/supervision-journey.py 21/21 (مشرف، معلم على الجوال 390px، مدير، مالك، مدير فرع آخر). المرفقات غير ضمن هذه المرحلة. VPS لم يُلمس.
 
 ## Supervision stage 2 closure (2026-11-16)
 - Final commit with all stage-2 files: f662b373 (migrations 20261116204251, 20261116204412 landed in 55e40a19, included). Branch main = origin/main (Lovable storage remote).
@@ -1374,7 +1374,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - أهم فجوة: السيناريو المالي لكل طالب غير ممكن اليوم (fin.due.overdue مجمّع لكل مدرسة أسبوعيًا). القرارات السبعة بانتظار اعتماد المستخدم قبل المرحلة B.
 
 ## 2026-11-26 — مركز الأتمتة: المرحلة B (مصادر البيانات والاستعلامات العامة، اختبار فقط)
-- الحالة: منفّذ ومختَبَر — au_sources (74 موردًا مصنّفًا + 6 مصادر ds.* مختبرة)، _au_ds/_au_srcp، au_query، au_lookup، إعدادات المصدر، دفعات بالمؤشر، إعادة قراءة حيّة، not_in، _sf_balances (توأم جماعي لـ _sf_balance الذي بقي كما هو). لا قواعد ��فعّلة ولا إرسال ولا Cron جديد ولا إنتاج.
+- الحالة: منفّذ ومختَبَر — au_sources (74 موردًا مصنّفًا + 6 مصادر ds.* مختبرة)، _au_ds/_au_srcp، au_query، au_lookup، إعدادات المصدر، دفعات بالمؤشر، إعادة قراءة حيّة، not_in، _sf_balances (توأم جماعي لـ _sf_balance الذي بقي كما هو). لا قواعد مفعّلة ولا إرسال ولا Cron جديد ولا إنتاج.
 - الأدلة: automation-platform-b-e2e 67/67؛ automation 30/30، registry 40/40، phase4 105/105، phase4b 67/67، phase5 50/50، phase6 82/82، admin 51/51؛ student-finance 32/32، sf-carry 19/19، sf-years 14/14، sf-notify 14/14، sf-security 25/25، sf-transfer 11/11. حمل: 5000 طالب رسوم ≥2000 = 1.0s، غياب 100 ألف يوم = 2.7s. التقرير: docs/automation-platform-phase-b.md.
 
 ## 2026-11-26 — مركز الأتمتة: استكمال المرحلة B (33 مصدرًا من دليل التكاملات، اختبار فقط)
@@ -1441,7 +1441,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 ## 2026-11-28 — تنظيف قاعدة الاختبار rikaz2027 (موافقة مدير النظام)
 - نسخة احتياطية قبل الحذف: بيانات public 474 جدولًا/66,307 صفًا، استعادة معزولة كاملة مع 834 علاقة (VERIFIED)؛ 893 حساب دخول عبر واجهة إدارة Auth (بلا كلمات مرور)؛ 354 ملفًا من 4 حاويات، md5 مطابق 354/354 (scripts/backup-auth-storage.ts). الأرشيف خاص في ملفات المشروع.
 - الحذف: 149 مجموعة معتمدة بمعرّفاتها في 5 ترحيلات، كل منها معاملة واحدة: إيقاف 42 حماية حذف داخل المعاملة فقط مع إعادة تفعيلها والتحقق قبل الالتزام، تتبع العلاقات من المجموعة إلى السجلات التابعة، رفض أي سجل مرتبط بمجموعة محمية، بصمة قبل/بعد لكل جداول المحميتين، وثبات عدد حسابات الدخول.
-- بعد الحذف: مؤسستان و6 مدارس؛ 0 حمايات معطلة و42 مفعّلة؛ دالة حماية إصدارات الأتمتة بنصها الأصلي؛ مقار��ة سطرية 11,883 صفًا محميًا بلا فروق (scripts/verify-protected-backup.ts).
+- بعد الحذف: مؤسستان و6 مدارس؛ 0 حمايات معطلة و42 مفعّلة؛ دالة حماية إصدارات الأتمتة بنصها الأصلي؛ مقارنة سطرية 11,883 صفًا محميًا بلا فروق (scripts/verify-protected-backup.ts).
 - لم تُحذف حسابات دخول ولا ملفات مرفوعة (الملفات غير المرتبطة تتولاها run_file_cleanup). لا إنتاج ولا نشر ولا رسائل.
 
 ## 2026-11-29 — Automation rule-version purge exception (test DB only)

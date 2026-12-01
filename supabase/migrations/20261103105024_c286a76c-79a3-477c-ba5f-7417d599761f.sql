@@ -544,7 +544,7 @@ begin
   if not section_enabled(a.org_id, 'finance') or not _pc_ok(a.org_id, me, 'approve', a.school_id, null, null) then raise exception 'الترحيل يحتاج معتمدًا مخوّلًا' using errcode='42501'; end if;
   if me in (a.holder_id, a.created_by, t.created_by) then raise exception 'لا تعتمد ترحيل عهدتك أو طلبك'; end if;
   if t.holder_id <> a.holder_id then raise exception 'الترحيل لعهدة جديدة للمستلم نفسه؛ للنقل لشخص آخر استخدم طلب النقل'; end if;
-  if a.status not in ('disbursed','settling') then raise exception 'العهدة المرحَّل منها ليست مفتوحة'; end if;
+  if a.status not in ('disbursed','settling') then raise exception 'العهدة المرحَّل م��ها ليست مفتوحة'; end if;
   if t.status not in ('approved','disbursed') then raise exception 'العهدة المرحَّل إليها يجب أن تكون معتمدة أو مفتوحة'; end if;
   if _amount is null or _amount <= 0 or _amount <> round(_amount,2) then raise exception 'المبلغ غير صالح'; end if;
   select * into b from _pc_bal(a.id);

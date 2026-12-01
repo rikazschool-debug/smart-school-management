@@ -11,7 +11,7 @@ export const Route = createFileRoute("/pricing")({
       { title: "باقات ركاز — اختر ما يناسب مدرستك أو مجموعتك" },
       { name: "description", content: "قارن باقات ركاز: الأساسية للمدرسة الواحدة، المتقدمة للتشغيل الكامل، والمؤسسية للمجموعات متعددة الفروع." },
       { property: "og:title", content: "باقات ركاز" },
-      { property: "og:description", content: "باقات تناسب المدرسة ال��احدة والمجموعات متعددة الفروع." },
+      { property: "og:description", content: "باقات تناسب المدرسة الواحدة والمجموعات متعددة الفروع." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

@@ -25,7 +25,7 @@ test('authoritative registry, privacy and immutable history',async t=>{
  await t.test('stable identities, global serial uniqueness, administrative sites and local boats lock',()=>{
   const f=fixture(),s=f.store;const boat=s.saveSite({org_id:f.org.id,name:'مكتب البواخر',mode:'rikaz',active:true});assert.equal(boat.mode,'local');assert.equal(boat.local_lock,1);
   const updated=s.saveSite({...boat,name:'Renamed',mode:'rikaz',active:true});assert.equal(updated.mode,'local');assert.equal(updated.id,boat.id);
-  const office=s.saveSite({org_id:f.org.id,name:'مكتب الإدارة المالية',mode:'rikaz',active:true});assert.equal(office.timezone,'Asia/Riyadh');assert.equal(office.delivery_from,null);
+  const office=s.saveSite({org_id:f.org.id,name:'مكتب الإدا��ة المالية',mode:'rikaz',active:true});assert.equal(office.timezone,'Asia/Riyadh');assert.equal(office.delivery_from,null);
   assert.throws(()=>s.saveDevice({...f.device,id:undefined,org_id:f.other.id,site_id:f.site.id}),/organization_scope_mismatch/);
   assert.throws(()=>s.saveDevice({...f.device,id:undefined}),/serial_already_registered/);
   const changed=s.saveDevice({...f.device,name:'Renamed device',active:false});assert.equal(changed.id,f.device.id);assert.equal(changed.last_seen,null);s.close();

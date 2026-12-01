@@ -33,7 +33,7 @@ try {
   const g = (u: any, a: string) => owner.c.rpc("perm_override_set", { _org: org, _user: u.id, _section: "hr_performance", _action: a, _effect: "grant", _scope: "branch", _reason: "تجربة" });
   await g(hr, "view"); await g(hr, "assign"); await g(evu, "evaluate"); await g(emp2, "evaluate"); await g(rev, "view"); await g(rev, "review"); await g(pub, "view"); await g(pub, "publish"); await g(viewer, "view");
   const mk = async (u: any, n: string) => { const id = (await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: n, school_id: A, user_id: u.id, job_title: "معلمة", hire_date: "2024-09-01" } })).data as string; await owner.c.rpc("hr_self_access_set", { _emp: id, _active: true }); return id; };
-  const E = await mk(emp, "الم��ظفة المقيَّمة"), E2 = await mk(emp2, "موظفة ثانية");
+  const E = await mk(emp, "الموظفة المقيَّمة"), E2 = await mk(emp2, "موظفة ثانية");
   // link E to a teacher record with an approved class visit (authorized source)
   const T = (await admin.from("teachers").insert({ school_id: A, full_name: "الموظفة المقيَّمة", user_id: emp.id }).select("id").single()).data!.id;
   await admin.from("hr_assignments").update({ teacher_id: T }).eq("employee_id", E);

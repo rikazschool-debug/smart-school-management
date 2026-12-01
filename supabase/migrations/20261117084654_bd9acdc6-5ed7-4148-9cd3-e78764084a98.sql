@@ -3,7 +3,7 @@ CREATE OR REPLACE FUNCTION private.sv5_compare(_a uuid, _b uuid)
 AS $function$
 declare a sv5_measures; b sv5_measures; why text[]:='{}'; warn text[]:='{}'; sa jsonb; sb jsonb; std text[]:=array['nafes','qudrat','tahsili']; ma numeric; mb numeric; pa int; pb int; paired int; pdiff numeric; begin
  a:=private._sv5_get(_a,false); b:=private._sv5_get(_b,false);
- if a.id=b.id then raise exception 'اختر مقياسين مختلفين'; end if;
+ if a.id=b.id then raise exception 'اخ��ر مقياسين مختلفين'; end if;
  if a.subject_id<>b.subject_id then why:=array_append(why,'المادة مختلفة'::text); end if;
  if a.scale_max<>b.scale_max then why:=array_append(why,format('سلم الدرجات مختلف (%s مقابل %s)',a.scale_max,b.scale_max)); end if;
  if (a.kind=any(std) or b.kind=any(std)) and a.kind<>b.kind then why:=array_append(why,'نوع القياس مختلف (اختبار وطني/معياري مقابل اختبار آخر)'::text); end if;

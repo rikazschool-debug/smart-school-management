@@ -5,7 +5,7 @@ Nothing below was deleted. Only the three «مؤسسة الصلاحيات» orgs
 ## Classification
 - **Group A — 2 schools (2026-10-31 18:32, «مجموعة اختبار»):** the `@rikaz.test` owner accounts still exist, 5 memberships each, 5 people, no messages or files. Pattern matches `scripts/rls-e2e.ts` runs that were interrupted before cleanup. Provenance: highly likely test data, but live test accounts are attached, so it is not proven.
 - **Group B — 21 schools (2026-11-01 04:02–05:41, «مجموعة اختبار / مدرسة أ» and «مؤسسة تواصل / مدرسة ت»):** the creator account is gone, 0 memberships, 0 students/teachers, 0 messages, 0 files. Only the academic structure and 2–3 automatic class groups are left. Cause: `rls-e2e`/`comm-e2e` deleted users and memberships, but deleting the school failed (automatic class groups → sections → years still referenced it). **Fixed:** every test now ends with `TestRun.purgeOrg()`. It only removes orgs whose schools were all registered by that run, and it repeats passes. Re-runs after the fix leave nothing behind.
-- The real demo org «مجموعة رك��ز التجريبية» is not part of this list and must be kept.
+- The real demo org «مجموعة ركاز التجريبية» is not part of this list and must be kept.
 
 ## Proposed cleanup (needs owner approval; not run)
 1. Group B: delete org by org (ids below) only when all of these hold: creator account missing, 0 memberships, 0 messages, 0 files, 0 students/teachers. Effect: removes the empty academic structure and automatic class groups of these schools only.

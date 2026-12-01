@@ -44,7 +44,7 @@ declare r text[]:='{}'; begin
  if a.target_kind='sections' and cardinality(a.section_ids)=0 then r:=array_append(r,'الفصول المستهدفة'::text); end if;
  if a.target_kind='students' and cardinality(a.student_ids)=0 then r:=array_append(r,'الطلاب المستهدفون'::text); end if;
  if length(trim(coalesce(a.goals,'')))<5 then r:=array_append(r,'الأهداف'::text); end if;
- if jsonb_array_length(a.indicators)=0 or exists(select 1 from jsonb_array_elements(a.indicators) i where coalesce(trim(i->>'label'),'')='' or coalesce(trim(i->>'baseline'),'')='' or coalesce(trim(i->>'target'),'')='') then r:=array_append(r,'المؤشرات مع خط الأس��س والمستهدف'::text); end if;
+ if jsonb_array_length(a.indicators)=0 or exists(select 1 from jsonb_array_elements(a.indicators) i where coalesce(trim(i->>'label'),'')='' or coalesce(trim(i->>'baseline'),'')='' or coalesce(trim(i->>'target'),'')='') then r:=array_append(r,'المؤشرات مع خط الأساس والمستهدف'::text); end if;
  if a.due_on is null then r:=array_append(r,'الموعد'::text); end if;
  if a.owner_id is null then r:=array_append(r,'المسؤول'::text); end if;
  return r; end $$;
@@ -101,7 +101,7 @@ declare m sv5_measures; begin m:=private._sv5_get(_measure,true);
 create or replace function private.sv5_act_save(_id uuid, _rev int, _p jsonb) returns uuid language plpgsql security definer set search_path=public as $$
 declare a sv5_actions; m sv5_measures; secs uuid[]; studs uuid[]; tk text:=coalesce(nullif(_p->>'target_kind',''),'measure'); own uuid:=nullif(_p->>'owner_id','')::uuid; ind jsonb:=coalesce(_p->'indicators','[]'); snap jsonb; nid uuid; before jsonb; begin
  if _id is null then m:=private._sv5_get((_p->>'measure_id')::uuid,true);
- else a:=private._sv5_act_get(_id); if a.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء وما كتبته باقٍ أمامك'; end if;
+ else a:=private._sv5_act_get(_id); if a.rev is distinct from _rev then raise exception 'تغيّرت ال��سخة؛ لم يُحفظ شيء وما كتبته باقٍ أمامك'; end if;
   if a.status not in ('draft','needs_info') or a.created_by<>auth.uid() then raise exception 'يُعدّل الإجراء كاتبه قبل الاعتماد فقط'; end if;
   select * into m from sv5_measures where id=a.measure_id; end if;
  if not private._sv5_scope(m.school_id,m.subject_id,m.course_id,m.teacher_id) then raise exception 'لا تملك نطاقًا ساريًا لهذا المقياس'; end if;

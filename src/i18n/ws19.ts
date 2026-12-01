@@ -909,7 +909,7 @@ export const ar19: Dict = {
   "ws19.lo_actions.7": "إجراء تحسين",
   "ws19.lo_actions.70": "{school} · {subject} · {title} ({p}، {measured_on})",
   "ws19.lo_actions.72": "لم يُحدد",
-  "ws19.lo_actions.73": "فتح الإج��اء",
+  "ws19.lo_actions.73": "فتح الإجراء",
   "ws19.lo_actions.74": "إجراء تحسين: {title}",
   "ws19.lo_actions.75": "المقياس: {title} — {p} — {measured_on}",
   "ws19.lo_actions.76": "المادة: {subject} · الصف: {grade}",
