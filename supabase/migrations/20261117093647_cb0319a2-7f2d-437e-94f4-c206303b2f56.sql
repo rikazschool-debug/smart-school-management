@@ -105,7 +105,7 @@ declare r sv5_resources; m text[]; begin r:=private._sv5_res_get(_id); if r.rev 
 
 create or replace function private.sv5_res_review(_id uuid, _rev int, _decision text, _note text) returns void language plpgsql security definer set search_path=public as $$
 declare r sv5_resources; begin r:=private._sv5_res_get(_id); if r.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ حدّث الصفحة'; end if;
- if r.status<>'review' then raise exception 'المورد ليس بانتظار المراجعة'; end if;
+ if r.status<>'review' then raise exception 'المورد ليس بان��ظار المراجعة'; end if;
  if not private._sv5_res_lead(r) then raise exception 'ينشر المورد المالك أو مدير الفرع لموارد فرعه'; end if;
  if auth.uid() in (r.created_by,r.updated_by) then raise exception 'لا ينشر أحد موردًا كتبه أو عدّله'; end if;
  if _decision='return' then if length(trim(coalesce(_note,'')))<5 then raise exception 'اكتب سبب الإعادة'; end if;

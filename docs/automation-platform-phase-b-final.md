@@ -81,7 +81,7 @@
 | 5 | `api:admin_meetings` الاجتماعات المدرسية | إدارة المدرسة / الاجتماعا�� | مربوط ومختَبَر | ds.api.admin_meetings | meetings:organize | 10 | purpose، agenda، link |  |
 | 6 | `api:admin_requests` الطلبات الإدارية | إدارة المدرسة / الطلبات والنماذج | مربوط ومختَبَر (بيانات اصطناعية) | ds.api.admin_requests | admin_requests | 14 | submitted_by | مربوط؛ لا توجد سجلات في قاعدة الاختبار للتحقق منه ببيانات |
 | 7 | `api:admin_tasks` المهام الإدارية | إدارة المدرسة / المهام | مغطى | ds.admin_tasks | — | — | — | مرتبط عبر «التكليفات الإدارية» |
-| 8 | `api:admissions` طل��ات التسجيل | الطلاب والقبول / القبول والتسجيل | مربوط ومختَبَر | ds.api.admissions | admissions | 16 | guardian_phone، email، notes |  |
+| 8 | `api:admissions` طلبات التسجيل | الطلاب والقبول / القبول والتسجيل | مربوط ومختَبَر | ds.api.admissions | admissions | 16 | guardian_phone، email، notes |  |
 | 9 | `api:attendance` الحضور والغياب | شؤون الطلاب / الحضور والمواظبة | مغطى | ds.student_absence | — | — | — | مرتبط عبر «غياب الطلاب» |
 | 10 | `api:authorized_pickups` المفوضون بالاستلام | شؤون الطلاب / البوابة والاستئذان | مستبعد | — | — | — | — | بيانات المفوضين بالاستلام حساسة أمنيًا |
 | 11 | `api:building_maintenance` طلبات صيانة المباني | إدارة صيانة المباني / طلبات الصيانة | مغطى | ds.maintenance | — | — | — | مرتبط عبر «صيانة المباني والمركبات» |
@@ -142,7 +142,7 @@
 | 66 | `api:stages` المراحل | الشؤون التعليمية / الإعداد الأكاديمي | مغطى | au_lookup (قائمة اختيار) | — | — | — | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | 67 | `api:students` بيانات الطلاب | الطلاب والقبول / الطلاب وأولياء الأمور | مربوط ومختَبَر | ds.api.students | people | 11 | birth_date، national_id، email، csmart_no |  |
 | 68 | `api:subjects` المواد الدراسية | الشؤون التعليمية / الأقسام والمواد | مغطى | au_lookup (قائمة اختيار) | — | — | — | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
-| 69 | `api:substitutions` حصص الانتظار | الشؤون الت��ليمية / الجدول المدرسي | مربوط ومختَبَر | ds.api.substitutions | school_schedule | 9 | — |  |
+| 69 | `api:substitutions` حصص الانتظار | الشؤون التعليمية / الجدول المدرسي | مربوط ومختَبَر | ds.api.substitutions | school_schedule | 9 | — |  |
 | 70 | `api:support_tickets` تذاكر الدعم | الدعم الفني والمساعدة / التذاكر | مربوط ومختَبَر | ds.api.support_tickets | support | 20 | body |  |
 | 71 | `api:teacher_assignments` إسناد المعلمين | الشؤون التعليمية / المقررات والإسناد | مربوط ومختَبَر | ds.api.teacher_assignments | course_assignments | 11 | — |  |
 | 72 | `api:terms` الفصول الدراسية | الشؤون التعليمية / الإعداد الأكاديمي | مغطى | au_lookup (قائمة اختيار) | — | — | — | قائمة اختيار (مرجع) تُستخدم داخل الشروط |

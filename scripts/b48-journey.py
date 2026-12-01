@@ -124,7 +124,7 @@ async def main():
         du = h1.locator(f"button[title='مناوبة الفسحة']").first
         check("C3 duty appears on the phone calendar", await du.count() > 0)
         await du.scroll_into_view_if_needed(); await du.click(); await h1.wait_for_timeout(2000)
-        dt2 = await h1.get_by_label("تفاصي�� الحدث").inner_text()
+        dt2 = await h1.get_by_label("تفاصيل الحدث").inner_text()
         await h1.get_by_label("تفاصيل الحدث").scroll_into_view_if_needed(); await h1.screenshot(path=SH + "c3_duty_details.png")
         check("C4 duty details open (type and time)", "مناوبة" in dt2 and "الوقت" in dt2, dt2)
         await t2.goto(B + "/app/admin/calendar"); await t2.wait_for_timeout(4500)

@@ -178,7 +178,7 @@ BEGIN
  RETURN (SELECT coalesce(jsonb_agg(x),'[]') FROM (SELECT s.id,s.full_name name FROM students s WHERE s.school_id=_school AND s.status='active' AND (is_org_owner(school_org(_school)) OR has_school_role(_school,ARRAY['counselor']::app_role[]) OR (_kind IN ('case','talent') AND perm_allows(_school,_edu_section(_kind),'manage')) OR (_kind='referral' AND is_teacher_of_student(s.id)) OR (_kind='student_plan' AND is_teacher_of_student(s.id))) AND s.full_name ILIKE '%'||coalesce(_q,'')||'%' ORDER BY s.full_name LIMIT 50) x);
 END $$;
 CREATE FUNCTION public.edu_courses(_student uuid) RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public AS $$
- SELECT coalesce(jsonb_agg(jsonb_build_object('id',c.id,'name',s.name||' — '||sec.name) ORDER BY s.name),'[]') FROM courses c JOIN subjects s ON s.id=c.subject_id JOIN sections sec ON sec.id=c.section_id
+ SELECT coalesce(jsonb_agg(jsonb_build_object('id',c.id,'name',s.name||' �� '||sec.name) ORDER BY s.name),'[]') FROM courses c JOIN subjects s ON s.id=c.subject_id JOIN sections sec ON sec.id=c.section_id
  WHERE _edu_ok(c.school_id,'student_plan','record') AND is_course_teacher(c.id) AND EXISTS(SELECT 1 FROM enrollments e WHERE e.student_id=_student AND e.section_id=c.section_id AND e.year_id=c.year_id AND e.status='active')
 $$;
 CREATE FUNCTION public.edu_staff_presence(_school uuid) RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=public AS $$

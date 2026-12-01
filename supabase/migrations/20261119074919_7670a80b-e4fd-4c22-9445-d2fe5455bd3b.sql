@@ -10,7 +10,7 @@ declare
   out jsonb := '[]'::jsonb;
 begin
   if auth.uid() is null or _school is null or not (can_manage_school(_school) or _hr_at_school_ok(_school, 'view')) then
-    raise exception 'غير مصرح';
+    raise exception 'غير مصر��';
   end if;
   if d > _hr_today() then raise exception 'التاريخ غير صالح'; end if;
   for e in

@@ -2,7 +2,7 @@
 do $$ declare d text; begin
   d := pg_get_functiondef('public.perm_catalog()'::regprocedure);
   d := replace(d, $q$jsonb_build_object('key','hr_leave',$q$, $q$jsonb_build_object('key','hr_attendance','label','الحضور والانصراف','parent','hr','actions',jsonb_build_array('view','record','correct','settings','close','export'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض حضور الموظفين','record','تسجيل بصمة يدوية واستيراد','correct','اع��ماد طلبات التصحيح والأعذار','settings','إعداد الورديات والعطلات والأجهزة','close','إغلاق يوم الحضور وإعادة فتحه','export','تصدير التقارير'),'sensitive',true),
+        'labels',jsonb_build_object('view','عرض حضور الموظفين','record','تسجيل بصمة يدوية واستيراد','correct','اعتماد طلبات التصحيح والأعذار','settings','إعداد الورديات والعطلات والأجهزة','close','إغلاق يوم الحضور وإعادة فتحه','export','تصدير التقارير'),'sensitive',true),
       jsonb_build_object('key','hr_leave',$q$);
   if d not like '%hr_attendance%' then raise exception 'catalog patch failed'; end if;
   execute d;
@@ -312,7 +312,7 @@ begin
   if a.end_date is not null and _end > a.end_date then raise exception 'لا يمكن تمديد تعيين منتهٍ؛ أضف تعيينًا جديدًا'; end if;
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'السبب مطلوب'; end if;
   if _end < a.start_date then
-    if exists(select 1 from hr_att_days d where d.employee_id=a.employee_id and d.date >= a.start_date and _hr_at_closed(d.school_id,d.date)) then raise exception 'يوجد يوم مغلق ضمن التعيين'; end if;
+    if exists(select 1 from hr_att_days d where d.employee_id=a.employee_id and d.date >= a.start_date and _hr_at_closed(d.school_id,d.date)) then raise exception 'يوجد يوم ��غلق ضمن التعيين'; end if;
     delete from hr_shift_assign where id=_id;
   else
     if exists(select 1 from hr_att_days d where d.employee_id=a.employee_id and d.date > _end and d.date <= coalesce(a.end_date,_hr_today()) and _hr_at_closed(d.school_id,d.date)) then raise exception 'يوجد يوم مغلق بعد تاريخ النهاية'; end if;

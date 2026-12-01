@@ -4,7 +4,7 @@ import type { Dict } from "./core";
 export const ar: Dict = {
   "common.appName": "ركاز",
   "common.retry": "إعادة المحاولة",
-  "common.home": "الرئيسية",
+  "common.home": "��لرئيسية",
   "common.loading": "جارٍ…",
 
   "prefs.theme": "المظهر",

@@ -312,7 +312,7 @@ begin
         k := 'open-adv:' || e.id;
         if k = any(seen) then errs := errs || 'الموظف مكرر في الملف'; end if;
         if exists(select 1 from hr_advances a where a.employee_id=e.id and a.payment_ref like 'opening:%') then st := 'dup'; end if;
-        if exists(select 1 from hr_open_batches b, jsonb_array_elements(b.rows) r where b.org_id=_org and b.kind='advance' and b.status='draft' and r->>'key'=k and _stage='prepare') then errs := errs || 'الصف موجود في دفعة أخرى بانتظار الاعتماد'; end if;
+        if exists(select 1 from hr_open_batches b, jsonb_array_elements(b.rows) r where b.org_id=_org and b.kind='advance' and b.status='draft' and r->>'key'=k and _stage='prepare') then errs := errs || 'الصف موجود في دفعة أ��رى بانتظار الاعتماد'; end if;
       end if;
     end if;
     if k is not null then seen := seen || k; end if;
@@ -456,7 +456,7 @@ begin
         cross join lateral (select coalesce(-sum(m.amount) filter (where m.kind='installment'),0) + case when a.payment_ref like 'opening:%' then a.amount - coalesce(sum(m.amount) filter (where m.kind='opening'),0) else 0 end paid,
                                    coalesce(sum(m.amount),0) left_ from hr_advance_moves m where m.advance_id=a.id) x
       where a.org_id=_org and _hr_mn_ok(e.id,'view') and (sch is null or _hr_emp_school(e.id)=sch) and (st is null or a.status=st);
-    note := 'ال��سد�� = الأقساط المستقطعة (وللأرصدة الافتتاحية: ما سُدد قبل الترحيل). المتبقي = مجموع حركات السلفة؛ السلفة غير المصروفة متبقيها صفر.';
+    note := 'المسدد = الأقساط المستقطعة (وللأرصدة الافتتاحية: ما سُدد قبل الترحيل). المتبقي = مجموع حركات السلفة؛ السلفة غير المصروفة متبقيها صفر.';
   else raise exception 'تقرير غير متاح';
   end case;
   return jsonb_build_object('columns',cols,'rows',rows,'count',jsonb_array_length(rows),'totals',tot,'note',note);

@@ -71,7 +71,7 @@ do $$
 declare c uuid; r record; s text;
 begin
   for r in select * from (values
-    ('school',1,'مبانٍ',false,array['جدران وأسقف','أبواب ونوافذ','دهانات','أرضيات']),
+    ('school',1,'مبانٍ',false,array['جدران وأسقف','أ��واب ونوافذ','دهانات','أرضيات']),
     ('school',2,'سباكة ودورات مياه',false,array['تسريب','انسداد','خلاطات وأدوات صحية','خزانات ومضخات']),
     ('school',3,'كهرباء',false,array['إنارة','أفياش ومفاتيح','لوحات وقواطع','انقطاع']),
     ('school',4,'تكييف',false,array['لا يبرد','تسريب ماء','صوت أو اهتزاز','صيانة دورية']),
@@ -271,7 +271,7 @@ begin
     select * into sub from mt_categories where id=(_data->>'subcategory_id')::uuid and parent_id=cat.id and active;
     if sub.id is null then raise exception 'التصنيف الفرعي لا يتبع التصنيف الرئيسي'; end if;
   end if;
-  if cat.is_other and length(trim(coalesce(_data->>'other_text',''))) < 3 then raise exception 'صف نوع العطل عند اختيار «أخرى»'; end if;
+  if cat.is_other and length(trim(coalesce(_data->>'other_text',''))) < 3 then raise exception 'صف نوع العطل ��ند اختيار «أخرى»'; end if;
   if _kind='bus' then
     select * into b from mt_buses where id=nullif(_data->>'bus_id','')::uuid and school_id=_school and active for update;
     if b.id is null then raise exception 'اختر باصًا من باصات الفرع'; end if;

@@ -42,7 +42,7 @@ export function LetterStatus({ s }: { s: string }) {
 }
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
-/** Opens the frozen letter text in a print window (browser «حفظ كملف PDF» gives a multi-page Arabic PDF). Text is escaped — never HTML. */
+/** Opens the frozen letter text in a print window (browser «��فظ كملف PDF» gives a multi-page Arabic PDF). Text is escaped — never HTML. */
 export function printLetter(l: LetterRow) {
   if (!l.body) return;
   const w = window.open("", "_blank"); if (!w) { toast.error(t("hr.lt.allowPopups")); return; }

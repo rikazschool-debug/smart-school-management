@@ -22,7 +22,7 @@ const SPEC: Record<ImportKind, { title: string; cols: Col[]; sample: string[] }>
       { h: "تاريخ الميلاد", key: "birth_date", hint: "YYYY-MM-DD" },
       { h: "الجنس", key: "gender", hint: "ذكر / أنثى" },
       { h: "البريد", key: "email", hint: "اختياري" },
-      { h: "الشعبة", key: "section", hint: "اسم الصف/اسم الشعبة مثل الأول/أ (اختياري)" },
+      { h: "الشعبة", key: "section", hint: "اس�� الصف/اسم الشعبة مثل الأول/أ (اختياري)" },
     ],
     sample: ["محمد أحمد العتيبي", "1100000001", "2012-05-14", "ذكر", "", "الأول/أ"],
   },
@@ -84,7 +84,7 @@ export function validateRows(kind: ImportKind, raw: Row[], existing: { ids: Set<
     const d: Row = {};
     for (const c of SPEC[kind].cols) d[c.key] = String(r[c.h] ?? "").trim();
     const e: string[] = [];
-    if (!d["full_name"]) e.push("ا��اس�� مطلوب");
+    if (!d["full_name"]) e.push("الاسم مطلوب");
     const email = (d["email"] as string).toLowerCase();
     if (email && !isEmail(email)) e.push("بريد غير صالح");
     if (email && (seenEmail.has(email) || existing.emails.has(email))) e.push("البريد مكرر");

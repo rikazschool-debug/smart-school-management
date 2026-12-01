@@ -41,7 +41,7 @@
 | rikaz-file-cleanup | `7 * * * *` | `run_file_cleanup()` | 38 / 138 ms |
 | rikaz-cleanup-monitor | `37 * * * *` | `check_cleanup_health()` | 18 / 51 ms |
 | rikaz-pc-alerts | `20 * * * *` | `pc_alerts_tick()` (المشتريات) | 84 / 186 ms |
-| rikaz-sanad-alerts | `30 4 * * *` (07:30 الرياض) | `sanad_alerts_tick()` (غياب 3 أيام متتالي��…) | 39 ms |
+| rikaz-sanad-alerts | `30 4 * * *` (07:30 الرياض) | `sanad_alerts_tick()` (غياب 3 أيام متتالية…) | 39 ms |
 | rikaz-mt-alerts | `0 5 * * *` | `mt_alerts_tick()` (الصيانة) | **1,052 / 1,201 ms** |
 | rikaz-ad-alerts | `10 5 * * *` | `ad_alerts_tick()` (القبول) | 21 ms |
 | rikaz-hr-contract-alerts | `15 5 * * *` | `hr_contract_alerts_tick()` | 50 ms |
@@ -209,7 +209,7 @@
 |---|---|
 | Event Bus | triggers على سجلات الأحداث القائمة (لا تعديل في RPCs الأقسام)؛ الفحص الأول `exists(select 1 from au_rules where active and event=…)` بفهرس جزئي، مثل `_api_emit` |
 | Transactional Outbox | الإدراج في `au_outbox` داخل نفس معاملة الحدث؛ إذا تراجعت المعاملة لا يوجد حدث |
-| Job Queue | `au_jobs` + `FOR UPDATE SKIP LOCKED` + دفعات (افتراضي 200) + حد زمني للتشغيل (≤ 3 ثوانٍ ثم يتوقف ويكمل في الدورة التالية) |
+| Job Queue | `au_jobs` + `FOR UPDATE SKIP LOCKED` + دفعات (افتراضي 200) + حد زمني للتشغيل (≤ 3 ثوانٍ ثم يت��قف ويكمل في الدورة التالية) |
 | الشروط المتفرعة | مُقيِّم plpgsql لشجرة JSON بمشغلات محدودة (=, ≠, >, <, in, between, is_empty, contains) على متغيرات من الدليل فقط — لا SQL ديناميكي من المستخدم إطلاقًا |
 | التنفيذ الفوري/المؤجل | `run_at = now()` أو `now() + delay`؛ «فوري» = الدورة التالية |
 | تسلسلي/متوازي | الخطوات مرتبة داخل الوظيفة؛ «متوازي» = وظائف مستقلة بنفس run |
@@ -340,7 +340,7 @@
 - قرار المستخدم بشأن زمن الاستجابة (15 دقيقة مقبولة أم مهمة كل 5 دقائق = 288 تشغيل/يوم).
 - لا اعتماد على وافق أو واتساب أو API الخارجية في المراحل 2–7.
 
-**المتطلبات التقني��**
+**المتطلبات التقنية**
 - pg_cron (متاح)، pgcrypto (متاح). لا pg_net للأتمتة الداخلية.
 - لا أسرار جديدة في المراحل 2–7.
 - migrations إضافية فقط على قاعدة الاختبار، ثم نسخة احتياطية موثقة وموافقة قبل الإنتاج.

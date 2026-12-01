@@ -63,7 +63,7 @@ BEGIN
   PERFORM private._gt_ev(_school,'plan',nid,'create');
  ELSE
   SELECT * INTO r FROM gt_plans WHERE id=_id FOR UPDATE;
-  IF NOT FOUND OR r.school_id<>_school THEN RAISE EXCEPTION 'غي�� مصرح' USING ERRCODE='42501'; END IF;
+  IF NOT FOUND OR r.school_id<>_school THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
   IF r.rev<>_rev THEN RAISE EXCEPTION 'عدّل شخص آخر هذه الخطة، حدّث الصفحة ثم أعد المحاولة'; END IF;
   IF r.status='closed' THEN RAISE EXCEPTION 'الخطة مغلقة'; END IF;
   IF r.status<>'draft' AND jsonb_array_length(coalesce(_p->'goals','[]'))<jsonb_array_length(r.goals) THEN RAISE EXCEPTION 'لا تُحذف أهداف خطة بدأ تنفيذها؛ عدّلها أو أضف أهدافًا'; END IF;

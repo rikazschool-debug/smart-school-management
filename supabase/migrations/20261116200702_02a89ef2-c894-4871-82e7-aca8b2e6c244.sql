@@ -21,7 +21,7 @@ CREATE OR REPLACE FUNCTION private._gt_family_role(_student uuid) RETURNS text L
 CREATE OR REPLACE FUNCTION public.gt_family(_student uuid) RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$
 DECLARE role text:=private._gt_family_role(_student); sch uuid; res jsonb;
 BEGIN
- IF role IS NULL THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
+ IF role IS NULL THEN RAISE EXCEPTION 'غير م��رح' USING ERRCODE='42501'; END IF;
  SELECT school_id INTO sch FROM students WHERE id=_student;
  res:=jsonb_build_object('viewer',role,
   'domains',(SELECT coalesce(jsonb_agg(DISTINCT d),'[]') FROM gt_nominations n, unnest(n.domains) d WHERE n.student_id=_student AND n.status='approved'),

@@ -10,7 +10,7 @@ function demoPassword(): string {
 export const DEMO_PASSWORD: string = demoPassword();
 
 export const DEMO_ACCOUNTS: { role: Role; email: string; name: string; label?: string; template?: string }[] = [
-  { role: "org_owner", email: "demo-owner@rikaz.demo", name: "مد��ر النظام" },
+  { role: "org_owner", email: "demo-owner@rikaz.demo", name: "مدير النظام" },
   { role: "principal", email: "demo-principal@rikaz.demo", name: "مدير المدرسة" },
   { role: "vice_principal", email: "demo-vice@rikaz.demo", name: "الوكيل" },
   { role: "dept_head", email: "demo-depthead@rikaz.demo", name: "رئيس قسم الرياضيات" },

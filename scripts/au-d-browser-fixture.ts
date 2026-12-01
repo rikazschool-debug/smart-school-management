@@ -48,7 +48,7 @@ const rule = await c.rpc("au_rule_save", { _org: org, _id: null, _name: "صيا�
 if (rule.error) throw rule.error;
 const days = Array.from({ length: 7 }, (_, i) => new Date(Date.now() + 3 * 3600e3 - (7 - i) * 864e5).toISOString().slice(0, 10));
 const rows = days.map((d, i) => ({ date: d, present: 180 + i, late: 6 - (i % 3), absent: 9 + (i % 4), excused: 2, pending: 0, total: 197 + i }));
-const cols = [["date", "اليوم"], ["present", "حاضر"], ["late", "متأخر"], ["absent", "غائب"], ["excused", "بعذر"], ["pending", "بانتظار المراجعة"], ["total", "الإجمالي"]].map(([key, label]) => ({ key, label }));
+const cols = [["date", "اليوم"], ["present", "حاضر"], ["late", "متأخر"], ["absent", "غائب"], ["excused", "بعذر"], ["pending", "بانتظار المراجعة"], ["total", "ا��إج��الي"]].map(([key, label]) => ({ key, label }));
 const rep = await admin.from("au_reports").insert({ org_id: org, school_id: school, rule_id: rule.data, version: 1, step: "rep", idem: "audb-" + run, title: "تقرير الحضور الأسبوعي", source: "rep.attendance_week",
   columns: cols, rows, summary: { days: 7, present: rows.reduce((a, r) => a + r.present, 0), late: rows.reduce((a, r) => a + r.late, 0), absent: rows.reduce((a, r) => a + r.absent, 0), absence_rate: 5.2 }, row_count: 7, period_from: days[0], period_to: days[6] }).select("id").single();
 if (rep.error) throw rep.error;
