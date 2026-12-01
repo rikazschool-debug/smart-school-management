@@ -39,7 +39,7 @@ async def main():
         await p1.get_by_label("مستلم الملاحظة").select_option(F["users"]["tchB"]["id"]); await p1.get_by_label("نص الملاحظة").fill("سري-ج للمعلم فقط")
         await p1.get_by_role("button", name="حفظ الملاحظة").click(); await p1.wait_for_timeout(3000)
         b = P["tchB"]; await go(b, "?tab=assigned")
-        chk("J2 principal assigns to a teacher in another branch; it appears in his «المسندة إليّ��", TITLE in await body(b), "")
+        chk("J2 principal assigns to a teacher in another branch; it appears in his «المسندة إليّ»", TITLE in await body(b), "")
         await go(b, f"?t={T}"); bb = await body(b)
         chk("J3 assignee opens it and sees the private note addressed to him", TITLE in bb and "سري-ج" in bb, "")
         await go(p1, f"?t={T}"); await pick(p1, "مسؤول المعالجة", "معلمة مساندة"); await p1.get_by_role("button", name="إسناد", exact=True).click(); await p1.wait_for_timeout(3000)

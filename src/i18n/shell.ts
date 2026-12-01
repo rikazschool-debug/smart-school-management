@@ -17,7 +17,7 @@ export const shellEn: Dict = {
   "المحادثات": "Chats", "المجموعات": "Groups", "التعاميم": "Circulars", "إدارة المجموعات": "Manage groups", "الملف الشخصي": "Profile", "الإشعارات": "Notifications",
   "الدعم والمساعدة": "Help & support", "المكالمات الهاتفية": "Phone calls", "العهد والمشتريات": "Custody & procurement", "لوحة المدرسة": "School dashboard", "حسابات الطلاب": "Student accounts",
   "الموارد البشرية": "Human resources", "ملفي الوظيفي": "My employment file", "الأدوار والصلاحيات": "Roles & permissions", "بوابة النقل والصيانة": "Transport & maintenance portal",
-  "النقل المدرسي": "School transport", "إدارة صيانة المباني": "Building maintenance", "إدارة تشغيل وصيانة الباصات": "Bus operations & maintenance", "طلبات القبول والتسجيل": "Admission requests",
+  "النقل المدرسي": "School transport", "إدارة صيانة المباني": "Building maintenance", "إدارة تشغيل وصيانة ��لباصات": "Bus operations & maintenance", "طلبات القبول والتسجيل": "Admission requests",
   "مركز الأتمتة الذكية": "Smart automation center", "الوثائق والعقود": "Documents & contracts", "الخريطة المدرسية": "School map", "التدريب والتطوير": "Training & development",
   "الزيارات الصفية": "Classroom visits", "الزيارات": "Visits", "الصحة المدرسية": "School health", "الأنشطة والفعاليات": "Activities & events", "نظام التقييم الشامل": "Comprehensive evaluation",
   "منشئ التقارير": "Report builder", "الإعداد الأكاديمي": "Academic setup", "المقررات والتكليفات": "Courses & assignments", "الطلاب والتسكين": "Students & placement", "التواصل": "Communication",
@@ -103,7 +103,7 @@ export const shellEn: Dict = {
   "محاولات كثيرة؛ انتظر قليلًا ثم حاول مجددًا.": "Too many attempts. Wait a moment and try again.",
   "لم يتم تأكيد البريد الإلكتروني بعد.": "Email address not confirmed yet.",
   "تعذّر الاتصال بالإنترنت، ولم يُحفظ شيء. ما كتبته باقٍ في الصفحة؛ أعد المحاولة بعد عودة الاتصال.": "Could not reach the internet and nothing was saved. What you typed is still on the page; try again when you are back online.",
-  "عدّل شخص آخر هذا السجل بعد فتحك له، فلم تُحفظ تعديلاتك حتى لا تُمحى تعديلاته. انسخ ما كتبته ثم أع�� فتح السجل.": "Someone else edited this record after you opened it, so your changes were not saved to avoid erasing theirs. Copy what you wrote and reopen the record.",
+  "عدّل شخص آخر هذا السجل بعد فتحك له، فلم تُحفظ تعديلاتك حتى لا تُمحى تعديلاته. انسخ ما كتبته ثم أعد فتح السجل.": "Someone else edited this record after you opened it, so your changes were not saved to avoid erasing theirs. Copy what you wrote and reopen the record.",
   // sanad
   "الأحد–الخميس، 7:00 ص – 3:00 م": "Sunday–Thursday, 7:00 AM – 3:00 PM", "نرد عادة خلال يوم عمل واحد.": "We usually reply within one working day.",
   "المساعد سند": "Sanad assistant", "سند": "Sanad", "يجيب من سجلاتك فقط": "Answers from your records only", "إغلاق": "Close",

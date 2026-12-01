@@ -394,7 +394,7 @@ function PendingTransfers({ school, studentId, onChange }: { school: string; stu
   if (!rows.length) return null;
   const decide = async (r: Row, approve: boolean) => {
     const reason = approve ? null : await askText("سبب رفض الحوالة", { required: true }); if (!approve && !reason) return;
-    if (approve && !(await ask(`اعتماد حوالة بمبلغ ${money(r["amount"])}؟ سيُحدَّث الرصيد ويصدر سند قبض.`, { ok: "اعتماد" }))) return;
+    if (approve && !(await ask(`اعتماد حوالة بمبلغ ${money(r["amount"])}؟ سيُحدَّث الرصيد ويصدر سند قبض.`, { ok: "ا��تماد" }))) return;
     setBusy(String(r["id"]));
     const { error } = await db.rpc("sf_transfer_decide" as never, { _id: r["id"], _approve: approve, _reason: reason } as never);
     setBusy("");

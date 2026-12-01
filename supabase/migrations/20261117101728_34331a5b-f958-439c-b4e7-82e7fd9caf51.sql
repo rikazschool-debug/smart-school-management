@@ -84,7 +84,7 @@ begin perform private._sv3_record_guard(_id,false); result:=public._sv_rec_get_s
 do $mig$
 declare v1 sv_forms; src_moe jsonb; src_etec jsonb; src_lf jsonb; spec jsonb; src jsonb; k text;
 begin
-  src_moe := jsonb_build_object('kind','saudi','issuer','وزارة ا��تعليم','title','النموذج الإشرافي في ضوء تمكين المدرسة','version','الإصدار الثاني 1446هـ',
+  src_moe := jsonb_build_object('kind','saudi','issuer','وزارة التعليم','title','النموذج الإشرافي في ضوء تمكين المدرسة','version','الإصدار الثاني 1446هـ',
     'url','https://www.moe.gov.sa/media/uploads/93/93360b271632bd063826c5f17390a2e8ed522f89897b200fae1a6210523cbc51.pdf','checked_on','2026-11-17');
   src_etec := jsonb_build_object('kind','saudi','issuer','هيئة تقويم التعليم والتدريب','title','معايير التقويم والاعتماد المدرسي','version','لم يُتحقق من رقم الإصدار النافذ من الوثيقة الأصلية',
     'url','https://se.etec.gov.sa/','checked_on','2026-11-17');

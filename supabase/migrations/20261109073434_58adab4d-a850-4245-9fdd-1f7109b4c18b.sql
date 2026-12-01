@@ -122,7 +122,7 @@ begin
   if central and not (_base = any(hr_login_central_roles(_org))) then raise exception 'اختر مدرسة من المؤسسة'; end if;
   if not central and not (_base = any(_hr_login_roles(_org, sch))) then raise exception 'لا يمكنك منح هذا الدور' using errcode='42501'; end if;
   select id into tpl from perm_roles where org_id is null and archived_at is null and name = substr(_base,5) limit 1;
-  if tpl is null then raise exception 'قالب الصلاحيات غير مو��ود'; end if;
+  if tpl is null then raise exception 'قالب الصلاحيات غير موجود'; end if;
   perform set_config('rikaz.hr_ops','1',true);
   if central then perform set_config('rikaz.hr_central','1',true); end if;
   rid := _hr_employee_create_login_v1_ops(_org,_uid, case when central then _p || '{"central":"true"}'::jsonb else _p end,_reason);

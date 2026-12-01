@@ -281,7 +281,7 @@ function AddEmployee({ org, m, onClose, onDone }: { org: string; m: HrMe; onClos
                   <select id="hr-acc" className={selectCls("mt-1 w-full")} value={f.user_id} onChange={(e) => e.target.value ? pickAccount(e.target.value) : set("user_id", "")}>
                     <option value="">{t("hr.home.noAcc")}</option>{cand.data!.accounts.map((a) => <option key={a.user_id} value={a.user_id}>{a.name} — {(a.schools ?? []).map((s) => s.name).join("، ")}</option>)}
                   </select></div>
-                <div><Label htmlFor="hr-t">{bi("teacher", "ربط بسجل معلم موجود في الفرع (اختياري)")}</Label>
+                <div><Label htmlFor="hr-t">{bi("teacher", "ربط بسجل معلم موجود في الفرع (اخت��اري)")}</Label>
                   <select id="hr-t" className={selectCls("mt-1 w-full")} value={f.teacher_id} disabled={!f.school_id} onChange={(e) => e.target.value ? pickTeacher(e.target.value) : set("teacher_id", "")}>
                     <option value="">{t("hr.home.notTeacher")}</option>{teachers.map((x) => <option key={x.teacher_id} value={x.teacher_id}>{x.name}{x.specialization ? ` — ${x.specialization}` : ""}{x.user_id ? t("hr.home.hasAcc") : ""}</option>)}
                   </select>
@@ -359,7 +359,7 @@ function EmpFields({ f, set, sensitive, withStatus, loginPhone, px, setPx, only,
       {on("personal") && <>
         {F("full_name", only ? "الاسم باللغة العربية" : "الاسم الرسمي الكامل")}
         {F("display_name", "الاسم المعروض", "text", { placeholder: t("hr.home.displayNamePh") })}
-        <div><Label htmlFor="hr-gender">{bi("gender", "ا��جنس")}</Label><select id="hr-gender" className={selectCls("mt-1 w-full")} value={f["gender"] ?? ""} onChange={(e) => s("gender", e.target.value)}><option value="">—</option>{Object.entries(GENDER).map(([k, v]) => <option key={k} value={k}>{lab(t, "hr.sh.gender." + k, v)}</option>)}</select><EnHint k="gender" v={GENDER[f["gender"] as keyof typeof GENDER]} /></div>
+        <div><Label htmlFor="hr-gender">{bi("gender", "الجنس")}</Label><select id="hr-gender" className={selectCls("mt-1 w-full")} value={f["gender"] ?? ""} onChange={(e) => s("gender", e.target.value)}><option value="">—</option>{Object.entries(GENDER).map(([k, v]) => <option key={k} value={k}>{lab(t, "hr.sh.gender." + k, v)}</option>)}</select><EnHint k="gender" v={GENDER[f["gender"] as keyof typeof GENDER]} /></div>
         {sensitive ? <>
           {F("birth_date", "تاريخ الميلاد", "date")}
           <div><Label htmlFor="hr-nationality">{bi("nationality", "الجنسية")}</Label><select id="hr-nationality" className={selectCls("mt-1 w-full")} value={f["nationality"] ?? ""} onChange={(e) => s("nationality", e.target.value)}><option value="">—</option>{nat.map((o) => <option key={o} value={o}>{o}</option>)}{f["nationality"] && !nat.includes(f["nationality"]) && <option value={f["nationality"]}>{f["nationality"]}</option>}</select><EnHint k="nationality" v={f["nationality"]} /></div>

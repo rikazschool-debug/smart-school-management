@@ -186,7 +186,7 @@ const en: Dict = {
   "أرقام الخدمة ↔ الفروع": "Service numbers ↔ branches",
   "حُفظ رقم الخدمة دون إجراء مكالمة": "Service number saved without placing a call",
   "رقم الخدمة الدولي": "International service number",
-  "رق�� الخدمة الدولي المملوك للمؤسسة": "International service number owned by the organisation",
+  "رقم الخدمة الدولي المملوك للمؤسسة": "International service number owned by the organisation",
   "فرع رقم الخدمة الجديد": "Branch of the new service number",
   "رقم مشترك — بلا فرع": "Shared number: no branch",
   "إضافة رقم خدمة": "Add service number",

@@ -8,7 +8,7 @@ const ar: Record<string, string> = {
   "ws22.mt.needpanel.3": "قيد الشراء",
   "ws22.mt.needpanel.4": "مكتمل",
   "ws22.mt.needpanel.5": "مغلق جزئيًا",
-  "ws22.mt.needpanel.6": "ملغ��",
+  "ws22.mt.needpanel.6": "ملغى",
   "ws22.mt.needpanel.7": "{toLocaleString} ر.س",
   "ws22.mt.needpanel.8": "احتياج الشراء",
   "ws22.mt.needpanel.9": "أضف بندًا واحدًا على الأقل",

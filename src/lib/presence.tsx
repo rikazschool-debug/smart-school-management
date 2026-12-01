@@ -69,7 +69,7 @@ export const usePresenceConv = (convId: string | null) => usePresenceMap("conv",
 export const usePresenceMyConvs = (schoolId: string | null, on = true) => usePresenceMap("myconvs", "presence_my_convs", on ? { _school: schoolId } : null, "conversation_id");
 
 const nf = new Intl.NumberFormat("ar-SA");
-/** «آخر ظهور منذ ٥ دقائق�� within a day, else the Riyadh date+time. */
+/** «آخر ظهور منذ ٥ دقائق» within a day, else the Riyadh date+time. */
 export function lastSeenText(iso: string | null, now = Date.now()): string {
   if (!iso) return "آخر ظهور غير متاح";
   const d = new Date(iso), s = Math.max(0, Math.round((now - d.getTime()) / 1000));

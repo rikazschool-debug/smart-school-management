@@ -39,7 +39,7 @@ declare org uuid; r text; t support_tickets; existing uuid; begin
     perform _support_event(t.id, 'assign', 'new', 'in_progress', jsonb_build_object('to', (select full_name from profiles where id=_assignee)));
     perform _support_notify_one(_assignee, t, 'أُسندت إليك تذكرة دعم', '/app/support?t=' || t.id, 'support:' || t.id || ':assign:' || _assignee);
   end if;
-  perform _support_notify(t, true, 'support', 'تذكرة دعم جديدة', 'created');
+  perform _support_notify(t, true, 'support', 'تذكرة د��م جديدة', 'created');
   return t.id;
 end $$;
 revoke all on function public.support_open(uuid,text,text,text,uuid,uuid,text) from public, anon;

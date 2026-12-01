@@ -275,7 +275,7 @@ revoke all on function public._hr_lv_pol_json(hr_leave_policies) from public, an
 create or replace function public.hr_leave_setup(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare staff boolean := _hr_lv_any(_org,'view') or _hr_lv_any(_org,'approve') or _hr_lv_any(_org,'balances') or _hrs_org(_org,'hr_leave','settings');
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception '��لزم تسجيل الدخول'; end if;
   if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
   if not (staff or _hr_me_emp(_org) is not null) then raise exception 'غير مصرح'; end if;
   return jsonb_build_object(
