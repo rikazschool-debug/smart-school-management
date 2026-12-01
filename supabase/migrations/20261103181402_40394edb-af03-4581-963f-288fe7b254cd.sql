@@ -45,7 +45,7 @@ CREATE FUNCTION public.pc_need_list(_org uuid, _status text, _limit integer, _of
 AS $function$
 declare q text := nullif(btrim(coalesce(_q,'')),'');
 begin
-  if not section_enabled(_org, 'finance') then raise exception 'القسم غير م��عّل' using errcode='42501'; end if;
+  if not section_enabled(_org, 'finance') then raise exception 'القسم غير مفعّل' using errcode='42501'; end if;
   return jsonb_build_object(
     'rows', coalesce((select jsonb_agg(x) from (select _pc_request_row(r) || jsonb_build_object('assigned_name', case when r.assigned_to is not null then _pc_name(r.assigned_to) end,
         'mine', r.assigned_to = auth.uid()) x

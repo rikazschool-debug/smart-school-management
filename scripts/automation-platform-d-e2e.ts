@@ -80,7 +80,7 @@ try {
   // ---------- validation ----------
   const docDef = (steps: any[]) => ({ schedule: daily, when: { var: "days_left", op: "lte", value: 30 }, steps });
   check("bus requests need a bus and a bus category (phase E: bus kind supported)", !!(await rejects("ds.org_docs", docDef([{ type: "mt_request", kind: "bus", title: "طلب", description: "وصف كاف", category: CAT, place: "مكان" }]))));
-  check("maintenance request needs a valid category", !!(await rejects("ds.org_docs", docDef([{ type: "mt_request", title: "طلب صيانة", description: "��صف كاف", category: crypto.randomUUID(), place: "مكان" }]))));
+  check("maintenance request needs a valid category", !!(await rejects("ds.org_docs", docDef([{ type: "mt_request", title: "طلب صيانة", description: "وصف كاف", category: crypto.randomUUID(), place: "مكان" }]))));
   check("HR letter on an event without an employee rejected", !!(await rejects("ds.org_docs", docDef([{ type: "hr_letter", template: crypto.randomUUID(), purpose: "غرض" }]))));
   check("report without people to share with rejected", !!(await rejects("ds.org_docs", docDef([{ type: "report", title: "تقرير", source: "rep.attendance_week" }]))));
   check("report field outside the source registry rejected", !!(await rejects("ds.org_docs", docDef([{ type: "report", title: "تقرير", source: "ds.student_accounts", fields: ["national_id"], share: [{ by: "role", role: "principal" }] }]))));

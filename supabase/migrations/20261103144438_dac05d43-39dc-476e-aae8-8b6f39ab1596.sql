@@ -47,7 +47,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
         'actions',jsonb_build_array('view','create','edit','review','approve','disburse','cancel','export','settings'),'scopes',jsonb_build_array('own','assigned','branch','org'))),
     'actions', jsonb_build_object('view','عرض','create','إنشاء','edit','تعديل','assign','إسناد','review','مراجعة','approve','اعتماد','publish','نشر','disburse','صرف','cancel','إلغاء','export','تصدير','settings','إدارة إعدادات','organize','تنظيم','follow','متابعة','operate','تشغيل','scan','مسح'),
     'scopes', jsonb_build_object('own','سجلاته فقط','assigned','المسند إليه','branch','فروعه','org','المؤسسة كاملة'),
-    'locked', jsonb_build_array('إدارة المستخدمين والأدوار والدعوات (للمالك وحده)','الإعداد الأكاديمي والجدول (لمدير المدرسة)','سجلات الطلاب وأولياء الأمور خارج الأقسام أعلاه'))
+    'locked', jsonb_build_array('إدارة المستخدمين والأدوار والدعوات (للمالك وحده)','الإعداد ��لأكاديمي والجدول (لمدير المدرسة)','سجلات الطلاب وأولياء الأمور خارج الأقسام أعلاه'))
 $$;
 
 create or replace function public.perm_scope(_org uuid, _user uuid, _section text, _action text) returns text
@@ -210,7 +210,7 @@ end $$;
 -- ---------- ready-made templates mirroring today's role rules (nobody holds them automatically) ----------
 insert into public.perm_roles(key,name,description,base_role) values
  ('base_principal','مدير مدرسة','ما يملكه مدير المدرسة اليوم في الأقسام المرنة','principal'),
- ('base_vice','وكيل','ما يملكه الوكيل اليوم: التعاميم، اعتماد الحضور، ال��وابة','vice_principal'),
+ ('base_vice','وكيل','ما يملكه الوكيل اليوم: التعاميم، اعتماد الحضور، البوابة','vice_principal'),
  ('base_student_affairs','شؤون الطلاب','اعتماد الحضور (حسب سياسة المدرسة) وتشغيل البوابة','student_affairs'),
  ('base_security','أمن واستقبال','تشغيل البوابة ومسح البطاقات','security'),
  ('base_gate','البوابة والاستلام','تشغيل البوابة والاستلام والنداء دون مسح البطاقات',null),

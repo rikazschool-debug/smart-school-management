@@ -126,7 +126,7 @@ try {
   const exN = await hr.c.rpc("hr_pay_exception_set", { _org: org, _on: true, _reason: "x y z" }); check("only the owner allows partial-month exceptions", !!exN.error, exN.error);
   const exO = await owner.c.rpc("hr_pay_exception_set", { _org: org, _on: true, _reason: "قرار المالك للاختبار" }); check("owner allows documented exceptions", !exO.error, exO.error);
   r = (await hr.c.rpc("hr_pay_run_get", { _id: R })).data;
-  const cf1 = await hr.c.rpc("hr_pay_line_resolve", { _run: R, _rev: r.rev, _emp: MT, _mode: "confirm", _reason: "استثناء مو��ق بمذكرة 12" }); r = (await hr.c.rpc("hr_pay_run_get", { _id: R })).data;
+  const cf1 = await hr.c.rpc("hr_pay_line_resolve", { _run: R, _rev: r.rev, _emp: MT, _mode: "confirm", _reason: "استثناء موثق بمذكرة 12" }); r = (await hr.c.rpc("hr_pay_run_get", { _id: R })).data;
   const xm = gl(r, MT);
   check("exception recorded with reason and effect, no blocker, counted", !cf1.error && xm.status === "included" && xm.exception?.kind === "partial" && xm.exception.reason.includes("مذكرة") && xm.exception.effect.includes("15 يوم") && !xm.blockers.length && r.totals.exceptions >= 2, [cf1.error, xm]);
   await hr.c.rpc("hr_pay_line_resolve", { _run: R, _rev: r.rev, _emp: MT, _mode: "clear", _reason: null });

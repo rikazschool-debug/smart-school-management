@@ -51,7 +51,7 @@ async def main():
         check("3 two-way audio: each of the 3 sends and receives from the other two", all(s and s["users"] >= 2 and s["rx"] >= 2 and s["tx"] > 0 for s in st), st)
         # screen share permission
         await t.screenshot(path=str(SH / "r_t_before_req.png"))
-        await t.get_by_role("button", name="طلب م��اركة الشاشة").click(); await host.wait_for_timeout(2500)
+        await t.get_by_role("button", name="طلب مشاركة الشاشة").click(); await host.wait_for_timeout(2500)
         await host.screenshot(path=str(SH / "r_host_before_grant.png"))
         if not await host.get_by_role("button", name="السماح بمشاركة الشاشة").count(): await host.get_by_role("button", name="المشاركون").click()
         await host.get_by_role("button", name="السماح بمشاركة الشاشة").click(); await t.wait_for_timeout(3000)

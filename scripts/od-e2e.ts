@@ -24,7 +24,7 @@ const created: string[] = [], cons: string[] = [], files: string[] = [];
 try {
   const fd = await draft(owner, S1); files.push(fd.id);
   check("1 owner uploads a private PDF draft", !fd.error, fd.error);
-  const D1 = await owner.rpc("od_save_doc", { _org: org, _p: { kind: "ترخيص تعليمي", name: "ترخيص الأولى", doc_no: "123", school_id: S1, issued_on: "2026-01-01", expires_on: "2026-11-20", file_id: fd.id } });
+  const D1 = await owner.rpc("od_save_doc", { _org: org, _p: { kind: "ترخيص ��عليمي", name: "ترخيص الأولى", doc_no: "123", school_id: S1, issued_on: "2026-01-01", expires_on: "2026-11-20", file_id: fd.id } });
   check("2 owner saves a school document with file", !D1.error, D1.error); created.push(D1.data);
   const D2 = await owner.rpc("od_save_doc", { _org: org, _p: { kind: "سجل تجاري", name: "سجل المجموعة", school_id: null, expires_on: "2020-01-01" } });
   check("3 owner saves a group-wide document", !D2.error, D2.error); created.push(D2.data);

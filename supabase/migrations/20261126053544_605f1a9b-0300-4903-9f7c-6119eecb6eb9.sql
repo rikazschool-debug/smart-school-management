@@ -458,7 +458,7 @@ end $$;
 -- ===== registry: wire events, variables, actions, recipients, triggers =====
 update public.au_events e set status='wired', source_kind=v.kind, recipients=v.rc, timing=v.tm, section=coalesce(v.sec,e.section), area=coalesce(v.area,e.area), source=coalesce(v.src,e.source),
   dedupe=v.dd, note=v.nt from (values
- ('adm.task.overdue','scan',array['assigner','assignee'],'حسب جدولة القاعدة',null,null,null,'task+due_date',null),
+ ('adm.task.overdue','scan',array['assigner','assignee'],'حسب جدولة ��لقاعدة',null,null,null,'task+due_date',null),
  ('adm.request.stale','scan',array['handler','requester'],'حسب جدولة القاعدة',null,null,null,'request+submitted','لا تداخل مع إشعار التقديم القائم'),
  ('att.student.repeated','scan',array['counselor','student_affairs','vice'],'حسب جدولة القاعدة',null,null,null,'student+ISO week','للإدارة والمرشد فقط؛ لا إشعار للأسرة'),
  ('fin.due.overdue','scan',array['accountant'],'حسب جدولة القاعدة',null,null,'sf_obligations + sf_allocations','school+ISO week','تجميعي للإدارة فقط؛ لا تذكير للأسر (يبقى sf_due_tick)'),
@@ -480,7 +480,7 @@ update public.au_sections set status='pending', reason='التوعية الصح�
 update public.au_events set status='blocked', note=coalesce(note||' — ','')||'إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار'
  where status='registered' and existing is not null;
 update public.au_events set note=coalesce(note||' — ','')||'بانتظار: '||case
-  when code like 'fin.%' then 'مصدر حدث م��املات معتمد من المالية'
+  when code like 'fin.%' then 'مصدر حدث معاملات معتمد من المالية'
   when code like 'hr.%' then 'قاعدة الموارد البشرية تحدد المستلم المسؤول'
   when code like 'gifted.%' then 'سرية الترشيح — يحتاج قرارًا'
   else 'مصدر فوري موثوق (trigger) واختبار مستقل' end where status='registered';

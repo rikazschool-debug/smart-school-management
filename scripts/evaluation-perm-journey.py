@@ -12,7 +12,7 @@ async def login(br, who, w=1280, h=1800):
     await p.press("#password", "Enter"); await p.wait_for_function("location.pathname.startsWith('/app')", timeout=25000); await p.wait_for_timeout(1500); return p
 async def open_vice(o):
     await o.goto(B + "/app/permissions"); await o.wait_for_timeout(3000)
-    await o.get_by_role("listitem").filter(has_text="وكيل التجربة").get_by_role("button", name="إدارة الحساب والصلاحيات").click(); await o.wait_for_timeout(2500)
+    await o.get_by_role("listitem").filter(has_text="وكيل التجربة").get_by_role("button", name="إدارة الحساب والصلاح��ات").click(); await o.wait_for_timeout(2500)
     await o.get_by_label("بحث في الأقسام").fill("التقييم الشهري"); await o.wait_for_timeout(500)
 async def save(o):
     await o.get_by_role("button", name="معاينة قبل وبعد").click(); await o.wait_for_timeout(2500)

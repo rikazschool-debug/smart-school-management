@@ -47,7 +47,7 @@ begin
       {"key":"period_from","label":"بداية الخطة","type":"date","required":true},
       {"key":"period_to","label":"نهاية الخطة","type":"date","required":true}]},
     {"title":"الأهداف","fields":[
-      {"key":"goals","label":"الأهداف","type":"goals","required":true,"help":"لكل هدف مؤشر تحقق ومسؤول وموعد؛ خط الأساس و��لمستهدف عند توفرهما دون اختلاق أرقام."}]},
+      {"key":"goals","label":"الأهداف","type":"goals","required":true,"help":"لكل هدف مؤشر تحقق ومسؤول وموعد؛ خط الأساس والمستهدف عند توفرهما دون اختلاق أرقام."}]},
     {"title":"الإجراءات والموارد","fields":[
       {"key":"actions","label":"الإجراءات","type":"actions","required":true,"help":"لكل إجراء مسؤول وموعد وشاهد متوقع."},
       {"key":"resources","label":"الموارد اللازمة","type":"textarea"},
@@ -162,7 +162,7 @@ begin
    "refs":[{"s":"moe","use":"مجال نواتج التعلم","limits":"صياغة داخلية."},
            {"s":"etec","use":"مجال نواتج التعلم في معايير التقويم المدرسي","limits":"استرشادي؛ لا يمثل نتائج رسمية."}],
    "spec":{"approve":"principal","create":["supervisor","principal"],"steps":true,"sections":[
-    {"title":"ا��مصدر","fields":[
+    {"title":"المصدر","fields":[
       {"key":"source","label":"نوع المصدر","type":"select","required":true,"options":["داخلي","رسمي"],"help":"لا تُدمج نتائج داخلية مع رسمية في تحليل واحد."},
       {"key":"source_name","label":"اسم المصدر","type":"text","required":true},
       {"key":"period","label":"الفترة","type":"text","required":true},
@@ -220,7 +220,7 @@ begin
    "purpose":"تقرير فترة مبني على السجلات المعتمدة فقط: الإنجازات والعوائق والتوصيات، دون عدّ الشيء نفسه مرتين.",
    "acceptance":"فترة صحيحة، وملخص، وإنجازات، وسجلات معتمدة مرتبطة؛ «لا توجد بيانات» تُكتب نصًا ولا تُستبدل بصفر.",
    "note":"نموذج داخلي من إعداد ركاز.",
-   "refs":[{"s":"moe","use":"تقارير الإشراف الدورية","limits":"صياغة داخلية."}],
+   "refs":[{"s":"moe","use":"تقارير ا��إشراف الدورية","limits":"صياغة داخلية."}],
    "spec":{"approve":"principal","create":["supervisor"],"steps":true,"sections":[
     {"title":"الفترة","fields":[
       {"key":"period_from","label":"من","type":"date","required":true},

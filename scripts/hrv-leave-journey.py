@@ -69,7 +69,7 @@ async def main():
         await e.locator("#lv-ef").fill("2026-11-16"); await e.get_by_role("button", name="حفظ وإعادة الإرسال").click(); await e.wait_for_timeout(3000)
         await m.reload(); await m.wait_for_timeout(3000)
         await m.get_by_role("button").filter(has_text="معلمة الإجازات").first.click(); await m.wait_for_timeout(2500)
-        await m.get_by_role("button", name="موافقة وإحالة للم��ارد البشرية").click(); await m.wait_for_timeout(3000)
+        await m.get_by_role("button", name="موافقة وإحالة للموارد البشرية").click(); await m.wait_for_timeout(3000)
         check("12 manager approves → with HR", await m.get_by_text("بانتظار الموارد البشرية").count() >= 1)
         h = await login(br, "hr")
         await h.goto(B + "/app/hr/leave"); await h.wait_for_timeout(3500)

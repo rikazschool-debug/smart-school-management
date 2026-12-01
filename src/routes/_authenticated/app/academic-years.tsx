@@ -27,8 +27,8 @@ function Page() { const t = useT();
         <TabsTrigger value="years" className="shrink-0 px-4 py-2 text-sm font-bold">الأعوام والفصول</TabsTrigger>
         <TabsTrigger value="approve" className="shrink-0 px-4 py-2 text-sm font-bold">اعتماد الأعوام للمدارس</TabsTrigger>
         <TabsTrigger value="stages" className="shrink-0 px-4 py-2 text-sm font-bold">المراحل والصفوف</TabsTrigger>
-        <TabsTrigger value="access" className="shrink-0 px-4 py-2 text-sm font-bold">صل��حي��ت الأعوام السابقة</TabsTrigger>
-        <TabsTrigger value="fees" className="shrink-0 px-4 py-2 text-sm font-bold">الرسوم والخصومات</TabsTrigger>
+        <TabsTrigger value="access" className="shrink-0 px-4 py-2 text-sm font-bold">صلاحيات الأعوام السابقة</TabsTrigger>
+        <TabsTrigger value="fees" className="shrink-0 px-4 py-2 text-sm font-bold">الرسوم ��الخصومات</TabsTrigger>
       </TabsList>
       <TabsContent value="years" className="mt-4"><OrgYears org={active.orgId} owner /></TabsContent>
       <TabsContent value="approve" className="mt-4"><SchoolYearApprovals org={active.orgId} /></TabsContent>

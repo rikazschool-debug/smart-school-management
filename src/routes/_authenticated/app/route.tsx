@@ -119,7 +119,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   hr_training: { to: "/app/hr/training", label: "التدريب والتطوير", icon: GraduationCap },
   visits: { to: "/app/visits", label: "الزيارات الصفية", icon: ClipboardList },
   family_visits: { to: "/app/family-visits", label: "الزيارات", icon: CalendarDays },
-  health: { to: "/app/health", label: "الصحة المدرسي��", icon: HeartPulse },
+  health: { to: "/app/health", label: "الصحة المدرسية", icon: HeartPulse },
   events: { to: "/app/events", label: "الأنشطة والفعاليات", icon: PartyPopper },
   evaluation: { to: "/app/evaluation", label: "نظام التقييم الشامل", icon: Award },
   hub_notices: { to: "/app/hub", tab: "notices", label: "الإشعارات", icon: Megaphone },

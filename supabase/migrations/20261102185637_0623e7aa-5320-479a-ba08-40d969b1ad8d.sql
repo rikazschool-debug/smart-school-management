@@ -101,7 +101,7 @@ declare tt record; co record; per record; te record; days int[]; ref date; c rec
   if te.status <> 'active' then return 'المعلم ' || te.full_name || ' غير نشط'; end if;
   ref := _tt_ref_date(_tt);
   if not exists(select 1 from teacher_assignments a where a.course_id=_course and a.teacher_id=_teacher and a.status='approved' and (a.start_date is null or a.start_date<=ref) and (a.end_date is null or a.end_date>=ref)) then
-    return 'المعلم ' || te.full_name || ' غير مكلف بهذا المقرر في تاريخ ' || ref; end if;
+    return 'المعلم ' || te.full_name || ' ��ير مكلف بهذا المقرر في تاريخ ' || ref; end if;
   hit := _tt_unav_hit(_teacher, _day, _period, ref, true);
   if hit is not null then return te.full_name || ': ' || hit || ' (' || w || ')'; end if;
   -- real-time overlap inside this timetable
@@ -188,7 +188,7 @@ declare t record; s record; p text; r record; les uuid[]; ok boolean; d int; beg
         if exists(select 1 from timetable_slots a join timetable_slots b on b.timetable_id=a.timetable_id and b.course_id=a.course_id and b.day=a.day
                    where a.timetable_id=_tt and a.course_id=r.id and a.day=d and array_position(les, b.period_id) = array_position(les, a.period_id) + 1) then ok := true; end if;
       end loop;
-      if not ok then code := 'double'; message := r.subn || ' — ' || r.secn || ': يتطلب حصتين متتاليتين مر�� واحدة على الأقل'; return next; end if;
+      if not ok then code := 'double'; message := r.subn || ' — ' || r.secn || ': يتطلب حصتين متتاليتين مرة واحدة على الأقل'; return next; end if;
     end if;
   end loop;
 end $$;

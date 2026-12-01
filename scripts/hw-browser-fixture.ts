@@ -60,7 +60,7 @@ async function setup() {
   const te2 = await ins("teachers", { full_name: "أ. منى المعلمة", email: t2.email, department_id: dep.id });
   const st4 = await ins("students", { full_name: "سلمى أخت خالد" });
   const te = await ins("teachers", { full_name: "أ. سامي المعلم", email: t1.email, department_id: dep.id });
-  const st = [await ins("students", { full_name: "خالد الطالب" }), await ins("students", { full_name: "ريم الطا��بة" }), await ins("students", { full_name: "فهد المنضم" })];
+  const st = [await ins("students", { full_name: "خالد الطالب" }), await ins("students", { full_name: "ريم الطالبة" }), await ins("students", { full_name: "فهد المنضم" })];
   const gu = await ins("guardians", { full_name: "أبو خالد" });
   await admin.from("teachers").update({ user_id: t1.id }).eq("id", te.id);
   for (const [i, u] of [s1, s2, s3].entries()) await admin.from("students").update({ user_id: u.id }).eq("id", st[i].id);

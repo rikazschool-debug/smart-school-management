@@ -25,7 +25,7 @@ FAHD = db("const r=(await a.from('teachers').select('id,phone,user_id').like('ph
 seed = db(f"""const u=(await a.auth.admin.createUser({{email:'hrl-exist-{sfx}@rikaz.test',email_confirm:true,user_metadata:{{full_name:'معلم موجود'}}}})).data.user.id;
 await a.from('profiles').upsert({{id:u,full_name:'معلم موجود'}});
 await a.from('memberships').insert({{user_id:u,org_id:org,school_id:S[3],role:'teacher'}});
-await a.from('teachers').insert({{school_id:S[3],user_id:u,full_name:'معلم موجود',national_id:'{nid(4)}',phone:'+966{ph(4)[1:]}'}});
+await a.from('teachers').insert({{school_id:S[3],user_id:u,full_name:'مع��م موجود',national_id:'{nid(4)}',phone:'+966{ph(4)[1:]}'}});
 console.log(JSON.stringify(u))""")
 HEAD = ["الرقم الوظيفي", "اسم الموظف", "المسمى الوظيفي", "الفرع", "رقم المسؤول المباشر", "رقم الجوال", "رقم الهوية"]
 ROWS = [["0201", "أحمد معلم الرياضيات", "معلم رياضيات", SCH[0], "", ph(1), nid(1)],

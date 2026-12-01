@@ -272,7 +272,7 @@ const ar: Record<string, string> = {
   "ws22.mt.requests.216": "قراءة العداد (آخر قراءة {odometer} — لا تقل عنها)",
   "ws22.mt.requests.217": "قراءة العداد",
   "ws22.mt.requests.218": "تاريخ الصيانة القادمة",
-  "ws22.mt.requests.219": "عداد الص��ان�� القادمة (كم)",
+  "ws22.mt.requests.219": "عداد الصيانة القادمة (كم)",
   "ws22.mt.requests.220": "تاريخ الفحص الدوري القادم",
   "ws22.mt.requests.221": "تاريخ انتهاء الترخيص",
   "ws22.mt.requests.222": "ملاحظات",

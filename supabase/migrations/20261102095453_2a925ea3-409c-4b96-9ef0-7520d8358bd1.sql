@@ -384,7 +384,7 @@ declare t adm_tasks; ns text; begin
   t := _adm_task_for(_id, _rev, 'assigner');
   if _action='confirm' and t.status='awaiting_confirmation' then ns := 'done';
   elsif _action='return' and t.status in ('awaiting_confirmation','done') then
-    ns := 'returned'; if coalesce(btrim(_reason),'')='' then raise exception 'اكتب سبب ال��عا��ة'; end if;
+    ns := 'returned'; if coalesce(btrim(_reason),'')='' then raise exception 'اكتب سبب الإعادة'; end if;
   elsif _action='cancel' and t.status not in ('done') then
     ns := 'cancelled'; if coalesce(btrim(_reason),'')='' then raise exception 'اكتب سبب الإلغاء'; end if;
   else raise exception 'الإجراء غير متاح في الحالة الحالية'; end if;
