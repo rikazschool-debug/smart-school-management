@@ -16,7 +16,7 @@ begin
  select * into r from sv_records where id=_record;
  if r.id is null or not exists(select 1 from sv_plan_details where record_id=r.id) then raise exception 'الخطة غير موجودة'; end if;
  if not private._sv3_record_read(r) then raise exception 'لا تملك صلاحية على هذه الخطة'; end if;
- if r.status<>'approved' then raise exception 'تُتابع الأنشطة بعد اعتماد الخطة فقط'; end if;
+ if r.status<>'approved' then raise exception 'تُت��بع الأنشطة بعد اعتماد الخطة فقط'; end if;
  if _state not in ('not_started','ongoing','submitted','completed','blocked') then raise exception 'حالة النشاط غير صالحة'; end if;
  act := r.data->'actions'->_index;
  if act is null then raise exception 'النشاط غير موجود في الخطة المعتمدة'; end if;

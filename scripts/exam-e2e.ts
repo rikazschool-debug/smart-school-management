@@ -45,7 +45,7 @@ const hasKey = (x: any) => JSON.stringify(x).includes('"correct"') || JSON.strin
 
 async function main() {
   const owner = await user("owner", "مالك الاختبارات"), t1 = await user("t1", "أ. نورة المعلمة"), t2 = await user("t2", "أ. هند معلمة أخرى");
-  const s1 = await user("s1", "سارة المستهدفة"), s2 = await user("s2", "ليان غير المستهدفة"), s3 = await user("s3", "جود الشعبة ب"), g1 = await user("g1", "ولي أمر سارة"), g2 = await user("g2", "ولي أمر ليان");
+  const s1 = await user("s1", "سارة ا��مستهدفة"), s2 = await user("s2", "ليان غير المستهدفة"), s3 = await user("s3", "جود الشعبة ب"), g1 = await user("g1", "ولي أمر سارة"), g2 = await user("g2", "ولي أمر ليان");
   const org = must(await owner.c.rpc("create_organization", { _org_name: `مؤسسة اختبارات ${run}`, _school_name: "فرع الاختبارات" }), "org") as string;
   const S = must(await owner.c.from("schools").select("id").eq("org_id", org).single(), "school")!.id;
   const ins = async (t: string, v: any) => must(await (["teachers","students","guardians","enrollments"].includes(t) ? admin : owner.c).from(t).insert({ ...v, school_id: S }).select().single(), t) as any;

@@ -9,7 +9,7 @@ BEGIN
  IF length(trim(coalesce(_p->>'title',''))) NOT BETWEEN 2 AND 200 OR length(coalesce(_p->>'description',''))>12000 THEN RAISE EXCEPTION 'أدخل عنوانًا ووصفًا صالحين'; END IF;
  IF k IN ('student_plan','teacher_plan') THEN
   IF st NOT IN ('draft','ready','active','review','closed') THEN RAISE EXCEPTION 'حالة غير صالحة'; END IF;
- ELSIF st NOT IN ('open','following','completed','closed') THEN RAISE EXCEPTION 'حالة غير صالحة'; END IF;
+ ELSIF st NOT IN ('open','following','completed','closed') THEN RAISE EXCEPTION 'حالة غير ��ال��ة'; END IF;
  IF coalesce((_p->>'shared')::boolean,false) AND k<>'student_plan' THEN RAISE EXCEPTION 'المشاركة لخطط الطلاب فقط'; END IF;
  IF jsonb_typeof(coalesce(_p->'goals','[]'::jsonb))<>'array' THEN RAISE EXCEPTION 'الأهداف يجب أن تكون قائمة'; END IF;
  IF jsonb_typeof(coalesce(_p->'plan','{}'::jsonb))<>'object' OR length(coalesce(_p->'plan','{}'::jsonb)::text)>60000 THEN RAISE EXCEPTION 'تفاصيل الخطة ��ير صالحة'; END IF;

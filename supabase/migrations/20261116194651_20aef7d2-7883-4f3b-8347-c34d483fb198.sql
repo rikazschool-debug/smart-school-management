@@ -110,7 +110,7 @@ BEGIN
  FOR c IN SELECT * FROM jsonb_array_elements(coalesce(_p->'changes','[]')) LOOP
   IF (c->>'goal')::int<0 OR (c->>'goal')::int>=ng THEN RAISE EXCEPTION 'هدف غير موجود'; END IF;
   IF c->>'status' NOT IN ('open','progress','achieved','not_achieved') THEN RAISE EXCEPTION 'حالة هدف غير صالحة'; END IF;
-  IF c->>'status'='achieved' AND length(trim(coalesce(c->>'evidence','')))<10 THEN RAISE EXCEPTION 'تحقق الهدف يحتاج دليلًا مكتوبًا (10 أحرف على الأقل)'; END IF;
+  IF c->>'status'='achieved' AND length(trim(coalesce(c->>'evidence','')))<10 THEN RAISE EXCEPTION 'تحقق الهدف يحتاج دليلًا م��توبًا (10 أحرف على الأقل)'; END IF;
   gs:=gs||jsonb_build_object(c->>'goal',jsonb_build_object('status',c->>'status','evidence',c->>'evidence','on',_p->>'on_date'));
  END LOOP;
  acts:=ARRAY(SELECT DISTINCT x FROM unnest(ps.acts_done||ARRAY(SELECT (jsonb_array_elements_text(coalesce(_p->'acts_done','[]')))::int)) x WHERE x>=0 AND x<jsonb_array_length(r.activities) ORDER BY x);

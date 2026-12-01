@@ -562,7 +562,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 | المعلم | فصوله المسندة | كما كان | يرسل |
 | المدير/المالك | يفتحها من الفصول ويديرها | كما كان | — |
 
-| ملفات الموظفين — طباعة (فردي/جماعي) | المالك؛ مدير إدارة الموارد البشرية (ال��ؤسسة)؛ غيرهم بمنح صريح بنطاق الفرع — يُشترط العرض أيضًا |
+| ملفات الموظفين — طباعة (فردي/جماعي) | المالك؛ مدير إدارة الموارد البشرية (المؤسسة)؛ غيرهم بمنح صريح بنطاق الفرع — يُشترط العرض أيضًا |
 
 - Sign-in entries (Nov 10 2026): student entry = students only (ID + C-Smart, no password step); guardian entry = guardian accounts only; admin & staff entry = staff accounts only. Enforced on the server.
 
@@ -571,7 +571,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 ## School health (Nov 10 2026)
 - health section: nurse (labelled «المرشدة الصحية») full in branch, principal/vice view, owner all, others via tree. Guardian edits own entries only.
 
-- واتساب: مالك المجموعة يرى كل المحادثات ويربط الأكواد؛ «محادثاتي» (wa_inbox.mine) = المسندة إليّ في WATI؛ «محادثات الفرع» (wa_inbox.branch) = فرق WATI المربوطة بفرعي؛ الانتماء للفرع وحده لا يكفي.
+- واتساب: مالك المجموعة يرى كل المحادثات ويربط الأكواد؛ «م��ادثاتي» (wa_inbox.mine) = المسندة إليّ في WATI؛ «محادثات الفرع» (wa_inbox.branch) = فرق WATI المربوطة بفرعي؛ الانتماء للفرع وحده لا يكفي.
 
 - واتساب — تحويل المحادثة: «تحويل داخل الفرع» (wa_inbox.transfer_branch) و«تحويل بين الفروع» (wa_inbox.transfer_org) يمنحهما مالك المجموعة؛ المالك يحوّل لأي فرع.
 - واتساب — القوالب والبوت: «إرسال قوالب واتساب» (wa_inbox.send_template) و«تشغيل بوت واتساب» (wa_inbox.run_bot) صلاحيتان مستقلتان يمنحهما مالك المجموعة؛ تلزمان الوصول للمحادثة نفسها (الإسناد أو الفرع) مع المنح على فرعها، ويتحقق الخادم من الإسناد في WATI قبل التنفيذ. المالك يملكهما على كل المحادثات. قوالب المصادقة ورموز الدخول لا تُرسل يدويًا.
@@ -661,7 +661,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 | المعلم، ولي الأمر، الطالب، مؤسسة أخرى | لا | لا | لا | لا | لا |
 
 ## التوجيه الطلابي — ا��روابط المباشرة (2026-11-16، المرحلة 5)
-| الدور | رابط حالة | رابط إح��لة | رابط «رسائل المتابعة» |
+| الدور | رابط حالة | رابط إحالة | رابط «رسائل المتابعة» |
 | --- | --- | --- | --- |
 | الموجّه / المالك | يفتح الحالة | يفتح الإحالة | — |
 | المعلم المحيل | يُعرض أول قسم متاح دون أي حالة | يفتح إحالته بالعرض المحدود | — |
@@ -766,7 +766,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 
 - prompt-507: تغيير لون خلفية الصفحات المدرسية في الوضع الفاتح فقط؛ الأدوار والصلاحيات بلا تغيير.
 
-- لوحة المدرسة — غياب الكادر (prompt-509): dash_staff_absence لمن يدير المدرسة (can_manage_school: المالك، المدير، الوكيل) أو لديه عرض حضور الموارد البشرية للفرع؛ يعرض ال��سم والفئة والحالة فقط. تسجيل الغياب وتعيين البديل يبقى عبر record_absence/assign_substitute.
+- لوحة المدرسة — غياب الكادر (prompt-509): dash_staff_absence لمن يدير المدرسة (can_manage_school: المالك، المدير، الوكيل) أو لديه عرض حضور الموارد البشرية للفرع؛ يعرض الاسم والفئة والحالة فقط. تسجيل الغياب وتعيين البديل يبقى عبر record_absence/assign_substitute.
 
 2026-11-24 release review: menu labels and navigation order do not grant database access. `seesStaffDirectory` stays limited to organization owner/principal, with explicit vice-principal and teacher denial assertions. The updated label test covers every existing role without widening any server permission.
 

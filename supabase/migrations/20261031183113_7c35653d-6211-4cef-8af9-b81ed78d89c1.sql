@@ -120,7 +120,7 @@ create policy "files delete" on public.files for delete to authenticated using (
 
 -- ===== triggers =====
 create or replace function public.check_slot() returns trigger language plpgsql security definer set search_path=public as $$
-declare tt record; co record; per record; days int[]; d date; c record; dn text[] := array['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+declare tt record; co record; per record; days int[]; d date; c record; dn text[] := array['الأحد','الإثنين','الثلاثا��','الأربعاء','الخميس','الجمعة','السبت'];
 begin
   select * into tt from timetables where id=new.timetable_id;
   if tt.status <> 'draft' then raise exception 'لا يمكن تعديل جدول منشور؛ أنشئ نسخة تعديل منه'; end if;
@@ -293,7 +293,7 @@ declare a record; s record; tt record; xid uuid; u uuid; per text; begin
   select name into per from periods where id=s.period_id;
   select * into tt from timetables where id=s.timetable_id;
   for u in select user_id from teachers where id in (_substitute, a.teacher_id) union select _section_users(s.section_id, tt.year_id, true) loop
-    perform _notify(u, a.school_id, 'substitution', 'حصة بديلة ' || a.date || ' — ' || per, null, '/app/schedule', 'sub:' || xid || ':on');
+    perform _notify(u, a.school_id, 'substitution', 'حصة ��ديلة ' || a.date || ' — ' || per, null, '/app/schedule', 'sub:' || xid || ':on');
   end loop;
   return xid;
 end $$;
