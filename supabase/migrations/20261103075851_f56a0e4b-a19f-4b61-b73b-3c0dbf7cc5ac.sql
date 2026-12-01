@@ -84,7 +84,7 @@ declare t support_tickets; p support_settings; kind text; n int := 0; u uuid; be
     if u is not null then
       perform _support_notify_one(u, t, case kind when 'response' then 'تأخر الرد الأول على تذكرة دعم' else 'تجاوزت تذكرة دعم مدة الحل' end, '/app/support?t=' || t.id, 'sla:' || kind || ':' || t.id || ':' || coalesce(t.resolve_due, now())::date);
     else
-      perform _support_notify(t, true, 'support', case kind when 'response' then 'تأخر الرد الأول على تذكرة دع��' else 'تجاوزت تذكرة دعم مدة الحل' end, 'sla:' || kind || ':' || coalesce(t.resolve_due, now())::date);
+      perform _support_notify(t, true, 'support', case kind when 'response' then 'تأخر الرد الأول على تذكرة دعم' else 'تجاوزت تذكرة دعم مدة الحل' end, 'sla:' || kind || ':' || coalesce(t.resolve_due, now())::date);
     end if;
     if kind='response' then update support_tickets set response_alerted_at=now() where id=t.id;
     else update support_tickets set resolve_alerted_at=now() where id=t.id; end if;

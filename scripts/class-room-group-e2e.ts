@@ -145,7 +145,7 @@ try {
   const legacy = async (kind: string, extra: Record<string, unknown>, other: string) => {
     const c = await ins("conversations", { org_id: org, school_id: s0, kind, student_id: k1, staff_user_id: users.t1, staff_kind: "teacher", dedupe_key: `legacy:${kind}:${uuid()}`, created_by: users.t1, ...extra });
     must(await admin.from("conversation_members").insert([{ conversation_id: c.id, user_id: users.t1, role: "member" }, { conversation_id: c.id, user_id: other, role: "member" }]));
-    must(await admin.from("messages").insert({ conversation_id: c.id, sender_id: users.t1, body: "رسالة سابقة", client_id: uuid(), seq: 1 }));
+    must(await admin.from("messages").insert({ conversation_id: c.id, sender_id: users.t1, body: "رسالة ساب��ة", client_id: uuid(), seq: 1 }));
     return { data: c.id as string, error: null };
   };
   const old = await legacy("family", { guardian_id: G }, users.g1);

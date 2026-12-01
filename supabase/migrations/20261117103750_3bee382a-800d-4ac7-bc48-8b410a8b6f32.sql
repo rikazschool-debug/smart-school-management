@@ -166,7 +166,7 @@ begin
       {"key":"source","label":"نوع المصدر","type":"select","required":true,"options":["داخلي","رسمي"],"help":"لا تُدمج نتائج داخلية مع رسمية في تحليل واحد."},
       {"key":"source_name","label":"اسم المصدر","type":"text","required":true},
       {"key":"period","label":"الفترة","type":"text","required":true},
-      {"key":"scope","label":"النطاق (الصفوف/المواد)","type":"text","required":true}]},
+      {"key":"scope","label":"النطاق (الصفوف/��لم��اد)","type":"text","required":true}]},
     {"title":"العينة والحدود","fields":[
       {"key":"sample","label":"العينة","type":"textarea","required":true,"example":"84 طالبًا مقيسًا من 90؛ 4 غائبون و2 معفيان (لا يُحتسبون صفرًا)."},
       {"key":"skills_map","label":"ربط النتائج بالمهارات","type":"select","required":true,"options":["يوجد ربط موثّق","لا يوجد ربط موثّق"]},

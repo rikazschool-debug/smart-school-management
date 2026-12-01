@@ -4,7 +4,7 @@ AS $function$
 declare it jsonb; s students; e enrollments; act text; sec sections; target uuid; new_e uuid; fy academic_years; ty academic_years;
   n_done int := 0; n_skip int := 0; skipped jsonb := '[]'::jsonb;
 begin
-  if auth.uid() is null or not can_place_students(_school) then raise exception 'ليست لديك صلاحية التسكين' using errcode='42501'; end if;
+  if auth.uid() is null or not can_place_students(_school) then raise exception 'ليست لديك صلاحية ا��تسكين' using errcode='42501'; end if;
   select * into fy from academic_years where id=_from_year and school_id=_school;
   select * into ty from academic_years where id=_to_year and school_id=_school and status<>'closed';
   if fy.id is null or ty.id is null or _from_year=_to_year then raise exception 'اختر عامًا مصدرًا وعامًا جديدًا صحيحين'; end if;

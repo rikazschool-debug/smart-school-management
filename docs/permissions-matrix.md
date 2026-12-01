@@ -117,7 +117,7 @@ Since the homework/tests simplification, term gradebooks are a read-only adminis
 | Capability | Principal / Vice | Dept head | Teacher | Supervisor | Org owner | Student / Guardian | Platform admin, counselor, nurse, security |
 |---|---|---|---|---|---|---|---|
 | Assessment plans & grading periods | create/approve/version/lock | read | read | read | read | — | — |
-| Enter / import / link homework marks, family note | — | — | own live-assignment courses, open period, reopen or live exception only | — | — | — | — |
+| Enter / import / link homework marks, family note | — | �� | own live-assignment courses, open period, reopen or live exception only | — | — | — | — |
 | Deadline exception (course or one student, reason, expiry ≤30 days, revoke) | yes (not on a locked period) | — | — | — | — | — | — |
 | Review (accept / return with reason) | only if the subject's department has no active head (flagged) | own department only | — | — | — | — | — |
 | Approve (bound to the reviewed version, blocked on homework source drift) + lock, publish preview/publish (incomplete needs confirmation, repeat = no-op), reopen one gradebook (reason) | yes | — | — | — | — | — | — |
@@ -438,7 +438,7 @@ Pending-branch applications: owner or settings at org scope only. Platform can p
 | Capability | Guardian | Student | Owner | Principal / staff |
 |---|---|---|---|---|
 | List own linked children (all schools) | yes (unverified link: name hidden) | — | — | — |
-| Child overview (timetable, classroom, homework, visits) | verified + can_follow only | own record only (no visits) | — | — |
+| Child overview (timetable, classroom, homework, visits) | verified + can_follow only | own record only (no visits) | ��� | — |
 | Child financial data | read (own verified children) | never | — | — |
 | Branch bank accounts / payment links | read via child's school | never | edit (logged) | no |
 
@@ -571,7 +571,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 ## School health (Nov 10 2026)
 - health section: nurse (labelled «المرشدة الصحية») full in branch, principal/vice view, owner all, others via tree. Guardian edits own entries only.
 
-- واتساب: مالك المجموعة يرى ��ل المحادثات ويربط الأكواد؛ «محادثاتي» (wa_inbox.mine) = المسندة إليّ في WATI؛ «محادثات الفرع» (wa_inbox.branch) = فرق WATI المربوطة بفرعي؛ الانتماء للفرع وحده لا يكفي.
+- واتساب: مالك المجموعة يرى كل المحادثات ويربط الأكواد؛ «محادثاتي» (wa_inbox.mine) = المسندة إليّ في WATI؛ «محادثات الفرع» (wa_inbox.branch) = فرق WATI المربوطة بفرعي؛ الانتماء للفرع وحده لا يكفي.
 
 - واتساب — تحويل المحادثة: «تحويل داخل الفرع» (wa_inbox.transfer_branch) و«تحويل بين الفروع» (wa_inbox.transfer_org) يمنحهما مالك المجموعة؛ المالك يحوّل لأي فرع.
 - واتساب — القوالب والبوت: «إرسال قوالب واتساب» (wa_inbox.send_template) و«تشغيل بوت واتساب» (wa_inbox.run_bot) صلاحيتان مستقلتان يمنحهما مالك المجموعة؛ تلزمان الوصول للمحادثة نفسها (الإسناد أو الفرع) مع المنح على فرعها، ويتحقق الخادم من الإسناد في WATI قبل التنفيذ. المالك يملكهما على كل المحادثات. قوالب المصادقة ورموز الدخول لا تُرسل يدويًا.
@@ -666,7 +666,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 | الموجّه / المالك | يفتح الحالة | يفتح الإحالة | — |
 | المعلم المحيل | يُعرض أول قسم متاح دون أي حالة | يفتح إحالته بالعرض المحدود | — |
 | معلم آخر / المدير / الوكيل / ولي الأمر | مرفوض بنفس رد «غير موجود» | مرفوض | ولي الأمر الموثّق فقط: صفحة الابن على «رسائل المتابعة» |
-- رعاية الموهوبين (الأسرة): الطالب نفسه وولي الأمر الموث��ق المخوّل بالمتابعة يقرآن ملف رعاية الابن فقط (خطط معتمدة، برامج مُقرّة، أعمال متحقق منها؛ بلا مقاييس أو ترشيحات) ويرسلان ملاحظات/روابط بانتظار المراجعة؛ ولي الأمر وحده يوافق على المشاركة. المنسق وحده يراجع مشاركات الأسرة. المنسق والمدير/الوكيل المخوّل يصدّرون التقارير (يُسجّل كل تصدير).
+- رعاية الموهوبين (الأسرة): الطالب نفسه وولي الأمر الموثّق المخوّل بالمتابعة يقرآن ملف رعاية الابن فقط (خطط معتمدة، برامج مُقرّة، أعمال متحقق منها؛ بلا مقاييس أو ترشيحات) ويرسلان ملاحظات/روابط بانتظار المراجعة؛ ولي الأمر وحده يوافق على المشاركة. المنسق وحده يراجع مشاركات الأسرة. المنسق والمدير/الوكيل المخوّل يصدّرون التقارير (يُسجّل كل تصدير).
 
 ## الإشراف التربوي — المرحلة 2 (2026-11-16)
 | الإجراء | المشرف | المعلم | المدير | مدير بتفويض | مفوَّض اعتماد | المالك |
@@ -880,7 +880,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 |---|---|
 | تنظيف مجموعات اختبار السحابة | سبعة مصادر ثابتة البصمة تخص السحابة فقط، خارج ترحيلات VPS؛ لا تنفيذ حذف في QA، ولا اختراع سجل سحابي مفقود |
 | اختيار سنة المقرر متعدد الشعب | خيارات المدرسة المقروءة بالصلاحيات الحالية فقط؛ لا اعتماد تلقائي لسنة قيد التجهيز، ولا تغيير لعام المدرسة الحالي |
-| هوية HR في my_profile | هوية صاحب الجلسة نفسه من الملف النشط عند غياب هويته السابقة؛ لا تعديل بيانات، ولا تنفيذ للزائر؛ الترحيلة البديلة لا تُطبق مرتين |
+| هوية HR في my_profile | هوية صاحب الجلسة نفسه من الملف النشط عند غياب هويته السابقة؛ لا تعديل بيانات، ولا تنفيذ للزائر؛ الترحيلة البديلة لا تُطبق ��رتين |
 
 ### موجز 579 — اختبار فقط
 - النقل يتطلب can_place_students في المدرستين وكتابة العامين؛ لا ينشئ حسابًا أو رابط أسرة جديدًا.

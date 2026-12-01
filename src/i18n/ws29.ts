@@ -29,7 +29,7 @@ const en: Dict = {
   "تمت المزامنة ({n} سجل)": "Sync complete ({n} records)",
   "آخر مزامنة مع Maqsam:": "Last sync with Maqsam:",
   "لم تتم بعد": "Not synced yet",
-  " — فشلت آخر محاولة (التذاكر تعمل كالمعتاد)": " — the last attempt failed (tickets keep working as usual)",
+  " — فشلت آخر محاولة (التذاكر تعمل كالمعت��د)": " — the last attempt failed (tickets keep working as usual)",
   "مزامنة الآن": "Sync now",
   "الفرع": "Branch",
   "كل الفروع": "All branches",
