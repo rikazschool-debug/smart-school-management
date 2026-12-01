@@ -51,7 +51,7 @@ async def main():
         await op.screenshot(path=SH + "6_owner_phone.png")
         check("10 owner on phone sees renamed sections", "إدارة صيانة المباني" in t and "إدارة الإشعارات" in t, t[:400])
         t = await go(op, "/app/org-docs"); await op.screenshot(path=SH + "7_owner_phone_docs.png")
-        check("11 documents page works on phone", "وثائق المنشأة" in t and "المتعهدون" in t, t[:400])
+        check("11 documents page works on phone", "وثائق المنشأة" in t and "الم��عهدون" in t, t[:400])
         errs = o.errs + p.errs + tp.errs + op.errs
         check("12 no page errors", not errs, errs)
         await br.close()

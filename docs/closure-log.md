@@ -81,7 +81,7 @@ Updated: 2026-11-01.
 
 ## 2026-11-15 — Ready academic subject choices (prompt-375)
 - Added the exact supplied kindergarten, primary and middle-school subject lists as reusable presets; lower-primary computer enrichment and third-middle critical thinking retain their exact distinctions. No secondary-school subjects were invented.
-- The existing «المواد» create dialog now offers stage → grade/level → subject selectors, filling the name without manual typing. Existing manual add/edit, department/code fields, school scope and RLS save path remain unchanged. No automatic inserts, course creation, record updates, migrations, accounts, provider calls or publishing.
+- The existing «الم��اد�� create dialog now offers stage → grade/level → subject selectors, filling the name without manual typing. Existing manual add/edit, department/code fields, school scope and RLS save path remain unchanged. No automatic inserts, course creation, record updates, migrations, accounts, provider calls or publishing.
 - Authenticated hosted creation cannot be verified with external unmanaged Supabase; isolated selector and exact-list tests are recorded separately from that missing acceptance.
 - Verification: 22 tests passed across exact subject lists (13), selector interaction (1), existing form interactions (3), and academic permissions (5). Latest preview build OK at 12:06:26 UTC. Root AGENTS.md remains over its size budget; the focused form architecture rule is recorded in src/components/AGENTS.md.
 
@@ -319,7 +319,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 - PDF: زر «تنزيل PDF» ينتج ملفًا مباشرًا دون نوافذ منبثقة (تخطيط HTML بخط Cairo يُرسم صورًا عبر html-to-image ويُجمع بـjsPDF). «طباعة» خيار منفصل. اختُبر: ملف صالح (%PDF)، صفحتان لـ70 سجلًا، رأس الجدول متكرر، «صفحة 2 من 2»، عربية متصلة، التفاف الأسماء الطويلة، اتجاه أفقي تلقائي لأكثر من 6 أعمدة، ملف واضح عند عدم وجود نتائج (والزر معطل حينها في القائمة). على الهاتف: ملف صالح. حد: النص في PDF صورة غير قابلة للتحديد/البحث.
 - الاستيراد: تُكتشف خلايا الصيغ (بقيمة مخبأة أو بدونها، sheetStubs) وتُرفض برسالة السطر والعمود؛ لا تنفيذ صيغ أو ماكرو؛ القالب بتنسيق نص لحفظ الأصفار الأولى؛ تجاهل الصفوف الفارغة المنسقة في القالب. اختُبر في المتصفح (صيغة → رفض «السطر 2، عمود الاسم الكامل»، 70 هوية بأصفار أولى حُفظت).
 - التصدير XLSX: خلايا نصية صريحة (t=s) لا صيغ؛ «=...» يبقى نصًا، الأصفار الأولى محفوظة، الأرقام أرقام؛ أُلغي إلحاق «'» الذي كان يغيّر القيمة. اختُبر بفتح الملف (openpyxl) وباختبارات وحدة 10/10 (المجموع 24/24).
-- «تمديد للجميع» من الواجهة: الموعد تغيّر للجميع، المحاولات ال��اب��ة احتفظت بموعدها المطبق، أُرسلت إشعارات، وظهر في سجل الواجب (4/4).
+- «تمديد للجميع» من الواجهة: الموعد تغيّر للجميع، المحاولات السابقة احتفظت بموعدها المطبق، أُرسلت إشعارات، وظهر في سجل الواجب (4/4).
 
 
 ## حزمة الحضور والمواظبة والخروج (2026-11-01)
@@ -352,7 +352,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 - AC2: rls-e2e 94/94 بعد الإصلاح السابق (تواريخ مشتقة من اليوم).
 - AC3 وقت الخادم: حالات تحميل/فشل/إعادة محاولة؛ لا مسح قبل التحقق؛ وقت الوصول من رد الخادم (at). متصفح 14/14 (j1).
 - AC4 التفويض: pickup_arrived(_id,_id_last4,_confirmed) يتطلب تأكيدًا صريحًا من الموظف، الطلب لليوم نفسه، 3 محاولات غير مطابقة توقف التفوي�� وتُشعر المعتمدين، تعديل المستلم يعيد العدّاد والمراجعة؛ identity_checked_by/at يُسجلان دون رقم الهوية. متصفح 12/12 (j2) من ولي الأمر ← الوكيل ← الأمن، تسليم متزامن مرة واحدة.
-- AC5: تكرار الإطارات (BarcodeDetector وهمي) → طلب واحد، جلستان متزامنتان → تسجيل واحد ومسبقًا، ملغاة، فرع آخر، انقطاع أثناء الطلب ثم إعادة، الفصل بين «قُرئت» و«أكد الخادم». دليل ميداني داخل «حضور الطلاب والنداء بالمسح» (تبويب دليل الاختبار الميداني).
+- AC5: تكرار الإطارات (BarcodeDetector وهمي) → طلب واحد، جلستان متزامنتان → تسجيل واحد ومسبقًا، ملغاة، فرع آخر، انقطاع أثناء الطلب ثم إعادة، الفصل بين «قُرئت» و«أكد الخادم». دل��ل ميداني داخل «حضور الطلاب والنداء بالمسح» (تبويب دليل الاختبار الميداني).
 - AC6 فرعان (متصفح 17/17، j3): حضور في الموعد (أ) ووصول متأخر (ب)، مراجعة ثم اعتماد، وصول بعد الاعتماد = متأخر، استئذان وتسليم وخروج ثم عودة (حضر 2 / داخل الآن 1 ثم 2)، تسكين قادم مستبعد. XLSX وPDF فُتحا: المقارنة أ=2/2/خروج 1/100%، ب=3 سجلات/متأخر 2/غائب 1/66.7% (المقام = السجلات المحسومة). اكتُشف وأُصلح: المرشد والأمن كانوا يرون السجلات بلا أسماء (att_day_rows).
 - AC7: من دوال الحضور القابلة للاستدعاء، attendance_policy كانت بلا فحص → أُغلقت (اختبار). create/submit_pickup_request تتحقق من صلة ولي الأمر الموثقة. بقية الدوال تفحص الدور داخليًا.
 - الانحدار: attendance-e2e 104/104، rls-e2e 94/94، vitest 27/27.
@@ -1449,7 +1449,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 ## 2026-11-28 — فحص إصدار VPS بعد تحديثات Lovable
 - نقطة المراجعة: `938bb2f0f140c132fd503bee104744463d00064b` مقابل إصدار الإنتاج `42a1fe3ba443b658a330086574694b1a5b427ee6` (130 commit، 536 ملفًا، 146 ملف ترحيل جديدًا قبل إصلاحات هذه المراجعة). لا تعديل لملفات الترحيلات القديمة أو سجلها.
 - سبب فشل GitHub المثبت: سجل أحداث الأتمتة يحتوي أربعة أحداث موجودة في السحابة ولم تُسجّل إضافتها في ترحيلة؛ أضيفت ترحيلة أمامية صريحة قابلة لإعادة المحاولة، بترتيب معلن قبل أول اعتماد عليها. لا تغيير على السحابة.
-- عُزلت ترحيلة ��نظيف اختبارات لمرة واحدة `20261128081647` عن VPS؛ بقي ملفها الأصلي كما هو، واستُخرجت تعليمات البنية والحماية الست فقط في ترحيلة مشتركة جديدة، مع تحقق البصمات وتطابق شجرة SQL. لا تنفيذ لحذف بيانات الاختبار على الإنتاج، ولا بيانات اصطناعية لإخفاء فشل الحماية.
+- عُزلت ترحيلة تنظيف اختبارات لمرة واحدة `20261128081647` عن VPS؛ بقي ملفها الأصلي كما هو، واستُخرجت تعليمات البنية والحماية الست فقط في ترحيلة مشتركة جديدة، مع تحقق البصمات وتطابق شجرة SQL. لا تنفيذ لحذف بيانات الاختبار على الإنتاج، ولا بيانات اصطناعية لإخفاء فشل الحماية.
 - عامل ملفات الأتمتة في VPS يُهيّأ بعنوان الإنتاج الداخلي، بسر مستقل جديد عند غيابه فقط. لا نسخ لأسرار أو وجهات Lovable. إرسال الأتمتة يبقى خلف بوابتَي التفعيل؛ لا قواعد نشطة ولا تفريغ طوابير قديمة. لا نسخ للجدولة اليدوية كل دقيقة من السحابة.
 - بيئة الفحص المعزولة صارت تمثّل إعداد Vault وpgsodium ومسار البحث المثبتين في البيئتين، بمفتاح مؤقت مستقل داخل tmpfs، دون قراءة أو نسخ مفتاح حي. أُضيف مساعد اختبار cleanup-policy المحدد فقط إلى صورة التحقق.
 - أدلة محلية قبل الدمج: 90 فحص حراسة (81 ناجحًا و9 اختبارات Docker مستقلة)، والاختبارات التسعة نجحت منفصلة؛ 831 اختبار تطبيق ناجح و8 متخطاة، TypeScript ناجح، بناء VPS وتشغيله المعزول وبناء Lovable ناجحة؛ الجسر 55/55، عقد الحركات 57/57، وWordPress 14/14 معزولة.

@@ -123,7 +123,7 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' && isset( $_POST['almalki_register_no
                 }
 
                 /* ---- Build WhatsApp URL ---- */
-                $wa_text  = "\u{1F393} *طلب تسجيل جديد — مجموعة ال��الكي التعليمية*\n\n";
+                $wa_text  = "\u{1F393} *طلب تسجيل جديد — مجموعة المالكي التعليمية*\n\n";
                 $wa_text .= "\u{1F4CC} *المدرسة:* {$school}\n";
                 $wa_text .= "\u{1F464} *اسم الطالب:* {$student_name}\n";
                 $wa_text .= "\u{1F4DA} *المرحلة الدراسية:* {$grade}\n";
@@ -296,7 +296,7 @@ $post_school = $_POST['school'] ?? '';
             </button>
             <p class="text-muted small mt-2 mb-0">
               <i class="bi bi-shield-check ms-1"></i>
-              بياناتكم محفوظة ولن تُشارَك مع أي طرف آخر
+              بياناتكم محفوظة ولن تُشارَ�� مع أي طرف آخر
             </p>
           </div>
 

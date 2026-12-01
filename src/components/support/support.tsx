@@ -470,7 +470,7 @@ export function TicketDetail({ id, ctx, userId, onBack }: { id: string; ctx: Ctx
               {e.details?.name && <p className="mt-0.5 text-muted-foreground">{e.details.name}</p>}
               {e.action === "transfer" && <p className="mt-0.5 text-muted-foreground">{e.details.from_school} {arw()} {e.details.to_school}</p>}
               {e.action === "department" && <p className="mt-0.5 text-muted-foreground">{e.details.from ?? tr("ws24.handling.885")} {arw()} {e.details.to ?? tr("ws24.handling.885")}</p>}
-              {e.action === "assign" && <p className="mt-0.5 text-muted-foreground">{e.details.from ?? tr("ws24.calls.706")} {arw()} {e.details.to ?? tr("ws24.calls.706")}{e.details.cross_branch ? tr("ws24.support.1093", { v0: e.details.to_school ?? "—" }) : ""}</p>}
+              {e.action === "assign" && <p className="mt-0.5 text-muted-foreground">{e.details.from ?? tr("ws24.calls.706")} {arw()} {e.details.to ?? tr("ws24.calls.706")}{e.details.cross_branch ? tr("ws24.support.1093", { v0: e.details.to_school ?? "��" }) : ""}</p>}
               {e.action === "info_requested" && e.details?.to && <p className="mt-0.5 text-muted-foreground">{tr("ws24.platformnoti.585")} {e.details.to}</p>}
               {e.action === "sla_breach" && <p className="mt-0.5 text-muted-foreground">{e.details.kind === "response" ? tr("ws24.support.1094") : tr("ws24.support.1095")}{e.details.to ? tr("ws24.support.1096", { to: e.details.to }) : tr("ws24.support.1097")}</p>}
               {e.action === "escalated" && <p className="mt-0.5 font-mono text-muted-foreground" dir="ltr">{e.details.ref}</p>}

@@ -29,7 +29,7 @@
 - المعاينة: المسار يرد 503 `intake_disabled` على POST و405 على GET. لم يُرسل أي طلب إلى الجسر الحي أو قاعدة الإنتاج.
 
 ## الأسرار المطلوبة لاحقًا (لا تُرسل في المحادثة)
-تُضاف كأسرار خادمية في المشروع عند ق��ار التفعيل:
+تُضاف كأسرار خادمية في المشروع عند قرار التفعيل:
 - `ADMS_REGISTRY_KEYS` — مصفوفة JSON لكل مؤسسة: `rikaz_org_id`, `bridge_org_id`, `base_url` (`https://attendance.kalmalki.com`), `key_id`, `secret` (≥32).
 - `ADMS_INGEST_KEYS` — مصفوفة JSON: `key_id`, `secret`, `bridge_org_id`, `rikaz_org_id`, `scope: "events:ingest"`, `enabled`, واختياريًا `not_before`/`expires_at` (يسمح بمفتاحين أثناء التدوير).
 - `ADMS_EVENTS_INTAKE=enabled` — يفتح المستقبل. بدونه 503.

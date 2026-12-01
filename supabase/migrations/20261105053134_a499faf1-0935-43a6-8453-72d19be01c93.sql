@@ -142,7 +142,7 @@ begin
   if _to < _from then raise exception 'تاريخ النهاية قبل البداية'; end if;
   if _mode='calendar' then return (_to - _from + 1); end if;
   select work_days into wd from hr_leave_settings where org_id=_org;
-  if wd is null or cardinality(wd)=0 then raise exception 'لم تُحدد أيام العمل في إعدادات الإجازات؛ يحددها المالك أو المختص أولًا'; end if;
+  if wd is null or cardinality(wd)=0 then raise exception 'لم تُحدد أيام العمل في إعدادات الإجازات؛ يحددها المالك أو المختص أول��ا'; end if;
   return (select count(*) from generate_series(_from, _to, interval '1 day') d where extract(dow from d)::int = any(wd));
 end $$;
 create or replace function public._hr_lv_balance(_emp uuid, _type uuid, _year int) returns numeric language sql stable security definer set search_path=public as

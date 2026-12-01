@@ -297,7 +297,7 @@ declare outp jsonb := '[]'; e jsonb; k text; fid text; ids text[] := '{}'; roles
     r := nullif(e->>'role','');
     if r is not null then
       if k = 'section' or r not in ('name','phone','email','birth_date','guardian_name') then raise exception 'ربط غير معروف في «%»', lbl; end if;
-      if r = any(roles) then raise exception 'الربط نفسه مستخدم ��ي حقلين («%»)', lbl; end if;
+      if r = any(roles) then raise exception 'الربط نفسه مستخدم في حقلين («%»)', lbl; end if;
       if (r='phone' and k<>'phone') or (r='email' and k<>'email') or (r='birth_date' and k<>'date') or (r in ('name','guardian_name') and k<>'text') then
         raise exception 'نوع الحقل «%» لا يناسب الربط المختار', lbl; end if;
       roles := roles || r;
@@ -871,7 +871,7 @@ language sql stable security definer set search_path to 'public' as $$
 
 create or replace function public.evt_roster(_item uuid) returns jsonb
 language plpgsql stable security definer set search_path to 'public' as $$ begin
-  if not (_evt_ok(_item, 'attend') or _evt_ok(_item, 'apps') or _evt_ok(_item, 'export')) then raise exception 'ليست لديك صلاحية كشف المشاركين' using errcode='42501'; end if;
+  if not (_evt_ok(_item, 'attend') or _evt_ok(_item, 'apps') or _evt_ok(_item, 'export')) then raise exception 'ليست لديك صلاحية كشف المشا��كين' using errcode='42501'; end if;
   return jsonb_build_object('can_mark', _evt_ok(_item, 'attend'),
     'sessions', coalesce((select jsonb_agg(jsonb_build_object('id', s.id, 'seq', s.seq, 'title', s.title, 'starts_at', s.starts_at) order by s.starts_at) from evt_sessions s where s.item_id=_item), '[]'),
     'people', coalesce((select jsonb_agg(jsonb_build_object('app_id', r.app_id, 'student_id', r.student_id, 'name', r.name, 'category', r.category, 'source', r.source, 'extra', r.extra) order by r.name) from _evt_roster(_item) r), '[]'),

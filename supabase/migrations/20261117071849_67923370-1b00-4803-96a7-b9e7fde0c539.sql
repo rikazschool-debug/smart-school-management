@@ -71,7 +71,7 @@ declare n sv4_needs; begin select * into n from sv4_needs where id=_id for updat
  if n.created_by=auth.uid() or private._sv_is_teacher(n.teacher_id) then raise exception 'لا يراجع أحد احتياجًا سجّله أو يخصه'; end if;
  if n.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ أعد التحميل'; end if;
  if n.status<>'proposed' or _decision not in ('accepted','declined') then raise exception 'قرار غير صالح لحالة الاحتياج'; end if;
- if _decision='declined' and length(trim(coalesce(_note,'')))<5 then raise exception '��بب عدم الاعتماد مطلوب'; end if;
+ if _decision='declined' and length(trim(coalesce(_note,'')))<5 then raise exception 'سبب عدم الاعتماد مطلوب'; end if;
  update sv4_needs set status=_decision,review_note=nullif(trim(_note),''),reviewed_by=auth.uid(),reviewed_at=now(),rev=rev+1,updated_at=now() where id=_id;
  perform private._sv_ev(n.org_id,n.school_id,'sv4_need',_id,_decision,jsonb_build_object('note',_note)); end $$;
 

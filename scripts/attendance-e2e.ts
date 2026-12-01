@@ -138,7 +138,7 @@ try {
   await ins(owner.c, A, "enrollments", { student_id: sFut.id, section_id: secA.id, year_id: year.id, start_date: tomorrow });
   const sEnd = await ins(owner.c, A, "students", { full_name: "تسكين منتهٍ", gender: "male" });
   await admin.from("enrollments").insert({ school_id: A, student_id: sEnd.id, section_id: secA.id, year_id: year.id, start_date: "2026-01-01", end_date: yesterday, status: "ended" });
-  const sAbs = await mkStudent("غائب ��م وصل");
+  const sAbs = await mkStudent("غائب ثم وصل");
   await admin.from("student_guardians").insert({ school_id: A, student_id: sAbs.id, guardian_id: g2.id, relationship: "أب", can_follow: true, can_pickup: true, verified: true });
   await admin.from("attendance_policies").update({ absence_review_at: "23:59" }).eq("id", pol.data);
   const earlyRev = await sec.c.rpc("build_absence_review", { _school: A, _date: today() });

@@ -35,7 +35,7 @@ mkdirSync(DIR, { recursive: true });
 const saveFx = () => writeFileSync(FX, JSON.stringify({ org, schools: [A], users: Object.values(users).map((u) => u.id), pw, ...Object.fromEntries(Object.entries(users).map(([k, v]) => [k, v.email])) }));
 saveFx();
 for (const u of ["hr2", "mgr", "emp"]) await admin.from("memberships").insert({ user_id: users[u]!.id, org_id: org, school_id: A, role: "teacher" });
-for (const a of ["view", "approve", "balances"]) await oc.rpc("perm_override_set", { _org: org, _user: users.hr2!.id, _section: "hr_leave", _action: a, _effect: "grant", _scope: "org", _reason: "تجرب��" });
+for (const a of ["view", "approve", "balances"]) await oc.rpc("perm_override_set", { _org: org, _user: users.hr2!.id, _section: "hr_leave", _action: a, _effect: "grant", _scope: "org", _reason: "تجربة" });
 const mk = async (u: string | null, n: string, no: string) => { const r = await oc.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: n, school_id: A, user_id: u ? users[u]!.id : null, job_title: "معلمة", hire_date: "2023-09-01", employee_no: no } }); if (r.error) throw r.error; if (u) await oc.rpc("hr_self_access_set", { _emp: r.data, _active: true }); return r.data as string; };
 const MG = await mk("mgr", NAMES.mgr!, "P-100"); const E = await mk("emp", NAMES.emp!, "P-101"); await mk(null, "موظف بلا حساب", "P-102");
 await admin.from("hr_assignments").update({ manager_id: MG }).eq("employee_id", E);

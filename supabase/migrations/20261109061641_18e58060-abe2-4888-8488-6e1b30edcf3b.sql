@@ -52,7 +52,7 @@ begin
   if e.user_id=auth.uid() and not is_org_owner(_org) then raise exception 'لا يعدّل الموظف ملفه الوظيفي بنفسه'; end if;
   sens := _hr_emp_ok(e.id,'sensitive');
   foreach k in array sk loop
-    if not sens and nullif(btrim(coalesce(_p->>k,'')),'') is not null then raise exception '��دخال البيانات الحساسة يحتاج صلاحية مستقلة'; end if;
+    if not sens and nullif(btrim(coalesce(_p->>k,'')),'') is not null then raise exception 'إدخال البيانات الحساسة يحتاج صلاحية مستقلة'; end if;
   end loop;
   -- validation (same rules as the form and the import)
   for k in select unnest(array['id_expiry','passport_expiry']) loop
@@ -65,7 +65,7 @@ begin
     if v <> '' and v !~ '^[A-Z]{2}[0-9]{2}[A-Z0-9]{10,30}$' then raise exception 'رقم الآيبان غير صحيح'; end if;
     if v <> '' then _p := jsonb_set(_p, array[k], to_jsonb(v)); end if;
   end loop;
-  if nullif(_p->>'mid_id','') is not null and regexp_replace(_p->>'mid_id','\s','','g') !~ '^[0-9]{5,20}$' then raise exception 'رقم هوية الوسيط أرقام فقط'; end if;
+  if nullif(_p->>'mid_id','') is not null and regexp_replace(_p->>'mid_id','\s','','g') !~ '^[0-9]{5,20}$' then raise exception 'رقم هوية ال��سي�� أرقام فقط'; end if;
 
   select * into p from hr_employee_profile where employee_id=e.id for update;
   if not found then insert into hr_employee_profile(employee_id,org_id) values(e.id,_org) returning * into p; end if;
