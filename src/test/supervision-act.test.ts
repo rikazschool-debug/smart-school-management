@@ -5,7 +5,7 @@ const full = { evidence: "متوسط المهارة منخفض في التشخي
 
 describe("improvement action completeness (mirrors _sv5_act_missing)", () => {
   it("a complete action has nothing missing", () => expect(actMissing(full)).toEqual([]));
-  it("an indicator without a baseline blocks submit", () => expect(actMissing({ ...full, indicators: [{ label: "x", baseline: "", target: "70" }] })).toEqual(["المؤشرات مع خط الأساس والمستهدف"]));
+  it("an indicator without a baseline blocks submit", () => expect(actMissing({ ...full, indicators: [{ label: "x", baseline: "", target: "70" }] })).toEqual(["المؤشرات مع خط ا��أساس والمستهدف"]));
   it("targeting students needs at least one student", () => expect(actMissing({ ...full, student_ids: [] })).toEqual(["الطلاب المستهدفون"]));
   it("targeting classes needs at least one class", () => expect(actMissing({ ...full, target_kind: "sections" })).toEqual(["الفصول المستهدفة"]));
   it("no responsible person or date blocks submit", () => expect(actMissing({ ...full, owner_id: null, due_on: null })).toEqual(["الموعد", "المسؤول"]));

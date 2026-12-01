@@ -52,7 +52,7 @@ BEGIN
   SELECT id INTO i FROM grades WHERE stage_id=_stage AND name=n AND school_id=_school;
   existing:=i IS NOT NULL;
   IF i IS NULL THEN INSERT INTO grades(school_id,stage_id,name,sort_order) VALUES(_school,_stage,n,k) RETURNING id INTO i; END IF;
-  IF EXISTS(SELECT 1 FROM school_year_grades WHERE year_id=_year AND grade_id=i) THEN RAISE EXCEPTION 'الصف ��وج��د في هذه المدرسة وهذا العام' USING errcode='23505'; END IF;
+  IF EXISTS(SELECT 1 FROM school_year_grades WHERE year_id=_year AND grade_id=i) THEN RAISE EXCEPTION 'الصف موجود في هذه المدرسة وهذا العام' USING errcode='23505'; END IF;
   INSERT INTO school_year_grades(school_id,year_id,grade_id,created_by) VALUES(_school,_year,i,auth.uid());
  END IF;
  PERFORM _access_audit(o,_school,'school_year_structure_add',auth.uid(),NULL,NULL,NULL,jsonb_build_object('year',_year,'kind',_kind,'id',i,'reused',existing),NULL);

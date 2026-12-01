@@ -69,7 +69,7 @@ export async function buildAutomationDraft(sb: SupabaseClient, orgId: string, te
   const r = reg.data as Any;
   const allEvents = ((r.events ?? []) as Any[]).filter((e) => ["tested", "wired"].includes(e.status));
   const events = allEvents.map((e) => ({ code: e.code, label: e.label }));
-  if (!events.length) return { error: "لا توجد مصادر أو أحداث متاح�� لك في مركز الأتمتة" };
+  if (!events.length) return { error: "لا توجد مصادر أو أحداث متاحة لك في مركز الأتمتة" };
   const tpls = await sb.rpc("au_tpl_list" as never, { _org: orgId } as never);
   const tplList = ((tpls.data ?? []) as Any[]).filter((t) => !t.problem).map((t) => ({ id: t.id, name: t.name, event: t.event }));
 

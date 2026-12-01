@@ -69,7 +69,7 @@ do $m$ declare f record; d text; n text; begin
     execute n;
   end loop;
   d := pg_get_functiondef('public._people_pool_v6'::regproc);
-  n := replace(d, 'not _adm_lead(_school) then raise exception ''إدارة المناوبات لمدير المدرسة والوكيل''', 'not (_adm_duty_manage(_school) or _adm_duty_setup(_school)) then raise exception ''لا تملك صلاحية إدارة المناوبات''');
+  n := replace(d, 'not _adm_lead(_school) then raise exception ''إدارة المنا��با�� لمدير المدرسة والوكيل''', 'not (_adm_duty_manage(_school) or _adm_duty_setup(_school)) then raise exception ''لا تملك صلاحية إدارة المناوبات''');
   if n = d then raise exception 'people pool duty guard not found'; end if;
   execute n;
 end $m$;
