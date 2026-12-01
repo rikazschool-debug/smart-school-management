@@ -633,7 +633,7 @@ declare c record; m record; begin
   if c is null or not (_scope_manager(c.org_id, c.school_id) or exists(select 1 from conversation_members x where x.conversation_id=_conv and x.user_id=auth.uid() and x.left_at is null and x.role='owner')) then raise exception 'تعيين المشرفين للمالك أو الإدارة فقط'; end if;
   if _role not in ('moderator','member') then raise exception 'دور غير صالح'; end if;
   select * into m from conversation_members where conversation_id=_conv and user_id=_user and left_at is null;
-  if m is null then raise exception 'ليس عضوًا'; end if;
+  if m is null then raise exception 'ل��س عضوًا'; end if;
   if m.role='owner' then raise exception 'لا يمكن تغيير دور المالك؛ انقل الملكية'; end if;
   update conversation_members set role=_role, updated_at=now() where id=m.id;
   perform _audit(c.org_id, c.school_id, _conv, null, 'role_change', jsonb_build_object('user', _user, 'role', _role));

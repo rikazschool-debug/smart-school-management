@@ -115,7 +115,7 @@
 | الحدث | القسم | المصدر | النوع | التوقيت | الحساسية | منع التكرار | الأتمتة القائمة | الحالة |
 |---|---|---|---|---|---|---|---|---|
 | إلغاء عملية سداد (`fin.payment.cancelled`) | student_finance | `sf_events (سجل الأحداث المالية المركزي)` | trigger | فوري | sensitive | collection_id | — | مرتبط ومختبَر — مدير النظام يُشعَر أصلًا عبر _sf_owners_notify والأسرة عبر _sf_notify_guardians — لا تكرار؛ المتاح: المحاسب ومدير المدرسة ومهام وطلبات مراجعة |
-| تسجيل خصم أو تسوية (`fin.discount.applied`) | student_finance | `sf_events (سجل الأحداث المالية المركزي)` | trigger | فوري | sensitive | discount_id | — | مرتبط ومختبَر — مدير النظام يُشعَر أصلًا عبر _sf_owners_notify والأسرة عبر _sf_notify_guardians �� لا تكرار؛ المتاح: المحاسب ومدير المدرسة ومهام وطلبات مراجعة |
+| تسجيل خصم أو تسوية (`fin.discount.applied`) | student_finance | `sf_events (سجل الأحداث المالية المركزي)` | trigger | فوري | sensitive | discount_id | — | مرتبط ومختبَر — مدير النظام يُشعَر أصلًا عبر _sf_owners_notify والأسرة عبر _sf_notify_guardians — لا تكرار؛ المتاح: المحاسب ومدير المدرسة ومهام وطلبات مراجعة |
 | نشر النتائج (`edu.results.published`) | bt_homework | `homework_grades (published_at)` | trigger | فوري | sensitive | homework_id | — | مرتبط ومختبَر — الأسرة تُشعَر أصلًا عبر _hw_notify — غير متاحة هنا |
 | بداية التسجيل في فعالية (`evt.registration.opened`) | evt_general | `evt_items + evt_sessions` | scan | عند الموعد | normal | item | — | مرتبط ومختبَر — الأسر تُبلَّغ عبر مسار الفعاليات القائم — للمنظمين والإدارة فقط |
 | قرب موعد فعالية (`evt.item.upcoming`) | evt_general | `evt_items + evt_sessions` | scan | يومي | normal | item+day | — | مرتبط ومختبَر — الأسر تُبلَّغ عبر مسار الفعاليات القائم — للمنظمين والإدارة فقط |
@@ -203,7 +203,7 @@
 | إنشاء مهمة متابعة (`create_followup_task`) | adm_tasks (المصدر الوحيد للتكليفات) + _adm_log + إشعار المكلّف | medium | لا | ready | مُسنِد التكليف = منشئ القاعدة؛ client_id يمنع التكرار |
 | الانتظار لمدة محددة (`wait`) | au_jobs.next_at (طابور دائم) | low | لا | ready | 5 دقائق حتى 30 يومًا |
 | إعادة التحقق من شرط (`recheck`) | _au_eval على بيانات محدّثة | low | لا | ready | خطوة «إذا» مع فرعين |
-| إنهاء مسار التنفيذ (`stop`) | المحرك | low | لا | ready | ينهي المسار |
+| إنهاء مسار التنفيذ (`stop`) | ا��محرك | low | لا | ready | ينهي المسار |
 | تنفيذ متوازٍ (`parallel`) | المحرك | low | لا | ready | 2–3 فروع |
 | تنفيذ متسلسل (`sequence`) | المحرك | low | لا | ready | ترتيب الخطوات |
 | إنشاء طلب مراجعة أو اعتماد (`request_review`) | adm_tasks + _adm_log + _notify — مسار التأكيد القائم | medium | نعم | ready | باسم النظام مع اسم القاعدة وإصدارها؛ المُسنِد هو من اعتمد القاعدة؛ يتطلب تأكيدًا بشريًا قبل الإغلاق |

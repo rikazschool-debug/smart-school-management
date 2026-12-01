@@ -212,7 +212,7 @@ create or replace function public.support_request_info(_ticket uuid, _to uuid, _
 returns uuid language plpgsql security definer set search_path=public as $$
 declare t support_tickets; rid uuid; begin
   select * into t from support_tickets where id=_ticket for update;
-  if t.id is null or not support_handler(t) then raise exception 'طلب الإفادة لمعالج التذكرة'; end if;
+  if t.id is null or not support_handler(t) then raise exception 'طلب الإفادة لمعال�� التذكرة'; end if;
   if _client_key is not null then
     select id into rid from support_info_requests where ticket_id=_ticket and asked_by=auth.uid() and client_key=_client_key;
     if rid is not null then return rid; end if;

@@ -14,7 +14,7 @@ declare sch uuid[]; r1 jsonb; r2 jsonb; r3 jsonb; r4 jsonb; h numeric; r5 jsonb;
  select coalesce(array_agg(s.id order by s.name),'{}') into sch from schools s where s.org_id=_org and s.is_active and (_school is null or s.id=_school) and private._sv3_enabled(s.id)
   and (is_org_owner(_org) or private._sv_principal(s.id) or exists(select 1 from private._sv_live(s.id)) or private._sv4_school_teacher(s.id) is not null);
  if cardinality(sch)=0 then raise exception 'لا يوجد فرع ضمن صلاحيتك في الإشراف التربوي'; end if;
- scope:=case when is_org_owner(_org) then 'المالك: كل الفروع المخت��رة'
+ scope:=case when is_org_owner(_org) then 'المالك: كل الفروع المختارة'
   when exists(select 1 from unnest(sch) x where private._sv_principal(x)) then 'مدير الفرع: فرعك'
   when exists(select 1 from unnest(sch) x where exists(select 1 from private._sv_live(x))) then 'المشرف: المعلمون في إسنادك الساري فقط'
   else 'المعلم: بياناتك فقط' end;

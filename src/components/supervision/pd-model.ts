@@ -107,7 +107,7 @@ export function programRows(p: Program[]): Cell[][] {
 }
 export const MEET_HEAD = lz(() => ([tr("ws19.pd_model.89"), tr("ws19.pd_model.73"), tr("ws19.pd_model.90"), tr("ws19.pd_model.91"), tr("ws19.pd_model.92"), tr("ws19.pd_model.93"), tr("ws19.pd_model.94"), tr("ws19.pd_model.95"), tr("ws19.pd_model.82")]));
 const LINK_KIND: Record<string, string> = lz(() => ({ plan: tr("ws19.pd_model.96"), need: tr("ws19.pd_model.97"), visit: tr("ws19.pd_model.98"), program: tr("ws19.pd_model.99") }));
-/** Counts of linked items per kind, e.g. «خطة 2، زيارة 1»; «لا روابط» when none. */
+/** Counts of linked items per kind, e.g. «خطة 2، زيارة 1»; ��لا روابط» when none. */
 export function linkSummary(l: { kind: string }[]): string {
   const c: Record<string, number> = {}; for (const x of l) c[x.kind] = (c[x.kind] ?? 0) + 1;
   const out = ["plan", "need", "visit", "program"].filter((k) => c[k]).map((k) => `${LINK_KIND[k]} ${c[k]}`); return out.length ? out.join(tr("ws19.pd_model.100")) : tr("ws19.pd_model.101");

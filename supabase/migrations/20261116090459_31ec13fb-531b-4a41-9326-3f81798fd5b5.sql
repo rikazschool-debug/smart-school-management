@@ -25,7 +25,7 @@ BEGIN
  IF q->>'type' IN ('single','truefalse','multiple') THEN
  IF jsonb_typeof(a)<>'array' OR EXISTS(SELECT 1 FROM jsonb_array_elements_text(a) x WHERE x::integer<0 OR x::integer>=jsonb_array_length(q->'options')) OR (q->>'type'<>'multiple' AND jsonb_array_length(a)>1) OR jsonb_array_length(a)<>(SELECT count(DISTINCT x) FROM jsonb_array_elements_text(a) x) THEN RAISE EXCEPTION 'إجابة غير صالحة'; END IF;
  IF a @> (q->'correct') AND (q->'correct') @> a AND jsonb_array_length(a)=jsonb_array_length(q->'correct') THEN sc:=sc+(q->>'points')::numeric; END IF;
- ELSE complete:=false; IF jsonb_typeof(a)<>'string' THEN RAISE EXCEPTION 'الإجابة النصية غير صالحة'; END IF; END IF;
+ ELSE complete:=false; IF jsonb_typeof(a)<>'string' THEN RAISE EXCEPTION 'ا��إج��بة النصية غير صالحة'; END IF; END IF;
  END LOOP;
  PERFORM save_submission_draft(_hw,jsonb_build_object('form',_form,'answers',_answers)::text,NULL);
  aid:=submit_homework(_hw,_client);

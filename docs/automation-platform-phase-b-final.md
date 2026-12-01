@@ -98,7 +98,7 @@
 | 22 | `api:duty_posts` مواقع المناوبة | إدارة المدرسة / المناوبات | مغطى | au_lookup (قائمة اختيار) | — | — | — | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | 23 | `api:duty_rosters` جداول المناوبة المنشورة | إدارة المدرسة / المناوبات | مربوط ومختَبَر | ds.api.duty_rosters | duty_rosters | 11 | — |  |
 | 24 | `api:enrollments` التسكين في الشعب | الطلاب والقبول / الطلاب وأولياء الأمور | مغطى | ds.api.students | — | — | — | علاقة داخل المصادر المرتبطة (ولي الأمر، الشعبة، التكليف الوظيفي، الموظفون) |
-| 25 | `api:event_applications` طلبات المشاركة | الأنشطة والفعاليات / الفعالي��ت والرحلات والدورات | مربوط ومختَبَر | ds.api.event_applications | evt_general | 10 | participant_name، phone، email |  |
+| 25 | `api:event_applications` طلبات المشاركة | الأنشطة والفعاليات / الفعاليات والرحلات والدورات | مربوط ومختَبَر | ds.api.event_applications | evt_general | 10 | participant_name، phone، email |  |
 | 26 | `api:event_sessions` مواعيد جلسات الفعاليات | الأنشطة والفعاليات / الفعاليات والرحلات والدورات | مربوط ومختَبَر | ds.api.event_sessions | evt_general | 10 | — |  |
 | 27 | `api:events` الأنشطة والفعاليات | الأنشطة والفعاليات / الفعاليات والرحلات والدورات | مربوط ومختَبَر | ds.api.events | evt_general | 21 | description |  |
 | 28 | `api:fee_prices` قوائم الرسوم المعتمدة | الطلاب والقبول / رسوم الطلاب والنقل | مغطى | ds.student_accounts | — | — | — | قائمة اختيار (مرجع) تُستخدم داخل الشروط |

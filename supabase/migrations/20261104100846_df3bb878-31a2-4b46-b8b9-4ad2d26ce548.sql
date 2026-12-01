@@ -23,7 +23,7 @@ begin
     insert into mt_bus_events(bus_id,actor,action,after) values (bid,me,'create',_data);
   else
     prev := to_jsonb(b);
-    if odo is not null and b.odometer is not null and odo < b.odometer then raise exception 'ق��اءة العداد لا تقل عن السابقة (%)', b.odometer; end if;
+    if odo is not null and b.odometer is not null and odo < b.odometer then raise exception 'قراءة العداد لا تقل عن السابقة (%)', b.odometer; end if;
     update mt_buses set code=trim(_data->>'code'), plate=nullif(trim(_data->>'plate'),''), model=nullif(trim(_data->>'model'),''), capacity=nullif(_data->>'capacity','')::int,
       odometer=odo, next_service_date=nullif(_data->>'next_service_date','')::date, next_service_km=nullif(_data->>'next_service_km','')::int,
       inspection_date=insp, license_expiry=lic,
@@ -78,7 +78,7 @@ begin
         perform _notify(u, b.school_id, 'maintenance', 'اقترب موعد صيانة الباص ' || b.code, 'الموعد ' || b.next_service_date, '/app/bus-maintenance?tab=buses', 'mt-bus-due:' || b.id || ':' || b.next_service_date);
       end if;
       if b.next_service_km is not null and b.odometer is not null and b.odometer >= b.next_service_km then
-        perform _notify(u, b.school_id, 'maintenance', 'بلغ الباص ' || b.code || ' مسافة الصيانة', 'العداد ' || b.odometer || ' كم — الصيانة عند ' || b.next_service_km || ' كم', '/app/bus-maintenance?tab=buses', 'mt-bus-km:' || b.id || ':' || b.next_service_km);
+        perform _notify(u, b.school_id, 'maintenance', 'بلغ الباص ' || b.code || ' مسافة الصيانة', 'العداد ' || b.odometer || ' ��م — الصيانة عند ' || b.next_service_km || ' كم', '/app/bus-maintenance?tab=buses', 'mt-bus-km:' || b.id || ':' || b.next_service_km);
       end if;
     end loop;
     n := n + 1;
