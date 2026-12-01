@@ -72,7 +72,7 @@ export const shellEn: Dict = {
   "ملفات الموظفين وكل خدمات الموارد البشرية.": "Employee files and all HR services.",
   "بياناتك الوظيفية وطلباتك لدى الموارد البشرية.": "Your employment data and HR requests.",
   "أدوار المستخدمين وصلاحياتهم في كل قسم.": "User roles and their permissions in each section.",
-  "بوابة ال��واصلات وصيانة المركبات.": "School transport and vehicle maintenance portal.",
+  "بوابة المواصلات وصيانة المركبات.": "School transport and vehicle maintenance portal.",
   "سجلات المركبات الأساسية.": "Core vehicle records.",
   // shell
   "القائمة الرئيسية": "Main menu", "مدارس تُدار بذكاء": "Smartly managed schools", "ركاز": "Rikaz", "تم تسجيل الدخول": "Signed in", "عملي": "My work", "متعدد الأدوار": "Multiple roles",
@@ -141,7 +141,7 @@ export const shellEn: Dict = {
   "تواصل أسرة": "Family contact", "محادثة داخلية": "Internal chat", "مجموعة": "Group", "محادثة طالب": "Student chat", "لجنة": "Committee", "فريق عمل": "Work team", "مجموعة مخصصة": "Custom group",
   "مجموعة فصل (قديمة)": "Class group (legacy)", "مجموعة الشعبة": "Section group", "مجموعة مادة (مؤرشفة)": "Subject group (archived)", "عادي": "Normal", "مهم": "Important", "عاجل": "Urgent",
   "هـ": "AH", "م": "CE",
-  "ين��ير": "January", "فبراير": "February", "مارس": "March", "أبريل": "April", "مايو": "May", "يونيو": "June", "يوليو": "July", "أغسطس": "August", "سبتمبر": "September", "أكتوبر": "October", "نوفمبر": "November", "ديسمبر": "December",
+  "يناير": "January", "فبراير": "February", "مارس": "March", "أبريل": "April", "مايو": "May", "يونيو": "June", "يوليو": "July", "أغسطس": "August", "سبتمبر": "September", "أكتوبر": "October", "نوفمبر": "November", "ديسمبر": "December",
   "الكادر التعليمي والإداري ": "Teaching & admin staff", "الرقم الوظيفي": "Employee no.", "الاسم": "Name", "الهوية": "National ID", "رقم الجوال": "Mobile", "المسمى الوظيفي ": "Job title", "الإسناد": "Assignment",
   "بحث في الكادر": "Search staff", "إجراءات المحددين": "Actions for selected", "لا يوجد موظفون مكلّفون بهذه المدرسة في الموارد البشرية": "No HR employees are assigned to this school", "تحديد الكادر المعروض": "Select shown staff",
   "الحالة": "Status", "تصدير": "Export", "المحددون": "Selected", "تعذّر تحميل الوسوم وإجراءات التعديل": "Could not load tags and edit actions",

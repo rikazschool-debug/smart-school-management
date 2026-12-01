@@ -275,7 +275,7 @@ declare m adm_meetings; mem uuid[]; old uuid[]; nid uuid; p uuid; ts timestamptz
       end if;
     end loop;
     foreach p in array old loop
-      if not (p = any(mem)) then perform _notify(p, _school, 'admin', 'أُ��لت من دعوة اجتماع', case when m.privacy='restricted' then '' else m.title end, '/app/admin/meetings', 'adm:meet:' || nid || ':rm' || nr || ':' || p); end if;
+      if not (p = any(mem)) then perform _notify(p, _school, 'admin', 'أُزلت من دعوة اجتماع', case when m.privacy='restricted' then '' else m.title end, '/app/admin/meetings', 'adm:meet:' || nid || ':rm' || nr || ':' || p); end if;
     end loop;
   end if;
   return jsonb_build_object('id', nid, 'rev', nr);

@@ -21,7 +21,7 @@ import { useT } from "@/i18n";
 
 /** Spreadsheet view of every invoice on one custody, for settlement review and the archive.
  *  Row decisions go through pc_expense_action (server re-checks separation of duties, limits, balance).
- *  Content changes are never written by the reviewer: "إ��ادة للتعديل" sends the invoice back to its author. */
+ *  Content changes are never written by the reviewer: "إعادة للتعديل" sends the invoice back to its author. */
 export function SettlementSheet({ orgId, custodyId, title, me, open, readOnly, orgName }: {
   orgId: string; custodyId: string; title: string; me: PcMe; open: (id: string) => void; readOnly?: boolean; orgName: string;
 }) {

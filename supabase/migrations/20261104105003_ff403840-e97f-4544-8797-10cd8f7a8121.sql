@@ -16,7 +16,7 @@ begin
   -- bus: assignment by the group owner or the bus maintenance staff (forward), never by follow-up
   if r.kind='bus' and _action='assign' then
     if _rev is not null and _rev <> r.rev then raise exception 'تم تحديث الطلب من مستخدم آخر؛ أعد التحميل' using errcode='40001'; end if;
-    if not (is_owner or is_exec or (r.status='awaiting_assign' and _mt_ok(me, r.school_id,'bus','execute'))) then raise exception 'إسناد طلبات الباصات لمدير الصيانة أ�� مالك المجموعة' using errcode='42501'; end if;
+    if not (is_owner or is_exec or (r.status='awaiting_assign' and _mt_ok(me, r.school_id,'bus','execute'))) then raise exception 'إسناد طلبات الباصات لمدير الصيانة أو مالك المجموعة' using errcode='42501'; end if;
     if r.status in ('closed','cancelled','awaiting_approval') then raise exception 'لا يمكن الإسناد في هذه الحالة'; end if;
     u := (_data->>'user')::uuid;
     if u is null or not _mt_ok(u, r.school_id, 'bus', 'execute') or _perm_owner(u, r.org_id) then raise exception 'الموظف غير مخول بتنفيذ صيانة الباصات'; end if;

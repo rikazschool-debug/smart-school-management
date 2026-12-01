@@ -26,7 +26,7 @@ try {
   check("1 owner uploads a private PDF draft", !fd.error, fd.error);
   const D1 = await owner.rpc("od_save_doc", { _org: org, _p: { kind: "ترخيص تعليمي", name: "ترخيص الأولى", doc_no: "123", school_id: S1, issued_on: "2026-01-01", expires_on: "2026-11-20", file_id: fd.id } });
   check("2 owner saves a school document with file", !D1.error, D1.error); created.push(D1.data);
-  const D2 = await owner.rpc("od_save_doc", { _org: org, _p: { kind: "سجل تجاري", name: "سجل المجموعة", school_id: null, expires_on: "2020-01-01" } });
+  const D2 = await owner.rpc("od_save_doc", { _org: org, _p: { kind: "سجل ت��ار��", name: "سجل المجموعة", school_id: null, expires_on: "2020-01-01" } });
   check("3 owner saves a group-wide document", !D2.error, D2.error); created.push(D2.data);
   const D3 = await owner.rpc("od_save_doc", { _org: org, _p: { kind: "رخصة بلدية", name: "رخصة الثانية", school_id: S2 } });
   created.push(D3.data);

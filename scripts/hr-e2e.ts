@@ -126,7 +126,7 @@ try {
   const ov = await owner.c.rpc("hr_assignment_save", { _employee: e3, _id: null, _p: { school_id: B, start_date: "2026-10-01" } });
   const bd = await owner.c.rpc("hr_assignment_save", { _employee: e3, _id: null, _p: { school_id: A, start_date: "2026-10-01", end_date: "2026-09-01" } });
   const selfMgr = await owner.c.rpc("hr_assignment_save", { _employee: e3, _id: null, _p: { school_id: A, start_date: "2027-01-01", manager_id: e3 } });
-  check("18 overlapping assignment / end before start / self as manager refused", err(ov).includes("متداخل") && err(bd).includes("قبل") && err(selfMgr).includes("المدير"), [err(ov), err(bd), err(selfMgr)]);
+  check("18 overlapping assignment / end before start / self as manager refused", err(ov).includes("متداخل") && err(bd).includes("قبل") && err(selfMgr).includes("ا��مدير"), [err(ov), err(bd), err(selfMgr)]);
 
   // 19 multi-school: e3 now in A and B → principal B sees e3; ending B assignment removes it
   const lb1 = await list(prB);

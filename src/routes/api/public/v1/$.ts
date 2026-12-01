@@ -31,7 +31,7 @@ async function handle(request: Request, splat: string | undefined): Promise<Resp
   const r = await supabaseAdmin.rpc("_api_call" as never, {
     _hash: env ? await sha256Hex(token) : "", _env: env, _ip: ip, _method: method, _path: path, _q: q, _body: body, _idem: idem,
   } as never);
-  if (r.error) return err(503, "unavailable", "الخدم�� غير متاحة مؤقتًا");
+  if (r.error) return err(503, "unavailable", "الخدمة غير متاحة مؤقتًا");
   const out = r.data as unknown as { status: number; body: unknown; headers?: Record<string, string | number> };
   const headers: Record<string, string> = { ...base };
   for (const [k, v] of Object.entries(out.headers ?? {})) headers[k] = String(v);

@@ -132,7 +132,7 @@ try {
   const sv = await s1.c.from("homework_grades").select("id").eq("homework_id", hw2);
   const gv = await g1.c.from("homework_grades").select("id").eq("homework_id", hw2);
   const fr = await g1.c.rpc("homework_report", { _course: null, _kind: "family" });
-  const famRow = (fr.data as any[] ?? []).find((x) => x["الواجب"] === "واجب قدي��");
+  const famRow = (fr.data as any[] ?? []).find((x) => x["الواجب"] === "واجب قديم");
   check("HC3b hidden from student/guardian (rows and family export)", !sv.data?.length && !gv.data?.length && famRow && famRow["الدرجة"] == null, [sv.data, gv.data, famRow]);
   const ob = await vp.c.rpc("publish_results", { _hw: hw2, _subs: [q1] });
   check("HC3c observer (vice principal) cannot reveal", !!ob.error, ob.data);

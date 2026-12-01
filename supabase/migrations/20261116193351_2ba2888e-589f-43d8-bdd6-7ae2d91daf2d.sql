@@ -61,7 +61,7 @@ BEGIN
  yr:=coalesce(r.year_id,private._gt_year(_school));
  PERFORM pg_advisory_xact_lock(hashtext('gt_nom'||stu::text));
  SELECT count(*) INTO dup FROM gt_nominations n WHERE n.student_id=stu AND n.year_id IS NOT DISTINCT FROM yr AND n.status<>'rejected' AND n.id IS DISTINCT FROM _id AND n.domains && doms;
- IF dup>0 THEN RAISE EXCEPTION 'الطالب مرشّح لهذا المجال في العام نفسه؛ أضف شاهدًا إلى الترشيح القائم'; END IF;
+ IF dup>0 THEN RAISE EXCEPTION 'الطالب مرشّح لهذا المجال في العام نفسه؛ أضف شاهدًا إلى الترشي�� القائم'; END IF;
  IF _id IS NULL THEN
   INSERT INTO gt_nominations(school_id,student_id,year_id,domains,indicators,source,status,nominated_by)
   VALUES(_school,stu,yr,doms,ind,coalesce(nullif(_p->>'source',''),'teacher'),st,auth.uid()) RETURNING id INTO nid;

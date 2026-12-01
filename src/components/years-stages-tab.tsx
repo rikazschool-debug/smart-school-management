@@ -47,7 +47,7 @@ export function YearsStagesTab({ org }: { org: string }) {
   const refresh = () => Promise.all([qc.invalidateQueries({ queryKey: ["year-structure", school, year] }), qc.invalidateQueries({ queryKey: ["opts"] })]);
   const rename = async (item: StructureItem) => {
     if (!canAdd || busy) return;
-    const next = await askText(`تعديل اسم ${item.kind === "stage" ? "المرحلة" : "الصف"} ��${item.name}» في ${where()}`, { required: true, initial: item.name, ok: "حفظ" });
+    const next = await askText(`تعديل اسم ${item.kind === "stage" ? "المرحلة" : "الصف"} «${item.name}» في ${where()}`, { required: true, initial: item.name, ok: "حفظ" });
     if (next === null || next.trim() === item.name) return;
     setBusy(true);
     try {

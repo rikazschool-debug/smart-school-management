@@ -328,7 +328,7 @@ try {
   // t6 can't teach Monday's last two → must not be suggested for a last-two slot; make a last-slot check directly
   const baseBefore = JSON.stringify((await admin.from("timetable_slots").select("id, day, period_id, teacher_id").eq("timetable_id", tt.id).order("id")).data);
   const pick = cand.find((x) => x.teacher_id !== tNoAsg.id) ?? cand[0];
-  const as = await pr.c.rpc("assign_substitute", { _absence: ab, _slot: target.slot_id, _substitute: pick.teacher_id, _reason: "تغطية" });
+  const as = await pr.c.rpc("assign_substitute", { _absence: ab, _slot: target.slot_id, _substitute: pick.teacher_id, _reason: "تغطي��" });
   const busyT = (await admin.from("timetable_slots").select("teacher_id").eq("timetable_id", tt.id).eq("day", 1).eq("period_id", target.period_id)).data!.map((x) => x.teacher_id);
   // busy teacher must be busy at the period of the slot being covered (not at another period)
   const badSlot = aff[1] ?? target;
