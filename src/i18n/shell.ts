@@ -37,7 +37,7 @@ export const shellEn: Dict = {
   "الدورات": "Courses", "طلبات المشاركة": "Participation requests", "إعدادات النماذج": "Form settings", "الملخص والمؤشرات": "Summary & indicators", "تقييمات أولياء الأمور": "Guardian ratings",
   "التقييم الشهري": "Monthly evaluation", "النماذج والإعدادات": "Forms & settings", "المجتمع المهني": "Professional community", "المكتبة الرقمية": "Digital library",
   // comm
-  "رسائلي": "My messages", "��لوارد": "Inbox", "محادثاتي الخاصة": "My private chats", "مجموعات الفصول": "Class groups", "إدارة المجموعات والإعدادات": "Manage groups & settings",
+  "رسائلي": "My messages", "الوارد": "Inbox", "محادثاتي الخاصة": "My private chats", "مجموعات الفصول": "Class groups", "إدارة المجموعات والإعدادات": "Manage groups & settings",
   "التواصل مع إدارة المدرسة": "Contact school administration", "راسل إدارة مدرستك أو المرشد الطلابي. مجموعة فصلك داخل الفصل الافتراضي.": "Message your school administration or counselor. Your class group is inside the virtual class.",
   "التواصل مع المدرسة": "Contact the school", "إدارة مدرسة الابن والمرشد الطلابي والتعاميم الموجهة إليك. مجموعات الفصول داخل الفصول الافتراضية.": "Your child's school administration, the counselor, and circulars addressed to you. Class groups are inside the virtual classes.",
   "لا يطّلع أحد على محادثة لست طرفًا فيها.": "No one can read a conversation you are not part of.",
@@ -130,7 +130,7 @@ export const shellEn: Dict = {
   "لا توجد وسوم بعد — أضفها من صفحة المدارس (قاموس الوسوم)": "No tags yet. Add them from the Schools page (tag dictionary).", "تنزيل Excel": "Download Excel", "جارٍ التجهيز…": "Preparing…",
   "يفتح نافذة الطباعة في المتصفح": "Opens the browser print dialog", "طباعة": "Print", "إضافة": "Add", "ابحث في": "Search", "الوسم": "Tag", "الوسوم: لا توجد بعد": "Tags: none yet", "الوسم: الكل": "Tag: all",
   "الفلاتر": "Filters", "فلاتر": "Filters", "جارٍ التحديث…": "Refreshing…", "التحديد": "Selection", "جميع النتائج": "All results", "محدد": "selected", "تحديد هذه الصفحة": "Select this page",
-  "تحديد جميع النتائج": "Select all results", "إلغاء التحديد": "Clear selection", "صيغة التصدير": "Export format", "تصدير المحددين": "Export selected", "لا نتائج مطابقة": "No matching results",
+  "تحديد جميع الن��ائ��": "Select all results", "إلغاء التحديد": "Clear selection", "صيغة التصدير": "Export format", "تصدير المحددين": "Export selected", "لا نتائج مطابقة": "No matching results",
   "غيّر البحث أو امسح الفلاتر.": "Change the search or clear the filters.", "لا توجد سجلات": "No records", "ابدأ بإضافة أول سجل.": "Start by adding the first record.", "إجراءات": "Actions", "تحديد": "Select",
   "السابق": "Previous", "التالي": "Next", "صفحة": "Page", "من": "of", "تعديل": "Edit", "أدخل البيانات ثم اضغط «حفظ». الحقول المميزة بعلامة": "Enter the data then press “Save”. Fields marked with",
   "تُحفظ فور الضغط": "saved as soon as you tap", "لا توجد وسوم لهذا النوع بعد — أضفها من قسم «الوسوم» في القائمة الجانبية.": "No tags for this type yet. Add them from “Tags” in the side menu.",

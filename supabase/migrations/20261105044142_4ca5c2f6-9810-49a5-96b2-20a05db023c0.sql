@@ -55,7 +55,7 @@ begin
       ttl := 'عقد ' || r.full_name || ' ينتهي بعد ' || r.left_days || ' يومًا';
       body := 'العقد ' || r.contract_no || ' ينتهي في ' || r.end_date || '.';
     end if;
-    if gap is not null then body := body || ' للتجديد المقبول فجوة ' || gap || ' يومًا دون عقد؛ عالجها.'; end if;
+    if gap is not null then body := body || ' ل��تجديد المقبول فجوة ' || gap || ' يومًا دون عقد؛ عالجها.'; end if;
     for u in select distinct v from (
         select m.user_id v from memberships m
          where m.org_id=r.org_id and m.is_active and m.role not in ('student','guardian','org_owner')

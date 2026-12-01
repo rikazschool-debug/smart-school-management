@@ -19,7 +19,7 @@ async def main():
         check("principal sees the shared report in the list", await p.get_by_text("تقرير الحضور الأسبوعي").count() > 0, (await p.locator("main").inner_text())[:300])
         await p.get_by_text("تقرير الحضور الأسبوعي").first.click(); await p.wait_for_timeout(4000)
         t = await p.locator("main").inner_text()
-        check("report view shows columns, totals and rows", "حاضر" in t and "نسبة ال��ياب" in t and t.count("\n") > 10, t[:400])
+        check("report view shows columns, totals and rows", "حاضر" in t and "نسبة الغياب" in t and t.count("\n") > 10, t[:400])
         await p.screenshot(path=f"{D}/2_view.png")
         async with p.expect_download() as dl: await p.get_by_role("button", name="Excel").click()
         x = await dl.value; check("Excel downloads", x.suggested_filename.endswith(".xlsx"), x.suggested_filename)

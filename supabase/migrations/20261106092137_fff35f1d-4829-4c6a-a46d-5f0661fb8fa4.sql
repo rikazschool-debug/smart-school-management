@@ -91,7 +91,7 @@ create or replace function public._hr_pm_range(_kind text, _df date, _dt date, _
     else tsrange(_df + _tf, _df + _tt) end $$;
 
 create or replace function public._hr_pm_label(_kind text) returns text language sql immutable as $$
-  select case _kind when 'early_exit' then 'خروج م��كر' when 'late_arrival' then 'إذن تأخر حضور' when 'mission' then 'مأمورية عمل'
+  select case _kind when 'early_exit' then 'خروج مبكر' when 'late_arrival' then 'إذن تأخر حضور' when 'mission' then 'مأمورية عمل'
     when 'out_return' then 'خروج وعودة أثناء الدوام' when 'absence' then 'غياب' else _kind end $$;
 
 create or replace function public._hr_pm_check(_emp uuid, _p jsonb, _except uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
@@ -307,7 +307,7 @@ begin
       if rm is null or rm <= 0 then errs := errs || 'الرصيد المتبقي غير صحيح';
       elsif am is not null and rm > am then errs := errs || 'المتبقي أكبر من مبلغ السلفة'; end if;
       if ia is null or ia <= 0 then errs := errs || 'قيمة القسط غير صحيحة'; end if;
-      if sm is null then errs := errs || 'شهر بداية الاستقطاع غير صحيح'; elsif sm < cm then errs := errs || 'شهر بداية الاستقطاع مضى'; end if;
+      if sm is null then errs := errs || 'شهر بداية الاستقطاع غير صحيح'; elsif sm < cm then errs := errs || 'ش��ر بداية الاستقطاع مضى'; end if;
       if e.id is not null then
         k := 'open-adv:' || e.id;
         if k = any(seen) then errs := errs || 'الموظف مكرر في الملف'; end if;

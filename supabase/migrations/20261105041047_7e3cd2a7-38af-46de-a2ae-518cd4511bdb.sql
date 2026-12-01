@@ -246,7 +246,7 @@ create or replace function public.hr_doc_upload_start(_org uuid, _p jsonb, _name
 declare e hr_employees; t hr_doc_types; d hr_documents; staff boolean; self boolean; pol record; fid uuid := gen_random_uuid(); vid uuid := gen_random_uuid(); path text; ver int; sch uuid; cid uuid;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
-  if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية م��قو�� لهذه المؤسسة'; end if;
+  if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
   if nullif(_p->>'document_id','') is not null then
     select * into d from hr_documents where id=(_p->>'document_id')::uuid and org_id=_org for update;
     if not found then raise exception 'غير موجود أو غير مصرح'; end if;

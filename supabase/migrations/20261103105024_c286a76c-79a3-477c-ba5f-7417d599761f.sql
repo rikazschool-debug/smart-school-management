@@ -827,7 +827,7 @@ begin
   for c in select x.* from pc_custodies x where x.status in ('disbursed','settling') and section_enabled(x.org_id, 'finance') loop
     st := _pc_settings(c.org_id);
     if c.settle_due < today then
-      perform _pc_notify(c.holder_id, c.school_id, 'تأخرت تسوية عهدتك', c.ref || ' — كان موعدها ' || c.settle_due, 'pc-od:' || c.id || ':' || c.settle_due);
+      perform _pc_notify(c.holder_id, c.school_id, 'تأخرت تسوية عهدتك', c.ref || ' — كا�� موعدها ' || c.settle_due, 'pc-od:' || c.id || ':' || c.settle_due);
       perform _pc_notify_can(c.org_id, c.school_id, 'approve', array[c.holder_id], 'عهدة متأخرة التسوية', c.ref || ' — ' || _pc_name(c.holder_id), 'pc-od-m:' || c.id || ':' || c.settle_due);
       n := n + 1;
     elsif c.settle_due <= today + st.due_soon_days then

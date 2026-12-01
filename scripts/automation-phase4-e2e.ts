@@ -72,7 +72,7 @@ try {
     "evt.registration.closed": async () => { await ins("evt_items", { org_id: org, school_id: S, kind: "general", title: "فعالية مغلقة", created_by: pr.id, status: "published", reg_closes: new Date(Date.now() - 3600e3).toISOString() }); },
     "api.key.expiring": async () => { const k = await ins("api_keys", { org_id: org, name: "مفتاح", system_name: "نظام", env: "test", key_hash: crypto.randomUUID(), key_hint: "ab", status: "active", expires_at: new Date(Date.now() + 10 * 864e5).toISOString() }); M["key"] = k.id; },
     "api.webhook.failed": async () => { const w = await ins("api_webhooks", { org_id: org, key_id: M["key"], name: "hook", url: "https://example.com/h", secret: "s" }); await ins("api_deliveries", { org_id: org, webhook_id: w.id, event: "x", payload: {}, status: "failed" }); },
-    "health.awareness.upcoming": async () => { const c = await ins("health_calendar", { title: "يوم تو��وي (اختبار)", starts_on: day(5), ends_on: day(5), source_year: 2026, source_url: "https://example.com" }); calIds.push(c.id); },
+    "health.awareness.upcoming": async () => { const c = await ins("health_calendar", { title: "يوم توعوي (اختبار)", starts_on: day(5), ends_on: day(5), source_year: 2026, source_url: "https://example.com" }); calIds.push(c.id); },
   };
   const recips: Record<string, [string[], any]> = {
     "adm.task.overdue": [["assigner"], pr], "adm.request.stale": [["handler"], pr], "att.student.repeated": [["counselor"], co], "fin.due.overdue": [["owner"], null],
