@@ -96,7 +96,7 @@ try {
   check("7 open registration without published form refused", !!(await R(p1, "evt_set_status", { _id: C1, _rev: rev, _action: "open_reg" })).e);
   check("8 field with markup refused", !!(await R(p1, "evt_form_save", { _item: C1, _rev: (await R(p1, "evt_form_get", { _item: C1 })).d.draft_rev, _fields: [{ id: "x", kind: "text", label: "<script>alert(1)</script>" }] })).e);
   const fields = [
-    { id: "sec1", kind: "section", label: "بيانات المش��رك" },
+    { id: "sec1", kind: "section", label: "بيانات المشارك" },
     { id: "pname", kind: "text", label: "اسم المشارك", required: true, role: "name" },
     { id: "bdate", kind: "date", label: "تاريخ الميلاد", required: true, role: "birth_date" },
     { id: "gphone", kind: "phone", label: "جوال ولي الأمر", required: true, role: "phone", audience: "external" },

@@ -338,7 +338,7 @@ begin
     values (c.org_id, _id, 'disburse', c.amount, _pc_ref(c.org_id, 'move', 'MV'), _method, nullif(btrim(coalesce(_external_ref,'')),''), _file, _doc_date, nullif(btrim(coalesce(_note,'')),''), me, _key) returning id into mid;
   update pc_custodies set status='disbursed', rev=rev+1, updated_at=now() where id=_id;
   perform _pc_log(c.org_id, 'custody', _id, 'disburse', jsonb_build_object('status', c.status), jsonb_build_object('status','disbursed','move',mid,'amount',c.amount,'method',_method), _note);
-  perform _pc_notify(c.holder_id, c.school_id, 'صُرفت عهدتك — أكّد ا��استلام', c.ref || ' — ' || c.amount || ' ريال', 'pc-c-paid:' || mid);
+  perform _pc_notify(c.holder_id, c.school_id, 'صُرفت عهدتك — أكّد الاستلام', c.ref || ' — ' || c.amount || ' ريال', 'pc-c-paid:' || mid);
   return mid;
 end $$;
 
@@ -545,7 +545,7 @@ begin
   if r.status <> 'pending' then raise exception 'تم البت فيه مسبقًا'; end if;
   if _collect then
     select id into f from files where source_type='pc' and category='refund' and source_id=_id order by created_at desc limit 1;
-    if f is null then raise exception 'إثبات التحصيل مطلوب'; end if;
+    if f is null then raise exception 'إ��با�� التحصيل مطلوب'; end if;
     insert into pc_moves(org_id, custody_id, kind, amount, ref, file_id, expense_id, doc_date, note, actor)
       values (r.org_id, c.id, 'refund', r.amount, _pc_ref(r.org_id, 'move', 'MV'), f, r.expense_id, _pc_today(), r.reason, me) returning id into mid;
   elsif length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;

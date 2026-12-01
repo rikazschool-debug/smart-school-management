@@ -31,7 +31,7 @@ begin
     return nid;
   end if;
   select * into r from schools where id=_id for update;
-  if r.id is null or r.org_id <> _org or not (is_platform_admin() or is_org_owner(r.org_id)) then raise exception 'ليست لديك صلاحية لهذا الإجراء'; end if;
+  if r.id is null or r.org_id <> _org or not (is_platform_admin() or is_org_owner(r.org_id)) then raise exception 'ليست لديك صلاحية ��هذا الإجراء'; end if;
   if exists(select 1 from schools where org_id=r.org_id and id<>r.id and lower(name)=lower(nm)) then raise exception 'توجد مدرسة بالاسم نفسه في المؤسسة'; end if;
   update schools set name=nm, code=nullif(trim(_code),''), city=nullif(trim(_city),''), stage_type=nullif(trim(_stage_type),'') where id=_id;
   perform _access_audit(r.org_id, r.id, 'school_update', null, null, null,

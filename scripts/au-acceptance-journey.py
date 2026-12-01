@@ -10,7 +10,7 @@ from session_login import sign_in
 F = json.load(open("/tmp/browser/aud/fixture.json")); D = Path("/tmp/browser/au-accept"); B = "http://localhost:8080"
 expect.set_options(timeout=30_000)
 ONLY = os.environ.get("ONLY")
-SC = [("1-المالية", "مطالبة أولياء الأمور بالمتأخرات"), ("2-الوثائق", "متابعة انتهاء وثائق وتراخيص المدارس"),
+SC = [("1-المالية", "مطالبة أولياء الأمور بالمتأخرات"), ("2-الو��ائق", "متابعة انتهاء وثائق وتراخيص المدارس"),
       ("3-التقارير", "تقرير الحضور الأسبوعي"), ("4أ-صيانة المباني", "متابعة طلبات الصيانة المتأخرة"),
       ("4ب-الحافلات", "متابعة رخص وفحص الحافلات وموعد صيانتها"), ("5-الموارد البشرية", "طلب خطاب تجديد عقد"),
       ("6-تشغيلية بلا رسائل", "تقرير تشغيلي بطلبات الصيانة المفتوحة")]
@@ -19,7 +19,7 @@ if not K.startswith("sb_"): H["Authorization"] = "Bearer " + K
 def rule(rid): return requests.get(os.environ["SUPABASE_URL"] + f"/rest/v1/au_rules?id=eq.{rid}&select=name,active,approved_version,stage", headers=H).json()[0]
 results = []
 async def designer_cycle(p, tag):
-    await expect(p.get_by_role("button", name="تحقق ومحاك��ة")).to_be_visible(timeout=30_000)
+    await expect(p.get_by_role("button", name="تحقق ومحاكاة")).to_be_visible(timeout=30_000)
     rid = re.search(r"rule=([0-9a-f-]{36})", p.url).group(1)
     name = p.get_by_label("اسم القاعدة") if await p.get_by_label("اسم القاعدة").count() else None
     if name is None:

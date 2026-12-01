@@ -333,7 +333,7 @@ begin
     if r.assignee_id = u then raise exception 'الطلب مسند لهذا الموظف بالفعل'; end if;
     update mt_requests set assignee_id=u, status='assigned', accepted_at=null, rev=rev+1, updated_at=now() where id=_id returning * into n;
     perform _mt_ev(_id, case when r.assignee_id is null then 'assign' else 'reassign' end, 'public', body, jsonb_build_object('assignee',r.assignee_id), jsonb_build_object('assignee',u));
-    perform _mt_note(n, u, 'أُسند إليك طلب ��يا��ة', 'assign:'||u||':'||n.rev);
+    perform _mt_note(n, u, 'أُسند إليك طلب صيانة', 'assign:'||u||':'||n.rev);
     if r.assignee_id is not null then perform _mt_note(n, r.assignee_id, 'أُعيد إسناد الطلب لغيرك', 'unassign:'||r.assignee_id||':'||n.rev); end if;
 
   elsif _action = 'claim' then

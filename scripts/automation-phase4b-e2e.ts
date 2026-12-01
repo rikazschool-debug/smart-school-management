@@ -126,7 +126,7 @@ try {
     const rp = await rule("إلغاء دفعة للمدير", "fin.payment.cancelled", event(["principal"], "أُلغيت دفعة-مدير"));
     const rd = await rule("تعديل خصم", "fin.discount.applied", event(["accountant"], "تعديل خصم يدوي", { when: { var: "action", op: "eq", value: "discount_edit" } }));
     for (const x of [rc, rp, rd]) await go(x);
-    await ins("sf_events", { org_id: org, school_id: S, student_id: st2.id, action: "collection_reverse", before_data: { amount: 150, method: "cash" }, after_data: { amount: 150 }, reason: "خطأ إدخال", actor: acc.id });
+    await ins("sf_events", { org_id: org, school_id: S, student_id: st2.id, action: "collection_reverse", before_data: { amount: 150, method: "cash" }, after_data: { amount: 150 }, reason: "خطأ ��دخال", actor: acc.id });
     await ins("sf_events", { org_id: org, school_id: S, student_id: st2.id, action: "discount_apply", after_data: { amount: 50, discount: "خصم" }, actor: null });
     await ins("sf_events", { org_id: org, school_id: S, student_id: st2.id, action: "discount_edit", after_data: { amount: 80 }, reason: "تعديل", actor: acc.id });
     await tick(); await tick();

@@ -20,7 +20,7 @@ async def main():
         br = await pw.chromium.launch(headless=True)
         o = await login(br, "owner")
         await o.goto(B + "/app/teachers"); await o.wait_for_timeout(4000)
-        check("1 authorized: ID column with stored ID", await o.get_by_text("الهوية / الإقامة").count() >= 1 and await o.get_by_text(F["nidA"]).count() >= 1)
+        check("1 authorized: ID column with stored ID", await o.get_by_text("الهوية / ال��قامة").count() >= 1 and await o.get_by_text(F["nidA"]).count() >= 1)
         await o.screenshot(path=SH + "1_owner_teachers.png")
         # add
         await o.get_by_role("button", name="إضافة", exact=True).click(); await o.wait_for_timeout(1000)

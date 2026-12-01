@@ -263,7 +263,7 @@ begin
   if t.needs_expiry and nullif(_p->>'expires_on','') is null then raise exception 'تاريخ الانتهاء مطلوب لهذا النوع'; end if;
   if nullif(_p->>'issued_on','') is not null and nullif(_p->>'expires_on','') is not null and (_p->>'expires_on')::date < (_p->>'issued_on')::date then raise exception 'تاريخ الانتهاء قبل تاريخ الإصدار'; end if;
   cid := nullif(_p->>'contract_id','')::uuid;
-  if cid is not null and not exists(select 1 from hr_contracts where id=cid and employee_id=e.id) then raise exception 'العقد لا يخص هذ�� الموظف'; end if;
+  if cid is not null and not exists(select 1 from hr_contracts where id=cid and employee_id=e.id) then raise exception 'العقد لا يخص هذا الموظف'; end if;
   sch := _hr_emp_school(e.id);
   select * into pol from _file_policy(sch);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;

@@ -45,7 +45,7 @@ async def main():
             await h.wait_for_timeout(1000)
         check("4 HR links file; status «مرتبط — غير مفعّل»", "مرتبط — غير مفعّل" in await card.inner_text(), await card.inner_text())
         await pr.reload(); await pr.wait_for_timeout(2500); await settle(pr)
-        check("5 linked not active: page says not activated, no menu item", "غير مفعّل" in await pr.locator("main").inner_text() and await pr.get_by_role("link", name="ملفي الوظيفي").count() == 0)
+        check("5 linked not active: page says not activated, no menu item", "غير مفع��ل" in await pr.locator("main").inner_text() and await pr.get_by_role("link", name="ملفي الوظيفي").count() == 0)
         await card.get_by_role("button", name="تفعيل الوصول").click(); await h.wait_for_timeout(3000)
         check("6 HR activates; shows who/when", "مفعّل" in await card.inner_text() and "مسؤولة الموارد البشرية" in await card.inner_text(), await card.inner_text())
         await h.screenshot(path=SH + "hr_active.png")

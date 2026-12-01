@@ -17,7 +17,7 @@ async def main():
         p.on("console", lambda m: m.type == "error" and print("CONSOLE ERROR:", m.text))
         try:
             await sign_in(p, B, F["owner"], F["pw"], "/app/automation?tab=templates")
-            box = p.get_by_role("region", name="إنشاء مسودة بمساعدة سند")
+            box = p.get_by_role("region", name="إنشاء مسو��ة بمساعدة سند")
             await expect(box.get_by_label("وصف الأتمتة المطلوبة")).to_be_visible(timeout=90_000)
             await box.get_by_label("وصف الأتمتة المطلوبة").fill(TEXT)
             await box.get_by_role("button", name="إعداد المسودة").click()

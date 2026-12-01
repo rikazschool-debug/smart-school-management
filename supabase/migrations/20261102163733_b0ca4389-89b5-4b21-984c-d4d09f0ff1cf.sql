@@ -299,7 +299,7 @@ create or replace function public.adm_meeting_rsvp(_id uuid, _rsvp text, _note t
 declare m adm_meetings; x adm_meeting_members; begin
   select * into m from adm_meetings where id=_id;
   select * into x from adm_meeting_members where meeting_id=_id and user_id=auth.uid() for update;
-  if m.id is null or x.user_id is null then raise exception 'الرد على الدعوة ل��مد��وين فقط'; end if;
+  if m.id is null or x.user_id is null then raise exception 'الرد على الدعوة للمدعوين فقط'; end if;
   if m.status <> 'scheduled' then raise exception 'الاجتماع غير متاح للرد'; end if;
   if _rsvp not in ('accepted','declined') then raise exception 'رد غير صالح'; end if;
   if x.rsvp = _rsvp and coalesce(x.rsvp_note,'') = coalesce(nullif(btrim(_note),''),'') then return; end if;
@@ -375,7 +375,7 @@ declare m adm_meetings; did uuid; tid uuid; mid uuid; due date; who uuid; body t
   who := (_d->>'assignee')::uuid;
   if not _adm_staff(m.school_id, who) then raise exception 'مسؤول التنفيذ يجب أن يكون من موظفي المدرسة'; end if;
   due := (_d->>'due_date')::date;
-  if due is null or due < school_today() then raise exception 'حدد موعدًا من اليوم فصاعدًا'; end if;
+  if due is null or due < school_today() then raise exception 'حدد موعدًا من اليوم فصاعدً��'; end if;
   if coalesce(_d->>'priority','normal') not in ('low','normal','high') then raise exception 'أولوية غير صالحة'; end if;
   select id into mid from adm_minutes where meeting_id=_meeting order by version desc limit 1;
   did := gen_random_uuid();

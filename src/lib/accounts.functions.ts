@@ -283,7 +283,7 @@ export const createStaffAccount = createServerFn({ method: "POST" })
     if (d.existingUserId) { if (!UUID.test(d.existingUserId)) throw new Error("حساب غير صالح"); return d; }
     const u = (d.username ?? "").trim().toLowerCase();
     if (!USERNAME.test(u)) throw new Error("اسم المستخدم: 3–30 حرفًا إنجليزيًا صغيرًا أو أرقامًا أو . _ -");
-    if ((d.fullName ?? "").trim().length < 3) throw new Error("اسم الموظف مطلوب");
+    if ((d.fullName ?? "").trim().length < 3) throw new Error("اسم المو��ف مطلوب");
     const err = strongEnough(d.password ?? ""); if (err) throw new Error(err);
     return { ...d, username: u };
   })

@@ -6,7 +6,7 @@ describe("referral rules", () => {
     expect(refIssues({ description: "قصير", plan: {} }, "2026-11-16")).toHaveLength(2);
   });
   it("rejects a future observation date", () => {
-    expect(refIssues({ description: "لاح��ت تكرار التأخر عن الحصة الأولى", plan: { observed_on: "2026-11-20" } }, "2026-11-16")).toEqual(["تاريخ الملاحظة لا يكون في المستقبل"]);
+    expect(refIssues({ description: "لاحظت تكرار التأخر عن الحصة الأولى", plan: { observed_on: "2026-11-20" } }, "2026-11-16")).toEqual(["تاريخ الملاحظة لا يكون في المستقبل"]);
   });
   it("allows sending a complete referral", () => {
     expect(refIssues({ description: "لاحظت تكرار التأخر عن الحصة الأولى", plan: { observed_on: "2026-11-15" } }, "2026-11-16")).toEqual([]);

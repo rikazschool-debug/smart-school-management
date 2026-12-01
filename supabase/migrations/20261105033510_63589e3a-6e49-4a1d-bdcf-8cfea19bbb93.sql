@@ -116,7 +116,7 @@ begin
   select * into e from hr_employees where id=_c.employee_id;
   select name into sname from schools where id=_c.school_id;
   b := t.body;
-  b := replace(b,'{{الاسم}}',coalesce(e.full_name,'')); b := replace(b,'{{الرقم_الوظيفي}}',coalesce(e.employee_no,''));
+  b := replace(b,'{{الاسم}}',coalesce(e.full_name,'')); b := replace(b,'{{��لر��م_الوظيفي}}',coalesce(e.employee_no,''));
   b := replace(b,'{{الوظيفة}}',coalesce(_d->>'job_title','')); b := replace(b,'{{المدرسة}}',coalesce(sname,''));
   b := replace(b,'{{رقم_العقد}}',_c.contract_no); b := replace(b,'{{البداية}}',coalesce(_d->>'start_date',''));
   b := replace(b,'{{النهاية}}',coalesce(_d->>'end_date','غير محددة'));

@@ -418,7 +418,7 @@ create or replace function public.adm_duty_request_change(_id uuid, _kind text, 
 declare a adm_duty_assignments; cid uuid; pub uuid; begin
   a := _duty_assignment_mine(_id);
   if a.status <> 'assigned' then raise exception 'المناوبة لم تعد مسندة إليك'; end if;
-  if _kind not in ('excuse','change') then raise exception 'ن��ع غير صالح'; end if;
+  if _kind not in ('excuse','change') then raise exception 'نوع غير صالح'; end if;
   if coalesce(btrim(_reason),'') = '' then raise exception 'اكتب السبب'; end if;
   select id into cid from adm_duty_changes where assignment_id=_id and status='open';
   if cid is not null then return cid; end if;
