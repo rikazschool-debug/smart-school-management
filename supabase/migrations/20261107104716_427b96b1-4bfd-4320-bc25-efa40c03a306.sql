@@ -163,7 +163,7 @@ create or replace function public.support_holiday_delete(_id uuid) returns void 
 declare o uuid;
 begin
   select org_id into o from support_holidays where id=_id;
-  if o is null or not _support_settings_ok(o) then raise exception 'غير م��رح'; end if;
+  if o is null or not _support_settings_ok(o) then raise exception 'غير مصرح'; end if;
   delete from support_holidays where id=_id;
 end $$;
 

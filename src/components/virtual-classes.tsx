@@ -137,7 +137,7 @@ function Attendance({ s, back }: { s: Row; back: () => void }) {
   const q = useQuery({ queryKey: ["vc-att", s.id], queryFn: () => rpc("vc_attendance", { _id: s.id }), refetchInterval: 15000 });
   return (
     <div className="space-y-2">
-      <button className="text-sm text-primary" onClick={back}>{tl("→ ال��صص")}</button>
+      <button className="text-sm text-primary" onClick={back}>{tl("→ الحصص")}</button>
       <h3 className="font-semibold">{tr("حضور: {t}", { t: s.title })}</h3>
       <p className="text-xs text-muted-foreground">{s.course} · {fmt(s.starts_at)}</p>
       {q.isLoading ? <LoadingState /> : q.error ? <ErrorState message={arabicError(q.error)} /> : (

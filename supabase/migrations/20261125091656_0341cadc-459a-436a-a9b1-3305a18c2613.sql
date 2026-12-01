@@ -233,7 +233,7 @@ begin
     return jsonb_build_object('webhook', _api_hook_view(w), 'secret', secret);
   end if;
   select * into old from api_webhooks where id = _id and org_id = _org for update;
-  if old.id is null then raise exception 'الإشعار غير مو��ود'; end if;
+  if old.id is null then raise exception 'الإشعار غير موجود'; end if;
   update api_webhooks set key_id = k.id, name = btrim(coalesce(_p->>'name', '')), url = _p->>'url', events = ev, school_ids = sch, include_data = coalesce((_p->>'include_data')::boolean, false), updated_at = now()
   where id = _id returning * into w;
   insert into api_key_changes(key_id, org_id, actor, action, before, after) values (k.id, _org, auth.uid(), 'webhook_update', _api_hook_view(old), _api_hook_view(w));

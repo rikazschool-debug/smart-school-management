@@ -130,7 +130,7 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' && isset( $_POST['almalki_register_no
                 $wa_text .= "\u{1F46A} *اسم ولي الأمر:* {$parent_name}\n";
                 $wa_text .= "\u{1F4DE} *رقم التواصل:* {$phone}\n";
                 if ( ! empty( $email ) ) {
-                    $wa_text .= "\u{1F4E7} *البريد الإلكتروني:* {$email}\n";
+                    $wa_text .= "\u{1F4E7} *ال��ريد الإلكتروني:* {$email}\n";
                 }
                 if ( ! empty( $notes ) ) {
                     $wa_text .= "\u{1F4DD} *ملاحظات:* {$notes}\n";
@@ -355,7 +355,7 @@ $post_school = $_POST['school'] ?? '';
           <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;">
             <li style="display:flex;align-items:flex-start;gap:10px;font-size:.88rem;color:#374151;line-height:1.65;">
               <span style="width:20px;height:20px;border-radius:50%;background:var(--almalki-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.65rem;flex-shrink:0;margin-top:2px;">✓</span>
-              اجتياز السن النظامي ا��محدد من وزارة التعليم للالتحاق بالصف الأول الابتدائي.
+              اجتياز السن النظامي المحدد من وزارة التعليم للالتحاق بالصف الأول الابتدائي.
             </li>
             <li style="display:flex;align-items:flex-start;gap:10px;font-size:.88rem;color:#374151;line-height:1.65;">
               <span style="width:20px;height:20px;border-radius:50%;background:var(--almalki-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.65rem;flex-shrink:0;margin-top:2px;">✓</span>
@@ -392,7 +392,7 @@ $post_school = $_POST['school'] ?? '';
 
     </div><!-- /row -->
 
-    <!-- المستندات المطلوبة -->
+    <!-- المست��دات المطلوبة -->
     <div class="cond-card" data-delay="360"
          style="background:#fff;border-radius:22px;padding:36px 32px;box-shadow:0 8px 32px rgba(2,48,127,.09);">
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:26px;">

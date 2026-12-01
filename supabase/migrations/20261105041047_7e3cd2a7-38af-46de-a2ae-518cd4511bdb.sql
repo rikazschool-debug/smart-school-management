@@ -175,7 +175,7 @@ begin
   if exists(select 1 from unnest(kinds) k where k not in ('fixed','open','part_time','temporary')) then raise exception 'نوع عقد غير صحيح'; end if;
   select coalesce(array_agg(distinct x::int order by x::int desc),'{}') into days from jsonb_array_elements_text(coalesce(_p->'alert_days','[]')) x;
   if exists(select 1 from unnest(days) x where x < 1 or x > 365) or array_length(days,1) > 6 then raise exception 'مواعيد التنبيه بين 1 و365 يومًا (ستة على الأكثر)'; end if;
-  if array_length(days,1) > 0 and not coalesce((_p->>'needs_expiry')::boolean,false) then raise exception 'التنبيه يحتاج تفعيل تا��يخ الانتهاء'; end if;
+  if array_length(days,1) > 0 and not coalesce((_p->>'needs_expiry')::boolean,false) then raise exception 'التنبيه يحتاج تفعيل تاريخ الانتهاء'; end if;
   if _id is null then
     insert into hr_doc_types(org_id,name,confidential,needs_number,needs_expiry,employee_upload,required_all,required_kinds,alert_days,updated_by)
     values(_org,nm,coalesce((_p->>'confidential')::boolean,false),coalesce((_p->>'needs_number')::boolean,false),coalesce((_p->>'needs_expiry')::boolean,false),

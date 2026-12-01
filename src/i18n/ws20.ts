@@ -121,7 +121,7 @@ const ar: Dict = {
   "au.templates.104": "كل المدارس المتاحة لي",
   "au.templates.105": "مستوى المخاطر المعروض محسوب لكل المدارس، ويُعاد حسابه حسب النطاق عند الحفظ. ينشئ القالب قاعدة مستقلة كمسودة غير مفعّلة. القنوات داخلية فقط، ويمكن إضافة قالب واتساب معتمد لاحقًا من المصمم. التحقق والمحاكاة والاعتماد والتفعيل تبقى خطوات منفصلة.",
   "au.templates.106": "استخدام القالب وإنشاء مسودة",
-  "au.templates.107": "لإنشاء مسودة تحتاج صلاحية المصمم وتفو��ضًا ساريًا.",
+  "au.templates.107": "لإنشاء مسودة تحتاج صلاحية المصمم وتفويضًا ساريًا.",
   "au.templates.108": "اعتماد القالب",
   "au.templates.109": "إرجاع لمسودة",
   "au.templates.110": "أرشفة",
@@ -625,7 +625,7 @@ const ar: Dict = {
   "au.d_flow.12": "اختر المكلَّف",
   "au.d_flow.13": "اكتب عنوان المهمة",
   "au.d_flow.14": "مدة الإنجاز من 1 إلى 30 يومًا",
-  "au.d_flow.15": "اختر المراجع",
+  "au.d_flow.15": "اخ��ر المراجع",
   "au.d_flow.16": "اكتب عنوان الطلب",
   "au.d_flow.17": "اكتب سبب المراجعة",
   "au.d_flow.18": "مدة المراجعة من 1 إلى 30 يومًا",
@@ -2323,7 +2323,7 @@ const en: Dict = {
   "محاولات كثيرة؛ انتظر قليلًا ثم حاول مجددًا.": "Too many attempts; wait a moment and try again.",
   "لم يتم تأكيد البريد الإلكتروني بعد.": "The email address has not been confirmed yet.",
   "تعذّر الاتصال بالإنترنت، ولم يُحفظ شيء. ما كتبته باقٍ في الصفحة؛ أعد المحاولة بعد عودة الاتصال.": "Could not connect to the internet and nothing was saved. What you typed is still on the page; try again once you are back online.",
-  "عدّل شخص آخر هذا السجل بعد فتحك له، فلم تُحفظ تعديلاتك حتى لا تُمحى تعديلاته. انسخ ما كتبته ثم أعد فت�� السجل.": "Someone else edited this record after you opened it, so your changes were not saved to avoid overwriting theirs. Copy what you typed, then reopen the record.",
+  "عدّل شخص آخر هذا السجل بعد فتحك له، فلم تُحفظ تعديلاتك حتى لا تُمحى تعديلاته. انسخ ما كتبته ثم أعد فتح السجل.": "Someone else edited this record after you opened it, so your changes were not saved to avoid overwriting theirs. Copy what you typed, then reopen the record.",
 };
 
 registerDict("ar", ar);

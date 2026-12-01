@@ -168,7 +168,7 @@ create or replace function public.adm_set_form_status(_id uuid, _status text) re
 declare f adm_forms; begin
   select * into f from adm_forms where id=_id for update;
   if f.id is null or not _adm_principal(f.school_id) then raise exception 'غير مصرح'; end if;
-  if _status not in ('active','archived') then raise exception 'حالة غير صالحة'; end if;
+  if _status not in ('active','archived') then raise exception 'حالة ��ير صالحة'; end if;
   if f.status = _status then return; end if;
   if _status='active' then
     if f.status<>'draft' then raise exception 'يُفعّل الإصدار المسودة فقط'; end if;

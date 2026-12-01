@@ -154,7 +154,7 @@ export const askSanad = createServerFn({ method: "POST" })
       pick("حصص الجدول", sc(sb.from("timetable_slots").select("day,period_id,section_id,teacher_id,course_id", { count: "exact" }).limit(120))),
     ]);
     const facts = Object.fromEntries(parts.filter(Boolean) as [string, unknown][]);
-    const system = `أنت «سند»، مساعد منصة ركاز لإدارة المدارس. المستخدم الحالي: ${data.roleLabel || "مستخدم"}.
+    const system = `أن�� «سند»، مساعد منصة ركاز لإدارة المدارس. المستخدم الحالي: ${data.roleLabel || "مستخدم"}.
 القواعد:
 - أجب بالعربية فقط، بإيجاز ووضوح، واستخدم قوائم نقطية (-) و**الغامق** فقط، دون جداول.
 - أجب فقط عن بيانات المستخدم الواردة في «السجلات المتاحة» أدناه، أو عن كيفية استخدام أقسام منصة ركاز.
@@ -175,7 +175,7 @@ ${staff ? "" : "- المستخدم ولي أمر/طالب: أجب فقط عن ب
 السجلات المتاحة (JSON):
 ${JSON.stringify(facts).slice(0, 30000)}`;
     const model=process.env['GEMINI_MODEL'] || 'gemini-3-flash-preview';
-    if(!/^[a-z0-9.-]+$/.test(model))return {error:'إعداد نم��ذج Gemini غير صالح'};
+    if(!/^[a-z0-9.-]+$/.test(model))return {error:'إعداد نموذج Gemini غير صالح'};
     const body = { systemInstruction: { parts: [{ text: system }] }, contents: toContents(data.messages) };
     const call = (m: string, ms: number, plain = false) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
       method: "POST",
