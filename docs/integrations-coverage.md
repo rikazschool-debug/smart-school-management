@@ -39,7 +39,7 @@
 | المدارس | الشؤون التعليمية | الأقسام والمواد | الأقسام العلمية (`departments`) | `/api/public/v1/departments` | قراءة | `id` `school_id` `name` `updated_at` | — |  |
 | المدارس | الشؤون التعليمية | الأقسام والمواد | المواد الدراسية (`subjects`) | `/api/public/v1/subjects` | قراءة | `id` `school_id` `department_id` `name` `code` `updated_at` | — |  |
 | المدارس | الشؤون التعليمية | المقررات والإسناد | المقررات (`courses`) | `/api/public/v1/courses` | قراءة | `id` `school_id` `year_id` `term_id` `subject_id` `section_id` `weekly_periods` `updated_at` | — |  |
-| المدارس | الشؤون التعل��مية | المقررات والإسناد | إسناد المعلمين (`teacher_assignments`) | `/api/public/v1/teacher_assignments` | قراءة | `id` `school_id` `course_id` `teacher_id` `start_date` `end_date` `status` `updated_at` | — |  |
+| المدارس | الشؤون التعليمية | المقررات والإسناد | إسناد المعلمين (`teacher_assignments`) | `/api/public/v1/teacher_assignments` | قراءة | `id` `school_id` `course_id` `teacher_id` `start_date` `end_date` `status` `updated_at` | — |  |
 | المدارس | الشؤون التعليمية | الجدول المدرسي | الجداول الدراسية المعتمدة (`timetables`) | `/api/public/v1/timetables` | قراءة | `id` `school_id` `year_id` `term_id` `name` `version` `effective_from` `is_active` `published_at` `updated_at` | — |  |
 | المدارس | الشؤون التعليمية | الجدول المدرسي | حصص الجداول المعتمدة (`timetable_slots`) | `/api/public/v1/timetable_slots` | قراءة | `id` `school_id` `timetable_id` `day` `period_id` `course_id` `section_id` `teacher_id` `updated_at` | — |  |
 | المدارس | الشؤون التعليمية | الجدول المدرسي | قاعات الجدول المدرسي (`schedule_rooms`) | `/api/public/v1/schedule_rooms` | قراءة | `id` `school_id` `name` `kind` `capacity` `is_active` `updated_at` | — |  |
@@ -81,9 +81,9 @@
 | الإدارة المركزية | الموارد البشرية | الحضور والانصراف | حضور الموظفين (`hr_attendance`) | `/api/public/v1/hr_attendance` | قراءة | `id` `school_id` `employee_id` `date` `status` `first_in` `last_out` `late_min` `early_min` `worked_min` | hr | لا يدعم جلب سجل واحد بالمعرّف |
 | الإدارة المركزية | الموارد البشرية | الحضور والانصراف | الإجازات الرسمية (`hr_holidays`) | `/api/public/v1/hr_holidays` | قراءة | `id` `school_id` `date` `name` | hr |  |
 | الإدارة المركزية | الموارد البشرية | الأصول | الأصول والعهد العينية (`hr_assets`) | `/api/public/v1/hr_assets` | قراءة | `id` `school_id` `name` `category` `serial` `status` `updated_at` | hr |  |
-| الإدارة المركزية | إدارة الإشعارات | الإشعارات المرسلة | الأخبار والإعلانات (`notices`) | `/api/public/v1/notices` | قراءة | `id` `ref` `title` `body` `sent_at` `updated_at` | comm_hub |  |
+| الإدارة المركزية | إدارة الإشعارات | الإشعارات المرسلة | ا��أخبار والإعلانات (`notices`) | `/api/public/v1/notices` | قراءة | `id` `ref` `title` `body` `sent_at` `updated_at` | comm_hub |  |
 | الإدارة المركزية | الدعم الفني والمساعدة | التذاكر | تذاكر الدعم (`support_tickets`) | `/api/public/v1/support_tickets` | قراءة، إضافة باعتماد | `id` `school_id` `ref` `title` ●`body` `priority` `topic` `status` `created_at` `first_response_at` `resolved_at` `closed_at` `updated_at` | — | الملاحظات الداخلية والمحادثات لا تُتاح؛ التذكرة الواردة تنتظر اعتماد مدير النظام ثم تُفتح عبر مسار الدعم باسمه |
-| الإدارة المركزية | الدعم الفني والمساعدة | العمليات الواردة | طلبات واردة بانتظار الاعتماد (`inbox_requests`) | `/api/public/v1/inbox_requests` | قراءة، إلغاء طلب | `id` `school_id` `resource` `status` `result_id` `reason` `created_at` `decided_at` | — | يرى ��لمفتاح طلباته فقط |
+| الإدارة المركزية | الدعم الفني والمساعدة | العمليات الواردة | طلبات واردة بانتظار الاعتماد (`inbox_requests`) | `/api/public/v1/inbox_requests` | قراءة، إلغاء طلب | `id` `school_id` `resource` `status` `result_id` `reason` `created_at` `decided_at` | — | يرى المفتاح طلباته فقط |
 
 ## تغطية أقسام المنصة
 
@@ -184,7 +184,7 @@
 | تكليفات المعلمين (`course_assignments`) | مغطى | إسناد المعلمين |
 | التعاميم (البوابة) (`hub_circulars_info`) | مستبعد | قسم إرشادي بلا سجلات بيانات |
 | التكاملات وواجهات API (`_owner_integrations`) | مستبعد | لا يمكن إنشاء مفاتيح أو تعديلها عبر API |
-| academic_setup_info (`academic_setup_info`) | مستبعد | قسم إرشادي بلا سجلات بيانات |
+| academic_setup_info (`academic_setup_info`) | م��تبعد | قسم إرشادي بلا سجلات بيانات |
 | سياسة البدلاء (`schedule_sub_policy`) | مستبعد | إعدادات داخلية |
 | الأقسام التعليمية (`academic_departments`) | مغطى | الأقسام العلمية |
 | توفر المعلمين (`schedule_availability`) | مستبعد | قيود توفر فردية للمعلمين؛ لا قيمة تكاملية دون كشف ظروف وظيفية شخصية |

@@ -336,7 +336,7 @@ export const createStaffAccount = createServerFn({ method: "POST" })
 export const resetStaffPassword = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: { orgId: string; userId: string; password: string; reason: string }) => {
-    if (!UUID.test(d?.orgId ?? "") || !UUID.test(d?.userId ?? "")) throw new Error("بيانات غير صالحة");
+    if (!UUID.test(d?.orgId ?? "") || !UUID.test(d?.userId ?? "")) throw new Error("بيانات غير صا��حة");
     const err = strongEnough(d.password ?? ""); if (err) throw new Error(err);
     if (!d.reason?.trim()) throw new Error("السبب مطلوب");
     return d;

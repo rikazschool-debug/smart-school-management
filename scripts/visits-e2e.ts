@@ -35,7 +35,7 @@ try {
   const T = (await admin.from("teachers").insert([{ school_id: S, full_name: "معلم مسند", user_id: t1u.id }, { school_id: S, full_name: "معلم غير مسند" }]).select("id")).data!;
   const Tout = (await admin.from("teachers").insert({ school_id: S2, full_name: "معلم خارجي" }).select("id").single()).data!;
   await admin.from("supervisor_teachers").insert({ school_id: S, supervisor_user_id: sup.id, teacher_id: T[0].id });
-  const save = (c: any, p: any) => c.rpc("cv_save", { _id: null, _teacher: T[0].id, _date: today, _lesson: "رياضيات", _scores: full, _notes: {}, _summary: "جيد", _submit: false, ...p });
+  const save = (c: any, p: any) => c.rpc("cv_save", { _id: null, _teacher: T[0].id, _date: today, _lesson: "رياضيات", _scores: full, _notes: {}, _summary: "ج��د", _submit: false, ...p });
 
   const tl = (await sup.c.rpc("cv_teachers", { _school: S })).data as any[];
   check("1 supervisor sees only assigned teacher", tl?.length === 1 && tl[0].id === T[0].id, tl);

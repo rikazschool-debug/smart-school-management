@@ -350,7 +350,7 @@ $post_school = $_POST['school'] ?? '';
             <div style="width:46px;height:46px;border-radius:12px;background:#e8eeff;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
               <i class="bi bi-1-circle-fill" style="font-size:1.4rem;color:var(--almalki-primary);"></i>
             </div>
-            <h3 style="font-size:1rem;font-weight:700;color:var(--almalki-primary);margin:0;">ثانياً: الصف الأول الابتدائي</h3>
+            <h3 style="font-size:1rem;font-weight:700;color:var(--almalki-primary);margin:0;">ثانياً: ��لصف الأول الابتدائي</h3>
           </div>
           <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;">
             <li style="display:flex;align-items:flex-start;gap:10px;font-size:.88rem;color:#374151;line-height:1.65;">

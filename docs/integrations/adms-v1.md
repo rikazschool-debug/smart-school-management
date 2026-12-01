@@ -13,7 +13,7 @@
 | الشاشة | `src/components/hr/adms-bridge.tsx` داخل الحضور ← الورديات والإعداد ← مصادر التسجيل | تعرض «غير مفعّل» حتى تطبيق الترحيل |
 
 ### السلوك
-- **المصادقة:** HMAC-SHA256 على `METHOD\nPATH?QUERY\nKEY_ID\nTIMESTAMP\nNONCE\nsha256(raw body)`، نافذة ±300 ث، مقارنة ثابتة الوقت، مفاتيح مستقلة لكل مؤسسة واتجاه. مفتاح الاستقبال مربوط بال��وج (bridge org, Rikaz org) ونطاق `events:ingest`؛ أي اختلاف 403.
+- **المصادقة:** HMAC-SHA256 على `METHOD\nPATH?QUERY\nKEY_ID\nTIMESTAMP\nNONCE\nsha256(raw body)`، نافذة ±300 ث، مقارنة ثابتة الوقت، مفاتيح مستقلة لكل مؤسسة واتجاه. مفتاح الاستقبال مربوط بالزوج (bridge org, Rikaz org) ونطاق `events:ingest`؛ أي اختلاف 403.
 - **منع replay:** `(key_id, nonce)` بقيد فريد 10 دقائق في `adms_nonces` داخل معاملة الحفظ نفسها؛ المكرر 409 `request_replayed`.
 - **الحفظ قبل الإقرار:** `_adms_ingest` (خدمي فقط) يحفظ nonce وكل حركة في معاملة واحدة؛ الرد 200 يُبنى من النتيجة بعد COMMIT. تفرّد `(bridge_org_id, event_id)` مع بصمة الحمولة: مطابق ← `duplicate` بالإيصال نفسه؛ مختلف ← `rejected/event_id_payload_conflict` ويُحفظ في `adms_conflicts` دون overwrite. الخام append-only بمشغّل يمنع التعديل والحذف.
 - **نتيجة لكل حركة:** accepted/duplicate (durable + receipt_id) أو rejected برمز: `invalid_event`، `time_inconsistent` (الوقت الخام − 03:00 ≠ UTC)، `scope_or_mapping_requires_review`. فشل الحفظ ← 503 دون أي إقرار.

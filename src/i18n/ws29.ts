@@ -190,7 +190,7 @@ const en: Dict = {
   "فرع رقم الخدمة الجديد": "Branch of the new service number",
   "رقم مشترك — بلا فرع": "Shared number: no branch",
   "إضافة رقم خدمة": "Add service number",
-  "أضف الرقم الفعلي من حساب مقسم. هذه الخطوة تسجله في ركاز فقط ولا تشتري رقمًا أو تغيّر توجيه المكالمات.": "Add the actual number from the Maqsam account. This only registers it in Rikaz; it does not buy a number or change call routing.",
+  "أضف الرقم الفعلي من حساب مقسم. هذه الخطوة تسجله في ركاز فقط ولا تشتري رقمًا أو تغيّر توجيه المكالم��ت.": "Add the actual number from the Maqsam account. This only registers it in Rikaz; it does not buy a number or change call routing.",
   "تظهر الأرقام بعد أول مزامنة.": "Numbers appear after the first sync.",
   "فرع {n}": "Branch {n}",
   "— بلا فرع (للمراجعة) —": "— No branch (needs review) —",

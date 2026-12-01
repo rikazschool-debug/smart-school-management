@@ -38,7 +38,7 @@ try {
     await admin.from("hr_assignments").insert({ org_id: org, employee_id: id, school_id: school, start_date: "2026-01-01", is_primary: true }); await owner.c.rpc("hr_self_access_set", { _emp: id, _active: true }); return id;
   };
   const E1 = await emp(e1, "L1", "موظفة أولى", A), E2 = await emp(e2, "L2", "موظفة ثانية", A);
-  const PR = await emp(pr, "L3", "مديرة المدرسة", A);
+  const PR = await emp(pr, "L3", "مد��رة المدرسة", A);
 
   // principal: no default HR access, own file only
   const prList = await pr.c.rpc("hr_employee_list", { _org: org });

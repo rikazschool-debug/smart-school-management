@@ -215,7 +215,7 @@ declare g sv4_programs; s sv4_sessions; st timestamptz:=(_p->>'starts_at')::time
  select * into g from sv4_programs where id=_program; if g.id is null or not private._sv4_prog_manage(g.school_id) or g.status in ('closed','cancelled') then raise exception 'لا تملك إدارة جلسات هذا البرنامج'; end if;
  if st is null or en is null or en<=st or en-st>interval '12 hours' then raise exception 'وقت الجلسة غير صالح (حتى 12 ساعة)'; end if;
  if _id is null then insert into sv4_sessions(program_id,starts_at,ends_at,location) values(_program,st,en,nullif(trim(_p->>'location'),'')) returning id into nid;
- else select * into s from sv4_sessions where id=_id and program_id=_program for update; if s.id is null or s.status<>'scheduled' then raise exception 'الجلسة غير مت��حة'; end if;
+ else select * into s from sv4_sessions where id=_id and program_id=_program for update; if s.id is null or s.status<>'scheduled' then raise exception 'الجلسة غير متاحة'; end if;
   if s.rev is distinct from (_p->>'rev')::int then raise exception 'تغيّرت النسخة؛ أعد التحميل'; end if;
   if exists(select 1 from sv4_attendance where session_id=_id) then raise exception 'سُجل حضور الجلسة؛ لا يُغيّر وقتها'; end if;
   update sv4_sessions set starts_at=st,ends_at=en,location=nullif(trim(_p->>'location'),''),rev=rev+1 where id=_id; nid:=_id; end if;
