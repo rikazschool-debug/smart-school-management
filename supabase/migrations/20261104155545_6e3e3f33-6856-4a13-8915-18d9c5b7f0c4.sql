@@ -75,7 +75,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
       jsonb_build_object('key','meetings','label','الاجتماعات','parent','school_admin','actions',jsonb_build_array('organize'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('organize','تنظيم الاجتماعات ودعوة الموظفين')),
       jsonb_build_object('key','circulars','label','تعاميم المدرسة','parent','school_admin','actions',jsonb_build_array('publish'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('publish','إنشاء ونشر تعاميم على مستوى الفرع')),
+        'labels',jsonb_build_object('publish','إنشاء ونشر تعاميم على مست��ى الفرع')),
       jsonb_build_object('key','groups','label','مجموعات المدرسة','parent','school_admin','actions',jsonb_build_array('create'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('create','إنشاء مجموعات تواصل في الفرع')),
       jsonb_build_object('key','attendance','label','الحضور والمواظبة','parent','school_admin','actions',jsonb_build_array('approve','follow'),'scopes',jsonb_build_array('branch','org'),
@@ -183,7 +183,7 @@ create or replace function public.cv_correct(_id uuid, _scores jsonb, _notes jso
 declare v cv_visits; k text; s int;
 begin
   select * into v from cv_visits where id=_id for update;
-  if v.id is null or not _cv_can(v,'edit') then raise exception 'لا تملك صلاحية ت��حيح هذه الزيارة'; end if;
+  if v.id is null or not _cv_can(v,'edit') then raise exception 'لا تملك صلاحية تصحيح هذه الزيارة'; end if;
   if v.status <> 'approved' then raise exception 'التصحيح للزيارات المعتمدة فقط'; end if;
   if coalesce(trim(_reason),'')='' then raise exception 'سبب التصحيح مطلوب'; end if;
   for k in select jsonb_object_keys(coalesce(_scores,'{}')) loop

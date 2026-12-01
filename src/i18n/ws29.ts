@@ -376,7 +376,7 @@ const en: Dict = {
   "نُشر {d}": "Published {d}",
   "المجال: {d} · المواد: {s} · المراحل: {g}": "Domain: {d} · Subjects: {s} · Stages: {g}",
   "المصدر: {s} · حقوق الاستخدام: {u}": "Source: {s} · Usage rights: {u}",
-  "البن��": "Item",
+  "البند": "Item",
   "النص": "Text",
   "مرفق": "Attachment",
   "طباعة": "Print",

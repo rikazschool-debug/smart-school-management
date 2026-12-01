@@ -86,7 +86,7 @@ try {
   // H12 copy template
   const bad1 = await t1.c.rpc("copy_homework_template", { _id: hw, _course: course2.id, _title: "نسخة", _available_from: iso(10), _due_at: iso(100) });
   check("H12a cannot copy to a course you do not teach", !!bad1.error);
-  const cp = await t1.c.rpc("copy_homework_template", { _id: hw, _course: course.id, _title: "��سخة القالب", _available_from: iso(10), _due_at: iso(5000) });
+  const cp = await t1.c.rpc("copy_homework_template", { _id: hw, _course: course.id, _title: "نسخة القالب", _available_from: iso(10), _due_at: iso(5000) });
   const noDates = await t1.c.rpc("copy_homework_template", { _id: hw, _course: course.id, _title: "نسخة", _available_from: null, _due_at: null });
   check("H12b copy needs explicit new dates", !cp.error && !!noDates.error, [cp.error]);
   const prep = await t1.c.rpc("prepare_template_files", { _new: cp.data, _files: [hf.id] });

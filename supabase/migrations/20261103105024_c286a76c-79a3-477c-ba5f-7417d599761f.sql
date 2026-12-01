@@ -805,7 +805,7 @@ begin
         'closed_by', case when closed_by is not null then _pc_name(closed_by) end) order by coalesce(closed_at, updated_at) desc) from (select * from v order by coalesce(closed_at, updated_at) desc limit lim offset off) x),'[]')) into res;
   elsif _kind = 'purchases' then
     if grp not in ('supplier','category','school','month') then raise exception 'تجميع غير صالح'; end if;
-    with v as (select e.*, case grp when 'supplier' then btrim(e.supplier) when 'category' then coalesce((select name from pc_categories where id=e.category_id), 'بدون تص��يف')
+    with v as (select e.*, case grp when 'supplier' then btrim(e.supplier) when 'category' then coalesce((select name from pc_categories where id=e.category_id), 'بدون تصنيف')
           when 'school' then (select name from schools where id=e.benefit_school_id) else to_char(e.purchase_date, 'YYYY-MM') end g
         from pc_expenses e left join pc_custodies c on c.id=e.custody_id where e.org_id=_org and e.status='approved'
         and _pc_ok(_org, me, 'view', e.school_id, coalesce(c.holder_id, e.created_by), e.created_by)

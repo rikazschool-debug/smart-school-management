@@ -3,7 +3,7 @@ import { toCsv } from "@/components/homework/export";
 
 describe("homework CSV export", () => {
   it("starts with a UTF-8 BOM so Arabic opens correctly", () => {
-    expect(toCsv([{ "الطالب": "��الد" }]).charCodeAt(0)).toBe(0xfeff);
+    expect(toCsv([{ "الطالب": "خالد" }]).charCodeAt(0)).toBe(0xfeff);
   });
   it("puts student and homework columns first", () => {
     const head = toCsv([{ "الحالة": "submitted", "الدرجة": 8, "الطالب": "خالد", "الواجب": "واجب" }]).slice(1).split("\r\n")[0];

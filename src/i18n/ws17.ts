@@ -51,7 +51,7 @@ const ar: Dict = {
   "hr.adm.siteUnsynced": "موقع غير مزامن",
   "hr.adm.sitesTitle": "مواقع الجسر وربطها",
   "hr.adm.st.active": "مفعّل في الجسر",
-  "hr.adm.st.inactive": "معطّل في الجسر",
+  "hr.adm.st.inactive": "معطّل في ا��جسر",
   "hr.adm.st.removed": "مسحوب من الجسر",
   "hr.adm.state.device_unknown": "جهاز لم يُزامَن",
   "hr.adm.state.dismissed": "مستبعدة",
