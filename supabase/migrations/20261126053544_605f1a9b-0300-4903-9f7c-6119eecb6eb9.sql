@@ -494,7 +494,7 @@ insert into public.au_variables(event_code,key,label,type,options,source) values
  ('att.student.repeated','absences_7d','أيام الغياب (7 أيام)','number',null,'attendance_days'),('att.student.repeated','excused_30d','غياب بعذر (30 يومًا)','number',null,'attendance_days'),
  ('att.student.repeated','school','المدرسة','uuid',null,'attendance_days.school_id'),
  ('fin.due.overdue','overdue_count','عدد المستحقات المتأخرة','number',null,'sf_obligations'),('fin.due.overdue','overdue_amount','المبلغ المتبقي المتأخر','number',null,'amount - allocations'),
- ('fin.due.overdue','max_days_overdue','أطول مدة تأخير (أيام)','number',null,'school_today() - due_date'),('fin.due.overdue','school','ا��مدرسة','uuid',null,'schools.id'),
+ ('fin.due.overdue','max_days_overdue','أطول مدة تأخير (أيام)','number',null,'school_today() - due_date'),('fin.due.overdue','school','المدرسة','uuid',null,'schools.id'),
  ('fin.collection.low','collection_rate','نسبة التحصيل','percent',null,'paid / due'),('fin.collection.low','due_amount','المستحق حتى اليوم','number',null,'sf_obligations.amount'),
  ('fin.collection.low','paid_amount','المسدد','number',null,'sf_allocations.amount'),('fin.collection.low','school','المدرسة','uuid',null,'schools.id'),
  ('hr.attendance.absent','status','الحالة','status',array['absent','late'],'hr_att_days.status'),('hr.attendance.absent','late_min','دقائق التأخر','number',null,'hr_att_days.late_min'),

@@ -327,7 +327,7 @@ begin
   if auth.uid() is null or not _hrs_org(_org,'hr_leave','settings') then raise exception 'غير مصرح'; end if;
   if not exists(select 1 from hr_leave_types where id=_type and org_id=_org) then raise exception 'غير موجود'; end if;
   if sch is not null and not exists(select 1 from schools where id=sch and org_id=_org) then raise exception 'المدرسة ليست في المؤسسة'; end if;
-  if f is null then raise exception 'تاريخ السريان مطلوب'; end if;
+  if f is null then raise exception 'تاري�� السريان مطلوب'; end if;
   if ub is null then raise exception 'حدد هل يُخصم النوع من رصيد'; end if;
   if cm is null or cm not in ('calendar','work') then raise exception 'حدد طريقة احتساب الأيام'; end if;
   if ub and ad is null then raise exception 'حدد الاستحقاق السنوي بالأيام'; end if;
@@ -481,7 +481,7 @@ end $$;
 create or replace function public.hr_leave_update(_id uuid, _rev int, _from date, _to date, _note text) returns void language plpgsql security definer set search_path=public as $$
 declare r hr_leave_requests; c jsonb; mgr uuid;
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل ��لدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into r from hr_leave_requests where id=_id;
   if not found or r.requested_by <> auth.uid() or not _hr_lv_self(r.employee_id) then raise exception 'غير موجود أو غير مصرح'; end if;
   perform 1 from hr_employees where id=r.employee_id for update;

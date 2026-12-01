@@ -14,7 +14,7 @@ import { SchoolProfile } from "@/components/school-profile";
 import { useT } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/profile")({
-  head: () => ({ meta: [{ title: "الملف الشخصي �� ركاز" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "الملف الشخصي — ركاز" }, { name: "robots", content: "noindex" }] }),
   component: Page,
 });
 

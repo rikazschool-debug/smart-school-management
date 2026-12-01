@@ -224,7 +224,7 @@ try {
   check("M8 decision (organizer only, idempotent) creates one linked task through the task service", !!dw.error && D === Db && !!task && task.decision_id === D && task.assignee === t[1]!.id, [dw.error, task]);
   check("M9 executor of a restricted-meeting decision cannot read the meeting, members or minutes; task hides the title",
     !(await t[1]!.c.from("adm_meetings").select("id").eq("id", M)).data?.length && !(await t[1]!.c.from("adm_minutes").select("id").eq("meeting_id", M)).data?.length
-    && !(await t[1]!.c.from("adm_meeting_members").select("user_id").eq("meeting_id", M)).data?.length && !String(task?.description).includes("الانضباط") && /اجتماع مقيد/.test(String(task?.description)));
+    && !(await t[1]!.c.from("adm_meeting_members").select("user_id").eq("meeting_id", M)).data?.length && !String(task?.description).includes("ا��ان��باط") && /اجتماع مقيد/.test(String(task?.description)));
   const dl = (await t[1]!.c.rpc("adm_decision_list", { _school: S, _scope: "mine", _meeting: null, _q: null, _status: null, _limit: 25, _offset: 0 })).data as any[];
   check("M9b executor's decision list masks the meeting title", dl?.length === 1 && dl[0].meeting_title === "اجتماع مقيد" && dl[0].can_open_meeting === false, dl);
   await t[1]!.c.rpc("adm_task_complete", { _id: dec.task_id, _note: "تم الاتصال", _rev: task!.rev });

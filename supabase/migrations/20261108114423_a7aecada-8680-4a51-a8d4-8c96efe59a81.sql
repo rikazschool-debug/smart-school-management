@@ -166,7 +166,7 @@ create or replace function public._pp_name(_u uuid) returns text language sql st
 -- 5) tags dictionary
 create or replace function public.pp_tag_list(_org uuid) returns jsonb language plpgsql stable security definer set search_path to 'public' as $$
 begin
-  if cardinality(_pp_schools(_org,'view')) = 0 then raise exception 'ليست لديك صلاحية لهذا الإجراء'; end if;
+  if cardinality(_pp_schools(_org,'view')) = 0 then raise exception 'ليست لديك صلاحية ل��ذا الإجراء'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('id',t.id,'name',t.name,'color',t.color,'kinds',t.kinds,'active',t.active,
     'uses',(select count(*) from pp_tag_links l where l.tag_id=t.id and l.removed_at is null)) order by t.active desc, t.name) from pp_tags t where t.org_id=_org), '[]');
 end $$;

@@ -10,7 +10,7 @@ import { lab } from "@/i18n/ws17";
 
 export const AS_CAT: Record<string, string> = { device: "جهاز", key: "مفتاح", vehicle: "مركبة", furniture: "أثاث", uniform: "زي", other: "أخرى" };
 export const AS_STATUS: Record<string, string> = { available: "متاح", assigned: "في عهدة", lost: "مفقود", damaged: "تالف", retired: "مستبعد" };
-export const AS_OUT: Record<string, string> = { returned: "أُرجع", transferred: "نُقل لم��ظف آخر", lost: "فُقد", damaged: "تلف" };
+export const AS_OUT: Record<string, string> = { returned: "أُرجع", transferred: "نُقل لموظف آخر", lost: "فُقد", damaged: "تلف" };
 export type Custody = { id: string; employee_id: string; employee: string; handed_at: string; condition_out: string; ack_at: string | null; closed_at: string | null; outcome: string | null; condition_in: string | null; close_note: string | null };
 const dt = (s: string) => new Intl.DateTimeFormat(localeOf(getLang()), { timeZone: "Asia/Riyadh" }).format(new Date(s));
 

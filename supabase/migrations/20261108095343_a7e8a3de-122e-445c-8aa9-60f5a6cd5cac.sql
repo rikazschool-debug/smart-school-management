@@ -504,7 +504,7 @@ declare i evt_items; sid uuid; nsid uuid; kind text; t text; s jsonb; keep uuid[
   if nullif(_p->>'id','') is not null then
     select * into i from evt_items where id=(_p->>'id')::uuid for update;
     if i.id is null or not _evt_ok(i.id, 'edit') then raise exception 'ليست لديك صلاحية تعديل هذه الفعالية' using errcode='42501'; end if;
-    if i.rev <> coalesce((_p->>'rev')::int, -1) then raise exception 'تغيّرت الفعالية من شخص آخر؛ حدّث الصفحة ثم أعد المحاولة'; end if;
+    if i.rev <> coalesce((_p->>'rev')::int, -1) then raise exception 'تغيّرت الفعالية من شخص آخر؛ حدّث الصفحة ثم أعد ال��حاولة'; end if;
     if i.status in ('cancelled','archived','completed') then raise exception 'لا يمكن تعديل فعالية ملغاة أو مكتملة أو مؤرشفة'; end if;
     kind := i.kind; sid := i.school_id;
   else

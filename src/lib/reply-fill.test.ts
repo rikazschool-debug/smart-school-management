@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fillReply } from "./reply-fill";
 
-const tpl = "حياك الله ✨\n\nمعك {الاسم} وأنا استلمت محادثتك الآن";
+const tpl = "حياك الله ✨\n\nمعك {الاسم} وأنا استلمت محادث��ك الآن";
 describe("saved reply name placeholder", () => {
   it("uses the sending account's name", () => {
     expect(fillReply(tpl, "محمد رفعت")).toBe("حياك الله ✨\n\nمعك محمد رفعت وأنا استلمت محادثتك الآن");

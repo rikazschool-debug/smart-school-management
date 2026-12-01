@@ -13,7 +13,7 @@ declare nid uuid; loc text := btrim(coalesce(_location,'')); begin
   if not _adm_duty_manage(_school) then raise exception 'لا تملك صلاحية إدارة جداول المناوبة' using errcode='42501'; end if;
   if _date is null or _date < school_today() then raise exception 'اختر تاريخًا من اليوم فصاعدًا'; end if;
   if length(loc) < 2 or length(loc) > 120 then raise exception 'اكتب الموقع (2–120 حرفًا)'; end if;
-  if not exists(select 1 from memberships m where m.school_id=_school and m.user_id=_user and m.is_active and not coalesce(m.branch_suspended,false) and m.role not in ('student','guardian','org_owner')) then raise exception 'اختر معلمًا أو إداريًا من الفرع'; end if;
+  if not exists(select 1 from memberships m where m.school_id=_school and m.user_id=_user and m.is_active and not coalesce(m.branch_suspended,false) and m.role not in ('student','guardian','org_owner')) then raise exception 'اختر معلمًا أو إ��اريًا من الفرع'; end if;
   if _grade is not null and not exists(select 1 from grades where id=_grade and school_id=_school) then raise exception 'الصف غير صالح'; end if;
   if _section is not null and not exists(select 1 from sections where id=_section and school_id=_school and (_grade is null or grade_id=_grade)) then raise exception 'الشعبة غير صالحة'; end if;
   if _period is not null and not exists(select 1 from periods where id=_period and school_id=_school) then raise exception 'الحصة غير صالحة'; end if;

@@ -62,7 +62,7 @@ try {
   const d1 = await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "مكرر", user_id: t1.id, school_id: A } });
   const d2 = await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "مكرر", school_id: A, national_id: "0123456789" } });
   const d3 = await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "مكرر", school_id: A, teacher_id: te1.id } });
-  check("4 same login / same ID number / same teacher record refused", err(d1).includes("مرتبط بملف موظف آخر") && err(d2).includes("رقم الهوية") && err(d3).includes("مرتبط"), [err(d1), err(d2), err(d3)]);
+  check("4 same login / same ID number / same teacher record refused", err(d1).includes("مرتبط بملف موظف آخر") && err(d2).includes("��قم الهوية") && err(d3).includes("مرتبط"), [err(d1), err(d2), err(d3)]);
 
   // 5 teacher record with a login cannot attach to an employee without that login
   const d4 = await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "معلم ب", school_id: B, teacher_id: te2.id } });

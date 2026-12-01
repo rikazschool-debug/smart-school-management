@@ -134,7 +134,7 @@ create or replace function private.sv5_act_review(_id uuid, _rev int, _decision 
 declare a sv5_actions; ns text; begin a:=private._sv5_act_get(_id); if a.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ حدّث الصفحة'; end if;
  if a.status<>'submitted' then raise exception 'الإجراء ليس بانتظار المراجعة'; end if;
  if not private._sv4_lead(a.school_id) then raise exception 'يراجع الإجراء مدير الفرع أو المالك'; end if;
- if auth.uid()=a.created_by or auth.uid() is not distinct from a.owner_id then raise exception 'لا يراجع أحد إجراءً كتبه أو هو مسؤول عن تنفيذه'; end if;
+ if auth.uid()=a.created_by or auth.uid() is not distinct from a.owner_id then raise exception 'لا يراجع أحد إجراءً كتبه أو هو م��ؤول عن تنفيذه'; end if;
  if _decision not in ('approve','return') then raise exception 'قرار غير معروف'; end if;
  if _decision='return' and length(trim(coalesce(_note,'')))<5 then raise exception 'اكتب سبب الإعادة'; end if;
  ns:=case when _decision='approve' then 'approved' else 'needs_info' end;
