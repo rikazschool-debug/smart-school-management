@@ -12,7 +12,7 @@ delete from public.perm_role_grants g using public.perm_roles r where g.role_id=
 do $$ declare d text; begin
   d := pg_get_functiondef('public.perm_catalog()'::regprocedure);
   d := replace(d, $q$jsonb_build_object('key','hr_leave',$q$, $q$jsonb_build_object('key','hr_assets','label','العهد العينية','parent','hr','actions',jsonb_build_array('view','manage','export'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض الأصناف والعهد','manage','إ��افة الأصناف وتسليمها ونقلها واستلامها','export','تصدير السجل')),
+        'labels',jsonb_build_object('view','عرض الأصناف والعهد','manage','إضافة الأصناف وتسليمها ونقلها واستلامها','export','تصدير السجل')),
       jsonb_build_object('key','hr_leave',$q$);
   if d not like '%hr_assets%' then raise exception 'catalog patch failed'; end if;
   execute d;

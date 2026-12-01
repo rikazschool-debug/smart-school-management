@@ -194,7 +194,7 @@ function ReviewDetail({ id, onClose }: { id: string; onClose: () => void }) {
         {r.evidence ? (r.evidence.length > 0 && <div><p className="text-xs font-semibold">{tr("prf.37")}</p><ul className="text-xs text-muted-foreground">{r.evidence.map((x) => <li key={x.ref}>{x.date} — {x.label}</li>)}</ul></div>) : r.evidence_hidden && <p className="text-xs text-muted-foreground">{tr("prf.38")}</p>}
         {r.review_note && <p className="text-xs">{tr("prf.39", { reviewer: r.reviewer, review_note: r.review_note })}</p>}
         {r.objection && <p className="rounded border border-warning/40 bg-warning/10 p-2 text-xs"><b>{tr("prf.40")}</b> {r.objection}</p>}
-        {r.resolution && <p className="text-xs"><b>{tr("prf.41")}</b> {r.resolution === "amended" ? tr("prf.113") : tr("prf.114")} �� {r.resolution_note} ({r.resolved_by})</p>}
+        {r.resolution && <p className="text-xs"><b>{tr("prf.41")}</b> {r.resolution === "amended" ? tr("prf.113") : tr("prf.114")} — {r.resolution_note} ({r.resolved_by})</p>}
         <div className="flex flex-wrap gap-2">
           {r.can.evaluate && <Button size="sm" onClick={start}>{r.status === "returned" ? tr("prf.115") : tr("prf.110")}</Button>}
           {r.can.review && <><Button size="sm" disabled={review.isPending} onClick={() => review.mutate(true)}>{tr("prf.42")}</Button><Button size="sm" variant="outline" disabled={review.isPending} onClick={() => review.mutate(false)}>{tr("prf.43")}</Button></>}

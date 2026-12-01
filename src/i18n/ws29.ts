@@ -278,7 +278,7 @@ const en: Dict = {
   "يبدأ {n} مشاركة الشاشة…": "{n} is starting screen sharing…",
   "لا توجد شاشة مشتركة الآن.": "No screen is being shared right now.",
   "كتم": "Mute",
-  "خفض ��ليد": "Lower hand",
+  "خفض اليد": "Lower hand",
   "رفع اليد": "Raise hand",
   "إيقاف المشاركة": "Stop sharing",
   "مشاركة الشاشة": "Share screen",

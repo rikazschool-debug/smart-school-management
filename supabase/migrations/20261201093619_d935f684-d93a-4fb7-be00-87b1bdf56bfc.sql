@@ -31,7 +31,7 @@ BEGIN
  IF NOT EXISTS(SELECT 1 FROM academic_years WHERE id=_year AND school_id=_school AND available AND status<>'closed') THEN RAISE EXCEPTION 'اختر عامًا مفتوحًا لهذه المدرسة'; END IF;
  IF _kind NOT IN ('stage','grade') OR n IS NULL OR n='' OR length(n)>100 OR _order<0 THEN RAISE EXCEPTION 'بيانات الإضافة غير صالحة'; END IF;
  PERFORM pg_advisory_xact_lock(hashtextextended(_year::text,0));
- IF _kind='grade' THEN SELECT s.name INTO sn FROM stages s JOIN school_year_stages x ON x.stage_id=s.id WHERE s.id=_stage AND x.school_id=_school AND x.year_id=_year; IF sn IS NULL THEN RAISE EXCEPTION 'المرحلة غير مهيأة في المدرسة والعام المحددين'; END IF; END IF;
+ IF _kind='grade' THEN SELECT s.name INTO sn FROM stages s JOIN school_year_stages x ON x.stage_id=s.id WHERE s.id=_stage AND x.school_id=_school AND x.year_id=_year; IF sn IS NULL THEN RAISE EXCEPTION 'ال��رحلة غير مهيأة في المدرسة والعام المحددين'; END IF; END IF;
  IF _kind='stage' THEN
   SELECT coalesce(x.label,s.name) INTO dup FROM school_year_stages x JOIN stages s ON s.id=x.stage_id WHERE x.year_id=_year AND x.school_id=_school AND _academic_name_key(coalesce(x.label,s.name))=_academic_name_key(n) LIMIT 1;
   IF dup IS NOT NULL THEN RAISE EXCEPTION 'المرحلة «%» مهيأة بالفعل في هذه المدرسة وهذا العام', dup USING errcode='23505'; END IF;

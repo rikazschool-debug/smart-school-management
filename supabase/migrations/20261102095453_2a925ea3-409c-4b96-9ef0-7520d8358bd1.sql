@@ -361,7 +361,7 @@ declare t adm_tasks; ch jsonb := '{}'; begin
   t := _adm_task_for(_id, _rev, 'assigner');
   if t.status in ('done') then raise exception 'التكليف منجز؛ أعده للاستكمال أولًا'; end if;
   if _assignee is not null and _assignee<>t.assignee then
-    if not _adm_staff(t.school_id, _assignee) then raise exception '��لمسؤول يجب أن يكون من موظفي المدرسة'; end if;
+    if not _adm_staff(t.school_id, _assignee) then raise exception 'المسؤول يجب أن يكون من موظفي المدرسة'; end if;
     ch := ch || jsonb_build_object('assignee_from', _adm_name(t.assignee), 'assignee_to', _adm_name(_assignee));
   end if;
   if _due is not null and _due<>t.due_date then

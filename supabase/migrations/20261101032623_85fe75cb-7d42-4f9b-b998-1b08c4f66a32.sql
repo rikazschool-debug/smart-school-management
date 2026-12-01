@@ -802,7 +802,7 @@ end $$;
 create or replace function public.archive_circular(_id uuid) returns void language plpgsql security definer set search_path=public as $$
 declare c record; begin
   select * into c from circulars where id=_id;
-  if c is null or not can_manage_school(c.school_id) then raise exception 'غي�� مصرح'; end if;
+  if c is null or not can_manage_school(c.school_id) then raise exception 'غير مصرح'; end if;
   update circulars set status='archived' where id=_id;
   perform _audit(c.org_id, c.school_id, null, _id, 'circular_archive', '{}');
 end $$;
