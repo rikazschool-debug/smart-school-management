@@ -214,7 +214,7 @@ try {
   // ---------- durability (platform stop) and failure isolation ----------
   { const id = await rule("انقطاع", "people.student.created", { steps: [{ type: "notify", recipients: ["vice"], title: "بعد الانقطاع" }], schedule: { type: "event" } }); await go(id);
     await admin.from("au_platform").update({ kill_switch: true }).eq("id", true);
-    await ins("students", { school_id: S, full_name: "طالب أثناء التو��ف" });
+    await ins("students", { school_id: S, full_name: "طالب أثناء التوقف" });
     const sk = await auTick(admin, { expectKill: true });
     check("engine stopped: event kept in outbox, nothing sent", sk.skipped === "platform_kill" && (await notes(vp.id)).filter((n) => n.title === "بعد الانقطاع").length === 0, sk);
     await admin.from("au_platform").update({ kill_switch: false }).eq("id", true); await tick();

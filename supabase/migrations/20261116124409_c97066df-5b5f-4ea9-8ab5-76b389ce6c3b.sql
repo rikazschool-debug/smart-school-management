@@ -197,7 +197,7 @@ DECLARE r edu_records; sid uuid:=nullif(_p->>'session_id','')::uuid; dt text:=co
     IF r.status='closed' THEN RAISE EXCEPTION 'أعد فتح الحالة قبل إضافة مرفق'; END IF;
   ELSIF r.kind='referral' THEN
     IF r.created_by IS DISTINCT FROM auth.uid() OR NOT is_teacher_of_student(r.student_id) THEN RAISE EXCEPTION 'يرفق مستندات الإحالة معلمها فقط' USING ERRCODE='42501'; END IF;
-    IF r.status NOT IN ('draft','sent','needs_info') THEN RAISE EXCEPTION 'لا تُضاف مرفقات بعد قرار الفرز'; END IF;
+    IF r.status NOT IN ('draft','sent','needs_info') THEN RAISE EXCEPTION 'لا تُضاف مرفقات بعد قرار ا��فر��'; END IF;
   ELSE RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
   IF dt NOT IN ('report','observation','work_sample','correspondence','other') THEN RAISE EXCEPTION 'نوع المستند غير صالح'; END IF;
   IF sid IS NOT NULL AND NOT EXISTS(SELECT 1 FROM edu_sessions s WHERE s.id=sid AND s.record_id=_id) THEN RAISE EXCEPTION 'جلسة غير صالحة'; END IF;

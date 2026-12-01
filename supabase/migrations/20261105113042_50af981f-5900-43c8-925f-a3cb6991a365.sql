@@ -64,7 +64,7 @@ begin
   if exists(select 1 from hr_pay_runs r where r.org_id=_org and r.month >= ef and r.status='finance_review') then raise exception 'يوجد مسير تحت المراجعة المالية متأثر؛ يُعاد للتعديل أولًا'; end if;
   if st = 'set' then
     if _topic = 'proration' then
-      if coalesce(x->>'method','') not in ('calendar','fixed') then raise exception 'حدد طريقة الاحتساب الجزئي'; end if;
+      if coalesce(x->>'method','') not in ('calendar','fixed') then raise exception 'حدد طريقة الاحتساب ال��زئي'; end if;
       pr := jsonb_build_object('method',x->>'method');
       if x->>'method'='fixed' then n := nullif(x->>'divisor','')::numeric; if n is null or n < 1 or n > 31 or n <> trunc(n) then raise exception 'عدد أيام الشهر الثابت بين 1 و31'; end if; pr := pr || jsonb_build_object('divisor',n::int); end if;
     elsif _topic = 'gosi' then

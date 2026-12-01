@@ -67,7 +67,7 @@ async def main():
             if ONLY: return
             # scenario 8: Sanad draft -> save -> designer -> edit -> simulate
             await p.goto(B + "/app/automation?tab=templates")
-            box = p.get_by_role("region", name="إنشاء مسودة بمساعدة سند")
+            box = p.get_by_role("region", name="إنشاء مس��دة بمساعدة سند")
             await expect(box.get_by_label("وصف الأتمتة المطلوبة")).to_be_visible(timeout=90_000)
             await box.get_by_label("وصف الأتمتة المطلوبة").fill("أريد كل يوم متابعة طلبات الصيانة المفتوحة المتأخرة أكثر من 3 أيام وتذكير المعالج بها.")
             await box.get_by_role("button", name="إعداد المسودة").click()

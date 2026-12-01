@@ -472,7 +472,7 @@ const en: Dict = {
   "المعلمون": "Teachers",
   "لا حصص في الفترة.": "No classes in the period.",
   "عُقدت": "Held",
-  "إجمالي الدقا��ق": "Total minutes",
+  "إجمالي الدقائق": "Total minutes",
   "أول حصة": "First class",
   "آخر حصة": "Last class",
   "الطلاب": "Students",

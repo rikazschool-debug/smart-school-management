@@ -195,7 +195,7 @@ export function Thread({ conv, onBack, onChanged }: { conv: Row; onBack: () => v
               {locals.map((l) => (
                 <li key={l.clientId} className="ms-auto max-w-[85%] break-words rounded-2xl rounded-se-sm bg-primary/10 p-3 text-sm">
                   {l.body && <SafeText text={l.body} mentions={mentionNames} />}
-                  {l.fileIds.length > 0 && <p className="text-xs text-muted-foreground">�� {l.fileIds.length} {t("ws23.thread.20")}</p>}
+                  {l.fileIds.length > 0 && <p className="text-xs text-muted-foreground">📎 {l.fileIds.length} {t("ws23.thread.20")}</p>}
                   <p className="mt-1 flex items-center gap-2 text-xs">
                     {l.status === "sending" ? <><Loader2 className="size-3 animate-spin" /> {t("ws23.thread.25")}</> : (
                       <span className="text-destructive">{t("ws23.thread.26")} {l.error}
