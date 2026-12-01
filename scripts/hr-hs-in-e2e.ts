@@ -57,7 +57,7 @@ try {
   check("assign employee", !!S1);
   check("full unit refused", has(await hs.c.rpc("hr_hs_assign", { _unit: U1, _emp: E2, _start: day(-1) }), "ممتلئة"));
   check("double housing refused", has(await hs.c.rpc("hr_hs_assign", { _unit: U2, _emp: E1, _start: day(-1) }), "مسكّن حاليًا"));
-  check("capacity below occupancy refused", has(await hs.c.rpc("hr_hs_unit_save", { _property: P, _id: U1, _p: { label: "101", capacity: 0 } }), "��لسعة") );
+  check("capacity below occupancy refused", has(await hs.c.rpc("hr_hs_unit_save", { _property: P, _id: U1, _p: { label: "101", capacity: 0 } }), "السعة") );
   check("move needs reason", has(await hs.c.rpc("hr_hs_move", { _stay: S1, _unit: U2, _date: day(-10), _reason: "" }), "سبب"));
   check("move before start refused", has(await hs.c.rpc("hr_hs_move", { _stay: S1, _unit: U2, _date: day(-40), _reason: "طلب نقل" }), "يسبق"));
   const S2 = (await hs.c.rpc("hr_hs_move", { _stay: S1, _unit: U2, _date: day(-10), _reason: "طلب نقل" })).data as string;

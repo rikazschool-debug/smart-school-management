@@ -135,7 +135,7 @@ $$ select (select jsonb_build_object('amount',(l->>'amount')::numeric,'currency'
 create or replace function public.hr_contract_caps(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare r jsonb := '{}'; a text;
 begin
-  if auth.uid() is null then raise exception '��لز�� تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   foreach a in array array['view','draft','approve','comp_view','comp_edit','export'] loop
     r := r || jsonb_build_object(a, _hrs_org(_org,'hr_contracts',a) or exists(select 1 from schools s where s.org_id=_org and s.is_active and _hrs_school(s.id,'hr_contracts',a)));
   end loop;

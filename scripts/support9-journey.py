@@ -11,7 +11,7 @@ async def main():
     async with async_playwright() as p:
         b, pg, errs = await page_as(p, "owner", {"width":1280,"height":1800})
         await pg.goto("http://localhost:8080/app/support?tab=settings"); await pg.wait_for_timeout(5000)
-        sec = pg.get_by_role("region", name="ساعات خاصة بفرع أو قسم")
+        sec = pg.get_by_role("region", name="سا��ات خاصة بفرع أو قسم")
         await sec.get_by_label("الفرع").select_option(label="فرع ب التجريبي")
         await sec.get_by_label("بداية الدوام").fill("08:00"); await sec.get_by_label("نهاية الدوام").fill("13:00")
         await sec.get_by_role("button", name="حفظ الساعات الخاصة").click(); await pg.wait_for_timeout(2000)

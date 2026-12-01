@@ -43,7 +43,7 @@ it("does not query a roster until a course is selected, then loads only its sect
   await openTargeting();
   expect(calls.enrollmentQueries).not.toHaveBeenCalled();
   expect(screen.getByLabelText("بحث في الطلاب")).toBeDisabled();
-  fireEvent.change(screen.getByLabelText("ال��قر�� والشعبة"), { target: { value: "course" } });
+  fireEvent.change(screen.getByLabelText("المقرر والشعبة"), { target: { value: "course" } });
   await screen.findByLabelText("تحديد طالب اختبار");
   expect(calls.enrollmentQueries).toHaveBeenCalledTimes(1);
   expect(calls.enrollmentFilters.mock.calls).toEqual([["section_id", "section"], ["year_id", "year"], ["status", "active"]]);

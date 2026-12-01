@@ -248,7 +248,7 @@ const en: Dict = {
   "انتهت صلاحية الدخول ولم تُجدّد.": "Your access expired and was not renewed.",
   "كتمك المضيف. انتظر طلبه بتشغيل الميكروفون.": "The host muted you. Wait for their request to turn on the microphone.",
   "لا يسمح لك المضيف بالتحدث الآن": "The host does not allow you to speak right now",
-  "هذا المتصفح لا يدعم مشاركة الشاشة": "This browser does not support screen sharing",
+  "هذا المتصفح ��ا يدعم مشاركة الشاشة": "This browser does not support screen sharing",
   "أُلغي اختيار الشاشة أو رُفض الإذن. أعد المحاولة عند الجاهزية.": "Screen selection was cancelled or permission denied. Try again when ready.",
   "تعذّر بدء مشاركة الشاشة": "Could not start screen sharing",
   "لم يوفّر المتصفح صوت التبويب؛ تُشارك الصورة فقط.": "The browser did not provide tab audio; only the picture is shared.",

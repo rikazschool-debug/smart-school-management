@@ -99,7 +99,7 @@ create or replace function public.adm_meeting_audience_get(_id uuid)
 returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare m adm_meetings; picks uuid[]; begin
   select * into m from adm_meetings where id=_id;
-  if m.id is null or m.organizer <> auth.uid() then raise exception 'غير ��صرح' using errcode='42501'; end if;
+  if m.id is null or m.organizer <> auth.uid() then raise exception 'غير مصرح' using errcode='42501'; end if;
   if m.audience is null then return null; end if;
   select coalesce(array_agg(user_id),'{}') into picks from adm_meeting_members where meeting_id=_id and via='pick';
   return _adm_meet_summary(m.audience, picks) || jsonb_build_object('target', m.audience, 'changed', _adm_meet_fp(m.audience, picks) is distinct from m.audience_fp);

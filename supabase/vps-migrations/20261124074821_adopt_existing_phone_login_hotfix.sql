@@ -217,7 +217,7 @@ BEGIN
       AND (public._idl_phone(u.phone)=previous OR
         (pg_trigger_depth()>1 AND public._idl_phone(u.phone)=target));
     IF coalesce(cardinality(candidates),0)>1 THEN
-      RAISE EXCEPTION 'تعارض في الحسابات المجهزة؛ يلزم مراجعة الربط' USING ERRCODE='22023';
+      RAISE EXCEPTION 'تعارض في الحسابات المجهزة؛ يلزم مراجعة ا��رب��' USING ERRCODE='22023';
     END IF;
     uid := candidates[1];
     IF uid IS NULL AND EXISTS (

@@ -21,7 +21,7 @@ export function HrIdReadiness({ org, school, onOpen }: { org: string; school: st
       <div className="flex flex-wrap items-center gap-2">
         <ShieldCheck className="size-5 text-primary" />
         <h2 className="font-semibold">{t("hr.id.title")}</h2>
-        <span className="text-xs text-muted-foreground">{q.isLoading ? "…" : q.error ? arabicError(q.error) : `${t("hr.id.ready", { n: rows.length - bad })} �� ${t("hr.id.needs", { n: bad })}`}</span>
+        <span className="text-xs text-muted-foreground">{q.isLoading ? "…" : q.error ? arabicError(q.error) : `${t("hr.id.ready", { n: rows.length - bad })} · ${t("hr.id.needs", { n: bad })}`}</span>
         <span className="flex-1" />
         {rows.length > 0 && <Button size="sm" variant="outline" onClick={() => setOpen(!open)}>{open ? t("hr.c.hide") : t("hr.id.showDetails")}</Button>}
       </div>
