@@ -29,7 +29,7 @@ export function SubjectPresetPicker({ onSelect }: { onSelect: (name: string) => 
     <div className="grid gap-3 sm:grid-cols-3">
       <div className="space-y-1.5"><Label htmlFor="preset-stage">المرحلة</Label>
         <select id="preset-stage" className={selectCls("w-full")} value={stage} onChange={e => { setStage(e.target.value); setGrade(""); setSubject(""); onSelect(""); }}>
-          <option value="">اختر المرحلة</option>{Object.keys(SUBJECT_PRESETS).map(s => <option key={s}>{s}</option>)}
+          <option value="">اختر المر��لة</option>{Object.keys(SUBJECT_PRESETS).map(s => <option key={s}>{s}</option>)}
         </select>
       </div>
       <div className="space-y-1.5"><Label htmlFor="preset-grade">الصف / المستوى</Label>

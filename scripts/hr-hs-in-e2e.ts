@@ -48,7 +48,7 @@ try {
 
   // ---- housing
   check("branch manager cannot add property in other branch", has(await hs.c.rpc("hr_hs_property_save", { _org: org, _id: null, _p: { name: "سكن ب", school_id: B } }), "غير مصرح"));
-  const P = (await hs.c.rpc("hr_hs_property_save", { _org: org, _id: null, _p: { name: "سك�� المعلمات", school_id: A, kind: "building", address: "حي النخيل" } })).data as string;
+  const P = (await hs.c.rpc("hr_hs_property_save", { _org: org, _id: null, _p: { name: "سكن المعلمات", school_id: A, kind: "building", address: "حي النخيل" } })).data as string;
   check("property saved", !!P);
   check("capacity bounds", has(await hs.c.rpc("hr_hs_unit_save", { _property: P, _id: null, _p: { label: "101", capacity: 0 } }), "السعة"));
   const U1 = (await hs.c.rpc("hr_hs_unit_save", { _property: P, _id: null, _p: { label: "101", capacity: 1 } })).data as string;

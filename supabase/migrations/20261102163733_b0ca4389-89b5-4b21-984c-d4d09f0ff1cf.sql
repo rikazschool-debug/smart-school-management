@@ -227,7 +227,7 @@ declare m adm_meetings; mem uuid[]; old uuid[]; nid uuid; p uuid; ts timestamptz
   wr := nullif(_d->>'minutes_writer','')::uuid;
   if wr is not null and wr <> auth.uid() and not (wr = any(mem)) then raise exception 'كاتب المحضر يجب أن يكون من المشاركين'; end if;
   dep := nullif(_d->>'department_id','')::uuid;
-  if dep is not null and not exists(select 1 from departments where id=dep and school_id=_school) then raise exception 'قس�� غير صالح'; end if;
+  if dep is not null and not exists(select 1 from departments where id=dep and school_id=_school) then raise exception 'قسم غير صالح'; end if;
   if _id is null then
     insert into adm_meetings(school_id, department_id, title, purpose, starts_at, duration_min, location, link, agenda, privacy, needs_rsvp, minutes_writer, client_id)
     values (_school, dep, btrim(_d->>'title'), nullif(btrim(_d->>'purpose'),''), ts, dur, nullif(btrim(_d->>'location'),''), nullif(btrim(_d->>'link'),''), nullif(btrim(_d->>'agenda'),''),

@@ -92,7 +92,7 @@ try {
   g = await get(off.c, C);
   const balAfterPr = Number(g.bal.book);
   let eg = await eget(off.c, eBig);
-  await off.c.rpc("pc_expense_save", { _org: org, _id: eBig, _d: { custody_id: C, purchase_date: today, description: "طابعة", supplier: "مورد الطابعات", tax_invoice: true, invoice_no: "PR-1", lines: [{ description: "طابعة", amount: 450 }], purchase_request_id: pr.data }, _rev: eg.rev, _key: null });
+  await off.c.rpc("pc_expense_save", { _org: org, _id: eBig, _d: { custody_id: C, purchase_date: today, description: "طابعة", supplier: "مورد ال��ابعات", tax_invoice: true, invoice_no: "PR-1", lines: [{ description: "طابعة", amount: 450 }], purchase_request_id: pr.data }, _rev: eg.rev, _key: null });
   eg = await eget(off.c, eBig);
   const sYes = await off.c.rpc("pc_expense_action", { _id: eBig, _action: "submit", _rev: eg.rev, _reason: null });
   const aYes = await approveE(eBig);

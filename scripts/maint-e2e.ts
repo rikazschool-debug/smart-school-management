@@ -133,7 +133,7 @@ try {
   check("18 principal reads branch bus request (read only)", !!(await get(prin.c, BR)) && !(await get(prin.c, BR)).can.cancel);
   await act(bex.c, BR, "accept"); await act(bex.c, BR, "progress", { progress: 60, body: "طلب قطع", waiting: true });
   check("19 waiting for parts status", (await get(tro.c, BR)).status === "waiting_parts");
-  const early = await act(bex.c, BR, "submit_completion", { body: "تبديل الفحمات واخت��ار الفرامل" });
+  const early = await act(bex.c, BR, "submit_completion", { body: "تبديل الفحمات واختبار الفرامل" });
   const folAssign = await act(fol.c, BR, "assign", { user: bex.id });
   const rcv = await act(bex.c, BR, "receive_bus", { body: "استلمت الباص من الساحة" });
   check("19b bus: hand-over blocked before receiving the bus; follow-up cannot assign bus requests; receive logged", !!early.error && !!folAssign.error && !rcv.error && !!(await get(fol.c, BR)).bus_received_at, [early.error, folAssign.error, rcv.error]);
