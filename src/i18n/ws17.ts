@@ -936,7 +936,7 @@ const ar: Dict = {
   "hr.lt.bodyHidden": "نص هذا الخطاب يتضمن الراتب ولا تملك صلاحية عرضه.",
   "hr.lt.bodyLbl": "نص الخطاب",
   "hr.lt.byWhom": " بواسطة {by}",
-  "hr.lt.cancelIssuedReason": "سبب إلغاء الخطاب ال��ادر",
+  "hr.lt.cancelIssuedReason": "سبب إلغاء الخطاب الصادر",
   "hr.lt.cancelLetter": "إلغاء الخطاب",
   "hr.lt.chkActive": "مفعّل",
   "hr.lt.chkEmpRequest": "يستطيع الموظف طلبه من خدماتي الوظيفية",

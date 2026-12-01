@@ -103,7 +103,7 @@ create or replace function private._sv4_plan_missing(d jsonb) returns text[] lan
  select array_remove(array[
   case when jsonb_array_length(coalesce(d->'need_ids','[]'))=0 then 'احتياج معتمد واحد على الأقل' end,
   case when jsonb_array_length(coalesce(d->'goals','[]'))=0 or exists(select 1 from jsonb_array_elements(coalesce(d->'goals','[]')) g where length(trim(coalesce(g->>'goal','')))<3 or length(trim(coalesce(g->>'indicator','')))<3 or length(trim(coalesce(g->>'target','')))<2 or coalesce(g->>'due','')='' or coalesce(g->>'owner','')='') then 'هدف كامل: الوصف والمؤشر والمستهدف والموعد والمسؤول' end,
-  case when jsonb_array_length(coalesce(d->'activities','[]'))=0 or exists(select 1 from jsonb_array_elements(coalesce(d->'activities','[]')) a where coalesce(a->>'type','')='' or length(trim(coalesce(a->>'title','')))<3 or coalesce(a->>'due','')='' or coalesce(a->>'owner','')='') then 'نشاط كامل: النوع والعنوان ��الموعد والمسؤول' end],null) $$;
+  case when jsonb_array_length(coalesce(d->'activities','[]'))=0 or exists(select 1 from jsonb_array_elements(coalesce(d->'activities','[]')) a where coalesce(a->>'type','')='' or length(trim(coalesce(a->>'title','')))<3 or coalesce(a->>'due','')='' or coalesce(a->>'owner','')='') then 'نشاط كامل: النوع والعنوان والموعد والمسؤول' end],null) $$;
 create or replace function private.sv4_plan_save(_id uuid, _rev int, _p jsonb) returns uuid language plpgsql security definer set search_path=public as $$
 declare p sv4_dev_plans; sch uuid; tid uuid; d jsonb:=coalesce(_p->'data','{}'); a uuid; nid uuid; begin
  if _id is null then sch:=(_p->>'school_id')::uuid; tid:=(_p->>'teacher_id')::uuid;

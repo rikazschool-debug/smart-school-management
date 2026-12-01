@@ -3,7 +3,7 @@
 // as Rikaz's src/lib/export.ts. Assets are pinned and served locally, never CDN at runtime.
 (()=>{
  const scripts=new Map();
- function load(name){if(scripts.has(name))return scripts.get(name);const promise=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='/assets/vendor/'+name;s.onload=resolve;s.onerror=()=>{scripts.delete(name);s.remove();reject(Error('����عذّر تحميل أداة التصدير المحلية. أعد المحاولة.'));};document.head.append(s);});scripts.set(name,promise);return promise;}
+ function load(name){if(scripts.has(name))return scripts.get(name);const promise=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='/assets/vendor/'+name;s.onload=resolve;s.onerror=()=>{scripts.delete(name);s.remove();reject(Error('��عذّر تحميل أداة التصدير المحلية. أعد المحاولة.'));};document.head.append(s);});scripts.set(name,promise);return promise;}
  const escape=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const date=report=>new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{timeZone:'Asia/Riyadh',dateStyle:'medium',timeStyle:'short'}).format(new Date(report.generated_at));
  const filename=(report,ext)=>'ركاز-'+report.title.replace(/[\\/:*?"<>|]/g,'-')+'-'+new Date(Date.parse(report.generated_at)+10800000).toISOString().slice(0,10)+'.'+ext;
@@ -25,7 +25,7 @@
   const host=document.createElement('div');host.className='export-host';host.setAttribute('aria-hidden','true');document.body.append(host);const pages=[];
   function mount(section,rows,page,total){const node=document.createElement('div');node.className='export-page';node.innerHTML=pageHTML(report,section,rows,page,total);host.replaceChildren(node);return node;}
   try{for(const section of report.sections){const node=mount(section,section.rows,1,1),table=node.querySelector('table'),top=table.offsetTop+node.querySelector('thead').offsetHeight,available=794-66-top,heights=[...node.querySelectorAll('tbody tr')].map(r=>r.offsetHeight);let rows=[],used=0;
-    if(!section.rows.length){pages.push({section,rows:[]});continue;}for(let i=0;i<section.rows.length;i++){if(heights[i]>available)throw Error('يوجد سجل طويل لا يتسع لصفحة التقرير. استخدم Excel لحفظه كاملًا.');if(rows.length&&used+heights[i]>available){pages.push({section,rows});rows=[];used=0;}rows.push(section.rows[i]);used+=heights[i];}if(rows.length)pages.push({section,rows});}
+    if(!section.rows.length){pages.push({section,rows:[]});continue;}for(let i=0;i<section.rows.length;i++){if(heights[i]>available)throw Error('يوجد سجل طويل لا يتسع لصفحة التقرير. استخدم Excel لحف��ه كاملًا.');if(rows.length&&used+heights[i]>available){pages.push({section,rows});rows=[];used=0;}rows.push(section.rows[i]);used+=heights[i];}if(rows.length)pages.push({section,rows});}
    const doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'px',format:[1123,794],hotfixes:['px_scaling'],compress:true});doc.setProperties({title:report.title,author:'ركاز — '+report.brand,subject:report.filters.join('، ')});
    // Explicit local fonts avoid stylesheet scanners adding a <base> element;
    // the administration site's strict base-uri 'none' remains in place.

@@ -27,7 +27,7 @@ begin
       if nullif(it->>'section','') is not null then
         select * into sec from sections where id=(it->>'section')::uuid;
         if sec.id is null or sec.year_id<>_to_year or sec.school_id<>_school then raise exception 'اختر شعبة من العام الجديد للطالب %', s.full_name; end if;
-        if sec.grade_id<>target then raise exception 'ال��عب�� لا تطابق صف الطالب %', s.full_name; end if;
+        if sec.grade_id<>target then raise exception 'الشعبة لا تطابق صف الطالب %', s.full_name; end if;
         insert into enrollments(school_id, student_id, section_id, year_id, start_date, status)
           values (_school, s.id, sec.id, _to_year, greatest(school_today(), ty.start_date), 'active') returning id into new_e;
       end if;

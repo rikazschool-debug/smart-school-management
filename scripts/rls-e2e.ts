@@ -171,7 +171,7 @@ const subj2 = await ins("subjects", { name: "علوم" });
 const course2 = await ins("courses", { year_id: year.id, subject_id: subj2.id, section_id: sec.id });
 const asg2 = await ins("teacher_assignments", { course_id: course2.id, teacher_id: tch2.id });
 await owner.c.rpc("decide_assignment", { _id: asg2.id, _approve: true });
-const sec2 = await ins("sections", { name: "��", grade_id: grade.id, year_id: year.id, term_id: term?.id, capacity: 30 });
+const sec2 = await ins("sections", { name: "ب", grade_id: grade.id, year_id: year.id, term_id: term?.id, capacity: 30 });
 const course3 = await ins("courses", { year_id: year.id, subject_id: subj.id, section_id: sec2.id });
 const asg3 = await ins("teacher_assignments", { course_id: course3.id, teacher_id: teacher.id });
 await owner.c.rpc("decide_assignment", { _id: asg3.id, _approve: true });

@@ -129,7 +129,7 @@ try {
   check("status list comes from values that really occur", JSON.stringify((vals as any[]).map((v) => v.v)) === JSON.stringify(["available", "stopped"]), vals);
   const bl: any = must(await owner.c.rpc("au_lookup", { _org: org, _event: B, _key: "school", _q: null, _schools: null, _parent: null, _limit: 1, _offset: 1 }), "page");
   check("lookups are paged (limit 1, offset 1 → one school)", (bl as any[]).length === 1, bl);
-  // cascading lists: stage → grade
+  // cascading lists: stage �� grade
   const oi = async (t: string, row: any) => must(await owner.c.from(t).insert(row).select("id").single(), t) as any;
   const st1 = await oi("stages", { school_id: S1, name: "الابتدائية" }); const st2 = await oi("stages", { school_id: S1, name: "المتوسطة" });
   await oi("grades", { school_id: S1, stage_id: st1.id, name: "أول" }); await oi("grades", { school_id: S1, stage_id: st2.id, name: "أول" });

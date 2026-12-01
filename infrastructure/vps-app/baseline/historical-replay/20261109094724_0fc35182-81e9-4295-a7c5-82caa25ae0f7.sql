@@ -38,7 +38,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
   select jsonb_set(b, '{sections}', (b->'sections') || jsonb_build_array(
     jsonb_build_object('key','calls','label','الدعم الفني — المكالمات (Maqsam)','parent','school_admin',
       'actions',jsonb_build_array('view','own','link','listen','download','export'),'scopes',jsonb_build_array('branch','org'),
-      'labels',jsonb_build_object('view','عرض مكالمات الفرع ومتابعاتها','own','عرض مكالماتي فقط','link','ربط المكالمة بتذكرة وتسجيل ال��تابعة وتحديد الفرع والمتصل',
+      'labels',jsonb_build_object('view','عرض مكالمات الفرع ومتابعاتها','own','عرض مكالماتي فقط','link','ربط المكالمة بتذكرة وتسجيل المتابعة وتحديد الفرع والمتصل',
         'listen','الاستماع للتسجيلات','download','تنزيل التسجيلات','export','عرض تقارير الاتصال وتصديرها'))))
   from (select _perm_catalog_v13() b offset 0) x $$;
 
@@ -186,7 +186,7 @@ create or replace function public.mq_followup_add(_call uuid, _outcome text, _no
 declare c mq_calls; f uuid; begin
   select * into c from mq_calls where id=_call;
   if c.id is null or not _mq_can(c,'link') then raise exception 'غير مصرح'; end if;
-  if coalesce(trim(_outcome),'')='' then raise exception 'اختر نتيجة الاتصال'; end if;
+  if coalesce(trim(_outcome),'')='' then raise exception 'اختر نتيج�� الاتصال'; end if;
   if _assignee is not null and not exists(select 1 from memberships m where m.user_id=_assignee and m.org_id=c.org_id and m.is_active and m.role not in ('student','guardian')
      and (c.school_id is null or m.school_id=c.school_id or m.role='org_owner')) then raise exception 'المسؤول ليس من موظفي الفرع'; end if;
   insert into mq_followups(org_id,call_id,school_id,outcome,note,due_at,assignee,created_by) values (c.org_id,_call,c.school_id,trim(_outcome),nullif(trim(_note),''),_due,_assignee,auth.uid()) returning id into f;
