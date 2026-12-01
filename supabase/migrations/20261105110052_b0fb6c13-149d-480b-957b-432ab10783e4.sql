@@ -387,7 +387,7 @@ end $$;
 create or replace function public.hr_advance_request(_org uuid, _p jsonb) returns uuid language plpgsql security definer set search_path=public as $$
 declare emp uuid := _hr_me_emp(_org);
 begin
-  if emp is null or not _hr_lv_self(emp) then raise exception 'لا يوجد ملف وظيفي ��شط مرتبط بحسابك'; end if;
+  if emp is null or not _hr_lv_self(emp) then raise exception 'لا يوجد ملف وظيفي نشط مرتبط بحسابك'; end if;
   return _hr_adv_new(_org, emp, _p, true);
 end $$;
 

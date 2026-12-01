@@ -91,7 +91,7 @@ Updated: 2026-11-01.
 - Added actual-migration isolated PostgreSQL role tests in src/test/academic-catalog-security.test.ts. These do not substitute for authenticated hosted UI acceptance, which remains unavailable for external unmanaged Supabase. Existing root/mobile code contains no reported malformed symbol and was not edited. Latest observed preview build: OK at 11:59:13 UTC.
 - Verification: 10 new academic-catalog role tests and 13 existing package database tests passed (23 total). Hosted policy readback matches the applied migration. Marked only the verified catalog exposure as fixed; leaked-password finding remains active.
 
-## 2026-11-15 ��� Completion review (not final authenticated acceptance)
+## 2026-11-15 — Completion review (not final authenticated acceptance)
 - Completed library PDF/image/plain-text previews, native PDF print opening, image/text print, blob download/share, unsupported-format notice and author file removal. Completed central organization catalog add/edit and branch allocation; immutable historic branch IDs remain intact. Added community message-time sender snapshot/read helper and reconnection refetch. Fixed section edit stage initialization, new availability defaults and owner-only branch list visibility; completed request body/response search, status filtering and export-capability display.
 - New migration only: `20261115104258_58a413f9-93aa-4711-a83e-bd6ecd480434.sql`. Prior 11 migrations were not edited or reset. No production/VPS/configuration/account/provider changes. Linter baseline still 1167; no new migration findings.
 - Evidence: 287 Vitest tests passed, 8 opt-in provider checks skipped (54 files passed, 2 skipped); Python release guards 55 passed, 8 Docker DB tests skipped. 12 package PostgreSQL tests use actual migration statements with synthetic role/auth dependencies, not the complete hosted schema. 3 component interaction checks verify fetch/download denial and transient form payload.
@@ -828,7 +828,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 
 ## 2026-11-08 — قسم «الفعاليات» (E1–E7)
 - evt_* (RPC-only) + شجرة الصلاحيات (3 أقسام) + صفحة /app/events + الرابط العام /join/$token ومتابعة /join/track/$code.
-- scripts/evt-e2e.ts: 75/75 (مؤسستان، دورة داخلية وخارج��ة، أخوان بالجوال نفسه، الضغط المزدوج، تزامن القبول على آخر مقعد، إصداران للنموذج، تفويض وسحب، حضور، موافقات رحلة، حدود المحاولات، الزيارات تعمل).
+- scripts/evt-e2e.ts: 75/75 (مؤسستان، دورة داخلية وخارجية، أخوان بالجوال نفسه، الضغط المزدوج، تزامن القبول على آخر مقعد، إصداران للنموذج، تفويض وسحب، حضور، موافقات رحلة، حدود المحاولات، الزيارات تعمل).
 - متصفح: 6/6 (تسجيل من جوال بلا حساب ومتابعة الحالة، صفحة الدورة والطلب ومحرر النموذج ومعاينة الجوال للمدير على الكمبيوتر، ولي الأمر على الجوال). بيانات الاختبار حُذفت.
 - مفتوح: حقل «مرفق» في النماذج ومرفقات الفعالية، وإرسال رسائل للمتقدم الخارجي عبر واتساب/بريد (لا توجد قناة مهيأة؛ يُسجَّل «لا توجد قناة» ويتابع برابط المتابعة).
 
@@ -925,7 +925,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - لا يعدّل أحد بيانات الطلاب أو أولياء الأمور أو الكادر غير مالك المجموعة، أو من يمنحه المالك «تعديل» في شجرة الصلاحيات (people_family.edit / people_staff.edit). أُزيل التعديل الافتراضي عن شؤون الطلاب (القاعدة الأساسية + قالب «شؤون الطلاب»)؛ يبقى العرض. الاختبار: staff-dir-e2e 24/24، accounts-e2e 23/23.
 
 ## Nov 10 2026 — إنشاء حسابات الدخول
-- إنشاء الحسابات يدويًا (حسابات الكادر، إصدار كلمة مرور الطالب، زر «إنشاء حساب دخول») لمالك المجموعة فقط، ويُرفض من الخادم لغيره. إضافة طالب تضيف ولي الأمر (الاسم + الهوية إلزاميان، الجوال اختياري) وتنشئ الحسابين تلقائيًا بالهوية لمن لديه صلاحية تعديل الطلاب. ولي أمر بلا جوال = «بيانات ناقصة» حتى يُضاف الجوال فيُنشأ حسابه وتُرسل رسالة واتساب واحدة (acct_outbox). تحقق المتصفح: المالك أضاف طالبًا بلا جوال لولي الأمر ثم أضاف الجوال (رسالة بانتظار القالب)؛ المدير وشؤو�� الطلاب رُفضوا من الخادم. accounts-e2e 23/23، people-import 20/20.
+- إنشاء الحسابات يدويًا (حسابات الكادر، إصدار كلمة مرور الطالب، زر «إنشاء حساب دخول») لمالك المجموعة فقط، ويُرفض من الخادم لغيره. إضافة طالب تضيف ولي الأمر (الاسم + الهوية إلزاميان، الجوال اختياري) وتنشئ الحسابين تلقائيًا بالهوية لمن لديه صلاحية تعديل الطلاب. ولي أمر بلا جوال = «بيانات ناقصة» حتى يُضاف الجوال فيُنشأ حسابه وتُرسل رسالة واتساب واحدة (acct_outbox). تحقق المتصفح: المالك أضاف طالبًا بلا جوال لولي الأمر ثم أضاف الجوال (رسالة بانتظار القالب)؛ المدير وشؤون الطلاب رُفضوا من الخادم. accounts-e2e 23/23، people-import 20/20.
 
 ## Nov 10 2026 — الفصول الرقمية: الأقسام والعضوية
 - داخل الفصل الرقمي أربعة أقسام في الصفحة والقائمة الجانبية: المواد والمعلمون، الطلاب، أولياء الأمور، مجموعة الفصل. المدير/المالك/الوكيل/شؤون الطلاب يرون الأربعة؛ المعلم بلا قائمة أولياء الأمور؛ ولي الأمر والطالب «المواد والمعلمون» فقط، ويحجب الخادم قوائم الطلاب وأولياء الأمور عنهم. ولي الأمر يدخل الفصل تلقائيًا بالعلاقة الموثّقة وتسكين ابنه، ويتبعه عند النقل، ويدخل أكثر من فصل إن تعدد الأبناء. رابط مجموعة الفصل يظهر لأعضائها فقط ولا يضيف أعضاء. classroom-room-e2e 42/42؛ تحقق المتصفح: مدير وولي أمر.
@@ -1008,7 +1008,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 ## 2026-11-11 — تنظيم شجرة الصلاحيات (prompt-337)
 - فحص الكتالوج الفعلي: 14 قسمًا رئيسيًا و86 قسمًا فرعيًا؛ لا مفاتيح مكررة ولا أسماء فرعية مكررة داخل نفس القسم الرئيسي.
 - إزالة قائمة التخصيص المكررة من شاشة الموظف، واعتماد شجرة مشتركة واحدة ذات تنقل رئيسي وعدّادات وبحث عام وأقسام فرعية قابلة للطي وإلغاء مؤكد؛ لا تغيير لصلاحيات الحسابات أو قواعد الخدمة.
-- الأدلة: 11 اختبارًا ناجحًا للاختيار والإلغاء والتصفية و��لق��اعد؛ فحص معزول للشجرة على الكمبيوتر والجوال دون تجاوز عرض الشاشة. آخر فحص للمعاينة ناجح؛ رحلة الحفظ بحساب فعلي غير متاحة للتحقق في Supabase الخارجي.
+- الأدلة: 11 اختبارًا ناجحًا للاختيار والإلغاء والتصفية والقواعد؛ فحص معزول للشجرة على الكمبيوتر والجوال دون تجاوز عرض الشاشة. آخر فحص للمعاينة ناجح؛ رحلة الحفظ بحساب فعلي غير متاحة للتحقق في Supabase الخارجي.
 
 ## 2026-11-12 — إعادة تنسيق الموارد البشرية (prompt-339)
 - استعادة بطاقات الموظفين السابقة بدل الجدول مع الاسم والرقم الوظيفي والوظيفة والفروع وشارات الحالة والحساب وسجل المعلم؛ التحديد مستقل عن فتح الملف.
@@ -1158,7 +1158,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - الأدلة: /tmp/browser/sv460 (forms 26، priv 3، pilots 5، formsui)، supervision-forms.test.ts (7)، الحزمة الكاملة 549 ناجحًا. المتبقي: محتوى 14 نموذجًا (الدفعة 2).
 
 ## 2026-11-17 — مكتبة نماذج الإشراف (الدفعة 2)
-- قو��لب إ2 للنماذج الثلاثة عشر الباقية (اطلاع المعلم مضمَّن دون تغيير): أمثلة، حقول مشروطة، مراجع موثّقة بحدودها، ملاحظات داخلية في مراجعة العمل، فصل الإنجاز/الشاهد/الأثر والتعلم/التطبيق/الأثر؛ كل مفتاح وخيار قديم محفوظ؛ الإصدار 1 مؤرشف ونسخ المؤسسات دون تغيير.
+- قوالب إ2 للنماذج الثلاثة عشر الباقية (اطلاع المعلم مضمَّن دون تغيير): أمثلة، حقول مشروطة، مراجع موثّقة بحدودها، ملاحظات داخلية في مراجعة العمل، فصل الإنجاز/الشاهد/الأثر والتعلم/التطبيق/الأثر؛ كل مفتاح وخيار قديم محفوظ؛ الإصدار 1 مؤرشف ونسخ المؤسسات دون تغيير.
 - الأدلة: /tmp/browser/sv461 (batch2 6 فحوص مجمّعة، ui2). إصلاح: شرط الظهور يعرض اسم الحقل من أي قسم، ومرحلة «اعتماد المدير» لا تظهر للنماذج بلا اعتماد.
 
 ## 2026-11-17 — الخريطة المدرسية + نقل الإشراف التربوي
@@ -1260,7 +1260,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - School workspace light-mode `--sidebar` set to #F7F4ED (same as page background). Dark mode and owner/platform interfaces unchanged. Status: منفّذ ومختَبَر (computed color checked in browser).
 
 ## prompt-509 — لوحة المدرسة والتنقل والقبول
-- منفّذ ومختَبَر (معاينة ببيانات محاكاة + اختبارات وحدات): المراحل/الصفوف/العام في طلب القبول من الهيكل الأكاديمي؛ إزالة روابط الرجوع الداخلية؛ اسم المدرسة فقط في المبدّل؛ تبديل فرع مدير النظام يفتح لوحة الفرع مباشرة؛ تقويم أسبوعي؛ تبديل الواجبات/الاختبارات؛ «يحتاج إلى متابعة» مع ��لطلاب وتصفية الجنس وغياب الكادر → البدلاء بالمعلم والتاريخ.
+- منفّذ ومختَبَر (معاينة ببيانات محاكاة + اختبارات وحدات): المراحل/الصفوف/العام في طلب القبول من الهيكل الأكاديمي؛ إ��الة روابط الرجوع الداخلية؛ اسم المدرسة فقط في المبدّل؛ تبديل فرع مدير النظام يفتح لوحة الفرع مباشرة؛ تقويم أسبوعي؛ تبديل الواجبات/الاختبارات؛ «يحتاج إلى متابعة» مع ��لطلاب وتصفية الجنس وغياب الكادر → البدلاء بالمعلم والتاريخ.
 - منفّذ دون اختبار: dash_staff_absence على بيانات بصمة حقيقية (قاعدة الاختبار بلا ورديات).
 - صلاحية جديدة: مدير المدرسة ومن يدير المدرسة يرى أسماء الكادر الغائب/غير المبصم اليوم فقط (دون ملفات الموارد البشرية).
 
@@ -1418,7 +1418,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - automation-platform-d-e2e 50/50، au-d-journey 7/7، flow.test 10/10، وانحدار الأتمتة؛ تفاصيل في docs/automation-platform-phase-d.md. لا تفعيل ولا إرسال خارجي ولا تغيير للمهام المجدولة أو `_sf_balance`.
 
 ## 2026-11-26 — الأتمتة E وإغلاق نواقص C/D (اختبار فقط؛ إغلاق جزئي)
-- قنوات مركزية، مر��ة قوالب WATI المعتمدة ومحررها، موافقة صريحة للتواصل، محاكاة فقط، إعادة تحقق قبل الإرسال، منع إعادة المحاولات غير المؤكدة، مراقبة بلا هواتف.
+- قنوات مركزية، مرآة قوالب WATI المعتمدة ومحررها، موافقة صريحة للتواصل، محاكاة فقط، إعادة تحقق قبل الإرسال، منع إعادة المحاولات غير المؤكدة، مراقبة بلا هواتف.
 - صيانة باصات MB- وإسنادها ومتابعتها، تطابق المعاينة المجمعة، PDF/Excel خادميان محفوظان وحماية تنزيل، مستند من نص القاعدة المعتمد، محرر مسارات بديلة، تنبيه بعد الحفظ لـ12 مصدرًا.
 - أدلة: E 61/61؛ رحلة متصفح مسجلة الدخول 15/15؛ 42 اختبار Vitest؛ automation 30، registry 42، D 50، phase4 105، phase4b 67، phase5 50، phase6 82، B 67، B2 39، B3 54، C/C2 كل منهما45؛ المطابقة المالية12,668 بلا اختلاف. الملفات تحت عاملين1.275s؛ لا اختبارات إرسال حي.
 - غير مغلق: تشغيل عامل الملفات آليًا ينتظر إعداد اختبار مصرحًا به؛ المرفقات، هوية ملفات الخادم الكاملة والتفاعل الفوري لكل المصادر غير مكتملة. الملاحظات الأمنية السابقة1451 ليست محل هذه الجولة. التفاصيل: docs/automation-platform-phase-e.md؛ مصفوفة التغطية مولدة من السجل الحالي.
@@ -1430,7 +1430,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## 2026-11-27 — استلام مركز الأتمتة: القوالب الجاهزة (7) وسند (8) وعزل الأدلة (اختبار فقط)
 - مطابقة: 746 ترحيلًا في الكود = 746 مطبّقًا على الاختبار. آخر commit قبل العمل `995608dc`.
-- أمان: `au_channels`/`au_source_tables` صارتا تتبعان التفويض الساري، وليس مجرد العضوية.
+- أمان: `au_channels`/`au_source_tables` صارتا تتبعان التفويض الساري، وليس مجرد ��لع��وية.
 - قوالب: `au_templates`/`au_template_versions` وRPCs `au_tpl_*` و16 قالبًا عامًا. اختبار `automation-templates-e2e` 36/36. متصفح: المكتبة والتصفية والمعاينة وإنشاء المسودة وفتح المصمم والجوال.
 - سند: `sanadAutomationDraft` (جلسة المستخدم، بيانات الدليل فقط، فحص المحرك، لا حفظ ذاتي). اختبار `automation-sanad-e2e` 20/20.
 - انحدار: phase6 82/82، registry 42/42، E 61/61. لا إنتاج ولا نشر ولا إرسال ولا تفعيل. المهام الـ13 و`_sf_balance` وWATI دون تغيير.

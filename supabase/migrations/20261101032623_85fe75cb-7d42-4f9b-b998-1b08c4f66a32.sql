@@ -251,7 +251,7 @@ declare c record; m record; begin
   if m is null or not conv_access_ok(_conv) then return 'لست عضوًا في هذه المحادثة'; end if;
   if c.status='archived' then return 'المحادثة مؤرشفة؛ الإرسال متوقف'; end if;
   if c.expires_at is not null and c.expires_at < current_date then return 'انتهت مدة هذه المجموعة'; end if;
-  if c.kind='group' and c.post_policy='moderators' and m.role not in ('owner','moderator') then return 'النشر في هذه المجموعة للمشرفين فقط'; end if;
+  if c.kind='group' and c.post_policy='moderators' and m.role not in ('owner','moderator') then return 'النشر في هذه المجم��عة للمشرفين فقط'; end if;
   if c.kind='family' and not _family_ok(c.student_id, c.guardian_id, c.staff_user_id, c.staff_kind) then return 'انتهت العلاقة التعليمية أو الأسرية التي قامت عليها المحادثة؛ متاحة للقراءة فقط'; end if;
   if c.kind='direct' then
     if not coalesce((select staff_direct_enabled from comm_settings where school_id=c.school_id), true) and not can_manage_school(c.school_id) then return 'أوقفت الإدارة الرسائل الخاصة بين الموظفين؛ مجموعات العمل متاحة'; end if;
@@ -605,7 +605,7 @@ declare c record; u uuid; n int := 0; begin
   if c is null or not _group_admin(_conv) then raise exception 'غير مصرح بإدارة أعضاء هذه المجموعة'; end if;
   if c.status='archived' then raise exception 'المجموعة مؤرشفة'; end if;
   foreach u in array coalesce(_users,'{}') loop
-    if not _eligible_staff(c.org_id, c.school_id, u) then raise exception 'لا يمكن إضافة مستخدم خارج نطاق الم��موعة'; end if;
+    if not _eligible_staff(c.org_id, c.school_id, u) then raise exception 'لا يمكن إضافة مستخدم خارج نطاق المجموعة'; end if;
     if _add_member(_conv, u, 'member', 'manual', case when c.history_policy='full' then '-infinity'::timestamptz else now() end) then
       n := n + 1;
       perform _notify(u, c.school_id, 'group', 'أُضفت إلى مجموعة: ' || c.title, null, _conv_link(_conv), 'grp-add:' || _conv || ':' || u || ':' || extract(epoch from now())::bigint);

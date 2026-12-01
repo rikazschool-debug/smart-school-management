@@ -31,7 +31,7 @@ BEGIN
  aid:=submit_homework(_hw,_client);
  SELECT * INTO g FROM homework_grades WHERE submission_id=sid FOR UPDATE;
  IF complete AND g.id IS NULL THEN
- INSERT INTO homework_grades(submission_id,homework_id,student_id,attempt_no,score,criteria_scores,feedback,status,rubric_version,graded_by) SELECT sid,_hw,st,attempt_count,sc,'[]','تصحيح إلكتروني أولي','in_progress',h.version,auth.uid() FROM homework_submissions WHERE id=sid;
+ INSERT INTO homework_grades(submission_id,homework_id,student_id,attempt_no,score,criteria_scores,feedback,status,rubric_version,graded_by) SELECT sid,_hw,st,attempt_count,sc,'[]','تصحيح إلك��روني أولي','in_progress',h.version,auth.uid() FROM homework_submissions WHERE id=sid;
  ELSIF complete THEN
  INSERT INTO homework_grade_history(grade_id,old_score,new_score,old_feedback,new_feedback,reason,actor) VALUES(g.id,g.score,sc,g.feedback,'تصحيح إلكتروني أولي','محاولة اختبار جديدة',auth.uid());
  UPDATE homework_grades SET score=sc,feedback='تصحيح إلكتروني أولي',status='in_progress',published_at=NULL,needs_review=false,attempt_no=(SELECT attempt_count FROM homework_submissions WHERE id=sid),rev=rev+1,exam_reviewed_at=NULL,exam_approved_at=NULL WHERE id=g.id;

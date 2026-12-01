@@ -820,7 +820,7 @@ declare a evt_applications; i evt_items; target text; need text; ri text := _evt
   end if;
   if _action in ('accept','reject') and a.status not in ('new','review','info_needed') then raise exception 'القرار متخذ مسبقًا؛ استخدم «إعادة النظر»'; end if;
   if _action = 'reject' and (ri is null or length(ri) < 3) then raise exception 'اكتب سبب الرفض (داخلي)'; end if;
-  if _action = 'cancel' and (a.status in ('rejected','cancelled') or ri is null) then raise exception 'اكتب سبب الإلغاء'; end if;
+  if _action = 'cancel' and (a.status in ('rejected','cancelled') or ri is null) then raise exception 'اكت�� سبب الإلغاء'; end if;
   if _action = 'reconsider' and (a.status not in ('accepted','rejected','cancelled') or ri is null or length(ri) < 3) then raise exception 'إعادة النظر لطلب متخذ فيه قرار، مع سبب'; end if;
   if _action = 'accept' then
     if i.status in ('cancelled','archived') then raise exception 'الدورة ملغاة أو مؤرشفة'; end if;

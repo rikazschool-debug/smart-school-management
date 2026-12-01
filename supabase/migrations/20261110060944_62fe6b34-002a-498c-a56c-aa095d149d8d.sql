@@ -24,7 +24,7 @@ begin
   if v_sc is not null and (v_sc < 1 or v_sc > 500) then raise exception 'عدد المدارس غير صحيح'; end if;
   if v_st is not null and (v_st < 1 or v_st > 500000) then raise exception 'عدد الطلاب غير صحيح'; end if;
   select coalesce(array_agg(x),'{}') into v_stages from jsonb_array_elements_text(coalesce(_p->'stages','[]')) x where x in ('kg','primary','middle','secondary','intl');
-  if (select count(*) from signup_requests where phone = v_phone and created_at > now() - interval '1 day') >= 5 then raise exception 'تم ا��تلام طلبات كثيرة من هذا الرقم، حاول لاحقًا'; end if;
+  if (select count(*) from signup_requests where phone = v_phone and created_at > now() - interval '1 day') >= 5 then raise exception 'تم استلام طلبات كثيرة من هذا الرقم، حاول لاحقًا'; end if;
   insert into signup_requests(org_name, contact_name, job_title, phone, email, city, schools_count, students_count, stages, notes)
   values (v_org, v_name, left(nullif(btrim(coalesce(_p->>'job_title','')),''),100), v_phone, v_email,
     left(nullif(btrim(coalesce(_p->>'city','')),''),80), v_sc, v_st, v_stages, left(nullif(btrim(coalesce(_p->>'notes','')),''),1000))

@@ -70,7 +70,7 @@ alter function public.perm_catalog() rename to _perm_catalog_v4;
 revoke all on function public._perm_catalog_v4() from public, anon, authenticated;
 create or replace function public.perm_catalog() returns jsonb language sql stable security definer set search_path to 'public' as $$
   select jsonb_set(b, '{sections}', (b->'sections') || jsonb_build_array(
-      jsonb_build_object('key','guardian_visits','label','زيارات أولياء الأمور','parent','school_admin',
+      jsonb_build_object('key','guardian_visits','label','��يارات أولياء الأمور','parent','school_admin',
         'actions',jsonb_build_array('view','manage','settings','reception'),'scopes',jsonb_build_array('branch'),
         'labels',jsonb_build_object('view','عرض كل زيارات المدرسة','manage','الاستدعاء والرد على الطلبات','settings','ضبط المواعيد والإغلاق','reception','الاستقبال وتسجيل الوصول'))))
   from (select _perm_catalog_v4() b) x $$;

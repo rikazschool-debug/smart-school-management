@@ -566,7 +566,7 @@ insert into au_job_catalog(job,section,purpose,recipients,settings,manage,reason
  ('rikaz-ad-alerts','القبول والتسجيل','تنبيهات طلبات القبول المتأخرة','مسؤولو القبول','صلاحية admissions','candidate','إشعارات فقط'),
  ('rikaz-hr-contract-alerts','الموارد البشرية','قرب انتهاء العقود','الموارد البشرية والموظف','hr_settings','candidate','إشعارات فقط لكنها بيانات مقيدة'),
  ('rikaz-hr-doc-alerts','الموارد البشرية','قرب انتهاء وثائق الموظفين','الموارد البشرية والموظف','hr_doc_types','candidate','إشعارات فقط لكنها بيانات مقيدة'),
- ('rikaz-hr-insurance-alerts','الموارد البشرية','تنبيهات التأمين الطبي','الموارد البشرية','hr_in_policies','candidate','إشعا��ات فقط'),
+ ('rikaz-hr-insurance-alerts','الموارد البشرية','تنبيهات التأمين الطبي','الموارد البشرية','hr_in_policies','candidate','إشعارات فقط'),
  ('rikaz-sanad-alerts','المالية','تنبيهات السندات والتحويلات بانتظار المراجعة','المحاسبون ومدير النظام','sf_*','later','مسار مالي معتمد — لا نقل دون اعتماد المالية'),
  ('rikaz-sf-due','المالية','تذكير الأسر بالمستحقات (08:30 الرياض)','أولياء الأمور','إعدادات الرسوم','keep','رسائل للأسر وقد تمر بواتساب — خارج نطاق المحرك'),
  ('rikaz-homework-tick','الواجبات والدعم','نشر الواجبات وتذكيرها، مهل الدعم، التقييم الشهري، متابعة الاجتماعات، وتشغيل المحرك','الطلاب والأسر والموظفون','homework, support, ev_settings','keep','يغيّر حالات الواجبات والتذاكر — ويبقى مسار احتياط لتشغيل المحرك'),
@@ -604,7 +604,7 @@ update au_recipients set available=true, resolver='ولي أمر الطالب ف
 
 update au_actions set enabled=true, readiness='ready', side_effects='adm_tasks (needs_confirmation) + notifications', service='adm_tasks + _adm_log + _notify — مسار التأكيد القائم',
   required=array['to','title','reason'], optional=array['due_in_days'], risk='medium', needs_human=true, retry='5 محاولات ثم عزل', dedupe='client_id = md5(job+step)',
-  note='باسم النظام مع اسم القاعدة وإصدارها؛ المُسنِد هو من اعتمد القاعدة؛ يتطلب تأكيدًا بشريًا قبل الإغلاق' where code='request_review';
+  note='باسم النظام مع اسم القاعدة ��إصدارها؛ المُسنِد هو من اعتمد القاعدة؛ يتطلب تأكيدًا بشريًا قبل الإغلاق' where code='request_review';
 update au_actions set note='غير جاهز: لا يوجد مخزن تقارير معتمد على الخادم (التصدير الحالي في المتصفح). العقد المقترح: {report_code, scope, recipients} عبر منشئ التقارير المستقبلي' where code='report';
 
 insert into au_variables(event_code,key,label,type,options,source) values

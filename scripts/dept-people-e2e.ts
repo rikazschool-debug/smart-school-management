@@ -26,7 +26,7 @@ try {
   await admin.from("platform_admins").insert({ user_id: plat.id }); pa = plat.id;
   const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة الدعوات", _school_name: "الفرع أ" })).data; orgs.push(org);
   const A = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
-  const B = (await admin.from("schools").insert({ org_id: org, name: "الفرع ب" }).select().single()).data!.id; tr.addSchool(B);
+  const B = (await admin.from("schools").insert({ org_id: org, name: "��لف��ع ب" }).select().single()).data!.id; tr.addSchool(B);
   const org2 = (await other.c.rpc("create_organization", { _org_name: "أخرى", _school_name: "فرع" })).data; orgs.push(org2);
   const C = (await other.c.from("schools").select("id").eq("org_id", org2).single()).data!.id; tr.addSchool(C);
   const mem = async (u: any, s: string, r: string, o = org) => { const x = await admin.from("memberships").insert({ user_id: u.id, org_id: o, school_id: s, role: r }); if (x.error) throw x.error; };
@@ -98,7 +98,7 @@ try {
   check("14 org owner cannot toggle the section", !!ns.error);
   const off = await plat.c.rpc("platform_set_section", { _org: org, _section: "comm_hub", _enabled: false, _reason: "تعليق تجريبي" });
   const secs = (await owner.c.rpc("org_sections_get", { _org: org })).data as any[];
-  check("15 platform suspends the hub with a reason and it shows for the org", !off.error && secs.some((s) => s.section === "comm_hub" && s.enabled === false && s.reason === "تعل��ق تجريبي"), off.error);
+  check("15 platform suspends the hub with a reason and it shows for the org", !off.error && secs.some((s) => s.section === "comm_hub" && s.enabled === false && s.reason === "تعليق تجريبي"), off.error);
   const bs = (await owner.c.rpc("bc_scope", { _org: org })).data as any;
   check("16 suspended: owner has no notice scope", bs && !bs.any, bs);
   const rn = await g1.c.rpc("adm_live_join", { _id: M, _kind: "renew" });
