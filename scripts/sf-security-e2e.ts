@@ -34,7 +34,7 @@ try {
   const T = must(await owner.c.from("terms").insert({ school_id: S, year_id: Y, name: "الفصل الدراسي الأول", start_date: "2026-08-01", end_date: "2027-07-31" }).select("id").single(), "term")!.id;
   const SEC = must(await owner.c.from("sections").insert({ school_id: S, grade_id: G, year_id: Y, term_id: T, name: "أ", capacity: 30 }).select("id").single(), "section")!.id;
   const mk = async (n: string) => must(await owner.c.from("students").insert({ school_id: S, full_name: `${n} ${run}`, status: "active" }).select("id").single(), "student")!.id as string;
-  const P = await mk("ابن ولي الأمر"), Q = await mk("طالب آخر");
+  const P = await mk("ابن ول�� الأمر"), Q = await mk("طالب آخر");
   const PRICE = must(await owner.c.rpc("sf_setup_save", { _school: S, _kind: "price", _p: { year_id: Y, kind: "tuition", grade_id: G, term1: 5000, term2: 5000, status: "approved" } }), "price") as string;
   for (const s of [P, Q]) must(await admin.from("enrollments").insert({ school_id: S, student_id: s, section_id: SEC, year_id: Y, status: "active" }), "enr");
   for (const s of [P, Q]) await owner.c.rpc("sf_create_tuition", { _student: s, _year: Y });

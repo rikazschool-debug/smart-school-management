@@ -260,7 +260,7 @@ language plpgsql security definer set search_path=public as $$
 declare me uuid := auth.uid(); org uuid := school_org(_school); rid uuid; cat mt_categories; sub mt_categories; b mt_buses; yr int; n int; ref text; ex uuid[]; r mt_requests;
 begin
   if _kind not in ('school','bus') then raise exception 'نوع غير معروف'; end if;
-  if not _mt_ok(me,_school,_kind,'request') then raise exception 'لا تم��ك تقديم طلبات % لهذا الفرع', case _kind when 'school' then 'صيانة المدارس' else 'صيانة الباصات' end using errcode='42501'; end if;
+  if not _mt_ok(me,_school,_kind,'request') then raise exception 'لا تملك تقديم طلبات % لهذا الفرع', case _kind when 'school' then 'صيانة المدارس' else 'صيانة الباصات' end using errcode='42501'; end if;
   if _key is not null then select id into rid from mt_requests where requested_by=me and client_key=_key; if rid is not null then return rid; end if; end if;
   if length(trim(coalesce(_data->>'title',''))) < 3 then raise exception 'العنوان مطلوب'; end if;
   if length(trim(coalesce(_data->>'description',''))) < 5 then raise exception 'وصف العطل مطلوب'; end if;
@@ -479,7 +479,7 @@ create or replace function public.mt_list(_org uuid, _f jsonb) returns jsonb
 language plpgsql stable security definer set search_path=public as $$
 declare me uuid := auth.uid(); lim int := least(coalesce((_f->>'limit')::int,25),500); off int := coalesce((_f->>'offset')::int,0); res jsonb; tot int;
 begin
-  if not (_perm_owner(me,_org) or _perm_staff(_org,me)) then raise exception 'غير مصرح' using errcode='42501'; end if;
+  if not (_perm_owner(me,_org) or _perm_staff(_org,me)) then raise exception 'غير مص��ح' using errcode='42501'; end if;
   with x as (
     select r.* from mt_requests r where r.org_id=_org and _mt_can_read(r.id, me)
       and (nullif(_f->>'kind','') is null or r.kind=_f->>'kind')

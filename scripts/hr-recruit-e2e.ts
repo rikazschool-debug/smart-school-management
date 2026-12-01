@@ -72,7 +72,7 @@ try {
   cd = (await rc.c.rpc("hr_rc_candidate_get", { _id: C1 })).data;
   check("offer versions: v1 superseded, v2 draft", cd.offers.length === 2 && cd.offers[0].status === "superseded" && cd.offers[1].version === 2 && cd.offers[1].status === "draft", cd.offers);
   const ownApr = await rc.c.rpc("hr_rc_offer_act", { _offer: O2, _action: "approve", _ref: null, _reason: null }); check("preparer cannot approve the offer", !!ownApr.error, ownApr.error);
-  const acc0 = await rc.c.rpc("hr_rc_offer_act", { _offer: O2, _action: "accept", _ref: "توقيع", _reason: null }); check("cannot accept an unapproved offer", has(acc0, "معتمد"), acc0.error);
+  const acc0 = await rc.c.rpc("hr_rc_offer_act", { _offer: O2, _action: "accept", _ref: "تو��يع", _reason: null }); check("cannot accept an unapproved offer", has(acc0, "معتمد"), acc0.error);
   const ap2 = await apr.c.rpc("hr_rc_offer_act", { _offer: O2, _action: "approve", _ref: null, _reason: null }); check("approver approves offer v2", !ap2.error, ap2.error);
   const frozen = await admin.from("hr_rc_offers").update({ terms: { basic: 1 } }).eq("id", O2); check("approved offer terms frozen", !!frozen.error, frozen.error);
   const conv0 = await apr.c.rpc("hr_rc_convert", { _cand: C1, _rev: cd.rev, _p: {} }); check("no conversion before acceptance", has(conv0, "بعد قبول"), conv0.error);

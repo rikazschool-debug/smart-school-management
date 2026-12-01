@@ -14,7 +14,7 @@ describe("organization document and contractor options", () => {
   });
 
   it("keeps a document's old type available only while editing it", () => {
-    expect(withSavedOption(DOCUMENT_TYPES, "عقد إيجار")).toEqual(["��قد إيجار", ...DOCUMENT_TYPES]);
+    expect(withSavedOption(DOCUMENT_TYPES, "عقد إيجار")).toEqual(["عقد إيجار", ...DOCUMENT_TYPES]);
     expect(withSavedOption(DOCUMENT_TYPES)).not.toContain("عقد إيجار");
   });
 

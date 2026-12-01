@@ -322,7 +322,7 @@ const ar: Dict = {
   "ws26.guidance_model.303": "داخل الفصل",
   "ws26.guidance_model.304": "الفسحة أو الممرات",
   "ws26.guidance_model.305": "منصة التعلم",
-  "ws26.guidance_model.306": "نشاط أو رحلة",
+  "ws26.guidance_model.306": "نشاط أو ر��لة",
   "ws26.guidance_model.307": "سياق آخر",
   "ws26.guidance_model.308": "مرة واحدة",
   "ws26.guidance_model.309": "تكررت عدة مرات",

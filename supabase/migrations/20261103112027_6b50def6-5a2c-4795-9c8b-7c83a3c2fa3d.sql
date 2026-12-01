@@ -32,7 +32,7 @@ language plpgsql security definer set search_path=public as $$
 begin
   if tg_op = 'INSERT' or new.holder_id is distinct from old.holder_id then
     if perm_scope(new.org_id, new.holder_id, 'procurement', 'create') is null then
-      raise exception 'المستلم ليس من أصحاب صلاحية العهد والمشتريات' using errcode='42501';
+      raise exception 'المستلم ليس من أصحاب صلا��ية العهد والمشتريات' using errcode='42501';
     end if;
   end if;
   return new;
