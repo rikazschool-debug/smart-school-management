@@ -44,7 +44,7 @@ declare d jsonb; begin
   begin d := _au_tpl_fill(t.def, t.params, _au_tpl_defaults(_org, t.params));
   exception when others then
     if exists (select 1 from jsonb_array_elements(t.params) p where p->>'type'='letter_template') then return 'لا يوجد قالب خطاب مفعّل في المجموعة؛ أضِف قالبًا من قسم الموارد البشرية أولًا'; end if;
-    if exists (select 1 from jsonb_array_elements(t.params) p where p->>'type'='mt_category') then return 'لا توجد فئة صيانة مفعّلة في المجموعة؛ أضِف فئة من إعدادات الصيانة أولًا'; end if;
+    if exists (select 1 from jsonb_array_elements(t.params) p where p->>'type'='mt_category') then return 'لا توجد فئة صيانة مفعّلة في المجموعة؛ أضِف فئة من إعدادات ا��صي��نة أولًا'; end if;
     return sqlerrm; end;
   return _au_tpl_check(t.event_code, d); end $function$;
 
@@ -88,7 +88,7 @@ insert into public.au_templates(org_id,code,name,description,goal,category,secti
 (null,'api.key_expiring','تنبيه قرب انتهاء مفتاح تكامل','ينبه مدير النظام قبل انتهاء صلاحية مفتاح API بالمدة المحددة.','عدم توقف التكاملات فجأة','التكاملات','_owner_integrations','api.key.expiring','low',
  '{"schedule": {"type": "daily", "at": "07:00", "quiet": false}, "when": {"var": "days_left", "op": "lte", "value": "$p:days"}, "steps": [{"type": "notify", "title": "مفتاح تكامل ينتهي بعد {{days_left}} يوم", "recipients": ["owner"]}]}'::jsonb,
  '[{"key": "days", "label": "التنبيه قبل الانتهاء", "type": "days_n", "default": 14, "min": 1, "max": 90, "unit": "يوم"}]'::jsonb,'active',1),
-(null,'api.webhook_failures','تنبيه تكرار فشل Webhook','ينبه مدير النظام عند تكرار فشل إرسال Webhook خلال 24 ساعة.','اكتشاف أعطال التكا��ل مبكرًا','التكاملات','_owner_integrations','api.webhook.failed','low',
+(null,'api.webhook_failures','تنبيه تكرار فشل Webhook','ينبه مدير النظام عند تكرار فشل إرسال Webhook خلال 24 ساعة.','اكتشاف أعطال التكامل مبكرًا','التكاملات','_owner_integrations','api.webhook.failed','low',
  '{"schedule": {"type": "daily", "at": "07:00", "quiet": false}, "when": {"var": "failed_24h", "op": "gte", "value": "$p:n"}, "steps": [{"type": "notify", "title": "فشل إرسال Webhook {{failed_24h}} مرة خلال 24 ساعة", "body": "توقفت نهائيًا: {{dead_24h}}", "recipients": ["owner"]}]}'::jsonb,
  '[{"key": "n", "label": "عدد مرات الفشل", "type": "number", "default": 3, "min": 1, "max": 1000, "unit": "مرة"}]'::jsonb,'active',1)
 on conflict do nothing;

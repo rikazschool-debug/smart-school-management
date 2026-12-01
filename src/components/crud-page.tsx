@@ -359,7 +359,7 @@ export function CrudTable({
         if (error) throw error;
         all.push(...(data as Row[])); if ((data as Row[]).length < 1000) break;
       }
-      if (!all.length) { toast.error(tl("لا توجد سجلات مطابقة للتصدير")); return; }
+      if (!all.length) { toast.error(tl("لا توجد سجلات مطابقة للتصدي��")); return; }
       const headers = columns.map((c) => c.label);
       const rows = all.map((r) => columns.map((c) => plain(c, r)));
       const meta = { title, school: document.querySelector("[data-school-name]")?.textContent ?? undefined, filters: [...(scope?.year ? [`العام الدراسي: ${scope.year.name}`] : []), ...filterText()] };

@@ -38,7 +38,7 @@ async def main():
         await p.get_by_role("button").filter(has_text="بانتظار ردك").filter(has_text="سالم الزائر").filter(has_text=picked).first.click(); await p.wait_for_timeout(2500)
         await p.get_by_label("تفاصيل الزيارة").get_by_role("button", name="تأكيد الموعد").click(); await p.wait_for_timeout(2500)
         await p.get_by_role("radio", name="المعلم المستقبِل").check()
-        await p.get_by_label("تفاصيل الزيارة").get_by_role("button", name="تأك��د الموعد").last.click(); await p.wait_for_timeout(3500)
+        await p.get_by_label("تفاصيل الزيارة").get_by_role("button", name="تأكيد الموعد").last.click(); await p.wait_for_timeout(3500)
         await p.screenshot(path=SH + "2_principal_confirmed.png")
         txt = await p.get_by_label("تفاصيل الزيارة").inner_text()
         check("4 principal confirms with a host", "مؤكدة" in txt and "المعلم المستقبِل" in txt, txt)

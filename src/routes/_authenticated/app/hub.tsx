@@ -35,7 +35,7 @@ type Person = { user_id: string; name: string; category_label?: string; school?:
 type Preview = { count: number; fingerprint: string; by_school: Record<string, number>; by_category: Record<string, number>; people: Person[] | null; dropped: Person[] };
 type Item = { id: string; ref: string | null; title: string; status: string; rev: number; sent_at: string | null; created_at: string; sender: string; mine: boolean; recipients: number | null; read: number; failed: number; schools: string[] | null; categories: string[] | null; mode: string };
 type Detail = { id: string; ref: string | null; title: string; body: string; status: string; rev: number; target: Target; sent_at: string | null; sender: string; copied_from: string | null; can: { edit: boolean; send: boolean; copy: boolean }; recipients: { name: string; school: string; category_label: string; notified: boolean; read_at: string | null }[] | null; log: { action: string; at: string; by: string }[] };
-const CATS: [string, string][] = [["guardian", "أولياء الأمور"], ["student", "الطلاب"], ["teacher", "المعلمون"], ["staff", "الإداريون"], ["maint_school", "مسؤولو صيانة المدارس"], ["maint_bus", "مسؤولو صيانة المركبات"]];
+const CATS: [string, string][] = [["guardian", "أولياء الأمور"], ["student", "الطلاب"], ["teacher", "المعلمون"], ["staff", "الإداريون"], ["maint_school", "مسؤولو صيانة المباني"], ["maint_bus", "مسؤولو صيانة المركبات"]];
 const LOG: Record<string, string> = { get draft() { return tt("w28.2067"); }, get edit() { return tt("w28.249"); }, get send() { return tt("w28.1919"); }, get copy() { return tt("w28.2068"); }, get discard() { return tt("w28.2069"); } };
 const dt = (s: string | null) => (s ? new Date(s).toLocaleString(lo("ar-SA-u-nu-latn"), { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }) : "—");
 
@@ -189,7 +189,7 @@ function Composer({ org, k, id, onClose }: { org: string; k: Scope; id: string |
             <p className="font-bold">{pv.count}  {tt("w28.2102")}</p>
             <p className="text-xs text-muted-foreground">{tt("w28.2103")} {Object.entries(pv.by_school).map(([s, c]) => `${s} ${c}`).join(" · ") || "—"}  {tt("w28.2104")} {Object.entries(pv.by_category).map(([s, c]) => `${s} ${c}`).join(" · ") || "—"}</p>
             {pv.dropped.length > 0 && <p className="rounded bg-warning/15 p-2 text-xs">{tt("w28.2105")} {pv.dropped.map((d) => d.name).join(tt("w28.443"))}</p>}
-            {pv.people && <ul className="max-h-48 overflow-auto text-xs">{pv.people.map((p) => <li key={p.user_id}>{p.name} — {p.category_label} �� {p.school}</li>)}</ul>}
+            {pv.people && <ul className="max-h-48 overflow-auto text-xs">{pv.people.map((p) => <li key={p.user_id}>{p.name} — {p.category_label} · {p.school}</li>)}</ul>}
             {pv.count === 0 && <p className="text-destructive">{tt("w28.2106")}</p>}
           </div>
         )}

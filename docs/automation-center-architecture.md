@@ -94,7 +94,7 @@
 ### 1.7 واتساب والبريد والقنوات الخارجية
 
 - واتساب (WATI): `src/lib/message-delivery.server.ts` (`sendAutomatic`, `dispatchMessages`, `checkAutomaticTemplate`)، `src/lib/acct-outbox.server.ts`، `src/lib/message-worker.server.ts`، المسار `POST /api/internal/messages/dispatch` (سر `RIKAZ_MESSAGE_WORKER_SECRET` + قائمة سماح منظمات `RIKAZ_MESSAGE_ORG_ALLOWLIST`، و`_rk_delivery_pending` + `rk_delivery_config.not_before`).
-  - **لا توجد مهمة pg_cron تستدعي هذا المس��ر حاليًا**؛ الإرسال الآلي لواتساب غير مُ��عّل فعليًا على الاختبار.
+  - **لا توجد مهمة pg_cron تستدعي هذا المسار حاليًا**؛ الإرسال الآلي لواتساب غير مُ��عّل فعليًا على الاختبار.
   - Webhook الوارد: `src/routes/api/public/wati/webhook.ts` → `wa_webhook_events`.
 - ردود خدمة العملاء الآلية: `cs_auto_rules` / `cs_auto_runs` (أقرب شيء لقواعد أتمتة، لكنه محصور في المحادثات؛ **لا قواعد مسجلة حاليًا**).
 - مقسم (اتصالات): `mq_*` + `mq_followup_tick`.
@@ -149,7 +149,7 @@
 | زيارات أولياء الأمور/التقييم | `gv_events`, `cv_events`, `ev_*` | — | إشعار | — | كشف تقييم فردي | `gv_expire_due`, `ev_monthly_tick` |
 | الجداول والاحتياط | `substitutions` RPCs | غياب معلم | إشعار الوكيل | تعيين البديل | تعديل الجدول | `record_absence/assign_substitute` |
 | الملفات | `files` | — | — | — | حذف ملفات | `run_file_cleanup` |
-| الصلاحيات والحسابات | `perm_log`, `access_audit` | تغيير صلاحية حساسة | إشعار مدير النظام | — | **منح/سحب صلاحية أو إنشاء حساب** | — |
+| الصلاح��ات والحسابات | `perm_log`, `access_audit` | تغيير صلاحية حساسة | إشعار مدير النظام | — | **منح/سحب صلاحية أو إنشاء حساب** | — |
 | التكاملات | `api_requests`, `api_inbox` | فشل متكرر، طلب معلق | إشعار مدير النظام | اعتماد الوارد | إرسال Webhook | `_api_alert` |
 
 **فرص تقليل العمل اليدوي ذات الأثر الأعلى (لا تكرر الموجود):**

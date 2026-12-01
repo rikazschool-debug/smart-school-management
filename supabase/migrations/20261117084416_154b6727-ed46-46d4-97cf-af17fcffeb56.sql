@@ -123,7 +123,7 @@ declare m sv5_measures; sch uuid; g grades; secs uuid[]; crs courses; tid uuid; 
 -- an existing system test becomes a measure; its results stay in the test (read live)
 create or replace function private.sv5_measure_from_test(_homework uuid, _kind text, _period text) returns uuid language plpgsql security definer set search_path=public as $$
 declare h homework; c courses; s sections; tid uuid; nid uuid; begin
- select * into h from homework where id=_homework and kind='test'; if h.id is null then raise exception 'الاختبار غير موجود'; end if;
+ select * into h from homework where id=_homework and kind='test'; if h.id is null then raise exception 'الاختبار غي�� موجود'; end if;
  select * into c from courses where id=h.course_id; select * into s from sections where id=h.section_id;
  select teacher_id into tid from teacher_assignments where course_id=c.id and status='approved' order by start_date desc limit 1;
  if not private._sv5_scope(h.school_id,c.subject_id,c.id,tid) then raise exception 'لا تملك نطاقًا ساريًا لهذا الاختبار'; end if;
@@ -185,7 +185,7 @@ declare r jsonb; i int:=0; out jsonb:='[]'; sid uuid; sid2 uuid; st text; sc num
    else sc:=(trim(r->>'score'))::numeric; if st in ('absent','exempt') then err:='درجة مع حالة غياب/إعفاء'; elsif sc>m.scale_max then err:='الدرجة أكبر من الدرجة العظمى '||m.scale_max; else st:='present'; end if; end if; end if;
   if err is null and jsonb_typeof(r->'items')='object' and r->'items'<>'{}'::jsonb then
    if st<>'present' then err:='إجابات أسئلة لطالب غير حاضر';
-   elsif m.items_source is null then err:='لا يوجد ربط موثق للأسئلة بالمهارات؛ احذف أع��دة الأسئلة أو أضف الربط أولًا';
+   elsif m.items_source is null then err:='لا يوجد ربط موثق للأسئلة بالمهارات؛ احذف أعمدة الأسئلة أو أضف الربط أولًا';
    else for k, v in select key, value #>> '{}' from jsonb_each(r->'items') loop
      select * into x from sv5_items where measure_id=m.id and code=k; if x.id is null then err:='سؤال غير معرّف: '||k; exit; end if;
      if nullif(trim(coalesce(v,'')),'') is null then continue; end if;

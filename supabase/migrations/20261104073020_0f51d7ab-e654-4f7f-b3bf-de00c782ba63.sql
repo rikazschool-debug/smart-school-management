@@ -485,7 +485,7 @@ create or replace function public.ad_settings_save(_org uuid, _defaults jsonb, _
 language plpgsql security definer set search_path=public as $$
 declare me uuid := auth.uid(); k text; v text; cur ad_settings; d jsonb;
 begin
-  if not section_enabled(_org,'admissions') then raise exception 'ال��سم معلّق' using errcode='42501'; end if;
+  if not section_enabled(_org,'admissions') then raise exception 'القسم معلّق' using errcode='42501'; end if;
   select * into cur from ad_settings where org_id=_org;
   d := coalesce(cur.defaults,'{}');
   for k, v in select * from jsonb_each_text(coalesce(_defaults,'{}')) loop

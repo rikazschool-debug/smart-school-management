@@ -139,6 +139,8 @@ export function RequestForm({ orgId, kind, me, onDone, onCancel }: { orgId: stri
   const [busy, setBusy] = useState(false);
   const cats = useQuery({ queryKey: ["mt-cats", orgId, kind], queryFn: async () => { const { data, error } = await db.rpc("mt_categories_list", { _org: orgId, _kind: kind }); if (error) throw error; return data as Row[]; } });
   const buses = useQuery({ enabled: kind === "bus", queryKey: ["mt-buses", orgId], queryFn: async () => { const { data, error } = await db.rpc("mt_buses_list", { _org: orgId }); if (error) throw error; return data as Row[]; } });
+  // registered properties (العقارات) the user may read; picking one fills the building field (no extra request column)
+  const props = useQuery({ enabled: kind === "school", retry: false, queryKey: ["pr_properties", orgId, "pick"], queryFn: async () => { const { data, error } = await db.rpc("pr_list", { _org: orgId }); if (error) return [] as Row[]; return ((data as { rows: Row[] }).rows ?? []).filter((r) => !r["archived"]); } });
   const set = (k: string, v: string | boolean) => setD((x) => ({ ...x, [k]: v }));
   const cat = cats.data?.find((c) => c.id === d["category_id"]);
   const myBuses = (buses.data ?? []).filter((b) => b.school_id === d["school"] && b.active);
@@ -168,6 +170,8 @@ export function RequestForm({ orgId, kind, me, onDone, onCancel }: { orgId: stri
           </div>
         )}
         {kind === "school" ? (<>
+          {(props.data?.length ?? 0) > 0 && <Field label="العقار (اختياري)" className="sm:col-span-2"><select className={sel} defaultValue="" onChange={(e) => { const r = props.data!.find((x) => x["id"] === e.target.value); set("building", r ? `${String(r["code"])} — ${String(r["name"])}` : ""); }}>
+            <option value="">— اختر من العقارات المسجلة —</option>{props.data!.map((r) => <option key={String(r["id"])} value={String(r["id"])}>{String(r["code"])} — {String(r["name"])}</option>)}</select></Field>}
           <Field label={t("ws22.mt.requests.58")}><Input value={(d["building"] as string) ?? ""} onChange={(e) => set("building", e.target.value)} /></Field>
           <Field label={t("ws22.mt.requests.59")}><Input value={(d["floor"] as string) ?? ""} onChange={(e) => set("floor", e.target.value)} /></Field>
           <Field label={t("ws22.mt.requests.60")}><select className={sel} value={d["place_type"] as string} onChange={(e) => set("place_type", e.target.value)}>{PLACE_TYPES.map((p) => <option key={p} value={p}>{placeLabel(p)}</option>)}</select></Field>

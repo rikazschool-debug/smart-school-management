@@ -27,7 +27,7 @@ async def main():
         sw = await pg.evaluate("document.documentElement.scrollWidth"); await pg.screenshot(path=str(OUT / "1_officer_list_phone.png"))
         await pg.get_by_text("سارة التجريبية").first.click(); await pg.wait_for_timeout(3000)
         await pg.get_by_role("button", name="استلام الطلب").click(); await pg.wait_for_timeout(2500)
-        await pg.get_by_label("ملاحظة").fill("تم ال��تصال وطلب شهادة"); await pg.get_by_role("button", name="تسجيل التواصل").click(); await pg.wait_for_timeout(2500)
+        await pg.get_by_label("ملاحظة").fill("تم الاتصال وطلب شهادة"); await pg.get_by_role("button", name="تسجيل التواصل").click(); await pg.wait_for_timeout(2500)
         await pg.get_by_label("تحديث الحالة").select_option("incomplete"); await answer(pg, "شهادة الصف السابق")
         await pg.get_by_placeholder("ابحث باسم الطالب في الفرع").fill("سارة"); await pg.wait_for_timeout(2500)
         await pg.get_by_role("button", name="ربط", exact=True).first.click(); await pg.wait_for_timeout(2500)

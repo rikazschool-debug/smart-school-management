@@ -17,7 +17,7 @@ begin
    if not verifier then raise exception 'التحقق من الإنجاز للمخوّل فقط'; end if;
    if owner_txt = me::text then raise exception 'لا يتحقق مسؤول النشاط من نشاطه'; end if;
  elsif not (work or owner_txt = me::text) then raise exception 'تحديث النشاط لمسؤوله أو صاحب الخطة فقط'; end if;
- if _state in ('submitted','completed','blocked') and length(trim(coalesce(_note,'')))<3 then raise exception 'هذه الحال�� تحتاج دليلًا أو سببًا'; end if;
+ if _state in ('submitted','completed','blocked') and length(trim(coalesce(_note,'')))<3 then raise exception 'هذه الحالة تحتاج دليلًا أو سببًا'; end if;
  insert into sv_plan_progress(record_id,action_index,state,note,actor) values (r.id,_index,_state,nullif(trim(_note),''),me) returning id into nid;
  perform private._sv_ev(r.org_id,r.school_id,'record',r.id,'action_progress',jsonb_build_object('index',_index,'state',_state));
  return nid;

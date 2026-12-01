@@ -14,10 +14,10 @@ import { useSchoolPerms } from "@/lib/school-perms";
 export function opsTitle(me: MtMe | undefined): string {
   const c = me?.caps;
   if (!c) return "موظف تشغيل وصيانة";
-  if (c.school.execute.length) return "مدير صيانة المدارس";
+  if (c.school.execute.length) return "مدير صيانة المباني";
   if (c.bus.execute.length) return "مدير صيانة المركبات";
   if (c.school.follow.length && c.bus.follow.length) return "مسؤول متابعة الصيانة";
-  if (c.school.follow.length) return "مسؤول متابعة صيانة المدارس";
+  if (c.school.follow.length) return "مسؤول متابعة صيانة المباني";
   if (c.bus.follow.length) return "مسؤول متابعة صيانة المركبات";
   if (c.bus.fleet.length) return "مسؤول حركة النقل";
   return "موظف تشغيل وصيانة";
@@ -26,9 +26,9 @@ export function opsTitle(me: MtMe | undefined): string {
 /** Every operations job the account holds (from server capabilities), without repeats. */
 export function opsTitles(me: MtMe | undefined, pc: boolean, ad = false): string[] {
   const c = me?.caps; const out: string[] = [];
-  if (c?.school.execute.length) out.push("مدير صيانة المدارس");
+  if (c?.school.execute.length) out.push("مدير صيانة المباني");
   if (c?.bus.execute.length) out.push("مدير صيانة المركبات");
-  if (c?.school.follow.length && !c.school.execute.length) out.push("مسؤول متابعة صيانة المدارس");
+  if (c?.school.follow.length && !c.school.execute.length) out.push("مسؤول متابعة صيانة المباني");
   if (c?.bus.follow.length && !c.bus.execute.length) out.push("مسؤول متابعة صيانة المركبات");
   if (c?.bus.fleet.length && !c.bus.execute.length) out.push("مسؤول حركة النقل");
   if (pc) out.push("مسؤول المشتريات");

@@ -435,7 +435,7 @@ create or replace function public.gb_request_correction(_gb uuid, _student uuid,
 declare g gradebooks; it grade_plan_items; e gradebook_entries; cid uuid;
 begin
   select * into g from gradebooks where id=_gb;
-  if not public._gb_teacher(g.course_id) then raise exception 'طلب التصحيح لمعلم المقرر بتكليف س��ري'; end if;
+  if not public._gb_teacher(g.course_id) then raise exception 'طلب التصحيح لمعلم المقرر بتكليف ساري'; end if;
   if g.status not in ('approved','published') then raise exception 'السجل غير مقفل؛ عدّل الدرجة مباشرة'; end if;
   if coalesce(trim(_reason),'')='' then raise exception 'سبب التصحيح مطلوب'; end if;
   select * into it from grade_plan_items where id=_item and plan_id=g.plan_id; if it.id is null then raise exception 'بند غير صالح'; end if;

@@ -121,7 +121,7 @@ export function ImportButton({ kind, schoolId }: { kind: ImportKind; schoolId: s
     try {
       if (f.size > 2 * 1024 * 1024) throw new Error("الملف أكبر من 2 ميجابايت");
       const { rows: raw, formulas } = readSheet(await f.arrayBuffer());
-      if (formulas.length) throw new Error(`الملف يحتوي صيغًا؛ استبدلها بقيم ثابتة ثم أعد الرفع: ${formulas.slice(0, 5).join(" · ")}${formulas.length > 5 ? ` (+${formulas.length - 5})` : ""}`);
+      if (formulas.length) throw new Error(`الملف يحتوي ��يغًا؛ استبدلها بقيم ثابتة ثم أعد الرفع: ${formulas.slice(0, 5).join(" · ")}${formulas.length > 5 ? ` (+${formulas.length - 5})` : ""}`);
       const missing = s.cols.filter((c) => c.required && !(raw[0] && c.h in raw[0])).map((c) => c.h);
       if (!raw.length) throw new Error("الملف لا يحتوي صفوف بيانات");
       if (missing.length) throw new Error(`أعمدة مطلوبة مفقودة: ${missing.join("، ")} — استخدم القالب`);

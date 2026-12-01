@@ -267,7 +267,7 @@ function Shell() {
   let nav = owner && section ? ownerSectionNav(section, [...new Set(baseNav)]) : [...new Set(baseNav)];
   // owner's branch list (no school opened yet): only the owner's general account menu (communication, notices, support)
   if (groupView && section === "school_admin")
-    nav = [...new Set(baseNav)].filter((k) => ["home", "profile"].includes(k));
+    nav = [...[...new Set(baseNav)].filter((k) => ["home", "profile"].includes(k)), "schools"];
   // platform owner on the platform account: platform menu only; picking a branch switches to the group context (full group menu)
   if (active.role === "platform_admin") nav = nav.filter((k) => ["home", "profile", "platform", "platform_subs", "signup_requests", "platform_notices", "schools", "notifications", "support", "collaboration"].includes(k));
   const branchOnly = unitKind.data === "branch" && !(cleanPath === "/app/school-home" && (!schoolPicked || openingSchool !== active.schoolId)) && (section === "school_admin" || cleanPath === "/app/org-docs" || workspaceYearPage(cleanPath));
@@ -295,7 +295,7 @@ function Shell() {
   };
   const activeGroup = groups.find((g) => g.keys.some(navActive))?.label ?? null;
   const curKey = pickNavKey(cleanPath, navEntries, supTab ?? null);
-  const navLabel = (k: NavKey) => branchOnly && k === "org_docs" ? tl("الوثائق والمستندات") : k === "home" && schoolAppearance ? tl("الرئيسية") : k === "schedule" ? scheduleLabel(active.role) : k === "teachers" ? teachersLabel(active.role) : k === "support" && ops.cs ? tl("خدمة العملاء") : NAV[k].label;
+  const navLabel = (k: NavKey) => branchOnly && k === "org_docs" ? tl("الوثائق والمستندات") : k === "schools" && groupView ? tl("إدارة المدارس والفروع") : k === "home" && schoolAppearance ? tl("الرئيسية") : k === "schedule" ? scheduleLabel(active.role) : k === "teachers" ? teachersLabel(active.role) : k === "support" && ops.cs ? tl("خدمة العملاء") : NAV[k].label;
   const curGroup = curKey ? tl(groups.find((g) => g.keys.includes(curKey))?.label ?? "") || (owner && section ? OWNER_SECTION_LABELS[section] : null) : null;
   const meta: PageMeta = { group: curGroup, label: curKey ? navLabel(curKey) : null, desc: curKey ? NAV_DESC[curKey] ?? null : null, exact: !!curKey && cleanPath === NAV[curKey].to, register, ...(schoolAppearance ? { appearance: "school" as const, visible: nav } : {}) };
   const initial = (user.email ?? "?").trim().charAt(0).toUpperCase();
@@ -558,7 +558,7 @@ function Onboarding({ onSignOut }: { onSignOut: () => void }) {
             <Input id="org" value={org} onChange={(e) => setOrg(e.target.value)} required />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="school">{tl("اسم أول مدرسة أو فر��")}</Label>
+            <Label htmlFor="school">{tl("اسم أول مدرسة أو فرع")}</Label>
             <Input id="school" value={school} onChange={(e) => setSchool(e.target.value)} required />
           </div>
           {err && <ErrorState message={err} />}
