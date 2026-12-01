@@ -74,7 +74,7 @@ try {
   check("mission end before start refused", has(await req({ kind: "mission", date_from: day(3), time_from: "10:00", date_to: day(3), time_to: "09:00" }), "بعد بدايتها"));
   check("absence end before start refused", has(await req({ kind: "absence", date_from: day(5), date_to: day(4) }), "قبل البداية"));
   check("unknown kind refused", has(await req({ kind: "x", date_from: day(1) }), "نوع"));
-  check("too old date refused", has(await req({ kind: "absence", date_from: day(-40) }), "خارج المدى"));
+  check("too old date refused", has(await req({ kind: "absence", date_from: day(-40) }), "خارج ��لمدى"));
   const P1 = (await req({ kind: "late_arrival", date_from: day(1), time_from: "07:00", time_to: "08:30" })).data as string;
   const P2 = (await req({ kind: "out_return", date_from: day(2), time_from: "10:00", time_to: "11:15" })).data as string;
   const P3 = (await req({ kind: "mission", date_from: day(3), time_from: "08:00", date_to: day(4), time_to: "12:00" })).data as string;

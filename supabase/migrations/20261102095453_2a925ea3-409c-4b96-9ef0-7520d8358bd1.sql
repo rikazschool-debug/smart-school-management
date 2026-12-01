@@ -448,7 +448,7 @@ declare sch uuid; ok boolean := false; pol record; fid uuid := gen_random_uuid()
     select r.school_id, ((r.submitted_by=auth.uid() and r.status in ('draft','returned')) or (r.handler_user=auth.uid() and r.status in ('submitted','in_progress'))) into sch, ok from adm_requests r where r.id=_id;
     if ok and not exists(select 1 from adm_requests r join adm_forms f on f.id=r.form_id where r.id=_id and (f.allow_files or exists(select 1 from jsonb_array_elements(r.fields) x where x->>'type'='file'))) then ok := false; end if;
   else raise exception 'نوع غير مدعوم'; end if;
-  if not coalesce(ok,false) then raise exception 'غير مصر�� بإرفاق ملف هنا'; end if;
+  if not coalesce(ok,false) then raise exception 'غير مصرح بإرفاق ملف هنا'; end if;
   select * into pol from _file_policy(sch);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
   if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;

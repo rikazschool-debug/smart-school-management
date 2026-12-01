@@ -26,7 +26,7 @@ try {
   await admin.from("platform_admins").insert({ user_id: plat.id }); pa = plat.id;
   const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة الدعوات", _school_name: "الفرع أ" })).data; orgs.push(org);
   const A = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
-  const B = (await admin.from("schools").insert({ org_id: org, name: "��لف��ع ب" }).select().single()).data!.id; tr.addSchool(B);
+  const B = (await admin.from("schools").insert({ org_id: org, name: "الفرع ب" }).select().single()).data!.id; tr.addSchool(B);
   const org2 = (await other.c.rpc("create_organization", { _org_name: "أخرى", _school_name: "فرع" })).data; orgs.push(org2);
   const C = (await other.c.from("schools").select("id").eq("org_id", org2).single()).data!.id; tr.addSchool(C);
   const mem = async (u: any, s: string, r: string, o = org) => { const x = await admin.from("memberships").insert({ user_id: u.id, org_id: o, school_id: s, role: r }); if (x.error) throw x.error; };

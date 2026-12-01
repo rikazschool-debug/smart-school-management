@@ -82,7 +82,7 @@ try {
 
   // corrections
   const selfRec = await emp.c.rpc("hr_att_punch_add", { _emp: E, _at: T("2026-11-03", "14:00"), _source: "manual", _reason: "x", _key: "z" });
-  check("employee cannot record punches", has(selfRec, "غير مصرح"), selfRec.error);
+  check("employee cannot record punches", has(selfRec, "��ير مصرح"), selfRec.error);
   const C1 = (await emp.c.rpc("hr_att_corr_request", { _org: org, _date: "2026-11-03", _kind: "punch", _at: T("2026-11-03", "14:00"), _reason: "نسيت البصمة" })).data;
   const dupC = await emp.c.rpc("hr_att_corr_request", { _org: org, _date: "2026-11-03", _kind: "punch", _at: T("2026-11-03", "14:00"), _reason: "مكرر" });
   check("duplicate correction request refused", has(dupC, "مماثل"), dupC.error);

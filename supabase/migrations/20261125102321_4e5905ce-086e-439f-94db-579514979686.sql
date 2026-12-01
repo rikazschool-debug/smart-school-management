@@ -55,7 +55,7 @@ begin
     end if;
     if knd = 'bus' then
       select * into bb from mt_buses b where b.id = _api_uuid(_body->>'bus_id') and b.school_id = sch and b.active;
-      if bb.id is null then return _api_err(422, 'invalid_field', 'bus_id: باص غير موجود في هذه ال��درسة'); end if;
+      if bb.id is null then return _api_err(422, 'invalid_field', 'bus_id: باص غير موجود في هذه المدرسة'); end if;
       if _body ? 'odometer' then
         odo := _api_int(_body->>'odometer');
         if odo is null or odo < 0 or (bb.odometer is not null and odo < bb.odometer) then return _api_err(422, 'invalid_field', 'odometer أقل من آخر قراءة مسجلة'); end if;

@@ -43,7 +43,7 @@ DECLARE r edu_records; g int:=nullif(_p->>'goal_index','')::int; sid uuid:=nulli
  IF sid IS NOT NULL AND NOT EXISTS(SELECT 1 FROM edu_sessions s WHERE s.id=sid AND s.record_id=_id) THEN RAISE EXCEPTION 'جلسة غير صالحة'; END IF;
  IF length(trim(coalesce(_p->>'title',''))) NOT BETWEEN 2 AND 200 OR length(coalesce(_p->>'note',''))>2000 THEN RAISE EXCEPTION 'اكتب عنوانًا للدليل'; END IF;
  IF k='link' THEN
-  IF lt NOT IN ('homework','exam') OR lid IS NULL OR NOT EXISTS(SELECT 1 FROM homework h WHERE h.id=lid AND h.course_id=r.course_id AND h.school_id=r.school_id AND coalesce(h.kind,'homework')=CASE WHEN lt='exam' THEN 'exam' ELSE coalesce(h.kind,'homework') END) THEN RAISE EXCEPTION 'العنصر المرتبط ليس من مقرر الخطة'; END IF;
+  IF lt NOT IN ('homework','exam') OR lid IS NULL OR NOT EXISTS(SELECT 1 FROM homework h WHERE h.id=lid AND h.course_id=r.course_id AND h.school_id=r.school_id AND coalesce(h.kind,'homework')=CASE WHEN lt='exam' THEN 'exam' ELSE coalesce(h.kind,'homework') END) THEN RAISE EXCEPTION 'العنصر المرتبط ليس من مقرر ا��خطة'; END IF;
  ELSIF k='upload' THEN
   IF jsonb_typeof(_p->'files')<>'array' OR jsonb_array_length(_p->'files') NOT BETWEEN 1 AND 20 THEN RAISE EXCEPTION 'أضف صفحة واحدة على الأقل (حتى 20)'; END IF;
   SELECT coalesce((SELECT max_bytes FROM file_policies WHERE school_id=r.school_id),10485760) INTO maxb;

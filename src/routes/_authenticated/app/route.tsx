@@ -113,7 +113,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   maintenance: { to: "/app/maintenance", label: "إدارة صيانة المباني", icon: Wrench },
   bus_maintenance: { to: "/app/bus-maintenance", label: "إدارة تشغيل وصيانة الباصات", icon: Bus },
   admissions: { to: "/app/admissions", label: "طلبات القبول والتسجيل", icon: UserPlus },
-  automation: { to: "/app/automation", label: "مركز ا��أت��تة الذكية", icon: Workflow },
+  automation: { to: "/app/automation", label: "مركز الأتمتة الذكية", icon: Workflow },
   org_docs: { to: "/app/org-docs", label: "الوثائق والعقود", icon: FileText },
   school_map: { to: "/app/school-map", label: "الخريطة المدرسية", icon: MapIcon },
   hr_training: { to: "/app/hr/training", label: "التدريب والتطوير", icon: GraduationCap },

@@ -21,7 +21,7 @@ async def main():
             await sign_in(p, BASE, F[who], F["pw"], "/app/communication?tab=classes")
             ok0 = await seen(p, "رسالة معلم " + str(F["run"]), 20000)
             if not ok0:
-                c = p.locator("button", has_text="أول متوسط / أ")
+                c = p.locator("button", has_text="��ول متوسط / أ")
                 if await c.count(): await c.first.click()
                 ok0 = await seen(p, "رسالة معلم " + str(F["run"]), 15000)
             check(f"{who}: group open", ok0)

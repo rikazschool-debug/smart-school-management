@@ -26,7 +26,7 @@ type Tab = OrgDocsTab;
 type Caps = { owner: boolean; schools: { id: string; name: string; view: boolean; create: boolean; edit: boolean; download: boolean }[]; group: { view: boolean; create: boolean; edit: boolean; download: boolean } };
 
 const STATUS: Record<string, [string, string]> = {
-  valid: ["سارية", "bg-primary/10 text-primary"], expiring: ["تن��هي خلال 30 يومًا", "bg-accent text-accent-foreground"],
+  valid: ["سارية", "bg-primary/10 text-primary"], expiring: ["تنتهي خلال 30 يومًا", "bg-accent text-accent-foreground"],
   expired: ["منتهية", "bg-destructive/10 text-destructive"], none: ["بلا تاريخ انتهاء", "bg-muted text-muted-foreground"],
 };
 
