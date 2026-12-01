@@ -14,7 +14,7 @@ function mount(stage: string, set: (p: Record<string, unknown>) => void) {
   ]);
   render(<QueryClientProvider client={c}><GradeNameSelect org="o" school="s" value="" values={{ stage_id: stage }} set={set} /></QueryClientProvider>);
 }
-it("treats «المرحلة X» and «X» as one stage", () => expect(stageKey("المرحلة الابتدائية")).toBe("الابتدائية"));
+it("treats «المرحلة X» and «X» as one stage", () => expect(stageKey("المرحلة الابتدائية")).toBe("��لا��تدائية"));
 it("lists only the chosen stage's grades and fills the order", () => {
   const set = vi.fn(); mount("st-p", set);
   expect(screen.queryByRole("option", { name: "KG1" })).toBeNull();

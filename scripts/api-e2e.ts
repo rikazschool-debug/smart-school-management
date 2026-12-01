@@ -134,7 +134,7 @@ try {
   const wLoc = await owner.c.rpc("api_webhook_save", { _org: org, _id: null, _p: { name: "داخلي", key_id: lid, url: "https://localhost/x", events: ["student.updated"] } });
   const wEv = await owner.c.rpc("api_webhook_save", { _org: org, _id: null, _p: { name: "حدث غير مصرح", key_id: lid, url: "https://example.com/hook", events: ["attendance.recorded"] } });
   check("20 webhook URL guard (http/IP/localhost) and event needs key read scope", !!wBad.error && !!wLoc.error && !!wEv.error, [wBad.error?.message, wEv.error?.message]);
-  const w = await owner.c.rpc("api_webhook_save", { _org: org, _id: null, _p: { name: "استقبال الطلاب", key_id: lid, url: "https://example.com/rikaz-hook", events: ["student.updated"], include_data: true } });
+  const w = await owner.c.rpc("api_webhook_save", { _org: org, _id: null, _p: { name: "استقبال الط��اب", key_id: lid, url: "https://example.com/rikaz-hook", events: ["student.updated"], include_data: true } });
   const wid = (w.data as any)?.webhook?.id;
   await admin.from("students").update({ display_name: "اسم عرض جديد" }).eq("id", sa);
   await admin.from("students").update({ display_name: "خارج النطاق" }).eq("id", sb);

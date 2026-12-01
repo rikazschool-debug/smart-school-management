@@ -122,7 +122,7 @@ export function MultiSectionAssign({ schoolId, canCreateCourses, canApprove = fa
             {canApprove && <label className="flex items-center gap-2 text-sm sm:col-span-2"><input type="checkbox" checked={approveNow} onChange={(e) => setApproveNow(e.target.checked)} />اعتماد التكليف مباشرة (يظهر المعلم في الفصل الرقمي فورًا)</label>}</>}
           </div>
           <div className="space-y-3">
-            <div className="flex items-center justify-between"><Label>الشعب *</Label><span className="text-xs text-muted-foreground">��لم��تار: {picked.size}</span></div>
+            <div className="flex items-center justify-between"><Label>الشعب *</Label><span className="text-xs text-muted-foreground">المختار: {picked.size}</span></div>
             {!subject ? <p className="text-sm text-muted-foreground">اختر المقرر أولًا لعرض الشعب.</p> : !groups.length ? <p className="text-sm text-muted-foreground">لا توجد شعب في هذه السنة.</p> : groups.map((g) => (
               <fieldset key={g.label} className="rounded-lg border p-3">
                 <legend className="px-1 text-sm font-semibold">{g.label}</legend>

@@ -293,7 +293,7 @@ declare a record; s record; tt record; xid uuid; u uuid; per text; begin
   select name into per from periods where id=s.period_id;
   select * into tt from timetables where id=s.timetable_id;
   for u in select user_id from teachers where id in (_substitute, a.teacher_id) union select _section_users(s.section_id, tt.year_id, true) loop
-    perform _notify(u, a.school_id, 'substitution', 'حصة بديلة ' || a.date || ' — ' || per, null, '/app/schedule', 'sub:' || xid || ':on');
+    perform _notify(u, a.school_id, 'substitution', 'حصة بديل�� ' || a.date || ' — ' || per, null, '/app/schedule', 'sub:' || xid || ':on');
   end loop;
   return xid;
 end $$;

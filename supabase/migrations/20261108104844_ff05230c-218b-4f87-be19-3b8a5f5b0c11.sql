@@ -204,7 +204,7 @@ declare t evt_tpls; clean jsonb; prev jsonb; begin
     prev := coalesce(case when _school is not null then _evt_tpl_eff(_school,_kind)->'body' end, _evt_tpl_default(_kind));
     insert into evt_tpls(org_id, school_id, kind, draft, draft_rev, use_custom, updated_by) values (_org, _school, _kind, clean, 1, false, auth.uid()) returning * into t;
   else
-    if t.draft_rev <> _rev then raise exception 'تغيّ�� النموذج من شخص آخر؛ حدّث الصفحة'; end if;
+    if t.draft_rev <> _rev then raise exception 'تغيّر النموذج من شخص آخر؛ حدّث الصفحة'; end if;
     prev := coalesce(case when t.draft_rev > 0 then t.draft end, (select body from evt_tpl_versions where tpl_id=t.id and version=t.version), _evt_tpl_default(_kind));
     update evt_tpls set draft=clean, draft_rev=draft_rev+1, updated_by=auth.uid(), updated_at=now() where id=t.id returning * into t;
   end if;
