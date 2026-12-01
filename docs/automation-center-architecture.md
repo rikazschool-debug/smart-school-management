@@ -56,7 +56,7 @@
 ### 1.3 الإشعارات الداخلية
 
 - جدول واحد: `notifications(user_id, school_id, kind, title, body, link, dedupe_key, read_at)` بقيد فريد `(user_id, dedupe_key)`.
-- كاتب واحد: `_notify(_user,_school,_kind,_title,_body,_link,_key)` — `insert … on conflict do nothing` (قاعدة المشروع: الإشعارات تُدرج فقط من SECURITY DEFINER).
+- كاتب واحد: `_notify(_user,_school,_kind,_title,_body,_link,_key)` — `insert … on conflict do nothing` (قاعدة ال��شروع: الإشعارات تُدرج فقط من SECURITY DEFINER).
 - الواجهة: `src/components/notification-bell.tsx`, `notification-toasts.tsx`، والتحديث الحي عبر `live_signals` (`src/lib/live-signals.ts`).
 - دوال تغليف لكل قسم: `_ad_notify`, `_att_notify_guardians`, `_gb_notify_teacher`, `_health_notify_staff`, `_hr_l_notify`, `_hr_lv_notify_emp/_hr`, `_hr_pm_notify`, `_hr_py_notify`, `_hw_notify`, `_mt_notify_follow`, `_pc_notify(_can)`, `_pc_need_notify_owners`, `_sf_notify_guardians`, `_sf_owners_notify`, `_support_notify(_one)`, `_wa_notify_targets`, `notify_post`, `remind_circular_ack`, `sf_remind`.
 - توزيع الأنواع الحالي (اختبار): finance 343، message 133، group 100، support 88، supervision 59، maintenance 52، integrations 41، procurement 31، admin 24، hr 21، substitution 16، evaluation 14، circular 13، timetable 11، وغيرها.
@@ -180,7 +180,7 @@
         ▼
  مطابقة القواعد (au_rule_versions المعتمدة) → تقييم الشروط (JSON محدود)
         ▼
- au_jobs (طابو�� تنفيذ: فوري/مؤجل run_at، أولوية، idempotency_key)
+ au_jobs (طابور تنفيذ: فوري/مؤجل run_at، أولوية، idempotency_key)
         ▼
  Action Registry (قائمة مغلقة) → RPC داخلية قائمة (_notify, adm_task_create ...)
         ▼

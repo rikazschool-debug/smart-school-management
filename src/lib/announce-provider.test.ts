@@ -70,7 +70,7 @@ describe("VPS speech permissions", () => {
         })
       ).type,
     ).toBe("audio/wav");
-    expect(f.mock.calls[0]![1].body).toContain("اسم اصطناعي");
+    expect(f.mock.calls[0]![1].body).toContain("ا��م اصطناعي");
     expect(f.mock.calls[0]![1].body).not.toContain("client injected");
   });
 });

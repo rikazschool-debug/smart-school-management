@@ -75,7 +75,7 @@ function Promotion({ schoolId, onDone }: { schoolId: string; onDone: () => void 
               <option value="">بدون شعبة (غير مسكّن)</option>{secFor(g).map((s) => { const n = Number(s["enrollments"]?.[0]?.count ?? 0); return <option key={s["id"]} value={s["id"]} disabled={n >= Number(s["capacity"])}>{s["name"]} ({n}/{s["capacity"]})</option>; })}</select> : "—"}
             {g && !secFor(g).length && !done && <div className="text-xs text-destructive">لا توجد شعبة لهذا الصف في العام الجديد</div>}</td>
         </tr>; })}</tbody></table></div>}
-    <p className="text-xs text-muted-foreground">يُنشأ قيد العام الجديد على ملف الطالب نفسه بروابط أولياء الأمور وحسابات الدخول نفسها. يستمر الطالب في شعبة العام الحالي حتى يُعتمد العام الجديد لل��درسة، وعندها فقط ينتهي قيده السابق ويبقى ضمن عامه. يمكن الاعتماد دون شعبة ثم التسكين لاحقًا. يُعاد التحقق من الانسحاب عند الاعتماد، ولا يتكرر القيد عند إعادة التنفيذ. النقل إلى مدرسة أخرى يتم بإجراء القبول أو النقل.</p>
+    <p className="text-xs text-muted-foreground">يُنشأ قيد العام الجديد على ملف الطالب نفسه بروابط أولياء الأمور وحسابات الدخول نفسها. يستمر الطالب في شعبة العام الحالي حتى يُعتمد العام الجديد للمدرسة، وعندها فقط ينتهي قيده السابق ويبقى ضمن عامه. يمكن الاعتماد دون شعبة ثم التسكين لاحقًا. يُعاد التحقق من الانسحاب عند الاعتماد، ولا يتكرر القيد عند إعادة التنفيذ. النقل إلى مدرسة أخرى يتم بإجراء القبول أو النقل.</p>
     <Button disabled={busy || !pending.length || missing > 0} onClick={() => void apply()}>{busy ? "جارٍ الاعتماد…" : missing ? `الصف غير متاح لـ ${missing} طالب` : `اعتماد الدفعة (${pending.length})`}</Button>
   </div>;
 }

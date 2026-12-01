@@ -40,7 +40,7 @@ async def main():
         await t1.reload(); await t1.get_by_role("button", name="تم الإنجاز").click(); chk("B7 completion sent for confirmation", await toast(t1, "أُرسل للتأكيد"))
         t2 = await login(br, "t2"); await t2.goto(url); await t2.wait_for_timeout(2500)
         chk("N2 participant sees party names", await names_ok(t2))
-        chk("B8 participant sees task without assignee/confirm controls", await t2.get_by_text("تقرير رحلة المتصفح").count() > 0 and await t2.get_by_role("button", name="تأ��يد الإنجاز").count() == 0 and await t2.get_by_role("button", name="تم الإنجاز").count() == 0)
+        chk("B8 participant sees task without assignee/confirm controls", await t2.get_by_text("تقرير رحلة المتصفح").count() > 0 and await t2.get_by_role("button", name="تأكيد الإنجاز").count() == 0 and await t2.get_by_role("button", name="تم الإنجاز").count() == 0)
         out = await login(br, "out"); await out.goto(url); await out.wait_for_timeout(2500)
         chk("B9 unauthorized staff gets no task", await out.get_by_text("غير موجود أو لا تملك").count() > 0)
         await vp.reload(); await vp.get_by_role("button", name="إعادة للاستكمال").click(); await reason(vp, "أضف الجدول"); chk("B10 assigner returns with reason", await toast(vp, "أُعيد التكليف"))

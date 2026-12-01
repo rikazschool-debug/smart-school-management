@@ -384,7 +384,7 @@ end $$;
 create or replace function public._duty_assignment_mine(_id uuid) returns adm_duty_assignments language plpgsql security definer set search_path=public as $$
 declare a adm_duty_assignments; begin
   select a2.* into a from adm_duty_assignments a2 join adm_duty_rosters r on r.id=a2.roster_id where a2.id=_id and r.status='published' for update of a2;
-  if a.id is null or a.user_id <> auth.uid() then raise exception 'هذا ال��جر��ء لصاحب المناوبة فقط'; end if;
+  if a.id is null or a.user_id <> auth.uid() then raise exception 'هذا الإجراء لصاحب المناوبة فقط'; end if;
   return a;
 end $$;
 revoke execute on function public._duty_assignment_mine(uuid) from public, anon, authenticated;
@@ -437,7 +437,7 @@ declare c adm_duty_changes; begin
   if not _accept and coalesce(btrim(_note),'') = '' then raise exception 'اكتب سبب الرفض'; end if;
   update adm_duty_changes set status=case when _accept then 'accepted' else 'declined' end, decided_by=auth.uid(), decided_at=now(), decision_note=nullif(btrim(_note),'') where id=_id;
   perform _adm_log(c.school_id, 'duty', c.assignment_id, case when _accept then 'change_accepted' else 'change_declined' end, jsonb_build_object('note', nullif(btrim(_note),'')));
-  perform _notify(c.user_id, c.school_id, 'admin', case when _accept then 'قُبل طلبك بشأن المناوبة' else 'لم يُقبل طلبك بشأن المناوبة' end, coalesce(nullif(btrim(_note),''), ''), '/app/admin/duties', 'adm:duty:chg:' || c.id || ':d');
+  perform _notify(c.user_id, c.school_id, 'admin', case when _accept then 'قُبل طلبك بشأن المن��وبة' else 'لم يُقبل طلبك بشأن المناوبة' end, coalesce(nullif(btrim(_note),''), ''), '/app/admin/duties', 'adm:duty:chg:' || c.id || ':d');
 end $$;
 
 create or replace function public.adm_duty_list(_school uuid, _scope text, _q text, _from date, _to date, _status text, _post uuid, _limit int, _offset int)

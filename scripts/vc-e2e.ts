@@ -93,7 +93,7 @@ try {
   check("8 principal report per teacher (scheduled 2, held 1) and per student (attended 1); teacher refused", !rp.error && tr1?.scheduled === 2 && tr1?.held === 1 && sr1?.attended === 1 && !!rtch.error, [rp.error, tr1, sr1, rtch.error?.message]);
 
   // 9 cancel rules + end
-  const cLive = await pr.c.rpc("vc_cancel", { _id: V, _reason: "إل��اء" });
+  const cLive = await pr.c.rpc("vc_cancel", { _id: V, _reason: "إلغاء" });
   const cSt = await s1.c.rpc("vc_cancel", { _id: V2, _reason: "إلغاء" });
   const cPr = await pr.c.rpc("vc_cancel", { _id: V2, _reason: "ظرف طارئ" });
   const nx = (await admin.from("notifications").select("id").eq("user_id", s1.id).eq("dedupe_key", `vc-x:${V2}`)).data!.length;

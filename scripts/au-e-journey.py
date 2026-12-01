@@ -65,7 +65,7 @@ async def main():
         await page.get_by_role('button',name='انتظار',exact=True).click()
         await panel.locator('select').select_option('1440')
         await panel.locator('input[type=number]').fill('3')
-        await page.get_by_role('button',name='إعادة التحقق (إذا / وإلا)',exact=True).click()
+        await page.get_by_role('button',name='إعادة التحقق (إذا / وإ��ا)',exact=True).click()
         await condition(panel)
         await page.get_by_role('button',name='تذكير',exact=True).click()
         await panel.get_by_role('checkbox',name='ولي الأمر',exact=True).check()
