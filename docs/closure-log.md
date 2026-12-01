@@ -550,7 +550,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - home_work(_school): caller-own counts (notifications, tasks, admin requests, support, maintenance per kind, procurement tasks); cards link to filtered lists. Browser: principal 1280px, teacher and nurse 390px, no page errors.
 
 ## 2026-11-04 — staff username logins + users/permissions page split
-- Done: «إضافة موظف جديد» 3-step wizard (data+branches → base role + «إضافة دور آخر» with per-role scope → preview+reason), atomic save; username sign-in (case-insensitive); forced change on first login; owner temp-password reset (logged, value never stored); show/hide + strength meter; generic login errors; page split into «إدارة ا��مستخدمين» (branch/status/username filters) / «الأدوار والصلاحيات» (actions + templates sub-tab) / «سجل التغييرات». Maintenance managers can hold custodies; follow-up officers get a reduced view.
+- Done: «إضافة موظف جديد» 3-step wizard (data+branches → base role + «إضافة دور آخر» with per-role scope → preview+reason), atomic save; username sign-in (case-insensitive); forced change on first login; owner temp-password reset (logged, value never stored); show/hide + strength meter; generic login errors; page split into «إدارة المستخدمين» (branch/status/username filters) / «الأدوار والصلاحيات» (actions + templates sub-tab) / «سجل التغييرات». Maintenance managers can hold custodies; follow-up officers get a reduced view.
 - Tested: staff-e2e 23/23; browser: owner creates employee with 2 roles → employee signs in with uppercase username → forced change → dashboard; owner reset → re-forced change → dashboard.
 - Open: section tree with tri-state checkboxes, before/after diff in preview, «view as employee» preview, mobile journey.
 
@@ -750,7 +750,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - Pending: real WhatsApp send on a consenting number; HR-conflict check not exercised by test (hr_employees fixture); other older scripts inserting teachers via user client with select() must list columns.
 
 ## 2026-11-07 B3.7 — identity closure (prompt-178)
-- C���Smart: stored as written (leading zeros, dash, letters); one matching key `_csmart_key` (Arabic→Latin digits, no spaces, case-insensitive) for the unique index, guardian import and student sign-in. A number without its dash does not match.
+- C‑Smart: stored as written (leading zeros, dash, letters); one matching key `_csmart_key` (Arabic→Latin digits, no spaces, case-insensitive) for the unique index, guardian import and student sign-in. A number without its dash does not match.
 - New permission-tree section `people_identity` (view/edit, branch/org). Base: owner + principal; anyone else (e.g. HR staff) only by grant; deny wins. teacher_id_status/teacher_nid_save and a trigger on teachers.national_id enforce it; teacher import skips IDs for callers without view.
 - HR: `hr_id_readiness` lists non-teacher staff with missing ID/phone/account or conflict; ID shown only with HR sensitive or people_identity view.
 - Role templates (principal/vice/security) re-aligned with base rules (support, guardian_visits, people_identity) — perm6 check 3 was failing before this batch.
@@ -1379,7 +1379,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - مراقبة: لوحة مؤشرات من بيانات حقيقية، قائمة عمليات بترقيم على الخادم، مسار الخطوات على الرسم، إعادة محاولة للمعزولة فقط، سجل تدقيق.
 - أ��ن: الأوامر الجديدة للمالك فقط (_au_owner) ومرفوضة للمدير ولمالك مجموعة أخرى وللزائر؛ سُحبت أي صلاحية مباشرة على au_trace وtest_pool_claims؛ لا تنبيهات أمنية جديدة من الترحيل.
 - اختبارات: automation-phase5-e2e 50/50؛ ومعها بالتوازي automation-phase4 105/105، phase4b 67/67، registry 40/40، automation-e2e 30/30، admin-e2e 51/51. القياسات: رسم 200 عنصر 2ms، قائمة 121 قاعدة 39ms، لوحة 1000 عملية 51ms.
-- واجهة (Playwright بحساب مالك اصطناعي): بناء قاعدة «تكليف متأخر → إشعار لمسند التكليف» بالمت��ير، حفظ المسودة، المحاكاة، ظهورها في القائمة — دون أخطاء صفحة.
+- واجهة (Playwright بحساب مالك اصطناعي): بناء قاعدة «تكليف متأخر → إشعار لمسند التكليف» بالمتغير، حفظ المسودة، المحاكاة، ظهورها في القائمة — دون أخطاء صفحة.
 - لم يُفعَّل أي قاعدة على بيانات حقيقية، ولا إنتاج ولا نشر.
 
 
@@ -1424,7 +1424,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - غير مغلق: تشغيل عامل الملفات آليًا ينتظر إعداد اختبار مصرحًا به؛ المرفقات، هوية ملفات الخادم الكاملة والتفاعل الفوري لكل المصادر غير مكتملة. الملاحظات الأمنية السابقة1451 ليست محل هذه الجولة. التفاصيل: docs/automation-platform-phase-e.md؛ مصفوفة التغطية مولدة من السجل الحالي.
 - لم يُلمس الإنتاج أو النشر أو الأسرار أو WATI أو المهام الـ13 أو `_sf_balance`، ولا إرسال خارجي أو قواعد حقيقية نشطة؛ لم تبدأ F.
 
-## 2026-11-27 — تحسين قائمة مركز الأتمتة (واجهة فقط)
+## 2026-11-27 — تحسين قائمة مركز الأتمتة (واجهة ف��ط)
 - قائمة من مستويين: أربع مجموعات واضحة بأيقونات ووصف وعدد الأقسام، ثم أقسام المجموعة المختارة فقط؛ إبراز القسم الحالي وتباين وتركيز لوحة مفاتيح واضحان.
 - لا تغيير للروابط أو `tabAllowed` أو البيانات أو قاعدة البيانات. بناء المعاينة ناجح، ورحلة Playwright بحساب اختبار معزول نجحت على سطح المكتب والجوال (390px): التنقل بين الإدارة والأدلة والتشغيل والضبط، الحالات النشطة، عدم وجود تمرير أفقي أو أخطاء تشغيل؛ حُذفت بيانات الاختبار بعدها.
 
@@ -1496,7 +1496,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - Nov 30: year-transition-e2e 19/19; promo-e2e 12/12 (checks 7/9 updated to the deferred-close rule, guardian-link fixture fixed); school-years 12/12; withdraw 13/13; offered-grades 8/8. Branch gating switched to schools.kind. UI not browser-tested.
 - Nov 30: year-transition 23/23 (server past-year + branch checks), sf-years 14/14 (carry-over re-run), rls 96/96, homework 37/37, promo 12/12, school-years 12/12, withdraw 13/13, offered-grades 8/8; schools-e2e #7 pre-existing.
 ## 2026-11-30 — مراجعة تحديث VPS بعد اللغة والأعوام
-- متابعة صور الإنتاج: ظهرت مفاتيح `header.home` و`sf.*` و`ws25.*`، وبقيت القوائم عربية بعد تبديل الاتجاه. قواميسها صحيحة في المصدر، لكن `sideEffects: false` يسمح بحذف تسجيل القواميس ذات الاستيراد الجانبي في بناء الإنتاج. حُصر استثناء tree shaking بملفات `src/i18n/*.ts` فقط، وأضيف اختبار يجمع نسخة مصغرة فعلية ويقارن أكثر من 17 ألف مفتاح وتنقل اللغة عربي/إنجليزي/عربي في عملية مستقلة، بما فيها عناوين الأدوار والقوائم المحسوبة. عُرّبت تسمية إعدادات مقسم؛ لا ترحيلات أو بيانات أو صلاحيات أو تغييرات خادم ضمن التصحيح.
+- متابعة صور الإنتاج: ظهرت مفاتيح `header.home` و`sf.*` و`ws25.*`، وبقيت القوائم عربية بعد تبديل الاتجاه. قواميسها صحيحة في المصدر، لكن `sideEffects: false` يسمح بحذف تسجيل القواميس ذات الاستيراد الجانبي في بناء الإنتاج. حُصر استثناء tree shaking بملفات `src/i18n/*.ts` فقط، وأضيف اختبار يجمع نسخة مصغرة فعلية ويقارن أكثر من 17 ألف مفتاح وتنقل اللغة عربي/إنجليزي/عربي في عملية مستقلة، بما فيها عناوين الأدوار والقوائم المحسوبة. عُرّبت تسمية إعدادات مقسم؛ لا ترحيلات أو بيانات ��و صلاحيات أو تغييرات خادم ضمن التصحيح.
 - فشل فحص main بعد نجاح PR بسبب توقيت غير ثابت في اختبار جسر البصمة: عند المللي ثانية 950، قطع توقيت ADMS إلى الثانية وضع الحركة قبل حد التفعيل بـ50ms، فرفضها الحارس كما ينبغي. أُعيد إنتاج الفشل محليًا؛ صُحح الاختبار فقط ليغطي 0/899/900/950/999ms بحركة تقع فعلًا بعد التفعيل. بقي اختبار رفض الحركة السابقة للحد ومنطق الجسر دون تعديل. لا أثر على إعدادات الأجهزة أو السجلات أو الخدمات.
 - اكتُشف فرق بيئة موجود قبل النشر: خدمة push_worker وجداول push_* وتعديلات واجهتَي المحادثات والدليل وسياسة صور المحادثات، خارج سجل تطبيق الويب. حُفظت بصمات 61 كائنًا إضافيًا وثلاثة تغييرات و101 امتياز قائم في وصف إنتاج مقيد؛ لا DDL أو أسرار في الوصف. المقارنة ترفض أي تغيير جديد أو تعارض مع مصدر التطبيق، ولا تتجاهل فروقًا غير مسجلة. دور الاستعادة المؤقت NOLOGIN بلا كلمة مرور أو صلاحيات إدارية أو عضويات؛ لا تعديل للدور أو الخدمة الحقيقيين. أضيفت 11 حالة حراسة لهذا الحد.
 - فحص الق��اءة الفعلي بدأ من إنتاج `7aafe24e` (763 ترحيلة) مقابل GitHub `f2b9e512`، ثم جرى إدخال الاستبدال المعتمد `946d908e` دون فقد عمل المراجعة. التطبيق والخدمات سليمة؛ بقي الإنتاج دون تغيير أثناء التجهيز.

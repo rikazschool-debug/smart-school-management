@@ -339,7 +339,7 @@ declare _org uuid := (_p->>'org_id')::uuid; _school uuid := nullif(_p->>'school_
   _st timestamptz := (_p->>'starts_at')::timestamptz; _en timestamptz := (_p->>'ends_at')::timestamptz; _why text := btrim(coalesce(_p->>'reason','')); _id uuid;
   _asg uuid := nullif(_p->>'assignment_id','')::uuid; _rec uuid := nullif(_p->>'record_id','')::uuid; _form text := nullif(_p->>'form_key','');
 begin
-  if not is_org_owner(_org) then raise exception 'التفويض يمنحه مالك المجموعة فقط'; end if;
+  if not is_org_owner(_org) then raise exception 'التفوي�� يمنحه مالك المجموعة فقط'; end if;
   if _who is null or _who=auth.uid() then raise exception 'لا يفوَّض المستخدم نفسه'; end if;
   if _school is not null and school_org(_school) is distinct from _org then raise exception 'الفرع خارج المجموعة'; end if;
   if _kind not in ('assign','forms','approve','read') then raise exception 'نوع تفويض غير معروف'; end if;

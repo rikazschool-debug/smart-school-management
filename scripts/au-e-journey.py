@@ -81,7 +81,7 @@ async def main():
         await page.get_by_role('button',name='محاكاة',exact=True).click()
         await page.get_by_text('معاينة الرسالة على أول سجل مطابق',exact=True).wait_for(timeout=30000)
         text = await page.locator('main').inner_text()
-        check('new financial rule saved and simulated entirely from designer', 'مطالبة بصرية مستقلة E' in text and 'واتساب ·' in text and '3000' in text)
+        check('new financial rule saved and simulated entirely from designer', 'مطالبة بصر��ة مستقلة E' in text and 'واتساب ·' in text and '3000' in text)
         await page.screenshot(path=str(D/'5_saved_simulation.png'))
         await page.reload(); await page.get_by_label('اسم القاعدة',exact=True).wait_for(timeout=30000)
         check('saved source settings read back through UI', await page.get_by_label('العام الدراسي',exact=True).input_value()=='1448/1449' and await field(panel,page,'نوع الرسوم','select').input_value()=='tuition')

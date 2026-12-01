@@ -28,7 +28,7 @@ if (cmd === "setup") {
   must(await oc.rpc("perm_override_set", { _org: f.org, _user: f.users.hrv, _section: "people_identity", _action: "view", _effect: "grant", _scope: "branch", _reason: "عرض الهويات" }));
   f.nidA = "13" + sfx + "11"; f.nidB = "13" + sfx + "22"; f.nidNew = "13" + sfx + "33"; f.nidImp = "13" + sfx + "44";
   f.tA = must(await admin.from("teachers").insert({ school_id: f.school, full_name: "معلم المتصفح أ", phone: "96650" + sfx + "11", national_id: f.nidA, status: "active" }).select("id").single())!.id;
-  f.tB = must(await admin.from("teachers").insert({ school_id: f.school, full_name: "معلم المتصفح ب", phone: "96650" + sfx + "22", national_id: f.nidB, status: "active" }).select("id").single())!.id;
+  f.tB = must(await admin.from("teachers").insert({ school_id: f.school, full_name: "معل�� المتصفح ب", phone: "96650" + sfx + "22", national_id: f.nidB, status: "active" }).select("id").single())!.id;
   const e = must(await admin.from("hr_employees").insert({ org_id: f.org, employee_no: "B" + sfx, full_name: "حارس المتصفح", job_title: "حارس", status: "active" }).select("id").single())!.id;
   must(await admin.from("hr_assignments").insert({ org_id: f.org, employee_id: e, school_id: f.school, start_date: "2026-01-01" }));
   f.runId = (tr as any).runId ?? null;

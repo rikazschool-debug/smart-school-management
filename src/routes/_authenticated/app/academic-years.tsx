@@ -25,7 +25,7 @@ function Page() { const t = useT();
     <Tabs defaultValue={q("tab") === "fees" ? "fees" : "years"} dir="rtl">
       <TabsList className="flex h-auto w-full justify-start gap-2 overflow-x-auto rounded-2xl border bg-card p-2 [scrollbar-width:none]">
         <TabsTrigger value="years" className="shrink-0 px-4 py-2 text-sm font-bold">الأعوام والفصول</TabsTrigger>
-        <TabsTrigger value="approve" className="shrink-0 px-4 py-2 text-sm font-bold">اعتماد الأعوام ل��مدارس</TabsTrigger>
+        <TabsTrigger value="approve" className="shrink-0 px-4 py-2 text-sm font-bold">اعتماد الأعوام للمدارس</TabsTrigger>
         <TabsTrigger value="stages" className="shrink-0 px-4 py-2 text-sm font-bold">المراحل والصفوف</TabsTrigger>
         <TabsTrigger value="access" className="shrink-0 px-4 py-2 text-sm font-bold">صلاحيات الأعوام السابقة</TabsTrigger>
         <TabsTrigger value="fees" className="shrink-0 px-4 py-2 text-sm font-bold">الرسوم والخصومات</TabsTrigger>

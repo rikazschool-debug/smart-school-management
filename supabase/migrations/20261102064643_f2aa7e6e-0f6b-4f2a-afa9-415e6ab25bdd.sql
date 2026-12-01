@@ -437,7 +437,7 @@ begin
   select * into g from gradebooks where id=_gb;
   if not public._gb_teacher(g.course_id) then raise exception 'طلب التصحيح لمعلم المقرر بتكليف ساري'; end if;
   if g.status not in ('approved','published') then raise exception 'السجل غير مقفل؛ عدّل الدرجة مباشرة'; end if;
-  if coalesce(trim(_reason),'')='' then raise exception 'سبب التصحيح مطلوب'; end if;
+  if coalesce(trim(_reason),'')='' then raise exception 'سبب التصح��ح مطلوب'; end if;
   select * into it from grade_plan_items where id=_item and plan_id=g.plan_id; if it.id is null then raise exception 'بند غير صالح'; end if;
   if _status='score' and (_score is null or _score < 0 or _score > it.max_score) then raise exception 'الدرجة يجب أن تكون بين 0 و%', it.max_score; end if;
   if _status not in ('score','absent','exempt') then raise exception 'حالة غير صالحة'; end if;

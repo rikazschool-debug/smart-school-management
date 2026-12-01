@@ -149,7 +149,7 @@ END $$;
 CREATE OR REPLACE FUNCTION private.edu_guidance_stats(_school uuid, _from date, _to date) RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=public AS $$
 DECLARE co boolean; BEGIN
   IF NOT private._edu_stats_ok(_school) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
-  IF _to<_from OR _to-_from>366 THEN RAISE EXCEPTION 'نطاق التقرير لا يتجاوز سنة'; END IF;
+  IF _to<_from OR _to-_from>366 THEN RAISE EXCEPTION 'نطاق التق��ير لا يتجاوز سنة'; END IF;
   co := private._edu_counselor(_school);
   RETURN (WITH c AS (SELECT * FROM edu_records WHERE school_id=_school AND kind='case' AND record_date BETWEEN _from AND _to),
    rf AS (SELECT * FROM edu_records WHERE school_id=_school AND kind='referral' AND record_date BETWEEN _from AND _to AND status<>'draft'),

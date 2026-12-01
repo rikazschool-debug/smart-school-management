@@ -130,7 +130,7 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' && isset( $_POST['almalki_register_no
                 $wa_text .= "\u{1F46A} *اسم ولي الأمر:* {$parent_name}\n";
                 $wa_text .= "\u{1F4DE} *رقم التواصل:* {$phone}\n";
                 if ( ! empty( $email ) ) {
-                    $wa_text .= "\u{1F4E7} *البريد الإلكتروني:* {$email}\n";
+                    $wa_text .= "\u{1F4E7} *البريد الإل��تروني:* {$email}\n";
                 }
                 if ( ! empty( $notes ) ) {
                     $wa_text .= "\u{1F4DD} *ملاحظات:* {$notes}\n";
@@ -392,7 +392,7 @@ $post_school = $_POST['school'] ?? '';
 
     </div><!-- /row -->
 
-    <!-- المستندات المطلوبة -->
+    <!-- المستندات المطلوب�� -->
     <div class="cond-card" data-delay="360"
          style="background:#fff;border-radius:22px;padding:36px 32px;box-shadow:0 8px 32px rgba(2,48,127,.09);">
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:26px;">

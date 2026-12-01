@@ -297,7 +297,7 @@ function Shell() {
   const meta: PageMeta = { group: curGroup, label: curKey ? navLabel(curKey) : null, desc: curKey ? NAV_DESC[curKey] ?? null : null, exact: !!curKey && cleanPath === NAV[curKey].to, register, ...(schoolAppearance ? { appearance: "school" as const, visible: nav } : {}) };
   const initial = (user.email ?? "?").trim().charAt(0).toUpperCase();
   const sidebar = (
-    <nav aria-label={tl("القائمة الرئيسية")} className="flex h-full flex-col">
+    <nav aria-label={tl("��لقائمة الرئيسية")} className="flex h-full flex-col">
       <div className="flex items-center gap-3 px-5 py-5">
         {groupView && myAvatar.data ? <img src={myAvatar.data} alt={active.orgName} className="size-10 shrink-0 rounded-xl border bg-card object-contain" /> : <SchoolLogo schoolId={groupView ? null : active.schoolId} className="size-10 shrink-0 rounded-xl border" fallback={<RikazLogo className="size-10" />} />}
         <div className="min-w-0">

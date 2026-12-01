@@ -2,5 +2,5 @@
 export function fillReply(body: string, fullName: string) {
   const name = fullName.trim();
   const first = name.split(/\s+/)[0] ?? "";
-  return body.replace(/\{\s*الاسم_الأول\s*\}/g, first || "{الاسم_الأول}").replace(/\{\s*الاسم\s*\}/g, name || "{الاسم}");
+  return body.replace(/\{\s*الا��م_الأول\s*\}/g, first || "{الاسم_الأول}").replace(/\{\s*الاسم\s*\}/g, name || "{الاسم}");
 }

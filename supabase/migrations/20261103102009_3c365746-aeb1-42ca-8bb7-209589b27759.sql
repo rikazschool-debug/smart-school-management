@@ -311,7 +311,7 @@ begin
   if nxt = 'submitted' then
     perform _pc_notify_can(c.org_id, c.school_id, 'approve', array[c.holder_id, c.created_by], 'عهدة بانتظار الاعتماد', c.ref || ' — ' || c.amount || ' ريال', 'pc-c-sub:' || _id || ':' || c.rev);
   elsif nxt = 'approved' then
-    perform _pc_notify(c.holder_id, c.school_id, 'اعتُمدت عهدتك', c.ref || ' — بانتظار الصرف', 'pc-c-apr:' || _id);
+    perform _pc_notify(c.holder_id, c.school_id, 'اعت��مدت عهدتك', c.ref || ' — بانتظار الصرف', 'pc-c-apr:' || _id);
     perform _pc_notify_can(c.org_id, c.school_id, 'disburse', array[c.holder_id], 'عهدة معتمدة بانتظار الصرف', c.ref || ' — ' || c.amount || ' ريال', 'pc-c-dis:' || _id);
   elsif nxt in ('rejected','draft') then
     perform _pc_notify(c.created_by, c.school_id, case when nxt='rejected' then 'رُفضت العهدة' else 'أُعيدت العهدة للاستكمال' end, c.ref || ' — ' || btrim(_reason), 'pc-c-' || nxt || ':' || _id || ':' || c.rev);
@@ -482,7 +482,7 @@ begin
     if c.id is not null then
       if c.status not in ('disbursed','settling') then raise exception 'العهدة لم تعد مفتوحة'; end if;
       select * into b from _pc_bal(c.id, _id);
-      if e.total > b.book - b.pending then raise exception 'المبلغ يتجاوز الرصيد المتاح (% ريال)', b.book - b.pending; end if;
+      if e.total > b.book - b.pending then raise exception '��لمبلغ يتجاوز الرصيد المتاح (% ريال)', b.book - b.pending; end if;
       insert into pc_moves(org_id, custody_id, kind, amount, ref, expense_id, doc_date, note, actor)
         values (e.org_id, c.id, 'expense', -e.total, e.ref, e.id, coalesce(e.invoice_date, e.purchase_date), e.description, me) returning id into mid;
     end if;
