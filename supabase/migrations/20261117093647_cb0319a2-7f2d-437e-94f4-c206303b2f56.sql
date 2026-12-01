@@ -126,7 +126,7 @@ declare r sv5_resources; nid uuid:=gen_random_uuid(); begin r:=private._sv5_res_
  perform private._sv5_res_log(nid,'version',format('من الإصدار %s',r.version)); return nid; end $$;
 
 create or replace function private.sv5_res_retire(_id uuid, _rev int, _note text) returns void language plpgsql security definer set search_path=public as $$
-declare r sv5_resources; begin r:=private._sv5_res_get(_id); if r.rev is distinct from _rev then raise exception 'تغي��رت النسخة؛ حدّث الصفحة'; end if;
+declare r sv5_resources; begin r:=private._sv5_res_get(_id); if r.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ حدّث الصفحة'; end if;
  if r.status<>'published' or not private._sv5_res_lead(r) then raise exception 'لا يمكن إيقاف هذا المورد'; end if;
  if length(trim(coalesce(_note,'')))<5 then raise exception 'اكتب سبب الإيقاف'; end if;
  update sv5_resources set status='retired',retired_at=now(),rev=rev+1 where id=r.id; perform private._sv5_res_log(r.id,'retire',trim(_note)); end $$;

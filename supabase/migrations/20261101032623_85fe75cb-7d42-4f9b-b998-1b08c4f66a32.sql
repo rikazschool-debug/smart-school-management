@@ -760,7 +760,7 @@ declare cid uuid := _id; c record; begin
     select * into c from circulars where id=cid for update;
     if c is null or c.school_id<>_school then raise exception 'غير موجود'; end if;
     if c.status<>'draft' then raise exception 'التعميم منشور؛ استخدم «إصدار معدّل»'; end if;
-    update circulars set title=btrim(_title), body=coalesce(_body,''), publisher_label=coalesce(nullif(btrim(_publisher),''),'إدارة ا��مد��سة'), priority=coalesce(_priority,'normal'), requires_ack=coalesce(_requires_ack,false), ack_due=_ack_due, audience=coalesce(_aud,'{}') where id=cid;
+    update circulars set title=btrim(_title), body=coalesce(_body,''), publisher_label=coalesce(nullif(btrim(_publisher),''),'إدارة المدرسة'), priority=coalesce(_priority,'normal'), requires_ack=coalesce(_requires_ack,false), ack_due=_ack_due, audience=coalesce(_aud,'{}') where id=cid;
   end if;
   return cid;
 end $$;

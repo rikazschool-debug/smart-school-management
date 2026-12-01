@@ -156,7 +156,7 @@ begin
       perform _notify(u, sch, 'hr', 'طلب استئذان بانتظار اعتماد الموارد البشرية', e.full_name || ' — ' || _hr_pm_label(r.kind), '/app/hr/leave?tab=perms', _key);
     end loop;
   elsif e.user_id is not null then
-    perform _notify(e.user_id, sch, 'hr', case r.status when 'approved' then 'اعتُمد طلب الاستئذان' else 'رُفض طلب الاستئذان' end, _hr_pm_label(r.kind) || ' ' || r.date_from, '/app/my-employment?tab=leave', _key);
+    perform _notify(e.user_id, sch, 'hr', case r.status when 'approved' then 'اعتُمد طلب الاستئذان' else 'رُفض طلب الاستئذ��ن' end, _hr_pm_label(r.kind) || ' ' || r.date_from, '/app/my-employment?tab=leave', _key);
   end if;
 end $$;
 

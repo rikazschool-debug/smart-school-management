@@ -13,7 +13,7 @@ describe("C‑Smart number", () => {
   });
   it("flags a number already used by another student", () => {
     const [r] = validate("students", [row({ csmart_no: "007" })], lk({ existingCsmart: new Map([["007", "other"]]) }));
-    expect(r!.errors.some((e) => e.includes("تعارض"))).toBe(true);
+    expect(r!.errors.some((e) => e.includes("تعا��ض"))).toBe(true);
   });
   it("never replaces a different stored number on an existing student", () => {
     const [r] = validate("students", [row({ csmart_no: "008" })], lk({ existingIds: new Map([["1012345678", "s1"]]), rowCsmart: new Map([["s1", "007"]]), existingCsmart: new Map([["007", "s1"]]) }));

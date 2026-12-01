@@ -14,7 +14,7 @@ begin
   select id, is_active into latest, latest_active from timetables where lineage=t.lineage and status='published' order by version desc limit 1;
   if latest is distinct from t.based_on then raise exception 'نُشر إصدار أحدث بعد إنشاء هذه النسخة؛ أنشئ نسخة تعديل من الإصدار الأخير'; end if;
   if latest is not null and _effective_from < (select effective_from from timetables where id=latest) then raise exception 'تاريخ السريان قبل سريان الإصدار السابق'; end if;
-  if not exists(select 1 from timetable_slots where timetable_id=_id) then raise exception 'الج��ول فارغ'; end if;
+  if not exists(select 1 from timetable_slots where timetable_id=_id) then raise exception 'الجدول فارغ'; end if;
   update timetables set effective_from=_effective_from where id=_id;
   select * into pr from tt_validate(_id) limit 1;
   if pr.code is not null then raise exception 'لا يمكن النشر: %', pr.message; end if;

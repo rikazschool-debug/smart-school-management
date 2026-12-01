@@ -154,7 +154,7 @@ create or replace function public._evt_tpl_row(_org uuid, _school uuid, _kind te
 -- ============ RPCs ============
 create or replace function public.evt_tpl_overview(_org uuid) returns jsonb language plpgsql stable security definer set search_path to 'public' as $$
 declare k text; out jsonb := '[]'; t evt_tpls; begin
-  if not _evt_tpl_can(_org, null, 'view') then raise exception 'ليست لديك صلاحية عرض ��عدادات النماذج' using errcode='42501'; end if;
+  if not _evt_tpl_can(_org, null, 'view') then raise exception 'ليست لديك صلاحية عرض إعدادات النماذج' using errcode='42501'; end if;
   foreach k in array array['trip','general','course','apply'] loop
     t := _evt_tpl_row(_org, null, k);
     out := out || jsonb_build_array(jsonb_build_object('kind', k, 'version', coalesce(t.version,0),

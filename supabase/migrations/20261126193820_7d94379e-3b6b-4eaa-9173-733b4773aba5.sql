@@ -62,7 +62,7 @@ grant execute on function public._au_msg_guard(bigint) to service_role;
 
 create or replace function public._au_msgs_claim(_limit int default 20) returns table(id bigint,phone text,template text,params jsonb,client_ref uuid) language plpgsql security definer set search_path=public as $$
 declare m record; ph text; why text; j au_jobs; begin
- update au_msgs set status='unknown',detail='انتهت مهلة الإرسال دون نتيجة مؤكدة؛ يلزم التحقق من المزود',updated_at=now() where status='sending' and updated_at<now()-interval '10 minutes';
+ update au_msgs set status='unknown',detail='انتهت مهلة الإرسال دون نتيجة مؤكدة؛ يلزم ال��حقق من المزود',updated_at=now() where status='sending' and updated_at<now()-interval '10 minutes';
  if not coalesce((select wa_live from au_platform limit 1),false) then return; end if;
  for m in select x.* from au_msgs x where x.status='queued' and x.channel='whatsapp' order by x.id limit least(greatest(coalesce(_limit,20),1),50) for update skip locked loop
    why := _au_msg_guard(m.id);

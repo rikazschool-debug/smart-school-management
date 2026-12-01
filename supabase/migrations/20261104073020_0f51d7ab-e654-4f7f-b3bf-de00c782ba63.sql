@@ -38,7 +38,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
       jsonb_build_object('key','admissions','label','طلبات القبول','parent','admissions',
         'actions',jsonb_build_array('view','view_branch','create','edit','contact','assign','transfer','decide','export','link','students','settings'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض الطلبات المسندة إليه','view_branch','عرض جميع طلبات الفرع','create','إضافة طلب يدويًا','edit','تعديل البيانات وتحديث الحالة',
-          'contact','تسجيل التواصل والملاحظات والمتابعة','assign','الإسناد وإعادة الإسناد','transfer','التحويل بين الفروع','decide','قرار القبول أو عدم القبول',
+          'contact','تسجيل التواصل والملاحظات والمتابعة','assign','الإسناد وإعادة الإسناد','transfer','التحويل بين الفروع','decide','قرار القبول أو ع��م القبول',
           'export','تصدير الطلبات','link','ربط الطلب بسجل طالب','students','عرض الطلاب الحاليين (قراءة)','settings','إعدادات القبول والربط'),'sensitive',true),
       jsonb_build_object('key','procurement','label','المشتريات والعهد المالية','parent','finance',
         'actions',jsonb_build_array('view','create','edit','review','approve','disburse','cancel','export','settings'),'scopes',jsonb_build_array('own','assigned','branch','org')),
@@ -407,7 +407,7 @@ create or replace function public.ad_summary(_org uuid, _school uuid default nul
 language plpgsql stable security definer set search_path=public as $$
 declare me uuid := auth.uid(); today date := (now() at time zone 'Asia/Riyadh')::date; r jsonb; st jsonb := null;
 begin
-  if not section_enabled(_org,'admissions') then raise exception 'القسم معلّق لمؤسستك' using errcode='42501'; end if;
+  if not section_enabled(_org,'admissions') then raise exception 'القسم معلّق ��مؤسستك' using errcode='42501'; end if;
   with v as (select a.* from ad_applications a where a.org_id=_org and (_school is null or a.school_id=_school) and _ad_read(a, me))
   select jsonb_build_object(
     'total',count(*),'new',count(*) filter (where status='new'),'unassigned',count(*) filter (where assignee is null and status not in ('accepted','rejected','withdrawn','closed')),

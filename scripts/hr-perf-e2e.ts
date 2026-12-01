@@ -81,7 +81,7 @@ try {
   const my = ((await emp.c.rpc("hr_pf_my", { _org: org })).data as any).items as any[];
   check("employee sees published result, no evidence", my.length === 1 && Number(my[0].total) === 92 && !("evidence" in my[0]), my);
   check("employee cannot open review by id", has(await emp.c.rpc("hr_pf_get", { _id: R }), "غير مصرح"));
-  check("short objection refused", has(await emp.c.rpc("hr_pf_respond", { _id: R, _ack: false, _text: "��ا" }), "10"));
+  check("short objection refused", has(await emp.c.rpc("hr_pf_respond", { _id: R, _ack: false, _text: "لا" }), "10"));
   check("other employee cannot respond", has(await emp2.c.rpc("hr_pf_respond", { _id: R, _ack: true, _text: null }), "غير مصرح"));
   check("objection filed", !(await emp.c.rpc("hr_pf_respond", { _id: R, _ack: false, _text: "درجة التخطيط لا تعكس خطط الوحدة المقدمة" })).error);
   check("evaluator cannot resolve", has(await evu.c.rpc("hr_pf_resolve", { _id: R, _amend: true, _note: "x", _total: 95 }), "غير مصرح"));

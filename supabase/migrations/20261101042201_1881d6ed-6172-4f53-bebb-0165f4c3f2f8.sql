@@ -128,7 +128,7 @@ declare c record; v int; r record; begin
   if coalesce(_requires_new_ack,false) then update circular_recipients set ack_required_version=v where circular_id=_id; end if;
   for r in select x.user_id, x.school_id from circular_recipients x where x.circular_id=_id and x.user_id<>auth.uid()
       and exists(select 1 from memberships m where m.user_id=x.user_id and m.school_id=x.school_id and m.is_active) loop
-    perform _notify(r.user_id, r.school_id, 'circular', 'تحديث تعميم (الإصدار ' || v || '): ' || btrim(_title), case when _requires_new_ack then 'يتطلب إقرارًا جديدًا' else 'تغيّر المحتوى؛ إقرارك السابق محفوظ' end, '/app/communication?tab=circulars&circular=' || _id, 'circ:' || _id || ':' || v);
+    perform _notify(r.user_id, r.school_id, 'circular', 'تحديث تعميم (الإ��دار ' || v || '): ' || btrim(_title), case when _requires_new_ack then 'يتطلب إقرارًا جديدًا' else 'تغيّر المحتوى؛ إقرارك السابق محفوظ' end, '/app/communication?tab=circulars&circular=' || _id, 'circ:' || _id || ':' || v);
   end loop;
   perform _audit(c.org_id, c.school_id, null, _id, 'circular_revise', jsonb_build_object('version', v, 'new_ack', _requires_new_ack));
   return v;

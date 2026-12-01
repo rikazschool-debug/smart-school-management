@@ -111,7 +111,7 @@ select jsonb_build_array(
   jsonb_build_object('key','addressee','label','الجهة الموجه إليها'),
   jsonb_build_object('key','purpose','label','الغرض'),
   jsonb_build_object('key','today','label','تاريخ الإصدار'),
-  jsonb_build_object('key','ref_no','label','ال��قم المرجعي')) $$;
+  jsonb_build_object('key','ref_no','label','الرقم المرجعي')) $$;
 grant execute on function public.hr_letter_vars() to authenticated;
 
 create or replace function public._hr_l_unknown(_body text) returns text[] language sql immutable set search_path=public as $$

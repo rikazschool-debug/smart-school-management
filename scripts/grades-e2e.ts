@@ -199,7 +199,7 @@ try {
   // ---- 9. corrections after lock ----
   const noRs = await te.c.rpc("gb_request_correction", { _gb: G, _student: s1.id, _item: iExam, _status: "score", _score: 90, _reason: "", _evidence: null });
   check("correction requires reason", !!noRs.error);
-  const cr = await te.c.rpc("gb_request_correction", { _gb: G, _student: s1.id, _item: iExam, _status: "score", _score: 90, _reason: "خطأ في الجمع", _evidence: "ورقة 12" });
+  const cr = await te.c.rpc("gb_request_correction", { _gb: G, _student: s1.id, _item: iExam, _status: "score", _score: 90, _reason: "خط�� في الجمع", _evidence: "ورقة 12" });
   check("teacher requests correction", !!cr.data, cr.error?.message);
   const dup = await te.c.rpc("gb_request_correction", { _gb: G, _student: s1.id, _item: iExam, _status: "score", _score: 91, _reason: "x", _evidence: null });
   check("duplicate pending correction refused", !!dup.error);

@@ -284,7 +284,7 @@ declare m adm_meetings; p uuid; begin
   if m.status = 'cancelled' then return m.rev; end if;
   if m.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا الاجتماع من نافذة أخرى؛ أعد التحميل'; end if;
   if m.status = 'held' then raise exception 'لا يُلغى اجتماع منعقد'; end if;
-  if coalesce(btrim(_reason),'') = '' then raise exception 'اكتب سبب ال��لغاء'; end if;
+  if coalesce(btrim(_reason),'') = '' then raise exception 'اكتب سبب الإلغاء'; end if;
   update adm_meetings set status='cancelled', cancel_reason=btrim(_reason), rev=rev + 1, updated_at=now() where id=_id;
   if m.status = 'scheduled' then
     for p in select user_id from adm_meeting_members where meeting_id=_id loop
@@ -373,7 +373,7 @@ declare m adm_meetings; did uuid; tid uuid; mid uuid; due date; who uuid; body t
   body := btrim(coalesce(_d->>'body',''));
   if length(body) < 2 then raise exception 'اكتب نص القرار'; end if;
   who := (_d->>'assignee')::uuid;
-  if not _adm_staff(m.school_id, who) then raise exception 'مسؤول التنفيذ يجب أن يكون من موظفي المدرسة'; end if;
+  if not _adm_staff(m.school_id, who) then raise exception 'مسؤول التنفيذ يجب أن يكون من ��وظ��ي المدرسة'; end if;
   due := (_d->>'due_date')::date;
   if due is null or due < school_today() then raise exception 'حدد موعدًا من اليوم فصاعدًا'; end if;
   if coalesce(_d->>'priority','normal') not in ('low','normal','high') then raise exception 'أولوية غير صالحة'; end if;

@@ -39,7 +39,7 @@ BEGIN
   IF g.id IS NOT NULL THEN
     SELECT * INTO ex FROM student_guardians WHERE student_id=st AND guardian_id=g.id;
     IF ex.id IS NOT NULL THEN
-      IF ex.relationship <> rel THEN RETURN jsonb_build_object('action','conflict','reason','العلاقة موجودة بصلة قرابة مختلفة','guardian_id',g.id); END IF;
+      IF ex.relationship <> rel THEN RETURN jsonb_build_object('action','conflict','reason','العلاقة موجودة ب��لة قرابة مختلفة','guardian_id',g.id); END IF;
       RETURN jsonb_build_object('action','exists','reason', CASE WHEN ex.verified THEN 'مربوط مسبقًا — موثّق' ELSE 'مربوط مسبقًا — بانتظار التوثيق' END,'guardian_id',g.id,'student_id',st);
     END IF;
     act := 'link';
