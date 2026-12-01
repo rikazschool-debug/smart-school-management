@@ -37,7 +37,7 @@ try {
   const fx = JSON.parse(readFileSync("/tmp/browser/tt/fixture.json", "utf8"));
   const fo = await signIn(fx.users.owner.email, fx.pw), t1 = await signIn(fx.users.t1.email, fx.pw);
   const fr = (await fo.c.rpc("hr_login_roles", { _org: fx.org, _school: fx.school })).data as string[];
-  check("owner can pick «مس��عد إداري» for a school", fr?.includes(ASST), fr);
+  check("owner can pick «مساعد إداري» for a school", fr?.includes(ASST), fr);
   const pa = await pending(fx.org, fo.id, String(nid0 + 1));
   const ca = await fo.c.rpc("hr_employee_create_login", { _org: fx.org, _uid: pa.id, _base: ASST, _p: { full_name: "مساعد إداري تجريبي", school_id: fx.school, national_id: String(nid0 + 1), phone: ph(1) } });
   check("assistant file + login created", !ca.error && !!ca.data, ca.error);

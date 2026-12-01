@@ -76,7 +76,7 @@ begin
     elsif _topic = 'overtime' then
       if coalesce(x->>'base','') not in ('basic','all_monthly') then raise exception 'حدد أساس أجر الساعة'; end if;
       if nullif(x->>'month_days','') is null or (x->>'month_days')::int not between 1 and 31 then raise exception 'أيام الشهر بين 1 و31'; end if;
-      if nullif(x->>'day_hours','') is null or (x->>'day_hours')::numeric <= 0 or (x->>'day_hours')::numeric > 24 then raise exception 'ساعات ا��يوم بين 1 و24'; end if;
+      if nullif(x->>'day_hours','') is null or (x->>'day_hours')::numeric <= 0 or (x->>'day_hours')::numeric > 24 then raise exception 'ساعات اليوم بين 1 و24'; end if;
       if nullif(x->>'multiplier','') is null or (x->>'multiplier')::numeric < 1 or (x->>'multiplier')::numeric > 5 then raise exception 'معامل الإضافي بين 1 و5'; end if;
       pr := jsonb_build_object('base',x->>'base','month_days',(x->>'month_days')::int,'day_hours',(x->>'day_hours')::numeric,'multiplier',(x->>'multiplier')::numeric);
     elsif _topic = 'eos' then
@@ -215,7 +215,7 @@ begin
         allm := allm + (l->>'amount')::numeric;
         if cur is null then cur := l->>'currency'; elsif cur <> l->>'currency' then blk := blk || jsonb_build_array(jsonb_build_object('code','currency','msg','عملات مختلفة في بنود العقد')); end if;
       else
-        notes := notes || jsonb_build_array('بند «' || coalesce(l->>'label','') || '» ' || case l->>'period' when 'annual' then 'سنوي' else 'لمرة واحدة' end || ' لا يدخل المسير آليًا؛ يُضاف بقرار عند استحقاقه');
+        notes := notes || jsonb_build_array('بند «' || coalesce(l->>'label','') || '» ' || case l->>'period' when 'annual' then 'سنوي' else 'لمرة واحدة' end || ' لا يد��ل المسير آليًا؛ يُضاف بقرار عند استحقاقه');
       end if;
     end loop;
     if basic is null then

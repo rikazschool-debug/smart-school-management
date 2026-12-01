@@ -32,7 +32,7 @@ export const ar: Dict = {
   "error.title": "تعذر تحميل الصفحة",
   "error.desc": "حدث خطأ. حاول التحديث أو العودة للرئيسية.",
 
-  "profile.title": "المل�� الشخصي",
+  "profile.title": "الملف الشخصي",
   "profile.desc": "بياناتك كما سجلتها المدرسة. لتصحيح أي بيان تواصل مع إدارة المدرسة.",
   "profile.noAccount": "لا يوجد حساب نشط",
   "profile.photoAlt": "الصورة الشخصية",
@@ -68,7 +68,7 @@ export const ar: Dict = {
   "auth.tabGuardian": "ولي الأمر",
   "auth.tabStaff": "الإدارة والموظفون",
   "auth.titleStudent": "الدخول إلى حساب الطالب",
-  "auth.titleGuardian": "الدخول إلى حساب ولي الأمر",
+  "auth.titleGuardian": "الدخول إلى حساب ولي ال��مر",
   "auth.titleStaff": "الدخول إلى حساب الإدارة والموظفين",
   "auth.descStudent": "برقم الهوية أو الإقامة ورقم الطالب في C‑Smart",
   "auth.descGuardian": "برقم الهوية أو الإقامة ورمز يصل إلى جوالك المسجل في المدرسة",

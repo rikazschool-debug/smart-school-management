@@ -56,7 +56,7 @@ async def main():
                     await expect(o.get_by_text("لا يوجد اتصال بالإنترنت")).to_have_count(0, timeout=10000); check("online again: warning gone", True)
                     await o.get_by_role("button", name="حفظ البرنامج").click(); await expect(o.locator("li").filter(has_text=f"برنامج دون اتصال {U}")).to_be_visible(timeout=20000); check("online again: same text saves", True)
                     w = await login(br, vp, "owner")
-                    for p in (o, w): await p.goto(f"{G}?tab=referrals&id={F['referral']}"); await expect(p.get_by_role("button", name="توصيات ص��ية للمعلم")).to_be_visible(timeout=20000)
+                    for p in (o, w): await p.goto(f"{G}?tab=referrals&id={F['referral']}"); await expect(p.get_by_role("button", name="توصيات صفية للمعلم")).to_be_visible(timeout=20000)
                     async def tip(p, text):
                         await p.get_by_role("button", name="توصيات صفية للمعلم").click(); d = p.get_by_role("alertdialog"); await d.get_by_role("textbox").fill(text); await d.get_by_role("button", name="تأكيد").click()
                     await tip(o, f"اجلسه قرب السبورة {U}"); await expect(o.get_by_text("تم الحفظ").first).to_be_visible(timeout=15000)

@@ -21,14 +21,14 @@ const existing = await a.from("organizations").select("id").eq("name", "مجمو
 if (existing.data) { console.log("demo org exists"); process.exit(0); }
 
 const org = must(await a.from("organizations").insert({ name: "مجموعة ركاز التجريبية", created_by: ids["org_owner"] }).select().single());
-const school = must(await a.from("schools").insert({ org_id: org.id, name: "مدرسة ركاز النموذجية", city: "الرياض", stage_type: "متوسط" }).select().single());
+const school = must(await a.from("schools").insert({ org_id: org.id, name: "مدرسة ركاز الن��وذجية", city: "الرياض", stage_type: "متوسط" }).select().single());
 const S = school.id;
 await a.from("platform_admins").upsert({ user_id: ids["platform_admin"] });
 const ins = async (t: string, v: object) => must(await a.from(t).insert({ ...v, school_id: S }).select().single()) as any;
 
 const year = await ins("academic_years", { name: "1447 هـ", start_date: "2025-08-24", end_date: "2026-06-11", is_current: true });
 await ins("terms", { year_id: year.id, name: "الفصل الأول", start_date: "2025-08-24", end_date: "2026-01-08" });
-const stage = await ins("stages", { name: "المتو��طة", sort_order: 1 });
+const stage = await ins("stages", { name: "المتوسطة", sort_order: 1 });
 const grade = await ins("grades", { stage_id: stage.id, name: "أول متوسط", sort_order: 1 });
 const secA = await ins("sections", { grade_id: grade.id, year_id: year.id, name: "أ", capacity: 30 });
 await ins("sections", { grade_id: grade.id, year_id: year.id, name: "ب", capacity: 30 });
