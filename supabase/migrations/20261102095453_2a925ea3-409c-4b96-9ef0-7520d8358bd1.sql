@@ -184,7 +184,7 @@ declare x jsonb; v text; out jsonb := '{}'; begin
     v := nullif(btrim(coalesce(_a->>(x->>'key'), '')), '');
     if x->>'type'='file' then continue; end if;
     if v is null then
-      if _strict and (x->>'required')::boolean then raise exception 'الحقل «%» مطلوب', x->>'label'; end if;
+      if _strict and (x->>'required')::boolean then raise exception 'الحقل «%» م��لوب', x->>'label'; end if;
       continue;
     end if;
     if x->>'type'='number' and v !~ '^-?\d+(\.\d+)?$' then raise exception 'الحقل «%» يقبل رقمًا', x->>'label'; end if;

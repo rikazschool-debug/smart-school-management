@@ -464,7 +464,7 @@ A deny override removes even the base rule. Tests: scripts/identity-e2e.ts, iden
 
 ## الدعم — ساعات العمل والإجازات
 - إضافة/حذف الساعات الخاصة والإجازات: مالك المؤسسة أو من يملك صلاحية إعدادات الدعم.
-- إيقاف المهلة (طلب معلومات): معالج التذكرة، بسبب إلزا��ي يراه مقدم الطلب.
+- إيقاف المهلة (طلب معلومات): معالج التذكرة، بسبب إلزامي يراه مقدم الطلب.
 - مجموعات الشعب: الطالب وولي الأمر يريان رسائل نظرائهم باسم «طالب»/«ولي أمر» فقط ولا يريان قائمتهم؛ المعلم المكلف والمدير والكادر المخول في المدرسة يرون الهوية الحقيقية (B6).
 
 ## الفعاليات (الرحلات، الفعاليات العامة، الدورات)
@@ -509,7 +509,7 @@ A deny override removes even the base rule. Tests: scripts/identity-e2e.ts, iden
 
 - Base-role tools (bt_*): come with the base role only; the owner may stop them per employee (deny) or follow the role; never granted or put in templates. Deny currently applies to the employee in all branches of the org.
 
-- Administrative assistant (template «مساعد إداري», school scope): school_schedule.view (whole published timetable, read-only), attendance.view (today board, records), attendance.record (manual exceptional entry with reason). No lesson sheets, pickups, approvals or HR.
+- Administrative assistant (template «مس��عد إداري», school scope): school_schedule.view (whole published timetable, read-only), attendance.view (today board, records), attendance.record (manual exceptional entry with reason). No lesson sheets, pickups, approvals or HR.
 - HR director (template «مدير إدارة الموارد البشرية», org scope): HR files view/create/edit/sensitive, leave/permission approval, payroll preparation, in every school; may sit in the central administration (no school). Created only by the owner. Cannot approve own leave.
 - Direct manager may be a named group-owner account (owner approves first, then a separate HR approver); nobody can be their own manager.
 
@@ -855,7 +855,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 
 - 2026-11-27: إعادة تنظيم قائمة أقسام مركز الأتمتة بصريًا إلى مجموعات رئيسية وأقسام فرعية. ما زال إظهار كل قسم محكومًا بـ`tabAllowed` وبالصلاحيات والتفويض نفسيهما؛ لا تغيير للوصول أو المسارات أو قاعدة البيانات.
 
-### مركز الأتمتة — القوالب الجاهزة وسند (اختبار فقط، 2026-11-27)
+### مركز الأتم��ة — القوالب الجاهزة وسند (اختبار فقط، 2026-11-27)
 | الإجراء | من يملكه |
 |---|---|
 | عرض مكتبة القوالب | مدير النظام، أو `au_view.center` مع تفويض ساري؛ تظهر قوالب الأحداث المسموحة له فقط |

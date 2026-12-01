@@ -34,7 +34,7 @@ BEGIN
  IF NOT private._gt_coord(_school) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
  IF k NOT IN ('project','participation','achievement') THEN RAISE EXCEPTION 'نوع غير صالح'; END IF;
  IF length(trim(coalesce(_p->>'title','')))<3 THEN RAISE EXCEPTION 'اكتب العنوان'; END IF;
- IF jsonb_typeof(coalesce(_p->'members','[]'))<>'array' OR jsonb_array_length(coalesce(_p->'members','[]'))=0 THEN RAISE EXCEPTION 'أضف طالبًا واحدًا على الأقل'; END IF;
+ IF jsonb_typeof(coalesce(_p->'members','[]'))<>'array' OR jsonb_array_length(coalesce(_p->'members','[]'))=0 THEN RAISE EXCEPTION 'أضف ��البًا واحدًا على الأقل'; END IF;
  IF EXISTS(SELECT 1 FROM jsonb_array_elements(_p->'members') x WHERE NOT EXISTS(SELECT 1 FROM students s WHERE s.id=(x->>'student_id')::uuid AND s.school_id=_school)) THEN RAISE EXCEPTION 'طالب خارج المدرسة'; END IF;
  IF k IN ('participation','achievement') AND (coalesce(trim(_p->>'event_name'),'')='' OR coalesce(trim(_p->>'organizer'),'')='' OR ed IS NULL) THEN RAISE EXCEPTION 'أكمل اسم الفعالية والجهة والتاريخ'; END IF;
  IF ed IS NOT NULL AND ed>school_today() AND k='achievement' THEN RAISE EXCEPTION 'تاريخ الإنجاز بعد اليوم'; END IF;

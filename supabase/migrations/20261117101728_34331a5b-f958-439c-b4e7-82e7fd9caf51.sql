@@ -129,7 +129,7 @@ begin
   select * into v1 from sv_forms where org_id is null and key='support_visit' and version=1;
   insert into sv_forms(org_id, school_id, key, version, title, purpose, kind, source, spec, roles, acceptance, outputs, status, based_on, created_by, updated_by, published_at)
   values (null, null, 'support_visit', 2, 'زيارة الدعم الصفي', 'توثيق زيارة دعم مهني لمحور متفق عليه: سياقها، والممارسات الملاحظة بشواهدها، ونقاط القوة وفرص التحسين، والتوصيات ومتابعتها. ليست تقييمًا وظيفيًا.',
-    v1.kind, src, spec, v1.roles, 'لكل ممارسة مستوى وصفي مع شاهد، أو «لم يُلاحظ»، أو «لا ينطبق» بسبب؛ ون��اط قوة وفرص تحسين وتغذية راجعة موقوتة وتوصية واحدة على الأقل بموعد متابعة.', v1.outputs, 'published', v1.id, null, null, now());
+    v1.kind, src, spec, v1.roles, 'لكل ممارسة مستوى وصفي مع شاهد، أو «لم يُلاحظ»، أو «لا ينطبق» بسبب؛ ونقاط قوة وفرص تحسين وتغذية راجعة موقوتة وتوصية واحدة على الأقل بموعد متابعة.', v1.outputs, 'published', v1.id, null, null, now());
 
   -- pd_plan
   spec := $j${"teacher":true,"approve":"principal","create":["supervisor","principal"],"autofill":["الفرع","المعلم"],"steps":true,
@@ -164,7 +164,7 @@ begin
    {"title":"ملاءمة البرنامج","fields":[
      {"key":"q1","label":"ارتبط المحتوى باحتياجي المهني","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
      {"key":"q4","label":"كانت أهداف البرنامج واضحة","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
-     {"key":"q3","label":"كان الوقت كافيًا لما قُدّم","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]}]},
+     {"key":"q3","label":"كان الوقت كافيًا لما قُدّم","type":"select","required":true,"options":["موافق","م��ايد","غير موافق","لا ينطبق"]}]},
    {"title":"الممارسة والتطبيق","fields":[
      {"key":"q5","label":"أتاح البرنامج ممارسة أو تطبيقًا أثناء الجلسات","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
      {"key":"q2","label":"أستطيع تطبيق ما تعلمته في صفي","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},

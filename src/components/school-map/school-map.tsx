@@ -117,7 +117,7 @@ function printMap(data: MapData, school: string, category: RoomCat | "") {
     const rooms = data.rooms.filter((r) => r.building_id === b.id && r.floor === floor);
     return rooms.length ? rooms.map((r) => [
       ...location, [r.name, r.code, CATS[r.category]].filter(Boolean).join(" · "), ROOM_STATUS[r.status] ?? r.status,
-      [r.capacity != null && t("w28.1422", { capacity: r.capacity }), r.area != null && t("w28.1423", { area: r.area })].filter(Boolean).join(" · ") || "—",
+      [r.capacity != null && t("w28.1422", { capacity: r.capacity }), r.area != null && t("w28.1423", { area: r.area })].filter(Boolean).join(" · ") || "��",
       [r.resp_name, r.resp_roles.length > 0 && rolesLabel(r.resp_roles), r.resp_title, r.resp_notes && t("w28.1424", { resp_notes: r.resp_notes })].filter(Boolean).join(" · ") || "—",
       [r.equipment && t("w28.1425", { equipment: r.equipment }), r.notes && t("w28.1426", { notes: r.notes })].filter(Boolean).join(" · ") || "—",
     ]) : category ? [] : [[...location, t("w28.1427"), "—", "—", "—", "—"]];

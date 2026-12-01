@@ -82,7 +82,7 @@ export async function buildAutomationDraft(sb: SupabaseClient, orgId: string, te
   if (s1.json?.refuse) return { refused: String(s1.json.refuse).slice(0, 400) };
   const ev = events.find((e) => e.code === s1.json?.event);
   const q1 = (Array.isArray(s1.json?.questions) ? s1.json.questions : []).map(String).slice(0, 4);
-  if (!ev) return { questions: q1.length ? q1 : ["لم أجد مصدر بيانات متاحًا لك يطابق الطلب؛ حدّد القسم أو نوع السجلات المطل��ب متابعتها"] };
+  if (!ev) return { questions: q1.length ? q1 : ["لم أجد مصدر بيانات متاحًا لك يطابق الطلب؛ حدّد القسم أو نوع السجلات المطلوب متابعتها"] };
   const template = tplList.find((t) => t.id === s1.json?.template && t.event === ev.code) ?? null;
 
   const vars = ((r.variables ?? []) as Any[]).filter((v) => v.event_code === ev.code).map((v) => ({ key: v.key, label: v.label, type: v.type, unit: v.unit ?? undefined }));

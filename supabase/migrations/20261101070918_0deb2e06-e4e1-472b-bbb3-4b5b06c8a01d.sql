@@ -503,7 +503,7 @@ declare h record; t record; s record; eff timestamptz; cutoff timestamptz; reaso
     when cutoff is not null and now() > cutoff then 'انتهى وقت التسليم'
     when s.status='returned' then null
     when coalesce(s.attempt_count,0) >= 1 and not h.allow_resubmit then 'تم التسليم ولا تسمح هذه المهمة بإعادة التسليم'
-    when coalesce(s.attempt_count,0) >= h.max_attempts then 'نفدت ال��حاولات المتاحة'
+    when coalesce(s.attempt_count,0) >= h.max_attempts then 'نفدت المحاولات المتاحة'
     else null end;
   return jsonb_build_object('effective_due', eff, 'cutoff', cutoff, 'can_submit', reason is null, 'reason', reason,
     'is_late_now', now() > eff, 'attempts', coalesce(s.attempt_count,0), 'max_attempts', h.max_attempts, 'server_now', now());

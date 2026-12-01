@@ -36,7 +36,7 @@ let fixture: any = {};
 try {
   const owner = await user("owner"), pr = await user("pr"), v1 = await user("v1"), v2 = await user("v2"), sup = await user("sup"), sec = await user("sec"), sa = await user("sa");
   const tu = [await user("t1"), await user("t2"), await user("t3")];
-  org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة النطاق", _school_name: "فرع ال��طاق" })).data;
+  org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة النطاق", _school_name: "فرع النطاق" })).data;
   const S = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(S);
   fixture = { org, schools: [S], pw, pr: pr.email, v1: v1.email, v2: v2.email, sup: sup.email, sec: sec.email };
   for (const [u, r] of [[pr, "principal"], [v1, "vice_principal"], [v2, "vice_principal"], [sup, "supervisor"], [sec, "security"], [sa, "student_affairs"], ...tu.map((x) => [x, "teacher"])] as any[])

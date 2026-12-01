@@ -170,7 +170,7 @@ try {
   check("guardian never sees the student's private admin chat", ((must(await G1.from("messages").select("id").eq("conversation_id", sa.data)) as any[]).length) === 0);
   const tsc = await legacy("student", {}, users.s1);
   if (!tsc.error) {
-    check("old student chat: teacher cannot send", !!(await T1c.rpc("send_message", { _conv: tsc.data, _body: "متابعة", _client_id: uuid() })).error);
+    check("old student chat: teacher cannot send", !!(await T1c.rpc("send_message", { _conv: tsc.data, _body: "مت��بع��", _client_id: uuid() })).error);
     check("old teacher chat: student still reads", ((must(await S1.from("messages").select("id").eq("conversation_id", tsc.data)) as any[]).length) === 1);
     check("old teacher chat: student cannot send", !!(await S1.rpc("send_message", { _conv: tsc.data, _body: "رد", _client_id: uuid() })).error);
     check("old teacher chat: student cannot attach", !!(await S1.rpc("create_message_file", { _conv: tsc.data, _name: "a.pdf", _mime: "application/pdf", _size: 100 })).error);

@@ -67,7 +67,7 @@ export function PropertiesPage() {
             </div>
             <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-sm">
               <dt className="text-muted-foreground">الموقع</dt><dd className="truncate">{[r.city, r.district].filter(Boolean).join(" · ") || "—"}</dd>
-              <dt className="text-muted-foreground">المساحة</dt><dd>{r.area_m2 ? `${r.area_m2} م²` : "—"}{r.rooms != null ? ` · ${r.rooms} غرف` : ""}</dd>
+              <dt className="text-muted-foreground">ال��ساحة</dt><dd>{r.area_m2 ? `${r.area_m2} م²` : "—"}{r.rooms != null ? ` · ${r.rooms} غرف` : ""}</dd>
               {r.status === "rented" && <><dt className="text-muted-foreground">المستأجر</dt><dd className="truncate">{r.tenant_name || "—"}</dd>
                 <dt className="text-muted-foreground">الإيجار</dt><dd>{money(r.rent_amount)}{r.rent_period ? ` / ${PERIOD[r.rent_period]}` : ""}</dd></>}
               {r.school_name && <><dt className="text-muted-foreground">المدرسة</dt><dd className="truncate">{r.school_name}</dd></>}
