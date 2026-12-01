@@ -62,7 +62,7 @@ export function RuleSettings({ r, meta, set, schools, org }: { r: Any; org: stri
         <Field l={tr("au.page.72")} hint={tr("au.d_props.6")}>
           <select className={selectCls("w-full")} value={sec} onChange={(e) => changeSource(evs.find((x) => x.section === e.target.value))}>
             <option value="" disabled>{tr("au.d_props.81")}</option>
-            {parents.map((p) => <optgroup key={p} label={p}>{secs.filter((s) => (s.parent ?? "���") === p).map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}</optgroup>)}
+            {parents.map((p) => <optgroup key={p} label={p}>{secs.filter((s) => (s.parent ?? "—") === p).map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}</optgroup>)}
           </select>
         </Field>
         <Field l={tr("au.page.71")}>

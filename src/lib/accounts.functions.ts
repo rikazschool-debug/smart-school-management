@@ -87,7 +87,7 @@ async function provisionCore(ctx: Ctx, kind: Kind, ids: string[]): Promise<ProvO
           const created = kind === "student"
             ? await supabaseAdmin.auth.admin.createUser({ email: email!, password: tempPassword(), email_confirm: true, user_metadata: { full_name: r["full_name"] } })
             : await supabaseAdmin.auth.admin.createUser({ phone: phone!, phone_confirm: false, user_metadata: { full_name: r["full_name"] } });
-          if (created.error || !created.data.user) throw new Error("تعذّر إنشاء الحساب");
+          if (created.error || !created.data.user) throw new Error("تعذّر إنشاء الحس��ب");
           uid = created.data.user.id;
           createdNew = true;
         }
@@ -327,7 +327,7 @@ export const createStaffAccount = createServerFn({ method: "POST" })
     }
     if (created) { // login opens only after everything is written
       const ub = await supabaseAdmin.auth.admin.updateUserById(uid!, { ban_duration: "none" });
-      if (ub.error) throw new Error("حُفظت الصلاحيات لكن تعذّر فتح الدخول؛ أعد الحفظ لإكماله");
+      if (ub.error) throw new Error("حُف��ت الصلاحيات لكن تعذّر فتح الدخول؛ أعد الحفظ لإكماله");
     }
     return { userId: uid!, created, ...(res as object) };
   });

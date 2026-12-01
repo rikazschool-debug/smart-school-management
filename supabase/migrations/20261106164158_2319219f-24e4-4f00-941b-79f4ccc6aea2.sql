@@ -186,7 +186,7 @@ declare t support_tickets; nm text; begin
   if _user is null then raise exception 'اختر الشخص'; end if;
   nm := (select full_name from profiles where id=_user);
   if _on then
-    if not (_support_tcan(t,'followers') or (_user=auth.uid() and _support_tcan(t,'follow'))) then raise exception 'لا ��ملك صلاحية إدارة المتابعين' using errcode='42501'; end if;
+    if not (_support_tcan(t,'followers') or (_user=auth.uid() and _support_tcan(t,'follow'))) then raise exception 'لا تملك صلاحية إدارة المتابعين' using errcode='42501'; end if;
     if t.status in ('closed','cancelled') then raise exception 'التذكرة مغلقة'; end if;
     if _user=t.requester then raise exception 'مقدم الطلب يطّلع على تذكرته أصلًا'; end if;
     if _user is not distinct from t.assignee then raise exception 'المسؤول عن المعالجة ليس متابعًا'; end if;

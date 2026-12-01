@@ -105,7 +105,7 @@ begin
   if not (is_org_owner(_org) and section_enabled(_org,'hr')) then raise exception 'تفعيل امتدادات الموارد البشرية قرار المالك'; end if;
   if _ext not in ('recruit','performance','insurance','housing') then raise exception 'امتداد غير معروف'; end if;
   if _ext in ('performance','insurance','housing') and _on then raise exception 'هذا الامتداد لم يُبنَ بعد في ركاز؛ لا يمكن تفعيله'; end if;
-  if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'ا��تب سبب القرار'; end if;
+  if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اكتب سبب القرار'; end if;
   insert into hr_ext_settings(org_id,ext,enabled,reason,by_user,at) values(_org,_ext,_on,btrim(_reason),auth.uid(),now())
   on conflict (org_id,ext) do update set enabled=_on, reason=btrim(_reason), by_user=auth.uid(), at=now();
   perform _hr_log(_org,'extension',_org,_ext||case when _on then ':on' else ':off' end,null,jsonb_build_object('ext',_ext,'enabled',_on),btrim(_reason));

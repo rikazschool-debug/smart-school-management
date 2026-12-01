@@ -754,7 +754,7 @@ declare cid uuid := _id; c record; begin
   if length(coalesce(_body,'')) > 20000 then raise exception 'المحتوى طويل جدًا'; end if;
   if cid is null then
     insert into circulars(org_id, school_id, title, body, publisher_label, priority, requires_ack, ack_due, audience)
-      values (school_org(_school), _school, btrim(_title), coalesce(_body,''), coalesce(nullif(btrim(_publisher),''),'إدارة المدرسة'), coalesce(_priority,'normal'), coalesce(_requires_ack,false), _ack_due, coalesce(_aud,'{}'))
+      values (school_org(_school), _school, btrim(_title), coalesce(_body,''), coalesce(nullif(btrim(_publisher),''),'إدارة المدر��ة'), coalesce(_priority,'normal'), coalesce(_requires_ack,false), _ack_due, coalesce(_aud,'{}'))
       returning id into cid;
   else
     select * into c from circulars where id=cid for update;

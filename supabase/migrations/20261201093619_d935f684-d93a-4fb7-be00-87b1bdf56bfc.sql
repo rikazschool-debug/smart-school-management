@@ -110,7 +110,7 @@ DECLARE o uuid:=school_org(_school); nm text; c integer;
 BEGIN
  IF o IS NULL OR NOT is_org_owner(o) THEN RAISE EXCEPTION 'هذا الإجراء لمدير النظام فقط' USING errcode='42501'; END IF;
  IF NOT EXISTS(SELECT 1 FROM academic_years y JOIN schools s ON s.id=y.school_id WHERE y.id=_year AND y.school_id=_school AND y.available AND y.status<>'closed' AND s.kind='school') THEN RAISE EXCEPTION 'اختر عامًا مفتوحًا لهذه المدرسة'; END IF;
- IF _kind NOT IN ('stage','grade') THEN RAISE EXCEPTION 'بيانات الإزالة غي�� صالحة'; END IF;
+ IF _kind NOT IN ('stage','grade') THEN RAISE EXCEPTION 'بيانات الإزالة غير صالحة'; END IF;
  PERFORM pg_advisory_xact_lock(hashtextextended(_year::text,0));
  IF _kind='stage' THEN
   SELECT coalesce(x.label,s.name) INTO nm FROM school_year_stages x JOIN stages s ON s.id=x.stage_id WHERE x.school_id=_school AND x.year_id=_year AND x.stage_id=_id;
