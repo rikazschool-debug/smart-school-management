@@ -27,7 +27,7 @@ export const ar: Dict = {
   "header.myEmployment": "ملفي الوظيفي",
   "header.signOut": "تسجيل الخروج",
 
-  "notFound.title": "الصفحة غير موجودة",
+  "notFound.title": "ال��فح�� غير موجودة",
   "notFound.desc": "الصفحة التي تبحث عنها غير موجودة أو نُقلت.",
   "error.title": "تعذر تحميل الصفحة",
   "error.desc": "حدث خطأ. حاول التحديث أو العودة للرئيسية.",

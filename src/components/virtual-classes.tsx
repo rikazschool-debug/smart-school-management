@@ -113,7 +113,7 @@ function ScheduleForm({ school, courses, canManage, onDone }: { school: string; 
     } catch (e) { toast.error(arabicError(e)); } finally { setBusy(false); }
   }
   void school;
-  if (!usable.length) return <EmptyState title={tl("لا مقررات بمعلم مسند")} hint={tl("تُجدول الحصة لمقرر له معلم مسند ح��ليًا.")} />;
+  if (!usable.length) return <EmptyState title={tl("لا مقررات بمعلم مسند")} hint={tl("تُجدول الحصة لمقرر له معلم مسند حاليًا.")} />;
   return (
     <div className="space-y-3 rounded-2xl border bg-card p-4">
       <div className="grid gap-3 sm:grid-cols-2">

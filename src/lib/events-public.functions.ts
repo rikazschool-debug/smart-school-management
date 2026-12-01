@@ -157,7 +157,7 @@ export const publicFilesFn = createServerFn({ method: "POST" })
 export const flushEvtMessagesFn = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: { app: string }) => {
-    if (!UUID.test(d?.app ?? "")) throw Error("طلب غير صالح");
+    if (!UUID.test(d?.app ?? "")) throw Error("طل�� غير صالح");
     return d;
   })
   .handler(async ({ data, context }) => {

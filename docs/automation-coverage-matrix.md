@@ -64,7 +64,7 @@
 | الشؤون التعليمية | المواد الدراسية | `subjects` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | الشؤون التعليمية | المقررات | `courses` | منفّذ ومختَبَر | ds.api.courses | _api_rows_all:courses |
 | الشؤون التعليمية | إسناد المعلمين | `teacher_assignments` | منفّذ ومختَبَر | ds.api.teacher_assignments | _api_rows_all:teacher_assignments |
-| الشؤون التعليمية | الجداول الدراسية المعتمدة | `timetables` | منفّذ ومختَبَر | ds.api.timetables | _api_rows_all:timetables |
+| الشؤون التعليمية | الجداول الدراسية المع��مد�� | `timetables` | منفّذ ومختَبَر | ds.api.timetables | _api_rows_all:timetables |
 | الشؤون التعليمية | حصص الجداول المعتمدة | `timetable_slots` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | الشؤون التعليمية | قاعات الجدول المدرسي | `schedule_rooms` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | الشؤون التعليمية | حصص الانتظار | `substitutions` | منفّذ ومختَبَر | ds.api.substitutions | _api_rows_all:substitutions |
@@ -210,7 +210,7 @@
 | إنشاء طلب صيانة (`mt.request.created`) | mt_events يُشعر المسؤول |
 | تغيير حالة طلب صيانة (`mt.request.status`) | قائم |
 | اجتماع قادم (`adm.meeting.upcoming`) | adm_daily_reminders |
-| طلب شراء بانتظار الاعتماد (`pc.request.pending`) | pc_alerts_tick (ساعيًا) |
+| طلب شراء بانتظار الاعتماد (`pc.request.pending`) | pc_alerts_tick (سا��يًا) |
 | قرب موعد الاستحقاق (`fin.due.soon`) | sf_due_tick (08:30) يذكّر الأسر |
 | تسجيل مخالفة سلوكية (`beh.violation.recorded`) | edu_records يُشعر المرشد |
 | تسجيل غياب طالب (`att.student.absent`) | att_tick + إشعار الأسرة القائم |

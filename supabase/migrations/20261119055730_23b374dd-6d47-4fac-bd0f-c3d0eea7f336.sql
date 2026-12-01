@@ -44,7 +44,7 @@ begin
   if not found then insert into hr_employee_profile(employee_id,org_id) values(e.id,_org) returning * into p; end if;
   if _p ? 'iqama_profession' then
     if not sens then raise exception 'إدخال البيانات الحساسة يحتاج صلاحية مستقلة'; end if;
-    if char_length(btrim(coalesce(_p->>'iqama_profession',''))) > 300 then raise exception 'المهنة في الإقام�� طويلة'; end if;
+    if char_length(btrim(coalesce(_p->>'iqama_profession',''))) > 300 then raise exception 'المهنة في الإقامة طويلة'; end if;
     if nullif(btrim(coalesce(_p->>'iqama_profession','')),'') is not null and
        (case when _mode='fill' then coalesce(p.id_type,nullif(btrim(_p->>'id_type'),''))
              when _p ? 'id_type' then nullif(btrim(_p->>'id_type'),'') else p.id_type end) is distinct from 'resident' then
@@ -92,7 +92,7 @@ begin
       if (_p->>'manager_owner')::uuid = e.user_id then raise exception 'لا يكون الشخص مسؤولًا مباشرًا لنفسه'; end if;
       mgr := _hr_owner_emp(_org, (_p->>'manager_owner')::uuid);
     else mgr := nullif(_p->>'manager_id','')::uuid; end if;
-    if mgr is not null and mgr = e.id then raise exception 'لا يكون الشخص مسؤولًا مباشرًا لنفسه'; end if;
+    if mgr is not null and mgr = e.id then raise exception 'لا يكون الشخص مسؤول��ا مباشرًا لنفسه'; end if;
     if mgr is not null and (mgr=e.id or not exists(select 1 from hr_employees where id=mgr and org_id=_org) or (not _hr_emp_ok(mgr,'view') and not _hr_is_owner_emp(mgr))) then raise exception 'المسؤول المباشر خارج النطاق المسموح'; end if;
     if a.id is null and mgr is not null then raise exception 'لا يوجد تعيين قائم لربط المسؤول المباشر'; end if;
     if a.id is not null and a.manager_id is distinct from mgr and (_mode='set' or (a.manager_id is null and mgr is not null)) then

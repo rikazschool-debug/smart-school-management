@@ -45,7 +45,7 @@ try {
   const omRows = (await admin.from("adm_meeting_members").select("user_id, school_id").eq("meeting_id", OM)).data ?? [];
   check("1a owner creates a two-branch virtual meeting; host branch A; members tagged with their branch", !om.error && omRows.length === 4 && omRows.find((r) => r.user_id === tB.id)?.school_id === B, [om.error, omRows]);
   check("3a multi-role invitee and duplicate ids invited once", omRows.filter((r) => r.user_id === multi.id).length === 1);
-  const pm = await prA.c.rpc("adm_meeting_save", { _id: null, _school: A, _d: { ...base, title: "حضوري", mode: "in_person", location: "ق��عة 1", members: [tA.id] }, _rev: null, _client: null });
+  const pm = await prA.c.rpc("adm_meeting_save", { _id: null, _school: A, _d: { ...base, title: "حضوري", mode: "in_person", location: "قاعة 1", members: [tA.id] }, _rev: null, _client: null });
   const pv = await prA.c.rpc("adm_meeting_save", { _id: null, _school: A, _d: { ...base, title: "افتراضي المدرسة", members: [tA.id, multi.id] }, _rev: null, _client: null });
   const pnl = await prA.c.rpc("adm_meeting_save", { _id: null, _school: A, _d: { ...base, title: "بلا قاعة", mode: "in_person", members: [tA.id] }, _rev: null, _client: null });
   check("1b principal creates in-person and virtual meetings in own school; in-person needs a room", !pm.error && !pv.error && !!pnl.error, [pm.error, pv.error]);

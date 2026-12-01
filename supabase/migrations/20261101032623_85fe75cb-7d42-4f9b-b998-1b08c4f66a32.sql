@@ -536,7 +536,7 @@ declare c record; n int := 0; u uuid; begin
       and exists(select 1 from memberships m where m.user_id=t.user_id and m.school_id=c.school_id and m.is_active)
       and not exists(select 1 from conversation_members x where x.conversation_id=_conv and x.user_id=t.user_id and x.left_at is null) loop
     insert into conversation_members(conversation_id, user_id, role, source, visible_from) values (_conv, u, 'member', 'derived', case when c.history_policy='full' then '-infinity'::timestamptz else now() end);
-    perform _notify(u, c.school_id, 'group', '��ُضفت إلى مجموعة: ' || c.title, 'عضوية تلقائية من القسم', _conv_link(_conv), 'grp-add:' || _conv || ':' || u || ':' || extract(epoch from now())::bigint);
+    perform _notify(u, c.school_id, 'group', 'أُضفت إلى مجموعة: ' || c.title, 'عضوية تلقائية من القسم', _conv_link(_conv), 'grp-add:' || _conv || ':' || u || ':' || extract(epoch from now())::bigint);
     insert into comm_audit(org_id, school_id, conversation_id, action, details) values (c.org_id, c.school_id, _conv, 'derived_add', jsonb_build_object('user', u));
     n := n + 1;
   end loop;
@@ -653,7 +653,7 @@ create or replace function public.leave_group(_conv uuid) returns void language 
 declare c record; m record; begin
   select * into c from conversations where id=_conv for update;
   select * into m from conversation_members where conversation_id=_conv and user_id=auth.uid() and left_at is null;
-  if c is null or c.kind<>'group' or m is null then raise exception 'لست عضوًا في هذه المجموعة'; end if;
+  if c is null or c.kind<>'group' or m is null then raise exception 'لست ��ضوًا في هذه المجموعة'; end if;
   if m.role='owner' then raise exception 'انقل الملكية قبل المغادرة'; end if;
   if m.source='derived' then raise exception 'عضويتك مشتقة من القسم؛ يمكنك كتم المجموعة بدل مغادرتها'; end if;
   update conversation_members set left_at=now(), left_reason='غادر', updated_at=now() where id=m.id;

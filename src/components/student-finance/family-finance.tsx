@@ -66,7 +66,7 @@ export function FamilyFinance() { const tx = useT();
         {!kids.length ? <p className="text-sm text-muted-foreground">{tx("sf.093")}</p> : <>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-6">{kpis.map(([l, v], i) => i === 8 ? <button key={l} type="button" onClick={() => setPrevOpen(true)} className="rounded-xl border bg-card p-3 text-start transition-colors hover:border-primary"><div className="text-xs text-muted-foreground">{l}</div><div className="mt-1 font-bold text-primary underline-offset-4 hover:underline">{v}</div></button> : <div key={l} className="rounded-xl border bg-card p-3"><div className="text-xs text-muted-foreground">{l}</div><div className="mt-1 font-bold">{v}</div></div>)}</div>
           <PreviousSheet open={prevOpen} onOpenChange={setPrevOpen} kids={kids} />
-          <p className="text-xs text-muted-foreground">{tx("sf.m02", { p0: latest ? fmtDateTime(latest) : "—" })}</p>
+          <p className="text-xs text-muted-foreground">{tx("sf.m02", { p0: latest ? fmtDateTime(latest) : "��" })}</p>
           <ul className="space-y-2">{kids.map((f) => {
             const id = String(f.student["id"]); const os = live(f); const pr = prevSum(f, "remaining"); const placed = f.student["placed"] !== false;
             return <li key={id} className="rounded-xl border bg-card">
