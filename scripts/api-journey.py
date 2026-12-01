@@ -25,7 +25,7 @@ async def main():
         await p.get_by_role("button", name="مفتاح جديد").click(); await p.wait_for_timeout(1500)
         dlg = p.locator("[role=dialog]").last
         await dlg.get_by_placeholder("مثال: تطبيق الجوال — قراءة").fill("مفتاح المتصفح")
-        await dlg.get_by_placeholder("مثال: نظام نور، الموقع الإلكتروني").fill("نظام تجريبي")
+        await dlg.get_by_placeholder("مثال: نظام نور، الموقع ا��إل��تروني").fill("نظام تجريبي")
         row = dlg.locator("div.border-t", has_text="بيانات الطلاب").first
         await row.get_by_label("قراءة").check(); await p.wait_for_timeout(300)
         await row.get_by_role("button", name="الاسم", exact=True).click()

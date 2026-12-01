@@ -31,7 +31,7 @@ function statementHtml(o: { title: string; school: string; students: string[]; f
   <div style="margin:4px 0 14px;font-size:22px;font-weight:700;color:#1f2a44">${tx("sf.540")}</div>
   <div style="display:flex;gap:12px;margin-bottom:14px">
     ${box(multi ? tx("sf.051") : tx("sf.e02"), [[multi ? tx("sf.e04") : tx("sf.086"), o.students.join(tx("sf.011"))], [tx("sf.077"), o.school]])}
-    ${box(tx("sf.e05"), [[tx("sf.e06"), o.filters.join(" · ") || tx("sf.e07")], [tx("sf.537"), money(o.opening)]])}
+    ${box(tx("sf.e05"), [[tx("sf.e06"), o.filters.join(" �� ") || tx("sf.e07")], [tx("sf.537"), money(o.opening)]])}
   </div>
   <div style="display:flex;gap:10px;margin-bottom:14px">${card(tx("sf.537"), o.opening)}${card(tx("sf.023"), debit)}${card(tx("sf.024"), credit, G)}${card(tx("sf.538"), o.closing, o.closing > 0 ? "#b42318" : G)}</div>
   <table style="width:100%;border-collapse:collapse;border:1px solid #d9e2df">

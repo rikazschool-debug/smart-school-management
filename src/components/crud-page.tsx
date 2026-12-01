@@ -278,7 +278,7 @@ export function CrudTable({
     if (error) return void toast.error(arabicError(error));
     await Promise.all([qcTags.invalidateQueries({ queryKey: ["pp-row-tags"] }), qcTags.invalidateQueries({ queryKey: ["pp-card"] }), qcTags.invalidateQueries({ queryKey: ["pp-tag-ids"] }), qcTags.invalidateQueries({ queryKey: ["pp-tags"] })]);
   }
-  const tagsCell = (r: Row) => { const l = rowTags.data?.get(r["id"]) ?? []; return l.length ? <div className="flex flex-wrap gap-1">{l.map((t) => <TagChip key={t.id} t={t} />)}</div> : <span className="text-xs text-muted-foreground">���</span>; };
+  const tagsCell = (r: Row) => { const l = rowTags.data?.get(r["id"]) ?? []; return l.length ? <div className="flex flex-wrap gap-1">{l.map((t) => <TagChip key={t.id} t={t} />)}</div> : <span className="text-xs text-muted-foreground">—</span>; };
   const [sel, setSel] = useState<Set<string>>(new Set());
   const [selAll, setSelAll] = useState(false);
   const names = useRef(new Map<string, string>());

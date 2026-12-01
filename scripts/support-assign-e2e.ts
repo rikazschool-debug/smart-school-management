@@ -47,7 +47,7 @@ try {
 
   // live Maqsam panel (test org linked only in the DB; the project keys never sync it — MAQSAM_ORG guard)
   await admin.from("mq_link").insert({ org_id: org, enabled: true });
-  const lv = await owner.c.rpc("mq_live_ticket", { _org: org, _school: B, _title: "استفسار عن ا��تسجيل", _body: "ولي أمر يسأل عن التسجيل", _priority: "normal", _category: null, _assignee: tb.id, _call: null, _phone: "0551234567", _client_key: randomUUID() });
+  const lv = await owner.c.rpc("mq_live_ticket", { _org: org, _school: B, _title: "استفسار عن التسجيل", _body: "ولي أمر يسأل عن التسجيل", _priority: "normal", _category: null, _assignee: tb.id, _call: null, _phone: "0551234567", _client_key: randomUUID() });
   check("live-call ticket saves at once with branch B assignee and pending call link", !lv.error && (lv.data as any)?.pending === true, lv.error ?? lv.data);
   const tid = (lv.data as any)?.ticket;
   check("ticket shows «بانتظار ربط المكالمة»", (await owner.c.rpc("mq_ticket_call_state", { _ticket: tid })).data === "pending");

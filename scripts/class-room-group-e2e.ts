@@ -137,7 +137,7 @@ try {
   const fc = await G1.rpc("start_family_conversation", { _student: k1, _guardian: G, _staff_user: users.co });
   check("guardian starts a chat with the counselor", !fc.error, fc.error);
   check("guardian message reaches the counselor", !(await G1.rpc("send_message", { _conv: fc.data, _body: "استفسار", _client_id: uuid() })).error
-    && ((must(await (await as("co")).from("messages").select("body").eq("conversation_id", fc.data)) as any[])[0]?.body === "استفسا��"));
+    && ((must(await (await as("co")).from("messages").select("body").eq("conversation_id", fc.data)) as any[])[0]?.body === "استفسار"));
   // teachers can no longer start private chats with guardians or students
   check("teacher cannot start a chat with a guardian", !!(await T1c.rpc("start_family_conversation", { _student: k1, _guardian: G, _staff_user: users.t1 })).error);
   check("teacher cannot start a chat with a student", !!(await T1c.rpc("start_student_conversation", { _student: k1 })).error);

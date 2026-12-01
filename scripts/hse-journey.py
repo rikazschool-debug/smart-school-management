@@ -58,7 +58,7 @@ async def main():
         await m.screenshot(path=SH + "phone_active.png")
         # suspend with page open
         await card.get_by_role("button", name="إيقاف الوصول").click(); await h.wait_for_timeout(1200)
-        dlg = h.get_by_role("alertdialog"); await dlg.locator("textarea, input").first.fill("مراجعة بيانات"); await dlg.get_by_role("button", name="إيقاف").click(); await h.wait_for_timeout(3000)
+        dlg = h.get_by_role("alertdialog"); await dlg.locator("textarea, input").first.fill("مراج��ة بيانات"); await dlg.get_by_role("button", name="إيقاف").click(); await h.wait_for_timeout(3000)
         check("10 HR suspends with reason", "غير مفعّل" in await card.inner_text(), await card.inner_text())
         await m.wait_for_timeout(33000)
         t = await m.locator("main").inner_text()

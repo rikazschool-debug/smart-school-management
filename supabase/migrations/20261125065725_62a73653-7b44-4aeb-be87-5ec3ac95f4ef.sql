@@ -41,7 +41,7 @@ begin
      or exists(select 1 from sv_plan_details where year_id=y) or exists(select 1 from sv5_measures where year_id=y)
      or exists(select 1 from sf_prices where year_id=y) or exists(select 1 from sf_obligations where year_id=y)
      or exists(select 1 from sf_transport where year_id=y) or exists(select 1 from sf_carries where source_year_id=y)
-  then raise exception 'لا يمكن حذف عام دراسي مرتبط ببيانات أو معاملات مالية'; end if;
+  then raise exception 'لا يمكن حذف عام دراسي مرتبط ببيانات أو معام��ات مالية'; end if;
   return old;
 end $$;
 revoke all on function public._academic_year_delete_guard() from public, anon, authenticated;

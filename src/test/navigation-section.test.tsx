@@ -15,7 +15,7 @@ it("can be expanded, collapsed and reopened when navigating into it", () => {
 
 it("toggling children does not activate the parent's navigation command", () => {
   const navigate = vi.fn();
-  render(<NavigationSection label="قسم" active={true} routeKey="a" trigger={<a href="/destination" onClick={navigate}>الصفحة</a>}><a href="/child">الفرع</a></NavigationSection>);
+  render(<NavigationSection label="قسم" active={true} routeKey="a" trigger={<a href="/destination" onClick={navigate}>الصفحة</a>}><a href="/child">الف��ع</a></NavigationSection>);
   fireEvent.click(screen.getByRole("button", { name: "طي قسم" }));
   expect(navigate).not.toHaveBeenCalled();
   expect(screen.getByRole("link", { name: "الصفحة" })).toBeTruthy();
