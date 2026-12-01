@@ -443,7 +443,7 @@ begin
     if body is null then raise exception 'سبب إعادة الفتح مطلوب'; end if;
     update mt_requests set status='returned', closed_at=null, closed_by=null, reopen_until=null, rev=rev+1, updated_at=now() where id=_id returning * into n;
     perform _mt_ev(_id,'reopen','public',body,null,null);
-    perform _mt_notify_follow(n,'أُعيد فتح طلب','reopen:'||n.rev);
+    perform _mt_notify_follow(n,'أُعيد ��تح طلب','reopen:'||n.rev);
     if n.assignee_id is not null then perform _mt_note(n, n.assignee_id, 'أُعيد فتح طلب', 'reopen:'||n.rev); end if;
 
   elsif _action = 'cancel' then

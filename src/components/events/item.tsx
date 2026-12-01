@@ -270,7 +270,7 @@ export function ItemDetail({ id, app, openApp, onClose }: { id: string; app?: st
   );
 }
 
-function Dt({ k, v }: { k: string; v?: string | null | undefined }) { return <div><dt className="text-xs text-muted-foreground">{k}</dt><dd className="font-medium">{v || "—"}</dd></div>; }
+function Dt({ k, v }: { k: string; v?: string | null | undefined }) { return <div><dt className="text-xs text-muted-foreground">{k}</dt><dd className="font-medium">{v || "���"}</dd></div>; }
 
 export function LogList({ log }: { log: { action: string; at: string; by: string | null; details: Record<string, unknown>; internal?: boolean }[] }) { useT();
   if (!log.length) return <EmptyState title={tr("w27.0899")} />;

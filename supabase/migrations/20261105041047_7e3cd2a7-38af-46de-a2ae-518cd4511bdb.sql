@@ -190,7 +190,7 @@ begin
     perform _hr_log(_org,'doc_type',_id,'update',to_jsonb(t),(select to_jsonb(x) from hr_doc_types x where x.id=_id),null);
   end if;
   return t.id;
-exception when unique_violation then raise exception 'يوجد نوع بالاسم نفسه';
+exception when unique_violation then raise exception 'يوجد نوع بال��سم نفسه';
 end $$;
 
 -- requirements: active types required for this employee (all, or by kind of an active/pending contract)

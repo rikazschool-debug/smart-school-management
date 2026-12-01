@@ -96,7 +96,7 @@ begin
    "purpose":"توثيق احتياج مهني من مصدر موثّق بدليله، دون اشتراط زيارة.",
    "acceptance":"مصدر ومرجع ودليل ووصف للاحتياج؛ رأي المعلم اختياري ويُحفظ منفصلًا.",
    "note":"نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة.",
-   "refs":[{"s":"lf","use":"معيار Evidence: بناء التعلم المهني على بيانات","limits":"ممارسة دولية استرشادية."},
+   "refs":[{"s":"lf","use":"معيار Evidence: بناء التعلم المهني على بيانات","limits":"ممارسة دولية استرشا��ية."},
            {"s":"etec","use":"دعم التطوير المهني وفق نتائج التقويم والاحتياجات","limits":"النص من ملحق استطلاع؛ لم يُتحقق من الإصدار النافذ."}],
    "spec":{"approve":"principal","teacher":true,"create":["supervisor","principal","teacher"],"steps":true,"sections":[
     {"title":"المصدر","fields":[
@@ -212,7 +212,7 @@ begin
       {"key":"body","label":"المحتوى","type":"textarea","required":true},
       {"key":"practice","label":"تطبيق مقترح في الصف","type":"textarea","example":"جرّب بطاقة خروج من سؤالين في حصتين هذا الأسبوع."}]},
     {"title":"المصدر والحقوق","fields":[
-      {"key":"source_kind","label":"مصدر المحتوى","type":"select","required":true,"options":["محتوى داخلي","مقتبس من مرجع منشور"]},
+      {"key":"source_kind","label":"مصدر المحتوى","type":"select","required":true,"options":["محتوى داخلي","مقت��س من مرجع منشور"]},
       {"key":"references","label":"المراجع","type":"textarea","required":true,"when":{"field":"source_kind","eq":"مقتبس من مرجع منشور"}},
       {"key":"rights","label":"حقوق الاستخدام","type":"textarea","required":true,"when":{"field":"source_kind","eq":"مقتبس من مرجع منشور"},"help":"مثل: اقتباس قصير مع الإحالة، أو رخصة مفتوحة."}]}]}},
 

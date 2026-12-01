@@ -20,7 +20,7 @@ async def main():
         check("1 portal shows the hub card", await o.get_by_text("إدارة الإشعارات").count() >= 1)
         await o.goto(B + "/app/hub"); await o.wait_for_timeout(3000)
         await o.get_by_role("button", name="إشعار جديد").click()
-        await o.get_by_label("العنوان").fill("اجتماع أولياء الأمور"); await o.get_by_label("النص").fill("ندعوكم لاجتماع يوم الأحد")
+        await o.get_by_label("ال��نوان").fill("اجتماع أولياء الأمور"); await o.get_by_label("النص").fill("ندعوكم لاجتماع يوم الأحد")
         await o.get_by_label("فرع النخيل").check(); await o.get_by_label("أولياء الأمور").check()
         await o.get_by_role("button", name="حفظ مسودة").click(); await o.wait_for_timeout(2500)
         open("/tmp/browser/bc/agenda.pdf", "wb").write(b"%PDF-1.4\n1 0 obj<</Type/Catalog>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n")
