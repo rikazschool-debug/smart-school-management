@@ -50,7 +50,7 @@ async def main():
         async with t1.expect_file_chooser() as fc: await t1.get_by_text("إرفاق ملف").first.click()
         open("/tmp/browser/adm/addendum.pdf","wb").write(b"%PDF-1.4\n%add\n"); await (await fc.value).set_files("/tmp/browser/adm/addendum.pdf"); await toast(t1, "اكتمل رفع الملف"); await t1.wait_for_timeout(1500)
         await t1.screenshot(path=SH + "task_done_addendum.png")
-        chk("B12 post-completion file labelled addendum, status stays done", await t1.get_by_text("ملحق بعد الإنجاز").first.count() > 0 and await t1.get_by_text("منجز").count() > 0)
+        chk("B12 post-completion file labelled addendum, status stays done", await t1.get_by_text("ملحق بعد الإنجاز").first.count() > 0 and await t1.get_by_text("م��جز").count() > 0)
         await vp.reload(); await vp.wait_for_timeout(2000); await vp.screenshot(path=SH + "task_vp.png")
         chk("B13 timeline shows history", await vp.get_by_text("سجل التكليف").count() > 0)
         print(f"{sum(res)}/{len(res)}"); await br.close()

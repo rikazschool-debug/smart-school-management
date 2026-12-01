@@ -306,7 +306,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
   - لم يُختبر: «تمديد للجميع» من الواجهة.
 
 ## P12.2–P12.4 — 2026-11-01
-- القائمة المشتركة (CrudTable) أصبحت: بحث وفلاتر على الخادم (count exact + range)، ترقيم 25، إعادة الصفحة للبداية عند أي تغيير، مفتاح استعلام يحمل كل المعاملات (لا يستبدل طلب قديم نتيجة أحدث)، شرائح الفلاتر النشطة و«مسح الفلاتر»، حالتان فارغتان مختلفتان، بطاقات على الهاتف ولوحة ��لاتر سفلية بعدد الفلاتر النشطة، وتصدير Excel/PDF في موضع ثابت.
+- القائمة المشتركة (CrudTable) أصبحت: بحث وفلاتر على الخادم (count exact + range)، ترقيم 25، إعادة الصفحة للبداية عند أي تغيير، مفتاح استعلام يحمل كل المعاملات (لا يستبدل طلب قديم نتيجة أحدث)، شرائح الفلاتر النشطة و«مسح الفلاتر»، حالتان فارغتان مختلفتان، بطاقات على الهاتف ولوحة فلاتر سفلية بعدد الفلاتر النشطة، وتصدير Excel/PDF في موضع ثابت.
   طُبق تلقائيًا على: الطلاب (حالة/جنس/شعبة)، المعلمون (قسم/حالة)، أولياء الأمور، الإعداد الأكاديمي، المقررات.
   لم يُعمم بعد: الجدول، البدلاء، المستخدمون والدعوات، الفصول الرقمية، التعاميم (شاشات مخصصة خارج CrudTable).
 - الاستيراد: قالبا XLSX (بيانات + تعليمات)، رفع، تحقق (مطلوب، صي��ة ��لتاريخ، الجنس، البريد، تكرار داخل الملف ومع الموجود، الشعبة في السنة الحالية، القسم)، معاينة، استيراد صف بصف عبر العميل المقيد بـRLS، تسكين يخضع للسعة، تقرير نتائج XLSX. ملف المعلم لا ينشئ دورًا أو دعوة.
@@ -454,7 +454,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - create_organization refuses school-provisioned/phone-only logins; they see «حسابك بانتظار استكمال الربط».
 
 ### Support tickets — phase 1 (Nov 3)
-- Built: «الدعم والمساعدة» page (tabs تذاكري / المسندة إليّ / إدارة ال��ذاكر / الإعدادات), support_* tables + RPCs, attachments (source_type support), default categories per org.
+- Built: «الدعم والمساعدة» page (tabs تذاكري / المسندة إليّ / إدارة التذاكر / الإعدادات), support_* tables + RPCs, attachments (source_type support), default categories per org.
 - Tested: scripts/support-e2e.ts 17/17 (scopes, direct-access refusal, notifications without description, concurrency, idempotent create/reply, correction history, workflow, no delete, guardian child, platform scope, files, org isolation). Browser: demo teacher creates → demo principal claims+replies → teacher sees reply; phone width no horizontal scroll.
 - Not tested yet: export files opened, file upload in browser, platform admin view in browser.
 
@@ -1087,7 +1087,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## 2026-11-15 — Report builder: more report types (prompt-390)
 - Report types are grouped by section (الطلاب، الحضور والغياب، المعلمون والجدول، الشؤون التعليمية، التواصل، إدارة المدرسة، الموارد والخدمات).
-- New: إشغال الشعب، المفوّضون بالاستلام، طلبات أولياء الأمور، طلبات القبول (ad_list)، تصحيح الحضور، الاستئذان والاستلام، حركة البوابة، غياب المعلمين، حصص الانتظار، إسناد المواد، الزيارات الصفية (cv_list)، تسليمات الواجبات، منشورات الفصول، التعاميم، التكليفات والطلبات الإدارية (adm_*_list)، صيانة المدارس/الباصات (mt_list)، المشتريات والعهد (pc_request_list)، تذاكر الدعم (support_list).
+- New: إشغال الشعب، المفوّضون بالاستلام، طلبات أولياء الأمور، طلبات القبول (ad_list)، تصحيح الحضور، الاستئذان والاستلام، حركة البوابة، غياب المعلمين، حصص الانتظار، إسناد المواد، الزيارات الصفية (cv_list)، تسليمات الواجبات، منشورات الفصول، التعاميم، التكليفات والطلبات ��لإدارية (adm_*_list)، صيانة المدارس/الباصات (mt_list)، المشتريات والعهد (pc_request_list)، تذاكر الدعم (support_list).
 - Protected sections are read only through their own list RPCs, so each person sees only what that section already allows; a refusal shows «لا تملك صلاحية عرض بيانات هذا القسم». No new SQL.
 - Evidence: typecheck clean; report-builder tests 3/3; all direct selects validated against the test DB. Not covered yet: health, HR.
 
@@ -1426,7 +1426,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## 2026-11-27 — تحسين قائمة مركز الأتمتة (واجهة فقط)
 - قائمة من مستويين: أربع مجموعات واضحة بأيقونات ووصف وعدد الأقسام، ثم أقسام المجموعة المختارة فقط؛ إبراز القسم الحالي وتباين وتركيز لوحة مفاتيح واضحان.
-- لا تغيير للروابط أو `tabAllowed` أو البيانات أو قاعدة البيانات. بناء المعاينة ناجح، ورحلة Playwright بحساب اختبار معزول نجحت على سطح المكتب والجوال (390px): التنقل بين الإدا��ة والأدلة والتشغيل والضبط، الحالات النشطة، عدم وجود تمرير أفقي أو أخطاء تشغيل؛ حُذفت بيانات الاختبار بعدها.
+- لا تغيير للروابط أو `tabAllowed` أو البيانات أو قاعدة البيانات. بناء المعاينة ناجح، ورحلة Playwright بحساب اختبار معزول نجحت على سطح المكتب والجوال (390px): التنقل بين الإدارة والأدلة والتشغيل والضبط، الحالات النشطة، عدم وجود تمرير أفقي أو أخطاء تشغيل؛ حُذفت بيانات الاختبار بعدها.
 
 ## 2026-11-27 — استلام مركز الأتمتة: القوالب الجاهزة (7) وسند (8) وعزل الأدلة (اختبار فقط)
 - مطابقة: 746 ترحيلًا في الكود = 746 مطبّقًا على الاختبار. آخر commit قبل العمل `995608dc`.

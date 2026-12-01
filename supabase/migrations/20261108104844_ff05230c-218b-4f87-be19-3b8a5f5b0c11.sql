@@ -85,7 +85,7 @@ create or replace function public._evt_core(_kind text) returns jsonb language s
       jsonb_build_object('id','consent','label','موافقة ولي الأمر','why','يعتمد عليها جمع الموافقات وبيانات الطوارئ'),
       jsonb_build_object('id','conditions','label','التعليمات والشروط','why','تظهر لأولياء الأمور'))
     when 'general' then jsonb_build_array(
-      jsonb_build_object('id','target','label','الجمهور','why','يحدد ��ن يُشعَر'),
+      jsonb_build_object('id','target','label','الجمهور','why','يحدد من يُشعَر'),
       jsonb_build_object('id','conditions','label','التعليمات والشروط','why','تظهر للمستهدفين'))
     else '[]'::jsonb end $$;
 

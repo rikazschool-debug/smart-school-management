@@ -576,7 +576,7 @@ begin
     jsonb_build_object('key','drafts','label','لا مسودات مصروفات غير مقدّمة','ok', drafts = 0, 'value', drafts),
     jsonb_build_object('key','refunds','label','لا استردادات بانتظار التأكيد','ok', refunds = 0, 'value', refunds),
     jsonb_build_object('key','requests','label','لا طلبات تعزيز أو معالجة أو شراء مفتوحة','ok', reqs = 0, 'value', reqs),
-    jsonb_build_object('key','balance','label','المتبقي صفر (أُعيد أو رُحّل أو عولج الفرق ب��يد معتمد)','ok', b.book = 0, 'value', b.book));
+    jsonb_build_object('key','balance','label','المتبقي صفر (أُعيد أو رُحّل أو عولج الفرق بقيد معتمد)','ok', b.book = 0, 'value', b.book));
   return jsonb_build_object('items', items, 'ok', not exists(select 1 from jsonb_array_elements(items) x where not (x->>'ok')::boolean),
     'settle_request', settle.id, 'settle_status', settle.status, 'bal', (select to_jsonb(x) from _pc_bal(_id) x),
     'expenses', (select jsonb_build_object('approved', count(*) filter (where status='approved'), 'rejected', count(*) filter (where status='rejected'),

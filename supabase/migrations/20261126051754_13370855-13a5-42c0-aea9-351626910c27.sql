@@ -14,7 +14,7 @@ insert into public.au_sections(key,label,parent,area,status,reason) values
 update public.au_sections set status='wired', reason=null where key='admin_tasks';
 update public.au_sections set status='excluded', reason=r from (values
  ('permissions_info','منح الصلاحيات ممنوع على الأتمتة'),('members_info','الدعوات والعضويات للمالك فقط عبر RPCs مدققة'),('branches_info','قرار بشري'),
- ('people_identity','هويات الدخول حساسة؛ لا أتمتة'),('accounting_info','المحاسبة العامة ��ي وافق؛ لا تعديل أرصدة'),('hr_payroll','الرواتب تمر بمراحل اعتماد بشرية'),
+ ('people_identity','هويات الدخول حساسة؛ لا أتمتة'),('accounting_info','المحاسبة العامة في وافق؛ لا تعديل أرصدة'),('hr_payroll','الرواتب تمر بمراحل اعتماد بشرية'),
  ('hr_money','قرارات مالية للموظفين؛ لا أتمتة'),('academic_years','إعداد أكاديمي ثابت'),('academic_terms','إعداد أكاديمي ثابت'),('academic_stages','إعداد أكاديمي ثابت'),
  ('academic_grades','إعداد أكاديمي ثابت'),('academic_sections','إعداد أكاديمي ثابت'),('academic_departments','إعداد أكاديمي ثابت'),('academic_subjects','إعداد أكاديمي ثابت'),
  ('academic_scopes','نطاقات صلاحيات؛ لا أتمتة'),('schedule_day','إعداد ثابت'),('schedule_rooms','إعداد ثابت'),('schedule_requirements','إعداد ثابت'),('schedule_loads','إعداد ثابت'),
@@ -50,7 +50,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('fin.transport.subscribed','اشتراك طالب في النقل',array['accountant'],'student_finance','school','sf_transport','trigger','فوري','normal','transport_id',null,'registered',null),
  ('pc.request.pending','طلب شراء بانتظار الاعتماد',array['principal'],'procurement','school','pc_requests','scan','كل 15 دقيقة','sensitive','request_id+day','pc_alerts_tick (ساعيًا)','blocked','مغطى بوظيفة قائمة'),
  ('ad.application.created','إنشاء طلب تسجيل',array['handler'],'admissions','school','ad_applications','trigger','فوري','sensitive','application_id','_ad_notify قائم','registered',null),
- ('ad.application.status','تغيير حالة طلب التسجيل',array['handler'],'admissions','school','ad_events','trigger','فوري','sensitive','application_id+status','_ad_notify','registered',null),
+ ('ad.application.status','تغيير حالة طل�� التسجيل',array['handler'],'admissions','school','ad_events','trigger','فوري','sensitive','application_id+status','_ad_notify','registered',null),
  ('ad.application.stale','تأخر استكمال طلب التسجيل',array['handler','principal'],'admissions','school','ad_applications','existing_job','يومي','sensitive','application_id+day','ad_alerts_tick','blocked','مغطى بوظيفة قائمة'),
  ('people.student.created','تسجيل طالب جديد',array['principal'],'people_family','school','students','trigger','فوري','sensitive','student_id',null,'registered',null),
  ('people.student.placed','تسكين الطالب',array['principal'],'people_family','school','enrollments','trigger','فوري','sensitive','enrollment_id',null,'registered',null),

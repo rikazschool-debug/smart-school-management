@@ -216,7 +216,7 @@ select 'api:'||(c->>'key'), c->>'key', coalesce(c->>'menu','—'), c->>'sub', co
   when c->>'key' = 'org_summary' then 'المؤشرات تُحسب بخطوة الاستعلام والتجميع'
   when c->>'key' in ('guardians','enrollments','hr_assignments','staff') then 'علاقة داخل المصادر المرتبطة (ولي الأمر، الشعبة، التكليف الوظيفي، الموظفون)'
   when c->>'key' in ('inbox_requests') then 'قرارات اعتماد بشرية لطلبات واردة؛ لا تُؤتمت'
-  when c->>'key' in ('authorized_pickups') then 'بيانات المفوضين بالاستلام حساسة أمنيً��'
+  when c->>'key' in ('authorized_pickups') then 'بيانات المفوضين بالاستلام حساسة أمنيًا'
   when c->>'key' in ('classrooms') then 'محتوى الفصول الرقمية خاص بالمشاركين'
   when c->>'key' in ('health_stats','guardian_visit_stats','class_visit_stats','guardian_rating_stats','reports') then 'مصدر مجمّع؛ يحتاج خدمة تجميع بحد أدنى للعدد قبل استخدامه في الأتمتة'
   when c->>'key' in ('schools','academic_years','terms','stages','grades','sections','departments','subjects','leave_types','maint_categories','hr_holidays','fee_prices','school_buildings','school_rooms','schedule_rooms','timetable_slots','admin_forms','duty_posts') then 'قائمة اختيار (مرجع) تُستخدم داخل الشروط'

@@ -32,7 +32,7 @@ const MSG: Record<string, string> = { get queued() { return t("w28.900"); }, get
 export function autoSummary(r: AutoResult): string {
   const parts: string[] = [];
   if (r.student) parts.push(t("w28.904", { p0: r.student.state === "error" ? r.student.msg ?? tt("w28.1042") : ACCOUNT_STATE[r.student.state] ?? r.student.state }));
-  for (const g of r.guardians) parts.push(t("w28.905", { name: g.name, p1: g.state === "error" ? g.msg ?? tt("w28.1042") : ACCOUNT_STATE[g.state] ?? g.state, p2: MSG[g.message] ? ` — ${MSG[g.message]}` : "" }));
+  for (const g of r.guardians) parts.push(t("w28.905", { name: g.name, p1: g.state === "error" ? g.msg ?? tt("w28.1042") : ACCOUNT_STATE[g.state] ?? g.state, p2: MSG[g.message] ? ` ��� ${MSG[g.message]}` : "" }));
   return parts.join("\n");
 }
 

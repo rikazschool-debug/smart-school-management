@@ -300,7 +300,7 @@ declare st students; g guardians; v gv_visits; src text := _p->>'source'; d date
         case when src='school' then 'guardian' else 'school' end, auth.uid()) returning * into v;
   exception when unique_violation then raise exception 'هذا الموعد محجوز، اختر موعدًا آخر' using errcode='23505'; end;
   perform _gv_log(v.id, 'create', jsonb_build_object('source',src,'slot_date',d,'slot_time',to_char(t,'HH24:MI'),'host_id',host));
-  perform _gv_tell(v, src='guardian', case when src='school' then 'ا��تدعاء لزيارة المدرسة' else 'طلب زيارة جديد من ولي أمر' end);
+  perform _gv_tell(v, src='guardian', case when src='school' then 'استدعاء لزيارة المدرسة' else 'طلب زيارة جديد من ولي أمر' end);
   return v.id;
 end $$;
 
@@ -326,7 +326,7 @@ declare v gv_visits; side text; mgr boolean; rec boolean; d date; t time; why te
     update gv_visits set status='confirmed', awaiting=null, conf_date=slot_date, conf_time=slot_time, host_id=host, proposed_by=null, rev=rev+1, updated_at=now() where id=v.id returning * into v;
     title := 'تأكد موعد الزيارة';
   elsif _action = 'propose' then
-    if side is null or v.status not in ('pending','proposed','confirmed') then raise exception 'لا يمكن تعديل موعد هذه الزيارة'; end if;
+    if side is null or v.status not in ('pending','proposed','confirmed') then raise exception 'لا يمكن تعديل موعد هذه ��لز��ارة'; end if;
     if v.status in ('pending','proposed') and v.awaiting is distinct from side then raise exception 'بانتظار رد الطرف الآخر على الموعد الحالي'; end if;
     d := nullif(_p->>'slot_date','')::date; t := nullif(_p->>'slot_time','')::time;
     if d = v.slot_date and t = v.slot_time then raise exception 'اختر موعدًا مختلفًا'; end if;

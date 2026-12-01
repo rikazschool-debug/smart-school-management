@@ -16,7 +16,7 @@ export const SUBJECT_PRESETS: Readonly<Record<string, Readonly<Record<string, re
 export function subjectPresets(stage: string, grade: string): readonly string[] {
   return SUBJECT_PRESETS[stage]?.[grade] ?? [];
 }
-const ORDINALS: Record<string, string> = { "اول": "أول", "ثاني": "ثاني", "ثالث": "ثالث", "رابع": "رابع", "خامس": "خامس", "سادس": "سادس" };
+const ORDINALS: Record<string, string> = { "اول": "أول", "ثاني": "ثان��", "ثالث": "ثالث", "رابع": "رابع", "خامس": "خامس", "سادس": "سادس" };
 const plain = (s: string) => s.trim().replace(/[أإآ]/g, "ا").replace(/\s+/g, " ");
 
 /** Maps a school's own stage/grade names (e.g. «المرحلة الابتدائية» / «اول ابتدائي») to the preset keys. */

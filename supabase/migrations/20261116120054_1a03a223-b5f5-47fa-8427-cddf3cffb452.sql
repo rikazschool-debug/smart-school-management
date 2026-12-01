@@ -153,7 +153,7 @@ CREATE OR REPLACE FUNCTION private.edu_guidance_me(_school uuid) RETURNS jsonb L
 CREATE OR REPLACE FUNCTION private.edu_guidance_board(_school uuid) RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path TO 'public' AS $$
 DECLARE t date:=school_today();
 BEGIN
- IF NOT private._edu_counselor(_school) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
+ IF NOT private._edu_counselor(_school) THEN RAISE EXCEPTION 'غير مصر��' USING ERRCODE='42501'; END IF;
  RETURN (WITH rs AS (SELECT * FROM edu_records r WHERE r.school_id=_school AND r.kind IN ('case','referral') AND _edu_read(r))
  SELECT jsonb_build_object(
   'new_referrals',(SELECT count(*) FROM rs WHERE kind='referral' AND status='sent'),

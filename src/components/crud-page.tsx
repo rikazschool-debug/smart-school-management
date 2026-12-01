@@ -627,7 +627,7 @@ function MultiPick({ label, options, value, onChange, empty }: { label: string; 
               <bdi className="min-w-0 break-words">{o.label}</bdi>
             </label>
           ))}
-          {!options.length && <p className="text-sm text-muted-foreground">{empty ?? tl("لا ت��جد خيارات")}</p>}
+          {!options.length && <p className="text-sm text-muted-foreground">{empty ?? tl("لا توجد خيارات")}</p>}
         </div>
       </PopoverContent>
     </Popover>
