@@ -26,7 +26,7 @@
 | admin_workspace | نماذج الطلبات (`admin_forms`) | school | مستثنى | — | إعداد نماذج؛ الحدث في الطلبات الإدارية |
 | admin_workspace | الطلبات الإدارية (`admin_requests`) | school | مرتبط | `adm.request.submitted` `adm.request.stale` |  |
 | admin_workspace | التكليفات الإدارية (`admin_tasks`) | school | مرتبط | `adm.task.due_soon` `adm.task.created` `adm.task.overdue` |  |
-| admin_workspace | جداول المناوبة (`duty_rosters`) | school | بانتظار الربط | `adm.duty.changed` | أحداثه ��سجلة أو مرشحة؛ الربط في المرحلة الرابعة |
+| admin_workspace | جداول المناوبة (`duty_rosters`) | school | بانتظار الربط | `adm.duty.changed` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | admin_workspace | إعداد المناوبات (`duty_setup`) | school | مستثنى | — | إعداد؛ الحدث في جداول المناوبة |
 | admissions | طلبات القبول (`admissions`) | school | بانتظار الربط | `ad.application.stale` `ad.application.created` `ad.application.status` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | base_tools | المحادثات الخاصة (`bt_chat_direct`) | school | مستثنى | `comm.conversation.new` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |

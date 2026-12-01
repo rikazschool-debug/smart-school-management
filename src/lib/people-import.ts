@@ -97,7 +97,7 @@ export const studentLoginEmail = (nid: string) => `${nid.replace(/\D/g, "")}@${S
 export const isNationalId = (s: string) => /^[12]\d{9}$/.test(s);
 
 export function strongEnough(p: string): string | null {
-  if (p.length < 8) return "كلمة الم��ور 8 أحرف على الأقل";
+  if (p.length < 8) return "كلمة المرور 8 أحرف على الأقل";
   if (!/[A-Za-z\u0600-\u06FF]/.test(p) || !/\d/.test(p)) return "استخدم حروفًا وأرقامًا معًا";
   return null;
 }

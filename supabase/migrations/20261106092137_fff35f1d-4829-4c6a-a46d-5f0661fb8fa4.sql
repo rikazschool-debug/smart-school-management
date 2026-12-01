@@ -156,7 +156,7 @@ begin
       perform _notify(u, sch, 'hr', 'طلب استئذان بانتظار اعتماد الموارد البشرية', e.full_name || ' — ' || _hr_pm_label(r.kind), '/app/hr/leave?tab=perms', _key);
     end loop;
   elsif e.user_id is not null then
-    perform _notify(e.user_id, sch, 'hr', case r.status when 'approved' then 'اعتُمد طلب الاستئذان' else 'رُفض طلب الاستئذان' end, _hr_pm_label(r.kind) || ' ' || r.date_from, '/app/my-employment?tab=leave', _key);
+    perform _notify(e.user_id, sch, 'hr', case r.status when 'approved' then 'اعتُمد طلب الاستئذان' else 'رُ��ض طلب الاستئذان' end, _hr_pm_label(r.kind) || ' ' || r.date_from, '/app/my-employment?tab=leave', _key);
   end if;
 end $$;
 
@@ -330,7 +330,7 @@ end $$;
 
 create or replace function public.hr_open_preview(_org uuid, _kind text, _rows jsonb) returns jsonb language plpgsql stable security definer set search_path=public as $$
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الد��ول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if _kind not in ('leave','advance') then raise exception 'نوع غير معروف'; end if;
   if not _hr_open_gate(_org,_kind, case _kind when 'leave' then 'balances' else 'draft' end) then raise exception 'غير مصرح'; end if;
   return _hr_open_check(_org,_kind,_rows,'prepare');

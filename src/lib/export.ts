@@ -17,7 +17,7 @@ type Cell = string | number | null | undefined;
 const stamp = () => new Date().toLocaleString("ar-SA-u-ca-gregory-nu-latn", { timeZone: "Asia/Riyadh" });
 const fileName = (t: string, ext: string) => `${t.replace(/[\\/:*?"<>|]/g, "-")}-${new Date().toISOString().slice(0, 10)}.${ext}`;
 const metaLines = (m: ExportMeta, n: number) => [
-  `${tl("الجهة")}: ${m.school ?? "—"}`, `${tl("تاريخ التصدير")}: ${stamp()}`, ...(m.details ?? [`${tl("الفلاتر")}: ${m.filters.join("، ") || tl("بدون")}`]),
+  `${tl("الجهة")}: ${m.school ?? "—"}`, `${tl("تاريخ التصدير")}: ${stamp()}`, ...(m.details ?? [`${tl("ال��لا��ر")}: ${m.filters.join("، ") || tl("بدون")}`]),
   ...(m.note ? [m.note] : []), ...(m.count === false ? [] : [`${tl("عدد السجلات")}: ${n}`]),
 ];
 

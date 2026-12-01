@@ -10,7 +10,7 @@ export const PLAN_KIND = lz(() => ({ annual: tr("ws19.work_model.1"), term: tr("
 export const EXECUTION: Record<string, string> = lz(() => ({ not_started: tr("ws19.work_model.4"), ongoing: tr("ws19.work_model.5"), completed: tr("ws19.work_model.6"), blocked: tr("ws19.work_model.7") }));
 export const VISIT_STATE = lz(() => ({ scheduled: tr("ws19.work_model.8"), executed: tr("ws19.work_model.9"), cancelled: tr("ws19.work_model.10") }));
 export const REC_STATE: Record<string, string> = lz(() => ({ ...EXECUTION, submitted: tr("ws19.work_model.11") }));
-// Impact is only what the session evidence shows; «لم يقس» is never read as no improvement or as improvement.
+// Impact is only what the session evidence shows; «��م يقس» is never read as no improvement or as improvement.
 const NOT_MEASURED = () => tr("ws19.work_model.12");
 export const IMPACT: Record<string, string> = lz(() => ({ not_measured: NOT_MEASURED(), not_met: tr("ws19.work_model.13"), partial: tr("ws19.work_model.14"), met: tr("ws19.work_model.15") }));
 export function impactLine(impact: string, evidence: string | null | undefined): string { return impact === "not_measured" ? NOT_MEASURED() : tr("ws19.work_model.16", { p: String(IMPACT[impact] ?? impact), p2: String(evidence?.trim() || "—") }); }

@@ -55,7 +55,7 @@ try {
   const IB = (await mn.c.rpc("hr_pay_item_save", { _org: org, _id: null, _name: "مكافأة تميز", _kind: "earning", _active: true })).data;
   const ID = (await mn.c.rpc("hr_pay_item_save", { _org: org, _id: null, _name: "جزاء تأخير", _kind: "deduction", _active: true })).data;
   check("pay items saved", !!IB && !!ID);
-  const dSelf = await mn.c.rpc("hr_decision_save", { _org: org, _p: { employee_id: E, item_id: IB, amount: 0, mode: "once", from_month: M0, reason: "تميز" } }); check("decision amount must be > 0", has(dSelf, "أك��ر من صفر"), dSelf.error);
+  const dSelf = await mn.c.rpc("hr_decision_save", { _org: org, _p: { employee_id: E, item_id: IB, amount: 0, mode: "once", from_month: M0, reason: "تميز" } }); check("decision amount must be > 0", has(dSelf, "أكبر من صفر"), dSelf.error);
   const D1 = (await mn.c.rpc("hr_decision_save", { _org: org, _p: { employee_id: E, item_id: IB, amount: 500, mode: "once", from_month: M0, reason: "تميز في الأداء" } })).data;
   const D2 = (await mn.c.rpc("hr_decision_save", { _org: org, _p: { employee_id: E, item_id: ID, amount: 100, mode: "monthly", from_month: M0, reason: "تأخر متكرر" } })).data;
   const d1 = (await mn.c.rpc("hr_decision_list", { _org: org, _f: {} })).data as any[];

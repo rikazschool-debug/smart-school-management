@@ -20,7 +20,7 @@ async def main():
         await b.get_by_role("button", name="حفظ التعديلات").click(); await b.get_by_text("عدّل شخص آخر").first.wait_for(timeout=20000)
         check("second device gets a clear conflict message and nothing is overwritten", await b.locator("#tp-title").input_value() == "تعديل الجهاز الثاني", await toasts(b)); await b.screenshot(path=SH + "conflict.png")
         await cb.set_offline(True); await b.get_by_role("status").filter(has_text="لا يوجد اتصال").wait_for(timeout=10000); check("offline notice appears", True)
-        await b.locator("#tp-opp").fill("نص كُتب دون اتصال"); await b.get_by_role("button", name="حفظ التعديلات").click(); await b.get_by_text("تعذّر الاتصال بالإنترنت").first.wait_for(timeout=20000)
+        await b.locator("#tp-opp").fill("نص كُتب دون اتصال"); await b.get_by_role("button", name="حفظ التعديلات").click(); await b.get_by_text("تعذّر الاتصال با��إن��رنت").first.wait_for(timeout=20000)
         check("offline save gives a clear message and keeps the typed text", await b.locator("#tp-opp").input_value() == "نص كُتب دون اتصال"); await b.screenshot(path=SH + "offline.png")
         await cb.set_offline(False); await b.get_by_role("status").filter(has_text="لا يوجد اتصال").wait_for(state="detached", timeout=10000); check("notice disappears when back online", True)
         check("no page errors", not a.errs and not b.errs, a.errs + b.errs)

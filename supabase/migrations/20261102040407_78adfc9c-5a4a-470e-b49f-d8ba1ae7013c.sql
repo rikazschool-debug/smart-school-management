@@ -66,7 +66,7 @@ declare r pickup_requests;
 begin
   select * into r from pickup_requests where id=_id for update;
   if r.id is null or r.requested_by <> auth.uid() then raise exception 'غير مصرح'; end if;
-  if r.status not in ('submitted','under_review','approved') then raise exception 'لا يمكن تعديل المستلم بعد بدء التنفيذ أو إغلاق الطلب'; end if;
+  if r.status not in ('submitted','under_review','approved') then raise exception 'لا يمكن تعديل المستلم بعد بدء التنفيذ أو إغلاق الط��ب'; end if;
   perform public._pickup_delegate_set(_id, _mode, _person, _delegate);
   if r.kind='permission' and r.status='approved' then
     update pickup_requests set status='under_review', decided_by=null, decided_at=null, updated_at=now() where id=_id;

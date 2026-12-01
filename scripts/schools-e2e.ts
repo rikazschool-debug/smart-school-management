@@ -32,7 +32,7 @@ try {
   check("1 owner adds a school", !add.error && !!B, add.error);
   const dup = await owner.c.rpc("org_school_save", { _org: org, _id: null, _name: "فرع ب", _code: null, _city: null, _stage_type: null });
   check("2 duplicate school name in same org refused", !!dup.error);
-  const ed = await owner.c.rpc("org_school_save", { _org: org, _id: B, _name: "فرع ب المطوّر", _code: "B2", _city: "جدة", _stage_type: "متوسط" });
+  const ed = await owner.c.rpc("org_school_save", { _org: org, _id: B, _name: "فرع ب المطوّر", _code: "B2", _city: "��دة", _stage_type: "متوسط" });
   const row = (await admin.from("schools").select("name, city").eq("id", B).single()).data;
   check("3 owner edits school data", !ed.error && row?.name === "فرع ب المطوّر" && row?.city === "جدة", ed.error ?? row);
 

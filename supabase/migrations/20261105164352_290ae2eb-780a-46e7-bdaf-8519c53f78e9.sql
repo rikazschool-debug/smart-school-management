@@ -105,7 +105,7 @@ end $$;
 create or replace function public._hr_hs_place(_unit uuid, _emp uuid, _start date) returns uuid language plpgsql security definer set search_path=public as $$
 declare u hr_hs_units; pr hr_hs_properties; e hr_employees; occ int; last date; nid uuid;
 begin
-  select * into u from hr_hs_units where id=_unit for update; if not found then raise exception 'الوحدة غير موجودة'; end if;
+  select * into u from hr_hs_units where id=_unit for update; if not found then raise exception 'الوحدة غير مو��ودة'; end if;
   select * into pr from hr_hs_properties where id=u.property_id;
   if not _hr_hs_ok(pr.school_id,'manage') then raise exception 'غير مصرح'; end if;
   if not u.active or not pr.active then raise exception 'الوحدة أو العقار غير نشط'; end if;
@@ -292,7 +292,7 @@ begin
       if length(btrim(coalesce(cl->>'name',''))) > 0 then insert into hr_in_classes(org_id,policy_id,name,coverage,annual_limit) values(_org,nid,btrim(cl->>'name'),nullif(btrim(coalesce(cl->>'coverage','')),''),nullif(cl->>'annual_limit','')::numeric); end if;
     end loop;
   else
-    if exists(select 1 from hr_in_members m where m.policy_id=_id and (m.start_date < s or coalesce(m.end_date,e) > e)) then raise exception 'توجد تغطيات خارج التواريخ الجديدة'; end if;
+    if exists(select 1 from hr_in_members m where m.policy_id=_id and (m.start_date < s or coalesce(m.end_date,e) > e)) then raise exception 'توجد ت��طيات خارج التواريخ الجديدة'; end if;
     update hr_in_policies set company_id=c, policy_no=btrim(_p->>'policy_no'), start_date=s, end_date=e, alert_days=coalesce(nullif(_p->>'alert_days','')::int,alert_days), notes=nullif(btrim(coalesce(_p->>'notes','')),'') where id=_id and org_id=_org returning id into nid;
     if nid is null then raise exception 'غير موجود'; end if;
   end if;

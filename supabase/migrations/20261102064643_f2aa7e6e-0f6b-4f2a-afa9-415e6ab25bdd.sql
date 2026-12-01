@@ -201,7 +201,7 @@ begin
   if not public._gb_admin(p.school_id) then raise exception 'الاعتماد لمدير المدرسة أو الوكيل فقط'; end if;
   if p.status <> 'draft' then raise exception 'الخطة ليست مسودة'; end if;
   select count(*), coalesce(sum(weight),0) into n, sw from grade_plan_items where plan_id=_id;
-  if n = 0 then raise exception 'أضف بندًا واحدًا على الأقل'; end if;
+  if n = 0 then raise exception 'أضف ��ندًا واحدًا على الأقل'; end if;
   if sw <> p.total then raise exception 'مجموع الأوزان (%) لا يساوي مجموع الخطة (%)؛ لا يمكن اعتماد خطة غير متسقة', sw, p.total; end if;
   update grade_plans set status='approved', approved_by=auth.uid(), approved_at=now(), updated_at=now() where id=_id;
 end $$;
@@ -365,7 +365,7 @@ create or replace function public.gb_review(_gb uuid, _accept boolean, _reason t
 declare g gradebooks;
 begin
   select * into g from gradebooks where id=_gb;
-  if not (public._gb_dept(g.course_id) or (not public._gb_has_dept(g.course_id) and public._gb_admin(g.school_id))) then raise exception 'المراجعة لرئيس قسم المادة فقط'; end if;
+  if not (public._gb_dept(g.course_id) or (not public._gb_has_dept(g.course_id) and public._gb_admin(g.school_id))) then raise exception 'المراجعة لرئيس قسم المادة ��قط'; end if;
   if g.status <> 'submitted' then raise exception 'السجل ليس بانتظار المراجعة'; end if;
   if not _accept and coalesce(trim(_reason),'')='' then raise exception 'سبب الإعادة مطلوب'; end if;
   update gradebooks set status=case when _accept then 'reviewed' else 'returned' end, return_reason=case when _accept then null else trim(_reason) end,

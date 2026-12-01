@@ -16,7 +16,7 @@ const rpc = async (f: string, a: Record<string, unknown>) => { const r = await s
 const ST: Record<string, string> = { get done() { return tr("ws24.whatsapptran.1366"); }, get failed() { return tr("ws24.whatsappacti.1243"); }, get unknown() { return tr("ws24.whatsapptran.1367"); }, get pending() { return tr("ws24.whatsappacti.1241"); } };
 const when = (s: string) => new Date(s).toLocaleString(loc("ar-SA"), { timeZone: "Asia/Riyadh", dateStyle: "short", timeStyle: "short" });
 
-/** «تحويل المحادثة»: options and scope come from wa_transfer_options; success is declared only after WATI re-reads the new assignment. */
+/** «تحويل المحادثة��: options and scope come from wa_transfer_options; success is declared only after WATI re-reads the new assignment. */
 export function TransferBox({ conv }: { conv: string }) {
   const qc = useQueryClient();
   const opts = useQuery({ queryKey: ["wa-card", conv, "transfer"], queryFn: () => rpc("wa_transfer_options", { _conv: conv }) });

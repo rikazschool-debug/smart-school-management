@@ -45,7 +45,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
       jsonb_build_object('key','maint_school','label','صيانة المدارس','parent','operations','actions',jsonb_build_array('request','execute','follow','view'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('request','تقديم طلبات صيانة للفرع','execute','تنفيذ طلبات الصيانة المسندة','follow','متابعة الإسناد واعتماد الإنجاز','view','عرض طلبات الفرع')),
       jsonb_build_object('key','maint_bus','label','صيانة الباصات','parent','operations','actions',jsonb_build_array('request','execute','follow','view','fleet'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('request','تقديم طلبات صيانة الباصات','execute','تنفيذ ص��انة الباصات المسندة','follow','متابعة الإسناد واعتماد الإنجاز','view','عرض طلبات باصات الفرع','fleet','بيانات الباصات وإعادتها للخدمة'))),
+        'labels',jsonb_build_object('request','تقديم طلبات صيانة الباصات','execute','تنفيذ صيانة الباصات المسندة','follow','متابعة الإسناد واعتماد الإنجاز','view','عرض طلبات باصات الفرع','fleet','بيانات الباصات وإعادتها للخدمة'))),
     'actions', jsonb_build_object('view','عرض','view_branch','عرض الفرع','create','إنشاء','edit','تعديل','assign','إسناد','review','مراجعة','approve','اعتماد','publish','نشر','disburse','صرف','cancel','إلغاء','export','تصدير','settings','إدارة إعدادات','organize','تنظيم','follow','متابعة','operate','تشغيل','scan','مسح','request','تقديم طلب','execute','تنفيذ','fleet','إدارة الباصات','contact','تواصل','transfer','تحويل','decide','قرار','link','ربط','students','الطلاب الحاليون'),
     'scopes', jsonb_build_object('own','سجلاته فقط','assigned','المسند إليه','branch','فروعه','org','المؤسسة كاملة'),
     'locked', jsonb_build_array('إدارة المستخدمين والأدوار والدعوات (للمالك وحده)','الإعداد الأكاديمي والجدول (لمدير المدرسة)','سجلات الطلاب وأولياء الأمور خارج الأقسام أعلاه'))
@@ -275,7 +275,7 @@ begin
   if _school is null or school_org(_school) is distinct from _org then raise exception 'اختر فرعًا من مؤسستك'; end if;
   if not _ad_ok(me,_school,'create') then raise exception 'لا تملك إضافة طلبات في هذا الفرع' using errcode='42501'; end if;
   if length(trim(coalesce(_d->>'student_name',''))) < 3 then raise exception 'اسم الطالب مطلوب'; end if;
-  if length(coalesce(_key,'')) < 8 then raise exception 'مفتاح الطلب مطلوب'; end if;
+  if length(coalesce(_key,'')) < 8 then raise exception 'مفتاح الطلب م��لوب'; end if;
   select * into a from ad_applications where org_id=_org and source_key='manual:'||_key;
   if a.id is not null then return a.id; end if;
   if _ad_phone(_d->>'guardian_phone') is null then raise exception 'جوال ولي الأمر مطلوب'; end if;

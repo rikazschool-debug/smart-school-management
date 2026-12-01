@@ -10,7 +10,7 @@ declare p jsonb; s text := _def::text; k text; v numeric; u text; begin
       s := replace(s, '"$p:'||k||'"', to_jsonb(u)::text);
       continue;
     end if;
-    begin v := coalesce(nullif(_vals->>k,''), p->>'default')::numeric; exception when others then raise exception 'قيمة ��ير صالحة: %', p->>'label'; end;
+    begin v := coalesce(nullif(_vals->>k,''), p->>'default')::numeric; exception when others then raise exception 'قيمة غير صالحة: %', p->>'label'; end;
     if v is null or v < (p->>'min')::numeric or v > (p->>'max')::numeric then
       raise exception 'القيمة «%» يجب أن تكون بين % و%', p->>'label', p->>'min', p->>'max'; end if;
     if p->>'type' in ('days','days_n') and v <> trunc(v) then raise exception 'القيمة «%» يجب أن تكون عددًا صحيحًا', p->>'label'; end if;
