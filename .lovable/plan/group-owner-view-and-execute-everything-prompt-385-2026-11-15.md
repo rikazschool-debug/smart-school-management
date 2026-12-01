@@ -19,6 +19,6 @@
 6. Update the permissions matrix, evidence log and the project rules to record the new owner rule.
 
 ## Technical details
-- Pattern per helper: `... or public.is_org_owner(<org of the record>)`, resolving the org from the record (course → school → org) so the grant never crosses groups.
+- Pattern per helper: `... or public.is_org_owner(<org of the record>)`, resolving the org from the record (course → school �� org) so the grant never crosses groups.
 - Audit rows keep `auth.uid()` (the owner) as the actor; no impersonation of the teacher.
 - Production database only after your approval, per the existing test-first rule.

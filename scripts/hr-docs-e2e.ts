@@ -113,7 +113,7 @@ try {
 
   // contract alert settings need their own permission
   await grant(hr, "hr_contracts", "approve", "org");
-  const ap = await hr.c.rpc("hr_settings_save", { _org: org, _days: [45], _notify_employee: false }); check("contract approve does not grant settings", has(ap, "غير مصرح"), ap.error);
+  const ap = await hr.c.rpc("hr_settings_save", { _org: org, _days: [45], _notify_employee: false }); check("contract approve does not grant settings", has(ap, "��ير مصرح"), ap.error);
   await grant(hr, "hr_contracts", "settings", "org");
   const ap2 = await hr.c.rpc("hr_settings_save", { _org: org, _days: [45], _notify_employee: false }); check("settings permission allows saving", !ap2.error, ap2.error);
 

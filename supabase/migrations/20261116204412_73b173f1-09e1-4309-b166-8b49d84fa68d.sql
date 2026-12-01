@@ -35,7 +35,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  '{"embedded":true,"create":[],"approve":"none","sections":[{"title":"الاطلاع","fields":[{"key":"ack","label":"اطلعت","type":"text"},{"key":"comment","label":"التعقيب","type":"textarea"}]}]}',
  '{"create":"المعلم صاحب السجل من داخل السجل نفسه","approve":"لا يوجد","view":"المشرف والمدير"}',
  'الاطلاع لا يغيّر حالة الاعتماد','اطلاع وتعقيب داخل السجل'),
-('work_review','مراجعة عمل المعلم','ملاحظ�� المشرف على عمل من أعمال المعلم مع طلب استكمال عند الحاجة','review',false,
+('work_review','مراجعة عمل المعلم','ملاحظة المشرف على عمل من أعمال المعلم مع طلب استكمال عند الحاجة','review',false,
  '{"teacher":true,"create":["supervisor"],"approve":"none","sections":[
   {"title":"العمل","fields":[{"key":"work_kind","label":"نوع العمل","type":"select","required":true,"options":["تحضير","ورقة عمل","اختبار","واجب","أخرى"]},{"key":"work_ref","label":"مرجع العمل الأصلي","type":"text","required":true,"help":"رابط أو معرّف السجل الأصلي؛ لا يُنسخ"}]},
   {"title":"الملاحظة","fields":[{"key":"observation","label":"الملاحظة","type":"textarea","required":true},{"key":"needs","label":"هل يلزم استكمال؟","type":"select","required":true,"options":["لا يلزم استكمال","يلزم استكمال"]},{"key":"needed","label":"المطلوب استكماله","type":"textarea","required":true,"when":{"field":"needs","eq":"يلزم استكمال"}},{"key":"due","label":"موعد الاستكمال","type":"date","required":true,"when":{"field":"needs","eq":"يلزم استكمال"}}]}]}',
@@ -104,7 +104,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
   {"title":"النشرة","fields":[{"key":"title","label":"العنوان","type":"text","required":true},{"key":"audience","label":"الجمهور","type":"select","required":true,"options":["المعلمون المسندون","القسم","الفرع"]},{"key":"body","label":"المحتوى","type":"textarea","required":true},{"key":"references","label":"المراجع","type":"textarea"}]}]}',
  '{"create":"المشرف","review":"المدير","approve":"المدير قبل النشر","view":"الجمهور المحدد"}',
  'لا تُنشر قبل الاعتماد','نشرة معتمدة'),
-('portfolio','ملخص ملف إنجاز المعلم','روابط لسجلات المعلم الأصلية دون نسخها','portfolio',false,
+('portfolio','ملخص ملف إنجاز المعلم','روابط لسجلات المعلم الأصل��ة دون نسخها','portfolio',false,
  '{"teacher":true,"create":["teacher","supervisor"],"approve":"none","sections":[
   {"title":"البنود","fields":[{"key":"items","label":"روابط السجلات الأصلية","type":"list","required":true},{"key":"teacher_note","label":"ملاحظة المعلم","type":"textarea"}]}]}',
  '{"create":"المعلم أو المشرف","review":"المشرف","approve":"لا يوجد","view":"المعلم والمدير"}',

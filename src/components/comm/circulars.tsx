@@ -411,7 +411,7 @@ function PreviewList({ rows, categories = [] }: { rows: Row[]; categories?: stri
     <div className="space-y-1 text-xs">
       {categories.length > 1 && <p role="alert" className="rounded-md border border-warning/50 bg-warning/10 p-2">{t("ws23.circs.154")} {categories.join(tr("ws23.sep"))}{t("ws23.circs.155")}</p>}
       <p className="font-semibold">{t("ws23.circs.156")} {inc.length} {t("ws23.circs.157")}{byBranch.length > 1 ? ` — ${byBranch.map(([n, c]) => `${n}: ${c}`).join(tr("ws23.sep"))}` : ""}</p>
-      <ul className="max-h-48 overflow-auto rounded border p-2">{inc.map((r) => <li key={r["user_id"]}>{r["full_name"]} �� {r["school_name"]} — {String(r["role"] ?? "").split(",").map((x) => ROLE_AR[x] ?? x).join(tr("ws23.sep"))}{r["reason"] ? ` (${r["reason"]})` : ""}</li>)}</ul>
+      <ul className="max-h-48 overflow-auto rounded border p-2">{inc.map((r) => <li key={r["user_id"]}>{r["full_name"]} — {r["school_name"]} — {String(r["role"] ?? "").split(",").map((x) => ROLE_AR[x] ?? x).join(tr("ws23.sep"))}{r["reason"] ? ` (${r["reason"]})` : ""}</li>)}</ul>
       {exc.length > 0 && <details><summary className="cursor-pointer text-muted-foreground">{t("ws23.circs.158")}{exc.length})</summary><ul className="ps-4">{exc.map((r) => <li key={r["user_id"]}>{r["full_name"]} — {r["school_name"]}: {r["reason"]}</li>)}</ul></details>}
     </div>
   );

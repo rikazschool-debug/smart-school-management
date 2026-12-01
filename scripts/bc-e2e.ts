@@ -75,7 +75,7 @@ try {
   const T2 = { schools: [A, B], categories: ["guardian", "teacher", "staff"], mode: "pick", users: [] as string[] };
   const ppl = (await owner.c.rpc("bc_people", { _org: org, _t: T2, _q: "سعاد" })).data as any[];
   check("name search finds the guardian with category and branch", ppl.length === 1 && ppl[0].category_label === "ولي أمر", ppl);
-  check("unverified guardian not searchable", ((await owner.c.rpc("bc_people", { _org: org, _t: T2, _q: "سعيد" })).data as any[]).length === 0);
+  check("unverified guardian not searchable", ((await owner.c.rpc("bc_people", { _org: org, _t: T2, _q: "س��يد" })).data as any[]).length === 0);
   // 3) several picked from different branches
   T2.users = [g1.id, t1.id, vp.id, x.id];
   const p3 = (await owner.c.rpc("bc_preview", { _org: org, _t: T2 })).data as any;

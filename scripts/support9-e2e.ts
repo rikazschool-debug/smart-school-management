@@ -59,7 +59,7 @@ try {
   const b0 = await add("2026-11-29 14:00", 2, [0, 1, 2, 3, 4], "07:00", "15:00", A);
   check("4 baseline (no holiday): Sun 14:00 + 2h → Mon 08:00", riyadh(b0.data) === "2026-11-30 08:00", [b0.data, b0.error]);
   // 5 org-wide holiday on Mon–Tue → Wed 08:00
-  const hol = await owner.c.rpc("support_holiday_save", { _org: org, _school: null, _from: "2026-11-30", _to: "2026-12-01", _name: "إجازة اختبار" });
+  const hol = await owner.c.rpc("support_holiday_save", { _org: org, _school: null, _from: "2026-11-30", _to: "2026-12-01", _name: "إج��زة اختبار" });
   const b1 = await add("2026-11-29 14:00", 2, [0, 1, 2, 3, 4], "07:00", "15:00", A);
   check("5 org-wide holiday Mon–Tue skipped: → Wed 08:00", !hol.error && riyadh(b1.data) === "2026-12-02 08:00", [hol.error, b1.data]);
   // 6 branch holiday applies only to that branch
@@ -89,7 +89,7 @@ try {
   const yes = await act(pr, T, "waiting_requester", null, "نحتاج رقم الطابعة");
   const tp = (await get(tch, T)).data;
   check("12 pause reason stored and visible to the requester; clock paused", !yes.error && tp.ticket.pause_reason === "نحتاج رقم الطابعة" && !!tp.ticket.paused_at, [yes.error, tp.ticket.pause_reason]);
-  check("13 pause reason logged in the timeline", (tp.events as any[]).some((e) => e.action === "waiting_requester" && JSON.stringify(e).includes("نحت��ج رقم الطابعة")), tp.events);
+  check("13 pause reason logged in the timeline", (tp.events as any[]).some((e) => e.action === "waiting_requester" && JSON.stringify(e).includes("نحتاج رقم الطابعة")), tp.events);
   await act(pr, T, "in_progress", null);
   const tr2 = (await get(pr, T)).data.ticket;
   check("14 resuming clears the pause and its reason", tr2.pause_reason == null && tr2.paused_at == null, tr2);

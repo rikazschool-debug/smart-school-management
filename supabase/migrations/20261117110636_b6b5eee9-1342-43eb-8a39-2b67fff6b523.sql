@@ -175,7 +175,7 @@ declare org uuid; begin
   end if;
   if _purpose = 'xbranch' then
     org := coalesce(_org, school_org(_school));
-    if org is null or not _xb_ok(org, auth.uid()) then raise exception 'التواصل بين الفروع غير مفع��ل لحسابك' using errcode='42501'; end if;
+    if org is null or not _xb_ok(org, auth.uid()) then raise exception 'التواصل بين الفروع غير مفعّل لحسابك' using errcode='42501'; end if;
     return query select m.user_id, m.school_id, m.role::text from memberships m join schools s on s.id=m.school_id
       where m.is_active and not coalesce(m.branch_suspended,false) and s.org_id=org and m.role not in ('student','guardian','org_owner')
         and m.user_id <> auth.uid() and _xb_ok(org, m.user_id);

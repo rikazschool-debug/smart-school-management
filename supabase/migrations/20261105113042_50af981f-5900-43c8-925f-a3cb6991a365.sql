@@ -55,7 +55,7 @@ $$ select school_today() $$;
 create or replace function public.hr_pay_policy_save(_org uuid, _topic text, _p jsonb) returns uuid language plpgsql security definer set search_path=public as $$
 declare st text := _p->>'status'; ef date; pr jsonb := '{}'; nid uuid; v int; x jsonb := coalesce(_p->'params','{}'); n numeric; ut uuid[];
 begin
-  if not (section_enabled(_org,'hr') and (is_org_owner(_org) or _hr_py_ok(_org,'policies'))) then raise exception 'سياسات الأجور يض��طها المالك أو المفوض'; end if;
+  if not (section_enabled(_org,'hr') and (is_org_owner(_org) or _hr_py_ok(_org,'policies'))) then raise exception 'سياسات الأجور يضبطها المالك أو المفوض'; end if;
   if _topic not in ('proration','gosi','overtime','eos','unpaid_leave') then raise exception 'سياسة غير معروفة'; end if;
   if st is null or st not in ('set','not_applicable') then raise exception 'حدد حالة السياسة'; end if;
   ef := _hr_month(_p->>'effective_from');

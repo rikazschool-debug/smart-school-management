@@ -67,7 +67,7 @@ BEGIN
  IF NOT EXISTS(SELECT 1 FROM academic_years y JOIN schools s ON s.id=y.school_id WHERE y.id=_year AND y.school_id=_school AND y.available AND y.status<>'closed' AND s.kind='school') THEN RAISE EXCEPTION 'اختر عامًا مفتوحًا لهذه المدرسة'; END IF;
  PERFORM pg_advisory_xact_lock(hashtextextended(_year::text,0));
  IF EXISTS(SELECT 1 FROM unnest(coalesce(_grades,'{}')) g WHERE NOT EXISTS(SELECT 1 FROM grades WHERE id=g AND school_id=_school)) THEN RAISE EXCEPTION 'صف لا يتبع هذه المدرسة'; END IF;
- IF EXISTS(SELECT 1 FROM sections WHERE year_id=_year AND NOT (grade_id=ANY(coalesce(_grades,'{}')))) THEN RAISE EXCEPTION 'لا يمكن إزالة صف مرتبط بشعبة'; END IF;
+ IF EXISTS(SELECT 1 FROM sections WHERE year_id=_year AND NOT (grade_id=ANY(coalesce(_grades,'{}')))) THEN RAISE EXCEPTION 'ل�� يمكن إزالة صف مرتبط بشعبة'; END IF;
  SELECT coalesce(jsonb_agg(grade_id),'[]') INTO before_rows FROM school_year_grades WHERE year_id=_year;
  DELETE FROM school_year_grades WHERE year_id=_year;
  INSERT INTO school_year_stages(school_id,year_id,stage_id,created_by) SELECT DISTINCT _school,_year,g.stage_id,auth.uid() FROM grades g WHERE g.id=ANY(coalesce(_grades,'{}')) ON CONFLICT(year_id,stage_id) DO NOTHING;
