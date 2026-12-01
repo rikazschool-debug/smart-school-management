@@ -48,7 +48,7 @@ async def main():
         t1 = await login(br, "t1"); await tab(t1, "الطلبات"); await t1.select_option("select[aria-label='النطاق']", "handling"); await t1.wait_for_timeout(2000)
         chk("R3b handler sees request once", await t1.get_by_text("طلب صيانة رحلة").count() == 1)
         await t1.goto(u1); await t1.wait_for_timeout(2000)
-        chk("R3c names shown on request", await t1.get_by_text("مقدم الطلب موظف مشارك").count() > 0)
+        chk("R3c names shown on request", await t1.get_by_text("مقد�� الطلب موظف مشارك").count() > 0)
         await t1.get_by_role("button", name="بدء المعالجة").click(); await seen(t1, "حُدّث الطلب"); await t1.wait_for_timeout(1500)
         await t1.get_by_role("button", name="إعادة للاستكمال").click(); await reason(t1, "أرفق رقم الغرفة"); chk("R4 handler returns with reason", await seen(t1, "حُدّث الطلب"))
         await t2.reload(); await t2.wait_for_timeout(2500); chk("R5a submitter sees return reason", await t2.get_by_text("أرفق رقم الغرفة").count() > 0)

@@ -5,7 +5,7 @@ language plpgsql security definer set search_path=public as $$
 declare st record; g record; ph text := nullif(regexp_replace(coalesce(_phone,''),'\D','','g'),''); nid text := nullif(regexp_replace(coalesce(_national_id,''),'\D','','g'),''); made boolean := false;
 begin
   select * into st from students where id=_student;
-  if st is null then raise exception 'الطالب غير ��وجود'; end if;
+  if st is null then raise exception 'الطالب غير موجود'; end if;
   if not can_manage_students(st.school_id) then raise exception 'لا تملك صلاحية إدارة الطلاب'; end if;
   if ph is null and nid is null then raise exception 'أدخل رقم هوية ولي الأمر أو جواله'; end if;
   if coalesce(trim(_name),'')='' then raise exception 'أدخل اسم ولي الأمر'; end if;

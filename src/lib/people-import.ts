@@ -297,7 +297,7 @@ export function checkGuardianRows(rows: RawRow[], schoolName: string): GuardianC
     if (snid && !isNationalId(snid)) e.push("هوية الابن 10 أرقام");
     if (scs === "") e.push("رقم C‑Smart غير صالح");
     if (!snid && !scs) e.push("أدخل هوية الابن أو رقمه في C‑Smart");
-    if ((v["school"] ?? "").trim() && norm(v["school"]) !== norm(schoolName)) e.push(`المدرسة ��${v["school"]}» ليست المدرسة الحالية — استورد صفوفها من مدرستها`);
+    if ((v["school"] ?? "").trim() && norm(v["school"]) !== norm(schoolName)) e.push(`المدرسة «${v["school"]}» ليست المدرسة الحالية — استورد صفوفها من مدرستها`);
     if (nid && ph) { const p = phoneOf.get(nid); if (p && p !== ph) e.push("ولي الأمر نفسه بجوالين مختلفين في الملف"); phoneOf.set(nid, ph); }
     const pair = `${nid}|${snid || scs}`;
     if (nid && (snid || scs)) { if (pairs.has(pair)) e.push("العلاقة نفسها مكررة في الملف"); pairs.add(pair); }

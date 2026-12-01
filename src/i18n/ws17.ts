@@ -1,5 +1,5 @@
 // ws/17 (HR batch A): قاموس شاشات الموارد البشرية — يُسجَّل بسطر واحد في dict.ts.
-// العرب��ة هي الافتراضي وتبقى مطابقة للنصوص الأصلية؛ الإنجليزية تُفعَّل من مبدّل اللغة.
+// العربية هي الافتراضي وتبقى مطابقة للنصوص الأصلية؛ الإنجليزية تُفعَّل من مبدّل اللغة.
 import { registerDict, type Dict, type Params } from "./core";
 
 const ar: Dict = {
@@ -459,7 +459,7 @@ const ar: Dict = {
   "hr.dev.conn.disconnected": "منقطع",
   "hr.dev.conn.incomplete": "غير مكتمل الإعداد",
   "hr.dev.conn.never": "لم يتصل بعد",
-  "hr.dev.conn.stopped": "موقوف",
+  "hr.dev.conn.stopped": "مو��وف",
   "hr.dev.deviceSeen": "آخر اتصال بالجهاز نفسه: ",
   "hr.dev.dismiss": "تجاهل",
   "hr.dev.dismissReason": "سبب تجاهل سجلات هذا الرقم",
@@ -740,7 +740,7 @@ const ar: Dict = {
   "hr.home.nidUsed": "رقم الهوية مسجل لموظف آخر في المؤسسة — ",
   "hr.home.noAcc": "بلا حساب دخول",
   "hr.home.noAccNoId": "بلا حساب (لا توجد هوية)",
-  "hr.home.noIdWarn": "نوع الهوية «لا يوجد»: لا يمكن إنشاء حساب دخول الآن، ويُحفظ ملف الموظف ب��ا حساب.",
+  "hr.home.noIdWarn": "نوع الهوية «لا يوجد»: لا يمكن إنشاء حساب دخول الآن، ويُحفظ ملف الموظف بلا حساب.",
   "hr.home.noOk": "الرقم الوظيفي غير مكرر.",
   "hr.home.noPerm": "غير مصرح",
   "hr.home.noUsed": "الرقم الوظيفي مستخدم لموظف آخر — ",
@@ -942,7 +942,7 @@ const ar: Dict = {
   "hr.lt.chkEmpRequest": "يستطيع الموظف طلبه من خدماتي الوظيفية",
   "hr.lt.chkReview": "يحتاج مراجعة واعتمادًا قبل الإصدار",
   "hr.lt.compNote": "يتضمن الراتب — يظهر لصاحب الخطاب ولمن يملك صلاحيته فقط",
-  "hr.lt.compOptSuffix": " (يتضم�� الراتب)",
+  "hr.lt.compOptSuffix": " (يتضمن الراتب)",
   "hr.lt.compSuffix": " · يتضمن الراتب",
   "hr.lt.correctionOf": "تصحيح للخطاب: ",
   "hr.lt.corrections": "تصحيحات: ",
@@ -1138,7 +1138,7 @@ const ar: Dict = {
   "hr.lv.period": "الفترة: ",
   "hr.lv.pickOpt": "— اختر —",
   "hr.lv.pickType": "اختر النوع",
-  "hr.lv.polAnnual": "استحقاق {n} يوم سنويًا",
+  "hr.lv.polAnnual": "استحقاق {n} ��وم سنويًا",
   "hr.lv.polCalDays": "تُحتسب الأيام التقويمية",
   "hr.lv.polMax": "حد الطلب {n} يوم",
   "hr.lv.polNegative": "يسمح بالسالب",

@@ -102,7 +102,7 @@ try {
 
   // 11 KPIs + rating, scoped
   await pr1.c.rpc("support_reply", { _ticket: T, _body: "نعمل عليها", _client_key: null });
-  await act(pr1, T, "resolve", null, "تم الإصلاح");
+  await act(pr1, T, "resolve", null, "تم ا��إصلاح");
   await act(tch, T, "confirm", "4");
   const [sP1, sO, sO2, sT, sPa, sP1B] = await Promise.all([
     pr1.c.rpc("support_stats", { _school: null, _from: null, _to: null }), owner.c.rpc("support_stats", { _school: null, _from: null, _to: null }),

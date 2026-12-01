@@ -94,7 +94,7 @@ try {
   const pd = (await owner.c.rpc("bc_preview", { _org: org, _t: { schools: [A], categories: ["teacher"], departments: [MATH], mode: "all" } })).data as any;
   check("department filter: only the math teacher", pd.count === 1 && pd.people[0].name === "معلمة الرياضيات", pd);
   check("department of another branch refused", has(await owner.c.rpc("bc_preview", { _org: org, _t: { schools: [B], categories: ["teacher"], departments: [MATH], mode: "all" } }), "لا يتبع"));
-  check("empty audience cannot be sent", await (async () => { const d = (await owner.c.rpc("bc_save", { _org: org, _id: null, _p: { title: "فارغ", body: "لا أحد", target: { schools: [B], categories: ["student"], mode: "all" } } })).data as any; const p = (await owner.c.rpc("bc_preview", { _org: org, _t: { schools: [B], categories: ["student"], mode: "all" } })).data as any; return p.count === 0 && has(await owner.c.rpc("bc_send", { _id: d.id, _rev: d.rev, _fingerprint: p.fingerprint }), "لا يوجد مستلمون"); })());
+  check("empty audience cannot be sent", await (async () => { const d = (await owner.c.rpc("bc_save", { _org: org, _id: null, _p: { title: "فارغ", body: "لا أحد", target: { schools: [B], categories: ["student"], mode: "all" } } })).data as any; const p = (await owner.c.rpc("bc_preview", { _org: org, _t: { schools: [B], categories: ["student"], mode: "all" } })).data as any; return p.count === 0 && has(await owner.c.rpc("bc_send", { _id: d.id, _rev: d.rev, _fingerprint: p.fingerprint }), "لا يوجد مس��لمون"); })());
 
   // scope: branch coordinator
   check("coordinator cannot target branch B", has(await staffA.c.rpc("bc_preview", { _org: org, _t: { schools: [B], categories: ["teacher"], mode: "all" } }), "خارج نطاق"));

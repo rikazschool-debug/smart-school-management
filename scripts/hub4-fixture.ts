@@ -54,7 +54,7 @@ const org = await mkOrg("owner", "مجموعة تجربة الفروع الأر�
 S.push((await admin.from("schools").select("id").eq("org_id", org).single()).data!.id);
 for (const n of ["مدرسة الثانية", "مدرسة الثالثة", "مدرسة الرابعة"]) S.push((await admin.from("schools").insert({ org_id: org, name: n }).select("id").single()).data!.id);
 S.forEach((s) => tr.addSchool(s)); save();
-const other = await mkOrg("other", "مؤسسة أخرى للتجربة", "مدرسة خ��رجية");
+const other = await mkOrg("other", "مؤسسة أخرى للتجربة", "مدرسة خارجية");
 const OS = (await admin.from("schools").select("id").eq("org_id", other).single()).data!.id; S.push(OS); tr.addSchool(OS); save();
 const mem = (u: string, s: string, role: string) => ({ user_id: users[u]!.id, org_id: org, school_id: s, role });
 const ins = await admin.from("memberships").insert([mem("p1", S[0]!, "principal"), mem("g1", S[0]!, "guardian"), mem("t1", S[0]!, "teacher"), mem("t2", S[1]!, "teacher"), mem("t3", S[2]!, "teacher"), mem("t4", S[3]!, "teacher"),

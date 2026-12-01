@@ -49,7 +49,7 @@ async def main():
         try: await op.get_by_text("إدارة الإشعارات").first.wait_for(timeout=15000); t = " ".join((await op.locator("body").inner_text()).split())
         except Exception: pass
         await op.screenshot(path=SH + "6_owner_phone.png")
-        check("10 owner on phone sees renamed sections", "إدارة صيانة المباني" in t and "إدارة الإشعارات" in t, t[:400])
+        check("10 owner on phone sees renamed sections", "إدارة صيانة المبان��" in t and "إدارة الإشعارات" in t, t[:400])
         t = await go(op, "/app/org-docs"); await op.screenshot(path=SH + "7_owner_phone_docs.png")
         check("11 documents page works on phone", "وثائق المنشأة" in t and "المتعهدون" in t, t[:400])
         errs = o.errs + p.errs + tp.errs + op.errs

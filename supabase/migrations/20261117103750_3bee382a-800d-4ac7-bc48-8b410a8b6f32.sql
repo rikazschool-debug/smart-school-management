@@ -213,7 +213,7 @@ begin
       {"key":"practice","label":"تطبيق مقترح في الصف","type":"textarea","example":"جرّب بطاقة خروج من سؤالين في حصتين هذا الأسبوع."}]},
     {"title":"المصدر والحقوق","fields":[
       {"key":"source_kind","label":"مصدر المحتوى","type":"select","required":true,"options":["محتوى داخلي","مقتبس من مرجع منشور"]},
-      {"key":"references","label":"المراجع","type":"textarea","required":true,"when":{"field":"source_kind","eq":"مقتب�� من مرجع منشور"}},
+      {"key":"references","label":"المراجع","type":"textarea","required":true,"when":{"field":"source_kind","eq":"مقتبس من مرجع منشور"}},
       {"key":"rights","label":"حقوق الاستخدام","type":"textarea","required":true,"when":{"field":"source_kind","eq":"مقتبس من مرجع منشور"},"help":"مثل: اقتباس قصير مع الإحالة، أو رخصة مفتوحة."}]}]}},
 
   {"key":"periodic_report","title":"التقرير الإشرافي الدوري",
@@ -238,7 +238,7 @@ begin
    "purpose":"ملاحظة وصفية على عمل من أعمال المعلم مع طلب استكمال عند الحاجة؛ العمل الأصلي يبقى دون تغيير.",
    "acceptance":"نوع العمل ومرجعه، وملاحظة، وقرار الاستكمال وموعده عند الحاجة؛ البنود الوصفية اختيارية ولا درجات.",
    "note":"نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة.",
-   "refs":[{"s":"etec","use":"مجال التعليم والتعلم","limits":"استرشادي؛ البنود صياغة داخلية."}],
+   "refs":[{"s":"etec","use":"مجال الت��ليم والتعلم","limits":"استرشادي؛ البنود صياغة داخلية."}],
    "spec":{"approve":"none","teacher":true,"create":["supervisor"],"steps":true,"sections":[
     {"title":"العمل","fields":[
       {"key":"work_kind","label":"نوع العمل","type":"select","required":true,"options":["تحضير","ورقة عمل","اختبار","واجب","خطة علاجية","أخرى"]},

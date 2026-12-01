@@ -28,7 +28,7 @@ const uids = (r: any) => ((r.data ?? []) as any[]).map((x) => x.user_id);
 const pick = (u: any, a: Record<string, unknown>) => u.c.rpc("people_pick", { _org: null, _q: null, _role: null, _dept: null, _branch: null, _post: null, _ids: null, _limit: 50, ...a });
 let org: string | null = null;
 try {
-  const owner = await user("owner", "مالك المؤسسة"), pr = await user("pr", "منى المدي��ة"), v1 = await user("v1", "وليد الوكيل"), v2 = await user("v2", "وفاء الوكيلة");
+  const owner = await user("owner", "مالك المؤسسة"), pr = await user("pr", "منى المديرة"), v1 = await user("v1", "وليد الوكيل"), v2 = await user("v2", "وفاء الوكيلة");
   const sup = await user("sup", "سعد المشرف");
   const a1 = await user("a1", "أحمد سالم"), a2 = await user("a2", "أحمد خالد"), s3 = await user("s3", "سارة علي");
   const stu = await user("stu", "أحمد الطالب"), gua = await user("gua", "أحمد ولي"), off = await user("off", "أحمد الموقوف");

@@ -45,7 +45,7 @@ async function main() {
   const owner = await user("owner", "مالك الإشراف"), pr = await user("pr", "مديرة الفرع أ"), sup = await user("sup", "أ. سلمى المشرفة"), sup2 = await user("sup2", "أ. ريم مشرفة ثانية");
   const t1 = await user("t1", "أ. نورة المعلمة"), t2 = await user("t2", "أ. هند غير مسندة"), prB = await user("prb", "مدير الفرع ب"), dlg = await user("dlg", "وكيلة مفوَّضة"), x = await user("x", "مالك مؤسسة أخرى");
   const org = must(await owner.c.rpc("create_organization", { _org_name: `مؤسسة إشراف ${run}`, _school_name: "الفرع أ" }), "org") as string;
-  must(await x.c.rpc("create_organization", { _org_name: `مؤسسة أخرى ${run}`, _school_name: "فرع آخر" }), "org2");
+  must(await x.c.rpc("create_organization", { _org_name: `مؤس��ة أخرى ${run}`, _school_name: "فرع آخر" }), "org2");
   const A = must(await owner.c.from("schools").select("id").eq("org_id", org).single(), "school")!.id as string;
   const B = (must(await admin.from("schools").insert({ org_id: org, name: "الفرع ب" }).select().single(), "schoolB") as any).id as string;
   const ins = async (S: string, t: string, v: any) => must(await acadClient(t, (["teachers"].includes(t) ? admin : owner.c), owner.c).from(t).insert(await acadRow(owner.c, t, { ...v, school_id: S })).select().single(), t) as any;

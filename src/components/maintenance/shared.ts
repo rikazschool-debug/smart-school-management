@@ -50,7 +50,7 @@ export const EVENT: Record<string, string> = lazyI18n(() => ({
   return: tr("ws22.mt.shared.32"), reopen: tr("ws22.mt.shared.33"), reopen_request: tr("ws22.mt.requests.97"), bus_received: tr("ws22.mt.requests.141"), reopen_reject: tr("ws22.mt.requests.103"), cancel: tr("ws22.mt.needpanel.23"), cost: tr("ws22.mt.shared.34"), file: tr("ws22.mt.shared.35"),
 }));
 /** Stored values (DB keeps Arabic); display goes through placeLabel. */
-export const PLACE_TYPES = ["فصل", "مكتب", "دورة مياه", "معمل", "ممر", "ساحة", "مستودع", "أ��رى"];
+export const PLACE_TYPES = ["فصل", "مكتب", "دورة مياه", "معمل", "ممر", "ساحة", "مستودع", "أخرى"];
 const PLACE_KEYS: Record<string, string> = { "فصل": "ws22.mt.requests.47", "مكتب": "ws22.mt.shared.36", "دورة مياه": "ws22.mt.shared.37", "معمل": "ws22.mt.shared.38", "ممر": "ws22.mt.shared.39", "ساحة": "ws22.mt.shared.40", "مستودع": "ws22.mt.shared.41", "أخرى": "ws22.mt.shared.42" };
 export const placeLabel = (v?: string | null) => (v && PLACE_KEYS[v] ? tr(PLACE_KEYS[v]) : v ?? "");
 export const dt = (d?: string | null) => (d ? new Date(d).toLocaleString(localeOf(undefined, true), { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }) : "—");

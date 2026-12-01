@@ -326,7 +326,7 @@ declare a adm_duty_assignments; ro adm_duty_rosters; why text; nid uuid; pname t
   if _user = a.user_id then raise exception 'اختر موظفًا آخر'; end if;
   if not exists(select 1 from memberships m join adm_duty_posts po on po.id=a.post_id where m.school_id=a.school_id and m.user_id=_user and m.is_active and m.role::text = any(po.eligible_roles)) then raise exception 'الموظف غير مؤهل لهذا الموقع'; end if;
   why := _duty_busy(a.school_id, _user, a.date, a.start_time, a.end_time, a.id);
-  if why is not null then raise exception 'لا يمكن الإسناد: %', why; end if;
+  if why is not null then raise exception 'لا يمكن ��لإ��ناد: %', why; end if;
   select name into pname from adm_duty_posts where id=a.post_id;
   update adm_duty_assignments set status='replaced', cancel_reason=btrim(_reason), rev=rev + 1, updated_at=now() where id=_id;
   insert into adm_duty_assignments(school_id, roster_id, post_id, date, start_time, end_time, user_id, source, substitute_for, client_id)

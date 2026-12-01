@@ -63,7 +63,7 @@ async def main():
         await pr.get_by_role("button", name="كتابة المحضر").click(); await pr.get_by_label("الموضوع 1").fill("الحالة الأولى"); await pr.get_by_label("المناقشة 1").fill("نوقشت وتقرر التواصل")
         await pr.get_by_role("button", name="حفظ المسودة").click(); mt = await toast(pr, "حُفظت مسودة المحضر"); await pr.wait_for_timeout(1500)
         await pr.get_by_role("button", name="تثبيت الإصدار").first.click(); await dialog(pr); chk("U16 minutes confirmed by organizer", await toast(pr, "ثُبّت المحضر")); await pr.wait_for_timeout(1500)
-        await pr.fill("#dc-b", "التواصل مع ولي الأمر"); await pr.get_by_label("منفذ القرا��").first.check()
+        await pr.fill("#dc-b", "التواصل مع ولي الأمر"); await pr.get_by_label("منفذ القرار").first.check()
         await pr.fill("#dc-d", T); await pr.get_by_role("button", name="إضافة القرار").click(); chk("U17 decision creates linked task", await toast(pr, "سُجّل القرار")); await pr.wait_for_timeout(1500)
         await pr.screenshot(path=SH + "meeting_pr.png")
         t3 = await login(br, "t3"); await t3.goto(B + "/app/admin/meetings"); await t3.wait_for_timeout(1500); await t3.get_by_role("tab", name="القرارات").click(); await t3.wait_for_timeout(2500)

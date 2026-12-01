@@ -36,7 +36,7 @@ async def main():
         check("5 second-branch assignment added; history logged", await panel.get_by_text("فرع الموارد ب").count() >= 1 and await panel.get_by_text("سجل التغييرات").count() == 1)
         # HR officer
         h = await login(br, "hr")
-        side = h.get_by_role("navigation", name="القائمة الرئيسية")
+        side = h.get_by_role("navigation", name="القائمة ال��ئيسية")
         check("6 HR officer has the HR menu entry", await side.get_by_role("link", name="الموارد البشرية").count() == 1)
         await h.goto(B + "/app/hr"); await h.wait_for_timeout(3000)
         await h.get_by_role("button").filter(has_text="معلم التجربة").first.click(); await h.wait_for_timeout(2500)
