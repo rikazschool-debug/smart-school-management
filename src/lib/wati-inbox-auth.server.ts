@@ -9,6 +9,6 @@ export const requireWatiInboxAuth = createMiddleware({ type: "function" })
     if (!policy.enabled)
       throw new Error("محادثات WATI الحقيقية غير مفعلة في هذه البيئة؛ رموز الدخول مستقلة.");
     const can = await context.supabase.rpc("wa_org_ok" as never, { _org: policy.org } as never);
-    if (can.error || can.data !== true) throw new Error("غير مصرح بمحادثات المؤسسة المرتبطة.");
+    if (can.error || can.data !== true) throw new Error("غير مصرح بمحادثات المؤسسة المرت��طة.");
     return next();
   });

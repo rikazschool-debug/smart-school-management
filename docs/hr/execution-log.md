@@ -49,7 +49,7 @@ Status ladder (§12.4): مخطط → عقوده جاهزة → قيد التنف
 - Contracts screen «ملخص العقود»: active, ending in 30/60 days, expired without renewal/termination, awaiting acknowledgement, drafts — each clickable to filter the list; per-school breakdown with Excel/PDF for export holders. Computed only from contracts the user may view (same server list).
 - Evidence: scripts/hrc-alerts-e2e.ts 11/11; hrc-journey.py 11/11 rerun; summary checked desktop + 390px; fixtures torn down.
 
-## Contract fixes (prompt «واصل البناء… P3/P4») — 2026-11-05
+## Contract fixes (prompt «واصل البناء… P3/P4��) — 2026-11-05
 Status: implemented + server-tested + browser-tested (contracts page). Not published.
 - Separation of duties: owner exemption removed in hr_contract_issue (server); nobody issues a version they drafted/edited, nobody issues their own employment contract. `hr_contract_approver_check` shows «تنتظر تعيين معتمد» when no other eligible approver exists — no automatic bypass.
 - Alert days are an org setting (`hr_settings`: days, reviewed flag, notify_employee, updated_by/at; `hr_settings_get/save`, edit = owner or org-scope hr_contracts approve, logged in hr_events). Unreviewed defaults 60/30/7 shown as a suggestion, not policy. Job time 08:15 Riyadh is a separate technical schedule.
@@ -58,7 +58,7 @@ Status: implemented + server-tested + browser-tested (contracts page). Not publi
 - Evidence: hrc-alerts-e2e 24/24 (direct job call only — real scheduled run NOT proven), hr-contracts-e2e 31/31, hrc-journey 11/11, contracts page desktop + 390px.
 
 ## Resume point (next in order)
-1. Track A: Excel import browser journey (desktop/phone, roles) �� not started.
+1. Track A: Excel import browser journey (desktop/phone, roles) — not started.
 2. P3 documents & letters center (hr_documents/versions/requirements, letter templates + immutable issued letters, request→review→issue) — not started.
 3. «خدماتي الوظيفية» self-service hub (rename/extend my-employment) — not started.
 4. P4 work/leave policies, balance ledger, leave requests (employee→manager→HR), teacher absence link to substitutions, vice view — not started.
@@ -150,7 +150,7 @@ P4 leave done (see above). Next: P5 attendance link / P7 payroll per the bluepri
 - Resume point: import journey without sensitive permission → P6 → P7.
 
 ## 2026-11-05 — Import closure + P6 + P7 (prompt-141)
-- Owner decision: run / posting / payment are three separate states; without a link posting/payment show «بانتظار إعداد ال��بط المالي».
+- Owner decision: run / posting / payment are three separate states; without a link posting/payment show «بانتظار إعداد الربط المالي».
 - Import: account with view+create but no sensitive permission — ID column not offered, ID hidden in preview, row saved without ID; server refuses sensitive fields (hr_employee_save). hr-import-journey 22/22 (desktop + phone).
 - P6: hr_pay_items (owner/authorised), hr_decisions (once/monthly, maker≠approver, cancel kept; used-in-run once decisions cannot be cancelled, monthly ones stop), hr_advances (self or HR request, approver≠requester/holder, repayment ledger hr_advance_moves append-only, installments deducted only after confirmed disbursement), custody link = pc_custodies held by the employee's login (read-only).
 - P7: hr_pay_runs per org+month from in-force accepted contract monthly lines + approved decisions + installments (+ unpaid leave only when the owner set types and day divisor). Blockers: partial month (no guessed proration → confirm/exclude with reason), unpaid-leave rule missing, negative net, mixed currency. HR submits (snapshot version) → finance reviews/returns → management approves the reviewed version only (three different people). Approved run frozen; installments posted to the ledger; HR publishes payslips; posting/payment need owner-recorded link + reference.

@@ -13,7 +13,7 @@ await owner.auth.signInWithPassword({ email: f.owner, password: f.pw });
 const [S1] = f.schools;
 const t = await admin.from("teachers").insert({ school_id: S1, full_name: "معلم الأولى", user_id: f.ids.t1, status: "active" });
 if (t.error) throw t.error;
-const g = await owner.rpc("perm_override_set", { _org: f.org, _user: f.ids.x1, _section: "maint_school", _action: "follow", _effect: "grant", _scope: "branch", _reason: "تج��بة الموقع المنشور" });
+const g = await owner.rpc("perm_override_set", { _org: f.org, _user: f.ids.x1, _section: "maint_school", _action: "follow", _effect: "grant", _scope: "branch", _reason: "تجربة الموقع المنشور" });
 if (g.error) throw g.error;
 mkdirSync("/tmp/browser/pub", { recursive: true });
 writeFileSync("/tmp/browser/pub/prep.json", JSON.stringify({ ok: true }));

@@ -121,7 +121,7 @@ try {
   await link("A", "g1"); await link("E", "g1"); await link("B", "g2"); await link("C", "g3"); await link("D", "g4"); await link("F", "g6"); await link("A", "g5", false);
   const stB = await ins("students", { school_id: SB, full_name: "طالب منظمة أخرى" });
   const grB = await ins("guardians", { school_id: SB, full_name: "ولي أخرى", user_id: gB.id, phone: "0551234569" }); await ins("memberships", { user_id: gB.id, org_id: orgB, school_id: SB, role: "guardian" });
-  await ins("student_guardians", { school_id: SB, student_id: stB.id, guardian_id: grB.id, relationship: "أب", can_follow: true, can_pickup: true, verified: true });
+  await ins("student_guardians", { school_id: SB, student_id: stB.id, guardian_id: grB.id, relationship: "أ��", can_follow: true, can_pickup: true, verified: true });
   const obs = async (k: string) => must(await admin.from("sf_obligations").select("id,term,amount").eq("student_id", F[k]!).eq("year_id", Y).order("term"), "ob") as any[];
   const pay = (s: string, allocations: any[]) => owner.c.rpc("sf_collect", { _student: s, _request_key: crypto.randomUUID(), _p: { method: "cash", paid_at: day(-1), allocations } });
   must(await pay(F["B"]!, [{ obligation_id: (await obs("B"))[0].id, amount: 1500 }]), "pay B");

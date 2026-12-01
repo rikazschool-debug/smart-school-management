@@ -120,7 +120,7 @@ export function GroupPanel({ convId, myRole, onChanged }: { convId: string; myRo
           <h3 className="mb-2 font-bold">{t("ws23.gp.57")}</h3>
           {!audit.data?.length ? <p className="text-xs text-muted-foreground">{t("ws23.gp.58")}</p> : (
             <ul className="space-y-1 text-xs">
-              {audit.data.map((a) => <li key={a["id"]} className="rounded bg-muted/50 px-2 py-1">{fmtDateTime(a["created_at"])} �� {ACTION()[a["action"]] ?? a["action"]}{a["details"]?.user ? `: ${names[a["details"].user] ?? t("ws23.gp.59")}` : ""}</li>)}
+              {audit.data.map((a) => <li key={a["id"]} className="rounded bg-muted/50 px-2 py-1">{fmtDateTime(a["created_at"])} — {ACTION()[a["action"]] ?? a["action"]}{a["details"]?.user ? `: ${names[a["details"].user] ?? t("ws23.gp.59")}` : ""}</li>)}
             </ul>
           )}
         </section>

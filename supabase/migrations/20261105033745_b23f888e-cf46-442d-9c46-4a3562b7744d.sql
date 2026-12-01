@@ -11,7 +11,7 @@ begin
     raise exception 'لا يُحذف إصدار عقد؛ استخدم الإلغاء';
   end if;
   if old.status <> 'draft' and (new.data is distinct from old.data or new.effective_from is distinct from old.effective_from or new.version <> old.version) then
-    raise exception 'إصدار العقد مقفل بعد إص��اره'; end if;
+    raise exception 'إصدار العقد مقفل بعد إصداره'; end if;
   return new;
 end $$;
 create or replace function public._hr_purge_org(_org uuid) returns void language plpgsql security definer set search_path=public as $$

@@ -125,7 +125,7 @@ export function ImportButton({ kind, schoolId }: { kind: ImportKind; schoolId: s
       const missing = s.cols.filter((c) => c.required && !(raw[0] && c.h in raw[0])).map((c) => c.h);
       if (!raw.length) throw new Error("الملف لا يحتوي صفوف بيانات");
       if (missing.length) throw new Error(`أعمدة مطلوبة مفقودة: ${missing.join("، ")} — استخدم القالب`);
-      if (raw.length > 1000) throw new Error("الحد الأقصى 1000 صف في الدفعة");
+      if (raw.length > 1000) throw new Error("الحد ا��أقصى 1000 صف في الدفعة");
       const [ex, secs, deps] = await Promise.all([
         db.from(kind).select(kind === "students" ? "national_id, email" : "email").eq("school_id", schoolId),
         kind === "students" ? db.from("sections").select("id, name, grades(name), academic_years!inner(is_current)").eq("school_id", schoolId).eq("academic_years.is_current", true) : { data: [] },

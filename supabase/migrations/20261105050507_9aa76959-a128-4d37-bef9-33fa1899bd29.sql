@@ -407,7 +407,7 @@ begin
       'edit', l.requested_by = auth.uid() and l.status in ('requested','returned'),
       'cancel', (l.status in ('requested','approved','returned') and (l.requested_by = auth.uid() or (staff and _hr_l_ok(l.employee_id,'issue')))) or (l.status='issued' and staff and _hr_l_ok(l.employee_id,'issue')),
       'reissue', l.status='issued' and staff and _hr_l_ok(l.employee_id,'issue')),
-    'events', case when _full and staff then (select coalesce(jsonb_agg(jsonb_build_object('at',v.created_at,'action',v.action,'reason',v.reason,'by',coalesce(p.full_name,'��')) order by v.created_at desc),'[]')
+    'events', case when _full and staff then (select coalesce(jsonb_agg(jsonb_build_object('at',v.created_at,'action',v.action,'reason',v.reason,'by',coalesce(p.full_name,'—')) order by v.created_at desc),'[]')
        from hr_events v left join profiles p on p.id=v.actor where v.entity='letter' and v.entity_id=l.id) end);
 end $$;
 revoke all on function public._hr_l_row(hr_letters,boolean) from public, anon, authenticated;

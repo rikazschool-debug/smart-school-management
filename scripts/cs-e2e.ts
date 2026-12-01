@@ -82,7 +82,7 @@ async function main() {
   const m2 = ((await sa.c.rpc("conv_messages", { _conv: conv2, _before: null, _limit: 50 })).data ?? []) as any[];
   const autos = m2.filter((m) => m.kind === "auto");
   ok("17 welcome reply sent once on a new private chat (retry does not duplicate)", autos.length === 1, `autos=${autos.length}`);
-  ok("18 auto reply shows rule label, no staff id, not 'mine' for the principal", autos[0]?.sender_name === "رد آلي — إدارة ��لمدرسة" && autos[0]?.sender_id === null
+  ok("18 auto reply shows rule label, no staff id, not 'mine' for the principal", autos[0]?.sender_name === "رد آلي — إدارة المدرسة" && autos[0]?.sender_id === null
     && ((await pr.c.rpc("conv_messages", { _conv: conv2, _before: null, _limit: 50 })).data ?? []).filter((m: any) => m.kind === "auto").every((m: any) => !m.mine));
   await sa.c.rpc("send_message", { _conv: conv2, _body: "رسالة ثانية", _client_id: crypto.randomUUID(), _reply_to: null, _files: [] });
   ok("19 no loop / no reply to the auto message, no second welcome", (((await sa.c.rpc("conv_messages", { _conv: conv2, _before: null, _limit: 50 })).data ?? []) as any[]).filter((m) => m.kind === "auto").length === 1);
