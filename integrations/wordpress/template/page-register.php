@@ -308,7 +308,7 @@ $post_school = $_POST['school'] ?? '';
 </section>
 
 <!-- ══════════════════════════════════════════════════════
-     قسم الشروط والمس��ندات
+     قسم الشروط والمستندات
 ══════════════════════════════════════════════════════ -->
 <section id="reg-conditions" dir="rtl" style="background:linear-gradient(180deg,#f0f4ff 0%,#fff 100%);padding:72px 0 80px;">
   <div class="container">

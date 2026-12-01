@@ -35,7 +35,7 @@ async def main():
         chk("U5 preview lists recipients and no conflicts", await vp.get_by_text("معاينة النشر").count() == 1 and await vp.get_by_text("لا توجد تعارضات").count() == 1)
         await vp.get_by_role("button", name="نشر الجدول").click(); chk("U6 publish", await toast(vp, "نُشر الجدول")); await vp.wait_for_timeout(2000)
         t2 = await login(br, "t2"); await t2.goto(B + "/app/admin/duties"); await t2.wait_for_timeout(2500)
-        u7a = await t2.get_by_text("الفسحة الكبرى").count(); u7b = await t2.get_by_role("tab", name="جدول الأسبوع").count()
+        u7a = await t2.get_by_text("الفسحة ��لكبرى").count(); u7b = await t2.get_by_role("tab", name="جدول الأسبوع").count()
         chk("U7 teacher sees own published duties only, no management tabs", u7a > 0 and u7b == 0, [u7a, u7b])
         await t2.get_by_role("button", name="إقرار الاستلام").first.click(); chk("U8 acknowledge", await toast(t2, "سُجّل اطلاعك")); await t2.wait_for_timeout(1500)
         await t2.get_by_role("button", name="نُفذت").first.click(); await dialog(t2, "تمت المناوبة"); chk("U9 execution documented", await toast(t2, "وُثّق التنفيذ"))

@@ -38,7 +38,7 @@ declare r record; n int:=0; k int:=0; sent int; begin
    where b.id=any(_obligations) and b.school_id=_school and b.status='pending' and b.due_date is not null and b.due_date<_sf_today() loop
   continue when r.rem<=0;
   sent:=_sf_notify_guardians(r.student_id,_school,'تذكير بموعد السداد',
-   'يوجد مبلغ متبقٍ '||_sf_money(r.rem)||' من '||case when r.kind='transport' then '��سوم النقل' else 'الرسوم الدراسية' end||
+   'يوجد مبلغ متبقٍ '||_sf_money(r.rem)||' من '||case when r.kind='transport' then 'رسوم النقل' else 'الرسوم الدراسية' end||
    ' ('||case when r.term=1 then 'الفصل الأول' else 'الفصل الثاني' end||') للطالب '||r.full_name||' تجاوز تاريخ استحقاقه '||to_char(r.due_date,'YYYY-MM-DD')||'.',
    'sf_due:'||r.id||':'||_sf_today());
   if sent>0 then

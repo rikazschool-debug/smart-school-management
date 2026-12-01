@@ -621,7 +621,7 @@ begin
     perform _hr_pay_build(_id);
     update hr_pay_runs set rev=rev+1 where id=_id;
   elsif _action='submit' then
-    if r.status <> 'draft' or not _hr_py_ok(r.org_id,'prepare') then raise exception 'غير مصرح بإرسال ال��سير'; end if;
+    if r.status <> 'draft' or not _hr_py_ok(r.org_id,'prepare') then raise exception 'غير مصرح بإرسال المسير'; end if;
     perform _hr_pay_build(_id);
     if not exists(select 1 from hr_pay_lines where run_id=_id and status='included') then raise exception 'لا يوجد موظف مشمول في المسير'; end if;
     if exists(select 1 from hr_pay_lines where run_id=_id and status='included' and jsonb_array_length(blockers)>0) then raise exception 'يوجد موظفون بموانع يجب حلها قبل الإرسال'; end if;

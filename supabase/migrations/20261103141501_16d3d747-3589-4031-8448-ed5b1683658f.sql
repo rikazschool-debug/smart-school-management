@@ -45,7 +45,7 @@ returns integer language plpgsql security definer set search_path=public as $$
 declare r schools; n integer := 0;
 begin
   select * into r from schools where id=_id for update;
-  if r.id is null or not (is_platform_admin() or is_org_owner(r.org_id)) then raise exception 'ليست لديك صلاحية لهذا الإجراء'; end if;
+  if r.id is null or not (is_platform_admin() or is_org_owner(r.org_id)) then raise exception 'ليست ل��يك صلاحية لهذا الإجراء'; end if;
   if r.is_active = _active then return 0; end if;
   if not _active then
     if nullif(trim(coalesce(_reason,'')),'') is null then raise exception 'سبب الإيقاف مطلوب'; end if;

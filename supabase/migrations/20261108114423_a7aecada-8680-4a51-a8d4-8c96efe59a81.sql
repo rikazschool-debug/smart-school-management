@@ -93,7 +93,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
     jsonb_build_object('key','people','label','إدارة الأشخاص — البطاقة والملاحظات والوسوم','parent','school_admin',
       'actions',jsonb_build_array('view','notes_view','notes_add','notes_edit_others','tags_manage','tags_assign','bulk','export'),'scopes',jsonb_build_array('branch','org'),
       'labels',jsonb_build_object('view','فتح البطاقة الجانبية','notes_view','عرض الملاحظات الداخلية','notes_add','إضافة ملاحظات وتعديل ملاحظاته',
-        'notes_edit_others','تعديل أو إزالة ملاحظات الآخرين','tags_manage','إدارة قاموس الوسوم (مستوى المجموعة)','tags_assign','تعيين الوسوم وإزالتها',
+        'notes_edit_others','تعديل أو إز��لة ملاحظات الآخرين','tags_manage','إدارة قاموس الوسوم (مستوى المجموعة)','tags_assign','تعيين الوسوم وإزالتها',
         'bulk','الإجراءات الجماعية','export','تصدير المحددين'))))
   from (select _perm_catalog_v6() b) x $$;
 

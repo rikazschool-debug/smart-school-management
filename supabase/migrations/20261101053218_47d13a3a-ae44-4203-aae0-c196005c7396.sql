@@ -74,7 +74,7 @@ end $$;
 create or replace function public.revoke_invitation(_id uuid) returns void language plpgsql security definer set search_path=public as $$
 declare r record; begin
   select * into r from invitations where id=_id for update;
-  if r is null or not is_org_owner(r.org_id) then raise exception '��ير مصرح: الدعوات لمالك المؤسسة فقط'; end if;
+  if r is null or not is_org_owner(r.org_id) then raise exception 'غير مصرح: الدعوات لمالك المؤسسة فقط'; end if;
   if r.accepted_at is not null then raise exception 'الدعوة مقبولة مسبقًا'; end if;
   update invitations set revoked_at=coalesce(revoked_at, now()) where id=_id;
   perform _access_audit(r.org_id, r.school_id, 'invite_revoke', null, null, _id, jsonb_build_object('needs_review', r.needs_review), jsonb_build_object('revoked', true), null);

@@ -444,7 +444,7 @@ function Shell() {
           <div className={`relative flex min-w-0 items-center ${schoolAppearance ? "col-span-2 row-start-2 sm:order-1 sm:max-w-[45%]" : "flex-1 sm:flex-none"}`}>
             <Building2 aria-hidden className="pointer-events-none absolute right-3 size-4 text-primary" />
             <label className="sr-only" htmlFor="ctx">{t("header.switchContext")}</label>
-            {groupView ? <span className="flex min-h-9 items-center rounded-full border bg-card pr-9 pl-4 text-sm font-medium shadow-sm">{ROLE_LABELS[active.role]} �� {active.orgName}</span> : <select
+            {groupView ? <span className="flex min-h-9 items-center rounded-full border bg-card pr-9 pl-4 text-sm font-medium shadow-sm">{ROLE_LABELS[active.role]} · {active.orgName}</span> : <select
               id="ctx"
               title={t("header.switchContext")}
               className={selectCls("w-full min-w-0 rounded-full bg-card pr-9 font-medium shadow-sm sm:w-auto sm:max-w-md", true)}
@@ -533,7 +533,7 @@ function Onboarding({ onSignOut }: { onSignOut: () => void }) {
         <div>
           <h1 className="font-display text-2xl">{tl("مرحبًا بك في ركاز")}</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            {tl("لا توجد لك عضوية بعد. إن كانت مدرستك قد دعتك، اطلب منهم التأكد من بريدك ثم حدّث الصفحة. أو سجّل مؤسستك الآن لتصبح مالكها.")}
+            {tl("لا توجد لك عضوية بعد. إن كانت مدرستك قد دعتك، اطلب منهم التأكد من بريدك ثم حدّث الصفحة. أو ��جّل مؤسستك الآن لتصبح مالكها.")}
           </p>
         </div>
         <form

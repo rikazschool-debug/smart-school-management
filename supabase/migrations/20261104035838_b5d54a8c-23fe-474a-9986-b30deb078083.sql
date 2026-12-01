@@ -89,7 +89,7 @@ insert into public.perm_roles(key,name,description) values
  ('maint_follow_school','مسؤول متابعة صيانة المدارس','يسند الطلبات ويعتمد إنجاز صيانة المدارس'),
  ('maint_follow_bus','مسؤول متابعة صيانة الباصات','يسند الطلبات ويعتمد إنجاز صيانة الباصات'),
  ('maint_follow_all','مسؤول متابعة الصيانة','متابعة صيانة المدارس والباصات معًا'),
- ('transport_officer','مسؤول حركة النقل بالمدرسة','بيانات باصات الفرع وطلبات صيانتها وإعادتها للخدمة')
+ ('transport_officer','مسؤول حركة النقل ب��لمدرسة','بيانات باصات الفرع وطلبات صيانتها وإعادتها للخدمة')
 on conflict do nothing;
 insert into public.perm_role_grants(role_id,section,action,scope)
 select r.id,g.s,g.a,'branch' from public.perm_roles r join (values

@@ -31,7 +31,7 @@ async def main():
         await q.goto(f"{B}/app/auto-reports/{F['report']}")
         await expect(q.get_by_role("link", name="الشاشة الرئيسية").or_(q.get_by_role("button", name="الشاشة الرئيسية")).first).to_be_visible(timeout=30_000)
         await expect(q.get_by_text("فحص طفايات").or_(q.get_by_text("حاضر", exact=True))).to_have_count(0)
-        check("another group's manager cannot read the first group's report", await q.get_by_text("بانتظار ال��راجعة").count() == 0); await q.screenshot(path=f"{D}/4-outsider-report.png")
+        check("another group's manager cannot read the first group's report", await q.get_by_text("بانتظار المراجعة").count() == 0); await q.screenshot(path=f"{D}/4-outsider-report.png")
         m = await page(390, 844)
         await sign_in(m, B, F["owner"], F["pw"], "/app/automation?tab=rules")
         await expect(m.get_by_text("صيانة قبل تجديد الشهادات").first).to_be_visible(timeout=30_000)
