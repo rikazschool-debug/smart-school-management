@@ -127,7 +127,7 @@ export function readiness(input: TTInput, mode: "fill" | "redistribute"): ReadyI
   for (const c of input.courses) {
     if (!c.teacher_id) { out.push({ level: "warn", text: `${c.subject} — ${c.section}: لا يوجد تكليف معتمد ساري؛ لن يُوزَّع` }); continue; }
     if (c.teacher_count > 1) out.push({ level: "warn", text: `${c.subject} — ${c.section}: أكثر من معلم مكلف؛ يُستخدم ${m.teacher.get(c.teacher_id)?.name}` });
-    if (c.needs_double && c.weekly < 2) out.push({ level: "warn", text: `${c.subject} — ${c.section}: الحصة المزدوجة تتطلب حصتين أسبوعيًا على الأقل` });
+    if (c.needs_double && c.weekly < 2) out.push({ level: "warn", text: `${c.subject} — ${c.section}: ال��صة المزدوجة تتطلب حصتين أسبوعيًا على الأقل` });
     need.set(c.teacher_id, (need.get(c.teacher_id) ?? 0) + c.weekly);
     if (c.room_kind) {
       const rs = input.rooms.filter((r) => r.kind === c.room_kind);

@@ -511,7 +511,7 @@ create or replace function public.start_direct_conversation(_school uuid, _other
 declare cid uuid; key text; org uuid := school_org(_school); begin
   if _other = auth.uid() then raise exception 'لا يمكن مراسلة نفسك'; end if;
   if not _eligible_staff(org, _school, auth.uid()) or not _eligible_staff(org, _school, _other) then raise exception 'المراسلة الداخلية متاحة بين موظفي المدرسة الساريين فقط'; end if;
-  if not coalesce((select staff_direct_enabled from comm_settings where school_id=_school), true) and not can_manage_school(_school) then raise exception 'أوقفت الإدارة الرسائل الخاصة بين الموظفين؛ استخدم مجموعات العمل'; end if;
+  if not coalesce((select staff_direct_enabled from comm_settings where school_id=_school), true) and not can_manage_school(_school) then raise exception 'أوقفت ال��دارة الرسائل الخاصة بين الموظفين؛ استخدم مجموعات العمل'; end if;
   key := 'direct:' || _school || ':' || least(auth.uid(), _other) || ':' || greatest(auth.uid(), _other);
   insert into conversations(org_id, school_id, kind, dedupe_key, created_by) values (org, _school, 'direct', key, auth.uid())
     on conflict (dedupe_key) do nothing returning id into cid;

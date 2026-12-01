@@ -71,7 +71,7 @@ export const speakArabic = createServerFn({ method: "POST" })
       const msg = await res.text().catch(() => "");
       throw new Error(
         res.status === 402
-          ? "نفد رصيد خدمة الصوت"
+          ? "نف�� رصيد خدمة الصوت"
           : res.status === 429
             ? "ضغط على خدمة الصوت، حاول بعد قليل"
             : `تعذّر توليد الصوت (${res.status}) ${msg.slice(0, 120)}`,

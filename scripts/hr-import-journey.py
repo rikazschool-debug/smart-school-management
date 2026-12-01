@@ -63,7 +63,7 @@ async def main():
         body = await o.locator("table").inner_text()
         check("4 preview: Arabic names shown", "سارة بنت عبدالله العتيبي" in body and "خالد بن محمد القحطاني" in body)
         check("5 preview flags missing name, unknown school, in-file duplicate, bad date",
-              "الاسم مطلوب" in body and "مدرسة غير معروفة" in body and "مكرر في الملف" in body and "تاريخ التعيين غير صحيح" in body, body)
+              "الاسم مطلوب" in body and "مدرسة غير معروفة" in body and "مكرر في الملف" in body and "تاريخ التعيي�� غير صحيح" in body, body)
         check("6 owner: branch B row valid (org scope) → 3 ready", await o.get_by_role("button", name="حفظ 3 صفًا صالحًا").count() == 1)
         await o.screenshot(path=SH + "1_owner_preview.png")
         # network failure on the first save → automatic retry, no duplicate
@@ -81,7 +81,7 @@ async def main():
         check("7 save result: 3 added after a dropped request + double click", body.count("أُضيف") == 3, body)
         rows = db("")
         names = [r["full_name"] for r in rows]
-        check("8 database: each valid row saved once", sorted(names) == sorted(["سارة بنت عب��الله العتيبي", "خالد بن محمد القحطاني", "ريم الدوسري"]), names)
+        check("8 database: each valid row saved once", sorted(names) == sorted(["سارة بنت عبدالله العتيبي", "خالد بن محمد القحطاني", "ريم الدوسري"]), names)
         s = next((r for r in rows if r["employee_no"] == "E0100"), {})
         k = next((r for r in rows if r["employee_no"] == "E0101"), {})
         check("9 leading zeros kept (ID + phone), dd/mm/yyyy date parsed", s.get("national_id") == "0012300001" and s.get("phone") == "0501234567" and k.get("national_id") == "0098700002" and k.get("hire_date") == "2026-09-01", (s, k))

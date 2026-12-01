@@ -27,7 +27,7 @@ async function user(tag: string, name: string) {
   users[tag] = { id: s.user.id, email, password: pw, session: s.session }; return { c, id: s.user.id as string };
 }
 process.on("uncaughtException", async (e) => { console.error("setup failed:", e.message); for (const u of Object.values(users)) await admin.auth.admin.deleteUser(u.id).catch(() => undefined); process.exit(1); });
-const owner = await user("owner", "مدير النظام التجريبي"), acc = await user("accountant", "محاسب تجريبي"), parent = await user("guardian", "عبدالله ولي أم�� تجريبي");
+const owner = await user("owner", "مدير النظام التجريبي"), acc = await user("accountant", "محاسب تجريبي"), parent = await user("guardian", "عبدالله ولي أمر تجريبي");
 const org = must(await owner.c.rpc("create_organization", { _org_name: `دورة مالية تجريبية ${run}`, _school_name: "مدرسة الدورة أ" }), "org") as string;
 const A = must(await admin.from("schools").select("id").eq("org_id", org).single(), "school")!.id as string;
 const B = must(await admin.from("schools").insert({ org_id: org, name: "مدرسة الدورة ب" }).select("id").single(), "schoolB")!.id as string;

@@ -28,7 +28,7 @@ create or replace function public._perm_catalog_v13() returns jsonb language sql
   select jsonb_set(b, '{sections}', (b->'sections') || jsonb_build_array(
     jsonb_build_object('key','customer_service','label','خدمة العملاء','parent','school_admin',
       'actions',jsonb_build_array('handle'),'scopes',jsonb_build_array('branch','org'),
-      'labels',jsonb_build_object('handle','عرض التذاكر المسندة ��ليه والرد عليها وتحديث حالتها'))))
+      'labels',jsonb_build_object('handle','عرض التذاكر المسندة إليه والرد عليها وتحديث حالتها'))))
   from (select _perm_catalog_v12() b offset 0) x $$;
 create or replace function public.perm_catalog() returns jsonb language sql stable security definer set search_path=public as $$
   select jsonb_set(b, '{sections}', (b->'sections') || jsonb_build_array(

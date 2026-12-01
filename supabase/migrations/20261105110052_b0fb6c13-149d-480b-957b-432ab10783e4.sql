@@ -431,7 +431,7 @@ begin
     if a.status <> 'approved' or a.payment_status <> 'pending_link' then raise exception 'السلفة ليست بانتظار تأكيد الصرف'; end if;
     if not _hr_py_ok(a.org_id,'pay') then raise exception 'غير مصرح بتأكيد الصرف'; end if;
     select finance_link into lk from hr_pay_settings where org_id=a.org_id;
-    if lk is null then raise exception 'بانتظار إعداد الربط المالي: لا يُؤكد الصرف قبل أن يسجل المالك الربط المعتمد'; end if;
+    if lk is null then raise exception 'بانتظار إعداد الربط المالي: لا يُؤك�� الصرف قبل أن يسجل المالك الربط المعتمد'; end if;
     if length(btrim(coalesce(_ref,''))) < 2 then raise exception 'اكتب مرجع الصرف'; end if;
     update hr_advances set payment_status='paid', payment_ref=btrim(_ref), paid_by=auth.uid(), paid_at=now(), rev=rev+1 where id=_id;
     perform _hr_log(a.org_id,'advance',_id,'pay',null,jsonb_build_object('ref',btrim(_ref)),null);
@@ -478,7 +478,7 @@ begin
       if l->>'period' = 'monthly' then
         items := items || jsonb_build_array(jsonb_build_object('label', coalesce(nullif(l->>'label',''), case l->>'kind' when 'basic' then 'الأجر الأساسي' else 'بدل' end), 'kind','earning','amount',round((l->>'amount')::numeric,2),'source','contract'));
         if l->>'kind'='basic' and basic is null then basic := (l->>'amount')::numeric; end if;
-        if cur is null then cur := l->>'currency'; elsif cur <> l->>'currency' then blk := blk || jsonb_build_array(jsonb_build_object('code','currency','msg','عم��ات مختلفة في بنود العقد')); end if;
+        if cur is null then cur := l->>'currency'; elsif cur <> l->>'currency' then blk := blk || jsonb_build_array(jsonb_build_object('code','currency','msg','عملات مختلفة في بنود العقد')); end if;
       else
         notes := notes || jsonb_build_array('بند «' || coalesce(l->>'label','') || '» ' || case l->>'period' when 'annual' then 'سنوي' else 'لمرة واحدة' end || ' لا يدخل المس��ر آليًا؛ يُضاف بقرار عند استحقاقه');
       end if;

@@ -63,7 +63,7 @@ begin
     -- same ID number but no verified link: never merge silently — stop for review
     if nid is not null and c.national_id = nid and pg_trigger_depth() = 1 then
       raise exception 'تعارض يحتاج مراجعة: الاسم المعروض لسجل آخر بنفس رقم الهوية غير مرتبط بالحساب نفسه'
-        using errcode='23505', hint = 'اربط الحساب يدويًا إن كان الشخص نفسه، أو اكتب اسمًا معروضًا مختلفًا';
+        using errcode='23505', hint = 'اربط الحساب يدويًا إن كان الشخص نفسه، أو اكتب اسمًا معروضًا مختل��ًا';
     end if;
     if NEW.display_name_manual or tries > 3 then
       raise exception 'الاسم المعروض غير متاح' using errcode='23505', hint = 'مقترح: '||_dn_suggest(o,NEW.display_name,uid,nid);

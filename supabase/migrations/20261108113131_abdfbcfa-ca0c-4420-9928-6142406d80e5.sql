@@ -206,7 +206,7 @@ create or replace function public.people_dn_check(_org uuid, _name text, _user u
 declare c person_display_names;
 begin
   if auth.uid() is null or not exists(select 1 from memberships m where m.org_id=_org and m.user_id=auth.uid() and m.is_active and m.role not in ('student','guardian'))
-     and not is_org_owner(_org) then raise exception '��يست لديك صلاحية لهذا الإجراء' using errcode='42501'; end if;
+     and not is_org_owner(_org) then raise exception 'ليست لديك صلاحية لهذا الإجراء' using errcode='42501'; end if;
   if _dn_clean(_name) is null then return jsonb_build_object('ok',true); end if;
   select * into c from person_display_names where org_id=_org and norm=_dn_norm(_name);
   if c.org_id is null or _dn_same(c,_user,nullif(_nid,'')) then return jsonb_build_object('ok',true); end if;

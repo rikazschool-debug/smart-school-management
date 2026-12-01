@@ -283,7 +283,7 @@ declare nid uuid; s date := nullif(_p->>'start_date','')::date; e date := nullif
 begin
   if not _hr_in_org(_org,'manage') then raise exception 'إدارة الوثائق تحتاج صلاحية على مستوى المؤسسة'; end if;
   if not exists(select 1 from hr_in_companies where id=c and org_id=_org) then raise exception 'اختر شركة التأمين'; end if;
-  if length(btrim(coalesce(_p->>'policy_no',''))) < 1 then raise exception 'اكتب رقم الوثيقة'; end if;
+  if length(btrim(coalesce(_p->>'policy_no',''))) < 1 then raise exception 'اكتب رق�� الوثيقة'; end if;
   if s is null or e is null or e <= s then raise exception 'تاريخ الانتهاء بعد تاريخ السريان'; end if;
   if _id is null then
     insert into hr_in_policies(org_id,company_id,policy_no,start_date,end_date,alert_days,notes,renewal_of,created_by)
@@ -324,7 +324,7 @@ begin
   if k='employee' then
     if e.status<>'active' then raise exception 'الموظف ليس على رأس العمل'; end if;
     if exists(select 1 from hr_in_members m join hr_in_policies q on q.id=m.policy_id where m.employee_id=_emp and m.kind='employee'
-       and m.start_date <= coalesce(en,p.end_date) and coalesce(m.end_date,q.end_date) >= s) then raise exception 'للموظف تغطية متداخلة في ��لفترة نفسها'; end if;
+       and m.start_date <= coalesce(en,p.end_date) and coalesce(m.end_date,q.end_date) >= s) then raise exception 'للموظف تغطية متداخلة في الفترة نفسها'; end if;
     insert into hr_in_members(org_id,policy_id,class_id,employee_id,kind,member_no,start_date,end_date,created_by)
       values(p.org_id,p.id,_class,_emp,'employee',nullif(btrim(coalesce(_p->>'member_no','')),''),s,en,auth.uid()) returning id into nid;
   else

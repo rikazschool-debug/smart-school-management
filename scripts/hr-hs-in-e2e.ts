@@ -87,7 +87,7 @@ try {
   const ov = (await ins.c.rpc("hr_in_overview", { _org: org })).data as any;
   const pol = ov.policies.find((p: any) => p.id === POL); const VIP = pol.classes.find((c: any) => c.name === "VIP").id, CB = pol.classes.find((c: any) => c.name === "B").id;
   check("policy expiring within alert days", pol.state === "expiring" && ov.integration === "not_connected", pol);
-  check("dependent without employee coverage refused", has(await ins.c.rpc("hr_in_member_add", { _class: VIP, _emp: E1, _p: { kind: "dependent", dep_name: "سارة", dep_relation: "daughter" } }), "يحتاج تغطية"));
+  check("dependent without employee coverage refused", has(await ins.c.rpc("hr_in_member_add", { _class: VIP, _emp: E1, _p: { kind: "dependent", dep_name: "سارة", dep_relation: "daughter" } }), "يحتاج ت��طية"));
   check("member outside policy dates refused", has(await ins.c.rpc("hr_in_member_add", { _class: VIP, _emp: E1, _p: { start_date: day(-200) } }), "خارج مدة"));
   const M1 = (await ins.c.rpc("hr_in_member_add", { _class: VIP, _emp: E1, _p: { member_no: "MN123456", start_date: day(-50) } })).data as string; check("employee covered", !!M1);
   check("overlapping coverage refused", has(await ins.c.rpc("hr_in_member_add", { _class: CB, _emp: E1, _p: { start_date: day(-10) } }), "متداخلة"));
