@@ -67,7 +67,7 @@ async def main():
         n = len([r for r in rows(await dl(p, "Excel", D + "req-q.xlsx")) if r and r[0] == "نموذج تصدير"])
         chk("Q9 search applied (20 by vice principal)", n == 20, n)
         await p.get_by_label("بحث في الطلبات").fill(""); await p.wait_for_timeout(2000)
-        await dl(p, "��نز��ل PDF", D + "req.pdf")
+        await dl(p, "تنزيل PDF", D + "req.pdf")
         await br.close()
     print(f"{sum(res)}/{len(res)}")
 asyncio.run(main())

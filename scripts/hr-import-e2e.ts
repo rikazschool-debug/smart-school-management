@@ -24,7 +24,7 @@ try {
   const owner = await user("owner"), pr = await user("pr");
   const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة استيراد", _school_name: "فرع أ" })).data; orgs.push(org);
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
-  const B = (await admin.from("schools").insert({ org_id: org, name: "فرع ب" }).select().single()).data!.id; tr.addSchool(B);
+  const B = (await admin.from("schools").insert({ org_id: org, name: "فرع ��" }).select().single()).data!.id; tr.addSchool(B);
   await admin.from("memberships").insert({ user_id: pr.id, org_id: org, school_id: A, role: "principal" });
   await owner.c.rpc("perm_override_set", { _org: org, _user: pr.id, _section: "hr_employees", _action: "create", _effect: "grant", _scope: "branch", _reason: "اختبار" });
   const save = (u: any, p: any) => u.c.rpc("hr_employee_save", { _org: org, _id: null, _p: p, _reason: "استيراد اختبار" });

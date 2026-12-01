@@ -210,7 +210,7 @@ create or replace function private.sv5_import_confirm(_measure uuid, _rows jsonb
 declare m sv5_measures; c jsonb; x jsonb; imp uuid; ex sv5_results; n_ins int:=0; n_rep int:=0; begin
  m:=private._sv5_get(_measure,true); if m.origin='system' then raise exception 'نتائج الاختبار تُقرأ من النظام ولا تُستورد'; end if;
  perform 1 from sv5_measures where id=m.id for update;
- if md5(_rows::text||coalesce(_replace,false)::text||m.rev::text) is distinct from _fp then raise exception 'تغيّر الملف أو ��لمقياس بعد المعاينة؛ أعد المعاينة قبل التأكيد'; end if;
+ if md5(_rows::text||coalesce(_replace,false)::text||m.rev::text) is distinct from _fp then raise exception 'تغيّر الملف أو المقياس بعد المعاينة؛ أعد المعاينة قبل التأكيد'; end if;
  c:=private._sv5_check(m,_rows,coalesce(_replace,false));
  insert into sv5_imports(measure_id,file_name,total,imported,failed,duplicates,existing,replaced,fp,actor) values(m.id,left(coalesce(nullif(trim(_file),''),'ملف'),200),jsonb_array_length(c),0,0,0,0,0,_fp,auth.uid()) returning id into imp;
  for x in select * from jsonb_array_elements(c) loop
@@ -306,7 +306,7 @@ declare a sv5_measures; b sv5_measures; why text[]:='{}'; warn text[]:='{}'; sa 
  if a.subject_id<>b.subject_id then why:=why||'المادة مختلفة'; end if;
  if a.scale_max<>b.scale_max then why:=why||format('سلم الدرجات مختلف (%s مقابل %s)',a.scale_max,b.scale_max); end if;
  if (a.kind=any(std) or b.kind=any(std)) and a.kind<>b.kind then why:=why||'نوع القياس مختلف (اختبار وطني/معياري مقابل اختبار آخر)'; end if;
- if a.grade_id<>b.grade_id then warn:=warn||'الصف مختلف: الفئة ليست نفسها'; end if;
+ if a.grade_id<>b.grade_id then warn:=warn||'الصف مخت��ف: الفئة ليست نفسها'; end if;
  if a.kind<>b.kind and not (a.kind=any(std) or b.kind=any(std)) then warn:=warn||'نوعا الاختبار مختلفان؛ تأكد أن الأداتين تقيسان المحتوى نفسه'; end if;
  select count(*) filter (where status='present'), avg(score) filter (where status='present') into pa, ma from private._sv5_scores(a.id);
  select count(*) filter (where status='present'), avg(score) filter (where status='present') into pb, mb from private._sv5_scores(b.id);

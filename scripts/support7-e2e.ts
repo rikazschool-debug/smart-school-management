@@ -20,7 +20,7 @@ const notif = async (u: string, like: string) => ((await admin.from("notificatio
 // catalog
 const cat = (await owner.rpc("perm_catalog")).data as any;
 const sec = cat?.sections?.find((s: any) => s.key === "support");
-check("1 permission tree has «الد��م الفني والمساعدة» with separate actions", cat?.areas?.some((a: any) => a.key === "support")
+check("1 permission tree has «الدعم الفني والمساعدة» with separate actions", cat?.areas?.some((a: any) => a.key === "support")
   && ["view", "create", "assign", "transfer", "status", "follow", "followers", "export", "settings"].every((a) => sec?.actions.includes(a)), sec);
 
 // defaults

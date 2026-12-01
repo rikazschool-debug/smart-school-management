@@ -228,7 +228,7 @@ declare t evt_tpls; clean jsonb; prev jsonb; begin
   end if;
   prev := coalesce((select body from evt_tpl_versions where tpl_id=t.id and version=t.version),
                    case when _school is not null then _evt_tpl_eff(_school,_kind)->'body' end, _evt_tpl_default(_kind));
-  if t.version > 0 and prev = clean then raise exception 'لا ��غي��رات منذ آخر نشر'; end if;
+  if t.version > 0 and prev = clean then raise exception 'لا تغييرات منذ آخر نشر'; end if;
   update evt_tpls set version=version+1, draft=clean, use_custom=true, updated_by=auth.uid(), updated_at=now() where id=t.id returning * into t;
   insert into evt_tpl_versions(tpl_id, version, body, published_by) values (t.id, t.version, clean, auth.uid());
   insert into evt_tpl_log(tpl_id, action, actor, details) values (t.id, 'publish', auth.uid(), _evt_tpl_diff(prev, clean) || jsonb_build_object('version', t.version));

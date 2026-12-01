@@ -199,7 +199,7 @@ declare v cv_visits;
 begin
   select * into v from cv_visits where id=_id for update;
   if v.id is null or not (v.evaluator_id=auth.uid() or _cv_can(v,'edit')) then raise exception 'غير مصرح'; end if;
-  if v.status='approved' and not _cv_can(v,'edit') then raise exception 'الزيارة معتمدة'; end if;
+  if v.status='approved' and not _cv_can(v,'edit') then raise exception 'الزي��رة معتمدة'; end if;
   update cv_visits set improvement_plan=nullif(trim(_plan),''), follow_up=_follow, subject=coalesce(nullif(trim(_subject),''),subject), section=coalesce(nullif(trim(_section),''),section), visit_type=coalesce(nullif(trim(_type),''),visit_type), updated_at=now() where id=_id;
   insert into cv_events(visit_id,actor,action,details) values(_id,auth.uid(),'plan',jsonb_build_object('follow_up',_follow));
 end $$;
@@ -323,7 +323,7 @@ begin
   if coalesce(trim(_title),'')='' or jsonb_typeof(_items)<>'array' or jsonb_array_length(_items)=0 then raise exception 'العنوان والبنود مطلوبة'; end if;
   for i in select * from jsonb_array_elements(_items) loop
     if coalesce(i->>'code','')='' or coalesce(trim(i->>'text'),'')='' then raise exception 'لكل بند رمز ونص'; end if;
-    if i->>'code' = any(codes) then raise exception 'رمز بند مك��ر'; end if; codes := codes || (i->>'code');
+    if i->>'code' = any(codes) then raise exception 'رمز بند مكرر'; end if; codes := codes || (i->>'code');
     if i ? 'weight' and (i->>'weight')::numeric <= 0 then raise exception 'الوزن يجب أن يكون موجبًا'; end if;
   end loop;
   select id into _id from ev_forms where org_id=_org and kind=_kind and role_key=_role and status='draft';

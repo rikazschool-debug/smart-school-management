@@ -95,7 +95,7 @@ export function validateRows(kind: ImportKind, raw: Row[], existing: { ids: Set<
       if (nid && (seenId.has(nid) || existing.ids.has(nid))) e.push("رقم الهوية مكرر");
       if (nid) seenId.add(nid);
       if (d["birth_date"] && !isDate(d["birth_date"])) e.push("تاريخ الميلاد بصيغة YYYY-MM-DD");
-      if (d["gender"] && !["ذكر", "أنثى"].includes(d["gender"])) e.push("الجنس: ذكر أو أنثى");
+      if (d["gender"] && !["ذكر", "أنثى"].includes(d["gender"])) e.push("الجنس: ذ��ر أو أنثى");
       if (d["section"]) { out.section_id = lookups.sections.get(String(d["section"]).replace(/\s*\/\s*/, "/")) ?? null; if (!out.section_id) e.push("الشعبة غير موجودة في السنة الحالية"); }
     } else if (d["department"]) {
       out.department_id = lookups.departments.get(d["department"]) ?? null;
