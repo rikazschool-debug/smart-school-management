@@ -190,7 +190,7 @@ declare r jsonb; i int:=0; out jsonb:='[]'; sid uuid; sid2 uuid; st text; sc num
      select * into x from sv5_items where measure_id=m.id and code=k; if x.id is null then err:='سؤال غير معرّف: '||k; exit; end if;
      if nullif(trim(coalesce(v,'')),'') is null then continue; end if;
      if x.mcq then if not trim(v) = any(x.options) then err:='إجابة غير صحيحة الشكل للسؤال '||k; exit; end if; itm:=itm||jsonb_build_object(k,trim(v));
-     elsif trim(v) !~ '^[0-9]+(\.[0-9]+)?$' or trim(v)::numeric>x.max_score then err:='درجة ��لسؤال '||k||' غير صالحة'; exit; else itm:=itm||jsonb_build_object(k,trim(v)::numeric); end if;
+     elsif trim(v) !~ '^[0-9]+(\.[0-9]+)?$' or trim(v)::numeric>x.max_score then err:='درجة السؤال '||k||' غير صالحة'; exit; else itm:=itm||jsonb_build_object(k,trim(v)::numeric); end if;
     end loop; end if; end if;
   ex:=null; if err is null then select * into ex from sv5_results where measure_id=m.id and student_id=sid; end if;
   out:=out||jsonb_build_object('row',coalesce((r->>'row')::int,i),'student_id',sid,'student',nm,'status',st,'score',sc,'items',itm,'error',err,'warning',warn,

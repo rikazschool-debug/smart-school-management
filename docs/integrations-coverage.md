@@ -67,7 +67,7 @@
 | الإدارة المركزية | المالية والمحاسبة | حسابات الطلاب | الخصومات المعتمدة (`discounts`) | `/api/public/v1/discounts` | قراءة | `id` `year_key` `name` `description` `kind` `value_type` `value` `starts` `ends` `automatic` `active` `updated_at` | finance |  |
 | الإدارة المركزية | المالية والمحاسبة | العهد والمشتريات | طلبات المشتريات والعهد (`procurement_requests`) | `/api/public/v1/procurement_requests` | قراءة | `id` `school_id` `ref` `kind` ●`amount` `purpose` `supplier` `status` `submitted_at` `decided_at` `updated_at` | finance |  |
 | الإدارة المركزية | إدارة المدارس | الوثائق والعقود | وثائق المجموعة وتواريخ انتهائها (`org_documents`) | `/api/public/v1/org_documents` | قراءة | `id` `school_id` `kind` `name` ●`doc_no` `issuer` `issued_on` `expires_on` `days_left` `updated_at` | — | بيانات الوثيقة وتاريخ انتهائها فقط؛ الملفات والوثائق المؤرشفة لا تظهر |
-| الإدارة المركزية | المالية والمحاسبة | العهد والمشتريات | فواتير المصروفات (`procurement_expenses`) | `/api/public/v1/procurement_expenses` | قراءة | `id` `school_id` `ref` `description` `supplier` `invoice_no` `invoice_date` ●`net` ●`vat` ●`total` `status` `decided_at` `updated_at` | finance | المسودات لا تظهر |
+| الإدارة المركزية | المالية والمحاسبة | الع��د والمشتريات | فواتير المصروفات (`procurement_expenses`) | `/api/public/v1/procurement_expenses` | قراءة | `id` `school_id` `ref` `description` `supplier` `invoice_no` `invoice_date` ●`net` ●`vat` ●`total` `status` `decided_at` `updated_at` | finance | المسودات لا تظهر |
 | الإدارة المركزية | المالية والمحاسبة | العهد والمشتريات | العهد المالية (`custodies`) | `/api/public/v1/custodies` | قراءة | `id` `school_id` `ref` `holder_id` `purpose` ●`amount` `settle_due` `status` `updated_at` | finance | المسودات لا تظهر |
 | الإدارة المركزية | النقل المدرسي وصيانة المركبات | الأسطول | الباصات (`buses`) | `/api/public/v1/buses` | قراءة | `id` `school_id` `code` `plate` `model` `capacity` `odometer` `op_status` `next_service_date` `next_service_km` `inspection_date` `license_expiry` `active` `updated_at` | operations |  |
 | الإدارة المركزية | النقل المدرسي وصيانة المركبات | صيانة المركبات | طلبات صيانة الباصات (`bus_maintenance`) | `/api/public/v1/bus_maintenance` | قراءة، إضافة باعتماد | `id` `school_id` `ref` `title` `description` `priority` `category_id` `subcategory_id` `status` `bus_id` `odometer` `bus_location` `progress` `expected_done` ●`est_cost` ●`actual_cost` `submitted_at` `closed_at` `updated_at` | operations | الطلب الوارد ينتظر اعتماد مدير النظام ثم يُنشأ عبر مسار تقديم طلبات الصيانة |
@@ -92,7 +92,7 @@
 | البوابة والاستلام (`gate`) | مغطى | حركة البوابة والاستئذان، المفوضون بالاستلام |
 | الدعم الفني — المكالمات (Maqsam) (`calls`) | مستبعد | سجل المكالمات يحوي أرقام هواتف وتسجيلات؛ لا تُحفظ مؤشرات مجمعة موثوقة لكل مدرسة |
 | مجموعات المدرسة (`groups`) | مستبعد | المحادثات لا تُتاح عبر API |
-| الصحة المدرسية — الملف الصحي للطلاب (`health`) | ��غطى جزئيًا | التقويم الصحي التوعوي، مؤشرات العيادة المدرسية (مجمعة) — محجوب: الملفات الصحية والحالات والأدوية وتفاصيل الزيارات الفردية |
+| الصحة المدرسية — الملف الصحي للطلاب (`health`) | مغطى جزئيًا | التقويم الصحي التوعوي، مؤشرات العيادة المدرسية (مجمعة) — محجوب: الملفات الصحية والحالات والأدوية وتفاصيل الزيارات الفردية |
 | الوسوم وبطاقات الأشخاص والملاحظات (`people`) | مستبعد | ملاحظات ووسوم داخلية لا تظهر للأشخاص ولا في التصدير |
 | التواصل — خدمة العملاء (`cs_comm`) | مستبعد | محتوى المحادثات وأرقام التواصل شخصية، والمحادثات على مستوى المجموعة دون ربط موثوق بالمدرسة |
 | الإشعارات (`notices`) | مغطى | الأخبار والإعلانات |

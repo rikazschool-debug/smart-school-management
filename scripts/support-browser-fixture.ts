@@ -60,7 +60,7 @@ const mkUser = async (tag: string, name: string) => {
   U[tag] = { id: r.data.user!.id, email, c }; return U[tag];
 };
 const owner = await mkUser("owner", "مالك تجريبي"), pr1 = await mkUser("pr1", "مدير فرع أ"), pr2 = await mkUser("pr2", "مدير فرع ب"),
-  tch = await mkUser("tch", "معلم فرع أ"), tch2 = await mkUser("tch2", "معلمة مساندة"), tchB = await mkUser("tchB", "معلم فرع ب"), stu = await mkUser("stu", "طالب تجريبي"),
+  tch = await mkUser("tch", "معلم ف��ع أ"), tch2 = await mkUser("tch2", "معلمة مساندة"), tchB = await mkUser("tchB", "معلم فرع ب"), stu = await mkUser("stu", "طالب تجريبي"),
   pa = await mkUser("pa", "مشرف المنصة"), owner2 = await mkUser("owner2", "مالك مؤسسة أخرى");
 const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة تجربة الدعم", _school_name: "فرع أ التجريبي" })).data;
 const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id;

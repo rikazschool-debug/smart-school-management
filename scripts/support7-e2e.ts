@@ -93,7 +93,7 @@ const s1 = await a1.storage.from("rikaz-files").createSignedUrl(frec.storage_pat
 check("34 follower gets a temporary link for the attachment", !s1.error && !!s1.data?.signedUrl, s1.error);
 check("35 other org cannot download the attachment", !!(await other.storage.from("rikaz-files").createSignedUrl(frec.storage_path, 60)).error);
 // alerts on important updates
-await t1.rpc("support_reply", { _ticket: T, _body: "تم استبدال ال��وجّه" });
+await t1.rpc("support_reply", { _ticket: T, _body: "تم استبدال الموجّه" });
 check("36 follower alerted on a public reply", (await notif(id.a1, "sfollow:%")).length >= 1);
 const ev = ((await owner.rpc("support_get", { _ticket: T })).data as any).events as any[];
 check("37 timeline logs follower added", ev.some((e) => e.action === "follower_added" && e.details?.name));

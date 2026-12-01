@@ -147,7 +147,7 @@ async function main() {
     await admin.from("memberships").update({ is_active: true, role: "vice_principal" }).eq("user_id", pr.id).eq("school_id", S);
     await admin.from("teacher_assignments").update({ status: "approved" }).eq("teacher_id", T2.id).eq("course_id", cB1.id);
     await ins("student_guardians", { student_id: s3.id, guardian_id: G2.id, ...v });
-    const s4 = await ins("students", { full_name: "ا��ن رابع" }); await ins("enrollments", { student_id: s4.id, section_id: A.id, year_id: year.id });
+    const s4 = await ins("students", { full_name: "ابن رابع" }); await ins("enrollments", { student_id: s4.id, section_id: A.id, year_id: year.id });
     await ins("student_guardians", { student_id: s4.id, guardian_id: G2.id, ...v });
     // archived subject group with old members (st left section A, t1 still teaches A)
     const old = (await admin.from("conversations").insert({ org_id: org, school_id: S, kind: "group", group_type: "custom", title: "علوم — أول متوسط — شعبة أ", course_id: cA1.id, section_id: A.id, year_id: year.id, membership_mode: "manual", dedupe_key: "course:" + cA1.id, created_by: owner.id }).select().single()).data!;

@@ -46,7 +46,7 @@ create function public._ws_day_columns() returns trigger language plpgsql securi
 begin
  if auth.uid() is null then return new; end if;
  if tg_op='UPDATE' then
- if new.study_days is distinct from old.study_days and not _ws_ok(old.school_id,'schedule_day','edit') then raise exception 'غير مصرح بتعديل أيام ��لدراسة' using errcode='42501'; end if;
+ if new.study_days is distinct from old.study_days and not _ws_ok(old.school_id,'schedule_day','edit') then raise exception 'غير مصرح بتعديل أيام الدراسة' using errcode='42501'; end if;
  if new.subs_in_daily is distinct from old.subs_in_daily and not _ws_ok(old.school_id,'schedule_sub_policy','edit') then raise exception 'غير مصرح بتعديل سياسة البدلاء' using errcode='42501'; end if;
  if new.school_id is distinct from old.school_id then raise exception 'لا يمكن نقل إعدادات الفرع'; end if;
  elsif not _ws_ok(new.school_id,'schedule_day','edit') and new.study_days is distinct from array[0,1,2,3,4] then raise exception 'غير مصرح بتعديل أيام الدراسة' using errcode='42501'; end if;

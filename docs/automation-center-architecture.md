@@ -104,7 +104,7 @@
 ### 1.8 مركز التكاملات وWebhooks
 
 - `api_keys`, `api_requests`, `api_webhooks`, `api_deliveries`, `api_inbox`, `api_idem`، البوابة `src/routes/api/public/v1/$.ts` → `_api_call`.
-- ال��رسال: `api_dispatch_claim` / `api_dispatch_result` يُستدعيان **يدويًا** من لوحة المالك (`dispatchWebhooks` في `src/lib/integrations.functions.ts`). `api_deliveries` فارغ حاليًا.
+- الإرسال: `api_dispatch_claim` / `api_dispatch_result` يُستدعيان **يدويًا** من لوحة المالك (`dispatchWebhooks` في `src/lib/integrations.functions.ts`). `api_deliveries` فارغ حاليًا.
 - **قرار ملزم:** مفاتيح API الخارجية لا تُستخدم لأي أتمتة داخلية، والمحرك لا يرسل Webhooks.
 
 ### 1.9 الصلاحيات والنطاقات
@@ -157,7 +157,7 @@
 2. مهام متابعة تلقائية لقرارات الاجتماعات.
 3. تصعيد طلبات `api_inbox` المعلقة أكثر من X ساعة لمدير النظام.
 4. تذكير اعتماد المرحلة التالية في المشتريات بعد مهلة (يُراجع مقابل `pc_alerts_tick` قبل البناء).
-5. ملخص يومي واحد لكل مدير مدرسة بدل إشعارات متفرقة (قيمة عالية، يأتي لاحقًا).
+5. ملخ�� يومي واحد لكل مدير مدرسة بدل إشعارات متفرقة (قيمة عالية، يأتي لاحقًا).
 
 ---
 

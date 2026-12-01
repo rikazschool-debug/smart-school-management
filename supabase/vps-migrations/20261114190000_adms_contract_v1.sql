@@ -405,7 +405,7 @@ begin
   if s.id is null or not _adms_ok(o) then raise exception 'غير مصرح'; end if;
   if _school is not null and _admin_site is not null then raise exception 'اختر فرعًا أو موقعًا إداريًا واحدًا'; end if;
   if _school is not null and not exists (select 1 from schools where id = _school and org_id = o) then raise exception 'الفرع ليس من المؤسسة'; end if;
-  if _admin_site is not null and not exists (select 1 from adms_admin_sites where id = _admin_site and org_id = o and is_active) then raise exception 'الموقع الإداري غير متاح'; end if;
+  if _admin_site is not null and not exists (select 1 from adms_admin_sites where id = _admin_site and org_id = o and is_active) then raise exception 'الموقع الإداري غي�� متاح'; end if;
   update adms_sites set school_id = _school, admin_site_id = _admin_site, linked_by = auth.uid(), linked_at = now(), updated_at = now() where id = _site;
   perform _adms_log(o, 'site_link', _site, jsonb_build_object('from_school', s.school_id, 'from_admin', s.admin_site_id, 'school', _school, 'admin_site', _admin_site));
 end $$;
@@ -517,7 +517,7 @@ BEGIN
   IF _offset<0 OR _limit<1 OR _limit>100 THEN RAISE EXCEPTION 'invalid_page'; END IF;
   SELECT count(*) INTO total FROM adms_events WHERE org_id=_org AND (_device IS NULL OR device_id=_device);
   SELECT coalesce(jsonb_agg(to_jsonb(x) ORDER BY x.received_at DESC,x.event_id),'[]'::jsonb) INTO result FROM (
-    SELECT e.event_id,e.device_id,coalesce(d.name,'جهاز ينتظر ��لمزامنة')device_name,e.device_pin,e.raw_device_time,
+    SELECT e.event_id,e.device_id,coalesce(d.name,'جهاز ينتظر المزامنة')device_name,e.device_pin,e.raw_device_time,
       e.occurred_at,e.received_at,e.state,e.quality,e.receipt_id
     FROM adms_events e LEFT JOIN adms_devices d ON d.id=e.device_id AND d.bridge_org_id=e.bridge_org_id
     WHERE e.org_id=_org AND (_device IS NULL OR e.device_id=_device)

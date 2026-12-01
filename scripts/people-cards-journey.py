@@ -22,7 +22,7 @@ async def main():
             t, over = await card_from_list(p, "/app/students", "طالب pbx", f"card-student-{tag}.png")
             check(f"{tag}: student card opens with notes and timeline", "ملاحظات داخلية" in t and "سجل الأحداث" in t and not over, t[:200])
             t, over = await card_from_list(p, "/app/guardians", "ولي أمر pbx", f"card-guardian-{tag}.png")
-            check(f"{tag}: guardian card opens", "سجل الأحدا��" in t and not over, t[:200])
+            check(f"{tag}: guardian card opens", "سجل الأحداث" in t and not over, t[:200])
             await goto(p, "/app/hr"); await p.get_by_role("button").filter(has_text="موظف pbx").first.click(); await p.wait_for_timeout(2500)
             await p.get_by_role("button", name="البطاقة والملاحظات").first.click()
             await p.get_by_text("سجل الأحداث").wait_for(timeout=15000); await p.screenshot(path=S + f"card-staff-{tag}.png")

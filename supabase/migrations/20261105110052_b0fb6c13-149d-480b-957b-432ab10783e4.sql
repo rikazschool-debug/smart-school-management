@@ -476,7 +476,7 @@ begin
     end if;
     for l in select * from jsonb_array_elements(coalesce(v.data->'comp','[]')) loop
       if l->>'period' = 'monthly' then
-        items := items || jsonb_build_array(jsonb_build_object('label', coalesce(nullif(l->>'label',''), case l->>'kind' when 'basic' then 'الأجر الأساسي' else 'بدل' end), 'kind','earning','amount',round((l->>'amount')::numeric,2),'source','contract'));
+        items := items || jsonb_build_array(jsonb_build_object('label', coalesce(nullif(l->>'label',''), case l->>'kind' when 'basic' then '��لأجر الأساسي' else 'بدل' end), 'kind','earning','amount',round((l->>'amount')::numeric,2),'source','contract'));
         if l->>'kind'='basic' and basic is null then basic := (l->>'amount')::numeric; end if;
         if cur is null then cur := l->>'currency'; elsif cur <> l->>'currency' then blk := blk || jsonb_build_array(jsonb_build_object('code','currency','msg','عملات مختلفة في بنود العقد')); end if;
       else
