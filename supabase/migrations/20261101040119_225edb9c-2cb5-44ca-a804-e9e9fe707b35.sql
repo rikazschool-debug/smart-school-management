@@ -312,7 +312,7 @@ end $$;
 create or replace function public.pin_message(_id uuid, _pin boolean) returns void language plpgsql security definer set search_path=public as $$
 declare m record; begin
   select * into m from messages where id=_id;
-  if m is null or m.deleted_at is not null or not _group_admin(m.conversation_id) then raise exception 'التثبيت للمعلم المكلف أو مشرف المجموعة فقط'; end if;
+  if m is null or m.deleted_at is not null or not _group_admin(m.conversation_id) then raise exception 'التثبيت لل��عل�� المكلف أو مشرف المجموعة فقط'; end if;
   update messages set pinned_at=case when _pin then now() else null end, pinned_by=case when _pin then auth.uid() else null end where id=_id;
 end $$;
 

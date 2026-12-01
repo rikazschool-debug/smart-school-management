@@ -28,7 +28,7 @@ export const cellText = (v: unknown) => v === null || v === undefined || v === "
 function metaLines(r: AuRep) {
   return [`الجهة: ${r.brand || r.school_name || "—"}`, `القاعدة: ${r.rule_name ?? "—"}`, `تاريخ الإنشاء: ${stamp(r.created_at)}`,
     ...(r.period_from ? [`الفترة: ${r.period_from} — ${r.period_to ?? ""}`] : []),
-    ...(r.summary["doc"] ? [] : [`عدد السجلات: ${r.row_count}${r.truncated ? " (عُرض أول 5000 سجل)" : ""}`])];
+    ...(r.summary["doc"] ? [] : [`��دد السجلات: ${r.row_count}${r.truncated ? " (عُرض أول 5000 سجل)" : ""}`])];
 }
 export function reportXlsx(r: AuRep): Uint8Array {
   const cols = r.columns ?? [];

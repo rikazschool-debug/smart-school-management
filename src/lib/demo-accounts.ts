@@ -23,7 +23,7 @@ export const DEMO_ACCOUNTS: { role: Role; email: string; name: string; label?: s
   { role: "nurse", email: "demo-nurse@rikaz.demo", name: "المرشدة الصحية" },
   { role: "security", email: "demo-security@rikaz.demo", name: "الأمن والاستقبال" },
   // Maintenance staff: membership role teacher + an owner-assigned permission template (scripts/seed-maint-demo.ts).
-  { role: "teacher", email: "demo-maint-school@rikaz.demo", name: "مدي�� صيانة المدارس", label: "مدير صيانة المدارس", template: "مسؤول صيانة مدارس" },
+  { role: "teacher", email: "demo-maint-school@rikaz.demo", name: "مدير صيانة المدارس", label: "مدير صيانة المدارس", template: "مسؤول صيانة مدارس" },
   { role: "teacher", email: "demo-maint-bus@rikaz.demo", name: "مدير صيانة الباصات", label: "مدير صيانة الباصات", template: "مسؤول صيانة باصات" },
   { role: "teacher", email: "demo-follow-school@rikaz.demo", name: "متابعة صيانة المدارس", label: "متابعة صيانة المدارس", template: "مسؤول متابعة صيانة المدارس" },
   { role: "teacher", email: "demo-procurement@rikaz.demo", name: "مسؤول المشتريات", label: "مسؤول المشتريات", template: "مسؤول مشتريات" },

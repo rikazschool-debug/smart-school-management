@@ -92,7 +92,7 @@ CREATE OR REPLACE FUNCTION public._au_perm_list()
  LANGUAGE sql IMMUTABLE SET search_path TO 'public'
 AS $function$
  values
- ('au_view','مركز الأتمتة — العرض',1,'center','الدخول إلى مركز الأتمتة',1),
+ ('au_view','مركز الأتمتة — العرض',1,'center','الدخول إلى مركز ال��تمتة',1),
  ('au_view','مركز الأتمتة — العرض',1,'dashboard','لوحة المؤشرات',2),
  ('au_view','مركز الأتمتة — العرض',1,'rules','قواعد الأتمتة',3),
  ('au_view','مركز الأتمتة — العرض',1,'events','دليل الأحداث',4),

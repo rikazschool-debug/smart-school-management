@@ -50,7 +50,7 @@ try {
   check("9 approvals are logged", audit.length === 2, audit.length);
   const k = await owner.c.rpc("org_school_set_kind", { _id: B, _kind: "branch", _activity: "خدمات مساندة" });
   const kb = (await admin.from("schools").select("kind,activity").eq("id", B).single()).data;
-  check("10 owner marks a branch with its activity", !k.error && kb?.kind === "branch" && kb?.activity === "خدمات مس��ندة", k.error);
+  check("10 owner marks a branch with its activity", !k.error && kb?.kind === "branch" && kb?.activity === "خدمات مساندة", k.error);
   const kp = await p.c.rpc("org_school_set_kind", { _id: A, _kind: "branch", _activity: null });
   check("11 principal cannot change the kind", !!kp.error);
   const bad1 = await owner.c.rpc("org_school_set_kind", { _id: A, _kind: "shop", _activity: null });

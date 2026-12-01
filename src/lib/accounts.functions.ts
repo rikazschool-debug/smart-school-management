@@ -75,7 +75,7 @@ async function provisionCore(ctx: Ctx, kind: Kind, ids: string[]): Promise<ProvO
           email = studentLoginEmail(nid);
         } else {
           phone = normPhone(r["phone"]);
-          if (!phone) { out.push({ id, state: "missing_phone", msg: "جوال سعودي صحيح مطلوب لإنشاء الح��اب" }); continue; }
+          if (!phone) { out.push({ id, state: "missing_phone", msg: "جوال سعودي صحيح مطلوب لإنشاء الحساب" }); continue; }
         }
         const { data: found } = await supabaseAdmin.rpc("_auth_user_lookup" as never, { _email: email, _phone: phone } as never);
         const ex = (found as unknown as { user_id: string; phone_confirmed: boolean }[] | null)?.[0];
@@ -313,7 +313,7 @@ export const createStaffAccount = createServerFn({ method: "POST" })
         uid = orphan;
       } else {
         const c = await supabaseAdmin.auth.admin.createUser({ email, password: data.password!, email_confirm: true, ban_duration: "876000h", user_metadata: { full_name: data.fullName!.trim() } });
-        if (c.error || !c.data.user) throw new Error(/already/i.test(c.error?.message ?? "") ? "اسم المستخدم مستخدم من قبل؛ اختر اسمًا آخر" : "تعذّر إنشا�� الحساب");
+        if (c.error || !c.data.user) throw new Error(/already/i.test(c.error?.message ?? "") ? "اسم المستخدم مستخدم من قبل؛ اختر اسمًا آخر" : "تعذّر إنشاء الحساب");
         uid = c.data.user.id;
       }
       created = true;

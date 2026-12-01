@@ -42,7 +42,7 @@ async def main():
         chk("J2 principal assigns to a teacher in another branch; it appears in his «المسندة إليّ»", TITLE in await body(b), "")
         await go(b, f"?t={T}"); bb = await body(b)
         chk("J3 assignee opens it and sees the private note addressed to him", TITLE in bb and "سري-ج" in bb, "")
-        await go(p1, f"?t={T}"); await pick(p1, "مسؤول المعالجة", "معلمة مساندة"); await p1.get_by_role("button", name="إسناد", exact=True).click(); await p1.wait_for_timeout(3000)
+        await go(p1, f"?t={T}"); await pick(p1, "مسؤول المعالجة", "مع��مة مساندة"); await p1.get_by_role("button", name="إسناد", exact=True).click(); await p1.wait_for_timeout(3000)
         await go(b, f"?t={T}"); bb = await body(b)
         c2 = P["tch2"]; await go(c2, f"?t={T}"); cc = await body(c2)
         chk("J4 after reassignment the previous assignee loses access by direct link; the new one opens it without the old private note", TITLE not in bb and TITLE in cc and "سري-ج" not in cc, (bb[:200], cc[:200]))

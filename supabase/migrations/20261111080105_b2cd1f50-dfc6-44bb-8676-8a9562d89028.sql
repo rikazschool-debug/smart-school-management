@@ -118,7 +118,7 @@ do $$ declare e record; ch jsonb; begin
     end if;
   end loop; end $$;
 
--- 3) owner setup: observed bot choices �� Rikaz branches
+-- 3) owner setup: observed bot choices ↔ Rikaz branches
 CREATE OR REPLACE FUNCTION public.wa_bot_choices() RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path TO 'public'
 AS $$
 declare o uuid := _wa_org();

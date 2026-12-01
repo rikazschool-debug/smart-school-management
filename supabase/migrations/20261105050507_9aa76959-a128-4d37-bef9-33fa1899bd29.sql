@@ -306,7 +306,7 @@ begin
   select * into e from hr_employees where id=l.employee_id; select * into t from hr_letter_templates where id=l.template_id;
   if e.user_id = auth.uid() then raise exception 'لا يراجع الموظف طلب خطابه'; end if;
   if l.requested_by = auth.uid() then raise exception 'لا يراجع مقدم الطلب طلبه؛ يلزم مراجع آخر'; end if;
-  if l.has_comp and not _hr_l_ok(l.employee_id,'comp') then raise exception 'الخطاب يتضمن الراتب ويحتاج ��لا��يته'; end if;
+  if l.has_comp and not _hr_l_ok(l.employee_id,'comp') then raise exception 'الخطاب يتضمن الراتب ويحتاج صلاحيته'; end if;
   if l.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
   if l.status <> 'requested' then raise exception 'تم البت في هذا الطلب سابقًا'; end if;
   if _decision in ('return','reject') and nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر السبب'; end if;

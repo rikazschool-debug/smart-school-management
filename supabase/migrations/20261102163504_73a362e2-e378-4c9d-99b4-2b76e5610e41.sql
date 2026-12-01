@@ -335,7 +335,7 @@ declare a adm_duty_assignments; ro adm_duty_rosters; why text; nid uuid; pname t
   perform _duty_snapshot(ro.id);
   perform _adm_log(a.school_id, 'duty', ro.id, 'substituted', jsonb_build_object('reason', btrim(_reason), 'note', _adm_name(a.user_id) || ' ← ' || _adm_name(_user) || ' ' || a.date));
   perform _adm_log(a.school_id, 'duty', a.id, 'substituted', jsonb_build_object('reason', btrim(_reason)));
-  perform _notify(a.user_id, a.school_id, 'admin', 'عُ��ّن بديل لمناوبتك', pname || ' — ' || a.date, '/app/admin/duties', 'adm:duty:' || a.id || ':replaced');
+  perform _notify(a.user_id, a.school_id, 'admin', 'عُيّن بديل لمناوبتك', pname || ' — ' || a.date, '/app/admin/duties', 'adm:duty:' || a.id || ':replaced');
   perform _notify(_user, a.school_id, 'admin', 'أُسندت إليك مناوبة بديلة', pname || ' — ' || a.date || ' ' || to_char(a.start_time, 'HH24:MI'), '/app/admin/duties', 'adm:duty:' || nid || ':new');
   update adm_duty_changes set status='accepted', decided_by=auth.uid(), decided_at=now(), decision_note=coalesce(decision_note, 'عُيّن بديل') where assignment_id=_id and status='open';
   return nid;

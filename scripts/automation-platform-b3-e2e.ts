@@ -31,7 +31,7 @@ try {
   const own = await user("owner"), other = await user("other");
   const org = must(await own.c.rpc("create_organization", { _org_name: `مصادر الأتمتة ب3 ${run}`, _school_name: "فرع ب3" }), "org") as string; orgs.push(org);
   const S = (must(await admin.from("schools").select("id").eq("org_id", org).single(), "s") as any).id as string; tr.addSchool(S);
-  const org2 = must(await other.c.rpc("create_organization", { _org_name: `مصادر أخرى ب3 ${run}`, _school_name: "��رع آخر" }), "org2") as string; orgs.push(org2);
+  const org2 = must(await other.c.rpc("create_organization", { _org_name: `مصادر أخرى ب3 ${run}`, _school_name: "فرع آخر" }), "org2") as string; orgs.push(org2);
   const U = own.id, today = new Date().toISOString().slice(0, 10);
   // ---------- isolated synthetic fixtures: 3 records per source ----------
   const emps = await ins("hr_employees", [0, 1, 2].map((i) => ({ org_id: org, employee_no: `B3-${run}-${i}`, full_name: `موظف اصطناعي ${i}` })));

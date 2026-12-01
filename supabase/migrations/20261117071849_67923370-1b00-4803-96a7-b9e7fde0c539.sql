@@ -61,7 +61,7 @@ declare n sv4_needs; sch uuid; tid uuid; src text:=coalesce(_p->>'source',''); s
   values(school_org(sch),sch,tid,trim(_p->>'domain'),trim(_p->>'description'),src,ref,nullif(trim(_p->>'source_note'),''),_p->>'priority',trim(_p->>'priority_reason'),trim(_p->>'expected_outcome'),case when self and not private._sv4_work(sch,tid) then null else nullif(trim(_p->>'internal_note'),'') end,auth.uid()) returning id into nid;
   perform private._sv_ev(school_org(sch),sch,'sv4_need',nid,'create',jsonb_build_object('source',src)); return nid; end if;
  if n.created_by<>auth.uid() or n.status<>'proposed' then raise exception 'يعدّل الاحتياج صاحبه قبل مراجعته فقط'; end if;
- if n.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء وما كتبته باقٍ أمامك'; end if;
+ if n.rev is distinct from _rev then raise exception 'تغيّرت النسخ��؛ لم يُحفظ شيء وما كتبته باقٍ أمامك'; end if;
  update sv4_needs set domain=trim(_p->>'domain'),description=trim(_p->>'description'),source=src,source_ref=ref,source_note=nullif(trim(_p->>'source_note'),''),priority=_p->>'priority',priority_reason=trim(_p->>'priority_reason'),expected_outcome=trim(_p->>'expected_outcome'),internal_note=case when private._sv4_work(sch,tid) then nullif(trim(_p->>'internal_note'),'') else internal_note end,rev=rev+1,updated_at=now() where id=_id;
  perform private._sv_ev(n.org_id,sch,'sv4_need',_id,'save',null); return _id; end $$;
 
@@ -165,7 +165,7 @@ declare p sv4_dev_plans; act jsonb; me text:=auth.uid()::text; teacher boolean; 
  elsif _state in ('ongoing','submitted','blocked') then if not (teacher or act->>'owner'=me or work) then raise exception 'تحديث النشاط للمعلم أو مسؤوله'; end if;
  else raise exception 'حالة غير صالحة'; end if;
  if _state<>'ongoing' and length(trim(coalesce(_note,'')))<3 then raise exception 'هذه الحالة تحتاج شاهدًا أو سببًا'; end if;
- if _state='completed' and coalesce((select state from sv4_activity_log where plan_id=_plan and idx=_idx order by at desc limit 1),'')<>'submitted' then raise exception 'يُتحقق من نشاط قُدّم بشاهد ف��ط'; end if;
+ if _state='completed' and coalesce((select state from sv4_activity_log where plan_id=_plan and idx=_idx order by at desc limit 1),'')<>'submitted' then raise exception 'يُتحقق من نشاط قُدّم بشاهد فقط'; end if;
  insert into sv4_activity_log(plan_id,idx,state,note) values(_plan,_idx,_state,nullif(trim(_note),'')) returning id into nid;
  perform private._sv_ev(p.org_id,p.school_id,'sv4_plan',_plan,'activity',jsonb_build_object('idx',_idx,'state',_state)); return nid; end $$;
 create or replace function private.sv4_plan_review_save(_plan uuid, _p jsonb) returns uuid language plpgsql security definer set search_path=public as $$
