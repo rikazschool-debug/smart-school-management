@@ -35,7 +35,7 @@
 | المدارس | الشؤون التعليمية | الإعداد الأكاديمي | الفصول الدراسية (`terms`) | `/api/public/v1/terms` | قراءة | `id` `school_id` `year_id` `name` `start_date` `end_date` `available` `updated_at` | — |  |
 | المدارس | الشؤون التعليمية | الإعداد الأكاديمي | المراحل (`stages`) | `/api/public/v1/stages` | قراءة | `id` `school_id` `name` `sort_order` `updated_at` | — |  |
 | المدارس | الشؤون التعليمية | الإعداد الأكاديمي | الصفوف (`grades`) | `/api/public/v1/grades` | قراءة | `id` `school_id` `stage_id` `name` `sort_order` `updated_at` | — |  |
-| المدارس | الشؤون الت��ليمية | الإعداد الأكاديمي | الشعب (`sections`) | `/api/public/v1/sections` | قراءة | `id` `school_id` `stage_id` `grade_id` `year_id` `term_id` `name` `capacity` `updated_at` | — |  |
+| المدارس | الشؤون التعليمية | الإعداد الأكاديمي | الشعب (`sections`) | `/api/public/v1/sections` | قراءة | `id` `school_id` `stage_id` `grade_id` `year_id` `term_id` `name` `capacity` `updated_at` | — |  |
 | المدارس | الشؤون التعليمية | الأقسام والمواد | الأقسام العلمية (`departments`) | `/api/public/v1/departments` | قراءة | `id` `school_id` `name` `updated_at` | — |  |
 | المدارس | الشؤون التعليمية | الأقسام والمواد | المواد الدراسية (`subjects`) | `/api/public/v1/subjects` | قراءة | `id` `school_id` `department_id` `name` `code` `updated_at` | — |  |
 | المدارس | الشؤون التعليمية | المقررات والإسناد | المقررات (`courses`) | `/api/public/v1/courses` | قراءة | `id` `school_id` `year_id` `term_id` `subject_id` `section_id` `weekly_periods` `updated_at` | — |  |
@@ -81,7 +81,7 @@
 | الإدارة المركزية | الموارد البشرية | الحضور والانصراف | حضور الموظفين (`hr_attendance`) | `/api/public/v1/hr_attendance` | قراءة | `id` `school_id` `employee_id` `date` `status` `first_in` `last_out` `late_min` `early_min` `worked_min` | hr | لا يدعم جلب سجل واحد بالمعرّف |
 | الإدارة المركزية | الموارد البشرية | الحضور والانصراف | الإجازات الرسمية (`hr_holidays`) | `/api/public/v1/hr_holidays` | قراءة | `id` `school_id` `date` `name` | hr |  |
 | الإدارة المركزية | الموارد البشرية | الأصول | الأصول والعهد العينية (`hr_assets`) | `/api/public/v1/hr_assets` | قراءة | `id` `school_id` `name` `category` `serial` `status` `updated_at` | hr |  |
-| الإدارة المركزية | إدارة الإشعارات | الإشعارات المرسلة | الأخبار والإعلانات (`notices`) | `/api/public/v1/notices` | قراء�� | `id` `ref` `title` `body` `sent_at` `updated_at` | comm_hub |  |
+| الإدارة المركزية | إدارة الإشعارات | الإشعارات المرسلة | الأخبار والإعلانات (`notices`) | `/api/public/v1/notices` | قراءة | `id` `ref` `title` `body` `sent_at` `updated_at` | comm_hub |  |
 | الإدارة المركزية | الدعم الفني والمساعدة | التذاكر | تذاكر الدعم (`support_tickets`) | `/api/public/v1/support_tickets` | قراءة، إضافة باعتماد | `id` `school_id` `ref` `title` ●`body` `priority` `topic` `status` `created_at` `first_response_at` `resolved_at` `closed_at` `updated_at` | — | الملاحظات الداخلية والمحادثات لا تُتاح؛ التذكرة الواردة تنتظر اعتماد مدير النظام ثم تُفتح عبر مسار الدعم باسمه |
 | الإدارة المركزية | الدعم الفني والمساعدة | العمليات الواردة | طلبات واردة بانتظار الاعتماد (`inbox_requests`) | `/api/public/v1/inbox_requests` | قراءة، إلغاء طلب | `id` `school_id` `resource` `status` `result_id` `reason` `created_at` `decided_at` | — | يرى المفتاح طلباته فقط |
 
@@ -172,7 +172,7 @@
 | الجدول المدرسي — عرض المدرسة كاملة (`school_schedule`) | مغطى | الجداول الدراسية المعتمدة، حصص الجداول المعتمدة |
 | رسوم الطلاب والنقل (`student_finance`) | مغطى | الحسابات المالية (المستحقات)، السداد وسندات القبض، طلبات السداد الواردة، سندات القبض، النقل المدرسي، الخصومات المعتمدة، ملخص حسابات الطلاب لكل مدرسة، قوائم الرسوم المعتمدة |
 | خدمات الموظف الذاتية (`bt_my_employment`) | مستبعد | بيانات شخصية لصاحب الحساب |
-| خدمة العملاء (`customer_service`) | مستبعد | محتوى المحادثات وأرقام التواصل شخصية، والمحادثات على مستوى المجموعة دون ربط موثوق بالمدرسة |
+| خدمة العملاء (`customer_service`) | مستبعد | محتوى المحادثات وأرقام التواصل شخصية، والمحادثا�� على مستوى المجموعة دون ربط موثوق بالمدرسة |
 | التدريب والتطوير (`hr_training_info`) | مستبعد | قسم إرشادي بلا سجلات بيانات |
 | الصلاحيات والأدوار (`permissions_info`) | مستبعد | الصلاحيات لا تُتاح ولا تُعدّل عبر API |
 | التوجيه الطلابي (`student_guidance`) | مغطى جزئيًا | برامج التوجيه الطلابي — محجوب: ملفات الطلاب الإرشادية والجلسات والإجراءات والمتابعات والفئة المستهدفة والنتائج النصية |

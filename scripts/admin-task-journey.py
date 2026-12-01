@@ -19,7 +19,7 @@ async def main():
         await vp.fill("#t-title", "تقرير رحلة المتصفح"); await vp.fill("#t-desc", "وصف")
         await vp.wait_for_timeout(2000); await vp.locator("#t-as").select_option(value=F["users"]["t1"]["id"])
         await vp.fill("#t-due", "2026-11-20"); await vp.fill("#t-proof", "ملف التقرير")
-        await vp.get_by_label("موظف مشارك").check(); await vp.get_by_label("يتطلب تأكيد الإنجاز مني").check()
+        await vp.get_by_label("موظف مشارك").check(); await vp.get_by_label("يتطلب تأكيد ��لإنجاز مني").check()
         await vp.get_by_role("button", name="إرسال التكليف").click()
         await vp.get_by_text("تقرير رحلة المتصفح").first.click(); await vp.wait_for_url("**/admin/tasks/**"); url = vp.url
         chk("B1 vice principal creates task from UI", "/admin/tasks/" in url)

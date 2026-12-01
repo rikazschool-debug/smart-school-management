@@ -19,7 +19,7 @@ import { AdminFiles, PRIORITY, TASK_STATUS, Pill, Timeline, fmt, isLead } from "
 import { useT } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/admin/tasks/$id")({
-  head: () => ({ meta: [{ title: "تفاصيل التكليف | ركاز" }, { name: "description", content: "متابعة تكليف إداري" }, { property: "og:title", content: "تفاصيل التكليف | ركاز" }, { property: "og:description", content: "متابعة تكليف إداري" }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "تفاصيل التكل��ف | ركاز" }, { name: "description", content: "متابعة تكليف إداري" }, { property: "og:title", content: "تفاصيل التكليف | ركاز" }, { property: "og:description", content: "متابعة تكليف إداري" }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: () => <RequireSchool nav="admin" extra={(p) => workspacePages(p).includes("admin")}>{(ctx) => <Task role={ctx.role} school={ctx.schoolId} />}</RequireSchool>,
 });
 

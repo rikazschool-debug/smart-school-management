@@ -10,7 +10,7 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: "ركاز — منصة عربية لإدارة المدارس والمجموعات التعليمية" },
       { name: "description", content: "ركاز تجمع المجموعة التعليمية وفروعها والمعلمين والطلاب وأولياء الأمور في نظام واحد بصلاحيات دقيقة." },
-      { property: "og:title", content: "رك��ز — مدارس تُدار بذكاء" },
+      { property: "og:title", content: "ركاز — مدارس تُدار بذكاء" },
       { property: "og:description", content: "إدارة، تعليم، تواصل، موارد بشرية وتشغيل في منصة عربية واحدة." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

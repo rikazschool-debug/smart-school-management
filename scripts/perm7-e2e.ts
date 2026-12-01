@@ -29,7 +29,7 @@ try {
   await admin.from("memberships").insert({ user_id: emp.id, org_id: org, school_id: S, role: "teacher" });
   const roles = (await owner.c.rpc("perm_roles_list", { _org: org })).data as any[];
   const R = (n: string) => roles.find((r) => r.name === n)?.id;
-  const PC = R("مسؤول مشتريات"), MS = R("مسؤول صيانة مدارس"), FS = R("مسؤول متابعة صيانة المدارس"), FA = R("مسؤول متابعة الصيانة");
+  const PC = R("مسؤول مشتريات"), MS = R("مسؤول صيانة مدارس"), FS = R("مسؤول متابعة صيانة المدار��"), FA = R("مسؤول متابعة الصيانة");
   const eff = async () => (await owner.c.rpc("perm_effective", { _org: org, _user: emp.id })).data as any;
 
   // preview never writes

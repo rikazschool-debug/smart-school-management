@@ -31,7 +31,7 @@ BEGIN
       AND a.kind=CASE TG_TABLE_NAME WHEN 'guardians' THEN 'guardian' ELSE 'teacher' END
       AND a.completed_at IS NULL
     ) THEN
-      RAISE EXCEPTION 'حساب التجهيز لا ي��ابق الجوال السابق؛ يلزم مراجعة الربط' USING ERRCODE='22023';
+      RAISE EXCEPTION 'حساب التجهيز لا يطابق الجوال السابق؛ يلزم مراجعة الربط' USING ERRCODE='22023';
     END IF;
   END IF;
   IF uid IS NULL THEN RETURN NEW; END IF;

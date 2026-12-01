@@ -36,7 +36,7 @@ export const ar: Dict = {
   "profile.desc": "بياناتك كما سجلتها المدرسة. لتصحيح أي بيان تواصل مع إدارة المدرسة.",
   "profile.noAccount": "لا يوجد حساب نشط",
   "profile.photoAlt": "الصورة الشخصية",
-  "profile.uploading": "ج��رٍ الرفع…",
+  "profile.uploading": "جارٍ الرفع…",
   "profile.changePhoto": "تغيير الصورة",
   "profile.addPhoto": "إضافة صورة",
   "profile.photoUpdated": "تم تحديث الصورة",

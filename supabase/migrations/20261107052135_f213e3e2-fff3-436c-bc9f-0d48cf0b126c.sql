@@ -193,7 +193,7 @@ end $$;
 create or replace function public.gv_settings_save(_school uuid, _p jsonb) returns void
 language plpgsql security definer set search_path to 'public' as $$
 declare d int[]; st time; en time; sm int; begin
-  if not _gv_ok(_school,'settings') then raise exception 'ضبط ا��مو��عيد لمن يملك صلاحية الإعدادات' using errcode='42501'; end if;
+  if not _gv_ok(_school,'settings') then raise exception 'ضبط المواعيد لمن يملك صلاحية الإعدادات' using errcode='42501'; end if;
   d := coalesce((select array_agg(distinct x::int order by x::int) from jsonb_array_elements_text(coalesce(_p->'days','[]')) x), '{}');
   if array_length(d,1) is null or exists(select 1 from unnest(d) x where x < 0 or x > 6) then raise exception 'اختر يومًا واحدًا على الأقل'; end if;
   st := (_p->>'start_time')::time; en := (_p->>'end_time')::time; sm := (_p->>'slot_minutes')::int;
@@ -353,7 +353,7 @@ declare v gv_visits; side text; mgr boolean; rec boolean; d date; t time; why te
     if side is null or v.status not in ('pending','proposed','confirmed') then raise exception 'لا يمكن إلغاء هذه الزيارة'; end if;
     if why is null then raise exception 'اذكر سبب الإلغاء'; end if;
     update gv_visits set status='cancelled', awaiting=null, decision_reason=why, rev=rev+1, updated_at=now() where id=v.id returning * into v;
-    title := 'أُلغيت الزيارة';
+    title := 'أ��لغيت الزيارة';
   elsif _action = 'arrive' then
     if not rec or v.status <> 'confirmed' or v.slot_date <> nowl::date then raise exception 'تسجيل الوصول لزيارات اليوم المؤكدة فقط'; end if;
     update gv_visits set status='arrived', arrived_at=now(), rev=rev+1, updated_at=now() where id=v.id returning * into v;
@@ -368,7 +368,7 @@ declare v gv_visits; side text; mgr boolean; rec boolean; d date; t time; why te
     update gv_visits set status='completed', left_at=now(), rev=rev+1, updated_at=now() where id=v.id returning * into v;
     tell_school := false; title := null;
   elsif _action = 'note' then
-    if not mgr and v.host_id is distinct from auth.uid() then raise exception 'الملاحظات الداخلية للمخول��ن فقط' using errcode='42501'; end if;
+    if not mgr and v.host_id is distinct from auth.uid() then raise exception 'الملاحظات الداخلية للمخولين فقط' using errcode='42501'; end if;
     update gv_visits set internal_note=left(nullif(btrim(coalesce(_p->>'note','')),''),4000), rev=rev+1, updated_at=now() where id=v.id returning * into v;
     perform _gv_log(v.id, 'note', '{}'::jsonb, true);
     return _gv_row(v, 'full');
