@@ -40,7 +40,7 @@ language plpgsql security definer set search_path=public as $$
 declare b jsonb; begin
   if not is_org_owner(_org) then raise exception 'إعداد التواصل بين الفروع لمالك المجموعة فقط' using errcode='42501'; end if;
   if _mode not in ('off','all','scoped') then raise exception 'وضع غير صالح'; end if;
-  if exists(select 1 from unnest(coalesce(_schools,'{}')) x where not exists(select 1 from schools s where s.id=x and s.org_id=_org)) then raise exception 'فرع خارج المجموعة'; end if;
+  if exists(select 1 from unnest(coalesce(_schools,'{}')) x where not exists(select 1 from schools s where s.id=x and s.org_id=_org)) then raise exception 'فرع خارج ا��مجموعة'; end if;
   if exists(select 1 from unnest(coalesce(_roles,'{}')) x where x in ('student','guardian') or x not in (select unnest(enum_range(null::app_role))::text)) then raise exception 'دور غير صالح'; end if;
   select to_jsonb(x) into b from xb_settings x where org_id=_org;
   insert into xb_settings(org_id, mode, schools, roles, updated_by, updated_at) values (_org, _mode, coalesce(_schools,'{}'), coalesce(_roles,'{}'), auth.uid(), now())

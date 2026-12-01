@@ -38,7 +38,7 @@ create or replace function public._hr_rep_meta() returns jsonb language sql immu
  {"key":"R17","title":"الحركة الإدارية (القرارات)","sec":"hr_money","source":"القرارات المالية والإدارية","filters":["school","status"],"rule":"لمن يملك صلاحية القرارات فقط"},
  {"key":"R18","title":"العمل الإضافي","sec":"hr_money","source":"قرارات العمل الإضافي","filters":["school","status"],"rule":"الساعات المعتمدة ومبلغها"},
  {"key":"R19","title":"الاستحقاقات والاستقطاعات","sec":"hr_money","source":"القرارات المالية","filters":["school","status"],"rule":"المصدر والاعتماد"},
- {"key":"R20","title":"حركة الرواتب الشهرية","sec":"hr_payroll","source":"مسيرات ال��واتب","filters":["from","to"],"rule":"نسخة وفترة"},
+ {"key":"R20","title":"حركة الرواتب الشهرية","sec":"hr_payroll","source":"مسيرات الرواتب","filters":["from","to"],"rule":"نسخة وفترة"},
  {"key":"R21","title":"مفردات الراتب","sec":"hr_payroll","source":"بنود قسائم المسير","filters":["month"],"rule":"الموظف يرى قسيمته من خدماتي؛ لا إرسال خارجي"},
  {"key":"R22","title":"إحصائي الرواتب","sec":"hr_payroll","source":"مسيرات معتمدة","filters":["from","to"],"rule":"مجاميع فقط دون تفصيل فردي"},
  {"key":"R23","title":"إحصائي موظف","sec":"hr_payroll","source":"قسائم معتمدة","filters":["from","to"],"rule":"لكل موظف في الفترة"},

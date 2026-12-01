@@ -211,7 +211,7 @@ create or replace function public.gv_closure_add(_school uuid, _date date, _reas
 language plpgsql security definer set search_path to 'public' as $$
 begin
   if not _gv_ok(_school,'settings') then raise exception 'غير مصرح' using errcode='42501'; end if;
-  if _date is null or _date < school_today() then raise exception 'اختر تاريخًا ق��دمًا'; end if;
+  if _date is null or _date < school_today() then raise exception 'اختر تاريخًا قادمًا'; end if;
   insert into gv_closures(school_id, on_date, reason, created_by) values (_school, _date, nullif(btrim(coalesce(_reason,'')),''), auth.uid())
     on conflict (school_id, on_date) do update set reason=excluded.reason;
 end $$;
@@ -388,7 +388,7 @@ end $$;
 create or replace function public.gv_list(_school uuid, _view text, _q text default null, _status text default null, _from date default null, _to date default null)
 returns jsonb language plpgsql stable security definer set search_path to 'public' as $$
 declare q text := nullif(btrim(coalesce(_q,'')),''); begin
-  if auth.uid() is null then raise exception 'سجّل الدخول أو��ًا'; end if;
+  if auth.uid() is null then raise exception 'سجّل الدخول أولًا'; end if;
   if _view = 'school' then
     if not _gv_ok(_school,'view') then raise exception 'غير مصرح' using errcode='42501'; end if;
     return coalesce((select jsonb_agg(_gv_row(v,'full') order by v.slot_date desc, v.slot_time desc) from (select * from gv_visits v where v.school_id=_school

@@ -404,7 +404,7 @@ begin
   select a.* into s from adms_sites a where a.id = _site; select org_id into o from adms_orgs where bridge_org_id = s.bridge_org_id;
   if s.id is null or not _adms_ok(o) then raise exception 'غير مصرح'; end if;
   if _school is not null and _admin_site is not null then raise exception 'اختر فرعًا أو موقعًا إداريًا واحدًا'; end if;
-  if _school is not null and not exists (select 1 from schools where id = _school and org_id = o) then raise exception 'الفرع ليس من المؤسسة'; end if;
+  if _school is not null and not exists (select 1 from schools where id = _school and org_id = o) then raise exception 'الفرع ليس من المؤسس��'; end if;
   if _admin_site is not null and not exists (select 1 from adms_admin_sites where id = _admin_site and org_id = o and is_active) then raise exception 'الموقع الإداري غير متاح'; end if;
   update adms_sites set school_id = _school, admin_site_id = _admin_site, linked_by = auth.uid(), linked_at = now(), updated_at = now() where id = _site;
   perform _adms_log(o, 'site_link', _site, jsonb_build_object('from_school', s.school_id, 'from_admin', s.admin_site_id, 'school', _school, 'admin_site', _admin_site));

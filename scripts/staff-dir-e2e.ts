@@ -70,7 +70,7 @@ try {
   check("student affairs cannot edit teacher", !(await upd(SA, "teachers", tch, { full_name: "x" })));
   must(await admin.from("perm_overrides").insert({ org_id: org, user_id: users.sa, section: "people_family", action: "edit", effect: "grant", scope: "branch", reason: "اختبار", created_by: users.owner }));
   check("after owner grant: student affairs edits student and guardian", (await upd(SA, "students", kid, { full_name: "طالب س" })) && (await upd(SA, "guardians", gid, { full_name: "ولي س" })));
-  check("owner edits student and teacher", (await upd(oc, "students", kid, { full_name: "طالب" })) && (await upd(oc, "teachers", tch, { full_name: "معلم" })));
+  check("owner edits student and teacher", (await upd(oc, "students", kid, { full_name: "طالب" })) && (await upd(oc, "teachers", tch, { full_name: "معل��" })));
   must(await admin.from("perm_overrides").insert([{ org_id: org, user_id: users.pr, section: "people_family", action: "edit", effect: "grant", scope: "branch", reason: "اختبار", created_by: users.owner }, { org_id: org, user_id: users.pr, section: "people_staff", action: "edit", effect: "grant", scope: "branch", reason: "اختبار", created_by: users.owner }]));
   check("after owner grant: principal edits student", await upd(P, "students", kid, { full_name: "طالب ٢" }));
   check("after owner grant: principal edits teacher", await upd(P, "teachers", tch, { full_name: "معلم ٢" }));

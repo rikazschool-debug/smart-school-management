@@ -449,7 +449,7 @@ const en: Dict = {
   "الحضور": "Attendance",
   "اختر الفصل والمعلم": "Choose the class and teacher",
   "جُدولت الحصة وأُبلغ الطلاب": "Class scheduled and students notified",
-  "لا مقررات بمعلم مسن��": "No courses with an assigned teacher",
+  "لا مقررات بمعلم مسند": "No courses with an assigned teacher",
   "تُجدول الحصة لمقرر له معلم مسند حاليًا.": "A class is scheduled for a course that currently has an assigned teacher.",
   "الفصل (المقرر)": "Class (course)",
   "المعلم": "Teacher",

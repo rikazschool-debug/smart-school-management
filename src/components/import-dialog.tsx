@@ -202,7 +202,7 @@ export function ImportButton({ kind, schoolId }: { kind: ImportKind; schoolId: s
                       <td className="p-1.5">{r.errors.length ? <span className="text-destructive">{r.errors.join("، ")}</span> : "صالح"}</td>
                     </tr>))}</tbody></table>
               </div>
-              <Button disabled={busy || !valid} onClick={run}>استيراد {valid} صف صالح</Button>
+              <Button disabled={busy || !valid} onClick={run}>است��را�� {valid} صف صالح</Button>
             </div>
           )}
           {results && (

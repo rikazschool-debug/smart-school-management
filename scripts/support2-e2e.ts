@@ -89,7 +89,7 @@ try {
   const st1 = (await get(pr1, T)).data.ticket.status;
   const ansOther = await gua.c.rpc("support_info_answer", { _req: iq.data, _answer: "x" });
   const ans = await stu.c.rpc("support_info_answer", { _req: iq.data, _answer: "نعم كنت حاضرًا" });
-  const ans2 = await stu.c.rpc("support_info_answer", { _req: iq.data, _answer: "مرة أخرى" });
+  const ans2 = await stu.c.rpc("support_info_answer", { _req: iq.data, _answer: "مر�� أخرى" });
   const h = await get(tchA2, T);
   check("9 only the asked person answers, once; the ticket waits internally and returns to in-progress; the handler sees the answer",
     st1 === "waiting_internal" && !!ansOther.error && !ans.error && !!ans2.error && h.data.ticket.status === "in_progress" && h.data.info[0]?.answer === "نعم كنت حاضرًا", [st1, ansOther.error?.message, ans.error, h.data?.ticket?.status]);

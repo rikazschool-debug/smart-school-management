@@ -69,7 +69,7 @@ function ResCards({ rows, open }: { rows: Resource[]; open: (id: string) => void
   return <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{rows.map((r) => <li key={r.id} className="flex flex-col gap-1 rounded-lg border bg-card p-3">
     <div className="flex flex-wrap justify-between gap-2"><b>{r.title}</b><span className="rounded bg-muted px-2 text-xs leading-6">{RES_KIND[r.kind]}</span></div>
     <p className="line-clamp-2 text-sm text-muted-foreground">{r.summary || "—"}</p>
-    <p className="text-xs text-muted-foreground">{r.domain || tr("ws19.res.19")}{r.subjects.length ? ` · ${r.subjects.join(tr("ws19.res.20"))}` : ""}{r.stages.length ? ` · ${r.stages.join(tr("ws19.res.20"))}` : ""} · {r.scope}</p>
+    <p className="text-xs text-muted-foreground">{r.domain || tr("ws19.res.19")}{r.subjects.length ? ` · ${r.subjects.join(tr("ws19.res.20"))}` : ""}{r.stages.length ? ` · ${r.stages.join(tr("ws19.res.20"))}` : ""} �� {r.scope}</p>
     <p className="text-xs">{tr("ws19.res.92", { p: String(RES_STATUS[r.status]), version: String(r.version), p2: String(r.files ? tr("ws19.res.22", { files: String(r.files) }) : "") })}</p>
     {r.status === "draft" && r.review_note && <p className="text-xs text-destructive">{tr("ws19.res.23", { review_note: String(r.review_note) })}</p>}
     <Button size="sm" variant="outline" className="mt-auto self-start" onClick={() => open(r.id)}>{tr("ws19.res.24")}</Button></li>)}</ul>;

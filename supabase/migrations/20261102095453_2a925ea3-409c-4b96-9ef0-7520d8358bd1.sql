@@ -149,7 +149,7 @@ declare f adm_forms; nid uuid; aud text[]; begin
   if _school is null or not _adm_principal(_school) then raise exception 'إعداد النماذج لمدير المدرسة فقط'; end if;
   if not _adm_staff(_school, (_d->>'handler_user')::uuid) then raise exception 'المسؤول عن الاستقبال يجب أن يكون من موظفي المدرسة'; end if;
   select coalesce(array_agg(x), '{}') into aud from jsonb_array_elements_text(coalesce(_d->'audience','[]')) x where x = any(array['principal','vice_principal','dept_head','supervisor','student_affairs','teacher','counselor','nurse','security']);
-  if cardinality(aud)=0 then raise exception 'حدد الجمهور المسموح من الموظفين'; end if;
+  if cardinality(aud)=0 then raise exception '��دد الجمهور المسموح من الموظفين'; end if;
   if f.id is not null and f.status='draft' then
     update adm_forms set name=btrim(_d->>'name'), description=nullif(btrim(_d->>'description'),''), purpose=nullif(btrim(_d->>'purpose'),''), audience=aud,
       handler_user=(_d->>'handler_user')::uuid, fields=_adm_check_fields(_d->'fields'), allow_files=coalesce((_d->>'allow_files')::boolean,false), updated_at=now() where id=f.id;

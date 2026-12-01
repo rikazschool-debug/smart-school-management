@@ -118,7 +118,7 @@ begin
   b := t.body;
   b := replace(b,'{{الاسم}}',coalesce(e.full_name,'')); b := replace(b,'{{الرقم_الوظيفي}}',coalesce(e.employee_no,''));
   b := replace(b,'{{الوظيفة}}',coalesce(_d->>'job_title','')); b := replace(b,'{{المدرسة}}',coalesce(sname,''));
-  b := replace(b,'{{رقم_العقد}}',_c.contract_no); b := replace(b,'{{البداية}}',coalesce(_d->>'start_date',''));
+  b := replace(b,'{{رقم_العقد}}',_c.contract_no); b := replace(b,'{{البداي��}}',coalesce(_d->>'start_date',''));
   b := replace(b,'{{النهاية}}',coalesce(_d->>'end_date','غير محددة'));
   return _d || jsonb_build_object('body',b,'template_version',t.version,'template_name',t.name);
 end $$;
@@ -290,7 +290,7 @@ begin
   select * into v from hr_contract_versions where contract_id=c.id and version=_version for update;
   if not found then raise exception 'الإصدار غير موجود'; end if;
   if v.status <> 'draft' then raise exception 'تم البت في هذا الإصدار سابقًا'; end if;
-  if (v.created_by = auth.uid() or v.updated_by = auth.uid()) and not is_org_owner(c.org_id) then raise exception 'لا يعتمد معدّ المسودة إصدارها؛ يلزم مراجع آخر'; end if;
+  if (v.created_by = auth.uid() or v.updated_by = auth.uid()) and not is_org_owner(c.org_id) then raise exception 'لا يعتم�� معدّ المسودة إصدارها؛ يلزم مراجع آخر'; end if;
   if c.status in ('terminated','cancelled') then raise exception 'العقد منتهٍ أو ملغى'; end if;
   sd := (v.data->>'start_date')::date; ed := nullif(v.data->>'end_date','')::date;
   if exists(select 1 from hr_contracts o where o.employee_id=c.employee_id and o.id<>c.id and o.status in ('pending','active')

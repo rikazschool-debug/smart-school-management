@@ -282,7 +282,7 @@ try {
   check("instant reaction rejected for a source without wiring", !!(await rejects("ds.api.courses", { schedule: { type: "on_change" }, steps: [{ type: "notify", title: "x x", groups: [{ by: "role", role: "principal" }] }] })));
   await tick();
   const nextBefore = (await admin.from("au_rules").select("next_run_at").eq("id", OR).single()).data?.next_run_at;
-  const t0 = Date.now(); await ins("org_docs", { org_id: org, school_id: S, kind: "عقد", name: "عقد فوري E", expires_on: day(200) }); const writeMs = Date.now() - t0;
+  const t0 = Date.now(); await ins("org_docs", { org_id: org, school_id: S, kind: "عقد", name: "عق�� فوري E", expires_on: day(200) }); const writeMs = Date.now() - t0;
   const nudged = ((await admin.from("au_nudges").select("event_code").eq("event_code", "ds.org_docs")).data ?? []).length;
   await tick();
   check("after the first scan the rule sleeps; saving a record queues a nudge and the next worker cycle reacts", nextBefore === null && nudged >= 1 && (await notes(pr.id, "وثيقة جديدة: عقد فوري E")).length === 1, { nextBefore, nudged, writeMs });

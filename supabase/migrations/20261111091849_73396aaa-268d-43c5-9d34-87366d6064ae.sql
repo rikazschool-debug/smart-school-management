@@ -102,7 +102,7 @@ begin
   if coalesce(length(_key),0) not between 8 and 80 then raise exception 'bad key'; end if;
   select * into t from wa_transfers where client_key=_key;
   if found then
-    if t.actor <> auth.uid() then raise exception 'غير مصرح'; end if;
+    if t.actor <> auth.uid() then raise exception 'غير مصر��'; end if;
     return jsonb_build_object('id', t.id, 'repeat', true, 'status', t.status);
   end if;
   c := _wa_conv_ok(_conv);
