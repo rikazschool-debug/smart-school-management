@@ -144,7 +144,7 @@ declare r sv5_resources; sch uuid; p record; f files; fid uuid:=gen_random_uuid(
 
 create or replace function private.sv5_res_remove_file(_res uuid, _file uuid) returns void language plpgsql security definer set search_path=public as $$
 declare r sv5_resources; n text; begin r:=private._sv5_res_get(_res);
- if r.status<>'draft' or r.created_by<>auth.uid() then raise exception 'تُحذف الملفات من المسودة من كاتبها فقط'; end if;
+ if r.status<>'draft' or r.created_by<>auth.uid() then raise exception 'تُحذف الملفات من المسودة من كا��بها فقط'; end if;
  delete from sv5_resource_files where resource_id=r.id and file_id=_file; if not found then raise exception 'الملف غير مرتبط بهذه المسودة'; end if;
  select name into n from files where id=_file;
  if not exists(select 1 from sv5_resource_files where file_id=_file) then update files set source_type='cleanup_due' where id=_file and source_type='sv5_resource'; end if;

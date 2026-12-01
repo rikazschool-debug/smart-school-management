@@ -258,7 +258,7 @@ const en: Dict = {
   "أُوقفت مشاركة شاشتك": "Your screen sharing was stopped",
   "أزالك المضيف من الاجتماع أو لم يعد لديك وصول إليه.": "The host removed you from the meeting, or you no longer have access to it.",
   "انتهى الاجتماع.": "The meeting has ended.",
-  "��ادرت الاجتماع": "You left the meeting",
+  "غادرت الاجتماع": "You left the meeting",
   "رجوع إلى التفاصيل": "Back to details",
   "العودة إلى الاجتماع": "Back to the meeting",
   "متصل": "Connected",

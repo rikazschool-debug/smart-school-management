@@ -49,7 +49,7 @@ export function AccountPanel({ kind, id, canWrite }: { kind: "student" | "teache
         <div className="space-y-1 rounded-lg border border-primary/40 bg-secondary p-3">
           <p className="font-semibold">سلّمها للطالب الآن — لن تظهر مرة أخرى ولا تُحفظ:</p>
           <p>اسم الدخول (رقم الهوية): <span dir="ltr" className="font-mono">{creds.login}</span></p>
-          <p>كلمة المرور الأولية: <span dir="ltr" className="font-mono">{creds.password}</span></p>
+          <p>كلمة المرور الأول��ة: <span dir="ltr" className="font-mono">{creds.password}</span></p>
           <Button size="sm" variant="secondary" onClick={() => { void navigator.clipboard.writeText(`ركاز — اسم الدخول: ${creds.login}\nكلمة المرور الأولية: ${creds.password}`); toast.success("نُسخت"); }}><Copy className="size-4" /> نسخ</Button>
         </div>
       )}

@@ -492,7 +492,7 @@ begin
   if c.kind='punch' then perform _hr_at_punch_days(c.employee_id, c.at); end if;
   perform _hr_log(c.org_id,'att_correction',_id,case when _approve then 'apply' else 'reject' end,null,null,_reason);
   if e.user_id is not null then
-    perform _notify(e.user_id, _hr_emp_school(e.id), 'hr', case when _approve then 'اعتُمد طلب تصحيح الحضور' else 'رُفض طلب تصحيح الحضور' end, c.date::text, '/app/my-employment?tab=attendance', 'hr-att-corr:' || c.id);
+    perform _notify(e.user_id, _hr_emp_school(e.id), 'hr', case when _approve then 'اعتُمد طلب تصحيح الحضور' else 'رُفض طلب تصح��ح الحضور' end, c.date::text, '/app/my-employment?tab=attendance', 'hr-att-corr:' || c.id);
   end if;
 end $$;
 

@@ -37,7 +37,7 @@ async def main():
         await dlg.get_by_label("بحث في الموظف").fill("")
         opts = await dlg.get_by_label("الفرع", exact=True).locator("option").all_inner_texts()
         check("branch filter lists colleagues' branches only (not own-only branch)", "فرع الجنوب" in opts, opts)
-        await dlg.get_by_label("الفرع", exact=True).select_option(label="فرع الجنوب"); await ap.wait_for_timeout(2500)
+        await dlg.get_by_label("الفرع", exact=True).select_option(label="ف��ع الجنوب"); await ap.wait_for_timeout(2500)
         await dlg.locator("li", has_text="بدر الفرع ب").locator("input").check()
         await dlg.get_by_label("الرسالة الأولى").fill("مرحبًا من فرع الشمال")
         await dlg.get_by_role("button", name="بدء المحادثة").click(); await ap.wait_for_timeout(5000)

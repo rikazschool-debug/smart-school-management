@@ -779,7 +779,7 @@ const ar: Dict = {
   "ws26.guidance_case_run.761": "سُجلت نتيجة الموعد",
   "ws26.guidance_case_run.762": "سبب عدم الحضور",
   "ws26.guidance_case_run.763": "سبب إلغاء الموعد",
-  "ws26.guidance_case_run.764": "يُسجل التن��يذ في يوم الموعد أو بعده",
+  "ws26.guidance_case_run.764": "يُسجل التنفيذ في يوم الموعد أو بعده",
   "ws26.guidance_case_run.765": "إلغاء الجلسة الجماعية",
   "ws26.guidance_case_run.766": "إلغاء الموعد",
   "ws26.guidance_case_run.767": "تاريخ التنفيذ",

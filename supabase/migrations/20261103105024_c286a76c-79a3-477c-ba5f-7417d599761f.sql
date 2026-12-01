@@ -349,7 +349,7 @@ begin
     if v_custody is not null and c.status not in ('approved','disbursed','settling') then raise exception 'العهدة غير مفتوحة'; end if;
   elsif k = 'adjust' then
     if c.status not in ('disbursed','settling') then raise exception 'المعالجة لعهدة مصروفة فقط'; end if;
-    if v_amount is null or v_amount = 0 or v_amount <> round(v_amount,2) then raise exception 'مبلغ الفرق غير صالح (سالب للعجز، موجب ��لزيادة)'; end if;
+    if v_amount is null or v_amount = 0 or v_amount <> round(v_amount,2) then raise exception 'مبلغ الفرق غير صالح (سالب للعجز، موجب للزيادة)'; end if;
     if length(v_purpose) < 5 then raise exception 'اشرح سبب العجز أو الزيادة'; end if;
   elsif k = 'transfer' then
     if c.status <> 'disbursed' then raise exception 'النقل لعهدة مصروفة مفتوحة فقط'; end if;
@@ -520,7 +520,7 @@ begin
   if c.status not in ('disbursed','settling') then raise exception 'العهدة ليست مفتوحة'; end if;
   if _amount is null or _amount <= 0 or _amount <> round(_amount,2) then raise exception 'المبلغ غير صالح'; end if;
   select * into b from _pc_bal(c.id);
-  if _amount > b.available then raise exception 'المبلغ ��تجاوز المتاح (% ريال)', b.available; end if;
+  if _amount > b.available then raise exception 'المبلغ يتجاوز المتاح (% ريال)', b.available; end if;
   if _method is null or _method not in ('cash','transfer','cheque','other') then raise exception 'طريقة الإعادة مطلوبة'; end if;
   if _file is null or not exists(select 1 from files where id=_file and source_type='pc' and category='custody' and source_id=_custody and uploaded_by=me) then raise exception 'إثبات الاستلام مطلوب'; end if;
   if _doc_date is null or _doc_date > _pc_today() then raise exception 'تاريخ الاستلام غير صالح'; end if;

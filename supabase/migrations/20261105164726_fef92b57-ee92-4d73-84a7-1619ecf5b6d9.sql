@@ -103,7 +103,7 @@ create or replace function public._hr_pf_sources(_emp uuid) returns jsonb langua
     select jsonb_build_object('source','class_visit','ref',v.id,'date',v.visit_date,'label','زيارة صفية — '||coalesce(v.subject,'')||coalesce(' / '||v.lesson,''),'summary',left(coalesce(v.summary,''),300)) x
       from cv_visits v where v.status='approved' and v.teacher_id in (select a.teacher_id from hr_assignments a where a.employee_id=_emp and a.teacher_id is not null)
     union all
-    select jsonb_build_object('source','monthly_eval','ref',m.id,'date',m.month,'label','ت��ييم شهري — '||to_char(m.month,'YYYY-MM'),'summary',coalesce((_ev_score(m.form_snapshot->'items', m.answers)->>'avg'),'')) 
+    select jsonb_build_object('source','monthly_eval','ref',m.id,'date',m.month,'label','تقييم شهري — '||to_char(m.month,'YYYY-MM'),'summary',coalesce((_ev_score(m.form_snapshot->'items', m.answers)->>'avg'),'')) 
       from ev_monthly m join hr_employees e on e.id=_emp where m.status='approved' and m.staff_user=e.user_id) z $$;
 revoke all on function public._hr_pf_sources(uuid) from public, anon, authenticated;
 

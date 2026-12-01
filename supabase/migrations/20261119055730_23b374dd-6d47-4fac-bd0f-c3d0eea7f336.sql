@@ -15,14 +15,14 @@ begin
   if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
   select * into e from hr_employees where id=_emp and org_id=_org for update;
   if not found or not _hr_emp_ok(e.id,'edit') then raise exception 'غير موجود أو غير مصرح'; end if;
-  if e.user_id=auth.uid() and not is_org_owner(_org) then raise exception 'ل�� يعدّل الموظف ملفه الوظيفي بنفسه'; end if;
+  if e.user_id=auth.uid() and not is_org_owner(_org) then raise exception 'لا يعدّل الموظف ملفه الوظيفي بنفسه'; end if;
   sens := _hr_emp_ok(e.id,'sensitive');
   foreach k in array sk loop
     if not sens and nullif(btrim(coalesce(_p->>k,'')),'') is not null then raise exception 'إدخال البيانات الحساسة يحتاج صلاحية مستقلة'; end if;
   end loop;
   for k in select unnest(array['id_expiry','passport_expiry','passport_issue','licence_expiry']) loop
     v := nullif(btrim(coalesce(_p->>k,'')),'');
-    if v is not null and v !~ '^\d{4}-\d{2}-\d{2}$' then raise exception 'صيغة التاريخ غير صحيحة'; end if;
+    if v is not null and v !~ '^\d{4}-\d{2}-\d{2}$' then raise exception 'صيغة التا��يخ غير صحيحة'; end if;
     if v is not null and coalesce(_p->>(k||'_cal'),'') not in ('gregorian','hijri') then raise exception 'حدد التقويم (هجري/ميلادي)'; end if;
   end loop;
   for k in select unnest(array['iban','mid_iban']) loop
