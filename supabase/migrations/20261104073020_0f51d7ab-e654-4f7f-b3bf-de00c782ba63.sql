@@ -26,7 +26,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
       jsonb_build_object('key','hr','label','الموارد البشرية','soon',true)),
     'sections', jsonb_build_array(
       jsonb_build_object('key','meetings','label','الاجتماعات','parent','school_admin','actions',jsonb_build_array('organize'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('organize','تنظيم الاجت��اعات ودعوة الموظفين')),
+        'labels',jsonb_build_object('organize','تنظيم الاجتماعات ودعوة الموظفين')),
       jsonb_build_object('key','circulars','label','تعاميم المدرسة','parent','school_admin','actions',jsonb_build_array('publish'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('publish','إنشاء ونشر تعاميم على مستوى الفرع')),
       jsonb_build_object('key','groups','label','مجموعات المدرسة','parent','school_admin','actions',jsonb_build_array('create'),'scopes',jsonb_build_array('branch','org'),

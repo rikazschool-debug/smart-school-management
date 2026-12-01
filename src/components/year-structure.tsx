@@ -28,7 +28,7 @@ export function YearStructureList({ school, year, onAddGrade, onEdit, onRemove }
   const [closed, setClosed] = useState<Set<string>>(new Set());
   if (q.isLoading) return <LoadingState rows={3} />;
   if (q.error) return <ErrorState message={arabicError(q.error)} onRetry={() => void q.refetch()} />;
-  if (!q.data?.stages.length) return <div className="border-y py-12 text-center"><Layers className="mx-auto mb-3 size-8 text-muted-foreground" /><p className="text-sm text-muted-foreground">لم تُهيّأ المراحل والصفوف لهذه المدرسة في هذا العام</p></div>;
+  if (!q.data?.stages.length) return <div className="border-y py-12 text-center"><Layers className="mx-auto mb-3 size-8 text-muted-foreground" /><p className="text-sm text-muted-foreground">لم تُهيّأ المراحل والصفوف ل��ذه المدرسة في هذا العام</p></div>;
   return <div className="grid gap-4" dir="rtl">{q.data.stages.map((stage) => {
     const grades = q.data.grades.filter((grade) => grade.stage_id === stage.id);
     const expanded = !closed.has(stage.id);

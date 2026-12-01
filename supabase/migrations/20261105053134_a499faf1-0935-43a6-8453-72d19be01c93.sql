@@ -520,7 +520,7 @@ begin
     raise exception 'تم البت في هذا الطلب سابقًا';
   end if;
   if r.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
-  if _decision in ('return','reject') and nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر ا��سبب'; end if;
+  if _decision in ('return','reject') and nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر السبب'; end if;
   stg := case when r.status='pending_manager' then 'manager:' else 'hr:' end;
   if _decision <> 'approve' then
     st := case _decision when 'return' then 'returned' else 'rejected' end;

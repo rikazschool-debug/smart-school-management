@@ -15,7 +15,7 @@ async def open_vice(o):
     await o.get_by_role("listitem").filter(has_text="وكيل التجربة").get_by_role("button", name="إدارة الحساب والصلاحيات").click(); await o.wait_for_timeout(2500)
     await o.get_by_label("بحث في الأقسام").fill("التقييم الشهري"); await o.wait_for_timeout(500)
 async def save(o):
-    await o.get_by_role("button", name="معاينة قبل وبعد").click(); await o.wait_for_timeout(2500)
+    await o.get_by_role("button", name="م��اينة قبل وبعد").click(); await o.wait_for_timeout(2500)
     await o.screenshot(path=SH + "preview.png")
     txt = await o.locator("body").inner_text()
     await o.get_by_role("button", name="حفظ التغييرات").click(); await o.wait_for_timeout(2500)

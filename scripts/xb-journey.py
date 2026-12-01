@@ -71,7 +71,7 @@ async def main():
         check("A got a notification for the reply", len(n) > 0, n)
         await b.close(); await ap.wait_for_timeout(8000); await ap.reload(); await ap.get_by_label("نص الرسالة").wait_for(timeout=20000); await ap.wait_for_timeout(4000)
         head2 = await ap.locator("body").inner_text(); await ap.screenshot(path=S + "5-a-presence-last-seen.png")
-        check("after B leaves A sees «آ��ر ظهور»", "آخر ظهور" in head2, head2[:600])
+        check("after B leaves A sees «آخر ظهور»", "آخر ظهور" in head2, head2[:600])
         # narrow scope: only north branch
         otok = session("owner")["access_token"]
         r = rpc(otok, "xb_save", {"_org": F["org"], "_mode": "scoped", "_schools": [F["SA"]], "_roles": []})

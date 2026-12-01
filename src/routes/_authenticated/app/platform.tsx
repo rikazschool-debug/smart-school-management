@@ -166,7 +166,7 @@ function SectionsDialog({ org }: { org: Row }) {
         )}
         <h3 className="mt-2 text-sm font-bold">{tr("ws24.permissions.1544")}</h3>
         <ul className="max-h-48 space-y-1 overflow-auto text-xs text-muted-foreground">
-          {!log.data?.length ? <li>{tr("ws24.resources.317")}</li> : log.data.map((l, i) => <li key={i}>{t(l["at"])} — {l["actor"]}: {SECTION_LABELS[l["section"] as SectionKey]} {l["after"] ? tr("ws24.panels.166") : tr("ws24.platform.1648")} ({l["reason"]})</li>)}
+          {!log.data?.length ? <li>{tr("ws24.resources.317")}</li> : log.data.map((l, i) => <li key={i}>{t(l["at"])} �� {l["actor"]}: {SECTION_LABELS[l["section"] as SectionKey]} {l["after"] ? tr("ws24.panels.166") : tr("ws24.platform.1648")} ({l["reason"]})</li>)}
         </ul>
       </DialogContent>
     </Dialog>

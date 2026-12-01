@@ -41,7 +41,7 @@ try {
   const mkStudent = async (n: string) => { const s = await ins(owner.c, A, "students", { full_name: n, gender: "male" }); await ins(owner.c, A, "enrollments", { student_id: s.id, section_id: secA.id, year_id: year.id }); return s; };
   const s1 = await mkStudent("أحمد"), s2 = await mkStudent("بدر"), s3 = await mkStudent("تركي");
   const depMath = await ins(owner.c, A, "departments", { name: "الرياضيات" });
-  const depSci = await ins(owner.c, A, "departments", { name: "العلوم" });
+  const depSci = await ins(owner.c, A, "departments", { name: "ال��لوم" });
   const math = await ins(owner.c, A, "subjects", { name: "رياضيات", department_id: depMath.id });
   const sci = await ins(owner.c, A, "subjects", { name: "علوم", department_id: depSci.id });
   const cMath = await ins(owner.c, A, "courses", { year_id: year.id, term_id: term.id, subject_id: math.id, section_id: secA.id });
