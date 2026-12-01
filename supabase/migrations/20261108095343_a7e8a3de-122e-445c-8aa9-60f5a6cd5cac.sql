@@ -319,7 +319,7 @@ declare outp jsonb := '[]'; e jsonb; k text; fid text; ids text[] := '{}'; roles
     outp := outp || jsonb_build_array(jsonb_strip_nulls(jsonb_build_object(
       'id', fid, 'kind', k, 'label', lbl,
       'help', _evt_clean(e->>'help', 500, 'وصف الحقل'),
-      'placeholder', case when k in ('text','textarea','number','phone','email') then _evt_clean(e->>'placeholder', 120, 'النص الإرشاد��') end,
+      'placeholder', case when k in ('text','textarea','number','phone','email') then _evt_clean(e->>'placeholder', 120, 'النص الإرشادي') end,
       'required', case when k = 'section' then null else coalesce(e->>'required','false') = 'true' end,
       'audience', aud, 'options', opts, 'role', r,
       'min', case when k='number' and coalesce(e->>'min','') ~ '^-?\d{1,9}(\.\d+)?$' then (e->>'min')::numeric end,
@@ -513,7 +513,7 @@ declare i evt_items; sid uuid; nsid uuid; kind text; t text; s jsonb; keep uuid[
     if sid is null or not _evt_school_ok(sid, kind, 'create') then raise exception 'ليست لديك صلاحية الإنشاء في هذه المدرسة' using errcode='42501'; end if;
   end if;
   t := _evt_clean(_p->>'title', 150, 'الاسم');
-  if t is null or length(t) < 3 then raise exception 'اكتب اسمًا ��اضحًا (3 أحرف على الأقل)'; end if;
+  if t is null or length(t) < 3 then raise exception 'اكتب اسمًا واضحًا (3 أحرف على الأقل)'; end if;
   cap := case when coalesce(_p->>'capacity','') ~ '^\d{1,6}$' and (_p->>'capacity')::int > 0 then (_p->>'capacity')::int end;
   if kind = 'course' and cap is not null and i.id is not null and cap < (select count(*) from evt_applications where item_id=i.id and status='accepted') then
     raise exception 'السعة أقل من عدد المقبولين الحاليين'; end if;

@@ -424,7 +424,7 @@ const ar: Dict = {
   "hr.c.note": "ملاحظة",
   "hr.c.noteLbl": "ملاحظة: ",
   "hr.c.noteOptional": "ملاحظة (اختياري)",
-  "hr.c.notes": "ملاحظات",
+  "hr.c.notes": "م��اح��ات",
   "hr.c.pick": "— اختر —",
   "hr.c.pickEmployee": "اختر الموظف…",
   "hr.c.print": "طباعة",

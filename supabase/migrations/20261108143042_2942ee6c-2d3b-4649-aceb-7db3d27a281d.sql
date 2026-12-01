@@ -20,7 +20,7 @@ begin
     st := 'ok'; msg := '';
     begin
       select * into r from _pp_rec(_kind,i);
-      if r.org is null or not (_school = any(r.schools)) then st := 'refused'; msg := 'خارج ن��اق المدرسة';
+      if r.org is null or not (_school = any(r.schools)) then st := 'refused'; msg := 'خارج نطاق المدرسة';
       elsif _action in ('tag_add','tag_remove') then
         s := _pp_tag_apply(_kind,i,_tag,_action='tag_add'); st := split_part(s,':',1); msg := substr(s, length(st)+2);
       elsif not is_org_owner(o) then st := 'refused'; msg := 'تعليق الوصول وإيقاف الدخول لمالك المجموعة فقط';

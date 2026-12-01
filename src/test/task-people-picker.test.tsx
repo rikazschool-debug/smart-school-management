@@ -53,6 +53,6 @@ it("visit host picker filters by academic stage and job title, without functiona
   await group.findByRole("option", { name: "الابتدائية" });
   expect(group.queryByRole("combobox", { name: "القسم التعليمي" })).toBeNull();
   fireEvent.change(group.getByRole("combobox", { name: "المرحلة التعليمية" }), { target: { value: "primary" } });
-  fireEvent.change(group.getByRole("combobox", { name: "المسمى الوظيفي" }), { target: { value: "معلم عل��م" } });
+  fireEvent.change(group.getByRole("combobox", { name: "المسمى الوظيفي" }), { target: { value: "معلم علوم" } });
   await waitFor(() => expect(rpc).toHaveBeenCalledWith("people_pick_visit_host", expect.objectContaining({ _school: "branch", _stage: "primary", _title: "معلم علوم", _dept: null })));
 });

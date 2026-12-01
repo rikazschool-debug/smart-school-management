@@ -110,7 +110,7 @@ create function public._sf_validate() returns trigger language plpgsql set searc
   if exists(select 1 from unnest(new.school_ids) x where not exists(select 1 from schools where id=x and org_id=new.org_id)) or exists(select 1 from unnest(new.grade_ids) x where not exists(select 1 from grades g join schools sc on sc.id=g.school_id where g.id=x and sc.org_id=new.org_id)) or exists(select 1 from unnest(new.stage_ids) x where not exists(select 1 from stages g join schools sc on sc.id=g.school_id where g.id=x and sc.org_id=new.org_id)) then raise exception 'نطاق الخصم خارج المجموعة'; end if;
  elsif tg_table_name='sf_obligations' then
   if new.term not in (1,2) or new.kind not in ('tuition','transport') or new.amount<0 or new.original<0 or new.amount='NaN'::numeric or new.original='NaN'::numeric or new.status not in ('pending','exempt','void') then raise exception 'مستحق غير صالح'; end if;
-  if not exists(select 1 from students where id=new.student_id and school_id=new.school_id) or not exists(select 1 from academic_years where id=new.year_id and school_id=new.school_id) then raise exception 'نطاق مستحق ��ير صالح'; end if;
+  if not exists(select 1 from students where id=new.student_id and school_id=new.school_id) or not exists(select 1 from academic_years where id=new.year_id and school_id=new.school_id) then raise exception 'نطاق مستحق غير صالح'; end if;
  elsif tg_table_name='sf_applied' then
   if new.amount<0 or new.amount='NaN'::numeric then raise exception 'خصم غير صالح'; end if;
  elsif tg_table_name='sf_transport' then

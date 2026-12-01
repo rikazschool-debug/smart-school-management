@@ -21,7 +21,7 @@ update public.au_sections set status='excluded', reason=r from (values
  ('schedule_availability','إعداد ثابت'),('schedule_sub_policy','سياسة ثابتة'),('ev_forms','إعداد نماذج'),('evt_forms','إعداد نماذج'),('chat_settings','إعدادات'),
  ('personal_info','إعدادات شخصية'),('co_library_info','محتوى بلا أحداث تشغيلية'),('co_community_info','محتوى بلا أحداث تشغيلية'),('school_map','بيانات مرجعية'),
  ('people','وسوم وملاحظات شخصية حساسة'),('hr_reports','طباعة فقط'),('ev_summary','مؤشرات قراءة فقط'),('results_info','أرشيف للقراءة فقط'),('transport_info','التتبع مؤجل حسب النطاق'),
- ('hr_training_info','غير مبني بعد'),('supervision_info','الإشراف بلا درجات رقمية؛ لا أتمتة تقييم'),('ev_guardian','تقييمات أولياء الأمور سرية؛ لا تنبيه يكشف المقيِّم'),
+ ('hr_training_info','غير مبني بعد'),('supervision_info','الإشراف بلا درج��ت رقمية؛ لا أتمتة تقييم'),('ev_guardian','تقييمات أولياء الأمور سرية؛ لا تنبيه يكشف المقيِّم'),
  ('calls','مكالمات Maqsam حية؛ لا أتمتة صوتية'),('bt_my_employment','خدمات ذاتية')) v(k,r) where key=v.k;
 
 -- ===== events =====

@@ -116,7 +116,7 @@ try {
   await act(loser.c, R2, "accept");
   const cn = await act(prin.c, R2, "cancel", { reason: "لم يعد مطلوبًا" });
   const cn2 = await act(fol.c, R2, "cancel", { reason: "تم حله بطريقة أخرى" });
-  check("15 requester cannot cancel after work starts; follow-up can with reason", !!cn.error && !cn2.error && (await get(prin.c, R2)).cancel_reason === "تم حله بطريقة أخرى", [cn.error, cn2.error]);
+  check("15 requester cannot cancel after work starts; follow-up can with reason", !!cn.error && !cn2.error && (await get(prin.c, R2)).cancel_reason === "تم حله بطري��ة أخرى", [cn.error, cn2.error]);
 
   // bus journey
   const bus = await tro.c.rpc("mt_bus_save", { _id: null, _school: A, _data: { code: "B-01", plate: "أ ب ج 1234", odometer: 50000, next_service_km: 55000 } });

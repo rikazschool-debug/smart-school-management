@@ -159,7 +159,7 @@ END $$;
 CREATE OR REPLACE FUNCTION public.gt_student_file(_school uuid,_student uuid) RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=public AS $$
 DECLARE c boolean:=private._gt_coord(_school);
 BEGIN
- IF NOT private._gt_viewer(_school) OR NOT EXISTS(SELECT 1 FROM students WHERE id=_student AND school_id=_school) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
+ IF NOT private._gt_viewer(_school) OR NOT EXISTS(SELECT 1 FROM students WHERE id=_student AND school_id=_school) THEN RAISE EXCEPTION '��ير مصرح' USING ERRCODE='42501'; END IF;
  RETURN jsonb_build_object(
   'student',(SELECT jsonb_build_object('id',s.id,'name',s.full_name,'csmart',s.csmart_no,'grade',en.grade,'section',en.section,'stage',en.stage) FROM students s LEFT JOIN LATERAL (SELECT sec.name section,g.name grade,stg.name stage FROM enrollments e JOIN sections sec ON sec.id=e.section_id JOIN grades g ON g.id=sec.grade_id LEFT JOIN stages stg ON stg.id=g.stage_id WHERE e.student_id=s.id AND e.status='active' ORDER BY e.start_date DESC NULLS LAST LIMIT 1) en ON true WHERE s.id=_student),
   'nominations',(SELECT coalesce(jsonb_agg(jsonb_build_object('id',n.id,'no',n.no,'domains',n.domains,'status',n.status,'decision_reason',CASE WHEN c THEN n.decision_reason END,'decided_at',n.decided_at,'year',y.name,'indicator_count',jsonb_array_length(n.indicators)) ORDER BY n.created_at DESC),'[]') FROM gt_nominations n LEFT JOIN academic_years y ON y.id=n.year_id WHERE n.student_id=_student AND n.school_id=_school AND n.status<>'draft'),

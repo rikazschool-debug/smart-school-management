@@ -224,7 +224,7 @@ declare t evt_tpls; clean jsonb; prev jsonb; begin
     if not exists(select 1 from jsonb_array_elements(clean->'fields') x where x->>'role'='name' and x->>'audience' in ('all','external')) then
       raise exception 'نموذج طلبات التسجيل يحتاج حقلًا مربوطًا بـ«اسم المشارك» يظهر للجميع'; end if;
     if not exists(select 1 from jsonb_array_elements(clean->'fields') x where x->>'role'='phone' and x->>'required'='true' and x->>'audience' in ('all','external')) then
-      raise exception 'نموذج طلبات التسجيل يحتاج حقل جوال إلزا��يًا مربوطًا بـ«جوال التواصل»'; end if;
+      raise exception 'نموذج طلبات التسجيل يحتاج حقل جوال إلزاميًا مربوطًا بـ«جوال التواصل»'; end if;
   end if;
   prev := coalesce((select body from evt_tpl_versions where tpl_id=t.id and version=t.version),
                    case when _school is not null then _evt_tpl_eff(_school,_kind)->'body' end, _evt_tpl_default(_kind));
@@ -265,7 +265,7 @@ declare i evt_items; eff jsonb; fields jsonb; ans jsonb; r jsonb; isnew boolean 
     if sid is null or not _evt_school_ok(sid, k, 'create') then raise exception 'ليست لديك صلاحية الإنشاء في هذه المدرسة' using errcode='42501'; end if;
     eff := _evt_tpl_eff(sid, k);
     if (eff->>'version_id') is distinct from nullif(_p->>'tpl_version','') then
-      raise exception 'نُشر تعديل جديد على نموذج هذا القسم أثناء التعبئة. راجع الحقول المحدّثة ثم احفظ مرة أخرى؛ مدخلاتك محفوظة.' using hint = 'tpl_changed';
+      raise exception 'نُشر تعديل جديد على نموذج هذا القسم أثناء التعبئة. راجع الحقول المحدّثة ثم احفظ مرة أخرى؛ مد��لاتك محفوظة.' using hint = 'tpl_changed';
     end if;
     fields := coalesce(eff->'body'->'fields', '[]');
   else

@@ -235,7 +235,7 @@ declare cid uuid; org uuid := coalesce(school_org(_school), _org); owner uuid :=
   end loop;
   perform sync_derived_group(cid);
   for u in select user_id from conversation_members where conversation_id=cid and user_id<>auth.uid() and left_at is null loop
-    perform _notify(u, _school, 'group', 'أُضفت إلى مجموعة: ' || btrim(_title), null, _conv_link(cid), 'grp-add:' || cid || ':' || u);
+    perform _notify(u, _school, 'group', 'أُضفت ��لى مجموعة: ' || btrim(_title), null, _conv_link(cid), 'grp-add:' || cid || ':' || u);
   end loop;
   perform _audit(org, _school, cid, null, 'group_create', jsonb_build_object('title', _title, 'mode', _membership_mode, 'members', (select count(*) from conversation_members where conversation_id=cid)));
   return cid;
