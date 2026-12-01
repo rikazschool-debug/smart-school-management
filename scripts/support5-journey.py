@@ -20,7 +20,7 @@ async def main():
         check("1 support card opens the summary", await o.get_by_role("tab", name="الملخص").get_attribute("aria-selected") == "true" and await o.get_by_role("button", name="بلا مسؤول").count() == 1, o.url)
         await o.screenshot(path=SH + "s1_summary.png")
         await o.get_by_role("button", name="تذكرة جديدة").click(); await o.wait_for_timeout(1500)
-        opt = await o.locator("#it-school option", has_text="مدرسة ال��اب��ة").get_attribute("value"); await o.select_option("#it-school", opt)
+        opt = await o.locator("#it-school option", has_text="مدرسة الرابعة").get_attribute("value"); await o.select_option("#it-school", opt)
         await o.fill("#it-title", T); await o.fill("#it-body", "جهاز العرض في القاعة لا يعمل")
         await o.fill("#rp-who", "معلم الرابعة"); await o.wait_for_timeout(2500)
         await o.get_by_role("button", name="معلم الرابعة").first.click()

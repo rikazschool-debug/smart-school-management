@@ -309,7 +309,7 @@ begin
   select * into a from hr_shift_assign where id=_id for update; if not found then raise exception 'غير موجود'; end if;
   if not _hr_at_ok(a.employee_id,'settings') then raise exception 'غير مصرح'; end if;
   if _end is null or _end < a.start_date - 1 then raise exception 'تاريخ النهاية غير صالح'; end if;
-  if a.end_date is not null and _end > a.end_date then raise exception 'لا يمكن تمديد تعيين منتهٍ؛ أضف تعيينًا جديدًا'; end if;
+  if a.end_date is not null and _end > a.end_date then raise exception 'لا يمكن تمديد تعيين منته��؛ أضف تعيينًا جديدًا'; end if;
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'السبب مطلوب'; end if;
   if _end < a.start_date then
     if exists(select 1 from hr_att_days d where d.employee_id=a.employee_id and d.date >= a.start_date and _hr_at_closed(d.school_id,d.date)) then raise exception 'يوجد يوم مغلق ضمن التعيين'; end if;
@@ -492,7 +492,7 @@ begin
   if c.kind='punch' then perform _hr_at_punch_days(c.employee_id, c.at); end if;
   perform _hr_log(c.org_id,'att_correction',_id,case when _approve then 'apply' else 'reject' end,null,null,_reason);
   if e.user_id is not null then
-    perform _notify(e.user_id, _hr_emp_school(e.id), 'hr', case when _approve then 'اعتُمد طلب تصحيح الحضور' else 'رُفض طلب تصحيح الحضور' end, c.date::text, '/app/my-employment?tab=attendance', 'hr-att-corr:' || c.id);
+    perform _notify(e.user_id, _hr_emp_school(e.id), 'hr', case when _approve then 'ا��تُمد طلب تصحيح الحضور' else 'رُفض طلب تصحيح الحضور' end, c.date::text, '/app/my-employment?tab=attendance', 'hr-att-corr:' || c.id);
   end if;
 end $$;
 

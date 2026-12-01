@@ -162,7 +162,7 @@ revoke execute on function public._duty_snapshot(uuid) from public, anon, authen
 
 create or replace function public.adm_duty_save_settings(_school uuid, _max int, _weeks int) returns void language plpgsql security definer set search_path=public as $$
 begin
-  if not _adm_principal(_school) then raise exception 'سياسة المناوبات لمدي�� المدرسة فقط'; end if;
+  if not _adm_principal(_school) then raise exception 'سياسة المناوبات لمدير المدرسة فقط'; end if;
   insert into adm_duty_settings(school_id, max_per_week, load_weeks, updated_by) values (_school, _max, _weeks, auth.uid())
     on conflict (school_id) do update set max_per_week=excluded.max_per_week, load_weeks=excluded.load_weeks, updated_by=auth.uid(), updated_at=now();
 end $$;

@@ -439,7 +439,7 @@ begin
       jsonb_build_object('count',count(*),'with_address',count(a.employee_id),'without_address',count(*)-count(a.employee_id))
       into rows, tot from hr_employees e left join hr_employee_addresses a on a.employee_id=e.id cross join lateral (select _hr_emp_ok(e.id,'sensitive') s) z
       where e.org_id=_org and e.status <> 'ended' and _hr_emp_ok(e.id,'view') and (sch is null or _hr_emp_school(e.id)=sch);
-    note := 'التفاصيل غير المدينة مخفية لمن لا يملك صلاحية البيانات الحساسة.';
+    note := 'التفاصيل غير المدينة مخفية ل��ن لا يملك صلاحية البيانات الحساسة.';
   when 'R14' then
     cols := '["الموظف","المدرسة","النوع","من تاريخ","إلى تاريخ","من الساعة","إلى الساعة","الدقائق","الحالة"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.full_name,(select name from schools where id=_hr_emp_school(e.id)),_hr_pm_label(r.kind),r.date_from,r.date_to,to_char(r.time_from,'HH24:MI'),to_char(r.time_to,'HH24:MI'),r.minutes,r.status) order by r.date_from desc, e.full_name),'[]'),

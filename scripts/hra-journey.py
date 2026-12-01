@@ -44,7 +44,7 @@ async def main():
         check("7 HR approves correction", await h.get_by_text("سُجل القرار").count() >= 1)
         await h.goto(B + "/app/hr/attendance"); await h.wait_for_timeout(1500); await h.get_by_label("اليوم", exact=True).fill(Y); await h.wait_for_timeout(3500)
         card = h.locator("li", has_text="معلمة الإجازات").first
-        check("8 board: corrected punch → incomplete (one punch), colleague absent", await card.get_by_text("بصمة ناقصة").count() == 1 and await h.locator("li", has_text="زميلة الإجازات").first.get_by_text("غائب").count() == 1, await card.inner_text())
+        check("8 board: corrected punch → incomplete (one punch), colleague absent", await card.get_by_text("بصمة ناقصة").count() == 1 and await h.locator("li", has_text="زميلة الإ��از��ت").first.get_by_text("غائب").count() == 1, await card.inner_text())
         await h.get_by_role("button", name="إغلاق اليوم").click(); await h.get_by_role("alertdialog").get_by_role("button", name="تأكيد").click(); await h.wait_for_timeout(3000)
         check("9 HR closes day", await h.get_by_text("اليوم مغلق").count() >= 1)
         check("10 closed day hides manual punch", await h.get_by_role("button", name="بصمة يدوية").count() == 0)

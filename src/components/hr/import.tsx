@@ -16,7 +16,7 @@ import { tl, useT } from "@/i18n";
 import { lab } from "@/i18n/ws17";
 
 // HR employee import (shared field rules in src/lib/hr-fields.ts):
-// workbook → sheet + header row → editable column map → per-row preview → row-by-row save through
+// workbook �� sheet + header row → editable column map → per-row preview → row-by-row save through
 // hr_employee_save + hr_employee_profile_save. With «إنشاء حسابات الدخول» each ready row also gets its login in the same
 // server operation (createHrEmployeeLogin) or is linked to an existing staff account after confirmation (hr_employee_link_login);
 // the per-row plan (create/link/review) comes from hr_login_plan, the role from the owner-approved title→role table.

@@ -37,7 +37,7 @@ register_activation_hook( __FILE__, function () {
 register_deactivation_hook( __FILE__, function () { wp_clear_scheduled_hook( RIKAZ_ADM_CRON ); } );
 
 add_filter( 'cron_schedules', function ( $s ) {
-	$s['rikaz_five_min'] = array( 'interval' => 300, 'display' => 'كل 5 دقا��ق (ركاز)' );
+	$s['rikaz_five_min'] = array( 'interval' => 300, 'display' => 'كل 5 دقائق (ركاز)' );
 	return $s;
 } );
 

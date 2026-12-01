@@ -1,5 +1,5 @@
 # HR import with logins (needs: bun scripts/hrx-browser-fixture.ts setup). Synthetic file over 4 schools: owner maps titles
-# to login roles, picks a role for one row, confirms linking an existing account; Salem's phone conflict stays «يحتاج مراجعة».
+# to login roles, picks a role for one row, confirms linking an existing account; Salem's phone conflict stays «يحتاج مراج��ة».
 # Then: accounts/memberships/manager in DB, ID sign-in code, school scope, re-upload creates nothing.
 import asyncio, json, os, secrets, subprocess, time
 import xlsxwriter, requests

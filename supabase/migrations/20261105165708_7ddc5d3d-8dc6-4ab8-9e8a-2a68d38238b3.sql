@@ -43,7 +43,7 @@ create or replace function public._hr_rep_meta() returns jsonb language sql immu
  {"key":"R22","title":"إحصائي الرواتب","sec":"hr_payroll","source":"مسيرات معتمدة","filters":["from","to"],"rule":"مجاميع فقط دون تفصيل فردي"},
  {"key":"R23","title":"إحصائي موظف","sec":"hr_payroll","source":"قسائم معتمدة","filters":["from","to"],"rule":"لكل موظف في الفترة"},
  {"key":"R24","title":"مسير الرواتب","sec":"hr_payroll","source":"بنود المسير","filters":["month"],"rule":"حالة الاعتماد والمجاميع والنسخة"},
- {"key":"R25","title":"كشف البنوك","sec":"hr_payroll","source":"—","filters":[],"unavailable":"بانتظار إعداد الربط المالي وبيانات الحسابات البنكية المعتمدة"},
+ {"key":"R25","title":"كشف البنوك","sec":"hr_payroll","source":"—","filters":[],"unavailable":"بانتظار إعداد الربط المالي وبيانات ال��سابات البنكية المعتمدة"},
  {"key":"R26","title":"الصرف النقدي","sec":"hr_payroll","source":"—","filters":[],"unavailable":"بانتظار إعداد الربط المالي؛ تأكيد الصرف منفصل عن الطباعة"},
  {"key":"R27","title":"المراجعة والاعتماد والتنفيذ","sec":"hr_employees","source":"سجل أحداث الموارد البشرية","filters":["from","to"],"rule":"للمالك ومن يملك عرض الموظفين على مستوى المؤسسة؛ دون القيم الحساسة"},
  {"key":"R28","title":"السلف","sec":"hr_money","source":"السلف وحركاتها","filters":["school","status"],"rule":"الصرف والأقساط والرصيد"},

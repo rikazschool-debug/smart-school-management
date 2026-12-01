@@ -47,7 +47,7 @@ try {
   check("employee with two assignments listed once", ids.filter((x) => x === eT).length === 1);
   check("other branch and ended assignment not listed", !ids.includes(eP) && !ids.includes(eX));
   const t = r.find((x) => x.employee_id === eT), a = r.find((x) => x.employee_id === eA);
-  check("teacher row: number, primary title, category, branch, linked", t?.employee_no === "SDX-1" && t?.job_title === "م��لم رياضيات" && t?.category === "هيئة تعليمية" && t?.school_name === "مدرسة الدليل" && t?.kind === "تعليمي" && t?.account === "linked", t);
+  check("teacher row: number, primary title, category, branch, linked", t?.employee_no === "SDX-1" && t?.job_title === "معلم رياضيات" && t?.category === "هيئة تعليمية" && t?.school_name === "مدرسة الدليل" && t?.kind === "تعليمي" && t?.account === "linked", t);
   check("admin row without login → none / إداري", a?.account === "none" && a?.kind === "إداري", a);
   check("no sensitive fields returned", r.every((x) => !("national_id" in x) && !("phone" in x) && !Object.keys(x).some((k) => /salary|bank|iban|doc/i.test(k))), Object.keys(r[0] ?? {}));
   check("owner sees directory", !(await oc.rpc("school_staff_directory", { _school: S })).error);
