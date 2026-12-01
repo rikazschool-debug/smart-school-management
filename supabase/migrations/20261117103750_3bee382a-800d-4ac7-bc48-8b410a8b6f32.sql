@@ -40,7 +40,7 @@ begin
            {"s":"etec","use":"بناء خطة التحسين على نتائج التقويم","limits":"استرشادي؛ ليس أداة التقويم الخارجي."}],
    "spec":{"approve":"principal","autofill":["الفرع","المعد","التاريخ"],"create":["supervisor","principal"],"steps":true,"sections":[
     {"title":"المجال والأولوية","fields":[
-      {"key":"domain","label":"المجال","type":"select","required":true,"options":["التدريس","نواتج التعلم","التوجيه الطلابي","الأنشطة المدرسية"]},
+      {"key":"domain","label":"المجال","type":"select","required":true,"options":["التدريس","نواتج التعلم","الت��جيه الطلابي","الأنشطة المدرسية"]},
       {"key":"priority","label":"الأولوية ومبرّرها","type":"textarea","required":true,"example":"ضعف توظيف التقويم أثناء التعلم في الصفوف العليا؛ ظهر في 7 من 10 زيارات هذا الفصل."},
       {"key":"data_source","label":"مصدر البيانات","type":"select","required":true,"options":["زيارات صفية","نتائج اختبارات","تقويم ذاتي للمدرسة","تقويم خارجي","استبانات","أخرى"]},
       {"key":"need_evidence","label":"الدليل الذي بُنيت عليه الأولوية","type":"textarea","required":true,"help":"صف البيانات باختصار. إن لم تتوفر بيانات كافية فاكتب ذلك صراحة."},
@@ -101,7 +101,7 @@ begin
    "spec":{"approve":"principal","teacher":true,"create":["supervisor","principal","teacher"],"steps":true,"sections":[
     {"title":"المصدر","fields":[
       {"key":"source","label":"مصدر الاحتياج","type":"select","required":true,"options":["زيارة","تحليل نتائج","مراجعة أعمال","طلب المعلم","احتياج تخصصي معتمد"]},
-      {"key":"source_ref","label":"مرجع ا��مص��ر","type":"text","required":true,"example":"زيارة SV-1A2B3C4D بتاريخ 10/11"},
+      {"key":"source_ref","label":"مرجع المصدر","type":"text","required":true,"example":"زيارة SV-1A2B3C4D بتاريخ 10/11"},
       {"key":"need_evidence","label":"الدليل على الاحتياج","type":"textarea","required":true,"help":"ما الذي لوحظ أو قيس؟ لا تكتب حكمًا عامًا."}]},
     {"title":"الاحتياج","fields":[
       {"key":"need","label":"وصف الاحتياج","type":"textarea","required":true},

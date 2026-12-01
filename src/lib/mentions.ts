@@ -1,7 +1,7 @@
 /** @mentions in chats: pure helpers (people come from the conversation's own server list). */
 export type MentionPerson = { user_id: string; full_name: string; label?: string | null };
 
-/** Active "@query" just before the caret (after start/space, same line, �� 3 words). */
+/** Active "@query" just before the caret (after start/space, same line, ≤ 3 words). */
 export function mentionQuery(text: string, caret: number): { start: number; q: string } | null {
   const before = text.slice(0, caret);
   const m = /(^|\s)@([^\n@]{0,40})$/.exec(before);

@@ -73,7 +73,7 @@ async def main():
         flat = json.dumps(vals, ensure_ascii=False)
         hi = next(i for i, r in enumerate(vals) if r and r[0] == "الاسم"); datarows = [r for r in vals[hi+1:] if r and r[0]]
         check("export file has the 30 selected rows", len(datarows) == 30, len(datarows))
-        check("export has no notes or tags", "ملاحظة من المالك" not in flat and "متابعة pbx" not in flat)
+        check("export has no notes or tags", "ملاح��ة من المالك" not in flat and "متابعة pbx" not in flat)
         check("owner page without errors", not errs, errs)
         # tags admin on schools page
         await goto(p, "/app/schools")

@@ -13,6 +13,6 @@ begin
   select s.department_id into dep from courses c join subjects s on s.id=c.subject_id where c.id=g.course_id;
   for u in select m.user_id from memberships m where m.school_id=g.school_id and m.is_active and (
       (dep is not null and m.role='dept_head' and m.department_id=dep) or (dep is null and m.role in ('principal','vice_principal'))) loop
-    perform public._notify(u, g.school_id, 'grades', 'سجل درجات ب��نتظار المراجعة', public._gb_course_label(g.course_id), '/app/grades?gb=' || _gb, 'gb-sub-' || _gb || '-' || extract(epoch from now())::bigint);
+    perform public._notify(u, g.school_id, 'grades', 'سجل درجات بانتظار المراجعة', public._gb_course_label(g.course_id), '/app/grades?gb=' || _gb, 'gb-sub-' || _gb || '-' || extract(epoch from now())::bigint);
   end loop;
 end $$;

@@ -77,7 +77,7 @@ begin
   if _read_at > t + interval '10 seconds' or _read_at < t - interval '60 seconds' then raise exception 'قراءة الموقع قديمة؛ أعد المحاولة'; end if;
   if _accuracy > st.max_accuracy_m then raise exception 'دقة الموقع ضعيفة (% م، المسموح % م)؛ انتقل لمكان مفتوح وأعد المحاولة', round(_accuracy), st.max_accuracy_m; end if;
   dist := _hr_geo_m(st.lat,st.lng,_lat,_lng);
-  if dist > st.radius_m then raise exception 'أنت خارج ��طاق المدرسة (% م، المسموح % م)', round(dist), st.radius_m; end if;
+  if dist > st.radius_m then raise exception 'أنت خارج نطاق المدرسة (% م، المسموح % م)', round(dist), st.radius_m; end if;
   if _hr_at_closed(_school,_hr_today()) then raise exception 'يوم الحضور مغلق'; end if;
   k := 'mobile:' || left(btrim(coalesce(_key,'')),120);
   if k = 'mobile:' then raise exception 'مفتاح العملية مطلوب'; end if;

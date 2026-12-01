@@ -12,7 +12,7 @@ export function auTplRow(raw: Record<string, unknown>): AuTplRow | null {
   const d = waTplFromWati(raw), category = String(raw["category"] ?? "").toUpperCase();
   let reason: string | null = null;
   if (status !== "approved") reason = "غير معتمد من Meta";
-  else if (!d) reason = "قالب دخول أو تح��ق أو نوع غير مدعوم";
+  else if (!d) reason = "قالب دخول أو تحقق أو نوع غير مدعوم";
   else if (AU_RESERVED_TEMPLATES.includes(name)) reason = "مخصص لخدمة قائمة في المنصة";
   else if (category !== "UTILITY") reason = "قالب غير تشغيلي (التسويقية خارج نطاق الأتمتة)";
   else if (d.header && d.header.type !== "text") reason = "يحتاج مرفقًا في الترويسة";

@@ -82,7 +82,7 @@ try {
   check("guardian rejected on restricted event (gifted)", await rejects("gifted.nomination", cond(["guardian"], "x")));
   check("guardian rejected where family is notified by existing service (results)", await rejects("edu.results.published", event(["guardian"], "x")));
   check("guardian rejected on events without a student (task overdue)", await rejects("adm.task.overdue", cond(["guardian"], "x")));
-  check("review needs a reason", await rejects("adm.task.overdue", { steps: [{ type: "review", to: "principal", title: "مر��جع��" }] }));
+  check("review needs a reason", await rejects("adm.task.overdue", { steps: [{ type: "review", to: "principal", title: "مراجعة" }] }));
   check("review cannot go to a guardian", await rejects("att.student.repeated", { steps: [{ type: "review", to: "guardian", title: "مراجعة", reason: "سبب كاف" }] }));
   check("priority outside 1..9 rejected", await rejects("adm.task.overdue", { ...cond(["assigner"], "x"), priority: 12 }));
 
