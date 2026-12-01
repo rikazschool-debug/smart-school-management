@@ -3,7 +3,7 @@ import { expect, it, vi } from "vitest";
 import { NavigationSection } from "@/components/navigation-section";
 
 it("can be expanded, collapsed and reopened when navigating into it", () => {
-  const { rerender } = render(<NavigationSection label="قسم" active={false} routeKey="a"><a href="/destination">��جهة</a></NavigationSection>);
+  const { rerender } = render(<NavigationSection label="قسم" active={false} routeKey="a"><a href="/destination">وجهة</a></NavigationSection>);
   expect(screen.queryByRole("link", { name: "وجهة" })).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "فتح قسم" }));
   expect(screen.getByRole("link", { name: "وجهة" })).toBeTruthy();

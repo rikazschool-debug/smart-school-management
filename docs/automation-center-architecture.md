@@ -114,7 +114,7 @@
 - المالك: `is_org_owner`؛ مدير المنصة: `platform_admins`.
 - الواجهة: `src/components/perm-tree.tsx` (شجرة واحدة لكل محرر).
 
-### 1.10 الخدمات المر��زية والخلفية
+### 1.10 الخدمات المركزية والخلفية
 
 - Outboxes: `acct_outbox` (رسالة «الحساب جاهز»)، `evt_outbox` (الفعاليات)، `sf_outbox` (910 صف `blocked` بانتظار ربط وافق — وافق معطل)، `api_deliveries`.
 - جولات التشغيل: `attendance_tick_runs`, `ev_tick_runs`, `file_cleanup_runs`, `cleanup_alerts`, `sf_carry_runs`, `tt_gen_runs`, `class_group_runs`.

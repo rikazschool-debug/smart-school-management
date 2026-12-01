@@ -36,7 +36,7 @@ async function go(id: string) { const a = await auApprove(owner.c, id); if (a.er
 const off = async (id: string) => owner.c.rpc("au_rule_set_active", { _id: id, _on: false });
 try {
   owner = await user("owner"); const pr = await user("pr"), vp = await user("vp"), co = await user("co"), nu = await user("nu"), t1 = await user("t1"), ownerB = await user("ownerb");
-  org = (await owner.c.rpc("create_organization", { _org_name: "أتمتة المرحلة 4", _school_name: "��رع" })).data; orgs.push(org);
+  org = (await owner.c.rpc("create_organization", { _org_name: "أتمتة المرحلة 4", _school_name: "فرع" })).data; orgs.push(org);
   const S = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(S);
   const orgB = (await ownerB.c.rpc("create_organization", { _org_name: "أخرى", _school_name: "فرع" })).data; orgs.push(orgB);
   const SB = (await ownerB.c.from("schools").select("id").eq("org_id", orgB).single()).data!.id; tr.addSchool(SB);

@@ -25,7 +25,7 @@ type Offer = { id: string; version: number; terms: { job_title: string; start_da
 type CandD = Cand & { interviews: { id: string; held_on: string; panel: string; criteria: { name: string; score: number }[]; result: string; notes: string | null; by: string }[]; offers: Offer[]; can: { manage: boolean; convert: boolean } };
 
 export const Route = createFileRoute("/_authenticated/app/hr_/recruit")({
-  head: () => ({ meta: [{ title: "التوظيف — الموارد البشرية — ركاز" }, { name: "description", content: "احتياج المدرسة ← شاغر معتمد ← مرشحون ومقابلات ← عرض بإصدار ← قبول ← تحويل إلى موظف مرة واحدة." }, { property: "og:title", content: "التوظيف — ركاز" }, { property: "og:description", content: "دورة التوظيف ��ي ركاز من الاحتياج حتى التحويل إلى موظف." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "التوظيف — الموارد البشرية — ركاز" }, { name: "description", content: "احتياج المدرسة ← شاغر معتمد ← مرشحون ومقابلات ← عرض بإصدار ← قبول ← تحويل إلى موظف مرة واحدة." }, { property: "og:title", content: "التوظيف — ركاز" }, { property: "og:description", content: "دورة التوظيف في ركاز من الاحتياج حتى التحويل إلى موظف." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

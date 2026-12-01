@@ -39,7 +39,7 @@ try {
   const E = await mk(emp, A), O = await mk(other, B);
   const NL = (await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "بلا حساب", school_id: A } })).data;
 
-  const tpl = (await owner.c.rpc("hr_template_save", { _org: org, _id: null, _name: "قالب", _body: "عقد {{الاسم}} ب��ظيفة {{الوظيفة}} من {{البداية}}" })).data;
+  const tpl = (await owner.c.rpc("hr_template_save", { _org: org, _id: null, _name: "قالب", _body: "عقد {{الاسم}} بوظيفة {{الوظيفة}} من {{البداية}}" })).data;
   const comp = [{ kind: "basic", label: "الراتب الأساسي", amount: "8000", currency: "SAR", period: "monthly" }, { kind: "allowance", label: "سكن", amount: "1500", currency: "SAR", period: "monthly" }];
   const p = { employee_id: E, school_id: A, kind: "fixed", job_title: "معلم", start_date: "2026-09-01", end_date: "2027-08-31", probation_days: 90, template_id: tpl, comp };
   const c1 = await drafter.c.rpc("hr_contract_save", { _org: org, _id: null, _p: p }); check("drafter creates contract", !c1.error, c1.error);

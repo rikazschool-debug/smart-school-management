@@ -45,7 +45,7 @@ begin
       || case when rs is not null then jsonb_build_object('school_ids', to_jsonb(rs)) else '{}'::jsonb end);
   end loop;
   styp := coalesce(nullif(_p->>'scope_type', ''), case when n_central > 0 and n_school > 0 then 'mixed' when n_central > 0 then 'central' else 'schools' end);
-  if styp not in ('schools', 'central', 'mixed') then raise exception 'نوع نطاق غير صالح'; end if;
+  if styp not in ('schools', 'central', 'mixed') then raise exception 'نوع نطا�� غير صالح'; end if;
   if styp = 'schools' and n_central > 0 then raise exception 'مفتاح المدارس لا يشمل موارد الإدارة المركزية؛ اختر «مفتاح مشترك»'; end if;
   if styp = 'central' and n_school > 0 then raise exception 'مفتاح الإدارة المركزية لا يشمل موارد المدارس؛ اختر «مفتاح مشترك»'; end if;
   if styp = 'central' then sch := null; alls := false; yrs := null; trm := null; stg := null; grd := null; sec := null; end if;

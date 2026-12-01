@@ -14,7 +14,7 @@ export const shellEn: Dict = {
   "مذكرة الواجبات": "Homework", "الاختبارات": "Tests", "التوجيه الطلابي": "Student guidance", "رعاية الموهوبين": "Gifted care", "الخطط العلاجية": "Remedial plans",
   "الإشراف التربوي": "Educational supervision", "أرشيف الدرجات الفصلية": "Term grades archive", "النتائج": "Results", "الجدول المدرسي": "School timetable", "المواظبة والاستئذان": "Attendance & permissions",
   "المسح والبوابة والنداء": "Scan, gate & dismissal call", "الخروج والاستئذان": "Exit & permissions", "التكليفات": "Assignments", "المناوبات": "Duty rosters", "الاجتماعات": "Meetings",
-  "المحادثات": "Chats", "المجموعات": "Groups", "التعاميم": "Circulars", "��دارة المجموعات": "Manage groups", "الملف الشخصي": "Profile", "الإشعارات": "Notifications",
+  "المحادثات": "Chats", "المجموعات": "Groups", "التعاميم": "Circulars", "إدارة المجموعات": "Manage groups", "الملف الشخصي": "Profile", "الإشعارات": "Notifications",
   "الدعم والمساعدة": "Help & support", "المكالمات الهاتفية": "Phone calls", "العهد والمشتريات": "Custody & procurement", "لوحة المدرسة": "School dashboard", "حسابات الطلاب": "Student accounts",
   "الموارد البشرية": "Human resources", "ملفي الوظيفي": "My employment file", "الأدوار والصلاحيات": "Roles & permissions", "بوابة النقل والصيانة": "Transport & maintenance portal",
   "المواصلات": "School transport", "إدارة العقارات وصيانة المباني": "Building maintenance", "إدارة المواصلات وصيانة المركبات": "Bus operations & maintenance", "طلبات القبول والتسجيل": "Admission requests",

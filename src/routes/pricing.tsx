@@ -31,7 +31,7 @@ const ROWS: [string, boolean, boolean, boolean][] = [
   ["الاجتماعات والمناوبات", false, true, true],
   ["الصيانة والدعم الفني", false, true, true],
   ["أكثر من فرع ولوحة مركزية", false, false, true],
-  ["الموارد البشرية والرواتب", false, false, true],
+  ["الموارد البشرية والروا��ب", false, false, true],
   ["المشتريات والعهد", false, false, true],
   ["ربط أجهزة البصمة والمقسم", false, false, true],
 ];

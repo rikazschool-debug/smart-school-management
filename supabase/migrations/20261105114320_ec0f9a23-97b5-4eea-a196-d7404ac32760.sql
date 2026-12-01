@@ -1,6 +1,6 @@
 do $$ declare d text; begin
   d := pg_get_functiondef('public.perm_catalog()'::regprocedure);
-  d := replace(d, $q$jsonb_build_object('key','hr_money',$q$, $q$jsonb_build_object('key','hr_recruit','label','التوظيف','parent','hr','actions',jsonb_build_array('view','manage','approve','sensitive','convert','export'),'scopes',jsonb_build_array('branch','org'),
+  d := replace(d, $q$jsonb_build_object('key','hr_money',$q$, $q$jsonb_build_object('key','hr_recruit','label','التو��يف','parent','hr','actions',jsonb_build_array('view','manage','approve','sensitive','convert','export'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض الاحتياجات والشواغر والمرشحين','manage','إدارة الاحتياجات والمرشحين والمقابلات والعروض','approve','اعتماد الشواغر والعروض','sensitive','عرض هوية المرشح وبيانات التواصل','convert','تحويل المرشح المقبول إلى موظف','export','تصدير'),'sensitive',true),
       jsonb_build_object('key','hr_money',$q$);
   if d not like '%hr_recruit%' then raise exception 'catalog patch failed'; end if;

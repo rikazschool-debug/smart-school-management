@@ -41,7 +41,7 @@ async def main():
         pdf = await dl(p, "PDF", D + "pr1-urgent.pdf")
         n = pdf_pages(pdf, "pr1-urgent")
         chk("E5 filtered PDF opens with ≥1 page", n >= 1, n)
-        await p.locator("select").filter(has_text="ع��جلة").first.select_option(""); await p.wait_for_timeout(2500)
+        await p.locator("select").filter(has_text="عاجلة").first.select_option(""); await p.wait_for_timeout(2500)
         pdfA = await dl(p, "PDF", D + "pr1-all.pdf"); nA = pdf_pages(pdfA, "pr1-all")
         chk("E6 full list PDF paginates (120 rows → several pages)", nA >= 3, nA)
         await p.goto(B + "/app/support?tab=reports"); await p.wait_for_timeout(4000); await p.screenshot(path=D + "pr1-reports.png")
