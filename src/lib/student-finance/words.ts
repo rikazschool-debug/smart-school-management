@@ -23,7 +23,7 @@ export function intToWords(n: number): string {
   return parts.join(" و");
 }
 const unit = (n: number, one: string, two: string, few: string, many: string) => n === 1 ? one : n === 2 ? two : n % 100 >= 3 && n % 100 <= 10 ? few : many;
-/** e.g. 2500.50 → «ألفان وخمسمائة ريال وخمس��ن هللة فقط لا غير» */
+/** e.g. 2500.50 → «ألفان وخمسمائة ريال وخمسون هللة فقط لا غير» */
 export function amountInWords(value: number | string): string {
   const cents = Math.round(Number(value) * 100);
   if (!Number.isFinite(cents) || cents < 0) return "";

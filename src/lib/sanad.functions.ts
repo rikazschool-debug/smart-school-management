@@ -82,7 +82,7 @@ export const askSanad = createServerFn({ method: "POST" })
     const staff = roles.some((r) => r !== "guardian" && r !== "student") || !roles.length;
     // an amount named in the question ("فوق 10 الف", "أكثر من 5000") → a server-computed list, so the model never has to add up balances; year names (1447/1448) are not amounts
     const amountAsked = (() => { const q = norm(userQs[0] ?? "").replace(/1[34]\d\d\s*\/\s*1[34]\d\d/g, " ").replace(/\b1[34]\d\d\s*(هـ|ه)?\b(?!\s*(الف|الاف|ريال))/g, " ").replace(/(\d)[,٬](?=\d{3}(?!\d))/g, "$1"); const m = q.match(/(\d+(?:[.,]\d+)?)\s*(الف|الاف|k)?/i); if (!m) return null; const v = Number(m[1]!.replace(",", ".")) * (m[2] ? 1000 : 1); return v > 0 ? v : null; })();
-    // the academic year named in the question ("1447/1448", "العام السابق"); otherwise the current year
+    // the academic year named in the question ("1447/1448", "العام السا��ق"); otherwise the current year
     const pickYear = (years: { id: string; name: string; is_current: boolean }[]) => {
       const q = norm(userQs[0] ?? "");
       // the full name first ("1447/1448"), then a lone start year ("1447") — never the second half of another name

@@ -192,7 +192,7 @@ create or replace function public.decide_account_request(_id uuid, _approve bool
 declare r record; iid uuid; rl app_role; begin
   select * into r from account_requests where id=_id for update;
   if r is null or not is_org_owner(r.org_id) then raise exception 'مراجعة طلبات الحسابات لمالك المؤسسة فقط'; end if;
-  if r.status<>'pending' then raise exception 'تمت مراجعة الطلب مسبقًا'; end if;
+  if r.status<>'pending' then raise exception 'تمت مراجعة الطلب م��بقًا'; end if;
   if _approve then
     rl := r.kind::app_role;
     iid := invite_member(r.email, r.school_id, rl);

@@ -8,7 +8,7 @@ export const uploadSupervisionEvidence = createServerFn({ method: "POST" }).midd
 }).handler(async ({ data, context }) => {
   setResponseHeader("Cache-Control", "no-store");
   const file = data.get("file"), id = data.get("id");
-  if (!(file instanceof File) || typeof id !== "string") throw Error("الملف غير موجود");
+  if (!(file instanceof File) || typeof id !== "string") throw Error("الم��ف غير موجود");
   const m = await context.supabase.rpc("sv3_file_meta", { _file: id, _write: true }); if (m.error) throw Error(m.error.message);
   const meta = m.data as unknown as Meta;
   const bytes = new Uint8Array(await file.arrayBuffer()); validateSupervisionFile(bytes, meta.mime, meta.name);

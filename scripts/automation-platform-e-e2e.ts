@@ -136,7 +136,7 @@ try {
   const claim = (extra: any = {}) => ({ type: "notify", key: "claim", title: "مطالبة رسوم: {{student_name}}", body: "المتأخر {{overdue}} ريال — {{school_name}} — {{year_name}}", recipients: ["guardian"], channels: ["internal", "whatsapp"], wa: wa(), ...extra });
   const feeDef = (amount = 2000) => ({ schedule: daily, params: { year: "current", term: "all", fee_kind: "all", repeat: "once" }, when: { var: "overdue", op: "gt", value: amount }, steps: [
     claim(), { type: "wait", minutes: 4320 },
-    { type: "if", when: { var: "overdue", op: "gt", value: amount }, then: [{ type: "reminder", key: "again", title: "تذكير بالمطالبة: {{student_name}}", recipients: ["guardian"], channels: ["internal", "whatsapp"], wa: wa() }], else: [{ type: "stop" }] }] });
+    { type: "if", when: { var: "overdue", op: "gt", value: amount }, then: [{ type: "reminder", key: "again", title: "تذكي�� بالمطالبة: {{student_name}}", recipients: ["guardian"], channels: ["internal", "whatsapp"], wa: wa() }], else: [{ type: "stop" }] }] });
 
   // ---------- validation ----------
   check("marketing template rejected", !!(await rejects("ds.student_accounts", { ...feeDef(), steps: [claim({ wa: { ...wa(), template: "open_chat_v2" } })] })));

@@ -75,7 +75,7 @@ begin
     ('school',2,'سباكة ودورات مياه',false,array['تسريب','انسداد','خلاطات وأدوات صحية','خزانات ومضخات']),
     ('school',3,'كهرباء',false,array['إنارة','أفياش ومفاتيح','لوحات وقواطع','انقطاع']),
     ('school',4,'تكييف',false,array['لا يبرد','تسريب ماء','صوت أو اهتزاز','صيانة دورية']),
-    ('school',5,'أجهزة وتجهيزات',false,array['أجهزة عرض','حاسبات ��شبكات','أثاث','أجهزة مختبر']),
+    ('school',5,'أجهزة وتجهيزات',false,array['أجهزة عرض','حاسبات وشبكات','أثاث','أجهزة مختبر']),
     ('school',9,'أخرى',true,array[]::text[]),
     ('bus',1,'محرك',false,array['لا يعمل','حرارة','تسريب زيت']),
     ('bus',2,'فرامل',false,array['ضعف الفرامل','صوت','فرامل اليد']),
@@ -453,7 +453,7 @@ begin
     update mt_requests set status='cancelled', cancel_reason=body, closed_at=now(), closed_by=me, rev=rev+1, updated_at=now() where id=_id returning * into n;
     perform _mt_ev(_id,'cancel','public',body,jsonb_build_object('status',r.status),null);
     perform _mt_note(n, n.requested_by, 'أُلغي الطلب', 'cancel');
-    if n.assignee_id is not null then perform _mt_note(n, n.assignee_id, 'أُ��غي الطلب', 'cancel'); end if;
+    if n.assignee_id is not null then perform _mt_note(n, n.assignee_id, 'أُلغي الطلب', 'cancel'); end if;
 
   elsif _action = 'cost' then
     if not (is_exec or is_follow) then raise exception 'غير مصرح' using errcode='42501'; end if;

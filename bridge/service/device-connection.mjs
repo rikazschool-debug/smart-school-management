@@ -9,7 +9,7 @@ const CHECKS=[
  ['server_listener_verified','اعتماد الإعدادات المختبرة لهذا الجهاز'],
  ['intake_enabled','تفعيل استقبال هذا المسار'],
 ];
-const REASONS={evidence_missing:'لم تُعتمد إمكانات الاتصال لهذا الجهاز بعد.',identity_changed:'تغيرت بيانات الجهاز؛ يلزم إعادة التحقق من توافق الإعدادات.',firmware_unverified:'دعم ADMS لهذا الإصدار غير مؤكد؛ لا تكفي مواصفات عائلة الموديل.',transport_unverified:'لم تثبت وسيلة توثيق اتصال يدعمها هذا الجهاز؛ الرقم ��لتسلسلي وحده غير كافٍ.',listener_unverified:'عنوان الاستقبال والمنفذ أو اختبارهما الخارجي غير معتمدين بعد.',intake_paused:'الاستقبال متوقف على الخادم.',inactive_device:'الجهاز أو موقعه أو مؤسسته موقوفة.'};
+const REASONS={evidence_missing:'لم تُعتمد إمكانات الاتصال لهذا الجهاز بعد.',identity_changed:'تغيرت بيانات الجهاز؛ يلزم إعادة التحقق من توافق الإعدادات.',firmware_unverified:'دعم ADMS لهذا الإصدار غير مؤكد؛ لا تكفي مواصفات عائلة الموديل.',transport_unverified:'لم تثبت وسيلة توثيق اتصال يدعمها هذا الجهاز؛ الرقم التسلسلي وحده غير كافٍ.',listener_unverified:'عنوان الاستقبال والمنفذ أو اختبارهما الخارجي غير معتمدين بعد.',intake_paused:'الاستقبال متوقف على الخادم.',inactive_device:'الجهاز أو موقعه أو مؤسسته موقوفة.'};
 function nonempty(value,max){return typeof value==='string'&&value.length>0&&value.length<=max;}
 function address(value){return nonempty(value,253)&&!/[\s/:?#@]/.test(value)&&(net.isIP(value)===4||/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i.test(value));}
 
@@ -42,7 +42,7 @@ export function connectionStatus(store,config,keys,deviceId,now=Date.now()){
  }
  if(config.managed_ingress?.enabled){
   const p=store.ingressStatus(config,deviceId,now);result.onboarding=p;result.status=p.receiving_enabled?'ready':'blocked';result.reason=p.reason;result.reason_ar=p.reason_ar;result.settings=p.settings;result.last_contact_at=p.last_contact_after_approval?new Date(p.last_contact_after_approval).toISOString():null;
-  result.checks=[['السجل الإداري للمؤسسة و��لموقع والجهاز',Boolean(device.active&&site?.active&&org?.active)],['اعتماد مصدر شبكة الموقع',p.source_approved],['تأكيد دعم ADMS لهذا الجهاز',p.adms_confirmed],['تفعيل استقبال الحركات واعتماد النقل والمدة',p.receiving_enabled]].map(([label,passed],i)=>({key:'managed_'+i,label,passed}));
+  result.checks=[['السجل الإداري للمؤسسة والموقع والجهاز',Boolean(device.active&&site?.active&&org?.active)],['اعتماد مصدر شبكة الموقع',p.source_approved],['تأكيد دعم ADMS لهذا الجهاز',p.adms_confirmed],['تفعيل استقبال الحركات واعتماد النقل والمدة',p.receiving_enabled]].map(([label,passed],i)=>({key:'managed_'+i,label,passed}));
  }
  return result;
 }

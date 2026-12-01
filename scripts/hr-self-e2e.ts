@@ -49,7 +49,7 @@ try {
   const row = (await admin.from("hr_employees").select("self_access, self_linked_by").eq("id", PR).single()).data!;
   check("link alone does not activate", row.self_access === false && row.self_linked_by === hr.id, row);
   check("linked not active: personal file pending", (await pr.c.rpc("hr_my_employment", { _org: org })).data?.pending === true);
-  check("linked not active: file by id refused", has(await pr.c.rpc("hr_employee_get", { _id: PR }), "��ير مصرح"));
+  check("linked not active: file by id refused", has(await pr.c.rpc("hr_employee_get", { _id: PR }), "غير مصرح"));
   check("linked not active: cannot request advance", !!(await pr.c.rpc("hr_advance_request", { _org: org, _p: { amount: 100, installments: 1, reason: "x" } })).error);
   const mm = (await pr.c.rpc("hr_my_money", { _org: org })).data as any; check("linked not active: no payslips/advances", mm?.active === false && mm.payslips.length === 0 && mm.advances.length === 0, mm);
 

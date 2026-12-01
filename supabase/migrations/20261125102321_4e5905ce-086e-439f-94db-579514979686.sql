@@ -173,7 +173,7 @@ begin
 
   known := array['page', 'per_page', 'sort', 'order', 'q', 'fields', 'school_id', 'year_id', 'updated_since', 'date_from', 'date_to'] || array(select jsonb_array_elements_text(coalesce(r->'filters', '[]'::jsonb)));
   bad := array(select key from jsonb_object_keys(_q) key where not key = any(known));
-  if cardinality(bad) > 0 then return _api_err(400, 'unknown_parameter', 'معاملات غير معروفة: ' || array_to_string(bad, '، ')); end if;
+  if cardinality(bad) > 0 then return _api_err(400, 'unknown_parameter', 'معاملات ��ير معروفة: ' || array_to_string(bad, '، ')); end if;
   if _q ? 'fields' then
     req_f := array(select distinct btrim(x) from unnest(string_to_array(_q->>'fields', ',')) x where btrim(x) <> '');
     bad := array(select x from unnest(req_f) x where not x = any(f));
