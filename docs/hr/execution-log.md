@@ -11,7 +11,7 @@ Status ladder (§12.4): مخطط → عقوده جاهزة → قيد التنف
 | P4 | Requests engine, leave → manager → HR → vice cover | منفذ ومختبر (غير منشور) | P2, D5 (owner enters types/policies) | hr-leave-e2e 54/54; hrv-leave-journey 18/18 |
 | P5 | Attendance, shifts, devices | منفذ ومختبر (غير منشور)؛ جهاز فعلي غير متصل — اختُبر الاستقبال فقط | P2, P4 | hr-att-e2e 49/49; hra-journey 12/12 |
 | P6 | Financial movements, advances | منفذ ومختبر (غير منشور) | سياسات المالك | hr-pay-e2e 74/74 |
-| P7 | Payroll: HR prepares, finance reviews, management approves; posting ≠ payment | منفذ ومختبر (غير منشور)؛ القيد والصرف بانتظار الربط المالي | الربط المالي | hr-pay-e2e 74/74; hrp-journey 22/22 |
+| P7 | Payroll: HR prepares, finance reviews, management approves; posting ��� payment | منفذ ومختبر (غير منشور)؛ القيد والصرف بانتظار الربط المالي | الربط المالي | hr-pay-e2e 74/74; hrp-journey 22/22 |
 | P8 | Extensions (recruiting, insurance, housing…) | P8.1 التوظيف منفذ ومختبر (غير منشور)؛ الأداء والتأمين والسكن مخططة (مفاتيحها موقوفة) | — | hr-recruit-e2e 35/35; hrr-journey 12/12 |
 | P9 | Reports, cross-role review | مخطط | all | — |
 | P10 | Migration, launch | مخطط | all | — |
@@ -96,7 +96,7 @@ Status: implemented · server-tested · browser-tested (desktop + 390px) · NOT 
 
 ## Review fixes A/B/D (prompt «واصل من نقطة الاستئناف» + «ابدأ») — 2026-11-05
 Status: implemented · server-tested · not browser-tested · NOT published.
-- A Renewal: alerts stop only when an accepted renewal (active + in_force) starts no later than the day after the original ends (`_hrc_renewed_ok`). Accepted renewal with a gap keeps alerting and the notice names the gap; cancelled renewal resumes alerts. List shows «تجديد مقبول متصل» / «تجديد مقبول بفجوة N يومًا» / «تجديد قيد الإعداد/الإقرار».
+- A Renewal: alerts stop only when an accepted renewal (active + in_force) starts no later than the day after the original ends (`_hrc_renewed_ok`). Accepted renewal with a gap keeps alerting and the notice names the gap; cancelled renewal resumes alerts. List shows «تجديد مقبول متصل» / «تجديد مقبول بفجوة N يوم��ا» / «تجديد قيد الإعداد/الإقرار».
 - B Alerts: saving days ≠ activation. `hr_settings.alerts_active` (default off) + decided_by/at/reason; `hr_settings_set_alerts` (hr_contracts.settings only; activation requires reviewed days; stop requires reason; logged in hr_events contract_alerts_on/off). Tick sends nothing while inactive. Orgs that had already reviewed days were migrated as active with a recorded migration reason.
 - D Leave tab hidden outside dev builds (LEAVE_ENABLED flag).
 - Evidence (server): hrc-alerts-e2e 32/32, hr-contracts-e2e 31/31, hr-docs-e2e 35/35. Scheduled run still NOT proven (direct calls only).
@@ -121,7 +121,7 @@ Status: implemented · server-tested · browser-tested (desktop + 390px) · NOT 
 - Templates: plain Arabic text with whitelisted variables (hr_letter_vars); unknown variables and HTML tags refused; edit with stale version refused; each text change = new version. Preview fills values the viewer may see (pay masked) and lists missing data.
 - Flow: employee requests from «خدماتي الوظيفية ← خطاباتي» (only active employee-requestable types; one open request per type, serialised); staff with `create` may request for an employee in scope. Review (if the type needs it) by someone who is neither the employee nor the requester; return/reject need a reason; requester edits and resubmits. Issue by `issue` holder (never the employee), only after approval when required; missing data blocks issue naming the fields. Every decision carries the row revision → stale/double decisions refused.
 - Issued copy: frozen text + used variable values + ref + issuer/time; template edits never change it. Correction = new letter linked to parent; issuing it marks the parent superseded (text kept). Cancel needs reason and keeps the record. Print/PDF = escaped text in a print window (browser «حفظ كملف PDF», multi-page, Cairo); footer states there is no externally verified signature/seal. PDF: «تنزيل PDF» builds a multi-page A4 file in the browser (exportLetterPdf) from the frozen text the server already allowed; file named by reference; never uploaded or stored (no extra exposure path). Print window kept.
-- Screens: /app/hr/letters (KPIs, filters, list without text, detail with actions + history, create for employee, templates editor with variable chips + live preview, Excel/PDF of the register — never letter text); «خطابات��» tab; HR nav tab; owner HR card link.
+- Screens: /app/hr/letters (KPIs, filters, list without text, detail with actions + history, create for employee, templates editor with variable chips + live preview, Excel/PDF of the register — never letter text); «خطاباتي» tab; HR nav tab; owner HR card link.
 - Defects found & fixed during tests: template edit failed (ambiguous column); HR switch-off did not block the requester; double tap created two requests (server row lock + client lock).
 - Evidence (server): hr-letters-e2e 51/51. Evidence (browser): hrl-journey.py 14/14 (owner template + HTML refusal + preview, employee 390px request with double tap, reviewer return → employee resubmit → approve, issuer issue, employee read + print view, colleague isolation). Fixtures torn down.
 - Not yet: letter request alerts beyond in-app notifications; English letters (lang) not offered — Arabic only.

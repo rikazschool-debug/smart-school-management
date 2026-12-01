@@ -283,7 +283,7 @@ declare st students; g guardians; v gv_visits; src text := _p->>'source'; d date
     if not _gv_ok(st.school_id,'manage') then raise exception 'الاستدعاء لمن يملك صلاحية إدارة الزيارات في مدرسة الطالب' using errcode='42501'; end if;
     select g2.* into g from guardians g2 join student_guardians sg on sg.guardian_id=g2.id where g2.id=nullif(_p->>'guardian_id','')::uuid and sg.student_id=st.id and sg.verified;
     if g.id is null then raise exception 'ولي الأمر غير مرتبط بهذا الطالب'; end if;
-    if g.user_id is null then raise exception 'ولي الأمر ليس له حساب في المنصة بعد'; end if;
+    if g.user_id is null then raise exception 'ولي الأمر ليس له ��ساب في المنصة بعد'; end if;
     if host is null or not _gv_host_ok(st.school_id, host) then raise exception 'اختر المسؤول الذي سيقابل ولي الأمر من موظفي المدرسة'; end if;
   elsif src = 'guardian' then
     select g2.* into g from guardians g2 join student_guardians sg on sg.guardian_id=g2.id

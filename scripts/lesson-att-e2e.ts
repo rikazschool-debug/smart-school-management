@@ -52,7 +52,7 @@ async function main() {
   const P = await ins("periods", { sort_order: 1, name: "الحصة الأولى", start_time: "07:30", end_time: "08:15" });
   const year = await ins("academic_years", { name: "1448", start_date: addDays(today, -60), end_date: addDays(today, 200), is_current: true });
   const stage = await ins("stages", { name: "متوسط" }); const grade = await ins("grades", { name: "الأول", stage_id: stage.id });
-  const subj = await ins("subjects", { name: "ع��وم" });
+  const subj = await ins("subjects", { name: "علوم" });
   const tch = await ins("teachers", { full_name: "معلم الحصة", user_id: t1.id });
   const tch2 = await ins("teachers", { full_name: "معلم آخر", user_id: t2.id });
   const sec = await ins("sections", { name: "ب", grade_id: grade.id, year_id: year.id, capacity: 30 });

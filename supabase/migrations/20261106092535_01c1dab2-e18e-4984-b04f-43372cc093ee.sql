@@ -38,7 +38,7 @@ begin
         k := 'open-adv:' || e.id;
         if k = any(seen) then errs := errs || 'الموظف مكرر في الملف'::text; end if;
         if exists(select 1 from hr_advances a where a.employee_id=e.id and a.payment_ref like 'opening:%') then st := 'dup'; end if;
-        if exists(select 1 from hr_open_batches b, jsonb_array_elements(b.rows) r where b.org_id=_org and b.kind='advance' and b.status='draft' and r->>'key'=k and _stage='prepare') then errs := errs || 'الصف موجود في دفعة أخرى با��تظار الاعتماد'::text; end if;
+        if exists(select 1 from hr_open_batches b, jsonb_array_elements(b.rows) r where b.org_id=_org and b.kind='advance' and b.status='draft' and r->>'key'=k and _stage='prepare') then errs := errs || 'الصف موجود في دفعة أخرى بانتظار الاعتماد'::text; end if;
       end if;
     end if;
     if k is not null then seen := seen || k; end if;

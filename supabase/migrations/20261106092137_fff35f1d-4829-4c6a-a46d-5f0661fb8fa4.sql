@@ -471,7 +471,7 @@ begin
   if m ? 'unavailable' then raise exception '%', m->>'unavailable'; end if;
   if m ? 'ext' and not _hr_ext_on(_org, m->>'ext') then raise exception 'الامتداد غير مفعّل'; end if;
   if not _hr_rep_sec(_org, m->>'sec', 'view') then raise exception 'غير مصرح'; end if;
-  if _mode = 'export' and not _hr_rep_sec(_org, m->>'sec', 'export') then raise exception 'التصدير يحتاج صلاحية تصدير مستقلة'; end if;
+  if _mode = 'export' and not _hr_rep_sec(_org, m->>'sec', 'export') then raise exception 'التصدير يحتاج صلاحية تص��ير مستقلة'; end if;
   if _mode = 'print' and not _hr_rep_sec(_org, 'hr_reports', 'print') then raise exception 'الطباعة تحتاج صلاحية طباعة مستقلة'; end if;
   if _mode not in ('view','export','print') then raise exception 'وضع غير معروف'; end if;
   r := case when _key in ('R04','R14','R28') then _hr_rep_rows_x(_org, _key, coalesce(_f,'{}')) else _hr_rep_rows(_org, _key, coalesce(_f,'{}')) end;
@@ -485,7 +485,7 @@ end $$;
 create or replace function public.hr_leave_balances(_org uuid, _f jsonb default '{}'::jsonb) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare y int := coalesce(nullif(_f->>'year','')::int, extract(year from _hr_today())::int); q text := nullif(btrim(coalesce(_f->>'q','')),'');
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل ال��خول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
   return coalesce((select jsonb_agg(z order by z->>'employee', z->>'type') from (
     select jsonb_build_object('employee_id',e.id,'employee',e.full_name,'employee_no',e.employee_no,'school',(select name from schools where id=_hr_emp_school(e.id)),
