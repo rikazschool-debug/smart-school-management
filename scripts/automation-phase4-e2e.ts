@@ -103,7 +103,7 @@ try {
   try {
     const id = await rule("HR للمدير", "hr.attendance.absent", { steps: [{ type: "notify", recipients: ["principal"], title: "غ��اب موظف للمدير" }], schedule: { type: "condition" } });
     await go(id); await tick();
-    check("restricted HR event not delivered to principal without HR permission", (await notes(pr.id)).filter((n) => n.title === "غياب موظف للمدير").length === 0); await off(id);
+    check("restricted HR event not delivered to principal without HR permission", (await notes(pr.id)).filter((n) => n.title === "غياب مو��ف للمدير").length === 0); await off(id);
   } catch (e: any) { check("restricted HR recipient", false, e.message); }
 
   // ---------- instant triggers (after commit, queue worker) ----------

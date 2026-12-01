@@ -377,7 +377,7 @@ declare e hr_employees;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into e from hr_employees where id=_emp;
-  if not found or not _hr_lv_ok(_emp,'balances') then raise exception '��ير مصرح'; end if;
+  if not found or not _hr_lv_ok(_emp,'balances') then raise exception 'غير مصرح'; end if;
   if e.user_id = auth.uid() then raise exception 'لا يسوّي الموظف رصيده'; end if;
   if _days is null or _days = 0 or abs(_days) > 365 then raise exception 'عدد الأيام غير صحيح'; end if;
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر سبب التسوية'; end if;

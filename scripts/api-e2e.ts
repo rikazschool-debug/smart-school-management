@@ -65,7 +65,7 @@ try {
   check("7 out-of-scope id 404; forbidden field 403; unknown param 400; other school 403", one.status === 404 && fx.status === 403 && up.status === 400 && sx.status === 403, [one.status, fx.status, up.status, sx.status]);
   const del = await call(tsec, "DELETE", ["students", sa]);
   const nores = await call(tsec, "GET", ["staff"]);
-  check("8 DELETE → 405; resource not granted → 403", del.status === 405 && nores.status === 403, [del.status, nores.status]);
+  check("8 DELETE �� 405; resource not granted → 403", del.status === 405 && nores.status === 403, [del.status, nores.status]);
 
   const before = (await admin.from("ad_applications").select("id", { count: "exact", head: true }).eq("org_id", org)).count;
   const dry = await call(tsec, "POST", ["admissions"], { }, { school_id: A, external_id: "ext-1", student_name: "متقدم تجريبي", guardian_phone: "0551112222" }, "dry-key-0001");

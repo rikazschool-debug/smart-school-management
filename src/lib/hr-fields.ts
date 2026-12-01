@@ -77,7 +77,7 @@ export const HR_FIELDS: HrField[] = [
   { key: "category", label: "التصنيف الوظيفي", group: "job", kind: "category", where: "meta", syn: ["التصنيف", "category"] },
   { key: "hire_date", label: "تاريخ المباشرة", group: "job", kind: "date", where: "base", syn: ["تاريخ التعيين", "hire date"] },
 ];
-/** Excel template columns = the «إضافة موظف» tabs 1–6 in the same order (computed rows and the Iqama profession excluded).
+/** Excel template columns = the «إض��فة موظف» tabs 1–6 in the same order (computed rows and the Iqama profession excluded).
  * Import matches columns by header text, so files made from older templates still load. */
 const TEMPLATE_ORDER: Record<HrGroup, string[]> = {
   personal: ["full_name", "display_name", "name_en", "gender", "birth_date", "nationality", "marital_status", "religion", "address"],

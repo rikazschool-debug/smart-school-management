@@ -42,7 +42,7 @@ async def main():
         home=await r.inner_text("main"); await r.screenshot(path=str(S/"4_recipient_tasks.png"))
         chk("3 recipient sees it under «عهد منقولة إليك»","عهد منقولة إليك" in home)
         await r.goto(f"{B}/app/procurement?tab=requests&r={rid}",wait_until="networkidle"); await r.wait_for_timeout(2500)
-        await r.get_by_role("button",name="تسل��م العهدة").click(); await confirm(r)
+        await r.get_by_role("button",name="تسلّم العهدة").click(); await confirm(r)
         await r.wait_for_timeout(1500); await r.screenshot(path=str(S/"5_accepted.png")); t3=await r.inner_text("main")
         m=re.search(r"المستلم الجديد\s*\n?\s*هند المستلمة\s*·\s*(\S+)",t3)
         chk("4 after acceptance the request links the new custody",bool(m),m.group(1) if m else t3[:300])

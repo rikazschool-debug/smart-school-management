@@ -26,7 +26,7 @@ async def main():
         before = await teacher_view(br, "before")
         txt, rep, errs = await run_owner(br, "org_login_off", "اختبار إيقاف عام")
         print("CONFIRM:", txt.replace("\n"," | ")[:600])
-        check("confirmation shows organization-wide effect", "ك�� المؤسسة" in txt and "لا يتغير السجل" in txt, txt)
+        check("confirmation shows organization-wide effect", "كل المؤسسة" in txt and "لا يتغير السجل" in txt, txt)
         check("result: 1 ok", "نجح 1" in rep, rep[:200])
         after = await teacher_view(br, "off")
         print("TEACHER OFF:", after[:300].replace("\n"," | "))

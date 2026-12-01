@@ -77,7 +77,7 @@ declare b fm_buildings; sch uuid := nullif(_p->>'school_id','')::uuid; fid uuid 
   fl := coalesce(nullif(_p->>'floors','')::int, 1);
   if fl < 1 or fl > 30 then raise exception 'عدد الأدوار بين 1 و30'; end if;
   if nullif(_p->>'id','') is null then
-    if not private._fm_ok(_org, sch, 'create') then raise exception 'لا تملك صلاحية الإضافة لهذا الفرع' using errcode='42501'; end if;
+    if not private._fm_ok(_org, sch, 'create') then raise exception 'لا تملك صلاحية الإضاف�� لهذا الفرع' using errcode='42501'; end if;
     perform _od_claim(_org, fid);
     insert into fm_buildings(org_id, school_id, name, floors, has_basement, notes, image_file_id, created_by, updated_by)
       values (_org, sch, trim(_p->>'name'), fl, coalesce((_p->>'has_basement')::boolean,false), nullif(trim(_p->>'notes'),''), fid, auth.uid(), auth.uid()) returning * into b;
