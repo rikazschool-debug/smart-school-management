@@ -190,7 +190,7 @@ begin
     perform _hr_log(_org,'doc_type',_id,'update',to_jsonb(t),(select to_jsonb(x) from hr_doc_types x where x.id=_id),null);
   end if;
   return t.id;
-exception when unique_violation then raise exception 'يوجد نوع بالاسم ن��سه';
+exception when unique_violation then raise exception 'يوجد نوع بالاسم نفسه';
 end $$;
 
 -- requirements: active types required for this employee (all, or by kind of an active/pending contract)
@@ -367,7 +367,7 @@ begin
         '/app/hr/documents?d='||r.id, 'hr-d-exp:'||r.id||':'||r.expires_on||':'||stage);
     end loop;
     if r.user_id is not null then
-      perform _notify(r.user_id, sch, 'hr', case when stage='expired' then 'انتهى مستندك: ' else 'يقترب انتهاء مستندك: ' end || r.tname, 'تاريخ الانتهاء ' || r.expires_on || '. ارفع نسخة محدثة من خدماتي الوظيفية.',
+      perform _notify(r.user_id, sch, 'hr', case when stage='expired' then 'انتهى مستندك: ' else 'يقترب انتهاء مستندك: ' end || r.tname, 'تاريخ الانتهاء ' || r.expires_on || '. ارفع نسخة محدثة م�� خدماتي الوظيفية.',
         '/app/my-employment?tab=docs', 'hr-d-exp-me:'||r.id||':'||r.expires_on||':'||stage);
     end if;
     n := n + 1;

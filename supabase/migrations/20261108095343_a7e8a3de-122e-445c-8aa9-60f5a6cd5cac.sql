@@ -1063,7 +1063,7 @@ declare a evt_applications; i evt_items; chk jsonb; b jsonb; begin
     if a.status not in ('new','review','info_needed') then return jsonb_build_object('error', 'closed'); end if;
     update evt_applications set status='cancelled', applicant_message='سحبت طلبك.', rev=rev+1, updated_at=now() where id=a.id returning * into a;
     insert into evt_log(item_id, app_id, action, details) values (i.id, a.id, 'withdraw', '{}');
-    perform _evt_tell_staff(i.id, a.id, 'سحب متقدم طلبه', i.title || ' — ' || a.participant_name, 'evt-wd:' || a.id);
+    perform _evt_tell_staff(i.id, a.id, 'سحب متقدم طل��ه', i.title || ' — ' || a.participant_name, 'evt-wd:' || a.id);
     return jsonb_build_object('ok', true);
   end if;
   if a.status <> 'info_needed' then return jsonb_build_object('error', 'closed'); end if;

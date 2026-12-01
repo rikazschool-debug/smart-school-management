@@ -33,7 +33,7 @@ INSERT INTO public.au_update_fields VALUES
 -- ===== 2. action registry =====
 INSERT INTO public.au_actions(code,label,enabled,side_effects,service,required,optional,risk,needs_human,retry,dedupe,readiness,note) VALUES
  ('create_mt_request','إنشاء طلب صيانة وإسناده',true,'mt_requests + mt_events (+ إشعار المكلّف من خدمة الصيانة)','نفس مسار mt_create: مرجع MS-، إسناد للمنفذ، سجل الأحداث — باسم من اعتمد القاعدة',
-   array['title','description','category','place'],array['priority','assign','key','on_fail'],'medium',false,'كما المحرك: 5 محاولات ثم عزل','مخرَج الخطوة (outbox+rule+step) + client_key','ready','يجب أن يملك المعتمد صلاحية تقديم طلب صيانة للفرع لحظة التنفيذ؛ صيانة المدارس فقط حاليًا'),
+   array['title','description','category','place'],array['priority','assign','key','on_fail'],'medium',false,'كما المحرك: 5 محاولات ثم عزل','مخرَج الخطوة (outbox+rule+step) + client_key','ready','يجب أن يملك المعتمد صلاحية تقديم طلب صيانة ل��فرع لحظة التنفيذ؛ صيانة المدارس فقط حاليًا'),
  ('hr_letter_request','إنشاء طلب خطاب بانتظار الاعتماد',true,'hr_letters (requested) + _hr_log','مسار الخطابات القائم: الطلب ثم المراجعة البشرية ثم الإصدار — لا إصدار آلي',
    array['template','purpose'],array['addressee','key','on_fail'],'high',true,'كما المحرك','مخرَج الخطوة','ready','القاعدة يعتمدها مدير النظام؛ الخطاب لا يصدر إلا بقرار بشري'),
  ('update_field','تحديث حقل مسموح',true,'حقل واحد من au_update_fields','RPC داخلي مع سجل القسم (_adm_log / _mt_ev)',

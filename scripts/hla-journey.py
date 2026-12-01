@@ -34,7 +34,7 @@ async def main():
             for t in ["الإعداد", "الإعدادات"]:
                 if await o.get_by_role("link", name=t).count(): await o.get_by_role("link", name=t).first.click(); await o.wait_for_timeout(2500); break
                 if await o.get_by_role("tab", name=t).count(): await o.get_by_role("tab", name=t).first.click(); await o.wait_for_timeout(2500); break
-        await o.get_by_role("button", name="ضبط المو��ع").click()
+        await o.get_by_role("button", name="ضبط الموقع").click()
         await o.fill("#st-lat", str(F["lat"])); await o.fill("#st-lng", str(F["lng"])); await o.fill("#st-r", "100"); await o.fill("#st-a", "30")
         await o.get_by_role("button", name="حفظ الموقع").click(); await o.wait_for_timeout(2500)
         check("3 owner saves school site", "نطاق 100 م" in await o.locator("main").inner_text())

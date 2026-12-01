@@ -23,7 +23,7 @@ create or replace function public.create_feedback_file(_grade uuid, _name text, 
 declare g record; h record; pol record; fid uuid := gen_random_uuid(); p text; begin
   select * into g from homework_grades where homework_grades.id=_grade;
   select * into h from homework where homework.id=g.homework_id;
-  if g is null or not is_course_teacher(h.course_id) then raise exception 'إرفاق ملاحظات التصحيح للمعلم المكلف فقط'; end if;
+  if g is null or not is_course_teacher(h.course_id) then raise exception 'إرفاق ملاحظات التصحيح للمع��م المكلف فقط'; end if;
   if h.status in ('archived','cancelled') then raise exception 'الواجب مؤرشف'; end if;
   if (select count(*) from files f where f.source_type='feedback' and f.source_id=_grade) >= 5 then raise exception 'الحد الأقصى 5 مرفقات للملاحظات'; end if;
   select * into pol from _file_policy(h.school_id);

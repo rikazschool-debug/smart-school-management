@@ -292,7 +292,7 @@ $post_school = $_POST['school'] ?? '';
             <button type="submit" class="btn btn-lg text-white rounded-pill px-5 fw-bold"
                     style="background:var(--almalki-secondary);min-width:260px;">
               <i class="bi bi-whatsapp ms-2"></i>
-              إرسال الطلب ��بر واتساب
+              إرسال الطلب عبر واتساب
             </button>
             <p class="text-muted small mt-2 mb-0">
               <i class="bi bi-shield-check ms-1"></i>

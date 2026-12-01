@@ -21,7 +21,7 @@ begin
   if not _wa_can(o) then raise exception 'forbidden'; end if;
   if e is not null and e !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'بريد غير صالح'; end if;
   select wati_email into b from wa_operator_links where org_id=o and wati_id=_code;
-  if not found then raise exception 'اربط الكود بموظف أولًا'; end if;
+  if not found then raise exception 'اربط الكود ��موظف أولًا'; end if;
   update wa_operator_links set wati_email=e, updated_by=auth.uid(), updated_at=now() where org_id=o and wati_id=_code;
   insert into access_audit(org_id, actor, action, before, after) values (o, auth.uid(), 'wa_operator_email', jsonb_build_object('code',_code,'email',b), jsonb_build_object('code',_code,'email',e));
 end $function$;

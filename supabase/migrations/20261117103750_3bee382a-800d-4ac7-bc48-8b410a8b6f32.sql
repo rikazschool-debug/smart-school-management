@@ -37,7 +37,7 @@ begin
    "acceptance":"أولوية بدليلها ومصدر بياناتها، وهدف واحد على الأقل بمؤشر ومسؤول وموعد، وإجراء بمسؤول وموعد وشاهد متوقع، وطريقة متابعة.",
    "note":"نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة دون ادعاء اعتماد رسمي أو توافق كامل.",
    "refs":[{"s":"moe","use":"المجالات الأربعة للنموذج الإشرافي (التدري��، نواتج التعلم، التوجيه الطلابي، الأنشطة المدرسية)","limits":"لم تُنسخ نماذج الوثيقة."},
-           {"s":"etec","use":"بناء خطة التحسين على نتائج التقويم","limits":"استرشادي؛ ليس أداة التقويم الخارجي."}],
+           {"s":"etec","use":"بناء خطة التحسين على نتائج التقويم","limits":"استرشادي؛ ل��س أداة التقويم الخارجي."}],
    "spec":{"approve":"principal","autofill":["الفرع","المعد","التاريخ"],"create":["supervisor","principal"],"steps":true,"sections":[
     {"title":"المجال والأولوية","fields":[
       {"key":"domain","label":"المجال","type":"select","required":true,"options":["التدريس","نواتج التعلم","التوجيه الطلابي","الأنشطة المدرسية"]},
@@ -284,7 +284,7 @@ begin
     end loop;
     insert into sv_forms(org_id, school_id, key, version, title, purpose, kind, source, spec, roles, acceptance, outputs, status, based_on, created_by, updated_by, published_at)
     values (null, null, f->>'key', 2, f->>'title', f->>'purpose', v1.kind,
-      jsonb_build_object('type','internal','note', f->>'note' || ' لا يدّعي اعتمادًا رسميًا أو توافقًا كاملًا.', 'refs', refs),
+      jsonb_build_object('type','internal','note', f->>'note' || ' لا يد��عي اعتمادًا رسميًا أو توافقًا كاملًا.', 'refs', refs),
       f->'spec', v1.roles, f->>'acceptance', v1.outputs, 'published', v1.id, null, null, now());
     update sv_forms set status='archived', archived_at=now(), rev=rev+1 where id=v1.id and status='published';
   end loop;

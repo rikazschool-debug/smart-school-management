@@ -326,7 +326,7 @@ const en: Dict = {
   "النشرات والموارد المنشورة": "Published bulletins and resources",
   "المسودات والمراجعة": "Drafts and review",
   "الملف المهني": "Professional file",
-  "��وحة المؤشرات": "Indicators dashboard",
+  "لوحة المؤشرات": "Indicators dashboard",
   "يُكتب المصدر وحقوق الاستخدام لكل مورد، ولا تُنشر الشواهد أو بيانات الطلاب تلقائيًا. تظهر الموارد المنشورة أيضًا في «المكتبة الرقمية».": "The source and usage rights are written for every resource, and evidence or student data is never published automatically. Published resources also appear in the “Digital library”.",
   "بحث في الموارد": "Search resources",
   "كلمات مفتاحية": "Keywords",

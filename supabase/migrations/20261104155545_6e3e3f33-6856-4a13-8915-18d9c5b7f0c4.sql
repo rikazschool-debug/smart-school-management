@@ -72,7 +72,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
       jsonb_build_object('key','operations','label','النقل المدرسي والصيانة'),
       jsonb_build_object('key','hr','label','الموارد البشرية','soon',true)),
     'sections', jsonb_build_array(
-      jsonb_build_object('key','meetings','label','الاجتماعات','parent','school_admin','actions',jsonb_build_array('organize'),'scopes',jsonb_build_array('branch','org'),
+      jsonb_build_object('key','meetings','label','الاجتماعا��','parent','school_admin','actions',jsonb_build_array('organize'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('organize','تنظيم الاجتماعات ودعوة الموظفين')),
       jsonb_build_object('key','circulars','label','تعاميم المدرسة','parent','school_admin','actions',jsonb_build_array('publish'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('publish','إنشاء ونشر تعاميم على مستوى الفرع')),
@@ -199,7 +199,7 @@ declare v cv_visits;
 begin
   select * into v from cv_visits where id=_id for update;
   if v.id is null or not (v.evaluator_id=auth.uid() or _cv_can(v,'edit')) then raise exception 'غير مصرح'; end if;
-  if v.status='approved' and not _cv_can(v,'edit') then raise exception 'الزي��رة معتمدة'; end if;
+  if v.status='approved' and not _cv_can(v,'edit') then raise exception 'الزيارة معتمدة'; end if;
   update cv_visits set improvement_plan=nullif(trim(_plan),''), follow_up=_follow, subject=coalesce(nullif(trim(_subject),''),subject), section=coalesce(nullif(trim(_section),''),section), visit_type=coalesce(nullif(trim(_type),''),visit_type), updated_at=now() where id=_id;
   insert into cv_events(visit_id,actor,action,details) values(_id,auth.uid(),'plan',jsonb_build_object('follow_up',_follow));
 end $$;

@@ -37,7 +37,7 @@ async def main():
         chk("E3 private/internal text absent from export", "وصف تجريبي" not in flat, "")
         await p.locator("select").filter(has_text="كل الأولويات").first.select_option("urgent"); await p.wait_for_timeout(2500)
         Rf = xrows(await dl(p, "Excel", D + "pr1-urgent.xlsx")); Af = data_rows(Rf, "تذكرة فرع أ")
-        chk("E4 filtered Excel (urgent) has exactly 30 rows, all urgent, and states the filter", len(Af) == 30 and all(r[3] == "عاجلة" for r in Af) and "الأولوية: عاجلة" in json.dumps(Rf, ensure_ascii=False, default=str), (len(Af), Rf[:3]))
+        chk("E4 filtered Excel (urgent) has exactly 30 rows, all urgent, and states the filter", len(Af) == 30 and all(r[3] == "عاج��ة" for r in Af) and "الأولوية: عاجلة" in json.dumps(Rf, ensure_ascii=False, default=str), (len(Af), Rf[:3]))
         pdf = await dl(p, "PDF", D + "pr1-urgent.pdf")
         n = pdf_pages(pdf, "pr1-urgent")
         chk("E5 filtered PDF opens with ≥1 page", n >= 1, n)

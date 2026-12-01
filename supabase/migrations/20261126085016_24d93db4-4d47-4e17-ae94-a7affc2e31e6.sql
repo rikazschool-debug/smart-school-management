@@ -18,7 +18,7 @@ create table if not exists public.au_sources (
 grant all on public.au_sources to service_role;
 alter table public.au_sources enable row level security;
 
-insert into public.au_operators(code,label,types,arity) values ('not_in','ليس ضمن القائمة','{status,text,uuid}','list') on conflict (code) do nothing;
+insert into public.au_operators(code,label,types,arity) values ('not_in','��يس ضمن القائمة','{status,text,uuid}','list') on conflict (code) do nothing;
 
 -- ===== six data-source events =====
 insert into public.au_events(code,label,recipients,section,area,source,source_kind,timing,sensitivity,dedupe,status,note,delivery) values
