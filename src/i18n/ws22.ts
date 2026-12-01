@@ -274,7 +274,7 @@ const ar: Record<string, string> = {
   "ws22.mt.requests.218": "تاريخ الصيانة القادمة",
   "ws22.mt.requests.219": "عداد الصيانة القادمة (كم)",
   "ws22.mt.requests.220": "تاريخ الفحص الدوري القادم",
-  "ws22.mt.requests.221": "��اريخ انتهاء الترخيص",
+  "ws22.mt.requests.221": "تاريخ انتهاء الترخيص",
   "ws22.mt.requests.222": "ملاحظات",
   "ws22.mt.requests.223": "حفظ",
   "ws22.mt.shared.1": "صيانة المدارس",

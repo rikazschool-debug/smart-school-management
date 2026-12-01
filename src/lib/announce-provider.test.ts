@@ -23,7 +23,7 @@ describe("VPS speech permissions", () => {
         data: { text: "اختبار", school, pickup },
         context: { userId: "qa", supabase: { rpc: vi.fn().mockResolvedValue({ data: false }) } },
       }),
-    ).rejects.toThrow("غير ��صرح");
+    ).rejects.toThrow("غير مصرح");
     expect(f).not.toHaveBeenCalled();
   });
   it("refuses an old, foreign or forged pickup even for a gate operator", async () => {

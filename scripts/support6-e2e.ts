@@ -26,7 +26,7 @@ const ds = await owner.rpc("support_route_departments", { _school: S1 });
 const dl = (ds.data ?? []) as any[];
 check("1 branch departments listed with eligible counts", !ds.error && dl.find((d) => d.id === MATH)?.eligible >= 1 && dl.find((d) => d.id === EMPTY)?.eligible === 0 && !dl.some((d) => d.id === D2), ds.error ?? dl);
 const mc = ((await owner.rpc("support_route_candidates", { _school: S1, _dept: MATH })).data ?? []) as any[];
-check("2 department shows only its eligible people with role/department/branch", mc.length >= 1 && mc.every((c) => c.dept_name === "الرياضيات h4x" && c.role && c.school_name) && mc.some((c) => c.user_id === id.t1), mc);
+check("2 department shows only its eligible people with role/department/branch", mc.length >= 1 && mc.every((c) => c.dept_name === "الريا��يا�� h4x" && c.role && c.school_name) && mc.some((c) => c.user_id === id.t1), mc);
 const t1name = mc.find((c) => c.user_id === id.t1)?.name as string;
 const sq = ((await owner.rpc("support_route_candidates", { _school: S1, _dept: MATH, _q: t1name.slice(0, 3) })).data ?? []) as any[];
 check("3 search by part of the name inside the department", sq.some((c) => c.user_id === id.t1));

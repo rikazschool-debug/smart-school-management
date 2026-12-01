@@ -639,7 +639,7 @@ declare i evt_items; c text[]; begin
     perform _evt_log(_item, null, 'staff_remove', jsonb_build_object('user', _evt_name(_user)));
     return;
   end if;
-  if not _gv_host_ok(i.school_id, _user) then raise exception 'الموظف ليس من كادر هذه ا��مد��سة'; end if;
+  if not _gv_host_ok(i.school_id, _user) then raise exception 'الموظف ليس من كادر هذه المدرسة'; end if;
   insert into evt_staff(item_id, user_id, caps, granted_by) values (_item, _user, c, auth.uid())
     on conflict (item_id, user_id) do update set caps=excluded.caps, granted_by=excluded.granted_by;
   perform _evt_log(_item, null, 'staff_set', jsonb_build_object('user', _evt_name(_user), 'caps', c));

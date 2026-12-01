@@ -111,7 +111,7 @@ async function main() {
   check("states derived: current + future", asgList.some((r) => r.state === "future") && asgList.filter((r) => r.state === "current").length === 2, asgList.map((r) => r.state));
   // short window for supervisor 2 on teacher 2: ends 6s from now
   const s2 = asgList.find((r) => r.supervisor_id === sup2.id && r.state === "current");
-  const shorten = await pr.c.rpc("sv_asg_save", { _id: s2.id, _rev: s2.rev, _p: { ...P(), teacher_ids: [te2.id], course_ids: [course2.id], subject_ids: [], starts_at: s2.starts_at, ends_at: iso(6), reason: "تقصير للت��رب��" } });
+  const shorten = await pr.c.rpc("sv_asg_save", { _id: s2.id, _rev: s2.rev, _p: { ...P(), teacher_ids: [te2.id], course_ids: [course2.id], subject_ids: [], starts_at: s2.starts_at, ends_at: iso(6), reason: "تقصير للتجربة" } });
   check("assignment shortened (edit logged)", !shorten.error, shorten.error);
   const inWin = await sup2.c.rpc("sv_rec_save", { _id: null, _rev: null, _p: { school_id: A, form_key: "work_review", teacher_id: te2.id, data: { work_kind: "تحضير" } } }); check("work inside window allowed", !inWin.error, inWin.error);
   await sleep(7000);

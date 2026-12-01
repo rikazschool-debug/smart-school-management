@@ -25,7 +25,7 @@ begin
       end loop;
       if f ? 'level_desc' and (jsonb_typeof(f->'level_desc')<>'object' or exists(select 1 from jsonb_object_keys(f->'level_desc') k where not ((f->'levels') ? k))) then raise exception 'وصف مستوى غير موجود في سلّم «%»', f->>'label'; end if;
     end if;
-    if f ? 'evidence' and (f->>'type'<>'indicators' or f->>'evidence' not in ('required','optional')) then raise exception 'ربط الشاهد بالبند متاح لحقول المؤشرات فقط'; end if;
+    if f ? 'evidence' and (f->>'type'<>'indicators' or f->>'evidence' not in ('required','optional')) then raise exception 'ربط ��لش��هد بالبند متاح لحقول المؤشرات فقط'; end if;
     if f ? 'private' and jsonb_typeof(f->'private')<>'boolean' then raise exception 'إعداد الخصوصية غير صالح'; end if;
     w := f->'when';
     if w is not null then
@@ -114,7 +114,7 @@ begin
        {"code":"o3","label":"إدارة الصف وبيئة التعلم","look_for":"التعليمات واضحة، والوقت مستثمر في التعلم، والتعامل محترم وآمن للمشاركة."},
        {"code":"o4","label":"التقويم أثناء التعلم","look_for":"يتحقق من الفهم بأسئلة أو مهام قصيرة، ويعدّل تدريسه بناءً على ما يلاحظه."},
        {"code":"o5","label":"مراعاة الفروق الفردية","look_for":"يقدّم دعمًا أو تحديًا مختلفًا حسب حاجات الطلاب، ولا يكتفي بمسار واحد للجميع."},
-       {"code":"o6","label":"توظيف مصادر التعلم والتقنية","look_for":"يستخدم مصادر أو تقنية تخدم الهدف وتزيد مشاركة الطلاب، لا ل��جرد العرض."}]},
+       {"code":"o6","label":"توظيف مصادر التعلم والتقنية","look_for":"يستخدم مصادر أو تقنية تخدم الهدف وتزيد مشاركة الطلاب، لا لمجرد العرض."}]},
      {"key":"evidence_more","label":"شواهد إضافية","type":"list","help":"وصف مختصر لما رُئي أو سُمع أو جُمع (مثل: عينة من أعمال الطلاب). لا تكتب أسماء طلاب."}]},
    {"title":"نقاط القوة وفرص التحسين","fields":[
      {"key":"strengths","label":"نقاط القوة الملاحظة","type":"textarea","required":true,"example":"أسئلة التحقق من الفهم في منتصف الحصة كشفت خطأً شائعًا وعالجه المعلم مباشرة."},

@@ -363,7 +363,7 @@ function FormsTab({ orgId, owner }: { orgId: string; owner: boolean }) { const t
           <section key={g} className="mb-3 rounded-lg border bg-card p-3">
             <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold">{cur.kind === "guardian" ? tx("ws25.eval.163") : tx("ws25.eval.164", { p0: ROLE_LABEL[cur.role_key] ?? "" })}</h3>
               {canEdit && <Button size="sm" onClick={() => setEd({ kind: cur.kind, role_key: cur.role_key, title: cur.title, description: cur.description ?? "", items: cur.items, preview: false })}>{cur.status === "draft" ? tx("ws25.eval.165") : tx("ws25.eval.166")}</Button>}</div>
-            <ul className="mt-2 text-sm">{vs.map((f) => <li key={f.id}>{tx("ws25.eval.93")} {f.version} �� {f.items.length} {tx("ws25.eval.167")} {f.status === "published" ? tx("ws25.eval.168") : f.status === "draft" ? tx("ws25.eval.107") : tx("ws25.eval.169")}</li>)}</ul>
+            <ul className="mt-2 text-sm">{vs.map((f) => <li key={f.id}>{tx("ws25.eval.93")} {f.version} · {f.items.length} {tx("ws25.eval.167")} {f.status === "published" ? tx("ws25.eval.168") : f.status === "draft" ? tx("ws25.eval.107") : tx("ws25.eval.169")}</li>)}</ul>
           </section>); })}
     </>
   );

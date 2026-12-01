@@ -269,7 +269,7 @@ try {
       await admin.from("adm_tasks").update({ status: "done" }).eq("school_id", S); await admin.from("au_rate").delete().eq("user_id", pr.id);
       for (let i = 0; i < nTasks; i += 500) await admin.from("adm_tasks").insert(Array.from({ length: Math.min(500, nTasks - i) }, (_, k) => ({ school_id: S, title: `ضغط ${nRules}-${i + k}`, assignee: t1.id, assigner: pr.id, due_date: day(-2), status: "new", priority: k % 10 === 0 ? "high" : "normal" })));
       const ids: string[] = [];
-      for (let r = 0; r < nRules; r++) { const id2 = await rule(`ضغط ${nRules}/${r}`, "adm.task.overdue", { when: r === 0 ? { var: "priority", op: "eq", value: "high" } : { var: "progress", op: "eq", value: 77 }, steps: [{ type: "notify", recipients: ["assigner"], title: `ضغط ${nRules}` }], schedule: { type: "condition", quiet: false } }); await go(id2); ids.push(id2); }
+      for (let r = 0; r < nRules; r++) { const id2 = await rule(`ض��ط ${nRules}/${r}`, "adm.task.overdue", { when: r === 0 ? { var: "priority", op: "eq", value: "high" } : { var: "progress", op: "eq", value: 77 }, steps: [{ type: "notify", recipients: ["assigner"], title: `ضغط ${nRules}` }], schedule: { type: "condition", quiet: false } }); await go(id2); ids.push(id2); }
       const t0 = performance.now(); let ticks = 0; let lastRun: any = null; const runs: any[] = [];
       for (; ticks < 40; ticks++) { const r = await tick(); runs.push(r); const q = await admin.from("au_jobs").select("id", { count: "exact", head: true }).in("rule_id", ids).eq("status", "queued");
         const pend = await admin.from("au_outbox").select("id", { count: "exact", head: true }).eq("org_id", org).eq("status", "pending");

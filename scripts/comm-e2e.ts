@@ -293,7 +293,7 @@ check("org owner is not an automatic report reviewer", rvOwn.data?.length === 0 
 const rdT = await t1.c.rpc("report_detail", { _id: rep.data });
 const rdO = await prin.c.rpc("report_detail", { _id: rep.data });
 check("only reviewer reads reported message; access is audited", !!rdT.error && rdO.data?.[0]?.body === "صباح الخير", [rdT.error, rdO]);
-const dec = await prin.c.rpc("decide_report", { _id: rep.data, _status: "resolved", _decision: "��ُخفيت الرسالة", _hide: true });
+const dec = await prin.c.rpc("decide_report", { _id: rep.data, _status: "resolved", _decision: "أُخفيت الرسالة", _hide: true });
 const hid = await t3.c.from("messages").select("body, deleted_at").eq("id", msgDir.data!.id).single();
 check("moderation hides content, revision kept", !dec.error && hid.data?.body === "" && !!hid.data?.deleted_at, [dec.error, hid]);
 
