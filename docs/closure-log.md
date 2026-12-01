@@ -336,7 +336,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 - A2 شاشة /app/attendance-scan: قارئ (Enter، تركيز ثابت، منع تكرار 4ث، الرمز مخفي)، كاميرا (BarcodeDetector code_128 وإلا ZXing، خلفية/اختيار، إطار، إضاءة عند الدعم فقط، إيقاف عند المغادرة/إخفاء الصفحة، رسائل الإذن/عدم وجود كاميرا/ضعف القراءة)، وقت الخادم server_now، حالة الاتصال.
 - A3/A4 تفويض لمرة واحدة داخل الطلب (submit_pickup_request/update_pickup_delegate/decide_delegate/pickup_arrived(_id,_id_last4)/handover)؛ أعمدة الجوال وآخر 4 أرقام الهوية محجوبة عن القراءة المباشرة.
 - A7 مرفق الاستئذان (create/remove_pickup_file، يقرؤه الطالب والمعتمد فقط) ومقارنة الفروع attendance_compare (مالك فقط، XLSX/PDF).
-- خادم: attendance-e2e 96/96. متصفح (محاكاة): 15/15 — القارئ بالكتابة، الكاميرا بجهاز وهمي (تشغيل/إيقاف/رفض إذن)، التفويض من ولي الأمر حتى تحقق الأمن.
+- خادم: attendance-e2e 96/96. متصفح (محاكاة): 15/15 — القارئ بالكتابة، الكاميرا بجهاز وهمي (تشغيل/إيقاف/رفض إذن)، التفويض م�� ولي الأمر حتى تحقق الأمن.
 - غير مختبر ميدانيًا: قارئ باركود حقيقي، قراءة بطاقة مطبوعة بكاميرا هاتف حقيقي، الإضاءة.
 - rls-e2e: 4 حالات جدول تفشل لأن الاختبار يستخدم تاريخ سريان ثابتًا (2026-11-01) أصبح ماضيًا — لا علاقة لها بالحضور.
 
@@ -769,7 +769,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - مسودة لكل حصة في يومها (الكل حاضر) → المعلم يحدد الغائب/المتأخر/بعذر → يعتمد. البديل في يومه هو من يرصد، والمعلم الغائب لا يعدّل.
 - التعديل بعد الاعتماد خلال 7 أيام بسبب إلزامي، ويُسجّل من/إلى والمنفّذ والوقت.
 - الإدارة (مالك/مدير/وكيل/شؤون الطلاب) ترى حالة كل حصص اليوم؛ ولي الأمر يرى سجل ابنه فقط.
-- lesson-att-e2e 26/26؛ رحلة المتصفح: معلم على 390px (رصد، ��عتماد، تعديل بسبب، السجل) ومدير على الكمبيوتر — بلا أخطاء. Vitest roles 29/29.
+- lesson-att-e2e 26/26؛ رحلة المتصفح: معلم على 390px (رصد، اعتماد، تعديل بسبب، السجل) ومدير على الكمبيوتر — بلا أخطاء. Vitest roles 29/29.
 
 ## B3.10 — التحديث الفوري (prompt-184)
 - live_signals: إشارة «تغيّر شيء» بلا محتوى للطلبات والقرارات وطلبات الاستلام والإشعارات؛ الشاشات تعيد التحميل بصلاحياتها المعتادة.
@@ -797,7 +797,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 
 ## 2026-11-08 — B4.4/B4.7 daily attendance: screen ↔ Excel/PDF match
 - Fix: records export labelled class-sheet rows «مراجعة» and left «دخل المدرسة ولم يحضر الفصل» blank; today board had no tile for it. Now one row builder (recordRow) feeds screen and files; attendance_board adds in_school_absent + recorded.
-- Evidence: lesson-att-e2e 40/40 (19e2 list = board counts); vitest attendance.test.ts 3/3; browser (vice principal 1280px): 3 screen rows = 3 Excel rows, statuses/sources identical; guardian 390px: own child shows today status incl. «بانتظار تحقق المدرسة», unlinked child refused. att-browser-fixture fixed (teachers via service role) and torn down.
+- Evidence: lesson-att-e2e 40/40 (19e2 list = board counts); vitest attendance.test.ts 3/3; browser (vice principal 1280px): 3 screen rows = 3 Excel rows, statuses/sources identical; guardian 390px: own child shows today status incl. «بانتظ��ر تحقق المدرسة», unlinked child refused. att-browser-fixture fixed (teachers via service role) and torn down.
 
 ## 2026-11-08 — B4.8 acceptance closure (staging)
 - New scripts/b48-fixture.ts + scripts/b48-journey.py: 19/19, separate accounts, phone 390px.
@@ -1503,7 +1503,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - عُزلت سبع عمليات تنظيف مجموعات اختبار سحابية عن مسار VPS صراحةً في `cloud-data-operations.json`. الملفات الأصلية لم تتغير؛ بصمة المصدر ونوع العملية مثبتان في manifest، وإعادة البناء المعزولة تسجل مكانها بفحص عديم الأثر، ولا تنفذ حذفًا أو تعطيل حراس. تدقيق السحابة يشترط وجود كل عملية في سجلها بالمصدر نفسه. الاختبارات ترفض تغيير المصدر أو إعادة إدخال العملية إلى سجل VPS أو إدخال أثر في ملف QA.
 - استُبدل ملف `20261129094500` غير المطبق في القاعدتين بملف `20261130101938` المطابق لمحتواه في commit جديد من Lovable. تحقق مستقل للقراءة من السحابة: النسخة الجديدة واحدة، القديمة صفر، مقطع HR حاضر؛ anon ممنوع وauthenticated/service_role يحتفظان بالتنفيذ. لا حسابات حقيقية أو OTP للاختبار.
 - تصحيح نموذج المقرر متعدد الشعب: قيمة السنة مرتبطة بخيارات المدرسة الحالية، ومع غياب العام الحالي يظهر اختيار صريح؛ اختيار سنة قيد التجهيز لا يعتمدها أو يغيّر القاعدة. أضيفت أربع حالات تحقق للسنة الحالية، والقيد التجهيزي، والاختيار الصريح، وتغيير المدرسة. وضع «مدرسة الاختبار» الحالي قُرئ دون تعديل: سنة حالية واحدة وبها شعبة.
-- فحوص الحراسة الأولية: 112 فحصًا، 102 ناجحًا و10 Docker مؤجلة إلى فحوص GitHub الكاملة، بينها استعادة فعلية لامتياز العامل بدور بلا تسجيل دخول أو كلمة مرور. بناء البيئتين واستعادة النسخة وتجربة الترحيلات ومقارنة البنية وفحص main تظل متطلبات قبل ال��شر؛ هذه الفقرة لا تدّعي نشرًا أو فحص رحلة مسجل دخول فعلية.
+- فحوص الحراسة الأولية: 112 فحصًا، 102 ناجحًا و10 Docker مؤجلة إلى فحوص GitHub الكاملة، بينها استعادة فعلية لامتياز العامل بدور بلا تسجيل دخول أو كلمة مرور. بناء البيئتين واستعادة النسخة وتجربة الترحيلات ومقارنة البنية وفحص main تظل متطلبات قبل النشر؛ هذه الفقرة لا تدّعي نشرًا أو فحص رحلة مسجل دخول فعلية.
 
 ## 2026-12-01 — موجز 579
 اختبار فقط: حماية الكتابة 14/14، انتقال الأعوام 27/27، النقل 11/11، المالية بعد النقل 9/9، الترقية 12/12، RLS 96/96، sf-years 14/14. المتصفح أثبت 600/3600 ثم 1000/4000 وExcel؛ رحلة الفصل بعد النقل ورحلة المحاسب لم تغلقا. التقرير المفصل docs/workspace-579-results.md؛ لا قبول كامل ولا نشر.

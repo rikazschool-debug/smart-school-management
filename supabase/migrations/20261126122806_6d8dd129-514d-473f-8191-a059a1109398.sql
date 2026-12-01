@@ -20,7 +20,7 @@ begin
    v_ref := 'MS-' || v_yr || '-' || lpad(v_n::text,4,'0');
    insert into mt_requests(org_id,school_id,kind,ref,title,description,priority,category_id,place,requested_by,client_key,status)
    values (o.org_id, o.school_id, 'school', v_ref, left(btrim(_au_render(st->>'title', ctx, o.event_code)),120),
-           left(btrim(_au_render(st->>'description', ctx, o.event_code)) || E'\n' || 'أنشئ آليًا بموجب قاعدة «'||ru.name||'» (ال��صدار '||j.version||').', 1000),
+           left(btrim(_au_render(st->>'description', ctx, o.event_code)) || E'\n' || 'أنشئ آليًا بموجب قاعدة «'||ru.name||'» (الإصدار '||j.version||').', 1000),
            coalesce(st->>'priority','normal'), cat.id, btrim(st->>'place'), boss, ck, 'new') returning id into rid;
    perform _au_mt_ev(rid, boss, 'create', jsonb_build_object('priority',coalesce(st->>'priority','normal'),'source','automation','rule',ru.id,'version',j.version));
    if st ? 'assign' then

@@ -36,7 +36,7 @@ export const authHeader = (id: string, secret: string) => "Basic " + btoa(`${id}
 /** Normalizes "https://mq.maqsam.com/" → "mq.maqsam.com"; only *.maqsam.com hosts are accepted. */
 export function normBase(u: string) {
   const h = u.trim().replace(/^https?:\/\//i, "").replace(/^api\./i, "").replace(/\/.*$/, "").toLowerCase();
-  if (!/^([a-z0-9-]+\.)*maqsam\.com$/.test(h)) throw new Error("الرابط الأساسي يجب أن يكون على نطاق maqsam.com");
+  if (!/^([a-z0-9-]+\.)*maqsam\.com$/.test(h)) throw new Error("الر��بط الأساسي يجب أن يكون على نطاق maqsam.com");
   return h;
 }
 

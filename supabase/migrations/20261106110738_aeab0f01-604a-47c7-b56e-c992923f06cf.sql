@@ -61,7 +61,7 @@ revoke all on function public._adm_meet_summary(jsonb,uuid[]) from public, anon,
 create or replace function public.adm_meeting_audience_preview(_school uuid, _scope text, _t jsonb, _picks uuid[])
 returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare org uuid := school_org(_school); t jsonb; picks uuid[]; begin
-  if auth.uid() is null or _school is null or not _adm_can_organize(_school) then raise exception 'غير م��رح' using errcode='42501'; end if;
+  if auth.uid() is null or _school is null or not _adm_can_organize(_school) then raise exception 'غير مصرح' using errcode='42501'; end if;
   if _scope not in ('school','org') then raise exception 'نطاق غير صالح'; end if;
   if _scope='org' and not (is_org_owner(org) and section_enabled(org,'comm_hub')) then raise exception 'غير مصرح' using errcode='42501'; end if;
   t := _adm_meet_target(org, _school, _scope, _t);

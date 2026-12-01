@@ -35,14 +35,14 @@ BEGIN
  CASE _action
   WHEN 'triage' THEN IF old<>'sent' THEN RAISE EXCEPTION 'الفرز للإحالات المرسلة فقط'; END IF; nw:='triage';
   WHEN 'accept' THEN IF old NOT IN ('sent','triage') THEN RAISE EXCEPTION 'لا يمكن قبول الإحالة في مرحلتها الحالية'; END IF; nw:='accepted';
-  WHEN 'needs_info' THEN IF old NOT IN ('sent','triage') THEN RAISE EXCEPTION 'لا يمكن طلب الاستكمال في هذه المرحلة'; END IF; IF length(note)<3 THEN RAISE EXCEPTION 'اكتب ما يحتاج المعلم استكماله'; END IF; nw:='needs_info';
+  WHEN 'needs_info' THEN IF old NOT IN ('sent','triage') THEN RAISE EXCEPTION 'ل�� يمكن طلب الاستكمال في هذه المرحلة'; END IF; IF length(note)<3 THEN RAISE EXCEPTION 'اكتب ما يحتاج المعلم استكماله'; END IF; nw:='needs_info';
    r.plan := r.plan||jsonb_build_object('request_note',note);
   WHEN 'close' THEN IF old IN ('closed','draft') THEN RAISE EXCEPTION 'الإحالة مغلقة أو مسودة'; END IF; IF length(note)<3 THEN RAISE EXCEPTION 'اكتب سبب الإغلاق'; END IF; nw:='closed';
    r.plan := r.plan||jsonb_build_object('close_reason',note);
   WHEN 'reopen' THEN IF old<>'closed' THEN RAISE EXCEPTION 'إعادة الفتح للإحالات المغلقة فقط'; END IF; IF length(note)<3 THEN RAISE EXCEPTION 'اكتب سبب إعادة الفتح'; END IF; nw:='triage';
   WHEN 'tips' THEN IF old IN ('draft','closed') THEN RAISE EXCEPTION 'لا تُضاف توصيات في هذه المرحلة'; END IF; nw:=old;
   WHEN 'open_case' THEN
-   IF old NOT IN ('sent','triage','accepted') THEN RAISE EXCEPTION 'لا يمكن فتح حالة من هذه ال��رحلة'; END IF;
+   IF old NOT IN ('sent','triage','accepted') THEN RAISE EXCEPTION 'لا يمكن فتح حالة من هذه المرحلة'; END IF;
    IF r.plan ? 'case_id' THEN RAISE EXCEPTION 'فُتحت حالة لهذه الإحالة سابقًا'; END IF;
    cat := coalesce(nullif(_p->>'category',''), CASE WHEN r.category = ANY(private.edu_options('case','category')) THEN r.category END);
    IF cat IS NULL OR cat <> ALL(private.edu_options('case','category')) THEN RAISE EXCEPTION 'اختر تصنيف الحالة'; END IF;

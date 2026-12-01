@@ -126,7 +126,7 @@ async def main():
         await page.keyboard.press("Escape"); await page.wait_for_timeout(1500)
         await page.goto("http://localhost:8080/app/guardians"); await page.wait_for_timeout(3500)
         check("8e guardian list shows the display name from the file", await page.get_by_text("أم القالب").count() >= 1)
-        await page.get_by_role("button", name="استيراد أولياء الأ��ور والعلاقات").click()
+        await page.get_by_role("button", name="استيراد أولياء الأمور والعلاقات").click()
         await page.set_input_files("input[aria-label='ملف استيراد أولياء الأمور']", str(D / "tpl-guardians-filled.xlsx"))
         await page.get_by_text("المعاينة (").wait_for(timeout=20000); await page.wait_for_timeout(1500)
         g2 = await dlg.inner_text(); await page.screenshot(path=str(SH / "t6_guardians_reimport.png"))

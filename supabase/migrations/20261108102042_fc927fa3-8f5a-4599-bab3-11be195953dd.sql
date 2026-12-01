@@ -64,7 +64,7 @@ declare pol record; lim bigint; fid uuid := gen_random_uuid(); p text; n int; nm
   if nm = '' then return jsonb_build_object('error', 'invalid', 'message', 'اسم الملف مطلوب'); end if;
   select * into pol from _file_policy(_item.school_id);
   if not (_mime = any(_evt_mimes(_field->'accept'))) or not (_mime = any(pol.allowed_types)) then
-    return jsonb_build_object('error', 'invalid', 'message', 'نوع الملف غير مسمو�� في «' || (_field->>'label') || '»'); end if;
+    return jsonb_build_object('error', 'invalid', 'message', 'نوع الملف غير مسموح في «' || (_field->>'label') || '»'); end if;
   lim := least(coalesce((_field->>'max_mb')::int, 5)::bigint * 1048576, pol.max_bytes);
   if _size is null or _size <= 0 or _size > lim then
     return jsonb_build_object('error', 'invalid', 'message', 'حجم الملف يتجاوز الحد المسموح (' || (lim / 1048576) || ' ميغابايت)'); end if;
