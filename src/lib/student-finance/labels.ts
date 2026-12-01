@@ -3,7 +3,7 @@ export const SF_KEY = ["sf"] as const;
 export type Balance = { gross: number; discount: number; net: number; recorded: number; remaining: number; credit: number };
 export type Obligation = { id: string; term: number; kind: "tuition" | "transport"; status: "pending" | "exempt" | "void"; original: number; amount: number; manual_override: boolean; year_id: string; balance: Balance };
 
-export const KIND_LABEL: Record<string, string> = { tuition: "الرسوم الدراسية", transport: "رسوم النقل", both: "الدراسية والنقل" };
+export const KIND_LABEL: Record<string, string> = { tuition: "الرسوم الدراسية", transport: "رسو�� النقل", both: "الدراسية والنقل" };
 export const TRANSPORT_TYPES = [
   { value: "round_trip", label: "ذهاب وعودة" },
   { value: "outbound", label: "ذهاب فقط" },

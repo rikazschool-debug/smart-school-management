@@ -61,7 +61,7 @@ async def main():
                 sw = await e.evaluate("document.documentElement.scrollWidth"); check("15 phone: no horizontal overflow", sw <= 392, sw)
                 await e.screenshot(path=SH + "3_emp_phone.png")
         m = await login(br, "mate", 390, 844)
-        await m.goto(B + "/app/my-employment?tab=money"); await m.get_by_text("قسائم راتبي").wait_for(timeout=30000); await m.wait_for_timeout(2500)
+        await m.goto(B + "/app/my-employment?tab=money"); await m.get_by_text("��سائم راتبي").wait_for(timeout=30000); await m.wait_for_timeout(2500)
         mt = await m.locator("main").inner_text()
         check("16 colleague sees only own payslip (6500) and no advance/custody of others", "6,500.00" in mt and "CU-TEST-1" not in mt and "سلفة 900" not in mt, mt[:600])
         await m.goto(B + "/app/hr/payroll"); await m.wait_for_timeout(3000)

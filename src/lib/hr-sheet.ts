@@ -15,7 +15,7 @@ export type SheetSection = { key: string; title: string; rows: SheetRow[] };
 export const ACCOUNT_TITLE = "الحساب والصلاحيات";
 export const MASKED = "محجوب — يحتاج صلاحية البيانات الحساسة";
 const GENDER: Record<string, string> = { male: "ذكر", female: "أنثى" };
-const STATUS: Record<string, string> = { active: "على رأس العمل", suspended: "موقوف مؤقتًا", ended: "انتهت الخدمة" };
+const STATUS: Record<string, string> = { active: "على رأس ��لع��ل", suspended: "موقوف مؤقتًا", ended: "انتهت الخدمة" };
 
 /** field order inside each section (keys from HR_FIELDS; a few computed rows use «@») */
 const ORDER: Record<string, string[]> = {

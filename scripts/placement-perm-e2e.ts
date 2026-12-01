@@ -92,7 +92,7 @@ try {
   must(await owner.c.rpc("perm_override_set", { _org: org, _user: vp.id, _section: "people_family", _action: "place", _effect: null, _scope: null, _reason: "إعادة التفويض" }));
   check("removing deny restores placement", !(await place(vp.c, kid, s1)).error);
   check("teacher cannot self grant", !!(await teacher.c.rpc("perm_role_save", { _org: org, _id: null, _name: "رفع ذاتي", _description: "", _grants: grants, _reason: "غير مسموح" })).error);
-  must(await owner.c.rpc("perm_override_set", { _org: org, _user: other.id, _section: "people_family", _action: "edit", _effect: "grant", _scope: "branch", _reason: "توافق التفويض" }));
+  must(await owner.c.rpc("perm_override_set", { _org: org, _user: other.id, _section: "people_family", _action: "edit", _effect: "grant", _scope: "branch", _reason: "توافق التفو��ض" }));
   check("existing record edit grant retains placement", !(await place(other.c, kid, s2)).error);
   must(await owner.c.rpc("perm_override_set", { _org: org, _user: other.id, _section: "people_family", _action: "place", _effect: "deny", _scope: null, _reason: "منع مستقل" }));
   check("placement deny defeats bundled edit compatibility", !!(await place(other.c, kid, s1)).error);

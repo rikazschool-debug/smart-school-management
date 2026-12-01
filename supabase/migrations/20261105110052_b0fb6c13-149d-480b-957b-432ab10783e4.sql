@@ -327,7 +327,7 @@ begin
   elsif _action='cancel' then
     if d.status not in ('draft','approved') then raise exception 'لا يمكن إلغاء القرار'; end if;
     if not (_hr_mn_ok(d.employee_id,'approve') or (d.status='draft' and d.created_by=auth.uid())) then raise exception 'غير مصرح بالإلغاء'; end if;
-    if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اكتب سبب ا��إلغاء'; end if;
+    if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اكتب سبب الإلغاء'; end if;
     if exists(select 1 from hr_pay_lines l join hr_pay_runs r on r.id=l.run_id where l.employee_id=d.employee_id and r.status in ('finance_review','approved')
         and l.items @> jsonb_build_array(jsonb_build_object('ref', d.id::text))) then
       if d.mode='once' then raise exception 'القرار داخل مسير قيد المراجعة أو معتمد؛ لا يُلغى، أضف قرارًا معاكسًا'; end if;

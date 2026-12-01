@@ -22,7 +22,7 @@ async def main():
         # 1 holder requests transfer
         c1,o=await login(b,"officer")
         await o.goto(f"{B}/app/procurement?tab=requests&new=request&kind=transfer&for={cid}",wait_until="networkidle"); await o.wait_for_timeout(2500)
-        await o.locator("textarea").first.fill("انتقال المهمة إلى زميلة")
+        await o.locator("textarea").first.fill("انتقال المهمة إلى ��ميلة")
         await o.screenshot(path=str(S/"1_form.png"))
         pick=o.get_by_placeholder(re.compile("اكتب أول")).first
         await pick.fill("هند"); await o.wait_for_timeout(2000)

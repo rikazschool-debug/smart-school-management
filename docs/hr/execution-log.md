@@ -11,7 +11,7 @@ Status ladder (§12.4): مخطط → عقوده جاهزة → قيد التنف
 | P4 | Requests engine, leave → manager → HR → vice cover | منفذ ومختبر (غير منشور) | P2, D5 (owner enters types/policies) | hr-leave-e2e 54/54; hrv-leave-journey 18/18 |
 | P5 | Attendance, shifts, devices | منفذ ومختبر (غير منشور)؛ جهاز فعلي غير متصل — اختُبر الاستقبال فقط | P2, P4 | hr-att-e2e 49/49; hra-journey 12/12 |
 | P6 | Financial movements, advances | منفذ ومختبر (غير منشور) | سياسات المالك | hr-pay-e2e 74/74 |
-| P7 | Payroll: HR prepares, finance reviews, management approves; posting ≠ payment | منفذ ومختبر (غير منشور)؛ القيد والصرف بانتظار الربط المالي | الربط المالي | hr-pay-e2e 74/74; hrp-journey 22/22 |
+| P7 | Payroll: HR prepares, finance reviews, management approves; posting ≠ payment | منفذ ومختبر (غير منشور)؛ القيد و��لصرف بانتظار الربط المالي | الربط المالي | hr-pay-e2e 74/74; hrp-journey 22/22 |
 | P8 | Extensions (recruiting, insurance, housing…) | P8.1 التوظيف منفذ ومختبر (غير منشور)؛ الأداء والتأمين والسكن مخططة (مفاتيحها موقوفة) | — | hr-recruit-e2e 35/35; hrr-journey 12/12 |
 | P9 | Reports, cross-role review | مخطط | all | — |
 | P10 | Migration, launch | مخطط | all | — |
@@ -108,7 +108,7 @@ Status: implemented · server-tested · not browser-tested · NOT published.
 - Evidence: hr-docs-e2e 38/38, hrc-alerts-e2e 32/32.
 
 ## Track A closure: Excel import browser journey — 2026-11-05
-Status: implemented · server-tested �� browser-tested (desktop + 390px) · NOT published.
+Status: implemented · server-tested · browser-tested (desktop + 390px) · NOT published.
 - Browser (separate from server): scripts/hr-import-journey.py 17/17 with hr-browser-fixture (synthetic XLSX): template download; upload + Arabic header auto-mapping; Arabic names; missing name / unknown school / in-file duplicate / impossible date flagged in preview; first save request dropped by the network + double click → each valid row saved exactly once (DB-checked); leading zeros kept in ID and phone; dd/mm/yyyy parsed; results report downloads; re-import marks rows existing; employee-no/ID conflict flagged; branch-A officer on phone: branch-B row refused, ID column visible with sensitive perm, no page overflow; principal: no button, direct ?imp=1 shows nothing. Fixture torn down.
 - Defect found & fixed: impossible calendar dates (e.g. 2026-13-45, 31 Feb) were accepted by the preview; now rejected as «تاريخ … غير صحيح».
 - Server: hr-import-e2e 11/11 rerun.
