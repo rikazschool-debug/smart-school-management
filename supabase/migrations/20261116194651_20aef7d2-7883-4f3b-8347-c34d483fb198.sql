@@ -125,7 +125,7 @@ CREATE OR REPLACE FUNCTION public.gt_plan_copy(_id uuid) RETURNS uuid LANGUAGE p
 DECLARE r gt_plans; nid uuid;
 BEGIN
  SELECT * INTO r FROM gt_plans WHERE id=_id;
- IF NOT FOUND OR NOT private._gt_coord(r.school_id) THEN RAISE EXCEPTION 'غير مصر��' USING ERRCODE='42501'; END IF;
+ IF NOT FOUND OR NOT private._gt_coord(r.school_id) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
  INSERT INTO gt_plans(school_id,kind,title,domain,strengths,need,resources,outputs,owner_name,goals,activities,created_by)
  VALUES(r.school_id,r.kind,r.title||' (نسخة)',r.domain,NULL,r.need,r.resources,r.outputs,r.owner_name,
   (SELECT coalesce(jsonb_agg(g-'evidence'),'[]') FROM jsonb_array_elements(r.goals) g),r.activities,auth.uid()) RETURNING id INTO nid;

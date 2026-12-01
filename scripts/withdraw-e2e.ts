@@ -27,7 +27,7 @@ try {
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
   const B = (await owner.c.rpc("org_school_save", { _org: org, _id: null, _name: "مدرسة ب", _code: null, _city: null, _stage_type: null })).data as string; tr.addSchool(B);
   await admin.from("memberships").insert({ user_id: p.id, org_id: org, school_id: A, role: "principal", is_active: true });
-  await owner.c.rpc("org_year_save", { _org: org, _old: null, _name: "WD-2026", _start: "2026-08-01", _end: "2027-06-30", _current: null, _terms: [{ name: "الفصل الأول", start_date: "2026-08-01", end_date: "2026-12-31" }] });
+  await owner.c.rpc("org_year_save", { _org: org, _old: null, _name: "WD-2026", _start: "2026-08-01", _end: "2027-06-30", _current: null, _terms: [{ name: "ال��صل الأول", start_date: "2026-08-01", end_date: "2026-12-31" }] });
   const Y = (await admin.from("academic_years").select("id").eq("school_id", A).eq("name", "WD-2026").single()).data!.id;
   const st = (await owner.c.from("stages").insert({ school_id: A, name: "المتوسطة" }).select("id").single()).data!.id;
   const gr = (await owner.c.from("grades").insert({ school_id: A, stage_id: st, name: "أول" }).select("id").single()).data!.id;

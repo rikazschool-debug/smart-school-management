@@ -40,7 +40,7 @@ async def main():
         check("8 principal sees the follower list", "إداري الأولى" in await p.get_by_label("المتابعون").inner_text())
         await o.get_by_role("button", name="إزالة إداري الأولى").click(); await o.wait_for_timeout(800)
         await o.get_by_role("button", name="تأكيد").last.click(); await o.wait_for_timeout(2500)
-        check("9 owner removes the follower", "لا يوجد متابعون" in await panel.inner_text())
+        check("9 owner removes the follower", "لا يوجد متابع��ن" in await panel.inner_text())
         await a.reload(); await a.wait_for_timeout(4000)
         b2 = await a.locator("main").inner_text()
         check("10 removed follower is refused on reload (same session)", "رد علني من المالك" not in b2, b2[:200])

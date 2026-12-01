@@ -67,7 +67,7 @@ const en: Dict = {
   "رقم الخدمة": "Service number",
   "فرع المكالمة": "Call branch",
   "تم تحديد الفرع": "Branch set",
-  "— ل�� يُحدَّد (للمراجعة) —": "— Not set (needs review) —",
+  "— لم يُحدَّد (للمراجعة) —": "— Not set (needs review) —",
   "لم يُحدَّد": "Not set",
   "يُحدَّد الفرع من رقم الخدمة، أو يختاره المخوَّل هنا — لا من المدرسة المفتوحة حاليًا.": "The branch is set from the service number, or chosen here by an authorised user, not from the school currently open.",
   "لا يوجد تطابق لهذا الرقم داخل المجموعة.": "No match for this number within the group.",

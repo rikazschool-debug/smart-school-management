@@ -131,7 +131,7 @@ $$ select coalesce(jsonb_agg(jsonb_build_object('id',a.id,'school_id',a.school_i
 create or replace function public.hr_me(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare r jsonb := '{}'; a text; ok boolean;
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسج��ل الدخول'; end if;
   foreach a in array array['view','sensitive','create','edit','export'] loop
     ok := _hr_org_ok(_org,a) or exists(select 1 from schools s where s.org_id=_org and s.is_active and _hr_school_ok(s.id,a));
     r := r || jsonb_build_object(a, ok);

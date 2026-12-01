@@ -76,7 +76,7 @@ export function ItemForm({ kind, school, item, onDone, onClose }: { kind: Kind; 
     } }),
     onSuccess: (r) => { toast.success(item ? tr("w27.0811") : tr("w27.0812")); onDone(r.id); },
     onError: (e) => {
-      if (/نُشر تعديل جديد على ��موذج/.test(String((e as { message?: string })?.message ?? ""))) { setChanged(true); void eff.refetch(); }
+      if (/نُشر تعديل جديد على نموذج/.test(String((e as { message?: string })?.message ?? ""))) { setChanged(true); void eff.refetch(); }
       toast.error(arabicError(e));
     },
   });

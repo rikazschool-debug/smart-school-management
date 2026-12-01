@@ -61,7 +61,7 @@ export function LessonsTab() { useT();
             <li key={l.slot_id} className="flex items-center justify-between gap-3 rounded-xl border bg-card p-3" data-testid="lesson">
               <div className="min-w-0">
                 <p className="font-semibold">{l.subject} — {l.grade ? `${l.grade} / ` : ""}{l.section}</p>
-                <p className="text-xs text-muted-foreground">{l.period} �� {String(l.start).slice(0, 5)}{l.substitute ? tr("w27.0399") : ""} {tr("w27.0400")}</p>
+                <p className="text-xs text-muted-foreground">{l.period} · {String(l.start).slice(0, 5)}{l.substitute ? tr("w27.0399") : ""} {tr("w27.0400")}</p>
                 <div className="mt-1 flex items-center gap-2 text-xs"><StatusBadge s={l.status} />{l.session_id && <span className="text-muted-foreground">{tr("w27.0385")} {l.absent} {tr("w27.0401")} {l.late}</span>}</div>
               </div>
               <Button size="sm" variant={l.status === "approved" ? "outline" : "default"} disabled={start.isPending}

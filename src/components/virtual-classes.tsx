@@ -61,7 +61,7 @@ function SessionList({ rows, onAttendance }: { rows: Row[]; onAttendance: (s: Ro
   }
   async function cancel(s: Row) {
     const why = await askText(tl("سبب إلغاء الحصة (يصل للطلاب)"), { required: true }); if (!why) return;
-    try { await rpc("vc_cancel", { _id: s.id, _reason: why }); toast.success(tl("أُلغيت الحصة")); qc.invalidateQueries({ queryKey: ["vc-list"] }); } catch (e) { toast.error(arabicError(e)); }
+    try { await rpc("vc_cancel", { _id: s.id, _reason: why }); toast.success(tl("أُ��غيت الحصة")); qc.invalidateQueries({ queryKey: ["vc-list"] }); } catch (e) { toast.error(arabicError(e)); }
   }
   return (
     <ul className="divide-y rounded-xl border bg-card">

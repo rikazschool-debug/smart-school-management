@@ -40,7 +40,7 @@ BEGIN
  IF jsonb_typeof(coalesce(pl->'goal_details','[]'))<>'array' OR jsonb_array_length(coalesce(pl->'goal_details','[]'))<>n THEN RAISE EXCEPTION 'أكمل تفاصيل كل هدف'; END IF;
  FOR d IN SELECT value FROM jsonb_array_elements(pl->'goal_details') LOOP
   i:=i+1;
-  IF length(trim(coalesce(d->>'target','')))=0 OR length(trim(coalesce(d->>'mastery','')))=0 OR length(trim(coalesce(d->>'activity','')))=0 OR length(trim(coalesce(d->>'verify','')))=0 THEN RAISE EXCEPTION 'الهدف %: أكمل المستهدف ومعيار الإتقان والنشاط وأداة التحقق', i; END IF;
+  IF length(trim(coalesce(d->>'target','')))=0 OR length(trim(coalesce(d->>'mastery','')))=0 OR length(trim(coalesce(d->>'activity','')))=0 OR length(trim(coalesce(d->>'verify','')))=0 THEN RAISE EXCEPTION 'الهدف %: أكمل المستهدف ��معيار الإتقان والنشاط وأداة التحقق', i; END IF;
   IF nullif(d->>'start','') IS NOT NULL AND nullif(d->>'end','') IS NOT NULL AND (d->>'end')::date<(d->>'start')::date THEN RAISE EXCEPTION 'الهدف %: تاريخ النهاية قبل البداية', i; END IF;
  END LOOP;
  IF st='closed' AND (coalesce(pl->>'outcome','') NOT IN ('achieved','partial','revise') OR length(trim(coalesce(pl->>'outcome_note','')))=0) THEN RAISE EXCEPTION 'سجّل نتيجة الإغلاق والخطوة التالية'; END IF;

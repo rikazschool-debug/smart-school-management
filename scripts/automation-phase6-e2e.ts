@@ -77,7 +77,7 @@ try {
   // ---------- 4. isolation on create/edit/simulate ----------
   const reg = (await prA.c.rpc("au_registry", { _org: org })).data;
   check("delegate registry lists only events inside the delegated sections", (reg.events as any[]).length > 0 && (reg.events as any[]).every((e) => e.section === "admin_tasks"), (reg.events as any[]).map((e) => e.section));
-  const save = (u: any, o: any = {}) => u.c.rpc("au_rule_save", { _org: org, _id: null, _name: "قاعدة تجريبية", _event: "adm.task.overdue", _schools: [A], _def: notify(["assigner"]), ...o });
+  const save = (u: any, o: any = {}) => u.c.rpc("au_rule_save", { _org: org, _id: null, _name: "ق��عدة تجريبية", _event: "adm.task.overdue", _schools: [A], _def: notify(["assigner"]), ...o });
   check("delegate cannot create a rule for another school", denied(await save(prA, { _schools: [B] })));
   check("delegate cannot create a rule for all schools", denied(await save(prA, { _schools: null })));
   check("delegate cannot use an action type outside the delegation", denied(await save(prA, { _def: { schedule: { type: "condition", quiet: false }, steps: [{ type: "task", title: "متابعة", assignee: "assignee", due_in_days: 2 }] } })));
