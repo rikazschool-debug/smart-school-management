@@ -626,7 +626,7 @@ const ar: Record<string, string> = {
   "ws22.pc.formbuilder.35": "معاينة (كما يراها مسجّل الفاتورة)",
   "ws22.pc.formbuilder.36": "بنود ومبالغ…",
   "ws22.pc.formbuilder.37": "الإصدارات السابقة",
-  "ws22.pc.formbuilder.38": "الإصدار",
+  "ws22.pc.formbuilder.38": "الإصدا��",
   "ws22.pc.formbuilder.39": "منشور",
   "ws22.pc.formbuilder.40": "مؤرشف",
   "ws22.pc.formbuilder.41": "حقل إضافي",

@@ -96,7 +96,7 @@ create function public.pickup_arrived(_id uuid, _id_last4 text default null, _co
 declare r pickup_requests; p attendance_policies;
 begin
   select * into r from pickup_requests where id=_id for update;
-  if r.id is null or not public.att_gate(r.school_id) then raise exception 'غير مصرح'; end if;
+  if r.id is null or not public.att_gate(r.school_id) then raise exception 'غير مصر��'; end if;
   if r.status <> 'approved' then raise exception 'لا يبدأ التجهيز قبل اعتماد الطلب (الحالة الحالية: %)', r.status; end if;
   if r.req_date <> public.school_today() then raise exception 'الطلب ليس لهذا اليوم'; end if;
   if not coalesce(_confirmed, false) then raise exception 'يجب تأكيد مطابقة الاسم والهوية من الموظف قبل تسجيل الوصول'; end if;

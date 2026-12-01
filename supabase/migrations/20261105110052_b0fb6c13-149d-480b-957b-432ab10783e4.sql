@@ -330,7 +330,7 @@ begin
     if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اكتب سبب الإلغاء'; end if;
     if exists(select 1 from hr_pay_lines l join hr_pay_runs r on r.id=l.run_id where l.employee_id=d.employee_id and r.status in ('finance_review','approved')
         and l.items @> jsonb_build_array(jsonb_build_object('ref', d.id::text))) then
-      if d.mode='once' then raise exception 'القرار داخل مسير قيد المراجعة أو معتمد؛ لا يُلغى، أضف قرارًا معاكس��ا'; end if;
+      if d.mode='once' then raise exception 'القرار داخل مسير قيد المراجعة أو معتمد؛ لا يُلغى، أضف قرارًا معاكسًا'; end if;
       -- monthly: stop from next month instead of erasing used months
       update hr_decisions set to_month=(select max(r.month) from hr_pay_lines l join hr_pay_runs r on r.id=l.run_id where l.employee_id=d.employee_id and r.status in ('finance_review','approved') and l.items @> jsonb_build_array(jsonb_build_object('ref', d.id::text))),
         cancel_reason=btrim(_reason), cancelled_by=auth.uid(), cancelled_at=now(), rev=rev+1 where id=_id;

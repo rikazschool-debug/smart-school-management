@@ -550,7 +550,7 @@ function Onboarding({ onSignOut }: { onSignOut: () => void }) {
           }}
         >
           <div className="space-y-1.5">
-            <Label htmlFor="org">{tl("اسم المؤسسة أو المجموعة التعليمية")}</Label>
+            <Label htmlFor="org">{tl("اسم المؤسسة أو المجموع�� التعليمية")}</Label>
             <Input id="org" value={org} onChange={(e) => setOrg(e.target.value)} required />
           </div>
           <div className="space-y-1.5">

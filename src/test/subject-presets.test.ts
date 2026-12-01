@@ -10,7 +10,7 @@ it.each(["أول", "ثاني", "ثالث"])("lower primary %s preserves enrichme
 it.each(["رابع", "خامس", "سادس"])("upper primary %s has eleven supplied subjects", grade => {
   expect(subjectPresets("الابتدائية", grade)).toEqual(["التربية الإسلامية", "لغتي", "الرياضيات", "العلوم", "اللغة الإنجليزية", "الدراسات الاجتماعية", "التربية البدنية", "التربية الفنية", "المهارات الحياتية", "النشاط", "الحاسب الآلي"]);
 });
-it.each(["أول", "ثاني", "ثالث"])("middle %s adds critical thinking only for third grade", grade => {
+it.each(["أو��", "ثاني", "ثالث"])("middle %s adds critical thinking only for third grade", grade => {
   expect(subjectPresets("المتوسطة", grade)).toEqual(["التربية الإسلامية", "لغتي", "الرياضيات", "العلوم", "اللغة الإنجليزية", "الدراسات الاجتماعية", "التربية البدنية", "التربية الفنية", "المهارات الحياتية", "النشاط", "الحاسب الآلي", ...(grade === "ثالث" ? ["التفكير الناقد"] : [])]);
 });
 it("first secondary has the fifteen supplied common-year subjects", () => {

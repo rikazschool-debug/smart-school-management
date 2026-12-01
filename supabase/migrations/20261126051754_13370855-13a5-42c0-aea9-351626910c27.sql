@@ -77,7 +77,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('mt.bus.docs_expiring','قرب انتهاء وثائق المركبة',array['handler'],'maint_bus','school','mt_buses','existing_job','يومي','normal','bus+doc+expiry','mt_alerts_tick','blocked','مغطى بوظيفة قائمة'),
  ('comm.conversation.new','محادثة جديدة',array['staff'],'bt_chat_direct','school','conversations','trigger','فوري','restricted','conversation_id','إشعار الرسائل القائم','blocked','محتوى المحادثات خاص؛ لا أتمتة'),
  ('comm.circular.published','نشر تعميم',array['staff'],'circulars','school','circulars','trigger','فوري','normal','circular_id+version','إشعار المستلمين قائم','registered',null),
- ('cs.reply.late','تأخر الرد على محادثة عميل',array['handler','principal'],'customer_service','school','wa_conversations','existing_job','كل 15 دقيقة','sensitive','conversation+window','support_sla_tick','blocked','مغطى بوظيفة قائمة'),
+ ('cs.reply.late','تأخر الرد على محادثة عميل',array['handler','principal'],'customer_service','school','wa_conversations','existing_job','كل 15 دقيق��','sensitive','conversation+window','support_sla_tick','blocked','مغطى بوظيفة قائمة'),
  ('evt.item.upcoming','قرب موعد فعالية',array['organizer'],'evt_general','school','evt_items','scan','يومي','normal','item+day',null,'registered',null),
  ('evt.registration.opened','بداية التسجيل في فعالية',array['organizer'],'evt_general','school','evt_items','scan','عند الموعد','normal','item',null,'registered',null),
  ('evt.registration.closed','انتهاء التسجيل',array['organizer'],'evt_general','school','evt_items','scan','عند الموعد','normal','item',null,'registered',null),
@@ -156,7 +156,7 @@ insert into public.au_recipients values
  ('guardian','ولي الأمر','student_guardians — إجراءات مصرح بها فقط',false);
 create table public.au_trigger_types (code text primary key, label text not null, available boolean not null default false, note text);
 insert into public.au_trigger_types values
- ('event','فوري عند وقوع الحدث',false,'_au_emit جاهز؛ يحتاج ربط triggers في المرحلة الرابعة'),('condition','عند تحقق الشرط',true,'يُقيَّم ��ي كل دورة'),
+ ('event','فوري عند وقوع الحدث',false,'_au_emit جاهز؛ يحتاج ربط triggers في المرحلة الرابعة'),('condition','عند تحقق الشرط',true,'يُقيَّم في كل دورة'),
  ('every_5m','كل 5 دقائق',false,'يحتاج مهمة مستقلة (288 تشغيلًا/يوم) — غير معتمد'),('every_15m','كل 15 دقيقة',true,'ضمن rikaz-homework-tick القائمة'),
  ('every_30m','كل 30 دقيقة',false,null),('hourly','كل ساعة',false,null),('daily','يوميًا',false,null),('weekly','أسبوعيًا',false,null),('monthly','شهريًا',false,null),
  ('at','تاريخ ووقت مخصص',false,null),('manual','التشغيل اليدوي',false,null);

@@ -37,7 +37,7 @@ try {
   check("3 owner edits school data", !ed.error && row?.name === "فرع ب المطوّر" && row?.city === "جدة", ed.error ?? row);
 
   const mi = await admin.from("memberships").insert([{ user_id: p.id, org_id: org, school_id: B, role: "principal", is_active: true }, { user_id: t.id, org_id: org, school_id: B, role: "teacher", is_active: true }, { user_id: off.id, org_id: org, school_id: B, role: "teacher", is_active: false }]); if (mi.error) console.log("insert", mi.error);
-  const pu = await p.c.from("schools").update({ name: "تعديل مدير" }).eq("id", B).select();
+  const pu = await p.c.from("schools").update({ name: "تعديل م��ير" }).eq("id", B).select();
   const pr = await p.c.rpc("org_school_set_active", { _id: B, _active: false, _reason: "x" });
   check("4 principal cannot edit or suspend the school directly", (!!pu.error || !pu.data?.length) && !!pr.error);
   const o2 = await owner2.c.rpc("org_school_set_active", { _id: B, _active: false, _reason: "x" });

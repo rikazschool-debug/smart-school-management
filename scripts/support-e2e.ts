@@ -67,7 +67,7 @@ try {
   check("7 reply is not duplicated on retry; first response time recorded", r1.data === r1b.data && msgs.messages.length === 1 && !!msgs.ticket.first_response_at && msgs.ticket.status === "in_progress", msgs.ticket);
 
   // 8 edit keeps history
-  const ed = await pr1.c.rpc("support_edit_message", { _message: r1.data, _body: "هل جربت تسجيل ا��خروج والدخول؟", _reason: "تصحيح الاقتراح" });
+  const ed = await pr1.c.rpc("support_edit_message", { _message: r1.data, _body: "هل جربت تسجيل الخروج والدخول؟", _reason: "تصحيح الاقتراح" });
   const edT = await tch.c.rpc("support_edit_message", { _message: r1.data, _body: "x", _reason: "محاولة" });
   const hist = await tch.c.rpc("support_message_history", { _message: r1.data });
   check("8 only the author corrects a reply and the old text stays recorded", !ed.error && !!edT.error && (hist.data as any[])[0]?.old_body === "هل جربت تحديث الصفحة؟", [ed.error, edT.error?.message, hist.data]);

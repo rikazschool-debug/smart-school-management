@@ -183,7 +183,7 @@ begin
 
   if _res = 'admissions' and _op = 'update' then
     select * into a from ad_applications where id = _id and org_id = k.org_id and (school_id = any(_sch) or (school_id is null and _all)) for update;
-    if a.id is null then return _api_err(404, 'not_found', 'السجل غير موجود أو خارج نطاق المفتاح'); end if;
+    if a.id is null then return _api_err(404, 'not_found', 'السجل غير موج��د أو خارج نطاق المفتاح'); end if;
     if a.decision is not null or a.student_id is not null then return _api_err(409, 'record_locked', 'اتُّخذ قرار في الطلب؛ لا يمكن تعديله من النظام الخارجي'); end if;
     if k.master = 'rikaz' or k.on_conflict = 'reject' then
       v := _api_int(_body->>'rev');
@@ -335,7 +335,7 @@ begin
   dsc := lower(coalesce(_q->>'order', case when srt like '%_at' or srt like '%date%' then 'desc' else 'asc' end)) = 'desc';
   if _q ? 'q' then
     qtext := btrim(_q->>'q');
-    if r->>'search' is null then return _api_err(400, 'bad_parameter', 'البحث غير مدع��م لهذا المورد'); end if;
+    if r->>'search' is null then return _api_err(400, 'bad_parameter', 'البحث غير مدعوم لهذا المورد'); end if;
     if not (r->>'search') = any(f) then return _api_err(403, 'forbidden_fields', 'لا يمكن البحث بحقل غير مصرح به'); end if;
     if length(qtext) > 100 then return _api_err(400, 'bad_parameter', 'q: حتى 100 حرف'); end if;
     qtext := replace(replace(replace(qtext, '\', '\\'), '%', '\%'), '_', '\_');

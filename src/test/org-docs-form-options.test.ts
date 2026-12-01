@@ -10,7 +10,7 @@ describe("organization document and contractor options", () => {
   });
 
   it("includes all seven requested contractor services", () => {
-    expect(SERVICE_TYPES).toEqual(expect.arrayContaining(["المقصف", "الزي المدرسي", "النظافة", "الحراسة", "النقل", "الصيانة", "أخرى"]));
+    expect(SERVICE_TYPES).toEqual(expect.arrayContaining(["المقصف", "الزي المدرسي", "النظافة", "الحراسة", "النقل", "الصيانة", "أخر��"]));
   });
 
   it("keeps a document's old type available only while editing it", () => {

@@ -79,7 +79,7 @@ declare org uuid; r text; t support_tickets; existing uuid; f record; n int := 0
     if existing is not null then return existing; end if;
   end if;
   select s.org_id into org from schools s where s.id=_school and s.is_active;
-  if org is null then raise exception 'المدرسة غير متاحة'; end if;
+  if org is null then raise exception 'ال��درسة غير متاحة'; end if;
   if is_org_owner(org) then r := 'org_owner';
   elsif has_school_role(_school, array['principal']::app_role[]) then r := 'principal';
   else raise exception 'إنشاء التذاكر الموجّهة لمالك المجموعة ومدير المدرسة'; end if;

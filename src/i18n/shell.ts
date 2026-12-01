@@ -53,7 +53,7 @@ export const shellEn: Dict = {
   "المقررات الدراسية لكل شعبة وإسنادها إلى المعلمين.": "Courses for each section and their assignment to teachers.",
   "وسوم تصنيف الطلاب والكادر لاستخدامها في التصفية والاستهداف.": "Tags to classify students and staff for filtering and targeting.",
   "إعدادات المحادثات والردود المحفوظة والتلقائية.": "Chat settings, saved replies and automatic replies.",
-  "إنشاء الواجبات ومتابعة التسليم والتصحيح.": "Create homework and follow submission and marking.",
+  "إنشاء الواجبات ومتابع�� التسليم والتصحيح.": "Create homework and follow submission and marking.",
   "إعداد الاختبارات وتصحيحها واعتماد نتائجها ونشرها.": "Prepare tests, mark them, approve and publish results.",
   "سجلات التوجيه الطلابي والمتابعة والخطط الفردية.": "Student guidance records, follow-up and individual plans.",
   "برامج رعاية الموهوبين والترشيحات والمشاركين.": "Gifted-care programs, nominations and participants.",

@@ -3,7 +3,7 @@ do $$ declare d text; begin
   d := pg_get_functiondef('public.perm_catalog()'::regprocedure);
   d := replace(d, $q$'templates','إدارة قوالب الخطابات','export','تصدير التقارير'),'sensitive',true),$q$, $q$'templates','إدارة قوالب الخطابات','export','تصدير التقارير'),'sensitive',true),
       jsonb_build_object('key','hr_leave','label','الإجازات','parent','hr','actions',jsonb_build_array('view','approve','balances','settings','export'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض طلبات الإجازات والأرصدة','approve','اعتماد الموارد البشرية للإجازات وإلغاؤها وتسجيل العودة','balances','منح الأرصدة وتسويتها','settings','إعداد أنواع الإجازات وسياساتها وأيام العمل','export','تصدير التقارير'),'sensitive',true),$q$);
+        'labels',jsonb_build_object('view','عرض طلبات الإجازات والأرصدة','approve','اع��ماد الموارد البشرية للإجازات وإلغاؤها وتسجيل العودة','balances','منح الأرصدة وتسويتها','settings','إعداد أنواع الإجازات وسياساتها وأيام العمل','export','تصدير التقارير'),'sensitive',true),$q$);
   if d not like '%hr_leave%' then raise exception 'catalog patch failed'; end if;
   execute d;
   d := pg_get_functiondef('public._perm_valid(text,text,text)'::regprocedure);
@@ -104,7 +104,7 @@ begin
     if tg_table_name='hr_leave_moves' and not exists(select 1 from hr_employees e where e.id=old.employee_id) then return old; end if;
     if tg_table_name='hr_leave_policies' and not exists(select 1 from hr_leave_types t where t.id=old.type_id) then return old; end if;
     if tg_table_name='hr_leave_requests' and not exists(select 1 from hr_employees e where e.id=old.employee_id) then return old; end if;
-    raise exception 'سجلات الإجا��ات لا تُحذف';
+    raise exception 'سجلات الإجازات لا تُحذف';
   end if;
   if tg_table_name='hr_leave_moves' then
     if new.request_id is distinct from old.request_id and new.request_id is null and new.days=old.days and new.key=old.key then return new; end if;

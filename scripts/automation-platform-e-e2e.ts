@@ -212,7 +212,7 @@ try {
   M["again"] = again.map((m) => [m.user_id === g1.id, m.params]);
   check("after waiting: balance re-read — paid student A stops, E gets one reminder", (await notes(g1.id, "تذكير بالمطالبة%")).length === 1 && again.filter((m) => m.user_id === g1.id).length === 1
     && (await notes(g1.id, "تذكير بالمطالبة%"))[0].dedupe_key.includes(F["E"]!), { again: M["again"], n: await notes(g1.id, "تذكير%") });
-  check("claim amount can be changed without new code (threshold 5000 ��� nobody)", ((must(await owner.c.rpc("au_simulate_def", { _org: org, _event: "ds.student_accounts", _schools: null, _def: feeDef(5000) }), "sim5000") as any).matched) === 0);
+  check("claim amount can be changed without new code (threshold 5000 → nobody)", ((must(await owner.c.rpc("au_simulate_def", { _org: org, _event: "ds.student_accounts", _schools: null, _def: feeDef(5000) }), "sim5000") as any).matched) === 0);
   check("live sender claims nothing while the platform switch is off", ((await admin.rpc("_au_msgs_claim", { _limit: 50 })).data ?? []).length === 0);
   const ml = must(await owner.c.rpc("au_msgs_list", { _org: org, _status: null, _limit: 100 }), "list") as any[];
   check("message monitor: statuses and recipients without phone numbers", ml.length === mm.length && ml.every((m) => m.status === "simulated") && !JSON.stringify(ml).includes("9665") && !JSON.stringify(ml).includes("055123"), ml.slice(0, 2));
