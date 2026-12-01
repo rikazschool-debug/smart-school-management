@@ -90,7 +90,7 @@ const ar: Record<string, string> = {
   "ws22.mt.requests.34": "عرض",
   "ws22.mt.requests.35": "المتأخرة فقط",
   "ws22.mt.requests.36": "لا توجد طلبات مطابقة",
-  "ws22.mt.requests.37": "غيّر الفلاتر لعرض طلبات أخرى.",
+  "ws22.mt.requests.37": "غيّر ��لفلاتر لعرض طلبات أخرى.",
   "ws22.mt.requests.38": "ستظهر هنا الطلبات التي تملك الاطلاع عليها.",
   "ws22.mt.requests.39": "{total} طلب",
   "ws22.mt.requests.40": "الباص",

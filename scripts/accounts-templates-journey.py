@@ -87,7 +87,7 @@ async def main():
         await page.keyboard.press("Escape"); await page.wait_for_timeout(500)
         # teachers template
         await page.goto("http://localhost:8080/app/teachers"); await page.wait_for_load_state("networkidle")
-        await page.get_by_role("button", name="استير��د Excel").click()
+        await page.get_by_role("button", name="استيراد Excel").click()
         tp = await download(page, D / "tpl-teachers.xlsx")
         wb, ws, heads, data, fmt = inspect(tp)
         col = lambda name: heads.index(name) + 1

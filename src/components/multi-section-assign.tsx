@@ -97,7 +97,7 @@ export function MultiSectionAssign({ schoolId, canCreateCourses, canApprove = fa
   return (
     <>
       {isCourse ? <Button size="sm" onClick={() => setOpen(true)}><Plus className="size-4" /> إضافة مقرر</Button>
-        : <Button size="sm" onClick={() => setOpen(true)}><Layers className="size-4" /> تكليف معلم ب��دة شعب</Button>}
+        : <Button size="sm" onClick={() => setOpen(true)}><Layers className="size-4" /> تكليف معلم بعدة شعب</Button>}
       <Dialog open={open} onOpenChange={(o) => !busy && setOpen(o)}>
         <DialogContent dir="rtl" className="max-h-[90dvh] max-w-2xl overflow-y-auto">
           <DialogHeader><DialogTitle>{isCourse ? "إضافة مقرر لعدة شعب" : "تكليف معلم بعدة شعب"}</DialogTitle></DialogHeader>

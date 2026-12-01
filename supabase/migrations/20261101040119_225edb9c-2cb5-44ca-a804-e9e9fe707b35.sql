@@ -238,7 +238,7 @@ declare c record; ex record; blk text; r record; reply_sender uuid; nseq bigint;
     select cm.role into myrole from conversation_members cm where cm.conversation_id=_conv and cm.user_id=auth.uid() and cm.left_at is null;
     if not (select allow_replies from conversations where conversations.id=_conv) and myrole not in ('owner','moderator') then raise exception 'الردود مغلقة في هذه المجموعة'; end if;
     select * into r from messages m where m.id=_reply_to;
-    if r.id is null or r.conversation_id<>_conv or r.deleted_at is not null or not can_read_conv_at(_conv, r.created_at) then raise exception 'لا يمكن الرد على هذه الرسالة'; end if;
+    if r.id is null or r.conversation_id<>_conv or r.deleted_at is not null or not can_read_conv_at(_conv, r.created_at) then raise exception 'لا ي��كن الرد على هذه الرسالة'; end if;
     reply_sender := r.sender_id;
   end if;
   -- lock attachments so the cleanup job (skip locked) can never remove a file being linked
@@ -279,7 +279,7 @@ declare c record; pol record; blk text; fid uuid := gen_random_uuid(); path text
   select * into pol from _file_policy(sch);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
   if _size <= 0 or _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
-  if (select count(*) from files f where f.uploaded_by=auth.uid() and f.source_type='message_pending' and f.created_at > now()-interval '1 hour') >= 30 then raise exception 'تجاوزت حد المرفقات المؤقتة، حا��ل لاحقًا'; end if;
+  if (select count(*) from files f where f.uploaded_by=auth.uid() and f.source_type='message_pending' and f.created_at > now()-interval '1 hour') >= 30 then raise exception 'تجاوزت حد المرفقات المؤقتة، حاول لاحقًا'; end if;
   path := sch || '/m/' || _conv || '/' || fid;
   insert into files(id, school_id, storage_path, name, mime_type, size_bytes, source_type, source_id) values (fid, sch, path, left(_name,200), _mime, _size, 'message_pending', _conv);
   return query select fid, path;

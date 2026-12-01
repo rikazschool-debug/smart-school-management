@@ -87,7 +87,7 @@ async function main() {
   const direct = await co.c.from("gt_nominations" as any).select("id"); check("no direct table access", !!direct.error || !(direct.data as any[]).length);
   const notes = await admin.from("notifications").select("user_id").like("dedupe_key", `gt_nom_%${id}%`); check("notifications sent to coord and teacher", (notes.data ?? []).some((r: any) => r.user_id === co.id) && (notes.data ?? []).some((r: any) => r.user_id === t1.id), notes);
   // ---- stage 2: plans, follow-ups, measures, student file
-  const goal = { text: "يصمم نموذجًا أوليًا يعمل", criteria: "نموذج يعمل أمام لجنة", owner: "أ. من��", due: today };
+  const goal = { text: "يصمم نموذجًا أوليًا يعمل", criteria: "نموذج يعمل أمام لجنة", owner: "أ. منى", due: today };
   const plan = { kind: "group", title: "خطة الإبداع الجماعية", domain: "creative", need: "تعميق مهارات التصميم الهندسي", owner_name: "أ. منى", start_date: today, end_date: today, strengths: "خيال واسع", resources: "معمل", outputs: "نموذج", students: [st[0].id, st[1].id], goals: [goal, { ...goal, text: "يعرض فكرته أمام زملائه" }], activities: [{ type: "applied", title: "مشروع ري ذكي" }, { type: "workshop", title: "ورشة تصميم" }] };
   const tp = await t1.c.rpc("gt_plan_save", { _school: S, _id: null, _rev: null, _p: plan }); check("teacher cannot create plan", !!tp.error);
   const ind2 = await co.c.rpc("gt_plan_save", { _school: S, _id: null, _rev: null, _p: { ...plan, kind: "individual" } }); check("individual plan with 2 students refused", !!ind2.error);

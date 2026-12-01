@@ -39,14 +39,14 @@ begin
   if st is null then raise exception 'الطالب غير موجود'; end if;
   if not can_manage_students(st.school_id) then raise exception 'لا تملك صلاحية إدارة الطلاب'; end if;
   if ph is null and nid is null then raise exception 'أدخل رقم هوية ولي الأمر أو جواله'; end if;
-  if coalesce(trim(_name),'')='' then raise exception 'أدخل اسم ولي الأمر'; end if;
+  if coalesce(trim(_name),'')='' then raise exception 'أ��خل اسم ولي الأمر'; end if;
   if nid is not null then select * into a from guardians x where x.school_id=st.school_id and _nid(x.national_id)=nid order by x.created_at limit 1; end if;
   if ph is not null then select * into b from guardians x where x.school_id=st.school_id and (regexp_replace(coalesce(x.phone,''),'\D','','g')=ph or norm_phone(x.phone)=ph) order by x.created_at limit 1; end if;
   -- never merge on a partial match: ID and mobile must point to the same person (or one side unknown)
   if a.id is not null and b.id is not null and a.id <> b.id then raise exception 'تعارض: رقم الهوية والجوال مسجلان لوليي أمر مختلفين — راجع السجلين يدويًا'; end if;
   g := coalesce(a, b);
   if a.id is null and b.id is not null and nid is not null and _nid(b.national_id) is not null and _nid(b.national_id) <> nid then raise exception 'تعارض: الجوال مسجل لولي أمر برقم هوية مختلف — راجع يدويًا'; end if;
-  if a.id is not null and ph is not null and a.phone is not null and coalesce(norm_phone(a.phone), regexp_replace(a.phone,'\D','','g')) <> ph then raise exception 'تعارض: رق�� الهوية مسجل بجوال مختلف — حدّث جوال ولي الأمر من صفحته أولًا'; end if;
+  if a.id is not null and ph is not null and a.phone is not null and coalesce(norm_phone(a.phone), regexp_replace(a.phone,'\D','','g')) <> ph then raise exception 'تعارض: رقم الهوية مسجل بجوال مختلف — حدّث جوال ولي الأمر من صفحته أولًا'; end if;
   if g.id is null then
     insert into guardians(school_id, full_name, phone, national_id) values (st.school_id, trim(_name), ph, nid) returning * into g;
     made := true;

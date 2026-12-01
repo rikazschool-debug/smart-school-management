@@ -430,7 +430,7 @@ create or replace function public.sv_form_act(_id uuid, _rev int, _action text, 
 declare f sv_forms;
 begin
   select * into f from sv_forms where id=_id for update; if not found or f.org_id is null then raise exception 'النموذج غير موجود'; end if;
-  if f.rev<>_rev then raise exception 'تغيّر النموذج من مستخدم آخر؛ أعد تحميله'; end if;
+  if f.rev<>_rev then raise exception 'تغيّر النموذج من مس��خدم آخر؛ أعد تحميله'; end if;
   if _action='review' then
     if f.status<>'draft' then raise exception 'تُرسل المسودة فقط للمراجعة'; end if;
     if not (case when f.school_id is null then private._sv_forms_admin(f.org_id) else private._sv_principal(f.school_id) or private._sv_forms_admin(f.org_id) end) then raise exception 'غير مصرح'; end if;
