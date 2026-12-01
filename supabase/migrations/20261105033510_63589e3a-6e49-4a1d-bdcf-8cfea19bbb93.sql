@@ -347,7 +347,7 @@ begin
   perform _hr_log(c.org_id,'contract',c.id,'ack:'||_decision||case when _paper then ':paper' else '' end,null,jsonb_build_object('version',v.version),_reason);
   if v.issued_by is not null and v.issued_by <> auth.uid() then
     perform _notify(v.issued_by, c.school_id, 'hr', case when _decision='accept' then 'قُبل عقد' else 'رُفض عقد' end,
-      e.full_name||' — العقد '||c.contract_no||' (��لإصدار '||v.version||')', '/app/hr/contracts', 'hr-c-ack:'||v.id);
+      e.full_name||' — العقد '||c.contract_no||' (الإصدار '||v.version||')', '/app/hr/contracts', 'hr-c-ack:'||v.id);
   end if;
 end $$;
 

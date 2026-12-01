@@ -632,7 +632,7 @@ end $$;
 create or replace function public._hw_check_score(h record, _score numeric, _criteria jsonb) returns numeric language plpgsql security definer set search_path=public as $$
 declare total numeric := 0; e record; i int := 0; begin
   if h.max_score is null then
-    if _score is not null then raise exception 'هذا الواجب غير مقيّم بدرجة'; end if;
+    if _score is not null then raise exception 'هذا الواجب غير مقي��م بدرجة'; end if;
     return null;
   end if;
   if jsonb_array_length(h.criteria) > 0 then

@@ -158,7 +158,7 @@
 | إنشاء طلب صيانة (`mt.request.created`) | maint_school | `mt_requests` | trigger | فوري | normal | request_id | mt_events يُشعر المسؤول | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تغيير حالة طلب صيانة (`mt.request.status`) | maint_school | `mt_events` | trigger | فوري | normal | request_id+status | قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | طلب صيانة باص (`mt.bus.request`) | maint_bus | `mt_requests` | trigger | فوري | normal | request_id | قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
-| نشر تعميم (`comm.circular.published`) | circulars | `circulars` | trigger | فوري | normal | circular_id+version | إشعار المستلمين قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
+| نشر تعميم (`comm.circular.published`) | circulars | `circulars` | trigger | فوري | normal | circular_id+version | إشعار المستلمين قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم ��غطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | إنشاء تذكرة دعم (`sup.ticket.created`) | support | `support_tickets` | trigger | فوري | normal | ticket_id | support_* يُشعر المعالج | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | طلب زيارة ولي أمر (`gv.visit.requested`) | guardian_visits | `gv_visits` | trigger | فوري | sensitive | visit_id | قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | زي��رة صفية مجدولة (`ev.visit.scheduled`) | ev_visits | `cv_visits` | trigger | فوري | sensitive | visit_id | قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
@@ -177,7 +177,7 @@
 | فشل إرسال Webhook (`api.webhook.failed`) | _owner_integrations | `api_deliveries` | scan | حسب جدولة القاعدة | sensitive | org+day | — | مرتبط ومختبَر — الإرسال يبقى يدويًا |
 | تسكين الطالب (`people.student.placed`) | people_family | `enrollments (student_place)` | trigger | فوري | sensitive | enrollment_id | — | مرتبط ومختبَر |
 | موعد نشاط توعوي صحي (`health.awareness.upcoming`) | health | `health_calendar` | scan | حسب جدولة القاعدة | normal | calendar+school | — | مرتبط ومختبَر — تشغيلي فقط؛ لا بيانات صحية للطلاب |
-| انتقال الطالب (`people.student.transferred`) | people_family | `enrollments (student_place)` | trigger | فوري | sensitive | enrollment_id | ��� | مرتبط ومختبَر |
+| انتقال الطالب (`people.student.transferred`) | people_family | `enrollments (student_place)` | trigger | فوري | sensitive | enrollment_id | — | مرتبط ومختبَر |
 | انخفاض مستوى التحصيل (`edu.achievement.low`) | bt_homework | `homework_grades (المرئية فقط)` | scan | أسبوعي | sensitive | student+week | — | مرتبط ومختبَر |
 | تكرار الغياب أو التأخر (`att.student.repeated`) | attendance | `attendance_days` | scan | حسب جدولة القاعدة | sensitive | student+ISO week | — | مرتبط ومختبَر — للإدارة والمرشد فقط؛ لا إشعار للأسرة |
 | غياب أو تأخر موظف (`hr.attendance.absent`) | hr_attendance | `hr_att_days` | scan | حسب جدولة القاعدة (اليوم السابق) | restricted | employee+date | — | مرتبط ومختبَر |

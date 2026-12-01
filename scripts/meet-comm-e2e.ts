@@ -41,7 +41,7 @@ try {
     if (send) await pr.c.rpc("adm_meeting_send", { _id: m.id, _rev: m.rev });
     return m.id as string;
   };
-  const P = await mk("اجتماع حضوري للتواصل", "in_person"), V = await mk("اجتماع افتراضي للتواصل", "virtual"), D = await mk("م��ودة لم ترسل", "in_person", false);
+  const P = await mk("اجتماع حضوري للتواصل", "in_person"), V = await mk("اجتماع افتراضي للتواصل", "virtual"), D = await mk("مسودة لم ترسل", "in_person", false);
 
   // ---- list ----
   const l1 = ((await t1.c.rpc("adm_my_meetings")).data ?? []) as any[];

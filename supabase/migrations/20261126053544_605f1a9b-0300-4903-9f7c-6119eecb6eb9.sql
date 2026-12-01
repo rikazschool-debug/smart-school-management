@@ -504,7 +504,7 @@ insert into public.au_variables(event_code,key,label,type,options,source) values
  ('edu.remedial.late','days_late','أيام التأخر','number',null,'school_today() - end_date'),('edu.remedial.late','status','الحالة','status',array['planned','in_progress'],'edu_programs.status'),
  ('edu.remedial.late','kind','نوع الخطة','text',null,'edu_programs.kind'),('edu.remedial.late','school','المدرسة','uuid',null,'edu_programs.school_id'),
  ('adm.doc.expiring','days_left','الأيام المتبقية','number',null,'expires_on - school_today()'),('adm.doc.expiring','kind','نوع الوثيقة','text',null,'org_docs.kind'),
- ('evt.registration.closed','registered','عدد الم��جل��ن','number',null,'evt_applications'),('evt.registration.closed','capacity','السعة','number',null,'evt_items.capacity'),
+ ('evt.registration.closed','registered','عدد المسجلين','number',null,'evt_applications'),('evt.registration.closed','capacity','السعة','number',null,'evt_items.capacity'),
  ('evt.capacity.full','registered','عدد المسجلين','number',null,'evt_applications'),('evt.capacity.full','capacity','السعة','number',null,'evt_items.capacity'),
  ('evt.capacity.full','fill_rate','نسبة الإشغال','percent',null,'registered / capacity'),
  ('fin.transport.subscribed','transport_type','نوع النقل','text',null,'sf_transport.transport_type'),('fin.transport.subscribed','term','الفصل','number',null,'sf_transport.term'),

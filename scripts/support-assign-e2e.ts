@@ -58,7 +58,7 @@ try {
   check("synced call lists the pending ticket for linking", JSON.stringify(pend.data ?? []).includes(tid) || (pend.data ?? []).length > 0, pend.error ?? pend.data);
   const lk = await owner.c.rpc("mq_call_link_ticket", { _id: call.data!.id, _ticket: tid });
   check("linking from the call log clears the pending state", !lk.error && (await owner.c.rpc("mq_ticket_call_state", { _ticket: tid })).data === "linked", lk.error);
-  const lv2 = await owner.c.rpc("mq_live_ticket", { _org: org, _school: A, _title: "مكالمة معروفة", _body: "المكالمة ظاهرة أثناء الاتصال", _priority: "normal", _category: null, _assignee: null, _call: call.data!.id, _phone: null, _client_key: randomUUID() });
+  const lv2 = await owner.c.rpc("mq_live_ticket", { _org: org, _school: A, _title: "مكالمة معرو��ة", _body: "المكالمة ظاهرة أثناء الاتصال", _priority: "normal", _category: null, _assignee: null, _call: call.data!.id, _phone: null, _client_key: randomUUID() });
   check("when the call id is known the ticket links on save", !lv2.error && (lv2.data as any)?.pending === false, lv2.error ?? lv2.data);
 } catch (e) { bad++; console.error("ERROR", e); }
 finally {

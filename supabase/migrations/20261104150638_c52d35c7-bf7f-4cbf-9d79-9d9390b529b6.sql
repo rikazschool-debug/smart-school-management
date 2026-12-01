@@ -96,7 +96,7 @@ begin
     insert into ev_forms(org_id,kind,role_key,version,title,items,status,published_at) values(_org,'monthly','supervisor',1,'التقييم الشهري — المشرف التربوي', jsonb_build_array(
       jsonb_build_object('code','s1','text','متابعة أداء المعلمين','desc','الالتزام بالزيارات ودقة رصد الأداء','na',true),
       jsonb_build_object('code','s2','text','التطوير والتدريب المهني','desc','معالجة الاحتياجات المهنية','na',true),
-      jsonb_build_object('code','s3','text','تحليل النتائج','desc','وضع خ��ط علاجية واضحة','na',true),
+      jsonb_build_object('code','s3','text','تحليل النتائج','desc','وضع خطط علاجية واضحة','na',true),
       jsonb_build_object('code','s4','text','تفعيل الخطط والوسائل','desc','متابعة تفعيل الخطط والوسائل والتقنيات التعليمية','na',true),
       jsonb_build_object('code','s5','text','الموضوعية والتغذية الراجعة','desc','الموضوعية والتغذية الراجعة البناءة','na',true)),'published',now());
   end if;

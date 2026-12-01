@@ -437,7 +437,7 @@ $post_school = $_POST['school'] ?? '';
 </section>
 <!-- /قسم الشروط -->
 
-<!-- ══════════════════════════════════════════════════════
+<!-- ═���═���══════════════════════════════════════════════════
      SUCCESS MODAL
 ══════════════════════════════════════════════════════ -->
 <div id="reg-success-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" dir="rtl"

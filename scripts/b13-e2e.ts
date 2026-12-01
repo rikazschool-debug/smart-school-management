@@ -102,7 +102,7 @@ try {
   // ── named owner as direct manager; no self-manager ──
   const owners = (await owner.c.rpc("hr_org_owners", { _org: org })).data as any[];
   check("owner accounts listed for the manager choice", owners?.some((o) => o.user_id === owner.id), owners);
-  const setM = await owner.c.rpc("hr_employee_profile_save", { _org: org, _emp: Z, _p: { manager_owner: owner.id }, _mode: "set", _reason: "ا��مس��ول المباشر" });
+  const setM = await owner.c.rpc("hr_employee_profile_save", { _org: org, _emp: Z, _p: { manager_owner: owner.id }, _mode: "set", _reason: "المسؤول المباشر" });
   check("owner account set as Ziad's direct manager", !setM.error, setM.error);
   await owner.c.rpc("hr_self_access_set", { _emp: Z, _active: true });
   const zmgr = (await admin.from("hr_assignments").select("manager_id, manager_kind").eq("employee_id", Z).single()).data!;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { gtSearch, nomActions, nomIssues } from "@/components/gifted/model";
 describe("gifted nominations", () => {
-  it("cannot send without a domain", () => expect(nomIssues([], [{ domain: "", note: "ملاحظة كافية الطول", date: "2026-11-01" }], "2026-11-16")).toContain("اختر مجالًا واحدًا على الأقل"));
+  it("cannot send without a domain", () => expect(nomIssues([], [{ domain: "", note: "ملاحظة كافية الطول", date: "2026-11-01" }], "2026-11-16")).toContain("اخ��ر مجالًا واحدًا على الأقل"));
   it("rejects short indicator text", () => expect(nomIssues(["creative"], [{ domain: "creative", note: "قصير", date: "2026-11-01" }], "2026-11-16").length).toBe(1));
   it("rejects future evidence dates", () => expect(nomIssues(["creative"], [{ domain: "creative", note: "ملاحظة كافية الطول", date: "2026-12-01" }], "2026-11-16")).toEqual(["المؤشر 1: التاريخ بعد اليوم"]));
   it("decided nominations have no actions", () => { expect(nomActions("approved")).toEqual([]); expect(nomActions("rejected")).toEqual([]); expect(nomActions("draft")).toEqual([]); });
@@ -21,7 +21,7 @@ describe("gifted plans", () => {
 import { canRegister, calendarItems } from "@/components/gifted/model";
 describe("gifted programs", () => {
   const prog = { status: "open", seats: 2, counts: { total: 3, approved: 3, registered: 1, attending: 0, completed: 0, consent_pending: 0 } };
-  it("needs approved nomination", () => expect(canRegister({ nom: "nominated", consent: "not_needed", reg: "none" }, prog)).toBe("يُسجَّل الطالب بعد إقرار ترشيحه ��لبرنامج"));
+  it("needs approved nomination", () => expect(canRegister({ nom: "nominated", consent: "not_needed", reg: "none" }, prog)).toBe("يُسجَّل الطالب بعد إقرار ترشيحه للبرنامج"));
   it("acknowledgement is not consent", () => expect(canRegister({ nom: "approved", consent: "pending", reg: "none" }, prog)).toBe("بانتظار موافقة ولي الأمر"));
   it("full seats refused", () => expect(canRegister({ nom: "approved", consent: "granted", reg: "none" }, { ...prog, counts: { ...prog.counts, registered: 2 } })).toBe("اكتملت المقاعد"));
   it("calendar skips cancelled programs and closed plans", () => expect(calendarItems([{ id: "a", title: "x", starts_on: "2026-11-01", ends_on: null, apply_by: null, status: "cancelled" }], [{ id: "p", title: "y", end_date: "2026-12-01", status: "closed", goals: [] }])).toEqual([]));

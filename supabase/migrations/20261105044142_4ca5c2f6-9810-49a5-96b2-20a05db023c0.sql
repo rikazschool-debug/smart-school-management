@@ -112,7 +112,7 @@ create or replace function public.hr_contract_list(_org uuid, _f jsonb default '
 language plpgsql stable security definer set search_path = public as $function$
 declare q text := nullif(btrim(coalesce(_f->>'q','')),''); exp int := nullif(_f->>'expiring','')::int; today date := _hr_today();
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجي�� الدخول'; end if;
   if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
   return coalesce((select jsonb_agg(x order by x->>'end_date' nulls last, x->>'contract_no') from (
     select jsonb_build_object('id',c.id,'contract_no',c.contract_no,'status',c.status,'employee_id',e.id,'employee',e.full_name,'employee_no',e.employee_no,

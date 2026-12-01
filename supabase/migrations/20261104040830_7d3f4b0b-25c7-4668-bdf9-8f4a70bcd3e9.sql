@@ -376,7 +376,7 @@ begin
     if n.assignee_id is not null then perform _mt_note(n, n.assignee_id, 'رد جديد على الطلب', 'reply:'||n.rev); end if;
 
   elsif _action = 'note' then
-    if not _mt_team(r, me) then raise exception 'الملاحظات الداخلية لفريق الصيا��ة' using errcode='42501'; end if;
+    if not _mt_team(r, me) then raise exception 'الملاحظات الداخلية لفريق الصيانة' using errcode='42501'; end if;
     if body is null then raise exception 'اكتب الملاحظة'; end if;
     update mt_requests set rev=rev+1, updated_at=now() where id=_id returning * into n;
     perform _mt_ev(_id,'note','internal',body,null,null);

@@ -52,7 +52,7 @@ if (m.error) throw m.error;
 const ins = async (tb: string, v: any) => { const r = await acadClient(tb, admin, U.owner!.c).from(tb).insert(await acadRow(U.owner!.c, tb, { school_id: S, ...v })).select().single(); if (r.error) throw new Error(tb + ": " + r.error.message); return r.data as any; };
 await ins("school_day_settings", { study_days: [0, 1, 2, 3, 4, 5, 6] });
 const year = await ins("academic_years", { name: "1448", start_date: addDays(today, -60), end_date: addDays(today, 200), is_current: true });
-const stage = await ins("stages", { name: "متوسط" }); const grade = await ins("grades", { name: "الأو��", stage_id: stage.id });
+const stage = await ins("stages", { name: "متوسط" }); const grade = await ins("grades", { name: "الأول", stage_id: stage.id });
 const sec = await ins("sections", { name: "أ", grade_id: grade.id, year_id: year.id, capacity: 30 });
 await ins("teachers", { full_name: NAMES.h1, national_id: nid(1), phone: ph(1), user_id: U.h1!.id });
 await ins("teachers", { full_name: NAMES.t2, national_id: nid(2), phone: ph(2), user_id: U.t2!.id });

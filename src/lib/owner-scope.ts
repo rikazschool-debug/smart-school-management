@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-/** Whether the group owner is currently inside one school (opened from «إدارة المدارس») or on the group account. */
+/** Whether the group owner is currently inside one school (opened from «��دارة المدارس») or on the group account. */
 let inSchool = false;
 const subs = new Set<() => void>();
 export function setOwnerInSchool(v: boolean) {

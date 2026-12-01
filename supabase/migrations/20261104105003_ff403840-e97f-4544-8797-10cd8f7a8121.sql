@@ -40,7 +40,7 @@ begin
   end if;
 
   if r.kind='bus' and _action='submit_completion' and r.bus_received_at is null then
-    raise exception 'سجّل استلام الباص قب�� تسليمه للمدرسة';
+    raise exception 'سجّل استلام الباص قبل تسليمه للمدرسة';
   end if;
 
   if _action not in ('reopen','reopen_decide') then

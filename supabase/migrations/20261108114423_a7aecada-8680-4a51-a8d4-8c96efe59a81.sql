@@ -256,7 +256,7 @@ begin
     update pp_notes set removed_at=now(), removed_by=auth.uid() where id=_note;
     insert into pp_note_log(note_id,action,actor,old_body,reason) values(_note,'remove',auth.uid(),n.body,nullif(btrim(coalesce(_reason,'')),''));
   else
-    if b = '' or length(b) > 2000 then raise exception 'نص الملاحظة مطلوب (حتى 2000 حرف)'; end if;
+    if b = '' or length(b) > 2000 then raise exception 'نص الملاحظة مطل��ب (��تى 2000 حرف)'; end if;
     if b = n.body then return; end if;
     update pp_notes set body=b, updated_at=now(), edited_by=auth.uid() where id=_note;
     insert into pp_note_log(note_id,action,actor,old_body) values(_note,'edit',auth.uid(),n.body);
