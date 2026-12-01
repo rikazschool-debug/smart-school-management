@@ -80,7 +80,7 @@ try {
   const h = (new Date(t.response_due).getTime() - new Date(t.created_at).getTime()) / 3600e3;
   check("9 branch with all-day hours: urgent response due ≈2 clock hours (unless today is a test holiday)", Math.abs(h - 2) < 0.05, [t.created_at, t.response_due]);
   const list = await owner.c.rpc("support_hours_list", { _org: org });
-  check("10 settings list shows branch/department rows and holidays", list.data?.hours?.length === 2 && list.data?.holidays?.length === 3 && list.data.hours.some((r: any) => r.department === "تقنية المعلومات"), list.data);
+  check("10 settings list shows branch/department rows and holidays", list.data?.hours?.length === 2 && list.data?.holidays?.length === 3 && list.data.hours.some((r: any) => r.department === "تق��ية المعلومات"), list.data);
 
   // 11-14 pause reason
   await act(pr, T, "claim", null);

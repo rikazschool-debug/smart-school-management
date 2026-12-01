@@ -132,7 +132,7 @@ begin
     'job_title', coalesce(a.job_title, v.data->>'job_title', e.job_title), 'department', a.department,
     'hire_date', e.hire_date::text, 'school_name', (select name from schools where id=coalesce(a.school_id, c.school_id)),
     'org_name', (select name from organizations where id=e.org_id),
-    'contract_kind', case v.data->>'kind' when 'fixed' then 'محدد المدة' when 'open' then 'غير محدد ال��دة' when 'part_time' then 'دوام جزئي' when 'temporary' then 'مؤقت' end,
+    'contract_kind', case v.data->>'kind' when 'fixed' then 'محدد المدة' when 'open' then 'غير محدد المدة' when 'part_time' then 'دوام جزئي' when 'temporary' then 'مؤقت' end,
     'contract_start', c.start_date::text, 'contract_end', c.end_date::text,
     'basic_salary', case when b is not null and b->>'amount' is not null then (b->>'amount') || ' ' || coalesce(b->>'currency','SAR') end,
     'addressee', nullif(btrim(coalesce(_addressee,'')),''), 'purpose', nullif(btrim(coalesce(_purpose,'')),''),
@@ -417,7 +417,7 @@ language plpgsql stable security definer set search_path=public as $$
 declare q text := nullif(btrim(coalesce(_f->>'q','')),'');
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
-  if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
+  if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذ�� المؤسسة'; end if;
   return coalesce((select jsonb_agg(x order by x->>'requested_at' desc) from (
     select _hr_l_row(l,false) x from hr_letters l join hr_employees e on e.id=l.employee_id
      where l.org_id=_org and _hr_l_ok(l.employee_id,'view') and e.user_id is distinct from auth.uid()

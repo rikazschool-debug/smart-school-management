@@ -16,7 +16,7 @@ CREATE INDEX IF NOT EXISTS edu_sessions_status_date_idx ON public.edu_sessions(s
 
 CREATE OR REPLACE FUNCTION private._edu_session_lock() RETURNS trigger LANGUAGE plpgsql SET search_path=public AS $$
 BEGIN
-  IF OLD.status <> 'planned' THEN RAISE EXCEPTION 'الجلسة المسجلة لا تُعدّل؛ أضف متابعة ج��يدة'; END IF;
+  IF OLD.status <> 'planned' THEN RAISE EXCEPTION 'الجلسة المسجلة لا تُعدّل؛ أضف متابعة جديدة'; END IF;
   RETURN NEW;
 END $$;
 DROP TRIGGER IF EXISTS edu_sessions_lock ON public.edu_sessions;

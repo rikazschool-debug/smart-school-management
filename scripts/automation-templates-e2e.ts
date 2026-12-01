@@ -85,7 +85,7 @@ try {
   check("staff without automation permission cannot use templates", !!pu.error);
   const ob = await ownerB.c.rpc("au_tpl_use", { _org: org, _id: claim.id, _name: null, _schools: [S], _vals: {} });
   check("another organization's owner cannot create drafts here", !!ob.error);
-  const grant = async (u: any, k: string) => { const [s, a] = k.split("."); const r = await owner.c.rpc("perm_override_set", { _org: org, _user: u.id, _section: s, _action: a, _effect: "grant", _scope: "org", _reason: "��ختبار" }); if (r.error) throw new Error(k + r.error.message); };
+  const grant = async (u: any, k: string) => { const [s, a] = k.split("."); const r = await owner.c.rpc("perm_override_set", { _org: org, _user: u.id, _section: s, _action: a, _effect: "grant", _scope: "org", _reason: "اختبار" }); if (r.error) throw new Error(k + r.error.message); };
   for (const k of ["au_view.center", "au_view.rules", "student_finance.view"]) await grant(fin, k);
   const fNo = await fin.c.rpc("au_tpl_list", { _org: org });
   check("permission without a live delegation: refused", !!fNo.error);

@@ -13,7 +13,7 @@ create or replace function public._api_ids(_j jsonb) returns uuid[] language plp
 declare r uuid[];
 begin
   if _j is null or jsonb_typeof(_j) = 'null' then return null; end if;
-  if jsonb_typeof(_j) <> 'array' then raise exception 'قائمة معرّفات غير صالحة'; end if;
+  if jsonb_typeof(_j) <> 'array' then raise exception 'قائمة معر��فات غير صالحة'; end if;
   r := array(select distinct x::uuid from jsonb_array_elements_text(_j) x);
   if cardinality(r) = 0 then return null; end if;
   return r;
@@ -258,7 +258,7 @@ create or replace function public.api_webhook_rotate_secret(_id uuid) returns js
 declare w api_webhooks; secret text;
 begin
   select * into w from api_webhooks where id = _id for update;
-  if w.id is null then raise exception 'الإشعار غير مو��ود'; end if;
+  if w.id is null then raise exception 'الإشعار غير موجود'; end if;
   perform _api_owner(w.org_id);
   secret := 'whsec_' || encode(extensions.gen_random_bytes(24), 'hex');
   update api_webhooks set secret = secret, updated_at = now() where id = _id returning * into w;

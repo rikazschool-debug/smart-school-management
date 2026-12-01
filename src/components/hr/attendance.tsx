@@ -18,10 +18,10 @@ export type AttCorr = { id: string; date: string; kind: "punch" | "excuse"; at: 
 export type EmpDays = { employee: { employee: string; employee_no: string; school: string | null }; days: AttDay[]; punches: { at: string; source: string; reason: string | null }[]; shifts: { shift: string; start_time: string; end_time: string; start_date: string; end_date: string | null }[]; corrections: AttCorr[] };
 
 export const AT_STATUS: Record<string, string> = {
-  present: "حاضر", late: "متأخر", absent: "غائب", incomplete: "بصمة ناقصة", leave: "إجازة معت��دة", off: "يوم راحة", holiday: "عطلة", excused: "معذور", no_shift: "بلا وردية", pending: "اليوم جارٍ",
+  present: "حاضر", late: "متأخر", absent: "غائب", incomplete: "بصمة ناقصة", leave: "إجازة معتمدة", off: "يوم راحة", holiday: "عطلة", excused: "معذور", no_shift: "بلا وردية", pending: "اليوم جارٍ",
 };
 export const SOURCE: Record<string, string> = { manual: "يدوي", import: "استيراد", device: "جهاز", mobile: "جوال", correction: "تصحيح معتمد" };
-export const CORR_STATUS: Record<string, string> = { pending: "قيد المراجعة", applied: "معتمد", rejected: "مرفوض", withdrawn: "مسحوب" };
+export const CORR_STATUS: Record<string, string> = { pending: "قيد المراج��ة", applied: "معتمد", rejected: "مرفوض", withdrawn: "مسحوب" };
 export const tm = (s: string | null | undefined) => (s ? new Intl.DateTimeFormat(localeOf(getLang()), { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Riyadh" }).format(new Date(s)) : "—");
 export const dtm = (s: string) => fmtDate(s, { dateStyle: "short", timeStyle: "short" });
 export const riyadhToday = () => new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);

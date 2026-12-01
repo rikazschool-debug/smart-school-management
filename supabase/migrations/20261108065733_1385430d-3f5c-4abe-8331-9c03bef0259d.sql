@@ -201,7 +201,7 @@ begin
   if coalesce(current_setting('rikaz.sync', true), '0') = '1' then return new; end if;
   if not exists(select 1 from conversations c where c.id=new.conversation_id and c.group_type in ('section','course','class')) then return new; end if;
   if tg_op='INSERT' or new.role is distinct from old.role or new.left_at is distinct from old.left_at or new.visible_from is distinct from old.visible_from or new.reasons is distinct from old.reasons then
-    raise exception 'عضوية مجموعة الفصل تُدار من التسكين والتكليف وقرارات مدير المدرسة فقط';
+    raise exception 'عضوية مجموعة الفصل تُ��ار من التسكين والتكليف وقرارات مدير المدرسة فقط';
   end if;
   return new;
 end $$;

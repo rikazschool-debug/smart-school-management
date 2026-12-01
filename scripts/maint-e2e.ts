@@ -131,7 +131,7 @@ try {
   const busRow = async () => ((await tro.c.rpc("mt_buses_list", { _org: org })).data as any[]).find((x) => x.id === bus.data);
   check("17 bus request by movement officer (not principal); odometer can't go back; bus stopped", !!odoBad.error && !!pb.error && !b1.error && (await busRow()).op_status === "stopped" && (await busRow()).odometer === 50500, [b1.error]);
   check("18 principal reads branch bus request (read only)", !!(await get(prin.c, BR)) && !(await get(prin.c, BR)).can.cancel);
-  await act(bex.c, BR, "accept"); await act(bex.c, BR, "progress", { progress: 60, body: "طلب قطع", waiting: true });
+  await act(bex.c, BR, "accept"); await act(bex.c, BR, "progress", { progress: 60, body: "��لب قطع", waiting: true });
   check("19 waiting for parts status", (await get(tro.c, BR)).status === "waiting_parts");
   const early = await act(bex.c, BR, "submit_completion", { body: "تبديل الفحمات واختبار الفرامل" });
   const folAssign = await act(fol.c, BR, "assign", { user: bex.id });

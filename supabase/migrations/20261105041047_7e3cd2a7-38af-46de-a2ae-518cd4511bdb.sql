@@ -316,7 +316,7 @@ begin
   select * into d from hr_documents where id=v.document_id for update;
   select * into e from hr_employees where id=d.employee_id;
   if not _hr_d_see(d.id,'review') then raise exception 'غير موجود أو غير مصرح'; end if;
-  if e.user_id = auth.uid() then raise exception 'لا يراجع الم��ظف مستنده'; end if;
+  if e.user_id = auth.uid() then raise exception 'لا يراجع الموظف مستنده'; end if;
   if v.uploaded_by = auth.uid() then raise exception 'لا يراجع رافع النسخة نسخته؛ يلزم مراجع آخر'; end if;
   if v.status <> 'under_review' then raise exception 'تم البت في هذه النسخة سابقًا أو تغيّرت؛ حدّث الصفحة'; end if;
   if _decision='reject' and nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر سبب الرفض'; end if;

@@ -39,7 +39,7 @@ async def main():
         side = h.get_by_role("navigation", name="القائمة الرئيسية")
         check("6 HR officer has the HR menu entry", await side.get_by_role("link", name="الموارد البشرية").count() == 1)
         await h.goto(B + "/app/hr"); await h.wait_for_timeout(3000)
-        await h.get_by_role("button").filter(has_text="معلم التجر��ة").first.click(); await h.wait_for_timeout(2500)
+        await h.get_by_role("button").filter(has_text="معلم التجربة").first.click(); await h.wait_for_timeout(2500)
         check("7 HR officer sees full ID, export and add buttons", await h.get_by_text("0012345678").count() == 1 and await h.get_by_role("button", name="Excel").count() == 1 and await h.get_by_role("button", name="إضافة موظف").count() == 1)
         async with h.expect_download() as dl:
             await h.get_by_role("button", name="Excel").click()
