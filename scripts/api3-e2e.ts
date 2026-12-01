@@ -119,7 +119,7 @@ try {
   check("6 explicitly granted sensitive field (submitter) is returned", r2.status === 200 && r2.body.data[0]?.submitted_by === pr.id, r2.body);
   const d1 = await g(kA, "duty_rosters"), d2 = await g(kA, "duty_assignments"), d3 = await g(kA, "duty_posts");
   check("7 duty: published rosters + their assignments only; no execution notes; school A key sees only A posts",
-    d1.body.data?.length === 1 && d1.body.data[0].id === rp && d2.body.data?.length === 1 && d2.body.data[0].id === ap && !JSON.stringify(d2.body).includes("سري") && !("user_id" in d2.body.data[0])
+    d1.body.data?.length === 1 && d1.body.data[0].id === rp && d2.body.data?.length === 1 && d2.body.data[0].id === ap && !JSON.stringify(d2.body).includes("سر��") && !("user_id" in d2.body.data[0])
     && d3.body.data.map((x: any) => x.id).join() === pA, [d1.body, d2.body, d3.body]);
   const d4 = await g(kAB, "duty_posts");
   check("8 multi-school key sees A+B posts", d4.body.data?.length === 2 && [pA, pB].every((i) => d4.body.data.some((x: any) => x.id === i)), d4.body);

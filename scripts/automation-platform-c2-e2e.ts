@@ -121,7 +121,7 @@ try {
   check("owner clears bus responsible (logged)", !b2.error && ((await admin.from("mt_bus_events").select("id").eq("bus_id", bus.id).eq("action", "responsible")).data ?? []).length === 2);
 
   // ---------- 6. responsibility changed between approval and execution ----------
-  { const T = "تغ��ير المسؤول قبل التنفيذ";
+  { const T = "تغيير المسؤول قبل التنفيذ";
     await owner.c.rpc("school_resp_set", { _school: A, _kind: "accountant", _user: acc.id });
     await ins("adm_tasks", { school_id: A, title: "تكليف متأخر C2", assignee: te.id, assigner: pr.id, due_date: day(-3), status: "new" });
     const s = await owner.c.rpc("au_rule_save", { _org: org, _id: null, _name: T, _event: "adm.task.overdue", _schools: null, _def: { schedule: { type: "condition", quiet: false }, steps: [{ type: "notify", title: T, groups: [{ by: "record", code: "school_accountant" }] }] } });

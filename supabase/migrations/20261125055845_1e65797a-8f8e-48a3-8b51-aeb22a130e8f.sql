@@ -108,7 +108,7 @@ begin
   if (select count(*) from signup_requests where phone = v_phone and created_at > now() - interval '1 day') >= 5 then raise exception 'تم استلام طلبات كثيرة من هذا الرقم، حاول لاحقًا'; end if;
   if v_email is not null and (select count(*) from signup_requests where email = v_email and created_at > now() - interval '1 day') >= 5 then raise exception 'تم استلام طلبات كثيرة من هذا البريد، حاول لاحقًا'; end if;
   if exists (select 1 from signup_requests where phone = v_phone and lower(btrim(org_name)) = lower(v_org) and created_at > now() - interval '1 day') then
-    raise exception 'طلبك لهذه المؤسسة وصل سابقً�� وهو قيد المراجعة'; end if;
+    raise exception 'طلبك لهذه المؤسسة وصل سابقًا وهو قيد المراجعة'; end if;
   update signup_form_tokens set used_at = now() where id = v_t.id;
   insert into signup_requests(org_name, contact_name, job_title, phone, email, city, schools_count, students_count, stages, notes)
   values (v_org, v_name, left(nullif(btrim(coalesce(_p->>'job_title','')),''),100), v_phone, v_email,

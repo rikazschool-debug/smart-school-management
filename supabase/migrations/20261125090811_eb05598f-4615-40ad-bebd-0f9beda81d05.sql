@@ -336,7 +336,7 @@ begin
   if _q ? 'q' then
     qtext := btrim(_q->>'q');
     if r->>'search' is null then return _api_err(400, 'bad_parameter', 'البحث غير مدعوم لهذا المورد'); end if;
-    if not (r->>'search') = any(f) then return _api_err(403, 'forbidden_fields', 'لا يمكن البحث بحقل غير مصرح به'); end if;
+    if not (r->>'search') = any(f) then return _api_err(403, 'forbidden_fields', 'لا يمكن البحث بحقل ��ير مصرح به'); end if;
     if length(qtext) > 100 then return _api_err(400, 'bad_parameter', 'q: حتى 100 حرف'); end if;
     qtext := replace(replace(replace(qtext, '\', '\\'), '%', '\%'), '_', '\_');
   end if;
@@ -393,7 +393,7 @@ begin
   elsif not exists (select 1 from organizations o where o.id = k.org_id and o.is_active) then out := _api_err(403, 'org_inactive', 'المجموعة غير نشطة');
   elsif cardinality(coalesce(k.ip_allow, '{}')) > 0 and (ipx is null or not ipx <<= any(k.ip_allow)) then
     out := _api_err(403, 'ip_not_allowed', 'عنوان الاتصال غير مسموح لهذا المفتاح');
-    perform _api_alert(k.org_id, k.id, 'ip', 'اتصال من عنوان غير مس��وح', k.name || ' — ' || coalesce(_ip, 'عنوان غير معروف'));
+    perform _api_alert(k.org_id, k.id, 'ip', 'اتصال من عنوان غير مسموح', k.name || ' — ' || coalesce(_ip, 'عنوان غير معروف'));
   end if;
   if out is not null and k.status in ('paused', 'revoked') then perform _api_alert(k.org_id, k.id, 'blocked', 'محاولة استخدام مفتاح موقوف أو ملغى', k.name); end if;
   if out is null then

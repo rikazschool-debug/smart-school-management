@@ -181,7 +181,7 @@ declare t support_tickets; mid uuid; mgr boolean; new_status text; begin
     where id=_ticket;
   perform _support_event(_ticket, 'reply', t.status, case when new_status<>t.status then new_status end, '{}');
   select * into t from support_tickets where id=_ticket;
-  if auth.uid()=t.requester then perform _support_notify(t, true, 'support', 'رد جديد من مقدم الطلب', 'reply:' || mid);
+  if auth.uid()=t.requester then perform _support_notify(t, true, 'support', '��د جديد من مقدم الطلب', 'reply:' || mid);
   else perform _support_notify(t, false, 'support', 'رد جديد على تذكرتك', 'reply:' || mid); end if;
   return mid;
 end $$;

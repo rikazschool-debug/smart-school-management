@@ -92,7 +92,7 @@ try {
   g = await get(prin.c, R);
   check("10b executor cannot decide; reason required; reject keeps closure", !!selfRo.error && !!noReason.error && !rej.error && g.status === "closed" && !g.reopen_pending && g.closed_at, [selfRo.error, rej.error]);
   await act(prin.c, R, "reopen", { reason: "عاد العطل مرة أخرى" });
-  const acc = await act(fol.c, R, "reopen_decide", { approve: true, reason: "مقبو��" });
+  const acc = await act(fol.c, R, "reopen_decide", { approve: true, reason: "مقبول" });
   g = await get(fol.c, R);
   const ev = g.events.find((e: any) => e.action === "reopen");
   check("10c approve → new cycle, previous completion/closure kept in history", !acc.error && g.status === "returned" && g.reopen_cycle === 1 && !!ev?.before?.closed_at && !!ev?.before?.completion_note

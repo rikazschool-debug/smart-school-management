@@ -627,7 +627,7 @@ end $$;
 create or replace function public.hr_leave_my(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare emp uuid := _hr_me_emp(_org); y int := extract(year from _hr_today())::int;
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل ا��دخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if emp is null or not _hr_lv_self(emp) then return jsonb_build_object('employee',false); end if;
   return jsonb_build_object('employee',true,'employee_id',emp,'year',y,'manager',(select full_name from hr_employees where id=_hr_lv_manager(emp)),
     'types',(select coalesce(jsonb_agg(jsonb_build_object('id',t.id,'name',t.name,'policy',case when (_hr_lv_policy(emp,t.id,_hr_today())).id is not null then _hr_lv_pol_json(_hr_lv_policy(emp,t.id,_hr_today())) end,

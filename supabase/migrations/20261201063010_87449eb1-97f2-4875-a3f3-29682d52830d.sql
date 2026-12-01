@@ -34,7 +34,7 @@ AS $function$
 declare o uuid := school_org(_school); yid uuid; n int := 0; prev text;
 begin
   if o is null or not is_org_owner(o) then raise exception 'هذا الإجراء لمدير النظام فقط' using errcode='42501'; end if;
-  if _user is null then raise exception 'اختر المستخدم بالاسم'; end if;
+  if _user is null then raise exception 'اختر المستخدم با��اسم'; end if;
   if _level not in ('closed','view','edit') then raise exception 'مستوى غير صالح'; end if;
   if not exists(select 1 from memberships where user_id=_user and org_id=o) then raise exception 'المستخدم ليس من هذه المجموعة'; end if;
   foreach yid in array coalesce(_years,'{}') loop

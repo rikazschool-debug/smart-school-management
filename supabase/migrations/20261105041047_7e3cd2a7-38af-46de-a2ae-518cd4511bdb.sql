@@ -230,7 +230,7 @@ end $$;
 create or replace function public.hr_doc_get(_id uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare d hr_documents; staff boolean; self boolean;
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'ي��زم تسجيل الدخول'; end if;
   select * into d from hr_documents where id=_id;
   if not found then raise exception 'غير موجود أو غير مصرح'; end if;
   staff := _hr_d_see(d.id,'view'); self := _hr_d_self(d.employee_id);
@@ -367,7 +367,7 @@ begin
         '/app/hr/documents?d='||r.id, 'hr-d-exp:'||r.id||':'||r.expires_on||':'||stage);
     end loop;
     if r.user_id is not null then
-      perform _notify(r.user_id, sch, 'hr', case when stage='expired' then 'انتهى مستندك: ' else 'يقترب انتهاء مستندك: ' end || r.tname, 'تاريخ الانتهاء ' || r.expires_on || '. ارفع نسخ�� محدثة من خدماتي الوظيفية.',
+      perform _notify(r.user_id, sch, 'hr', case when stage='expired' then 'انتهى مستندك: ' else 'يقترب انتهاء مستندك: ' end || r.tname, 'تاريخ الانتهاء ' || r.expires_on || '. ارفع نسخة محدثة من خدماتي الوظيفية.',
         '/app/my-employment?tab=docs', 'hr-d-exp-me:'||r.id||':'||r.expires_on||':'||stage);
     end if;
     n := n + 1;

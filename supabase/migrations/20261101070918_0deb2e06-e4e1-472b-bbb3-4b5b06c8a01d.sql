@@ -459,7 +459,7 @@ end $$;
 create or replace function public.create_homework_file(_hw uuid, _name text, _mime text, _size bigint) returns table(id uuid, storage_path text) language plpgsql security definer set search_path=public as $$
 declare h record; pol record; fid uuid := gen_random_uuid(); p text; begin
   select * into h from homework where homework.id=_hw;
-  if h is null or not is_course_teacher(h.course_id) or h.status not in ('draft','scheduled','published') then raise exception 'غير مصرح بإرفاق ملف لهذا الواجب'; end if;
+  if h is null or not is_course_teacher(h.course_id) or h.status not in ('draft','scheduled','published') then raise exception 'غير مصرح بإرفاق ملف له��ا الواجب'; end if;
   select * into pol from _file_policy(h.school_id);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
   if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
@@ -676,7 +676,7 @@ declare h record; g record; n int := 0; begin
   for g in select * from homework_grades where homework_id=_hw and status='graded' and published_at is null and not needs_review and (_subs is null or submission_id = any(_subs)) for update loop
     update homework_grades set status='published', published_at=now() where id=g.id;
     perform _hw_event(_hw, g.student_id, 'result_published', jsonb_build_object('score', g.score));
-    perform _hw_notify(_hw, g.student_id, 'homework', 'نُشرت نتيجة: ' || h.title, case when g.score is not null then 'الدرجة ' || g.score || ' من ' || h.max_score else 'تمت إضافة مل��حظ��ت' end, 'res:' || g.id);
+    perform _hw_notify(_hw, g.student_id, 'homework', 'نُشرت نتيجة: ' || h.title, case when g.score is not null then 'الدرجة ' || g.score || ' من ' || h.max_score else 'تمت إضافة ملاحظات' end, 'res:' || g.id);
     n := n + 1;
   end loop;
   return n;
