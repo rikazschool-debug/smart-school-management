@@ -171,7 +171,7 @@ begin
   select * into s from timetable_slots where id=_slot;
   if not exists(select 1 from enrollments e where e.student_id=_student and e.section_id=s.section_id and e.status='active') then raise exception 'الطالب ليس في هذه الشعبة'; end if;
   select la.id into sid from lesson_attendance la where la.section_id=s.section_id and la.date=d and la.kind='daily' limit 1;
-  if sid is null then raise exception 'لم يُفتح رصد اليوم لهذه الشعبة بعد'; end if;
+  if sid is null then raise exception 'لم يُفتح رصد ��ليوم لهذه الشعبة بعد'; end if;
   insert into lesson_attendance_events(session_id, action, actor, reason, changes)
     values (sid, 'report', auth.uid(), nullif(trim(coalesce(_note,'')),''), jsonb_build_array(jsonb_build_object('student_id', _student, 'slot_id', _slot)));
   for u in select distinct m.user_id from memberships m where m.school_id=s.school_id and m.is_active and m.role in ('principal','vice_principal','student_affairs') loop

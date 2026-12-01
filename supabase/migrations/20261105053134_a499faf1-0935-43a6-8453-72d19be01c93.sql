@@ -142,7 +142,7 @@ begin
   if _to < _from then raise exception 'تاريخ النهاية قبل البداية'; end if;
   if _mode='calendar' then return (_to - _from + 1); end if;
   select work_days into wd from hr_leave_settings where org_id=_org;
-  if wd is null or cardinality(wd)=0 then raise exception 'لم تُحدد أيام العمل في إعدادات الإجازات؛ يحددها المالك أو المختص أول��ا'; end if;
+  if wd is null or cardinality(wd)=0 then raise exception 'لم تُحدد أيام العمل في إعدادات الإجازات؛ يحددها المالك أو المختص أولًا'; end if;
   return (select count(*) from generate_series(_from, _to, interval '1 day') d where extract(dow from d)::int = any(wd));
 end $$;
 create or replace function public._hr_lv_balance(_emp uuid, _type uuid, _year int) returns numeric language sql stable security definer set search_path=public as
@@ -648,7 +648,7 @@ end $$;
 create or replace function public.hr_leave_list(_org uuid, _f jsonb default '{}'::jsonb) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare q text := nullif(btrim(coalesce(_f->>'q','')),'');
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخ��ل'; end if;
   if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
   return coalesce((select jsonb_agg(x order by x->>'start_date' desc) from (
     select _hr_lv_row(r,false) x from hr_leave_requests r join hr_employees e on e.id=r.employee_id

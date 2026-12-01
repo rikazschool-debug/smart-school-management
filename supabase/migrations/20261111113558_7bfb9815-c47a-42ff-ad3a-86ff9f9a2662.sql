@@ -103,7 +103,7 @@ end $do$;
 create or replace function public.decide_assignment(_id uuid,_approve boolean,_note text default null) returns void language plpgsql security definer set search_path=public as $$
 declare a teacher_assignments; dept uuid; begin
  select * into a from teacher_assignments where id=_id for update;
- if a.id is null then raise exception 'التكليف غير موجود'; end if;
+ if a.id is null then raise exception 'ا��تكليف غير موجود'; end if;
  if a.status<>'pending' then raise exception 'تم البت في هذا التكليف مسبقًا'; end if;
  select s.department_id into dept from courses c join subjects s on s.id=c.subject_id where c.id=a.course_id;
  if not _ws_ok(a.school_id,'course_assignments','approve') or not (is_school_principal(a.school_id) or _perm_owner(auth.uid(),school_org(a.school_id)) or _perm_granted(a.school_id,auth.uid(),'course_assignments','approve') or exists(select 1 from memberships m where m.user_id=auth.uid() and m.school_id=a.school_id and m.role='dept_head' and m.is_active and m.department_id=dept)) then raise exception 'غير مصرح باعتماد هذا التكليف' using errcode='42501'; end if;

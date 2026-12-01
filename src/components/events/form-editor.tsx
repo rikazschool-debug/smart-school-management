@@ -1,4 +1,4 @@
-// «إعدادات النموذج�� of a course: draft → publish version. The server validates every field (kinds, ids, bindings, no markup)
+// «إع��ادات النموذج�� of a course: draft → publish version. The server validates every field (kinds, ids, bindings, no markup)
 // and keeps each published version; applications store the version they were submitted with.
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";

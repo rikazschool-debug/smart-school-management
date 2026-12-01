@@ -11,7 +11,7 @@ F = json.load(open("/tmp/browser/aud/fixture.json")); D = Path("/tmp/browser/au-
 expect.set_options(timeout=30_000)
 ONLY = os.environ.get("ONLY")
 SC = [("1-المالية", "مطالبة أولياء الأمور بالمتأخرات"), ("2-الوثائق", "متابعة انتهاء وثائق وتراخيص المدارس"),
-      ("3-التقارير", "تقرير الحضور الأسبوعي"), ("4أ-صيانة المباني", "متابعة طلبات الصيانة المتأخرة"),
+      ("3-التقارير", "تقرير الحضور الأسبوعي"), ("4أ-صيانة المباني", "متا��عة طلبات الصيانة المتأخرة"),
       ("4ب-الحافلات", "متابعة رخص وفحص الحافلات وموعد صيانتها"), ("5-الموارد البشرية", "طلب خطاب تجديد عقد"),
       ("6-تشغيلية بلا رسائل", "تقرير تشغيلي بطلبات الصيانة المفتوحة")]
 K = os.environ["SUPABASE_SERVICE_ROLE_KEY"]; H = {"apikey": K}
@@ -69,7 +69,7 @@ async def main():
             await p.goto(B + "/app/automation?tab=templates")
             box = p.get_by_role("region", name="إنشاء مسودة بمساعدة سند")
             await expect(box.get_by_label("وصف الأتمتة المطلوبة")).to_be_visible(timeout=90_000)
-            await box.get_by_label("وصف الأتمتة المط��وبة").fill("أريد كل يوم متابعة طلبات الصيانة المفتوحة المتأخرة أكثر من 3 أيام وتذكير المعالج بها.")
+            await box.get_by_label("وصف الأتمتة المطلوبة").fill("أريد كل يوم متابعة طلبات الصيانة المفتوحة المتأخرة أكثر من 3 أيام وتذكير المعالج بها.")
             await box.get_by_role("button", name="إعداد المسودة").click()
             await expect(box.get_by_text("اجتازت فحص المحرك")).to_be_visible(timeout=120_000)
             await box.get_by_role("button", name="حفظ كمسودة وفتحها في المصمم").click()

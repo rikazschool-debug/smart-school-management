@@ -42,7 +42,7 @@ async def main():
             await o.screenshot(path=SH + f"{rnd}_1_org_preview.png")
             await o.get_by_role("button", name="حفظ كمسودة").click(); await o.wait_for_timeout(2500)
             await o.get_by_role("button", name="إغلاق").click(); await o.wait_for_timeout(2500)
-            await o.get_by_text(f"ت��مي�� الأربع {rnd}-{RUN}").first.click(); await o.wait_for_timeout(2000)
+            await o.get_by_text(f"تعميم الأربع {rnd}-{RUN}").first.click(); await o.wait_for_timeout(2000)
             await o.get_by_role("button", name="نشر", exact=True).click(); await o.wait_for_timeout(1000)
             await o.get_by_role("alertdialog").get_by_role("button", name="نشر").click(); await o.wait_for_timeout(3500)
             check(f"{rnd}.2 org circular published to 6 recipients", await o.get_by_text("نُشر إلى 6").count() >= 1)

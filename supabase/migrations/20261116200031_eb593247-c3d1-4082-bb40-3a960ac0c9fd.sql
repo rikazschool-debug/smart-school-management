@@ -78,7 +78,7 @@ DECLARE r gt_works; x jsonb; fid uuid; out jsonb:='[]'; maxb bigint;
 BEGIN
  SELECT * INTO r FROM gt_works WHERE id=_id FOR UPDATE;
  IF NOT FOUND OR NOT private._gt_coord(r.school_id) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
- IF jsonb_typeof(_files)<>'array' OR jsonb_array_length(_files) NOT BETWEEN 1 AND 20 THEN RAISE EXCEPTION 'أضف ملفًا واحدًا على الأقل (حتى 20)'; END IF;
+ IF jsonb_typeof(_files)<>'array' OR jsonb_array_length(_files) NOT BETWEEN 1 AND 20 THEN RAISE EXCEPTION 'أضف ملفًا واحدًا عل�� الأقل (حتى 20)'; END IF;
  SELECT coalesce((SELECT max_bytes FROM file_policies WHERE school_id=r.school_id),10485760) INTO maxb;
  FOR x IN SELECT value FROM jsonb_array_elements(_files) LOOP
   IF x->>'mime' NOT IN ('image/jpeg','image/png','image/webp','application/pdf') THEN RAISE EXCEPTION 'يُقبل الصور وملفات PDF فقط'; END IF;
