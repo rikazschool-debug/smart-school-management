@@ -124,7 +124,7 @@ BEGIN
   IF _value='completed' AND p.att_status<>'attending' THEN RAISE EXCEPTION 'الإتمام يحتاج توثيق الحضور أولًا'; END IF;
   IF _value<>'none' AND p.reg_status<>'registered' THEN RAISE EXCEPTION 'للمسجلين فقط'; END IF;
   UPDATE gt_participants SET done_status=_value WHERE program_id=_program AND student_id=_student;
- ELSE RAISE EXCEPTION 'حقل غير صالح'; END IF;
+ ELSE RAISE EXCEPTION 'حق�� غير صالح'; END IF;
  UPDATE gt_participants SET rev=rev+1,updated_at=now() WHERE program_id=_program AND student_id=_student;
  PERFORM private._gt_ev(r.school_id,'participant',_program,_field||':'||_value,jsonb_build_object('student',_student));
 END $$;

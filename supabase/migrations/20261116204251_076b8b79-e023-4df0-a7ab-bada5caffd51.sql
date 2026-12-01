@@ -88,7 +88,7 @@ create or replace function private._sv_form_guard() returns trigger language plp
 begin
   if old.status in ('published','archived') and (new.spec is distinct from old.spec or new.title is distinct from old.title or new.purpose is distinct from old.purpose
      or new.source is distinct from old.source or new.roles is distinct from old.roles or new.acceptance is distinct from old.acceptance or new.outputs is distinct from old.outputs or new.version<>old.version or new.key<>old.key) then
-    raise exception 'الإصدار المنشور لا يُعدَّل؛ أنشئ إصدارًا جديدًا'; end if;
+    raise exception 'الإصدار ال��نشور لا يُعدَّل؛ أنشئ إصدارًا جديدًا'; end if;
   if old.status='archived' and new.status<>'archived' then raise exception 'الإصدار المؤرشف لا يعود'; end if;
   return new; end $$;
 create trigger sv_form_guard before update on public.sv_forms for each row execute function private._sv_form_guard();
@@ -441,7 +441,7 @@ begin
     if length(btrim(coalesce(_reason,'')))<5 then raise exception 'اكتب سبب الإعادة'; end if;
     update sv_forms set status='draft', return_reason=_reason, rev=rev+1, updated_at=now() where id=_id;
   elsif _action='publish' then
-    if f.status<>'review' then raise exception 'يُنشر النموذج بعد ا��مراجعة فقط'; end if;
+    if f.status<>'review' then raise exception 'يُنشر النموذج بعد المراجعة فقط'; end if;
     if not private._sv_forms_admin(f.org_id) then raise exception 'ينشر النماذج مالك المجموعة أو مفوَّضه'; end if;
     if auth.uid() = f.created_by or auth.uid() = f.updated_by then raise exception 'لا يعتمد أحد عمله: يحتاج النشر شخصًا غير من أعدّ الإصدار'; end if;
     update sv_forms set status='archived', archived_at=now(), rev=rev+1 where key=f.key and org_id=f.org_id and school_id is not distinct from f.school_id and status='published';

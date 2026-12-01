@@ -152,7 +152,7 @@ try {
   const A2 = await appId(a2.ref);
   check("28 reject without reason refused", !!(await R(p1, "evt_app_act", { _id: A2.id, _rev: A2.rev, _action: "reject" })).e);
   const lr = (await admin.from("evt_applications").select("id,rev,status").in("id", [A3.id, A4.id]).neq("status", "accepted").single()).data!;
-  const rj = await R(p1, "evt_app_act", { _id: lr.id, _rev: lr.rev, _action: "reject", _internal: "اكتمال العدد", _message: "ن��تذر لاكتمال المقاعد" });
+  const rj = await R(p1, "evt_app_act", { _id: lr.id, _rev: lr.rev, _action: "reject", _internal: "اكتمال العدد", _message: "نعتذر لاكتمال المقاعد" });
   check("29 reject with internal reason + applicant message", rj.d?.status === "rejected", rj.e);
   const lrow = (await admin.from("evt_applications").select("reason_internal,applicant_message,rev").eq("id", lr.id).single()).data!;
   check("30 internal reason kept separate from applicant message", lrow.reason_internal === "اكتمال العدد" && lrow.applicant_message === "نعتذر لاكتمال المقاعد", lrow);

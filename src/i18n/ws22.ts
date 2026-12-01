@@ -518,7 +518,7 @@ const ar: Record<string, string> = {
   "ws22.pc.expense.26": "بدون",
   "ws22.pc.expense.27": "الفرع المستفيد",
   "ws22.pc.expense.28": "فرع العهدة",
-  "ws22.pc.expense.29": " (سبب ��لتصحيح — إلزامي)",
+  "ws22.pc.expense.29": " (سبب التصحيح — إلزامي)",
   "ws22.pc.expense.30": "البنود",
   "ws22.pc.expense.31": "بيان البند",
   "ws22.pc.expense.32": "بند الاحتياج {p}",
@@ -959,7 +959,7 @@ const ar: Record<string, string> = {
   "ws22.rt.maintenance.1": "إدارة صيانة المباني — ركاز",
   "ws22.rt.maintenance.2": "طلبات صيانة المدارس ومتابعتها حتى اعتماد الإنجاز.",
   "ws22.rt.busmaintenance.1": "إدارة تشغيل وصيانة الباصات — ركاز",
-  "ws22.rt.busmaintenance.2": "سجلات الباصات وحالة التشغيل وطلبات ص��انتها.",
+  "ws22.rt.busmaintenance.2": "سجلات الباصات وحالة التشغيل وطلبات صيانتها.",
 };
 const en: Record<string, string> = {
   "ws22.mt.needpanel.1": "Draft with the principal",

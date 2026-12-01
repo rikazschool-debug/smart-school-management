@@ -110,7 +110,7 @@ begin
     if tf is null or tt is null then raise exception 'حدد وقت البداية والنهاية'; end if;
     if tt <= tf then raise exception 'وقت النهاية يجب أن يكون بعد البداية في اليوم نفسه'; end if;
   elsif k = 'mission' then
-    if tf is null or tt is null or nullif(_p->>'date_to','') is null then raise exception 'حدد تاريخ ووقت البداية ��النهاية'; end if;
+    if tf is null or tt is null or nullif(_p->>'date_to','') is null then raise exception 'حدد تاريخ ووقت البداية والنهاية'; end if;
     if dt + tt <= df + tf then raise exception 'نهاية المأمورية يجب أن تكون بعد بدايتها'; end if;
     if dt - df > 30 then raise exception 'المأمورية أطول من 31 يومًا؛ استخدم قرارًا إداريًا'; end if;
   else
@@ -310,7 +310,7 @@ begin
       if sm is null then errs := errs || 'شهر بداية الاستقطاع غير صحيح'; elsif sm < cm then errs := errs || 'شهر بداية الاستقطاع مضى'; end if;
       if e.id is not null then
         k := 'open-adv:' || e.id;
-        if k = any(seen) then errs := errs || 'الموظف مكرر في الملف'; end if;
+        if k = any(seen) then errs := errs || 'الموظف مكرر في ��لملف'; end if;
         if exists(select 1 from hr_advances a where a.employee_id=e.id and a.payment_ref like 'opening:%') then st := 'dup'; end if;
         if exists(select 1 from hr_open_batches b, jsonb_array_elements(b.rows) r where b.org_id=_org and b.kind='advance' and b.status='draft' and r->>'key'=k and _stage='prepare') then errs := errs || 'الصف موجود في دفعة أخرى بانتظار الاعتماد'; end if;
       end if;

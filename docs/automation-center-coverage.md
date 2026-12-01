@@ -56,7 +56,7 @@
 | hr | العقود والتعويض (`hr_contracts`) | school | مستثنى | `hr.contract.expiring` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
 | hr | مستندات الموظفين (`hr_documents`) | school | مستثنى | `hr.document.expiring` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
 | hr | ملفات الموظفين (`hr_employees`) | school | مستثنى | — | بيانات ملفات حساسة؛ الأحداث في العقود والمستندات |
-| hr | السكن (`hr_housing`) | school | مستثنى | — | بيانات سكن حساسة بلا أحداث زمنية |
+| hr | السكن (`hr_housing`) | school | مستثنى | — | بيانات سكن حسا��ة بلا أحداث زمنية |
 | hr | التأمين الطبي (`hr_insurance`) | school | مستثنى | `hr.insurance.expiring` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
 | hr | الإجازات (`hr_leave`) | school | مرتبط | `hr.leave.requested` `hr.leave.decided` `hr.leave.pending_long` |  |
 | hr | الخطابات (`hr_letters`) | school | مستثنى | — | خطابات تصدر بطلب بشري |
@@ -141,7 +141,7 @@
 | إرسال إشعار من البوابة (`bc.notice.sent`) | notices | `bc_notices` | trigger | فوري | normal | notice_id | bc_* يرسل بنفسه | مغطى بوظيفة قائمة / ممنوع — الأتمتة لا تعيد إرسال إشعار مرسل |
 | اجتماع بوابة قادم (`bc.meeting.upcoming`) | hub_meetings | `adm_meetings` | scan | يومي | normal | meeting+day | adm_daily_reminders | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | إنشاء تكليف إداري (`adm.task.created`) | admin_tasks | `adm_tasks` | trigger | فوري عند الإدراج | normal | task_id | adm_task_create يُشعر المكلَّف | مغطى بوظيفة قائمة / ممنوع — تكرار مع إشعار قائم — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
-| تقديم طلب إداري (`adm.request.submitted`) | admin_requests | `adm_requests` | trigger | فوري | normal | request_id | إشعار للمعالج قائم | مغطى بوظي��ة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
+| تقديم طلب إداري (`adm.request.submitted`) | admin_requests | `adm_requests` | trigger | فوري | normal | request_id | إشعار للمعالج قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تغيير مناوبة (`adm.duty.changed`) | duty_rosters | `adm_duty_changes` | trigger | فوري | normal | change_id | إشعار قائم عند الاستبدال | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تسجيل عملية سداد (`fin.payment.recorded`) | student_finance | `sf_collections` | trigger | فوري | sensitive | collection_id | إشعار ولي الأمر قائم | مغطى بوظيفة قائمة / ممنوع — إشعار داخلي فقط؛ لا مبالغ في النص — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | إنشاء طلب تسجيل (`ad.application.created`) | admissions | `ad_applications` | trigger | فوري | sensitive | application_id | _ad_notify قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
@@ -206,5 +206,5 @@
 | إنهاء مسار التنفيذ (`stop`) | المحرك | low | لا | ready | ينهي المسار |
 | تنفيذ متوازٍ (`parallel`) | المحرك | low | لا | ready | 2–3 فروع |
 | تنفيذ متسلسل (`sequence`) | المحرك | low | لا | ready | ترتيب الخطوات |
-| إنشاء طلب مراجعة أو اعتماد (`request_review`) | adm_tasks + _adm_log + _notify — مسار التأكيد القائم | medium | نعم | ready | باسم النظام مع اسم القاعدة وإصدارها؛ المُسنِد هو من اعتمد القاعدة؛ يتطلب تأكيدًا بشريًا قبل الإغلاق |
+| إنشاء طلب مراجعة أو اعتماد (`request_review`) | adm_tasks + _adm_log + _notify — مسار التأكيد القائم | medium | نعم | ready | باسم النظام مع اسم القاعدة وإصدارها؛ ��لمُسنِد هو من اعتمد القاعدة؛ يتطلب تأكيدًا بشريًا قبل الإغلاق |
 | إنشاء تقرير من مصدر معتمد (`report`) | RPCs تقارير قائمة | low | لا | registered | غير جاهز: لا يوجد مخزن تقارير معتمد على الخادم (التصدير الحالي في المتصفح). العقد المقترح: {report_code, scope, recipients} عبر منشئ التقارير المستقبلي |

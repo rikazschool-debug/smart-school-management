@@ -67,7 +67,7 @@ try {
   // ---- 1. plans: valid vs inconsistent weights; only principal sets up ----
   const bad1 = await pr.c.rpc("gb_save_plan", { _id: null, _d: { school_id: A, year_id: year.id, name: "خطة ناقصة", total: 100, items: [{ name: "أعمال", max_score: 50, weight: 30 }, { name: "اختبار", max_score: 100, weight: 60 }] } });
   const badAp = await pr.c.rpc("gb_approve_plan", { _id: bad1.data });
-  check("plan with weights ≠ total cannot be approved", !!badAp.error && /مجموع الأ��زان/.test(badAp.error.message), badAp.error?.message);
+  check("plan with weights ≠ total cannot be approved", !!badAp.error && /مجموع الأوزان/.test(badAp.error.message), badAp.error?.message);
   const teP = await te.c.rpc("gb_save_plan", { _id: null, _d: { school_id: A, year_id: year.id, name: "x", items: [] } });
   const owP = await owner.c.rpc("gb_save_plan", { _id: null, _d: { school_id: A, year_id: year.id, name: "x", items: [] } });
   check("teacher and owner cannot create plans", !!teP.error && !!owP.error);

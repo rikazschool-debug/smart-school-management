@@ -402,7 +402,7 @@ begin
         from grade_plan_items i left join gradebook_entries e on e.item_id=i.id and e.gradebook_id=_gb and e.student_id=r.student_id where i.plan_id=g.plan_id),'[]'),
       tot, (select total from grade_plans where id=g.plan_id), tot is not null, _note);
     n := n + 1;
-    perform public._notify(u, g.school_id, 'grades', case when v > 1 then 'تحديث نتيجة ' else 'نُشرت نت��جة ' end || subj, per, '/app/results', 'gr-' || _gb || '-' || r.student_id || '-' || v)
+    perform public._notify(u, g.school_id, 'grades', case when v > 1 then 'تحديث نتيجة ' else 'نُشرت نتيجة ' end || subj, per, '/app/results', 'gr-' || _gb || '-' || r.student_id || '-' || v)
       from (select s.user_id u from students s where s.id=r.student_id union select gd.user_id from student_guardians sg join guardians gd on gd.id=sg.guardian_id where sg.student_id=r.student_id and sg.verified and sg.can_follow) q;
   end loop;
   return n;

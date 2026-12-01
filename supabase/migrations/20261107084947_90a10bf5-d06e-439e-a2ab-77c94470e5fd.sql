@@ -38,7 +38,7 @@ BEGIN
         CASE WHEN c.nid IS NULL AND c.hnid IS NOT NULL THEN 'الهوية متاحة من ملف الموارد البشرية — اعتمدها'
              WHEN c.nid IS NULL THEN 'رقم الهوية' END,
         CASE WHEN c.ph IS NULL THEN 'الجوال المعتمد' END,
-        CASE WHEN c.user_id IS NULL THEN 'حساب الدخول' END) END
+        CASE WHEN c.user_id IS NULL THEN '��ساب الدخول' END) END
   FROM c;
 END $$;
 REVOKE EXECUTE ON FUNCTION public.teacher_id_status(uuid) FROM PUBLIC, anon;

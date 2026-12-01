@@ -167,7 +167,7 @@ end $$;
 create or replace function public.la_report_missing(_slot uuid, _student uuid, _note text default null) returns void language plpgsql security definer set search_path=public as $$
 declare s timetable_slots; d date := school_today(); sid uuid; u record;
 begin
-  if not public._la_mine(_slot, d) then raise exception 'لست معلم هذه الح��ة اليوم'; end if;
+  if not public._la_mine(_slot, d) then raise exception 'لست معلم هذه الحصة اليوم'; end if;
   select * into s from timetable_slots where id=_slot;
   if not exists(select 1 from enrollments e where e.student_id=_student and e.section_id=s.section_id and e.status='active') then raise exception 'الطالب ليس في هذه الشعبة'; end if;
   select la.id into sid from lesson_attendance la where la.section_id=s.section_id and la.date=d and la.kind='daily' limit 1;

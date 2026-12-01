@@ -59,7 +59,7 @@ describe("timetable solver", () => {
     expect(verify(inp, r.slots)).toEqual([]);
     const m = new Model(inp);
     const firsts = r.slots.filter((s) => s.teacher_id === "t2" && m.dayLessons.get(s.day)![0] === s.period_id);
-    expect(r.softMisses.filter((x) => x.startsWith("معلم 2")).length).toBe(firsts.length);
+    expect(r.softMisses.filter((x) => x.startsWith("��علم 2")).length).toBe(firsts.length);
   });
 
   it("redistribute keeps pinned slots; fill keeps everything and only adds", () => {

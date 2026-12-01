@@ -311,7 +311,7 @@ end $$;
 create or replace function public.publish_homework(_id uuid) returns text language plpgsql security definer set search_path=public as $$
 declare h record; n int; begin
   select * into h from homework where id=_id for update;
-  if h is null or not is_course_teacher(h.course_id) then raise exception 'غير مصرح'; end if;
+  if h is null or not is_course_teacher(h.course_id) then raise exception 'غير م��رح'; end if;
   if h.status in ('published','scheduled') then return h.status; end if;
   if h.status <> 'draft' then raise exception 'لا يمكن نشر واجب بحالة %', h.status; end if;
   if _hw_year_archived(h.year_id) then raise exception 'العام الدراسي مؤرشف'; end if;

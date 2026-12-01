@@ -16,7 +16,7 @@ export function PasswordInput(props: React.ComponentProps<typeof Input>) {
   );
 }
 
-/** Simple strength meter: 0 weak ��� 3 strong. */
+/** Simple strength meter: 0 weak … 3 strong. */
 export function passwordScore(p: string) {
   let s = 0;
   if (p.length >= 8) s++;

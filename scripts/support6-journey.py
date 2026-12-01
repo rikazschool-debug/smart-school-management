@@ -26,7 +26,7 @@ async def main():
         await o.fill("#rp-who", "معلم الرا"); await o.wait_for_timeout(2500)
         await o.get_by_label("المؤهلون").get_by_role("button").first.click()
         check("2 teacher picked by part of name", await o.get_by_role("button", name="إزالة المسؤول").count() == 1)
-        await o.fill("#it-title", T); await o.fill("#it-body", "السبورة الذكية في فصل الرياضيات لا تعمل")
+        await o.fill("#it-title", T); await o.fill("#it-body", "السبورة الذكية في فصل الرياضيا�� لا تعمل")
         await o.set_input_files("input[type=file]", "/tmp/browser/h4/note.txt"); await o.wait_for_timeout(4000)
         check("3 attachment uploaded with visible state", await o.get_by_text("اكتمل الرفع").count() == 1)
         await o.get_by_role("button", name="متابعة للمراجعة").click(); await o.wait_for_timeout(800)
