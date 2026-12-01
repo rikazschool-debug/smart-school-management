@@ -421,7 +421,7 @@ export function RecordsTab({ ctx, canCorrect }: { ctx: Ctx; canCorrect: boolean 
               <span className="flex items-center gap-2"><Pill s={d["status"]} />{d["status"] === "late" && <span className="text-xs">{d["late_minutes"]} {tr("w27.0343")}</span>}<span className="text-xs text-muted-foreground">{hmL(d["first_in_at"])}</span>
                 {canCorrect && d["status"] !== "pending_review" && <Button size="sm" variant="ghost" onClick={async () => {
                   const ns = await askText(tr("w27.0659"), { required: true }); if (!ns) return;
-                  const map: Record<string, string> = { "حا��ر": "present", "متأخر": "late", "غائب": "absent", "بعذر": "excused", present: "present", late: "late", absent: "absent", excused: "excused" };
+                  const map: Record<string, string> = { "حاضر": "present", "متأخر": "late", "غائب": "absent", "بعذر": "excused", present: "present", late: "late", absent: "absent", excused: "excused" };
                   const st = map[ns.trim().toLowerCase()]; if (!st) return void toast.error(tr("w27.0660"));
                   let late = 0; if (st === "late") { const m = await askText(tr("w27.0661"), { required: true }); if (!m) return; late = Number(m) || 1; }
                   const why = await askText(tr("w27.0662"), { required: true }); if (!why) return;

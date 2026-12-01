@@ -435,7 +435,7 @@ const ar: Dict = {
   "hr.c.send": "إرسال",
   "hr.c.status": "الحالة",
   "hr.c.to": "إلى",
-  "hr.c.type": "النوع",
+  "hr.c.type": "ال��وع",
   "hr.c.yes": "نعم",
   "hr.cal.hijriUq": "هجري (أم القرى)",
   "hr.cal.hintGreg": "يمكنك أيضًا كتابة التاريخ في الخانة مباشرة.",
@@ -1110,7 +1110,7 @@ const ar: Dict = {
   "hr.lv.msg.rejected": "رُفض الطلب",
   "hr.lv.msg.resent": "أُعيد إرسال الطلب",
   "hr.lv.msg.returnRecorded": "سُجلت العودة وأعيدت الأيام غير المستخدمة",
-  "hr.lv.msg.returnedToEmp": "أُ��يد الطلب للموظف",
+  "hr.lv.msg.returnedToEmp": "أُعيد الطلب للموظف",
   "hr.lv.msg.sent": "أُرسل طلب الإجازة",
   "hr.lv.myBalances": "أرصدتي {year}",
   "hr.lv.myRequests": "طلباتي",
@@ -1123,7 +1123,7 @@ const ar: Dict = {
   "hr.lv.newTypePh": "اسم نوع جديد (مثال: إجازة اضطرارية)",
   "hr.lv.noFile": "لا يوجد ملف وظيفي نشط لك",
   "hr.lv.noLivePolicy": "لا توجد سياسة سارية اليوم؛ لا يستطيع الموظفون طلب هذا النوع.",
-  "hr.lv.noManager": "لا يوجد — يذهب الطلب للموارد البشرية مباشرة",
+  "hr.lv.noManager": "لا يوجد �� يذهب الطلب للموارد البشرية مباشرة",
   "hr.lv.noPolicy": "لا توجد سياسة سارية؛ لا يمكن الطلب حاليًا.",
   "hr.lv.noRequests": "لا توجد طلبات إجازة بعد.",
   "hr.lv.noTypes": "لم تُضبط أنواع الإجازات بعد؛ تضبطها الموارد البشرية.",
@@ -1378,7 +1378,7 @@ const ar: Dict = {
   "hr.tr.pdHours": "ساعات التطوير المهني الموثقة",
   "hr.tr.perfDesc": "دورات تقييم الأداء ونماذجها.",
   "hr.tr.perfTitle": "تقييم الأداء الوظيفي",
-  "hr.tr.title": "التدريب والتطوير",
+  "hr.tr.title": "ال��دريب والتطوير",
 };
 
 const en: Dict = {

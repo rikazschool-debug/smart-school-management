@@ -273,7 +273,7 @@ begin
     and (p.term_id is null or p.term_id = per.term_id)
     and ((p.scope='subject' and p.subject_id=c.subject_id) or (p.scope='grade' and p.grade_id=gr) or p.scope='school')
     order by case p.scope when 'subject' then 0 when 'grade' then 1 else 2 end, (p.term_id is null), p.version desc limit 1;
-  if pl is null then raise exception 'لا توجد خطة تقييم معتمدة تنطبق على هذا المقرر'; end if;
+  if pl is null then raise exception 'لا توجد خطة تقييم معتمدة تنطبق ��لى هذا المقرر'; end if;
   insert into gradebooks(school_id, course_id, period_id, plan_id) values (c.school_id, _course, _period, pl) returning id into gid;
   perform public._gb_log(gid, 'opened', jsonb_build_object('plan', pl));
   return gid;
@@ -435,7 +435,7 @@ create or replace function public.gb_request_correction(_gb uuid, _student uuid,
 declare g gradebooks; it grade_plan_items; e gradebook_entries; cid uuid;
 begin
   select * into g from gradebooks where id=_gb;
-  if not public._gb_teacher(g.course_id) then raise exception 'طلب التصحيح لمعلم المقرر بتكليف ساري'; end if;
+  if not public._gb_teacher(g.course_id) then raise exception 'طلب التصحيح لمعلم المقرر بتكليف ��ار��'; end if;
   if g.status not in ('approved','published') then raise exception 'السجل غير مقفل؛ عدّل الدرجة مباشرة'; end if;
   if coalesce(trim(_reason),'')='' then raise exception 'سبب التصحيح مطلوب'; end if;
   select * into it from grade_plan_items where id=_item and plan_id=g.plan_id; if it.id is null then raise exception 'بند غير صالح'; end if;

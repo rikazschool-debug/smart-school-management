@@ -120,7 +120,7 @@ BEGIN
   IF r.starts_on>school_today() AND _value<>'none' THEN RAISE EXCEPTION 'لم يبدأ البرنامج بعد'; END IF;
   UPDATE gt_participants SET att_status=_value WHERE program_id=_program AND student_id=_student;
  ELSIF _field='done' THEN
-  IF _value NOT IN ('none','completed','incomplete') THEN RAISE EXCEPTION 'قيمة ��ير صالحة'; END IF;
+  IF _value NOT IN ('none','completed','incomplete') THEN RAISE EXCEPTION 'قيمة غير صالحة'; END IF;
   IF _value='completed' AND p.att_status<>'attending' THEN RAISE EXCEPTION 'الإتمام يحتاج توثيق الحضور أولًا'; END IF;
   IF _value<>'none' AND p.reg_status<>'registered' THEN RAISE EXCEPTION 'للمسجلين فقط'; END IF;
   UPDATE gt_participants SET done_status=_value WHERE program_id=_program AND student_id=_student;

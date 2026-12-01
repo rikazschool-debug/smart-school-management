@@ -5,7 +5,7 @@ do $$ declare d text; begin
   d := replace(d, $q$jsonb_build_object('key','hr_money',$q$, $q$jsonb_build_object('key','hr_housing','label','السكن','parent','hr','actions',jsonb_build_array('view','manage','export'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض العقارات والوحدات والإشغال','manage','إدارة العقارات والتسكين والنقل والإخلاء','export','تصدير'),'sensitive',true),
       jsonb_build_object('key','hr_insurance','label','التأمين الطبي','parent','hr','actions',jsonb_build_array('view','manage','sensitive','export'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض الوثائق والتغطيات','manage','إدارة الشركات والوثائق والفئات والإسناد','sensitive','عرض هوية التابعين وأرقام العضوية','export','تصدير'),'sensitive',true),
+        'labels',jsonb_build_object('view','عرض الوثائق والتغطيات','manage','إدارة الشركات والوثائق والفئات والإسناد','sensitive','عرض هوية التابعين وأرقام العض��ية','export','تصدير'),'sensitive',true),
       jsonb_build_object('key','hr_performance','label','الأداء الوظيفي','parent','hr','actions',jsonb_build_array('view','assign','evaluate','review','publish','evidence','export'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض التقييمات','assign','إدارة النماذج والدورات وتحديد المقيّم','evaluate','التقييم عند التكليف','review','مراجعة التقييم والبت في الاعتراض','publish','نشر النتيجة للموظف','evidence','الاطلاع على الأدلة','export','تصدير'),'sensitive',true),
       jsonb_build_object('key','hr_money',$q$);

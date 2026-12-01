@@ -73,7 +73,7 @@ function FirstPassword({ onDone }: { onDone: () => void }) {
       <form onSubmit={submit} className="space-y-3">
         <div className="space-y-1"><Label htmlFor="np1">كلمة المرور الجديدة</Label><PasswordInput id="np1" autoComplete="new-password" value={p1} onChange={(e) => setP1(e.target.value)} /></div>
         <div className="space-y-1"><Label htmlFor="np2">تأكيد كلمة المرور</Label><PasswordInput id="np2" autoComplete="new-password" value={p2} onChange={(e) => setP2(e.target.value)} /></div>
-        <p className="text-xs text-muted-foreground">8 أحرف على الأقل، حروف وأرقام معًا.</p>
+        <p className="text-xs text-muted-foreground">8 أحرف على الأقل، حروف وأرقا�� معًا.</p>
         <Button type="submit" className="w-full" disabled={busy}>{busy ? "جارٍ الحفظ…" : "حفظ والمتابعة"}</Button>
         <Button type="button" variant="ghost" className="w-full" onClick={async () => { await supabase.auth.signOut(); location.href = "/auth"; }}>تسجيل الخروج</Button>
       </form>

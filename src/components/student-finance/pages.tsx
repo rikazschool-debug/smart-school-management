@@ -47,7 +47,7 @@ function ListPage({ title, note, kpis, filters, headers, rows, ids, names, empty
   </section>;
 }
 
-/** «الخصومات المطبقة»: read-only register over sf_applied; edits/removal stay in the student panel (sf_override, owner only). */
+/** «الخ��ومات المطبقة»: read-only register over sf_applied; edits/removal stay in the student panel (sf_override, owner only). */
 export function AppliedDiscounts({ schoolId, yearId }: { schoolId: string; yearId: string }) { const tx = useT();
   const q = useRpc("sf_discount_list", schoolId, yearId); const match = useStudentSearch(schoolId);
   const [s, setS] = useState(""); const [f, setF] = useState({ grade: "", term: "", name: "", fee: "", src: "", st: "", sib: "", from: "", to: "" });

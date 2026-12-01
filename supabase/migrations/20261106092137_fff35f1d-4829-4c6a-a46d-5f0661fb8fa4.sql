@@ -192,7 +192,7 @@ create or replace function public.hr_perm_decide(_id uuid, _rev int, _decision t
 declare r hr_perm_requests; stg text;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
-  if _decision not in ('approve','reject') then raise exception 'قرار غير صح��ح'; end if;
+  if _decision not in ('approve','reject') then raise exception 'قرار غير صحيح'; end if;
   select * into r from hr_perm_requests where id=_id;
   if not found then raise exception 'غير موجود أو غير مصرح'; end if;
   perform 1 from hr_employees where id=r.employee_id for update;

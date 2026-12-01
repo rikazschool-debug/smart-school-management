@@ -217,7 +217,7 @@ declare m sv5_measures; c jsonb; x jsonb; imp uuid; ex sv5_results; n_ins int:=0
   if x->>'action'='insert' then insert into sv5_results(measure_id,student_id,status,score,items,import_id,entered_by) values(m.id,(x->>'student_id')::uuid,x->>'status',(x->>'score')::numeric,x->'items',imp,auth.uid()); n_ins:=n_ins+1;
   elsif x->>'action'='replace' then select * into ex from sv5_results where measure_id=m.id and student_id=(x->>'student_id')::uuid for update;
    update sv5_results set status=x->>'status',score=(x->>'score')::numeric,items=x->'items',import_id=imp,entered_by=auth.uid(),entered_at=now(),rev=rev+1 where id=ex.id;
-   insert into sv5_result_history(result_id,before,after,actor,reason) values(ex.id,jsonb_build_object('status',ex.status,'score',ex.score,'items',ex.items),jsonb_build_object('status',x->>'status','score',(x->>'score')::numeric,'items',x->'items'),auth.uid(),'استيراد مع الاستبدال: '||coalesce(_file,'')); n_rep:=n_rep+1; end if;
+   insert into sv5_result_history(result_id,before,after,actor,reason) values(ex.id,jsonb_build_object('status',ex.status,'score',ex.score,'items',ex.items),jsonb_build_object('status',x->>'status','score',(x->>'score')::numeric,'items',x->'items'),auth.uid(),'استيراد مع الاستبد��ل: '||coalesce(_file,'')); n_rep:=n_rep+1; end if;
  end loop;
  update sv5_imports set imported=n_ins, replaced=n_rep, failed=(select count(*) from jsonb_array_elements(c) y where y->>'action'='reject'), duplicates=(select count(*) from jsonb_array_elements(c) y where y->>'error' like 'الطالب مكرر%'),
   existing=(select count(*) from jsonb_array_elements(c) y where (y->>'existing')::boolean) where id=imp;

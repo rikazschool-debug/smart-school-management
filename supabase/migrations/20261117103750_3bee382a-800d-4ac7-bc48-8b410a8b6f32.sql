@@ -207,7 +207,7 @@ begin
    "spec":{"approve":"principal","create":["supervisor"],"sections":[
     {"title":"النشرة","fields":[
       {"key":"title","label":"العنوان","type":"text","required":true},
-      {"key":"audience","label":"الجمهور","type":"select","required":true,"options":["المعلمون المسندون","القسم","الفرع"]},
+      {"key":"audience","label":"الجمهور","type":"select","required":true,"options":["��لمعلمون المسندون","القسم","الفرع"]},
       {"key":"purpose","label":"الهدف من النشرة","type":"textarea","required":true},
       {"key":"body","label":"المحتوى","type":"textarea","required":true},
       {"key":"practice","label":"تطبيق مقترح في الصف","type":"textarea","example":"جرّب بطاقة خروج من سؤالين في حصتين هذا الأسبوع."}]},

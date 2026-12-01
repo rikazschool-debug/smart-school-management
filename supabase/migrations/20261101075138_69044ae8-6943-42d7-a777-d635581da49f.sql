@@ -125,7 +125,7 @@ declare h record; t record; begin
     update homework_targets set join_status='declined', removed_reason='join_declined' where homework_id=_hw and student_id=_student;
     perform _hw_event(_hw, _student, 'late_join_declined', '{}'::jsonb); return;
   end if;
-  if _due is null or _due <= now() then raise exception 'حدد موعد��ا مستقبليًا للطالب المنضم'; end if;
+  if _due is null or _due <= now() then raise exception 'حدد موعدًا مستقبليًا للطالب المنضم'; end if;
   update homework_targets set removed_at=null, removed_reason=null, join_status='added',
     extended_due=case when _due <> h.due_at then _due end, extend_reason=case when _due <> h.due_at then 'موعد طالب منضم بعد النشر' end
   where homework_id=_hw and student_id=_student;
