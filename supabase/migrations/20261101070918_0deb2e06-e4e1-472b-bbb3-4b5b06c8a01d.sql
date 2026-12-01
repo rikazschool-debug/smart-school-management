@@ -426,7 +426,7 @@ end $$;
 create or replace function public.set_homework_status(_id uuid, _status text, _reason text) returns void language plpgsql security definer set search_path=public as $$
 declare h record; begin
   select * into h from homework where id=_id for update;
-  if h is null or not is_course_teacher(h.course_id) then raise exception 'غير مصر��'; end if;
+  if h is null or not is_course_teacher(h.course_id) then raise exception 'غير مصرح'; end if;
   if _status='closed' and h.status='published' then update homework set status='closed', closed_at=now() where id=_id;
   elsif _status='archived' and h.status in ('published','closed') then update homework set status='archived', closed_at=coalesce(closed_at, now()) where id=_id;
   elsif _status='cancelled' and h.status in ('draft','scheduled','published') then

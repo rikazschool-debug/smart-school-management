@@ -43,7 +43,7 @@ export const shellEn: Dict = {
   "لا يطّلع أحد على محادثة لست طرفًا فيها.": "No one can read a conversation you are not part of.",
   // nav desc
   "مساحة مهنية للكادر لتبادل الخبرات ومواد المكتبة الرقمية.": "A professional space for staff to share experience and digital library materials.",
-  "طلبات أولياء الأمور المقدَّمة للمدرسة ومتابعة حالتها والرد عليها.": "Guardian requests submitted to the school: track status and reply.",
+  "طلبات أولياء الأمور المقدَّمة للمدر��ة ومتابعة حالتها والرد عليها.": "Guardian requests submitted to the school: track status and reply.",
   "طلبات الانضمام إلى المنصة ومراجعتها واتخاذ القرار بشأنها.": "Requests to join the platform: review and decide.",
   "إشعارات تصدرها المنصة للمجموعات والمستخدمين.": "Notices the platform sends to groups and users.",
   "اشتراكات المجموعات والأقسام المتاحة في كل باقة.": "Group subscriptions and the sections included in each plan.",

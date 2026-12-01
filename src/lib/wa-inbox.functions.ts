@@ -61,7 +61,7 @@ export const waSync = createServerFn({ method: "POST" })
             _msgs: [],
           } as never,
         );
-        if (r.error) throw new Error("تعذّر الحفظ");
+        if (r.error) throw new Error("تعذّر ا��حف��");
       }
       // Historical event recovery is a separate reviewed operation, never an effect of opening this tab.
       return { conversations: list.length };

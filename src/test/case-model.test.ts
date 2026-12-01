@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { caseIssues } from "@/components/guidance/case-model";
-const g = { actions: "جلسة أسبوعية", owner: "ا��موجّه", due: "2026-12-01", indicator: "انخفاض التأخر" };
+const g = { actions: "جلسة أسبوعية", owner: "الموجّه", due: "2026-12-01", indicator: "انخفاض التأخر" };
 describe("case rules", () => {
   it("draft saves with nothing filled", () => { expect(caseIssues({ description: "", goals: [], plan: {} }, "draft")).toEqual([]); });
   it("opening needs need, assessment and a complete goal", () => { expect(caseIssues({ description: "", goals: [], plan: {} }, "open")).toHaveLength(3); });

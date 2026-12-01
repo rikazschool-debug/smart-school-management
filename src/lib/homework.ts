@@ -12,7 +12,7 @@ export const SUB_STATUS: Record<string, string> = {
   none: "لم يسلّم",
   draft: "مسودة (لم ترسل)",
   submitted: "مسلّم",
-  returned: "أعيد للاستك��ال",
+  returned: "أعيد للاستكمال",
   resubmitted: "أعيد تسليمه",
   paper: "تسليم ورقي موثق",
 };

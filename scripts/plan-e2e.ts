@@ -76,7 +76,7 @@ async function main() {
   let r = must(await t1.c.rpc("edu_detail", { _id: id }), "detail") as any;
   check("draft status stored", r.status === "draft");
   const goal = { skill: "جمع الكسور", baseline: "1 من 5", target: "4 من 5", mastery: "4 من 5 مرتين", activity: "تدريب موجه", strategy: "", resources: "", owner: "معلم المقرر", start: "2026-11-16", review: "2026-11-30", end: "2026-12-14", verify: "اختبار قصير", evidence: "" };
-  const plan = { skills: ["جمع الكسور"], unit: "الكسور", strengths: "يتقن الضرب", evidence: ["diagnostic"], baseline: { type: "count", score: "1", total: "5" }, notes: "", goal_details: [goal] };
+  const plan = { skills: ["جمع الكسور"], unit: "الك��ور", strengths: "يتقن الضرب", evidence: ["diagnostic"], baseline: { type: "count", score: "1", total: "5" }, notes: "", goal_details: [goal] };
   const incomplete = await t1.c.rpc("edu_save", { _school: S, _id: id, _rev: r.rev, _p: P({ status: "ready", description: "يخطئ في توحيد المقامات", goals: ["يجمع كسرين"], plan: { ...plan, goal_details: [{ ...goal, mastery: "" }] } }) });
   check("ready refused when a goal lacks mastery criterion", !!incomplete.error, incomplete.error);
   const over = await t1.c.rpc("edu_save", { _school: S, _id: id, _rev: r.rev, _p: P({ description: "x", plan: { baseline: { type: "count", score: "6", total: "5" } } }) });

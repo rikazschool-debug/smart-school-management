@@ -568,7 +568,7 @@ const ar: Dict = {
   "au.d_props.104": "ساعة",
   "au.d_props.105": "يوم",
   "au.d_props.106": "معاينة الصياغة",
-  "au.d_props.107": "الرابط: يفتح السجل المرتبط حسب صلاحية المستل��",
+  "au.d_props.107": "الرابط: يفتح السجل المرتبط حسب صلاحية المستلم",
   "au.d_props.108": "صيانة المدرسة",
   "au.d_props.109": "صيانة الباصات",
   "au.d_props.110": "الباص نفسه (سجل الحدث)",
@@ -668,7 +668,7 @@ const ar: Dict = {
   "au.d_channels.4": "غير جاهز",
   "au.d_channels.5": "ابحث في القوالب المعتمدة…",
   "au.d_channels.6": "قنوات الإرسال",
-  "au.d_channels.7": "تُستخدم قوالب WATI المعتمدة من نوع «تشغيلي» فقط. يُتحقق لحظة التنفيذ من رقم الجوال المسجل والموافقة على التواصل، ولا تظهر الأرقام في أي قائمة. الإرسال الحقيقي معطّل حتى موافقتك الصريحة.",
+  "au.d_channels.7": "تُستخدم قوالب WATI المعتمدة من نوع «تشغيلي» فقط. يُتحقق لحظة التنفيذ من رقم الجوال المسجل والموافقة على التواصل، ولا تظهر الأرقام في أي قائمة. الإرسال الحقيقي معطّل حتى موافق��ك الصريحة.",
   "au.d_channels.8": "اختر قالبًا ({p1})",
   "au.d_channels.9": "لا توجد قوالب معتمدة مزامنة. حدّث القوالب من تبويب «القنوات والرسائل».",
   "au.d_channels.10": "لرسائل أولياء الأمور تظهر الحقول المسموح بها للأسر فقط، ويُستخدم اسم ولي الأمر المستلم نفسه.",
@@ -2323,7 +2323,7 @@ const en: Dict = {
   "محاولات كثيرة؛ انتظر قليلًا ثم حاول مجددًا.": "Too many attempts; wait a moment and try again.",
   "لم يتم تأكيد البريد الإلكتروني بعد.": "The email address has not been confirmed yet.",
   "تعذّر الاتصال بالإنترنت، ولم يُحفظ شيء. ما كتبته باقٍ في الصفحة؛ أعد المحاولة بعد عودة الاتصال.": "Could not connect to the internet and nothing was saved. What you typed is still on the page; try again once you are back online.",
-  "عدّل شخص آ��ر هذا السجل بعد فتحك له، فلم تُحفظ تعديلاتك حتى لا تُمحى تعديلاته. انسخ ما كتبته ثم أعد فتح السجل.": "Someone else edited this record after you opened it, so your changes were not saved to avoid overwriting theirs. Copy what you typed, then reopen the record.",
+  "عدّل شخص آخر هذا السجل بعد فتحك له، فلم تُحفظ تعديلاتك حتى لا تُمحى تعديلاته. انسخ ما كتبته ثم أعد فتح السجل.": "Someone else edited this record after you opened it, so your changes were not saved to avoid overwriting theirs. Copy what you typed, then reopen the record.",
 };
 
 registerDict("ar", ar);

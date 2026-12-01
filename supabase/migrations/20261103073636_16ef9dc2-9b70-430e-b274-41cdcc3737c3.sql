@@ -140,7 +140,7 @@ declare org uuid; r text; t support_tickets; existing uuid; begin
   if org is null then raise exception 'المدرسة غير متاحة'; end if;
   select m.role::text into r from memberships m where m.user_id=auth.uid() and m.is_active and (m.school_id=_school or (m.org_id=org and m.role='org_owner'))
     order by (m.role='org_owner') desc, (m.role='principal') desc limit 1;
-  if r is null then raise exception 'لست عضوًا ف�� هذه المدرسة'; end if;
+  if r is null then raise exception 'لست عضوًا في هذه المدرسة'; end if;
   if _scope not in ('school','platform') then raise exception 'نوع غير صالح'; end if;
   if _scope='platform' and r not in ('org_owner','principal') then raise exception 'دعم المنصة متاح لملاك المؤسسات ومديري المدارس فقط'; end if;
   if _scope='school' and r='org_owner' then raise exception 'مالك المؤسسة يرفع تذاكر الدعم إلى المنصة'; end if;
@@ -219,7 +219,7 @@ declare t support_tickets; mgr boolean; me boolean; to_s text; days int; d jsonb
     if not mgr or coalesce(_value,'') not in ('low','normal','high','urgent') then raise exception 'إجراء غير متاح'; end if;
     d := d || jsonb_build_object('from', t.priority, 'to', _value); update support_tickets set priority=_value where id=_ticket;
   elsif _action='category' then
-    if not mgr then raise exception 'إجراء غير متاح'; end if;
+    if not mgr then raise exception 'إجراء ��ير متاح'; end if;
     if _value is not null and not exists(select 1 from support_categories c where c.id=_value::uuid and c.is_active and ((t.scope='platform' and c.org_id is null) or (t.scope='school' and c.org_id=t.org_id))) then raise exception 'تصنيف غير صالح'; end if;
     d := d || jsonb_build_object('from', t.category_id, 'to', _value); update support_tickets set category_id=_value::uuid where id=_ticket;
   elsif _action='resolve' then
