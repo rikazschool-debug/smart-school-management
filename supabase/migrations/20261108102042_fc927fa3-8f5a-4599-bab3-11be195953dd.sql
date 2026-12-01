@@ -131,7 +131,7 @@ declare fl jsonb; fid text; x text; fr files; lim bigint; obj record; keep uuid[
         raise exception 'ملف غير صالح في «%»؛ أعد رفعه', fl->>'label'; end if;
       select o.metadata into obj from storage.objects o where o.bucket_id = 'rikaz-files' and o.name = fr.storage_path;
       if obj is null then raise exception 'لم يكتمل رفع الملف «%»؛ أعد المحاولة', fr.name; end if;
-      if coalesce(obj.metadata->>'size','') = '' or (obj.metadata->>'size')::bigint > lim then raise exception 'حجم الملف «%» يتجاوز الحد المسموح', fr.name; end if;
+      if coalesce(obj.metadata->>'size','') = '' or (obj.metadata->>'size')::bigint > lim then raise exception 'حجم الملف «%» يتجاوز ا��حد المسموح', fr.name; end if;
       if fr.source_type = 'evt_pending' then
         update files set source_type = 'evt_app', source_id = new.id, category = fid, size_bytes = (obj.metadata->>'size')::bigint where id = fr.id;
       end if;

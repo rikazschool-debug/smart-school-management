@@ -151,7 +151,7 @@ insert into public.au_recipients values
  ('owner','مدير النظام','is_org_owner',false),('principal','مدير المدرسة','memberships role principal',false),('vice','وكيل المدرسة','vice_principal',false),
  ('dept_head','مسؤول القسم','dept_head + department',false),('accountant','المحاسب','perm_allows student_finance',false),('hr_officer','مسؤول الموارد البشرية','perm_allows hr_*',false),
  ('counselor','المرشد الطلابي','counselor',false),('supervisor','المشرف التربوي','supervisor_teachers',false),('teacher','المعلم','teacher_assignments',false),
- ('staff','موظف محدد','people_pick',false),('requester','منشئ ال��لب','payload.requester',false),('handler','المعالج','payload.handler',false),
+ ('staff','موظف محدد','people_pick',false),('requester','منشئ الطلب','payload.requester',false),('handler','المعالج','payload.handler',false),
  ('organizer','المنظم','payload.organizer',false),('manager','المدير المباشر','hr_assignments',false),('employee','الموظف','payload.employee',false),('nurse','التوجيه الصحي','nurse',false),
  ('guardian','ولي الأمر','student_guardians — إجراءات مصرح بها فقط',false);
 create table public.au_trigger_types (code text primary key, label text not null, available boolean not null default false, note text);

@@ -145,7 +145,7 @@ export function solve(input: TTInput, opt: SolveOptions): SolveResult {
   const needT = new Map<string, number>();
   units.forEach((u, i) => {
     const tc = t(u), before = (needT.get(u.teacher) ?? 0) + (cnt.get(`tw|${u.teacher}`) ?? 0);
-    if (before + u.size > tc.weekly_max!) dead.set(i, "يتجاوز النص��ب الأسبوعي للمعلم");
+    if (before + u.size > tc.weekly_max!) dead.set(i, "يتجاوز النصاب الأسبوعي للمعلم");
     else needT.set(u.teacher, (needT.get(u.teacher) ?? 0) + u.size);
     if (!statics[i]!.length) dead.set(i, "لا يوجد موضع يحقق القيود الإلزامية (التوافر أو القاعة أو الحصص المثبتة)");
   });
@@ -230,7 +230,7 @@ export function solve(input: TTInput, opt: SolveOptions): SolveResult {
   const status: SolveResult["status"] = complete ? "done" : proven ? (out.length ? "partial" : "infeasible") : timedOut ? "timeout" : "partial";
   const note = status === "done" ? "اكتمل التوزيع وفق كل القيود الإلزامية."
     : status === "timeout" ? "انتهى وقت البحث؛ هذا لا يعني استحالة الحل. يمكن إعادة التوليد."
-    : proven ? "بعض الحصص لا موضع لها وفق القيود الإلزامية؛ الأسباب أدناه. النتيجة جزئية ولا تخالف أي قيد إلزامي."
+    : proven ? "بعض الحصص لا موضع لها وفق القيود الإلزامية؛ ا��أسباب أدناه. النتيجة جزئية ولا تخالف أي قيد إلزامي."
     : "تعذر إكمال التوزيع ضمن حدود البحث؛ النتيجة جزئية ولا تخالف أي قيد إلزامي.";
   return { status, slots: out, kept, perCourse, teacherLoads, softMisses: [...new Set(softMisses)], nodes: iter, ms: Date.now() - t0, note };
 }

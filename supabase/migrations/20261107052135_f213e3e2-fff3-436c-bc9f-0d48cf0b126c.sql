@@ -317,7 +317,7 @@ declare v gv_visits; side text; mgr boolean; rec boolean; d date; t time; why te
   if _rev is not null and _rev <> v.rev then raise exception 'تغيّرت هذه الزيارة منذ فتحها، حدّث الصفحة' using errcode='40001'; end if;
   prev := v.status; tell_school := side='guardian';
   if _action = 'confirm' then
-    if side is null or v.status not in ('pending','proposed') or v.awaiting is distinct from side then raise exception 'لا يمكنك تأكيد هذه الزيارة الآن'; end if;
+    if side is null or v.status not in ('pending','proposed') or v.awaiting is distinct from side then raise exception 'لا يمكنك تأكيد ��ذه الزيارة الآن'; end if;
     if (v.slot_date + v.slot_time) <= nowl then raise exception 'هذا الموعد مضى، اقترح موعدًا آخر'; end if;
     if side='school' then
       host := coalesce(host, v.host_id);

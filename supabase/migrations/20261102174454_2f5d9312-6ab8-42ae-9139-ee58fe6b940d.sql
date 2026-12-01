@@ -463,7 +463,7 @@ declare m adm_meetings; x adm_meeting_members; pu int; begin
       update adm_meetings set screen_sharer=null, screen_since=null where id=_id;
       if pu is not null then insert into adm_meeting_revocations(meeting_id, user_id, uid, kind) values (_id, _user, pu + 100000, 'screen'); end if;
     end if;
-  else raise exception 'إجراء غير صالح'; end if;
+  else raise exception 'إجراء غير صا��ح'; end if;
 end $$;
 
 -- roster for the room (participants only)

@@ -60,7 +60,7 @@ begin
    "acceptance":"حالة إنجاز، وسبب عند التأخر أو التعذر، ووصف الدليل إن وُجد، وحالة أثر مستقلة؛ غياب الدليل ليس ضعفًا في الأداء.",
    "note":"نموذج داخلي من إعداد ركاز.",
    "refs":[{"s":"moe","use":"متابعة تنفيذ الخطط الإشرافية","limits":"صياغة داخلية."}],
-   "spec":{"approve":"principal","autofill":["الخطة","الموعد"],"create":["supervisor","principal"],"steps":true,"sections":[
+   "spec":{"approve":"principal","autofill":["الخطة","الم��عد"],"create":["supervisor","principal"],"steps":true,"sections":[
     {"title":"الإجراء","fields":[
       {"key":"plan_ref","label":"الخطة المرتبطة","type":"text","required":true},
       {"key":"action","label":"الإجراء المتابَع","type":"text","required":true},
@@ -242,7 +242,7 @@ begin
    "spec":{"approve":"none","teacher":true,"create":["supervisor"],"steps":true,"sections":[
     {"title":"العمل","fields":[
       {"key":"work_kind","label":"نوع العمل","type":"select","required":true,"options":["تحضير","ورقة عمل","اختبار","واجب","خطة علاجية","أخرى"]},
-      {"key":"work_ref","label":"مرجع العمل الأصلي","type":"text","required":true,"help":"رابط ��و معرّف السجل الأصلي؛ لا يُنسخ."}]},
+      {"key":"work_ref","label":"مرجع العمل الأصلي","type":"text","required":true,"help":"رابط أو معرّف السجل الأصلي؛ لا يُنسخ."}]},
     {"title":"البنود الوصفية","fields":[
       {"key":"review","label":"جوانب العمل","type":"indicators","evidence":"optional",
        "levels":["يحتاج استكمالًا","مكتمل جزئيًا","مكتمل"],
