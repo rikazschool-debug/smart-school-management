@@ -13,7 +13,7 @@ export const ar: Dict = {
   "prefs.toLight": "التبديل إلى المظهر الفاتح",
   "prefs.toDark": "التبديل إلى المظهر الداكن",
   "prefs.language": "اللغة",
-  "prefs.toEnglish": "التبديل إلى الإنجليزية",
+  "prefs.toEnglish": "التبديل إلى ا��إن��ليزية",
   "prefs.toArabic": "التبديل إلى العربية",
 
   "header.menu": "القائمة",

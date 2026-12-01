@@ -166,7 +166,7 @@ try {
   const inf = await R(p1, "evt_app_act", { _id: A2b.id, _rev: A2b.rev, _action: "info", _message: "أرفق صحة تاريخ الميلاد" });
   check("33 request more info (message to applicant)", inf.d?.status === "info_needed", inf.e);
   const t2 = (await admin.rpc("_evt_public_track", { _code: a2.track, _ip: "ip-t" })).data as any;
-  check("34 tracking link shows status + message + editable answers", t2.status === "info_needed" && t2.can_update && t2.message === "أرفق صحة تاريخ الميلاد" && t2.fields?.length > 0, t2);
+  check("34 tracking link shows status + message + editable answers", t2.status === "info_needed" && t2.can_update && t2.message === "أ��فق صحة تاريخ الميلاد" && t2.fields?.length > 0, t2);
   check("35 wrong tracking code reveals nothing", ((await admin.rpc("_evt_public_track", { _code: "0".repeat(48), _ip: "ip-t" })).data as any).error === "invalid");
   const up = (await admin.rpc("_evt_public_update", { _code: a2.track, _ip: "ip-t", _rev: t2.rev, _action: "update", _answers: { pname: "لمى الخارجية", bdate: "2015-02-02", gphone: "0555000111", level: "متوسط", agree: true } })).data as any;
   check("36 applicant completes info → back to review", up.ok && (await admin.from("evt_applications").select("status").eq("id", A2b.id).single()).data!.status === "review", up);

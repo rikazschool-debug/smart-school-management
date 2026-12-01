@@ -491,7 +491,7 @@ begin
     if e.status not in ('draft','returned') then raise exception 'يُلغى المصروف قبل تقديمه فقط'; end if;
     if e.created_by <> me then raise exception 'غير مصرح' using errcode='42501'; end if;
     nxt := 'cancelled';
-  else raise exception 'إجراء غير معروف'; end if;
+  else raise exception 'إجراء غير م��رو��'; end if;
   update pc_expenses set status=nxt, rev=rev+1, updated_at=now(),
     submitted_at = case when nxt='submitted' then now() else submitted_at end,
     reviewed_by = case when nxt='in_review' then me else reviewed_by end,

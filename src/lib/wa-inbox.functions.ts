@@ -412,7 +412,7 @@ export const waTransfer = createServerFn({ method: "POST" })
       // no answer: outcome unknown — verify, never resend
     }
     try { return { id: t.id, reopened, ...(await verifyJob(a, t.id)) }; }
-    catch { await a.rpc("_wa_transfer_finish" as never, { _id: t.id, _status: "unknown", _error: "تعذّر التحقق من WATI", _observed: null } as never); return { id: t.id, status: "unknown", error: "تعذّر التحقق من WATI" }; }
+    catch { await a.rpc("_wa_transfer_finish" as never, { _id: t.id, _status: "unknown", _error: "تعذّر التحقق من WATI", _observed: null } as never); return { id: t.id, status: "unknown", error: "��عذّر التحقق من WATI" }; }
   });
 
 /** Re-check an unresolved transfer against WATI (actor or anyone with access to the chat). */

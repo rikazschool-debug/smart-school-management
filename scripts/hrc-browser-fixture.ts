@@ -27,7 +27,7 @@ for (const t of Object.keys(NAMES)) {
 }
 const oc = createClient(env.VITE_SUPABASE_URL, PK, { auth: { persistSession: false }, global: { fetch: shim as any } });
 await oc.auth.signInWithPassword({ email: users.owner!.email, password: pw });
-const org = (await oc.rpc("create_organization", { _org_name: "مؤسسة تج��بة العقود", _school_name: "فرع العقود" })).data as string;
+const org = (await oc.rpc("create_organization", { _org_name: "مؤسسة تجربة العقود", _school_name: "فرع العقود" })).data as string;
 const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
 for (const [u, r] of [["hrd", "student_affairs"], ["hra", "student_affairs"], ["pr", "principal"], ["t1", "teacher"]]) await admin.from("memberships").insert({ user_id: users[u]!.id, org_id: org, school_id: A, role: r });
 const g = async (u: string, sec: string, a: string) => { const r = await oc.rpc("perm_override_set", { _org: org, _user: users[u]!.id, _section: sec, _action: a, _effect: "grant", _scope: "branch", _reason: "تجربة" }); if (r.error) console.log(r.error); };

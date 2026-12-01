@@ -291,7 +291,7 @@ returns void language plpgsql security definer set search_path to 'public' as $$
 declare c conversations; begin
   c := _cg_admin(_conv);
   if _role not in ('moderator','member') then raise exception 'دور غير صالح'; end if;
-  if not exists(select 1 from conversation_members m where m.conversation_id=_conv and m.user_id=_user and m.left_at is null) then raise exception 'ل��س عضوًا'; end if;
+  if not exists(select 1 from conversation_members m where m.conversation_id=_conv and m.user_id=_user and m.left_at is null) then raise exception 'ليس عضوًا'; end if;
   insert into conv_member_overrides(conversation_id, user_id, role, actor) values (_conv, _user, _role, auth.uid())
     on conflict (conversation_id, user_id) do update set role=_role, actor=auth.uid(), updated_at=now();
   perform _audit(c.org_id, c.school_id, _conv, null, 'role_change', jsonb_build_object('user', _user, 'role', _role));

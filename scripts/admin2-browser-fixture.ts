@@ -59,7 +59,7 @@ async function setup() {
   await ins("school_day_settings", { study_days: [0, 1, 2, 3, 4, 5, 6] });
   const P2 = await ins("periods", { sort_order: 1, name: "الحصة الثالثة", start_time: "09:30", end_time: "10:00" });
   const year = await ins("academic_years", { name: "1448", start_date: addDays(today, -60), end_date: addDays(today, 200), is_current: true });
-  const stage = await ins("stages", { name: "مت��سط" }); const grade = await ins("grades", { name: "الأول", stage_id: stage.id });
+  const stage = await ins("stages", { name: "متوسط" }); const grade = await ins("grades", { name: "الأول", stage_id: stage.id });
   const subj = await ins("subjects", { name: "رياضيات" });
   const tch = await ins("teachers", { full_name: "معلم لديه حصة", user_id: t1.id });
   const sec = await ins("sections", { name: "أ", grade_id: grade.id, year_id: year.id, capacity: 30 });

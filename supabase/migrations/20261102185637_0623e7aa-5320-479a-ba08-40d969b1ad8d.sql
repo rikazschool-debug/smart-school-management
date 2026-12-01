@@ -148,7 +148,7 @@ declare tt record; co record; per record; te record; days int[]; ref date; c rec
 create or replace function public.check_slot() returns trigger language plpgsql security definer set search_path=public as $$
 declare tt record; p text; begin
   select * into tt from timetables where id=new.timetable_id;
-  if tt.status <> 'draft' then raise exception 'لا يمكن تعديل جدول منشور؛ أنشئ نسخة تعديل م��ه'; end if;
+  if tt.status <> 'draft' then raise exception 'لا يمكن تعديل جدول منشور؛ أنشئ نسخة تعديل منه'; end if;
   new.school_id := tt.school_id;
   new.section_id := (select section_id from courses where id=new.course_id);
   -- pin toggle only: no re-placement
