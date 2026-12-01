@@ -237,7 +237,7 @@ declare t support_tickets; mgr boolean; me boolean; to_s text; days int; d jsonb
     if not (me or mgr) or t.status not in ('resolved','closed') then raise exception 'إجراء غير متاح'; end if;
     if length(trim(coalesce(_reason,''))) < 3 then raise exception 'اذكر سبب إعادة الفتح'; end if;
     select coalesce((select s.reopen_days from support_settings s where s.org_id is not distinct from (case when t.scope='platform' then null else t.org_id end)), 7) into days;
-    if me and not mgr and coalesce(t.resolved_at, t.updated_at) < now() - make_interval(days => days) then raise exception 'انتهت مهلة إعادة الفتح (% أيام)؛ أنشئ تذكرة جديدة', days; end if;
+    if me and not mgr and coalesce(t.resolved_at, t.updated_at) < now() - make_interval(days => days) then raise exception 'ا��تهت مهلة إعادة الفتح (% أيام)؛ أنشئ تذكرة جديدة', days; end if;
     to_s := 'in_progress'; update support_tickets set status='in_progress', resolved_at=null, closed_at=null where id=_ticket;
   elsif _action='cancel' then
     if t.status in ('closed','cancelled') then raise exception 'إجراء غير متاح'; end if;

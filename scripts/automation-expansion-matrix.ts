@@ -33,7 +33,7 @@ for (const [menu, rows] of groups) {
   const ss = rows.map((c) => byApi.get(c.key));
   L.push(`| ${menu} | ${rows.length} | ${count(ss, "tested")} | ${count(ss, "covered")} | ${count(ss, "excluded")} | ${ss.filter((s) => !["tested", "covered", "excluded"].includes(s.status)).length} |`);
 }
-L.push("", "## ��لت��صيل لكل مورد — بلا تداخل", "", "| القسم | المورد | المفتاح | الحالة الفعلية | مصدر الأتمتة / المغطّي | الخدمة / السبب |", "|---|---|---|---|---|---|");
+L.push("", "## التفصيل لكل مورد — بلا تداخل", "", "| القسم | المورد | المفتاح | الحالة الفعلية | مصدر الأتمتة / المغطّي | الخدمة / السبب |", "|---|---|---|---|---|---|");
 for (const c of catalog) { const s = byApi.get(c.key); L.push(`| ${c.menu} | ${txt(c.label)} | \`${c.key}\` | ${state[s.status] ?? txt(s.status)} | ${txt(s.covered_by ?? s.event_code)} | ${txt(s.reason ?? s.service)} |`); }
 L.push("", "## المصادر الداخلية غير المصنفة كمورد API مستقل", "", "| المصدر | الحدث | الحالة | السبب / الخدمة |", "|---|---|---|---|");
 for (const s of sources.filter((s) => !String(s.key).startsWith("api:"))) L.push(`| ${txt(s.label)} | ${txt(s.event_code ?? s.key)} | ${state[s.status] ?? txt(s.status)} | ${txt(s.reason ?? s.service)} |`);

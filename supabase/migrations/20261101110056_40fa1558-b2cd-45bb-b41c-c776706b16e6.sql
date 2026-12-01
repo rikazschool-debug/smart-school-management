@@ -251,7 +251,7 @@ create or replace function public.scan_attendance(_school uuid, _token text) ret
 declare c student_cards; s students; p attendance_policies; d date := public.school_today(); lt time := (now() at time zone 'Asia/Riyadh')::time;
   day attendance_days; r record; info jsonb;
 begin
-  if not public.att_gate(_school) then raise exception 'غير م��رح بتسجيل الحضور'; end if;
+  if not public.att_gate(_school) then raise exception 'غير مصرح بتسجيل الحضور'; end if;
   select * into c from student_cards where token = trim(_token);
   if c.id is null then return jsonb_build_object('result','rejected','message','بطاقة غير معروفة'); end if;
   select * into s from students where id=c.student_id;

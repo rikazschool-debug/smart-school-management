@@ -16,7 +16,7 @@ async def main():
             await sign_in(o, B, F["users"]["co"], F["pw"]); await o.wait_for_function("location.pathname.startsWith('/app')", timeout=30000); await o.goto(B + "/app/student-guidance")
             try:
                 await o.get_by_role("button", name="الجلسات والمتابعات").click()
-                await expect(o.get_by_text("إدارة ��لوقت").first).to_be_visible(timeout=20000); check(f"{tag}: agenda shows today's group session", True)
+                await expect(o.get_by_text("إدارة الوقت").first).to_be_visible(timeout=20000); check(f"{tag}: agenda shows today's group session", True)
                 await expect(o.get_by_text("لم يحضر").first).to_be_visible(); check(f"{tag}: absent participant marked", True)
                 if tag == "desk": await o.screenshot(path=SH + "agenda_desk.png")
                 await o.get_by_role("button", name="الحالات ودراسة الحالة").click(); await o.get_by_role("button", name="سارة المحالة").first.click()

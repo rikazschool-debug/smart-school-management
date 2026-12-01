@@ -730,7 +730,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 
 ## 2026-11-07 — Guardian & student overview, branch payment settings (batch 3, item 2–3a)
 - Built: guardian home = all linked children across the group's schools (family_children); per-child page /app/child/$id (family_child: timetable from latest published schedule, section classrooms, homework, own visits, finance). Student home reuses the same overview without finance/visits.
-- Finance: fin_student_accounts / fin_student_payments (service-only writes, empty until the financial link) → «بانتظ��ر الربط المالي»; fin_branch_pay per branch (owner-only fin_pay_save, IBAN SA+22 digits, https links, logged in fin_pay_log). Opening a payment link never confirms a payment.
+- Finance: fin_student_accounts / fin_student_payments (service-only writes, empty until the financial link) → «بانتظار الربط المالي»; fin_branch_pay per branch (owner-only fin_pay_save, IBAN SA+22 digits, https links, logged in fin_pay_log). Opening a payment link never confirms a payment.
 - Tested: family-e2e 24/24 (server), family-journey 22/22 (browser, desktop + 390px). Test data removed.
 - Open: payment confirmation source (external financial system); real C-Smart sync.
 
@@ -821,7 +821,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 
 ## 2026-11-08 — Demo buttons on published site + platform owner login
 - Demo account buttons now show on preview and published site (user request).
-- Platform owner account owner@platform.rikaz.app added via platform_admins insert; own private password (not the shared demo password), entered on the login page under ��مالك المنصة». Verified: sign-in reaches «لوحة أدمن المنصة».
+- Platform owner account owner@platform.rikaz.app added via platform_admins insert; own private password (not the shared demo password), entered on the login page under «مالك المنصة». Verified: sign-in reaches «لوحة أدمن المنصة».
 
 ## 2026-11-08 — Group owner ID sign-in
 - org_owner_identity (RPC-only) + platform_org_save: platform owner edits org name and owner name/ID/mobile; _idl_resolve includes active org owners. Verified via UI save + resolve (test values removed).
@@ -925,7 +925,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - لا يعدّل أحد بيانات الطلاب أو أولياء الأمور أو الكادر غير مالك المجموعة، أو من يمنحه المالك «تعديل» في شجرة الصلاحيات (people_family.edit / people_staff.edit). أُزيل التعديل الافتراضي عن شؤون الطلاب (القاعدة الأساسية + قالب «شؤون الطلاب»)؛ يبقى العرض. الاختبار: staff-dir-e2e 24/24، accounts-e2e 23/23.
 
 ## Nov 10 2026 — إنشاء حسابات الدخول
-- إنشاء الحسابات يدويًا (حسابات الكادر، إصدار كلمة مرور الطالب، زر «إنشاء حساب دخول») لمالك ال��جموعة فقط، ويُرفض من الخادم لغيره. إضافة طالب تضيف ولي الأمر (الاسم + الهوية إلزاميان، الجوال اختياري) وتنشئ الحسابين تلقائيًا بالهوية لمن لديه صلاحية تعديل الطلاب. ولي أمر بلا جوال = «بيانات ناقصة» حتى يُضاف الجوال فيُنشأ حسابه وتُرسل رسالة واتساب واحدة (acct_outbox). تحقق المتصفح: المالك أضاف طالبًا بلا جوال لولي الأمر ثم أضاف الجوال (رسالة بانتظار القالب)؛ المدير وشؤون الطلاب رُفضوا من الخادم. accounts-e2e 23/23، people-import 20/20.
+- إنشاء الحسابات يدويًا (حسابات الكادر، إصدار كلمة مرور الطالب، زر «إنشاء حساب دخول») لمالك المجموعة فقط، ويُرفض من الخادم لغيره. إضافة طالب تضيف ولي الأمر (الاسم + الهوية إلزاميان، الجوال اختياري) وتنشئ الحسابين تلقائيًا بالهوية لمن لديه صلاحية تعديل الطلاب. ولي أمر بلا جوال = «بيانات ناقصة» حتى يُضاف الجوال فيُنشأ حسابه وتُرسل رسالة واتساب واحدة (acct_outbox). تحقق المتصفح: المالك أضاف طالبًا بلا جوال لولي الأمر ثم أضاف الجوال (رسالة بانتظار القالب)؛ المدير وشؤون الطلاب رُفضوا من الخادم. accounts-e2e 23/23، people-import 20/20.
 
 ## Nov 10 2026 — الفصول الرقمية: الأقسام والعضوية
 - داخل الفصل الرقمي أربعة أقسام في الصفحة والقائمة الجانبية: المواد والمعلمون، الطلاب، أولياء الأمور، مجموعة الفصل. المدير/المالك/الوكيل/شؤون الطلاب يرون الأربعة؛ المعلم بلا قائمة أولياء الأمور؛ ولي الأمر والطالب «المواد والمعلمون» فقط، ويحجب الخادم قوائم الطلاب وأولياء الأمور عنهم. ولي الأمر يدخل الفصل تلقائيًا بالعلاقة الموثّقة وتسكين ابنه، ويتبعه عند النقل، ويدخل أكثر من فصل إن تعدد الأبناء. رابط مجموعة الفصل يظهر لأعضائها فقط ولا يضيف أعضاء. classroom-room-e2e 42/42؛ تحقق المتصفح: مدير وولي أمر.
@@ -1005,7 +1005,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - سياسات الجدول والمقررات والإعداد الأكاديمي تحسب نطاق المستخدم مرة لكل طلب (_ws_*_schools)؛ عولج انتهاء مهلة قراءة حصص الجدول.
 - الأدلة: workspace-perm-e2e 47/47، rls-e2e 94/94، admin2-e2e 45/45، timetable-e2e 31/31، scope-e2e 37/37، admin-e2e 51/51، base-tools 23/23، placement 21/21، perm7 20/20؛ فحص متصفح لموظف بعرض المناوبات فقط + تعديل الإعداد.
 
-## 2026-11-11 — تنظيم ش��رة الصلاحيات (prompt-337)
+## 2026-11-11 — تنظيم شجرة الصلاحيات (prompt-337)
 - فحص الكتالوج الفعلي: 14 قسمًا رئيسيًا و86 قسمًا فرعيًا؛ لا مفاتيح مكررة ولا أسماء فرعية مكررة داخل نفس القسم الرئيسي.
 - إزالة قائمة التخصيص المكررة من شاشة الموظف، واعتماد شجرة مشتركة واحدة ذات تنقل رئيسي وعدّادات وبحث عام وأقسام فرعية قابلة للطي وإلغاء مؤكد؛ لا تغيير لصلاحيات الحسابات أو قواعد الخدمة.
 - الأدلة: 11 اختبارًا ناجحًا للاختيار والإلغاء والتصفية والقواعد؛ فحص معزول للشجرة على الكمبيوتر والجوال دون تجاوز عرض الشاشة. آخر فحص للمعاينة ناجح؛ رحلة الحفظ بحساب فعلي غير متاحة للتحقق في Supabase الخارجي.
@@ -1236,7 +1236,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 - prompt-492: «إسناد سريع» tab removed from the duties page (stored adm_duty_quick rows kept, no UI).
 
-- prompt-493: ترتيب أعمدة سجل الكادر من اليمين إلى اليسار، وإضافة مؤشر «أخرى» للخدمات المساندة والفئات غير المطابقة، وخمسة فلاتر متعد��ة الاختيار بدل محددات العرض القديمة. لا تغييرات في البيانات أو الحسابات أو الصلاحيات، ولا نشر.
+- prompt-493: ترتيب أعمدة سجل الكادر من اليمين إلى اليسار، وإضافة مؤشر «أخرى» للخدمات المساندة والفئات غير المطابقة، وخمسة فلاتر متعددة الاختيار بدل محددات العرض القديمة. لا تغييرات في البيانات أو الحسابات أو الصلاحيات، ولا نشر.
 
 - prompt-494: قوائم نوع الوثيقة والخدمة واتجاه عربي، مع إبقاء الأنواع المحفوظة والمرفقات وحقول الشراكة والبيانات الاختيارية دون تغيير قاعدة البيانات أو صلاحياتها. لم يُنشر التحديث ولم يُتحقق من الحفظ والرفع بحساب مسجّل.
 
@@ -1407,7 +1407,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - قراءة على دفعات حقيقية: نافذة GUC (_au_lo/_au_hi/_au_ex/_au_lim) داخل _api_rows..v4 (صارت plpgsql مع force_custom_plan)؛ 50,000 طالب: 51 دفعة، 50,000/50,000 فريدة، 3 مسوح متزامنة مع إدراج = 50,050 لكل مسح، 0 أخطاء. المستكشف التفاعلي يتوقف عند 20,000 ويعلن «مقتطع».
 - المطابقة المالية الكاملة: _au_fin_parity (خدمي فقط) → automation-fin-parity-e2e 18/18: 12,518/12,518، 0 اختلاف؛ بصمة دالتي الرصيد في _au_fin_guard. _sf_balance لم يتغير.
 - فصل القراءة عن التشغيل: قسم au_data (اجتماعات/تعاميم/بوابة)، منح صريح فقط، لا يمنح التنظيم/النشر/التشغيل.
-- تغطية التكاملات: أقسام au_* مسجلة «مستبعدة» مع السب��؛ api/api2/api3 ناجحة. انحدار الأتمتة كله ناجح (phase6 82/82 بعد تحديث عدد البنود).
+- تغطية التكاملات: أقسام au_* مسجلة «مستبعدة» مع السبب؛ api/api2/api3 ناجحة. انحدار الأتمتة كله ناجح (phase6 82/82 بعد تحديث عدد البنود).
 
 ## الأتمتة — المرحلة C (المستلمون والمسؤوليات) — اختبار فقط
 - مجموعات مستلمين بثماني طرق + بديل + حذف تكرار + إعادة تحقق؛ تسجيل no_recipient بدل الاختيار العشوائي؛ مسؤوليات دائمة للمدرسة/الوثيقة/المركبة بدوال مدير النظام.
@@ -1477,7 +1477,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - حذف أتمتة D وE و4ب ثم مجموعة «اختبار المالية» المتبقية: نسختان احتياطيتان جديدتان استُعيدتا معزولتين (474 جدولًا، 834 علاقة)، ثم معاملة واحدة لكل حذف بالإجراء المعتمد. النتيجة: مجموعتان و6 مدارس، 11,913 صفًا محميًا بلا فرق.
 - إصلاح: publish_timetable يعيد فحص تعارض المناوبات بعد تبديل الجدول المعتمد (admin2 D7، timetable 31/31).
 - أدلة: السيناريو 10 من الواجهة 6/6، سند كاملًا 10/10، admin 51، admin2 45، admin-gaps 6، supervision 91، homework 37، homework2 25، hw-closure 30، lesson-att 40، evt 75، evt-forms 38، evt-closure 43، attendance 106، rls 96، comm 95، people 30، perm7 20، student-finance 32، hr 25، maint 32، pc 31/32 (مؤجل أمنيًا).
-- غير متحقق: supervision3-e2e (حساباته الاصطناعية الست محذوفة ويمنع إنشاء غيرها). ثلاثة ترحيلات في المشروع غير مطبقة على الاختبار بانتظار قرار. ��ا إنتاج ولا نشر ولا إرسال ولا تفعيل قواعد.
+- غير متحقق: supervision3-e2e (حساباته الاصطناعية الست محذوفة ويمنع إنشاء غيرها). ثلاثة ترحيلات في المشروع غير مطبقة على الاختبار بانتظار قرار. لا إنتاج ولا نشر ولا إرسال ولا تفعيل قواعد.
 
 ## 2026-11-30 — Schools & academic years (stage 1–2, partial, test DB only)
 - schools.kind/activity + org_school_set_kind; academic_years.status/approved_at/approved_by + school_year_approve; existing years backfilled by date (no data removed).
@@ -1528,7 +1528,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - النقل: بطاقتا مقسم وواتي في «التكاملات وواجهات API»؛ «إدارة التكامل» تفتح نفس إعدادات مقسم ونفس ربط موظفي/فرق واتي. «إعدادات مقسم» أُزيلت من قسم المكالمات (الرابط القديم يُحوَّل للمالك)، وزر الربط في صندوق واتساب صار «إدارة التكامل». لا تغيير في وظائف التشغيل أو عناوين استقبال الأحداث أو صلاحيات الموظفين.
 - الإعداد ≠ التحقق: «تم التحقق» فقط بعد اختبار ناجح بعد آخر تغيير. تغيير الرابط الأساسي لمقسم دون مفتاح جديد يُبقي المفتاح المحفوظ بعد اختباره على الرابط الجديد.
 - المتصفح (مجموعة اختبار معزولة mqb-، حُذفت بعد الاختبار): 22/22 (المالك: البطاقات، فتح الإعدادات الحالية، اختبار بلا ربط محفوظ، تحويل الرابط القديم، القائمة؛ الموظف: المكالمات كما هي، لا رابط إدارة، صفحة التكاملات ممنوعة؛ الخادم يرفض الموظف ومالك مجموعة أخرى والكاتبات الداخلية).
-- إعادة الأحداث (معاملة مُلغاة): 6/6 — حالة رسالة واتي تُحدَّث مرة واحدة ولا ترجع للخلف، حدث واتي يُخزَّن مرة واحدة، مكالمة مقسم صف واحد بالحالة الأخيرة، ربط واحد لكل خدمة. تأكدنا من عدم بقاء أي أثر.
+- إعادة الأحداث (معاملة مُلغاة): 6/6 �� حالة رسالة واتي تُحدَّث مرة واحدة ولا ترجع للخلف، حدث واتي يُخزَّن مرة واحدة، مكالمة مقسم صف واحد بالحالة الأخيرة، ربط واحد لكل خدمة. تأكدنا من عدم بقاء أي أثر.
 - استقبال الأحداث: مفتاح خاطئ 401، حدث غير معروف بمفتاح صحيح «ignored» دون كتابة، رابط التسجيل برمز غير صالح 400.
 - اختبار المزود (قراءة فقط): فشل الاثنان بسبب القيم المحفوظة في هذه النسخة — مفتاح مقسم المحفوظ لا يُقرأ بمفتاح التشفير الحالي، ومفتاح المنصة الاحتياطي رُفض من مقسم (401/403)؛ عنوان خادم واتي المحفوظ غير صالح. لم تُجرَ مكالمة ولم تُرسل رسالة.
 - التقرير: docs/integrations/connected-services-20261201.md.

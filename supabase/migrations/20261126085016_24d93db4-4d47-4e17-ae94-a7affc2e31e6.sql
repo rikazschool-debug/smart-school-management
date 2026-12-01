@@ -123,7 +123,7 @@ insert into public.au_variables(event_code,key,label,type,options,source,lookup,
  ('ds.maintenance','title','عنوان الطلب','text',null,'mt_requests.title',null,null,'{}'),
 
  ('ds.hr_docs','record','نوع السجل','status','{document,contract}','وثيقة أو عقد',null,null,'{group}'),
- ('ds.hr_docs','doc_type','نوع الوثيقة','uuid',null,'hr_documents.type_id (غير السرية)','hr_doc_types',null,'{group}'),
+ ('ds.hr_docs','doc_type','نوع الوثيقة','uuid',null,'hr_documents.type_id (غي�� السرية)','hr_doc_types',null,'{group}'),
  ('ds.hr_docs','doc_type_name','اسم نوع الوثيقة','text',null,'hr_doc_types.name',null,null,'{}'),
  ('ds.hr_docs','contract_kind','نوع العقد','status','{fixed,open,part_time,temporary}','hr_contract_versions.data.kind (النسخة السارية)',null,null,'{group}'),
  ('ds.hr_docs','contract_no','رقم العقد','text',null,'hr_contracts.contract_no',null,null,'{}'),
@@ -210,7 +210,7 @@ select 'api:'||(c->>'key'), c->>'key', coalesce(c->>'menu','—'), c->>'sub', co
   when c->>'key' = 'fin_obligations' then 'مرتبط عبر «حسابات الطلاب» لكل طالب'
   when c->>'key' = 'org_documents' then 'مرتبط عبر «وثائق المجموعة والمدارس»'
   when c->>'key' = 'attendance' then 'مرتبط عبر «غياب الطلاب»'
-  when c->>'key' in ('building_maintenance','bus_maintenance') then 'مرتبط عبر «صيانة المباني وا��مركبات»'
+  when c->>'key' in ('building_maintenance','bus_maintenance') then 'مرتبط عبر «صيانة المباني والمركبات»'
   when c->>'key' = 'admin_tasks' then 'مرتبط عبر «التكليفات الإدارية»'
   when c->>'key' in ('payments','receipts','payment_requests','fin_summary') then 'ينعكس في أرصدة «حسابات الطلاب» (السداد المعتمد فقط)؛ المجاميع عبر الاستعلام'
   when c->>'key' = 'org_summary' then 'المؤشرات تُحسب بخطوة الاستعلام والتجميع'

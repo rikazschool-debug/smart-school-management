@@ -205,7 +205,7 @@ create or replace function public.wa_link_operator(_code text, _user uuid) retur
 declare o uuid := _wa_org(); b uuid;
 begin
   if not _wa_can(o) then raise exception 'forbidden'; end if;
-  if coalesce(_code,'') !~ '^[0-9a-fA-F]{24}$' then raise exception 'كود غير صالح'; end if;
+  if coalesce(_code,'') !~ '^[0-9a-fA-F]{24}$' then raise exception 'كود غير ��الح'; end if;
   select user_id into b from wa_operator_links where org_id=o and wati_id=_code;
   if _user is null then delete from wa_operator_links where org_id=o and wati_id=_code;
   else

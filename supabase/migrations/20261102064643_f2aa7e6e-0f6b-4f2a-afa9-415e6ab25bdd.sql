@@ -202,7 +202,7 @@ begin
   if p.status <> 'draft' then raise exception 'الخطة ليست مسودة'; end if;
   select count(*), coalesce(sum(weight),0) into n, sw from grade_plan_items where plan_id=_id;
   if n = 0 then raise exception 'أضف بندًا واحدًا على الأقل'; end if;
-  if sw <> p.total then raise exception 'مجموع الأوزان (%) لا يسا��ي مجموع الخطة (%)؛ لا يمكن اعتماد خطة غير متسقة', sw, p.total; end if;
+  if sw <> p.total then raise exception 'مجموع الأوزان (%) لا يساوي مجموع الخطة (%)؛ لا يمكن اعتماد خطة غير متسقة', sw, p.total; end if;
   update grade_plans set status='approved', approved_by=auth.uid(), approved_at=now(), updated_at=now() where id=_id;
 end $$;
 create or replace function public.gb_new_plan_version(_id uuid) returns uuid language plpgsql security definer set search_path=public as $$

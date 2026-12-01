@@ -122,7 +122,7 @@ async def main():
         mobile=await browser.new_context(locale='ar',viewport={'width':390,'height':844})
         m=await mobile.new_page();m.on('pageerror',lambda e:errors.append(str(e)))
         await sign_in(m,B,F['owner'],F['password'],'/app/automation?tab=channels')
-        await m.get_by_role('heading',name=re.compile('قوالب واتساب المعتمدة')).wait_for(timeout=30000)
+        await m.get_by_role('heading',name=re.compile('قوالب واتساب ��لم��تمدة')).wait_for(timeout=30000)
         await m.screenshot(path=str(D/'8_mobile_channels.png'))
         check('mobile channel page has no page-level horizontal overflow',await m.evaluate('document.documentElement.scrollWidth <= window.innerWidth+1'))
         check('no browser runtime errors',not errors)

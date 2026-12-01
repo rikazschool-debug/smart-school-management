@@ -322,7 +322,7 @@ create function public.sf_reverse(_student uuid,_collection uuid,_reason text) r
  select school_id into s from students where id=_student for update; perform _sf_guard(s,'setup');
  select * into c from sf_collections where id=_collection and student_id=_student for update;
  if c.id is null or length(btrim(coalesce(_reason,'')))<3 then raise exception 'اختر العملية وأدخل السبب'; end if;
- if c.accounting_confirmed then raise exception 'الع��س المحاسبي يتطلب اعتماد وافق'; end if;
+ if c.accounting_confirmed then raise exception 'العكس المحاسبي يتطلب اعتماد وافق'; end if;
  if c.status='reversed' then return; end if;
  update sf_collections set status='reversed',updated_at=now() where id=c.id;
  perform _sf_event(s,_student,'collection_reverse',c.id,to_jsonb(c),jsonb_build_object('amount',c.amount),_reason); end$$;
