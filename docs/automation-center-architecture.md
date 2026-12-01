@@ -27,7 +27,7 @@
 | دوال public | 2,145 |
 | migrations | 677 |
 | صفوف `sections` (الأقسام الرئيسية والفرعية) | 185 |
-| أقسام لها منح في `perm_role_grants` | 58 |
+| أق��ام لها منح في `perm_role_grants` | 58 |
 | أقسام مسجلة في دليل تغطية API (`_api_coverage`) | 101 |
 | منظمات / مدارس (اختبار، أغلبها اصطناعي) | 106 / 133 |
 | امتدادات متاحة | pg_cron 1.6.4، pg_net 0.20.4، pgcrypto، supabase_vault، pg_stat_statements |

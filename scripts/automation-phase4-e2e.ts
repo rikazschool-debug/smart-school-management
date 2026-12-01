@@ -97,7 +97,7 @@ try {
   try {
     const id = await rule("مالية للمدير", "fin.due.overdue", { steps: [{ type: "notify", recipients: ["principal"], title: "متأخرات للمدير" }], schedule: { type: "condition" } });
     await go(id); await tick();
-    check("sensitive finance alert not delivered to a principal without finance permission", (await notes(pr.id)).filter((n) => n.title === "متأخرات للمدير").length === 0); await off(id);
+    check("sensitive finance alert not delivered to a principal without finance permission", (await notes(pr.id)).filter((n) => n.title === "متأخرا�� للمدير").length === 0); await off(id);
   } catch (e: any) { check("finance recipient", false, e.message); }
   // restricted HR event never reaches a principal without HR permission
   try {

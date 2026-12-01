@@ -24,7 +24,7 @@ it("fills a catalog stage without changing any record", () => {
 });
 it("fills a grade with its matching school stage from one list, without a second stage picker", () => {
   const fill = vi.fn(); mount("grade", fill);
-  expect(screen.queryByLabelText("مرحلة الصف الجاه��")).toBeNull();
+  expect(screen.queryByLabelText("مرحلة الصف الجاهز")).toBeNull();
   fireEvent.change(screen.getByLabelText("الصف الجاهز"), { target: { value: "kg1" } });
   expect(fill).toHaveBeenLastCalledWith({ name: "KG1", sort_order: 1, stage_id: "school-kg" });
   fireEvent.change(screen.getByLabelText("الصف الجاهز"), { target: { value: "six" } });

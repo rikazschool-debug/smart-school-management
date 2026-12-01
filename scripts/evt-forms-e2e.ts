@@ -61,7 +61,7 @@ try {
   const pub = await R(ownerA, "evt_tpl_publish", { _org: OA, _school: null, _kind: "trip", _rev: sv.d.draft_rev });
   check("trip published v1", !pub.e && pub.d.version === 1, pub.e);
   const eff = await R(p1, "evt_tpl_effective", { _school: S1, _kind: "trip" });
-  check("new trip gets newest published form", eff.d.version === 1 && eff.d.source === "group" && eff.d.body.fields[0].label === "وسيلة النقل" && eff.d.body.core.title.label === "اسم الرحلة", eff.d);
+  check("new trip gets newest published form", eff.d.version === 1 && eff.d.source === "group" && eff.d.body.fields[0].label === "وسيلة النقل" && eff.d.body.core.title.label === "ا��م الرحلة", eff.d);
 
   // 3. create trip with transport answer → saved & shown in details
   const base = (kind: string, school: string, extra: any, tv: any) => ({ _p: { kind, school_id: school, title: "رحلة تجربة النماذج", target: { all: true }, sessions: [{ starts_at: soon(48) }], extra, tpl_version: tv,

@@ -526,7 +526,7 @@ update public.au_actions set note='غير جاهز: الطلبات الإدار�
 update public.au_actions set note='غير جاهز: التقارير تُولَّد عند الطلب في الشاشات ولا يوجد مخزن تقارير معتمد' where code='report';
 insert into public.au_actions(code,label,enabled,side_effects,service,risk,needs_human,readiness,note) values
  ('parallel','تنفيذ متوازٍ',true,'none','المحرك','low',false,'ready','2–3 فروع'),
- ('sequence','��نف��ذ متسلسل',true,'none','المحرك','low',false,'ready','ترتيب الخطوات')
+ ('sequence','تنفيذ متسلسل',true,'none','المحرك','low',false,'ready','ترتيب الخطوات')
  on conflict (code) do nothing;
 update public.au_recipients set available=true where code in ('assigner','assignee','owner','principal','vice','counselor','nurse','accountant','hr_officer','staff','requester','handler','organizer','employee','dept_head');
 update public.au_recipients set resolver='غير متاح: لا سياق معلم في الأحداث المرتبطة؛ البث لكل المعلمين ممنوع' where code='teacher';

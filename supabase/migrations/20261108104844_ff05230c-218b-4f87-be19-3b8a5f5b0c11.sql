@@ -312,7 +312,7 @@ grant execute on function public.evt_get(uuid) to authenticated;
 create or replace function public.evt_item_tpl_preview(_item uuid, _which text) returns jsonb language plpgsql stable security definer set search_path to 'public' as $$
 declare i evt_items; eff jsonb; cur jsonb; begin
   select * into i from evt_items where id=_item;
-  if i.id is null or not _evt_ok(_item, case when _which='apply' then 'forms' else 'edit' end) then raise exception 'غير ��تاح' using errcode='42501'; end if;
+  if i.id is null or not _evt_ok(_item, case when _which='apply' then 'forms' else 'edit' end) then raise exception 'غير متاح' using errcode='42501'; end if;
   if _which='apply' then
     if i.kind <> 'course' then raise exception 'غير متاح'; end if;
     eff := _evt_tpl_eff(i.school_id, 'apply');

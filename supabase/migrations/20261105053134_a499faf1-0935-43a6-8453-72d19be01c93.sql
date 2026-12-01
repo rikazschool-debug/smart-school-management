@@ -381,7 +381,7 @@ begin
   if e.user_id = auth.uid() then raise exception 'لا يسوّي الموظف رصيده'; end if;
   if _days is null or _days = 0 or abs(_days) > 365 then raise exception 'عدد الأيام غير صحيح'; end if;
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر سبب التسوية'; end if;
-  if nullif(btrim(coalesce(_key,'')),'') is null then raise exception 'مفتاح العملية مطلوب'; end if;
+  if nullif(btrim(coalesce(_key,'')),'') is null then raise exception 'مف��اح العملية مطلوب'; end if;
   if not exists(select 1 from hr_leave_types where id=_type and org_id=e.org_id) then raise exception 'غير موجود'; end if;
   perform 1 from hr_employees where id=_emp for update;
   if _days < 0 and _hr_lv_balance(_emp,_type,_year) + _days < 0 then raise exception 'التسوية تجعل الرصيد سالبًا'; end if;

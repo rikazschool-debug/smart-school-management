@@ -44,7 +44,7 @@ export const watiTest = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const r = await context.supabase.rpc("int_services_status" as never, { _org: data.orgId } as never);
     if (r.error) throw new Error("غير مصرح");
-    if (!(r.data as unknown as Status).wati.bound) return { ok: false as const, error: "واتساب (WATI) غير مربوط بهذه المجموع��" };
+    if (!(r.data as unknown as Status).wati.bound) return { ok: false as const, error: "واتساب (WATI) غير مربوط بهذه المجموعة" };
     const { watiProbe } = await import("./integration-services.server");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     let result: { ok: true; templates: number } | { ok: false; error: string };

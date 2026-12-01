@@ -426,7 +426,7 @@ declare r record; begin
   perform _audit(r.org_id, r.school_id, null, null, 'report_view', jsonb_build_object('report', _id, 'message', r.message_id, 'reason', 'مراجعة بلاغ'));
   -- only the reported message itself; never the rest of the conversation
   return query select coalesce(nullif(m.body,''), (select rv.body from message_revisions rv where rv.message_id=m.id order by rv.created_at desc limit 1), ''),
-    coalesce(p.full_name,'—'), coalesce(nullif(c.title,''), case c.kind when 'family' then 'محادثة أسرة' when 'student' then 'محادثة معلم وطالب' else 'محادثة خاصة' end), m.created_at, m.deleted_at is not null
+    coalesce(p.full_name,'—'), coalesce(nullif(c.title,''), case c.kind when 'family' then 'محادثة أسرة' when 'student' then 'محادثة معلم وطالب' else 'مح��دثة خاصة' end), m.created_at, m.deleted_at is not null
     from messages m join conversations c on c.id=m.conversation_id left join profiles p on p.id=m.sender_id where m.id=r.message_id;
 end $$;
 

@@ -351,7 +351,7 @@ declare v gv_visits; side text; mgr boolean; rec boolean; d date; t time; why te
     title := case side when 'guardian' then 'اعتذر ولي الأمر عن الزيارة' else 'رُفض طلب الزيارة' end;
   elsif _action = 'cancel' then
     if side is null or v.status not in ('pending','proposed','confirmed') then raise exception 'لا يمكن إلغاء هذه الزيارة'; end if;
-    if why is null then raise exception 'اذ��ر سبب الإلغاء'; end if;
+    if why is null then raise exception 'اذكر سبب الإلغاء'; end if;
     update gv_visits set status='cancelled', awaiting=null, decision_reason=why, rev=rev+1, updated_at=now() where id=v.id returning * into v;
     title := 'أُلغيت الزيارة';
   elsif _action = 'arrive' then

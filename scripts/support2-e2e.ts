@@ -120,7 +120,7 @@ try {
   // 14 escalation to platform
   const escP = await pr2.c.rpc("support_escalate", { _ticket: T, _title: "x", _body: "yyyyy", _client_key: null });
   const esc = await owner.c.rpc("support_escalate", { _ticket: T, _title: "خلل في حفظ الحضور", _body: "يحدث عند الحصة الثالثة فقط في فرع ب", _client_key: "e1" });
-  const esc2 = await owner.c.rpc("support_escalate", { _ticket: T, _title: "خلل في حفظ الحضور", _body: "يحدث عند الحصة الثالثة فقط ف�� فرع ب", _client_key: "e1" });
+  const esc2 = await owner.c.rpc("support_escalate", { _ticket: T, _title: "خلل في حفظ الحضور", _body: "يحدث عند الحصة الثالثة فقط في فرع ب", _client_key: "e1" });
   const P = esc.data as string;
   const [paGet, paInternal, ownInt] = await Promise.all([get(pa, P), get(pa, T), get(owner, T)]);
   const paJson = JSON.stringify(paGet.data ?? {});
