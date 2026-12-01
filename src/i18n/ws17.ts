@@ -354,7 +354,7 @@ const ar: Dict = {
   "hr.att.punchNow": "تسجيل بصمة الآن",
   "hr.att.punchOk": "سُجلت بصمتك (على بعد {d} م)",
   "hr.att.punchSchool": "مدرسة التسجيل",
-  "hr.att.rawPunches": "بصماتي الخام",
+  "hr.att.rawPunches": "بصم��تي الخام",
   "hr.att.shiftRange": "{shift} من {from} إلى {to}",
   "hr.att.showFrom": "عرض من",
   "hr.att.src.correction": "تصحيح معتمد",
@@ -468,7 +468,7 @@ const ar: Dict = {
   "hr.dev.keyNote": "انسخها الآن إلى برنامج الربط؛ لن يظهر المفتاح مرة أخرى، والمفتاح السابق توقف.",
   "hr.dev.keyRotated": "آخر تغيير للمفتاح: {date}",
   "hr.dev.lastOf": "آخرها {date}",
-  "hr.dev.lastPunch": "آخر س��ل وصل: ",
+  "hr.dev.lastPunch": "آخر سجل وصل: ",
   "hr.dev.lastSeen": "آخر اتصال: ",
   "hr.dev.linkDone": "رُبط الرقم ونُقلت {n} حركة إلى ملف الموظف",
   "hr.dev.linkMove": "ربط ونقل الحركات",
@@ -837,7 +837,7 @@ const ar: Dict = {
   "hr.imp.e.idDup": "رقم الهوية مكرر في الملف",
   "hr.imp.e.idExists": "رقم الهوية مسجل لموظف في المؤسسة",
   "hr.imp.e.mgrLinkFailed": "لم يُربط المسؤول المباشر لأن إضافة المدير (صف {row}) تعذّرت — صحّح الاختيار",
-  "hr.imp.e.mgrMissing": "رقم المسؤول المباشر غير موجود في المؤسسة أو الملف — اختر المسؤول",
+  "hr.imp.e.mgrMissing": "رقم المسؤول الم��اشر غير موجود في المؤسسة أو الملف — اختر المسؤول",
   "hr.imp.e.mgrNameMismatch": "اسم المسؤول المباشر لا يطابق رقمه — تأكد من الاختيار",
   "hr.imp.e.mgrNeedsFix": "المدير المختار (صف {row}) يحتاج تصحيحًا أولًا",
   "hr.imp.e.mgrNotAdded": "المدير المختار (صف {row}) لن يُضاف في هذه الدفعة — اختر غيره",
@@ -2765,7 +2765,7 @@ registerDict("en", en);
 
 type Tf = (key: string, params?: Params) => string;
 
-/** ترجمة مفتاح مع احتياط لنص عربي من خرائط مشتركة خارج نطاق هذه الدفعة (تُستعمل مع t من useT). */
+/** ترجمة مفتاح مع احتياط لنص عربي من خرائط مشتركة خارج ن��اق هذه الدفعة (تُستعمل مع t من useT). */
 export const lab = (t: Tf, key: string, fallback?: string | null): string => {
   const v = t(key);
   return v === key ? (fallback ?? key) : v;

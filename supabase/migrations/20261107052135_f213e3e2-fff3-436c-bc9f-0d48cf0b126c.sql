@@ -211,7 +211,7 @@ create or replace function public.gv_closure_add(_school uuid, _date date, _reas
 language plpgsql security definer set search_path to 'public' as $$
 begin
   if not _gv_ok(_school,'settings') then raise exception 'غير مصرح' using errcode='42501'; end if;
-  if _date is null or _date < school_today() then raise exception 'اختر تاريخًا قادمًا'; end if;
+  if _date is null or _date < school_today() then raise exception 'اختر ��اريخًا قادمًا'; end if;
   insert into gv_closures(school_id, on_date, reason, created_by) values (_school, _date, nullif(btrim(coalesce(_reason,'')),''), auth.uid())
     on conflict (school_id, on_date) do update set reason=excluded.reason;
 end $$;
@@ -348,7 +348,7 @@ declare v gv_visits; side text; mgr boolean; rec boolean; d date; t time; why te
     if side is null or v.status not in ('pending','proposed') or v.awaiting is distinct from side then raise exception 'لا يمكنك الرد على هذه الزيارة الآن'; end if;
     if why is null then raise exception 'اذكر السبب'; end if;
     update gv_visits set status=case side when 'guardian' then 'cancelled' else 'rejected' end, awaiting=null, decision_reason=why, rev=rev+1, updated_at=now() where id=v.id returning * into v;
-    title := case side when 'guardian' then 'اعتذر ولي ا��أمر عن الزيارة' else 'رُفض طلب الزيارة' end;
+    title := case side when 'guardian' then 'اعتذر ولي الأمر عن الزيارة' else 'رُفض طلب الزيارة' end;
   elsif _action = 'cancel' then
     if side is null or v.status not in ('pending','proposed','confirmed') then raise exception 'لا يمكن إلغاء هذه الزيارة'; end if;
     if why is null then raise exception 'اذكر سبب الإلغاء'; end if;
@@ -388,7 +388,7 @@ end $$;
 create or replace function public.gv_list(_school uuid, _view text, _q text default null, _status text default null, _from date default null, _to date default null)
 returns jsonb language plpgsql stable security definer set search_path to 'public' as $$
 declare q text := nullif(btrim(coalesce(_q,'')),''); begin
-  if auth.uid() is null then raise exception 'سجّل الدخول أولًا'; end if;
+  if auth.uid() is null then raise exception 'سجّل الد��ول أولًا'; end if;
   if _view = 'school' then
     if not _gv_ok(_school,'view') then raise exception 'غير مصرح' using errcode='42501'; end if;
     return coalesce((select jsonb_agg(_gv_row(v,'full') order by v.slot_date desc, v.slot_time desc) from (select * from gv_visits v where v.school_id=_school

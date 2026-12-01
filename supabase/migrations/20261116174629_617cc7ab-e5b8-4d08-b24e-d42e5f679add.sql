@@ -33,7 +33,7 @@ BEGIN
  IF pr IS NOT NULL AND pr NOT IN ('low','normal','high','urgent') THEN RAISE EXCEPTION 'أولوية غير صالحة'; END IF;
  IF length(note)>2000 OR length(tips)>2000 THEN RAISE EXCEPTION 'النص طويل جدًا'; END IF;
  CASE _action
-  WHEN 'triage' THEN IF old<>'sent' THEN RAISE EXCEPTION 'الفرز للإحالات ال��رسلة فقط'; END IF; nw:='triage';
+  WHEN 'triage' THEN IF old<>'sent' THEN RAISE EXCEPTION 'الفرز للإحالات المرسلة فقط'; END IF; nw:='triage';
   WHEN 'accept' THEN IF old NOT IN ('sent','triage') THEN RAISE EXCEPTION 'لا يمكن قبول الإحالة في مرحلتها الحالية'; END IF; nw:='accepted';
   WHEN 'needs_info' THEN IF old NOT IN ('sent','triage') THEN RAISE EXCEPTION 'لا يمكن طلب الاستكمال في هذه المرحلة'; END IF; IF length(note)<3 THEN RAISE EXCEPTION 'اكتب ما يحتاج المعلم استكماله'; END IF; nw:='needs_info';
    r.plan := r.plan||jsonb_build_object('request_note',note);

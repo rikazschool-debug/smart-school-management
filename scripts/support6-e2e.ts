@@ -48,7 +48,7 @@ check("11 create refused while the file is not uploaded", !!notUp.error);
 const up = await owner.storage.from("rikaz-files").upload(rec.storage_path, new Blob([new Uint8Array([137, 80, 78, 71, 1, 2, 3, 4, 5, 6])], { type: "image/png" }), { contentType: "image/png" });
 check("12 file uploaded", !up.error, up.error);
 
-const o1 = await owner.rpc("support_open", { _school: S1, _title: "عطل جهاز العرض", _body: "جهاز العرض في فصل الرياضيات لا يعمل", _dept: MATH, _assignee: id.t1, _files: [rec.id], _client_key: crypto.randomUUID() });
+const o1 = await owner.rpc("support_open", { _school: S1, _title: "عطل جهاز العرض", _body: "جهاز العرض في ف��ل الرياضيات لا يعمل", _dept: MATH, _assignee: id.t1, _files: [rec.id], _client_key: crypto.randomUUID() });
 const T = o1.data as string;
 const tk = (await admin.from("support_tickets").select("department_id, assignee").eq("id", T).single()).data;
 check("13 owner creates ticket routed to department + teacher", !o1.error && tk?.department_id === MATH && tk?.assignee === id.t1, o1.error);
