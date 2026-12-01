@@ -49,7 +49,7 @@ BEGIN
  SELECT school_id INTO sch FROM students WHERE id=_student;
  IF NOT (EXISTS(SELECT 1 FROM gt_nominations n WHERE n.student_id=_student AND n.status='approved') OR EXISTS(SELECT 1 FROM gt_plan_students ps JOIN gt_plans p ON p.id=ps.plan_id WHERE ps.student_id=_student AND p.status IN ('ready','running','review'))) THEN RAISE EXCEPTION 'لا توجد رعاية قائمة لهذا الطالب'; END IF;
  IF coalesce(_kind,'') NOT IN ('note','evidence') THEN RAISE EXCEPTION 'نوع غير صالح'; END IF;
- IF length(trim(coalesce(_body,'')))<10 OR length(_body)>2000 THEN RAISE EXCEPTION 'اكتب وصفًا من 10 إلى 2000 حرف'; END IF;
+ IF length(trim(coalesce(_body,'')))<10 OR length(_body)>2000 THEN RAISE EXCEPTION 'اكتب وصفًا من 10 إلى 2000 ��رف'; END IF;
  IF _kind='evidence' AND coalesce(_url,'') !~ '^https://' THEN RAISE EXCEPTION 'الشاهد يحتاج رابطًا آمنًا يبدأ بـ https://'; END IF;
  IF coalesce(_url,'')<>'' AND _url !~ '^https://' THEN RAISE EXCEPTION 'رابط غير صالح'; END IF;
  IF (SELECT count(*) FROM gt_family_notes WHERE student_id=_student AND status='pending')>=10 THEN RAISE EXCEPTION 'لديكم عشر مشاركات بانتظار المراجعة؛ انتظروا قرار المدرسة'; END IF;

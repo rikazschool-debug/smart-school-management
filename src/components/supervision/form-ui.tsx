@@ -10,7 +10,7 @@ import { useT } from "@/i18n";
 
 type Data = Record<string, unknown>;
 
-/** Short steps (one section per page) with a clear progress line; «عرض كل الأقسام» shows the long view. */
+/** Short steps (one section per page) with a clear progress line; ��عرض كل الأقسام» shows the long view. */
 export function StepFiller({ spec, data, onChange, missing, people, hidePrivate }: { spec: SvSpec; data: Data; onChange: (d: Data) => void; missing: string[]; people?: { id: string; name: string }[] | undefined; hidePrivate?: boolean }) { const tr = useT();
   const [step, setStep] = useState(0); const [all, setAll] = useState(!spec.steps || spec.sections.length < 2);
   const prog = sectionProgress(spec, data); const req = prog.reduce((a, p) => a + p.required, 0); const done = req - prog.reduce((a, p) => a + p.missing, 0);

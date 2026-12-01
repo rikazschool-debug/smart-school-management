@@ -208,7 +208,7 @@ export function solve(input: TTInput, opt: SolveOptions): SolveResult {
   const perCourse = input.courses.map((c) => {
     const n = nC.get(c.id) ?? 0;
     const noDouble = c.needs_double && c.weekly >= 2 && n >= c.weekly && !hasDouble(m, final, c.id);
-    const reason = noDouble ? "لا توجد حصتان متتاليتان؛ استخدم «إعادة التوزيع» أو انقل حصة يدويًا" : n >= c.weekly ? undefined : skipped.get(c.id) ?? deadBy.get(c.id) ?? (timedOut ? "انتهى وقت البحث قبل توزيعه" : "تعذ�� توزيعه مع بقية الحصص ضمن حدود البحث");
+    const reason = noDouble ? "لا توجد حصتان متتاليتان؛ استخدم «إعادة التوزيع» أو انقل حصة يدويًا" : n >= c.weekly ? undefined : skipped.get(c.id) ?? deadBy.get(c.id) ?? (timedOut ? "انتهى وقت البحث قبل توزيعه" : "تعذر توزيعه مع بقية الحصص ضمن حدود البحث");
     return { course_id: c.id, subject: c.subject, section: c.section, required: c.weekly, placed: n, ...(reason ? { reason } : {}) };
   });
   const teacherLoads = input.teachers.filter((x) => taught.has(x.id)).map((x) => ({
@@ -229,7 +229,7 @@ export function solve(input: TTInput, opt: SolveOptions): SolveResult {
   const proven = dead.size > 0 && [...dead.values()].some((r) => r.startsWith("لا يوجد موضع") || r.startsWith("يتجاوز"));
   const status: SolveResult["status"] = complete ? "done" : proven ? (out.length ? "partial" : "infeasible") : timedOut ? "timeout" : "partial";
   const note = status === "done" ? "اكتمل التوزيع وفق كل القيود الإلزامية."
-    : status === "timeout" ? "انتهى وقت البحث؛ هذا لا يعني استحالة الحل. يمكن إعادة التوليد."
+    : status === "timeout" ? "انتهى وقت ا��بحث؛ هذا لا يعني استحالة الحل. يمكن إعادة التوليد."
     : proven ? "بعض الحصص لا موضع لها وفق القيود الإلزامية؛ الأسباب أدناه. النتيجة جزئية ولا تخالف أي قيد إلزامي."
     : "تعذر إكمال التوزيع ضمن حدود البحث؛ النتيجة جزئية ولا تخالف أي قيد إلزامي.";
   return { status, slots: out, kept, perCourse, teacherLoads, softMisses: [...new Set(softMisses)], nodes: iter, ms: Date.now() - t0, note };

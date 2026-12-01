@@ -184,7 +184,7 @@ try {
   check("21 read-only (outbound) key cannot write → 403 direction_denied", outW.status === 403 && outW.body.error.code === "direction_denied", outW.body);
   // bus maintenance through approval
   const bcat = (await admin.from("mt_categories").select("id").is("org_id", null).is("parent_id", null).eq("kind", "bus").eq("active", true).limit(1).single()).data!.id;
-  const bus = (await admin.from("mt_buses").insert({ org_id: org, school_id: A, code: `BUS-${run % 10000}`, plate: "ا ب �� 1234", odometer: 50000, active: true, created_by: owner.id }).select("id").single());
+  const bus = (await admin.from("mt_buses").insert({ org_id: org, school_id: A, code: `BUS-${run % 10000}`, plate: "ا ب ج 1234", odometer: 50000, active: true, created_by: owner.id }).select("id").single());
   if (bus.error) console.log("bus:", bus.error.message);
   const liveB = (await save({ env: "live", direction: "both", scope_type: "central", scopes: { bus_maintenance: { read: true, create: true, fields: ["ref", "bus_id", "odometer"], write_fields: ["school_id", "odometer"] } } })).data as any;
   const bb = { school_id: A, title: "صوت في المكابح", description: "صوت عند الضغط على المكابح", category_id: bcat, bus_id: bus.data?.id, odometer: 50120 };

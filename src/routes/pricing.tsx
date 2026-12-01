@@ -8,7 +8,7 @@ import { tw } from "@/i18n/ws28";
 export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
-      { title: "باقات ركاز — اختر ما يناسب مدرستك أو مجموعتك" },
+      { title: "ب��قا�� ركاز — اختر ما يناسب مدرستك أو مجموعتك" },
       { name: "description", content: "قارن باقات ركاز: الأساسية للمدرسة الواحدة، المتقدمة للتشغيل الكامل، والمؤسسية للمجموعات متعددة الفروع." },
       { property: "og:title", content: "باقات ركاز" },
       { property: "og:description", content: "باقات تناسب المدرسة الواحدة والمجموعات متعددة الفروع." },

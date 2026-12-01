@@ -483,7 +483,7 @@ declare r hr_leave_requests; c jsonb; mgr uuid;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into r from hr_leave_requests where id=_id;
-  if not found or r.requested_by <> auth.uid() or not _hr_lv_self(r.employee_id) then raise exception 'غير ��وجود أو غير مصرح'; end if;
+  if not found or r.requested_by <> auth.uid() or not _hr_lv_self(r.employee_id) then raise exception 'غير موجود أو غير مصرح'; end if;
   perform 1 from hr_employees where id=r.employee_id for update;
   select * into r from hr_leave_requests where id=_id for update;
   if r.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;

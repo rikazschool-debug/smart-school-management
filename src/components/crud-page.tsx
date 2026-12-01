@@ -390,7 +390,7 @@ export function CrudTable({
   const selects = [...(filters ?? []).map((f) => f.multi
     ? <MultiFilter key={f.key} f={f} schoolId={schoolId} value={fv[f.key] ?? ""} parent={f.cascade ? fv[f.cascade.parent] ?? "" : ""} onChange={(v) => setFilter(f.key, v)} />
     : <FilterSelect key={f.key} f={f} schoolId={schoolId} value={fv[f.key] ?? ""} onChange={(v) => setFilter(f.key, v)} />),
-    ...(multiTags && person && caps?.view ? [<MultiPick key="__tags" label={tl("الوسوم")} options={kindTags.map((t) => ({ value: t.id, label: t.name + (t.active ? "" : ` (${tl("معطل")})`) }))} value={tagF} onChange={(v) => { setTagF(v); setPage(0); }} empty={tl("لا توجد وسوم بعد — أضفه�� من صفحة المدارس (قاموس الوسوم)")} />] : [])];
+    ...(multiTags && person && caps?.view ? [<MultiPick key="__tags" label={tl("الوسوم")} options={kindTags.map((t) => ({ value: t.id, label: t.name + (t.active ? "" : ` (${tl("معطل")})`) }))} value={tagF} onChange={(v) => { setTagF(v); setPage(0); }} empty={tl("لا توجد وسوم بعد — أضفها من صفحة المدارس (قاموس الوسوم)")} />] : [])];
 
   return (
     <section className="space-y-3">

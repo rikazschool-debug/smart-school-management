@@ -693,7 +693,7 @@ language plpgsql stable security definer set search_path=public as $$
 declare me uuid := auth.uid(); e pc_expenses; c pc_custodies; holder uuid; lim numeric; nf int;
 begin
   select * into e from pc_expenses where id=_id;
-  if e.id is null or not _pc_can_expense(_id, 'view') then raise exception 'المصروف غ��ر موجود أو خارج نطاقك' using errcode='42501'; end if;
+  if e.id is null or not _pc_can_expense(_id, 'view') then raise exception 'المصروف غير موجود أو خارج نطاقك' using errcode='42501'; end if;
   select * into c from pc_custodies where id=e.custody_id;
   holder := coalesce(c.holder_id, e.created_by); lim := _pc_limit(e.org_id, me);
   select count(*) into nf from files where source_type='pc' and category='expense' and source_id=_id;
