@@ -57,7 +57,7 @@ create or replace function public.fm_get(_org uuid, _school uuid) returns jsonb
 language plpgsql stable security definer set search_path = public as $$
 begin
   if auth.uid() is null then raise exception 'سجّل الدخول أولًا'; end if;
-  if not private._fm_ok(_org, _school, 'view') then raise exception 'لا تملك صلاحية عرض خ��يطة هذا الفرع' using errcode='42501'; end if;
+  if not private._fm_ok(_org, _school, 'view') then raise exception 'لا تملك صلاحية عرض خريطة هذا الفرع' using errcode='42501'; end if;
   return jsonb_build_object(
     'buildings', coalesce((select jsonb_agg(jsonb_build_object('id',b.id,'name',b.name,'floors',b.floors,'has_basement',b.has_basement,'notes',b.notes,
        'image_file_id',b.image_file_id,'image_name',(select name from files where id=b.image_file_id),'image_mime',(select mime_type from files where id=b.image_file_id),'updated_at',b.updated_at) order by b.created_at)

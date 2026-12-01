@@ -165,7 +165,7 @@ create function public.sv3_recommendation_save(_visit uuid,_p jsonb) returns uui
  declare v sv_scheduled_visits; rid uuid; n int; who uuid:=(_p->>'responsible_id')::uuid; begin select * into v from sv_scheduled_visits where id=_visit for update;
  if not private._sv3_visit_work(v) or v.state<>'executed' then raise exception 'التوصيات تضاف لزيارة منفذة داخل نطاقك'; end if;
  if length(trim(coalesce(_p->>'action','')))<3 or nullif(_p->>'due','') is null or length(trim(coalesce(_p->>'expected_evidence','')))<3 then raise exception 'لكل توصية إجراء ومسؤول وموعد ودليل متوقع'; end if;
- if not exists(select 1 from teachers t where t.user_id=who and t.school_id=v.school_id and (t.id=v.teacher_id or t.id=any(v.participant_ids))) and who is distinct from v.author_id then raise exception 'المسؤول ليس من المعنيين بالزيارة'; end if;
+ if not exists(select 1 from teachers t where t.user_id=who and t.school_id=v.school_id and (t.id=v.teacher_id or t.id=any(v.participant_ids))) and who is distinct from v.author_id then raise exception 'المسؤول ليس من ال��عنيين بالزيارة'; end if;
  select coalesce(max(no),0)+1 into n from sv_recommendations where visit_id=_visit;
  insert into sv_recommendations(visit_id,no,action,responsible_id,due,expected_evidence) values(_visit,n,_p->>'action',who,(_p->>'due')::date,_p->>'expected_evidence') returning id into rid;
  perform private._sv_ev(v.org_id,v.school_id,'scheduled_visit',v.id,'recommendation',jsonb_build_object('id',rid,'no',n)); return rid; end $$;

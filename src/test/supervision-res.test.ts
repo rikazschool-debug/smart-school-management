@@ -9,7 +9,7 @@ describe("resource completeness (mirrors _sv5_res_missing)", () => {
   it("source and usage rights are required", () => expect(resMissing({ ...ok, source: "", usage_rights: "x" })).toEqual(["المصدر", "حقوق الاستخدام"]));
 });
 describe("wording and search", () => {
-  it("official-approval claims are caught", () => { expect(OFFICIAL_CLAIM.test("نشرة معتمدة رسميًا")).toBe(true); expect(OFFICIAL_CLAIM.test("دليل معتمد من الوزارة")).toBe(true); expect(OFFICIAL_CLAIM.test("نموذج داخلي")).toBe(false); });
+  it("official-approval claims are caught", () => { expect(OFFICIAL_CLAIM.test("نشرة معتمدة رسميًا")).toBe(true); expect(OFFICIAL_CLAIM.test("دليل معتم�� من الوزارة")).toBe(true); expect(OFFICIAL_CLAIM.test("نموذج داخلي")).toBe(false); });
   const r = (o: Partial<Resource>) => ({ kind: "bulletin", domain: "التدريس", subjects: ["علوم"], stages: ["المتوسطة"], keywords: ["تعلم نشط"], title: "نشرة", summary: "", ...o }) as Resource;
   it("filters by subject, stage and keyword (hamza-insensitive)", () => {
     const list = [r({ id: "a" }), r({ id: "b", subjects: ["رياضيات"], keywords: ["أسئلة"] })];

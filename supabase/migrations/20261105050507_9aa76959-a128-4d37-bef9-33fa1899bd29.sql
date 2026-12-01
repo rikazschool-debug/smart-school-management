@@ -362,7 +362,7 @@ begin
   if not (staff or l.requested_by = auth.uid()) then raise exception 'غير موجود أو غير مصرح'; end if;
   if l.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر سبب الإلغاء'; end if;
-  if l.status = 'issued' and not staff then raise exception 'إلغاء خطاب صادر يتم من ا��موارد البشرية'; end if;
+  if l.status = 'issued' and not staff then raise exception 'إلغاء خطاب صادر يتم من الموارد البشرية'; end if;
   if l.status not in ('requested','approved','returned','issued') then raise exception 'لا يمكن الإلغاء في الحالة الحالية'; end if;
   update hr_letters set status='cancelled', rev=rev+1, cancelled_by=auth.uid(), cancelled_at=now(), cancel_reason=btrim(_reason) where id=_id;
   perform _hr_log(l.org_id,'letter',_id,'cancel',jsonb_build_object('status',l.status),null,_reason);

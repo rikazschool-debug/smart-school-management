@@ -54,7 +54,7 @@ Follow-up: homework creation uses the same scoped cache dimensions and explicit 
 | Users & roles page, invite, resend/revoke, activate/deactivate, change role | ✔ own org only (`invite_member`, `set_membership_active`, `change_member_role`) | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ |
 | Request a login account for an academic record | approves (`decide_account_request`) | request (teacher/guardian/student) | request (as school manager) | ✘ | ✘ | request (guardian/student) | ✘ | ✘ | ✘ | ✘ |
 | Create manual group | ✔ branch or across branches | ✔ own school only | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ |
-| Add members to a manual group | ✔ | ✔ own school | ✘ | ✘ | ✘ | ✘ | ��� | ✘ | ✘ | ✘ |
+| Add members to a manual group | ✔ | ✔ own school | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ |
 | Automatic class groups / allowed private chats | unchanged | unchanged | unchanged | unchanged | unchanged | unchanged | unchanged | unchanged | unchanged | ✘ |
 | Courses visible | all | school | school | **own department's courses only** (none without a department) | assigned teachers' | school | own (+ day substitute) | own section | ✘ | via admin context |
 | Student records | all | school | school | ✘ | assigned teachers' students | school | own sections | self / own children | ✘ | via admin context |
@@ -490,7 +490,7 @@ A deny override removes even the base rule. Tests: scripts/identity-e2e.ts, iden
 | تخصيص نموذج للمدرسة | ✓ | — | customize بنطاق الفرع |
 
 ## إدارة الأشخاص (قسم الصلاحيات `people`) — 2026-11-08
-| الإجراء | المالك | مدير المدرسة | غيره�� |
+| الإجراء | المالك | مدير المدرسة | غيره���� |
 |---|---|---|---|
 | فتح البطاقة الجانبية | كل الفروع | مدرسته فقط | بتفويض صريح |
 | عرض/إضافة ملاحظات داخلية | كل الفروع | مدرسته فقط، لا عن نفسه | بتفويض صريح |
@@ -692,7 +692,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 - المشرف: داخل إسناده الساري فقط (المادة أو المقرر أو المعلم)؛ ينتهي الوصول بانتهاء الإسناد.
 - المعلم: قراءة مقاييس مقرراته فقط، دون استيراد.
 - مستويات الإتقان: يقترحها المالك أو مدير فرع، وينشرها المالك بشرط ألا يكون كاتبها أو آخر من عدّلها؛ المنشور لا يُعدّل.
-- مدير فرع آخر ومعلم آخر ومشرف بلا إسناد ساري: مرفوضون من الخادم.
+- مدير فرع آخر ومعلم آخر ومشرف بلا إسناد ساري: مرفوض��ن من الخادم.
 
 ## الإشراف التربوي — المرحلة 5: إجراءات التحسين من النتائج (2026-11-17)
 - من يملك نطاق المقياس (المالك، مدير الفرع، مشرف بإسناد ساري): ينشئ الإجراء من نتيجة المقياس، ويختار الطلاب من مستهدفيه فقط، ويربطه بخطط يملك قراءتها.
@@ -800,7 +800,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 | الإجراء | مدير النظام | مدير المدرسة / باقي الأدوار | زائر |
 |---|---|---|---|
 | فتح المصمم، حفظ مسودة ومخطط (au_rule_save_full) | نعم لمجموعته فقط | لا | لا |
-| قائمة القواعد، فتح قاعدة، نسخ، أرشفة، استعادة إصدار | نعم | لا | لا |
+| قائمة القواع��، فتح قاعدة، نسخ، أرشفة، استعادة إصدار | نعم | لا | لا |
 | محاكاة مسودة (au_simulate_def) بلا أي كتابة | نعم | لا | لا |
 | اعتماد إصدار / تفعيل (خطوتان منفصلتان) | نعم | لا | لا |
 | لوحة المؤشرات، قائمة العمليات وتفاصيلها، سجل التدقيق | نعم | لا | لا |

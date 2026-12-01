@@ -79,7 +79,7 @@ begin
       jsonb_build_object('code','g4','text','حجم الواجبات والمهام','desc','مدى ملاءمة حجم الواجبات المنزلية والمهام التي يطلبها المعلم بدون إرهاق للطالب','na',true),
       jsonb_build_object('code','g5','text','الرضا العام عن تطور الطالب','desc','تقييمك الإجمالي للأثر الإيجابي للمعلم على مستوى ابنك الدراسي وسلوكه','na',true),
       jsonb_build_object('code','g6','text','وضوح الشرح','desc','مدى وضوح شرح المعلم للمادة كما ينعكس على فهم ابنك وقدرته على أداء مهامه','na',true),
-      jsonb_build_object('code','g7','text','احترام الطالب','desc','مدى شعور ابنك بالاحترام والتقدير والأمان في التعامل مع المعلم','na',true),
+      jsonb_build_object('code','g7','text','احترام الطالب','desc','مدى شعور ابنك بالاحترام والتقدير والأمان في الت��امل مع المعلم','na',true),
       jsonb_build_object('code','g8','text','مراعاة الفروق الفردية','desc','مدى مراعاة المعلم لاحتياجات ابنك وقدراته ومساعدته عند مواجهة صعوبة','na',true),
       jsonb_build_object('code','g9','text','وضوح المتطلبات','desc','مدى وضوح تعليمات الواجبات والاختبارات والمواعيد والمتطلبات الدراسية','na',true),
       jsonb_build_object('code','g10','text','إبلاغ الأسرة بالمستوى','desc','مدى وضوح المعلومات التي يقدمها المعلم عن تقدم ابنك والجوانب التي تحتاج إلى تحسين','na',true)), 'published', now());
@@ -142,7 +142,7 @@ end $$;
 create or replace function public.ev_g_save(_student uuid, _teacher uuid, _answers jsonb, _comment text) returns uuid language plpgsql security definer set search_path=public as $$
 declare x record; f ev_forms; r ev_guardian; _org uuid;
 begin
-  if auth.uid() is null or not is_guardian_of(_student) then raise exception 'غير مص��ح'; end if;
+  if auth.uid() is null or not is_guardian_of(_student) then raise exception 'غير مصرح'; end if;
   select * into x from _ev_g_teachers(_student) where teacher_id=_teacher;
   if x.teacher_id is null then raise exception 'هذا المعلم لا يدرّس ابنك حاليًا'; end if;
   if exists(select 1 from teachers where id=_teacher and user_id=auth.uid()) then raise exception 'لا يمكنك تقييم نفسك'; end if;

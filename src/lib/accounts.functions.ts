@@ -167,7 +167,7 @@ export type AutoResult = { student: ProvOut | null; guardians: { id: string; nam
 /**
  * Automatic logins after adding/editing a student or a guardian: the student (by national ID) and every linked guardian
  * (by ID; needs a mobile for the WhatsApp code — without one the guardian waits as missing_phone until the mobile is added).
- * Each newly ready guardian gets one ��account ready» WhatsApp message (acct_outbox, unique per guardian).
+ * Each newly ready guardian gets one «account ready» WhatsApp message (acct_outbox, unique per guardian).
  */
 export const autoAccounts = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])

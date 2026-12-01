@@ -25,7 +25,7 @@ declare cid uuid; org uuid := coalesce(school_org(_school), _org); owner uuid :=
     perform _add_member(cid, u, 'moderator', 'manual', '-infinity');
   end loop;
   foreach u in array coalesce(_members,'{}') loop
-    if not _eligible_staff(org, _school, u) then raise exception 'مستخدم خارج نطاق المجموعة'; end if;
+    if not _eligible_staff(org, _school, u) then raise exception 'مستخدم خارج نطاق ��لمجموعة'; end if;
     perform _add_member(cid, u, 'member', 'manual', '-infinity');
   end loop;
   perform sync_derived_group(cid);

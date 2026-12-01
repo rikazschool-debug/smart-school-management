@@ -81,7 +81,7 @@ export function lastSeenText(iso: string | null, now = Date.now()): string {
   return "آخر ظهور " + d.toLocaleString("ar-SA-u-ca-gregory", { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" });
 }
 
-/** Green dot + «متصل», or grey dot + last seen. `compact` = dot only (title carries the text). */
+/** Green dot + «��تصل», or grey dot + last seen. `compact` = dot only (title carries the text). */
 export function PresenceBadge({ p, compact }: { p: Presence | undefined; compact?: boolean }) {
   if (!p) return null;
   const text = p.online ? "متصل" : lastSeenText(p.last_seen);
