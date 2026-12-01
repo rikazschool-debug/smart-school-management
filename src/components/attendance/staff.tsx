@@ -374,7 +374,7 @@ function Persons({ student }: { student: Row }) { useT();
     <div className="space-y-3 text-sm">
       <p className="text-muted-foreground">{tr("w27.0644")}</p>
       <ul className="space-y-1">{(q.data ?? []).map((p) => (
-        <li key={p["id"]} className="flex items-center justify-between rounded border px-3 py-1.5"><span>{p["full_name"]} — {p["relationship"] ?? ""} — {p["national_id"] ?? ""}{!p["active"] && tr("w27.0645")}</span>
+        <li key={p["id"]} className="flex items-center justify-between rounded border px-3 py-1.5"><span>{p["full_name"]} — {p["relationship"] ?? ""} �� {p["national_id"] ?? ""}{!p["active"] && tr("w27.0645")}</span>
           <Button size="sm" variant="ghost" onClick={async () => { const r = await rpc("set_authorized_pickup_active", { _id: p["id"], _active: !p["active"] }); if (r.ok) q.refetch(); }}>{p["active"] ? tr("w27.0646") : tr("w27.0647")}</Button></li>
       ))}</ul>
       <form className="grid gap-2 sm:grid-cols-2" onSubmit={async (e) => { e.preventDefault(); const r = await rpc("add_authorized_pickup", { _student: student["id"], _name: f.name, _national_id: f.nid || null, _relationship: f.rel || null, _phone: f.phone || null }, tr("w27.0648")); if (r.ok) { setF({ name: "", nid: "", rel: "", phone: "" }); q.refetch(); } }}>

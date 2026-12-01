@@ -43,7 +43,7 @@ export const shellEn: Dict = {
   "لا يطّلع أحد على محادثة لست طرفًا فيها.": "No one can read a conversation you are not part of.",
   // nav desc
   "مساحة مهنية للكادر لتبادل الخبرات ومواد المكتبة الرقمية.": "A professional space for staff to share experience and digital library materials.",
-  "طلبات أولياء الأمور المقدَّمة للمدرسة ومتابعة حالتها والرد ع��يها.": "Guardian requests submitted to the school: track status and reply.",
+  "طلبات أولياء الأمور المقدَّمة للمدرسة ومتابعة حالتها والرد عليها.": "Guardian requests submitted to the school: track status and reply.",
   "طلبات الانضمام إلى المنصة ومراجعتها واتخاذ القرار بشأنها.": "Requests to join the platform: review and decide.",
   "إشعارات تصدرها المنصة للمجموعات والمستخدمين.": "Notices the platform sends to groups and users.",
   "اشتراكات المجموعات والأقسام المتاحة في كل باقة.": "Group subscriptions and the sections included in each plan.",
@@ -51,7 +51,7 @@ export const shellEn: Dict = {
   "المراحل والصفوف والشعب والأقسام والمواد التي يقوم عليها العمل الدراسي.": "The stages, grades, sections, departments and subjects that school work is built on.",
   "سجل الكادر التعليمي والإداري في الفرع مع الإسناد والوسوم.": "The branch's teaching and admin staff register with assignments and tags.",
   "المقررات الدراسية لكل شعبة وإسنادها إلى المعلمين.": "Courses for each section and their assignment to teachers.",
-  "وسوم تصنيف الطلاب والكادر لاستخدامها في التصفية والاستهداف.": "Tags to classify students and staff for filtering and targeting.",
+  "وسوم ��صنيف الطلاب والكادر لاستخدامها في التصفية والاستهداف.": "Tags to classify students and staff for filtering and targeting.",
   "إعدادات المحادثات والردود المحفوظة والتلقائية.": "Chat settings, saved replies and automatic replies.",
   "إنشاء الواجبات ومتابعة التسليم والتصحيح.": "Create homework and follow submission and marking.",
   "إعداد الاختبارات وتصحيحها واعتماد نتائجها ونشرها.": "Prepare tests, mark them, approve and publish results.",

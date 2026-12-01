@@ -3,7 +3,7 @@ import { canCreate, fromRiyadhInput, missingFields, shown, svSearch, toRiyadhInp
 
 const spec: SvSpec = { create: ["supervisor"], sections: [{ title: "a", fields: [
   { key: "kind", label: "النوع", type: "select", required: true, options: ["أ", "ب"] },
-  { key: "why", label: "السبب", type: "textarea", required: true, when: { field: "kind", eq: "ب" } },
+  { key: "why", label: "السب��", type: "textarea", required: true, when: { field: "kind", eq: "ب" } },
   { key: "ev", label: "الدليل", type: "textarea", required: true, when: { field: "kind", in: ["أ"] } },
   { key: "goals", label: "الأهداف", type: "goals", required: true },
   { key: "acts", label: "الإجراءات", type: "actions", required: true },

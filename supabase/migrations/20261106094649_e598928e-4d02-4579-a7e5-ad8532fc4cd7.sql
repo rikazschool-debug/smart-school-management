@@ -167,7 +167,7 @@ declare n bc_notices; t jsonb; ti text := btrim(coalesce(_p->>'title','')); bo t
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if coalesce(array_length(_bc_schools(_org,'draft'),1),0) = 0 then raise exception 'غير مصرح' using errcode='42501'; end if;
-  if length(ti) < 3 then raise exception 'اكتب عنوانًا (3 أحرف على الأقل)'; end if;
+  if length(ti) < 3 then raise exception 'اكتب عنوانًا (3 أحرف على ال��قل)'; end if;
   if length(bo) < 3 then raise exception 'اكتب نص الإشعار'; end if;
   t := _bc_target(_org, coalesce(_p->'target','{}'), 'draft');
   if _id is null then

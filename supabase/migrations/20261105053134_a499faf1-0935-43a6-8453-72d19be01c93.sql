@@ -203,7 +203,7 @@ create or replace function public._hr_lv_notify_emp(r hr_leave_requests, _title 
 declare e hr_employees;
 begin
   select * into e from hr_employees where id=r.employee_id;
-  if e.user_id is not null then perform _notify(e.user_id, _hr_emp_school(e.id), 'hr', _title, (select name from hr_leave_types where id=r.type_id) || ' ' || r.start_date || ' ← ' || r.end_date, '/app/my-employment?tab=leave', _key); end if;
+  if e.user_id is not null then perform _notify(e.user_id, _hr_emp_school(e.id), 'hr', _title, (select name from hr_leave_types where id=r.type_id) || ' ' || r.start_date || ' ��� ' || r.end_date, '/app/my-employment?tab=leave', _key); end if;
 end $$;
 create or replace function public._hr_lv_route(r hr_leave_requests, _key text) returns void language plpgsql security definer set search_path=public as $$
 declare mu uuid;

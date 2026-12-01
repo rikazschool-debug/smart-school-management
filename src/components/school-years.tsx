@@ -156,7 +156,7 @@ export function YearAccess({ org }: { org: string }) { const t = useT();
   };
   const lvOf = (r: Row) => (!r["allow"] ? "closed" : r["can_edit"] ? "edit" : "view");
   return <section className="space-y-3 rounded-2xl border bg-card p-4">
-    <div><h2 className="font-bold">{t("ws25.co.school_years.32")}</h2><p className="text-sm text-muted-foreground">كل عام سابق مغلق افتراضيًا على الجميع عدا مدير النظام. امنح الوصول لمستخدم بعينه في مدرسة و��ام محددين.</p></div>
+    <div><h2 className="font-bold">{t("ws25.co.school_years.32")}</h2><p className="text-sm text-muted-foreground">كل عام سابق مغلق افتراضيًا على الجميع عدا مدير النظام. امنح الوصول لمستخدم بعينه في مدرسة وعام محددين.</p></div>
     <select aria-label={t("ws25.co.school_years.34")} className={selectCls("min-w-[12rem]")} value={school} onChange={(e) => { setSchool(e.target.value); setYears([]); }}>
       <option value="">{t("ws25.co.school_years.22")}</option>{(schools.data ?? []).map((s) => <option key={s["id"]} value={s["id"]}>{s["name"]}</option>)}</select>
     {school && <>

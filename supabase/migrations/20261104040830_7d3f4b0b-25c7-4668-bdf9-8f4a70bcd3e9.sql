@@ -75,7 +75,7 @@ begin
     ('school',2,'سباكة ودورات مياه',false,array['تسريب','انسداد','خلاطات وأدوات صحية','خزانات ومضخات']),
     ('school',3,'كهرباء',false,array['إنارة','أفياش ومفاتيح','لوحات وقواطع','انقطاع']),
     ('school',4,'تكييف',false,array['لا يبرد','تسريب ماء','صوت أو اهتزاز','صيانة دورية']),
-    ('school',5,'أجهزة وتجهيزات',false,array['أجهزة عرض','حاسبات وشبكات','أثاث','أجهزة مختبر']),
+    ('school',5,'أجهزة وتجهيزات',false,array['أجهزة عرض','حاسبات وشبكات','أث��ث','أجهزة مختبر']),
     ('school',9,'أخرى',true,array[]::text[]),
     ('bus',1,'محرك',false,array['لا يعمل','حرارة','تسريب زيت']),
     ('bus',2,'فرامل',false,array['ضعف الفرامل','صوت','فرامل اليد']),
@@ -301,7 +301,7 @@ begin
   if coalesce(array_length(ex,1),0) = 1 then
     update mt_requests set status='assigned', assignee_id=ex[1] where id=rid returning * into r;
     perform _mt_ev(rid,'auto_assign','public',null,null,jsonb_build_object('assignee',ex[1]));
-    perform _mt_note(r, ex[1], 'أُسند إليك طل�� صيانة', 'assign:'||ex[1]);
+    perform _mt_note(r, ex[1], 'أُسند إليك طلب صيانة', 'assign:'||ex[1]);
   else
     update mt_requests set status='awaiting_assign' where id=rid returning * into r;
     perform _mt_notify_follow(r, case when ex is null then 'طلب جديد ولا يوجد مسؤول صيانة للفرع' else 'طلب جديد بانتظار ال��سناد' end, 'new');

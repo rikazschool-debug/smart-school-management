@@ -577,7 +577,7 @@ declare i evt_items; r text := _evt_clean(_reason, 1000, 'السبب'); u uuid; 
   if i.rev <> _rev then raise exception 'تغيّرت الفعالية من شخص آخر؛ حدّث الصفحة ثم أعد المحاولة'; end if;
   if _action = 'publish' then
     if i.status <> 'draft' then raise exception 'النشر للمسودات فقط'; end if;
-    if not exists(select 1 from evt_sessions where item_id=i.id) then raise exception 'أضف موعدًا واحدًا على ا��أقل قبل النشر'; end if;
+    if not exists(select 1 from evt_sessions where item_id=i.id) then raise exception 'أضف موعدًا واحدًا على الأقل قبل النشر'; end if;
     update evt_items set status='published', published_at=now(), rev=rev+1, updated_at=now() where id=_id returning * into i;
     if i.kind <> 'course' then perform _evt_tell_family(i.id, case i.kind when 'trip' then 'رحلة مدرسية جديدة' else 'فعالية جديدة' end, 'evt-pub:' || i.id); end if;
   elsif _action in ('open_reg','close_reg') then

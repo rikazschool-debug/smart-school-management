@@ -312,7 +312,7 @@ begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if _decision not in ('accept','reject') then raise exception 'قرار غير صحيح'; end if;
   select * into v from hr_document_versions where id=_version for update;
-  if not found then raise exception 'غير موجود أو غي�� مصرح'; end if;
+  if not found then raise exception 'غير موجود أو غير مصرح'; end if;
   select * into d from hr_documents where id=v.document_id for update;
   select * into e from hr_employees where id=d.employee_id;
   if not _hr_d_see(d.id,'review') then raise exception 'غير موجود أو غير مصرح'; end if;

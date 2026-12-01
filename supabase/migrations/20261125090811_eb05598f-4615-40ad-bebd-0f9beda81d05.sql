@@ -188,7 +188,7 @@ begin
     if k.master = 'rikaz' or k.on_conflict = 'reject' then
       v := _api_int(_body->>'rev');
       if v is null then return _api_err(422, 'rev_required', 'أرسل rev من آخر قراءة للسجل'); end if;
-      if v <> a.rev then return _api_err(409, 'stale_record', 'تغيّر السجل في ركاز منذ آخر قراءة؛ أعد ��لقراءة ثم أرسل التعديل'); end if;
+      if v <> a.rev then return _api_err(409, 'stale_record', 'تغيّر السجل في ركاز منذ آخر قراءة؛ أعد القراءة ثم أرسل التعديل'); end if;
     end if;
     if _body ? 'guardian_name' then gname := nullif(btrim(coalesce(_body->>'guardian_name', '')), ''); if length(coalesce(gname, '')) > 120 then return _api_err(422, 'invalid_field', 'guardian_name أطول من المسموح'); end if; changed := changed || 'guardian_name'; end if;
     if _body ? 'email' then em := nullif(btrim(coalesce(_body->>'email', '')), ''); if em is not null and (length(em) > 160 or em !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$') then return _api_err(422, 'invalid_field', 'email: صيغة بريد غير صحيحة'); end if; changed := changed || 'email'; end if;
@@ -257,7 +257,7 @@ begin
   r := _api_res(res);
   if r is null then return _api_err(404, 'unknown_resource', 'المورد غير موجود'); end if;
   op := case _method when 'GET' then 'read' when 'POST' then 'create' when 'PATCH' then 'update' when 'PUT' then 'update' when 'DELETE' then 'delete' end;
-  if op is null then return _api_err(405, 'method_not_allowed', 'العملية غير مدعومة'); end if;
+  if op is null then return _api_err(405, 'method_not_allowed', 'العملية غير مدعو��ة'); end if;
   if op = 'delete' then return _api_err(405, 'delete_not_supported', 'الحذف غير متاح عبر API؛ الإلغاء والتسويات تتم داخل ركاز بالإجراءات المعتمدة'); end if;
   if not coalesce((r->'ops'->>op)::boolean, false) then return _api_err(405, 'operation_not_supported', 'هذه العملية غير مدعومة لهذا المورد'); end if;
   if op = 'create' and _path[2] is not null then return _api_err(405, 'method_not_allowed', 'الإضافة تتم على المورد دون معرّف'); end if;

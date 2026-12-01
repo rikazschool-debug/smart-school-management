@@ -36,7 +36,7 @@ const sec1 = await ins("sections", { name: "أ", grade_id: grade.id, year_id: ye
 const kids = [];
 for (const n of ["خالد بن أحمد", "سعد بن أحمد", "ريان العتيبي"]) { const s = await ins("students", { full_name: n, gender: "male" }); await ins("enrollments", { student_id: s.id, section_id: sec1.id, year_id: year.id }); kids.push(s); }
 for (const [u, role] of [[vp, "vice_principal"], [sec, "security"], [gu, "guardian"], [te, "teacher"], [co, "counselor"]] as const) { await owner.c.rpc("invite_member", { _email: u.email, _school: A, _role: role }); await u.c.rpc("accept_my_invitations"); }
-const g = await ins("guardians", { full_name: "أحمد الأب", email: gu.email, user_id: gu.id });
+const g = await ins("guardians", { full_name: "أ��مد الأب", email: gu.email, user_id: gu.id });
 for (const s of kids.slice(0, 2)) await admin.from("student_guardians").insert({ school_id: A, student_id: s.id, guardian_id: g.id, relationship: "أب", can_follow: true, can_pickup: true, verified: true });
 const dep = await ins("departments", { name: "عام" }); const sub = await ins("subjects", { name: "لغتي", department_id: dep.id });
 const course = await ins("courses", { year_id: year.id, subject_id: sub.id, section_id: sec1.id });

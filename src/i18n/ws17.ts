@@ -582,7 +582,7 @@ const ar: Dict = {
   "hr.doc.upload": "رفع",
   "hr.doc.uploadBtn": "رفع مستند",
   "hr.doc.uploadFailed": "فشل رفع الملف؛ أعد المحاولة",
-  "hr.doc.uploadNew": "رف�� نسخة جديدة",
+  "hr.doc.uploadNew": "رفع نسخة جديدة",
   "hr.doc.uploadSubmit": "رفع وإرسال للمراجعة",
   "hr.doc.uploadTitle": "رفع {name}",
   "hr.doc.uploaded": "رُفع المستند وأُرسل للمراجعة",

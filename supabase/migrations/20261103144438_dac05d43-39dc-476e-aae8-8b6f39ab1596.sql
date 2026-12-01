@@ -200,7 +200,7 @@ end $$;
 create or replace function public.perm_roles_list(_org uuid) returns jsonb
 language plpgsql stable security definer set search_path=public as $$
 begin
-  if not is_org_owner(_org) then raise exception 'إدارة الصلاحيات لمالك المؤسسة' using errcode='42501'; end if;
+  if not is_org_owner(_org) then raise exception 'إدارة الصلاحيات ��مالك المؤسسة' using errcode='42501'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('id',r.id,'name',r.name,'description',r.description,'system',r.org_id is null,'archived',r.archived_at is not null,'base_role',r.base_role,
      'grants',coalesce((select jsonb_agg(jsonb_build_object('section',section,'action',action,'scope',scope)) from perm_role_grants where role_id=r.id),'[]'),
      'holders',(select count(*) from perm_assignments a where a.role_id=r.id and a.org_id=_org)) order by r.org_id nulls first, r.name)
