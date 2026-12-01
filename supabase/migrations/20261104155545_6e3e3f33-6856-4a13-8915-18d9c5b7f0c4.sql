@@ -87,7 +87,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
       jsonb_build_object('key','ev_guardian','label','تقييمات أولياء الأمور','parent','evaluation','actions',jsonb_build_array('view','export'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض تقييمات أولياء الأمور وملفات المعلمين','export','تصدير التقييمات'),'sensitive',true),
       jsonb_build_object('key','ev_visits','label','الزيارات الصفية','parent','evaluation','actions',jsonb_build_array('view','execute','approve','edit'),'scopes',jsonb_build_array('assigned','branch','org'),
-        'labels',jsonb_build_object('view','عرض الزيارات الصفية','execute','تنفيذ زيارات صفية','approve','اعتم��د الزيارات أو إعادتها','edit','تصحيح زيارة معتمدة بسبب')),
+        'labels',jsonb_build_object('view','عرض الزيارات الصفية','execute','تنفيذ زيارات صفية','approve','اعتماد الزيارات أو إعادتها','edit','تصحيح زيارة معتمدة بسبب')),
       jsonb_build_object('key','ev_monthly','label','التقييم الشهري','parent','evaluation','actions',jsonb_build_array('view','execute','approve','edit','export'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض التقييمات الشهرية','execute','إجراء التقييم الشهري (مسودة)','approve','اعتماد التقييم الشهري','edit','تصحيح تقييم معتمد بسبب','export','تصدير التقييم الشهري')),
       jsonb_build_object('key','ev_forms','label','النماذج والإعدادات','parent','evaluation','actions',jsonb_build_array('view','edit','publish'),'scopes',jsonb_build_array('org'),

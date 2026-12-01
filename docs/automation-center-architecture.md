@@ -173,7 +173,7 @@
         │ تكتب كالعادة
         ▼
  سجل أحداث القسم (adm_events, mt_events ...)
-        │ AFTER INSERT trigger خفيف: يخرج فورًا إن لم توجد ق��عد�� نشطة لهذا الحدث
+        │ AFTER INSERT trigger خفيف: يخرج فورًا إن لم توجد قاعدة نشطة لهذا الحدث
         ▼
  au_outbox  (نفس المعاملة → لا فقد للأحداث)
         │ automation_tick() — FOR UPDATE SKIP LOCKED, دفعات
@@ -207,7 +207,7 @@
 
 | المطلب | الحل |
 |---|---|
-| Event Bus | triggers على سجلات الأحداث القائمة (لا تعديل في RPCs الأقسام)؛ الفحص الأول `exists(select 1 from au_rules where active and event=…)` بفهرس جزئي، مثل `_api_emit` |
+| Event Bus | triggers على سجلات الأحداث القائمة (لا تعديل في RPCs الأقسام)؛ الفحص الأول `exists(select 1 from au_rules where active and event=…)` بفهرس جزئي�� مثل `_api_emit` |
 | Transactional Outbox | الإدراج في `au_outbox` داخل نفس معاملة الحدث؛ إذا تراجعت المعاملة لا يوجد حدث |
 | Job Queue | `au_jobs` + `FOR UPDATE SKIP LOCKED` + دفعات (افتراضي 200) + حد زمني للتشغيل (≤ 3 ثوانٍ ثم يتوقف ويكمل في الدورة التالية) |
 | الشروط المتفرعة | مُقيِّم plpgsql لشجرة JSON بمشغلات محدودة (=, ≠, >, <, in, between, is_empty, contains) على متغيرات من الدليل فقط — لا SQL ديناميكي من المستخدم إطلاقًا |

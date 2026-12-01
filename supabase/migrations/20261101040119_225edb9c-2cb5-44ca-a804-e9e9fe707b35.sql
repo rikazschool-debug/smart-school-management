@@ -252,7 +252,7 @@ declare c record; ex record; blk text; r record; reply_sender uuid; nseq bigint;
   insert into messages(id, conversation_id, school_id, seq, sender_id, body, reply_to, client_id) values (mid, _conv, c.school_id, nseq, auth.uid(), b, _reply_to, _client_id);
   update files set source_type='message', source_id=mid where files.id = any(coalesce(_files,'{}'));
   update conversation_members set last_read_seq=nseq where conversation_id=_conv and user_id=auth.uid() and left_at is null;
-  title := case when c.kind='group' then 'رسالة جديدة في ' || c.title else 'رسالة جديدة من ' || coalesce((select p.full_name from profiles p where p.id=auth.uid()),'مستخدم') end;
+  title := case when c.kind='group' then 'رسالة جديدة في ' || c.title else 'رسالة جديدة من ' || coalesce((select p.full_name from profiles p where p.id=auth.uid()),'م��تخ��م') end;
   begin
     for mem in select cm.user_id from conversation_members cm where cm.conversation_id=_conv and cm.left_at is null and not cm.muted and cm.user_id<>auth.uid() loop
       perform _notify(mem.user_id, c.school_id, 'message', title, null, _conv_link(_conv), 'msg:' || mid);
@@ -352,7 +352,7 @@ create or replace function public.start_student_conversation(_student uuid) retu
 declare st record; cid uuid; key text; sec uuid; begin
   select * into st from students where id=_student;
   if st is null then raise exception 'بيانات غير صالحة'; end if;
-  if st.user_id is null then raise exception 'المراسلة المباشر�� غير متاحة حتى تفعيل حساب الطالب وربطه'; end if;
+  if st.user_id is null then raise exception 'المراسلة المباشرة غير متاحة حتى تفعيل حساب الطالب وربطه'; end if;
   if not _student_ok(_student, auth.uid()) then raise exception 'لا يمكنك مراسلة طالب خارج نطاق تكليفك'; end if;
   select e.section_id into sec from enrollments e where e.student_id=_student and e.status='active' and _teaches_section(e.section_id, auth.uid()) limit 1;
   key := 'student:' || _student || ':' || auth.uid();

@@ -25,7 +25,7 @@ import { lo, tw } from "@/i18n/ws28";
 
 export const Route = createFileRoute("/_authenticated/app/guardians")({
   component: Page,
-  head: () => ({ meta: [{ title: "أولياء الأمور — ركاز" }, { name: "description", content: "سجلات أولياء الأمور وأبناؤهم وحالة الدخول" }, { property: "og:title", content: "أولياء الأمور — ركاز" }, { property: "og:description", content: "سجلات أولياء الأمور وأبناؤهم وحالة الدخول" }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "أولياء الأمور — ركاز" }, { name: "description", content: "سجلات أولياء الأمور وأبناؤهم وحالة الدخول" }, { property: "og:title", content: "أولياء الأمور — ركاز" }, { property: "og:description", content: "سجلات أولياء الأمور وأبناؤهم وحا��ة الدخول" }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
 });
 
 const REL: Record<string, string> = { get father() { return t("w28.864"); }, get mother() { return t("w28.865"); }, get brother() { return t("w28.866"); }, get sister() { return t("w28.867"); }, get other() { return t("w28.291"); } };

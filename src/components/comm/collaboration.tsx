@@ -24,7 +24,7 @@ const ORD = ["الأول", "الثاني", "الثالث", "الرابع", "ال
 function standardGrades(stage: string): string[] {
   if (stage.includes("رياض") || stage.includes("طفول")) return ["المستوى الأول (KG1)", "المستوى الثاني (KG2)", "المستوى الثالث (KG3)"];
   if (stage.includes("ابتدائ")) return ORD.map((o) => `${o} الابتدائي`);
-  if (stage.includes("متوسط")) return ORD.slice(0, 3).map((o) => `${o} ��لم��وسط`);
+  if (stage.includes("متوسط")) return ORD.slice(0, 3).map((o) => `${o} المتوسط`);
   if (stage.includes("ثانو")) return ORD.slice(0, 3).map((o) => `${o} الثانوي`);
   return [];
 }

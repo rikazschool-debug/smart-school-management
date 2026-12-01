@@ -45,7 +45,7 @@ begin
   select org_id into o from schools where id=sch;
   select * into old from sf_pending_transfers where org_id=o and request_key=_request_key;
   if old.id is not null then
-    if old.student_id<>_student or old.payload<>_p then raise exception 'مفتاح إعادة المحاولة مستخدم لعملية أخرى'; end if;
+    if old.student_id<>_student or old.payload<>_p then raise exception 'مف��اح إعادة المحاولة مستخدم لعملية أخرى'; end if;
     return old.id;
   end if;
   for item in select x from jsonb_array_elements(_p->'allocations') x loop

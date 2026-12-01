@@ -273,7 +273,7 @@ declare t support_tickets; nid uuid; begin
     select id into nid from support_tickets where requester=auth.uid() and client_key=_client_key;
     if nid is not null then return nid; end if;
   end if;
-  if length(trim(coalesce(_title,''))) < 3 or length(trim(coalesce(_body,''))) < 5 then raise exception 'اكتب عنوانًا ووصفًا لما تر��د مشاركته'; end if;
+  if length(trim(coalesce(_title,''))) < 3 or length(trim(coalesce(_body,''))) < 5 then raise exception 'اكتب عنوانًا ووصفًا لما تريد مشاركته'; end if;
   insert into support_tickets(scope, org_id, school_id, requester, requester_role, title, body, priority, client_key, linked_ticket)
     values ('platform', t.org_id, t.school_id, auth.uid(), 'org_owner', left(trim(_title),200), left(trim(_body),8000), t.priority, _client_key, t.id) returning id into nid;
   perform _support_event(nid, 'created', null, 'new', jsonb_build_object('escalated', true));

@@ -54,7 +54,7 @@ async def main():
         check("7 interview + offer v1 saved, waiting for another approver", "التمكن العلمي: 3/5" in t and "الإصدار 1" in t and "مسودة بانتظار الاعتماد" in t and await panel.get_by_role("button", name="اعتماد العرض").count() == 0, t[:800])
         await a.reload(); await a.wait_for_timeout(3500)
         await a.get_by_role("button").filter(has_text="معلمة علوم —").click(); await a.wait_for_timeout(2500)
-        await a.get_by_role("button").filter(has_text="سارة المرشحة").click(); await a.wait_for_timeout(2500)
+        await a.get_by_role("button").filter(has_text="سارة الم��شح��").click(); await a.wait_for_timeout(2500)
         ap = a.get_by_role("region", name="ملف المرشح سارة المرشحة")
         check("8 approver without sensitive sees masked ID", "1098765432" not in await ap.inner_text() and "••••32" in await ap.inner_text())
         await ap.get_by_role("button", name="اعتماد العرض").click(); await a.wait_for_timeout(3000)

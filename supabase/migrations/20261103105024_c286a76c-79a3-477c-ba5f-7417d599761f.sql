@@ -323,7 +323,7 @@ begin
     if r.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
     k := r.kind; v_custody := r.custody_id;
   else k := _d->>'kind'; end if;
-  if k is null or k not in ('topup','settlement','purchase','adjust','transfer') then raise exception 'نوع الطلب غير صالح'; end if;
+  if k is null or k not in ('topup','settlement','purchase','adjust','transfer') then raise exception 'نوع الطلب غ��ر صالح'; end if;
   if v_custody is not null then
     select * into c from pc_custodies where id=v_custody and org_id=_org;
     if c.id is null then raise exception 'العهدة غير موجودة'; end if;

@@ -7,7 +7,7 @@ export type HrGroup = "personal" | "docs" | "job" | "qual" | "contact" | "pay";
 export const HR_GROUPS: { key: HrGroup; label: string }[] = [
   { key: "personal", label: "البيانات الشخصية" },
   { key: "docs", label: "الهوية والوثائق" },
-  { key: "job", label: "البيانات الوظيفية" },
+  { key: "job", label: "البي��نات الوظيفية" },
   { key: "qual", label: "المؤهلات" },
   { key: "contact", label: "بيانات التواصل" },
   { key: "pay", label: "البيانات البنكية والدفع" },

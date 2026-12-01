@@ -56,7 +56,7 @@ try {
   check("one active counselor membership in school A only", ms.length === 1 && ms[0].school_id === A && ms[0].role === "counselor" && ms[0].is_active, ms);
   check("no HR permission granted", ((await admin.from("perm_assignments").select("id").eq("user_id", U1)).data ?? []).length === 0);
   check("pending row consumed", ((await admin.from("hr_login_pending").select("user_id").eq("user_id", U1)).data ?? []).length === 0);
-  const again = await owner.c.rpc("hr_employee_create_login", { _org: org, _uid: U1, _base: "counselor", _p: { full_name: "مرشد تجريبي", school_id: A, national_id: n1, phone: p1 } });
+  const again = await owner.c.rpc("hr_employee_create_login", { _org: org, _uid: U1, _base: "counselor", _p: { full_name: "مرشد ��جريبي", school_id: A, national_id: n1, phone: p1 } });
   check("repeat does not create a second file", !!again.error && ((await admin.from("hr_employees").select("id").eq("org_id", org).eq("national_id", n1)).data ?? []).length === 1, again.error);
   const pre = (await owner.c.rpc("hr_login_precheck", { _org: org, _nid: n1, _phone: "0599999999" })).data as any[];
   check("precheck shows existing ID", pre.some((c) => c.kind === "hr_file"), pre);

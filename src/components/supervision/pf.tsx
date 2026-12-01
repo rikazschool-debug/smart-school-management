@@ -82,7 +82,7 @@ function ProposeForm({ school, c, item, onDone }: { school?: string; c?: PfCandi
     catch { /* toast shown; text kept */ } finally { setBusy(false); }
   }
   return <div className="space-y-2 rounded border bg-card p-3" aria-label={tr("ws19.pf.39")} role="group">
-    {c && <p className="text-sm"><b>{tr("ws19.pf.40")}</b> {c.source.title} — {c.source.detail} ({c.source.date})</p>}
+    {c && <p className="text-sm"><b>{tr("ws19.pf.40")}</b> {c.source.title} �� {c.source.detail} ({c.source.date})</p>}
     <div className="grid gap-2 md:grid-cols-2">
       <F t={tr("ws19.pf.16")}><select aria-label={tr("ws19.pf.41")} className={selectCls()} value={p.domain} onChange={(e) => setP({ ...p, domain: e.target.value })}><option value="">{tr("ws19.pf.42")}</option>{Object.entries(PF_DOMAIN).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></F>
       <F t={tr("ws19.pf.43")}><Input aria-label={tr("ws19.pf.44")} value={p.title} onChange={(e) => setP({ ...p, title: e.target.value })} /></F>

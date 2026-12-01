@@ -42,7 +42,7 @@ export function Balances({ bal }: { bal: Row }) {
   ];
   return (
     <StatGrid cols={6}>
-      {items.map(([l, v, h]) => <Stat key={l} label={l} value={sar(v)} hint={h} tone={l === "المتاح للصرف" ? "primary" : l === "��يد المراجعة" && Number(v) ? "warn" : "default"} />)}
+      {items.map(([l, v, h]) => <Stat key={l} label={l} value={sar(v)} hint={h} tone={l === "المتاح للصرف" ? "primary" : l === "قيد المراجعة" && Number(v) ? "warn" : "default"} />)}
     </StatGrid>
   );
 }

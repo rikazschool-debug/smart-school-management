@@ -117,7 +117,7 @@ try {
   must(await pay(F["Y"]!, [{ obligation_id: oY[0].id, amount: 3000 }]), "pay Y");
   must(await pay(F["Z"]!, [{ obligation_id: oZ[0].id, amount: 3000 }, { obligation_id: oZ[1].id, amount: 1 }]), "pay Z");
   const finDef = { mode: "batch", batch: { sum: "remaining" }, schedule: daily, when: { var: "remaining", op: "gte", value: 2000 }, steps: [
-    { type: "task", key: "acc", title: "متابعة {{batch_count}} طالبًا متبقٍ عليهم {{batch_total}} ر��ال", due_in_days: 3, groups: [{ by: "record", code: "school_accountant" }] },
+    { type: "task", key: "acc", title: "متابعة {{batch_count}} طالبًا متبقٍ عليهم {{batch_total}} ريال", due_in_days: 3, groups: [{ by: "record", code: "school_accountant" }] },
     { type: "wait", minutes: 5 },
     { type: "if", when: { var: "batch_count", op: "gt", value: 0 }, then: [{ type: "escalate", title: "ما زال {{batch_count}} طالبًا دون سداد", groups: [{ by: "role", role: "principal" }] }] }] };
   const colBefore = (await admin.from("sf_collections").select("id", { count: "exact", head: true }).in("student_id", Object.values(F))).count;
