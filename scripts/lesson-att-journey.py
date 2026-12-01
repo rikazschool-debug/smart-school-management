@@ -14,7 +14,7 @@ async def as_user(p, u, vp, tag):
 async def main():
     async with async_playwright() as p:
         b, pg, errs = await as_user(p, "t1", {"width": 390, "height": 1800}, "t")
-        await pg.get_by_role("tab", name="رصد حضور اليوم").click(); await pg.wait_for_timeout(1500)
+        await pg.get_by_role("tab", name="رصد ح��ور اليوم").click(); await pg.wait_for_timeout(1500)
         await pg.screenshot(path="/tmp/browser/la/1_list.png")
         await pg.get_by_role("button", name="رصد الحضور").click(); await pg.wait_for_timeout(2000)
         print("marks:", await pg.get_by_test_id("mark").count())

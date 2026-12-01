@@ -83,7 +83,7 @@ async def main():
         text = await page.locator('main').inner_text()
         check('new financial rule saved and simulated entirely from designer', 'مطالبة بصرية مستقلة E' in text and 'واتساب ·' in text and '3000' in text)
         await page.screenshot(path=str(D/'5_saved_simulation.png'))
-        await page.reload(); await page.get_by_label('اسم القاع��ة',exact=True).wait_for(timeout=30000)
+        await page.reload(); await page.get_by_label('اسم القاعدة',exact=True).wait_for(timeout=30000)
         check('saved source settings read back through UI', await page.get_by_label('العام الدراسي',exact=True).input_value()=='1448/1449' and await field(panel,page,'نوع الرسوم','select').input_value()=='tuition')
         await page.locator('.react-flow__node').filter(has=page.get_by_text('شرط القاعدة',exact=True)).click()
         check('saved amount and comparison read back as overdue > 2000', await panel.get_by_label('المتغير',exact=True).input_value()=='overdue' and await panel.get_by_label('المقارنة',exact=True).input_value()=='gt' and await panel.get_by_label('القيمة',exact=True).input_value()=='2000')

@@ -13,7 +13,7 @@ declare i evt_items; sid uuid; nsid uuid; v_kind text; t text; s jsonb; keep uui
     if v_kind not in ('trip','general','course') then raise exception 'نوع الفعالية غير معروف'; end if;
     if sid is null or not _evt_school_ok(sid, v_kind, 'create') then raise exception 'ليست لديك صلاحية الإنشاء في هذه المدرسة' using errcode='42501'; end if;
   end if;
-  t := _evt_clean(_p->>'title', 150, '��لاسم');
+  t := _evt_clean(_p->>'title', 150, 'الاسم');
   if t is null or length(t) < 3 then raise exception 'اكتب اسمًا واضحًا (3 أحرف على الأقل)'; end if;
   cap := case when coalesce(_p->>'capacity','') ~ '^\d{1,6}$' and (_p->>'capacity')::int > 0 then (_p->>'capacity')::int end;
   if v_kind = 'course' and cap is not null and i.id is not null and cap < (select count(*) from evt_applications where item_id=i.id and status='accepted') then

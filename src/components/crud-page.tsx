@@ -463,7 +463,7 @@ export function CrudTable({
         <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />
       ) : rows.length === 0 ? (
         filtering || (total.data ?? 0) > 0
-          ? <EmptyState title={tl("لا نتائج مطابقة")} hint={tl("غيّر البحث أو امسح الفلاتر.")} />
+          ? <EmptyState title={tl("��ا نتائج مطابقة")} hint={tl("غيّر البحث أو امسح الفلاتر.")} />
           : <EmptyState title={tl("لا توجد سجلات")} hint={canWrite ? tl("ابدأ بإضافة أول سجل.") : undefined} />
       ) : (<>
         <div className="hidden overflow-x-auto rounded-xl border bg-card md:block">

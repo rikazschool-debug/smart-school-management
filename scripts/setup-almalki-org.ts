@@ -9,7 +9,7 @@ const EMAIL = "gr.almalkigroup@gmail.com";
 const ORG = "مجموعة المالكي التعليمية";
 const SITE = "https://clever-campus-collective.lovable.app";
 const BRANCHES = [
-  { name: "مدارس الضاحية الأهلية للبنين", city: "بنين", form: "الضاحية (بنين)" },
+  { name: "مد��رس الضاحية الأهلية للبنين", city: "بنين", form: "الضاحية (بنين)" },
   { name: "مدارس الضاحية الأهلية للبنات", city: "بنين وبنات", form: "الضاحية (بنات)" },
   { name: "مدارس أجيال المعالى الاهلية", city: "بنين وبنات", form: "أجيال المعالي" },
   { name: "مدارس قناديل الشرق الاهلية", city: "بنين وبنات", form: "قناديل الشرق" },
