@@ -363,7 +363,7 @@ declare m record; win int; b text := btrim(coalesce(_body,'')); begin
   if conv_send_block(m.conversation_id) is not null then raise exception '%', conv_send_block(m.conversation_id); end if;
   win := coalesce((select edit_window_minutes from comm_settings where school_id=m.school_id), 15);
   if m.created_at < now() - make_interval(mins => win) then raise exception 'انتهت مهلة التعديل (% دقيقة)', win; end if;
-  if b='' or length(b)>4000 then raise exception 'نص غير صالح'; end if;
+  if b='' or length(b)>4000 then raise exception 'نص غ��ر صالح'; end if;
   insert into message_revisions(message_id, body, action, actor) values (_id, m.body, 'edit', auth.uid());
   update messages set body=b, edited_at=now() where id=_id;
 end $$;

@@ -40,7 +40,7 @@
 | إدارة المدرسة | الطلبات الإدارية | `admin_requests` | منفّذ ومختَبَر | ds.api.admin_requests | مربوط؛ لا توجد سجلات في قاعدة الاختبار للتحقق منه ببيانات |
 | إدارة المدرسة | مواقع المناوبة | `duty_posts` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | إدارة المدرسة | جداول المناوبة المنشورة | `duty_rosters` | منفّذ ومختَبَر | ds.api.duty_rosters | _api_rows_all:duty_rosters |
-| إدارة المدرسة | تكليفات المناوبة | `duty_assignments` | منفّذ ومختَبَر | ds.api.duty_assignments | _api_rows_all:duty_assignments |
+| إدارة المدرسة | تكليفات المن��وبة | `duty_assignments` | منفّذ ومختَبَر | ds.api.duty_assignments | _api_rows_all:duty_assignments |
 | إدارة المدرسة | الاجتماعات المدرسية | `admin_meetings` | منفّذ ومختَبَر | ds.api.admin_meetings | _api_rows_all:admin_meetings |
 | إدارة المدرسة | قرارات الاجتماعات | `admin_decisions` | منفّذ ومختَبَر | ds.api.admin_decisions | _api_rows_all:admin_decisions |
 | إدارة المدرسة | المباني | `school_buildings` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
@@ -65,7 +65,7 @@
 | الشؤون التعليمية | المقررات | `courses` | منفّذ ومختَبَر | ds.api.courses | _api_rows_all:courses |
 | الشؤون التعليمية | إسناد المعلمين | `teacher_assignments` | منفّذ ومختَبَر | ds.api.teacher_assignments | _api_rows_all:teacher_assignments |
 | الشؤون التعليمية | الجداول الدراسية المعتمدة | `timetables` | منفّذ ومختَبَر | ds.api.timetables | _api_rows_all:timetables |
-| الشؤون التعليمية | حصص الجداول المعتمدة | `timetable_slots` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مر��ع) تُستخدم داخل الشروط |
+| الشؤون التعليمية | حصص الجداول المعتمدة | `timetable_slots` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | الشؤون التعليمية | قاعات الجدول المدرسي | `schedule_rooms` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | الشؤون التعليمية | حصص الانتظار | `substitutions` | منفّذ ومختَبَر | ds.api.substitutions | _api_rows_all:substitutions |
 | الشؤون التعليمية | الفصول الرقمية | `classrooms` | مستبعد | — | محتوى الفصول الرقمية خاص بالمشاركين |
@@ -123,7 +123,7 @@
 | إقرارات استلام التعاميم | int:circular_acks | غير مكتمل — يحتاج خدمة | يحتاج قارئًا لنسبة الإقرار لكل تعميم؛ الحدث القائم adm.circular.unacked يغطي التذكير |
 | الزيارات الصفية | int:class_visits | غير مكتمل — يحتاج خدمة | التقييم سري؛ تجميع فقط عبر خدمة إحصاءات بحد أدنى |
 | ترشيحات الموهوبين | int:gifted_nominations | مستبعد | مخفية عن الأسرة؛ لا تُتاح للأتمتة في هذه المرحلة |
-| سجلات الإرشاد | int:counseling_records | مستبعد | سرية — مستبعدة |
+| سجلات الإرشاد | int:counseling_records | ��ستبعد | سرية — مستبعدة |
 | الملفات الصحية | int:health_records | مستبعد | بيانات صحية مقيدة — مستبعدة |
 | مسيرات الرواتب | int:payroll | مستبعد | رواتب — مستبعدة |
 | المحادثات والرسائل | int:conversations | مستبعد | محتوى خاص — مستبعد |

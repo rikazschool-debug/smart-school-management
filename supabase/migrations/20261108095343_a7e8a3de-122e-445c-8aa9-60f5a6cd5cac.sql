@@ -289,7 +289,7 @@ declare outp jsonb := '[]'; e jsonb; k text; fid text; ids text[] := '{}'; roles
     k := e->>'kind'; fid := e->>'id';
     if k is null or k not in ('section','text','textarea','number','date','phone','email','select','multi','checkbox') then raise exception 'نوع حقل غير معروف'; end if;
     if coalesce(fid,'') !~ '^[a-z0-9_]{1,40}$' then raise exception 'معرّف حقل غير صالح'; end if;
-    if fid = any(ids) then raise exception 'معرّف الحقل «%» مكرر', fid; end if;
+    if fid = any(ids) then raise exception 'معرّ�� الحقل «%» مكرر', fid; end if;
     if fid in ('id','ref','status','submitted_at','course','item_id','form_version') then raise exception 'المعرّف «%» محجوز لبيانات النظام', fid; end if;
     ids := ids || fid;
     lbl := _evt_clean(e->>'label', 200, 'اسم الحقل');
@@ -842,7 +842,7 @@ declare a evt_applications; i evt_items; target text; need text; ri text := _evt
   if ri is not null then perform _evt_log(i.id, a.id, 'reason', jsonb_build_object('text', ri), true); end if;
   if _action in ('info','accept','reject','cancel') then
     if a.applicant_user is not null then
-      perform _notify(a.applicant_user, i.school_id, 'event', case _action when 'info' then 'مطلوب استكمال طلب ' when 'accept' then 'قُبل طلب ' when 'reject' then 'لم يُقبل طلب ' else 'أُلغي طلب ' end || a.ref, i.title, '/app/events?tab=family', 'evt-dec:' || a.id || ':' || a.rev);
+      perform _notify(a.applicant_user, i.school_id, 'event', case _action when 'info' then 'مطلوب استكمال طلب ' when 'accept' then 'قُبل طلب ' when 'reject' then 'لم ي��قبل طلب ' else 'أُلغي طلب ' end || a.ref, i.title, '/app/events?tab=family', 'evt-dec:' || a.id || ':' || a.rev);
     end if;
     insert into evt_log(item_id, app_id, action, details) values (i.id, a.id, 'notify', jsonb_build_object('kind', _action, 'channel', case when a.applicant_user is not null then 'in_app' else 'none' end,
       'status', case when a.applicant_user is not null then 'sent' else 'no_channel' end));

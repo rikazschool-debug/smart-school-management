@@ -127,7 +127,7 @@ create policy duty_changes_read on public.adm_duty_changes for select to authent
 create or replace function public._duty_busy(_school uuid, _user uuid, _date date, _s time, _e time, _exclude uuid) returns text
 language plpgsql stable security definer set search_path=public as $$
 declare r text; tt uuid; dw int := extract(dow from _date)::int; begin
-  select '��عف�� من المناوبة: ' || x.reason into r from adm_duty_exempt x where x.school_id=_school and x.user_id=_user and (x.until is null or x.until >= _date);
+  select 'معفى من المناوبة: ' || x.reason into r from adm_duty_exempt x where x.school_id=_school and x.user_id=_user and (x.until is null or x.until >= _date);
   if r is not null then return r; end if;
   if exists(select 1 from teacher_absences a join teachers t on t.id=a.teacher_id where t.user_id=_user and a.school_id=_school and a.date=_date) then return 'غياب مسجل: هذا التاريخ'; end if;
   select 'غير متاح: ' || p.name into r from teacher_unavailability u join teachers t on t.id=u.teacher_id join periods p on p.id=u.period_id
@@ -211,7 +211,7 @@ declare ro adm_duty_rosters; begin
   select * into ro from adm_duty_rosters where id=_roster for update;
   if ro.id is null or not _adm_lead(ro.school_id) then raise exception 'إدارة جداول المناوبة لمدير المدرسة والوكيل'; end if;
   if ro.status = 'archived' then raise exception 'الجدول مؤرشف'; end if;
-  if _rev is not null and ro.rev <> _rev then raise exception 'عُدّل هذا الجدول من نافذة أخرى؛ أعد التحميل'; end if;
+  if _rev is not null and ro.rev <> _rev then raise exception 'عُدّل هذا ا��جدول من نافذة أخرى؛ أعد التحميل'; end if;
   return ro;
 end $$;
 revoke execute on function public._duty_roster_for(uuid, int) from public, anon, authenticated;

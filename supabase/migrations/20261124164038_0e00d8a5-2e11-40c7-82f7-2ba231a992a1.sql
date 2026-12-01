@@ -1,4 +1,4 @@
--- Obligation-level lines for the finance reports catalog (balances only from _sf_balance ��� the same source as accounts/dashboard).
+-- Obligation-level lines for the finance reports catalog (balances only from _sf_balance — the same source as accounts/dashboard).
 create or replace function public.sf_obligation_lines(_school uuid,_year uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare ystart date;
 begin

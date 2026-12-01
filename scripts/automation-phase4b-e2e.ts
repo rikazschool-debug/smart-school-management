@@ -110,7 +110,7 @@ try {
 
   // ---------- 3. repeated absence now reaches teacher / supervisor / guardian ----------
   { for (const d of [-1, -2, -3]) await ins("attendance_days", { school_id: S, student_id: st1.id, date: day(d), status: "absent", source: "manual" });
-    const r = await rule("غياب متكرر للأسرة", "att.student.repeated", cond(["teacher", "supervisor", "guardian"], "غياب متكرر"));
+    const r = await rule("غياب متكرر لل��سر��", "att.student.repeated", cond(["teacher", "supervisor", "guardian"], "غياب متكرر"));
     const sim = (await owner.c.rpc("au_simulate", { _id: r })).data as any;
     check("simulation lists teacher, supervisor and guardian without sending", (sim?.items?.[0]?.recipients ?? []).length >= 3 && (await notes(g1.id, "غياب متكرر")).length === 0, sim?.items?.[0]);
     check("simulation hides internal ids (teacher list, student id)", sim?.items?.[0]?.ctx && !("teacher_users" in sim.items[0].ctx) && !("student" in sim.items[0].ctx), sim?.items?.[0]?.ctx);

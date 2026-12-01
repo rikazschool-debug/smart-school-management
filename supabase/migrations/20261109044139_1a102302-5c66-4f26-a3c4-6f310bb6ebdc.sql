@@ -18,7 +18,7 @@ create or replace function public._perm_catalog_v9() returns jsonb language sql 
   select jsonb_set(b, '{sections}', (b->'sections') || jsonb_build_array(
     jsonb_build_object('key','chat_settings','label','ضبط المحادثات — الردود المحفوظة والآلية والصوتيات','parent','school_admin',
       'actions',jsonb_build_array('view','replies','autoreply','media'),'scopes',jsonb_build_array('org'),
-      'labels',jsonb_build_object('view','عرض إعدادات المحادثات وسجلها','replies','إدار�� الردود المحفوظة','autoreply','إدارة الردود الآلية','media','إعدادات الرسائل الصوتية والمرفقات'))))
+      'labels',jsonb_build_object('view','عرض إعدادات المحادثات وسجلها','replies','إدارة الردود المحفوظة','autoreply','إدارة الردود الآلية','media','إعدادات الرسائل الصوتية والمرفقات'))))
   from (select _perm_catalog_v8() b) x $$;
 create or replace function public.perm_catalog() returns jsonb language sql stable security definer set search_path to 'public' as $$
   select jsonb_set(jsonb_set(b, '{areas}', (b->'areas') || jsonb_build_array(jsonb_build_object('key','base_tools','label','أدوات الدور الأساسي'))),
