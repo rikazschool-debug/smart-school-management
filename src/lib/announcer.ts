@@ -31,7 +31,7 @@ function sayOnce(text: string) {
   return new Promise<void>((res, rej) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return rej(new Error("المتصفح لا يدعم النطق"));
     const voices = speechSynthesis.getVoices().filter((x) => x.lang.toLowerCase().startsWith("ar"));
-    if (!voices.length) return rej(new Error("لا يوجد صوت عربي في هذا ا��جهاز"));
+    if (!voices.length) return rej(new Error("لا يوجد صوت عربي في هذا الجهاز"));
     const u = new SpeechSynthesisUtterance(text);
     u.lang = voices[0]!.lang; u.voice = voices[0]!; u.rate = 0.85;
     const t = setTimeout(() => rej(new Error("انتهت مهلة النطق")), 20000);

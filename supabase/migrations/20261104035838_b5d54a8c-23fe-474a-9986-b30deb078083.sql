@@ -31,7 +31,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
       jsonb_build_object('key','attendance','label','الحضور والمواظبة','parent','school_admin','actions',jsonb_build_array('approve','follow'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('approve','اعتماد الحضور والتصحيحات','follow','متابعة المواظبة (الإرشاد)'),'sensitive',true),
       jsonb_build_object('key','gate','label','البوابة والاستلام','parent','school_admin','actions',jsonb_build_array('operate','scan'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('operate','تشغيل البوابة والاستلام والنداء','scan','مسح بطاقات الحضور'),'sensitive',true),
+        'labels',jsonb_build_object('operate','تشغيل البوابة والاستلام و��لنداء','scan','مسح بطاقات الحضور'),'sensitive',true),
       jsonb_build_object('key','procurement','label','المشتريات والعهد المالية','parent','finance',
         'actions',jsonb_build_array('view','create','edit','review','approve','disburse','cancel','export','settings'),'scopes',jsonb_build_array('own','assigned','branch','org')),
       jsonb_build_object('key','maint_school','label','صيانة المدارس','parent','operations','actions',jsonb_build_array('request','execute','follow','view'),'scopes',jsonb_build_array('branch','org'),

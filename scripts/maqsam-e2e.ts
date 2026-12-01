@@ -126,7 +126,7 @@ try {
 
   // unknown caller / multiple matches
   const miss = all.rows.find((r: any) => r.missed).id;
-  check("unknown caller saved as contact (no login)", !(await owner.c.rpc("mq_contact_save", { _id: miss, _name: "متصل جد��د", _note: null })).error);
+  check("unknown caller saved as contact (no login)", !(await owner.c.rpc("mq_contact_save", { _id: miss, _name: "متصل جديد", _note: null })).error);
   check("cannot attach a contact that does not match the number", !!(await owner.c.rpc("mq_call_set_contact", { _id: miss, _kind: "guardian", _cid: randomUUID() })).error);
   await admin.from("notifications").delete().eq("user_id", sa.id).like("dedupe_key", "mqf:%");
 } catch (e) { bad++; console.log("FAIL exception", e); }

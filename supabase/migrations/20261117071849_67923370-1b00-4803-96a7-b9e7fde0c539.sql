@@ -71,7 +71,7 @@ declare n sv4_needs; begin select * into n from sv4_needs where id=_id for updat
  if n.created_by=auth.uid() or private._sv_is_teacher(n.teacher_id) then raise exception 'لا يراجع أحد احتياجًا سجّله أو يخصه'; end if;
  if n.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ أعد التحميل'; end if;
  if n.status<>'proposed' or _decision not in ('accepted','declined') then raise exception 'قرار غير صالح لحالة الاحتياج'; end if;
- if _decision='declined' and length(trim(coalesce(_note,'')))<5 then raise exception 'سبب عدم الاعتماد مطلوب'; end if;
+ if _decision='declined' and length(trim(coalesce(_note,'')))<5 then raise exception '��بب عدم الاعتماد مطلوب'; end if;
  update sv4_needs set status=_decision,review_note=nullif(trim(_note),''),reviewed_by=auth.uid(),reviewed_at=now(),rev=rev+1,updated_at=now() where id=_id;
  perform private._sv_ev(n.org_id,n.school_id,'sv4_need',_id,_decision,jsonb_build_object('note',_note)); end $$;
 
@@ -293,7 +293,7 @@ declare g sv4_programs; res jsonb:='[]'; k text; f sv_forms; n int; att int; beg
  return res; end $$;
 create or replace function private.sv4_outcome_plan(_program uuid, _user uuid, _kind text, _due date, _tool text) returns uuid language plpgsql security definer set search_path=public as $$
 declare g sv4_programs; nid uuid; begin select * into g from sv4_programs where id=_program;
- if g.id is null or not private._sv4_prog_manage(g.school_id) or _kind not in ('learning','application','impact') or _due is null then raise exception 'تحديد المتابعة ل��دارة البرنامج'; end if;
+ if g.id is null or not private._sv4_prog_manage(g.school_id) or _kind not in ('learning','application','impact') or _due is null then raise exception 'تحديد المتابعة لإدارة البرنامج'; end if;
  if _user=auth.uid() then raise exception 'لا تُحدد متابعة لنفسك'; end if;
  if not exists(select 1 from sv4_attendance x join sv4_sessions s on s.id=x.session_id where s.program_id=_program and x.user_id=_user and x.status='present') then raise exception 'المتابعة لمن حضر البرنامج'; end if;
  if _kind='learning' and length(trim(coalesce(_tool,'')))<3 then raise exception 'تحقق التعلم يحتاج أداة قياس محددة'; end if;

@@ -140,7 +140,7 @@ declare tt record; co record; per record; te record; days int[]; ref date; c rec
     if not rm.is_active then return 'القاعة ' || rm.name || ' غير متاحة'; end if;
   end if;
   if co.room_kind is not null then
-    if _room is null then return 'المقرر يتطلب قاعة من نوع «' || co.room_kind || '»'; end if;
+    if _room is null then return 'المقرر يتطلب قاعة من ��وع «' || co.room_kind || '»'; end if;
     if rm.kind <> co.room_kind then return 'القاعة ' || rm.name || ' ليست من النوع المطلوب «' || co.room_kind || '»'; end if;
   end if;
   return null; end $$;
@@ -297,7 +297,7 @@ declare r record; t record; x jsonb; n int := 0; begin
   if t.status <> 'draft' then raise exception 'المسودة لم تعد مسودة'; end if;
   if md5(tt_input(r.timetable_id)::text) <> r.input_hash then
     update tt_gen_runs set status='expired', finished_at=now() where id=_run;
-    raise exception 'تغيّرت الإعدادات أو الحصص بعد بدء التوليد؛ أعد التوليد قبل التطبيق';
+    raise exception 'تغيّرت الإعدادات أو الحصص بعد بدء التوليد؛ أعد التو��يد قبل التطبيق';
   end if;
   if jsonb_typeof(_slots) <> 'array' then raise exception 'صيغة النتيجة غير صالحة'; end if;
   if r.mode='redistribute' then delete from timetable_slots where timetable_id=r.timetable_id and not pinned; end if;

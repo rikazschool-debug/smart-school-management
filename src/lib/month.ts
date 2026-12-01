@@ -1,4 +1,4 @@
-// Month labels for HR/payroll ��� one format everywhere (screen, filters, slips, PDF/Excel).
+// Month labels for HR/payroll — one format everywhere (screen, filters, slips, PDF/Excel).
 import { trLabels } from "@/i18n";
 export const AR_MONTHS: string[] = trLabels(["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]);
 /** One month label everywhere (cards, filters, slips, PDF/Excel): "ديسمبر 2026". Month name first, Latin year — never "2026-12" which flips in RTL. */

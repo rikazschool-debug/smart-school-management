@@ -440,7 +440,7 @@ const en: Dict = {
   "سبب إلغاء الحصة (يصل للطلاب)": "Reason for cancelling the class (students will see it)",
   "أُلغيت الحصة": "Class cancelled",
   "المعلم: {n}": "Teacher: {n}",
-  "{n} دقيق��": "{n} minutes",
+  "{n} دقيقة": "{n} minutes",
   "حضر {a} من {b}": "Attended {a} of {b}",
   "سبب الإلغاء: {r}": "Cancellation reason: {r}",
   "العودة للغرفة": "Back to the room",

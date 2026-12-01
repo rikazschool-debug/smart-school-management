@@ -227,7 +227,7 @@ function BusRoster({ bus, yearId, term, onClose }: { bus: Row; yearId: string; t
 }
 
 const ARREAR_STATE: Record<string, string> = lazyMap(() => ({ overdue: tx("sf.299"), upcoming: tx("sf.300"), no_due: tx("sf.301") }));
-/** «ا��مس��حقات والمتأخرات»: overdue only after an approved due date has passed (server computes days late). */
+/** «المستحقات والمتأخرات»: overdue only after an approved due date has passed (server computes days late). */
 export function Arrears({ schoolId, yearId }: { schoolId: string; yearId: string }) { const tx = useT();
   const q = useQuery({ queryKey: [...SF_KEY, "arrears", schoolId, yearId], queryFn: async () => { const { data, error } = await db.rpc("sf_arrears", { _school: schoolId, _year: yearId }); if (error) throw error; return data as Row[]; }, retry: false });
   const match = useStudentSearch(schoolId);
