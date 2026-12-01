@@ -82,7 +82,7 @@ export function verify(input: TTInput, slots: TTSlot[]): string[] {
     const hit = m.unavHit(s.teacher_id, s.day, s.period_id, true);
     if (hit) out.push(`${t?.name}: ${hit} (${w})`);
     if (m.busyHit(s.teacher_id, s.day, s.period_id)) out.push(`${t?.name}: حصة في فرع آخر (${w})`);
-    if (c.room_kind && (!s.room_id || rooms.get(s.room_id)?.kind !== c.room_kind)) out.push(`${c.subject} — ${c.section}: ��تطلب قاعة «${c.room_kind}» (${w})`);
+    if (c.room_kind && (!s.room_id || rooms.get(s.room_id)?.kind !== c.room_kind)) out.push(`${c.subject} — ${c.section}: يتطلب قاعة «${c.room_kind}» (${w})`);
     const prev = byDay.get(s.day) ?? [];
     for (const o of prev) {
       if (!m.overlaps(o.period_id, s.period_id)) continue;

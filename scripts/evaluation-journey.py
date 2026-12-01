@@ -69,7 +69,7 @@ async def main():
         await p.screenshot(path=SH + "4b_staff_file.png")
         side = p.get_by_role("navigation", name="القائمة الرئيسية")
         check("13d principal side menu holds evaluation sub-sections", await side.get_by_role("link", name="تقييمات أولياء الأمور").count() == 1 and await side.get_by_role("link", name="التقييم الشهري").count() == 1 and await side.get_by_role("link", name="الزيارات الصفية").count() == 1)
-        check("13e in-page tab bar removed", await p.get_by_role("navigation", name="تبويبات ا��تقييم").count() == 0)
+        check("13e in-page tab bar removed", await p.get_by_role("navigation", name="تبويبات التقييم").count() == 0)
         pp = await login(br, "pr", 390, 844)
         await pp.goto(B + "/app/evaluation?tab=monthly"); await pp.wait_for_timeout(3000)
         await pp.get_by_role("button", name="القائمة").click(); await pp.wait_for_timeout(600)

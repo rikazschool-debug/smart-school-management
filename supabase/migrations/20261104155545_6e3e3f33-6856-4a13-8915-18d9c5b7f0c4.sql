@@ -320,7 +320,7 @@ begin
   if not section_enabled(_org,'evaluation') then raise exception 'القسم غير متاح'; end if;
   if _kind not in ('guardian','monthly') then raise exception 'نوع غير صالح'; end if;
   if _kind='guardian' then _role := ''; elsif _role not in ('vice','supervisor','admin','teacher') then raise exception 'دور غير صالح'; end if;
-  if coalesce(trim(_title),'')='' or jsonb_typeof(_items)<>'array' or jsonb_array_length(_items)=0 then raise exception 'العنوان و��لب��ود مطلوبة'; end if;
+  if coalesce(trim(_title),'')='' or jsonb_typeof(_items)<>'array' or jsonb_array_length(_items)=0 then raise exception 'العنوان والبنود مطلوبة'; end if;
   for i in select * from jsonb_array_elements(_items) loop
     if coalesce(i->>'code','')='' or coalesce(trim(i->>'text'),'')='' then raise exception 'لكل بند رمز ونص'; end if;
     if i->>'code' = any(codes) then raise exception 'رمز بند مكرر'; end if; codes := codes || (i->>'code');

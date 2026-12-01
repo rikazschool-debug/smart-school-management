@@ -156,7 +156,7 @@ insert into public.au_recipients values
  ('guardian','ولي الأمر','student_guardians — إجراءات مصرح بها فقط',false);
 create table public.au_trigger_types (code text primary key, label text not null, available boolean not null default false, note text);
 insert into public.au_trigger_types values
- ('event','فوري عند وقوع الح��ث',false,'_au_emit جاهز؛ يحتاج ربط triggers في المرحلة الرابعة'),('condition','عند تحقق الشرط',true,'يُقيَّم في كل دورة'),
+ ('event','فوري عند وقوع الحدث',false,'_au_emit جاهز؛ يحتاج ربط triggers في المرحلة الرابعة'),('condition','عند تحقق الشرط',true,'يُقيَّم في كل دورة'),
  ('every_5m','كل 5 دقائق',false,'يحتاج مهمة مستقلة (288 تشغيلًا/يوم) — غير معتمد'),('every_15m','كل 15 دقيقة',true,'ضمن rikaz-homework-tick القائمة'),
  ('every_30m','كل 30 دقيقة',false,null),('hourly','كل ساعة',false,null),('daily','يوميًا',false,null),('weekly','أسبوعيًا',false,null),('monthly','شهريًا',false,null),
  ('at','تاريخ ووقت مخصص',false,null),('manual','التشغيل اليدوي',false,null);

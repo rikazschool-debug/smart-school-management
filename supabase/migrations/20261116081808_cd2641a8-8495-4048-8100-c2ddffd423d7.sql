@@ -6,7 +6,7 @@ DECLARE h homework; q jsonb; total numeric:=0; BEGIN
  SELECT * INTO h FROM homework WHERE id=_hw FOR UPDATE;
  IF h.id IS NULL OR h.kind<>'test' OR NOT is_course_teacher(h.course_id) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
  IF h.status<>'draft' OR EXISTS(SELECT 1 FROM homework_attempts WHERE homework_id=_hw) THEN RAISE EXCEPTION 'الأسئلة محفوظة بعد النشر؛ أنشئ اختبارًا جديدًا'; END IF;
- IF jsonb_typeof(_questions)<>'array' OR jsonb_array_length(_questions)=0 THEN RAISE EXCEPTION 'أضف سؤالًا واحدًا على الأقل'; END IF;
+ IF jsonb_typeof(_questions)<>'array' OR jsonb_array_length(_questions)=0 THEN RAISE EXCEPTION 'أضف سؤالًا واحدًا على الأ��ل'; END IF;
  FOR q IN SELECT value FROM jsonb_array_elements(_questions) LOOP
  IF q->>'type' NOT IN ('single','multiple','truefalse','short','essay','fill','match','numeric','order') OR length(trim(coalesce(q->>'prompt','')))=0 OR coalesce((q->>'points')::numeric,0)<=0 THEN RAISE EXCEPTION 'سؤال غير صالح'; END IF;
  IF q->>'type' IN ('single','multiple','truefalse') AND (jsonb_typeof(q->'options')<>'array' OR jsonb_array_length(q->'options')<2 OR jsonb_array_length(q->'options')>6 OR jsonb_typeof(q->'correct')<>'array' OR jsonb_array_length(q->'correct')=0) THEN RAISE EXCEPTION 'أدخل الخيارات والإجابة الصحيحة'; END IF;

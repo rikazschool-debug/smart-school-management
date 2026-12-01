@@ -309,7 +309,7 @@ end $$;
 create or replace function public.hr_doc_review(_version uuid, _decision text, _reason text default null) returns void language plpgsql security definer set search_path=public as $$
 declare v hr_document_versions; d hr_documents; e hr_employees;
 begin
-  if auth.uid() is null then raise exception '��لزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if _decision not in ('accept','reject') then raise exception 'قرار غير صحيح'; end if;
   select * into v from hr_document_versions where id=_version for update;
   if not found then raise exception 'غير موجود أو غير مصرح'; end if;

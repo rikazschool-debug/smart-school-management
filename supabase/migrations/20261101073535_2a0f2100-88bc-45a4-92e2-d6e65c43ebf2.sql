@@ -238,7 +238,7 @@ returns boolean language sql stable security definer set search_path = public as
 -- inventory: student-only recipients of past circulars lose access (rows kept, reason audited)
 insert into comm_audit(org_id, school_id, conversation_id, action, details)
   select c.org_id, coalesce(r.school_id, c.school_id), null, 'circular_student_access_revoked',
-    jsonb_build_object('circular', c.id, 'user', r.user_id, 'reason', 'التعاميم الإدارية لا تُعرض للطلاب')
+    jsonb_build_object('circular', c.id, 'user', r.user_id, 'reason', 'التعاميم الإد��رية لا تُعرض للطلاب')
   from circular_recipients r join circulars c on c.id=r.circular_id
   where not exists(select 1 from memberships m where m.user_id=r.user_id and m.school_id=coalesce(r.school_id, c.school_id) and m.is_active and m.role<>'student')
     and exists(select 1 from memberships m where m.user_id=r.user_id and m.school_id=coalesce(r.school_id, c.school_id) and m.role='student');

@@ -51,7 +51,7 @@ language sql stable security definer set search_path to 'public' as $$
 
 -- 3) templates -----------------------------------------------------------------------------------
 insert into public.perm_roles(org_id, key, name, description)
-select null, 'admin_assistant', 'مساعد إداري', 'عرض الجدول المدرسي وحضور الطلاب وتسجيل ��لحضور اليدوي في مدرسته فقط'
+select null, 'admin_assistant', 'مساعد إداري', 'عرض الجدول المدرسي وحضور الطلاب وتسجيل الحضور اليدوي في مدرسته فقط'
 where not exists (select 1 from public.perm_roles where org_id is null and key='admin_assistant');
 insert into public.perm_roles(org_id, key, name, description)
 select null, 'hr_director', 'مدير إدارة الموارد البشرية', 'ملفات الموظفين (عرض/إضافة/تعديل/بيانات حساسة) واعتماد الإجازات والاستئذان وإعداد المسير على مستوى المجموعة'

@@ -53,7 +53,7 @@ async def main():
                 await g.get_by_role("button", name="تم الاطلاع").first.click(); await expect(g.get_by_text("تم الاطلاع").first).to_be_visible(timeout=20000); check(f"{tag}: guardian marks read", True)
                 await g.screenshot(path=SH + f"guardian_{tag}.png")
                 check(f"{tag}: no page errors (guardian)", not gerr, gerr); await g.context.close()
-                await o.reload(); await o.get_by_role("button", name="الحالات ودراسة الحالة").click(); await o.get_by_role("button", name="سارة المحالة").first.click(); await o.get_by_role("button", name="الإحالات والتواصل").click()
+                await o.reload(); await o.get_by_role("button", name="الحالات ودراسة الحالة").click(); await o.get_by_role("button", name="��ارة المحالة").first.click(); await o.get_by_role("button", name="الإحالات والتواصل").click()
                 await expect(o.get_by_text("اطّلع:").first).to_be_visible(timeout=20000); check(f"{tag}: counselor sees who read it", True)
             except Exception:
                 print((await o.locator("body").aria_snapshot())[:3000]); await o.screenshot(path=SH + f"fail_{tag}.png"); raise

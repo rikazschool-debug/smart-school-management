@@ -5,7 +5,7 @@ do $mig$
 declare v1 sv_forms; f jsonb; r jsonb; refs jsonb; srcs jsonb; forms jsonb;
 begin
   srcs := jsonb_build_object(
-    'moe', jsonb_build_object('kind','saudi','issuer','وزارة التعليم','title','النموذج الإشرافي في ضوء تمكين المدرسة','version','الإصدار الثاني 1446هـ',
+    'moe', jsonb_build_object('kind','saudi','issuer','وزارة التعليم','title','ا��نموذج الإشرافي في ضوء تمكين المدرسة','version','الإصدار الثاني 1446هـ',
       'url','https://www.moe.gov.sa/media/uploads/93/93360b271632bd063826c5f17390a2e8ed522f89897b200fae1a6210523cbc51.pdf','checked_on','2026-11-17'),
     'etec', jsonb_build_object('kind','saudi','issuer','هيئة تقويم التعليم والتدريب','title','معايير التقويم والاعتماد المدرسي','version','لم يُتحقق من رقم الإصدار النافذ من الوثيقة الأصلية',
       'url','https://se.etec.gov.sa/','checked_on','2026-11-17'),
@@ -214,7 +214,7 @@ begin
     {"title":"المصدر والحقوق","fields":[
       {"key":"source_kind","label":"مصدر المحتوى","type":"select","required":true,"options":["محتوى داخلي","مقتبس من مرجع منشور"]},
       {"key":"references","label":"المراجع","type":"textarea","required":true,"when":{"field":"source_kind","eq":"مقتبس من مرجع منشور"}},
-      {"key":"rights","label":"حقوق الاستخدام","type":"textarea","required":true,"when":{"field":"source_kind","eq":"مقتبس من ��رجع منشور"},"help":"مثل: اقتباس قصير مع الإحالة، أو رخصة مفتوحة."}]}]}},
+      {"key":"rights","label":"حقوق الاستخدام","type":"textarea","required":true,"when":{"field":"source_kind","eq":"مقتبس من مرجع منشور"},"help":"مثل: اقتباس قصير مع الإحالة، أو رخصة مفتوحة."}]}]}},
 
   {"key":"periodic_report","title":"التقرير الإشرافي الدوري",
    "purpose":"تقرير فترة مبني على السجلات المعتمدة فقط: الإنجازات والعوائق والتوصيات، دون عدّ الشيء نفسه مرتين.",

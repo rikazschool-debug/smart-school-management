@@ -927,7 +927,7 @@ const ar: Dict = {
   "hr.imp.wontSave": "أعمدة لن يُحفظ محتواها: {cols}",
   "hr.lt.addressee": "الجهة: ",
   "hr.lt.addresseeLbl": "الجهة الموجه إليها",
-  "hr.lt.addresseePh": "مثال: إلى من يهمه الأمر",
+  "hr.lt.addresseePh": "مثال: إلى م�� يهمه الأمر",
   "hr.lt.allStatuses": "كل الحالات",
   "hr.lt.allTypes": "كل الأنواع",
   "hr.lt.allowPopups": "اسمح بالنوافذ المنبثقة للطباعة",
