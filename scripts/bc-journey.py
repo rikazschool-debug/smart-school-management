@@ -66,7 +66,7 @@ async def main():
         await o.get_by_role("button", name="حفظ مسودة").click(); await o.wait_for_timeout(2000)
         await o.get_by_role("button", name="إغلاق").first.click(); await o.wait_for_timeout(2500)
         check("6 history: one sent + one draft", await o.get_by_text("مسودة", exact=True).count() >= 1 and await o.get_by_text("مرسل", exact=True).count() >= 1)
-        await o.get_by_role("navigation", name="القائمة الرئيسية").get_by_role("link", name="الاجتماعات").click(); await o.wait_for_timeout(3000)
+        await o.get_by_role("navigation", name="ال��ائمة الرئيسية").get_by_role("link", name="الاجتماعات").click(); await o.wait_for_timeout(3000)
         check("7 meetings tab shows the org meetings list with create", await o.get_by_role("button", name="اجتماع جديد").count() == 1)
         await o.screenshot(path=SH + "3_meetings.png")
         await o.get_by_role("button", name="اجتماع جديد").click(); await o.wait_for_timeout(1500)

@@ -121,7 +121,7 @@ returns integer language plpgsql security definer set search_path = public as $$
 declare c record; v int; r record; begin
   select * into c from circulars where id=_id for update;
   if c is null or not _can_circ_scope(c.org_id, c.scope, c.school_id) then raise exception 'غير مصرح'; end if;
-  if c.status<>'published' then raise exception 'الإصدار المعدّل للتعاميم المنشورة فقط'; end if;
+  if c.status<>'published' then raise exception 'الإصدا�� المعدّل للتعاميم المنشورة فقط'; end if;
   v := c.version + 1;
   insert into circular_versions(circular_id, version, title, body, requires_ack, ack_due, audience, published_by, scope, target_schools) values (_id, v, btrim(_title), coalesce(_body,''), c.requires_ack or coalesce(_requires_new_ack,false), c.ack_due, c.audience, auth.uid(), c.scope, c.target_schools);
   update circulars set title=btrim(_title), body=coalesce(_body,''), version=v, requires_ack=c.requires_ack or coalesce(_requires_new_ack,false) where id=_id;

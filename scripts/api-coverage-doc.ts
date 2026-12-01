@@ -10,7 +10,7 @@ const email = `apd-${Date.now()}@rikaz.test`, pw = "Test-" + crypto.randomUUID()
 const u = await admin.auth.admin.createUser({ email, password: pw, email_confirm: true }); tr.addUser(u.data.user!.id);
 const c = createClient(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: false } });
 await c.auth.signInWithPassword({ email, password: pw });
-const org = (await c.rpc("create_organization", { _org_name: "توث��ق التغطية", _school_name: "فرع" })).data as string;
+const org = (await c.rpc("create_organization", { _org_name: "توثيق التغطية", _school_name: "فرع" })).data as string;
 tr.addSchool((await admin.from("schools").select("id").eq("org_id", org).single()).data!.id);
 try {
   const d = (await c.rpc("api_resource_directory", { _org: org })).data as any;

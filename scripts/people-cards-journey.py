@@ -19,7 +19,7 @@ async def main():
         for mobile in (False, True):
             tag = "phone" if mobile else "desktop"
             ctx, p, errs = await login(br, "owner", mobile)
-            t, over = await card_from_list(p, "/app/students", "طالب pbx", f"card-student-{tag}.png")
+            t, over = await card_from_list(p, "/app/students", "ط��لب pbx", f"card-student-{tag}.png")
             check(f"{tag}: student card opens with notes and timeline", "ملاحظات داخلية" in t and "سجل الأحداث" in t and not over, t[:200])
             t, over = await card_from_list(p, "/app/guardians", "ولي أمر pbx", f"card-guardian-{tag}.png")
             check(f"{tag}: guardian card opens", "سجل الأحداث" in t and not over, t[:200])

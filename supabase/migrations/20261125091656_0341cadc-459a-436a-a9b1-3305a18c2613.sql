@@ -33,7 +33,7 @@ declare sch uuid[]; yrs uuid[]; trm uuid[]; stg uuid[]; grd uuid[]; sec uuid[]; 
 begin
   sch := _api_ids(_p->'school_ids'); yrs := _api_ids(_p->'year_ids'); trm := _api_ids(_p->'term_ids');
   stg := _api_ids(_p->'stage_ids'); grd := _api_ids(_p->'grade_ids'); sec := _api_ids(_p->'section_ids');
-  if sch is not null and exists (select 1 from unnest(sch) i where not exists (select 1 from schools s where s.id = i and s.org_id = _org)) then raise exception 'مدرسة خارج المجموعة'; end if;
+  if sch is not null and exists (select 1 from unnest(sch) i where not exists (select 1 from schools s where s.id = i and s.org_id = _org)) then raise exception 'مدرسة خارج ��لم��موعة'; end if;
   if yrs is not null and exists (select 1 from unnest(yrs) i where not exists (select 1 from academic_years y join schools s on s.id = y.school_id where y.id = i and s.org_id = _org and (sch is null or s.id = any(sch)))) then raise exception 'عام دراسي خارج النطاق'; end if;
   if trm is not null and exists (select 1 from unnest(trm) i where not exists (select 1 from terms t join schools s on s.id = t.school_id where t.id = i and s.org_id = _org and (sch is null or s.id = any(sch)))) then raise exception 'فصل دراسي خارج النطاق'; end if;
   if stg is not null and exists (select 1 from unnest(stg) i where not exists (select 1 from stages t join schools s on s.id = t.school_id where t.id = i and s.org_id = _org and (sch is null or s.id = any(sch)))) then raise exception 'مرحلة خارج النطاق'; end if;

@@ -7,7 +7,7 @@ declare n text := nullif(regexp_replace(btrim(coalesce(_name,'')),'\s+',' ','g')
 begin
   if not _pp_tags_manager(_org) then raise exception 'ليست لديك صلاحية لهذا الإجراء'; end if;
   if n is null or length(n) > 40 then raise exception 'اسم الوسم مطلوب (حتى 40 حرفًا)'; end if;
-  if _color is null or _color not in ('slate','red','amber','green','teal','blue','violet','pink') then raise exception 'ل��ن غير معروف'; end if;
+  if _color is null or _color not in ('slate','red','amber','green','teal','blue','violet','pink') then raise exception 'لون غير معروف'; end if;
   if _kinds is null or cardinality(_kinds)=0 or not (_kinds <@ array['teacher','employee','student','guardian']) then raise exception 'اختر فئة واحدة على الأقل'; end if;
   if exists(select 1 from pp_tags where org_id=_org and lower(name)=lower(n) and id is distinct from _id) then raise exception 'يوجد وسم بالاسم نفسه'; end if;
   if _id is null then insert into pp_tags(org_id,name,color,kinds,active,created_by) values(_org,n,_color,_kinds,coalesce(_active,true),auth.uid()) returning id into r;

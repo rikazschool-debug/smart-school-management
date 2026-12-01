@@ -374,7 +374,7 @@ begin
       'old', jsonb_build_object('status', c.old_status, 'score', c.old_score), 'new', jsonb_build_object('status', c.new_status, 'score', c.new_score), 'reason', c.reason));
     if g.status='published' then perform public._gb_snapshot(g.id, c.student_id, 'تحديث بعد تصحيح معتمد'); end if;
   else perform public._gb_log(g.id, 'correction_rejected', jsonb_build_object('correction', _id)); end if;
-  perform public._notify(c.requested_by, g.school_id, 'grades', case when _approve then 'اعتُمد طلب التصحيح' else 'رُفض طلب التصحيح' end, coalesce(trim(_note),''), '/app/grades?gb=' || g.id, 'gcd-' || _id);
+  perform public._notify(c.requested_by, g.school_id, 'grades', case when _approve then 'ا��تُمد طلب التصحيح' else 'رُفض طلب التصحيح' end, coalesce(trim(_note),''), '/app/grades?gb=' || g.id, 'gcd-' || _id);
 end $$;
 
 drop function if exists public.gb_overview(uuid, uuid);
