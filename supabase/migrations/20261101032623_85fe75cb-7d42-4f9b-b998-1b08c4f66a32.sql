@@ -359,7 +359,7 @@ create or replace function public.edit_message(_id uuid, _body text) returns voi
 declare m record; win int; b text := btrim(coalesce(_body,'')); begin
   select * into m from messages where id=_id;
   if m is null or m.sender_id<>auth.uid() or not can_read_conv_at(m.conversation_id, m.created_at) then raise exception 'لا يمكنك تعديل هذه الرسالة'; end if;
-  if m.deleted_at is not null then raise exception 'الرسا��ة محذوفة'; end if;
+  if m.deleted_at is not null then raise exception 'الرسالة محذوفة'; end if;
   if conv_send_block(m.conversation_id) is not null then raise exception '%', conv_send_block(m.conversation_id); end if;
   win := coalesce((select edit_window_minutes from comm_settings where school_id=m.school_id), 15);
   if m.created_at < now() - make_interval(mins => win) then raise exception 'انتهت مهلة التعديل (% دقيقة)', win; end if;
@@ -621,7 +621,7 @@ declare c record; m record; begin
   if c is null or not _group_admin(_conv) then raise exception 'غير مصرح'; end if;
   select * into m from conversation_members where conversation_id=_conv and user_id=_user and left_at is null;
   if m is null then return; end if;
-  if m.role='owner' then raise exception 'انقل الملكية أولًا؛ لا تُترك المجموعة بلا مالك'; end if;
+  if m.role='owner' then raise exception 'انقل الم��كية أولًا؛ لا تُترك المجموعة بلا مالك'; end if;
   if m.source='derived' then raise exception 'العضو مشتق من القسم؛ غيّر قسمه أو قاعدة المجموعة'; end if;
   update conversation_members set left_at=now(), left_reason='أزاله المسؤول', updated_at=now() where id=m.id;
   perform _audit(c.org_id, c.school_id, _conv, null, 'member_remove', jsonb_build_object('user', _user));

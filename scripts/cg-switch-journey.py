@@ -1,4 +1,4 @@
-# Capacity switch (guardian ↔ teacher) for one person, desktop + phone (needs cg-privacy-e2e --keep).
+# Capacity switch (guardian ��� teacher) for one person, desktop + phone (needs cg-privacy-e2e --keep).
 import asyncio, json, sys, os, requests
 sys.path.insert(0, "/dev-server/scripts/lib")
 from session_login import sign_in

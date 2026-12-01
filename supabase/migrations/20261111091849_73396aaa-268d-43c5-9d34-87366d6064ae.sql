@@ -119,7 +119,7 @@ begin
   elsif _kind = 'team' then
     select t2.wati_name into tn from wa_team_links t2 where t2.org_id=c.org_id and t2.wati_id=_code and t2.school_id=_school;
     if not found then raise exception 'الفريق غير مرتبط بهذا الفرع'; end if;
-    if tn is null then raise exception 'لم ي��سجَّل اسم هذا الفريق في WATI'; end if;
+    if tn is null then raise exception 'لم يُسجَّل اسم هذا الفريق في WATI'; end if;
   else raise exception 'bad kind'; end if;
   insert into wa_transfers(org_id, conversation_id, actor, client_key, kind, scope, target_code, target_user, target_school, from_schools, before, note)
     values (c.org_id, c.id, auth.uid(), _key, _kind, sc, _code, tu, _school, _wa_conv_schools(c),

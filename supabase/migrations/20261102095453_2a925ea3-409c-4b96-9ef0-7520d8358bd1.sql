@@ -301,7 +301,7 @@ declare t adm_tasks; begin
   if t.id is null then raise exception 'غير موجود'; end if;
   if _who='assignee' and t.assignee<>auth.uid() then raise exception 'هذا الإجراء لمسؤول التكليف فقط'; end if;
   if _who='assigner' and not (t.assigner=auth.uid() or _adm_lead(t.school_id)) then raise exception 'هذا الإجراء لمن أنشأ التكليف أو إدارة المدرسة'; end if;
-  if _rev is not null and t.rev<>_rev then raise exception 'عُدّل هذا التكليف من نافذة أخرى؛ أعد التحميل'; end if;
+  if _rev is not null and t.rev<>_rev then raise exception 'عُدّل هذا التكليف من نافذة أ��رى؛ أعد التحميل'; end if;
   if t.status='cancelled' then raise exception 'التكليف ملغى'; end if;
   return t;
 end $$;

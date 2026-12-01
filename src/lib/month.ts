@@ -6,7 +6,7 @@ export const mon = (m: string | null | undefined) => {
   const x = /^(\d{4})-(\d{2})/.exec(m ?? "");
   if (!x) return "—";
   const i = Number(x[2]) - 1;
-  return i >= 0 && i < 12 ? `${AR_MONTHS[i]} ${x[1]}` : "��";
+  return i >= 0 && i < 12 ? `${AR_MONTHS[i]} ${x[1]}` : "—";
 };
 /** Calendar month in Riyadh (school clock), as YYYY-MM for <input type="month">. */
 export const riyadhYm = (offset: number) => {

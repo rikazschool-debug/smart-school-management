@@ -25,7 +25,7 @@ async def main():
         br = await pw.chromium.launch(headless=True)
         _, pr = await login(br, "pr", "/app")
         n = await nav_text(pr)
-        check("1 before link: no HR menu, no «ملفي الوظيفي»", "الموارد البش��ية" not in n and await pr.get_by_role("link", name="ملفي الوظيفي").count() == 0, n[:300])
+        check("1 before link: no HR menu, no «ملفي الوظيفي»", "الموارد البشرية" not in n and await pr.get_by_role("link", name="ملفي الوظيفي").count() == 0, n[:300])
         await pr.goto(B + "/app/hr"); await pr.wait_for_timeout(3500); t = await pr.locator("main").inner_text()
         check("2 HR page by direct link shows no employee files", "مديرة المدرسة" not in t and "معلمة زميلة" not in t, t[:300])
         await pr.goto(B + "/app/my-employment"); await pr.wait_for_timeout(3000)

@@ -191,7 +191,7 @@ end $$;
 create or replace function public.hr_perm_decide(_id uuid, _rev int, _decision text, _reason text default null) returns void language plpgsql security definer set search_path=public as $$
 declare r hr_perm_requests; stg text;
 begin
-  if auth.uid() is null then raise exception 'يل��م تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if _decision not in ('approve','reject') then raise exception 'قرار غير ص��يح'; end if;
   select * into r from hr_perm_requests where id=_id;
   if not found then raise exception 'غير موجود أو غير مصرح'; end if;

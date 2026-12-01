@@ -13,7 +13,7 @@ import { HR_FIELDS } from "@/lib/hr-fields";
 
 type Tf = ReturnType<typeof useT>;
 
-/** النصوص العربية التي يبنيها lib/hr-sheet.ts (خارج هذه الدفعة) تُطابَق حرفيًا وتُترجم عبر القاموس. */
+/** النصوص العربية التي يبنيها lib/hr-sheet.ts (خارج هذه الدفعة) تُطابَق حرفيً�� وتُترجم عبر القاموس. */
 const ROW_KEY: Record<string, string> = {
   "الفرع": "hr.f.school",
   "المسؤول المباشر": "hr.sheet.manager",

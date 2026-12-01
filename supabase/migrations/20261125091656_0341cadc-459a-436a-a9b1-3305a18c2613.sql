@@ -17,7 +17,7 @@ begin
   r := array(select distinct x::uuid from jsonb_array_elements_text(_j) x);
   if cardinality(r) = 0 then return null; end if;
   return r;
-exception when invalid_text_representation then raise exception 'معرّ�� غير صالح';
+exception when invalid_text_representation then raise exception 'معرّف غير صالح';
 end $$;
 
 create or replace function public._api_secret(_prefix text) returns text language sql volatile set search_path = public, extensions as $$

@@ -37,7 +37,7 @@ describe("confirmed bulk student flow with no live accounts or provider requests
     open(true);
     fireEvent.change(screen.getByLabelText("الإجراء الجماعي"), { target: { value: "login_create" } });
     fireEvent.click(screen.getByRole("button", { name: "تنفيذ" }));
-    await waitFor(() => expect(screen.getByText("نجح 1 · ��ُفض 1 · تعذّر 0")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("نجح 1 · رُفض 1 · تعذّر 0")).toBeInTheDocument());
     expect(mocks.provision).toHaveBeenCalledExactlyOnceWith({ data: { kind: "student", ids: ["first", "second"] } });
     expect(screen.getByText("له حساب مسبقًا")).toBeInTheDocument();
   });

@@ -78,7 +78,7 @@ try {
   const snap = { version: 1, items };
   const rate = async (sch: string, yr: string, form: string, n: number, a: string, b: string) => {
     const t = await ins("teachers", { school_id: sch, full_name: "معلم مُقيَّم سري" });
-    for (let i = 0; i < n; i++) { const s = await ins("students", { school_id: sch, full_name: "طالب تقي��م " + i });
+    for (let i = 0; i < n; i++) { const s = await ins("students", { school_id: sch, full_name: "طالب تقييم " + i });
       await ins("ev_guardian", { school_id: sch, guardian_user: owner.id, student_id: s, teacher_id: t, year_id: yr, form_id: form, form_snapshot: snap, answers: { q1: a, q2: b }, comment: "تعليق خاص بالمعلم" }); }
     return t;
   };

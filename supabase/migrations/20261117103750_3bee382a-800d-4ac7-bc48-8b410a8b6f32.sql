@@ -9,7 +9,7 @@ begin
       'url','https://www.moe.gov.sa/media/uploads/93/93360b271632bd063826c5f17390a2e8ed522f89897b200fae1a6210523cbc51.pdf','checked_on','2026-11-17'),
     'etec', jsonb_build_object('kind','saudi','issuer','هيئة تقويم التعليم والتدريب','title','معايير التقويم والاعتماد المدرسي','version','لم يُتحقق من رقم الإصدار النافذ من الوثيقة الأصلية',
       'url','https://se.etec.gov.sa/','checked_on','2026-11-17'),
-    'lf', jsonb_build_object('kind','intl','issuer','Learning Forward','title','Standards for Professional Learning','version','الإصدار المعدّل — أبريل 2022',
+    'lf', jsonb_build_object('kind','intl','issuer','Learning Forward','title','Standards for Professional Learning','version','الإصدار المعدّل — أبر��ل 2022',
       'url','https://standards.learningforward.org/standards-for-professional-learning/','checked_on','2026-11-17'));
 
   forms := $j$[
@@ -261,7 +261,7 @@ begin
 
   {"key":"portfolio","title":"ملخص ملف إنجاز المعلم",
    "purpose":"ملخص يجمع روابط لسجلات المعلم النهائية دون نسخها ودون حكم على الجودة، مع تأمل المعلم.",
-   "acceptance":"كل بند رابط لسجل أصلي يفتح بقاعدة قر��ءته؛ لا نسخ للملفات ولا تقدير.",
+   "acceptance":"كل بند رابط لسجل أصلي يفتح بقاعدة قراءته؛ لا نسخ للملفات ولا تقدير.",
    "note":"نموذج داخلي من إعداد ركاز.",
    "refs":[],
    "spec":{"approve":"none","teacher":true,"create":["teacher","supervisor"],"sections":[
