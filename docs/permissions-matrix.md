@@ -304,7 +304,7 @@ Request access: owner (all, no execution), requester, current assignee (lost on 
 Pending-branch applications: owner or settings at org scope only. Platform can pause the section (data kept).
 
 | الزيارات الصفية | المشرف: معلموه المسندون فقط · المدير/المالك: كل معلمي الفرع · الاعتماد/الإعادة بسبب: المدير/المالك · الوكيل ورئيس القسم والمعلم: لا وصول (المعلم لا يطّلع) |
-| نظام التقييم الشامل | المالك: كل فروع مؤسسته + النماذج · المدير: فرعه + التقييم الشهري (مع الدرجة والنسبة وسجل 12 شهرًا للموظف) + ملف المعلم · المشرف: الزيارات لمعلميه فقط · ولي الأمر: معلمو أبنائه الحاليون فقط · مالك المنصة: بمنح صريح مسجل لكل مؤسسة · الموظف/المعلم/الوكيل: لا يرى تقييمه ولا تقييمات زملائه |
+| نظام التقييم الشامل | المالك: كل فروع مؤسسته + النماذج · المدير: فرعه + التقييم الشهري (مع الدرجة والنسبة وسجل 12 شهرًا للموظف) + ملف المعلم · المشرف: الزيارات لمعلميه فقط · ولي الأمر: معلمو أبنائه الحاليون فقط · مالك المنصة: بمنح صريح مسجل لكل مؤسسة · الموظف/المعلم/الوكيل: لا يرى تقييمه ��لا تقييمات زملائه |
 
 
 ## نظام التقييم الشامل في شجرة الصلاحيات
@@ -470,7 +470,7 @@ A deny override removes even the base rule. Tests: scripts/identity-e2e.ts, iden
 - مدير المدرسة: كل الإجراءات في مدرسته (إنشاء، تعديل، نشر، رابط التسجيل، النماذج، المراجعة، القبول والرفض، الحضور، التصدير، التفويض).
 - الوكيل: عرض وتسجيل حضور فقط افتراضيًا؛ لا يرى موافقات الرحلات والبيانات الصحية.
 - أي موظف: بمنح من شجرة الصلاحيات (الفعاليات — الرحلات / العامة / الدورات) أو بتفويض لدورة واحدة (إدارة، طلبات، قرار، حضور)؛ السحب فوري.
-- ولي الأمر: يرى الرحلات والفعاليات الموجهة لأبنائه، ويوافق أو يرفض لكل ابن قبل آخر موعد، ويسجّل أبناءه في الدورات الداخلية.
+- ولي الأمر: يرى الرحلات والفعاليات الموجهة لأبنائه، ويوافق أو يرفض ل��ل ابن قبل آخر موعد، ويسجّل أبناءه في الدورات الداخلية.
 - الطالب: يرى فعالياته ويسجل في الدورات الداخلية لنفسه.
 - المتقدم الخارجي: رابط عام بلا حساب + رابط متابعة خاص بطلبه فقط.
 
@@ -507,7 +507,7 @@ A deny override removes even the base rule. Tests: scripts/identity-e2e.ts, iden
 
 - Base-role tools (bt_*): come with the base role only; the owner may stop them per employee (deny) or follow the role; never granted or put in templates. Deny currently applies to the employee in all branches of the org.
 
-- Administrative assistant (template «مساعد إداري», school scope): school_schedule.view (whole published timetable, read-only), attendance.view (today board, records), attendance.record (manual exceptional entry with reason). No lesson sheets, pickups, approvals or HR.
+- Administrative assistant (template «مساع�� إداري», school scope): school_schedule.view (whole published timetable, read-only), attendance.view (today board, records), attendance.record (manual exceptional entry with reason). No lesson sheets, pickups, approvals or HR.
 - HR director (template «مدير إدارة الموارد البشرية», org scope): HR files view/create/edit/sensitive, leave/permission approval, payroll preparation, in every school; may sit in the central administration (no school). Created only by the owner. Cannot approve own leave.
 - Direct manager may be a named group-owner account (owner approves first, then a separate HR approver); nobody can be their own manager.
 
@@ -818,11 +818,11 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 ## مركز الأتمتة — المرحلة B: مصادر البيانات (Nov 26 2026)
 | الإجراء | من يستطيع |
 |---|---|
-| الاستعلام عن مصدر (au_query) والقوائم (au_lookup) | مدير النظام؛ أو صاحب au_manage (designer/create/edit/simulate) مع تفويض ساري يغطي المدرسة والقسم، **و** صلاحية عرض القسم الأصلي للمصدر في كل مدرسة ضمن الطلب |
+| الاستعلام عن مصدر (au_query) والقوائم (au_lookup) | مدير النظام؛ أو صاحب au_manage (designer/create/edit/simulate) مع تفويض ساري يغطي المدرسة والقسم، **و** صلاحية عرض القسم الأصلي للمصدر في كل مدرسة ضمن الطل�� |
 | الاستعلام على «كل المدارس» أو الوثائق المركزية | مدير النظام، أو تفويض بلا قيد مدارس |
 | قراءة الدليل (au_sources) | عبر au_registry فقط وبالشروط نفسها؛ لا وصول مباشر للجدول |
 | الدوال الداخلية _au_ds/_au_srcp/_au_check_params/_sf_balances | لا أحد من المستخدمين (الخادم فقط) |
-| مص��در دليل التكاملات (ds.api.*، 33 مصدرًا) | كما في au_query؛ ويُشترط الإجراء الحقيقي لقسم المصدر في كل مدرسة (مثل meetings:organize، circulars:publish، gate:operate، وإلا view)؛ المصادر المركزية تتطلب تفويضًا يشمل البيانات المركزية؛ إيقاف القسم منصّيًا يُخفي البيانات |
+| مصادر دليل التكاملات (ds.api.*، 33 مصدرًا) | كما في au_query؛ ويُشترط الإجراء الحقيقي لقسم المصدر في كل مدرسة (مثل meetings:organize، circulars:publish، gate:operate، وإلا view)؛ المصادر المركزية تتطلب تفويضًا يشمل البيانات المركزية؛ إيقاف القسم منصّيًا يُخفي البيانات |
 | الدوال الداخلية _au_ds_api/_au_api_ctx/_au_api_extra/_au_ps_ok/_au_fin_guard | لا أحد من المستخدمين (الخادم فقط) |
 | الوثائق السرية للموظفين، الهوية، الجوال، الرواتب | غير متاحة في أي مصدر |
 

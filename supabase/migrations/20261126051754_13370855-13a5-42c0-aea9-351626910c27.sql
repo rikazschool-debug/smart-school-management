@@ -21,7 +21,7 @@ update public.au_sections set status='excluded', reason=r from (values
  ('schedule_availability','إعداد ثابت'),('schedule_sub_policy','سياسة ثابتة'),('ev_forms','إعداد نماذج'),('evt_forms','إعداد نماذج'),('chat_settings','إعدادات'),
  ('personal_info','إعدادات شخصية'),('co_library_info','محتوى بلا أحداث تشغيلية'),('co_community_info','محتوى بلا أحداث تشغيلية'),('school_map','بيانات مرجعية'),
  ('people','وسوم وملاحظات شخصية حساسة'),('hr_reports','طباعة فقط'),('ev_summary','مؤشرات قراءة فقط'),('results_info','أرشيف للقراءة فقط'),('transport_info','التتبع مؤجل حسب النطاق'),
- ('hr_training_info','غير مبني بعد'),('supervision_info','الإشراف بلا درجات رقمية؛ لا أتمتة تقييم'),('ev_guardian','تقييمات أولياء الأمور سرية؛ لا تنبيه يكشف المقيِّم'),
+ ('hr_training_info','غير مبني بعد'),('supervision_info','الإشراف بلا درجات رقمية؛ لا أتمتة تقييم'),('ev_guardian','تقييمات أولياء الأمور سرية؛ لا ت��بيه يكشف المقيِّم'),
  ('calls','مكالمات Maqsam حية؛ لا أتمتة صوتية'),('bt_my_employment','خدمات ذاتية')) v(k,r) where key=v.k;
 
 -- ===== events =====
@@ -42,7 +42,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('adm.meeting.upcoming','اجتماع قادم',array['organizer','staff'],'meetings','school','adm_meetings','scan','يومي','normal','meeting_id+day','adm_daily_reminders','blocked','مغطى بوظيفة قائمة'),
  ('adm.doc.expiring','قرب انتهاء وثيقة مدرسية',array['principal','owner'],'org_docs','shared','org_docs','scan','يومي','normal','doc_id+expiry',null,'registered',null),
  ('fin.payment.recorded','تسجيل عملية سداد',array['accountant','principal'],'student_finance','school','sf_collections','trigger','فوري','sensitive','collection_id','إشعار ولي الأمر قائم','registered','إشعار داخلي فقط؛ لا مبالغ في النص'),
- ('fin.payment.cancelled','إلغاء عملية سداد',array['accountant','owner'],'student_finance','school','sf_events','trigger','ف��ري','sensitive','collection_id',null,'registered',null),
+ ('fin.payment.cancelled','إلغاء عملية سداد',array['accountant','owner'],'student_finance','school','sf_events','trigger','فوري','sensitive','collection_id',null,'registered',null),
  ('fin.due.soon','قرب موعد الاستحقاق',array['accountant'],'student_finance','school','sf_obligations','existing_job','يومي 08:30','sensitive','obligation_id+due','sf_due_tick (08:30) يذكّر الأسر','blocked','لا تكرار تذكير الأسر'),
  ('fin.due.overdue','تأخر السداد',array['accountant','principal'],'student_finance','school','sf_obligations','scan','يومي','sensitive','obligation_id+week','sf_due_tick','registered','للإدارة فقط'),
  ('fin.collection.low','انخفاض نسبة التحصيل',array['owner','principal'],'student_finance','shared','sf_dashboard','scan','أسبوعي','sensitive','school+week',null,'registered','تجميعي'),

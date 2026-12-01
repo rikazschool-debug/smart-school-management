@@ -353,7 +353,7 @@ begin
   if not _hr_open_gate(_org,_kind, case _kind when 'leave' then 'balances' else 'draft' end) then raise exception 'غير مصرح'; end if;
   if length(ttl) < 3 then raise exception 'اكتب عنوان الدفعة'; end if;
   if length(ref) < 2 then raise exception 'اذكر مرجع المصدر (اسم الملف أو النظام السابق)'; end if;
-  begin srows := (_p->>'source_rows')::int; stot := round((_p->>'source_total')::numeric,2); exception when others then raise exception 'عدد صفوف المصدر وإجماليه مطلوبان'; end;
+  begin srows := (_p->>'source_rows')::int; stot := round((_p->>'source_total')::numeric,2); exception when others then raise exception 'عدد صفوف المصدر و��جماليه مطلوبان'; end;
   if srows is null or stot is null then raise exception 'عدد صفوف المصدر وإجماليه مطلوبان'; end if;
   c := _hr_open_check(_org,_kind,_p->'rows','prepare');
   if (c->>'errors')::int > 0 then raise exception 'صحّح الصفوف الخاطئة قبل الحفظ (%)', c->>'errors'; end if;

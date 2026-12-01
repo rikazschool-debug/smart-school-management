@@ -211,7 +211,7 @@ try {
   const cf = await mpr.c.rpc("adm_minutes_confirm", { _id: mn.id, _rev: mn.rev });
   check("M7b only the organizer confirms; confirmed minutes readable by invitees", !!wc.error && !cf.error && (await t[3]!.c.from("adm_minutes").select("id").eq("id", mn.id)).data?.length === 1, [wc.error, cf.error]);
   const noNote = await t[0]!.c.rpc("adm_minutes_save", { _meeting: M, _d: { topics: [{ title: "تعديل" }] }, _rev: null });
-  const v2 = (await t[0]!.c.rpc("adm_minutes_save", { _meeting: M, _d: { topics: [{ title: "الحالة", discussion: "نوقشت + ��لحق" }], change_note: "ملحق: تصحيح اسم" }, _rev: null })).data as any;
+  const v2 = (await t[0]!.c.rpc("adm_minutes_save", { _meeting: M, _d: { topics: [{ title: "الحالة", discussion: "نوقشت + ملحق" }], change_note: "ملحق: تصحيح اسم" }, _rev: null })).data as any;
   const allMin = (await admin.from("adm_minutes").select("version, status, topics, confirmed_at").eq("meeting_id", M).order("version")).data ?? [];
   check("M7 edit after confirmation needs a documented reason → version 2; version 1 kept unchanged", !!noNote.error && v2?.version === 2 && allMin.length === 2 && allMin[0]!.status === "confirmed" && allMin[0]!.topics[0].discussion === "نوقشت" && !!allMin[0]!.confirmed_at, [noNote.error, allMin]);
   // decisions

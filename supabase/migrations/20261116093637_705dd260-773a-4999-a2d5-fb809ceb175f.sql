@@ -29,7 +29,7 @@ BEGIN
  UPDATE homework_submissions SET status='paper',attempt_count=1,last_submitted_at=now(),updated_at=now() WHERE id=sid;
  IF complete THEN
   INSERT INTO homework_grades(submission_id,homework_id,student_id,attempt_no,score,criteria_scores,feedback,status,rubric_version,graded_by)
-  VALUES(sid,_hw,_student,1,sc,'[]','تصحيح ورقي أولي — النمو��ج '||_form,'in_progress',h.version,auth.uid());
+  VALUES(sid,_hw,_student,1,sc,'[]','تصحيح ورقي أولي — النموذج '||_form,'in_progress',h.version,auth.uid());
  END IF;
  PERFORM _hw_event(_hw,_student,'exam_paper_recorded',jsonb_build_object('form',_form,'score',CASE WHEN complete THEN sc END));
  RETURN aid;

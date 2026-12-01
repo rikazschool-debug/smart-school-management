@@ -64,7 +64,7 @@ begin
     seen := seen || k;
     lab := left(btrim(coalesce(x->>'label','')), 60); hlp := left(btrim(coalesce(x->>'help','')), 200);
     if lab = '' then lab := (select y->>'label' from jsonb_array_elements(d) y where y->>'key'=k); end if;
-    if not _pc_safe(lab) or not _pc_safe(hlp) then raise exception 'لا تُقبل الرموز أو الصيغ في التسمية أو الوصف'; end if;
+    if not _pc_safe(lab) or not _pc_safe(hlp) then raise exception 'لا تُ��بل الرموز أو الصيغ في التسمية أو الوصف'; end if;
     req := case when k = any(prot) then (k <> 'tax' and k <> 'benefit_school') else coalesce((x->>'required')::boolean, false) end;
     out := out || jsonb_build_array(jsonb_build_object('key', k, 'label', lab, 'help', hlp, 'required', req, 'protected', k = any(prot)));
   end loop;

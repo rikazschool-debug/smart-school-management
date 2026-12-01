@@ -19,7 +19,7 @@ async def main():
         g = await login(br, "g", 390, 844)
         await g.goto(B + "/app/evaluation"); await g.wait_for_timeout(3000)
         await g.screenshot(path=SH + "1_guardian_list.png")
-        check("1 guardian sees one teacher card with both subjects", await g.get_by_text("معلم التجربة").count() >= 1 and await g.get_by_text("رياضيا��").count() >= 1 and await g.get_by_text("علوم").count() >= 1)
+        check("1 guardian sees one teacher card with both subjects", await g.get_by_text("معلم التجربة").count() >= 1 and await g.get_by_text("رياضيات").count() >= 1 and await g.get_by_text("علوم").count() >= 1)
         await g.get_by_role("button", name="تقييم").first.click(); await g.wait_for_timeout(800)
         groups = g.get_by_role("radiogroup")
         check("2 ten star questions shown", await groups.count() == 10, await groups.count())
