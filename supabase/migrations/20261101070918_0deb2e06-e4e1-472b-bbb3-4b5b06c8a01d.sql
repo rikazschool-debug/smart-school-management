@@ -413,7 +413,7 @@ declare h record; begin
       late_policy=case when late_policy='until' and (late_until is null or late_until <= _due) then 'none' else late_policy end where id=_id;
     perform _hw_snapshot(_id, coalesce(nullif(_reason,''), 'تمديد للجميع'));
     perform _hw_event(_id, null, 'extended_all', jsonb_build_object('due', _due, 'reason', _reason));
-    perform _hw_notify(_id, null, 'homework', 'تمديد موعد: ' || h.title, 'الموعد الجديد ' || to_char(_due at time zone 'Asia/Riyadh','YYYY-MM-DD HH24:MI'), 'ext:' || _due::text);
+    perform _hw_notify(_id, null, 'homework', 'تمديد ��وعد: ' || h.title, 'الموعد الجديد ' || to_char(_due at time zone 'Asia/Riyadh','YYYY-MM-DD HH24:MI'), 'ext:' || _due::text);
   else
     if coalesce(btrim(_reason),'') = '' then raise exception 'اذكر سبب التمديد للطالب'; end if;
     update homework_targets set extended_due=_due, extend_reason=_reason, reopened=(h.status='closed') where homework_id=_id and student_id=_student and removed_at is null;

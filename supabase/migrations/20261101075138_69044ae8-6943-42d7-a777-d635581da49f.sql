@@ -147,7 +147,7 @@ revoke execute on function public.decide_late_joiner(uuid,uuid,boolean,timestamp
 create or replace function public.homework_report(_course uuid, _kind text) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare co record; r jsonb; begin
   select * into co from courses where id=_course;
-  if co is null then raise exception 'غي�� موجود'; end if;
+  if co is null then raise exception 'غير موجود'; end if;
   if _kind='family' then
     select coalesce(jsonb_agg(x order by x->>'الطالب', x->>'الموعد'), '[]') into r from (
       select jsonb_build_object('الطالب', st.full_name, 'الواجب', h.title, 'الموعد', to_char(coalesce(t.extended_due, h.due_at) at time zone 'Asia/Riyadh', 'YYYY-MM-DD HH24:MI'),

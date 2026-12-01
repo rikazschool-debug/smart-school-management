@@ -190,7 +190,7 @@ export function ImportButton({ kind, schoolId }: { kind: ImportKind; schoolId: s
               <input type="file" accept=".xlsx,.xls" className="sr-only" aria-label="ملف الاستيراد" disabled={busy} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void onFile(f); }} />
             </label>
           </div>
-          {busy && <p className="text-sm">جارٍ المعالجة…</p>}
+          {busy && <p className="text-sm">��ارٍ المعالجة…</p>}
           {rows && !results && (
             <div className="space-y-2">
               <p className="text-sm">المعاينة: <b>{rows.length}</b> صف — <span className="text-primary">{valid} صالح</span> · <span className="text-destructive">{rows.length - valid} به أخطاء</span></p>

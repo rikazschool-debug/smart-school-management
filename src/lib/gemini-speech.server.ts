@@ -74,7 +74,7 @@ export async function geminiSpeech(
         : `تعذر توليد الصوت (${response.status})`,
     );
   const raw = await response.text();
-  if (raw.length > 8_000_000) throw new Error("استجابة الصوت أكبر من الحد المسموح");
+  if (raw.length > 8_000_000) throw new Error("استجابة الصوت أكبر من ال��د المسموح");
   const result = JSON.parse(raw) as {
     candidates?: {
       content?: { parts?: { inlineData?: { data?: string; mimeType?: string } }[] };

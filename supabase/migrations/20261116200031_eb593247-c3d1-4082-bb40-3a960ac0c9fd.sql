@@ -40,7 +40,7 @@ BEGIN
  IF ed IS NOT NULL AND ed>school_today() AND k='achievement' THEN RAISE EXCEPTION 'تاريخ الإنجاز بعد اليوم'; END IF;
  IF k='achievement' AND (coalesce(_p->>'level','') NOT IN ('school','district','region','national','international') OR coalesce(trim(_p->>'result'),'')='') THEN RAISE EXCEPTION 'حدّد مستوى الإنجاز ونتيجته'; END IF;
  IF pid IS NOT NULL AND NOT EXISTS(SELECT 1 FROM gt_programs WHERE id=pid AND school_id=_school) THEN RAISE EXCEPTION 'برنامج غير صالح'; END IF;
- IF EXISTS(SELECT 1 FROM jsonb_array_elements(coalesce(_p->'links','[]')) l WHERE l->>'url' !~ '^https?://') THEN RAISE EXCEPTION 'رابط غير صالح'; END IF;
+ IF EXISTS(SELECT 1 FROM jsonb_array_elements(coalesce(_p->'links','[]')) l WHERE l->>'url' !~ '^https?://') THEN RAISE EXCEPTION 'رابط غ��ر صالح'; END IF;
  IF _id IS NULL THEN
   INSERT INTO gt_works(school_id,kind,title,domain,description,supervisor,stages,outputs,event_name,organizer,event_date,level,result,program_id,links,created_by)
   VALUES(_school,k,trim(_p->>'title'),coalesce(nullif(_p->>'domain',''),'other'),_p->>'description',_p->>'supervisor',coalesce(_p->'stages','[]'),_p->>'outputs',_p->>'event_name',_p->>'organizer',ed,nullif(_p->>'level',''),_p->>'result',pid,coalesce(_p->'links','[]'),auth.uid()) RETURNING id INTO nid;

@@ -86,7 +86,7 @@ async function main() {
   const prB2 = await pr.c.rpc("sv_asg_save", { _id: null, _rev: null, _p: P({ school_id: B, teacher_ids: [teB.id], course_ids: [], subject_ids: [] }) }); check("delegated principal cannot assign in branch B", err(prB2, /صلاحية/), prB2.error);
 
   // ---- 2b. base templates are view-only until the owner adopts them ----
-  const preAdopt = await sup.c.rpc("sv_rec_save", { _id: null, _rev: null, _p: { school_id: A, form_key: "support_visit", teacher_id: te1.id, data: {} } }); check("base template unusable before owner adoption (server)", err(preAdopt, /منشور/), preAdopt.error);
+  const preAdopt = await sup.c.rpc("sv_rec_save", { _id: null, _rev: null, _p: { school_id: A, form_key: "support_visit", teacher_id: te1.id, data: {} } }); check("base template unusable before owner adoption (server)", err(preAdopt, /من��ور/), preAdopt.error);
   const tpl = must(await owner.c.rpc("sv_form_list", { _org: org }), "tpl") as any[];
   // the platform template catalogue grows over time: every template must be view-only (at least the original 17)
   check("templates flagged view-only", tpl.filter((f) => f.is_template).length >= 17 && tpl.filter((f) => f.is_template).every((f) => !f.usable), tpl.length);

@@ -3,7 +3,7 @@ import type { Dict } from "./core";
 /** English for the shared shell. Keys are the Arabic source strings, so `tl("نص")` / `t("نص")` fall back to the Arabic itself. */
 export const shellEn: Dict = {
   // roles
-  "أدمن المنصة": "Platform admin", "مدير النظام": "System owner", "مدير المدرسة": "Principal", "الوكيل": "Vice principal", "رئيس القس��": "Department head",
+  "أدمن المنصة": "Platform admin", "مدير النظام": "System owner", "مدير المدرسة": "Principal", "الوكيل": "Vice principal", "رئيس القسم": "Department head",
   "المشرف التربوي": "Educational supervisor", "شؤون الطلاب والقبول": "Student affairs & admissions", "المعلم": "Teacher", "ولي الأمر": "Guardian", "الطالب": "Student",
   "المرشد الطلابي": "Student counselor", "التوجيه الصحي": "School nurse", "الأمن والاستقبال": "Security & reception",
   // nav labels

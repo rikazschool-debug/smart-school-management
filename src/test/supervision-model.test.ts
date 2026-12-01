@@ -30,7 +30,7 @@ describe("supervision missingFields (mirrors private._sv_missing)", () => {
     expect(m).toContain("الأهداف 1: الهدف والمؤشر وخط الأساس والمستهدف");
     expect(m).toContain("الإجراءات 1: الإجراء والمسؤول والموعد والشاهد");
   });
-  it("«لم يُلاحظ» counts as answered; «لا ينطبق» needs a reason", () => {
+  it("«لم يُلاحظ» counts as answered; «لا ينطب��» needs a reason", () => {
     const m = missingFields(spec, { obs: { o1: { state: "nl" }, o2: { state: "na" } } });
     expect(m).not.toContain("المؤشرات: م1");
     expect(m).toContain("المؤشرات: سبب «لا ينطبق» في م2");

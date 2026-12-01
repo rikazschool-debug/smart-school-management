@@ -21,7 +21,7 @@ async def save(o):
     await o.get_by_role("button", name="حفظ التغييرات").click(); await o.wait_for_timeout(2500)
     if await o.get_by_role("alertdialog").count():
         d = o.get_by_role("alertdialog")
-        if await d.locator("textarea, input").count(): await d.locator("textarea, input").first.fill("تكليف بالتقييم الشهري")
+        if await d.locator("textarea, input").count(): await d.locator("textarea, input").first.fill("تكليف بالتقييم ال��هري")
         await d.get_by_role("button").last.click(); await o.wait_for_timeout(2500)
     return txt
 async def main():

@@ -475,7 +475,7 @@ const ar: Dict = {
   "hr.dev.linkedTitle": "أرقام مربوطة يدويًا",
   "hr.dev.match": "مطابقة أرقام الجهاز",
   "hr.dev.newKey": "مفتاح ربط جديد",
-  "hr.dev.reason.inactive": "ملف غير نشط",
+  "hr.dev.reason.inactive": "ملف غير نش��",
   "hr.dev.reason.other_school": "موظف من مدرسة أخرى",
   "hr.dev.reason.unknown_pin": "رقم غير معروف",
   "hr.dev.records": "{n} حركة",

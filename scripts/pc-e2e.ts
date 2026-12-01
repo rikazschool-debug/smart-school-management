@@ -175,7 +175,7 @@ try {
   g = await get(off.c, C1);
   const rOver = await off.c.rpc("pc_refund_create", { _expense: E1, _amount: 200, _reason: "زائد", _key: k() });
   check("19 refund raises balance only after independent confirmation with proof; cannot exceed original", !rf.error && !!rSelf.error && !!rNoProof.error && beforeRefund === 630 && !rOk.error && Number(g.bal.book) === 650 && !!rOver.error, [rf.error, rSelf.error, rNoProof.error, rOk.error, g.bal, rOver.error]);
-  // concurrency: two parallel disbursements of one custody with different keys ��� one movement
+  // concurrency: two parallel disbursements of one custody with different keys → one movement
   const c2 = await off.c.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: null, _holder: off.id, _purpose: "عهدة ثانية", _amount: 300, _due: later, _rev: 0, _key: k() });
   let g2 = await get(off.c, c2.data); await off.c.rpc("pc_custody_action", { _id: c2.data, _action: "submit", _rev: g2.rev, _reason: null });
   g2 = await get(apr.c, c2.data); await apr.c.rpc("pc_custody_action", { _id: c2.data, _action: "approve", _rev: g2.rev, _reason: null });
