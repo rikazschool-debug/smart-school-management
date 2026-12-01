@@ -119,7 +119,7 @@ export function parseDate(v: unknown, allowHijri: boolean): DateRes {
   if (mm) { y = +mm[1]!; m = +mm[2]!; d = +mm[3]!; }
   else {
     mm = s.match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/);
-    if (!mm) return { ok: false, err: "تاريخ غير واضح — اكتبه بصيغة يوم/شه��/سنة" };
+    if (!mm) return { ok: false, err: "تاريخ غير واضح — اكتبه بصيغة يوم/شهر/سنة" };
     d = +mm[1]!; m = +mm[2]!; y = +mm[3]!;
     if (m > 12 && d <= 12) return { ok: false, err: "تاريخ غير واضح (الشهر أكبر من 12) — صحّحه" };
   }

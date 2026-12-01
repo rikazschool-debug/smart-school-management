@@ -170,7 +170,7 @@ declare p sv4_dev_plans; act jsonb; me text:=auth.uid()::text; teacher boolean; 
  perform private._sv_ev(p.org_id,p.school_id,'sv4_plan',_plan,'activity',jsonb_build_object('idx',_idx,'state',_state)); return nid; end $$;
 create or replace function private.sv4_plan_review_save(_plan uuid, _p jsonb) returns uuid language plpgsql security definer set search_path=public as $$
 declare p sv4_dev_plans; imp text:=coalesce(_p->>'impact','not_measured'); nid uuid; begin select * into p from sv4_dev_plans where id=_plan;
- if p.id is null or p.status<>'approved' or not (private._sv4_plan_work(p) or private._sv4_lead(p.school_id)) then raise exception 'جلسة المراجعة للمخوّل على خطة معتمدة'; end if;
+ if p.id is null or p.status<>'approved' or not (private._sv4_plan_work(p) or private._sv4_lead(p.school_id)) then raise exception 'جلسة المراجعة للمخوّل ��لى خطة معتمدة'; end if;
  if nullif(_p->>'held_on','') is null or length(trim(coalesce(_p->>'notes','')))<3 or imp not in ('not_measured','not_met','partial','met') or (imp<>'not_measured' and length(trim(coalesce(_p->>'evidence','')))<3) then raise exception 'سجّل الموعد والملاحظة؛ إثبات الأثر يحتاج دليلًا'; end if;
  insert into sv4_plan_reviews(plan_id,held_on,notes,impact,evidence,teacher_visible) values(_plan,(_p->>'held_on')::date,trim(_p->>'notes'),imp,nullif(trim(_p->>'evidence'),''),coalesce((_p->>'teacher_visible')::boolean,false)) returning id into nid;
  perform private._sv_ev(p.org_id,p.school_id,'sv4_plan',_plan,'review',jsonb_build_object('impact',imp)); return nid; end $$;

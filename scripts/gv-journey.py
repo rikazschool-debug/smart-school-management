@@ -23,7 +23,7 @@ async def main():
         await g.get_by_role("button", name="طلب زيارة").click(); await g.wait_for_timeout(1500)
         opt = await g.locator("#gv-kid option", has_text="سالم الزائر").get_attribute("value"); await g.select_option("#gv-kid", opt)
         await g.fill("#gv-rdet", "أرغب بمناقشة مستوى ابني"); await g.wait_for_timeout(2500)
-        slot = g.get_by_role("group", name="المواع��د المتاحة").locator("button:not([disabled])").first
+        slot = g.get_by_role("group", name="المواعيد المتاحة").locator("button:not([disabled])").first
         picked = await slot.inner_text(); await slot.click()
         await g.get_by_role("button", name="إرسال الطلب").click(); await g.wait_for_timeout(3500)
         await g.screenshot(path=SH + "1_guardian_request.png")

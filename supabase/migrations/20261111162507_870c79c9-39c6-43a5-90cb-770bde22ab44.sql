@@ -11,7 +11,7 @@ create or replace function public._ws_sections() returns jsonb language sql immu
  ('academic_scopes','نطاق الوكلاء والمشرفين','academic_setup',jsonb_build_array('view','edit'),'{"view":"عرض نطاق الوكلاء والمشرفين","edit":"تعديل نطاق الوكلاء والمشرفين دون تغيير أدوارهم"}'::jsonb),
  ('course_setup','المقررات','course_workspace',jsonb_build_array('view','create','edit'),'{"view":"عرض المقررات","create":"إضافة مقرر لشعبة أو عدة شعب","edit":"تعديل المقررات وحذفها"}'::jsonb),
  ('course_assignments','تكليفات المعلمين','course_workspace',jsonb_build_array('view','assign','approve','cancel'),'{"view":"عرض تكليفات المعلمين","assign":"تكليف معلم بشعبة أو عدة شعب","approve":"اعتماد تكليف المعلم أو رفضه","cancel":"إنهاء تكليف المعلم"}'::jsonb),
- ('admin_tasks','التكليفات الإدارية','admin_workspace',jsonb_build_array('view','create','manage'),'{"view":"عرض التكليفات ضمن النطاق","create":"إنشاء تكليف ضمن نطاق المستلمين","manage":"تعديل وإدارة التكليفات المس��وح بها"}'::jsonb),
+ ('admin_tasks','التكليفات الإدارية','admin_workspace',jsonb_build_array('view','create','manage'),'{"view":"عرض التكليفات ضمن النطاق","create":"إنشاء تكليف ضمن نطاق المستلمين","manage":"تعديل وإدارة التكليفات المسموح بها"}'::jsonb),
  ('admin_requests','الطلبات الإدارية','admin_workspace',jsonb_build_array('view','submit','manage'),'{"view":"عرض الطلبات المسموح بها","submit":"تقديم طلب وتعديل طلباتي","manage":"معالجة الطلبات المسندة إليّ"}'::jsonb),
  ('admin_forms','نماذج الطلبات','admin_workspace',jsonb_build_array('view','edit'),'{"view":"عرض إعداد نماذج الطلبات","edit":"إعداد النماذج وإصدارها وتفعيلها"}'::jsonb),
  ('duty_rosters','جداول المناوبة','admin_workspace',jsonb_build_array('view','edit'),'{"view":"عرض جداول المناوبة والتغطية والتقارير وطلبات الاعتذار","edit":"إنشاء الجدول والإسناد والنشر والبدلاء وقبول الاعتذار أو رفضه"}'::jsonb),
@@ -20,7 +20,7 @@ create or replace function public._ws_sections() returns jsonb language sql immu
  ('schedule_day','اليوم الدراسي والحصص والفسح','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض إعدادات اليوم الدراسي","edit":"تعديل أيام الدراسة والحصص والفسح"}'::jsonb),
  ('schedule_rooms','القاعات','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض القاعات","edit":"إضافة القاعات وتعديلها وحذفها"}'::jsonb),
  ('schedule_requirements','متطلبات المقررات','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض متطلبات توزيع المقررات","edit":"تعديل متطلبات المقررات للتوليد"}'::jsonb),
- ('schedule_loads','أنصبة المعلمين','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض أنصبة المعلمين","edit":"تعديل أنصبة المعلمين"}'::jsonb),
+ ('schedule_loads','أنصبة المعلمين','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض أنصبة المعلمين","edit":"تعديل أنصبة المع��مين"}'::jsonb),
  ('schedule_availability','توفر المعلمين','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض توفر المعلمين","edit":"تعديل توفر المعلمين"}'::jsonb),
  ('schedule_sub_policy','سياسة البدلاء','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض سياسة البدلاء","edit":"تعديل سياسة البدلاء"}'::jsonb)
  ) t(k,l,p,a,labels)

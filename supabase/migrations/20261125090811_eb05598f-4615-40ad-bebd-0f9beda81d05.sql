@@ -335,7 +335,7 @@ begin
   dsc := lower(coalesce(_q->>'order', case when srt like '%_at' or srt like '%date%' then 'desc' else 'asc' end)) = 'desc';
   if _q ? 'q' then
     qtext := btrim(_q->>'q');
-    if r->>'search' is null then return _api_err(400, 'bad_parameter', 'البحث غير مدعوم لهذا المورد'); end if;
+    if r->>'search' is null then return _api_err(400, 'bad_parameter', 'البحث غير مد��وم لهذا المورد'); end if;
     if not (r->>'search') = any(f) then return _api_err(403, 'forbidden_fields', 'لا يمكن البحث بحقل غير مصرح به'); end if;
     if length(qtext) > 100 then return _api_err(400, 'bad_parameter', 'q: حتى 100 حرف'); end if;
     qtext := replace(replace(replace(qtext, '\', '\\'), '%', '\%'), '_', '\_');
@@ -390,7 +390,7 @@ begin
   elsif k.status = 'paused' then out := _api_err(401, 'key_paused', 'المفتاح موقوف مؤقتًا');
   elsif k.starts_at > now() then out := _api_err(401, 'key_not_active', 'لم يبدأ سريان المفتاح بعد');
   elsif k.expires_at is not null and k.expires_at <= now() then out := _api_err(401, 'key_expired', 'انتهت صلاحية المفتاح');
-  elsif not exists (select 1 from organizations o where o.id = k.org_id and o.is_active) then out := _api_err(403, 'org_inactive', 'ال��جموعة غير نشطة');
+  elsif not exists (select 1 from organizations o where o.id = k.org_id and o.is_active) then out := _api_err(403, 'org_inactive', 'المجموعة غير نشطة');
   elsif cardinality(coalesce(k.ip_allow, '{}')) > 0 and (ipx is null or not ipx <<= any(k.ip_allow)) then
     out := _api_err(403, 'ip_not_allowed', 'عنوان الاتصال غير مسموح لهذا المفتاح');
     perform _api_alert(k.org_id, k.id, 'ip', 'اتصال من عنوان غير مسموح', k.name || ' — ' || coalesce(_ip, 'عنوان غير معروف'));

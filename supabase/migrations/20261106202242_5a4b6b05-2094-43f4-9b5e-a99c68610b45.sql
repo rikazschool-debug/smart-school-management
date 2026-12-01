@@ -52,7 +52,7 @@ declare sch uuid[]; cats text[]; deps uuid[]; begin
   else
     select array_agg(distinct x::uuid) into sch from jsonb_array_elements_text(coalesce(_t->'schools','[]')) x;
     if exists(select 1 from unnest(coalesce(sch,'{}')) z where not exists(select 1 from schools s where s.id=z and s.org_id=_org and s.is_active)) then
-      raise exception 'فرع خار�� نطاق صلاحيتك' using errcode='42501'; end if;
+      raise exception 'فرع خارج نطاق صلاحيتك' using errcode='42501'; end if;
   end if;
   if coalesce(array_length(sch,1),0)=0 then raise exception 'اختر فرعًا واحدًا على الأقل'; end if;
   select array_agg(distinct x) into cats from jsonb_array_elements_text(coalesce(_t->'categories','[]')) x;

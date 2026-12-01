@@ -504,7 +504,7 @@ begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if _decision not in ('approve','return','reject') then raise exception 'قرار غير صحيح'; end if;
   select * into r from hr_leave_requests where id=_id;
-  if not found then raise exception 'غير موجود أو غي�� مصرح'; end if;
+  if not found then raise exception 'غير موجود أو غير مصرح'; end if;
   perform 1 from hr_employees where id=r.employee_id for update;
   select * into r from hr_leave_requests where id=_id for update;
   select * into e from hr_employees where id=r.employee_id;
@@ -567,7 +567,7 @@ begin
   if r.status in ('pending_manager','pending_hr','returned') then
     if not self then raise exception 'يلغي الموظف طلبه المعلق أو يرفضه المعتمد'; end if;
   elsif r.status = 'approved' then
-    if self and r.start_date <= _hr_today() then raise exception 'بدأت الإجازة؛ اطلب تعديلها أو تواصل مع الموارد البشرية لتسجيل العودة'; end if;
+    if self and r.start_date <= _hr_today() then raise exception 'بدأت الإجازة؛ اطلب ��عديلها أو تواصل مع الموارد البشرية لتسجيل العودة'; end if;
   else raise exception 'لا يمكن الإلغاء في الحالة الحالية'; end if;
   if r.status='approved' then
     perform _hr_lv_settle(r, 0, 'cancel:' || r.id, 'إلغاء إجازة معتمدة');

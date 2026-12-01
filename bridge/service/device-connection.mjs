@@ -5,7 +5,7 @@ import {ipPreparation} from './ip-adms.mjs';
 const CHECKS=[
  ['device_registered','تسجيل الجهاز الإداري'],
  ['adms_support_verified','تأكيد ADMS لهذا الجهاز والإصدار'],
- ['secure_transport_verified','تأكيد ��سيلة اتصال آمنة يدعمها ��لجهاز'],
+ ['secure_transport_verified','تأكيد وسيلة اتصال آمنة يدعمها ��لجهاز'],
  ['server_listener_verified','اعتماد الإعدادات المختبرة لهذا الجهاز'],
  ['intake_enabled','تفعيل استقبال هذا المسار'],
 ];

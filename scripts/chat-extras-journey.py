@@ -65,7 +65,7 @@ async def main():
         await tp.get_by_role("button", name="إرسال الصوت").click(); await tp.wait_for_timeout(6000)
         check("voice sent: preview cleared", await tp.get_by_text("معاينة التسجيل").count() == 0)
         # attachments panel
-        await tp.get_by_role("button", name="المرفقات").click(); await tp.wait_for_timeout(2500)
+        await tp.get_by_role("button", name="المرف��ات").click(); await tp.wait_for_timeout(2500)
         sheet = tp.locator("[role=dialog]").last
         await sheet.get_by_role("tab", name=re.compile("صوت")).click(); await tp.wait_for_timeout(2000)
         st = await sheet.inner_text(); await tp.screenshot(path=S + "3-teacher-gallery.png")

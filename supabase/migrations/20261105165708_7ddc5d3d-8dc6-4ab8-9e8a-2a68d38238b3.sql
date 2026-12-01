@@ -90,7 +90,7 @@ begin
         join lateral (select * from hr_document_versions x where x.document_id=d.id and x.status='accepted' order by x.version desc limit 1) v on true
       where d.org_id=_org and _hr_d_see(d.id,'view') and (sch is null or _hr_emp_school(e.id)=sch)
         and (_key='R03' or (v.expires_on is not null and (fr is null or v.expires_on >= fr) and (t is null or v.expires_on <= t)));
-    if _key='R03' then note := 'كشف داخلي للمراجعة؛ لا يعني إرسالًا رسميًا لأي جهة.'; end if;
+    if _key='R03' then note := 'كشف داخلي للمراجعة؛ ل�� يعني إرسالًا رسميًا لأي جهة.'; end if;
   when 'R06' then
     cols := '["الصنف","الفئة","الرقم التسلسلي","المدرسة","الموظف","تاريخ التسليم","الإقرار","الإغلاق","النتيجة"]';
     select coalesce(jsonb_agg(jsonb_build_array(a.name,a.category,a.serial,(select name from schools where id=a.school_id),e.full_name,c.handed_at::date,c.ack_at::date,c.closed_at::date,coalesce(c.outcome,'مفتوحة')) order by c.handed_at desc),'[]')
