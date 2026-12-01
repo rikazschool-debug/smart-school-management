@@ -222,7 +222,7 @@ const en: Dict = {
   "العنوان": "Title",
   "الوصف": "Description",
   "التصنيف": "Category",
-  "بدون": "None",
+  "��دون": "None",
   "المكالمة": "Call",
   "لم تظهر بعد (بانتظار ربط المكالمة)": "Not shown yet (awaiting call link)",
   "رقم المتصل (يساعد على الربط لاحقًا)": "Caller number (helps link later)",

@@ -211,7 +211,7 @@ begin
     meth := _body->>'method';
     if meth not in ('cash', 'bank', 'mada', 'credit_card', 'electronic', 'other') then return _api_err(422, 'invalid_field', 'method: cash|bank|mada|credit_card|electronic|other'); end if;
     paid := _api_date(_body->>'paid_at');
-    if paid is null or paid > school_today() or paid < school_today() - 365 then return _api_err(422, 'invalid_field', 'paid_at: تاريخ صحيح خلال السنة الماض��ة وليس في المستقبل'); end if;
+    if paid is null or paid > school_today() or paid < school_today() - 365 then return _api_err(422, 'invalid_field', 'paid_at: تاريخ صحيح خلال السنة الماضية وليس في المستقبل'); end if;
     if length(coalesce(_body->>'ref', '')) > 60 or length(coalesce(_body->>'payer', '')) > 120 or length(coalesce(_body->>'notes', '')) > 500 then return _api_err(422, 'invalid_field', 'أحد الحقول أطول من المسموح'); end if;
     allocs := _body->'allocations';
     if jsonb_typeof(allocs) <> 'array' or jsonb_array_length(allocs) not between 1 and 4 then return _api_err(422, 'invalid_field', 'allocations: من 1 إلى 4 مستحقات'); end if;

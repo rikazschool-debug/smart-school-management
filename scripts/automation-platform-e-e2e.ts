@@ -228,7 +228,7 @@ try {
   const BR = await start("متابعة مجمعة", "ds.student_accounts", bDef);
   const bt = ((await admin.from("adm_tasks").select("title,assignee").eq("auto_rule_id", BR)).data ?? []) as any[];
   check("grouped preview shows one item per school with the same count/total as the real run", bsim.matched === 1 && bsim.items[0]?.grouped === true && bt.length === 1
-    && bt[0].title.includes(`متابعة ${bsim.items[0].count} طالب��ا`) && bt[0].title.includes(String(bsim.items[0].total)) && bt[0].assignee === acc.id, { items: bsim.items, bt });
+    && bt[0].title.includes(`متابعة ${bsim.items[0].count} طالبًا`) && bt[0].title.includes(String(bsim.items[0].total)) && bt[0].assignee === acc.id, { items: bsim.items, bt });
   await allOff();
 
   // ---------- bus maintenance through the existing maintenance service ----------

@@ -293,7 +293,7 @@ declare g sv4_programs; res jsonb:='[]'; k text; f sv_forms; n int; att int; beg
  return res; end $$;
 create or replace function private.sv4_outcome_plan(_program uuid, _user uuid, _kind text, _due date, _tool text) returns uuid language plpgsql security definer set search_path=public as $$
 declare g sv4_programs; nid uuid; begin select * into g from sv4_programs where id=_program;
- if g.id is null or not private._sv4_prog_manage(g.school_id) or _kind not in ('learning','application','impact') or _due is null then raise exception 'تحديد المتابعة ��إد��رة البرنامج'; end if;
+ if g.id is null or not private._sv4_prog_manage(g.school_id) or _kind not in ('learning','application','impact') or _due is null then raise exception 'تحديد المتابعة لإدارة البرنامج'; end if;
  if _user=auth.uid() then raise exception 'لا تُحدد متابعة لنفسك'; end if;
  if not exists(select 1 from sv4_attendance x join sv4_sessions s on s.id=x.session_id where s.program_id=_program and x.user_id=_user and x.status='present') then raise exception 'المتابعة لمن حضر البرنامج'; end if;
  if _kind='learning' and length(trim(coalesce(_tool,'')))<3 then raise exception 'تحقق التعلم يحتاج أداة قياس محددة'; end if;

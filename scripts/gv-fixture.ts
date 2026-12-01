@@ -52,7 +52,7 @@ async function kid(key: string, school: string, name: string, g: string, gid: Re
 }
 const gid: Record<string, string> = {};
 await kid("k1", S[0]!, "سالم الزائر", "g1", gid);
-await kid("k2", S[1]!, "سلم�� الزائرة", "g1", gid);
+await kid("k2", S[1]!, "سلمى الزائرة", "g1", gid);
 await kid("k3", S[0]!, "خالد الآخر", "g2", gid);
 save();
 console.log("setup ok");
