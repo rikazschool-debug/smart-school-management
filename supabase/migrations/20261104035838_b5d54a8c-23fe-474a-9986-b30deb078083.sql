@@ -72,7 +72,7 @@ language plpgsql security definer set search_path=public as $$
 declare prev boolean;
 begin
   if not is_platform_admin() then raise exception 'إتاحة الأقسام لمالك المنصة فقط' using errcode='42501'; end if;
-  if _section not in ('school_admin','finance','hr','operations') then raise exception 'قسم غير معروف'; end if;
+  if _section not in ('school_admin','finance','hr','operations') then raise exception 'ق��م غير معروف'; end if;
   if length(trim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
   prev := section_enabled(_org, _section);
   if prev = _enabled then return; end if;

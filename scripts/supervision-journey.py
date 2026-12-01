@@ -29,7 +29,7 @@ async def main():
         check("draft opened with incomplete notice", await p.get_by_text("يمكن حفظ المسودة ناقصة").count() > 0)
         await p.locator("#f-lesson").fill("الكسور العشرية")
         await p.get_by_role("button", name="حفظ مسودة").click(); await p.wait_for_timeout(1500)
-        check("draft saved", await p.get_by_text("حُفظ�� المسودة").count() > 0)
+        check("draft saved", await p.get_by_text("حُفظت المسودة").count() > 0)
         await p.reload(); await p.wait_for_load_state("networkidle"); await p.wait_for_timeout(1500)
         check("draft persists after reload", await p.locator("#f-lesson").input_value() == "الكسور العشرية")
         await p.get_by_role("button", name="إرسال للمراجعة").click(); await p.wait_for_timeout(1000)

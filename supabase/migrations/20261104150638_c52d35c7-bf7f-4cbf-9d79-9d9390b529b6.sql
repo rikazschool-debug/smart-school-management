@@ -82,7 +82,7 @@ begin
       jsonb_build_object('code','g7','text','احترام الطالب','desc','مدى شعور ابنك بالاحترام والتقدير والأمان في التعامل مع المعلم','na',true),
       jsonb_build_object('code','g8','text','مراعاة الفروق الفردية','desc','مدى مراعاة المعلم لاحتياجات ابنك وقدراته ومساعدته عند مواجهة صعوبة','na',true),
       jsonb_build_object('code','g9','text','وضوح المتطلبات','desc','مدى وضوح تعليمات الواجبات والاختبارات والمواعيد والمتطلبات الدراسية','na',true),
-      jsonb_build_object('code','g10','text','إبلاغ الأسرة بالمستوى','desc','مدى وضوح المعلومات التي يقدمها المعلم عن تقدم ابنك والجوانب التي تحتاج إلى تحسين','na',true)), 'published', now());
+      jsonb_build_object('code','g10','text','إبلاغ الأسرة بالمس��وى','desc','مدى وضوح المعلومات التي يقدمها المعلم عن تقدم ابنك والجوانب التي تحتاج إلى تحسين','na',true)), 'published', now());
   end if;
   if not exists(select 1 from ev_forms where org_id=_org and kind='monthly' and role_key='vice') then
     insert into ev_forms(org_id,kind,role_key,version,title,items,status,published_at) values(_org,'monthly','vice',1,'التقييم الشهري — وكيل المدرسة', jsonb_build_array(
@@ -241,7 +241,7 @@ begin
   else
     perform _ev_check(m.form_snapshot->'items',_answers,_approve or m.status='approved');
     if m.status='approved' then
-      if coalesce(trim(_reason),'')='' then raise exception 'تعديل تقييم معتمد يحتاج سببًا'; end if;
+      if coalesce(trim(_reason),'')='' then raise exception 'تعديل تقييم مع��مد يحتاج سببًا'; end if;
       insert into ev_monthly_hist(monthly_id,version,answers,na_reasons,notes,reason,actor) values(m.id,m.version,m.answers,m.na_reasons,m.notes,_reason,auth.uid());
       update ev_monthly set answers=_answers, na_reasons=coalesce(_na,'{}'), notes=_notes, version=version+1, updated_at=now() where id=m.id;
     else

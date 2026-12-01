@@ -57,5 +57,5 @@ const pay = await users.fin!.c.rpc("hr_advance_act", { _id: AV, _rev: 2, _action
 await g("emp", "procurement", "create", "branch");
 const cu = await admin.from("pc_custodies").insert({ org_id: org, ref: "CU-TEST-1", holder_id: users.emp!.id, school_id: A, purpose: "عهدة أدوات تجريبية", amount: 1000, currency: "SAR", settle_due: "2027-01-31", status: "disbursed", created_by: users.owner!.id }); if (cu.error) console.log("custody", cu.error.message);
 mkdirSync("/tmp/browser/hrp", { recursive: true });
-writeFileSync(FX, JSON.stringify({ org, schools: [A], users: Object.values(users).map((u) => u.id), pw, month: M0, mlabel: ["يناير", "فبراي��", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"][Number(M0.slice(5, 7)) - 1] + " " + M0.slice(0, 4), ...Object.fromEntries(Object.entries(users).map(([k, v]) => [k, v.email])) }));
+writeFileSync(FX, JSON.stringify({ org, schools: [A], users: Object.values(users).map((u) => u.id), pw, month: M0, mlabel: ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"][Number(M0.slice(5, 7)) - 1] + " " + M0.slice(0, 4), ...Object.fromEntries(Object.entries(users).map(([k, v]) => [k, v.email])) }));
 console.log("setup ok"); process.exit(0);

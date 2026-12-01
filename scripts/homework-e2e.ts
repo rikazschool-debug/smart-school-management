@@ -57,7 +57,7 @@ try {
   await mem(pr.id, "principal"); await mem(t1.id, "teacher"); await mem(t2.id, "teacher"); await mem(s1.id, "student"); await mem(s2.id, "student"); await mem(g1.id, "guardian"); await mem(dhO.id, "dept_head", dB.id); await mem(sup.id, "supervisor");
 
   const base = { course_id: course.id, title: "واجب الحركة", instructions: "حل التمارين", submission_types: ["text", "file", "link", "paper"], due_at: iso(60), max_score: 10,
-    criteria: [{ label: "الفهم", max: 6 }, { label: "العرض", max: 4 }], allow_resubmit: true, max_attempts: 2, audience: "all", late_policy: "none" };
+    criteria: [{ label: "ا��فهم", max: 6 }, { label: "العرض", max: 4 }], allow_resubmit: true, max_attempts: 2, audience: "all", late_policy: "none" };
   // 1 creation scope
   const x = await t2.c.rpc("save_homework", { _id: null, _d: base });
   check("1a teacher cannot create homework on a course outside their assignment", !!x.error, x.data);

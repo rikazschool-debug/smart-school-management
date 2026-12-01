@@ -9,7 +9,7 @@ declare n numeric; d int; st text; upd text; lim jsonb; begin
 
 create or replace function private.sv5_dash(_org uuid, _school uuid, _from date, _to date) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare sch uuid[]; r1 jsonb; r2 jsonb; r3 jsonb; r4 jsonb; h numeric; r5 jsonb; r6 jsonb; r7 jsonb; r8 jsonb; r9 jsonb; scope text; tz text:='Asia/Riyadh'; begin
- if _from is null or _to is null or _to<_from then raise exception 'تاريخ ��لب��اية يجب أن يسبق تاريخ النهاية'; end if;
+ if _from is null or _to is null or _to<_from then raise exception 'تاريخ البداية يجب أن يسبق تاريخ النهاية'; end if;
  if _to-_from>366 then raise exception 'أقصى مدة للوحة سنة واحدة'; end if;
  select coalesce(array_agg(s.id order by s.name),'{}') into sch from schools s where s.org_id=_org and s.is_active and (_school is null or s.id=_school) and private._sv3_enabled(s.id)
   and (is_org_owner(_org) or private._sv_principal(s.id) or exists(select 1 from private._sv_live(s.id)) or private._sv4_school_teacher(s.id) is not null);

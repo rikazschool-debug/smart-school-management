@@ -85,7 +85,7 @@ async def main():
         await student_login(br, PHONE)
         h1 = await id_login(br, "h1", "الدخول إلى حساب الإدارة والموظفين", PHONE, wrong_first=True)
         t2 = await id_login(br, "t2", "الدخول ��لى حساب الإدارة والموظفين", PHONE)
-        r1 = await id_login(br, "r1", "الدخول إلى حساب ال��دا��ة والموظفين", PHONE)
+        r1 = await id_login(br, "r1", "الدخول إلى حساب الإدارة والموظفين", PHONE)
         g1 = await id_login(br, "g1", "الدخول إلى حساب ولي الأمر", PHONE)
 
         # ---- B. reception: arrival + departure of today's confirmed visit ----
@@ -109,7 +109,7 @@ async def main():
         await g1.goto(B + "/app/family-visits"); await g1.wait_for_timeout(4000)
         gt = await g1.locator("main").inner_text()
         await g1.screenshot(path=SH + "b4_guardian.png")
-        check("B5 guardian sees the visit as completed", "مكتملة" in gt or "حضر" in gt, gt[:400])
+        check("B5 guardian sees the visit as completed", "م��تملة" in gt or "حضر" in gt, gt[:400])
 
         # ---- C. calendar on phone ----
         await h1.goto(B + "/app/admin/calendar"); await h1.wait_for_timeout(4500)

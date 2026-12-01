@@ -361,7 +361,7 @@ create or replace function public.gb_decide_correction(_id uuid, _approve boolea
 declare c grade_corrections; g gradebooks;
 begin
   select * into c from grade_corrections where id=_id for update; select * into g from gradebooks where id=c.gradebook_id for update;
-  if not public._gb_admin(g.school_id) then raise exception 'قرار التصحيح لمدير المدرسة أو الوكيل فقط'; end if;
+  if not public._gb_admin(g.school_id) then raise exception 'قرار التصحيح لمدير ��لمدرسة أو الوكيل فقط'; end if;
   if c.status <> 'pending' then raise exception 'تم البت في الطلب مسبقًا'; end if;
   if not _approve and coalesce(trim(_note),'')='' then raise exception 'سبب الرفض مطلوب'; end if;
   update grade_corrections set status=case when _approve then 'approved' else 'rejected' end, decided_by=auth.uid(), decided_at=now(), decision_note=nullif(trim(_note),'') where id=_id;

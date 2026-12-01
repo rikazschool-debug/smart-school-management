@@ -429,7 +429,7 @@ end $$;
 create or replace function public.sv_form_act(_id uuid, _rev int, _action text, _reason text) returns void language plpgsql security definer set search_path=public as $$
 declare f sv_forms;
 begin
-  select * into f from sv_forms where id=_id for update; if not found or f.org_id is null then raise exception 'النموذج غير موجود'; end if;
+  select * into f from sv_forms where id=_id for update; if not found or f.org_id is null then raise exception 'النموذ�� غير موجود'; end if;
   if f.rev<>_rev then raise exception 'تغيّر النموذج من مستخدم آخر؛ أعد تحميله'; end if;
   if _action='review' then
     if f.status<>'draft' then raise exception 'تُرسل المسودة فقط للمراجعة'; end if;

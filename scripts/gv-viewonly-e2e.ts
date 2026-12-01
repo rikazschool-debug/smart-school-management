@@ -29,7 +29,7 @@ check("5 every template grant is branch-scoped", (tg ?? []).every((r: any) => r.
 
 // 2) view-only holder
 await p1.rpc("gv_settings_save", { _school: S1, _p: { enabled: true, days: [0, 1, 2, 3, 4, 5, 6], start_time: "07:00", end_time: "13:00", slot_minutes: 20 } });
-const V = (await g2.rpc("gv_create", { _p: { source: "guardian", student_id: K.k3, reason_cat: "behavior", details: "زيا��ة اختبار العرض", slot_date: tmr, slot_time: "09:40" } })).data as string;
+const V = (await g2.rpc("gv_create", { _p: { source: "guardian", student_id: K.k3, reason_cat: "behavior", details: "زيارة اختبار العرض", slot_date: tmr, slot_time: "09:40" } })).data as string;
 check("6 before grant the teacher cannot list school visits", !!(await h1.rpc("gv_list", { _school: S1, _view: "school" })).error);
 const gr = await owner.rpc("perm_override_set", { _org: f.org, _user: id.h1, _section: "guardian_visits", _action: "view", _effect: "grant", _scope: "branch", _reason: "اختبار عرض فقط" });
 check("7 owner grants view only (branch S1)", !gr.error, gr.error);
