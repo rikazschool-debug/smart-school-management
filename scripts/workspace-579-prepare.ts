@@ -26,7 +26,7 @@ check('exact 1000 previous and 3000 current',account.previous.reduce((s:number,p
 const day=must(await admin.from('attendance_days').select('id').eq('school_id',A).eq('date','2026-01-01').single(),'day').id;
 const level=(l:string)=>owner.rpc('year_access_level',{_school:A,_years:[Y.old],_user:fx.users.principal.id,_level:l});
 must(await level('view'),'view grant');
-const blocked=await principal.rpc('request_attendance_correction',{_day:day,_new_status:'absent',_new_late:0,_reason:'اختبار منع التعديل'});
+const blocked=await principal.rpc('request_attendance_correction',{_day:day,_new_status:'absent',_new_late:0,_reason:'��ختبار منع التعديل'});
 check('live view-only attendance correction denied by year guard',blocked.error?.code==='42501'&&blocked.error.message.includes('العام'));
 must(await level('edit'),'edit grant');
 const correction=must(await principal.rpc('request_attendance_correction',{_day:day,_new_status:'absent',_new_late:0,_reason:'اختبار السماح بالتعديل'}),'edit correction');

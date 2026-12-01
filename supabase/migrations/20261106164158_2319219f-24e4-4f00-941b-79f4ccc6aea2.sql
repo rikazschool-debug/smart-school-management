@@ -124,7 +124,7 @@ select _support_patch('public.support_open(uuid,text,text,text,uuid,uuid,text,uu
   'if is_org_owner(org) then r := ''org_owner'';
   elsif has_school_role(_school, array[''principal'']::app_role[]) then r := ''principal'';
   else raise exception ''إنشاء التذاكر الموجّهة لمالك المجموعة ومدير المدرسة''; end if;',
-  'if not _support_ok(_school, ''create'') then raise exception ''لا تملك صلاحية إنشاء تذكرة داخلية لهذا الفرع'' using errcode=''42501''; end if;
+  'if not _support_ok(_school, ''create'') then raise exception ''لا تملك صلاحية إنشاء تذك��ة داخلية لهذا الفرع'' using errcode=''42501''; end if;
   if is_org_owner(org) then r := ''org_owner'';
   else r := coalesce((select m.role::text from memberships m where m.user_id=auth.uid() and m.school_id=_school and m.is_active order by (m.role=''principal'') desc limit 1),
     (select m.role::text from memberships m where m.user_id=auth.uid() and m.org_id=org and m.is_active limit 1), ''staff''); end if;'

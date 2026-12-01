@@ -19,7 +19,7 @@ async def main():
         await o.goto(B + "/app/hr?add=1"); await o.wait_for_timeout(3000)
         await o.get_by_label("ربط بحساب موجود (اختياري)").select_option(label=None, index=0)
         opts = await o.get_by_label("ربط بحساب موجود (اختياري)").locator("option").all_inner_texts()
-        check("2 add form lists existing staff accounts (no student, no owner)", any("معلم التجربة" in x for x in opts) and not any("طالب" in x for x in opts) and not any("مالك" in x for x in opts), opts)
+        check("2 add form lists existing staff accounts (no student, no owner)", any("معلم التجربة" in x for x in opts) and not any("��الب" in x for x in opts) and not any("مالك" in x for x in opts), opts)
         t = [x for x in opts if "معلم التجربة" in x][0]
         await o.get_by_label("ربط بحساب موجود (اختياري)").select_option(label=t); await o.wait_for_timeout(600)
         tv = await o.get_by_label("ربط بسجل معلم موجود في المدرسة (اختياري)").input_value()

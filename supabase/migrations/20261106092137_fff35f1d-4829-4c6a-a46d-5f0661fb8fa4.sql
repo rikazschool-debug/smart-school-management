@@ -285,7 +285,7 @@ begin
     if e.id is null then errs := errs || 'الرقم الوظيفي غير موجود في المؤسسة';
     elsif not _hr_open_row_ok(_kind, e.id, _stage) then errs := errs || 'الموظف خارج نطاق صلاحيتك'; e := null;
     elsif e.user_id = auth.uid() then errs := errs || 'لا يُدخل الموظف رصيده'; 
-    elsif e.status = 'ended' then errs := errs || 'خد��ة الموظف منتهية'; end if;
+    elsif e.status = 'ended' then errs := errs || 'خدمة الموظف منتهية'; end if;
     if e.id is not null then sn := coalesce((select name from schools where id=_hr_emp_school(e.id)),'بلا مدرسة'); end if;
     if _kind='leave' then
       select id into ty from hr_leave_types where org_id=_org and is_active and btrim(name)=btrim(coalesce(x->>'type',''));
@@ -402,7 +402,7 @@ end $$;
 create or replace function public.hr_open_cancel(_id uuid, _rev int, _reason text) returns void language plpgsql security definer set search_path=public as $$
 declare b hr_open_batches;
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخو��'; end if;
   select * into b from hr_open_batches where id=_id for update;
   if not found or not (_hr_open_json(b)->'can'->>'cancel')::boolean then raise exception 'غير موجود أو غير مصرح'; end if;
   if b.rev <> _rev then raise exception 'تغيّرت الدفعة؛ حدّث الصفحة'; end if;

@@ -130,7 +130,7 @@ export function parseDate(v: unknown, allowHijri: boolean): DateRes {
   } else {
     if (y < 1900 || y > 2100) return { ok: false, err: "سنة غير صحيحة" };
     const dt = new Date(Date.UTC(y, m - 1, d));
-    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return { ok: false, err: "تاريخ غير صحيح" };
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return { ok: false, err: "تار��خ غير صحيح" };
   }
   return { ok: true, date: `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`, cal };
 }

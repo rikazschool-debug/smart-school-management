@@ -82,7 +82,7 @@ begin
   for x in select * from jsonb_array_elements(coalesce(_f,'[]')) loop
     i := i + 1;
     if coalesce(btrim(x->>'label'),'') = '' then raise exception 'لكل حقل إضافي اسم'; end if;
-    if not (x->>'type' = any(array['text','longtext','number','date','choice','file'])) then raise exception 'نوع حقل غير مدعوم: %', x->>'type'; end if;
+    if not (x->>'type' = any(array['text','longtext','number','date','choice','file'])) then raise exception 'نوع ��قل غير مدعوم: %', x->>'type'; end if;
     if not _pc_safe(x->>'label') or not _pc_safe(x->>'help') then raise exception 'لا تُقبل الرموز أو الصيغ في «%»', x->>'label'; end if;
     if x->>'type'='choice' then
       if jsonb_typeof(x->'options')<>'array' or jsonb_array_length(x->'options') < 2 then raise exception 'القائمة «%» تحتاج خيارين على الأقل', x->>'label'; end if;
@@ -756,7 +756,7 @@ create or replace function public.pc_settings_save(_org uuid, _vat_rate numeric,
 returns void language plpgsql security definer set search_path=public as $$
 declare s pc_settings;
 begin
-  if perm_scope(_org, auth.uid(), 'procurement', 'settings') is distinct from 'org' then raise exception 'إعدادات القسم لمن يملك صلاح��ة الإعدادات على المؤسسة' using errcode='42501'; end if;
+  if perm_scope(_org, auth.uid(), 'procurement', 'settings') is distinct from 'org' then raise exception 'إعدادات القسم لمن يملك صلاحية الإعدادات على المؤسسة' using errcode='42501'; end if;
   s := _pc_settings(_org);
   if s.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
   if _vat_rate is null or _vat_rate < 0 or _vat_rate > 100 then raise exception 'نسبة الضريبة غير صالحة'; end if;

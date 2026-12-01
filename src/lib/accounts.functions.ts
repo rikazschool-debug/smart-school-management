@@ -343,7 +343,7 @@ export const resetStaffPassword = createServerFn({ method: "POST" })
   })
   .handler(async ({ data, context }) => {
     const { data: owner } = await context.supabase.rpc("is_org_owner" as never, { _org: data.orgId } as never);
-    if (!owner) throw new Error("لمالك المؤسسة فقط");
+    if (!owner) throw new Error("لمالك ا��مؤسسة فقط");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.rpc("_staff_reset" as never, { _actor: context.userId, _org: data.orgId, _uid: data.userId, _reason: data.reason.trim() } as never);
     if (error) throw new Error(error.message);

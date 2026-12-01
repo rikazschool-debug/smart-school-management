@@ -673,7 +673,7 @@ create or replace function public.update_group_settings(_conv uuid, _expected ti
 language plpgsql security definer set search_path=public as $$
 declare c record; begin
   select * into c from conversations where id=_conv for update;
-  if c is null or not _group_admin(_conv) then raise exception 'غير م��رح'; end if;
+  if c is null or not _group_admin(_conv) then raise exception 'غير مصرح'; end if;
   if c.updated_at <> _expected then raise exception 'عدّل مستخدم آخر الإعدادات للتو؛ حدّث الصفحة وأعد المحاولة'; end if;
   if length(btrim(coalesce(_title,''))) < 2 then raise exception 'اسم المجموعة مطلوب'; end if;
   if _post_policy not in ('all','moderators') or _history_policy not in ('from_join','full') then raise exception 'إعداد غير صالح'; end if;

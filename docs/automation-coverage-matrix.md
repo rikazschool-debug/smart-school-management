@@ -206,7 +206,7 @@
 | تغيير مناوبة (`adm.duty.changed`) | إشعار قائم عند الاستبدال |
 | قرب انتهاء عقد موظف (`hr.contract.expiring`) | hr_contract_alerts_tick |
 | قرب انتهاء وثيقة موظف (`hr.document.expiring`) | hr_doc_alerts_tick |
-| تقديم طلب إجازة (`hr.leave.requested`) | مسار الإجازات يُشعر المدير |
+| تقديم طلب إجازة (`hr.leave.requested`) | مسار الإجازات ي��شع�� المدير |
 | إنشاء طلب صيانة (`mt.request.created`) | mt_events يُشعر المسؤول |
 | تغيير حالة طلب صيانة (`mt.request.status`) | قائم |
 | اجتماع قادم (`adm.meeting.upcoming`) | adm_daily_reminders |

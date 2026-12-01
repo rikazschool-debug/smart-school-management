@@ -163,7 +163,7 @@ const en: Dict = {
   "الرابط الأساسي لواجهة API": "API base URL",
   "رقم مفتاح التعريف / Access Key ID": "Access Key ID",
   "محفوظ — اتركه فارغًا للإبقاء": "Saved: leave empty to keep it",
-  "كلمة مرور ��فت��ح الربط / Access Key Secret": "Access Key Secret",
+  "كلمة مرور مفتاح الربط / Access Key Secret": "Access Key Secret",
   "اختبار الاتصال": "Test connection",
   "حفظ الربط": "Save link",
   "الاختبار طلب قراءة فقط (قائمة الموظفين) ولا يُجري أي مكالمة. بدون بيانات جديدة يُختبر الربط المحفوظ.": "The test is a read-only request (agent list) and makes no call. Without new details, the saved link is tested.",

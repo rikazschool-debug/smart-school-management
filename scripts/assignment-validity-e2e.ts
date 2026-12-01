@@ -35,7 +35,7 @@ try {
   const sec = await ins("sections", { name: "أ", grade_id: grade.id, year_id: year.id, capacity: 30 });
   const dep = await ins("departments", { name: "العلوم" });
   const mk = async (n: string) => ins("courses", { year_id: year.id, subject_id: (await ins("subjects", { name: n, department_id: dep.id })).id, section_id: sec.id });
-  const cLive = await mk("علوم"), cOther = await mk("فيزياء");
+  const cLive = await mk("علوم"), cOther = await mk("في��ياء");
   const teR = await admin.from("teachers").insert({ school_id: A, full_name: "معلم السريان", email: t.email, department_id: dep.id }).select().single(); if (teR.error) throw new Error("teachers " + teR.error.message); const te = teR.data as any;
   await owner.c.rpc("invite_member", { _email: t.email, _school: A, _role: "teacher" }); await t.c.rpc("accept_my_invitations");
   const assign = async (course: string) => { const a = await ins("teacher_assignments", { course_id: course, teacher_id: te.id }); const d = await owner.c.rpc("decide_assignment", { _id: a.id, _approve: true }); if (d.error) throw d.error; return a.id as string; };
