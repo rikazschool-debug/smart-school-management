@@ -60,7 +60,7 @@
 | المدارس | التواصل والتعاون | التعاميم | التعاميم المنشورة (`circulars`) | `/api/public/v1/circulars` | قراءة | `id` `school_id` `title` `body` `publisher_label` `priority` `requires_ack` `ack_due` `published_at` `updated_at` | — |  |
 | المدارس | التقارير | إحصائيات المدارس | التقارير والإحصائيات (`reports`) | `/api/public/v1/reports` | قراءة | `id` `school_id` `school_name` `students_active` `staff` `sections` `attendance_date` `present` `late` `absent` | — |  |
 | المدارس | التقارير | إحصائيات المدارس | مؤشرات الزيارات الصفية (أعداد) (`class_visit_stats`) | `/api/public/v1/class_visit_stats` | قراءة | `id` `school_id` `month` `visit_type` `status` `visits` | — | عدد الزيارات المرفوعة والمعتمدة فقط؛ المعلم والمقيّم والدرجات والملاحظات لا تظهر |
-| المدارس | التقارير | إحصائيات المدارس | متوسط تقييمات أولياء الأمور لكل مدرسة (`guardian_rating_stats`) | `/api/public/v1/guardian_rating_stats` | قراءة | `id` `school_id` `year_id` `ratings` `avg_score` `suppressed` | evaluation | متوسط عام لكل مدرسة وعام دراسي فقط؛ لا يظهر أي معلم أو ولي أمر أو طالب أو تعليق، ويحجب المتوسط والعدد إذا قلت التقييمات عن 5 |
+| المدارس | التقارير | إحصائيات المدارس | متوسط تقييمات أولياء ا��أمور لكل مدرسة (`guardian_rating_stats`) | `/api/public/v1/guardian_rating_stats` | قراءة | `id` `school_id` `year_id` `ratings` `avg_score` `suppressed` | evaluation | متوسط عام لكل مدرسة وعام دراسي فقط؛ لا يظهر أي معلم أو ولي أمر أو طالب أو تعليق، ويحجب المتوسط والعدد إذا قلت التقييمات عن 5 |
 | المدارس | الإعدادات | المدارس والفروع | المدارس والفروع (`schools`) | `/api/public/v1/schools` | قراءة | `id` `name` `code` `city` `stage_type` `student_gender` `address` `phone` `is_active` `updated_at` | — |  |
 | الإدارة المركزية | إدارة المدارس | لوحة المجموعة | مؤشرات المجموعة (`org_summary`) | `/api/public/v1/org_summary` | قراءة | `id` `name` `schools` `students_active` `staff` `employees` `open_maintenance` `open_tickets` `pending_admissions` | — |  |
 | الإدارة المركزية | المالية والمحاسبة | حسابات الطلاب | ملخص حسابات الطلاب لكل مدرسة (`fin_summary`) | `/api/public/v1/fin_summary` | قراءة | `id` `school_id` `school_name` ●`obligations` ●`collected` ●`remaining` `students` | finance |  |
@@ -154,7 +154,7 @@
 | الطلبات الإدارية (`admin_requests`) | مغطى جزئيًا | الطلبات الإدارية — محجوب: إجابات الطلبات والمرفقات وملاحظات المعالجة والمسودات |
 | المحادثات الخاصة (`bt_chat_direct`) | مستبعد | المحادثات لا تُتاح عبر API |
 | مجموعات الشعب والفصول (`bt_chat_groups`) | مستبعد | المحادثات لا تُتاح عبر API |
-| الأداء الو��يفي (`hr_performance`) | مستبعد | نتائج تقييم فردية للموظفين؛ لا تظهر إلا بمنح صريح داخل ركاز |
+| الأداء الوظيفي (`hr_performance`) | مستبعد | نتائج تقييم فردية للموظفين؛ لا تظهر إلا بمنح صريح داخل ركاز |
 | الخطط العلاجية (`remedial_plans`) | مستبعد | خطط علاجية لطلاب بأعينهم؛ لا توجد مؤشرات مجمعة مستقلة |
 | أنصبة المعلمين (`schedule_loads`) | مستبعد | الأنصبة تُشتق مباشرة من «حصص الجداول المعتمدة» و«إسناد المعلمين»؛ لا مورد مكرر |
 | القاعات (`schedule_rooms`) | مغطى | قاعات الجدول المدرسي |

@@ -44,7 +44,7 @@ try {
   await asg(apr.id, R("معتمد مالي"), [A], 1000);
   await asg(aprB.id, R("معتمد مالي"), [B], null);
   await asg(dis.id, R("منفذ صرف"), [A], null);
-  await asg(rev.id, R("مراجع م��لي"), [A], null);
+  await asg(rev.id, R("مراجع مالي"), [A], null);
 
   // 1 create: own scope = only for self
   const c1 = await off.c.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: [B], _holder: off.id, _purpose: "مشتريات الفصل", _amount: 800, _due: later, _rev: 0, _key: k() });

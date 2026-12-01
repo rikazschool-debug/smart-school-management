@@ -402,7 +402,7 @@ create policy "reports read" on public.message_reports for select to authenticat
 create or replace function public.report_message(_message uuid, _reason text, _file uuid default null) returns uuid language plpgsql security definer set search_path=public as $$
 declare m record; c record; rid uuid; u uuid; roles app_role[]; begin
   select * into m from messages where id=_message;
-  if m is null or not can_read_conv_at(m.conversation_id, m.created_at) then raise exception 'غير ��صرح'; end if;
+  if m is null or not can_read_conv_at(m.conversation_id, m.created_at) then raise exception 'غير مصرح'; end if;
   if m.sender_id=auth.uid() then raise exception 'لا يمكنك الإبلاغ عن رسالتك'; end if;
   if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اذكر سبب البلاغ'; end if;
   if _file is not null and not exists(select 1 from files f where f.id=_file and f.source_type='message' and f.source_id=_message) then raise exception 'المرفق لا يتبع الرسالة'; end if;

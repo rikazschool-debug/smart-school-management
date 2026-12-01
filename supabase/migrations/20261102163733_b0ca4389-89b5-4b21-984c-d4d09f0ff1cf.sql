@@ -312,7 +312,7 @@ create or replace function public.adm_meeting_attendance(_id uuid, _marks jsonb)
 declare m adm_meetings; e jsonb; begin
   select * into m from adm_meetings where id=_id for update;
   if m.id is null or not (m.organizer=auth.uid() or m.minutes_writer=auth.uid()) then raise exception 'تسجيل الحضور للمنظم أو كاتب المحضر'; end if;
-  if m.status not in ('scheduled','held') then raise exception 'الاجتماع غير منعقد'; end if;
+  if m.status not in ('scheduled','held') then raise exception 'الاجتماع ��ير منعقد'; end if;
   if now() < m.starts_at - interval '15 minutes' then raise exception 'يُسجّل الحضور عند بدء الاجتماع'; end if;
   for e in select * from jsonb_array_elements(coalesce(_marks,'[]')) loop
     update adm_meeting_members set attended=(e->>'attended')::boolean, attendance_note=nullif(btrim(e->>'note'),''), marked_by=auth.uid(), marked_at=now()

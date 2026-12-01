@@ -11,7 +11,7 @@ def check(n, c, e=""):
     ok += bool(c); bad += (not c); print("PASS" if c else "FAIL", n, "" if c else str(e)[:300])
 X = SH + "teachers.xlsx"; wb = xlsxwriter.Workbook(X); ws = wb.add_worksheet(); tx = wb.add_format({"num_format": "@"})
 for i, h in enumerate(["الإسم", "رقم الهوية أو الإقامة", "الجوال"]): ws.write(0, i, h)
-ws.write_string(1, 0, "م��لم مستورد"); ws.write_string(1, 1, F["nidImp"]); ws.write_string(1, 2, "05" + F["sfx"] + "55"); wb.close()
+ws.write_string(1, 0, "معلم مستورد"); ws.write_string(1, 1, F["nidImp"]); ws.write_string(1, 2, "05" + F["sfx"] + "55"); wb.close()
 async def login(br, who, w=1280, h=1800):
     ctx = await br.new_context(viewport={"width": w, "height": h}); p = await ctx.new_page(); p.errs = []; p.on("pageerror", lambda e: p.errs.append(str(e)))
     await sign_in(p, B, F[who], F["pw"]); await p.wait_for_function("location.pathname.startsWith('/app')", timeout=25000); await p.wait_for_timeout(2000); return p

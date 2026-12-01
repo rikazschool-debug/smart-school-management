@@ -32,7 +32,7 @@ begin
   if nid is not null then select x.id, x.phone into a_id, a_phone from guardians x where x.school_id=st.school_id and _nid(x.national_id)=nid order by x.created_at limit 1; end if;
   if ph is not null then select x.id, _nid(x.national_id) into b_id, b_nid from guardians x where x.school_id=st.school_id and (regexp_replace(coalesce(x.phone,''),'\D','','g')=ph or norm_phone(x.phone)=ph) order by x.created_at limit 1; end if;
   -- never merge on a partial match: ID and mobile must point to the same person (or one side unknown)
-  if a_id is not null and b_id is not null and a_id <> b_id then raise exception 'تعارض: رقم الهوية والجوال مسجلان لوليي أمر مختلفين — راجع السجلين يدويًا'; end if;
+  if a_id is not null and b_id is not null and a_id <> b_id then raise exception 'تعارض: رقم الهوية وال��وال مسجلان لوليي أمر مختلفين — راجع السجلين يدويًا'; end if;
   if a_id is null and b_id is not null and nid is not null and b_nid is not null and b_nid <> nid then raise exception 'تعارض: الجوال مسجل لولي أمر برقم هوية مختلف — راجع يدويًا'; end if;
   if a_id is not null and ph is not null and org_ph is null and a_phone is not null and coalesce(norm_phone(a_phone), regexp_replace(a_phone,'\D','','g')) <> ph then raise exception 'تعارض: رقم الهوية مسجل بجوال مختلف — حدّث جوال ولي الأمر من صفحته أولًا'; end if;
   select * into g from guardians where id = coalesce(a_id, b_id);
