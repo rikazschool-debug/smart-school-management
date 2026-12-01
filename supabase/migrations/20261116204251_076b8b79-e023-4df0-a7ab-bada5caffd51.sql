@@ -288,7 +288,7 @@ begin
     insert into sv_assignments(org_id, school_id, supervisor_id, teacher_ids, course_ids, subject_ids, starts_at, ends_at, reason, created_by, updated_by)
     values (_org, _school, _sup, _t, _c, _s, _st, _en, _why, auth.uid(), auth.uid()) returning * into a;
     perform private._sv_ev(_org, _school, 'assignment', a.id, 'create', to_jsonb(a));
-    perform _notify(_sup, _school, 'supervision', 'إسناد إشرافي ج��يد', null, '/app/supervision?tab=assign', 'sv-asg-'||a.id);
+    perform _notify(_sup, _school, 'supervision', 'إسناد إشرافي جديد', null, '/app/supervision?tab=assign', 'sv-asg-'||a.id);
   else
     before := to_jsonb(a);
     update sv_assignments set teacher_ids=_t, course_ids=_c, subject_ids=_s, starts_at=_st, ends_at=_en, reason=_why, updated_by=auth.uid(), rev=rev+1, updated_at=now() where id=_id returning * into a;

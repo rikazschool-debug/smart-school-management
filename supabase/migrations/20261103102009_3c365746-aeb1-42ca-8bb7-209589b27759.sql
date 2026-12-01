@@ -505,7 +505,7 @@ begin
     perform _pc_notify_can(e.org_id, e.school_id, 'approve', array[e.created_by, holder], 'مصروف بانتظار القرار', e.ref || ' — ' || e.supplier || ' — ' || e.total || ' ريال', 'pc-e-sub:' || _id || ':' || e.rev);
   elsif nxt in ('approved','rejected','returned') then
     perform _pc_notify(e.created_by, e.school_id, case nxt when 'approved' then 'اعتُمد المصروف' when 'rejected' then 'رُفض المصروف' else 'أُعيد المصروف للاستكمال' end,
-      e.ref || coalesce(' ��� ' || nullif(btrim(coalesce(_reason,'')),''), ''), 'pc-e-' || nxt || ':' || _id || ':' || e.rev);
+      e.ref || coalesce(' — ' || nullif(btrim(coalesce(_reason,'')),''), ''), 'pc-e-' || nxt || ':' || _id || ':' || e.rev);
     if nxt = 'approved' and c.id is not null then
       select * into b from _pc_bal(c.id);
       if b.book <= st.low_balance then perform _pc_notify(c.holder_id, c.school_id, 'انخفض رصيد العهدة', c.ref || ' — الرصيد ' || b.book || ' ريال', 'pc-low:' || c.id || ':' || _pc_today()); end if;

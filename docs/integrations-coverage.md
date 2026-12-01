@@ -10,7 +10,7 @@
 
 | المنطقة | القسم الرئيسي | القسم الفرعي | المورد | نقطة الوصول | العمليات | الحقول (● حساس) | قسم المنصة | ملاحظات |
 |---|---|---|---|---|---|---|---|---|
-| ��لمدارس | إدارة المدرسة | الموظفون | بيانات الموظفين (`staff`) | `/api/public/v1/staff` | قراءة | `id` `school_id` `full_name` `display_name` `specialization` `status` ●`phone` ●`email` ●`national_id` `updated_at` | — |  |
+| المدارس | إدارة المدرسة | الموظفون | بيانات الموظفين (`staff`) | `/api/public/v1/staff` | قراءة | `id` `school_id` `full_name` `display_name` `specialization` `status` ●`phone` ●`email` ●`national_id` `updated_at` | — |  |
 | المدارس | إدارة المدرسة | المهام | المهام الإدارية (`admin_tasks`) | `/api/public/v1/admin_tasks` | قراءة | `id` `school_id` `title` `description` `priority` `status` `progress` `start_date` `due_date` `done_at` `updated_at` | school_admin |  |
 | المدارس | إدارة المدرسة | الطلبات والنماذج | نماذج الطلبات المفعّلة (`admin_forms`) | `/api/public/v1/admin_forms` | قراءة | `id` `school_id` `name` `description` `purpose` `audience` `version` `allow_files` `fields` `updated_at` | school_admin | النماذج المفعّلة فقط؛ المسودات والمؤرشفة والمستلم الداخلي لا تظهر |
 | المدارس | إدارة المدرسة | الطلبات والنماذج | الطلبات الإدارية (`admin_requests`) | `/api/public/v1/admin_requests` | قراءة | `id` `school_id` `form_id` `form_name` `form_version` `status` ●`submitted_by` `handler_user` `submitted_at` `closed_at` `updated_at` | school_admin | حالة الطلبات ومواعيدها فقط؛ الإجابات والمرفقات وملاحظات المعالجة لا تظهر، والمسودات لا تظهر |
@@ -29,7 +29,7 @@
 | المدارس | الطلاب والقبول | رسوم الطلاب والنقل | السداد وسندات القبض (`payments`) | `/api/public/v1/payments` | قراءة، إضافة باعتماد | `id` `school_id` `student_id` ●`amount` `method` `paid_at` ●`ref` ●`payer` `notes` `allocations` `status` `receipt_number` `created_at` | finance | كل عملية سداد واردة تنتظر اعتماد مدير النظام ثم تُسجل عبر مسار التحصيل نفسه؛ لا حذف ولا تعديل |
 | المدارس | الطلاب والقبول | رسوم الطلاب والنقل | طلبات السداد الواردة (`payment_requests`) | `/api/public/v1/payment_requests` | قراءة، إلغاء طلب | `id` `school_id` `student_id` ●`amount` `status` `collection_id` `reason` `created_at` `decided_at` | finance | يمكن للنظام المرسل إلغاء طلبه ما دام بانتظار الاعتماد |
 | المدارس | الطلاب والقبول | رسوم الطلاب والنقل | سندات القبض (`receipts`) | `/api/public/v1/receipts` | قراءة | `id` `school_id` `student_id` `collection_id` `number` `issued_at` | finance | السندات للقراءة فقط ولا تحذف |
-| المدارس | الطلاب والقبول | رسوم الطلاب والنقل | قوائم الرسوم المعتمدة (`fee_prices`) | `/api/public/v1/fee_prices` | قراءة | `id` `school_id` `year_id` `kind` `grade_id` `transport_type` `term1` `term2` `due1` `due2` `updated_at` | finance | القوائم المعتمدة فقط؛ المسودات لا تظهر |
+| المدارس | الطلاب والقبول | رسوم الطلاب والنقل | قوائم الرسوم المعتمدة (`fee_prices`) | `/api/public/v1/fee_prices` | قراءة | `id` `school_id` `year_id` `kind` `grade_id` `transport_type` `term1` `term2` `due1` `due2` `updated_at` | finance | القوائم المعتمدة فقط�� المسودات لا تظهر |
 | المدارس | الطلاب والقبول | رسوم الطلاب والنقل | النقل المدرسي (`transport`) | `/api/public/v1/transport` | قراءة | `id` `school_id` `student_id` `year_id` `term` `transport_type` `bus_id` `starts` `active` `exempt` `updated_at` | finance |  |
 | المدارس | الشؤون التعليمية | الإعداد الأكاديمي | الأعوام الدراسية (`academic_years`) | `/api/public/v1/academic_years` | قراءة | `id` `school_id` `name` `start_date` `end_date` `is_current` `updated_at` | — |  |
 | المدارس | الشؤون التعليمية | الإعداد الأكاديمي | الفصول الدراسية (`terms`) | `/api/public/v1/terms` | قراءة | `id` `school_id` `year_id` `name` `start_date` `end_date` `available` `updated_at` | — |  |
@@ -58,7 +58,7 @@
 | المدارس | الأنشطة والفعاليات | الفعاليات والرحلات والدورات | مواعيد جلسات الفعاليات (`event_sessions`) | `/api/public/v1/event_sessions` | قراءة | `id` `school_id` `item_id` `seq` `title` `starts_at` `ends_at` `location` | — | جلسات الفعاليات المنشورة أو المكتملة فقط |
 | المدارس | الأنشطة والفعاليات | الفعاليات والرحلات والدورات | طلبات المشاركة (`event_applications`) | `/api/public/v1/event_applications` | قراءة | `id` `school_id` `item_id` `ref` `category` `student_id` ●`participant_name` ●`phone` ●`email` `status` `created_at` `updated_at` | — | إجابات النماذج والبيانات الصحية لا تُتاح |
 | المدارس | التواصل والتعاون | التعاميم | التعاميم المنشورة (`circulars`) | `/api/public/v1/circulars` | قراءة | `id` `school_id` `title` `body` `publisher_label` `priority` `requires_ack` `ack_due` `published_at` `updated_at` | — |  |
-| المدارس | التقارير | إحصائيات المدارس | ا��تقارير والإحصائيات (`reports`) | `/api/public/v1/reports` | قراءة | `id` `school_id` `school_name` `students_active` `staff` `sections` `attendance_date` `present` `late` `absent` | — |  |
+| المدارس | التقارير | إحصائيات المدارس | التقارير والإحصائيات (`reports`) | `/api/public/v1/reports` | قراءة | `id` `school_id` `school_name` `students_active` `staff` `sections` `attendance_date` `present` `late` `absent` | — |  |
 | المدارس | التقارير | إحصائيات المدارس | مؤشرات الزيارات الصفية (أعداد) (`class_visit_stats`) | `/api/public/v1/class_visit_stats` | قراءة | `id` `school_id` `month` `visit_type` `status` `visits` | — | عدد الزيارات المرفوعة والمعتمدة فقط؛ المعلم والمقيّم والدرجات والملاحظات لا تظهر |
 | المدارس | التقارير | إحصائيات المدارس | متوسط تقييمات أولياء الأمور لكل مدرسة (`guardian_rating_stats`) | `/api/public/v1/guardian_rating_stats` | قراءة | `id` `school_id` `year_id` `ratings` `avg_score` `suppressed` | evaluation | متوسط عام لكل مدرسة وعام دراسي فقط؛ لا يظهر أي معلم أو ولي أمر أو طالب أو تعليق، ويحجب المتوسط والعدد إذا قلت التقييمات عن 5 |
 | المدارس | الإعدادات | المدارس والفروع | المدارس والفروع (`schools`) | `/api/public/v1/schools` | قراءة | `id` `name` `code` `city` `stage_type` `student_gender` `address` `phone` `is_active` `updated_at` | — |  |
@@ -77,7 +77,7 @@
 | الإدارة المركزية | الموارد البشرية | الموظفون | التكليفات الوظيفية (`hr_assignments`) | `/api/public/v1/hr_assignments` | قراءة | `id` `school_id` `employee_id` `job_title` `department` `start_date` `end_date` `is_primary` `updated_at` | hr |  |
 | الإدارة المركزية | الموارد البشرية | الإجازات | الإجازات (`hr_leaves`) | `/api/public/v1/hr_leaves` | قراءة | `id` `school_id` `employee_id` `type_id` `start_date` `end_date` `days` `status` `requested_at` `updated_at` | hr | الملاحظات وأسباب القرار لا تُتاح |
 | الإدارة المركزية | الموارد البشرية | الإجازات | أنواع الإجازات (`leave_types`) | `/api/public/v1/leave_types` | قراءة | `id` `name` `is_active` `updated_at` | hr |  |
-| الإدارة المركزية | الموارد البشرية | التوظيف | الوظائف الشاغرة (`hr_vacancies`) | `/api/public/v1/hr_vacancies` | قراءة | `id` `school_id` `ref` `job_title` `subject` `stage` `seats` `status` `updated_at` | hr | الوظائف المعتمدة (مفتوحة/مشغولة/مغلقة)؛ المتقدمون وسيرهم والمقابلات لا تظهر |
+| الإدارة المركزية | الموارد البشرية | الت��ظيف | الوظائف الشاغرة (`hr_vacancies`) | `/api/public/v1/hr_vacancies` | قراءة | `id` `school_id` `ref` `job_title` `subject` `stage` `seats` `status` `updated_at` | hr | الوظائف المعتمدة (مفتوحة/مشغولة/مغلقة)؛ المتقدمون وسيرهم والمقابلات لا تظهر |
 | الإدارة المركزية | الموارد البشرية | الحضور والانصراف | حضور الموظفين (`hr_attendance`) | `/api/public/v1/hr_attendance` | قراءة | `id` `school_id` `employee_id` `date` `status` `first_in` `last_out` `late_min` `early_min` `worked_min` | hr | لا يدعم جلب سجل واحد بالمعرّف |
 | الإدارة المركزية | الموارد البشرية | الحضور والانصراف | الإجازات الرسمية (`hr_holidays`) | `/api/public/v1/hr_holidays` | قراءة | `id` `school_id` `date` `name` | hr |  |
 | الإدارة المركزية | الموارد البشرية | الأصول | الأصول والعهد العينية (`hr_assets`) | `/api/public/v1/hr_assets` | قراءة | `id` `school_id` `name` `category` `serial` `status` `updated_at` | hr |  |
@@ -175,7 +175,7 @@
 | خدمة العملاء (`customer_service`) | مستبعد | محتوى المحادثات وأرقام التواصل شخصية، والمحادثات على مستوى المجموعة دون ربط موثوق بالمدرسة |
 | التدريب والتطوير (`hr_training_info`) | مستبعد | قسم إرشادي بلا سجلات بيانات |
 | الصلاحيات والأدوار (`permissions_info`) | مستبعد | الصلاحيات لا تُتاح ولا تُعدّل عبر API |
-| التوجيه الطلابي (`student_guidance`) | مغطى جزئيًا | برامج التوجيه الطلابي — محجوب: ملفات الطلاب الإرشادية والجلسات والإجراءات والمتابعات والفئة المستهدفة والنتائج النصية |
+| ا��توجيه الطلابي (`student_guidance`) | مغطى جزئيًا | برامج التوجيه الطلابي — محجوب: ملفات الطلاب الإرشادية والجلسات والإجراءات والمتابعات والفئة المستهدفة والنتائج النصية |
 | الإشراف التربوي (`supervision_info`) | مستبعد | الإشراف التربوي تقييمات وظيفية سرية |
 | نظام التقييم الشامل (`_owner_evaluation`) | مستبعد | نتائج تقييم فردية للموظفين؛ لا تظهر إلا بمنح صريح داخل ركاز |
 | الشعب (`academic_sections`) | مغطى | الشعب |

@@ -129,7 +129,7 @@ export function MultiSectionAssign({ schoolId, canCreateCourses, canApprove = fa
                 <div className="flex flex-wrap gap-2">
                   {g.items.map((s) => {
                     const exists = !!courseOf(s["id"]);
-                    const by = teacher ? takenBy(s["id"]) : isCourse && exists ? "المقرر موجود" : undefined; const on = picked.has(s["id"]);
+                    const by = teacher ? takenBy(s["id"]) : isCourse && exists ? "الم��رر موجود" : undefined; const on = picked.has(s["id"]);
                     return (
                       <button key={s["id"]} type="button" disabled={!!by} onClick={() => toggle(s["id"])} aria-pressed={on} title={by ? (teacher ? `مكلف بها ${by}` : by) : undefined}
                         className={`rounded-full border px-3 py-1 text-sm transition ${on ? "border-primary bg-primary text-primary-foreground" : "bg-background hover:bg-muted"} disabled:cursor-not-allowed disabled:opacity-50`}>

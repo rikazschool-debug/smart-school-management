@@ -54,7 +54,7 @@ async def main():
         check("edited reply sent once (box cleared, shown in the thread)", await box.input_value() == "" and await tp.locator("li, article, div.rounded-2xl", has_text="سنعود إليكم قريبًا. — أ. معلم").count() >= 1)
         await tp.get_by_role("button", name="الردود المحفوظة").click(); await tp.wait_for_timeout(1000)
         check("saved replies button opens the same list", await tp.get_by_role("listbox", name="الردود المحفوظة").count() == 1)
-        await tp.get_by_role("button", name="الردود ال��حفوظة").click(); await tp.wait_for_timeout(500)
+        await tp.get_by_role("button", name="الردود المحفوظة").click(); await tp.wait_for_timeout(500)
         check("pressing the button again closes the list", await tp.get_by_role("listbox", name="الردود المحفوظة").count() == 0)
         # real recording with the fake microphone
         await tp.get_by_role("button", name="تسجيل رسالة صوتية").click(); await tp.wait_for_timeout(3500)

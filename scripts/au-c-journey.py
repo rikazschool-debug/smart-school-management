@@ -38,7 +38,7 @@ async def main():
         await p.get_by_text("مسؤول المركبة").first.scroll_into_view_if_needed(); await p.screenshot(path=f"{D}/4_bus_saved.png")
         # school responsibilities
         await p.goto("http://localhost:8080/app/schools", wait_until="domcontentloaded"); await p.wait_for_timeout(6000)
-        await p.get_by_role("button", name="المسؤوليات").first.click(); await p.wait_for_timeout(2500)
+        await p.get_by_role("button", name="الم��ؤوليات").first.click(); await p.wait_for_timeout(2500)
         await p.screenshot(path=f"{D}/5_resp.png")
         check("responsibilities dialog lists 5 kinds", await p.locator("[role=dialog] li").count() == 5)
         await p.keyboard.press("Escape")

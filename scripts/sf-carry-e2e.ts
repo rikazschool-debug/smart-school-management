@@ -79,7 +79,7 @@ check("receipt names the original year of the previous balance", rc.snapshot.all
 f = must(await owner.c.rpc("sf_get", { _student: P, _year: Y }), "get y2");
 check("previous balance drops to 1,500 in the new year after payment", prevDebit(f) === 1500, f.previous);
 const target = f.obligations.find((o: any) => o.term === 1).id;
-const tc = await teacher.c.rpc("sf_credit_use", { _student: P, _request_key: crypto.randomUUID(), _source: o1, _target: target, _amount: 100, _reason: "م��او��ة" });
+const tc = await teacher.c.rpc("sf_credit_use", { _student: P, _request_key: crypto.randomUUID(), _source: o1, _target: target, _amount: 100, _reason: "محاولة" });
 check("teacher cannot use a credit balance", !!tc.error);
 const big = await owner.c.rpc("sf_credit_use", { _student: P, _request_key: crypto.randomUUID(), _source: o1, _target: target, _amount: 1500, _reason: "أكثر من المتاح" });
 check("using more credit than available is refused", !!big.error);

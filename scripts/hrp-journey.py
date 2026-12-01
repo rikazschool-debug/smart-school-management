@@ -13,7 +13,7 @@ async def login(br, who, w=1280, h=1800):
     await p.press("#password", "Enter"); await p.wait_for_function("location.pathname.startsWith('/app')", timeout=25000); await p.wait_for_timeout(1500); return p
 async def open_run(p):
     await p.goto(B + "/app/hr/payroll"); await p.wait_for_timeout(3500)
-    await p.get_by_role("button").filter(has_text="مسير " + F["mlabel"]).first.click(); await p.wait_for_timeout(3000)
+    await p.get_by_role("button").filter(has_text="مسي�� " + F["mlabel"]).first.click(); await p.wait_for_timeout(3000)
 async def main():
     async with async_playwright() as pw:
         br = await pw.chromium.launch(headless=True)

@@ -55,7 +55,7 @@ async function setup() {
   const dep = await ins("departments", { name: "الرياضيات" });
   const subj = await ins("subjects", { name: "رياضيات", department_id: dep.id });
   const course = await ins("courses", { year_id: year.id, term_id: term.id, subject_id: subj.id, section_id: sec.id });
-  const names = ["سعد الطالب", "سارة الطا��بة", "عمر الطالب"];
+  const names = ["سعد الطالب", "سارة الطالبة", "عمر الطالب"];
   const st: any[] = [];
   for (const n of names) { const s = await ins("students", { full_name: n, gender: "male" }); await ins("enrollments", { student_id: s.id, section_id: sec.id, year_id: year.id }); st.push(s); }
   await admin.from("students").update({ user_id: stu.id }).eq("id", st[0].id);
