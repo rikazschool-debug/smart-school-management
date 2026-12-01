@@ -203,7 +203,7 @@ create or replace function public.hr_doc_list(_org uuid, _f jsonb default '{}') 
 declare q text := nullif(btrim(coalesce(_f->>'q','')),''); st text := nullif(_f->>'status',''); exp int := nullif(_f->>'expiring','')::int; today date := _hr_today();
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
-  if not section_enabled(_org,'hr') then raise exception 'قس�� الموارد البشرية موقوف لهذه المؤسسة'; end if;
+  if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
   return coalesce((select jsonb_agg(x order by x->>'employee', x->>'type') from (
     -- existing documents
     select _hr_d_row(d,false) x from hr_documents d join hr_employees e on e.id=d.employee_id

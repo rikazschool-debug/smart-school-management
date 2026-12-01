@@ -114,7 +114,7 @@ declare b cs_replies; a cs_replies; sc text := lower(regexp_replace(_cs_clean(_s
     insert into cs_replies(org_id,title,shortcut,body,roles,active,created_by,updated_by) values (_org,_cs_clean(_title,80),sc,_cs_clean(_body,2000),_roles,coalesce(_active,true),auth.uid(),auth.uid()) returning * into a;
     perform _cs_log(_org,'reply',a.id,'create',null,jsonb_build_object('title',a.title,'shortcut',a.shortcut,'roles',a.roles,'active',a.active));
   else
-    select * into b from cs_replies where id=_id and org_id=_org; if b.id is null then raise exception 'الرد غير موجود'; end if;
+    select * into b from cs_replies where id=_id and org_id=_org; if b.id is null then raise exception 'الرد غير موج��د'; end if;
     update cs_replies set title=_cs_clean(_title,80), shortcut=sc, body=_cs_clean(_body,2000), roles=_roles, active=coalesce(_active,true), updated_by=auth.uid(), updated_at=now() where id=_id returning * into a;
     perform _cs_log(_org,'reply',a.id,'update',jsonb_build_object('title',b.title,'shortcut',b.shortcut,'roles',b.roles,'active',b.active,'body',b.body),jsonb_build_object('title',a.title,'shortcut',a.shortcut,'roles',a.roles,'active',a.active,'body',a.body));
   end if;

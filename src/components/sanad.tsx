@@ -58,7 +58,7 @@ export function Sanad({ schoolId, role, roleLabel }: { schoolId: string | null; 
   return (
     <>
       {!open && (
-        <button type="button" onClick={() => setOpen(true)} aria-label={tl("المساعد ��ند")} className="fixed bottom-5 end-5 z-40 flex items-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground shadow-lg transition hover:opacity-90">
+        <button type="button" onClick={() => setOpen(true)} aria-label={tl("المساعد سند")} className="fixed bottom-5 end-5 z-40 flex items-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground shadow-lg transition hover:opacity-90">
           <Bot className="size-5" /> {tl("سند")}
         </button>
       )}

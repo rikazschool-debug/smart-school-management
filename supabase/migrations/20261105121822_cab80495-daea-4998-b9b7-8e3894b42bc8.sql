@@ -1,6 +1,6 @@
 create or replace function public.hr_asset_caps(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم ت��جيل الدخول'; end if;
   return jsonb_build_object('hr',section_enabled(_org,'hr'),
     'schools',coalesce((select jsonb_agg(jsonb_build_object('id',s.id,'name',s.name,'manage',_hr_as_ok(s.id,'manage'),'export',_hr_as_ok(s.id,'export')) order by s.name) from schools s where s.org_id=_org and s.is_active and _hr_as_ok(s.id,'view')),'[]'));
 end $$;
