@@ -185,7 +185,7 @@ begin
     bal := _hr_lv_balance(_emp,_type,y);
     if _parent is not null then ptaken := _hr_lv_taken(_parent); end if;
     pend := case when _final then 0 else _hr_lv_pending(_emp,_type,y,_self) end;
-    if d > bal + ptaken - pend then raise exception 'الرصيد غير كافٍ: المتاح % يوم (بعد الطلبات المعلقة) والم��لوب % يوم', bal + ptaken - pend, d; end if;
+    if d > bal + ptaken - pend then raise exception 'الرصيد غير كافٍ: المتاح % يوم (بعد الطلبات المعلقة) والمطلوب % يوم', bal + ptaken - pend, d; end if;
   end if;
   return jsonb_build_object('policy', p.id, 'days', d, 'uses_balance', p.uses_balance, 'count_mode', p.count_mode);
 end $$;

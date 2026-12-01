@@ -49,7 +49,7 @@ try {
   const [pr, vp0, te0, acc, hrU, m1, m2, outsider, ownerB] = U; vp = vp0; te = te0;
   org = (await owner.c.rpc("create_organization", { _org_name: "أتمتة C", _school_name: "فرع C" })).data; orgs.push(org);
   S = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(S);
-  const orgB = (await ownerB.c.rpc("create_organization", { _org_name: "أخ��ى C", _school_name: "فرع" })).data; orgs.push(orgB);
+  const orgB = (await ownerB.c.rpc("create_organization", { _org_name: "أخرى C", _school_name: "فرع" })).data; orgs.push(orgB);
   const SB = (await ownerB.c.from("schools").select("id").eq("org_id", orgB).single()).data!.id; tr.addSchool(SB);
   for (const [u, r] of [[pr, "principal"], [vp, "vice_principal"], [te, "teacher"], [acc, "teacher"], [hrU, "teacher"], [m1, "teacher"], [m2, "teacher"]] as any[]) await ins("memberships", { user_id: u.id, org_id: org, school_id: S, role: r });
   await ins("memberships", { user_id: outsider.id, org_id: orgB, school_id: SB, role: "teacher" });

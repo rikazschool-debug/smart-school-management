@@ -17,7 +17,7 @@ returns integer language plpgsql security definer set search_path to 'public' as
 declare s record; yid uuid; t jsonb; n int := 0; names text[];
 begin
   if not is_org_owner(_org) then raise exception 'محددات الدراسة من صلاحية مالك المجموعة فقط'; end if;
-  if coalesce(trim(_name), '') = '' then raise exception 'اكتب اسم العام الدراسي'; end if;
+  if coalesce(trim(_name), '') = '' then raise exception 'اكتب اس�� العام الدراسي'; end if;
   if _start is null or _end is null or _end <= _start then raise exception 'حدد تواريخ العام الصحيحة'; end if;
   if jsonb_typeof(coalesce(_terms, '[]'::jsonb)) <> 'array' then raise exception 'قائمة الفصول غير صالحة'; end if;
   select coalesce(array_agg(trim(x->>'name')), '{}') into names from jsonb_array_elements(coalesce(_terms, '[]'::jsonb)) x;

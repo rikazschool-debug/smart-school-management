@@ -53,7 +53,7 @@ revoke execute on function public.create_feedback_file(uuid,text,text,bigint), p
 create or replace function public.copy_homework_template(_id uuid, _course uuid, _title text, _available_from timestamptz, _due_at timestamptz) returns uuid language plpgsql security definer set search_path=public as $$
 declare h record; c record; nid uuid; begin
   select * into h from homework where id=_id;
-  if h is null or not hw_staff(_id) or not is_course_teacher(h.course_id) then raise exception 'نسخ القالب لمعلم المقرر المصدر فقط'; end if;
+  if h is null or not hw_staff(_id) or not is_course_teacher(h.course_id) then raise exception 'نسخ القالب لمعلم المقرر الم��در فقط'; end if;
   select * into c from courses where id=_course;
   if c is null or not is_course_teacher(c.id) then raise exception 'لا تملك تكليفًا ساريًا على المقرر الهدف'; end if;
   if _hw_year_archived(c.year_id) then raise exception 'العام الهدف مؤرشف'; end if;

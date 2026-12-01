@@ -53,7 +53,7 @@ declare n sv4_needs; sch uuid; tid uuid; src text:=coalesce(_p->>'source',''); s
  if not (self or private._sv4_work(sch,tid)) then raise exception 'لا تملك نطاقًا ساريًا لهذا المعلم'; end if;
  if self and not private._sv4_work(sch,tid) then src:='teacher_request'; elsif src not in ('visit','recommendation','evidence','results','specialty') then raise exception 'اقتراح الاحتياج يستند إلى زيارة أو توصية أو دليل أو تحليل نتائج أو احتياج تخصصي'; end if;
  if src<>'teacher_request' and length(trim(coalesce(_p->>'source_note','')))<3 then raise exception 'اذكر مرجع المصدر'; end if;
- if src='visit' and ref is not null and not exists(select 1 from sv_scheduled_visits where id=ref and school_id=sch and teacher_id=tid) then raise exception 'الزيارة المرجعية ليست لهذا المعلم'; end if;
+ if src='visit' and ref is not null and not exists(select 1 from sv_scheduled_visits where id=ref and school_id=sch and teacher_id=tid) then raise exception 'الزيارة المرجعية ليست لهذا ال��علم'; end if;
  if src='recommendation' and ref is not null and not exists(select 1 from sv_recommendations r join sv_scheduled_visits v on v.id=r.visit_id where r.id=ref and v.school_id=sch and v.teacher_id=tid) then raise exception 'التوصية المرجعية ليست لهذا المعلم'; end if;
  if length(trim(coalesce(_p->>'domain','')))<2 or length(trim(coalesce(_p->>'description','')))<5 or coalesce(_p->>'priority','') not in ('high','medium','low') or length(trim(coalesce(_p->>'priority_reason','')))<3 or length(trim(coalesce(_p->>'expected_outcome','')))<3 then raise exception 'أكمل المجال والوصف والأولوية وسببها والنتيجة المتوقعة'; end if;
  if _id is null then
@@ -313,7 +313,7 @@ declare o sv4_outcomes; g sv4_programs; mgr boolean; imp text:=coalesce(_p->>'im
  perform private._sv_ev(g.org_id,g.school_id,'sv4_program',g.id,'outcome_submit',jsonb_build_object('outcome',_id,'kind',o.kind)); end $$;
 create or replace function private.sv4_outcome_verify(_id uuid, _rev int, _note text) returns void language plpgsql security definer set search_path=public as $$
 declare o sv4_outcomes; g sv4_programs; begin select * into o from sv4_outcomes where id=_id for update; select * into g from sv4_programs where id=o.program_id;
- if o.id is null or not private._sv4_prog_manage(g.school_id) or o.user_id=auth.uid() then raise exception 'التحقق لإدارة ��لبرنامج ولغير صاحب المتابعة'; end if;
+ if o.id is null or not private._sv4_prog_manage(g.school_id) or o.user_id=auth.uid() then raise exception 'التحقق لإدارة البرنامج ولغير صاحب المتابعة'; end if;
  if o.rev is distinct from _rev or o.state<>'submitted' then raise exception 'يُتحقق من متابعة مقدمة وبنسخة سارية'; end if;
  update sv4_outcomes set state='verified',verified_by=auth.uid(),verified_at=now(),note=coalesce(nullif(trim(_note),''),note),rev=rev+1 where id=_id;
  perform private._sv_ev(g.org_id,g.school_id,'sv4_program',g.id,'outcome_verify',jsonb_build_object('outcome',_id)); end $$;

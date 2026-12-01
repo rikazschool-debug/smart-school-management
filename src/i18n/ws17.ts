@@ -1,5 +1,5 @@
 // ws/17 (HR batch A): قاموس شاشات الموارد البشرية — يُسجَّل بسطر واحد في dict.ts.
-// العربية هي الافتراضي وتبقى مطابقة للنصوص الأصلية؛ الإنجليزية تُفعَّل من مبدّل اللغة.
+// العربية هي الافترا��ي وتبقى مطابقة للنصوص الأصلية؛ الإنجليزية تُفعَّل من مبدّل اللغة.
 import { registerDict, type Dict, type Params } from "./core";
 
 const ar: Dict = {
@@ -285,7 +285,7 @@ const ar: Dict = {
   "hr.atb.siteSaved": "حُفظ موقع المدرسة",
   "hr.atb.siteUnset": "لم يُضبط — بصمة الجوال مرفوضة",
   "hr.atb.sitesTitle": "مواقع المدارس المعتمدة",
-  "hr.atb.sourcesDesc": "الجوال معطّل افتراضيًا. أجهزة ZKTeco (وضع ADMS) تتصل عبر ��رن��مج الربط، ويُنقل الحضور والانصراف فقط بلا قوالب بصمة أو وجه.",
+  "hr.atb.sourcesDesc": "الجوال معطّل افتراضيًا. أجهزة ZKTeco (وضع ADMS) تتصل عبر برنامج الربط، ويُنقل الحضور والانصراف فقط بلا قوالب بصمة أو وجه.",
   "hr.atb.sourcesTitle": "مصادر التسجيل",
   "hr.atb.startLbl": "البداية",
   "hr.atb.statLine": "حاضر {present} · متأخر {late} · غائب {absent} · ناقص {incomplete} · إجازة {leave} · معذور {excused} · تأخير {lateMin}د · عمل {worked}",
@@ -741,7 +741,7 @@ const ar: Dict = {
   "hr.home.noAcc": "بلا حساب دخول",
   "hr.home.noAccNoId": "بلا حساب (لا توجد هوية)",
   "hr.home.noIdWarn": "نوع الهوية «لا يوجد»: لا يمكن إنشاء حساب دخول الآن، ويُحفظ ملف الموظف بلا حساب.",
-  "hr.home.noOk": "الرقم الوظيفي غير مكرر.",
+  "hr.home.noOk": "الر��م الوظيفي غير مكرر.",
   "hr.home.noPerm": "غير مصرح",
   "hr.home.noUsed": "الرقم الوظيفي مستخدم لموظف آخر — ",
   "hr.home.notTeacher": "ليس معلمًا / لا ربط",
@@ -996,7 +996,7 @@ const ar: Dict = {
   "hr.lt.pickBoth": "اختر الموظف ونوع الخطاب",
   "hr.lt.pickEmpPreview": "اختر موظفًا لمعاينة النص بالقيم المصرح لك بها.",
   "hr.lt.pickOpt": "— اختر —",
-  "hr.lt.preparingPdf": "��ار�� تجهيز الملف…",
+  "hr.lt.preparingPdf": "جارٍ تجهيز الملف…",
   "hr.lt.previewWithEmp": "معاينة ببيانات موظف",
   "hr.lt.purpose": "الغرض: ",
   "hr.lt.purposeLbl": "الغرض",
@@ -1178,7 +1178,7 @@ const ar: Dict = {
   "hr.lv.st.returned": "أُعيد للتعديل",
   "hr.lv.st.superseded": "عُدّلت بطلب لاحق",
   "hr.lv.subDays": "أيام غياب مسجلة للبدلاء: ",
-  "hr.lv.submitted": "قُدّم",
+  "hr.lv.submitted": "ق��دّم",
   "hr.lv.suspended": "موقوف",
   "hr.lv.tab.balances": "الأرصدة",
   "hr.lv.tab.permissions": "الاستئذان",

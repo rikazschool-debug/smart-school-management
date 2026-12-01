@@ -33,7 +33,7 @@ BEGIN
  IF k IN ('student_plan','teacher_plan') THEN
   IF st NOT IN ('draft','ready','active','review','closed') THEN RAISE EXCEPTION 'حالة غير صالحة'; END IF;
  ELSIF k='referral' THEN
-  IF st NOT IN ('draft','sent','triage','accepted','needs_info','closed') THEN RAISE EXCEPTION 'حالة غير صالحة'; END IF;
+  IF st NOT IN ('draft','sent','triage','accepted','needs_info','closed') THEN RAISE EXCEPTION 'حالة غير ��الحة'; END IF;
  ELSIF st NOT IN ('open','following','completed','closed') THEN RAISE EXCEPTION 'حالة غير صالحة'; END IF;
  IF coalesce((_p->>'shared')::boolean,false) AND k<>'student_plan' THEN RAISE EXCEPTION 'المشاركة لخطط الطلاب فقط'; END IF;
  IF jsonb_typeof(coalesce(_p->'goals','[]'::jsonb))<>'array' THEN RAISE EXCEPTION 'الأهداف يجب أن تكون قائمة'; END IF;
@@ -54,7 +54,7 @@ CREATE OR REPLACE FUNCTION private._edu_ref_keys() RETURNS text[] LANGUAGE sql I
 CREATE OR REPLACE FUNCTION private._edu_ref_check(_id uuid, _p jsonb) RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path TO 'public' AS $$
 DECLARE r edu_records; st text:=coalesce(nullif(_p->>'status',''),'draft'); pl jsonb:=coalesce(_p->'plan','{}'); k text;
 BEGIN
- IF st NOT IN ('draft','sent') THEN RAISE EXCEPTION 'تُحفظ الإحالة مسودة أو تُرس�� فقط؛ الفرز للموجّه'; END IF;
+ IF st NOT IN ('draft','sent') THEN RAISE EXCEPTION 'تُحفظ الإحالة مسودة أو تُرسل فقط؛ الفرز للموجّه'; END IF;
  FOREACH k IN ARRAY private._edu_ref_keys() LOOP pl := pl-k; END LOOP;
  IF _id IS NOT NULL THEN
   SELECT * INTO r FROM edu_records WHERE id=_id;
