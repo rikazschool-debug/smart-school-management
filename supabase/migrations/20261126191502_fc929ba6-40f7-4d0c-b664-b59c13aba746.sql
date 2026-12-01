@@ -21,7 +21,7 @@ insert into public.au_actions(code,label,enabled,side_effects,service,required,o
  ('create_document','إنشاء مستند من قالب',true,'au_reports (مستند) + ملف PDF محفوظ','قالب نصي ضمن إصدار القاعدة المعتمد؛ الخطابات الرسمية عبر طلب خطاب الموارد البشرية فقط','{title,body,share}','{key,on_fail}','medium',false,null,'md5(job+step)','ready','لا يُصدر خطابًا رسميًا؛ الخطاب الرسمي يمر بالاعتماد البشري')
 on conflict (code) do update set enabled=true, readiness='ready', note=excluded.note, service=excluded.service;
 update public.au_actions set enabled=true, readiness='ready', service='au_msgs → WATI v3 messageTemplates/send (الخدمة القائمة)', dedupe='claim: قاعدة+سجل+مستلم (مستقل عن القناة والقالب)',
-  note='قناة ضمن خطوة الإشعار؛ محاكاة فقط حتى الموافقة الصريحة ع��ى الإرسال الحقيقي', required='{template}' where code='whatsapp';
+  note='قناة ضمن خطوة الإشعار؛ محاكاة فقط حتى الموافقة الصريحة على الإرسال الحقيقي', required='{template}' where code='whatsapp';
 update public.au_actions set note='غير جاهز: لا توجد خدمة بريد مفعّلة' where code='email';
 
 create table if not exists public.au_wa_templates (

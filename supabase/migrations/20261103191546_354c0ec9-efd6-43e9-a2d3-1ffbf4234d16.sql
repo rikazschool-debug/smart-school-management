@@ -13,7 +13,7 @@ $x$, '');
   d := replace(d, 'mid uuid; label text;', 'mid uuid; label text; xe record;');
   d := replace(d, $x$if exists(select 1 from pc_expenses where custody_id=c.id and status in ('draft','returned','submitted','in_review')) then raise exception 'بتّ في كل فواتير كشف التسوية (اعتماد أو رفض) قبل اعتماد التسوية'; end if;$x$,
     $x$for xe in select id, rev from pc_expenses where custody_id=c.id and status in ('submitted','in_review') order by created_at loop
-          perform pc_expense_action(xe.id, 'approve', xe.rev, coalesce(nullif(btrim(coalesce(_reason,'')),''), '��عتُمدت ضمن كشف التسوية'));
+          perform pc_expense_action(xe.id, 'approve', xe.rev, coalesce(nullif(btrim(coalesce(_reason,'')),''), 'اعتُمدت ضمن كشف التسوية'));
         end loop;
         if exists(select 1 from pc_expenses where custody_id=c.id and status in ('draft','returned','submitted','in_review')) then raise exception 'على العهدة فواتير مسودة أو معادة؛ لا تُعتمد التسوية قبل إرسالها'; end if;$x$);
   d := replace(d, $x$if r.status not in ('draft','submitted','approved') then raise exception 'لا يُلغى هذا الطلب'; end if;$x$,

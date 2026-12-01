@@ -22,7 +22,7 @@ begin
     if extract(day from _day) > r.due and r.done < r.required then
       select count(*) into c from (
         select _notify(w.user_id, r.school_id, 'evaluation', 'تقييمات شهرية متأخرة',
-                 'لم يُعتمد '||(r.required-r.done)||' م�� '||r.required||' تقييمًا لشهر '||to_char(_mo,'YYYY-MM')||' بعد موعد الاستحقاق (يوم '||r.due||').', '/app/evaluation?tab=monthly',
+                 'لم يُعتمد '||(r.required-r.done)||' من '||r.required||' تقييمًا لشهر '||to_char(_mo,'YYYY-MM')||' بعد موعد الاستحقاق (يوم '||r.due||').', '/app/evaluation?tab=monthly',
                  'ev-over-'||r.school_id||'-'||to_char(_mo,'YYYY-MM'))
         from (select distinct m.user_id from memberships m where m.school_id=r.school_id and m.is_active and m.role not in ('student','guardian')
                 and _perm_allows_user(r.school_id, m.user_id, 'ev_monthly', 'execute')) w) x;

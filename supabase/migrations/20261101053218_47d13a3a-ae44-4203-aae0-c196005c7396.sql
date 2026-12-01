@@ -351,7 +351,7 @@ create or replace function public.save_circular(_id uuid, _school uuid, _title t
  returns uuid language plpgsql security definer set search_path=public as $$
 declare cid uuid := _id; c record; org uuid := school_org(_school); sc text := coalesce(_scope,'school'); tg uuid[]; begin
   -- _publisher is ignored: the publishing body is derived from the scope (no impersonation of another body)
-  if sc not in ('school','branches','org') then raise exception 'نطا�� غير صالح'; end if;
+  if sc not in ('school','branches','org') then raise exception 'نطاق غير صالح'; end if;
   if org is null or not _can_circ_scope(org, sc, _school) then raise exception 'لا تملك صلاحية النشر بهذا النطاق'; end if;
   if sc='branches' and exists(select 1 from unnest(coalesce(_schools,'{}')) s where school_org(s) is distinct from org) then raise exception 'فرع خارج المؤسسة'; end if;
   tg := _circ_targets(org, sc, _school, _schools);

@@ -53,7 +53,7 @@
 | finance | رسوم الطلاب والنقل (`student_finance`) | school | مرتبط | `fin.payment.cancelled` `fin.discount.applied` `fin.due.soon` `fin.payment.recorded` `fin.due.overdue` `fin.collection.low` `fin.transport.subscribed` |  |
 | hr | العهد العينية (`hr_assets`) | school | مرتبط | `hr.asset.unreturned` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | hr | الحضور والانصراف (`hr_attendance`) | school | مرتبط | `hr.attendance.absent` |  |
-| hr | العقود والتعويض (`hr_contracts`) | school | مستثنى | `hr.contract.expiring` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
+| hr | العقود وا��تعويض (`hr_contracts`) | school | مستثنى | `hr.contract.expiring` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
 | hr | مستندات الموظفين (`hr_documents`) | school | مستثنى | `hr.document.expiring` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
 | hr | ملفات الموظفين (`hr_employees`) | school | مستثنى | — | بيانات ملفات حساسة؛ الأحداث في العقود والمستندات |
 | hr | السكن (`hr_housing`) | school | مستثنى | — | بيانات سكن حساسة بلا أحداث زمنية |
@@ -179,7 +179,7 @@
 | موعد نشاط توعوي صحي (`health.awareness.upcoming`) | health | `health_calendar` | scan | حسب جدولة القاعدة | normal | calendar+school | — | مرتبط ومختبَر — تشغيلي فقط؛ لا بيانات صحية للطلاب |
 | انتقال الطالب (`people.student.transferred`) | people_family | `enrollments (student_place)` | trigger | فوري | sensitive | enrollment_id | — | مرتبط ومختبَر |
 | انخفاض مستوى التحصيل (`edu.achievement.low`) | bt_homework | `homework_grades (المرئية فقط)` | scan | أسبوعي | sensitive | student+week | — | مرتبط ومختبَر |
-| تكرار الغياب أو التأخر (`att.student.repeated`) | attendance | `attendance_days` | scan | حسب جدولة القاعدة | sensitive | student+ISO week | — | مرتبط ومختبَر — للإدارة والمرشد فقط؛ لا إشعار لل��سرة |
+| تكرار الغياب أو التأخر (`att.student.repeated`) | attendance | `attendance_days` | scan | حسب جدولة القاعدة | sensitive | student+ISO week | — | مرتبط ومختبَر — للإدارة والمرشد فقط؛ لا إشعار للأسرة |
 | غياب أو تأخر موظف (`hr.attendance.absent`) | hr_attendance | `hr_att_days` | scan | حسب جدولة القاعدة (اليوم السابق) | restricted | employee+date | — | مرتبط ومختبَر |
 | طلب إجازة متأخر الاعتماد (`hr.leave.pending_long`) | hr_leave | `hr_leave_requests` | scan | حسب جدولة القاعدة | restricted | request+requested_at | — | مرتبط ومختبَر — لا يكرر إشعار تقديم الطلب القائم |
 | ترشيح موهوب بانتظار القرار (`gifted.nomination`) | gifted_care | `gt_nominations (الحالة فقط)` | scan | يومي | restricted | nomination+status+week | — | مرتبط ومختبَر — متابعة الحالة فقط: رقم الترشيح وحالته ومدة الانتظار — بلا اسم أو مجالات أو مؤشرات؛ لا يصل للأسرة |
@@ -202,7 +202,7 @@
 | تصعيد للمسؤول الأعلى (`escalate`) | _notify لمدير المدرسة أو مدير النظام | medium | لا | ready | بادئة «تصعيد» |
 | إنشاء مهمة متابعة (`create_followup_task`) | adm_tasks (المصدر الوحيد للتكليفات) + _adm_log + إشعار المكلّف | medium | لا | ready | مُسنِد التكليف = منشئ القاعدة؛ client_id يمنع التكرار |
 | الانتظار لمدة محددة (`wait`) | au_jobs.next_at (طابور دائم) | low | لا | ready | 5 دقائق حتى 30 يومًا |
-| إعادة التحقق من شرط (`recheck`) | _au_eval على بيانات محدّثة | low | لا | ready | خطوة «إذا» مع فرعين |
+| إعادة التحقق من شرط (`recheck`) | _au_eval على بيانا�� محدّثة | low | لا | ready | خطوة «إذا» مع فرعين |
 | إنهاء مسار التنفيذ (`stop`) | المحرك | low | لا | ready | ينهي المسار |
 | تنفيذ متوازٍ (`parallel`) | المحرك | low | لا | ready | 2–3 فروع |
 | تنفيذ متسلسل (`sequence`) | المحرك | low | لا | ready | ترتيب الخطوات |

@@ -250,7 +250,7 @@ language plpgsql stable security definer set search_path=public as $$
 declare b mt_buses;
 begin
   select * into b from mt_buses where id=_bus;
-  if b.id is null or not (_mt_ok(auth.uid(),b.school_id,'bus','fleet') or _mt_ok(auth.uid(),b.school_id,'bus','follow') or _mt_ok(auth.uid(),b.school_id,'bus','view')) then raise exception 'غي�� مصرح' using errcode='42501'; end if;
+  if b.id is null or not (_mt_ok(auth.uid(),b.school_id,'bus','fleet') or _mt_ok(auth.uid(),b.school_id,'bus','follow') or _mt_ok(auth.uid(),b.school_id,'bus','view')) then raise exception 'غير مصرح' using errcode='42501'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('at',e.at,'actor',_adm_name(e.actor),'action',e.action,'before',e.before,'after',e.after,'note',e.note) order by e.at desc) from mt_bus_events e where e.bus_id=_bus),'[]');
 end $$;
 

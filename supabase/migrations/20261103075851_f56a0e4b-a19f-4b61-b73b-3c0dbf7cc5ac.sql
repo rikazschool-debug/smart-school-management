@@ -114,7 +114,7 @@ declare names text[] := array['الأحد','الاثنين','الثلاثاء','
   foreach k in array array['urgent','high','normal','low'] loop
     if coalesce((_sla->k->>'response')::numeric, -1) <= 0 or coalesce((_sla->k->>'resolve')::numeric, -1) <= 0
       or (_sla->k->>'response')::numeric > (_sla->k->>'resolve')::numeric or (_sla->k->>'resolve')::numeric > 1000 then
-      raise exception 'أوقات الاستجابة والحل يجب أن تكون موجبة، ووقت الرد لا يتجاوز وقت الحل'; end if;
+      raise exception 'أوقات الاستجابة والحل يجب أن تكون موجبة، ووقت الرد ل�� يتجاوز وقت الحل'; end if;
   end loop;
   if _escalate is not null and (_org is null or not exists(select 1 from memberships m where m.user_id=_escalate and m.org_id=_org and m.is_active and m.role not in ('student','guardian'))) then
     raise exception 'مسؤول التصعيد يجب أن يكون موظفًا نشطًا في المؤسسة'; end if;

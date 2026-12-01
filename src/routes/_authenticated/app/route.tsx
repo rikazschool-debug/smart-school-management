@@ -121,7 +121,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   family_visits: { to: "/app/family-visits", label: "الزيارات", icon: CalendarDays },
   health: { to: "/app/health", label: "الصحة المدرسية", icon: HeartPulse },
   events: { to: "/app/events", label: "الأنشطة والفعاليات", icon: PartyPopper },
-  evaluation: { to: "/app/evaluation", label: "نظ��م التقييم الشامل", icon: Award },
+  evaluation: { to: "/app/evaluation", label: "نظام التقييم الشامل", icon: Award },
   hub_notices: { to: "/app/hub", tab: "notices", label: "الإشعارات", icon: Megaphone },
   hub_meetings: { to: "/app/hub", tab: "meetings", label: "الاجتماعات", icon: CalendarDays },
   hub_circulars: { to: "/app/hub", tab: "circulars", label: "التعاميم", icon: Megaphone },

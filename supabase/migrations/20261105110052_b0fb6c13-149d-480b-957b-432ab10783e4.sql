@@ -243,7 +243,7 @@ begin
   update hr_pay_items set name=btrim(_name), kind=_kind, is_active=coalesce(_active,true), updated_by=auth.uid() where id=_id;
   perform _hr_log(_org,'pay_item',_id,'edit',jsonb_build_object('name',r.name,'kind',r.kind,'active',r.is_active),jsonb_build_object('name',btrim(_name),'kind',_kind,'active',_active),null);
   return _id;
-exception when unique_violation then raise exception 'يوجد بند ب��لاسم نفسه';
+exception when unique_violation then raise exception 'يوجد بند بالاسم نفسه';
 end $$;
 
 create or replace function public.hr_pay_settings_save(_org uuid, _p jsonb) returns void language plpgsql security definer set search_path=public as $$

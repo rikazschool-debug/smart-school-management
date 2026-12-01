@@ -194,7 +194,7 @@ const ar: Dict = {
   "ws23.classes.23": "مدير المدرسة",
   "ws23.classes.24": "معلم مكلف",
   "ws23.classes.25": "طالب مسكن",
-  "ws23.classes.26": "و��ي أمر",
+  "ws23.classes.26": "ولي أمر",
   "ws23.classes.27": "إضافة يدوية",
   "ws23.classes.28": "أعضاء المجموعة",
   "ws23.classes.29": "إضافة موظف",

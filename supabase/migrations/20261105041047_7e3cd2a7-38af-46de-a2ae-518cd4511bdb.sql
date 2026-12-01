@@ -291,7 +291,7 @@ create or replace function public.hr_doc_upload_done(_version uuid) returns void
 declare v hr_document_versions; d hr_documents; f files; u uuid;
 begin
   select * into v from hr_document_versions where id=_version for update;
-  if not found or v.uploaded_by <> auth.uid() then raise exception 'غ��ر موجود أو غير مصرح'; end if;
+  if not found or v.uploaded_by <> auth.uid() then raise exception 'غير موجود أو غير مصرح'; end if;
   if v.status <> 'pending_file' then return; end if;
   select * into f from files where id=v.file_id;
   if not exists(select 1 from storage.objects o where o.bucket_id='rikaz-files' and o.name=f.storage_path) then raise exception 'لم يكتمل رفع الملف؛ أعد المحاولة'; end if;

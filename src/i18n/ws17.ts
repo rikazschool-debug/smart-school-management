@@ -722,7 +722,7 @@ const ar: Dict = {
   "hr.home.lastChange": "آخر تغيير",
   "hr.home.linkAcc": "ربط بحساب: {name}",
   "hr.home.linkBtn": "ربط بالحساب",
-  "hr.home.linkNeedCap": "ربط الحسابات ي��تاج صلاحية إنشاء ملفات الموظفين.",
+  "hr.home.linkNeedCap": "ربط الحسابات يحتاج صلاحية إنشاء ملفات الموظفين.",
   "hr.home.linkToast": "رُبط الملف بالحساب. الوصول ما زال غير مفعّل.",
   "hr.home.linkedAt": "رُبط {when}. ",
   "hr.home.loginLater": " لن تُرسل رسالة الآن؛ الدخول لاحقًا برقم الهوية ورمز إلى الجوال.",

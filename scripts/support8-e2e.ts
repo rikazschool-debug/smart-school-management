@@ -30,7 +30,7 @@ const tk = (await admin.from("support_tickets").select("school_id, assignee").eq
 check("7 ticket stays in its branch; assignee is the other-branch person", tk.school_id === S1 && tk.assignee === id.t2, tk);
 const ev = (await admin.from("support_events").select("action, details").eq("ticket_id", T).eq("action", "assign").order("created_at", { ascending: false }).limit(1)).data?.[0];
 check("8 history records the cross-branch assignment", ev?.details?.cross_branch === true && !!ev.details.to_school, ev);
-const g = await owner.rpc("perm_override_set", { _org: f.org, _user: id.p1, _section: "support", _action: "transfer", _effect: "grant", _scope: "org", _reason: "اختبار الإسناد بين الفروع" });
+const g = await owner.rpc("perm_override_set", { _org: f.org, _user: id.p1, _section: "support", _action: "transfer", _effect: "grant", _scope: "org", _reason: "اختبار الإسناد بين ��لف��وع" });
 check("9 owner grants the principal the referral right", !g.error, g.error);
 check("10 granted principal may now assign to another branch", !(await act(p1, T, id.a2, await rev(T))).error);
 console.log(`\n${pass} passed, ${fail} failed`);
