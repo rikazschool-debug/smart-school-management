@@ -55,7 +55,7 @@ declare h record; c record; nid uuid; begin
   select * into h from homework where id=_id;
   if h is null or not hw_staff(_id) or not is_course_teacher(h.course_id) then raise exception 'نسخ القالب لمعلم المقرر المصدر فقط'; end if;
   select * into c from courses where id=_course;
-  if c is null or not is_course_teacher(c.id) then raise exception 'لا تملك تكليفًا ساريًا على المقرر الهدف'; end if;
+  if c is null or not is_course_teacher(c.id) then raise exception 'ل�� تملك تكليفًا ساريًا على المقرر الهدف'; end if;
   if _hw_year_archived(c.year_id) then raise exception 'العام الهدف مؤرشف'; end if;
   if _due_at is null or _available_from is null then raise exception 'حدد موعد الإتاحة والتسليم الجديدين'; end if;
   if _due_at <= _available_from then raise exception 'موعد التسليم يجب أن يكون بعد الإتاحة'; end if;
@@ -163,7 +163,7 @@ declare co record; r jsonb; begin
     select coalesce(jsonb_agg(x), '[]') into r from (select jsonb_build_object('الواجب', h.title, 'الحالة', h.status, 'الإتاحة', to_char(h.available_from at time zone 'Asia/Riyadh', 'YYYY-MM-DD HH24:MI'),
       'الموعد', to_char(h.due_at at time zone 'Asia/Riyadh', 'YYYY-MM-DD HH24:MI'), 'المستهدفون', (select count(*) from homework_targets t where t.homework_id=h.id and t.removed_at is null),
       'سلّموا', (select count(*) from homework_submissions s join homework_targets t on t.homework_id=s.homework_id and t.student_id=s.student_id and t.removed_at is null where s.homework_id=h.id and s.attempt_count>0),
-      'نت��ئج منشورة', (select count(*) from homework_grades g where g.homework_id=h.id and g.published_at is not null)) x
+      'نتائج منشورة', (select count(*) from homework_grades g where g.homework_id=h.id and g.published_at is not null)) x
       from homework h where h.course_id=_course and hw_staff(h.id) order by h.due_at) q;
   elsif _kind='submissions' then
     select coalesce(jsonb_agg(x), '[]') into r from (select jsonb_build_object('الواجب', h.title, 'الطالب', st.full_name, 'المحاولة', a.attempt_no, 'النوع', case a.kind when 'paper' then 'ورقي' else 'إلكتروني' end,

@@ -143,7 +143,7 @@ begin
         coalesce(r.posting_status,'pending_link'),coalesce(r.payment_status,'pending_link')) order by r.month desc),'[]'),
       jsonb_build_object('gross',coalesce(sum((r.totals->>'gross')::numeric),0),'deductions',coalesce(sum((r.totals->>'deductions')::numeric),0),'net',coalesce(sum((r.totals->>'net')::numeric),0))
       into rows, tot from hr_pay_runs r where r.org_id=_org and (_key='R20' or r.status='approved') and (fr is null or r.month >= date_trunc('month',fr)::date) and (t is null or r.month <= t);
-    note := 'الاعتماد منفصل ��ن القيد والصرف؛ «pending_link» = بانتظار إعداد الربط المالي.';
+    note := 'الاعتماد منفصل عن القيد والصرف؛ «pending_link» = بانتظار إعداد الربط المالي.';
   when 'R21' then
     cols := '["الموظف","البند","النوع","المصدر","المبلغ"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.full_name,i->>'label',i->>'kind',i->>'source',(i->>'amount')::numeric) order by e.full_name),'[]'),
@@ -214,7 +214,7 @@ begin
   if m ? 'unavailable' then raise exception '%', m->>'unavailable'; end if;
   if m ? 'ext' and not _hr_ext_on(_org, m->>'ext') then raise exception 'الامتداد غير مفعّل'; end if;
   if not _hr_rep_sec(_org, m->>'sec', 'view') then raise exception 'غير مصرح'; end if;
-  if _mode = 'export' and not _hr_rep_sec(_org, m->>'sec', 'export') then raise exception 'التصدير يحتاج صلاحية تصدير مستقلة'; end if;
+  if _mode = 'export' and not _hr_rep_sec(_org, m->>'sec', 'export') then raise exception 'التصدير يحتاج صلاحية تصدير ��ستقلة'; end if;
   if _mode = 'print' and not _hr_rep_sec(_org, 'hr_reports', 'print') then raise exception 'الطباعة تحتاج صلاحية طباعة مستقلة'; end if;
   if _mode not in ('view','export','print') then raise exception 'وضع غير معروف'; end if;
   r := _hr_rep_rows(_org, _key, coalesce(_f,'{}'));

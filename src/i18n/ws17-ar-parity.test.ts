@@ -23,7 +23,7 @@ describe("ws17 Arabic output parity", () => {
   });
   it("mins and daysTxt match the original Arabic strings", () => {
     setLangMemory("ar");
-    expect(mins(95)).toBe(`${Math.floor(95 / 60)}س ${95 % 60}د`);
+    expect(mins(95)).toBe(`${Math.floor(95 / 60)}س ${95 % 60}��`);
     expect(mins(0)).toBe("0");
     expect(daysTxt(3)).toBe(`${Number(3)} يوم`);
   });

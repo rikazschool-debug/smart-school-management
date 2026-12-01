@@ -45,7 +45,7 @@ try {
   const D1 = await ins("departments", { name: "العلوم" }), D2 = await ins("departments", { name: "اللغات" });
   const T = [await ins("teachers", { full_name: "معلم 1", user_id: tu[0]!.id, department_id: D1.id, status: "active" }),
     await ins("teachers", { full_name: "معلم 2", user_id: tu[1]!.id, department_id: D2.id, status: "active" }),
-    await ins("teachers", { full_name: "��علم 3", user_id: tu[2]!.id, department_id: D2.id, status: "active" })];
+    await ins("teachers", { full_name: "معلم 3", user_id: tu[2]!.id, department_id: D2.id, status: "active" })];
   // academic setup is owner-only and follows the central catalog (stage/grade names, a term for every section)
   const insO = async (tb: string, v: any) => { const r = await owner.c.from(tb).insert({ school_id: S, ...v }).select().single(); if (r.error) throw new Error(tb + ": " + r.error.message); return r.data as any; };
   const year = await insO("academic_years", { name: "1448", start_date: today, end_date: "2027-07-01", is_current: true });

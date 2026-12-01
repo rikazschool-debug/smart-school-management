@@ -10,7 +10,7 @@ Status ladder (§12.4): مخطط → عقوده جاهزة → قيد التنف
 | P3 | Contracts, documents | مخطط | P2 | — |
 | P4 | Requests engine, leave → manager → HR → vice cover | منفذ ومختبر (غير منشور) | P2, D5 (owner enters types/policies) | hr-leave-e2e 54/54; hrv-leave-journey 18/18 |
 | P5 | Attendance, shifts, devices | منفذ ومختبر (غير منشور)؛ جهاز فعلي غير متصل — اختُبر الاستقبال فقط | P2, P4 | hr-att-e2e 49/49; hra-journey 12/12 |
-| P6 | Financial movements, advances | منفذ ومختبر (��ير منشور) | سياسات المالك | hr-pay-e2e 74/74 |
+| P6 | Financial movements, advances | منفذ ومختبر (غير منشور) | سياسات المالك | hr-pay-e2e 74/74 |
 | P7 | Payroll: HR prepares, finance reviews, management approves; posting ≠ payment | منفذ ومختبر (غير منشور)؛ القيد والصرف بانتظار الربط المالي | الربط المالي | hr-pay-e2e 74/74; hrp-journey 22/22 |
 | P8 | Extensions (recruiting, insurance, housing…) | P8.1 التوظيف منفذ ومختبر (غير منشور)؛ الأداء والتأمين والسكن مخططة (مفاتيحها موقوفة) | — | hr-recruit-e2e 35/35; hrr-journey 12/12 |
 | P9 | Reports, cross-role review | مخطط | all | — |

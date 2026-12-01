@@ -299,7 +299,7 @@ begin
   insert into attendance_days(school_id, student_id, date, status, late_minutes, first_in_at, source, policy_id, note, recorded_by)
   values (s.school_id, _student, d, case when _status='excused' then 'excused' else r.status end, case when _status='excused' then 0 else r.late_minutes end,
     case when _status='excused' then null else now() end, 'manual', p.id, _reason, auth.uid()) returning * into day;
-  if _status='arrived' then insert into gate_movements(school_id, student_id, date, kind, by_user, note) values (s.school_id, _student, d, 'in', auth.uid(), 'يدوي: ' || _reason); end if;
+  if _status='arrived' then insert into gate_movements(school_id, student_id, date, kind, by_user, note) values (s.school_id, _student, d, 'in', auth.uid(), '��دوي: ' || _reason); end if;
   perform public._att_event(s.school_id, 'day', day.id, 'manual', null, to_jsonb(day), _reason);
   return day.id;
 end $$;
@@ -484,7 +484,7 @@ begin
     p := public._att_default_policy(r.school_id);
     lim := case p.guardian_cancel_until when 'approved' then '{submitted,under_review,approved}' when 'arrived' then '{submitted,under_review,approved,arrived}' else '{submitted,under_review,approved,arrived,preparing}' end;
     if not (r.status = any(lim)) then raise exception 'بدأ التنفيذ؛ تواصل مع المدرسة للإلغاء'; end if;
-  elsif coalesce(trim(_reason),'')='' then raise exception 'سبب الإلغاء مطلوب';
+  elsif coalesce(trim(_reason),'')='' then raise exception 'سبب الإ��غا�� مطلوب';
   end if;
   update pickup_requests set status='cancelled', cancelled_at=now(), cancelled_by=auth.uid(), cancel_reason=_reason, updated_at=now() where id=_id;
   update call_queue set status='cancelled' where pickup_id=_id and status in ('queued','playing','failed');

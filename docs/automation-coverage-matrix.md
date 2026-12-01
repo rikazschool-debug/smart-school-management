@@ -63,7 +63,7 @@
 | الشؤون التعليمية | الأقسام العلمية | `departments` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | الشؤون التعليمية | المواد الدراسية | `subjects` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | الشؤون التعليمية | المقررات | `courses` | منفّذ ومختَبَر | ds.api.courses | _api_rows_all:courses |
-| الشؤون التعليمية | إسناد المعلمين | `teacher_assignments` | منفّذ ومختَبَر | ds.api.teacher_assignments | _api_rows_all:teacher_assignments |
+| الشؤون التعليمية | إسناد الم��لمين | `teacher_assignments` | منفّذ ومختَبَر | ds.api.teacher_assignments | _api_rows_all:teacher_assignments |
 | الشؤون التعليمية | الجداول الدراسية المعتمدة | `timetables` | منفّذ ومختَبَر | ds.api.timetables | _api_rows_all:timetables |
 | الشؤون التعليمية | حصص الجداول المعتمدة | `timetable_slots` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | الشؤون التعليمية | قاعات الجدول المدرسي | `schedule_rooms` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |

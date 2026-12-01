@@ -41,7 +41,7 @@ try {
   const get = async (c: any, id: string) => (await c.rpc("mt_get", { _id: id })).data;
   const act = async (c: any, id: string, action: string, data: object = {}) => { const g = await get(c, id); return c.rpc("mt_action", { _id: id, _rev: g?.rev ?? null, _action: action, _data: data }); };
 
-  // 1 validation: «أخ��ى» needs description; teacher cannot request; other-branch refused
+  // 1 validation: «أخرى» needs description; teacher cannot request; other-branch refused
   const bad1 = await prin.c.rpc("mt_create", { _school: A, _kind: "school", _data: { title: "عطل", description: "وصف العطل", category_id: other.id, place: "فصل 1" }, _key: null });
   const bad2 = await outsider.c.rpc("mt_create", { _school: A, _kind: "school", _data: { title: "عطل", description: "وصف العطل", category_id: elec.id, place: "فصل 1" }, _key: null });
   const bad3 = await prin.c.rpc("mt_create", { _school: B, _kind: "school", _data: { title: "عطل", description: "وصف العطل", category_id: elec.id, place: "فصل 1" }, _key: null });

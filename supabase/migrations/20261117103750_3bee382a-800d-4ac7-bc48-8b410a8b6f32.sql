@@ -135,7 +135,7 @@ begin
       {"key":"followup_plan","label":"كيف سيُتابع التطبيق بعد البرنامج؟","type":"textarea","required":true,"help":"الحضور والرضا لا يدلان على التطبيق أو الأثر."}]}]}},
 
   {"key":"learning_impact","title":"قياس التعلم والتطبيق والأثر",
-   "purpose":"قياس ما تعلّمه المشارك، ومتابعة تطبيقه في الصف�� وأثره في تعلم الطلاب — ثلاث قيم منفصلة.",
+   "purpose":"قياس ما تعلّمه المشارك، ومتابعة تطبيقه في الصف، وأثره في تعلم الطلاب — ثلاث قيم منفصلة.",
    "acceptance":"أداة قياس للتعلم، والمقارنة قبل/بعد بالأداة نفسها فقط، وحالة تطبيق بدليل، وحالة أثر بدليل؛ لا يُستنتج الأثر من الحضور أو الرضا.",
    "note":"نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة.",
    "refs":[{"s":"lf","use":"معياري Evidence وImplementation: قياس التعلم والتطبيق والأثر كلٌّ على حدة","limits":"ممارسة دولية استرشادية."}],
@@ -228,7 +228,7 @@ begin
     {"title":"المحتوى","fields":[
       {"key":"summary","label":"الملخص","type":"textarea","required":true},
       {"key":"achievements","label":"الإنجازات","type":"textarea","required":true},
-      {"key":"linked","label":"السجلات المعتمدة المرتبطة","type":"list","required":true,"help":"اذكر كل سجل مرة واحدة برقمه."},
+      {"key":"linked","label":"السجلات ا��معتمدة المرتبطة","type":"list","required":true,"help":"اذكر كل سجل مرة واحدة برقمه."},
       {"key":"obstacles","label":"العوائق","type":"textarea"},
       {"key":"no_data","label":"مجالات لا توجد لها بيانات","type":"textarea","help":"اكتب «لا توجد بيانات» بدل الصفر."},
       {"key":"recommendations","label":"التوصيات","type":"textarea"},

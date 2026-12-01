@@ -102,7 +102,7 @@ create table public.au_operators (code text primary key, label text not null, ty
 insert into public.au_operators values
  ('eq','يساوي',array['number','percent','text','status','date','bool','uuid'],'one'),('neq','لا يساوي',array['number','percent','text','status','date','bool','uuid'],'one'),
  ('gt','أكبر من',array['number','percent','date'],'one'),('lt','أقل من',array['number','percent','date'],'one'),
- ('gte','أكبر من أو يساوي',array['number','percent','date'],'one'),('lte','أقل من أو يساوي',array['number','percent','date'],'one'),
+ ('gte','أك��ر من أو يساوي',array['number','percent','date'],'one'),('lte','أقل من أو يساوي',array['number','percent','date'],'one'),
  ('contains','يحتوي',array['text'],'one'),('not_contains','لا يحتوي',array['text'],'one'),('in','ضمن القائمة',array['status','text','uuid'],'list'),
  ('between','بين قيمتين',array['number','percent','date'],'two'),('empty','فارغ',array['number','percent','text','status','date','uuid'],'none'),
  ('not_empty','غير فارغ',array['number','percent','text','status','date','uuid'],'none'),('before','قبل تاريخ',array['date'],'one'),('after','بعد تاريخ',array['date'],'one'),
@@ -112,7 +112,7 @@ create table public.au_variables (event_code text not null references public.au_
 insert into public.au_variables values
  ('adm.task.overdue','days_overdue','أيام التأخر','number',null,'school_today() - adm_tasks.due_date'),
  ('adm.task.overdue','priority','الأولوية','status',array['low','normal','high'],'adm_tasks.priority'),
- ('adm.task.overdue','status','حا��ة التكليف','status',array['new','in_progress','returned'],'adm_tasks.status'),
+ ('adm.task.overdue','status','حالة التكليف','status',array['new','in_progress','returned'],'adm_tasks.status'),
  ('adm.task.overdue','progress','نسبة الإنجاز','percent',null,'adm_tasks.progress'),
  ('adm.task.overdue','due','تاريخ الاستحقاق','date',null,'adm_tasks.due_date'),
  ('adm.task.overdue','title','عنوان التكليف','text',null,'adm_tasks.title'),

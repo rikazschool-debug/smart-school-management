@@ -26,7 +26,7 @@ CREATE OR REPLACE FUNCTION public.au_report_get(_id uuid)
  RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY INVOKER SET search_path TO 'public'
 AS $function$ declare r au_reports; begin
  select * into r from au_reports where id=_id;
- if r.id is null then raise exception '��ا تملك صلاحية فتح هذا التقرير' using errcode='42501'; end if;
+ if r.id is null then raise exception 'لا تملك صلاحية فتح هذا التقرير' using errcode='42501'; end if;
  return jsonb_build_object('id',r.id,'title',r.title,'school',r.school_name,'created_at',r.created_at,'source',r.source,
    'columns',r.columns,'rows',r.rows,'summary',r.summary,'row_count',r.row_count,'truncated',r.truncated,'period_from',r.period_from,'period_to',r.period_to,'rule',r.rule_name);
 end $function$;

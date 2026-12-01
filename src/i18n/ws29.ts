@@ -26,7 +26,7 @@ const en: Dict = {
   "واردة": "Inbound",
   "صادرة": "Outbound",
   "المزامنة جارية بالفعل": "Sync already running",
-  "تمت المزامنة ({n} سجل)": "Sync complete ({n} records)",
+  "تمت الم��امنة ({n} سجل)": "Sync complete ({n} records)",
   "آخر مزامنة مع Maqsam:": "Last sync with Maqsam:",
   "لم تتم بعد": "Not synced yet",
   " — فشلت آخر محاولة (التذاكر تعمل كالمعتاد)": " — the last attempt failed (tickets keep working as usual)",
