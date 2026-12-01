@@ -192,7 +192,7 @@ try {
   const s1 = await off.c.rpc("pc_expense_action", { _id: eNew2.data, _action: "submit", _rev: ng.rev, _reason: null });
   const fid = (await off.c.rpc("pc_expense_get", { _id: eNew2.data })).data.files[0].id;
   await off.c.rpc("pc_expense_save", { _org: org, _id: eNew2.data, _d: { custody_id: C3, purchase_date: today, invoice_date: today, description: "بنموذج", supplier: "مورد النموذج", lines: [{ description: "x", amount: 20 }],
-    custom: { [pub.fields[0].key]: "WO-77", [pub.fields[1].key]: "��اجل", [pub.fields[2].key]: fid } }, _rev: ng.rev, _key: null });
+    custom: { [pub.fields[0].key]: "WO-77", [pub.fields[1].key]: "عاجل", [pub.fields[2].key]: fid } }, _rev: ng.rev, _key: null });
   ng = await eget(off.c, eNew2.data);
   const s2 = await off.c.rpc("pc_expense_action", { _id: eNew2.data, _action: "submit", _rev: ng.rev, _reason: null });
   const oldE = await eget(off.c, eOld), preE = await eget(off.c, ePre);

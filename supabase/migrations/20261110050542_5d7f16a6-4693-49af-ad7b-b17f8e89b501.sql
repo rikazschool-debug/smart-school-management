@@ -69,7 +69,7 @@ declare org uuid; begin
     return;
   end if;
   if _purpose = 'evt_staff' then
-    if _school is null or not (_evt_school_ok(_school,'course','settings') or _evt_school_ok(_school,'course','edit')) then raise exception 'التفويض لمن يملك صلاحية إعدادات الدورات' using errcode='42501'; end if;
+    if _school is null or not (_evt_school_ok(_school,'course','settings') or _evt_school_ok(_school,'course','edit')) then raise exception 'التفويض ��من يملك صلاحية إعدادات الدورات' using errcode='42501'; end if;
     return query select m.user_id, m.school_id, m.role::text from memberships m
       where m.is_active and not coalesce(m.branch_suspended,false) and m.school_id=_school and m.role not in ('student','guardian','org_owner') and m.user_id <> auth.uid();
     return;

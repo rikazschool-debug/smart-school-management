@@ -56,7 +56,7 @@ async def main():
         check("10 teacher menu shows «ملفي الوظيفي» but not the HR workspace", await t1.get_by_role("link", name="ملفي الوظيفي").is_visible() and await t1.get_by_role("link", name="الموارد البشرية").count() == 0)
         await t1.goto(B + "/app/my-employment"); await t1.wait_for_timeout(3000)
         await t1.screenshot(path=SH + "3_teacher_phone.png")
-        check("11 teacher sees own file (full ID) and both assignments on phone", await t1.get_by_text("0012345678").count() == 1 and await t1.get_by_text("فرع الموارد ب").count() == 1)
+        check("11 teacher sees own file (full ID) and both assignments on phone", await t1.get_by_text("0012345678").count() == 1 and await t1.get_by_text("��رع الموارد ب").count() == 1)
         sw = await t1.evaluate("document.documentElement.scrollWidth")
         check("12 no horizontal scroll at 390px", sw <= 392, sw)
         await t1.goto(B + "/app/hr"); await t1.wait_for_timeout(2500)

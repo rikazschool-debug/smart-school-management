@@ -74,7 +74,7 @@ function Meeting({ school, ctx }: { school: string | null; ctx: AppContext }) { 
     setBusy(true);
     const { error } = await db.rpc(fn as never, args as never);
     setBusy(false);
-    if (error) { toast.error(arabicError(error)); if (String(error.message).includes("نافذة أخرى")) refresh(); return false; }
+    if (error) { toast.error(arabicError(error)); if (String(error.message).includes("ناف��ة أخرى")) refresh(); return false; }
     toast.success(ok); refresh(); return true;
   }
   if (editing) return <div className="space-y-4"><PageHeader title={tt("w28.1901")} /><MeetingForm school={school} ctx={ctx} me={me} meeting={m} members={members.map((x) => x.user_id)} onCancel={() => setEditing(false)} onDone={() => { setEditing(false); refresh(); }} /></div>;

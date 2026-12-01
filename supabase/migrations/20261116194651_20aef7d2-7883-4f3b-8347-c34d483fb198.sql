@@ -43,7 +43,7 @@ BEGIN
  IF p.start_date IS NULL OR p.end_date IS NULL OR p.end_date<p.start_date THEN RETURN 'حدّد مدة صحيحة للخطة'; END IF;
  IF jsonb_array_length(p.goals)=0 THEN RETURN 'أضف هدفًا واحدًا على الأقل'; END IF;
  IF EXISTS(SELECT 1 FROM jsonb_array_elements(p.goals) g WHERE length(trim(coalesce(g->>'text','')))<5 OR coalesce(trim(g->>'criteria'),'')='' OR coalesce(trim(g->>'owner'),'')='' OR (g->>'due') IS NULL) THEN RETURN 'لكل هدف نص ومعيار تحقق ومسؤول وموعد'; END IF;
- IF jsonb_array_length(p.activities)=0 THEN RETURN 'أضف نشاطًا إثرائيًا واحدًا على الأقل'; END IF;
+ IF jsonb_array_length(p.activities)=0 THEN RETURN 'أضف نشاطًا إثرائيًا واحدًا عل�� الأقل'; END IF;
  RETURN NULL;
 END $$;
 
@@ -88,7 +88,7 @@ BEGIN
  ns:=CASE WHEN _action='ready' AND r.status='draft' THEN 'ready' WHEN _action='start' AND r.status='ready' THEN 'running'
   WHEN _action='review' AND r.status='running' THEN 'review' WHEN _action='resume' AND r.status='review' THEN 'running'
   WHEN _action='close' AND r.status IN ('running','review') THEN 'closed' WHEN _action='draft' AND r.status='ready' THEN 'draft' END;
- IF ns IS NULL THEN RAISE EXCEPTION 'لا يمكن تنفيذ هذ�� الإجراء في الحالة الحالية'; END IF;
+ IF ns IS NULL THEN RAISE EXCEPTION 'لا يمكن تنفيذ هذا الإجراء في الحالة الحالية'; END IF;
  IF ns IN ('ready','running') THEN e:=private._gt_plan_check(r,(SELECT count(*)::int FROM gt_plan_students WHERE plan_id=_id)); IF e IS NOT NULL THEN RAISE EXCEPTION '%',e; END IF; END IF;
  IF ns='closed' AND length(trim(coalesce(_note,'')))<10 THEN RAISE EXCEPTION 'اكتب نتيجة الخطة عند الإغلاق (10 أحرف على الأقل)'; END IF;
  UPDATE gt_plans SET status=ns,close_result=CASE WHEN ns='closed' THEN trim(_note) ELSE close_result END,rev=rev+1,updated_at=now() WHERE id=_id;

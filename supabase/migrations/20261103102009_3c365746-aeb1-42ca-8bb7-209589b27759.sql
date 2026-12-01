@@ -325,7 +325,7 @@ begin
   if _key is not null then select id into mid from pc_moves where idem_key=_key and actor=me; if mid is not null then return mid; end if; end if;
   select * into c from pc_custodies where id=_id for update;
   if c.id is null or not _pc_ok(c.org_id, me, 'disburse', c.school_id, null, null) then raise exception 'لا تملك صلاحية الصرف لهذا الفرع' using errcode='42501'; end if;
-  if c.holder_id = me then raise exception 'لا يمكنك صرف عه��ة لنفسك'; end if;
+  if c.holder_id = me then raise exception 'لا يمكنك صرف عهدة لنفسك'; end if;
   if c.status <> 'approved' then raise exception 'الصرف لعهدة معتمدة فقط'; end if;
   if c.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
   if _method is null or _method not in ('cash','transfer','cheque','other') then raise exception 'طريقة الصرف مطلوبة'; end if;

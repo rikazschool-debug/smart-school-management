@@ -32,7 +32,7 @@ const sec = async (y: string, t: string, n: string) => must(await owner.c.from("
 const SEC1A = await sec(Y1, await term(Y1, "2025-08-01", "2026-01-15"), "قديم1"), SEC1 = await sec(Y1, await term(Y1, "2026-01-16", "2026-07-31", "الفصل الدراسي الثاني"), "قديم");
 const SEC2A = await sec(Y2, await term(Y2, "2026-08-01", "2027-01-15"), "جديد1"), SEC2 = await sec(Y2, await term(Y2, "2027-01-16", "2027-07-31", "الفصل الدراسي الثاني"), "جديد");
 const P = must(await owner.c.from("students").insert({ school_id: S.id, full_name: `طالب أعوام ${run}`, status: "active" }).select("id").single(), "student")!.id as string;
-const GU = must(await admin.from("guardians").insert({ school_id: S.id, full_name: "ولي أمر تجريبي", user_id: parent.id }).select("id").single(), "guardian")!.id;
+const GU = must(await admin.from("guardians").insert({ school_id: S.id, full_name: "ولي أ��ر تجريبي", user_id: parent.id }).select("id").single(), "guardian")!.id;
 must(await admin.from("student_guardians").insert({ school_id: S.id, student_id: P, guardian_id: GU, relationship: "father", verified: true, can_follow: true }), "link");
 const price = async (y: string, t: number) => must(await owner.c.rpc("sf_setup_save", { _school: S.id, _kind: "price", _p: { year_id: y, kind: "tuition", grade_id: G, term1: t, term2: t, status: "approved" } }), "price") as string;
 const PR1 = await price(Y1, 5000); await price(Y2, 6000);
