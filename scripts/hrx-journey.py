@@ -68,7 +68,7 @@ async def main():
         check("3 unmatched branch asks for a school", "«فرع غير موجود» غير مطابق" in body, body[-600:])
         check("4 13 ready before picking", await o.get_by_role("button", name="إضافة 13 موظفًا").count() == 1)
         await o.get_by_label("مدرسة الصف 18").select_option(label=SCH[2]); await o.wait_for_timeout(800)
-        check("5 picking the school makes 14 ready", await o.get_by_role("button", name="إضافة 14 موظفًا").count() == 1)
+        check("5 picking the school makes 14 ready", await o.get_by_role("button", name="إضا��ة 14 موظفًا").count() == 1)
         await o.locator("details summary", has_text="القيم").first.click()
         vals = await o.locator("table").inner_text()
         check("6 preview shows normalised phone and hijri expiry", "+966501110001" in vals and "1450-03-01 (هجري)" in vals, vals[:900])

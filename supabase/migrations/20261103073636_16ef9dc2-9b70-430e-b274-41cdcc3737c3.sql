@@ -193,7 +193,7 @@ declare m support_messages; begin
   if m.id is null or m.author<>auth.uid() then raise exception 'يعدّل الرد كاتبه فقط'; end if;
   if exists(select 1 from support_tickets t where t.id=m.ticket_id and t.status in ('closed','cancelled')) then raise exception 'التذكرة مغلقة'; end if;
   if length(trim(coalesce(_reason,''))) < 3 then raise exception 'اذكر سبب التصحيح'; end if;
-  if length(trim(coalesce(_body,''))) = 0 then raise exception 'اكت�� النص'; end if;
+  if length(trim(coalesce(_body,''))) = 0 then raise exception 'اكتب النص'; end if;
   insert into support_message_revisions(message_id, old_body, reason, edited_by) values (m.id, m.body, left(_reason,500), auth.uid());
   update support_messages set body=left(trim(_body),8000), edited_at=now() where id=m.id;
   perform _support_event(m.ticket_id, 'reply_edited', null, null, jsonb_build_object('reason', left(_reason,500)));
@@ -385,5 +385,5 @@ grant execute on function public.support_create(text,uuid,text,text,text,uuid,uu
   public.support_save_settings(uuid,text,text,int), public.create_support_file(uuid,text,text,bigint), public.support_release_file(uuid), public.support_files(uuid), public.support_can_read(uuid) to authenticated;
 
 insert into public.support_settings(org_id) values (null);
-insert into public.support_categories(org_id, name, sort) values (null,'مشكلة تقنية',1),(null,'الحساب والدخول',2),(null,'طلب ميزة',3),(null,'أخرى',9);
+insert into public.support_categories(org_id, name, sort) values (null,'مشكلة تق��ية',1),(null,'الحساب والدخول',2),(null,'طلب ميزة',3),(null,'أخرى',9);
 insert into public.support_categories(org_id, name, sort) select o.id, x.n, x.s from organizations o cross join (values ('تقني',1),('أكاديمي',2),('إداري',3),('الحساب والدخول',4),('أخرى',9)) x(n,s);

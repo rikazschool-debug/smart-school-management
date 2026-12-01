@@ -20,7 +20,7 @@
 | academic_setup | نطاق الوكلاء والمشرفين (`academic_scopes`) | school | مستثنى | — | نطاقات صلاحيات؛ لا أتمتة |
 | academic_setup | الشعب (`academic_sections`) | school | مستثنى | — | إعداد أكاديمي ثابت |
 | academic_setup | المراحل (`academic_stages`) | school | مستثنى | — | إعداد أكاديمي ثابت |
-| academic_setup | المواد (`academic_subjects`) | school | مستثنى | — | إعداد أكاديمي ثابت |
+| academic_setup | المواد (`academic_subjects`) | school | مستثن�� | — | إعداد أكاديمي ثابت |
 | academic_setup | الفصول الدراسية (`academic_terms`) | school | مستثنى | — | إعداد أكاديمي ثابت |
 | academic_setup | السنوات الدراسية (`academic_years`) | school | مستثنى | — | إعداد أكاديمي ثابت |
 | admin_workspace | نماذج الطلبات (`admin_forms`) | school | مستثنى | — | إعداد نماذج؛ الحدث في الطلبات الإدارية |
@@ -80,7 +80,7 @@
 | school_admin | الحضور والمواظبة (`attendance`) | school | مرتبط | `att.student.absent` `att.student.repeated` |  |
 | school_admin | الدعم الفني — المكالمات (Maqsam) (`calls`) | school | مستثنى | — | مكالمات Maqsam حية؛ لا أتمتة صوتية |
 | school_admin | ضبط المحادثات — الردود المحفوظة والآلية والصوتيات (`chat_settings`) | school | مستثنى | — | إعدادات |
-| school_admin | تعاميم المدرسة (`circulars`) | school | بانتظار الربط | `comm.circular.published` | أحداثه ��سج��ة أو مرشحة؛ الربط في المرحلة الرابعة |
+| school_admin | تعاميم المدرسة (`circulars`) | school | بانتظار الربط | `comm.circular.published` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | school_admin | مطابقة العقود — الطلاب (`contracts`) | school | مستثنى | — | مطابقة يدوية |
 | school_admin | خدمة العملاء (`customer_service`) | school | مستثنى | `cs.reply.late` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
 | school_admin | الفعاليات — الدورات (`evt_courses`) | school | مرتبط | `evt.course.upcoming` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
@@ -116,7 +116,7 @@
 |---|---|---|---|---|---|---|---|---|
 | إلغاء عملية سداد (`fin.payment.cancelled`) | student_finance | `sf_events (سجل الأحداث المالية المركزي)` | trigger | فوري | sensitive | collection_id | — | مرتبط ومختبَر — مدير النظام يُشعَر أصلًا عبر _sf_owners_notify والأسرة عبر _sf_notify_guardians — لا تكرار؛ المتاح: المحاسب ومدير المدرسة ومهام وطلبات مراجعة |
 | تسجيل خصم أو تسوية (`fin.discount.applied`) | student_finance | `sf_events (سجل الأحداث المالية المركزي)` | trigger | فوري | sensitive | discount_id | — | مرتبط ومختبَر — مدير النظام يُشعَر أصلًا عبر _sf_owners_notify والأسرة عبر _sf_notify_guardians — لا تكرار؛ المتاح: المحاسب ومدير المدرسة ومهام وطلبات مراجعة |
-| نشر النتائج (`edu.results.published`) | bt_homework | `homework_grades (published_at)` | trigger | فوري | sensitive | homework_id | — | مرتبط ومختبَر — الأسرة تُشعَر أصلًا عبر _hw_notify — غير متاحة هنا |
+| نشر النتائج (`edu.results.published`) | bt_homework | `homework_grades (published_at)` | trigger | فوري | sensitive | homework_id | — | مرتب�� ومختبَر — الأسرة تُشعَر أصلًا عبر _hw_notify — غير متاحة هنا |
 | بداية التسجيل في فعالية (`evt.registration.opened`) | evt_general | `evt_items + evt_sessions` | scan | عند الموعد | normal | item | — | مرتبط ومختبَر — الأسر تُبلَّغ عبر مسار الفعاليات القائم — للمنظمين والإدارة فقط |
 | قرب موعد فعالية (`evt.item.upcoming`) | evt_general | `evt_items + evt_sessions` | scan | يومي | normal | item+day | — | مرتبط ومختبَر — الأسر تُبلَّغ عبر مسار الفعاليات القائم — للمنظمين والإدارة فقط |
 | قرب موعد رحلة مدرسية (`evt.trip.upcoming`) | evt_trips | `evt_items + evt_sessions` | scan | يومي | normal | item+day | — | مرتبط ومختبَر — الأسر تُبلَّغ عبر مسار الفعاليات القائم — للمنظمين والإدارة فقط |

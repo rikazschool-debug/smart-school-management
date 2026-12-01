@@ -90,7 +90,7 @@ export const mqTest = createServerFn({ method: "POST" })
     try {
       let n: number;
       if (data.keyId || data.secret) {
-        if (!data.keyId || !data.secret) return { ok: false, error: "أدخل رقم المفتاح وكلمة المرور معًا" };
+        if (!data.keyId || !data.secret) return { ok: false, error: "أدخل رقم المف��اح وكلمة المرور معًا" };
         n = await c.probe(c.normBase(data.base || "mq.maqsam.com"), c.authHeader(data.keyId, data.secret));
         return { ok: true, agents: n, unsaved: true };
       }

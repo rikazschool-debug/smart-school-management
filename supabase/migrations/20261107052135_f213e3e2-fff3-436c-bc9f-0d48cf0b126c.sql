@@ -121,7 +121,7 @@ declare s gv_settings; nowl timestamp := now() at time zone 'Asia/Riyadh'; begin
   if _t < s.start_time or _t + make_interval(mins => s.slot_minutes) > s.end_time
      or (extract(epoch from (_t - s.start_time))/60)::int % s.slot_minutes <> 0 then return 'الوقت خارج خانات الزيارة'; end if;
   if (_d + _t) <= nowl then return 'هذا الموعد مضى'; end if;
-  if _d > nowl::date + 90 then return 'لا يمكن الحجز لأكثر من 90 يومًا'; end if;
+  if _d > nowl::date + 90 then return 'لا ��مكن الحجز لأكثر من 90 يومًا'; end if;
   return null;
 end $$;
 

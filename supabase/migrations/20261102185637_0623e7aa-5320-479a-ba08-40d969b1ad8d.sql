@@ -141,7 +141,7 @@ declare tt record; co record; per record; te record; days int[]; ref date; c rec
   end if;
   if co.room_kind is not null then
     if _room is null then return 'المقرر يتطلب قاعة من نوع «' || co.room_kind || '»'; end if;
-    if rm.kind <> co.room_kind then return 'القاعة ' || rm.name || ' ليست من النوع المطلوب «' || co.room_kind || '»'; end if;
+    if rm.kind <> co.room_kind then return 'القاعة ' || rm.name || ' ليست من النوع ا��مطلوب «' || co.room_kind || '»'; end if;
   end if;
   return null; end $$;
 

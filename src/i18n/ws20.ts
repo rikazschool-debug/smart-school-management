@@ -145,7 +145,7 @@ const ar: Dict = {
   "au.channels_tab.2": "بالانتظار",
   "au.channels_tab.3": "جارٍ الإرسال",
   "au.channels_tab.4": "قبلها المزود",
-  "au.channels_tab.5": "سُلّمت",
+  "au.channels_tab.5": "سُلّم��",
   "au.channels_tab.6": "قُرئت",
   "au.channels_tab.7": "فشلت",
   "au.channels_tab.8": "غير مؤكدة — لا تُعاد آليًا",

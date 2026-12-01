@@ -919,7 +919,7 @@ const ar24: Dict = {
   "ws24.permperson.490": "إضافة دور آخر…",
   "ws24.permperson.491": "نطاق الدور:",
   "ws24.permperson.492": "(بلا تحديد = فروعه كلها)",
-  "ws24.permperson.493": "الأقسام والإجراءات (تخصيص لهذا الموظف)",
+  "ws24.permperson.493": "الأ��سام والإجراءات (تخصيص لهذا الموظف)",
   "ws24.permperson.494": "تجاهل تعديلات الشجرة",
   "ws24.permperson.495": "تعكس الشجرة الوصول الفعلي الحالي. الإضافة هنا تفويض شخصي. إلغاء صلاحية من دور = «منع صريح» ظاهر بالأحمر؛ «رفع المنع» يعيدها لقواعد الدور دون منع خفي.",
   "ws24.permperson.496": "معاينة قبل وبعد",
@@ -1798,7 +1798,7 @@ const ar24: Dict = {
   "ws24v.طلب معاودة الاتصال": "طلب معاودة الاتصال",
   "ws24v.طلب مقابلة مع المعلم/المرشد": "طلب مقابلة مع المعلم/المرشد",
   "ws24v.لم يُرد": "لم يُرد",
-  "ws24v.ملاحظات عامة عن بيئة المدرسة أو الخدمات": "ملاحظات عامة عن بيئة المدرسة أو الخدمات",
+  "ws24v.ملاحظات عامة عن بيئة المدرسة أو الخدمات": "ملاحظات عامة عن بيئة المدرسة أو الخدم��ت",
   "ws24v.يحتاج متابعة": "يحتاج متابعة",
 };
 
@@ -3566,7 +3566,7 @@ const en24: Dict = {
   "ws24v.الاستفسار عن الأنشطة اللاصفية": "Inquiry about extracurricular activities",
   "ws24v.الاستفسار عن الإسعافات أو التأمين": "Inquiry about first aid or insurance",
   "ws24v.الاستفسار عن الرسوم ومواعيد السداد": "Inquiry about fees and payment dates",
-  "ws24v.ا��استفسار عن النقل أو التحويل": "Inquiry about transfer or relocation",
+  "ws24v.الاستفسار عن النقل أو التحويل": "Inquiry about transfer or relocation",
   "ws24v.الاستفسار عن تأخر أو غياب الطالب": "Inquiry about a student's lateness or absence",
   "ws24v.الاستفسار عن خصومات أو منح": "Inquiry about discounts or scholarships",
   "ws24v.الاستفسار عن سياسة الغياب والتأخير": "Inquiry about the absence and lateness policy",

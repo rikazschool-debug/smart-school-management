@@ -50,7 +50,7 @@ declare n sv4_needs; sch uuid; tid uuid; src text:=coalesce(_p->>'source',''); s
  if _id is null then sch:=(_p->>'school_id')::uuid; tid:=(_p->>'teacher_id')::uuid; else select * into n from sv4_needs where id=_id for update; sch:=n.school_id; tid:=n.teacher_id; end if;
  if not exists(select 1 from teachers where id=tid and school_id=sch) then raise exception 'المعلم خارج الفرع'; end if;
  self:=private._sv_is_teacher(tid) and private._sv3_enabled(sch);
- if not (self or private._sv4_work(sch,tid)) then raise exception '��ا تملك نطاقًا ساريًا لهذا المعلم'; end if;
+ if not (self or private._sv4_work(sch,tid)) then raise exception 'لا تملك نطاقًا ساريًا لهذا المعلم'; end if;
  if self and not private._sv4_work(sch,tid) then src:='teacher_request'; elsif src not in ('visit','recommendation','evidence','results','specialty') then raise exception 'اقتراح الاحتياج يستند إلى زيارة أو توصية أو دليل أو تحليل نتائج أو احتياج تخصصي'; end if;
  if src<>'teacher_request' and length(trim(coalesce(_p->>'source_note','')))<3 then raise exception 'اذكر مرجع المصدر'; end if;
  if src='visit' and ref is not null and not exists(select 1 from sv_scheduled_visits where id=ref and school_id=sch and teacher_id=tid) then raise exception 'الزيارة المرجعية ليست لهذا المعلم'; end if;
@@ -194,7 +194,7 @@ declare g sv4_programs; sch uuid; md text:=coalesce(_p->>'mode',''); u text:=nul
  if not private._sv4_prog_manage(sch) then raise exception 'إدارة البرامج للمشرف ضمن إسناده أو إدارة الفرع'; end if;
  if length(trim(coalesce(_p->>'title','')))<3 or length(trim(coalesce(_p->>'objectives','')))<5 or length(trim(coalesce(_p->>'trainer_name','')))<2 or md not in ('in_person','virtual','hybrid') then raise exception 'أكمل العنوان والأهداف والمدرب ووسيلة الانعقاد'; end if;
  if md in ('in_person','hybrid') and length(trim(coalesce(_p->>'location','')))<2 then raise exception 'حدد مكان الانعقاد'; end if;
- if md in ('virtual','hybrid') and (u is null or u !~ '^https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(:[0-9]+)?(/[^\s<>"]*)?$' or length(u)>500) then raise exception 'رابط الاجتماع يجب أن يكون رابط https صالحًا'; end if;
+ if md in ('virtual','hybrid') and (u is null or u !~ '^https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(:[0-9]+)?(/[^\s<>"]*)?$' or length(u)>500) then raise exception 'رابط ال��جتماع يجب أن يكون رابط https صالحًا'; end if;
  select coalesce(array_agg(value::uuid),'{}') into needs from jsonb_array_elements_text(coalesce(_p->'need_ids','[]'));
  foreach x in array needs loop if not exists(select 1 from sv4_needs where id=x and school_id=sch and status in ('accepted','linked')) then raise exception 'الاحتياج المرتبط غير معتمد في الفرع'; end if; end loop;
  if _id is null then insert into sv4_programs(org_id,school_id,title,objectives,need_ids,audience,trainer_name,mode,location,meeting_url,created_by) values(school_org(sch),sch,trim(_p->>'title'),trim(_p->>'objectives'),needs,coalesce(trim(_p->>'audience'),''),trim(_p->>'trainer_name'),md,nullif(trim(_p->>'location'),''),u,auth.uid()) returning id into nid;

@@ -167,7 +167,7 @@ language plpgsql stable security definer set search_path=public as $$
 declare e hr_employees; p hr_leave_policies; d numeric; bal numeric; pend numeric; y int; ptaken numeric := 0;
 begin
   select * into e from hr_employees where id=_emp;
-  if _from is null or _to is null then raise exception 'حدد تاريخي البداية والنها��ة'; end if;
+  if _from is null or _to is null then raise exception 'حدد تاريخي البداية والنهاية'; end if;
   if _to < _from then raise exception 'تاريخ النهاية قبل البداية'; end if;
   if extract(year from _from) <> extract(year from _to) then raise exception 'الإجازة تمتد إلى سنة أخرى؛ قدّم طلبًا لكل سنة'; end if;
   if not exists(select 1 from hr_leave_types t where t.id=_type and t.org_id=e.org_id and t.is_active) then raise exception 'نوع الإجازة غير متاح'; end if;
