@@ -177,7 +177,7 @@ export function ImportButton({ kind, schoolId }: { kind: ImportKind; schoolId: s
       <Button variant="outline" size="sm" onClick={() => { reset(); setOpen(true); }}><FileUp className="size-4" /> استيراد</Button>
       <Dialog open={open} onOpenChange={(o) => { if (!busy) setOpen(o); }}>
         <DialogContent dir="rtl" className="max-h-[90dvh] max-w-3xl overflow-y-auto">
-          <DialogHeader><DialogTitle>استيراد {s.title} من Excel</DialogTitle></DialogHeader>
+          <DialogHeader><DialogTitle>استيراد {s.title} ��ن Excel</DialogTitle></DialogHeader>
           <ol className="list-decimal space-y-1 ps-5 text-sm text-muted-foreground">
             <li>نزّل القالب واملأه دون تغيير عناوين الأعمدة.</li>
             <li>ارفع الملف لمراجعة الصفوف قبل الحفظ؛ الصفوف ذات الأخطاء لا تُستورد.</li>

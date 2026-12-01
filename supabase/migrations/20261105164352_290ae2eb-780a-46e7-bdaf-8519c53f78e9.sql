@@ -110,7 +110,7 @@ begin
   if not _hr_hs_ok(pr.school_id,'manage') then raise exception 'غير مصرح'; end if;
   if not u.active or not pr.active then raise exception 'الوحدة أو العقار غير نشط'; end if;
   select * into e from hr_employees where id=_emp; if not found or e.org_id<>pr.org_id then raise exception 'الموظف غير موجود في المؤسسة'; end if;
-  if e.status<>'active' then raise exception 'الموظف ليس على رأس العمل'; end if;
+  if e.status<>'active' then raise exception 'الموظف ليس على رأس ا��عمل'; end if;
   if _start is null then raise exception 'حدد تاريخ السريان'; end if;
   if exists(select 1 from hr_hs_stays where employee_id=_emp and end_date is null) then raise exception 'الموظف مسكّن حاليًا؛ استخدم النقل أو الإخلاء أولًا'; end if;
   select max(end_date) into last from hr_hs_stays where employee_id=_emp;
@@ -314,7 +314,7 @@ end $$;
 create or replace function public.hr_in_member_add(_class uuid, _emp uuid, _p jsonb) returns uuid language plpgsql security definer set search_path=public as $$
 declare c hr_in_classes; p hr_in_policies; e hr_employees; k text := coalesce(nullif(_p->>'kind',''),'employee'); s date := nullif(_p->>'start_date','')::date; en date := nullif(_p->>'end_date','')::date; nid uuid; sch uuid;
 begin
-  select * into c from hr_in_classes where id=_class; if not found then raise exception 'الفئة غير موج��دة'; end if;
+  select * into c from hr_in_classes where id=_class; if not found then raise exception 'الفئة غير موجودة'; end if;
   select * into p from hr_in_policies where id=c.policy_id;
   select * into e from hr_employees where id=_emp; if not found or e.org_id<>p.org_id then raise exception 'الموظف غير موجود في المؤسسة'; end if;
   sch := _hr_emp_school(e.id);

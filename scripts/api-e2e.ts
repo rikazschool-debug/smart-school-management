@@ -117,7 +117,7 @@ try {
   check("16 IP allow-list enforced", ib.status === 403 && ig.status === 200, [ib.status, ig.status]);
   const ps = await owner.c.rpc("api_key_status", { _id: lid, _status: "paused", _reason: "اختبار الإيقاف" });
   const pz = await call(lsec, "GET", ["students"]);
-  await owner.c.rpc("api_key_status", { _id: lid, _status: "active", _reason: "إعادة التفعيل" });
+  await owner.c.rpc("api_key_status", { _id: lid, _status: "active", _reason: "إعادة التف��يل" });
   check("17 paused key → 401 key_paused; reason required and logged", !ps.error && pz.status === 401 && pz.body.error.code === "key_paused", [ps.error?.message, pz]);
   const ro = await owner.c.rpc("api_key_rotate", { _id: lid, _grace_min: 30, _reason: "تدوير دوري" });
   const nsec = (ro.data as any)?.secret;

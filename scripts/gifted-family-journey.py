@@ -33,7 +33,7 @@ async def main():
             check(f"{tag}: student has no consent buttons", await s.get_by_role("button", name="أوافق").count() == 0)
             o, oe = await page(br, vp, "co"); await o.goto(B + "/app/gifted-care")
             await step(f"{tag}: board shows running-plan card", expect(o.get_by_text("طلبة في خطط جارية")).to_be_visible(timeout=30000))
-            await step(f"{tag}: board table lists student", expect(o.get_by_text("سارة المحالة").first).to_be_visible())
+            await step(f"{tag}: board table lists student", expect(o.get_by_text("سارة المح��لة").first).to_be_visible())
             await o.screenshot(path=SH + f"board_{tag}.png")
             await o.get_by_role("button", name="التقارير").click()
             await step(f"{tag}: reports show definition", expect(o.get_by_text("تعريف المؤشر").first).to_be_visible(timeout=20000))

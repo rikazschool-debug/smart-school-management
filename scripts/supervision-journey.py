@@ -19,7 +19,7 @@ async def main():
         # supervisor: create a visit draft, save incomplete, submit refused with missing list
         c, p, errs = await ctx(b, "sup")
         check("supervisor sees the supervision page", await p.get_by_role("heading", name="الإشراف التربوي").count() > 0)
-        await p.get_by_role("button", name="نموذج جديد").click()
+        await p.get_by_role("button", name="نموذج ج��يد").click()
         await p.locator("select[aria-label=النموذج]").select_option(label="زيارة الدعم الصفي")
         await p.wait_for_timeout(800)
         opts = await p.locator("select[aria-label=المعلم]").locator("option").all_inner_texts()

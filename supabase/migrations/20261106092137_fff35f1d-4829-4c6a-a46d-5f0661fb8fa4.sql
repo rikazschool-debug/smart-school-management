@@ -111,7 +111,7 @@ begin
     if tt <= tf then raise exception 'وقت النهاية يجب أن يكون بعد البداية في اليوم نفسه'; end if;
   elsif k = 'mission' then
     if tf is null or tt is null or nullif(_p->>'date_to','') is null then raise exception 'حدد تاريخ ووقت البداية والنهاية'; end if;
-    if dt + tt <= df + tf then raise exception 'نهاية المأمورية ي��ب أن تكون بعد بدايتها'; end if;
+    if dt + tt <= df + tf then raise exception 'نهاية المأمورية يجب أن تكون بعد بدايتها'; end if;
     if dt - df > 30 then raise exception 'المأمورية أطول من 31 يومًا؛ استخدم قرارًا إداريًا'; end if;
   else
     tf := null; tt := null;
@@ -164,7 +164,7 @@ create or replace function public.hr_perm_request(_org uuid, _p jsonb) returns u
 declare emp uuid := _hr_me_emp(_org); c jsonb; mgr uuid; r hr_perm_requests;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
-  if emp is null or not _hr_lv_self(emp) then raise exception 'لا يوجد ملف وظيفي نشط لك'; end if;
+  if emp is null or not _hr_lv_self(emp) then raise exception 'لا يوجد ��لف وظيفي نشط لك'; end if;
   perform 1 from hr_employees where id=emp for update;
   c := _hr_pm_check(emp, _p, null);
   mgr := _hr_lv_manager(emp);
@@ -447,7 +447,7 @@ begin
       into rows, tot from hr_perm_requests r join hr_employees e on e.id=r.employee_id
       where r.org_id=_org and _hr_lv_ok(e.id,'view') and (sch is null or _hr_emp_school(e.id)=sch) and (st is null or r.status=st)
         and (fr is null or r.date_to >= fr) and (t is null or r.date_from <= t);
-    note := 'الاستئ��ان لا يغيّر الراتب ولا رصيد الإجازات دون سياسة معتمدة. الخروج المبكر والغياب بلا دقائق محسوبة لعدم ربطهما بوردية.';
+    note := 'الاستئذان لا يغيّر الراتب ولا رصيد الإجازات دون سياسة معتمدة. الخروج المبكر والغياب بلا دقائق محسوبة لعدم ربطهما بوردية.';
   when 'R28' then
     cols := '["الموظف","المبلغ","الأقساط","قيمة القسط","الحالة","الصرف","المسدد","المتبقي"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.full_name,a.amount,a.installments,a.installment_amount,a.status,coalesce(a.payment_status,'—'),x.paid,x.left_) order by a.requested_at desc),'[]'),

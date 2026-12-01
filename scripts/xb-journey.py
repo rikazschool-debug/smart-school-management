@@ -64,7 +64,7 @@ async def main():
         # presence in A's header while B online
         await ap.reload(); await ap.get_by_label("نص الرسالة").wait_for(timeout=20000); await ap.wait_for_timeout(4000)
         head = await ap.locator("body").inner_text(); await ap.screenshot(path=S + "4-a-presence-online.png")
-        check("A sees B online in cross-branch chat", "متصل" in head, head[:600])
+        check("A sees B online in cross-branch chat", "متص��" in head, head[:600])
         await bp.get_by_label("نص الرسالة").fill("أهلًا من فرع الجنوب"); await bp.keyboard.press("Enter"); await bp.wait_for_timeout(5000)
         check("A receives reply live", "أهلًا من فرع الجنوب" in await ap.locator("body").inner_text())
         n = requests.get(f"{SRV}/rest/v1/notifications?user_id=eq.{F['users']['a']['id']}&select=title,body", headers={"apikey": SK, "Authorization": f"Bearer {SK}"}).json()

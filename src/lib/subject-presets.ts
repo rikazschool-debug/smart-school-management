@@ -8,7 +8,7 @@ const secondaryThird = ["رياضيات", "اللغة الإنجليزية", "ف
 /** User-supplied choices only; selection creates no course, assignment or grade link. */
 export const SUBJECT_PRESETS: Readonly<Record<string, Readonly<Record<string, readonly string[]>>>> = {
   "رياض الأطفال": { KG1: kindergarten, KG2: kindergarten, KG3: kindergarten },
-  "الابتدائية": { "أول": primaryLower, "ثاني": primaryLower, "ثالث": primaryLower, "رابع": primaryUpper, "خامس": primaryUpper, "سادس": primaryUpper },
+  "الابتدائية": { "أول": primaryLower, "ثاني": primaryLower, "ثالث": primaryLower, "رابع": primaryUpper, "خ��مس": primaryUpper, "سادس": primaryUpper },
   "المتوسطة": { "أول": primaryUpper, "ثاني": primaryUpper, "ثالث": [...primaryUpper, "ال��فكير الناقد"] },
   "الثانوية": { "أول": secondaryFirst, "ثاني": secondarySecond, "ثالث": secondaryThird },
 };

@@ -39,7 +39,7 @@ declare tu uuid; sch uuid; j jsonb; begin
   select jsonb_build_object('title','خطة التطوير المهني — الإصدار '||p.version,'date',(coalesce(p.approved_at,p.updated_at) at time zone 'Asia/Riyadh')::date,'detail','خطة تطوير مهني معتمدة') into j
   from sv4_dev_plans p where p.id=_id and p.teacher_id=_teacher and p.school_id=sch and p.status in ('approved','superseded');
  elsif _kind='action' then
-  select jsonb_build_object('title',a.title,'date',(a.updated_at at time zone 'Asia/Riyadh')::date,'detail','إجراء تحسين م��فّذ (التنفيذ لا يعني قياس الأثر)') into j
+  select jsonb_build_object('title',a.title,'date',(a.updated_at at time zone 'Asia/Riyadh')::date,'detail','إجراء تحسين منفّذ (التنفيذ لا يعني قياس الأثر)') into j
   from sv5_actions a where a.id=_id and tu is not null and a.owner_id=tu and a.school_id=sch and a.status='done';
  end if;
  return j; end $$;
@@ -126,7 +126,7 @@ declare p sv5_portfolio; n text:=btrim(coalesce(_note,'')); begin select * into 
  if p.status<>'proposed' then raise exception 'العنصر ليس بانتظار التحقق'; end if;
  if p.rev<>_rev then raise exception 'تغيّر العنصر بعد فتحه؛ حدّث الصفحة'; end if;
  if _decision='verify' then
-  if private._sv5_pf_src(p.source_kind,p.source_id,p.teacher_id) is null then raise exception 'المصدر لم يعد معتمدًا أو موثّقًا؛ أعد العنصر للمعلم'; end if;
+  if private._sv5_pf_src(p.source_kind,p.source_id,p.teacher_id) is null then raise exception 'المصدر لم يعد معتمدًا أو موثّقً��؛ أعد العنصر للمعلم'; end if;
   update sv5_portfolio set status='verified',verified_by=auth.uid(),verified_at=now(),review_note=nullif(n,''),rev=rev+1 where id=_id; perform private._sv5_pf_log(_id,'verify',nullif(n,''));
  elsif _decision='return' then
   if length(n)<3 then raise exception 'اكتب سبب الإعادة'; end if;

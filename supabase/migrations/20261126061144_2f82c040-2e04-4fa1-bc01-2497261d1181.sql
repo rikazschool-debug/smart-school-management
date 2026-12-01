@@ -655,7 +655,7 @@ insert into au_variables(event_code,key,label,type,options,source) values
  ('hr.asset.unreturned','acknowledged','أقر الموظف بالاستلام','bool',null,'hr_asset_custodies.ack_at'),
  ('hr.asset.unreturned','school','المدرسة','uuid',null,'hr_assets.school_id'),
  ('hr.performance.due','days_left','الأيام المتبقية لنهاية الدورة','number',null,'hr_pf_cycles.period_end'),
- ('hr.performance.due','status','حالة التقييم','status','{assigned,returned}','hr_pf_reviews.status'),
+ ('hr.performance.due','status','حالة التق��يم','status','{assigned,returned}','hr_pf_reviews.status'),
  ('hr.performance.due','school','المدرسة','uuid',null,'hr_pf_reviews.school_id')
 on conflict do nothing;
 

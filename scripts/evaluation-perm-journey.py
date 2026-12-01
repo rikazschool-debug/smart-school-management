@@ -18,7 +18,7 @@ async def save(o):
     await o.get_by_role("button", name="معاينة قبل وبعد").click(); await o.wait_for_timeout(2500)
     await o.screenshot(path=SH + "preview.png")
     txt = await o.locator("body").inner_text()
-    await o.get_by_role("button", name="حفظ التغييرات").click(); await o.wait_for_timeout(2500)
+    await o.get_by_role("button", name="حفظ الت��ييرات").click(); await o.wait_for_timeout(2500)
     if await o.get_by_role("alertdialog").count():
         d = o.get_by_role("alertdialog")
         if await d.locator("textarea, input").count(): await d.locator("textarea, input").first.fill("تكليف بالتقييم الشهري")

@@ -638,7 +638,7 @@ begin
     if r.status <> 'finance_review' then raise exception 'المسير ليس قيد المراجعة'; end if;
     if not ((r.reviewed_version is null and _hr_py_ok(r.org_id,'finance_review')) or (r.reviewed_version is not null and _hr_py_ok(r.org_id,'approve'))) then raise exception 'غير مصرح بالإرجاع'; end if;
     if r.submitted_by = auth.uid() then raise exception 'لا يرجع المسير من أعدّه'; end if;
-    if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اكتب سبب ال��رجاع'; end if;
+    if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اكتب سبب الإرجاع'; end if;
     update hr_pay_runs set status='draft', reviewed_version=null, reviewed_by=null, reviewed_at=null, return_reason=btrim(_reason), rev=rev+1 where id=_id;
     if r.submitted_by is not null then perform _notify(r.submitted_by,(select id from schools where org_id=r.org_id order by created_at limit 1),'hr',ttl||' أُعيد للتعديل',btrim(_reason),'/app/hr/payroll?r='||_id,'hr-run:'||_id||':v'||r.version||':return'); end if;
   elsif _action='approve' then
