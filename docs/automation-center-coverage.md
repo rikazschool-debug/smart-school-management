@@ -121,7 +121,7 @@
 | قرب موعد فعالية (`evt.item.upcoming`) | evt_general | `evt_items + evt_sessions` | scan | يومي | normal | item+day | — | مرتبط ومختبَر — الأسر تُبلَّغ عبر مسار الفعاليات القائم — للمنظمين والإدارة فقط |
 | قرب موعد رحلة مدرسية (`evt.trip.upcoming`) | evt_trips | `evt_items + evt_sessions` | scan | يومي | normal | item+day | — | مرتبط ومختبَر — الأسر تُبلَّغ عبر مسار الفعاليات القائم — للمنظمين والإدارة فقط |
 | قرب موعد دورة (`evt.course.upcoming`) | evt_courses | `evt_items + evt_sessions` | scan | يومي | normal | item+day | — | مرتبط ومختبَر — الأسر تُبلَّغ عبر مسار الفعاليات القائم — للمنظمين والإدارة فقط |
-| قرب انتهاء وثيقة مدرسية (`adm.doc.expiring`) | org_docs | `org_docs` | scan | حسب جدولة القاعدة | normal | doc+expires_on | — | مرتبط ومختبَر |
+| قرب انتهاء وثيقة مدرسية (`adm.doc.expiring`) | org_docs | `org_docs` | scan | حسب جدولة القاعدة | normal | doc+expires_on | ��� | مرتبط ومختبَر |
 | قرب موعد تكليف (`adm.task.due_soon`) | admin_tasks | `adm_tasks` | scan | يومي | normal | task_id+due_date | adm_daily_reminders (18:00) | مغطى بوظيفة قائمة / ممنوع — مغطى بالكامل بوظيفة قائمة |
 | اجتماع قادم (`adm.meeting.upcoming`) | meetings | `adm_meetings` | scan | يومي | normal | meeting_id+day | adm_daily_reminders | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | قرب موعد الاستحقاق (`fin.due.soon`) | student_finance | `sf_obligations` | existing_job | يومي 08:30 | sensitive | obligation_id+due | sf_due_tick (08:30) يذكّر الأسر | مغطى بوظيفة قائمة / ممنوع — لا تكرار تذكير الأسر |
@@ -192,7 +192,7 @@
 |---|---|---|---|---|---|
 | إشعار داخلي (`notify_internal`) | _notify (notifications, unique user_id+dedupe_key) | low | لا | ready |  |
 | بريد إلكتروني (`email`) | غير مبني | high | نعم | registered | خارجي؛ يحتاج اعتمادًا |
-| و��تساب (`whatsapp`) | message-delivery.server (WATI) | high | نعم | registered | قوالب معتمدة فقط؛ لا تشغيل في هذه المرحلة |
+| واتساب (`whatsapp`) | message-delivery.server (WATI) | high | نعم | registered | قوالب معتمدة فقط؛ لا تشغيل في هذه المرحلة |
 | Webhook (`webhook`) | api_deliveries | high | نعم | registered | الإرسال يدوي حتى اعتماد أول تكامل |
 | تحديث سجل تشغيلي (`update_record`) | RPCs القسم | high | نعم | registered | حالة بحالة |
 | تعديل أرصدة أو اعتماد سداد (`finance_write`) | — | critical | نعم | forbidden | ممنوع: لا تعديل أرصدة أو اعتماد سداد |

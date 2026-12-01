@@ -50,7 +50,7 @@ declare org uuid; r text; t support_tickets; existing uuid; f record; begin
     if not exists(select 1 from support_new_assignees(_school, null) c where c.user_id=_assignee)
       or (_dept is not null and not exists(select 1 from memberships m left join teachers tt on tt.user_id=m.user_id and tt.school_id=m.school_id
             where m.user_id=_assignee and m.school_id=_school and m.is_active and coalesce(m.department_id, tt.department_id)=_dept)) then
-      raise exception 'لا يمكن الإسناد لهذا الموظف (خارج الفرع المختار أو غير نشط)'; end if;
+      raise exception 'لا يمكن الإسناد لهذا ال��وظف (خارج الفرع المختار أو غير نشط)'; end if;
   end if;
   for f in select x.* from files x where x.id = any(coalesce(_files,'{}')) loop
     if f.uploaded_by is distinct from auth.uid() or f.source_type<>'support_pending' or f.school_id<>_school then raise exception 'مرفق غير صالح'; end if;
@@ -111,7 +111,7 @@ create or replace function public.mq_live_ticket(_org uuid, _school uuid, _title
   _assignee uuid default null, _call uuid default null, _phone text default null, _client_key text default null)
 returns jsonb language plpgsql security definer set search_path=public as $$
 declare tid uuid; c mq_calls; ph text; begin
-  if school_org(_school) is distinct from _org or not _mq_ok(_org, _school, 'link') then raise exception 'لا تملك صلاحية ربط المكالمات بتذاكر في هذا الف��ع' using errcode='42501'; end if;
+  if school_org(_school) is distinct from _org or not _mq_ok(_org, _school, 'link') then raise exception 'لا تملك صلاحية ربط المكالمات بتذاكر في هذا الفرع' using errcode='42501'; end if;
   tid := _support_open_core(_school, _title, _body, _priority, _category, _assignee, _client_key, null, null, true);
   if _call is not null then
     select * into c from mq_calls where id=_call;

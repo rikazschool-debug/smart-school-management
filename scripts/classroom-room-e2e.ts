@@ -22,7 +22,7 @@ const ins = async (t: string, row: Record<string, unknown>) => must(await acadCl
 try {
   for (const t of ["owner", "p1", "p2", "t1", "t2", "t3", "s1", "s2", "g1"]) {
     const email = `crx-${t}-${run}@rikaz.test`;
-    const r = await admin.auth.admin.createUser({ email, password: pw, email_confirm: true, user_metadata: { full_name: "تج��بة " + t } });
+    const r = await admin.auth.admin.createUser({ email, password: pw, email_confirm: true, user_metadata: { full_name: "تجربة " + t } });
     if (r.error) throw r.error;
     users[t] = r.data.user!.id; emails[t] = email; tr.addUser(r.data.user!.id);
   }

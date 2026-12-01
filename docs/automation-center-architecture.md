@@ -89,7 +89,7 @@
 
 - `adm_tasks` (status: new/in_progress/returned/blocked/done، due_date، assigner، assignee، rev) — كتابة عبر `adm_*` RPCs فقط (`src/components/admin/AGENTS.md`).
 - `adm_duty_*` (المناوبات)، `adm_meetings`, `adm_minutes`, `adm_decisions` (القرارات قد تولّد تكليفات).
-- `edu_followups`, `gt_followups`, `mt_*` (أوامر عمل الصيانة)، `support_tickets` (SLA عبر `support_sla_tick`).
+- `edu_followups`, `gt_followups`, `mt_*` (أوام�� عمل الصيانة)، `support_tickets` (SLA عبر `support_sla_tick`).
 
 ### 1.7 واتساب والبريد والقنوات الخارجية
 
@@ -247,7 +247,7 @@
 | الاختبار والمحاكاة | تشغيل على أحداث حقيقية سابقة أو حدث مصطنع **داخل معاملة تُلغى** (نمط `perm_preview`)؛ يعرض المستلمين والإشعارات المتوقعة دون أي أثر |
 | المراقبة والأخطاء | `au_runs` + DLQ + إعادة المحاولة |
 | السجل والتدقيق | `au_log` |
-| الإعدادات والصل��حيات | الإيقاف الطارئ، الحدود، تفويض الصلاحيات (PermTree) |
+| الإعدادات والصلاحيات | الإيقاف الطارئ، الحدود، تفويض الصلاحيات (PermTree) |
 
 لا شاشات شكلية: كل تبويب يُبنى في المرحلة التي يُبنى فيها مصدره، والفارغ يظهر بحالة فارغة صادقة.
 

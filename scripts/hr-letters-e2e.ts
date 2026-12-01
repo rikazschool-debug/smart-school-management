@@ -27,7 +27,7 @@ try {
   const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة خطابات", _school_name: "فرع أ" })).data; orgs.push(org);
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
   const B = (await admin.from("schools").insert({ org_id: org, name: "فرع ب" }).select().single()).data!.id; tr.addSchool(B);
-  const org2 = (await stranger.c.rpc("create_organization", { _org_name: "أخرى", _school_name: "س" })).data; orgs.push(org2);
+  const org2 = (await stranger.c.rpc("create_organization", { _org_name: "أخ��ى", _school_name: "س" })).data; orgs.push(org2);
   tr.addSchool((await admin.from("schools").select("id").eq("org_id", org2).single()).data!.id);
   for (const [u, s] of [[hr, A], [rev, A], [view, A], [emp, A], [mate, A], [brB, B], [capr, A]] as any) await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: s, role: "teacher" });
   const grant = (u: any, sec: string, a: string, scope: string) => owner.c.rpc("perm_override_set", { _org: org, _user: u.id, _section: sec, _action: a, _effect: "grant", _scope: scope, _reason: "اختبار" });

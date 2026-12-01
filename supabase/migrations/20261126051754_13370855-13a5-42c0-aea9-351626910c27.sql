@@ -135,7 +135,7 @@ insert into public.au_actions(code,label,enabled,side_effects,service,required,o
  ('escalate','تصعيد للمسؤول الأعلى',false,'notifications','_notify + هيكل الأدوار','{level}','{}','medium',false,'كما الإشعار','rule:entity:level','registered',null),
  ('request_review','إنشاء طلب مراجعة أو اعتماد',false,'adm_requests row','adm_request_submit','{form,handler}','{}','medium',true,'محاولة واحدة','rule:entity','registered',null),
  ('report','إنشاء تقرير من مصدر معتمد',false,'none','RPCs تقارير قائمة','{report}','{}','low',false,null,'rule:period','registered',null),
- ('wait','ال��نتظار لمدة محددة',false,'none','au_jobs.next_at','{minutes}','{}','low',false,null,null,'registered',null),
+ ('wait','الانتظار لمدة محددة',false,'none','au_jobs.next_at','{minutes}','{}','low',false,null,null,'registered',null),
  ('recheck','إعادة التحقق من شرط',false,'none','_au_eval','{when}','{}','low',false,null,null,'registered',null),
  ('stop','إنهاء مسار التنفيذ',false,'none','engine','{}','{}','low',false,null,null,'registered',null),
  ('email','بريد إلكتروني',false,'external','غير مبني','{}','{}','high',true,null,null,'registered','خارجي؛ يحتاج اعتمادًا'),

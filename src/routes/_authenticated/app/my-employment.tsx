@@ -23,7 +23,7 @@ import { tr, useTr } from "@/i18n/ws18";
 
 export const Route = createFileRoute("/_authenticated/app/my-employment")({
   validateSearch: (s: Record<string, unknown>): { tab?: string } => (typeof s["tab"] === "string" ? { tab: s["tab"] as string } : {}),
-  head: () => ({ meta: [{ title: "خدماتي الوظيفية — ركاز" }, { name: "description", content: "بياناتك الوظيفية وعقودك ومستنداتك داخل حسابك." }, { property: "og:title", content: "خدماتي الوظيفية — ركاز" }, { property: "og:description", content: "بياناتك الوظيفية وعقو��ك ومستند��تك." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "خدماتي الوظيفية — ركاز" }, { name: "description", content: "بياناتك الوظيفية وعقودك ومستنداتك داخل حسابك." }, { property: "og:title", content: "خدماتي الوظيفية — ركاز" }, { property: "og:description", content: "بياناتك الوظيفية وعقو��ك ومستنداتك." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

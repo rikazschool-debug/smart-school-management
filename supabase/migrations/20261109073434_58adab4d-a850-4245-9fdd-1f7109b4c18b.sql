@@ -20,7 +20,7 @@ select public._b13_patch('public._hr_employee_save_base(uuid,uuid,jsonb,text)'::
   $o$if school_org(sch) is distinct from _org then raise exception 'المدرسة لا تتبع المؤسسة'; end if;$o$,
   $n$if sch is not null and school_org(sch) is distinct from _org then raise exception 'المدرسة لا تتبع المؤسسة'; end if;$n$);
 
-select public._b13_patch('public._hr_assign_json(uuid,boolean)'::regprocedure, $o$'school',s.name$o$, $n$'school',coalesce(s.name,'الإدا��ة المركزية')$n$);
+select public._b13_patch('public._hr_assign_json(uuid,boolean)'::regprocedure, $o$'school',s.name$o$, $n$'school',coalesce(s.name,'الإدارة المركزية')$n$);
 select public._b13_patch('public._hr_assign_json(uuid,boolean)'::regprocedure, $o$from hr_assignments a join schools s$o$, $n$from hr_assignments a left join schools s$n$);
 select public._b13_patch('public.hr_team(uuid)'::regprocedure, $o$'school',s.name$o$, $n$'school',coalesce(s.name,'الإدارة المركزية')$n$);
 select public._b13_patch('public.hr_team(uuid)'::regprocedure, $o$join schools s on s.id=a.school_id$o$, $n$left join schools s on s.id=a.school_id$n$);

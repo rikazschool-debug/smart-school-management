@@ -303,7 +303,7 @@ create or replace function public.adm_decision_create(_meeting uuid, _d jsonb, _
 declare m adm_meetings; did uuid; tid uuid; mid uuid; due date; who uuid; body text; ex uuid; begin
   if _client is not null then select id into did from adm_decisions where created_by=auth.uid() and client_id=_client; if did is not null then return did; end if; end if;
   select * into m from adm_meetings where id=_meeting;
-  if m.id is null or m.organizer <> auth.uid() then raise exception 'تسجيل القرارات لم��ظم الاجتماع فقط'; end if;
+  if m.id is null or m.organizer <> auth.uid() then raise exception 'تسجيل القرارات لمنظم الاجتماع فقط'; end if;
   if m.status not in ('scheduled','held') then raise exception 'القرارات لاجتماع منعقد أو مجدول'; end if;
   body := btrim(coalesce(_d->>'body',''));
   if length(body) < 2 then raise exception 'اكتب نص القرار'; end if;
