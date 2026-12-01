@@ -279,7 +279,7 @@ create function public.sf_override(_student uuid,_action text,_id uuid,_amount n
   select * into a from sf_applied where id=_id for update; select * into b from sf_obligations where id=a.obligation_id and student_id=_student for update; old:=to_jsonb(a);
  else select * into b from sf_obligations where id=_id and student_id=_student and kind='transport' for update; old:=to_jsonb(b); end if;
  if b.id is null then raise exception 'غير مصرح' using errcode='42501'; end if;
- if b.accounting_confirmed then raise exception 'المستند معتمد في وافق؛ التسوية مؤجلة لح��ن الربط'; end if;
+ if b.accounting_confirmed then raise exception 'المستند معتمد في وافق؛ التسوية مؤجلة لحين الربط'; end if;
  if _action='discount_edit' then
   select coalesce(sum(amount),0) into used from sf_applied where obligation_id=b.id and active and id<>a.id;
   if _amount is null or _amount<0 or _amount='NaN'::numeric or _amount+used>b.amount then raise exception 'الخصم يتجاوز الرسوم'; end if;

@@ -139,7 +139,7 @@ export function StaffHome({ ctx }: { ctx: AppContext & { schoolId: string } }) {
       const per = tally(enr, (r) => r["section_id"]);
       const sections = secs.map((x) => ({ name: `${x["grades"]?.name ? x["grades"].name + " / " : ""}${x["name"]}`, value: per.get(x["id"]) ?? 0, max: x["capacity"] ?? 0 })).sort((a, b) => b.value - a.value);
       const g = tally(studs, (r) => r["gender"]);
-      const gender = [{ name: t("w28.594"), value: g.get("male") ?? 0 }, { name: t("w28.595"), value: g.get("female") ?? 0 }, { name: t("w28.340"), value: (g.get("—") ?? 0) }].filter((x) => x.value);
+      const gender = [{ name: t("w28.594"), value: g.get("male") ?? 0 }, { name: t("w28.595"), value: g.get("female") ?? 0 }, { name: t("w28.340"), value: (g.get("���") ?? 0) }].filter((x) => x.value);
       const r = att.filter((a) => a["date"] === todayIso);
       const today = { present: r.filter((a) => a["status"] === "present").length, late: r.filter((a) => a["status"] === "late").length, absent: r.filter((a) => a["status"] === "absent" || a["status"] === "in_school_absent").length };
       const now = Date.now();

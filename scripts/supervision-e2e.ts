@@ -163,7 +163,7 @@ async function main() {
   const sub1 = await sup.c.rpc("sv_rec_act", { _id: r1, _rev: g1.rev + 1, _action: "submit", _text: null }); check("«لا ينطبق» without reason refused", err(sub1, /سبب «لا ينطبق»/), sub1.error);
   full.obs.o4.reason = "لا يوجد تقويم في هذه الحصة";
   // ---- 8. stale concurrent edit ----
-  const stale = await sup.c.rpc("sv_rec_save", { _id: r1, _rev: g1.rev, _p: { data: { lesson: "قديم" } } }); check("stale edit refused", err(stale, /��غيّر/), stale.error);
+  const stale = await sup.c.rpc("sv_rec_save", { _id: r1, _rev: g1.rev, _p: { data: { lesson: "قديم" } } }); check("stale edit refused", err(stale, /تغيّر/), stale.error);
   const afterStale = must(await sup.c.rpc("sv_rec_get", { _id: r1 }), "g") as any; check("stale edit lost nothing", afterStale.data.lesson === "الخلية" && afterStale.data.feedback, afterStale.data.lesson);
   check("complete save", !(await sup.c.rpc("sv_rec_save", { _id: r1, _rev: afterStale.rev, _p: { data: full } })).error);
   const sub2 = await sup.c.rpc("sv_rec_act", { _id: r1, _rev: afterStale.rev + 1, _action: "submit", _text: null }); check("complete visit submitted", !sub2.error, sub2.error);

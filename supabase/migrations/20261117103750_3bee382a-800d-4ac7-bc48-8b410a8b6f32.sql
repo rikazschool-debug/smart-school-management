@@ -25,7 +25,7 @@ begin
     {"title":"أداء المقدم","fields":[
       {"key":"q1","label":"كان عرض المحتوى واضحًا ومنظمًا","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
       {"key":"q3","label":"أظهر المقدم تمكنًا من المحتوى","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
-      {"key":"q4","label":"ربط المحتوى بأمثلة من الصف","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
+      {"key":"q4","label":"ربط المحتوى بأمثلة من الصف","type":"select","required":true,"options":["موافق","محا��د","غير موافق","لا ينطبق"]},
       {"key":"q2","label":"تفاعل مع المشاركين وأشركهم","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
       {"key":"q5","label":"أدار الوقت والأنشطة بفاعلية","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
       {"key":"q6","label":"أجاب عن الأسئلة بوضوح","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]}]},
@@ -185,7 +185,7 @@ begin
    "spec":{"approve":"principal","create":["supervisor","principal","dept_head"],"steps":true,"sections":[
     {"title":"الاجتماع","fields":[
       {"key":"meeting_kind","label":"نوع الاجتماع","type":"select","required":true,"options":["اجتماع مدرسي","اجتماع إشرافي","مجتمع تعلم","اجتماع المجموعة"],"help":"محاضر المجموعة يعتمدها المالك أو مفوّضه."},
-      {"key":"held_at","label":"و��ت الانعقاد","type":"datetime","required":true},
+      {"key":"held_at","label":"وقت الانعقاد","type":"datetime","required":true},
       {"key":"place","label":"المكان أو الرابط","type":"text"},
       {"key":"agenda","label":"جدول الأعمال","type":"list","required":true},
       {"key":"attendees","label":"الحضور","type":"textarea","required":true},

@@ -251,7 +251,7 @@ declare c record; m record; begin
   if m is null or not conv_access_ok(_conv) then return 'لست عضوًا في هذه المحادثة'; end if;
   if c.status='archived' then return 'المحادثة مؤرشفة؛ الإرسال متوقف'; end if;
   if c.expires_at is not null and c.expires_at < current_date then return 'انتهت مدة هذه المجموعة'; end if;
-  if c.kind='group' and c.post_policy='moderators' and m.role not in ('owner','moderator') then return 'النشر في هذه المجموعة ل��مش��فين فقط'; end if;
+  if c.kind='group' and c.post_policy='moderators' and m.role not in ('owner','moderator') then return 'النشر في هذه المجموعة للمشرفين فقط'; end if;
   if c.kind='family' and not _family_ok(c.student_id, c.guardian_id, c.staff_user_id, c.staff_kind) then return 'انتهت العلاقة التعليمية أو الأسرية التي قامت عليها المحادثة؛ متاحة للقراءة فقط'; end if;
   if c.kind='direct' then
     if not coalesce((select staff_direct_enabled from comm_settings where school_id=c.school_id), true) and not can_manage_school(c.school_id) then return 'أوقفت الإدارة الر��ائ�� الخاصة بين الموظفين؛ مجموعات العمل متاحة'; end if;
@@ -842,7 +842,7 @@ declare c record; n int := 0; u uuid; begin
   if c is null or not can_manage_school(c.school_id) or c.status<>'published' then raise exception 'غير مصرح'; end if;
   for u in select r.user_id from circular_recipients r where r.circular_id=_id and r.ack_required_version is not null
       and not exists(select 1 from circular_acks a where a.circular_id=_id and a.user_id=r.user_id and a.version>=r.ack_required_version) loop
-    perform _notify(u, c.school_id, 'circular', 'تذكير: إقرار مطلوب عل�� تعميم ' || c.title, null, '/app/communication?tab=circulars&circular=' || _id, 'circ-remind:' || _id || ':' || c.version || ':' || current_date);
+    perform _notify(u, c.school_id, 'circular', 'تذكير: إقرار مطلوب على تعميم ' || c.title, null, '/app/communication?tab=circulars&circular=' || _id, 'circ-remind:' || _id || ':' || c.version || ':' || current_date);
     n := n + 1;
   end loop;
   return n;

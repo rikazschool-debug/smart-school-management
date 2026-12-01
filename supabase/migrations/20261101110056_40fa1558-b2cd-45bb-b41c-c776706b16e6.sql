@@ -495,7 +495,7 @@ create or replace function public.record_return(_student uuid, _note text) retur
 declare s students; last gate_movements;
 begin
   select * into s from students where id=_student;
-  if s.id is null or not public.att_gate(s.school_id) then raise exception 'غير مصرح'; end if;
+  if s.id is null or not public.att_gate(s.school_id) then raise exception 'غي�� مصرح'; end if;
   select * into last from gate_movements where student_id=_student and date=public.school_today() order by at desc limit 1;
   if last.id is null or last.kind <> 'out' then raise exception 'لا يوجد خروج مسجل اليوم لهذا الطالب'; end if;
   insert into gate_movements(school_id, student_id, date, kind, by_user, note) values (s.school_id, _student, public.school_today(), 'return', auth.uid(), _note);

@@ -51,7 +51,7 @@ export function downloadTemplate(kind: ImportKind) {
   wb.Workbook = { Views: [{ RTL: true }] };
   XLSX.utils.book_append_sheet(wb, ws, "البيانات");
   XLSX.utils.book_append_sheet(wb, help, "تعليمات");
-  XLSX.writeFile(wb, `قالب-${s.title}.xlsx`);
+  XLSX.writeFile(wb, `قا��ب-${s.title}.xlsx`);
 }
 
 /** Reads the first sheet without evaluating anything. Formula cells inside the data range are reported (row/column)

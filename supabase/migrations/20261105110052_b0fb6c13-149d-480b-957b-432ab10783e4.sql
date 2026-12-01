@@ -330,7 +330,7 @@ begin
     if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اكتب سبب الإلغاء'; end if;
     if exists(select 1 from hr_pay_lines l join hr_pay_runs r on r.id=l.run_id where l.employee_id=d.employee_id and r.status in ('finance_review','approved')
         and l.items @> jsonb_build_array(jsonb_build_object('ref', d.id::text))) then
-      if d.mode='once' then raise exception 'ا��قرار داخل مسير قيد المراجعة أو معتمد؛ لا يُلغى، أضف قرارًا معاكسًا'; end if;
+      if d.mode='once' then raise exception 'القرار داخل مسير قيد المراجعة أو معتمد؛ لا يُلغى، أضف قرارًا معاكسًا'; end if;
       -- monthly: stop from next month instead of erasing used months
       update hr_decisions set to_month=(select max(r.month) from hr_pay_lines l join hr_pay_runs r on r.id=l.run_id where l.employee_id=d.employee_id and r.status in ('finance_review','approved') and l.items @> jsonb_build_array(jsonb_build_object('ref', d.id::text))),
         cancel_reason=btrim(_reason), cancelled_by=auth.uid(), cancelled_at=now(), rev=rev+1 where id=_id;
@@ -676,7 +676,7 @@ begin
       if r.payment_status='paid' then raise exception 'المسير مدفوع'; end if;
       update hr_pay_runs set payment_status='paid', payment_ref=btrim(_ref), paid_by=auth.uid(), paid_at=now(), rev=rev+1 where id=_id;
     end if;
-  else raise exception 'إ��راء غير معروف'; end if;
+  else raise exception 'إجراء غير معروف'; end if;
   perform _hr_log(r.org_id,'pay_run',_id,_action,null,case when _ref is not null then jsonb_build_object('ref',btrim(_ref)) end,_reason);
 end $$;
 

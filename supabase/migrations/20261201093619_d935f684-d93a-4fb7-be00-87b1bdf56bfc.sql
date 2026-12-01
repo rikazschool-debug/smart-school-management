@@ -141,7 +141,7 @@ CREATE OR REPLACE FUNCTION public.subject_save(_school uuid,_year uuid,_stage uu
 DECLARE i uuid; n text:=regexp_replace(trim(coalesce(_name,'')),'\s+',' ','g');
 BEGIN
  IF n='' OR length(n)>150 THEN RAISE EXCEPTION 'اسم المقرر مطلوب'; END IF;
- IF NOT EXISTS(SELECT 1 FROM academic_years WHERE id=_year AND school_id=_school AND available) OR NOT year_allowed(_year) THEN RAISE EXCEPTION '��لعام غير متاح لهذه المدرسة' USING errcode='42501'; END IF;
+ IF NOT EXISTS(SELECT 1 FROM academic_years WHERE id=_year AND school_id=_school AND available) OR NOT year_allowed(_year) THEN RAISE EXCEPTION 'العام غير متاح لهذه المدرسة' USING errcode='42501'; END IF;
  IF _id IS NULL AND (_stage IS NULL OR _grade IS NULL) THEN RAISE EXCEPTION 'اختر المرحلة والصف من تهيئة المدرسة والعام'; END IF;
  IF _grade IS NOT NULL AND _stage IS NULL THEN RAISE EXCEPTION 'اختر المرحلة قبل الصف'; END IF;
  IF _stage IS NOT NULL AND NOT EXISTS(SELECT 1 FROM school_year_stages x JOIN stages s ON s.id=x.stage_id WHERE x.school_id=_school AND x.year_id=_year AND x.stage_id=_stage AND s.school_id=_school) THEN RAISE EXCEPTION 'المرحلة غير مهيأة في المدرسة والعام المحددين'; END IF;
