@@ -118,7 +118,7 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' && isset( $_POST['almalki_register_no
                                . "عزيزي/عزيزتي {$parent_name}،\n\n"
                                . "تم استلام طلب تسجيل {$student_name} في {$school} بنجاح.\n"
                                . "سيتواصل معك فريقنا في أقرب وقت.\n\n"
-                               . "مجموعة الم��لكي التعليمية\n" . home_url();
+                               . "مجموعة المالكي التعليمية\n" . home_url();
                     wp_mail( $email, $c_subject, $c_message, array( 'Content-Type: text/plain; charset=UTF-8' ) );
                 }
 
@@ -376,7 +376,7 @@ $post_school = $_POST['school'] ?? '';
           </div>
           <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;">
             <?php foreach([
-              'اجتياز الطالب لاختبارات القبول و��لمقابلة الشخصية.',
+              'اجتياز الطالب لاختبارات القبول والمقابلة الشخصية.',
               'توفر مقاعد شاغرة في المرحلة أو الصف المطلوب.',
               'الالتزام بسداد الرسوم الدراسية وفق الجداول المحددة.',
               'تقديم جميع المستندات المطلوبة بشكل كامل وصحيح.',

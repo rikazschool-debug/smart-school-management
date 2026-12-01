@@ -15,7 +15,7 @@ BEGIN
   IF NOT can_manage_students(_school) THEN RAISE EXCEPTION 'لا تملك صلاحية إدارة الطلاب'; END IF;
   IF nm = '' THEN RETURN jsonb_build_object('action','error','reason','اسم ولي الأمر مطلوب'); END IF;
   IF nid IS NULL OR nid !~ '^[12]\d{9}$' THEN RETURN jsonb_build_object('action','error','reason','هوية ولي الأمر 10 أرقام تبدأ بـ1 أو 2'); END IF;
-  IF ph IS NULL THEN RETURN jsonb_build_object('action','error','reason','الجوال المعتمد غير صالح (05XXXXXXXX)'); END IF;
+  IF ph IS NULL THEN RETURN jsonb_build_object('action','error','reason','الجوال ��لمعتمد غير صالح (05XXXXXXXX)'); END IF;
   IF em IS NOT NULL AND em !~ '^[^\s@]+@[^\s@]+\.[^\s@]+$' THEN RETURN jsonb_build_object('action','error','reason','بريد غير صالح'); END IF;
   IF rel NOT IN ('father','mother','brother','sister','other') THEN RETURN jsonb_build_object('action','error','reason','صلة القرابة: أب / أم / أخ / أخت / أخرى'); END IF;
   IF snid IS NULL AND scs IS NULL THEN RETURN jsonb_build_object('action','error','reason','أدخل هوية الابن أو رقمه في C‑Smart'); END IF;

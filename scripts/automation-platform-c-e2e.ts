@@ -47,7 +47,7 @@ try {
   owner = await user("owner");
   const U: any[] = []; for (const t of ["pr", "vp", "te", "acc", "hr", "m1", "m2", "outsider", "ownerb"]) U.push(await user(t));
   const [pr, vp0, te0, acc, hrU, m1, m2, outsider, ownerB] = U; vp = vp0; te = te0;
-  org = (await owner.c.rpc("create_organization", { _org_name: "أتمتة C", _school_name: "فرع C" })).data; orgs.push(org);
+  org = (await owner.c.rpc("create_organization", { _org_name: "أ��متة C", _school_name: "فرع C" })).data; orgs.push(org);
   S = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(S);
   const orgB = (await ownerB.c.rpc("create_organization", { _org_name: "أخرى C", _school_name: "فرع" })).data; orgs.push(orgB);
   const SB = (await ownerB.c.from("schools").select("id").eq("org_id", orgB).single()).data!.id; tr.addSchool(SB);
