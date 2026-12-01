@@ -400,7 +400,7 @@ begin
       lim := _pc_limit(r.org_id, me);
       if lim is not null and r.kind in ('topup','purchase','adjust') and abs(r.amount) > lim then raise exception 'المبلغ يتجاوز حد اعتمادك (% ريال)', lim; end if;
       if r.kind = 'adjust' then
-        if c.status not in ('disbursed','settling') then raise exception 'العهدة ليست مفتوحة'; end if;
+        if c.status not in ('disbursed','settling') then raise exception 'ال��هدة ليست مفتوحة'; end if;
         select * into b from _pc_bal(c.id);
         if b.book + r.amount < b.pending then raise exception 'العجز يتجاوز الرصيد بعد المعلّق'; end if;
         insert into pc_moves(org_id, custody_id, kind, amount, ref, doc_date, note, actor)
@@ -523,7 +523,7 @@ begin
   if _amount > b.available then raise exception 'المبلغ يتجاوز المتاح (% ريال)', b.available; end if;
   if _method is null or _method not in ('cash','transfer','cheque','other') then raise exception 'طريقة الإعادة مطلوبة'; end if;
   if _file is null or not exists(select 1 from files where id=_file and source_type='pc' and category='custody' and source_id=_custody and uploaded_by=me) then raise exception 'إثبات الاستلام مطلوب'; end if;
-  if _doc_date is null or _doc_date > _pc_today() then raise exception 'تاريخ ا��استلام غير صالح'; end if;
+  if _doc_date is null or _doc_date > _pc_today() then raise exception 'تاريخ الاستلام غير صالح'; end if;
   insert into pc_moves(org_id, custody_id, kind, amount, ref, method, file_id, doc_date, note, actor, idem_key)
     values (c.org_id, c.id, 'return', -_amount, _pc_ref(c.org_id, 'move', 'MV'), _method, _file, _doc_date, coalesce(nullif(btrim(coalesce(_note,'')),''), 'إعادة المتبقي للإدارة'), me, _key) returning id into mid;
   perform _pc_log(c.org_id, 'custody', c.id, 'return_cash', null, jsonb_build_object('move', mid, 'amount', _amount), _note);

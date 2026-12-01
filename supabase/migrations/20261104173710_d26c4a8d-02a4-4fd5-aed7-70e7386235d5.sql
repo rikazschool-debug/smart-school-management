@@ -1,7 +1,7 @@
 -- ===== permission catalog: HR area becomes active with one section =====
 do $$ declare d text; begin
   d := pg_get_functiondef('public.perm_catalog()'::regprocedure);
-  d := replace(d, $q$jsonb_build_object('key','hr','label','الموارد البشرية','soon',true))$q$, $q$jsonb_build_object('key','hr','label','الموارد البشرية'))$q$);
+  d := replace(d, $q$jsonb_build_object('key','hr','label','الموارد البشرية','soon',true))$q$, $q$jsonb_build_object('key','hr','label','ال��وارد البشرية'))$q$);
   d := replace(d, $q$      jsonb_build_object('key','procurement',$q$, $q$      jsonb_build_object('key','hr_employees','label','ملفات الموظفين','parent','hr','actions',jsonb_build_array('view','sensitive','create','edit','export'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض ملفات الموظفين وتعييناتهم','sensitive','عرض البيانات الحساسة (الهوية وتاريخ الميلاد)','create','إضافة موظف وربطه بحسابه أو سجل المعلم','edit','تعديل الملف والتعيينات','export','تصدير قائمة الموظفين'),'sensitive',true),
       jsonb_build_object('key','procurement',$q$);
@@ -219,7 +219,7 @@ declare e hr_employees; old jsonb; nid text := nullif(regexp_replace(coalesce(_p
   st text := coalesce(nullif(_p->>'status',''),'active'); sens boolean; no text := nullif(btrim(coalesce(_p->>'employee_no','')),''); new_id uuid;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
-  if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
+  if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية م��قوف لهذه المؤسسة'; end if;
   if nullif(btrim(coalesce(_p->>'full_name','')),'') is null then raise exception 'الاسم مطلوب'; end if;
   if nid is not null and nid !~ '^[0-9]{5,20}$' then raise exception 'رقم الهوية يقبل أرقامًا فقط (5–20 خانة)'; end if;
   if st not in ('active','suspended','ended') then raise exception 'حالة غير صحيحة'; end if;

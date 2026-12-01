@@ -81,7 +81,7 @@ begin
     select * into r from pc_requests where id=_id and org_id=_org and kind='need' for update;
     if r.id is null or r.created_by <> me then raise exception 'غير مصرح' using errcode='42501'; end if;
     if r.status <> 'draft' then raise exception 'لا يُعدّل الطلب بعد اعتماده'; end if;
-    if r.rev <> _rev then raise exception 'تغيّر السجل؛ ��دّ�� الصفحة'; end if;
+    if r.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
     v_school := r.school_id;
   else
     v_school := nullif(_d->>'school_id','')::uuid;

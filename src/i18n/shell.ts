@@ -92,7 +92,7 @@ export const shellEn: Dict = {
   "الدخول بالهوية أو الإقامة ثم رمز تحقق يصل إلى الجوال المعتمد.": "Sign in with national ID or iqama, then a verification code sent to the registered mobile.",
   "تعذّر": "Failed", "إنشاء حساب الدخول": "Create login account", "إصدار كلمة مرور أولية جديدة يوقف دخول الطالب الحالي حتى يغيّرها. متابعة؟": "Issuing a new initial password blocks the student's current login until they change it. Continue?",
   "إصدار": "Issue", "استعادة الحساب (كلمة مرور أولية جديدة)": "Recover account (new initial password)", "إصدار كلمة مرور أولية": "Issue initial password",
-  "سلّمها للطالب الآن — لن تظهر مرة أخرى ولا تُحفظ:": "Hand it to the student now. It will not be shown again or stored:", "ا��م الدخول (رقم الهوية): ": "Login name (ID number): ", "كلمة المرور الأولية: ": "Initial password: ",
+  "سلّمها للطالب الآن — لن تظهر مرة أخرى ولا تُحفظ:": "Hand it to the student now. It will not be shown again or stored:", "اسم الدخول (رقم الهوية): ": "Login name (ID number): ", "كلمة المرور الأولية: ": "Initial password: ",
   "نُسخت": "Copied", "نسخ": "Copy", "اختر مدرسة من شريط السياق أولًا": "Choose a school from the context bar first", "شعار المدرسة": "School logo",
   // errors
   "الاسم المعروض غير متاح": "Display name is not available",
@@ -144,7 +144,7 @@ export const shellEn: Dict = {
   "يناير": "January", "فبراير": "February", "مارس": "March", "أبريل": "April", "مايو": "May", "يونيو": "June", "يوليو": "July", "أغسطس": "August", "سبتمبر": "September", "أكتوبر": "October", "نوفمبر": "November", "ديسمبر": "December",
   "الكادر التعليمي والإداري ": "Teaching & admin staff", "الرقم الوظيفي": "Employee no.", "الاسم": "Name", "الهوية": "National ID", "رقم الجوال": "Mobile", "المسمى الوظيفي ": "Job title", "الإسناد": "Assignment",
   "بحث في الكادر": "Search staff", "إجراءات المحددين": "Actions for selected", "لا يوجد موظفون مكلّفون بهذه المدرسة في الموارد البشرية": "No HR employees are assigned to this school", "تحديد الكادر المعروض": "Select shown staff",
-  "الحالة": "Status", "تصدير": "Export", "المحددون": "Selected", "تعذّر تحميل الوسوم وإجراءات التعديل": "Could not load tags and edit actions",
+  "الحالة": "Status", "تصدير": "Export", "ا��مح��دون": "Selected", "تعذّر تحميل الوسوم وإجراءات التعديل": "Could not load tags and edit actions",
   "تنزيل القالب": "Download template", "تنزيل تقرير النتائج": "Download results report", "دفعة جديدة": "New batch", "تنزيل القالب الفارغ": "Download blank template", "تنزيل تقرير الأخطاء": "Download errors report",
   "الجهة": "Organization", "تاريخ التصدير": "Export date", "بدون": "None", "عدد السجلات": "Record count", "البيانات": "Data", "لا توجد سجلات مطابقة للفلاتر المحددة": "No records match the selected filters", "تابع": "continued", "اسمح بالنوافذ المنبثقة للطباعة": "Allow pop-up windows to print", "حُفظ التغيير لـ": "Change saved for", "من الكادر": "staff member(s)", "تعديل الإسناد": "Edit assignment", "إدارة الوسوم": "Manage tags", "من الكادر المحدد": "selected staff member(s)", " · يُحفظ في البيانات الوظيفية للموظف. اتركه فارغًا لمسحه.": " · Saved in the employee's job data. Leave empty to clear it.", "الإسناد الجديد": "New assignment", "سبب التعديل": "Reason for change", "الإجراء": "Action", "إضافة وسم": "Add tag", "إزالة وسم": "Remove tag", "اختر الوسم": "Choose tag", "لا توجد وسوم متاحة": "No tags available",
   "ينقص: ": "Missing: ",

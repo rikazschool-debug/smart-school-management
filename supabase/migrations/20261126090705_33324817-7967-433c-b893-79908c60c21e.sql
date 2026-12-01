@@ -78,7 +78,7 @@ begin
    select st.id, st.school_id, st.yname||':'||tm||':'||fk||bk,
      jsonb_build_object('student',st.id,'student_name',st.nm,'guardian_name',gu.gname,'school',st.school_id,'school_name',st.sname,
        'stage',en.sgid,'stage_name',en.sgn,'grade',en.gid,'grade_name',en.gn,'section',en.sec,'section_name',en.secn,
-       'year_name',st.yname,'term_label',case tm when '1' then 'الفصل الأول' when '2' then 'الفصل الثاني' else 'العام كاملًا' end,
+       'year_name',st.yname,'term_label',case tm when '1' then 'الفصل الأول' when '2' then '��لفصل الثاني' else 'العام كاملًا' end,
        'student_status',st.status,'fin_ready',ag.student_id is not null,'previous_balance',pv.prev,'label',st.nm,'link','/app/finance')
      || case when ag.student_id is null then '{}'::jsonb else jsonb_build_object('original',coalesce(ag.original,0),'discount',coalesce(ag.discount,0),'net',coalesce(ag.net,0),
        'tuition_net',ag.tuition_net,'transport_net',ag.transport_net,'paid',coalesce(ag.paid,0),'remaining',coalesce(ag.remaining,0),

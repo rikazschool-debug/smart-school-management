@@ -4,7 +4,7 @@ declare me uuid := auth.uid(); org uuid; today date := (now() at time zone 'Asia
 begin
   if me is null then raise exception 'غير مصرح' using errcode='42501'; end if;
   select s.org_id into org from schools s where s.id=_school;
-  if org is null or not exists(select 1 from memberships m where m.user_id=me and m.org_id=org and m.is_active) then raise exception 'غير مصرح' using errcode='42501'; end if;
+  if org is null or not exists(select 1 from memberships m where m.user_id=me and m.org_id=org and m.is_active) then raise exception 'غير مص��ح' using errcode='42501'; end if;
   begin
     pc := pc_tasks(org);
     foreach k in array array['custody_decide','custody_disburse','expense_decide','refund_decide','request_decide','topup_disburse','transfer_accept','settle_close','ack'] loop

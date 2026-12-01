@@ -94,7 +94,7 @@ async function main() {
   const tp = ((await t1.c.rpc("conversation_people", { _conv: gA })).data ?? []) as any[];
   ok("13 teacher still lists all members", tp.some((p) => p.user_id === g2.id) && tp.some((p) => p.user_id === st.id));
   const sr = ((await st2.c.rpc("search_messages", { _q: "ولي أمر " + run, _school: S })).data ?? []) as any[];
-  ok("14 search masks sender for student", sr.length === 1 && sr[0].sender_name === "ولي أ��ر");
+  ok("14 search masks sender for student", sr.length === 1 && sr[0].sender_name === "ولي أمر");
   const srT = ((await t1.c.rpc("search_messages", { _q: "ولي أمر " + run, _school: S })).data ?? []) as any[];
   ok("15 search shows real name to teacher", srT[0]?.sender_name === "ولي شعبتين");
   const rep = by(stv, stv.find((x: any) => x.reply_to === mG)?.id ?? "");
