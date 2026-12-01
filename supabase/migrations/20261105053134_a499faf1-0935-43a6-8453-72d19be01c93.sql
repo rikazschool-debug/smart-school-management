@@ -649,7 +649,7 @@ create or replace function public.hr_leave_list(_org uuid, _f jsonb default '{}'
 declare q text := nullif(btrim(coalesce(_f->>'q','')),'');
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
-  if not section_enabled(_org,'hr') then raise exception 'قسم ��لموارد البشرية موقوف لهذه المؤسسة'; end if;
+  if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
   return coalesce((select jsonb_agg(x order by x->>'start_date' desc) from (
     select _hr_lv_row(r,false) x from hr_leave_requests r join hr_employees e on e.id=r.employee_id
      where r.org_id=_org and _hr_lv_ok(r.employee_id,'view') and e.user_id is distinct from auth.uid()

@@ -279,7 +279,7 @@ begin
     if me not in (c.created_by, c.holder_id) or not _pc_ok(c.org_id, me, 'create', c.school_id, c.holder_id, c.created_by) then raise exception 'غير مصرح' using errcode='42501'; end if;
     nxt := 'submitted';
   elsif _action in ('approve','reject','return') then
-    if c.status <> 'submitted' then raise exception 'العهدة ليست بانتظار القرار'; end if;
+    if c.status <> 'submitted' then raise exception 'العهد�� ليست بانتظار القرار'; end if;
     if me in (c.holder_id, c.created_by) then raise exception 'لا يمكنك البت في عهدة أنت مستلمها أو مقدّمها؛ تبقى بانتظار معتمد آخر'; end if;
     if not _pc_ok(c.org_id, me, 'approve', c.school_id, null, null) then raise exception 'لا تملك صلاحية الاعتماد لهذا الفرع' using errcode='42501'; end if;
     if _action = 'approve' then
@@ -456,7 +456,7 @@ begin
     if nfiles = 0 and st.require_attachment and length(coalesce(e.no_attachment_reason,'')) < 5 then raise exception 'المرفق مطلوب للتقديم، أو اكتب سبب الاستثناء'; end if;
     if c.id is not null then
       select * into b from _pc_bal(c.id, _id);
-      if e.total > b.available then raise exception 'المبلغ يتجاوز المتاح التقديري (% ريال)؛ استخدم مسار «من ما�� الموظف» أو اطلب تعزيزًا', b.available; end if;
+      if e.total > b.available then raise exception 'المبلغ يتجاوز المتاح التقديري (% ريال)؛ استخدم مسار «من مال الموظف» أو اطلب تعزيزًا', b.available; end if;
     end if;
     nxt := 'submitted';
   elsif _action = 'review' then

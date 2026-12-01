@@ -152,7 +152,7 @@ try {
   const gm = ((await admin.from("memberships").select("role, is_active").eq("user_id", gu.id).eq("org_id", org)).data ?? []).map((x) => x.role).sort();
   const sg = (await admin.from("student_guardians").select("id").eq("guardian_id", gid)).data ?? [];
   check("still a guardian with his child; counselor role added", JSON.stringify(gm) === JSON.stringify(["counselor", "guardian"]) && sg.length === 1, [gm, sg.length]);
-  const again = await owner.c.rpc("hr_employee_link_guardian", { _org: org, _uid: gu.id, _base: "counselor", _p: { full_name: "ولي أمر موظف", school_id: A, national_id: gnid, phone: gph }, _reason: "استيراد" });
+  const again = await owner.c.rpc("hr_employee_link_guardian", { _org: org, _uid: gu.id, _base: "counselor", _p: { full_name: "ولي أمر م��ظف", school_id: A, national_id: gnid, phone: gph }, _reason: "استيراد" });
   check("re-import does not create a second file", ((await admin.from("hr_employees").select("id").eq("org_id", org).eq("user_id", gu.id)).data ?? []).length === 1, again.error);
   const hrNo = await hr2.c.rpc("hr_employee_link_guardian", { _org: org, _uid: gu.id, _base: "counselor", _p: { full_name: "x", school_id: A, national_id: gnid, phone: gph } });
   check("linking needs the sensitive-data permission", !!hrNo.error, hrNo.error);

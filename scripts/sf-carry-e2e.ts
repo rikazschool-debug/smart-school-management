@@ -84,7 +84,7 @@ check("teacher cannot use a credit balance", !!tc.error);
 const big = await owner.c.rpc("sf_credit_use", { _student: P, _request_key: crypto.randomUUID(), _source: o1, _target: target, _amount: 1500, _reason: "أكثر من المتاح" });
 check("using more credit than available is refused", !!big.error);
 const ck = crypto.randomUUID();
-must(await owner.c.rpc("sf_credit_use", { _student: P, _request_key: ck, _source: o1, _target: target, _amount: 600, _reason: "تسو��ة رصيد دائن" }), "credit use");
+must(await owner.c.rpc("sf_credit_use", { _student: P, _request_key: ck, _source: o1, _target: target, _amount: 600, _reason: "تسوية رصيد دائن" }), "credit use");
 must(await owner.c.rpc("sf_credit_use", { _student: P, _request_key: ck, _source: o1, _target: target, _amount: 600, _reason: "تسوية رصيد دائن" }), "credit retry");
 f = must(await owner.c.rpc("sf_get", { _student: P, _year: Y }), "get y3");
 const t1 = f.obligations.find((o: any) => o.id === target);

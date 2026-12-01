@@ -18,7 +18,7 @@ const stamp = () => new Date().toLocaleString("ar-SA-u-ca-gregory-nu-latn", { ti
 const fileName = (t: string, ext: string) => `${t.replace(/[\\/:*?"<>|]/g, "-")}-${new Date().toISOString().slice(0, 10)}.${ext}`;
 const metaLines = (m: ExportMeta, n: number) => [
   `${tl("الجهة")}: ${m.school ?? "—"}`, `${tl("تاريخ التصدير")}: ${stamp()}`, ...(m.details ?? [`${tl("الفلاتر")}: ${m.filters.join("، ") || tl("بدون")}`]),
-  ...(m.note ? [m.note] : []), ...(m.count === false ? [] : [`${tl("عدد الس��لات")}: ${n}`]),
+  ...(m.note ? [m.note] : []), ...(m.count === false ? [] : [`${tl("عدد السجلات")}: ${n}`]),
 ];
 
 /** "٥٬٠٠٠٫٠٠ ر.س" / "-1,250.50 ر.س" → 5000 / -1250.5; anything without the riyal sign stays text (IDs, phones). */

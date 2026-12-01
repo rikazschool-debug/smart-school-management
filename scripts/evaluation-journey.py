@@ -92,7 +92,7 @@ async def main():
         check("15b owner evaluation menu shows only evaluation sub-sections", await oside.get_by_role("link", name="التقييم الشهري").count() == 1 and await oside.get_by_role("link", name="الإعداد الأكاديمي").count() == 0 and await oside.get_by_role("link", name="المعلمون").count() == 0)
         await o.screenshot(path=SH + "5a_owner_menu.png")
         await o.goto(B + "/app/evaluation?tab=forms"); await o.wait_for_timeout(2500)
-        sec = o.locator("section").filter(has_text="تقييم ولي ا��أمر للمعلم")
+        sec = o.locator("section").filter(has_text="تقييم ولي الأمر للمعلم")
         await sec.get_by_role("button").first.click(); await o.wait_for_timeout(800)
         await o.get_by_role("button", name="حذف").last.click()
         await o.get_by_role("button", name="معاينة").click(); await o.wait_for_timeout(400)

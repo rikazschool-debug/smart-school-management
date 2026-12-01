@@ -115,7 +115,7 @@ try {
   check("12 public page shows course + external fields only", pg.state === "open" && pg.form.version === 1 && pg.form.fields.some((f: any) => f.id === "gphone"), pg?.state);
   check("13 public functions not callable by signed-in users", !!(await R(g1, "_evt_public_get", { _token: TOK })).e);
 
-  const sub = (name: string, phone: string, key: string, bd = "2014-05-01", v = 1, ip = "ip-a") => admin.rpc("_evt_public_submit", { _token: TOK, _ip: ip, _version: v, _client_key: key, _answers: { pname: name, bdate: bd, gphone: phone, level: "مبتدئ", agree: true } }).then((r) => r.data as any);
+  const sub = (name: string, phone: string, key: string, bd = "2014-05-01", v = 1, ip = "ip-a") => admin.rpc("_evt_public_submit", { _token: TOK, _ip: ip, _version: v, _client_key: key, _answers: { pname: name, bdate: bd, gphone: phone, level: "مب��دئ", agree: true } }).then((r) => r.data as any);
   const kA = crypto.randomUUID();
   const a1 = await sub("ريم الخارجية", "0555000111", kA);
   check("14 external application received with reference + track code", a1.ok && /^EV-/.test(a1.ref) && /^[0-9a-f]{48}$/.test(a1.track), a1);
