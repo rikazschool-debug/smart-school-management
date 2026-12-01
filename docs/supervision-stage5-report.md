@@ -59,7 +59,7 @@
 
 ## Batch 4: الملف المهني — implemented and tested on the test DB
 - Tables sv5_portfolio (reference to the source + frozen summary title/date/description only; year/term derived from academic_years/terms; domain; teacher reflection; proposed/returned/verified/withdrawn) and sv5_portfolio_log (append-only). RPC-only sv5_pf_*.
-- Sources: approved supervision records, present attendance in scheduled PD sessions, approved development plans, done improvement actions owned by the teacher. No files or internal notes are copied; «فتح المصدر» shows only when the caller passes the source's own read rule.
+- Sources: approved supervision records, present attendance in scheduled PD sessions, approved development plans, done improvement actions owned by the teacher. No files or internal notes are copied; «فتح الم��در» shows only when the caller passes the source's own read rule.
 - Only the teacher proposes, edits or withdraws; verification/return (with reason) by owner, branch principal or a supervisor whose live assignment covers the teacher — never the teacher. Verified items are immutable; withdrawing frees the source again. Stale revisions refused.
 - UI: «الموارد والتقارير ← الملف المهني», grouped by year → term → domain, filters, queue «بانتظار تحققك», per-item log, Excel/PDF/print with the note that item counts do not indicate quality.
 
@@ -78,7 +78,7 @@
 - UI «الموارد والتقارير ← لوحة المؤشرات»: period and branch filters, cards, drill-down table with links to each record, Excel/PDF/print for the summary and each indicator carrying period, branch and scope.
 
 ### Evidence
-- /tmp/browser/sv449/dash.py (16 PASS): numerator/denominator equal listed rows, hours equal listed sessions, teachers see only own rows, supervisor scope ⊆ principal and limited to assigned branch, user without live assignment gets no supervision scope, other-branch principal refused, period limits, empty period gives «لا تو��د بيانات» vs «لم يُقس», no guidance cases.
+- /tmp/browser/sv449/dash.py (16 PASS): numerator/denominator equal listed rows, hours equal listed sessions, teachers see only own rows, supervisor scope ⊆ principal and limited to assigned branch, user without live assignment gets no supervision scope, other-branch principal refused, period limits, empty period gives «لا توجد بيانات» vs «لم يُقس», no guidance cases.
 - /tmp/browser/sv449/dashui.py: supervisor card 1 من 1 matches its one row, row opens the record, indicator print carries period and note; owner Excel matches server values (10 من 11, «لا توجد بيانات», 8); teacher at 390px shows «لا توجد بيانات»/«لم يُقس», no overflow. Screenshot /mnt/documents/supervision-dashboard.png.
 - Unit: src/test/supervision-dash.test.ts (5).
 

@@ -118,7 +118,7 @@ try {
 
   // ---- 4. academic setup: principal only ----
   const vDep = await v1.c.from("departments").insert({ school_id: S, name: "قسم الوكيل" }).select();
-  const vSub = await v1.c.from("subjects").update({ name: "تعديل" }).eq("id", C[0].subject_id).select();
+  const vSub = await v1.c.from("subjects").update({ name: "��عديل" }).eq("id", C[0].subject_id).select();
   const vTch = await v1.c.from("teachers").update({ full_name: "تغيير" }).eq("id", T[0].id).select();
   const vYear = await v1.c.from("academic_years").insert({ school_id: S, name: "x", start_date: today, end_date: today }).select();
   const vAsg = await v1.c.from("teacher_assignments").insert({ school_id: S, course_id: C[0].id, teacher_id: T[1].id, status: "pending" }).select();

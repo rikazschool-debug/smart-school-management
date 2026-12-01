@@ -89,7 +89,7 @@ async def main():
         await o.get_by_role("button", name="إغلاق").first.click(); await o.wait_for_timeout(800)
         await o.goto(B + "/app/hr?emp=" + json.dumps(E["01013"]["id"])); await o.wait_for_timeout(4000)
         fp = await o.locator("body").inner_text()
-        check("14 employee file shows grouped imported data", all(x in fp for x in ["بيانات الدفع", "SA0380000000608010167512", "مؤسسة كفيل", "P912", "عبدالله بن سعد الحربي"]), fp[:1500])
+        check("14 employee file shows grouped imported data", all(x in fp for x in ["بيانات الدفع", "SA0380000000608010167512", "مؤسسة كفيل", "P912", "عبدا��له بن سعد الحربي"]), fp[:1500])
         await o.screenshot(path=SH + "2_file.png")
         # re-upload: nothing duplicated
         await open_import(o, "employees-row4.xlsx")

@@ -10,7 +10,7 @@ create function public.perm_catalog() returns jsonb language sql stable security
 grant execute on function public.perm_catalog() to authenticated;
 
 insert into public.perm_roles(org_id, key, name, description)
-select null, 'cs_agent', 'مسؤول خدمة العملاء', 'قسم خدمة العملاء: التذاكر المسندة إليه فقط (عرض/رد/تحديث الحا��ة)؛ لا موارد بشرية ولا رواتب ولا تذاكر الآخرين'
+select null, 'cs_agent', 'مسؤول خدمة العملاء', 'قسم خدمة العملاء: التذاكر المسندة إليه فقط (عرض/رد/تحديث الحالة)؛ لا موارد بشرية ولا رواتب ولا تذاكر الآخرين'
 where not exists (select 1 from public.perm_roles where org_id is null and key='cs_agent');
 insert into public.perm_role_grants(role_id, section, action, scope)
 select r.id, 'customer_service', 'handle', 'branch' from public.perm_roles r

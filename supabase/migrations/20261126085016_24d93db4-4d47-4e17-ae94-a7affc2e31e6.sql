@@ -141,7 +141,7 @@ insert into public.au_variables(event_code,key,label,type,options,source,lookup,
  ('ds.hr_docs','expired','منتهية','bool',null,'expires_on < اليوم',null,null,'{group}'),
  ('ds.hr_docs','contract_status','حالة العقد','status','{draft,pending,active,terminated}','hr_contracts.status',null,null,'{group}'),
  ('ds.hr_docs','renewed','مجدد بعقد مقبول','bool',null,'_hrc_renewed_ok',null,null,'{group}'),
- ('ds.hr_docs','under_review','نسخة جديدة قيد المراجعة','bool',null,'hr_document_versions.status',null,null,'{group}'),
+ ('ds.hr_docs','under_review','نسخة جديدة قيد ��لمراجعة','bool',null,'hr_document_versions.status',null,null,'{group}'),
 
  ('ds.admin_tasks','school','المدرسة','uuid',null,'adm_tasks.school_id','schools',null,'{group}'),
  ('ds.admin_tasks','school_name','اسم المدرسة','text',null,'schools.name',null,null,'{}'),

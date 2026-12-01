@@ -140,7 +140,7 @@ const ar: Dict = {
   "hr.asr.lost": "توثيق فقد",
   "hr.asr.makeAvailable": "إعادة متاح",
   "hr.asr.newItem": "صنف جديد",
-  "hr.asr.noAutoDeduct": "لا يُخصم أي مبلغ تلقائيًا؛ أي تحميل مالي يمر بقرار مستقل في الرواتب.",
+  "hr.asr.noAutoDeduct": "لا يُخصم أي مبلغ تلقائيًا؛ أي تحميل مالي ي��ر بقرار مستقل في الرواتب.",
   "hr.asr.noteAria": "ملاحظة",
   "hr.asr.notePh": "ملاحظة",
   "hr.asr.openEntry": "مفتوحة",

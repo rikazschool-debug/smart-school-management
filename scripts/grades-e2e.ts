@@ -290,7 +290,7 @@ try {
   check("preview explains why: unpublished grade / not submitted", pvs(s2.id)?.lacking?.[0]?.reason === "unpublished" && pvs(s3.id)?.lacking?.length === 2 && pvs(s3.id).lacking[0].reason === "not_submitted", { s2: pvs(s2.id)?.lacking, s3: pvs(s3.id)?.lacking });
   const pvSum = (await te.c.rpc("gb_homework_preview", { _gb: G2, _item: hA, _homework: hws, _method: "sum", _missing: "require_all" })).data;
   const ps = (sid: string) => pvSum?.students?.find((x: any) => x.student_id === sid);
-  check("sum + require all: s1 18/30 × 50 = 30; s2 lacks one → not entered (never zero)", Number(ps(s1.id)?.value) === 30 && ps(s2.id)?.value === null, pvSum?.students);
+  check("sum + require all: s1 18/30 × 50 = 30; s2 lacks one ��� not entered (never zero)", Number(ps(s1.id)?.value) === 30 && ps(s2.id)?.value === null, pvSum?.students);
   const dupHw = await te.c.rpc("gb_homework_preview", { _gb: G2, _item: hA, _homework: [hw.data.id, hw.data.id] });
   check("same homework twice in one item rejected", !!dupHw.error);
   const pulled = await te.c.rpc("gb_pull_homework", { _gb: G2, _item: hA, _homework: hws, _method: "sum", _missing: "require_all" });

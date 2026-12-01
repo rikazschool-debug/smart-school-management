@@ -118,7 +118,7 @@
 
 - Outboxes: `acct_outbox` (رسالة «الحساب جاهز»)، `evt_outbox` (الفعاليات)، `sf_outbox` (910 صف `blocked` بانتظار ربط وافق — وافق معطل)، `api_deliveries`.
 - جولات التشغيل: `attendance_tick_runs`, `ev_tick_runs`, `file_cleanup_runs`, `cleanup_alerts`, `sf_carry_runs`, `tt_gen_runs`, `class_group_runs`.
-- مساعد «سن��»: `src/lib/sanad.functions.ts` (`askSanad`، قراءة فقط بعميل RLS للمستخدم، مفتاح `GEMINI_API_KEY`)، و`src/components/sanad.tsx`.
+- مساعد «سند»: `src/lib/sanad.functions.ts` (`askSanad`، قراءة فقط بعميل RLS للمستخدم، مفتاح `GEMINI_API_KEY`)، و`src/components/sanad.tsx`.
 - مكان المركز المقترح: بطاقة جديدة في `src/components/owner-portal.tsx` بجوار بطاقة «التكاملات وواجهات API» (السطر 143)، ومسار `/app/automation` بنفس نمط `/app/integrations` (شريط تبويبات خاص بلا قائمة جانبية، `src/lib/roles.ts` السطر 129).
 
 ---
@@ -271,7 +271,7 @@
 - «سند» يحول نص المستخدم إلى **مسودة قاعدة JSON** مقيدة بالدليل (`au_event_types`/`au_action_types`)، ثم تمر بنفس `au_rule_validate` والمحاكاة والاعتماد.
 - لا يُستدعى الذكاء الاصطناعي أثناء التنفيذ إطلاقًا؛ المحرك حتمي.
 - لا تُفعَّل أي قاعدة مقترحة دون مراجعة واعتماد مدير النظام. يُسجل مصدر المسودة `origin='sanad'`.
-- النموذج: Lovable AI Gateway أو المفتاح الحالي `GEMINI_API_KEY` المستخدم في `askSanad` — قرار يُتخذ في المرحلة 8.
+- النموذج: Lovable AI Gateway أو المفتاح الحالي `GEMINI_API_KEY` ا��مستخدم في `askSanad` — قرار يُتخذ في المرحلة 8.
 
 ---
 
