@@ -55,7 +55,7 @@ try {
   const e1 = (await ins("enrollments", { school_id: s0, student_id: k1, section_id: A, year_id: y, start_date: "2026-08-20" })).id;
   const e2 = (await ins("enrollments", { school_id: s0, student_id: k2, section_id: A, year_id: y, start_date: "2026-08-20" })).id;
   await ins("enrollments", { school_id: s0, student_id: k3, section_id: C, year_id: y, start_date: "2026-08-20" });
-  const G = (await ins("guardians", { school_id: s0, user_id: users.g1, full_name: "ولي الأخوين" })).id;
+  const G = (await ins("guardians", { school_id: s0, user_id: users.g1, full_name: "��لي الأخوين" })).id;
   const GX = (await ins("guardians", { school_id: s0, user_id: users.gx, full_name: "ولي آخر" })).id;
   must(await admin.from("student_guardians").insert([
     { school_id: s0, student_id: k1, guardian_id: G, relationship: "father", can_follow: true, verified: true },

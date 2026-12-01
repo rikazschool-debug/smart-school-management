@@ -92,7 +92,7 @@
 | المالية والمحاسبة | طلبات المشتريات والعهد | `procurement_requests` | منفّذ ومختَبَر | ds.api.procurement_requests | _api_rows_all:procurement_requests |
 | إدارة المدارس | وثائق المجموعة وتواريخ انتهائها | `org_documents` | مغطى بمصدر قائم | ds.org_docs | مرتبط عبر «وثائق المجموعة والمدارس» |
 | المالية والمحاسبة | فواتير المصروفات | `procurement_expenses` | منفّذ ومختَبَر | ds.api.procurement_expenses | _api_rows_all:procurement_expenses |
-| المالية والمحاس��ة | العهد المالية | `custodies` | منفّذ ومختَبَر | ds.api.custodies | _api_rows_all:custodies |
+| المالية والمحاسبة | العهد المالية | `custodies` | منفّذ ومختَبَر | ds.api.custodies | _api_rows_all:custodies |
 | النقل المدرسي وصيانة المركبات | الباصات | `buses` | منفّذ ومختَبَر | ds.api.buses | _api_rows_all:buses |
 | النقل المدرسي وصيانة المركبات | طلبات صيانة الباصات | `bus_maintenance` | مغطى بمصدر قائم | ds.maintenance | مرتبط عبر «صيانة المباني والمركبات» |
 | النقل المدرسي وصيانة المركبات | تصنيفات الصيانة | `maint_categories` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |

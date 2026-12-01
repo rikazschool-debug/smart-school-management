@@ -971,7 +971,7 @@ create or replace function public.evt_apply_form(_item uuid) returns jsonb
 language plpgsql stable security definer set search_path to 'public' as $$
 declare i evt_items; f evt_forms; begin
   select * into i from evt_items where id=_item;
-  if i.id is null or i.kind <> 'course' or i.audience = 'external' or _evt_reg_state(_item) <> 'open' then raise exception 'التسجيل غير متاح لهذه الدورة'; end if;
+  if i.id is null or i.kind <> 'course' or i.audience = 'external' or _evt_reg_state(_item) <> 'open' then raise exception 'التسجيل غير متاح لهذه ��لدورة'; end if;
   select * into f from evt_forms where item_id=_item;
   return jsonb_build_object('version', f.version, 'fields', _evt_fields_for((select fields from evt_form_versions where form_id=f.id and version=f.version), 'internal'));
 end $$;

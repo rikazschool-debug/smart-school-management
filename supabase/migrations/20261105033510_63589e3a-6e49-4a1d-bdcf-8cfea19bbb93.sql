@@ -97,7 +97,7 @@ begin
       if coalesce(l->>'currency','') !~ '^[A-Z]{3}$' then raise exception 'العملة مطلوبة (رمز من ثلاثة أحرف)'; end if;
       if l->>'kind'='basic' then basics := basics+1; end if;
     end loop;
-    if basics > 1 then raise exception 'يسمح ببند أساسي واحد فقط'; end if;
+    if basics > 1 then raise exception 'يس��ح ببند أساسي واحد فقط'; end if;
   else
     comp := coalesce(_keep->'comp','[]'::jsonb);
   end if;
@@ -358,7 +358,7 @@ begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر السبب'; end if;
   select * into c from hr_contracts where id=_id for update;
-  if not found or not _hr_c_ok(c.id,'approve') then raise exception 'غير موجو�� أو غير مصرح'; end if;
+  if not found or not _hr_c_ok(c.id,'approve') then raise exception 'غير موجود أو غير مصرح'; end if;
   if exists(select 1 from hr_employees where id=c.employee_id and user_id=auth.uid()) then raise exception 'غير مصرح'; end if;
   if _action='cancel' then
     if c.in_force is not null then raise exception 'العقد ساري؛ استخدم الإنهاء'; end if;

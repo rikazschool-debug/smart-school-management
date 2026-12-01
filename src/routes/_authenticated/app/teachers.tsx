@@ -22,7 +22,7 @@ import { useT } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/teachers")({
   component: Page,
-  head: () => ({ meta: [{ title: "الكادر التعليمي والإداري — ركاز" }, { name: "description", content: "دليل الكادر التعليمي والإداري في مدارس ركاز." }, { property: "og:title", content: "الكادر التعليمي والإداري — ركاز" }, { property: "og:description", content: "عرض الكادر وتصفية الإسناد والوسوم حسب الصلاحيات." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "الكادر التعليمي والإداري — ركاز" }, { name: "description", content: "دليل الكادر التعليمي والإدار�� في مدارس ركاز." }, { property: "og:title", content: "الكادر التعليمي والإداري — ركاز" }, { property: "og:description", content: "عرض الكادر وتصفية الإسناد والوسوم حسب الصلاحيات." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
 });
 
 // national_id is not selectable directly; read through teacher_id_status (people_identity.view)

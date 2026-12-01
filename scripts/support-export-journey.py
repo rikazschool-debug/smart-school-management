@@ -33,7 +33,7 @@ async def main():
         A = data_rows(R, "تذكرة فرع أ"); other = data_rows(R, "تذكرة فرع ب") + data_rows(R, "تذكرة مؤسسة")
         chk("E1 principal list Excel has all 120 branch tickets (beyond the first page), none from branch B or the other org", len(A) == 120 and not other, (len(A), len(other)))
         flat = json.dumps(R, ensure_ascii=False, default=str)
-        chk("E2 Excel is Arabic: Arabic statuses/priorities, no raw codes", all(r[2] in ("جديدة",) or re.search("[a-z]", str(r[2])) is None for r in A) and "urgent" not in flat and "in_progress" not in flat, A[:1])
+        chk("E2 Excel is Arabic: Arabic statuses/priorities, no raw codes", all(r[2] in ("��ديدة",) or re.search("[a-z]", str(r[2])) is None for r in A) and "urgent" not in flat and "in_progress" not in flat, A[:1])
         chk("E3 private/internal text absent from export", "وصف تجريبي" not in flat, "")
         await p.locator("select").filter(has_text="كل الأولويات").first.select_option("urgent"); await p.wait_for_timeout(2500)
         Rf = xrows(await dl(p, "Excel", D + "pr1-urgent.xlsx")); Af = data_rows(Rf, "تذكرة فرع أ")

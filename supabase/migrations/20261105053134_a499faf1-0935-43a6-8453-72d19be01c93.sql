@@ -394,7 +394,7 @@ create or replace function public.hr_leave_balances(_org uuid, _f jsonb default 
 declare y int := coalesce(nullif(_f->>'year','')::int, extract(year from _hr_today())::int); q text := nullif(btrim(coalesce(_f->>'q','')),'');
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
-  if not section_enabled(_org,'hr') then raise exception 'قسم الموارد ال��شر��ة موقوف لهذه المؤسسة'; end if;
+  if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
   return coalesce((select jsonb_agg(z order by z->>'employee', z->>'type') from (
     select jsonb_build_object('employee_id',e.id,'employee',e.full_name,'employee_no',e.employee_no,'school',(select name from schools where id=_hr_emp_school(e.id)),
       'type_id',t.id,'type',t.name,'year',y,

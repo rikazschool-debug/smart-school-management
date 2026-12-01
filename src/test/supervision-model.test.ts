@@ -26,7 +26,7 @@ describe("supervision missingFields (mirrors private._sv_missing)", () => {
     expect(missingFields(spec, { kind: "أ" })).toContain("الدليل");
   });
   it("a goal needs indicator, baseline and target; an action needs owner, due and evidence", () => {
-    const m = missingFields(spec, { goals: [{ goal: "رفع", indicator: "نسبة", baseline: "", target: "80" }], acts: [{ action: "ورشة", owner: "س", due: "2026-12-01", evidence: "" }] });
+    const m = missingFields(spec, { goals: [{ goal: "��فع", indicator: "نسبة", baseline: "", target: "80" }], acts: [{ action: "ورشة", owner: "س", due: "2026-12-01", evidence: "" }] });
     expect(m).toContain("الأهداف 1: الهدف والمؤشر وخط الأساس والمستهدف");
     expect(m).toContain("الإجراءات 1: الإجراء والمسؤول والموعد والشاهد");
   });

@@ -167,7 +167,7 @@ begin
   sens := _hr_rc_ok(v.school_id,'sensitive');
   return jsonb_build_object('id',c.id,'vacancy_id',c.vacancy_id,'vacancy',v.job_title,'vacancy_ref',v.ref,'school',(select name from schools where id=v.school_id),'full_name',c.full_name,
     'email',case when sens then c.email end,'phone',case when sens then c.phone end,
-    'national_id',case when sens then c.national_id when c.national_id is null then null else '•���••'||right(c.national_id,2) end,'sensitive',sens,
+    'national_id',case when sens then c.national_id when c.national_id is null then null else '••••'||right(c.national_id,2) end,'sensitive',sens,
     'education',c.education,'experience',c.experience,'languages',c.languages,'notes',c.notes,'stage',c.stage,'stage_reason',c.stage_reason,'rev',c.rev,
     'employee_id',c.employee_id,'converted_at',c.converted_at,'converted_by',_hr_name(c.converted_by),'created_by',_hr_name(c.created_by),'created_at',c.created_at)
   || case when _full then jsonb_build_object(

@@ -11,7 +11,7 @@ DECLARE valid boolean; BEGIN
  IF NEW.contact_phone IS NOT NULL AND NEW.contact_phone !~ '^\+?[0-9]{7,15}$' THEN RAISE EXCEPTION 'اكتب رقم هاتف صحيحًا من 7 إلى 15 رقمًا'; END IF;
  IF NEW.topic IS NOT NULL OR NEW.subtopic IS NOT NULL THEN
  SELECT EXISTS(SELECT 1 FROM jsonb_array_elements(public.support_topics()) x WHERE x->>'id'=NEW.topic AND (x->'children') ? NEW.subtopic) INTO valid;
- IF NOT valid THEN RAISE EXCEPTION 'اختر تصنيفًا فرعيًا تابعًا للتصنيف الرئيسي'; END IF;
+ IF NOT valid THEN RAISE EXCEPTION 'اختر تصنيف��ا فرعيًا تابعًا للتصنيف الرئيسي'; END IF;
  END IF; RETURN NEW; END $$;
 CREATE TRIGGER support_contact_check BEFORE INSERT OR UPDATE OF contact_name,contact_phone,topic,subtopic ON public.support_tickets FOR EACH ROW EXECUTE FUNCTION public._support_contact_check();
 REVOKE ALL ON FUNCTION public._support_contact_check() FROM PUBLIC,anon,authenticated;

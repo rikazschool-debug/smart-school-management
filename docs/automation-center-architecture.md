@@ -197,7 +197,7 @@
 | `au_rule_versions` | نسخ غير قابلة للتعديل بعد الاعتماد: trigger، conditions (شجرة AND/OR محدودة العمق ≤ 4)، actions (≤ 10، تسلسلي/متوازي)، delay، approved_by/at، fingerprint |
 | `au_outbox` | الأحداث الواردة (event_type، org، school، entity_id، payload مختصر، `dedupe_key` فريد، depth) |
 | `au_jobs` | طابور التنفيذ (status: pending/running/done/failed/dead/cancelled، run_at، attempts، next_at، lock، `idem_key` فريد) |
-| `au_runs`, `au_run_steps` | سجل كل تشغ��ل وخطوة (مدة، نتيجة، خطأ مختصر، simulated) |
+| `au_runs`, `au_run_steps` | سجل كل تشغيل وخطوة (مدة، نتيجة، خطأ مختصر، simulated) |
 | `au_settings` | لكل منظمة: `kill_switch`، حدود، نافذة هادئة |
 | `au_log` | تدقيق التغييرات (إنشاء، تعديل مسودة، اعتماد، تفعيل، إيقاف، إيقاف طارئ، إعادة محاولة) |
 
