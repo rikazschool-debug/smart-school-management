@@ -326,7 +326,7 @@ declare v gv_visits; side text; mgr boolean; rec boolean; d date; t time; why te
     update gv_visits set status='confirmed', awaiting=null, conf_date=slot_date, conf_time=slot_time, host_id=host, proposed_by=null, rev=rev+1, updated_at=now() where id=v.id returning * into v;
     title := 'تأكد موعد الزيارة';
   elsif _action = 'propose' then
-    if side is null or v.status not in ('pending','proposed','confirmed') then raise exception 'لا يمكن تعديل موعد هذه ��لز��ارة'; end if;
+    if side is null or v.status not in ('pending','proposed','confirmed') then raise exception 'لا يمكن تعديل موعد هذه الزيارة'; end if;
     if v.status in ('pending','proposed') and v.awaiting is distinct from side then raise exception 'بانتظار رد الطرف الآخر على الموعد الحالي'; end if;
     d := nullif(_p->>'slot_date','')::date; t := nullif(_p->>'slot_time','')::time;
     if d = v.slot_date and t = v.slot_time then raise exception 'اختر موعدًا مختلفًا'; end if;

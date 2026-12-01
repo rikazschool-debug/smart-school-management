@@ -20,7 +20,7 @@ describe("organization document and contractor options", () => {
 
   it("preserves a previously entered contractor service without duplicating standard services", () => {
     expect(withSavedOption(SERVICE_TYPES, "توريد المياه")).toEqual(["توريد المياه", ...SERVICE_TYPES]);
-    expect(withSavedOption(SERVICE_TYPES, "ا��مقصف")).toEqual(SERVICE_TYPES);
+    expect(withSavedOption(SERVICE_TYPES, "المقصف")).toEqual(SERVICE_TYPES);
   });
 
   it("accepts PDF and PNG while retaining JPEG support", () => {

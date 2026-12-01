@@ -184,7 +184,7 @@ try {
   check("security cannot record manual attendance", !!secManual.error);
   const noReason = await vp.c.rpc("manual_attendance", { _student: sSelf.id, _status: "arrived", _reason: "" });
   check("manual needs reason", !!noReason.error);
-  const man = await vp.c.rpc("manual_attendance", { _student: sSelf.id, _status: "arrived", _reason: "نسي البط��قة" });
+  const man = await vp.c.rpc("manual_attendance", { _student: sSelf.id, _status: "arrived", _reason: "نسي البطاقة" });
   check("vice principal manual attendance", !man.error, man.error?.message);
   const d1 = (await admin.from("attendance_days").select("id,status").eq("student_id", s1.id).single()).data!;
   const corr = await sec.c.rpc("request_attendance_correction", { _day: d1.id, _new_status: "present", _new_late: 0, _reason: "عطل القارئ" });

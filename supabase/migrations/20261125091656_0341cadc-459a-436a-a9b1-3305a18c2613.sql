@@ -391,7 +391,7 @@ begin
   select * into i from api_inbox where id = _id for update;
   if i.id is null then raise exception 'العملية غير موجودة'; end if;
   perform _api_owner(i.org_id);
-  if i.status <> 'pending' then raise exception 'سبق اتخاذ قرار في هذه ��لعملية'; end if;
+  if i.status <> 'pending' then raise exception 'سبق اتخاذ قرار في هذه العملية'; end if;
   if not _approve then
     if length(btrim(coalesce(_reason, ''))) < 3 then raise exception 'سبب الرفض مطلوب'; end if;
     update api_inbox set status = 'rejected', reason = _reason, decided_by = auth.uid(), decided_at = now() where id = _id;

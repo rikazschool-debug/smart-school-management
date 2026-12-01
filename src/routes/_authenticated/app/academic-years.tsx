@@ -24,7 +24,7 @@ function Page() { const t = useT();
     <PageHeader title={t("ws25.ayears.4")} desc={t("ws25.ayears.5", { orgName: active.orgName })} />
     <Tabs defaultValue={q("tab") === "fees" ? "fees" : "years"} dir="rtl">
       <TabsList className="flex h-auto w-full justify-start gap-2 overflow-x-auto rounded-2xl border bg-card p-2 [scrollbar-width:none]">
-        <TabsTrigger value="years" className="shrink-0 px-4 py-2 text-sm font-bold">الأعوام والفصو��</TabsTrigger>
+        <TabsTrigger value="years" className="shrink-0 px-4 py-2 text-sm font-bold">الأعوام والفصول</TabsTrigger>
         <TabsTrigger value="approve" className="shrink-0 px-4 py-2 text-sm font-bold">اعتماد الأعوام للمدارس</TabsTrigger>
         <TabsTrigger value="stages" className="shrink-0 px-4 py-2 text-sm font-bold">المراحل والصفوف</TabsTrigger>
         <TabsTrigger value="access" className="shrink-0 px-4 py-2 text-sm font-bold">صلاحيات الأعوام السابقة</TabsTrigger>

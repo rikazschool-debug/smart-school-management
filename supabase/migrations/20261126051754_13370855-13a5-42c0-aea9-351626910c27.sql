@@ -50,7 +50,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('fin.transport.subscribed','اشتراك طالب في النقل',array['accountant'],'student_finance','school','sf_transport','trigger','فوري','normal','transport_id',null,'registered',null),
  ('pc.request.pending','طلب شراء بانتظار الاعتماد',array['principal'],'procurement','school','pc_requests','scan','كل 15 دقيقة','sensitive','request_id+day','pc_alerts_tick (ساعيًا)','blocked','مغطى بوظيفة قائمة'),
  ('ad.application.created','إنشاء طلب تسجيل',array['handler'],'admissions','school','ad_applications','trigger','فوري','sensitive','application_id','_ad_notify قائم','registered',null),
- ('ad.application.status','تغيير حالة طل�� التسجيل',array['handler'],'admissions','school','ad_events','trigger','فوري','sensitive','application_id+status','_ad_notify','registered',null),
+ ('ad.application.status','تغيير حالة طلب التسجيل',array['handler'],'admissions','school','ad_events','trigger','فوري','sensitive','application_id+status','_ad_notify','registered',null),
  ('ad.application.stale','تأخر استكمال طلب التسجيل',array['handler','principal'],'admissions','school','ad_applications','existing_job','يومي','sensitive','application_id+day','ad_alerts_tick','blocked','مغطى بوظيفة قائمة'),
  ('people.student.created','تسجيل طالب جديد',array['principal'],'people_family','school','students','trigger','فوري','sensitive','student_id',null,'registered',null),
  ('people.student.placed','تسكين الطالب',array['principal'],'people_family','school','enrollments','trigger','فوري','sensitive','enrollment_id',null,'registered',null),
