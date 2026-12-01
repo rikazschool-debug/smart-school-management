@@ -10,7 +10,7 @@ begin
   holder := coalesce(c.holder_id, e.created_by);
   if me in (e.created_by, holder) then raise exception 'لا تعدّل مصروفك بصفة مراجع'; end if;
   if not _pc_ok(e.org_id, me, 'approve', e.school_id, null, null) then raise exception 'لا تملك صلاحية الاعتماد لهذا الفرع' using errcode='42501'; end if;
-  if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'سبب التعد��ل مطلوب'; end if;
+  if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'سبب التعديل مطلوب'; end if;
   if _p ? 'supplier' and length(btrim(coalesce(_p->>'supplier',''))) < 2 then raise exception 'المورد مطلوب'; end if;
   if _p ? 'description' and length(btrim(coalesce(_p->>'description',''))) < 2 then raise exception 'البيان مطلوب'; end if;
   if _p ? 'purchase_date' then v_pd := nullif(_p->>'purchase_date','')::date; if v_pd is null or v_pd > _pc_today() then raise exception 'تاريخ الشراء غير صالح'; end if; end if;

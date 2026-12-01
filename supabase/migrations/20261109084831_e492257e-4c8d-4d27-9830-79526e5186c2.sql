@@ -18,7 +18,7 @@ begin
   if nullif(btrim(coalesce(_p->>'id_version','')),'') is not null and btrim(_p->>'id_version') !~ '^[0-9A-Za-z]{1,20}$' then raise exception 'رقم النسخة: أرقام أو حروف لاتينية فقط (حتى 20)'; end if;
   if nullif(_p->>'passport_issue','') is not null and nullif(_p->>'passport_expiry','') is not null
      and coalesce(_p->>'passport_issue_cal','') = coalesce(_p->>'passport_expiry_cal','') and (_p->>'passport_expiry') < (_p->>'passport_issue') then
-    raise exception 'تاريخ انتهاء الجواز يسبق تاريخ إصداره'; end if;
+    raise exception 'تاريخ انتهاء الجواز يسبق تار��خ إصداره'; end if;
   if nullif(_p->>'has_licence','') is not null and _p->>'has_licence' <> 'yes' then raise exception 'قيمة رخصة القيادة غير صحيحة'; end if;
   if _p ? 'has_licence' and nullif(_p->>'has_licence','') is null and (nullif(_p->>'licence_type','') is not null or nullif(_p->>'licence_expiry','') is not null) then
     raise exception 'حدد «لديه رخصة قيادة» قبل إدخال بيانات الرخصة'; end if;

@@ -15,7 +15,7 @@ async def open_hub(o, tab=None):
     if tab:
         await o.get_by_role("navigation", name="القائمة الرئيسية").get_by_role("link", name=tab).click(); await o.wait_for_timeout(3500)
 async def circular(o, title, scope, branches=(), role=None, groups=False):
-    await open_hub(o, "التعاميم")
+    await open_hub(o, "ا��تع��ميم")
     await o.get_by_role("button", name="تعميم جديد").click(); await o.wait_for_timeout(1500)
     await o.get_by_label("العنوان").fill(title); await o.get_by_label("المحتوى").fill("نص التعميم")
     await o.get_by_label(scope, exact=True).check(); await o.wait_for_timeout(800)

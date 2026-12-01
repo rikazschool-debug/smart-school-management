@@ -467,7 +467,7 @@ begin
   if r.status <> 'approved' then raise exception 'الصرف لتعزيز معتمد فقط'; end if;
   if r.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
   if c.status <> 'disbursed' then raise exception 'العهدة ليست مفتوحة'; end if;
-  if _method is null or _method not in ('cash','transfer','cheque','other') then raise exception 'طريقة الصرف مطلوبة'; end if;
+  if _method is null or _method not in ('cash','transfer','cheque','other') then raise exception 'طريقة الصرف مطل��بة'; end if;
   if _method <> 'cash' and length(btrim(coalesce(_external_ref,''))) < 2 then raise exception 'مرجع الصرف مطلوب لغير النقدي'; end if;
   if _file is null or not exists(select 1 from files where id=_file and source_type='pc' and category='request' and source_id=_id and uploaded_by=me) then raise exception 'إثبات الصرف مطلوب'; end if;
   if _doc_date is null or _doc_date > _pc_today() then raise exception 'تاريخ الصرف غير صالح'; end if;

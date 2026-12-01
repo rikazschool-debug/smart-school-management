@@ -32,7 +32,7 @@ export function opsTitles(me: MtMe | undefined, pc: boolean, ad = false): string
   if (c?.bus.follow.length && !c.bus.execute.length) out.push("مسؤول متابعة صيانة الباصات");
   if (c?.bus.fleet.length && !c.bus.execute.length) out.push("مسؤول حركة النقل");
   if (pc) out.push("مسؤول المشتريات");
-  if (ad) out.push("م��ؤول القبول والتسجيل");
+  if (ad) out.push("مسؤول القبول والتسجيل");
   return out;
 }
 

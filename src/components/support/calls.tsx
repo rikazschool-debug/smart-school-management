@@ -444,7 +444,7 @@ function MqLinkedSettings({ orgId }: { orgId: string }) {
 }
 
 // Live call panel: the Maqsam dialer stays mounted on the right while the ticket form edits/saves in a side column.
-// The service number is shared by all branches → the agent picks the branch; the call id is linked when already synced, else «بانتظار ربط ال��كا��مة».
+// The service number is shared by all branches → the agent picks the branch; the call id is linked when already synced, else «بانتظار ربط المكالمة».
 const DIALER = "https://portal.mq.maqsam.com/phone/dialer";
 let dialerWin: Window | null = null;
 /** Opens (or focuses) the one Maqsam dialer window; returns false when the browser blocked it. */

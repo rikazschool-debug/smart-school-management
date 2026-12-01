@@ -13,7 +13,7 @@ async def main():
         await o.goto(B + "/app/remedial-plans")
         row = o.get_by_text("خطة المرحلة 2").first; await row.wait_for(timeout=30000); await row.click()
         d = o.get_by_role("dialog"); await d.get_by_text("الأنشطة المنزلية").first.wait_for(timeout=20000); t = await d.inner_text()
-        check("guardian sees goals, home activities, progress and shared attachment", "يجمع كسرين" in t and "حل 3 مسائل ي��مي��ا" in t and "آخر قياس" in t and "صفحة 1" in t, t[:600])
+        check("guardian sees goals, home activities, progress and shared attachment", "يجمع كسرين" in t and "حل 3 مسائل يوميًا" in t and "آخر قياس" in t and "صفحة 1" in t, t[:600])
         check("guardian sees no internal notes, sessions or log tabs", "ملاحظة-داخلية-سرية" not in t and "سجل الإجراءات" not in t and "الجلسات" not in t, t[:600])
         check("guardian sees dated acknowledgement", "تم إقرار الاطلاع" in t)
         await o.screenshot(path=SH + "guardian_phone.png"); check("no page errors", not errs, errs)

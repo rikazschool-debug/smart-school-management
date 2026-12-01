@@ -327,7 +327,7 @@ declare c record; ex record; blk text; r record; nseq bigint; mid uuid := gen_ra
   if blk is not null then raise exception '%', blk; end if;
   if length(b) > 4000 then raise exception 'الرسالة أطول من 4000 حرف'; end if;
   if b = '' and coalesce(array_length(_files,1),0)=0 then raise exception 'الرسالة فارغة'; end if;
-  if coalesce(array_length(_files,1),0) > 5 then raise exception 'الحد 5 مرفقات للرسالة'; end if;
+  if coalesce(array_length(_files,1),0) > 5 then raise exception 'الحد 5 مرفقات لل��سالة'; end if;
   if (select count(*) from messages m where m.sender_id=auth.uid() and m.created_at > now()-interval '1 minute') >= 20 then raise exception 'أرسلت رسائل كثيرة في وقت قصير، انتظر قليلًا'; end if;
   if _reply_to is not null then
     select * into r from messages m where m.id=_reply_to;

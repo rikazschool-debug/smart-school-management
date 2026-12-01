@@ -47,5 +47,5 @@ export function formPrintHtml(spec0: SvSpec, data: Record<string, unknown>, m: P
   return tr("ws19.form_print.24", { p: String(esc(m.title)), p2: String(brandHeaderHtml({ fallbackName: brand.name || m.branch, side })), p3: String(esc(m.title)), p4: String(m.teacherCopy ? tr("ws19.form_print.30") : ""), p5: String(facts.filter(([, v]) => v).map(([k, v]) => `<div><b>${k}:</b> ${esc(v)}</div>`).join("")), secs: String(secs), acts: String(acts), dir: isRtlLang() ? "rtl" : "ltr", lang: getLang(), p6: String(esc(m.source)) });
 }
 
-/** Print the exact HTML shown in the preview frame (the user may choose «Save as PDF��). */
+/** Print the exact HTML shown in the preview frame (the user may choose «Save as PDF»). */
 export function printFrame(frame: HTMLIFrameElement | null) { const w = frame?.contentWindow; if (!w) throw new Error(tr("ws19.form_print.25")); w.focus(); w.print(); }

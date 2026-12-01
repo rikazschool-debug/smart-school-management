@@ -227,7 +227,7 @@ declare staff boolean := _hr_at_any(_org,'view') or _hr_at_any(_org,'settings') 
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
-  if not staff then raise exception 'غير مصرح'; end if;
+  if not staff then raise exception 'غي�� مصرح'; end if;
   return jsonb_build_object(
     'can_edit', _hrs_org(_org,'hr_attendance','settings'),
     'work_days', (select to_jsonb(work_days) from hr_leave_settings where org_id=_org),
@@ -417,7 +417,7 @@ declare e hr_employees; sch uuid; k text;
 begin
   select * into e from hr_employees where id=_emp; if not found then raise exception 'غير موجود'; end if;
   if not _hr_at_ok(_emp,'record') then raise exception 'غير مصرح'; end if;
-  if e.user_id = auth.uid() then raise exception 'ل�� تسجل بصمة لنفسك يدويًا؛ قدّم طلب تصحيح'; end if;
+  if e.user_id = auth.uid() then raise exception 'لا تسجل بصمة لنفسك يدويًا؛ قدّم طلب تصحيح'; end if;
   if _source not in ('manual','import') then raise exception 'مصدر غير صالح'; end if;
   if _at is null or _at > now() + interval '5 minutes' then raise exception 'الوقت غير صالح'; end if;
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'السبب مطلوب'; end if;

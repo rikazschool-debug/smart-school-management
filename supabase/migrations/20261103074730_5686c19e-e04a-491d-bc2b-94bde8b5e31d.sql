@@ -118,7 +118,7 @@ declare t support_tickets; mgr boolean; me boolean; to_s text; days int; d jsonb
     if not mgr or t.status not in ('new','waiting_internal','in_progress') then raise exception 'إجراء غير متاح'; end if;
     update support_tickets set assignee=auth.uid(), status='in_progress' where id=_ticket; to_s := 'in_progress';
   elsif _action='assign' then
-    if not mgr or t.scope<>'school' or t.status in ('resolved','closed','cancelled') then raise exception 'إجراء غير م��اح'; end if;
+    if not mgr or t.scope<>'school' or t.status in ('resolved','closed','cancelled') then raise exception 'إجراء غير متاح'; end if;
     nu := nullif(_value,'')::uuid;
     if nu is not null and not exists(select 1 from _people_pool('support_assign', t.school_id, null, t.id) p where p.user_id=nu) then
       raise exception 'لا يمكن الإسناد لهذا الشخص (خارج المؤسسة أو موقوف)'; end if;
