@@ -178,7 +178,7 @@ declare sch uuid; em text; nm text; rid uuid; uid uuid; begin
   if sch is null then raise exception 'السجل غير موجود'; end if;
   if not (case when _kind='teacher' then can_manage_school(sch) else can_manage_students(sch) end) then raise exception 'غير مصرح'; end if;
   if uid is not null then raise exception 'السجل مرتبط بحساب مسبقًا'; end if;
-  if em is null or em !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'أضف بريدًا ��حي��ًا للسجل أولًا'; end if;
+  if em is null or em !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'أضف بريدًا صحيحًا للسجل أولًا'; end if;
   select id into rid from account_requests where kind=_kind and record_id=_record and status='pending';
   if rid is not null then return rid; end if;
   insert into account_requests(org_id, school_id, kind, record_id, email, full_name, requested_by) values (school_org(sch), sch, _kind, _record, em, nm, auth.uid()) returning id into rid;
@@ -397,7 +397,7 @@ create or replace function public.revise_circular(_id uuid, _title text, _body t
 declare c record; v int; r record; begin
   select * into c from circulars where id=_id for update;
   if c is null or not _can_circ_scope(c.org_id, c.scope, c.school_id) then raise exception 'غير مصرح'; end if;
-  if c.status<>'published' then raise exception 'الإصدار المعدّل للتعاميم المنشورة فقط'; end if;
+  if c.status<>'published' then raise exception 'الإصدار المعدّل للتعاميم المنش��رة فقط'; end if;
   v := c.version + 1;
   -- the publishing body stays as published (history is never rewritten silently)
   insert into circular_versions(circular_id, version, title, body, requires_ack, ack_due, audience, published_by, scope, target_schools, publisher_label) values (_id, v, btrim(_title), coalesce(_body,''), c.requires_ack or coalesce(_requires_new_ack,false), c.ack_due, c.audience, auth.uid(), c.scope, c.target_schools, c.publisher_label);

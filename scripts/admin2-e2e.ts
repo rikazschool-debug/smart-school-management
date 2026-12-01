@@ -173,7 +173,7 @@ try {
   const tm = await t[0]!.c.rpc("adm_meeting_save", { _id: null, _school: S, _d: { title: "اجتماع", starts_at: start, members: [t[3]!.id] }, _rev: null, _client: null });
   check("M1 teacher cannot organize meetings", !!tm.error);
   const mc = crypto.randomUUID();
-  const md = { title: "لجنة الانضباط السرية", purpose: "حالة خاصة", starts_at: start, duration_min: 45, location: "مكتب الوكيل", agenda: "1. الحالة", privacy: "restricted", members: [t[0]!.id, t[3]!.id], minutes_writer: t[0]!.id };
+  const md = { title: "لجنة الانضباط السرية", purpose: "حالة خاص��", starts_at: start, duration_min: 45, location: "مكتب الوكيل", agenda: "1. الحالة", privacy: "restricted", members: [t[0]!.id, t[3]!.id], minutes_writer: t[0]!.id };
   const m1 = (await mpr.c.rpc("adm_meeting_save", { _id: null, _school: S, _d: md, _rev: null, _client: mc })).data as any;
   const m1b = (await mpr.c.rpc("adm_meeting_save", { _id: null, _school: S, _d: md, _rev: null, _client: mc })).data as any;
   const M = m1.id;

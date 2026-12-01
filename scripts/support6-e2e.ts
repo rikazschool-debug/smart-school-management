@@ -73,7 +73,7 @@ const outDept = await owner.rpc("support_open", { _school: S1, _title: "خارج
 check("20 assignee outside the chosen department refused", !!outDept.error);
 const outBr = await owner.rpc("support_open", { _school: S1, _title: "خارج الفرع", _body: "مسؤول من فرع آخر", _assignee: id.t2, _client_key: crypto.randomUUID() });
 check("21 assignee from another branch refused (direct request)", !!outBr.error);
-const deptX = await owner.rpc("support_open", { _school: S1, _title: "قسم فرع آخر", _body: "قسم لا يتبع الفرع", _dept: D2, _client_key: crypto.randomUUID() });
+const deptX = await owner.rpc("support_open", { _school: S1, _title: "قسم فرع آ��ر", _body: "قسم لا يتبع الفرع", _dept: D2, _client_key: crypto.randomUUID() });
 check("22 department of another branch refused", !!deptX.error);
 check("23 principal cannot route for another branch", !!(await p1.rpc("support_route_departments", { _school: S2 })).error);
 check("24 principal routes in own branch", !(await p1.rpc("support_route_candidates", { _school: S1, _dept: MATH })).error);

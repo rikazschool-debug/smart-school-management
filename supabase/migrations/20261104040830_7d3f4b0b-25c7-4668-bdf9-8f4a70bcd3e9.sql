@@ -425,7 +425,7 @@ begin
       select * into b from mt_buses where id=n.bus_id for update;
       if b.op_status='stopped' then
         update mt_buses set op_status='inspection', updated_at=now() where id=b.id;
-        insert into mt_bus_events(bus_id,actor,action,before,after,note,request_id) values (b.id,me,'status','{"op_status":"stopped"}','{"op_status":"inspection"}','انتهى الإصلاح — بانتظار فحص وإعادة للخدمة',_id);
+        insert into mt_bus_events(bus_id,actor,action,before,after,note,request_id) values (b.id,me,'status','{"op_status":"stopped"}','{"op_status":"inspection"}','انتهى الإصلاح — بانتظار فح�� وإعادة للخدمة',_id);
       end if;
     end if;
 

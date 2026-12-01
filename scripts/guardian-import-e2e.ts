@@ -26,7 +26,7 @@ try {
   const school = must(await admin.from("schools").select("id").eq("org_id", org).single())!.id; tr.addSchool(school);
   const s1 = must(await oc.from("students").insert({ school_id: school, full_name: "ابن أول", national_id: "1100000001", csmart_no: "٠٠٤٥", status: "active" }).select("id, csmart_no").single())!;
   check("C‑Smart stored as text with leading zeros (Arabic digits converted)", s1.csmart_no === "0045", s1);
-  const s2 = must(await oc.from("students").insert({ school_id: school, full_name: "ابن ثان", national_id: "1100000002", csmart_no: "0046", status: "active" }).select("id").single())!;
+  const s2 = must(await oc.from("students").insert({ school_id: school, full_name: "ابن ث��ن", national_id: "1100000002", csmart_no: "0046", status: "active" }).select("id").single())!;
   const dup = await oc.from("students").insert({ school_id: school, full_name: "مكرر", national_id: "1100000003", csmart_no: "0045", status: "active" });
   check("duplicate C‑Smart in school rejected", !!dup.error);
   const row = (o: Record<string, string> = {}) => ({ full_name: "ولي أمر", national_id: "1200000001", phone: "966501112233", email: "", relationship: "father", student_nid: "", student_csmart: "0045", ...o });

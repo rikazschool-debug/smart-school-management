@@ -147,7 +147,7 @@ create or replace function public.adm_save_form(_id uuid, _school uuid, _d jsonb
 declare f adm_forms; nid uuid; aud text[]; begin
   if _id is not null then select * into f from adm_forms where id=_id for update; _school := f.school_id; end if;
   if _school is null or not _adm_principal(_school) then raise exception 'إعداد النماذج لمدير المدرسة فقط'; end if;
-  if not _adm_staff(_school, (_d->>'handler_user')::uuid) then raise exception 'المسؤول عن الا��تقبال يجب أن يكون من موظفي المدرسة'; end if;
+  if not _adm_staff(_school, (_d->>'handler_user')::uuid) then raise exception 'المسؤول عن الاستقبال يجب أن يكون من موظفي المدرسة'; end if;
   select coalesce(array_agg(x), '{}') into aud from jsonb_array_elements_text(coalesce(_d->'audience','[]')) x where x = any(array['principal','vice_principal','dept_head','supervisor','student_affairs','teacher','counselor','nurse','security']);
   if cardinality(aud)=0 then raise exception 'حدد الجمهور المسموح من الموظفين'; end if;
   if f.id is not null and f.status='draft' then

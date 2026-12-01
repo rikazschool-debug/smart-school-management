@@ -31,7 +31,7 @@ const SPEC: Record<ImportKind, { title: string; cols: Col[]; sample: string[] }>
     cols: [
       { h: "الاسم الكامل", key: "full_name", required: true, hint: "مطلوب" },
       { h: "البريد", key: "email", hint: "لدعوته لاحقًا، فريد" },
-      { h: "الجوال", key: "phone", hint: "اختياري" },
+      { h: "الجوال", key: "phone", hint: "اخت��اري" },
       { h: "التخصص", key: "specialization", hint: "اختياري" },
       { h: "القسم", key: "department", hint: "اسم قسم موجود (اختياري)" },
     ],

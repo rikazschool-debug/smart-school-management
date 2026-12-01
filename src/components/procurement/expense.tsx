@@ -75,7 +75,7 @@ export function ExpenseList({ orgId, me, open, orgName, onNew }: { orgId: string
             <thead className={THEAD}><tr>{[t("ws22.mt.requests.20"), t("ws22.mt.requests.29"), t("ws22.mt.requests.22"), t("ws22.pc.expensegrid.12"), t("ws22.pc.expensegrid.16"), t("ws22.pc.expense.15"), t("ws22.pc.custody.81"), t("ws22.mt.requests.26")].map((h) => <th key={h} className={TH}>{h}</th>)}<th className={THN}>{t("ws22.pc.expensegrid.19")}</th><th className={THN}>{t("ws22.pc.branchoverview.10")}</th></tr></thead>
             <tbody>{list.data.rows.map((e) => (
               <tr key={e.id} className={TRC} onClick={() => open(e.id)}>
-                <td className={`${TD} font-mono text-xs`}>{e.ref}</td><td className={`${TD} whitespace-nowrap`}>{day(e.purchase_date)}</td><td className={TD}>{e.school ?? "—"}</td><td className={`${TD} font-mono text-xs`}>{e.custody_ref ?? t("ws22.pc.expensegrid.11")}</td>
+                <td className={`${TD} font-mono text-xs`}>{e.ref}</td><td className={`${TD} whitespace-nowrap`}>{day(e.purchase_date)}</td><td className={TD}>{e.school ?? "��"}</td><td className={`${TD} font-mono text-xs`}>{e.custody_ref ?? t("ws22.pc.expensegrid.11")}</td>
                 <td className={`${TD} font-medium`}>{e.supplier}</td><td className={TD}>{e.invoice_no ?? "—"}</td><td className={`${TD} max-w-48 truncate`}>{e.description}</td>
                 <td className={TD}><span className="flex flex-wrap gap-1"><Pill tone={TONE[e.status] ?? "muted"}>{E_STATUS[e.status]}</Pill>{e.dup_ref && <Pill tone="bad">{t("ws22.pc.expense.16")}</Pill>}</span></td>
                 <td className={TDN}>{sar(e.vat)}</td><td className={`${TDN} font-semibold`}>{sar(e.total)}</td>

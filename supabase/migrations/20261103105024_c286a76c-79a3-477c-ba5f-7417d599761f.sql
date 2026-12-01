@@ -449,7 +449,7 @@ begin
     if nxt = 'approved' and r.kind = 'topup' then
       perform _pc_notify_can(r.org_id, r.school_id, 'disburse', array[holder], 'تعزيز معتمد بانتظار الصرف', r.ref || ' — ' || r.amount || ' ريال', 'pc-q-dis:' || _id);
     elsif nxt = 'approved' and r.kind = 'transfer' then
-      perform _pc_notify(r.to_holder, r.school_id, 'عهدة منقولة إليك بانتظ��ر تسلّمك', r.ref || ' — من ' || _pc_name(holder), 'pc-q-tr:' || _id);
+      perform _pc_notify(r.to_holder, r.school_id, 'عهدة منقولة إليك بانتظار تسلّمك', r.ref || ' — من ' || _pc_name(holder), 'pc-q-tr:' || _id);
     end if;
   end if;
 end $$;

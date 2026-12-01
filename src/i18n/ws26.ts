@@ -538,7 +538,7 @@ const ar: Dict = {
   "ws26.guidance_cases.520": "لا يمكن فتح هذه الحالة",
   "ws26.guidance_cases.521": "الرابط غير صحيح أو لا تملك صلاحية الاطلاع عليها. لا تظهر الحالات إلا للموجّه المسؤول ومن فُوّض صراحة.",
   "ws26.guidance_cases.522": "نتيجة الحالة: اكتب رقمًا — {p0}",
-  "ws26.guidance_cases.523": "اختر رقم النتيجة من القائمة",
+  "ws26.guidance_cases.523": "اختر رقم النتيج�� من القائمة",
   "ws26.guidance_cases.524": "سبب الإغلاق",
   "ws26.guidance_cases.525": "سبب إعادة فتح الحالة",
   "ws26.guidance_cases.526": "· فُتحت",
@@ -1134,7 +1134,7 @@ const ar: Dict = {
   "ws26.homework_exam_create.1116": "أ، ب، ج",
   "ws26.homework_exam_create.1117": "طريقة التقديم",
   "ws26.homework_exam_create.1118": "مجموع الدرجات",
-  "ws26.homework_exam_create.1119": "عدد الأسئلة",
+  "ws26.homework_exam_create.1119": "ع��د الأسئلة",
   "ws26.homework_exam_create.1120": "أولية ← مراجعة ← اعتماد ← نشر",
   "ws26.homework_exam_create.1121": "التصحيح",
   "ws26.homework_exam_create.1122": "تصوير ومراجعة يدوية",
@@ -1333,7 +1333,7 @@ const ar: Dict = {
   "ws26.homework_submissions.1316": "إرفاق ملف ملاحظات",
   "ws26.homework_list.1317": " · {p0} تصحيح سابق غير ظاهر",
   "ws26.homework_list.1318": " · متأخر {l}",
-  "ws26.homework_submissions.1319": "نشر نتائج الاختبارات المعتمدة",
+  "ws26.homework_submissions.1319": "نشر نتائج الا��تبارات المعتمدة",
   "ws26.extra.late": " · متأخر",
 };
 

@@ -280,7 +280,7 @@ declare st students; g guardians; v gv_visits; src text := _p->>'source'; d date
   if st.id is null then raise exception 'اختر الطالب'; end if;
   if cat is null or cat not in ('academic','behavior','attendance','health','admin','other') then raise exception 'اختر تصنيف السبب'; end if;
   if src = 'school' then
-    if not _gv_ok(st.school_id,'manage') then raise exception 'الاستدعاء لمن يملك صلاحية إدارة الزيارات في مدرسة الطالب' using errcode='42501'; end if;
+    if not _gv_ok(st.school_id,'manage') then raise exception 'الاستدعاء لمن يمل�� صلاحية إدارة الزيارات في مدرسة الطالب' using errcode='42501'; end if;
     select g2.* into g from guardians g2 join student_guardians sg on sg.guardian_id=g2.id where g2.id=nullif(_p->>'guardian_id','')::uuid and sg.student_id=st.id and sg.verified;
     if g.id is null then raise exception 'ولي الأمر غير مرتبط بهذا الطالب'; end if;
     if g.user_id is null then raise exception 'ولي الأمر ليس له حساب في المنصة بعد'; end if;

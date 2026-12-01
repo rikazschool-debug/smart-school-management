@@ -78,7 +78,7 @@ try {
   check("principal notified of activation", nt.includes("فُعّل ملفك الوظيفي"), nt);
 
   // suspend
-  check("suspend needs reason", has(await hr.c.rpc("hr_self_access_set", { _emp: PR, _active: false }), "س��ب"));
+  check("suspend needs reason", has(await hr.c.rpc("hr_self_access_set", { _emp: PR, _active: false }), "سبب"));
   const off = await hr.c.rpc("hr_self_access_set", { _emp: PR, _active: false, _reason: "مراجعة بيانات" }); check("HR suspends", !off.error, off.error);
   check("suspended: personal file hidden", (await pr.c.rpc("hr_my_employment", { _org: org })).data?.pending === true);
   check("suspended: file by id refused", has(await pr.c.rpc("hr_employee_get", { _id: PR }), "غير مصرح"));
