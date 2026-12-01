@@ -51,7 +51,7 @@ begin
     {"title":"الإجراءات والموارد","fields":[
       {"key":"actions","label":"الإجراءات","type":"actions","required":true,"help":"لكل إجراء مسؤول وموعد وشاهد متوقع."},
       {"key":"resources","label":"الموارد اللازمة","type":"textarea"},
-      {"key":"risks","label":"العوائق المتوقعة وطريقة التعامل معها","type":"textarea"}]},
+      {"key":"risks","label":"العوائق المتوقعة وطريقة التعا��ل معها","type":"textarea"}]},
     {"title":"المتابعة","fields":[
       {"key":"followup_method","label":"كيف ستُتابع الخطة؟","type":"textarea","required":true,"example":"متابعة شهرية لحالة كل إجراء، ومراجعة المؤشرات نهاية الفصل؛ التحقق من غير مسؤول الإجراء."}]}]}},
 
@@ -166,7 +166,7 @@ begin
       {"key":"source","label":"نوع المصدر","type":"select","required":true,"options":["داخلي","رسمي"],"help":"لا تُدمج نتائج داخلية مع رسمية في تحليل واحد."},
       {"key":"source_name","label":"اسم المصدر","type":"text","required":true},
       {"key":"period","label":"الفترة","type":"text","required":true},
-      {"key":"scope","label":"النطاق (الصفوف/المواد)","type":"text","required":true}]},
+      {"key":"scope","label":"النطاق (الصفوف/ا��مواد)","type":"text","required":true}]},
     {"title":"العينة والحدود","fields":[
       {"key":"sample","label":"العينة","type":"textarea","required":true,"example":"84 طالبًا مقيسًا من 90؛ 4 غائبون و2 معفيان (لا يُحتسبون صفرًا)."},
       {"key":"skills_map","label":"ربط النتائج بالمهارات","type":"select","required":true,"options":["يوجد ربط موثّق","لا يوجد ربط موثّق"]},
@@ -237,7 +237,7 @@ begin
   {"key":"work_review","title":"مراجعة عمل المعلم",
    "purpose":"ملاحظة وصفية على عمل من أعمال المعلم مع طلب استكمال عند الحاجة؛ العمل الأصلي يبقى دون تغيير.",
    "acceptance":"نوع العمل ومرجعه، وملاحظة، وقرار الاستكمال وموعده عند الحاجة؛ البنود الوصفية اختيارية ولا درجات.",
-   "note":"نموذج داخلي من إعداد ركاز�� مستأنس بالمراجع المذكورة.",
+   "note":"نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة.",
    "refs":[{"s":"etec","use":"مجال التعليم والتعلم","limits":"استرشادي؛ البنود صياغة داخلية."}],
    "spec":{"approve":"none","teacher":true,"create":["supervisor"],"steps":true,"sections":[
     {"title":"العمل","fields":[

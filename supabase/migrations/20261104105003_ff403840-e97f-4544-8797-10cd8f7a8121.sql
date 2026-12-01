@@ -53,7 +53,7 @@ begin
   if body is null then raise exception 'السبب مطلوب'; end if;
   if _action = 'reopen' then
     if me <> r.requested_by and not is_owner then raise exception 'طلب إعادة الفتح لمقدم الطلب' using errcode='42501'; end if;
-    if r.status <> 'closed' or r.reopen_until is null or now() > r.reopen_until then raise exception 'انتهت مهلة إعادة الفتح'; end if;
+    if r.status <> 'closed' or r.reopen_until is null or now() > r.reopen_until then raise exception 'انتهت مهلة إعادة ��لفتح'; end if;
     if r.reopen_pending is not null then raise exception 'يوجد طلب إعادة فتح بانتظار القرار'; end if;
     update mt_requests set reopen_pending=jsonb_build_object('by',me,'at',now(),'reason',body), rev=rev+1, updated_at=now() where id=_id returning * into n;
     perform _mt_ev(_id,'reopen_request','public',body,null,null);

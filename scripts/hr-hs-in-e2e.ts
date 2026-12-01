@@ -108,7 +108,7 @@ try {
   // renewal
   const NEW = (await ins.c.rpc("hr_in_policy_renew", { _policy: POL, _p: { policy_no: "P-2", start_date: day(21), end_date: day(386) }, _carry: true })).data as string;
   check("renewal created", !!NEW);
-  check("second renewal refused", has(await ins.c.rpc("hr_in_policy_renew", { _policy: POL, _p: { policy_no: "P-3", start_date: day(22), end_date: day(300) } }), "سابقًا"));
+  check("second renewal refused", has(await ins.c.rpc("hr_in_policy_renew", { _policy: POL, _p: { policy_no: "P-3", start_date: day(22), end_date: day(300) } }), "ساب��ًا"));
   const nm = ((await ins.c.rpc("hr_in_members", { _org: org, _f: { policy: NEW } })).data as any[]);
   check("renewal carries employee + dependent", nm.filter((m: any) => m.employee === "موظفة أولى").length === 2 && nm.some((m: any) => m.employee === "موظفة الفرع ب"), nm.map((m: any) => [m.employee, m.kind]));
   const old = ((await ins.c.rpc("hr_in_members", { _org: org, _f: { policy: POL } })).data as any[]);

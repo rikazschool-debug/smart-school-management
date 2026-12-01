@@ -164,7 +164,7 @@ begin
     if (x->>'required')::boolean then
       if x->>'key'='invoice_date' and e.invoice_date is null then raise exception 'الحقل «%» مطلوب', x->>'label'; end if;
       if x->>'key'='invoice_no' and e.invoice_no is null then raise exception 'الحقل «%» مطلوب', x->>'label'; end if;
-      if x->>'key'='category' and e.category_id is null then raise exception 'ا��حقل «%» مطلوب', x->>'label'; end if;
+      if x->>'key'='category' and e.category_id is null then raise exception 'الحقل «%» مطلوب', x->>'label'; end if;
       if x->>'key'='notes' and e.notes is null then raise exception 'الحقل «%» مطلوب', x->>'label'; end if;
     end if;
   end loop;
@@ -498,7 +498,7 @@ begin
     values (c.org_id, _pc_ref(c.org_id, 'custody', 'CU'), me, c.school_id, c.school_ids, left('منقولة من ' || c.ref || ' — ' || c.purpose, 500), b.book, greatest(c.settle_due, _pc_today()), 'disbursed',
       r.created_by, r.submitted_at, r.decided_by, r.decided_at, 'نقل عهدة ' || r.ref) returning * into n;
   ref := _pc_ref(c.org_id, 'move', 'MV');
-  insert into pc_moves(org_id, custody_id, kind, amount, ref, doc_date, note, actor) values (c.org_id, c.id, 'carry_out', -b.book, ref, _pc_today(), 'نقل إلى ' || _pc_name(me) || ' — ' || n.ref, me);
+  insert into pc_moves(org_id, custody_id, kind, amount, ref, doc_date, note, actor) values (c.org_id, c.id, 'carry_out', -b.book, ref, _pc_today(), 'نقل ��لى ' || _pc_name(me) || ' — ' || n.ref, me);
   insert into pc_moves(org_id, custody_id, kind, amount, ref, doc_date, note, actor, holder_ack_at, holder_ack_by) values (c.org_id, n.id, 'carry_in', b.book, ref, _pc_today(), 'استلام من ' || _pc_name(c.holder_id) || ' — ' || c.ref, me, now(), me);
   update pc_custodies set status='closed', closed_at=now(), closed_by=me, rev=rev+1, updated_at=now() where id=c.id;
   update pc_requests set status='done', done_by=me, done_at=now(), new_custody_id=n.id, rev=rev+1, updated_at=now() where id=_id;

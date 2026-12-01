@@ -212,7 +212,7 @@ begin
   if bid is not null then select * into b from mt_buses where id=bid for update; if b.id is null then raise exception 'الباص غير موجود'; end if; _school := b.school_id; end if;
   if not _mt_ok(me,_school,'bus','fleet') then raise exception 'إدارة بيانات الباصات لمسؤول الحركة أو المالك' using errcode='42501'; end if;
   if length(trim(coalesce(_data->>'code',''))) < 1 then raise exception 'رقم الباص مطلوب'; end if;
-  if (_data->>'odometer') is not null and (_data->>'odometer')::int < 0 then raise exception 'قراءة العداد غير صالحة'; end if;
+  if (_data->>'odometer') is not null and (_data->>'odometer')::int < 0 then raise exception 'قراءة العداد غير صا��حة'; end if;
   if bid is null then
     insert into mt_buses(org_id,school_id,code,plate,model,capacity,odometer,next_service_date,next_service_km,notes,created_by)
     values (school_org(_school),_school,trim(_data->>'code'),nullif(trim(_data->>'plate'),''),nullif(trim(_data->>'model'),''),nullif(_data->>'capacity','')::int,

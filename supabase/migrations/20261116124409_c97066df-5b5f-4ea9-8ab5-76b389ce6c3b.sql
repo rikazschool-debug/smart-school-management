@@ -111,7 +111,7 @@ DECLARE ids uuid[]; m text:=coalesce(_p->>'mode','individual'); st text:=coalesc
       CASE WHEN rs='done' THEN trim(coalesce(per->>'note',_p->>'note','')) ELSE '' END,
       rs,m,gid,trim(coalesce(_p->>'topic','')),tm,trim(coalesce(_p->>'place','')),
       CASE WHEN rs='done' THEN trim(coalesce(per->>'next_step',_p->>'next_step','')) ELSE '' END,
-      CASE WHEN rs='missed' THEN 'لم يحضر' ELSE '' END,
+      CASE WHEN rs='missed' THEN '��م يحضر' ELSE '' END,
       CASE WHEN rs<>'planned' THEN now() END) RETURNING id INTO sid;
     out := out||sid;
     UPDATE edu_records SET rev=rev+1, updated_at=now(), status=CASE WHEN status='open' AND rs='done' THEN 'following' ELSE status END WHERE id=cid;

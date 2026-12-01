@@ -312,7 +312,7 @@ begin
   if _date > public.school_today() then raise exception 'لا يمكن إعداد مراجعة ليوم قادم'; end if;
   p := public.attendance_policy(_school, _date);
   if p.id is null or not public.att_is_school_day(p, _date) then raise exception 'ليس يوم دراسة'; end if;
-  if _date = public.school_today() and (now() at time zone 'Asia/Riyadh')::time < p.absence_review_at then raise exception 'تُعد قائمة المراجعة بعد ا��ساعة %', to_char(p.absence_review_at,'HH24:MI'); end if;
+  if _date = public.school_today() and (now() at time zone 'Asia/Riyadh')::time < p.absence_review_at then raise exception 'تُعد قائمة المراجعة بعد الساعة %', to_char(p.absence_review_at,'HH24:MI'); end if;
   insert into attendance_days(school_id, student_id, date, status, source, policy_id, recorded_by)
   select _school, st.id, _date, 'pending_review', 'review', p.id, auth.uid() from students st
   where st.school_id=_school and st.status='active'

@@ -31,7 +31,7 @@ export function inspectRule(rule: Json, registry: Json) {
   };
   walk(def["steps"]);
   const source = array(registry["events"]).map(object).find((e) => e["code"] === rule["event"]);
-  return { source: String(source?.["label"] ?? rule["event"] ?? "—"), condition: condition(def["when"]), mode: def["mode"] === "batch" ? "م��ال��ة مجمّعة" : "معالجة كل سجل مستقلًا", schedule: object(def["schedule"]), active: rule["active"] === true, steps };
+  return { source: String(source?.["label"] ?? rule["event"] ?? "—"), condition: condition(def["when"]), mode: def["mode"] === "batch" ? "معالجة مجمّعة" : "معالجة كل سجل مستقلًا", schedule: object(def["schedule"]), active: rule["active"] === true, steps };
 }
 
 export function inspectSimulation(value: Json) {

@@ -174,7 +174,7 @@ create function public.sv3_recommendation_act(_id uuid,_rev int,_state text,_tex
  if not private._sv3_visit_read(v) then raise exception 'غير مصرح'; end if;
  if r.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء'; end if;
  verifier:=private._sv3_visit_work(v) and r.responsible_id<>auth.uid();
- if _state not in ('not_started','ongoing','submitted','completed','blocked') or length(trim(coalesce(_text,'')))<3 then raise exception 'حدد حالة وسببًا أو دليلًا واضحًا'; end if;
+ if _state not in ('not_started','ongoing','submitted','completed','blocked') or length(trim(coalesce(_text,'')))<3 then raise exception 'حدد حالة وس��بًا أو دليلًا واضحًا'; end if;
  if _state='completed' then if not verifier or r.state<>'submitted' then raise exception 'يتحقق المخوّل المستقل من التوصية المقدمة فقط'; end if;
  elsif r.state='completed' then if not verifier or _state<>'ongoing' then raise exception 'إعادة الفتح للمتحقق المستقل وبسبب'; end if;
  elsif r.responsible_id<>auth.uid() then raise exception 'تحديث التنفيذ للمسؤول عن التوصية فقط'; end if;
