@@ -804,7 +804,7 @@ const ar: Dict = {
   "ws26.guidance_case_run.786": "النشاط:",
   "ws26.guidance_case_run.787": "ملاحظات سرية",
   "ws26.guidance_case_run.788": "السبب:",
-  "ws26.guidance_case_run.789": "سُجلت المت��بعة",
+  "ws26.guidance_case_run.789": "سُجلت المتابعة",
   "ws26.guidance_case_run.790": "تقدّم الأهداف",
   "ws26.guidance_case_run.791": "لا توجد أهداف.",
   "ws26.guidance_case_run.792": "لم تُسجل متابعة",

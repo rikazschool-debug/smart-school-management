@@ -204,7 +204,7 @@ declare g sv4_programs; sch uuid; md text:=coalesce(_p->>'mode',''); u text:=nul
  perform private._sv_ev(school_org(sch),sch,'sv4_program',nid,case when _id is null then 'create' else 'save' end,null); return nid; end $$;
 create or replace function private.sv4_program_act(_id uuid, _rev int, _action text, _text text) returns void language plpgsql security definer set search_path=public as $$
 declare g sv4_programs; begin select * into g from sv4_programs where id=_id for update;
- if g.id is null or not private._sv4_prog_manage(g.school_id) then raise exception 'غير مصرح'; end if; if g.rev is distinct from _rev then raise exception 'تغيّرت النسخة�� أعد التحميل'; end if;
+ if g.id is null or not private._sv4_prog_manage(g.school_id) then raise exception 'غير مصرح'; end if; if g.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ أعد التحميل'; end if;
  if _action='open' and g.status='draft' then if not exists(select 1 from sv4_sessions where program_id=_id and status='scheduled') then raise exception 'أضف جلسة واحدة على الأقل قبل فتح التسجيل'; end if; update sv4_programs set status='open',rev=rev+1,updated_at=now() where id=_id;
  elsif _action='close' and g.status='open' then update sv4_programs set status='closed',rev=rev+1,updated_at=now() where id=_id;
  elsif _action='cancel' and g.status in ('draft','open') then if length(trim(coalesce(_text,'')))<5 then raise exception 'سبب الإلغاء مطلوب'; end if; update sv4_programs set status='cancelled',cancel_reason=_text,rev=rev+1,updated_at=now() where id=_id;
@@ -375,7 +375,7 @@ create or replace function private._sv3_file_ok(_file uuid, _write boolean DEFAU
 create or replace function private.sv4_file_create(_p jsonb) returns jsonb language plpgsql security definer set search_path=public as $$
 declare dp sv4_dev_plans; idx int:=(_p->>'activity_idx')::int; fid uuid:=gen_random_uuid(); eid uuid:=gen_random_uuid(); path text; mime text:=_p->>'mime'; size bigint:=(_p->>'size')::bigint; begin
  select * into dp from sv4_dev_plans where id=(_p->>'dev_plan_id')::uuid;
- if dp.id is null or dp.status<>'approved' or idx is null or dp.data->'activities'->idx is null then raise exception 'الشاهد لنشاط في خطة معتمدة'; end if;
+ if dp.id is null or dp.status<>'approved' or idx is null or dp.data->'activities'->idx is null then raise exception 'الشاهد لنشاط في خطة ��عتمدة'; end if;
  if not (private._sv4_plan_work(dp) or private._sv_is_teacher(dp.teacher_id) or dp.data->'activities'->idx->>'owner'=auth.uid()::text) or not private._sv3_enabled(dp.school_id) then raise exception 'رفع الشاهد للمعلم أو مسؤول النشاط أو المخوّل'; end if;
  if mime not in ('image/jpeg','image/png','image/webp','application/pdf','application/vnd.openxmlformats-officedocument.wordprocessingml.document') or size is null or size<=0 or size>10485760 or length(trim(coalesce(_p->>'name','')))=0 then raise exception 'الملف: JPEG وPNG وWebP وPDF وDOCX فقط، بحد أقصى 10 ميغابايت'; end if;
  path:=dp.school_id::text||'/sv/'||fid::text;

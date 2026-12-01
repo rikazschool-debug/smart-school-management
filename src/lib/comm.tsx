@@ -43,7 +43,7 @@ export function timeLabel(iso: string) {
 /** Opens a stored file through a short-lived signed URL; access is re-checked by the server on every request. */
 export async function openFile(f: Row) {
   const { data, error } = await db.storage.from(BUCKET).createSignedUrl(f["storage_path"], 60, { download: f["name"] });
-  if (error || !data) return void toast.error(tl("لا تملك صلاحية ��تح هذا الملف أو لم يعد متاحًا"));
+  if (error || !data) return void toast.error(tl("لا تملك صلاحية فتح هذا الملف أو لم يعد متاحًا"));
   window.open(data.signedUrl, "_blank", "noopener");
 }
 

@@ -201,7 +201,7 @@ begin
   if not public._gb_admin(p.school_id) then raise exception 'الاعتماد لمدير المدرسة أو الوكيل فقط'; end if;
   if p.status <> 'draft' then raise exception 'الخطة ليست مسودة'; end if;
   select count(*), coalesce(sum(weight),0) into n, sw from grade_plan_items where plan_id=_id;
-  if n = 0 then raise exception 'أضف بندًا واحدًا على الأقل'; end if;
+  if n = 0 then raise exception 'أضف بندًا واحدًا على الأ��ل'; end if;
   if sw <> p.total then raise exception 'مجموع الأوزان (%) لا يساوي مجموع الخطة (%)؛ لا يمكن اعتماد خطة غير متسقة', sw, p.total; end if;
   update grade_plans set status='approved', approved_by=auth.uid(), approved_at=now(), updated_at=now() where id=_id;
 end $$;
@@ -273,7 +273,7 @@ begin
     and (p.term_id is null or p.term_id = per.term_id)
     and ((p.scope='subject' and p.subject_id=c.subject_id) or (p.scope='grade' and p.grade_id=gr) or p.scope='school')
     order by case p.scope when 'subject' then 0 when 'grade' then 1 else 2 end, (p.term_id is null), p.version desc limit 1;
-  if pl is null then raise exception '��ا توجد خطة تقييم معتمدة تنطبق على هذا المقرر'; end if;
+  if pl is null then raise exception 'لا توجد خطة تقييم معتمدة تنطبق على هذا المقرر'; end if;
   insert into gradebooks(school_id, course_id, period_id, plan_id) values (c.school_id, _course, _period, pl) returning id into gid;
   perform public._gb_log(gid, 'opened', jsonb_build_object('plan', pl));
   return gid;

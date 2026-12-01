@@ -330,7 +330,7 @@ begin
   if _paper then
     if not _hr_c_ok(c.id,'approve') or e.user_id is not distinct from auth.uid() then raise exception 'غير مصرح'; end if;
     if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر مرجع الإقرار الورقي'; end if;
-  elsif e.user_id is distinct from auth.uid() then raise exception 'غير موجود أو غير مصرح';
+  elsif e.user_id is distinct from auth.uid() then raise exception 'غير موجود أو غير مص��ح';
   end if;
   select * into v from hr_contract_versions where contract_id=c.id and version=_version for update;
   if not found then raise exception 'الإصدار غير موجود'; end if;
