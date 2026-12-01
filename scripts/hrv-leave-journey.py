@@ -42,7 +42,7 @@ async def main():
         check("4 dated policy version saved", await o.get_by_text("نسخة 1").count() == 1 and await o.get_by_text("استحقاق 30 يوم سنويًا").count() >= 1)
         await o.screenshot(path=SH + "1_settings.png")
         await o.goto(B + "/app/hr/leave?tab=balances"); await o.wait_for_timeout(3000)
-        await o.get_by_label("النوع").first.select_option(label="إجازة ��عتيادية"); await o.get_by_role("button", name="منح").click(); await o.wait_for_timeout(3000)
+        await o.get_by_label("النوع").first.select_option(label="إجازة اعتيادية"); await o.get_by_role("button", name="منح").click(); await o.wait_for_timeout(3000)
         check("5 owner grants annual entitlement", await o.get_by_text("مُنح الاستحقاق لـ 4").count() >= 1 and await o.locator("li").filter(has_text="معلمة الإجازات").filter(has_text="30").count() >= 1)
         e = await login(br, "emp", 390, 844)
         await e.goto(B + "/app/my-employment?tab=leave"); await e.wait_for_timeout(3500)

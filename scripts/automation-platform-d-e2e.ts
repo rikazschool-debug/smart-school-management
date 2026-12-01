@@ -209,7 +209,7 @@ try {
 
   // ================= Scenario 5: HR letter request waiting for human approval =================
   const E = await ins("hr_employees", { org_id: org, employee_no: `D${run}`, full_name: "موظفة اختبار D" });
-  await ins("hr_assignments", { org_id: org, employee_id: E.id, school_id: S, start_date: day(-100), is_primary: true, job_title: "��عل��ة" });
+  await ins("hr_assignments", { org_id: org, employee_id: E.id, school_id: S, start_date: day(-100), is_primary: true, job_title: "معلمة" });
   await ins("hr_contracts", { org_id: org, employee_id: E.id, school_id: S, contract_no: `CD-${run}`, status: "active", start_date: day(-300), end_date: day(20) });
   const T = must(await owner.c.rpc("hr_letter_template_save", { _org: org, _id: null, _p: { name: "تعريف بالعمل D", kind: "employment", body: "تشهد {{org_name}} بأن {{employee_name}} تعمل لدينا.", needs_review: true } }), "tpl") as string;
   const HRR = await start("خطاب تجديد العقد", "ds.hr_docs", { schedule: daily, params: { record: "contract" }, when: { var: "days_left", op: "lte", value: 30 }, steps: [

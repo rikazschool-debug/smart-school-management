@@ -5,7 +5,7 @@
 create or replace function public.my_profile(_school uuid) returns jsonb language plpgsql stable security definer set search_path to 'public' as $$
 declare me uuid := auth.uid(); r jsonb := '{}'::jsonb; t record; s record; g record; hid text;
 begin
-  if me is null then raise exception 'يج�� تسجيل الدخول'; end if;
+  if me is null then raise exception 'يجب تسجيل الدخول'; end if;
   select jsonb_build_object('full_name', p.full_name, 'phone', coalesce(p.phone, u.phone), 'email', coalesce(p.email, u.email), 'avatar_path', p.avatar_path,
     'roles', (select coalesce(jsonb_agg(distinct m.role),'[]') from memberships m where m.user_id=me and m.is_active and (m.school_id=_school or m.school_id is null)))
     into r from auth.users u left join profiles p on p.id=u.id where u.id=me;

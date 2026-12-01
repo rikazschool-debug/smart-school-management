@@ -715,7 +715,7 @@ create or replace function public.decide_report(_id uuid, _status text, _decisio
 declare r record; m record; begin
   select * into r from message_reports where id=_id for update;
   if r is null or not _scope_manager(r.org_id, r.school_id) then raise exception 'غير مصرح'; end if;
-  if _status not in ('resolved','dismissed') then raise exception 'حالة ��ير صالحة'; end if;
+  if _status not in ('resolved','dismissed') then raise exception 'حالة غير صالحة'; end if;
   update message_reports set status=_status, decision=_decision, reviewed_by=auth.uid(), reviewed_at=now() where id=_id;
   if _hide then
     select * into m from messages where id=r.message_id;

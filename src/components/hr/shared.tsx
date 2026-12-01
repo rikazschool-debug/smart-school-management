@@ -14,7 +14,7 @@ export type HrEmp = { id: string; employee_no: string; full_name: string; displa
 export const TPL_LABELS: Record<string, string> = lz({ "مسؤول صيانة مدارس": "sh.1", "مسؤول صيانة باصات": "sh.2", "مسؤول متابعة صيانة المدارس": "sh.3", "مسؤول مشتريات": "sh.4", "مسؤول متابعة صيانة الباصات": "sh.5", "مسؤول حركة النقل بالمدرسة": "sh.6", "مسؤول القبول والتسجيل": "sh.7", "مساعد إداري": "sh.8", "مدير إدارة الموارد البشرية": "sh.9", "مسؤول خدمة العملاء": "sh.10" });
 /** HR director may be placed in the central administration (no school); select value for that choice. */
 export const CENTRAL = "@central";
-export const HR_DIRECTOR = "tpl:مدير إدارة الموارد البشرية";
+export const HR_DIRECTOR = "tpl:مدير ��دارة الموارد البشرية";
 export const roleLabel = (r: string) => (r.startsWith("tpl:") ? TPL_LABELS[r.slice(4)] ?? r.slice(4) : ROLE_LABELS[r as Role] ?? r);
 export const STATUS: Record<string, string> = lz({ active: "sh.12", suspended: "sh.13", ended: "sh.14", archived: "sh.15" });
 export const GENDER: Record<string, string> = lz({ male: "sh.16", female: "sh.17" });
