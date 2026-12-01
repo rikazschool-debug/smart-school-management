@@ -7,7 +7,7 @@ export const Route = createFileRoute("/delete-account")({
     meta: [
       { title: "طلب حذف الحساب — ركاز" },
       { name: "description", content: "كيف تطلب حذف حسابك وبياناتك الشخصية من منصة وتطبيق ركاز، ومدة المعالجة." },
-      { property: "og:title", content: "طلب حذف الحساب — ركاز" },
+      { property: "og:title", content: "طلب حذف ��لحساب — ركاز" },
       { property: "og:type", content: "website" },
     ],
   }),

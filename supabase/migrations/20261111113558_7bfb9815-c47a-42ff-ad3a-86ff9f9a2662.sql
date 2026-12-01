@@ -20,7 +20,7 @@ create function public._ws_sections() returns jsonb language sql immutable set s
  ('admin_forms','نماذج الطلبات','admin_workspace',jsonb_build_array('view','edit'),'{"view":"عرض إعداد نماذج الطلبات","edit":"إعداد النماذج وإصدارها وتفعيلها"}'::jsonb),
  ('schedule_drafts','المسودات والتوليد والنشر','schedule_workspace',jsonb_build_array('view','create','edit','generate','publish','revise'),'{"view":"عرض مسودات الجدول","create":"إنشاء مسودة جدول","edit":"تعديل المسودة والحصص والتثبيت","generate":"توليد الجدول وتطبيق النتيجة","publish":"نشر الجدول المدرسي","revise":"بدء نسخة تعديل من جدول منشور"}'::jsonb),
  ('schedule_day','اليوم الدراسي والحصص والفسح','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض إعدادات اليوم الدراسي","edit":"تعديل أيام الدراسة والحصص والفسح"}'::jsonb),
- ('schedule_rooms','القا��ات','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض القاعات","edit":"إضافة القاعات وتعديلها وحذفها"}'::jsonb),
+ ('schedule_rooms','القاعات','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض القاعات","edit":"إضافة القاعات وتعديلها وحذفها"}'::jsonb),
  ('schedule_requirements','متطلبات المقررات','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض متطلبات توزيع المقررات","edit":"تعديل متطلبات المقررات للتوليد"}'::jsonb),
  ('schedule_loads','أنصبة المعلمين','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض أنصبة المعلمين","edit":"تعديل أنصبة المعلمين"}'::jsonb),
  ('schedule_availability','توفر المعلمين','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض توفر المعلمين","edit":"تعديل توفر المعلمين"}'::jsonb),

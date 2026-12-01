@@ -2,7 +2,7 @@ create or replace function public._people_pool(_purpose text, _school uuid, _org
 returns table(user_id uuid, school_id uuid, role text)
 language plpgsql stable security definer set search_path=public as $$
 declare org uuid := coalesce(_org, school_org(_school)); er text[]; begin
-  if auth.uid() is null then raise exception 'يلزم تس��يل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if _purpose = 'group' then
     if not _can_create_group(org, _school) then raise exception 'اختيار أعضاء المجموعات للمالك ومدير المدرسة فقط'; end if;
   elsif _purpose = 'direct' then

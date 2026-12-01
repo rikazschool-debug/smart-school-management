@@ -484,7 +484,7 @@ declare g record; kind text; st record; cid uuid; key text; begin
   if g is null or st is null then raise exception 'بيانات غير صالحة'; end if;
   if auth.uid() not in (_staff_user, g.user_id) then raise exception 'لا يمكنك بدء محادثة باسم مستخدم آخر'; end if;
   kind := case when _family_ok(_student, _guardian, _staff_user, 'teacher') then 'teacher' when _family_ok(_student, _guardian, _staff_user, 'admin') then 'admin' else null end;
-  if kind is null then raise exception 'لا توجد علاقة تعليمية أو أسرية سارية تسمح بهذه المحادثة'; end if;
+  if kind is null then raise exception 'لا توجد علاقة تعل��مية أو أسرية سارية تسمح بهذه المحادثة'; end if;
   key := 'family:' || _student || ':' || _guardian || ':' || _staff_user;
   insert into conversations(org_id, school_id, kind, student_id, guardian_id, staff_user_id, staff_kind, dedupe_key, created_by)
     values (school_org(st.school_id), st.school_id, 'family', _student, _guardian, _staff_user, kind, key, auth.uid())

@@ -359,7 +359,7 @@ declare f jsonb; k text; fid text; v jsonb; s text; lbl text; req boolean; outp 
       continue;
     end if;
     if k in ('text','textarea') then
-      s := _evt_clean(s, coalesce((f->>'maxlen')::int, case when k='text' then 200 else 2000 end), '«' || lbl || '��');
+      s := _evt_clean(s, coalesce((f->>'maxlen')::int, case when k='text' then 200 else 2000 end), '«' || lbl || '»');
     elsif k = 'number' then
       if s !~ '^-?\d{1,12}(\.\d{1,4})?$' then raise exception '«%» يجب أن يكون رقمًا', lbl; end if;
       nm := s::numeric;

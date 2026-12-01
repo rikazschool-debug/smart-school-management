@@ -370,7 +370,7 @@ declare ro adm_duty_rosters; n int; u record; begin
   if ro.rev <> coalesce(_rev, -1) then raise exception 'عُدّل هذا الجدول من نافذة أخرى؛ أعد التحميل'; end if;
   if ro.status <> 'draft' then raise exception 'الجدول منشور مسبقًا'; end if;
   select count(*) into n from adm_duty_assignments a where a.roster_id=_roster and a.status='assigned' and a.date >= school_today() and _duty_busy(a.school_id, a.user_id, a.date, a.start_time, a.end_time, a.id) is not null;
-  if n > 0 then raise exception 'يوجد تعارض في % مناوبة؛ راجع المعاينة قبل ا��نشر', n; end if;
+  if n > 0 then raise exception 'يوجد تعارض في % مناوبة؛ راجع المعاينة قبل النشر', n; end if;
   if not exists(select 1 from adm_duty_assignments a where a.roster_id=_roster and a.status='assigned') then raise exception 'لا توجد مناوبات للنشر'; end if;
   update adm_duty_rosters set status='published', published_at=now(), published_by=auth.uid(), effective_from=greatest(week_start, school_today()), rev=rev + 1, updated_at=now() where id=_roster;
   perform _duty_snapshot(_roster);

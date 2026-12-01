@@ -59,7 +59,7 @@ async def main():
         check("1 unmapped title asks for a role", "غير مربوط بدور" in t, t[:800])
         check("2 Salem stays for review (phone of another person)", "الجوال مسجّل لحساب شخص آخر" in t, t)
         check("3 missing phone stops the row", "الجوال ناقص" in t, t)
-        check("4 existing account offered for confirmed linking", "ربط بحس��ب موجود بعد التأكيد" in t, t)
+        check("4 existing account offered for confirmed linking", "ربط بحساب موجود بعد التأكيد" in t, t)
         await o.get_by_label("دور المسمى معلم رياضيات").select_option("teacher"); await o.wait_for_timeout(2500)
         await o.get_by_label("دور المسمى مرشد طلابي").select_option("counselor"); await o.wait_for_timeout(2500)
         await o.get_by_label("دور الصف 4").select_option("security"); await o.wait_for_timeout(800)

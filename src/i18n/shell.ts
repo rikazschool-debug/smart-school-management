@@ -72,7 +72,7 @@ export const shellEn: Dict = {
   "ملفات الموظفين وكل خدمات الموارد البشرية.": "Employee files and all HR services.",
   "بياناتك الوظيفية وطلباتك لدى الموارد البشرية.": "Your employment data and HR requests.",
   "أدوار المستخدمين وصلاحياتهم في كل قسم.": "User roles and their permissions in each section.",
-  "بوابة النقل ال��درسي وصيانة المركبات.": "School transport and vehicle maintenance portal.",
+  "بوابة النقل المدرسي وصيانة المركبات.": "School transport and vehicle maintenance portal.",
   "سجلات المركبات الأساسية.": "Core vehicle records.",
   // shell
   "القائمة الرئيسية": "Main menu", "مدارس تُدار بذكاء": "Smartly managed schools", "ركاز": "Rikaz", "تم تسجيل الدخول": "Signed in", "عملي": "My work", "متعدد الأدوار": "Multiple roles",

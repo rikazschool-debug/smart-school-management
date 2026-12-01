@@ -102,7 +102,7 @@ ${ctx}
   const defOf = (x: Any): Any => { let d = x?.def ?? x?.definition ?? x?.rule?.def ?? x?.rule ?? null; if (typeof d === "string") { try { d = JSON.parse(d); } catch { d = null; } } return d && typeof d === "object" && Array.isArray(d.steps) && d.steps.length ? d : null; };
   let s2 = await gemini(key, sys2, `طلب المستخدم: ${text}`);
   if (s2.error) return { error: s2.error };
-  if (!defOf(s2.json)) { console.error("sanad-automation empty def", Object.keys(s2.json ?? {})); const again = await gemini(key, sys2, `طلب المستخدم: ${text}\nأعد JSON كاملًا يحتوي الحقل def ��خطوات steps غير فارغة.`); if (defOf(again.json)) s2 = again; }
+  if (!defOf(s2.json)) { console.error("sanad-automation empty def", Object.keys(s2.json ?? {})); const again = await gemini(key, sys2, `طلب المستخدم: ${text}\nأعد JSON كاملًا يحتوي الحقل def بخطوات steps غير فارغة.`); if (defOf(again.json)) s2 = again; }
   if (s2.json) s2.json.def = defOf(s2.json);
   const check = async (def: Any) => { const v = await sb.rpc("au_validate" as never, { _org: orgId, _event: ev.code, _def: def } as never); if (v.error) return v.error.message.includes("forbidden") ? "لا تملك صلاحية إنشاء قواعد لهذا المصدر" : v.error.message; const d = v.data as Any; return d?.ok ? null : String(d?.error ?? "غير صالح"); };
   let problem = s2.json?.def ? await check(s2.json.def) : "لم يُكوّن تعريف";
