@@ -276,7 +276,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 - Both fixtures torn down (only their users/orgs/files).
 
 ## 2026-11-01 — Package 8 (closure + design applied)
-- Teacher name: homework_people RPC (author vs current subject teacher, labelled «أعدّه» / «معلم المادة»). Browser: normal, copied template, teacher change (ended���new): new teacher named, author kept, ex-teacher loses access.
+- Teacher name: homework_people RPC (author vs current subject teacher, labelled «أعدّه» / «معلم المادة»). Browser: normal, copied template, teacher change (ended→new): new teacher named, author kept, ex-teacher loses access.
 - Feedback before publish (browser, student owner phone + guardian + other student): hidden on page and notifications, signed URL refused (400); after publish visible + signed URL 200; other student never. 16/16.
 - Guardian with two children (phone + desktop): child filter, search isolation, per-conversation drafts restored, teacher/admin lists separate and correct after teacher change, stay/switch on child change, per-child homework tabs, family CSV both children only. 22/22. Not covered: attachment mid-upload while switching (new-chat form has no attachments; thread files stay with their conversation).
 - Reports on phone: submit, reviewer sees only reported message, reason required, 40px buttons, double-click → one decision, server refuses second, view+decide audited, reporter gets outcome without internal reason, teacher denied. 12/12.
@@ -777,7 +777,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - live-signals-e2e 11/11؛ Vitest live-signals 4/4؛ المتصفح: عدّاد الجرس وقائمة الإشعارات تحدّثا خلال ثوانٍ دون إعادة تحميل.
 
 ## B3.11 — ساعات عمل الدعم (prompt-185)
-- إجازات بالاسم والتاريخ لكل الفروع أو لفرع واحد؛ أيامها لا تُحتسب في موعد الرد والحل؛ لا تُكرر الإجازة نفسها.
+- إجازات بالاسم والتاريخ لكل الفروع أو لفرع واحد؛ أيامها لا تُحتسب في موعد الرد والحل؛ لا تُكرر الإجا��ة نفسها.
 - ساعات خاصة لفرع أو لقسم داخل فرع؛ التذكرة تتبع قسمها ثم فرعها ثم الساعات العامة.
 - «طلب معلومات» (إيقاف المهلة) يتطلب سببًا يظهر في التذكرة ويُسجّل، ويُمسح عند الاستئناف.
 - support9-e2e 19/19؛ رجعي: support3 14/14 (أُصلح خطوة إسناد قديمة لفرع آخر صارت تتطلب المالك)، support4 10/10، support2 18/18؛ المتصفح: المالك أضاف ساعات فرع وإجازة، والمدير على الجوال أوقف تذكرة بسبب ظهر فيها.
@@ -912,7 +912,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - الدليل: staff-dir-e2e 11/11، roles.test 27/27، معاينة المتصفح بحساب المدير التجريبي.
 
 ## 2026-11-10 — صلاحيات الكادر وأولياء الأمور والطلاب
-- قسمان في القائمة وشجرة الصلاحيات (people_staff / people_family) بعرض و��عديل؛ المدير عرض فقط افتراضيًا، المالك يمنح التعديل. تصدير Excel/PDF.
+- قسمان في القائمة وشجرة الصلاحيات (people_staff / people_family) بعرض وتعديل؛ المدير عرض فقط افتراضيًا، المالك يمنح التعديل. تصدير Excel/PDF.
 - الدليل: staff-dir-e2e 18/18، family-readonly 30/30، rls 94/94، family-access 16/16، guardian-import 17/17. perm6 فحص 3 كان يفشل سابقًا بفروق قوالب قديمة.
 
 ## Nov 10 2026 — التقويم الموحّد داخل الفعاليات
@@ -1226,7 +1226,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - prompt-486: إخفاء التصنيف والوظيفة الخاصة بالتعيين في ملف الموارد البشرية وتسمية «الفرع» في الملف ونموذج التعيين والطباعة. المسمى الوظيفي العام والبيانات المحفوظة والصلاحيات لم تتغير. اجتاز 20 اختبارًا؛ التحقق بحساب مسجّل غير متاح، ولا نشر.
 - prompt-487: يظهر حقل «المهنة في الإقامة» فقط لهوية مقيم، ضمن صلاحيات الهوية الحساسة. أُزيل قالب التعيينات من ملف الموظف دون حذف التعيينات أو تغيير الإسناد. التحقق بحساب مسجّل غير متاح، ولا نشر.
 - prompt-488: شارة «شراكات مجتمعية»، وأرشفة الوثائق والمتعهدين دون حذف البيانات أو المرفقات؛ التفاصيل والفلاتر والطباعة والتصدير ضمن صلاحيات العرض والتنزيل الحالية. لا نشر.
-- prompt-482: أُضيفت طباعة جميع مباني وأدوار وغرف الفرع دون فلاتر، واستُبدلت المرحلة بقسم التعيين مع اختيار متعدد، وفُصل المسمى الوظيفي عن الإسناد، وأُضيف هاتف ملف الموارد البشرية للمصرّح لهم، وأُخفي الفرع من جدول الكادر والتصدير والتصنيف من ملف الموظف دون حذف بيا��ات. اجتازت 11 اختبارًا و6 فحوص على الترحيلين ببيانات وصلاحيات اصطناعية محليًا؛ لم يُتحقق من الطباعة أو القائمة بحساب مسجل في المتصفح، ولا نشر.
+- prompt-482: أُضيفت طباعة جميع مباني وأدوار وغرف الفرع دون فلاتر، واستُبدلت المرحلة بقسم التعيين مع اختيار متعدد، وفُصل المسمى الوظيفي عن الإسناد، وأُضيف هاتف ملف الموارد البشرية للمصرّح لهم، وأُخفي الفرع من جدول الكادر والتصدير والتصنيف من ملف الموظف دون حذف بيانات. اجتازت 11 اختبارًا و6 فحوص على الترحيلين ببيانات وصلاحيات اصطناعية محليًا؛ لم يُتحقق من الطباعة أو القائمة بحساب مسجل في المتصفح، ولا نشر.
 
 - prompt-489 (Nov 18 2026): org owner always passes _adm_duty_view/_manage/_setup/_setup_view (no principal role needed); duty post kind «الفصل» (classroom) added. Unverified in a signed-in browser.
 
@@ -1473,7 +1473,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - غير مغلق: evaluation-e2e #25 وevt-closure #24/#26؛ 3 مجموعات اختبار موقوفة بسجل مالي محمي.
 
 ## 2026-11-30 — إغلاق المرحلة 9 للأتمتة (قاعدة الاختبار rikaz2027 فقط)
-- القرارات المعتمدة: ا��مشغّل كل دقيقة؛ الإيقاف الطارئ يلغي المنتظر مع السبب؛ «مستبدلة» لرسالة فعالية حلّت محلها أحدث للطلب نفسه؛ تأجيل المراجعة الأمنية وصلاحيات التقييم.
+- القرارات المعتمدة: المشغّل كل دقيقة؛ الإيقاف الطارئ يلغي المنتظر مع السبب؛ «مستبدلة» لرسالة فعالية حلّت محلها أحدث للطلب نفسه؛ تأجيل المراجعة الأمنية وصلاحيات التقييم.
 - حذف أتمتة D وE و4ب ثم مجموعة «اختبار المالية» المتبقية: نسختان احتياطيتان جديدتان استُعيدتا معزولتين (474 جدولًا، 834 علاقة)، ثم معاملة واحدة لكل حذف بالإجراء المعتمد. النتيجة: مجموعتان و6 مدارس، 11,913 صفًا محميًا بلا فرق.
 - إصلاح: publish_timetable يعيد فحص تعارض المناوبات بعد تبديل الجدول المعتمد (admin2 D7، timetable 31/31).
 - أدلة: السيناريو 10 من الواجهة 6/6، سند كاملًا 10/10، admin 51، admin2 45، admin-gaps 6، supervision 91، homework 37، homework2 25، hw-closure 30، lesson-att 40، evt 75، evt-forms 38، evt-closure 43، attendance 106، rls 96، comm 95، people 30، perm7 20، student-finance 32، hr 25، maint 32، pc 31/32 (مؤجل أمنيًا).
@@ -1510,7 +1510,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - Dec 1 2026: fee setup moved to «إدارة الأعوام الدراسية ← الرسوم والخصومات»; academic page shows it read-only. No schema change (server guard sf_setup 'setup' unchanged).
 
 ## 2026-12-01 — تعديل وإزالة المراحل والصفوف، وربط المقررات بالتهيئة
-اختبار فقط (قاعدة الاختبار czoaudsfbinpkwqsmhrd، بلا نشر). كل الفحوص نُفذت داخل معاملة تُلغى بالكامل، وتحققنا بعدها من عدم بقاء أي أثر.
+اختبار فقط (قاعدة الاختبار czoaudsfbinpkwqsmhrd، بلا نشر). كل الفحوص نُفذت داخل معاملة تُلغ�� بالكامل، وتحققنا بعدها من عدم بقاء أي أثر.
 - سبب التكرار في «مدارس الضاحية الأهلية للبنات»: تعريفان مختلفان؛ «الابتدائية» (528b3c3a…) و«المتوسطة» (9ff59038…) أُنشئا في 1 ديسمبر 07:45 بلا صفوف، بجانب «المرحلة الابتدائية» (6 صفوف) و«المرحلة المتوسطة» (3 صفوف، 10 شعب تاريخية). ربطتهما لقطة التخصيص الأولى (08:16) بكل أعوام المدرسة لأنها شملت كل المراحل المتاحة. لم يُدمج أو يُحذف شيء تلقائيًا.
 - الهيكل: 14/14 (رفض إزالة مرحلة تضم 6 صفوف، ورفض صف مرتبط بشعبة واحدة، ورفض التكرار المتشابه، وتصحيح الاسم بنفس المعرّف، وإزالة العناصر الفارغة مع بقاء التعريف، وحصر تصحيح الاسم المشترك في العام المحدد، ونافذة رياض الأطفال في «أجيال المعالي» تعرض KG1–KG3 فقط، ورفض مرحلة أو صف من مدرسة أخرى عند الإضافة والتعديل، ورفض غير مدير النظام).
 - المالية: حُفظت رسوم دراسية ورسوم نقل وخصم تجريبي في مدرستين × عامين (4/4)، وأعاد مصدر العرض المدرسي (sf_setup) القيم نفسها. بعد تغيير سعر مرتبط بـ15 مستحقًا سابقًا لم تتغير المبالغ (2400)، وبقيت 5 سندات قبض بمجموع 6400 كما هي.

@@ -68,7 +68,7 @@ try {
   check("student affairs cannot edit guardian by default", !(await upd(SA, "guardians", gid, { full_name: "x" })));
   check("student affairs cannot add a student by default", !!(await SA.from("students").insert({ school_id: S, full_name: "جديد" })).error);
   check("student affairs cannot edit teacher", !(await upd(SA, "teachers", tch, { full_name: "x" })));
-  must(await admin.from("perm_overrides").insert({ org_id: org, user_id: users.sa, section: "people_family", action: "edit", effect: "grant", scope: "branch", reason: "اخت��ار", created_by: users.owner }));
+  must(await admin.from("perm_overrides").insert({ org_id: org, user_id: users.sa, section: "people_family", action: "edit", effect: "grant", scope: "branch", reason: "اختبار", created_by: users.owner }));
   check("after owner grant: student affairs edits student and guardian", (await upd(SA, "students", kid, { full_name: "طالب س" })) && (await upd(SA, "guardians", gid, { full_name: "ولي س" })));
   check("owner edits student and teacher", (await upd(oc, "students", kid, { full_name: "طالب" })) && (await upd(oc, "teachers", tch, { full_name: "معلم" })));
   must(await admin.from("perm_overrides").insert([{ org_id: org, user_id: users.pr, section: "people_family", action: "edit", effect: "grant", scope: "branch", reason: "اختبار", created_by: users.owner }, { org_id: org, user_id: users.pr, section: "people_staff", action: "edit", effect: "grant", scope: "branch", reason: "اختبار", created_by: users.owner }]));

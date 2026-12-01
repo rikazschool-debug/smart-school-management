@@ -106,7 +106,7 @@ try {
   const sim = (await prA.c.rpc("au_rule_simulate", { _id: R1 })).data;
   const nAfter = (await admin.from("notifications").select("*", { count: "exact", head: true }).eq("user_id", prA.id)).count;
   check("simulate → simulated, no notifications created", sim.stage === "simulated" && sim.side_effects === false && nBefore === nAfter, sim.stage);
-  await prA.c.rpc("au_rule_save", { _org: org, _id: R1, _name: "قاعدة تجري��ية", _event: "adm.task.overdue", _schools: [A], _def: notify(["assigner"], "عنوان معدل") });
+  await prA.c.rpc("au_rule_save", { _org: org, _id: R1, _name: "قاعدة تجريبية", _event: "adm.task.overdue", _schools: [A], _def: notify(["assigner"], "عنوان معدل") });
   g = (await prA.c.rpc("au_rule_get", { _id: R1 })).data;
   check("editing after simulation returns the rule to draft", g.stage === "draft", g.stage);
   check("stale simulation cannot be submitted", denied(await prA.c.rpc("au_rule_submit", { _id: R1 })));

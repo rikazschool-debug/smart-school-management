@@ -128,7 +128,7 @@ Since the homework/tests simplification, term gradebooks are a read-only adminis
 | Action | Principal | Vice principal | Dept head | Teacher / other staff | Org owner | Student / Guardian |
 |---|---|---|---|---|---|---|
 | Duty posts, weekly cap, exemptions | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ |
-| Open/suggest/edit/publish weekly roster, substitute, cancel (reason) | ✔ | ✔ | ✘ | ✘ | ✘ | ✘ |
+| Open/suggest/edit/publish weekly roster, substitute, cancel (reason) | ��� | ✔ | ✘ | ✘ | ✘ | ✘ |
 | See draft roster | ✔ | ✔ | ✘ | ✘ | ✘ | ✘ |
 | See own published duties, acknowledge, document done/not done, request excuse/change | ✔ | ✔ | ✔ | ✔ | ✘ | ✘ |
 | Decide excuse/change requests | ✔ | ✔ | ✘ | ✘ | ✘ | ✘ |
@@ -669,7 +669,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 - رعاية الموهوبين (الأسرة): الطالب نفسه وولي الأمر الموثّق المخوّل بالمتابعة يقرآن ملف رعاية الابن فقط (خطط معتمدة، برامج مُقرّة، أعمال متحقق منها؛ بلا مقاييس أو ترشيحات) ويرسلان ملاحظات/روابط بانتظار المراجعة؛ ولي الأمر وحده يوافق على المشاركة. المنسق وحده يراجع مشاركات الأسرة. المنسق والمدير/الوكيل المخوّل يصدّرون التقارير (يُسجّل كل تصدير).
 
 ## الإشراف التربوي — المرحلة 2 (2026-11-16)
-| الإجراء | المشرف | المعلم | المدير | مدير بتفويض | مفوَّض اعتماد | المالك |
+| الإجراء | المشرف | المعلم | المدير | مدير بتفويض | مفوَّض اعتماد | المال�� |
 |---|---|---|---|---|---|---|
 | إسناد مشرف (فرع واحد، معلمون/مقررات/تخصصات، مدة) | — | — | قراءة فرعه | ينشئ ويعدّل وينهي في فرعه | — | الكل |
 | منح/إلغاء التفويضات | — | — | — | — | — | فقط |
@@ -883,7 +883,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 | هوية HR في my_profile | هوية صاحب الجلسة نفسه من الملف النشط عند غياب هويته السابقة؛ لا تعديل بيانات، ولا تنفيذ للزائر؛ الترحيلة البديلة لا تُطبق مرتين |
 
 ### موجز 579 — اختبار فقط
-- النقل يتطلب can_place_students في المدرستين وكتابة العامين؛ ��ا ينشئ حسابًا أو رابط أسرة جديدًا.
+- النقل يتطلب can_place_students في المدرستين وكتابة العامين؛ لا ينشئ حسابًا أو رابط أسرة جديدًا.
 - كتابة الحضور وأصل المطالبة تتطلب year_writable؛ السداد يتحقق من مدرسة كل مطالبة ويمنع خلط مدارس في تحصيل واحد.
 - الأسرة تقرأ المطالبات الأصلية عبر رابطها المتحقق؛ التقرير يحتفظ بتاريخ المدرسة الأصلية. وصول واجهة المحاسب بعد النقل غير مكتمل.
 

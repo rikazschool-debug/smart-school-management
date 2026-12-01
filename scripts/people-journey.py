@@ -59,7 +59,7 @@ async def main():
         await p.get_by_role("alertdialog").get_by_role("button", name="تنفيذ").click()
         await p.get_by_text(re.compile("نتيجة: إسناد وسم")).wait_for(timeout=20000)
         rep = await p.locator("[role=dialog]").inner_text()
-        check("bulk report: 30 ok (one already had it)", "نج�� 30" in rep, rep[:200])
+        check("bulk report: 30 ok (one already had it)", "نجح 30" in rep, rep[:200])
         await p.screenshot(path=S+"o3-report.png")
         await p.keyboard.press("Escape"); await p.wait_for_timeout(800)
         # export selected (all 30) and open the file

@@ -50,7 +50,7 @@ const stage = async (sid: string, n: string) => must(await owner.c.from("stages"
 const grade = async (sid: string, st: string, n: string) => must(await owner.c.from("grades").insert({ school_id: sid, stage_id: st, name: n }).select("id").single(), "grade")!.id as string;
 // a placement = one section per term (term 1 ended, term 2 active), so fees cover both terms
 const section = async (sid: string, g: string, y: { Y: string; T1: string; T2: string }, n: string) => { const one = async (t: string, k: string) => must(await owner.c.from("sections").insert({ school_id: sid, grade_id: g, year_id: y.Y, term_id: t, name: n + k, capacity: 30 }).select("id").single(), "section " + n)!.id as string; return { y: y.Y, t1: await one(y.T1, ""), t2: await one(y.T2, "-ف2") }; };
-const PRI = await stage(A, "الابتدا��ية"), MID = await stage(A, "المتوسطة");
+const PRI = await stage(A, "الابتدائية"), MID = await stage(A, "المتوسطة");
 const G1 = await grade(A, PRI, "أول"), G2 = await grade(A, PRI, "ثاني"), G7 = await grade(A, MID, "أول");
 const old = { G1: await section(A, G1, YA1, "قديم-أ1"), G2: await section(A, G2, YA1, "قديم-أ2") };
 const sec = { G1a: await section(A, G1, YA2, "1أ"), G1b: await section(A, G1, YA2, "1ب"), G2a: await section(A, G2, YA2, "2أ"), G7a: await section(A, G7, YA2, "7أ") };

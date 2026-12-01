@@ -174,7 +174,7 @@ begin
   if nm is null then raise exception 'اسم القالب مطلوب'; end if;
   if length(btrim(body)) < 10 then raise exception 'نص القالب قصير جدًا'; end if;
   if length(body) > 20000 then raise exception 'نص القالب طويل جدًا'; end if;
-  if body ~ '<\s*/?\s*[a-zA-Z]' then raise exception 'لا يُسمح بوسوم HTML في نص ا��قا��ب'; end if;
+  if body ~ '<\s*/?\s*[a-zA-Z]' then raise exception 'لا يُسمح بوسوم HTML في نص القالب'; end if;
   unk := _hr_l_unknown(body);
   if array_length(unk,1) > 0 then raise exception 'متغيرات غير معروفة: %', array_to_string(unk, '، '); end if;
   comp := body ~ '\{\{\s*basic_salary\s*\}\}';

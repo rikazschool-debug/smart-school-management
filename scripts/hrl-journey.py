@@ -100,7 +100,7 @@ console.log(JSON.stringify({{own,other,mine,stu:(stu||[]).length}}))""")
         # re-upload
         await open_import(o)
         t2 = await o.locator("body").inner_text()
-        check("16 re-upload: 5 already present, nothing ready", "موجود مسبقًا: 5" in t2 and await o.get_by_role("button", name="إضافة 0 موظفًا").count() == 1, t2[-700:])
+        check("16 re-upload: 5 already present, nothing ready", "موجود مسبقًا: 5" in t2 and await o.get_by_role("button", name="إضافة 0 ��وظفًا").count() == 1, t2[-700:])
         n2 = db("const e=(await a.from('hr_employees').select('id').eq('org_id',org)).data; const m=(await a.from('memberships').select('id').eq('org_id',org)).data; console.log(JSON.stringify([e.length,m.length]))")
         check("17 no duplicate files or accounts", n2[0] == 5 and n2[1] == len(d["m"]), n2)
         F2 = db("const r=(await a.from('teachers').select('id,phone,user_id').like('phone','%536649779')).data; console.log(JSON.stringify(r))")

@@ -42,7 +42,7 @@ try {
 
   // ---- extension switch
   check("housing off: list refused", has(await hs.c.rpc("hr_hs_list", { _org: org }), "غير مصرح"));
-  check("non-owner cannot switch on", has(await hs.c.rpc("hr_ext_set", { _org: org, _ext: "housing", _on: true, _reason: "تجربة" }), "المالك"));
+  check("non-owner cannot switch on", has(await hs.c.rpc("hr_ext_set", { _org: org, _ext: "housing", _on: true, _reason: "تجربة" }), "��لمالك"));
   check("owner switches housing on", !(await owner.c.rpc("hr_ext_set", { _org: org, _ext: "housing", _on: true, _reason: "تجربة السكن" })).error);
   check("owner switches insurance on", !(await owner.c.rpc("hr_ext_set", { _org: org, _ext: "insurance", _on: true, _reason: "تجربة التأمين" })).error);
 

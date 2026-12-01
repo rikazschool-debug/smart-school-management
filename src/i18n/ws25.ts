@@ -932,7 +932,7 @@ export const ar: Record<string, string> = {
   "ws25.edu.plan_wizard.58": "ملاحظات للمعلم فقط، وليست تشخيصًا طبيًا أو حكمًا مؤكدًا على الطالب",
   "ws25.edu.plan_wizard.59": "بدأت متابعة الأهداف؛ لا يمكن تغييرها في هذه الخطة.",
   "ws25.edu.plan_wizard.60": "الهدف {p0}",
-  "ws25.edu.plan_wizard.61": "نص الهدف {p0}",
+  "ws25.edu.plan_wizard.61": "نص ��لهدف {p0}",
   "ws25.edu.plan_wizard.62": "الهدف المحدد، مثال: يجمع الطالب كسرين مختلفي المقام",
   "ws25.edu.plan_wizard.63": "حذف الهدف {p0}",
   "ws25.edu.plan_wizard.64": "المهارة",
