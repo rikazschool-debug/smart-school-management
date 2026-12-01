@@ -19,7 +19,7 @@ BEGIN
   IF NEW.national_id IS NOT NULL THEN
     NEW.national_id := regexp_replace(translate(NEW.national_id, '٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789'), '\D', '', 'g');
     IF NEW.national_id = '' THEN NEW.national_id := NULL;
-    ELSIF NEW.national_id !~ '^[12]\d{9}$' THEN RAISE EXCEPTION 'هوية ولي الأمر 10 أرقام تبدأ بـ1 ��و 2' USING ERRCODE = '22023'; END IF;
+    ELSIF NEW.national_id !~ '^[12]\d{9}$' THEN RAISE EXCEPTION 'هوية ولي الأمر 10 أرقام تبدأ بـ1 أو 2' USING ERRCODE = '22023'; END IF;
   END IF;
   IF NEW.phone IS NOT NULL THEN
     d := regexp_replace(translate(NEW.phone, '٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789'), '\D', '', 'g');

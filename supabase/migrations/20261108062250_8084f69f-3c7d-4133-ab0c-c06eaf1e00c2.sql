@@ -99,7 +99,7 @@ begin
   select * into a from lesson_attendance where id=_id for update;
   if a.id is null then raise exception 'غير مصرح'; end if;
   if a.kind <> 'daily' then raise exception 'سجلات حضور الحصص السابقة للعرض فقط'; end if;
-  if a.status <> 'draft' then raise exception 'الكشف معتمد م��بق��ا'; end if;
+  if a.status <> 'draft' then raise exception 'الكشف معتمد مسبقًا'; end if;
   if a.date <> school_today() then raise exception 'انتهى يوم الرصد'; end if;
   w := public._la_writer(a);
   if w is null then raise exception 'لست معلم الحصة الأولى لهذه الشعبة'; end if;

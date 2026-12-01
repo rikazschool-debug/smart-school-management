@@ -6,14 +6,14 @@ returns jsonb language sql stable security definer set search_path = public as $
       'labels',jsonb_build_object('view','عرض دليل الكادر وسجلات المعلمين وتصديرها','edit','إضافة سجلات المعلمين وتعديلها وحذفها')),
     jsonb_build_object('key','people_family','label','أولياء الأمور والطلاب','parent','school_admin',
       'actions',jsonb_build_array('view','edit'),'scopes',jsonb_build_array('branch','org'),
-      'labels',jsonb_build_object('view','عرض الطلاب والتسكين وأولياء الأمور وتصديرها','edit','إضافة الطلاب وأوليا�� الأمور والتسكين والربط وتعديلها'))))
+      'labels',jsonb_build_object('view','عرض الطلاب والتسكين وأولياء الأمور وتصديرها','edit','إضافة الطلاب وأولياء الأمور والتسكين والربط وتعديلها'))))
   from (select _perm_catalog_v13() b offset 0) x $$;
 revoke all on function public._perm_catalog_v14() from public, anon, authenticated;
 
 create or replace function public.perm_catalog()
 returns jsonb language sql stable security definer set search_path = public as $$
   select jsonb_set(b, '{sections}', (b->'sections') || jsonb_build_array(
-    jsonb_build_object('key','calls','label','الدعم الفني — المكالمات (Maqsam)','parent','school_admin',
+    jsonb_build_object('key','calls','label','الدعم ا��فني — المكالمات (Maqsam)','parent','school_admin',
       'actions',jsonb_build_array('view','own','link','listen','download','export'),'scopes',jsonb_build_array('branch','org'),
       'labels',jsonb_build_object('view','عرض مكالمات الفرع ومتابعاتها','own','عرض مكالماتي فقط','link','ربط المكالمة بتذكرة وتسجيل المتابعة وتحديد الفرع والمتصل',
         'listen','الاستماع للتسجيلات','download','تنزيل التسجيلات','export','عرض ��قارير الاتصال وتصديرها'))))

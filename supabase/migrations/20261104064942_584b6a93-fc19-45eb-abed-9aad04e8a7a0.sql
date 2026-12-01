@@ -18,7 +18,7 @@ begin
       me, r.submitted_at, r.decided_by, r.decided_at, 'نقل عهدة ' || r.ref) returning * into n;
   ref := _pc_ref(c.org_id, 'move', 'MV');
   insert into pc_moves(org_id, custody_id, kind, amount, ref, doc_date, note, actor) values (c.org_id, c.id, 'carry_out', -b.book, ref, _pc_today(), 'نقل إلى ' || _pc_name(me) || ' — ' || n.ref, me);
-  insert into pc_moves(org_id, custody_id, kind, amount, ref, doc_date, note, actor, holder_ack_at, holder_ack_by) values (c.org_id, n.id, 'carry_in', b.book, ref, _pc_today(), 'استلام من ' || _pc_name(c.holder_id) || ' — ' || c.ref, me, now(), me);
+  insert into pc_moves(org_id, custody_id, kind, amount, ref, doc_date, note, actor, holder_ack_at, holder_ack_by) values (c.org_id, n.id, 'carry_in', b.book, ref, _pc_today(), 'استل��م من ' || _pc_name(c.holder_id) || ' — ' || c.ref, me, now(), me);
   update pc_custodies set status='closed', closed_at=now(), closed_by=me, rev=rev+1, updated_at=now() where id=c.id;
   update pc_requests set status='done', done_by=me, done_at=now(), new_custody_id=n.id, rev=rev+1, updated_at=now() where id=_id;
   perform _pc_log(c.org_id, 'custody', c.id, 'transfer_out', jsonb_build_object('status','disbursed'), jsonb_build_object('status','closed','to', n.id, 'amount', b.book), r.purpose);

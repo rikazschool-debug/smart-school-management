@@ -47,7 +47,7 @@ try {
   const D1 = await ins("departments", { name: "العلوم" }), D2 = await ins("departments", { name: "اللغات" });
   const T1 = await ins("teachers", { full_name: "أحمد سالم", user_id: a1.id, department_id: D1.id, status: "active" });
   const T2 = await ins("teachers", { full_name: "أحمد خالد", user_id: a2.id, department_id: D2.id, status: "active" });
-  const T3 = await ins("teachers", { full_name: "سارة علي", user_id: s3.id, department_id: D2.id, status: "active" });
+  const T3 = await ins("teachers", { full_name: "سارة ع��ي", user_id: s3.id, department_id: D2.id, status: "active" });
   await pr.c.rpc("set_staff_scope", { _school: S, _user: v1.id, _kind: "vice", _departments: [D1.id], _teachers: [] });
   await pr.c.rpc("set_staff_scope", { _school: S, _user: v2.id, _kind: "vice", _departments: [], _teachers: [T3.id] });
   await pr.c.rpc("set_staff_scope", { _school: S, _user: sup.id, _kind: "supervisor", _departments: [], _teachers: [T2.id] });

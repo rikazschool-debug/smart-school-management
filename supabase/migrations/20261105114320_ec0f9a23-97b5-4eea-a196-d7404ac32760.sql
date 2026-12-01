@@ -1,7 +1,7 @@
 do $$ declare d text; begin
   d := pg_get_functiondef('public.perm_catalog()'::regprocedure);
   d := replace(d, $q$jsonb_build_object('key','hr_money',$q$, $q$jsonb_build_object('key','hr_recruit','label','التوظيف','parent','hr','actions',jsonb_build_array('view','manage','approve','sensitive','convert','export'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض الاحتياجات والشواغر والمرشحين','manage','إدارة الاحتياجات والمرشحين والمقابلات والعروض','approve','اعتماد الشواغر والعروض','sensitive','عرض هوية المرشح وبيانات التواصل','convert','تحويل المرشح المقبول إلى موظف','export','تصدير'),'sensitive',true),
+        'labels',jsonb_build_object('view','عرض الاحتياجات والشواغر والمرشحين','manage','إدارة الاحتياجات والمرشحين والمقابلات والعروض','approve','اعتماد الشواغر والعروض','sensitive','عرض هوية المرشح وبيانات التواصل','convert','تحويل المرشح المقبول إلى ��وظ��','export','تصدير'),'sensitive',true),
       jsonb_build_object('key','hr_money',$q$);
   if d not like '%hr_recruit%' then raise exception 'catalog patch failed'; end if;
   execute d;
@@ -102,7 +102,7 @@ end $$;
 
 create or replace function public.hr_ext_set(_org uuid, _ext text, _on boolean, _reason text) returns void language plpgsql security definer set search_path=public as $$
 begin
-  if not (is_org_owner(_org) and section_enabled(_org,'hr')) then raise exception 'تفعيل ��متدادات الموارد البشرية قرار المالك'; end if;
+  if not (is_org_owner(_org) and section_enabled(_org,'hr')) then raise exception 'تفعيل امتدادات الموارد البشرية قرار المالك'; end if;
   if _ext not in ('recruit','performance','insurance','housing') then raise exception 'امتداد غير معروف'; end if;
   if _ext in ('performance','insurance','housing') and _on then raise exception 'هذا الامتداد لم يُبنَ بعد في ركاز؛ لا يمكن تفعيله'; end if;
   if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اكتب سبب القرار'; end if;

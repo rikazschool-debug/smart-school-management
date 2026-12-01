@@ -19,7 +19,7 @@ async def main():
         for who, w, h in [("st2", 390, 844), ("g1", 1280, 1800)]:
             ctx = await b.new_context(viewport={"width": w, "height": h}); p = await ctx.new_page()
             await sign_in(p, BASE, F[who], F["pw"], "/app/communication?tab=classes")
-            ok0 = await seen(p, "رسالة م��لم " + str(F["run"]), 20000)
+            ok0 = await seen(p, "رسالة معلم " + str(F["run"]), 20000)
             if not ok0:
                 c = p.locator("button", has_text="أول متوسط / أ")
                 if await c.count(): await c.first.click()

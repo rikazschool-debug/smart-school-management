@@ -335,7 +335,7 @@ begin
     if a.status = any(closed) then raise exception 'الطلب منتهٍ — أعد فتحه أولًا'; end if;
     if s not in ('following','incomplete','evaluating','waitlist','withdrawn','closed') then raise exception 'حالة غير مسموحة'; end if;
     if s='incomplete' and length(trim(coalesce(_p->>'missing',''))) < 3 then raise exception 'وضّح البيانات أو المستندات الناقصة'; end if;
-    if s in ('withdrawn','closed') and reason is null then raise exception 'السبب مطلوب'; end if;
+    if s in ('withdrawn','closed') and reason is null then raise exception 'ا��سبب مطلوب'; end if;
     update ad_applications set status=s, missing=case when s='incomplete' then trim(_p->>'missing') else null end,
       first_taken_at=coalesce(first_taken_at,now()) where id=_id;
     perform _ad_ev(_id,'status',coalesce(reason,_p->>'missing'),jsonb_build_object('status',a.status),jsonb_build_object('status',s),_key);
@@ -490,7 +490,7 @@ begin
   d := coalesce(cur.defaults,'{}');
   for k, v in select * from jsonb_each_text(coalesce(_defaults,'{}')) loop
     if school_org(k::uuid) is distinct from _org then raise exception 'فرع خارج المؤسسة'; end if;
-    if not (_ad_org_level(me,_org) or _ad_ok(me,k::uuid,'settings')) then raise exception 'لا تملك إعدادات هذا الفرع' using errcode='42501'; end if;
+    if not (_ad_org_level(me,_org) or _ad_ok(me,k::uuid,'settings')) then raise exception 'لا تملك إعدادات هذا ا��فرع' using errcode='42501'; end if;
     if nullif(v,'') is not null and not (_ad_ok(v::uuid,k::uuid,'view') or _ad_ok(v::uuid,k::uuid,'view_branch')) then raise exception 'المسؤول الافتراضي لا يملك صلاحية القبول في الفرع'; end if;
     d := case when nullif(v,'') is null then d - k else d || jsonb_build_object(k, v) end;
   end loop;

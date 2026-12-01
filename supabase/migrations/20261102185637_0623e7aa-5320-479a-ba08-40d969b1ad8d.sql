@@ -273,7 +273,7 @@ declare t record; inp jsonb; rid uuid; begin
   if t.status <> 'draft' then raise exception 'التوليد يكون على مسودة فقط'; end if;
   if _mode not in ('fill','redistribute') then raise exception 'نوع التوليد غير صالح'; end if;
   update tt_gen_runs set status='expired', finished_at=now() where timetable_id=_tt and status='running' and started_at < now() - interval '10 minutes';
-  if exists(select 1 from tt_gen_runs where timetable_id=_tt and status='running') then raise exception 'يوجد توليد قيد التشغيل لهذه المسودة'; end if;
+  if exists(select 1 from tt_gen_runs where timetable_id=_tt and status='running') then raise exception 'يوجد تو��يد قيد التشغيل لهذه المسودة'; end if;
   inp := tt_input(_tt);
   insert into tt_gen_runs(school_id, timetable_id, mode, input_hash) values (t.school_id, _tt, _mode, md5(inp::text)) returning id into rid;
   return jsonb_build_object('run_id', rid, 'input', inp, 'hash', md5(inp::text));
