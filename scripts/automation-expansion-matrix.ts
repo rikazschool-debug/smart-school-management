@@ -10,7 +10,7 @@ const [catalog, sources, events, jobs, actions, recipients, channels, wiring] = 
   must(a.from("au_recipients").select("code,available")), must(a.from("au_channels").select("code,label,readiness,note")), must(a.from("au_source_tables").select("event_code,table_name")),
 ]);
 const txt = (v: unknown) => v == null ? "—" : typeof v === "object" ? JSON.stringify(v).replace(/\|/g, "\\|") : String(v).replace(/\|/g, "\\|").replace(/\n/g, " ");
-const state: Record<string, string> = { tested: "منفّذ ومختَبَر", wired: "منفّذ دون اختبار", covered: "مغطى بمصدر قائم", excluded: "مستبعد", needs_service: "غير مكتمل — يحتاج خدمة", deferred: "غير مكتمل — مؤجل" };
+const state: Record<string, string> = { tested: "��نفّذ ومختَبَر", wired: "منفّذ دون اختبار", covered: "مغطى بمصدر قائم", excluded: "مستبعد", needs_service: "غير مكتمل — يحتاج خدمة", deferred: "غير مكتمل — مؤجل" };
 const byApi = new Map<string, any>();
 for (const s of sources.filter((s) => String(s.key).startsWith("api:"))) {
   if (byApi.has(s.api_key)) throw new Error(`duplicate API classification: ${s.api_key}`);

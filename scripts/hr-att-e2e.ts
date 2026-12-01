@@ -138,7 +138,7 @@ try {
   // self punch switch
   const L = (k: string) => ({ _org: org, _key: k, _school: A, _lat: 24.7136, _lng: 46.6753, _accuracy: 10, _read_at: new Date().toISOString() });
   await owner.c.rpc("hr_att_site_save", { _school: A, _lat: 24.7136, _lng: 46.6753, _radius: 150, _accuracy: 50 });
-  const sp = await emp.c.rpc("hr_att_self_punch", L("m1")); check("mobile punch off by default", has(sp, "غير مف��ّل"), sp.error);
+  const sp = await emp.c.rpc("hr_att_self_punch", L("m1")); check("mobile punch off by default", has(sp, "غير مفعّل"), sp.error);
   await owner.c.rpc("hr_att_settings_save", { _org: org, _self: true });
   const sp2 = await emp.c.rpc("hr_att_self_punch", L("m1")); const sp3 = await emp.c.rpc("hr_att_self_punch", L("m1"));
   check("mobile punch once per key", sp2.data?.duplicate === false && sp3.data?.duplicate === true, [sp2, sp3]);

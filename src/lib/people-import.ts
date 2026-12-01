@@ -24,7 +24,7 @@ export const FIELDS: Record<IKind, Field[]> = {
   guardians: [
     { key: "full_name", label: "اسم ولي الأمر", required: true, hint: "مطلوب", syn: ["اسم ولي الأمر", "ولي الأمر", "اسم ولي الامر", "الاسم"] },
     { key: "display_name", label: "الاسم المعروض", hint: "اختياري — يُملأ تلقائيًا بالاسم الأول والأخير، ويجب ألا يتكرر لشخص آخر في المؤسسة", syn: ["الاسم المعروض", "اسم العرض", "display name"] },
-    { key: "national_id", label: "هوية ولي الأمر أو إقامته", required: true, hint: "مطلوب — 10 أرقام، يُكتب نصًا", syn: ["هوية ولي الأمر أو إقامته", "هوية ولي الأمر", "رقم هوية ولي الأمر", "هوية ولي الامر", "رقم الهو��ة"] },
+    { key: "national_id", label: "هوية ولي الأمر أو إقامته", required: true, hint: "مطلوب — 10 أرقام، يُكتب نصًا", syn: ["هوية ولي الأمر أو إقامته", "هوية ولي الأمر", "رقم هوية ولي الأمر", "هوية ولي الامر", "رقم الهوية"] },
     { key: "phone", label: "الجوال المعتمد", required: true, hint: "مطلوب — 05XXXXXXXX، يُرسل إليه رمز الدخول", syn: ["الجوال المعتمد", "جوال ولي الأمر", "الجوال", "رقم الجوال", "جوال ولي الامر"] },
     { key: "email", label: "البريد (اختياري)", hint: "اختياري", syn: ["البريد (اختياري)", "البريد", "البريد الإلكتروني"] },
     { key: "relationship", label: "صلة القرابة", hint: "أب / أم / أخ / أخت / أخرى", syn: ["صلة القرابة", "القرابة", "صلة ولي الأمر"] },
@@ -324,7 +324,7 @@ export function validate(kind: PKind, rows: RawRow[], lk: Lookups): CheckedRow[]
     if (kind === "students") {
       if (!nid) e.push("رقم الهوية مطلوب (يدخل به الطالب)");
       const cs = normCsmart(v["csmart_no"]);
-      if (cs === "") e.push("رقم C‑Smart: أرقام أو حروف لاتينية أو شرطة فقط");
+      if (cs === "") e.push("رقم C‑Smart: أرقام أو حروف لاتينية أو ��رطة فقط");
       data["csmart_no"] = cs || null;
       if (cs) {
         const prev = seenCs.get(csmartKey(cs));

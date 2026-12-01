@@ -45,7 +45,7 @@ export const askSanad = createServerFn({ method: "POST" })
       const x = R(g.data), st = R(x["student"]);
       const rc = await sb.rpc("sf_student_receipts" as never, { _student: studentId } as never);
       const fees = A(x["obligations"]).filter((o) => R(o)["status"] !== "void").map(ob);
-      const prev = A(x["previous"]).map((p) => { const q = R(p); return { origin_year: q["year"], direction: q["direction"] === "credit" ? "رصيد دائن (للطالب)" : "رصيد مدين (على الطالب)", days_late: q["days_late"] ?? undefined, ...ob(q["obligation"]) }; });
+      const prev = A(x["previous"]).map((p) => { const q = R(p); return { origin_year: q["year"], direction: q["direction"] === "credit" ? "رصيد دائن (للطالب)" : "رص��د مدين (على الطالب)", days_late: q["days_late"] ?? undefined, ...ob(q["obligation"]) }; });
       const cols = A(x["collections"]).map(R).filter((c) => c["status"] !== "reversed");
       const last = cols.slice().sort((a, b) => String(b["paid_at"]).localeCompare(String(a["paid_at"])))[0];
       const sum = (l: ReturnType<typeof ob>[], k: "net" | "paid" | "remaining" | "discount") => l.reduce((a, o) => a + N(o[k]), 0);
@@ -161,7 +161,7 @@ export const askSanad = createServerFn({ method: "POST" })
 - لا تخترع أرقامًا أو أسماء. إن لم تكن المعلومة في السجلات قل: «لا تتوفر لديّ هذه المعلومة في سجلاتك».
 ${staff ? "" : "- المستخدم ولي أمر/طالب: أجب فقط عن بياناته وبيانات أبنائه الواردة في السجلات، وارفض أي سؤال عن طلاب آخرين أو المدرسة عمومًا أو أي موضوع آخر بعبارة: «أستطيع الإجابة فقط عن بياناتك وبيانات أبنائك».\n"}- placement فيه المرحلة (stage) والصف (grade) والشعبة (section) للطالب؛ إذا سُئلت عن مرحلة/صف طالب ذُكر سابقًا في المحادثة فأجب منها.
 - named_students فيه الحساب الكامل للطالب المذكور بالاسم من المصدر المالي لركاز: fees لكل بند (النوع، الفصل، تاريخ الاستحقاق due_date، قبل الخصم، الخصم، الصافي، المسدد، المتبقي، overdue = متأخر)، discounts (sibling_discount = خصم إخوة)، transport، previous_balances (أرصدة الأعوام السابقة: مدين على الطالب أو دائن له)، totals، last_payment (آخر عملية سداد)، receipts (سندات القبض).
-- إذا سُئلت عن رسوم طالب فاعرض لكل بند: الأصل والخصم والصافي والمسدد والمتبقي، ثم الإجمالي من totals كما هو.
+- إذا سُئلت عن رسوم طالب فاعرض لكل بند: الأصل والخصم والص��في والمسدد والمتبقي، ثم الإجمالي من totals كما هو.
 - للأسرة: children حساب كل ابن، وfamily_total هو الإجمالي المجمع للأبناء؛ انقله كما هو ولا تجمع بنفسك.
 - العام الدراسي المعروض هو academic_year؛ اذكره في الإجابة. إن سُئلت عن عام غير موجود في available_years فقل إنه غير متاح.
 - الرصيد الدائن (credit_available) رصيد للطالب وليس دَينًا عليه، ولا يُحسب سدادًا نقديًا.

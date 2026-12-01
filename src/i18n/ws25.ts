@@ -1337,7 +1337,7 @@ export const ar: Record<string, string> = {
   "ws25.gift.nomination_wizard.15": "الشعبة",
   "ws25.gift.nomination_wizard.16": "كل الشعب",
   "ws25.gift.nomination_wizard.17": "لا يوجد طلاب ضمن نطاقك بهذا البحث.",
-  "ws25.gift.nomination_wizard.18": "غير مسك��ن",
+  "ws25.gift.nomination_wizard.18": "غير مسكّن",
   "ws25.gift.nomination_wizard.19": "مجالات الموهبة (يمكن اختيار أكثر من مجال)",
   "ws25.gift.nomination_wizard.20": "لا يُصنَّف الطالب تلقائيًا من درجاته؛ اختر المجال الذي لاحظت فيه سلوكًا أو إنتاجًا متميزًا.",
   "ws25.gift.nomination_wizard.21": "المؤشرات والشواهد",

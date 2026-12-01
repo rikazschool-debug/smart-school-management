@@ -128,7 +128,7 @@ declare h homework; c courses; s sections; tid uuid; nid uuid; begin
  select teacher_id into tid from teacher_assignments where course_id=c.id and status='approved' order by start_date desc limit 1;
  if not private._sv5_scope(h.school_id,c.subject_id,c.id,tid) then raise exception 'لا تملك نطاقًا ساريًا لهذا الاختبار'; end if;
  if h.status not in ('published','closed') then raise exception 'يُحلَّل الاختبار بعد نشره'; end if;
- if coalesce(_kind,'') not in ('school','diagnostic','formative','final') then raise exception 'نوع الاختبار المدرسي: مدرسي أو تشخيصي أو تكو��ني أو ختامي'; end if;
+ if coalesce(_kind,'') not in ('school','diagnostic','formative','final') then raise exception 'نوع الاختبار المدرسي: مدرسي أو تشخيصي أو تكويني أو ختامي'; end if;
  if coalesce(h.max_score,0)<=0 then raise exception 'الاختبار بلا درجة عظمى؛ لا يمكن تحليله'; end if;
  if exists(select 1 from sv5_measures where homework_id=h.id) then raise exception 'الاختبار مضاف مقياسًا من قب��'; end if;
  insert into sv5_measures(org_id,school_id,origin,kind,homework_id,title,source_note,measured_on,year_id,term_id,period_label,stage_id,grade_id,section_ids,subject_id,course_id,teacher_id,scale_max,created_by)
@@ -245,7 +245,7 @@ create or replace function private.sv5_mastery_list(_org uuid) returns jsonb lan
 create or replace function private.sv5_mastery_save(_org uuid, _id uuid, _rev int, _title text, _levels jsonb, _note text, _from uuid) returns uuid language plpgsql security definer set search_path=public as $$
 declare x sv5_mastery; src sv5_mastery; nid uuid; begin
  if not (is_org_owner(_org) or exists(select 1 from schools s where s.org_id=_org and private._sv3_enabled(s.id) and private._sv_principal(s.id))) then raise exception 'يقترح مستويات الإتقان مالك المؤسسة أو مدير فرع'; end if;
- perform private._sv5_levels_ok(_levels); if length(trim(coalesce(_title,'')))<3 then raise exception 'اكتب عنوا��ًا'; end if;
+ perform private._sv5_levels_ok(_levels); if length(trim(coalesce(_title,'')))<3 then raise exception 'اكتب عنوانًا'; end if;
  if _id is null then
   if _from is not null then select * into src from sv5_mastery where id=_from and org_id=_org; if src.id is null or src.status='draft' then raise exception 'الإصدار السابق غير متاح'; end if;
    if exists(select 1 from sv5_mastery where version_of=coalesce(src.version_of,src.id) and status='draft') then raise exception 'توجد مسودة إصدار جديد مفتوحة'; end if; end if;

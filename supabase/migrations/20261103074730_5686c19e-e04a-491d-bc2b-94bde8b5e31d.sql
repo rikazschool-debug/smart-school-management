@@ -145,7 +145,7 @@ declare t support_tickets; mgr boolean; me boolean; to_s text; days int; d jsonb
     if nullif(_value,'') is not null and not exists(select 1 from support_categories c where c.id=_value::uuid and c.is_active and ((t.scope='platform' and c.org_id is null) or (t.scope='school' and c.org_id=t.org_id))) then raise exception 'تصنيف غير صالح'; end if;
     d := d || jsonb_build_object('from', t.category_id, 'to', nullif(_value,'')); update support_tickets set category_id=nullif(_value,'')::uuid where id=_ticket;
   elsif _action='resolve' then
-    if not support_handler(t) or t.status in ('resolved','closed','cancelled') then raise exception 'إجراء ��ير متاح'; end if;
+    if not support_handler(t) or t.status in ('resolved','closed','cancelled') then raise exception 'إجراء غير متاح'; end if;
     if length(trim(coalesce(_reason,''))) < 3 then raise exception 'اذكر طريقة الحل'; end if;
     to_s := 'resolved'; update support_tickets set status='resolved', resolution=left(_reason,2000), resolved_at=now() where id=_ticket;
   elsif _action='confirm' then
@@ -163,7 +163,7 @@ declare t support_tickets; mgr boolean; me boolean; to_s text; days int; d jsonb
     to_s := 'in_progress'; update support_tickets set status='in_progress', resolved_at=null, closed_at=null where id=_ticket;
   elsif _action='cancel' then
     if t.status in ('closed','cancelled') then raise exception 'إجراء غير متاح'; end if;
-    if not ((me and t.status in ('new','in_progress','waiting_requester','waiting_internal')) or mgr) then raise exception 'إجراء غير متاح'; end if;
+    if not ((me and t.status in ('new','in_progress','waiting_requester','waiting_internal')) or mgr) then raise exception 'إج��اء غير متاح'; end if;
     if mgr and not me and length(trim(coalesce(_reason,''))) < 3 then raise exception 'اذكر سبب الإلغاء'; end if;
     to_s := 'cancelled'; update support_tickets set status='cancelled', closed_at=now() where id=_ticket;
   else raise exception 'إجراء غير معروف'; end if;

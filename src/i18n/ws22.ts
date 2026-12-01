@@ -595,7 +595,7 @@ const ar: Record<string, string> = {
   "ws22.pc.formbuilder.4": "تاريخ",
   "ws22.pc.formbuilder.5": "قائمة اختيار",
   "ws22.pc.formbuilder.6": "مرفق",
-  "ws22.pc.formbuilder.7": "سبب النشر (يُحفظ في السجل). يؤثر في الفواتير الجديدة فقط.",
+  "ws22.pc.formbuilder.7": "سبب النشر (يُحفظ في السجل). يؤثر في الفواتير الجد��دة فقط.",
   "ws22.pc.formbuilder.8": "نُشر الإصدار الجديد",
   "ws22.pc.formbuilder.9": "نموذج إدخال الفواتير",
   "ws22.pc.formbuilder.10": "المنشور: الإصدار {version} ({published_at} — {published_by})",

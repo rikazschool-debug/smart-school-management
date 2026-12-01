@@ -147,7 +147,7 @@
 | التعاميم والإشعارات المركزية | `bc_notices`, `circular_*` | عدم الإقرار | تذكير إقرار داخلي | النشر | النشر التلقائي | `remind_circular_ack` |
 | خدمة العملاء والمحادثات | `support_events`, `wa_webhook_events` | SLA | تصعيد داخلي | — | رسالة واتساب جديدة | `support_sla_tick`, `cs_auto_rules` |
 | زيارات أولياء الأمور/التقييم | `gv_events`, `cv_events`, `ev_*` | — | إشعار | — | كشف تقييم فردي | `gv_expire_due`, `ev_monthly_tick` |
-| الجداو�� والاحتياط | `substitutions` RPCs | غياب معلم | إشعار الوكيل | تعيين البديل | تعديل الجدول | `record_absence/assign_substitute` |
+| الجداول والاحتياط | `substitutions` RPCs | غياب معلم | إشعار الوكيل | تعيين البديل | تعديل الجدول | `record_absence/assign_substitute` |
 | الملفات | `files` | — | — | — | حذف ملفات | `run_file_cleanup` |
 | الصلاحيات والحسابات | `perm_log`, `access_audit` | تغيير صلاحية حساسة | إشعار مدير النظام | — | **منح/سحب صلاحية أو إنشاء حساب** | — |
 | التكاملات | `api_requests`, `api_inbox` | فشل متكرر، طلب معلق | إشعار مدير النظام | اعتماد الوارد | إرسال Webhook | `_api_alert` |
@@ -316,7 +316,7 @@
 
 **«متابعة التكليفات الإدارية المتأخرة»**
 
-- **الحدث:** `adm.task.overdue` — تكلي�� `adm_tasks` حالته new/in_progress/returned/blocked وتجاوز `due_date` حسب `school_today()`.
+- **الحدث:** `adm.task.overdue` — تكليف `adm_tasks` حالته new/in_progress/returned/blocked وتجاوز `due_date` حسب `school_today()`.
 - **الشروط المتاحة:** المدرسة، القسم، الأولوية، عدد أيام التأخير (≥ N).
 - **الإجراء الوحيد:** إشعار داخلي `_notify` لمُسنِد التكليف (`assigner`) و/أو مدير المدرسة، بمفتاح `au:<version>:task:<id>:<date>` (مرة يوميًا كحد أقصى لكل تكليف).
 - **لماذا هي آمنة:** لا مال، لا واتساب، لا Webhook، لا تغيير حالة أو بيانات؛ القاعدة معطلة افتراضيًا؛ تُختبر بالمحاكاة؛ يعتمدها مدير النظام.

@@ -5,7 +5,7 @@ import { createClient } from "@supabase/supabase-js";
 const URL_ = process.env.VITE_SUPABASE_URL!, ANON = process.env.VITE_SUPABASE_PUBLISHABLE_KEY!, SR = process.env.SUPABASE_SERVICE_ROLE_KEY!;
 const admin = createClient(URL_, SR, { auth: { persistSession: false } });
 let pass = 0, fail = 0;
-const ok = (n: string, c: boolean, x = "") => { c ? pass++ : fail++; console.log(`${c ? "✓" : "✗"} ${n}${x ? " — " + x : ""}`); };
+const ok = (n: string, c: boolean, x = "") => { c ? pass++ : fail++; console.log(`${c ? "���" : "✗"} ${n}${x ? " — " + x : ""}`); };
 
 async function watiSync() {
   const o = new URL(process.env.WATI_API_BASE_URL!).origin, tok = process.env.WATI_API_TOKEN!.replace(/^Bearer\s+/i, "");

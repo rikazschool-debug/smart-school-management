@@ -212,7 +212,7 @@ try {
   const hist = (await pr.c.from("grade_results").select("version, superseded_at").eq("gradebook_id", G).eq("student_id", s1.id).order("version")).data ?? [];
   check("previous published copy kept as superseded", hist.length === 2 && !!hist[0].superseded_at && !hist[1].superseded_at, hist);
   const ev = (await pr.c.from("gradebook_events").select("details").eq("gradebook_id", G).eq("action", "correction_applied").single()).data;
-  check("correction log keeps old and new values and reason", Number(ev?.details?.old?.score) === 70 && Number(ev?.details?.new?.score) === 90 && ev?.details?.reason === "خطأ ف�� الجمع", ev);
+  check("correction log keeps old and new values and reason", Number(ev?.details?.old?.score) === 70 && Number(ev?.details?.new?.score) === 90 && ev?.details?.reason === "خطأ في الجمع", ev);
 
   // ---- 10. reopen scoped to one gradebook ----
   const noR = await pr.c.rpc("gb_reopen", { _gb: G, _reason: "", _hours: 24 });
