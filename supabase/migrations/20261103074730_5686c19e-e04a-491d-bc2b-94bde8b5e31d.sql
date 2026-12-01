@@ -278,7 +278,7 @@ declare t support_tickets; nid uuid; begin
     values ('platform', t.org_id, t.school_id, auth.uid(), 'org_owner', left(trim(_title),200), left(trim(_body),8000), t.priority, _client_key, t.id) returning id into nid;
   perform _support_event(nid, 'created', null, 'new', jsonb_build_object('escalated', true));
   perform _support_event(t.id, 'escalated', null, null, jsonb_build_object('ref', (select ref from support_tickets where id=nid)));
-  perform _support_notify((select x from support_tickets x where x.id=nid), true, 'support', 'تذكرة دعم من��ة جديدة (تصعيد)', 'created');
+  perform _support_notify((select x from support_tickets x where x.id=nid), true, 'support', 'تذكرة دعم منصة جديدة (تصعيد)', 'created');
   return nid;
 end $$;
 

@@ -122,7 +122,7 @@ try {
   const sBad = await pr1.c.rpc("support_save_settings", { _org: org, _note: "y", _reopen: 3, _days: [0, 1], _start: "07:00", _end: "15:00", _sla: { urgent: { response: 1, resolve: 2 }, high: { response: 1, resolve: 2 }, normal: { response: 1, resolve: 2 }, low: { response: 1, resolve: 2 } }, _escalate: null });
   const cats2 = (await owner2.c.from("support_categories").select("id").eq("org_id", org)).data ?? [];
   check("16 categories/settings managed by the org owner only; other orgs can't read or write them", !cOk.error && !!cBad.error && !!cX.error && !!sBad.error && cats2.length === 0, [cOk.error, cBad.error?.message, cX.error?.message]);
-  const xCat = await tch.c.rpc("support_create", { _scope: "school", _school: A, _title: "تصنيف خاطئ", _body: "تصنيف مؤسسة أخر��", _priority: "normal", _category: ((await admin.from("support_categories").select("id").eq("org_id", org2).limit(1).single()).data!.id), _student: null, _client_key: null });
+  const xCat = await tch.c.rpc("support_create", { _scope: "school", _school: A, _title: "تصنيف خاطئ", _body: "تصنيف مؤسسة أخرى", _priority: "normal", _category: ((await admin.from("support_categories").select("id").eq("org_id", org2).limit(1).single()).data!.id), _student: null, _client_key: null });
   const xSchool = await tch.c.rpc("support_create", { _scope: "school", _school: C, _title: "مدرسة أخرى", _body: "ليست مدرستي", _priority: "normal", _category: null, _student: null, _client_key: null });
   check("17 can't use another org's category or file a ticket in a school you don't belong to", !!xCat.error && !!xSchool.error, [xCat.error?.message, xSchool.error?.message]);
 } catch (e) { bad++; console.log("FAIL exception", e); }

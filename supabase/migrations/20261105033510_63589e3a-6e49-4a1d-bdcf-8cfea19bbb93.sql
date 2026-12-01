@@ -239,7 +239,7 @@ begin
   end if;
 
   select * into c from hr_contracts where id=_id and org_id=_org for update;
-  if not found or not _hr_c_ok(c.id,'draft') then raise exception 'غي�� موجود أو غير مصرح'; end if;
+  if not found or not _hr_c_ok(c.id,'draft') then raise exception 'غير موجود أو غير مصرح'; end if;
   if exists(select 1 from hr_employees where id=c.employee_id and user_id=auth.uid()) then raise exception 'لا يعدّل الموظف عقده بنفسه'; end if;
   if c.status in ('terminated','cancelled') then raise exception 'العقد منتهٍ أو ملغى'; end if;
   ce := _hr_c_ok(c.id,'comp_edit');

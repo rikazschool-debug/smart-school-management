@@ -89,7 +89,7 @@
 
 - `adm_tasks` (status: new/in_progress/returned/blocked/done، due_date، assigner، assignee، rev) — كتابة عبر `adm_*` RPCs فقط (`src/components/admin/AGENTS.md`).
 - `adm_duty_*` (المناوبات)، `adm_meetings`, `adm_minutes`, `adm_decisions` (القرارات قد تولّد تكليفات).
-- `edu_followups`, `gt_followups`, `mt_*` (أوامر عمل الصيانة)�� `support_tickets` (SLA عبر `support_sla_tick`).
+- `edu_followups`, `gt_followups`, `mt_*` (أوامر عمل الصيانة)، `support_tickets` (SLA عبر `support_sla_tick`).
 
 ### 1.7 واتساب والبريد والقنوات الخارجية
 
@@ -218,7 +218,7 @@
 | إعادة المحاولة | تأخير أُسّي 1، 5، 30 دقيقة، أقصى 3 محاولات |
 | DLQ | `status='dead'` بعد آخر محاولة + إشعار مدير النظام مرة واحدة يوميًا |
 | التعارضات والأولويات | `priority` على القاعدة؛ قاعدة واحدة لكل (حدث، كيان، إجراء، مستلم) خلال نافذة `cooldown` |
-| منع الحلقات | أحداث يولدها المحرك تحمل `origin='automation'` و`depth`؛ الحد الأقصى depth = 2، ولا تُطابَق القواعد على أحداث المحرك في المرحلة الأولى أصلًا |
+| منع الحلقات | أحداث يولدها المحرك تحمل `origin='automation'` و`depth`؛ الحد الأقصى depth = 2، ولا تُطابَق القواعد على أحداث المحرك في المرح��ة الأولى أصلًا |
 | الإصدارات | `au_rule_versions` غير قابلة للتعديل بعد الاعتماد؛ التعديل = مسودة جديدة؛ التنفيذ يقرأ النسخة المعتمدة المثبتة في الوظيفة |
 | الإيقاف الطارئ | `au_settings.kill_switch` لكل منظمة + مفتاح منصة؛ يفحصه `automation_tick` وكل وظيفة قبل التنفيذ |
 | تفعيل الأقسام | كل حدث/إجراء مرتبط بـ `psec`؛ `section_enabled=false` يوقف مطابقته |

@@ -56,7 +56,7 @@ try {
     check(`${who}: add guardian link refused`, refused(await c.from("student_guardians").insert({ school_id: S, student_id: other, guardian_id: gid, verified: true }).select("id")));
     check(`${who}: change link refused`, refused(await c.from("student_guardians").update({ can_pickup: false }).eq("id", link).select("id")));
     check(`${who}: change enrollment refused`, refused(await c.from("enrollments").update({ status: "ended" }).eq("student_id", kid).select("id")));
-    check(`${who}: rename own profile refused`, refused(await c.from("profiles").update({ full_name: "اسم جديد" }).eq("id", users[who === "guardian" ? "g1" : "s1"]!).select("id")));
+    check(`${who}: rename own profile refused`, refused(await c.from("profiles").update({ full_name: "اسم جد��د" }).eq("id", users[who === "guardian" ? "g1" : "s1"]!).select("id")));
     check(`${who}: add pickup person refused`, !!(await c.rpc("add_authorized_pickup", { _student: kid, _name: "شخص", _national_id: "1", _relationship: "عم", _phone: "966500000000" })).error);
     check(`${who}: verify guardian link refused`, !!(await c.rpc("verify_guardian_link", { _id: link })).error);
   }

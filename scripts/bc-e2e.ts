@@ -122,7 +122,7 @@ try {
   check("copy makes a new draft and keeps the original", cpd.status === "draft" && cpd.copied_from === (snd.data as any).ref && ((await owner.c.rpc("bc_get", { _id: d1.id })).data as any).status === "sent");
   check("sent notice cannot be edited", has(await owner.c.rpc("bc_save", { _org: org, _id: d1.id, _p: { title: "تعديل", body: "تعديل", target: T1 }, _rev: 2 }), "المسودة"));
   // attachments: type/size on server, upload gate on send, recipient + scoped viewer only
-  const dF = (await owner.c.rpc("bc_save", { _org: org, _id: null, _p: { title: "تعميم بمرفق", body: "مرفق التقويم", target: T1 }, _client: crypto.randomUUID() })).data as any;
+  const dF = (await owner.c.rpc("bc_save", { _org: org, _id: null, _p: { title: "تعميم بمرفق", body: "مرف�� التقويم", target: T1 }, _client: crypto.randomUUID() })).data as any;
   check("bad type rejected", has(await owner.c.rpc("bc_add_file", { _id: dF.id, _name: "x.exe", _mime: "application/x-msdownload", _size: 10 }), "نوع الملف"));
   check("oversize rejected", has(await owner.c.rpc("bc_add_file", { _id: dF.id, _name: "big.pdf", _mime: "application/pdf", _size: 999999999 }), "حجم الملف"));
   check("non-editor cannot attach", has(await x.c.rpc("bc_add_file", { _id: dF.id, _name: "a.pdf", _mime: "application/pdf", _size: 10 }), "غير مصرح"));

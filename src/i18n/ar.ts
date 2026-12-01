@@ -24,7 +24,7 @@ export const ar: Dict = {
   "header.switchContext": "تبديل الدور أو المدرسة",
   "header.accountMenu": "قائمة الحساب",
   "header.profile": "الملف الشخصي",
-  "header.myEmployment": "ملفي الوظيفي",
+  "header.myEmployment": "ملفي الوظيف��",
   "header.signOut": "تسجيل الخروج",
 
   "notFound.title": "الصفحة غير موجودة",
