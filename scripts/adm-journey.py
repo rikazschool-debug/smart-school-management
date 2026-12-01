@@ -47,7 +47,7 @@ async def main():
         await pg.goto(B + "/app/admissions?tab=apps"); await pg.wait_for_timeout(4000); t = await pg.inner_text("body")
         check("6 follow-up sees only the application assigned to him", "سارة التجريبية" in t and "خالد التجريبي" not in t, t[:300])
         await pg.goto(B + f"/app/admissions?r={F['ids'][1]}"); await pg.wait_for_timeout(3500)
-        check("7 follow-up direct link to an unassigned application is refused", "س��رة" not in (await pg.inner_text("main")) and await pg.get_by_role("button", name="تسجيل التواصل").count() == 0)
+        check("7 follow-up direct link to an unassigned application is refused", "سارة" not in (await pg.inner_text("main")) and await pg.get_by_role("button", name="تسجيل التواصل").count() == 0)
         await pg.screenshot(path=str(OUT / "3_follow_refused.png")); await ctx.close()
         # Principal decides
         ctx, pg, errs = await login(b, "pr")

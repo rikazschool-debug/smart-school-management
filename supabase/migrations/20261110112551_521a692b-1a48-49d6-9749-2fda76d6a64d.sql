@@ -18,7 +18,7 @@ begin
     $a$    _k := case when _family_ok(_student, _guardian, _staff_user, 'admin') then 'admin' else null end;
     if _k is null and _family_ok(_student, _guardian, _staff_user, 'teacher') then
       raise exception 'المحادثات الخاصة بين المعلم وولي الأمر متوقفة؛ تواصل عبر مجموعة الفصل'; end if;$a$);
-  if position('المحادثات الخاصة بين المعلم وولي الأمر' in src) = 0 then raise exception 'patch 2 failed'; end if;
+  if position('المحادثات الخاصة بين ��لمعلم وولي الأمر' in src) = 0 then raise exception 'patch 2 failed'; end if;
   execute format('create or replace function public._start_family_conversation_v0(_student uuid, _guardian uuid, _staff_user uuid) returns uuid language plpgsql security definer set search_path = public as %L', src);
 end $mig$;
 

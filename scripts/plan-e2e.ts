@@ -102,7 +102,7 @@ async function main() {
   check("stats count by new statuses", st2.by_status.closed === 1 && st2.by_status.draft === 1, st2.by_status);
 
   // ---- stage 2: sessions, measures, activity vs mastery marks
-  const p2 = must(await t1.c.rpc("edu_save", { _school: S, _id: null, _rev: null, _p: P({ title: "خطة المرحلة 2", status: "ready", shared: true, description: "يخطئ في المقامات", goals: ["يجمع كسرين"], plan }) }), "p2") as string;
+  const p2 = must(await t1.c.rpc("edu_save", { _school: S, _id: null, _rev: null, _p: P({ title: "خطة المرحلة 2", status: "ready", shared: true, description: "يخطئ في المقامات", goals: ["يجمع ��سر��ن"], plan }) }), "p2") as string;
   check("session refused while plan only ready", !!(await t1.c.rpc("edu_session_add", { _id: p2, _p: { activity: "تدريب" } })).error);
   check("pre measure allowed when ready", !(await t1.c.rpc("edu_measure_add", { _id: p2, _p: { phase: "pre", goal_index: 0, scale: "count", score: "1", total: "5", tool: "اختبار قصير", sample: 5 } })).error);
   check("formative measure refused when ready", !!(await t1.c.rpc("edu_measure_add", { _id: p2, _p: { phase: "formative", goal_index: 0, scale: "count", score: "2", total: "5", tool: "اختبار قصير" } })).error);

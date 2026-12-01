@@ -620,7 +620,7 @@ declare s record; h record; begin
   select * into h from homework where id=s.homework_id;
   if s is null or not is_course_teacher(h.course_id) then raise exception 'غير مصرح'; end if;
   if s.status not in ('submitted','resubmitted','paper') then raise exception 'لا يمكن إعادة تسليم بحالة %', s.status; end if;
-  if coalesce(btrim(_reason),'')='' then raise exception 'اذكر سبب الإعادة للا��تكمال'; end if;
+  if coalesce(btrim(_reason),'')='' then raise exception 'اذكر سبب الإعادة للاستكمال'; end if;
   if s.attempt_count >= h.max_attempts and not h.allow_resubmit then
     update homework set max_attempts=least(max_attempts+1, 10) where id=h.id and false; -- attempts limit stays; returned status grants exactly one more attempt
   end if;

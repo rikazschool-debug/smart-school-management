@@ -92,7 +92,7 @@ try {
 
   // pending requests reserve balance
   const R2 = (await emp.c.rpc("hr_leave_request", { _org: org, _type: TY, _from: "2026-12-13", _to: "2026-12-31", _note: null })).data;
-  const over = await emp.c.rpc("hr_leave_request", { _org: org, _type: TY, _from: "2026-11-22", _to: "2026-12-06", _note: null }); check("pending requests count against balance", has(over, "الرصيد غير كافٍ"), over.error);
+  const over = await emp.c.rpc("hr_leave_request", { _org: org, _type: TY, _from: "2026-11-22", _to: "2026-12-06", _note: null }); check("pending requests count against balance", has(over, "الرصيد غ��ر كافٍ"), over.error);
   const g2r = (await emp.c.rpc("hr_leave_get", { _id: R2 })).data;
   const cNo = await emp.c.rpc("hr_leave_cancel", { _id: R2, _rev: g2r.rev, _reason: "" }); check("cancel needs a reason", has(cNo, "سبب"), cNo.error);
   const cOk = await emp.c.rpc("hr_leave_cancel", { _id: R2, _rev: g2r.rev, _reason: "تغيّرت الخطة" }); check("employee cancels own pending request", !cOk.error, cOk.error);

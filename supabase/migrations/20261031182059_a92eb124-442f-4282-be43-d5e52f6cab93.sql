@@ -38,7 +38,7 @@ create or replace function public.resend_invitation(_id uuid) returns uuid langu
 declare r record; t uuid := gen_random_uuid(); begin
   select * into r from invitations where id=_id for update;
   if r is null or not can_invite(r.school_id, r.role) then raise exception 'غير مصرح'; end if;
-  if r.accepted_at is not null then raise exception 'الدعوة مقبولة مسبقًا'; end if;
+  if r.accepted_at is not null then raise exception 'الدعوة مقبولة مس��قًا'; end if;
   update invitations set token=t, expires_at=now()+interval '7 days', revoked_at=null, resent_count=resent_count+1 where id=_id;
   return t;
 end $$;

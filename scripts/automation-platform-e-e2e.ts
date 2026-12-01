@@ -247,7 +247,7 @@ try {
   await allOff();
 
   // ---------- documents from rule templates + stored files ----------
-  await ins("org_docs", { org_id: org, school_id: S, kind: "رخصة", name: "رخصة الدفاع المدني E", expires_on: day(15) });
+  await ins("org_docs", { org_id: org, school_id: S, kind: "رخصة", name: "رخصة الدفا�� المدني E", expires_on: day(15) });
   const DR = await start("مستند وتقرير", "ds.org_docs", { schedule: daily, when: { var: "name", op: "contains", value: "E" }, steps: [
     { type: "report", key: "letter", source: "doc", title: "إشعار داخلي: {{name}}", body: "نفيدكم بأن {{name}} تنتهي بتاريخ {{expires_on}}.\nيرجى البدء بإجراءات التجديد.", share: [{ by: "role", role: "principal" }] },
     { type: "report", key: "rep", title: "أرصدة الطلاب المتأخرة", source: "ds.student_accounts", fields: ["student_name", "overdue", "remaining"], filter: { var: "overdue", op: "gt", value: 0 }, share: [{ by: "person", users: [acc.id] }] }] });

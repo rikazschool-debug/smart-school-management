@@ -96,7 +96,7 @@ try {
   const zc = await signIn(pz.email, pw);
   const zl = ((await zc.c.rpc("hr_employee_list", { _org: org, _school: null, _q: null, _status: "active" })).data ?? []) as any[];
   check("HR director sees employees of every school", zl.some((x) => x.id === EA) && zl.some((x) => x.id === EB), zl.map((x) => x.full_name));
-  const zEdit = await zc.c.rpc("hr_employee_save", { _org: org, _id: EB, _p: { full_name: "موظف فرع ��", school_id: B, job_title: "معلم أول", hire_date: "2024-09-01" }, _reason: "تعديل" });
+  const zEdit = await zc.c.rpc("hr_employee_save", { _org: org, _id: EB, _p: { full_name: "موظف فرع ب", school_id: B, job_title: "معلم أول", hire_date: "2024-09-01" }, _reason: "تعديل" });
   check("HR director edits a file in school B", !zEdit.error, zEdit.error);
 
   // ── named owner as direct manager; no self-manager ──

@@ -82,7 +82,7 @@ async def main():
         await page.get_by_role("button", name="استيراد Excel").click()
         ov = await run_import(page, D / "old-template.xlsx")
         check("5c old template without the new columns still reads 1 valid row", "1 صف" in ov and "1 صالح" in ov, ov[:500])
-        await page.get_by_role("button", name=re.compile("تأكيد استيرا�� 1")).click()
+        await page.get_by_role("button", name=re.compile("تأكيد استيراد 1")).click()
         await page.get_by_text("النتيجة:").wait_for(timeout=60000)
         await page.keyboard.press("Escape"); await page.wait_for_timeout(500)
         # teachers template

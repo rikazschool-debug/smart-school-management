@@ -19,7 +19,7 @@ export function subjectPresets(stage: string, grade: string): readonly string[] 
 const ORDINALS: Record<string, string> = { "اول": "أول", "ثاني": "ثاني", "ثالث": "ثالث", "رابع": "رابع", "خامس": "خامس", "سادس": "سادس" };
 const plain = (s: string) => s.trim().replace(/[أإآ]/g, "ا").replace(/\s+/g, " ");
 
-/** Maps a school's own stage/grade names (e.g. «المرحلة الابتدائية» / «اول ا��تدائي») to the preset keys. */
+/** Maps a school's own stage/grade names (e.g. «المرحلة الابتدائية» / «اول ابتدائي») to the preset keys. */
 export function presetKeys(stageName: string, gradeName: string): { stage: string; grade: string } | null {
   const st = plain(stageName);
   const stage = st.includes("رياض") ? "رياض الأطفال" : st.includes("ابتدائ") ? "الابتدائية" : st.includes("متوسط") ? "المتوسطة" : st.includes("ثانو") ? "الثانوية" : null;

@@ -105,7 +105,7 @@ AS $function$
  ('au_view','مركز الأتمتة — العرض',1,'audit','سجل التدقيق',11),
  ('au_manage','مركز الأتمتة — إدارة القواعد',2,'create','إنشاء مسودة جديدة',1),
  ('au_manage','مركز الأتمتة — إدارة القواعد',2,'edit','تعديل المسودات',2),
- ('au_manage','مركز الأتمتة — إدارة القواعد',2,'clone','ن��خ القواعد',3),
+ ('au_manage','مركز الأتمتة — إدارة القواعد',2,'clone','نسخ القواعد',3),
  ('au_manage','مركز الأتمتة — إدارة القواعد',2,'designer','استخدام المصمم المرئي',4),
  ('au_manage','مركز الأتمتة — إدارة القواعد',2,'simulate','إجراء المحاكاة',5),
  ('au_manage','مركز الأتمتة — إدارة القواعد',2,'submit','إرسال القاعدة للاعتماد',6),
@@ -133,7 +133,7 @@ AS $function$
 $function$;
 
 INSERT INTO public.au_sections(key,label,parent,area,status,reason)
-VALUES ('au_data','مركز الأتمتة — قراءة بيانات الأقسام التشغيلية','users_admin','central','excluded','صلاحيات قراءة لمركز الأتمتة نفسه؛ لا تُبنى عليها قواعد أتمتة')
+VALUES ('au_data','مركز الأتمتة — قراءة بيانات الأقسام التشغيلية','users_admin','central','excluded','صلاحيات قراءة لمركز الأتمتة نفسه؛ لا ��ُبنى عليها قواعد أتمتة')
 ON CONFLICT (key) DO NOTHING;
 
 -- 'section:action' entries: view = section view; operational actions (organize/publish/operate) are satisfied either by

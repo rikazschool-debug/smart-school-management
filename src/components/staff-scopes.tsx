@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { arabicError } from "@/lib/session";
 import { useT } from "@/i18n";
 
-/** «نطاق الوكلاء والمشرفين��: the principal sets each vice's departments/teachers and each supervisor's teachers.
+/** «نطاق الوكلاء والمشرفين»: the principal sets each vice's departments/teachers and each supervisor's teachers.
  *  Writes only through set_staff_scope (principal level, audited); the scope is re-checked on every request by vice_teacher_ids / supervised_teacher_ids. */
 export function StaffScopes({ schoolId, canWrite = true }: { schoolId: string; canWrite?: boolean }) { const tt = useT();
   const q = useQuery({
