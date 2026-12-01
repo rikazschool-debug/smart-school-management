@@ -224,7 +224,7 @@ begin
   if sec.year_id <> new.year_id then raise exception 'الشعبة لا تتبع السنة الدراسية المحددة'; end if;
   perform 1 from sections where id=new.section_id for update;
   select count(*) into cnt from enrollments where section_id=new.section_id and status='active' and id<>new.id;
-  if cnt >= sec.capacity then raise exception 'تجاوز سعة الشعبة (%)', sec.capacity; end if;
+  if cnt >= sec.capacity then raise exception 'تجاوز سعة الشع��ة (%)', sec.capacity; end if;
   return new;
 end $$;
 create trigger enrollment_check before insert or update on public.enrollments for each row execute function public.check_enrollment();

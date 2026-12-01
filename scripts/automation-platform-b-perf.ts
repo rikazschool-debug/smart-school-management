@@ -44,7 +44,7 @@ try {
   out.obligations = nob; out.setup_s.students = (Date.now() - t0) / 1000; t0 = Date.now();
   const att: any[] = []; for (const id of ids) for (let d = 1; d <= 20; d++) att.push({ school_id: S, student_id: id, date: day(-d), status: (d + id.charCodeAt(0)) % 5 === 0 ? "absent" : "present", source: "manual" });
   await chunks("attendance_days", att, 2000); out.attendance_rows = att.length; out.setup_s.attendance = (Date.now() - t0) / 1000; t0 = Date.now();
-  const cat = must(await admin.from("hr_job_categories").insert({ org_id: org, name: "معلمون" }).select("id").single(), "cat")!.id;
+  const cat = must(await admin.from("hr_job_categories").insert({ org_id: org, name: "م��لمون" }).select("id").single(), "cat")!.id;
   const eids = Array.from({ length: NE }, () => crypto.randomUUID());
   await chunks("hr_employees", eids.map((id, i) => ({ id, org_id: org, employee_no: `P${run}-${i}`, full_name: `موظف حمل ${i}` })));
   await chunks("hr_assignments", eids.map((id) => ({ org_id: org, employee_id: id, school_id: S, start_date: day(-300), is_primary: true, category_id: cat, job_title: "معلم" })));

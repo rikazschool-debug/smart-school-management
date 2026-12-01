@@ -83,7 +83,7 @@ begin
       from hr_employees e where e.org_id=_org and _hr_emp_ok(e.id,'view') and (sch is null or _hr_emp_school(e.id)=sch) group by 1,2,3) z;
     select jsonb_build_object('count',count(*)) into tot from hr_employees e where e.org_id=_org and _hr_emp_ok(e.id,'view') and (sch is null or _hr_emp_school(e.id)=sch);
   when 'R03','R05' then
-    cols := '["الموظف","الرقم","المستند","رقم المستند","جهة الإصدار","تاريخ الإصدار","تاريخ الانته��ء","الأيام المتبقية"]';
+    cols := '["الموظف","الرقم","المستند","رقم المستند","جهة الإصدار","تاريخ الإصدار","تاريخ الانتهاء","الأيام المتبقية"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.full_name,e.employee_no,ty.name,
         case when _hr_d_ok(e.id,'sensitive') then v.doc_no when v.doc_no is null then null else '••••'||right(v.doc_no,2) end, v.issuer, v.issued_on, v.expires_on, v.expires_on - _hr_today()) order by v.expires_on nulls last, e.full_name),'[]')
       into rows from hr_documents d join hr_doc_types ty on ty.id=d.type_id join hr_employees e on e.id=d.employee_id
@@ -97,7 +97,7 @@ begin
       into rows from hr_asset_custodies c join hr_assets a on a.id=c.asset_id join hr_employees e on e.id=c.employee_id
       where c.org_id=_org and _hr_as_ok(a.school_id,'view') and (sch is null or a.school_id=sch) and (st is null or (st='open' and c.closed_at is null) or (st='closed' and c.closed_at is not null));
   when 'R07' then
-    cols := '["الموظف","العقار","الوحدة","الفرع","من","إلى","الإنهاء","السبب"]';
+    cols := '["الموظف","العقار","الوح��ة","الفرع","من","إلى","الإنهاء","السبب"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.full_name,p.name,u.label,(select name from schools where id=p.school_id),s.start_date,s.end_date,s.end_kind,s.end_reason) order by s.start_date desc),'[]')
       into rows from hr_hs_stays s join hr_hs_units u on u.id=s.unit_id join hr_hs_properties p on p.id=u.property_id join hr_employees e on e.id=s.employee_id
       where s.org_id=_org and _hr_hs_ok(p.school_id,'view') and (sch is null or p.school_id=sch) and (fr is null or coalesce(s.end_date,'9999-12-31') >= fr) and (t is null or s.start_date <= t);

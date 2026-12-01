@@ -119,7 +119,7 @@
 - Outboxes: `acct_outbox` (رسالة «الحساب جاهز»)، `evt_outbox` (الفعاليات)، `sf_outbox` (910 صف `blocked` بانتظار ربط وافق — وافق معطل)، `api_deliveries`.
 - جولات التشغيل: `attendance_tick_runs`, `ev_tick_runs`, `file_cleanup_runs`, `cleanup_alerts`, `sf_carry_runs`, `tt_gen_runs`, `class_group_runs`.
 - مساعد «سند»: `src/lib/sanad.functions.ts` (`askSanad`، قراءة فقط بعميل RLS للمستخدم، مفتاح `GEMINI_API_KEY`)، و`src/components/sanad.tsx`.
-- مكان المركز المقترح: بطاقة جد��دة في `src/components/owner-portal.tsx` بجوار بطاقة «التكاملات وواجهات API» (السطر 143)، ومسار `/app/automation` بنفس نمط `/app/integrations` (شريط تبويبات خاص بلا قائمة جانبية، `src/lib/roles.ts` السطر 129).
+- مكان المركز المقترح: بطاقة جديدة في `src/components/owner-portal.tsx` بجوار بطاقة «التكاملات وواجهات API» (السطر 143)، ومسار `/app/automation` بنفس نمط `/app/integrations` (شريط تبويبات خاص بلا قائمة جانبية، `src/lib/roles.ts` السطر 129).
 
 ---
 
@@ -192,7 +192,7 @@
 | الجدول | الغرض |
 |---|---|
 | `au_event_types` | دليل الأحداث (code، القسم، الجدول المصدر، المتغيرات المتاحة وأنواعها، حساسية كل متغير، `psec` لربط `section_enabled`) |
-| `au_action_types` | دليل الإجراءات المغلق (code، الدالة المنفذة، مستوى الخطر، `requires_approval`، الحد الأقصى لكل تشغيل) |
+| `au_action_types` | دليل الإجراءات المغلق (code، الدالة المنفذة، مستوى الخطر، `requires_approval`، الحد ��لأ��صى لكل تشغيل) |
 | `au_rules` | القاعدة (org، النطاق: مدارس محددة/جميع المدارس صراحة، الحالة draft/active/paused/archived، `current_version`) |
 | `au_rule_versions` | نسخ غير قابلة للتعديل بعد الاعتماد: trigger، conditions (شجرة AND/OR محدودة العمق ≤ 4)، actions (≤ 10، تسلسلي/متوازي)، delay، approved_by/at، fingerprint |
 | `au_outbox` | الأحداث الواردة (event_type، org، school، entity_id، payload مختصر، `dedupe_key` فريد، depth) |

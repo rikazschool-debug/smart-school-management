@@ -265,7 +265,7 @@ try {
   must(await admin.from("au_rules").update({ next_run_at: new Date(Date.now() - 1000).toISOString() }).eq("id", rid), "due again");
   for (let i = 0; i < 5; i++) await auTick(admin);
   check("re-running does not duplicate (once per student and period)", ((await admin.from("au_outbox").select("id").eq("rule_id", rid)).data ?? []).length === 5);
-  // D pays 1,000 more ��� 1,500: after the wait the rule re-reads the balance and takes the «else» path
+  // D pays 1,000 more → 1,500: after the wait the rule re-reads the balance and takes the «else» path
   const oD = await ob("D"); must(await pay(F["D"]!, [{ obligation_id: oD[0].id, amount: 500 }, { obligation_id: oD[1].id, amount: 500 }]), "pay D more");
   const jobs = must(await admin.from("au_jobs").select("id,path,status,outbox_id").eq("rule_id", rid), "jobs") as any[];
   check("each record waits independently (5 waiting continuations)", jobs.filter((j) => j.path.endsWith("w") && j.status === "queued").length === 5, jobs.map((j) => [j.path, j.status]));

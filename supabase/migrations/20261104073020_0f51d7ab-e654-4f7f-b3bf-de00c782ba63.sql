@@ -389,7 +389,7 @@ begin
       (select jsonb_build_object('student_name',x.student_name,'guardian_name',x.guardian_name,'guardian_phone',x.guardian_phone,'email',x.email,'stage',x.stage,'grade',x.grade,'year_label',x.year_label) from ad_applications x where x.id=_id),_key);
   elsif _action='link' then
     t := nullif(_p->>'student','')::uuid;
-    if t is null or not exists(select 1 from students where id=t and school_id=a.school_id) then raise exception 'اختر طالبًا م�� سجلات الفرع نفسه'; end if;
+    if t is null or not exists(select 1 from students where id=t and school_id=a.school_id) then raise exception 'اختر طالبًا من سجلات الفرع نفسه'; end if;
     if a.student_id is not null and reason is null then raise exception 'تصحيح الربط يحتاج سببًا'; end if;
     update ad_applications set student_id=t, linked_by=me, linked_at=now() where id=_id;
     perform _ad_ev(_id,'link',reason,jsonb_build_object('student',(select full_name from students where id=a.student_id)),jsonb_build_object('student',(select full_name from students where id=t)),_key);

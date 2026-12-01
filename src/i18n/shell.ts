@@ -93,7 +93,7 @@ export const shellEn: Dict = {
   "تعذّر": "Failed", "إنشاء حساب الدخول": "Create login account", "إصدار كلمة مرور أولية جديدة يوقف دخول الطالب الحالي حتى يغيّرها. متابعة؟": "Issuing a new initial password blocks the student's current login until they change it. Continue?",
   "إصدار": "Issue", "استعادة الحساب (كلمة مرور أولية جديدة)": "Recover account (new initial password)", "إصدار كلمة مرور أولية": "Issue initial password",
   "سلّمها للطالب الآن — لن تظهر مرة أخرى ولا تُحفظ:": "Hand it to the student now. It will not be shown again or stored:", "اسم الدخول (رقم الهوية): ": "Login name (ID number): ", "كلمة المرور الأولية: ": "Initial password: ",
-  "نُسخت": "Copied", "نسخ": "Copy", "اختر مدرسة من شريط السياق أولًا": "Choose a school from the context bar first", "شعار المدرسة": "School logo",
+  "نُسخت": "Copied", "نس��": "Copy", "اختر مدرسة من شريط السياق أولًا": "Choose a school from the context bar first", "شعار المدرسة": "School logo",
   // errors
   "الاسم المعروض غير متاح": "Display name is not available",
   "لا يمكن الحذف: السجل مرتبط بسجلات أخرى. أوقفه أو انقل ارتباطاته أولًا.": "Cannot delete: the record is linked to other records. Deactivate it or move its links first.",

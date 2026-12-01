@@ -16,7 +16,7 @@ grant all on public.sv5_actions to service_role; alter table public.sv5_actions 
 grant all on public.sv5_action_links to service_role; alter table public.sv5_action_links enable row level security;
 grant all on public.sv5_action_log to service_role; alter table public.sv5_action_log enable row level security;
 
-create or replace function private._sv5_log_guard() returns trigger language plpgsql set search_path=public as $$ begin raise exception 'سجل الإجراء لا يُعدّل ولا يُحذف'; end $$;
+create or replace function private._sv5_log_guard() returns trigger language plpgsql set search_path=public as $$ begin raise exception 'سجل الإجراء لا يُعدّ�� ولا يُحذف'; end $$;
 create trigger sv5_action_log_guard before update or delete on public.sv5_action_log for each row execute function private._sv5_log_guard();
 
 create or replace function private._sv5_act_log(_a uuid, _kind text, _note text, _before jsonb, _after jsonb) returns void language sql security definer set search_path=public as $$

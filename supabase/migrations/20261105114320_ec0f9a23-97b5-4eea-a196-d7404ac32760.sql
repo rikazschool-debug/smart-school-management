@@ -190,7 +190,7 @@ create or replace function public.hr_rc_candidate_get(_id uuid) returns jsonb la
 declare c hr_rc_candidates;
 begin
   select * into c from hr_rc_candidates where id=_id;
-  if c.id is null or not _hr_rc_ok((select school_id from hr_rc_vacancies where id=c.vacancy_id),'view') then raise exception 'غير مو��ود أو غير مصرح'; end if;
+  if c.id is null or not _hr_rc_ok((select school_id from hr_rc_vacancies where id=c.vacancy_id),'view') then raise exception 'غير موجود أو غير مصرح'; end if;
   return _hr_rc_cand_row(c,true);
 end $$;
 
