@@ -35,7 +35,7 @@ async def main():
         await fs.get_by_role("button", name="تأكيد المراجعة المالية للنسخة 1").click(); await f.wait_for_timeout(3500)
         check("6 finance reviewed → waiting for management", "روجع وبانتظار الإدارة" in await fs.inner_text())
         g = await login(br, "gm", 390, 844); await open_run(g)
-        gs = g.get_by_role("region", name="مسير " + F["mlabel"])
+        gs = g.get_by_role("region", name="مسي�� " + F["mlabel"])
         await gs.get_by_role("button", name="اعتماد النسخة 1 (الإدارة العامة)").click(); await g.wait_for_timeout(3500)
         gt = await gs.inner_text()
         check("7 management approves on phone: approved, posting/payment still pending", "معتمد من الإدارة العامة" in gt and "القيد: بانتظار إعداد الربط المالي" in gt and "الدفع: بانتظار إعداد الربط المالي" in gt, gt[:500])

@@ -81,7 +81,7 @@ try {
   // disburse
   const noProof = await dis.c.rpc("pc_disburse", { _id: C1, _rev: g.rev, _method: "cash", _external_ref: null, _file: null, _doc_date: today, _note: null, _key: k() });
   const holderFile = await off.c.rpc("create_pc_file", { _entity: "custody", _id: C1, _name: "x.pdf", _mime: "application/pdf", _size: 1000 });
-  const f = await dis.c.rpc("create_pc_file", { _entity: "custody", _id: C1, _name: "إي��ال.pdf", _mime: "application/pdf", _size: 1000 });
+  const f = await dis.c.rpc("create_pc_file", { _entity: "custody", _id: C1, _name: "إيصال.pdf", _mime: "application/pdf", _size: 1000 });
   const fid = (f.data as any[])[0].id;
   const key = k();
   const d1 = await dis.c.rpc("pc_disburse", { _id: C1, _rev: g.rev, _method: "transfer", _external_ref: "TRX-1", _file: fid, _doc_date: today, _note: "تحويل", _key: key });
@@ -107,7 +107,7 @@ try {
   // attachment is optional: type/size/owner are still validated when one is added
   const fBad = await off.c.rpc("create_pc_file", { _entity: "expense", _id: E1, _name: "x.exe", _mime: "application/x-msdownload", _size: 2000 });
   const fBig = await off.c.rpc("create_pc_file", { _entity: "expense", _id: E1, _name: "كبير.pdf", _mime: "application/pdf", _size: 500 * 1024 * 1024 });
-  const fOther = await rev.c.rpc("create_pc_file", { _entity: "expense", _id: E1, _name: "غيري.pdf", _mime: "application/pdf", _size: 2000 });
+  const fOther = await rev.c.rpc("create_pc_file", { _entity: "expense", _id: E1, _name: "غ��ري.pdf", _mime: "application/pdf", _size: 2000 });
   const fOk = await off.c.rpc("create_pc_file", { _entity: "expense", _id: E1, _name: "فاتورة.pdf", _mime: "application/pdf", _size: 2000 });
   const efid = (fOk.data as any)?.[0]?.id;
   const s1 = await off.c.rpc("pc_expense_action", { _id: E1, _action: "submit", _rev: (await off.c.rpc("pc_expense_get", { _id: E1 })).data.rev, _reason: null });

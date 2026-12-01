@@ -17,7 +17,7 @@ export const lz = <T extends object>(f: () => T): T => {
 };
 
 const ar: Dict = {
-  "ws26.results.1": "النتائج",
+  "ws26.results.1": "ال��تائج",
   "ws26.results.2": "تظهر هنا النتائج بعد اعتمادها ونشرها من إدارة المدرسة فقط. لا تُعرض تقديرات نجاح أو رسوب أو ترتيب بين الطلاب.",
   "ws26.results.3": "لا يوجد أبناء موثقون للمتابعة",
   "ws26.results.4": "لا توجد نتائج منشورة بعد",
@@ -838,7 +838,7 @@ const ar: Dict = {
   "ws26.guidance_case_run.820": "ملاحظة (اختياري)",
   "ws26.guidance_case_run.821": "جارٍ الرفع…",
   "ws26.guidance_case_run.822": "حفظ المرفق",
-  "ws26.guidance_case_run.823": "تُحفظ الملفات في ت��زين خاص ولا تُفتح إلا لمن يملك الصلاحية عبر رابط مؤقت. لا يُقرأ محتواها آليًا.",
+  "ws26.guidance_case_run.823": "تُحفظ الملفات في تخزين خاص ولا تُفتح إلا لمن يملك الصلاحية عبر رابط مؤقت. لا يُقرأ محتواها آليًا.",
   "ws26.guidance_case_run.824": "لا توجد مرفقات.",
   "ws26.guidance_case_run.825": "شوركت الرسالة مع ولي الأمر",
   "ws26.guidance_case_run.826": "سبب سحب الرسالة من ولي الأمر",
@@ -1276,7 +1276,7 @@ const ar: Dict = {
   "ws26.homework_submissions.1258": "نشر النتائج المعتمدة",
   "ws26.homework_submissions.1259": "إظهار التصحيحات السابقة",
   "ws26.homework_submissions.1260": "��بحث باسم الطالب",
-  "ws26.homework_submissions.1261": "طباعة كشف النتائج",
+  "ws26.homework_submissions.1261": "طباعة كشف النت��ئج",
   "ws26.homework_submissions.1263": "لا محاولات",
   "ws26.homework_submissions.1264": "المحاولة / الوقت",
   "ws26.homework_submissions.1265": "(بلا حساب — لا يصله إشعار)",

@@ -61,7 +61,7 @@ function sheet(grade: string, fasl: string, people: [string, string, string][]) 
 mkdirSync(DIR, { recursive: true });
 const wb = XLSX.utils.book_new();
 XLSX.utils.book_append_sheet(wb, sheet("الأول الابتدائي", "1", [["سالم تجريبي الأول", id(1), "1436/05/10"], ["سعد تجريبي الثاني", id(2), "2015-04-02"]]), "Sheet1");
-XLSX.utils.book_append_sheet(wb, sheet("الثاني الابتدائي", "1", [["فهد تجريبي الثالث", id(3), "2014-01-05"], ["خالد تجريبي الرابع", id(4), "2014-02-06"]]), "Sheet2");
+XLSX.utils.book_append_sheet(wb, sheet("الثاني الابتدائي", "1", [["فهد تجريبي ا��ثالث", id(3), "2014-01-05"], ["خالد تجريبي الرابع", id(4), "2014-02-06"]]), "Sheet2");
 writeFileSync(`${DIR}/students-report.xlsx`, Buffer.from(XLSX.write(wb, { type: "buffer", bookType: "xlsx" })));
 const tw = XLSX.utils.book_new();
 XLSX.utils.book_append_sheet(tw, XLSX.utils.aoa_to_sheet([["الإسم", "رقم الهوية", "الجوال", "البريد الإلكتروني", "التخصص", "القسم"], ["معلم تجريبي أول", id(7), ph(1), "", "علوم", "العلوم"], ["معلم تجريبي ثان", "", ph(2), "", "", "غير موجود"]]), "البيانات");

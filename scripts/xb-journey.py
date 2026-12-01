@@ -83,7 +83,7 @@ async def main():
         atok = session("a")["access_token"]
         convs = requests.get(f"{SRV}/rest/v1/conversations?org_id=eq.{F['org']}&dedupe_key=like.xdirect*&select=id", headers={"apikey": SK, "Authorization": f"Bearer {SK}"}).json()
         cid = convs[0]["id"]
-        r1 = rpc(atok, "send_message", {"_conv": cid, "_body": "تجاوز", "_client_id": str(uuid.uuid4())})
+        r1 = rpc(atok, "send_message", {"_conv": cid, "_body": "ت��اوز", "_client_id": str(uuid.uuid4())})
         check("server rejects new message", not r1.ok, r1.text)
         r2 = rpc(atok, "create_message_file", {"_conv": cid, "_name": "x.txt", "_mime": "text/plain", "_size": 10})
         check("server rejects new attachment", not r2.ok, r2.text)

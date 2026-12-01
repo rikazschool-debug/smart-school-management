@@ -445,7 +445,7 @@ declare h record; c record; nid uuid; begin
   if h is null or not hw_staff(_id) or not is_course_teacher(h.course_id) then raise exception 'غير مصرح'; end if;
   select * into c from courses where id=_course;
   if c is null or not is_course_teacher(c.id) then raise exception 'لا تملك تكليفًا ساريًا على المقرر الهدف'; end if;
-  if _hw_year_archived(c.year_id) then raise exception 'العام الهدف مؤرشف'; end if;
+  if _hw_year_archived(c.year_id) then raise exception 'العام ��لهدف مؤرشف'; end if;
   insert into homework(school_id, course_id, section_id, year_id, term_id, title, instructions, grading_notes, criteria, submission_types, available_from, due_at,
     late_policy, late_until, max_score, allow_resubmit, max_attempts, audience, file_types, file_max_bytes, remind_hours, copied_from, created_by)
   values (c.school_id, c.id, c.section_id, c.year_id, c.term_id, h.title, h.instructions, h.grading_notes, h.criteria, h.submission_types, now(), now() + interval '7 days',

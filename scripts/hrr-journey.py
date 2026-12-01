@@ -38,7 +38,7 @@ async def main():
         await r.reload(); await r.wait_for_timeout(3500)
         await r.get_by_role("button").filter(has_text="معلمة علوم —").click(); await r.wait_for_timeout(2500)
         await r.get_by_role("button", name="مرشح جديد").click()
-        await r.fill("#c-full_name", "سارة المرشحة"); await r.fill("#c-education", "بكالوريوس كيمياء"); await r.fill("#c-national_id", "1098765432"); await r.fill("#c-email", "sara@example.test")
+        await r.fill("#c-full_name", "سارة المرشحة"); await r.fill("#c-education", "بكالوريوس ��يمياء"); await r.fill("#c-national_id", "1098765432"); await r.fill("#c-email", "sara@example.test")
         await r.get_by_role("button", name="حفظ").click(); await r.wait_for_timeout(3000)
         await r.get_by_role("button").filter(has_text="سارة المرشحة").click(); await r.wait_for_timeout(2500)
         panel = r.get_by_role("region", name="ملف المرشح سارة المرشحة")

@@ -18,7 +18,7 @@ create or replace function public.att_daily_settings_save(_school uuid, _days in
 declare old integer;
 begin
   if not public.is_school_principal(_school) then raise exception 'غير مصرح'; end if;
-  if _days is null or _days < 0 or _days > 7 then raise exception 'المدة بين 0 ��7 أيام'; end if;
+  if _days is null or _days < 0 or _days > 7 then raise exception 'المدة بين 0 و7 أيام'; end if;
   old := public._la_edit_days(_school);
   insert into att_daily_settings(school_id, teacher_edit_days, updated_by) values (_school, _days, auth.uid())
     on conflict (school_id) do update set teacher_edit_days=_days, updated_by=auth.uid(), updated_at=now();

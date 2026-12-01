@@ -72,7 +72,7 @@ async def main():
         check("attachments panel lists the voice message", re.search(r"\d+:\d\d|ث", st) is not None and "لا توجد" not in st, st[:300])
         await tp.keyboard.press("Escape")
         # guardian receives and can play the voice message
-        await gp.reload(); await gp.get_by_label("نص الرسالة").wait_for(timeout=20000); await gp.wait_for_timeout(3000)
+        await gp.reload(); await gp.get_by_label("نص ا��رسالة").wait_for(timeout=20000); await gp.wait_for_timeout(3000)
         check("guardian sees a playable voice message", await gp.get_by_role("button", name="تشغيل الرسالة الصوتية").count() >= 1)
         await gp.screenshot(path=S + "4-guardian-voice.png")
         # student (phone) in teacher chat: no saved replies for the student

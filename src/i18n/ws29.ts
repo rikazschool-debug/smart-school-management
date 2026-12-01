@@ -204,7 +204,7 @@ const en: Dict = {
   "لوحة Maqsam غير مفتوحة": "Maqsam panel is not open",
   "فتح لوحة Maqsam في نافذة مستقلة": "Open the Maqsam panel in a separate window",
   "منع المتصفح فتح النافذة تلقائيًا — اضغط الزر أعلاه، أو اسمح بالنوافذ المنبثقة لركاز.": "The browser blocked the window from opening automatically. Press the button above, or allow pop-ups for Rikaz.",
-  "تبقى نافذة Maqsam مفتوحة ولا يُعاد تح��يلها أثناء فتح نموذج التذكرة أو حفظه. اختر الفرع حسب موضوع المكالمة؛ إن لم يظهر سجل المكالمة بعد تُحفظ التذكرة «بانتظار ربط المكالمة».": "The Maqsam window stays open and is not reloaded while you open or save the ticket form. Choose the branch by the call topic; if the call record has not appeared yet, the ticket is saved as “awaiting call link”.",
+  "تبقى نافذة Maqsam مفتوحة ولا يُعاد تحميلها أثناء فتح نموذج التذكرة أو حفظه. اختر الفرع حسب موضوع المكالمة؛ إن لم يظهر سجل المكالمة بعد تُحفظ التذكرة «بانتظار ربط المكالمة».": "The Maqsam window stays open and is not reloaded while you open or save the ticket form. Choose the branch by the call topic; if the call record has not appeared yet, the ticket is saved as “awaiting call link”.",
   "نموذج التذكرة": "Ticket form",
   "اختر الفرع حسب موضوع المكالمة": "Choose the branch by the call topic",
   "حُفظت التذكرة — بانتظار ربط المكالمة": "Ticket saved, awaiting the call link",
