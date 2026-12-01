@@ -20,7 +20,7 @@ update public.au_sections set status='excluded', reason=r from (values
  ('academic_scopes','نطاقات صلاحيات؛ لا أتمتة'),('schedule_day','إعداد ثابت'),('schedule_rooms','إعداد ثابت'),('schedule_requirements','إعداد ثابت'),('schedule_loads','إعداد ثابت'),
  ('schedule_availability','إعداد ثابت'),('schedule_sub_policy','سياسة ثابتة'),('ev_forms','إعداد نماذج'),('evt_forms','إعداد نماذج'),('chat_settings','إعدادات'),
  ('personal_info','إعدادات شخصية'),('co_library_info','محتوى بلا أحداث تشغيلية'),('co_community_info','محتوى بلا أحداث تشغيلية'),('school_map','بيانات مرجعية'),
- ('people','وسوم وملاحظات شخصية حساسة'),('hr_reports','طباعة فقط'),('ev_summary','مؤشرات قراءة فقط'),('results_info','أرشيف للقراءة فقط'),('transport_info','التتبع مؤجل حس�� النطاق'),
+ ('people','وسوم وملاحظات شخصية حساسة'),('hr_reports','طباعة فقط'),('ev_summary','مؤشرات قراءة فقط'),('results_info','أرشيف للقراءة فقط'),('transport_info','التتبع مؤجل حسب النطاق'),
  ('hr_training_info','غير مبني بعد'),('supervision_info','الإشراف بلا درجات رقمية؛ لا أتمتة تقييم'),('ev_guardian','تقييمات أولياء الأمور سرية؛ لا تنبيه يكشف المقيِّم'),
  ('calls','مكالمات Maqsam حية؛ لا أتمتة صوتية'),('bt_my_employment','خدمات ذاتية')) v(k,r) where key=v.k;
 
@@ -159,7 +159,7 @@ insert into public.au_trigger_types values
  ('event','فوري عند وقوع الحدث',false,'_au_emit جاهز؛ يحتاج ربط triggers في المرحلة الرابعة'),('condition','عند تحقق الشرط',true,'يُقيَّم في كل دورة'),
  ('every_5m','كل 5 دقائق',false,'يحتاج مهمة مستقلة (288 تشغيلًا/يوم) — غير معتمد'),('every_15m','كل 15 دقيقة',true,'ضمن rikaz-homework-tick القائمة'),
  ('every_30m','كل 30 دقيقة',false,null),('hourly','كل ساعة',false,null),('daily','يوميًا',false,null),('weekly','أسبوعيًا',false,null),('monthly','شهريًا',false,null),
- ('at','تاريخ ووقت مخصص',false,null),('manual','التشغيل اليدوي',false,null);
+ ('at','تاريخ ووقت مخصص',false,null),('manual','التشغيل ��ليدوي',false,null);
 grant all on public.au_recipients, public.au_trigger_types to service_role;
 alter table public.au_recipients enable row level security; alter table public.au_trigger_types enable row level security;
 alter table public.au_rules add column area text not null default 'school' check (area in ('school','central','shared'));

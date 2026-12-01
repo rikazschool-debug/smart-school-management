@@ -94,7 +94,7 @@ create or replace function private._sv4_plan_read(p sv4_dev_plans) returns boole
 create or replace function private._sv4_plan_check(_school uuid, _teacher uuid, d jsonb) returns void language plpgsql stable security definer set search_path=public as $$
 declare x jsonb; tu uuid:=private._sv4_teacher_user(_teacher); begin
  if jsonb_typeof(d) is distinct from 'object' or length(d::text)>100000 then raise exception 'بيانات الخطة غير صالحة'; end if;
- for x in select value from jsonb_array_elements(coalesce(d->'need_ids','[]')) loop if not exists(select 1 from sv4_needs where id=(x#>>'{}')::uuid and teacher_id=_teacher and school_id=_school and status in ('accepted','linked')) then raise exception 'الاحتياج المرتبط غير معتمد أو لا يخص المعلم'; end if; end loop;
+ for x in select value from jsonb_array_elements(coalesce(d->'need_ids','[]')) loop if not exists(select 1 from sv4_needs where id=(x#>>'{}')::uuid and teacher_id=_teacher and school_id=_school and status in ('accepted','linked')) then raise exception 'الاحتياج ا��مرتبط غير معتمد أو لا يخص المعلم'; end if; end loop;
  for x in select value from jsonb_array_elements(coalesce(d->'goals','[]')||coalesce(d->'activities','[]')) loop
   if coalesce(x->>'owner','')<>'' and x->>'owner' not in (auth.uid()::text, coalesce(tu::text,'-')) and not exists(select 1 from memberships m where m.user_id::text=x->>'owner' and m.school_id=_school and m.is_active and m.role in ('principal','supervisor')) then raise exception 'المسؤول خارج الفرع أو غير مرتبط بالخطة'; end if; end loop;
  for x in select value from jsonb_array_elements(coalesce(d->'activities','[]')) loop
@@ -193,7 +193,7 @@ declare g sv4_programs; sch uuid; md text:=coalesce(_p->>'mode',''); u text:=nul
  if _id is null then sch:=(_p->>'school_id')::uuid; else select * into g from sv4_programs where id=_id for update; sch:=g.school_id; end if;
  if not private._sv4_prog_manage(sch) then raise exception 'إدارة البرامج للمشرف ضمن إسناده أو إدارة الفرع'; end if;
  if length(trim(coalesce(_p->>'title','')))<3 or length(trim(coalesce(_p->>'objectives','')))<5 or length(trim(coalesce(_p->>'trainer_name','')))<2 or md not in ('in_person','virtual','hybrid') then raise exception 'أكمل العنوان والأهداف والمدرب ووسيلة الانعقاد'; end if;
- if md in ('in_person','hybrid') and length(trim(coalesce(_p->>'location','')))<2 then raise exception 'حدد مكان الانعقاد'; end if;
+ if md in ('in_person','hybrid') and length(trim(coalesce(_p->>'location','')))<2 then raise exception 'حد�� مكان الانعقاد'; end if;
  if md in ('virtual','hybrid') and (u is null or u !~ '^https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(:[0-9]+)?(/[^\s<>"]*)?$' or length(u)>500) then raise exception 'رابط الاجتماع يجب أن يكون رابط https صالحًا'; end if;
  select coalesce(array_agg(value::uuid),'{}') into needs from jsonb_array_elements_text(coalesce(_p->'need_ids','[]'));
  foreach x in array needs loop if not exists(select 1 from sv4_needs where id=x and school_id=sch and status in ('accepted','linked')) then raise exception 'الاحتياج المرتبط غير معتمد في الفرع'; end if; end loop;

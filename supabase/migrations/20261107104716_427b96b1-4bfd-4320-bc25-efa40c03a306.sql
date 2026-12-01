@@ -103,7 +103,7 @@ revoke execute on function public._support_action_core(uuid, text, integer, text
 create or replace function public.support_action(_ticket uuid, _action text, _rev integer, _reason text default null, _value text default null)
 returns void language plpgsql security definer set search_path=public as $$
 begin
-  if _action='waiting_requester' and length(trim(coalesce(_reason,''))) < 3 then raise exception 'اذكر سبب إيقاف المهلة (ما المطلوب من مقدم الطلب)'; end if;
+  if _action='waiting_requester' and length(trim(coalesce(_reason,''))) < 3 then raise exception 'اذكر سبب إيقاف المهلة (ما ��لمطلوب من مقدم الطلب)'; end if;
   perform _support_action_core(_ticket, _action, _rev, _reason, _value);
   if _action='waiting_requester' then update support_tickets set pause_reason=left(trim(_reason), 500) where id=_ticket; end if;
 end $$;

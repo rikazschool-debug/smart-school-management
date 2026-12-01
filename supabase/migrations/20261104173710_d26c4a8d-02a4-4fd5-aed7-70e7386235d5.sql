@@ -252,7 +252,7 @@ begin
     perform _hr_log(_org,'employee',e.id,'create',null,_hr_emp_json(e,false),_reason);
     perform _hr_log(_org,'assignment',new_id,'create',null,_hr_assign_json(e.id,false),null);
     if e.user_id is not null then
-      perform _notify(e.user_id, sch, 'hr', 'أُنشئ ملفك الوظيفي', 'يمكنك الاطلاع على بياناتك الوظيفية وتعييناتك.', '/app/my-employment', 'hr-file:'||e.id);
+      perform _notify(e.user_id, sch, 'hr', 'أُنشئ ملفك الوظيفي', 'يمكنك الاطلاع على بياناتك ��لوظيفية وتعييناتك.', '/app/my-employment', 'hr-file:'||e.id);
     end if;
     return e.id;
   end if;

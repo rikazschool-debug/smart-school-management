@@ -86,7 +86,7 @@ declare org uuid; r text; t support_tickets; existing uuid; f record; n int := 0
   if coalesce(_priority,'') not in ('low','normal','high','urgent') then raise exception 'أولوية غير صالحة'; end if;
   if length(trim(coalesce(_title,''))) < 3 then raise exception 'اكتب عنوانًا واضحًا'; end if;
   if length(trim(coalesce(_body,''))) < 5 then raise exception 'اكتب وصفًا للمشكلة'; end if;
-  if _category is not null and not exists(select 1 from support_categories c where c.id=_category and c.is_active and c.org_id=org) then raise exception 'تصنيف غير ص��لح'; end if;
+  if _category is not null and not exists(select 1 from support_categories c where c.id=_category and c.is_active and c.org_id=org) then raise exception 'تصنيف غير صالح'; end if;
   if _dept is not null and not exists(select 1 from departments d where d.id=_dept and d.school_id=_school) then raise exception 'القسم لا يتبع هذا الفرع'; end if;
   if _assignee is not null and not exists(select 1 from support_route_candidates(_school, _dept, null, null) c where c.user_id=_assignee) then
     raise exception 'لا يمكن الإسناد لهذا الشخص (خارج الفرع أو القسم المختار)'; end if;

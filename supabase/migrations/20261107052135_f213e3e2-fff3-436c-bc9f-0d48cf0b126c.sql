@@ -438,7 +438,7 @@ create or replace function public._people_pool(_purpose text, _school uuid, _org
  returns table(user_id uuid, school_id uuid, role text) language plpgsql stable security definer set search_path to 'public' as $$
 begin
   if _purpose = 'visit_host' then
-    if _school is null or not _gv_ok(_school,'manage') then raise exception 'اختيار المسؤول لمن يدير الزيارات' using errcode='42501'; end if;
+    if _school is null or not _gv_ok(_school,'manage') then raise exception 'اختيار المسؤول لم�� يدير الزيارات' using errcode='42501'; end if;
     return query select m.user_id, m.school_id, m.role::text from memberships m
       where m.is_active and not coalesce(m.branch_suspended,false) and m.school_id=_school and m.role not in ('student','guardian','org_owner');
     return;

@@ -42,7 +42,7 @@ create or replace function public._perm_catalog_v16() returns jsonb language sql
   select jsonb_set(b, '{sections}', (b->'sections') || jsonb_build_array(
     jsonb_build_object('key','health','label','الصحة المدرسية — الملف الصحي للطلاب','parent','school_admin',
       'actions',jsonb_build_array('view','record','manage','export'),'scopes',jsonb_build_array('branch'),
-      'labels',jsonb_build_object('view','عرض الملفات الصحية لطلاب الفرع','record','تسجيل أحداث العيادة (زيارة، إعطاء دواء، إصابة، تحويل���)',
+      'labels',jsonb_build_object('view','عرض الملفات الصحية لطلاب الفرع','record','تسجيل أحداث العيادة (زيارة، إعطاء دواء، إصابة، تحويل…)',
         'manage','تعديل البطاقة الصحية والأمراض والأدوية','export','تصدير وطباعة الكشوف الصحية'))))
   from (select _perm_catalog_v15() b offset 0) x $$;
 create or replace function public.perm_catalog() returns jsonb language sql stable security definer set search_path to 'public' as $function$
@@ -237,7 +237,7 @@ begin
   perform _health_log(s,_student,'event_add',jsonb_build_object('id',i,'kind',k));
   if sh then
     lbl := case k when 'visit' then 'زيارة للعيادة' when 'med_given' then 'إعطاء دواء' when 'injury' then 'إصابة' when 'sent_home' then 'إرسال للمنزل'
-      when 'referral' then 'تحويل طبي' when 'screening' then 'فحص دوري' when 'vaccination' then 'تطعيم' when 'guardian_call' then 'تواصل مع ولي الأمر' else 'ملاحظة صحية' end;
+      when 'referral' then 'تحويل ��بي' when 'screening' then 'فحص دوري' when 'vaccination' then 'تطعيم' when 'guardian_call' then 'تواصل مع ولي الأمر' else 'ملاحظة صحية' end;
     select coalesce(display_name, full_name) into n from students where id=_student;
     for u in select distinct g.user_id from student_guardians sg join guardians g on g.id=sg.guardian_id where sg.student_id=_student and sg.verified and sg.can_follow and g.user_id is not null loop
       perform _notify(u, s, 'health', 'العيادة المدرسية — ' || lbl, coalesce(n,'') || ': ' || left(trim(_p->>'summary'),140), '/app/child/' || _student, 'health-e:' || i);

@@ -125,7 +125,7 @@ BEGIN
   SELECT coalesce(x.label,g.name) INTO nm FROM school_year_grades x JOIN grades g ON g.id=x.grade_id WHERE x.school_id=_school AND x.year_id=_year AND x.grade_id=_id;
   IF nm IS NULL THEN RAISE EXCEPTION 'الصف غير مهيأ في المدرسة والعام المحددين'; END IF;
   SELECT count(*) INTO c FROM sections WHERE year_id=_year AND grade_id=_id;
-  IF c>0 THEN RAISE EXCEPTION '%', 'هذا الصف مرتبط '||_ar_count(c,'بشعبة واحدة','بشعبتي��','شعب','شعبة','بـ') USING errcode='23503'; END IF;
+  IF c>0 THEN RAISE EXCEPTION '%', 'هذا الصف مرتبط '||_ar_count(c,'بشعبة واحدة','بشعبتين','شعب','شعبة','بـ') USING errcode='23503'; END IF;
   SELECT count(*) INTO c FROM sf_prices WHERE year_id=_year AND grade_id=_id;
   IF c>0 THEN RAISE EXCEPTION '%', 'هذا الصف مرتبط '||_ar_count(c,'بسعر رسوم واحد','بسعرَي رسوم','أسعار رسوم','سعر رسوم','بـ')||' في هذا العام' USING errcode='23503'; END IF;
   IF EXISTS(SELECT 1 FROM grade_plans WHERE year_id=_year AND grade_id=_id) THEN RAISE EXCEPTION 'هذا الصف مرتبط بخطط تقويم في هذا العام' USING errcode='23503'; END IF;

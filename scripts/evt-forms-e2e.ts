@@ -77,7 +77,7 @@ try {
 
   // 4. publish v2 (edit transport, add notes) → old trip keeps v1, new gets v2, explicit update with preview
   const t2 = await R(ownerA, "evt_tpl_get", { _org: OA, _school: null, _kind: "trip" });
-  const sv2 = await R(ownerA, "evt_tpl_save", { _org: OA, _school: null, _kind: "trip", _rev: t2.d.draft_rev, _body: { fields: [{ ...tripBody.fields[0], options: ["حافلة المدرسة", "سيارة خاصة", "حافلة مس��أجرة"] }, { id: "supervisor_note", kind: "textarea", label: "ملاحظات المشرف" }], core: tripBody.core } });
+  const sv2 = await R(ownerA, "evt_tpl_save", { _org: OA, _school: null, _kind: "trip", _rev: t2.d.draft_rev, _body: { fields: [{ ...tripBody.fields[0], options: ["حافلة المدرسة", "سيارة خاصة", "حافلة مستأجرة"] }, { id: "supervisor_note", kind: "textarea", label: "ملاحظات المشرف" }], core: tripBody.core } });
   const pub2 = await R(ownerA, "evt_tpl_publish", { _org: OA, _school: null, _kind: "trip", _rev: sv2.d?.draft_rev });
   check("trip v2 published", !pub2.e && pub2.d.version === 2, pub2.e ?? sv2.e);
   const g1b = await R(p1, "evt_get", { _id: tr1.d.id });

@@ -137,7 +137,7 @@ export const shellEn: Dict = {
   "تأكيد الحذف؟ لن يُحذف السجل إن كان مرتبطًا بسجلات أخرى.": "Confirm delete? The record will not be deleted if it is linked to other records.", "مسح التحديد": "Clear selection", "لا توجد خيارات": "No options",
   "لا بيانات للتصدير": "No data to export", "بحث بالاسم": "Search by name", "تصفية بالدور": "Filter by role", "كل الأدوار": "All roles", "تصفية بالقسم": "Filter by department",
   "تحديد الظاهرين": "Select visible", "لا يوجد مستخدمون مطابقون ضمن النطاق": "No matching users in scope", "المحدد": "Selected",
-  "لا تملك صلاحية فتح هذا الملف أو لم يعد متاحًا": "You do not have permission to open this file or it is no longer available", "تعذر رفع ال��لف؛ لم يُحفظ. أعد المحاولة.": "Could not upload the file; it was not saved. Try again.",
+  "لا تملك صلاحية فتح هذا الملف أو لم يعد متاحًا": "You do not have permission to open this file or it is no longer available", "تعذر رفع الملف؛ لم يُحفظ. أعد المحاولة.": "Could not upload the file; it was not saved. Try again.",
   "تواصل أسرة": "Family contact", "محادثة داخلية": "Internal chat", "مجموعة": "Group", "محادثة طالب": "Student chat", "لجنة": "Committee", "فريق عمل": "Work team", "مجموعة مخصصة": "Custom group",
   "مجموعة فصل (قديمة)": "Class group (legacy)", "مجموعة الشعبة": "Section group", "مجموعة مادة (مؤرشفة)": "Subject group (archived)", "عادي": "Normal", "مهم": "Important", "عاجل": "Urgent",
   "هـ": "AH", "م": "CE",

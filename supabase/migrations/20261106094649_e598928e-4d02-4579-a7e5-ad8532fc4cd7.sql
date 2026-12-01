@@ -196,7 +196,7 @@ begin
   select * into n from bc_notices where id=_id for update;
   if n.id is null then raise exception 'غير موجود'; end if;
   if n.status = 'sent' then
-    if not _bc_visible(n) then raise exception 'غير م��رح' using errcode='42501'; end if;
+    if not _bc_visible(n) then raise exception 'غير مصرح' using errcode='42501'; end if;
     return jsonb_build_object('ref',n.ref,'count',n.recipient_count,'already',true);
   end if;
   if n.status <> 'draft' then raise exception 'المسودة ملغاة'; end if;
