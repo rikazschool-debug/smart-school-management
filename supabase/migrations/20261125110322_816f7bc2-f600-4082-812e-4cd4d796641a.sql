@@ -41,7 +41,7 @@ left join (values
   ('schedule_rooms', '["schedule_rooms"]', null),
   ('bt_classroom', '["classrooms"]', 'المنشورات والمواد والمحادثات والتفاعلات'),
   ('student_guidance', '["guidance_programs"]', 'ملفات الطلاب الإرشادية والجلسات والإجراءات والمتابعات والفئة المستهدفة والنتائج النصية'),
-  ('gifted_care', '["gifted_programs"]', 'الترشيحات والمشاركون والخطط والأعمال والملاحظات'),
+  ('gifted_care', '["gifted_programs"]', 'الترشيحات والمشاركون وا��خطط والأعمال والملاحظات'),
   ('health', '["health_calendar","health_stats"]', 'الملفات الصحية والحالات والأدوية وتفاصيل الزيارات الفردية'),
   ('guardian_visits', '["guardian_visit_stats"]', 'أسماء الطلاب وأولياء الأمور والمواعيد الفردية والتفاصيل والملاحظات الداخلية'),
   ('ev_visits', '["class_visit_stats"]', 'المعلم والمقيّم والدرجات والملاحظات والخطط العلاجية'),

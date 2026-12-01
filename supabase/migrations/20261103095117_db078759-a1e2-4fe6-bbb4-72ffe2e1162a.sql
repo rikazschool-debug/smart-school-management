@@ -178,7 +178,7 @@ create or replace function public.perm_override_set(_org uuid, _user uuid, _sect
 language plpgsql security definer set search_path=public as $$
 declare prev jsonb;
 begin
-  if not is_org_owner(_org) then raise exception 'إدارة الصلاحي��ت لمالك المؤسسة' using errcode='42501'; end if;
+  if not is_org_owner(_org) then raise exception 'إدارة الصلاحيات لمالك المؤسسة' using errcode='42501'; end if;
   if _user = auth.uid() then raise exception 'لا يمكن تعديل صلاحياتك بنفسك'; end if;
   if not _perm_staff(_org,_user) then raise exception 'حسابات الطلاب وأولياء الأمور لا تُمنح صلاحيات إدارية'; end if;
   if not _perm_valid(_section,_action,_scope) then raise exception 'صلاحية غير مدعومة'; end if;

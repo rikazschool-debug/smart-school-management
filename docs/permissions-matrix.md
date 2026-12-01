@@ -354,7 +354,7 @@ Pending-branch applications: owner or settings at org scope only. Platform can p
 | settings (types/requirements) | granted at org scope, owner | |
 | contract alert settings | `hr_contracts.settings` at org scope, owner | approve alone does not allow |
 
-## HR letters (hr_letters) — 2026-11-05
+## HR letters (hr_letters) ��� 2026-11-05
 | Action | Who (default) | Notes |
 |---|---|---|
 | view | org owner; granted users (branch/org) | register list never contains letter text |
@@ -511,7 +511,7 @@ A deny override removes even the base rule. Tests: scripts/identity-e2e.ts, iden
 - HR director (template «مدير إدارة الموارد البشرية», org scope): HR files view/create/edit/sensitive, leave/permission approval, payroll preparation, in every school; may sit in the central administration (no school). Created only by the owner. Cannot approve own leave.
 - Direct manager may be a named group-owner account (owner approves first, then a separate HR approver); nobody can be their own manager.
 
-- B14 (2026-11-09): المسؤول المباشر يُختار لكل صف في معاينة Excel (موظف نشط، حساب المالك، مدير ضمن الدفعة)؛ الخادم يرفض اختيار النفس ومؤسسة أخرى والملف غير النشط والحلقة الإدارية؛ صلاحية التعديل في الموارد البشرية مطلوبة. الإجازة: المسؤول المختار أولًا ثم الموارد. b14-e2e 20/20، b14-journey 19/19.
+- B14 (2026-11-09): المسؤول المباشر يُختار لكل صف في معاينة Excel (موظف نشط، حساب المالك، مدير ضمن الدفعة)؛ الخادم ير��ض اختيار النفس ومؤسسة أخرى والملف غير النشط والحلقة الإدارية؛ صلاحية التعديل في الموارد البشرية مطلوبة. الإجازة: المسؤول المختار أولًا ثم الموارد. b14-e2e 20/20، b14-journey 19/19.
 
 ## Calls (Maqsam, perm section `calls`) — 2026-11-09
 | Action | Owner | Granted staff |
@@ -868,7 +868,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 | تشغيل عامل الأتمتة الخادمي | عنوان VPS داخلي وسر Vault مستقل؛ لا وصول بلا سر، ولا إرسال حي دون بوابتي المنصة والبيئة، ولا تفعيل قواعد أو معالجة تاريخ ضمن الفحص |
 | بيانات الإنتاج والأسرار وMCP | الصلاحيات المعتمدة الحالية محفوظة؛ لا نسخ بيانات أو مفاتيح إلى السحابة، ولا توسيع صلاحيات MCP |
 - 2026-11-30: no capability changes. publish_timetable now re-checks duty conflicts after the new version becomes current (alerts principal/vice once); who may publish is unchanged.
-### حدود مراجع�� تحديث VPS — 2026-11-30
+### حدود مراجعة تحديث VPS — 2026-11-30
 - تصحيح تحميل قواميس اللغة: إعداد حزم الواجهة واختبار إنتاج مصغر فقط؛ تبديل اللغة لا يغير السياق أو الأدوار أو RLS أو البيانات. تُعرض أسماء المدارس والأشخاص المسجلة كما هي، ولا تُترجم بيانات المستخدمين آليًا.
 - اختبار توقيت الجسر ثابت عبر حواف المللي ثانية؛ لا تغيير لصلاحية الاستقبال أو التفعيل أو حارس الحركات قبل حد الاعتماد. التعديل يخص بيانات الاختبار فقط.
 - فروق خدمة إشعارات الجوال الموجودة: وصف بصمات وصلاحيات قائمة فقط؛ المقارنة صارمة خارجها وتمنع أي تعارض لاحق مع ملفات التطبيق. دور push_worker في الاستعادة المعزولة هوية بلا تسجيل دخول أو كلمة مرور أو عضويات أو تجاوز RLS، وليس تعديلًا للدور الحقيقي. لا تغيير لصلاحيات MCP أو الخدمات.

@@ -31,7 +31,7 @@ begin
   if r.status in ('closed','cancelled') then raise exception 'الطلب منتهٍ'; end if;
   if r.need_id is not null then
     select status into old from pc_requests where id=r.need_id;
-    if old is distinct from 'cancelled' then raise exception 'للطلب ��حت��اج شراء قائم'; end if;
+    if old is distinct from 'cancelled' then raise exception 'للطلب احتياج شراء قائم'; end if;
   end if;
   nid := pc_need_save(r.org_id, null, jsonb_build_object('school_id', r.school_id, 'purpose', 'صيانة ' || r.ref || ' — ' || coalesce(nullif(btrim(_d->>'purpose'),''), r.title), 'lines', _d->'lines'), 0, _key);
   update mt_requests set need_id=nid, rev=rev+1, updated_at=now() where id=_id;

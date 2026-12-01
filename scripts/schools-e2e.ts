@@ -27,7 +27,7 @@ try {
   const { data: org2 } = await owner2.c.rpc("create_organization", { _org_name: "مؤسسة أخرى", _school_name: "فرع خ" }); orgs.push(org2);
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
 
-  const add = await owner.c.rpc("org_school_save", { _org: org, _id: null, _name: "فرع ب", _code: "B1", _city: "الرياض", _stage_type: "ثانوي" });
+  const add = await owner.c.rpc("org_school_save", { _org: org, _id: null, _name: "فرع ب", _code: "B1", _city: "��لرياض", _stage_type: "ثانوي" });
   const B = add.data as string; if (B) tr.addSchool(B);
   check("1 owner adds a school", !add.error && !!B, add.error);
   const dup = await owner.c.rpc("org_school_save", { _org: org, _id: null, _name: "فرع ب", _code: null, _city: null, _stage_type: null });

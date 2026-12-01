@@ -16,7 +16,7 @@ async def main():
     async with async_playwright() as pw:
         br = await pw.chromium.launch(headless=True)
         vp = await login(br, "vp"); await vp.goto(B + "/app/admin"); await vp.get_by_role("button", name="تكليف جديد").click()
-        await vp.fill("#t-title", "تقرير رحلة ا��متصفح"); await vp.fill("#t-desc", "وصف")
+        await vp.fill("#t-title", "تقرير رحلة المتصفح"); await vp.fill("#t-desc", "وصف")
         await vp.wait_for_timeout(2000); await vp.locator("#t-as").select_option(value=F["users"]["t1"]["id"])
         await vp.fill("#t-due", "2026-11-20"); await vp.fill("#t-proof", "ملف التقرير")
         await vp.get_by_label("موظف مشارك").check(); await vp.get_by_label("يتطلب تأكيد الإنجاز مني").check()

@@ -304,7 +304,7 @@ const ar: Record<string, string> = {
   "ws22.mt.shared.25": "رد",
   "ws22.mt.shared.26": "ملاحظة داخلية",
   "ws22.mt.shared.27": "تحديد موعد الزيارة",
-  "ws22.mt.shared.28": "إعادة ج��ولة",
+  "ws22.mt.shared.28": "إعادة جدولة",
   "ws22.mt.shared.29": "تحديث التقدم",
   "ws22.mt.shared.30": "طلب اعتماد الإنجاز",
   "ws22.mt.shared.31": "اعتماد الإنجاز وإغلاق",

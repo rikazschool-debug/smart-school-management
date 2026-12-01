@@ -26,7 +26,7 @@ create function public._sf_create_tuition2(_student uuid,_year uuid,_source text
  return n; end$$;
 
 create or replace function public._sf_create_tuition(_student uuid,_year uuid) returns void language plpgsql security definer set search_path=public as $$begin
- if _sf_create_tuition2(_student,_year,'manual') is null then raise exception 'الرسوم الدراسية غير مهيأة أو غير معتمدة'; end if; end$$;
+ if _sf_create_tuition2(_student,_year,'manual') is null then raise exception 'الرسو�� الدراسية غير مهيأة أو غير معتمدة'; end if; end$$;
 
 -- Automatic creation on placement; never blocks the placement itself.
 create function public._sf_enroll_trg() returns trigger language plpgsql security definer set search_path=public as $$

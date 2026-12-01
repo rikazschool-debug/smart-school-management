@@ -273,7 +273,7 @@ begin
   if not coalesce(ok,false) then raise exception 'غير مصرح بإرفاق ملف هنا' using errcode='42501'; end if;
   if not section_enabled(school_org(sch), 'finance') then raise exception 'القسم غير مفعّل' using errcode='42501'; end if;
   select * into pol from _file_policy(sch);
-  if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مس��وح'; end if;
+  if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
   if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
   p := sch || '/pc/' || fid;
   insert into files(id, school_id, storage_path, name, mime_type, size_bytes, source_type, source_id, category, uploaded_by)
@@ -460,7 +460,7 @@ declare me uuid := auth.uid(); r pc_requests; c pc_custodies; mid uuid;
 begin
   if _key is not null then select id into mid from pc_moves where idem_key=_key and actor=me; if mid is not null then return mid; end if; end if;
   select * into r from pc_requests where id=_id for update;
-  if r.id is null or r.kind <> 'topup' then raise exception 'ال��لب غير موجود'; end if;
+  if r.id is null or r.kind <> 'topup' then raise exception 'الطلب غير موجود'; end if;
   select * into c from pc_custodies where id=r.custody_id for update;
   if not section_enabled(r.org_id, 'finance') or not _pc_ok(r.org_id, me, 'disburse', r.school_id, null, null) then raise exception 'لا تملك صلاحية الصرف لهذا الفرع' using errcode='42501'; end if;
   if c.holder_id = me then raise exception 'لا يمكنك صرف تعزيز لنفسك'; end if;

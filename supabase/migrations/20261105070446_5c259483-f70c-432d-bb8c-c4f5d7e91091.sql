@@ -435,7 +435,7 @@ end $$;
 create or replace function public.hr_att_self_punch(_org uuid, _key text) returns jsonb language plpgsql security definer set search_path=public as $$
 declare emp uuid := _hr_me_emp(_org); t timestamptz := now(); k text;
 begin
-  if emp is null or not _hr_lv_self(emp) then raise exception 'غير مصر��'; end if;
+  if emp is null or not _hr_lv_self(emp) then raise exception 'غير مصرح'; end if;
   if not coalesce((select allow_self_punch from hr_att_settings where org_id=_org),false) then raise exception 'تسجيل الحضور من الجوال غير مفعّل لمؤسستك'; end if;
   if _hr_at_closed(_hr_emp_school(emp),_hr_today()) then raise exception 'يوم الحضور مغلق'; end if;
   k := 'mobile:' || left(btrim(coalesce(_key,'')),120);
@@ -509,7 +509,7 @@ end $$;
 create or replace function public.hr_att_board(_org uuid, _date date, _f jsonb default '{}'::jsonb) returns jsonb language plpgsql security definer set search_path=public as $$
 declare e record; q text := nullif(btrim(coalesce(_f->>'q','')),''); sc uuid := nullif(_f->>'school','')::uuid;
 begin
-  if auth.uid() is null or not _hr_at_any(_org,'view') then raise exception 'غير مصرح'; end if;
+  if auth.uid() is null or not _hr_at_any(_org,'view') then raise exception 'غير ��صر��'; end if;
   if _date is null or _date > _hr_today() then raise exception 'التاريخ غير صالح'; end if;
   for e in select x.id from hr_employees x where x.org_id=_org and x.status='active' and _hr_at_ok(x.id,'view') loop perform _hr_at_compute(e.id,_date); end loop;
   return jsonb_build_object('date',_date,

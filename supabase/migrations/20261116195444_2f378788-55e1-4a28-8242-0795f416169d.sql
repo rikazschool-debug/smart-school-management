@@ -34,7 +34,7 @@ BEGIN
  IF k NOT IN ('school','external') THEN RAISE EXCEPTION 'نوع غير صالح'; END IF;
  IF st IS NULL THEN RAISE EXCEPTION 'حدّد تاريخ البدء'; END IF;
  IF en IS NOT NULL AND en<st THEN RAISE EXCEPTION 'تاريخ الانتهاء قبل البدء'; END IF;
- IF ab IS NOT NULL AND ab>st THEN RAISE EXCEPTION 'آخر موعد للتسجيل بع�� بدء البرنامج'; END IF;
+ IF ab IS NOT NULL AND ab>st THEN RAISE EXCEPTION 'آخر موعد للتسجيل بعد بدء البرنامج'; END IF;
  IF seats IS NOT NULL AND seats<1 THEN RAISE EXCEPTION 'عدد المقاعد غير صالح'; END IF;
  IF k='external' AND (coalesce(trim(_p->>'organizer'),'')='' OR coalesce(trim(_p->>'source_url'),'')='' OR nullif(_p->>'verified_on','') IS NULL) THEN RAISE EXCEPTION 'الفرصة الخارجية تحتاج الجهة ورابط المصدر وتاريخ آخر تحقق'; END IF;
  IF coalesce(_p->>'source_url','')<>'' AND _p->>'source_url' !~ '^https?://' THEN RAISE EXCEPTION 'رابط المصدر غير صالح'; END IF;
@@ -62,7 +62,7 @@ DECLARE r gt_programs; ns text;
 BEGIN
  SELECT * INTO r FROM gt_programs WHERE id=_id FOR UPDATE;
  IF NOT FOUND OR NOT private._gt_coord(r.school_id) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
- IF r.rev<>_rev THEN RAISE EXCEPTION 'عدّل شخص آخر هذا البرنامج، حدّث الصفحة ثم أعد المحاولة'; END IF;
+ IF r.rev<>_rev THEN RAISE EXCEPTION 'عدّل شخص آخر هذا البرنامج، حدّث الصفحة ثم أعد الم��اولة'; END IF;
  ns:=CASE WHEN _action='close' AND r.status='open' THEN 'closed' WHEN _action='cancel' AND r.status='open' THEN 'cancelled' WHEN _action='reopen' AND r.status='closed' THEN 'open' END;
  IF ns IS NULL THEN RAISE EXCEPTION 'لا يمكن تنفيذ هذا الإجراء في الحالة الحالية'; END IF;
  UPDATE gt_programs SET status=ns,rev=rev+1,updated_at=now() WHERE id=_id;

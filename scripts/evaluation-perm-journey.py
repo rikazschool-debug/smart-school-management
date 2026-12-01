@@ -37,7 +37,7 @@ async def main():
         await o.get_by_role("checkbox", name="التقييم الشهري", exact=True).click(); await o.wait_for_timeout(400)
         await o.get_by_label("بحث في الأقسام").fill("تحرير النماذج"); await o.wait_for_timeout(400)
         await o.get_by_role("checkbox", name="النماذج والإعدادات", exact=True).click(); await o.wait_for_timeout(300)
-        await o.locator("label").filter(has_text="تحرير الن��اذج (مسودة)").get_by_role("checkbox").check()
+        await o.locator("label").filter(has_text="تحرير النماذج (مسودة)").get_by_role("checkbox").check()
         await o.screenshot(path=SH + "tree.png")
         txt = await save(o)
         check("3 owner preview lists the new evaluation access with its source", "التقييم الشهري ← عرض التقييمات الشهرية" in txt and "النماذج والإعدادات ← تحرير النماذج (مسودة)" in txt and "نظام التقييم الشامل" in txt, txt[-1500:])

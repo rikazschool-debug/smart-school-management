@@ -431,7 +431,7 @@ declare h record; begin
   elsif _status='archived' and h.status in ('published','closed') then update homework set status='archived', closed_at=coalesce(closed_at, now()) where id=_id;
   elsif _status='cancelled' and h.status in ('draft','scheduled','published') then
     if coalesce(btrim(_reason),'')='' then raise exception 'اذكر سبب الإلغاء'; end if;
-    if exists(select 1 from homework_grades where homework_id=_id and published_at is not null) then raise exception 'للواجب نتائج منشورة؛ لا يمكن إلغاؤه، أرشفه بدلًا من ذلك'; end if;
+    if exists(select 1 from homework_grades where homework_id=_id and published_at is not null) then raise exception 'للواجب نتائج م��شورة؛ لا يمكن إلغاؤه، أرشفه بدلًا من ذلك'; end if;
     update homework set status='cancelled', cancel_reason=_reason where id=_id;
     if h.status='published' then perform _hw_notify(_id, null, 'homework', 'إلغاء الواجب: ' || h.title, _reason, 'cancel'); end if;
   elsif h.status=_status then return;
