@@ -50,7 +50,7 @@ export function BranchesOverview({ orgId, kind }: { orgId: string; kind?: "schoo
               <span className="flex items-center gap-1.5"><MapPin className="size-3.5 shrink-0" /><span className="truncate">{s["address"] || t("w28.514")}</span></span>
               <span className="flex items-center gap-1.5"><Phone className="size-3.5 shrink-0" /><span dir="ltr">{s["phone"] || "—"}</span></span>
             </div>
-            {(kinds.data?.[s["id"]]?.["kind"] ?? "school") === "branch" ? <p className="text-xs text-muted-foreground">{t("w28.b01")}{kinds.data?.[s["id"]]?.["activity"] ? ` · ${String(kinds.data?.[s["id"]]?.["activity"])}` : ""}</p> : <div className="grid grid-cols-2 gap-2">
+            {(kinds.data?.[s["id"]]?.["kind"] ?? "school") === "branch" ? <p className="text-xs text-muted-foreground">{t("w28.b01")}{kinds.data?.[s["id"]]?.["activity"] ? ` �� ${String(kinds.data?.[s["id"]]?.["activity"])}` : ""}</p> : <div className="grid grid-cols-2 gap-2">
               <Stat icon={GraduationCap} value={s["students"]} label={t("w28.515")} />
               <Stat icon={UserCheck} value={s["teachers"]} label={t("w28.516")} />
               <Stat icon={Briefcase} value={s["admins"]} label={t("w28.517")} />

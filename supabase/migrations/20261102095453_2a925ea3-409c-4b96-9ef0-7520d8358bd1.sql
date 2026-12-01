@@ -223,7 +223,7 @@ declare r adm_requests; x jsonb; begin
   if r.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا الطلب من نافذة أخرى؛ أعد التحميل'; end if;
   perform _adm_check_answers(r.fields, r.answers, true);
   for x in select * from jsonb_array_elements(r.fields) where value->>'type'='file' and (value->>'required')::boolean loop
-    if not exists(select 1 from files fl where fl.source_type='admin' and fl.category='request' and fl.source_id=r.id) then raise exception 'أرفق ��لف «%»', x->>'label'; end if;
+    if not exists(select 1 from files fl where fl.source_type='admin' and fl.category='request' and fl.source_id=r.id) then raise exception 'أرفق ملف «%»', x->>'label'; end if;
   end loop;
   update adm_requests set status='submitted', submitted_at=now(), rev=rev+1, updated_at=now() where id=_id;
   perform _adm_log(r.school_id, 'request', r.id, case when r.status='returned' then 'resubmitted' else 'submitted' end, '{}');

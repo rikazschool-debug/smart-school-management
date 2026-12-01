@@ -6,7 +6,7 @@ export type ReportTable = { headers: string[]; rows: Cell[][] };
 export function groupCount<T>(rows: T[], labels: string[], key: (r: T) => string[]): ReportTable {
   const m = new Map<string, { k: string[]; n: number }>();
   for (const r of rows) {
-    const k = key(r).map((x) => x || "—");
+    const k = key(r).map((x) => x || "���");
     const id = k.join("\u0001");
     const cur = m.get(id);
     if (cur) cur.n++; else m.set(id, { k, n: 1 });

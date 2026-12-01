@@ -21,7 +21,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
   {"title":"الشاهد","fields":[{"key":"evidence_state","label":"الشاهد","type":"select","required":true,"options":["يوجد دليل","لا يوجد دليل"],"help":"غياب الدليل ليس ضعفًا في الأداء"},{"key":"evidence","label":"وصف الدليل أو رابطه","type":"textarea","required":true,"when":{"field":"evidence_state","eq":"يوجد دليل"}}]},
   {"title":"الأثر","fields":[{"key":"impact","label":"تحقق الأثر","type":"select","required":true,"options":["لم يُقس بعد","لم يتحقق","تحقق جزئيًا","تحقق"]},{"key":"impact_note","label":"ملاحظة الأثر","type":"textarea"}]}]}',
  '{"create":"المسؤول عن الإجراء (المشرف أو المدير)","review":"المشرف","approve":"المدير","view":"كاتب الخطة","export":"المدير"}',
- 'يُعرض الإنجاز والأثر منفصلين، وي��طلب سبب التأخر عند التأخر','سجل متابعة'),
+ 'يُعرض الإنجاز والأثر منفصلين، ويُطلب سبب التأخر عند التأخر','سجل متابعة'),
 ('support_visit','زيارة الدعم الصفي','ملاحظة وصفية لممارسات التدريس وتقديم تغذية راجعة وتوصيات قابلة للمتابعة','observation',false,
  jsonb_build_object('teacher',true,'ack',true,'create',jsonb_build_array('supervisor'),'approve','principal','autofill',jsonb_build_array('الفرع','المعلم','المشرف'),'sections',jsonb_build_array(
   jsonb_build_object('title','الموعد','fields',jsonb_build_array(jsonb_build_object('key','scheduled_at','label','الموعد المجدول','type','datetime','required',true),jsonb_build_object('key','actual_at','label','الوقت الفعلي للزيارة','type','datetime','required',true),jsonb_build_object('key','lesson','label','الدرس أو الحصة','type','text','required',true),jsonb_build_object('key','visit_kind','label','نوع الزيارة','type','select','required',true,'options',jsonb_build_array('مجدولة','بطلب المعلم','متابعة')))),
@@ -31,7 +31,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
   jsonb_build_object('title','التغذية الراجعة والتوصيات','fields',jsonb_build_array(jsonb_build_object('key','strengths','label','نقاط القوة الملاحظة','type','textarea'),jsonb_build_object('key','feedback','label','التغذية الراجعة','type','textarea','required',true),jsonb_build_object('key','feedback_at','label','وقت تقديم التغذية الراجعة','type','datetime','required',true),jsonb_build_object('key','recs','label','التوصيات','type','recs','required',true,'help','لكل توصية موعد متابعة')))))::text,
  '{"create":"المشرف المسند إليه المعلم","review":"المعلم يطّلع ويعقّب","approve":"المدير يعتمد التقرير أو يعيده","view":"المعلم والمدير والمالك","export":"المشرف والمدير"}',
  'لا درجة ولا مجموع؛ الوقت المجدول والفعلي منفصلان؛ لكل توصية موعد متابعة؛ اطلاع المعلم لا يعني الاعتماد','تقرير زيارة وصفي'),
-('teacher_ack','اطلاع المعلم وتعقيبه','تسجيل اطلاع المعلم على السجل وتعقيبه دون أن يعني ذلك موافقة','ack',false,
+('teacher_ack','اطلاع المعلم وتعقيبه','تسجيل اطلاع المعلم على السجل وتعقيبه دون أن ي��ني ذلك موافقة','ack',false,
  '{"embedded":true,"create":[],"approve":"none","sections":[{"title":"الاطلاع","fields":[{"key":"ack","label":"اطلعت","type":"text"},{"key":"comment","label":"التعقيب","type":"textarea"}]}]}',
  '{"create":"المعلم صاحب السجل من داخل السجل نفسه","approve":"لا يوجد","view":"المشرف والمدير"}',
  'الاطلاع لا يغيّر حالة الاعتماد','اطلاع وتعقيب داخل السجل'),

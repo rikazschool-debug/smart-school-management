@@ -102,7 +102,7 @@ end $$;
 create or replace function public.mq_call_get(_id uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare c mq_calls; m jsonb; begin
   select * into c from mq_calls where id=_id;
-  if c.id is null or not _mq_sees(c) then raise exception 'غير ��صرح'; end if;
+  if c.id is null or not _mq_sees(c) then raise exception 'غير مصرح'; end if;
   m := _mq_matches(c.org_id, c.phone_norm);
   return _mq_row(c) || jsonb_build_object('contact_kind',c.contact_kind,'contact_id',c.contact_id,'phone_norm',c.phone_norm,
     'matches', (select coalesce(jsonb_agg(x || jsonb_build_object('children', case when x->>'kind'='guardian' then

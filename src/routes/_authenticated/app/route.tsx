@@ -273,7 +273,7 @@ function Shell() {
   if (branchOnly) nav = nav.filter((k) => k === "org_docs");
   // class visits live under the evaluation sub-menu for roles that have both
   if (evStaff && nav.includes("evaluation")) nav = nav.filter((k) => k !== "visits");
-  // one «��لحضور والمواظبة» entry: exit/permission and gate/scan pages become its sub-items (same pages and permissions, no duplicate menu entries)
+  // one «الحضور والمواظبة» entry: exit/permission and gate/scan pages become its sub-items (same pages and permissions, no duplicate menu entries)
   const attSubs = nav.includes("attendance") ? (["attendance", "pickup", "station"] as NavKey[]).filter((k) => nav.includes(k)) : [];
   const groups = navigationGroups(nav.filter((k) => (familyAppearance || k !== "profile") && k !== "school_home" && !(attSubs.length > 1 && (k === "pickup" || k === "station"))));
   // red per-section counters: unread notifications grouped by the visible menu entry their link opens

@@ -262,7 +262,7 @@ begin
   if sch is not null and school_org(sch) <> _org then raise exception 'المدرسة ليست من المؤسسة'; end if;
   begin st := (_p->>'start_time')::time; en := (_p->>'end_time')::time; gi := (_p->>'grace_in_min')::int; go := (_p->>'grace_out_min')::int; br := (_p->>'break_min')::int;
   exception when others then raise exception 'قيم الوردية غير صالحة'; end;
-  if st is null or en is null or gi is null or go is null or br is null then raise exception 'أكمل بداية الوردية ونهايتها ��ال��ماح والراحة — لا توجد قيم افتراضية'; end if;
+  if st is null or en is null or gi is null or go is null or br is null then raise exception 'أكمل بداية الوردية ونهايتها والسماح والراحة — لا توجد قيم افتراضية'; end if;
   if _id is null then
     insert into hr_shifts(org_id,school_id,name,start_time,end_time,grace_in_min,grace_out_min,break_min,is_active,created_by)
       values(_org,sch,nm,st,en,gi,go,br,true,auth.uid()) returning id into nid;
@@ -571,7 +571,7 @@ declare me uuid := _hr_me_emp(_org); x record;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if me is null or not section_enabled(_org,'hr') then return '[]'::jsonb; end if;
-  if _date is null or _date > _hr_today() or _date < _hr_today() - 31 then raise exception 'التاريخ خارج المدة المسموحة'; end if;
+  if _date is null or _date > _hr_today() or _date < _hr_today() - 31 then raise exception 'التاريخ خارج المدة ��لمسموحة'; end if;
   for x in select distinct a.employee_id from hr_assignments a where a.org_id=_org and a.manager_id=me and a.employee_id <> me and (a.end_date is null or a.end_date >= _hr_today()) loop
     perform _hr_at_compute(x.employee_id,_date);
   end loop;

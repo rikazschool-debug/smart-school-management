@@ -456,7 +456,7 @@ async function begin(sb: unknown, a: { conv: string; kind: "template" | "bot"; r
 /** Non-owners: re-read the WATI assignment first so a chat transferred away cannot be acted on. */
 async function freshAccess(sb: unknown, conv: string) {
   const pre = await (sb as { rpc: (f: never, a: never) => PromiseLike<{ data: unknown; error: unknown }> }).rpc("wa_conv_ref" as never, { _conv: conv } as never);
-  if (pre.error) throw new Error("غير مصر��");
+  if (pre.error) throw new Error("غير مصرح");
   if ((pre.data as { access: string }).access !== "owner") await pullAssign(await admin(), 10);
 }
 
