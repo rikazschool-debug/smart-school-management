@@ -63,7 +63,7 @@ BEGIN
  IF lv<>'' AND (k<>'talent' OR lv NOT IN ('school','district','national','international')) THEN RAISE EXCEPTION 'مستوى غير صالح'; END IF;
  IF rt IS NOT NULL AND (k<>'supervision' OR rt NOT BETWEEN 1 AND 5) THEN RAISE EXCEPTION 'التقدير من 1 إلى 5 للزيارات فقط'; END IF;
  IF dd IS NOT NULL AND dd<rd THEN RAISE EXCEPTION 'موعد المراجعة قبل تاريخ السجل'; END IF;
- IF length(ac)>8000 THEN RAISE EXCEPTION 'الإجراءات طويلة جدًا'; END IF;
+ IF length(ac)>8000 THEN RAISE EXCEPTION 'الإجراءات ��ويلة جدًا'; END IF;
  IF _id IS NOT NULL THEN
   SELECT * INTO r FROM edu_records WHERE id=_id FOR UPDATE;
   IF r.id IS NULL OR r.school_id IS DISTINCT FROM _school OR r.kind IS DISTINCT FROM k OR NOT _edu_manage(r) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;

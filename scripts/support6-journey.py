@@ -22,7 +22,7 @@ async def main():
         opt = await o.locator("#it-school option", has_text="مدرسة الرابعة").get_attribute("value"); await o.select_option("#it-school", opt); await o.wait_for_timeout(2000)
         d = await o.locator("#rp-dept option", has_text="الرياضيات").get_attribute("value"); await o.select_option("#rp-dept", d); await o.wait_for_timeout(2500)
         lst = o.get_by_label("المؤهلون")
-        check("1 department lists its eligible people with role/department/branch", await lst.count() == 1 and "الرياضيات" in await lst.inner_text() and "مدرسة الرابعة" in await lst.inner_text())
+        check("1 department lists its eligible people with role/department/branch", await lst.count() == 1 and "الرياضيات" in await lst.inner_text() and "مدرسة الراب��ة" in await lst.inner_text())
         await o.fill("#rp-who", "معلم الرا"); await o.wait_for_timeout(2500)
         await o.get_by_label("المؤهلون").get_by_role("button").first.click()
         check("2 teacher picked by part of name", await o.get_by_role("button", name="إزالة المسؤول").count() == 1)

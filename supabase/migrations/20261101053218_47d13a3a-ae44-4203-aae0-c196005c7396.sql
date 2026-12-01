@@ -183,7 +183,7 @@ declare sch uuid; em text; nm text; rid uuid; uid uuid; begin
   if rid is not null then return rid; end if;
   insert into account_requests(org_id, school_id, kind, record_id, email, full_name, requested_by) values (school_org(sch), sch, _kind, _record, em, nm, auth.uid()) returning id into rid;
   for uid in select m.user_id from memberships m where m.org_id=school_org(sch) and m.role='org_owner' and m.is_active loop
-    perform _notify(uid, sch, 'account', 'طلب حساب جديد: ' || coalesce(nm, em), 'ب��نت��ار مراجعتك في المستخدمين والأدوار', '/app/members', 'acct:' || rid || ':' || uid);
+    perform _notify(uid, sch, 'account', 'طلب حساب جديد: ' || coalesce(nm, em), 'بانتظار مراجعتك في المستخدمين والأدوار', '/app/members', 'acct:' || rid || ':' || uid);
   end loop;
   return rid;
 end $$;

@@ -156,7 +156,7 @@ try {
     await ins("homework_grades", { submission_id: sub2.id, homework_id: hwH.id, student_id: st1.id, attempt_no: 1, score: 2, rubric_version: 1, graded_by: te.id, status: "graded" });
     await tick(); await tick();
     const rT = async (u: string) => (await notes(u, "نُشرت نتائج اختبار")).filter((n) => n.body === "اختبار قصير");
-    check("homework (visible at save) also counts as published results", (await notes(te.id, "نُشرت نتائج اختبار")).some((n) => n.body === "واجب"));
+    check("homework (visible at save) also counts as published results", (await notes(te.id, "نُشر�� نتائج اختبار")).some((n) => n.body === "واجب"));
     if (check("results published: teacher and principal once each for the test", once(await rT(te.id)) && once(await rT(pr.id)), [await rT(pr.id), await skips(rr)])) passedEvents.push("edu.results.published");
     const low = check("low achievement (avg 25%): guardian and teacher once each", once(await notes(g1.id, "انخفاض التحصيل")) && once(await notes(te.id, "انخفاض التحصيل")));
     check("low achievement: counselor only with the homework-section permission (delivered or logged)", once(await notes(co.id, "انخفاض التحصيل")) || (await skips(rl)).some((x) => x.user_id === co.id));

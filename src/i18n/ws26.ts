@@ -1261,7 +1261,7 @@ const ar: Dict = {
   "ws26.homework_submissions.1243": "معتمد للنشر",
   "ws26.homework_submissions.1244": "محفوظ سابقًا وغير ظاهر",
   "ws26.homework_submissions.1245": "كشف نتائج {p0}",
-  "ws26.homework_submissions.1246": "الاسم: {term}",
+  "ws26.homework_submissions.1246": "ا��اس��: {term}",
   "ws26.homework_submissions.1247": "رقم C-Smart",
   "ws26.homework_submissions.1248": "حالة النتيجة",
   "ws26.homework_submissions.1249": "المراجعة",

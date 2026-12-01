@@ -13,7 +13,7 @@ begin
       where a.employee_id = cur and a.manager_id is not null and a.id <> new.id
         and (a.end_date is null or a.end_date >= current_date)
       order by a.is_primary desc nulls last, a.start_date desc nulls last limit 1;
-    if cur = new.employee_id then raise exception 'ه��ا الاختيار ينشئ حلقة في التسلسل الإداري'; end if;
+    if cur = new.employee_id then raise exception 'هذا الاختيار ينشئ حلقة في التسلسل الإداري'; end if;
     n := n + 1;
   end loop;
   return new;

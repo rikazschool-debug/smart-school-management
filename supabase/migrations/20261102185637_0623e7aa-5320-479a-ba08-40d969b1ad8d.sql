@@ -211,7 +211,7 @@ begin
   -- validate against the chosen effective date
   update timetables set effective_from=_effective_from where id=_id;
   select * into pr from tt_validate(_id) limit 1;
-  if pr.code is not null then raise exception 'لا يمكن النش��: %', pr.message; end if;
+  if pr.code is not null then raise exception 'لا يمكن النشر: %', pr.message; end if;
   select coalesce(max(version),0)+1 into v from timetables where school_id=t.school_id and year_id=t.year_id and term_id is not distinct from t.term_id and status='published';
   perform set_config('rikaz.publishing','on',true);
   update timetables set status='published', version=v, effective_from=_effective_from, published_at=now(), published_by=auth.uid() where id=_id;
@@ -297,7 +297,7 @@ declare r record; t record; x jsonb; n int := 0; begin
   if t.status <> 'draft' then raise exception 'المسودة لم تعد مسودة'; end if;
   if md5(tt_input(r.timetable_id)::text) <> r.input_hash then
     update tt_gen_runs set status='expired', finished_at=now() where id=_run;
-    raise exception 'تغيّرت الإعدادات أو الحصص بعد بدء التوليد؛ أعد التوليد قبل التطبيق';
+    raise exception 'تغيّرت الإ��دادات أو الحصص بعد بدء التوليد؛ أعد التوليد قبل التطبيق';
   end if;
   if jsonb_typeof(_slots) <> 'array' then raise exception 'صيغة النتيجة غير صالحة'; end if;
   if r.mode='redistribute' then delete from timetable_slots where timetable_id=r.timetable_id and not pinned; end if;

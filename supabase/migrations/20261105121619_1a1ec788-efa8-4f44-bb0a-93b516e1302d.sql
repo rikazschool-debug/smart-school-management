@@ -139,7 +139,7 @@ begin
     return nid;
   end if;
   select * into a from hr_assets where id=_id and org_id=_org for update; if not found or not _hr_as_ok(a.school_id,'manage') then raise exception 'غير مصرح'; end if;
-  if a.status='assigned' and a.school_id <> _school then raise exception 'لا يُنقل الصنف بين الفروع وهو في ع��دة'; end if;
+  if a.status='assigned' and a.school_id <> _school then raise exception 'لا يُنقل الصنف بين الفروع وهو في عهدة'; end if;
   update hr_assets set school_id=_school,name=btrim(_name),category=_category,serial=nullif(btrim(coalesce(_serial,'')),''),notes=nullif(btrim(coalesce(_notes,'')),''),updated_at=now() where id=_id;
   perform _hr_log(_org,'asset',_id,'edit',to_jsonb(a),jsonb_build_object('name',_name,'serial',_serial,'school',_school),null);
   return _id;
