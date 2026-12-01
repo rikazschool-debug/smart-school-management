@@ -22,7 +22,7 @@ try {
     if (r.error) throw r.error; emails[t] = email; tr.addUser(r.data.user!.id);
   }
   const oc = await as("owner");
-  org = must(await oc.rpc("create_organization", { _org_name: "مجموعة تجربة الاست��راد", _school_name: "مدرسة الاستيراد" })) as string;
+  org = must(await oc.rpc("create_organization", { _org_name: "مجموعة تجربة الاستيراد", _school_name: "مدرسة الاستيراد" })) as string;
   const school = must(await admin.from("schools").select("id").eq("org_id", org).single())!.id; tr.addSchool(school);
   const s1 = must(await oc.from("students").insert({ school_id: school, full_name: "ابن أول", national_id: "1100000001", csmart_no: "٠٠٤٥", status: "active" }).select("id, csmart_no").single())!;
   check("C‑Smart stored as text with leading zeros (Arabic digits converted)", s1.csmart_no === "0045", s1);

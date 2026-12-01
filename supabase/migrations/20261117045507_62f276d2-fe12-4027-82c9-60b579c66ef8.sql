@@ -115,7 +115,7 @@ create function public.sv3_visit_save(_id uuid,_rev int,_p jsonb) returns uuid l
  begin
  if _id is null then sch:=(_p->>'school_id')::uuid; org:=school_org(sch);
  select x.id into a from private._sv_live(sch) x where private._sv3_assignment(x.id,sch,teacher,course) order by x.ends_at desc limit 1;
- if not private._sv3_enabled(sch) or not (is_org_owner(org) or private._sv_principal(sch) or a is not null) then raise exception 'خارج نطاق الإسناد الساري'; end if;
+ if not private._sv3_enabled(sch) or not (is_org_owner(org) or private._sv_principal(sch) or a is not null) then raise exception 'خارج نطاق الإسناد السار��'; end if;
  if is_org_owner(org) or private._sv_principal(sch) then a:=null; end if;
  else select * into v from sv_scheduled_visits where id=_id for update; sch:=v.school_id;org:=v.org_id;a:=v.assignment_id;
  if not private._sv3_visit_work(v) then raise exception 'لا تملك إعادة جدولة الزيارة'; end if;

@@ -164,7 +164,7 @@ try {
   const RM = (rm.data as any).id; await owner.c.rpc("adm_meeting_send", { _id: RM, _rev: 1 });
   const prAsees = await prA.c.from("adm_meetings").select("id").eq("id", RM);
   const dec = await owner.c.rpc("adm_decision_create", { _meeting: RM, _d: { body: "تنفيذ في الفرع ب", assignee: prB.id, due_date: today, priority: "normal", school_id: B }, _client: null });
-  const decBad = await owner.c.rpc("adm_decision_create", { _meeting: RM, _d: { body: "مسؤول غير م��هل", assignee: tA.id, due_date: today, priority: "normal", school_id: B }, _client: null });
+  const decBad = await owner.c.rpc("adm_decision_create", { _meeting: RM, _d: { body: "مسؤول غير مؤهل", assignee: tA.id, due_date: today, priority: "normal", school_id: B }, _client: null });
   const task = (await admin.from("adm_tasks").select("school_id, description").eq("decision_id", dec.data as any).single()).data;
   const prBmeet = await prB.c.from("adm_meetings").select("id").eq("id", RM);
   check("12a restricted cross-branch meeting hidden from a non-invited principal", !prAsees.data?.length);

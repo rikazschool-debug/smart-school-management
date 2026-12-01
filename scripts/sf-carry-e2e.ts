@@ -101,7 +101,7 @@ const fam: any = must(await parent.c.rpc("sf_family", { _year: null }), "family"
 const kid = fam.children[0];
 check("guardian sees the current year and the same previous balance", fam.children.length === 1 && kid.year_key === "1448/1449" && prevDebit(kid) === 1500, { k: kid?.year_key, n: fam.children.length });
 const nt = must(await parent.c.from("notifications").select("title").like("body", `%${run}%`), "notifs") as any[];
-check("guardian notified once about the carry and about credit use/refund", nt.filter((x) => x.title === "ترحيل رصيد سابق").length === 1 && nt.some((x) => x.title === "اس��خدام رصيد دائن") && nt.some((x) => x.title === "استرداد رصيد دائن"), nt.map((x) => x.title));
+check("guardian notified once about the carry and about credit use/refund", nt.filter((x) => x.title === "ترحيل رصيد سابق").length === 1 && nt.some((x) => x.title === "استخدام رصيد دائن") && nt.some((x) => x.title === "استرداد رصيد دائن"), nt.map((x) => x.title));
 const anon = createClient(URL, PK, { auth: { persistSession: false }, global: { fetch: shim(PK) as any } });
 check("signed-out caller cannot read carry data", !!(await anon.rpc("sf_carry_preview", args)).error);
 

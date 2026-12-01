@@ -51,7 +51,7 @@ describe("phone, date and password rules", () => {
 describe("ministry report parsing", () => {
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ministrySheet("الأول الابتدائي", "1", [["طالب أول تجريبي", "1000000001"], ["طالب ثان تجريبي", "1000000002"]]), "Sheet1");
-  XLSX.utils.book_append_sheet(wb, ministrySheet("الثاني الابتدا��ي", "2", [["طالب ثالث تجريبي", "1000000003"]]), "Sheet2");
+  XLSX.utils.book_append_sheet(wb, ministrySheet("الثاني الابتدائي", "2", [["طالب ثالث تجريبي", "1000000003"]]), "Sheet2");
   const p = parseWorkbook(buf(wb), "students");
   it("reads every sheet, skips titles, English duplicate lines and footer", () => {
     expect(p.sheets).toBe(2);

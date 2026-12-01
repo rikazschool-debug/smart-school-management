@@ -112,7 +112,7 @@ try {
   const slot = (c: any, day: number, p: any, room: string | null = null, teacher = c.teacher.id) => pr.c.from("timetable_slots").insert({ timetable_id: tt.id, school_id: S, day, period_id: p.id, course_id: c.id, section_id: c.section_id, teacher_id: teacher, room_id: room }).select().single();
   const s1 = await slot(c0, 0, P[0]);
   const dupT = await slot(c1, 0, P[0]); // same teacher t1 at same time
-  const dupS = await slot(courses.find((c) => c.sec === 0 && c.subject === "لغة عربي��"), 0, P[0]);
+  const dupS = await slot(courses.find((c) => c.sec === 0 && c.subject === "لغة عربية"), 0, P[0]);
   const brk = await slot(c0, 0, BRK);
   const noAsg = await slot(c0, 1, P[1], null, tNoAsg.id);
   const noLab = await slot(cSci, 0, P[1]);

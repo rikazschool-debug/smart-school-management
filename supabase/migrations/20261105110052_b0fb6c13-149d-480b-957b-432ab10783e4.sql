@@ -408,7 +408,7 @@ begin
   if a.rev <> _rev then raise exception 'تغيرت السلفة؛ حدّث الصفحة'; end if;
   select * into e from hr_employees where id=a.employee_id;
   if _action in ('approve','reject') then
-    if a.status <> 'requested' then raise exception 'ا��طلب ليس بانتظار القرار'; end if;
+    if a.status <> 'requested' then raise exception 'الطلب ليس بانتظار القرار'; end if;
     if not _hr_mn_ok(a.employee_id,'approve') then raise exception 'غير مصرح بالاعتماد'; end if;
     if a.requested_by = auth.uid() or e.user_id = auth.uid() then raise exception 'لا يعتمد السلفة من طلبها أو صاحبها'; end if;
     if _action='reject' and length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اكتب سبب الرفض'; end if;

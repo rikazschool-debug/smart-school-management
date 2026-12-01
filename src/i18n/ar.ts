@@ -40,7 +40,7 @@ export const ar: Dict = {
   "profile.changePhoto": "تغيير الصورة",
   "profile.addPhoto": "إضافة صورة",
   "profile.photoUpdated": "تم تحديث الصورة",
-  "profile.photoType": "الصورة يجب أن تكون PNG أو JPG أو WEBP",
+  "profile.photoType": "الصورة ي��ب أن تكون PNG أو JPG أو WEBP",
   "profile.photoSize": "الحد الأقصى للصورة 2 ميجابايت",
   "profile.name": "الاسم",
   "profile.account": "الحساب",

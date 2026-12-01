@@ -31,7 +31,7 @@ await oc.auth.signInWithPassword({ email: users.owner!.email, password: pw });
 const org = (await oc.rpc("create_organization", { _org_name: "مؤسسة تجربة بيانات الموظفين", _school_name: "مدارس الأفق - بنين" })).data as string;
 const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
 const schools = [A];
-for (const n of ["مدارس ال��فق - بنات", "مدارس النخبة", "مدارس الروّاد"]) { const s = (await admin.from("schools").insert({ org_id: org, name: n }).select().single()).data!.id; tr.addSchool(s); schools.push(s); }
+for (const n of ["مدارس الأفق - بنات", "مدارس النخبة", "مدارس الروّاد"]) { const s = (await admin.from("schools").insert({ org_id: org, name: n }).select().single()).data!.id; tr.addSchool(s); schools.push(s); }
 await admin.from("memberships").insert({ user_id: users.add!.id, org_id: org, school_id: A, role: "student_affairs" });
 for (const a of ["view", "create", "edit"]) {
   const r = await oc.rpc("perm_override_set", { _org: org, _user: users.add!.id, _section: "hr_employees", _action: a, _effect: "grant", _scope: "org", _reason: "تجربة بلا بيانات حساسة" });

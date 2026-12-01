@@ -31,7 +31,7 @@ try {
   const owner = await user("owner"), pr = await user("pr"), tch = await user("tch"), owner2 = await user("owner2");
   const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة دعم 9", _school_name: "فرع أ" })).data; orgs.push(org);
   const A = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
-  const B = (await admin.from("schools").insert({ org_id: org, name: "ف��ع ب" }).select().single()).data!.id; tr.addSchool(B);
+  const B = (await admin.from("schools").insert({ org_id: org, name: "فرع ب" }).select().single()).data!.id; tr.addSchool(B);
   const org2 = (await owner2.c.rpc("create_organization", { _org_name: "مؤسسة أخرى 9", _school_name: "فرع س" })).data; orgs.push(org2);
   const X = (await owner2.c.from("schools").select("id").eq("org_id", org2).single()).data!.id; tr.addSchool(X);
   const dept = (await admin.from("departments").insert({ school_id: A, name: "تقنية المعلومات" }).select().single()).data!.id;

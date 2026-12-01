@@ -229,7 +229,7 @@ begin
   if _mo > date_trunc('month', school_today())::date then raise exception 'لا يمكن تقييم شهر لم يبدأ'; end if;
   if not section_enabled(school_org(_school),'evaluation') then raise exception 'القسم غير متاح'; end if;
   for k in select key from jsonb_each_text(coalesce(_answers,'{}')) where value='na' loop
-    if coalesce(trim(_na->>k),'')='' then raise exception 'اذكر سب�� «غير منطبق»'; end if; end loop;
+    if coalesce(trim(_na->>k),'')='' then raise exception 'اذكر سبب «غير منطبق»'; end if; end loop;
   select * into m from ev_monthly where school_id=_school and staff_user=_user and role_key=_role and month=_mo for update;
   if m.id is null then
     f := _ev_form(school_org(_school),'monthly',_role);

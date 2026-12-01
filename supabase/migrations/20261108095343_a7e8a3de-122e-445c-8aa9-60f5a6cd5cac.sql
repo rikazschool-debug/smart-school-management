@@ -196,7 +196,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
         'labels',jsonb_build_object('view','عرض الهوية وجاهزية الدخول','edit','تعديل الهوية واعتمادها')),
       jsonb_build_object('key','evt_trips','label','الفعاليات — الرحلات المدرسية','parent','school_admin',
         'actions',jsonb_build_array('view','create','edit','publish','consents','attend','export'),'scopes',jsonb_build_array('branch'),
-        'labels',jsonb_build_object('view','عرض الرحلات','create','إنشاء رحلة','edit','تعديل الرحلة','publish','النشر والإلغاء والإكما��','consents','متابعة موافقات أولياء الأمور وبيانات الطوارئ','attend','تسجيل الحضور','export','الطباعة والتصدير')),
+        'labels',jsonb_build_object('view','عرض الرحلات','create','إنشاء رحلة','edit','تعديل الرحلة','publish','النشر والإلغاء والإكمال','consents','متابعة موافقات أولياء الأمور وبيانات الطوارئ','attend','تسجيل الحضور','export','الطباعة والتصدير')),
       jsonb_build_object('key','evt_general','label','الفعاليات — الفعاليات العامة','parent','school_admin',
         'actions',jsonb_build_array('view','create','edit','publish','attend','export'),'scopes',jsonb_build_array('branch'),
         'labels',jsonb_build_object('view','عرض الفعاليات','create','إنشاء فعالية','edit','تعديل الفعالية','publish','النشر والإلغاء والإكمال','attend','تسجيل الحضور','export','الطباعة والتصدير')),
@@ -665,7 +665,7 @@ end $$;
 create or replace function public.evt_form_save(_item uuid, _rev int, _fields jsonb) returns jsonb
 language plpgsql security definer set search_path to 'public' as $$
 declare f evt_forms; clean jsonb; begin
-  if not _evt_ok(_item, 'forms') or (select kind from evt_items where id=_item) <> 'course' then raise exception 'ليست لديك صلاحية تحرير النموذج' using errcode='42501'; end if;
+  if not _evt_ok(_item, 'forms') or (select kind from evt_items where id=_item) <> 'course' then raise exception 'ليست لديك صلاحية تحر��ر النموذج' using errcode='42501'; end if;
   clean := _evt_check_fields(_fields);
   select * into f from evt_forms where item_id=_item for update;
   if f.id is null then

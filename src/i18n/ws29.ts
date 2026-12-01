@@ -263,7 +263,7 @@ const en: Dict = {
   "العودة إلى الاجتماع": "Back to the meeting",
   "متصل": "Connected",
   "جارٍ الاتصال…": "Connecting…",
-  "انقطع الاتصال — جارٍ إعادة الاتصال…": "Connection lost, reconnecting…",
+  "انقطع الاتصال — جارٍ إعادة الاتصا��…": "Connection lost, reconnecting…",
   "جارٍ قطع الاتصال": "Disconnecting",
   "غير متصل": "Disconnected",
   "أنت المضيف": "You are the host",

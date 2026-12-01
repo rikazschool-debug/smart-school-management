@@ -33,7 +33,7 @@ const grade = await ins("grades", { stage_id: stage.id, name: "أول متوسط
 const secA = await ins("sections", { grade_id: grade.id, year_id: year.id, name: "أ", capacity: 30 });
 await ins("sections", { grade_id: grade.id, year_id: year.id, name: "ب", capacity: 30 });
 const dept = await ins("departments", { name: "الرياضيات" });
-const math = await ins("subjects", { department_id: dept.id, name: "الرياضي��ت", code: "MATH" });
+const math = await ins("subjects", { department_id: dept.id, name: "الرياضيات", code: "MATH" });
 const sci = await ins("subjects", { name: "العلوم", code: "SCI" });
 
 const mem = (role: string, extra: object = {}) => ({ user_id: ids[role], org_id: org.id, school_id: S, role, ...extra });

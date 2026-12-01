@@ -4,7 +4,7 @@ declare sc sections;
 begin
   if auth.uid() is null then raise exception 'غير مصرح' using errcode='42501'; end if;
   select * into sc from sections where id=_section;
-  if sc.id is null or _year is null or sc.year_id<>_year then raise exception 'الشعبة لا تتبع العام الدراسي المفتوح'; end if;
+  if sc.id is null or _year is null or sc.year_id<>_year then raise exception 'الشعبة لا تتبع العام الدراسي ا��مفتوح'; end if;
   if not _grade_offered(_year, sc.grade_id) then raise exception 'الصف غير متاح لهذه المدرسة في العام المحدد'; end if;
   return student_place(_student,_section);
 end $$;
