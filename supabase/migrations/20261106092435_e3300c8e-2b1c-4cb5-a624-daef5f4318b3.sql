@@ -33,7 +33,7 @@ begin
       if rm is null or rm <= 0 then errs := errs || 'الرصيد المتبقي غير صحيح'::text;
       elsif am is not null and rm > am then errs := errs || 'المتبقي أكبر من مبلغ السلفة'::text; end if;
       if ia is null or ia <= 0 then errs := errs || 'قيمة القسط غير صحيحة'::text; end if;
-      if sm is null then errs := errs || 'شهر بداية الاستقطاع غير صحيح'::text; elsif sm < cm then errs := errs || 'شهر بداية الاستقطاع مضى'::text; end if;
+      if sm is null then errs := errs || 'شهر بداية الاستقطاع غير صحيح'::text; elsif sm < cm then errs := errs || 'شهر بداية الاس��قط��ع مضى'::text; end if;
       if e.id is not null then
         k := 'open-adv:' || e.id;
         if k = any(seen) then errs := errs || 'الموظف مكرر في الملف'::text; end if;

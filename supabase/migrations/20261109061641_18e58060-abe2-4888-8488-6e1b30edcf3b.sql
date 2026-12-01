@@ -44,7 +44,7 @@ declare e hr_employees; p hr_employee_profile; sens boolean; k text; v text; cur
   base text[] := array['phone','email','gender','job_title','hire_date','national_id','nationality','birth_date'];
   mgr uuid; mno text; a hr_assignments;
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل ��لدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if _mode not in ('set','fill') then raise exception 'وضع غير صحيح'; end if;
   if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
   select * into e from hr_employees where id=_emp and org_id=_org for update;

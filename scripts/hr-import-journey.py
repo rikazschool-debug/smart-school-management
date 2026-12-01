@@ -105,7 +105,7 @@ async def main():
         make(SH + "officer.xlsx", [H, ["لمى الحربي", A, "E0200", "0011100003", "", ""], ["فهد العنزي", Bn, "E0201", "", "", ""]])
         await h.set_input_files('input[aria-label="ملف الاستيراد"]', SH + "officer.xlsx"); await h.wait_for_timeout(1500)
         body = await h.locator("table").inner_text()
-        check("13 officer: branch B row refused in preview", "مدرسة غير معر��فة أو غير مصرح بها" in body and await h.get_by_role("button", name="حفظ 1 صفًا صالحًا").count() == 1, body)
+        check("13 officer: branch B row refused in preview", "مدرسة غير معروفة أو غير مصرح بها" in body and await h.get_by_role("button", name="حفظ 1 صفًا صالحًا").count() == 1, body)
         check("14 officer with sensitive permission sees the ID column", await h.get_by_label("عمود رقم الهوية").count() == 1)
         await h.get_by_role("button", name="حفظ 1 صفًا صالحًا").click(); await h.wait_for_timeout(5000)
         await h.screenshot(path=SH + "2_officer_phone.png")

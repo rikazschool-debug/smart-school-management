@@ -2269,7 +2269,7 @@ export const en27: Dict = {
  "w27.0604": "No pending authorisations",
  "w27.0605": "Guardian:",
  "w27.0606": "• authorised:",
- "w27.0607": ") • phone:",
+ "w27.0607": ") �� phone:",
  "w27.0608": "• ID ends with",
  "w27.0609": "• valid until",
  "w27.0610": "Approve authorisation",

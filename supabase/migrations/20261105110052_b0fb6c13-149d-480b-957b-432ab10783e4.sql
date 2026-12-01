@@ -582,7 +582,7 @@ end $$;
 create or replace function public.hr_pay_run_create(_org uuid, _month text) returns uuid language plpgsql security definer set search_path=public as $$
 declare m date := _hr_month(_month); nid uuid;
 begin
-  if not _hr_py_ok(_org,'prepare') then raise exception 'غير مص��ح بإعداد المسير'; end if;
+  if not _hr_py_ok(_org,'prepare') then raise exception 'غير مصرح بإعداد المسير'; end if;
   if exists(select 1 from hr_pay_runs where org_id=_org and month=m) then raise exception 'يوجد مسير لهذا الشهر'; end if;
   insert into hr_pay_runs(org_id,month,created_by) values(_org,m,auth.uid()) returning id into nid;
   perform _hr_pay_build(nid);

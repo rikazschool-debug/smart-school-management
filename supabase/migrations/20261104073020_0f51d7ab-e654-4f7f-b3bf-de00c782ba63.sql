@@ -286,7 +286,7 @@ begin
     _ad_phone(_d->>'guardian_phone'), left(_d->>'guardian_phone',40), left(nullif(trim(_d->>'email'),''),160), nullif(trim(_d->>'stage'),''), nullif(trim(_d->>'grade'),''),
     nullif(trim(_d->>'year_label'),''), left(nullif(trim(_d->>'notes'),''),2000), dflt, me, coalesce(nullif(_d->>'submitted_at','')::timestamptz, now()))
   returning * into a;
-  perform _ad_ev(a.id, 'create', 'أُضي�� يدويًا', null, null, null);
+  perform _ad_ev(a.id, 'create', 'أُضيف يدويًا', null, null, null);
   if dflt is not null then perform _ad_notify(a, dflt, 'طلب قبول جديد مسند إليك', 'ad-assign:'||a.id||':'||dflt); end if;
   return a.id;
 end $$;
