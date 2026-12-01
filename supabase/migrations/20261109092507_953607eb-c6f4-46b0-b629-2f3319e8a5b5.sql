@@ -97,7 +97,7 @@ begin
   select * into d from hr_att_devices where id=_id; if not found or not _hrs_org(d.org_id,'hr_attendance','settings') then raise exception 'غير مصرح'; end if;
   if _school is null then raise exception 'اختر مدرسة الجهاز'; end if;
   if school_org(_school) is distinct from d.org_id then raise exception 'المدرسة ليست من المؤسسة'; end if;
-  if sn is not null and sn !~ '^[A-Z0-9]{6,30}$' then raise exception 'الرقم التس��سل�� يتكون من حروف إنجليزية وأرقام فقط (6–30)'; end if;
+  if sn is not null and sn !~ '^[A-Z0-9]{6,30}$' then raise exception 'الرقم التسلسلي يتكون من حروف إنجليزية وأرقام فقط (6–30)'; end if;
   if sn is not null and exists(select 1 from hr_att_devices where org_id=d.org_id and id<>_id and upper(serial_no)=sn) then raise exception 'هذا الرقم التسلسلي مسجل لجهاز آخر'; end if;
   update hr_att_devices set school_id=_school, serial_no=sn where id=_id;
   perform _hr_log(d.org_id,'att_device',_id,'config',jsonb_build_object('school',d.school_id,'serial',d.serial_no),jsonb_build_object('school',_school,'serial',sn),null);

@@ -134,7 +134,7 @@ try {
   check("16 internal attachments are not shared with the platform", !f.error && ((paFiles.data ?? []) as any[]).length === 0 && paRead.data === false, [f.error, paFiles.data, paRead.data]);
 
   // 17 org isolation of the new RPCs
-  const xo = await owner2.c.rpc("support_add_note", { _ticket: T, _kind: "team", _recipient: null, _body: "��خيل", _client_key: null });
+  const xo = await owner2.c.rpc("support_add_note", { _ticket: T, _kind: "team", _recipient: null, _body: "دخيل", _client_key: null });
   const xp = await owner2.c.rpc("people_pick", { _purpose: "support_assign", _school: B, _org: null, _q: null, _role: null, _dept: null, _branch: null, _post: T, _ids: null, _limit: 50 });
   check("17 another org can't add notes or list assignable people for this ticket", !!xo.error && !!xp.error, [xo.error?.message, xp.error?.message]);
 } catch (e) { bad++; console.log("FAIL exception", e); }

@@ -68,7 +68,7 @@ async def main():
         await vp.screenshot(path=SH + "phone_menu.png")
         # revoke while the vice stays signed in
         await open_vice(o)
-        await o.locator("label").filter(has_text="عر�� التقييمات الشهرية").get_by_role("checkbox").uncheck(); await o.wait_for_timeout(300)
+        await o.locator("label").filter(has_text="عرض التقييمات الشهرية").get_by_role("checkbox").uncheck(); await o.wait_for_timeout(300)
         await save(o)
         await v.goto(B + "/app/evaluation?tab=monthly"); await v.wait_for_timeout(3500)
         check("12 after revoke the open session loses the monthly list", await v.get_by_role("table").count() == 0 and await side.get_by_role("link", name="التقييم الشهري").count() == 0)

@@ -5,7 +5,7 @@ begin
   for r in select x.* from mt_requests x where x.status not in ('closed','cancelled','awaiting_approval') and x.expected_done is not null and x.expected_done < today and section_enabled(x.org_id,'operations') loop
     lnk := '/app/' || case when r.kind='bus' then 'bus-maintenance' else 'maintenance' end || '?r=' || r.id;
     for u in select distinct v from (select r.assignee_id v union select _mt_users(r.school_id, r.kind, 'follow')) s where v is not null loop
-      perform _notify(u, r.school_id, 'maintenance', 'ط��ب صيانة متأخر: ' || r.ref, r.title || ' — كان الإنجاز متوقعًا ' || r.expected_done, lnk, 'mt-od:' || r.id || ':' || r.expected_done);
+      perform _notify(u, r.school_id, 'maintenance', 'طلب صيانة متأخر: ' || r.ref, r.title || ' — كان الإنجاز متوقعًا ' || r.expected_done, lnk, 'mt-od:' || r.id || ':' || r.expected_done);
     end loop;
     n := n + 1;
   end loop;
@@ -20,7 +20,7 @@ begin
       and ((x.next_service_date is not null and x.next_service_date <= today + 7) or (x.next_service_km is not null and x.odometer is not null and x.odometer >= x.next_service_km)) loop
     for u in select distinct v from (select _mt_users(b.school_id, 'bus', 'follow') v union select _mt_users(b.school_id, 'bus', 'execute')) s where v is not null loop
       if b.next_service_date is not null and b.next_service_date < today then
-        perform _notify(u, b.school_id, 'maintenance', 'تجاوز الباص ' || b.code || ' موعد الصيانة الدورية', 'كان الموعد ' || b.next_service_date, '/app/bus-maintenance?tab=buses', 'mt-bus-od:' || b.id || ':' || b.next_service_date);
+        perform _notify(u, b.school_id, 'maintenance', 'تجاوز الباص ' || b.code || ' موعد الصيانة الدورية', 'ك��ن الموعد ' || b.next_service_date, '/app/bus-maintenance?tab=buses', 'mt-bus-od:' || b.id || ':' || b.next_service_date);
       elsif b.next_service_date is not null and b.next_service_date <= today + 7 then
         perform _notify(u, b.school_id, 'maintenance', 'اقترب موعد صيانة الباص ' || b.code, 'الموعد ' || b.next_service_date, '/app/bus-maintenance?tab=buses', 'mt-bus-due:' || b.id || ':' || b.next_service_date);
       end if;

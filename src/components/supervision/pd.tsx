@@ -18,7 +18,7 @@ import { useT } from "@/i18n";
 function useList<T>(key: string, fn: string, org: string) { return useQuery({ queryKey: ["sv4", key, org], retry: false, queryFn: async () => { const r = await db.rpc(fn, { _org: org }); if (r.error) throw r.error; return r.data as T; } }); }
 export type PdData = { teachers: PdTeacher[]; needs: Need[]; plans: DevPlan[]; programs: Program[]; meetings: PdMeeting[] };
 
-/** «المعلمون ��التطوير» — one hub tab with three sub-views; every list comes from caller-scoped sv4_* RPCs. */
+/** «المعلمون والتطوير» — one hub tab with three sub-views; every list comes from caller-scoped sv4_* RPCs. */
 export function TeachersDevelopment({ org, me, sp, go }: { org: string; me: SvMe; sp: SvSearch; go: (s: SvSearch, replace?: boolean) => void }) { const tr = useT();
   const teachers = useList<PdTeacher[]>("teachers", "sv4_teacher_list", org); const needs = useList<Need[]>("needs", "sv4_need_list", org);
   const plans = useList<DevPlan[]>("plans", "sv4_plan_list", org); const programs = useList<Program[]>("programs", "sv4_program_list", org);

@@ -175,7 +175,7 @@ ${staff ? "" : "- المستخدم ولي أمر/طالب: أجب فقط عن ب
 السجلات المتاحة (JSON):
 ${JSON.stringify(facts).slice(0, 30000)}`;
     const model=process.env['GEMINI_MODEL'] || 'gemini-3-flash-preview';
-    if(!/^[a-z0-9.-]+$/.test(model))return {error:'إعداد نموذج Gemini غير صالح'};
+    if(!/^[a-z0-9.-]+$/.test(model))return {error:'إعداد نم��ذج Gemini غير صالح'};
     const body = { systemInstruction: { parts: [{ text: system }] }, contents: toContents(data.messages) };
     const call = (m: string, ms: number, plain = false) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
       method: "POST",

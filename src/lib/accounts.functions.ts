@@ -289,7 +289,7 @@ export const createStaffAccount = createServerFn({ method: "POST" })
   })
   .handler(async ({ data, context }) => {
     const { data: owner } = await context.supabase.rpc("is_org_owner" as never, { _org: data.orgId } as never);
-    if (!owner) throw new Error("إضافة الموظفين لمالك ��لمؤسسة");
+    if (!owner) throw new Error("إضافة الموظفين لمالك المؤسسة");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     let uid = data.existingUserId ?? null;
     let created = false;

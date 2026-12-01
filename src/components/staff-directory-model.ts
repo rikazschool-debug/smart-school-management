@@ -34,7 +34,7 @@ function staffCategory(row: StaffFields): StaffCategory {
 }
 
 export function staffCounts(rows: readonly StaffFields[]) {
-  const counts = { "إجمالي الكادر": rows.length, "تعليمي": 0, "إداري": 0, "أخرى": 0 };
+  const counts = { "إجمالي الكادر": rows.length, "تعليمي": 0, "إد��ري": 0, "أخرى": 0 };
   for (const row of rows) counts[staffCategory(row)] += 1;
   return counts;
 }

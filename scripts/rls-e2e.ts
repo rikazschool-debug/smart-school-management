@@ -25,7 +25,7 @@ const owner = await user("owner"), teacherU = await user("teacher"), guardU = aw
 for (const u of [owner, teacherU, guardU, studU, outsider]) tr.addUser(u.id);
 
 // 1. org/school/year/section/subject
-const { data: orgId, error: oe } = await owner.c.rpc("create_organization", { _org_name: "مجموعة اخ��با��", _school_name: "مدرسة أ" });
+const { data: orgId, error: oe } = await owner.c.rpc("create_organization", { _org_name: "مجموعة اختبار", _school_name: "مدرسة أ" });
 check("create org", !oe, oe);
 const { data: sch } = await owner.c.from("schools").select("id").eq("org_id", orgId).single();
 const S = sch!.id;
