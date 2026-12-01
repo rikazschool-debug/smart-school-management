@@ -81,7 +81,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
       jsonb_build_object('key','attendance','label','الحضور والمواظبة','parent','school_admin','actions',jsonb_build_array('approve','follow'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('approve','اعتماد الحضور والتصحيحات','follow','متابعة المواظبة (الإرشاد)'),'sensitive',true),
       jsonb_build_object('key','gate','label','البوابة والاستلام','parent','school_admin','actions',jsonb_build_array('operate','scan'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('operate','تشغيل البوابة والاستلام والنداء','scan','مسح بطاقات الحضور'),'sensitive',true),
+        'labels',jsonb_build_object('operate','تشغيل البوابة والاستلام والنداء','scan','مسح بطاقات ا��حضور'),'sensitive',true),
       jsonb_build_object('key','ev_summary','label','الملخص والمؤشرات','parent','evaluation','actions',jsonb_build_array('view','export'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض الملخص والمؤشرات','export','تصدير الملخص (Excel/PDF)')),
       jsonb_build_object('key','ev_guardian','label','تقييمات أولياء الأمور','parent','evaluation','actions',jsonb_build_array('view','export'),'scopes',jsonb_build_array('branch','org'),

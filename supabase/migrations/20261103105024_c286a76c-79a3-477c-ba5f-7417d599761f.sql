@@ -517,7 +517,7 @@ begin
   select * into c from pc_custodies where id=_custody for update;
   if c.id is null or not section_enabled(c.org_id, 'finance') or not _pc_ok(c.org_id, me, 'disburse', c.school_id, null, null) then raise exception 'استلام المبالغ المعادة لمنفذ الصرف المخوّل' using errcode='42501'; end if;
   if c.holder_id = me then raise exception 'لا تستلم المبلغ المعاد من عهدتك'; end if;
-  if c.status not in ('disbursed','settling') then raise exception 'العهدة ليست م��توحة'; end if;
+  if c.status not in ('disbursed','settling') then raise exception 'العهدة ليست مفتوحة'; end if;
   if _amount is null or _amount <= 0 or _amount <> round(_amount,2) then raise exception 'المبلغ غير صالح'; end if;
   select * into b from _pc_bal(c.id);
   if _amount > b.available then raise exception 'المبلغ يتجاوز المتاح (% ريال)', b.available; end if;
@@ -631,7 +631,7 @@ language plpgsql stable security definer set search_path=public as $$
 declare me uuid := auth.uid(); q text := nullif(btrim(coalesce(_q,'')),''); rows jsonb; n bigint;
 begin
   if not section_enabled(_org, 'finance') then raise exception 'القسم غير مفعّل' using errcode='42501'; end if;
-  if perm_scope(_org, me, 'procurement', 'view') is null and not exists(select 1 from pc_requests where org_id=_org and to_holder=me) then raise exception 'غير مصرح' using errcode='42501'; end if;
+  if perm_scope(_org, me, 'procurement', 'view') is null and not exists(select 1 from pc_requests where org_id=_org and to_holder=me) then raise exception 'غير ��صرح' using errcode='42501'; end if;
   if coalesce(_limit,50) > 200 and perm_scope(_org, me, 'procurement', 'export') is null then raise exception 'التصدير غير مصرح' using errcode='42501'; end if;
   with v as (select r.* from pc_requests r left join pc_custodies c on c.id=r.custody_id where r.org_id=_org
       and (r.to_holder = me or _pc_ok(_org, me, 'view', r.school_id, coalesce(c.holder_id, r.created_by), r.created_by))

@@ -54,7 +54,7 @@ try {
     await pr.c.rpc("decide_assignment", { _id: a.id, _approve: true });
     return { sec, c };
   };
-  const cA = await course("أ", 0); await course("��", 4);
+  const cA = await course("أ", 0); await course("ب", 4);
   const tt = await ins("timetables", { year_id: year.id, name: "الجدول", created_by: pr.id });
   const sl = await pr.c.from("timetable_slots").insert({ timetable_id: tt.id, school_id: S, day: dow, period_id: P2.id, course_id: cA.c.id, section_id: cA.sec.id, teacher_id: tch[0].id }).select().single();
   const pub0 = await pr.c.rpc("publish_timetable", { _id: tt.id, _effective_from: today });

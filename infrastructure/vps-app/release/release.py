@@ -11,7 +11,7 @@ def summary(manifest):
             '- ملفات الترحيلات: '+str(len(manifest['migrations']))+'\n'
             '- منها خاصة بـVPS ولا تُطلب على السحابة: '+str(sum(m.get('scope')=='vps'for m in manifest['migrations']))+'\n'
             '- الملفات الجديدة منذ baseline: '+str(len(manifest['additions']))+'\n'
-            '- مخاطر تحتاج مراجعة صريحة: '+('نعم'if risks else'لا مخاطر مصنفة في الملفات الجديدة')+'\n\n'
+            '- مخاطر تحتاج مراجعة صريحة: '+('نعم'if risks else'لا مخاطر ��صنفة في الملفات الجديدة')+'\n\n'
             +('\n'.join('- `'+v+'`: '+', '.join(reasons)for v,reasons in risks.items())+'\n\n'if risks else'')+
             'الترحيلات المعلقة فعليًا تحدد من سجل VPS قبل الكتابة. لا يعاد تطبيق الاستثناء الخاص بالإنتاج.\n\n'
             'هذا التقرير لا ينشر التطبيق. اختيار هذا الإصدار يحتاج تشغيل workflow النشر وموافقة production-vps. '

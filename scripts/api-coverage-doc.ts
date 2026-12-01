@@ -24,7 +24,7 @@ try {
   L.push(`- أقسام الصلاحيات المحصورة: ${secs.length} قسمًا فرعيًا ضمن ${parents.size} قسمًا رئيسيًا، إضافة إلى ${cov.filter((x) => x.section.startsWith("_owner")).length} أقسام خاصة بلوحة المالك.`);
   L.push(`- الأقسام في الدليل: ${cov.length} — مغطاة ${cov.filter((x) => x.status === "covered").length} (منها جزئيًا ${cov.filter((x) => x.status === "covered" && x.withheld).length})، مستبعدة بسبب موثق ${cov.filter((x) => x.status === "excluded").length}، غير مسجلة ${d.unregistered.length}.`);
   L.push(`- موارد API: ${res.length} (المدارس ${res.filter((r) => r.area === "school").length}، الإدارة المركزية ${res.filter((r) => r.area === "central").length}).`, "");
-  L.push("## الموارد", "", "| المنطقة | القسم الرئيسي | القسم الفرعي | المورد | نقطة الوصول | العمليات | الحقول (● حساس) | قسم المنصة | ملاحظات |", "|---|---|---|---|---|---|---|---|---|");
+  L.push("## الموارد", "", "| المنطقة | القسم الرئيسي | القسم الفرعي | ��لمورد | نقطة الوصول | العمليات | الحقول (● حساس) | قسم المنصة | ملاحظات |", "|---|---|---|---|---|---|---|---|---|");
   for (const r of res) {
     const ops = Object.entries(r.ops).filter(([, v]) => v).map(([k]) => (k === "create" && r.create_mode === "approval" ? "إضافة باعتماد" : opl[k] ?? k)).join("، ");
     const f = r.fields.map((x: any) => `${x.s ? "●" : ""}\`${x.k}\``).join(" ");

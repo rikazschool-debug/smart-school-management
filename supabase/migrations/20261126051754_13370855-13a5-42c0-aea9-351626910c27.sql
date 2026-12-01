@@ -22,7 +22,7 @@ update public.au_sections set status='excluded', reason=r from (values
  ('personal_info','إعدادات شخصية'),('co_library_info','محتوى بلا أحداث تشغيلية'),('co_community_info','محتوى بلا أحداث تشغيلية'),('school_map','بيانات مرجعية'),
  ('people','وسوم وملاحظات شخصية حساسة'),('hr_reports','طباعة فقط'),('ev_summary','مؤشرات قراءة فقط'),('results_info','أرشيف للقراءة فقط'),('transport_info','التتبع مؤجل حسب النطاق'),
  ('hr_training_info','غير مبني بعد'),('supervision_info','الإشراف بلا درجات رقمية؛ لا أتمتة تقييم'),('ev_guardian','تقييمات أولياء الأمور سرية؛ لا تنبيه يكشف المقيِّم'),
- ('calls','مكالمات Maqsam حية؛ لا أتمتة صوتية'),('bt_my_employment','خدمات ذا��ية')) v(k,r) where key=v.k;
+ ('calls','مكالمات Maqsam حية؛ لا أتمتة صوتية'),('bt_my_employment','خدمات ذاتية')) v(k,r) where key=v.k;
 
 -- ===== events =====
 alter table public.au_events add column section text, add column area text not null default 'school', add column source text, add column source_kind text not null default 'trigger',
@@ -105,7 +105,7 @@ insert into public.au_operators values
  ('gte','أكبر من أو يساوي',array['number','percent','date'],'one'),('lte','أقل من أو يساوي',array['number','percent','date'],'one'),
  ('contains','يحتوي',array['text'],'one'),('not_contains','لا يحتوي',array['text'],'one'),('in','ضمن القائمة',array['status','text','uuid'],'list'),
  ('between','بين قيمتين',array['number','percent','date'],'two'),('empty','فارغ',array['number','percent','text','status','date','uuid'],'none'),
- ('not_empty','غير فارغ',array['number','percent','text','status','date','uuid'],'none'),('before','قبل تار��خ',array['date'],'one'),('after','بعد تاريخ',array['date'],'one'),
+ ('not_empty','غير فارغ',array['number','percent','text','status','date','uuid'],'none'),('before','قبل تاريخ',array['date'],'one'),('after','بعد تاريخ',array['date'],'one'),
  ('within_days','خلال مدة (أيام)',array['date'],'one');
 create table public.au_variables (event_code text not null references public.au_events(code) on delete cascade, key text not null, label text not null,
   type text not null check (type in ('number','percent','text','status','date','bool','uuid')), options text[], source text not null, primary key(event_code,key));

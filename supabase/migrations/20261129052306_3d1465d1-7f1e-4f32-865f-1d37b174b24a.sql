@@ -22,7 +22,7 @@ begin
   end if;
  end loop;
  return jsonb_build_object('school', _school, 'school_name', (select name from schools where id=_school), 'batch_count', n, 'batch_total', tot,
-   'batch_list', array_to_string(lst, '، ') || case when n > 20 then ' …' else '' end, 'label', 'مجموعة من '||n||' سجل',
+   'batch_list', array_to_string(lst, '، ') || case when n > 20 then ' ���' else '' end, 'label', 'مجموعة من '||n||' سجل',
    'batch_partial', more, 'batch_scanned', seen);
 end $function$;
 

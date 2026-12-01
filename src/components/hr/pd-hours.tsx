@@ -46,7 +46,7 @@ export function PdHours({ org }: { org: string }) {
   const meta = { title: view === "sum" ? tr("pd.21") : tr("pd.22"), filters, note: tr("pd.23") };
   const H = view === "sum" ? [tr("pd.7"), tr("pd.3"), tr("pd.24"), tr("pd.25"), tr("pd.26")] : [tr("pd.7"), tr("pd.3"), tr("pd.5"), tr("pd.27"), tr("pd.28"), tr("pd.1"), tr("pd.2"), tr("pd.26")];
   const R = () => view === "sum" ? totals.map((x) => [x.name, x.school, x.programs.size, x.sessions, x.hours]) : rows.map((x) => [x.name, x.school, x.program, MODE[x.mode] ?? x.mode, day(x.starts_at), tm(x.starts_at), tm(x.ends_at), Number(x.hours)]);
-  if (r.error) return /صلاحية الموارد البشرية/.test(String((r.error as Error).message)) ? <EmptyState title={tr("pd.29")} hint={tr("pd.30")} /> : <ErrorState message={arabicError(r.error)} onRetry={() => r.refetch()} />;
+  if (r.error) return /صلاحية الموارد ��لبشرية/.test(String((r.error as Error).message)) ? <EmptyState title={tr("pd.29")} hint={tr("pd.30")} /> : <ErrorState message={arabicError(r.error)} onRetry={() => r.refetch()} />;
   return (
     <div className="space-y-4" aria-label={tr("pd.31")}>
       <div className="grid gap-3 rounded-xl border bg-card p-4 sm:grid-cols-2 lg:grid-cols-5">

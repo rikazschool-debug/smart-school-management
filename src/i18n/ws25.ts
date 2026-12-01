@@ -915,7 +915,7 @@ export const ar: Record<string, string> = {
   "ws25.edu.plan_wizard.41": "وصف الاحتياج",
   "ws25.edu.plan_wizard.42": "مثال: يخطئ في توحيد المقامات قبل الجمع في 4 من 5 مسائل",
   "ws25.edu.plan_wizard.43": "نقاط القوة التي يُبنى عليها",
-  "ws25.edu.plan_wizard.44": "مثال: يتقن جدول الضرب ويحب العمل في مجموعة",
+  "ws25.edu.plan_wizard.44": "مثا��: يتقن جدول الضرب ويحب العمل في مجموعة",
   "ws25.edu.plan_wizard.45": "مصدر الاستدلال",
   "ws25.edu.plan_wizard.46": "ربط دليل من ركاز ورفع الصور يأتيان في مرحلة الأدلة.",
   "ws25.edu.plan_wizard.47": "مستوى البداية",

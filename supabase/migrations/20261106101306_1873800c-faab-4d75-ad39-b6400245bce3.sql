@@ -21,7 +21,7 @@ begin
   if (select count(*) from files f where f.source_type='notice' and f.source_id=_id) >= 5 then raise exception 'الحد الأقصى 5 مرفقات'; end if;
   select * into pol from _file_policy(sch);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
-  if _size <= 0 or _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
+  if _size <= 0 or _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغا��ايت)', pol.max_bytes/1048576; end if;
   path := sch || '/bc/' || _id || '/' || fid;
   insert into files(id, school_id, storage_path, name, mime_type, size_bytes, source_type, source_id) values (fid, sch, path, left(_name,200), _mime, _size, 'notice', _id);
   insert into bc_notice_log(notice_id,action,actor,details) values (_id,'file_add',auth.uid(),jsonb_build_object('name',left(_name,200)));

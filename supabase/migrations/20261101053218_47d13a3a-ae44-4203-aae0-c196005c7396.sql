@@ -86,7 +86,7 @@ begin
   select lower(email), email_confirmed_at into em, conf from auth.users where id=auth.uid();
   if em is null then raise exception 'يجب تسجيل الدخول'; end if;
   select * into r from invitations where token=_token for update;
-  if r.id is null then raise exception 'الدعوة غير موجودة'; end if;
+  if r.id is null then raise exception 'الدعوة غير موجود��'; end if;
   if r.accepted_at is not null then raise exception 'تم استخدام هذه الدعوة مسبقًا'; end if;
   if r.revoked_at is not null then raise exception 'الدعوة ملغاة'; end if;
   if r.expires_at <= now() then raise exception 'انتهت صلاحية الدعوة'; end if;

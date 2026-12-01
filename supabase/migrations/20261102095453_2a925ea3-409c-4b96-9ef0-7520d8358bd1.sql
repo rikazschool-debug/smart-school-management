@@ -200,7 +200,7 @@ declare r adm_requests; f adm_forms; nid uuid; begin
   if _id is null then
     select * into f from adm_forms where id=_form;
     if f.id is null or f.status<>'active' or not exists(select 1 from memberships m where m.user_id=auth.uid() and m.school_id=f.school_id and m.is_active and m.role::text = any(f.audience))
-      then raise exception 'هذا النموذج غير متاح لك'; end if;
+      then raise exception 'هذا النمو��ج غير متاح لك'; end if;
     insert into adm_requests(school_id, form_id, form_version, form_name, fields, answers, handler_user)
     values (f.school_id, f.id, f.version, f.name, f.fields, _adm_check_answers(f.fields, _answers, false), f.handler_user) returning id into nid;
     perform _adm_log(f.school_id, 'request', nid, 'draft', '{}');

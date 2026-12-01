@@ -27,7 +27,7 @@ begin
           perform _hr_log(_org,'assignment',a.id,'end',to_jsonb(a),jsonb_build_object('end_date',greatest(a.start_date,d-1),'transfer_to',sch),_reason);
         end loop;
       elsif _action in ('suspend','activate','archive','restore') then
-        if _action='suspend' and e.status<>'active' then raise exception 'الموظف ليس على رأس العمل'; end if;
+        if _action='suspend' and e.status<>'active' then raise exception 'الموظف ليس على رأس ال��مل'; end if;
         if _action='activate' and e.status<>'suspended' then raise exception 'الموظف ليس موقوفًا'; end if;
         if _action='restore' and e.status<>'archived' then raise exception 'الموظف ليس في الأرشيف'; end if;
         if _action='archive' and e.status='archived' then raise exception 'في الأرشيف مسبقًا'; end if;

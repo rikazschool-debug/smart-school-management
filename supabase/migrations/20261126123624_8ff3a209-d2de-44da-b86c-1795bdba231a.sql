@@ -10,4 +10,4 @@ FROM (VALUES
  ('sup.ticket.created','ds.api.support_tickets'),('sup.ticket.late_reply','ds.api.support_tickets'),('sup.ticket.late_resolve','ds.api.support_tickets'),
  ('edu.homework.missed','ds.api.homework'),('edu.homework.published','ds.api.homework')
 ) AS m(code, ds)
-WHERE e.code = m.code AND e.status = 'blocked' AND position('أتمتة ت��غيلية مشروعة' in coalesce(e.note,'')) = 0;
+WHERE e.code = m.code AND e.status = 'blocked' AND position('أتمتة تشغيلية مشروعة' in coalesce(e.note,'')) = 0;

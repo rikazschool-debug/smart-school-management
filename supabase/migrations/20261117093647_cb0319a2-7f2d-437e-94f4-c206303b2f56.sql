@@ -22,7 +22,7 @@ create trigger sv5_resource_log_guard before update or delete on public.sv5_reso
 create or replace function private._sv5_res_guard() returns trigger language plpgsql set search_path=public as $$ begin
  if old.status in ('published','retired') and (new.title,new.summary,new.body,new.domain,new.subjects,new.stages,new.keywords,new.source,new.usage_rights,new.kind,new.version,new.school_id,new.published_at)
    is distinct from (old.title,old.summary,old.body,old.domain,old.subjects,old.stages,old.keywords,old.source,old.usage_rights,old.kind,old.version,old.school_id,old.published_at) then
-  raise exception 'النسخة المنشورة لا تُعدّل؛ أنشئ إصدارًا جديدًا'; end if;
+  raise exception 'النسخة المنشورة لا تُعدّل؛ أنشئ إصدارًا جديدً��'; end if;
  if old.status='retired' and new.status<>'retired' then raise exception 'الإصدار السابق لا يعود منشورًا'; end if;
  return new; end $$;
 create trigger sv5_resources_guard before update on public.sv5_resources for each row execute function private._sv5_res_guard();
