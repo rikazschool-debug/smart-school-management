@@ -242,7 +242,7 @@ function Manager({ ctx }: { ctx: Ctx }) { useT();
           {problems && (
             <section className={`mb-4 rounded-2xl border p-4 ${problems.length ? "border-destructive/40 bg-destructive/5" : "bg-primary/5"}`} aria-live="polite" data-testid="tt-problems">
               <h2 className="mb-1 font-bold">{problems.length ? tr("w27.0110", { p0: String(problems.length) }) : tr("w27.0111")}</h2>
-              <ul className="max-h-48 space-y-0.5 overflow-y-auto text-sm">{problems.map((p, i) => <li key={i}>• {p["message"]}</li>)}</ul>
+              <ul className="max-h-48 space-y-0.5 overflow-y-auto text-sm">{problems.map((p, i) => <li key={i}>��� {p["message"]}</li>)}</ul>
             </section>
           )}
           {slots.isLoading ? <LoadingState /> : (

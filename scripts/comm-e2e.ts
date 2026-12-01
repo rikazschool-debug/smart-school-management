@@ -328,7 +328,7 @@ await join(t4, "teacher");
 const late = await owner.c.rpc("circular_stats", { _id: circ.data });
 const t4c = await t4.c.from("circulars").select("id");
 check("16 later member not counted as overdue", !late.data?.some((x: any) => x.user_id === t4.id) && t4c.data?.length === 0, [late.data?.length, t4c]);
-const rev = await owner.c.rpc("revise_circular", { _id: circ.data, _title: "تعميم الاختبارات (معدّل)", _body: "تبدأ الاختبارات الاثنين", _requires_new_ack: true });
+const rev = await owner.c.rpc("revise_circular", { _id: circ.data, _title: "تعميم ا��اختبارات (معدّل)", _body: "تبدأ الاختبارات الاثنين", _requires_new_ack: true });
 const s2st = await owner.c.rpc("circular_stats", { _id: circ.data });
 const vers = await owner.c.from("circular_versions").select("version, body").eq("circular_id", circ.data).order("version");
 check("revision keeps original text and requires new ack", rev.data === 2 && (() => { const r = s2st.data?.find((x: any) => x.user_id === t1.id); return r && r.ack_required_version === 2 && (r.acked_version ?? 0) < 2; })() && vers.data?.[0]?.body === "تبدأ الاختبارات الأحد", [rev, vers]);

@@ -312,7 +312,7 @@ begin
   if a.end_date is not null and _end > a.end_date then raise exception 'لا يمكن تمديد تعيين منتهٍ؛ أضف تعيينًا جديدًا'; end if;
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'السبب مطلوب'; end if;
   if _end < a.start_date then
-    if exists(select 1 from hr_att_days d where d.employee_id=a.employee_id and d.date >= a.start_date and _hr_at_closed(d.school_id,d.date)) then raise exception 'يوجد يوم ��غلق ضمن التعيين'; end if;
+    if exists(select 1 from hr_att_days d where d.employee_id=a.employee_id and d.date >= a.start_date and _hr_at_closed(d.school_id,d.date)) then raise exception 'يوجد يوم مغلق ضمن التعيين'; end if;
     delete from hr_shift_assign where id=_id;
   else
     if exists(select 1 from hr_att_days d where d.employee_id=a.employee_id and d.date > _end and d.date <= coalesce(a.end_date,_hr_today()) and _hr_at_closed(d.school_id,d.date)) then raise exception 'يوجد يوم مغلق بعد تاريخ النهاية'; end if;
@@ -417,7 +417,7 @@ declare e hr_employees; sch uuid; k text;
 begin
   select * into e from hr_employees where id=_emp; if not found then raise exception 'غير موجود'; end if;
   if not _hr_at_ok(_emp,'record') then raise exception 'غير مصرح'; end if;
-  if e.user_id = auth.uid() then raise exception 'لا تسجل بصمة لنفسك يدويًا؛ قدّم طلب تصحيح'; end if;
+  if e.user_id = auth.uid() then raise exception 'لا تسجل بصمة لنفسك يدويًا؛ ق��ّم طلب تصحيح'; end if;
   if _source not in ('manual','import') then raise exception 'مصدر غير صالح'; end if;
   if _at is null or _at > now() + interval '5 minutes' then raise exception 'الوقت غير صالح'; end if;
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'السبب مطلوب'; end if;

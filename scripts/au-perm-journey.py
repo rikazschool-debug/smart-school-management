@@ -17,7 +17,7 @@ async def main():
             return await (await br.new_context(viewport={"width": w, "height": h}, locale="ar")).new_page()
         p = await page()
         await sign_in(p, B, F["pr"], F["pw"], "/app/automation")
-        await expect(p.get_by_text("ليست لديك صلاحية لهذه الصفحة في السياق الحالي.")).to_be_visible(timeout=30_000)
+        await expect(p.get_by_text("ليست لديك صلاحية لهذه ��لص��حة في السياق الحالي.")).to_be_visible(timeout=30_000)
         check("principal without a grant is refused the automation center", True); await p.screenshot(path=f"{D}/1-principal-denied.png")
         await p.goto(f"{B}/app/auto-reports/{F['report']}")
         await expect(p.get_by_text("تقرير الحضور الأسبوعي").first).to_be_visible(timeout=30_000)

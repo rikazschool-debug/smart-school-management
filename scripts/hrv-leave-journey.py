@@ -30,7 +30,7 @@ async def main():
         check("1 owner: work days not set → visible blocker, no default", await o.get_by_text("لم تُحدد بعد").count() == 1)
         for d in ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس"]: await o.get_by_label(d).check()
         await o.get_by_role("button", name="حفظ أيام العمل").click(); await o.wait_for_timeout(2500)
-        await o.get_by_label("اسم نوع جديد").fill("إجا��ة اعتيادية"); await o.get_by_role("button", name="إضافة نوع").click(); await o.wait_for_timeout(2500)
+        await o.get_by_label("اسم نوع جديد").fill("إجازة اعتيادية"); await o.get_by_role("button", name="إضافة نوع").click(); await o.wait_for_timeout(2500)
         check("2 type added; no policy yet → warning", await o.get_by_text("لا توجد سياسة سارية اليوم").count() == 1)
         await o.get_by_role("button", name="نسخة سياسة جديدة").click()
         await o.get_by_label("تاريخ السريان").fill("2026-01-01")

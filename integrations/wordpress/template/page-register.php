@@ -259,7 +259,7 @@ $post_school = $_POST['school'] ?? '';
           <!-- Row 3: school SELECT (main form field) + email -->
           <div class="col-md-6">
             <label class="form-label fw-bold">
-              ��لمدرسة المرغوبة <span class="text-danger">*</span>
+              المدرسة المرغوبة <span class="text-danger">*</span>
             </label>
             <select name="school" id="school-select" class="form-select form-select-lg rounded-3" required
                     onchange="syncCardFromSelect(this.value)">

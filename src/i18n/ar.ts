@@ -4,7 +4,7 @@ import type { Dict } from "./core";
 export const ar: Dict = {
   "common.appName": "ركاز",
   "common.retry": "إعادة المحاولة",
-  "common.home": "��لرئيسية",
+  "common.home": "الرئيسية",
   "common.loading": "جارٍ…",
 
   "prefs.theme": "المظهر",
@@ -81,7 +81,7 @@ export const ar: Dict = {
   "auth.resend": "إعادة الإرسال",
   "auth.change": "تغيير",
   "auth.signIn": "دخول",
-  "auth.orUsernamePassword": "أو باسم المستخدم وكلمة المرور",
+  "auth.orUsernamePassword": "أو باسم المستخدم وكلمة الم��ور",
   "auth.signUp": "إنشاء حساب",
   "auth.resetPassword": "استعادة كلمة المرور",
   "auth.fullName": "الاسم الكامل",
