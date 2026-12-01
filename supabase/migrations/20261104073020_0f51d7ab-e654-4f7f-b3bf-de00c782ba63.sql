@@ -32,7 +32,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
       jsonb_build_object('key','groups','label','مجموعات المدرسة','parent','school_admin','actions',jsonb_build_array('create'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('create','إنشاء مجموعات تواصل في الفرع')),
       jsonb_build_object('key','attendance','label','الحضور والمواظبة','parent','school_admin','actions',jsonb_build_array('approve','follow'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('approve','اعت��اد الحضور والتصحيحات','follow','متابعة المواظبة (الإرشاد)'),'sensitive',true),
+        'labels',jsonb_build_object('approve','اعتماد الحضور والتصحيحات','follow','متابعة المواظبة (الإرشاد)'),'sensitive',true),
       jsonb_build_object('key','gate','label','البوابة والاستلام','parent','school_admin','actions',jsonb_build_array('operate','scan'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('operate','تشغيل البوابة والاستلام والنداء','scan','مسح بطاقات الحضور'),'sensitive',true),
       jsonb_build_object('key','admissions','label','طلبات القبول','parent','admissions',
@@ -491,7 +491,7 @@ begin
   for k, v in select * from jsonb_each_text(coalesce(_defaults,'{}')) loop
     if school_org(k::uuid) is distinct from _org then raise exception 'فرع خارج المؤسسة'; end if;
     if not (_ad_org_level(me,_org) or _ad_ok(me,k::uuid,'settings')) then raise exception 'لا تملك إعدادات هذا الفرع' using errcode='42501'; end if;
-    if nullif(v,'') is not null and not (_ad_ok(v::uuid,k::uuid,'view') or _ad_ok(v::uuid,k::uuid,'view_branch')) then raise exception 'المسؤول الافتراضي لا يملك صلاحية القبول في الفرع'; end if;
+    if nullif(v,'') is not null and not (_ad_ok(v::uuid,k::uuid,'view') or _ad_ok(v::uuid,k::uuid,'view_branch')) then raise exception 'المسؤول ا��افتراضي لا يملك صلاحية القبول في الفرع'; end if;
     d := case when nullif(v,'') is null then d - k else d || jsonb_build_object(k, v) end;
   end loop;
   if (_school_map is not null or _stage_map is not null or _year is not null) and not _ad_org_level(me,_org) then raise exception 'ربط النموذج على مستوى المؤسسة فقط' using errcode='42501'; end if;

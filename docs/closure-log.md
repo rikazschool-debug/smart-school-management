@@ -604,7 +604,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - الضاحية للبنين = بنين؛ الضاحية للبنات، أجيال المعالي، قناديل الشرق = بنين وبنات.
 - Correction: الضاحية للبنات was briefly set to «بنات» by inference from its name; restored to «بنين وبنات» per the owner's explicit data. Rule: never infer category from a name.
 - Automated re-runs accepted: maint 26/26, maint-roles 12/12, maint-need 8/8, maint-alerts 6/6, perm6 20/20 (principal template now includes admissions view/view_branch/decide), perm7 20/20, staff 23/23, scope 37/37, bounds 8/8, schools 13/13. Browser journeys remain separate items.
-- Browser journeys (scripts/maint-journey.py, separate accounts): school 6/6 (create → auto-assign → schedule + reschedule keeps previous → progress → executor cannot approve → return with notes → resubmit → follow-up approves → closed); bus 9/9 (transport officer adds bus → request with stop → same cycle → closed repair leaves bus «بانتظار فحص» → transport officer returns it with inspection note → «متاح للخدمة»).
+- Browser journeys (scripts/maint-journey.py, separate accounts): school 6/6 (create → auto-assign → schedule + reschedule keeps previous → progress → executor cannot approve → return with notes → resubmit ��� follow-up approves → closed); bus 9/9 (transport officer adds bus → request with stop → same cycle → closed repair leaves bus «بانتظار فحص» → transport officer returns it with inspection note → «متاح للخدمة»).
 - Fixed: adding a bus with an empty odometer failed with a technical error (mt_bus_save). Added demo account «مسؤول حركة النقل» (template مسؤول حركة النقل بالمدرسة).
 - Open: reopen after close not offered to follow-up in UI (decide if intended); live-session permission withdrawal in browser not yet run.
 - Timetable: timetable-e2e 30/30 three times in a row today; the earlier intermittent busy-teacher step (fixed with scope work) did not recur. No constraint weakened, no timeouts added.
@@ -1135,7 +1135,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## 2026-11-17 — Test DB cleanup (Disk IO exhaustion)
 - Test project moved to Micro compute (Pro plan). Removed 113 synthetic orgs (_purge_test_org) and 523 synthetic auth users in batches of 25 with protected-set re-check per batch; 0 failures.
-- Kept: مجموعة المالكي التعليمية (4 branches, 476 memberships), مجموع�� ركاز التجريبية + 20 demo accounts, platform owner, gmail account. Before/after counts identical; 0 orphan memberships/logins.
+- Kept: مجموعة المالكي التعليمية (4 branches, 476 memberships), مجموعة ركاز التجريبية + 20 demo accounts, platform owner, gmail account. Before/after counts identical; 0 orphan memberships/logins.
 - Left: one ADMS test org (adms_events append-only by design).
 
 ## 2026-11-17 — Supervision stage 2 closure (browser)
@@ -1219,7 +1219,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 - prompt-478: عمود المرحلة للموظف بلا إسناد تدريسي يعرض «جميع مراحل الفرع» (أو اسم المرحلة الوحيدة) بدل سرد كل المراحل؛ staff_extra فقط، دون تغيير صلاحيات. منفّذ دون اختبار متصفح.
 - prompt-479: الكادر — حُذف عمود «المسمى الوظيفي» (يُكتفى بمسمى الإسناد، والفلتر صار على الإسناد)، نُقلت الهوية بعد الرقم الوظيفي في الجدول والتصدير، والمرحلة للإداري تُستنتج من مرحلة الفرع المذكورة في مسمى الإسناد (staff_extra + _stage_key) وإلا «جميع مراحل الفرع». مطابقة المسمى مختبرة بـSQL؛ الواجهة دون اختبار متصفح.
-- prompt-480: حُذف عمود «التصنيف» وفلتره من قائمة الكادر والتصدير (عرض فقط؛ بيانات الموارد البشرية لم تتغير).
+- prompt-480: حُذف عمود «التصنيف» وفلتره من قائمة الكادر والتصدير (عرض فق��؛ بيانات الموارد البشرية لم تتغير).
 - prompt-483: تتبع طباعة الخريطة تصنيف الغرف المختار. أُضيفت الوسوم وفلترها وإجراءات المحددين، وأُزيل تبويب سجلات المعلمين من دليل الكادر دون حذف سجلات أو توسيع وصول بقية الأدوار. طُبّق ترحيلان على قاعدة الاختبار؛ اجتازت الاختبارات ذات الصلة وفحوص PostgreSQL المحلية على بيانات اصطناعية، ولم تُتحقق رحلة متصفح بحساب مسجّل. لا نشر.
 - prompt-484: تحديث قراءات الإسناد بعد الحفظ من الكادر أو الملف الوظيفي، وعدم إعادة إرسال الإسناد عند تعديل بيانات أخرى. التصنيف يبقى من الربط بسجل معلم في الفرع، وليس من المسمى أو الإسناد. لا ترحيل أو نشر.
 - prompt-485: إزالة عمود النوع من جدول الكادر والطباعة والتصدير مع إبقاء الفلتر والإحصاءات وقاعدة التصنيف دون تغيير.
@@ -1392,7 +1392,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - التقارير: docs/automation-platform-expansion.md، docs/automation-data-sources.md، docs/automation-action-registry.md، docs/automation-coverage-matrix.md (مولّدة بقراءة فقط عبر scripts/automation-expansion-matrix.ts).
 - أهم فجوة: السيناريو المالي لكل طالب غير ممكن اليوم (fin.due.overdue مجمّع لكل مدرسة أسبوعيًا). القرارات السبعة بانتظار اعتماد المستخدم قبل المرحلة B.
 
-## 2026-11-26 — مركز ال��تمتة: المرحلة B (مصادر البيانات والاستعلامات العامة، اختبار فقط)
+## 2026-11-26 — مركز الأتمتة: المرحلة B (مصادر البيانات والاستعلامات العامة، اختبار فقط)
 - الحالة: منفّذ ومختَبَر — au_sources (74 موردًا مصنّفًا + 6 مصادر ds.* مختبرة)، _au_ds/_au_srcp، au_query، au_lookup، إعدادات المصدر، دفعات بالمؤشر، إعادة قراءة حيّة، not_in، _sf_balances (توأم جماعي لـ _sf_balance الذي بقي كما هو). لا قواعد مفعّلة ولا إرسال ولا Cron جديد ولا إنتاج.
 - الأدلة: automation-platform-b-e2e 67/67؛ automation 30/30، registry 40/40، phase4 105/105، phase4b 67/67، phase5 50/50، phase6 82/82، admin 51/51؛ student-finance 32/32، sf-carry 19/19، sf-years 14/14، sf-notify 14/14، sf-security 25/25، sf-transfer 11/11. حمل: 5000 طالب رسوم ≥2000 = 1.0s، غياب 100 ألف يوم = 2.7s. التقرير: docs/automation-platform-phase-b.md.
 
@@ -1522,10 +1522,10 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - مطابقة التهيئة 4/4 (مدرستان × عامان): دراسة 1234/5678، نقل 234/345، خصم 7%. العام التجهيزي غير المهيأ في أجيال خُصص له KG1 مؤقت داخل المعاملة الملغاة فقط. بقي مجموع الديون وعدد السندات ثابتين.
 - إعادة فحص الهيكل: تصحيح أسماء المرحلة والصف بنفس المعرّفات، إزالة الفارغ، رفض المستخدم بسبب «هذا الصف مرتبط بشعبة واحدة»، مصدر KG1–KG3 فقط وحفظ مقرر KG ورفض المرحلة الخارجية. لا حذف قائم.
 - مقارنة قبل/بعد: 278 صفًا في 7 جداول مالية/أعوام لم تتغير. النسخة محدودة للصفوف مع تحقق استعادة JSON وليست استعادة شاملة للمشروع.
-- المتصفح: عائق تسجيل الدخول مثبت؛ لا اختبار مسجّل ولا لقطتا تهيئة. التقرير docs/closed-year-finance-results-20261201.md يميز الفحوص المحلية والخادم والمتصفح. TS2686 غير مُعاد إنتاجه؛ الملف يستورد useEffect/useState مباشرةً.
+- المتصفح: عائق تسجيل الدخول مث��ت؛ لا اختبار مسجّل ولا لقطتا تهيئة. التقرير docs/closed-year-finance-results-20261201.md يميز الفحوص المحلية والخادم والمتصفح. TS2686 غير مُعاد إنتاجه؛ الملف يستورد useEffect/useState مباشرةً.
 
 ## 2026-12-01 — إدارة مقسم وواتي من «الخدمات المتصلة» (بيئة الاختبار فقط)
-- النقل: بطاقتا مقسم وواتي في «التكاملات وواجهات API»؛ «إدارة التكامل» تفتح نفس إعدادات مقسم ونفس ربط مو��في/فرق واتي. «إعدادات مقسم» أُزيلت من قسم المكالمات (الرابط القديم يُحوَّل للمالك)، وزر الربط في صندوق واتساب صار «إدارة التكامل». لا تغيير في وظائف التشغيل أو عناوين استقبال الأحداث أو صلاحيات الموظفين.
+- النقل: بطاقتا مقسم وواتي في «التكاملات وواجهات API»؛ «إدارة التكامل» تفتح نفس إعدادات مقسم ونفس ربط موظفي/فرق واتي. «إعدادات مقسم» أُزيلت من قسم المكالمات (الرابط القديم يُحوَّل للمالك)، وزر الربط في صندوق واتساب صار «إدارة التكامل». لا تغيير في وظائف التشغيل أو عناوين استقبال الأحداث أو صلاحيات الموظفين.
 - الإعداد ≠ التحقق: «تم التحقق» فقط بعد اختبار ناجح بعد آخر تغيير. تغيير الرابط الأساسي لمقسم دون مفتاح جديد يُبقي المفتاح المحفوظ بعد اختباره على الرابط الجديد.
 - المتصفح (مجموعة اختبار معزولة mqb-، حُذفت بعد الاختبار): 22/22 (المالك: البطاقات، فتح الإعدادات الحالية، اختبار بلا ربط محفوظ، تحويل الرابط القديم، القائمة؛ الموظف: المكالمات كما هي، لا رابط إدارة، صفحة التكاملات ممنوعة؛ الخادم يرفض الموظف ومالك مجموعة أخرى والكاتبات الداخلية).
 - إعادة الأحداث (معاملة مُلغاة): 6/6 — حالة رسالة واتي تُحدَّث مرة واحدة ولا ترجع للخلف، حدث واتي يُخزَّن مرة واحدة، مكالمة مقسم صف واحد بالحالة الأخيرة، ربط واحد لكل خدمة. تأكدنا من عدم بقاء أي أثر.

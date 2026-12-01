@@ -230,7 +230,7 @@ async function main() {
   const pp = (id: string) => pl.rows.find((r: any) => r.id === id);
   check("future program cannot start early", !!(await co.c.rpc("edu_prog_act", { _id: fut, _rev: pp(fut).rev, _action: "start", _p: {} })).error);
   check("complete without outcome refused", !!(await co.c.rpc("edu_prog_act", { _id: pid, _rev: pp(pid).rev, _action: "complete", _p: { participants: 20 } })).error);
-  check("program completed with outcome and participants", !(await co.c.rpc("edu_prog_act", { _id: pid, _rev: pp(pid).rev, _action: "complete", _p: { outcome: "انخفض ال��أخر من 12 إلى 5 حالات أسبوعيًا", participants: 24 } })).error);
+  check("program completed with outcome and participants", !(await co.c.rpc("edu_prog_act", { _id: pid, _rev: pp(pid).rev, _action: "complete", _p: { outcome: "انخفض التأخر من 12 إلى 5 حالات أسبوعيًا", participants: 24 } })).error);
   check("cancel without reason refused", !!(await co.c.rpc("edu_prog_act", { _id: fut, _rev: pp(fut).rev, _action: "cancel", _p: {} })).error);
   check("stale program revision refused", !!(await co.c.rpc("edu_prog_act", { _id: pid, _rev: 1, _action: "reopen", _p: { reason: "متابعة" } })).error);
   const prl = await pr.c.rpc("edu_prog_list", { _school: S, _from: today, _to: tomorrow });

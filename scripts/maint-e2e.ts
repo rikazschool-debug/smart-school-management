@@ -82,7 +82,7 @@ try {
   check("8 executor cannot approve own work; return needs notes", !!selfA.error && !!ret0.error && !ret.error && (await get(ex1.c, R)).status === "returned");
   await act(ex1.c, R, "submit_completion", { body: "استبدال المصباح المتبقي" });
   const ap = await act(fol.c, R, "approve", { actual_cost: 150 }); g = await get(prin.c, R);
-  check("9 follow-up approves → closed with reopen window", !ap.error && g.status === "closed" && !!g.reopen_until && g.can.reopen, ap.error);
+  check("9 follow-up approves �� closed with reopen window", !ap.error && g.status === "closed" && !!g.reopen_until && g.can.reopen, ap.error);
   const ro = await act(prin.c, R, "reopen", { reason: "عاد العطل" });
   g = await get(fol.c, R);
   check("10a requester asks to reopen → stays closed, pending for follow-up", !ro.error && g.status === "closed" && !!g.reopen_pending && g.can.reopen_decide && !(await get(prin.c, R)).can.reopen, ro.error);

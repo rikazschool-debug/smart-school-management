@@ -35,7 +35,7 @@ try {
   const owner = await user("owner"), principal = await user("principal");
   org = must(await owner.c.rpc("create_organization", { _org_name: `اختبار المراحل ${run}`, _school_name: "مدرسة الهيكل أ" }), "test org") as string;
   const A = must(await admin.from("schools").select("id").eq("org_id", org).single(), "A").id as string; tr.addSchool(A);
-  const B = must(await owner.c.rpc("org_school_save", { _org: org, _id: null, _name: "مدرسة اله��كل ب", _code: null, _city: null, _stage_type: null }), "B") as string; tr.addSchool(B);
+  const B = must(await owner.c.rpc("org_school_save", { _org: org, _id: null, _name: "مدرسة الهيكل ب", _code: null, _city: null, _stage_type: null }), "B") as string; tr.addSchool(B);
   must(await admin.from("memberships").insert({ org_id: org, school_id: A, user_id: principal.id, role: "principal", is_active: true }), "principal membership");
   for (const [name, start, end] of [["2026/2027", "2026-08-01", "2027-06-30"], ["2027/2028", "2027-08-01", "2028-06-30"]]) {
     must(await owner.c.rpc("org_year_save", { _org: org, _old: null, _name: name, _start: start, _end: end, _current: null, _terms: [{ name: "الفصل الأول", start_date: start, end_date: start?.replace("-08-01", "-12-31") }] }), "years");

@@ -33,7 +33,7 @@ async def main():
         await o.screenshot(path=SH + "1_preview.png")
         await o.get_by_role("button", name="إرسال", exact=True).click(); await o.wait_for_timeout(1200)
         await o.get_by_role("alertdialog").get_by_role("button", name="إرسال").click(); await o.wait_for_timeout(3500)
-        check("3 sent with reference, detail lists the recipient", await o.get_by_text("N-").count() >= 1 and await o.get_by_text("المستلمون الفعليون (1)").count() == 1)
+        check("3 sent with reference, detail lists the recipient", await o.get_by_text("N-").count() >= 1 and await o.get_by_text("المستلمون الفع��يون (1)").count() == 1)
         g = await login(br, "g1", 390, 844)
         await g.goto(B + "/app/notifications"); await g.wait_for_timeout(3500)
         check("4 guardian (phone) sees it once", await g.get_by_text("اجتماع أولياء الأمور").count() == 1)

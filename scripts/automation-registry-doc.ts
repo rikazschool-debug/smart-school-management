@@ -9,7 +9,7 @@ const ST: any = { wired: "مرتبط", pending: "بانتظار الربط", exc
 const L: string[] = ["# مصفوفة تغطية مركز الأتمتة", "", `مولّدة آليًا من الدليل الفعلي على قاعدة الاختبار بتاريخ ${new Date().toISOString().slice(0, 10)} (scripts/automation-registry-doc.ts). لا تُحرَّر يدويًا.`, "",
   `- الأقسام: ${sec.length} (مرتبط ${sec.filter((s) => s.status === "wired").length}، بانتظار الربط ${sec.filter((s) => s.status === "pending").length}، مستثنى ${sec.filter((s) => s.status === "excluded").length}) ضمن ${new Set(sec.map((s) => s.parent)).size} قسمًا رئيسيًا.`,
   `- الأحداث: ${ev.length} — جاهز للتشغيل ${ev.filter((e) => ["wired", "tested"].includes(e.status)).length}، بانتظار الربط ${ev.filter((e) => e.status === "registered").length}، مغطى بوظيفة قائمة/ممنوع ${ev.filter((e) => e.status === "blocked").length}.`,
-  `- المتغيرات: ${vars.length}. الإجراءات: ${acts.length} (جاهز ${acts.filter((x) => x.readiness === "ready").length}، ممنوع ${acts.filter((x) => x.readiness === "forbidden").length}).`,
+  `- المتغير��ت: ${vars.length}. الإجراءات: ${acts.length} (جاهز ${acts.filter((x) => x.readiness === "ready").length}، ممنوع ${acts.filter((x) => x.readiness === "forbidden").length}).`,
   `- فحص الاكتمال: أقسام غير مسجلة ${gaps.unregistered_sections.length}، أقسام بلا أحداث ${gaps.sections_without_events.length}، استثناءات بلا سبب ${gaps.excluded_without_reason.length}.`, "",
   "## الأقسام", "", "| القسم الرئيسي | القسم | النطاق | الحالة | الأحداث | السبب / ملاحظة |", "|---|---|---|---|---|---|"];
 for (const s of sec.sort((x, y) => `${x.parent}${x.key}`.localeCompare(`${y.parent}${y.key}`))) {
