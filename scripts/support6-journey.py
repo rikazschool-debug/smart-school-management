@@ -29,7 +29,7 @@ async def main():
         await o.fill("#it-title", T); await o.fill("#it-body", "السبورة الذكية في فصل الرياضيات لا تعمل")
         await o.set_input_files("input[type=file]", "/tmp/browser/h4/note.txt"); await o.wait_for_timeout(4000)
         check("3 attachment uploaded with visible state", await o.get_by_text("اكتمل الرفع").count() == 1)
-        await o.get_by_role("button", name="متابع�� للمراجعة").click(); await o.wait_for_timeout(800)
+        await o.get_by_role("button", name="متابعة للمراجعة").click(); await o.wait_for_timeout(800)
         sm = await o.get_by_label("ملخص التذكرة").inner_text()
         check("4 summary shows branch, department, assignee, file", all(x in sm for x in ["مدرسة الرابعة", "الرياضيات", "معلم الرابعة", "note.txt"]), sm)
         await o.screenshot(path=SH + "s6_summary.png")

@@ -335,7 +335,7 @@ begin
       values(p.org_id,p.id,_class,_emp,'dependent',btrim(_p->>'dep_name'),_p->>'dep_relation',nullif(_p->>'dep_national_id',''),nullif(_p->>'dep_birth','')::date,nullif(btrim(coalesce(_p->>'member_no','')),''),s,en,auth.uid()) returning id into nid;
   end if;
   perform _hr_log(p.org_id,'in_member',nid,'add',null,jsonb_build_object('kind',k,'employee',_emp,'policy',p.id,'class',_class,'start',s,'end',en),null);
-  if e.user_id is not null and e.self_access and k='employee' then perform _notify(e.user_id,sch,'hr','أُضيفت تغطية تأمين طبي','تغطيتك سارية من '||s||' حتى '||coalesce(en,p.end_date)||'.','/app/my-employment?tab=insurance','hr-in:'||nid); end if;
+  if e.user_id is not null and e.self_access and k='employee' then perform _notify(e.user_id,sch,'hr','أُضيفت ��غطية تأمين طبي','تغطيتك سارية من '||s||' حتى '||coalesce(en,p.end_date)||'.','/app/my-employment?tab=insurance','hr-in:'||nid); end if;
   return nid;
 end $$;
 

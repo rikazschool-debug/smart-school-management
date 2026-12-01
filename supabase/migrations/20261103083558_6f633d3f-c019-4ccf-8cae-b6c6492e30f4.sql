@@ -14,7 +14,7 @@ declare t support_tickets; p support_settings; kind text; n int := 0; u uuid; k 
     if u is not null then
       perform _support_notify_one(u, t, case kind when 'response' then 'تأخر الرد الأول على تذكرة دعم' else 'تجاوزت تذكرة دعم مدة الحل' end, '/app/support?t=' || t.id, k || ':' || t.id);
     else
-      perform _support_notify(t, true, 'support', case kind when 'response' then 'تأخر الرد الأول على تذكرة دعم' else 'تجاوزت تذكرة دعم مدة الحل' end, k);
+      perform _support_notify(t, true, 'support', case kind when 'response' then 'تأخر الرد الأول على تذكرة دعم' else 'تجاوزت تذكرة دع�� مدة الحل' end, k);
     end if;
     if kind='response' then update support_tickets set response_alerted_at=now() where id=t.id;
     else update support_tickets set resolve_alerted_at=now() where id=t.id; end if;

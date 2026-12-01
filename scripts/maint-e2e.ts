@@ -24,7 +24,7 @@ const orgs: string[] = [];
 try {
   const owner = await user("owner"), owner2 = await user("owner2"), prin = await user("principal"), prinB = await user("principalB"),
     ex1 = await user("exec1"), ex2 = await user("exec2"), fol = await user("follow"), tro = await user("transport"), bex = await user("busexec"), outsider = await user("teacher");
-  const { data: org } = await owner.c.rpc("create_organization", { _org_name: "مؤسسة صيا��ة", _school_name: "فرع أ" }); orgs.push(org);
+  const { data: org } = await owner.c.rpc("create_organization", { _org_name: "مؤسسة صيانة", _school_name: "فرع أ" }); orgs.push(org);
   const { data: org2 } = await owner2.c.rpc("create_organization", { _org_name: "مؤسسة أخرى", _school_name: "فرع خ" }); orgs.push(org2);
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
   const B = (await admin.from("schools").insert({ org_id: org, name: "فرع ب" }).select("id").single()).data!.id; tr.addSchool(B);
@@ -92,7 +92,7 @@ try {
   g = await get(prin.c, R);
   check("10b executor cannot decide; reason required; reject keeps closure", !!selfRo.error && !!noReason.error && !rej.error && g.status === "closed" && !g.reopen_pending && g.closed_at, [selfRo.error, rej.error]);
   await act(prin.c, R, "reopen", { reason: "عاد العطل مرة أخرى" });
-  const acc = await act(fol.c, R, "reopen_decide", { approve: true, reason: "مقبول" });
+  const acc = await act(fol.c, R, "reopen_decide", { approve: true, reason: "مقبو��" });
   g = await get(fol.c, R);
   const ev = g.events.find((e: any) => e.action === "reopen");
   check("10c approve → new cycle, previous completion/closure kept in history", !acc.error && g.status === "returned" && g.reopen_cycle === 1 && !!ev?.before?.closed_at && !!ev?.before?.completion_note

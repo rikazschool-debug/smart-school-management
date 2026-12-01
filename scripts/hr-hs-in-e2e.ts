@@ -68,7 +68,7 @@ try {
   const lst = (await hs.c.rpc("hr_hs_list", { _org: org })).data as any[];
   check("list shows occupancy", lst[0].units.find((u: any) => u.id === U2).occupants.length === 1 && lst[0].units.find((u: any) => u.id === U1).occupants[0].employee === "موظفة ثانية", lst);
   check("vacate before start refused", has(await hs.c.rpc("hr_hs_vacate", { _stay: S2, _date: day(-20), _reason: "إخلاء" }), "يسبق"));
-  check("vacate", !(await hs.c.rpc("hr_hs_vacate", { _stay: S2, _date: day(0), _reason: "انتهاء الحاجة" })).error);
+  check("vacate", !(await hs.c.rpc("hr_hs_vacate", { _stay: S2, _date: day(0), _reason: "انتهاء ال��اجة" })).error);
   check("re-house before last vacate refused", has(await hs.c.rpc("hr_hs_assign", { _unit: U2, _emp: E1, _start: day(-2) }), "يسبق"));
   const hist = (await hs.c.rpc("hr_hs_history", { _org: org, _f: {} })).data as any[];
   check("history keeps move + vacate", hist.filter((h: any) => h.employee === "موظفة أولى").map((h: any) => h.end_kind).sort().join() === "moved,vacated", hist);

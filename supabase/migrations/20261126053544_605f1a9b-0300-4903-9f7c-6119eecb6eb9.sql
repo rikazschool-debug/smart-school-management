@@ -517,7 +517,7 @@ insert into public.au_variables(event_code,key,label,type,options,source) values
 
 update public.au_actions set enabled=true, readiness='ready', service=v.svc, note=v.nt from (values
  ('reminder','_notify (نافذة تكرار عبر dedupe الحدث)','يُستخدم مع الانتظار لتذكير متكرر'),
- ('escalate','_notify لمدير المدرسة أو مدير النظ��م','بادئة «تصعيد»'),
+ ('escalate','_notify لمدير المدرسة أو مدير النظام','بادئة «تصعيد»'),
  ('create_followup_task','adm_tasks (المصدر الوحيد للتكليفات) + _adm_log + إشعار المكلّف','مُسنِد التكليف = منشئ القاعدة؛ client_id يمنع التكرار'),
  ('wait','au_jobs.next_at (طابور دائم)','5 دقائق حتى 30 يومًا'),
  ('recheck','_au_eval على بيانات محدّثة','خطوة «إذا» مع فرعين'),

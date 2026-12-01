@@ -283,7 +283,7 @@ begin
   if _en<=now() then raise exception 'نهاية الإسناد في الماضي'; end if;
   if length(_why)<3 then raise exception 'سبب الإسناد مطلوب'; end if;
   if exists(select 1 from sv_assignments o where o.school_id=_school and o.supervisor_id=_sup and o.cancelled_at is null and o.id is distinct from _id
-      and tstzrange(o.starts_at, o.ends_at) && tstzrange(_st, _en)) then raise exception 'يوجد إسناد آخر لهذا المشرف في الفرع نفسه يتداخل مع هذه المدة'; end if;
+      and tstzrange(o.starts_at, o.ends_at) && tstzrange(_st, _en)) then raise exception 'يوجد إسناد ��خر لهذا المشرف في الفرع نفسه يتداخل مع هذه المدة'; end if;
   if _id is null then
     insert into sv_assignments(org_id, school_id, supervisor_id, teacher_ids, course_ids, subject_ids, starts_at, ends_at, reason, created_by, updated_by)
     values (_org, _school, _sup, _t, _c, _s, _st, _en, _why, auth.uid(), auth.uid()) returning * into a;

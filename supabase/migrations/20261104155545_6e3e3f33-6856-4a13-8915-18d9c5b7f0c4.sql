@@ -75,7 +75,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
       jsonb_build_object('key','meetings','label','الاجتماعات','parent','school_admin','actions',jsonb_build_array('organize'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('organize','تنظيم الاجتماعات ودعوة الموظفين')),
       jsonb_build_object('key','circulars','label','تعاميم المدرسة','parent','school_admin','actions',jsonb_build_array('publish'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('publish','إنشاء ونشر تعاميم على مستوى الفرع')),
+        'labels',jsonb_build_object('publish','إنشاء ونشر تعاميم على ��ستوى الفرع')),
       jsonb_build_object('key','groups','label','مجموعات المدرسة','parent','school_admin','actions',jsonb_build_array('create'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('create','إنشاء مجموعات تواصل في الفرع')),
       jsonb_build_object('key','attendance','label','الحضور والمواظبة','parent','school_admin','actions',jsonb_build_array('approve','follow'),'scopes',jsonb_build_array('branch','org'),
@@ -439,7 +439,7 @@ begin
     if extract(day from _day) > r.due and r.done < r.required then
       select count(*) into c from (
         select _notify(w.user_id, r.school_id, 'evaluation', 'تقييمات شهرية متأخرة',
-                 'لم ��ُعتمد '||(r.required-r.done)||' من '||r.required||' تقييمًا لشهر '||to_char(_mo,'YYYY-MM')||' بعد موعد الاستحقاق (يوم '||r.due||').', '/app/evaluation?tab=monthly',
+                 'لم يُعتمد '||(r.required-r.done)||' من '||r.required||' تقييمًا لشهر '||to_char(_mo,'YYYY-MM')||' بعد موعد الاستحقاق (يوم '||r.due||').', '/app/evaluation?tab=monthly',
                  'ev-over-'||r.school_id||'-'||to_char(_mo,'YYYY-MM'))
         from (select distinct m.user_id from memberships m where m.school_id=r.school_id and m.is_active and m.role not in ('student','guardian')
                 and _perm_allows_user(r.school_id, m.user_id, 'ev_monthly', 'execute')) w) x;

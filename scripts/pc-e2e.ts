@@ -233,7 +233,7 @@ try {
   const me = (await owner.c.rpc("pc_me", { _org: org })).data as any;
   const ss = await owner.c.rpc("pc_settings_save", { _org: org, _vat_rate: 5, _vat_inclusive: false, _require_attachment: true, _block_overdue: true, _low_balance: 100, _rev: me.settings.rev, _reason: "تجربة نسبة" });
   const ssOff = await off.c.rpc("pc_settings_save", { _org: org, _vat_rate: 0, _vat_inclusive: false, _require_attachment: false, _block_overdue: false, _low_balance: 0, _rev: me.settings.rev + 1, _reason: "x" });
-  const e5 = await ex({ description: "بعد التغيير", supplier: "مورد5", tax_invoice: true, invoice_no: "V5", lines: [{ description: "x", amount: 100 }] });
+  const e5 = await ex({ description: "بعد التغيير", supplier: "م��رد5", tax_invoice: true, invoice_no: "V5", lines: [{ description: "x", amount: 100 }] });
   const g5 = (await off.c.rpc("pc_expense_get", { _id: e5.data })).data as any;
   eg = (await off.c.rpc("pc_expense_get", { _id: E1 })).data as any;
   check("31 VAT rate is configurable; old records keep their historical rate; staff cannot change settings", !ss.error && !!ssOff.error && Number(g5.vat) === 5 && Number(eg.vat_rate) === 15, [ss.error, g5.vat, eg.vat_rate]);

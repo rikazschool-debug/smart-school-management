@@ -335,7 +335,7 @@ begin
 end $$;
 
 create or replace function public.ev_export_log(_org uuid, _what text) returns void language plpgsql security definer set search_path=public as $$
-begin if not _ev_org_read(_org) and not exists(select 1 from schools s where s.org_id=_org and _ev_school_read(s.id)) then raise exception 'غير مصرح'; end if;
+begin if not _ev_org_read(_org) and not exists(select 1 from schools s where s.org_id=_org and _ev_school_read(s.id)) then raise exception 'غي�� مصرح'; end if;
   insert into ev_log(org_id,action,details) values(_org,'export',jsonb_build_object('what',_what)); end $$;
 
 create or replace function public.ev_me(_school uuid) returns jsonb language sql stable security definer set search_path=public as $$

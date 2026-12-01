@@ -12,7 +12,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  '{"create":["supervisor","principal"],"approve":"principal","autofill":["الفرع","المعد","التاريخ"],"sections":[
   {"title":"المجال والأولوية","fields":[{"key":"domain","label":"المجال","type":"select","required":true,"options":["التدريس","نواتج التعلم","التوجيه الطلابي","الأنشطة المدرسية"]},{"key":"priority","label":"الأولوية ومبرّرها","type":"textarea","required":true},{"key":"period_from","label":"بداية الخطة","type":"date","required":true},{"key":"period_to","label":"نهاية الخطة","type":"date","required":true}]},
   {"title":"الأهداف","fields":[{"key":"goals","label":"الأهداف","type":"goals","required":true,"help":"لكل هدف مؤشر وخط أساس ومستهدف"}]},
-  {"title":"الإجراءات","fields":[{"key":"actions","label":"الإجراءات","type":"actions","required":true,"help":"لكل إجراء مسؤول وموعد وشاهد متوقع"},{"key":"resources","label":"الموارد ��للازمة","type":"textarea"}]}]}',
+  {"title":"الإجراءات","fields":[{"key":"actions","label":"الإجراءات","type":"actions","required":true,"help":"لكل إجراء مسؤول وموعد وشاهد متوقع"},{"key":"resources","label":"الموارد اللازمة","type":"textarea"}]}]}',
  '{"create":"المشرف أو المدير","review":"المدير","approve":"المدير، أو المالك إن كان الكاتب هو المدير","view":"المعنيون في الفرع والمالك","export":"المدير والمالك"}',
  'لا تُرسل خطة فيها هدف بلا مؤشر وخط أساس ومستهدف، أو إجراء بلا مسؤول وموعد وشاهد','خطة معتمدة قابلة للتصدير'),
 ('plan_followup','متابعة تنفيذ الخطة','متابعة إنجاز إجراءات الخطة مع فصل الإنجاز عن تحقق الأثر','followup',true,

@@ -461,7 +461,7 @@ create or replace function public.handover_pickup(_id uuid) returns void languag
 declare r pickup_requests;
 begin
   select * into r from pickup_requests where id=_id for update;
-  if r.id is null or not public.att_gate(r.school_id) then raise exception 'التسليم للأمن والاستقبال أو الإدارة'; end if;
+  if r.id is null or not public.att_gate(r.school_id) then raise exception 'التسليم للأمن ��الاستقبال أو الإدارة'; end if;
   if r.status='handed_over' then raise exception 'تم التسليم مسبقًا'; end if;
   if r.status='cancelled' then raise exception 'الطلب ملغى'; end if;
   if r.status <> 'ready' then raise exception 'الطالب غير جاهز بعد'; end if;

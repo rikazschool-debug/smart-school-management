@@ -296,7 +296,7 @@ const ar: Record<string, string> = {
   "ws22.mt.shared.17": "متوقف للصيانة",
   "ws22.mt.shared.18": "بانتظار فحص",
   "ws22.mt.shared.19": "إنشاء الطلب",
-  "ws22.mt.shared.20": "إنشاء احتياج شراء مرتبط",
+  "ws22.mt.shared.20": "إنشاء احتياج ش��اء مرتبط",
   "ws22.mt.shared.21": "إسناد تلقائي",
   "ws22.mt.shared.22": "إعادة إسناد",
   "ws22.mt.shared.23": "اعتذار عن الإسناد",
