@@ -186,7 +186,7 @@ begin
     delete from grade_plan_items where plan_id=pid;
     for it in select * from jsonb_array_elements(_d->'items') loop
       n := n + 1;
-      if coalesce(nullif(it->>'max_score','')::numeric,0) <= 0 then raise exception 'الدرجة القصوى للبند % يجب أن تكون أكبر من صفر', n; end if;
+      if coalesce(nullif(it->>'max_score','')::numeric,0) <= 0 then raise exception 'الدرجة القصوى للبند % يجب أن تكون أكبر من ��فر', n; end if;
       if coalesce(nullif(it->>'weight','')::numeric,0) <= 0 then raise exception 'وزن البند % يجب أن يكون أكبر من صفر', n; end if;
       insert into grade_plan_items(plan_id, name, max_score, weight, source, sort_order)
       values (pid, coalesce(nullif(trim(it->>'name'),''), 'بند ' || n), (it->>'max_score')::numeric, (it->>'weight')::numeric, coalesce(it->>'source','manual'), n);

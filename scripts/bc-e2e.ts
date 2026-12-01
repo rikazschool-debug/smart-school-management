@@ -30,7 +30,7 @@ try {
   const t1 = await user("t1", "معلمة الرياضيات"), t2 = await user("t2", "معلم العلوم"), tB = await user("tb", "معلمة الفرع ب"), vp = await user("vp", "وكيلة الفرع ب");
   const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة الإشعارات", _school_name: "فرع أ" })).data; orgs.push(org);
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
-  const B = (await admin.from("schools").insert({ org_id: org, name: "فرع ب" }).select("id").single()).data!.id; tr.addSchool(B);
+  const B = (await admin.from("schools").insert({ org_id: org, name: "��رع ب" }).select("id").single()).data!.id; tr.addSchool(B);
   const org2 = (await x.c.rpc("create_organization", { _org_name: "أخرى", _school_name: "س" })).data; orgs.push(org2);
   tr.addSchool((await admin.from("schools").select("id").eq("org_id", org2).single()).data!.id);
   const mem = (u: any, s: string, role: string, dept: string | null = null) => admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: s, role, department_id: dept });

@@ -51,7 +51,7 @@ try {
   const T2 = (await ins("teachers", { school_id: s0, full_name: "معلم 2", user_id: users.t2 })).id;
   for (const [c, t] of [[cA, T1], [cB, T1], [cC, T2]]) await ins("teacher_assignments", { school_id: s0, course_id: c, teacher_id: t, start_date: "2026-08-01", status: "approved" });
   const kid = async (k: string, n: string) => (await ins("students", { school_id: s0, full_name: n, user_id: users[k] })).id;
-  const k1 = await kid("s1", "ابن أول"), k2 = await kid("s2", "ابن ثانٍ"), k3 = await kid("s3", "طالب آخ��");
+  const k1 = await kid("s1", "ابن أول"), k2 = await kid("s2", "ابن ثانٍ"), k3 = await kid("s3", "طالب آخر");
   const e1 = (await ins("enrollments", { school_id: s0, student_id: k1, section_id: A, year_id: y, start_date: "2026-08-20" })).id;
   const e2 = (await ins("enrollments", { school_id: s0, student_id: k2, section_id: A, year_id: y, start_date: "2026-08-20" })).id;
   await ins("enrollments", { school_id: s0, student_id: k3, section_id: C, year_id: y, start_date: "2026-08-20" });

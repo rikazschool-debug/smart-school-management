@@ -412,7 +412,7 @@ begin
     from memberships m where m.school_id=s.school_id and m.is_active and m.role = any(p.approver_roles);
   end if;
   return nid;
-exception when unique_violation then raise exception 'يوجد طلب مفتوح لهذا الطالب اليوم';
+exception when unique_violation then raise exception 'يوجد طلب ��فتوح لهذا الطالب اليوم';
 end $$;
 
 create or replace function public.decide_pickup(_id uuid, _approve boolean, _note text) returns void language plpgsql security definer set search_path=public as $$

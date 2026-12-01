@@ -725,7 +725,7 @@ declare r record; m record; begin
     end if;
   end if;
   perform _audit(r.org_id, r.school_id, null, null, 'report_decide', jsonb_build_object('report', _id, 'status', _status, 'hidden', _hide));
-  perform _notify(r.reporter_id, r.school_id, 'report', 'تمت مراجعة بلاغك', _decision, '/app/communication', 'report-done:' || _id);
+  perform _notify(r.reporter_id, r.school_id, 'report', 'تم�� مراجعة بلاغك', _decision, '/app/communication', 'report-done:' || _id);
 end $$;
 
 -- ===== circulars =====

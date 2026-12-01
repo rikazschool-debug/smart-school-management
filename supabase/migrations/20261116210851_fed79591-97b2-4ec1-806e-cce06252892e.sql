@@ -11,7 +11,7 @@ begin
   if not private._sv_forms_admin(_org) then raise exception 'يعتمد النماذج للمؤسسة مالك المجموعة أو مفوَّضه'; end if;
   select * into b from sv_forms where id=_template and org_id is null and school_id is null and status='published';
   if not found then raise exception 'القالب غير موجود أو غير متاح'; end if;
-  if exists(select 1 from sv_forms where org_id=_org and key=b.key and status in ('published','draft','review')) then raise exception 'للمؤسسة إصدار معتمد أو مسودة لهذا النموذج؛ أنشئ إصدارًا جديدًا منه'; end if;
+  if exists(select 1 from sv_forms where org_id=_org and key=b.key and status in ('published','draft','review')) then raise exception 'للمؤسسة إصدار معتمد أو مسودة لهذا النموذج؛ ��نش�� إصدارًا جديدًا منه'; end if;
   select coalesce(max(version),0)+1 into _v from sv_forms where key=b.key and (org_id is null or org_id=_org);
   insert into sv_forms(org_id, school_id, key, version, title, purpose, kind, source, spec, roles, acceptance, outputs, status, based_on, created_by, updated_by, published_by, published_at, adopted_by, adopted_at)
   values (_org, null, b.key, _v, b.title, b.purpose, b.kind, b.source, b.spec, b.roles, b.acceptance, b.outputs, 'published', b.id, auth.uid(), auth.uid(), auth.uid(), now(), auth.uid(), now()) returning id into _id;
