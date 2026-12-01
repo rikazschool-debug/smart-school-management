@@ -372,7 +372,7 @@ Pending-branch applications: owner or settings at org scope only. Platform can p
 | Action | Who (default) | Notes |
 |---|---|---|
 | employee | own active file | request (live day count), edit/resubmit while with manager or returned, cancel before decision or before start, extend/shorten approved leave (new request through the same chain), read own balances + ledger |
-| direct manager | manager_id of the employee's current assignment | first decision (approve → HR, return/reject need reason); sees «طلب��ت فريقي» only; no balances/settings |
+| direct manager | manager_id of the employee's current assignment | first decision (approve → HR, return/reject need reason); sees «طلبات فريقي» only; no balances/settings |
 | view | org owner; granted (branch/org) | request register + balances report in scope |
 | approve | granted | final HR approval, cancel approved leave, record early return; never own leave; not the same person who approved as manager |
 | balances | granted | annual grant (once per employee/type/year), adjustments with reason (idempotent key, never below zero); never own balance |
@@ -529,7 +529,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 - 2026-12-01: اعتمد المستخدم «عرض واختبار فقط» لربط واتي؛ لا استبدال للمفتاح من الصفحة، ولا تعديل للقيم السرية ضمن هذا القرار.
 
 - Support: new internal ticket assignment = owner or support.assign on that branch, branch staff only. In-call ticket = calls.link on chosen branch.
-- الوكيل والحضور والمواظبة (نوفمبر 2026): لا وصول افتراضي للحضور أو البوابة؛ مالك المجموعة يمنح العرض أو التسجي�� أو المتابعة أو الاعتماد أو تشغيل البوابة كلًّا على حدة، لفرع أو للمجموعة.
+- الوكيل والحضور والمواظبة (نوفمبر 2026): لا وصول افتراضي للحضور أو البوابة؛ مالك المجموعة يمنح العرض أو التسجيل أو المتابعة أو الاعتماد أو تشغيل البوابة كلًّا على حدة، لفرع أو للمجموعة.
 
 | ولي الأمر / الطالب | عرض بياناته (أو بيانات أبنائه المرتبطين) فقط؛ لا تعديل للسجلات المعروضة؛ إجراءاته الخاصة تحفظ ردًا/طلبًا مستقلًا |
 | مدير المدرسة | دليل «الكادر التعليمي والإداري» من الموارد البشرية للاطلاع فقط (بلا رواتب/هوية/مستندات/بنك) |
@@ -543,7 +543,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 - لا يعدّل أحد بيانات الطلاب أو أولياء الأمور أو الكادر غير مالك المجموعة، أو من يمنحه المالك «تعديل» في شجرة الصلاحيات (people_family.edit / people_staff.edit). أُزيل التعديل الافتراضي عن شؤون الطلاب (القاعدة الأساسية + قالب «شؤون الطلاب»)؛ يبقى العرض. الاختبار: staff-dir-e2e 24/24، accounts-e2e 23/23 (يمنح الصلاحية صراحة).
 
 ## Nov 10 2026 — تعديل بيانات الطلاب وأولياء الأمور والكادر
-- لا يعدّل أحد بيانات الطلاب أو أولياء الأمور أو الكادر غير مالك المجموعة، أو من يمنحه المالك «تعديل» في شجرة الصلاحيات (people_family.edit / people_staff.edit). أُزيل التعديل الافتراضي عن شؤون الطلاب (القاعدة الأساسية + قالب «شؤون الطلاب»)؛ يبقى العرض. الاختبار: staff-dir-e2e 24/24، accounts-e2e 23/23.
+- لا يعدّل أحد بيانات الطلاب أو أولياء الأمور أو الكادر غير مالك المجموعة، أو من يمنحه الما��ك «تعديل» في شجرة الصلاحيات (people_family.edit / people_staff.edit). أُزيل التعديل الافتراضي عن شؤون الطلاب (القاعدة الأساسية + قالب «شؤون الطلاب»)؛ يبقى العرض. الاختبار: staff-dir-e2e 24/24، accounts-e2e 23/23.
 
 ## Nov 10 2026 — إنشاء حسابات الدخول
 - إنشاء الحسابات يدويًا (حسابات الكادر، إصدار كلمة مرور الطالب، زر «إنشاء حساب دخول») لمالك المجموعة فقط، ويُرفض من الخادم لغيره. إضافة طالب تضيف ولي الأمر (الاسم + الهوية إلزاميان، الجوال اختياري) وتنشئ الحسابين تلقائيًا بالهوية لمن لديه صلاحية تعديل الطلاب. ولي أمر بلا جوال = «بيانات ناقصة» حتى يُضاف الجوال فيُنشأ حسابه وتُرسل رسالة واتساب واحدة (acct_outbox). تحقق المتصفح: المالك أضاف طالبًا بلا جوال لولي الأمر ثم أضاف الجوال (رسالة بانتظار القالب)؛ المدير وشؤون الطلاب رُفضوا من الخادم. accounts-e2e 23/23، people-import 20/20.
@@ -727,7 +727,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 | تحرير مسودة مشتركة | نعم | لا | لا | لا |
 | اقتراح تخصيص لفرعه (مسودة) | نعم | نعم | لا | لا |
 | اعتماد ونشر إصدار | نعم، ليس من أعدّه | لا | لا | لا |
-| «اس��خدام النموذج» | لنسخة معتمدة فقط وحسب دور الإنشاء | = | = بإسناد ساري | = |
+| «استخدام النموذج» | لنسخة معتمدة فقط وحسب دور الإنشاء | = | = بإسناد ساري | = |
 | قراءة البنود الداخلية في السجل | المعد/المتابع/المعتمد | نعم | المعد | لا (تُحذف في الخادم) |
 
 ### الخريطة المدرسية — prompt-465 (2026-11-17)
@@ -835,7 +835,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 |---|---|---|---|
 | الاجتماعات والقرارات / التعاميم / حركة البوابة | مدير النظام دائمًا؛ غيره بمنح صريح من مدير النظام فقط | استخدام بيانات القسم كمصدر في قواعد الأتمتة (قراءة) | تنظيم الاجتماعات، نشر التعاميم، تشغيل البوابة |
 
-- مسؤوليات المدرسة (محاسب/صيانة/نقل/موارد بشرية/وثائق) ومسؤول الوثيقة والمركبة: يحددها مدير النظام فقط، لموظف نشط في المدرسة نفسها، مع سجل. قوائم مستلمي الأتمتة: مدير النظام أو مفوَّض حي بصلاحية au_manage، أسما�� ومسميات فقط.
+- مسؤوليات المدرسة (محاسب/صيانة/نقل/موارد بشرية/وثائق) ومسؤول الوثيقة والمركبة: يحددها مدير النظام فقط، لموظف نشط في المدرسة نفسها، مع سجل. قوائم مستلمي الأتمتة: مدير النظام أو مفوَّض حي بصلاحية au_manage، أسماء ومسميات فقط.
 
 ### تقارير الأتمتة (au_reports، المرحلة D)
 | الإجراء | من |

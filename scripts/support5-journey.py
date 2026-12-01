@@ -17,7 +17,7 @@ async def main():
         o = await login(br, "owner")
         await o.goto(B + "/app"); await o.wait_for_timeout(3500)
         await o.get_by_role("link", name="فتح الدعم").click(); await o.wait_for_timeout(3500)
-        check("1 support card opens the summary", await o.get_by_role("tab", name="الملخ��").get_attribute("aria-selected") == "true" and await o.get_by_role("button", name="بلا مسؤول").count() == 1, o.url)
+        check("1 support card opens the summary", await o.get_by_role("tab", name="الملخص").get_attribute("aria-selected") == "true" and await o.get_by_role("button", name="بلا مسؤول").count() == 1, o.url)
         await o.screenshot(path=SH + "s1_summary.png")
         await o.get_by_role("button", name="تذكرة جديدة").click(); await o.wait_for_timeout(1500)
         opt = await o.locator("#it-school option", has_text="مدرسة الرابعة").get_attribute("value"); await o.select_option("#it-school", opt)

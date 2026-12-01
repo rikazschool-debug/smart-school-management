@@ -347,7 +347,7 @@ const en: Dict = {
   "أُعيد:": "Returned:",
   "مورد جديد": "New resource",
   "بانتظار مراجعتك": "Awaiting your review",
-  "بانتظار مراجعتك ({n})": "Awaiting your review ({n})",
+  "بانتظار ��راجعتك ({n})": "Awaiting your review ({n})",
   "لا شيء بانتظار مراجعتك.": "Nothing is awaiting your review.",
   "مسوداتي والمرسلة": "My drafts and submitted",
   "المسودات والمرسلة ({n})": "Drafts and submitted ({n})",

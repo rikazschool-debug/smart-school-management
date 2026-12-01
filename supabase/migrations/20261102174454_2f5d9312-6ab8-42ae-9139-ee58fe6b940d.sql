@@ -310,7 +310,7 @@ declare m adm_meetings; did uuid; tid uuid; mid uuid; due date; who uuid; body t
   ex := coalesce(nullif(_d->>'school_id','')::uuid, m.school_id);
   if ex <> m.school_id and (m.scope <> 'org' or school_org(ex) <> m.org_id) then raise exception 'فرع التنفيذ يجب أن يكون فرع الاجتماع'; end if;
   who := (_d->>'assignee')::uuid;
-  if not _adm_staff(ex, who) then raise exception 'مسؤول التنفيذ يجب أن يكون من موظف�� فرع التنفيذ'; end if;
+  if not _adm_staff(ex, who) then raise exception 'مسؤول التنفيذ يجب أن يكون من موظفي فرع التنفيذ'; end if;
   due := (_d->>'due_date')::date;
   if due is null or due < school_today() then raise exception 'حدد موعدًا من اليوم فصاعدًا'; end if;
   if coalesce(_d->>'priority','normal') not in ('low','normal','high') then raise exception 'أولوية غير صالحة'; end if;
@@ -343,7 +343,7 @@ declare m adm_meetings; begin
   select * into m from adm_meetings where id=_id for update;
   if m.id is null or _adm_live_role(_id) is distinct from 'host' then raise exception 'بدء الاجتماع لمضيفه فقط'; end if;
   if m.mode <> 'virtual' then raise exception 'الاجتماع الحضوري لا يملك غرفة صوت'; end if;
-  if m.status <> 'scheduled' then raise exception 'أرسل الدعوات قبل بدء الاجتماع'; end if;
+  if m.status <> 'scheduled' then raise exception 'أرسل الدعوات ��بل بدء الاجتماع'; end if;
   if m.live_status = 'ended' then raise exception 'انتهى هذا الاجتماع'; end if;
   if m.live_status = 'live' then return; end if;
   if now() < m.starts_at - interval '30 minutes' then raise exception 'يمكن البدء قبل الموعد بثلاثين دقيقة فقط'; end if;

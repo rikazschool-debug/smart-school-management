@@ -270,7 +270,7 @@ returns void language plpgsql security definer set search_path to 'public' as $$
 declare c conversations; begin
   c := _cg_admin(_conv);
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اكتب سبب الإزالة'; end if;
-  if exists(select 1 from conversation_members m where m.conversation_id=_conv and m.user_id=_user and m.left_at is null and 'principal'=any(m.reasons)) then raise exception 'مدير المدرسة مشرف دائم على مجموعات ��عب مدرسته'; end if;
+  if exists(select 1 from conversation_members m where m.conversation_id=_conv and m.user_id=_user and m.left_at is null and 'principal'=any(m.reasons)) then raise exception 'مدير المدرسة مشرف دائم على مجموعات شعب مدرسته'; end if;
   insert into conv_member_overrides(conversation_id, user_id, removed, reason, actor) values (_conv, _user, true, _reason, auth.uid())
     on conflict (conversation_id, user_id) do update set removed=true, added=false, reason=excluded.reason, actor=auth.uid(), updated_at=now();
   perform _audit(c.org_id, c.school_id, _conv, null, 'class_member_remove', jsonb_build_object('user', _user, 'reason', _reason));

@@ -106,7 +106,7 @@ create or replace function public.la_save(_id uuid, _rev integer, _marks jsonb, 
 declare a lesson_attendance; m jsonb; old text; ch jsonb := '[]'; st text;
 begin
   select * into a from lesson_attendance where id=_id for update;
-  if a.id is null or not public._la_mine(a.slot_id, a.date) then raise exception 'لست معلم الحصة الأولى لهذه الشعبة'; end if;
+  if a.id is null or not public._la_mine(a.slot_id, a.date) then raise exception 'لست معلم الحصة الأولى لهذه ��لشعبة'; end if;
   if a.kind <> 'daily' then raise exception 'سجلات حضور الحصص السابقة للعرض فقط'; end if;
   if a.rev <> _rev then raise exception 'تغيّر الكشف من جلسة أخرى، أعد التحميل'; end if;
   if a.date <> school_today() then raise exception 'يعدّل المعلم الكشف في يوم الرصد فقط'; end if;

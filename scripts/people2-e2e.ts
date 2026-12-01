@@ -39,7 +39,7 @@ try {
   const T = (await admin.from("teachers").insert({ school_id: A, full_name: "سلمان فهد الحربي", user_id: tUser.id }).select("id").single()).data!.id;
   const T2 = (await admin.from("teachers").insert({ school_id: A, full_name: "ماجد علي القحطاني" }).select("id").single()).data!.id;
   const TB = (await admin.from("teachers").insert({ school_id: B, full_name: "سلمان فهد الحربي", user_id: tUser.id }).select("id").single()).data!.id;
-  const G = (await admin.from("guardians").insert({ school_id: A, full_name: "حمد ناصر الدوسري", user_id: gUser.id }).select("id").single()).data!.id;
+  const G = (await admin.from("guardians").insert({ school_id: A, full_name: "حمد ��اصر الدوسري", user_id: gUser.id }).select("id").single()).data!.id;
 
   // ---------- display names: verified link only
   const twinT = await admin.from("teachers").select("display_name").eq("id", TB).single();

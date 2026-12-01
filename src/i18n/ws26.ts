@@ -311,7 +311,7 @@ const ar: Dict = {
   "ws26.homework_new.292": "معاينة كالطالب",
   "ws26.homework_new.293": "جدولة النشر",
   "ws26.homework_new.294": "نشر الآن",
-  "ws26.homework_new.295": "اختر ال��قر�� أولًا لتفعيل الحفظ.",
+  "ws26.homework_new.295": "اختر المقرر أولًا لتفعيل الحفظ.",
   "ws26.homework_new.296": "المرفقات تُضاف من صفحة الواجب بعد حفظ المسودة.",
   "ws26.guidance_model.297": "مسودة",
   "ws26.guidance_model.298": "مرسلة",

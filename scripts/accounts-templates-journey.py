@@ -111,7 +111,7 @@ async def main():
         gp = await download(page, D / "tpl-guardians.xlsx")
         wb, ws, heads, data, _ = inspect(gp); col = lambda name: heads.index(name) + 1
         check("8b blank guardian template has display name and child columns", "الاسم المعروض" in heads and "هوية الابن" in heads and not data, heads)
-        for k, v in {"اسم ولي الأمر": "ولية قالب الاستيراد", "الاسم المعروض": "أم القالب", "هوية ولي الأمر أو إقامته": nid(4)[:9] + "1", "الجوال المعتمد": ph(4)[:9] + "1", "صلة القرابة": "أم", "هوية الابن": nid(8)}.items():
+        for k, v in {"اسم ولي الأمر": "ولية قالب الاستيراد", "الاسم المعروض": "أم القالب", "هوية ولي الأمر أو إقامته": nid(4)[:9] + "1", "ال��وال المعتمد": ph(4)[:9] + "1", "صلة القرابة": "أم", "هوية الابن": nid(8)}.items():
             ws.cell(2, col(k), v)
         wb.save(D / "tpl-guardians-filled.xlsx")
         dlg = page.locator("[role=dialog]")

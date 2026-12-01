@@ -32,7 +32,7 @@ export function SchoolResponsibilitiesDialog({ school, org, onClose }: { school:
     <Dialog open={!!school} onOpenChange={(o) => !o && onClose()}>
       <DialogContent dir="rtl" className="max-w-lg">
         <DialogHeader><DialogTitle>مسؤوليات «{school?.name}»</DialogTitle></DialogHeader>
-        <p className="text-xs leading-5 text-muted-foreground">تستخدمها قواعد الأتمتة عند اختيار «المسؤول المرتبط بالسجل». المسؤول يجب أن يكون موظفًا نشطًا في هذه المدرسة، ويُسجَّل ك�� تغيير.</p>
+        <p className="text-xs leading-5 text-muted-foreground">تستخدمها قواعد الأتمتة عند اختيار «المسؤول المرتبط بالسجل». المسؤول يجب أن يكون موظفًا نشطًا في هذه المدرسة، ويُسجَّل كل تغيير.</p>
         {q.isLoading ? <LoadingState rows={3} /> : q.error ? <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} /> : (
           <ul className="divide-y rounded-xl border">
             {(q.data ?? []).map((r) => (

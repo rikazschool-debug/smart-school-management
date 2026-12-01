@@ -9,7 +9,7 @@ declare m adm_meetings; x adm_meeting_members; n text := nullif(btrim(coalesce(_
   if m.id is null or x.user_id is null then raise exception 'الرد على الدعوة للمدعوين فقط'; end if;
   if m.status <> 'scheduled' or m.live_status = 'ended' then raise exception 'الاجتماع غير متاح للرد'; end if;
   if _rsvp not in ('accepted','declined','rejected') then raise exception 'رد غير صالح'; end if;
-  if _rsvp in ('declined','rejected') and n is null then raise exception 'اكتب سبب الرفض أو الاعتذار'; end if;
+  if _rsvp in ('declined','rejected') and n is null then raise exception 'اك��ب سبب الرفض أو الاعتذار'; end if;
   if _rsvp = 'accepted' then n := null; end if;
   if x.rsvp = _rsvp and coalesce(x.rsvp_note,'') = coalesce(n,'') then return; end if;
   update adm_meeting_members set rsvp=_rsvp, rsvp_note=n, rsvp_at=now() where meeting_id=_id and user_id=auth.uid();
