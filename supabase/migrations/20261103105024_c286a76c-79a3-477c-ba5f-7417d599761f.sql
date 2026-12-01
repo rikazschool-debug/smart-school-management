@@ -336,7 +336,7 @@ begin
     if not _pc_ok(_org, me, 'create', v_school, me, null) then raise exception 'غير مصرح' using errcode='42501'; end if;
   else raise exception 'اختر العهدة المرتبطة'; end if;
   if length(v_purpose) < 3 or not _pc_safe(v_purpose) then raise exception 'الغرض أو السبب مطلوب'; end if;
-  if v_cat is not null and not exists(select 1 from pc_categories where id=v_cat and org_id=_org) then raise exception 'تصني�� غير صالح'; end if;
+  if v_cat is not null and not exists(select 1 from pc_categories where id=v_cat and org_id=_org) then raise exception 'تصنيف غير صالح'; end if;
   if k = 'topup' then
     if c.status <> 'disbursed' then raise exception 'التعزيز لعهدة مصروفة مفتوحة فقط'; end if;
     if v_amount is null or v_amount <= 0 or v_amount <> round(v_amount,2) then raise exception 'المبلغ غير صالح'; end if;

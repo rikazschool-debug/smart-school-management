@@ -85,7 +85,7 @@ create or replace function public.adm_meeting_candidates(_school uuid, _scope te
 returns table(user_id uuid, full_name text, school_id uuid, school_name text, roles text, dept_name text)
 language plpgsql stable security definer set search_path=public as $$
 declare org uuid := school_org(_school); begin
-  if _school is null or not _adm_can_organize(_school) then raise exception 'اختيار المدعوين لمنظمي الاجتماعات فق��'; end if;
+  if _school is null or not _adm_can_organize(_school) then raise exception 'اختيار المدعوين لمنظمي الاجتماعات فقط'; end if;
   if coalesce(_scope,'school') = 'org' and not is_org_owner(org) then raise exception 'الاجتماع بين الفروع لمالك المؤسسة فقط'; end if;
   return query
   with ms as (

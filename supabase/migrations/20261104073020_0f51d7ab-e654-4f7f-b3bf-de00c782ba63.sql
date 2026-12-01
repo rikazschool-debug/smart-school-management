@@ -307,7 +307,7 @@ begin
   if need is null then raise exception 'إجراء غير معروف'; end if;
   if need='org' or a.school_id is null then
     if not _ad_org_level(me,a.org_id) then raise exception 'غير مصرح' using errcode='42501'; end if;
-    if a.school_id is null and _action not in ('set_branch','edit','note','contact') then raise exception 'حدّد الفرع أولًا'; end if;
+    if a.school_id is null and _action not in ('set_branch','edit','note','contact') then raise exception 'حدّد ا��فرع أولًا'; end if;
   elsif not _ad_ok(me, a.school_id, need) then raise exception 'لا تملك هذا الإجراء' using errcode='42501'; end if;
 
   if _action='receive' then

@@ -71,7 +71,7 @@ async def main():
         await a.get_by_role("button", name="تحويل إلى موظف").click(); await a.wait_for_timeout(800); await dialog(a)
         t = await a.locator("main").inner_text()
         check("10 converted once; vacancy filled", "حُوّل إلى موظف" in t and "مكتمل" in t, t[:700])
-        check("11 no second convert button", await a.get_by_role("button", name="ت��وي�� إلى موظف").count() == 0)
+        check("11 no second convert button", await a.get_by_role("button", name="تحويل إلى موظف").count() == 0)
         await a.screenshot(path=SH + "2_approver_phone.png")
         v = await login(br, "view")
         check("12 view-only: no create/approve buttons", await v.get_by_role("button", name="احتياج جديد").count() == 0 and await v.get_by_role("button", name="اعتماد الشاغر").count() == 0)

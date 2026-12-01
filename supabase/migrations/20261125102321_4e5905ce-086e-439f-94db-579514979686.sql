@@ -99,7 +99,7 @@ begin
   if r is null or coalesce(r->>'status', 'active') <> 'active' then return _api_err(404, 'unknown_resource', 'المورد غير موجود'); end if;
   if exists (select 1 from api_resource_settings s where s.org_id = k.org_id and s.resource = res and not s.enabled) then return _api_err(403, 'resource_disabled', 'المورد موقوف للتكامل في هذه المجموعة'); end if;
   central := r->>'area' = 'central';
-  if central and k.scope_type = 'schools' then return _api_err(403, 'area_denied', 'مفتاح ا��مد��رس لا يصل إلى موارد الإدارة المركزية'); end if;
+  if central and k.scope_type = 'schools' then return _api_err(403, 'area_denied', 'مفتاح المدارس لا يصل إلى موارد الإدارة المركزية'); end if;
   if not central and k.scope_type = 'central' then return _api_err(403, 'area_denied', 'مفتاح الإدارة المركزية لا يصل إلى موارد المدارس'); end if;
   op := case _method when 'GET' then 'read' when 'POST' then case when _path[3] is not null then 'action' else 'create' end when 'PATCH' then 'update' when 'PUT' then 'update' when 'DELETE' then 'delete' end;
   if op = 'action' then

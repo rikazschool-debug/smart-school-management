@@ -239,7 +239,7 @@ declare r adm_requests; ns text; label text; begin
   if _action='start' and r.status='submitted' then ns := 'in_progress'; label := 'بدأت معالجة طلبك';
   elsif _action in ('complete','reject','return') and r.status in ('submitted','in_progress') then
     ns := case _action when 'complete' then 'completed' when 'reject' then 'rejected' else 'returned' end;
-    label := case _action when 'complete' then 'اكتمل طلبك' when 'reject' then 'رُفض طلبك' else 'أ��عي�� طلبك للاستكمال' end;
+    label := case _action when 'complete' then 'اكتمل طلبك' when 'reject' then 'رُفض طلبك' else 'أُعيد طلبك للاستكمال' end;
     if _action <> 'complete' and coalesce(btrim(_note),'')='' then raise exception 'اكتب السبب'; end if;
   else raise exception 'الإجراء غير متاح في الحالة الحالية'; end if;
   update adm_requests set status=ns, handler_note=coalesce(nullif(btrim(_note),''), handler_note), rev=rev+1, updated_at=now(),

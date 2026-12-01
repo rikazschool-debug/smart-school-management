@@ -244,7 +244,7 @@ declare o record; begin
   if old.source_type='message_pending' and new.source_type='message' then
     select (x.metadata->>'size')::bigint sz, split_part(lower(coalesce(x.metadata->>'mimetype','')),';',1) mt into o from storage.objects x where x.bucket_id='rikaz-files' and x.name=new.storage_path;
     if o.sz is null or o.sz > old.size_bytes * 1.05 + 1024 then raise exception 'حجم الملف المرفوع لا يطابق المصرّح به'; end if;
-    if old.mime_type like 'audio/%' and o.mt not like 'audio/%' then raise exception 'نوع الملف المرفوع لا يطابق التسجيل'; end if;
+    if old.mime_type like 'audio/%' and o.mt not like 'audio/%' then raise exception '��وع الملف المرفوع لا يطابق التسجيل'; end if;
   end if;
   return new;
 end $$;

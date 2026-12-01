@@ -4,7 +4,7 @@ begin
  if _from is null or _to is null or _to < _from then raise exception 'تاريخ البداية يجب أن يسبق تاريخ النهاية'; end if;
  if _to - _from > 366 then raise exception 'أقصى مدة للتقرير سنة واحدة'; end if;
  select coalesce(array_agg(s.id),'{}') into sch from schools s where s.org_id=_org and public._hr_school_ok(s.id,'view');
- if cardinality(sch)=0 then raise exception 'عرض ساعات الت��وير لمن يملك صلاحية الموارد البشرية في الفرع'; end if;
+ if cardinality(sch)=0 then raise exception 'عرض ساعات التطوير لمن يملك صلاحية الموارد البشرية في الفرع'; end if;
  return jsonb_build_object(
   'schools',(select coalesce(jsonb_agg(jsonb_build_object('id',s.id,'name',s.name) order by s.name),'[]') from schools s where s.id=any(sch)),
   'rows',coalesce((select jsonb_agg(jsonb_build_object('school_id',g.school_id,'school',sc.name,'user_id',a.user_id,'name',private._sv_name(a.user_id),'program_id',g.id,'program',g.title,'mode',g.mode,

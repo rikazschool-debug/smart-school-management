@@ -593,7 +593,7 @@ declare cid uuid; org uuid := coalesce(school_org(_school), _org); owner uuid :=
   end loop;
   perform sync_derived_group(cid);
   for u in select user_id from conversation_members where conversation_id=cid and user_id<>auth.uid() and left_at is null loop
-    perform _notify(u, _school, 'group', 'أُضفت إلى مجموعة: ' || btrim(_title), null, _conv_link(cid), 'grp-add:' || cid || ':' || u);
+    perform _notify(u, _school, 'group', 'أُضفت إلى مجم��عة: ' || btrim(_title), null, _conv_link(cid), 'grp-add:' || cid || ':' || u);
   end loop;
   perform _audit(org, _school, cid, null, 'group_create', jsonb_build_object('title', _title, 'mode', _membership_mode, 'members', (select count(*) from conversation_members where conversation_id=cid)));
   return cid;
@@ -773,7 +773,7 @@ declare c record; n int; u uuid; begin
   insert into circular_recipients(circular_id, user_id, first_version, ack_required_version)
     select _id, a, 1, case when c.requires_ack then 1 else null end from _circular_audience(c.school_id, c.audience) a on conflict do nothing;
   get diagnostics n = row_count;
-  if n = 0 then raise exception 'لا يوجد مستلمون مطابقون للجمهور المحدد'; end if;
+  if n = 0 then raise exception 'لا يوجد مستلمون مطابقون للجمه��ر المحدد'; end if;
   insert into circular_versions(circular_id, version, title, body, requires_ack, ack_due, audience, published_by) values (_id, 1, c.title, c.body, c.requires_ack, c.ack_due, c.audience, auth.uid());
   update circulars set status='published', version=1, published_at=now() where id=_id;
   for u in select user_id from circular_recipients where circular_id=_id and user_id<>auth.uid() loop

@@ -28,7 +28,7 @@ declare g record; h record; pol record; fid uuid := gen_random_uuid(); p text; b
   if (select count(*) from files f where f.source_type='feedback' and f.source_id=_grade) >= 5 then raise exception 'الحد الأقصى 5 مرفقات للملاحظات'; end if;
   select * into pol from _file_policy(h.school_id);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
-  if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
+  if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد الم��موح (% ميغابايت)', pol.max_bytes/1048576; end if;
   p := h.school_id || '/' || fid;
   insert into files(id, school_id, storage_path, name, mime_type, size_bytes, source_type, source_id, category) values (fid, h.school_id, p, left(_name,200), _mime, _size, 'feedback', _grade, 'feedback');
   if g.published_at is not null then

@@ -93,7 +93,7 @@ begin
   end if;
   res := public.scan_attendance(_school, tok);
   if res->>'result' in ('present','late') then
-    perform public._att_event(_school, 'day', (select a.id from attendance_days a where a.student_id=_student and a.date=public.school_today()), 'search_checkin', null, null, 'تسجيل بالبحث بالاسم/الرقم');
+    perform public._att_event(_school, 'day', (select a.id from attendance_days a where a.student_id=_student and a.date=public.school_today()), 'search_checkin', null, null, 'تسجيل بالبحث بالاسم/الرق��');
   end if;
   return res;
 end $$;

@@ -248,7 +248,7 @@ try {
     const t3 = await ins("adm_tasks", { school_id: S, title: "حد-3", assignee: te.id, assigner: vp.id, due_date: day(-2), status: "new" });
     const r = await rule("حد", "adm.task.overdue", cond(["assigner"], "حد يومي")); await go(r); await tick(); await tick();
     const dj = ((await admin.from("au_jobs").select("id,next_at,status,path").eq("rule_id", r).like("path", "c%")).data ?? []) as any[];
-    check("over the cap: 1 delivered, 2 deferred to tomorrow 07:00 Riyadh (none dropped)", (await notes(vp.id, "��د يومي")).length === 1 && dj.length === 2 && dj.every((j) => j.status === "queued" && new Date(j.next_at).getTime() > Date.now()), dj);
+    check("over the cap: 1 delivered, 2 deferred to tomorrow 07:00 Riyadh (none dropped)", (await notes(vp.id, "حد يومي")).length === 1 && dj.length === 2 && dj.every((j) => j.status === "queued" && new Date(j.next_at).getTime() > Date.now()), dj);
     check("deferral is logged", (await skips(r)).filter((s) => s.reason === "cap:deferred_next_day").length === 2);
     const mon = (await owner.c.rpc("au_monitor", { _org: org })).data as any;
     check("monitor shows deferred-by-cap count and skip reasons", mon?.deferred_cap >= 2 && (mon?.skips_24h?.["cap:deferred_next_day"] ?? 0) >= 2, [mon?.deferred_cap, mon?.skips_24h]);

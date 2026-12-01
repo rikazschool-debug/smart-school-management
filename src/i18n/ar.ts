@@ -88,7 +88,7 @@ export const ar: Dict = {
   "auth.usernameOrEmail": "اسم المستخدم أو البريد",
   "auth.email": "البريد الإلكتروني",
   "auth.password": "كلمة المرور",
-  "auth.submitSignUp": "إنشاء الحساب",
+  "auth.submitSignUp": "إنشاء الح��اب",
   "auth.sendLink": "إرسال الرابط",
   "auth.haveAccount": "لدي حساب",
   "auth.inviteSignUp": "إنشاء حساب للدعوة",
