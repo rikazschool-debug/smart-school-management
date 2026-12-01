@@ -630,7 +630,7 @@ const ar: Record<string, string> = {
   "ws22.pc.formbuilder.39": "منشور",
   "ws22.pc.formbuilder.40": "مؤرشف",
   "ws22.pc.formbuilder.41": "حقل إضافي",
-  "ws22.pc.needs.1": "لدى مسؤول المشتري��ت",
+  "ws22.pc.needs.1": "لدى مسؤول المشتريات",
   "ws22.pc.needs.2": "منفّذ بالكامل",
   "ws22.pc.needs.3": "مغلق بتنفيذ جزئي",
   "ws22.pc.needs.4": "طلبات الاحتياج",

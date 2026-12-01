@@ -40,7 +40,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
   {"title":"العمل","fields":[{"key":"work_kind","label":"نوع العمل","type":"select","required":true,"options":["تحضير","ورقة عمل","اختبار","واجب","أخرى"]},{"key":"work_ref","label":"مرجع العمل الأصلي","type":"text","required":true,"help":"رابط أو معرّف السجل الأصلي؛ لا يُنسخ"}]},
   {"title":"الملاحظة","fields":[{"key":"observation","label":"الملاحظة","type":"textarea","required":true},{"key":"needs","label":"هل يلزم استكمال؟","type":"select","required":true,"options":["لا يلزم استكمال","يلزم استكمال"]},{"key":"needed","label":"المطلوب استكماله","type":"textarea","required":true,"when":{"field":"needs","eq":"يلزم استكمال"}},{"key":"due","label":"موعد الاستكمال","type":"date","required":true,"when":{"field":"needs","eq":"يلزم استكمال"}}]}]}',
  '{"create":"المشرف","review":"المشرف","approve":"لا يوجد اعتماد","view":"المعلم والمدير","export":"المشرف"}',
- 'يبقى العمل الأصلي دون تغيير','ملاحظة مراج��ة'),
+ 'يبقى العمل الأصلي دون تغيير','ملاحظة مراجعة'),
 ('pd_need','الاحتياج التدريبي','توثيق احتياج مهني من مصدر موثّق','need',false,
  '{"teacher":true,"create":["supervisor","principal","teacher"],"approve":"principal","sections":[
   {"title":"المصدر","fields":[{"key":"source","label":"مصدر الاحتياج","type":"select","required":true,"options":["زيارة","تحليل نتائج","مر��جعة أعمال","طلب المعلم","احتياج تخصصي معتمد"]},{"key":"source_ref","label":"مرجع المصدر","type":"text","required":true}]},

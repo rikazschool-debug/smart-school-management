@@ -138,7 +138,7 @@ try {
     ["meeting invites student", await pr.c.rpc("adm_meeting_save", { _id: null, _school: S, _d: { title: "x", starts_at: at, mode: "virtual", members: [st.id] }, _rev: null, _client: null })],
     ["meeting invites other org", await pr.c.rpc("adm_meeting_save", { _id: null, _school: S, _d: { title: "x", starts_at: at, mode: "virtual", members: [prB.id] }, _rev: null, _client: null })],
     ["principal org scope", await pr.c.rpc("adm_meeting_save", { _id: null, _school: S, _d: { title: "x", starts_at: at, mode: "virtual", scope: "org", members: [t.id] }, _rev: null, _client: null })],
-    ["edit sent w/o reason", await pr.c.rpc("adm_meeting_save", { _id: m.id, _school: S, _d: { title: "تغيير", starts_at: at, mode: "virtual", members: [t.id] }, _rev: 2, _client: null })],
+    ["edit sent w/o reason", await pr.c.rpc("adm_meeting_save", { _id: m.id, _school: S, _d: { title: "تغ��ير", starts_at: at, mode: "virtual", members: [t.id] }, _rev: 2, _client: null })],
     ["stale rev", await pr.c.rpc("adm_meeting_cancel", { _id: m.id, _reason: "x", _rev: 1 })],
     ["cancel no reason", await pr.c.rpc("adm_meeting_cancel", { _id: m.id, _reason: "", _rev: 2 })],
     ["rsvp bad value", await t.c.rpc("adm_meeting_rsvp", { _id: m.id, _rsvp: "maybe-ish", _note: null })],

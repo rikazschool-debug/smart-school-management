@@ -12,7 +12,7 @@ import { formatAcademicYear } from "@/lib/academic-year";
 import { useSchoolYears, YEAR_STATUS } from "@/components/school-years";
 import { useWorkspaceYear } from "@/lib/workspace-year";
 
-const ACT: Record<string, string> = { promote: "تر��ية", repeat: "بقاء في نفس الصف", graduate: "تخرج", exclude: "استبعاد من الدفعة" };
+const ACT: Record<string, string> = { promote: "ترقية", repeat: "بقاء في نفس الصف", graduate: "تخرج", exclude: "استبعاد من الدفعة" };
 type Pick = { action: string; section: string; receiving?: string };
 
 /** «استيراد وترقية الطلاب»: preview from a source year, one decision per student, applied only by promo_apply. */

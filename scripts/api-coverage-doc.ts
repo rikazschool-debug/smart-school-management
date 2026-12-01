@@ -21,7 +21,7 @@ try {
   const opl: Record<string, string> = { read: "قراءة", create: "إضافة", update: "تعديل", cancel: "إلغاء طلب" };
   const L: string[] = [];
   L.push("# مصفوفة تغطية واجهات API في ركاز", "", `مولّدة آليًا من دليل الموارد الفعلي على قاعدة الاختبار بتاريخ ${new Date().toISOString().slice(0, 10)} (scripts/api-coverage-doc.ts). لا تُحرَّر يدويًا.`, "");
-  L.push(`- أقسام الصلاحيات المحصورة: ${secs.length} قسمًا فرعيًا ضمن ${parents.size} قسمًا رئيسيًا، إضافة إلى ${cov.filter((x) => x.section.startsWith("_owner")).length} أقسام خاصة بلوحة المالك.`);
+  L.push(`- أق��ام الصلاحيات المحصورة: ${secs.length} قسمًا فرعيًا ضمن ${parents.size} قسمًا رئيسيًا، إضافة إلى ${cov.filter((x) => x.section.startsWith("_owner")).length} أقسام خاصة بلوحة المالك.`);
   L.push(`- الأقسام في الدليل: ${cov.length} — مغطاة ${cov.filter((x) => x.status === "covered").length} (منها جزئيًا ${cov.filter((x) => x.status === "covered" && x.withheld).length})، مستبعدة بسبب موثق ${cov.filter((x) => x.status === "excluded").length}، غير مسجلة ${d.unregistered.length}.`);
   L.push(`- موارد API: ${res.length} (المدارس ${res.filter((r) => r.area === "school").length}، الإدارة المركزية ${res.filter((r) => r.area === "central").length}).`, "");
   L.push("## الموارد", "", "| المنطقة | القسم الرئيسي | القسم الفرعي | المورد | نقطة الوصول | العمليات | الحقول (● حساس) | قسم المنصة | ملاحظات |", "|---|---|---|---|---|---|---|---|---|");

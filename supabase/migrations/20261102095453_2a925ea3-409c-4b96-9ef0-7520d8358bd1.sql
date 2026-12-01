@@ -372,7 +372,7 @@ declare t adm_tasks; ch jsonb := '{}'; begin
   if t.status<>'new' and coalesce(btrim(_reason),'')='' then raise exception 'اكتب سبب التعديل بعد بدء التنفيذ'; end if;
   update adm_tasks set assignee=coalesce(_assignee, assignee), due_date=coalesce(_due, due_date), participants=array_remove(participants, coalesce(_assignee, assignee)), rev=rev+1, updated_at=now() where id=_id;
   perform _adm_log(t.school_id, 'task', t.id, 'changed', ch || jsonb_build_object('reason', nullif(btrim(_reason),'')));
-  perform _notify(coalesce(_assignee, t.assignee), t.school_id, 'admin', 'تغيير ف�� تكليف: ' || t.title, coalesce(nullif(btrim(_reason),''), ''), '/app/admin/tasks/' || t.id, 'adm:task:' || t.id || ':u' || (t.rev+1));
+  perform _notify(coalesce(_assignee, t.assignee), t.school_id, 'admin', 'تغيير في تكليف: ' || t.title, coalesce(nullif(btrim(_reason),''), ''), '/app/admin/tasks/' || t.id, 'adm:task:' || t.id || ':u' || (t.rev+1));
   if _assignee is not null and _assignee<>t.assignee then
     perform _notify(t.assignee, t.school_id, 'admin', 'نُقل تكليف إلى زميل: ' || t.title, coalesce(nullif(btrim(_reason),''), ''), '/app/admin/tasks/' || t.id, 'adm:task:' || t.id || ':u' || (t.rev+1) || ':old');
   end if;

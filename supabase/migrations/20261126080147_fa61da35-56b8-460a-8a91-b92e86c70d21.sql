@@ -66,7 +66,7 @@ language sql immutable set search_path=public as $$
  ('au_control','مركز الأتمتة — المراجعة والتحكم',3,'reject','رفض القواعد أو إعادتها مع السبب',3),
  ('au_control','مركز الأتمتة — المراجعة والتحكم',3,'activate','تفعيل القواعد (مدير المدرسة أو الوكيل فقط)',4),
  ('au_control','مركز الأتمتة — المراجعة والتحكم',3,'pause','إيقاف القواعد',5),
- ('au_control','م��كز الأتمتة — المراجعة والتحكم',3,'rerun','إعادة تشغيل القواعد',6),
+ ('au_control','مركز الأتمتة — المراجعة والتحكم',3,'rerun','إعادة تشغيل القواعد',6),
  ('au_control','مركز الأتمتة — المراجعة والتحكم',3,'retry','إعادة محاولة العمليات الفاشلة',7)
 $$;
 
@@ -77,7 +77,7 @@ create function public.perm_catalog() returns jsonb language sql stable security
        from (select sec, min(sec_label) sl, min(o) o, jsonb_agg(act order by ao) acts, jsonb_object_agg(act,label) labs from _au_perm_list() group by sec) q)
  select jsonb_set(jsonb_set(b.c,'{sections}', coalesce(b.c->'sections','[]'::jsonb) || s.j
           || jsonb_build_array(jsonb_build_object('key','au_settings_info','label','مركز الأتمتة — الإعدادات والإيقاف الطارئ','parent','automation','actions','[]'::jsonb,'scopes','[]'::jsonb,
-             'locked_reason','إعدادات المحرك والإيقاف الطارئ لمدير النظام فقط ولا تُفوَّض'))),
+             'locked_reason','إعدادات المحرك والإيقاف الطارئ لمدير النظام فق�� ولا تُفوَّض'))),
         '{areas}', coalesce(b.c->'areas','[]'::jsonb) || '[{"key":"automation","label":"مركز الأتمتة الذكية"}]'::jsonb)
  from b, s
 $$;

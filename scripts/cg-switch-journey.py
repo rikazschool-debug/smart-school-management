@@ -14,7 +14,7 @@ async def sender_of(p):
     li = p.locator("li", has_text=STU).first
     try: await li.wait_for(timeout=20000)
     except Exception:
-        c = p.locator("button", has_text="أول متوسط / أ")
+        c = p.locator("button", has_text="أو�� متوسط / أ")
         if await c.count(): await c.first.click()
         await li.wait_for(timeout=15000)
     return await li.inner_text()

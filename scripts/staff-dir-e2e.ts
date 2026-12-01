@@ -24,7 +24,7 @@ try {
   const oc = await as("owner");
   org = must(await oc.rpc("create_organization", { _org_name: "مجموعة تجربة الدليل", _school_name: "مدرسة الدليل" })) as string;
   const S = must(await admin.from("schools").select("id").eq("org_id", org).single())!.id; tr.addSchool(S);
-  const S2 = must(await admin.from("schools").insert({ org_id: org, name: "فرع آخر" }).select("id").single())!.id; tr.addSchool(S2);
+  const S2 = must(await admin.from("schools").insert({ org_id: org, name: "فرع آ��ر" }).select("id").single())!.id; tr.addSchool(S2);
   const mem = (u: string, role: string) => ({ user_id: users[u], org_id: org, school_id: S, role });
   must(await admin.from("memberships").insert([mem("pr", "principal"), mem("vp", "vice_principal"), mem("tc", "teacher"), mem("gd", "guardian"), mem("sa", "student_affairs")]));
   const tch = must(await admin.from("teachers").insert({ school_id: S, full_name: "معلم الدليل", user_id: users.tc, status: "active" }).select("id").single())!.id;
