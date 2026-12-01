@@ -138,7 +138,7 @@ begin
       into rows, tot from hr_leave_requests r join hr_employees e on e.id=r.employee_id join hr_leave_types ty on ty.id=r.type_id
       where r.org_id=_org and _hr_lv_ok(e.id,'view') and (sch is null or _hr_emp_school(e.id)=sch) and (st is null or r.status=st) and (fr is null or r.end_date >= fr) and (t is null or r.start_date <= t);
   when 'R15','R20' then
-    cols := '["الشهر","الإصدار","حالة المسير","اعتمد في","الموظفون","الإجمالي","الاستقطاعات","الصافي","القيد","الصرف"]';
+    cols := '["الشهر","الإصدار","حالة المسير","اعتمد في","الموظفون","الإجمالي","الاستقط��عات","الصافي","القيد","الصرف"]';
     select coalesce(jsonb_agg(jsonb_build_array(to_char(r.month,'YYYY-MM'),r.version,r.status,r.approved_at::date,(r.totals->>'employees')::int,(r.totals->>'gross')::numeric,(r.totals->>'deductions')::numeric,(r.totals->>'net')::numeric,
         coalesce(r.posting_status,'pending_link'),coalesce(r.payment_status,'pending_link')) order by r.month desc),'[]'),
       jsonb_build_object('gross',coalesce(sum((r.totals->>'gross')::numeric),0),'deductions',coalesce(sum((r.totals->>'deductions')::numeric),0),'net',coalesce(sum((r.totals->>'net')::numeric),0))

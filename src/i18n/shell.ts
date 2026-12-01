@@ -47,7 +47,7 @@ export const shellEn: Dict = {
   "طلبات الانضمام إلى المنصة ومراجعتها واتخاذ القرار بشأنها.": "Requests to join the platform: review and decide.",
   "إشعارات تصدرها المنصة للمجموعات والمستخدمين.": "Notices the platform sends to groups and users.",
   "اشتراكات المجموعات والأقسام المتاحة في كل باقة.": "Group subscriptions and the sections included in each plan.",
-  "بيانات المدارس والفروع التابعة للمجموعة وحالتها.": "Data and status of the group's schools and branches.",
+  "بيانات المدارس والفروع التابعة للمج��وعة وحالتها.": "Data and status of the group's schools and branches.",
   "المراحل والصفوف والشعب والأقسام والمواد التي يقوم عليها العمل الدراسي.": "The stages, grades, sections, departments and subjects that school work is built on.",
   "سجل الكادر التعليمي والإداري في الفرع مع الإسناد والوسوم.": "The branch's teaching and admin staff register with assignments and tags.",
   "المقررات الدراسية لكل شعبة وإسنادها إلى المعلمين.": "Courses for each section and their assignment to teachers.",
@@ -127,7 +127,7 @@ export const shellEn: Dict = {
   // crud / lists / pickers
   "— اختر —": "— Select —", "حقل": "Field", "مطلوب": "is required", "مطلوبة": "are required", "جارٍ الحفظ…": "Saving…", "حفظ": "Save", "تم الحفظ": "Saved", "تم الحذف": "Deleted",
   "لا توجد سجلات مطابقة للتصدير": "No matching records to export", "صُدّر": "Exported", "سجل": "records", "معطل": "inactive",
-  "لا توجد وسوم بعد — أضفها من صفحة المدارس (قاموس الوسوم)": "No tags yet. Add them from the Schools page (tag dictionary).", "تنزيل Excel": "Download Excel", "جارٍ التجهيز…": "Preparing…",
+  "لا توجد وسوم بعد — أضفها من صفحة المدارس (قاموس ال��سوم)": "No tags yet. Add them from the Schools page (tag dictionary).", "تنزيل Excel": "Download Excel", "جارٍ التجهيز…": "Preparing…",
   "يفتح نافذة الطباعة في المتصفح": "Opens the browser print dialog", "طباعة": "Print", "إضافة": "Add", "ابحث في": "Search", "الوسم": "Tag", "الوسوم: لا توجد بعد": "Tags: none yet", "الوسم: الكل": "Tag: all",
   "الفلاتر": "Filters", "فلاتر": "Filters", "جارٍ التحديث…": "Refreshing…", "التحديد": "Selection", "جميع النتائج": "All results", "محدد": "selected", "تحديد هذه الصفحة": "Select this page",
   "تحديد جميع النتائج": "Select all results", "إلغاء التحديد": "Clear selection", "صيغة التصدير": "Export format", "تصدير المحددين": "Export selected", "لا نتائج مطابقة": "No matching results",

@@ -73,7 +73,7 @@ check("daily check: one «due soon» and one «late» notice, no repeats", n.fil
 const on = must(await owner.c.from("notifications").select("title").eq("school_id", S).like("dedupe_key", "sf_late_sum:%"), "owner") as any[];
 check("owner gets one daily overdue summary", on.length === 1, on);
 const col = must(await admin.from("sf_collections").select("id").eq("student_id", P).single(), "col")!.id;
-must(await owner.c.rpc("sf_reverse", { _student: P, _collection: col, _reason: "��ختبار الإلغاء" }), "reverse");
+must(await owner.c.rpc("sf_reverse", { _student: P, _collection: col, _reason: "اختبار الإلغاء" }), "reverse");
 n = await mine();
 check("guardian gets a cancellation notification", n.filter((x) => x.title === "إلغاء دفعة").length === 1, n);
 const tn = must(await teacher.c.from("notifications").select("id").eq("school_id", S).like("dedupe_key", "sf_%"), "teacher notifs") as any[];

@@ -70,3 +70,57 @@ it('reversal preserves the collection, allocations and append-only history',asyn
 it('guardian reads only linked children, student and foreign branch staff cannot see finance',async()=>{await user(6);expect((await rpc<{student:{id:string}}>('sf_get',[id(70),id(30)])).student.id).toBe(id(70));await expect(rpc('sf_get',[id(72),id(30)])).rejects.toThrow();await user(7);await expect(rpc('sf_get',[id(70),id(30)])).rejects.toThrow();await user(2);await expect(rpc('sf_get',[id(71),id(31)])).rejects.toThrow();await user();});
 it('anonymous direct access and internal helper execution are denied',async()=>{await db.exec('reset role;set role anon');await expect(db.exec(`select sf_get('${id(70)}')`)).rejects.toThrow('permission denied');await user(2);await expect(db.exec(`select _sf_refresh('${id(70)}')`)).rejects.toThrow('permission denied');await expect(db.exec('select * from sf_obligations')).rejects.toThrow('permission denied');await user();});
 it('mapping setup cannot activate Wafeq or store a secret',async()=>{await expect(rpc('sf_mapping_save',[id(11),{api_key:'never-store'}])).rejects.toThrow('مفاتيح');await rpc('sf_mapping_save',[id(11),{organization_ref:'QA-org',tuition_account:'QA-account'}]);expect((await rpc<{integration:{mode:string}}>('sf_setup',[id(11)])).integration.mode).toBe('disabled');});
+
+it('closed-year setup rejects owner tuition edits using the applied migration', async () => {
+  await db.exec('reset role; alter table academic_years add column status text default \'current\';');
+  await db.exec(readFileSync(new URL('../../supabase/migrations/20261201103838_997f617a-d430-4036-baae-b07921158f30.sql', import.meta.url), 'utf8'));
+  // Apply the follow-up correction exactly as deployed, so ambiguous SQL aliases regress here.
+  await db.exec(readFileSync(new URL('../../supabase/migrations/20261201104121_01ab8e05-c74b-4b64-a813-0fe997f8bfbd.sql', import.meta.url), 'utf8'));
+  await inspect("update academic_years set status='closed' where id=$1", [id(30)]);
+  await user();
+  await expect(rpc('sf_setup_save', [id(11), 'price', { ...price(), id: tuition, term1: 99 }])).rejects.toThrow('العام مغلق');
+});
+it('closed-year transport edits cannot bypass the lock', async () => {
+  await user();
+  await expect(rpc('sf_setup_save', [id(11), 'price', { ...price('transport'), id: transport, term1: 99 }])).rejects.toThrow('العام مغلق');
+});
+it('closed-year bulk price edits cannot bypass the lock', async () => {
+  await expect(inspect('update sf_prices set term1=99 where year_id=$1', [id(30)])).rejects.toThrow('العام مغلق');
+});
+it('closed-year destination refuses copy even if all prices already exist', async () => {
+  await user();
+  await expect(rpc('sf_copy_prices', [id(11), id(32), id(30)])).rejects.toThrow('العام مغلق');
+});
+it('closed-year source remains usable for copying into an open year', async () => {
+  await user();
+  expect(await rpc('sf_copy_prices', [id(11), id(30), id(32)])).toBe(1);
+  expect((await inspect<{ status: string }>('select status from sf_prices where year_id=$1 and kind=\'transport\'', [id(32)])).rows[0]?.status).toBe('draft');
+});
+it('discount creation and old-scope changes are frozen for closed schools', async () => {
+  await user();
+  await expect(rpc('sf_setup_save', [id(11), 'discount', discountInput('Closed setup')])).rejects.toThrow('العام مغلق');
+  await expect(rpc('sf_setup_save', [id(11), 'discount', { ...discountInput('Changed scope'), id: discount, school_ids: [id(12)] }])).rejects.toThrow('العام مغلق');
+  const d = await rpc<string>('sf_setup_save', [id(12), 'discount', discountInput('Open school', { school_ids: [id(12)] })]);
+  expect(d).toMatch(/^[a-f0-9-]{36}$/);
+});
+it('accountant collects 400 of 1000 in a closed year with one receipt and unchanged original price', async () => {
+  await db.exec('reset role');
+  await db.exec(`create function _adm_name(uuid) returns text language sql as $$select 'Test employee'$$; create table sf_counters(org_id uuid,kind text,n bigint,primary key(org_id,kind)); alter table students add column national_id text;`);
+  const phase3 = readFileSync(new URL('../lib/student-finance/phase3.sql', import.meta.url), 'utf8');
+  await db.exec(phase3.slice(phase3.indexOf('create table public.sf_receipts'), phase3.indexOf('create function public._sf_receipt_json')));
+  await db.exec(`insert into academic_years(id,school_id,name,status) values('${id(33)}','${id(11)}','Exact closed cycle','current');`);
+  await user();
+  const priceId = await rpc<string>('sf_setup_save', [id(11), 'price', { ...price(), year_id: id(33), term1: 1000, term2: 0 }]);
+  await inspect(`insert into sf_obligations(id,student_id,school_id,year_id,term,kind,price_id,price_snapshot,original,amount) select $1,$2,school_id,year_id,1,'tuition',id,to_jsonb(p),1000,1000 from sf_prices p where id=$3`, [id(200), id(72), priceId]);
+  await inspect("update academic_years set status='closed' where id=$1", [id(33)]);
+  const before = (await inspect('select * from sf_prices where id=$1', [priceId])).rows[0];
+  await user(2);
+  const payload = { method: 'cash', paid_at: '2026-12-01', allocations: [{ obligation_id: id(200), amount: '400.00' }] };
+  const c = await rpc<string>('sf_collect', [id(72), id(201), payload]);
+  expect(await rpc('sf_collect', [id(72), id(201), payload])).toBe(c);
+  const balance = (await inspect<{ remaining: string }>("select _sf_balance($1)->>'remaining' remaining", [id(200)])).rows[0];
+  expect(Number(balance?.remaining)).toBe(600);
+  expect((await inspect('select * from sf_receipts where collection_id=$1', [c])).rows).toHaveLength(1);
+  expect((await inspect('select * from sf_prices where id=$1', [priceId])).rows[0]).toEqual(before);
+  expect(Number((await inspect<{ original: number }>('select original from sf_obligations where id=$1', [id(200)])).rows[0]?.original)).toBe(1000);
+});

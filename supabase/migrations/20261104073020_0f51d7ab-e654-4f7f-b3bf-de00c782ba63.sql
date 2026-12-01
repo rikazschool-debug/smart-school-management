@@ -407,7 +407,7 @@ create or replace function public.ad_summary(_org uuid, _school uuid default nul
 language plpgsql stable security definer set search_path=public as $$
 declare me uuid := auth.uid(); today date := (now() at time zone 'Asia/Riyadh')::date; r jsonb; st jsonb := null;
 begin
-  if not section_enabled(_org,'admissions') then raise exception '��لقسم معلّق لمؤسستك' using errcode='42501'; end if;
+  if not section_enabled(_org,'admissions') then raise exception 'القسم معلّق لمؤسستك' using errcode='42501'; end if;
   with v as (select a.* from ad_applications a where a.org_id=_org and (_school is null or a.school_id=_school) and _ad_read(a, me))
   select jsonb_build_object(
     'total',count(*),'new',count(*) filter (where status='new'),'unassigned',count(*) filter (where assignee is null and status not in ('accepted','rejected','withdrawn','closed')),

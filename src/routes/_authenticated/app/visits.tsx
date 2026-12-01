@@ -112,7 +112,7 @@ function Page() { const tr = useT();
             {a.items.map((it) => { const c = "c" + ++n; return <div key={c} className="flex justify-between gap-2 border-t py-1.5 text-sm"><span>{it}{view.notes[c] ? ` — ${view.notes[c]}` : ""}</span><b>{view.scores[c] ?? "—"}</b></div>; })}
           </section>))}
         {view.summary && <p className="mb-3 whitespace-pre-wrap rounded-md border p-3 text-sm">{view.summary}</p>}
-        {(view.subject || view.visit_type) && <p className="mb-2 text-sm">{[view.subject, view.section, view.visit_type].filter(Boolean).join(" �� ")}</p>}
+        {(view.subject || view.visit_type) && <p className="mb-2 text-sm">{[view.subject, view.section, view.visit_type].filter(Boolean).join(" · ")}</p>}
         {view.improvement_plan && <p className="mb-2 whitespace-pre-wrap rounded-md border p-3 text-sm"><b>{tr("ws19.visits.45")}</b> {view.improvement_plan}{view.follow_up && tr("ws19.visits.46", { follow_up: String(view.follow_up) })}</p>}
         <p className="mb-3 text-sm">{tr("ws19.visits.47", { p: String(view.version ?? 1) })} <b>{visitPercent(view.scores) ?? "—"}%</b></p>
         <div className="flex flex-wrap gap-2">

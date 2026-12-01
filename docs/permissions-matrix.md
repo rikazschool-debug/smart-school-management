@@ -2,6 +2,8 @@
 
 Enforced in the database (RLS + SECURITY DEFINER RPCs). The UI only mirrors it.
 
+2026-12-01 (closed-year financial setup, test only): sf_prices and sf_discounts setup writes now refuse closed school years even for org_owner, including old/new discount scopes, bulk writes, price due dates, and copy destinations. Closed-year copy sources stay readable. New internal guard/trigger helpers are service-role-only; existing authenticated setup RPC authority remains owner-only. Collection/receipt permissions are unchanged; live rolled-back owner repayment gives 1,000−400=600 with one internal receipt, and an isolated delegated accountant test verifies the same rule. No RLS widening, role changes, production updates or publishing.
+
 2026-12-01 (stages/grades redesign, test project only): school_year_structure is invoker/RLS-bound and checks the exact school/year plus year_allowed. New school_year_stages has authenticated read only for school members with year access; no direct authenticated writes. school_year_structure_add intentionally uses authenticated SECURITY DEFINER execution as an owner-only, audited, atomic RPC, checking is_org_owner, school kind, open-year identity and stage membership before writes. Anon execution is revoked. Empty new-year allocations do not imply all grades; historical effective allocations and section links are preserved. Existing role defaults and memberships are unchanged.
 
 2026-12-01 (partial year acceptance): workspace selection never grants authority. New workspace_day_allowed preserves existing attendance gates and hides denied closed-year dates; family_attendance additionally requires a live enrollment. Grade period/plan/book table reads add restrictive year access, with books deriving their year from period_id. homework_list_year keeps hw_staff and year_allowed checks before pagination/counts. Both new SECURITY DEFINER functions intentionally retain authenticated EXECUTE (boolean-only policy helper and guarded list RPC); anon EXECUTE is absent. Existing finance RPCs and balances remain unchanged and their closed-year coverage is still incomplete. No production or role-default changes.
@@ -52,7 +54,7 @@ Follow-up: homework creation uses the same scoped cache dimensions and explicit 
 | Users & roles page, invite, resend/revoke, activate/deactivate, change role | ✔ own org only (`invite_member`, `set_membership_active`, `change_member_role`) | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ |
 | Request a login account for an academic record | approves (`decide_account_request`) | request (teacher/guardian/student) | request (as school manager) | ✘ | ✘ | request (guardian/student) | ✘ | ✘ | ✘ | ✘ |
 | Create manual group | ✔ branch or across branches | ✔ own school only | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ |
-| Add members to a manual group | ✔ | ✔ own school | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ |
+| Add members to a manual group | ✔ | ✔ own school | ✘ | ✘ | ✘ | ✘ | ��� | ✘ | ✘ | ✘ |
 | Automatic class groups / allowed private chats | unchanged | unchanged | unchanged | unchanged | unchanged | unchanged | unchanged | unchanged | unchanged | ✘ |
 | Courses visible | all | school | school | **own department's courses only** (none without a department) | assigned teachers' | school | own (+ day substitute) | own section | ✘ | via admin context |
 | Student records | all | school | school | ✘ | assigned teachers' students | school | own sections | self / own children | ✘ | via admin context |
@@ -671,7 +673,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 | منح/إلغاء التفويضات | — | — | — | — | — | فقط |
 | إنشاء سجل | داخل إسناد ساري ولمعلميه | نماذج المعلم لنفسه | نماذج المدير | — | — | قراءة |
 | تعديل مسودة/مستكمل | صاحبه ما دام الإسناد ساريًا | صاحبه | صاحبه أو المستلَم | — | — | — |
-| طلب استكمال / اعتماد | لا | لا | ما لم يكتبه | — | في ن��اقه ومدته، ولا ما كتبه | إن كان الكاتب المدير، ومحاضر المجموعة |
+| طلب استكمال / اعتماد | لا | لا | ما لم يكتبه | — | في نطاقه ومدته، ولا ما كتبه | إن كان الكاتب المدير، ومحاضر المجموعة |
 | اطلاع وتعقيب | — | صاحب السجل بعد الإرسال | — | — | — | — |
 | إصدار النماذج المشتركة | — | — | يقترح تخصيص فرعه (مسودة) | — | مفوَّض النماذج ينشر ما لم يُعدّه | يعدّ ويرسل؛ لا ينشر ما أعدّه |
 | بعد انتهاء الإسناد | لا وصول (إلا تفويض قراءة محدد) | — | يسلّم المتابعات | — | — | يسلّم ويمنح قراءة |

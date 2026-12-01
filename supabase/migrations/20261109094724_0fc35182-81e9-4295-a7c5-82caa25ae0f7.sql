@@ -226,7 +226,7 @@ declare r jsonb; begin
 end $$;
 
 create or replace function public.mq_export_log(_org uuid, _what text, _rows int) returns void language plpgsql security definer set search_path=public as $$
-begin if not _mq_any(_org,'export') then raise exception 'غير مصر��'; end if; perform _mq_log(_org,'export',null,jsonb_build_object('what',left(_what,40),'rows',_rows)); end $$;
+begin if not _mq_any(_org,'export') then raise exception 'غير مصرح'; end if; perform _mq_log(_org,'export',null,jsonb_build_object('what',left(_what,40),'rows',_rows)); end $$;
 
 create or replace function public.mq_rec_ticket(_call uuid, _mode text) returns text language plpgsql security definer set search_path=public, extensions as $$
 declare c mq_calls; tok text; begin
