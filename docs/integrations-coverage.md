@@ -51,7 +51,7 @@
 | المدارس | شؤون الطلاب | التوجيه الطلابي | برامج التوجيه الطلابي (`guidance_programs`) | `/api/public/v1/guidance_programs` | قراءة | `id` `school_id` `kind` `domain` `title` `objectives` `start_date` `end_date` `status` `participants` `updated_at` | — | البرامج العامة فقط؛ ملفات الطلاب والجلسات والفئة المستهدفة والنتائج النصية لا تظهر |
 | المدارس | شؤون الطلاب | رعاية الموهوبين | برامج رعاية الموهوبين (`gifted_programs`) | `/api/public/v1/gifted_programs` | قراءة | `id` `school_id` `kind` `title` `domain` `organizer` `audience` `starts_on` `ends_on` `apply_by` `seats` `needs_consent` `source_url` `status` `updated_at` | — | البرامج المفتوحة والمغلقة فقط؛ الترشيحات والمشاركون والخطط والأعمال لا تظهر |
 | المدارس | شؤون الطلاب | الصحة المدرسية | التقويم الصحي التوعوي (`health_calendar`) | `/api/public/v1/health_calendar` | قراءة | `id` `title` `starts_on` `ends_on` `description` `source_url` `updated_at` | — | تقويم مرجعي موحد لا يحتوي بيانات طلاب |
-| المدارس | شؤون الطلاب | الصحة المدرسية | مؤشرات العيادة المدرسية (مجمعة) (`health_stats`) | `/api/public/v1/health_stats` | قراءة | `id` `school_id` `month` `kind` `visits` `suppressed` | — | أعداد شهرية لكل مدرسة فقط؛ لا أسماء ولا تفاصيل صحية، والأعداد الأقل من 5 تحجب |
+| المدارس | شؤون الطلاب | الصحة المدرسية | مؤشرات العيادة المدرسية (مج��عة) (`health_stats`) | `/api/public/v1/health_stats` | قراءة | `id` `school_id` `month` `kind` `visits` `suppressed` | — | أعداد شهرية لكل مدرسة فقط؛ لا أسماء ولا تفاصيل صحية، والأعداد الأقل من 5 تحجب |
 | المدارس | شؤون الطلاب | زيارات أولياء الأمور | مؤشرات زيارات أولياء الأمور (مجمعة) (`guardian_visit_stats`) | `/api/public/v1/guardian_visit_stats` | قراءة | `id` `school_id` `month` `reason_cat` `status` `visits` `suppressed` | — | أعداد شهرية فقط؛ لا أسماء ولا مواعيد فردية، والأعداد الأقل من 5 تحجب |
 | المدارس | شؤون الطلاب | البوابة والاستئذان | المفوضون بالاستلام (`authorized_pickups`) | `/api/public/v1/authorized_pickups` | قراءة | `id` `school_id` `student_id` ●`full_name` `relationship` ●`phone` ●`national_id` `active` `created_at` | — |  |
 | المدارس | الأنشطة والفعاليات | الفعاليات والرحلات والدورات | الأنشطة والفعاليات (`events`) | `/api/public/v1/events` | قراءة | `id` `school_id` `kind` `title` `description` `category` `location` `mode` `audience` `reg_opens` `reg_closes` `capacity` `status` `published_at` `updated_at` | — |  |
@@ -172,7 +172,7 @@
 | الجدول المدرسي — عرض المدرسة كاملة (`school_schedule`) | مغطى | الجداول الدراسية المعتمدة، حصص الجداول المعتمدة |
 | رسوم الطلاب والنقل (`student_finance`) | مغطى | الحسابات المالية (المستحقات)، السداد وسندات القبض، طلبات السداد الواردة، سندات القبض، النقل المدرسي، الخصومات المعتمدة، ملخص حسابات الطلاب لكل مدرسة، قوائم الرسوم المعتمدة |
 | خدمات الموظف الذاتية (`bt_my_employment`) | مستبعد | بيانات شخصية لصاحب الحساب |
-| خدمة الع��لاء (`customer_service`) | مستبعد | محتوى المحادثات وأرقام التواصل شخصية، والمحادثات على مستوى المجموعة دون ربط موثوق بالمدرسة |
+| خدمة العملاء (`customer_service`) | مستبعد | محتوى المحادثات وأرقام التواصل شخصية، والمحادثات على مستوى المجموعة دون ربط موثوق بالمدرسة |
 | التدريب والتطوير (`hr_training_info`) | مستبعد | قسم إرشادي بلا سجلات بيانات |
 | الصلاحيات والأدوار (`permissions_info`) | مستبعد | الصلاحيات لا تُتاح ولا تُعدّل عبر API |
 | التوجيه الطلابي (`student_guidance`) | مغطى جزئيًا | برامج التوجيه الطلابي — محجوب: ملفات الطلاب الإرشادية والجلسات والإجراءات والمتابعات والفئة المستهدفة والنتائج النصية |

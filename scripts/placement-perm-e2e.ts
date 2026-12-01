@@ -94,7 +94,7 @@ try {
   check("teacher cannot self grant", !!(await teacher.c.rpc("perm_role_save", { _org: org, _id: null, _name: "رفع ذاتي", _description: "", _grants: grants, _reason: "غير مسموح" })).error);
   must(await owner.c.rpc("perm_override_set", { _org: org, _user: other.id, _section: "people_family", _action: "edit", _effect: "grant", _scope: "branch", _reason: "توافق التفويض" }));
   check("existing record edit grant retains placement", !(await place(other.c, kid, s2)).error);
-  must(await owner.c.rpc("perm_override_set", { _org: org, _user: other.id, _section: "people_family", _action: "place", _effect: "deny", _scope: null, _reason: "منع مست��ل" }));
+  must(await owner.c.rpc("perm_override_set", { _org: org, _user: other.id, _section: "people_family", _action: "place", _effect: "deny", _scope: null, _reason: "منع مستقل" }));
   check("placement deny defeats bundled edit compatibility", !!(await place(other.c, kid, s1)).error);
   const catalog = must(await owner.c.rpc("perm_catalog"));
   check("academic years has independent real view/edit actions", catalog.sections.find((s: { key: string }) => s.key === "academic_years")?.actions.join(",") === "view,edit");

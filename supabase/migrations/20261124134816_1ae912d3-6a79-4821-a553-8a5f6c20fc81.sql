@@ -23,7 +23,7 @@ declare nm text; a jsonb:=coalesce(new.after_data,'{}'); b jsonb:=coalesce(new.b
   when 'discount_edit' then t:='تعديل خصم'; m:='عُدّل الخصم على '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||' إلى '||_sf_money((a->>'amount')::numeric)||'.';
   when 'discount_remove' then t:='إلغاء خصم'; m:='أُلغي خصم على '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||'.';
   when 'reprice' then t:='تعديل الرسوم الدراسية'; m:='عُدّلت '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||' من '||_sf_money((b->>'amount')::numeric)||' إلى '||_sf_money((a->>'amount')::numeric)||'.';
-  when 'due_apply' then t:='تعديل تاريخ الاستحقاق'; m:='أصبح تاريخ استحقاق '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||': '||coalesce(a->>'due_date','بلا تاريخ')||'.';
+  when 'due_apply' then t:='تعديل تاريخ ��لا��تحقاق'; m:='أصبح تاريخ استحقاق '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||': '||coalesce(a->>'due_date','بلا تاريخ')||'.';
   when 'transport_edit' then t:='تعديل اشتراك النقل'; m:='عُدّلت '||_sf_lbl('transport',ob.term)||' للطالب '||nm||' إلى '||_sf_money((a->>'amount')::numeric)||'.';
   when 'transport_exempt' then t:='إعفاء من رسوم النقل'; m:='أُعفي الطالب '||nm||' من '||_sf_lbl('transport',ob.term)||'.';
   when 'transport_cancel' then t:='إلغاء اشتراك النقل'; m:='أُلغي اشتراك النقل للطالب '||nm||' في '||case when ob.term=1 then 'الفصل الأول' else 'الفصل الثاني' end||'.';

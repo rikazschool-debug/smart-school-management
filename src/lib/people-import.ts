@@ -344,7 +344,7 @@ export function validate(kind: PKind, rows: RawRow[], lk: Lookups): CheckedRow[]
       const bd = parseDate(v["birth_date"] ?? ""); if (bd.err) e.push(`تاريخ الميلاد: ${bd.err}`); data["birth_date"] = bd.v;
       if (bd.hijri) notes.push(`تاريخ الميلاد هجري «${(v["birth_date"] ?? "").trim()}» حُوّل إلى ${bd.v} (تقويم أم القرى)`);
       const gn = norm(v["gender"]); data["gender"] = !gn ? null : ["ذكر", "male", "m"].map(norm).includes(gn) ? "male" : ["انثي", "أنثى", "female", "f"].map(norm).includes(gn) ? "female" : null;
-      if (gn && !data["gender"]) e.push("الجنس: ذكر أو أنثى");
+      if (gn && !data["gender"]) e.push("الجنس: ذكر ��و أنثى");
       const g = v["grade"] ?? "", s = v["section"] ?? "";
       if (g || s) {
         const key = `${norm(g)}|${norm(s)}`;

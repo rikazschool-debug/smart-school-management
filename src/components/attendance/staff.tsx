@@ -84,7 +84,7 @@ export function TodayTab({ ctx, canApprove, canRecord = false }: { ctx: Ctx; can
           <ul className="divide-y rounded-xl border bg-card">
             {review.data.map((d) => (
               <li key={d["id"]} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-sm">
-                <span><b>{d["student_name"]}</b> <span className="text-muted-foreground">�� {d["section"]}</span>{d["escalated_at"] && <Badge variant="outline" className="ms-2 border-warning text-warning" title={d["escalation_note"] ?? ""}>{tr("w27.0509")}</Badge>}</span>
+                <span><b>{d["student_name"]}</b> <span className="text-muted-foreground">— {d["section"]}</span>{d["escalated_at"] && <Badge variant="outline" className="ms-2 border-warning text-warning" title={d["escalation_note"] ?? ""}>{tr("w27.0509")}</Badge>}</span>
                 {canApprove && <span className="flex gap-1">
                   <Button size="sm" variant="outline" onClick={async () => { if (await ask(tr("w27.0523"))) { const r = await rpc("resolve_absence", { _day: d["id"], _status: "absent", _reason: null }, tr("w27.0524")); if (r.ok) refresh(); } }}>{tr("w27.0525")}</Button>
                   <Button size="sm" variant="ghost" onClick={async () => { const t = await askText(tr("w27.0526"), { required: true }); if (t) { const r = await rpc("resolve_absence", { _day: d["id"], _status: "excused", _reason: t }, tr("w27.0527")); if (r.ok) refresh(); } }}>{tr("w27.0387")}</Button>

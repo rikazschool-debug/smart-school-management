@@ -12,7 +12,7 @@ export const TRANSPORT_TYPES = [
 export const TRANSPORT_LABEL: Record<string, string> = Object.fromEntries(TRANSPORT_TYPES.map((t) => [t.value, t.label]));
 export const METHODS = [
   { value: "cash", label: "نقدًا" }, { value: "bank", label: "تحويل بنكي" }, { value: "mada", label: "مدى" },
-  { value: "credit_card", label: "ب��اقة ائتمانية" }, { value: "electronic", label: "دفع إلكتروني" }, { value: "other", label: "أخرى" },
+  { value: "credit_card", label: "بطاقة ائتمانية" }, { value: "electronic", label: "دفع إلكتروني" }, { value: "other", label: "أخرى" },
 ] as const;
 export const METHOD_LABEL: Record<string, string> = Object.fromEntries(METHODS.map((t) => [t.value, t.label]));
 export const PRICE_STATUS: Record<string, string> = { draft: "مسودة", approved: "معتمدة", inactive: "معطلة" };

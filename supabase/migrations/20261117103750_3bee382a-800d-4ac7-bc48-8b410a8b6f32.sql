@@ -85,7 +85,7 @@ begin
     {"title":"الإجراء","fields":[
       {"key":"action","label":"الإجراء","type":"text","required":true},
       {"key":"source_ref","label":"مصدر الإجراء","type":"text","help":"مثل: توصية زيارة، أو إجراء في خطة، أو قرار اجتماع."},
-      {"key":"owner","label":"المسؤول","type":"text","required":true},
+      {"key":"owner","label":"المسؤ��ل","type":"text","required":true},
       {"key":"due","label":"الموعد","type":"date","required":true},
       {"key":"state","label":"الحالة","type":"select","required":true,"options":["مفتوح","مُنجز","تعذّر الإغلاق"]},
       {"key":"evidence","label":"الشاهد","type":"textarea","required":true,"when":{"field":"state","eq":"مُنجز"}},

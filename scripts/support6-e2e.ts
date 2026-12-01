@@ -62,7 +62,7 @@ const asg = ((await t1.rpc("support_list", { _box: "assigned" })).data ?? []) as
 check("17 shows in «assigned to me» with department name", asg.some((r) => r.id === T && r.department_name === "الرياضيات h4x"));
 
 // department only, no assignee
-const o2 = await owner.rpc("support_open", { _school: S1, _title: "طلب للق��م", _body: "يتابعه قسم الرياضيات", _dept: MATH, _client_key: crypto.randomUUID() });
+const o2 = await owner.rpc("support_open", { _school: S1, _title: "طلب للقسم", _body: "يتابعه قسم الرياضيات", _dept: MATH, _client_key: crypto.randomUUID() });
 const un = ((await owner.rpc("support_list", { _box: "manage", _status: "unassigned", _dept: MATH })).data ?? []) as any[];
 check("18 department-only ticket in unassigned list filtered by department", !o2.error && un.some((r) => r.id === o2.data) && un.every((r) => r.department_name === "الرياضيات h4x"), o2.error);
 const tRead = await t1.rpc("support_get", { _ticket: o2.data });

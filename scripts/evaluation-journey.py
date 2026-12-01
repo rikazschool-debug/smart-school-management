@@ -101,7 +101,7 @@ async def main():
         await o.get_by_role("button", name="نشر إصدار جديد").click(); await confirm(o); await o.wait_for_timeout(2000)
         check("17 version 2 published, version 1 archived", await o.get_by_text("الإصدار 2 · 9 بند · منشور").count() == 1 and await o.get_by_text("الإصدار 1 · 10 بند · مؤرشف").count() == 1)
         await g.reload(); await g.wait_for_timeout(2500); await g.get_by_role("button", name="تعديل التقييم").click(); await g.wait_for_timeout(800)
-        check("18 guardian told the form changed", await g.get_by_text("تغيّر نموذج التقييم").count() == 1)
+        check("18 guardian told the form changed", await g.get_by_text("تغيّر نم��ذج التقييم").count() == 1)
         await o.screenshot(path=SH + "5_forms.png")
         await br.close()
     print(f"\n{ok} passed, {bad} failed")

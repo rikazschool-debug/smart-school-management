@@ -371,7 +371,7 @@ declare h record; has_att boolean; important boolean := false; nd timestamptz; l
   crit := coalesce(_d->'criteria', h.criteria);
   types := case when _d ? 'submission_types' then array(select jsonb_array_elements_text(_d->'submission_types')) else h.submission_types end;
   if (mx is distinct from h.max_score or crit <> h.criteria or types <> h.submission_types) and has_att then
-    raise exception 'لا يمكن تغيير الدرجة القصوى أو المعايير أو نوع التسليم بعد ��جود تسليمات؛ أنشئ واجبًا جديدًا أو ألغِ هذا بإجراء موثق';
+    raise exception 'لا يمكن تغيير الدرجة القصوى أو المعايير أو نوع التسليم بعد وجود تسليمات؛ أنشئ واجبًا جديدًا أو ألغِ هذا بإجراء موثق';
   end if;
   if mx is not null and (mx <= 0 or mx > 1000) then raise exception 'الدرجة القصوى بين 0 و1000'; end if;
   if jsonb_array_length(crit) > 0 then
@@ -503,7 +503,7 @@ declare h record; t record; s record; eff timestamptz; cutoff timestamptz; reaso
     when cutoff is not null and now() > cutoff then 'انتهى وقت التسليم'
     when s.status='returned' then null
     when coalesce(s.attempt_count,0) >= 1 and not h.allow_resubmit then 'تم التسليم ولا تسمح هذه المهمة بإعادة التسليم'
-    when coalesce(s.attempt_count,0) >= h.max_attempts then 'نفدت المحاولات المتاحة'
+    when coalesce(s.attempt_count,0) >= h.max_attempts then 'نفدت المحاولات المتاح��'
     else null end;
   return jsonb_build_object('effective_due', eff, 'cutoff', cutoff, 'can_submit', reason is null, 'reason', reason,
     'is_late_now', now() > eff, 'attempts', coalesce(s.attempt_count,0), 'max_attempts', h.max_attempts, 'server_now', now());

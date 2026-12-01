@@ -37,7 +37,7 @@ insert into public.au_variables(event_code,key,label,type,options,source,lookup,
  ('ds.student_accounts','student_name','اسم الطالب','text',null,'students.display_name',null,null,'{family}'),
  ('ds.student_accounts','guardian_name','اسم ولي الأمر','text',null,'guardians (متابعة)',null,null,'{family}'),
  ('ds.student_accounts','school','المدرسة','uuid',null,'students.school_id','schools',null,'{group}'),
- ('ds.student_accounts','school_name','اسم المدرسة','text',null,'schools.name',null,null,'{family}'),
+ ('ds.student_accounts','school_name','اس�� المدرسة','text',null,'schools.name',null,null,'{family}'),
  ('ds.student_accounts','stage','المرحلة','uuid',null,'enrollments→grades.stage_id','stages',null,'{group}'),
  ('ds.student_accounts','stage_name','اسم المرحلة','text',null,'stages.name',null,null,'{family}'),
  ('ds.student_accounts','grade','الصف','uuid',null,'enrollments→sections.grade_id','grades',null,'{group}'),
@@ -114,7 +114,7 @@ insert into public.au_variables(event_code,key,label,type,options,source,lookup,
  ('ds.maintenance','days_open','مدة الطلب (أيام)','number',null,'اليوم - تاريخ الإنشاء',null,'days','{agg}'),
  ('ds.maintenance','days_late','مدة التأخير (أيام)','number',null,'اليوم - موعد التنفيذ للطلبات المفتوحة',null,'days','{agg}'),
  ('ds.maintenance','progress','نسبة الإنجاز','percent',null,'mt_requests.progress',null,null,'{agg}'),
- ('ds.maintenance','school','المدرسة أ�� الموقع','uuid',null,'mt_requests.school_id','schools',null,'{group}'),
+ ('ds.maintenance','school','المدرسة أو الموقع','uuid',null,'mt_requests.school_id','schools',null,'{group}'),
  ('ds.maintenance','school_name','اسم المدرسة','text',null,'schools.name',null,null,'{}'),
  ('ds.maintenance','handler','المسؤول عن الطلب','uuid',null,'mt_requests.assignee_id','staff',null,'{group}'),
  ('ds.maintenance','has_handler','له مسؤول','bool',null,'assignee_id is not null',null,null,'{group}'),
@@ -215,7 +215,7 @@ select 'api:'||(c->>'key'), c->>'key', coalesce(c->>'menu','—'), c->>'sub', co
   when c->>'key' in ('payments','receipts','payment_requests','fin_summary') then 'ينعكس في أرصدة «حسابات الطلاب» (السداد المعتمد فقط)؛ المجاميع عبر الاستعلام'
   when c->>'key' = 'org_summary' then 'المؤشرات تُحسب بخطوة الاستعلام والتجميع'
   when c->>'key' in ('guardians','enrollments','hr_assignments','staff') then 'علاقة داخل المصادر المرتبطة (ولي الأمر، الشعبة، التكليف الوظيفي، الموظفون)'
-  when c->>'key' in ('inbox_requests') then 'قرارات اعتماد بشرية لطلبات وارد��؛ لا تُؤتمت'
+  when c->>'key' in ('inbox_requests') then 'قرارات اعتماد بشرية لطلبات واردة؛ لا تُؤتمت'
   when c->>'key' in ('authorized_pickups') then 'بيانات المفوضين بالاستلام حساسة أمنيًا'
   when c->>'key' in ('classrooms') then 'محتوى الفصول الرقمية خاص بالمشاركين'
   when c->>'key' in ('health_stats','guardian_visit_stats','class_visit_stats','guardian_rating_stats','reports') then 'مصدر مجمّع؛ يحتاج خدمة تجميع بحد أدنى للعدد قبل استخدامه في الأتمتة'
