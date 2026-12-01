@@ -291,7 +291,7 @@ export function checkGuardianRows(rows: RawRow[], schoolName: string): GuardianC
     const scs = normCsmart(v["student_csmart"]);
     const rel = relCode(v["relationship"]);
     if (!(v["full_name"] ?? "").trim()) e.push("اسم ولي الأمر مطلوب");
-    if (!isNationalId(nid)) e.push("هوية ولي الأمر 10 أرقام تبدأ بـ1 أو 2");
+    if (!isNationalId(nid)) e.push("��وية ولي الأمر 10 أرقام تبدأ بـ1 أو 2");
     if (!ph) e.push("الجوال المعتمد غير صالح (05XXXXXXXX)");
     if (!rel) e.push("صلة القرابة: أب / أم / أخ / أخت / أخرى");
     if (snid && !isNationalId(snid)) e.push("هوية الابن 10 أرقام");

@@ -276,7 +276,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 - Both fixtures torn down (only their users/orgs/files).
 
 ## 2026-11-01 — Package 8 (closure + design applied)
-- Teacher name: homework_people RPC (author vs current subject teacher, labelled «أعدّه» / «معلم المادة»). Browser: normal, copied template, teacher change (ended→new): new teacher named, author kept, ex-teacher loses access.
+- Teacher name: homework_people RPC (author vs current subject teacher, labelled «أعدّه» / «معلم المادة»). Browser: normal, copied template, teacher change (ended���new): new teacher named, author kept, ex-teacher loses access.
 - Feedback before publish (browser, student owner phone + guardian + other student): hidden on page and notifications, signed URL refused (400); after publish visible + signed URL 200; other student never. 16/16.
 - Guardian with two children (phone + desktop): child filter, search isolation, per-conversation drafts restored, teacher/admin lists separate and correct after teacher change, stay/switch on child change, per-child homework tabs, family CSV both children only. 22/22. Not covered: attachment mid-upload while switching (new-chat form has no attachments; thread files stay with their conversation).
 - Reports on phone: submit, reviewer sees only reported message, reason required, 40px buttons, double-click → one decision, server refuses second, view+decide audited, reporter gets outcome without internal reason, teacher denied. 12/12.
@@ -604,7 +604,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - الضاحية للبنين = بنين؛ الضاحية للبنات، أجيال المعالي، قناديل الشرق = بنين وبنات.
 - Correction: الضاحية للبنات was briefly set to «بنات» by inference from its name; restored to «بنين وبنات» per the owner's explicit data. Rule: never infer category from a name.
 - Automated re-runs accepted: maint 26/26, maint-roles 12/12, maint-need 8/8, maint-alerts 6/6, perm6 20/20 (principal template now includes admissions view/view_branch/decide), perm7 20/20, staff 23/23, scope 37/37, bounds 8/8, schools 13/13. Browser journeys remain separate items.
-- Browser journeys (scripts/maint-journey.py, separate accounts): school 6/6 (create → auto-assign → schedule + reschedule keeps previous → progress → executor cannot approve → return with notes → resubmit ��� follow-up approves → closed); bus 9/9 (transport officer adds bus → request with stop → same cycle → closed repair leaves bus «بانتظار فحص» → transport officer returns it with inspection note → «متاح للخدمة»).
+- Browser journeys (scripts/maint-journey.py, separate accounts): school 6/6 (create → auto-assign → schedule + reschedule keeps previous → progress → executor cannot approve → return with notes → resubmit → follow-up approves → closed); bus 9/9 (transport officer adds bus → request with stop → same cycle → closed repair leaves bus «بانتظار فحص» → transport officer returns it with inspection note → «متاح للخدمة»).
 - Fixed: adding a bus with an empty odometer failed with a technical error (mt_bus_save). Added demo account «مسؤول حركة النقل» (template مسؤول حركة النقل بالمدرسة).
 - Open: reopen after close not offered to follow-up in UI (decide if intended); live-session permission withdrawal in browser not yet run.
 - Timetable: timetable-e2e 30/30 three times in a row today; the earlier intermittent busy-teacher step (fixed with scope work) did not recur. No constraint weakened, no timeouts added.
@@ -912,7 +912,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - الدليل: staff-dir-e2e 11/11، roles.test 27/27، معاينة المتصفح بحساب المدير التجريبي.
 
 ## 2026-11-10 — صلاحيات الكادر وأولياء الأمور والطلاب
-- قسمان في القائمة وشجرة الصلاحيات (people_staff / people_family) بعرض وتعديل؛ المدير عرض فقط افتراضيًا، المالك يمنح التعديل. تصدير Excel/PDF.
+- قسمان في القائمة وشجرة الصلاحيات (people_staff / people_family) بعرض و��عديل؛ المدير عرض فقط افتراضيًا، المالك يمنح التعديل. تصدير Excel/PDF.
 - الدليل: staff-dir-e2e 18/18، family-readonly 30/30، rls 94/94، family-access 16/16، guardian-import 17/17. perm6 فحص 3 كان يفشل سابقًا بفروق قوالب قديمة.
 
 ## Nov 10 2026 — التقويم الموحّد داخل الفعاليات
@@ -1219,14 +1219,14 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 - prompt-478: عمود المرحلة للموظف بلا إسناد تدريسي يعرض «جميع مراحل الفرع» (أو اسم المرحلة الوحيدة) بدل سرد كل المراحل؛ staff_extra فقط، دون تغيير صلاحيات. منفّذ دون اختبار متصفح.
 - prompt-479: الكادر — حُذف عمود «المسمى الوظيفي» (يُكتفى بمسمى الإسناد، والفلتر صار على الإسناد)، نُقلت الهوية بعد الرقم الوظيفي في الجدول والتصدير، والمرحلة للإداري تُستنتج من مرحلة الفرع المذكورة في مسمى الإسناد (staff_extra + _stage_key) وإلا «جميع مراحل الفرع». مطابقة المسمى مختبرة بـSQL؛ الواجهة دون اختبار متصفح.
-- prompt-480: حُذف عمود «التصنيف» وفلتره من قائمة الكادر والتصدير (عرض فق��؛ بيانات الموارد البشرية لم تتغير).
+- prompt-480: حُذف عمود «التصنيف» وفلتره من قائمة الكادر والتصدير (عرض فقط؛ بيانات الموارد البشرية لم تتغير).
 - prompt-483: تتبع طباعة الخريطة تصنيف الغرف المختار. أُضيفت الوسوم وفلترها وإجراءات المحددين، وأُزيل تبويب سجلات المعلمين من دليل الكادر دون حذف سجلات أو توسيع وصول بقية الأدوار. طُبّق ترحيلان على قاعدة الاختبار؛ اجتازت الاختبارات ذات الصلة وفحوص PostgreSQL المحلية على بيانات اصطناعية، ولم تُتحقق رحلة متصفح بحساب مسجّل. لا نشر.
 - prompt-484: تحديث قراءات الإسناد بعد الحفظ من الكادر أو الملف الوظيفي، وعدم إعادة إرسال الإسناد عند تعديل بيانات أخرى. التصنيف يبقى من الربط بسجل معلم في الفرع، وليس من المسمى أو الإسناد. لا ترحيل أو نشر.
 - prompt-485: إزالة عمود النوع من جدول الكادر والطباعة والتصدير مع إبقاء الفلتر والإحصاءات وقاعدة التصنيف دون تغيير.
 - prompt-486: إخفاء التصنيف والوظيفة الخاصة بالتعيين في ملف الموارد البشرية وتسمية «الفرع» في الملف ونموذج التعيين والطباعة. المسمى الوظيفي العام والبيانات المحفوظة والصلاحيات لم تتغير. اجتاز 20 اختبارًا؛ التحقق بحساب مسجّل غير متاح، ولا نشر.
 - prompt-487: يظهر حقل «المهنة في الإقامة» فقط لهوية مقيم، ضمن صلاحيات الهوية الحساسة. أُزيل قالب التعيينات من ملف الموظف دون حذف التعيينات أو تغيير الإسناد. التحقق بحساب مسجّل غير متاح، ولا نشر.
 - prompt-488: شارة «شراكات مجتمعية»، وأرشفة الوثائق والمتعهدين دون حذف البيانات أو المرفقات؛ التفاصيل والفلاتر والطباعة والتصدير ضمن صلاحيات العرض والتنزيل الحالية. لا نشر.
-- prompt-482: أُضيفت طباعة جميع مباني وأدوار وغرف الفرع دون فلاتر، واستُبدلت المرحلة بقسم التعيين مع اختيار متعدد، وفُصل المسمى الوظيفي عن الإسناد، وأُضيف هاتف ملف الموارد البشرية للمصرّح لهم، وأُخفي الفرع من جدول الكادر والتصدير والتصنيف من ملف الموظف دون حذف بيانات. اجتازت 11 اختبارًا و6 فحوص على الترحيلين ببيانات وصلاحيات اصطناعية محليًا؛ لم يُتحقق من الطباعة أو القائمة بحساب مسجل في المتصفح، ولا نشر.
+- prompt-482: أُضيفت طباعة جميع مباني وأدوار وغرف الفرع دون فلاتر، واستُبدلت المرحلة بقسم التعيين مع اختيار متعدد، وفُصل المسمى الوظيفي عن الإسناد، وأُضيف هاتف ملف الموارد البشرية للمصرّح لهم، وأُخفي الفرع من جدول الكادر والتصدير والتصنيف من ملف الموظف دون حذف بيا��ات. اجتازت 11 اختبارًا و6 فحوص على الترحيلين ببيانات وصلاحيات اصطناعية محليًا؛ لم يُتحقق من الطباعة أو القائمة بحساب مسجل في المتصفح، ولا نشر.
 
 - prompt-489 (Nov 18 2026): org owner always passes _adm_duty_view/_manage/_setup/_setup_view (no principal role needed); duty post kind «الفصل» (classroom) added. Unverified in a signed-in browser.
 
@@ -1473,7 +1473,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - غير مغلق: evaluation-e2e #25 وevt-closure #24/#26؛ 3 مجموعات اختبار موقوفة بسجل مالي محمي.
 
 ## 2026-11-30 — إغلاق المرحلة 9 للأتمتة (قاعدة الاختبار rikaz2027 فقط)
-- القرارات المعتمدة: المشغّل كل دقيقة؛ الإيقاف الطارئ يلغي المنتظر مع السبب؛ «مستبدلة» لرسالة فعالية حلّت محلها أحدث للطلب نفسه؛ تأجيل المراجعة الأمنية وصلاحيات التقييم.
+- القرارات المعتمدة: ا��مشغّل كل دقيقة؛ الإيقاف الطارئ يلغي المنتظر مع السبب؛ «مستبدلة» لرسالة فعالية حلّت محلها أحدث للطلب نفسه؛ تأجيل المراجعة الأمنية وصلاحيات التقييم.
 - حذف أتمتة D وE و4ب ثم مجموعة «اختبار المالية» المتبقية: نسختان احتياطيتان جديدتان استُعيدتا معزولتين (474 جدولًا، 834 علاقة)، ثم معاملة واحدة لكل حذف بالإجراء المعتمد. النتيجة: مجموعتان و6 مدارس، 11,913 صفًا محميًا بلا فرق.
 - إصلاح: publish_timetable يعيد فحص تعارض المناوبات بعد تبديل الجدول المعتمد (admin2 D7، timetable 31/31).
 - أدلة: السيناريو 10 من الواجهة 6/6، سند كاملًا 10/10، admin 51، admin2 45، admin-gaps 6، supervision 91، homework 37، homework2 25، hw-closure 30، lesson-att 40، evt 75، evt-forms 38، evt-closure 43، attendance 106، rls 96، comm 95، people 30، perm7 20، student-finance 32، hr 25، maint 32، pc 31/32 (مؤجل أمنيًا).
@@ -1522,7 +1522,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - مطابقة التهيئة 4/4 (مدرستان × عامان): دراسة 1234/5678، نقل 234/345، خصم 7%. العام التجهيزي غير المهيأ في أجيال خُصص له KG1 مؤقت داخل المعاملة الملغاة فقط. بقي مجموع الديون وعدد السندات ثابتين.
 - إعادة فحص الهيكل: تصحيح أسماء المرحلة والصف بنفس المعرّفات، إزالة الفارغ، رفض المستخدم بسبب «هذا الصف مرتبط بشعبة واحدة»، مصدر KG1–KG3 فقط وحفظ مقرر KG ورفض المرحلة الخارجية. لا حذف قائم.
 - مقارنة قبل/بعد: 278 صفًا في 7 جداول مالية/أعوام لم تتغير. النسخة محدودة للصفوف مع تحقق استعادة JSON وليست استعادة شاملة للمشروع.
-- المتصفح: عائق تسجيل الدخول مث��ت؛ لا اختبار مسجّل ولا لقطتا تهيئة. التقرير docs/closed-year-finance-results-20261201.md يميز الفحوص المحلية والخادم والمتصفح. TS2686 غير مُعاد إنتاجه؛ الملف يستورد useEffect/useState مباشرةً.
+- المتصفح: عائق تسجيل الدخول مثبت؛ لا اختبار مسجّل ولا لقطتا تهيئة. التقرير docs/closed-year-finance-results-20261201.md يميز الفحوص المحلية والخادم والمتصفح. TS2686 غير مُعاد إنتاجه؛ الملف يستورد useEffect/useState مباشرةً.
 
 ## 2026-12-01 — إدارة مقسم وواتي من «الخدمات المتصلة» (بيئة الاختبار فقط)
 - النقل: بطاقتا مقسم وواتي في «التكاملات وواجهات API»؛ «إدارة التكامل» تفتح نفس إعدادات مقسم ونفس ربط موظفي/فرق واتي. «إعدادات مقسم» أُزيلت من قسم المكالمات (الرابط القديم يُحوَّل للمالك)، وزر الربط في صندوق واتساب صار «إدارة التكامل». لا تغيير في وظائف التشغيل أو عناوين استقبال الأحداث أو صلاحيات الموظفين.

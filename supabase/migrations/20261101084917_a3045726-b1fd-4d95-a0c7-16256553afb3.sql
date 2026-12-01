@@ -3,7 +3,7 @@ CREATE OR REPLACE FUNCTION public.decide_report(_id uuid, _status text, _decisio
 AS $function$
 declare r record; m record; begin
   select * into r from message_reports where id=_id for update;
-  if r is null or not _report_reviewer(r.org_id, r.school_id) then raise exception 'غير مصرح'; end if;
+  if r is null or not _report_reviewer(r.org_id, r.school_id) then raise exception 'غير م��رح'; end if;
   if _status not in ('resolved','dismissed','open') then raise exception 'حالة غير صالحة'; end if;
   if length(btrim(coalesce(_decision,''))) < 3 then raise exception 'اذكر سبب القرار'; end if;
   -- one decision per open report (double click / two reviewers); reopening only from a decided state

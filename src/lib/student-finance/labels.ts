@@ -29,7 +29,7 @@ export function paymentState(o: Pick<Obligation, "status" | "balance"> | null | 
   if (o.status === "exempt") return "معفى من الرسوم";
   if (o.status === "void") return "ملغى";
   const b = o.balance;
-  if (num(b.credit) > 0) return "ي��جد رصيد دائن";
+  if (num(b.credit) > 0) return "يوجد رصيد دائن";
   if (num(b.net) === 0) return "معفى من الرسوم";
   if (num(b.remaining) === 0) return "مسدد بالكامل";
   if (num(b.recorded) > 0) return "مسدد جزئيًا";

@@ -48,7 +48,7 @@ begin
   else
     knd := case _res when 'bus_maintenance' then 'bus' else 'school' end;
     select * into mc from mt_categories c where c.id = _api_uuid(_body->>'category_id') and c.kind = knd and c.parent_id is null and c.active and (c.org_id is null or c.org_id = k.org_id);
-    if mc.id is null then return _api_err(422, 'invalid_field', 'category_id: تصنيف رئيسي غير صالح؛ راجع maint_categories'); end if;
+    if mc.id is null then return _api_err(422, 'invalid_field', 'category_id: تصنيف رئي��ي غير صالح؛ راجع maint_categories'); end if;
     if nullif(_body->>'subcategory_id', '') is not null then
       select * into ms from mt_categories c where c.id = _api_uuid(_body->>'subcategory_id') and c.parent_id = mc.id and c.active;
       if ms.id is null then return _api_err(422, 'invalid_field', 'subcategory_id لا يتبع التصنيف الرئيسي'); end if;
@@ -196,7 +196,7 @@ begin
   if _q ? 'q' then
     qtext := btrim(_q->>'q');
     if r->>'search' is null then return _api_err(400, 'bad_parameter', 'البحث غير مدعوم لهذا المورد'); end if;
-    if not (r->>'search') = any(f) then return _api_err(403, 'forbidden_fields', 'لا يمكن البحث بحقل ��ير مصرح به'); end if;
+    if not (r->>'search') = any(f) then return _api_err(403, 'forbidden_fields', 'لا يمكن البحث بحقل غير مصرح به'); end if;
     if length(qtext) > 100 then return _api_err(400, 'bad_parameter', 'q: حتى 100 حرف'); end if;
     qtext := replace(replace(replace(qtext, '\', '\\'), '%', '\%'), '_', '\_');
   end if;

@@ -45,7 +45,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  '{"teacher":true,"create":["supervisor","principal","teacher"],"approve":"principal","sections":[
   {"title":"المصدر","fields":[{"key":"source","label":"مصدر الاحتياج","type":"select","required":true,"options":["زيارة","تحليل نتائج","مر��جعة أعمال","طلب المعلم","احتياج تخصصي معتمد"]},{"key":"source_ref","label":"مرجع المصدر","type":"text","required":true}]},
   {"title":"الاحتياج","fields":[{"key":"need","label":"وصف الاحتياج","type":"textarea","required":true},{"key":"domain","label":"المجال","type":"select","options":["التدريس","نواتج التعلم","التوجيه الطلابي","الأنشطة المدرسية"]},{"key":"priority","label":"الأولوية","type":"select","options":["عالية","متوسطة","منخفضة"]}]}]}',
- '{"create":"المشرف أو المدير أو المعلم بطلبه","review":"ا��مشرف","approve":"المدير","view":"المعلم","export":"المدير"}',
+ '{"create":"المشرف أو المدير أو المعلم بطلبه","review":"المشرف","approve":"المدير","view":"المعلم","export":"المدير"}',
  'المصدر إلزامي ولا يُشترط وجود زيارة','احتياج معتمد'),
 ('pd_plan','خطة التطوير الفردية','خطة لمعالجة احتياج مهني موثّق','pd_plan',false,
  '{"teacher":true,"create":["supervisor","principal"],"approve":"principal","sections":[

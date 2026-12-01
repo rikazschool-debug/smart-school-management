@@ -82,7 +82,7 @@ insert into public.au_variables(event_code,key,label,type,options,source,lookup,
 
  ('ds.student_absence','student','الطالب','uuid',null,'attendance_days.student_id','students',null,'{}'),
  ('ds.student_absence','student_name','اسم الطالب','text',null,'students.display_name',null,null,'{family}'),
- ('ds.student_absence','school','المدرسة','uuid',null,'attendance_days.school_id','schools',null,'{group}'),
+ ('ds.student_absence','school','المدر��ة','uuid',null,'attendance_days.school_id','schools',null,'{group}'),
  ('ds.student_absence','school_name','اسم المدرسة','text',null,'schools.name',null,null,'{family}'),
  ('ds.student_absence','stage','المرحلة','uuid',null,'enrollments→stage','stages',null,'{group}'),
  ('ds.student_absence','stage_name','اسم المرحلة','text',null,'stages.name',null,null,'{}'),

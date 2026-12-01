@@ -175,7 +175,7 @@ begin
   insert into lesson_attendance_events(session_id, action, actor, reason, changes)
     values (sid, 'report', auth.uid(), nullif(trim(coalesce(_note,'')),''), jsonb_build_array(jsonb_build_object('student_id', _student, 'slot_id', _slot)));
   for u in select distinct m.user_id from memberships m where m.school_id=s.school_id and m.is_active and m.role in ('principal','vice_principal','student_affairs') loop
-    perform public._notify(u.user_id, s.school_id, 'attendance', 'بلاغ: طالب غير موجود في الحصة',
+    perform public._notify(u.user_id, s.school_id, 'attendance', 'بلاغ: طالب غير موجود في الح��ة',
       (select full_name from students where id=_student) || ' — ' || coalesce((select name from sections where id=s.section_id),''), '/app/attendance?tab=lessons',
       'la-report:' || _slot || ':' || _student || ':' || d);
   end loop;

@@ -75,7 +75,7 @@ export function lastSeenText(iso: string | null, now = Date.now()): string {
   const d = new Date(iso), s = Math.max(0, Math.round((now - d.getTime()) / 1000));
   if (s < 60) return "آخر ظهور منذ لحظات";
   const m = Math.round(s / 60);
-  if (m < 60) return `آخر ظهور منذ ${m === 1 ? "دقيقة" : m === 2 ? "دقيقتين" : `${nf.format(m)} ${m <= 10 ? "دقائق" : "��قيقة"}`}`;
+  if (m < 60) return `آخر ظهور منذ ${m === 1 ? "دقيقة" : m === 2 ? "دقيقتين" : `${nf.format(m)} ${m <= 10 ? "دقائق" : "دقيقة"}`}`;
   const h = Math.round(m / 60);
   if (h < 24) return `آخر ظهور منذ ${h === 1 ? "ساعة" : h === 2 ? "ساعتين" : `${nf.format(h)} ${h <= 10 ? "ساعات" : "ساعة"}`}`;
   return "آخر ظهور " + d.toLocaleString("ar-SA-u-ca-gregory", { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" });

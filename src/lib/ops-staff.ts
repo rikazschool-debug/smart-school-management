@@ -64,7 +64,7 @@ export function useOpsStaff(active: AppContext | null, userId: string | undefine
   const cs = !!sp?.["customer_service.handle"];
   const hasOps = hasMt || hasPc || hasAd || asst || cs;
   const opsOnly = central || (isTeacherType && teachRow.data === false && hasOps);
-  if (central) return { loading: false, opsOnly: true, central: true, asst: false, title: "الإدارة المركزية — المو��رد البشرية", jobs: ["مدير إدارة الموارد البشرية"], cs: false, hasPc: false, me: undefined };
+  if (central) return { loading: false, opsOnly: true, central: true, asst: false, title: "الإدارة المركزية — الموارد البشرية", jobs: ["مدير إدارة الموارد البشرية"], cs: false, hasPc: false, me: undefined };
   const jobs = opsOnly ? [...opsTitles(mt.data, hasPc, hasAd), ...(asst ? ["مساعد إداري"] : []), ...(cs ? ["مسؤول خدمة العملاء"] : [])] : [];
   // several jobs on one account → one neutral «لوحة عملي», never one role's name over the others
   const title = !opsOnly ? null : jobs.length > 1 ? "عملي" : hasMt ? opsTitle(mt.data) : hasPc ? "مسؤول المشتريات" : hasAd ? "مسؤول القبول والتسجيل" : asst ? "مساعد إداري" : "مسؤول خدمة العملاء";

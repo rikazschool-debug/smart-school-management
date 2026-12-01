@@ -27,7 +27,7 @@ export function HealthDesk() { const ti = useT();
   if (!active) return null;
   if (!school) return <EmptyState title={ti("ws26.health_health_desk.850")} />;
   if (today.isLoading) return <LoadingState />;
-  if (today.error) return /غير مص��ح/.test(arabicError(today.error)) ? <ForbiddenState /> : <ErrorState message={arabicError(today.error)} onRetry={() => today.refetch()} />;
+  if (today.error) return /غير مصرح/.test(arabicError(today.error)) ? <ForbiddenState /> : <ErrorState message={arabicError(today.error)} onRetry={() => today.refetch()} />;
   const t = today.data!;
   const rows = list.data ?? [];
   const pending = t.doses.filter((d) => !d.given).length;
