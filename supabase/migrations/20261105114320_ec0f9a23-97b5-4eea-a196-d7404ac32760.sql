@@ -221,7 +221,7 @@ begin
   if c.stage in ('converted','rejected','withdrawn') then raise exception 'المرشح في حالة نهائية'; end if;
   if _stage not in ('screening','shortlisted','interview','rejected','withdrawn') then raise exception 'المرحلة تُحدد من الفرز أو المقابلة؛ العرض والقبول عبر العرض'; end if;
   if _stage in ('rejected','withdrawn') and length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اكتب السبب'; end if;
-  if c.stage in ('offer','accepted') and _stage not in ('rejected','withdrawn') then raise exception 'ا��مرشح لديه عرض؛ لا يعود لمرحلة سابقة'; end if;
+  if c.stage in ('offer','accepted') and _stage not in ('rejected','withdrawn') then raise exception 'المرشح لديه عرض؛ لا يعود لمرحلة سابقة'; end if;
   update hr_rc_candidates set stage=_stage, stage_reason=nullif(btrim(coalesce(_reason,'')),''), rev=rev+1 where id=_id;
   if _stage in ('rejected','withdrawn') then update hr_rc_offers set status='withdrawn' where candidate_id=_id and status in ('draft','approved'); end if;
   perform _hr_log(c.org_id,'candidate',_id,'stage:'||_stage,jsonb_build_object('stage',c.stage),null,_reason);

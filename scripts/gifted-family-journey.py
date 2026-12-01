@@ -47,7 +47,7 @@ async def main():
                 check(f"{tag}: PDF downloads", (await dl.value).suggested_filename.endswith(".pdf"))
             except Exception as e: check(f"{tag}: PDF downloads", False, e)
             try:
-                async with o.context.expect_page(timeout=15000) as pp: await o.get_by_role("button", name="ط��اعة").click()
+                async with o.context.expect_page(timeout=15000) as pp: await o.get_by_role("button", name="طباعة").click()
                 pr = await pp.value; await pr.wait_for_load_state(); check(f"{tag}: print view opens RTL", (await pr.evaluate("document.documentElement.dir")) == "rtl"); await pr.close()
             except Exception as e: check(f"{tag}: print view opens RTL", False, e)
             await step(f"{tag}: coordinator inbox shows guardian note", expect(o.get_by_text(note)).to_be_visible(timeout=20000))

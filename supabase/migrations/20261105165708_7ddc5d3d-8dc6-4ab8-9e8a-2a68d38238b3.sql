@@ -35,7 +35,7 @@ create or replace function public._hr_rep_meta() returns jsonb language sql immu
  {"key":"R14","title":"الاستئذان","sec":"hr_leave","source":"—","filters":[],"unavailable":"لا يوجد في ركاز استئذان بالساعات حاليًا؛ الإجازات بالأيام فقط"},
  {"key":"R15","title":"الصرف المالي للمسيرات","sec":"hr_payroll","source":"مسيرات الرواتب","filters":["from","to"],"rule":"الاعتماد منفصل عن الصرف المؤكد"},
  {"key":"R16","title":"تغيير الورديات","sec":"hr_attendance","source":"إسناد الورديات","filters":["school","from","to"],"rule":"السريان والوردية والمدرسة"},
- {"key":"R17","title":"الحركة الإدارية (القرارات)","sec":"hr_money","source":"القرارات المالية والإدارية","filters":["school","status"],"rule":"لمن يملك صلاحية القرارات فقط"},
+ {"key":"R17","title":"الحركة الإدارية (القرارات)","sec":"hr_money","source":"القرارات المالية وال��دا��ية","filters":["school","status"],"rule":"لمن يملك صلاحية القرارات فقط"},
  {"key":"R18","title":"العمل الإضافي","sec":"hr_money","source":"قرارات العمل الإضافي","filters":["school","status"],"rule":"الساعات المعتمدة ومبلغها"},
  {"key":"R19","title":"الاستحقاقات والاستقطاعات","sec":"hr_money","source":"القرارات المالية","filters":["school","status"],"rule":"المصدر والاعتماد"},
  {"key":"R20","title":"حركة الرواتب الشهرية","sec":"hr_payroll","source":"مسيرات الرواتب","filters":["from","to"],"rule":"نسخة وفترة"},
@@ -138,7 +138,7 @@ begin
       into rows, tot from hr_leave_requests r join hr_employees e on e.id=r.employee_id join hr_leave_types ty on ty.id=r.type_id
       where r.org_id=_org and _hr_lv_ok(e.id,'view') and (sch is null or _hr_emp_school(e.id)=sch) and (st is null or r.status=st) and (fr is null or r.end_date >= fr) and (t is null or r.start_date <= t);
   when 'R15','R20' then
-    cols := '["الشهر","الإصدار","حالة ا��مسير","اعتمد في","الموظفون","الإجمالي","الاستقطاعات","الصافي","القيد","الصرف"]';
+    cols := '["الشهر","الإصدار","حالة المسير","اعتمد في","الموظفون","الإجمالي","الاستقطاعات","الصافي","القيد","الصرف"]';
     select coalesce(jsonb_agg(jsonb_build_array(to_char(r.month,'YYYY-MM'),r.version,r.status,r.approved_at::date,(r.totals->>'employees')::int,(r.totals->>'gross')::numeric,(r.totals->>'deductions')::numeric,(r.totals->>'net')::numeric,
         coalesce(r.posting_status,'pending_link'),coalesce(r.payment_status,'pending_link')) order by r.month desc),'[]'),
       jsonb_build_object('gross',coalesce(sum((r.totals->>'gross')::numeric),0),'deductions',coalesce(sum((r.totals->>'deductions')::numeric),0),'net',coalesce(sum((r.totals->>'net')::numeric),0))
@@ -158,7 +158,7 @@ begin
         and (fr is null or r.month >= date_trunc('month',fr)::date) and (t is null or r.month <= t) group by 1,2) z;
     note := 'مجاميع فقط دون تفصيل فردي.';
   when 'R23' then
-    cols := '["الموظف","الرقم","عدد الأشهر","الإجمالي","الاستقطاعات","الصافي"]';
+    cols := '["الموظف","الرقم","عدد الأشهر","الإجمالي","الاستقطاعات","ا��صافي"]';
     select coalesce(jsonb_agg(jsonb_build_array(nm,no,n,g,dd,nt) order by nm),'[]'), jsonb_build_object('gross',coalesce(sum(g),0),'deductions',coalesce(sum(dd),0),'net',coalesce(sum(nt),0)) into rows, tot from (
       select e.full_name nm, e.employee_no no, count(*) n, sum(l.gross) g, sum(l.deductions) dd, sum(l.net) nt
       from hr_pay_runs r join hr_pay_lines l on l.run_id=r.id join hr_employees e on e.id=l.employee_id where r.org_id=_org and r.status='approved' and l.status='included'

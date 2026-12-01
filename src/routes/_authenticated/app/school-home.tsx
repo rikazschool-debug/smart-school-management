@@ -12,7 +12,7 @@ import { useT } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/school-home")({
   validateSearch: (s: Record<string, unknown>): { s?: string; y?: string } => ({ ...(typeof s["s"] === "string" && s["s"] ? { s: s["s"] } : {}), ...(typeof s["y"] === "string" && s["y"] ? { y: s["y"] } : {}) }),
-  head: () => ({ meta: [{ title: "إدارة المدارس والفروع — ركاز" }, { name: "description", content: "مدارس المجموعة وفروعها وتفاصيل كل مدرسة." }, { property: "og:title", content: "إدارة المدارس والفروع — ركاز" }, { property: "og:description", content: "مدارس المجموعة وفروعها." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "إدارة المدارس والفروع — ركاز" }, { name: "description", content: "مدارس المجموعة وفروعها وتفاصيل ك�� مدرسة." }, { property: "og:title", content: "إدارة المدارس والفروع — ركاز" }, { property: "og:description", content: "مدارس المجموعة وفروعها." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

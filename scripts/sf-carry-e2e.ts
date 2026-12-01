@@ -64,7 +64,7 @@ check("preview: one debit (2,000) and one credit (1,000), none carried yet", pv.
 const key = crypto.randomUUID();
 const run1: any = must(await owner.c.rpc("sf_carry_apply", { ...args, _request_key: key, _reason: "إقفال العام" }), "apply");
 const run2: any = must(await owner.c.rpc("sf_carry_apply", { ...args, _request_key: key, _reason: "إقفال العام" }), "apply retry");
-const run3: any = must(await owner.c.rpc("sf_carry_apply", { ...args, _request_key: crypto.randomUUID(), _reason: "إعاد��" }), "apply again");
+const run3: any = must(await owner.c.rpc("sf_carry_apply", { ...args, _request_key: crypto.randomUUID(), _reason: "إعادة" }), "apply again");
 check("carry once: retry returns same run, a second run carries nothing", run1.counts.items === 2 && run2.id === run1.id && run3.counts.items === 0, { run1, run3 });
 let f: any = must(await owner.c.rpc("sf_get", { _student: P, _year: Y }), "get y");
 const prevDebit = (x: any) => x.previous.filter((p: any) => p.direction === "debit").reduce((s: number, p: any) => s + N(p.obligation.balance.remaining), 0);

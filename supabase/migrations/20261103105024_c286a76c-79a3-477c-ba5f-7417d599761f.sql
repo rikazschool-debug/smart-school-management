@@ -632,7 +632,7 @@ declare me uuid := auth.uid(); q text := nullif(btrim(coalesce(_q,'')),''); rows
 begin
   if not section_enabled(_org, 'finance') then raise exception 'القسم غير مفعّل' using errcode='42501'; end if;
   if perm_scope(_org, me, 'procurement', 'view') is null and not exists(select 1 from pc_requests where org_id=_org and to_holder=me) then raise exception 'غير مصرح' using errcode='42501'; end if;
-  if coalesce(_limit,50) > 200 and perm_scope(_org, me, 'procurement', 'export') is null then raise exception 'التصدير غ��ر مصرح' using errcode='42501'; end if;
+  if coalesce(_limit,50) > 200 and perm_scope(_org, me, 'procurement', 'export') is null then raise exception 'التصدير غير مصرح' using errcode='42501'; end if;
   with v as (select r.* from pc_requests r left join pc_custodies c on c.id=r.custody_id where r.org_id=_org
       and (r.to_holder = me or _pc_ok(_org, me, 'view', r.school_id, coalesce(c.holder_id, r.created_by), r.created_by))
       and (_kind is null or r.kind=_kind) and (_custody is null or r.custody_id=_custody)

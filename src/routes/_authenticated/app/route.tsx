@@ -93,7 +93,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   pickup: { to: "/app/pickup", label: "الخروج والاستئذان", icon: DoorOpen },
   admin: { to: "/app/admin", label: "التكليفات", icon: Briefcase },
   duties: { to: "/app/admin/duties", label: "المناوبات", icon: ShieldCheck },
-  meetings: { to: "/app/admin/meetings", label: "الاجتماعات", icon: UsersRound },
+  meetings: { to: "/app/admin/meetings", label: "الاجتماعا��", icon: UsersRound },
   communication: { to: "/app/communication", label: "المحادثات", icon: MessagesSquare },
   comm_groups: { to: "/app/communication", label: "المجموعات", icon: Users, tab: "groups" },
   circulars: { to: "/app/circulars", label: "التعاميم", icon: Megaphone },
@@ -328,7 +328,7 @@ function Shell() {
                     <SectionBadge n={secCount(k)} label={n.label} />
                   </Link>;
                 const submenu = <>
-                  {k === "collaboration" && <div className="me-6 mt-0.5 space-y-0.5 border-e border-sidebar-border pe-2">{([["community", "المجتمع المهني"], ["library", "المك��بة الرقمية"]] as const).map(([t, label]) => <Link key={t} to="/app/collaboration" search={{ tab: t }} activeOptions={{ includeSearch: true }} onClick={() => setOpen(false)} className={SUB_CLS}>{tl(label)}</Link>)}</div>}
+                  {k === "collaboration" && <div className="me-6 mt-0.5 space-y-0.5 border-e border-sidebar-border pe-2">{([["community", "المجتمع المهني"], ["library", "المكتبة الرقمية"]] as const).map(([t, label]) => <Link key={t} to="/app/collaboration" search={{ tab: t }} activeOptions={{ includeSearch: true }} onClick={() => setOpen(false)} className={SUB_CLS}>{tl(label)}</Link>)}</div>}
                   {k === "finance" && <div className="me-4 mt-0.5"><SfNav current={path.startsWith("/app/finance") ? ((sfView || "dashboard") as SfView) : null} onPick={() => setOpen(false)} itemCls={SUB_CLS} owner={owner} /></div>}
                   {k === "procurement" && (
                     <div className="me-6 mt-0.5 space-y-0.5 border-e border-sidebar-border pe-2">
@@ -508,7 +508,7 @@ function Onboarding({ onSignOut }: { onSignOut: () => void }) {
     <div className="flex min-h-screen items-center justify-center p-6">
       <div className="w-full max-w-lg space-y-4 rounded-2xl border bg-card p-8 shadow-sm">
         <h1 className="font-display text-2xl">{tl("وصولك موقوف حاليًا")}</h1>
-        <p className="text-sm text-muted-foreground">{tl("أوقفت إدارة المؤسسة وصول حسابك. سجلك في المدرسة لم يتغير. تواصل مع الإدار�� لإعادة الوصول، ثم اضغط «تحديث».")}</p>
+        <p className="text-sm text-muted-foreground">{tl("أوقفت إدارة المؤسسة وصول حسابك. سجلك في المدرسة لم يتغير. تواصل مع الإدارة لإعادة الوصول، ثم اضغط «تحديث».")}</p>
         <div className="flex gap-2">
           <Button type="button" variant="outline" onClick={refresh}>{tl("تحديث")}</Button>
           <Button type="button" variant="ghost" onClick={onSignOut}>{tl("خروج")}</Button>
