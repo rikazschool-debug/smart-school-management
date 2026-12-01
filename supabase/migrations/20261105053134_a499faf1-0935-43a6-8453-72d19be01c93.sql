@@ -3,7 +3,7 @@ do $$ declare d text; begin
   d := pg_get_functiondef('public.perm_catalog()'::regprocedure);
   d := replace(d, $q$'templates','إدارة قوالب الخطابات','export','تصدير التقارير'),'sensitive',true),$q$, $q$'templates','إدارة قوالب الخطابات','export','تصدير التقارير'),'sensitive',true),
       jsonb_build_object('key','hr_leave','label','الإجازات','parent','hr','actions',jsonb_build_array('view','approve','balances','settings','export'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض طلبات الإجازات والأرصدة','approve','اعتماد الموارد البشرية للإجازات وإلغاؤها وتسجيل العودة','balances','منح الأرصدة وتسويتها','settings','إعداد أنواع الإجازات وسياساتها وأيام العمل','export','تصدير التقارير'),'sensitive',true),$q$);
+        'labels',jsonb_build_object('view','عرض طلبات ا��إجازات والأرصدة','approve','اعتماد الموارد البشرية للإجازات وإلغاؤها وتسجيل العودة','balances','منح الأرصدة وتسويتها','settings','إعداد أنواع الإجازات وسياساتها وأيام العمل','export','تصدير التقارير'),'sensitive',true),$q$);
   if d not like '%hr_leave%' then raise exception 'catalog patch failed'; end if;
   execute d;
   d := pg_get_functiondef('public._perm_valid(text,text,text)'::regprocedure);

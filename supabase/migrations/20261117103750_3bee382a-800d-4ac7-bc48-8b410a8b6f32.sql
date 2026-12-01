@@ -184,7 +184,7 @@ begin
    "refs":[{"s":"lf","use":"مجتمعات التعلم المهني تتمحور حول سؤال تعلم وبيانات من أعمال الطلاب","limits":"ممارسة دولية استرشادية."}],
    "spec":{"approve":"principal","create":["supervisor","principal","dept_head"],"steps":true,"sections":[
     {"title":"الاجتماع","fields":[
-      {"key":"meeting_kind","label":"نوع الاجتماع","type":"select","required":true,"options":["اجتماع مدرسي","اجتماع إشرافي","مجتمع تعلم","اجتماع المجموعة"],"help":"محاضر المجموعة يعتمدها المالك أو مفوّضه."},
+      {"key":"meeting_kind","label":"نوع الاجتماع","type":"select","required":true,"options":["اجتماع مدرسي","اجتماع إشرافي","مجتمع تعلم","اجتماع المجموعة"],"help":"محاضر المجموعة يعتمدها المالك أو مفو��ضه."},
       {"key":"held_at","label":"وقت الانعقاد","type":"datetime","required":true},
       {"key":"place","label":"المكان أو الرابط","type":"text"},
       {"key":"agenda","label":"جدول الأعمال","type":"list","required":true},
@@ -228,7 +228,7 @@ begin
     {"title":"المحتوى","fields":[
       {"key":"summary","label":"الملخص","type":"textarea","required":true},
       {"key":"achievements","label":"الإنجازات","type":"textarea","required":true},
-      {"key":"linked","label":"السجلات المعتمدة المرتبطة","type":"list","required":true,"help":"اذكر كل سجل مر�� واحدة برقمه."},
+      {"key":"linked","label":"السجلات المعتمدة المرتبطة","type":"list","required":true,"help":"اذكر كل سجل مرة واحدة برقمه."},
       {"key":"obstacles","label":"العوائق","type":"textarea"},
       {"key":"no_data","label":"مجالات لا توجد لها بيانات","type":"textarea","help":"اكتب «لا توجد بيانات» بدل الصفر."},
       {"key":"recommendations","label":"التوصيات","type":"textarea"},

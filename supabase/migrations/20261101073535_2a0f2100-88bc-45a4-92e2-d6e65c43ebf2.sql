@@ -196,7 +196,7 @@ create or replace function public.set_class_group_settings(_conv uuid, _post_pol
 language plpgsql security definer set search_path=public as $$
 declare c record; begin
   select * into c from conversations where id=_conv for update;
-  if c is null or c.group_type not in ('section','course') or not _group_admin(_conv) then raise exception 'إعدادات مجموعة المادة للمعلم المكلف أو الإدارة فقط'; end if;
+  if c is null or c.group_type not in ('section','course') or not _group_admin(_conv) then raise exception 'إعدادات مجموعة المادة للمعلم المكلف أو الإ��ارة فقط'; end if;
   if _post_policy not in ('all','moderators') then raise exception 'إعداد غير صالح'; end if;
   update conversations set post_policy=_post_policy, allow_replies=coalesce(_allow_replies, true), allow_attachments=coalesce(_allow_attachments, true) where id=_conv;
   perform _audit(c.org_id, c.school_id, _conv, null, 'settings_update', jsonb_build_object('post_policy', _post_policy, 'replies', _allow_replies, 'attachments', _allow_attachments));
@@ -206,7 +206,7 @@ end $$;
 create or replace function public.remove_group_member(_conv uuid, _user uuid) returns void language plpgsql security definer set search_path=public as $$
 declare c record; m record; begin
   select * into c from conversations where id=_conv for update;
-  if c is null or c.kind<>'group' or not _can_create_group(c.org_id, c.school_id) then raise exception 'إد��رة أعضاء المجموعة لمالك المؤسسة أو مدير المدرسة فقط'; end if;
+  if c is null or c.kind<>'group' or not _can_create_group(c.org_id, c.school_id) then raise exception 'إدارة أعضاء المجموعة لمالك المؤسسة أو مدير المدرسة فقط'; end if;
   if c.group_type in ('section','course') then raise exception 'عضوية مجموعة المادة تلقائية'; end if;
   select * into m from conversation_members where conversation_id=_conv and user_id=_user and left_at is null;
   if m is null then return; end if;

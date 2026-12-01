@@ -14,7 +14,7 @@ async def main():
         br = await pw.chromium.launch(headless=True); o = await login(br, "sup")
         await o.get_by_role("tab", name="خطط المعلمين").click(); await o.get_by_role("button", name="إنشاء خطة").click()
         await o.locator("#tp-teacher").wait_for(timeout=20000); await o.wait_for_function("document.querySelectorAll('#tp-teacher option').length > 1", timeout=20000)
-        t = await o.locator("body").inner_text(); check("separate teacher form (no student fields)", "مجال الم��ارسة المهنية" in t and "رقم C-Smart" not in t and "ليست جزاءً" in t)
+        t = await o.locator("body").inner_text(); check("separate teacher form (no student fields)", "مجال الممارسة المهنية" in t and "رقم C-Smart" not in t and "ليست جزاءً" in t)
         await o.locator("#tp-teacher").select_option(index=1); await o.locator("#tp-src").select_option("visit")
         await o.wait_for_function("document.querySelectorAll('#tp-visit option').length > 1", timeout=20000); await o.locator("#tp-visit").select_option(index=1)
         await o.locator("#tp-opp").fill("تنويع أدوات التقويم التكويني"); x0 = await o.locator("body").inner_text(); check("missing need description is listed before saving", "اكتب وصف الاحتياج" in x0, x0[-700:]); await o.locator("#tp-desc").fill("يعتمد على الأسئلة الشفهية فقط"); await o.get_by_role("button", name="إضافة هدف").click()

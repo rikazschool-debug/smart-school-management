@@ -333,7 +333,7 @@ $post_school = $_POST['school'] ?? '';
           <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;">
             <li style="display:flex;align-items:flex-start;gap:10px;font-size:.88rem;color:#374151;line-height:1.65;">
               <span style="width:20px;height:20px;border-radius:50%;background:var(--almalki-secondary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.65rem;flex-shrink:0;margin-top:2px;">✓</span>
-              أن يكون الطفل في العمر المناسب لمرحلة رياض الأطفال.
+              أن يك��ن الطفل في العمر المناسب لمرحلة رياض الأطفال.
             </li>
             <li style="display:flex;align-items:flex-start;gap:10px;font-size:.88rem;color:#374151;line-height:1.65;">
               <span style="width:20px;height:20px;border-radius:50%;background:var(--almalki-secondary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.65rem;flex-shrink:0;margin-top:2px;">✓</span>

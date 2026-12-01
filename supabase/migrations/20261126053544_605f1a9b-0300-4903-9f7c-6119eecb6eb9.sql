@@ -495,7 +495,7 @@ insert into public.au_variables(event_code,key,label,type,options,source) values
  ('att.student.repeated','school','المدرسة','uuid',null,'attendance_days.school_id'),
  ('fin.due.overdue','overdue_count','عدد المستحقات المتأخرة','number',null,'sf_obligations'),('fin.due.overdue','overdue_amount','المبلغ المتبقي المتأخر','number',null,'amount - allocations'),
  ('fin.due.overdue','max_days_overdue','أطول مدة تأخير (أيام)','number',null,'school_today() - due_date'),('fin.due.overdue','school','المدرسة','uuid',null,'schools.id'),
- ('fin.collection.low','collection_rate','نسبة التحصيل','percent',null,'paid / due'),('fin.collection.low','due_amount','المستحق حتى اليوم','number',null,'sf_obligations.amount'),
+ ('fin.collection.low','collection_rate','نس��ة التحصيل','percent',null,'paid / due'),('fin.collection.low','due_amount','المستحق حتى اليوم','number',null,'sf_obligations.amount'),
  ('fin.collection.low','paid_amount','المسدد','number',null,'sf_allocations.amount'),('fin.collection.low','school','المدرسة','uuid',null,'schools.id'),
  ('hr.attendance.absent','status','الحالة','status',array['absent','late'],'hr_att_days.status'),('hr.attendance.absent','late_min','دقائق التأخر','number',null,'hr_att_days.late_min'),
  ('hr.attendance.absent','school','المدرسة','uuid',null,'hr_att_days.school_id'),
@@ -526,7 +526,7 @@ update public.au_actions set note='غير جاهز: الطلبات الإدار�
 update public.au_actions set note='غير جاهز: التقارير تُولَّد عند الطلب في الشاشات ولا يوجد مخزن تقارير معتمد' where code='report';
 insert into public.au_actions(code,label,enabled,side_effects,service,risk,needs_human,readiness,note) values
  ('parallel','تنفيذ متوازٍ',true,'none','المحرك','low',false,'ready','2–3 فروع'),
- ('sequence','تنفيذ متسلسل',true,'none','المحرك','low',false,'ready','ترتيب ��لخطوات')
+ ('sequence','تنفيذ متسلسل',true,'none','المحرك','low',false,'ready','ترتيب الخطوات')
  on conflict (code) do nothing;
 update public.au_recipients set available=true where code in ('assigner','assignee','owner','principal','vice','counselor','nurse','accountant','hr_officer','staff','requester','handler','organizer','employee','dept_head');
 update public.au_recipients set resolver='غير متاح: لا سياق معلم في الأحداث المرتبطة؛ البث لكل المعلمين ممنوع' where code='teacher';

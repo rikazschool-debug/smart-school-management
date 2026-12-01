@@ -376,7 +376,7 @@ begin
     if not _pc_ok(_org, me, 'create', c.school_id, c.holder_id, null) then raise exception 'لا تملك تسجيل مصروف على هذه العهدة' using errcode='42501'; end if;
     v_school := c.school_id;
     v_ben := coalesce(nullif(_d->>'benefit_school_id','')::uuid, c.school_id);
-    if not (v_ben = any(c.school_ids || array[c.school_id])) then raise exception 'ال��رع المستفيد ليس ضمن فروع العهدة'; end if;
+    if not (v_ben = any(c.school_ids || array[c.school_id])) then raise exception 'الفرع المستفيد ليس ضمن فروع العهدة'; end if;
   else
     if not v_own then raise exception 'اختر العهدة، أو مسار «من مال الموظف»'; end if;
     v_school := nullif(_d->>'school_id','')::uuid;

@@ -184,7 +184,7 @@ end $$;
 create or replace function public.mt_settings_save(_org uuid, _reopen_days int) returns void
 language plpgsql security definer set search_path=public as $$
 begin
-  if not _perm_owner(auth.uid(),_org) then raise exception 'الإعدادات لم��لك المؤسسة' using errcode='42501'; end if;
+  if not _perm_owner(auth.uid(),_org) then raise exception 'الإعدادات لمالك المؤسسة' using errcode='42501'; end if;
   insert into mt_settings(org_id,reopen_days,updated_by) values (_org,_reopen_days,auth.uid())
     on conflict (org_id) do update set reopen_days=excluded.reopen_days, updated_by=excluded.updated_by, updated_at=now();
 end $$;
@@ -376,7 +376,7 @@ begin
     if n.assignee_id is not null then perform _mt_note(n, n.assignee_id, 'رد جديد على الطلب', 'reply:'||n.rev); end if;
 
   elsif _action = 'note' then
-    if not _mt_team(r, me) then raise exception 'الملاحظات الداخلية لفريق الصيانة' using errcode='42501'; end if;
+    if not _mt_team(r, me) then raise exception 'الملاحظات الداخلية ل��ريق الصيانة' using errcode='42501'; end if;
     if body is null then raise exception 'اكتب الملاحظة'; end if;
     update mt_requests set rev=rev+1, updated_at=now() where id=_id returning * into n;
     perform _mt_ev(_id,'note','internal',body,null,null);
@@ -554,7 +554,7 @@ begin
     or not _mt_can_read(_id, me) then raise exception 'غير مصرح بإرفاق ملف هنا' using errcode='42501'; end if;
   select * into pol from _file_policy(r.school_id);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
-  if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
+  if _size > pol.max_bytes then raise exception 'حجم ا��ملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
   p := r.school_id || '/mt/' || fid;
   insert into files(id, school_id, storage_path, name, mime_type, size_bytes, source_type, source_id, category, uploaded_by)
     values (fid, r.school_id, p, left(_name,200), _mime, _size, 'maint', _id, r.kind, me);

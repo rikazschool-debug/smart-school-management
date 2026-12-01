@@ -58,7 +58,7 @@ async def main():
         check("8 forms: edit allowed, publishing not offered", await v.get_by_role("button", name="تعديل (إصدار جديد)").count() >= 1)
         await v.get_by_role("button", name="تعديل (إصدار جديد)").first.click(); await v.wait_for_timeout(800)
         check("9 editor shows draft save only (no publish)", await v.get_by_role("button", name="حفظ مسودة").count() == 1 and await v.get_by_role("button", name="نشر إصدار جديد").count() == 0)
-        await v.get_by_role("button", name="حفظ ��سودة").click(); await v.wait_for_timeout(1500)
+        await v.get_by_role("button", name="حفظ مسودة").click(); await v.wait_for_timeout(1500)
         check("10 vice saved a form draft", await v.get_by_text("مسودة").count() >= 1)
         # phone
         vp = await login(br, "vice", 390, 844)
