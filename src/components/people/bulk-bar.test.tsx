@@ -38,7 +38,7 @@ describe("confirmed bulk student flow with no live accounts or provider requests
     fireEvent.click(screen.getByRole("button", { name: "تنفيذ" }));
     await waitFor(() => expect(screen.getByText("نجح 1 · رُفض 1 · تعذّر 0")).toBeInTheDocument());
     expect(mocks.provision).toHaveBeenCalledExactlyOnceWith({ data: { kind: "student", ids: ["first", "second"] } });
-    expect(screen.getByText("له حساب مسبقًا")).toBeInTheDocument();
+    expect(screen.getByText("له حساب ��سبقًا")).toBeInTheDocument();
   });
   it("cancelled confirmation never places any student", async () => {
     mocks.ask.mockResolvedValue(false); open(); await choosePlacement();

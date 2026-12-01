@@ -10,7 +10,7 @@ create or replace function public.perm_apply(_org uuid, _user uuid, _changes jso
  returns void language plpgsql security definer set search_path to 'public' as $$
 declare r jsonb;
 begin
-  if not is_org_owner(_org) then raise exception 'إدارة الصلاحيات لمالك المؤس��ة' using errcode='42501'; end if;
+  if not is_org_owner(_org) then raise exception 'إدارة الصلاحيات لمالك المؤسسة' using errcode='42501'; end if;
   if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
   for r in select * from jsonb_array_elements(coalesce(_changes->'unassign','[]')) loop
     perform perm_assign(_org, _user, (r#>>'{}')::uuid, false, null, null, _reason);

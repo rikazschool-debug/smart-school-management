@@ -49,7 +49,7 @@ create or replace function public.create_support_draft_file(_school uuid, _name 
 returns table(id uuid, storage_path text)
 language plpgsql security definer set search_path to 'public' as $$
 declare pol record; fid uuid := gen_random_uuid(); p text; begin
-  if not _support_route_ok(_school, null) then raise exception 'غير مصرح بإرفاق ملف هنا'; end if;
+  if not _support_route_ok(_school, null) then raise exception '��ير مصرح بإرفاق ملف هنا'; end if;
   select * into pol from _file_policy(_school);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
   if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;

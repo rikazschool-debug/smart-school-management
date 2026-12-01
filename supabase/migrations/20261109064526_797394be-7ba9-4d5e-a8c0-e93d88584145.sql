@@ -20,7 +20,7 @@ create or replace function public.hr_title_role_list(_org uuid) returns jsonb
 language plpgsql stable security definer set search_path to 'public' as $$
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
-  if not (_hr_org_ok(_org,'create') or exists(select 1 from schools s where s.org_id=_org and _hr_school_ok(s.id,'create'))) then raise exception 'غير مص��ح' using errcode='42501'; end if;
+  if not (_hr_org_ok(_org,'create') or exists(select 1 from schools s where s.org_id=_org and _hr_school_ok(s.id,'create'))) then raise exception 'غير مصرح' using errcode='42501'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('title',title,'norm',title_norm,'base',base) order by title) from hr_title_roles where org_id=_org),'[]'::jsonb);
 end $$;
 

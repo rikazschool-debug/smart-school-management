@@ -260,7 +260,7 @@ try {
   await pr2.c.from("teacher_loads").update({ daily_max: 5 }).eq("teacher_id", T[6].id); // another window changes a setting
   const ap7 = await rpc(pr.c, "tt_gen_apply", { _run: g7.data.run_id, _slots: r7.slots });
   const after10 = (await admin.from("timetable_slots").select("id", { count: "exact", head: true }).eq("timetable_id", tt.id)).count;
-  check("10 a result computed before a settings change is refused (no silent stale apply); draft untouched", !!ap7.error && /أعد التوليد/.test(ap7.error.message) && after10 === before9, ap7.error?.message);
+  check("10 a result computed before a settings change is refused (no silent stale apply); draft untouched", !!ap7.error && /أع�� التوليد/.test(ap7.error.message) && after10 === before9, ap7.error?.message);
   await pr2.c.from("teacher_loads").update({ daily_max: 6 }).eq("teacher_id", T[6].id);
   // two windows add a lesson into the same free cell: delete one, then both windows try to re-add it
   const one = (await admin.from("timetable_slots").select("*").eq("timetable_id", tt.id).eq("pinned", false).limit(1).single()).data!;

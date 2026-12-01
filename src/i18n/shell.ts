@@ -54,7 +54,7 @@ export const shellEn: Dict = {
   "وسوم تصنيف الطلاب والكادر لاستخدامها في التصفية والاستهداف.": "Tags to classify students and staff for filtering and targeting.",
   "إعدادات المحادثات والردود المحفوظة والتلقائية.": "Chat settings, saved replies and automatic replies.",
   "إنشاء الواجبات ومتابعة التسليم والتصحيح.": "Create homework and follow submission and marking.",
-  "إعداد الاختبارات وتصحيحها واعتماد ��تائجها ونشرها.": "Prepare tests, mark them, approve and publish results.",
+  "إعداد الاختبارات وتصحيحها واعتماد نتائجها ونشرها.": "Prepare tests, mark them, approve and publish results.",
   "سجلات التوجيه الطلابي والمتابعة والخطط الفردية.": "Student guidance records, follow-up and individual plans.",
   "برامج رعاية الموهوبين والترشيحات والمشاركين.": "Gifted-care programs, nominations and participants.",
   "الخطط العلاجية للطلاب ومتابعة تنفيذها.": "Students' remedial plans and their follow-up.",
