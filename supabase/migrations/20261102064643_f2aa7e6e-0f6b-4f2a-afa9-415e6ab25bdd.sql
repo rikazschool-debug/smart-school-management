@@ -424,7 +424,7 @@ begin
   select * into g from gradebooks where id=_gb;
   if not public._gb_admin(g.school_id) then raise exception 'إعادة الفتح لمدير المدرسة أو الوكيل فقط'; end if;
   if coalesce(trim(_reason),'')='' then raise exception 'سبب إعادة الفتح مطلوب'; end if;
-  if coalesce(_hours,0) < 1 or _hours > 168 then raise exception 'مدة إعادة الفتح من ساعة إ��ى 7 أيام'; end if;
+  if coalesce(_hours,0) < 1 or _hours > 168 then raise exception 'مدة إعادة الفتح من ساعة إلى 7 أيام'; end if;
   if g.status not in ('approved','published','submitted','reviewed') then raise exception 'السجل مفتوح بالفعل'; end if;
   update gradebooks set status='returned', reopen_until=now() + make_interval(hours => _hours), reopen_reason=trim(_reason), return_reason=trim(_reason), updated_at=now() where id=_gb;
   perform public._gb_log(_gb, 'reopened', jsonb_build_object('reason', trim(_reason), 'hours', _hours, 'previous', g.status));
@@ -441,7 +441,7 @@ begin
   select * into it from grade_plan_items where id=_item and plan_id=g.plan_id; if it.id is null then raise exception 'بند غير صالح'; end if;
   if _status='score' and (_score is null or _score < 0 or _score > it.max_score) then raise exception 'الدرجة يجب أن تكون بين 0 و%', it.max_score; end if;
   if _status not in ('score','absent','exempt') then raise exception 'حالة غير صالحة'; end if;
-  if exists(select 1 from grade_corrections where gradebook_id=_gb and student_id=_student and item_id=_item and status='pending') then raise exception 'يوجد طلب تصحيح معلّق لهذه الخانة'; end if;
+  if exists(select 1 from grade_corrections where gradebook_id=_gb and student_id=_student and item_id=_item and status='pending') then raise exception 'يوجد طلب تص��يح معلّق لهذه الخانة'; end if;
   select * into e from gradebook_entries where gradebook_id=_gb and student_id=_student and item_id=_item;
   insert into grade_corrections(gradebook_id, student_id, item_id, old_status, old_score, new_status, new_score, reason, evidence, requested_by)
   values (_gb, _student, _item, coalesce(e.status,'missing'), e.score, _status, case when _status='score' then _score end, trim(_reason), nullif(trim(_evidence),''), auth.uid()) returning id into cid;

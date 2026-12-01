@@ -318,7 +318,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 ## P12 جولة 4 — PDF مباشر، الصيغ، تمديد للجميع — 2026-11-01
 - PDF: زر «تنزيل PDF» ينتج ملفًا مباشرًا دون نوافذ منبثقة (تخطيط HTML بخط Cairo يُرسم صورًا عبر html-to-image ويُجمع بـjsPDF). «طباعة» خيار منفصل. اختُبر: ملف صالح (%PDF)، صفحتان لـ70 سجلًا، رأس الجدول متكرر، «صفحة 2 من 2»، عربية متصلة، التفاف الأسماء الطويلة، اتجاه أفقي تلقائي لأكثر من 6 أعمدة، ملف واضح عند عدم وجود نتائج (والزر معطل حينها في القائمة). على الهاتف: ملف صالح. حد: النص في PDF صورة غير قابلة للتحديد/البحث.
 - الاستيراد: تُكتشف خلايا الصيغ (بقيمة مخبأة أو بدونها، sheetStubs) وتُرفض برسالة السطر والعمود؛ لا تنفيذ صيغ أو ماكرو؛ القالب بتنسيق نص لحفظ الأصفار الأولى؛ تجاهل الصفوف الفارغة المنسقة في القالب. اختُبر في المتصفح (صيغة → رفض «السطر 2، عمود الاسم الكامل»، 70 هوية بأصفار أولى حُفظت).
-- التصدير XLSX: خلايا نصية صريحة (t=s) لا صيغ؛ «=...» يبقى نصًا، الأصفار الأولى محفوظة، الأرقام أرقام؛ أُلغي إلحاق «'» الذي كان يغيّر القيمة. اختُبر بفت�� الملف (openpyxl) وباختبارات وحدة 10/10 (المجموع 24/24).
+- التصدير XLSX: خلايا نصية صريحة (t=s) لا صيغ؛ «=...» يبقى نصًا، الأصفار الأولى محفوظة، الأرقام أرقام؛ أُلغي إلحاق «'» الذي كان يغيّر القيمة. اختُبر بفتح الملف (openpyxl) وباختبارات وحدة 10/10 (المجموع 24/24).
 - «تمديد للجميع» من الواجهة: الموعد تغيّر للجميع، المحاولات السابقة احتفظت بموعدها المطبق، أُرسلت إشعارات، وظهر في سجل الواجب (4/4).
 
 
@@ -418,7 +418,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
   Evidence: scripts/timetable-e2e.ts 29/29 (demo 5 sections, 10+1 teachers, 5 days, 7/6 lessons + break, lab: 160/160 placed in ~45 ms solver / ~450 ms incl. server; independent DB re-check clean). Vitest 50/50 (solver 8/8). rls-e2e 94/94, admin2-e2e 44/44 (fixtures updated for full-count publish). Browser journey 17/17 (principal settings→generate→apply→delete→check→fill→Excel/PDF→publish revision; teacher, student, guardian on a 390px phone with child names; no page errors). PDF opened: 7 pages, times read «من 07:00 إلى 07:45».
   Not verified: very large schools (performance beyond the demo size), real phones.
 
-- [2026-11-03] Package-next P1 (staff scope): vice_scopes + set_staff_scope/staff_scope_list (principal, audited); academic-setup and timetable writes/RPCs moved to is_school_principal (vice read-only); can_view_slot: vice sees only scope teachers' published slots; scanning only for security (att_scanner); tasks scoped (_task_target_ok in create + reassignment, adm_task_candidates); meetings organized by principal/owner only. UI: «نطاق الوكلاء والمشرفين» tab in الإعداد الأكاديمي, vice timetable tabs الجدول/البدلاء with filter/print/Excel/PDF, station scan tab only for security.
+- [2026-11-03] Package-next P1 (staff scope): vice_scopes + set_staff_scope/staff_scope_list (principal, audited); academic-setup and timetable writes/RPCs moved to is_school_principal (vice read-only); can_view_slot: vice sees only scope teachers' published slots; scanning only for security (att_scanner); tasks scoped (_task_target_ok in create + reassignment, adm_task_candidates); meetings organized by principal/owner only. UI: «نطاق الوكلاء والمشرفين» tab in الإعداد الأكاديمي, vice timetable tabs ا��جدول/البدلاء with filter/print/Excel/PDF, station scan tab only for security.
   Evidence: scripts/scope-e2e.ts 37/37 (two vices with different scopes, supervisor, self-widening/direct-table/role tampering refused, audit, drafts hidden, no setup/generate/publish/revise, substitutes kept, scope narrowing applies on next request, tasks in/out of scope + participant tampering, meetings, scanning, groups/users). Regression: rls-e2e 94/94, timetable-e2e 30/30 (x3; fixed a flaky busy-teacher step), attendance-e2e 106/106, admin-e2e 51/51, admin2-e2e 45/45, meetings-live-e2e 33/33, admin-rpc-scope-e2e 13/13, admin-gaps-e2e 6/6, perm4-e2e 17/17 (stale section-group check updated to course groups), comm-roles-e2e 36/36, Vitest 56/56. Browser (isolated scp- accounts): principal saw 3 scope cards and saved a vice scope; vice saw tabs الجدول/البدلاء only, 2 scoped lessons, Excel/PDF, ?tab=settings fell back to الجدول, station without scan tab; security kept scan tab.
   Not verified: timetable-e2e step 8c failed once in 5 runs (solver randomness, unrelated to permissions).
 - [2026-11-03] Package-next P2 (people picker): people_pick/people_pick_facets over _people_pool (purpose group|direct|task|duty|meeting|decision, each with its own server gate and pool; one row per person with all roles; word-prefix search; role/department/branch filters; id resolution limited to the pool; no contact fields). Shared PeoplePicker replaces per-screen selects in group wizard/add members, direct chat, task assignee+participants, duty assign/substitute/exemption, meeting invitees, decision executor; category filter never auto-selects. Evidence: scripts/people-e2e.ts 30/30; browser (vice sees only scope teacher, category/prefix search, participants exclude assignee, task saved, meeting invitees exclude organizer, phone layout, duties/comm screens load without errors). Not browser-tested: owner multi-branch picker, duty assign click-through.
@@ -772,7 +772,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - lesson-att-e2e 26/26؛ رحلة المتصفح: معلم على 390px (رصد، اعتماد، تعديل بسبب، السجل) ومدير على الكمبيوتر — بلا أخطاء. Vitest roles 29/29.
 
 ## B3.10 — التحديث الفوري (prompt-184)
-- live_signals: إشارة «تغيّر شيء» بلا محتوى للطلبات والقرارات وطلبات الاستلام والإشعارات�� الشاشات تعيد التحميل بصلاحياتها المعتادة.
+- live_signals: إشارة «تغيّر شيء» بلا محتوى للطلبات والقرارات وطلبات الاستلام والإشعارات؛ الشاشات تعيد التحميل بصلاحياتها المعتادة.
 - الإشعار لصاحبه فقط؛ إشارات المدرسة لموظفيها والمالك؛ ولي الأمر يتلقى إشارة طلبه فقط؛ مؤسسة أخرى لا شيء.
 - live-signals-e2e 11/11؛ Vitest live-signals 4/4؛ المتصفح: عدّاد الجرس وقائمة الإشعارات تحدّثا خلال ثوانٍ دون إعادة تحميل.
 
@@ -810,7 +810,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 ## B5 مجموعات الشعب (Nov 8 2026)
 - class-groups-e2e 30/30، comm-e2e 95/95، class-groups-journey 9/9 (كمبيوتر/جوال). أرشفة مجموعات المواد مسجلة في class_group_runs. بيانات الاختبار حُذفت. لم يُنشر.
 - واتساب: أكد المالك في 8 نوفمبر 2026 أنه جرّب الدخول برمز واتساب فعليًا ونجح. هذا تأكيد من المالك، ومختلف عن اختبارات idl/b48 التي حاكت الإرسال فقط؛ لم يُسجَّل لدينا رد المزود أو التسليم بأنفسنا.
-- B5 قبول ما قبل النشر: class-groups-e2e 32/32، comm-roles-e2e 36/36، comm-e2e 95/95، class-groups-journey 19/19؛ التفاصيل وخطة الانتقال في docs/class-groups-acceptance.md. بيانات cge- حُذفت.
+- B5 قبول ما قبل النشر: class-groups-e2e 32/32، comm-roles-e2e 36/36، comm-e2e 95/95، class-groups-journey 19/19؛ التفاصيل وخطة الانتقا�� في docs/class-groups-acceptance.md. بيانات cge- حُذفت.
 
 ## 2026-11-08 — B6 identity privacy in section groups (preview only, not published)
 - Server: conv_messages RPC, _cg_sender_visible RLS on messages/conversation_members/files, storage via _storage_file_ok; conversation_people, class_group_members, search_messages filtered.
@@ -995,7 +995,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - SECURITY DEFINER executable warnings on can_place_students/student_place are intentional authenticated helper/RPC boundaries with no anonymous execute and explicit authorization; tests include ungranted, self-grant and cross-branch refusals. Other pre-existing linter warnings were not changed. Test fixtures only; no real students, staff permissions or WATI conversations were modified.
 
 ## 2026-11-11 — كل الأقسام الرئيسية والفرعية ظاهرة في شجرة الصلاحيات (prompt-333)
-- perm_catalog يضيف قسمًا رئيسيًا «المستخدمون والفروع والصلاحيات» وأقسامًا معلوماتية (الفروع، المستخدمون، الصلاحيات، المناوبات، التواصل، تعاميم البوابة، التدريب، المحاسبة/النقل المؤجلان، الملف الشخصي) مع أقسامها الفرعية وسبب عدم التفويض؛ وأقسامًا فرعية للحضور والبوابة والفصول والوسوم.
+- perm_catalog يضيف ق��مًا رئيسيًا «المستخدمون والفروع والصلاحيات» وأقسامًا معلوماتية (الفروع، المستخدمون، الصلاحيات، المناوبات، التواصل، تعاميم البوابة، التدريب، المحاسبة/النقل المؤجلان، الملف الشخصي) مع أقسامها الفرعية وسبب عدم التفويض؛ وأقسامًا فرعية للحضور والبوابة والفصول والوسوم.
 - الأقسام المعلوماتية بلا إجراءات فلا تمنح شيئًا؛ تُستبعد من عدّ «إدارة المستخدمين».
 - الأدلة: placement-perm-e2e 21/21، perm-tree-rules 2/2، فحص متصفح لقالب دور جديد كمالك (كل الأقسام ظاهرة ومقفلة).
 
@@ -1144,7 +1144,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - 2026-11-17 stage 3: partial implementation and acceptance evidence in docs/supervision-stage3-status.md. 16 isolated tests, sequential real RPC cycles, five-role desktop/mobile views, UI draft/reflection saves, private-image denial and exact assignment end checks. No closure: full browser lifecycle, reports, timetable conflict completeness, handover and real camera remain unverified/incomplete. Six existing synthetic logins reused in one new fixture; no cleanup or protected Malki writes.
 
 ## 2026-11-17 — prompt-445: إغلاق بنود المرحلة الثالثة الداخلية وبناء المرحلة الرابعة
-- الثالثة: تسليم لمشرفة ثانية بإسناد مطابق، حالات الأثر من الواجهة، إعادة جدولة متزامنة، مطابقة صفوف PDF وتصدير المشرف — منفذة ومختب��ة (docs/supervision-stage3-status.md). ترحيلة 20261117070835.
+- الثالث��: تسليم لمشرفة ثانية بإسناد مطابق، حالات الأثر من الواجهة، إعادة جدولة متزامنة، مطابقة صفوف PDF وتصدير المشرف — منفذة ومختب��ة (docs/supervision-stage3-status.md). ترحيلة 20261117070835.
 - الرابعة: ترحيلتان 20261117071849 و20261117072535؛ فحوص خادمية 36+22+9+9+10، رحلات متصفح (مشرف/مدير/معلم، جوال 390)، Vitest 39. التفاصيل والمتبقي في docs/supervision-stage4-report.md. لا نشر ولا تنظيف ولا مساس بالمالكي أو الإنتاج.
 - 2026-11-17 Stage-4 PD reports: Riyadh dates, scoped status filter, honest filter lines; Excel/print rows match records for owner/supervisor/teacher (/tmp/browser/sv449/reports.py, all PASS).
 - 2026-11-17 Stage 5 batch 1 learning outcomes (sv5_*): measures, Excel import preview/confirm, analysis, mastery, comparison; lo.py all PASS, browser loui.py OK. Report docs/supervision-stage5-report.md.
@@ -1315,7 +1315,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 - 2026-11-24 — تصميم سند القبض الجديد (أقسام بيانات الطالب/السداد، جدول البنود، الإجماليات، التوقيع) وتثبيت «الموظف المسدِّد» من الخادم؛ السندات الجديدة تحفظ المرحلة/الصف/الشعبة/ولي الأمر. منفّذ ومختَبَر (sf-transfer-e2e 11/11 + معاينة الشكل). الطباعة الفعلية من الشاشة بحساب موقّع غير متحقق.
 
-- 2026-11-24 المالية: صفحات الخصومات المطبقة وحسابات النقل والتسويات، كتالوج 61 تقريرًا، مؤشرات مالية في لوحة الفرع؛ sf-security-e2e 25/25 + فحص متصفح بحساب مالك تجريبي.
+- 2026-11-24 ا��مالية: صفحات الخصومات المطبقة وحسابات النقل والتسويات، كتالوج 61 تقريرًا، مؤشرات مالية في لوحة الفرع؛ sf-security-e2e 25/25 + فحص متصفح بحساب مالك تجريبي.
 
 ## Finance phase 4 — Sanad answers, receipts by year, filters, documents (Nov 24 2026, test DB)
 - Sanad reads each named student's full account from sf_get + sf_student_receipts (fees per term with due dates/overdue, discounts incl. sibling, transport, previous debit/credit, last payment, receipts); guardians get per-child accounts and a family total summed from server balances; a year named in the question (1447/1448) is used; group-level owners read only their own group's branches; staff need only finance view (sf_obligation_lines) instead of export; financial actions refused.
@@ -1468,7 +1468,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - Evidence: scripts/au-purge-exception-e2e.ts 14/14; afterwards 2 orgs, 6 schools, protected rule versions intact (3), guard trigger enabled.
 
 ## 29 نوفمبر — إغلاق التكليف 568 (اختبار فقط)
-- المصادر الـ39: automation-sources39-e2e 470/470. الحمل الفعلي 1,000/10,000 (11/11) و50,000 (7/7). الاستعادة والإيقاف الطارئ 9/9. قبول الواجهة: السيناريوهات 1–8 (au-acceptance-journey) و9 (au-perm-journey 5/5).
+- المصادر الـ39: automation-sources39-e2e 470/470. الحمل الفعلي 1,000/10,000 (11/11) و50,000 (7/7). الاستعادة والإيقاف الطارئ 9/9. قبول الواجهة: ال��يناريوهات 1–8 (au-acceptance-journey) و9 (au-perm-journey 5/5).
 - إصلاحات: فئات قالب الصيانة = فئات قسم الصيانة؛ رسالة «forbidden» صارت عربية؛ أزرار مخرجات الخطوات في محرر الرسائل؛ تنبيه المحاكاة الجزئية.
 - غير مغلق: evaluation-e2e #25 وevt-closure #24/#26؛ 3 مجموعات اختبار موقوفة بسجل مالي محمي.
 
@@ -1529,7 +1529,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - الإعداد ≠ التحقق: «تم التحقق» فقط بعد اختبار ناجح بعد آخر تغيير. تغيير الرابط الأساسي لمقسم دون مفتاح جديد يُبقي المفتاح المحفوظ بعد اختباره على الرابط الجديد.
 - المتصفح (مجموعة اختبار معزولة mqb-، حُذفت بعد الاختبار): 22/22 (المالك: البطاقات، فتح الإعدادات الحالية، اختبار بلا ربط محفوظ، تحويل الرابط القديم، القائمة؛ الموظف: المكالمات كما هي، لا رابط إدارة، صفحة التكاملات ممنوعة؛ الخادم يرفض الموظف ومالك مجموعة أخرى والكاتبات الداخلية).
 - إعادة الأحداث (معاملة مُلغاة): 6/6 — حالة رسالة واتي تُحدَّث مرة واحدة ولا ترجع للخلف، حدث واتي يُخزَّن مرة واحدة، مكالمة مقسم صف واحد بالحالة الأخيرة، ربط واحد لكل خدمة. تأكدنا من عدم بقاء أي أثر.
-- استقبال الأحداث: مفتاح خاطئ 401، حدث غير معروف بمفتاح صحيح «ignored» دون كتابة، رابط التسجيل برمز غير صالح 400.
+- استقبال الأحداث: مفتاح خاطئ 401، ح��ث غير معروف بمفتاح صحيح «ignored» دون كتابة، رابط التسجيل برمز غير صالح 400.
 - اختبار المزود (قراءة فقط): فشل الاثنان بسبب القيم المحفوظة في هذه النسخة — مفتاح مقسم المحفوظ لا يُقرأ بمفتاح التشفير الحالي، ومفتاح المنصة الاحتياطي رُفض من مقسم (401/403)؛ عنوان خادم واتي المحفوظ غير صالح. لم تُجرَ مكالمة ولم تُرسل رسالة.
 - التقرير: docs/integrations/connected-services-20261201.md.
 - قرار المستخدم اللاحق: «عرض واختبار فقط» لواتي؛ أُغلق بند انتظار القرار دون إضافة استبدال المفتاح أو تغيير أي سر. خطأ TS2686 المرسل آليًا لا يطابق الملف الحالي، الذي يستورد useState/useEffect مباشرةً.

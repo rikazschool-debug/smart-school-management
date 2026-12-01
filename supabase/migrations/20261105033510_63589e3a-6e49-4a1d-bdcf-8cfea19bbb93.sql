@@ -250,7 +250,7 @@ begin
     d := _hr_c_render(_hr_c_data(_p, v.data, ce), c);
     eff := case when c.in_force is null then (d->>'start_date')::date else coalesce(nullif(_p->>'effective_from','')::date, v.effective_from) end;
   else
-    if exists(select 1 from hr_contract_versions where contract_id=c.id and status='issued') then raise exception 'يوجد إصدار بانتظار إقرار الموظ��'; end if;
+    if exists(select 1 from hr_contract_versions where contract_id=c.id and status='issued') then raise exception 'يوجد إصدار بانتظار إقرار الموظف'; end if;
     select * into prev from hr_contract_versions where contract_id=c.id and version=c.in_force;
     if not found then select * into prev from hr_contract_versions where contract_id=c.id order by version desc limit 1; end if;
     if nullif(btrim(coalesce(_reason,'')),'') is null and c.in_force is not null then raise exception 'اذكر سبب التعديل'; end if;

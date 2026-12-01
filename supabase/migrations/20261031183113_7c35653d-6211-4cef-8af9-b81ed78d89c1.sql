@@ -222,7 +222,7 @@ begin
   perform pg_advisory_xact_lock(hashtext('tt:' || t.school_id || t.year_id || coalesce(t.term_id::text,'')));
   select id into latest from timetables where school_id=t.school_id and year_id=t.year_id and term_id is not distinct from t.term_id and status='published' order by version desc limit 1;
   if latest is distinct from t.based_on then
-    if t.based_on is null then raise exception 'يوجد جدول منشور لهذه الفترة؛ عدّل عليه عبر «نسخة تعديل»';
+    if t.based_on is null then raise exception 'يوجد جدول منشور لهذه الفترة؛ عدّل عليه ع��ر «نسخة تعديل»';
     else raise exception 'نُشر إصدار أحدث بعد إنشاء هذه النسخة؛ أنشئ نسخة تعديل من الإصدار الأخير'; end if;
   end if;
   if latest is not null and _effective_from < (select effective_from from timetables where id=latest) then raise exception 'تاريخ السريان قبل سريان الإصدار السابق'; end if;

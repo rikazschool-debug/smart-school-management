@@ -219,7 +219,7 @@ try {
     const rv = await rule("مراجعة التأخر", "adm.task.overdue", { steps: [{ type: "review", to: "principal", title: "تكليف متأخر يحتاج قرارًا", reason: "تأخر أكثر من يومين", due_in_days: 2 }], schedule: { type: "condition", quiet: false } });
     await go(rv); await tick(); await tick();
     const rt = ((await admin.from("adm_tasks").select("*").eq("auto_rule_id", rv)).data ?? []) as any[];
-    check("review request created once in the existing tasks flow", rt.length === 1 && rt[0].title === "طلب مراجعة: تكليف متأخر يحتاج ق��ارًا", rt);
+    check("review request created once in the existing tasks flow", rt.length === 1 && rt[0].title === "طلب مراجعة: تكليف متأخر يحتاج قرارًا", rt);
     check("review is in the system's name: rule named, assigner = approving owner (no staff impersonated)", rt[0]?.assigner === owner.id && /قاعدة الأتمتة «مراجعة التأخر»/.test(rt[0]?.description ?? "") && /السبب: تأخر/.test(rt[0]?.description ?? ""), rt[0]?.description);
     check("review needs human confirmation and goes to the principal", rt[0]?.needs_confirmation === true && rt[0]?.assignee === pr.id && rt[0]?.priority === "high");
     check("principal notified of the review request", once(((await admin.from("notifications").select("id").eq("user_id", pr.id).like("dedupe_key", "au:review:%")).data ?? [])));

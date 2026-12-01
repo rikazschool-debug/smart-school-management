@@ -296,14 +296,14 @@ begin
       if dy is null or dy <= 0 or dy > 365 then errs := errs || 'الأيام بين 0.5 و365'; end if;
       if e.id is not null and ty is not null and yr is not null then
         k := 'open:' || e.id || ':' || ty || ':' || yr;
-        if k = any(seen) then errs := errs || 'مكرر في الملف (ال��وظف والنوع والسنة)'; end if;
+        if k = any(seen) then errs := errs || 'مكرر في الملف (الموظف والنوع والسنة)'; end if;
         if exists(select 1 from hr_leave_moves m where m.org_id=_org and m.key=k) then st := 'dup'; end if;
         if exists(select 1 from hr_open_batches b, jsonb_array_elements(b.rows) r where b.org_id=_org and b.kind='leave' and b.status='draft' and r->>'key'=k and _stage='prepare') then errs := errs || 'الصف موجود في دفعة أخرى بانتظار الاعتماد'; end if;
       end if;
     else
       begin am := round(nullif(x->>'amount','')::numeric,2); rm := round(nullif(x->>'remaining','')::numeric,2); ia := round(nullif(x->>'installment_amount','')::numeric,2);
         sm := _hr_month(x->>'start_month'); exception when others then sm := null; end;
-      if am is null or am <= 0 then errs := errs || 'مبلغ السلفة الأصلي غير صحيح'; end if;
+      if am is null or am <= 0 then errs := errs || 'مبلغ السلفة ال��صلي غير صحيح'; end if;
       if rm is null or rm <= 0 then errs := errs || 'الرصيد المتبقي غير صحيح';
       elsif am is not null and rm > am then errs := errs || 'المتبقي أكبر من مبلغ السلفة'; end if;
       if ia is null or ia <= 0 then errs := errs || 'قيمة القسط غير صحيحة'; end if;

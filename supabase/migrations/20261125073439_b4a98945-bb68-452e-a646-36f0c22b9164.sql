@@ -38,7 +38,7 @@ begin
   end if;
   insert into access_audit(org_id, actor, action, after, reason) values (_org, auth.uid(), 'wa_tagdef_save', jsonb_build_object('id',rid,'name',n,'old',old), null);
   return rid;
-exception when unique_violation then raise exception 'يوجد وسم بهذا الاسم';
+exception when unique_violation then raise exception 'يوجد وسم بهذا ��لاسم';
 end $$;
 
 create or replace function public.wa_tag_def_delete(_org uuid, _id uuid)

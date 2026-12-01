@@ -9,7 +9,7 @@ begin
   if d = o then raise exception 'patch 1 failed'; end if;
   o := d;
   d := replace(d, $a$        if b.pending > 0 then raise exception 'على العهدة مصروفات قيد المراجعة'; end if;
-        nxt := 'approved';$a$, $b$        if b.pending > 0 then raise exception 'على العهدة مصروفات قيد المراجعة'; end if;
+        nxt := 'approved';$a$, $b$        if b.pending > 0 then raise exception 'ع��ى العهدة مصروفات قيد المراجعة'; end if;
         nxt := 'approved';
       elsif r.kind = 'settlement' then
         if exists(select 1 from pc_expenses where custody_id=c.id and status in ('draft','returned','submitted','in_review')) then raise exception 'بتّ في كل فواتير كشف التسوية (اعتماد أو رفض) قبل اعتماد التسوية'; end if;

@@ -219,7 +219,7 @@ const ar: Dict = {
   "ws26.homework_id.200": "تسليم الواجب",
   "ws26.homework_id.201": "التسليم غير متاح:",
   "ws26.homework_id.202": "لم يُصحَّح بعد.",
-  "ws26.homework_id.203": "لا يخص هذا ا��واجب أحد أبنائك",
+  "ws26.homework_id.203": "لا يخص هذا الواجب أحد أبنائك",
   "ws26.homework_id.204": "متابعة:",
   "ws26.homework_id.205": "الموعد:",
   "ws26.homework_id.206": "· المحاولات",

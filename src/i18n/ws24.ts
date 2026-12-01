@@ -3566,7 +3566,7 @@ const en24: Dict = {
   "ws24v.الاستفسار عن الأنشطة اللاصفية": "Inquiry about extracurricular activities",
   "ws24v.الاستفسار عن الإسعافات أو التأمين": "Inquiry about first aid or insurance",
   "ws24v.الاستفسار عن الرسوم ومواعيد السداد": "Inquiry about fees and payment dates",
-  "ws24v.الاستفسار عن النقل أو التحويل": "Inquiry about transfer or relocation",
+  "ws24v.ا��استفسار عن النقل أو التحويل": "Inquiry about transfer or relocation",
   "ws24v.الاستفسار عن تأخر أو غياب الطالب": "Inquiry about a student's lateness or absence",
   "ws24v.الاستفسار عن خصومات أو منح": "Inquiry about discounts or scholarships",
   "ws24v.الاستفسار عن سياسة الغياب والتأخير": "Inquiry about the absence and lateness policy",

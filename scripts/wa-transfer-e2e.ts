@@ -27,7 +27,7 @@ try {
   for (const [u, s] of [[A, S1], [A2, S1], [B, S2]] as const) await grant(u.id, s.id, "mine");
   await grant(A.id, S1.id, "transfer_branch");
   for (const [i, u] of [A, A2, B].entries()) await admin.from("wa_operator_links").upsert({ org_id: org, wati_id: codes[i], user_id: u.id, wati_email: `op${i}-${run}@test.rikaz.app` });
-  const cv = await admin.from("wa_conversations").insert({ org_id: org, wati_conv_id: `e2e-${run}`, wa_id: "966500000000", contact_name: `اختبار تحويل ${run}`, wati_assignee: codes[0] }).select("id").single();
+  const cv = await admin.from("wa_conversations").insert({ org_id: org, wati_conv_id: `e2e-${run}`, wa_id: "966500000000", contact_name: `اختبار تحوي�� ${run}`, wati_assignee: codes[0] }).select("id").single();
   conv = (cv.data as any).id;
   const begin = (u: any, school: string, code: string, key: string, note: string | null = null) => u.c.rpc("wa_transfer_begin", { _conv: conv, _school: school, _kind: "operator", _code: code, _note: note, _key: key });
   const finish = (id: string, status: string, assignee: string | null) => admin.rpc("_wa_transfer_finish", { _id: id, _status: status, _error: status === "done" ? null : "e2e", _observed: assignee ? { assignee_id: assignee, team_ids: [] } : null });

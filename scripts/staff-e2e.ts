@@ -45,7 +45,7 @@ try {
   const free = await owner.c.rpc("staff_username_free", { _username: uname.toUpperCase() });
   check("username free before creation", free.data === true, free);
   const a = await provision(owner.id, org!, { username: uname, password: init, base: "teacher", schools: [S],
-    roles: [{ role_id: R("مسؤول مشتريات"), school_ids: null, limit: null }, { role_id: R("مسؤول متابعة صيانة المدارس"), school_ids: [S], limit: null }] });
+    roles: [{ role_id: R("مسؤول م��تر��ات"), school_ids: null, limit: null }, { role_id: R("مسؤول متابعة صيانة المدارس"), school_ids: [S], limit: null }] });
   check("create staff with two extra roles", !a.error && !!a.uid, a.error);
   const dup = await owner.c.rpc("staff_username_free", { _username: uname.toUpperCase() });
   check("username taken (case-insensitive)", dup.data === false, dup);

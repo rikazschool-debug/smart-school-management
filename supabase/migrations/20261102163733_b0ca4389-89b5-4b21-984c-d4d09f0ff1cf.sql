@@ -163,7 +163,7 @@ end $$;
 create or replace function public.remove_admin_file(_file uuid) returns void language plpgsql security definer set search_path=public as $$
 declare f files; begin
   select * into f from files where files.id=_file for update;
-  if f.id is null or f.source_type<>'admin' or f.uploaded_by<>auth.uid() then raise exception 'يحذف الملف من رفعه فقط'; end if;
+  if f.id is null or f.source_type<>'admin' or f.uploaded_by<>auth.uid() then raise exception 'يحذف الملف من رفعه ��قط'; end if;
   if f.category='request' and exists(select 1 from adm_requests r where r.id=f.source_id and r.status not in ('draft','returned')) then raise exception 'لا تُحذف مرفقات طلب مقدم'; end if;
   if f.category='task' and exists(select 1 from adm_tasks t where t.id=f.source_id and t.status in ('done','awaiting_confirmation')) then raise exception 'لا تُحذف مرفقات تكليف منجز'; end if;
   if f.category='meeting' and exists(select 1 from adm_minutes x where x.meeting_id=f.source_id and x.status='confirmed') then raise exception 'لا تُحذف مرفقات اجتماع ثُبّت محضره'; end if;
@@ -369,7 +369,7 @@ declare m adm_meetings; did uuid; tid uuid; mid uuid; due date; who uuid; body t
   if _client is not null then select id into did from adm_decisions where created_by=auth.uid() and client_id=_client; if did is not null then return did; end if; end if;
   select * into m from adm_meetings where id=_meeting;
   if m.id is null or m.organizer <> auth.uid() then raise exception 'تسجيل القرارات لمنظم الاجتماع فقط'; end if;
-  if m.status not in ('scheduled','held') then raise exception 'القرارات لاجت��اع منعقد أو مجدول'; end if;
+  if m.status not in ('scheduled','held') then raise exception 'القرارات لاجتماع منعقد أو مجدول'; end if;
   body := btrim(coalesce(_d->>'body',''));
   if length(body) < 2 then raise exception 'اكتب نص القرار'; end if;
   who := (_d->>'assignee')::uuid;

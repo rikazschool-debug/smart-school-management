@@ -55,7 +55,7 @@ try {
   const t1Duty = await notes(t1.id, "مناوبة غدًا"), t2Duty = await notes(t2.id, "مناوبة غدًا");
   check("RM1 reminder run twice: due task, meeting and duty reminded once each", !r1.error && t1Task.length === 1 && t1Meet.length === 1 && t1Duty.length === 1, [r1.error, t1Task.length, t1Meet.length, t1Duty.length]);
   check("RM2 no reminder for a done task, cancelled meeting or cancelled duty", t2Task.length === 0 && t2Meet.length === 0 && t2Duty.length === 0);
-  check("RM3 restricted meeting reminder shows only the time, never the title", t3Meet.length === 1 && !/سر��/.test(t3Meet[0]!.body ?? "") && /^\d\d:\d\d$/.test(t3Meet[0]!.body ?? ""), t3Meet);
+  check("RM3 restricted meeting reminder shows only the time, never the title", t3Meet.length === 1 && !/سري/.test(t3Meet[0]!.body ?? "") && /^\d\d:\d\d$/.test(t3Meet[0]!.body ?? ""), t3Meet);
   const job = await admin.rpc("adm_daily_reminders" as never, { _only: ["00000000-0000-0000-0000-000000000000"] } as never);
   check("RM4 scoped run touches only the listed schools (live data untouched)", !job.error && (job.data as any).sent === 0, job.data);
 

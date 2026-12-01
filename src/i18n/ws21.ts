@@ -3,7 +3,7 @@ import { registerDict, type Dict } from "./core";
 /** Batch ws/21: student finance (finance + accounting pages, components/student-finance). Keys sf.*; {pN} are positional params. */
 const ar: Dict = {
   "sf.000": "الطالب",
-  "sf.001": "��لمدرسة الأصلية",
+  "sf.001": "المدرسة الأصلية",
   "sf.002": "العام السابق",
   "sf.003": "صافي المستحقات",
   "sf.004": "المسدد",
