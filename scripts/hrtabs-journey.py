@@ -20,7 +20,7 @@ async def login(br, w=1280):
     s = requests.post(env["VITE_SUPABASE_URL"] + "/auth/v1/token?grant_type=password", headers={"apikey": env["VITE_SUPABASE_PUBLISHABLE_KEY"]}, json={"email": F["owner"], "password": F["pw"]}).json()
     await p.goto(B + "/"); await p.evaluate("([k,v]) => localStorage.setItem(k,v)", [f"sb-{env['VITE_SUPABASE_PROJECT_ID']}-auth-token", json.dumps(s)])
     await p.goto(B + "/app"); await p.wait_for_timeout(2500); return p
-TABS = ["البيانات ال��خصية", "الهوية والوثائق", "البيانات الوظيفية", "المؤهلات", "بيانات التواصل", "البيانات البنكية والدفع", "الحساب والصلاحيات", "المراجعة والتأ��يد"]
+TABS = ["البيانات الشخصية", "الهوية والوثائق", "البيانات الوظيفية", "المؤهلات", "بيانات التواصل", "البيانات البنكية والدفع", "الحساب والصلاحيات", "المراجعة والتأ��يد"]
 async def tab(p, i): await p.get_by_role("tab", name=TABS[i]).click(); await p.wait_for_timeout(400)
 async def opts(p, sel): return [o.strip() for o in await p.locator(f"{sel} option").all_inner_texts()]
 async def main():
@@ -35,7 +35,7 @@ async def main():
             if await p.locator(s).count() != 1: check(f"personal tab has {s}", False)
         check("personal tab has all 9 fields", all([await p.locator(s).count() == 1 for s in ["#hr-full_name", "#hp-name_en", "#hr-display_name", "#hr-gender", "#hr-birth_date", "#hr-nationality", "#hp-marital_status", "#hp-religion", "#hp-address"]]))
         check("contact fields not on personal tab", await p.locator("#hr-phone").count() == 0)
-        check("nationality list", (await opts(p, "#hr-nationality"))[1:] == ["سعودي", "مصري", "سوداني", "يمني", "هندي", "بنقلاديشي", "باكستاني", "بدون"], await opts(p, "#hr-nationality"))
+        check("nationality list", (await opts(p, "#hr-nationality"))[1:] == ["سع��دي", "مصري", "سوداني", "يمني", "هندي", "بنقلاديشي", "باكستاني", "بدون"], await opts(p, "#hr-nationality"))
         check("marital + religion lists", (await opts(p, "#hp-marital_status"))[1:] == ["متزوج", "غير متزوج"] and (await opts(p, "#hp-religion"))[1:] == ["مسلم", "غير مسلم"])
         await p.fill("#hp-name_en", "A" * 50)
         check("English name capped at 35", len(await p.input_value("#hp-name_en")) == 35)

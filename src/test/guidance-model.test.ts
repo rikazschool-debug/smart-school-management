@@ -3,7 +3,7 @@ import { refActions, refIssues } from "@/components/guidance/model";
 
 describe("referral rules", () => {
   it("blocks sending without factual notes or observation date", () => {
-    expect(refIssues({ description: "ق��ير", plan: {} }, "2026-11-16")).toHaveLength(2);
+    expect(refIssues({ description: "قصير", plan: {} }, "2026-11-16")).toHaveLength(2);
   });
   it("rejects a future observation date", () => {
     expect(refIssues({ description: "لاحظت تكرار التأخر عن الحصة الأولى", plan: { observed_on: "2026-11-20" } }, "2026-11-16")).toEqual(["تاريخ الملاحظة لا يكون في المستقبل"]);

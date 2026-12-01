@@ -371,7 +371,7 @@ begin
   if _carry then
     -- current coverage ends the day before the renewal starts; active people continue on the new policy
     for m in select * from hr_in_members where policy_id=_policy and closed_at is null and kind='employee' and coalesce(end_date,p.end_date) >= s - 1 order by created_at loop
-      update hr_in_members set end_date=greatest(start_date, s - 1), end_reason='تجديد الوثيقة', closed_by=auth.uid(), closed_at=now() where policy_id=_policy and employee_id=m.employee_id and closed_at is null;
+      update hr_in_members set end_date=greatest(start_date, s - 1), end_reason='تجديد ال��ثيقة', closed_by=auth.uid(), closed_at=now() where policy_id=_policy and employee_id=m.employee_id and closed_at is null;
       if (select status from hr_employees where id=m.employee_id)='active' then
         insert into hr_in_members(org_id,policy_id,class_id,employee_id,kind,member_no,start_date,created_by) values(p.org_id,nid,(map->>m.class_id::text)::uuid,m.employee_id,'employee',m.member_no,s,auth.uid());
         insert into hr_in_members(org_id,policy_id,class_id,employee_id,kind,dep_name,dep_relation,dep_national_id,dep_birth,member_no,start_date,created_by)

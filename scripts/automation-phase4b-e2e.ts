@@ -224,7 +224,7 @@ try {
     check("review needs human confirmation and goes to the principal", rt[0]?.needs_confirmation === true && rt[0]?.assignee === pr.id && rt[0]?.priority === "high");
     check("principal notified of the review request", once(((await admin.from("notifications").select("id").eq("user_id", pr.id).like("dedupe_key", "au:review:%")).data ?? [])));
     await admin.from("adm_tasks").update({ due_date: day(-2) }).eq("id", rt[0].id);
-    const rk = await rule("متابعة آل��ة", "adm.task.overdue", { steps: [{ type: "task", assignee: "assignee", title: "متابعة مكررة", due_in_days: 1 }], schedule: { type: "condition", quiet: false } });
+    const rk = await rule("متابعة آلية", "adm.task.overdue", { steps: [{ type: "task", assignee: "assignee", title: "متابعة مكررة", due_in_days: 1 }], schedule: { type: "condition", quiet: false } });
     await go(rk); await tick(); await tick();
     const loopT = ((await admin.from("adm_tasks").select("id,title").eq("school_id", S).eq("title", "متابعة مكررة")).data ?? []);
     check("loop guard: automation does not create tasks from its own automated tasks", loopT.length === 1 && (await skips(rk)).some((s) => s.reason === "loop_guard:automated_source"), [loopT, await skips(rk)]);
