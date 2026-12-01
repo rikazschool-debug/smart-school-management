@@ -43,7 +43,7 @@ export function AccountPanel({ kind, id, canWrite }: { kind: "student" | "teache
           setBusy(true);
           try { setCreds(await issue({ data: { studentId: id } })); qc.invalidateQueries({ queryKey: ["account-status"] }); }
           catch (e) { toast.error(arabicError(e)); } finally { setBusy(false); }
-        }}><KeyRound className="size-4" /> {state === "linked" ? "استعادة الحساب (كلمة مرور أولية جديدة)" : "إصدار كلمة مرور أولية"}</Button>
+        }}><KeyRound className="size-4" /> {state === "linked" ? "استعادة الحساب (كلمة مرور أولية جديدة)" : "إصدار ك��مة مرور أولية"}</Button>
       )}
       {creds && (
         <div className="space-y-1 rounded-lg border border-primary/40 bg-secondary p-3">

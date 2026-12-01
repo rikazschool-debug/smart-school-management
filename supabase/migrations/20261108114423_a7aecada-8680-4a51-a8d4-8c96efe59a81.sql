@@ -200,7 +200,7 @@ begin
     if not (_kind = any(t.kinds)) then return 'refused:الوسم غير مسموح لهذه الفئة'; end if;
     select s into sc from unnest(r.schools) s where is_org_owner(r.org) or perm_allows(s,'people','tags_assign') limit 1;
     insert into pp_tag_links(org_id,tag_id,kind,rec_id,school_id,created_by) values(r.org,_tag,_kind,_id,sc,auth.uid()) on conflict do nothing;
-    if not found then return 'ok:موجود ��سب��ًا'; end if;
+    if not found then return 'ok:موجود مسبقًا'; end if;
   else
     update pp_tag_links set removed_at=now(), removed_by=auth.uid() where tag_id=_tag and kind=_kind and rec_id=_id and removed_at is null;
     if not found then return 'ok:غير معيّن أصلًا'; end if;
@@ -280,7 +280,7 @@ begin
       union all select jsonb_build_object('at',l.removed_at,'type','tag','title','إزالة وسم: '||t.name,'by',_pp_name(l.removed_by),'status','أزيل')
         from pp_tag_links l join pp_tags t on t.id=l.tag_id where l.kind=_kind and l.rec_id=_id and l.removed_at is not null) q), '[]');
   -- bulk operations that touched this record
-  ev := ev || coalesce((select jsonb_agg(jsonb_build_object('at',o.created_at,'type','bulk','title',case o.action when 'account_on' then 'تنشيط حساب الدخول (إجراء جماعي)' when 'account_off' then 'إيقاف حساب الدخول (إجراء جماعي)' when 'tag_add' then 'إسناد وسم (إجراء جماعي)' else 'إزالة وسم (إجراء جماعي)' end,
+  ev := ev || coalesce((select jsonb_agg(jsonb_build_object('at',o.created_at,'type','bulk','title',case o.action when 'account_on' then 'تنشيط حساب الدخول (إجراء جماعي)' when 'account_off' then 'إيقاف حساب الدخول (إجراء جماعي)' when 'tag_add' then 'إسناد وسم (إجراء جماعي)' else 'إزالة وسم (إجراء ج��اعي)' end,
       'by',_pp_name(o.actor),'status',case x->>'status' when 'ok' then 'نجح' when 'refused' then 'رُفض' else 'تعذّر' end))
     from pp_ops o, jsonb_array_elements(o.results) x where o.kind=_kind and o.org_id=r.org and (x->>'id')::uuid=_id and o.action in ('account_on','account_off','tag_add','tag_remove')
       and (own or o.school_id = any(vis))), '[]');

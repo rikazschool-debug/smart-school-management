@@ -121,7 +121,7 @@ declare c record; m record; begin
   if c.kind='group' and c.post_policy='moderators' and m.role not in ('owner','moderator') then
     return case when c.group_type='class' then 'النشر في هذه المجموعة للمعلمين والمشرفين فقط' else 'النشر في هذه المجموعة للمشرفين فقط' end; end if;
   if c.kind='group' and c.post_policy='staff_guardians' and m.role not in ('owner','moderator') and not (m.reasons && array['guardian','manual']) then
-    return 'النشر في هذه المجموعة للمعلمين والمشرفين وأولياء الأمور فقط'; end if;
+    return 'النشر في هذه المجموعة للمعل��ين والمشرفين وأولياء الأمور فقط'; end if;
   if c.kind='family' and auth.uid() <> c.staff_user_id and coalesce(c.staff_kind,'teacher') <> 'admin'
      and not _family_ok(c.student_id, c.guardian_id, c.staff_user_id, 'admin') then
     return 'مراسلة المعلم مباشرة متوقفة؛ المحادثة للقراءة فقط. تواصل مع إدارة المدرسة أو المرشد الطلابي'; end if;

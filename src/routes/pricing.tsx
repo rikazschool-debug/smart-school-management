@@ -33,7 +33,7 @@ const ROWS: [string, boolean, boolean, boolean][] = [
   ["أكثر من فرع ولوحة مركزية", false, false, true],
   ["الموارد البشرية والرواتب", false, false, true],
   ["المشتريات والعهد", false, false, true],
-  ["ربط ��جهزة البصمة والمقسم", false, false, true],
+  ["ربط أجهزة البصمة والمقسم", false, false, true],
 ];
 
 function Pricing() { const t = useT();

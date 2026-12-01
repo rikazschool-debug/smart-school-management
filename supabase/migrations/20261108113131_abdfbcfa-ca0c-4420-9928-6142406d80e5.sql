@@ -172,7 +172,7 @@ end $$;
 -- owner preview for existing records (no change) + explicit apply of conflict-free proposals
 create or replace function public.people_dn_preview(_org uuid) returns jsonb language plpgsql stable security definer set search_path to 'public' as $$
 begin
-  if auth.uid() is null or not is_org_owner(_org) then raise exception 'ليست ��ديك صلاحية لهذا الإجراء' using errcode='42501'; end if;
+  if auth.uid() is null or not is_org_owner(_org) then raise exception 'ليست لديك صلاحية لهذا الإجراء' using errcode='42501'; end if;
   return (with r as (
       select 'hr_employees' t, id, full_name, user_id, national_id from hr_employees where org_id=_org and display_name is null
       union all select 'teachers', id, full_name, user_id, national_id from teachers where school_org(school_id)=_org and display_name is null

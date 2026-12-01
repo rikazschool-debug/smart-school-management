@@ -32,7 +32,7 @@ async def main():
         check("new principal sees all section groups (3)", len(opts) == 3)
         await p.locator("#class-pick").select_option(F["gA"]); await p.wait_for_timeout(2000)
         check("member reasons shown", await p.get_by_text("معلم مكلف").first.is_visible() and await p.get_by_text("مدير المدرسة").first.is_visible())
-        await p.get_by_role("button", name="إضافة موظف").click(); await p.wait_for_timeout(2000)
+        await p.get_by_role("button", name="إضافة مو��ف").click(); await p.wait_for_timeout(2000)
         rows = p.locator("aside li", has=p.get_by_role("button", name="إضافة"))
         n = await rows.count(); check("staff candidates listed", n > 0)
         name = (await rows.first.locator("span span").first.inner_text()) if n else ""

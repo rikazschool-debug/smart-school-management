@@ -11,7 +11,7 @@ describe("ws29", () => {
     setLangMemory("ar");
     expect(fmtDT(iso)).toBe(new Date(iso).toLocaleString("ar-SA", { timeZone: "Asia/Riyadh", dateStyle: "medium", timeStyle: "short" }));
     expect(fmtDT(null)).toBe("—");
-    expect(riyadhDT(iso)).toMatch(/\(ال��ياض\)$/);
+    expect(riyadhDT(iso)).toMatch(/\(الرياض\)$/);
     expect(translate("{n} مكالمة", { n: 5 })).toBe("5 مكالمة");
     expect(RES_KIND["bulletin"]).toBe("نشرة إشرافية");
     expect(RES_STATUS["published"]).toBe("منشور");

@@ -12,7 +12,7 @@ create trigger school_kind_check before insert or update of kind, activity on pu
 
 create or replace function public._year_status_sync() returns trigger language plpgsql set search_path=public as $$
 begin
-  if new.status not in ('preparing','current','closed') then raise exception 'حالة العام غير صالحة'; end if;
+  if new.status not in ('preparing','current','closed') then raise exception 'حالة العام غي�� صالحة'; end if;
   if new.is_current then new.status := 'current';
   elsif new.status = 'current' then new.status := 'closed'; end if;
   return new;

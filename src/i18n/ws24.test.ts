@@ -37,7 +37,7 @@ describe("ws24 language-dependent formatting", () => {
   it("switches to en-GB and a left-to-right arrow in English", () => {
     setLangMemory("en");
     expect(loc("ar-SA")).toBe("en-GB");
-    expect(arw()).toBe("���");
+    expect(arw()).toBe("→");
     setLangMemory("ar");
   });
 });

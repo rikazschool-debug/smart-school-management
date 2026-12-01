@@ -42,7 +42,7 @@ export const Route = createFileRoute("/_authenticated/app/hr_/attendance")({
     if (typeof s["e"] === "string") o.e = s["e"] as string;
     return o;
   },
-  head: () => ({ meta: [{ title: "الحضور والانصر��ف �� الموارد البشرية — ركاز" }, { name: "description", content: "ورديات الموظفين وبصماتهم ونتيجة كل يوم والتصحيحات وإغلاق اليوم." }, { property: "og:title", content: "الحضور والانصراف — ركاز" }, { property: "og:description", content: "حضور الموظفين وورديّاتهم في ركاز." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "الحضور والانصراف — الموارد البشرية — ركاز" }, { name: "description", content: "ورديات الموظفين وبصماتهم ونتيجة كل يوم والتصحيحات وإغلاق اليوم." }, { property: "og:title", content: "الحضور والانصراف — ركاز" }, { property: "og:description", content: "حضور الموظفين وورديّاتهم في ركاز." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

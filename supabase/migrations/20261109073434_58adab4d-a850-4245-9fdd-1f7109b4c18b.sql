@@ -149,7 +149,7 @@ begin
       union select user_id from teachers where _idl_phone(phone)=_ph and user_id is not null
       union select user_id from guardians where _idl_phone(phone)=_ph and user_id is not null
       union select user_id from teachers where _idl_nid(national_id)=_n and user_id is not null) q where x <> u;
-  if others is not null then return jsonb_build_object('action','review','why','الهوية وا��جوال يخصان حسابين مختلفين'); end if;
+  if others is not null then return jsonb_build_object('action','review','why','الهوية والجوال يخصان حسابين مختلفين'); end if;
   if not (_ph = any(coalesce(gph,'{}'))) then return jsonb_build_object('action','review','why','الجوال لا يطابق جوال ولي الأمر المسجّل'); end if;
   if exists(select 1 from org_owner_identity where _idl_nid(national_id)=_n) then return jsonb_build_object('action','review','why','الهوية مسجلة لمالك مؤسسة'); end if;
   if exists(select 1 from hr_employees where user_id=u) then return jsonb_build_object('action','review','why','الحساب مرتبط بملف موظف آخر'); end if;
