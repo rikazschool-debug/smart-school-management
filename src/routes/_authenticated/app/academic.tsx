@@ -66,7 +66,7 @@ function Academic({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t
         return (
           <>
             <PageHeader title={tx("ws25.acad.16")} desc={tx("ws25.acad.17", { schoolName: ctx.schoolName })} />
-            {owner && <p className="mb-4 rounded-xl border bg-muted/40 p-3 text-sm text-muted-foreground">الأعوام والفصول والمراحل والصفوف تُهيّأ من «إدارة المدارس والفروع ← إدارة الأعوام الدراسية»، وتُعرض هنا للقراءة فقط.</p>}
+            {owner && <p className="mb-4 rounded-xl border bg-muted/40 p-3 text-sm text-muted-foreground">الأعوام والفصول والمراحل والصفوف تُهيّأ من «إدارة المدارس والفروع ← إدارة ال��عوام الدراسية»، وتُعرض هنا للقراءة فقط.</p>}
             <Tabs defaultValue={tabs.includes(requestedTab) ? requestedTab : firstTab} key={`${tabs.join(",")}-${requestedTab}`} dir="rtl">
               <TabsList className="mb-6 flex h-auto w-full justify-start gap-2 overflow-x-auto rounded-2xl border bg-card p-2 shadow-sm [scrollbar-width:none] lg:grid lg:grid-cols-6">
                 {ACAD_TABS.filter((t) => (tabs as string[]).includes(t.v)).map((t) => (

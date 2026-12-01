@@ -551,7 +551,7 @@ begin
   elsif length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
   update pc_refunds set status=case when _collect then 'collected' else 'rejected' end, decided_by=me, decided_at=now(), decision_reason=nullif(btrim(coalesce(_reason,'')),''), move_id=mid where id=_id;
   perform _pc_log(r.org_id, 'expense', r.expense_id, case when _collect then 'refund_collected' else 'refund_rejected' end, null, jsonb_build_object('refund', _id, 'move', mid, 'amount', r.amount), _reason);
-  perform _pc_notify(r.created_by, c.school_id, case when _collect then 'أُكّد تحصيل الاسترداد' else 'رُفض الاسترداد' end, e.ref || ' ��� ' || r.amount || ' ريال', 'pc-r-dec:' || _id);
+  perform _pc_notify(r.created_by, c.school_id, case when _collect then 'أُكّد تحصيل الاسترداد' else 'رُفض الاسترداد' end, e.ref || ' — ' || r.amount || ' ريال', 'pc-r-dec:' || _id);
 end $$;
 
 create or replace function public.create_pc_file(_entity text, _id uuid, _name text, _mime text, _size bigint)

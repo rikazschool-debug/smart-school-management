@@ -259,7 +259,7 @@ declare s hr_shifts; nm text := nullif(btrim(coalesce(_p->>'name','')),''); sch 
 begin
   if not _hrs_org(_org,'hr_attendance','settings') then raise exception 'غير مصرح'; end if;
   if nm is null then raise exception 'اسم الوردية مطلوب'; end if;
-  if sch is not null and school_org(sch) <> _org then raise exception '��لمدرسة ليست من المؤسسة'; end if;
+  if sch is not null and school_org(sch) <> _org then raise exception 'المدرسة ليست من المؤسسة'; end if;
   begin st := (_p->>'start_time')::time; en := (_p->>'end_time')::time; gi := (_p->>'grace_in_min')::int; go := (_p->>'grace_out_min')::int; br := (_p->>'break_min')::int;
   exception when others then raise exception 'قيم الوردية غير صالحة'; end;
   if st is null or en is null or gi is null or go is null or br is null then raise exception 'أكمل بداية الوردية ونهايتها والسماح والراحة — لا توجد قيم افتراضية'; end if;

@@ -172,7 +172,7 @@ declare r jsonb; i int:=0; out jsonb:='[]'; sid uuid; sid2 uuid; st text; sc num
   if err is null and sid is not null and sid2 is not null and sid<>sid2 then err:='رقم الهوية ورقم سي سمارت لطالبين مختلفين'; end if;
   sid:=coalesce(sid,sid2);
   if err is null and sid is null then err:='الطالب غير موجود في هذا الفرع'; end if;
-  if err is null and not exists(select 1 from private._sv5_scores(m.id) s where s.student_id=sid and s.section_id is not null) then err:='الطالب خارج صف/فصول المقياس في العام المحدد'; end if;
+  if err is null and not exists(select 1 from private._sv5_scores(m.id) s where s.student_id=sid and s.section_id is not null) then err:='الطالب خارج صف/فصول المقياس ف�� العام المحدد'; end if;
   if err is null and sid = any(dup) then err:='الطالب مكرر في الملف؛ لم يُستورد أي من صفوفه'; end if;
   if sid is not null then select coalesce(display_name,full_name) into nm from students where id=sid; end if;
   if err is null and nullif(trim(r->>'name'),'') is not null and position(split_part(trim(r->>'name'),' ',1) in nm)=0 then warn:='الاسم في الملف لا يطابق اسم الطالب المسجل؛ راجِعه'; end if;

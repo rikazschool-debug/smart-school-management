@@ -213,7 +213,7 @@ try {
   const noNote = await t[0]!.c.rpc("adm_minutes_save", { _meeting: M, _d: { topics: [{ title: "تعديل" }] }, _rev: null });
   const v2 = (await t[0]!.c.rpc("adm_minutes_save", { _meeting: M, _d: { topics: [{ title: "الحالة", discussion: "نوقشت + ملحق" }], change_note: "ملحق: تصحيح اسم" }, _rev: null })).data as any;
   const allMin = (await admin.from("adm_minutes").select("version, status, topics, confirmed_at").eq("meeting_id", M).order("version")).data ?? [];
-  check("M7 edit after confirmation needs a documented reason → version 2; version 1 kept unchanged", !!noNote.error && v2?.version === 2 && allMin.length === 2 && allMin[0]!.status === "confirmed" && allMin[0]!.topics[0].discussion === "نوقشت" && !!allMin[0]!.confirmed_at, [noNote.error, allMin]);
+  check("M7 edit after confirmation needs a documented reason → version 2; version 1 kept unchanged", !!noNote.error && v2?.version === 2 && allMin.length === 2 && allMin[0]!.status === "confirmed" && allMin[0]!.topics[0].discussion === "ن��قشت" && !!allMin[0]!.confirmed_at, [noNote.error, allMin]);
   // decisions
   const dc = crypto.randomUUID();
   const dw = await t[0]!.c.rpc("adm_decision_create", { _meeting: M, _d: { body: "x", assignee: t[1]!.id, due_date: today }, _client: null });

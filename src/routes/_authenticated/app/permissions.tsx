@@ -142,7 +142,7 @@ function Roles({ org }: { org: string }) {
         {roles.data!.map((r) => (
           <li key={r["id"]} className="flex flex-wrap items-center gap-3 p-3 text-sm">
             <span className="min-w-0 flex-1">
-              <span className="block font-semibold">{r["name"]} <span className="text-xs font-normal text-muted-foreground">{r["system"] ? tr("ws24.permissions.1553") : tr("ws24.permissions.1554")}{r["archived"] ? tr("ws24.permissions.1555") : ""} ��� {r["holders"]} {tr("ws24.permissions.1596")}</span></span>
+              <span className="block font-semibold">{r["name"]} <span className="text-xs font-normal text-muted-foreground">{r["system"] ? tr("ws24.permissions.1553") : tr("ws24.permissions.1554")}{r["archived"] ? tr("ws24.permissions.1555") : ""} • {r["holders"]} {tr("ws24.permissions.1596")}</span></span>
               <span className="block text-xs text-muted-foreground">{grantText(c, r["grants"] as Grant[]) || tr("ws24.permissions.1556")}</span>
             </span>
             {r["system"] ? (
