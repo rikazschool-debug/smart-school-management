@@ -273,7 +273,7 @@ try {
   const impOk = (await te.c.rpc("gb_save_entries", { _gb: G2, _rows: [{ student_id: s2.id, item_id: hX, status: "score", score: 50 }, { student_id: s3.id, item_id: hX, status: "absent" }], _source: "import", _atomic: true, _batch: "file-2" })).data;
   check("valid import applied", impOk?.saved === 2, impOk);
   const impAgain = await te.c.rpc("gb_save_entries", { _gb: G2, _rows: [{ student_id: s2.id, item_id: hX, status: "score", score: 50 }], _source: "import", _atomic: true, _batch: "file-2" });
-  check("same import file cannot run twice", !!impAgain.error && /مسبقًا/.test(impAgain.error.message), impAgain.error?.message);
+  check("same import file cannot run twice", !!impAgain.error && /مسب��ًا/.test(impAgain.error.message), impAgain.error?.message);
 
   // ---- G11: homework link preview, methods, double counting, drift ----
   const hw2 = await admin.from("homework").insert({ school_id: A, course_id: cMath.id, section_id: secA.id, year_id: year.id, title: "واجب 2", due_at: new Date().toISOString(), max_score: 20, status: "published", created_by: te.id }).select().single();

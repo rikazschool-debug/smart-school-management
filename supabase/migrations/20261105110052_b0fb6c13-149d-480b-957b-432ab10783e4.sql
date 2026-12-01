@@ -318,7 +318,7 @@ begin
   select * into e from hr_employees where id=d.employee_id;
   if _action='approve' then
     if d.status <> 'draft' then raise exception 'القرار ليس مسودة'; end if;
-    if not _hr_mn_ok(d.employee_id,'approve') then raise exception 'غير مصرح بالاعت��اد'; end if;
+    if not _hr_mn_ok(d.employee_id,'approve') then raise exception 'غير مصرح بالاعتماد'; end if;
     if d.created_by = auth.uid() then raise exception 'لا يعتمد القرار من أعدّه'; end if;
     if e.user_id = auth.uid() then raise exception 'لا يمكنك اعتماد قرار يخصك'; end if;
     if exists(select 1 from hr_pay_runs r where r.org_id=d.org_id and r.month=d.from_month and r.status='approved') and d.mode='once' then raise exception 'مسير شهر القرار معتمد؛ أنشئ قرارًا لشهر لاحق'; end if;
@@ -490,7 +490,7 @@ begin
     cend := coalesce(c.ended_on, c.end_date);
     if (c.start_date > ms or (cend is not null and cend < me) or (e.hire_date is not null and e.hire_date > ms) or (e.end_date is not null and e.end_date < me))
        and not (res.mode is not distinct from 'confirm') then
-      blk := blk || jsonb_build_array(jsonb_build_object('code','partial','msg','شهر جزئي (بداية أو نهاية العقد/الخدمة داخل الشهر): لا يوجد احتساب جزئي معتمد؛ أكّد البنود كما هي أو استبعد الم��ظف أو أضف قرارًا'));
+      blk := blk || jsonb_build_array(jsonb_build_object('code','partial','msg','شهر جزئي (بداية أو نهاية العقد/الخدمة داخل الشهر): لا يوجد احتساب جزئي معتمد؛ أكّد البنود كما هي أو استبعد الموظف أو أضف قرارًا'));
     end if;
     for d in select x.*, i.name item from hr_decisions x join hr_pay_items i on i.id=x.item_id where x.employee_id=e.id and x.status='approved'
         and ((x.mode='once' and x.from_month=ms) or (x.mode='monthly' and x.from_month<=ms and (x.to_month is null or x.to_month>=ms))) order by x.created_at loop

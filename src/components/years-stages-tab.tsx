@@ -50,7 +50,7 @@ export function YearsStagesTab({ org }: { org: string }) {
     </div>
     {(schools.error || years.error) && <ErrorState message={arabicError(schools.error ?? years.error)} />}
     {school && year && selectedYear ? <>
-      <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-base font-bold">{selectedSchool?.["name"]} <span className="font-normal text-muted-foreground">· {displayAcademicYear(selectedYear["name"])}</span></h2><Button variant="outline" size="sm" asChild><Link to="/app/academic" search={{ s: school, y: year, tab: "structure" }}><ExternalLink className="size-4" />عرض الهيكل الأكاديمي</Link></Button></div>
+      <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-base font-bold">{selectedSchool?.["name"]} <span className="font-normal text-muted-foreground">· {displayAcademicYear(selectedYear["name"])}</span></h2><Button variant="outline" size="sm" asChild><Link to="/app/academic" search={{ s: school, y: year, tab: "structure" }}><ExternalLink className="size-4" />عرض الهيكل الأ��اد��مي</Link></Button></div>
       <YearStructureList key={`${school}-${year}`} school={school} year={year} {...(canAdd ? { onAddGrade: (stage: StructureStage) => open(stage) } : {})} />
     </> : <p className="py-10 text-center text-sm text-muted-foreground">اختر المدرسة والعام الدراسي</p>}
     <Dialog open={!!adding} onOpenChange={(value) => { if (!value && !busy) setAdding(null); }}><DialogContent dir="rtl"><DialogHeader><DialogTitle>{adding?.kind === "grade" ? "إضافة صف" : "إضافة مرحلة"}</DialogTitle><DialogDescription>{selectedSchool?.["name"]} · {displayAcademicYear(selectedYear?.["name"] ?? "")}{adding?.stage ? ` · ${adding.stage.name}` : ""}</DialogDescription></DialogHeader>

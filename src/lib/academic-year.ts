@@ -6,7 +6,7 @@ export function selectedAcademicYearId(years: readonly { id?: unknown; is_curren
   return typeof year?.id === "string" ? year.id : "";
 }
 
-/** One display format for school years across Rikaz: «1448/1449 هـ» (Hijri) or ��2026/2027 م» (Gregorian).
+/** One display format for school years across Rikaz: «1448/1449 هـ» (Hijri) or «2026/2027 م» (Gregorian).
  *  Stored names stay untouched; this only formats what is shown or newly saved. */
 export function formatAcademicYear(name: string | null | undefined): string {
   const raw = String(name ?? "").trim();

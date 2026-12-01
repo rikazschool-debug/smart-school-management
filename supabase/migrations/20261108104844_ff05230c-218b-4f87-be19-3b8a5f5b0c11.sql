@@ -93,7 +93,7 @@ create or replace function public._evt_tpl_default(_kind text) returns jsonb lan
   select case when _kind='apply' then jsonb_build_object('core','{}'::jsonb,'fields',jsonb_build_array(
       jsonb_build_object('id','full_name','kind','text','label','اسم المشارك','required',true,'role','name','audience','all'),
       jsonb_build_object('id','phone','kind','phone','label','جوال التواصل','required',true,'role','phone','audience','all'),
-      jsonb_build_object('id','email','kind','email','label','البريد الإلكتروني','required',false,'role','email','audience','all'),
+      jsonb_build_object('id','email','kind','email','label','البريد ��لإلكتروني','required',false,'role','email','audience','all'),
       jsonb_build_object('id','notes','kind','textarea','label','ملاحظات','required',false,'audience','all')))
     else '{"fields":[],"core":{}}'::jsonb end $$;
 
@@ -265,7 +265,7 @@ declare i evt_items; eff jsonb; fields jsonb; ans jsonb; r jsonb; isnew boolean 
     if sid is null or not _evt_school_ok(sid, k, 'create') then raise exception 'ليست لديك صلاحية الإنشاء في هذه المدرسة' using errcode='42501'; end if;
     eff := _evt_tpl_eff(sid, k);
     if (eff->>'version_id') is distinct from nullif(_p->>'tpl_version','') then
-      raise exception 'نُشر تعديل جديد على نموذج هذا القسم أثناء التعبئة. راجع الحقول المحدّثة ثم احفظ مرة أخرى؛ مدخلاتك محفوظة.' using hint = 'tpl_changed';
+      raise exception 'نُ��ر تعديل جديد على نموذج هذا القسم أثناء التعبئة. راجع الحقول المحدّثة ثم احفظ مرة أخرى؛ مدخلاتك محفوظة.' using hint = 'tpl_changed';
     end if;
     fields := coalesce(eff->'body'->'fields', '[]');
   else

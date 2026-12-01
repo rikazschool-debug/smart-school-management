@@ -404,7 +404,7 @@ declare m adm_meetings; r text; x adm_meeting_members; begin
   select * into m from adm_meetings where id=_id for update;
   r := _adm_live_role(_id);
   if m.id is null or r is null then raise exception 'لست مشاركًا في هذا الاجتماع'; end if;
-  if m.live_status <> 'live' then raise exception 'الاجتماع غير مباشر الآن'; end if;
+  if m.live_status <> 'live' then raise exception '��لاجتماع غير مباشر الآن'; end if;
   select * into x from adm_meeting_members where meeting_id=_id and user_id=auth.uid();
   if _action = 'hand' then update adm_meeting_members set hand_at=now() where meeting_id=_id and user_id=auth.uid();
   elsif _action = 'lower' then update adm_meeting_members set hand_at=null where meeting_id=_id and user_id=auth.uid();

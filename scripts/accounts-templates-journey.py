@@ -19,7 +19,7 @@ async def login(page, ident, pw):
     await page.goto("http://localhost:8080/app")
 async def download(page, path):
     async with page.expect_download() as dl:
-        await page.get_by_role("button", name="تنزيل القالب الفارغ").click()
+        await page.get_by_role("button", name="تنز��ل القالب الفارغ").click()
     await (await dl.value).save_as(str(path)); return path
 def inspect(path):
     wb = openpyxl.load_workbook(path); ws = wb["البيانات"]

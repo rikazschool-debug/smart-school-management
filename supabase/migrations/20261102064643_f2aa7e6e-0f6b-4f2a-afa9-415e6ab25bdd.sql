@@ -238,7 +238,7 @@ declare sch uuid := coalesce((select school_id from grade_periods where id=_id),
   es date := (_d->>'entry_start')::date; ee date := (_d->>'entry_end')::date;
 begin
   if not public._gb_admin(sch) then raise exception 'إعداد فترات الرصد لمدير المدرسة أو الوكيل فقط'; end if;
-  if coalesce(trim(_d->>'name'),'')='' or es is null or ee is null then raise exception 'الاسم وبداية الرصد ونهايت�� مطلوبة'; end if;
+  if coalesce(trim(_d->>'name'),'')='' or es is null or ee is null then raise exception 'الاسم وبداية الرصد ونهايته مطلوبة'; end if;
   if ee < es then raise exception 'نهاية الرصد قبل بدايته'; end if;
   if _id is null then
     insert into grade_periods(school_id, year_id, term_id, name, entry_start, entry_end, submit_by, review_by, approve_by, publish_by, created_by)
@@ -326,7 +326,7 @@ begin
   if not public._gb_can_enter(_gb) then raise exception 'الرصد غير متاح'; end if;
   select * into g from gradebooks where id=_gb; select * into it from grade_plan_items where id=_item and plan_id=g.plan_id;
   if it.id is null then raise exception 'بند غير تابع لخطة السجل'; end if;
-  if it.source <> 'homework' then raise exception 'هذا البند يدوي وليس مرتبطًا بالواجبات'; end if;
+  if it.source <> 'homework' then raise exception 'هذا البند يدوي وليس مرت��طًا بالواجبات'; end if;
   if coalesce(array_length(_homework,1),0)=0 then raise exception 'اختر واجبًا واحدًا على الأقل'; end if;
   if exists(select 1 from unnest(_homework) x where not exists(select 1 from homework h where h.id=x and h.course_id=g.course_id and h.max_score is not null)) then raise exception 'يجب أن تكون الواجبات من ا��مقرر نفسه وبدرجة قصوى'; end if;
   for r in select x.student_id, avg(hg.score / h.max_score) pct from public._gb_roster(_gb) x

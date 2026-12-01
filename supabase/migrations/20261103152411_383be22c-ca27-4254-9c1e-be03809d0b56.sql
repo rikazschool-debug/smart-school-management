@@ -124,7 +124,7 @@ begin
   if r.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
   owner := is_org_owner(r.org_id);
   if _action = 'approve' then
-    if r.status <> 'draft' then raise exception 'الطلب ليس مسودة'; end if;
+    if r.status <> 'draft' then raise exception 'الطلب ليس مس��دة'; end if;
     if not (owner or has_school_role(r.school_id, array['principal']::app_role[])) then raise exception 'اعتماد الاحتياج لمدير المدرسة' using errcode='42501'; end if;
     update pc_requests set need_approved_by=me, need_approved_at=now(), submitted_at=now() where id=_id;
     perform _pc_log(r.org_id, 'request', _id, 'need_approve', jsonb_build_object('status','draft'), null, nullif(btrim(coalesce(_reason,'')),''));

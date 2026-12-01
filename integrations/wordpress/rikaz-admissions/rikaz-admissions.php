@@ -237,7 +237,7 @@ function rikaz_adm_page() {
 		}
 		echo '</tbody></table>';
 		echo '<p><label><input type="checkbox" name="confirm_history" value="1" required> راجعت الطلبات القديمة المحددة وأوافق على إرسالها صراحة؛ لا يوجد إرسال جماعي تلقائي.</label></p>';
-		submit_button( 'إرسال المحدد إلى ر��از', 'secondary' );
+		submit_button( 'إرسال المحدد إلى ركاز', 'secondary' );
 		echo '</form>';
 	}
 	echo '</div>';

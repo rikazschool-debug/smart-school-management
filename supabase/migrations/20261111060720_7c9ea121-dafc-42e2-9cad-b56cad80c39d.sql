@@ -34,7 +34,7 @@ alter table public.wa_assign_log enable row level security;
 -- permission section wa_inbox (mine / branch)
 create or replace function public._perm_catalog_v18() returns jsonb language sql stable security definer set search_path to 'public' as $$
   select jsonb_set(b, '{sections}', (b->'sections') || jsonb_build_array(
-    jsonb_build_object('key','wa_inbox','label','واتساب — المحادثات','parent','support',
+    jsonb_build_object('key','wa_inbox','label','واتساب — ��لمحادثات','parent','support',
       'actions',jsonb_build_array('mine','branch'),'scopes',jsonb_build_array('branch','org'),
       'labels',jsonb_build_object('mine','محادثاتي (المسندة إليّ في WATI)','branch','محادثات الفرع (فرق WATI المربوطة بالفرع)'))))
   from (select _perm_catalog_v17() b offset 0) x $$;

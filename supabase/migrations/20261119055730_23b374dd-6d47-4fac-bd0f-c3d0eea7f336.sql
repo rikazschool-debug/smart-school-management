@@ -23,7 +23,7 @@ begin
   for k in select unnest(array['id_expiry','passport_expiry','passport_issue','licence_expiry']) loop
     v := nullif(btrim(coalesce(_p->>k,'')),'');
     if v is not null and v !~ '^\d{4}-\d{2}-\d{2}$' then raise exception 'صيغة التاريخ غير صحيحة'; end if;
-    if v is not null and coalesce(_p->>(k||'_cal'),'') not in ('gregorian','hijri') then raise exception 'حدد التقويم (هجري/ميلادي)'; end if;
+    if v is not null and coalesce(_p->>(k||'_cal'),'') not in ('gregorian','hijri') then raise exception 'حدد ��لت��ويم (هجري/ميلادي)'; end if;
   end loop;
   for k in select unnest(array['iban','mid_iban']) loop
     v := upper(regexp_replace(coalesce(_p->>k,''),'\s','','g'));

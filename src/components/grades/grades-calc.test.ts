@@ -29,7 +29,7 @@ describe("checkGradeImport", () => {
   const head = [["قالب"], [], ["المعرّف", "الطالب", "أعمال"]];
   it("rejects a student outside the course, a duplicate row and an out-of-range score", () => {
     const r = checkGradeImport([...head, ["s1", "أحمد", 40], ["s1", "أحمد", 41], ["zz", "غريب", 10], ["s2", "بدر", 60]], students, its);
-    expect(r.errors.map((e) => e.message)).toEqual(["الطالب مكر�� (سبق في السطر 4)", "طالب غير مستهدف في هذا المقرر", "خارج النطاق 0–50"]);
+    expect(r.errors.map((e) => e.message)).toEqual(["الطالب مكرر (سبق في السطر 4)", "طالب غير مستهدف في هذا المقرر", "خارج النطاق 0–50"]);
     expect(r.rows).toEqual([{ student_id: "s1", item_id: "w", status: "score", score: 40 }]);
   });
   it("reads غ as absent and leaves blank cells untouched", () => {

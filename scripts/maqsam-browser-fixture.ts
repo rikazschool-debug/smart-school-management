@@ -28,7 +28,7 @@ if (process.argv[2] === "teardown") {
   await admin.from("perm_overrides").insert(["view", "link"].map((a) => ({ org_id: org, user_id: users.viewer!.id, section: "calls", action: a, effect: "grant", scope: "branch", reason: "اختبار", created_by: users.owner!.id })));
   await admin.from("mq_link").insert({ org_id: org, last_sync_at: new Date().toISOString(), last_sync_ok: true });
   const ts = Math.floor(Date.now() / 1000);
-  await admin.rpc("_mq_ingest", { _org: org, _agents: [{ identifier: "agB", email: "agent@test", name: "وكيل الاختبار", active: true }], _calls: [
+  await admin.rpc("_mq_ingest", { _org: org, _agents: [{ identifier: "agB", email: "agent@test", name: "وكيل الاخت��ار", active: true }], _calls: [
     { id: 8100001 + (run % 1000), callerNumber: "0551112233", calleeNumber: "966920000011", direction: "inbound", type: "inbound", state: "serviced", timestamp: ts - 900, duration: 75, agents: [{ identifier: "agB" }] },
     { id: 8200001 + (run % 1000), callerNumber: "966920000022", calleeNumber: "0553334455", direction: "outbound", type: "outbound", state: "completed", timestamp: ts - 600, duration: 30, agents: [{ identifier: "agB" }] },
     { id: 8300001 + (run % 1000), callerNumber: "0557778899", calleeNumber: "966920000011", direction: "inbound", type: "inbound", state: "abandoned", timestamp: ts - 300, duration: 0, agents: [] }] });
