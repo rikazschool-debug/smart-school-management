@@ -21,7 +21,7 @@ create or replace function public._complete_account_setup(_uid uuid, _password_c
 declare a account_setup; conf boolean; org uuid; begin
   select * into a from account_setup where user_id=_uid for update;
   if a.user_id is null or a.completed_at is not null then return 'none'; end if;
-  if a.need_password and not _password_changed then raise exception 'يلزم تغيير كلمة المرور أولًا'; end if;
+  if a.need_password and not _password_changed then raise exception 'يلزم تغيير ك��مة المرور أولًا'; end if;
   if a.need_phone then
     select phone_confirmed_at is not null into conf from auth.users where id=_uid;
     if not coalesce(conf,false) then raise exception 'يلزم تأكيد الجوال برمز واتساب أولًا'; end if;

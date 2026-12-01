@@ -33,7 +33,7 @@ BEGIN
  IF k IN ('student_plan','teacher_plan') THEN
   IF st NOT IN ('draft','ready','active','review','closed') THEN RAISE EXCEPTION 'حالة غير صالحة'; END IF;
  ELSIF k='referral' THEN
-  IF st NOT IN ('draft','sent','triage','accepted','needs_info','closed') THEN RAISE EXCEPTION 'حالة غير ��الحة'; END IF;
+  IF st NOT IN ('draft','sent','triage','accepted','needs_info','closed') THEN RAISE EXCEPTION 'حالة غير صالحة'; END IF;
  ELSIF st NOT IN ('open','following','completed','closed') THEN RAISE EXCEPTION 'حالة غير صالحة'; END IF;
  IF coalesce((_p->>'shared')::boolean,false) AND k<>'student_plan' THEN RAISE EXCEPTION 'المشاركة لخطط الطلاب فقط'; END IF;
  IF jsonb_typeof(coalesce(_p->'goals','[]'::jsonb))<>'array' THEN RAISE EXCEPTION 'الأهداف يجب أن تكون قائمة'; END IF;

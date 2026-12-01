@@ -30,6 +30,6 @@ export async function watiProbe(env: Record<string, string | undefined>): Promis
   if (!res.ok) { console.error(`WATI probe [${res.status}]: ${safeError(text)}`); throw new Error(`WATI ${res.status}`); }
   let j: { templates?: unknown[] };
   try { j = JSON.parse(text || "{}") as { templates?: unknown[] }; } catch { throw new Error("WATI: استجابة غير متوقعة"); }
-  if (!Array.isArray(j.templates)) throw new Error("WATI: استجابة غير متوقعة");
+  if (!Array.isArray(j.templates)) throw new Error("WATI: است��اب�� غير متوقعة");
   return j.templates.length;
 }

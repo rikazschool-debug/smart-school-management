@@ -201,7 +201,7 @@ function rikaz_adm_page() {
 	echo '<p>التسليم: <strong>' . ( ! empty( $s['enabled'] ) ? 'مفعّل للجديد فقط' : 'متوقف — حفظ نموذج الموقع لا يتأثر' ) . '</strong> · آخر نبضة: ' . esc_html( $s['last_tick'] ? wp_date( 'Y-m-d H:i', (int) $s['last_tick'] ) : 'لم تثبت بعد' ) . '</p>';
 	if ( isset( $_GET['saved'] ) ) { echo '<div class="notice notice-success"><p>حُفظت الإعدادات.</p></div>'; }
 	if ( isset( $_GET['retried'] ) ) { echo '<div class="notice notice-info"><p>أُعيدت محاولة ' . (int) $_GET['retried'] . ' طلب.</p></div>'; }
-	echo '<h2 class="nav-tab-wrapper"><a class="nav-tab ' . ( $tab === 'main' ? 'nav-tab-active' : '' ) . '" href="' . esc_url( admin_url( 'options-general.php?page=rikaz-admissions' ) ) . '">الإ��دادات والحالة</a>';
+	echo '<h2 class="nav-tab-wrapper"><a class="nav-tab ' . ( $tab === 'main' ? 'nav-tab-active' : '' ) . '" href="' . esc_url( admin_url( 'options-general.php?page=rikaz-admissions' ) ) . '">الإعدادات والحالة</a>';
 	echo '<a class="nav-tab ' . ( $tab === 'history' ? 'nav-tab-active' : '' ) . '" href="' . esc_url( admin_url( 'options-general.php?page=rikaz-admissions&tab=history' ) ) . '">الطلبات السابقة</a></h2>';
 
 	if ( $tab === 'main' ) {

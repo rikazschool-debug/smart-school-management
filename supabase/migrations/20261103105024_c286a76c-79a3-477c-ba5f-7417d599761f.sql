@@ -64,7 +64,7 @@ begin
     seen := seen || k;
     lab := left(btrim(coalesce(x->>'label','')), 60); hlp := left(btrim(coalesce(x->>'help','')), 200);
     if lab = '' then lab := (select y->>'label' from jsonb_array_elements(d) y where y->>'key'=k); end if;
-    if not _pc_safe(lab) or not _pc_safe(hlp) then raise exception 'لا تُقبل الرموز أو الصيغ في التسمية أو الوصف'; end if;
+    if not _pc_safe(lab) or not _pc_safe(hlp) then raise exception 'لا تُقب�� الرموز أو الصيغ في التسمية أو الوصف'; end if;
     req := case when k = any(prot) then (k <> 'tax' and k <> 'benefit_school') else coalesce((x->>'required')::boolean, false) end;
     out := out || jsonb_build_array(jsonb_build_object('key', k, 'label', lab, 'help', hlp, 'required', req, 'protected', k = any(prot)));
   end loop;
@@ -548,7 +548,7 @@ begin
   if t.status not in ('approved','disbursed') then raise exception 'العهدة المرحَّل إليها يجب أن تكون معتمدة أو مفتوحة'; end if;
   if _amount is null or _amount <= 0 or _amount <> round(_amount,2) then raise exception 'المبلغ غير صالح'; end if;
   select * into b from _pc_bal(a.id);
-  if _amount > b.available then raise exception 'المبلغ يتجاوز المتاح (% ��يال)', b.available; end if;
+  if _amount > b.available then raise exception 'المبلغ يتجاوز المتاح (% ريال)', b.available; end if;
   if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
   ref := _pc_ref(a.org_id, 'move', 'MV');
   insert into pc_moves(org_id, custody_id, kind, amount, ref, doc_date, note, actor, idem_key) values (a.org_id, a.id, 'carry_out', -_amount, ref, _pc_today(), 'ترحيل إلى ' || t.ref || ' — ' || btrim(_reason), me, _key) returning id into mid;

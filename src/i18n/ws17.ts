@@ -1,5 +1,5 @@
 // ws/17 (HR batch A): قاموس شاشات الموارد البشرية — يُسجَّل بسطر واحد في dict.ts.
-// العربية هي الافترا��ي وتبقى مطابقة للنصوص الأصلية؛ الإنجليزية تُفعَّل من مبدّل اللغة.
+// العربية هي الافتراضي وتبقى مطابقة للنصوص الأصلية؛ الإنجليزية تُفعَّل من مبدّل اللغة.
 import { registerDict, type Dict, type Params } from "./core";
 
 const ar: Dict = {
@@ -741,7 +741,7 @@ const ar: Dict = {
   "hr.home.noAcc": "بلا حساب دخول",
   "hr.home.noAccNoId": "بلا حساب (لا توجد هوية)",
   "hr.home.noIdWarn": "نوع الهوية «لا يوجد»: لا يمكن إنشاء حساب دخول الآن، ويُحفظ ملف الموظف بلا حساب.",
-  "hr.home.noOk": "الر��م الوظيفي غير مكرر.",
+  "hr.home.noOk": "الرقم الوظيفي غير مكرر.",
   "hr.home.noPerm": "غير مصرح",
   "hr.home.noUsed": "الرقم الوظيفي مستخدم لموظف آخر — ",
   "hr.home.notTeacher": "ليس معلمًا / لا ربط",
@@ -1178,7 +1178,7 @@ const ar: Dict = {
   "hr.lv.st.returned": "أُعيد للتعديل",
   "hr.lv.st.superseded": "عُدّلت بطلب لاحق",
   "hr.lv.subDays": "أيام غياب مسجلة للبدلاء: ",
-  "hr.lv.submitted": "ق��دّم",
+  "hr.lv.submitted": "قُدّم",
   "hr.lv.suspended": "موقوف",
   "hr.lv.tab.balances": "الأرصدة",
   "hr.lv.tab.permissions": "الاستئذان",

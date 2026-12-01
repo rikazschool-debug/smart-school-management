@@ -57,7 +57,7 @@ async def main():
         await h.get_by_role("button", name="اعتماد").click(); await confirm(h)
         check("9 second person approved", await h.get_by_text("معتمدة", exact=True).count() == 1)
         await h.set_input_files("input[type=file]", SH + "opening.xlsx"); await h.wait_for_timeout(3500)
-        check("10 re-upload: all rows already recorded", await h.get_by_text("كل ا��صف��ف مسجّلة سابقًا").count() == 1)
+        check("10 re-upload: all rows already recorded", await h.get_by_text("كل الصفوف مسجّلة سابقًا").count() == 1)
         await h.goto(B + "/app/hr/leave?tab=balances"); await h.wait_for_timeout(4000)
         check("11 balances show opening 18 for the employee", await h.get_by_text("افتتاحي 18").count() >= 1)
         await h.screenshot(path=SH + "4_balances.png")

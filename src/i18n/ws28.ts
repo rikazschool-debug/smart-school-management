@@ -4906,7 +4906,7 @@ const en: Record<string, string> = {
   "w28:مؤشرات حقيقية لكل فرع: الطلاب والموظفون والحضور": "Real indicators for every branch: students, staff and attendance",
   "w28:مارس": "March",
   "w28:مايو": "May",
-  "w28:متابعة الحضور والتأخر وال��ستئذان": "Follow attendance, lateness and early leave",
+  "w28:متابعة الحضور والتأخر والاستئذان": "Follow attendance, lateness and early leave",
   "w28:متوسط": "Intermediate",
   "w28:مراسلة المعلمين والإدارة المخوّلين فقط": "Message only the authorized teachers and administration",
   "w28:مرتبط بطالب": "Linked to a student",

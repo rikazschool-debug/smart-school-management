@@ -51,7 +51,7 @@ async def main():
                 ["طالب قالب رابع", "0" + nid(6)[1:], "05/04/2015", "ذكر", "الأول الابتدائي", "أ"]]
         for i, r in enumerate(rows):
             for j, v in enumerate(r): ws.cell(i + 2, col(K[j]), v)
-        ws.cell(2, col("��لاسم المعروض"), "طالب القالب")
+        ws.cell(2, col("الاسم المعروض"), "طالب القالب")
         wb.save(D / "tpl-students-filled.xlsx")
         tv = await run_import(page, D / "tpl-students-filled.xlsx")
         await page.screenshot(path=str(SH / "t1_students_preview.png"))

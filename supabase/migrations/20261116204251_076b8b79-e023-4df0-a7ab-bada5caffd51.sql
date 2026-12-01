@@ -515,7 +515,7 @@ begin
   elsif _action='approve' then
     if r.status<>'submitted' or not private._sv_can_approve(r) then raise exception 'لا يعتمد أحد عمله، والاعتماد للمخوّل فقط'; end if;
     update sv_records set status='approved', approved_by=auth.uid(), approved_at=now(), rev=rev+1, updated_at=now() where id=_id returning * into r;
-    perform _notify(coalesce(r.handled_by, r.author_id), r.school_id, 'supervision', 'اعتُمد السجل الإشرافي', r.form_snapshot->>'title', '/app/supervision?tab=records&id='||r.id, 'sv-ap-'||r.id||'-'||r.rev);
+    perform _notify(coalesce(r.handled_by, r.author_id), r.school_id, 'supervision', 'اعتُمد السجل الإشراف��', r.form_snapshot->>'title', '/app/supervision?tab=records&id='||r.id, 'sv-ap-'||r.id||'-'||r.rev);
   elsif _action='reopen' then
     if r.status<>'approved' or not private._sv_can_approve(r) then raise exception 'غير مصرح'; end if;
     if length(btrim(coalesce(_text,'')))<5 then raise exception 'اكتب سبب إعادة فتح السجل المعتمد'; end if;
