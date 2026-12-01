@@ -129,7 +129,7 @@ declare p sv4_dev_plans; m text[]; x jsonb; begin select * into p from sv4_dev_p
   update sv4_dev_plans set status='submitted',submitted_at=now(),needs_reason=null,rev=rev+1,updated_at=now() where id=_id;
  elsif _action in ('return','approve') then
   if p.status<>'submitted' then raise exception 'تُراجع الخطة المرسلة فقط'; end if;
-  if not (private._sv4_lead(p.school_id) or private._sv_deleg('approve',p.org_id,p.school_id,'pd_plan',p.id)) then raise exception 'الاعتماد لمدير الفرع أو المالك أو مفوض محدد'; end if;
+  if not (private._sv4_lead(p.school_id) or private._sv_deleg('approve',p.org_id,p.school_id,'pd_plan',p.id)) then raise exception 'الاعتماد لمدير الفرع أو ��لمالك أو مفوض محدد'; end if;
   if p.author_id=auth.uid() or p.handled_by=auth.uid() or private._sv_is_teacher(p.teacher_id) then raise exception 'لا يعتمد أحد خطة كتبها أو تخصه'; end if;
   if _action='return' then if length(trim(coalesce(_text,'')))<5 then raise exception 'حدد المطلوب استكماله'; end if;
    update sv4_dev_plans set status='needs_info',needs_reason=_text,rev=rev+1,updated_at=now() where id=_id;

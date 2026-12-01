@@ -23,7 +23,7 @@ for(const [year,amount] of [[Y.old,500],[Y.current,1500]]){
 }
 const before=must(await owner.rpc("sf_get",{_student:P,_year:Y.old}),"old account");
 check("exact previous debt",Number(before.summary.annual.remaining)===1000,"1000 SAR");
-const carry={_org:fx.org,_from:"2025/2026",_to:"2026/2027",_schools:[S],_students:[P],_dirs:["debit","credit"],_request_key:crypto.randomUUID(),_reason:"اختبار قبول الأعوام"};
+const carry={_org:fx.org,_from:"2025/2026",_to:"2026/2027",_schools:[S],_students:[P],_dirs:["debit","credit"],_request_key:crypto.randomUUID(),_reason:"اختبار قبول الأعوا��"};
 must(await owner.rpc("sf_carry_apply",carry),"carry");
 must(await owner.rpc("sf_carry_apply",carry),"carry retry");
 const current=must(await owner.rpc("sf_get",{_student:P,_year:Y.current}),"current account");

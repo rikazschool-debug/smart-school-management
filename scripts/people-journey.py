@@ -38,7 +38,7 @@ async def main():
         await p.get_by_role("button", name="إضافة", exact=True).last.click()
         await p.get_by_text("ملاحظة من المالك pbx").first.wait_for(timeout=10000)
         check("owner adds an internal note from the card", True)
-        await p.get_by_label("إسناد وسم").select_option(label="متابع�� pbx")
+        await p.get_by_label("إسناد وسم").select_option(label="متابعة pbx")
         await p.wait_for_timeout(2500)
         card = p.locator("[role=dialog]")
         check("tag shows with its name in the card", await card.get_by_text("متابعة pbx").count() >= 1)

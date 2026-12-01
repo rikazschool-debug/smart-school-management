@@ -375,7 +375,7 @@ declare ro adm_duty_rosters; n int; u record; begin
   update adm_duty_rosters set status='published', published_at=now(), published_by=auth.uid(), effective_from=greatest(week_start, school_today()), rev=rev + 1, updated_at=now() where id=_roster;
   perform _duty_snapshot(_roster);
   for u in select a.user_id, count(*) c from adm_duty_assignments a where a.roster_id=_roster and a.status='assigned' group by a.user_id loop
-    perform _notify(u.user_id, ro.school_id, 'admin', 'نُشر جدول مناوباتك', 'أسبوع ' || ro.week_start || ' — ' || u.c || ' مناو��ة', '/app/admin/duties', 'adm:duty:' || _roster || ':pub:' || u.user_id);
+    perform _notify(u.user_id, ro.school_id, 'admin', 'نُشر جدول مناوباتك', 'أسبوع ' || ro.week_start || ' — ' || u.c || ' مناوبة', '/app/admin/duties', 'adm:duty:' || _roster || ':pub:' || u.user_id);
   end loop;
   perform _adm_log(ro.school_id, 'duty', _roster, 'published', jsonb_build_object('week', ro.week_start));
   return ro.rev + 1;

@@ -71,7 +71,7 @@ revoke all on function public._perm_base_v7(uuid,uuid,text,text) from public, an
 create or replace function public._evt_core(_kind text) returns jsonb language sql immutable set search_path to 'public' as $$
   select jsonb_build_array(
     jsonb_build_object('id','title','label','الاسم','why','يُستخدم في القوائم والإشعارات والتقارير'),
-    jsonb_build_object('id','description','label','الوصف','why','يظ��ر للمستهدفين وفي صفحة التسجيل'),
+    jsonb_build_object('id','description','label','الوصف','why','يظهر للمستهدفين وفي صفحة التسجيل'),
     jsonb_build_object('id','location','label','المكان أو الرابط','why','يُرسل في الإشعارات'),
     jsonb_build_object('id','sessions','label','المواعيد','why','يعتمد عليها الحضور والتقويم والتنبيهات'))
   || case _kind

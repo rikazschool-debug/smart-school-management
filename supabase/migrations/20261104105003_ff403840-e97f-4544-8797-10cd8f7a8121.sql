@@ -31,7 +31,7 @@ begin
 
   if r.kind='bus' and _action='receive_bus' then
     if _rev is not null and _rev <> r.rev then raise exception 'تم تحديث الطلب من مستخدم آخر؛ أعد التحميل' using errcode='40001'; end if;
-    if not is_exec or r.status not in ('in_progress','scheduled','returned','waiting_parts') then raise exception 'استلام الباص للمسؤول المسند بعد قبول الطلب'; end if;
+    if not is_exec or r.status not in ('in_progress','scheduled','returned','waiting_parts') then raise exception 'استلام الباص للم��ؤول المسند بعد قبول الطلب'; end if;
     if r.bus_received_at is not null then raise exception 'سُجل استلام الباص مسبقًا'; end if;
     update mt_requests set bus_received_at=now(), status='in_progress', rev=rev+1, updated_at=now() where id=_id returning * into n;
     perform _mt_ev(_id,'bus_received','public',body,null,null);

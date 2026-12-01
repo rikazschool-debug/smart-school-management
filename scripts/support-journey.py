@@ -75,7 +75,7 @@ async def main():
         await p2.get_by_role("button", name="حل التذكرة").click(); await dialog(p2, "تحديث صلاحية الرفع")
         await go(t, f"?t={T}"); await t.get_by_role("button", name="تأكيد الحل").click(); await dialog(t, "5")
         await go(t, f"?t={T}"); tb = await body(t)
-        chk("J11 resolved by branch B principal; requester sees the reply, rates and closes", "تم إصلاح رفع ال��رجات" in tb and "مغلقة" in tb, tb[:400])
+        chk("J11 resolved by branch B principal; requester sees the reply, rates and closes", "تم إصلاح رفع الدرجات" in tb and "مغلقة" in tb, tb[:400])
         await t.get_by_role("button", name="إعادة فتح").click(); await dialog(t, "عادت المشكلة اليوم")
         await go(t, f"?t={T}"); tb = await body(t)
         chk("J12 requester reopens within the window; ticket back in progress", "قيد المعالجة" in tb, tb[:300])

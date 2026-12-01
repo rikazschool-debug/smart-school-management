@@ -925,7 +925,7 @@ declare i evt_items; en text; ep text; ma boolean; mn text; begin
   if i.consent_deadline is not null and now() > i.consent_deadline then raise exception 'انتهى موعد الرد'; end if;
   if _decision not in ('approved','declined') then raise exception 'اختر موافقة أو رفض'; end if;
   en := _evt_clean(_p->>'emergency_name', 120, 'اسم جهة الطوارئ'); ep := _evt_phone(_p->>'emergency_phone');
-  ma := coalesce(_p->>'medical_ack','false') = 'true'; mn := _evt_clean(_p->>'medical_note', 1000, 'الملاحظات الصحية');
+  ma := coalesce(_p->>'medical_ack','false') = 'true'; mn := _evt_clean(_p->>'medical_note', 1000, 'الملاحظات الصح��ة');
   if _decision = 'approved' then
     if i.need_emergency and (en is null or ep is null) then raise exception 'أدخل اسم ورقم جوال للطوارئ'; end if;
     if i.need_medical and not ma then raise exception 'يلزم الإقرار الطبي للموافقة'; end if;
