@@ -45,7 +45,7 @@ async function gemini(key: string, system: string, user: string, fast = false): 
 
 const GRAMMAR = `صيغة تعريف القاعدة (JSON) التي يقبلها المحرك:
 { "schedule": {"type":"daily","at":"07:00","quiet":false} | {"type":"weekly","dow":0..6,"at":"07:00","quiet":false} | {"type":"monthly","day":1..28,"at":"07:00","quiet":false} | {"type":"condition","quiet":true},
-  "mode": "batch" (اختياري: معالجة مجمعة لمصادر البيانات ds.* فقط؛ الافتراضي معالجة كل سجل مستقلًا),
+  "mode": "batch" (اختياري: معالجة مجمعة لمصادر ال��يانات ds.* فقط؛ الافتراضي معالجة كل سجل مستقلًا),
   "params": {...} (اختياري: إعدادات المصدر المسموحة فقط من قائمة params),
   "when": {"var":"<مفتاح متغير>","op":"<عامل>","value":<قيمة>} | {"all":[...]} | {"any":[...]} (اختياري),
   "steps": [ خطوات ] }
@@ -77,7 +77,7 @@ export async function buildAutomationDraft(sb: SupabaseClient, orgId: string, te
 أعد JSON: {"event": "<رمز من القائمة أو null>", "template": "<id قالب جاهز مناسب أو null>", "questions": ["أسئلة قصيرة فقط عن معلومات ناقصة ومؤثرة"], "refuse": "<سبب الرفض إن كان الطلب حذفًا أو تعديل أرصدة أو منح صلاحيات أو تفعيل أو إرسالًا خارجيًا، وإلا null>"}
 إن لم يناسب أي عنصر في القائمة فأعد event null واذكر سؤالًا.
 الأحداث والمصادر المتاحة لهذا المستخدم: ${JSON.stringify(events)}
-القوالب الجاهز�� المتاحة: ${JSON.stringify(tplList)}`, `طلب المستخدم: ${text}`, true);
+القوالب الجاهزة المتاحة: ${JSON.stringify(tplList)}`, `طلب المستخدم: ${text}`, true);
   if (s1.error) return { error: s1.error };
   if (s1.json?.refuse) return { refused: String(s1.json.refuse).slice(0, 400) };
   const ev = events.find((e) => e.code === s1.json?.event);

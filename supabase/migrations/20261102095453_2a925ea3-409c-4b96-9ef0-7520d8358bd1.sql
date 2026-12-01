@@ -284,7 +284,7 @@ declare nid uuid; parts uuid[]; p uuid; due date; st date; begin
   select coalesce(array_agg(distinct x::uuid), '{}') into parts from jsonb_array_elements_text(coalesce(_d->'participants','[]')) x where x::uuid <> (_d->>'assignee')::uuid;
   foreach p in array parts loop if not _adm_staff(_school, p) then raise exception 'مشارك من خارج المدرسة'; end if; end loop;
   st := coalesce((_d->>'start_date')::date, school_today()); due := (_d->>'due_date')::date;
-  if due is null or due < st then raise exception 'تاريخ ا��استحقاق يجب أن يكون بعد البداية'; end if;
+  if due is null or due < st then raise exception 'تاريخ الاستحقاق يجب أن يكون بعد البداية'; end if;
   if (_d->>'department_id') is not null and not exists(select 1 from departments where id=(_d->>'department_id')::uuid and school_id=_school) then raise exception 'قسم غير صالح'; end if;
   insert into adm_tasks(school_id, department_id, title, description, assignee, participants, start_date, due_date, priority, proof_required, needs_confirmation, client_id, decision_id)
   values (_school, (_d->>'department_id')::uuid, btrim(_d->>'title'), nullif(btrim(_d->>'description'),''), (_d->>'assignee')::uuid, parts, st, due,

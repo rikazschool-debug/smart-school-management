@@ -328,7 +328,7 @@ try {
   check("no attachment after decision", !!lateF.error);
   await admin.from("pickup_requests").update({ delegate_valid_until: new Date(Date.now() - 60e3).toISOString() }).eq("id", r5);
   const exp = await sec.c.rpc("pickup_arrived", { _id: r5, _id_last4: "4321", _confirmed: true });
-  check("expired delegation refused", !!exp.error && /ا��تهت/.test(exp.error.message), exp.error?.message);
+  check("expired delegation refused", !!exp.error && /انتهت/.test(exp.error.message), exp.error?.message);
   const gc5 = await gu.c.rpc("cancel_pickup", { _id: r5, _reason: null });
   check("guardian cancels delegation request", !gc5.error, gc5.error?.message);
   // lockout after repeated mismatches, browser tampering, other day

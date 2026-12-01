@@ -694,7 +694,7 @@ declare g record; h record; sc numeric; nr int; begin
   insert into homework_grade_history(grade_id, old_score, new_score, old_feedback, new_feedback, reason, actor) values (g.id, g.score, sc, g.feedback, nullif(_feedback,''), _reason, auth.uid());
   update homework_grades set score=sc, criteria_scores=coalesce(_criteria,'[]'), feedback=nullif(_feedback,''), graded_by=auth.uid(), graded_at=now(), rev=rev+1, needs_review=false where id=g.id returning rev into nr;
   perform _hw_event(h.id, g.student_id, 'result_corrected', jsonb_build_object('old', g.score, 'new', sc, 'reason', _reason));
-  perform _hw_notify(h.id, g.student_id, 'homework', 'تح��يث نتيجة: ' || h.title, _reason, 'res:' || g.id || ':r' || nr);
+  perform _hw_notify(h.id, g.student_id, 'homework', 'تحديث نتيجة: ' || h.title, _reason, 'res:' || g.id || ':r' || nr);
   return nr;
 end $$;
 

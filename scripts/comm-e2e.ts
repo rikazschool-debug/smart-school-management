@@ -126,7 +126,7 @@ const cnt = await admin.from("messages").select("id", { count: "exact", head: tr
 check("exactly one message stored", cnt.count === 1, cnt.count);
 const gl = await g1.c.rpc("my_conversations", { _school: S });
 const row1 = gl.data?.find((x: any) => x.id === cid), row2 = gl.data?.find((x: any) => x.id === f2.data);
-check("7 two children → separate contexts", row1?.student_name === "سارة" && row2?.student_name === "ريم" && row1?.unread === 1, gl);
+check("7 two children ��� separate contexts", row1?.student_name === "سارة" && row2?.student_name === "ريم" && row1?.unread === 1, gl);
 const g2l = await g2.c.rpc("my_conversations", { _school: S });
 const g2m = await g2.c.from("messages").select("id").eq("conversation_id", cid);
 check("8 other guardian does not get the private chat", (g2l.data ?? []).filter((x: any) => x.kind !== "group").length === 0 && g2m.data?.length === 0, [g2l, g2m]);

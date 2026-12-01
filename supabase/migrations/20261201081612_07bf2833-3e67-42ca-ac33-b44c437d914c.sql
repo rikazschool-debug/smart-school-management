@@ -64,7 +64,7 @@ CREATE OR REPLACE FUNCTION public.school_year_grades_set(_school uuid,_year uuid
 DECLARE o uuid:=school_org(_school); before_rows jsonb; n integer;
 BEGIN
  IF o IS NULL OR NOT is_org_owner(o) THEN RAISE EXCEPTION 'هذا الإجراء لمدير النظام فقط' USING errcode='42501'; END IF;
- IF NOT EXISTS(SELECT 1 FROM academic_years y JOIN schools s ON s.id=y.school_id WHERE y.id=_year AND y.school_id=_school AND y.available AND y.status<>'closed' AND s.kind='school') THEN RAISE EXCEPTION 'اختر عامًا مفتوحًا لهذه المدرسة'; END IF;
+ IF NOT EXISTS(SELECT 1 FROM academic_years y JOIN schools s ON s.id=y.school_id WHERE y.id=_year AND y.school_id=_school AND y.available AND y.status<>'closed' AND s.kind='school') THEN RAISE EXCEPTION 'اختر عامًا م��توحًا لهذه المدرسة'; END IF;
  PERFORM pg_advisory_xact_lock(hashtextextended(_year::text,0));
  IF EXISTS(SELECT 1 FROM unnest(coalesce(_grades,'{}')) g WHERE NOT EXISTS(SELECT 1 FROM grades WHERE id=g AND school_id=_school)) THEN RAISE EXCEPTION 'صف لا يتبع هذه المدرسة'; END IF;
  IF EXISTS(SELECT 1 FROM sections WHERE year_id=_year AND NOT (grade_id=ANY(coalesce(_grades,'{}')))) THEN RAISE EXCEPTION 'لا يمكن إزالة صف مرتبط بشعبة'; END IF;

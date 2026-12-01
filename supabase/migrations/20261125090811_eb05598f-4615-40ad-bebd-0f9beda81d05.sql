@@ -184,7 +184,7 @@ begin
   if _res = 'admissions' and _op = 'update' then
     select * into a from ad_applications where id = _id and org_id = k.org_id and (school_id = any(_sch) or (school_id is null and _all)) for update;
     if a.id is null then return _api_err(404, 'not_found', 'السجل غير موجود أو خارج نطاق المفتاح'); end if;
-    if a.decision is not null or a.student_id is not null then return _api_err(409, 'record_locked', 'اتُّخذ قرار في الطلب؛ لا ��مكن تعديله من النظام الخارجي'); end if;
+    if a.decision is not null or a.student_id is not null then return _api_err(409, 'record_locked', 'اتُّخذ قرار في الطلب؛ لا يمكن تعديله من النظام الخارجي'); end if;
     if k.master = 'rikaz' or k.on_conflict = 'reject' then
       v := _api_int(_body->>'rev');
       if v is null then return _api_err(422, 'rev_required', 'أرسل rev من آخر قراءة للسجل'); end if;
