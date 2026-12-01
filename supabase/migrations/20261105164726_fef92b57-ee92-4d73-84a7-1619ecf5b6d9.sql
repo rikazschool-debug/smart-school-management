@@ -7,7 +7,7 @@ revoke all on function public._hr_pf_lock() from public, anon, authenticated;
 create or replace function public._hr_pf_check_criteria(_c jsonb) returns jsonb language plpgsql immutable set search_path=public as $$
 declare i jsonb; keys text[] := '{}'; out jsonb := '[]';
 begin
-  if jsonb_typeof(_c) <> 'array' or jsonb_array_length(_c) = 0 then raise exception 'أضف معيارًا واحدًا على الأقل'; end if;
+  if jsonb_typeof(_c) <> 'array' or jsonb_array_length(_c) = 0 then raise exception 'أضف معيارًا واحدًا على ال��قل'; end if;
   for i in select * from jsonb_array_elements(_c) loop
     if length(btrim(coalesce(i->>'label',''))) < 2 then raise exception 'لكل معيار اسم'; end if;
     if coalesce((i->>'weight')::numeric,0) <= 0 then raise exception 'وزن المعيار أكبر من صفر'; end if;

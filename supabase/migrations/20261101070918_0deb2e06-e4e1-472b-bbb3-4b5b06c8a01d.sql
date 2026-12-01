@@ -296,7 +296,7 @@ declare c record; h record; nid uuid; types text[]; crit jsonb; csum numeric; mx
   else
     select * into h from homework where id=_id for update;
     if h is null or not is_course_teacher(h.course_id) then raise exception 'غير مصرح'; end if;
-    if h.status <> 'draft' then raise exception 'الواجب منشور؛ استخدم «تعديل بعد ��لنشر»'; end if;
+    if h.status <> 'draft' then raise exception 'الواجب منشور؛ استخدم «تعديل بعد النشر»'; end if;
     if h.course_id <> c.id then raise exception 'لا يمكن نقل الواجب إلى مقرر آخر'; end if;
     update homework set title=left(btrim(_d->>'title'),200), instructions=coalesce(_d->>'instructions',''), grading_notes=nullif(_d->>'grading_notes',''), criteria=crit,
       submission_types=types, available_from=avail, due_at=due, late_policy=lp, late_until=lu, max_score=mx, allow_resubmit=resub, max_attempts=att,

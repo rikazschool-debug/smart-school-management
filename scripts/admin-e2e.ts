@@ -69,7 +69,7 @@ try {
   check("R7 other teacher cannot read the request", !(await t2.c.from("adm_requests").select("id").eq("id", rq.id)).data?.length);
   const noReason = await vp.c.rpc("adm_handle_request", { _id: rq.id, _action: "return", _note: "", _rev: sub.data });
   check("R8 return needs a reason", !!noReason.error);
-  const ret = (await vp.c.rpc("adm_handle_request", { _id: rq.id, _action: "return", _note: "أ��ف عدد الطلاب", _rev: sub.data })).data as number;
+  const ret = (await vp.c.rpc("adm_handle_request", { _id: rq.id, _action: "return", _note: "أضف عدد الطلاب", _rev: sub.data })).data as number;
   const mine = (await t1.c.from("adm_requests").select("status,handler_note").eq("id", rq.id).single()).data!;
   check("R9 sender sees returned status and note", mine.status === "returned" && mine.handler_note === "أضف عدد الطلاب", mine);
   const stale = await vp.c.rpc("adm_handle_request", { _id: rq.id, _action: "complete", _note: null, _rev: sub.data });

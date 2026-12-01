@@ -83,7 +83,7 @@ await rpc("sup2", "sv3_recommendation_act", { _id: recommendation, _rev: rr.rev,
 await denied("prb", "sv3_visit_get", { _id: visit }, "other branch direct visit link denied");
 const peerVisit = await rpc("pr", "sv3_visit_save", { _id: null, _rev: null, _p: { ...vp, kind: "peer", participant_ids: [peer], starts_at: new Date(start.getTime() + 7200000).toISOString(), ends_at: new Date(end.getTime() + 7200000).toISOString() } });
 v = await rpc("pr", "sv3_visit_get", { _id: peerVisit }); const peerDoc = await rpc("pr", "sv3_visit_act", { _id: peerVisit, _rev: v.rev, _action: "execute", _text: null });
-await rpc("t2", "sv3_reflection_save", { _visit: peerVisit, _text: "تأمل المعلم المشارك في تنويع الأسئلة" });
+await rpc("t2", "sv3_reflection_save", { _visit: peerVisit, _text: "تأمل المعلم المشارك في تنويع ا��أس��لة" });
 await denied("t2", "sv_rec_get", { _id: peerDoc }, "peer participant cannot read confidential evaluation");
 const cancelled = await rpc("pr", "sv3_visit_save", { _id: null, _rev: null, _p: { ...vp, starts_at: new Date(start.getTime() + 10800000).toISOString(), ends_at: new Date(end.getTime() + 10800000).toISOString() } });
 await denied("pr", "sv3_visit_act", { _id: cancelled, _rev: 1, _action: "cancel", _text: "" }, "cancel requires reason"); await rpc("pr", "sv3_visit_act", { _id: cancelled, _rev: 1, _action: "cancel", _text: "سبب اختبار واضح" }); check("cancelled state reads back", (await rpc("pr", "sv3_visit_get", { _id: cancelled })).state === "cancelled");

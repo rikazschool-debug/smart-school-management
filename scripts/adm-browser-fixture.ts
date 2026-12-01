@@ -22,7 +22,7 @@ mkdirSync("/tmp/browser/admj", { recursive: true });
 const run = Date.now(), pw = "Test-" + crypto.randomUUID(), users: string[] = [], creds: Record<string, string> = {};
 async function user(tag: string) {
   const email = `abx-adm-${tag}-${run}@rikaz.test`;
-  await admin.auth.admin.createUser({ email, password: pw, email_confirm: true, user_metadata: { full_name: { owner: "مالك تجريبي", off: "مسؤول قبول تجريبي", fol: "موظف متابعة تجريب��", pr: "مدير تجريبي" }[tag] } });
+  await admin.auth.admin.createUser({ email, password: pw, email_confirm: true, user_metadata: { full_name: { owner: "مالك تجريبي", off: "مسؤول قبول تجريبي", fol: "موظف متابعة تجريبي", pr: "مدير تجريبي" }[tag] } });
   const c = createClient(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: false, autoRefreshToken: false }, global: { fetch: shim(env.VITE_SUPABASE_PUBLISHABLE_KEY) as any } });
   const s = await c.auth.signInWithPassword({ email, password: pw }); users.push(s.data.user!.id); creds[tag] = email; return { c, id: s.data.user!.id };
 }

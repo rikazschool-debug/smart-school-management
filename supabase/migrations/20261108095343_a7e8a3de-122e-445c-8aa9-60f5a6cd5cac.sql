@@ -883,7 +883,7 @@ create or replace function public.evt_mark(_session uuid, _app uuid, _student uu
 language plpgsql security definer set search_path to 'public' as $$
 declare it uuid; before text; begin
   select item_id into it from evt_sessions where id=_session;
-  if it is null or not _evt_ok(it, 'attend') then raise exception 'ليست لديك صلاحية تسجيل الحضور' using errcode='42501'; end if;
+  if it is null or not _evt_ok(it, 'attend') then raise exception '��يس�� لديك صلاحية تسجيل الحضور' using errcode='42501'; end if;
   if (select status from evt_items where id=it) in ('draft','cancelled','archived') then raise exception 'الحضور للفعاليات المنشورة أو المكتملة'; end if;
   if _status is not null and _status not in ('present','absent','late','excused') then raise exception 'حالة غير معروفة'; end if;
   if not exists(select 1 from _evt_roster(it) r where (_app is not null and r.app_id=_app) or (_app is null and _student is not null and r.app_id is null and r.student_id=_student)) then

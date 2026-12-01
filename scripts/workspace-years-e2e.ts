@@ -17,7 +17,7 @@ const client = () => createClient(url, key, { auth: { persistSession: false, aut
 const must = (result: { data: any; error: any }, step: string): any => { if (result.error) throw new Error(`${step}: ${result.error.message}`); return result.data; };
 let bad = 0, good = 0;
 const results: Fixture["results"] = [];
-function check(path: string, condition: boolean, expected: string) { results.push({ path, expected, actual: condition ? expected : "did not match", status: condition ? "نج��" : "فشل" }); condition ? good++ : bad++; console.log(condition ? "PASS" : "FAIL", path); }
+function check(path: string, condition: boolean, expected: string) { results.push({ path, expected, actual: condition ? expected : "did not match", status: condition ? "نجح" : "فشل" }); condition ? good++ : bad++; console.log(condition ? "PASS" : "FAIL", path); }
 const accounts: Fixture["users"] = {};
 let org: string | null = null;
 async function cleanup(fixture?: Fixture) {

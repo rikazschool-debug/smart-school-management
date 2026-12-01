@@ -282,7 +282,7 @@ create or replace function public.hr_contract_issue(_id uuid, _version int, _rea
 language plpgsql security definer set search_path=public as $$
 declare c hr_contracts; v hr_contract_versions; e hr_employees; ed date; sd date;
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يل��م تسجيل الدخول'; end if;
   select * into c from hr_contracts where id=_id for update;
   if not found or not _hr_c_ok(c.id,'approve') then raise exception 'غير موجود أو غير مصرح'; end if;
   select * into e from hr_employees where id=c.employee_id;

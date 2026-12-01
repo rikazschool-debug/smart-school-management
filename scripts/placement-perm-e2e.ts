@@ -55,7 +55,7 @@ try {
   const term = must(await owner.c.from("terms").insert({ school_id: a, year_id: year, name: "الفصل الدراسي الأول", available: true }).select("id").single()).id;
   const sec = async (name: string, capacity: number) => must(await owner.c.from("sections").insert({ school_id: a, year_id: year, term_id: term, grade_id: grade, name, capacity }).select("id").single()).id;
   const s1 = await sec("شعبة أولى", 5), s2 = await sec("شعبة ثانية", 5), full = await sec("شعبة مكتملة", 1);
-  const kid = must(await admin.from("students").insert({ school_id: a, full_name: "طالب تفويض التسكين" }).select("id").single()).id;
+  const kid = must(await admin.from("students").insert({ school_id: a, full_name: "طالب تفويض الت��كي��" }).select("id").single()).id;
   const kid2 = must(await admin.from("students").insert({ school_id: a, full_name: "طالب المقعد الوحيد" }).select("id").single()).id;
   const foreign = must(await admin.from("students").insert({ school_id: b, full_name: "طالب الفرع الآخر" }).select("id").single()).id;
   const staff = must(await owner.c.from("teachers").insert({ school_id: a, full_name: "معلم اختبار صلاحيات الوكيل", status: "active" }).select("id").single()).id;

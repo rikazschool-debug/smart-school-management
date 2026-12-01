@@ -61,7 +61,7 @@ async function main() {
   const a = await mk(A), b = await mk(B);
   const subj2 = await ins(A, "subjects", { name: "رياضيات", department_id: a.dep.id }); const course2 = await ins(A, "courses", { year_id: a.year.id, subject_id: subj2.id, section_id: a.sec.id });
   const te1 = await ins(A, "teachers", { full_name: "أ. نورة المعلمة", email: t1.email }), te2 = await ins(A, "teachers", { full_name: "أ. هند", email: t2.email });
-  const teB = await ins(B, "teachers", { full_name: "معلم الفر�� ب" });
+  const teB = await ins(B, "teachers", { full_name: "معلم الفرع ب" });
   await admin.from("teachers").update({ user_id: t1.id }).eq("id", te1.id); await admin.from("teachers").update({ user_id: t2.id }).eq("id", te2.id);
   await admin.from("teacher_assignments").insert([{ school_id: A, course_id: a.course.id, teacher_id: te1.id, start_date: "2026-08-20", status: "approved" },
     { school_id: A, course_id: course2.id, teacher_id: te2.id, start_date: "2026-08-20", status: "approved" }, { school_id: B, course_id: b.course.id, teacher_id: teB.id, start_date: "2026-08-20", status: "approved" }]);
@@ -161,7 +161,7 @@ async function main() {
     obs: { o1: { level: "متمكن", evidence: obsEv }, o2: { state: "nl" }, o3: { level: "في طور النمو", evidence: obsEv }, o4: { state: "na", reason: "" }, o5: { level: "متمكن", evidence: obsEv }, o6: { level: "متمكن", evidence: obsEv } }, recs: [{ text: "تنويع أسئلة التقويم", follow_due: "2026-12-01" }] };
   const sv1 = await sup.c.rpc("sv_rec_save", { _id: r1, _rev: g1.rev, _p: { data: full } }); check("draft saved", !sv1.error, sv1.error);
   const sub1 = await sup.c.rpc("sv_rec_act", { _id: r1, _rev: g1.rev + 1, _action: "submit", _text: null }); check("«لا ينطبق» without reason refused", err(sub1, /سبب «لا ينطبق»/), sub1.error);
-  full.obs.o4.reason = "لا يوجد تقويم في هذه الح��ة";
+  full.obs.o4.reason = "لا يوجد تقويم في هذه الحصة";
   // ---- 8. stale concurrent edit ----
   const stale = await sup.c.rpc("sv_rec_save", { _id: r1, _rev: g1.rev, _p: { data: { lesson: "قديم" } } }); check("stale edit refused", err(stale, /تغيّر/), stale.error);
   const afterStale = must(await sup.c.rpc("sv_rec_get", { _id: r1 }), "g") as any; check("stale edit lost nothing", afterStale.data.lesson === "الخلية" && afterStale.data.feedback, afterStale.data.lesson);

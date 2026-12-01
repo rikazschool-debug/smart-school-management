@@ -325,7 +325,7 @@ declare sch uuid := nullif(_p->>'school_id','')::uuid; f date := nullif(_p->>'ef
   neg boolean := coalesce((_p->>'allow_negative')::boolean,false); prev hr_leave_policies; v int; nid uuid;
 begin
   if auth.uid() is null or not _hrs_org(_org,'hr_leave','settings') then raise exception 'غير مصرح'; end if;
-  if not exists(select 1 from hr_leave_types where id=_type and org_id=_org) then raise exception 'غير موجود'; end if;
+  if not exists(select 1 from hr_leave_types where id=_type and org_id=_org) then raise exception 'غي�� موجود'; end if;
   if sch is not null and not exists(select 1 from schools where id=sch and org_id=_org) then raise exception 'المدرسة ليست في المؤسسة'; end if;
   if f is null then raise exception 'تاريخ السريان مطلوب'; end if;
   if ub is null then raise exception 'حدد هل يُخصم النوع من رصيد'; end if;
