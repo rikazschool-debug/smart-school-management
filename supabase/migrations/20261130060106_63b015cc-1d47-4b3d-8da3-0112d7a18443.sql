@@ -34,7 +34,7 @@ begin
   if exists(select 1 from student_withdrawals where enrollment_id=_enrollment) then raise exception 'اعتُمد انسحاب هذا القيد مسبقًا'; end if;
   if e.status <> 'active' then raise exception 'القيد غير نشط'; end if;
   if _effective is null then raise exception 'حدد تاريخ سريان الانسحاب'; end if;
-  if _effective < e.start_date then raise exception 'تاريخ السريان قبل بداية القيد'; end if;
+  if _effective < e.start_date then raise exception 'تاريخ السريان قبل بد��ية القيد'; end if;
   if _has_file is null or _noor is null or _promissory is null or _legal is null then raise exception 'أجب عن جميع أسئلة الانسحاب'; end if;
   if _to_school is not null and (school_org(_to_school) is distinct from school_org(e.school_id) or _to_school = e.school_id) then raise exception 'المدرسة المُرحّل إليها غير صالحة'; end if;
   insert into student_withdrawals(enrollment_id, student_id, school_id, year_id, section_id, effective_date, to_school_id, to_school_name, has_file, noor_blocked, has_promissory, legal_action, notes, approved_by)

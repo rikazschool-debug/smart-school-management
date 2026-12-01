@@ -502,7 +502,7 @@ const ar: Record<string, string> = {
   "ws22.pc.expense.10": "سجّل فاتورة مشتريات من الزر أعلاه، أو من داخل العهدة المصروفة لك.",
   "ws22.pc.expense.11": "الفواتير التي تحفظها من جدول التسجيل تظهر هنا.",
   "ws22.pc.expense.12": "فاتورة",
-  "ws22.pc.expense.13": "قبل الضريبة {net}",
+  "ws22.pc.expense.13": "ق��ل الضريبة {net}",
   "ws22.pc.expense.14": "الضريبة {vat}",
   "ws22.pc.expense.15": "الفاتورة",
   "ws22.pc.expense.16": "مكرر محتمل",

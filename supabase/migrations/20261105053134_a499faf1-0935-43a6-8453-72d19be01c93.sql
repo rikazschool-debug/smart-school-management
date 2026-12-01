@@ -530,7 +530,7 @@ begin
     where id=_id returning * into r;
     if st='returned' then update hr_leave_requests set manager_by=null, manager_at=null where id=_id; end if;
     perform _hr_log(r.org_id,'leave',_id,stg || _decision,null,jsonb_build_object('status',st),_reason);
-    perform _hr_lv_notify_emp(r, case when st='returned' then 'أُعيد طلب الإجاز�� للتعديل' else 'رُفض طلب الإجازة' end, 'hr-lv-dec:' || r.id || ':' || r.rev);
+    perform _hr_lv_notify_emp(r, case when st='returned' then 'أُعيد طلب الإجازة للتعديل' else 'رُفض طلب الإجازة' end, 'hr-lv-dec:' || r.id || ':' || r.rev);
     return;
   end if;
   if r.status='pending_manager' then

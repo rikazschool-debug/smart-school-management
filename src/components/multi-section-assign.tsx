@@ -1,5 +1,5 @@
 // Assign one teacher to one subject across several sections at once: per section the course (subject+section+year)
-// is reused or created, then a pending teacher_assignments row is filed ��� each approval prepares that section's classroom.
+// is reused or created, then a pending teacher_assignments row is filed — each approval prepares that section's classroom.
 import { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";

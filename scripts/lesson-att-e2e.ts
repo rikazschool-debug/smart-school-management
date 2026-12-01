@@ -41,7 +41,7 @@ async function user(tag: string, name: string) {
 async function main() {
   await teardown();
   const owner = await user("owner", "مالك"), pr = await user("pr", "مدير"), t1 = await user("t1", "معلم الحصة"), t2 = await user("t2", "معلم آخر"), g = await user("g", "ولي أمر");
-  const { data: org, error } = await owner.c.rpc("create_organization", { _org_name: "مؤسسة حضو�� الحصص", _school_name: "مدرسة حضور الحصص" }); if (error) throw error;
+  const { data: org, error } = await owner.c.rpc("create_organization", { _org_name: "مؤسسة حضور الحصص", _school_name: "مدرسة حضور الحصص" }); if (error) throw error;
   const S = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id;
   for (const [u, r] of [[pr, "principal"], [t1, "teacher"], [t2, "teacher"], [g, "guardian"]] as any[]) {
     const a = await owner.c.rpc("invite_member", { _email: u.email, _school: S, _role: r }); if (a.error) throw a.error;

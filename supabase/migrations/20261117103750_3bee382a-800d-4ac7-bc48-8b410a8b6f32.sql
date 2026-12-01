@@ -26,7 +26,7 @@ begin
       {"key":"q1","label":"كان عرض المحتوى واضحًا ومنظمًا","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
       {"key":"q3","label":"أظهر المقدم تمكنًا من المحتوى","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
       {"key":"q4","label":"ربط المحتوى بأمثلة من الصف","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
-      {"key":"q2","label":"تفاعل مع المشاركين وأشركهم","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
+      {"key":"q2","label":"تفاعل مع المشاركين وأشرك��م","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
       {"key":"q5","label":"أدار الوقت والأنشطة بفاعلية","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
       {"key":"q6","label":"أجاب عن الأسئلة بوضوح","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]}]},
     {"title":"تعليقات اختيارية","fields":[
@@ -225,7 +225,7 @@ begin
     {"title":"الفترة","fields":[
       {"key":"period_from","label":"من","type":"date","required":true},
       {"key":"period_to","label":"إلى","type":"date","required":true}]},
-    {"title":"ال��حتوى","fields":[
+    {"title":"المحتوى","fields":[
       {"key":"summary","label":"الملخص","type":"textarea","required":true},
       {"key":"achievements","label":"الإنجازات","type":"textarea","required":true},
       {"key":"linked","label":"السجلات المعتمدة المرتبطة","type":"list","required":true,"help":"اذكر كل سجل مرة واحدة برقمه."},
@@ -260,7 +260,7 @@ begin
       {"key":"sup_notes","label":"ملاحظات داخلية للمشرف","type":"textarea","private":true,"help":"لا تظهر في نسخة المعلم ولا في طباعته."}]}]}},
 
   {"key":"portfolio","title":"ملخص ملف إنجاز المعلم",
-   "purpose":"ملخص يجمع روابط لسجلات المعلم النهائية دون نسخها ودون حكم على الجودة، مع تأمل المعلم.",
+   "purpose":"ملخص يجمع ��وابط لسجلات المعلم النهائية دون نسخها ودون حكم على الجودة، مع تأمل المعلم.",
    "acceptance":"كل بند رابط لسجل أصلي يفتح بقاعدة قراءته؛ لا نسخ للملفات ولا تقدير.",
    "note":"نموذج داخلي من إعداد ركاز.",
    "refs":[],

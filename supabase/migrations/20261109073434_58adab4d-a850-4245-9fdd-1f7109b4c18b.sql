@@ -110,7 +110,7 @@ revoke all on function public.hr_login_central_roles(uuid) from public, anon;
 grant execute on function public.hr_login_central_roles(uuid) to authenticated;
 
 select public._b13_patch('public._hr_employee_create_login_v1_ops(uuid,uuid,jsonb,text)'::regprocedure,
-  $o$if sch is null or school_org(sch) is distinct from _org then raise exception 'اختر مدرسة من المؤسسة'; end if;$o$,
+  $o$if sch is null or school_org(sch) is distinct from _org then raise exception 'اختر مدرسة من الم��سسة'; end if;$o$,
   $n$if (sch is null and current_setting('rikaz.hr_central', true) is distinct from '1') or (sch is not null and school_org(sch) is distinct from _org) then raise exception 'اختر مدرسة من المؤسسة'; end if;$n$);
 
 create or replace function public.hr_employee_create_login(_org uuid, _uid uuid, _base text, _p jsonb, _reason text default null) returns uuid

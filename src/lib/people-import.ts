@@ -366,7 +366,7 @@ export function validate(kind: PKind, rows: RawRow[], lk: Lookups): CheckedRow[]
         // name + ID required; the mobile is optional (without it the guardian's login waits as «بيانات ناقصة»)
         if (gPhoneRaw.trim() && !gp) e.push("جوال ولي الأمر غير صالح (05XXXXXXXX)");
         if (!gId) e.push("هوية ولي الأمر مطلوبة");
-        else if (!isNationalId(gId)) e.push("هوية ولي الأمر 10 أ��قام");
+        else if (!isNationalId(gId)) e.push("هوية ولي الأمر 10 أرقام");
         data["guardian_name"] = gName || null; data["guardian_phone"] = gp; data["guardian_id"] = gId || null;
         const rel = norm(v["relationship"]); data["relationship"] = rel ? REL[rel] ?? null : "father";
         if (rel && !data["relationship"]) e.push("صلة القرابة: أب / أم / أخ / أخت / أخرى");

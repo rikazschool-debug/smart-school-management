@@ -237,7 +237,7 @@ declare n int; begin
  if n<2 or n>6 then raise exception 'من مستويين إلى ستة مستويات'; end if;
  if exists(select 1 from jsonb_array_elements(_l) x where length(trim(coalesce(x->>'label','')))<2 or (x->>'min_pct') is null or (x->>'min_pct')::numeric<0 or (x->>'min_pct')::numeric>100) then raise exception 'لكل مستوى اسم وحد أدنى بين 0 و100'; end if;
  if (select count(distinct (x->>'min_pct')::numeric) from jsonb_array_elements(_l) x)<>n then raise exception 'الحدود الدنيا يجب أن تختلف'; end if;
- if not exists(select 1 from jsonb_array_elements(_l) x where (x->>'min_pct')::numeric=0) then raise exception 'يجب أن يبدأ ��دنى مستوى من 0'; end if; end $$;
+ if not exists(select 1 from jsonb_array_elements(_l) x where (x->>'min_pct')::numeric=0) then raise exception 'يجب أن يبدأ أدنى مستوى من 0'; end if; end $$;
 create or replace function private.sv5_mastery_list(_org uuid) returns jsonb language sql stable security definer set search_path=public as $$
  select coalesce(jsonb_agg(jsonb_build_object('id',id,'title',title,'levels',levels,'note',note,'status',status,'version',version,'version_of',version_of,'creator',private._sv_name(created_by),'editor',private._sv_name(updated_by),'updated_by',updated_by,
   'publisher',private._sv_name(published_by),'published_at',published_at,'retired_at',retired_at,'rev',rev,'can_publish',status='draft' and is_org_owner(_org) and updated_by<>auth.uid() and created_by<>auth.uid()) order by created_at desc),'[]')
