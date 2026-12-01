@@ -28,7 +28,7 @@ export const shellEn: Dict = {
   "التقارير": "Reports", "الإعدادات": "Settings", "الموارد والخدمات": "Resources & services", "إدارة المنصة": "Platform management", "الحساب": "Account", "التنبيهات والدعم": "Alerts & support",
   // owner sections
   "إدارة المدارس": "School management", "العهد والمشتريات ": "Custody & procurement", "النقل المدرسي وصيانة المركبات": "School transport & vehicle maintenance", "المستخدمون والصلاحيات": "Users & permissions",
-  "إدارة الإشعارات": "Notification management", "الدعم الفني والمساعدة": "Technical support & help",
+  "إدارة الإشعارات": "Notification management", "الدعم الفني ��ال��ساعدة": "Technical support & help",
   // support tabs
   "الملخص": "Summary", "تذاكري": "My tickets", "المسندة إليّ": "Assigned to me", "أتابعها": "Following", "طلبات الإفادة": "Info requests", "التذاكر": "Tickets", "واتساب": "WhatsApp", "الإعدادات والتصنيفات": "Settings & categories",
   // sub menus
@@ -96,7 +96,7 @@ export const shellEn: Dict = {
   "نُسخت": "Copied", "نسخ": "Copy", "اختر مدرسة من شريط السياق أولًا": "Choose a school from the context bar first", "شعار المدرسة": "School logo",
   // errors
   "الاسم المعروض غير متاح": "Display name is not available",
-  "لا يمكن الحذف: السجل مرتبط بسجلات أخرى. أوقفه أو انقل ار��باطاته أولًا.": "Cannot delete: the record is linked to other records. Deactivate it or move its links first.",
+  "لا يمكن الحذف: السجل مرتبط بسجلات أخرى. أوقفه أو انقل ارتباطاته أولًا.": "Cannot delete: the record is linked to other records. Deactivate it or move its links first.",
   "السجل موجود مسبقًا (تكرار غير مسموح).": "The record already exists (duplicates are not allowed).",
   "ليست لديك صلاحية لهذا الإجراء.": "You do not have permission for this action.",
   "بيانات الدخول غير صحيحة.": "Incorrect login details.",

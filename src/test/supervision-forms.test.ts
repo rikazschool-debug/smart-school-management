@@ -9,7 +9,7 @@ const form = (p: Partial<SvForm>): SvForm => ({ id: "x", org_id: null, school_id
 
 describe("supervision forms library", () => {
   it("a chosen level needs its linked observation before submit", () => {
-    expect(missingFields(obs, { obs: { o1: { level: "متمكن" } } })).toEqual(["الممارسات: الشاهد ال��لاحظ في وضوح الأهداف"]);
+    expect(missingFields(obs, { obs: { o1: { level: "متمكن" } } })).toEqual(["الممارسات: الشاهد الملاحظ في وضوح الأهداف"]);
     expect(missingFields(obs, { obs: { o1: { level: "متمكن", evidence: "سأل الطلاب عن الهدف" } } })).toEqual([]);
     expect(missingFields(obs, { obs: { o1: { state: "nl" } } })).toEqual([]);
   });

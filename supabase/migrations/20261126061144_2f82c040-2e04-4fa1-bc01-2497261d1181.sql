@@ -628,7 +628,7 @@ insert into au_variables(event_code,key,label,type,options,source) values
  ('edu.achievement.low','avg_pct','متوسط الدرجات (30 يومًا)','percent',null,'homework_grades'),
  ('edu.achievement.low','lowest_pct','أدنى درجة','percent',null,'homework_grades'),
  ('edu.achievement.low','graded_count','عدد الدرجات','number',null,'homework_grades'),
- ('edu.achievement.low','school','المدرسة','uuid',null,'homework.school_id'),
+ ('edu.achievement.low','school','المد��سة','uuid',null,'homework.school_id'),
  ('evt.item.upcoming','days_left','الأيام المتبقية','number',null,'evt_sessions.starts_at'),
  ('evt.item.upcoming','hours_left','الساعات المتبقية','number',null,'evt_sessions.starts_at'),
  ('evt.item.upcoming','registered','عدد المسجلين','number',null,'evt_applications'),

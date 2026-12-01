@@ -15,7 +15,7 @@ grant all on public.sv5_portfolio to service_role; grant all on public.sv5_portf
 alter table public.sv5_portfolio enable row level security; alter table public.sv5_portfolio_log enable row level security;
 
 create or replace function private._sv5_pf_guard() returns trigger language plpgsql set search_path=public as $$ begin
- if old.status in ('verified','withdrawn') then raise exception 'العنصر المتحقق منه أو المسحوب لا يُعدّل'; end if;
+ if old.status in ('verified','withdrawn') then raise exception 'العنصر المتحقق منه أو المسحوب لا يُ��دّل'; end if;
  if new.teacher_id<>old.teacher_id or new.source_kind<>old.source_kind or new.source_id<>old.source_id or new.school_id<>old.school_id or new.source_snap<>old.source_snap then raise exception 'مصدر العنصر لا يتغير'; end if;
  new.updated_at:=now(); return new; end $$;
 create trigger sv5_portfolio_guard before update on public.sv5_portfolio for each row execute function private._sv5_pf_guard();

@@ -45,7 +45,7 @@ export function FormLibrary({ org, me, go }: { org: string; me: SvMe; go: Go }) 
     {!shownCards.length ? <EmptyState title={tr("ws19.forms.25")} hint={tr("ws19.forms.26")} /> :
     <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{shownCards.map((c) => { const f = c.main;
       return <li key={c.key} className="flex flex-col rounded-2xl border bg-card p-4">
-        <div className="flex items-start justify-between gap-2"><h3 className="font-bold">{f.title}</h3><span className="shrink-0 text-xs text-muted-foreground">{DOMAINS[formDomain(f.kind)]} · {formPurpose(f.kind)}</span></div>
+        <div className="flex items-start justify-between gap-2"><h3 className="font-bold">{f.title}</h3><span className="shrink-0 text-xs text-muted-foreground">{DOMAINS[formDomain(f.kind)]} �� {formPurpose(f.kind)}</span></div>
         <p className="mt-1 line-clamp-2 flex-1 text-sm text-muted-foreground">{f.purpose}</p>
         <dl className="mt-3 space-y-0.5 text-xs">
           <div className="flex gap-1"><dt className="text-muted-foreground">{tr("ws19.forms.27")}</dt><dd className={c.approval === "adopted" || c.approval === "branch" ? "font-semibold text-primary" : "font-semibold"}>{APPROVAL[c.approval]}{f.school ? ` (${f.school})` : ""}{c.pending.length ? ` · ${c.pending.map((p) => tr("ws19.forms.28", { version: String(p.version), p: String(FORM_STATUS[p.status]) })).join(tr("ws19.forms.29"))}` : ""}</dd></div>

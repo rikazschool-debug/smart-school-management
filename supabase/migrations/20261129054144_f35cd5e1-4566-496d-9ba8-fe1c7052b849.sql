@@ -44,7 +44,7 @@ declare d jsonb; begin
   begin d := _au_tpl_fill(t.def, t.params, _au_tpl_defaults(_org, t.params));
   exception when others then
     if exists (select 1 from jsonb_array_elements(t.params) p where p->>'type'='letter_template') then return 'لا يوجد قالب خطاب مفعّل في المجموعة؛ أضِف قالبًا من قسم الموارد البشرية أولًا'; end if;
-    if exists (select 1 from jsonb_array_elements(t.params) p where p->>'type'='mt_category') then return 'لا توجد فئة صيانة مفعّلة في المجموعة؛ أضِف فئة من إعدادات الصيانة أولًا'; end if;
+    if exists (select 1 from jsonb_array_elements(t.params) p where p->>'type'='mt_category') then return '��ا توجد فئة صيانة مفعّلة في المجموعة؛ أضِف فئة من إعدادات الصيانة أولًا'; end if;
     return sqlerrm; end;
   return _au_tpl_check(t.event_code, d); end $function$;
 

@@ -98,7 +98,7 @@ try {
   check("23 principal cannot start a private student chat", !!(await pr.c.rpc("start_student_conversation", { _student: st1.id })).error);
   check("24 teacher cannot start a private chat with a student", !!(await t1.c.rpc("start_student_conversation", { _student: st1.id })).error);
   // circulars
-  const cid = (await pr.c.rpc("save_circular", { _id: null, _school: S, _title: "تعميم إداري", _body: "نص", _publisher: null, _priority: "normal", _requires_ack: false, _ack_due: null, _aud: { roles: ["student", "guardian", "teacher"] } })).data;
+  const cid = (await pr.c.rpc("save_circular", { _id: null, _school: S, _title: "تعميم إدا��ي", _body: "نص", _publisher: null, _priority: "normal", _requires_ack: false, _ack_due: null, _aud: { roles: ["student", "guardian", "teacher"] } })).data;
   // publishing goes through the preview fingerprint (prompt-503): preview → publish_circular_checked(fp)
   const fp = ((await pr.c.rpc("circular_draft_preview", { _id: cid })).data as any)?.fp;
   const pub = await pr.c.rpc("publish_circular_checked", { _id: cid, _fp: fp });

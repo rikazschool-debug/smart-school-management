@@ -53,7 +53,7 @@ try {
   }
   const sa = (await admin.from("students").insert({ school_id: A, full_name: "طالب أ", national_id: "1000000011" }).select("id").single()).data!.id;
   const sb = (await admin.from("students").insert({ school_id: B, full_name: "طالب ب" }).select("id").single()).data!.id;
-  const sx = (await admin.from("students").insert({ school_id: X, full_name: "طالب خارجي" }).select("id").single()).data!.id;
+  const sx = (await admin.from("students").insert({ school_id: X, full_name: "طالب خا��جي" }).select("id").single()).data!.id;
   await admin.from("enrollments").insert([{ school_id: A, student_id: sa, section_id: chain[A].sec, year_id: chain[A].y, status: "active", start_date: "2026-08-01" }, { school_id: B, student_id: sb, section_id: chain[B].sec, year_id: chain[B].y, status: "active", start_date: "2026-08-01" }]);
   const emp = (await admin.from("hr_employees").insert({ org_id: org, full_name: "موظف تجريبي", national_id: "2000000001", employee_no: `E${run % 100000}`, status: "active" }).select("id").single());
   if (emp.error) console.log("hr_employees insert:", emp.error.message);

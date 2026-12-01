@@ -16,7 +16,7 @@ begin
     select id into mid from memberships where user_id=e.user_id and school_id=_school and role='guardian';
     if mid is null then insert into memberships(user_id, org_id, school_id, role, is_active) values (e.user_id, org, _school, 'guardian', true) returning id into mid; end if;
     insert into access_audit(org_id, school_id, actor, action, target_user, target_membership, after, reason)
-    values (org, _school, auth.uid(), 'account_linked', e.user_id, mid, jsonb_build_object('kind','guardian','subject',gid,'hr_employee',e.id), 'ولي أمر من ملف الموارد البشرية — ن��س الحساب');
+    values (org, _school, auth.uid(), 'account_linked', e.user_id, mid, jsonb_build_object('kind','guardian','subject',gid,'hr_employee',e.id), 'ولي أمر من ملف الموارد البشرية — نفس الحساب');
     st := 'linked';
   else
     insert into guardians(school_id, full_name, display_name, national_id, phone, email)

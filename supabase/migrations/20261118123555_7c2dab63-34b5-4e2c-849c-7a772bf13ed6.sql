@@ -1,4 +1,4 @@
--- 1) Display label: «م��لك المجموعة» -> «مدير النظام» in every server message/label (role identity unchanged)
+-- 1) Display label: «مالك المجموعة» -> «مدير النظام» in every server message/label (role identity unchanged)
 do $$ declare r record; begin
   for r in select p.oid from pg_proc p join pg_namespace n on n.oid=p.pronamespace
     where n.nspname in ('public','private') and p.prokind='f' and p.prosrc like '%مالك المجموعة%'

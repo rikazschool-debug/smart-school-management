@@ -15,7 +15,7 @@ begin
      or exists(select 1 from auth.users u where u.id=auth.uid() and coalesce(u.email,'')='') then
     raise exception 'هذا الحساب أنشأته المدرسة ولا يمكنه تسجيل مؤسسة. تواصل مع الإدارة لاستكمال الربط';
   end if;
-  if coalesce(trim(_org_name),'')='' or coalesce(trim(_school_name),'')='' then raise exception 'اسم المؤسسة والمد��سة مطلوبان'; end if;
+  if coalesce(trim(_org_name),'')='' or coalesce(trim(_school_name),'')='' then raise exception 'اسم المؤسسة والمدرسة مطلوبان'; end if;
   insert into organizations(name, created_by) values (trim(_org_name), auth.uid()) returning id into oid;
   insert into memberships(user_id, org_id, role) values (auth.uid(), oid, 'org_owner');
   insert into schools(org_id, name) values (oid, trim(_school_name)) returning id into sid;

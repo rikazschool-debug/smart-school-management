@@ -36,7 +36,7 @@ begin
     if exists (select 1 from unnest(wf) y where not y = any(okw)) then raise exception 'حقل كتابة غير مسموح في %', r->>'label'; end if;
     rs := _api_ids(e.value->'school_ids');
     if rs is not null then
-      if exists (select 1 from unnest(rs) i where not exists (select 1 from schools s where s.id = i and s.org_id = _org)) then raise exception 'مدرسة خارج ا��مج��وعة في %', r->>'label'; end if;
+      if exists (select 1 from unnest(rs) i where not exists (select 1 from schools s where s.id = i and s.org_id = _org)) then raise exception 'مدرسة خارج المجموعة في %', r->>'label'; end if;
       if r->>'area' = 'school' and not alls and exists (select 1 from unnest(rs) i where not i = any(coalesce(sch, '{}'))) then raise exception 'مدارس % يجب أن تكون ضمن مدارس المفتاح', r->>'label'; end if;
     end if;
     if not 'id' = any(fl) then fl := array['id'] || fl; end if;

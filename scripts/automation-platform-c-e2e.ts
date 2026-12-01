@@ -152,7 +152,7 @@ try {
   { const T = "خطوة سابقة";
     const rid = await scenario(T, [
       { type: "notify", key: "first", title: T, groups: [{ by: "role", role: "principal" }] },
-      { type: "task", title: "متابعة " + T, due_in_days: 2, groups: [{ by: "step", step: "first" }, { by: "role", role: "vice" }] }]);
+      { type: "task", title: "متاب��ة " + T, due_in_days: 2, groups: [{ by: "step", step: "first" }, { by: "role", role: "vice" }] }]);
     const tasks = ((await admin.from("adm_tasks").select("assignee").eq("auto_rule_id", rid)).data ?? []).map((x: any) => x.assignee).sort();
     check("task assigned to previous-step recipient and to vice (one each)", tasks.length === 2 && tasks.includes(pr.id) && tasks.includes(vp.id), tasks);
     const sp = ((await admin.from("au_step_people").select("step,user_id").eq("rule_id", rid)).data ?? []) as any[];

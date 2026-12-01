@@ -91,7 +91,7 @@ create or replace function public._hr_pm_range(_kind text, _df date, _dt date, _
     else tsrange(_df + _tf, _df + _tt) end $$;
 
 create or replace function public._hr_pm_label(_kind text) returns text language sql immutable as $$
-  select case _kind when 'early_exit' then 'خروج مبكر' when 'late_arrival' then 'إذن تأخر حضور' when 'mission' then 'مأمورية عمل'
+  select case _kind when 'early_exit' then 'خروج مبكر' when 'late_arrival' then 'إذن تأ��ر حضور' when 'mission' then 'مأمورية عمل'
     when 'out_return' then 'خروج وعودة أثناء الدوام' when 'absence' then 'غياب' else _kind end $$;
 
 create or replace function public._hr_pm_check(_emp uuid, _p jsonb, _except uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
@@ -296,7 +296,7 @@ begin
       if dy is null or dy <= 0 or dy > 365 then errs := errs || 'الأيام بين 0.5 و365'; end if;
       if e.id is not null and ty is not null and yr is not null then
         k := 'open:' || e.id || ':' || ty || ':' || yr;
-        if k = any(seen) then errs := errs || 'مكرر في الملف (الموظف والنو�� والسنة)'; end if;
+        if k = any(seen) then errs := errs || 'مكرر في الملف (الموظف والنوع والسنة)'; end if;
         if exists(select 1 from hr_leave_moves m where m.org_id=_org and m.key=k) then st := 'dup'; end if;
         if exists(select 1 from hr_open_batches b, jsonb_array_elements(b.rows) r where b.org_id=_org and b.kind='leave' and b.status='draft' and r->>'key'=k and _stage='prepare') then errs := errs || 'الصف موجود في دفعة أخرى بانتظار الاعتماد'; end if;
       end if;
@@ -432,7 +432,7 @@ declare sch uuid := nullif(_f->>'school','')::uuid; fr date := nullif(_f->>'from
 begin
   case _key
   when 'R04' then
-    cols := '["الرقم","الاسم","المدرسة","المدينة","الحي","الشارع","المبنى","الرمز البريدي"]';
+    cols := '["الرقم","الا��م","المدرسة","المدينة","الحي","الشارع","المبنى","الرمز البريدي"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.employee_no,e.full_name,(select name from schools where id=_hr_emp_school(e.id)),coalesce(a.city,'غير مسجل'),
         case when a.district is null then null when z.s then a.district else '••••' end, case when a.street is null then null when z.s then a.street else '••••' end,
         case when a.building is null then null when z.s then a.building else '••••' end, case when a.postal_code is null then null when z.s then a.postal_code else '••••' end) order by e.full_name),'[]'),

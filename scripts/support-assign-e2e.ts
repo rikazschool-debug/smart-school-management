@@ -45,7 +45,7 @@ try {
   const own = await ta.c.rpc("support_create", { _scope: "school", _school: A, _title: "دعم المنصة", _body: "طلب لدعم منصة ركاز", _priority: "normal", _category: null, _student: null, _client_key: randomUUID() });
   check("«دعم منصة ركاز» path still works from تذاكري", !own.error, own.error);
 
-  // live Maqsam panel (test org linked only in the DB; the project keys never sync it ��� MAQSAM_ORG guard)
+  // live Maqsam panel (test org linked only in the DB; the project keys never sync it — MAQSAM_ORG guard)
   await admin.from("mq_link").insert({ org_id: org, enabled: true });
   const lv = await owner.c.rpc("mq_live_ticket", { _org: org, _school: B, _title: "استفسار عن التسجيل", _body: "ولي أمر يسأل عن التسجيل", _priority: "normal", _category: null, _assignee: tb.id, _call: null, _phone: "0551234567", _client_key: randomUUID() });
   check("live-call ticket saves at once with branch B assignee and pending call link", !lv.error && (lv.data as any)?.pending === true, lv.error ?? lv.data);
