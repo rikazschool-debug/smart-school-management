@@ -372,7 +372,7 @@ create or replace function public.hr_att_device_save(_org uuid, _school uuid, _n
 declare sec text := encode(extensions.gen_random_bytes(24),'hex'); nid uuid;
 begin
   if not _hrs_org(_org,'hr_attendance','settings') then raise exception 'غير مصرح'; end if;
-  if nullif(btrim(coalesce(_name,'')),'') is null then raise exception 'اسم الجهاز مطلوب'; end if;
+  if nullif(btrim(coalesce(_name,'')),'') is null then raise exception 'اسم الج��از مطلوب'; end if;
   if _school is not null and school_org(_school) <> _org then raise exception 'المدرسة ليست من المؤسسة'; end if;
   insert into hr_att_devices(org_id,school_id,name,secret,created_by) values(_org,_school,btrim(_name),sec,auth.uid()) returning id into nid;
   perform _hr_log(_org,'att_device',nid,'create',null,jsonb_build_object('name',_name),null);

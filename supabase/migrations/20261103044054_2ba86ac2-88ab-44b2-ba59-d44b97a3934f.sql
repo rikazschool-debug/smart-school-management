@@ -56,7 +56,7 @@ declare sch uuid; cur uuid; org uuid; mid uuid; was boolean; r app_role; begin
   if cur is not null and cur <> _uid then raise exception 'السجل مرتبط بحساب آخر'; end if;
   if cur = _uid then return 'linked'; end if;
   if _kind = 'student' and exists(select 1 from students where user_id=_uid and id <> _subject) then raise exception 'هذا الحساب مرتبط بطالب آخر'; end if;
-  if _kind = 'teacher' and exists(select 1 from teachers where user_id=_uid and school_id=sch and id <> _subject) then raise exception 'هذا الحساب مرتبط بمعلم آخر في المدرسة'; end if;
+  if _kind = 'teacher' and exists(select 1 from teachers where user_id=_uid and school_id=sch and id <> _subject) then raise exception 'هذا الحساب م��تبط بمعلم آخر في المدرسة'; end if;
   select org_id into org from schools where id=sch;
   select id, is_active into mid, was from memberships where user_id=_uid and school_id=sch and role=r;
   if mid is null then

@@ -215,7 +215,7 @@ try {
 
   // ---------- system review request + loop guard ----------
   { await admin.from("adm_tasks").update({ status: "done" }).eq("school_id", S);
-    const src = await ins("adm_tasks", { school_id: S, title: "تكليف متأخر للمر��جعة", assignee: te.id, assigner: vp.id, due_date: day(-3), status: "new" });
+    const src = await ins("adm_tasks", { school_id: S, title: "تكليف متأخر للمراجعة", assignee: te.id, assigner: vp.id, due_date: day(-3), status: "new" });
     const rv = await rule("مراجعة التأخر", "adm.task.overdue", { steps: [{ type: "review", to: "principal", title: "تكليف متأخر يحتاج قرارًا", reason: "تأخر أكثر من يومين", due_in_days: 2 }], schedule: { type: "condition", quiet: false } });
     await go(rv); await tick(); await tick();
     const rt = ((await admin.from("adm_tasks").select("*").eq("auto_rule_id", rv)).data ?? []) as any[];

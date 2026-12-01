@@ -3,7 +3,7 @@ import { fmtDate, fmtTime, getLang, registerDict, translate, type Dict } from ".
 /** Communication batch (ws/23): chat, circulars, collaboration, notifications, virtual classes. Registered with one import line in dict.ts. */
 const ar: Dict = {
   "ws23.sep": "، ",
-  "ws23.calls.1": "المكالمات الهاتفية — ركاز",
+  "ws23.calls.1": "المكالمات ��لهاتفية — ركاز",
   "ws23.calls.2": "لوحة الاتصال وسجل المكالمات والمتابعات وتقارير الاتصال.",
   "ws23.calls.3": "المكالمات الهاتفية",
   "ws23.calls.4": "لوحة الاتصال والمكالمات والمتابعات — التذاكر تبقى في «الدعم الفني والمساعدة».",
@@ -605,7 +605,7 @@ const ar: Dict = {
   "ws23.manage.62": "مسموحة",
   "ws23.manage.63": "لا",
   "ws23.manage.64": " • تنتهي {p0}",
-  "ws23.manage.65": "��لسابق",
+  "ws23.manage.65": "السابق",
   "ws23.manage.66": "التالي",
   "ws23.manage.67": "أُنشئت المجموعة وأُشعر أعضاؤها",
   "ws23.manage.68": "جارٍ الإنشاء…",
