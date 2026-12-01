@@ -224,7 +224,7 @@ declare t evt_tpls; clean jsonb; prev jsonb; begin
     if not exists(select 1 from jsonb_array_elements(clean->'fields') x where x->>'role'='name' and x->>'audience' in ('all','external')) then
       raise exception 'نموذج طلبات التسجيل يحتاج حقلًا مربوطًا بـ«اسم المشارك» يظهر للجميع'; end if;
     if not exists(select 1 from jsonb_array_elements(clean->'fields') x where x->>'role'='phone' and x->>'required'='true' and x->>'audience' in ('all','external')) then
-      raise exception 'نموذج طلبات التسجيل يحتاج حقل جوال إلزاميًا مربوطًا بـ«جوال التواصل»'; end if;
+      raise exception 'نموذج طلبات التسجيل يحتاج حقل جوال إلزا��يًا مربوطًا بـ«جوال التواصل»'; end if;
   end if;
   prev := coalesce((select body from evt_tpl_versions where tpl_id=t.id and version=t.version),
                    case when _school is not null then _evt_tpl_eff(_school,_kind)->'body' end, _evt_tpl_default(_kind));

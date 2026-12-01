@@ -49,7 +49,7 @@ begin
     {"title":"الأهداف","fields":[
       {"key":"goals","label":"الأهداف","type":"goals","required":true,"help":"لكل هدف مؤشر تحقق ومسؤول وموعد؛ خط الأساس والمستهدف عند توفرهما دون اختلاق أرقام."}]},
     {"title":"الإجراءات والموارد","fields":[
-      {"key":"actions","label":"الإجراءات","type":"actions","required":true,"help":"لك�� إجراء مسؤول وموعد وشاهد متوقع."},
+      {"key":"actions","label":"الإجراءات","type":"actions","required":true,"help":"لكل إجراء مسؤول وموعد وشاهد متوقع."},
       {"key":"resources","label":"الموارد اللازمة","type":"textarea"},
       {"key":"risks","label":"العوائق المتوقعة وطريقة التعامل معها","type":"textarea"}]},
     {"title":"المتابعة","fields":[

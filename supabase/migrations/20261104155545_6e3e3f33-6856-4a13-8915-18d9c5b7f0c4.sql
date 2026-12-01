@@ -171,7 +171,7 @@ declare v cv_visits;
 begin
   select * into v from cv_visits where id=_id for update;
   if v.id is null or not _cv_can(v,'approve') then raise exception 'لا تملك صلاحية اعتماد هذه الزيارة'; end if;
-  if v.status <> 'submitted' then raise exception 'الزيارة ليست بانتظار الاعتماد'; end if;
+  if v.status <> 'submitted' then raise exception 'الزيارة ليست ب��نتظار الاعتماد'; end if;
   if not _approve and coalesce(trim(_reason),'')='' then raise exception 'سبب الإعادة مطلوب'; end if;
   update cv_visits set status=case when _approve then 'approved' else 'returned' end, return_reason=case when _approve then null else _reason end,
     decided_by=auth.uid(), decided_at=now(), updated_at=now() where id=_id;

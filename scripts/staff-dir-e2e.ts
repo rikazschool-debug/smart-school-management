@@ -35,7 +35,7 @@ try {
   const asg = (e: string, s: string, extra: Record<string, unknown> = {}) => ({ org_id: org, employee_id: e, school_id: s, start_date: "2026-01-01", is_primary: false, teacher_id: null, job_title: null, category_id: null, end_date: null, ...extra });
   must(await admin.from("hr_assignments").insert([
     asg(eT, S, { teacher_id: tch, job_title: "معلم رياضيات", category_id: cat, is_primary: true }),
-    asg(eT, S, { job_title: "��ائد نشاط", is_primary: false }),
+    asg(eT, S, { job_title: "رائد نشاط", is_primary: false }),
     asg(eA, S, { job_title: "مساعد إداري" }),
     asg(eP, S2, { job_title: "محاسب" }),
     asg(eX, S, { job_title: "سابق", end_date: "2026-02-01" }),

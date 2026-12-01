@@ -57,7 +57,7 @@
 
 - جدول واحد: `notifications(user_id, school_id, kind, title, body, link, dedupe_key, read_at)` بقيد فريد `(user_id, dedupe_key)`.
 - كاتب واحد: `_notify(_user,_school,_kind,_title,_body,_link,_key)` — `insert … on conflict do nothing` (قاعدة المشروع: الإشعارات تُدرج فقط من SECURITY DEFINER).
-- الواجهة: `src/components/notification-bell.tsx`, `notification-toasts.tsx`، والت��ديث الحي عبر `live_signals` (`src/lib/live-signals.ts`).
+- الواجهة: `src/components/notification-bell.tsx`, `notification-toasts.tsx`، والتحديث الحي عبر `live_signals` (`src/lib/live-signals.ts`).
 - دوال تغليف لكل قسم: `_ad_notify`, `_att_notify_guardians`, `_gb_notify_teacher`, `_health_notify_staff`, `_hr_l_notify`, `_hr_lv_notify_emp/_hr`, `_hr_pm_notify`, `_hr_py_notify`, `_hw_notify`, `_mt_notify_follow`, `_pc_notify(_can)`, `_pc_need_notify_owners`, `_sf_notify_guardians`, `_sf_owners_notify`, `_support_notify(_one)`, `_wa_notify_targets`, `notify_post`, `remind_circular_ack`, `sf_remind`.
 - توزيع الأنواع الحالي (اختبار): finance 343، message 133، group 100، support 88، supervision 59، maintenance 52، integrations 41، procurement 31، admin 24، hr 21، substitution 16، evaluation 14، circular 13، timetable 11، وغيرها.
 
@@ -219,7 +219,7 @@
 | DLQ | `status='dead'` بعد آخر محاولة + إشعار مدير النظام مرة واحدة يوميًا |
 | التعارضات والأولويات | `priority` على القاعدة؛ قاعدة واحدة لكل (حدث، كيان، إجراء، مستلم) خلال نافذة `cooldown` |
 | منع الحلقات | أحداث يولدها المحرك تحمل `origin='automation'` و`depth`؛ الحد الأقصى depth = 2، ولا تُطابَق القواعد على أحداث المحرك في المرحلة الأولى أصلًا |
-| الإصدارات | `au_rule_versions` غير قابلة للتعديل بعد الاعتماد؛ التعديل = مسودة جديدة؛ التنفيذ يقرأ النسخة المعتمدة المثبتة في الوظيفة |
+| الإصدارات | `au_rule_versions` غير قابل�� للتعديل بعد الاعتماد؛ التعديل = مسودة جديدة؛ التنفيذ يقرأ النسخة المعتمدة المثبتة في الوظيفة |
 | الإيقاف الطارئ | `au_settings.kill_switch` لكل منظمة + مفتاح منصة؛ يفحصه `automation_tick` وكل وظيفة قبل التنفيذ |
 | تفعيل الأقسام | كل حدث/إجراء مرتبط بـ `psec`؛ `section_enabled=false` يوقف مطابقته |
 | التدقيق والمراقبة | `au_log` + `au_runs` (مدة، عدد، أخطاء) + مؤشرات في لوحة القيادة |

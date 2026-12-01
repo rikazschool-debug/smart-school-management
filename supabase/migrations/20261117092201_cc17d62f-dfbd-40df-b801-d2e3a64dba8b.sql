@@ -161,7 +161,7 @@ declare a sv5_actions; base sv5_measures; x sv5_measures; cmp jsonb; snap jsonb;
  if not private._sv5_scope(a.school_id,a.subject_id,a.course_id,a.teacher_id) then raise exception 'لا تملك نطاقًا ساريًا لقياس الأثر'; end if;
  if auth.uid() is not distinct from a.owner_id then raise exception 'لا يقيس المسؤول عن التنفيذ أثر إجرائه'; end if;
  if _status not in ('met','partial','not_met','not_comparable') then raise exception 'اختر نتيجة الأثر'; end if;
- if length(trim(coalesce(_note,'')))<10 then raise exception 'اكتب د��يل الأثر'; end if;
+ if length(trim(coalesce(_note,'')))<10 then raise exception 'اكتب دليل الأثر'; end if;
  if _measure is null then raise exception 'اختر قياسًا لاحقًا للمقارنة؛ لا يُسجل أثر بلا قياس'; end if;
  select * into base from sv5_measures where id=a.measure_id; x:=private._sv5_get(_measure,false);
  if x.school_id<>a.school_id or x.subject_id<>a.subject_id or x.id=base.id or x.measured_on<base.measured_on then raise exception 'القياس اللاحق يجب أن يكون من الفرع والمادة نفسيهما وبعد قياس الأساس'; end if;

@@ -18,7 +18,7 @@ begin
     end if;
   end if;
   if NEW.display_name is null then return NEW; end if;
-  if length(NEW.display_name) > 80 then raise exception 'الاسم المعروض طو��ل (حتى 80 حرفًا)'; end if;
+  if length(NEW.display_name) > 80 then raise exception 'الاسم المعروض طويل (حتى 80 حرفًا)'; end if;
   loop
     n := _dn_norm(NEW.display_name);
     insert into person_display_names(org_id,norm,display_name,user_id,national_id,src_table,src_id)
