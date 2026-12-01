@@ -70,7 +70,7 @@ function useSettings(orgId: string | null) {
       let q = db.from("support_settings").select("work_hours, response_note, reopen_days, sla, work_days, work_start, work_end, escalate_to");
       q = orgId ? q.eq("org_id", orgId) : q.is("org_id", null);
       const { data } = await q.maybeSingle();
-      return (data ?? { work_hours: "الأحد–الخميس، 7:00 ص – 3:00 م", response_note: "نرد عادة خلال يوم عمل واحد.", reopen_days: 7, sla: DEFAULT_SLA, work_days: [0, 1, 2, 3, 4], work_start: "07:00:00", work_end: "15:00:00", escalate_to: null }) as Row;
+      return (data ?? { work_hours: "ا��أحد–الخميس، 7:00 ص – 3:00 م", response_note: "نرد عادة خلال يوم عمل واحد.", reopen_days: 7, sla: DEFAULT_SLA, work_days: [0, 1, 2, 3, 4], work_start: "07:00:00", work_end: "15:00:00", escalate_to: null }) as Row;
     },
   });
 }

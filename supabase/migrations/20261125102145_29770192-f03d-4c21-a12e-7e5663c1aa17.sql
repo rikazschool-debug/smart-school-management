@@ -19,7 +19,7 @@ begin
     one := jsonb_build_object();
     foreach op in array array['read', 'create', 'update', 'cancel'] loop
       if coalesce((e.value->>op)::boolean, false) then
-        if not coalesce((r->'ops'->>op)::boolean, false) then raise exception 'العملية غ��ر مدعومة في %', r->>'label'; end if;
+        if not coalesce((r->'ops'->>op)::boolean, false) then raise exception 'العملية غير مدعومة في %', r->>'label'; end if;
         one := one || jsonb_build_object(op, true);
       end if;
     end loop;

@@ -927,7 +927,7 @@ declare i evt_items; en text; ep text; ma boolean; mn text; begin
   en := _evt_clean(_p->>'emergency_name', 120, 'اسم جهة الطوارئ'); ep := _evt_phone(_p->>'emergency_phone');
   ma := coalesce(_p->>'medical_ack','false') = 'true'; mn := _evt_clean(_p->>'medical_note', 1000, 'الملاحظات الصحية');
   if _decision = 'approved' then
-    if i.need_emergency and (en is null or ep is null) then raise exception 'أدخل اسم ورقم جوال للطوارئ'; end if;
+    if i.need_emergency and (en is null or ep is null) then raise exception 'أدخل اس�� ورقم جوال للطوارئ'; end if;
     if i.need_medical and not ma then raise exception 'يلزم الإقرار الطبي للموافقة'; end if;
   end if;
   insert into evt_consents(item_id, student_id, guardian_user, decision, emergency_name, emergency_phone, medical_ack, medical_note, decided_at)

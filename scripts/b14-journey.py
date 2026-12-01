@@ -64,7 +64,7 @@ async def main():
         await pick(p, 2, "عبدالرحمن", "عبدالرحمن السالم")
         check("4 changed to the other manager", "عبدالرحمن السالم" in await p.get_by_label("المسؤول المباشر للصف 2").inner_text())
         await pick(p, 2, "عبدالرحمن", "عبدالرحمن المالك")
-        check("5 owner chosen again before approval", "عبد��لرحمن المالك" in await p.get_by_label("المسؤول المباشر للصف 2").inner_text())
+        check("5 owner chosen again before approval", "عبدالرحمن المالك" in await p.get_by_label("المسؤول المباشر للصف 2").inner_text())
         b4 = await p.get_by_label("المسؤول المباشر للصف 4").inner_text()
         check("6 number from Excel → batch manager preselected with tag", "سالم مدير الدفعة" in b4 and "ضمن هذه الدفعة" in b4, b4)
         body = await p.locator("table").inner_text()

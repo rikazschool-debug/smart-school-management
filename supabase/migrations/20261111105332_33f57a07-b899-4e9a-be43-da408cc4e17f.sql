@@ -6,7 +6,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
 select jsonb_set(b,'{sections}', (select jsonb_agg(case
  when s->>'key'='people_family' then jsonb_set(jsonb_set(s,'{actions}',s->'actions'||'["place"]'::jsonb),'{labels}',(s->'labels')||jsonb_build_object('place','تسكين الطلاب ونقلهم بين الشعب دون تعديل ملفاتهم','edit','إضافة الطلاب وأولياء الأمور والربط وتعديل ملفاتهم (يشمل التسكين ما لم يُمنع)'))
  when s->>'key'='people' then jsonb_set(s,'{label}',to_jsonb('الوسوم وبطاقات الأشخاص والملاحظات'::text))
- when s->>'key'='school_schedule' then s||jsonb_build_object('children',jsonb_build_array('عرض الجدول المنشور لكل المدرسة — قاب�� للتفويض','إعدادات الجدول والتوليد وتعديل المسودة والنشر — للمالك ومدير المدرسة فقط'))
+ when s->>'key'='school_schedule' then s||jsonb_build_object('children',jsonb_build_array('عرض الجدول المنشور لكل المدرسة — قابل للتفويض','إعدادات الجدول والتوليد وتعديل المسودة والنشر — للمالك ومدير المدرسة فقط'))
  when s->>'key'='bt_schedule' then s||jsonb_build_object('locked_reason','عرض حسب نطاق الدور الأساسي؛ لا يُمنح من قالب، ويمكن إيقافه للموظف.')
  when s->>'key' like 'bt\_%' then s||jsonb_build_object('locked_reason','مرتبط بالدور الأساسي وتكليفاته؛ لا يُمنح من قالب، ويمكن إيقافه للموظف.')
  else s end order by o) from jsonb_array_elements(b->'sections') with ordinality t(s,o))||jsonb_build_array(

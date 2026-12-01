@@ -41,7 +41,7 @@
 | rikaz-file-cleanup | `7 * * * *` | `run_file_cleanup()` | 38 / 138 ms |
 | rikaz-cleanup-monitor | `37 * * * *` | `check_cleanup_health()` | 18 / 51 ms |
 | rikaz-pc-alerts | `20 * * * *` | `pc_alerts_tick()` (المشتريات) | 84 / 186 ms |
-| rikaz-sanad-alerts | `30 4 * * *` (07:30 الرياض) | `sanad_alerts_tick()` (غياب 3 أيام متتالية…) | 39 ms |
+| rikaz-sanad-alerts | `30 4 * * *` (07:30 الرياض) | `sanad_alerts_tick()` (غياب 3 أيام متتالي��…) | 39 ms |
 | rikaz-mt-alerts | `0 5 * * *` | `mt_alerts_tick()` (الصيانة) | **1,052 / 1,201 ms** |
 | rikaz-ad-alerts | `10 5 * * *` | `ad_alerts_tick()` (القبول) | 21 ms |
 | rikaz-hr-contract-alerts | `15 5 * * *` | `hr_contract_alerts_tick()` | 50 ms |
@@ -182,7 +182,7 @@
         ▼
  au_jobs (طابور تنفيذ: فوري/مؤجل run_at، أولوية، idempotency_key)
         ▼
- Action Registry (قائمة مغل��ة) → RPC داخلية قائمة (_notify, adm_task_create ...)
+ Action Registry (قائمة مغلقة) → RPC داخلية قائمة (_notify, adm_task_create ...)
         ▼
  au_runs / au_run_steps (سجل تنفيذ) — فشل نهائي → dead (DLQ)
 ```
@@ -340,8 +340,8 @@
 - قرار المستخدم بشأن زمن الاستجابة (15 دقيقة مقبولة أم مهمة كل 5 دقائق = 288 تشغيل/يوم).
 - لا اعتماد على وافق أو واتساب أو API الخارجية في المراحل 2–7.
 
-**المتطلبات التقنية**
-- pg_cron (متاح)، pgcrypto (متاح). لا pg_net للأتمتة الدا��لية.
+**المتطلبات التقني��**
+- pg_cron (متاح)، pgcrypto (متاح). لا pg_net للأتمتة الداخلية.
 - لا أسرار جديدة في المراحل 2–7.
 - migrations إضافية فقط على قاعدة الاختبار، ثم نسخة احتياطية موثقة وموافقة قبل الإنتاج.
 

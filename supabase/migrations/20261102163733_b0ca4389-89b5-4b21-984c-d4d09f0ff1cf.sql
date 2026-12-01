@@ -167,7 +167,7 @@ declare f files; begin
   if f.category='request' and exists(select 1 from adm_requests r where r.id=f.source_id and r.status not in ('draft','returned')) then raise exception 'لا تُحذف مرفقات طلب مقدم'; end if;
   if f.category='task' and exists(select 1 from adm_tasks t where t.id=f.source_id and t.status in ('done','awaiting_confirmation')) then raise exception 'لا تُحذف مرفقات تكليف منجز'; end if;
   if f.category='meeting' and exists(select 1 from adm_minutes x where x.meeting_id=f.source_id and x.status='confirmed') then raise exception 'لا تُحذف مرفقات اجتماع ثُبّت محضره'; end if;
-  if f.category='duty' and exists(select 1 from adm_duty_assignments a where a.id=f.source_id and a.exec_status<>'pending') then raise exception 'لا تُحذف مرفقات مناوبة وُ��ّق تنفيذها'; end if;
+  if f.category='duty' and exists(select 1 from adm_duty_assignments a where a.id=f.source_id and a.exec_status<>'pending') then raise exception 'لا تُحذف مرفقات مناوبة وُثّق تنفيذها'; end if;
   update files set source_type='cleanup_due' where id=_file;
   perform _adm_log(f.school_id, f.category, f.source_id, 'file_removed', jsonb_build_object('name', f.name));
 end $$;

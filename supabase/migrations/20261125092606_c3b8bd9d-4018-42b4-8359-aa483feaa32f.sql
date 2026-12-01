@@ -31,7 +31,7 @@ begin
   if out is null then
     select count(*) into n from api_requests where key_id = k.id and at > now() - interval '1 minute' and outcome <> 'rate_limited';
     if n >= k.rate_min then
-      out := _api_err(429, 'rate_limited', 'تجاوزت حد الطلبات في الدقيقة');
+      out := _api_err(429, 'rate_limited', 'تجاوزت حد الطلبات في الد��يق��');
       perform _api_alert(k.org_id, k.id, 'rate', 'تجاوز حد الطلبات', k.name || ' — ' || k.rate_min || ' طلب/دقيقة');
     elsif (select count(*) from api_requests where key_id = k.id and at > now() - interval '1 day' and outcome <> 'rate_limited') >= k.rate_day then
       out := _api_err(429, 'rate_limited_daily', 'تجاوزت حد الطلبات اليومي');

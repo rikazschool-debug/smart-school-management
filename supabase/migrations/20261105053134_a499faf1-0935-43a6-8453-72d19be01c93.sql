@@ -172,7 +172,7 @@ begin
   if extract(year from _from) <> extract(year from _to) then raise exception 'الإجازة تمتد إلى سنة أخرى؛ قدّم طلبًا لكل سنة'; end if;
   if not exists(select 1 from hr_leave_types t where t.id=_type and t.org_id=e.org_id and t.is_active) then raise exception 'نوع الإجازة غير متاح'; end if;
   p := _hr_lv_policy(_emp, _type, _from);
-  if p.id is null then raise exception 'لا توجد سياسة سارية لهذا النوع في تاريخ البداية؛ تضبطها الموارد البشرية'; end if;
+  if p.id is null then raise exception 'لا توجد سياسة سارية لهذا النوع في تاريخ البدا��ة؛ تضبطها الموارد البشرية'; end if;
   d := _hr_lv_days(e.org_id, _from, _to, p.count_mode);
   if d <= 0 then raise exception 'لا توجد أيام عمل ضمن الفترة'; end if;
   if p.max_days is not null and d > p.max_days then raise exception 'المدة (% يوم) أكبر من الحد الأعلى للطلب في السياسة (% يوم)', d, p.max_days; end if;

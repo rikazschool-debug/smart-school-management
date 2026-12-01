@@ -84,7 +84,7 @@ export function validateRows(kind: ImportKind, raw: Row[], existing: { ids: Set<
     const d: Row = {};
     for (const c of SPEC[kind].cols) d[c.key] = String(r[c.h] ?? "").trim();
     const e: string[] = [];
-    if (!d["full_name"]) e.push("الاسم مطلوب");
+    if (!d["full_name"]) e.push("ا��اس�� مطلوب");
     const email = (d["email"] as string).toLowerCase();
     if (email && !isEmail(email)) e.push("بريد غير صالح");
     if (email && (seenEmail.has(email) || existing.emails.has(email))) e.push("البريد مكرر");
@@ -155,7 +155,7 @@ export function ImportButton({ kind, schoolId }: { kind: ImportKind; schoolId: s
       if (kind === "students" && r.section_id) {
         const { data: sec } = await db.from("sections").select("year_id").eq("id", r.section_id).single();
         const en = await db.from("enrollments").insert({ student_id: ins.data.id, section_id: r.section_id, year_id: sec?.year_id, school_id: schoolId });
-        out.push({ line: r.line, name, ok: true, msg: en.error ? `أُض��ف دون تسكين: ${arabicError(en.error)}` : "أُضيف وسُكّن" });
+        out.push({ line: r.line, name, ok: true, msg: en.error ? `أُضيف دون تسكين: ${arabicError(en.error)}` : "أُضيف وسُكّن" });
       } else out.push({ line: r.line, name, ok: true, msg: "أُضيف" });
     }
     setResults(out); setBusy(false);

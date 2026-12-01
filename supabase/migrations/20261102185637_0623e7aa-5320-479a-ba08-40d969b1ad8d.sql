@@ -322,7 +322,7 @@ create or replace function public.available_substitutes(_slot uuid, _date date) 
 language plpgsql stable security definer set search_path=public as $$
 declare s record; tt uuid; dept uuid; per record; ttr record; pol boolean; begin
   select * into s from timetable_slots where id=_slot;
-  if s is null or not staff_view(s.school_id) then raise exception 'غير ��صرح'; end if;
+  if s is null or not staff_view(s.school_id) then raise exception 'غير مصرح'; end if;
   tt := current_timetable(s.school_id, _date);
   select * into ttr from timetables where id=tt;
   select * into per from periods where id=s.period_id;

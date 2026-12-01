@@ -48,7 +48,7 @@ language plpgsql security definer set search_path=public as $$
 declare oid uuid; iid uuid; em text := lower(trim(_email));
 begin
   oid := school_org(_school);
-  if oid is null then raise exception 'مدرس�� غير موجودة'; end if;
+  if oid is null then raise exception 'مدرسة غير موجودة'; end if;
   if em !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'بريد غير ص��لح'; end if;
   if not can_invite(_school, _role) then raise exception 'إدارة المستخدمين والدعوات لمالك المؤسسة فقط'; end if;
   if _department is not null and not exists(select 1 from departments where id=_department and school_id=_school) then raise exception 'القسم لا يتبع المدرسة'; end if;

@@ -36,7 +36,7 @@ async def main():
         await o.wait_for_timeout(2500); row = o.locator("tr", has_text="معلم المتصفح أ")
         await row.get_by_role("button", name="الهوية").click(); await o.wait_for_timeout(800)
         await o.fill("#t-nid", F["nidB"]); await o.get_by_role("button", name="حفظ").click(); await o.wait_for_timeout(2500)
-        check("4 another teacher's ID refused", await o.get_by_text("تعارض").count() >= 1 or await o.get_by_text("مس��لة").count() >= 1)
+        check("4 another teacher's ID refused", await o.get_by_text("تعارض").count() >= 1 or await o.get_by_text("مسجلة").count() >= 1)
         await o.screenshot(path=SH + "4_conflict.png"); await o.keyboard.press("Escape"); await o.wait_for_timeout(500)
         # import
         await o.get_by_role("button", name="استيراد Excel").click(); await o.wait_for_timeout(1000)
