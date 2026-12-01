@@ -30,7 +30,7 @@ begin
     w := f->'when';
     if w is not null then
       if jsonb_typeof(w)<>'object' or not ((w->>'field') = any(keys)) then raise exception 'شرط ظهور «%» يجب أن يعتمد على حقل سابق', f->>'label'; end if;
-      if not (w ? 'eq' or (w ? 'in' and jsonb_typeof(w->'in')='array' and jsonb_array_length(w->'in')>0)) then raise exception 'شرط ظه��ر «%» يحتاج قيمة', f->>'label'; end if;
+      if not (w ? 'eq' or (w ? 'in' and jsonb_typeof(w->'in')='array' and jsonb_array_length(w->'in')>0)) then raise exception 'شرط ظهور «%» يحتاج قيمة', f->>'label'; end if;
     end if;
     keys := keys || (f->>'key');
   end loop; end $$;
@@ -147,7 +147,7 @@ begin
      {"key":"application_evidence","label":"كيف سيظهر التطبيق في الصف؟","type":"textarea","required":true,"example":"يستخدم المعلم بطاقات الخروج في ثلاث حصص أسبوعيًا ويعدّل خطة الحصة التالية بناءً عليها."},
      {"key":"impact_measure","label":"كيف سيُقاس الأثر في تعلم الطلاب؟","type":"textarea","required":true,"help":"قياس يناسب الهدف. لا يُستنتج الأثر من الحضور أو الرضا."},
      {"key":"review_date","label":"موعد المراجعة","type":"date","required":true},
-     {"key":"sup_notes","label":"ملاحظات داخل��ة","type":"textarea","private":true,"help":"لا تظهر في نسخة المعلم ولا في طباعته."}]}]}$j$::jsonb;
+     {"key":"sup_notes","label":"ملاحظات داخلية","type":"textarea","private":true,"help":"لا تظهر في نسخة المعلم ولا في طباعته."}]}]}$j$::jsonb;
   src := jsonb_build_object('type','internal','note','نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة دون ادعاء اعتماد رسمي أو توافق كامل.',
     'refs', jsonb_build_array(
       src_etec || jsonb_build_object('use','ربط التطوير المهني بالاحتياجات ونتائج التقويم (معيار التطوير المؤسسي)','limits','النص منشور في منصة استطلاع؛ لم يُتحقق من مطابقته للإصدار النافذ.'),

@@ -131,7 +131,7 @@ declare tt record; co record; per record; te record; days int[]; ref date; c rec
     select count(*) into n from timetable_slots where timetable_id=_tt and teacher_id=_teacher and id is distinct from _id;
     if n + 1 > ld.weekly_max then return 'تجاوز النصاب الأسبوعي للمعلم ' || te.full_name || ' (' || ld.weekly_max || ')'; end if;
     select count(*) into n from timetable_slots where timetable_id=_tt and teacher_id=_teacher and day=_day and id is distinct from _id;
-    if n + 1 > ld.daily_max then return 'تجاوز الحد اليومي للمعلم ' || te.full_name || ' (' || ld.daily_max || ') يوم ' || dn[_day+1]; end if;
+    if n + 1 > ld.daily_max then return 'تجاوز الحد اليومي للم��لم ' || te.full_name || ' (' || ld.daily_max || ') يوم ' || dn[_day+1]; end if;
   end if;
   -- rooms
   if _room is not null then

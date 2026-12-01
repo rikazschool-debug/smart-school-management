@@ -364,7 +364,7 @@ begin
   if n is null or n < 1 or n > 240 then raise exception 'عدد الأقساط غير صحيح'; end if;
   sm := _hr_month(_p->>'start_month');
   if sm < date_trunc('month', _hr_today())::date then raise exception 'شهر بداية الاستقطاع مضى'; end if;
-  if length(btrim(coalesce(_p->>'reason',''))) < 3 then raise exception 'اكتب سبب السلفة'; end if;
+  if length(btrim(coalesce(_p->>'reason',''))) < 3 then raise exception 'اكتب سبب ��لسلفة'; end if;
   if exists(select 1 from hr_advances a where a.employee_id=_emp and a.status='requested') then raise exception 'يوجد طلب سلفة معلق لهذا الموظف'; end if;
   ia := round(am / n, 2);
   insert into hr_advances(org_id,employee_id,amount,installments,installment_amount,start_month,reason,self_request,requested_by)

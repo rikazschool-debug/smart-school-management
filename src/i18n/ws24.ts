@@ -742,7 +742,7 @@ const ar24: Dict = {
   "ws24.panels.195": "التحقق من Webhook",
   "ws24.panels.196": "X-Rikaz-Event: student.updated\nX-Rikaz-Delivery: <uuid>\nX-Rikaz-Timestamp: <unix seconds>\nX-Rikaz-Signature: sha256=HMAC_SHA256(secret, timestamp + \".\" + rawBody)\n\n// ارفض الطلب إذا اختلف التوقيع أو كان الوقت أقدم من 5 دقائق، واعتبر X-Rikaz-Delivery مفتاح عدم التكرار.",
   "ws24.panels.197": "قراءة",
-  "ws24.panels.198": "إضاف�� باعتماد",
+  "ws24.panels.198": "إضافة باعتماد",
   "ws24.panels.199": "إضافة",
   "ws24.panels.200": "إلغاء طلب",
   "ws24.panels.201": "، ",

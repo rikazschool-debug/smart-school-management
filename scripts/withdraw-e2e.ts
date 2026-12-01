@@ -42,7 +42,7 @@ try {
   await admin.from("student_guardians").insert({ school_id: A, student_id: stu.data.id, guardian_id: g, relationship: "أب", can_follow: true, verified: true });
   const seesCourse = async (c: typeof su.c) => ((await c.from("courses").select("id").eq("id", crs.data.id)).data ?? []).length === 1;
   check("0 before withdrawal student and guardian see the course", (await seesCourse(su.c)) && (await seesCourse(gu.c)));
-  const args = (d: string) => ({ _enrollment: en.data.id, _effective: d, _to_school: B, _to_name: null, _has_file: true, _noor: false, _promissory: true, _legal: false, _notes: "اختب��ر" });
+  const args = (d: string) => ({ _enrollment: en.data.id, _effective: d, _to_school: B, _to_name: null, _has_file: true, _noor: false, _promissory: true, _legal: false, _notes: "اختبار" });
   const pr = await p.c.rpc("student_withdraw", args("2026-10-01"));
   check("1 principal without edit rights cannot approve", !!pr.error);
   const early = await owner.c.rpc("student_withdraw", args("2026-08-01"));

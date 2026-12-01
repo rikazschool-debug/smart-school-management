@@ -77,7 +77,7 @@ try {
   const evfX = await ins("ev_forms", { org_id: org2, kind: "guardian", version: 99, title: "تقييم", items, status: "published" });
   const snap = { version: 1, items };
   const rate = async (sch: string, yr: string, form: string, n: number, a: string, b: string) => {
-    const t = await ins("teachers", { school_id: sch, full_name: "معلم مُقيَّم سري" });
+    const t = await ins("teachers", { school_id: sch, full_name: "مع��م مُقيَّم سري" });
     for (let i = 0; i < n; i++) { const s = await ins("students", { school_id: sch, full_name: "طالب تقييم " + i });
       await ins("ev_guardian", { school_id: sch, guardian_user: owner.id, student_id: s, teacher_id: t, year_id: yr, form_id: form, form_snapshot: snap, answers: { q1: a, q2: b }, comment: "تعليق خاص بالمعلم" }); }
     return t;

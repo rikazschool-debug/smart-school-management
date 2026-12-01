@@ -71,7 +71,7 @@
 - `_sf_event_notify_trg` (sf_events)، `_sf_receipt_notify_trg` (sf_receipts)، `_sf_reverse_notify_trg` (sf_collections).
 - `_support_follow_notify_trg` (support_events)، `notify_post` (classroom_posts)، `_evt_outbox_trg` (evt_applications)، `_hr_login_follow_trg` (hr_assignments)، `_hr_alerts_src_trg` (hr_settings).
 
-### 1.5 مسارات الموافقات والاعتمادات (يجب ألا يتجاوزها المحرك)
+### 1.5 مسارات الموافقات والاعتمادات (يجب ألا يت��اوزها المحرك)
 
 | المسار | الآلية الحالية |
 |---|---|
@@ -289,7 +289,7 @@
 | العزل | 0 حدث/مستلم يعبر بين منظمتين أو مدرستين خارج النطاق |
 | الإيقاف الطارئ | 0 إجراء منفذ بعد تفعيله، فعال في الدورة التالية |
 | مهام cron جديدة في الشريحة الأولى | 0 |
-| مراقبة | كل تشغيل يسجل المدة وعدد الأ��داث والأخطاء |
+| مراقبة | كل تشغيل يسجل المدة وعدد الأحداث والأخطاء |
 
 اختبارات الضغط والتزامن في `scripts/automation-e2e.ts` (نمط `TestRun` وتقاعد منظمات الاختبار `test_sandbox_orgs`).
 

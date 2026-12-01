@@ -201,7 +201,7 @@ begin
   if not public._gb_admin(p.school_id) then raise exception 'الاعتماد لمدير المدرسة أو الوكيل فقط'; end if;
   if p.status <> 'draft' then raise exception 'الخطة ليست مسودة'; end if;
   select count(*), coalesce(sum(weight),0) into n, sw from grade_plan_items where plan_id=_id;
-  if n = 0 then raise exception 'أضف بندًا واحدً�� على الأقل'; end if;
+  if n = 0 then raise exception 'أضف بندًا واحدًا على الأقل'; end if;
   if sw <> p.total then raise exception 'مجموع الأوزان (%) لا يساوي مجموع الخطة (%)؛ لا يمكن اعتماد خطة غير متسقة', sw, p.total; end if;
   update grade_plans set status='approved', approved_by=auth.uid(), approved_at=now(), updated_at=now() where id=_id;
 end $$;

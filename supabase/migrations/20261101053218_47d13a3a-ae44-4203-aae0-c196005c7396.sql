@@ -375,7 +375,7 @@ create or replace function public.publish_circular(_id uuid) returns integer lan
 declare c record; n int; r record; tg uuid[]; lbl text; begin
   select * into c from circulars where id=_id for update;
   if c is null or not _can_circ_scope(c.org_id, c.scope, c.school_id) then raise exception 'غير مصرح'; end if;
-  if c.status<>'draft' then raise exception 'التعميم منشور ��سبقًا'; end if;
+  if c.status<>'draft' then raise exception 'التعميم منشور مسبقًا'; end if;
   lbl := _circ_label(c.scope, c.school_id, c.org_id);
   tg := _circ_targets(c.org_id, c.scope, c.school_id, c.target_schools);
   insert into circular_recipients(circular_id, user_id, first_version, ack_required_version, school_id, roles, added_reason, added_by)

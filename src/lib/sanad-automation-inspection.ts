@@ -23,7 +23,7 @@ export function inspectRule(rule: Json, registry: Json) {
     for (const item of array(items)) {
       const s = object(item), type = String(s["type"] ?? "unknown");
       const minutes = typeof s["minutes"] === "number" ? s["minutes"] : undefined;
-      const label = type === "if" ? `إذا ${condition(s["when"])}` : type === "wait" && minutes !== undefined ? `انتظار ${minutes} دقيقة (${minutes / 1440} يوم)` : ACTIONS[type] ?? `إجراء غير معروف: ${type}`;
+      const label = type === "if" ? `إذ�� ${condition(s["when"])}` : type === "wait" && minutes !== undefined ? `انتظار ${minutes} دقيقة (${minutes / 1440} يوم)` : ACTIONS[type] ?? `إجراء غير معروف: ${type}`;
       steps.push({ depth, type, label, ...(minutes !== undefined ? { minutes } : {}) });
       for (const key of ["then", "else", "on_fail", "timeout", "steps"]) walk(s[key], depth + 1);
       for (const branch of array(s["branches"])) walk(Array.isArray(branch) ? branch : object(branch)["steps"], depth + 1);

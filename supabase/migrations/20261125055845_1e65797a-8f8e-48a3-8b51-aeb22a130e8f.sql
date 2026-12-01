@@ -103,7 +103,7 @@ begin
   if v_email is not null and (length(v_email) > 255 or v_email !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$') then raise exception 'البريد الإلكتروني غير صحيح'; end if;
   v_sc := nullif(_p->>'schools_count','')::int; v_st := nullif(_p->>'students_count','')::int;
   if v_sc is not null and (v_sc < 1 or v_sc > 500) then raise exception 'عدد المدارس غير صحيح'; end if;
-  if v_st is not null and (v_st < 1 or v_st > 500000) then raise exception 'عدد الطل��ب غير صحيح'; end if;
+  if v_st is not null and (v_st < 1 or v_st > 500000) then raise exception 'عدد الطلاب غير صحيح'; end if;
   select coalesce(array_agg(x),'{}') into v_stages from jsonb_array_elements_text(coalesce(_p->'stages','[]')) x where x in ('kg','primary','middle','secondary','intl');
   if (select count(*) from signup_requests where phone = v_phone and created_at > now() - interval '1 day') >= 5 then raise exception 'تم استلام طلبات كثيرة من هذا الرقم، حاول لاحقًا'; end if;
   if v_email is not null and (select count(*) from signup_requests where email = v_email and created_at > now() - interval '1 day') >= 5 then raise exception 'تم استلام طلبات كثيرة من هذا البريد، حاول لاحقًا'; end if;

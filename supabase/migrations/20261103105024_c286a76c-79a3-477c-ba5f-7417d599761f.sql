@@ -394,7 +394,7 @@ begin
   elsif _action in ('approve','reject','return') then
     if r.status <> 'submitted' then raise exception 'الطلب ليس بانتظار القرار'; end if;
     if me in (r.created_by, holder) or me is not distinct from r.to_holder then raise exception 'لا يمكنك البت في طلب أنت مقدّمه أو صاحب العهدة فيه؛ يبقى بانتظار معتمد آخر'; end if;
-    if not _pc_ok(r.org_id, me, 'approve', r.school_id, null, null) then raise exception 'لا تملك صلاحية الاعتماد له��ا الفرع' using errcode='42501'; end if;
+    if not _pc_ok(r.org_id, me, 'approve', r.school_id, null, null) then raise exception 'لا تملك صلاحية الاعتماد لهذا الفرع' using errcode='42501'; end if;
     if _action <> 'approve' and length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
     if _action = 'approve' then
       lim := _pc_limit(r.org_id, me);

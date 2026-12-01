@@ -175,7 +175,7 @@ end $$;
 create or replace function public.hr_pf_review(_id uuid, _approve boolean, _note text) returns void language plpgsql security definer set search_path=public as $$
 declare r hr_pf_reviews;
 begin
-  select * into r from hr_pf_reviews where id=_id for update; if not found or not _hr_pf_ok(r.school_id,'review') then raise exception 'غير موجود أو غير مصرح'; end if;
+  select * into r from hr_pf_reviews where id=_id for update; if not found or not _hr_pf_ok(r.school_id,'review') then raise exception 'غير موجود ��و غير مصرح'; end if;
   if r.evaluator=auth.uid() or (select user_id from hr_employees where id=r.employee_id)=auth.uid() then raise exception 'المراجع غير المقيّم وغير الموظف'; end if;
   if r.status<>'submitted' then raise exception 'التقييم ليس بانتظار المراجعة'; end if;
   if not _approve and length(btrim(coalesce(_note,''))) < 3 then raise exception 'اذكر سبب الإعادة'; end if;

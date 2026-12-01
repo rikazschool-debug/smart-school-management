@@ -44,7 +44,7 @@ const tick = async (T: string[]) => {
 };
 try {
   const owner = await user("owner"), pr1 = await user("pr1"), pr2 = await user("pr2"), tch = await user("tch"), tchB = await user("tchB"), pa = await user("pa"), owner2 = await user("owner2");
-  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة دعم 4", _school_name: "فرع أ" })).data; orgs.push(org);
+  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤس��ة دعم 4", _school_name: "فرع أ" })).data; orgs.push(org);
   const A = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
   const B = (await admin.from("schools").insert({ org_id: org, name: "فرع ب" }).select().single()).data!.id; tr.addSchool(B);
   const org2 = (await owner2.c.rpc("create_organization", { _org_name: "مؤسسة أخرى 4", _school_name: "فرع س" })).data; orgs.push(org2);

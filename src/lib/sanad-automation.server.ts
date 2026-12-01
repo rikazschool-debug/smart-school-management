@@ -96,7 +96,7 @@ export async function buildAutomationDraft(sb: SupabaseClient, orgId: string, te
   const sys2 = `أنت «سند». حوّل طلب المستخدم إلى مسودة قاعدة أتمتة للمراجعة فقط (لن تُحفظ أو تُفعّل تلقائيًا).
 ${GRAMMAR}
 ${ctx}
-أعد JSON: {"name":"اسم عربي 3..80 حرفًا","description":"وصف قصير","def":{...},"summary":"شرح عربي مختصر بنقاط يبدأ كل سطر بـ - لما ستفعله القاعدة","questions":["معلومات ناقصة ومؤثرة فقط"]}`;
+أعد JSON: {"name":"اسم عربي 3..80 حرفًا","description":"وصف قصير","def":{...},"summary":"شرح عربي مختصر بنقاط يبدأ كل سطر بـ - لما ستفعله الق��عدة","questions":["معلومات ناقصة ومؤثرة فقط"]}`;
   // The model sometimes returns def as a JSON string or under another key; an empty def was the intermittent
   // "empty draft". Normalise, and retry once when no definition came back at all.
   const defOf = (x: Any): Any => { let d = x?.def ?? x?.definition ?? x?.rule?.def ?? x?.rule ?? null; if (typeof d === "string") { try { d = JSON.parse(d); } catch { d = null; } } return d && typeof d === "object" && Array.isArray(d.steps) && d.steps.length ? d : null; };

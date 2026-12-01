@@ -10,7 +10,7 @@
 
 | الطريقة | المصدر الفعلي في النظام |
 |---|---|
-| موظف بالاسم (`person`) | قائمة الأشخاص المعتمدة `people_pick` بغرض `automation` (أسماء فقط) |
+| موظف بالاسم (`person`) | قائمة ��لأشخاص المعتمدة `people_pick` بغرض `automation` (أسماء فقط) |
 | الدور (`role`) — الجميع / أشخاص محددون / المرتبط بالسجل | العضويات الحالية + القواعد القائمة `_au_rcpt` |
 | المسمى الوظيفي (`title`) | `hr_assignments.job_title` السارية |
 | التصنيف الوظيفي (`category`) | `hr_assignments.category_id` ← `hr_job_categories` |

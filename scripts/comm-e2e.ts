@@ -161,7 +161,7 @@ await owner.c.rpc("end_assignment", { _id: aA.id });
 // legacy teacher chat (created before the rule): readable, sending blocked both ways
 const lg = (await admin.from("conversations").insert({ org_id: (await admin.from("schools").select("org_id").eq("id", S).single()).data!.org_id, school_id: S, kind: "family", student_id: s1.id, guardian_id: G1.id, staff_user_id: t1.id, staff_kind: "teacher", dedupe_key: "legacy:" + uuid(), created_by: t1.id }).select("id").single()).data!.id;
 await admin.from("conversation_members").insert([{ conversation_id: lg, user_id: t1.id, role: "member" }, { conversation_id: lg, user_id: g1.id, role: "member" }]);
-await admin.from("messages").insert({ conversation_id: lg, sender_id: t1.id, body: "رسالة س��بقة", client_id: uuid(), seq: 1 });
+await admin.from("messages").insert({ conversation_id: lg, sender_id: t1.id, body: "رسالة سابقة", client_id: uuid(), seq: 1 });
 const after = await t1.c.rpc("send_message", { _conv: lg, _body: "متابعة", _client_id: uuid() });
 const afterG = await g1.c.rpc("send_message", { _conv: lg, _body: "x", _client_id: uuid() });
 const hist = await g1.c.from("messages").select("id").eq("conversation_id", lg);

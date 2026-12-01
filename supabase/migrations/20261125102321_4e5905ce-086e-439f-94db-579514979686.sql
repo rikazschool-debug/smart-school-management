@@ -35,7 +35,7 @@ begin
 
   if _body ? 'school_id' then
     sch := _api_uuid(_body->>'school_id');
-    if sch is null or not sch = any(_sch) then return _api_err(403, 'out_of_scope', 'المدرسة خارج نطاق المفتاح'); end if;
+    if sch is null or not sch = any(_sch) then return _api_err(403, 'out_of_scope', 'المدرسة خارج نطاق المفت��ح'); end if;
   elsif cardinality(_sch) = 1 then sch := _sch[1];
   else return _api_err(422, 'school_required', 'school_id مطلوب لهذا المفتاح');
   end if;
