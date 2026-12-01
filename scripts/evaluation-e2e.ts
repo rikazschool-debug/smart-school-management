@@ -117,7 +117,7 @@ try {
   const mv = (n: number) => all(n, 5, "v");
   const m1 = await pr.c.rpc("ev_m_save", { _school: S, _user: vice.id, _role: "vice", _month: month, _answers: { v1: 4 }, _na: {}, _notes: null, _approve: false, _reason: null });
   const m2 = await pr.c.rpc("ev_m_save", { _school: S, _user: vice.id, _role: "vice", _month: month, _answers: { ...mv(4), v5: "na" }, _na: {}, _notes: null, _approve: true, _reason: null });
-  const m3 = await pr.c.rpc("ev_m_save", { _school: S, _user: vice.id, _role: "vice", _month: month, _answers: { ...mv(4), v5: "na" }, _na: { v5: "لا توجد تقارير هذا الشه��" }, _notes: null, _approve: true, _reason: null });
+  const m3 = await pr.c.rpc("ev_m_save", { _school: S, _user: vice.id, _role: "vice", _month: month, _answers: { ...mv(4), v5: "na" }, _na: { v5: "لا توجد تقارير هذا الشهر" }, _notes: null, _approve: true, _reason: null });
   check("17 draft then approve on the same record; «not applicable» needs a reason", !m1.error && !!m2.error && !m3.error && m1.data === m3.data, [m1.error, m2.data, m3.error]);
   const m4 = await pr.c.rpc("ev_m_save", { _school: S, _user: vice.id, _role: "vice", _month: month, _answers: mv(5), _na: {}, _notes: null, _approve: true, _reason: null });
   const m5 = await pr.c.rpc("ev_m_save", { _school: S, _user: vice.id, _role: "vice", _month: month, _answers: mv(5), _na: {}, _notes: null, _approve: true, _reason: "تصحيح بعد مراجعة" });

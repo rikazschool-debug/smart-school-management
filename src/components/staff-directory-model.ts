@@ -11,7 +11,7 @@ type DirectoryFields = StaffFields & { assignment_note: string | null; account: 
 export const STAFF_FILTERS = [
   ["department", "القسم", "بلا قسم"],
   ["job_title", "المسمى الوظيفي", "بلا مسمى وظيفي"],
-  ["assignment_note", "الإسناد", "بلا إسناد"],
+  ["assignment_note", "الإ��ناد", "بلا إسناد"],
   ["tag", "الوسوم", ""],
   ["account", "حالة حساب الدخول", ""],
 ] as const;

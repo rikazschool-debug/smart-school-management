@@ -180,7 +180,7 @@ declare a sv5_actions; begin select * into a from sv5_actions where id=_id; if a
     and (e.kind='teacher_plan' and (a.teacher_id is null or e.teacher_id=a.teacher_id) or e.kind='student_plan' and e.student_id in (select student_id from private._sv5_scores(a.measure_id))))); end $$;
 
 create or replace function private.sv5_act_link(_id uuid, _rev int, _kind text, _ref uuid, _remove boolean) returns void language plpgsql security definer set search_path=public as $$
-declare a sv5_actions; ok boolean; begin a:=private._sv5_act_get(_id); if a.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ حدّث الصفحة'; end if;
+declare a sv5_actions; ok boolean; begin a:=private._sv5_act_get(_id); if a.rev is distinct from _rev then raise exception 'تغيّرت ال��سخة؛ حدّث الصفحة'; end if;
  if a.status='cancelled' or not private._sv5_scope(a.school_id,a.subject_id,a.course_id,a.teacher_id) then raise exception 'لا يمكنك ربط هذا الإجراء'; end if;
  if _kind not in ('sv_plan','dev_plan','remedial') then raise exception 'نوع الربط غير معروف'; end if;
  if _remove then delete from sv5_action_links where action_id=a.id and kind=_kind and ref_id=_ref; if not found then raise exception 'الرابط غير موجود'; end if;

@@ -196,7 +196,7 @@ check("12-privacy: principal has no general read of private chats", own.data?.le
 // --- 1-5 groups ---
 const grp = await owner.c.rpc("create_group", { _org: orgId, _school: S, _title: "لجنة الاختبارات", _description: "تنظيم الاختبارات", _group_type: "committee", _membership_mode: "manual", _department: null, _post_policy: "all", _allow_attachments: true, _history_policy: "from_join", _expires_at: null, _year: year.id, _members: [t1.id], _moderators: [t2.id], _owner: null, _request_key: "k1" });
 check("1 principal creates committee", !grp.error, grp.error);
-const grp2 = await owner.c.rpc("create_group", { _org: orgId, _school: S, _title: "��جنة الاختبارات", _description: "", _group_type: "committee", _membership_mode: "manual", _department: null, _post_policy: "all", _allow_attachments: true, _history_policy: "from_join", _expires_at: null, _year: null, _members: [], _moderators: [], _owner: null, _request_key: "k1" });
+const grp2 = await owner.c.rpc("create_group", { _org: orgId, _school: S, _title: "لجنة الاختبارات", _description: "", _group_type: "committee", _membership_mode: "manual", _department: null, _post_policy: "all", _allow_attachments: true, _history_policy: "from_join", _expires_at: null, _year: null, _members: [], _moderators: [], _owner: null, _request_key: "k1" });
 check("group create is idempotent", grp2.data === grp.data, grp2);
 const G = grp.data as string;
 const v3 = await t3.c.from("conversations").select("id").eq("id", G);

@@ -91,7 +91,7 @@ try {
   const lock = await admin.from("hr_document_versions").update({ expires_on: day(999) }).eq("id", r3.data.version_id); check("decided version locked", !!lock.error, lock);
   const del = await admin.from("hr_document_versions").delete().eq("id", V1); check("versions never deleted", !!del.error, del);
 
-  const mg = await mate.c.rpc("hr_doc_get", { _id: D }); check("colleague cannot open document by id", has(mg, "غير مصرح"), mg.error);
+  const mg = await mate.c.rpc("hr_doc_get", { _id: D }); check("colleague cannot open document by id", has(mg, "غير مص��ح"), mg.error);
   const mf = await mate.c.rpc("hr_doc_file", { _version: r3.data.version_id }); check("colleague cannot get file", has(mf, "غير مصرح"), mf.error);
   const path = (await admin.from("files").select("storage_path").eq("source_id", r3.data.version_id).single()).data!.storage_path;
   const ms = await mate.c.storage.from("rikaz-files").createSignedUrl(path, 60); check("storage refuses colleague signed URL", !!ms.error, ms.data);

@@ -95,7 +95,7 @@ async function main() {
   const rdy = await co.c.rpc("gt_plan_act", { _id: P, _rev: 1, _action: "ready" }); check("ready refused while goal lacks criteria", !!rdy.error);
   check("coord fixes plan", !(await co.c.rpc("gt_plan_save", { _school: S, _id: P, _rev: 1, _p: plan })).error);
   check("plan ready", !(await co.c.rpc("gt_plan_act", { _id: P, _rev: 2, _action: "ready" })).error);
-  const early = await co.c.rpc("gt_plan_follow", { _plan: P, _student: st[0].id, _p: { on_date: today, feedback: "متابعة قبل ��لبدء الفعلي" } }); check("follow-up refused before running", !!early.error);
+  const early = await co.c.rpc("gt_plan_follow", { _plan: P, _student: st[0].id, _p: { on_date: today, feedback: "متابعة قبل البدء الفعلي" } }); check("follow-up refused before running", !!early.error);
   check("plan running", !(await co.c.rpc("gt_plan_act", { _id: P, _rev: 3, _action: "start" })).error);
   const noEv = await co.c.rpc("gt_plan_follow", { _plan: P, _student: st[0].id, _p: { on_date: today, feedback: "جلسة أولى لمراجعة الفكرة", changes: [{ goal: 0, status: "achieved", evidence: "" }] } }); check("achieved without evidence refused", !!noEv.error);
   const f1 = await co.c.rpc("gt_plan_follow", { _plan: P, _student: st[0].id, _p: { on_date: today, feedback: "جلسة أولى لمراجعة الفكرة", student_note: "متحمسة", acts_done: [0, 1], changes: [{ goal: 0, status: "progress" }] } }); check("follow-up with all activities done", !f1.error, f1.error);
