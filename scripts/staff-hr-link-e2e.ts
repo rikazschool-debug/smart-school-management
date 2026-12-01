@@ -21,7 +21,7 @@ const school = must(await admin.from("schools").select("id").eq("org_id", org).s
 if (!school) throw new Error("Missing school");
 must(await client.from("stages").insert({ school_id: school.id, name: "المرحلة الابتدائية", sort_order: 1, available: true }));
 const employee = must(await client.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "موظف اختبار الربط", school_id: school.id, national_id: "1000000477", job_title: "مساعد إداري" } }));
-must(await client.rpc("hr_employee_profile_save", { _org: org, _emp: employee, _p: { assignment_note: "مسؤول شؤون ��لكادر" }, _mode: "set" }));
+must(await client.rpc("hr_employee_profile_save", { _org: org, _emp: employee, _p: { assignment_note: "مسؤول شؤون الكادر" }, _mode: "set" }));
 let count = 0;
 function check(name: string, ok: boolean) { if (!ok) throw new Error(name); console.log("PASS", name); count++; }
 const extra = must(await client.rpc("staff_extra", { _school: school.id })) as Record<string, unknown>[];

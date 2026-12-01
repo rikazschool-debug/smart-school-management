@@ -38,7 +38,7 @@ begin
    "note":"نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة دون ادعاء اعتماد رسمي أو توافق كامل.",
    "refs":[{"s":"moe","use":"المجالات الأربعة للنموذج الإشرافي (التدري��، نواتج التعلم، التوجيه الطلابي، الأنشطة المدرسية)","limits":"لم تُنسخ نماذج الوثيقة."},
            {"s":"etec","use":"بناء خطة التحسين على نتائج التقويم","limits":"استرشادي؛ ليس أداة التقويم الخارجي."}],
-   "spec":{"approve":"principal","autofill":["الفرع","المعد","التاريخ"],"create":["supervisor","principal"],"steps":true,"sections":[
+   "spec":{"approve":"principal","autofill":["��لفرع","المعد","التاريخ"],"create":["supervisor","principal"],"steps":true,"sections":[
     {"title":"المجال والأولوية","fields":[
       {"key":"domain","label":"المجال","type":"select","required":true,"options":["التدريس","نواتج التعلم","التوجيه الطلابي","الأنشطة المدرسية"]},
       {"key":"priority","label":"الأولوية ومبرّرها","type":"textarea","required":true,"example":"ضعف توظيف التقويم أثناء التعلم في الصفوف العليا؛ ظهر في 7 من 10 زيارات هذا الفصل."},
@@ -132,7 +132,7 @@ begin
       {"key":"need_link","label":"الاحتياج المرتبط","type":"text","required":true,"help":"مرجع احتياج موثّق."},
       {"key":"goals","label":"ما الذي سيتعلمه المشاركون؟","type":"textarea","required":true,"example":"تصميم بطاقة خروج من ثلاثة أسئلة تكشف الفهم الخاطئ."}]},
     {"title":"المتابعة","fields":[
-      {"key":"followup_plan","label":"��يف سيُتابع التطبيق بعد البرنامج؟","type":"textarea","required":true,"help":"الحضور والرضا لا يدلان على التطبيق أو الأثر."}]}]}},
+      {"key":"followup_plan","label":"كيف سيُتابع التطبيق بعد البرنامج؟","type":"textarea","required":true,"help":"الحضور والرضا لا يدلان على التطبيق أو الأثر."}]}]}},
 
   {"key":"learning_impact","title":"قياس التعلم والتطبيق والأثر",
    "purpose":"قياس ما تعلّمه المشارك، ومتابعة تطبيقه في الصف، وأثره في تعلم الطلاب — ثلاث قيم منفصلة.",
@@ -149,7 +149,7 @@ begin
       {"key":"learning_note","label":"ملاحظة التعلم","type":"textarea","help":"عند اختلاف الأداتين لا تُقارن النتيجتان رقميًا."}]},
     {"title":"التطبيق","fields":[
       {"key":"application","label":"التطبيق في الصف","type":"select","required":true,"options":["طُبّق","طُبّق جزئيًا","لم يُطبّق","لم يُتابع بعد"]},
-      {"key":"observed_via","label":"كيف لوحظ التطبيق؟","type":"select","required":true,"options":["زيارة صفية","عينة من أعمال الطلاب","تقرير المعلم","أخرى"],"when":{"field":"application","in":["طُبّق","طُبّق جزئيًا"]}},
+      {"key":"observed_via","label":"كيف لوحظ التطبيق؟","type":"select","required":true,"options":["زيارة صفية","عينة من أعمال الطلاب","تقرير المعلم","أخرى"],"when":{"field":"application","in":["طُبّق","ط��بّق جزئيًا"]}},
       {"key":"application_note","label":"ملاحظة التطبيق","type":"textarea"}]},
     {"title":"الأثر","fields":[
       {"key":"impact","label":"الأثر","type":"select","required":true,"options":["لم يُقس بعد","لم يتحقق","تحقق جزئيًا","تحقق"]},

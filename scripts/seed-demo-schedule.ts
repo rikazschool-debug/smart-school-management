@@ -11,7 +11,7 @@ const year = must(await a.from("academic_years").select("id").eq("school_id", S)
 await a.from("academic_years").update({ name: "1448 هـ", start_date: "2026-08-23", end_date: "2027-06-10" }).eq("id", year.id);
 await a.from("terms").update({ start_date: "2026-08-23", end_date: "2027-01-07" }).eq("year_id", year.id);
 await a.from("teacher_assignments").update({ start_date: "2026-08-23" }).eq("school_id", S);
-await a.from("classrooms").update({ title: "الرياضيات — أول متوسط — شعبة أ — 1448 هـ" }).eq("school_id", S);
+await a.from("classrooms").update({ title: "الرياضيات — أ��ل متوسط — شعبة أ — 1448 هـ" }).eq("school_id", S);
 
 await a.from("school_day_settings").upsert({ school_id: S, study_days: [0, 1, 2, 3, 4], day_start: "07:00", day_end: "12:30" });
 const { count } = await a.from("periods").select("id", { count: "exact", head: true }).eq("school_id", S);

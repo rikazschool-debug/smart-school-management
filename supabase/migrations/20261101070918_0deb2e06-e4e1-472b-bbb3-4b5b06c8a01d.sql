@@ -366,7 +366,7 @@ declare h record; has_att boolean; important boolean := false; nd timestamptz; l
   if h is null or not is_course_teacher(h.course_id) then raise exception 'غير مصرح'; end if;
   if h.status not in ('scheduled','published','closed') then raise exception 'لا يمكن تعديل واجب بحالة %', h.status; end if;
   has_att := exists(select 1 from homework_attempts where homework_id=_id);
-  if coalesce(btrim(_note),'') = '' then raise exception 'اذكر سبب التعديل'; end if;
+  if coalesce(btrim(_note),'') = '' then raise exception 'اذ��ر سبب التعديل'; end if;
   mx := case when _d ? 'max_score' then nullif(_d->>'max_score','')::numeric else h.max_score end;
   crit := coalesce(_d->'criteria', h.criteria);
   types := case when _d ? 'submission_types' then array(select jsonb_array_elements_text(_d->'submission_types')) else h.submission_types end;

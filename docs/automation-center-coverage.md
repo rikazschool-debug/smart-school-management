@@ -70,7 +70,7 @@
 | operations | صيانة المدارس (`maint_school`) | school | بانتظار الربط | `mt.request.late` `mt.request.created` `mt.request.status` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | operations | النقل المدرسي (المسارات والتوزيع والتتبع) (`transport_info`) | school | مستثنى | — | التتبع مؤجل حسب النطاق |
 | schedule_workspace | توفر المعلمين (`schedule_availability`) | school | مستثنى | — | إعداد ثابت |
-| schedule_workspace | اليوم الدراسي والحصص والفسح (`schedule_day`) | school | م��تثنى | — | إعداد ثابت |
+| schedule_workspace | اليوم الدراسي والحصص والفسح (`schedule_day`) | school | مستثنى | — | إعداد ثابت |
 | schedule_workspace | المسودات والتوليد والنشر (`schedule_drafts`) | school | بانتظار الربط | `tt.timetable.published` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | schedule_workspace | أنصبة المعلمين (`schedule_loads`) | school | مستثنى | — | إعداد ثابت |
 | schedule_workspace | متطلبات المقررات (`schedule_requirements`) | school | مستثنى | — | إعداد ثابت |
@@ -81,7 +81,7 @@
 | school_admin | الدعم الفني — المكالمات (Maqsam) (`calls`) | school | مستثنى | — | مكالمات Maqsam حية؛ لا أتمتة صوتية |
 | school_admin | ضبط المحادثات — الردود المحفوظة والآلية والصوتيات (`chat_settings`) | school | مستثنى | — | إعدادات |
 | school_admin | تعاميم المدرسة (`circulars`) | school | بانتظار الربط | `comm.circular.published` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
-| school_admin | مطابقة العقود — الطلاب (`contracts`) | school | مستثنى | — | مطابقة يدوية |
+| school_admin | مطابقة العقود — الطلاب (`contracts`) | school | مستثن�� | — | مطابقة يدوية |
 | school_admin | خدمة العملاء (`customer_service`) | school | مستثنى | `cs.reply.late` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
 | school_admin | الفعاليات — الدورات (`evt_courses`) | school | مرتبط | `evt.course.upcoming` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | school_admin | الفعاليات — إعدادات النماذج (`evt_forms`) | school | مستثنى | — | إعداد نماذج |

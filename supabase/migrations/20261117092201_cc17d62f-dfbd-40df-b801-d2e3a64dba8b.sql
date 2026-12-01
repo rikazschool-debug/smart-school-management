@@ -125,7 +125,7 @@ declare a sv5_actions; m sv5_measures; secs uuid[]; studs uuid[]; tk text:=coale
  perform private._sv5_act_log(a.id,'edit',null,before,jsonb_build_object('title',trim(_p->>'title'),'target_kind',tk,'sections',cardinality(secs),'students',cardinality(studs),'indicators',ind,'due_on',_p->>'due_on','owner',own)); return a.id; end $$;
 
 create or replace function private.sv5_act_submit(_id uuid, _rev int) returns void language plpgsql security definer set search_path=public as $$
-declare a sv5_actions; miss text[]; begin a:=private._sv5_act_get(_id); if a.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ حدّ�� الصفحة'; end if;
+declare a sv5_actions; miss text[]; begin a:=private._sv5_act_get(_id); if a.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ حدّث الصفحة'; end if;
  if a.status not in ('draft','needs_info') or a.created_by<>auth.uid() or not private._sv5_scope(a.school_id,a.subject_id,a.course_id,a.teacher_id) then raise exception 'يرسل الإجراء كاتبه فقط قبل الاعتماد'; end if;
  miss:=private._sv5_act_missing(a); if cardinality(miss)>0 then raise exception 'أكمل قبل الإرسال: %', array_to_string(miss,'، '); end if;
  update sv5_actions set status='submitted',rev=rev+1,updated_at=now() where id=a.id; perform private._sv5_act_log(a.id,'submit',null,jsonb_build_object('status',a.status),jsonb_build_object('status','submitted')); end $$;

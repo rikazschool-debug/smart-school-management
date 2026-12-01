@@ -53,7 +53,7 @@ declare m text[]:='{}'; begin
  return m; end $$;
 
 create or replace function private._sv5_res_json(r sv5_resources) returns jsonb language sql stable security definer set search_path=public as $$
- select jsonb_build_object('id',r.id,'org_id',r.org_id,'school_id',r.school_id,'scope',coalesce((select name from schools where id=r.school_id),'كل فروع المجموعة'),'series_id',r.series_id,'version',r.version,'version_of',r.version_of,
+ select jsonb_build_object('id',r.id,'org_id',r.org_id,'school_id',r.school_id,'scope',coalesce((select name from schools where id=r.school_id),'كل فروع المجم��عة'),'series_id',r.series_id,'version',r.version,'version_of',r.version_of,
   'kind',r.kind,'title',r.title,'summary',r.summary,'body',r.body,'domain',r.domain,'subjects',to_jsonb(r.subjects),'stages',to_jsonb(r.stages),'keywords',to_jsonb(r.keywords),
   'source',r.source,'usage_rights',r.usage_rights,'no_personal_data',r.no_personal_data,'status',r.status,'review_note',r.review_note,
   'creator',private._sv_name(r.created_by),'editor',private._sv_name(r.updated_by),'publisher',case when r.published_by is not null then private._sv_name(r.published_by) end,'published_at',r.published_at,'retired_at',r.retired_at,

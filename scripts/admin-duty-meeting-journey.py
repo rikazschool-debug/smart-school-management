@@ -22,7 +22,7 @@ async def main():
     async with async_playwright() as pw:
         br = await pw.chromium.launch(headless=True)
         pr = await login(br, "pr"); await pr.goto(B + "/app/admin/duties"); await pr.wait_for_timeout(2500)
-        chk("U1 principal has duty setup tab", await pr.get_by_role("tab", name="الإعداد والسياسة").count() == 1)
+        chk("U1 principal has duty setup tab", await pr.get_by_role("tab", name="��لإعداد والسياسة").count() == 1)
         vp = await login(br, "vp"); await vp.goto(B + "/app/admin/duties"); await vp.wait_for_timeout(2500)
         chk("U2 vice principal manages the week but not the policy", await vp.get_by_role("tab", name="جدول الأسبوع").count() == 1 and await vp.get_by_role("tab", name="الإعداد والسياسة").count() == 0)
         await vp.get_by_role("button", name="إنشاء جدول الأسبوع").click(); await toast(vp, "أُنشئ جدول الأسبوع"); await vp.wait_for_timeout(1500)

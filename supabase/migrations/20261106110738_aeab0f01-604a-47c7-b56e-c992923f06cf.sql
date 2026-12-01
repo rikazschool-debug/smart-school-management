@@ -118,7 +118,7 @@ declare m adm_meetings; x record; picks uuid[]; begin
   if m.scope='org' and not section_enabled(m.org_id,'comm_hub') then raise exception 'بوابة الإشعارات والاجتماعات معلّقة لهذه المؤسسة' using errcode='42501'; end if;
   if m.audience is not null then
     select coalesce(array_agg(user_id),'{}') into picks from adm_meeting_members where meeting_id=_id and via='pick';
-    if _adm_meet_fp(m.audience, picks) is distinct from m.audience_fp then raise exception 'تغيّرت قائمة المدعوين منذ المعاينة؛ أعد المعا��نة ثم أرسل'; end if;
+    if _adm_meet_fp(m.audience, picks) is distinct from m.audience_fp then raise exception 'تغيّرت قائمة المدعوين منذ المعاينة؛ أعد المعاينة ثم أرسل'; end if;
   end if;
   if not exists(select 1 from adm_meeting_members where meeting_id=_id) then raise exception 'أضف مشاركًا واحدًا على الأقل'; end if;
   update adm_meetings set status='scheduled', sent_at=now(), rev=rev + 1, updated_at=now() where id=_id;
@@ -163,7 +163,7 @@ create or replace function public.platform_set_section(_org uuid, _section text,
 returns void language plpgsql security definer set search_path=public as $$
 declare prev boolean;
 begin
-  if not is_platform_admin() then raise exception 'إتاحة الأقسام لمالك المنصة فقط' using errcode='42501'; end if;
+  if not is_platform_admin() then raise exception 'إتاحة ا��أق��ام لمالك المنصة فقط' using errcode='42501'; end if;
   if _section not in ('school_admin','finance','hr','operations','admissions','comm_hub') then raise exception 'قسم غير معروف'; end if;
   if length(trim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
   prev := section_enabled(_org, _section);
