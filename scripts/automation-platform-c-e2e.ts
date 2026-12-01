@@ -100,7 +100,7 @@ try {
   check("simulation sends nothing", nBefore === nAfter, { nBefore, nAfter });
 
   // ---------- execution: multi-group dedupe + recheck ----------
-  { const T = "مجموعات متعددة";
+  { const T = "مجموعات متعدد��";
     const rid = await scenario(T, [{ type: "notify", title: T, groups: [
       { by: "person", users: [vp.id, te.id] }, { by: "role", role: "principal" }, { by: "record", code: "school_accountant" },
       { by: "person", users: [vp.id] }, { by: "role", role: "principal", mode: "specific", users: [pr.id] }] }]);

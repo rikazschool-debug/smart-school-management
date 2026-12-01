@@ -7,7 +7,7 @@ BEGIN
  PERFORM pg_advisory_xact_lock(hashtextextended(_year::text,0));
  IF _kind='stage' THEN
   SELECT coalesce(x.label,s.name),s.name INTO old_name,base FROM school_year_stages x JOIN stages s ON s.id=x.stage_id WHERE x.school_id=_school AND x.year_id=_year AND x.stage_id=_id AND s.school_id=_school;
-  IF base IS NULL THEN RAISE EXCEPTION 'المرحلة غير مهيأة في المدرسة والعام المحددين'; END IF;
+  IF base IS NULL THEN RAISE EXCEPTION 'ال��رحلة غير مهيأة في المدرسة والعام المحددين'; END IF;
   IF n=old_name THEN RETURN jsonb_build_object('mode','unchanged'); END IF;
   IF EXISTS(SELECT 1 FROM school_year_stages x JOIN stages s ON s.id=x.stage_id WHERE x.year_id=_year AND x.school_id=_school AND x.stage_id<>_id AND _academic_name_key(coalesce(x.label,s.name))=_academic_name_key(n)) THEN RAISE EXCEPTION 'توجد مرحلة بهذا الاسم في هذه المدرسة وهذا العام' USING errcode='23505'; END IF;
   shared:=EXISTS(SELECT 1 FROM school_year_stages WHERE stage_id=_id AND year_id<>_year)

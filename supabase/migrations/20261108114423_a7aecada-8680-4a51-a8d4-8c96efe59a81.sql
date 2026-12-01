@@ -293,7 +293,7 @@ begin
       from gv_visits v where ((_kind='guardian' and v.guardian_id=_id) or (_kind='student' and v.student_id=_id)) and _gv_ok(v.school_id,'view')), '[]');
   end if;
   if own and r.uid is not null then
-    ev := ev || coalesce((select jsonb_agg(jsonb_build_object('at',a.created_at,'type','account','title',case a.action when 'membership_activate' then 'تنشيط حساب الدخول' when 'membership_deactivate' then 'إيقاف حساب الدخول' else a.action end,
+    ev := ev || coalesce((select jsonb_agg(jsonb_build_object('at',a.created_at,'type','account','title',case a.action when 'membership_activate' then 'تنشيط حساب الدخول' when 'membership_deactivate' then '��يقاف حساب الدخول' else a.action end,
       'by',_pp_name(a.actor),'status',coalesce(a.reason,''))) from access_audit a where a.target_user=r.uid and a.org_id=r.org and (a.school_id is null or a.school_id = any(r.schools))), '[]');
   end if;
   select coalesce(jsonb_agg(e order by (e->>'at') desc), '[]') into ev from (select e from jsonb_array_elements(ev) e where e->>'at' is not null order by (e->>'at') desc limit 60) z;

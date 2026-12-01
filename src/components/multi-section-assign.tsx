@@ -63,7 +63,7 @@ export function MultiSectionAssign({ schoolId, canCreateCourses, canApprove = fa
   async function save() {
     if ((!teacher && !isCourse) || !subject || !yearId) return void toast.error(isCourse ? "اختر المقرر والسنة" : "اختر المعلم والمقرر والسنة");
     if (!picked.size) return void toast.error("اختر شعبة واحدة على الأقل");
-    if (end && end < start) return void toast.error("نهاية السريان قبل بدا��ته");
+    if (end && end < start) return void toast.error("نهاية السريان قبل بدايته");
     setBusy(true);
     let ok = 0, made = 0, approved = 0; const fails: string[] = [];
     for (const sec of picked) {

@@ -26,7 +26,7 @@ async def main():
         dlg = p.locator("[role=dialog]").last
         await dlg.get_by_placeholder("مثال: تطبيق الجوال — قراءة").fill("مفتاح المتصفح")
         await dlg.get_by_placeholder("مثال: نظام نور، الموقع الإلكتروني").fill("نظام تجريبي")
-        row = dlg.locator("div.border-t", has_text="بيانات ا��طلاب").first
+        row = dlg.locator("div.border-t", has_text="بيانات الطلاب").first
         await row.get_by_label("قراءة").check(); await p.wait_for_timeout(300)
         await row.get_by_role("button", name="الاسم", exact=True).click()
         await p.screenshot(path=f"{D}/2_form.png")

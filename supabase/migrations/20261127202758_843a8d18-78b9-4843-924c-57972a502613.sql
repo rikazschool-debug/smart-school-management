@@ -66,7 +66,7 @@ declare t au_templates; d jsonb; err text; rid uuid; p jsonb; begin
  insert into au_audit(org_id,rule_id,actor,action,details) values (_org,rid,auth.uid(),'from_template',jsonb_build_object('template',t.code,'version',t.version,'values',_vals));
  return rid; end $$;
 
-update public.au_templates set def = jsonb_set(def, '{steps,0}', '{"type": "notify", "title": "طلب تسجيل ينتظر: {{student_name}}", "body": "طلب التسجيل {{ref}} مفتوح منذ {{days_waiting}} يومًا.", "groups": [{"by": "role", "role": "student_affairs"}]}'::jsonb), version=version+1, updated_at=now() where org_id is null and code='adm.incomplete';
+update public.au_templates set def = jsonb_set(def, '{steps,0}', '{"type": "notify", "title": "طلب تسجيل ينتظر: {{student_name}}", "body": "ط��ب التسجيل {{ref}} مفتوح منذ {{days_waiting}} يومًا.", "groups": [{"by": "role", "role": "student_affairs"}]}'::jsonb), version=version+1, updated_at=now() where org_id is null and code='adm.incomplete';
 update public.au_templates set def = jsonb_set(def, '{steps,1,then,0}', '{"type": "escalate", "title": "تكليف متأخر {{days_overdue}} يوم: {{title}}", "groups": [{"by": "record", "code": "assigner"}]}'::jsonb), version=version+1, updated_at=now() where org_id is null and code='tasks.overdue';
 update public.au_templates set def = jsonb_set(def, '{steps,0}', '{"type": "escalate", "title": "طلب إداري ينتظر منذ {{days_waiting}} يوم: {{form_name}}", "to": "principal"}'::jsonb), version=version+1, updated_at=now() where org_id is null and code='requests.stale';
 update public.au_templates set def = jsonb_set(def, '{steps,0,groups}', '[{"by": "record", "code": "bus_owner", "fallback": {"by": "role", "role": "principal"}}]'::jsonb), version=version+1, updated_at=now() where org_id is null and code='bus.docs';
