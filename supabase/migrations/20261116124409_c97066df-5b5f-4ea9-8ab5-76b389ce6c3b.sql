@@ -77,7 +77,7 @@ CREATE OR REPLACE FUNCTION private._edu_case_lock(_id uuid, _states text[]) RETU
 DECLARE r edu_records; BEGIN
   SELECT * INTO r FROM edu_records WHERE id=_id FOR UPDATE;
   IF r.id IS NULL OR r.kind<>'case' OR NOT _edu_manage(r) OR NOT _edu_read(r) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
-  IF r.status <> ALL(_states) THEN RAISE EXCEPTION 'غير متاح في ��ال�� الحالة الحالية (المسودة تُعتمد أولًا، والمغلقة يُعاد فتحها)'; END IF;
+  IF r.status <> ALL(_states) THEN RAISE EXCEPTION 'غير متاح في حالة الحالة الحالية (المسودة تُعتمد أولًا، والمغلقة يُعاد فتحها)'; END IF;
   RETURN r;
 END $$;
 

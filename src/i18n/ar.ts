@@ -4,7 +4,7 @@ import type { Dict } from "./core";
 export const ar: Dict = {
   "common.appName": "ركاز",
   "common.retry": "إعادة المحاولة",
-  "common.home": "��لرئيسية",
+  "common.home": "الرئيسية",
   "common.loading": "جارٍ…",
 
   "prefs.theme": "المظهر",
@@ -33,7 +33,7 @@ export const ar: Dict = {
   "error.desc": "حدث خطأ. حاول التحديث أو العودة للرئيسية.",
 
   "profile.title": "الملف الشخصي",
-  "profile.desc": "بياناتك كما سجلتها المدرسة. لتصحيح أي بيان تواصل مع إدارة المدرسة.",
+  "profile.desc": "بياناتك كما سجلتها المدرسة. لتصحيح أي ��يان تواصل مع إدارة المدرسة.",
   "profile.noAccount": "لا يوجد حساب نشط",
   "profile.photoAlt": "الصورة الشخصية",
   "profile.uploading": "جارٍ الرفع…",

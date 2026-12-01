@@ -42,7 +42,7 @@ create or replace function public._au_perm_list() returns table(sec text, sec_la
 language sql immutable set search_path=public as $$
  values
  ('au_view','مركز الأتمتة — العرض',1,'center','الدخول إلى مركز الأتمتة',1),
- ('au_view','مركز ال��تمتة — العرض',1,'dashboard','لوحة المؤشرات',2),
+ ('au_view','مركز الأتمتة — العرض',1,'dashboard','لوحة المؤشرات',2),
  ('au_view','مركز الأتمتة — العرض',1,'rules','قواعد الأتمتة',3),
  ('au_view','مركز الأتمتة — العرض',1,'events','دليل الأحداث',4),
  ('au_view','مركز الأتمتة — العرض',1,'conditions','دليل الشروط والمتغيرات',5),

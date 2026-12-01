@@ -89,7 +89,7 @@ declare t uuid; tu uuid; begin
 
 create or replace function private.sv5_pf_save(_id uuid, _rev int, _p jsonb) returns uuid language plpgsql security definer set search_path=public as $$
 declare p sv5_portfolio; sch uuid; t uuid; src jsonb; per jsonb; ttl text:=btrim(coalesce(_p->>'title','')); refl text:=btrim(coalesce(_p->>'reflection','')); dom text:=coalesce(_p->>'domain',''); nid uuid; begin
- if dom not in ('planning','instruction','assessment','outcomes','pd','community') then raise exception 'اختر مجال العنصر'; end if;
+ if dom not in ('planning','instruction','assessment','outcomes','pd','community') then raise exception 'اختر مجال ا��عنصر'; end if;
  if length(refl)>3000 then raise exception 'التأمل أطول من المسموح'; end if;
  if _id is null then
   sch:=(_p->>'school_id')::uuid; if not private._sv3_enabled(sch) then raise exception 'الإشراف التربوي غير متاح في هذا الفرع'; end if;

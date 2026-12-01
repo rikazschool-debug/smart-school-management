@@ -100,7 +100,7 @@ try {
   const ids = (await pA.c.rpc("pp_tag_ids", { _school: A, _kind: "teacher", _tag: tag })).data as string[];
   check("filter by tag returns tagged record", ids.length === 1 && ids[0] === T2, ids);
   check("teacher cannot list tag members", ((await tUser.c.rpc("pp_tag_ids", { _school: A, _kind: "teacher", _tag: tag })).data as string[]).length === 0);
-  await owner.c.rpc("pp_tag_save", { _org: org, _id: tag, _name: "��تميز", _color: "green", _kinds: ["teacher", "student"], _active: false });
+  await owner.c.rpc("pp_tag_save", { _org: org, _id: tag, _name: "متميز", _color: "green", _kinds: ["teacher", "student"], _active: false });
   check("disabled tag refuses new assignments", denied(await pA.c.rpc("pp_tag_set", { _kind: "teacher", _id: T, _tag: tag, _on: true })));
   check("…and keeps earlier assignments", (await admin.from("pp_tag_links").select("id").eq("tag_id", tag).is("removed_at", null)).data!.length === 1);
   await owner.c.rpc("pp_tag_save", { _org: org, _id: tag, _name: "متميز", _color: "green", _kinds: ["teacher", "student"], _active: true });
