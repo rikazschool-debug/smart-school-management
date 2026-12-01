@@ -258,7 +258,7 @@ declare c record; h record; nid uuid; types text[]; crit jsonb; csum numeric; mx
   due := (_d->>'due_at')::timestamptz;
   if due is null or due <= avail then raise exception 'موعد التسليم يجب أن يكون بعد وقت الإتاحة'; end if;
   lp := coalesce(_d->>'late_policy','none');
-  if lp not in ('none','allow','until') then raise exception 'سياسة التأخ�� غير صالحة'; end if;
+  if lp not in ('none','allow','until') then raise exception 'سياسة التأخر غير صالحة'; end if;
   lu := nullif(_d->>'late_until','')::timestamptz;
   if lp='until' and (lu is null or lu <= due) then raise exception 'الموعد النهائي الإضافي يجب أن يكون بعد موعد التسليم'; end if;
   if lp<>'until' then lu := null; end if;

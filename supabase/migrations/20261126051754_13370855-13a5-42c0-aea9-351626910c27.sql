@@ -114,7 +114,7 @@ insert into public.au_variables values
  ('adm.task.overdue','priority','الأولوية','status',array['low','normal','high'],'adm_tasks.priority'),
  ('adm.task.overdue','status','حالة التكليف','status',array['new','in_progress','returned'],'adm_tasks.status'),
  ('adm.task.overdue','progress','نسبة الإنجاز','percent',null,'adm_tasks.progress'),
- ('adm.task.overdue','due','تاريخ الاستحقاق','date',null,'adm_tasks.due_date'),
+ ('adm.task.overdue','due','تاريخ الاستحقا��','date',null,'adm_tasks.due_date'),
  ('adm.task.overdue','title','عنوان التكليف','text',null,'adm_tasks.title'),
  ('adm.task.overdue','blocked','متعثر','bool',null,'adm_tasks.blocked_at is not null'),
  ('adm.task.overdue','school','المدرسة','uuid',null,'adm_tasks.school_id'),

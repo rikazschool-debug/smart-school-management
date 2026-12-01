@@ -125,7 +125,7 @@ create or replace function public.cs_rule_save(_org uuid, _id uuid, _kind text, 
 language plpgsql security definer set search_path to 'public' as $$
 declare b cs_auto_rules; a cs_auto_rules; begin
   if not _cs_ok(_org,'autoreply') then raise exception 'ليست لديك ��لاحية لهذا الإجراء'; end if;
-  if _kind not in ('welcome','off_hours') then raise exception 'نوع ��لقاعدة غير صالح'; end if;
+  if _kind not in ('welcome','off_hours') then raise exception 'نوع القاعدة غير صالح'; end if;
   if _cs_clean(_name,80)='' or _cs_clean(_body,1000)='' then raise exception 'الاسم والنص مطلوبان'; end if;
   if exists(select 1 from unnest(coalesce(_schools,'{}')) s where not exists(select 1 from schools x where x.id=s and x.org_id=_org)) then raise exception 'مدرسة خارج المؤسسة'; end if;
   if _cooldown < 1 or _cooldown > 720 then raise exception 'مهلة التكرار بين ساعة و30 يومًا'; end if;

@@ -21,7 +21,7 @@ it("saves selected student, presentation mode, questions and models atomically w
   await waitFor(() => expect(screen.getByLabelText("المقرر والشعبة").querySelectorAll("option")).toHaveLength(2));
   fireEvent.change(screen.getByLabelText("المقرر والشعبة"), { target: { value: "course" } });
   fireEvent.click(screen.getByLabelText("طلاب محددون"));
-  await screen.findByLabelText("تحديد طالب اختبار"); fireEvent.click(screen.getByLabelText("تحديد طالب اختبار"));
+  await screen.findByLabelText("تحديد طالب اختبار"); fireEvent.click(screen.getByLabelText("تحديد طالب ا��تبار"));
   fireEvent.click(screen.getByRole("button", { name: /الأسئلة والنماذج/ }));
   fireEvent.change(screen.getByLabelText("نص السؤال 1"), { target: { value: "2+2" } });
   for (const [i, text] of ["3", "4", "5", "6"].entries()) fireEvent.change(screen.getByLabelText(`البديل ${i + 1} للسؤال 1`), { target: { value: text } });

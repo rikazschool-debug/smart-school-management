@@ -37,7 +37,7 @@ BEGIN
  IF ab IS NOT NULL AND ab>st THEN RAISE EXCEPTION 'آخر موعد للتسجيل بعد بدء البرنامج'; END IF;
  IF seats IS NOT NULL AND seats<1 THEN RAISE EXCEPTION 'عدد المقاعد غير صالح'; END IF;
  IF k='external' AND (coalesce(trim(_p->>'organizer'),'')='' OR coalesce(trim(_p->>'source_url'),'')='' OR nullif(_p->>'verified_on','') IS NULL) THEN RAISE EXCEPTION 'الفرصة الخارجية تحتاج الجهة ورابط المصدر وتاريخ آخر تحقق'; END IF;
- IF coalesce(_p->>'source_url','')<>'' AND _p->>'source_url' !~ '^https?://' THEN RAISE EXCEPTION '��ابط المصدر غير صالح'; END IF;
+ IF coalesce(_p->>'source_url','')<>'' AND _p->>'source_url' !~ '^https?://' THEN RAISE EXCEPTION 'رابط المصدر غير صالح'; END IF;
  IF _id IS NULL THEN
   INSERT INTO gt_programs(school_id,kind,title,domain,organizer,audience,description,owner_name,starts_on,ends_on,apply_by,seats,needs_consent,source_url,verified_on,status,created_by)
   VALUES(_school,k,trim(_p->>'title'),coalesce(nullif(_p->>'domain',''),'other'),_p->>'organizer',_p->>'audience',_p->>'description',_p->>'owner_name',st,en,ab,seats,coalesce((_p->>'needs_consent')::boolean,false),nullif(_p->>'source_url',''),nullif(_p->>'verified_on','')::date,'open',auth.uid()) RETURNING id INTO nid;

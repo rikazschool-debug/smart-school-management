@@ -785,7 +785,7 @@ end $$;
 create or replace function public.pc_settings_log(_org uuid) returns jsonb
 language plpgsql stable security definer set search_path=public as $$
 begin
-  if perm_scope(_org, auth.uid(), 'procurement', 'settings') is null then raise exception 'غ��ر مصرح' using errcode='42501'; end if;
+  if perm_scope(_org, auth.uid(), 'procurement', 'settings') is null then raise exception 'غير مصرح' using errcode='42501'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('at', at, 'actor', _pc_name(actor), 'action', action, 'reason', reason, 'before', before, 'after', after) order by at desc)
     from (select * from pc_log where org_id=_org and entity='settings' order by at desc limit 100) l),'[]');
 end $$;

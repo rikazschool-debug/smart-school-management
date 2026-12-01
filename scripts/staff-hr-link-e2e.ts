@@ -28,7 +28,7 @@ const extra = must(await client.rpc("staff_extra", { _school: school.id })) as R
 const row = extra.find((r) => r.employee_id === employee);
 check("HR assignment description", row?.assignment_title === "مسؤول شؤون الكادر");
 check("school linked automatically by employee creation", row?.school_name === "مدرسة ربط الكادر");
-check("admin stage derived without academic course", row?.stages === "المرحلة ال��بت��ائية");
+check("admin stage derived without academic course", row?.stages === "المرحلة الابتدائية");
 const identities = must(await client.rpc("staff_hr_identity", { _school: school.id })) as Record<string, unknown>[];
 check("HR ID without login link", identities.some((r) => r.employee_id === employee && r.national_id === "1000000477"));
 must(await admin.from("hr_employee_profile").update({ assignment_note: "" }).eq("employee_id", employee));

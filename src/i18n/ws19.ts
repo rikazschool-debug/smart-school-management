@@ -1992,7 +1992,7 @@ export const ar19: Dict = {
   "ws19.visits.35": "التوصيات والملخص",
   "ws19.visits.36": "خطة التحسين",
   "ws19.visits.37": "موعد المتابعة",
-  "ws19.visits.38": "المقيَّم: {length} من {VISIT_ITEM_COUNT} · النسبة {p}%",
+  "ws19.visits.38": "ال��قي��ّم: {length} من {VISIT_ITEM_COUNT} · النسبة {p}%",
   "ws19.visits.39": "حفظ التصحيح بسبب",
   "ws19.visits.4": "بانتظار اعتماد المدير",
   "ws19.visits.40": "إرسال للاعتماد",
