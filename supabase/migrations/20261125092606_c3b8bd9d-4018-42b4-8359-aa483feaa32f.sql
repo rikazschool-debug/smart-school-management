@@ -16,7 +16,7 @@ begin
   end if;
   if k.id is null or k.env is distinct from _env then
     insert into api_requests(env, ip, method, resource, op, status, outcome, code, ms) values (_env, _ip, _method, left(res, 40), op, 401, 'denied', 'invalid_key', 0);
-    return _api_err(401, 'invalid_key', 'مفتاح API غير صالح');
+    return _api_err(401, 'invalid_key', 'مف��اح API غير صالح');
   end if;
   if k.status = 'revoked' then out := _api_err(401, 'key_revoked', 'المفتاح ملغى');
   elsif k.status = 'paused' then out := _api_err(401, 'key_paused', 'المفتاح موقوف مؤقتًا');

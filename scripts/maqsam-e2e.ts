@@ -58,7 +58,7 @@ try {
   check("older out-of-order record does not shrink duration", !late.error && d0 === 95, d0);
 
   // numbers & agents
-  check("unmapped number ��� calls wait for review", ((await owner.c.rpc("mq_calls_list", { _org: org, _review: true })).data?.total) === 3);
+  check("unmapped number → calls wait for review", ((await owner.c.rpc("mq_calls_list", { _org: org, _review: true })).data?.total) === 3);
   check("branch staff cannot map numbers", !!(await sa.c.rpc("mq_number_map", { _org: org, _number: "966920000001", _school: A, _label: null })).error);
   const nm = await owner.c.rpc("mq_number_map", { _org: org, _number: "966920000001", _school: A, _label: null });
   const nm2 = await owner.c.rpc("mq_number_map", { _org: org, _number: "966920000002", _school: B, _label: null });

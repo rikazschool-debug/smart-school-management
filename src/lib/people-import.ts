@@ -17,7 +17,7 @@ export const FIELDS: Record<IKind, Field[]> = {
     { key: "grade", label: "الصف", hint: "اسم الصف كما في ركاز", syn: ["الصف"] },
     { key: "section", label: "الفصل", hint: "اسم الشعبة كما في ركاز", syn: ["الفصل", "الشعبة"] },
     { key: "guardian_name", label: "اسم ولي الأمر", hint: "مطلوب — يُضاف ولي الأمر ويُربط بالطالب تلقائيًا", syn: ["اسم ولي الأمر", "ولي الأمر", "اسم ولي الامر"] },
-    { key: "guardian_id", label: "هوية ولي الأمر", hint: "مطلوب مع اسم ولي الأمر — 10 أرقام", syn: ["هوية ولي ال��مر", "رقم هوية ولي الأمر", "هوية ولي الامر"] },
+    { key: "guardian_id", label: "هوية ولي الأمر", hint: "مطلوب مع اسم ولي الأمر — 10 أرقام", syn: ["هوية ولي الأمر", "رقم هوية ولي الأمر", "هوية ولي الامر"] },
     { key: "guardian_phone", label: "جوال ولي الأمر", hint: "اختياري — 05XXXXXXXX، يلزم لرمز الدخول ورسالة الجوال", syn: ["جوال ولي الأمر", "رقم جوال ولي الأمر", "جوال ولي الامر"] },
     { key: "relationship", label: "صلة القرابة", hint: "أب / أم / أخ / أخت / أخرى", syn: ["صلة القرابة", "القرابة", "صلة ولي الأمر"] },
   ],
@@ -351,7 +351,7 @@ export function validate(kind: PKind, rows: RawRow[], lk: Lookups): CheckedRow[]
         const chosen = lk.sectionChoice?.get(key);
         const sec = lk.sections.get(key) ?? (chosen ? [...lk.sections.values()].find((x) => x.id === chosen) : undefined);
         if (chosen && sec) notes.push(`الشعبة «${g} / ${s}» قوبلت باختيارك`);
-        if (!g || !s) e.push("الصف والفصل معًا مطلوبان للتسكين");
+        if (!g || !s) e.push("الصف والفصل ��عًا مطلوبان للتسكين");
         else if (!sec) { out.unmatchedSection = { key, grade: g, section: s }; e.push(`الشعبة «${g} / ${s}» لا تطابق شعبة في السنة الحالية — اختر الشعبة المقابلة أعلى المعاينة`); }
         else if (!out.existingId) {
           const k = sec.id; const n = (planned.get(k) ?? 0) + 1; planned.set(k, n);

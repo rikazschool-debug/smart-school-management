@@ -106,7 +106,7 @@ insert into public.au_variables(event_code,key,label,type,options,source,lookup,
  ('ds.maintenance','kind','نوع الصيانة','status','{school,bus}','mt_requests.kind',null,null,'{group}'),
  ('ds.maintenance','category','تصنيف الطلب','uuid',null,'mt_requests.category_id','mt_categories',null,'{group}'),
  ('ds.maintenance','category_name','اسم التصنيف','text',null,'mt_categories.name',null,null,'{}'),
- ('ds.maintenance','status','حالة الطلب','status','{new,awaiting_assign,assigned,clarify,scheduled,in_progress,waiting_parts,awaiting_approval,closed,returned,cancelled}','mt_requests.status',null,null,'{group}'),
+ ('ds.maintenance','status','حا��ة الطلب','status','{new,awaiting_assign,assigned,clarify,scheduled,in_progress,waiting_parts,awaiting_approval,closed,returned,cancelled}','mt_requests.status',null,null,'{group}'),
  ('ds.maintenance','open','مفتوح','bool',null,'الحالة ليست مغلقة أو ملغاة',null,null,'{group}'),
  ('ds.maintenance','priority','الأولوية','status','{low,normal,high,urgent}','mt_requests.priority',null,null,'{group}'),
  ('ds.maintenance','created','تاريخ الإنشاء','date',null,'mt_requests.created_at',null,null,'{}'),
@@ -207,7 +207,7 @@ select 'api:'||(c->>'key'), c->>'key', coalesce(c->>'menu','—'), c->>'sub', co
   when c->>'key' in ('health_stats','guardian_visit_stats','class_visit_stats','guardian_rating_stats','reports') then 'needs_service'
   else 'eligible' end,
  case
-  when c->>'key' = 'fin_obligations' then 'مرتبط عبر «حسابات الطلاب» لكل طالب'
+  when c->>'key' = 'fin_obligations' then 'مرتبط عبر «حسابات ال��لاب» لكل طالب'
   when c->>'key' = 'org_documents' then 'مرتبط عبر «وثائق المجموعة والمدارس»'
   when c->>'key' = 'attendance' then 'مرتبط عبر «غياب الطلاب»'
   when c->>'key' in ('building_maintenance','bus_maintenance') then 'مرتبط عبر «صيانة المباني والمركبات»'

@@ -52,7 +52,7 @@ begin
     select * into b from sf_obligations where id=(item->>'obligation_id')::uuid and student_id=_student;
     if b.school_id is distinct from sch then raise exception 'لا يمكن جمع مطالبات مدرستين في سداد واحد'; end if;
     v:=(item->>'amount')::numeric;
-    if b.status<>'pending' or v is null or v<=0 or v<>round(v,2) or v>(_sf_balance(b.id)->>'remaining')::numeric then raise exception 'مبلغ السداد غير صالح أو أكبر من المتبقي'; end if;
+    if b.status<>'pending' or v is null or v<=0 or v<>round(v,2) or v>(_sf_balance(b.id)->>'remaining')::numeric then raise exception 'مبلغ الس��اد غير صالح أو أكبر من المتبقي'; end if;
     total:=total+v;
   end loop;
   insert into sf_pending_transfers(org_id,school_id,student_id,request_key,payload,amount) values(o,sch,_student,_request_key,_p,total) returning id into tid;

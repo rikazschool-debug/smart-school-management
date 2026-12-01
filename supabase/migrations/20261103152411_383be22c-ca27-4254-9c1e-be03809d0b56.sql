@@ -246,7 +246,7 @@ begin
       if nullif(l->>'need_line_id','') is not null then
         select * into nl from pc_need_lines where id=(l->>'need_line_id')::uuid;
         if nl.id is null or v is null or nl.request_id <> v or pr.kind <> 'need' then raise exception 'البند % مرتبط ببند خارج طلب الاحتياج', i; end if;
-        if q is null then raise exception 'كمية البند % مطلوب�� لربطه بالاحتياج', i; end if;
+        if q is null then raise exception 'كمية البند % مطلوبة لربطه بالاحتياج', i; end if;
         cat := coalesce(cat, nl.category_id);
       end if;
       update pc_expense_lines set need_line_id=nullif(l->>'need_line_id','')::uuid, qty=q, category_id=cat where expense_id=_eid and ord=i;

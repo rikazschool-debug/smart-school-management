@@ -44,7 +44,7 @@ try {
     const id = sv.data as string; const ap = await auApprove(c, id); if (ap.error) throw new Error("approve: " + ap.error.message);
     const rec: any = { N, insert_ms: insMs };
     const first = N === SIZES[0];
-    if (first) { const k = await c.rpc("au_set_kill", { _org: org, _on: true, _reason: "اختبار ال��يق��ف" }); rec.kill_rpc = k.error?.message ?? "ok"; }
+    if (first) { const k = await c.rpc("au_set_kill", { _org: org, _on: true, _reason: "اختبار الإيقاف" }); rec.kill_rpc = k.error?.message ?? "ok"; }
     const on = await c.rpc("au_rule_set_active", { _id: id, _on: true }); if (on.error) throw new Error("activate: " + on.error.message);
     // emergency stop for the group: rule due, worker runs, nothing must happen
     if (first) {

@@ -403,7 +403,7 @@ const en: Dict = {
   "المرفقات ({n})": "Attachments ({n})",
   "حُذف الملف من هذا الإصدار": "File removed from this version",
   "إرفاق نص أو صورة أو PDF": "Attach text, an image or a PDF",
-  "حذف ملف من هذه المسودة لا يحذفه من ا��إصدار المنشور السابق.": "Removing a file from this draft does not remove it from the previously published version.",
+  "حذف ملف من هذه المسودة لا يحذفه من الإصدار المنشور السابق.": "Removing a file from this draft does not remove it from the previously published version.",
   "الإصدارات": "Versions",
   "سجل المورد ({n})": "Resource log ({n})",
   "تُدار هذه الموارد ومراجعتها من «الإشراف التربوي ← الموارد والتقارير».": "These resources are managed and reviewed from “Educational supervision ← Resources and reports”.",

@@ -31,7 +31,7 @@ BEGIN
  b:=pl->'baseline';
  IF b IS NOT NULL AND jsonb_typeof(b)='object' AND coalesce(b->>'type','') <> '' THEN
   IF b->>'type' NOT IN ('count','scale') THEN RAISE EXCEPTION 'نوع مقياس البداية غير صالح'; END IF;
-  IF b->>'type'='count' AND NOT (coalesce(b->>'score','')~'^\d+(\.\d+)?$' AND coalesce(b->>'total','')~'^\d+(\.\d+)?$' AND (b->>'total')::numeric>0 AND (b->>'score')::numeric<=(b->>'total')::numeric) THEN RAISE EXCEPTION 'مستوى البداية: الصحيح يجب ألا يتجاوز الإجمالي'; END IF;
+  IF b->>'type'='count' AND NOT (coalesce(b->>'score','')~'^\d+(\.\d+)?$' AND coalesce(b->>'total','')~'^\d+(\.\d+)?$' AND (b->>'total')::numeric>0 AND (b->>'score')::numeric<=(b->>'total')::numeric) THEN RAISE EXCEPTION 'مستو�� البداية: الصحيح يجب ألا يتجاوز الإجمالي'; END IF;
  END IF;
  IF st='draft' THEN RETURN; END IF;
  IF jsonb_array_length(coalesce(pl->'skills','[]'))=0 THEN RAISE EXCEPTION 'حدد مهارة غير متقنة واحدة على الأقل'; END IF;
@@ -58,7 +58,7 @@ BEGIN
  PERFORM _edu_validate(_p);
  PERFORM private.edu_plan_check(_p);
  IF coalesce(_p->>'category','') <> ALL(private.edu_options(k,'category')) THEN RAISE EXCEPTION 'اختر التصنيف'; END IF;
- IF ar<>'' AND ar <> ALL(private.edu_options(k,'area')) THEN RAISE EXCEPTION 'تصن��ف فرعي غير صالح'; END IF;
+ IF ar<>'' AND ar <> ALL(private.edu_options(k,'area')) THEN RAISE EXCEPTION 'تصنيف فرعي غير صالح'; END IF;
  IF pr NOT IN ('low','normal','high','urgent') THEN RAISE EXCEPTION 'أولوية غير صالحة'; END IF;
  IF lv<>'' AND (k<>'talent' OR lv NOT IN ('school','district','national','international')) THEN RAISE EXCEPTION 'مستوى غير صالح'; END IF;
  IF rt IS NOT NULL AND (k<>'supervision' OR rt NOT BETWEEN 1 AND 5) THEN RAISE EXCEPTION 'التقدير من 1 إلى 5 للزيارات فقط'; END IF;

@@ -811,7 +811,7 @@ declare a evt_applications; i evt_items; target text; need text; ri text := _evt
   select * into a from evt_applications where id=_id for update;
   if a.rev <> _rev then
     if a.status = target then return jsonb_build_object('ok', true, 'already', true, 'rev', a.rev); end if;
-    raise exception 'تغيّر الطلب من شخص آخ��؛ حدّث الصفحة ثم أعد المحاولة';
+    raise exception 'تغيّر الطلب من شخص آخر؛ حدّث الصفحة ثم أعد المحاولة';
   end if;
   if _action = 'review' and a.status <> 'new' then raise exception 'المراجعة للطلبات الجديدة'; end if;
   if _action = 'info' then

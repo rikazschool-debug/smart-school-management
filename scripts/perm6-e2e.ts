@@ -61,7 +61,7 @@ try {
 
   // 4-6 assigning a template to a teacher grants exactly those actions, own branch only, real RPC passes
   const a1 = await owner.c.rpc("perm_assign", { _org: org, _user: t.id, _role: tpl("البوابة والاستلام").id, _assign: true, _school_ids: null, _limit: null, _reason: "تكليف بوابة" });
-  check("4 teacher with «البوابة وا��استلام» operates gate in own branch, not scan", !a1.error && (await yes(t.c, "att_gate", { _school: A })) && !(await yes(t.c, "att_scanner", { _school: A })), a1.error);
+  check("4 teacher with «البوابة والاستلام» operates gate in own branch, not scan", !a1.error && (await yes(t.c, "att_gate", { _school: A })) && !(await yes(t.c, "att_scanner", { _school: A })), a1.error);
   check("5 branch scope: not in another branch where teacher does not work", !(await yes(t.c, "att_gate", { _school: B })));
   const srch1 = await t.c.rpc("call_next", { _school: A });
   check("6 real gate RPC now allowed; scan-only RPC still refused", !srch1.error && !!(await t.c.rpc("att_search_students", { _school: A, _q: "ab" })).error, srch1.error);

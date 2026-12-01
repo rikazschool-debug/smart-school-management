@@ -28,7 +28,7 @@ language plpgsql stable security definer set search_path=public as $$
 declare r sv_records; own int[];
 begin
  select * into r from sv_records where id=_record;
- if r.id is null then raise exception 'لا تملك صلاحية على هذه الخطة'; end if;
+ if r.id is null then raise exception 'لا تملك صلاح��ة على هذه الخطة'; end if;
  if private._sv3_record_read(r) then
   return coalesce((select jsonb_agg(jsonb_build_object('index',action_index,'state',state,'note',note,'actor',private._sv_name(actor),'at',at) order by at desc) from sv_plan_progress where record_id=r.id),'[]');
  end if;

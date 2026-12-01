@@ -140,7 +140,7 @@ try {
   const nt = await admin.from("notifications").select("id").eq("user_id", owner.id).eq("dedupe_key", "hr-ended:" + e2);
   const ev = ((await owner.c.rpc("hr_employee_get", { _id: e2 })).data as any).events;
   const mem = (await admin.from("memberships").select("is_active").eq("user_id", t2.id).single()).data;
-  check("20 end of service: reason required, owner notified, logged; account untouched (owner decides)", err(en1).includes("سبب") && !en2.error && nt.data?.length === 1 && ev.some((x: any) => x.action === "status:ended" && x.reason === "استقالة") && mem?.is_active === true, [err(en1), en2.error, nt.data, ev]);
+  check("20 end of service: reason required, owner notified, logged; account untouched (owner decides)", err(en1).includes("سبب") && !en2.error && nt.data?.length === 1 && ev.some((x: any) => x.action === "status:ended" && x.reason === "استق��لة") && mem?.is_active === true, [err(en1), en2.error, nt.data, ev]);
 
   // 21 isolation: student, outsider, anon, direct table
   const s1 = await st.c.rpc("hr_employee_list", { _org: org }), o1 = await out.c.rpc("hr_employee_get", { _id: e1 }), o2 = await out.c.rpc("hr_candidates", { _org: org });
