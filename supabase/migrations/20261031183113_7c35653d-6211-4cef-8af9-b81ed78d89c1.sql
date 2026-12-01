@@ -315,7 +315,7 @@ end $$;
 create or replace function public.create_post_file(_post uuid, _name text, _mime text, _size bigint, _description text default null, _category text default null) returns table(id uuid, storage_path text) language plpgsql security definer set search_path=public as $$
 declare p record; pol record; fid uuid := gen_random_uuid(); path text; begin
   select * into p from classroom_posts where classroom_posts.id=_post;
-  if p is null or p.author_user_id <> auth.uid() or not exists(select 1 from classrooms c where c.id=p.classroom_id and is_course_teacher(c.course_id)) then raise exception '��ير مصرح برفع ملف لهذا المنشور'; end if;
+  if p is null or p.author_user_id <> auth.uid() or not exists(select 1 from classrooms c where c.id=p.classroom_id and is_course_teacher(c.course_id)) then raise exception 'غير مصرح برفع ملف لهذا المنشور'; end if;
   select * into pol from file_policies where school_id=p.school_id;
   if pol is null then select * into pol from (select 10485760::bigint max_bytes, '{application/pdf,image/png,image/jpeg,image/webp,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/plain}'::text[] allowed_types) q; end if;
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;

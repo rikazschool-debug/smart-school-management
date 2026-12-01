@@ -12,7 +12,7 @@ export const auWaSync = createServerFn({ method: "POST" })
     const ok = await context.supabase.rpc("au_wa_can_sync" as never, { _org: data.org } as never);
     if (ok.error || ok.data !== true) throw new Error("غير مصرح");
     const base = process.env["WATI_API_BASE_URL"], token = process.env["WATI_API_TOKEN"];
-    if (!base || !token) throw new Error("ربط WATI غير مُعدّ");
+    if (!base || !token) throw new Error("ربط WATI غ��ر مُعدّ");
     const origin = new URL(base).origin, auth = `Bearer ${token.replace(/^Bearer\s+/i, "")}`;
     const raw: Record<string, unknown>[] = [];
     for (let pn = 1; pn <= 100; pn++) {

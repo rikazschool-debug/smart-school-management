@@ -53,7 +53,7 @@ export function printLetter(l: LetterRow) {
     h1{font-size:20px;margin:0}.m{font-size:12px;color:#444}.b{white-space:pre-wrap}footer{margin-top:40px;font-size:11px;color:#555;border-top:1px solid #ccc;padding-top:6px}
     .x{color:#b00;font-weight:700;border:2px solid #b00;padding:4px 10px;display:inline-block;margin-bottom:12px}</style></head><body>
     ${brandHeaderHtml({ fallbackName: l.org_name ?? undefined, side: `الرقم المرجعي: <bdi dir="ltr">${esc(l.ref_no ?? "")}</bdi><br>تاريخ الإصدار: <bdi dir="ltr">${esc((l.issued_at ?? "").slice(0, 10))}</bdi>` })}<h1 style="margin-bottom:16px">${esc(l.template)}</h1>
-    ${cancelled ? `<div class="x">${l.status === "cancelled" ? "خطاب ملغى" : "خطاب مستبدل بتصحيح"} — غير صالح للاستخدام</div>` : ""}
+    ${cancelled ? `<div class="x">${l.status === "cancelled" ? "خطاب ملغى" : "خطاب مستبدل بتصحيح"} — غير صالح للاست��دام</div>` : ""}
     <div class="b">${esc(l.body)}</div>
     <footer>صادر من نظام ركاز. لا يتضمن هذا الخطاب توقيعًا أو ختمًا إلكترونيًا موثقًا من جهة خارجية.</footer>
     <script>setTimeout(()=>print(),700)</script></body></html>`);

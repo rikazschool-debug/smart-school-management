@@ -234,7 +234,7 @@ declare t support_tickets; mgr boolean; me boolean; to_s text; days int; d jsonb
     if not mgr or t.status<>'resolved' then raise exception 'تُغلق التذكرة بعد حلها'; end if;
     to_s := 'closed'; update support_tickets set status='closed', closed_at=now() where id=_ticket;
   elsif _action='reopen' then
-    if not (me or mgr) or t.status not in ('resolved','closed') then raise exception 'إجراء غير متاح'; end if;
+    if not (me or mgr) or t.status not in ('resolved','closed') then raise exception 'إجراء غير ��تاح'; end if;
     if length(trim(coalesce(_reason,''))) < 3 then raise exception 'اذكر سبب إعادة الفتح'; end if;
     select coalesce((select s.reopen_days from support_settings s where s.org_id is not distinct from (case when t.scope='platform' then null else t.org_id end)), 7) into days;
     if me and not mgr and coalesce(t.resolved_at, t.updated_at) < now() - make_interval(days => days) then raise exception 'انتهت مهلة إعادة الفتح (% أيام)؛ أنشئ تذكرة جديدة', days; end if;

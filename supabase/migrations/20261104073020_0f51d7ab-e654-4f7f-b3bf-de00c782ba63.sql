@@ -354,7 +354,7 @@ begin
     perform _ad_ev(_id,'reopen',reason,jsonb_build_object('status',a.status,'decision_note',a.decision_note),jsonb_build_object('status','following'),_key);
   elsif _action='assign' then
     t := nullif(_p->>'user','')::uuid;
-    if t is not null and not (_ad_ok(t,a.school_id,'view') or _ad_ok(t,a.school_id,'view_branch')) then raise exception 'الموظف لا يملك صلاحية القبول في هذا الفرع'; end if;
+    if t is not null and not (_ad_ok(t,a.school_id,'view') or _ad_ok(t,a.school_id,'view_branch')) then raise exception 'الموظف لا يملك صلاحية القب��ل في هذا الفرع'; end if;
     update ad_applications set assignee=t where id=_id;
     perform _ad_ev(_id,'assign',reason,jsonb_build_object('assignee',_adm_name(a.assignee)),jsonb_build_object('assignee',_adm_name(t)),_key);
     if t is not null then perform _ad_notify(a, t, 'طلب قبول مسند إليك', 'ad-assign:'||a.id||':'||t||':'||(a.rev+1)); end if;

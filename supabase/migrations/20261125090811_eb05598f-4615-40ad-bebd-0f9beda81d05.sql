@@ -429,7 +429,7 @@ begin
       out := _api_exec(k, _method, _path, _q, _body, k.env = 'test');
     exception when others then
       err := sqlstate;
-      out := _api_err(500, 'internal_error', 'تعذر تنفيذ الطلب');
+      out := _api_err(500, 'internal_error', 'تعذر تنفيذ ��لطلب');
     end;
     if new_idem then
       if (out->>'status')::int < 300 then update api_idem set response = out - 'changes' where key_id = k.id and idem_key = _idem;

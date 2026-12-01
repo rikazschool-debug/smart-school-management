@@ -463,7 +463,7 @@ begin
   if _id is null then
     _org := school_org(_school); if _org is null then raise exception 'الفرع غير موجود'; end if;
     f := private._sv_form_for(_org, _school, _p->>'form_key'); if f.id is null then raise exception 'لا يوجد إصدار منشور لهذا النموذج'; end if;
-    if coalesce((f.spec->>'embedded')::boolean,false) then raise exception 'هذا النموذج يُ��بّأ من داخل سجل آخر'; end if;
+    if coalesce((f.spec->>'embedded')::boolean,false) then raise exception 'هذا النموذج يُعبّأ من داخل سجل آخر'; end if;
     select array_agg(x) into _roles from jsonb_array_elements_text(coalesce(f.spec->'create','[]')) x;
     if coalesce((f.spec->>'teacher')::boolean,false) then
       if _teacher is null then raise exception 'اختر المعلم'; end if;
@@ -494,7 +494,7 @@ create or replace function public.sv_rec_act(_id uuid, _rev int, _action text, _
 declare r sv_records; miss text[]; u record; _none boolean;
 begin
   select * into r from sv_records where id=_id for update; if not found then raise exception 'السجل غير موجود'; end if;
-  if r.rev<>_rev then raise exception 'تغيّر هذا السجل من مستخدم آخر؛ أعد تحميله'; end if;
+  if r.rev<>_rev then raise exception 'تغيّر هذا السجل ��ن مستخدم آخر؛ أعد تحميله'; end if;
   _none := coalesce(r.form_snapshot->'spec'->>'approve','principal')='none';
   if _action='submit' then
     if not private._sv_can_work(r) then raise exception 'لا تملك صلاحية إرسال هذا السجل'; end if;

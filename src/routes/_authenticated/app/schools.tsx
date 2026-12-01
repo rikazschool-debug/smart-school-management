@@ -29,7 +29,7 @@ export const Route = createFileRoute("/_authenticated/app/schools")({
   component: Page,
 });
 
-/** Staff roles linkable from this page (department heads need a department ��� members page). */
+/** Staff roles linkable from this page (department heads need a department → members page). */
 const LINK_ROLES: Role[] = ["principal", "vice_principal", "supervisor", "student_affairs", "teacher", "counselor", "nurse", "security"];
 
 const ACTIONS: Record<string, string> = { get school_create() { return tr("ws24.schools.1683"); }, get school_update() { return tr("ws24.schools.1684"); }, get school_suspend() { return tr("ws24.schools.1685"); }, get school_activate() { return tr("ws24.schools.1686"); }, get school_logo() { return tr("ws24.schools.1687"); } };

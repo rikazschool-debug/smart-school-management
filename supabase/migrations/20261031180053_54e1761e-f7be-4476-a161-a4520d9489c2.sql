@@ -327,7 +327,7 @@ begin
   if a.status <> 'pending' then raise exception 'تم البت في هذا التكليف مسبقًا'; end if;
   select s.department_id into dept from courses c join subjects s on s.id=c.subject_id where c.id=a.course_id;
   if not (can_manage_school(a.school_id) or exists(select 1 from memberships m where m.user_id=auth.uid() and m.school_id=a.school_id and m.role='dept_head' and m.is_active and m.department_id is not distinct from dept and dept is not null)) then
-    raise exception 'الاعتماد لرئيس قسم ال��ادة أو إدارة المدرسة'; end if;
+    raise exception 'الاعتماد لرئيس قسم المادة أو إدارة المدرسة'; end if;
   update teacher_assignments set status = case when _approve then 'approved' else 'rejected' end, decided_by=auth.uid(), decided_at=now(), note=_note where id=_id;
   if _approve then perform ensure_classroom(a.course_id); end if;
 end $$;

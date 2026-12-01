@@ -303,7 +303,7 @@ export const createStaffAccount = createServerFn({ method: "POST" })
         const u = await supabaseAdmin.auth.admin.getUserById((login as { user_id: string }).user_id);
         const banned = u.data.user?.banned_until && new Date(u.data.user.banned_until) > new Date();
         const { data: st } = await supabaseAdmin.from("account_setup" as never).select("created_by").eq("user_id", (login as { user_id: string }).user_id).is("completed_at", null).maybeSingle();
-        if (!banned || (st as { created_by: string } | null)?.created_by !== context.userId) throw new Error("اسم المستخدم مستخدم من قبل؛ اختر اسم��ا آخر");
+        if (!banned || (st as { created_by: string } | null)?.created_by !== context.userId) throw new Error("اسم المستخدم مستخدم من قبل؛ اختر اسمًا آخر");
         const ub = await supabaseAdmin.auth.admin.updateUserById((login as { user_id: string }).user_id, { password: data.password!, ban_duration: "none" });
         if (ub.error) throw new Error("تعذّر إكمال الحساب؛ أعد المحاولة");
         return { userId: (login as { user_id: string }).user_id, created: true, resumed: true };

@@ -55,7 +55,7 @@
 
 ### 1.3 الإشعارات الداخلية
 
-- ��دول واحد: `notifications(user_id, school_id, kind, title, body, link, dedupe_key, read_at)` بقيد فريد `(user_id, dedupe_key)`.
+- جدول واحد: `notifications(user_id, school_id, kind, title, body, link, dedupe_key, read_at)` بقيد فريد `(user_id, dedupe_key)`.
 - كاتب واحد: `_notify(_user,_school,_kind,_title,_body,_link,_key)` — `insert … on conflict do nothing` (قاعدة المشروع: الإشعارات تُدرج فقط من SECURITY DEFINER).
 - الواجهة: `src/components/notification-bell.tsx`, `notification-toasts.tsx`، والتحديث الحي عبر `live_signals` (`src/lib/live-signals.ts`).
 - دوال تغليف لكل قسم: `_ad_notify`, `_att_notify_guardians`, `_gb_notify_teacher`, `_health_notify_staff`, `_hr_l_notify`, `_hr_lv_notify_emp/_hr`, `_hr_pm_notify`, `_hr_py_notify`, `_hw_notify`, `_mt_notify_follow`, `_pc_notify(_can)`, `_pc_need_notify_owners`, `_sf_notify_guardians`, `_sf_owners_notify`, `_support_notify(_one)`, `_wa_notify_targets`, `notify_post`, `remind_circular_ack`, `sf_remind`.
@@ -336,7 +336,7 @@
 - قاعدة الاختبار تحوي منظمات اصطناعية كثيرة؛ أرقام الأداء على الإنتاج قد تختلف.
 
 **الاعتماديات**
-- اعتماد هذه الخطة.
+- اعتماد هذه ��لخ��ة.
 - قرار المستخدم بشأن زمن الاستجابة (15 دقيقة مقبولة أم مهمة كل 5 دقائق = 288 تشغيل/يوم).
 - لا اعتماد على وافق أو واتساب أو API الخارجية في المراحل 2–7.
 

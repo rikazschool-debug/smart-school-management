@@ -103,7 +103,7 @@ begin
   c := _wa_conv_ok(_conv);
   perform 1 from wa_conversations where id=c.id for update;
   if exists(select 1 from wa_transfers where conversation_id=c.id and status in ('pending','unknown')) then
-    raise exception 'يوجد تحويل لم تتأكد نت��جته بعد، تحقّق منه أولًا'; end if;
+    raise exception 'يوجد تحويل لم تتأكد نتيجته بعد، تحقّق منه أولًا'; end if;
   sc := _wa_transfer_scope(c, _school);
   if sc is null then raise exception 'غير مصرح بالتحويل إلى هذا الفرع' using errcode='42501'; end if;
   if _kind = 'operator' then

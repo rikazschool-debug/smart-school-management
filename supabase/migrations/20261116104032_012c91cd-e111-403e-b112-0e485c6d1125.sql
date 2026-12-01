@@ -43,7 +43,7 @@ BEGIN
   IF length(trim(coalesce(d->>'target','')))=0 OR length(trim(coalesce(d->>'mastery','')))=0 OR length(trim(coalesce(d->>'activity','')))=0 OR length(trim(coalesce(d->>'verify','')))=0 THEN RAISE EXCEPTION 'الهدف %: أكمل المستهدف ومعيار الإتقان والنشاط وأداة التحقق', i; END IF;
   IF nullif(d->>'start','') IS NOT NULL AND nullif(d->>'end','') IS NOT NULL AND (d->>'end')::date<(d->>'start')::date THEN RAISE EXCEPTION 'الهدف %: تاريخ النهاية قبل البداية', i; END IF;
  END LOOP;
- IF st='closed' AND (coalesce(pl->>'outcome','') NOT IN ('achieved','partial','revise') OR length(trim(coalesce(pl->>'outcome_note','')))=0) THEN RAISE EXCEPTION 'س��ّل نتيجة الإغلاق والخطوة التالية'; END IF;
+ IF st='closed' AND (coalesce(pl->>'outcome','') NOT IN ('achieved','partial','revise') OR length(trim(coalesce(pl->>'outcome_note','')))=0) THEN RAISE EXCEPTION 'سجّل نتيجة الإغلاق والخطوة التالية'; END IF;
 END $function$;
 
 CREATE OR REPLACE FUNCTION private.edu_save(_school uuid, _id uuid, _rev integer, _p jsonb)
