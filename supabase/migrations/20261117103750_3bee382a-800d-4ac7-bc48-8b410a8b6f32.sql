@@ -90,7 +90,7 @@ begin
       {"key":"state","label":"الحالة","type":"select","required":true,"options":["مفتوح","مُنجز","تعذّر الإغلاق"]},
       {"key":"evidence","label":"الشاهد","type":"textarea","required":true,"when":{"field":"state","eq":"مُنجز"}},
       {"key":"closed_at","label":"تاريخ الإغلاق","type":"date","required":true,"when":{"field":"state","eq":"مُنجز"}},
-      {"key":"blocker","label":"سب�� التعذر وما يلزم","type":"textarea","required":true,"when":{"field":"state","eq":"تعذّر الإغلاق"}}]}]}},
+      {"key":"blocker","label":"سبب التعذر وما يلزم","type":"textarea","required":true,"when":{"field":"state","eq":"تعذّر الإغلاق"}}]}]}},
 
   {"key":"pd_need","title":"الاحتياج التدريبي",
    "purpose":"توثيق احتياج مهني من مصدر موثّق بدليله، دون اشتراط زيارة.",

@@ -768,7 +768,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 ## B3.9 — حضور الحصة (prompt-183)
 - مسودة لكل حصة في يومها (الكل حاضر) → المعلم يحدد الغائب/المتأخر/بعذر → يعتمد. البديل في يومه هو من يرصد، والمعلم الغائب لا يعدّل.
 - التعديل بعد الاعتماد خلال 7 أيام بسبب إلزامي، ويُسجّل من/إلى والمنفّذ والوقت.
-- الإدارة (مالك/مدير/وكيل/شؤون الطلاب) ترى حالة كل حصص اليوم؛ ولي الأمر يرى سجل ابنه فقط.
+- الإدارة (مالك/مدير/وكيل/شؤون الطلاب) ت��ى حالة كل حصص اليوم؛ ولي الأمر يرى سجل ابنه فقط.
 - lesson-att-e2e 26/26؛ رحلة المتصفح: معلم على 390px (رصد، اعتماد، تعديل بسبب، السجل) ومدير على الكمبيوتر — بلا أخطاء. Vitest roles 29/29.
 
 ## B3.10 — التحديث الفوري (prompt-184)
@@ -1361,7 +1361,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - أول حدث adm.task.overdue → إشعار داخلي لمُسنِد التكليف (لا تكرار مع adm_daily_reminders الذي يذكّر المكلَّف قبل يوم).
 - automation-e2e 30/30، admin-e2e 51/51. لا قاعدة مفعّلة.
 
-## 2026-11-26 — مركز الأتمتة: المرحلة الثالثة (الدليل) — اختبار فقط
+## 2026-11-26 — مركز الأتمتة: ا��مرحلة الثالثة (الدليل) — اختبار فقط
 - au_sections/au_events/au_variables/au_operators/au_actions/au_recipients/au_trigger_types، _au_check_cond/_au_eval، au_registry/au_validate/au_registry_gaps، صفحة /app/automation (قراءة فقط).
 - automation-registry-e2e 39/39، automation-e2e 30/30، admin-e2e 51/51، تشغيل cron فعلي ناجح. لا قاعدة مفعّلة.
 

@@ -36,7 +36,7 @@ declare tu uuid; sch uuid; j jsonb; begin
   from sv4_attendance a join sv4_sessions s on s.id=a.session_id join sv4_programs g on g.id=s.program_id
   where a.id=_id and tu is not null and a.user_id=tu and a.status='present' and s.status='scheduled' and g.status<>'cancelled' and g.school_id=sch;
  elsif _kind='dev_plan' then
-  select jsonb_build_object('title','خطة التطوير المهني — الإصدار '||p.version,'date',(coalesce(p.approved_at,p.updated_at) at time zone 'Asia/Riyadh')::date,'detail','خطة تطوير مهني معتمدة') into j
+  select jsonb_build_object('title','خطة التطوير المهني — الإصدار '||p.version,'date',(coalesce(p.approved_at,p.updated_at) at time zone 'Asia/Riyadh')::date,'detail','خطة تطوير مهني معتمد��') into j
   from sv4_dev_plans p where p.id=_id and p.teacher_id=_teacher and p.school_id=sch and p.status in ('approved','superseded');
  elsif _kind='action' then
   select jsonb_build_object('title',a.title,'date',(a.updated_at at time zone 'Asia/Riyadh')::date,'detail','إجراء تحسين منفّذ (التنفيذ لا يعني قياس الأثر)') into j

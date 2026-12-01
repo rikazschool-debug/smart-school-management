@@ -44,7 +44,7 @@ export const speakArabic = createServerFn({ method: "POST" })
       }
     }
     const key = process.env["LOVABLE_API_KEY"];
-    if (!key) throw new Error("خدمة الصوت غير مه��أة");
+    if (!key) throw new Error("خدمة الصوت غير مهيأة");
     const res = await fetch("https://ai.gateway.lovable.dev/v1/audio/speech", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },

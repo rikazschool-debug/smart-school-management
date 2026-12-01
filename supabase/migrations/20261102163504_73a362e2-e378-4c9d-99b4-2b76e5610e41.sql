@@ -252,7 +252,7 @@ declare ro adm_duty_rosters; cap int; lw int; sdays int[]; d date; po adm_duty_p
                 case when (select count(*) from adm_duty_assignments a where a.roster_id=_roster and a.user_id=c.u and a.status='assigned') >= cap then 'بلغ الحد الأسبوعي' end) rs
               from (select distinct m.user_id u from memberships m where m.school_id=ro.school_id and m.is_active and m.role::text = any(po.eligible_roles)) c) y
             where rs is not null group by rs) z;
-          if elig = 0 then reasons := jsonb_build_object('لا يوجد موظفون من الفئات ��لمؤهلة', 0); end if;
+          if elig = 0 then reasons := jsonb_build_object('لا يوجد موظفون من الفئات المؤهلة', 0); end if;
           gaps := gaps || jsonb_build_object('date', d, 'post', po.name, 'post_id', po.id, 'start', po.start_time, 'end', po.end_time, 'missing', need - i, 'eligible', elig, 'reasons', reasons);
           exit;
         end if;

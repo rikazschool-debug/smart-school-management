@@ -168,7 +168,7 @@ create trigger hr_run_freeze before update on public.hr_pay_runs for each row ex
 create or replace function public._hr_line_freeze() returns trigger language plpgsql set search_path=public as $$
 begin
   if current_setting('rikaz.hr_purge', true) is not null and current_setting('rikaz.hr_purge', true) <> '' then return coalesce(new, old); end if;
-  if exists(select 1 from hr_pay_runs r where r.id=coalesce(old.run_id,new.run_id) and r.status<>'draft') then raise exception 'بنود المسير لا تتغير إلا وهو مسودة'; end if;
+  if exists(select 1 from hr_pay_runs r where r.id=coalesce(old.run_id,new.run_id) and r.status<>'draft') then raise exception 'بنود المسير ��ا تتغير إلا وهو مسودة'; end if;
   return coalesce(new, old);
 end $$;
 create trigger hr_line_freeze before insert or update or delete on public.hr_pay_lines for each row execute function public._hr_line_freeze();
@@ -596,7 +596,7 @@ begin
   select * into r from hr_pay_runs where id=_run for update;
   if r.id is null or not _hr_py_ok(r.org_id,'prepare') then raise exception 'غ��ر مصرح'; end if;
   if r.status <> 'draft' then raise exception 'المسير ليس مسودة'; end if;
-  if r.rev <> _rev then raise exception 'تغير المسي��؛ حدّث الصفحة'; end if;
+  if r.rev <> _rev then raise exception 'تغير المسير؛ حدّث الصفحة'; end if;
   if _mode = 'clear' then delete from hr_pay_resolutions where run_id=_run and employee_id=_emp;
   else
     if _mode not in ('exclude','confirm') then raise exception 'إجراء غير معروف'; end if;

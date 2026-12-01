@@ -34,7 +34,7 @@ export const toGrants = (eff: Eff[]): Grant[] => eff.filter(isOn).map((e) => ({ 
 
 /**
  * One employee: draft role and section changes locally, preview «before / after» on the server (rolled back), then save all at once.
- * Nothing changes for the account until ��حفظ التغييرات».
+ * Nothing changes for the account until «حفظ التغييرات».
  */
 export function PersonPanel({ org, user, name, c, roles }: { org: string; user: string; name: string; c: PermCatalog; roles: Row[] }) {
   const qc = useQueryClient();

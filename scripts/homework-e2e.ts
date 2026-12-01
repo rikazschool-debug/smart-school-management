@@ -158,7 +158,7 @@ try {
   const late = await s2.c.rpc("submit_homework", { _hw: hw2, _client: crypto.randomUUID() });
   check("7a after the deadline with no late policy the server refuses", !!late.error, late.data);
   const ext = await t1.c.rpc("extend_homework", { _id: hw2, _student: st2.id, _due: iso(30), _reason: "ظرف صحي" });
-  await s2.c.rpc("save_submission_draft", { _hw: hw2, _body: "بعد التمديد", _link: null });
+  await s2.c.rpc("save_submission_draft", { _hw: hw2, _body: "بعد التمد��د", _link: null });
   const okExt = await s2.c.rpc("submit_homework", { _hw: hw2, _client: crypto.randomUUID() });
   const s1Blocked = (await s1.c.rpc("hw_state", { _hw: hw2, _student: st1.id })).data as any;
   check("7b per-student extension lets only that student submit, on time", !ext.error && !okExt.error && s1Blocked.can_submit === false, [ext.error, okExt.error, s1Blocked]);

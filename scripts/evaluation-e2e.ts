@@ -57,7 +57,7 @@ try {
   check("1 guardian sees exactly his two children", ch?.length === 2, ch);
   const tl = (await g.c.rpc("ev_g_teachers", { _student: st1.id })).data as any;
   const tt = tl?.teachers ?? [];
-  check("2 multi-subject teacher listed once with both subjects; other teachers hidden", tt.length === 1 && tt[0].teacher_id === te1.id && tt[0].subjects.includes("رياضيات") && tt[0].subjects.includes("علوم") && tl.form.items.length === 10, tl);
+  check("2 multi-subject teacher listed once with both subjects; other teachers hidden", tt.length === 1 && tt[0].teacher_id === te1.id && tt[0].subjects.includes("رياضيات") && tt[0].subjects.includes("عل��م") && tl.form.items.length === 10, tl);
   const a1 = { ...all(4), g1: "na" };
   const s1 = await g.c.rpc("ev_g_save", { _student: st1.id, _teacher: te1.id, _answers: a1, _comment: "شكرًا" });
   const s1b = await g.c.rpc("ev_g_save", { _student: st1.id, _teacher: te1.id, _answers: { ...a1, g2: 5 }, _comment: "شكرًا" });

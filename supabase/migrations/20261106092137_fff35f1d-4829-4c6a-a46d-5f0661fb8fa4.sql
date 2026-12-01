@@ -354,7 +354,7 @@ begin
   if length(ttl) < 3 then raise exception 'اكتب عنوان الدفعة'; end if;
   if length(ref) < 2 then raise exception 'اذكر مرجع المصدر (اسم الملف أو النظام السابق)'; end if;
   begin srows := (_p->>'source_rows')::int; stot := round((_p->>'source_total')::numeric,2); exception when others then raise exception 'عدد صفوف المصدر وإجماليه مطلوبان'; end;
-  if srows is null or stot is null then raise exception 'عدد صف��ف المصدر وإجماليه مطلوبان'; end if;
+  if srows is null or stot is null then raise exception 'عدد صفوف المصدر وإجماليه مطلوبان'; end if;
   c := _hr_open_check(_org,_kind,_p->'rows','prepare');
   if (c->>'errors')::int > 0 then raise exception 'صحّح الصفوف الخاطئة قبل الحفظ (%)', c->>'errors'; end if;
   if (c->>'ok')::int = 0 then raise exception 'لا صفوف جديدة؛ كل الصفوف مسجلة سابقًا'; end if;

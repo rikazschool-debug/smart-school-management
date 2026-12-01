@@ -30,7 +30,7 @@ begin
     perform _mt_notify_follow(n,'طلب إعادة فتح بانتظار قرارك','reopen-req:'||n.rev);
   else
     if not is_follow then raise exception 'قرار إعادة الفتح لمسؤول المتابعة' using errcode='42501'; end if;
-    if r.status <> 'closed' or r.reopen_pending is null then raise exception 'لا يوجد طلب إعادة فتح'; end if;
+    if r.status <> 'closed' or r.reopen_pending is null then raise exception 'لا يوجد ��لب إعادة فتح'; end if;
     if me = r.completed_by or me = r.assignee_id then raise exception 'لا يقرر المنفذ في إعادة فتح عمله' using errcode='42501'; end if;
     if coalesce((_data->>'approve')::boolean,false) then
       update mt_requests set status='returned', reopen_cycle=reopen_cycle+1, reopen_pending=null, closed_at=null, closed_by=null, reopen_until=null,

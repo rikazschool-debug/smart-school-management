@@ -107,7 +107,7 @@ try {
   // attachment is optional: type/size/owner are still validated when one is added
   const fBad = await off.c.rpc("create_pc_file", { _entity: "expense", _id: E1, _name: "x.exe", _mime: "application/x-msdownload", _size: 2000 });
   const fBig = await off.c.rpc("create_pc_file", { _entity: "expense", _id: E1, _name: "كبير.pdf", _mime: "application/pdf", _size: 500 * 1024 * 1024 });
-  const fOther = await rev.c.rpc("create_pc_file", { _entity: "expense", _id: E1, _name: "غ��ري.pdf", _mime: "application/pdf", _size: 2000 });
+  const fOther = await rev.c.rpc("create_pc_file", { _entity: "expense", _id: E1, _name: "غيري.pdf", _mime: "application/pdf", _size: 2000 });
   const fOk = await off.c.rpc("create_pc_file", { _entity: "expense", _id: E1, _name: "فاتورة.pdf", _mime: "application/pdf", _size: 2000 });
   const efid = (fOk.data as any)?.[0]?.id;
   const s1 = await off.c.rpc("pc_expense_action", { _id: E1, _action: "submit", _rev: (await off.c.rpc("pc_expense_get", { _id: E1 })).data.rev, _reason: null });
