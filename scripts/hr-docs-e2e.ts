@@ -59,7 +59,7 @@ try {
   const s0 = await emp.c.rpc("hr_doc_upload_start", { _org: org, _p: { type_id: T1, employee_id: E, doc_no: "0012345", expires_on: day(400) }, _name: "id.pdf", _mime: "application/pdf", _size: pdf.size });
   const early = await emp.c.rpc("hr_doc_upload_done", { _version: s0.data.version_id }); check("confirm refused before file exists", has(early, "لم يكتمل"), early.error);
   await emp.c.storage.from("rikaz-files").upload(s0.data.storage_path, pdf, { contentType: "application/pdf" });
-  const d0 = await emp.c.rpc("hr_doc_upload_done", { _version: s0.data.version_id }); check("employee upload → under review", !d0.error, d0.error);
+  const d0 = await emp.c.rpc("hr_doc_upload_done", { _version: s0.data.version_id }); check("employee upload �� under review", !d0.error, d0.error);
   const D = s0.data.document_id, V1 = s0.data.version_id;
   const selfRev = await emp.c.rpc("hr_doc_review", { _version: V1, _decision: "accept" }); check("employee cannot accept own document", !!selfRev.error, selfRev.error);
   const vRev = await view.c.rpc("hr_doc_review", { _version: V1, _decision: "accept" }); check("view-only cannot review", has(vRev, "غير مصرح"), vRev.error);

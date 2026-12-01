@@ -29,7 +29,7 @@ export function translate(key: string, params?: Params, lang: Lang = current): s
   return raw.replace(/\{(\w+)\}/g, (m, k: string) => (k in params ? String(params[k]) : m));
 }
 
-/** العزل ثنائي الاتجاه للأرقام والهواتف داخل نص عربي (U+2066 ... U+2069). */
+/** العزل ثنائي الاتجاه للأرقام ��ال��واتف داخل نص عربي (U+2066 ... U+2069). */
 export const isolate = (s: string | number) => `\u2066${s}\u2069`;
 
 /** رمز اللغة للتنسيق. الأرقام لاتينية دائمًا (مثل تطبيق الجوال). */

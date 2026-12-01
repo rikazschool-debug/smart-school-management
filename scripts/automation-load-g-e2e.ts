@@ -37,7 +37,7 @@ try {
       if (r.error) throw new Error("insert: " + r.error.message);
     }
     have = N; const insMs = Math.round(performance.now() - t0);
-    const title = `حم�� ${N}: {{batch_count}}`;
+    const title = `حمل ${N}: {{batch_count}}`;
     const def = { mode: "batch", schedule: { type: "daily", at: "07:00", quiet: false }, steps: [{ type: "notify", title, recipients: ["owner"] }] };
     const sv = await c.rpc("au_rule_save", { _org: org, _id: null, _name: `حمل ${N}`, _event: "ds.api.students", _schools: null, _def: def });
     if (sv.error) throw new Error("save: " + sv.error.message);

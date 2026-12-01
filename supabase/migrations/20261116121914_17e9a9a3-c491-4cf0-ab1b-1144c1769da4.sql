@@ -16,7 +16,7 @@ BEGIN
   i:=i+1;
   IF length(trim(coalesce(d->>'actions','')))=0 OR length(trim(coalesce(d->>'owner','')))=0 OR nullif(d->>'due','') IS NULL OR length(trim(coalesce(d->>'indicator','')))=0 THEN RAISE EXCEPTION 'الهدف %: أكمل الإجراء والمسؤول والموعد ومؤشر التحقق', i; END IF;
  END LOOP;
- IF st='closed' AND (coalesce(pl->>'outcome','') NOT IN ('improved','partial','no_change','referred_out') OR length(trim(coalesce(pl->>'close_reason','')))<3) THEN RAISE EXCEPTION 'سجّل نتيجة الحالة وسبب الإغلاق'; END IF;
+ IF st='closed' AND (coalesce(pl->>'outcome','') NOT IN ('improved','partial','no_change','referred_out') OR length(trim(coalesce(pl->>'close_reason','')))<3) THEN RAISE EXCEPTION 'سجّل ن��يجة الحالة وسبب الإغلاق'; END IF;
 END $$;
 
 DO $mig$ DECLARE d text; BEGIN

@@ -29,7 +29,7 @@ const pool = (await t.c.rpc("people_pick", { _purpose: "cs_contact", _school: nu
 check("7 pool includes guardians and staff of the group, no students", pool.some((p) => p.user_id === g.uid) && pool.every((p) => !(p.roles as string[]).includes("student") || (p.roles as string[]).length > 1));
 const cv = await t.c.rpc("cs_start_conversation", { _org: org, _other: g.uid });
 check("8 starts a conversation with a guardian", !cv.error, cv.error);
-const s1 = await t.c.rpc("send_message", { _conv: cv.data, _body: "مرحبًا من خدمة العملا��", _client_id: crypto.randomUUID() });
+const s1 = await t.c.rpc("send_message", { _conv: cv.data, _body: "مرحبًا من خدمة العملاء", _client_id: crypto.randomUUID() });
 check("9 officer can send", !s1.error, s1.error);
 const s2 = await g.c.rpc("send_message", { _conv: cv.data, _body: "شكرًا", _client_id: crypto.randomUUID() });
 check("10 guardian can reply", !s2.error, s2.error);

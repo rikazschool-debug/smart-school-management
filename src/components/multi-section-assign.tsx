@@ -61,7 +61,7 @@ export function MultiSectionAssign({ schoolId, canCreateCourses, canApprove = fa
   function toggle(id: string) { const n = new Set(picked); if (n.has(id)) n.delete(id); else n.add(id); setPicked(n); }
 
   async function save() {
-    if ((!teacher && !isCourse) || !subject || !yearId) return void toast.error(isCourse ? "اختر المقرر والسنة" : "اختر المعلم والمقرر والسنة");
+    if ((!teacher && !isCourse) || !subject || !yearId) return void toast.error(isCourse ? "اختر المقرر و��لسنة" : "اختر المعلم والمقرر والسنة");
     if (!picked.size) return void toast.error("اختر شعبة واحدة على الأقل");
     if (end && end < start) return void toast.error("نهاية السريان قبل بدايته");
     setBusy(true);

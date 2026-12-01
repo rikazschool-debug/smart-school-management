@@ -34,7 +34,7 @@ async def main():
         txt = await row.inner_text() if await row.count() else await dlg.inner_text()
         await ap.screenshot(path=S + "1-search.png")
         check("search by name shows colleague with HR job title and branch", "معلم رياضيات أول" in txt and "فرع الجنوب" in txt, txt)
-        await dlg.get_by_label("ب��ث في الموظف").fill("")
+        await dlg.get_by_label("بحث في الموظف").fill("")
         opts = await dlg.get_by_label("الفرع", exact=True).locator("option").all_inner_texts()
         check("branch filter lists colleagues' branches only (not own-only branch)", "فرع الجنوب" in opts, opts)
         await dlg.get_by_label("الفرع", exact=True).select_option(label="فرع الجنوب"); await ap.wait_for_timeout(2500)

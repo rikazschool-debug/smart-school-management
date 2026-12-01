@@ -117,7 +117,7 @@ try {
   const early = await act(apr.c, st1.data, "approve"); // approves the pending invoice with the sheet: book 980 - 100 = 880
   g = await get(apr.c, C);
   const close1 = await apr.c.rpc("pc_custody_close", { _id: C, _rev: g.rev, _reason: "إغلاق" });
-  check("6 settlement moves custody to settling; approval decides pending invoices too; approval keeps remainder; close refused with remainder", !early.error && g.status === "settling" && Number(g.bal.book) === 880 && !!dupSt.error && !!noTopupNow.error && !!close1.error && /المتبقي|قيد المر��جعة/.test(close1.error.message), [early.error, g.status, g.bal?.book, dupSt.error, noTopupNow.error, close1.error]);
+  check("6 settlement moves custody to settling; approval decides pending invoices too; approval keeps remainder; close refused with remainder", !early.error && g.status === "settling" && Number(g.bal.book) === 880 && !!dupSt.error && !!noTopupNow.error && !!close1.error && /المتبقي|قيد المراجعة/.test(close1.error.message), [early.error, g.status, g.bal?.book, dupSt.error, noTopupNow.error, close1.error]);
   // 7 carry 300 to a new custody of the same holder (two opposite approved moves), return the rest with proof
   const C2 = await openCustody(off, 200);
   const carrySelf = await off.c.rpc("pc_carry", { _from: C, _to: C2, _amount: 300, _reason: "ترحيل", _key: k() });
@@ -145,7 +145,7 @@ try {
   const expAfter = await off.c.rpc("pc_expense_save", { _org: org, _id: null, _d: { custody_id: C, purchase_date: today, description: "بعد الإغلاق", supplier: "x y", lines: [{ description: "x", amount: 1 }] }, _rev: 0, _key: k() });
   check("9 close only by an independent approver after reconciliation; closed custody accepts nothing", !!cSelf.error && !cl.error && g.status === "closed" && stDone.status === "done" && !!expAfter.error, [cSelf.error, cl.error, g.status, expAfter.error]);
 
-  // 10 transfer: holder hands over, approver approves, recipient accepts → new custody, old closed
+  // 10 transfer: holder hands over, approver approves, recipient accepts ��� new custody, old closed
   const tr1 = await req(off.c, { kind: "transfer", custody_id: C2, to_holder: off2.id, purpose: "انتقال المسؤول إلى فرع آخر" });
   await act(off.c, tr1.data, "submit");
   const accEarly = await off2.c.rpc("pc_transfer_accept", { _id: tr1.data });

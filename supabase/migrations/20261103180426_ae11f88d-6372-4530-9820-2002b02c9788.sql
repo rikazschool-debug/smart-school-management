@@ -12,7 +12,7 @@ begin
     seen := seen || k;
     lab := left(btrim(coalesce(x->>'label','')), 60); hlp := left(btrim(coalesce(x->>'help','')), 200);
     if lab = '' then lab := (select y->>'label' from jsonb_array_elements(d) y where y->>'key'=k); end if;
-    if not _pc_safe(lab) or not _pc_safe(hlp) then raise exception 'لا تُقبل الرموز أو الصيغ في التسمية أو الوصف'; end if;
+    if not _pc_safe(lab) or not _pc_safe(hlp) then raise exception 'لا تُقبل ال��موز أو الصيغ في التسمية أو الوصف'; end if;
     -- protected (financial/link) fields can never be hidden; optional fields may be removed from the form
     hid := not (k = any(prot)) and coalesce((x->>'hidden')::boolean, false);
     req := case when k = any(prot) then (k <> 'tax' and k <> 'benefit_school') when hid then false else coalesce((x->>'required')::boolean, false) end;

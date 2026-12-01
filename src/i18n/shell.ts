@@ -48,7 +48,7 @@ export const shellEn: Dict = {
   "إشعارات تصدرها المنصة للمجموعات والمستخدمين.": "Notices the platform sends to groups and users.",
   "اشتراكات المجموعات والأقسام المتاحة في كل باقة.": "Group subscriptions and the sections included in each plan.",
   "بيانات المدارس والفروع التابعة للمجموعة وحالتها.": "Data and status of the group's schools and branches.",
-  "المراحل والصفوف والشعب والأقسام والمواد ال��ي يقوم عليها العمل الدراسي.": "The stages, grades, sections, departments and subjects that school work is built on.",
+  "المراحل والصفوف والشعب والأقسام والمواد التي يقوم عليها العمل الدراسي.": "The stages, grades, sections, departments and subjects that school work is built on.",
   "سجل الكادر التعليمي والإداري في الفرع مع الإسناد والوسوم.": "The branch's teaching and admin staff register with assignments and tags.",
   "المقررات الدراسية لكل شعبة وإسنادها إلى المعلمين.": "Courses for each section and their assignment to teachers.",
   "وسوم تصنيف الطلاب والكادر لاستخدامها في التصفية والاستهداف.": "Tags to classify students and staff for filtering and targeting.",
@@ -83,7 +83,7 @@ export const shellEn: Dict = {
   "جارٍ…": "Working…", "تسجيل المؤسسة": "Register organization",
   // shared components
   "جارٍ التحميل…": "Loading…", "إعادة المحاولة": "Try again", "ليست لديك صلاحية لهذه الصفحة في السياق الحالي.": "You do not have permission for this page in the current context.",
-  "بدّل الدور أو المدرسة من الشريط العلوي.": "Switch role or school from the top bar.", "مطلوب ت��ضيح": "Details required", "تأكيد الإجراء": "Confirm action", "ثلاثة أحرف على الأقل.": "At least three characters.",
+  "��دّل الدور أو المدرسة من الشريط العلوي.": "Switch role or school from the top bar.", "مطلوب ت��ضيح": "Details required", "تأكيد الإجراء": "Confirm action", "ثلاثة أحرف على الأقل.": "At least three characters.",
   "إلغاء": "Cancel", "تأكيد": "Confirm", "طي": "Collapse", "فتح": "Expand", "اضغط لفتح القسم": "Tap to open the section", "إشعار جديد": "new notification", "في": "in",
   "بحث": "Search", "لا توجد سجلات للتصدير": "No records to export", "تعذر التصدير، حاول مرة أخرى": "Export failed, try again", "الكل": "All", "مسح الفلاتر": "Clear filters", "نتيجة": "results",
   "تنزيل PDF": "Download PDF", "تعذر جلب السجلات للتصدير": "Could not fetch records to export", "غير مقروء": "unread", "دعوة": "Invite", "طلب حساب من المالك": "Request account from owner",
@@ -146,6 +146,6 @@ export const shellEn: Dict = {
   "بحث في الكادر": "Search staff", "إجراءات المحددين": "Actions for selected", "لا يوجد موظفون مكلّفون بهذه المدرسة في الموارد البشرية": "No HR employees are assigned to this school", "تحديد الكادر المعروض": "Select shown staff",
   "الحالة": "Status", "تصدير": "Export", "المحددون": "Selected", "تعذّر تحميل الوسوم وإجراءات التعديل": "Could not load tags and edit actions",
   "تنزيل القالب": "Download template", "تنزيل تقرير النتائج": "Download results report", "دفعة جديدة": "New batch", "تنزيل القالب الفارغ": "Download blank template", "تنزيل تقرير الأخطاء": "Download errors report",
-  "الجهة": "Organization", "تاريخ التصدير": "Export date", "بدون": "None", "عدد السجلات": "Record count", "البيانات": "Data", "لا توجد سجلات مطابقة للفلاتر المحددة": "No records match the selected filters", "تابع": "continued", "اسمح بالنوافذ المنبثقة للطباعة": "Allow pop-up windows to print", "حُفظ التغيير لـ": "Change saved for", "من الكادر": "staff member(s)", "تعديل الإسناد": "Edit assignment", "إدارة الوسوم": "Manage tags", "من الكادر المحدد": "selected staff member(s)", " · يُحفظ في البيانات الوظيفية للموظف. اتركه فارغًا لمسحه.": " · Saved in the employee's job data. Leave empty to clear it.", "الإسناد الجديد": "New assignment", "سبب التعديل": "Reason for change", "الإجراء": "Action", "إضافة وسم": "Add tag", "إزالة وسم": "Remove tag", "اختر الوسم": "Choose tag", "لا توجد وسوم متاحة": "No tags available",
+  "الجهة": "Organization", "تاريخ التصدير": "Export date", "بدون": "None", "عدد السجلات": "Record count", "البيانات": "Data", "لا توجد سجلات مطابقة للفلاتر المحددة": "No records match the selected filters", "تابع": "continued", "اسمح بالنوافذ المنبثقة للطباعة": "Allow pop-up windows to print", "حُفظ التغيير لـ": "Change saved for", "من الكادر": "staff member(s)", "تعديل الإسناد": "Edit assignment", "إدارة الوسوم": "Manage tags", "من الكادر المحدد": "selected staff member(s)", " · يُحفظ في البيانات الوظيفية للموظف. اتركه فارغًا لمسحه.": " · Saved in the employee's job data. Leave empty to clear it.", "الإسناد الجديد": "New assignment", "سبب التعديل": "Reason for change", "الإجراء": "Action", "إضافة وسم": "Add tag", "إزالة وسم": "Remove tag", "اختر الوسم": "Choose tag", "لا توجد وسوم مت��حة": "No tags available",
   "ينقص: ": "Missing: ",
 };
