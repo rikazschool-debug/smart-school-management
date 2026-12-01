@@ -23,7 +23,7 @@ grant execute on function public.sv_form_adopt(uuid, uuid) to authenticated;
 create or replace function public.sv_form_list(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 begin
   if not (is_org_owner(_org) or private._sv_forms_admin(_org) or exists(select 1 from memberships m where m.user_id=auth.uid() and m.org_id=_org and m.is_active and m.role in ('principal','supervisor','vice_principal','dept_head','teacher'))) then raise exception 'غير مصرح'; end if;
-  return coalesce((select jsonb_agg(to_jsonb(f) || jsonb_build_object('school', (select name from schools where id=f.school_id), 'creator', case when f.created_by is null then 'النظام' else private._sv_name(f.created_by) end,
+  return coalesce((select jsonb_agg(to_jsonb(f) || jsonb_build_object('school', (select name from schools where id=f.school_id), 'creator', case when f.created_by is null then 'النظ��م' else private._sv_name(f.created_by) end,
       'publisher', case when f.published_by is null then null else private._sv_name(f.published_by) end,
       'adopter', case when f.adopted_by is null then null else private._sv_name(f.adopted_by) end,
       'is_template', f.org_id is null,

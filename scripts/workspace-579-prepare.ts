@@ -33,7 +33,7 @@ const correction=must(await principal.rpc('request_attendance_correction',{_day:
 must(await level('view'),'downgrade');
 const decision=await principal.rpc('decide_attendance_correction',{_id:correction,_approve:false,_note:'اختبار تخفيض المنح'});
 check('live downgrade blocks pending correction decision',decision.error?.code==='42501');
-must(await owner.rpc('decide_attendance_correction',{_id:correction,_approve:false,_note:'إغل��ق طلب اختباري'}),'owner close correction');
+must(await owner.rpc('decide_attendance_correction',{_id:correction,_approve:false,_note:'إغلاق طلب اختباري'}),'owner close correction');
 // Before placement or new-year fee setup: one imported student, zero obligations.
 const promo=must(await owner.rpc('promo_apply',{_school:A,_from_year:Y.current,_to_year:Y.next,_items:[{student:fx.students.sibling,action:'promote',section:null}]}),'unplaced promotion');
 check('unplaced import accepted or idempotently retained',promo.done===1||promo.skipped.some((r:any)=>r.student===fx.students.sibling));

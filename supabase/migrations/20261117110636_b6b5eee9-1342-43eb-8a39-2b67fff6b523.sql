@@ -102,7 +102,7 @@ declare r fm_rooms; b fm_buildings; fl int := coalesce(nullif(_p->>'floor','')::
   if b.id is null then raise exception 'اختر المبنى'; end if;
   if length(trim(coalesce(_p->>'name',''))) < 1 then raise exception 'اكتب اسم الغرفة'; end if;
   if not (_p->>'category') = any(private._fm_cats()) then raise exception 'تصنيف غير معروف'; end if;
-  if coalesce(_p->>'status','ready') not in ('ready','maintenance','closed') then raise exception 'حالة غ��ر معروفة'; end if;
+  if coalesce(_p->>'status','ready') not in ('ready','maintenance','closed') then raise exception 'حالة غير معروفة'; end if;
   if fl >= b.floors or (fl < 0 and not b.has_basement) or fl < -1 then raise exception 'الدور غير موجود في هذا المبنى'; end if;
   if cap is not null and (cap < 0 or cap > 5000) then raise exception 'السعة غير صحيحة'; end if;
   if ar is not null and (ar <= 0 or ar > 100000) then raise exception 'المساحة غير صحيحة'; end if;

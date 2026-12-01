@@ -49,7 +49,7 @@ create or replace function public._pc_core_default() returns jsonb language sql 
     {"key":"purchase_date","label":"تاريخ الشراء","help":"","required":true},{"key":"tax","label":"فاتورة ضريبية","help":"","required":false},
     {"key":"invoice_no","label":"رقم الفاتورة","help":"","required":false},{"key":"invoice_date","label":"تاريخ الفاتورة","help":"","required":false},
     {"key":"lines","label":"البنود","help":"","required":true},{"key":"category","label":"التصنيف","help":"","required":false},
-    {"key":"benefit_school","label":"الفرع المستفيد","help":"","required":false},{"key":"notes","label":"ملاح��ات","help":"","required":false}]'::jsonb $$;
+    {"key":"benefit_school","label":"الفرع المستفيد","help":"","required":false},{"key":"notes","label":"ملاحظات","help":"","required":false}]'::jsonb $$;
 
 -- Core fields: label/help/order editable; financial and linking fields are always required and keep their type.
 create or replace function public._pc_check_core(_c jsonb) returns jsonb language plpgsql immutable set search_path=public as $$

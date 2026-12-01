@@ -177,7 +177,7 @@ language plpgsql stable security definer set search_path=public as $$
 declare r pc_requests; me uuid := auth.uid(); owner boolean; officer boolean; offs jsonb;
 begin
   select * into r from pc_requests where id=_id and kind='need';
-  if r.id is null or not _pc_need_ok(_id) then raise exception 'الطلب غي�� موجود أو خارج نطاقك' using errcode='42501'; end if;
+  if r.id is null or not _pc_need_ok(_id) then raise exception 'الطلب غير موجود أو خارج نطاقك' using errcode='42501'; end if;
   if not section_enabled(r.org_id, 'finance') then raise exception 'القسم غير مفعّل' using errcode='42501'; end if;
   owner := is_org_owner(r.org_id);
   officer := exists(select 1 from _pc_need_officers(r.org_id, r.school_id) x where x=me);

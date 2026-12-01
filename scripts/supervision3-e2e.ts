@@ -63,7 +63,7 @@ await rpc("sup2", "sv_rec_act", { _id: plan, _rev: rec.rev, _action: "submit", _
 await rpc("pr", "sv_rec_act", { _id: plan, _rev: rec.rev, _action: "approve", _text: null });
 const list = await rpc("sup2", "sv3_plan_list", { _org: org }); check("approval does not imply execution", list[0].status === "approved" && list[0].execution === "not_started");
 const start = new Date(Date.now() + 86400000), end = new Date(start.getTime() + 1800000);
-const vp = { school_id: school, teacher_id: teacher, course_id: course.id, plan_id: plan, starts_at: start.toISOString(), ends_at: end.toISOString(), purpose: "زيارة تقويم وصفي", focus: "تنويع الأ��ئل��", kind: "classroom" };
+const vp = { school_id: school, teacher_id: teacher, course_id: course.id, plan_id: plan, starts_at: start.toISOString(), ends_at: end.toISOString(), purpose: "زيارة تقويم وصفي", focus: "تنويع الأسئلة", kind: "classroom" };
 const visit = await rpc("sup2", "sv3_visit_save", { _id: null, _rev: null, _p: vp });
 await denied("sup2", "sv3_visit_save", { _id: null, _rev: null, _p: vp }, "confirmed overlapping visit denied");
 let v = await rpc("sup2", "sv3_visit_get", { _id: visit }); check("missing timetable remains unverified", v.timetable_verified === false);

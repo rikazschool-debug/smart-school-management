@@ -76,7 +76,7 @@ revoke execute on function public.escalate_absence(uuid,text) from public, anon;
 do $$ declare src text; begin
   select pg_get_functiondef('public.scan_attendance(uuid,text)'::regprocedure) into src;
   src := replace(src, $q$day.status in ('present','late','excused')$q$, $q$day.status in ('present','late')$q$);
-  src := replace(src, $q$'وصول بعد قائمة المراجعة'$q$, $q$'وصول بعد الحصر/القرار السابق: ' || day.status$q$);
+  src := replace(src, $q$'وصول بعد قا��مة المراجعة'$q$, $q$'وصول بعد الحصر/القرار السابق: ' || day.status$q$);
   execute src;
 end $$;
 

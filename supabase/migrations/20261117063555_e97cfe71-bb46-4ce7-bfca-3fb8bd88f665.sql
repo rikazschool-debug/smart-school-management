@@ -24,7 +24,7 @@ begin
  work := private._sv3_record_work(r);
  verifier := work or is_org_owner(r.org_id) or private._sv_principal(r.school_id);
  if _state='completed' then
-   if not verifier then raise exception 'التحقق من الإنجاز للمخوّل فقط'; end if;
+   if not verifier then raise exception 'التحقق من الإ��جا�� للمخوّل فقط'; end if;
    if owner_txt = me::text then raise exception 'لا يتحقق مسؤول النشاط من نشاطه'; end if;
  elsif not (work or owner_txt = me::text) then raise exception 'تحديث النشاط لمسؤوله أو صاحب الخطة فقط'; end if;
  if _state in ('submitted','completed','blocked') and length(trim(coalesce(_note,'')))<3 then raise exception 'هذه الحالة تحتاج دليلًا أو سببًا'; end if;

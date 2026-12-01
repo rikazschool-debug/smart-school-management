@@ -344,7 +344,7 @@ declare m hr_in_members; n int := 0; p hr_in_policies;
 begin
   select * into m from hr_in_members where id=_id for update; if not found then raise exception 'غير موجود'; end if;
   select * into p from hr_in_policies where id=m.policy_id;
-  if not (_hr_in_ok(_hr_emp_school(m.employee_id),'manage') or _hr_in_org(m.org_id,'manage')) then raise exception '��ير مصرح'; end if;
+  if not (_hr_in_ok(_hr_emp_school(m.employee_id),'manage') or _hr_in_org(m.org_id,'manage')) then raise exception 'غير مصرح'; end if;
   if m.closed_at is not null then raise exception 'التغطية منتهية'; end if;
   if _date is null or _date < m.start_date or _date > p.end_date then raise exception 'تاريخ الإنهاء خارج مدة التغطية'; end if;
   if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اذكر سبب الإنهاء'; end if;
