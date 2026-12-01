@@ -120,7 +120,7 @@ export const mqSaveCreds = createServerFn({ method: "POST" })
       if (!stored) return { ok: false, error: "أدخل رقم المفتاح وكلمة المرور" };
       let nb: string;
       try { nb = c.normBase(data.base || stored.base); } catch (e) { return { ok: false, error: e instanceof Error ? e.message : "خطأ" }; }
-      if (nb === stored.base) return { ok: false, error: "لا يوجد تغيير للحفظ — المفتاح المحفوظ باقٍ كما هو" };
+      if (nb === stored.base) return { ok: false, error: "لا يوجد تغيير للحفظ — المفتاح المحفوظ با��ٍ كما هو" };
       try { await c.probe(nb, stored.auth); }
       catch (e) { return { ok: false, error: (e instanceof Error ? e.message : "خطأ") + " — بقي الربط السابق كما هو" }; }
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");

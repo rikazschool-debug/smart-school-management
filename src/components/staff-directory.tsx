@@ -135,7 +135,7 @@ export function StaffDirectory({ schoolId }: { schoolId: string }) { const tt = 
                   <td className="px-3 py-2"><bdi>{r.department || "—"}</bdi></td>
                   <td className="px-3 py-2"><bdi>{r.job_title || "—"}</bdi></td>
                   <td className="px-3 py-2"><bdi>{r.assignment_note || "—"}</bdi></td>
-                  {tagView && <td className="px-3 py-2"><div className="flex min-w-20 flex-wrap gap-1">{employeeTags(r.employee_id).map((t) => <bdi key={t.id} className="rounded-full bg-secondary px-2 py-0.5 text-xs text-secondary-foreground">{t.name}</bdi>)}{!employeeTags(r.employee_id).length && "��"}</div></td>}
+                  {tagView && <td className="px-3 py-2"><div className="flex min-w-20 flex-wrap gap-1">{employeeTags(r.employee_id).map((t) => <bdi key={t.id} className="rounded-full bg-secondary px-2 py-0.5 text-xs text-secondary-foreground">{t.name}</bdi>)}{!employeeTags(r.employee_id).length && "—"}</div></td>}
                   <td className="px-3 py-2">{r.account === "linked"
                     ? <span className="flex items-center gap-1 text-xs text-primary"><BadgeCheck className="size-3.5" />{ACCOUNT_LABEL.linked}</span>
                     : <span className="flex items-center gap-1 text-xs text-muted-foreground"><UserX className="size-3.5" />{ACCOUNT_LABEL[r.account]}</span>}</td>

@@ -33,7 +33,7 @@ create table public.cs_auto_rules(
   school_ids uuid[] not null default '{}', recipient_roles text[] not null default '{}',
   priority int not null default 100, cooldown_hours int not null default 12,
   hours jsonb not null default '{"days":[0,1,2,3,4],"start":"07:00","end":"14:00"}',
-  sender_label text not null default 'رد آلي — إدا��ة المدرسة',
+  sender_label text not null default 'رد آلي — إدارة المدرسة',
   active boolean not null default false, activated_at timestamptz,
   created_by uuid, updated_by uuid, created_at timestamptz not null default now(), updated_at timestamptz not null default now());
 create table public.cs_auto_runs(

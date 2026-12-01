@@ -61,7 +61,7 @@ try {
   const groups = async (u: any) => ((await u.c.rpc("my_section_groups", { _school: S })).data ?? []) as any[];
   const g = await admin.from("conversations").select("id,section_id,group_type,title").eq("school_id", S).eq("kind", "group");
   check("1 one section group per section (2), no subject or general groups", g.data?.filter((x) => x.group_type === "class").length === 2 && !g.data?.some((x) => x.group_type === "course" || x.group_type === "section"), g.data);
-  check("2 title grade — section — year — school", g.data?.some((x) => x.title.startsWith("أول — شعبة أ ��")), g.data?.map((x) => x.title));
+  check("2 title grade — section — year — school", g.data?.some((x) => x.title.startsWith("أول — شعبة أ —")), g.data?.map((x) => x.title));
   const t1g = await groups(t1);
   check("3 teacher of math in two sections sees two separate groups", t1g.length === 2, t1g);
   const s1g = await groups(s1);

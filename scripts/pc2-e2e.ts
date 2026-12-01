@@ -109,7 +109,7 @@ try {
 
   // 6 settlement: request → settling; close blocked while pending and balance non-zero
   const pend = await expense(off.c, C, 100); await submitE(off.c, pend);
-  const st1 = await req(off.c, { kind: "settlement", custody_id: C, purpose: "انتهاء الفصل" });
+  const st1 = await req(off.c, { kind: "settlement", custody_id: C, purpose: "ان��هاء الفصل" });
   const dupSt = await req(off.c, { kind: "settlement", custody_id: C, purpose: "مكرر" });
   await act(off.c, st1.data, "submit");
   g = await get(off.c, C);

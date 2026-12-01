@@ -303,7 +303,7 @@ exception when unique_violation then raise exception 'المتابعة محدد�
 create or replace function private.sv4_outcome_submit(_id uuid, _rev int, _p jsonb) returns void language plpgsql security definer set search_path=public as $$
 declare o sv4_outcomes; g sv4_programs; mgr boolean; imp text:=coalesce(_p->>'impact','not_measured'); begin select * into o from sv4_outcomes where id=_id for update; select * into g from sv4_programs where id=o.program_id;
  if o.id is null then raise exception 'غير متاح'; end if; mgr:=private._sv4_prog_manage(g.school_id);
- if o.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ أعد التحميل'; end if; if o.state='verified' then raise exception 'تم التحقق من هذه المتابعة'; end if;
+ if o.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ أعد التح��يل'; end if; if o.state='verified' then raise exception 'تم التحقق من هذه المتابعة'; end if;
  if o.kind='application' then if o.user_id<>auth.uid() or length(trim(coalesce(_p->>'evidence','')))<3 then raise exception 'يقدم المشارك شاهد التطبيق بنفسه'; end if;
   update sv4_outcomes set evidence=trim(_p->>'evidence'),note=nullif(trim(_p->>'note'),''),state='submitted',submitted_at=now(),rev=rev+1 where id=_id;
  elsif o.kind='learning' then if not mgr or o.user_id=auth.uid() or length(trim(coalesce(_p->>'post','')))<1 then raise exception 'تسجيل نتيجة أداة التعلم لإدارة البرنامج'; end if;

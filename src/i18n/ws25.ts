@@ -1780,7 +1780,7 @@ export const ar: Record<string, string> = {
   "ws25.co.academic_preset_picker.3": "اختر المرحلة",
   "ws25.co.academic_preset_picker.4": "اختر الصف",
   "ws25.co.academic_preset_picker.5": "تُملأ المرحلة تلقائيًا في الحقل أدناه.",
-  "ws25.co.academic_preset_picker.6": "اخت�� المرحلة أولًا",
+  "ws25.co.academic_preset_picker.6": "اختر المرحلة أولًا",
   "ws25.co.academic_preset_picker.7": "جارٍ التحميل…",
   "ws25.co.academic_preset_picker.8": "لا توجد صفوف معتمدة لهذه المرحلة",
   "ws25.co.school_years.1": "قيد التجهيز",

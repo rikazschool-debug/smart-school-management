@@ -297,7 +297,7 @@ export function HrImport({ org, m, existing, onClose, onDone }: { org: string; m
     const ids = new Map(res!.filter((x) => x.match).map((x) => [x.i, x.match!]));
     const v = mgrPick[r.i] ?? r.mgr; const mp = mgrPayload(v, ids);
     if (!r.match || mp === null || typeof mp === "string") return toast.error(typeof mp === "string" ? mp : t("hr.imp.pickMgr"));
-    try { await call("hr_employee_profile_save", { _org: org, _emp: r.match, _p: mp, _mode: "fill", _reason: `استيراد Excel — تصحيح المسؤول الم��اشر للصف ${r.i}` });
+    try { await call("hr_employee_profile_save", { _org: org, _emp: r.match, _p: mp, _mode: "fill", _reason: `استيراد Excel — تصحيح المسؤول المباشر للصف ${r.i}` });
       setRes((l) => l!.map((x) => (x.i === r.i ? { ...x, mgr: v, mgrFail: false, msg: t("hr.imp.mgrLinked") } : x))); toast.success(t("hr.imp.mgrSaved")); onDone(); }
     catch (x) { toast.error(arabicError(x)); }
     return null;

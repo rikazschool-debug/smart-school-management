@@ -81,7 +81,7 @@ function SessionList({ rows, onAttendance }: { rows: Row[]; onAttendance: (s: Ro
               ? <Button size="sm" asChild><Link to="/app/virtual-classes/room/$id" params={{ id: s.id }}><Radio className="size-4" />{tl("انضمام")}</Link></Button>
               : <span className="text-xs text-muted-foreground">{tl("بانتظار بدء المعلم")}</span>)}
             {s.can_manage && s.my_role !== "member" && <Button size="sm" variant="outline" onClick={() => onAttendance(s)}><Users className="size-4" />{tl("الحضور")}</Button>}
-            {s.can_manage && s.status === "scheduled" && s.live_status === "idle" && <Button size="sm" variant="ghost" onClick={() => void cancel(s)}>{tl("إل��اء")}</Button>}
+            {s.can_manage && s.status === "scheduled" && s.live_status === "idle" && <Button size="sm" variant="ghost" onClick={() => void cancel(s)}>{tl("إلغاء")}</Button>}
           </li>
         );
       })}

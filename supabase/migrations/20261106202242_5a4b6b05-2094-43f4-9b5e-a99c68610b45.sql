@@ -54,7 +54,7 @@ declare sch uuid[]; cats text[]; deps uuid[]; begin
     if exists(select 1 from unnest(coalesce(sch,'{}')) z where not exists(select 1 from schools s where s.id=z and s.org_id=_org and s.is_active)) then
       raise exception 'فرع خارج نطاق صلاحيتك' using errcode='42501'; end if;
   end if;
-  if coalesce(array_length(sch,1),0)=0 then raise exception 'اختر فرعًا واحدًا على ال��قل'; end if;
+  if coalesce(array_length(sch,1),0)=0 then raise exception 'اختر فرعًا واحدًا على الأقل'; end if;
   select array_agg(distinct x) into cats from jsonb_array_elements_text(coalesce(_t->'categories','[]')) x;
   if coalesce(array_length(cats,1),0)=0 then raise exception 'اختر فئة واحدة على الأقل'; end if;
   if exists(select 1 from unnest(cats) c where c not in ('guardian','teacher','staff','maint_school','maint_bus')) then raise exception 'فئة غير مسموحة في الاجتماعات (الطلاب لا يُدعون)'; end if;

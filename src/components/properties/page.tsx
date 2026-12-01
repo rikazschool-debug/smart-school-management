@@ -56,7 +56,7 @@ export function PropertiesPage() {
         <div className="relative min-w-48 flex-1"><Search className="absolute start-2.5 top-2.5 size-4 text-muted-foreground" /><Input aria-label="بحث" className="ps-8" placeholder="بحث بالاسم أو الرقم أو المدينة أو المستأجر" value={text} onChange={(e) => setText(e.target.value)} /></div>
         <select aria-label="التصنيف" className={selectCls("w-36")} value={cat} onChange={(e) => setCat(e.target.value)}><option value="">كل التصنيفات</option>{Object.entries(CAT).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
         <select aria-label="الحالة" className={selectCls("w-36")} value={st} onChange={(e) => setSt(e.target.value)}><option value="">كل الحالات</option>{Object.entries(STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showArch} onChange={(e) => setShowArch(e.target.checked)} />المؤرشفة</label>
+        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={showArch} onChange={(e) => setShowArch(e.target.checked)} />المؤر��فة</label>
       </div>
       {!rows.length ? <EmptyState title={all.length || showArch ? "لا توجد عقارات مطابقة" : "لا توجد عقارات مسجلة بعد"} hint={can && !all.length ? "ابدأ بإضافة أول عقار." : undefined} /> :
         <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{rows.map((r) => (

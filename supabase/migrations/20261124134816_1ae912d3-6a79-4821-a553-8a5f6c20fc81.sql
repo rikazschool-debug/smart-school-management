@@ -1,6 +1,6 @@
 -- Student finance phase 5b (additive): every student-level sf_events action notifies verified guardians; system/adjustment events notify org owners.
 create or replace function public._sf_lbl(_kind text,_term int) returns text language sql immutable set search_path=public as $$
- select case when _kind='transport' then 'رسوم النقل' else 'الرسوم الدراسية' end||' ('||case when _term=1 then 'الفصل الأول' else 'الفص�� الثاني' end||')' $$;
+ select case when _kind='transport' then 'رسوم النقل' else 'الرسوم الدراسية' end||' ('||case when _term=1 then 'الفصل الأول' else 'الفصل الثاني' end||')' $$;
 
 create or replace function public._sf_owners_notify(_school uuid,_except uuid,_title text,_body text,_key text) returns void
 language sql security definer set search_path=public as $$

@@ -70,7 +70,7 @@ begin
       if v is null or (to_jsonb(e)->>k) is not null then continue; end if;
       if k='national_id' then
         if v !~ '^[0-9]{5,20}$' then raise exception 'رقم الهوية يقبل أرقامًا فقط (5–20 خانة)'; end if;
-        if exists(select 1 from hr_employees where org_id=_org and national_id=v and id<>e.id) then raise exception 'رقم الهوية مسجل لموظف آخر في المؤسسة'; end if;
+        if exists(select 1 from hr_employees where org_id=_org and national_id=v and id<>e.id) then raise exception 'رقم الهوية مسجل لموظف آخر ��ي المؤسسة'; end if;
       end if;
       if k='gender' and v not in ('male','female') then raise exception 'الجنس غير صحيح'; end if;
       bp := bp || jsonb_build_object(k, v);
@@ -94,7 +94,7 @@ begin
     else mgr := nullif(_p->>'manager_id','')::uuid; end if;
     if mgr is not null and mgr = e.id then raise exception 'لا يكون الشخص مسؤولًا مباشرًا لنفسه'; end if;
     if mgr is not null and (mgr=e.id or not exists(select 1 from hr_employees where id=mgr and org_id=_org) or (not _hr_emp_ok(mgr,'view') and not _hr_is_owner_emp(mgr))) then raise exception 'المسؤول المباشر خارج النطاق المسموح'; end if;
-    if a.id is null and mgr is not null then raise exception 'لا يوجد تعيين قائم لربط ا��مسؤول المباشر'; end if;
+    if a.id is null and mgr is not null then raise exception 'لا يوجد تعيين قائم لربط المسؤول المباشر'; end if;
     if a.id is not null and a.manager_id is distinct from mgr and (_mode='set' or (a.manager_id is null and mgr is not null)) then
       update hr_assignments set manager_id=mgr where id=a.id; changed := changed || 'manager'::text;
     end if;

@@ -113,7 +113,7 @@ begin
   if op = 'create' and _path[2] is not null then return _api_err(405, 'method_not_allowed', 'الإضافة تتم على المورد دون معرّف'); end if;
   if op = 'update' and _path[2] is null then return _api_err(405, 'method_not_allowed', 'التعديل يتطلب معرّف السجل'); end if;
   if op = 'read' and k.direction = 'in' then return _api_err(403, 'direction_denied', 'المفتاح مخصص لاستقبال البيانات في ركاز فقط'); end if;
-  if op <> 'read' and k.direction = 'out' then return _api_err(403, 'direction_denied', 'ا��مف��اح مخصص لإرسال البيانات من ركاز فقط'); end if;
+  if op <> 'read' and k.direction = 'out' then return _api_err(403, 'direction_denied', 'المفتاح مخصص لإرسال البيانات من ركاز فقط'); end if;
   sc := coalesce(k.scopes->res, '{}'::jsonb);
   if not coalesce((sc->>op)::boolean, false) then return _api_err(403, 'forbidden_operation', 'لا يملك المفتاح صلاحية هذه العملية على هذا المورد'); end if;
   cat_f := array(select x->>'k' from jsonb_array_elements(r->'fields') x);
