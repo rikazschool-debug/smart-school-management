@@ -279,7 +279,7 @@ declare a record; s record; tt record; xid uuid; u uuid; per text; begin
   select * into a from teacher_absences where id=_absence;
   if a is null or not can_manage_school(a.school_id) then raise exception 'غير مصرح'; end if;
   select * into s from timetable_slots where id=_slot;
-  if s.id is null or s.teacher_id <> a.teacher_id then raise exception 'الحصة لا تخص المعلم الغائب'; end if;
+  if s.id is null or s.teacher_id <> a.teacher_id then raise exception 'الحصة لا تخص المع��م الغائب'; end if;
   if s.timetable_id is distinct from current_timetable(a.school_id, a.date) then raise exception 'الحصة ليست في الجدول الساري لهذا التاريخ'; end if;
   if s.day <> extract(dow from a.date)::int then raise exception 'الحصة ليست في يوم الغياب'; end if;
   perform pg_advisory_xact_lock(hashtext('sub:' || a.date || s.period_id));

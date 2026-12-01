@@ -100,7 +100,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
       jsonb_build_object('key','procurement','label','المشتريات والعهد المالية','parent','finance',
         'actions',jsonb_build_array('view','create','edit','review','approve','disburse','cancel','export','settings'),'scopes',jsonb_build_array('own','assigned','branch','org')),
       jsonb_build_object('key','maint_school','label','صيانة المدارس','parent','operations','actions',jsonb_build_array('request','execute','follow','view'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('request','تقديم طلبات صيانة للفرع','execute','تنفي�� طلبات الصيانة المسندة','follow','متابعة الإسناد واعتماد الإنجاز','view','عرض طلبات الفرع')),
+        'labels',jsonb_build_object('request','تقديم طلبات صيانة للفرع','execute','تنفيذ طلبات الصيانة المسندة','follow','متابعة الإسناد واعتماد الإنجاز','view','عرض طلبات الفرع')),
       jsonb_build_object('key','maint_bus','label','صيانة الباصات','parent','operations','actions',jsonb_build_array('request','execute','follow','view','fleet'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('request','تقديم طلبات صيانة الباصات','execute','تنفيذ صيانة الباصات المسندة','follow','متابعة الإسناد واعتماد الإنجاز','view','عرض طلبات باصات الفرع','fleet','بيانات الباصات وإعادتها للخدمة'))),
     'actions', jsonb_build_object('view','عرض','view_branch','عرض الفرع','create','إنشاء','edit','تعديل','assign','إسناد','review','مراجعة','approve','اعتماد','publish','نشر','disburse','صرف','cancel','إلغاء','export','تصدير','settings','إدارة إعدادات','organize','تنظيم','follow','متابعة','operate','تشغيل','scan','مسح','request','تقديم طلب','execute','تنفيذ','fleet','إدارة الباصات','contact','تواصل','transfer','تحويل','decide','قرار','link','ربط','students','الطلاب الحاليون'),
@@ -439,7 +439,7 @@ begin
     if extract(day from _day) > r.due and r.done < r.required then
       select count(*) into c from (
         select _notify(w.user_id, r.school_id, 'evaluation', 'تقييمات شهرية متأخرة',
-                 'لم يُعتمد '||(r.required-r.done)||' من '||r.required||' تقييمًا لشهر '||to_char(_mo,'YYYY-MM')||' بعد م��عد الاستحقاق (يوم '||r.due||').', '/app/evaluation?tab=monthly',
+                 'لم يُعتمد '||(r.required-r.done)||' من '||r.required||' تقييمًا لشهر '||to_char(_mo,'YYYY-MM')||' بعد موعد الاستحقاق (يوم '||r.due||').', '/app/evaluation?tab=monthly',
                  'ev-over-'||r.school_id||'-'||to_char(_mo,'YYYY-MM'))
         from (select distinct m.user_id from memberships m where m.school_id=r.school_id and m.is_active and m.role not in ('student','guardian')
                 and _perm_allows_user(r.school_id, m.user_id, 'ev_monthly', 'execute')) w) x;

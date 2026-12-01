@@ -97,7 +97,7 @@ begin
       jsonb_build_object('code','s1','text','متابعة أداء المعلمين','desc','الالتزام بالزيارات ودقة رصد الأداء','na',true),
       jsonb_build_object('code','s2','text','التطوير والتدريب المهني','desc','معالجة الاحتياجات المهنية','na',true),
       jsonb_build_object('code','s3','text','تحليل النتائج','desc','وضع خطط علاجية واضحة','na',true),
-      jsonb_build_object('code','s4','text','تفعيل الخطط والوسائل','desc','متابعة تفعيل الخطط والوسائل والتقنيات التعليمية','na',true),
+      jsonb_build_object('code','s4','text','تفعيل الخطط والوسائل','desc','متابعة تفعيل الخطط والوسائل والتقنيات التعليمي��','na',true),
       jsonb_build_object('code','s5','text','الموضوعية والتغذية الراجعة','desc','الموضوعية والتغذية الراجعة البناءة','na',true)),'published',now());
   end if;
   if not exists(select 1 from ev_forms where org_id=_org and kind='monthly' and role_key='admin') then

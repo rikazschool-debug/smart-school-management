@@ -280,7 +280,7 @@ create or replace function public.hr_att_assign(_org uuid, _emps uuid[], _shift 
 declare e hr_employees; s hr_shifts; c text; n int := 0; conflicts jsonb := '[]';
 begin
   select * into s from hr_shifts where id=_shift and org_id=_org; if not found then raise exception 'الوردية غير موجودة'; end if;
-  if not s.is_active then raise exception 'الوردية موقوفة'; end if;
+  if not s.is_active then raise exception 'الوردية موقو��ة'; end if;
   if _from is null then raise exception 'تاريخ السريان مطلوب'; end if;
   if _to is not null and _to < _from then raise exception 'تاريخ النهاية قبل البداية'; end if;
   if coalesce(cardinality(_emps),0)=0 then raise exception 'اختر موظفًا واحدًا على الأقل'; end if;

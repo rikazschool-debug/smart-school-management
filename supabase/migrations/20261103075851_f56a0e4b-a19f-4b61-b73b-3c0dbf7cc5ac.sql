@@ -82,7 +82,7 @@ declare t support_tickets; p support_settings; kind text; n int := 0; u uuid; be
     u := p.escalate_to;
     if u is not null and t.scope='school' and not exists(select 1 from memberships m where m.user_id=u and m.org_id=t.org_id and m.is_active and m.role not in ('student','guardian')) then u := null; end if;
     if u is not null then
-      perform _support_notify_one(u, t, case kind when 'response' then 'تأخر الرد الأول على تذكرة دعم' else 'تجاوزت تذكرة دعم مدة الحل' end, '/app/support?t=' || t.id, 'sla:' || kind || ':' || t.id || ':' || coalesce(t.resolve_due, now())::date);
+      perform _support_notify_one(u, t, case kind when 'response' then 'تأخر الرد ��لأول على تذكرة دعم' else 'تجاوزت تذكرة دعم مدة الحل' end, '/app/support?t=' || t.id, 'sla:' || kind || ':' || t.id || ':' || coalesce(t.resolve_due, now())::date);
     else
       perform _support_notify(t, true, 'support', case kind when 'response' then 'تأخر الرد الأول على تذكرة دعم' else 'تجاوزت تذكرة دعم مدة الحل' end, 'sla:' || kind || ':' || coalesce(t.resolve_due, now())::date);
     end if;

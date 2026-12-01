@@ -204,7 +204,7 @@ export const issueStudentPassword = createServerFn({ method: "POST" })
   .inputValidator((d: { studentId: string }) => { if (!UUID.test(d?.studentId ?? "")) throw new Error("معرّف غير صالح"); return d; })
   .handler(async ({ data, context }) => {
     const { data: s } = await context.supabase.from("students").select("id, school_id, national_id, user_id, full_name").eq("id", data.studentId).maybeSingle();
-    if (!s) throw new Error("الطالب غير موجود");
+    if (!s) throw new Error("الطالب غير مو��ود");
     const { data: sc } = await context.supabase.from("schools").select("org_id").eq("id", s.school_id).maybeSingle();
     const { data: ok } = sc ? await context.supabase.rpc("is_org_owner" as never, { _org: (sc as { org_id: string }).org_id } as never) : { data: false };
     if (!ok) throw new Error("إصدار كلمات المرور لمدير النظام فقط");

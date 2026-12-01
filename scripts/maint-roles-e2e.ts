@@ -53,7 +53,7 @@ try {
     && !(await can(tro.c, A, "maint_school", "request")) && !(await can(tro.c, A, "maint_bus", "execute")));
   const sx = await owner.c.rpc("perm_assign", { _org: org, _user: st.id, _role: tpl("مسؤول صيانة مدارس").id, _assign: true, _school_ids: [A], _limit: null, _reason: "x" });
   check("7 students cannot receive maintenance roles", !!sx.error);
-  const esc = await m.c.rpc("perm_assign", { _org: org, _user: m.id, _role: tpl("مسؤول متابع�� الصيانة").id, _assign: true, _school_ids: null, _limit: null, _reason: "x" });
+  const esc = await m.c.rpc("perm_assign", { _org: org, _user: m.id, _role: tpl("مسؤول متابعة الصيانة").id, _assign: true, _school_ids: null, _limit: null, _reason: "x" });
   check("8 a maintenance officer cannot grant himself follow-up", !!esc.error);
   check("9 other organization's branch is never allowed", !(await can(m.c, X, "maint_school", "execute")) && !(await can(f.c, X, "maint_bus", "follow")));
   const up = await admin.from("org_sections").upsert({ org_id: org, section: "operations", enabled: false, reason: "اختبار", changed_by: owner.id }); if (up.error) console.log("upsert", up.error.message);

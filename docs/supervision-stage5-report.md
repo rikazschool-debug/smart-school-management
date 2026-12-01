@@ -71,7 +71,7 @@
 ### Not verified
 - Portfolio PDF/Excel file contents (print only); a teacher working in two branches.
 
-## Batch 5: التقارير ولو��ة المؤشرات — implemented and tested on the test DB
+## Batch 5: التقارير ولوحة المؤشرات — implemented and tested on the test DB
 - RPC sv5_dash(_org,_school,_from,_to) (read-only, ≤ 1 year): nine indicators computed only over rows the caller may read through each source's own read rule (records, visits, dev plans, PD attendance, measures, actions, impact, portfolio, resources). Scope per branch is reported (owner / principal / supervisor with live assignment / teacher own data).
 - Each indicator returns definition, denominator definition, numerator, denominator, period, last update and its rows (max 300 shown, totals over all). States: value / «صفر» (denominator > 0, numerator 0) / «لا توجد بيانات» / «لم يُقس» (measures, impact). The UI never prints 0 for the last two.
 - Guidance/psychological/social cases (edu_*) are never read by the dashboard, including for the owner. No ranking of teachers or branches.

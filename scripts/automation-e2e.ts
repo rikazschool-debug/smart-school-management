@@ -30,7 +30,7 @@ try {
   const t0 = performance.now(); const idle = await tick(); const idleMs = performance.now() - t0;
   check("background tick completes without failures within 3s", (idle.skipped === "idle" || idle.failed === 0) && idleMs < 3000, idle); console.log("idle tick round-trip ms", idleMs.toFixed(0));
   const owner = await user("owner"), pr = await user("pr"), t1 = await user("t1"), ownerB = await user("ownerb");
-  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة الأتمتة", _school_name: "فرع" })).data; orgs.push(org);
+  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة الأتمت��", _school_name: "فرع" })).data; orgs.push(org);
   const S = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(S);
   const orgB = (await ownerB.c.rpc("create_organization", { _org_name: "أخرى", _school_name: "فرع" })).data; orgs.push(orgB);
   const SB = (await ownerB.c.from("schools").select("id").eq("org_id", orgB).single()).data!.id; tr.addSchool(SB);

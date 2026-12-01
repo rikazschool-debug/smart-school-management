@@ -177,7 +177,7 @@ create or replace function public.hr_asset_ack(_custody uuid) returns void langu
 declare c hr_asset_custodies;
 begin
   select * into c from hr_asset_custodies where id=_custody for update;
-  if not found or not _hr_lv_self(c.employee_id) then raise exception 'غير مصرح'; end if;
+  if not found or not _hr_lv_self(c.employee_id) then raise exception '��ير مصرح'; end if;
   if c.closed_at is not null then raise exception 'العهدة مغلقة'; end if;
   if c.ack_at is not null then return; end if;
   update hr_asset_custodies set ack_at=now() where id=_custody;

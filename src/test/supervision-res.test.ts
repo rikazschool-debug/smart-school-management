@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { filterRes, OFFICIAL_CLAIM, resMissing, splitList, type Resource } from "@/components/supervision/res-model";
 
-const ok = { summary: "نشرة قصيرة عن التعلم النشط", body: "", files: 1, domain: "التدريس", source: "إعداد داخلي", usage_rights: "��اخ��ي", no_personal_data: true };
+const ok = { summary: "نشرة قصيرة عن التعلم النشط", body: "", files: 1, domain: "التدريس", source: "إعداد داخلي", usage_rights: "داخلي", no_personal_data: true };
 describe("resource completeness (mirrors _sv5_res_missing)", () => {
   it("a file can replace body text", () => expect(resMissing(ok)).toEqual([]));
   it("no body and no file blocks submit", () => expect(resMissing({ ...ok, files: 0 })).toEqual(["المحتوى أو ملف مرفق"]));
