@@ -491,7 +491,7 @@ language plpgsql security definer set search_path = public as $$
 declare d adms_devices; s adms_sites; o uuid; e hr_employees; p text := btrim(coalesce(_pin, '')); n int;
 begin
   select * into d from adms_devices where id = _device; select org_id into o from adms_orgs where bridge_org_id = d.bridge_org_id;
-  if d.id is null or not _adms_ok(o) then raise exception 'غير مصرح'; end if;
+  if d.id is null or not _adms_ok(o) then raise exception 'غير مص��ح'; end if;
   if p = '' or length(p) > 40 then raise exception 'رقم المستخدم في الجهاز مطلوب'; end if;
   select * into e from hr_employees where id = _emp and org_id = o; if e.id is null then raise exception 'الموظف ليس من المؤسسة'; end if;
   if e.status <> 'active' then raise exception 'ملف الموظف غير نشط'; end if;

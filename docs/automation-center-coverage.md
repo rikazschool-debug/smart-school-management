@@ -57,7 +57,7 @@
 | hr | مستندات الموظفين (`hr_documents`) | school | مستثنى | `hr.document.expiring` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
 | hr | ملفات الموظفين (`hr_employees`) | school | مستثنى | — | بيانات ملفات حساسة؛ الأحداث في العقود والمستندات |
 | hr | السكن (`hr_housing`) | school | مستثنى | — | بيانات سكن حساسة بلا أحداث زمنية |
-| hr | التأمين الطبي (`hr_insurance`) | school | مستثنى | `hr.insurance.expiring` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
+| hr | التأمين ال��بي (`hr_insurance`) | school | مستثنى | `hr.insurance.expiring` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
 | hr | الإجازات (`hr_leave`) | school | مرتبط | `hr.leave.requested` `hr.leave.decided` `hr.leave.pending_long` |  |
 | hr | الخطابات (`hr_letters`) | school | مستثنى | — | خطابات تصدر بطلب بشري |
 | hr | القرارات والمستحقات والسلف (`hr_money`) | school | مستثنى | — | قرارات مالية للموظفين؛ لا أتمتة |

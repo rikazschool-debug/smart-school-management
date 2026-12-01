@@ -122,7 +122,7 @@ declare p sv4_dev_plans; sch uuid; tid uuid; d jsonb:=coalesce(_p->'data','{}');
 create or replace function private.sv4_plan_act(_id uuid, _rev int, _action text, _text text) returns void language plpgsql security definer set search_path=public as $$
 declare p sv4_dev_plans; m text[]; x jsonb; begin select * into p from sv4_dev_plans where id=_id for update;
  if p.id is null or not private._sv4_plan_read(p) then raise exception 'الخطة غير متاحة'; end if;
- if p.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ أعد التحميل'; end if;
+ if p.rev is distinct from _rev then raise exception 'ت��يّرت النسخة؛ أعد التحميل'; end if;
  if _action='submit' then
   if not private._sv4_plan_work(p) or p.status not in ('draft','needs_info') then raise exception 'يرسل الخطة كاتبها وهي مسودة'; end if;
   m:=private._sv4_plan_missing(p.data); if cardinality(m)>0 then raise exception 'ناقص قبل الإرسال: %', array_to_string(m,'، '); end if;

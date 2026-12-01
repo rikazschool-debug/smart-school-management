@@ -105,7 +105,7 @@ try {
   const g3 = (await rev.c.rpc("hr_letter_get", { _id: L2 })).data;
   await rev.c.rpc("hr_letter_decide", { _id: L2, _rev: g3.rev, _decision: "approve" });
   const g4 = (await hr.c.rpc("hr_letter_get", { _id: L2 })).data;
-  const isNoComp = await hr.c.rpc("hr_letter_issue", { _id: L2, _rev: g4.rev }); check("issuer without comp cannot issue a pay letter", has(isNoComp, "الراتب"), isNoComp.error);
+  const isNoComp = await hr.c.rpc("hr_letter_issue", { _id: L2, _rev: g4.rev }); check("issuer without comp cannot issue a pay letter", has(isNoComp, "الر��تب"), isNoComp.error);
   await grant(hr, "hr_letters", "comp", "branch");
   const isComp = await hr.c.rpc("hr_letter_issue", { _id: L2, _rev: g4.rev }); check("issuer with comp issues pay letter", !isComp.error, isComp.error);
   const vg = (await view.c.rpc("hr_letter_get", { _id: L2 })).data;

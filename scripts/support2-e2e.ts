@@ -75,7 +75,7 @@ try {
   await act(pr1, T, "assign", tchA2.id);
   const [oldB, newA2] = await Promise.all([get(tchB, T), get(tchA2, T)]);
   check("7 after reassignment the previous assignee loses access immediately; the new one sees the team note but not the earlier private note",
-    !!oldB.error && !newA2.error && !bodies(newA2).some((b) => b.startsWith("سري")) && bodies(newA2).some((b) => b.startsWith("ملاحظة الفريق")) && !ids(await list(tchB, "assigned")).includes(T), [oldB.error, bodies(newA2)]);
+    !!oldB.error && !newA2.error && !bodies(newA2).some((b) => b.startsWith("سري")) && bodies(newA2).some((b) => b.startsWith("ملاحظة الفر��ق")) && !ids(await list(tchB, "assigned")).includes(T), [oldB.error, bodies(newA2)]);
 
   // 8 info request from a student — partial view only
   const iq = await tchA2.c.rpc("support_request_info", { _ticket: T, _to: stu.id, _question: "هل كنت حاضرًا في الحصة الثالثة يوم الأحد؟", _client_key: "q1" });

@@ -596,7 +596,7 @@ create or replace function public.record_paper_submission(_hw uuid, _student uui
 declare h record; t record; sid uuid; s record; eff timestamptz; n int; aid uuid; at timestamptz; begin
   select * into h from homework where id=_hw;
   if h is null or not is_course_teacher(h.course_id) then raise exception 'غير مصرح'; end if;
-  if not ('paper' = any(h.submission_types)) then raise exception 'هذا الواجب لا ي��بل التسليم الورقي'; end if;
+  if not ('paper' = any(h.submission_types)) then raise exception 'هذا الواجب لا يقبل التسليم الورقي'; end if;
   if h.status not in ('published','closed') then raise exception 'الواجب غير منشور'; end if;
   select * into t from homework_targets where homework_id=_hw and student_id=_student;
   if t is null then raise exception 'الطالب ليس ضمن المستهدفين'; end if;

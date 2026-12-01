@@ -128,7 +128,7 @@ function PlanForm({ S, plan, onDone }: { S: string; plan: Row | null; onDone: ()
               <td className="p-1"><Input aria-label={tr("w27.1263", { p0: String(i + 1) })} type="number" value={it.max_score} onChange={(e) => setItems((s) => s.map((x, j) => j === i ? { ...x, max_score: e.target.value } : x))} /></td>
               <td className="p-1"><Input aria-label={tr("w27.1264", { p0: String(i + 1) })} type="number" value={it.weight} onChange={(e) => setItems((s) => s.map((x, j) => j === i ? { ...x, weight: e.target.value } : x))} /></td>
               <td className="p-1"><select aria-label={tr("w27.1265", { p0: String(i + 1) })} className={sel} value={it.source} onChange={(e) => setItems((s) => s.map((x, j) => j === i ? { ...x, source: e.target.value } : x))}><option value="manual">{tr("w27.1223")}</option><option value="homework">{tr("w27.1266")}</option></select></td>
-              <td className="px-2 text-muted-foreground">{Number(it.max_score) > 0 ? contribution(Number(it.max_score), Number(it.max_score), Number(it.weight) || 0) : "—"}</td>
+              <td className="px-2 text-muted-foreground">{Number(it.max_score) > 0 ? contribution(Number(it.max_score), Number(it.max_score), Number(it.weight) || 0) : "���"}</td>
               <td><Button size="icon" variant="ghost" aria-label={tr("w27.1267")} onClick={() => setItems((s) => s.filter((_, j) => j !== i))}><Trash2 className="size-4" /></Button></td>
             </tr>))}</tbody></table>
       </div>

@@ -59,7 +59,7 @@ begin
    "purpose":"متابعة إنجاز إجراء من إجراءات الخطة، مع فصل حالة الإنجاز عن الشاهد وعن تحقق الأثر.",
    "acceptance":"حالة إنجاز، وسبب عند التأخر أو التعذر، ووصف الدليل إن وُجد، وحالة أثر مستقلة؛ غياب الدليل ليس ضعفًا في الأداء.",
    "note":"نموذج داخلي من إعداد ركاز.",
-   "refs":[{"s":"moe","use":"متابعة تنفيذ الخطط الإشرافية","limits":"صياغة داخلية."}],
+   "refs":[{"s":"moe","use":"متابع�� تنفيذ الخطط الإشرافية","limits":"صياغة داخلية."}],
    "spec":{"approve":"principal","autofill":["الخطة","الموعد"],"create":["supervisor","principal"],"steps":true,"sections":[
     {"title":"الإجراء","fields":[
       {"key":"plan_ref","label":"الخطة المرتبطة","type":"text","required":true},
@@ -172,7 +172,7 @@ begin
       {"key":"skills_map","label":"ربط النتائج بالمهارات","type":"select","required":true,"options":["يوجد ربط موثّق","لا يوجد ربط موثّق"]},
       {"key":"skills","label":"المهارات وفق الربط الموثّق","type":"textarea","required":true,"when":{"field":"skills_map","eq":"يوجد ربط موثّق"}},
       {"key":"limits","label":"حدود المقارنة","type":"textarea","required":true,"help":"مثل اختلاف الاختبار أو المقياس أو العينة بين فترتين."}]},
-    {"title":"التحليل","fields":[
+    {"title":"ا��تح��يل","fields":[
       {"key":"findings","label":"النتائج والملاحظات","type":"textarea","required":true},
       {"key":"conclusions","label":"الاستنتاجات","type":"textarea","required":true,"help":"ما تسمح به البيانات فقط، دون ترتيب للمعلمين أو الفروع."},
       {"key":"actions","label":"الإجراءات المقترحة","type":"textarea"}]}]}},
@@ -192,7 +192,7 @@ begin
       {"key":"absent","label":"المعتذرون والغائبون","type":"textarea"}]},
     {"title":"مجتمع التعلم","fields":[
       {"key":"plc_focus","label":"سؤال التعلم أو مشكلة الممارسة","type":"textarea","required":true,"when":{"field":"meeting_kind","eq":"مجتمع تعلم"}},
-      {"key":"plc_data","label":"البيانات أو أعمال الطلاب التي نوقشت","type":"textarea","when":{"field":"meeting_kind","eq":"مجتمع تعلم"},"help":"دو�� أسماء طلاب."}]},
+      {"key":"plc_data","label":"البيانات أو أعمال الطلاب التي نوقشت","type":"textarea","when":{"field":"meeting_kind","eq":"مجتمع تعلم"},"help":"دون أسماء طلاب."}]},
     {"title":"المحضر","fields":[
       {"key":"items","label":"البنود","type":"textarea","required":true},
       {"key":"decisions","label":"القرارات","type":"textarea","required":true},

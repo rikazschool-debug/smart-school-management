@@ -18,7 +18,7 @@ select public._b13_patch('public._hr_employee_save_base(uuid,uuid,jsonb,text)'::
     if sch is null and not _hr_org_ok(_org,'create') then raise exception 'التعيين في الإدارة المركزية يحتاج صلاحية على مستوى المجموعة' using errcode='42501'; end if;$n$);
 select public._b13_patch('public._hr_employee_save_base(uuid,uuid,jsonb,text)'::regprocedure,
   $o$if school_org(sch) is distinct from _org then raise exception 'المدرسة لا تتبع المؤسسة'; end if;$o$,
-  $n$if sch is not null and school_org(sch) is distinct from _org then raise exception 'المدرسة لا تتبع ��لمؤسسة'; end if;$n$);
+  $n$if sch is not null and school_org(sch) is distinct from _org then raise exception 'المدرسة لا تتبع المؤسسة'; end if;$n$);
 
 select public._b13_patch('public._hr_assign_json(uuid,boolean)'::regprocedure, $o$'school',s.name$o$, $n$'school',coalesce(s.name,'الإدارة المركزية')$n$);
 select public._b13_patch('public._hr_assign_json(uuid,boolean)'::regprocedure, $o$from hr_assignments a join schools s$o$, $n$from hr_assignments a left join schools s$n$);

@@ -220,7 +220,7 @@ begin
     insert into mt_bus_events(bus_id,actor,action,after) values (bid,me,'create',_data);
   else
     prev := to_jsonb(b);
-    if (_data->>'odometer') is not null and b.odometer is not null and (_data->>'odometer')::int < b.odometer then raise exception 'قراءة العداد لا ��قل عن السابقة (%)', b.odometer; end if;
+    if (_data->>'odometer') is not null and b.odometer is not null and (_data->>'odometer')::int < b.odometer then raise exception 'قراءة العداد لا تقل عن السابقة (%)', b.odometer; end if;
     update mt_buses set code=trim(_data->>'code'), plate=nullif(trim(_data->>'plate'),''), model=nullif(trim(_data->>'model'),''), capacity=nullif(_data->>'capacity','')::int,
       odometer=nullif(_data->>'odometer','')::int, next_service_date=nullif(_data->>'next_service_date','')::date, next_service_km=nullif(_data->>'next_service_km','')::int,
       notes=nullif(trim(_data->>'notes'),''), active=coalesce((_data->>'active')::boolean, active), updated_at=now() where id=bid;
