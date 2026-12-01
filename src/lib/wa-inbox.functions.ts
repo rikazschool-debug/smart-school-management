@@ -525,7 +525,7 @@ export const waRunBot = createServerFn({ method: "POST" })
     await freshAccess(context.supabase, data.conv);
     const list = ((await wati("/api/ext/v3/chatbots?page_size=100&page_number=1"))["chatbot_list"] as Record<string, unknown>[] | undefined) ?? [];
     const bot = list.find((b) => b["id"] === data.bot);
-    if (!bot) throw new Error("البوت غير موجود في WATI");
+    if (!bot) throw new Error("البوت غير مو��ود في WATI");
     const b = await begin(context.supabase, { conv: data.conv, kind: "bot", ref: data.bot, label: String(bot["name"] ?? data.bot), params: [], key: data.key });
     if (b.repeat) return { id: b.id, status: b.status, error: b.error ?? null, duplicate: true };
     const a = await admin();

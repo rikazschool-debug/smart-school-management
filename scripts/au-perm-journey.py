@@ -34,7 +34,7 @@ async def main():
         check("another group's manager cannot read the first group's report", await q.get_by_text("بانتظار المراجعة").count() == 0); await q.screenshot(path=f"{D}/4-outsider-report.png")
         m = await page(390, 844)
         await sign_in(m, B, F["owner"], F["pw"], "/app/automation?tab=rules")
-        await expect(m.get_by_text("صيا��ة قبل تجديد الشهادات").first).to_be_visible(timeout=30_000)
+        await expect(m.get_by_text("صيانة قبل تجديد الشهادات").first).to_be_visible(timeout=30_000)
         over = await m.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
         check(f"rules screen fits a phone (overflow {over}px)", over <= 1); await m.screenshot(path=f"{D}/5-owner-phone.png", full_page=True)
         await br.close()

@@ -40,7 +40,7 @@ create function public.sv_rec_get(_id uuid) returns jsonb language plpgsql stabl
 create function public.sv_rec_act(_id uuid,_rev int,_action text,_text text) returns void language plpgsql security definer set search_path=public as $$ declare r sv_records; p sv_plan_details; begin
  perform private._sv3_record_guard(_id,_action='submit'); select * into r from sv_records where id=_id for update;
  if _action='submit' and exists(select 1 from sv_plan_details where record_id=_id) then select * into p from sv_plan_details where record_id=_id;
- if p.year_id is null or (p.kind<>'annual' and (p.parent_id is null or p.term_id is null)) then raise exception 'حدد العام والخطة ��لأصل والفصل عند انطباقهما قبل الإرسال'; end if; end if;
+ if p.year_id is null or (p.kind<>'annual' and (p.parent_id is null or p.term_id is null)) then raise exception 'حدد العام والخطة الأصل والفصل عند انطباقهما قبل الإرسال'; end if; end if;
  if _action='comment' and r.status='approved' and exists(select 1 from sv_scheduled_visits where record_id=_id) then
  if r.rev is distinct from _rev or not private._sv_is_teacher(r.teacher_id) or length(trim(coalesce(_text,''))) not between 3 and 2000 then raise exception 'التعقيب للمعلم صاحب الزيارة وبنسخة سارية'; end if;
  update sv_records set teacher_comment=_text,teacher_comment_at=now(),rev=rev+1 where id=_id;

@@ -60,7 +60,7 @@ function SessionList({ rows, onAttendance }: { rows: Row[]; onAttendance: (s: Ro
     catch (e) { toast.error(arabicError(e)); }
   }
   async function cancel(s: Row) {
-    const why = await askText(tl("سبب إلغاء الحصة (يصل للطلاب)"), { required: true }); if (!why) return;
+    const why = await askText(tl("سبب إلغاء الحصة (يصل ��لطلاب)"), { required: true }); if (!why) return;
     try { await rpc("vc_cancel", { _id: s.id, _reason: why }); toast.success(tl("أُلغيت الحصة")); qc.invalidateQueries({ queryKey: ["vc-list"] }); } catch (e) { toast.error(arabicError(e)); }
   }
   return (
@@ -176,7 +176,7 @@ function Report({ school, from, to }: { school: string; from: string; to: string
         {!T.length ? <p className="text-sm text-muted-foreground">{tl("لا حصص في الفترة.")}</p> : table([tl("المعلم"), tl("مجدولة"), tl("عُقدت"), tl("ملغاة"), tl("إجمالي الدقائق"), tl("أول حصة"), tl("آخر حصة")], T, (r) => [r.full_name, r.scheduled, r.held, r.cancelled, mins(r.minutes), r.first_at ? fmt(r.first_at) : "—", r.last_at ? fmt(r.last_at) : "—"])}
       </section>
       <section className="space-y-2"><h3 className="font-semibold">{tl("الطلاب")}</h3>
-        {!S.length ? <p className="text-sm text-muted-foreground">{tl("لا دعو��ت في الفترة.")}</p> : table([tl("الطالب"), tl("مدعو"), tl("حضر"), tl("نسبة الحضور"), tl("إجمالي الدقائق"), tl("آخر دخول")], S, (r) => [r.full_name, r.invited, r.attended, r.invited ? `${Math.round((100 * r.attended) / r.invited)}%` : "—", mins(r.minutes), r.last_at ? fmt(r.last_at) : "—"])}
+        {!S.length ? <p className="text-sm text-muted-foreground">{tl("لا دعوات في الفترة.")}</p> : table([tl("الطالب"), tl("مدعو"), tl("حضر"), tl("نسبة الحضور"), tl("إجمالي الدقائق"), tl("آخر دخول")], S, (r) => [r.full_name, r.invited, r.attended, r.invited ? `${Math.round((100 * r.attended) / r.invited)}%` : "—", mins(r.minutes), r.last_at ? fmt(r.last_at) : "—"])}
       </section>
     </div>
   );

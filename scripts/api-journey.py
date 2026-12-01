@@ -40,7 +40,7 @@ async def main():
         await p.goto("http://localhost:8080/app/integrations?tab=explorer", wait_until="domcontentloaded"); await p.wait_for_timeout(4500)
         await p.get_by_role("button", name="تنفيذ").click(); await p.wait_for_timeout(3000)
         body = await p.locator("pre").last.inner_text()
-        check("4 explorer GET students returns 200 with only id + full_name", "HTTP 200" in await p.content() and "��ال�� متصفح" in body and "national_id" not in body, body[:200])
+        check("4 explorer GET students returns 200 with only id + full_name", "HTTP 200" in await p.content() and "طالب متصفح" in body and "national_id" not in body, body[:200])
         await p.screenshot(path=f"{D}/5_explorer.png")
         await p.goto("http://localhost:8080/app/integrations?tab=logs", wait_until="domcontentloaded"); await p.wait_for_timeout(4000)
         check("5 request log shows the explorer call", await p.get_by_text("المستكشف").count() > 0)

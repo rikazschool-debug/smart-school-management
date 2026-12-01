@@ -45,7 +45,7 @@ BEGIN
     act := 'link';
   ELSE act := 'create'; END IF;
 
-  IF _dry THEN RETURN jsonb_build_object('action',act,'reason', CASE act WHEN 'create' THEN 'و��ي أمر جديد وعلاقة بانتظار التوثيق' ELSE 'ربط بولي أمر قائم — بانتظار التوثيق' END,'student_id',st); END IF;
+  IF _dry THEN RETURN jsonb_build_object('action',act,'reason', CASE act WHEN 'create' THEN 'ولي أمر جديد وعلاقة بانتظار التوثيق' ELSE 'ربط بولي أمر قائم — بانتظار التوثيق' END,'student_id',st); END IF;
 
   IF g.id IS NULL THEN
     INSERT INTO guardians(school_id, full_name, phone, national_id, email) VALUES (_school, nm, ph, nid, em) RETURNING * INTO g;

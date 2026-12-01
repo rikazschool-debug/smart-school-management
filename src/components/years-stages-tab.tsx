@@ -31,7 +31,7 @@ export function YearsStagesTab({ org }: { org: string }) {
   const selectedSchool = schools.data?.find((s) => s["id"] === school);
   const canAdd = !!selectedYear && selectedYear["status"] !== "closed";
   const catalog = useQuery({ queryKey: ["ys-catalog", org], queryFn: async () => { const [base, own] = await Promise.all([db.from("academic_catalog").select("kind,name,stage,sort_order"), db.from("org_academic_catalog").select("kind,name,stage,sort_order").eq("org_id", org)]); if (base.error) throw base.error; if (own.error) throw own.error; return [...base.data, ...own.data] as Row[]; } });
-  const suggestions = (catalog.data ?? []).filter((r) => r["kind"] === adding?.kind && (adding?.kind !== "grade" || String(r["stage"]).replace(/^المرحلة\s+/, "") === adding.stage?.name.replace(/^المرحلة\s+/, "")));
+  const suggestions = (catalog.data ?? []).filter((r) => r["kind"] === adding?.kind && (adding?.kind !== "grade" || String(r["stage"]).replace(/^المرحلة\s+/, "") === adding.stage?.name.replace(/^الم��حل��\s+/, "")));
   const open = (stage?: StructureStage) => { setName(""); setOrder("0"); setAdding(stage ? { kind: "grade", stage } : { kind: "stage" }); };
   const save = async () => {
     if (!adding || !canAdd || busy) return;

@@ -92,7 +92,7 @@ export function PersonPanel({ org, user, name, c, roles }: { org: string; user: 
     } catch (er) { toast.error(arabicError(er)); } finally { setBusy(false); }
   }
   const live = roles.filter((r) => !r["archived"]);
-  const sname = (id: string) => schools.data?.find((s) => s["id"] === id)?.["name"] ?? "���";
+  const sname = (id: string) => schools.data?.find((s) => s["id"] === id)?.["name"] ?? "—";
 
   return (
     <div className="space-y-4 text-sm">
