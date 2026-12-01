@@ -238,7 +238,7 @@ declare c record; ex record; blk text; r record; reply_sender uuid; nseq bigint;
     select cm.role into myrole from conversation_members cm where cm.conversation_id=_conv and cm.user_id=auth.uid() and cm.left_at is null;
     if not (select allow_replies from conversations where conversations.id=_conv) and myrole not in ('owner','moderator') then raise exception 'الردود مغلقة في هذه المجموعة'; end if;
     select * into r from messages m where m.id=_reply_to;
-    if r.id is null or r.conversation_id<>_conv or r.deleted_at is not null or not can_read_conv_at(_conv, r.created_at) then raise exception 'ل�� يمكن الرد على هذه الرسالة'; end if;
+    if r.id is null or r.conversation_id<>_conv or r.deleted_at is not null or not can_read_conv_at(_conv, r.created_at) then raise exception 'لا يمكن الرد على هذه الرسالة'; end if;
     reply_sender := r.sender_id;
   end if;
   -- lock attachments so the cleanup job (skip locked) can never remove a file being linked

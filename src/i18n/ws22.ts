@@ -155,7 +155,7 @@ const ar: Record<string, string> = {
   "ws22.mt.requests.99": "أُرسل طلب إعادة الفتح للمتابعة",
   "ws22.mt.requests.100": "قبول إعادة الفتح",
   "ws22.mt.requests.101": "سبب قبول إعادة الفتح",
-  "ws22.mt.requests.102": "أُ��يد فتح الطلب",
+  "ws22.mt.requests.102": "أُعيد فتح الطلب",
   "ws22.mt.requests.103": "رفض إعادة الفتح",
   "ws22.mt.requests.104": "سبب رفض إعادة الفتح",
   "ws22.mt.requests.105": "رُفض طلب إعادة الفتح",

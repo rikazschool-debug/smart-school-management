@@ -51,7 +51,7 @@ create or replace function public._gb_can_enter_student(_gb uuid, _student uuid)
 create or replace function public.gb_grant_exception(_gb uuid, _student uuid, _reason text, _until timestamptz) returns uuid language plpgsql security definer set search_path=public as $$
 declare g gradebooks; xid uuid;
 begin
-  select * into g from gradebooks where id=_gb; if g.id is null then raise exception 'السجل غير موجود'; end if;
+  select * into g from gradebooks where id=_gb; if g.id is null then raise exception '��لسجل غير موجود'; end if;
   if not public._gb_admin(g.school_id) then raise exception 'منح استثناء موعد الرصد لمدير المدرسة أو الوكيل فقط'; end if;
   if coalesce(trim(_reason),'')='' then raise exception 'سبب الاستثناء مطلوب'; end if;
   if _until is null or _until <= now() then raise exception 'تاريخ انتهاء الاستثناء يجب أن يكون في المستقبل'; end if;
@@ -363,7 +363,7 @@ begin
   select * into c from grade_corrections where id=_id for update; select * into g from gradebooks where id=c.gradebook_id for update;
   if not public._gb_admin(g.school_id) then raise exception 'قرار التصحيح لمدير المدرسة أو الوكيل فقط'; end if;
   if c.status <> 'pending' then raise exception 'تم البت في الطلب مسبقًا'; end if;
-  if not _approve and coalesce(trim(_note),'')='' then raise exception 'سبب الرفض مطلوب'; end if;
+  if not _approve and coalesce(trim(_note),'')='' then raise exception 'سبب الرفض ��طلوب'; end if;
   update grade_corrections set status=case when _approve then 'approved' else 'rejected' end, decided_by=auth.uid(), decided_at=now(), decision_note=nullif(trim(_note),'') where id=_id;
   if _approve then
     insert into gradebook_entries(gradebook_id, student_id, item_id, status, score, source, entered_by)

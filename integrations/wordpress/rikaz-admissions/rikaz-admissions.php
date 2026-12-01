@@ -213,7 +213,7 @@ function rikaz_adm_page() {
 		echo '<tr><th>عام التقديم</th><td><input class="regular-text" name="year" value="' . esc_attr( $s['year'] ) . '" placeholder="مثال 1448"><p class="description">يُستخدم في القالب المعدّل لمنع التكرار داخل العام نفسه فقط.</p></td></tr></table>';
 		echo '<p><label><input type="checkbox" name="enabled" value="1" ' . checked( ! empty( $s['enabled'] ), true, false ) . '> تفعيل إرسال الطلبات الجديدة فقط من وقت الاعتماد. لا تُرسل الطلبات القديمة أو تُغيّر الصفحة والبريد الحاليان.</label></p>';
 		submit_button( 'حفظ' );
-		echo '</form><h2>آخر الطلبات المرسلة</h2>';
+		echo '</form><h2>آخر الطلبات الم��سلة</h2>';
 		$q = get_posts( array( 'post_type' => RIKAZ_ADM_PT, 'post_status' => 'any', 'posts_per_page' => 50, 'meta_key' => '_rikaz_status' ) );
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="rikaz_adm_retry">';
 		wp_nonce_field( 'rikaz_adm_retry' );

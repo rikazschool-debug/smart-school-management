@@ -223,7 +223,7 @@ export const issueStudentPassword = createServerFn({ method: "POST" })
     const password = tempPassword();
     if (uid) {
       const u = await supabaseAdmin.auth.admin.updateUserById(uid, { password });
-      if (u.error) throw new Error("تعذّر تعيين كلمة المرور");
+      if (u.error) throw new Error("تعذّر ت��يين كلمة المرور");
     } else {
       const c = await supabaseAdmin.auth.admin.createUser({ email: studentLoginEmail(nid), password, email_confirm: true, user_metadata: { full_name: s.full_name } });
       if (c.error || !c.data.user) throw new Error("تعذّر إنشاء الحساب");
@@ -276,7 +276,7 @@ export const createStaffAccount = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: StaffInput) => {
     if (!UUID.test(d?.orgId ?? "")) throw new Error("مؤسسة غير صالحة");
-    if (!Array.isArray(d.schools) || !d.schools.length || !d.schools.every((x) => UUID.test(x))) throw new Error("اختر فرعًا واحدًا على ال��قل");
+    if (!Array.isArray(d.schools) || !d.schools.length || !d.schools.every((x) => UUID.test(x))) throw new Error("اختر فرعًا واحدًا على الأقل");
     if (!Array.isArray(d.roles) || d.roles.length > 20 || !d.roles.every((r) => UUID.test(r.role_id))) throw new Error("أدوار غير صالحة");
     if (!d.reason?.trim()) throw new Error("السبب مطلوب");
     if (d.overrides && (!Array.isArray(d.overrides) || d.overrides.length > 200)) throw new Error("تخصيص غير صالح");

@@ -8,7 +8,7 @@ begin
   select * into r from mt_requests where id=_id for update;
   if r.id is null or not _mt_can_read(_id, me) or not _mt_team(r, me) then raise exception 'غير مصرح' using errcode='42501'; end if;
   if r.status in ('closed','cancelled') then raise exception 'الطلب منتهٍ'; end if;
-  if jsonb_typeof(_lines) <> 'array' or jsonb_array_length(_lines) = 0 or jsonb_array_length(_lines) > 30 then raise exception 'أضف من 1 إلى 30 بندًا'; end if;
+  if jsonb_typeof(_lines) <> 'array' or jsonb_array_length(_lines) = 0 or jsonb_array_length(_lines) > 30 then raise exception 'أضف من 1 إل�� 30 بندًا'; end if;
   for l in select * from jsonb_array_elements(_lines) loop
     i := i + 1;
     if length(btrim(coalesce(l->>'description',''))) < 2 or length(l->>'description') > 200 then raise exception 'وصف البند % مطلوب', i; end if;

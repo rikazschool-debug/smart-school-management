@@ -7,7 +7,7 @@ create function private.sv3_plan_revision(_id uuid,_rev int,_reason text) return
 declare r sv_records; p sv_plan_details; nid uuid; a uuid; begin
 select * into r from sv_records where id=_id for update; select * into p from sv_plan_details where record_id=_id;
 if p.record_id is null or r.status<>'approved' or not private._sv3_record_read(r) or not (is_org_owner(r.org_id) or private._sv_principal(r.school_id) or (r.author_id=auth.uid() and private._sv3_assignment(r.assignment_id,r.school_id))) then raise exception 'مراجعة الخطة للمخول الساري فقط'; end if;
-if r.rev is distinct from _rev or length(trim(coalesce(_reason,'')))<5 then raise exception 'حدد سبب المراجعة وبنسخة سارية'; end if;
+if r.rev is distinct from _rev or length(trim(coalesce(_reason,'')))<5 then raise exception 'حدد سبب المراجعة وبن��خة سارية'; end if;
 if exists(select 1 from sv_plan_details d join sv_records x on x.id=d.record_id where d.revises_id=_id) then raise exception 'توجد مراجعة لهذه النسخة؛ افتحها بدل إنشاء مراجعة أخرى'; end if;
 select x.id into a from private._sv_live(r.school_id) x order by x.ends_at desc limit 1;
 if is_org_owner(r.org_id) or private._sv_principal(r.school_id) then a:=null; end if;

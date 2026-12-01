@@ -42,7 +42,7 @@ async function school(sid: string) {
 }
 const A = await school(S), B = await school(S2);
 const mk = async (sid: string, n: string, sec: any, y: string) => { const id = must(await owner.c.from("students").insert({ school_id: sid, full_name: n, status: "active" }).select("id").single(), "student")!.id as string; must(await admin.from("enrollments").insert({ school_id: sid, student_id: id, section_id: sec, year_id: y, status: "active" }), "enr"); await owner.c.rpc("sf_create_tuition", { _student: id, _year: y }); return id; };
-const P = await mk(S, "سارة ابنة ولي الأمر", A.SEC, A.Y), Q = await mk(S, "نورة طالبة أسرة أخرى", A.SEC, A.Y), R = await mk(S2, "ريم طا��بة الفرع الثاني", B.SEC, B.Y);
+const P = await mk(S, "سارة ابنة ولي الأمر", A.SEC, A.Y), Q = await mk(S, "نورة طالبة أسرة أخرى", A.SEC, A.Y), R = await mk(S2, "ريم طالبة الفرع الثاني", B.SEC, B.Y);
 const GU = must(await admin.from("guardians").insert({ school_id: S, full_name: "ولي أمر تجريبي", user_id: parent.id }).select("id").single(), "guardian")!.id;
 must(await admin.from("memberships").insert({ user_id: parent.id, org_id: org, school_id: S, role: "guardian" }), "m-gu");
 must(await admin.from("student_guardians").insert({ school_id: S, student_id: P, guardian_id: GU, relationship: "father", verified: true, can_follow: true }), "link");

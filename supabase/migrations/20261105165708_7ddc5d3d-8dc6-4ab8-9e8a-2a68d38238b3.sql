@@ -164,7 +164,7 @@ begin
       from hr_pay_runs r join hr_pay_lines l on l.run_id=r.id join hr_employees e on e.id=l.employee_id where r.org_id=_org and r.status='approved' and l.status='included'
         and (fr is null or r.month >= date_trunc('month',fr)::date) and (t is null or r.month <= t) group by 1,2) z;
   when 'R24' then
-    cols := '["الموظف","الرقم","الحالة","الإجمالي","الاستقطاعات","الص��في","استثناء/سبب"]';
+    cols := '["الموظف","الرقم","الحالة","الإجمالي","الاستقطاعات","الصافي","استثناء/سبب"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.full_name,e.employee_no,l.status,l.gross,l.deductions,l.net,coalesce(l.exclude_reason,l.exception::text)) order by e.full_name),'[]'),
       jsonb_build_object('gross',coalesce(sum(l.gross) filter (where l.status='included'),0),'deductions',coalesce(sum(l.deductions) filter (where l.status='included'),0),'net',coalesce(sum(l.net) filter (where l.status='included'),0),
         'run_status',max(r.status),'version',max(r.version),'payment',max(coalesce(r.payment_status,'pending_link')),'excluded',count(*) filter (where l.status<>'included'))
@@ -177,7 +177,7 @@ begin
       into rows from hr_shift_assign a join hr_shifts s on s.id=a.shift_id join hr_employees e on e.id=a.employee_id
       where a.org_id=_org and _hr_at_ok(e.id,'view') and (sch is null or s.school_id=sch) and (fr is null or coalesce(a.end_date,'9999-12-31') >= fr) and (t is null or a.start_date <= t);
   when 'R17','R18','R19' then
-    cols := case _key when 'R18' then '["الموظف","الساعات","المبلغ","من شهر","الحالة","المعتمد"]' else '["الموظف","النوع","التصنيف","المبلغ","من شهر","إلى شهر","الحالة","المعتمد"]' end;
+    cols := case _key when 'R18' then '["الموظف","الساعات","المبلغ","من شهر","الحالة","المعتمد"]' else '["الموظف","النوع","التصنيف","المبلغ","من شهر","إلى شه��","الحالة","المعتمد"]' end;
     select coalesce(jsonb_agg(case when _key='R18' then jsonb_build_array(e.full_name,d.hours,d.amount,d.from_month,d.status,_hr_name(d.approved_by))
         else jsonb_build_array(e.full_name,d.kind,coalesce(d.category,'general'),d.amount,d.from_month,d.to_month,d.status,_hr_name(d.approved_by)) end order by d.created_at desc),'[]'),
       jsonb_build_object('earning',coalesce(sum(d.amount) filter (where d.kind='earning' and d.status='approved'),0),'deduction',coalesce(sum(d.amount) filter (where d.kind='deduction' and d.status='approved'),0),'hours',coalesce(sum(d.hours) filter (where d.status='approved'),0))

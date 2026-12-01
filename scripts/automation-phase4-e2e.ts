@@ -59,7 +59,7 @@ try {
   const fx: Record<string, () => Promise<void>> = {
     "adm.task.overdue": async () => { await task(day(-3)); },
     "adm.request.stale": async () => { const fid = crypto.randomUUID(); await ins("adm_forms", { id: fid, root_id: fid, school_id: S, name: "نموذج", handler_user: pr.id, created_by: owner.id });
-      await ins("adm_requests", { school_id: S, form_id: fid, form_version: 1, form_name: "نموذج", fields: [], answers: {}, handler_user: pr.id, submitted_by: t1.id, status: "submitted", submitted_at: new Date(Date.now() - 3 * 864e5).toISOString() }); },
+      await ins("adm_requests", { school_id: S, form_id: fid, form_version: 1, form_name: "نموذ��", fields: [], answers: {}, handler_user: pr.id, submitted_by: t1.id, status: "submitted", submitted_at: new Date(Date.now() - 3 * 864e5).toISOString() }); },
     "att.student.repeated": async () => { for (const d of [-1, -2, -3]) await ins("attendance_days", { school_id: S, student_id: st.id, date: day(d), status: "absent", source: "manual" }); },
     "fin.due.overdue": async () => { await ins("sf_obligations", { student_id: st.id, school_id: S, year_id: yr.id, term: 1, kind: "tuition", price_snapshot: {}, original: 1000, amount: 1000, status: "pending", due_date: day(-10) }); },
     "fin.collection.low": async () => {},

@@ -68,7 +68,7 @@ export const HR_FIELDS: HrField[] = [
   { key: "mid_name", label: "اسم الوسيط", group: "pay", kind: "text", where: "prof", sensitive: true, template: true, syn: ["الوسيط"] },
   { key: "mid_id", label: "رقم هوية الوسيط", group: "pay", kind: "digits", where: "prof", sensitive: true, template: true, syn: ["هوية الوسيط"] },
   { key: "sponsor_name", label: "اسم الكفيل", group: "docs", kind: "text", where: "prof", sensitive: true, template: true, syn: ["الكفيل"] },
-  { key: "sponsor_no", label: "رقم الكفيل", group: "docs", kind: "text", where: "prof", sensitive: true, template: true, syn: ["رقم الكفيل"] },
+  { key: "sponsor_no", label: "رق�� الكفيل", group: "docs", kind: "text", where: "prof", sensitive: true, template: true, syn: ["رقم الكفيل"] },
   // Rikaz-only (old templates / form)
   { key: "id_type", label: "نوع الهوية", group: "docs", kind: "idtype", where: "prof", sensitive: true, syn: ["id type"] },
   { key: "id_version", label: "رقم النسخة", group: "docs", kind: "text", where: "prof", sensitive: true, syn: ["رقم نسخة الهوية", "id version", "id version number"] },
@@ -104,7 +104,7 @@ export type DateRes = { ok: true; date: string; cal: Cal } | { ok: false; err: s
 export function parseDate(v: unknown, allowHijri: boolean): DateRes {
   if (v == null || String(v).trim() === "") return { ok: true, date: "", cal: null };
   if (typeof v === "number") {
-    if (v < 1 || v > 80000) return { ok: false, err: "رقم تاريخ غير صالح" };
+    if (v < 1 || v > 80000) return { ok: false, err: "رقم تاريخ غير ��الح" };
     const d = new Date(Date.UTC(1899, 11, 30) + Math.round(v) * 86400000);
     return { ok: true, date: d.toISOString().slice(0, 10), cal: "gregorian" };
   }

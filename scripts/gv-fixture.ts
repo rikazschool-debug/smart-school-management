@@ -21,7 +21,7 @@ const env = Object.fromEntries(readFileSync("/dev-server/.env", "utf8").split("\
 const PK = env.VITE_SUPABASE_PUBLISHABLE_KEY;
 const shim = (input: any, init: any = {}) => { const h = new Headers(init.headers); if (h.get("Authorization") === `Bearer ${PK}`) h.delete("Authorization"); h.set("apikey", PK); return fetch(input, { ...init, headers: h }); };
 const run = Date.now(), pw = "Test-" + crypto.randomUUID();
-const NAMES: Record<string, string> = { owner: "مالك مجموعة الزيارات", p1: "مدير مدرسة الزيارات", p2: "مدير المدرسة الأخرى", r1: "موظف الاستقبال", h1: "المعلم ��لمستقبِل", g1: "ولي أمر له ابنان", g2: "ولي أمر ثان" };
+const NAMES: Record<string, string> = { owner: "مالك مجموعة الزيارات", p1: "مدير مدرسة الزيارات", p2: "مدير المدرسة الأخرى", r1: "موظف الاستقبال", h1: "المعلم المستقبِل", g1: "ولي أمر له ابنان", g2: "ولي أمر ثان" };
 const users: Record<string, { id: string; email: string }> = {};
 mkdirSync(DIR, { recursive: true });
 let org = ""; const S: string[] = []; const kids: Record<string, string> = {};
@@ -53,7 +53,7 @@ async function kid(key: string, school: string, name: string, g: string, gid: Re
 const gid: Record<string, string> = {};
 await kid("k1", S[0]!, "سالم الزائر", "g1", gid);
 await kid("k2", S[1]!, "سلمى الزائرة", "g1", gid);
-await kid("k3", S[0]!, "خالد الآخر", "g2", gid);
+await kid("k3", S[0]!, "خا��د الآخر", "g2", gid);
 save();
 console.log("setup ok");
 process.exit(0);
