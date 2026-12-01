@@ -166,7 +166,7 @@ try {
   // ---------- 8-11. events, trips, courses, registration opening ----------
   { const mk = async (kind: string, title: string, by: string, extra: any = {}) => { const it = await ins("evt_items", { org_id: org, school_id: S, kind, title, created_by: by, status: "published", ...extra });
       await ins("evt_sessions", { item_id: it.id, seq: 1, title: "اليوم الأول", starts_at: new Date(Date.now() + 2 * 864e5).toISOString() }); return it; };
-    await mk("general", "حفل", pr.id); await mk("trip", "رحلة", vp.id); await mk("course", "دورة", sa.id);
+    await mk("general", "حفل", pr.id); await mk("trip", "رح��ة", vp.id); await mk("course", "دورة", sa.id);
     await mk("general", "فعالية بعيدة", pr.id).then(async (it) => admin.from("evt_sessions").update({ starts_at: new Date(Date.now() + 20 * 864e5).toISOString() }).eq("item_id", it.id));
     await ins("evt_items", { org_id: org, school_id: S, kind: "course", title: "تسجيل مفتوح", created_by: sa.id, status: "published", reg_opens: ago(1), reg_closes: new Date(Date.now() + 5 * 864e5).toISOString() });
     const ids: string[] = [];

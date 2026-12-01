@@ -327,7 +327,7 @@ declare c record; ex record; blk text; r record; nseq bigint; mid uuid := gen_ra
   if blk is not null then raise exception '%', blk; end if;
   if length(b) > 4000 then raise exception 'الرسالة أطول من 4000 حرف'; end if;
   if b = '' and coalesce(array_length(_files,1),0)=0 then raise exception 'الرسالة فارغة'; end if;
-  if coalesce(array_length(_files,1),0) > 5 then raise exception 'الحد 5 مرفقات للرسالة'; end if;
+  if coalesce(array_length(_files,1),0) > 5 then raise exception 'ال��د 5 مرفقات للرسالة'; end if;
   if (select count(*) from messages m where m.sender_id=auth.uid() and m.created_at > now()-interval '1 minute') >= 20 then raise exception 'أرسلت رسائل كثيرة في وقت قصير، انتظر قليلًا'; end if;
   if _reply_to is not null then
     select * into r from messages m where m.id=_reply_to;
@@ -787,7 +787,7 @@ create or replace function public.revise_circular(_id uuid, _title text, _body t
 declare c record; v int; u uuid; begin
   select * into c from circulars where id=_id for update;
   if c is null or not can_manage_school(c.school_id) then raise exception 'غير مصرح'; end if;
-  if c.status<>'published' then raise exception 'الإصدار المعدّل للتعاميم الم��شورة فقط'; end if;
+  if c.status<>'published' then raise exception 'الإصدار المعدّل للتعاميم المنشورة فقط'; end if;
   v := c.version + 1;
   insert into circular_versions(circular_id, version, title, body, requires_ack, ack_due, audience, published_by) values (_id, v, btrim(_title), coalesce(_body,''), c.requires_ack or coalesce(_requires_new_ack,false), c.ack_due, c.audience, auth.uid());
   update circulars set title=btrim(_title), body=coalesce(_body,''), version=v, requires_ack=c.requires_ack or coalesce(_requires_new_ack,false) where id=_id;

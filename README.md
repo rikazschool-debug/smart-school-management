@@ -1,6 +1,6 @@
 # Smart School Management
 
-مشروع بناء نظام مدرسة لادارة المدارس لكن لا تبنى الان انتظر التعليمات
+��شروع بناء نظام مدرسة لادارة المدارس لكن لا تبنى الان انتظر التعليمات
 
 This project was built with [Lovable](https://lovable.dev).
 

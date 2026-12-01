@@ -132,7 +132,7 @@ begin
   if sc is null or school_org(sc) is distinct from _org then raise exception 'اختر المدرسة'; end if;
   if not _hr_rc_ok(sc,'manage') then raise exception 'غير مصرح بإنشاء احتياج لهذه المدرسة'; end if;
   if length(btrim(coalesce(_p->>'job_title',''))) < 2 then raise exception 'اكتب المسمى الوظيفي'; end if;
-  if length(btrim(coalesce(_p->>'reason',''))) < 3 then raise exception 'اكتب مبرر الاحتياج'; end if;
+  if length(btrim(coalesce(_p->>'reason',''))) < 3 then raise exception 'اكتب مبر�� الاحتياج'; end if;
   if st < 1 or st > 50 then raise exception 'عدد الشواغر بين 1 و50'; end if;
   insert into hr_rc_counters(org_id,n) values(_org,1) on conflict (org_id) do update set n=hr_rc_counters.n+1 returning hr_rc_counters.n into n;
   insert into hr_rc_vacancies(org_id,school_id,ref,job_title,subject,stage,seats,reason,created_by)

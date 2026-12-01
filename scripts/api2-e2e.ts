@@ -30,7 +30,7 @@ const orgs: string[] = [];
 try {
   const owner = await user("owner"), owner2 = await user("owner2"), pr = await user("pr");
   const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة تكامل ٢", _school_name: "مدرسة أ" })).data as string; orgs.push(org);
-  const org2 = (await owner2.c.rpc("create_organization", { _org_name: "مؤسسة أخرى ٢", _school_name: "مدرسة خ" })).data as string; orgs.push(org2);
+  const org2 = (await owner2.c.rpc("create_organization", { _org_name: "مؤسسة أخرى ٢", _school_name: "مدر��ة خ" })).data as string; orgs.push(org2);
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
   const X = (await admin.from("schools").select("id").eq("org_id", org2).single()).data!.id; tr.addSchool(X);
   const bs = await owner.c.rpc("org_school_save", { _org: org, _id: null, _name: "مدرسة ب", _code: null, _city: null, _stage_type: null });

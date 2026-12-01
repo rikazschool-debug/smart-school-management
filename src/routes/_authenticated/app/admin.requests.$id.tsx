@@ -66,7 +66,7 @@ function Req({ role, school }: { role: string; school: string }) { const tt = us
     setBusy(false);
     if (error) {
       toast.error(arabicError(error));
-      if (String(error.message).includes("نافذة أخرى")) q.refetch();
+      if (String(error.message).includes("نافذ�� أخرى")) q.refetch();
       return null;
     }
     toast.success(ok);

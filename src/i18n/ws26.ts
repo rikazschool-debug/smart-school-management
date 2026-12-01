@@ -1249,7 +1249,7 @@ const ar: Dict = {
   "ws26.homework_exam_model.1231": "حدد الإجابة الصحيحة للسؤال {p0}",
   "ws26.homework_exam_model.1232": "أكمل الإجابة النموذجية للسؤال {p0}",
   "ws26.homework_exam_model.1233": "تعذر تحديد علامات الورقة الأربع؛ صوّر الورقة كاملة وبإضاءة واضحة",
-  "ws26.homework_exam_model.1234": "علامات ا��ورقة غير مكتملة",
+  "ws26.homework_exam_model.1234": "علامات الورقة غير مكتملة",
   "ws26.homework_exam_model.1235": "بدون إجابة",
   "ws26.homework_exam_model.1236": "غير محسومة",
   "ws26.homework_exam_model.1237": "النموذج {p0}\n",

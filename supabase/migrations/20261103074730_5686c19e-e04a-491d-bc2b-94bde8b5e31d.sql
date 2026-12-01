@@ -199,7 +199,7 @@ declare t support_tickets; nid uuid; begin
     if not (_recipient=t.assignee or exists(select 1 from memberships m where m.user_id=_recipient and m.is_active and
       ((t.scope='school' and ((m.org_id=t.org_id and m.role='org_owner') or (m.school_id=t.school_id and m.role='principal')))))
       or (t.scope='platform' and exists(select 1 from platform_admins pa where pa.user_id=_recipient))) then
-      raise exception 'المستلم يجب أن يكون المسؤول الحالي أو أحد مديري التذكرة'; end if;
+      raise exception 'المستلم يجب أن يكون المسؤول الحالي أو أحد مديري التذك��ة'; end if;
   else _recipient := null; end if;
   insert into support_notes(ticket_id, author, kind, recipient, body, client_key) values (_ticket, auth.uid(), _kind, _recipient, left(trim(_body),4000), _client_key) returning id into nid;
   perform _support_event(_ticket, case _kind when 'private' then 'note_private' else 'note_team' end, null, null, '{}');

@@ -34,5 +34,5 @@ export function overlaps(start: string | null | undefined, end: string | null | 
 
 export function periodLabel(from: string | null, to: string | null) {
   if (!from && !to) return "كل الفترات";
-  return `الفترة: ${from ?? "البداية"} إلى ${to ?? "اليوم"}`;
+  return `الفترة: ${from ?? "البداي��"} ��لى ${to ?? "اليوم"}`;
 }

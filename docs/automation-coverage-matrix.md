@@ -220,7 +220,7 @@
 | نشر واجب أو اختبار (`edu.homework.published`) | hw_tick يُشعر الطلاب |
 | طلب زيارة ولي أمر (`gv.visit.requested`) | قائم |
 | زيارة صفية مجدولة (`ev.visit.scheduled`) | قائم |
-| نشر الجد��ل المدرسي (`tt.timetable.published`) | إشعار قائم |
+| نشر الجدول المدرسي (`tt.timetable.published`) | إشعار قائم |
 | تكرار فشل طلبات API (`api.requests.failing`) | _api_alert |
 | تجاوز حدود الاستخدام (`api.limit.exceeded`) | _api_alert |
 | نشر تعميم (`comm.circular.published`) | إشعار المستلمين قائم |

@@ -70,7 +70,7 @@ try {
   check("15 return needs a reason", !!nr.error);
   const rt = await pr.c.rpc("cv_decide", { _id: d.data, _approve: false, _reason: "أكمل التوصيات" });
   check("16 principal returns with reason", !rt.error, rt.error);
-  const re = await sup.c.rpc("cv_save", { _id: d.data, _teacher: T[0].id, _date: today, _lesson: "ري��ضيات", _scores: full, _notes: {}, _summary: "توصيات مكتملة", _submit: true });
+  const re = await sup.c.rpc("cv_save", { _id: d.data, _teacher: T[0].id, _date: today, _lesson: "رياضيات", _scores: full, _notes: {}, _summary: "توصيات مكتملة", _submit: true });
   const ap = await pr.c.rpc("cv_decide", { _id: d.data, _approve: true, _reason: null });
   const row = (await admin.from("cv_visits").select("status,decided_by").eq("id", d.data).single()).data;
   check("17 resubmit + principal approves", !re.error && !ap.error && row?.status === "approved" && row.decided_by === pr.id, { re: re.error, ap: ap.error, row });

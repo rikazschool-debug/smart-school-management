@@ -30,7 +30,7 @@ BEGIN
  -- One school closing the shared year cannot be bypassed via another open school.
  BEGIN INSERT INTO sf_discounts(org_id,year_key,name,value_type,value,starts,ends,kind,school_ids)
  VALUES(school_org(sch),'1449/1450','LOCK-SHARED','percent',10,'2020-01-01','2099-12-31','tuition','{}'); RAISE EXCEPTION 'FAIL shared closed discount';
- EXCEPTION WHEN insufficient_privilege THEN IF SQLERRM NOT LIKE '%العام مغلق%' THEN RAISE; END IF; r:=r||E'\n9 PASS shared discount cannot change closed school'; END;
+ EXCEPTION WHEN insufficient_privilege THEN IF SQLERRM NOT LIKE '%العام م��لق%' THEN RAISE; END IF; r:=r||E'\n9 PASS shared discount cannot change closed school'; END;
  UPDATE academic_years SET status='current',is_current=true WHERE id=current_year;
  PERFORM set_config('role','authenticated',true);
  FOR row IN SELECT * FROM (VALUES(sch,current_year),(sch,next_year),('de63e722-3005-4897-8f89-f13c47d94378'::uuid,'260f0392-0235-4018-8190-55b3e2f2d6da'::uuid),('de63e722-3005-4897-8f89-f13c47d94378'::uuid,'9d3259d2-2d18-4a7e-9c2c-468df7087fba'::uuid)) x(s,y)
