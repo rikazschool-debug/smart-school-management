@@ -30,7 +30,7 @@ begin
   end if;
   c := _wa_conv_ok(_conv);
   if not _wa_act_ok(c, case _kind when 'template' then 'send_template' else 'run_bot' end) then
-    raise exception '%', case _kind when 'template' then 'لا تملك صلاحية ��إرسال قوالب واتساب» لهذه المحادثة' else 'لا تملك صلاحية «تشغيل بوت واتساب» لهذه المحادثة' end using errcode='42501'; end if;
+    raise exception '%', case _kind when 'template' then 'لا تملك صلاحية «إرسال قوالب واتساب» لهذه المحادثة' else 'لا تملك صلاحية «تشغيل بوت واتساب» لهذه المحادثة' end using errcode='42501'; end if;
   perform 1 from wa_conversations where id=c.id for update;
   if exists(select 1 from wa_actions where conversation_id=c.id and kind=_kind and status in ('pending','unknown') and created_at > now() - interval '10 minutes') then
     raise exception '%', case _kind when 'template' then 'يوجد إرسال قالب لم تتأكد نت��جت�� بعد؛ راجع المحادثة قبل الإعادة' else 'يوجد تشغيل بوت لم تتأكد نتيجته بعد؛ راجع المحادثة قبل الإعادة' end; end if;

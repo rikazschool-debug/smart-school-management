@@ -20,7 +20,7 @@ for (const acc of DEMO_ACCOUNTS.filter((d) => !d.template)) {
 const existing = await a.from("organizations").select("id").eq("name", "مجموعة ركاز التجريبية").maybeSingle();
 if (existing.data) { console.log("demo org exists"); process.exit(0); }
 
-const org = must(await a.from("organizations").insert({ name: "مج��وع�� ركاز التجريبية", created_by: ids["org_owner"] }).select().single());
+const org = must(await a.from("organizations").insert({ name: "مجموعة ركاز التجريبية", created_by: ids["org_owner"] }).select().single());
 const school = must(await a.from("schools").insert({ org_id: org.id, name: "مدرسة ركاز النموذجية", city: "الرياض", stage_type: "متوسط" }).select().single());
 const S = school.id;
 await a.from("platform_admins").upsert({ user_id: ids["platform_admin"] });

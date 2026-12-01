@@ -26,7 +26,7 @@ create function public._sf_create_tuition2(_student uuid,_year uuid,_source text
  return n; end$$;
 
 create or replace function public._sf_create_tuition(_student uuid,_year uuid) returns void language plpgsql security definer set search_path=public as $$begin
- if _sf_create_tuition2(_student,_year,'manual') is null then raise exception 'الرسوم الدراسية غير مهيأة ��و غير معتمدة'; end if; end$$;
+ if _sf_create_tuition2(_student,_year,'manual') is null then raise exception 'الرسوم الدراسية غير مهيأة أو غير معتمدة'; end if; end$$;
 
 -- Automatic creation on placement; never blocks the placement itself.
 create function public._sf_enroll_trg() returns trigger language plpgsql security definer set search_path=public as $$
@@ -146,7 +146,7 @@ create function public.perm_catalog() returns jsonb language sql stable security
  with b as (select _perm_catalog_v_sf() c offset 0)
  select jsonb_set(c,'{sections}',(select coalesce(jsonb_agg(case when s->>'key'='accounting_info' then s||jsonb_build_object('locked_reason','المحاسبة العامة تبقى في وافق؛ رسوم الطلاب تُمنح من «رسوم الطلاب والنقل».') else s end),'[]') from jsonb_array_elements(c->'sections') s)
   || $j$[{"key":"student_finance","label":"رسوم الطلاب والنقل","parent":"finance","actions":["view","collect","discount","transport","export"],"scopes":["branch","org"],
-  "labels":{"view":"عرض الحسابات المالية للطلاب","collect":"تسجيل السداد","discount":"تطبيق الخصومات المعتمدة","transport":"تسجيل اشتراكات النقل","export":"كشوف الحساب والتصدير"}}]$j$::jsonb) from b $$;
+  "labels":{"view":"عرض الحسابات المالية للطلاب","collect":"��سجيل السداد","discount":"تطبيق الخصومات المعتمدة","transport":"تسجيل اشتراكات النقل","export":"كشوف الحساب والتصدير"}}]$j$::jsonb) from b $$;
 
 revoke all on function public._sf_terms(uuid,uuid),public._sf_create_tuition2(uuid,uuid,text),public._sf_enroll_trg(),public._sf_bulk_rows(uuid,uuid,uuid,uuid[]),public._sf_dirs(text) from public,anon,authenticated;
 revoke all on function public.sf_bulk_preview(uuid,uuid,uuid,uuid[]),public.sf_bulk_apply(uuid,uuid,uuid,uuid[]),public.sf_bus_occupancy(uuid,uuid,integer),public.sf_siblings(uuid,uuid),public.perm_catalog() from public,anon;

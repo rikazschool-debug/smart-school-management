@@ -29,7 +29,7 @@ export function statementLines(fins: R[], f: { term?: number | undefined; kind?:
       const after = (a: R, when: unknown) => ids.has(a["obligation_id"]) || (since.has(a["obligation_id"]) && String(when ?? "") >= String(since.get(a["obligation_id"])));
       const allocs = (c["allocations"] as R[]) ?? [];
       const paid = allocs.filter((a) => after(a, c["created_at"])).reduce((s, a) => s + num(a["amount"]), 0);
-      if (paid) raw.push({ date: String(c["paid_at"] ?? c["created_at"] ?? ""), at: String(c["created_at"] ?? ""), student: name, text: `سداد${c["ref"] ? ` (${String(c["ref"])})` : ""}`, debit: 0, credit: paid });
+      if (paid) raw.push({ date: String(c["paid_at"] ?? c["created_at"] ?? ""), at: String(c["created_at"] ?? ""), student: name, text: `سدا��${c["ref"] ? ` (${String(c["ref"])})` : ""}`, debit: 0, credit: paid });
       const back = c["status"] === "reversed" ? allocs.filter((a) => after(a, c["updated_at"] ?? c["created_at"])).reduce((s, a) => s + num(a["amount"]), 0) : 0;
       if (back) raw.push({ date: String(c["updated_at"] ?? c["created_at"] ?? ""), at: String(c["updated_at"] ?? c["created_at"] ?? ""), student: name, text: "إلغاء سداد", debit: back, credit: 0 });
     }

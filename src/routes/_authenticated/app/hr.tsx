@@ -43,7 +43,7 @@ export const Route = createFileRoute("/_authenticated/app/hr")({
     ...(s["add"] ? { add: "1" } : {}),
     ...(s["imp"] ? { imp: "1" } : {}),
   }),
-  head: () => ({ meta: [{ title: "الموارد البشرية — ركاز" }, { name: "description", content: "ملفات الموظفين وتعييناتهم في مدارس المؤسسة." }, { property: "og:title", content: "الموارد البشرية — ركاز" }, { property: "og:description", content: "ملفات الموظفين والدوام والخدمات الوظيفية والتقارير في ركاز." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "الم��ارد البشرية — ركاز" }, { name: "description", content: "ملفات الموظفين وتعييناتهم في مدارس المؤسسة." }, { property: "og:title", content: "الموارد البشرية — ركاز" }, { property: "og:description", content: "ملفات الموظفين والدوام والخدمات الوظيفية والتقارير في ركاز." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

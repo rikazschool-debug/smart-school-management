@@ -61,7 +61,7 @@ try {
   const L1 = g.lines[0].id, L2 = g.lines[1].id;
   const exp = (cl: any, ls: any[]) => cl.rpc("pc_expense_save", { _org: org, _id: null, _d: { own_funds: true, school_id: A, purchase_date: today, description: "شراء قرطاسية", supplier: "مورد " + Math.random().toString(36).slice(2, 6), purchase_request_id: N, lines: ls }, _rev: 0, _key: k() });
   const by2 = await exp(off2.c, [{ description: "أقلام", amount: 8, need_line_id: L1, qty: 4 }]);
-  const over = await exp(off.c, [{ description: "أقل��م", amount: 30, need_line_id: L1, qty: 15 }]);
+  const over = await exp(off.c, [{ description: "أقلام", amount: 30, need_line_id: L1, qty: 15 }]);
   const dup = await exp(off.c, [{ description: "أقلام", amount: 4, need_line_id: L1, qty: 2 }, { description: "أقلام", amount: 4, need_line_id: L1, qty: 2 }]);
   check("6 only the assigned officer links invoices; over-quantity and duplicate line refused", !!by2.error && !!over.error && !!dup.error, [by2.error, over.error, dup.error]);
   const e1 = await exp(off.c, [{ description: "أقلام", amount: 12, need_line_id: L1, qty: 6 }, { description: "دفاتر", amount: 50, need_line_id: L2, qty: 5 }]);
