@@ -12,7 +12,7 @@ import { LoadingState, ErrorState } from "@/components/states";
 import { arabicError } from "@/lib/session";
 
 export const RESP_KIND: Record<string, string> = {
-  accountant: "المحاسب المسؤول", maintenance: "مسؤول الصيانة", transport: "مسؤول النقل", hr: "مسؤول الموارد البشرية", documents: "مسؤول الوثا��ق",
+  accountant: "المحاسب المسؤول", maintenance: "مسؤول الصيانة", transport: "مسؤول النقل", hr: "مسؤول الموارد البشرية", documents: "مسؤول الوثائق",
 };
 type Resp = { kind: string; user_id: string | null; name: string | null; active: boolean };
 

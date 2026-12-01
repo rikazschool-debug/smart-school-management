@@ -94,7 +94,7 @@ drop policy "rikaz files upload" on storage.objects;
 create policy "rikaz files upload" on storage.objects for insert to authenticated with check(bucket_id='rikaz-files' and exists(select 1 from public.files f where f.storage_path=objects.name and f.uploaded_by=auth.uid() and (f.source_type<>'sv_evidence' or public.can_read_file(f.id))));
 create function public.sv3_followup_save(_recommendation uuid,_p jsonb) returns uuid language plpgsql security definer set search_path=public as $$
  declare r sv_recommendations; v sv_scheduled_visits; id uuid; imp text:=coalesce(_p->>'impact','not_measured'); begin select * into r from sv_recommendations where sv_recommendations.id=_recommendation; select * into v from sv_scheduled_visits where sv_scheduled_visits.id=r.visit_id;
- if not private._sv3_visit_work(v) then raise exception 'جلسة المتابعة للمخول في نطاق الزيارة'; end if;
+ if not private._sv3_visit_work(v) then raise exception 'جلسة المتابعة للم��ول في نطاق الزيارة'; end if;
  if nullif(_p->>'held_on','') is null or length(trim(coalesce(_p->>'notes','')))<3 or imp not in ('not_measured','not_met','partial','met') or (imp<>'not_measured' and length(trim(coalesce(_p->>'evidence','')))<3) then raise exception 'سجّل الموعد والملاحظة؛ إثبات الأثر يحتاج دليلًا'; end if;
  insert into sv_followup_sessions(recommendation_id,held_on,notes,evidence,impact,author_id) values(r.id,(_p->>'held_on')::date,_p->>'notes',_p->>'evidence',imp,auth.uid()) returning sv_followup_sessions.id into id;
  perform private._sv_ev(v.org_id,v.school_id,'scheduled_visit',v.id,'followup',jsonb_build_object('id',id,'recommendation_id',r.id)); return id; end $$;

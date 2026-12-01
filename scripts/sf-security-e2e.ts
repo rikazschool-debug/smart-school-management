@@ -48,7 +48,7 @@ try {
   // every financial write, as one callable list
   const writes = (c: any): [string, () => Promise<any>][] => [
     ["sf_collect", () => payBy(c, 10)],
-    ["sf_reverse", () => c.rpc("sf_reverse", { _student: P, _collection: col, _reason: "محاولة إلغاء" })],
+    ["sf_reverse", () => c.rpc("sf_reverse", { _student: P, _collection: col, _reason: "مح��ولة إلغاء" })],
     ["sf_override", () => c.rpc("sf_override", { _student: P, _action: "discount_edit", _id: ob, _amount: 1, _reason: "محاولة" })],
     ["sf_setup_save", () => c.rpc("sf_setup_save", { _school: S, _kind: "price", _p: { id: PRICE, term1: 1, term2: 1, status: "approved" } })],
     ["sf_reprice_apply", () => c.rpc("sf_reprice_apply", { _price: PRICE, _mode: "selected", _students: [P], _reason: "محاولة" })],

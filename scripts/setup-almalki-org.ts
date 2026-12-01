@@ -11,7 +11,7 @@ const SITE = "https://clever-campus-collective.lovable.app";
 const BRANCHES = [
   { name: "مدارس الضاحية الأهلية للبنين", city: "بنين", form: "الضاحية (بنين)" },
   { name: "مدارس الضاحية الأهلية للبنات", city: "بنين وبنات", form: "الضاحية (بنات)" },
-  { name: "مدارس أجيال المعالى الاهلية", city: "بنين وبنات", form: "أجيال المعالي" },
+  { name: "مدارس أجيال المعالى الاهلية", city: "بنين وبن��ت", form: "أجيال المعالي" },
   { name: "مدارس قناديل الشرق الاهلية", city: "بنين وبنات", form: "قناديل الشرق" },
 ];
 const chk = (r: any) => { if (r.error) throw r.error; return r.data; };

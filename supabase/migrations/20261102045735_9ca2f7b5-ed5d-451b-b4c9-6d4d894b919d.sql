@@ -68,7 +68,7 @@ create or replace function public.build_absence_review(_school uuid, _date date)
 declare p attendance_policies; res jsonb;
 begin
   if not (public.att_gate(_school) or public.att_approver(_school)) then raise exception 'غير مصرح'; end if;
-  if _date > public.school_today() then raise exception 'لا يمك�� إعداد مراجعة ليوم قادم'; end if;
+  if _date > public.school_today() then raise exception 'لا يمكن إعداد مراجعة ليوم قادم'; end if;
   p := public.attendance_policy(_school, _date);
   if p.id is null or not public.att_is_school_day(p, _date) then raise exception 'ليس يوم دراسة'; end if;
   if _date = public.school_today() and (now() at time zone 'Asia/Riyadh')::time < p.absence_review_at then raise exception 'تُعد قائمة المراجعة بعد الساعة %', to_char(p.absence_review_at,'HH24:MI'); end if;

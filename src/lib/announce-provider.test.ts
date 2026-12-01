@@ -36,7 +36,7 @@ describe("VPS speech permissions", () => {
         data: { text: "اختبار", school, pickup },
         context: { userId: "qa", supabase: { rpc } },
       }),
-    ).rejects.toThrow("لم ي��د");
+    ).rejects.toThrow("لم يعد");
     expect(f).not.toHaveBeenCalled();
   });
   it("generates only the current server-authorized student call, ignoring injected client text", async () => {
