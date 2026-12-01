@@ -2,7 +2,7 @@
 import { num } from "./labels";
 type R = Record<string, unknown>;
 export type StatementLine = { date: string; student: string; text: string; debit: number; credit: number; balance: number };
-const KIND: Record<string, string> = { tuition: "الرسوم الدراسية", transport: "النقل المدرسي" };
+const KIND: Record<string, string> = { tuition: "الرسوم الدراسية", transport: "المواصلات" };
 const TERM = (t: unknown) => (Number(t) === 1 ? "الفصل الأول" : "الفصل الثاني");
 
 export function statementLines(fins: R[], f: { term?: number | undefined; kind?: string | undefined; from?: string | undefined; to?: string | undefined } = {}) {

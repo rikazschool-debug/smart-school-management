@@ -99,7 +99,7 @@ export type NavKey =
 
 /** Owner home is split into four sections; each section shows only its own side menu. */
 export type OwnerSection = "school_admin" | "evaluation" | "admissions" | "finance" | "student_accounts" | "operations" | "maintenance" | "hr" | "users" | "hub" | "support" | "calls";
-export const OWNER_SECTION_LABELS: Record<OwnerSection, string> = trLabels({ school_admin: "إدارة المدارس", evaluation: "نظام التقييم الشامل", admissions: "القبول والتسجيل", finance: "العهد والمشتريات", student_accounts: "حسابات الطلاب", operations: "النقل المدرسي وصيانة المركبات", maintenance: "إدارة صيانة المباني", hr: "الموارد البشرية", users: "المستخدمون والصلاحيات", hub: "إدارة الإشعارات", support: "الدعم الفني والمساعدة", calls: "المكالمات الهاتفية" });
+export const OWNER_SECTION_LABELS: Record<OwnerSection, string> = trLabels({ school_admin: "إدارة المدارس", evaluation: "نظام التقييم الشامل", admissions: "القبول والتسجيل", finance: "العهد والمشتريات", student_accounts: "حسابات الطلاب", operations: "المواصلات وصيانة المركبات", maintenance: "إدارة العقارات وصيانة المباني", hr: "الموارد البشرية", users: "المستخدمون والصلاحيات", hub: "إدارة الإشعارات", support: "الدعم الفني والمساعدة", calls: "المكالمات الهاتفية" });
 const OWNER_SECTION_KEYS: Record<OwnerSection, NavKey[]> = {
   school_admin: ["school_home", "schools", "academic", "teachers", "courses", "students", "guardians", "tags", "classrooms", "homework", "tests", "student_guidance", "gifted_care", "remedial_plans", "supervision", "results", "schedule", "attendance", "pickup", "station", "admin", "duties", "meetings", "communication", "comm_groups", "circulars", "comm_manage", "chat_settings", "admissions", "org_docs", "school_map", "family_visits", "health", "events", "collaboration", "reports"],
   // evaluation is its own owner section: only its sub-menu (guardians, visits, monthly, forms) shows inside it
@@ -224,7 +224,7 @@ export const NAV_LABELS: Partial<Record<NavKey, string>> = trLabels({
   classrooms: "الفصول الرقمية", virtual: "الحصص الافتراضية", homework: "مذكرة الواجبات", grades: "أرشيف الدرجات الفصلية", results: "النتائج", schedule: "الجدول المدرسي",
   attendance: "المواظبة والاستئذان", station: "المسح والبوابة والنداء", pickup: "الخروج والاستئذان", admin: "التكليفات", duties: "المناوبات", meetings: "الاجتماعات",
   communication: "التواصل", circulars: "التعاميم", comm_groups: "المجموعات", comm_manage: "إدارة المجموعات", notifications: "الإشعارات", support: "الدعم والمساعدة", calls: "المكالمات الهاتفية",
-  procurement: "المشتريات والعهد", school_home: "لوحة المدرسة", maintenance: "إدارة صيانة المباني", bus_maintenance: "إدارة تشغيل وصيانة الباصات", admissions: "القبول والتسجيل",
+  procurement: "المشتريات والعهد", school_home: "لوحة المدرسة", maintenance: "إدارة العقارات وصيانة المباني", bus_maintenance: "إدارة المواصلات وصيانة المركبات", admissions: "القبول والتسجيل",
 });
 
 /** Shared menu label; it does not grant directory access. Teachers keep the teaching-only label. */

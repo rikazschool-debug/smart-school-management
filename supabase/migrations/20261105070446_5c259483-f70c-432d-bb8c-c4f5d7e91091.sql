@@ -435,7 +435,7 @@ end $$;
 create or replace function public.hr_att_self_punch(_org uuid, _key text) returns jsonb language plpgsql security definer set search_path=public as $$
 declare emp uuid := _hr_me_emp(_org); t timestamptz := now(); k text;
 begin
-  if emp is null or not _hr_lv_self(emp) then raise exception 'غير مصرح'; end if;
+  if emp is null or not _hr_lv_self(emp) then raise exception 'غير م��رح'; end if;
   if not coalesce((select allow_self_punch from hr_att_settings where org_id=_org),false) then raise exception 'تسجيل الحضور من الجوال غير مفعّل لمؤسستك'; end if;
   if _hr_at_closed(_hr_emp_school(emp),_hr_today()) then raise exception 'يوم الحضور مغلق'; end if;
   k := 'mobile:' || left(btrim(coalesce(_key,'')),120);

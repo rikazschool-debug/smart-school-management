@@ -3,7 +3,7 @@ import { recordRow, RECORD_HEADERS } from "./attendance";
 
 describe("attendance records export row", () => {
   it("labels a class-sheet record as «كشف الفصل»", () => {
-    expect(recordRow({ status: "present", source: "class" })[6]).toBe("كشف ا��فصل");
+    expect(recordRow({ status: "present", source: "class" })[6]).toBe("كشف الفصل");
   });
   it("labels in_school_absent with its Arabic status (not blank)", () => {
     expect(recordRow({ status: "in_school_absent", source: "class" })[3]).toBe("دخل المدرسة ولم يحضر الفصل");

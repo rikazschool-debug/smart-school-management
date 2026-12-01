@@ -46,7 +46,7 @@ function Page() { const t = useT();
           </div>} />
         {active.orgId && <>
           <Section title={t("w28.934")} desc={t("w28.2173")}><BranchesOverview orgId={active.orgId} kind="school" /></Section>
-          <Section title={t("w28.1622")} desc={t("w28.2174")} className="mt-8"><BranchesOverview orgId={active.orgId} kind="branch" /></Section>
+          <Section title={t("w28.branches_other")} desc={t("w28.2174")} className="mt-8"><BranchesOverview orgId={active.orgId} kind="branch" /></Section>
         </>}
       </>
     );

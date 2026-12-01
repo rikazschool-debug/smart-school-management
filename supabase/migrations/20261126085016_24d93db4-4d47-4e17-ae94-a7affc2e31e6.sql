@@ -64,7 +64,7 @@ insert into public.au_variables(event_code,key,label,type,options,source,lookup,
  ('ds.student_accounts','credit','الرصيد الدائن','number',null,'_sf_balance.credit',null,'SAR','{agg}'),
  ('ds.student_accounts','paid_pct','نسبة السداد','percent',null,'paid / net',null,null,'{agg}'),
  ('ds.student_accounts','next_due','تاريخ الاستحقاق القادم','date',null,'sf_obligations.due_date',null,null,'{family}'),
- ('ds.student_accounts','days_overdue','مدة التأخير (أيام)','number',null,'اليوم - أقدم استحقاق متأخر',null,'days','{agg}'),
+ ('ds.student_accounts','days_overdue','مدة التأخير (أيام)','number',null,'اليوم - أقدم است��قاق متأخر',null,'days','{agg}'),
 
  ('ds.org_docs','doc','الوثيقة','uuid',null,'org_docs.id','org_docs',null,'{}'),
  ('ds.org_docs','scope','نطاق الوثيقة','status','{school,central}','org_docs.school_id',null,null,'{group}'),
@@ -115,7 +115,7 @@ insert into public.au_variables(event_code,key,label,type,options,source,lookup,
  ('ds.maintenance','days_late','مدة التأخير (أيام)','number',null,'اليوم - موعد التنفيذ للطلبات المفتوحة',null,'days','{agg}'),
  ('ds.maintenance','progress','نسبة الإنجاز','percent',null,'mt_requests.progress',null,null,'{agg}'),
  ('ds.maintenance','school','المدرسة أو الموقع','uuid',null,'mt_requests.school_id','schools',null,'{group}'),
- ('ds.maintenance','school_name','اسم المدرس��','text',null,'schools.name',null,null,'{}'),
+ ('ds.maintenance','school_name','اسم المدرسة','text',null,'schools.name',null,null,'{}'),
  ('ds.maintenance','handler','المسؤول عن الطلب','uuid',null,'mt_requests.assignee_id','staff',null,'{group}'),
  ('ds.maintenance','has_handler','له مسؤول','bool',null,'assignee_id is not null',null,null,'{group}'),
  ('ds.maintenance','requester','منشئ الطلب','uuid',null,'mt_requests.requested_by','staff',null,'{}'),
@@ -184,7 +184,7 @@ insert into public.au_sources(key,api_key,event_code,menu,sub,label,service,perm
   '[{"key":"repeat","label":"تكرار معالجة السجل نفسه","type":"choice","options":[{"v":"once","l":"مرة واحدة لكل تاريخ انتهاء"},{"v":"daily","l":"مرة يوميًا كحد أقصى"},{"v":"weekly","l":"مرة أسبوعيًا كحد أقصى"},{"v":"monthly","l":"مرة شهريًا كحد أقصى"}],"default":"once"}]',
   '[{"f":"file_id","why":"المرفق يُفتح بروابط موقعة فقط"},{"f":"owner","why":"لا يوجد حقل مسؤول بعد — المرحلة C"}]','wired',null,1000),
  ('student_absence','attendance','ds.student_absence','شؤون الطلاب','الحضور والمواظبة','غياب الطلاب (لكل طالب)','attendance_days (تعريفات نظام الحضور)','{attendance}','school','[{"to":"students"},{"to":"sections","via":"enrollments"}]',
-  '[{"key":"range","label":"الفترة","type":"choice","options":[{"v":"last_days","l":"آخر عدد من الأيام"},{"v":"term","l":"الفصل الدراسي الحالي"},{"v":"year","l":"العام الدراسي الحالي"},{"v":"custom","l":"فترة محددة"}],"default":"last_days"},{"key":"days","label":"عدد الأيام","type":"number","min":1,"max":180,"default":30},{"key":"from","label":"من تاريخ","type":"date"},{"key":"to","label":"إلى تاريخ","type":"date"},{"key":"repeat","label":"تكرار معالجة السجل نفسه","type":"choice","options":[{"v":"once","l":"مرة واحدة للفترة"},{"v":"daily","l":"مرة يوميًا كحد أقصى"},{"v":"weekly","l":"مرة أسبوعيًا كحد أقصى"},{"v":"monthly","l":"مرة شهريًا كحد أقصى"}],"default":"weekly"}]',
+  '[{"key":"range","label":"الفترة","type":"choice","options":[{"v":"last_days","l":"آخر عدد من الأيام"},{"v":"term","l":"الفصل الدراسي الحالي"},{"v":"year","l":"العام الدراسي الحالي"},{"v":"custom","l":"فترة محددة"}],"default":"last_days"},{"key":"days","label":"عدد الأيام","type":"number","min":1,"max":180,"default":30},{"key":"from","label":"من تاريخ","type":"date"},{"key":"to","label":"إلى تاريخ","type":"date"},{"key":"repeat","label":"تكرار معالجة السجل نفسه","type":"choice","options":[{"v":"once","l":"مرة واحدة للفترة"},{"v":"daily","l":"مرة يوميًا كحد أقصى"},{"v":"weekly","l":"مرة أسبوع��ًا كحد أقصى"},{"v":"monthly","l":"مرة شهريًا كحد أقصى"}],"default":"weekly"}]',
   '[{"f":"note","why":"ملاحظات حرة"},{"f":"escalation_note","why":"مل��حظات حرة"}]','wired',null,1000),
  ('maintenance','building_maintenance','ds.maintenance','الصيانة','طلبات الصيانة','صيانة المباني والمركبات','mt_requests','{maint_school,maint_bus}','school','[{"to":"mt_categories"},{"to":"buses","via":"bus_id"}]',
   '[{"key":"repeat","label":"تكرار معالجة السجل نفسه","type":"choice","options":[{"v":"once","l":"مرة واحدة لكل موعد تنفيذ"},{"v":"daily","l":"مرة يوميًا كحد أقصى"},{"v":"weekly","l":"مرة أسبوعيًا كحد أقصى"},{"v":"monthly","l":"مرة شهريًا كحد أقصى"}],"default":"once"}]',
@@ -217,7 +217,7 @@ select 'api:'||(c->>'key'), c->>'key', coalesce(c->>'menu','—'), c->>'sub', co
   when c->>'key' in ('guardians','enrollments','hr_assignments','staff') then 'علاقة داخل المصادر المرتبطة (ولي الأمر، الشعبة، التكليف الوظيفي، الموظفون)'
   when c->>'key' in ('inbox_requests') then 'قرارات اعتماد بشرية لطلبات واردة؛ لا تُؤتمت'
   when c->>'key' in ('authorized_pickups') then 'بيانات المفوضين بالاستلام حساسة أمنيًا'
-  when c->>'key' in ('classrooms') then 'م��توى الفصول الرقمية خاص بالمشاركين'
+  when c->>'key' in ('classrooms') then 'محتوى الفصول الرقمية خاص بالمشاركين'
   when c->>'key' in ('health_stats','guardian_visit_stats','class_visit_stats','guardian_rating_stats','reports') then 'مصدر مجمّع؛ يحتاج خدمة تجميع بحد أدنى للعدد قبل استخدامه في الأتمتة'
   when c->>'key' in ('schools','academic_years','terms','stages','grades','sections','departments','subjects','leave_types','maint_categories','hr_holidays','fee_prices','school_buildings','school_rooms','schedule_rooms','timetable_slots','admin_forms','duty_posts') then 'قائمة اختيار (مرجع) تُستخدم داخل الشروط'
   else 'مؤهل للربط في الدفعات التالية' end

@@ -30,7 +30,7 @@ try {
     const f = r.fields.map((x: any) => `${x.s ? "●" : ""}\`${x.k}\``).join(" ");
     L.push(`| ${r.area === "central" ? "الإدارة المركزية" : "المدارس"} | ${r.menu} | ${r.sub ?? ""} | ${r.label} (\`${r.key}\`) | \`${r.endpoint}\` | ${ops} | ${f} | ${r.psec ?? "—"} | ${[r.note, r.approval].filter(Boolean).join("؛ ")} |`);
   }
-  L.push("", "## تغطية أقس��م المنصة", "", "| القسم | الحالة | الموارد / سبب الاستبعاد |", "|---|---|---|");
+  L.push("", "## تغطية أقسام المنصة", "", "| القسم | الحالة | الموارد / سبب الاستبعاد |", "|---|---|---|");
   const lab = Object.fromEntries(res.map((r) => [r.key, r.label]));
   for (const x of cov) L.push(`| ${x.label} (\`${x.section}\`) | ${x.status === "covered" ? (x.withheld ? "مغطى جزئيًا" : "مغطى") : "مستبعد"} | ${x.status === "covered" ? x.resources.map((k: string) => lab[k] ?? k).join("، ") + (x.withheld ? ` — محجوب: ${x.withheld}` : "") : x.excluded} |`);
   if (d.unregistered.length) { L.push("", "## أقسام غير مسجلة", ""); for (const x of d.unregistered) L.push(`- ${x.label} (\`${x.section}\`)`); }

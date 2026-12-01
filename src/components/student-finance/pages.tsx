@@ -107,7 +107,7 @@ export function TransportAccounts({ schoolId, yearId }: { schoolId: string; year
 }
 
 const ADJ_LABEL: Record<string, string> = lazyMap(() => ({ reprice: tx("sf.415"), discount_edit: tx("sf.144"), discount_remove: tx("sf.416"), exception_clear: tx("sf.417"), transport_edit: tx("sf.418"), transport_exempt: tx("sf.419"), transport_cancel: tx("sf.420"), collection_reverse: tx("sf.421"), credit_apply: tx("sf.422"), credit_refund: tx("sf.423"), carry_apply: tx("sf.424") }));
-/** «التسويات المالية»: read-only register of the approved adjustments already logged in sf_events (no new write path). */
+/** «��لتسويات المالية»: read-only register of the approved adjustments already logged in sf_events (no new write path). */
 export function Adjustments({ schoolId, yearId }: { schoolId: string; yearId: string }) { const tx = useT();
   const q = useRpc("sf_adjustments", schoolId, yearId); const match = useStudentSearch(schoolId);
   const [s, setS] = useState(""); const [k, setK] = useState(""); const [d, setD] = useState<Row | null>(null);

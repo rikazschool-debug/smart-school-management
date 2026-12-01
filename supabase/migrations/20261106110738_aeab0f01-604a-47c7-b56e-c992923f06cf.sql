@@ -118,7 +118,7 @@ declare m adm_meetings; x record; picks uuid[]; begin
   if m.scope='org' and not section_enabled(m.org_id,'comm_hub') then raise exception 'بوابة الإشعارات والاجتماعات معلّقة لهذه المؤسسة' using errcode='42501'; end if;
   if m.audience is not null then
     select coalesce(array_agg(user_id),'{}') into picks from adm_meeting_members where meeting_id=_id and via='pick';
-    if _adm_meet_fp(m.audience, picks) is distinct from m.audience_fp then raise exception 'تغيّرت قائمة المدعوين منذ المعاينة؛ أعد المعاينة ثم أرسل'; end if;
+    if _adm_meet_fp(m.audience, picks) is distinct from m.audience_fp then raise exception 'تغيّرت قائمة المدعوي�� منذ المعاينة؛ أعد المعاينة ثم أرسل'; end if;
   end if;
   if not exists(select 1 from adm_meeting_members where meeting_id=_id) then raise exception 'أضف مشاركًا واحدًا على الأقل'; end if;
   update adm_meetings set status='scheduled', sent_at=now(), rev=rev + 1, updated_at=now() where id=_id;
@@ -222,7 +222,7 @@ declare m adm_meetings; mem uuid[]; old uuid[]; nid uuid; p uuid; ts timestamptz
   if sc = 'org' and not is_org_owner(org) then raise exception 'الاجتماع بين الفروع لمالك المؤسسة فقط'; end if;
   if sc = 'org' and not section_enabled(org,'comm_hub') then raise exception 'بوابة الإشعارات والاجتماعات معلّقة لهذه المؤسسة' using errcode='42501'; end if;
   md := coalesce(_d->>'mode', m.mode, 'in_person');
-  if md not in ('in_person','virtual') then raise exception 'نوع اجتم��ع غير صالح'; end if;
+  if md not in ('in_person','virtual') then raise exception 'نوع اجتماع غير صالح'; end if;
   if coalesce(btrim(_d->>'title'),'') = '' then raise exception 'اكتب عنوان الاجتماع'; end if;
   ts := (_d->>'starts_at')::timestamptz; if ts is null then raise exception 'حدد موعد الاجتماع'; end if;
   dur := coalesce((_d->>'duration_min')::int, 60);

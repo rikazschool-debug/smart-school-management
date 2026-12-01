@@ -7,7 +7,7 @@ it("fills only the selected subject name and requires a fresh grade after stage 
   render(<SubjectPresetPicker onSelect={fill} />);
   fireEvent.change(screen.getByLabelText("المرحلة"), { target: { value: "المتوسطة" } });
   fireEvent.change(screen.getByLabelText("الصف / المستوى"), { target: { value: "ثالث" } });
-  fireEvent.change(screen.getByLabelText("المقرر الجاهز"), { target: { value: "التفكير الناقد" } });
+  fireEvent.change(screen.getByLabelText("المقرر الجا��ز"), { target: { value: "التفكير الناقد" } });
   expect(fill).toHaveBeenLastCalledWith("التفكير الناقد");
   fireEvent.change(screen.getByLabelText("المرحلة"), { target: { value: "رياض الأطفال" } });
   expect(screen.getByLabelText("الصف / المستوى")).toHaveValue("");

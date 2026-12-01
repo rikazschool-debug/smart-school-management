@@ -39,7 +39,7 @@ try {
   const b = must(await admin.from("schools").insert({ org_id: org, name: "فرع خارج التفويض" }).select("id").single()).id;
   tr.addSchool(a); tr.addSchool(b);
   must(await admin.from("memberships").insert([{ org_id: org, school_id: a, user_id: delegate.id, role: "nurse" }, { org_id: org, school_id: b, user_id: delegate.id, role: "nurse" }, { org_id: org, school_id: a, user_id: other.id, role: "teacher" }]));
-  const override = (section: string, action: string, effect: string | null) => owner.c.rpc("perm_override_set", { _org: org, _user: delegate.id, _section: section, _action: action, _effect: effect, _scope: effect === "grant" ? "branch" : null, _reason: "تج��بة التفويض" });
+  const override = (section: string, action: string, effect: string | null) => owner.c.rpc("perm_override_set", { _org: org, _user: delegate.id, _section: section, _action: action, _effect: effect, _scope: effect === "grant" ? "branch" : null, _reason: "تجربة التفويض" });
   const catalog = must(await owner.c.rpc("perm_catalog"));
   for (const s of ["academic_years", "academic_terms", "academic_stages", "academic_grades", "academic_sections", "academic_departments", "academic_subjects", "academic_scopes", "course_setup", "course_assignments", "admin_tasks", "admin_requests", "admin_forms", "schedule_drafts", "schedule_day", "schedule_rooms", "schedule_loads", "schedule_requirements", "schedule_availability", "schedule_sub_policy", "duty_rosters", "duty_setup"]) {
     check(`${s} real view/action catalog`, catalog.sections.some((x: { key: string; actions: string[]; locked_reason?: string }) => x.key === s && x.actions.includes("view") && x.actions.length > 1 && !x.locked_reason));

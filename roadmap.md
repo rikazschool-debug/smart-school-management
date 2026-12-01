@@ -180,3 +180,10 @@
 - [x] One school/year selection; expandable stages with scoped atomic add and duplicate protection.
 - [x] Shared school/year structure and section options; preserve historic allocations, no unconfigured fallback.
 - [x] Two-school/two-year server 20/20, signed-in browser 10/10, RLS 96/96, offered-grades 8/8, model 3/3; desktop/mobile screenshots and docs/year-structure-results-20261201.md. Test only, no publishing/messages.
+
+## طلبات Dec 1 2026
+- [x] إعادة تسمية النقل/الباصات → المواصلات وصيانة المركبات، وصيانة المباني → العقارات وصيانة المباني
+- [x] «الفروع» → «الفروع الأخرى» في لوحة المدرسة
+- [x] لوحة جانبية لتفاصيل الرصيد السابق (دراسي/مواصلات، المبلغ، حساب ولي الأمر)
+- [ ] قسم العقارات (سكني/تجاري) — ينتظر تأكيد الحقول؛ قاعدة الاختبار أولاً
+- [ ] نقل قسم «المدارس والفروع» في القائمة الجانبية أسفل لوحة التحكم — ينتظر توضيح

@@ -38,7 +38,7 @@ for (const c of catalog) { const s = byApi.get(c.key); L.push(`| ${c.menu} | ${t
 L.push("", "## المصادر الداخلية غير المصنفة كمورد API مستقل", "", "| المصدر | الحدث | الحالة | السبب / الخدمة |", "|---|---|---|---|");
 for (const s of sources.filter((s) => !String(s.key).startsWith("api:"))) L.push(`| ${txt(s.label)} | ${txt(s.event_code ?? s.key)} | ${state[s.status] ?? txt(s.status)} | ${txt(s.reason ?? s.service)} |`);
 L.push("", "## قنوات الاتصال", "", "| القناة | الجاهزية | ملاحظات |", "|---|---|---|");
-for (const c of channels) L.push(`| ${c.label} | ${c.readiness === "ready" ? "جاهزة" : c.readiness === "simulation" ? "محاكاة فقط" : "غير جاهزة"} | ${txt(c.note)} |`);
+for (const c of channels) L.push(`| ${c.label} | ${c.readiness === "ready" ? "جاهزة" : c.readiness === "simulation" ? "م��اكاة فقط" : "غير جاهزة"} | ${txt(c.note)} |`);
 const wired = [...new Set(wiring.map((w) => w.event_code))].sort();
 L.push("", "## التفاعل بعد حفظ المعاملة", "", `التفاعل خلال دورة العامل التالي مربوط حاليًا لـ${wired.length} مصدرًا من ${sources.filter((s) => s.status === "tested").length} مصدر بيانات مختبر. بقية المصادر تبقى على المسح المجدول؛ التغطية الفورية الكاملة غير مكتملة.`, "", ...wired.map((s) => `- \`${s}\``), "",
   "## التعايش مع الوظائف القائمة", "", "اختلاف القناة أو القالب وحده لا يبرر تكرار المطالبة. ��بقى الأحداث التي تنبه عليها الخدمات القائمة محجوبة؛ المسارات التشغيلية المختلفة تستخدم مصادر البيانات مع ضوابط الصلاحيات والأولوية والحدود. الربط المشترك للمطالبة المالية مع خدمة الرسوم مختبَر؛ لا يدّعي هذا الجدول اختبار كل قناة مع كل وظيفة قائمة.", "", "| الحدث المغلق | الخدمة القائمة |", "|---|---|");

@@ -4,6 +4,7 @@ import { db, type Row } from "@/components/crud-page";
 import { LoadingState } from "@/components/states";
 import { selectCls } from "@/components/ui/native-select";
 import { Input } from "@/components/ui/input";
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { ReceiptButtons } from "./finance-tools";
 import { StatementButton } from "./statement";
 import { arabicError } from "@/lib/session";
@@ -35,6 +36,7 @@ export function FamilyFinance() { const tx = useT();
   const [year, setYear] = useState<string | null>(null);
   const q = useFamilyFinance(year);
   const [open, setOpen] = useState<string | null>(null);
+  const [prevOpen, setPrevOpen] = useState(false);
   if (q.isLoading) return <LoadingState />;
   if (q.error) return <p className="rounded-xl border bg-muted/30 p-4 text-sm text-muted-foreground">{(q.error as { code?: string }).code === "42501" ? tx("sf.050") : arabicError(q.error)}</p>;
   const kids = q.data?.children ?? [];
@@ -62,7 +64,8 @@ export function FamilyFinance() { const tx = useT();
           <span className="flex flex-wrap gap-2">{yearsList.length > 1 ? <select aria-label={tx("sf.063")} className={selectCls("min-w-40", true)} value={shownYear} onChange={(e) => setYear(e.target.value)}>{yearsList.map((y) => <option key={y} value={y}>{fy(y)}</option>)}</select> : shownYear && <span className="rounded-full bg-secondary px-3 py-1 text-sm font-bold text-primary">{fy(shownYear)}</span>}
             {kids.length > 1 && <StatementButton fins={kids} title={tx("sf.064")} />}</span></div>
         {!kids.length ? <p className="text-sm text-muted-foreground">{tx("sf.093")}</p> : <>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-6">{kpis.map(([l, v]) => <div key={l} className="rounded-xl border bg-card p-3"><div className="text-xs text-muted-foreground">{l}</div><div className="mt-1 font-bold">{v}</div></div>)}</div>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-6">{kpis.map(([l, v], i) => i === 8 ? <button key={l} type="button" onClick={() => setPrevOpen(true)} className="rounded-xl border bg-card p-3 text-start transition-colors hover:border-primary"><div className="text-xs text-muted-foreground">{l}</div><div className="mt-1 font-bold text-primary underline-offset-4 hover:underline">{v}</div></button> : <div key={l} className="rounded-xl border bg-card p-3"><div className="text-xs text-muted-foreground">{l}</div><div className="mt-1 font-bold">{v}</div></div>)}</div>
+          <PreviousSheet open={prevOpen} onOpenChange={setPrevOpen} kids={kids} />
           <p className="text-xs text-muted-foreground">{tx("sf.m02", { p0: latest ? fmtDateTime(latest) : "—" })}</p>
           <ul className="space-y-2">{kids.map((f) => {
             const id = String(f.student["id"]); const os = live(f); const pr = prevSum(f, "remaining"); const placed = f.student["placed"] !== false;
@@ -137,4 +140,21 @@ function FamilyReceipts({ kids }: { kids: Fin[] }) { const tx = useT();
             <td className="p-2">{r["status"] === "cancelled" ? tx("sf.090") : tx("sf.091")}</td><td className="p-2"><ReceiptButtons r={r} /></td></tr>; })}
       </tbody></table></div>}
   </section>;
+}
+
+/** «الرصيد السابق» details: each carried balance with its kind (tuition/transport), amount and the guardian account it belongs to. */
+function PreviousSheet({ open, onOpenChange, kids }: { open: boolean; onOpenChange: (o: boolean) => void; kids: Fin[] }) {
+  const rows = kids.flatMap((f) => (f.previous ?? []).map((p) => ({ f, p })));
+  return <Sheet open={open} onOpenChange={onOpenChange}>
+    <SheetContent side="left" className="w-full overflow-y-auto sm:max-w-md" dir="rtl">
+      <SheetHeader><SheetTitle>تفاصيل الرصيد السابق</SheetTitle></SheetHeader>
+      {!rows.length ? <p className="mt-4 text-sm text-muted-foreground">لا يوجد رصيد سابق.</p> : <ul className="mt-4 space-y-3">{rows.map(({ f, p }) => {
+        const b = p.obligation.balance; const credit = num(b.credit) > 0;
+        return <li key={p.carry_id} className="space-y-1 rounded-xl border bg-card p-3 text-sm">
+          <div className="flex items-center justify-between gap-2"><span className="font-semibold">{KIND_LABEL[String(p.obligation.kind)] ?? String(p.obligation.kind)}</span><span className={credit ? "font-bold text-emerald-600" : "font-bold text-destructive"}>{money(credit ? num(b.credit) : num(b.remaining))}</span></div>
+          <div className="text-xs text-muted-foreground">{credit ? "رصيد دائن (لصالح ولي الأمر)" : "رصيد مدين متبقٍ"} · {fy(p.year)} · {p.school}{p.days_late ? ` · متأخر ${p.days_late} يومًا` : ""}</div>
+          <div className="text-xs">حساب ولي الأمر: <span className="font-medium">{String(f.student["name"])}</span>{f.student["guardian_name"] ? ` — ${String(f.student["guardian_name"])}` : ""}</div>
+        </li>; })}</ul>}
+    </SheetContent>
+  </Sheet>;
 }

@@ -163,7 +163,7 @@ ${staff ? "" : "- المستخدم ولي أمر/طالب: أجب فقط عن ب
 - named_students فيه الحساب الكامل للطالب المذكور بالاسم من المصدر المالي لركاز: fees لكل بند (النوع، الفصل، تاريخ الاستحقاق due_date، قبل الخصم، الخصم، الصافي، المسدد، المتبقي، overdue = متأخر)، discounts (sibling_discount = خصم إخوة)، transport، previous_balances (أرصدة الأعوام السابقة: مدين على الطالب أو دائن له)، totals، last_payment (آخر عملية سداد)، receipts (سندات القبض).
 - إذا سُئلت عن رسوم طالب فاعرض لكل بند: الأصل والخصم والصافي والمسدد والمتبقي، ثم الإجمالي من totals كما هو.
 - للأسرة: children حساب كل ابن، وfamily_total هو الإجمالي المجمع للأبناء؛ انقله كما هو ولا تجمع بنفسك.
-- العام الدراسي المعروض هو academic_year؛ اذكره في الإجابة. إن سُئلت عن عام غير موجو�� في available_years فقل إنه غير متاح.
+- العام الدراسي المعروض هو academic_year؛ اذكره في الإجابة. إن سُئلت عن عام غير موجود في available_years فقل إنه غير متاح.
 - الرصيد الدائن (credit_available) رصيد للطالب وليس دَينًا عليه، ولا يُحسب سدادًا نقديًا.
 - ارفض بلطف أي سؤال خارج المنصة أو خارج صلاحيات هذا المستخدم (أخبار، برمجة، مواضيع عامة...)، ولا تذكر أي طالب غير وارد في السجلات.
 - الأعداد count هي العدد الكلي، وrows عينة قد تكون مقتطعة.
@@ -195,7 +195,7 @@ ${JSON.stringify(facts).slice(0, 30000)}`;
       if (!next(res)) break;
       if (i === 0 && res?.status !== 404) { await new Promise((r) => setTimeout(r, 800)); res = await call(m, 20000); if (!next(res)) break; }
     }
-    if (!res) return { error: "تأخر رد المساعد، حاول مرة أخرى" };
+    if (!res) return { error: "تأخر رد المساعد، حاول مرة أخ��ى" };
     if (!res.ok) {
       const detail = await res.text().catch(() => "");
       console.error("sanad gemini HTTP", res.status, detail.slice(0, 300));

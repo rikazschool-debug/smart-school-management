@@ -135,7 +135,7 @@ try {
   const dim = new Date(Date.UTC(+M0.slice(0, 4), +M0.slice(5, 7), 0)).getUTCDate();
   check("proration policy: basic 5000 × 15/" + dim, !pr1.error && gl(r, MT).items.some((i: any) => i.source === "contract" && Number(i.amount) === Math.round(5000 * 15 / dim * 100) / 100) && !gl(r, MT).blockers.length, [pr1.error, gl(r, MT)]);
   const IO = (await mn.c.rpc("hr_pay_item_save", { _org: org, _id: null, _name: "عمل إضافي", _kind: "earning", _active: true })).data;
-  const OT = (await mn.c.rpc("hr_decision_save", { _org: org, _p: { employee_id: MT, item_id: IO, category: "overtime", hours: 10, mode: "once", from_month: M0, reason: "ساعات معتمدة من الحضور" } })).data;
+  const OT = (await mn.c.rpc("hr_decision_save", { _org: org, _p: { employee_id: MT, item_id: IO, category: "overtime", hours: 10, mode: "once", from_month: M0, reason: "ساعات مع��مد�� من الحضور" } })).data;
   const pen = await mn.c.rpc("hr_decision_save", { _org: org, _p: { employee_id: MT, item_id: IO, category: "penalty", amount: 50, mode: "once", from_month: M0, reason: "جزاء" } }); check("penalty must use a deduction item", has(pen, "استقطاع"), pen.error);
   await mapr.c.rpc("hr_decision_act", { _id: OT, _rev: 1, _action: "approve", _reason: null });
   await reGet();
