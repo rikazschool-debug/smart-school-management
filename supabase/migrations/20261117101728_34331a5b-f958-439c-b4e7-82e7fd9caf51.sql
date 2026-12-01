@@ -84,7 +84,7 @@ begin perform private._sv3_record_guard(_id,false); result:=public._sv_rec_get_s
 do $mig$
 declare v1 sv_forms; src_moe jsonb; src_etec jsonb; src_lf jsonb; spec jsonb; src jsonb; k text;
 begin
-  src_moe := jsonb_build_object('kind','saudi','issuer','وزارة التعليم','title','النموذج الإشرافي في ضوء تمكين المدرسة','version','الإصدار الثاني 1446هـ',
+  src_moe := jsonb_build_object('kind','saudi','issuer','وزارة التعليم','title','النموذج الإشرافي في ضوء تمكين المدرس��','version','الإصدار الثاني 1446هـ',
     'url','https://www.moe.gov.sa/media/uploads/93/93360b271632bd063826c5f17390a2e8ed522f89897b200fae1a6210523cbc51.pdf','checked_on','2026-11-17');
   src_etec := jsonb_build_object('kind','saudi','issuer','هيئة تقويم التعليم والتدريب','title','معايير التقويم والاعتماد المدرسي','version','لم يُتحقق من رقم الإصدار النافذ من الوثيقة الأصلية',
     'url','https://se.etec.gov.sa/','checked_on','2026-11-17');
@@ -124,7 +124,7 @@ begin
      {"key":"recs","label":"التوصيات","type":"recs","required":true,"help":"رتّب التوصيات حسب الأولوية، ولكل توصية موعد متابعة."},
      {"key":"sup_notes","label":"ملاحظات داخلية للمشرف","type":"textarea","private":true,"help":"لا تظهر في نسخة المعلم ولا في طباعته."}]}]}$j$::jsonb;
   src := jsonb_build_object('type','internal','note','نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة دون ادعاء اعتماد رسمي أو توافق كامل.',
-    'refs', jsonb_build_array(src_moe || jsonb_build_object('use','توجيه الزيارة نحو الدعم والتمكين ضمن مجال «التدريس»','limits','لم تُنسخ أدوات الوثيقة؛ ب��ود الملاحظة وسلّمها صياغة داخلية.'),
+    'refs', jsonb_build_array(src_moe || jsonb_build_object('use','توجيه الزيارة نحو الدعم والتمكين ضمن مجال «التدريس»','limits','لم تُنسخ أدوات الوثيقة؛ بنود الملاحظة وسلّمها صياغة داخلية.'),
       src_etec || jsonb_build_object('use','اتجاه الممارسات الصفية الملاحظة في مجال «التعليم والتعلم»','limits','استرشادي؛ ليس أداة التقويم الخارجي ولا مؤشراتها.')));
   select * into v1 from sv_forms where org_id is null and key='support_visit' and version=1;
   insert into sv_forms(org_id, school_id, key, version, title, purpose, kind, source, spec, roles, acceptance, outputs, status, based_on, created_by, updated_by, published_at)
@@ -173,7 +173,7 @@ begin
      {"key":"apply_first","label":"ما الذي ستطبقه أولًا؟","type":"textarea"},
      {"key":"comments","label":"ملاحظات أخرى","type":"textarea","help":"لا تظهر النصوص الحرة في ملخص الإدارة."}]}]}$j$::jsonb;
   src := jsonb_build_object('type','internal','note','نموذج داخلي من إعداد ركاز يقيس رضا المشارك وملاءمة البرنامج فقط، ولا يقيس التعلم أو التطبيق أو الأثر.',
-    'refs', jsonb_build_array(src_lf || jsonb_build_object('use','معيار Evidence: فصل الرضا عن التعلم والتطبيق والأثر في تقويم التطوير المهني','limits','ممارسة دولية استرشادية؛ الأسئلة صياغة داخلية.')));
+    'refs', jsonb_build_array(src_lf || jsonb_build_object('use','معيار Evidence: فصل الرضا عن التعلم والتطبيق والأثر في تقويم التطوير المهني','limits','ممارسة دولية استرشادية؛ الأسئلة ��ياغة داخلية.')));
   select * into v1 from sv_forms where org_id is null and key='program_eval' and version=1;
   insert into sv_forms(org_id, school_id, key, version, title, purpose, kind, source, spec, roles, acceptance, outputs, status, based_on, created_by, updated_by, published_at)
   values (null, null, 'program_eval', 2, 'تقييم البرنامج التدريبي', 'رأي المشارك في ملاءمة البرنامج وفرص التطبيق، بأسئلة منفصلة على مقياس واحد وتعليقات اختيارية. يقيس الرضا فقط، وهو منفصل عن الحضور والتعلم والتطبيق والأثر.',

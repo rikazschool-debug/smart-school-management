@@ -623,7 +623,7 @@ const ar: Dict = {
   "ws26.guidance_agenda.605": "ما نُفّذ في الجلسة",
   "ws26.guidance_agenda.606": "حجز الموعد",
   "ws26.guidance_agenda.607": "حفظ الجلسة",
-  "ws26.guidance_agenda.608": "تُحفظ الجلسة الجماعية سطرًا مستقلًا داخل ك�� حالة؛ ملاحظات كل طالب تبقى في حالته فقط.",
+  "ws26.guidance_agenda.608": "تُحفظ الجلسة الجماعية سطرًا مستقلًا داخل كل حالة؛ ملاحظات كل طالب تبقى في حالته فقط.",
   "ws26.guidance_referral_wizard.609": "سبب الإحالة والملاحظات",
   "ws26.guidance_referral_wizard.610": "مراجعة وإرسال",
   "ws26.guidance_referral_wizard.611": "إحالة — {p0}",

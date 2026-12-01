@@ -755,7 +755,7 @@ const ar: Record<string, string> = {
   "ws22.pc.requests.35": "تأكيد صرف تعزيز {amount} إلى {holder}؟",
   "ws22.pc.requests.36": "سُجّل صرف التعزيز",
   "ws22.pc.requests.37": " بمبلغ {amount}",
-  "ws22.pc.requests.38": "اع��ماد {kind} {ref}{amount}؟",
+  "ws22.pc.requests.38": "اعتماد {kind} {ref}{amount}؟",
   "ws22.pc.requests.39": "الطلبات",
   "ws22.pc.requests.40": " (عجز)",
   "ws22.pc.requests.41": " (زيادة)",

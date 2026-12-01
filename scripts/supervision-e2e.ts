@@ -115,7 +115,7 @@ async function main() {
   check("assignment shortened (edit logged)", !shorten.error, shorten.error);
   const inWin = await sup2.c.rpc("sv_rec_save", { _id: null, _rev: null, _p: { school_id: A, form_key: "work_review", teacher_id: te2.id, data: { work_kind: "تحضير" } } }); check("work inside window allowed", !inWin.error, inWin.error);
   await sleep(7000);
-  const after = await sup2.c.rpc("sv_rec_save", { _id: inWin.data, _rev: 1, _p: { data: { work_kind: "ا��تب��ر" } } }); check("edit after assignment end refused", err(after, /صلاحية/), after.error);
+  const after = await sup2.c.rpc("sv_rec_save", { _id: inWin.data, _rev: 1, _p: { data: { work_kind: "اختبار" } } }); check("edit after assignment end refused", err(after, /صلاحية/), after.error);
   const readAfter = await sup2.c.rpc("sv_rec_get", { _id: inWin.data }); check("ex-supervisor loses read access immediately", err(readAfter), readAfter.error);
   const kept = await pr.c.rpc("sv_rec_get", { _id: inWin.data }); check("record kept and attributed to its author", !kept.error && (kept.data as any).author === "أ. ريم مشرفة ثانية" && (kept.data as any).needs_handover === true, kept);
   const ev = must(await pr.c.rpc("sv_asg_events", { _id: s2.id }), "events") as any[]; check("assignment change log has create+update", ev.some((e) => e.action === "update") && ev.some((e) => e.action === "create"), ev.map((e) => e.action));

@@ -245,7 +245,7 @@ begin
     for u in select distinct m.user_id from memberships m where m.is_active and m.role in ('principal','vice_principal') and m.school_id=coalesce(t.school_id,_hr_emp_school(_emp)) loop
       perform _notify(u, coalesce(t.school_id,_hr_emp_school(_emp)), 'substitution',
         case when added > 0 then 'إجازة معلم معتمدة — تحتاج تعيين بديل' else 'تغيّرت إجازة معلم — راجع البدلاء' end,
-        coalesce(nm,e.full_name) || case when _from is not null then ' ' || _from || ' ← ' || _to else ' (أُلغيت)' end || case when kept > 0 then ' · ' || kept || ' يوم عليه بديل معيّن: ألغِ البديل إن لم يعد لازمًا' else '' end,
+        coalesce(nm,e.full_name) || case when _from is not null then ' ' || _from || ' ← ' || _to else ' (أُلغيت)' end || case when kept > 0 then ' · ' || kept || ' يوم عل��ه بديل معيّن: ألغِ البديل إن لم يعد لازمًا' else '' end,
         '/app/schedule?tab=subs', 'hr-lv-abs:' || coalesce(_new,_old) || ':' || coalesce(_from::text,'x') || ':' || coalesce(_to::text,'x'));
     end loop;
   end if;
@@ -613,7 +613,7 @@ begin
   if r.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
   if r.status <> 'approved' or r.actual_end is not null then raise exception 'تسجيل العودة لإجازة معتمدة لم تُسجل عودتها'; end if;
   if _back is null or _back <= r.start_date or _back > r.end_date then raise exception 'تاريخ العودة يجب أن يكون بعد بداية الإجازة وحتى نهايتها'; end if;
-  if _back > _hr_today() then raise exception 'لا تُسجل عودة في تاريخ لاحق'; end if;
+  if _back > _hr_today() then raise exception 'لا تُس��ل عودة في تاريخ لاحق'; end if;
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر سبب العودة المبكرة'; end if;
   select * into p from hr_leave_policies where id=r.policy_id;
   d := _hr_lv_days(r.org_id, r.start_date, _back - 1, coalesce(p.count_mode,'calendar'));
