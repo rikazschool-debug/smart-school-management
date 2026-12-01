@@ -361,7 +361,7 @@ begin
   elsif _action='transfer' then
     t := nullif(_p->>'school','')::uuid;
     if t is null or t = a.school_id or school_org(t) is distinct from a.org_id or not exists(select 1 from schools where id=t and is_active) then raise exception 'اختر فرعًا آخر نشطًا من المؤسسة نفسها'; end if;
-    if reason is null then raise exception 'سبب التحويل مطلوب'; end if;
+    if reason is null then raise exception 'سبب التحويل م��لو��'; end if;
     dflt := nullif((select defaults->>t::text from ad_settings where org_id=a.org_id),'')::uuid;
     if dflt is not null and not (_ad_ok(dflt,t,'view') or _ad_ok(dflt,t,'view_branch')) then dflt := null; end if;
     update ad_applications set school_id=t, assignee=dflt where id=_id;

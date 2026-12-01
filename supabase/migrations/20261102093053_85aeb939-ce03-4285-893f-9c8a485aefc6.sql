@@ -33,7 +33,7 @@ declare co record; r jsonb; begin
   if _kind='homework' then
     select coalesce(jsonb_agg(x), '[]') into r from (select jsonb_build_object('الواجب', h.title, 'الحالة', h.status, 'الإتاحة', to_char(h.available_from at time zone 'Asia/Riyadh', 'YYYY-MM-DD HH24:MI'),
       'الموعد', to_char(h.due_at at time zone 'Asia/Riyadh', 'YYYY-MM-DD HH24:MI'), 'المستهدفون', (select count(*) from homework_targets t where t.homework_id=h.id and t.removed_at is null),
-      '��لّموا', (select count(*) from homework_submissions s join homework_targets t on t.homework_id=s.homework_id and t.student_id=s.student_id and t.removed_at is null where s.homework_id=h.id and s.attempt_count>0),
+      'سلّموا', (select count(*) from homework_submissions s join homework_targets t on t.homework_id=s.homework_id and t.student_id=s.student_id and t.removed_at is null where s.homework_id=h.id and s.attempt_count>0),
       'نتائج ظاهرة', (select count(*) from homework_grades g where g.homework_id=h.id and g.published_at is not null)) x
       from homework h where h.course_id=_course and hw_staff(h.id) order by h.due_at) q;
   elsif _kind='submissions' then

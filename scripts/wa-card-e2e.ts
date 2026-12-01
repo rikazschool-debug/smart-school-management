@@ -33,7 +33,7 @@ try {
   ok("authorized: contact card opens", !ca.error, ca.error?.message);
   ok("authorized: card shows A as the assigned employee", (ca.data as any)?.assignee?.user_id === A.id);
   ok("authorized: tickets hidden (platform-only)", (ca.data as any)?.tickets === null);
-  ok("authorized: internal note saved", !(await A.c.rpc("wa_note_add", { _conv: mine, _body: "ملاح��ة اختبار" })).error);
+  ok("authorized: internal note saved", !(await A.c.rpc("wa_note_add", { _conv: mine, _body: "ملاحظة اختبار" })).error);
   ok("authorized: tag saved", !(await A.c.rpc("wa_tag_set", { _conv: mine, _name: `e2e-${run}`, _on: true })).error);
   const ca2 = (await A.c.rpc("wa_contact_card", { _conv: mine })).data as any;
   ok("note shows writer + time", ca2?.notes?.[0]?.body === "ملاحظة اختبار" && !!ca2.notes[0].at && !!ca2.notes[0].by);

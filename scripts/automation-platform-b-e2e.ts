@@ -65,7 +65,7 @@ try {
     const st = must(await owner.c.from("stages").insert({ school_id: s, name: "الثانوية" }).select("id").single(), "stage")!.id;
     const g = must(await owner.c.from("grades").insert({ school_id: s, stage_id: st, name: "أول" }).select("id").single(), "grade")!.id;
     const t = must(await owner.c.from("terms").insert({ school_id: s, year_id: y, name: "الفصل الدراسي الأول", start_date: "2026-08-01", end_date: "2027-01-15" }).select("id").single(), "term")!.id;
-    const t2 = must(await owner.c.from("terms").insert({ school_id: s, year_id: y, name: "الفصل الدراسي الثاني", start_date: "2027-01-16", end_date: "2027-07-31" }).select("id").single(), "term2")!.id;
+    const t2 = must(await owner.c.from("terms").insert({ school_id: s, year_id: y, name: "ال��صل الدراسي الثاني", start_date: "2027-01-16", end_date: "2027-07-31" }).select("id").single(), "term2")!.id;
     const sec = must(await owner.c.from("sections").insert({ school_id: s, grade_id: g, year_id: y, term_id: t, name: "أ " + tag, capacity: 40 }).select("id").single(), "section")!.id;
     const sec2 = must(await owner.c.from("sections").insert({ school_id: s, grade_id: g, year_id: y, term_id: t2, name: "ب " + tag, capacity: 40 }).select("id").single(), "section2")!.id;
     return { st, g, sec, sec2 };

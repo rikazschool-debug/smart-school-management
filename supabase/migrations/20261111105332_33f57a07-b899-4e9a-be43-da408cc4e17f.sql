@@ -24,7 +24,7 @@ declare st students; sc sections; current_id uuid; result_id uuid; old_section u
 begin
  if auth.uid() is null then raise exception 'غير مصرح' using errcode='42501'; end if;
  select * into st from students where id=_student for update;
- if st.id is null or not can_place_students(st.school_id) then raise exception 'ليست ��ديك صلاحية تسكين الطالب' using errcode='42501'; end if;
+ if st.id is null or not can_place_students(st.school_id) then raise exception 'ليست لديك صلاحية تسكين الطالب' using errcode='42501'; end if;
  select * into sc from sections where id=_section;
  if sc.id is null or sc.school_id<>st.school_id then raise exception 'الطالب والشعبة يجب أن يكونا في نفس المدرسة'; end if;
  select id,section_id into current_id,old_section from enrollments where student_id=st.id and year_id=sc.year_id and status='active' for update;

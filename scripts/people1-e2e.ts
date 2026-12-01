@@ -76,7 +76,7 @@ try {
   const sameT = await admin.from("teachers").select("id, full_name, display_name").eq("full_name", "خالد عبدالله سعد العتيبي").eq("school_id", B).single();
   check("official full name kept separately", sameT.data?.full_name === "خالد عبدالله سعد العتيبي");
   const hr2 = await owner.c.rpc("hr_employee_save", { _org: org, _id: E.data, _p: { full_name: "خالد عبدالله سعد العتيبي", status: "active", display_name: "أبو عبدالله" } });
-  check("HR edit sets display name", !hr2.error && (await admin.from("hr_employees").select("display_name").eq("id", E.data).single()).data!.display_name === "��بو عبدالله", hr2.error);
+  check("HR edit sets display name", !hr2.error && (await admin.from("hr_employees").select("display_name").eq("id", E.data).single()).data!.display_name === "أبو عبدالله", hr2.error);
   check("…and the same person's teacher record follows", (await admin.from("teachers").select("display_name").eq("user_id", multi.id).single()).data!.display_name === "أبو عبدالله");
 
   // concurrency: two different people claim the same typed name at once → exactly one wins

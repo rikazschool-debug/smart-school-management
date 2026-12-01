@@ -72,7 +72,7 @@ begin
     on conflict do nothing;
   perform _adm_log(c.school_id, 'meeting', mid, case when _id is null then 'vc_scheduled' else 'vc_updated' end, jsonb_build_object('course', _course, 'teacher', _teacher, 'starts_at', _starts));
   nm := to_char(_starts at time zone 'Asia/Riyadh', 'YYYY-MM-DD HH24:MI');
-  perform _notify(x.user_id, c.school_id, 'virtual_class', 'حصة افتراضية: ' || left(t, 120), nm || ' — ' || _duration || ' دقيقة', '/app/virtual-classes?s=' || mid, 'vc:' || mid || ':' || coalesce(_rev, 0))
+  perform _notify(x.user_id, c.school_id, 'virtual_class', 'حصة افتراضية: ' || left(t, 120), nm || ' — ' || _duration || ' ��قيقة', '/app/virtual-classes?s=' || mid, 'vc:' || mid || ':' || coalesce(_rev, 0))
     from (select user_id from adm_meeting_members where meeting_id=mid union select _teacher) x;
   return mid;
 end $f$;

@@ -234,7 +234,7 @@ begin
   if (select school_id from sections where id=new.section_id) <> new.school_id
      or (select school_id from subjects where id=new.subject_id) <> new.school_id
      or (select year_id from sections where id=new.section_id) <> new.year_id then
-    raise exception 'المادة والشعبة والسنة يجب أن تتبع نفس المدرسة والسنة'; end if;
+    raise exception 'المادة والشعبة وال��نة يجب أن تتبع نفس المدرسة والسنة'; end if;
   return new; end $$;
 create trigger course_check before insert or update on public.courses for each row execute function public.check_course();
 
