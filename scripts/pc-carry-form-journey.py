@@ -45,7 +45,7 @@ async def main():
         row=ow.get_by_label("اسم الحقل").last.locator("xpath=..")
         await row.get_by_label("إلزامي").check()
         await ow.screenshot(path=str(S/"5_form_builder.png"))
-        await ow.get_by_role("button",name="نشر",exact=True).click(); await dialog_ok(ow,"إضافة رقم أمر العمل")
+        await ow.get_by_role("button",name="نشر",exact=True).click(); await dialog_ok(ow,"إضافة رقم أمر ا��عمل")
         tf=await ow.inner_text("main"); await ow.screenshot(path=str(S/"6_published.png"))
         chk("4 owner publishes form version with the new required field","الإصدار 1" in tf or "منشور" in tf, "")
         # officer enters an invoice in the grid

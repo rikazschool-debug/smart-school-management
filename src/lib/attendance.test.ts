@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { recordRow, RECORD_HEADERS } from "./attendance";
 
 describe("attendance records export row", () => {
-  it("labels a class-sheet record as «كشف الفصل»", () => {
+  it("labels a class-sheet record as «كشف ا��فصل»", () => {
     expect(recordRow({ status: "present", source: "class" })[6]).toBe("كشف الفصل");
   });
   it("labels in_school_absent with its Arabic status (not blank)", () => {

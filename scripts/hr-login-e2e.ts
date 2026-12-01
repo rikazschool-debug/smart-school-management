@@ -46,7 +46,7 @@ try {
   const U1 = await pending(org, owner.id, n1);
   const forged = await hr.c.rpc("hr_employee_create_login", { _org: org, _uid: U1, _base: "counselor", _p: { full_name: "مرشد تجريبي", school_id: A, national_id: n1, phone: p1 } });
   check("another user cannot use someone's pending login", !!forged.error, forged);
-  const esc = await hr.c.rpc("hr_employee_create_login", { _org: org, _uid: await pending(org, hr.id, String(nidBase + 7)), _base: "principal", _p: { full_name: "مدير", school_id: A, national_id: String(nidBase + 7), phone: "0511111111" } });
+  const esc = await hr.c.rpc("hr_employee_create_login", { _org: org, _uid: await pending(org, hr.id, String(nidBase + 7)), _base: "principal", _p: { full_name: "مد��ر", school_id: A, national_id: String(nidBase + 7), phone: "0511111111" } });
   check("HR cannot grant principal", String(esc.error?.message).includes("لا يمكنك"), esc.error);
   const r1 = await owner.c.rpc("hr_employee_create_login", { _org: org, _uid: U1, _base: "counselor", _p: { full_name: "مرشد تجريبي", school_id: A, national_id: n1, phone: p1 } });
   check("owner creates counselor file + login", !r1.error && !!r1.data, r1.error);

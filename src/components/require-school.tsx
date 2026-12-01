@@ -22,6 +22,6 @@ export function RequireSchool({ nav, extra, peopleRead = false, children }: { na
       if (!extra(perms)) return <ForbiddenState />;
     }
   }
-  if (!active.schoolId) return <EmptyState title={tl("اختر مدرسة من شريط السياق أولًا")} />;
+  if (!active.schoolId) return <EmptyState title={tl("اختر مدرسة من ش��يط السياق أولًا")} />;
   return <>{children(active as AppContext & { schoolId: string })}</>;
 }

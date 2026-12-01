@@ -202,7 +202,7 @@ begin
     raise exception 'تم البت في هذا الطلب سابقًا';
   end if;
   if not _hr_pm_can_decide(r) then
-    if r.status='pending_hr' and r.manager_by = auth.uid() then raise exception 'وافقتَ مديرًا مباشرًا؛ يلزم معتمد آخر من الموارد البشرية'; end if;
+    if r.status='pending_hr' and r.manager_by = auth.uid() then raise exception 'وافقتَ مديرًا مباش��ًا؛ يلزم معتمد آخر من الموارد البشرية'; end if;
     raise exception 'غير موجود أو غير مصرح';
   end if;
   if r.rev <> _rev then raise exception 'تغيّر الطلب؛ ��دّث الصفحة'; end if;

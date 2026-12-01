@@ -58,7 +58,7 @@ declare k text; v text; it jsonb;
 begin
   for k, v in select key, value#>>'{}' from jsonb_each(coalesce(_answers,'{}')) loop
     select i into it from jsonb_array_elements(_items) i where i->>'code'=k;
-    if it is null then raise exception 'سؤال غير موجود في ال��موذج'; end if;
+    if it is null then raise exception 'سؤال غير موجود في النموذج'; end if;
     if v = 'na' then if not coalesce((it->>'na')::boolean,false) then raise exception 'خيار «غير منطبق» غير متاح لهذا البند'; end if;
     elsif v !~ '^[1-5]$' then raise exception 'الدرجة من 1 إلى 5'; end if;
   end loop;

@@ -206,7 +206,7 @@ function GuardianStart({ ctx, onCreated }: { ctx: AppContext & { schoolId: strin
     },
   });
   const link = kids.data?.find((k) => k["student_id"] === student);
-  // one child → preselected; several ��� the guardian must choose explicitly
+  // one child → preselected; several → the guardian must choose explicitly
   useEffect(() => { if (kids.data?.length === 1 && !student) setStudent(kids.data[0]!["student_id"]); }, [kids.data, student]);
   // server returns only the permitted administration (incl. the student counselor) of the chosen child's school — never teachers
   const shown = (contacts.data ?? []).filter((c) => c["kind"] === "admin");

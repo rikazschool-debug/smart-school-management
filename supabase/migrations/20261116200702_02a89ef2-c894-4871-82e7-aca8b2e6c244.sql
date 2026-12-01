@@ -78,7 +78,7 @@ BEGIN
  IF _decision='rejected' AND length(trim(coalesce(_note,'')))<5 THEN RAISE EXCEPTION 'اكتب سبب عدم القبول'; END IF;
  UPDATE gt_family_notes SET status=_decision,review_note=nullif(trim(coalesce(_note,'')),''),reviewed_by=auth.uid(),reviewed_at=now() WHERE id=_id;
  PERFORM private._gt_ev(r.school_id,'family_note',_id,_decision);
- PERFORM _notify(r.by_user,r.school_id,'gifted','قرار على مشاركت��م',CASE WHEN _decision='accepted' THEN 'قُبلت مشاركتكم في ملف الرعاية' ELSE 'لم تُقبل مشاركتكم، اطلعوا على السبب' END,NULL,'gt_fam_rev:'||_id);
+ PERFORM _notify(r.by_user,r.school_id,'gifted','قرار على مشاركتكم',CASE WHEN _decision='accepted' THEN 'قُبلت مشاركتكم في ملف الرعاية' ELSE 'لم تُقبل مشاركتكم، اطلعوا على السبب' END,NULL,'gt_fam_rev:'||_id);
 END $$;
 
 -- export log only (no content copied): report name, format, row count, filters

@@ -117,7 +117,7 @@ begin
        {"code":"o6","label":"توظيف مصادر التعلم والتقنية","look_for":"يستخدم مصادر أو تقنية تخدم الهدف وتزيد مشاركة الطلاب، لا لمجرد العرض."}]},
      {"key":"evidence_more","label":"شواهد إضافية","type":"list","help":"وصف مختصر لما رُئي أو سُمع أو جُمع (مثل: عينة من أعمال الطلاب). لا تكتب أسماء طلاب."}]},
    {"title":"نقاط القوة وفرص التحسين","fields":[
-     {"key":"strengths","label":"نقاط القوة الملاحظة","type":"textarea","required":true,"example":"أسئلة التحقق من الفهم في منتصف الحصة كشفت خطأً شائعًا وعال��ه المعلم مباشرة."},
+     {"key":"strengths","label":"نقاط القوة الملاحظة","type":"textarea","required":true,"example":"أسئلة التحقق من الفهم في منتصف الحصة كشفت خطأً شائعًا وعالجه المعلم مباشرة."},
      {"key":"improvements","label":"فرص التحسين","type":"textarea","required":true,"help":"مرتبطة بالمحور المتفق عليه وبالشواهد، دون أحكام عامة."},
      {"key":"feedback","label":"التغذية الراجعة المقدمة للمعلم","type":"textarea","required":true},
      {"key":"feedback_at","label":"وقت تقديم التغذية الراجعة","type":"datetime","required":true},
@@ -172,7 +172,7 @@ begin
    {"title":"تعليقات اختيارية","fields":[
      {"key":"apply_first","label":"ما الذي ستطبقه أولًا؟","type":"textarea"},
      {"key":"comments","label":"ملاحظات أخرى","type":"textarea","help":"لا تظهر النصوص الحرة في ملخص الإدارة."}]}]}$j$::jsonb;
-  src := jsonb_build_object('type','internal','note','نموذج داخلي من إعداد ركاز يقيس رضا المشارك وملاءمة البرنامج فقط، ولا يقيس التعلم أو التطبيق أو الأثر.',
+  src := jsonb_build_object('type','internal','note','نموذج داخلي من إعداد ركاز يقيس رضا المشارك وم��اءمة البرنامج فقط، ولا يقيس التعلم أو التطبيق أو الأثر.',
     'refs', jsonb_build_array(src_lf || jsonb_build_object('use','معيار Evidence: فصل الرضا عن التعلم والتطبيق والأثر في تقويم التطوير المهني','limits','ممارسة دولية استرشادية؛ الأسئلة صياغة داخلية.')));
   select * into v1 from sv_forms where org_id is null and key='program_eval' and version=1;
   insert into sv_forms(org_id, school_id, key, version, title, purpose, kind, source, spec, roles, acceptance, outputs, status, based_on, created_by, updated_by, published_at)

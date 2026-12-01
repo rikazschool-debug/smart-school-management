@@ -64,5 +64,5 @@ Fixed after owner decision: role templates now equal the real roles (perm6 20/20
 
 ## Manual actions for the owner
 1. Change the platform-owner password (test and production) and sign out its other sessions; set it as `PLATFORM_OWNER_PW` only if the owner-card test is needed.
-2. Supabase dashboard ��� Authentication → Sign In / Providers → Email → enable «Prevent use of leaked passwords» (needs the Pro plan or above), on both projects.
+2. Supabase dashboard → Authentication → Sign In / Providers → Email → enable «Prevent use of leaked passwords» (needs the Pro plan or above), on both projects.
 3. Before production: back up, then apply the phase-6 migrations in order; run `revoke-test-sessions.ts` only against test; check production for demo accounts and old patterned passwords and reset them; confirm the published site's registration form works (token call) after deploy.

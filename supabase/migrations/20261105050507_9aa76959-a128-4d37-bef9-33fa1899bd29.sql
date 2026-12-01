@@ -71,7 +71,7 @@ begin
   end if;
   if old.issued_at is not null and (new.body_snapshot is distinct from old.body_snapshot or new.vars_snapshot is distinct from old.vars_snapshot
       or new.ref_no is distinct from old.ref_no or new.issued_at is distinct from old.issued_at or new.issued_by is distinct from old.issued_by) then
-    raise exception 'الخطاب الصادر مقفل؛ استخدم الت��حيح أو إعادة الإصدار'; end if;
+    raise exception 'الخطاب الصادر مقفل؛ استخدم التصحيح أو إعادة الإصدار'; end if;
   return new;
 end $$;
 create trigger hr_l_guard before update or delete on public.hr_letters for each row execute function public._hr_l_guard();
@@ -359,7 +359,7 @@ begin
   select * into l from hr_letters where id=_id for update;
   if not found then raise exception 'غير موجود أو غير مصرح'; end if;
   staff := _hr_l_ok(l.employee_id,'issue') and not _hr_l_self(l.employee_id);
-  if not (staff or l.requested_by = auth.uid()) then raise exception 'غير موجود أو غير مصرح'; end if;
+  if not (staff or l.requested_by = auth.uid()) then raise exception 'غير موجود أو غير مصر��'; end if;
   if l.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر سبب الإلغاء'; end if;
   if l.status = 'issued' and not staff then raise exception 'إلغاء خطاب صادر يتم من الموارد البشرية'; end if;
