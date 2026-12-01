@@ -70,7 +70,7 @@ begin
       {"key":"delay_reason","label":"سبب التأخر أو التعذر","type":"textarea","required":true,"when":{"field":"exec_state","in":["متأخر","تعذّر التنفيذ"]}},
       {"key":"next_step","label":"الخطوة التالية وموعدها","type":"textarea","when":{"field":"exec_state","in":["جارٍ","متأخر","تعذّر التنفيذ"]}}]},
     {"title":"الشاهد","fields":[
-      {"key":"evidence_state","label":"الشاهد","type":"select","required":true,"options":["��وجد دليل","لا يوجد دليل"],"help":"غياب الدليل ليس ضعفًا في الأداء."},
+      {"key":"evidence_state","label":"الشاهد","type":"select","required":true,"options":["يوجد دليل","لا يوجد دليل"],"help":"غياب الدليل ليس ضعفًا في الأداء."},
       {"key":"evidence","label":"وصف الدليل أو رابطه","type":"textarea","required":true,"when":{"field":"evidence_state","eq":"يوجد دليل"}}]},
     {"title":"الأثر","fields":[
       {"key":"impact","label":"تحقق الأثر","type":"select","required":true,"options":["لم يُقس بعد","لم يتحقق","تحقق جزئيًا","تحقق"],"help":"الإنجاز لا يعني تحقق الأثر؛ يُحكم على الأثر بقياس."},
@@ -184,7 +184,7 @@ begin
    "refs":[{"s":"lf","use":"مجتمعات التعلم المهني تتمحور حول سؤال تعلم وبيانات من أعمال الطلاب","limits":"ممارسة دولية استرشادية."}],
    "spec":{"approve":"principal","create":["supervisor","principal","dept_head"],"steps":true,"sections":[
     {"title":"الاجتماع","fields":[
-      {"key":"meeting_kind","label":"نوع الاجتماع","type":"select","required":true,"options":["اجتماع مد��سي","اجتماع إشرافي","مجتمع تعلم","اجتماع المجموعة"],"help":"محاضر المجموعة يعتمدها المالك أو مفوّضه."},
+      {"key":"meeting_kind","label":"نوع الاجتماع","type":"select","required":true,"options":["اجتماع مدرسي","اجتماع إشرافي","مجتمع تعلم","اجتماع المجموعة"],"help":"محاضر المجموعة يعتمدها المالك أو مفوّضه."},
       {"key":"held_at","label":"وقت الانعقاد","type":"datetime","required":true},
       {"key":"place","label":"المكان أو الرابط","type":"text"},
       {"key":"agenda","label":"جدول الأعمال","type":"list","required":true},
@@ -225,7 +225,7 @@ begin
     {"title":"الفترة","fields":[
       {"key":"period_from","label":"من","type":"date","required":true},
       {"key":"period_to","label":"إلى","type":"date","required":true}]},
-    {"title":"المحتوى","fields":[
+    {"title":"ال��حتوى","fields":[
       {"key":"summary","label":"الملخص","type":"textarea","required":true},
       {"key":"achievements","label":"الإنجازات","type":"textarea","required":true},
       {"key":"linked","label":"السجلات المعتمدة المرتبطة","type":"list","required":true,"help":"اذكر كل سجل مرة واحدة برقمه."},

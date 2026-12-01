@@ -350,7 +350,7 @@ export function validate(kind: PKind, rows: RawRow[], lk: Lookups): CheckedRow[]
         const key = `${norm(g)}|${norm(s)}`;
         const chosen = lk.sectionChoice?.get(key);
         const sec = lk.sections.get(key) ?? (chosen ? [...lk.sections.values()].find((x) => x.id === chosen) : undefined);
-        if (chosen && sec) notes.push(`الشعبة «${g} / ${s}» قوبل�� باختيارك`);
+        if (chosen && sec) notes.push(`الشعبة «${g} / ${s}» قوبلت باختيارك`);
         if (!g || !s) e.push("الصف والفصل معًا مطلوبان للتسكين");
         else if (!sec) { out.unmatchedSection = { key, grade: g, section: s }; e.push(`الشعبة «${g} / ${s}» لا تطابق شعبة في السنة الحالية — اختر الشعبة المقابلة أعلى المعاينة`); }
         else if (!out.existingId) {
@@ -366,7 +366,7 @@ export function validate(kind: PKind, rows: RawRow[], lk: Lookups): CheckedRow[]
         // name + ID required; the mobile is optional (without it the guardian's login waits as «بيانات ناقصة»)
         if (gPhoneRaw.trim() && !gp) e.push("جوال ولي الأمر غير صالح (05XXXXXXXX)");
         if (!gId) e.push("هوية ولي الأمر مطلوبة");
-        else if (!isNationalId(gId)) e.push("هوية ولي الأمر 10 أرقام");
+        else if (!isNationalId(gId)) e.push("هوية ولي الأمر 10 أ��قام");
         data["guardian_name"] = gName || null; data["guardian_phone"] = gp; data["guardian_id"] = gId || null;
         const rel = norm(v["relationship"]); data["relationship"] = rel ? REL[rel] ?? null : "father";
         if (rel && !data["relationship"]) e.push("صلة القرابة: أب / أم / أخ / أخت / أخرى");

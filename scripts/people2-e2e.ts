@@ -47,7 +47,7 @@ try {
   const g2 = await admin.from("guardians").insert({ school_id: A, full_name: "فيصل خالد العنزي", national_id: "1200000009" }).select("id, display_name").single();
   const e2 = await admin.from("hr_employees").insert({ org_id: org, employee_no: "Z9", full_name: "فيصل خالد العنزي", national_id: "1200000009" }).select("display_name");
   check("same ID number without verified link → stopped for review (no merge)", String(e2.error?.message).includes("تعارض يحتاج مراجعة"), e2);
-  const e3 = await admin.from("hr_employees").insert({ org_id: org, employee_no: "Z9", full_name: "فيصل خالد العنزي", national_id: "1200000009", display_name: "فيصل العنزي (موظف)" }).select("id, display_name").single();
+  const e3 = await admin.from("hr_employees").insert({ org_id: org, employee_no: "Z9", full_name: "فيصل خالد العنزي", national_id: "1200000009", display_name: "فيصل العنزي (��وظف)" }).select("id, display_name").single();
   check("…a different typed name saves as a separate person", !e3.error, e3.error);
   await admin.from("guardians").update({ display_name: "أبو خالد" }).eq("id", g2.data!.id);
   check("renaming one does not change the unlinked same-ID record", (await admin.from("hr_employees").select("display_name").eq("id", e3.data!.id).single()).data!.display_name === "فيصل العنزي (موظف)");

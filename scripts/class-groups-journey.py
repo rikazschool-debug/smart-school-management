@@ -37,7 +37,7 @@ async def main():
         n = await rows.count(); check("staff candidates listed", n > 0)
         name = (await rows.first.locator("span span").first.inner_text()) if n else ""
         if n: await rows.first.get_by_role("button", name="إضافة").click(); await reason(p, "متابعة الحضور")
-        await p.get_by_role("button", name="ا��أعضاء", exact=True).click(); await p.wait_for_timeout(1500)
+        await p.get_by_role("button", name="الأعضاء", exact=True).click(); await p.wait_for_timeout(1500)
         check("added staff appears with «إضافة يدوية»", await p.locator("aside li", has_text=name).get_by_text("إضافة يدوية").count() > 0)
         g1row = p.locator("aside li", has_text="ولي ابنين").first
         await g1row.get_by_role("button", name="إزالة").click(); await reason(p, "طلب ولي الأمر")

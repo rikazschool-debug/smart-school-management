@@ -43,7 +43,7 @@ export function buildOpenApi(cat: SpecRes[], base: string) {
     if (r.ops.update) item["patch"] = { tags: [tag], summary: `تعديل ${r.label}`, requestBody: { content: { "application/json": { schema: schemaOf([...r.fields.filter((f) => f.u), { k: "rev", l: "رقم النسخة" }]) } } }, responses: { "200": { description: "نجاح" }, "409": ERR } };
     if (Object.keys(coll).length) paths[`/${r.key}`] = coll;
     if (Object.keys(item).length) paths[`/${r.key}/{id}`] = { parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }], ...item };
-    for (const a of r.actions ?? []) paths[`/${r.key}/{id}/${a}`] = { post: { tags: [tag], summary: a === "cancel" ? `إلغا�� طلب معلّق في ${r.label}` : a, parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }], responses: { "200": { description: "نجاح" }, "409": ERR } } };
+    for (const a of r.actions ?? []) paths[`/${r.key}/{id}/${a}`] = { post: { tags: [tag], summary: a === "cancel" ? `إلغاء طلب معلّق في ${r.label}` : a, parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }], responses: { "200": { description: "نجاح" }, "409": ERR } } };
   }
   return {
     openapi: "3.0.3",

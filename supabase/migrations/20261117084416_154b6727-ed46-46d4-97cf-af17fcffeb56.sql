@@ -237,7 +237,7 @@ declare n int; begin
  if n<2 or n>6 then raise exception 'من مستويين إلى ستة مستويات'; end if;
  if exists(select 1 from jsonb_array_elements(_l) x where length(trim(coalesce(x->>'label','')))<2 or (x->>'min_pct') is null or (x->>'min_pct')::numeric<0 or (x->>'min_pct')::numeric>100) then raise exception 'لكل مستوى اسم وحد أدنى بين 0 و100'; end if;
  if (select count(distinct (x->>'min_pct')::numeric) from jsonb_array_elements(_l) x)<>n then raise exception 'الحدود الدنيا يجب أن تختلف'; end if;
- if not exists(select 1 from jsonb_array_elements(_l) x where (x->>'min_pct')::numeric=0) then raise exception 'يجب أن يبدأ أدنى مستوى من 0'; end if; end $$;
+ if not exists(select 1 from jsonb_array_elements(_l) x where (x->>'min_pct')::numeric=0) then raise exception 'يجب أن يبدأ ��دنى مستوى من 0'; end if; end $$;
 create or replace function private.sv5_mastery_list(_org uuid) returns jsonb language sql stable security definer set search_path=public as $$
  select coalesce(jsonb_agg(jsonb_build_object('id',id,'title',title,'levels',levels,'note',note,'status',status,'version',version,'version_of',version_of,'creator',private._sv_name(created_by),'editor',private._sv_name(updated_by),'updated_by',updated_by,
   'publisher',private._sv_name(published_by),'published_at',published_at,'retired_at',retired_at,'rev',rev,'can_publish',status='draft' and is_org_owner(_org) and updated_by<>auth.uid() and created_by<>auth.uid()) order by created_at desc),'[]')
@@ -307,7 +307,7 @@ declare a sv5_measures; b sv5_measures; why text[]:='{}'; warn text[]:='{}'; sa 
  if a.scale_max<>b.scale_max then why:=why||format('سلم الدرجات مختلف (%s مقابل %s)',a.scale_max,b.scale_max); end if;
  if (a.kind=any(std) or b.kind=any(std)) and a.kind<>b.kind then why:=why||'نوع القياس مختلف (اختبار وطني/معياري مقابل اختبار آخر)'; end if;
  if a.grade_id<>b.grade_id then warn:=warn||'الصف مختلف: الفئة ليست نفسها'; end if;
- if a.kind<>b.kind and not (a.kind=any(std) or b.kind=any(std)) then warn:=warn||'نوعا الاختبار مختلفا��؛ تأكد أن الأداتين تقيسان المحتوى نفسه'; end if;
+ if a.kind<>b.kind and not (a.kind=any(std) or b.kind=any(std)) then warn:=warn||'نوعا الاختبار مختلفان؛ تأكد أن الأداتين تقيسان المحتوى نفسه'; end if;
  select count(*) filter (where status='present'), avg(score) filter (where status='present') into pa, ma from private._sv5_scores(a.id);
  select count(*) filter (where status='present'), avg(score) filter (where status='present') into pb, mb from private._sv5_scores(b.id);
  select count(*), avg(y.score-x.score) into paired, pdiff from private._sv5_scores(a.id) x join private._sv5_scores(b.id) y on y.student_id=x.student_id where x.status='present' and y.status='present';

@@ -40,7 +40,7 @@ async def main():
         await t2.get_by_role("button", name="إقرار الاستلام").first.click(); chk("U8 acknowledge", await toast(t2, "سُجّل اطلاعك")); await t2.wait_for_timeout(1500)
         await t2.get_by_role("button", name="نُفذت").first.click(); await dialog(t2, "تمت المناوبة"); chk("U9 execution documented", await toast(t2, "وُثّق التنفيذ"))
         # exports
-        await vp.get_by_role("tab", name="القائمة والتقارير").click(); await vp.wait_for_timeout(2500)
+        await vp.get_by_role("tab", name="القا��مة والتقارير").click(); await vp.wait_for_timeout(2500)
         async with vp.expect_download() as dl: await vp.get_by_role("button", name="Excel").first.click()
         x = "/tmp/browser/adm2/duties.xlsx"; await (await dl.value).save_as(x); wb = openpyxl.load_workbook(x); txt = "\n".join(str(c.value) for r in wb.active.iter_rows() for c in r if c.value is not None)
         chk("U10 duties Excel opens with Arabic names, dates and execution", "الفسحة الكبرى" in txt and T in txt and "نُفذت" in txt, txt[:300])

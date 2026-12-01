@@ -325,7 +325,7 @@ begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if _decision not in ('accept','reject') then raise exception 'قرار غير صحيح'; end if;
   select * into c from hr_contracts where id=_id for update;
-  if not found or not section_enabled(c.org_id,'hr') then raise exception 'غير موجود أو غير مصرح'; end if;
+  if not found or not section_enabled(c.org_id,'hr') then raise exception 'غير م��جود أو غير مصرح'; end if;
   select * into e from hr_employees where id=c.employee_id;
   if _paper then
     if not _hr_c_ok(c.id,'approve') or e.user_id is not distinct from auth.uid() then raise exception 'غير مصرح'; end if;

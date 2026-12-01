@@ -219,7 +219,7 @@ export const waSend = createServerFn({ method: "POST" })
     const kind = data.file ? (data.file.mime.startsWith("image/") ? "image" : "document") : "text";
     const conv2 = ref.data as unknown as { wa_id: string };
     const cl = await a.rpc("_wa_out_claim" as never, { _local: local, _conv: data.conv, _kind: kind, _body: data.file ? (data.file.caption ?? null) : data.text, _file: data.file?.name ?? null, _user: context.userId } as never);
-    if (cl.error) throw new Error("تعذّر حفظ الرسالة");
+    if (cl.error) throw new Error("تعذّر حف�� الرسالة");
     const claim = cl.data as unknown as { claimed: boolean; status: string };
     if (!claim.claimed) return { status: claim.status, duplicate: true };
     let status = "accepted", wid: string | null = null, wamid: string | null = null, err: string | null = null;
