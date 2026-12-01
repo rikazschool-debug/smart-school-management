@@ -306,7 +306,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
   - لم يُختبر: «تمديد للجميع» من الواجهة.
 
 ## P12.2–P12.4 — 2026-11-01
-- القائمة المشتركة (CrudTable) أصبحت: بحث وفلاتر على الخادم (count exact + range)، ترقيم 25، إعادة الصفحة للبداية عند أي تغيير، مفتاح استعلام يحمل كل المعاملات (لا يستبدل طلب قديم نتيجة أحدث)، شرائح الفلاتر النشطة و«مسح الفلاتر»، حالتان فارغ��ان مختلفتان، بطاقات على الهاتف ولوحة فلاتر سفلية بعدد الفلاتر النشطة، وتصدير Excel/PDF في موضع ثابت.
+- القائمة المشتركة (CrudTable) أصبحت: بحث وفلاتر على الخادم (count exact + range)، ترقيم 25، إعادة الصفحة للبداية عند أي تغيير، مفتاح استعلام يحمل كل المعاملات (لا يستبدل طلب قديم نتيجة أحدث)، شرائح الفلاتر النشطة و«مسح الفلاتر»، حالتان فارغتان مختلفتان، بطاقات على الهاتف ولوحة فلاتر سفلية بعدد الفلاتر النشطة، وتصدير Excel/PDF في موضع ثابت.
   طُبق تلقائيًا على: الطلاب (حالة/جنس/شعبة)، المعلمون (قسم/حالة)، أولياء الأمور، الإعداد الأكاديمي، المقررات.
   لم يُعمم بعد: الجدول، البدلاء، المستخدمون والدعوات، الفصول الرقمية، التعاميم (شاشات مخصصة خارج CrudTable).
 - الاستيراد: قالبا XLSX (بيانات + تعليمات)، رفع، تحقق (مطلوب، صيغة ��لتاريخ، الجنس، البريد، تكرار داخل الملف ومع الموجود، الشعبة في السنة الحالية، القسم)، معاينة، استيراد صف بصف عبر العميل المقيد بـRLS، تسكين يخضع للسعة، تقرير نتائج XLSX. ملف المعلم لا ينشئ دورًا أو دعوة.
@@ -385,7 +385,7 @@ Fresh fixture run: teacher journey 12/12, review→approve→publish→family/ph
 Downloaded and opened 7 PDFs: course published sheet (new, reads current published snapshots only), internal sheet, student, two children of one guardian, completion, corrections. Arabic shaping/RTL/Cairo OK; values match screen and XLSX (88.6, 76.5, 18 = 30/50×30 + absent counted 0 per plan absent_policy=zero). Fixed: corrections date was raw UTC ISO -> Riyadh format; child sheet now shows section. Guardian: gb_sheet rejected, 0 entries, results only own 2 kids current version, corrections report 0 rows. Not exercised: multi-page grades PDF.
 
 ## Simplification: homework & tests grading (2026-11-02) — supersedes grades closure round GC3–GC9
-- New flow: teacher creates homework or test (kind) → targets → students submit (or paper) → teacher «حفظ ا��تصحيح وإظهار الدرجة» → grade, feedback and feedback files visible at once to student/guardian; one notification (dedupe res:<id>, edits res:<id>:r<rev>).
+- New flow: teacher creates homework or test (kind) → targets → students submit (or paper) → teacher «حفظ التصحيح وإظهار الدرجة» → grade, feedback and feedback files visible at once to student/guardian; one notification (dedupe res:<id>, edits res:<id>:r<rev>).
 - Removed: draft/approve/publish buttons on grading; term gradebook review/approve/publish/reopen/exceptions/corrections (gb_* writes revoked); grades/results menu for teacher, dept head, supervisor, guardian, student.
 - Kept: all homework grades, history, versions; term gradebooks + published snapshots as read-only archive (principal/vice/owner). Legacy saved-but-hidden homework grades stay hidden; teacher sees filter «محفوظ سابقًا وغير ظاهر» and decides per homework/student.
 - Server: homework-e2e 37/37 (instant visibility, principal/owner cannot edit via RPC or direct write, edit history 8→9, stale repeat rejected, targeted test hidden from others, paper test 7 visible to guardian, above max rejected, owner monitors with kind filter, ended assignment blocks grading); homework2-e2e 25/25.
@@ -454,7 +454,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - create_organization refuses school-provisioned/phone-only logins; they see «حسابك بانتظار استكمال الربط».
 
 ### Support tickets — phase 1 (Nov 3)
-- Built: «الدعم والمساعدة» page (tabs تذاكري / المسندة إليّ / إدارة التذاكر / ا��إعدادات), support_* tables + RPCs, attachments (source_type support), default categories per org.
+- Built: «الدعم والمساعدة» page (tabs تذاكري / المسندة إليّ / إدارة التذاكر / الإعدادات), support_* tables + RPCs, attachments (source_type support), default categories per org.
 - Tested: scripts/support-e2e.ts 17/17 (scopes, direct-access refusal, notifications without description, concurrency, idempotent create/reply, correction history, workflow, no delete, guardian child, platform scope, files, org isolation). Browser: demo teacher creates → demo principal claims+replies → teacher sees reply; phone width no horizontal scroll.
 - Not tested yet: export files opened, file upload in browser, platform admin view in browser.
 
@@ -937,7 +937,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 
 ## Nov 10 2026 — مجموعة الفصل داخل الفصل الافتراضي + تواصل الأسرة والطالب
 - مجموعة الفصل تبويب داخل الفصل الافتراضي لكل الحسابات المصرّح لها؛ إنشاء الفصل يجهّز المجموعة أو يعيد استخدام الموجودة؛ الروابط والإشعارات القديمة تُوجَّه للتبويب؛ صفحة «المجموعات» إدارية فقط.
-- ولي الأمر والطالب: مراسلة إدارة المدرسة والمرشد الطلابي في مدرسة الابن/الطالب فقط؛ الخادم يرفض بدء أو إرسال أو إرفاق في محادثات ال��علم (للقراءة فقط).
+- ولي الأمر والطالب: مراسلة إدارة المدرسة والمرشد الطلابي في مدرسة الابن/الطالب فقط؛ الخادم يرفض بدء أو إرسال أو إرفاق في محادثات المعلم (للقراءة فقط).
 - الأدلة: class-room-group-e2e 43/43، comm-e2e 97/97، comm-roles-e2e 36/36، classroom-room-e2e 42/42، class-groups-e2e 32/32، cg-privacy-e2e 32/32، rls-e2e 94/94؛ متصفح: ولي أمر/طالب/معلم يفتحون المجموعة داخل الفصل، ولي أمر آخر مرفوض، نافذتا «محادثة جديدة».
 
 ## 2026-11-10 — HR employee file print
@@ -1219,7 +1219,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 - prompt-478: عمود المرحلة للموظف بلا إسناد تدريسي يعرض «جميع مراحل الفرع» (أو اسم المرحلة الوحيدة) بدل سرد كل المراحل؛ staff_extra فقط، دون تغيير صلاحيات. منفّذ دون اختبار متصفح.
 - prompt-479: الكادر — حُذف عمود «المسمى الوظيفي» (يُكتفى بمسمى الإسناد، والفلتر صار على الإسناد)، نُقلت الهوية بعد الرقم الوظيفي في الجدول والتصدير، والمرحلة للإداري تُستنتج من مرحلة الفرع المذكورة في مسمى الإسناد (staff_extra + _stage_key) وإلا «جميع مراحل الفرع». مطابقة المسمى مختبرة بـSQL؛ الواجهة دون اختبار متصفح.
-- prompt-480: حُذف عمود «التصنيف» وفلتره من قائمة الكادر والتصدير (عرض فقط؛ بيانات الموارد البشرية لم تتغير).
+- prompt-480: حُذف ع��ود «التصنيف» وفلتره من قائمة الكادر والتصدير (عرض فقط؛ بيانات الموارد البشرية لم تتغير).
 - prompt-483: تتبع طباعة الخريطة تصنيف الغرف المختار. أُضيفت الوسوم وفلترها وإجراءات المحددين، وأُزيل تبويب سجلات المعلمين من دليل الكادر دون حذف سجلات أو توسيع وصول بقية الأدوار. طُبّق ترحيلان على قاعدة الاختبار؛ اجتازت الاختبارات ذات الصلة وفحوص PostgreSQL المحلية على بيانات اصطناعية، ولم تُتحقق رحلة متصفح بحساب مسجّل. لا نشر.
 - prompt-484: تحديث قراءات الإسناد بعد الحفظ من الكادر أو الملف الوظيفي، وعدم إعادة إرسال الإسناد عند تعديل بيانات أخرى. التصنيف يبقى من الربط بسجل معلم في الفرع، وليس من المسمى أو الإسناد. لا ترحيل أو نشر.
 - prompt-485: إزالة عمود النوع من جدول الكادر والطباعة والتصدير مع إبقاء الفلتر والإحصاءات وقاعدة التصنيف دون تغيير.
@@ -1457,7 +1457,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - نسخة حديثة استُعيدت في حاوية معزولة قبل تجربة الترحيلات: حُفظت بيانات 445 جدولًا أصليًا من public/auth/storage؛ التغيير الوحيد في السجلات الموجودة كان تحديث قوالب منح الأدوار العامة المقصود، دون بيانات المستخدمين. حُفظ سجل الترحيلات السابق والمهام الاثنتا عشرة، وأضيفت جدولة الرسوم المعلنة فقط. جُرّبت استعادة بيانات القاعدة وبيانات Storage الوصفية، وليست ملفات Storage الثنائية.
 - هذه الأدلة لا تعني نشر الإصدار؛ الدمج وفحص main الناجح واعتماد manifest المحدد ومشغّل النشر المحمي تظل مطلوبة. لا إرسال فعلي أو OTP أو مكالمات أو تشغيل أجهزة في هذه المراجعة.
 
-## 2026-11-28 — تنظيف قاعدة الاختبار rikaz2027 (موافقة مدير النظام)
+## 2026-11-28 �� تنظيف قاعدة الاختبار rikaz2027 (موافقة مدير النظام)
 - نسخة احتياطية قبل الحذف: بيانات public 474 جدولًا/66,307 صفًا، استعادة معزولة كاملة مع 834 علاقة (VERIFIED)؛ 893 حساب دخول عبر واجهة إدارة Auth (بلا كلمات مرور)؛ 354 ملفًا من 4 حاويات، md5 مطابق 354/354 (scripts/backup-auth-storage.ts). الأرشيف خاص في ملفات المشروع.
 - الحذف: 149 مجموعة معتمدة بمعرّفاتها في 5 ترحيلات، كل منها معاملة واحدة: إيقاف 42 حماية حذف داخل المعاملة فقط مع إعادة تفعيلها والتحقق قبل الالتزام، تتبع العلاقات من المجموعة إلى السجلات التابعة، رفض أي سجل مرتبط بمجموعة محمية، بصمة قبل/بعد لكل جداول المحميتين، وثبات عدد حسابات الدخول.
 - بعد الحذف: مؤسستان و6 مدارس؛ 0 حمايات معطلة و42 مفعّلة؛ دالة حماية إصدارات الأتمتة بنصها الأصلي؛ مقارنة سطرية 11,883 صفًا محميًا بلا فروق (scripts/verify-protected-backup.ts).
@@ -1521,5 +1521,5 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - الخادم المتصل: 9/9 لقفل الدراسة والنقل ومواعيد الأسعار والخصم الفردي/المشترك والجماعي والنسخ في الاتجاهين. تحصيل 400 من 1000 لعام مغلق أعطى 600 وسندًا داخليًا واحدًا والسعر محفوظًا؛ المعاملات ملغاة عمدًا.
 - مطابقة التهيئة 4/4 (مدرستان × عامان): دراسة 1234/5678، نقل 234/345، خصم 7%. العام التجهيزي غير المهيأ في أجيال خُصص له KG1 مؤقت داخل المعاملة الملغاة فقط. بقي مجموع الديون وعدد السندات ثابتين.
 - إعادة فحص الهيكل: تصحيح أسماء المرحلة والصف بنفس المعرّفات، إزالة الفارغ، رفض المستخدم بسبب «هذا الصف مرتبط بشعبة واحدة»، مصدر KG1–KG3 فقط وحفظ مقرر KG ورفض المرحلة الخارجية. لا حذف قائم.
-- مقارنة قبل/بعد: 278 صفًا في 7 جداول مالية/أعوام لم تتغير. النسخة محدودة للصفوف مع تحقق استعادة JSON وليست استعادة شاملة للمشروع.
+- مقارنة قبل/بعد: 278 صفًا في 7 جداول مالية/أعوام لم تتغير. النسخة محدودة للصفوف مع تحقق استعادة JSON وليست استعادة شاملة للمشر��ع.
 - المتصفح: عائق تسجيل الدخول مثبت؛ لا اختبار مسجّل ولا لقطتا تهيئة. التقرير docs/closed-year-finance-results-20261201.md يميز الفحوص المحلية والخادم والمتصفح. TS2686 غير مُعاد إنتاجه؛ الملف يستورد useEffect/useState مباشرةً.

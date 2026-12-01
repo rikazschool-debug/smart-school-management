@@ -45,7 +45,7 @@ try {
   const fields = [{ key: "f1", label: "سبب الطلب", type: "text", required: true, options: [] }];
   const fa = await ins("adm_forms", { school_id: A, root_id: crypto.randomUUID(), name: "طلب إجازة قصيرة", handler_user: owner.id, created_by: owner.id, fields, status: "active", audience: ["teacher"] });
   await admin.from("adm_forms").update({ root_id: fa }).eq("id", fa);
-  const fd = await ins("adm_forms", { school_id: A, root_id: crypto.randomUUID(), name: "نموذج مسودة", handler_user: owner.id, created_by: owner.id, fields, status: "draft" });
+  const fd = await ins("adm_forms", { school_id: A, root_id: crypto.randomUUID(), name: "نموذج مسو��ة", handler_user: owner.id, created_by: owner.id, fields, status: "draft" });
   const rq = await ins("adm_requests", { school_id: A, form_id: fa, form_version: 1, form_name: "طلب إجازة قصيرة", fields, answers: { f1: "ظرف عائلي خاص" }, handler_user: owner.id, handler_note: "ملاحظة داخلية", submitted_by: pr.id, status: "submitted", submitted_at: new Date().toISOString() });
   const rqd = await ins("adm_requests", { school_id: A, form_id: fa, form_version: 1, form_name: "طلب إجازة قصيرة", fields, answers: {}, handler_user: owner.id, submitted_by: pr.id, status: "draft" });
   const pA = await ins("adm_duty_posts", { school_id: A, name: "البوابة الرئيسية", start_time: "06:30", end_time: "07:15" });

@@ -40,7 +40,7 @@ try {
   check("employee received the assignment alert", n.length === 1, n.length);
   const t2 = await open(tb.id, A);
   check("assigning an employee from another branch is refused", !!t2.error, t2.data);
-  const t3 = await g.c.rpc("support_open", { _school: A, _title: "تجربة إسناد", _body: "ولي أمر يحاول الإسناد", _priority: "normal", _category: null, _assignee: ta.id, _client_key: randomUUID(), _dept: null, _files: null });
+  const t3 = await g.c.rpc("support_open", { _school: A, _title: "تجربة إسناد", _body: "ولي أمر يحاول ا��إسناد", _priority: "normal", _category: null, _assignee: ta.id, _client_key: randomUUID(), _dept: null, _files: null });
   check("someone without create/assign rights cannot open an assigned internal ticket", !!t3.error, t3.data);
   const own = await ta.c.rpc("support_create", { _scope: "school", _school: A, _title: "دعم المنصة", _body: "طلب لدعم منصة ركاز", _priority: "normal", _category: null, _student: null, _client_key: randomUUID() });
   check("«دعم منصة ركاز» path still works from تذاكري", !own.error, own.error);

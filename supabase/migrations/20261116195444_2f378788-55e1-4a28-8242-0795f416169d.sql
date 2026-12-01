@@ -107,7 +107,7 @@ BEGIN
  ELSIF _field='reg' THEN
   IF _value NOT IN ('none','registered','withdrawn') THEN RAISE EXCEPTION 'قيمة غير صالحة'; END IF;
   IF _value='registered' THEN
-   IF r.status<>'open' THEN RAISE EXCEPTION 'البرنامج غير مفتوح للتسجيل'; END IF;
+   IF r.status<>'open' THEN RAISE EXCEPTION 'البرنامج غ��ر مفتوح للتسجيل'; END IF;
    IF p.nom_status<>'approved' THEN RAISE EXCEPTION 'يُسجَّل الطالب بعد إقرار ترشيحه للبرنامج'; END IF;
    IF p.consent NOT IN ('granted','not_needed') THEN RAISE EXCEPTION 'بانتظار موافقة ولي الأمر'; END IF;
    SELECT count(*) INTO used FROM gt_participants WHERE program_id=_program AND reg_status='registered';

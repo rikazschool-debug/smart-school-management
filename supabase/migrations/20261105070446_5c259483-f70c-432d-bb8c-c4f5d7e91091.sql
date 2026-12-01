@@ -361,7 +361,7 @@ declare h hr_att_holidays; e uuid;
 begin
   select * into h from hr_att_holidays where id=_id; if not found then raise exception 'غير موجود'; end if;
   if not _hrs_org(h.org_id,'hr_attendance','settings') then raise exception 'غير مصرح'; end if;
-  if exists(select 1 from schools s where s.org_id=h.org_id and (h.school_id is null or s.id=h.school_id) and _hr_at_closed(s.id,h.date)) then raise exception 'اليوم مغلق؛ أعد فتحه أولًا'; end if;
+  if exists(select 1 from schools s where s.org_id=h.org_id and (h.school_id is null or s.id=h.school_id) and _hr_at_closed(s.id,h.date)) then raise exception 'اليوم مغلق؛ أعد فتحه أولً��'; end if;
   delete from hr_att_holidays where id=_id;
   perform _hr_log(h.org_id,'att_holiday',_id,'delete',to_jsonb(h),null,null);
   for e in select employee_id from hr_att_days where org_id=h.org_id and date=h.date loop perform _hr_at_compute(e,h.date); end loop;

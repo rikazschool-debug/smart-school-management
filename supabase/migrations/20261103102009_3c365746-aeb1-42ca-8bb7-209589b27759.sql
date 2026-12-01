@@ -287,7 +287,7 @@ begin
       if lim is not null and c.amount > lim then raise exception 'المبلغ يتجاوز حد اعتمادك (% ريال)؛ تبقى بانتظار معتمد بحد أعلى', lim; end if;
       st := _pc_settings(c.org_id); od := _pc_overdue(c.org_id, c.holder_id, c.id);
       if st.block_overdue and od > 0 then
-        if length(btrim(coalesce(_exception,''))) < 5 then raise exception 'للمستلم % عهدة متأخرة التس��ية؛ الاعتماد يتطلب سبب استثناء', od; end if;
+        if length(btrim(coalesce(_exception,''))) < 5 then raise exception 'للمستلم % عهدة متأخرة التسوية؛ الاعتماد يتطلب سبب استثناء', od; end if;
         update pc_custodies set overdue_exception=btrim(_exception) where id=_id;
       end if;
       nxt := 'approved';

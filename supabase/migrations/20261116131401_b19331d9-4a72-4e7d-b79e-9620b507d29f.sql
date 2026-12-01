@@ -91,7 +91,7 @@ DECLARE g edu_programs; why text:=trim(coalesce(_p->>'reason','')); oc text:=tri
   IF g.id IS NULL OR NOT private._edu_counselor(g.school_id) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
   IF g.rev IS DISTINCT FROM _rev THEN RAISE EXCEPTION 'عُدل السجل؛ أعد فتحه'; END IF;
   IF _action='start' THEN
-    IF g.status<>'planned' THEN RAISE EXCEPTION 'البرنامج لي�� مخططًا'; END IF;
+    IF g.status<>'planned' THEN RAISE EXCEPTION 'البرنامج ليس مخططًا'; END IF;
     IF g.start_date>school_today() THEN RAISE EXCEPTION 'لم يحن موعد بدء البرنامج'; END IF;
     UPDATE edu_programs SET status='in_progress',rev=rev+1 WHERE id=_id;
   ELSIF _action='complete' THEN
