@@ -21,7 +21,7 @@ it("fills only the selected subject name and requires a fresh grade after stage 
 it("excludes subjects not linked to the selected stage and grade", () => {
   const fill = vi.fn();
   render(<SubjectNameSelect value="" values={{ _subjectStage: "رياض الأطفال", _subjectGrade: "KG1" }} set={fill} />);
-  expect(screen.queryByRole("option", { name: "ال��يزياء" })).toBeNull();
+  expect(screen.queryByRole("option", { name: "الفيزياء" })).toBeNull();
   fireEvent.change(screen.getByRole("combobox"), { target: { value: "الحلقة" } });
   expect(fill).toHaveBeenCalledWith({ name: "الحلقة" });
 });

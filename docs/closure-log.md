@@ -857,7 +857,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - رسالة تجريبية واحدة بيانات وهمية إلى رقم وافق عليه المستخدم: قبلها WATI ووصلت وأكد المستخدم صحة القيم.
 - التحديثات غير المرسلة التي تجاوزتها حالة أحدث تُعلَّم superseded وتُسجَّل في سجل الطلب.
 - متبقٍّ: تحديث طلب تجريبي من داخل النظام.
-- اختبار من داخل النظام (EV-2611-B6172B، حُذف بعده): استلام ثم قبول → أُرسلت رسالة القبول فقط (accepted)، الاستلام superseded، إعادة التشغيل لم ترسل شيئًا، تكرار القبول رُفض؛ السجل: notify sent/superseded.
+- اختبار من داخل النظام (EV-2611-B6172B، حُذف بعده): استلام ثم قبول → أُرسلت رسالة القبول ف��ط (accepted)، الاستلام superseded، إعادة التشغيل لم ترسل شيئًا، تكرار القبول رُفض؛ السجل: notify sent/superseded.
 
 ## 2026-11-08 — إدارة الأشخاص P1–P2
 - تصنيفات وظيفية للمؤسسة (hr_job_categories) على تعيينات الموارد البشرية؛ لا تمنح دورًا أو صلاحية. الاسم المعروض لكل الفئات بفرادة على مستوى المؤسسة (person_display_names). people1-e2e 28/28؛ فحص متصفح لمالك المجموعة (التصنيفات، معاينة الأسماء) بلا أخطاء.
@@ -928,7 +928,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - إنشاء الحسابات يدويًا (حسابات الكادر، إصدار كلمة مرور الطالب، زر «إنشاء حساب دخول») لمالك المجموعة فقط، ويُرفض من الخادم لغيره. إضافة طالب تضيف ولي الأمر (الاسم + الهوية إلزاميان، الجوال اختياري) وتنشئ الحسابين تلقائيًا بالهوية لمن لديه صلاحية تعديل الطلاب. ولي أمر بلا جوال = «بيانات ناقصة» حتى يُضاف الجوال فيُنشأ حسابه وتُرسل رسالة واتساب واحدة (acct_outbox). تحقق المتصفح: المالك أضاف طالبًا بلا جوال لولي الأمر ثم أضاف الجوال (رسالة بانتظار القالب)؛ المدير وشؤون الطلاب رُفضوا من الخادم. accounts-e2e 23/23، people-import 20/20.
 
 ## Nov 10 2026 — الفصول الرقمية: الأقسام والعضوية
-- داخل الفصل الرقمي أربعة أقسام في الصفحة والقائمة الجانبية: المواد والمعلمون، الطلاب، أولياء الأمور، مجموعة الفصل. المدير/المالك/الوكيل/شؤون الطلاب يرون الأربعة؛ المعلم بلا قائمة أولياء الأمور؛ ولي الأمر والطالب «المواد والمعلمون» فقط، ويحجب الخادم قوائم الطلاب وأولياء الأمور عنهم. ولي الأمر يدخل الفصل تلقائيًا بالعلاقة الموثّقة وتسكين ابنه، ويتبعه عند النقل، ويدخل أكثر من فصل إن تعدد الأبناء. رابط مجموعة الفصل ��ظهر لأعضائها فقط ولا يضيف أعضاء. classroom-room-e2e 42/42؛ تحقق المتصفح: مدير وولي أمر.
+- داخل الفصل الرقمي أربعة أقسام في الصفحة والقائمة الجانبية: المواد والمعلمون، الطلاب، أولياء الأمور، مجموعة الفصل. المدير/المالك/الوكيل/شؤون الطلاب يرون الأربعة؛ المعلم بلا قائمة أولياء الأمور؛ ولي الأمر والطالب «المواد والمعلمون» فقط، ويحجب الخادم قوائم الطلاب وأولياء الأمور عنهم. ولي الأمر يدخل الفصل تلقائيًا بالعلاقة الموثّقة وتسكين ابنه، ويتبعه عند النقل، ويدخل أكثر من فصل إن تعدد الأبناء. رابط مجموعة الفصل يظهر لأعضائها فقط ولا يضيف أعضاء. classroom-room-e2e 42/42؛ تحقق المتصفح: مدير وولي أمر.
 
 ## Nov 10 2026 — قالب «تجهيز حساب ولي الأمر»
 - ربط القالب المعتمد rikaz_guardian_account_ready (المتغيرات من WATI: 1 = اسم ولي الأمر، 2 = اسم المدرسة). الإشعار يُرسل مرة واحدة فقط عند إنشاء حساب ولي أمر جديد بجوال صالح؛ ربط أخ أو فرع آخر أو إعادة الاستيراد لا يكرره؛ هوية ولي الأمر نفسها في فرع آخر تستخدم الحساب نفسه. حالة الإشعار ظاهرة في قائمة أولياء الأمور. تحقق: استيراد Excel لأخوين بولي واحد (رسالة واحدة)، إعادة الاستيراد (لا رسالة)، إضافة يدوية بلا جوال ثم إضافة الجوال مرتين (رسالة واحدة)، أخ في فرع آخر (الحساب نفسه، لا رسالة). الصف الوحيد المنتظر قبل اعتماد القالب عُلّم «لم يُرسل».
@@ -1013,7 +1013,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 ## 2026-11-12 — إعادة تنسيق الموارد البشرية (prompt-339)
 - استعادة بطاقات الموظفين السابقة بدل الجدول مع الاسم والرقم الوظيفي والوظيفة والفروع وشارات الحالة والحساب وسجل المعلم؛ التحديد مستقل عن فتح الملف.
 - الأقسام العلوية أصبحت 14 بطاقة تنقل منفصلة بأيقونات وحالة نشطة؛ لا تعديل للبيانات أو صلاحيات الوصول.
-- اختبارات فتح الملف والتحديد وحقول الموظف والطبا��ة: 13/13. التحقق داخل الحساب الفعلي محجوب لعدم توفر جلسة Supabase الخارجية.
+- اختبارات فتح الملف والتحديد وحقول الموظف والطباعة: 13/13. التحقق داخل الحساب الفعلي محجوب لعدم توفر جلسة Supabase الخارجية.
 - فحص متصفح معزول: 14 بطاقة قسم، فتح الملف والتحديد المستقل ناجحان، ولا تجاوز أفقي عند 1677px و390px؛ لا أخطاء تشغيل، وآخر فحص للمعاينة ناجح. ليس تحققًا من الدخول الفعلي.
 
 ## 2026-11-12 — ADMS Bridge contract v1, Rikaz side (prompt-341)
@@ -1027,7 +1027,7 @@ Prepared an independent branch from main 9f85725db0b7b2ace8bd8174d975168dfc1e5fa
 
 Added service-only scoped account/event claims, independent database message namespaces, historical queue cutoff, an authenticated per-application decision flush, and a capability-protected organization worker. Matched the three existing WATI templates. Isolated acceptance passed for one account message, one event receipt, ID OTP and single-use verification, in-scope meeting token, and Sanad response; three callback/worker acceptance checks passed separately. User confirmed OTP receipt and actual Agora browser join/leave; no microphone/camera capture was requested. No cloud settings, existing job schedules, deployed runtime or production message queues were changed. The separately authorized real VPS group/bootstrap used the current data model and is excluded from repository artifacts. See docs/vps-integrations-review.md for release prerequisites and limits.
 
-## Auth hook compatibility before deployment — 2026-11-13
+## Auth hook compatibility before deployment ��� 2026-11-13
 
 The pinned production GoTrue image rejected the reference HTTP URI using the ordinary app service name. Added a dedicated internal Auth/app network with the supported local hostname, phone enabled and SMS auto-confirm disabled. A fresh isolated database, synthetic user and signed hook stub passed native POST /otp (HTTP 200), including signature and OTP presence checks; no production rows or provider calls. Temporary QA containers/network were removed. This correction changes runtime references only; production services, cloud settings and jobs remain unchanged pending coordinated deployment.
 
@@ -1417,7 +1417,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - إجراءات: طلب صيانة (مسار mt_create وترقيم MS-)، طلب خطاب بانتظار مراجعة بشرية، تحديث حقول محددة، تقارير خادمية مشتركة (PDF/Excel عند الفتح)، انتظار حتى شرط/تاريخ، مسارات فشل ومهلة، مخرجات خطوات، تجميع لكل مدرسة بإعادة عد حية.
 - automation-platform-d-e2e 50/50، au-d-journey 7/7، flow.test 10/10، وانحدار الأتمتة؛ تفاصيل في docs/automation-platform-phase-d.md. لا تفعيل ولا إرسال خارجي ولا تغيير للمهام المجدولة أو `_sf_balance`.
 
-## 2026-11-26 — الأتمتة E وإغلاق نواق�� C/D (اختبار فقط؛ إغلاق جزئي)
+## 2026-11-26 — الأتمتة E وإغلاق نواقص C/D (اختبار فقط؛ إغلاق جزئي)
 - قنوات مركزية، مرآة قوالب WATI المعتمدة ومحررها، موافقة صريحة للتواصل، محاكاة فقط، إعادة تحقق قبل الإرسال، منع إعادة المحاولات غير المؤكدة، مراقبة بلا هواتف.
 - صيانة باصات MB- وإسنادها ومتابعتها، تطابق المعاينة المجمعة، PDF/Excel خادميان محفوظان وحماية تنزيل، مستند من نص القاعدة المعتمد، محرر مسارات بديلة، تنبيه بعد الحفظ لـ12 مصدرًا.
 - أدلة: E 61/61؛ رحلة متصفح مسجلة الدخول 15/15؛ 42 اختبار Vitest؛ automation 30، registry 42، D 50، phase4 105، phase4b 67، phase5 50، phase6 82، B 67، B2 39، B3 54، C/C2 كل منهما45؛ المطابقة المالية12,668 بلا اختلاف. الملفات تحت عاملين1.275s؛ لا اختبارات إرسال حي.
@@ -1490,7 +1490,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - Evidence: withdraw-e2e 9/9 (منفّذ ومختَبَر); typecheck clean; browser UI منفّذ دون اختبار (no signed-in session).
 
 ## 2026-11-30 — Promotion (stage 3, test DB)
-- promo_items + promo_preview/promo_apply; «استيراد وترقية الطلاب» in الطلاب والتسكين. Evidence: promo-e2e 12/12 (منفّذ ومختَبَر); UI م��فّذ دون اختبار. Open: receiving-school transfer (غير مكتمل).
+- promo_items + promo_preview/promo_apply; «استيراد وترقية الطلاب» in الطلاب والتسكين. Evidence: promo-e2e 12/12 (منفّذ ومختَبَر); UI منفّذ دون اختبار. Open: receiving-school transfer (غير مكتمل).
 - Nov 30: withdraw-e2e 13/13 — withdrawn student/guardian lose course access, guardian keeps child record and finance read.
 - Nov 30: offered-grades-e2e 8/8; students list gains «العام الدراسي» filter; promotion hides «بقاء» when the grade is not offered.
 - Nov 30: year-transition-e2e 19/19; promo-e2e 12/12 (checks 7/9 updated to the deferred-close rule, guardian-link fixture fixed); school-years 12/12; withdraw 13/13; offered-grades 8/8. Branch gating switched to schools.kind. UI not browser-tested.

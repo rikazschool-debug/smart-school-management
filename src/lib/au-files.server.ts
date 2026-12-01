@@ -40,7 +40,7 @@ export function reportXlsx(r: AuRep): Uint8Array {
   }));
   ws["!ref"] = XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: aoa.length - 1, c: Math.max(0, cols.length - 1) } });
   ws["!cols"] = cols.map((c) => ({ wch: Math.min(40, Math.max(c.label.length, 10) + 2) }));
-  const wb = XLSX.utils.book_new(); wb.Workbook = { Views: [{ RTL: true }] }; XLSX.utils.book_append_sheet(wb, ws, "التقرير");
+  const wb = XLSX.utils.book_new(); wb.Workbook = { Views: [{ RTL: true }] }; XLSX.utils.book_append_sheet(wb, ws, "التقر��ر");
   return new Uint8Array(XLSX.write(wb, { type: "array", bookType: "xlsx" }) as ArrayBuffer);
 }
 export async function reportPdf(r: AuRep, origin: string): Promise<Uint8Array> {

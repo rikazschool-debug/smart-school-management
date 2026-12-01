@@ -225,7 +225,7 @@ declare c record; s cs_settings; blk text; fid uuid := gen_random_uuid(); path t
   select * into c from conversations where conversations.id=_conv;
   blk := conv_send_block(_conv); if blk is not null then raise exception '%', blk; end if;
   s := _cs_get(c.org_id);
-  if not s.voice_enabled or not c.allow_attachments then raise exception 'الرسائل الصوتية غير مفعّل�� في هذه المحادثة'; end if;
+  if not s.voice_enabled or not c.allow_attachments then raise exception 'الرسائل الصوتية غير مفعّلة في هذه المحادثة'; end if;
   if m not in ('audio/webm','audio/ogg','audio/mp4','audio/mpeg','audio/aac','audio/wav') then raise exception 'نوع التسجيل غير مدعوم'; end if;
   if _size <= 0 or _size > s.voice_max_bytes then raise exception 'حجم التسجيل يتجاوز الحد (% ميغابايت)', round(s.voice_max_bytes/1048576.0,1); end if;
   if _duration <= 0 or _duration > s.voice_max_sec then raise exception 'مدة التسجيل تتجاوز الحد (% ثانية)', s.voice_max_sec; end if;

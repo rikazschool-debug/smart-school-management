@@ -40,7 +40,7 @@ CREATE OR REPLACE FUNCTION private.edu_find(_school uuid, _kind text, _f jsonb D
  RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path TO 'public'
 AS $function$
 BEGIN
- IF auth.uid() IS NULL OR _edu_section(_kind) IS NULL THEN RAISE EXCEPTION 'غ��ر مصرح' USING ERRCODE='42501'; END IF;
+ IF auth.uid() IS NULL OR _edu_section(_kind) IS NULL THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
  RETURN (SELECT jsonb_build_object('can_create',_edu_ok(_school,_kind,'record'),'can_export',_edu_ok(_school,_kind,'export'),
   'total',(SELECT count(*) FROM edu_records r WHERE r.school_id=_school AND r.kind=_kind AND _edu_read(r) AND private.edu_match(r,_f)),
   'rows',coalesce(jsonb_agg(x),'[]')) FROM (

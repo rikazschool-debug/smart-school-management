@@ -272,7 +272,7 @@ try {
   const s2 = await acc.c.storage.from("au-files").createSignedUrl(xF.path, 60);
   const wb = s2.data ? XLSX.read(new Uint8Array(await (await fetch(s2.data.signedUrl)).arrayBuffer())) : null;
   const sheet = wb ? XLSX.utils.sheet_to_json<any[]>(wb.Sheets[wb.SheetNames[0]!]!, { header: 1 }) : [];
-  check("stored Excel holds the title and numeric amounts", sheet.some((r) => r[0] === "أرصدة الطلاب المتأخرة") && sheet.some((r) => typeof r[2] === "number" && typeof r[3] === "number"), sheet.slice(0, 10));
+  check("stored Excel holds the title and numeric amounts", sheet.some((r) => r[0] === "أرصدة الطلاب ا��مت��خرة") && sheet.some((r) => typeof r[2] === "number" && typeof r[3] === "number"), sheet.slice(0, 10));
   check("person not shared cannot list or download the files", ((await te.c.from("au_files").select("id")).data ?? []).length === 0 && !!(await te.c.storage.from("au-files").createSignedUrl(pdfF.path, 60)).error && !!(await pr.c.storage.from("au-files").createSignedUrl(xF.path, 60)).error);
   check("file-ready notice sent once files are stored", (await notes(pr.id, "ملف جاهز للتنزيل")).length === 1 && (await notes(acc.id, "ملف جاهز للتنزيل")).length === 1);
   await allOff();

@@ -123,7 +123,7 @@ create or replace function private.sv5_pf_review(_id uuid, _rev int, _decision t
 declare p sv5_portfolio; n text:=btrim(coalesce(_note,'')); begin select * into p from sv5_portfolio where id=_id for update;
  if p.id is null or not private._sv5_pf_read(p) then raise exception 'عنصر الملف المهني غير متاح لصلاحيتك'; end if;
  if not private._sv5_pf_reviewer(p) then raise exception 'يتحقق من العنصر المالك أو مدير الفرع أو مشرف يغطي المعلم، وليس المعلم نفسه'; end if;
- if p.status<>'proposed' then raise exception 'العنصر ليس بانتظار التحقق'; end if;
+ if p.status<>'proposed' then raise exception 'العن��ر ليس بانتظار التحقق'; end if;
  if p.rev<>_rev then raise exception 'تغيّر العنصر بعد فتحه؛ حدّث الصفحة'; end if;
  if _decision='verify' then
   if private._sv5_pf_src(p.source_kind,p.source_id,p.teacher_id) is null then raise exception 'المصدر لم يعد معتمدًا أو موثّقًا؛ أعد العنصر للمعلم'; end if;

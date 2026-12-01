@@ -45,7 +45,7 @@ try {
   const roI = await admin.from("adm_duty_rosters").insert({ school_id: S, week_start: wk, status: "published" }).select().single();
   if (roI.error) throw roI.error;
   const ro = roI.data!;
-  const po = (await admin.from("adm_duty_posts").insert({ school_id: S, name: "البوابة", start_time: "06:45", end_time: "07:15" }).select().single()).data!;
+  const po = (await admin.from("adm_duty_posts").insert({ school_id: S, name: "��لبوابة", start_time: "06:45", end_time: "07:15" }).select().single()).data!;
   await admin.from("adm_duty_assignments").insert([{ school_id: S, roster_id: ro.id, post_id: po.id, date: tomorrow, start_time: "06:45", end_time: "07:15", user_id: t1.id, status: "assigned" },
     { school_id: S, roster_id: ro.id, post_id: po.id, date: tomorrow, start_time: "06:45", end_time: "07:15", user_id: t2.id, status: "cancelled" }]);
   const r1 = await admin.rpc("adm_daily_reminders", { _only: [S] });

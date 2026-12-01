@@ -33,7 +33,7 @@ async def designer_cycle(p, tag):
     assert rule(rid)["name"] == f"قبول {tag}", "designer edit was not saved"
     await expect(p.get_by_role("button", name="تحقق ومحاكاة")).to_be_enabled(timeout=20_000)
     await p.get_by_role("button", name="تحقق ومحاكاة").click()
-    await expect(p.get_by_role("heading", name="نتيجة ا��محاكاة").or_(p.get_by_text("لا يمكن المحاكاة")).first).to_be_visible(timeout=60_000)
+    await expect(p.get_by_role("heading", name="نتيجة المحاكاة").or_(p.get_by_text("لا يمكن المحاكاة")).first).to_be_visible(timeout=60_000)
     ok = await p.get_by_role("heading", name="نتيجة المحاكاة").count() > 0 and await p.get_by_text("لا يمكن المحاكاة").count() == 0
     r = rule(rid); return rid, ok, r
 async def main():
