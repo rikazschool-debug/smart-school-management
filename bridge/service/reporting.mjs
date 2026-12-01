@@ -3,7 +3,7 @@ import {Refusal} from './legacy-v1.mjs';
 const fail=(ok,code)=>{if(!ok)throw new Refusal(422,code);};
 const stamp=n=>n?new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Riyadh',dateStyle:'short',timeStyle:'medium'}).format(new Date(n)):'—';
 const yn=n=>n?'فعال':'موقوف';
-const states={local:'محفوظ محليًا',pending:'معلق',sending:'قيد الإرسال',retry:'إعادة محاولة',delivered:'تم ال��سليم',review:'تحتاج مراجعة',held:'محجوب'};
+const states={local:'محفوظ محليًا',pending:'معلق',sending:'قيد الإرسال',retry:'إعادة محاولة',delivered:'تم التسليم',review:'تحتاج مراجعة',held:'محجوب'};
 const quality={valid:'صالح',old_clock:'وقت قديم',future_clock:'وقت مستقبلي',invalid_time:'وقت غير صالح',legacy_review:'مستورد للمراجعة'};
 const datasets=['overview','organizations','sites','devices','connections','records','trial','attempts','errors','integration','diagnostics','all'];
 const MAX_EXPORT=50000;
@@ -41,7 +41,7 @@ function metrics(store,config,f,r){const w=eventWhere(f),counts=store.db.prepare
  return {...counts,organizations:r.orgs.length,sites:r.sites.length,devices:r.devices.length,administrative_active:r.devices.filter(d=>d.active).length,receiving:r.devices.filter(d=>d.ingress.receiving_enabled).length,online:r.devices.filter(d=>d.ingress.physical_connection_recent).length,approved_sources:r.sites.filter(s=>s.ingress_source_approved_at).length,device_errors:r.devices.filter(d=>d.last_ingress_error).length,trend,by_site:r.sites.map(s=>({id:s.id,name:s.name,devices:r.devices.filter(d=>d.site_id===s.id).length,receiving:r.devices.filter(d=>d.site_id===s.id&&d.ingress.receiving_enabled).length,records:siteRows.find(x=>x.site_id===s.id)?.n||0})),storage_only:config.storage_only===true,delivery_enabled:config.delivery_enabled===true};
 }
 function trialSection(trial,f,r){
- const columns=['رقم المستخدم','وقت الجهاز الخام','الوقت UTC','استلام الجسر — الرياض','التصنيف','المطابقة','إعادات الإرسال'];if(!trial)return {key:'trial',title:'أرشيف التجربة ال��عزول',columns,rows:[],total:0};
+ const columns=['رقم المستخدم','وقت الجهاز الخام','الوقت UTC','استلام الجسر — الرياض','التصنيف','المطابقة','إعادات الإرسال'];if(!trial)return {key:'trial',title:'أرشيف التجربة المعزول',columns,rows:[],total:0};
  const session=trial.session(),match=r.devices.some(d=>d.id===session.device_id);if(!match)return {key:'trial',title:'أرشيف التجربة المعزول',columns,rows:[],total:0};
  const w={parts:[],args:[]};if(f.start!==null){w.parts.push('received_at>=?');w.args.push(f.start);}if(f.end!==null){w.parts.push('received_at<?');w.args.push(f.end);}if(f.q){w.parts.push('instr(lower(pin),lower(?))>0');w.args.push(f.q.trim());}
  const total=trial.db.prepare('SELECT count(*)n FROM trial_events'+sqlWhere(w)).get(...w.args).n;if(f.export&&total>MAX_EXPORT)throw new Refusal(413,'report_too_large');const current=Math.min(f.page,Math.max(1,Math.ceil(total/f.size))),confirmed=new Set(session.confirmed_event_ids?JSON.parse(session.confirmed_event_ids):[session.confirmed_event_id]),rows=trial.db.prepare('SELECT event_id,pin,raw_device_time,occurred_at_utc,received_at,bucket,duplicate_count FROM trial_events'+sqlWhere(w)+' ORDER BY received_at DESC,occurred_at_utc DESC,event_id DESC LIMIT ? OFFSET ?').all(...w.args,f.export?MAX_EXPORT:f.size,f.export?0:(current-1)*f.size).map(e=>[e.pin,e.raw_device_time,e.occurred_at_utc||'غير صالح',stamp(e.received_at),{historical:'أرشيف قبل التجربة',window_candidate:'داخل نافذة ��لتجربة',clock_review:'الوقت يحتاج مراجعة'}[e.bucket],confirmed.has(e.event_id)?'مؤكد من المستخدم':'غير مؤكد',e.duplicate_count]);

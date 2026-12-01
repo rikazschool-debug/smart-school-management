@@ -15,7 +15,7 @@ export const uploadSupervisionEvidence = createServerFn({ method: "POST" }).midd
   if (bytes.length !== meta.size || file.type !== meta.mime) throw Error("حجم الملف أو نوعه لا يطابق طلب الرفع");
   // Only after the session-scoped RPC authorizes this exact pending file.
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const up = await supabaseAdmin.storage.from("rikaz-files").upload(meta.path, bytes, { contentType: meta.mime, upsert: false }); if (up.error) throw Error("تعذر حفظ الملف");
+  const up = await supabaseAdmin.storage.from("rikaz-files").upload(meta.path, bytes, { contentType: meta.mime, upsert: false }); if (up.error) throw Error("تعذر حفظ ا��ملف");
   const again = await context.supabase.rpc("sv3_file_meta", { _file: id, _write: true }); if (again.error) throw Error("انتهت صلاحية الرفع؛ لم يعتمد الملف");
   const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)); const hash = Array.from(digest, (b) => b.toString(16).padStart(2,"0")).join("");
   const seal = await supabaseAdmin.rpc("_sv3_file_seal", { _file: id, _hash: hash }); if (seal.error) throw Error("تعذر اعتماد الملف"); return { id };

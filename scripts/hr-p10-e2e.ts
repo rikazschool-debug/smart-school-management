@@ -60,7 +60,7 @@ try {
   check("employee cannot open colleague address", has(await emp.c.rpc("hr_address_get", { _emp: EB }), "غير مصرح"));
   check("employee cannot change own address", has(await emp.c.rpc("hr_address_save", { _emp: E, _p: { city: "مكة" } }), "غير مصرح"));
   const alog = (await admin.from("hr_events").select("after").eq("entity", "address").eq("entity_id", E)).data!;
-  check("address log keeps field names, not values", alog.length === 1 && JSON.stringify(alog).indexOf("الن��يل") < 0 && (alog[0].after as any).fields.includes("street"), alog);
+  check("address log keeps field names, not values", alog.length === 1 && JSON.stringify(alog).indexOf("النخيل") < 0 && (alog[0].after as any).fields.includes("street"), alog);
   const r4 = (await hr.c.rpc("hr_report", { _org: org, _key: "R04", _f: {}, _mode: "view" })).data as any;
   check("R04 (sensitive): 5 employees, 2 with address, full street", r4.count === 5 && r4.totals.with_address === 2 && r4.totals.without_address === 3 && r4.rows.some((x: any[]) => x[5] === "شارع 15"), r4);
   const r4v = (await view.c.rpc("hr_report", { _org: org, _key: "R04", _f: {}, _mode: "view" })).data as any;

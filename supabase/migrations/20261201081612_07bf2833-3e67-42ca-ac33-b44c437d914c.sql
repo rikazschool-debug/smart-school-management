@@ -46,7 +46,7 @@ BEGIN
   SELECT id INTO i FROM stages WHERE school_id=_school AND name=n;
   existing:=i IS NOT NULL;
   IF i IS NULL THEN INSERT INTO stages(school_id,name,sort_order) VALUES(_school,n,k) RETURNING id INTO i; END IF;
-  IF EXISTS(SELECT 1 FROM school_year_stages WHERE year_id=_year AND stage_id=i) THEN RAISE EXCEPTION 'المرحلة موجودة ��ي هذه المدرسة وهذا العام' USING errcode='23505'; END IF;
+  IF EXISTS(SELECT 1 FROM school_year_stages WHERE year_id=_year AND stage_id=i) THEN RAISE EXCEPTION 'المرحلة موجودة في هذه المدرسة وهذا العام' USING errcode='23505'; END IF;
   INSERT INTO school_year_stages(school_id,year_id,stage_id,created_by) VALUES(_school,_year,i,auth.uid());
  ELSE
   SELECT id INTO i FROM grades WHERE stage_id=_stage AND name=n AND school_id=_school;

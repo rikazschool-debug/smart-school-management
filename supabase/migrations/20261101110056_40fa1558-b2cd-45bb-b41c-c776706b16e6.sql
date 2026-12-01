@@ -288,7 +288,7 @@ declare s students; d date := public.school_today(); p attendance_policies; day 
 begin
   select * into s from students where id=_student;
   if s.id is null or not public.att_approver(s.school_id) then raise exception 'التسجيل اليدوي للمخولين فقط'; end if;
-  if coalesce(trim(_reason),'')='' then raise exception 'سبب التسجيل اليد��ي مطلوب'; end if;
+  if coalesce(trim(_reason),'')='' then raise exception 'سبب التسجيل اليدوي مطلوب'; end if;
   if _status not in ('arrived','excused') then raise exception 'حالة غير صحيحة'; end if;
   p := public.attendance_policy(s.school_id, d);
   if p.id is null or not public.att_is_school_day(p, d) then raise exception 'اليوم ليس يوم دراسة أو لا توجد سياسة'; end if;
