@@ -14,7 +14,7 @@ async def main():
         sec = pg.get_by_role("region", name="ساعات خاصة بفرع أو قسم")
         await sec.get_by_label("الفرع").select_option(label="فرع ب التجريبي")
         await sec.get_by_label("بداية الدوام").fill("08:00"); await sec.get_by_label("نهاية الدوام").fill("13:00")
-        await sec.get_by_role("button", name="حفظ الساعات الخاصة").click(); await pg.wait_for_timeout(2000)
+        await sec.get_by_role("button", name="حف�� الساعات الخاصة").click(); await pg.wait_for_timeout(2000)
         print("hours rows:", await pg.get_by_test_id("hours-row").count(), (await pg.get_by_test_id("hours-row").first.inner_text()) if await pg.get_by_test_id("hours-row").count() else "")
         hs = pg.get_by_role("region", name="الإجازات")
         await hs.get_by_label("اسم الإجازة").fill("إجازة اليوم الوطني"); await hs.get_by_label("من").fill("2026-12-20"); await hs.get_by_label("إلى").fill("2026-12-22")

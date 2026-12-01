@@ -246,7 +246,7 @@ end $$;
 create or replace function public.bc_list(_org uuid, _f jsonb default '{}') returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare q text := nullif(btrim(coalesce(_f->>'q','')),'');
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل ا��دخول'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('id',n.id,'ref',n.ref,'title',n.title,'status',n.status,'rev',n.rev,'sent_at',n.sent_at,'created_at',n.created_at,
       'sender',_adm_name(coalesce(n.sent_by,n.created_by)),'mine',n.created_by=auth.uid(),'recipients',n.recipient_count,
       'read',(select count(*) from notifications z where z.dedupe_key='bc:' || n.id and z.read_at is not null),

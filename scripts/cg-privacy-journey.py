@@ -10,7 +10,7 @@ async def open_as(b, who, w, h):
     ctx = await b.new_context(viewport={"width": w, "height": h}); p = await ctx.new_page()
     await sign_in(p, BASE, F[who], F["pw"], "/app/communication?tab=classes")
     for _ in range(3):
-        try: await p.get_by_text("رسال�� معلم " + str(F["run"])).first.wait_for(timeout=12000); break
+        try: await p.get_by_text("رسالة معلم " + str(F["run"])).first.wait_for(timeout=12000); break
         except Exception:
             cards = p.locator("button", has_text="أول متوسط / أ")
             if await cards.count(): await cards.first.click()

@@ -141,7 +141,7 @@ insert into public.au_actions(code,label,enabled,side_effects,service,required,o
  ('email','بريد إلكتروني',false,'external','غير مبني','{}','{}','high',true,null,null,'registered','خارجي؛ يحتاج اعتمادًا'),
  ('whatsapp','واتساب',false,'external','message-delivery.server (WATI)','{template}','{}','high',true,null,'acct/sf_outbox','registered','قوالب معتمدة فقط؛ لا تشغيل في هذه المرحلة'),
  ('webhook','Webhook',false,'external','api_deliveries','{event}','{}','high',true,null,'delivery','registered','الإرسال يدوي حتى اعتماد أول تكامل'),
- ('update_record','تحديث سجل تشغيلي',false,'data change','RPCs القسم','{}','{}','high',true,null,null,'registered','حالة بح��لة'),
+ ('update_record','تحديث سجل تشغيلي',false,'data change','RPCs القسم','{}','{}','high',true,null,null,'registered','حالة بحالة'),
  ('finance_write','تعديل أرصدة أو اعتماد سداد',false,'money','—','{}','{}','critical',true,null,null,'forbidden','ممنوع: لا تعديل أرصدة أو اعتماد سداد'),
  ('delete_record','حذف سجلات',false,'delete','—','{}','{}','critical',true,null,null,'forbidden','ممنوع'),
  ('grant_permission','منح صلاحيات',false,'permissions','—','{}','{}','critical',true,null,null,'forbidden','ممنوع: الصلاحيات للمالك فقط');

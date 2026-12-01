@@ -196,7 +196,7 @@ begin
   if r.org is null or t.id is null or t.org_id <> r.org then return 'refused:السجل أو الوسم غير موجود'; end if;
   if not _pp_ok(_kind,_id,'tags_assign') then return 'refused:ليست لديك صلاحية لهذا السجل'; end if;
   if _on then
-    if not t.active then return 'refused:الوسم معطل'; end if;
+    if not t.active then return 'refused:ا��وسم معطل'; end if;
     if not (_kind = any(t.kinds)) then return 'refused:الوسم غير مسموح لهذه الفئة'; end if;
     select s into sc from unnest(r.schools) s where is_org_owner(r.org) or perm_allows(s,'people','tags_assign') limit 1;
     insert into pp_tag_links(org_id,tag_id,kind,rec_id,school_id,created_by) values(r.org,_tag,_kind,_id,sc,auth.uid()) on conflict do nothing;

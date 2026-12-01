@@ -97,7 +97,7 @@ begin
   if tg_op = 'DELETE' then raise exception 'الحركات المالية والسجل لا تُحذف'; end if;
   if tg_table_name = 'pc_moves' and old.holder_ack_at is null and new.holder_ack_at is not null
      and (to_jsonb(new) - 'holder_ack_at' - 'holder_ack_by') = (to_jsonb(old) - 'holder_ack_at' - 'holder_ack_by') then return new; end if;
-  raise exception 'الحركات المالية والسجل لا تُعدّل؛ استخدم حركة تصحيحية';
+  raise exception 'الحر��ات المالية والسجل لا تُعدّل؛ استخدم حركة تصحيحية';
 end $$;
 create trigger pc_moves_immutable before update or delete on public.pc_moves for each row execute function public._pc_immutable_trg();
 create trigger pc_log_immutable before update or delete on public.pc_log for each row execute function public._pc_immutable_trg();
@@ -575,7 +575,7 @@ begin
   if not coalesce(ok,false) then raise exception 'غير مصرح بإرفاق ملف هنا' using errcode='42501'; end if;
   select * into pol from _file_policy(sch);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
-  if _size > pol.max_bytes then raise exception 'ح��م الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
+  if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
   p := sch || '/pc/' || fid;
   insert into files(id, school_id, storage_path, name, mime_type, size_bytes, source_type, source_id, category, uploaded_by)
     values (fid, sch, p, left(_name,200), _mime, _size, 'pc', _id, _entity, me);

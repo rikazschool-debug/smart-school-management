@@ -85,7 +85,7 @@ try {
   const brkToday = asg.filter((a) => a.post_id === brk && a.date === today).map((a) => a.user_id);
   check("D1 suggestion avoids class (t1), unavailability (t2), absence (t3); picks free t4/t5", !sg.error && R === R2 && brkToday.length === 2 && !brkToday.includes(t[0]!.id) && !brkToday.includes(t[1]!.id) && !brkToday.includes(t[2]!.id), [sg.error, brkToday]);
   const gap = (sg.data as any)?.gaps?.find((g: any) => g.date === today && g.post === "الفسحة");
-  check("D2 uncovered slot reported with correct reasons", !!gap && gap.missing === 1 && gap.reasons["حصة"] === 1 && gap.reasons["غير متاح"] === 1 && gap.reasons["غياب مسجل"] === 1 && /يُستبعد/.test((sg.data as any).method), gap);
+  check("D2 uncovered slot reported with correct reasons", !!gap && gap.missing === 1 && gap.reasons["حصة"] === 1 && gap.reasons["غير متاح"] === 1 && gap.reasons["غياب مسجل"] === 1 && /يُستبع��/.test((sg.data as any).method), gap);
   const gate = asg.find((a) => a.date === today && a.start_time.startsWith("06:45"));
   check("D1b gate slot (06:45–07:15) is staffed", !!gate, gate);
   check("D3a draft hidden from teachers", !(await t[3]!.c.from("adm_duty_assignments").select("id")).data?.length);
@@ -218,7 +218,7 @@ try {
   const dc = crypto.randomUUID();
   const dw = await t[0]!.c.rpc("adm_decision_create", { _meeting: M, _d: { body: "x", assignee: t[1]!.id, due_date: today }, _client: null });
   const D = (await mpr.c.rpc("adm_decision_create", { _meeting: M, _d: { body: "متابعة ولي الأمر خلال أسبوع", assignee: t[1]!.id, due_date: addDays(today, 3), priority: "high" }, _client: dc })).data as string;
-  const Db = (await mpr.c.rpc("adm_decision_create", { _meeting: M, _d: { body: "متابعة ولي الأمر خلال أسبوع", assignee: t[1]!.id, due_date: addDays(today, 3), priority: "high" }, _client: dc })).data as string;
+  const Db = (await mpr.c.rpc("adm_decision_create", { _meeting: M, _d: { body: "متاب��ة ولي الأمر خلال أسبوع", assignee: t[1]!.id, due_date: addDays(today, 3), priority: "high" }, _client: dc })).data as string;
   const dec = (await admin.from("adm_decisions").select("*").eq("id", D).single()).data!;
   const task = (await t[1]!.c.from("adm_tasks").select("*").eq("id", dec.task_id).maybeSingle()).data;
   check("M8 decision (organizer only, idempotent) creates one linked task through the task service", !!dw.error && D === Db && !!task && task.decision_id === D && task.assignee === t[1]!.id, [dw.error, task]);

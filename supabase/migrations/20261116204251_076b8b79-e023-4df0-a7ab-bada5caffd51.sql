@@ -493,7 +493,7 @@ begin
 create or replace function public.sv_rec_act(_id uuid, _rev int, _action text, _text text) returns void language plpgsql security definer set search_path=public as $$
 declare r sv_records; miss text[]; u record; _none boolean;
 begin
-  select * into r from sv_records where id=_id for update; if not found then raise exception 'السج�� غير موجود'; end if;
+  select * into r from sv_records where id=_id for update; if not found then raise exception 'السجل غير موجود'; end if;
   if r.rev<>_rev then raise exception 'تغيّر هذا السجل من مستخدم آخر؛ أعد تحميله'; end if;
   _none := coalesce(r.form_snapshot->'spec'->>'approve','principal')='none';
   if _action='submit' then

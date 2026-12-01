@@ -669,7 +669,7 @@ declare f evt_forms; clean jsonb; begin
   clean := _evt_check_fields(_fields);
   select * into f from evt_forms where item_id=_item for update;
   if f.id is null then
-    if coalesce(_rev,0) <> 0 then raise exception 'تغ��ّر النموذج من شخص آخر؛ حدّث الصفحة'; end if;
+    if coalesce(_rev,0) <> 0 then raise exception 'تغيّر النموذج من شخص آخر؛ حدّث الصفحة'; end if;
     insert into evt_forms(item_id, draft, updated_by) values (_item, clean, auth.uid()) returning * into f;
   else
     if f.draft_rev <> _rev then raise exception 'تغيّر النموذج من شخص آخر؛ حدّث الصفحة'; end if;
