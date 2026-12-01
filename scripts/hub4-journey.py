@@ -47,7 +47,7 @@ async def main():
             await o.get_by_role("alertdialog").get_by_role("button", name="نشر").click(); await o.wait_for_timeout(3500)
             check(f"{rnd}.2 org circular published to 6 recipients", await o.get_by_text("نُشر إلى 6").count() >= 1)
             # B. two same-named groups from two branches
-            await circular(o, f"تعميم اللجنتين {rnd}-{RUN}", "عدة مدارس وفروع", branches=["مدرسة الأولى", "مدرسة الثا��ية"])
+            await circular(o, f"تعميم اللجنتين {rnd}-{RUN}", "عدة مدارس وفروع", branches=["مدرسة الأولى", "مدرسة الثانية"])
             g = o.get_by_label("لجنة الأنشطة")
             check(f"{rnd}.3 groups of both branches listed under branch names, same title disambiguated", await g.count() == 2 and await o.get_by_text("(مدرسة الأولى)").count() == 1 and await o.get_by_text("(مدرسة الثانية)").count() == 1)
             for i in range(await g.count()): await g.nth(i).check()

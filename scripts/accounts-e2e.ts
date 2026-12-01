@@ -78,7 +78,7 @@ try {
   check("1h every step is audited", ["account_staged", "account_setup_completed", "student_password_issued"].every((a) => audit.includes(a)), audit);
 
   // ---- teacher: phone account waits for the first WhatsApp-code sign-in ----
-  const t = await ins("teachers", { full_name: "معلم الحساب", phone: "05" + phone(2).slice(4), status: "active" }, pr.c);
+  const t = await ins("teachers", { full_name: "��علم الحساب", phone: "05" + phone(2).slice(4), status: "active" }, pr.c);
   check("2a teacher mobile stored in one standard format", t.phone === phone(2), t.phone);
   const tu = await admin.auth.admin.createUser({ phone: phone(2), phone_confirm: false }); tr.addUser(tu.data.user!.id);
   const ts = await admin.rpc("_provision_link", { _kind: "teacher", _subject: t.id, _uid: tu.data.user!.id, _actor: pr.id, _pending: true });

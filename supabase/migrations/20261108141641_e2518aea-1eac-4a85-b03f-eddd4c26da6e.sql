@@ -106,7 +106,7 @@ language plpgsql security definer set search_path to 'public' as $$
 declare b cs_replies; a cs_replies; sc text := lower(regexp_replace(_cs_clean(_shortcut,30), '^/+', '')); begin
   if not _cs_ok(_org,'replies') then raise exception 'ليست لديك صلاحية لهذا الإجراء'; end if;
   if _cs_clean(_title,80) = '' then raise exception 'العنوان مطلوب'; end if;
-  if sc !~ '^[[:alnum:]_\-\u0600-\u06FF]{1,30}$' then raise exception 'الاختصار حروف أو أرقام بلا مسافات (حتى 30)'; end if;
+  if sc !~ '^[[:alnum:]_\-\u0600-\u06FF]{1,30}$' then raise exception 'ا��اختصار حروف أو أرقام بلا مسافات (حتى 30)'; end if;
   if _cs_clean(_body,2000) = '' then raise exception 'نص الرد مطلوب'; end if;
   if coalesce(array_length(_roles,1),0)=0 then raise exception 'اختر الفئات التي تستخدم الرد'; end if;
   if exists(select 1 from cs_replies r where r.org_id=_org and lower(r.shortcut)=sc and r.id is distinct from _id) then raise exception 'الاختصار مستخدم لرد آخر'; end if;
@@ -231,7 +231,7 @@ declare c record; s cs_settings; blk text; fid uuid := gen_random_uuid(); path t
   if _duration <= 0 or _duration > s.voice_max_sec then raise exception 'مدة التسجيل تتجاوز الحد (% ثانية)', s.voice_max_sec; end if;
   if (select count(*) from files f where f.uploaded_by=auth.uid() and f.source_type='message_pending' and f.created_at > now()-interval '1 hour') >= 30 then raise exception 'تجاوزت حد المرفقات المؤقتة، حاول لاحقًا'; end if;
   sch := coalesce(c.school_id, (select mm.school_id from memberships mm where mm.user_id=auth.uid() and mm.is_active and mm.org_id=c.org_id and mm.school_id is not null order by mm.created_at limit 1));
-  if sch is null then raise exception 'لا يوجد فرع ��ارٍ لك في هذه المؤسسة لحفظ المرفق'; end if;
+  if sch is null then raise exception 'لا يوجد فرع سارٍ لك في هذه المؤسسة لحفظ المرفق'; end if;
   path := sch || '/m/' || _conv || '/' || fid;
   insert into files(id, school_id, storage_path, name, mime_type, size_bytes, source_type, source_id, duration_sec)
     values (fid, sch, path, 'رسالة صوتية', m, _size, 'message_pending', _conv, _duration);

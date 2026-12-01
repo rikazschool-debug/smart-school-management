@@ -47,7 +47,7 @@ export function ChannelsEditor({ data, set, org, vars, fam }: { data: Record<str
       {CH.map(([c, l]) => { const r = ready(c); const off = r?.readiness === "not_ready"; return (
         <label key={c} className={`flex items-center gap-2 text-sm ${off ? "opacity-60" : ""}`}>
           <input type="checkbox" disabled={off} checked={ch.includes(c)} onChange={() => toggle(c)} />{l}
-          {off && <span className="text-xs text-muted-foreground">— {r?.note ?? tr("au.d_channels.4")}</span>}
+          {off && <span className="text-xs text-muted-foreground">��� {r?.note ?? tr("au.d_channels.4")}</span>}
           {r?.readiness === "simulation" && <span className="rounded-full bg-warning/15 px-2 text-[11px] text-warning-foreground">{tr("au.channels_tab.11")}</span>}
         </label>); })}
       {ch.includes("whatsapp") && (

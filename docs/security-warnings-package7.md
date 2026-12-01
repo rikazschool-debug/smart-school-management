@@ -22,7 +22,7 @@
 
 تحذيرات أخرى قائمة لم تُعالج:
 - Leaked Password Protection Disabled — إعداد في لوحة Supabase (معلّق لدى المالك).
-- Extension in Public (1) و RLS Enabled No Policy (1، INFO) — لم تُراجعا ب��د.
+- Extension in Public (1) و RLS Enabled No Policy (1، INFO) — لم تُراجعا بعد.
 
 ## إضافات الحزمة الثامنة
 | homework_people | منطبق ومقصود (قراءة) | `can_read_homework(_hw)`؛ يعيد أسماء فقط (معلم المادة الساري + المعدّ)، لا بريد ولا هاتف | المتصفح: الطالب يرى الأسماء؛ المعلم السابق بعد إنهاء تكليفه يرى «الواجب غير موجود أو ليس ضمن صلاحياتك» |

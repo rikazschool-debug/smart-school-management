@@ -113,7 +113,7 @@ begin
   if tg_table_name='hr_leave_policies' then
     if old.effective_to is null and new.effective_to is not null and (new.id, new.type_id, new.school_id, new.version, new.effective_from, new.uses_balance, new.annual_days, new.count_mode, new.max_days, new.allow_negative)
        is not distinct from (old.id, old.type_id, old.school_id, old.version, old.effective_from, old.uses_balance, old.annual_days, old.count_mode, old.max_days, old.allow_negative) then return new; end if;
-    raise exception 'نسخ السياسات لا تُعدل؛ أضف نسخة جديدة بتاريخ سريان';
+    raise exception 'نسخ السياسات لا تُعدل�� أضف نسخة جديدة بتاريخ سريان';
   end if;
   return new;
 end $$;
