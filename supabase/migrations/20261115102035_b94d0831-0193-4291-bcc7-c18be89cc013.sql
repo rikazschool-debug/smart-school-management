@@ -15,7 +15,7 @@ insert into public.health_calendar(title,starts_on,ends_on,source_year,source_ur
 ('اليوم العالمي لمتلازمة داون','2026-03-21','2026-03-21',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','تعزيز الوعي والدعم والدمج.'),
 ('اليوم العالمي للتوعية بالتوحد','2026-04-02','2026-04-02',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','التوعية بالتوحد والدمج والدعم.'),
 ('يوم الصحة العالمي','2026-04-07','2026-04-07',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','تعزيز الصحة والوقاية.'),
-('الأسبوع ��لعالمي للتحصين','2026-04-26','2026-04-30',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','التوعية بأهمية التحصين.'),
+('الأسبوع العالمي للتحصين','2026-04-26','2026-04-30',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','التوعية بأهمية التحصين.'),
 ('اليوم العالمي للامتناع عن التدخين','2026-05-31','2026-05-31',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','التوعية بمخاطر التدخين والوقاية.'),
 ('اليوم العالمي لسلامة الغذاء','2026-06-07','2026-06-07',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','التوعية بسلامة الغذاء.'),
 ('اليوم العالمي للإسعافات الأولية','2026-09-12','2026-09-12',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','التوعية بالإسعافات الأولية.'),

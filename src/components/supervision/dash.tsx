@@ -18,7 +18,7 @@ const STATUS: Record<string, string> = lz(() => ({ approved: tr("ws19.dash.1"), 
 const st = (s: string) => STATUS[s] ?? s;
 const day = (d: Date) => d.toLocaleDateString("en-CA", { timeZone: "Asia/Riyadh" });
 
-/** «لوحة المؤشرات» ��� scoped indicators; each opens its own records. Numbers come only from sv5_dash. */
+/** «لوحة المؤشرات» — scoped indicators; each opens its own records. Numbers come only from sv5_dash. */
 export function Dashboard({ org, go }: { org: string; go: Go }) { const tr = useT();
   const [f, setF] = useState(() => { const t = new Date(); return { school: "", from: day(new Date(t.getTime() - 120 * 864e5)), to: day(t) }; });
   const [openKey, setOpenKey] = useState<string | null>(null);

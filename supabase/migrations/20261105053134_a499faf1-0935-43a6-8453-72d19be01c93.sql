@@ -211,7 +211,7 @@ begin
   if r.status='pending_manager' then
     select user_id into mu from hr_employees where id=r.manager_emp;
     perform _notify(mu, _hr_emp_school(r.employee_id), 'hr', 'طلب إجازة من فريقك بانتظار قرارك', (select full_name from hr_employees where id=r.employee_id), '/app/team-leave?r=' || r.id, _key);
-  elsif r.status='pending_hr' then perform _hr_lv_notify_hr(r, 'طلب إجازة بانتظار اع��ماد الموارد البشرية', _key);
+  elsif r.status='pending_hr' then perform _hr_lv_notify_hr(r, 'طلب إجازة بانتظار اعتماد الموارد البشرية', _key);
   end if;
 end $$;
 
@@ -364,7 +364,7 @@ begin
     if p.id is null then p := _hr_lv_policy(e.id, _type, at); end if;
     if p.id is null or not p.uses_balance or coalesce(p.annual_days,0) = 0 then skipped := skipped + 1; continue; end if;
     k := 'grant:' || e.id || ':' || _type || ':' || _year;
-    insert into hr_leave_moves(org_id,employee_id,type_id,year,days,kind,key,reason,created_by) values(_org,e.id,_type,_year,p.annual_days,'grant',k,'استحقاق سنوي — نسخة السياسة ' || p.version,auth.uid())
+    insert into hr_leave_moves(org_id,employee_id,type_id,year,days,kind,key,reason,created_by) values(_org,e.id,_type,_year,p.annual_days,'grant',k,'استحقاق سنوي — نسخة السيا��ة ' || p.version,auth.uid())
       on conflict (org_id,key) do nothing;
     if found then n := n + 1; end if;
   end loop;
@@ -567,7 +567,7 @@ begin
   if r.status in ('pending_manager','pending_hr','returned') then
     if not self then raise exception 'يلغي الموظف طلبه المعلق أو يرفضه المعتمد'; end if;
   elsif r.status = 'approved' then
-    if self and r.start_date <= _hr_today() then raise exception 'بدأت الإجازة؛ اطلب تعديلها أو تواصل مع الموارد البشرية لتسج��ل العودة'; end if;
+    if self and r.start_date <= _hr_today() then raise exception 'بدأت الإجازة؛ اطلب تعديلها أو تواصل مع الموارد البشرية لتسجيل العودة'; end if;
   else raise exception 'لا يمكن الإلغاء في الحالة الحالية'; end if;
   if r.status='approved' then
     perform _hr_lv_settle(r, 0, 'cancel:' || r.id, 'إلغاء إجازة معتمدة');

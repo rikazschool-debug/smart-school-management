@@ -42,7 +42,7 @@ async def main():
                 check(f"{tag}: no page errors (counselor)", not errs, errs)
                 p = await (await br.new_context(viewport=vp)).new_page(); perr = []; p.on("pageerror", lambda e: perr.append(str(e)))
                 await sign_in(p, B, F["users"]["pr"], F["pw"]); await p.wait_for_function("location.pathname.startsWith('/app')", timeout=30000); await p.goto(B + "/app/student-guidance")
-                await expect(p.get_by_role("button", name="البر��مج والخطة السنوية")).to_be_visible(timeout=20000)
+                await expect(p.get_by_role("button", name="البرامج والخطة السنوية")).to_be_visible(timeout=20000)
                 check(f"{tag}: principal has no case or referral tabs", await p.get_by_role("button", name="الحالات ودراسة الحالة").count() == 0)
                 await expect(p.get_by_text(f"برنامج مهارات المذاكرة {U}")).to_be_visible(timeout=20000)
                 check(f"{tag}: principal sees programs read-only", await p.get_by_role("button", name="برنامج جديد").count() == 0)

@@ -185,7 +185,7 @@ function AddEmployee({ org, m, onClose, onDone }: { org: string; m: HrMe; onClos
     const a = cand.data?.accounts.find((x) => x.user_id === uid);
     const tc = (cand.data?.teachers ?? []).find((x) => x.user_id === uid);
     const sch = tc?.school_id ?? a?.schools?.find((s) => schools.some((x) => x.id === s.id))?.id ?? f.school_id;
-    setF((x) => ({ ...x, user_id: uid, full_name: a?.name && a.name !== "—" ? a.name : x.full_name, school_id: sch, teacher_id: tc && tc.school_id === sch ? tc.teacher_id : "", job_title: x.job_title || (tc ? (tc.specialization ? `معلم ${tc.specialization}` : "معل��") : "") }));
+    setF((x) => ({ ...x, user_id: uid, full_name: a?.name && a.name !== "—" ? a.name : x.full_name, school_id: sch, teacher_id: tc && tc.school_id === sch ? tc.teacher_id : "", job_title: x.job_title || (tc ? (tc.specialization ? `معلم ${tc.specialization}` : "معلم") : "") }));
   };
   const pickTeacher = (tid: string) => {
     const tc = (cand.data?.teachers ?? []).find((x) => x.teacher_id === tid);

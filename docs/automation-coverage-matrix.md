@@ -40,7 +40,7 @@
 | إدارة المدرسة | الطلبات الإدارية | `admin_requests` | منفّذ ومختَبَر | ds.api.admin_requests | مربوط؛ لا توجد سجلات في قاعدة الاختبار للتحقق منه ببيانات |
 | إدارة المدرسة | مواقع المناوبة | `duty_posts` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | إدارة المدرسة | جداول المناوبة المنشورة | `duty_rosters` | منفّذ ومختَبَر | ds.api.duty_rosters | _api_rows_all:duty_rosters |
-| إدارة المدرسة | تكليفات المناوبة | `duty_assignments` | منفّذ ومختَبَر | ds.api.duty_assignments | _api_rows_all:duty_assignments |
+| إدارة المدرسة | تكليفات المناوبة | `duty_assignments` | م��فّ�� ومختَبَر | ds.api.duty_assignments | _api_rows_all:duty_assignments |
 | إدارة المدرسة | الاجتماعات المدرسية | `admin_meetings` | منفّذ ومختَبَر | ds.api.admin_meetings | _api_rows_all:admin_meetings |
 | إدارة المدرسة | قرارات الاجتماعات | `admin_decisions` | منفّذ ومختَبَر | ds.api.admin_decisions | _api_rows_all:admin_decisions |
 | إدارة المدرسة | المباني | `school_buildings` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
@@ -94,7 +94,7 @@
 | المالية والمحاسبة | فواتير المصروفات | `procurement_expenses` | منفّذ ومختَبَر | ds.api.procurement_expenses | _api_rows_all:procurement_expenses |
 | المالية والمحاسبة | العهد المالية | `custodies` | منفّذ ومختَبَر | ds.api.custodies | _api_rows_all:custodies |
 | النقل المدرسي وصيانة المركبات | الباصات | `buses` | منفّذ ومختَبَر | ds.api.buses | _api_rows_all:buses |
-| النقل المدرسي وصيانة المركبا�� | طلبات صيانة الباصات | `bus_maintenance` | مغطى ب��صدر قائم | ds.maintenance | مرتبط عبر «صيانة المباني والمركبات» |
+| النقل المدرسي وصيانة المركبات | طلبات صيانة الباصات | `bus_maintenance` | مغطى ب��صدر قائم | ds.maintenance | مرتبط عبر «صيانة المباني والمركبات» |
 | النقل المدرسي وصيانة المركبات | تصنيفات الصيانة | `maint_categories` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | إدارة صيانة المباني | طلبات صيانة المباني | `building_maintenance` | مغطى بمصدر قائم | ds.maintenance | مرتبط عبر «صيانة المباني والمركبات» |
 | الموارد البشرية | ملفات الموظفين | `hr_employees` | منفّذ ومختَبَر | ds.api.hr_employees | _api_rows_all:hr_employees |
@@ -123,7 +123,7 @@
 | إقرارات استلام التعاميم | int:circular_acks | غير مكتمل — يحتاج خدمة | يحتاج قارئًا لنسبة الإقرار لكل تعميم؛ الحدث القائم adm.circular.unacked يغطي التذكير |
 | الزيارات الصفية | int:class_visits | غير مكتمل — يحتاج خدمة | التقييم سري؛ تجميع فقط عبر خدمة إحصاءات بحد أدنى |
 | ترشيحات الموهوبين | int:gifted_nominations | مستبعد | مخفية عن الأسرة؛ لا تُتاح للأتمتة في هذه المرحلة |
-| سجلات الإرشاد | int:counseling_records | مستبعد | سرية — مستبعدة |
+| ��جلات الإرشاد | int:counseling_records | مستبعد | سرية — مستبعدة |
 | الملفات الصحية | int:health_records | مستبعد | بيانات صحية مقيدة — مستبعدة |
 | مسيرات الرواتب | int:payroll | مستبعد | رواتب — مستبعدة |
 | المحادثات والرسائل | int:conversations | مستبعد | محتوى خاص — مستبعد |

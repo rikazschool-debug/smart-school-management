@@ -105,7 +105,7 @@
 
 - `api_keys`, `api_requests`, `api_webhooks`, `api_deliveries`, `api_inbox`, `api_idem`، البوابة `src/routes/api/public/v1/$.ts` → `_api_call`.
 - الإرسال: `api_dispatch_claim` / `api_dispatch_result` يُستدعيان **يدويًا** من لوحة المالك (`dispatchWebhooks` في `src/lib/integrations.functions.ts`). `api_deliveries` فارغ حاليًا.
-- **قرار ملزم:** مفاتيح API الخارجية لا تُستخدم لأي أتمتة داخلية، والمحرك لا يرسل Webhooks.
+- **قرار ملزم:** مفاتي�� API الخارجية لا تُستخدم لأي أتمتة داخلية، والمحرك لا يرسل Webhooks.
 
 ### 1.9 الصلاحيات والنطاقات
 
@@ -201,7 +201,7 @@
 | `au_settings` | لكل منظمة: `kill_switch`، حدود، نافذة هادئة |
 | `au_log` | تدقيق التغييرات (إنشاء، تعديل مسودة، اعتماد، تفعيل، إيقاف، إيقاف طارئ، إعادة محاولة) |
 
-كل جدول: GRANT ص��يح ← RLS ← سياسات قراءة عبر `au_can(_org,_action)`؛ **لا كتابة مب��شر��** للمستخدمين — RPCs فقط (نفس نمط api_* وpc_*).
+كل جدول: GRANT صريح ← RLS ← سياسات قراءة عبر `au_can(_org,_action)`؛ **لا كتابة مب��شر��** للمستخدمين — RPCs فقط (نفس نمط api_* وpc_*).
 
 ### 3.3 خصائص المحرك
 

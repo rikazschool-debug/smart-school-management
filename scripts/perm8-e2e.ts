@@ -26,7 +26,7 @@ try {
   org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة p8", _school_name: "فرع p8" })).data;
   const S = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(S);
   await admin.from("memberships").insert({ user_id: emp.id, org_id: org, school_id: S, role: "teacher" });
-  const apply = (overrides: any[]) => owner.c.rpc("perm_apply", { _org: org, _user: emp.id, _changes: { overrides }, _reason: "اختبار p8" });
+  const apply = (overrides: any[]) => owner.c.rpc("perm_apply", { _org: org, _user: emp.id, _changes: { overrides }, _reason: "��ختبار p8" });
   const eff = async () => (await owner.c.rpc("perm_effective", { _org: org, _user: emp.id })).data as any;
 
   const cat = (await owner.c.rpc("perm_catalog")).data as any;

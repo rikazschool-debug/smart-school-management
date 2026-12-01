@@ -35,7 +35,7 @@ describe("school map", () => {
   it("refuses a floor the building does not have", () => {
     expect(roomProblems({ name: "مختبر", floor: 3, capacity: "", area: "" }, { floors: 2, has_basement: false })).toContain("الدور غير موجود في هذا المبنى");
     expect(roomProblems({ name: "مختبر", floor: -1, capacity: "", area: "" }, { floors: 2, has_basement: false })).toContain("الدور غير موجود في هذا المبنى");
-    expect(roomProblems({ name: "مختبر", floor: 1, capacity: "24", area: "" }, { floors: 2, has_basement: false })).toEqual([]);
+    expect(roomProblems({ name: "مخ��بر", floor: 1, capacity: "24", area: "" }, { floors: 2, has_basement: false })).toEqual([]);
   });
   it("requires the authorized person's name when responsible details are entered", () => {
     const base = { name: "مختبر", floor: 0, capacity: "", area: "" };
