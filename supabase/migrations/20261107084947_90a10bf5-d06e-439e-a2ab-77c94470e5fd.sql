@@ -9,7 +9,7 @@ CREATE OR REPLACE FUNCTION public.teacher_id_status(_school uuid)
 RETURNS TABLE(teacher_id uuid, national_id text, hr_national_id text, has_account boolean, has_phone boolean, state text, problem text)
 LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = public AS $$
 BEGIN
-  IF NOT is_school_principal(_school) THEN RAISE EXCEPTION 'غ��ر مصرح'; END IF;
+  IF NOT is_school_principal(_school) THEN RAISE EXCEPTION 'غير مصرح'; END IF;
   RETURN QUERY
   WITH t AS (
     SELECT x.id, _idl_nid(x.national_id) nid, x.user_id, _idl_phone(x.phone) ph,

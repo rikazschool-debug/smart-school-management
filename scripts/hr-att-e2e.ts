@@ -48,7 +48,7 @@ try {
   const sGuess = await owner.c.rpc("hr_att_shift_save", { _org: org, _id: null, _p: { name: "صباحية", start_time: "07:00", end_time: "14:00" } });
   check("no grace/break is guessed", has(sGuess, "لا توجد قيم افتراضية"), sGuess.error);
   const DAY = (await owner.c.rpc("hr_att_shift_save", { _org: org, _id: null, _p: { name: "صباحية", start_time: "07:00", end_time: "14:00", grace_in_min: 10, grace_out_min: 10, break_min: 30 } })).data;
-  const NIGHT = (await owner.c.rpc("hr_att_shift_save", { _org: org, _id: null, _p: { name: "ليلية", start_time: "22:00", end_time: "06:00", grace_in_min: 0, grace_out_min: 0, break_min: 0 } })).data;
+  const NIGHT = (await owner.c.rpc("hr_att_shift_save", { _org: org, _id: null, _p: { name: "ليلي��", start_time: "22:00", end_time: "06:00", grace_in_min: 0, grace_out_min: 0, break_min: 0 } })).data;
   const a1 = await owner.c.rpc("hr_att_assign", { _org: org, _emps: [E, M], _shift: DAY, _from: "2026-10-01", _to: null });
   check("group assignment with effective date", a1.data?.assigned === 2, a1);
   const a2 = await owner.c.rpc("hr_att_assign", { _org: org, _emps: [E], _shift: NIGHT, _from: "2026-10-15", _to: "2026-10-20" });

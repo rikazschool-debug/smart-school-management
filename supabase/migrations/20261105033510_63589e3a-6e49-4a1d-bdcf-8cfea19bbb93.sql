@@ -328,7 +328,7 @@ begin
   if not found or not section_enabled(c.org_id,'hr') then raise exception 'غير موجود أو غير مصرح'; end if;
   select * into e from hr_employees where id=c.employee_id;
   if _paper then
-    if not _hr_c_ok(c.id,'approve') or e.user_id is not distinct from auth.uid() then raise exception 'غير مص��ح'; end if;
+    if not _hr_c_ok(c.id,'approve') or e.user_id is not distinct from auth.uid() then raise exception 'غير مصرح'; end if;
     if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر مرجع الإقرار الورقي'; end if;
   elsif e.user_id is distinct from auth.uid() then raise exception 'غير موجود أو غير مصرح';
   end if;

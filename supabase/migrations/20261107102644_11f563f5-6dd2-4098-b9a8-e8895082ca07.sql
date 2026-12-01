@@ -174,7 +174,7 @@ end $$;
 create or replace function public.la_school_day(_school uuid, _date date default null) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare d date := coalesce(_date, school_today());
 begin
-  if not public.staff_view(_school) then raise exception '��ير مصرح'; end if;
+  if not public.staff_view(_school) then raise exception 'غير مصرح'; end if;
   return coalesce((select jsonb_agg(x order by x->>'start', x->>'section') from (
     select jsonb_build_object('slot_id', s.id, 'start', p.start_time, 'period', p.name, 'subject', sj.name, 'section', se.name,
       'teacher', t.full_name, 'session_id', la.id, 'status', coalesce(la.status, 'none'),

@@ -496,7 +496,7 @@ declare h record; t record; s record; eff timestamptz; cutoff timestamptz; reaso
     when t.removed_at is not null then 'لم يعد الطالب ضمن الشعبة؛ السجل محفوظ للاطلاع'
     when not online then 'هذا الواجب يُسلَّم ورقيًا للمعلم'
     when h.available_from > now() then 'لم تُفتح الإتاحة بعد'
-    when h.status not in ('published','closed','scheduled','archived','cancelled') then 'الو��جب غير متاح'
+    when h.status not in ('published','closed','scheduled','archived','cancelled') then 'الواجب غير متاح'
     when h.status='closed' and not t.reopened then 'أُغلق التسليم'
     when h.status in ('archived','cancelled') then 'الواجب ' || case h.status when 'archived' then 'مؤرشف' else 'ملغى' end
     when _hw_year_archived(h.year_id) then 'العام الدراسي مؤرشف'

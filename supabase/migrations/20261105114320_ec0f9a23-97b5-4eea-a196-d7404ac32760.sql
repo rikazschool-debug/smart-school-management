@@ -133,7 +133,7 @@ begin
   if not _hr_rc_ok(sc,'manage') then raise exception 'غير مصرح بإنشاء احتياج لهذه المدرسة'; end if;
   if length(btrim(coalesce(_p->>'job_title',''))) < 2 then raise exception 'اكتب المسمى الوظيفي'; end if;
   if length(btrim(coalesce(_p->>'reason',''))) < 3 then raise exception 'اكتب مبرر الاحتياج'; end if;
-  if st < 1 or st > 50 then raise exception 'عدد الشواغر ب��ن 1 و50'; end if;
+  if st < 1 or st > 50 then raise exception 'عدد الشواغر بين 1 و50'; end if;
   insert into hr_rc_counters(org_id,n) values(_org,1) on conflict (org_id) do update set n=hr_rc_counters.n+1 returning hr_rc_counters.n into n;
   insert into hr_rc_vacancies(org_id,school_id,ref,job_title,subject,stage,seats,reason,created_by)
   values(_org,sc,'V-'||to_char(school_today(),'YYYY')||'-'||lpad(n::text,4,'0'),btrim(_p->>'job_title'),nullif(btrim(coalesce(_p->>'subject','')),''),nullif(btrim(coalesce(_p->>'stage','')),''),st,btrim(_p->>'reason'),auth.uid()) returning id into nid;

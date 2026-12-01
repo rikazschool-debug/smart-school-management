@@ -146,7 +146,7 @@ begin
   p := public.attendance_policy(_school, public.school_today());
   if p.id is null then p.org_id := public.school_org(_school); p.study_days := '{0,1,2,3,4}'; p.holidays := '{}'; p.extra_days := '{}';
     p.arrival_open := '06:30'; p.day_start := '07:00'; p.day_end := '13:00'; p.grace_minutes := 10; p.late_from := 'day_start';
-    p.absence_review_at := '09:00'; p.approver_roles := '{vice_principal,student_affairs}'; p.guardian_cancel_until := 'arrived'; p.notify_arrival := true; p.call_point := 'البوابة الرئيسية'; end if;
+    p.absence_review_at := '09:00'; p.approver_roles := '{vice_principal,student_affairs}'; p.guardian_cancel_until := 'arrived'; p.notify_arrival := true; p.call_point := 'البوابة ال��ئيسية'; end if;
   return p;
 end $$;
 create or replace function public.att_approver(_school uuid) returns boolean language sql stable security definer set search_path=public as $$

@@ -30,7 +30,7 @@ export function SimulationTab({ orgId, openDesigner }: { orgId: string; openDesi
       <section className="space-y-3 rounded-2xl border bg-card p-4 shadow-sm">
         <h3 className="text-sm font-bold">{tr("au.simulation.4")}</h3>
         <select aria-label={tr("au.channels_tab.26")} className={selectCls("w-full")} value={id} onChange={(e) => { setId(e.target.value); setRes(null); }}>
-          <option value="">—</option>{rows.map((r) => <option key={r.id} value={r.id}>{r.name} — {RULE_ST[r.status]?.[0]}</option>)}
+          <option value="">���</option>{rows.map((r) => <option key={r.id} value={r.id}>{r.name} — {RULE_ST[r.status]?.[0]}</option>)}
         </select>
         <p className="text-xs text-muted-foreground">{tr("au.simulation.5")}</p>
         <div className="flex gap-2">

@@ -617,7 +617,7 @@ insert into au_variables(event_code,key,label,type,options,source) values
  ('fin.discount.applied','manual','عملية يدوية','bool',null,'sf_events.actor is not null'),
  ('fin.discount.applied','school','المدرسة','uuid',null,'sf_events.school_id'),
  ('people.student.placed','school','المدرسة','uuid',null,'enrollments.school_id'),
- ('people.student.placed','section','الشعبة','uuid',null,'enrollments.section_id'),
+ ('people.student.placed','section','��لشعبة','uuid',null,'enrollments.section_id'),
  ('people.student.transferred','school','المدرسة','uuid',null,'enrollments.school_id'),
  ('people.student.transferred','section','الشعبة الجديدة','uuid',null,'enrollments.section_id'),
  ('people.student.transferred','from_section','الشعبة السابقة','uuid',null,'enrollments (ended)'),

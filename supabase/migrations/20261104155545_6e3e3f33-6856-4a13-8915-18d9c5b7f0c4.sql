@@ -293,7 +293,7 @@ begin
   else
     perform _ev_check(m.form_snapshot->'items',_answers,_approve or m.status='approved');
     if m.status='approved' then
-      if coalesce(trim(_reason),'')='' then raise exception 'تعدي�� تقييم معتمد يحتاج سببًا'; end if;
+      if coalesce(trim(_reason),'')='' then raise exception 'تعديل تقييم معتمد يحتاج سببًا'; end if;
       insert into ev_monthly_hist(monthly_id,version,answers,na_reasons,notes,reason,actor) values(m.id,m.version,m.answers,m.na_reasons,m.notes,_reason,auth.uid());
       update ev_monthly set answers=_answers, na_reasons=coalesce(_na,'{}'), notes=_notes, version=version+1, updated_at=now() where id=m.id;
     else

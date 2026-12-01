@@ -128,7 +128,7 @@ begin
       {"key":"meeting_link","label":"رابط الاجتماع","type":"text","when":{"field":"delivery","in":["عن بعد","مدمج"]},"help":"رابط يبدأ بـ https فقط."},
       {"key":"trainer","label":"المدرب أو المقدم","type":"text"}]},
     {"title":"الاحتياج والأهداف","fields":[
-      {"key":"target","label":"الفئة المستهدفة والاحتيا��","type":"textarea","required":true},
+      {"key":"target","label":"الفئة المستهدفة والاحتياج","type":"textarea","required":true},
       {"key":"need_link","label":"الاحتياج المرتبط","type":"text","required":true,"help":"مرجع احتياج موثّق."},
       {"key":"goals","label":"ما الذي سيتعلمه المشاركون؟","type":"textarea","required":true,"example":"تصميم بطاقة خروج من ثلاثة أسئلة تكشف الفهم الخاطئ."}]},
     {"title":"المتابعة","fields":[
@@ -255,7 +255,7 @@ begin
     {"title":"الملاحظة","fields":[
       {"key":"observation","label":"الملاحظة","type":"textarea","required":true},
       {"key":"needs","label":"هل يلزم استكمال؟","type":"select","required":true,"options":["لا يلزم استكمال","يلزم استكمال"]},
-      {"key":"needed","label":"المطلوب استكماله","type":"textarea","required":true,"when":{"field":"needs","eq":"يلزم استكمال"}},
+      {"key":"needed","label":"المطلوب استكمال��","type":"textarea","required":true,"when":{"field":"needs","eq":"يلزم استكمال"}},
       {"key":"due","label":"موعد الاستكمال","type":"date","required":true,"when":{"field":"needs","eq":"يلزم استكمال"}},
       {"key":"sup_notes","label":"ملاحظات داخلية للمشرف","type":"textarea","private":true,"help":"لا تظهر في نسخة المعلم ولا في طباعته."}]}]}},
 
