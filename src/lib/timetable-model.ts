@@ -144,7 +144,7 @@ export function readiness(input: TTInput, mode: "fill" | "redistribute"): ReadyI
       const ok = (m.dayLessons.get(d) ?? []).filter((p) => !m.unavHit(tid, d, p, true) && !m.busyHit(tid, d, p)).length;
       free += Math.min(ok, t.daily_max);
     }
-    if (n > free) out.push({ level: "block", text: `${t.name}: يحتاج ${n} حصة والمتاح له حسب التوافر والح�� اليومي ${free} فقط` });
+    if (n > free) out.push({ level: "block", text: `${t.name}: يحتاج ${n} حصة والمتاح له حسب التوافر والحد اليومي ${free} فقط` });
   }
   const bySec = new Map<string, { name: string; n: number }>();
   for (const c of input.courses) if (c.teacher_id) { const x = bySec.get(c.section_id) ?? { name: c.section, n: 0 }; x.n += c.weekly; bySec.set(c.section_id, x); }

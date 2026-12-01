@@ -7,7 +7,7 @@ export const Route = createFileRoute("/privacy")({
     meta: [
       { title: "سياسة الخصوصية — ركاز" },
       { name: "description", content: "ما البيانات التي يجمعها تطبيق ومنصة ركاز، ولماذا، ومع من تُشارك، وكيف تطلب الوصول إليها أو حذفها." },
-      { property: "og:title", content: "سياسة الخصوصية — ركاز" },
+      { property: "og:title", content: "سياسة الخصوصية — ر��از" },
       { property: "og:type", content: "website" },
     ],
   }),

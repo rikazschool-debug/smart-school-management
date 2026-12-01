@@ -31,7 +31,7 @@ export const Route = createFileRoute("/_authenticated/app/hr_/leave")({
     if (s["tab"] === "balances" || s["tab"] === "settings" || s["tab"] === "permissions") o.tab = s["tab"];
     return o;
   },
-  head: () => ({ meta: [{ title: "الإجازات — الموارد البشرية — ركاز" }, { name: "description", content: "سياسات الإجازات وأرصدة الموظفين وطلباتهم من المدير المباشر حتى اعتماد الموارد البشرية." }, { property: "og:title", content: "الإجازات — ركاز" }, { property: "og:description", content: "إدارة إجازات الموظفين في ركاز." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "الإجازات — الموارد البشرية — ركاز" }, { name: "description", content: "سياسات الإجازات وأرصدة الموظفين وطلباتهم من المدير المباشر ح��ى اعتماد الموارد البشرية." }, { property: "og:title", content: "الإجازات — ركاز" }, { property: "og:description", content: "إدارة إجازات الموظفين في ركاز." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

@@ -6,7 +6,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
       jsonb_build_object('key','notices','label','الإشعارات','parent','comm_hub','actions',jsonb_build_array('view','draft','send'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض سجل الإشعارات المرسلة','draft','إنشاء المسودات وتعديلها','send','إرسال الإشعارات')),
       jsonb_build_object('key','hub_meetings','label','الاجتماعات (البوابة)','parent','comm_hub','actions',jsonb_build_array('view','create','publish','start','edit','manage','attend'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض سجل الاجتماعات','create','إنشاء الاجتماعات (مسودة)','publish','النشر وإرسال الدعوات','start','بدء الاجتماع الأونلاين','edit','تعديل الموعد أو الإلغاء','manage','إدارة الجلسة (كتم، مشاركة، إخراج)','attend','تسجيل الحضور الفعلي'))))
+        'labels',jsonb_build_object('view','عرض سجل الاجتماعات','create','إنشاء ��لا��تماعات (مسودة)','publish','النشر وإرسال الدعوات','start','بدء الاجتماع الأونلاين','edit','تعديل الموعد أو الإلغاء','manage','إدارة الجلسة (كتم، مشاركة، إخراج)','attend','تسجيل الحضور الفعلي'))))
   from (select _perm_catalog_base() b) x $$;
 grant execute on function public.perm_catalog() to authenticated;
 
@@ -78,7 +78,7 @@ begin
   if exists(select 1 from unnest(sc) s where not (s = any(allowed))) then raise exception 'فرع خارج نطاق صلاحيتك'; end if;
   if exists(select 1 from unnest(cats) c where c not in ('guardian','student','teacher','staff')) then raise exception 'فئة غير معروفة'; end if;
   if md not in ('all','pick') then raise exception 'طريقة اختيار غير صحيحة'; end if;
-  if coalesce(array_length(us,1),0) > 500 then raise exception '��لحد الأقصى 500 شخص محدد'; end if;
+  if coalesce(array_length(us,1),0) > 500 then raise exception 'الحد الأقصى 500 شخص محدد'; end if;
   if exists(select 1 from unnest(deps) d where not exists(select 1 from departments x where x.id=d and x.school_id = any(sc))) then raise exception 'قسم لا يتبع الفروع المختارة'; end if;
   return jsonb_build_object('schools', to_jsonb(sc), 'all_schools', coalesce((_t->>'all_schools')::boolean, false), 'categories', to_jsonb(cats),
     'departments', to_jsonb(deps), 'mode', md, 'users', to_jsonb(case when md='pick' then us else '{}'::uuid[] end));

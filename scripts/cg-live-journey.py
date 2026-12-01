@@ -30,7 +30,7 @@ async def main():
             check(f"{who}: message from other {'guardian' if other=='g2' else 'student'} arrives live without reload", await seen(p, t1))
             body = await p.locator("body").inner_text()
             check(f"{who}: live message shows generic label only", ("ولي شعبتين" not in body) and ("ولي أمر" in body or "طالب" in body))
-            await ctx.set_offline(True); t2 = f"أثناء الا��قطاع {who} {uuid.uuid4().hex[:5]}"; send(F[other], t2); await p.wait_for_timeout(3000); await ctx.set_offline(False)
+            await ctx.set_offline(True); t2 = f"أثناء الانقطاع {who} {uuid.uuid4().hex[:5]}"; send(F[other], t2); await p.wait_for_timeout(3000); await ctx.set_offline(False)
             check(f"{who}: message sent while offline appears after reconnect", await seen(p, t2, 30000))
             await p.screenshot(path=f"{OUT}/live_{who}.png")
             if who == "st2":

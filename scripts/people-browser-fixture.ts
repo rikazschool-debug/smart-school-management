@@ -39,7 +39,7 @@ const mem = await admin.from("memberships").insert([
   { user_id: student.id, org_id: org, school_id: A, role: "student" }]);
 if (mem.error) throw mem.error;
 await admin.from("perm_overrides").insert({ org_id: org, user_id: viewer.id, section: "people", action: "view", effect: "grant", scope: "branch", reason: "fixture", created_by: owner.id });
-const first = ["أحمد", "خالد", "سعد", "فهد", "ماجد", "نايف", "عمر", "علي", "يوسف", "سلمان"], last = ["��لعتيبي", "الحربي", "القحطاني"];
+const first = ["أحمد", "خالد", "سعد", "فهد", "ماجد", "نايف", "عمر", "علي", "يوسف", "سلمان"], last = ["العتيبي", "الحربي", "القحطاني"];
 const rows = Array.from({ length: 30 }, (_, i) => ({ school_id: A, full_name: `${first[i % 10]} محمد ${last[Math.floor(i / 10)]} ${run % 1000}`, status: "active" }));
 const ins = await admin.from("teachers").insert(rows).select("id"); if (ins.error) throw ins.error;
 await admin.from("teachers").update({ user_id: teacher.id }).eq("id", ins.data[0]!.id);
