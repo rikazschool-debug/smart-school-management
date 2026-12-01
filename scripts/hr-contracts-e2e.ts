@@ -63,7 +63,7 @@ try {
   check("template change does not alter issued text", String(v1?.data?.body).includes("عقد") && !String(v1?.data?.body).includes("نص جديد"), v1?.data?.body);
   const rj = await emp.c.rpc("hr_contract_ack", { _id: C, _version: 1, _decision: "reject" }); check("reject needs reason", has(rj, "سبب"), rj.error);
   const ac = await emp.c.rpc("hr_contract_ack", { _id: C, _version: 1, _decision: "accept" }); check("employee accepts", !ac.error, ac.error);
-  const ac2 = await emp.c.rpc("hr_contract_ack", { _id: C, _version: 1, _decision: "accept" }); check("second decision rejected", has(ac2, "سابقًا"), ac2.error);
+  const ac2 = await emp.c.rpc("hr_contract_ack", { _id: C, _version: 1, _decision: "accept" }); check("second decision rejected", has(ac2, "سابق��ا"), ac2.error);
   const ow = await other.c.rpc("hr_contract_ack", { _id: C, _version: 1, _decision: "accept" }); check("other person cannot acknowledge", has(ow, "غير مصرح"), ow.error);
   const amNo = await drafter.c.rpc("hr_contract_save", { _org: org, _id: C, _p: { ...p, comp: [{ ...comp[0], amount: "9000" }] } });
   check("amendment needs reason", has(amNo, "سبب"), amNo.error);

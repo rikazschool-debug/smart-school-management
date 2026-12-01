@@ -21,7 +21,7 @@
 | المدارس | إدارة المدرسة | الاجتماعات | قرارات الاجتماعات (`admin_decisions`) | `/api/public/v1/admin_decisions` | قراءة | `id` `school_id` `meeting_id` `body` `priority` `due_date` `task_id` `created_at` | school_admin |  |
 | المدارس | إدارة المدرسة | الخريطة المدرسية | المباني (`school_buildings`) | `/api/public/v1/school_buildings` | قراءة | `id` `school_id` `name` `floors` `has_basement` `notes` `updated_at` | — |  |
 | المدارس | إدارة المدرسة | الخريطة المدرسية | المرافق والقاعات (`school_rooms`) | `/api/public/v1/school_rooms` | قراءة | `id` `school_id` `building_id` `category` `name` `code` `floor` `capacity` `area` `status` `equipment` `resp_title` ●`resp_phone` `updated_at` | — |  |
-| المدارس | الطلاب والقبول | القبول والتسجيل | طلبات التسجيل (`admissions`) | `/api/public/v1/admissions` | قراءة، إضافة، تعديل | `id` `ref` `school_id` `external_id` `student_name` `guardian_name` ●`guardian_phone` ●`email` `stage` `grade` `notes` `status` `decision` `rev` `submitted_at` `updated_at` | admissions | الطلب الوارد يبدأ بحالة «جديد»؛ القرار ��تخ�� داخل ركاز فقط |
+| المدارس | الطلاب والقبول | القبول والتسجيل | طلبات التسجيل (`admissions`) | `/api/public/v1/admissions` | قراءة، إضافة، تعديل | `id` `ref` `school_id` `external_id` `student_name` `guardian_name` ●`guardian_phone` ●`email` `stage` `grade` `notes` `status` `decision` `rev` `submitted_at` `updated_at` | admissions | الطلب الوارد يبدأ بحالة «جديد»؛ القرار يتخذ داخل ركاز فقط |
 | المدارس | الطلاب والقبول | الطلاب وأولياء الأمور | بيانات الطلاب (`students`) | `/api/public/v1/students` | قراءة | `id` `school_id` `full_name` `display_name` `gender` `status` `stage_id` `grade_id` `section_id` `year_id` ●`birth_date` ●`national_id` ●`email` ●`csmart_no` `updated_at` | — |  |
 | المدارس | الطلاب والقبول | الطلاب وأولياء الأمور | بيانات أولياء الأمور (`guardians`) | `/api/public/v1/guardians` | قراءة | `id` `school_id` `full_name` `display_name` `student_ids` ●`phone` ●`email` ●`national_id` `updated_at` | — |  |
 | المدارس | الطلاب والقبول | الطلاب وأولياء الأمور | التسكين في الشعب (`enrollments`) | `/api/public/v1/enrollments` | قراءة | `id` `school_id` `student_id` `section_id` `year_id` `status` `start_date` `end_date` `updated_at` | — |  |
@@ -101,13 +101,13 @@
 | الإجازات (`hr_leave`) | مغطى | الإجازات، أنواع الإجازات |
 | القرارات والمستحقات والسلف (`hr_money`) | مستبعد | سلف ومستحقات فردية سرية؛ القيود المحاسبية ت��تقل إلى وافق عبر الربط المالي |
 | الاجتماعات (`meetings`) | مغطى | الاجتماعات المدرسية، قرارات الاجتماعات |
-| الوثائق والعقود (`org_docs`) | مغطى جزئيًا | وثائق المجموعة وتواريخ انتهائها — محجوب: ملفات الوثائق والوثائق المؤرشفة |
+| الوثائق والعقود (`org_docs`) | مغطى جزئيًا | وثائق المجموعة وتواريخ انتهائها — محجوب: ملفات الوثائق ��الوثائق المؤرشفة |
 | واتساب — المحادثات (`wa_inbox`) | مستبعد | محتوى المحادثات وأرقام التواصل شخصية، والمحادثات على مستوى المجموعة دون ربط موثوق بالمدرسة |
 | تعاميم المدرسة (`circulars`) | مغطى | التعاميم المنشورة |
 | مطابقة العقود — الطلاب (`contracts`) | مستبعد | مطابقة العقود إجراء داخلي بالهوية الوطنية |
 | الزيارات الصفية (`ev_visits`) | مغطى جزئيًا | مؤشرات الزيارات الصفية (أعداد) — محجوب: المعلم والمقيّم والدرجات والملاحظات والخطط العلاجية |
 | الفعاليات — إعدادات النماذج (`evt_forms`) | مستبعد | قوالب نماذج داخلية |
-| الفعاليات — الرحلات المدرسية (`evt_trips`) | مغطى | الأنشطة والفعاليات، طلبات المشاركة، مواعيد جلسات الفعاليات |
+| الفعاليات — الر��لات المدرسية (`evt_trips`) | مغطى | الأنشطة والفعاليات، طلبات المشاركة، مواعيد جلسات الفعاليات |
 | العهد العينية (`hr_assets`) | مغطى | الأصول والعهد العينية |
 | صيانة الباصات (`maint_bus`) | مغطى | طلبات صيانة الباصات، الباصات، تصنيفات الصيانة |
 | طلبات القبول (`admissions`) | مغطى | طلبات التسجيل |

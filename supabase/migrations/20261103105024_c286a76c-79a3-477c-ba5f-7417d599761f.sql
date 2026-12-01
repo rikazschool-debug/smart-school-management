@@ -82,7 +82,7 @@ begin
   for x in select * from jsonb_array_elements(coalesce(_f,'[]')) loop
     i := i + 1;
     if coalesce(btrim(x->>'label'),'') = '' then raise exception 'لكل حقل إضافي اسم'; end if;
-    if not (x->>'type' = any(array['text','longtext','number','date','choice','file'])) then raise exception 'نوع ��قل غير مدعوم: %', x->>'type'; end if;
+    if not (x->>'type' = any(array['text','longtext','number','date','choice','file'])) then raise exception 'نوع حقل غير مدعوم: %', x->>'type'; end if;
     if not _pc_safe(x->>'label') or not _pc_safe(x->>'help') then raise exception 'لا تُقبل الرموز أو الصيغ في «%»', x->>'label'; end if;
     if x->>'type'='choice' then
       if jsonb_typeof(x->'options')<>'array' or jsonb_array_length(x->'options') < 2 then raise exception 'القائمة «%» تحتاج خيارين على الأقل', x->>'label'; end if;
@@ -465,7 +465,7 @@ begin
   if not section_enabled(r.org_id, 'finance') or not _pc_ok(r.org_id, me, 'disburse', r.school_id, null, null) then raise exception 'لا تملك صلاحية الصرف لهذا الفرع' using errcode='42501'; end if;
   if c.holder_id = me then raise exception 'لا يمكنك صرف تعزيز لنفسك'; end if;
   if r.status <> 'approved' then raise exception 'الصرف لتعزيز معتمد فقط'; end if;
-  if r.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
+  if r.rev <> _rev then raise exception 'تغيّر ال��جل؛ حدّث الصفحة'; end if;
   if c.status <> 'disbursed' then raise exception 'العهدة ليست مفتوحة'; end if;
   if _method is null or _method not in ('cash','transfer','cheque','other') then raise exception 'طريقة الصرف مطلوبة'; end if;
   if _method <> 'cash' and length(btrim(coalesce(_external_ref,''))) < 2 then raise exception 'مرجع الصرف مطلوب لغير النقدي'; end if;

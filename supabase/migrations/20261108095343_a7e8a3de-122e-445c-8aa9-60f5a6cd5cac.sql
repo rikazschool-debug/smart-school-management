@@ -672,7 +672,7 @@ declare f evt_forms; clean jsonb; begin
     if coalesce(_rev,0) <> 0 then raise exception 'تغيّر النموذج من شخص آخر؛ حدّث الصفحة'; end if;
     insert into evt_forms(item_id, draft, updated_by) values (_item, clean, auth.uid()) returning * into f;
   else
-    if f.draft_rev <> _rev then raise exception 'تغيّر النموذج من شخص آخر؛ حدّث الصفح��'; end if;
+    if f.draft_rev <> _rev then raise exception 'تغيّر النموذج من شخص آخر؛ حدّث الصفحة'; end if;
     update evt_forms set draft=clean, draft_rev=draft_rev+1, updated_by=auth.uid(), updated_at=now() where id=f.id returning * into f;
   end if;
   return jsonb_build_object('draft_rev', f.draft_rev, 'draft', f.draft);

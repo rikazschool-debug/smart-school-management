@@ -10,7 +10,7 @@ vi.mock("@/components/crud-page", () => ({
 function mount(stage: string, set: (p: Record<string, unknown>) => void) {
   const c = new QueryClient(); c.setQueryData(["academic-catalog", "o"], [
     { id: "1", kind: "grade", name: "KG1", stage: "رياض الأطفال", sort_order: 1 },
-    { id: "2", kind: "grade", name: "سادس", stage: "الابتدائية", sort_order: 6 },
+    { id: "2", kind: "grade", name: "س��دس", stage: "الابتدائية", sort_order: 6 },
   ]);
   render(<QueryClientProvider client={c}><GradeNameSelect org="o" school="s" value="" values={{ stage_id: stage }} set={set} /></QueryClientProvider>);
 }

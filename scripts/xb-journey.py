@@ -41,7 +41,7 @@ async def main():
         await dlg.locator("li", has_text="بدر الفرع ب").locator("input").check()
         await dlg.get_by_label("الرسالة الأولى").fill("مرحبًا من فرع الشمال")
         await dlg.get_by_role("button", name="بدء المحادثة").click(); await ap.wait_for_timeout(5000)
-        await ap.get_by_label("نص الرسالة").wait_for(timeout=20000)
+        await ap.get_by_label("ن�� الرسالة").wait_for(timeout=20000)
         conv = ap.url.split("c=")[-1].split("&")[0] if "c=" in ap.url else None
         check("chat opened after start", "مرحبًا من فرع الشمال" in await ap.locator("body").inner_text(), ap.url)
         async with ap.expect_file_chooser() as fc:

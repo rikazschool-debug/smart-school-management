@@ -111,7 +111,7 @@ try {
   check("13 decline needs reason, returns to follow-up (not closed)", !!dc0.error && !dc.error && (await get(fol.c, R2)).status === "awaiting_assign");
   await act(fol.c, R2, "assign", { user: winner.id });
   const re0 = await act(fol.c, R2, "assign", { user: loser.id });
-  const re = await act(fol.c, R2, "assign", { user: loser.id, reason: "إعادة ت��زيع" });
+  const re = await act(fol.c, R2, "assign", { user: loser.id, reason: "إعادة توزيع" });
   check("14 reassign needs reason; previous officer loses access", !!re0.error && !re.error && !(await get(winner.c, R2)), re.error);
   await act(loser.c, R2, "accept");
   const cn = await act(prin.c, R2, "cancel", { reason: "لم يعد مطلوبًا" });

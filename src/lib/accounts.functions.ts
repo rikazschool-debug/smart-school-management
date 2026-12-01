@@ -313,7 +313,7 @@ export const createStaffAccount = createServerFn({ method: "POST" })
         uid = orphan;
       } else {
         const c = await supabaseAdmin.auth.admin.createUser({ email, password: data.password!, email_confirm: true, ban_duration: "876000h", user_metadata: { full_name: data.fullName!.trim() } });
-        if (c.error || !c.data.user) throw new Error(/already/i.test(c.error?.message ?? "") ? "اسم المستخدم مستخدم من قبل؛ اختر اسمًا آخر" : "تعذّر إنشاء الحساب");
+        if (c.error || !c.data.user) throw new Error(/already/i.test(c.error?.message ?? "") ? "اسم المستخدم مستخدم من قبل؛ اختر اس��ًا آخر" : "تعذّر إنشاء الحساب");
         uid = c.data.user.id;
       }
       created = true;
@@ -343,7 +343,7 @@ export const resetStaffPassword = createServerFn({ method: "POST" })
   })
   .handler(async ({ data, context }) => {
     const { data: owner } = await context.supabase.rpc("is_org_owner" as never, { _org: data.orgId } as never);
-    if (!owner) throw new Error("لمالك ا��مؤسسة فقط");
+    if (!owner) throw new Error("لمالك المؤسسة فقط");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { error } = await supabaseAdmin.rpc("_staff_reset" as never, { _actor: context.userId, _org: data.orgId, _uid: data.userId, _reason: data.reason.trim() } as never);
     if (error) throw new Error(error.message);

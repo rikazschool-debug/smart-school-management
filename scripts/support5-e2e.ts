@@ -60,7 +60,7 @@ const sm = (await owner.rpc("support_summary", { _school: null })).data as any;
 const un = await owner.rpc("support_list", { _box: "manage", _status: "unassigned" });
 check("16 unassigned ticket counted and filtered", sm?.unassigned >= 1 && ((un.data ?? []) as any[]).some((r) => r.id === o2.data) && sm.resolved >= 1, sm);
 // principal + isolation
-const pp = await p1.rpc("support_open", { _school: S2, _title: "تجاوز", _body: "فرع آخر لا ��ديره", _client_key: crypto.randomUUID() });
+const pp = await p1.rpc("support_open", { _school: S2, _title: "تجاوز", _body: "فرع آخر لا أديره", _client_key: crypto.randomUUID() });
 check("17 principal cannot open tickets for another branch", !!pp.error);
 const pc = await p1.rpc("support_new_candidates", { _school: S1, _q: null });
 check("18 principal sees only own-branch candidates", !pc.error && ((pc.data ?? []) as any[]).every((x) => x.school_name === "مدرسة الأولى"), pc.error);
@@ -69,6 +69,6 @@ check("20 other-org owner cannot open tickets here", !!(await other.rpc("support
 check("21 other-org owner cannot list candidates", !!(await other.rpc("support_new_candidates", { _school: S1, _q: null })).error);
 const os = (await other.rpc("support_summary", { _school: S1 })).data as any;
 check("22 other-org summary is empty", os?.open === 0);
-const tf = await t1.rpc("support_open", { _school: S1, _title: "معلم", _body: "معلم يحاول الإنشاء الموجّه" });
+const tf = await t1.rpc("support_open", { _school: S1, _title: "معلم", _body: "معلم يحاول ��لإنشاء الموجّه" });
 check("23 teacher cannot open directed tickets", !!tf.error);
 console.log(`\n${pass}/${pass + fail}`); process.exit(fail ? 1 : 0);

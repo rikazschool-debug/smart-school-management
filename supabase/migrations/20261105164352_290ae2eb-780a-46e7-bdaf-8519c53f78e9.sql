@@ -281,7 +281,7 @@ end $$;
 create or replace function public.hr_in_policy_save(_org uuid, _id uuid, _p jsonb) returns uuid language plpgsql security definer set search_path=public as $$
 declare nid uuid; s date := nullif(_p->>'start_date','')::date; e date := nullif(_p->>'end_date','')::date; c uuid := nullif(_p->>'company_id','')::uuid; cl jsonb;
 begin
-  if not _hr_in_org(_org,'manage') then raise exception 'إدارة الوثائق تحتاج صلاحية على مستوى المؤسسة'; end if;
+  if not _hr_in_org(_org,'manage') then raise exception 'إدارة الوثائق تحتاج ص��احية على مستوى المؤسسة'; end if;
   if not exists(select 1 from hr_in_companies where id=c and org_id=_org) then raise exception 'اختر شركة التأمين'; end if;
   if length(btrim(coalesce(_p->>'policy_no',''))) < 1 then raise exception 'اكتب رقم الوثيقة'; end if;
   if s is null or e is null or e <= s then raise exception 'تاريخ الانتهاء بعد تاريخ السريان'; end if;

@@ -37,7 +37,7 @@ export function VirtualClasses({ school, canManage, isStudent }: { school: strin
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-end gap-2">
-        {canManage && <div className="flex gap-1"><Button size="sm" variant={tab === "list" ? "default" : "outline"} onClick={() => setTab("list")}>{tl("الحصص")}</Button><Button size="sm" variant={tab === "report" ? "default" : "outline"} onClick={() => setTab("report")}>{tl("تقرير المعل��ين والطلاب")}</Button></div>}
+        {canManage && <div className="flex gap-1"><Button size="sm" variant={tab === "list" ? "default" : "outline"} onClick={() => setTab("list")}>{tl("الحصص")}</Button><Button size="sm" variant={tab === "report" ? "default" : "outline"} onClick={() => setTab("report")}>{tl("تقرير المعلمين والطلاب")}</Button></div>}
         <label className="text-xs">{getLang() === "en" ? "From" : tl("من")}<Input type="date" className="w-40" value={from} onChange={(e) => setFrom(e.target.value)} /></label>
         <label className="text-xs">{tl("إلى")}<Input type="date" className="w-40" value={to} onChange={(e) => setTo(e.target.value)} /></label>
         {canSchedule && tab === "list" && <Button size="sm" className="ms-auto" onClick={() => setForm(true)}><CalendarPlus className="size-4" />{tl("جدولة حصة / جلسة فورية")}</Button>}

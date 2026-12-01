@@ -61,7 +61,7 @@
 | الشؤون التعليمية | الصفوف | `grades` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | الشؤون التعليمية | الشعب | `sections` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | الشؤون التعليمية | الأقسام العلمية | `departments` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
-| الشؤون التعليمية | المواد الدراسية | `subjects` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
+| الشؤون التعليمية | المواد الدراسية | `subjects` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | ق��ئمة اختيار (مرجع) تُستخدم داخل الشروط |
 | الشؤون التعليمية | المقررات | `courses` | منفّذ ومختَبَر | ds.api.courses | _api_rows_all:courses |
 | الشؤون التعليمية | إسناد المعلمين | `teacher_assignments` | منفّذ ومختَبَر | ds.api.teacher_assignments | _api_rows_all:teacher_assignments |
 | الشؤون التعليمية | الجداول الدراسية المعتمدة | `timetables` | منفّذ ومختَبَر | ds.api.timetables | _api_rows_all:timetables |
@@ -206,7 +206,7 @@
 | تغيير مناوبة (`adm.duty.changed`) | إشعار قائم عند الاستبدال |
 | قرب انتهاء عقد موظف (`hr.contract.expiring`) | hr_contract_alerts_tick |
 | قرب انتهاء وثيقة موظف (`hr.document.expiring`) | hr_doc_alerts_tick |
-| تقديم طلب إجازة (`hr.leave.requested`) | مسار الإجازات ي��شع�� المدير |
+| تقديم طلب إجازة (`hr.leave.requested`) | مسار الإجازات يُشعر المدير |
 | إنشاء طلب صيانة (`mt.request.created`) | mt_events يُشعر المسؤول |
 | تغيير حالة طلب صيانة (`mt.request.status`) | قائم |
 | اجتماع قادم (`adm.meeting.upcoming`) | adm_daily_reminders |
