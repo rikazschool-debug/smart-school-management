@@ -106,7 +106,7 @@ const en: Dict = {
   "عاجلة": "Urgent",
   "أُنشئت التذكرة وربطت بالمكالمة": "Ticket created and linked to the call",
   "إنشاء التذكرة": "Create ticket",
-  "ابح�� برقم التذكرة أو عنوانها": "Search by ticket number or title",
+  "ابحث برقم التذكرة أو عنوانها": "Search by ticket number or title",
   "تم الربط": "Linked",
   "ربط": "Link",
   "نتيجة الاتصال والمتابعة": "Call outcome and follow-up",

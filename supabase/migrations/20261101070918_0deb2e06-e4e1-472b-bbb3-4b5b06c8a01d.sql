@@ -363,7 +363,7 @@ revoke execute on function public.hw_tick() from public, anon, authenticated;
 create or replace function public.revise_homework(_id uuid, _d jsonb, _note text) returns int language plpgsql security definer set search_path=public as $$
 declare h record; has_att boolean; important boolean := false; nd timestamptz; lu timestamptz; lp text; crit jsonb; csum numeric; mx numeric; types text[]; begin
   select * into h from homework where id=_id for update;
-  if h is null or not is_course_teacher(h.course_id) then raise exception 'غير ��صرح'; end if;
+  if h is null or not is_course_teacher(h.course_id) then raise exception 'غير مصرح'; end if;
   if h.status not in ('scheduled','published','closed') then raise exception 'لا يمكن تعديل واجب بحالة %', h.status; end if;
   has_att := exists(select 1 from homework_attempts where homework_id=_id);
   if coalesce(btrim(_note),'') = '' then raise exception 'اذكر سبب التعديل'; end if;

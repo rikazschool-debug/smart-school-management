@@ -1,4 +1,4 @@
-// HR attendance: shared labels + employee self-service («حضوري»). Data comes only from hr_att_* RPCs;
+// HR attendance: shared labels + employee self-service («ح��وري»). Data comes only from hr_att_* RPCs;
 // the server computes each day from raw punches and decides who may see or correct what.
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";

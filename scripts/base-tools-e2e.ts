@@ -45,7 +45,7 @@ try {
   check("before deny: homework save is not blocked by the tool guard", !String(hw0.error?.message ?? "").includes(GUARD), hw0.error);
   const conv = await t.c.rpc("start_direct_conversation", { _school: S, _other: n.id });
   check("before deny: teacher can start a private chat", !conv.error && !!conv.data, conv.error);
-  const send0 = await t.c.rpc("send_message", { _conv: conv.data, _body: "مرحبا", _client_id: crypto.randomUUID() });
+  const send0 = await t.c.rpc("send_message", { _conv: conv.data, _body: "مرح��ا", _client_id: crypto.randomUUID() });
   check("before deny: teacher can send", !send0.error, send0.error);
 
   const d = await apply(t.id, [

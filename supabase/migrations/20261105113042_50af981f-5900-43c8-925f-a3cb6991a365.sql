@@ -266,7 +266,7 @@ begin
         if ul_div is null then
           blk := blk || jsonb_build_array(jsonb_build_object('code','unpaid_policy','msg','إجازة غير مدفوعة ('||ud||' يوم) معلقة حتى تُضبط سياسة الإجازة غير المدفوعة'));
         else
-          items := items || jsonb_build_array(jsonb_build_object('label','إجازة غير مدفوعة ('||ud||' يوم)','kind','deduction','amount',round(basic / ul_div * ud, 2),'source','leave'));
+          items := items || jsonb_build_array(jsonb_build_object('label','إجازة غير مد��وعة ('||ud||' يوم)','kind','deduction','amount',round(basic / ul_div * ud, 2),'source','leave'));
         end if;
       end if;
     end if;

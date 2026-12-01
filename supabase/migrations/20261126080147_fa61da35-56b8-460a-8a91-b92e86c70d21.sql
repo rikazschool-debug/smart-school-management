@@ -41,7 +41,7 @@ comment on table public.au_delegations is 'Automation scoped, time-bounded deleg
 create or replace function public._au_perm_list() returns table(sec text, sec_label text, o int, act text, label text, ao int)
 language sql immutable set search_path=public as $$
  values
- ('au_view','مركز الأتمتة — ا��عرض',1,'center','الدخول إلى مركز الأتمتة',1),
+ ('au_view','مركز الأتمتة — العرض',1,'center','الدخول إلى مركز الأتمتة',1),
  ('au_view','مركز الأتمتة — العرض',1,'dashboard','لوحة المؤشرات',2),
  ('au_view','مركز الأتمتة — العرض',1,'rules','قواعد الأتمتة',3),
  ('au_view','مركز الأتمتة — العرض',1,'events','دليل الأحداث',4),
@@ -55,7 +55,7 @@ language sql immutable set search_path=public as $$
  ('au_manage','مركز الأتمتة — إدارة القواعد',2,'create','إنشاء مسودة جديدة',1),
  ('au_manage','مركز الأتمتة — إدارة القواعد',2,'edit','تعديل المسودات',2),
  ('au_manage','مركز الأتمتة — إدارة القواعد',2,'clone','نسخ القواعد',3),
- ('au_manage','مركز الأتمتة — إدارة القواعد',2,'designer','استخدام المصمم المرئي',4),
+ ('au_manage','مركز الأتمتة — ��دا��ة القواعد',2,'designer','استخدام المصمم المرئي',4),
  ('au_manage','مركز الأتمتة — إدارة القواعد',2,'simulate','إجراء المحاكاة',5),
  ('au_manage','مركز الأتمتة — إدارة القواعد',2,'submit','إرسال القاعدة للاعتماد',6),
  ('au_manage','مركز الأتمتة — إدارة القواعد',2,'versions','مشاهدة الإصدارات السابقة',7),
