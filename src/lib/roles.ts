@@ -211,7 +211,7 @@ export const NAV_BY_ROLE = Object.fromEntries(Object.entries(NAV_BY_ROLE_RAW).ma
 /** Menu labels (same as the side menu) for previewing a base role's dashboard. */
 export const NAV_LABELS: Partial<Record<NavKey, string>> = trLabels({
   automation: "مركز الأتمتة الذكية",
-  student_guidance: "التوجيه الطلابي", gifted_care: "رعاية ال��وهوبين", remedial_plans: "الخطط العلاجية", supervision: "الإشراف التربوي", tests: "الاختبارات",
+  student_guidance: "التوجيه الطلابي", gifted_care: "رعاية الموهوبين", remedial_plans: "الخطط العلاجية", supervision: "الإشراف التربوي", tests: "الاختبارات",
   collaboration: "التعاون",
   reports: "منشئ التقارير",
   family_requests: "طلبات ولي الأمر",
@@ -314,7 +314,7 @@ export function commTabLabel(role: Role, t: CommTab): string {
   return tl(L[t]);
 }
 export function commTitle(role: Role): { title: string; desc: string } {
-  if (role === "student") return { title: tl("التواصل مع إدارة المدرسة"), desc: tl("راسل إدارة مدرستك أو المرشد الطلابي. مجموعة فصلك داخل الفصل الافتراضي.") };
+  if (role === "student") return { title: tl("التواصل مع إدارة المدرسة"), desc: tl("راسل إدارة مدرستك أو المرشد الطلابي. مج��وعة فصلك داخل الفصل الافتراضي.") };
   if (role === "guardian") return { title: tl("التواصل مع المدرسة"), desc: tl("إدارة مدرسة الابن والمرشد الطلابي والتعاميم الموجهة إليك. مجموعات الفصول داخل الفصول الافتراضية.") };
   return { title: tl("التواصل"), desc: tl("لا يطّلع أحد على محادثة لست طرفًا فيها.") };
 }

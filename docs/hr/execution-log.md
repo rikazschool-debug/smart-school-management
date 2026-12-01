@@ -49,7 +49,7 @@ Status ladder (§12.4): مخطط → عقوده جاهزة → قيد التنف
 - Contracts screen «ملخص العقود»: active, ending in 30/60 days, expired without renewal/termination, awaiting acknowledgement, drafts — each clickable to filter the list; per-school breakdown with Excel/PDF for export holders. Computed only from contracts the user may view (same server list).
 - Evidence: scripts/hrc-alerts-e2e.ts 11/11; hrc-journey.py 11/11 rerun; summary checked desktop + 390px; fixtures torn down.
 
-## Contract fixes (prompt «وا��ل البناء… P3/P4») — 2026-11-05
+## Contract fixes (prompt «واصل البناء… P3/P4») — 2026-11-05
 Status: implemented + server-tested + browser-tested (contracts page). Not published.
 - Separation of duties: owner exemption removed in hr_contract_issue (server); nobody issues a version they drafted/edited, nobody issues their own employment contract. `hr_contract_approver_check` shows «تنتظر تعيين معتمد» when no other eligible approver exists — no automatic bypass.
 - Alert days are an org setting (`hr_settings`: days, reviewed flag, notify_employee, updated_by/at; `hr_settings_get/save`, edit = owner or org-scope hr_contracts approve, logged in hr_events). Unreviewed defaults 60/30/7 shown as a suggestion, not policy. Job time 08:15 Riyadh is a separate technical schedule.

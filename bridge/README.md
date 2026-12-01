@@ -21,4 +21,4 @@ This bridge sits between them: it forwards attendance rows only (user number + t
    - Server Port: 8081
    - Enable Domain Name: OFF (ON only if you enter a domain name instead of an IP)
    - HTTPS / Proxy: OFF
-6. Allow port 8081 in the computer's firewall. Rikaz shows «آخر اتصال بالجها��» within a minute.
+6. Allow port 8081 in the computer's firewall. Rikaz shows «آخر اتصال بالجهاز» within a minute.

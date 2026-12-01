@@ -3,7 +3,7 @@ export type Json = Record<string, unknown>;
 const object = (v: unknown): Json => v && typeof v === "object" && !Array.isArray(v) ? v as Json : {};
 const array = (v: unknown): unknown[] => Array.isArray(v) ? v : [];
 const number = (v: unknown) => typeof v === "number" && Number.isFinite(v) ? v : 0;
-const ACTIONS: Record<string, string> = { notify: "إشعار", reminder: "تذكير", escalate: "تصعيد", wait: "انتظار", wait_until: "انتظار مشروط", if: "تفرّع", stop: "إنهاء المسار", task: "مه��ة", review: "طلب مراجعة", report: "تقرير", doc: "مستند", hr_letter: "طلب خطاب", mt_request: "طلب صيانة", set: "تحديث حقل", compute: "حساب", parallel: "مسارات متوازية" };
+const ACTIONS: Record<string, string> = { notify: "إشعار", reminder: "تذكير", escalate: "تصعيد", wait: "انتظار", wait_until: "انتظار مشروط", if: "تفرّع", stop: "إنهاء المسار", task: "مهمة", review: "طلب مراجعة", report: "تقرير", doc: "مستند", hr_letter: "طلب خطاب", mt_request: "طلب صيانة", set: "تحديث حقل", compute: "حساب", parallel: "مسارات متوازية" };
 const OPS: Record<string, string> = { gt: "أكبر من", gte: "أكبر من أو يساوي", lt: "أقل من", lte: "أقل من أو يساوي", eq: "يساوي", neq: "لا يساوي", within_days: "خلال أيام", empty: "فارغ", not_empty: "غير فارغ" };
 
 export function inspectRule(rule: Json, registry: Json) {

@@ -66,7 +66,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
   select jsonb_build_object(
     'areas', jsonb_build_array(
       jsonb_build_object('key','school_admin','label','إدارة المدارس'),
-      jsonb_build_object('key','evaluation','label','نظا�� التقييم الشامل'),
+      jsonb_build_object('key','evaluation','label','نظام التقييم الشامل'),
       jsonb_build_object('key','admissions','label','القبول والتسجيل'),
       jsonb_build_object('key','finance','label','المالية والمحاسبة'),
       jsonb_build_object('key','operations','label','النقل المدرسي والصيانة'),
