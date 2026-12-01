@@ -26,7 +26,7 @@ export function demoInput(): TTInput {
   ];
   return {
     timetable: { id: "tt", status: "draft", year_id: "y", term_id: null, ref: "2026-11-02" },
-    days: [0, 1, 2, 3, 4], periods, rooms: [{ id: "lab", name: "معمل العلوم", kind: "معمل", capacity: 30 }, { id: "r1", name: "قاعة 1", kind: "general", capacity: 30 }],
+    days: [0, 1, 2, 3, 4], periods, rooms: [{ id: "lab", name: "معمل العلوم", kind: "معم��", capacity: 30 }, { id: "r1", name: "قاعة 1", kind: "general", capacity: 30 }],
     courses, teachers, unavailability, busy: [], slots: [],
   };
 }

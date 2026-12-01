@@ -50,7 +50,7 @@ export const meetingAction = createServerFn({ method: "POST" })
   .inputValidator((d: { id: string; action: string; user?: string | null }) => {
     if (!UUID.test(d?.id ?? "")) throw new Error("طلب غير صالح");
     if (![...HOST_ACTIONS, ...SELF_ACTIONS, "start", "leave"].includes(d.action)) throw new Error("إجراء غير صالح");
-    if (HOST_ACTIONS.includes(d.action) && d.action !== "end" && !UUID.test(d.user ?? "")) throw new Error("ح��د المشارك");
+    if (HOST_ACTIONS.includes(d.action) && d.action !== "end" && !UUID.test(d.user ?? "")) throw new Error("حدد المشارك");
     return d;
   })
   .handler(async ({ data, context }) => {

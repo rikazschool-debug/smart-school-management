@@ -285,7 +285,7 @@ declare nid uuid; parts uuid[]; p uuid; due date; st date; begin
   foreach p in array parts loop if not _adm_staff(_school, p) then raise exception 'مشارك من خارج المدرسة'; end if; end loop;
   st := coalesce((_d->>'start_date')::date, school_today()); due := (_d->>'due_date')::date;
   if due is null or due < st then raise exception 'تاريخ الاستحقاق يجب أن يكون بعد البداية'; end if;
-  if (_d->>'department_id') is not null and not exists(select 1 from departments where id=(_d->>'department_id')::uuid and school_id=_school) then raise exception 'قسم غير صالح'; end if;
+  if (_d->>'department_id') is not null and not exists(select 1 from departments where id=(_d->>'department_id')::uuid and school_id=_school) then raise exception 'قسم ��ير صالح'; end if;
   insert into adm_tasks(school_id, department_id, title, description, assignee, participants, start_date, due_date, priority, proof_required, needs_confirmation, client_id, decision_id)
   values (_school, (_d->>'department_id')::uuid, btrim(_d->>'title'), nullif(btrim(_d->>'description'),''), (_d->>'assignee')::uuid, parts, st, due,
     coalesce(_d->>'priority','normal'), nullif(btrim(_d->>'proof_required'),''), coalesce((_d->>'needs_confirmation')::boolean,false), _client, (_d->>'decision_id')::uuid) returning id into nid;
@@ -447,7 +447,7 @@ declare sch uuid; ok boolean := false; pol record; fid uuid := gen_random_uuid()
   elsif _entity='request' then
     select r.school_id, ((r.submitted_by=auth.uid() and r.status in ('draft','returned')) or (r.handler_user=auth.uid() and r.status in ('submitted','in_progress'))) into sch, ok from adm_requests r where r.id=_id;
     if ok and not exists(select 1 from adm_requests r join adm_forms f on f.id=r.form_id where r.id=_id and (f.allow_files or exists(select 1 from jsonb_array_elements(r.fields) x where x->>'type'='file'))) then ok := false; end if;
-  else raise exception 'نوع غير مدعوم'; end if;
+  else raise exception 'نوع غير ��دعوم'; end if;
   if not coalesce(ok,false) then raise exception 'غير مصرح بإرفاق ملف هنا'; end if;
   select * into pol from _file_policy(sch);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;

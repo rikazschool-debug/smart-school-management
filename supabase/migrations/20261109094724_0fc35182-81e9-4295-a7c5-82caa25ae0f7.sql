@@ -208,7 +208,7 @@ create or replace function public.mq_followups_list(_org uuid, _school uuid defa
 
 create or replace function public.mq_report(_org uuid, _school uuid default null, _agent uuid default null, _from date default null, _to date default null) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare r jsonb; begin
-  if not _mq_any(_org,'export') then raise exception '��ير مصرح'; end if;
+  if not _mq_any(_org,'export') then raise exception 'غير مصرح'; end if;
   with b as (select c.* from mq_calls c where c.org_id=_org and _mq_sees(c) and (c.school_id is null and is_org_owner(_org) or c.school_id is not null and _mq_ok(_org,c.school_id,'export'))
      and (_school is null or c.school_id=_school) and (_agent is null or c.agent_user=_agent)
      and (_from is null or (c.started_at at time zone 'Asia/Riyadh')::date >= _from) and (_to is null or (c.started_at at time zone 'Asia/Riyadh')::date <= _to))

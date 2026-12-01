@@ -24,7 +24,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  'يُعرض الإنجاز والأثر منفصلين، ويُطلب سبب التأخر عند التأخر','سجل متابعة'),
 ('support_visit','زيارة الدعم الصفي','ملاحظة وصفية لممارسات التدريس وتقديم تغذية راجعة وتوصيات قابلة للمتابعة','observation',false,
  jsonb_build_object('teacher',true,'ack',true,'create',jsonb_build_array('supervisor'),'approve','principal','autofill',jsonb_build_array('الفرع','المعلم','المشرف'),'sections',jsonb_build_array(
-  jsonb_build_object('title','الموعد','fields',jsonb_build_array(jsonb_build_object('key','scheduled_at','label','الموعد المجدول','type','datetime','required',true),jsonb_build_object('key','actual_at','label','الوقت الفعلي للزيارة','type','datetime','required',true),jsonb_build_object('key','lesson','label','الدرس أو الحصة','type','text','required',true),jsonb_build_object('key','visit_kind','label','نوع الزيارة','type','select','required',true,'options',jsonb_build_array('مجدولة','بطلب المعلم','متابعة')))),
+  jsonb_build_object('title','الموعد','fields',jsonb_build_array(jsonb_build_object('key','scheduled_at','label','الموعد المجدول','type','datetime','required',true),jsonb_build_object('key','actual_at','label','الوقت الفعلي للزيارة','type','datetime','required',true),jsonb_build_object('key','lesson','label','الدرس أو الحصة','type','text','required',true),jsonb_build_object('key','visit_kind','label','نوع الزيار��','type','select','required',true,'options',jsonb_build_array('مجدولة','بطلب المعلم','متابعة')))),
   jsonb_build_object('title','مؤشرات الملاحظة','fields',jsonb_build_array(jsonb_build_object('key','obs','label','المؤشرات','type','indicators','required',true,'levels',(select l from lv),'items',jsonb_build_array(
     jsonb_build_object('code','o1','label','وضوح أهداف الدرس للطلاب'),jsonb_build_object('code','o2','label','تنوع استراتيجيات التدريس'),jsonb_build_object('code','o3','label','إدارة الصف وبيئة التعلم'),
     jsonb_build_object('code','o4','label','التقويم أثناء الدرس'),jsonb_build_object('code','o5','label','مراعاة الفروق الفردية'),jsonb_build_object('code','o6','label','توظيف مصادر التعلم'))))),
@@ -71,7 +71,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  'منفصل عن تقييم البرنامج','آراء في المدرب'),
 ('learning_impact','قياس التعلم والتطبيق والأثر','قياس ما تعلّمه المشارك ومتابعة تطبيقه وأثره','impact',false,
  '{"teacher":true,"create":["supervisor","principal"],"approve":"principal","sections":[
-  {"title":"قي��س التعلم","fields":[{"key":"program_ref","label":"البرنامج","type":"text","required":true},{"key":"tool","label":"أداة القياس","type":"text","required":true},{"key":"pre","label":"النتيجة قبل","type":"number"},{"key":"post","label":"النتيجة بعد","type":"number"}]},
+  {"title":"قياس التعلم","fields":[{"key":"program_ref","label":"البرنامج","type":"text","required":true},{"key":"tool","label":"أداة القياس","type":"text","required":true},{"key":"pre","label":"النتيجة قبل","type":"number"},{"key":"post","label":"النتيجة بعد","type":"number"}]},
   {"title":"التطبيق","fields":[{"key":"application","label":"التطبيق في الصف","type":"select","required":true,"options":["طُبّق","طُبّق جزئيًا","لم يُطبّق","لم يُتابع بعد"]},{"key":"application_note","label":"ملاحظة التطبيق","type":"textarea"}]},
   {"title":"الأثر","fields":[{"key":"impact","label":"الأثر","type":"select","required":true,"options":["لم يُقس بعد","لم يتحقق","تحقق جزئيًا","تحقق"]},{"key":"impact_evidence","label":"دليل الأثر","type":"textarea","required":true,"when":{"field":"impact","in":["تحقق","تحقق جزئيًا"]}}]}]}',
  '{"create":"المشرف","approve":"المدير","view":"المعلم","export":"المدير"}',
@@ -96,7 +96,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
 ('periodic_report','التقرير الإشرافي الدوري','تقرير فترة مبني على السجلات المعتمدة فقط','report',false,
  '{"create":["supervisor"],"approve":"principal","sections":[
   {"title":"الفترة","fields":[{"key":"period_from","label":"من","type":"date","required":true},{"key":"period_to","label":"إلى","type":"date","required":true}]},
-  {"title":"المحتوى","fields":[{"key":"summary","label":"الملخص","type":"textarea","required":true},{"key":"linked","label":"السجلات المعتمدة المرتبطة","type":"list","required":true},{"key":"recommendations","label":"التوصيات","type":"textarea"}]}]}',
+  {"title":"المحتوى","fields":[{"key":"summary","label":"ا��ملخص","type":"textarea","required":true},{"key":"linked","label":"السجلات المعتمدة المرتبطة","type":"list","required":true},{"key":"recommendations","label":"التوصيات","type":"textarea"}]}]}',
  '{"create":"المشرف","approve":"المدير","view":"المالك","export":"المدير والمالك"}',
  'لا يُعدّ الشيء نفسه مرتين','تقرير معتمد'),
 ('bulletin','النشرة التربوية','محتوى توعوي مستقل عن التقرير الدوري','bulletin',false,

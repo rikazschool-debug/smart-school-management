@@ -47,7 +47,7 @@ BEGIN
  IF _id IS NOT NULL THEN
   SELECT * INTO r FROM gt_nominations WHERE id=_id FOR UPDATE;
   IF NOT FOUND OR r.school_id<>_school OR (r.nominated_by<>auth.uid() AND NOT private._gt_coord(_school)) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
-  IF r.status NOT IN ('draft','needs_info') THEN RAISE EXCEPTION 'لا يمكن تعديل ترشيح قيد المراجعة أو مقرَّر'; END IF;
+  IF r.status NOT IN ('draft','needs_info') THEN RAISE EXCEPTION 'لا ي��كن تعديل ترشيح قيد المراجعة أو مقرَّر'; END IF;
   IF r.rev<>_rev THEN RAISE EXCEPTION 'عدّل شخص آخر هذا الترشيح، حدّث الصفحة ثم أعد المحاولة'; END IF;
   stu:=r.student_id;
  END IF;

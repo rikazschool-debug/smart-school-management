@@ -26,7 +26,7 @@ declare org uuid; r text; t support_tickets; existing uuid; begin
   if org is null then raise exception 'المدرسة غير متاحة'; end if;
   if is_org_owner(org) then r := 'org_owner';
   elsif has_school_role(_school, array['principal']::app_role[]) then r := 'principal';
-  else raise exception 'إنشاء التذاكر المو��ّهة لمالك المجموعة ومدير المدرسة'; end if;
+  else raise exception 'إنشاء التذاكر الموجّهة لمالك المجموعة ومدير المدرسة'; end if;
   if coalesce(_priority,'') not in ('low','normal','high','urgent') then raise exception 'أولوية غير صالحة'; end if;
   if length(trim(coalesce(_title,''))) < 3 then raise exception 'اكتب عنوانًا واضحًا'; end if;
   if length(trim(coalesce(_body,''))) < 5 then raise exception 'اكتب وصفًا للمشكلة'; end if;

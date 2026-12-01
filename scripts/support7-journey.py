@@ -17,7 +17,7 @@ async def main():
         br = await pw.chromium.launch(headless=True)
         o = await login(br, "owner")
         await o.goto(B + "/app/support?tab=manage&t=" + X["T"]); await o.wait_for_timeout(4000)
-        panel = o.get_by_label("المتابعون")
+        panel = o.get_by_label("المتا��عون")
         check("1 owner sees a followers field separate from the assignee", await panel.count() == 1 and "لا يوجد متابعون" in await panel.inner_text())
         await o.fill("#sf-q", "إداري"); await o.wait_for_timeout(2500)
         c = o.get_by_label("المؤهلون للمتابعة")

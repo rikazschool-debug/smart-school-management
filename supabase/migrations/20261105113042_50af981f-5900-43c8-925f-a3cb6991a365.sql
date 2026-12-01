@@ -228,7 +228,7 @@ begin
         exc := jsonb_build_object('kind','partial','reason',res.reason,'by',_hr_name(res.by_user),'at',res.at,
           'effect','صُرفت البنود الشهرية كاملة دون احتساب جزئي ('||days||' يوم خدمة من '||mdays||')');
       elsif res.mode is not distinct from 'confirm' then
-        blk := blk || jsonb_build_array(jsonb_build_object('code','partial','msg','المؤسسة لا تسمح باستثناء الشهر الجزئي؛ ��بق�� الراتب معلقًا حتى تُعتمد سياسة الاحتساب الجزئي'));
+        blk := blk || jsonb_build_array(jsonb_build_object('code','partial','msg','المؤسسة لا تسمح باستثناء الشهر الجزئي؛ يبقى الراتب معلقًا حتى تُعتمد سياسة الاحتساب الجزئي'));
       else
         blk := blk || jsonb_build_array(jsonb_build_object('code','partial','msg','معلّق للمراجعة: شهر جزئي ('||days||' يوم خدمة من '||mdays||') ولا توجد سياسة احتساب جزئي معتمدة'
           || case when coalesce(s.allow_partial_exception,false) then '؛ يمكن تسجيل استثناء موثق أو الاستبعاد' else '؛ اضبط السياسة أو استبعد الموظف' end));

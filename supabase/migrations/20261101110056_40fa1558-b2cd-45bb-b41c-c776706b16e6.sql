@@ -469,7 +469,7 @@ begin
   insert into gate_movements(school_id, student_id, date, kind, by_user, pickup_id, note) values (r.school_id, r.student_id, public.school_today(), 'out', auth.uid(), _id, 'سُلّم إلى ' || r.pickup_name);
   update call_queue set status='cancelled' where pickup_id=_id and status in ('queued','playing','failed');
   perform public._att_event(r.school_id, 'pickup', _id, 'handover', null, jsonb_build_object('to', r.pickup_name), null);
-  perform public._notify(r.requested_by, r.school_id, 'pickup', 'تم تسليم الطالب', 'سُلّم إلى ' || r.pickup_name, '/app/pickup', 'pickup-done:' || _id);
+  perform public._notify(r.requested_by, r.school_id, 'pickup', 'تم تسليم الطالب', 'سُلّم إ��ى ' || r.pickup_name, '/app/pickup', 'pickup-done:' || _id);
 end $$;
 
 create or replace function public.cancel_pickup(_id uuid, _reason text) returns void language plpgsql security definer set search_path=public as $$
