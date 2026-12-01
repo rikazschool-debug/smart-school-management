@@ -84,7 +84,7 @@ async def main():
         # ---------- principal B, mobile
         ctx, p, errs = await login(br, "pB", mobile=True)
         await goto(p, "/app/teachers")
-        await p.get_by_role("button", name=re.compile("معلم �� 1")).first.wait_for(timeout=20000)
+        await p.get_by_role("button", name=re.compile("معلم ب 1")).first.wait_for(timeout=20000)
         body = await p.inner_text("body")
         check("principal B (mobile) sees only branch B teachers", "العتيبي" not in body)
         await p.get_by_role("button", name=re.compile("معلم ب 1")).first.click()

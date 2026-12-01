@@ -281,7 +281,7 @@ function Week({ ctx, manage }: { ctx: Ctx; manage: boolean }) { const t = useT()
                         <li key={a.id} className={`flex items-center gap-1 rounded-md border px-2 py-1 text-xs ${a.conflict ? "border-destructive" : ""}`}>
                           <span>{a.user_name}</span>
                           {a.substitute && <Pill tone="warn">{t("w28.1687")}</Pill>}
-                          {R.status === "published" && <span className="text-muted-foreground">· {a.ack_at ? t("w28.1750") : t("w28.1751")} �� {EXEC_STATUS[a.exec_status]}</span>}
+                          {R.status === "published" && <span className="text-muted-foreground">· {a.ack_at ? t("w28.1750") : t("w28.1751")} · {EXEC_STATUS[a.exec_status]}</span>}
                           {a.open_change && <Pill tone="warn">{a.open_change === "excuse" ? t("w28.195") : t("w28.261")}</Pill>}
                           {R.status === "published" && c.date >= riyadhToday() && <button className="text-primary underline" onClick={() => { setSubFor(a); setPick(""); }}>{t("w28.1687")}</button>}
                           <button className="text-destructive underline" onClick={() => remove(a)}>{R.status === "draft" ? t("w28.955") : t("w28.57")}</button>

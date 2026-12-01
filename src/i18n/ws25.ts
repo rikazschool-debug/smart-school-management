@@ -1398,7 +1398,7 @@ export const ar: Record<string, string> = {
   "ws25.gift.plan_editor.1": "حُفظت الخطة",
   "ws25.gift.plan_editor.2": "تعديل خطة الرعاية",
   "ws25.gift.plan_editor.3": "خطة رعاية جديدة",
-  "ws25.gift.plan_editor.4": "��تفقد التغييرات غير المحفوظة. هل تريد الخروج؟",
+  "ws25.gift.plan_editor.4": "ستفقد التغييرات غير المحفوظة. هل تريد الخروج؟",
   "ws25.gift.plan_editor.5": "إلغاء",
   "ws25.gift.plan_editor.6": "عنوان الخطة",
   "ws25.gift.plan_editor.7": "النوع",

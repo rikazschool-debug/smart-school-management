@@ -21,7 +21,7 @@ const en: Dict = {
   "يحتاج متابعة": "Needs follow-up",
   "طلب معاودة الاتصال": "Callback requested",
   "رقم خاطئ": "Wrong number",
-  "��حو��ل إلى قسم آخر": "Transferred to another department",
+  "تحويل إلى قسم آخر": "Transferred to another department",
   "فائتة": "Missed",
   "واردة": "Inbound",
   "صادرة": "Outbound",
