@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { db } from "@/components/crud-page";
 
-// What the signed-in person may do in «ال��عم الفني والمساعدة», per branch (support_caps).
+// What the signed-in person may do in «الدعم الفني والمساعدة», per branch (support_caps).
 // UI mirror only — every support_* RPC re-checks the same rule (owner, or perm section "support" base + grants − deny).
 export type Branch = { id: string; name: string };
 export type SupportCaps = {

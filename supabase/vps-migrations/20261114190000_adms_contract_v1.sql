@@ -417,7 +417,7 @@ begin
   select * into d from adms_devices where id = _device; select org_id into o from adms_orgs where bridge_org_id = d.bridge_org_id;
   if d.id is null or not _adms_ok(o) then raise exception 'غير مصرح'; end if;
   if _legacy is not null and not exists (select 1 from hr_att_devices where id = _legacy and org_id = o) then raise exception 'الجهاز القديم ليس من المؤسسة'; end if;
-  if _legacy is not null and exists (select 1 from adms_devices where legacy_device_id = _legacy and id <> _device) then raise exception 'الجهاز القديم مربوط بجهاز آخر'; end if;
+  if _legacy is not null and exists (select 1 from adms_devices where legacy_device_id = _legacy and id <> _device) then raise exception 'الجهاز القديم مر��وط بجهاز آخر'; end if;
   update adms_devices set legacy_device_id = _legacy, legacy_linked_by = auth.uid(), legacy_linked_at = now() where id = _device;
   perform _adms_log(o, 'legacy_link', _device, jsonb_build_object('from', d.legacy_device_id, 'to', _legacy));
 end $$;
@@ -456,7 +456,7 @@ begin
   select * into s from adms_sites where id = d.site_id;
   if s.school_id is not null and _hr_emp_school(e.id) is distinct from s.school_id then raise exception 'الموظف ليس في فرع هذا الجهاز'; end if;
   if exists (select 1 from adms_pins where device_id = _device and employee_id = _emp and pin <> p) then raise exception 'هذا الموظف مربوط برقم آخر في الجهاز نفسه'; end if;
-  if exists (select 1 from adms_pins where device_id = _device and pin = p and employee_id <> _emp) then raise exception 'الرقم مربوط بموظف ��خر'; end if;
+  if exists (select 1 from adms_pins where device_id = _device and pin = p and employee_id <> _emp) then raise exception 'الرقم مربوط بموظف آخر'; end if;
   insert into adms_pins(org_id, device_id, pin, employee_id, created_by) values (o, _device, p, _emp, auth.uid()) on conflict (device_id, pin) do nothing;
   update adms_events set state = 'stored' where device_id = _device and device_pin = p and org_id = o and state = 'unmatched';
   get diagnostics n = row_count;

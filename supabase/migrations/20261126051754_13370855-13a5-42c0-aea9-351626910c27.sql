@@ -138,7 +138,7 @@ insert into public.au_actions(code,label,enabled,side_effects,service,required,o
  ('wait','الانتظار لمدة محددة',false,'none','au_jobs.next_at','{minutes}','{}','low',false,null,null,'registered',null),
  ('recheck','إعادة التحقق من شرط',false,'none','_au_eval','{when}','{}','low',false,null,null,'registered',null),
  ('stop','إنهاء مسار التنفيذ',false,'none','engine','{}','{}','low',false,null,null,'registered',null),
- ('email','بريد إلكتروني',false,'external','غير مبني','{}','{}','high',true,null,null,'registered','خارجي؛ يحتاج اعت��ادًا'),
+ ('email','بريد إلكتروني',false,'external','غير مبني','{}','{}','high',true,null,null,'registered','خارجي؛ يحتاج اعتمادًا'),
  ('whatsapp','واتساب',false,'external','message-delivery.server (WATI)','{template}','{}','high',true,null,'acct/sf_outbox','registered','قوالب معتمدة فقط؛ لا تشغيل في هذه المرحلة'),
  ('webhook','Webhook',false,'external','api_deliveries','{event}','{}','high',true,null,'delivery','registered','الإرسال يدوي حتى اعتماد أول تكامل'),
  ('update_record','تحديث سجل تشغيلي',false,'data change','RPCs القسم','{}','{}','high',true,null,null,'registered','حالة بحالة'),

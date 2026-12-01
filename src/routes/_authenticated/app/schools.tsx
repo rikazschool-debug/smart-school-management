@@ -25,7 +25,7 @@ import { loc } from "@/i18n/ws24";
 
 export const Route = createFileRoute("/_authenticated/app/schools")({
   validateSearch: (s: Record<string, unknown>): { new?: "school" | "branch" } => (s["new"] === "branch" ? { new: "branch" } : s["new"] === true || s["new"] === "true" || s["new"] === "school" ? { new: "school" } : {}),
-  head: () => ({ meta: [{ title: tr("ws24.schools.1681") }, { name: "description", content: tr("ws24.schools.1682") }, { property: "og:title", content: "المدارس والفروع — ركاز" }, { property: "og:description", content: "إدارة المدارس والفروع غير التعليمية حسب الصلاحيات." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: tr("ws24.schools.1681") }, { name: "description", content: tr("ws24.schools.1682") }, { property: "og:title", content: "ا��مد��رس والفروع — ركاز" }, { property: "og:description", content: "إدارة المدارس والفروع غير التعليمية حسب الصلاحيات." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

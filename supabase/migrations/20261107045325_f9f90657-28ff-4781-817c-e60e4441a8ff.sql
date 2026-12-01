@@ -118,7 +118,7 @@ begin
   if _file is null then return; end if;
   update files set source_type='org_doc' where id=_file and source_type='org_doc_pending' and uploaded_by=auth.uid() and source_id=_org
     and exists(select 1 from storage.objects o where o.bucket_id='rikaz-files' and o.name=files.storage_path);
-  if not found and not exists(select 1 from files where id=_file and source_type='org_doc' and source_id=_org) then raise exception 'الملف لم يكتمل رفعه'; end if;
+  if not found and not exists(select 1 from files where id=_file and source_type='org_doc' and source_id=_org) then raise exception 'ال��لف لم يكتمل رفعه'; end if;
 end $$;
 revoke all on function public._od_claim(uuid, uuid) from public, anon, authenticated;
 

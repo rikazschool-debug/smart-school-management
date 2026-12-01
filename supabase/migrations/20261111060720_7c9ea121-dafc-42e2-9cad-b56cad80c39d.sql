@@ -36,7 +36,7 @@ create or replace function public._perm_catalog_v18() returns jsonb language sql
   select jsonb_set(b, '{sections}', (b->'sections') || jsonb_build_array(
     jsonb_build_object('key','wa_inbox','label','واتساب — المحادثات','parent','support',
       'actions',jsonb_build_array('mine','branch'),'scopes',jsonb_build_array('branch','org'),
-      'labels',jsonb_build_object('mine','محادثاتي (المسندة إليّ في WATI)','branch','محادثات الفرع (فرق WATI المربوطة ب��لفرع)'))))
+      'labels',jsonb_build_object('mine','محادثاتي (المسندة إليّ في WATI)','branch','محادثات الفرع (فرق WATI المربوطة بالفرع)'))))
   from (select _perm_catalog_v17() b offset 0) x $$;
 revoke all on function public._perm_catalog_v18() from public, anon, authenticated;
 create or replace function public.perm_catalog() returns jsonb language sql stable security definer set search_path to 'public' as $function$
