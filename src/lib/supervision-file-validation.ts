@@ -25,6 +25,6 @@ export function validateSupervisionFile(bytes: Uint8Array, mime: string, name: s
     const entries = unzipSync(bytes);
     valid = !!entries["[Content_Types].xml"] && !!entries["word/document.xml"] && !Object.keys(entries).some((n) => /vba|embeddings|\.exe$|\.bin$|\.\.\//i.test(n)) && !Object.entries(entries).some(([n, b]) => n.endsWith(".rels") && /TargetMode\s*=\s*["']External/i.test(new TextDecoder().decode(b)));
   }
-  if (!valid) throw Error("محتوى الملف لا يطابق نوعه أو يت��من محتوى نشطًا غير مسموح");
+  if (!valid) throw Error("محتوى الملف لا يطابق نوعه أو يتضمن محتوى نشطًا غير مسموح");
   return { mime, size: bytes.length };
 }

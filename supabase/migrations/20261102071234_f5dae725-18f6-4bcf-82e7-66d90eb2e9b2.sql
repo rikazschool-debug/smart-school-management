@@ -104,7 +104,7 @@ begin
       select * into cur from gradebook_entries where gradebook_id=_gb and student_id=sid and item_id=it.id;
       if r ? 'base' and cur.id is not null and (cur.status is distinct from st or cur.score is distinct from sc)
          and (r->>'base' is null or cur.entered_at <> (r->>'base')::timestamptz) then
-        code := 'conflict'; err := 'عُدّلت هذه الخانة من نافذة ��و مستخدم آخر بعد تحميلك لها';
+        code := 'conflict'; err := 'عُدّلت هذه الخانة من نافذة أو مستخدم آخر بعد تحميلك لها';
       end if;
     end if;
     if err is not null then

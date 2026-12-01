@@ -450,7 +450,7 @@ const en: Dict = {
   "اختر الفصل والمعلم": "Choose the class and teacher",
   "جُدولت الحصة وأُبلغ الطلاب": "Class scheduled and students notified",
   "لا مقررات بمعلم مسند": "No courses with an assigned teacher",
-  "تُجدول ��لحصة لمقرر له معلم مسند حاليًا.": "A class is scheduled for a course that currently has an assigned teacher.",
+  "تُجدول الحصة لمقرر له معلم مسند حاليًا.": "A class is scheduled for a course that currently has an assigned teacher.",
   "الفصل (المقرر)": "Class (course)",
   "المعلم": "Teacher",
   "العنوان (اختياري)": "Title (optional)",

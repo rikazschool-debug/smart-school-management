@@ -197,7 +197,7 @@ declare t support_tickets; nm text; begin
     perform _support_event(_ticket, 'follower_added', null, null, jsonb_build_object('name', nm));
     perform _support_notify_one(_user, t, 'أُضفت متابعًا لتذكرة دعم', '/app/support?t=' || t.id, 'follow:' || t.id || ':' || _user || ':' || (t.rev+1));
   else
-    if not (_support_tcan(t,'followers') or _user=auth.uid()) then raise exception 'لا ت��لك صلاحية إدارة المتابعين' using errcode='42501'; end if;
+    if not (_support_tcan(t,'followers') or _user=auth.uid()) then raise exception 'لا تملك صلاحية إدارة المتابعين' using errcode='42501'; end if;
     delete from support_followers f where f.ticket_id=_ticket and f.user_id=_user;
     if not found then return; end if;
     update support_tickets set rev=rev+1, updated_at=now() where id=_ticket;

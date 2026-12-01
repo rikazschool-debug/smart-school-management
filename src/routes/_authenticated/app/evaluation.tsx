@@ -257,7 +257,7 @@ function MonthlyTab({ schools, school, month, dueDay, orgId }: { schools: [strin
   async function mexp(k: "x" | "p") {
     const l = await supabase.rpc("ev_export_log" as never, { _org: orgId, _what: "monthly-" + k } as never); if (l.error) { toast.error(arabicError(l.error)); return; }
     const headers = [tx("ws25.eval.102"), tx("ws25.eval.103"), tx("ws25.eval.92"), tx("ws25.eval.104"), tx("ws25.eval.105")];
-    const rows = (staff.data ?? []).map((p) => [p.name || "—", ROLE_LABEL[p.role_key] ?? p.role_key, p.status === "approved" ? tx("ws25.eval.106") : p.status === "draft" ? tx("ws25.eval.107") : overdue ? tx("ws25.eval.108") : tx("ws25.eval.109"), p.status === "approved" && p.avg != null ? Number(p.avg).toFixed(2) : "—", p.status === "approved" && p.pct != null ? `${p.pct}%` : "—"]);
+    const rows = (staff.data ?? []).map((p) => [p.name || "—", ROLE_LABEL[p.role_key] ?? p.role_key, p.status === "approved" ? tx("ws25.eval.106") : p.status === "draft" ? tx("ws25.eval.107") : overdue ? tx("ws25.eval.108") : tx("ws25.eval.109"), p.status === "approved" && p.avg != null ? Number(p.avg).toFixed(2) : "—", p.status === "approved" && p.pct != null ? `${p.pct}%` : "��"]);
     const meta = { title: tx("ws25.eval.37"), filters: [tx("ws25.eval.110", { month }), tx("ws25.eval.111", { dueDay })], note: tx("ws25.eval.112") };
     if (k === "x") exportXlsx(meta, headers, rows); else await exportPdf(meta, headers, rows);
   }

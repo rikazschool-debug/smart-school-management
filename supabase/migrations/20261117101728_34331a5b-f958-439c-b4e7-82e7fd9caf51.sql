@@ -3,7 +3,7 @@ create or replace function private._sv_spec_ok(_spec jsonb) returns void languag
 declare f jsonb; keys text[] := '{}'; codes text[]; it jsonb; w jsonb;
 begin
   if jsonb_typeof(_spec->'sections') is distinct from 'array' or jsonb_array_length(_spec->'sections')=0 then raise exception 'النموذج يحتاج قسمًا واحدًا على الأقل'; end if;
-  if exists(select 1 from jsonb_array_elements(_spec->'sections') s where coalesce(btrim(s->>'title'),'')='') then raise exception 'كل قسم يحتاج عنوانًا'; end if;
+  if exists(select 1 from jsonb_array_elements(_spec->'sections') s where coalesce(btrim(s->>'title'),'')='') then raise exception 'كل قسم يحتاج عنوان��ا'; end if;
   if exists(select 1 from jsonb_array_elements(_spec->'sections') s where jsonb_typeof(s->'fields') is distinct from 'array' or jsonb_array_length(s->'fields')=0) then raise exception 'كل قسم يحتاج حقلًا واحدًا على الأقل'; end if;
   if _spec::text ~* '"(weight|weights|score|scores|points|total_score)"\s*:' then raise exception 'لا أوزان ولا درجات إجمالية في النماذج'; end if;
   if _spec ? 'steps' and jsonb_typeof(_spec->'steps')<>'boolean' then raise exception 'إعداد الخطوات غير صالح'; end if;

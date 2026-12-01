@@ -418,7 +418,7 @@ begin
   else
     select * into e from pc_expenses where id=_id and org_id=_org for update;
     if e.id is null or e.created_by <> me then raise exception 'غير مصرح' using errcode='42501'; end if;
-    if e.status not in ('draft','returned') then raise exception 'لا يُعدّل المصروف بعد تقديمه؛ التصحيح بحركة مرتبطة'; end if;
+    if e.status not in ('draft','returned') then raise exception 'لا يُعدّل المصروف بعد ت��ديمه؛ التصحيح بحركة مرتبطة'; end if;
     if e.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
     if e.custody_id is distinct from v_custody or e.corrects_id is distinct from v_corr then raise exception 'لا يُغيّر ارتباط المصروف بعد إنشائه'; end if;
     amt := e.total;

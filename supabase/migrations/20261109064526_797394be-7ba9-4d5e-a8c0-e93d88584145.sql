@@ -68,7 +68,7 @@ begin
   select array_agg(distinct role::text) into roles from memberships where org_id=_org and user_id=u and is_active and role not in ('student','guardian');
   if roles is null then return jsonb_build_object('action','review','why','الحساب الموجود ليس حساب موظف نشطًا في المؤسسة'); end if;
   select id into t from teachers where user_id=u and _idl_nid(national_id)=n limit 1;
-  select coalesce(nullif(full_name,''),'���') into nm from profiles where id=u;
+  select coalesce(nullif(full_name,''),'—') into nm from profiles where id=u;
   return jsonb_build_object('action','link','user_id',u,'teacher_id',t,'name',nm,'roles',to_jsonb(roles),
     'schools',(select jsonb_agg(distinct s.name) from memberships mm join schools s on s.id=mm.school_id where mm.user_id=u and mm.org_id=_org and mm.is_active));
 end $$;

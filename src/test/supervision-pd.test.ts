@@ -9,7 +9,7 @@ const out = (o: Partial<Outcome>): Outcome => ({ id: "o", user_id: "u", name: ""
 
 describe("development plan submission", () => {
   it("a draft with only needs is incomplete", () => { expect(planMissing({ need_ids: ["n"] })).toHaveLength(2); });
-  it("a goal without an indicator blocks submission", () => { expect(planMissing({ need_ids: ["n"], goals: [{ goal: "هدف واضح", indicator: "", target: "3", due: "2026-12-01", owner: "u" }], activities: [{ type: "training", title: "و��شة", due: "2026-12-01", owner: "u" }] })).toEqual(["هدف كامل: الوصف والمؤشر والمستهدف والموعد والمسؤول"]); });
+  it("a goal without an indicator blocks submission", () => { expect(planMissing({ need_ids: ["n"], goals: [{ goal: "هدف واضح", indicator: "", target: "3", due: "2026-12-01", owner: "u" }], activities: [{ type: "training", title: "ورشة", due: "2026-12-01", owner: "u" }] })).toEqual(["هدف كامل: الوصف والمؤشر والمستهدف والموعد والمسؤول"]); });
   it("a complete plan has nothing missing", () => { expect(planMissing({ need_ids: ["n"], goals: [{ goal: "هدف واضح", indicator: "مؤشر", target: "3 حصص", due: "2026-12-01", owner: "u" }], activities: [{ type: "training", title: "ورشة", due: "2026-12-01", owner: "u" }] })).toEqual([]); });
 });
 describe("program hours", () => {
@@ -19,7 +19,7 @@ describe("program hours", () => {
 });
 describe("outcomes stay separate and honest", () => {
   it("learning without a pre-measure makes no comparison", () => { expect(learningLine(out({ post: "4 من 5" }))).toContain("لا مقارنة"); });
-  it("impact not yet recorded is «لم يُقس»", () => { expect(outcomeLine(out({ kind: "impact", state: "pending" }))).toBe("لم يُقس الأثر بعد"); });
+  it("impact not yet recorded is «لم يُقس»", () => { expect(outcomeLine(out({ kind: "impact", state: "pending" }))).toBe("لم يُق�� الأثر بعد"); });
 });
 describe("meeting link", () => {
   it("rejects non-https links", () => { expect(validMeetingUrl("http://meet.google.com/x")).toBe(false); });

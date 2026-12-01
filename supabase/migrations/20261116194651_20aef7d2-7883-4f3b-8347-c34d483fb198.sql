@@ -66,7 +66,7 @@ BEGIN
   IF NOT FOUND OR r.school_id<>_school THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
   IF r.rev<>_rev THEN RAISE EXCEPTION 'عدّل شخص آخر هذه الخطة، حدّث الصفحة ثم أعد المحاولة'; END IF;
   IF r.status='closed' THEN RAISE EXCEPTION 'الخطة مغلقة'; END IF;
-  IF r.status<>'draft' AND jsonb_array_length(coalesce(_p->'goals','[]'))<jsonb_array_length(r.goals) THEN RAISE EXCEPTION 'لا تُحذف أهداف خطة بدأ تنفيذها؛ عدّلها أو أضف أهدافًا'; END IF;
+  IF r.status<>'draft' AND jsonb_array_length(coalesce(_p->'goals','[]'))<jsonb_array_length(r.goals) THEN RAISE EXCEPTION 'لا تُحذف أهداف ��طة بدأ تنفيذها؛ عدّلها أو أضف أهدافًا'; END IF;
   IF r.status<>'draft' AND jsonb_array_length(coalesce(_p->'activities','[]'))<jsonb_array_length(r.activities) THEN RAISE EXCEPTION 'لا تُحذف أنشطة خطة بدأ تنفيذها'; END IF;
   IF r.status<>'draft' AND EXISTS(SELECT 1 FROM gt_plan_students ps WHERE ps.plan_id=_id AND ps.student_id<>ALL(stu)) THEN RAISE EXCEPTION 'لا يُزال طالب من خطة بدأ تنفيذها'; END IF;
   UPDATE gt_plans SET kind=coalesce(_p->>'kind',kind),title=trim(_p->>'title'),domain=coalesce(nullif(_p->>'domain',''),domain),strengths=_p->>'strengths',need=_p->>'need',resources=_p->>'resources',outputs=_p->>'outputs',owner_name=_p->>'owner_name',

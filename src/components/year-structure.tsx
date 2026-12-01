@@ -38,7 +38,7 @@ export function YearStructureList({ school, year, onAddGrade, onEdit, onRemove }
       </Button>{manage && <ItemMenu item={{ kind: "stage", id: stage.id, name: stage.name }} {...manage} />}</div>
       {expanded && <div id={`stage-${stage.id}`} className="border-t px-5 py-3">
         <ol className="divide-y">{grades.map((grade, index) => <li key={grade.id} className="flex items-center gap-3 py-3 text-sm"><span className="grid size-7 shrink-0 place-items-center rounded-md bg-muted text-xs text-muted-foreground">{index + 1}</span><span className="min-w-0 flex-1 font-medium">{grade.name}</span>{manage && <ItemMenu item={{ kind: "grade", id: grade.id, name: grade.name }} {...manage} />}</li>)}</ol>
-        {!grades.length && <p className="py-3 text-sm text-muted-foreground">لا توجد صفوف مهيّأة لهذه المرحلة في هذا العام</p>}
+        {!grades.length && <p className="py-3 text-sm text-muted-foreground">لا توجد صفوف مهيّأة لهذه ال��رحلة في هذا العام</p>}
         {onAddGrade && <Button variant="outline" size="sm" className="my-2" onClick={() => onAddGrade(stage)}><Plus className="size-4" />إضافة صف</Button>}
       </div>}
     </article>;

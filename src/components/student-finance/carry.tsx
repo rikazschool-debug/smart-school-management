@@ -17,7 +17,7 @@ import { t as tx, useT } from "@/i18n";
 type CRow = { obligation_id: string; student_id: string; name: string; school_id: string; school: string; year: string; term: number; kind: string; net: number; recorded: number; remaining: number; credit: number; direction: "debit" | "credit"; carried: boolean };
 type Stu = { id: string; name: string; school: string; years: Set<string>; net: number; recorded: number; debit: number; credit: number; carried: number; items: number };
 
-/** «الأرصدة السابقة والمرحلة» (owner only): server preview, then one approved carry run. Carrying links to the original obligation — no new debt. */
+/** «الأرصدة السابقة والمرحلة» (owner only): server preview, then one approved carry run. Carrying links to the original obligation �� no new debt. */
 export function CarryForward({ orgId }: { orgId: string }) { const tx = useT();
   const qc = useQueryClient();
   const years = useQuery({ queryKey: [...SF_KEY, "org-years", orgId], queryFn: async () => { const { data, error } = await db.rpc("sf_org_years", { _org: orgId }); if (error) throw error; return data as Row[]; } });
