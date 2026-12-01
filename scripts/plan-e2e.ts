@@ -149,7 +149,7 @@ async function main() {
 
   // ---- stage 4: guardian sharing
   const secret = "ملاحظة-داخلية-سرية";
-  check("guardian home note refused before teacher allows it", !!(await g1.c.rpc("edu_home_note", { _id: p2, _note: "تابعنا في ��لب��ت" })).error);
+  check("guardian home note refused before teacher allows it", !!(await g1.c.rpc("edu_home_note", { _id: p2, _note: "تابعنا في البيت" })).error);
   let c5 = must(await t1.c.rpc("edu_detail", { _id: p2 }), "c5") as any;
   const upd5 = await t1.c.rpc("edu_save", { _school: S, _id: p2, _rev: c5.rev, _p: { ...c5, kind: "student_plan", actions: secret, plan: { ...c5.plan, notes: secret, strengths: secret, home_activities: "حل 3 مسائل يوميًا", share: { goals: true, home: true, dates: false, progress: true, home_notes: true } } } });
   check("teacher sets what the guardian sees", !upd5.error, upd5.error);

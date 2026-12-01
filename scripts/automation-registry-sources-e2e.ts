@@ -13,7 +13,7 @@ const mk = async (tag: string) => { const email = `aurs-${tag}-${run}@rikaz.test
 const orgs: string[] = [];
 try {
   const owner = await mk("owner"), fin = await mk("fin"), hr = await mk("hr"), plain = await mk("plain");
-  const org = (await owner.c.rpc("create_organization", { _org_name: "مصادر الكتالوج " + run, _school_name: "فرع" })).data as string; orgs.push(org);
+  const org = (await owner.c.rpc("create_organization", { _org_name: "��صا��ر الكتالوج " + run, _school_name: "فرع" })).data as string; orgs.push(org);
   const S = (await admin.from("schools").select("id").eq("org_id", org).single()).data.id; tr.addSchool(S);
   for (const u of [fin, hr, plain]) await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: S, role: "teacher" });
   const grant = async (u: any, k: string) => { const [s, a] = k.split("."); const r = await owner.c.rpc("perm_override_set", { _org: org, _user: u.id, _section: s, _action: a, _effect: "grant", _scope: "org", _reason: "اختبار" }); if (r.error) throw new Error(k + r.error.message); };

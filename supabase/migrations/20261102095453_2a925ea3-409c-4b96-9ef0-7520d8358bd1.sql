@@ -217,7 +217,7 @@ end $$;
 create or replace function public.adm_submit_request(_id uuid, _rev int) returns int language plpgsql security definer set search_path=public as $$
 declare r adm_requests; x jsonb; begin
   select * into r from adm_requests where id=_id for update;
-  if r.id is null or r.submitted_by<>auth.uid() then raise exception 'غير م��رح'; end if;
+  if r.id is null or r.submitted_by<>auth.uid() then raise exception 'غير مصرح'; end if;
   if r.status in ('submitted','in_progress') and r.rev = coalesce(_rev,-1) + 1 then return r.rev; end if;
   if r.status not in ('draft','returned') then raise exception 'الطلب مقدم مسبقًا'; end if;
   if r.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا الطلب من نافذة أخرى؛ أعد التحميل'; end if;

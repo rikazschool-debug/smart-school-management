@@ -368,7 +368,7 @@ declare v gv_visits; side text; mgr boolean; rec boolean; d date; t time; why te
     update gv_visits set status='completed', left_at=now(), rev=rev+1, updated_at=now() where id=v.id returning * into v;
     tell_school := false; title := null;
   elsif _action = 'note' then
-    if not mgr and v.host_id is distinct from auth.uid() then raise exception 'الملاحظات الداخلية للمخولين فقط' using errcode='42501'; end if;
+    if not mgr and v.host_id is distinct from auth.uid() then raise exception 'الملاحظات الداخلية للمخولين ف��ط' using errcode='42501'; end if;
     update gv_visits set internal_note=left(nullif(btrim(coalesce(_p->>'note','')),''),4000), rev=rev+1, updated_at=now() where id=v.id returning * into v;
     perform _gv_log(v.id, 'note', '{}'::jsonb, true);
     return _gv_row(v, 'full');

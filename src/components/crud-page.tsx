@@ -186,7 +186,7 @@ export function RecordForm({
         <Button type="submit" disabled={submitting} className="min-w-28">
           {submitting ? tl("جارٍ الحفظ…") : tl("حفظ")}
         </Button>
-        {onCancel && <Button type="button" variant="outline" onClick={onCancel}>{tl("إل��اء")}</Button>}
+        {onCancel && <Button type="button" variant="outline" onClick={onCancel}>{tl("إلغاء")}</Button>}
       </DialogFooter>
     </form>
   );

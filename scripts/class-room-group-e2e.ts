@@ -27,7 +27,7 @@ try {
     users[t] = r.data.user!.id; emails[t] = email; tr.addUser(r.data.user!.id);
   }
   const oc = await as("owner");
-  org = must(await oc.rpc("create_organization", { _org_name: "مجموعة تجربة مجموعة الفصل", _school_name: "مدرسة أ" })) as string;
+  org = must(await oc.rpc("create_organization", { _org_name: "مجموعة تجربة مجموع�� الفصل", _school_name: "مدرسة أ" })) as string;
   S.push(must(await admin.from("schools").select("id").eq("org_id", org).single())!.id);
   S.push((await ins("schools", { org_id: org, name: "مدرسة ب" })).id);
   S.forEach((s) => tr.addSchool(s));
