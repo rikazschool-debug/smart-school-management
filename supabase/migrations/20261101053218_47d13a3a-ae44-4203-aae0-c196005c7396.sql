@@ -62,7 +62,7 @@ end $$;
 create or replace function public.resend_invitation(_id uuid) returns uuid language plpgsql security definer set search_path=public as $$
 declare r record; t uuid := gen_random_uuid(); begin
   select * into r from invitations where id=_id for update;
-  if r is null or not is_org_owner(r.org_id) then raise exception 'غير مصرح: الدعوات لمالك المؤسسة فقط'; end if;
+  if r is null or not is_org_owner(r.org_id) then raise exception 'غير مصرح: الدعوات لمالك المؤ��سة فقط'; end if;
   if r.accepted_at is not null then raise exception 'الدعوة مقبولة مسبقًا'; end if;
   update invitations set token=t, expires_at=now()+interval '7 days', revoked_at=null, resent_count=resent_count+1,
     needs_review=false, reviewed_by=case when r.needs_review then auth.uid() else reviewed_by end, reviewed_at=case when r.needs_review then now() else reviewed_at end where id=_id;
@@ -245,7 +245,7 @@ end $$;
 create or replace function public.add_group_members(_conv uuid, _users uuid[]) returns integer language plpgsql security definer set search_path=public as $$
 declare c record; u uuid; n int := 0; begin
   select * into c from conversations where id=_conv for update;
-  if c is null or c.kind<>'group' or not _can_create_group(c.org_id, c.school_id) then raise exception 'إضافة الأعضاء لمالك المؤسسة أو مدير المدرسة فقط'; end if;
+  if c is null or c.kind<>'group' or not _can_create_group(c.org_id, c.school_id) then raise exception 'إضافة الأعضاء لمالك المؤسسة أو مدير ��لمدرسة فقط'; end if;
   if c.section_id is not null then raise exception 'عضوية مجموعة الفصل تلقائية'; end if;
   if c.status='archived' then raise exception 'المجموعة مؤرشفة'; end if;
   foreach u in array coalesce(_users,'{}') loop

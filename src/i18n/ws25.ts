@@ -945,7 +945,7 @@ export const ar: Record<string, string> = {
   "ws25.edu.plan_wizard.71": "الاستراتيجية",
   "ws25.edu.plan_wizard.72": "مثال: النمذجة ثم التدريب الموجه",
   "ws25.edu.plan_wizard.73": "الموارد",
-  "ws25.edu.plan_wizard.74": "مثال: بطاقات كسور، ورقة عمل",
+  "ws25.edu.plan_wizard.74": "مثال: بطاق��ت كسور، ورقة عمل",
   "ws25.edu.plan_wizard.75": "المسؤول عن التنفيذ",
   "ws25.edu.plan_wizard.76": "مثال: معلم المقرر",
   "ws25.edu.plan_wizard.77": "أداة التحقق",

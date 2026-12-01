@@ -295,7 +295,7 @@ begin
     end if;
     gross := coalesce((select sum((x->>'amount')::numeric) from jsonb_array_elements(items) x where x->>'kind'='earning'),0);
     ded := coalesce((select sum((x->>'amount')::numeric) from jsonb_array_elements(items) x where x->>'kind'='deduction'),0);
-    if gross - ded < 0 then blk := blk || jsonb_build_array(jsonb_build_object('code','negative','msg','صافي الراتب ��الب')); end if;
+    if gross - ded < 0 then blk := blk || jsonb_build_array(jsonb_build_object('code','negative','msg','صافي الراتب سالب')); end if;
     if res.mode = 'exclude' then
       insert into hr_pay_lines(run_id,org_id,employee_id,status,items,gross,deductions,net,currency,notes,exclude_reason,exception) values(_run,r.org_id,e.id,'excluded',items,gross,ded,gross-ded,cur,notes,'استبعاد: '||res.reason,
         jsonb_build_object('kind','excluded','reason',res.reason,'by',_hr_name(res.by_user),'at',res.at,'effect','لم يُصرف مستحق الشهر المحسوب ('||(gross-ded)||') ويبقى للمتابعة'));

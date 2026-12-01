@@ -55,7 +55,7 @@ export const shellEn: Dict = {
   "إعدادات المحادثات والردود المحفوظة والتلقائية.": "Chat settings, saved replies and automatic replies.",
   "إنشاء الواجبات ومتابعة التسليم والتصحيح.": "Create homework and follow submission and marking.",
   "إعداد الاختبارات وتصحيحها واعتماد نتائجها ونشرها.": "Prepare tests, mark them, approve and publish results.",
-  "سجلات الت��جيه الطلابي والمتابعة والخطط الفردية.": "Student guidance records, follow-up and individual plans.",
+  "سجلات التوجيه الطلابي والمتابعة والخطط الفردية.": "Student guidance records, follow-up and individual plans.",
   "برامج رعاية الموهوبين والترشيحات والمشاركين.": "Gifted-care programs, nominations and participants.",
   "الخطط العلاجية للطلاب ومتابعة تنفيذها.": "Students' remedial plans and their follow-up.",
   "زيارات الإشراف التربوي ونماذجها واعتمادها.": "Educational supervision visits, their forms and approval.",

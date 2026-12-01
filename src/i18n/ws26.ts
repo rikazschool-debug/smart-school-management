@@ -719,7 +719,7 @@ const ar: Dict = {
   "ws26.guidance_case_model.701": "اكتب عنوان البرنامج",
   "ws26.guidance_case_model.702": "اكتب أهداف البرنامج (10 أحرف على الأقل)",
   "ws26.guidance_case_model.703": "حدد مؤشر نجاح البرنامج",
-  "ws26.guidance_case_model.704": "حدد بداية البرنامج ��نهايته (النهاية بعد البداية)",
+  "ws26.guidance_case_model.704": "حدد بداية البرنامج ونهايته (النهاية بعد البداية)",
   "ws26.guidance_case_model.705": "مدة البرنامج لا تتجاوز سنة",
   "ws26.guidance_case_model.706": "أقل من 3",
   "ws26.guidance_family_summaries.707": "شكرًا، سُجل اطلاعك",
