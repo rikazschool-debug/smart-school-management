@@ -129,7 +129,7 @@ describe("validation rules (import and single add)", () => {
     expect(r.data["guardian_phone"]).toBeNull();
   });
   it("guardian ID is required whenever guardian details are given", () => {
-    const r = validate("students", [raw({ full_name: "أ", national_id: "1000000015", guardian_name: "ولي", guardian_phone: "0501234567" })], lk)[0]!;
+    const r = validate("students", [raw({ full_name: "أ", national_id: "1000000015", guardian_name: "و��ي", guardian_phone: "0501234567" })], lk)[0]!;
     expect(r.errors.join()).toMatch(/هوية ولي الأمر مطلوبة/);
   });
   it("teacher needs a valid mobile; same mobile twice is rejected", () => {

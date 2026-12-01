@@ -278,7 +278,7 @@ try {
   await allOff();
 
   // ---------- instant reaction after the transaction ----------
-  const OR = await (async () => { const s = await save("فوري للوثائق", "ds.org_docs", { schedule: { type: "on_change", quiet: false }, when: { var: "name", op: "contains", value: "فوري" }, steps: [{ type: "notify", title: "وثيقة جديدة: {{name}}", groups: [{ by: "role", role: "principal" }] }] }); if (s.error) throw new Error("on_change save " + s.error.message); await go(s.data); return s.data as string; })();
+  const OR = await (async () => { const s = await save("فوري للوثائق", "ds.org_docs", { schedule: { type: "on_change", quiet: false }, when: { var: "name", op: "contains", value: "فو��ي" }, steps: [{ type: "notify", title: "وثيقة جديدة: {{name}}", groups: [{ by: "role", role: "principal" }] }] }); if (s.error) throw new Error("on_change save " + s.error.message); await go(s.data); return s.data as string; })();
   check("instant reaction rejected for a source without wiring", !!(await rejects("ds.api.courses", { schedule: { type: "on_change" }, steps: [{ type: "notify", title: "x x", groups: [{ by: "role", role: "principal" }] }] })));
   await tick();
   const nextBefore = (await admin.from("au_rules").select("next_run_at").eq("id", OR).single()).data?.next_run_at;

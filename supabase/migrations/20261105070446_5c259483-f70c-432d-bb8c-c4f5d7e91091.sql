@@ -315,7 +315,7 @@ begin
     if exists(select 1 from hr_att_days d where d.employee_id=a.employee_id and d.date >= a.start_date and _hr_at_closed(d.school_id,d.date)) then raise exception 'يوجد يوم مغلق ضمن التعيين'; end if;
     delete from hr_shift_assign where id=_id;
   else
-    if exists(select 1 from hr_att_days d where d.employee_id=a.employee_id and d.date > _end and d.date <= coalesce(a.end_date,_hr_today()) and _hr_at_closed(d.school_id,d.date)) then raise exception 'يوجد يوم مغلق بع�� تاريخ النهاية'; end if;
+    if exists(select 1 from hr_att_days d where d.employee_id=a.employee_id and d.date > _end and d.date <= coalesce(a.end_date,_hr_today()) and _hr_at_closed(d.school_id,d.date)) then raise exception 'يوجد يوم مغلق بعد تاريخ النهاية'; end if;
     update hr_shift_assign set end_date=_end where id=_id;
   end if;
   perform _hr_log(a.org_id,'shift_assign',a.employee_id,'end',jsonb_build_object('end',a.end_date),jsonb_build_object('end',_end),_reason);
@@ -421,7 +421,7 @@ begin
   if _source not in ('manual','import') then raise exception 'مصدر غير صالح'; end if;
   if _at is null or _at > now() + interval '5 minutes' then raise exception 'الوقت غير صالح'; end if;
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'السبب مطلوب'; end if;
-  if nullif(btrim(coalesce(_key,'')),'') is null then raise exception 'مفتاح العملية مطلوب'; end if;
+  if nullif(btrim(coalesce(_key,'')),'') is null then raise exception 'مفتاح العملية مطلو��'; end if;
   sch := _hr_emp_school(_emp);
   if _hr_at_closed(sch,(_at at time zone 'Asia/Riyadh')::date) then raise exception 'يوم الحضور مغلق؛ أعد فتحه أولًا'; end if;
   k := _source || ':' || left(btrim(_key),120);

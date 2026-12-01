@@ -52,7 +52,7 @@ async def main():
         await t1.get_by_role("button", name="بدء المعالجة").click(); await seen(t1, "حُدّث الطلب"); await t1.wait_for_timeout(1500)
         await t1.get_by_role("button", name="إعادة للاستكمال").click(); await reason(t1, "أرفق رقم الغرفة"); chk("R4 handler returns with reason", await seen(t1, "حُدّث الطلب"))
         await t2.reload(); await t2.wait_for_timeout(2500); chk("R5a submitter sees return reason", await t2.get_by_text("أرفق رقم الغرفة").count() > 0)
-        await t2.locator("input[type=text], textarea").first.fill("المكيف معطل ��ي غرفة 12"); await t2.get_by_role("button", name="تقديم الطلب").click()
+        await t2.locator("input[type=text], textarea").first.fill("المكيف معطل في غرفة 12"); await t2.get_by_role("button", name="تقديم الطلب").click()
         chk("R5b resubmitted", await seen(t2, "قُدّم الطلب"))
         await t1.reload(); await t1.wait_for_timeout(2500); await t1.get_by_role("button", name="إكمال").click(); await reason(t1, "تمت الصيانة")
         chk("R6a handler completes", await seen(t1, "حُدّث الطلب")); await t1.reload(); await t1.wait_for_timeout(2000)

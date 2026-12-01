@@ -207,7 +207,7 @@ try {
 
   // ---------- 6. maintenance ----------
   const MT = "ds.maintenance"; let refN = 0;
-  const mt = (o2: any) => ins("mt_requests", { org_id: org, school_id: S1, kind: "school", ref: `T-${run}-${++refN}`, title: "طل�� " + refN, description: "اختبار", requested_by: owner.id, ...o2 });
+  const mt = (o2: any) => ins("mt_requests", { org_id: org, school_id: S1, kind: "school", ref: `T-${run}-${++refN}`, title: "طلب " + refN, description: "اختبار", requested_by: owner.id, ...o2 });
   await mt({ priority: "high", status: "in_progress", expected_done: day(-3) }); await mt({ priority: "high", status: "in_progress", expected_done: day(5) });
   await mt({ priority: "normal", status: "assigned", expected_done: day(-2) }); await mt({ priority: "high", status: "closed", expected_done: day(-4) });
   const m1: any = must(await q(owner.c, { _event: MT, _where: { all: [{ var: "priority", op: "in", value: ["high", "urgent"] }, { var: "days_late", op: "gt", value: 0 }, { var: "open", op: "eq", value: true }] } }), "mt");
