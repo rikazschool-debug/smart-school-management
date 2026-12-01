@@ -141,7 +141,7 @@ declare p sv4_dev_plans; m text[]; x jsonb; begin select * into p from sv4_dev_p
 create or replace function private.sv4_plan_revise(_id uuid, _rev int, _reason text) returns uuid language plpgsql security definer set search_path=public as $$
 declare p sv4_dev_plans; nid uuid; a uuid; begin select * into p from sv4_dev_plans where id=_id for update;
  if p.id is null or p.status<>'approved' or not private._sv4_work(p.school_id,p.teacher_id) or private._sv_is_teacher(p.teacher_id) then raise exception 'الإصدار الجديد لخطة معتمدة ضمن نطاقك'; end if;
- if p.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ أعد التح��يل'; end if;
+ if p.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ أعد التحميل'; end if;
  if length(trim(coalesce(_reason,'')))<5 then raise exception 'سبب الإصدار الجديد مطلوب'; end if;
  if exists(select 1 from sv4_dev_plans where version_of=_id) then raise exception 'يوجد إصدار جديد لهذه الخطة بالفعل'; end if;
  if not private._sv4_lead(p.school_id) then select x.id into a from private._sv_live(p.school_id) x where p.teacher_id=any(x.teacher_ids) order by x.ends_at desc limit 1; end if;

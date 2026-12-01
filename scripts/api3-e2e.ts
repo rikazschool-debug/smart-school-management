@@ -151,7 +151,7 @@ try {
   const od = await g(kC, "org_documents"), odn = await g(kC, "org_documents", { fields: "doc_no" }), hv2 = await g(kC, "hr_vacancies");
   check("18 org documents: active only (archived hidden), days_left computed, document number needs explicit grant",
     od.body.data?.length === 1 && od.body.data[0].id === doc && typeof od.body.data[0].days_left === "number" && !("doc_no" in od.body.data[0]) && odn.status === 403, [od.body, odn.status]);
-  check("19 vacancies: approved (open) only, request reason never returned", hv2.body.data?.length === 1 && hv2.body.data[0].id === vo && !JSON.stringify(hv2.body).includes("تو��ع"), hv2.body);
+  check("19 vacancies: approved (open) only, request reason never returned", hv2.body.data?.length === 1 && hv2.body.data[0].id === vo && !JSON.stringify(hv2.body).includes("توسع"), hv2.body);
   const odA = await g(kA, "org_documents");
   check("20 schools key cannot read central documents → 403 area_denied", odA.status === 403 && odA.body.error.code === "area_denied", odA.body);
   await admin.from("org_sections").insert({ org_id: org, section: "hr", enabled: false, reason: "اختبار" });

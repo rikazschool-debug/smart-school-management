@@ -97,7 +97,7 @@ end $$;
 create or replace function public._ct_check(_school uuid) returns void language plpgsql stable security definer set search_path=public as $$
 begin
   if auth.uid() is null or not (is_org_owner(school_org(_school)) or perm_allows(_school,'contracts','match')) then
-    raise exception 'ليست لد��ك صلاحية مطابقة العقود في هذه المدرسة'; end if;
+    raise exception 'ليست لديك صلاحية مطابقة العقود في هذه المدرسة'; end if;
 end $$;
 
 create or replace function public.ct_preview(_school uuid, _year uuid, _rows jsonb) returns jsonb

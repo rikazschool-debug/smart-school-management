@@ -37,7 +37,7 @@ async def main():
             await expect(t1.get_by_role("button", name="إحالة جديدة")).to_be_visible(timeout=30000)
             check("teacher sees only referrals (no board/cases)", await t1.get_by_role("button", name="لوحة العمل والمواعيد").count() == 0 and await t1.get_by_text("الحالات ودراسة الحالة").count() == 0)
             await t1.get_by_role("button", name="سارة المحالة").first.click()
-            await expect(t1.get_by_text("مل�� التوجيه سري")).to_be_visible(timeout=20000)
+            await expect(t1.get_by_text("ملف التوجيه سري")).to_be_visible(timeout=20000)
             tt = await t1.locator("main").inner_text()
             check("teacher view: tips shown, no decision tools", "توصيات صفية" in tt and "قرار الموجّه" not in tt, tt[:300]); await t1.screenshot(path=SH + "referral_teacher.png")
             await t1.get_by_role("button", name="الإحالات").click(); await t1.get_by_role("button", name="إحالة جديدة").click()

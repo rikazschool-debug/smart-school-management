@@ -35,7 +35,7 @@ declare e hr_employees;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into e from hr_employees where id=_emp;
-  if not found or not section_enabled(e.org_id,'hr') or not _hr_emp_ok(e.id,'edit') then raise exception 'غير موجود أو غير مصرح'; end if;
+  if not found or not section_enabled(e.org_id,'hr') or not _hr_emp_ok(e.id,'edit') then raise exception 'غير موجود أو غير مص��ح'; end if;
   if e.user_id = auth.uid() and not is_org_owner(e.org_id) then raise exception 'لا يفعّل الموظف ملفه الوظيفي أو يوقفه بنفسه'; end if;
   if e.user_id is null then raise exception 'اربط الملف بحساب الموظف أولًا'; end if;
   if _active and e.status = 'ended' then raise exception 'لا يُفعّل ملف منتهية خدمته'; end if;

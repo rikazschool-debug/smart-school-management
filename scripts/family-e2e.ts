@@ -44,7 +44,7 @@ try {
   must(await admin.from("memberships").insert([mem("p1", S[0]!, "principal"), mem("g1", S[0]!, "guardian"), mem("g1", S[1]!, "guardian"), mem("g2", S[0]!, "guardian"), mem("s1", S[0]!, "student")]));
   // academic data in S1 so the child's timetable/classroom resolve
   const y = must(await oc.from("academic_years").insert(await acadRow(oc, "academic_years", { school_id: S[0], name: "1448", start_date: "2026-08-01", end_date: "2027-06-30" })).select("id").single())!.id;
-  const st = must(await oc.from("stages").insert(await acadRow(oc, "stages", { school_id: S[0], name: "اب��دائي" })).select("id").single())!.id;
+  const st = must(await oc.from("stages").insert(await acadRow(oc, "stages", { school_id: S[0], name: "ابتدائي" })).select("id").single())!.id;
   const gr = must(await oc.from("grades").insert(await acadRow(oc, "grades", { school_id: S[0], stage_id: st, name: "الرابع" })).select("id").single())!.id;
   const sec = must(await oc.from("sections").insert(await acadRow(oc, "sections", { school_id: S[0], grade_id: gr, year_id: y, name: "أ" })).select("id").single())!.id;
   const sj = must(await admin.from("subjects").insert({ school_id: S[0], name: "الرياضيات" }).select("id").single())!.id;

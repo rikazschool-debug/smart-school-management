@@ -195,7 +195,7 @@ try {
   check("22 own-money expense needs approval and touches no custody balance", !own.error && !owa.error && Number((await get(off.c, C1)).bal.book) === 650 && Number(g2.bal.book) === 300, [own.error, owa.error]);
   // cancel after disbursement refused
   g = await get(off.c, C1);
-  const can = await off.c.rpc("pc_custody_action", { _id: C1, _action: "cancel", _rev: g.rev, _reason: "إلغاء" });
+  const can = await off.c.rpc("pc_custody_action", { _id: C1, _action: "cancel", _rev: g.rev, _reason: "إ��غاء" });
   check("23 cancelling after disbursement is refused", !!can.error);
   // direct access
   const dSel = await off.c.from("pc_custodies").select("*");

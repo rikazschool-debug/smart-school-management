@@ -115,7 +115,7 @@ try {
   // missing data blocks issue (no contract)
   const L3 = (await hr.c.rpc("hr_letter_create", { _org: org, _employee: N, _template: T3, _purpose: "", _addressee: "" })).data;
   const g5 = (await hr.c.rpc("hr_letter_get", { _id: L3 })).data;
-  const miss = await hr.c.rpc("hr_letter_issue", { _id: L3, _rev: g5.rev }); check("missing data blocks issue and names it", has(miss, "بداية العقد"), miss.error);
+  const miss = await hr.c.rpc("hr_letter_issue", { _id: L3, _rev: g5.rev }); check("missing data blocks issue and names it", has(miss, "بداية ال��قد"), miss.error);
   const selfCreate = await hr.c.rpc("hr_letter_create", { _org: org, _employee: E, _template: T3, _purpose: "", _addressee: "" });
   check("staff can create for an employee in scope", !selfCreate.error, selfCreate.error);
 
