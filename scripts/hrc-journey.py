@@ -32,7 +32,7 @@ async def main():
         dlg = a.get_by_role("alertdialog")
         check("3 approval dialog shows employee, period and pay", await dlg.get_by_text("7,500 SAR", exact=False).count() >= 1 and await dlg.get_by_text("معلمة العقد", exact=False).count() >= 1)
         await dlg.get_by_role("button", name="اعتماد وإصدار").click(); await a.wait_for_timeout(3000)
-        check("4 issued and waiting for employee", await a.get_by_text("بانتظار قبول الموظف أو رفضه").count() == 1)
+        check("4 issued and waiting for employee", await a.get_by_text("بانتظار قبول الموظف أ�� رفضه").count() == 1)
         p = await login(br, "pr")
         await p.goto(url); await p.wait_for_timeout(3500)
         await p.screenshot(path=SH + "2_principal.png")

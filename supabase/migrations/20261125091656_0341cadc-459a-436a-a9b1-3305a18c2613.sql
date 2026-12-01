@@ -279,7 +279,7 @@ create or replace function public.api_webhook_test(_id uuid) returns uuid langua
 declare w api_webhooks; d uuid;
 begin
   select * into w from api_webhooks where id = _id;
-  if w.id is null then raise exception 'الإشع��ر غير موجود'; end if;
+  if w.id is null then raise exception 'الإشعار غير موجود'; end if;
   perform _api_owner(w.org_id);
   insert into api_deliveries(org_id, webhook_id, event, payload) values (w.org_id, w.id, 'ping',
     jsonb_build_object('event', 'ping', 'occurred_at', now(), 'data', jsonb_build_object('message', 'اختبار اتصال من ركاز'))) returning id into d;

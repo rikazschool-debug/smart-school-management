@@ -6,7 +6,7 @@ const n = (s: string) => s.replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإ�
 const SYN: Record<CtKey, string[]> = {
   nid: ["رقم الهويه", "الهويه", "رقم الاقامه", "الاقامه", "رقم الهويه/الاقامه", "السجل المدني", "national id", "id number"],
   status: ["حاله العقد", "contract status"],
-  type: ["نوع ال��قد", "contract type"],
+  type: ["نوع العقد", "contract type"],
   year: ["العام الدراسي", "السنه الدراسيه", "academic year"],
 };
 

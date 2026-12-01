@@ -56,7 +56,7 @@ language sql stable security definer set search_path = public as $$
 create or replace function public.fm_get(_org uuid, _school uuid) returns jsonb
 language plpgsql stable security definer set search_path = public as $$
 begin
-  if auth.uid() is null then raise exception 'سجّل الدخ��ل أولًا'; end if;
+  if auth.uid() is null then raise exception 'سجّل الدخول أولًا'; end if;
   if not private._fm_ok(_org, _school, 'view') then raise exception 'لا تملك صلاحية عرض خريطة هذا الفرع' using errcode='42501'; end if;
   return jsonb_build_object(
     'buildings', coalesce((select jsonb_agg(jsonb_build_object('id',b.id,'name',b.name,'floors',b.floors,'has_basement',b.has_basement,'notes',b.notes,
@@ -103,7 +103,7 @@ declare r fm_rooms; b fm_buildings; fl int := coalesce(nullif(_p->>'floor','')::
   if length(trim(coalesce(_p->>'name',''))) < 1 then raise exception 'اكتب اسم الغرفة'; end if;
   if not (_p->>'category') = any(private._fm_cats()) then raise exception 'تصنيف غير معروف'; end if;
   if coalesce(_p->>'status','ready') not in ('ready','maintenance','closed') then raise exception 'حالة غير معروفة'; end if;
-  if fl >= b.floors or (fl < 0 and not b.has_basement) or fl < -1 then raise exception 'الدور غير موجود في هذا المبنى'; end if;
+  if fl >= b.floors or (fl < 0 and not b.has_basement) or fl < -1 then raise exception 'الدور غير م��جود في هذا المبنى'; end if;
   if cap is not null and (cap < 0 or cap > 5000) then raise exception 'السعة غير صحيحة'; end if;
   if ar is not null and (ar <= 0 or ar > 100000) then raise exception 'المساحة غير صحيحة'; end if;
   if ru is not null and not exists(select 1 from memberships m where m.user_id=ru and m.school_id=b.school_id and m.is_active

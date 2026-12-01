@@ -53,7 +53,7 @@ export const shellEn: Dict = {
   "المقررات الدراسية لكل شعبة وإسنادها إلى المعلمين.": "Courses for each section and their assignment to teachers.",
   "وسوم تصنيف الطلاب والكادر لاستخدامها في التصفية والاستهداف.": "Tags to classify students and staff for filtering and targeting.",
   "إعدادات المحادثات والردود المحفوظة والتلقائية.": "Chat settings, saved replies and automatic replies.",
-  "إنشاء الواجبات ومتابع�� التسليم والتصحيح.": "Create homework and follow submission and marking.",
+  "إنشاء الواجبات ومتابعة التسليم والتصحيح.": "Create homework and follow submission and marking.",
   "إعداد الاختبارات وتصحيحها واعتماد نتائجها ونشرها.": "Prepare tests, mark them, approve and publish results.",
   "سجلات التوجيه الطلابي والمتابعة والخطط الفردية.": "Student guidance records, follow-up and individual plans.",
   "برامج رعاية الموهوبين والترشيحات والمشاركين.": "Gifted-care programs, nominations and participants.",
@@ -112,7 +112,7 @@ export const shellEn: Dict = {
   "ما الذي يمكنك مساعدتي فيه؟": "What can you help me with?", "لخّص لي أهم الأرقام في لوحتي": "Summarize the key numbers on my dashboard",
   "ما آخر درجات أبنائي؟": "What are my children's latest grades?", "هل توجد رحلات أو فعاليات قادمة؟": "Are there upcoming trips or events?", "كم الرسوم المتبقية على أبنائي؟": "How much is still owed for my children?",
   "كم عدد المعلمين وتخصصاتهم؟": "How many teachers are there and what do they teach?", "ما الشعب وعدد الطلاب في كل شعبة؟": "What are the sections and how many students in each?", "ما الواجبات المستحقة هذا الأسبوع؟": "What homework is due this week?",
-  "ما واجباتي المفتوحة؟": "What are my open assignments?", "كم طالبًا في شعبي؟": "How many students are in my sections?", "ما واجباتي القادمة؟": "What are my upcoming assignments?", "ما درجاتي الأخيرة؟": "What are my latest grades?",
+  "ما واجباتي المفتوحة؟": "What are my open assignments?", "كم طالبًا في شعبي؟": "How many students are in my sections?", "ما واج��اتي القادمة؟": "What are my upcoming assignments?", "ما درجاتي الأخيرة؟": "What are my latest grades?",
   // people picker / owner portal / files
   "مالك المؤسسة": "Organization owner", "وكيل": "Vice principal", "رئيس قسم": "Department head", "مشرف تربوي": "Supervisor", "معلم": "Teacher", "طالب": "Student", "ولي أمر": "Guardian", "مرشد": "Counselor", "التوجيه الصحي ": "School nurse", "الأمن": "Security",
   "الأشخاص": "People", "اختر الفرع أولًا.": "Choose a branch first.", "الاسم أو الرقم الوظيفي": "Name or employee number", "اكتب أول أحرف الاسم": "Type the first letters of the name", "بحث في": "Search in",

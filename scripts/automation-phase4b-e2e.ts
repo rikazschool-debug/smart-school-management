@@ -118,7 +118,7 @@ try {
     const g = await notes(g1.id, "غياب متكرر");
     check("repeated absence: teacher, supervisor, guardian each once", once(await notes(te.id, "غياب متكرر")) && once(await notes(sup.id, "غياب متكرر")) && once(g), [g]);
     check("guardian message carries only the child's name, no counts", !!g[0] && /^طالب/.test(g[0].body) && !/\d/.test(g[0].body), g[0]);
-    check("second guardian (other child) gets nothing", (await notes(g2.id, "غ��اب متكرر")).length === 0);
+    check("second guardian (other child) gets nothing", (await notes(g2.id, "غياب متكرر")).length === 0);
     await off(r); }
 
   // ---------- 4-5. finance events from the central financial log ----------

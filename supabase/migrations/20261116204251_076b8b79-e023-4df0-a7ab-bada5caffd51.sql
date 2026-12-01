@@ -405,7 +405,7 @@ begin
   if _school is null then if not private._sv_forms_admin(_org) then raise exception 'النماذج المشتركة يعدّها مالك المجموعة أو مفوَّضه'; end if;
   else if school_org(_school) is distinct from _org then raise exception 'الفرع خارج المجموعة'; end if;
     if not (private._sv_principal(_school) or private._sv_forms_admin(_org)) then raise exception 'تخصيص الفرع يقترحه مدير الفرع'; end if; end if;
-  if exists(select 1 from sv_forms where key=b.key and org_id=_org and school_id is not distinct from _school and status in ('draft','review')) then raise exception 'توجد مسودة مف��وحة لهذا النموذج'; end if;
+  if exists(select 1 from sv_forms where key=b.key and org_id=_org and school_id is not distinct from _school and status in ('draft','review')) then raise exception 'توجد مسودة مفتوحة لهذا النموذج'; end if;
   select coalesce(max(version),0)+1 into _v from sv_forms where key=b.key and (org_id is null or org_id=_org);
   insert into sv_forms(org_id, school_id, key, version, title, purpose, kind, source, spec, roles, acceptance, outputs, status, based_on, created_by, updated_by)
   values (_org, _school, b.key, _v, b.title, b.purpose, b.kind, b.source, b.spec, b.roles, b.acceptance, b.outputs, 'draft', b.id, auth.uid(), auth.uid()) returning id into _id;

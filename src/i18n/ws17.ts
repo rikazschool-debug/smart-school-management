@@ -576,7 +576,7 @@ const ar: Dict = {
   "hr.doc.th.type": "النوع",
   "hr.doc.titleLbl": "العنوان (اختياري)",
   "hr.doc.typeName": "اسم النوع",
-  "hr.doc.typesBtn": "الأنواع والمتطلبات",
+  "hr.doc.typesBtn": "الأنواع والمتط��بات",
   "hr.doc.typesDesc": "المتطلبات يحددها المالك أو المفوض؛ لا توجد أنواع افتراضية. مواعيد التنبيه لكل نوع اختيارية.",
   "hr.doc.typesTitle": "أنواع المستندات ومتطلباتها",
   "hr.doc.upload": "رفع",

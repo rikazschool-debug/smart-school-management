@@ -287,7 +287,7 @@ try {
   must(await owner.c.rpc("au_deleg_save", { _org: org, _user: vice.id, _schools: [S1], _central: false, _sections: ["student_finance"], _events: null, _actions: null, _recipients: null, _starts: null, _ends: null, _reason: "تفويض مالي تجريبي" }), "deleg");
   const vreg: any = must(await vice.c.rpc("au_registry", { _org: org }), "vreg");
   check("delegate without finance view: the source is hidden and queries are refused", !(vreg.events as any[]).some((e) => e.code === SA) && denied(await q(vice.c, { _event: SA, _schools: [S1] })));
-  must(await owner.c.rpc("perm_override_set", { _org: org, _user: vice.id, _section: "student_finance", _action: "view", _effect: null, _scope: "org", _reason: "اختبار" }), "undeny");
+  must(await owner.c.rpc("perm_override_set", { _org: org, _user: vice.id, _section: "student_finance", _action: "view", _effect: null, _scope: "org", _reason: "ا��تب��ر" }), "undeny");
   await grant(vice, ["student_finance.view"]);
   const vq: any = await q(vice.c, { _event: SA, _schools: [S1], _where: gte });
   check("delegate with finance view + delegation: school A query works (same 4 after D paid)", !vq.error && vq.data.matched === 4, vq.error?.message ?? vq.data?.matched);

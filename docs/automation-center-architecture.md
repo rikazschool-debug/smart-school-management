@@ -119,7 +119,7 @@
 - Outboxes: `acct_outbox` (رسالة «الحساب جاهز»)، `evt_outbox` (الفعاليات)، `sf_outbox` (910 صف `blocked` بانتظار ربط وافق — وافق معطل)، `api_deliveries`.
 - جولات التشغيل: `attendance_tick_runs`, `ev_tick_runs`, `file_cleanup_runs`, `cleanup_alerts`, `sf_carry_runs`, `tt_gen_runs`, `class_group_runs`.
 - مساعد «سند»: `src/lib/sanad.functions.ts` (`askSanad`، قراءة فقط بعميل RLS للمستخدم، مفتاح `GEMINI_API_KEY`)، و`src/components/sanad.tsx`.
-- مكان المركز المقترح: بطاقة جديدة في `src/components/owner-portal.tsx` بجوار بطاقة «التكاملات وواجهات API» (السطر 143)، ومسار `/app/automation` بنفس نمط `/app/integrations` (شريط تبويبات خاص بلا قائمة جانبية، `src/lib/roles.ts` السطر 129).
+- مكان المركز المقترح: بطاقة ج��يدة في `src/components/owner-portal.tsx` بجوار بطاقة «التكاملات وواجهات API» (السطر 143)، ومسار `/app/automation` بنفس نمط `/app/integrations` (شريط تبويبات خاص بلا قائمة جانبية، `src/lib/roles.ts` السطر 129).
 
 ---
 
@@ -240,7 +240,7 @@
 |---|---|
 | لوحة القيادة | قواعد نشطة/مسودة، تشغيلات 24 ساعة، فشل، DLQ، متوسط زمن التنفيذ، حالة الإيقاف الطارئ |
 | القواعد | قائمة CrudTable مع الحالة والنسخة والنطاق وآخر تشغيل |
-| المصمم المرئي | ثلاث مناطق «عندما ← إذا ← افعل» بكتل قابلة للسحب، ف��وع AND/OR، تأخير؛ يتحقق خادميًا عند الحفظ (`au_rule_validate`) |
+| المصمم المرئي | ثلاث مناطق «عندما ← إذا ← افعل» بكتل قابلة للسحب، فروع AND/OR، تأخير؛ يتحقق خادميًا عند الحفظ (`au_rule_validate`) |
 | القوالب | قوالب جاهزة (تُنشئ مسودة فقط) |
 | دليل الأحداث / الشروط والمتغيرات / الإجراءات | من `au_event_types` و`au_action_types` — مصدر واحد للمصمم والتوثيق |
 | الجدولة | القواعد الزمنية وموعد التشغيل التالي |

@@ -268,7 +268,7 @@ const en: Dict = {
   "غير متصل": "Disconnected",
   "أنت المضيف": "You are the host",
   "الكاميرا والتسجيل غير متاحين في هذه الاجتماعات": "Camera and recording are not available in these meetings",
-  "يطلب المضيف تشغيل الميكروفو��.": "The host asks you to turn on your microphone.",
+  "يطلب المضيف تشغيل الميكروفون.": "The host asks you to turn on your microphone.",
   "تشغيل الميكروفون": "Turn on microphone",
   "تجاهل": "Dismiss",
   "شاشة {n}": "{n}'s screen",

@@ -91,7 +91,7 @@ try {
   const stuC = await stu.c.rpc("adm_my_virtual_meetings");
   check("4c student gets no staff meetings", !(stuC.data as any[])?.length);
   const ed = await owner.c.rpc("adm_meeting_save", { _id: OM, _school: null, _d: { ...base, title: "اجتماع الفروع (معدل)", scope: "org", members: [prA.id, prB.id, tB.id, multi.id] }, _rev: 2, _client: null });
-  const ed2 = await owner.c.rpc("adm_meeting_save", { _id: OM, _school: null, _d: { ...base, title: "اجتماع الفروع (معدل)", scope: "org", change_reason: "توضيح العنوان", members: [prA.id, prB.id, tB.id, multi.id] }, _rev: 2, _client: null });
+  const ed2 = await owner.c.rpc("adm_meeting_save", { _id: OM, _school: null, _d: { ...base, title: "اجتماع الفر��ع (��عدل)", scope: "org", change_reason: "توضيح العنوان", members: [prA.id, prB.id, tB.id, multi.id] }, _rev: 2, _client: null });
   const cB2 = (await tB.c.rpc("adm_my_virtual_meetings")).data as any[];
   check("4d edit after sending needs a reason; change reaches communication tab", !!ed.error && !ed2.error && cB2?.find((m) => m.id === OM)?.title === "اجتماع الفروع (معدل)", [ed2.error]);
 
