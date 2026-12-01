@@ -38,7 +38,7 @@
 | base_tools | الملف الشخصي والإشعارات (`personal_info`) | school | مستثنى | — | إعدادات شخصية |
 | collaboration | المجتمع المهني (`co_community_info`) | school | مستثنى | — | محتوى بلا أحداث تشغيلية |
 | collaboration | المكتبة الرقمية (`co_library_info`) | school | مستثنى | — | محتوى بلا أحداث تشغيلية |
-| comm_hub | التعامي�� (البوابة) (`hub_circulars_info`) | school | مستثنى | — | يغطيه حدث نشر التعميم |
+| comm_hub | التعاميم (البوابة) (`hub_circulars_info`) | school | مستثنى | — | يغطيه حدث نشر التعميم |
 | comm_hub | الاجتماعات (البوابة) (`hub_meetings`) | school | مستثنى | `bc.meeting.upcoming` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
 | comm_hub | الإشعارات (`notices`) | school | مستثنى | `bc.notice.sent` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
 | course_workspace | تكليفات المعلمين (`course_assignments`) | school | بانتظار الربط | `course.assignment.decided` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
@@ -104,7 +104,7 @@
 | school_admin | التوجيه الطلابي (`student_guidance`) | school | بانتظار الربط | `beh.violation.recorded` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | school_admin | الإشراف التربوي (`supervision_info`) | school | مستثنى | — | الإشراف بلا درجات رقمية؛ لا أتمتة تقييم |
 | support | التواصل — خدمة العملاء (`cs_comm`) | school | مستثنى | — | يغطيها حدث تأخر الرد في خدمة العملاء |
-| support | تذاكر الدعم الداخلية (`support`) | school | بانتظار الربط | `sup.ticket.late_reply` `sup.ticket.late_resolve` `sup.ticket.created` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
+| support | تذاكر الدعم الداخلية (`support`) | school | بانتظار الربط | `sup.ticket.late_reply` `sup.ticket.late_resolve` `sup.ticket.created` | أحداثه مسجلة أو مرش��ة؛ الربط في المرحلة الرابعة |
 | support | واتساب — المحادثات (`wa_inbox`) | school | مستثنى | — | يغطيها حدث تأخر الرد في خدمة العملاء؛ لا واتساب في هذه المرحلة |
 | users_admin | الفروع ولوحة المدرسة (`branches_info`) | school | مستثنى | — | قرار بشري |
 | users_admin | المستخدمون والدعوات (`members_info`) | school | مستثنى | — | الدعوات والعضويات للمالك فقط عبر RPCs مدققة |

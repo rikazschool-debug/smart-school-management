@@ -386,7 +386,7 @@ begin
   end if;
   if v_corr is not null then
     select * into o from pc_expenses where id=v_corr and org_id=_org;
-    if o.id is null or o.status <> 'approved' or o.corrects_id is not null or o.custody_id is distinct from v_custody then raise exception 'التصحيح يرتبط بمصروف أصلي معتمد على العهدة ��فسها'; end if;
+    if o.id is null or o.status <> 'approved' or o.corrects_id is not null or o.custody_id is distinct from v_custody then raise exception 'التصحيح يرتبط بمصروف أصلي معتمد على العهدة نفسها'; end if;
     if length(btrim(coalesce(_d->>'notes',''))) < 5 then raise exception 'سبب التصحيح مطلوب في الملاحظات'; end if;
   end if;
   if length(btrim(coalesce(_d->>'description',''))) < 2 then raise exception 'البيان مطلوب'; end if;

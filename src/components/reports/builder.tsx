@@ -104,7 +104,7 @@ export function ReportBuilder({ schoolId, orgId, schoolName }: { schoolId: strin
     try {
       const t = await def.run({ school: schoolId, org: orgId, from: b.from, to: b.to }, detail);
       setOut({ title: def.label, filters: [periodLabel(b.from, b.to), detail ? tt("w28.1279") : tt("w28.1280", { summary: def.summary }), def.note], t });
-    } catch (e) { const m = e && typeof e === "object" && "message" in e ? String((e as { message: unknown }).message) : ""; toast.error(/permission|denied|forbidden|غير مصرح|صلا��ية|not allowed/i.test(m) ? tt("w28.1281") : arabicError(e) || tt("w28.1282")); } finally { setBusy(false); }
+    } catch (e) { const m = e && typeof e === "object" && "message" in e ? String((e as { message: unknown }).message) : ""; toast.error(/permission|denied|forbidden|غير مصرح|صلاحية|not allowed/i.test(m) ? tt("w28.1281") : arabicError(e) || tt("w28.1282")); } finally { setBusy(false); }
   };
   const meta = out ? { title: out.title, school: schoolName, filters: out.filters } : null;
   const save = async (k: "xlsx" | "pdf" | "print") => {

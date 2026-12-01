@@ -129,7 +129,7 @@ begin
   if not exists(select 1 from schools where id=_school and org_id=_org) then raise exception 'اختر فرعًا من المؤسسة'; end if;
   if _dept is not null and not exists(select 1 from departments where id=_dept and school_id=_school) then raise exception 'القسم ليس في هذا الفرع'; end if;
   if _days is null or cardinality(_days)=0 or exists(select 1 from unnest(_days) d where d not between 0 and 6) then raise exception 'اختر أيام العمل'; end if;
-  if _start is null or _end is null or _start >= _end then raise exception 'وقت نهاية الدوام بعد بدايته'; end if;
+  if _start is null or _end is null or _start >= _end then raise exception 'وقت نهاية الدوام ��عد بدايته'; end if;
   select h.id into id_ from support_hours h where h.school_id=_school and h.department_id is not distinct from _dept;
   if id_ is null then
     insert into support_hours(org_id, school_id, department_id, work_days, work_start, work_end) values (_org, _school, _dept, _days, _start, _end) returning id into id_;

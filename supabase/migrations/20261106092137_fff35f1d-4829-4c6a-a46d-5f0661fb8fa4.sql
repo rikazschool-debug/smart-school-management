@@ -296,7 +296,7 @@ begin
       if dy is null or dy <= 0 or dy > 365 then errs := errs || 'الأيام بين 0.5 و365'; end if;
       if e.id is not null and ty is not null and yr is not null then
         k := 'open:' || e.id || ':' || ty || ':' || yr;
-        if k = any(seen) then errs := errs || 'مكرر في الملف (الموظف وال��وع والسنة)'; end if;
+        if k = any(seen) then errs := errs || 'مكرر في الملف (الموظف والنوع والسنة)'; end if;
         if exists(select 1 from hr_leave_moves m where m.org_id=_org and m.key=k) then st := 'dup'; end if;
         if exists(select 1 from hr_open_batches b, jsonb_array_elements(b.rows) r where b.org_id=_org and b.kind='leave' and b.status='draft' and r->>'key'=k and _stage='prepare') then errs := errs || 'الصف موجود في دفعة أخرى بانتظار الاعتماد'; end if;
       end if;
@@ -449,7 +449,7 @@ begin
         and (fr is null or r.date_to >= fr) and (t is null or r.date_from <= t);
     note := 'الاستئذان لا يغيّر الراتب ولا رصيد الإجازات دون سياسة معتمدة. الخروج المبكر والغياب بلا دقائق محسوبة لعدم ربطهما بوردية.';
   when 'R28' then
-    cols := '["الموظف","المبلغ","الأق��اط","قيمة القسط","الحالة","الصرف","المسدد","المتبقي"]';
+    cols := '["الموظف","المبلغ","الأقساط","قيمة القسط","الحالة","الصرف","المسدد","المتبقي"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.full_name,a.amount,a.installments,a.installment_amount,a.status,coalesce(a.payment_status,'—'),x.paid,x.left_) order by a.requested_at desc),'[]'),
       jsonb_build_object('amount',coalesce(sum(a.amount) filter (where a.status='approved'),0),'paid',coalesce(sum(x.paid) filter (where a.status='approved'),0),'remaining',coalesce(sum(x.left_) filter (where a.status='approved'),0))
       into rows, tot from hr_advances a join hr_employees e on e.id=a.employee_id

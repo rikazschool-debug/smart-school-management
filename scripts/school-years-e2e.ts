@@ -23,7 +23,7 @@ async function user(tag: string) {
 const orgs: string[] = [];
 try {
   const owner = await user("owner"), p = await user("principal");
-  const { data: org } = await owner.c.rpc("create_organization", { _org_name: "مؤسسة أعوام", _school_name: "��درسة أ" }); orgs.push(org);
+  const { data: org } = await owner.c.rpc("create_organization", { _org_name: "مؤسسة أعوام", _school_name: "مدرسة أ" }); orgs.push(org);
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
   const B = (await owner.c.rpc("org_school_save", { _org: org, _id: null, _name: "مدرسة ب", _code: null, _city: null, _stage_type: null })).data as string; tr.addSchool(B);
   await admin.from("memberships").insert({ user_id: p.id, org_id: org, school_id: A, role: "principal", is_active: true });

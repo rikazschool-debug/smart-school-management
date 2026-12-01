@@ -214,7 +214,7 @@ declare c record; m record; begin
   if c.expires_at is not null and c.expires_at < current_date then return 'انتهت مدة هذه المجموعة'; end if;
   if c.kind='group' and c.post_policy='moderators' and m.role not in ('owner','moderator') then
     return case when c.group_type='section' then 'المجموعة لإعلانات المعلمين فقط' else 'النشر في هذه المجموعة للمشرفين فقط' end; end if;
-  if c.kind='family' and not _family_ok(c.student_id, c.guardian_id, c.staff_user_id, c.staff_kind) then return 'انتهت العلاقة التعليمية أو الأسرية التي قامت عليها المحادثة؛ متاحة للقراءة فقط'; end if;
+  if c.kind='family' and not _family_ok(c.student_id, c.guardian_id, c.staff_user_id, c.staff_kind) then return 'انتهت العلاقة التعليمية ��و الأسرية التي قامت عليها المحادثة؛ متاحة للقراءة فقط'; end if;
   if c.kind='student' and not _student_ok(c.student_id, c.staff_user_id) then return 'انتهت العلاقة التعليمية بين المعلم والطالب؛ المحادثة للقراءة فقط'; end if;
   if c.kind='direct' then
     if not coalesce((select staff_direct_enabled from comm_settings where school_id=c.school_id), true) and not can_manage_school(c.school_id) then return 'أوقفت الإدارة الرسائل الخاصة بين الموظفين؛ مجموعات العمل متاحة'; end if;
@@ -292,7 +292,7 @@ declare c record; begin
   if c is null or not _group_admin(_conv) then raise exception 'غير مصرح'; end if;
   if c.updated_at <> _expected then raise exception 'عدّل مستخدم آخر الإعدادات للتو؛ حدّث الصفحة وأعد المحاولة'; end if;
   if length(btrim(coalesce(_title,''))) < 2 then raise exception 'اسم المجموعة مطلوب'; end if;
-  if _post_policy not in ('all','moderators') or _history_policy not in ('from_join','full') then raise exception 'إ��دا�� غير صالح'; end if;
+  if _post_policy not in ('all','moderators') or _history_policy not in ('from_join','full') then raise exception 'إعداد غير صالح'; end if;
   update conversations set title=case when group_type='section' then title else btrim(_title) end, description=_description, post_policy=_post_policy, allow_attachments=coalesce(_allow_attachments,false),
     history_policy=_history_policy, expires_at=case when group_type='section' then null else _expires_at end where id=_conv returning * into c;
   perform _audit(c.org_id, c.school_id, _conv, null, 'settings_update', jsonb_build_object('post_policy', _post_policy, 'history_policy', _history_policy, 'attachments', _allow_attachments));

@@ -1,5 +1,5 @@
 // Draft editor for the owner / forms delegate (shared) or the principal (branch proposal only). Every save goes through
-// sv_form_save �� private._sv_spec_ok, so editor settings can never bypass server rules (no scores, valid conditions, …).
+// sv_form_save → private._sv_spec_ok, so editor settings can never bypass server rules (no scores, valid conditions, …).
 import { useState } from "react";
 import { toast } from "sonner";
 import { ArrowDown, ArrowUp, Plus, Save, Trash2 } from "lucide-react";

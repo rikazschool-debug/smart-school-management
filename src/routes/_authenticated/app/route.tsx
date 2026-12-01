@@ -85,7 +85,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   gifted_care: { to: "/app/gifted-care", label: "رعاية الموهوبين", icon: Award },
   remedial_plans: { to: "/app/remedial-plans", label: "الخطط العلاجية", icon: BookOpen },
   supervision: { to: "/app/supervision", label: "الإشراف التربوي", icon: ClipboardList },
-  grades: { to: "/app/grades", label: "أرشيف الدرجات الفصلية", icon: Award },
+  grades: { to: "/app/grades", label: "أرشيف ال��رجات الفصلية", icon: Award },
   results: { to: "/app/results", label: "النتائج", icon: Award },
   schedule: { to: "/app/schedule", label: "الجدول المدرسي", icon: CalendarDays },
   attendance: { to: "/app/attendance", label: "المواظبة والاستئذان", icon: ScanLine },
@@ -534,7 +534,7 @@ function Onboarding({ onSignOut }: { onSignOut: () => void }) {
         <div>
           <h1 className="font-display text-2xl">{tl("مرحبًا بك في ركاز")}</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            {tl("لا توجد لك عضوية بعد. إن كانت مدرستك قد دعتك، اطلب منهم التأكد من بريدك ثم حدّث ��لصفحة. أو سجّل مؤسستك الآن لتصبح مالكها.")}
+            {tl("لا توجد لك عضوية بعد. إن كانت مدرستك قد دعتك، اطلب منهم التأكد من بريدك ثم حدّث الصفحة. أو سجّل مؤسستك الآن لتصبح مالكها.")}
           </p>
         </div>
         <form

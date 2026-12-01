@@ -300,7 +300,7 @@ begin
   if c.in_force is null then update hr_contracts set status='pending' where id=c.id; end if;
   perform _hr_log(c.org_id,'contract',c.id,'issue',null,jsonb_build_object('version',v.version,'self_owner',v.created_by=auth.uid()),_reason);
   if e.user_id is not null then
-    perform _notify(e.user_id, c.school_id, 'hr', 'عقد بانتظار إقرارك', 'العقد '||c.contract_no||' (الإصدار '||v.version||') ��انتظار قبولك أو رفضك.', '/app/my-employment', 'hr-c-issue:'||v.id);
+    perform _notify(e.user_id, c.school_id, 'hr', 'عقد بانتظار إقرارك', 'العقد '||c.contract_no||' (الإصدار '||v.version||') بانتظار قبولك أو رفضك.', '/app/my-employment', 'hr-c-issue:'||v.id);
   end if;
 end $$;
 
@@ -358,7 +358,7 @@ begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر السبب'; end if;
   select * into c from hr_contracts where id=_id for update;
-  if not found or not _hr_c_ok(c.id,'approve') then raise exception 'غير موجود أو غير مصرح'; end if;
+  if not found or not _hr_c_ok(c.id,'approve') then raise exception 'غير موجو�� أو غير مصرح'; end if;
   if exists(select 1 from hr_employees where id=c.employee_id and user_id=auth.uid()) then raise exception 'غير مصرح'; end if;
   if _action='cancel' then
     if c.in_force is not null then raise exception 'العقد ساري؛ استخدم الإنهاء'; end if;

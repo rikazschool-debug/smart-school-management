@@ -81,7 +81,7 @@ create or replace function public.hr_pf_assign(_cycle uuid, _emp uuid, _form uui
 declare cy hr_pf_cycles; e hr_employees; f hr_pf_forms; v hr_pf_form_versions; sch uuid; nid uuid;
 begin
   select * into cy from hr_pf_cycles where id=_cycle; if not found then raise exception 'الدورة غير موجودة'; end if;
-  if cy.status<>'open' then raise exception 'الدورة مغلقة'; end if;
+  if cy.status<>'open' then raise exception 'الدورة ��غلقة'; end if;
   select * into e from hr_employees where id=_emp; if not found or e.org_id<>cy.org_id then raise exception 'الموظف غير موجود في المؤسسة'; end if;
   sch := _hr_emp_school(e.id);
   if sch is null or not _hr_pf_ok(sch,'assign') then raise exception 'غير مصرح'; end if;

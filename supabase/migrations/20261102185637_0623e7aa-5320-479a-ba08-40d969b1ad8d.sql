@@ -95,7 +95,7 @@ declare tt record; co record; per record; te record; days int[]; ref date; c rec
   if not (_day = any(coalesce(days,'{0,1,2,3,4}'))) then return 'اليوم ' || dn[_day+1] || ' ليس يوم دراسة'; end if;
   select * into co from courses where id=_course;
   if co.id is null or co.school_id <> tt.school_id or co.year_id <> tt.year_id then return 'المقرر لا يتبع سنة هذا الجدول'; end if;
-  if co.term_id is not null and tt.term_id is not null and co.term_id <> tt.term_id then return 'المقرر لا يتبع الفصل الدراسي لهذا الجدول'; end if;
+  if co.term_id is not null and tt.term_id is not null and co.term_id <> tt.term_id then return 'المقرر لا يتبع الفصل الدراسي له��ا الجدول'; end if;
   select * into te from teachers where id=_teacher;
   if te.id is null or te.school_id <> tt.school_id then return 'المعلم لا يتبع المدرسة'; end if;
   if te.status <> 'active' then return 'المعلم ' || te.full_name || ' غير نشط'; end if;
@@ -197,7 +197,7 @@ create or replace function public.publish_timetable(_id uuid, _effective_from da
 declare t record; latest uuid; v int; bad record; u uuid; pr record;
 begin
   select * into t from timetables where id=_id for update;
-  if t is null or not can_manage_school(t.school_id) then raise exception 'غي�� مصرح'; end if;
+  if t is null or not can_manage_school(t.school_id) then raise exception 'غير مصرح'; end if;
   if t.status <> 'draft' then raise exception 'هذا الجدول ليس مسودة (ربما نُشر مسبقًا)'; end if;
   if _effective_from is null then raise exception 'حدد تاريخ السريان'; end if;
   perform pg_advisory_xact_lock(hashtext('tt:' || t.school_id || t.year_id || coalesce(t.term_id::text,'')));

@@ -173,7 +173,7 @@ try {
     for (const [ev, rc, t] of [["evt.item.upcoming", "organizer", "قرب فعالية"], ["evt.trip.upcoming", "organizer", "قرب رحلة"], ["evt.course.upcoming", "organizer", "قرب دورة"], ["evt.registration.opened", "organizer", "فُتح التسجيل"]] as const) {
       const id = await rule(t, ev, cond([rc], t, ev === "evt.registration.opened" ? {} : { when: { var: "days_left", op: "lte", value: 3 } })); await go(id); ids.push(id); }
     await tick(); await tick();
-    if (check("event upcoming (≤3 days): organizer once; far event skipped by condition", once(await notes(pr.id, "قرب ��عالية")), [await notes(pr.id, "قرب فعالية"), await skips(ids[0]!)])) passedEvents.push("evt.item.upcoming");
+    if (check("event upcoming (≤3 days): organizer once; far event skipped by condition", once(await notes(pr.id, "قرب فعالية")), [await notes(pr.id, "قرب فعالية"), await skips(ids[0]!)])) passedEvents.push("evt.item.upcoming");
     if (check("trip upcoming: organizer once", once(await notes(vp.id, "قرب رحلة")), [await notes(vp.id, "قرب رحلة"), await skips(ids[1]!)])) passedEvents.push("evt.trip.upcoming");
     if (check("course upcoming: organizer once", once(await notes(sa.id, "قرب دورة")))) passedEvents.push("evt.course.upcoming");
     if (check("registration opened: organizer once", once(await notes(sa.id, "فُتح التسجيل")))) passedEvents.push("evt.registration.opened");

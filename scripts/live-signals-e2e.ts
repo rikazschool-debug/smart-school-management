@@ -61,7 +61,7 @@ async function main() {
   await sleep(1500);
 
   await admin.from("notifications").insert({ user_id: t.id, school_id: S, kind: "test", title: "اختبار", dedupe_key: "lse-" + run });
-  const pk = await ins("pickup_requests", { student_id: st.id, guardian_id: gd.id, requested_by: g.id, kind: "quick", req_date: today, pickup_name: "الأب" });
+  const pk = await ins("pickup_requests", { student_id: st.id, guardian_id: gd.id, requested_by: g.id, kind: "quick", req_date: today, pickup_name: "��لأب" });
   ok("1 pickup fixture created", !!pk.id);
   await sleep(4000);
 
