@@ -430,7 +430,7 @@ declare p hr_in_policies; u uuid; n int := 0;
 begin
   for p in select * from hr_in_policies q where q.end_date >= _hr_today() and q.end_date - _hr_today() <= q.alert_days and _hr_ext_on(q.org_id,'insurance') and not exists(select 1 from hr_in_policies r where r.renewal_of=q.id) loop
     for u in select distinct m.user_id from memberships m where m.org_id=p.org_id and m.role='org_owner' and m.is_active loop
-      perform _notify(u, null, 'hr', 'وثيقة تأمين تقترب من الانتها��', 'الوثيقة '||p.policy_no||' تنتهي في '||p.end_date||'.', '/app/hr/insurance', 'hr-in-exp:'||p.id||':'||p.end_date);
+      perform _notify(u, null, 'hr', 'وثيقة تأمين تقترب من الانتهاء', 'الوثيقة '||p.policy_no||' تنتهي في '||p.end_date||'.', '/app/hr/insurance', 'hr-in-exp:'||p.id||':'||p.end_date);
       n := n + 1;
     end loop;
   end loop;

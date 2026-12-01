@@ -232,7 +232,7 @@ Updated: 2026-11-01.
 ## 2026-11-01 — Package 4 (permission correction)
 - Matrix: docs/permissions-matrix.md. Old-school inventory: docs/test-schools-inventory.md.
 - Server tests (fresh, after all changes): perm4-e2e 17/17 (acceptance items 1–3, 5–13), rls-e2e 94/94, comm-e2e 95/95 (moderator add → now refused, owner adds), circ-org 19/19, xbranch-files 11/11, cleanup 11/11, cleanup-scope 3/3, cleanup-monitor 13/13, unit roles 9/9.
-- Browser (demo accounts): owner sees «المستخدمون والأدوار» with invite form, members, audit; principal has no users page/invite form; principal sees «إنشاء مجموعة», vice principal does not; circular publisher field is read-only «إدارة المدرسة — مدرسة ركاز النموذجية»; dept head (math) sees only the math course.
+- Browser (demo accounts): owner sees «المستخدمون والأدوار» with invite form, members, audit; principal has no users page/invite form; principal sees «إنشاء مجموعة», vice principal does not; circular publisher field is read-only «إدارة المدرسة — مدرسة ر��از النموذجية»; dept head (math) sees only the math course.
 - Impact on existing data: 0 manual groups and 0 pending non-owner invitations existed, so nothing was re-assigned; derived class groups untouched.
 - Cleanup monitoring: run rows now record running/ok/failed + finished_at; independent hourly `rikaz-cleanup-monitor` job (check_cleanup_health) opens one alert per kind (late >3h without success, stuck >30 min, failing) to platform admins and one recovery notice; status card on /app/platform. Limitation: both jobs run on the same pg_cron — if pg_cron itself stops, nothing inside the database can notice; an external uptime check would be needed.
 - Bug found by perm4 and fixed: role change/activation RPCs failed while writing the audit row.
@@ -766,7 +766,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - Still separate: real WhatsApp delivery (needs a consenting number; simulation results are not counted as delivery); publishing — not published.
 
 ## B3.9 — حضور الحصة (prompt-183)
-- مسودة لكل حصة في يومها (الكل حاضر) → المعلم يحدد الغائب/المتأخر/بعذر → يعتمد. البديل في يومه هو من يرصد، والمعلم الغائب لا يعدّل.
+- مسودة لكل حصة في يومها (الكل حاضر) → المعلم يحدد الغائب/المتأخر/بعذر → يعتمد. البديل في يومه هو من يرصد، والمعلم الغائ�� لا يعدّل.
 - التعديل بعد الاعتماد خلال 7 أيام بسبب إلزامي، ويُسجّل من/إلى والمنفّذ والوقت.
 - الإدارة (مالك/مدير/وكيل/شؤون الطلاب) ترى حالة كل حصص اليوم؛ ولي الأمر يرى سجل ابنه فقط.
 - lesson-att-e2e 26/26؛ رحلة المتصفح: معلم على 390px (رصد، اعتماد، تعديل بسبب، السجل) ومدير على الكمبيوتر — بلا أخطاء. Vitest roles 29/29.
@@ -816,7 +816,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - Server: conv_messages RPC, _cg_sender_visible RLS on messages/conversation_members/files, storage via _storage_file_ok; conversation_people, class_group_members, search_messages filtered.
 - Results: cg-privacy-e2e 24/24, class-groups-e2e 32/32, comm-e2e 95/95, comm-roles-e2e 36/36. Browser journey not yet run.
 - Note: a guardian who is also school staff is treated as staff (sees and is shown with real identity).
-- Follow-up: cg-privacy-e2e 27/27 (authorized staff manually added sees real senders of new messages, loses access on removal; history before joining stays hidden by visible_from). Browser cg-privacy-journey 10/10: student & guardian on 390px see «ولي أمر»/«طال��» and no peer names in messages or members; teacher & principal on 1280px see real names. Test data removed. Not published.
+- Follow-up: cg-privacy-e2e 27/27 (authorized staff manually added sees real senders of new messages, loses access on removal; history before joining stays hidden by visible_from). Browser cg-privacy-journey 10/10: student & guardian on 390px see «ولي أمر»/«طالب» and no peer names in messages or members; teacher & principal on 1280px see real names. Test data removed. Not published.
 - B6.2 (preview only, not published): active capacity stored server-side (set_active_context, verified against memberships); dual staff+guardian treated as guardian until staff capacity chosen; reveal needs staff capacity + group membership with staff reason or principal grant; messages.sent_as keeps old guardian-capacity messages masked. Live: topic-only 'msg' signals, refetch on reconnect. Results: cg-privacy-e2e 32/32, cg-live-journey 10/10 (live between accounts, offline→reconnect, access removed while open), cg-switch-journey 6/6 (390 & 1280, guardian→teacher→guardian, no stale cache), cg-privacy-journey 10/10, class-groups 32/32, comm 95/95, comm-roles 36/36, live-signals 11/11. Member count kept as total only. Test data removed.
 
 ## 2026-11-08 — Demo buttons on published site + platform owner login
@@ -1473,7 +1473,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - غير مغلق: evaluation-e2e #25 وevt-closure #24/#26؛ 3 مجموعات اختبار موقوفة بسجل مالي محمي.
 
 ## 2026-11-30 — إغلاق المرحلة 9 للأتمتة (قاعدة الاختبار rikaz2027 فقط)
-- القرارات المعتمدة: المشغّل كل دقيقة؛ الإيقاف الطارئ يلغي المنتظر مع السبب؛ «مستبدلة» لرسالة فعالية حلّت محله�� أحدث للطلب نفسه؛ تأجيل المراجعة الأمنية وصلاحيات التقييم.
+- القرارات المعتمدة: المشغّل كل دقيقة؛ الإيقاف الطارئ يلغي المنتظر مع السبب؛ «مستبدلة» لرسالة فعالية حلّت محلها أحدث للطلب نفسه؛ تأجيل المراجعة الأمنية وصلاحيات التقييم.
 - حذف أتمتة D وE و4ب ثم مجموعة «اختبار المالية» المتبقية: نسختان احتياطيتان جديدتان استُعيدتا معزولتين (474 جدولًا، 834 علاقة)، ثم معاملة واحدة لكل حذف بالإجراء المعتمد. النتيجة: مجموعتان و6 مدارس، 11,913 صفًا محميًا بلا فرق.
 - إصلاح: publish_timetable يعيد فحص تعارض المناوبات بعد تبديل الجدول المعتمد (admin2 D7، timetable 31/31).
 - أدلة: السيناريو 10 من الواجهة 6/6، سند كاملًا 10/10، admin 51، admin2 45، admin-gaps 6، supervision 91، homework 37، homework2 25، hw-closure 30، lesson-att 40، evt 75، evt-forms 38، evt-closure 43، attendance 106، rls 96، comm 95، people 30، perm7 20، student-finance 32، hr 25، maint 32، pc 31/32 (مؤجل أمنيًا).
@@ -1532,4 +1532,4 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - استقبال الأحداث: مفتاح خاطئ 401، حدث غير معروف بمفتاح صحيح «ignored» دون كتابة، رابط التسجيل برمز غير صالح 400.
 - اختبار المزود (قراءة فقط): فشل الاثنان بسبب القيم المحفوظة في هذه النسخة — مفتاح مقسم المحفوظ لا يُقرأ بمفتاح التشفير الحالي، ومفتاح المنصة الاحتياطي رُفض من مقسم (401/403)؛ عنوان خادم واتي المحفوظ غير صالح. لم تُجرَ مكالمة ولم تُرسل رسالة.
 - التقرير: docs/integrations/connected-services-20261201.md.
-- قرار المستخدم اللاحق: «عرض واختبار فقط» لواتي؛ أُغلق بند انتظار القرار دون إ��افة استبدال المفتاح أو تغيير أي سر. خطأ TS2686 المرسل آليًا لا يطابق الملف الحالي، الذي يستورد useState/useEffect مباشرةً.
+- قرار المستخدم اللاحق: «عرض واختبار فقط» لواتي؛ أُغلق بند انتظار القرار دون إضافة استبدال المفتاح أو تغيير أي سر. خطأ TS2686 المرسل آليًا لا يطابق الملف الحالي، الذي يستورد useState/useEffect مباشرةً.

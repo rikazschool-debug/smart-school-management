@@ -73,7 +73,7 @@ async def main():
         vp = await login(br, "vp"); await vp.goto(u3); await vp.wait_for_timeout(2500); chk("R7b new handler can act", await vp.get_by_role("button", name="بدء المعالجة").count() > 0)
         await vp.goto(B + "/app/notifications"); await vp.wait_for_timeout(2500); chk("R7d new handler notified", await vp.get_by_text("طلب صيانة رحلة").count() > 0)
         await t1.goto(u3); await t1.wait_for_timeout(2500); chk("R7c old handler loses access", await t1.get_by_text("غير موجود أو لا تملك").count() > 0)
-        await tab(pr, "إعداد النماذج"); await pr.locator("li", has_text="طلب صيانة رحلة").first.get_by_role("button", name="إصدار جديد").click()
+        await tab(pr, "إعداد النماذج"); await pr.locator("li", has_text="طلب ��يانة رحلة").first.get_by_role("button", name="إصدار جديد").click()
         await pr.get_by_role("button", name="إضافة حقل").click(); await pr.get_by_label("اسم الحقل 2").fill("حقل جديد"); await pr.get_by_role("button", name="حفظ").click(); await seen(pr, "أُنشئ إصدار جديد")
         await pr.wait_for_timeout(1500); await pr.locator("li", has_text="إصدار 2").first.get_by_role("button", name="تفعيل").click(); await seen(pr, "فُعّل النموذج")
         await t2.goto(u1); await seen(t2, "سجل الطلب", 15000); await t2.wait_for_timeout(1000); body = await t2.locator("body").inner_text()

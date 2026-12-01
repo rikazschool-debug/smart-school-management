@@ -25,7 +25,7 @@ Enforced in the database (RLS + SECURITY DEFINER RPCs). The UI only mirrors it.
 2026-11-16 (targeting empty roster): No permissions changed. Exam roster remains scoped to the chosen authorized course's section/year and active enrollments through the browser RLS client. Search is disabled before course selection; no-selection, empty enrollment and no matches are distinguished.
 Follow-up: homework creation uses the same scoped cache dimensions and explicit loading/error/no-selection/empty states; family lookups expose retrieval failure instead of pretending there is no linked student. Bubble scan is disabled until targets load successfully and are nonempty. Existing target, publication, join and history rules were read and left unchanged.
 
-2026-11-16 (prompt-394): Tests alone use preliminary grading → reviewed revision → approved revision ��� explicit publication. Course teacher/verified org owner performs these actions; student submits own targeted electronic attempt, guardian never submits. Variants persist remapped keys; exam_get strips keys from base and every variant for non-teachers. Direct access to prior grade/correction/publish implementations is revoked, including correct_result's test path. Homework still shows final grading immediately. Existing grade RLS keeps unpublished test grades hidden from students/guardians. Hosted authenticated acceptance remains unverified; isolated tests do not establish full hosted RLS or guardian readback.
+2026-11-16 (prompt-394): Tests alone use preliminary grading → reviewed revision → approved revision → explicit publication. Course teacher/verified org owner performs these actions; student submits own targeted electronic attempt, guardian never submits. Variants persist remapped keys; exam_get strips keys from base and every variant for non-teachers. Direct access to prior grade/correction/publish implementations is revoked, including correct_result's test path. Homework still shows final grading immediately. Existing grade RLS keeps unpublished test grades hidden from students/guardians. Hosted authenticated acceptance remains unverified; isolated tests do not establish full hosted RLS or guardian readback.
 
 2026-11-15 (prompt-388): Navigation follows the requested functional order, retaining every previously authorised key including family, HR and platform workspaces. Profile and own employment are in the account menu. No role defaults, grants, RPCs, records or section switches changed; activity registration and reports remain in their existing permission-checked pages.
 
@@ -305,7 +305,7 @@ Request access: owner (all, no execution), requester, current assignee (lost on 
 | assign, transfer, export, link, students, settings | org | grant | grant | grant |
 Pending-branch applications: owner or settings at org scope only. Platform can pause the section (data kept).
 
-| الزيار��ت الصفية | المشرف: معلموه المسندون فقط · المدير/المالك: كل معلمي الفرع · الاعتماد/الإعادة بسبب: المدير/المالك · الوكيل ورئيس القسم والمعلم: لا وصول (المعلم لا يطّلع) |
+| الزيارات الصفية | المشرف: معلموه المسندون فقط · المدير/المالك: كل معلمي الفرع · الاعتماد/الإعادة بسبب: المدير/المالك · الوكيل ورئيس القسم والمعلم: لا وصول (المعلم لا يطّلع) |
 | نظام التقييم الشامل | المالك: كل فروع مؤسسته + النماذج · المدير: فرعه + التقييم الشهري (مع الدرجة والنسبة وسجل 12 شهرًا للموظف) + ملف المعلم · المشرف: الزيارات لمعلميه فقط · ولي الأمر: معلمو أبنائه الحاليون فقط · مالك المنصة: بمنح صريح مسجل لكل مؤسسة · الموظف/المعلم/الوكيل: لا يرى تقييمه ولا تقييمات زملائه |
 
 
@@ -468,7 +468,7 @@ A deny override removes even the base rule. Tests: scripts/identity-e2e.ts, iden
 - مجموعات الشعب: الطالب وولي الأمر يريان رسائل نظرائهم باسم «طالب»/«ولي أمر» فقط ولا يريان قائمتهم؛ المعلم المكلف والمدير والكادر المخول في المدرسة يرون الهوية الحقيقية (B6).
 
 ## الفعاليات (الرحلات، الفعاليات العامة، الدورات)
-- مالك المجموعة: كل الإجراءات في كل ��دا��سه، مع فلتر المدرسة.
+- مالك المجموعة: كل الإجراءات في كل مدارسه، مع فلتر المدرسة.
 - مدير المدرسة: كل الإجراءات في مدرسته (إنشاء، تعديل، نشر، رابط التسجيل، النماذج، المراجعة، القبول والرفض، الحضور، التصدير، التفويض).
 - الوكيل: عرض وتسجيل حضور فقط افتراضيًا؛ لا يرى موافقات الرحلات والبيانات الصحية.
 - أي موظف: بمنح من شجرة الصلاحيات (الفعاليات — الرحلات / العامة / الدورات) أو بتفويض لدورة واحدة (إدارة، طلبات، قرار، حضور)؛ السحب فوري.
@@ -578,7 +578,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 
 ## Nov 11 2026 — شجرة منطقة العمل والتسكين (prompt-332)
 - «أولياء الأمور والطلاب ← تسكين الطلاب ونقلهم بين الشعب» (people_family.place) يمنحه المالك للموظف أو لدور مخصص بنطاق الفرع/المجموعة. لا يمنح تعديل ملفات الطلاب أو أولياء الأمور أو ربطهم؛ يحتاج الموظف أيضًا صلاحية عرض الطلاب إن لم يكن العرض ضمن دوره.
-- تفويض people_family.edit القائم يحتفظ بالتسكين للتوافق؛ منع place الصريح يوقف التسكين حتى مع edit. الوكيل بلا تفوي�� لا يسكّن.
+- تفويض people_family.edit القائم يحتفظ بالتسكين للتوافق؛ منع place الصريح يوقف التسكين حتى مع edit. الوكيل بلا تفويض لا يسكّن.
 - الوسوم تحت «الوسوم وبطاقات الأشخاص والملاحظات»: عرض البطاقة people.view، تعيين/إزالة الوسوم people.tags_assign، إدارة القاموس people.tags_manage (المجموعة فقط). لا تعديل ملفات أو إنشاء حسابات بسبب تفويض الوسوم.
 - الإعداد الأكاديمي والمقررات/التكليفات والتكليفات/الطلبات والنتائج تظهر مع أقسامها الفرعية وقيد الدور الحالي. هذه عناصر توضيحية مقفلة، وليست منحًا جديدًا لإدارة الأكاديميات أو الجدول أو النماذج. عرض الجدول المنشور لكل المدرسة يبقى تفويض school_schedule.view المستقل.
 - لم تُعدل صلاحيات أي موظف فعلي تلقائيًا. تحقق: placement-perm-e2e 21/21، rls-e2e 94/94، رحلة مالك للشجرة ووكيل تجريبي للتسكين على الكمبيوتر والجوال.
@@ -677,7 +677,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 | تعديل مسودة/مستكمل | صاحبه ما دام الإسناد ساريًا | صاحبه | صاحبه أو المستلَم | — | — | — |
 | طلب استكمال / اعتماد | لا | لا | ما لم يكتبه | — | في نطاقه ومدته، ولا ما كتبه | إن كان الكاتب المدير، ومحاضر المجموعة |
 | اطلاع وتعقيب | — | صاحب السجل بعد الإرسال | — | — | — | — |
-| إصدار النماذج المشتركة | — | — | يقترح تخصيص فرعه (مسودة) | — | مفوَّض النماذج ينشر ما لم ي��عدّه | يعدّ ويرسل؛ لا ينشر ما أعدّه |
+| إصدار النماذج المشتركة | — | — | يقترح تخصيص فرعه (مسودة) | — | مفوَّض النماذج ينشر ما لم يُعدّه | يعدّ ويرسل؛ لا ينشر ما أعدّه |
 | بعد انتهاء الإسناد | لا وصول (إلا تفويض قراءة محدد) | — | يسلّم المتابعات | — | — | يسلّم ويمنح قراءة |
 - Educational supervision forms: base templates are view/preview only; only the org owner or a forms delegate adopts one (sv_form_adopt) into a fixed org version (adopter + date) before any record can use it — enforced server-side.
 - Supervision stage 3: sv3_* uses current exact assignment/branch checks. Principal and owner coordinate visits; supervisor works within live assigned teachers/courses/subjects. Peer teacher writes only own reflection, not confidential documentation. Recommendation owner submits; independent coordinator verifies. Internal evidence denied to teachers and other branches, including signed-link creation after assignment ends.
@@ -727,7 +727,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 | تحرير مسودة مشتركة | نعم | لا | لا | لا |
 | اقتراح تخصيص لفرعه (مسودة) | نعم | نعم | لا | لا |
 | اعتماد ونشر إصدار | نعم، ليس من أعدّه | لا | لا | لا |
-| «استخدام النموذج» | لنسخة معتمدة فقط وحسب دور الإنشاء | = | = بإسناد ساري | = |
+| ��اس��خدام النموذج» | لنسخة معتمدة فقط وحسب دور الإنشاء | = | = بإسناد ساري | = |
 | قراءة البنود الداخلية في السجل | المعد/المتابع/المعتمد | نعم | المعد | لا (تُحذف في الخادم) |
 
 ### الخريطة المدرسية — prompt-465 (2026-11-17)
@@ -835,7 +835,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 |---|---|---|---|
 | الاجتماعات والقرارات / التعاميم / حركة البوابة | مدير النظام دائمًا؛ غيره بمنح صريح من مدير النظام فقط | استخدام بيانات القسم كمصدر في قواعد الأتمتة (قراءة) | تنظيم الاجتماعات، نشر التعاميم، تشغيل البوابة |
 
-- مسؤوليات المدرسة (محاسب/صيانة/نقل/موارد بشرية/وثائق) ومسؤول الوثيقة والمركبة: يحددها مدير النظام فقط، لموظف نشط في المدرسة نفسها، مع سجل. قوائم مستلمي الأتمتة: مدير النظام أو مفوَّض حي بصلاحية au_manage، أسماء ومسميات فقط.
+- مسؤوليات المدرسة (محاسب/صيانة/نقل/موارد بشرية/وثائق) ومسؤول الوثيقة والمركبة: يحددها مدير النظام فقط، لموظف نشط في المدرسة نفسها، مع سجل. قوائم مستلمي الأتمتة: مدير النظام ��و مفوَّض حي بصلاحية au_manage، أسماء ومسميات فقط.
 
 ### تقارير الأتمتة (au_reports، المرحلة D)
 | الإجراء | من |

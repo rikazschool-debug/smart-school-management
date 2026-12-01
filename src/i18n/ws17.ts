@@ -1,5 +1,5 @@
 // ws/17 (HR batch A): قاموس شاشات الموارد البشرية — يُسجَّل بسطر واحد في dict.ts.
-// العربية هي الافتراضي ��تبقى مطابقة للنصوص الأصلية؛ الإنجليزية تُفعَّل من مبدّل اللغة.
+// العربية هي الافتراضي وتبقى مطابقة للنصوص الأصلية؛ الإنجليزية تُفعَّل من مبدّل اللغة.
 import { registerDict, type Dict, type Params } from "./core";
 
 const ar: Dict = {
@@ -477,7 +477,7 @@ const ar: Dict = {
   "hr.dev.newKey": "مفتاح ربط جديد",
   "hr.dev.reason.inactive": "ملف غير نشط",
   "hr.dev.reason.other_school": "موظف من مدرسة أخرى",
-  "hr.dev.reason.unknown_pin": "رقم غير معروف",
+  "hr.dev.reason.unknown_pin": "��قم غير معروف",
   "hr.dev.records": "{n} حركة",
   "hr.dev.saved": "حُفظ إعداد الجهاز",
   "hr.dev.sn": "الرقم التسلسلي (SN)",

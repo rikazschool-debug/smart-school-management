@@ -112,7 +112,7 @@ BEGIN
    IF p.consent NOT IN ('granted','not_needed') THEN RAISE EXCEPTION 'بانتظار موافقة ولي الأمر'; END IF;
    SELECT count(*) INTO used FROM gt_participants WHERE program_id=_program AND reg_status='registered';
    IF r.seats IS NOT NULL AND used>=r.seats THEN RAISE EXCEPTION 'اكتملت المقاعد'; END IF;
-  ELSIF p.att_status<>'none' OR p.done_status<>'none' THEN RAISE EXCEPTION 'لا يُلغى تسجيل بعد توثيق ا��حض��ر أو الإتمام'; END IF;
+  ELSIF p.att_status<>'none' OR p.done_status<>'none' THEN RAISE EXCEPTION 'لا يُلغى تسجيل بعد توثيق الحضور أو الإتمام'; END IF;
   UPDATE gt_participants SET reg_status=_value WHERE program_id=_program AND student_id=_student;
  ELSIF _field='att' THEN
   IF _value NOT IN ('none','attending','absent') THEN RAISE EXCEPTION 'قيمة غير صالحة'; END IF;

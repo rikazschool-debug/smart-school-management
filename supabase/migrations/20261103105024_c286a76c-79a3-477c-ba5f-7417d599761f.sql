@@ -447,7 +447,7 @@ begin
     perform _pc_notify(r.created_by, r.school_id, case nxt when 'rejected' then 'رُفض طلب ' || label when 'draft' then 'أُعيد طلب ' || label || ' للاستكمال' else 'اعتُمد طلب ' || label end,
       r.ref || coalesce(' — ' || btrim(_reason), ''), 'pc-q-' || nxt || ':' || _id || ':' || r.rev);
     if nxt = 'approved' and r.kind = 'topup' then
-      perform _pc_notify_can(r.org_id, r.school_id, 'disburse', array[holder], 'تع��يز معتمد بانتظار الصرف', r.ref || ' — ' || r.amount || ' ريال', 'pc-q-dis:' || _id);
+      perform _pc_notify_can(r.org_id, r.school_id, 'disburse', array[holder], 'تعزيز معتمد بانتظار الصرف', r.ref || ' — ' || r.amount || ' ريال', 'pc-q-dis:' || _id);
     elsif nxt = 'approved' and r.kind = 'transfer' then
       perform _pc_notify(r.to_holder, r.school_id, 'عهدة منقولة إليك بانتظار تسلّمك', r.ref || ' — من ' || _pc_name(holder), 'pc-q-tr:' || _id);
     end if;

@@ -11,7 +11,7 @@ begin
     if _au_eval(d->'when', x.ctx) then
       n := n + 1;
       if sumf is not null and jsonb_typeof(x.ctx->sumf) = 'number' then tot := tot + (x.ctx->>sumf)::numeric; end if;
-      if n <= 20 then lst := lst || coalesce(x.ctx->>'student_name', x.ctx->>'name', x.ctx->>'title', x.ctx->>'employee_name', x.ctx->>'label', '��'); end if;
+      if n <= 20 then lst := lst || coalesce(x.ctx->>'student_name', x.ctx->>'name', x.ctx->>'title', x.ctx->>'employee_name', x.ctx->>'label', '—'); end if;
     end if;
   end loop;
   exit when got < 1000;

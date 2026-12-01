@@ -446,7 +446,7 @@ const en: Dict = {
   "العودة للغرفة": "Back to the room",
   "بدء الجلسة": "Start session",
   "بانتظار بدء المعلم": "Waiting for the teacher to start",
-  "الحضور": "Attendance",
+  "ال��ضور": "Attendance",
   "اختر الفصل والمعلم": "Choose the class and teacher",
   "جُدولت الحصة وأُبلغ الطلاب": "Class scheduled and students notified",
   "لا مقررات بمعلم مسند": "No courses with an assigned teacher",

@@ -72,7 +72,7 @@ create or replace function public._evt_core(_kind text) returns jsonb language s
   select jsonb_build_array(
     jsonb_build_object('id','title','label','الاسم','why','يُستخدم في القوائم والإشعارات والتقارير'),
     jsonb_build_object('id','description','label','الوصف','why','يظهر للمستهدفين وفي صفحة التسجيل'),
-    jsonb_build_object('id','location','label','الم��ان أو الرابط','why','يُرسل في الإشعارات'),
+    jsonb_build_object('id','location','label','المكان أو الرابط','why','يُرسل في الإشعارات'),
     jsonb_build_object('id','sessions','label','المواعيد','why','يعتمد عليها الحضور والتقويم والتنبيهات'))
   || case _kind
     when 'course' then jsonb_build_array(
@@ -239,7 +239,7 @@ create or replace function public.evt_tpl_use(_school uuid, _kind text, _custom 
 declare t evt_tpls; o uuid := school_org(_school); begin
   if not _evt_tpl_can(o, _school, 'edit') then raise exception 'ليست لديك صلاحية تخصيص نموذج المدرسة' using errcode='42501'; end if;
   select * into t from evt_tpls where org_id=o and school_id=_school and kind=_kind for update;
-  if t.id is null or (t.version = 0 and _custom) then raise exception 'ان��ر تخصيص المدرسة أولًا'; end if;
+  if t.id is null or (t.version = 0 and _custom) then raise exception 'انشر تخصيص المدرسة أولًا'; end if;
   update evt_tpls set use_custom=_custom, updated_by=auth.uid(), updated_at=now() where id=t.id;
   insert into evt_tpl_log(tpl_id, action, actor, details) values (t.id, case when _custom then 'use_school' else 'use_group' end, auth.uid(), '{}');
 end $$;
