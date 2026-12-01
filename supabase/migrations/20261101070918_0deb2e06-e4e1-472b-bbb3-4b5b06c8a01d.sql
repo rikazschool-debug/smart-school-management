@@ -411,7 +411,7 @@ declare h record; begin
     if _due <= h.due_at then raise exception 'التمديد يجب أن يكون بعد الموعد الحالي'; end if;
     update homework set due_at=_due, status='published', closed_at=null, late_until=case when late_until is not null and late_until <= _due then null else late_until end,
       late_policy=case when late_policy='until' and (late_until is null or late_until <= _due) then 'none' else late_policy end where id=_id;
-    perform _hw_snapshot(_id, coalesce(nullif(_reason,''), '��مديد للجميع'));
+    perform _hw_snapshot(_id, coalesce(nullif(_reason,''), 'تمديد للجميع'));
     perform _hw_event(_id, null, 'extended_all', jsonb_build_object('due', _due, 'reason', _reason));
     perform _hw_notify(_id, null, 'homework', 'تمديد موعد: ' || h.title, 'الموعد الجديد ' || to_char(_due at time zone 'Asia/Riyadh','YYYY-MM-DD HH24:MI'), 'ext:' || _due::text);
   else

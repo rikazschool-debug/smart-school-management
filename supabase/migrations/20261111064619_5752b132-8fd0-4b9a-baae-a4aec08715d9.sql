@@ -59,7 +59,7 @@ create or replace function public.wa_note_add(_conv uuid, _body text) returns uu
 declare c wa_conversations; rid uuid;
 begin
   c := _wa_conv_ok(_conv);
-  if length(btrim(coalesce(_body,''))) = 0 then raise exception 'اكتب الملاحظة'; end if;
+  if length(btrim(coalesce(_body,''))) = 0 then raise exception '��كتب الملاحظة'; end if;
   insert into wa_notes(conversation_id, org_id, body, author) values (c.id, c.org_id, btrim(_body), auth.uid()) returning id into rid;
   return rid;
 end $$;

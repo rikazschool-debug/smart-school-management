@@ -218,7 +218,7 @@ declare t evt_tpls; clean jsonb; prev jsonb; begin
     raise exception 'ليست لديك صلاحية نشر هذا النموذج' using errcode='42501'; end if;
   select * into t from evt_tpls where org_id=_org and school_id is not distinct from _school and kind=_kind for update;
   if t.id is null or t.draft_rev = 0 then raise exception 'احفظ مسودة التعديلات أولًا'; end if;
-  if t.draft_rev <> _rev then raise exception 'تغيّر النموذج من شخص آخر؛ حدّث الصفحة'; end if;
+  if t.draft_rev <> _rev then raise exception 'تغيّر ��لن��وذج من شخص آخر؛ حدّث الصفحة'; end if;
   clean := _evt_tpl_clean(_kind, t.draft);
   if _kind='apply' then
     if not exists(select 1 from jsonb_array_elements(clean->'fields') x where x->>'role'='name' and x->>'audience' in ('all','external')) then

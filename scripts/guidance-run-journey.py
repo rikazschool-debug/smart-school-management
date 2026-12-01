@@ -33,7 +33,7 @@ async def main():
                 await o.get_by_label("مستوى التقدم").select_option("in_progress"); await o.get_by_label("ملاحظة المتابعة").fill(f"تحسن تدريجي {U}")
                 await o.get_by_role("button", name="حفظ المتابعة").click(); await expect(o.get_by_text(f"تحسن تدريجي {U}")).to_be_visible(timeout=20000); check(f"{tag}: follow-up saved", True)
                 await o.get_by_role("button", name="المرفقات").click()
-                await o.get_by_label("عنوان المرفق").fill(f"ملاحظة صفية {U}"); await o.get_by_label("اختيار صور أو PDF").set_input_files("/tmp/browser/guidance/page.png")
+                await o.get_by_label("��نو��ن المرفق").fill(f"ملاحظة صفية {U}"); await o.get_by_label("اختيار صور أو PDF").set_input_files("/tmp/browser/guidance/page.png")
                 await o.get_by_role("button", name="حفظ المرفق").click(); await expect(o.get_by_text(f"ملاحظة صفية {U}")).to_be_visible(timeout=20000); check(f"{tag}: attachment uploaded", True)
                 async with o.expect_response(lambda r: "/object/sign/" in r.url and r.request.method == "POST") as rs: await o.get_by_role("button", name="page.png").first.click()
                 r2 = await rs.value; check(f"{tag}: attachment opens through a short-lived signed link", r2.status == 200, r2.status)

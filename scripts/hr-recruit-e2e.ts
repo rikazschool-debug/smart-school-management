@@ -79,7 +79,7 @@ try {
   const noRef = await rc.c.rpc("hr_rc_offer_act", { _offer: O2, _action: "accept", _ref: "", _reason: null }); check("acceptance needs a reference", has(noRef, "مرجع"), noRef.error);
   const acc = await rc.c.rpc("hr_rc_offer_act", { _offer: O2, _action: "accept", _ref: "OFR-SIGN-01", _reason: null }); check("candidate acceptance recorded", !acc.error, acc.error);
   cd = (await apr.c.rpc("hr_rc_candidate_get", { _id: C1 })).data;
-  const convNo = await rc.c.rpc("hr_rc_convert", { _cand: C1, _rev: cd.rev, _p: {} }); check("conversion needs the convert permission", has(convNo, "غير مصرح"), convNo.error);
+  const convNo = await rc.c.rpc("hr_rc_convert", { _cand: C1, _rev: cd.rev, _p: {} }); check("conversion needs the convert permission", has(convNo, "غير ��صر��"), convNo.error);
   const E1 = (await apr.c.rpc("hr_rc_convert", { _cand: C1, _rev: cd.rev, _p: {} })).data;
   const E1b = (await apr.c.rpc("hr_rc_convert", { _cand: C1, _rev: cd.rev, _p: {} })).data;
   const emps = (await admin.from("hr_employees").select("id, national_id, user_id, job_title, hire_date").eq("org_id", org).eq("national_id", NID)).data ?? [];

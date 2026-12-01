@@ -39,7 +39,7 @@ grant execute on function public.my_profile(uuid) to authenticated;
 create or replace function public.set_my_avatar(_path text) returns void language plpgsql security definer set search_path to 'public' as $$
 begin
   if auth.uid() is null then raise exception 'يجب تسجيل الدخول'; end if;
-  if _path is not null and split_part(_path,'/',1) <> auth.uid()::text then raise exception 'مسار غير ص��لح'; end if;
+  if _path is not null and split_part(_path,'/',1) <> auth.uid()::text then raise exception 'مسار غير صالح'; end if;
   insert into profiles(id, avatar_path) values (auth.uid(), _path) on conflict (id) do update set avatar_path=excluded.avatar_path, updated_at=now();
 end $$;
 revoke all on function public.set_my_avatar(text) from public, anon;

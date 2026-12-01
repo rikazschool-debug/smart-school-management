@@ -31,7 +31,7 @@ describe("navigation grouping preserves authorized entries", () => {
   });
   it("puts the central dashboard first, then the school dashboard and schools for the group owner", () => {
     const groups = navigationGroups(NAV_BY_ROLE.org_owner);
-    expect(groups[0]?.label).toBe("الرئ��سي��");
+    expect(groups[0]?.label).toBe("الرئيسية");
     expect(groups[0]?.keys).toEqual(["home", "school_home", "schools"].filter((k) => NAV_BY_ROLE.org_owner.includes(k as NavKey)));
     expect(groups[0]?.keys[0]).toBe("home");
   });
