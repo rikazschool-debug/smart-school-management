@@ -279,7 +279,7 @@ declare k text; txt text; begin
       when 'cancelled' then case when new.decided_at is distinct from old.decided_at then 'cancel' end end;
   end if;
   if k is null then return new; end if;
-  txt := case k when 'receipt' then 'است��من�� طلبك وهو قيد المراجعة' when 'info' then 'مطلوب استكمال بيانات: ' || left(coalesce(new.applicant_message,''), 300)
+  txt := case k when 'receipt' then 'استلمنا طلبك وهو قيد المراجعة' when 'info' then 'مطلوب استكمال بيانات: ' || left(coalesce(new.applicant_message,''), 300)
     when 'accept' then 'تم قبول طلبك' when 'reject' then 'نعتذر، لم يُقبل طلبك' else 'أُلغي تسجيلك' end;
   insert into evt_outbox(app_id, item_id, kind, dedupe_key, phone, params)
   values (new.id, new.item_id, k, 'evt:' || new.id || ':' || k || ':' || new.rev, new.phone,

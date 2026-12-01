@@ -24,7 +24,7 @@ create or replace function public._pc_need_corr_trg() returns trigger
 language plpgsql security definer set search_path=public as $$
 begin
   if new.need_line_id is not null and exists(select 1 from pc_expenses where id=new.expense_id and corrects_id is not null) then
-    raise exception 'التصحيح يعدّل المبلغ فقط ولا يُربط بكميات طلب الاحتياج'; end if;
+    raise exception 'التصحيح يعدّل المبل�� فقط ولا يُربط بكميات طلب الاحتياج'; end if;
   return new;
 end $$;
 drop trigger if exists pc_need_corr on public.pc_expense_lines;

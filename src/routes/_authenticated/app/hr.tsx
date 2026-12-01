@@ -405,7 +405,7 @@ function SelfAccessCard({ e, org, canEdit, onDone }: { e: HrEmp; org: string; ca
       return rpc("hr_self_access_set", { _emp: e.id, _active: on, _reason: reason });
     },
     onSuccess: (_d, on) => { toast.success(on ? t("hr.home.onToast") : t("hr.home.offToast")); onDone(); },
-    onError: (x) => { if ((x as Error).message !== "أُ��غي") toast.error(arabicError(x)); },
+    onError: (x) => { if ((x as Error).message !== "أُلغي") toast.error(arabicError(x)); },
   });
   const when = (s?: string | null) => (s ? (getLang() === "ar" ? new Date(s).toLocaleString("ar-SA", { dateStyle: "medium", timeStyle: "short" }) : fmtDate(s, { dateStyle: "medium", timeStyle: "short" })) : "");
   return (

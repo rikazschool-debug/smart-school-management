@@ -232,7 +232,7 @@ try {
   check("57 guardian applies for own child (student data from the record)", ap.d?.ok === true, ap);
   check("58 guardian cannot apply for another family's child", !!(await R(g1, "evt_apply", { _item: c2.id, _student: kids.k3, _version: 1, _answers: { why: "x" }, _client_key: crypto.randomUUID() })).e);
   const ap2 = (await admin.from("evt_applications").select("category,source,student_id,participant_name").eq("item_id", c2.id).single()).data!;
-  check("59 internal application linked to the student, no account/student created", ap2.category === "internal" && ap2.source === "account" && ap2.student_id === kids.k1 && ap2.participant_name === "عمر التجريبي", ap2);
+  check("59 internal application linked to the student, no account/student created", ap2.category === "internal" && ap2.source === "account" && ap2.student_id === kids.k1 && ap2.participant_name === "عمر ا��تج��يبي", ap2);
 
   // ---------- trip with per-child consent ----------
   const tp = await R(p1, "evt_save", { _p: { kind: "trip", school_id: S1, title: "رحلة إلى المتحف الوطني", target: { sections: [sec] }, consent_required: true, consent_deadline: soon(24), need_emergency: true, need_medical: true, sessions: [{ starts_at: soon(30) }] } });

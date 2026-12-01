@@ -38,7 +38,7 @@ try {
   await grant(view, "hr_documents", "view", "branch");
   await grant(brB, "hr_documents", "view", "branch"); await grant(brB, "hr_documents", "download", "branch");
   const mk = async (u: any, s: string, n: string) => { const id = (await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: n, school_id: s, user_id: u.id } })).data; if (id) await owner.c.rpc("hr_self_access_set", { _emp: id, _active: true }); return id; };
-  const E = await mk(emp, A, "موظفة المستندات"), M = await mk(mate, A, "زميلة");
+  const E = await mk(emp, A, "موظفة المستندات"), M = await mk(mate, A, "زم��لة");
 
   const tNo = await hr.c.rpc("hr_doc_type_save", { _org: org, _id: null, _p: { name: "x" } }); check("types need settings permission", !!tNo.error, tNo);
   const T1 = (await owner.c.rpc("hr_doc_type_save", { _org: org, _id: null, _p: { name: "الهوية الوطنية", needs_number: true, needs_expiry: true, employee_upload: true, required_all: true, alert_days: [30] } })).data;

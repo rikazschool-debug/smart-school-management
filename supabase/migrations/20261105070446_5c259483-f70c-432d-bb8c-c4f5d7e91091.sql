@@ -571,7 +571,7 @@ declare me uuid := _hr_me_emp(_org); x record;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if me is null or not section_enabled(_org,'hr') then return '[]'::jsonb; end if;
-  if _date is null or _date > _hr_today() or _date < _hr_today() - 31 then raise exception 'التار��خ خارج المدة المسموحة'; end if;
+  if _date is null or _date > _hr_today() or _date < _hr_today() - 31 then raise exception 'التاريخ خارج المدة المسموحة'; end if;
   for x in select distinct a.employee_id from hr_assignments a where a.org_id=_org and a.manager_id=me and a.employee_id <> me and (a.end_date is null or a.end_date >= _hr_today()) loop
     perform _hr_at_compute(x.employee_id,_date);
   end loop;

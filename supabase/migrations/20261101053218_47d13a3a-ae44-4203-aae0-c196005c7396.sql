@@ -245,7 +245,7 @@ end $$;
 create or replace function public.add_group_members(_conv uuid, _users uuid[]) returns integer language plpgsql security definer set search_path=public as $$
 declare c record; u uuid; n int := 0; begin
   select * into c from conversations where id=_conv for update;
-  if c is null or c.kind<>'group' or not _can_create_group(c.org_id, c.school_id) then raise exception 'إض��فة الأعضاء لمالك المؤسسة أو مدير المدرسة فقط'; end if;
+  if c is null or c.kind<>'group' or not _can_create_group(c.org_id, c.school_id) then raise exception 'إضافة الأعضاء لمالك المؤسسة أو مدير المدرسة فقط'; end if;
   if c.section_id is not null then raise exception 'عضوية مجموعة الفصل تلقائية'; end if;
   if c.status='archived' then raise exception 'المجموعة مؤرشفة'; end if;
   foreach u in array coalesce(_users,'{}') loop

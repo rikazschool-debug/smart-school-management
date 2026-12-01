@@ -76,7 +76,7 @@ try {
   check("8 teacher cannot create a group", !!(await grp(t1.c, org, S, "مجموعة معلم")).error);
   check("9 vice principal cannot create a group", !!(await grp(vp.c, org, S, "مجموعة وكيل")).error);
   check("10 student cannot create a group", !!(await grp(s1.c, org, S, "مجموعة طالب")).error);
-  check("11 guardian cannot create a group", !!(await grp(g1.c, org, S, "مجموعة ولي")).error);
+  check("11 guardian cannot create a group", !!(await grp(g1.c, org, S, "مجموع�� ولي")).error);
   const prG = await grp(pr.c, org, S, "لجنة المدرسة");
   check("12 principal creates inside own school", !prG.error, prG.error);
   check("13 principal rejected outside own school", !!(await grp(pr.c, org2, S2, "خارج")).error);
