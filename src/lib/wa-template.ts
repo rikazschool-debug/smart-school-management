@@ -63,7 +63,7 @@ export const waTplFill = (s: string, vals: Record<string, string>) => s.replace(
 /** Server-side check of the values against the live template: every variable filled, none extra, links https. */
 export function waTplCheck(t: WaTpl, vals: Record<string, string>) {
   const keys = Object.keys(vals);
-  for (const k of keys) if (!t.vars.some((v) => v.name === k)) return `��تغير غير موجود في القالب: ${k}`;
+  for (const k of keys) if (!t.vars.some((v) => v.name === k)) return `متغير غير موجود في القالب: ${k}`;
   for (const v of t.vars) {
     const x = (vals[v.name] ?? "").trim();
     if (!x) return `أكمل قيمة «${v.name}»`;

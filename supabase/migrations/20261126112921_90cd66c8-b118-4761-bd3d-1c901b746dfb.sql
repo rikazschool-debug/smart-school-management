@@ -225,7 +225,7 @@ AS $f$ declare r record; t text := st->>'type'; tid uuid; n int := 0; k text := 
    insert into adm_tasks(school_id,title,description,assignee,assigner,start_date,due_date,priority,status,needs_confirmation,client_id,auto_rule_id)
      values (o.school_id,
              case when t='review' then 'طلب مراجعة: ' else '' end || _au_render(st->>'title', ctx, o.event_code),
-             case when t='review' then 'أ��شأه النظام آليًا بموجب قاعدة الأتمتة «'||ru.name||'» (الإصدار '||j.version||').'||E'\n'||'السبب: '||coalesce(nullif(btrim(st->>'reason'),''),'—')
+             case when t='review' then 'أنشأه النظام آليًا بموجب قاعدة الأتمتة «'||ru.name||'» (الإصدار '||j.version||').'||E'\n'||'السبب: '||coalesce(nullif(btrim(st->>'reason'),''),'—')
                   ||E'\n'||'المرجع: '||coalesce(ctx->>'label','')||' '||coalesce(ctx->>'link','')
                   else coalesce(ctx->>'label','')||E'\n'||'أنشئت آليًا بموجب قاعدة «'||ru.name||'».' end,
              r.user_id, boss, school_today(), school_today() + coalesce((st->>'due_in_days')::int, 3),
@@ -290,7 +290,7 @@ declare ev au_events; q text := nullif(btrim(coalesce(_q,'')),''); lim int := le
  elsif _kind='role' then
    return (select jsonb_agg(jsonb_build_object('v',t.v,'l',t.l,'linked',t.k) order by t.o) from (values
      (1,'owner','مدير النظام',false),(2,'principal','مدير المدرسة',true),(3,'vice','وكيل المدرسة',true),(4,'accountant','المحاسب',true),(5,'hr_officer','مسؤول الموارد البشرية',true),
-     (6,'maint_officer','مسؤول الصيانة',true),(7,'transport_officer','مسؤول النقل',true),(8,'dept_head','رئيس القسم',true),(9,'counselor','المرشد الطلابي',true),
+     (6,'maint_officer','مسؤول ا��صيانة',true),(7,'transport_officer','مسؤول النقل',true),(8,'dept_head','رئيس القسم',true),(9,'counselor','المرشد الطلابي',true),
      (10,'student_affairs','شؤون الطلاب',true),(11,'nurse','التوجيه الصحي',true),(12,'teacher','المعلم',true),(13,'supervisor','المشرف التربوي',true)) t(o,v,l,k));
  elsif _kind='title' then
    return coalesce((select jsonb_agg(jsonb_build_object('v',z.t,'l',z.t) order by z.t) from (select distinct h.job_title t from hr_assignments h

@@ -122,7 +122,7 @@ try {
     await off(r); }
 
   // ---------- 4-5. finance events from the central financial log ----------
-  { const rc = await rule("إلغاء دفعة", "fin.payment.cancelled", event(["accountant"], "أُلغيت دفعة"));
+  { const rc = await rule("إلغاء دفعة", "fin.payment.cancelled", event(["accountant"], "أُلغيت ��فعة"));
     const rp = await rule("إلغاء دفعة للمدير", "fin.payment.cancelled", event(["principal"], "أُلغيت دفعة-مدير"));
     const rd = await rule("تعديل خصم", "fin.discount.applied", event(["accountant"], "تعديل خصم يدوي", { when: { var: "action", op: "eq", value: "discount_edit" } }));
     for (const x of [rc, rp, rd]) await go(x);

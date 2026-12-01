@@ -122,7 +122,7 @@ end $$;
 create or replace function public.health_today(_school uuid) returns jsonb language plpgsql stable security definer set search_path to 'public' as $$
 declare t date := school_today(); r jsonb;
 begin
-  if not _health_ok(_school,'view') then raise exception 'غير مصرح لك بالملفات الصحية'; end if;
+  if not _health_ok(_school,'view') then raise exception 'غير م��رح لك بالملفات الصحية'; end if;
   select jsonb_build_object(
     'doses', (select coalesce(jsonb_agg(jsonb_build_object('med_id',m.id,'student_id',m.student_id,'student',coalesce(s.display_name,s.full_name),'name',m.name,'dose',m.dose,'time',tm,
         'given', exists(select 1 from health_events ev where ev.med_id=m.id and ev.kind='med_given' and (ev.occurred_at at time zone 'Asia/Riyadh')::date=t

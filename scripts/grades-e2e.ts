@@ -217,7 +217,7 @@ try {
   // ---- 10. reopen scoped to one gradebook ----
   const noR = await pr.c.rpc("gb_reopen", { _gb: G, _reason: "", _hours: 24 });
   check("reopen requires a reason", !!noR.error);
-  await pr.c.rpc("gb_reopen", { _gb: G, _reason: "إعادة رصد طالب", _hours: 24 });
+  await pr.c.rpc("gb_reopen", { _gb: G, _reason: "إعادة رص�� طالب", _hours: 24 });
   const st2 = (await te.c.from("gradebooks").select("status, reopen_until").eq("id", G).single()).data;
   check("reopened gradebook is editable by teacher", st2?.status === "returned" && !!st2?.reopen_until, st2);
   const stillPub = (await stu.c.from("grade_results").select("total")).data ?? [];

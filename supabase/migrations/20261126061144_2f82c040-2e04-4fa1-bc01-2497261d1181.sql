@@ -588,7 +588,7 @@ update au_events set status='wired', note='الأسر تُبلَّغ عبر مس
 update au_events set status='wired', label='ترشيح موهوب بانتظار القرار', note='متابعة الحالة فقط: رقم الترشيح وحالته ومدة الانتظار — بلا اسم أو مجالات أو مؤشرات؛ لا يصل للأسرة',
   recipients='{counselor,principal,owner}', sensitivity='restricted', source='gt_nominations (الحالة فقط)', source_kind='scan', timing='يومي', dedupe='nomination+status+week', delivery='scheduled_scan'
  where code='gifted.nomination';
-update au_events set status='wired', note='عهدة مفتوحة لموظف انتهت خدمته أو لم يُقر بها خل��ل 7 أيام', recipients='{hr_officer,manager,owner}', source='hr_asset_custodies', source_kind='scan', delivery='scheduled_scan'
+update au_events set status='wired', note='عهدة مفتوحة لموظف انتهت خدمته أو لم يُقر بها خلال 7 أيام', recipients='{hr_officer,manager,owner}', source='hr_asset_custodies', source_kind='scan', delivery='scheduled_scan'
  where code='hr.asset.unreturned';
 update au_events set status='wired', note='تقييمات مسندة لم تُرفع وقرب نهاية الدورة — الحالة والموعد فقط، بلا درجات', recipients='{handler,manager,hr_officer}', source='hr_pf_reviews + hr_pf_cycles', source_kind='scan', dedupe='review+cycle+week', delivery='scheduled_scan'
  where code='hr.performance.due';
@@ -634,7 +634,7 @@ insert into au_variables(event_code,key,label,type,options,source) values
  ('evt.item.upcoming','registered','عدد المسجلين','number',null,'evt_applications'),
  ('evt.item.upcoming','mode','نمط الحضور','status','{in_person,online,hybrid}','evt_items.mode'),
  ('evt.item.upcoming','school','المدرسة','uuid',null,'evt_items.school_id'),
- ('evt.trip.upcoming','days_left','الأيام المتبقية','number',null,'evt_sessions.starts_at'),
+ ('evt.trip.upcoming','days_left','الأيام المتبقي��','number',null,'evt_sessions.starts_at'),
  ('evt.trip.upcoming','hours_left','الساعات المتبقية','number',null,'evt_sessions.starts_at'),
  ('evt.trip.upcoming','registered','عدد المسجلين','number',null,'evt_applications'),
  ('evt.trip.upcoming','school','المدرسة','uuid',null,'evt_items.school_id'),

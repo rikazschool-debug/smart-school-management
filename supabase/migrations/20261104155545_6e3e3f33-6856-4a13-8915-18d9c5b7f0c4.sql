@@ -96,7 +96,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
         'actions',jsonb_build_array('view','view_branch','create','edit','contact','assign','transfer','decide','export','link','students','settings'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض الطلبات المسندة إليه','view_branch','عرض جميع طلبات الفرع','create','إضافة طلب يدويًا','edit','تعديل البيانات وتحديث الحالة',
           'contact','تسجيل التواصل والملاحظات والمتابعة','assign','الإسناد وإعادة الإسناد','transfer','التحويل بين الفروع','decide','قرار القبول أو عدم القبول',
-          'export','تصدير الطلبات','link','ربط الطلب بسجل طالب','students','عرض الطلاب الحاليين (قراءة)','settings','إعدادات القبول والربط'),'sensitive',true),
+          'export','تصدير الطلبات','link','ربط الطلب بسجل طالب','students','عرض الطلاب الحاليين (قراءة)','settings','إعدادات القبول و��لربط'),'sensitive',true),
       jsonb_build_object('key','procurement','label','المشتريات والعهد المالية','parent','finance',
         'actions',jsonb_build_array('view','create','edit','review','approve','disburse','cancel','export','settings'),'scopes',jsonb_build_array('own','assigned','branch','org')),
       jsonb_build_object('key','maint_school','label','صيانة المدارس','parent','operations','actions',jsonb_build_array('request','execute','follow','view'),'scopes',jsonb_build_array('branch','org'),
@@ -207,7 +207,7 @@ end $$;
 create or replace function public.cv_save(_id uuid, _teacher uuid, _date date, _lesson text, _scores jsonb, _notes jsonb, _summary text, _submit boolean) returns uuid language plpgsql security definer set search_path=public as $$
 declare v cv_visits; k text; s int; _school uuid;
 begin
-  if auth.uid() is null then raise exception 'غير ��صرح'; end if;
+  if auth.uid() is null then raise exception 'غير مصرح'; end if;
   if not _cv_can_eval(_teacher) then raise exception 'لا تملك صلاحية تقييم هذا المعلم'; end if;
   select school_id into _school from teachers where id=_teacher;
   if _date is null or _date > (now() at time zone 'Asia/Riyadh')::date then raise exception 'تاريخ الزيارة غير صالح'; end if;

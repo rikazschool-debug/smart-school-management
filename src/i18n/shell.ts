@@ -58,7 +58,7 @@ export const shellEn: Dict = {
   "سجلات التوجيه الطلابي والمتابعة والخطط الفردية.": "Student guidance records, follow-up and individual plans.",
   "برامج رعاية الموهوبين والترشيحات والمشاركين.": "Gifted-care programs, nominations and participants.",
   "الخطط العلاجية للطلاب ومتابعة تنفيذها.": "Students' remedial plans and their follow-up.",
-  "زيارات الإشراف التربوي و��ما��جها واعتمادها.": "Educational supervision visits, their forms and approval.",
+  "زيارات الإشراف التربوي ونماذجها واعتمادها.": "Educational supervision visits, their forms and approval.",
   "نتائج الطلاب المنشورة.": "Published student results.",
   "الجدول المدرسي المعتمد وحصص كل شعبة ومعلم.": "The approved timetable and the lessons of each section and teacher.",
   "تسجيل الحضور والغياب والاستئذان ومتابعته.": "Record and follow attendance, absence and permissions.",

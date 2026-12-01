@@ -6,7 +6,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useT } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/health/")({
-  head: () => ({ meta: [{ title: "التوجيه الصحي — ركاز" }, { name: "description", content: "الملفات الصحية للطلاب والمناسبات الصحية الموثقة." }, { property: "og:title", content: "التوجيه الصحي — ركاز" }, { property: "og:description", content: "الملفات الصحية والمناسبات والحملات الموثقة من وزارة الصحة." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "التوجيه الصحي — ركاز" }, { name: "description", content: "الم��فات الصحية للطلاب والمناسبات الصحية الموثقة." }, { property: "og:title", content: "التوجيه الصحي — ركاز" }, { property: "og:description", content: "الملفات الصحية والمناسبات والحملات الموثقة من وزارة الصحة." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 function Page() { const t = useT();

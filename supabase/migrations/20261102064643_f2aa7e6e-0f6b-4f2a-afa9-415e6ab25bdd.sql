@@ -440,7 +440,7 @@ begin
   if coalesce(trim(_reason),'')='' then raise exception 'سبب التصحيح مطلوب'; end if;
   select * into it from grade_plan_items where id=_item and plan_id=g.plan_id; if it.id is null then raise exception 'بند غير صالح'; end if;
   if _status='score' and (_score is null or _score < 0 or _score > it.max_score) then raise exception 'الدرجة يجب أن تكون بين 0 و%', it.max_score; end if;
-  if _status not in ('score','absent','exempt') then raise exception 'حالة غير صالحة'; end if;
+  if _status not in ('score','absent','exempt') then raise exception 'حالة غ��ر صالحة'; end if;
   if exists(select 1 from grade_corrections where gradebook_id=_gb and student_id=_student and item_id=_item and status='pending') then raise exception 'يوجد طلب تصحيح معلّق لهذه الخانة'; end if;
   select * into e from gradebook_entries where gradebook_id=_gb and student_id=_student and item_id=_item;
   insert into grade_corrections(gradebook_id, student_id, item_id, old_status, old_score, new_status, new_score, reason, evidence, requested_by)

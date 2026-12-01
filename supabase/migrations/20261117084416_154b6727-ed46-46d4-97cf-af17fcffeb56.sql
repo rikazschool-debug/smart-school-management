@@ -146,7 +146,7 @@ declare m sv5_measures; it jsonb; i int:=0; begin m:=private._sv5_get(_measure,t
  if jsonb_array_length(coalesce(_items,'[]'))>200 then raise exception 'الحد 200 سؤال'; end if;
  delete from sv5_items where measure_id=m.id;
  for it in select * from jsonb_array_elements(coalesce(_items,'[]')) loop i:=i+1;
-  if length(trim(coalesce(it->>'code','')))<1 or length(trim(coalesce(it->>'skill','')))<2 or coalesce((it->>'max_score')::numeric,0)<=0 then raise exception 'السؤال %: أكمل الرمز والمهارة والدرجة', i; end if;
+  if length(trim(coalesce(it->>'code','')))<1 or length(trim(coalesce(it->>'skill','')))<2 or coalesce((it->>'max_score')::numeric,0)<=0 then raise exception 'السؤال %: أكمل ��لرمز والمهارة والدرجة', i; end if;
   insert into sv5_items(measure_id,code,label,skill,outcome_code,max_score,mcq,options,answer_key,sort) values(m.id,trim(it->>'code'),coalesce(nullif(trim(it->>'label'),''),trim(it->>'code')),trim(it->>'skill'),nullif(trim(it->>'outcome_code'),''),(it->>'max_score')::numeric,
    coalesce((it->>'mcq')::boolean,false),coalesce((select array_agg(trim(x)) from jsonb_array_elements_text(coalesce(it->'options','[]')) x),'{}'),nullif(trim(it->>'answer_key'),''),i);
  end loop;
@@ -260,7 +260,7 @@ create or replace function private.sv5_mastery_publish(_id uuid, _rev int) retur
 declare x sv5_mastery; begin select * into x from sv5_mastery where id=_id for update;
  if x.id is null or not is_org_owner(x.org_id) then raise exception 'ينشر مستويات الإتقان مالك المؤسسة'; end if;
  if x.status<>'draft' then raise exception 'منشورة من قبل'; end if; if x.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ راجعها قبل النشر'; end if;
- if x.created_by=auth.uid() or x.updated_by=auth.uid() then raise exception 'لا يعتمد أحد ما كتبه أو عدّله؛ يعتمدها شخص آخر'; end if;
+ if x.created_by=auth.uid() or x.updated_by=auth.uid() then raise exception 'لا يعتمد أحد ما كتبه أو عدّله؛ يعتمدها شخص آ��ر'; end if;
  update sv5_mastery set status='retired', retired_at=now() where status='published' and x.version_of is not null and (id=x.version_of or version_of=x.version_of) and id<>x.id;
  update sv5_mastery set status='published', published_by=auth.uid(), published_at=now() where id=x.id;
  perform private._sv_ev(x.org_id,null,'sv5_mastery',x.id,'publish',jsonb_build_object('version',x.version)); end $$;

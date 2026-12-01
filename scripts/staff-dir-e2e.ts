@@ -53,7 +53,7 @@ try {
   check("owner sees directory", !(await oc.rpc("school_staff_directory", { _school: S })).error);
   for (const k of ["vp", "tc", "gd"]) check(`${k} refused`, !!(await (await as(k)).rpc("school_staff_directory", { _school: S })).error);
   // principal: view-only on staff and family records until the owner grants edit
-  const kid = must(await admin.from("students").insert({ school_id: S, full_name: "طالب الدليل", national_id: "1100000093", status: "active" }).select("id").single())!.id;
+  const kid = must(await admin.from("students").insert({ school_id: S, full_name: "طا��ب الدليل", national_id: "1100000093", status: "active" }).select("id").single())!.id;
   const VP = await as("vp");
   const upd = async (c: any, t: string, id: string, v: any) => { const r = await c.from(t).update(v).eq("id", id).select("id"); return !r.error && (r.data ?? []).length === 1; };
   check("principal can read students", ((await P.from("students").select("id").eq("id", kid)).data ?? []).length === 1);
