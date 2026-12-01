@@ -168,7 +168,7 @@ add_action( 'admin_post_rikaz_adm_save', function () {
 	$target = wp_parse_url( $s['endpoint'] );
 	if ( $enabled && ( empty( $s['source'] ) || empty( $s['secret'] ) || ! $target || ( $target['scheme'] ?? '' ) !== 'https'
 		|| ( $target['path'] ?? '' ) !== '/api/public/admissions/wordpress' || ! empty( $target['query'] ) || ! empty( $target['user'] ) || ! empty( $target['fragment'] ) ) ) {
-		wp_die( 'أكمل وجهة HTTPS ومعرّف المصدر والمفتاح قبل التفعيل.' );
+		wp_die( 'أكمل وجهة HTTPS ومعرّف المصدر والمفتاح قبل ال��فعيل.' );
 	}
 	$s['enabled'] = $enabled;
 	if ( $enabled && ! $was_enabled ) { $s['not_before'] = time(); }

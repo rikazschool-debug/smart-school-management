@@ -77,7 +77,7 @@ begin
   if a.status='approved' and coalesce(length(trim(_reason)),0) < 3 then raise exception 'سبب التعديل مطلوب بعد الاعتماد'; end if;
   for m in select * from jsonb_array_elements(coalesce(_marks,'[]')) loop
     st := m->>'status';
-    if st not in ('present','absent','late','excused') then raise exception 'حالة غير صحيحة'; end if;
+    if st not in ('present','absent','late','excused') then raise exception 'حالة غير صحي��ة'; end if;
     select status into old from lesson_attendance_marks where session_id=_id and student_id=(m->>'student_id')::uuid;
     if not found then raise exception 'الطالب ليس في هذه الشعبة'; end if;
     if old is distinct from st or (m ? 'note') then

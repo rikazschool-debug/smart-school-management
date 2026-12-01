@@ -88,7 +88,7 @@ end $$;
 create or replace function public.wa_quick_save(_org uuid, _id uuid, _title text, _body text, _active boolean) returns uuid language plpgsql security definer set search_path to 'public' as $$
 declare rid uuid;
 begin
-  if not _wa_can(_org) then raise exception 'الردود الجاهزة يديرها مالك المجموعة فقط' using errcode='42501'; end if;
+  if not _wa_can(_org) then raise exception 'الردود الجاهزة يديرها ما��ك المجموعة فقط' using errcode='42501'; end if;
   if _id is null then
     insert into wa_quick_replies(org_id, title, body, is_active, created_by, updated_by) values (_org, btrim(_title), btrim(_body), coalesce(_active,true), auth.uid(), auth.uid()) returning id into rid;
   else

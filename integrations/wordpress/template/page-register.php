@@ -141,7 +141,7 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' && isset( $_POST['almalki_register_no
                 $success = true;
 
             } else {
-                $error = 'حدث خطأ أثناء حفظ الطلب. يرجى المحاولة مرة أخرى.';
+                $error = 'حدث خطأ أثناء حفظ الطلب. يرجى المحاولة م��ة أخرى.';
             }
 
             } // end: duplicate-check else
@@ -439,7 +439,7 @@ $post_school = $_POST['school'] ?? '';
 
 <!-- ══════════════════════════════════════════════════════
      SUCCESS MODAL
-════════════════════════════════���═════════════════════ -->
+══════════════════════════════════════════════════════ -->
 <div id="reg-success-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" dir="rtl"
      style="display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;padding:16px;">
   <!-- Backdrop -->

@@ -10,7 +10,7 @@ async def main():
         b = await p.chromium.launch(headless=True); pg = await (await b.new_context(viewport={"width":1280,"height":1800})).new_page()
         await pg.goto("http://localhost:8080/"); await pg.evaluate("([k,v])=>localStorage.setItem(k,v)", [f"sb-{REF}-auth-token", json.dumps(s)])
         await pg.goto("http://localhost:8080/app/notifications"); await pg.wait_for_timeout(5000)
-        before = await pg.locator('a[aria-label^="ال��شعارات"]').get_attribute("aria-label")
+        before = await pg.locator('a[aria-label^="الإشعارات"]').get_attribute("aria-label")
         r = requests.post(f"{SURL}/rest/v1/notifications", headers={"apikey": SK, "Authorization": f"Bearer {SK}", "Content-Type": "application/json"},
             json={"user_id": f["users"]["t1"]["id"], "school_id": f["S"], "kind": "test", "title": "إشعار فوري للتجربة", "dedupe_key": "live-bell"})
         print("insert", r.status_code)

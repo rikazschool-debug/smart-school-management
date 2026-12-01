@@ -35,7 +35,7 @@ select jsonb_agg(case
 from jsonb_array_elements(public._api_coverage_v2()) with ordinality a(c, ord)
 left join (values
   ('admin_forms', '["admin_forms"]'::jsonb, 'مسودات النماذج والمؤرشفة والمستلم الداخلي'),
-  ('admin_requests', '["admin_requests"]', 'إجابات الطلبات والمرفقات وملاحظات المعالجة والمسودات'),
+  ('admin_requests', '["admin_requests"]', 'إجابات الطلبات والمرفقات وملاحظات الم��الجة والمسودات'),
   ('duty_setup', '["duty_posts"]', 'إعدادات الاستثناء والتوزيع الآلي'),
   ('duty_rosters', '["duty_rosters","duty_assignments"]', 'المسودات وتقرير التوزيع وأسباب الإلغاء وملاحظات التنفيذ والمناوبات السريعة'),
   ('schedule_rooms', '["schedule_rooms"]', null),

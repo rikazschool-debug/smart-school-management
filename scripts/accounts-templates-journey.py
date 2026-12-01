@@ -29,7 +29,7 @@ def inspect(path):
 async def run_import(page, path):
     await page.set_input_files("input[aria-label='ملف الاستيراد']", str(path))
     await page.get_by_text("المعاينة:").wait_for(timeout=20000)
-    t = await page.locator("[role=dialog]").inner_text(); i = t.find("المعاينة:"); return t[i:] if i >= 0 else t
+    t = await page.locator("[role=dialog]").inner_text(); i = t.find("المعاين��:"); return t[i:] if i >= 0 else t
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(headless=True)
@@ -57,7 +57,7 @@ async def main():
         await page.screenshot(path=str(SH / "t1_students_preview.png"))
         check("2 filled template: 4 rows read; missing name, missing ID and an ID starting with 0 flagged before saving; values in Arabic", "4 صف" in tv and "1 صالح" in tv and "الاسم مطلوب" in tv and "رقم الهوية مطلوب" in tv and "ذكر" in tv and "male" not in tv, tv[:700])
         check("3 leading zero of a text ID is kept as typed (not turned into a number)", ("0" + nid(6)[1:]) in tv, tv[:900])
-        await page.get_by_role("button", name=re.compile("��أكيد استيراد 1")).click()
+        await page.get_by_role("button", name=re.compile("تأكيد استيراد 1")).click()
         await page.get_by_text("النتيجة:").wait_for(timeout=60000)
         res = await page.locator("[role=dialog]").inner_text()
         await page.screenshot(path=str(SH / "t2_students_result.png"))

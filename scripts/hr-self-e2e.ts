@@ -68,7 +68,7 @@ try {
 
   // active
   const my = (await pr.c.rpc("hr_my_employment", { _org: org })).data as any;
-  check("active: own file visible", my?.employee?.id === PR && my.employee.full_name === "مديرة المدرسة", my);
+  check("active: own file visible", my?.employee?.id === PR && my.employee.full_name === "مد��رة المدرسة", my);
   check("active: own file by id is self view", (await pr.c.rpc("hr_employee_get", { _id: PR })).data?.view === "self");
   check("active: still no colleague file", has(await pr.c.rpc("hr_employee_get", { _id: MATE }), "غير مصرح"));
   check("active: colleague payslip id refused", has(await pr.c.rpc("hr_my_payslip", { _id: crypto.randomUUID() }), "غير متاحة"));

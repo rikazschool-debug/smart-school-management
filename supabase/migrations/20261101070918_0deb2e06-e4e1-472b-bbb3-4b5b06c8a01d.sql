@@ -283,7 +283,7 @@ declare c record; h record; nid uuid; types text[]; crit jsonb; csum numeric; mx
   if coalesce(_d->>'audience','all')='selected' then
     if cardinality(sel)=0 then raise exception 'اختر طالبًا واحدًا على الأقل'; end if;
     select count(*) into bad from unnest(sel) s where not exists(select 1 from enrollments e where e.student_id=s and e.section_id=c.section_id and e.year_id=c.year_id and e.status='active');
-    if bad > 0 then raise exception 'بعض الطلاب المختارين ليسوا ضمن شعبة المقرر'; end if;
+    if bad > 0 then raise exception 'بعض الطلاب المختارين ليسو�� ضمن شعبة المقرر'; end if;
   else sel := '{}'; end if;
 
   if _id is null then

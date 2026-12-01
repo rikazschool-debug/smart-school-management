@@ -36,7 +36,7 @@ try {
   must(await admin.from("hr_assignments").insert([
     asg(eT, S, { teacher_id: tch, job_title: "معلم رياضيات", category_id: cat, is_primary: true }),
     asg(eT, S, { job_title: "رائد نشاط", is_primary: false }),
-    asg(eA, S, { job_title: "مساعد إداري" }),
+    asg(eA, S, { job_title: "مساعد ��داري" }),
     asg(eP, S2, { job_title: "محاسب" }),
     asg(eX, S, { job_title: "سابق", end_date: "2026-02-01" }),
   ]));

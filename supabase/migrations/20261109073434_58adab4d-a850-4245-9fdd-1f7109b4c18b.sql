@@ -141,7 +141,7 @@ declare g uuid[]; gph text[]; u uuid; others uuid[]; nm text;
 begin
   select array_agg(distinct user_id) filter (where user_id is not null), array_agg(distinct _idl_phone(phone)) filter (where phone is not null)
     into g, gph from guardians where _idl_nid(national_id)=_n;
-  if g is null then return jsonb_build_object('action','review','why','الهوية لولي أمر بلا حساب دخول'); end if;
+  if g is null then return jsonb_build_object('action','review','why','الهوية لولي أمر بلا ��ساب دخول'); end if;
   if array_length(g,1) > 1 then return jsonb_build_object('action','review','why','الهوية مرتبطة بأكثر من حساب ولي أمر'); end if;
   u := g[1];
   select array_agg(distinct x) into others from (
@@ -228,7 +228,7 @@ begin
   select 'E'||lpad((coalesce(max(nullif(regexp_replace(employee_no,'\D','','g'),'')::int),0)+1)::text,4,'0') into no from hr_employees where org_id=_org and employee_no ~ '^E[0-9]+$';
   select coalesce(nullif(btrim(full_name),''),'مالك المجموعة') into nm from profiles where id=_uid;
   insert into hr_employees(org_id, employee_no, user_id, full_name, job_title, status, created_by, notes)
-    values (_org, coalesce(no,'E0001'), _uid, coalesce(nm,'مالك المجموعة'), 'مالك المجموعة', 'active', auth.uid(), 'ملف أُنشئ ع��د اختيار المالك مسؤولًا مباشرًا')
+    values (_org, coalesce(no,'E0001'), _uid, coalesce(nm,'مالك المجموعة'), 'مالك المجموعة', 'active', auth.uid(), 'ملف أُنشئ عند اختيار المالك مسؤولًا مباشرًا')
     returning id into rid;
   perform _hr_log(_org,'employee',rid,'create',null,jsonb_build_object('owner_manager',true),'اختيار حساب مالك المجموعة مسؤولًا مباشرًا');
   return rid;

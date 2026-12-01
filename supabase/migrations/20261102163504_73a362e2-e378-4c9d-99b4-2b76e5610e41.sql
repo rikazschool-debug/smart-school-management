@@ -367,7 +367,7 @@ create or replace function public.adm_duty_publish(_roster uuid, _rev int) retur
 declare ro adm_duty_rosters; n int; u record; begin
   ro := _duty_roster_for(_roster, null);
   if ro.status = 'published' and ro.rev = coalesce(_rev, -1) + 1 then return ro.rev; end if;
-  if ro.rev <> coalesce(_rev, -1) then raise exception 'ع��دّل هذا الجدول من نافذة أخرى؛ أعد التحميل'; end if;
+  if ro.rev <> coalesce(_rev, -1) then raise exception 'عُدّل هذا الجدول من نافذة أخرى؛ أعد التحميل'; end if;
   if ro.status <> 'draft' then raise exception 'الجدول منشور مسبقًا'; end if;
   select count(*) into n from adm_duty_assignments a where a.roster_id=_roster and a.status='assigned' and a.date >= school_today() and _duty_busy(a.school_id, a.user_id, a.date, a.start_time, a.end_time, a.id) is not null;
   if n > 0 then raise exception 'يوجد تعارض في % مناوبة؛ راجع المعاينة قبل النشر', n; end if;

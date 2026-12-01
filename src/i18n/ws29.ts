@@ -184,7 +184,7 @@ const en: Dict = {
   "ربط {n}": "Link {n}",
   "— غير مربوط —": "— Not linked —",
   "أرقام الخدمة ↔ الفروع": "Service numbers ↔ branches",
-  "حُفظ رقم الخدمة دون إجراء م��المة": "Service number saved without placing a call",
+  "حُفظ رقم الخدمة دون إجراء مكالمة": "Service number saved without placing a call",
   "رقم الخدمة الدولي": "International service number",
   "رقم الخدمة الدولي المملوك للمؤسسة": "International service number owned by the organisation",
   "فرع رقم الخدمة الجديد": "Branch of the new service number",
