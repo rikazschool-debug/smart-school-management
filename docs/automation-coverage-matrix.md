@@ -78,7 +78,7 @@
 | شؤون الطلاب | مؤشرات العيادة المدرسية (مجمعة) | `health_stats` | غير مكتمل — يحتاج خدمة | — | مصدر مجمّع؛ يحتاج خدمة تجميع بحد أدنى للعدد قبل استخدامه في الأتمتة |
 | شؤون الطلاب | مؤشرات زيارات أولياء الأمور (مجمعة) | `guardian_visit_stats` | غير مكتمل — يحتاج خدمة | — | مصدر مجمّع؛ يحتاج خدمة تجميع بحد أدنى للعدد قبل استخدامه في الأتمتة |
 | شؤون الطلاب | المفوضون بالاستلام | `authorized_pickups` | مست��عد | — | بيانات المفوضين بالاستلام حساسة أمنيًا |
-| الأنشطة و��لفعاليات | الأنشطة والفعاليات | `events` | منفّذ ومختَبَر | ds.api.events | _api_rows_all:events |
+| الأنشطة والفعاليات | الأنشطة والفعاليات | `events` | منفّذ ومختَبَر | ds.api.events | _api_rows_all:events |
 | الأنشطة والفعاليات | مواعيد جلسات الفعاليات | `event_sessions` | منفّذ ومختَبَر | ds.api.event_sessions | _api_rows_all:event_sessions |
 | الأنشطة والفعاليات | طلبات المشاركة | `event_applications` | منفّذ ومختَبَر | ds.api.event_applications | _api_rows_all:event_applications |
 | التواصل والتعاون | التعاميم المنشورة | `circulars` | منفّذ ومختَبَر | ds.api.circulars | _api_rows_all:circulars |
@@ -115,7 +115,7 @@
 |---|---|---|---|
 | التكليفات الإدارية | ds.admin_tasks | منفّذ ومختَبَر | adm_tasks |
 | وثائق المجموعة والمدارس | ds.org_docs | منفّذ ومختَبَر | org_docs (غير المؤرشفة) |
-| وثائق وعقود الموظفين | ds.hr_docs | منفّذ ومختَبَر | hr_documents (النسخة المعتمدة) + hr_contracts |
+| وثائق وعقود الموظفين | ds.hr_docs | منفّذ وم��تَبَر | hr_documents (النسخة المعتمدة) + hr_contracts |
 | صيانة المباني والمركبات | ds.maintenance | منفّذ ومختَبَر | mt_requests |
 | غياب الطلاب (لكل طالب) | ds.student_absence | منفّذ ومختَبَر | attendance_days (تعريفات نظام الحضور) |
 | حسابات الطلاب (لكل طالب) | ds.student_accounts | منفّذ ومختَبَر | _sf_balance لكل بند + sf_carries للرصيد ا��سا��ق |

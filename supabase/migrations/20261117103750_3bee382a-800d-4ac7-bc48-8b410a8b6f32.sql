@@ -24,7 +24,7 @@ begin
       {"key":"trainer","label":"المقدم","type":"text","required":true,"help":"يُعبّأ تلقائيًا من البرنامج."}]},
     {"title":"أداء المقدم","fields":[
       {"key":"q1","label":"كان عرض المحتوى واضحًا ومنظمًا","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
-      {"key":"q3","label":"أظهر المق��م تمكنًا من المحتوى","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
+      {"key":"q3","label":"أظهر المقدم تمكنًا من المحتوى","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
       {"key":"q4","label":"ربط المحتوى بأمثلة من الصف","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
       {"key":"q2","label":"تفاعل مع المشاركين وأشركهم","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
       {"key":"q5","label":"أدار الوقت والأنشطة بفاعلية","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
@@ -135,7 +135,7 @@ begin
       {"key":"followup_plan","label":"كيف سيُتابع التطبيق بعد البرنامج؟","type":"textarea","required":true,"help":"الحضور والرضا لا يدلان على التطبيق أو الأثر."}]}]}},
 
   {"key":"learning_impact","title":"قياس التعلم والتطبيق والأثر",
-   "purpose":"قياس ما تعلّمه المشارك، ومتابعة تطبيقه في الصف، وأثره في تعلم الطلاب — ث��اث قيم منفصلة.",
+   "purpose":"قياس ما تعلّمه المشارك، ومتابعة تطبيقه في الصف، وأثره في تعلم الطلاب — ثلاث قيم منفصلة.",
    "acceptance":"أداة قياس للتعلم، والمقارنة قبل/بعد بالأداة نفسها فقط، وحالة تطبيق بدليل، وحالة أثر بدليل؛ لا يُستنتج الأثر من الحضور أو الرضا.",
    "note":"نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة.",
    "refs":[{"s":"lf","use":"معياري Evidence وImplementation: قياس التعلم والتطبيق والأثر كلٌّ على حدة","limits":"ممارسة دولية استرشادية."}],
@@ -185,7 +185,7 @@ begin
    "spec":{"approve":"principal","create":["supervisor","principal","dept_head"],"steps":true,"sections":[
     {"title":"الاجتماع","fields":[
       {"key":"meeting_kind","label":"نوع الاجتماع","type":"select","required":true,"options":["اجتماع مدرسي","اجتماع إشرافي","مجتمع تعلم","اجتماع المجموعة"],"help":"محاضر المجموعة يعتمدها المالك أو مفوّضه."},
-      {"key":"held_at","label":"وقت الانعقاد","type":"datetime","required":true},
+      {"key":"held_at","label":"و��ت الانعقاد","type":"datetime","required":true},
       {"key":"place","label":"المكان أو الرابط","type":"text"},
       {"key":"agenda","label":"جدول الأعمال","type":"list","required":true},
       {"key":"attendees","label":"الحضور","type":"textarea","required":true},

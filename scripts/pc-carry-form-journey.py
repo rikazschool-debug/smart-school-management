@@ -63,7 +63,7 @@ async def main():
         await o.get_by_role("button",name="حفظ",exact=True).click(); await o.wait_for_timeout(3500)
         await go(o,"/app/procurement?tab=invoices"); await o.get_by_text("مورد النموذج").first.click(); await o.wait_for_timeout(2500)
         eid=re.search(r"e=([0-9a-f-]{36})",o.url); te=await o.inner_text("main"); await o.screenshot(path=str(S/"8_invoice_v1.png"))
-        chk("6 saved invoice keeps the value under form version 1","نموذج الإصدار 1" in te and "رقم أمر العمل: WO-55" in te, te[:200])
+        chk("6 saved invoice keeps the value under form version 1","نموذج الإصدار 1" in te and "رق�� أمر العمل: WO-55" in te, te[:200])
         # owner changes the field → v2
         await go(ow,"/app/procurement?tab=settings")
         await ow.get_by_label("اسم الحقل").last.fill("رقم أمر الصيانة")

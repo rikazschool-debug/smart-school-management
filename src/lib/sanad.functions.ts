@@ -14,7 +14,7 @@ type In = { schoolId: string | null; roleLabel: string; messages: Msg[] };
 export const askSanad = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: In) => {
-    if (!Array.isArray(d?.messages) || !d.messages.length) throw new Error("لا يو��د سؤال");
+    if (!Array.isArray(d?.messages) || !d.messages.length) throw new Error("لا يوجد سؤال");
     return {
       schoolId: typeof d.schoolId === "string" ? d.schoolId : null,
       // only a known role label reaches the instructions; anything else is dropped

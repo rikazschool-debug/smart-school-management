@@ -145,7 +145,7 @@ try {
   const expAfter = await off.c.rpc("pc_expense_save", { _org: org, _id: null, _d: { custody_id: C, purchase_date: today, description: "بعد الإغلاق", supplier: "x y", lines: [{ description: "x", amount: 1 }] }, _rev: 0, _key: k() });
   check("9 close only by an independent approver after reconciliation; closed custody accepts nothing", !!cSelf.error && !cl.error && g.status === "closed" && stDone.status === "done" && !!expAfter.error, [cSelf.error, cl.error, g.status, expAfter.error]);
 
-  // 10 transfer: holder hands over, approver approves, recipient accepts ��� new custody, old closed
+  // 10 transfer: holder hands over, approver approves, recipient accepts → new custody, old closed
   const tr1 = await req(off.c, { kind: "transfer", custody_id: C2, to_holder: off2.id, purpose: "انتقال المسؤول إلى فرع آخر" });
   await act(off.c, tr1.data, "submit");
   const accEarly = await off2.c.rpc("pc_transfer_accept", { _id: tr1.data });

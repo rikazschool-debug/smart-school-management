@@ -55,7 +55,7 @@ try {
   await admin.from("teacher_assignments").insert({ school_id: S, course_id: mB.id, teacher_id: te1.id, start_date: "2026-08-20", status: "approved" });
   await admin.from("teacher_assignments").insert({ school_id: S, course_id: pA.id, teacher_id: te2.id, start_date: "2026-08-20", status: "approved" });
   // re-save the assignment: must not duplicate the group
-  await admin.from("teacher_assignments").update({ note: "إعادة حفظ" }).eq("id", aMA.id);
+  await admin.from("teacher_assignments").update({ note: "إع��دة حفظ" }).eq("id", aMA.id);
 
   // section groups replace subject groups (B5): one per section+year
   const groups = async (u: any) => ((await u.c.rpc("my_section_groups", { _school: S })).data ?? []) as any[];

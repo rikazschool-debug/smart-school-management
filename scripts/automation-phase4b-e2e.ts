@@ -87,7 +87,7 @@ try {
   check("priority outside 1..9 rejected", await rejects("adm.task.overdue", { ...cond(["assigner"], "x"), priority: 12 }));
 
   // ---------- 1-2. placement and transfer (instant, guardian + teacher) ----------
-  { const rp = await rule("تسكين", "people.student.placed", event(["guardian", "student_affairs"], "تم تسكين الطالب")); await go(rp);
+  { const rp = await rule("تسكين", "people.student.placed", event(["guardian", "student_affairs"], "تم تسكين الط��لب")); await go(rp);
     const rt = await rule("انتقال", "people.student.transferred", event(["teacher", "guardian", "supervisor"], "انتقل الطالب لشعبة جديدة")); await go(rt);
     const enA = await ins("enrollments", { school_id: S, student_id: st1.id, section_id: secA.id, year_id: yr.id, start_date: day(0) });
     await tick(); await tick();

@@ -39,7 +39,7 @@ create or replace function public.perm_preview_staff(_org uuid, _uid uuid, _base
 returns jsonb language plpgsql security definer set search_path to 'public' as $$
 declare me uuid := auth.uid(); g uuid; a jsonb; b jsonb := null;
 begin
-  if not is_org_owner(_org) then raise exception 'إدارة ال��لاحيات لمالك المؤسسة' using errcode='42501'; end if;
+  if not is_org_owner(_org) then raise exception 'إدارة الصلاحيات لمالك المؤسسة' using errcode='42501'; end if;
   if _uid is not null then
     if _uid = me then raise exception 'لا يمكن تعديل حسابك بنفسك'; end if;
     b := perm_effective(_org,_uid);

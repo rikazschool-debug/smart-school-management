@@ -108,7 +108,7 @@ select jsonb_build_array(
   jsonb_build_object('key','contract_start','label','بداية العقد'),
   jsonb_build_object('key','contract_end','label','نهاية العقد'),
   jsonb_build_object('key','basic_salary','label','الراتب الأساسي','comp',true),
-  jsonb_build_object('key','addressee','label','الجهة الموجه إل��ها'),
+  jsonb_build_object('key','addressee','label','الجهة الموجه إليها'),
   jsonb_build_object('key','purpose','label','الغرض'),
   jsonb_build_object('key','today','label','تاريخ الإصدار'),
   jsonb_build_object('key','ref_no','label','الرقم المرجعي')) $$;
@@ -173,7 +173,7 @@ begin
   if auth.uid() is null or not _hrs_org(_org,'hr_letters','templates') then raise exception 'غير مصرح'; end if;
   if nm is null then raise exception 'اسم القالب مطلوب'; end if;
   if length(btrim(body)) < 10 then raise exception 'نص القالب قصير جدًا'; end if;
-  if length(body) > 20000 then raise exception 'نص القالب طويل جدًا'; end if;
+  if length(body) > 20000 then raise exception 'نص ��لقالب طويل جدًا'; end if;
   if body ~ '<\s*/?\s*[a-zA-Z]' then raise exception 'لا يُسمح بوسوم HTML في نص القالب'; end if;
   unk := _hr_l_unknown(body);
   if array_length(unk,1) > 0 then raise exception 'متغيرات غير معروفة: %', array_to_string(unk, '، '); end if;

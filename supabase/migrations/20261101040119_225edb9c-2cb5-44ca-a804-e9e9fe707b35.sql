@@ -245,7 +245,7 @@ declare c record; ex record; blk text; r record; reply_sender uuid; nseq bigint;
   select count(*) into locked from (select x.id from files x where x.id = any(coalesce(_files,'{}')) and x.source_type='message_pending' and x.source_id=_conv and x.uploaded_by=auth.uid() for update) q;
   if locked <> coalesce(array_length(_files,1),0) then raise exception 'مرفق غير صالح لهذه المحادثة أو انتهت مهلته؛ أعد رفعه'; end if;
   foreach f in array coalesce(_files,'{}') loop
-    if not exists(select 1 from storage.objects o join files x on x.storage_path=o.name where x.id=f and o.bucket_id='rikaz-files') then raise exception 'المرفق لم يكتمل رفعه؛ أعد ا��مح��ولة'; end if;
+    if not exists(select 1 from storage.objects o join files x on x.storage_path=o.name where x.id=f and o.bucket_id='rikaz-files') then raise exception 'المرفق لم يكتمل رفعه؛ أعد المحاولة'; end if;
   end loop;
   update conversations set last_seq=last_seq+1, last_message_at=now() where conversations.id=_conv returning * into c;
   nseq := c.last_seq;
