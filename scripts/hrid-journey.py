@@ -52,7 +52,7 @@ async def main():
         await p.get_by_role("button", name="تعديل الملف").click(); await p.wait_for_timeout(1000)
         await p.select_option("#hr-id_type", "national"); await p.fill("#hr-national_id", "1098765432"); await p.fill("#hr-id_version", "0042")
         await p.fill("#hp-passport_no", "N1234567"); await p.fill("#hp-passport_issue", "2030-01-01"); await p.fill("#hp-passport_expiry", "2029-01-01"); await p.wait_for_timeout(300)
-        err = await p.get_by_role("alert").filter(has_text="تاريخ انتهاء الجواز يس��ق تاريخ إصداره").count()
+        err = await p.get_by_role("alert").filter(has_text="تاريخ انتهاء الجواز يسبق تاريخ إصداره").count()
         check("expiry before issue shown under the field", err == 1)
         await p.get_by_role("button", name="حفظ", exact=True).click(); await p.wait_for_timeout(2000)
         check("save refused while expiry precedes issue", (db(f"console.log(JSON.stringify((await a.from('hr_employee_profile').select('passport_no').eq('employee_id','{eid}')).data))") or [{}])[0].get("passport_no") is None)

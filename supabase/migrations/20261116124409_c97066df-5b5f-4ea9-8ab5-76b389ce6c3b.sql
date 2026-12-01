@@ -174,7 +174,7 @@ END $$;
 -- 6) agenda (counselor only; names allowed for counselors, never categories)
 CREATE OR REPLACE FUNCTION private.edu_guidance_agenda(_school uuid, _from date, _to date) RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=public AS $$
 BEGIN
-  IF NOT private._edu_counselor(_school) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
+  IF NOT private._edu_counselor(_school) THEN RAISE EXCEPTION 'غير م��رح' USING ERRCODE='42501'; END IF;
   IF _to < _from OR _to - _from > 62 THEN RAISE EXCEPTION 'نطاق التاريخ غير صالح'; END IF;
   RETURN jsonb_build_object('today',school_today(),
    'rows',coalesce((SELECT jsonb_agg(jsonb_build_object('id',s.id,'record_id',r.id,'ref_no',r.ref_no,'person',st.full_name,'session_date',s.session_date,'start_time',s.start_time,'place',s.place,'status',s.status,'mode',s.mode,'group_id',s.group_id,'topic',s.topic,'activity',s.activity) ORDER BY s.session_date,s.start_time NULLS LAST,s.group_id,st.full_name)

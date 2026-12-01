@@ -65,7 +65,7 @@
 | الشؤون التعليمية | المقررات | `courses` | منفّذ ومختَبَر | ds.api.courses | _api_rows_all:courses |
 | الشؤون التعليمية | إسناد المعلمين | `teacher_assignments` | منفّذ ومختَبَر | ds.api.teacher_assignments | _api_rows_all:teacher_assignments |
 | الشؤون التعليمية | الجداول الدراسية المعتمدة | `timetables` | منفّذ ومختَبَر | ds.api.timetables | _api_rows_all:timetables |
-| الشؤون ا��تع��يمية | حصص الجداول المعتمدة | `timetable_slots` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
+| الشؤون التعليمية | حصص الجداول المعتمدة | `timetable_slots` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | الشؤون التعليمية | قاعات الجدول المدرسي | `schedule_rooms` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | الشؤون التعليمية | حصص الانتظار | `substitutions` | منفّذ ومختَبَر | ds.api.substitutions | _api_rows_all:substitutions |
 | الشؤون التعليمية | الفصول الرقمية | `classrooms` | مستبعد | — | محتوى الفصول الرقمية خاص بالمشاركين |
@@ -207,7 +207,7 @@
 | قرب انتهاء عقد موظف (`hr.contract.expiring`) | hr_contract_alerts_tick |
 | قرب انتهاء وثيقة موظف (`hr.document.expiring`) | hr_doc_alerts_tick |
 | تقديم طلب إجازة (`hr.leave.requested`) | مسار الإجازات يُشعر المدير |
-| إنشاء طلب صيانة (`mt.request.created`) | mt_events يُشعر المسؤول |
+| إنشا�� طلب صيانة (`mt.request.created`) | mt_events يُشعر المسؤول |
 | تغيير حالة طلب صيانة (`mt.request.status`) | قائم |
 | اجتماع قادم (`adm.meeting.upcoming`) | adm_daily_reminders |
 | طلب شراء بانتظار الاعتماد (`pc.request.pending`) | pc_alerts_tick (ساعيًا) |

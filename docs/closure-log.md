@@ -857,7 +857,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - رسالة تجريبية واحدة بيانات وهمية إلى رقم وافق عليه المستخدم: قبلها WATI ووصلت وأكد المستخدم صحة القيم.
 - التحديثات غير المرسلة التي تجاوزتها حالة أحدث تُعلَّم superseded وتُسجَّل في سجل الطلب.
 - متبقٍّ: تحديث طلب تجريبي من داخل النظام.
-- اختبار من داخل النظام (EV-2611-B6172B، حُذف بعده): استلام ثم قبول → أُرسلت رسالة القبول ف��ط (accepted)، الاستلام superseded، إعادة التشغيل لم ترسل شيئًا، تكرار القبول رُفض؛ السجل: notify sent/superseded.
+- اختبار من داخل النظام (EV-2611-B6172B، حُذف بعده): استلام ثم قبول → أُرسلت رسالة القبول فقط (accepted)، الاستلام superseded، إعادة التشغيل لم ترسل شيئًا، تكرار القبول رُفض؛ السجل: notify sent/superseded.
 
 ## 2026-11-08 — إدارة الأشخاص P1–P2
 - تصنيفات وظيفية للمؤسسة (hr_job_categories) على تعيينات الموارد البشرية؛ لا تمنح دورًا أو صلاحية. الاسم المعروض لكل الفئات بفرادة على مستوى المؤسسة (person_display_names). people1-e2e 28/28؛ فحص متصفح لمالك المجموعة (التصنيفات، معاينة الأسماء) بلا أخطاء.
@@ -1027,7 +1027,7 @@ Prepared an independent branch from main 9f85725db0b7b2ace8bd8174d975168dfc1e5fa
 
 Added service-only scoped account/event claims, independent database message namespaces, historical queue cutoff, an authenticated per-application decision flush, and a capability-protected organization worker. Matched the three existing WATI templates. Isolated acceptance passed for one account message, one event receipt, ID OTP and single-use verification, in-scope meeting token, and Sanad response; three callback/worker acceptance checks passed separately. User confirmed OTP receipt and actual Agora browser join/leave; no microphone/camera capture was requested. No cloud settings, existing job schedules, deployed runtime or production message queues were changed. The separately authorized real VPS group/bootstrap used the current data model and is excluded from repository artifacts. See docs/vps-integrations-review.md for release prerequisites and limits.
 
-## Auth hook compatibility before deployment ��� 2026-11-13
+## Auth hook compatibility before deployment — 2026-11-13
 
 The pinned production GoTrue image rejected the reference HTTP URI using the ordinary app service name. Added a dedicated internal Auth/app network with the supported local hostname, phone enabled and SMS auto-confirm disabled. A fresh isolated database, synthetic user and signed hook stub passed native POST /otp (HTTP 200), including signature and OTP presence checks; no production rows or provider calls. Temporary QA containers/network were removed. This correction changes runtime references only; production services, cloud settings and jobs remain unchanged pending coordinated deployment.
 
@@ -1182,7 +1182,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## 2026-11-17 — Permissions tree completed (prompt-467)
 - Tree groups and order now mirror the side menu (11 groups); unknown future sections go to «أقسام أخرى», never hidden.
-- Fixed: «التوجيه الطلابي» / «رعاية الموهوبين» / «الخطط ا��علاجية» were listed but every grant was rejected («صلاحية غير مدعومة»); actions now have Arabic names and branch/org scopes.
+- Fixed: «التوجيه الطلابي» / «رعاية الموهوبي��» / «الخطط ا��علاجية» were listed but every grant was rejected («صلاحية غير مدعومة»); actions now have Arabic names and branch/org scopes.
 - «الخريطة المدرسية» is its own section (عرض / إضافة / تعديل وحذف); role defaults unchanged from the documents section; menu item follows school_map.view.
 - «الإشراف التربوي» shows as an explained, locked card: its delegations stay inside the section (owner-only, branch/form/time scoped).
 - Evidence: scripts/perm8-e2e.ts 20/20, perm7-e2e 20/20, perm5-e2e 19/20 (check 20 expects platform admins blocked from perm_effective — contradicts the platform-admin-acts-as-owner rule; untouched by this change), vitest perm-order 5/5 + perm-tree 4/4, browser check as an isolated owner (test org removed).
@@ -1260,7 +1260,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - School workspace light-mode `--sidebar` set to #F7F4ED (same as page background). Dark mode and owner/platform interfaces unchanged. Status: منفّذ ومختَبَر (computed color checked in browser).
 
 ## prompt-509 — لوحة المدرسة والتنقل والقبول
-- منفّذ ومختَبَر (معاينة ببيانات محاكاة + اختبارات وحدات): المراحل/الصفوف/العام في طلب القبول من الهيكل الأكاديمي؛ إزالة روابط الرجوع الداخلية؛ اسم المدرسة فقط في المبدّل؛ تبديل فرع مدير النظام يفتح لوحة الفرع مباشرة؛ تقويم أسبوعي؛ تبديل الواجبات/الاختبارات؛ «يحتاج إلى متابعة» مع ��لطلاب وتصفية الجنس وغياب الكادر → البدلاء بالمعلم والتاريخ.
+- منفّذ ومختَبَر (معاينة ببيانات محاكاة + اختبارات وحدات): المراحل/الصفوف/العام في طلب القبول من الهيكل الأكاديمي؛ إزالة روابط الرجوع الداخلية؛ اسم المدرسة فقط في المبدّل؛ تبديل فرع مدير النظام يفتح لوحة الفرع مباشرة؛ تق��يم أسبوعي؛ تبديل الواجبات/الاختبارات؛ «يحتاج إلى متابعة» مع ��لطلاب وتصفية الجنس وغياب الكادر → البدلاء بالمعلم والتاريخ.
 - منفّذ دون اختبار: dash_staff_absence على بيانات بصمة حقيقية (قاعدة الاختبار بلا ورديات).
 - صلاحية جديدة: مدير المدرسة ومن يدير المدرسة يرى أسماء الكادر الغائب/غير المبصم اليوم فقط (دون ملفات الموارد البشرية).
 

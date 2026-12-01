@@ -301,7 +301,7 @@ end $$;
 create or replace function public.cancel_substitution(_id uuid, _reason text) returns void language plpgsql security definer set search_path=public as $$
 declare x record; s record; u uuid; yr uuid; begin
   select * into x from substitutions where id=_id for update;
-  if x is null or not can_manage_school(x.school_id) then raise exception 'غير مصرح'; end if;
+  if x is null or not can_manage_school(x.school_id) then raise exception 'غير مص��ح'; end if;
   if x.status='cancelled' then return; end if;
   if coalesce(trim(_reason),'')='' then raise exception 'سبب الإلغاء مطلوب'; end if;
   update substitutions set status='cancelled', cancel_reason=_reason, cancelled_at=now() where id=_id;

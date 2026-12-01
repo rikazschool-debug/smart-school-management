@@ -63,7 +63,7 @@ begin
   return jsonb_build_object('address', _hr_addr_json(a, true));
 end $$;
 
--- ============ 2. Hourly permissions (استئذان): five branches, manager → HR, no pay/balance effect ============
+-- ============ 2. Hourly permissions (اس��ئذان): five branches, manager → HR, no pay/balance effect ============
 create table public.hr_perm_requests(
   id uuid primary key default gen_random_uuid(),
   org_id uuid not null references public.organizations(id) on delete cascade,

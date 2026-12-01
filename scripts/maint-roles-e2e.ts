@@ -51,7 +51,7 @@ try {
   await as(tro, "مس��ول حركة النقل بالمدرسة", [A]);
   check("6 transport officer: bus request+fleet, no school request, no execute", (await can(tro.c, A, "maint_bus", "request")) && (await can(tro.c, A, "maint_bus", "fleet"))
     && !(await can(tro.c, A, "maint_school", "request")) && !(await can(tro.c, A, "maint_bus", "execute")));
-  const sx = await owner.c.rpc("perm_assign", { _org: org, _user: st.id, _role: tpl("مسؤول صيانة مدا��س").id, _assign: true, _school_ids: [A], _limit: null, _reason: "x" });
+  const sx = await owner.c.rpc("perm_assign", { _org: org, _user: st.id, _role: tpl("مسؤول صيانة مدارس").id, _assign: true, _school_ids: [A], _limit: null, _reason: "x" });
   check("7 students cannot receive maintenance roles", !!sx.error);
   const esc = await m.c.rpc("perm_assign", { _org: org, _user: m.id, _role: tpl("مسؤول متابعة الصيانة").id, _assign: true, _school_ids: null, _limit: null, _reason: "x" });
   check("8 a maintenance officer cannot grant himself follow-up", !!esc.error);

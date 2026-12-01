@@ -75,7 +75,7 @@ DECLARE r gt_programs; n int;
 BEGIN
  SELECT * INTO r FROM gt_programs WHERE id=_id FOR UPDATE;
  IF NOT FOUND OR NOT private._gt_coord(r.school_id) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
- IF r.status<>'open' THEN RAISE EXCEPTION 'البرنامج غير مفت��ح'; END IF;
+ IF r.status<>'open' THEN RAISE EXCEPTION 'البرنامج غير مفتوح'; END IF;
  WITH pick AS (
   SELECT s.id FROM students s WHERE s.school_id=r.school_id AND s.status='active' AND (
    s.id IN (SELECT (jsonb_array_elements_text(coalesce(_p->'students','[]')))::uuid)

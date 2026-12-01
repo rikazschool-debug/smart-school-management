@@ -26,7 +26,7 @@ describe("C‑Smart number", () => {
   });
   it("rejects duplicates inside the file", () => {
     const rs = validate("students", [row({ csmart_no: "1" }), row({ csmart_no: "1", national_id: "1012345679" }, 3)], lk());
-    expect(rs[1]!.errors).toContain("رقم C‑Smart مكرر ��ي الملف");
+    expect(rs[1]!.errors).toContain("رقم C‑Smart مكرر في الملف");
   });
   it("readiness needs ID, number and active status", () => {
     expect(studentReadiness({ national_id: "1", csmart_no: "2", status: "active" })).toEqual([]);

@@ -85,7 +85,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
       jsonb_build_object('key','ev_summary','label','الملخص والمؤشرات','parent','evaluation','actions',jsonb_build_array('view','export'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض الملخص والمؤشرات','export','تصدير الملخص (Excel/PDF)')),
       jsonb_build_object('key','ev_guardian','label','تقييمات أولياء الأمور','parent','evaluation','actions',jsonb_build_array('view','export'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض تقييمات أولياء الأمور وملفات الم��لمين','export','تصدير التقييمات'),'sensitive',true),
+        'labels',jsonb_build_object('view','عرض تقييمات أولياء الأمور وملفات المعلمين','export','تصدير التقييمات'),'sensitive',true),
       jsonb_build_object('key','ev_visits','label','الزيارات الصفية','parent','evaluation','actions',jsonb_build_array('view','execute','approve','edit'),'scopes',jsonb_build_array('assigned','branch','org'),
         'labels',jsonb_build_object('view','عرض الزيارات الصفية','execute','تنفيذ زيارات صفية','approve','اعتماد الزيارات أو إعادتها','edit','تصحيح زيارة معتمدة بسبب')),
       jsonb_build_object('key','ev_monthly','label','التقييم الشهري','parent','evaluation','actions',jsonb_build_array('view','execute','approve','edit','export'),'scopes',jsonb_build_array('branch','org'),
@@ -387,7 +387,7 @@ end $$;
 create or replace function public.ev_export_log(_org uuid, _what text) returns void language plpgsql security definer set search_path=public as $$
 declare sec text := case when _what like 'monthly%' then 'ev_monthly' when _what like 'summary%' then 'ev_summary' else 'ev_guardian' end;
 begin
-  if not (is_org_owner(_org) or _ev_org_read(_org) or exists(select 1 from schools s where s.org_id=_org and _ev_ok(s.id,sec,'export'))) then raise exception 'لا تملك صلاحية التصدير'; end if;
+  if not (is_org_owner(_org) or _ev_org_read(_org) or exists(select 1 from schools s where s.org_id=_org and _ev_ok(s.id,sec,'export'))) then raise exception 'لا تملك ص��احية التصدير'; end if;
   insert into ev_log(org_id,action,details) values(_org,'export',jsonb_build_object('what',_what));
 end $$;
 
