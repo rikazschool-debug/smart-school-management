@@ -128,7 +128,7 @@ begin
       {"key":"meeting_link","label":"رابط الاجتماع","type":"text","when":{"field":"delivery","in":["عن بعد","مدمج"]},"help":"رابط يبدأ بـ https فقط."},
       {"key":"trainer","label":"المدرب أو المقدم","type":"text"}]},
     {"title":"الاحتياج والأهداف","fields":[
-      {"key":"target","label":"الفئة المستهدفة والاحتياج","type":"textarea","required":true},
+      {"key":"target","label":"الفئة المستهدفة والاحتيا��","type":"textarea","required":true},
       {"key":"need_link","label":"الاحتياج المرتبط","type":"text","required":true,"help":"مرجع احتياج موثّق."},
       {"key":"goals","label":"ما الذي سيتعلمه المشاركون؟","type":"textarea","required":true,"example":"تصميم بطاقة خروج من ثلاثة أسئلة تكشف الفهم الخاطئ."}]},
     {"title":"المتابعة","fields":[

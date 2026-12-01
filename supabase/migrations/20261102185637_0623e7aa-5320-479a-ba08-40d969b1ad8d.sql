@@ -33,7 +33,7 @@ alter table public.teacher_loads enable row level security;
 create policy "loads read" on public.teacher_loads for select to authenticated using (staff_view(school_id) or can_manage_school(school_id) or teacher_id in (select my_teacher_ids()));
 create policy "loads write" on public.teacher_loads for all to authenticated using (can_manage_school(school_id)) with check (can_manage_school(school_id));
 create or replace function public._loads_trg() returns trigger language plpgsql security definer set search_path=public as $$ begin
-  if (select school_id from teachers where id=new.teacher_id) <> new.school_id or (select school_id from academic_years where id=new.year_id) <> new.school_id then raise exception 'المعلم أو السنة لا يتبعان المدرسة'; end if;
+  if (select school_id from teachers where id=new.teacher_id) <> new.school_id or (select school_id from academic_years where id=new.year_id) <> new.school_id then raise exception 'المعلم أو السن�� لا يتبعان المدرسة'; end if;
   if new.term_id is not null and (select year_id from terms where id=new.term_id) <> new.year_id then raise exception 'الفصل لا يتبع السنة'; end if;
   if new.daily_max > new.weekly_max then raise exception 'الحد اليومي أكبر من النصاب الأسبوعي'; end if;
   new.updated_at := now(); return new; end $$;

@@ -225,7 +225,7 @@ end $$;
 create or replace function public.hr_att_setup(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare staff boolean := _hr_at_any(_org,'view') or _hr_at_any(_org,'settings') or _hr_at_any(_org,'record');
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم ��سجيل الدخول'; end if;
   if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
   if not staff then raise exception 'غير مصرح'; end if;
   return jsonb_build_object(
