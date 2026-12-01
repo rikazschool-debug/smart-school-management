@@ -172,7 +172,7 @@ Status: implemented · server-tested · browser-tested · NOT published.
 - Not published.
 
 ## 2026-11-05 — P5 location punch + asset custody (prompt-143)
-Status: implemented · server-tested · browser-tested with simulated location · NOT published.
+Status: implemented �� server-tested · browser-tested with simulated location · NOT published.
 - Principal: no default HR section (base rule and principal template removed); principals keep «ملفي الوظيفي» like any employee; HR access only via explicit owner grant.
 - Location: per-school approved site (lat/lng, radius 20–2000 m, accuracy limit 5–500 m) set by owner or hr_attendance `settings`. Every mobile punch: live assignment at the chosen school, site configured, reading ≤60 s old and not in the future, accuracy within limit, distance within radius — else refused with the reason and a retry button. Location read once at the moment of punching; only school, distance and accuracy are stored. The old «require location» switch is superseded (location is always required).
 - Asset custody (devices, keys, …), separate from procurement cash custody (no existing asset register to reuse): item, category, serial (unique per org), branch; hand → employee acknowledgement → transfer / return / loss / damage with condition and note; one open custody per asset (DB unique index); open items shown in the employee file for end of service; employee sees own items only in «ملفي الوظيفي»; no automatic money effect.

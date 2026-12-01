@@ -94,7 +94,7 @@
 | المالية والمحاسبة | فواتير المصروفات | `procurement_expenses` | منفّذ ومختَبَر | ds.api.procurement_expenses | _api_rows_all:procurement_expenses |
 | المالية والمحاسبة | العهد المالية | `custodies` | منفّذ ومختَبَر | ds.api.custodies | _api_rows_all:custodies |
 | النقل المدرسي وصيانة المركبات | الباصات | `buses` | منفّذ ومختَبَر | ds.api.buses | _api_rows_all:buses |
-| النقل المدر��ي وصيانة المركبات | طلبات صيانة الباصات | `bus_maintenance` | مغطى بمصدر قائم | ds.maintenance | مرتبط عبر «صيانة المباني والمركبات» |
+| النقل المدرسي وصيانة المركبات | طلبات صيانة الباصات | `bus_maintenance` | مغطى بمصدر قائم | ds.maintenance | مرتبط عبر «صيانة المباني والمركبات» |
 | النقل المدرسي وصيانة المركبات | تصنيفات الصيانة | `maint_categories` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | إدارة صيانة المباني | طلبات صيانة المباني | `building_maintenance` | مغطى بمصدر قائم | ds.maintenance | مرتبط عبر «صيانة المباني والمركبات» |
 | الموارد البشرية | ملفات الموظفين | `hr_employees` | منفّذ ومختَبَر | ds.api.hr_employees | _api_rows_all:hr_employees |

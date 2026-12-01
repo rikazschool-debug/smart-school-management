@@ -517,7 +517,7 @@ const ar: Record<string, string> = {
   "ws22.pc.expense.25": "تاريخ الفاتورة",
   "ws22.pc.expense.26": "بدون",
   "ws22.pc.expense.27": "الفرع المستفيد",
-  "ws22.pc.expense.28": "فرع العهدة",
+  "ws22.pc.expense.28": "فرع الع��دة",
   "ws22.pc.expense.29": " (سبب التصحيح — إلزامي)",
   "ws22.pc.expense.30": "البنود",
   "ws22.pc.expense.31": "بيان البند",
@@ -754,7 +754,7 @@ const ar: Record<string, string> = {
   "ws22.pc.requests.34": "رفع إثبات الصرف",
   "ws22.pc.requests.35": "تأكيد صرف تعزيز {amount} إلى {holder}؟",
   "ws22.pc.requests.36": "سُجّل صرف التعزيز",
-  "ws22.pc.requests.37": " بمبلغ {amount}",
+  "ws22.pc.requests.37": " بم��لغ {amount}",
   "ws22.pc.requests.38": "اعتماد {kind} {ref}{amount}؟",
   "ws22.pc.requests.39": "الطلبات",
   "ws22.pc.requests.40": " (عجز)",
@@ -959,7 +959,7 @@ const ar: Record<string, string> = {
   "ws22.rt.maintenance.1": "إدارة العقارات وصيانة المباني — ركاز",
   "ws22.rt.maintenance.2": "طلبات صيانة المدارس ومتابعتها حتى اعتماد الإنجاز.",
   "ws22.rt.busmaintenance.1": "إدارة المواصلات وصيانة المركبات — ركاز",
-  "ws22.rt.busmaintenance.2": "سجلات الباصات وحالة التشغيل وطلبات صيانتها.",
+  "ws22.rt.busmaintenance.2": "سجلات الباصات وحالة ا��تشغيل وطلبات صيانتها.",
 };
 const en: Record<string, string> = {
   "ws22.mt.needpanel.1": "Draft with the principal",

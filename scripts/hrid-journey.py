@@ -41,7 +41,7 @@ async def main():
         await p.uncheck("#hp-has_licence"); await p.wait_for_timeout(300)
         check("add screen: licence fields hide when unticked", await p.locator("#hp-licence_type").count() == 0)
         await p.screenshot(path=SH + "id1_none.png")
-        await p.get_by_role("button", name="حفظ ملف الموظف بلا حساب").click(); await p.wait_for_timeout(4000)
+        await p.get_by_role("button", name="حفظ ملف المو��ف بلا حساب").click(); await p.wait_for_timeout(4000)
         r = db("const e=(await a.from('hr_employees').select('id,national_id,user_id').eq('org_id',org).eq('full_name','نورة بنت سعد بلا هوية')).data; const pr=e?.[0]?(await a.from('hr_employee_profile').select('*').eq('employee_id',e[0].id)).data:null; console.log(JSON.stringify({e,pr}));")
         e = (r or {}).get("e") or []
         check("employee without ID saved (no login, no number)", len(e) == 1 and not e[0]["national_id"] and not e[0]["user_id"], r)

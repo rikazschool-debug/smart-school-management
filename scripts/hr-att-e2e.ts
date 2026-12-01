@@ -114,7 +114,7 @@ try {
   const cT = await cor.c.rpc("hr_att_close", { _school: A, _date: today }); check("today cannot be closed", has(cT, "انقضائه"), cT.error);
   const cNo = await rec.c.rpc("hr_att_close", { _school: A, _date: "2026-11-01" }); check("close needs close permission", has(cNo, "غير مصرح"), cNo.error);
   const C3 = (await emp.c.rpc("hr_att_corr_request", { _org: org, _date: "2026-11-01", _kind: "punch", _at: T("2026-11-01", "07:00"), _reason: "x" })).data;
-  const cPend = await cor.c.rpc("hr_att_close", { _school: A, _date: "2026-11-01" }); check("pending corrections block close", has(cPend, "م��لقة"), cPend.error);
+  const cPend = await cor.c.rpc("hr_att_close", { _school: A, _date: "2026-11-01" }); check("pending corrections block close", has(cPend, "معلقة"), cPend.error);
   await emp.c.rpc("hr_att_corr_withdraw", { _id: C3 });
   const cl = await cor.c.rpc("hr_att_close", { _school: A, _date: "2026-11-01" }); check("close day", !cl.error, cl.error);
   const pc = await P(E, T("2026-11-01", "10:00"), "k9"); check("closed day refuses manual punch", has(pc, "مغلق"), pc.error);

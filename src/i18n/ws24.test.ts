@@ -17,7 +17,7 @@ describe("ws24 dictionary", () => {
     expect(translate("ws24.calls.700", { assignee: "Sara" }, "en")).toContain("Sara");
   });
   it("trv returns the stored Arabic value when no translation exists", () => {
-    expect(trv("نص غير موجود")).toBe("نص غير موجود");
+    expect(trv("نص غير ��وجود")).toBe("نص غير موجود");
     expect(trv("المالية")).toBe("المالية");
   });
 });

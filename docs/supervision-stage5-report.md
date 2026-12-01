@@ -79,7 +79,7 @@
 
 ### Evidence
 - /tmp/browser/sv449/dash.py (16 PASS): numerator/denominator equal listed rows, hours equal listed sessions, teachers see only own rows, supervisor scope ⊆ principal and limited to assigned branch, user without live assignment gets no supervision scope, other-branch principal refused, period limits, empty period gives «لا توجد بيانات» vs «لم يُقس», no guidance cases.
-- /tmp/browser/sv449/dashui.py: supervisor card 1 من 1 matches its one row, row opens the record, indicator print carries period and note; owner Excel matches server values (10 من 11, «لا توجد بيانات», 8); teacher at 390px shows «لا توجد بي��نات»/«لم يُقس», no overflow. Screenshot /mnt/documents/supervision-dashboard.png.
+- /tmp/browser/sv449/dashui.py: supervisor card 1 من 1 matches its one row, row opens the record, indicator print carries period and note; owner Excel matches server values (10 من 11, «لا توجد بيانات», 8); teacher at 390px shows «لا توجد بيانات»/«لم يُقس», no overflow. Screenshot /mnt/documents/supervision-dashboard.png.
 - Unit: src/test/supervision-dash.test.ts (5).
 
 ### Not verified

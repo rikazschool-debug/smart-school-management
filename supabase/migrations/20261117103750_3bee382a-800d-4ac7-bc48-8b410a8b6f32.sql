@@ -166,7 +166,7 @@ begin
       {"key":"source","label":"نوع المصدر","type":"select","required":true,"options":["داخلي","رسمي"],"help":"لا تُدمج نتائج داخلية مع رسمية في تحليل واحد."},
       {"key":"source_name","label":"اسم المصدر","type":"text","required":true},
       {"key":"period","label":"الفترة","type":"text","required":true},
-      {"key":"scope","label":"ا��نطاق (الصفوف/المواد)","type":"text","required":true}]},
+      {"key":"scope","label":"النطاق (الصفوف/المواد)","type":"text","required":true}]},
     {"title":"العينة والحدود","fields":[
       {"key":"sample","label":"العينة","type":"textarea","required":true,"example":"84 طالبًا مقيسًا من 90؛ 4 غائبون و2 معفيان (لا يُحتسبون صفرًا)."},
       {"key":"skills_map","label":"ربط النتائج بالمهارات","type":"select","required":true,"options":["يوجد ربط موثّق","لا يوجد ربط موثّق"]},
@@ -201,7 +201,7 @@ begin
 
   {"key":"bulletin","title":"النشرة التربوية",
    "purpose":"محتوى توعوي مهني مستقل عن التقرير الدوري، بمصدره وحقوق استخدامه.",
-   "acceptance":"هدف وجمهور ومحتوى ومصدر؛ المقتبس يحتاج إحالة وحقوق استخدام؛ لا تُنشر قبل الاعتماد ولا تُوصف بأنها معتمدة رسميًا.",
+   "acceptance":"هدف وجمهور ومحتوى ومصدر؛ المقتبس يحتاج إحالة وحقوق اس��خدام؛ لا تُنشر قبل الاعتماد ولا تُوصف بأنها معتمدة رسميًا.",
    "note":"نموذج داخلي من إعداد ركاز؛ النشرة نفسها «نموذج داخلي» ما لم تُرفق جهة رسمية اعتمادها.",
    "refs":[],
    "spec":{"approve":"principal","create":["supervisor"],"sections":[

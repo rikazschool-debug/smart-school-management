@@ -13,7 +13,7 @@ function Rich({ text }: { text: string }) {
     <div className="space-y-1 text-sm leading-7">
       {text.split("\n").map((line, i) => {
         const bullet = /^\s*[-*•]\s+/.test(line);
-        const body = line.replace(/^\s*[-*•]\s+/, "").replace(/^#+\s*/, "");
+        const body = line.replace(/^\s*[-*��]\s+/, "").replace(/^#+\s*/, "");
         const segs = body.split(/(\*\*[^*]+\*\*)/g).map((s, j) => (s.startsWith("**") && s.endsWith("**") ? <b key={j}>{s.slice(2, -2)}</b> : <span key={j}>{s}</span>));
         if (!body.trim()) return <div key={i} className="h-1" />;
         return bullet ? <p key={i} className="flex gap-2"><span className="text-primary">•</span><span className="min-w-0">{segs}</span></p> : <p key={i}>{segs}</p>;

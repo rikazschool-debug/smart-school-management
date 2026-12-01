@@ -39,7 +39,7 @@ export const shellEn: Dict = {
   // comm
   "رسائلي": "My messages", "الوارد": "Inbox", "محادثاتي الخاصة": "My private chats", "مجموعات الفصول": "Class groups", "إدارة المجموعات والإعدادات": "Manage groups & settings",
   "التواصل مع إدارة المدرسة": "Contact school administration", "راسل إدارة مدرستك أو المرشد الطلابي. مجموعة فصلك داخل الفصل الافتراضي.": "Message your school administration or counselor. Your class group is inside the virtual class.",
-  "التواصل مع المدرسة": "Contact the school", "إدارة مدرسة الابن والمرشد الطلابي والتعاميم الموجه�� إليك. مجموعات الفصول داخل الفصول الافتراضية.": "Your child's school administration, the counselor, and circulars addressed to you. Class groups are inside the virtual classes.",
+  "التواصل مع المدرسة": "Contact the school", "إدارة مدرسة الابن والمرشد الطلابي والتعاميم الموجهة إليك. مجموعات الفصول داخل الفصول الافتراضية.": "Your child's school administration, the counselor, and circulars addressed to you. Class groups are inside the virtual classes.",
   "لا يطّلع أحد على محادثة لست طرفًا فيها.": "No one can read a conversation you are not part of.",
   // nav desc
   "مساحة مهنية للكادر لتبادل الخبرات ومواد المكتبة الرقمية.": "A professional space for staff to share experience and digital library materials.",
@@ -83,7 +83,7 @@ export const shellEn: Dict = {
   "جارٍ…": "Working…", "تسجيل المؤسسة": "Register organization",
   // shared components
   "جارٍ التحميل…": "Loading…", "إعادة المحاولة": "Try again", "ليست لديك صلاحية لهذه الصفحة في السياق الحالي.": "You do not have permission for this page in the current context.",
-  "بدّل الدور أو المدرسة من الشريط العلوي.": "Switch role or school from the top bar.", "مطلوب ت��ضيح": "Details required", "تأكيد الإجراء": "Confirm action", "ثلاثة أحرف على الأقل.": "At least three characters.",
+  "بدّل الدور أو المدرسة من الشريط العلوي.": "Switch role or school from the top bar.", "مطلوب ت��ضيح": "Details required", "تأكيد الإجراء": "Confirm action", "ثل��ثة أحرف على الأقل.": "At least three characters.",
   "إلغاء": "Cancel", "تأكيد": "Confirm", "طي": "Collapse", "فتح": "Expand", "اضغط لفتح القسم": "Tap to open the section", "إشعار جديد": "new notification", "في": "in",
   "بحث": "Search", "لا توجد سجلات للتصدير": "No records to export", "تعذر التصدير، حاول مرة أخرى": "Export failed, try again", "الكل": "All", "مسح الفلاتر": "Clear filters", "نتيجة": "results",
   "تنزيل PDF": "Download PDF", "تعذر جلب السجلات للتصدير": "Could not fetch records to export", "غير مقروء": "unread", "دعوة": "Invite", "طلب حساب من المالك": "Request account from owner",

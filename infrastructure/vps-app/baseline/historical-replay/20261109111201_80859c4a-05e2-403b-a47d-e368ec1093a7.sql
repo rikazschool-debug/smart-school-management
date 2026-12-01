@@ -64,4 +64,4 @@ from public.organizations
 where id = 'a9a4b7e2-ab44-4bcf-a1bf-ebce6489f074'
 on conflict (org_id,number) do update
 set school_id=null,
-    label=coalesce(mq_numbers.label,'رقم مشترك لكل الفروع');
+    label=coalesce(mq_numbers.label,'رقم م��ترك لكل الفروع');

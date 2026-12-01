@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { setLanguage, useLang, useT } from "@/i18n";
 import { useTheme, useToggleTheme } from "@/theme";
 
-/** مفتاحا المظ��ر واللغة: يستعمل في ترويسة التطبيق وصفحة الدخول. */
+/** مفتاحا المظهر واللغة: يستعمل في ترويسة التطبيق وصفحة الدخول. */
 export function PrefToggles({ outline = false }: { outline?: boolean }) {
   const t = useT();
   const theme = useTheme();

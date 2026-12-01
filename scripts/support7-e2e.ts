@@ -32,7 +32,7 @@ const co = (await owner.rpc("support_caps", { _org: org })).data as any;
 check("4 owner holds every action on all branches", co?.view?.length >= 4 && co.transfer.length === co.view.length && co.settings === true, co);
 
 // ticket by owner in S1 assigned to t1
-const T = (await owner.rpc("support_open", { _school: S1, _title: "صيانة الشبكة", _body: "الشبكة في المبنى ب منقطعة", _assignee: id.t1, _client_key: crypto.randomUUID() })).data as string;
+const T = (await owner.rpc("support_open", { _school: S1, _title: "صيانة ال��بكة", _body: "الشبكة في المبنى ب منقطعة", _assignee: id.t1, _client_key: crypto.randomUUID() })).data as string;
 check("5 a1 cannot read the ticket before any grant", !!(await a1.rpc("support_get", { _ticket: T })).error);
 
 // grant a1 view only

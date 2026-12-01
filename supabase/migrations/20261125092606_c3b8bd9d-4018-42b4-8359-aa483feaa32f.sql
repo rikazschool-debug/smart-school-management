@@ -39,7 +39,7 @@ begin
     end if;
   end if;
   if out is null and _idem is not null and op in ('create', 'update') then
-    if _idem !~ '^[A-Za-z0-9_.:-]{8,100}$' then out := _api_err(400, 'bad_idempotency_key', 'Idempotency-Key: م�� 8 إلى 100 خانة (حروف إنجليزية وأرقام و _ . : -)');
+    if _idem !~ '^[A-Za-z0-9_.:-]{8,100}$' then out := _api_err(400, 'bad_idempotency_key', 'Idempotency-Key: من 8 إلى 100 خانة (حروف إنجليزية وأرقام و _ . : -)');
     else
       h := encode(digest(_method || ' ' || array_to_string(_path, '/') || ' ' || coalesce(_body::text, ''), 'sha256'), 'hex');
       insert into api_idem(key_id, idem_key, req_hash) values (k.id, _idem, h) on conflict do nothing;

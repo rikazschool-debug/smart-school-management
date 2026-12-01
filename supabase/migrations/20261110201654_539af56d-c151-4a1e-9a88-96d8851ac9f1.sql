@@ -40,7 +40,7 @@ alter table public.health_log enable row level security;
 -- permission tree section
 create or replace function public._perm_catalog_v16() returns jsonb language sql stable security definer set search_path to 'public' as $$
   select jsonb_set(b, '{sections}', (b->'sections') || jsonb_build_array(
-    jsonb_build_object('key','health','label','الصحة المدرسية — الملف الصحي للطلاب','parent','school_admin',
+    jsonb_build_object('key','health','label','الصحة المدرسية — المل�� الصحي للطلاب','parent','school_admin',
       'actions',jsonb_build_array('view','record','manage','export'),'scopes',jsonb_build_array('branch'),
       'labels',jsonb_build_object('view','عرض الملفات الصحية لطلاب الفرع','record','تسجيل أحداث العيادة (زيارة، إعطاء دواء، إصابة، تحويل…)',
         'manage','تعديل البطاقة الصحية والأمراض والأدوية','export','تصدير وطباعة الكشوف الصحية'))))

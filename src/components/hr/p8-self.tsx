@@ -61,7 +61,7 @@ export function MyPerformance({ org }: { org: string }) {
   if (!d.enabled) return <EmptyState title={tr("p8.40")} />;
   if (!d.items.length) return <EmptyState title={tr("p8.41")} hint={tr("p8.42")} />;
   return (
-    <div className="space-y-3">{d.items.map((r) => <Section key={r.id} title={`${r.cycle}: ${r.total ?? "��"} / 100`} desc={tr("p8.43", { period_start: r.period_start, period_end: r.period_end, p: new Date(r.published_at).toLocaleDateString(localeOf()) })}>
+    <div className="space-y-3">{d.items.map((r) => <Section key={r.id} title={`${r.cycle}: ${r.total ?? "—"} / 100`} desc={tr("p8.43", { period_start: r.period_start, period_end: r.period_end, p: new Date(r.published_at).toLocaleDateString(localeOf()) })}>
       <table className="w-full text-sm"><tbody>{r.criteria.map((c) => <tr key={c.key} className="border-t"><td className="py-1">{c.label}</td><td className="text-center">{r.scores?.[c.key] != null ? `${r.scores[c.key]} / ${c.max}` : "—"}</td></tr>)}</tbody></table>
       {r.comments && <p className="mt-2 rounded bg-secondary/40 p-2 text-sm">{r.comments}</p>}
       {r.status === "acknowledged" && <p className="mt-2 text-sm text-success">{tr("p8.4")}</p>}

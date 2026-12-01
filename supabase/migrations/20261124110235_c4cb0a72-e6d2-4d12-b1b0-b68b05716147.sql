@@ -268,7 +268,7 @@ create function public.sf_discount_apply(_student uuid,_discount uuid,_obligatio
  if cardinality(_obligations)=0 or cardinality(_obligations)>4 or exists(select 1 from unnest(_obligations) x where not exists(select 1 from sf_obligations where id=x and student_id=_student)) then raise exception 'اختر مستحقات الطالب'; end if;
  for b in select id from sf_obligations where id=any(_obligations) order by term,kind,id loop
   if exists(select 1 from sf_applied where obligation_id=b.id and discount_id=_discount) then raise exception 'الخصم مطبق مسبقاً أو مستثنى'; end if;
-  if _sf_discount_amount(b.id,_discount) is null then raise exception 'الخصم غير متاح أو يخالف شروط الجمع'; end if;
+  if _sf_discount_amount(b.id,_discount) is null then raise exception 'الخصم غير متاح أو يخالف ش��وط الجمع'; end if;
   perform _sf_apply(b.id,_discount);
  end loop; end$$;
 create function public.sf_override(_student uuid,_action text,_id uuid,_amount numeric,_reason text) returns void language plpgsql security definer set search_path=public as $$
