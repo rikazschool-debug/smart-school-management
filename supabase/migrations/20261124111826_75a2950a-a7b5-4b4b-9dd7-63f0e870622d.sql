@@ -62,7 +62,7 @@ create function public.sf_bulk_preview(_school uuid,_year uuid,_grade uuid defau
   'existing',(select count(*) from jsonb_array_elements(rows) x where x->>'state' in('exists','partial')),
   'no_price',(select count(*) from jsonb_array_elements(rows) x where x->>'state'='no_price'),
   'new_total',(select coalesce(sum((x->>'price')::numeric),0)::text from jsonb_array_elements(rows) x where x->>'state'='new'),
-  'note','الخصومات التلقائية تُحسب عند ا��إنشاء وتظهر في ملف كل طالب.'); end$$;
+  'note','الخصومات التلقائية تُحسب عند الإنشاء وتظهر في ملف كل طالب.'); end$$;
 
 create function public.sf_bulk_apply(_school uuid,_year uuid,_grade uuid default null,_students uuid[] default null) returns jsonb language plpgsql security definer set search_path=public as $$
  declare r record; n integer; created integer:=0; students_n integer:=0; begin
@@ -132,7 +132,7 @@ revoke all on function public._perm_catalog_v_sf() from public, anon, authentica
 grant execute on function public._perm_catalog_v_sf() to service_role;
 create function public.perm_catalog() returns jsonb language sql stable security definer set search_path=public as $$
  with b as (select _perm_catalog_v_sf() c offset 0)
- select jsonb_set(c,'{sections}',(select coalesce(jsonb_agg(case when s->>'key'='accounting_info' then s||jsonb_build_object('locked_reason','المحاسبة العامة تبقى في وافق؛ رسوم الطلاب تُمنح من «رسوم الطلاب والنقل».') else s end),'[]') from jsonb_array_elements(c->'sections') s)
+ select jsonb_set(c,'{sections}',(select coalesce(jsonb_agg(case when s->>'key'='accounting_info' then s||jsonb_build_object('locked_reason','��لمحاسبة العامة تبقى في وافق؛ رسوم الطلاب تُمنح من «رسوم الطلاب والنقل».') else s end),'[]') from jsonb_array_elements(c->'sections') s)
   || $j$[{"key":"student_finance","label":"رسوم الطلاب والنقل","parent":"finance","actions":["view","collect","discount","transport","export"],"scopes":["branch","org"],
   "labels":{"view":"عرض الحسابات المالية للطلاب","collect":"تسجيل السداد","discount":"تطبيق الخصومات المعتمدة","transport":"تسجيل اشتراكات النقل","export":"كشوف الحساب والتصدير"}}]$j$::jsonb) from b $$;
 

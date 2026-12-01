@@ -25,7 +25,7 @@ begin
       select distinct on (m.user_id) m.user_id, s.name sn from memberships m join schools s on s.id=m.school_id
       where s.org_id=o and m.is_active and m.role not in ('student','guardian') order by m.user_id, s.name) x
       left join lateral (
-        select a.job_title, case when a.school_id is null then 'الإدارة المركزية' else hs.name end hs
+        select a.job_title, case when a.school_id is null then 'الإدارة ا��مركزية' else hs.name end hs
         from hr_employees e join hr_assignments a on a.employee_id=e.id left join schools hs on hs.id=a.school_id
         where e.user_id=x.user_id and e.org_id=o and a.is_primary and a.start_date<=current_date and (a.end_date is null or a.end_date>=current_date)
         order by a.start_date desc limit 1) h on true), '[]'::jsonb),

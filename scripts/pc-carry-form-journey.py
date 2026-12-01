@@ -41,7 +41,7 @@ async def main():
         # custom invoice field: owner adds + publishes v1
         await go(ow,"/app/procurement?tab=settings")
         await ow.get_by_role("button",name="حقل").click(); await ow.wait_for_timeout(400)
-        await ow.get_by_label("اسم الحق��").last.fill("رقم أمر العمل")
+        await ow.get_by_label("اسم الحقل").last.fill("رقم أمر العمل")
         row=ow.get_by_label("اسم الحقل").last.locator("xpath=..")
         await row.get_by_label("إلزامي").check()
         await ow.screenshot(path=str(S/"5_form_builder.png"))

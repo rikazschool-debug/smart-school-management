@@ -8,7 +8,7 @@ declare cid uuid; org uuid := coalesce(school_org(_school), _org); owner uuid :=
     or (_school is not null and _group_type='department' and _department is not null
         and coalesce((select dept_head_groups from comm_settings where school_id=_school), false)
         and exists(select 1 from memberships m where m.user_id=auth.uid() and m.school_id=_school and m.is_active and m.role='dept_head' and m.department_id=_department));
-  if not allowed then raise exception 'ليست لديك صلاحية إنشاء مجموعة في هذا النطاق'; end if;
+  if not allowed then raise exception 'ليست لديك صلاح��ة إنشاء مجموعة في هذا النطاق'; end if;
   if length(btrim(coalesce(_title,''))) < 2 then raise exception 'اسم المجموعة مطلوب'; end if;
   if _membership_mode='derived' and (_department is null or _school is null) then raise exception 'العضوية المشتقة تتطلب قسمًا داخل مدرسة'; end if;
   if _department is not null and not exists(select 1 from departments d where d.id=_department and d.school_id=_school) then raise exception 'القسم لا يتبع هذه المدرسة'; end if;

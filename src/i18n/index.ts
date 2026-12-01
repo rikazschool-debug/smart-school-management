@@ -12,7 +12,7 @@ export function initLanguage(): Lang {
   try {
     const v = typeof localStorage !== "undefined" ? localStorage.getItem(KEY) : null;
     if (isLang(v)) l = v;
-  } catch { /* العرب��ة افتراضيًا */ }
+  } catch { /* العربية افتراضيًا */ }
   setLangMemory(l);
   applyDirection(l);
   return l;

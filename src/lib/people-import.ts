@@ -329,7 +329,7 @@ export function validate(kind: PKind, rows: RawRow[], lk: Lookups): CheckedRow[]
       if (cs) {
         const prev = seenCs.get(csmartKey(cs));
         if (prev === cs) e.push("رقم C‑Smart مكرر في الملف");
-        else if (prev) e.push(`تعا��ض: ��قم C‑Smart «${cs}» يختلف عن «${prev}» في الملف بحالة الحروف فقط — لا يُعدّان رقمًا واحدًا ولا رقمين مختلفين حتى تُعتمد مواصفات C‑Smart`);
+        else if (prev) e.push(`تعارض: رقم C‑Smart «${cs}» يختلف عن «${prev}» في الملف بحالة الحروف فقط — لا يُعدّان رقمًا واحدًا ولا رقمين مختلفين حتى تُعتمد مواصفات C‑Smart`);
         else seenCs.set(csmartKey(cs), cs);
       }
       const byNid = nid ? lk.existingIds.get(nid) : undefined, byCs = cs ? lk.existingCsmart?.get(csmartKey(cs)) : undefined;
@@ -364,7 +364,7 @@ export function validate(kind: PKind, rows: RawRow[], lk: Lookups): CheckedRow[]
         const gp = normPhone(gPhoneRaw);
         if (!gName) e.push("اسم ولي الأمر مطلوب");
         // name + ID required; the mobile is optional (without it the guardian's login waits as «بيانات ناقصة»)
-        if (gPhoneRaw.trim() && !gp) e.push("جوال ولي الأمر غير صالح (05XXXXXXXX)");
+        if (gPhoneRaw.trim() && !gp) e.push("��وال ولي الأمر غير صالح (05XXXXXXXX)");
         if (!gId) e.push("هوية ولي الأمر مطلوبة");
         else if (!isNationalId(gId)) e.push("هوية ولي الأمر 10 أرقام");
         data["guardian_name"] = gName || null; data["guardian_phone"] = gp; data["guardian_id"] = gId || null;

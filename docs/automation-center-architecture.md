@@ -34,7 +34,7 @@
 
 ### 1.2 المهام المجدولة الفعلية (`cron.job`)
 
-| المهمة | الجدول (UTC) | الدالة | متوسط/أقصى زمن (48 س��عة) |
+| المهمة | الجدول (UTC) | الدالة | متوسط/أقصى زمن (48 ساعة) |
 |---|---|---|---|
 | rikaz-attendance-tick | `*/10 * * * *` | `att_tick()` — إقفال الحضور وإشعار أولياء الأمور `_att_notify_guardians` | 46 / 212 ms |
 | rikaz-homework-tick | `*/15 * * * *` | `hw_tick(); support_sla_tick(); ev_monthly_tick(); mq_followup_tick();` | 52 / 717 ms |
@@ -143,7 +143,7 @@
 | مالية الطلاب | `sf_events`, `sf_receipts`, `sf_collections` | الاستحقاق، المتأخرات | إشعار داخلي للمالية | سند، خصم، إعادة تسعير | **أي تحصيل/عكس/خصم/ترحيل/وافق** | `sf_due_tick` (08:30)، `_sf_*_notify_trg` — لا يُكرر |
 | الموارد البشرية | `hr_events` | انتهاء عقد/وثيقة/تأمين | إشعار HR | الإجازات والرواتب | أي تعديل رواتب | `hr_contract/doc/in_alerts_tick` |
 | القبول والتسجيل | `ad_events`, `ad_applications` | حالة الطلب، مدة الانتظار | إشعار مسؤول القبول | القبول/الرفض | إنشاء طالب أو حساب | `ad_alerts_tick`, `_ad_notify` |
-| الفعاليات | `evt_log`, `evt_applications` | — | إشعار المنظم | الموافقة على المشارك | إرسال واتساب | `evt_outbox` |
+| الفعا��يات | `evt_log`, `evt_applications` | — | إشعار المنظم | الموافقة على المشارك | إرسال واتساب | `evt_outbox` |
 | التعاميم والإشعارات المركزية | `bc_notices`, `circular_*` | عدم الإقرار | تذكير إقرار داخلي | النشر | النشر التلقائي | `remind_circular_ack` |
 | خدمة العملاء والمحادثات | `support_events`, `wa_webhook_events` | SLA | تصعيد داخلي | — | رسالة واتساب جديدة | `support_sla_tick`, `cs_auto_rules` |
 | زيارات أولياء الأمور/التقييم | `gv_events`, `cv_events`, `ev_*` | — | إشعار | — | كشف تقييم فردي | `gv_expire_due`, `ev_monthly_tick` |

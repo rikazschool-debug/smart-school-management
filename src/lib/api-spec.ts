@@ -51,7 +51,7 @@ export function buildOpenApi(cat: SpecRes[], base: string) {
     servers: [{ url: base }],
     security: [{ bearer: [] }],
     components: {
-      securitySchemes: { bearer: { type: "http", scheme: "bearer", description: "rk_live_… أو rk_test_…" } },
+      securitySchemes: { bearer: { type: "http", scheme: "bearer", description: "rk_live_… ��و rk_test_…" } },
       schemas: { Error: { type: "object", properties: { error: { type: "object", properties: { code: { type: "string" }, message: { type: "string" } } } } }, ...Object.fromEntries(cat.map((r) => [r.key, schemaOf(r.fields)])) },
     },
     paths,

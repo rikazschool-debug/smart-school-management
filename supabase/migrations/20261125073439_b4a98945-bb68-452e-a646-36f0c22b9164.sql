@@ -47,7 +47,7 @@ declare n text;
 begin
   if not _wa_can(_org) then raise exception 'إدارة الوسوم لمدير النظام فقط' using errcode='42501'; end if;
   delete from wa_tag_defs where id=_id and org_id=_org returning name into n;
-  if n is null then raise exception 'الوسم غير موجود'; end if;
+  if n is null then raise exception 'الوسم ��ير موجود'; end if;
   delete from wa_conv_tags where org_id=_org and name=n;
   insert into access_audit(org_id, actor, action, after, reason) values (_org, auth.uid(), 'wa_tagdef_delete', jsonb_build_object('id',_id,'name',n), null);
 end $$;
