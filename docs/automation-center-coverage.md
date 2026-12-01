@@ -22,7 +22,7 @@
 | academic_setup | المراحل (`academic_stages`) | school | مستثنى | — | إعداد أكاديمي ثابت |
 | academic_setup | المواد (`academic_subjects`) | school | مستثنى | — | إعداد أكاديمي ثابت |
 | academic_setup | الفصول الدراسية (`academic_terms`) | school | مستثنى | — | إعداد أكاديمي ثابت |
-| academic_setup | السنوات الدراسية (`academic_years`) | school | مستثنى | — | إعداد أكاديمي ثابت |
+| academic_setup | السنوات الدراسية (`academic_years`) | school | مستثنى | — | إعداد ��كاديمي ثابت |
 | admin_workspace | نماذج الطلبات (`admin_forms`) | school | مستثنى | — | إعداد نماذج؛ الحدث في الطلبات الإدارية |
 | admin_workspace | الطلبات الإدارية (`admin_requests`) | school | مرتبط | `adm.request.submitted` `adm.request.stale` |  |
 | admin_workspace | التكليفات الإدارية (`admin_tasks`) | school | مرتبط | `adm.task.due_soon` `adm.task.created` `adm.task.overdue` |  |
@@ -100,7 +100,7 @@
 | school_admin | الكادر التعليمي والإداري (`people_staff`) | school | مستثنى | — | يغطيه حدث الموظفين في الموارد البشرية |
 | school_admin | الخطط العلاجية (`remedial_plans`) | school | مرتبط | `edu.remedial.late` |  |
 | school_admin | النتائج (`results_info`) | school | مستثنى | ��� | أرشيف للقراءة فقط |
-| school_admin | الخريطة المدرسية (`school_map`) | school | م��تثنى | — | بيانات مرجعية |
+| school_admin | الخريطة المدرسية (`school_map`) | school | مستثنى | — | بيانات مرجعية |
 | school_admin | التوجيه الطلابي (`student_guidance`) | school | بانتظار الربط | `beh.violation.recorded` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | school_admin | الإشراف التربوي (`supervision_info`) | school | مستثنى | — | الإشراف بلا درجات رقمية؛ لا أتمتة تقييم |
 | support | التواصل — خدمة العملاء (`cs_comm`) | school | مستثنى | — | يغطيها حدث تأخر الرد في خدمة العملاء |
@@ -172,7 +172,7 @@
 | تسجيل طالب جديد (`people.student.created`) | people_family | `students` | trigger | فوري بعد حفظ المعاملة | sensitive | student | — | مرتبط ومختبَر |
 | تأخر تنفيذ خطة علاجية (`edu.remedial.late`) | remedial_plans | `edu_programs` | scan | حسب جدولة القاعدة | sensitive | program+end_date | — | مرتبط ومختبَر |
 | انتهاء التسجيل (`evt.registration.closed`) | evt_general | `evt_items` | scan | حسب جدولة القاعدة | normal | item | — | مرتبط ومختبَر |
-| اكتمال العدد المسموح (`evt.capacity.full`) | evt_general | `evt_applications` | trigger | فوري بعد حفظ المعاملة | normal | item | — | مرتبط ومختبَر |
+| اكتمال العدد المسموح (`evt.capacity.full`) | evt_general | `evt_applications` | trigger | فوري بعد حفظ المعام��ة | normal | item | — | مرتبط ومختبَر |
 | قرب انتهاء صلاحية مفتاح API (`api.key.expiring`) | _owner_integrations | `api_keys` | scan | حسب جدولة القاعدة | sensitive | key+expires_at | _api_alert جزئيًا | مرتبط ومختبَر |
 | فشل إرسال Webhook (`api.webhook.failed`) | _owner_integrations | `api_deliveries` | scan | حسب جدولة القاعدة | sensitive | org+day | — | مرتبط ومختبَر — الإرسال يبقى يدويًا |
 | تسكين الطالب (`people.student.placed`) | people_family | `enrollments (student_place)` | trigger | فوري | sensitive | enrollment_id | — | مرتبط ومختبَر |

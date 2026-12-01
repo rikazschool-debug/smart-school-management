@@ -31,7 +31,7 @@ declare org uuid; r text; t support_tickets; existing uuid; begin
   if length(trim(coalesce(_title,''))) < 3 then raise exception 'اكتب عنوانًا واضحًا'; end if;
   if length(trim(coalesce(_body,''))) < 5 then raise exception 'اكتب وصفًا للمشكلة'; end if;
   if _category is not null and not exists(select 1 from support_categories c where c.id=_category and c.is_active and c.org_id=org) then raise exception 'تصنيف غير صالح'; end if;
-  if _assignee is not null and not exists(select 1 from support_new_candidates(_school, null) c where c.user_id=_assignee) then raise exception 'لا يمكن الإسناد لهذ�� الشخص'; end if;
+  if _assignee is not null and not exists(select 1 from support_new_candidates(_school, null) c where c.user_id=_assignee) then raise exception 'لا يمكن الإسناد لهذا الشخص'; end if;
   insert into support_tickets(scope, org_id, school_id, requester, requester_role, category_id, title, body, priority, client_key, assignee, status)
     values ('school', org, _school, auth.uid(), r, _category, left(trim(_title),200), left(trim(_body),8000), _priority, _client_key, _assignee, case when _assignee is null then 'new' else 'in_progress' end) returning * into t;
   perform _support_event(t.id, 'created', null, t.status, jsonb_build_object('priority', _priority));
