@@ -120,7 +120,7 @@ try {
   await admin.from("hr_contracts").update({ ended_on: M0 + "-15" }).eq("employee_id", MT);
   await hr.c.rpc("hr_pay_run_act", { _id: R, _rev: r.rev, _action: "prepare", _reason: null, _ref: null });
   r = (await hr.c.rpc("hr_pay_run_get", { _id: R })).data;
-  const sb = await hr.c.rpc("hr_pay_run_act", { _id: R, _rev: r.rev, _action: "submit", _reason: null, _ref: null }); check("partial month blocks submission (no guessed proration)", has(sb, "موانع"), sb.error);
+  const sb = await hr.c.rpc("hr_pay_run_act", { _id: R, _rev: r.rev, _action: "submit", _reason: null, _ref: null }); check("partial month blocks submission (no guessed proration)", has(sb, "موا��ع"), sb.error);
   check("partial month without policy: held for review with service days", gl(r, MT).blockers.some((b: any) => b.code === "partial" && b.msg.includes("15 يوم")), gl(r, MT).blockers);
   const cf0 = await hr.c.rpc("hr_pay_line_resolve", { _run: R, _rev: r.rev, _emp: MT, _mode: "confirm", _reason: "صرف كامل" }); check("documented exception refused when the organisation does not allow it", has(cf0, "لا تسمح"), cf0.error);
   const exN = await hr.c.rpc("hr_pay_exception_set", { _org: org, _on: true, _reason: "x y z" }); check("only the owner allows partial-month exceptions", !!exN.error, exN.error);

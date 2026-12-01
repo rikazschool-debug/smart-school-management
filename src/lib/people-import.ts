@@ -383,7 +383,7 @@ export function validate(kind: PKind, rows: RawRow[], lk: Lookups): CheckedRow[]
       const ex = conflict ? undefined : byId ?? byPhone;
       if (ex) { out.existingId = ex; notes.push("المعلم موجود مسبقًا — لن يُكرر، يُستكمل الحساب"); }
       const em = (v["email"] ?? "").trim().toLowerCase();
-      if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) e.push("بريد غير ص��لح");
+      if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) e.push("بريد غير صالح");
       data["email"] = em || null; data["specialization"] = (v["specialization"] ?? "").trim() || null;
       const dn = norm(v["department"]);
       if (dn) { out.department_id = lk.departments.get(dn) ?? null; if (!out.department_id) e.push("القسم غير موجود"); }

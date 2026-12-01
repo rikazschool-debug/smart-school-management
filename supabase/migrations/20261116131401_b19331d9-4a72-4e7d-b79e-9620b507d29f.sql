@@ -108,7 +108,7 @@ DECLARE g edu_programs; why text:=trim(coalesce(_p->>'reason','')); oc text:=tri
     IF g.status NOT IN ('done','cancelled') THEN RAISE EXCEPTION 'البرنامج مفتوح'; END IF;
     IF length(why)<3 THEN RAISE EXCEPTION 'اكتب سبب إعادة الفتح'; END IF;
     UPDATE edu_programs SET status='in_progress',reason=why,rev=rev+1 WHERE id=_id;
-  ELSE RAISE EXCEPTION 'إجراء غير صالح'; END IF;
+  ELSE RAISE EXCEPTION 'إجراء غ��ر صالح'; END IF;
   INSERT INTO edu_program_events(program_id,action,details) VALUES(_id,_action,jsonb_build_object('from',g.status));
 END $$;
 

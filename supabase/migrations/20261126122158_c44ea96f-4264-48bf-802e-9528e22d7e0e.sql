@@ -38,7 +38,7 @@ INSERT INTO public.au_actions(code,label,enabled,side_effects,service,required,o
    array['template','purpose'],array['addressee','key','on_fail'],'high',true,'كما المحرك','مخرَج الخطوة','ready','القاعدة يعتمدها مدير النظام؛ الخطاب لا يصدر إلا بقرار بشري'),
  ('update_field','تحديث حقل مسموح',true,'حقل واحد من au_update_fields','RPC داخلي مع سجل القسم (_adm_log / _mt_ev)',
    array['field','value'],array['on_fail'],'medium',false,'كما المحرك','لا تغيير إن كانت القيمة نفسها','ready','حقول وقيم محددة فقط؛ لا مبالغ ولا حذف ولا صلاحيات'),
- ('wait_until','الانتظار حتى تحقق شرط أو قرار اعتماد',true,'none','au_jobs (مهمة متابعة دائمة)',
+ ('wait_until','الانتظار حتى تحقق شرط أو قرار اع��ماد',true,'none','au_jobs (مهمة متابعة دائمة)',
    array['when'],array['every_minutes','max_minutes','timeout'],'low',false,null,'مفتاح لكل جولة','ready','يُعاد قراءة السجل والمخرجات في كل جولة؛ مسار عند انتهاء المهلة')
 ON CONFLICT (code) DO NOTHING;
 UPDATE public.au_actions SET enabled=true, readiness='ready', required=array['title','source','share'], optional=array['fields','filter','notify','key','on_fail'],

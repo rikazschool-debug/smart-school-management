@@ -372,7 +372,7 @@ Pending-branch applications: owner or settings at org scope only. Platform can p
 | Action | Who (default) | Notes |
 |---|---|---|
 | employee | own active file | request (live day count), edit/resubmit while with manager or returned, cancel before decision or before start, extend/shorten approved leave (new request through the same chain), read own balances + ledger |
-| direct manager | manager_id of the employee's current assignment | first decision (approve → HR, return/reject need reason); sees «طلبات فريقي» only; no balances/settings |
+| direct manager | manager_id of the employee's current assignment | first decision (approve → HR, return/reject need reason); sees «طلب��ت فريقي» only; no balances/settings |
 | view | org owner; granted (branch/org) | request register + balances report in scope |
 | approve | granted | final HR approval, cancel approved leave, record early return; never own leave; not the same person who approved as manager |
 | balances | granted | annual grant (once per employee/type/year), adjustments with reason (idempotent key, never below zero); never own balance |
@@ -529,10 +529,10 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 - 2026-12-01: اعتمد المستخدم «عرض واختبار فقط» لربط واتي؛ لا استبدال للمفتاح من الصفحة، ولا تعديل للقيم السرية ضمن هذا القرار.
 
 - Support: new internal ticket assignment = owner or support.assign on that branch, branch staff only. In-call ticket = calls.link on chosen branch.
-- الوكيل والحضور والمواظبة (نوفمبر 2026): لا وصول افتراضي للحضور أو البوابة؛ مالك المجموعة يمنح العرض أو التسجيل أو المتابعة أو الاعتماد أو تشغيل البوابة كلًّا على حدة، لفرع أو للمجموعة.
+- الوكيل والحضور والمواظبة (نوفمبر 2026): لا وصول افتراضي للحضور أو البوابة؛ مالك المجموعة يمنح العرض أو التسجي�� أو المتابعة أو الاعتماد أو تشغيل البوابة كلًّا على حدة، لفرع أو للمجموعة.
 
 | ولي الأمر / الطالب | عرض بياناته (أو بيانات أبنائه المرتبطين) فقط؛ لا تعديل للسجلات المعروضة؛ إجراءاته الخاصة تحفظ ردًا/طلبًا مستقلًا |
-| مدير المدرسة | دليل «الكادر التعليمي والإداري» من ال��وارد البشرية للاطلاع فقط (بلا رواتب/هوية/مستندات/بنك) |
+| مدير المدرسة | دليل «الكادر التعليمي والإداري» من الموارد البشرية للاطلاع فقط (بلا رواتب/هوية/مستندات/بنك) |
 | الوكيل والأدوار المشابهة | «الكادر التعليمي» و«الطلاب» و«أولياء الأمور» وفق الصلاحيات الحالية؛ لا وصول للدليل الموحّد |
 | مدير المدرسة (افتراضي) | الكادر التعليمي والإداري + أولياء الأمور والطلاب: عرض وتصدير فقط؛ التعديل بمنح من المالك |
 
@@ -727,11 +727,11 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 | تحرير مسودة مشتركة | نعم | لا | لا | لا |
 | اقتراح تخصيص لفرعه (مسودة) | نعم | نعم | لا | لا |
 | اعتماد ونشر إصدار | نعم، ليس من أعدّه | لا | لا | لا |
-| «استخدام النموذج» | لنسخة معتمدة فقط وحسب دور الإنشاء | = | = بإسناد ساري | = |
+| «اس��خدام النموذج» | لنسخة معتمدة فقط وحسب دور الإنشاء | = | = بإسناد ساري | = |
 | قراءة البنود الداخلية في السجل | المعد/المتابع/المعتمد | نعم | المعد | لا (تُحذف في الخادم) |
 
 ### الخريطة المدرسية — prompt-465 (2026-11-17)
-- إزالة قسم صورة المبنى من العرض فقط؛ صلاحيات قراءة وتعديل المباني والغرف لم تتغير، ولا حذف للصور ال��حفوظة.
+- إزالة قسم صورة المبنى من العرض فقط؛ صلاحيات قراءة وتعديل المباني والغرف لم تتغير، ولا حذف للصور المحفوظة.
 2026-11-17 (mobile auth review only): Three bounded public HTTP login routes delegate to the existing service-only `_idl_*` proof and account-token flow shared with the web. No database/RLS/role grants or account creation were added. Staff/guardian portal checks and VPS/cloud delivery namespaces remain intact. Student credentials are national ID plus `students.csmart_no`, not a Supabase password. Nginx exact-route proposals remain unapplied; see docs/integrations/mobile-auth-overlay-20261117.md.
 
 ### school_map (الخريطة المدرسية) — independent since 2026-11-17
@@ -835,13 +835,13 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 |---|---|---|---|
 | الاجتماعات والقرارات / التعاميم / حركة البوابة | مدير النظام دائمًا؛ غيره بمنح صريح من مدير النظام فقط | استخدام بيانات القسم كمصدر في قواعد الأتمتة (قراءة) | تنظيم الاجتماعات، نشر التعاميم، تشغيل البوابة |
 
-- مسؤوليات المدرسة (محاسب/صيانة/نقل/موارد بشرية/وثائق) ومسؤول الوثيقة والمركبة: يحددها مدير النظام فقط، لموظف نشط في المدرسة نفسها، مع سجل. قوائم مستلمي الأتمتة: مدير النظام أو مفوَّض حي بصلاحية au_manage، أسماء ومسميات فقط.
+- مسؤوليات المدرسة (محاسب/صيانة/نقل/موارد بشرية/وثائق) ومسؤول الوثيقة والمركبة: يحددها مدير النظام فقط، لموظف نشط في المدرسة نفسها، مع سجل. قوائم مستلمي الأتمتة: مدير النظام أو مفوَّض حي بصلاحية au_manage، أسما�� ومسميات فقط.
 
 ### تقارير الأتمتة (au_reports، المرحلة D)
 | الإجراء | من |
 |---|---|
 | فتح تقرير أتمتة وتنزيله PDF/Excel | من شاركته القاعدة معه وما زال نشطًا ويملك قراءة مصدر التقرير، ومدير النظام |
-| إنشاء طلب صيانة / طلب خطاب / تحديث حقل آليًا | قاعدة معتمدة فقط، بصلاحية من اعتمدها لح��ة التنفيذ؛ طلب الخطاب لا يصدر آليًا ويراجعه شخص آخر |
+| إنشاء طلب صيانة / طلب خطاب / تحديث حقل آليًا | قاعدة معتمدة فقط، بصلاحية من اعتمدها لحظة التنفيذ؛ طلب الخطاب لا يصدر آليًا ويراجعه شخص آخر |
 
 ### مركز الأتمتة — المرحلة E (اختبار فقط)
 | العملية | من يملكها / القيود |

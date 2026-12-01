@@ -86,7 +86,7 @@ insert into public.au_variables(event_code,key,label,type,options,source,lookup,
  ('ds.student_absence','school_name','اسم المدرسة','text',null,'schools.name',null,null,'{family}'),
  ('ds.student_absence','stage','المرحلة','uuid',null,'enrollments→stage','stages',null,'{group}'),
  ('ds.student_absence','stage_name','اسم المرحلة','text',null,'stages.name',null,null,'{}'),
- ('ds.student_absence','grade','الصف','uuid',null,'enrollments���grade','grades',null,'{group}'),
+ ('ds.student_absence','grade','الصف','uuid',null,'enrollments→grade','grades',null,'{group}'),
  ('ds.student_absence','grade_name','اسم الصف','text',null,'grades.name',null,null,'{}'),
  ('ds.student_absence','section','الشعبة','uuid',null,'enrollments.section_id','sections',null,'{group}'),
  ('ds.student_absence','section_name','اسم الشعبة','text',null,'sections.name',null,null,'{}'),
@@ -210,7 +210,7 @@ select 'api:'||(c->>'key'), c->>'key', coalesce(c->>'menu','—'), c->>'sub', co
   when c->>'key' = 'fin_obligations' then 'مرتبط عبر «حسابات الطلاب» لكل طالب'
   when c->>'key' = 'org_documents' then 'مرتبط عبر «وثائق المجموعة والمدارس»'
   when c->>'key' = 'attendance' then 'مرتبط عبر «غياب الطلاب»'
-  when c->>'key' in ('building_maintenance','bus_maintenance') then 'مرتبط عبر «صيانة المباني والمركبات»'
+  when c->>'key' in ('building_maintenance','bus_maintenance') then 'مرتبط عبر «صيا��ة المباني والمركبات»'
   when c->>'key' = 'admin_tasks' then 'مرتبط عبر «التكليفات الإدارية»'
   when c->>'key' in ('payments','receipts','payment_requests','fin_summary') then 'ينعكس في أرصدة «حسابات الطلاب» (السداد المعتمد فقط)؛ المجاميع عبر الاستعلام'
   when c->>'key' = 'org_summary' then 'المؤشرات تُحسب بخطوة الاستعلام والتجميع'

@@ -56,7 +56,7 @@ const ar: Record<string, string> = {
   "ws22.mt.page.7": "المواصلات وصيانة المركبات",
   "ws22.mt.requests.1": "كل الطلبات",
   "ws22.mt.requests.2": "الطلبات الجديدة",
-  "ws22.mt.requests.3": "الطلبات المكتملة",
+  "ws22.mt.requests.3": "الطل��ات المكتملة",
   "ws22.mt.requests.4": "السجل: {log}",
   "ws22.mt.requests.5": "الحالة: {status}",
   "ws22.mt.requests.6": "الأولوية: {priority}",

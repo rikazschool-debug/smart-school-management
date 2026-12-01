@@ -68,7 +68,7 @@ async def main():
         await p.get_by_role("button", name="إرسال للمراجعة").click(); await p.wait_for_timeout(800)
         if await p.get_by_role("alertdialog").count(): await confirm(p)
         await p.wait_for_timeout(1500)
-        check("supervisor submits complete visit", await status_is(p, "مُرسل للمراجعة"))
+        check("supervisor submits complete visit", await status_is(p, "مُرس�� للمراجعة"))
         check("supervisor has no approve button on own record", await p.get_by_role("button", name="اعتماد", exact=True).count() == 0)
         await c.close()
         # 6. principal requests completion

@@ -22,7 +22,7 @@ async def main():
             await step(f"{tag}: guardian sees verified achievement", expect(g.get_by_text("تحدي الاب��كار").first).to_be_visible())
             check(f"{tag}: no measure results shown", await g.get_by_text("المقياس").count() == 0)
             note = f"ملاحظة من ولي الأمر عبر المتصفح {tag}{int(time.time())%10000}"
-            await g.get_by_label("الوصف").fill(note)
+            await g.get_by_label("��لوصف").fill(note)
             async with g.expect_response(lambda r: "gt_family_note" in r.url) as rr: await g.get_by_role("button", name="إرسال").click()
             res = await rr.value; check(f"{tag}: guardian note accepted by server", res.ok, await res.text())
             await step(f"{tag}: guardian note listed as pending", expect(g.locator("li").filter(has_text=note).get_by_text("بانتظار مراجعة المدرسة")).to_be_visible(timeout=20000))

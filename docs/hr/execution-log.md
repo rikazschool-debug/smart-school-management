@@ -96,7 +96,7 @@ Status: implemented · server-tested · browser-tested (desktop + 390px) · NOT 
 
 ## Review fixes A/B/D (prompt «واصل من نقطة الاستئناف» + «ابدأ») — 2026-11-05
 Status: implemented · server-tested · not browser-tested · NOT published.
-- A Renewal: alerts stop only when an accepted renewal (active + in_force) starts no later than the day after the original ends (`_hrc_renewed_ok`). Accepted renewal with a gap keeps alerting and the notice names the gap; cancelled renewal resumes alerts. List shows «تج��يد مقبول متصل» / «تجديد مقبول بفجوة N يومًا» / «تجديد قيد الإعداد/الإقرار».
+- A Renewal: alerts stop only when an accepted renewal (active + in_force) starts no later than the day after the original ends (`_hrc_renewed_ok`). Accepted renewal with a gap keeps alerting and the notice names the gap; cancelled renewal resumes alerts. List shows «تجديد مقبول متصل» / «تجديد مقبول بفجوة N يومًا» / «تجديد قيد الإعداد/الإقرار».
 - B Alerts: saving days ≠ activation. `hr_settings.alerts_active` (default off) + decided_by/at/reason; `hr_settings_set_alerts` (hr_contracts.settings only; activation requires reviewed days; stop requires reason; logged in hr_events contract_alerts_on/off). Tick sends nothing while inactive. Orgs that had already reviewed days were migrated as active with a recorded migration reason.
 - D Leave tab hidden outside dev builds (LEAVE_ENABLED flag).
 - Evidence (server): hrc-alerts-e2e 32/32, hr-contracts-e2e 31/31, hr-docs-e2e 35/35. Scheduled run still NOT proven (direct calls only).
@@ -217,4 +217,4 @@ Prepared and tested in isolation; not applied or enabled. See docs/integrations/
 
 Moved the never-applied pending ADMS contract to the VPS-only migration stream; no old migration was edited. Reused the current bridge source and its database. Added independent per-device delivery consent, preserved org/site activation cutoffs, private Unix/HMAC receiver preparation, metadata-only registry worker and authorized paged raw receipt display. Joint isolated test: 57 assertions, including lost ACK, duplicate receipt, cross-org refusal, raw immutability, PIN scope and unchanged mobile punches; existing bridge 54 tests pass. No live device enabled, trial archive preserved, attendance processing remains off and no employees invented. Live installation/acceptance is tracked separately.
 
-- 2026-11-24: قالب Excel للموظفين صار بأقسام «إضافة موظف» 1–6 وترتيبها (صف عناوين الأقسام + صف الأعمدة، 42 عمودًا بإضافة نوع الهوية ورقم النسخة وبيانات الجواز والرخصة والاسم المعروض وتاريخ المباشرة)؛ الاستيراد يطابق بالعنوان فتبقى القوالب القديمة صالحة. اختبار hr-fields.test.ts.
+- 2026-11-24: قالب Excel للموظفين صار بأقسام «إضافة موظف» 1–6 وترتيبها (صف عناوين ��لأقسام + صف الأعمدة، 42 عمودًا بإضافة نوع الهوية ورقم النسخة وبيانات الجواز والرخصة والاسم المعروض وتاريخ المباشرة)؛ الاستيراد يطابق بالعنوان فتبقى القوالب القديمة صالحة. اختبار hr-fields.test.ts.
