@@ -163,7 +163,7 @@ try {
   check("manager sees team summary only (no punches/ids)", team.length === 2 && team.every((x) => !("punches" in x) && !("employee_id" in x)), team);
   const tm = (await mate.c.rpc("hr_att_team", { _org: org, _date: "2026-11-02" })).data as any[]; check("non-manager team empty", tm.length === 0, tm);
   const bb = await brB.c.rpc("hr_att_board", { _org: org, _date: "2026-11-02", _f: {} }); check("other branch sees no branch-A rows", (bb.data?.rows ?? []).length === 0, bb);
-  const xs = await stranger.c.rpc("hr_att_board", { _org: org, _date: "2026-11-02", _f: {} }); check("other organisation refused", has(xs, "غير مصر��"), xs.error);
+  const xs = await stranger.c.rpc("hr_att_board", { _org: org, _date: "2026-11-02", _f: {} }); check("other organisation refused", has(xs, "غير مصرح"), xs.error);
   const rp = (await rec.c.rpc("hr_att_report", { _org: org, _from: "2026-11-01", _to: "2026-11-04", _f: {} })).data as any[];
   check("period report per employee", rp.find((x) => x.employee_id === E)?.present >= 2, rp);
   await admin.from("org_sections").upsert({ org_id: org, section: "hr", enabled: false }, { onConflict: "org_id,section" });

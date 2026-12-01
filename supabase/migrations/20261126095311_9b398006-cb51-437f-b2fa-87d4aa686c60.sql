@@ -13,7 +13,7 @@ begin
   for f in select * from jsonb_array_elements(c->'fields') loop
    k := f->>'k';
    continue when k='id';
-   if coalesce((f->>'s')::boolean,false) then excl := excl || jsonb_build_object('f',k,'why','ح��ل حساس'); continue; end if;
+   if coalesce((f->>'s')::boolean,false) then excl := excl || jsonb_build_object('f',k,'why','حقل حساس'); continue; end if;
    if k = any(fr) then excl := excl || jsonb_build_object('f',k,'why','نص حر'); continue; end if;
    t := case when k='updated_at' or k like '%\_at' or k = any(dt) then 'date' when k = any(nu) then 'number' when k = any(bo) then 'bool'
              when k='external_id' then 'text' when lk ? k or k like '%\_id' then 'uuid' when k = any(stt) then 'status' else 'text' end;

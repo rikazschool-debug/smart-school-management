@@ -45,7 +45,7 @@ try {
   for (const a of ["view", "draft", "items"]) await g(mn, "hr_money", a, "branch");
   for (const a of ["view", "approve"]) await g(mapr, "hr_money", a, "branch");
   const bs = await g(fin, "hr_payroll", "view", "branch"); check("payroll is organisation-wide only (branch scope refused)", !!bs.error, bs.error);
-  const mk = async (u: any, n: string) => { const id = (await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: n, school_id: A, user_id: u?.id ?? null, job_title: "مع��مة", hire_date: "2024-09-01" } })).data; if (id) await owner.c.rpc("hr_self_access_set", { _emp: id, _active: true }); return id; };
+  const mk = async (u: any, n: string) => { const id = (await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: n, school_id: A, user_id: u?.id ?? null, job_title: "معلمة", hire_date: "2024-09-01" } })).data; if (id) await owner.c.rpc("hr_self_access_set", { _emp: id, _active: true }); return id; };
   const E = await mk(emp, "موظفة الرواتب"), MT = await mk(mate, "زميلة"), N = await mk(null, "بلا عقد");
   await contract(org, A, E, "2024-09-01", [{ kind: "basic", label: "الأجر الأساسي", amount: "6000", currency: "SAR", period: "monthly" }, { kind: "allowance", label: "بدل سكن", amount: "1500", currency: "SAR", period: "monthly" }, { kind: "benefit", label: "تذاكر", amount: "2000", currency: "SAR", period: "annual" }]);
   await contract(org, A, MT, "2024-09-01", [{ kind: "basic", label: "الأجر الأساسي", amount: "5000", currency: "SAR", period: "monthly" }]);
@@ -64,7 +64,7 @@ try {
   check("separate approver approves decisions", !a1.error && !a2.error && d1.length === 2, [a1.error, a2.error]);
   const empSelf = await emp.c.rpc("hr_decision_list", { _org: org, _f: {} }); check("employee cannot list staff decisions", has(empSelf, "غير مصرح"), empSelf.error);
 
-  // ---- advances: self request → approve → pending link → paid with ref (synthetic link)
+  // ---- advances: self request → approve �� pending link → paid with ref (synthetic link)
   const AV = (await emp.c.rpc("hr_advance_request", { _org: org, _p: { amount: 1000, installments: 3, start_month: M0, reason: "ظرف طارئ" } })).data;
   const dup = await emp.c.rpc("hr_advance_request", { _org: org, _p: { amount: 200, installments: 1, start_month: M0, reason: "أخرى" } }); check("one pending advance at a time", has(dup, "معلق"), dup.error);
   const sa = await emp.c.rpc("hr_advance_act", { _id: AV, _rev: 1, _action: "approve", _reason: null, _ref: null }); check("employee cannot approve own advance", !!sa.error, sa.error);

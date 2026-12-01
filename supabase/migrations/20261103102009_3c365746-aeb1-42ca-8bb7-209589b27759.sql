@@ -545,7 +545,7 @@ begin
   if r.status <> 'pending' then raise exception 'تم البت فيه مسبقًا'; end if;
   if _collect then
     select id into f from files where source_type='pc' and category='refund' and source_id=_id order by created_at desc limit 1;
-    if f is null then raise exception 'إث��ات التحصيل مطلوب'; end if;
+    if f is null then raise exception 'إثبات التحصيل مطلوب'; end if;
     insert into pc_moves(org_id, custody_id, kind, amount, ref, file_id, expense_id, doc_date, note, actor)
       values (r.org_id, c.id, 'refund', r.amount, _pc_ref(r.org_id, 'move', 'MV'), f, r.expense_id, _pc_today(), r.reason, me) returning id into mid;
   elsif length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
@@ -738,7 +738,7 @@ create or replace function public.pc_summary(_org uuid, _school uuid, _from date
 language plpgsql stable security definer set search_path=public as $$
 declare me uuid := auth.uid(); res jsonb;
 begin
-  if perm_scope(_org, me, 'procurement', 'view') is null then raise exception 'غير مصرح' using errcode='42501'; end if;
+  if perm_scope(_org, me, 'procurement', 'view') is null then raise exception 'غير مص��ح' using errcode='42501'; end if;
   with v as (select c.id, c.status, c.settle_due, c.holder_id, c.school_id, b.disbursed, b.topups, b.spent, b.pending, b.book, b.available
         from pc_custodies c cross join lateral _pc_bal(c.id) b where c.org_id=_org
         and _pc_ok(_org, me, 'view', c.school_id, c.holder_id, c.created_by) and (_school is null or c.school_id=_school)

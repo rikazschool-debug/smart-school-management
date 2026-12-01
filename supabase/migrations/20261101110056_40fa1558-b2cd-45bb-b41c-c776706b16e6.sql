@@ -326,7 +326,7 @@ create or replace function public.resolve_absence(_day uuid, _status text, _reas
 declare day attendance_days;
 begin
   select * into day from attendance_days where id=_day for update;
-  if day.id is null or not public.att_approver(day.school_id) then raise exception 'غير مصرح'; end if;
+  if day.id is null or not public.att_approver(day.school_id) then raise exception 'غير مص��ح'; end if;
   if day.status <> 'pending_review' then raise exception 'السجل ليس بانتظار المراجعة'; end if;
   if _status not in ('absent','excused') then raise exception 'حالة غير صحيحة'; end if;
   if _status='excused' and coalesce(trim(_reason),'')='' then raise exception 'سبب العذر مطلوب'; end if;

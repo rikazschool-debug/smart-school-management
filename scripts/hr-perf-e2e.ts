@@ -61,7 +61,7 @@ try {
   check("evaluator sees authorized class visit as source", !VID || (row.sources ?? []).some((s: any) => s.ref === VID), row.sources);
   check("score above max refused", has(await evu.c.rpc("hr_pf_save", { _id: R, _p: { scores: { plan: 6 } } }), "بين 0"));
   check("forged evidence refused", has(await evu.c.rpc("hr_pf_save", { _id: R, _p: { scores: { plan: 4 }, evidence: [crypto.randomUUID()] } }), "دليل"));
-  check("submit incomplete refused", has(await evu.c.rpc("hr_pf_save", { _id: R, _p: { scores: { plan: 4 } }, _submit: true }), "أ��مل"));
+  check("submit incomplete refused", has(await evu.c.rpc("hr_pf_save", { _id: R, _p: { scores: { plan: 4 } }, _submit: true }), "أكمل"));
   check("other user cannot fill", has(await viewer.c.rpc("hr_pf_save", { _id: R, _p: { scores: { plan: 4 } } }), "غير مصرح"));
   row = (await evu.c.rpc("hr_pf_save", { _id: R, _p: { scores: { plan: 4, class: 5 }, comments: "متميزة في إدارة الصف", evidence: VID ? [VID] : [] }, _submit: true })).data as any;
   check("submitted with computed total (4/5*40 + 5/5*60 = 92)", row.status === "submitted" && Number(row.total) === 92, row.total);

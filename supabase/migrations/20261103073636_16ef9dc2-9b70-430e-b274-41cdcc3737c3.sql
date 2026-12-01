@@ -210,7 +210,7 @@ declare t support_tickets; mgr boolean; me boolean; to_s text; days int; d jsonb
   to_s := t.status;
   if _reason is not null then d := jsonb_build_object('reason', left(_reason,1000)); end if;
   if _action='claim' then
-    if not mgr or t.status not in ('new','waiting_internal','in_progress') then raise exception 'إجراء غير متاح'; end if;
+    if not mgr or t.status not in ('new','waiting_internal','in_progress') then raise exception 'إجراء غير م��اح'; end if;
     update support_tickets set assignee=auth.uid(), status='in_progress' where id=_ticket; to_s := 'in_progress';
   elsif _action in ('in_progress','waiting_requester','waiting_internal') then
     if not (mgr or t.assignee=auth.uid()) or t.status in ('resolved','closed','cancelled') then raise exception 'إجراء غير متاح'; end if;

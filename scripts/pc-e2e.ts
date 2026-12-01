@@ -123,7 +123,7 @@ try {
   const ret = await rev.c.rpc("pc_expense_action", { _id: E1, _action: "return", _rev: eg.rev, _reason: "أرفق صفحة ثانية" });
   eg = (await off.c.rpc("pc_expense_get", { _id: E1 })).data as any;
   check("12 reviewer reviews and returns for completion; reviewer cannot approve", eg.status === "returned" && !!revApr.error && !ret.error, [revApr.error, ret.error, eg.status]);
-  await off.c.rpc("pc_expense_save", { _org: org, _id: E1, _d: { custody_id: C1, purchase_date: today, description: "أدوات", supplier: "مكتبة النور", invoice_no: "INV-100", invoice_date: today, tax_invoice: true, vat_inclusive: false,
+  await off.c.rpc("pc_expense_save", { _org: org, _id: E1, _d: { custody_id: C1, purchase_date: today, description: "أدوات", supplier: "مكتب�� النور", invoice_no: "INV-100", invoice_date: today, tax_invoice: true, vat_inclusive: false,
     lines: [{ description: "أقلام", amount: 100, taxable: true }, { description: "كتب معفاة", amount: 50, taxable: false }], notes: "أُرفقت" }, _rev: eg.rev, _key: null });
   eg = (await off.c.rpc("pc_expense_get", { _id: E1 })).data as any;
   await off.c.rpc("pc_expense_action", { _id: E1, _action: "submit", _rev: eg.rev, _reason: null });

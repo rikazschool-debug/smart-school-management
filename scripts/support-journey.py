@@ -27,7 +27,7 @@ async def main():
         P = {w: await login(br, w) for w in ["tch", "pr1", "tchB", "tch2", "owner", "pr2", "pa", "owner2"]}
         t = P["tch"]
         await go(t, "?tab=mine"); await t.get_by_role("button", name="تذكرة جديدة").click()
-        await t.fill("#sp-title", TITLE); await t.fill("#sp-body", BODY); await t.get_by_role("button", name="إرسال التذكرة").click()
+        await t.fill("#sp-title", TITLE); await t.fill("#sp-body", BODY); await t.get_by_role("button", name="إر��ال التذكرة").click()
         await t.wait_for_function("location.search.includes('t=')", timeout=15000); T = re.search(r"t=([0-9a-f-]{36})", t.url).group(1)
         await t.wait_for_timeout(2500); await t.set_input_files("input[type=file]", D + "evidence.png"); await t.wait_for_timeout(5000)
         chk("J1 teacher creates a ticket and attaches a file", "evidence.png" in await body(t), "")
