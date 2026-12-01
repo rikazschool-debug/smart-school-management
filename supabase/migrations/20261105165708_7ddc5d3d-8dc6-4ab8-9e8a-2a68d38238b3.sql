@@ -210,7 +210,7 @@ declare m jsonb; r jsonb;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select x into m from jsonb_array_elements(_hr_rep_meta()) x where x->>'key'=_key;
-  if m is null then raise exception 'تقرير غي�� معروف'; end if;
+  if m is null then raise exception 'تقرير غير معروف'; end if;
   if m ? 'unavailable' then raise exception '%', m->>'unavailable'; end if;
   if m ? 'ext' and not _hr_ext_on(_org, m->>'ext') then raise exception 'الامتداد غير مفعّل'; end if;
   if not _hr_rep_sec(_org, m->>'sec', 'view') then raise exception 'غير مصرح'; end if;

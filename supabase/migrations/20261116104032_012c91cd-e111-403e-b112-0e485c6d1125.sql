@@ -31,7 +31,7 @@ BEGIN
  b:=pl->'baseline';
  IF b IS NOT NULL AND jsonb_typeof(b)='object' AND coalesce(b->>'type','') <> '' THEN
   IF b->>'type' NOT IN ('count','scale') THEN RAISE EXCEPTION 'نوع مقياس البداية غير صالح'; END IF;
-  IF b->>'type'='count' AND NOT (coalesce(b->>'score','')~'^\d+(\.\d+)?$' AND coalesce(b->>'total','')~'^\d+(\.\d+)?$' AND (b->>'total')::numeric>0 AND (b->>'score')::numeric<=(b->>'total')::numeric) THEN RAISE EXCEPTION 'مستوى البداية: ��لصحيح يجب ألا يتجاوز الإجمالي'; END IF;
+  IF b->>'type'='count' AND NOT (coalesce(b->>'score','')~'^\d+(\.\d+)?$' AND coalesce(b->>'total','')~'^\d+(\.\d+)?$' AND (b->>'total')::numeric>0 AND (b->>'score')::numeric<=(b->>'total')::numeric) THEN RAISE EXCEPTION 'مستوى البداية: الصحيح يجب ألا يتجاوز الإجمالي'; END IF;
  END IF;
  IF st='draft' THEN RETURN; END IF;
  IF jsonb_array_length(coalesce(pl->'skills','[]'))=0 THEN RAISE EXCEPTION 'حدد مهارة غير متقنة واحدة على الأقل'; END IF;

@@ -209,7 +209,7 @@ end $$;
 
 -- ---------- ready-made templates mirroring today's role rules (nobody holds them automatically) ----------
 insert into public.perm_roles(key,name,description,base_role) values
- ('base_principal','مدير مدرسة','ما يملكه مدير المدرسة اليوم في الأقسام المرنة','principal'),
+ ('base_principal','مدير مدرسة','ما يملكه مدير الم��رسة اليوم في الأقسام المرنة','principal'),
  ('base_vice','وكيل','ما يملكه الوكيل اليوم: التعاميم، اعتماد الحضور، البوابة','vice_principal'),
  ('base_student_affairs','شؤون الطلاب','اعتماد الحضور (حسب سياسة المدرسة) وتشغيل البوابة','student_affairs'),
  ('base_security','أمن واستقبال','تشغيل البوابة ومسح البطاقات','security'),

@@ -252,7 +252,7 @@ begin
   if not (is_org_owner(_org) and section_enabled(_org,'hr')) then raise exception 'السياسات المالية للرواتب يحددها المالك'; end if;
   select * into old from hr_pay_settings where org_id=_org;
   ut := coalesce((select array_agg(x::uuid) from jsonb_array_elements_text(coalesce(_p->'unpaid_leave_types','[]')) x), '{}');
-  if exists(select 1 from unnest(ut) u where not exists(select 1 from hr_leave_types t where t.id=u and t.org_id=_org)) then raise exception 'نوع إجازة ��ير معروف'; end if;
+  if exists(select 1 from unnest(ut) u where not exists(select 1 from hr_leave_types t where t.id=u and t.org_id=_org)) then raise exception 'نوع إجازة غير معروف'; end if;
   dv := nullif(_p->>'day_divisor','')::int;
   if dv is not null and (dv < 1 or dv > 31) then raise exception 'أساس احتساب اليوم بين 1 و31'; end if;
   lk := nullif(btrim(coalesce(_p->>'finance_link','')),'');

@@ -793,7 +793,7 @@ const ar: Dict = {
   "ws26.guidance_case_run.775": "مكتب التوجيه",
   "ws26.guidance_case_run.776": "الهدف",
   "ws26.guidance_case_run.777": "الحالة عامة",
-  "ws26.guidance_case_run.778": "اس��جابة الطالب",
+  "ws26.guidance_case_run.778": "استجابة الطالب",
   "ws26.guidance_case_run.779": "ملاحظات الموجّه",
   "ws26.guidance_case_run.780": "الجلسات الجماعية تُنشأ من تبويب «الجلسات والمتابعات» لأنها تجمع أكثر من حالة.",
   "ws26.guidance_case_run.781": "اعتمد الحالة أولًا لتسجيل الجلسات.",

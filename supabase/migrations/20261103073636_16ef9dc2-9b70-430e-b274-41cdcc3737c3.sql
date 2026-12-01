@@ -249,7 +249,7 @@ declare t support_tickets; mgr boolean; me boolean; to_s text; days int; d jsonb
   perform _support_event(_ticket, _action, t.status, case when to_s<>t.status then to_s end, d);
   select * into t from support_tickets where id=_ticket;
   if _action in ('resolve','waiting_requester') or (_action in ('reopen','cancel','claim') and not me) then
-    perform _support_notify(t, false, 'support', case _action when 'resolve' then 'تم حل تذكرتك' when 'waiting_requester' then 'مطلوب معلوم��ت منك' when 'reopen' then 'أُعيد فتح تذكرتك' when 'claim' then 'استُلمت تذكرتك' else 'أُلغيت تذكرتك' end, _action || ':' || t.rev);
+    perform _support_notify(t, false, 'support', case _action when 'resolve' then 'تم حل تذكرتك' when 'waiting_requester' then 'مطلوب معلومات منك' when 'reopen' then 'أُعيد فتح تذكرتك' when 'claim' then 'استُلمت تذكرتك' else 'أُلغيت تذكرتك' end, _action || ':' || t.rev);
   elsif _action in ('reopen','cancel','confirm') and me then
     perform _support_notify(t, true, 'support', case _action when 'reopen' then 'أعاد مقدم الطلب فتح التذكرة' when 'confirm' then 'أكد مقدم الطلب الحل' else 'ألغى مقدم الطلب التذكرة' end, _action || ':' || t.rev);
   end if;

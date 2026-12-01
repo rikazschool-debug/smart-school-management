@@ -15,7 +15,7 @@ async def toasts(o): return " ".join(await o.locator("[data-sonner-toast]").all_
 async def main():
     async with async_playwright() as pw:
         br = await pw.chromium.launch(headless=True); (ca, a), (cb, b) = await editor(br), await editor(br)
-        await a.locator("#tp-title").fill("تعديل الجهاز الأول"); await b.locator("#tp-title").fill("تعديل الجهاز الثاني")
+        await a.locator("#tp-title").fill("تعديل الجهاز الأول"); await b.locator("#tp-title").fill("تعديل الجهاز ��لثاني")
         await a.get_by_role("button", name="حفظ التعديلات").click(); await a.get_by_text("حُفظت الخطة").first.wait_for(timeout=20000); check("first device saves", True)
         await b.get_by_role("button", name="حفظ التعديلات").click(); await b.get_by_text("عدّل شخص آخر").first.wait_for(timeout=20000)
         check("second device gets a clear conflict message and nothing is overwritten", await b.locator("#tp-title").input_value() == "تعديل الجهاز الثاني", await toasts(b)); await b.screenshot(path=SH + "conflict.png")

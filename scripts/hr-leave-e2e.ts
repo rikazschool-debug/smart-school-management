@@ -147,7 +147,7 @@ try {
   check("employee reads own ledger (grant/take/reverse/adjust)", ["grant", "take", "reverse", "adjust"].every((x) => led.some((m) => m.kind === x)), led.map((m) => m.kind));
 
   // policy versions
-  const pOld = await owner.c.rpc("hr_leave_policy_save", { _org: org, _type: TY, _p: { ...pol, effective_from: "2025-06-01" } }); check("new version cannot start before the previous", has(pOld, "بعد سريان"), pOld.error);
+  const pOld = await owner.c.rpc("hr_leave_policy_save", { _org: org, _type: TY, _p: { ...pol, effective_from: "2025-06-01" } }); check("new version cannot start before the previous", has(pOld, "بعد سري��ن"), pOld.error);
   const pNow = await owner.c.rpc("hr_leave_policy_save", { _org: org, _type: TY, _p: { ...pol, effective_from: "2026-11-01" } }); check("version cannot rewrite a period with requests", has(pNow, "توجد طلبات"), pNow.error);
   const p2 = await owner.c.rpc("hr_leave_policy_save", { _org: org, _type: TY, _p: { ...pol, annual_days: 32, effective_from: "2027-01-01" } });
   const st = (await owner.c.rpc("hr_leave_setup", { _org: org })).data;
