@@ -24,7 +24,7 @@ async def main():
             await expect(box.get_by_text("غير مفعّلة", exact=False)).to_be_visible()
             steps = await box.locator("ol li").count(); print("check 2 ok: explanation shown, inactive, steps:", steps)
             await box.screenshot(path=str(D / "1_explain.png"))
-            await box.get_by_role("button", name="تحليل ال��حاكاة").click()
+            await box.get_by_role("button", name="تحليل المحاكاة").click()
             await expect(box.get_by_text("المطابقة:").or_(box.get_by_text("رفض المحرك المحاكاة"))).to_be_visible()
             print("check 3 ok: simulation analysed:", (await box.locator("[aria-live=polite]").last.inner_text())[:200].replace("\n", " | "))
             await box.screenshot(path=str(D / "2_simulate.png"))

@@ -66,7 +66,7 @@ begin
         using errcode='23505', hint = 'اربط الحساب يدويًا إن كان الشخص نفسه، أو اكتب اسمًا معروضًا مختلفًا';
     end if;
     if NEW.display_name_manual or tries > 3 then
-      raise exception 'الاسم المعروض غير متاح' using errcode='23505', hint = 'مقترح: '||_dn_suggest(o,NEW.display_name,uid,nid);
+      raise exception 'الاسم ��لمعروض غير متاح' using errcode='23505', hint = 'مقترح: '||_dn_suggest(o,NEW.display_name,uid,nid);
     end if;
     NEW.display_name := _dn_suggest(o,NEW.display_name,uid,nid); tries := tries + 1;
   end loop;

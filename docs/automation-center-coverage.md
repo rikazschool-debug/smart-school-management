@@ -40,7 +40,7 @@
 | collaboration | المكتبة الرقمية (`co_library_info`) | school | مستثنى | — | محتوى بلا أحداث تشغيلية |
 | comm_hub | التعاميم (البوابة) (`hub_circulars_info`) | school | مستثنى | — | يغطيه حدث نشر التعميم |
 | comm_hub | الاجتماعات (البوابة) (`hub_meetings`) | school | مستثنى | `bc.meeting.upcoming` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
-| comm_hub | الإشعارات (`notices`) | school | مس��ثن�� | `bc.notice.sent` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
+| comm_hub | الإشعارات (`notices`) | school | مستثنى | `bc.notice.sent` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
 | course_workspace | تكليفات المعلمين (`course_assignments`) | school | بانتظار الربط | `course.assignment.decided` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | course_workspace | المقررات (`course_setup`) | school | مستثنى | — | إعداد؛ الحدث في تكليفات المعلمين |
 | evaluation | النماذج والإعدادات (`ev_forms`) | school | مستثنى | — | إعداد نماذج |

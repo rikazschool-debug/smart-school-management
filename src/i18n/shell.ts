@@ -28,7 +28,7 @@ export const shellEn: Dict = {
   "التقارير": "Reports", "الإعدادات": "Settings", "الموارد والخدمات": "Resources & services", "إدارة المنصة": "Platform management", "الحساب": "Account", "التنبيهات والدعم": "Alerts & support",
   // owner sections
   "إدارة المدارس": "School management", "العهد والمشتريات ": "Custody & procurement", "النقل المدرسي وصيانة المركبات": "School transport & vehicle maintenance", "المستخدمون والصلاحيات": "Users & permissions",
-  "إدارة الإشعارات": "Notification management", "الدعم الفني ��ال��ساعدة": "Technical support & help",
+  "إدارة الإشعارات": "Notification management", "الدعم الفني والمساعدة": "Technical support & help",
   // support tabs
   "الملخص": "Summary", "تذاكري": "My tickets", "المسندة إليّ": "Assigned to me", "أتابعها": "Following", "طلبات الإفادة": "Info requests", "التذاكر": "Tickets", "واتساب": "WhatsApp", "الإعدادات والتصنيفات": "Settings & categories",
   // sub menus

@@ -146,7 +146,7 @@ begin
   if not is_org_owner(_org) then raise exception 'إدارة الصلاحيات لمالك المؤسسة' using errcode='42501'; end if;
   if not exists(select 1 from perm_roles where id=_id and org_id=_org) then raise exception 'قوالب النظام لا تُؤرشف'; end if;
   select count(*) into n from perm_assignments where role_id=_id;
-  if _archive and n > 0 then raise exception 'الدور مسند إلى % مس��خدم؛ انقل إسناداتهم أولًا', n; end if;
+  if _archive and n > 0 then raise exception 'الدور مسند إلى % مستخدم؛ انقل إسناداتهم أولًا', n; end if;
   update perm_roles set archived_at = case when _archive then now() end, updated_at=now() where id=_id;
   insert into perm_log(org_id,actor,action,role_id,reason) values (_org,auth.uid(),case when _archive then 'role_archive' else 'role_restore' end,_id,_reason);
 end $$;
@@ -182,7 +182,7 @@ begin
   if _user = auth.uid() then raise exception 'لا يمكن تعديل صلاحياتك بنفسك'; end if;
   if not _perm_staff(_org,_user) then raise exception 'حسابات الطلاب وأولياء الأمور لا تُمنح صلاحيات إدارية'; end if;
   if not _perm_valid(_section,_action,_scope) then raise exception 'صلاحية غير مدعومة'; end if;
-  if _effect is not null and length(trim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
+  if _effect is not null and length(trim(coalesce(_reason,''))) < 3 then raise exception 'السب�� مطلوب'; end if;
   if _effect='grant' and _scope is null then raise exception 'حدد النطاق'; end if;
   select to_jsonb(o) into prev from perm_overrides o where org_id=_org and user_id=_user and section=_section and action=_action;
   if _effect is null then

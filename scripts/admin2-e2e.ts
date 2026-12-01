@@ -192,7 +192,7 @@ try {
   check("M4 reschedule notifies invitees and logs previous time", !mv.error && (await notes(t[3]!.id, "تعديل اجتماع")) === 1 && /09:30/.test(upd[0]?.details?.note ?? ""), [mv.error, upd]);
   const r1 = await t[3]!.c.rpc("adm_meeting_rsvp", { _id: M, _rsvp: "declined", _note: "مناوبة" });
   const r2 = await t[1]!.c.rpc("adm_meeting_rsvp", { _id: M, _rsvp: "accepted", _note: null });
-  check("M5 invitee declines (organizer notified); non-invitee cannot respond", !r1.error && !!r2.error && (await notes(mpr.id, "اعتذار عن اجتماع")) === 1, [r1.error]);
+  check("M5 invitee declines (organizer notified); non-invitee cannot respond", !r1.error && !!r2.error && (await notes(mpr.id, "اعتذار عن اجتما��")) === 1, [r1.error]);
   const prRead = await pr.c.from("adm_meetings").select("id").eq("id", M);
   const prList = (await mpr.c.rpc("adm_meeting_list", { _school: S, _scope: "all", _q: "الانضباط", _status: null, _from: null, _to: null, _limit: 25, _offset: 0 })).data as any[];
   const t2cal = (await t[1]!.c.rpc("adm_calendar", { _school: S, _from: today, _to: today })).data as any[];

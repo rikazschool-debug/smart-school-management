@@ -19,7 +19,7 @@ async def main():
         await p.evaluate("([k,v]) => localStorage.setItem(k,v)", [f"sb-{env['VITE_SUPABASE_PROJECT_ID']}-auth-token", json.dumps(S)])
         await p.goto("http://localhost:8080/app/integrations?tab=resources", wait_until="domcontentloaded"); await p.wait_for_timeout(7000)
         txt = await p.locator("main").inner_text()
-        check("1 resources tab lists new resources", all(x in txt for x in ["نماذج الطلبات المفعّلة", "تكليفات المناوبة", "مؤشرات ا��عي��دة المدرسية (مجمعة)", "الوظائف الشاغرة"]), txt[:300])
+        check("1 resources tab lists new resources", all(x in txt for x in ["نماذج الطلبات المفعّلة", "تكليفات المناوبة", "مؤشرات العيادة المدرسية (مجمعة)", "الوظائف الشاغرة"]), txt[:300])
         await p.screenshot(path=f"{D}/1_resources.png")
         await p.get_by_role("button", name="تغطية أقسام المنصة").click(); await p.wait_for_timeout(1200)
         txt = await p.locator("main").inner_text()

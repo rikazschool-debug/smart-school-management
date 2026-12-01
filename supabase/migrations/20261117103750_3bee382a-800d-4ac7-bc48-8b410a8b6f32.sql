@@ -64,7 +64,7 @@ begin
     {"title":"الإجراء","fields":[
       {"key":"plan_ref","label":"الخطة المرتبطة","type":"text","required":true},
       {"key":"action","label":"الإجراء المتابَع","type":"text","required":true},
-      {"key":"followup_date","label":"تاريخ المتابع��","type":"date","required":true},
+      {"key":"followup_date","label":"تاريخ المتابعة","type":"date","required":true},
       {"key":"done","label":"ما نُفّذ","type":"textarea","required":true,"example":"نُفذت ورشتان من ثلاث؛ حضر 9 من 11 معلمًا."},
       {"key":"exec_state","label":"حالة الإنجاز","type":"select","required":true,"options":["مُنجز","جارٍ","متأخر","تعذّر التنفيذ"]},
       {"key":"delay_reason","label":"سبب التأخر أو التعذر","type":"textarea","required":true,"when":{"field":"exec_state","in":["متأخر","تعذّر التنفيذ"]}},
@@ -236,7 +236,7 @@ begin
 
   {"key":"work_review","title":"مراجعة عمل المعلم",
    "purpose":"ملاحظة وصفية على عمل من أعمال المعلم مع طلب استكمال عند الحاجة؛ العمل الأصلي يبقى دون تغيير.",
-   "acceptance":"نوع العمل ومرجعه، وملاحظة، وقرار الاستكمال وموعده عند الحاجة؛ البنود الوصفية اختيارية ولا درجات.",
+   "acceptance":"نوع العمل ومرجع��، وملاحظة، وقرار الاستكمال وموعده عند الحاجة؛ البنود الوصفية اختيارية ولا درجات.",
    "note":"نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة.",
    "refs":[{"s":"etec","use":"مجال التعليم والتعلم","limits":"استرشادي؛ البنود صياغة داخلية."}],
    "spec":{"approve":"none","teacher":true,"create":["supervisor"],"steps":true,"sections":[

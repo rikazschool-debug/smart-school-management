@@ -936,7 +936,7 @@ const en: Dict = {
   "ws23.circs.60": "Archive",
   "ws23.circs.61": "Preview recipients before publishing",
   "ws23.circs.62": "Published to {p0} recipients",
-  "ws23.circs.63": "Publishing…",
+  "ws23.circs.63": "Publishing���",
   "ws23.circs.64": "Confirm publishing to these recipients",
   "ws23.circs.65": "Cancel",
   "ws23.circs.66": "Version {p0} published; the previous text is kept",

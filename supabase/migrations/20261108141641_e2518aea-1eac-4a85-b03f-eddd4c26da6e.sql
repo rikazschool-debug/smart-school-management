@@ -8,7 +8,7 @@ language sql stable security definer set search_path to 'public' as $$
 alter function public.perm_catalog() rename to _perm_catalog_v8;
 create or replace function public.perm_catalog() returns jsonb language sql stable security definer set search_path to 'public' as $$
   select jsonb_set(b, '{sections}', (b->'sections') || jsonb_build_array(
-    jsonb_build_object('key','chat_settings','label','ضبط المحادثات — الردود المحفوظة والآلية والصوتيات','parent','school_admin',
+    jsonb_build_object('key','chat_settings','label','ضبط المحادثات — الردود ا��محفوظة والآلية والصوتيات','parent','school_admin',
       'actions',jsonb_build_array('view','replies','autoreply','media'),'scopes',jsonb_build_array('org'),
       'labels',jsonb_build_object('view','عرض إعدادات المحادثات وسجلها','replies','إدارة الردود المحفوظة','autoreply','إدارة الردود الآلية','media','إعدادات الرسائل الصوتية والمرفقات'))))
   from (select _perm_catalog_v8() b) x $$;

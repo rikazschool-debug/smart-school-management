@@ -81,7 +81,7 @@ try {
   const grades: Record<string, string> = {};
   for (const [unit, school] of Object.entries(schools)) {
     const stage = must(await owner.c.from("stages").insert({ school_id: school, name: "المتوسطة" }).select("id").single(), "stage").id;
-    for (const [gradeName, order] of [["أول", 1], ["ث��ني", 2]] as const) grades[`${unit}${order}`] = must(await owner.c.from("grades").insert({ school_id: school, stage_id: stage, name: gradeName, sort_order: order }).select("id").single(), "grade").id;
+    for (const [gradeName, order] of [["أول", 1], ["ثاني", 2]] as const) grades[`${unit}${order}`] = must(await owner.c.from("grades").insert({ school_id: school, stage_id: stage, name: gradeName, sort_order: order }).select("id").single(), "grade").id;
     for (const label of ["old", "current"]) {
       const year = years[unit]?.[label];
       const term = must(await admin.from("terms").select("id").eq("year_id", year).limit(1).single(), "term").id;

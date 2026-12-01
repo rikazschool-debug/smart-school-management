@@ -94,7 +94,7 @@ try {
   const n = (await admin.from("notifications").select("id").eq("user_id", emp.id).like("dedupe_key", "hr-c-issue:%")).data!;
   check("employee notified per issued version", n.length === 2, n.length);
   const off = await admin.from("org_sections").upsert({ org_id: org, section: "hr", enabled: false }, { onConflict: "org_id,section" });
-  const offR = await approver.c.rpc("hr_contract_list", { _org: org, _f: {} }); check("platform switch blocks contracts", has(offR, "موقوف"), off.error ?? offR.error);
+  const offR = await approver.c.rpc("hr_contract_list", { _org: org, _f: {} }); check("platform switch blocks contracts", has(offR, "مو��وف"), off.error ?? offR.error);
 } catch (e) { bad++; console.log("FAIL crash", e); }
 finally { for (const o of orgs) await tr.purgeOrg(o).catch((e: unknown) => console.log("cleanup", e)); for (const u of tr.users) await admin.auth.admin.deleteUser(u); }
 console.log(`\n${ok} passed, ${bad} failed`); process.exit(bad ? 1 : 0);

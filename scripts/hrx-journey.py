@@ -28,7 +28,7 @@ def make(path, rows, header_row):
     for k, h in enumerate(HEAD): ws.write_string(r0, k, h)
     for i, r in enumerate(rows):
         for k, v in enumerate(r): ws.write(r0 + 1 + i, k, v) if isinstance(v, int) else ws.write_string(r0 + 1 + i, k, v)
-    c = wb.add_worksheet("��لعقود"); c.write_string(0, 0, "الرقم الوظيفي"); c.write_string(0, 1, "نوع العقد"); c.write_string(1, 0, "01001"); c.write_string(1, 1, "سنوي")
+    c = wb.add_worksheet("العقود"); c.write_string(0, 0, "الرقم الوظيفي"); c.write_string(0, 1, "نوع العقد"); c.write_string(1, 0, "01001"); c.write_string(1, 1, "سنوي")
     wb.close()
 make(SH + "employees-row4.xlsx", ROWS, 4)
 # version B: headers on row 1; row 3 (01003) unchanged for completion; conflict: 01005's number with 01006's ID

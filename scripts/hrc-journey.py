@@ -16,7 +16,7 @@ async def main():
         d = await login(br, "hrd")
         await d.goto(B + "/app/hr/contracts?new=1"); await d.wait_for_timeout(3500)
         await d.get_by_label("الموظف", exact=True).select_option(index=1); await d.wait_for_timeout(500)
-        await d.get_by_label("تاريخ البداية").fill("2026-09-01"); await d.get_by_label("تاريخ النهاية").fill("2027-08-31")
+        await d.get_by_label("تاريخ البد��ية").fill("2026-09-01"); await d.get_by_label("تاريخ النهاية").fill("2027-08-31")
         await d.get_by_label("فترة التجربة (أيام، إن وُجدت)").fill("90")
         await d.get_by_role("button", name="إضافة بند").click()
         await d.get_by_label("اسم البند").fill("الراتب الأساسي"); await d.get_by_label("المبلغ").fill("7500"); await d.get_by_label("العملة").fill("SAR")

@@ -79,7 +79,7 @@ begin
     raise exception 'طلبات كثيرة من هذا الاتصال، حاول لاحقًا' using errcode = 'P0001';
   end if;
   if (select count(*) from signup_attempts where outcome = 'ok' and created_at > now() - interval '1 hour') >= 100 then
-    raise exception 'الخدمة مشغولة حاليًا، حاول ��عد قليل' using errcode = 'P0001';
+    raise exception 'الخدمة مشغولة حاليًا، حاول بعد قليل' using errcode = 'P0001';
   end if;
   -- automated-submission checks: hidden field must stay empty; single-use form token, at least 3 seconds old
   if btrim(coalesce(_p->>'website','')) <> '' then

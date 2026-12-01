@@ -177,7 +177,7 @@ declare r hr_pf_reviews;
 begin
   select * into r from hr_pf_reviews where id=_id for update; if not found or not _hr_pf_ok(r.school_id,'review') then raise exception 'غير موجود أو غير مصرح'; end if;
   if r.evaluator=auth.uid() or (select user_id from hr_employees where id=r.employee_id)=auth.uid() then raise exception 'المراجع غير المقيّم وغير الموظف'; end if;
-  if r.status<>'submitted' then raise exception 'التقييم ليس بانتظار المرا��عة'; end if;
+  if r.status<>'submitted' then raise exception 'التقييم ليس بانتظار المراجعة'; end if;
   if not _approve and length(btrim(coalesce(_note,''))) < 3 then raise exception 'اذكر سبب الإعادة'; end if;
   update hr_pf_reviews set status=case when _approve then 'reviewed' else 'returned' end, reviewer=auth.uid(), reviewed_at=now(), review_note=nullif(btrim(coalesce(_note,'')),'') where id=_id;
   perform _hr_log(r.org_id,'pf_review',_id,case when _approve then 'review_ok' else 'return' end,null,null,nullif(btrim(coalesce(_note,'')),''));
