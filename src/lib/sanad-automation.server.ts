@@ -14,7 +14,7 @@ export type DraftResult =
   | { event: string; event_label: string; name: string; description: string; def: Any; ok: boolean; problem: string | null;
       summary: string; questions: string[]; template: { id: string; name: string } | null; similar: { id: string; name: string; status: string }[] };
 
-const FORBIDDEN = /(احذف|حذف|امسح|مسح السجلات|عدّل الرصيد|عدل الرصيد|غيّر الرصيد|اعتمد ��لسداد|اعتماد السداد|امنح صلاحي|منح صلاحي|فعّل القاعدة|فعل القاعدة|فعّلها|اعتمد القاعدة|webhook|ويب هوك)/;
+const FORBIDDEN = /(احذف|حذف|امسح|مسح السجلات|عدّل الرصيد|عدل الرصيد|غيّر الرصيد|اعتمد السداد|اعتماد السداد|امنح صلاحي|منح صلاحي|فعّل القاعدة|فعل القاعدة|فعّلها|اعتمد القاعدة|webhook|ويب هوك)/;
 
 async function gemini(key: string, system: string, user: string, fast = false): Promise<{ json?: Any; error?: string }> {
   // fast = the short source-picking step: same model, no thinking budget (a lighter model picked wrong sources in tests)
@@ -49,7 +49,7 @@ const GRAMMAR = `صيغة تعريف القاعدة (JSON) التي يقبلها
   "params": {...} (اختياري: إعدادات المصدر المسموحة فقط من قائمة params),
   "when": {"var":"<مفتاح متغير>","op":"<عامل>","value":<قيمة>} | {"all":[...]} | {"any":[...]} (اختياري),
   "steps": [ خطوات ] }
-الخطوات المسموحة:
+الخطوا�� المسموحة:
 - {"type":"notify","key":"n1","title":"...","body":"...","recipients":["<رمز مستلم>"],"channels":["internal"]}
 - {"type":"reminder", نفس حقول notify}
 - {"type":"escalate","title":"...","to":"principal"|"owner"}

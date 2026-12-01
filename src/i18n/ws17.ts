@@ -3,7 +3,7 @@
 import { registerDict, type Dict, type Params } from "./core";
 
 const ar: Dict = {
-  "hr.adm.addAdm": "إضافة موقع إداري",
+  "hr.adm.addAdm": "إض��فة موقع إداري",
   "hr.adm.admNameAria": "اسم موقع إداري",
   "hr.adm.admNamePh": "موقع إداري جديد (بلا مدرسة)",
   "hr.adm.adminSites": "مواقع إدارية",
@@ -710,7 +710,7 @@ const ar: Dict = {
   "hr.home.emptyTitle": "لا يوجد موظفون مطابقون",
   "hr.home.enableBtn": "تفعيل الوصول",
   "hr.home.endDateLbl": "تاريخ انتهاء الخدمة",
-  "hr.home.endNote": "إنهاء الخدمة لا يوقف ح��اب الدخول تلقائيًا؛ يصل تنبيه للمالك لمراجعة الحساب والعضويات.",
+  "hr.home.endNote": "إنهاء الخدمة لا يوقف حساب الدخول تلقائيًا؛ يصل تنبيه للمالك لمراجعة الحساب والعضويات.",
   "hr.home.expTitle": "قائمة الموظفين",
   "hr.home.fileAria": "ملف {name}",
   "hr.home.filesTitle": "ملفات الموظفين",

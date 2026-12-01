@@ -298,7 +298,7 @@ declare st students; g guardians; v gv_visits; src text := _p->>'source'; d date
     insert into gv_visits(org_id, school_id, student_id, guardian_id, guardian_user, source, reason_cat, details, host_id, slot_date, slot_time, status, awaiting, created_by)
       values (school_org(st.school_id), st.school_id, st.id, g.id, g.user_id, src, cat, left(det,2000), host, d, t, 'pending',
         case when src='school' then 'guardian' else 'school' end, auth.uid()) returning * into v;
-  exception when unique_violation then raise exception 'هذا الموعد محجوز، اختر موعدًا آخر' using errcode='23505'; end;
+  exception when unique_violation then raise exception 'هذا ��لموعد محجوز، اختر موعدًا آخر' using errcode='23505'; end;
   perform _gv_log(v.id, 'create', jsonb_build_object('source',src,'slot_date',d,'slot_time',to_char(t,'HH24:MI'),'host_id',host));
   perform _gv_tell(v, src='guardian', case when src='school' then 'استدعاء لزيارة المدرسة' else 'طلب زيارة جديد من ولي أمر' end);
   return v.id;

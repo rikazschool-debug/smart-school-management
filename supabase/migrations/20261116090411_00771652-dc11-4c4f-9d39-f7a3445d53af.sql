@@ -141,6 +141,6 @@ DECLARE h homework;
 BEGIN
  SELECT * INTO h FROM homework WHERE id=_id FOR UPDATE;
  IF h.id IS NULL OR NOT is_course_teacher(h.course_id) THEN RAISE EXCEPTION 'غير مصرح'; END IF;
- IF _kind NOT IN ('homework','test') OR h.status<>'draft' THEN RAISE EXCEPTION 'لا يمكن تغيير النوع بعد النشر'; END IF;
+ IF _kind NOT IN ('homework','test') OR h.status<>'draft' THEN RAISE EXCEPTION 'لا يمكن تغيير النوع بعد النش��'; END IF;
  UPDATE homework SET kind=_kind WHERE id=_id;
 END $$;

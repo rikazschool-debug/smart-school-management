@@ -48,7 +48,7 @@ async function main() {
   if (S2) { await owner.c.rpc("invite_member", { _email: other.email, _school: S2, _role: "principal" }); await other.c.rpc("accept_my_invitations"); }
   const ins = async (tb: string, v: any) => { const r = await acadClient(tb, admin, owner.c).from(tb).insert(await acadRow(owner.c, tb, { school_id: S, ...v })).select().single(); if (r.error) throw new Error(tb + ": " + r.error.message); return r.data as any; };
   const year = await ins("academic_years", { name: "1448", start_date: "2026-08-20", end_date: "2027-06-20", is_current: true });
-  const stage = await ins("stages", { name: "متوسط" }); const grade = await ins("grades", { name: "أول متوسط", stage_id: stage.id });
+  const stage = await ins("stages", { name: "متوسط" }); const grade = await ins("grades", { name: "أول مت��سط", stage_id: stage.id });
   const subA = await ins("subjects", { name: "علوم" }), subB = await ins("subjects", { name: "رياضيات" });
   const T1 = await ins("teachers", { full_name: "معلم مادتين", user_id: t1.id }), T2 = await ins("teachers", { full_name: "معلم شعبتين", user_id: t2.id });
   const A = await ins("sections", { name: "أ", grade_id: grade.id, year_id: year.id, capacity: 30 }), B = await ins("sections", { name: "ب", grade_id: grade.id, year_id: year.id, capacity: 30 });

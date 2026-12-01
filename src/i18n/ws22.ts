@@ -920,7 +920,7 @@ const ar: Record<string, string> = {
   "ws22.pc.workspace.43": "سجل تغييرات الإعدادات",
   "ws22.pc.workspace.44": "لا تغييرات بعد.",
   "ws22.pc.workspace.45": "مراجعة",
-  "ws22.pc.workspace.46": "تصدير",
+  "ws22.pc.workspace.46": "تصد��ر",
   "ws22.pc.workspace.47": "إعدادات",
   "ws22.pc.workspace.48": "صلاحياتك:",
   "ws22.pc.workspace.49": "لا شيء",

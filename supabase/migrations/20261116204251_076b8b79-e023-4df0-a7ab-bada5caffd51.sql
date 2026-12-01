@@ -347,7 +347,7 @@ begin
   if _kind='assign' and not exists(select 1 from memberships where user_id=_who and school_id=_school and role='principal' and is_active) then raise exception 'تفويض الإسناد لمدير الفرع نفسه فقط'; end if;
   if _kind in ('approve','read') and not exists(select 1 from memberships where user_id=_who and school_id=_school and is_active) then raise exception 'المفوَّض ليس من منسوبي الفرع'; end if;
   if _kind='forms' and not exists(select 1 from memberships where user_id=_who and org_id=_org and is_active) then raise exception 'المفوَّض ليس من منسوبي المجموعة'; end if;
-  if _kind='read' and not exists(select 1 from sv_assignments where id=_asg and school_id=_school) then raise exception 'تفويض القراءة ي��تاج إسنادًا محددًا من الفرع نفسه'; end if;
+  if _kind='read' and not exists(select 1 from sv_assignments where id=_asg and school_id=_school) then raise exception 'تفويض القراءة يحتاج إسنادًا محددًا من الفرع نفسه'; end if;
   if _rec is not null and not exists(select 1 from sv_records where id=_rec and school_id=_school) then raise exception 'السجل خارج الفرع'; end if;
   if _rec is not null and exists(select 1 from sv_records where id=_rec and (author_id=_who or handled_by=_who)) then raise exception 'لا يعتمد المفوَّض عملًا كتبه'; end if;
   if _st is null or _en is null or _en<=_st or _en<=now() then raise exception 'حدّد مدة صحيحة لم تنتهِ'; end if;

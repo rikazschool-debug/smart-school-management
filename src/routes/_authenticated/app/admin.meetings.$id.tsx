@@ -21,7 +21,7 @@ import { AdminFiles, MEETING_STATUS, PRIORITY, Pill, RSVP, TASK_STATUS, Timeline
 import { useT } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/admin/meetings/$id")({
-  head: () => ({ meta: [{ title: "تفاصيل الاجتماع | ركاز" }, { name: "description", content: "الدعوة والحضور والمحضر والقرارات" }] }),
+  head: () => ({ meta: [{ title: "تفاصيل الا��تماع | ركاز" }, { name: "description", content: "الدعوة والحضور والمحضر والقرارات" }] }),
   component: Page,
 });
 

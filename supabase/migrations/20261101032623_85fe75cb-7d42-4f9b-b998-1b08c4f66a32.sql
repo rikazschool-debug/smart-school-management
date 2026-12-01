@@ -328,7 +328,7 @@ declare c record; ex record; blk text; r record; nseq bigint; mid uuid := gen_ra
   if length(b) > 4000 then raise exception 'الرسالة أطول من 4000 حرف'; end if;
   if b = '' and coalesce(array_length(_files,1),0)=0 then raise exception 'الرسالة فارغة'; end if;
   if coalesce(array_length(_files,1),0) > 5 then raise exception 'الحد 5 مرفقات للرسالة'; end if;
-  if (select count(*) from messages m where m.sender_id=auth.uid() and m.created_at > now()-interval '1 minute') >= 20 then raise exception 'أرسلت رسائل كثيرة في وقت قصير، انتظر قليلًا'; end if;
+  if (select count(*) from messages m where m.sender_id=auth.uid() and m.created_at > now()-interval '1 minute') >= 20 then raise exception 'أرسلت رسائل كثيرة في وقت ��صير، انتظر قليلًا'; end if;
   if _reply_to is not null then
     select * into r from messages m where m.id=_reply_to;
     if r is null or r.conversation_id<>_conv or r.deleted_at is not null or not can_read_conv_at(_conv, r.created_at) then raise exception 'لا يمكن الرد على هذه الرسالة'; end if;
@@ -510,7 +510,7 @@ $$;
 create or replace function public.start_direct_conversation(_school uuid, _other uuid) returns uuid language plpgsql security definer set search_path=public as $$
 declare cid uuid; key text; org uuid := school_org(_school); begin
   if _other = auth.uid() then raise exception 'لا يمكن مراسلة نفسك'; end if;
-  if not _eligible_staff(org, _school, auth.uid()) or not _eligible_staff(org, _school, _other) then raise exception 'المراسلة الداخلية متاحة بين موظفي المدرسة الساريين فقط'; end if;
+  if not _eligible_staff(org, _school, auth.uid()) or not _eligible_staff(org, _school, _other) then raise exception '��لمراسلة الداخلية متاحة بين موظفي المدرسة الساريين فقط'; end if;
   if not coalesce((select staff_direct_enabled from comm_settings where school_id=_school), true) and not can_manage_school(_school) then raise exception 'أوقفت الإدارة الرسائل الخاصة بين الموظفين؛ استخدم مجموعات العمل'; end if;
   key := 'direct:' || _school || ':' || least(auth.uid(), _other) || ':' || greatest(auth.uid(), _other);
   insert into conversations(org_id, school_id, kind, dedupe_key, created_by) values (org, _school, 'direct', key, auth.uid())

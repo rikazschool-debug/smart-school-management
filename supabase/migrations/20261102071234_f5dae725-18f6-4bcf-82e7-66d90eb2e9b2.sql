@@ -84,7 +84,7 @@ begin
   if not public._gb_window(_gb, null) then raise exception 'الرصد غير متاح: فترة الرصد مغلقة أو خارج مواعيدها'; end if;
   if _source not in ('manual','import') then raise exception 'مصدر غير صالح'; end if;
   if jsonb_typeof(_rows) <> 'array' then raise exception 'بيانات غير صالحة'; end if;
-  if _batch is not null and exists(select 1 from gradebook_import_batches where gradebook_id=_gb and batch_key=_batch) then raise exception 'هذا الملف استُورد مسبقًا ��هذ�� السجل؛ لم يُنفَّذ مرة ثانية'; end if;
+  if _batch is not null and exists(select 1 from gradebook_import_batches where gradebook_id=_gb and batch_key=_batch) then raise exception 'هذا الملف استُورد مسبقًا ��هذ�� السجل؛ لم يُنفَّذ مرة ��انية'; end if;
   if exists(select 1 from jsonb_array_elements(_rows) x group by x->>'student_id', x->>'item_id' having count(*) > 1) then raise exception 'تكرار الطالب والبند نفسه في الدفعة'; end if;
   select p.* into pl from grade_plans p where p.id=g.plan_id;
   for r in select * from jsonb_array_elements(_rows) loop

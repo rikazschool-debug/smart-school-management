@@ -34,7 +34,7 @@ try {
   const org2 = must(await other.c.rpc("create_organization", { _org_name: `مصادر أخرى ب3 ${run}`, _school_name: "فرع آخر" }), "org2") as string; orgs.push(org2);
   const U = own.id, today = new Date().toISOString().slice(0, 10);
   // ---------- isolated synthetic fixtures: 3 records per source ----------
-  const emps = await ins("hr_employees", [0, 1, 2].map((i) => ({ org_id: org, employee_no: `B3-${run}-${i}`, full_name: `موظف اصطناعي ${i}` })));
+  const emps = await ins("hr_employees", [0, 1, 2].map((i) => ({ org_id: org, employee_no: `B3-${run}-${i}`, full_name: `موظف اص��ناعي ${i}` })));
   const lt = (await ins("hr_leave_types", [{ org_id: org, name: `إجازة اصطناعية ${run}` }]))[0];
   const fid = crypto.randomUUID();
   const form = (await ins("adm_forms", [{ id: fid, root_id: fid, school_id: S, name: "نموذج اصطناعي", handler_user: U, created_by: U, status: "active" }]))[0];

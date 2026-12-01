@@ -12,7 +12,7 @@ begin
     stage := case when r.left_days < 0 then 'expired' when r.left_days <= 7 then 'd7' when r.left_days <= 30 then 'd30' else 'd60' end;
     if stage='expired' then
       ttl := 'انتهت مدة عقد ' || r.full_name || ' دون تجديد';
-      body := 'العقد ' || r.contract_no || ' انتهى في ' || r.end_date || '. جدّد العق�� أو أنهِه بسبب موثق.';
+      body := 'العقد ' || r.contract_no || ' انتهى في ' || r.end_date || '. جدّد العقد أو أنهِه بسبب موثق.';
     else
       ttl := 'عقد ' || r.full_name || ' ينتهي بعد ' || r.left_days || ' يومًا';
       body := 'العقد ' || r.contract_no || ' ينتهي في ' || r.end_date || '. ابدأ التجديد إن لزم.';

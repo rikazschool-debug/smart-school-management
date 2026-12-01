@@ -210,7 +210,7 @@ end $$;
 create or replace function public.conv_send_block(_conv uuid) returns text language plpgsql stable security definer set search_path to 'public' as $$
 declare c record; m record; begin
   select * into c from conversations where id=_conv;
-  if c is null then return 'المحا��ثة غير موجودة'; end if;
+  if c is null then return 'المحادثة غير موجودة'; end if;
   select * into m from conversation_members where conversation_id=_conv and user_id=auth.uid() and left_at is null;
   if m is null or not conv_access_ok(_conv) then return 'لست عضوًا في هذه المحادثة'; end if;
   if c.status='archived' then return case when c.group_type in ('section','course') then 'مجموعة مؤرشفة للقراءة؛ تواصل عبر مجموعة الشعبة' when c.group_type='class' then 'أُرشف العام الدراسي؛ الإرسال متوقف' else 'المحادثة مؤرشفة؛ الإرسال متوقف' end; end if;
