@@ -35,7 +35,7 @@ try {
   const roles = (await owner.c.rpc("perm_roles_list", { _org: org })).data as any[];
   const tpl = (n: string) => roles.find((r) => r.name === n).id;
   const as = (u: any, n: string) => owner.c.rpc("perm_assign", { _org: org, _user: u.id, _role: tpl(n), _assign: true, _school_ids: [A], _limit: null, _reason: "تكليف" });
-  await as(ex1, "مسؤول صيانة مدارس"); await as(fol, "مسؤول متابعة الصيانة"); await as(tro, "مسؤول حر��ة النقل بالمدرسة"); await as(bex, "مسؤول صيانة باصات");
+  await as(ex1, "مسؤول صيانة مدارس"); await as(fol, "مسؤول متابعة الصيانة"); await as(tro, "مسؤول حركة النقل بالمدرسة"); await as(bex, "مسؤول صيانة باصات");
   const cats = (await prin.c.rpc("mt_categories_list", { _org: org, _kind: "school" })).data as any[];
   const elec = cats.find((c) => c.name === "كهرباء"), other = cats.find((c) => c.is_other);
   const get = async (c: any, id: string) => (await c.rpc("mt_get", { _id: id })).data;
@@ -123,7 +123,7 @@ try {
   const busP = await prin.c.rpc("mt_bus_save", { _id: null, _school: A, _data: { code: "B-02" } });
   check("16 transport officer adds bus; principal cannot", !bus.error && !!busP.error, bus.error);
   const bcats = (await tro.c.rpc("mt_categories_list", { _org: org, _kind: "bus" })).data as any[];
-  const brakes = bcats.find((c) => c.name === "فرامل");
+  const brakes = bcats.find((c) => c.name === "فر��مل");
   const odoBad = await tro.c.rpc("mt_create", { _school: A, _kind: "bus", _data: { title: "ضعف الفرامل", description: "الفرامل ضعيفة", category_id: brakes.id, bus_id: bus.data, odometer: 40000 }, _key: null });
   const pb = await prin.c.rpc("mt_create", { _school: A, _kind: "bus", _data: { title: "ضعف الفرامل", description: "الفرامل ضعيفة", category_id: brakes.id, bus_id: bus.data }, _key: null });
   const b1 = await tro.c.rpc("mt_create", { _school: A, _kind: "bus", _data: { title: "ضعف الفرامل", description: "الفرامل ضعيفة", category_id: brakes.id, bus_id: bus.data, odometer: 50500, stop_bus: true }, _key: null });

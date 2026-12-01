@@ -1,7 +1,7 @@
 // Homework display helpers. All rules (states, deadlines, attempts, visibility) are enforced in SQL RPCs;
 // these maps only label what the server returns.
 export const HW_STATUS: Record<string, string> = {
-  draft: "مسو��ة",
+  draft: "مسودة",
   scheduled: "مجدول",
   published: "منشور",
   closed: "مغلق للتسليم",

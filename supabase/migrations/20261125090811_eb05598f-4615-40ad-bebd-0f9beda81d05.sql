@@ -174,7 +174,7 @@ begin
     if dflt is not null then perform _ad_notify(a, dflt, 'طلب قبول جديد مسند إليك', 'ad-assign:' || a.id || ':' || dflt); end if;
     if sch is null then
       for owner in select user_id from memberships where org_id = k.org_id and role = 'org_owner' and is_active loop
-        perform _notify(owner, null, 'admissions', 'طلب قبول بانتظار تحديد الفر��', a.ref || ' — ' || k.system_name, '/app/admissions?r=' || a.id, 'ad-pending:' || a.id || ':' || owner);
+        perform _notify(owner, null, 'admissions', 'طلب قبول بانتظار تحديد الفرع', a.ref || ' — ' || k.system_name, '/app/admissions?r=' || a.id, 'ad-pending:' || a.id || ':' || owner);
       end loop;
     end if;
     select x2 into one from _api_rows('admissions', k.org_id, _sch, _all, null, null, null, null, null, null, a.id, k.id) x2;

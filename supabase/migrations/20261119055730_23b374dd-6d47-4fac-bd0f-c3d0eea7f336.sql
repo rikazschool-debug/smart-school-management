@@ -30,7 +30,7 @@ begin
     if v <> '' and v !~ '^[A-Z]{2}[0-9]{2}[A-Z0-9]{10,30}$' then raise exception 'رقم الآيبان غير صحيح'; end if;
     if v <> '' then _p := jsonb_set(_p, array[k], to_jsonb(v)); end if;
   end loop;
-  if nullif(_p->>'mid_id','') is not null and regexp_replace(_p->>'mid_id','\s','','g') !~ '^[0-9]{5,20}$' then raise exception 'رقم هوية الوسيط أرقام فقط'; end if;
+  if nullif(_p->>'mid_id','') is not null and regexp_replace(_p->>'mid_id','\s','','g') !~ '^[0-9]{5,20}$' then raise exception 'رقم هوية الوسيط أ��قام فقط'; end if;
   if nullif(_p->>'id_type','') is not null and _p->>'id_type' not in ('national','resident','gcc','border','none') then raise exception 'نوع الهوية غير صحيح'; end if;
   if _p->>'id_type'='none' and nullif(btrim(coalesce(_p->>'id_version','')),'') is not null then raise exception 'لا يُدخل رقم النسخة عند اختيار «لا يوجد»'; end if;
   if nullif(btrim(coalesce(_p->>'id_version','')),'') is not null and btrim(_p->>'id_version') !~ '^[0-9A-Za-z]{1,20}$' then raise exception 'رقم النسخة: أرقام أو حروف لاتينية فقط (حتى 20)'; end if;

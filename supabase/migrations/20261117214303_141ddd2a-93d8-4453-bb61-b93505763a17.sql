@@ -7,7 +7,7 @@ GRANT EXECUTE ON FUNCTION public.support_topics() TO authenticated,service_role;
 CREATE FUNCTION public._support_contact_check() RETURNS trigger LANGUAGE plpgsql SET search_path=public AS $$
 DECLARE valid boolean; BEGIN
  NEW.contact_name := nullif(trim(NEW.contact_name),''); NEW.contact_phone := nullif(trim(NEW.contact_phone),''); NEW.topic := nullif(NEW.topic,''); NEW.subtopic := nullif(NEW.subtopic,'');
- IF length(NEW.contact_name)>100 THEN RAISE EXCEPTION 'اسم صاحب التواصل لا يتجاوز 100 حرف'; END IF;
+ IF length(NEW.contact_name)>100 THEN RAISE EXCEPTION 'اسم صاحب التواصل لا يتجاوز 100 ح��ف'; END IF;
  IF NEW.contact_phone IS NOT NULL AND NEW.contact_phone !~ '^\+?[0-9]{7,15}$' THEN RAISE EXCEPTION 'اكتب رقم هاتف صحيحًا من 7 إلى 15 رقمًا'; END IF;
  IF NEW.topic IS NOT NULL OR NEW.subtopic IS NOT NULL THEN
  SELECT EXISTS(SELECT 1 FROM jsonb_array_elements(public.support_topics()) x WHERE x->>'id'=NEW.topic AND (x->'children') ? NEW.subtopic) INTO valid;

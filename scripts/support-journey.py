@@ -51,7 +51,7 @@ async def main():
         await p1.get_by_label("نوع الملاحظة").select_option("team"); await p1.get_by_label("نص الملاحظة").fill("ملاحظة-فريق-ج"); await p1.get_by_role("button", name="حفظ الملاحظة").click(); await p1.wait_for_timeout(2500)
         await go(b, "?tab=info"); ib = await body(b)
         chk("J5 cross-branch info request: the teacher sees only the question, not the title/description", "فرع ب؟" in ib and BODY not in ib, ib[:300])
-        await b.get_by_label("إ��اد��ك").first.fill("نعم ظهرت يوم الأحد"); await b.get_by_role("button", name="إرسال الإفادة").first.click(); await b.wait_for_timeout(3000)
+        await b.get_by_label("إفادتك").first.fill("نعم ظهرت يوم الأحد"); await b.get_by_role("button", name="إرسال الإفادة").first.click(); await b.wait_for_timeout(3000)
         await go(p1, f"?t={T}")
         chk("J6 handler sees the answer", "نعم ظهرت يوم الأحد" in await body(p1), "")
         await go(t, f"?t={T}"); tb = await body(t)

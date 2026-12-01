@@ -219,7 +219,7 @@ export const NAV_LABELS: Partial<Record<NavKey, string>> = trLabels({
   org_docs: "الوثائق والعقود",
   school_map: "الخريطة المدرسية",
   family_visits: "الزيارات",
-  events: "الفعال��ات",
+  events: "الفعاليات",
   hr_training: "التدريب والتطوير",
   home: "لوحة التحكم المركزية", academic: "الإعداد الأكاديمي", teachers: "الكادر التعليمي", courses: "المقررات والتكليفات", students: "الطلاب والتسكين", guardians: "أولياء الأمور", tags: "الوسوم", chat_settings: "ضبط المحادثات",
   classrooms: "الفصول الرقمية", virtual: "الحصص الافتراضية", homework: "مذكرة الواجبات", grades: "أرشيف الدرجات الفصلية", results: "النتائج", schedule: "الجدول المدرسي",

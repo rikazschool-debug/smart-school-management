@@ -326,7 +326,7 @@ begin
   if not found or not _hr_l_ok(l.employee_id,'issue') then raise exception 'غير موجود أو غير مصرح'; end if;
   select * into e from hr_employees where id=l.employee_id; select * into t from hr_letter_templates where id=l.template_id;
   if e.user_id = auth.uid() then raise exception 'لا يصدر الموظف خطابًا لنفسه'; end if;
-  if l.rev <> _rev then raise exception 'تغيّر الط��ب؛ حدّث الصفحة'; end if;
+  if l.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
   if l.status = 'issued' then raise exception 'صدر هذا الخطاب سابقًا'; end if;
   if t.needs_review and l.status <> 'approved' then raise exception 'يحتاج هذا النوع مراجعة واعتمادًا قبل الإصدار'; end if;
   if not t.needs_review and l.status not in ('requested','approved') then raise exception 'لا يمكن إصدار الطلب في حالته الحالية'; end if;
@@ -360,7 +360,7 @@ begin
   if not found then raise exception 'غير موجود أو غير مصرح'; end if;
   staff := _hr_l_ok(l.employee_id,'issue') and not _hr_l_self(l.employee_id);
   if not (staff or l.requested_by = auth.uid()) then raise exception 'غير موجود أو غير مصرح'; end if;
-  if l.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
+  if l.rev <> _rev then raise exception 'تغيّر الطلب؛ ح��ّث الصفحة'; end if;
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر سبب الإلغاء'; end if;
   if l.status = 'issued' and not staff then raise exception 'إلغاء خطاب صادر يتم من الموارد البشرية'; end if;
   if l.status not in ('requested','approved','returned','issued') then raise exception 'لا يمكن الإلغاء في الحالة الحالية'; end if;

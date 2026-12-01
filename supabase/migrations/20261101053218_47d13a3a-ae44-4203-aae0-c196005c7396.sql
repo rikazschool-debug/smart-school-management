@@ -176,7 +176,7 @@ declare sch uuid; em text; nm text; rid uuid; uid uuid; begin
   elsif _kind='student' then select school_id, lower(email), full_name, user_id into sch, em, nm, uid from students where id=_record;
   else raise exception 'نوع غير صالح'; end if;
   if sch is null then raise exception 'السجل غير موجود'; end if;
-  if not (case when _kind='teacher' then can_manage_school(sch) else can_manage_students(sch) end) then raise exception 'غير مصرح'; end if;
+  if not (case when _kind='teacher' then can_manage_school(sch) else can_manage_students(sch) end) then raise exception '��ير مصرح'; end if;
   if uid is not null then raise exception 'السجل مرتبط بحساب مسبقًا'; end if;
   if em is null or em !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'أضف بريدًا صحيحًا للسجل أولًا'; end if;
   select id into rid from account_requests where kind=_kind and record_id=_record and status='pending';
@@ -342,7 +342,7 @@ update public.circular_versions v set publisher_label=c.publisher_label from pub
 create or replace function public._circ_label(_scope text, _school uuid, _org uuid) returns text language sql stable security definer set search_path=public as $$
   select case when coalesce(_scope,'school')='school'
     then 'إدارة المدرسة — ' || coalesce((select name from schools where id=_school), '')
-    else 'إدارة المؤسسة — ' || coalesce((select name from organizations where id=_org), '') end $$;
+    else 'إدارة المؤ��سة — ' || coalesce((select name from organizations where id=_org), '') end $$;
 revoke execute on function public._circ_label(text,uuid,uuid) from public, anon, authenticated;
 
 update public.circulars set publisher_label=_circ_label(scope, school_id, org_id) where status='draft';

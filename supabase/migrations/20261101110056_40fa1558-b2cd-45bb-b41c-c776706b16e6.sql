@@ -214,7 +214,7 @@ begin
   on conflict (org_id, school_id, effective_from) do nothing returning id into nid;
   if nid is null then raise exception 'يوجد إصدار بنفس تاريخ السريان؛ اختر تاريخًا آخر'; end if;
   if (select grace_minutes from attendance_policies where id=nid) not between 0 and 120 then raise exception 'فترة السماح بين 0 و120 دقيقة'; end if;
-  if (select day_start <= arrival_open or day_end <= day_start from attendance_policies where id=nid) then raise exception 'ترتيب الأوقات غير صحيح'; end if;
+  if (select day_start <= arrival_open or day_end <= day_start from attendance_policies where id=nid) then raise exception '��رتيب الأوقات غير صحيح'; end if;
   return nid;
 end $$;
 
@@ -408,7 +408,7 @@ begin
   returning id into nid;
   perform public._att_event(s.school_id, 'pickup', nid, 'create', null, jsonb_build_object('kind', _kind), null);
   if _kind='permission' then
-    perform public._notify(m.user_id, s.school_id, 'pickup', 'طلب استئذ��ن جديد', s.full_name, '/app/attendance', 'pickup-new:' || nid)
+    perform public._notify(m.user_id, s.school_id, 'pickup', 'طلب استئذان جديد', s.full_name, '/app/attendance', 'pickup-new:' || nid)
     from memberships m where m.school_id=s.school_id and m.is_active and m.role = any(p.approver_roles);
   end if;
   return nid;
