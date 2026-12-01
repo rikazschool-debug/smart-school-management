@@ -80,7 +80,7 @@
 | school_admin | الحضور والمواظبة (`attendance`) | school | مرتبط | `att.student.absent` `att.student.repeated` |  |
 | school_admin | الدعم الفني — المكالمات (Maqsam) (`calls`) | school | مستثنى | — | مكالمات Maqsam حية؛ لا أتمتة صوتية |
 | school_admin | ضبط المحادثات — الردود المحفوظة والآلية والصوتيات (`chat_settings`) | school | مستثنى | — | إعدادات |
-| school_admin | تعاميم المدرسة (`circulars`) | school | بانتظار الربط | `comm.circular.published` | أحداثه مسجلة أو مرشحة�� الربط في المرحلة الرابعة |
+| school_admin | تعاميم المدرسة (`circulars`) | school | بانتظار الربط | `comm.circular.published` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | school_admin | مطابقة العقود — الطلاب (`contracts`) | school | مستثنى | — | مطابقة يدوية |
 | school_admin | خدمة العملاء (`customer_service`) | school | مستثنى | `cs.reply.late` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
 | school_admin | الفعاليات — الدورات (`evt_courses`) | school | مرتبط | `evt.course.upcoming` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |

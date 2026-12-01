@@ -111,7 +111,7 @@ begin
         delegate_locked_at=case when delegate_failed_attempts+1 >= 3 then now() end, updated_at=now() where id=_id;
       perform public._att_event(r.school_id, 'pickup', _id, case when r.delegate_failed_attempts+1 >= 3 then 'delegate_locked' else 'delegate_mismatch' end, null, jsonb_build_object('attempt', r.delegate_failed_attempts+1), 'بيانات المستلم غير مطابقة');
       if r.delegate_failed_attempts+1 >= 3 then
-        perform public._notify(m.user_id, r.school_id, 'pickup', 'إيقاف تفويض استلام', 'ثلاث محاولات غير مطابقة لهوية المستلم ' || coalesce(r.pickup_name,''), '/app/pickup', 'pickup-lock:' || _id || ':' || m.user_id)
+        perform public._notify(m.user_id, r.school_id, 'pickup', 'إيقاف تفويض استلام', 'ثلاث محاولات غير مطابقة لهوية ��لمستلم ' || coalesce(r.pickup_name,''), '/app/pickup', 'pickup-lock:' || _id || ':' || m.user_id)
         from memberships m where m.school_id=r.school_id and m.is_active and m.role in ('vice_principal','principal','student_affairs');
         return jsonb_build_object('ok', false, 'locked', true, 'message', 'أُوقف التفويض بعد 3 محاولات غير مطابقة — لا تسلّم الطالب');
       end if;

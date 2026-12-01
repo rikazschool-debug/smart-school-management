@@ -105,7 +105,7 @@ try {
   const vs = ((await admin.from("au_template_versions").select("version").eq("template_id", ts.data)).data ?? []) as any[];
   check("both versions kept in history", vs.length === 2);
   check("owner approves the group template", !(await owner.c.rpc("au_tpl_set_status", { _id: ts.data, _status: "ready" })).error);
-  const finSave = await fin.c.rpc("au_tpl_save", { _org: org, _id: ts.data, _rule: c1.data, _name: "x x x", _description: "تعديل غير مسموح", _category: "مالية", _note: null });
+  const finSave = await fin.c.rpc("au_tpl_save", { _org: org, _id: ts.data, _rule: c1.data, _name: "x x x", _description: "تعديل غير مسموح", _category: "ما��ية", _note: null });
   check("non-owner cannot edit or approve group templates", !!finSave.error && !!(await fin.c.rpc("au_tpl_set_status", { _id: ts.data, _status: "archived" })).error);
   const bList = ((await ownerB.c.rpc("au_tpl_list", { _org: orgB })).data ?? []) as any[];
   check("group templates stay inside their organization", !bList.some((t) => t.id === ts.data));

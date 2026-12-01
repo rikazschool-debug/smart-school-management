@@ -254,7 +254,7 @@ declare r adm_requests; begin
   select * into r from adm_requests where id=_id for update;
   if r.id is null or not _adm_principal(r.school_id) then raise exception 'تحويل الطلب لمدير المدرسة فقط'; end if;
   if r.status not in ('submitted','in_progress') then raise exception 'لا يُحوّل طلب منتهٍ'; end if;
-  if not _adm_staff(r.school_id, _user) then raise exception 'لا يُحوّل الطل�� لجهة خارج المدرسة'; end if;
+  if not _adm_staff(r.school_id, _user) then raise exception 'لا يُحوّل الطلب لجهة خارج المدرسة'; end if;
   if coalesce(btrim(_reason),'')='' then raise exception 'اكتب سبب التحويل'; end if;
   if r.handler_user=_user then return; end if;
   update adm_requests set handler_user=_user, rev=rev+1, updated_at=now() where id=_id;

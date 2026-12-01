@@ -25,7 +25,7 @@ begin
       end loop;
       if f ? 'level_desc' and (jsonb_typeof(f->'level_desc')<>'object' or exists(select 1 from jsonb_object_keys(f->'level_desc') k where not ((f->'levels') ? k))) then raise exception 'وصف مستوى غير موجود في سلّم «%»', f->>'label'; end if;
     end if;
-    if f ? 'evidence' and (f->>'type'<>'indicators' or f->>'evidence' not in ('required','optional')) then raise exception '��بط الشاهد بالبند متاح لحقول المؤشرات فقط'; end if;
+    if f ? 'evidence' and (f->>'type'<>'indicators' or f->>'evidence' not in ('required','optional')) then raise exception 'ربط الشاهد بالبند متاح لحقول المؤشرات فقط'; end if;
     if f ? 'private' and jsonb_typeof(f->'private')<>'boolean' then raise exception 'إعداد الخصوصية غير صالح'; end if;
     w := f->'when';
     if w is not null then
@@ -106,7 +106,7 @@ begin
    {"title":"الممارسات الملاحظة","fields":[
      {"key":"obs","label":"الممارسات","type":"indicators","required":true,"evidence":"required",
       "help":"اختر المستوى الذي يصف ما شاهدته فعلًا، واكتب الشاهد. «لم يُلاحظ» تعني غياب الدليل في هذه الحصة، وليست ضعفًا.",
-      "levels":["يحتاج دعمًا","في طور النمو","متمكن","ممارسة متقدمة"],
+      "levels":["يحتاج دعمًا","في طور النمو","متمكن","مما��سة متقدمة"],
       "level_desc":{"يحتاج دعمًا":"لم تظهر الممارسة بوضوح مع أن الموقف يناسبها، ويحتاج المعلم دعمًا مباشرًا.","في طور النمو":"ظهرت الممارسة جزئيًا أو مع بعض الطلاب، وتحتاج اتساقًا.","متمكن":"ظهرت الممارسة بوضوح واتساق، وأثرها ملحوظ في تعلم معظم الطلاب.","ممارسة متقدمة":"ظهرت الممارسة بثبات ويوظفها الطلاب أنفسهم، ويمكن مشاركتها نموذجًا مع الزملاء."},
       "items":[
        {"code":"o1","label":"وضوح أهداف التعلم للطلاب","look_for":"يعرض الهدف بلغة يفهمها الطلاب، ويربط الأنشطة به، ويستطيع الطلاب قول ما يتعلمونه."},

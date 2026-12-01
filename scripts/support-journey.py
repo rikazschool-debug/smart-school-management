@@ -73,7 +73,7 @@ async def main():
         await go(p2, f"?t={T}")
         await p2.locator("#sp-reply").fill("تم إصلاح رفع الدرجات"); await p2.get_by_role("button", name="إرسال الرد").click(); await p2.wait_for_timeout(2500)
         await p2.get_by_role("button", name="حل التذكرة").click(); await dialog(p2, "تحديث صلاحية الرفع")
-        await go(t, f"?t={T}"); await t.get_by_role("button", name="��أكيد الحل").click(); await dialog(t, "5")
+        await go(t, f"?t={T}"); await t.get_by_role("button", name="تأكيد الحل").click(); await dialog(t, "5")
         await go(t, f"?t={T}"); tb = await body(t)
         chk("J11 resolved by branch B principal; requester sees the reply, rates and closes", "تم إصلاح رفع الدرجات" in tb and "مغلقة" in tb, tb[:400])
         await t.get_by_role("button", name="إعادة فتح").click(); await dialog(t, "عادت المشكلة اليوم")

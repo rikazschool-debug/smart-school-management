@@ -41,7 +41,7 @@ begin
   else
     if (new.is_active is distinct from old.is_active or new.activated_at is distinct from old.activated_at or new.activated_by is distinct from old.activated_by or new.lineage is distinct from old.lineage)
        and current_setting('rikaz.activating', true) is distinct from 'on' then raise exception 'الاعتماد يتم عبر «اعتماد الجدول» فقط'; end if;
-    if new.status <> 'published' and new.is_active then raise exception 'لا يُعتمد إلا جدول منشور'; end if;
+    if new.status <> 'published' and new.is_active then raise exception 'ل�� يُعتمد إلا جدول منشور'; end if;
   end if;
   return new;
 end $$;

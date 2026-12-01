@@ -25,7 +25,7 @@ async def main():
             await g.get_by_label("الوصف").fill(note)
             async with g.expect_response(lambda r: "gt_family_note" in r.url) as rr: await g.get_by_role("button", name="إرسال").click()
             res = await rr.value; check(f"{tag}: guardian note accepted by server", res.ok, await res.text())
-            await step(f"{tag}: guardian note listed as pending", expect(g.locator("li").filter(has_text=note).get_by_text("با��تظار مراجعة المدرسة")).to_be_visible(timeout=20000))
+            await step(f"{tag}: guardian note listed as pending", expect(g.locator("li").filter(has_text=note).get_by_text("بانتظار مراجعة المدرسة")).to_be_visible(timeout=20000))
             await g.reload(); await step(f"{tag}: note persists after reload", expect(g.get_by_text(note)).to_be_visible(timeout=30000))
             await g.screenshot(path=SH + f"guardian_{tag}.png")
             s, se = await page(br, vp, "s1"); await s.goto(B + "/app"); await s.get_by_role("tab", name="رعاية الموهبة").click()

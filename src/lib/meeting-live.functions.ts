@@ -48,7 +48,7 @@ const SELF_ACTIONS = ["hand", "lower", "request_share", "share_start", "share_st
 export const meetingAction = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: { id: string; action: string; user?: string | null }) => {
-    if (!UUID.test(d?.id ?? "")) throw new Error("طلب غير صالح");
+    if (!UUID.test(d?.id ?? "")) throw new Error("طلب غير صال��");
     if (![...HOST_ACTIONS, ...SELF_ACTIONS, "start", "leave"].includes(d.action)) throw new Error("إجراء غير صالح");
     if (HOST_ACTIONS.includes(d.action) && d.action !== "end" && !UUID.test(d.user ?? "")) throw new Error("حدد المشارك");
     return d;

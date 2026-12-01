@@ -552,7 +552,7 @@ declare i evt_items; sid uuid; nsid uuid; kind text; t text; s jsonb; keep uuid[
       if n > 200 then raise exception 'عدد الجلسات كبير'; end if;
       sa := nullif(s->>'starts_at','')::timestamptz; se := nullif(s->>'ends_at','')::timestamptz;
       if sa is null then raise exception 'حدد موعد بداية الجلسة %', n; end if;
-      if se is not null and se <= sa then raise exception 'نهاية الجلسة % يجب أن تكون بعد بدايتها', n; end if;
+      if se is not null and se <= sa then raise exception 'نهاية الجلسة % يجب أن تكون بعد بد��يت��ا', n; end if;
       if nullif(s->>'id','') is not null and exists(select 1 from evt_sessions where id=(s->>'id')::uuid and item_id=i.id) then
         update evt_sessions set seq=n, title=_evt_clean(s->>'title',120,'عنوان الجلسة'), starts_at=sa, ends_at=se, location=_evt_clean(s->>'location',200,'مكان الجلسة') where id=(s->>'id')::uuid;
         keep := keep || (s->>'id')::uuid;
@@ -982,7 +982,7 @@ declare i evt_items; begin
   select * into i from evt_items where id=_item;
   if i.id is null or i.kind <> 'course' or i.audience = 'external' then raise exception 'التسجيل غير متاح لهذه الدورة'; end if;
   if not (exists(select 1 from students where id=_student and user_id=auth.uid()) or _evt_guardian_of(_student, auth.uid())) then
-    raise exception 'التسجيل لنفسك أو لابنك الم��ثق فقط' using errcode='42501'; end if;
+    raise exception 'التسجيل لنفسك أو لابنك الموثق فقط' using errcode='42501'; end if;
   if (select sc.org_id from students st join schools sc on sc.id=st.school_id where st.id=_student) <> i.org_id then raise exception 'الدورة ليست من مؤسسة هذا الطالب'; end if;
   if _evt_reg_state(_item) <> 'open' then return jsonb_build_object('error', 'closed'); end if;
   return _evt_insert_app(_item, 'internal', 'account', _version, _answers, _client_key, _student, auth.uid());

@@ -480,7 +480,7 @@ update public.au_sections set status='pending', reason='التوعية الصح�
 update public.au_events set status='blocked', note=coalesce(note||' — ','')||'إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار'
  where status='registered' and existing is not null;
 update public.au_events set note=coalesce(note||' — ','')||'بانتظار: '||case
-  when code like 'fin.%' then 'مصدر حدث معاملات معتمد م�� المالية'
+  when code like 'fin.%' then 'مصدر حدث معاملات معتمد من المالية'
   when code like 'hr.%' then 'قاعدة الموارد البشرية تحدد المستلم المسؤول'
   when code like 'gifted.%' then 'سرية الترشيح — يحتاج قرارًا'
   else 'مصدر فوري موثوق (trigger) واختبار مستقل' end where status='registered';

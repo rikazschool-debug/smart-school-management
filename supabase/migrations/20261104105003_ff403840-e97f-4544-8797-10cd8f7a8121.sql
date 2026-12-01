@@ -17,14 +17,14 @@ begin
   if r.kind='bus' and _action='assign' then
     if _rev is not null and _rev <> r.rev then raise exception 'تم تحديث الطلب من مستخدم آخر؛ أعد التحميل' using errcode='40001'; end if;
     if not (is_owner or is_exec or (r.status='awaiting_assign' and _mt_ok(me, r.school_id,'bus','execute'))) then raise exception 'إسناد طلبات الباصات لمدير الصيانة أو مالك المجموعة' using errcode='42501'; end if;
-    if r.status in ('closed','cancelled','awaiting_approval') then raise exception 'لا يمكن الإسناد في هذه الحالة'; end if;
+    if r.status in ('closed','cancelled','awaiting_approval') then raise exception 'لا يمكن ا��إس��اد في هذه الحالة'; end if;
     u := (_data->>'user')::uuid;
     if u is null or not _mt_ok(u, r.school_id, 'bus', 'execute') or _perm_owner(u, r.org_id) then raise exception 'الموظف غير مخول بتنفيذ صيانة الباصات'; end if;
     if r.assignee_id = u then raise exception 'الطلب مسند لهذا الموظف بالفعل'; end if;
     if r.assignee_id is not null and body is null then raise exception 'سبب إعادة الإسناد مطلوب'; end if;
     update mt_requests set assignee_id=u, status='assigned', accepted_at=null, rev=rev+1, updated_at=now() where id=_id returning * into n;
     perform _mt_ev(_id, case when r.assignee_id is null then 'assign' else 'reassign' end, 'public', body, jsonb_build_object('assignee',r.assignee_id), jsonb_build_object('assignee',u));
-    perform _mt_note(n, u, 'أُسند إليك طلب صيانة باص', 'assign:'||u||':'||n.rev);
+    perform _mt_note(n, u, '��ُسند إليك طلب صيانة باص', 'assign:'||u||':'||n.rev);
     if r.assignee_id is not null and r.assignee_id <> me then perform _mt_note(n, r.assignee_id, 'أُعيد إسناد الطلب لغيرك', 'unassign:'||r.assignee_id||':'||n.rev); end if;
     return jsonb_build_object('rev', n.rev, 'status', n.status);
   end if;
