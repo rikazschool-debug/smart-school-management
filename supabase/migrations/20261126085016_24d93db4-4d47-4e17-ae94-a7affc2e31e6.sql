@@ -365,7 +365,7 @@ begin
  elsif _ev = 'ds.org_docs' then
    return query
    select d.id, d.school_id, coalesce(d.expires_on::text,'none')||bk,
-     jsonb_build_object('doc',d.id,'scope',case when d.school_id is null then 'central' else 'school' end,'school',d.school_id,'school_name',coalesce(s.name,'الإدارة ال��ركزية'),
+     jsonb_build_object('doc',d.id,'scope',case when d.school_id is null then 'central' else 'school' end,'school',d.school_id,'school_name',coalesce(s.name,'الإدارة المركزية'),
        'kind',d.kind,'name',d.name,'doc_no',d.doc_no,'issuer',d.issuer,'issued_on',d.issued_on,'expires_on',d.expires_on,'days_left',d.expires_on - td,
        'expired',d.expires_on is not null and d.expires_on < td,'has_expiry',d.expires_on is not null,'label',d.name,'link','/app/org-docs')
    from org_docs d left join schools s on s.id=d.school_id

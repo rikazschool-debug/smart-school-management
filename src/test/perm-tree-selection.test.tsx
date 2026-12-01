@@ -29,7 +29,7 @@ describe("permission tree draft selection", () => {
     const initial = [{ section: "years", action: "edit", scope: "branch" }];
     render(<Editor initial={initial} />);
     fireEvent.click(screen.getByRole("button", { name: /^الإدارة/ }));
-    fireEvent.change(screen.getByRole("textbox", { name: "بحث في ال��قسام" }), { target: { value: "الشعب" } });
+    fireEvent.change(screen.getByRole("textbox", { name: "بحث في الأقسام" }), { target: { value: "الشعب" } });
     expect(grants()).toEqual(initial);
   });
   it("cancelled area removal preserves every grant", async () => {

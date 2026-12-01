@@ -203,7 +203,7 @@ export function TicketList({ ctx, box, onOpen, initialStatus, caps }: { ctx: Ctx
                   {r.overdue && <Pill tone="bad">{tr("ws24.calls.801")}</Pill>}
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  {box !== "mine" && <>{r.requester_name ?? "—"} ({roleLabel(r.requester_role)}) · {r.school_name} · </>}
+                  {box !== "mine" && <>{r.requester_name ?? "—"} ({roleLabel(r.requester_role)}) · {r.school_name} �� </>}
                   {r.department_name ? <>{tr("ws24.support.1135")} {r.department_name} · </> : null}{r.topic ? `${topicName(r.topic)} — ${trv(r.subtopic)}` : r.category ?? tr("ws24.support.1070")} {tr("ws24.support.1136")} {r.assignee_name ?? tr("ws24.support.1071")} {tr("ws24.support.1137")} {fmt(r.updated_at)}
                 </p>
               </button>

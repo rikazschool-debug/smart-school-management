@@ -1,6 +1,6 @@
 # HR execution log (requirements → packages → screens → services → tests)
 
-Status ladder (§12.4): مخطط → عقوده جاهزة → قيد التنفيذ → متصل با��خد��ات → اختبارات الأدوار ناجحة → مقبول تشغيليًا → مفعّل.
+Status ladder (§12.4): مخطط → عقوده جاهزة → قيد التنفيذ → متصل بالخدمات → اختبارات الأدوار ناجحة → مقبول تشغيليًا → مفعّل.
 
 | Package | Content | Status | Blocked by | Evidence |
 |---|---|---|---|---|

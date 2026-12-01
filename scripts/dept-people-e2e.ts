@@ -98,7 +98,7 @@ try {
   check("14 org owner cannot toggle the section", !!ns.error);
   const off = await plat.c.rpc("platform_set_section", { _org: org, _section: "comm_hub", _enabled: false, _reason: "تعليق تجريبي" });
   const secs = (await owner.c.rpc("org_sections_get", { _org: org })).data as any[];
-  check("15 platform suspends the hub with a reason and it shows for the org", !off.error && secs.some((s) => s.section === "comm_hub" && s.enabled === false && s.reason === "تعليق تجريبي"), off.error);
+  check("15 platform suspends the hub with a reason and it shows for the org", !off.error && secs.some((s) => s.section === "comm_hub" && s.enabled === false && s.reason === "تعل��ق تجريبي"), off.error);
   const bs = (await owner.c.rpc("bc_scope", { _org: org })).data as any;
   check("16 suspended: owner has no notice scope", bs && !bs.any, bs);
   const rn = await g1.c.rpc("adm_live_join", { _id: M, _kind: "renew" });

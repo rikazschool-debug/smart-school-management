@@ -48,7 +48,7 @@
 | rikaz-hr-doc-alerts | `20 5 * * *` | `hr_doc_alerts_tick()` | 59 ms |
 | rikaz-hr-insurance-alerts | `25 5 * * *` | `hr_in_alerts_tick()` | 13 ms |
 | **rikaz-sf-due** | `30 5 * * *` = **08:30 الرياض** | `sf_due_tick()` — تذكيرات الاستحقاق والمتأخرات المالية | 117 ms |
-| rikaz-admin-reminders | `0 15 * * *` (18:00 الرياض) | `adm_daily_reminders()` — تكليف/مناوبة مس��حقة غدًا | 40 ms |
+| rikaz-admin-reminders | `0 15 * * *` (18:00 الرياض) | `adm_daily_reminders()` — تكليف/مناوبة مستحقة غدًا | 40 ms |
 
 - إجمالي التشغيلات اليومية ≈ **320 تشغيل/يوم، كلها ناجحة** (`cron.job_run_details`).
 - المرجع البرمجي: migrations تحتوي `cron.schedule(...)`؛ تعريف القواعد في `scripts/AGENTS.md` و`src/components/attendance/AGENTS.md`.

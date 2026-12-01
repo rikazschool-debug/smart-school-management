@@ -56,7 +56,7 @@ create or replace function public._hr_hs_stay_lock() returns trigger language pl
 begin
   if tg_op='DELETE' then
     if current_setting('rikaz.hr_purge', true) = old.org_id::text then return old; end if;
-    raise exception 'سجل التسكين محفوظ ولا يُحذف';
+    raise exception 'سجل التسكين محف��ظ ولا يُحذف';
   end if;
   if old.end_date is not null then raise exception 'سجل التسكين المغلق لا يُعدّل'; end if;
   if new.unit_id<>old.unit_id or new.employee_id<>old.employee_id or new.start_date<>old.start_date then raise exception 'لا تُعدّل بيانات التسكين؛ استخدم النقل أو الإخلاء'; end if;

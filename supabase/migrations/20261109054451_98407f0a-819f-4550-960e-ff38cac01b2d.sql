@@ -19,7 +19,7 @@ begin
   select * into s from students where id=_student;
   if s.id is null then raise exception 'الطالب غير موجود'; end if;
   perform _ct_check(s.school_id);
-  _year := coalesce(_ct_txt(_year),'لا يوجد'); _status := coalesce(_ct_txt(_status),'لا يوجد'); _type := coalesce(_ct_txt(_type),'لا يوجد');
+  _year := coalesce(_ct_txt(_year),'لا يوجد'); _status := coalesce(_ct_txt(_status),'لا ي��جد'); _type := coalesce(_ct_txt(_type),'لا يوجد');
   if length(_year)>60 or length(_status)>120 or length(_type)>120 then raise exception 'القيمة طويلة جدًا'; end if;
   select start_date into y from academic_years where school_id=s.school_id and name=_year limit 1;
   perform set_config('rikaz.ct_sync','1',true);

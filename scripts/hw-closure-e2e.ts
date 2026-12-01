@@ -71,7 +71,7 @@ try {
   const tst = ex.data as string;
   const exPub = await t1.c.rpc("publish_homework", { _id: tst });
   if (ex.error || exPub.error) throw new Error("test fixture: " + (ex.error ?? exPub.error)?.message);
-  const hwB = (await tB.c.rpc("save_homework", { _id: null, _d: { ...base, course_id: B.course.id, title: "واجب مدرسة أ��رى" } })).data as string;
+  const hwB = (await tB.c.rpc("save_homework", { _id: null, _d: { ...base, course_id: B.course.id, title: "واجب مدرسة أخرى" } })).data as string;
   await tB.c.rpc("publish_homework", { _id: hwB });
   for (const s of [s1, s2]) { await s.c.rpc("save_submission_draft", { _hw: hw, _body: "إجابة", _link: null }); await s.c.rpc("submit_homework", { _hw: hw, _client: crypto.randomUUID() }); }
   const sub = async (st: any) => (await admin.from("homework_submissions").select("id").eq("homework_id", hw).eq("student_id", st.id).single()).data!.id as string;

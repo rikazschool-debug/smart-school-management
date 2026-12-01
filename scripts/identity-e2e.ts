@@ -75,7 +75,7 @@ try {
   check("16 fixing the HR phone clears the conflict", s.get(t1)?.state === "ready", s.get(t1));
 
   // --- HR readiness for non-teacher staff
-  const hrN = must(await admin.from("hr_employees").insert({ org_id: org, employee_no: "N" + sfx, full_name: "موظف بلا حساب", status: "active" }).select("id").single())!.id;
+  const hrN = must(await admin.from("hr_employees").insert({ org_id: org, employee_no: "N" + sfx, full_name: "مو��ف بلا حساب", status: "active" }).select("id").single())!.id;
   must(await admin.from("hr_assignments").insert({ org_id: org, employee_id: hrN, school_id: S, start_date: "2026-01-01" }));
   const rd = must(await oc.rpc("hr_id_readiness", { _org: org, _school: S })) as any[];
   const by = new Map(rd.map((x) => [x.id, x]));

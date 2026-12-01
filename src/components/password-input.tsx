@@ -8,7 +8,7 @@ export function PasswordInput(props: React.ComponentProps<typeof Input>) {
   return (
     <div className="relative">
       <Input {...props} type={show ? "text" : "password"} dir="ltr" className={"pe-10 " + (props.className ?? "")} />
-      <button type="button" onClick={() => setShow((s) => !s)} aria-label={show ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"}
+      <button type="button" onClick={() => setShow((s) => !s)} aria-label={show ? "إخفاء كل��ة المرور" : "إظهار كلمة المرور"}
         className="absolute inset-y-0 end-0 grid w-10 place-items-center text-muted-foreground hover:text-foreground">
         {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
       </button>

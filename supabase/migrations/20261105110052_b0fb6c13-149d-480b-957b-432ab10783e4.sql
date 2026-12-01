@@ -387,7 +387,7 @@ end $$;
 create or replace function public.hr_advance_request(_org uuid, _p jsonb) returns uuid language plpgsql security definer set search_path=public as $$
 declare emp uuid := _hr_me_emp(_org);
 begin
-  if emp is null or not _hr_lv_self(emp) then raise exception 'لا يوجد ملف وظيفي نشط مرتبط بحسابك'; end if;
+  if emp is null or not _hr_lv_self(emp) then raise exception 'لا يوجد ملف وظيفي ��شط مرتبط بحسابك'; end if;
   return _hr_adv_new(_org, emp, _p, true);
 end $$;
 
@@ -667,7 +667,7 @@ begin
     if r.status <> 'approved' then raise exception 'لا يُؤكد القيد أو الصرف قبل اعتماد الإدارة العامة'; end if;
     if not _hr_py_ok(r.org_id,_action) then raise exception 'غير مصرح'; end if;
     select finance_link into lk from hr_pay_settings where org_id=r.org_id;
-    if lk is null then raise exception 'بانتظار إعداد الربط المالي: لا يُؤكد القيد أو الصرف ��بل أن يسجل المالك الربط المعتمد'; end if;
+    if lk is null then raise exception 'بانتظار إعداد الربط المالي: لا يُؤكد القيد أو الصرف قبل أن يسجل المالك الربط المعتمد'; end if;
     if length(btrim(coalesce(_ref,''))) < 2 then raise exception 'اكتب المرجع'; end if;
     if _action='post' then
       if r.posting_status='posted' then raise exception 'القيد مُرحّل'; end if;

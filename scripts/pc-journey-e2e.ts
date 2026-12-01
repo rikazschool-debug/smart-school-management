@@ -45,7 +45,7 @@ try {
   const notes = async (u: string, like: string) => ((await admin.from("notifications").select("id").eq("user_id", u).like("dedupe_key", like)).data ?? []).length;
 
   // 1 principal need → auto-assigned to the single officer
-  const n = await pri.c.rpc("pc_need_save", { _org: org, _id: null, _d: { school_id: A, purpose: "قرطا��ية الفصل", lines: [{ description: "أقلام", qty: 10, unit_price: 5 }] }, _rev: 0, _key: k() });
+  const n = await pri.c.rpc("pc_need_save", { _org: org, _id: null, _d: { school_id: A, purpose: "قرطاسية الفصل", lines: [{ description: "أقلام", qty: 10, unit_price: 5 }] }, _rev: 0, _key: k() });
   const ng = (await pri.c.rpc("pc_need_get", { _id: n.data })).data as any;
   await pri.c.rpc("pc_need_action", { _id: n.data, _action: "approve", _rev: ng.rev, _reason: null, _user: null });
   const ng2 = (await off.c.rpc("pc_need_get", { _id: n.data })).data as any;

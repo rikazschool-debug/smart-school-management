@@ -89,7 +89,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
   select jsonb_set(b, '{sections}', (b->'sections') || jsonb_build_array(
     jsonb_build_object('key','evt_forms','label','الفعاليات — إعدادات النماذج','parent','school_admin',
       'actions',jsonb_build_array('view','edit','publish','customize'),'scopes',jsonb_build_array('branch','org'),
-      'labels',jsonb_build_object('view','عرض إعدادات النماذج','edit','��عديل نماذج المجموعة (مسودة)','publish','نشر تعديلات نماذج المجموعة','customize','تخصيص نموذج خاص بالمدرسة')),
+      'labels',jsonb_build_object('view','عرض إعدادات النماذج','edit','تعديل نماذج المجموعة (مسودة)','publish','نشر تعديلات نماذج المجموعة','customize','تخصيص نموذج خاص بالمدرسة')),
     jsonb_build_object('key','people','label','إدارة الأشخاص — البطاقة والملاحظات والوسوم','parent','school_admin',
       'actions',jsonb_build_array('view','notes_view','notes_add','notes_edit_others','tags_manage','tags_assign','bulk','export'),'scopes',jsonb_build_array('branch','org'),
       'labels',jsonb_build_object('view','فتح البطاقة الجانبية','notes_view','عرض الملاحظات الداخلية','notes_add','إضافة ملاحظات وتعديل ملاحظاته',

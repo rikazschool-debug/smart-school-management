@@ -1,4 +1,4 @@
-update perm_role_grants g set scope='org' from perm_roles r where r.id=g.role_id and r.org_id is null and r.name='مسؤول صيانة باصات' and g.section='maint_bus';
+update perm_role_grants g set scope='org' from perm_roles r where r.id=g.role_id and r.org_id is null and r.name='مسؤول صيانة باص��ت' and g.section='maint_bus';
 alter table public.mt_requests add column if not exists bus_received_at timestamptz;
 
 create or replace function public.mt_action(_id uuid, _rev integer, _action text, _data jsonb)
