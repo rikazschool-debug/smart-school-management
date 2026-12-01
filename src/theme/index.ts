@@ -27,7 +27,7 @@ function setThemeMemory(t: Theme) {
 
 export const subscribeTheme = (f: () => void) => { listeners.add(f); return () => { listeners.delete(f); }; };
 
-/** يُنادى مرة عند الإقلاع: يقرأ التفضيل المحفوظ ويطبّق الصنف قبل أول رسم تفاعلي. */
+/** يُنادى مرة عند الإقلاع: يقرأ التفضيل المحفوظ ويطبّق الصن�� قبل أول رسم تفاعلي. */
 export function initTheme(): Theme {
   let t: Theme = DEFAULT_THEME;
   try {

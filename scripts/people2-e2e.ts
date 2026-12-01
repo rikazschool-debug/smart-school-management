@@ -82,7 +82,7 @@ try {
   const dn = await deleg.c.rpc("pp_note_add", { _kind: "teacher", _id: T2, _school: A, _body: "ملاحظة الوكيل" });
   check("principal cannot edit others' notes without explicit grant", denied(await pA.c.rpc("pp_note_edit", { _note: dn.data, _body: "x" })));
   check("delegated (edit-others) edits principal's note", !(await deleg.c.rpc("pp_note_edit", { _note: noteOther.data, _body: "ملاحظة المدير (معدلة)" })).error);
-  check("author removes own note with reason", !(await pA.c.rpc("pp_note_edit", { _note: nA.id, _body: null, _remove: true, _reason: "مكررة" })).error);
+  check("author removes own note with reason", !(await pA.c.rpc("pp_note_edit", { _note: nA.id, _body: null, _remove: true, _reason: "��كررة" })).error);
   const log = (await admin.from("pp_note_log").select("action, old_body").in("note_id", [nA.id, noteOther.data])).data!;
   check("edit and removal kept in history with previous text", log.some((x) => x.action === "edit" && x.old_body === "ملاحظة المدير") && log.some((x) => x.action === "remove" && x.old_body === "ملاحظة أ"), log);
   check("notes tables unreadable directly", ((await pA.c.from("pp_notes" as any).select("id")).data ?? []).length === 0);

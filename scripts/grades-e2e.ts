@@ -244,7 +244,7 @@ try {
   // ===================== G9–G14 =====================
   // subject plan (two homework items + manual exam, absent → incomplete) takes precedence over the school plan for new math gradebooks
   const sp = await pr.c.rpc("gb_save_plan", { _id: null, _d: { school_id: A, year_id: year.id, scope: "subject", subject_id: math.id, name: "خطة الرياضيات", total: 100, decimals: 2, absent_policy: "incomplete",
-    items: [{ name: "وا��بات أ", max_score: 50, weight: 30, source: "homework" }, { name: "واجبات ب", max_score: 20, weight: 20, source: "homework" }, { name: "اختبار", max_score: 100, weight: 50 }] } });
+    items: [{ name: "واجبات أ", max_score: 50, weight: 30, source: "homework" }, { name: "واجبات ب", max_score: 20, weight: 20, source: "homework" }, { name: "اختبار", max_score: 100, weight: 50 }] } });
   await pr.c.rpc("gb_approve_plan", { _id: sp.data });
   const per2 = await pr.c.rpc("gb_save_period", { _id: null, _d: { school_id: A, year_id: year.id, term_id: term.id, name: "الفترة الثانية", entry_start: day(-5), entry_end: day(10) } });
   const G2 = (await te.c.rpc("gb_open", { _course: cMath.id, _period: per2.data })).data;

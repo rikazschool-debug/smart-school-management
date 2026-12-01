@@ -424,7 +424,7 @@ begin
   if not _approve and coalesce(trim(_note),'')='' then raise exception 'سبب الرفض مطلوب'; end if;
   update pickup_requests set status=case when _approve then 'approved' else 'rejected' end, decided_by=auth.uid(), decided_at=now(), decision_note=_note, updated_at=now() where id=_id;
   perform public._att_event(r.school_id, 'pickup', _id, case when _approve then 'approve' else 'reject' end, null, null, _note);
-  perform public._notify(r.requested_by, r.school_id, 'pickup', case when _approve then 'اعتُمد الاستئذان' else 'رُفض الاستئذان' end, coalesce(_note,''), '/app/pickup', 'pickup-dec:' || _id);
+  perform public._notify(r.requested_by, r.school_id, 'pickup', case when _approve then 'اعتُمد الا��تئذان' else 'رُفض الاستئذان' end, coalesce(_note,''), '/app/pickup', 'pickup-dec:' || _id);
 end $$;
 
 create or replace function public.pickup_arrived(_id uuid) returns void language plpgsql security definer set search_path=public as $$

@@ -86,7 +86,7 @@ try {
   check("update preview lists added/changed fields", !pv.e && pv.d.diff.added?.includes("ملاحظات المشرف") && pv.d.diff.changed?.includes("وسيلة النقل"), pv);
   const up = await R(p1, "evt_item_tpl_update", { _item: tr1.d.id, _rev: g1b.d.rev, _which: "item" });
   const g1c = await R(p1, "evt_get", { _id: tr1.d.id });
-  check("explicit update keeps old answer", !up.e && g1c.d.tpl.version === 2 && g1c.d.extra.transport === "حافلة ��لمدرسة", up.e ?? g1c.d);
+  check("explicit update keeps old answer", !up.e && g1c.d.tpl.version === 2 && g1c.d.extra.transport === "حافلة المدرسة", up.e ?? g1c.d);
 
   // 5. general + course forms auto-applied
   for (const k of ["general", "course"]) {

@@ -23,7 +23,7 @@ create trigger sv3_keep_approved before update on public.sv_records for each row
 create function private._sv3_timetable_guard() returns trigger language plpgsql security definer set search_path=public as $$
 declare tt uuid; d date:=(new.starts_at at time zone 'Asia/Riyadh')::date; who uuid:=coalesce(new.handled_by,new.author_id); begin
 if tg_op='UPDATE' and new.starts_at=old.starts_at and new.ends_at=old.ends_at and new.teacher_id=old.teacher_id and new.course_id=old.course_id and new.participant_ids=old.participant_ids then return new; end if;
-if d is distinct from (new.ends_at at time zone 'Asia/Riyadh')::date then raise exception 'الزيارة داخل يوم دراسي واحد'; end if;
+if d is distinct from (new.ends_at at time zone 'Asia/Riyadh')::date then raise exception 'الزيارة داخل يوم در��سي واحد'; end if;
 select id into tt from timetables where school_id=new.school_id and status='published' and effective_from<=d order by effective_from desc,version desc limit 1;
 if tt is null then new.timetable_verified:=false; return new; end if;
 if exists(select 1 from timetable_slots s join periods p on p.id=s.period_id where s.timetable_id=tt and s.day=extract(dow from d)::int and tstzrange((d+p.start_time) at time zone 'Asia/Riyadh',(d+p.end_time) at time zone 'Asia/Riyadh','[)') && tstzrange(new.starts_at,new.ends_at,'[)') and ((s.teacher_id=any(new.participant_ids)) or exists(select 1 from teachers t where t.id=s.teacher_id and t.user_id=who) or ((s.teacher_id=new.teacher_id or s.section_id=new.section_id) and not (s.teacher_id=new.teacher_id and s.section_id=new.section_id and s.course_id=new.course_id)))) then raise exception 'تعارض مؤكد: حصة للمشرف أو المعلم أو الشعبة أو المشارك'; end if;

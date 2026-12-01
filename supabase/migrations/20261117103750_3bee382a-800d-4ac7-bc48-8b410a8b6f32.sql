@@ -41,7 +41,7 @@ begin
    "spec":{"approve":"principal","autofill":["الفرع","المعد","التاريخ"],"create":["supervisor","principal"],"steps":true,"sections":[
     {"title":"المجال والأولوية","fields":[
       {"key":"domain","label":"المجال","type":"select","required":true,"options":["التدريس","نواتج التعلم","التوجيه الطلابي","الأنشطة المدرسية"]},
-      {"key":"priority","label":"الأولوية ومبرّرها","type":"textarea","required":true,"example":"ضعف توظيف التقويم أثناء التعلم في الصفوف العليا؛ ظهر في 7 من 10 زيارات هذا الفصل."},
+      {"key":"priority","label":"الأولوية ومبرّرها","type":"textarea","required":true,"example":"ضعف توظيف التقو��م أثناء التعلم في الصفوف العليا؛ ظهر في 7 من 10 زيارات هذا الفصل."},
       {"key":"data_source","label":"مصدر البيانات","type":"select","required":true,"options":["زيارات صفية","نتائج اختبارات","تقويم ذاتي للمدرسة","تقويم خارجي","استبانات","أخرى"]},
       {"key":"need_evidence","label":"الدليل الذي بُنيت عليه الأولوية","type":"textarea","required":true,"help":"صف البيانات باختصار. إن لم تتوفر بيانات كافية فاكتب ذلك صراحة."},
       {"key":"period_from","label":"بداية الخطة","type":"date","required":true},
@@ -136,7 +136,7 @@ begin
 
   {"key":"learning_impact","title":"قياس التعلم والتطبيق والأثر",
    "purpose":"قياس ما تعلّمه المشارك، ومتابعة تطبيقه في الصف، وأثره في تعلم الطلاب — ثلاث قيم منفصلة.",
-   "acceptance":"أداة قياس للتعلم، والمقارنة قبل/بعد بالأداة نفسها فقط، وحالة تطبيق بدليل، وحالة أثر بدليل؛ لا يُستنتج الأثر من الحضور أ�� الرضا.",
+   "acceptance":"أداة قياس للتعلم، والمقارنة قبل/بعد بالأداة نفسها فقط، وحالة تطبيق بدليل، وحالة أثر بدليل؛ لا يُستنتج الأثر من الحضور أو الرضا.",
    "note":"نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة.",
    "refs":[{"s":"lf","use":"معياري Evidence وImplementation: قياس التعلم والتطبيق والأثر كلٌّ على حدة","limits":"ممارسة دولية استرشادية."}],
    "spec":{"approve":"principal","teacher":true,"create":["supervisor","principal"],"steps":true,"sections":[
@@ -153,7 +153,7 @@ begin
       {"key":"application_note","label":"ملاحظة التطبيق","type":"textarea"}]},
     {"title":"الأثر","fields":[
       {"key":"impact","label":"الأثر","type":"select","required":true,"options":["لم يُقس بعد","لم يتحقق","تحقق جزئيًا","تحقق"]},
-      {"key":"impact_evidence","label":"دليل الأثر","type":"textarea","required":true,"when":{"field":"impact","in":["تحقق","تحقق جزئيًا"]},"help":"قياس لتعلم الطلاب، لا الحضور ولا الرضا."}]}]}},
+      {"key":"impact_evidence","label":"دليل الأثر","type":"textarea","required":true,"when":{"field":"impact","in":["تحقق","تحقق ��زئيًا"]},"help":"قياس لتعلم الطلاب، لا الحضور ولا الرضا."}]}]}},
 
   {"key":"outcomes_analysis","title":"تحليل نواتج التعلم",
    "purpose":"قراءة نتيجة من مصدر محدد بعينتها وحدودها، دون دمج الداخلي بالرسمي ودون تغيير أي درجة.",

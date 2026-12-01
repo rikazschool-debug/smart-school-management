@@ -161,7 +161,7 @@ create trigger hr_run_guard before delete on public.hr_pay_runs for each row exe
 create or replace function public._hr_run_freeze() returns trigger language plpgsql set search_path=public as $$
 begin
   if old.status='approved' and (new.status, new.version, new.approved_version, new.totals, new.month) is distinct from (old.status, old.version, old.approved_version, old.totals, old.month) then
-    raise exception 'الم��ير المعتمد لا يُعدل'; end if;
+    raise exception 'المسير المعتمد لا يُعدل'; end if;
   return new;
 end $$;
 create trigger hr_run_freeze before update on public.hr_pay_runs for each row execute function public._hr_run_freeze();

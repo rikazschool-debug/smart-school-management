@@ -125,7 +125,7 @@ end $$;
 create or replace function public.mq_call_set_contact(_id uuid, _kind text, _cid uuid) returns void language plpgsql security definer set search_path=public as $$
 declare c mq_calls; x jsonb; begin
   select * into c from mq_calls where id=_id for update;
-  if c.id is null or not _mq_can(c,'link') then raise exception 'غير ��صر��'; end if;
+  if c.id is null or not _mq_can(c,'link') then raise exception 'غير مصرح'; end if;
   if _kind is null then update mq_calls set contact_kind=null, contact_id=null, contact_label=null where id=_id; return; end if;
   select e into x from jsonb_array_elements(_mq_matches(c.org_id,c.phone_norm)) e where e->>'kind'=_kind and (e->>'id')::uuid=_cid;
   if x is null then raise exception 'جهة الاتصال لا تطابق رقم المتصل'; end if;

@@ -103,7 +103,7 @@ try {
   check("H12f prepare rejects files from another homework", ((await t1.c.rpc("prepare_template_files", { _new: cp.data, _files: [fr.id] })).data ?? []).length === 0);
   // H13 late joiners
   const st4 = await ins("students", { full_name: "طالب منضم" }), st5 = await ins("students", { full_name: "منضم تلقائي" });
-  const hwA = (await t1.c.rpc("save_homework", { _id: null, _d: { ...base, title: "واجب تلقائي", due_at: iso(30) } })).data as string;
+  const hwA = (await t1.c.rpc("save_homework", { _id: null, _d: { ...base, title: "واجب ت��قائي", due_at: iso(30) } })).data as string;
   await t1.c.rpc("publish_homework", { _id: hwA });
   check("H13a join policy set (auto, 2 days)", !(await t1.c.rpc("set_homework_join_policy", { _hw: hwA, _policy: "auto", _days: 2 })).error);
   const enr4 = (await admin.from("enrollments").insert({ school_id: S, student_id: st4.id, section_id: sec.id, year_id: year.id, start_date: "2026-11-01" }).select().single()).data;

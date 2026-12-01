@@ -371,7 +371,7 @@ begin
       next_at = now() + (array[interval '1 minute', interval '5 minutes', interval '30 minutes', interval '2 hours', interval '12 hours', interval '24 hours'])[least(d.attempts, 6)] where id = _id;
     update api_webhooks set fail_streak = fail_streak + 1, last_failure_at = now(), last_error = left(_error, 300),
       status = case when fail_streak + 1 >= 10 then 'disabled' else status end where id = d.webhook_id returning * into w;
-    if w.status = 'disabled' then perform _api_alert(w.org_id, w.key_id, 'hook_off', 'تعطّل إشعار Webhook', w.name || ' — فشل الإرسال 10 مرات متتالية'); end if;
+    if w.status = 'disabled' then perform _api_alert(w.org_id, w.key_id, 'hook_off', 'ت��طّل إشعار Webhook', w.name || ' — فشل الإرسال 10 مرات متتالية'); end if;
   end if;
 end $$;
 

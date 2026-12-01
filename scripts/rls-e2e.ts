@@ -180,7 +180,7 @@ const slot = (v: any) => owner.c.from("timetable_slots").insert({ timetable_id: 
 const sA = await slot({ day: 0, period_id: p1.id, course_id: course.id, teacher_id: teacher.id, room_id: room1.id });
 check("add slot", !sA.error, sA.error);
 const cT = await slot({ day: 0, period_id: p1.id, course_id: course3.id, teacher_id: teacher.id });
-check("teacher conflict rejected", !!cT.error && cT.error.message.includes("ال��عل��"), cT.error);
+check("teacher conflict rejected", !!cT.error && cT.error.message.includes("المعلم"), cT.error);
 const cS = await slot({ day: 0, period_id: p1.id, course_id: course2.id, teacher_id: tch2.id });
 check("section conflict rejected", !!cS.error && cS.error.message.includes("الشعبة"), cS.error);
 const cR = await slot({ day: 0, period_id: p1.id, course_id: course3.id, teacher_id: tch2.id, room_id: room1.id });
