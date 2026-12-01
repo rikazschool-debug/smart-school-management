@@ -64,7 +64,7 @@
 | hr | مسير الرواتب (`hr_payroll`) | school | مستثنى | — | الرواتب تمر بمراحل اعتماد بشرية |
 | hr | الأداء الوظيفي (`hr_performance`) | school | مرتبط | `hr.performance.due` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | hr | التوظيف (`hr_recruit`) | school | مستثنى | — | مسار توظيف بشري |
-| hr | طباعة تقارير الموارد البشرية (`hr_reports`) | school | مستثنى | — | طباعة فقط |
+| hr | طباعة تقاري�� الموارد البشرية (`hr_reports`) | school | مستثنى | — | طباعة فقط |
 | hr | التدريب والتطوير (`hr_training_info`) | school | مستثنى | — | غير مبني بعد |
 | operations | صيانة الباصات (`maint_bus`) | school | بانتظار الربط | `mt.bus.docs_expiring` `mt.bus.request` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | operations | صيانة المدارس (`maint_school`) | school | بانتظار الربط | `mt.request.late` `mt.request.created` `mt.request.status` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |

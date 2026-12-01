@@ -45,7 +45,7 @@ async def main():
         await t.get_by_role("button", name="قبول", exact=True).click(); await t.wait_for_timeout(700)
         await t.get_by_role("alertdialog").get_by_role("button", name="قبول").click(); await t.wait_for_timeout(3000)
         await t.screenshot(path=SH + "3_employee_phone.png")
-        check("8 accepted: contract active", await t.get_by_text("بانتظار قرارك").count() == 0 and await t.get_by_text("ساري").count() >= 1)
+        check("8 accepted: contract active", await t.get_by_text("بانتظار قرار��").count() == 0 and await t.get_by_text("ساري").count() >= 1)
         sw = await t.evaluate("document.documentElement.scrollWidth")
         check("9 no horizontal page scroll at 390px", sw <= 392, sw)
         await d.goto(url.replace("?c=", "?edit=")); await d.wait_for_timeout(3500)

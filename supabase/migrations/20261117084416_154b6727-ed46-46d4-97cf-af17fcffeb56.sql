@@ -210,7 +210,7 @@ create or replace function private.sv5_import_confirm(_measure uuid, _rows jsonb
 declare m sv5_measures; c jsonb; x jsonb; imp uuid; ex sv5_results; n_ins int:=0; n_rep int:=0; begin
  m:=private._sv5_get(_measure,true); if m.origin='system' then raise exception 'نتائج الاختبار تُقرأ من النظام ولا تُستورد'; end if;
  perform 1 from sv5_measures where id=m.id for update;
- if md5(_rows::text||coalesce(_replace,false)::text||m.rev::text) is distinct from _fp then raise exception 'تغيّر الملف أو المقياس بعد المعاينة؛ أعد المعاينة قبل التأكيد'; end if;
+ if md5(_rows::text||coalesce(_replace,false)::text||m.rev::text) is distinct from _fp then raise exception 'تغيّر الملف أو ��لمقياس بعد المعاينة؛ أعد المعاينة قبل التأكيد'; end if;
  c:=private._sv5_check(m,_rows,coalesce(_replace,false));
  insert into sv5_imports(measure_id,file_name,total,imported,failed,duplicates,existing,replaced,fp,actor) values(m.id,left(coalesce(nullif(trim(_file),''),'ملف'),200),jsonb_array_length(c),0,0,0,0,0,_fp,auth.uid()) returning id into imp;
  for x in select * from jsonb_array_elements(c) loop
@@ -312,7 +312,7 @@ declare a sv5_measures; b sv5_measures; why text[]:='{}'; warn text[]:='{}'; sa 
  select count(*) filter (where status='present'), avg(score) filter (where status='present') into pb, mb from private._sv5_scores(b.id);
  select count(*), avg(y.score-x.score) into paired, pdiff from private._sv5_scores(a.id) x join private._sv5_scores(b.id) y on y.student_id=x.student_id where x.status='present' and y.status='present';
  if pa=0 or pb=0 then why:=why||'لا توجد نتائج حاضرة في أحد المقياسين'; end if;
- if pa>0 and pb>0 and abs(pa-pb)::numeric/greatest(pa,pb)>0.2 then warn:=warn||format('عد�� المشاركين مختلف بوضوح (%s مقابل %s)',pa,pb); end if;
+ if pa>0 and pb>0 and abs(pa-pb)::numeric/greatest(pa,pb)>0.2 then warn:=warn||format('عدد المشاركين مختلف بوضوح (%s مقابل %s)',pa,pb); end if;
  if pa>0 and pb>0 and paired::numeric/least(pa,pb)<0.5 then warn:=warn||format('الطلاب المشتركون في القياسين قليلون (%s)',paired); end if;
  if pa<30 or pb<30 then warn:=warn||'عينة صغيرة (أقل من 30)؛ الفروق قد تكون عرضية'; end if;
  sa:=jsonb_build_object('id',a.id,'title',a.title,'kind',a.kind,'measured_on',a.measured_on,'period',a.period_label,'scale_max',a.scale_max,'present',pa,'mean',round(ma,2));

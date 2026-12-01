@@ -361,7 +361,7 @@ begin
   if not found or not _hr_c_ok(c.id,'approve') then raise exception 'غير موجود أو غير مصرح'; end if;
   if exists(select 1 from hr_employees where id=c.employee_id and user_id=auth.uid()) then raise exception 'غير مصرح'; end if;
   if _action='cancel' then
-    if c.in_force is not null then raise exception 'العقد ساري؛ استخدم الإنهاء'; end if;
+    if c.in_force is not null then raise exception 'ا��عقد ساري؛ استخدم الإنهاء'; end if;
     if c.status='cancelled' then raise exception 'ملغى سابقًا'; end if;
     update hr_contract_versions set status='withdrawn' where contract_id=c.id and status in ('draft','issued');
     update hr_contracts set status='cancelled', ended_on=_hr_today(), end_reason=btrim(_reason) where id=c.id;

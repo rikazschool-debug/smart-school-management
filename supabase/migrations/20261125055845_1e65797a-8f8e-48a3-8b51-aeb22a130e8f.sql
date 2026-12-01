@@ -106,7 +106,7 @@ begin
   if v_st is not null and (v_st < 1 or v_st > 500000) then raise exception 'عدد الطلاب غير صحيح'; end if;
   select coalesce(array_agg(x),'{}') into v_stages from jsonb_array_elements_text(coalesce(_p->'stages','[]')) x where x in ('kg','primary','middle','secondary','intl');
   if (select count(*) from signup_requests where phone = v_phone and created_at > now() - interval '1 day') >= 5 then raise exception 'تم استلام طلبات كثيرة من هذا الرقم، حاول لاحقًا'; end if;
-  if v_email is not null and (select count(*) from signup_requests where email = v_email and created_at > now() - interval '1 day') >= 5 then raise exception 'تم استلام طلبات كثيرة من هذا البريد، حاول ل��حقًا'; end if;
+  if v_email is not null and (select count(*) from signup_requests where email = v_email and created_at > now() - interval '1 day') >= 5 then raise exception 'تم استلام طلبات كثيرة من هذا البريد، حاول لاحقًا'; end if;
   if exists (select 1 from signup_requests where phone = v_phone and lower(btrim(org_name)) = lower(v_org) and created_at > now() - interval '1 day') then
     raise exception 'طلبك لهذه المؤسسة وصل سابقًا وهو قيد المراجعة'; end if;
   update signup_form_tokens set used_at = now() where id = v_t.id;
