@@ -754,7 +754,7 @@ declare i evt_items; f evt_forms; fv jsonb; chk jsonb; b jsonb; a evt_applicatio
     return jsonb_build_object('error', 'duplicate');
   end;
   insert into evt_log(item_id, app_id, action, actor, details) values (_item, a.id, 'submit', _user, jsonb_build_object('category', _cat, 'source', _source, 'version', f.version));
-  perform _evt_tell_staff(_item, a.id, 'طلب تسجيل جديد', i.title || ' — ' || nm, 'evt-app:' || a.id);
+  perform _evt_tell_staff(_item, a.id, 'طلب تسجيل جد��د', i.title || ' — ' || nm, 'evt-app:' || a.id);
   if _user is not null then perform _notify(_user, i.school_id, 'event', 'استلمنا طلب التسجيل ' || a.ref, i.title, '/app/events?tab=family', 'evt-rcv:' || a.id); end if;
   insert into evt_log(item_id, app_id, action, details) values (_item, a.id, 'notify', jsonb_build_object('kind', 'receipt', 'channel', case when _user is not null then 'in_app' else 'none' end,
     'status', case when _user is not null then 'sent' else 'no_channel' end));
@@ -921,7 +921,7 @@ declare i evt_items; en text; ep text; ma boolean; mn text; begin
   select * into i from evt_items where id=_item;
   if i.id is null or i.kind <> 'trip' or not _evt_guardian_of(_student, auth.uid()) or not exists(select 1 from _evt_targets(_item) t where t.student_id=_student) then
     raise exception 'الرحلة غير متاحة لهذا الابن' using errcode='42501'; end if;
-  if i.status <> 'published' or not i.consent_required then raise exception 'الرحلة لا تستقبل الردود الآن'; end if;
+  if i.status <> 'published' or not i.consent_required then raise exception 'الرحلة لا تستقبل ال��دو�� الآن'; end if;
   if i.consent_deadline is not null and now() > i.consent_deadline then raise exception 'انتهى موعد الرد'; end if;
   if _decision not in ('approved','declined') then raise exception 'اختر موافقة أو رفض'; end if;
   en := _evt_clean(_p->>'emergency_name', 120, 'اسم جهة الطوارئ'); ep := _evt_phone(_p->>'emergency_phone');
@@ -1106,7 +1106,7 @@ CREATE OR REPLACE FUNCTION public._people_pool(_purpose text, _school uuid, _org
 AS $function$
 begin
   if _purpose = 'visit_host' then
-    if _school is null or not _gv_ok(_school,'manage') then raise exception 'اختيار المسؤول لمن يدير الزيارات' using errcode='42501'; end if;
+    if _school is null or not _gv_ok(_school,'manage') then raise exception 'اختيا�� المسؤول لمن يدير الزيارات' using errcode='42501'; end if;
     return query select m.user_id, m.school_id, m.role::text from memberships m
       where m.is_active and not coalesce(m.branch_suspended,false) and m.school_id=_school and m.role not in ('student','guardian','org_owner');
     return;

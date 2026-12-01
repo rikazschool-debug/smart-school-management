@@ -32,7 +32,7 @@ try {
   const year = await ins("academic_years", { name: "1448", start_date: riyadh(-60), end_date: riyadh(200), is_current: true });
   const stage = await ins("stages", { name: "متوسط" });
   const grade = await ins("grades", { name: "أول", stage_id: stage.id });
-  const sec = await ins("sections", { name: "��", grade_id: grade.id, year_id: year.id, capacity: 30 });
+  const sec = await ins("sections", { name: "أ", grade_id: grade.id, year_id: year.id, capacity: 30 });
   const dep = await ins("departments", { name: "العلوم" });
   const mk = async (n: string) => ins("courses", { year_id: year.id, subject_id: (await ins("subjects", { name: n, department_id: dep.id })).id, section_id: sec.id });
   const cLive = await mk("علوم"), cOther = await mk("فيزياء");

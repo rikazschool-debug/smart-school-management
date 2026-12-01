@@ -67,7 +67,7 @@ declare pol record; lim bigint; fid uuid := gen_random_uuid(); p text; n int; nm
     return jsonb_build_object('error', 'invalid', 'message', 'نوع الملف غير مسموح في «' || (_field->>'label') || '»'); end if;
   lim := least(coalesce((_field->>'max_mb')::int, 5)::bigint * 1048576, pol.max_bytes);
   if _size is null or _size <= 0 or _size > lim then
-    return jsonb_build_object('error', 'invalid', 'message', 'حجم الملف يتجاوز الحد المسموح (' || (lim / 1048576) || ' ميغابايت)'); end if;
+    return jsonb_build_object('error', 'invalid', 'message', 'حجم الملف يتج��وز الحد المسموح (' || (lim / 1048576) || ' ميغابايت)'); end if;
   select count(*) into n from files where source_type='evt_pending' and source_id=_item.id and category=_key;
   if n >= coalesce((_field->>'max_files')::int, 1) * 3 + 2 then return jsonb_build_object('error', 'rate'); end if;
   p := _item.school_id || '/evt/' || fid;

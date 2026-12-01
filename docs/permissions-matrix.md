@@ -772,7 +772,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 
 2026-11-24 bridge acceptance clock: test fixtures align successful ADMS delivery to whole-second device timestamps. The millisecond activation cutoff remains strict; a record 50ms before it is retained locally and is not queued. No receiver, device authentication, raw-delivery or attendance-processing permission changes.
 
-### Student finance (sf_*) — Nov 24 2026
+### Student finance (sf_*) �� Nov 24 2026
 - Org owner: price/discount setup, obligations, overrides, reversals, view/collect/discount/transport/export.
 - Others: only via perm section `student_finance` actions view/collect/discount/transport/export (catalog entry not yet added — غير مكتملة). Guardians: read own verified children via sf_get/sf_children. Teachers/anon: denied (verified live).
 

@@ -24,7 +24,7 @@ begin
   _title := btrim(coalesce(_title,'')); _body := btrim(coalesce(_body,''));
   if length(_title) < 2 or length(_title) > 150 then raise exception 'العنوان مطلوب (حتى 150 حرفًا)'; end if;
   if length(_body) < 2 or length(_body) > 2000 then raise exception 'نص الإشعار مطلوب (حتى 2000 حرف)'; end if;
-  if _scope not in ('all','orgs','schools') then raise exception 'نطاق غير ��الح'; end if;
+  if _scope not in ('all','orgs','schools') then raise exception 'نطاق غير صالح'; end if;
   if _scope = 'orgs' and coalesce(array_length(_orgs,1),0) = 0 then raise exception 'اختر مجموعة واحدة على الأقل'; end if;
   if _scope = 'schools' and coalesce(array_length(_schools,1),0) = 0 then raise exception 'اختر فرعًا واحدًا على الأقل'; end if;
   if coalesce(array_length(_roles,1),0) = 0 then raise exception 'اختر فئة مستلمين واحدة على الأقل'; end if;

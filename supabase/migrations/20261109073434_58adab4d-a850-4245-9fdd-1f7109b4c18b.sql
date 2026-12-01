@@ -182,7 +182,7 @@ begin
   if pl->>'action' <> 'link_guardian' or (pl->>'user_id')::uuid <> _uid then raise exception 'تغيّر وضع الحساب؛ أعد المعاينة'; end if;
   if _base like 'tpl:%' then
     select id into tpl from perm_roles where org_id is null and archived_at is null and name = substr(_base,5) limit 1;
-    if tpl is null then raise exception 'قالب الصلاحيات غير موجود'; end if;
+    if tpl is null then raise exception 'قالب ا��صل��حيات غير موجود'; end if;
   end if;
   -- the guardian membership, guardian rows and children links stay as they are; only a staff membership is added
   insert into memberships(user_id, org_id, school_id, role, is_active)

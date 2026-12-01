@@ -323,7 +323,7 @@ const en: Dict = {
   "لم يبدأ المضيف الاجتماع بعد. تتحدث هذه الصفحة تلقائيًا عند البدء.": "The host has not started the meeting yet. This page joins automatically when it starts.",
   "رجوع": "Back",
   "الموارد والتقارير": "Resources and reports",
-  "ال��شرات والموارد المنشورة": "Published bulletins and resources",
+  "النشرات والموارد المنشورة": "Published bulletins and resources",
   "المسودات والمراجعة": "Drafts and review",
   "الملف المهني": "Professional file",
   "لوحة المؤشرات": "Indicators dashboard",

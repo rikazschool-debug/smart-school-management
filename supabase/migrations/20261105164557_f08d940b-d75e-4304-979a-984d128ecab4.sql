@@ -46,7 +46,7 @@ begin
     if current_setting('rikaz.hr_purge', true) = old.org_id::text then return old; end if;
     raise exception 'سجلات الأداء لا تُحذف';
   end if;
-  if tg_table_name='hr_pf_form_versions' then raise exception 'إصدار النموذج ثابت؛ أنشئ إصدارًا جديد��ا'; end if;
+  if tg_table_name='hr_pf_form_versions' then raise exception 'إصدار النموذج ثابت؛ أنشئ إصدارًا جديدًا'; end if;
   -- published result is frozen; only the response/resolution fields may change afterwards
   if old.published_at is not null and (new.published_total is distinct from old.published_total or new.published_scores is distinct from old.published_scores
      or new.published_comments is distinct from old.published_comments or new.scores is distinct from old.scores or new.criteria is distinct from old.criteria
