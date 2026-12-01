@@ -181,7 +181,7 @@ begin
       effective_from=coalesce(nullif(_d->>'effective_from','')::date, effective_from), updated_at=now() where id=pid;
   end if;
   if (select scope from grade_plans where id=pid)='grade' and (select grade_id from grade_plans where id=pid) is null then raise exception 'حدد الصف لخطة على مستوى الصف'; end if;
-  if (select scope from grade_plans where id=pid)='subject' and (select subject_id from grade_plans where id=pid) is null then raise exception 'حدد المادة لخطة على مستوى المادة'; end if;
+  if (select scope from grade_plans where id=pid)='subject' and (select subject_id from grade_plans where id=pid) is null then raise exception 'حدد المادة لخطة على مست��ى المادة'; end if;
   if _d ? 'items' then
     delete from grade_plan_items where plan_id=pid;
     for it in select * from jsonb_array_elements(_d->'items') loop

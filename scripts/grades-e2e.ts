@@ -286,7 +286,7 @@ try {
   const hws = [hw.data.id, hw2.data!.id];
   const pv = (await te.c.rpc("gb_homework_preview", { _gb: G2, _item: hA, _homework: hws, _method: "average", _missing: "available" })).data;
   const pvs = (sid: string) => pv?.students?.find((x: any) => x.student_id === sid);
-  check("preview average: (0.8+0.5)/2 × 50 = 32.5; s2 only published hw2 → 50; s3 nothing → stays not entered", Number(pvs(s1.id)?.value) === 32.5 && Number(pvs(s2.id)?.value) === 50 && pvs(s3.id)?.value === null, pv?.students);
+  check("preview average: (0.8+0.5)/2 × 50 = 32.5; s2 only published hw2 �� 50; s3 nothing → stays not entered", Number(pvs(s1.id)?.value) === 32.5 && Number(pvs(s2.id)?.value) === 50 && pvs(s3.id)?.value === null, pv?.students);
   check("preview explains why: unpublished grade / not submitted", pvs(s2.id)?.lacking?.[0]?.reason === "unpublished" && pvs(s3.id)?.lacking?.length === 2 && pvs(s3.id).lacking[0].reason === "not_submitted", { s2: pvs(s2.id)?.lacking, s3: pvs(s3.id)?.lacking });
   const pvSum = (await te.c.rpc("gb_homework_preview", { _gb: G2, _item: hA, _homework: hws, _method: "sum", _missing: "require_all" })).data;
   const ps = (sid: string) => pvSum?.students?.find((x: any) => x.student_id === sid);

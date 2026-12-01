@@ -313,7 +313,7 @@ end $$;
 create or replace function public.tt_gen_ignore(_run uuid) returns void language plpgsql security definer set search_path=public as $$
 declare r record; begin
   select * into r from tt_gen_runs where id=_run;
-  if r.id is null or not can_manage_school(r.school_id) then raise exception 'غير مصرح'; end if;
+  if r.id is null or not can_manage_school(r.school_id) then raise exception 'غي�� مصرح'; end if;
   update tt_gen_runs set status=case when status='running' then 'cancelled' else 'ignored' end, finished_at=coalesce(finished_at, now()) where id=_run and status in ('running','done','partial','infeasible','timeout');
 end $$;
 

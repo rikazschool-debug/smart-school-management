@@ -145,7 +145,7 @@ export function ImportButton({ kind, schoolId }: { kind: ImportKind; schoolId: s
     const out: Result[] = [];
     for (const r of rows) {
       const name = String(r.data["full_name"] ?? "");
-      if (r.errors.length) { out.push({ line: r.line, name, ok: false, msg: `��م يُستورد: ${r.errors.join("، ")}` }); continue; }
+      if (r.errors.length) { out.push({ line: r.line, name, ok: false, msg: `لم يُستورد: ${r.errors.join("، ")}` }); continue; }
       const d = r.data;
       const payload: Row = kind === "students"
         ? { school_id: schoolId, full_name: d["full_name"], national_id: d["national_id"] || null, birth_date: d["birth_date"] || null, gender: d["gender"] === "ذكر" ? "male" : d["gender"] === "أنثى" ? "female" : null, email: (d["email"] as string).toLowerCase() || null, status: "active" }

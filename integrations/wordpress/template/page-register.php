@@ -117,7 +117,7 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' && isset( $_POST['almalki_register_no
                     $c_message = "السلام عليكم ورحمة الله وبركاته،\n\n"
                                . "عزيزي/عزيزتي {$parent_name}،\n\n"
                                . "تم استلام طلب تسجيل {$student_name} في {$school} بنجاح.\n"
-                               . "سيتواص�� معك فريقنا في أقرب وقت.\n\n"
+                               . "سيتواصل معك فريقنا في أقرب وقت.\n\n"
                                . "مجموعة المالكي التعليمية\n" . home_url();
                     wp_mail( $email, $c_subject, $c_message, array( 'Content-Type: text/plain; charset=UTF-8' ) );
                 }
@@ -133,7 +133,7 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' && isset( $_POST['almalki_register_no
                     $wa_text .= "\u{1F4E7} *البريد الإلكتروني:* {$email}\n";
                 }
                 if ( ! empty( $notes ) ) {
-                    $wa_text .= "\u{1F4DD} *ملاحظات:* {$notes}\n";
+                    $wa_text .= "\u{1F4DD} *ملا��ظات:* {$notes}\n";
                 }
                 $wa_text .= "\n_تم الإرسال تلقائياً عبر موقع مجموعة المالكي التعليمية_";
                 $wa_url   = 'https://wa.me/' . ALMALKI_WA_NUMBER . '?text=' . rawurlencode( $wa_text );

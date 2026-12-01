@@ -68,7 +68,7 @@ export const shellEn: Dict = {
   "كل التنبيهات الواردة إليك في مكان واحد.": "All your alerts in one place.",
   "تذاكر الدعم الفني ومتابعة طلبات المساعدة.": "Support tickets and help requests.",
   "سجل المكالمات الهاتفية وقوائم الانتظار.": "Phone call log and waiting queues.",
-  "فروع المجموعة وتفاصيل كل مدرسة.": "The group's branches and each school's details.",
+  "فروع المجموعة وتفاصي�� كل مدرسة.": "The group's branches and each school's details.",
   "ملفات الموظفين وكل خدمات الموارد البشرية.": "Employee files and all HR services.",
   "بياناتك الوظيفية وطلباتك لدى الموارد البشرية.": "Your employment data and HR requests.",
   "أدوار المستخدمين وصلاحياتهم في كل قسم.": "User roles and their permissions in each section.",

@@ -32,7 +32,7 @@ async function gemini(key: string, system: string, user: string, fast = false): 
     if (res?.status === 400) res = await call(m, 25000, true);
     if (res && ![404, 429, 500, 503, 504].includes(res.status)) break;
   }
-  if (!res) return { error: "تأخر رد سند، حاول مرة أخرى" };
+  if (!res) return { error: "تأخ�� رد سند، حاول مرة أخرى" };
   if (!res.ok) { console.error("sanad-automation HTTP", res.status, (await res.text().catch(() => "")).slice(0, 300)); return { error: res.status === 429 ? "خدمة سند مزدحمة الآن، حاول بعد دقيقة" : "تعذر الوصول إلى سند" }; }
   const j = (await res.json()) as { candidates?: { finishReason?: string; content?: { parts?: { text?: string; thought?: boolean }[] } }[] };
   const text = (j.candidates?.[0]?.content?.parts ?? []).filter((p) => !p.thought).map((p) => p.text ?? "").join("").trim();
@@ -63,7 +63,7 @@ const GRAMMAR = `صيغة تعريف القاعدة (JSON) التي يقبلها
 {"schedule":{"type":"daily","at":"07:00","quiet":false},"params":{"year":"current","term":"all","fee_kind":"all","repeat":"once"},"when":{"var":"overdue","op":"gt","value":2000},"steps":[{"type":"notify","key":"claim","title":"مطالبة رسوم: {{student_name}}","body":"المتأخر {{overdue}} ريال — {{school_name}}","recipients":["guardian"],"channels":["internal"]},{"type":"wait","minutes":4320},{"type":"if","when":{"var":"overdue","op":"gt","value":2000},"then":[{"type":"escalate","title":"متأخرات قائمة: {{student_name}}","to":"principal"}],"else":[{"type":"stop"}]}]}`;
 
 export async function buildAutomationDraft(sb: SupabaseClient, orgId: string, text: string, key: string): Promise<DraftResult> {
-  if (FORBIDDEN.test(text)) return { refused: "لا يستطيع سند إنشاء قواعد تحذف السجلات أو تعدّل الأرصدة أو تعتمد السداد أو تمنح الصلاحيات أو تفعّل القواعد أو ترسل Webhooks. يمكنه إعداد مسودة متابعة أو إشعار أو تقرير فقط، وتبقى المراجعة والاعتماد والتفعيل لك ولمن يخوّله الن��ام." };
+  if (FORBIDDEN.test(text)) return { refused: "لا يستطيع سند إنشاء قواعد تحذف السجلات أو تعدّل الأرصدة أو تعتمد السداد أو تمنح الصلاحيات أو تفعّل القواعد أو ترسل Webhooks. يمكنه إعداد مسودة متابعة أو إشعار أو تقرير فقط، وتبقى المراجعة والاعتماد والتفعيل لك ولمن يخوّله النظام." };
   const reg = await sb.rpc("au_registry" as never, { _org: orgId } as never);
   if (reg.error) return { error: "لا تملك صلاحية استخدام مركز الأتمتة في هذه المجموعة" };
   const r = reg.data as Any;

@@ -51,7 +51,7 @@ it("does not query a roster until a course is selected, then loads only its sect
 });
 it("keeps the scoped roster available after a search finds no students", async () => {
   await openTargeting();
-  fireEvent.change(screen.getByLabelText("المقرر والشعبة"), { target: { value: "course" } });
+  fireEvent.change(screen.getByLabelText("المقرر ��الشعبة"), { target: { value: "course" } });
   await screen.findByLabelText("تحديد طالب اختبار");
   fireEvent.change(screen.getByLabelText("بحث في الطلاب"), { target: { value: "1010" } });
   expect(screen.queryByLabelText("تحديد طالب اختبار")).not.toBeInTheDocument();

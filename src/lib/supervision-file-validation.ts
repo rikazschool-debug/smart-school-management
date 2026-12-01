@@ -4,7 +4,7 @@ const extensions: Record<string, string> = { "image/png": "png", "image/jpeg": "
 export function validateSupervisionFile(bytes: Uint8Array, mime: string, name: string) {
   if (!bytes.length || bytes.length > SV_FILE_LIMIT) throw Error("الملف يتجاوز الحد المسموح: 10 ميغابايت");
   const extension = name.toLowerCase().split(".").at(-1);
-  if (!extensions[mime] || (extension !== extensions[mime] && !(mime === "image/jpeg" && extension === "jpeg"))) throw Error("نوع المل�� وامتداده غير متطابقين");
+  if (!extensions[mime] || (extension !== extensions[mime] && !(mime === "image/jpeg" && extension === "jpeg"))) throw Error("نوع الملف وامتداده غير متطابقين");
   const matches = (offset: number, signature: number[]) => signature.every((v, i) => bytes[offset + i] === v);
   const text = new TextDecoder("latin1").decode(bytes);
   let valid = false;

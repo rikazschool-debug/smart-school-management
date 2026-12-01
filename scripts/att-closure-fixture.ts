@@ -58,7 +58,7 @@ const g = await mk(A, "guardians", { full_name: "أحمد الأب", email: gu.e
 for (const s of a.kids.slice(0, 2)) await admin.from("student_guardians").insert({ school_id: A, student_id: s.id, guardian_id: g.id, relationship: "أب", can_follow: true, can_pickup: true, verified: true });
 const dep = await mk(A, "departments", { name: "عام" }); const sub = await mk(A, "subjects", { name: "لغتي", department_id: dep.id });
 const course = await mk(A, "courses", { year_id: a.y.id, subject_id: sub.id, section_id: a.sec.id });
-const t = await mk(A, "teachers", { full_name: "مع��م الشعبة", email: te.email, department_id: dep.id });
+const t = await mk(A, "teachers", { full_name: "معلم الشعبة", email: te.email, department_id: dep.id });
 await admin.from("teachers").update({ user_id: te.id }).eq("id", t.id);
 const asg = await mk(A, "teacher_assignments", { course_id: course.id, teacher_id: t.id }); await owner.c.rpc("decide_assignment", { _id: asg.id, _approve: true });
 const all = [0, 1, 2, 3, 4, 5, 6];

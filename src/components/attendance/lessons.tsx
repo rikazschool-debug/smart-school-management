@@ -35,7 +35,7 @@ function StatusBadge({ s }: { s: Lesson["status"] }) { useT();
   return <span className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">{tr("w27.0396")}</span>;
 }
 
-/** Teacher: today's own lessons (incl. substitutions) ��� open draft → mark → approve. */
+/** Teacher: today's own lessons (incl. substitutions) → open draft → mark → approve. */
 export function LessonsTab() { useT();
   const today = riyadhToday();
   const qc = useQueryClient();
