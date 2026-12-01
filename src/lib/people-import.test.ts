@@ -111,7 +111,7 @@ describe("validation rules (import and single add)", () => {
   it("teacher ID and mobile pointing to different people is a conflict, not a merge", () => {
     const lk: Lookups = { ...empty, existingIds: new Map([["1000000031", "T1"]]), existingPhones: new Map([["966501111112", "T2"]]), rowNid: new Map([["T2", "1000000032"]]) };
     const a = validate("teachers", [raw({ full_name: "م", national_id: "1000000031", phone: "0501111112" })], lk)[0]!;
-    expect(a.existingId).toBeUndefined(); expect(a.errors.join()).toMatch(/��عارض/);
+    expect(a.existingId).toBeUndefined(); expect(a.errors.join()).toMatch(/تعارض/);
     const b = validate("teachers", [raw({ full_name: "م", national_id: "1000000033", phone: "0501111112" })], lk)[0]!;
     expect(b.existingId).toBeUndefined(); expect(b.errors.join()).toMatch(/تعارض/);
   });

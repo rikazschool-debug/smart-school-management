@@ -151,7 +151,7 @@ begin
       union select user_id from teachers where _idl_nid(national_id)=_n and user_id is not null) q where x <> u;
   if others is not null then return jsonb_build_object('action','review','why','الهوية والجوال يخصان حسابين مختلفين'); end if;
   if not (_ph = any(coalesce(gph,'{}'))) then return jsonb_build_object('action','review','why','الجوال لا يطابق جوال ولي الأمر المسجّل'); end if;
-  if exists(select 1 from org_owner_identity where _idl_nid(national_id)=_n) then return jsonb_build_object('action','review','why','الهوية مسجلة لمالك مؤس��ة'); end if;
+  if exists(select 1 from org_owner_identity where _idl_nid(national_id)=_n) then return jsonb_build_object('action','review','why','الهوية مسجلة لمالك مؤسسة'); end if;
   if exists(select 1 from hr_employees where user_id=u) then return jsonb_build_object('action','review','why','الحساب مرتبط بملف موظف آخر'); end if;
   if exists(select 1 from hr_employees where org_id<>_org and _idl_nid(national_id)=_n) then return jsonb_build_object('action','review','why','الهوية مسجلة في مؤسسة أخرى'); end if;
   if exists(select 1 from memberships where user_id=u and org_id=_org and role not in ('student','guardian')) then

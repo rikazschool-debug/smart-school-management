@@ -130,7 +130,7 @@ begin
   if co.term_id is not null and tt.term_id is not null and co.term_id <> tt.term_id then raise exception 'المقرر لا يتبع الفصل الدراسي لهذا الجدول'; end if;
   new.section_id := co.section_id;
   select * into per from periods where id=new.period_id;
-  if per.school_id <> tt.school_id then raise exception 'الحصة لا تتبع المدرسة'; end if;
+  if per.school_id <> tt.school_id then raise exception 'الحصة ��ا تتبع المدرسة'; end if;
   if per.kind <> 'lesson' then raise exception 'لا يمكن وضع حصة في فترة راحة'; end if;
   select study_days into days from school_day_settings where school_id=tt.school_id;
   if not (new.day = any(coalesce(days,'{0,1,2,3,4}'))) then raise exception 'اليوم % ليس يوم دراسة', dn[new.day+1]; end if;

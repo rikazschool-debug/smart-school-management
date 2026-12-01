@@ -3,7 +3,7 @@ declare x jsonb; i int := 0; out jsonb := '[]'; errs text[]; e hr_employees; ty 
   seen text[] := '{}'; k text; st text; okc int := 0; erc int := 0; dpc int := 0; tot numeric := 0; bys jsonb := '{}'; sn text; cm date := date_trunc('month',_hr_today())::date;
 begin
   if jsonb_typeof(_rows) <> 'array' then raise exception 'صيغة الصفوف غير صحيحة'; end if;
-  if jsonb_array_length(_rows) = 0 then raise exception 'لا توجد صفوف'; end if;
+  if jsonb_array_length(_rows) = 0 then raise exception 'لا توجد صف��ف'; end if;
   if jsonb_array_length(_rows) > 2000 then raise exception 'الحد الأقصى 2000 صف'; end if;
   for x in select * from jsonb_array_elements(_rows) loop
     i := i + 1; errs := '{}'; st := 'ok'; e := null; ty := null; k := null; sn := null;

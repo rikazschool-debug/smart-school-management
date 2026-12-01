@@ -174,7 +174,7 @@ begin
     if dflt is not null then perform _ad_notify(a, dflt, 'طلب قبول جديد مسند إليك', 'ad-assign:' || a.id || ':' || dflt); end if;
     if sch is null then
       for owner in select user_id from memberships where org_id = k.org_id and role = 'org_owner' and is_active loop
-        perform _notify(owner, null, 'admissions', 'طلب قبول بانتظار تحديد الفرع', a.ref || ' — ' || k.system_name, '/app/admissions?r=' || a.id, 'ad-pending:' || a.id || ':' || owner);
+        perform _notify(owner, null, 'admissions', 'طلب قبول بانتظار تحديد الفر��', a.ref || ' — ' || k.system_name, '/app/admissions?r=' || a.id, 'ad-pending:' || a.id || ':' || owner);
       end loop;
     end if;
     select x2 into one from _api_rows('admissions', k.org_id, _sch, _all, null, null, null, null, null, null, a.id, k.id) x2;
@@ -188,7 +188,7 @@ begin
     if k.master = 'rikaz' or k.on_conflict = 'reject' then
       v := _api_int(_body->>'rev');
       if v is null then return _api_err(422, 'rev_required', 'أرسل rev من آخر قراءة للسجل'); end if;
-      if v <> a.rev then return _api_err(409, 'stale_record', 'تغيّر السجل في ركاز منذ آخر قر��ءة؛ أعد القراءة ثم أرسل التعديل'); end if;
+      if v <> a.rev then return _api_err(409, 'stale_record', 'تغيّر السجل في ركاز منذ آخر قراءة؛ أعد القراءة ثم أرسل التعديل'); end if;
     end if;
     if _body ? 'guardian_name' then gname := nullif(btrim(coalesce(_body->>'guardian_name', '')), ''); if length(coalesce(gname, '')) > 120 then return _api_err(422, 'invalid_field', 'guardian_name أطول من المسموح'); end if; changed := changed || 'guardian_name'; end if;
     if _body ? 'email' then em := nullif(btrim(coalesce(_body->>'email', '')), ''); if em is not null and (length(em) > 160 or em !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$') then return _api_err(422, 'invalid_field', 'email: صيغة بريد غير صحيحة'); end if; changed := changed || 'email'; end if;

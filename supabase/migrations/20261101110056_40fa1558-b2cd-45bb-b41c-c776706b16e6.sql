@@ -408,7 +408,7 @@ begin
   returning id into nid;
   perform public._att_event(s.school_id, 'pickup', nid, 'create', null, jsonb_build_object('kind', _kind), null);
   if _kind='permission' then
-    perform public._notify(m.user_id, s.school_id, 'pickup', 'طلب استئذان جديد', s.full_name, '/app/attendance', 'pickup-new:' || nid)
+    perform public._notify(m.user_id, s.school_id, 'pickup', 'طلب استئذ��ن جديد', s.full_name, '/app/attendance', 'pickup-new:' || nid)
     from memberships m where m.school_id=s.school_id and m.is_active and m.role = any(p.approver_roles);
   end if;
   return nid;
