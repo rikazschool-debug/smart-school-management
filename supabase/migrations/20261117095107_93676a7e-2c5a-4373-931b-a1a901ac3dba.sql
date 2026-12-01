@@ -19,7 +19,7 @@ create or replace function private._sv5_pf_guard() returns trigger language plpg
  if new.teacher_id<>old.teacher_id or new.source_kind<>old.source_kind or new.source_id<>old.source_id or new.school_id<>old.school_id or new.source_snap<>old.source_snap then raise exception 'مصدر العنصر لا يتغير'; end if;
  new.updated_at:=now(); return new; end $$;
 create trigger sv5_portfolio_guard before update on public.sv5_portfolio for each row execute function private._sv5_pf_guard();
-create or replace function private._sv5_pf_log_guard() returns trigger language plpgsql set search_path=public as $$ begin raise exception 'سجل الملف المهني لا يُعدّل و��ا يُحذف'; end $$;
+create or replace function private._sv5_pf_log_guard() returns trigger language plpgsql set search_path=public as $$ begin raise exception 'سجل الملف المهني لا يُعدّل ولا يُحذف'; end $$;
 create trigger sv5_portfolio_log_guard before update or delete on public.sv5_portfolio_log for each row execute function private._sv5_pf_log_guard();
 
 create or replace function private._sv5_pf_log(_i uuid, _a text, _n text) returns void language sql security definer set search_path=public as $$ insert into sv5_portfolio_log(item_id,action,note,actor) values(_i,_a,_n,auth.uid()) $$;

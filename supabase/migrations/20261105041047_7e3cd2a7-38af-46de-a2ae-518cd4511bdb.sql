@@ -202,7 +202,7 @@ create or replace function public._hr_d_required(_emp uuid) returns setof hr_doc
 create or replace function public.hr_doc_list(_org uuid, _f jsonb default '{}') returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare q text := nullif(btrim(coalesce(_f->>'q','')),''); st text := nullif(_f->>'status',''); exp int := nullif(_f->>'expiring','')::int; today date := _hr_today();
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل ال��خول'; end if;
   if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
   return coalesce((select jsonb_agg(x order by x->>'employee', x->>'type') from (
     -- existing documents

@@ -75,7 +75,7 @@ begin
     ('school',2,'سباكة ودورات مياه',false,array['تسريب','انسداد','خلاطات وأدوات صحية','خزانات ومضخات']),
     ('school',3,'كهرباء',false,array['إنارة','أفياش ومفاتيح','لوحات وقواطع','انقطاع']),
     ('school',4,'تكييف',false,array['لا يبرد','تسريب ماء','صوت أو اهتزاز','صيانة دورية']),
-    ('school',5,'أجهزة وتجهيزات',false,array['أجهزة عرض','حاسبات وشبكات','أثاث','أجهزة مختبر']),
+    ('school',5,'أجهزة وتجهيزات',false,array['أجهزة عرض','حاسبات وشبكات','أثاث','أجهزة مختب��']),
     ('school',9,'أخرى',true,array[]::text[]),
     ('bus',1,'محرك',false,array['لا يعمل','حرارة','تسريب زيت']),
     ('bus',2,'فرامل',false,array['ضعف الفرامل','صوت','فرامل اليد']),
@@ -438,7 +438,7 @@ begin
     perform _mt_note(n, n.assignee_id, 'أُعيد الطلب للاستكمال', 'return:'||n.rev);
 
   elsif _action = 'reopen' then
-    if me <> r.requested_by and not is_owner then raise exception 'إعادة ال��تح لمقدم الطلب' using errcode='42501'; end if;
+    if me <> r.requested_by and not is_owner then raise exception 'إعادة الفتح لمقدم الطلب' using errcode='42501'; end if;
     if r.status <> 'closed' or r.reopen_until is null or now() > r.reopen_until then raise exception 'انتهت مهلة إعادة الفتح'; end if;
     if body is null then raise exception 'سبب إعادة الفتح مطلوب'; end if;
     update mt_requests set status='returned', closed_at=null, closed_by=null, reopen_until=null, rev=rev+1, updated_at=now() where id=_id returning * into n;

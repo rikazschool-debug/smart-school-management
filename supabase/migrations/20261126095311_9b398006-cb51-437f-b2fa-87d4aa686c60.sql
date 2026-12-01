@@ -22,7 +22,7 @@ begin
      case when t in ('uuid','status','bool') and k not in ('task_id','slot_id','meeting_id') then '{group}'::text[] when t='text' then '{search}'::text[] else '{}'::text[] end)
      on conflict (event_code,key) do nothing;
    if t='date' and k<>'updated_at' then
-     insert into au_variables(event_code,key,label,type,source,lookup,flags) values (vcode, k||'_days', 'الأيام حتى '||(f->>'l')||' (سا��ب = مضى)','number','days:'||k,null,'{}') on conflict do nothing;
+     insert into au_variables(event_code,key,label,type,source,lookup,flags) values (vcode, k||'_days', 'الأيام حتى '||(f->>'l')||' (سالب = مضى)','number','days:'||k,null,'{}') on conflict do nothing;
    end if;
   end loop;
   if exists(select 1 from jsonb_array_elements(c->'fields') e where e->>'k'='school_id') then
