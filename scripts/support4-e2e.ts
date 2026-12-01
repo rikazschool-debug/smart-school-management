@@ -83,7 +83,7 @@ try {
   check("3 the requester never receives delay alerts", nTch === 0, nTch);
 
   // 4 transfer: alerts go to the new branch only
-  const T3 = await mk("تحويل");
+  const T3 = await mk("تحوي��");
   await act(owner, T3, "transfer", B, "اختصاص فرع ب");
   await admin.from("support_tickets").update({ response_due: past(0.2) }).eq("id", T3);
   await admin.rpc("support_sla_tick", { _only: [T3] });

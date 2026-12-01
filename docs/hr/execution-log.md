@@ -92,7 +92,7 @@ Status: implemented · server-tested · browser-tested (desktop + 390px) · NOT 
 ## Resume point (exact)
 1. Letters: templates with whitelisted variables (no pay variables unless comp_view), preview + missing-variable check, immutable issued copy with reference, RTL multi-page PDF, employee request → review → issue. Not started.
 2. Track A Excel import browser journey. Not started.
-3. P4 leave: policies (versioned/scoped), balance ledger, requests employee→manager→HR, «طلبات فريقي», teacher absence → record_absence/substitutions + vice task. Not started.
+3. P4 leave: policies (versioned/scoped), balance ledger, requests employee→manager→HR, «طلبات فريقي», teacher absence �� record_absence/substitutions + vice task. Not started.
 
 ## Review fixes A/B/D (prompt «واصل من نقطة الاستئناف» + «ابدأ») — 2026-11-05
 Status: implemented · server-tested · not browser-tested · NOT published.

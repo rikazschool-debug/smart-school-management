@@ -28,7 +28,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
     jsonb_build_object('key','bt_classroom','label','الفصول الرقمية','parent','base_tools','base_only',true,'actions',jsonb_build_array('view','post'),'scopes',jsonb_build_array('branch'),
       'labels',jsonb_build_object('view','فتح الفصول الرقمية ومنشوراتها','post','النشر في الفصل')),
     jsonb_build_object('key','bt_homework','label','الواجبات والاختبارات','parent','base_tools','base_only',true,'actions',jsonb_build_array('view','create'),'scopes',jsonb_build_array('branch'),
-      'labels',jsonb_build_object('view','عرض الواجبات والتسليمات والتصحيح','create','إنشاء الواجبات والاختبارات ونسخها ونشرها')),
+      'labels',jsonb_build_object('view','عرض ا��واجبات والتسليمات والتصحيح','create','إنشاء الواجبات والاختبارات ونسخها ونشرها')),
     jsonb_build_object('key','bt_chat_direct','label','المحادثات الخاصة','parent','base_tools','base_only',true,'actions',jsonb_build_array('use'),'scopes',jsonb_build_array('branch'),
       'labels',jsonb_build_object('use','بدء المحادثات الخاصة (موظفون وأولياء أمور وطلاب) والإرسال فيها')),
     jsonb_build_object('key','bt_chat_groups','label','مجموعات الشعب والفصول','parent','base_tools','base_only',true,'actions',jsonb_build_array('use'),'scopes',jsonb_build_array('branch'),

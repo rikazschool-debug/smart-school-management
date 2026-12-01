@@ -473,7 +473,7 @@ begin
   elsif _action = 'approve' then
     if e.status not in ('submitted','in_review') then raise exception 'المصروف ليس قيد القرار'; end if;
     if me in (e.created_by, holder) then raise exception 'لا يمكنك اعتماد مصروفك أو مصروف عهدتك؛ يبقى بانتظار معتمد آخر'; end if;
-    if not _pc_ok(e.org_id, me, 'approve', e.school_id, null, null) then raise exception 'لا تملك صلاحية الاعتماد لهذا الفرع' using errcode='42501'; end if;
+    if not _pc_ok(e.org_id, me, 'approve', e.school_id, null, null) then raise exception 'لا تملك ��لاحية الاعتماد لهذا الفرع' using errcode='42501'; end if;
     lim := _pc_limit(e.org_id, me);
     if lim is not null and abs(e.total) > lim then raise exception 'المبلغ يتجاوز حد اعتمادك (% ريال)', lim; end if;
     if nfiles = 0 and st.require_attachment and length(btrim(coalesce(_reason,''))) < 5 then raise exception 'المصروف بلا مرفق: اكتب سبب موافقتك على الاستثناء'; end if;

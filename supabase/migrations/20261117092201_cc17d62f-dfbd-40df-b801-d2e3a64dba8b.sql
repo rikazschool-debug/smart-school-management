@@ -102,7 +102,7 @@ create or replace function private.sv5_act_save(_id uuid, _rev int, _p jsonb) re
 declare a sv5_actions; m sv5_measures; secs uuid[]; studs uuid[]; tk text:=coalesce(nullif(_p->>'target_kind',''),'measure'); own uuid:=nullif(_p->>'owner_id','')::uuid; ind jsonb:=coalesce(_p->'indicators','[]'); snap jsonb; nid uuid; before jsonb; begin
  if _id is null then m:=private._sv5_get((_p->>'measure_id')::uuid,true);
  else a:=private._sv5_act_get(_id); if a.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء وما كتبته باقٍ أمامك'; end if;
-  if a.status not in ('draft','needs_info') or a.created_by<>auth.uid() then raise exception 'يُعدّل الإجراء كاتبه قبل الاعتماد فقط'; end if;
+  if a.status not in ('draft','needs_info') or a.created_by<>auth.uid() then raise exception 'يُعدّل الإجراء كاتبه قبل ا��اعتماد فقط'; end if;
   select * into m from sv5_measures where id=a.measure_id; end if;
  if not private._sv5_scope(m.school_id,m.subject_id,m.course_id,m.teacher_id) then raise exception 'لا تملك نطاقًا ساريًا لهذا المقياس'; end if;
  if length(trim(coalesce(_p->>'title','')))<3 then raise exception 'اكتب عنوان الإجراء'; end if;

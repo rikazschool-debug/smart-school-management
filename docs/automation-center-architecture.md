@@ -55,7 +55,7 @@
 
 ### 1.3 الإشعارات الداخلية
 
-- جدول واحد: `notifications(user_id, school_id, kind, title, body, link, dedupe_key, read_at)` بقيد فريد `(user_id, dedupe_key)`.
+- ��دول واحد: `notifications(user_id, school_id, kind, title, body, link, dedupe_key, read_at)` بقيد فريد `(user_id, dedupe_key)`.
 - كاتب واحد: `_notify(_user,_school,_kind,_title,_body,_link,_key)` — `insert … on conflict do nothing` (قاعدة المشروع: الإشعارات تُدرج فقط من SECURITY DEFINER).
 - الواجهة: `src/components/notification-bell.tsx`, `notification-toasts.tsx`، والتحديث الحي عبر `live_signals` (`src/lib/live-signals.ts`).
 - دوال تغليف لكل قسم: `_ad_notify`, `_att_notify_guardians`, `_gb_notify_teacher`, `_health_notify_staff`, `_hr_l_notify`, `_hr_lv_notify_emp/_hr`, `_hr_pm_notify`, `_hr_py_notify`, `_hw_notify`, `_mt_notify_follow`, `_pc_notify(_can)`, `_pc_need_notify_owners`, `_sf_notify_guardians`, `_sf_owners_notify`, `_support_notify(_one)`, `_wa_notify_targets`, `notify_post`, `remind_circular_ack`, `sf_remind`.
@@ -96,7 +96,7 @@
 - واتساب (WATI): `src/lib/message-delivery.server.ts` (`sendAutomatic`, `dispatchMessages`, `checkAutomaticTemplate`)، `src/lib/acct-outbox.server.ts`، `src/lib/message-worker.server.ts`، المسار `POST /api/internal/messages/dispatch` (سر `RIKAZ_MESSAGE_WORKER_SECRET` + قائمة سماح منظمات `RIKAZ_MESSAGE_ORG_ALLOWLIST`، و`_rk_delivery_pending` + `rk_delivery_config.not_before`).
   - **لا توجد مهمة pg_cron تستدعي هذا المسار حاليًا**؛ الإرسال الآلي لواتساب غير مُفعّل فعليًا على الاختبار.
   - Webhook الوارد: `src/routes/api/public/wati/webhook.ts` → `wa_webhook_events`.
-- ردود خدمة العملاء الآلية: `cs_auto_rules` / `cs_auto_runs` (أقرب شيء لق��اعد أتمتة، لكنه محصور في المحادثات؛ **لا قواعد مسجلة حاليًا**).
+- ردود خدمة العملاء الآلية: `cs_auto_rules` / `cs_auto_runs` (أقرب شيء لقواعد أتمتة، لكنه محصور في المحادثات؛ **لا قواعد مسجلة حاليًا**).
 - مقسم (اتصالات): `mq_*` + `mq_followup_tick`.
 - الرسائل النصية: `src/routes/api/public/auth/send-sms.ts` (لرموز الدخول فقط).
 - البريد: لا يوجد مسار بريد معاملاتي للتطبيق (فقط بريد Supabase Auth).

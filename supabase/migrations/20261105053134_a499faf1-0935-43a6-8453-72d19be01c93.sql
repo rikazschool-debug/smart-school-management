@@ -275,7 +275,7 @@ revoke all on function public._hr_lv_pol_json(hr_leave_policies) from public, an
 create or replace function public.hr_leave_setup(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare staff boolean := _hr_lv_any(_org,'view') or _hr_lv_any(_org,'approve') or _hr_lv_any(_org,'balances') or _hrs_org(_org,'hr_leave','settings');
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل ��لدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
   if not (staff or _hr_me_emp(_org) is not null) then raise exception 'غير مصرح'; end if;
   return jsonb_build_object(
@@ -325,7 +325,7 @@ declare sch uuid := nullif(_p->>'school_id','')::uuid; f date := nullif(_p->>'ef
   neg boolean := coalesce((_p->>'allow_negative')::boolean,false); prev hr_leave_policies; v int; nid uuid;
 begin
   if auth.uid() is null or not _hrs_org(_org,'hr_leave','settings') then raise exception 'غير مصرح'; end if;
-  if not exists(select 1 from hr_leave_types where id=_type and org_id=_org) then raise exception 'غير موجود'; end if;
+  if not exists(select 1 from hr_leave_types where id=_type and org_id=_org) then raise exception 'غير م��جو��'; end if;
   if sch is not null and not exists(select 1 from schools where id=sch and org_id=_org) then raise exception 'المدرسة ليست في المؤسسة'; end if;
   if f is null then raise exception 'تاريخ السريان مطلوب'; end if;
   if ub is null then raise exception 'حدد هل يُخصم النوع من رصيد'; end if;

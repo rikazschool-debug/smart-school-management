@@ -227,7 +227,7 @@ begin
       {"key":"period_to","label":"إلى","type":"date","required":true}]},
     {"title":"المحتوى","fields":[
       {"key":"summary","label":"الملخص","type":"textarea","required":true},
-      {"key":"achievements","label":"الإنج��زات","type":"textarea","required":true},
+      {"key":"achievements","label":"الإنجازات","type":"textarea","required":true},
       {"key":"linked","label":"السجلات المعتمدة المرتبطة","type":"list","required":true,"help":"اذكر كل سجل مرة واحدة برقمه."},
       {"key":"obstacles","label":"العوائق","type":"textarea"},
       {"key":"no_data","label":"مجالات لا توجد لها بيانات","type":"textarea","help":"اكتب «لا توجد بيانات» بدل الصفر."},
