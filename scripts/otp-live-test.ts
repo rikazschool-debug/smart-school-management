@@ -14,7 +14,7 @@ const phone = (process.argv[process.argv.indexOf("--phone") + 1] ?? "").replace(
 if (!/^9665\d{8}$/.test(phone)) throw new Error("--phone 9665XXXXXXXX required");
 const url = process.env["SUPABASE_URL"]!, srk = process.env["SUPABASE_SERVICE_ROLE_KEY"]!;
 const admin = createClient(url, srk, { auth: { persistSession: false } });
-const SCHOOL_NAME = "��درسة ركاز النموذجية";
+const SCHOOL_NAME = "مدرسة ركاز النموذجية";
 
 async function findTestUser() {
   const { data } = await admin.rpc("_auth_user_lookup" as never, { _email: null, _phone: phone } as never);

@@ -425,7 +425,7 @@ Pending-branch applications: owner or settings at org scope only. Platform can p
 
 ## Sign-in by ID/iqama
 - Staff, teachers, guardians: ID → code to the school-record mobile (WhatsApp); refused generically when the record is missing, has no mobile, or has conflicting accounts/mobiles.
-- Students: ID + C-Smart number of the same student record, matched exactly as stored (Arabic digits/spaces normalised; letter case NOT ignored — a case-only difference is refused as a conflict until C-Smart specs are known); no code/PIN; 5 wrong tries lock 15 min. Student sees only own data (existing RLS).
+- Students: ID + C-Smart number of the same student record, matched exactly as stored (Arabic digits/spaces normalised; letter case NOT ignored ��� a case-only difference is refused as a conflict until C-Smart specs are known); no code/PIN; 5 wrong tries lock 15 min. Student sees only own data (existing RLS).
 - Signing in never grants HR self-services; those still need manual HR activation.
 
 ## Family overview & payment methods (Nov 7 2026)
@@ -656,7 +656,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 | الدور | رابط حالة | رابط إحالة | رابط «رسائل المتابعة» |
 | --- | --- | --- | --- |
 | الموجّه / المالك | يفتح الحالة | يفتح الإحالة | — |
-| المعلم المحيل | يُعرض أول قسم متاح دون أي حالة | يفتح إحالته بالعرض المحدود | — |
+| المعلم المحيل | يُعرض أول قسم متاح دون أي حالة | ي��تح إحالته بالعرض المحدود | — |
 | معلم آخر / المدير / الوكيل / ولي الأمر | مرفوض بنفس رد «غير موجود» | مرفوض | ولي الأمر الموثّق فقط: صفحة الابن على «رسائل المتابعة» |
 - رعاية الموهوبين (الأسرة): الطالب نفسه وولي الأمر الموثّق المخوّل بالمتابعة يقرآن ملف رعاية الابن فقط (خطط معتمدة، برامج مُقرّة، أعمال متحقق منها؛ بلا مقاييس أو ترشيحات) ويرسلان ملاحظات/روابط بانتظار المراجعة؛ ولي الأمر وحده يوافق على المشاركة. المنسق وحده يراجع مشاركات الأسرة. المنسق والمدير/الوكيل المخوّل يصدّرون التقارير (يُسجّل كل تصدير).
 
@@ -677,7 +677,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 ## الإشراف التربوي — المرحلة 4: المعلمون والتطوير المهني (2026-11-17)
 - المشرف: داخل فرعه وإسناده الساري فقط — يقترح احتياجات ويراجع احتياجات غيره، يبني خطط التطوير ويرسلها، يدير البرامج والجلسات والحضور والمتابعات، يتحقق من أنشطة لا يملكها. ينقطع كل ذلك فور انتهاء الإسناد.
 - مدير الفرع: كل ما سبق في فرعه، ويعتمد الخطط أو يعيدها (ليس خطة كتبها)، ويسلّم الخطط يدويًا لمستلم مطابق.
-- المالك: كل الفروع بفلاتر، اعتماد نماذج التقييم الداخلية (أو مفوض النماذج)، ويرى برامج ك�� الفروع.
+- المالك: كل الفروع بفلاتر، اعتماد نماذج التقييم الداخلية (أو مفوض النماذج)، ويرى برامج كل الفروع.
 - المعلم: ملفه وما شُورك معه دون الملاحظات الداخلية؛ يسجل احتياجه، يحدّث أنشطته ويرفع شواهدها، يسجل/يعتذر، يقيّم إن حضر، يقدم شاهد التطبيق؛ لا يعتمد ولا يتحقق من نفسه.
 - الموارد البشرية (hr_employees عرض): الساعات الموثقة بالحضور فقط، دون ملاحظات إشرافية.
 
@@ -872,4 +872,4 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 |---|---|
 | تنظيف مجموعات اختبار السحابة | سبعة مصادر ثابتة البصمة تخص السحابة فقط، خارج ترحيلات VPS؛ لا تنفيذ حذف في QA، ولا اختراع سجل سحابي مفقود |
 | اختيار سنة المقرر متعدد الشعب | خيارات المدرسة المقروءة بالصلاحيات الحالية فقط؛ لا اعتماد تلقائي لسنة قيد التجهيز، ولا تغيير لعام المدرسة الحالي |
-| هوية HR في my_profile | هوية صاحب الجلسة نفسه من الملف النشط عند غياب هويته السابقة؛ لا تعديل بيانات، ولا تنفيذ للزائر؛ الترحيلة البديلة لا تُطبق مرتين |
+| هوية HR في my_profile | هوية صاحب الجلسة نفسه من الملف النشط عند غياب هويته السابقة؛ لا تعديل بيانات، ولا تنفيذ للزائر؛ الترحيلة البديلة لا تُطبق مرتي�� |

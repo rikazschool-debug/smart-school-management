@@ -456,7 +456,7 @@ begin
     if nfiles = 0 and st.require_attachment and length(coalesce(e.no_attachment_reason,'')) < 5 then raise exception 'المرفق مطلوب للتقديم، أو اكتب سبب الاستثناء'; end if;
     if c.id is not null then
       select * into b from _pc_bal(c.id, _id);
-      if e.total > b.available then raise exception 'المبلغ يتجاوز المتاح التقديري (% ريال)؛ استخدم مسار «من مال الموظف» أو اطلب تعزيزًا', b.available; end if;
+      if e.total > b.available then raise exception 'المبلغ يتجاو�� المتاح التقديري (% ريال)؛ استخدم مسار «من مال الموظف» أو اطلب تعزيزًا', b.available; end if;
     end if;
     nxt := 'submitted';
   elsif _action = 'review' then

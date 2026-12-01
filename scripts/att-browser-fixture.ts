@@ -40,7 +40,7 @@ const g = await ins("guardians", { full_name: "أحمد الأب", email: gu.ema
 for (const s of kids.slice(0, 2)) await admin.from("student_guardians").insert({ school_id: A, student_id: s.id, guardian_id: g.id, relationship: "أب", can_follow: true, can_pickup: true, verified: true });
 const dep = await ins("departments", { name: "عام" }); const sub = await ins("subjects", { name: "لغتي", department_id: dep.id });
 const course = await ins("courses", { year_id: year.id, subject_id: sub.id, section_id: sec1.id });
-// teachers has no direct client insert (identity rules) — test data goes through the service role
+// teachers has no direct client insert (identity rules) ��� test data goes through the service role
 const t = (await admin.from("teachers").insert({ school_id: A, full_name: "معلم الشعبة", email: te.email, department_id: dep.id, user_id: te.id }).select().single()).data!;
 const a = await ins("teacher_assignments", { course_id: course.id, teacher_id: t.id }); await owner.c.rpc("decide_assignment", { _id: a.id, _approve: true });
 const today = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);

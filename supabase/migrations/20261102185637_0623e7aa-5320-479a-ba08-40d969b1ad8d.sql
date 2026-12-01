@@ -89,7 +89,7 @@ declare tt record; co record; per record; te record; days int[]; ref date; c rec
   select * into per from periods where id=_period;
   if per.id is null or per.school_id <> tt.school_id then return 'الحصة لا تتبع المدرسة'; end if;
   w := dn[_day+1] || ' — ' || per.name;
-  if per.kind <> 'lesson' then return 'لا يمكن وضع حصة في فترة راحة (' || w || ')'; end if;
+  if per.kind <> 'lesson' then return 'لا يمكن وضع حص�� في فترة راحة (' || w || ')'; end if;
   if per.days is not null and not (_day = any(per.days)) then return per.name || ' لا تُعقد يوم ' || dn[_day+1]; end if;
   select study_days into days from school_day_settings where school_id=tt.school_id;
   if not (_day = any(coalesce(days,'{0,1,2,3,4}'))) then return 'اليوم ' || dn[_day+1] || ' ليس يوم دراسة'; end if;

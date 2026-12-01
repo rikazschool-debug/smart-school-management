@@ -98,7 +98,7 @@ begin
   select * into r from pickup_requests where id=_id for update;
   if r.id is null or not public.att_gate(r.school_id) then raise exception 'غير مصرح'; end if;
   if r.status <> 'approved' then raise exception 'لا يبدأ التجهيز قبل اعتماد الطلب (الحالة الحالية: %)', r.status; end if;
-  if r.req_date <> public.school_today() then raise exception 'الطلب ليس لهذا اليوم'; end if;
+  if r.req_date <> public.school_today() then raise exception 'الطلب ليس لهذا الي��م'; end if;
   if not coalesce(_confirmed, false) then raise exception 'يجب تأكيد مطابقة الاسم والهوية من الموظف قبل تسجيل الوصول'; end if;
   if r.delegate_mode='authorized' and not exists(select 1 from authorized_pickups where id=r.pickup_person_id and active and student_id=r.student_id) then raise exception 'المستلم لم يعد مفوضًا'; end if;
   if r.delegate_mode='one_time' then

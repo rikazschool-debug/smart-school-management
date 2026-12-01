@@ -248,7 +248,7 @@ END $$;
 CREATE OR REPLACE FUNCTION private.edu_case_share_withdraw(_share uuid, _reason text) RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$
 DECLARE s edu_case_shares; BEGIN
   SELECT * INTO s FROM edu_case_shares WHERE id=_share FOR UPDATE;
-  IF s.id IS NULL THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
+  IF s.id IS NULL THEN RAISE EXCEPTION 'غير ��صرح' USING ERRCODE='42501'; END IF;
   PERFORM private._edu_case_lock(s.record_id, ARRAY['open','following','closed']);
   IF s.status<>'shared' THEN RAISE EXCEPTION 'سُحب هذا الملخص من قبل'; END IF;
   IF length(trim(coalesce(_reason,''))) NOT BETWEEN 3 AND 500 THEN RAISE EXCEPTION 'اكتب سبب السحب'; END IF;

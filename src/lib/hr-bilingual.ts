@@ -46,7 +46,7 @@ const DICT: Record<string, string> = {
   // religion
   "مسلم": "Muslim", "مسلمه": "Muslim", "الاسلام": "Islam", "مسيحي": "Christian", "مسيحيه": "Christian",
   // education
-  "بكالوريوس": "Bachelor's", "ماجستير": "Master's", "دكتوراه": "PhD", "دبلوم": "Diploma", "ثانوي": "High School", "ثانويه عامه": "High School", "متوسط": "Intermediate", "ابتدائي": "Primary",
+  "بكالوريوس": "Bachelor's", "ماجستير": "Master's", "دكتوراه": "PhD", "دبلوم": "Diploma", "ثانوي": "High School", "ثانويه عامه": "High School", "متوسط": "Intermediate", "اب��دائي": "Primary",
   // specialization / department
   "رياضيات": "Mathematics", "الرياضيات": "Mathematics", "لغه عربيه": "Arabic Language", "اللغه العربيه": "Arabic Language", "لغه انجليزيه": "English Language",
   "اللغه الانجليزيه": "English Language", "علوم": "Science", "العلوم": "Science", "فيزياء": "Physics", "كيمياء": "Chemistry", "احياء": "Biology", "حاسب الي": "Computer Science",

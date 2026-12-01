@@ -6,7 +6,7 @@ import net from 'node:net';
 import http from 'node:http';
 
 export const VERSION='rikaz-adms-durable-1.0.0';
-export const REQUESTED_SITES=['الضاحية ال��هلية للبنات','الضاحية الأهلية للبنين','قناديل الشرق','أجيال المعالي','مكتب الإدارة المالية','مكتب البواخر'];
+export const REQUESTED_SITES=['الضاحية الأهلية للبنات','الضاحية الأهلية للبنين','قناديل الشرق','أجيال المعالي','مكتب الإدارة المالية','مكتب البواخر'];
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export class Refusal extends Error {constructor(status,code){super(code);this.status=status;this.code=code;}}
 export const sha=value=>crypto.createHash('sha256').update(value).digest('hex');
