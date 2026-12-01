@@ -56,7 +56,7 @@ try {
   check("annual grant once per employee (repeat grants nothing)", g1.data?.granted === 3 && g2.data?.granted === 0, [g1.data, g2.data, g1.error]);
 
   const pv = (await emp.c.rpc("hr_leave_preview", { _org: org, _type: TY, _from: "2026-11-15", _to: "2026-11-21" })).data;
-  check("preview counts work days only (Sun���Thu) and shows balance + manager", pv.ok && pv.days === 5 && pv.balance === 30 && pv.manager === "المديرة المباشرة", pv);
+  check("preview counts work days only (Sun–Thu) and shows balance + manager", pv.ok && pv.days === 5 && pv.balance === 30 && pv.manager === "المديرة المباشرة", pv);
   const xy = await emp.c.rpc("hr_leave_request", { _org: org, _type: TY, _from: "2026-12-30", _to: "2027-01-02", _note: null }); check("cross-year request refused", has(xy, "سنة أخرى"), xy.error);
   const mx = await emp.c.rpc("hr_leave_request", { _org: org, _type: TY, _from: "2026-11-01", _to: "2026-11-30", _note: null }); check("policy max per request enforced", has(mx, "الحد الأعلى"), mx.error);
 

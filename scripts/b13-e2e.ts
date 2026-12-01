@@ -146,7 +146,7 @@ try {
   await admin.from("student_guardians").insert({ school_id: A, student_id: st, guardian_id: gid, relationship: "father" });
   const plan = (await owner.c.rpc("hr_login_plan", { _org: org, _rows: [{ k: "a", nid: gnid, phone: gph }, { k: "b", nid: gnid, phone: ph(9) }] })).data as any;
   check("matching ID+phone of a guardian → link_guardian with children shown", plan?.a?.action === "link_guardian" && plan.a.user_id === gu.id && plan.a.children === 1, plan?.a);
-  check("same ID with another phone ��� review", plan?.b?.action === "review", plan?.b);
+  check("same ID with another phone → review", plan?.b?.action === "review", plan?.b);
   const lg = await owner.c.rpc("hr_employee_link_guardian", { _org: org, _uid: gu.id, _base: "counselor", _p: { full_name: "ولي أمر موظف", school_id: A, national_id: gnid, phone: gph }, _reason: "استيراد" });
   check("guardian account linked and job added", !lg.error && !!lg.data, lg.error);
   const gm = ((await admin.from("memberships").select("role, is_active").eq("user_id", gu.id).eq("org_id", org)).data ?? []).map((x) => x.role).sort();

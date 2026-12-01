@@ -84,7 +84,7 @@ begin
   -- automated-submission checks: hidden field must stay empty; single-use form token, at least 3 seconds old
   if btrim(coalesce(_p->>'website','')) <> '' then
     insert into signup_attempts(ip_hash, outcome) values (v_hash, 'bot');
-    raise exception 'تعذر إرسال الطلب، أعد تحميل الصفحة ��حاول مرة أخرى' using errcode = 'P0001';
+    raise exception 'تعذر إرسال الطلب، أعد تحميل الصفحة وحاول مرة أخرى' using errcode = 'P0001';
   end if;
   begin v_tok := nullif(_p->>'form_token','')::uuid; exception when others then v_tok := null; end;
   select * into v_t from signup_form_tokens where id = v_tok for update;

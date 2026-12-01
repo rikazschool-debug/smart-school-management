@@ -353,7 +353,7 @@ begin
   perform _hr_log(_org,'att_holiday',nid,'create',null,jsonb_build_object('date',_date,'name',_name,'school',_school),null);
   for e in select employee_id from hr_att_days where org_id=_org and date=_date loop perform _hr_at_compute(e,_date); end loop;
   return nid;
-exception when unique_violation then raise exception '��وج�� عطلة مسجلة لهذا اليوم';
+exception when unique_violation then raise exception 'توجد عطلة مسجلة لهذا اليوم';
 end $$;
 
 create or replace function public.hr_att_holiday_delete(_id uuid) returns void language plpgsql security definer set search_path=public as $$

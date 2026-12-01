@@ -97,7 +97,7 @@ BEGIN
  SELECT * INTO p FROM gt_participants WHERE program_id=_program AND student_id=_student FOR UPDATE;
  IF NOT FOUND THEN RAISE EXCEPTION 'الطالب ليس ضمن البرنامج'; END IF;
  IF p.rev<>_rev THEN RAISE EXCEPTION 'عدّل شخص آخر هذه المشاركة، حدّث الصفحة ثم أعد المحاولة'; END IF;
- IF r.status='cancelled' THEN RAISE EXCEPTION 'البرنامج ملغى'; END IF;
+ IF r.status='cancelled' THEN RAISE EXCEPTION 'ال��رن��مج ملغى'; END IF;
  IF _field='nom' THEN
   IF _value NOT IN ('nominated','approved','declined') THEN RAISE EXCEPTION 'قيمة غير صالحة'; END IF;
   IF _value<>'approved' AND p.reg_status='registered' THEN RAISE EXCEPTION 'ألغِ التسجيل أولًا'; END IF;

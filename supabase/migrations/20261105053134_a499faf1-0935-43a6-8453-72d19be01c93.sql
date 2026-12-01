@@ -316,7 +316,7 @@ begin
     perform _hr_log(_org,'leave_type',_id,'update',jsonb_build_object('name',t.name,'is_active',t.is_active),jsonb_build_object('name',nm,'is_active',coalesce(_active,true)),null);
   end if;
   return t.id;
-exception when unique_violation then raise exception 'يوجد نوع إج��زة بالاسم نفسه';
+exception when unique_violation then raise exception 'يوجد نوع إجازة بالاسم نفسه';
 end $$;
 
 create or replace function public.hr_leave_policy_save(_org uuid, _type uuid, _p jsonb) returns uuid language plpgsql security definer set search_path=public as $$
@@ -514,7 +514,7 @@ begin
     if r.manager_emp is null or (select user_id from hr_employees where id=r.manager_emp) is distinct from auth.uid() then raise exception 'غير موجود أو غير مصرح'; end if;
   elsif r.status = 'pending_hr' then
     if not _hr_lv_ok(r.employee_id,'approve') then raise exception 'غير موجود أو غير مصرح'; end if;
-    if r.manager_by = auth.uid() then raise exception 'اعتمدتَ الطلب مديرًا مباشرًا؛ يلزم معتمد آخر من الموارد البشرية'; end if;
+    if r.manager_by = auth.uid() then raise exception 'اعتمدتَ الطلب مديرًا مباشرًا؛ يلزم معتمد آخر م�� الموارد البشرية'; end if;
   else
     if r.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
     raise exception 'تم البت في هذا الطلب سابقًا';

@@ -46,7 +46,7 @@ export function ArchiveTab({ orgId, me, orgName, openExpense, openCustody }: { o
     <div className="space-y-4">
       <Toolbar actions={<ExportButtons meta={{ title: t("ws22.pc.archive.7"), school: orgName, filters: [school && t("ws22.mt.requests.7", { name: me.schools.find((s) => s.id === school)?.name ?? "" }), from && t("ws22.mt.requests.11", { from }), to && t("ws22.mt.requests.12", { to })].filter(Boolean) as string[] }}
           headers={[t("ws22.mt.requests.20"), t("ws22.mt.requests.22"), t("ws22.pc.archive.8"), t("ws22.pc.archive.2"), t("ws22.pc.archive.9"), t("ws22.pc.archive.3"), t("ws22.pc.archive.10")]}
-          rows={() => rows.map((c) => [c.ref, c.school ?? "���", c.purpose, c.holder, day(settled(c)), Number(c.amount), Number(c.bal?.spent ?? 0)])} />}>
+          rows={() => rows.map((c) => [c.ref, c.school ?? "—", c.purpose, c.holder, day(settled(c)), Number(c.amount), Number(c.bal?.spent ?? 0)])} />}>
         <Field label={t("ws22.mt.requests.22")}><select className={selectCls("w-56", true)} value={school} onChange={(e) => setSchool(e.target.value)}><option value="">{t("ws22.mt.requests.33")}</option>{me.schools.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></Field>
         <DateRange label={t("ws22.pc.archive.11")} from={from} to={to} setFrom={setFrom} setTo={setTo} />
       </Toolbar>

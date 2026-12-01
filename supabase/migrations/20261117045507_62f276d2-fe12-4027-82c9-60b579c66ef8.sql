@@ -82,7 +82,7 @@ create function public.sv3_plan_save(_id uuid,_rev int,_p jsonb) returns uuid la
  if jsonb_typeof(d) is distinct from 'object' or length(d::text)>200000 then raise exception 'بيانات الخطة غير صالحة'; end if;
  if id is null then sch:=(_p->>'school_id')::uuid;
  else select * into r from sv_records where sv_records.id=id for update; sch:=r.school_id;
- if not private._sv3_record_work(r) or not exists(select 1 from sv_plan_details where record_id=id) then raise exception 'لا تملك تعديل الخطة'; end if;
+ if not private._sv3_record_work(r) or not exists(select 1 from sv_plan_details where record_id=id) then raise exception 'لا تملك ��عديل الخطة'; end if;
  if r.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء وما كتبته باقٍ أمامك'; end if;
  if r.status not in ('draft','needs_info') then raise exception 'الخطة المعتمدة تحتاج مراجعة موثقة قبل التعديل'; end if; end if;
  if y is not null and not exists(select 1 from academic_years where academic_years.id=y and school_id=sch) then raise exception 'العام خارج الفرع'; end if;
