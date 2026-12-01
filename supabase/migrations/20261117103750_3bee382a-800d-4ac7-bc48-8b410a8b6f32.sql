@@ -14,7 +14,7 @@ begin
 
   forms := $j$[
   {"key":"trainer_eval","title":"تقييم مقدم البرنامج",
-   "purpose":"رأي المشارك في أداء مقدم البرنامج بأسئلة منفصلة على مقياس واحد. منفصل عن تقييم البرنامج، ولا يقيس التعلم أو التطبيق أو الأثر.",
+   "purpose":"رأي المشارك في أداء مقدم البرنامج بأسئلة منفصلة على مقياس ��احد. منفصل عن تقييم البرنامج، ولا يقيس التعلم أو التطبيق أو الأثر.",
    "acceptance":"إجابة لكل سؤال من المقياس نفسه أو «لا ينطبق»؛ التعليقات اختيارية ولا تظهر في ملخص الإدارة.",
    "note":"نموذج داخلي من إعداد ركاز يقيس رأي المشارك في المقدم فقط.",
    "refs":[{"s":"lf","use":"معيار Evidence: فصل الرضا عن التعلم والتطبيق والأثر","limits":"ممارسة دولية استرشادية؛ الأسئلة صياغة داخلية."}],
@@ -71,7 +71,7 @@ begin
       {"key":"next_step","label":"الخطوة التالية وموعدها","type":"textarea","when":{"field":"exec_state","in":["جارٍ","متأخر","تعذّر التنفيذ"]}}]},
     {"title":"الشاهد","fields":[
       {"key":"evidence_state","label":"الشاهد","type":"select","required":true,"options":["يوجد دليل","لا يوجد دليل"],"help":"غياب الدليل ليس ضعفًا في الأداء."},
-      {"key":"evidence","label":"وصف الدليل أو رابط��","type":"textarea","required":true,"when":{"field":"evidence_state","eq":"يوجد دليل"}}]},
+      {"key":"evidence","label":"وصف الدليل أو رابطه","type":"textarea","required":true,"when":{"field":"evidence_state","eq":"يوجد دليل"}}]},
     {"title":"الأثر","fields":[
       {"key":"impact","label":"تحقق الأثر","type":"select","required":true,"options":["لم يُقس بعد","لم يتحقق","تحقق جزئيًا","تحقق"],"help":"الإنجاز لا يعني تحقق الأثر؛ يُحكم على الأثر بقياس."},
       {"key":"impact_note","label":"ملاحظة الأثر","type":"textarea","required":true,"when":{"field":"impact","in":["لم يتحقق","تحقق جزئيًا","تحقق"]},"help":"ما القياس الذي استند إليه الحكم؟"}]}]}},
@@ -124,7 +124,7 @@ begin
       {"key":"starts","label":"التاريخ","type":"date","required":true},
       {"key":"ends","label":"تاريخ الانتهاء","type":"date"},
       {"key":"hours","label":"الساعات المخططة","type":"number","required":true,"help":"الساعات المعتمدة تُحسب من الحضور الفعلي فقط."},
-      {"key":"delivery","label":"طريقة التقديم","type":"select","options":["حضوري","عن بعد","مدمج"]},
+      {"key":"delivery","label":"طريقة التقديم","type":"select","options":["حضوري","عن ��عد","مدمج"]},
       {"key":"meeting_link","label":"رابط الاجتماع","type":"text","when":{"field":"delivery","in":["عن بعد","مدمج"]},"help":"رابط يبدأ بـ https فقط."},
       {"key":"trainer","label":"المدرب أو المقدم","type":"text"}]},
     {"title":"الاحتياج والأهداف","fields":[

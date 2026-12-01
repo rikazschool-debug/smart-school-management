@@ -615,7 +615,7 @@ $post_school = $_POST['school'] ?? '';
     .forEach(function(el){ obs.observe(el); });
 })();
 
-/* ── EXISTING SCRIPTS ── */
+/* ���─ EXISTING SCRIPTS ── */
 /* ---- Sync card → select ---- */
 function selectSchool(card) {
   document.querySelectorAll('.school-select-card').forEach(function (c) {

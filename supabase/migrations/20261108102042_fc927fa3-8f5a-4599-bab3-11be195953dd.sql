@@ -227,7 +227,7 @@ declare i evt_items; prior jsonb; n int; begin
   if n = 0 then return; end if;
   delete from evt_consents where item_id = _item;
   insert into evt_log(item_id, action, actor, internal, details) values (_item, 'consent_reset', auth.uid(), false, jsonb_build_object('reason', _why, 'count', n, 'prior', prior));
-  perform _evt_tell_family(_item, 'تغيّرت تفاصيل الرحلة؛ ��طلوب تجديد الموافقة', 'evt-renew:' || _item || ':' || i.rev);
+  perform _evt_tell_family(_item, 'تغيّرت تفاصيل الرحلة؛ مطلوب تجديد الموافقة', 'evt-renew:' || _item || ':' || i.rev);
 end $$;
 
 create or replace function public._evt_items_material_trg() returns trigger language plpgsql security definer set search_path to 'public' as $$

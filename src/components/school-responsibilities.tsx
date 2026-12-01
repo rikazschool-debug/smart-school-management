@@ -26,7 +26,7 @@ export function SchoolResponsibilitiesDialog({ school, org, onClose }: { school:
   async function setUser(kind: string, user: string | null) {
     const { error } = await db.rpc("school_resp_set" as never, { _school: school!.id, _kind: kind, _user: user } as never);
     if (error) return void toast.error(arabicError(error));
-    toast.success(user ? "حُفظ المسؤول" : "أُزيل المسؤول"); setEdit(null); qc.invalidateQueries({ queryKey: ["school-resp", school?.id] });
+    toast.success(user ? "حُفظ المسؤول" : "أُزيل ��لمسؤول"); setEdit(null); qc.invalidateQueries({ queryKey: ["school-resp", school?.id] });
   }
   return (
     <Dialog open={!!school} onOpenChange={(o) => !o && onClose()}>

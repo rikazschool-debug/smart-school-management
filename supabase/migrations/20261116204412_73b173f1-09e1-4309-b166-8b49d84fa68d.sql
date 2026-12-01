@@ -26,7 +26,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  jsonb_build_object('teacher',true,'ack',true,'create',jsonb_build_array('supervisor'),'approve','principal','autofill',jsonb_build_array('الفرع','المعلم','المشرف'),'sections',jsonb_build_array(
   jsonb_build_object('title','الموعد','fields',jsonb_build_array(jsonb_build_object('key','scheduled_at','label','الموعد المجدول','type','datetime','required',true),jsonb_build_object('key','actual_at','label','الوقت الفعلي للزيارة','type','datetime','required',true),jsonb_build_object('key','lesson','label','الدرس أو الحصة','type','text','required',true),jsonb_build_object('key','visit_kind','label','نوع الزيارة','type','select','required',true,'options',jsonb_build_array('مجدولة','بطلب المعلم','متابعة')))),
   jsonb_build_object('title','مؤشرات الملاحظة','fields',jsonb_build_array(jsonb_build_object('key','obs','label','المؤشرات','type','indicators','required',true,'levels',(select l from lv),'items',jsonb_build_array(
-    jsonb_build_object('code','o1','label','وضوح أهداف الدرس للطلاب'),jsonb_build_object('code','o2','label','تنوع ا��تراتيجيات التدريس'),jsonb_build_object('code','o3','label','إدارة الصف وبيئة التعلم'),
+    jsonb_build_object('code','o1','label','وضوح أهداف الدرس للطلاب'),jsonb_build_object('code','o2','label','تنوع ا��ترا��يجيات التدريس'),jsonb_build_object('code','o3','label','إدارة الصف وبيئة التعلم'),
     jsonb_build_object('code','o4','label','التقويم أثناء الدرس'),jsonb_build_object('code','o5','label','مراعاة الفروق الفردية'),jsonb_build_object('code','o6','label','توظيف مصادر التعلم'))))),
   jsonb_build_object('title','التغذية الراجعة والتوصيات','fields',jsonb_build_array(jsonb_build_object('key','strengths','label','نقاط القوة الملاحظة','type','textarea'),jsonb_build_object('key','feedback','label','التغذية الراجعة','type','textarea','required',true),jsonb_build_object('key','feedback_at','label','وقت تقديم التغذية الراجعة','type','datetime','required',true),jsonb_build_object('key','recs','label','التوصيات','type','recs','required',true,'help','لكل توصية موعد متابعة')))))::text,
  '{"create":"المشرف المسند إليه المعلم","review":"المعلم يطّلع ويعقّب","approve":"المدير يعتمد التقرير أو يعيده","view":"المعلم والمدير والمالك","export":"المشرف والمدير"}',
@@ -99,7 +99,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
   {"title":"المحتوى","fields":[{"key":"summary","label":"الملخص","type":"textarea","required":true},{"key":"linked","label":"السجلات المعتمدة المرتبطة","type":"list","required":true},{"key":"recommendations","label":"التوصيات","type":"textarea"}]}]}',
  '{"create":"المشرف","approve":"المدير","view":"المالك","export":"المدير والمالك"}',
  'لا يُعدّ الشيء نفسه مرتين','تقرير معتمد'),
-('bulletin','النشرة التربوية','محتوى توعوي مستقل عن التقرير الدوري','bulletin',false,
+('bulletin','النشرة التربوية','��حتوى توعوي مستقل عن التقرير الدوري','bulletin',false,
  '{"create":["supervisor"],"approve":"principal","sections":[
   {"title":"النشرة","fields":[{"key":"title","label":"العنوان","type":"text","required":true},{"key":"audience","label":"الجمهور","type":"select","required":true,"options":["المعلمون المسندون","القسم","الفرع"]},{"key":"body","label":"المحتوى","type":"textarea","required":true},{"key":"references","label":"المراجع","type":"textarea"}]}]}',
  '{"create":"المشرف","review":"المدير","approve":"المدير قبل النشر","view":"الجمهور المحدد"}',

@@ -749,7 +749,7 @@ end $$;
 create or replace function public.save_circular(_id uuid, _school uuid, _title text, _body text, _publisher text, _priority text, _requires_ack boolean, _ack_due date, _aud jsonb) returns uuid
 language plpgsql security definer set search_path=public as $$
 declare cid uuid := _id; c record; begin
-  if not can_manage_school(_school) then raise exception 'إنشاء التعاميم للإدارة المخولة'; end if;
+  if not can_manage_school(_school) then raise exception 'إنشاء التعامي�� للإدارة المخولة'; end if;
   if length(btrim(coalesce(_title,''))) < 3 then raise exception 'عنوان التعميم مطلوب'; end if;
   if length(coalesce(_body,'')) > 20000 then raise exception 'المحتوى طويل جدًا'; end if;
   if cid is null then

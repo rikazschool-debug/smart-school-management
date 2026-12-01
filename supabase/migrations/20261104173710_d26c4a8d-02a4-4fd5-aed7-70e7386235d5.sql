@@ -5,7 +5,7 @@ do $$ declare d text; begin
   d := replace(d, $q$      jsonb_build_object('key','procurement',$q$, $q$      jsonb_build_object('key','hr_employees','label','ملفات الموظفين','parent','hr','actions',jsonb_build_array('view','sensitive','create','edit','export'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض ملفات الموظفين وتعييناتهم','sensitive','عرض البيانات الحساسة (الهوية وتاريخ الميلاد)','create','إضافة موظف وربطه بحسابه أو سجل المعلم','edit','تعديل الملف والتعيينات','export','تصدير قائمة الموظفين'),'sensitive',true),
       jsonb_build_object('key','procurement',$q$);
-  d := replace(d, $q$'students','الطلاب ال��اليون')$q$, $q$'students','الطلاب الحاليون','sensitive','البيانات الحساسة')$q$);
+  d := replace(d, $q$'students','الطلاب الحاليون')$q$, $q$'students','الطلاب الحاليون','sensitive','البيانات الحساسة')$q$);
   execute d;
   d := pg_get_functiondef('public._perm_valid(text,text,text)'::regprocedure);
   d := replace(d, $q$    else false end$q$, $q$    when 'hr_employees' then _action in ('view','sensitive','create','edit','export') and (_scope is null or _scope in ('branch','org'))
@@ -264,7 +264,7 @@ begin
   sens := _hr_emp_ok(e.id,'sensitive');
   if not sens and (nid is distinct from e.national_id and _p ? 'national_id' or (_p ? 'birth_date' and nullif(_p->>'birth_date','')::date is distinct from e.birth_date)
        or (_p ? 'nationality' and nullif(_p->>'nationality','') is distinct from e.nationality)) then raise exception 'تعديل البيانات الحساسة يحتاج صلاحية مستقلة'; end if;
-  if e.status <> st and nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر سبب تغيير الحالة'; end if;
+  if e.status <> st and nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر سبب تغيير الح��لة'; end if;
   old := _hr_emp_json(e,true);
   update hr_employees set employee_no=coalesce(no,employee_no), user_id=case when _p ? 'user_id' then uid else user_id end, full_name=btrim(_p->>'full_name'),
     national_id=case when sens and _p ? 'national_id' then nid else national_id end,
