@@ -93,7 +93,7 @@ async def main():
         await open_import(o)
         await o.set_input_files('input[aria-label="ملف الاستيراد"]', SH + "employees.xlsx"); await o.wait_for_timeout(1500)
         body = await o.locator("table").inner_text()
-        check("11 re-import: saved rows marked existing, nothing ready", body.count("موجود — يُ��خط��") >= 3 and await o.get_by_role("button", name="حفظ 0 صفًا صالحًا").is_disabled(), body)
+        check("11 re-import: saved rows marked existing, nothing ready", body.count("موجود — يُتخطى") >= 3 and await o.get_by_role("button", name="حفظ 0 صفًا صالحًا").is_disabled(), body)
         # conflict: employee no of one person + ID of another
         make(SH + "conflict.xlsx", [H, ["تعارض", A, "E0100", "0098700002", "", ""]])
         await o.set_input_files('input[aria-label="ملف الاستيراد"]', SH + "conflict.xlsx"); await o.wait_for_timeout(1500)

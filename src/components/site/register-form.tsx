@@ -18,7 +18,7 @@ const mkSchema = () => z.object({
   contact_name: z.string().trim().min(2, tw("اسم المسؤول مطلوب")).max(100),
   job_title: z.string().trim().max(100),
   phone: z.string().trim().regex(/^\+?[0-9]{9,15}$/, tw("رقم الجوال غير صحيح")),
-  email: z.union([z.literal(""), z.string().trim().email(tw("البريد الإلكتروني ��ير صحيح")).max(255)]),
+  email: z.union([z.literal(""), z.string().trim().email(tw("البريد الإلكتروني غير صحيح")).max(255)]),
   city: z.string().trim().max(80),
   schools_count: z.string().regex(/^\d{0,3}$/, tw("عدد غير صحيح")),
   students_count: z.string().regex(/^\d{0,6}$/, tw("عدد غير صحيح")),

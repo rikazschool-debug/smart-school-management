@@ -317,7 +317,7 @@ end $$;
 create or replace function public.adm_task_progress(_id uuid, _progress int, _note text, _rev int) returns int language plpgsql security definer set search_path=public as $$
 declare t adm_tasks; begin
   t := _adm_task_for(_id, _rev, 'assignee');
-  if t.status not in ('new','in_progress','returned') then raise exception 'لا يُحدّث تقدم ت��ليف منجز أو بانتظار التأكيد'; end if;
+  if t.status not in ('new','in_progress','returned') then raise exception 'لا يُحدّث تقدم تكليف منجز أو بانتظار التأكيد'; end if;
   update adm_tasks set status='in_progress', progress=greatest(0, least(coalesce(_progress, progress), 99)), acknowledged_at=coalesce(acknowledged_at, now()), rev=rev+1, updated_at=now() where id=_id;
   perform _adm_log(t.school_id, 'task', t.id, case when t.status='in_progress' then 'progress' else 'started' end, jsonb_build_object('progress', _progress, 'note', nullif(btrim(_note),'')));
   return t.rev+1;

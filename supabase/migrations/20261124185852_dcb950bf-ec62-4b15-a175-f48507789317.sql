@@ -8,7 +8,7 @@ begin
    'old',case when e.action in ('credit_apply','credit_refund') then null else e.before_data->>'amount' end,
    'new',case when e.action='collection_reverse' then '0' when e.action in ('credit_apply','credit_refund') then e.after_data->>'amount' when e.action in ('discount_remove','transport_cancel') then '0' else e.after_data->>'amount' end,
    'reason',e.reason,'actor',coalesce(_adm_name(e.actor),''),'balance_now',case when b.id is not null then _sf_balance(b.id) end,
-   'status',case when e.action='collection_reverse' then 'معتمدة — عكس سداد' else 'معتمدة' end) x
+   'status',case when e.action='collection_reverse' then 'معتمدة — عكس ��داد' else 'معتمدة' end) x
   from (select ev.*, row_number() over (partition by ev.org_id order by ev.created_at, ev.id) seq from sf_events ev
         where ev.action in ('reprice','discount_edit','discount_remove','exception_clear','transport_edit','transport_exempt','transport_cancel','collection_reverse','credit_apply','credit_refund','carry_apply')) e
   join schools sc on sc.id=e.school_id left join students st on st.id=e.student_id

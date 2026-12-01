@@ -31,7 +31,7 @@ try {
   const owner = await user("owner", "مالك المؤسسة"), pr = await user("pr", "منى المديرة"), v1 = await user("v1", "وليد الوكيل"), v2 = await user("v2", "وفاء الوكيلة");
   const sup = await user("sup", "سعد المشرف");
   const a1 = await user("a1", "أحمد سالم"), a2 = await user("a2", "أحمد خالد"), s3 = await user("s3", "سارة علي");
-  const stu = await user("stu", "أحمد الطالب"), gua = await user("gua", "أحمد ولي"), off = await user("off", "أحمد الموقوف");
+  const stu = await user("stu", "أحمد الطالب"), gua = await user("gua", "أحمد ولي"), off = await user("off", "أحمد الم��قوف");
   const prB = await user("prB", "بدر مدير ب"), tB = await user("tB", "أحمد فرع ب");
   org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة الاختيار", _school_name: "الفرع أ" })).data;
   const S = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(S);

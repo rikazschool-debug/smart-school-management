@@ -324,7 +324,7 @@ declare h record; n int; begin
     select h.id, e.student_id, h.school_id from enrollments e where e.section_id=h.section_id and e.year_id=h.year_id and e.status='active' and e.student_id = any(h.selected_students) on conflict do nothing;
   end if;
   select count(*) into n from homework_targets where homework_id=h.id;
-  if n = 0 then raise exception 'لا يوجد طلاب مستهدفون نشطون في الشعبة'; end if;
+  if n = 0 then raise exception 'ل�� يوجد طلاب مستهدفون نشطون في الشعبة'; end if;
   perform _hw_snapshot(h.id, 'نشر');
   if h.available_from > now() then
     update homework set status='scheduled' where id=h.id;

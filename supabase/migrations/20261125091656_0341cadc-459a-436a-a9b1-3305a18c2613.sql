@@ -13,7 +13,7 @@ create or replace function public._api_ids(_j jsonb) returns uuid[] language plp
 declare r uuid[];
 begin
   if _j is null or jsonb_typeof(_j) = 'null' then return null; end if;
-  if jsonb_typeof(_j) <> 'array' then raise exception 'قائمة معرّفات غير ص��لحة'; end if;
+  if jsonb_typeof(_j) <> 'array' then raise exception 'قائمة معرّفات غير صالحة'; end if;
   r := array(select distinct x::uuid from jsonb_array_elements_text(_j) x);
   if cardinality(r) = 0 then return null; end if;
   return r;

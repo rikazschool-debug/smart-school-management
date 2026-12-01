@@ -139,7 +139,7 @@ const AD_SUB = [["apps", "طلبات القبول"], ["family_requests", "طلب
 /** Evaluation sub-sections (owner/principal/granted platform); class visits is its own page. "forms" needs owner or evaluation.forms — the page and RPCs re-check. */
 /** Events sub-sections (the page shows only tabs the server allows). */
 const EVT_SUB = [["summary", "تقويم الأنشطة"], ["general", "الفعاليات العامة"], ["trip", "الرحلات المدرسية"], ["course", "الدورات"], ["apps", "طلبات المشاركة"], ["forms", "إعدادات النماذج"], ["reports", "التقارير"]] as const;
-const EV_SUB = [["summary", "الملخص والمؤشرات"], ["guardians", "تقييمات أولياء الأمور"], ["visits", "الزيارات الصفية"], ["monthly", "التقييم الشهري"], ["forms", "النماذج والإعدادات"]] as const;
+const EV_SUB = [["summary", "الملخص والمؤشرات"], ["guardians", "تقييمات أ��لياء الأمور"], ["visits", "الزيارات الصفية"], ["monthly", "التقييم الشهري"], ["forms", "النماذج والإعدادات"]] as const;
 const SUB_CLS = "flex min-h-8 items-center rounded-md px-3 text-[13px] text-sidebar-foreground/80 hover:bg-sidebar-accent data-[status=active]:bg-sidebar-accent data-[status=active]:font-semibold data-[status=active]:text-sidebar-primary";
 
 function AppLayout() {
@@ -297,7 +297,7 @@ function Shell() {
   const meta: PageMeta = { group: curGroup, label: curKey ? navLabel(curKey) : null, desc: curKey ? NAV_DESC[curKey] ?? null : null, exact: !!curKey && cleanPath === NAV[curKey].to, register, ...(schoolAppearance ? { appearance: "school" as const, visible: nav } : {}) };
   const initial = (user.email ?? "?").trim().charAt(0).toUpperCase();
   const sidebar = (
-    <nav aria-label={tl("��لقائمة الرئيسية")} className="flex h-full flex-col">
+    <nav aria-label={tl("القائمة الرئيسية")} className="flex h-full flex-col">
       <div className="flex items-center gap-3 px-5 py-5">
         {groupView && myAvatar.data ? <img src={myAvatar.data} alt={active.orgName} className="size-10 shrink-0 rounded-xl border bg-card object-contain" /> : <SchoolLogo schoolId={groupView ? null : active.schoolId} className="size-10 shrink-0 rounded-xl border" fallback={<RikazLogo className="size-10" />} />}
         <div className="min-w-0">

@@ -296,7 +296,7 @@ declare g sv4_programs; nid uuid; begin select * into g from sv4_programs where 
  if g.id is null or not private._sv4_prog_manage(g.school_id) or _kind not in ('learning','application','impact') or _due is null then raise exception 'تحديد المتابعة لإدارة البرنامج'; end if;
  if _user=auth.uid() then raise exception 'لا تُحدد متابعة لنفسك'; end if;
  if not exists(select 1 from sv4_attendance x join sv4_sessions s on s.id=x.session_id where s.program_id=_program and x.user_id=_user and x.status='present') then raise exception 'المتابعة لمن حضر البرنامج'; end if;
- if _kind='learning' and length(trim(coalesce(_tool,'')))<3 then raise exception 'تحقق التعلم يحتاج أداة قياس محددة'; end if;
+ if _kind='learning' and length(trim(coalesce(_tool,'')))<3 then raise exception 'ت��قق التعلم يحتاج أداة قياس محددة'; end if;
  insert into sv4_outcomes(program_id,user_id,kind,due,tool) values(_program,_user,_kind,_due,nullif(trim(_tool),'')) returning id into nid;
  perform private._sv_ev(g.org_id,g.school_id,'sv4_program',_program,'outcome_plan',jsonb_build_object('user',_user,'kind',_kind,'due',_due)); return nid;
 exception when unique_violation then raise exception 'المتابعة محددة لهذا المشارك بالفعل'; end $$;

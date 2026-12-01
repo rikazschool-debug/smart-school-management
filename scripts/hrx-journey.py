@@ -102,7 +102,7 @@ async def main():
         check("16 headers on row 1 detected, 14 rows", await o.get_by_label("صف العناوين").input_value() == "1" and await o.get_by_text("employees-row1.xlsx — 14 صف").count() == 1)
         await o.get_by_role("radio", name="استكمال البيانات الناقصة للموظفين الموجودين").click(); await o.wait_for_timeout(6000)
         t = await o.locator("table").inner_text()
-        check("17 completion: one file to complete, conflict stopped", "سيُستكمل" in t and "الديانة: الإسلام" in t and "تعارض" in t, t[:1500])
+        check("17 completion: one file to complete, conflict stopped", "سيُستكم��" in t and "الديانة: الإسلام" in t and "تعارض" in t, t[:1500])
         await o.screenshot(path=SH + "3_fill.png")
         await o.get_by_role("button", name="استكمال 1 ملفًا").click(); await o.wait_for_timeout(5000)
         p3 = db(f"console.log(JSON.stringify((await a.from('hr_employee_profile').select('religion,team,iban').eq('employee_id','{E['01003']['id']}').single()).data))")

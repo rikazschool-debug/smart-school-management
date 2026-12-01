@@ -117,7 +117,7 @@ declare tt record; co record; per record; te record; days int[]; ref date; c rec
       select 1 from teachers o join timetable_slots s on s.teacher_id=o.id join periods p2 on p2.id=s.period_id
       where o.user_id=te.user_id and o.school_id <> tt.school_id and s.timetable_id = current_timetable(o.school_id, ref)
         and s.day=_day and p2.start_time < per.end_time and per.start_time < p2.end_time) then
-    return 'المعلم ' || te.full_name || ' لديه حص�� في فرع آخر في هذا الوقت (' || w || ')'; end if;
+    return 'المعلم ' || te.full_name || ' لديه حصة في فرع آخر في هذا الوقت (' || w || ')'; end if;
   -- course count / daily cap
   select count(*) into n from timetable_slots where timetable_id=_tt and course_id=_course and id is distinct from _id;
   if n + 1 > co.weekly_periods then return 'تجاوز عدد حصص المقرر الأسبوعي (' || co.weekly_periods || ')'; end if;

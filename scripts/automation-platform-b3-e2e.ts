@@ -82,7 +82,7 @@ try {
   const rps = (act: string) => admin.rpc("_au_ps_ok", { _school: S, _uid: rd.id, _ps: `meetings:${act}` });
   const opn = () => admin.rpc("_perm_allows_user", { _school: S, _uid: rd.id, _section: "meetings", _action: "organize" });
   check("staff member without the grant: no automation read of meeting data", (await rps("organize")).data === false);
-  must(await admin.from("perm_overrides").insert({ org_id: org, user_id: rd.id, section: "au_data", action: "meetings", effect: "grant", reason: "اختبار قراءة الأتمتة", created_by: U }), "grant");
+  must(await admin.from("perm_overrides").insert({ org_id: org, user_id: rd.id, section: "au_data", action: "meetings", effect: "grant", reason: "اختبار قر��ءة الأتمتة", created_by: U }), "grant");
   check("au_data.meetings grant: automation may read meeting data", (await rps("organize")).data === true);
   check("…but the operational permission (organize meetings) is NOT given by it", (await opn()).data === false);
   must(await admin.from("perm_overrides").insert({ org_id: org, user_id: rd.id, section: "au_data", action: "meetings", effect: "deny", reason: "اختبار المنع", created_by: U }).then((r) => r.error?.code === "23505" ? { data: null, error: null } : r), "deny");
