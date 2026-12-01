@@ -113,7 +113,7 @@ grant execute on function public.support_action(uuid, text, integer, text, text)
 -- settings RPCs (org owner / support settings permission)
 create or replace function public.support_hours_list(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 begin
-  if not _support_settings_ok(_org) then raise exception 'غير مصرح'; end if;
+  if not _support_settings_ok(_org) then raise exception '��ير مصرح'; end if;
   return jsonb_build_object(
     'hours', coalesce((select jsonb_agg(jsonb_build_object('id', h.id, 'school_id', h.school_id, 'school', s.name, 'department_id', h.department_id, 'department', d.name,
         'work_days', h.work_days, 'work_start', h.work_start, 'work_end', h.work_end) order by s.name, d.name nulls first)

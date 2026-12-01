@@ -176,7 +176,7 @@ function findHeader(g: Grid, fields: Field[]): { row: number; depth: number; map
   return best;
 }
 
-/** Sheet-level labels above the table (e.g. «ا��صف : الأول الابتدائي», «الفصل : 1») apply to every row of that sheet. */
+/** Sheet-level labels above the table (e.g. «الصف : الأول الابتدائي», «الفصل : 1») apply to every row of that sheet. */
 function sheetContext(g: Grid, before: number, keys: Record<string, string>): Record<string, string> {
   const out: Record<string, string> = {};
   for (let r = 0; r < before; r++) {
@@ -369,7 +369,7 @@ export function validate(kind: PKind, rows: RawRow[], lk: Lookups): CheckedRow[]
         else if (!isNationalId(gId)) e.push("هوية ولي الأمر 10 أرقام");
         data["guardian_name"] = gName || null; data["guardian_phone"] = gp; data["guardian_id"] = gId || null;
         const rel = norm(v["relationship"]); data["relationship"] = rel ? REL[rel] ?? null : "father";
-        if (rel && !data["relationship"]) e.push("صلة القرابة: أب / أم / أخ / أخت / أخرى");
+        if (rel && !data["relationship"]) e.push("صلة القرابة: أ�� / أم / أخ / أخت / أخرى");
       }
     } else {
       const ph = normPhone(v["phone"]);

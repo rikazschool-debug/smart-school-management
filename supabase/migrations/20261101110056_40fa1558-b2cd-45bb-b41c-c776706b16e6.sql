@@ -484,7 +484,7 @@ begin
     p := public._att_default_policy(r.school_id);
     lim := case p.guardian_cancel_until when 'approved' then '{submitted,under_review,approved}' when 'arrived' then '{submitted,under_review,approved,arrived}' else '{submitted,under_review,approved,arrived,preparing}' end;
     if not (r.status = any(lim)) then raise exception 'بدأ التنفيذ؛ تواصل مع المدرسة للإلغاء'; end if;
-  elsif coalesce(trim(_reason),'')='' then raise exception 'سبب الإلغاء مطلوب';
+  elsif coalesce(trim(_reason),'')='' then raise exception 'سبب ا��إلغاء مطلوب';
   end if;
   update pickup_requests set status='cancelled', cancelled_at=now(), cancelled_by=auth.uid(), cancel_reason=_reason, updated_at=now() where id=_id;
   update call_queue set status='cancelled' where pickup_id=_id and status in ('queued','playing','failed');

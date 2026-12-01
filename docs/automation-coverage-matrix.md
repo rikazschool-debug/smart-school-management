@@ -77,7 +77,7 @@
 | شؤون الطلاب | التقويم الصحي التوعوي | `health_calendar` | منفّذ ومختَبَر | ds.api.health_calendar | _api_rows_all:health_calendar |
 | شؤون الطلاب | مؤشرات العيادة المدرسية (مجمعة) | `health_stats` | غير مكتمل — يحتاج خدمة | — | مصدر مجمّع؛ يحتاج خدمة تجميع بحد أدنى للعدد قبل استخدامه في الأتمتة |
 | شؤون الطلاب | مؤشرات زيارات أولياء الأمور (مجمعة) | `guardian_visit_stats` | غير مكتمل — يحتاج خدمة | — | مصدر مجمّع؛ يحتاج خدمة تجميع بحد أدنى للعدد قبل استخدامه في الأتمتة |
-| شؤون ��لطلاب | المفوضون بالاستلام | `authorized_pickups` | مست��عد | — | بيانات المفوضين بالاستلام حساسة أمنيًا |
+| شؤون الطلاب | المفوضون بالاستلام | `authorized_pickups` | مست��عد | — | بيانات المفوضين بالاستلام حساسة أمنيًا |
 | الأنشطة والفعاليات | الأنشطة والفعاليات | `events` | منفّذ ومختَبَر | ds.api.events | _api_rows_all:events |
 | الأنشطة والفعاليات | مواعيد جلسات الفعاليات | `event_sessions` | منفّذ ومختَبَر | ds.api.event_sessions | _api_rows_all:event_sessions |
 | الأنشطة والفعاليات | طلبات المشاركة | `event_applications` | منفّذ ومختَبَر | ds.api.event_applications | _api_rows_all:event_applications |
@@ -198,7 +198,7 @@
 | تقديم طلب إداري (`adm.request.submitted`) | إشعار للمعالج قائم |
 | إنشاء تكليف إداري (`adm.task.created`) | adm_task_create يُشعر المكلَّف |
 | قرب موعد تكليف (`adm.task.due_soon`) | adm_daily_reminders (18:00) |
-| إرسال إشعار من البوابة (`bc.notice.sent`) | bc_* يرسل بنفسه |
+| إرسال إشعار من الب��ابة (`bc.notice.sent`) | bc_* يرسل بنفسه |
 | اجتماع بوابة قادم (`bc.meeting.upcoming`) | adm_daily_reminders |
 | إنشاء طلب تسجيل (`ad.application.created`) | _ad_notify قائم |
 | تأخر استكمال طلب التسجيل (`ad.application.stale`) | ad_alerts_tick |

@@ -103,7 +103,7 @@ DECLARE ids uuid[]; m text:=coalesce(_p->>'mode','individual'); st text:=coalesc
     IF sch IS NULL THEN sch:=r.school_id; ELSIF sch<>r.school_id THEN RAISE EXCEPTION 'الحالات من مدارس مختلفة'; END IF;
     IF g IS NOT NULL AND (g<0 OR g>=jsonb_array_length(r.goals)) THEN RAISE EXCEPTION 'هدف غير صالح'; END IF;
     per := coalesce(_p->'per'->(cid::text), '{}'::jsonb);
-    IF length(coalesce(per->>'achieved', _p->>'achieved',''))>2000 OR length(coalesce(per->>'note', _p->>'note',''))>4000 THEN RAISE EXCEPTION 'النص طويل جدًا'; END IF;
+    IF length(coalesce(per->>'achieved', _p->>'achieved',''))>2000 OR length(coalesce(per->>'note', _p->>'note',''))>4000 THEN RAISE EXCEPTION 'الن�� طويل جدًا'; END IF;
     rs := CASE WHEN st='done' AND m='group' AND (per->>'attended')='false' THEN 'missed' ELSE st END;
     INSERT INTO edu_sessions(record_id,goal_index,session_date,activity,achieved,note,status,mode,group_id,topic,start_time,place,next_step,reason,recorded_at)
     VALUES(cid,g,d,trim(_p->>'activity'),

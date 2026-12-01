@@ -77,7 +77,7 @@ async def main():
         card = m.get_by_role("region", name="الصنف حاسب محمول تجريبي")
         check("12 manager sees acknowledgement", "أقرّ بالاستلام" in await card.inner_text())
         await card.get_by_role("button", name="استلام (إرجاع)").click()
-        await card.get_by_label("حا��ة الصنف").fill("سليم"); await card.get_by_role("button", name="تأكيد").click(); await m.wait_for_timeout(2500)
+        await card.get_by_label("حالة الصنف").fill("سليم"); await card.get_by_role("button", name="تأكيد").click(); await m.wait_for_timeout(2500)
         check("13 returned → available with history", "متاح" in await card.inner_text() and "سجل العهدة (1)" in await card.inner_text(), await card.inner_text())
         _, pa = await login(br, "pr", "/app/hr/assets")
         check("14 principal without grant cannot open the register", await pa.get_by_role("button", name="صنف جديد").count() == 0 and "حاسب محمول تجريبي" not in await pa.locator("main").inner_text())

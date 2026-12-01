@@ -41,7 +41,7 @@ try {
   const B = (await owner2.c.from("schools").select("id").eq("org_id", org2).single()).data!.id; tr.addSchool(B);
   const ins = async (cl: any, school: string, tb: string, v: any) => { const r = await cl.from(tb).insert({ ...v, school_id: school }).select().single(); if (r.error) throw new Error(tb + " " + r.error.message); return r.data; };
   const year = await ins(owner.c, A, "academic_years", { name: "1448", start_date: "2026-01-01", end_date: "2027-12-31", is_current: true });
-  const stage = await ins(owner.c, A, "stages", { name: "المتوسطة" });
+  const stage = await ins(owner.c, A, "stages", { name: "المتوسط��" });
   const grade = await ins(owner.c, A, "grades", { name: "أول", stage_id: stage.id });
   const term = await ins(owner.c, A, "terms", { year_id: year.id, name: "الفصل الأول", start_date: "2026-01-01", end_date: "2027-12-31" });
   const secA = await ins(owner.c, A, "sections", { name: "أ", grade_id: grade.id, year_id: year.id, term_id: term.id, capacity: 30 });

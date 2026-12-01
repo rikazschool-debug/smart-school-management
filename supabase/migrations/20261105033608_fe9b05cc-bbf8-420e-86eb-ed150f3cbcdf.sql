@@ -11,7 +11,7 @@ create or replace function public._hr_cv_guard() returns trigger language plpgsq
 begin
   if tg_op='DELETE' then
     if not exists(select 1 from hr_contracts c join organizations o on o.id=c.org_id where c.id=old.contract_id) then return old; end if;
-    raise exception 'لا يُحذف إصدار عقد؛ است��دم الإلغاء';
+    raise exception 'لا يُحذف إصدار عقد؛ استخدم الإلغاء';
   end if;
   if old.status <> 'draft' and (new.data is distinct from old.data or new.effective_from is distinct from old.effective_from or new.version <> old.version) then
     raise exception 'إصدار العقد مقفل بعد إصداره'; end if;
