@@ -277,7 +277,7 @@ begin
   for f in select * from jsonb_array_elements(forms) loop
     perform private._sv_spec_ok(f->'spec');
     select * into v1 from sv_forms where org_id is null and key=f->>'key' and version=1;
-    if v1.id is null then raise exception 'ق��لب غير موجود: %', f->>'key'; end if;
+    if v1.id is null then raise exception 'قالب غير موجود: %', f->>'key'; end if;
     refs := '[]';
     for r in select * from jsonb_array_elements(f->'refs') loop
       refs := refs || jsonb_build_array((srcs->(r->>'s')) || jsonb_build_object('use', r->>'use', 'limits', r->>'limits'));

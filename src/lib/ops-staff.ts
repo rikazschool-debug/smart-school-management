@@ -19,7 +19,7 @@ export function opsTitle(me: MtMe | undefined): string {
   if (c.school.follow.length && c.bus.follow.length) return "مسؤول متابعة الصيانة";
   if (c.school.follow.length) return "مسؤول متابعة صيانة المدارس";
   if (c.bus.follow.length) return "مسؤول متابعة صيانة الباصات";
-  if (c.bus.fleet.length) return "مس��ول حركة النقل";
+  if (c.bus.fleet.length) return "مسؤول حركة النقل";
   return "موظف تشغيل وصيانة";
 }
 

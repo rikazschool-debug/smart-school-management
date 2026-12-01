@@ -165,7 +165,7 @@ try {
   const shorten = await t1.c.rpc("revise_homework", { _id: hw, _d: { due_at: iso(-10) }, _note: "تقديم" });
   const maxChange = await t1.c.rpc("revise_homework", { _id: hw, _d: { max_score: 20, criteria: [{ label: "x", max: 20 }] }, _note: "تغيير" });
   check("7c cannot move deadline into the past or change max score after submissions", !!shorten.error && !!maxChange.error);
-  const rev = await t1.c.rpc("revise_homework", { _id: hw, _d: { instructions: "حل التمارين 1-5" }, _note: "توضيح" });
+  const rev = await t1.c.rpc("revise_homework", { _id: hw, _d: { instructions: "حل التمارين 1-5" }, _note: "تو��يح" });
   const vers = (await s1.c.from("homework_versions").select("version").eq("homework_id", hw)).data!.length;
   check("7d important revision versioned and notified", !rev.error && vers === 2 && (await admin.from("notifications").select("id").like("dedupe_key", `hw:${hw}:v2%`)).data!.length === 3, [rev.error, vers]);
 

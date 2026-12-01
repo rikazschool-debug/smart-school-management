@@ -33,7 +33,7 @@ async def main():
         br = await pw.chromium.launch(headless=True, args=["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"])
         # guardian (phone) writes first → one welcome auto reply
         g, gp, gerr = await login(br, "g1", True)
-        await open_conv(gp, F["family"]); await send(gp, "السلام عليكم، استفسار عن الواجب")
+        await open_conv(gp, F["family"]); await send(gp, "السلام عليكم، استفس��ر عن الواجب")
         await gp.wait_for_timeout(3000); await gp.reload(); await gp.get_by_label("نص الرسالة").wait_for(timeout=20000); await gp.wait_for_timeout(2000)
         body = await gp.locator("body").inner_text(); await gp.screenshot(path=S + "1-guardian-phone-auto.png")
         check("guardian (phone): welcome auto reply arrives once, labelled", body.count("استلمنا رسالتكم") == 1 and "رد آلي" in body, body[-400:])

@@ -12,6 +12,6 @@ Executed: supabase--read_query (SELECT only, role supabase_read_only_user, db po
 5. public _rk_* functions: none.
 6. cron.job matching outbox/dispatch/wati/deliver: 0 total, 0 active.
 7. Secrets present (names): WATI_API_BASE_URL, WATI_API_TOKEN, WATI_CHANNEL, WATI_ACCOUNT_TEMPLATE, WATI_EVT_TEMPLATE, WATI_WEBHOOK_SECRET; AGORA_APP_ID, AGORA_APP_CERTIFICATE, AGORA_CUSTOMER_ID, AGORA_CUSTOMER_SECRET; GEMINI_API_KEY. Referenced in code but not set: WATI_TENANT_ID, WATI_OTP_TEMPLATE, WATI_OTP_PARAM. RIKAZ_DELIVERY_MODE / RIKAZ_OUTBOUND_ENABLED: not set, not referenced in current code.
-8. Backup: not verifiable — no backup/PITR listing capability available; not checked.
+8. Backup: not verifiable �� no backup/PITR listing capability available; not checked.
 
 Not checked: PR #1 / commit 0d3fbe7 contents (no GitHub access here), VPS production.
