@@ -1,0 +1,3 @@
+CREATE INDEX school_year_stages_stage_idx ON public.school_year_stages(stage_id);
+CREATE INDEX school_year_stages_creator_idx ON public.school_year_stages(created_by);
+COMMENT ON FUNCTION public.school_year_structure_add(uuid,uuid,text,text,uuid,integer) IS 'Intentional authenticated SECURITY DEFINER boundary: checks live is_org_owner, exact open school/year, educational kind and scoped parent; audited atomic allocation. anon/PUBLIC execute revoked. Verified principal/direct/anonymous denial in year-structure-e2e.';

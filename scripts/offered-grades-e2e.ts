@@ -1,5 +1,5 @@
 import "./lib/user-pool.ts";
-// Per-year offered grades: owner-only, audited; empty list = all offered; sections and promotion respect it.
+// Per-year offered grades: owner-only, audited; empty list = unconfigured; sections and promotion respect it.
 // Run: NODE_PATH=node_modules bun scripts/offered-grades-e2e.ts
 import { createClient } from "@supabase/supabase-js";
 import { readFileSync } from "fs";
@@ -33,8 +33,12 @@ try {
   const st = (await owner.c.from("stages").insert({ school_id: A, name: "المتوسطة" }).select("id").single()).data!.id;
   const g1 = (await owner.c.from("grades").insert({ school_id: A, stage_id: st, name: "أول", sort_order: 1 }).select("id").single()).data!.id;
   const g2 = (await owner.c.from("grades").insert({ school_id: A, stage_id: st, name: "ثاني", sort_order: 2 }).select("id").single()).data!.id;
-  const s1 = (await owner.c.from("sections").insert({ school_id: A, year_id: Y1, term_id: await term(Y1), grade_id: g1, name: "أ", capacity: 30 }).select("id").single());
-  check("1 no list saved: every grade offered (section created)", !s1.error, s1.error);
+  const unconfigured = await owner.c.from("sections").insert({ school_id: A, year_id: Y1, term_id: await term(Y1), grade_id: g1, name: "غير مهيأة", capacity: 30 });
+  check("1 unconfigured year refuses section", !!unconfigured.error);
+  const initial = await owner.c.rpc("school_year_grades_set" as never, { _school: A, _year: Y1, _grades: [g1, g2] } as never);
+  if (initial.error) throw initial.error;
+  const s1 = await owner.c.from("sections").insert({ school_id: A, year_id: Y1, term_id: await term(Y1), grade_id: g1, name: "أ", capacity: 30 }).select("id").single();
+  if (s1.error) throw s1.error;
   const pr = await p.c.rpc("school_year_grades_set" as never, { _school: A, _year: Y2, _grades: [g1] } as never);
   check("2 principal cannot set offered grades", !!(pr as any).error);
   const own = await owner.c.rpc("school_year_grades_set" as never, { _school: A, _year: Y2, _grades: [g1] } as never);
@@ -50,9 +54,9 @@ try {
   check("6 cannot drop a grade that already has sections in that year", !!(other as any).error);
   await owner.c.rpc("school_year_grades_set" as never, { _school: A, _year: Y2, _grades: [] } as never);
   const s3 = await owner.c.from("sections").insert({ school_id: A, year_id: Y2, term_id: await term(Y2), grade_id: g2, name: "ب", capacity: 30 });
-  check("7 clearing the list offers every grade again", !s3.error, s3.error);
+  check("7 clearing the list does not offer every grade", !!s3.error);
   const audit = (await admin.from("access_audit").select("id").eq("org_id", org).eq("action", "school_year_grades")).data ?? [];
-  check("8 changes logged", audit.length === 2, audit.length);
+  check("8 changes logged", audit.length === 3, audit.length);
 } catch (e) { bad++; console.error(e); }
 finally {
   console.log(`\n${ok} passed, ${bad} failed`);

@@ -1,5 +1,14 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-01 — stages/grades tab redesign: implemented and tested for this attachment
+- Authorized test project only: czoaudsfbinpkwqsmhrd; migrations 20261201081612_07bf2833-3e67-42ca-ac33-b44c437d914c and 20261201082026_f4da4357-ac47-4b34-8de5-01e62a0d01f7. No production, deployment, VPS or real external messages/OTP.
+- Single school/year controls, RTL expandable stage cards, atomic stage/grade additions with automatic parent and immediate counter/list updates. No duplicated catalog/allocation widgets or year creation inside this tab. Native mobile selectors use separate full-width rows.
+- school_year_structure is the shared RLS-bound read source for the central tab, school read-only structure and section creation options. Links preserve selected school/year/tab. New explicit stage/year links and existing grade/year links prevent unconfigured fallback. Legacy effective allocations snapshotted once; definitions/section/history IDs not rewritten.
+- year-structure-e2e 20/20: two schools/two years, reverse-insertion academic order, duplicate refusal, principal/anonymous/direct-write refusal, reuse of definition IDs, section creation, unconfigured refusal and audit count. RLS regression 96/96; offered-grade regression 8/8; pure model 3/3.
+- Signed-in owner browser 10/10: stage/grade added without reload, duplicate refused, same-school/year read-only structure, grade selected and new section saved/read back, other-school empty and other-year independent, loaded desktop 1973×1204 and phone 390×844 without horizontal overflow; zero page runtime errors. Screenshots reviewed visually. Synthetic fixture cleaned via TestRun and test accounts released.
+- New authenticated SECURITY DEFINER warning reviewed: intentional owner-only atomic audited RPC, anon denied, nonowner denied in tests; not an unguarded write. Existing 1,460 findings remain deferred, not fixed or claimed clean. Foreign-key indexes added.
+- Hook TS2686 quotation was not a genuine reference in use-mobile.tsx; hook imports remain unchanged and preview build OK. Detailed Arabic report: docs/year-structure-results-20261201.md. Prior unrelated roadmap items remain open.
+
 ## 2026-12-01 — school/year continuation: partial acceptance, not closed
 - Hook TS2686 phrase absent; original hook already imports useState/useEffect and was not changed. Preview build OK.
 - Shared transient school/year selector drives student list/search/count/export builder, sections, course assignments, manager timetables, grade periods/plans, staff dashboard metrics and finance selected-year views. Explicit empty/revoked selections do not fall back; revoked content disappears after access recheck.

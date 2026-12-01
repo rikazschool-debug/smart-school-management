@@ -40,6 +40,8 @@ const SUNDAY = plus(TODAY, (7 - TODAY.getDay()) % 7); // next Sunday on/after to
 const year = await ins("academic_years", { name: "1447", start_date: iso(plus(TODAY, -60)), end_date: iso(plus(TODAY, 220)), is_current: true });
 const stage = await ins("stages", { name: "المتوسطة" });
 const grade = await ins("grades", { name: "أول", stage_id: stage.id });
+const allocation = await owner.c.rpc("school_year_grades_set" as never, { _school: S, _year: year.id, _grades: [grade.id] } as never);
+if (allocation.error) throw new Error("Synthetic year grade allocation failed");
 const term = await ins("terms", { name: "الفصل الدراسي الأول", year_id: year.id, start_date: iso(plus(TODAY, -60)), end_date: iso(plus(TODAY, 80)) });
 const sec = await ins("sections", { name: "أ", grade_id: grade.id, year_id: year.id, term_id: term?.id, capacity: 1 });
 const dept = await ins("departments", { name: "الرياضيات" });

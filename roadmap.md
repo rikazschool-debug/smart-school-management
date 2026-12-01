@@ -159,3 +159,8 @@
 - [x] 5. (server 14/14; browser untested) Accountant payments: bank transfer pending approval → one receipt on approval; other methods immediate
 - [ ] Remaining items per brief
 - [ ] 6. Remaining: accountant/print browser journeys, phone check with loaded data, promotion preview with a preparing year in browser
+
+## Stages/grades redesign — test only (2026-12-01)
+- [x] One school/year selection; expandable stages with scoped atomic add and duplicate protection.
+- [x] Shared school/year structure and section options; preserve historic allocations, no unconfigured fallback.
+- [x] Two-school/two-year server 20/20, signed-in browser 10/10, RLS 96/96, offered-grades 8/8, model 3/3; desktop/mobile screenshots and docs/year-structure-results-20261201.md. Test only, no publishing/messages.

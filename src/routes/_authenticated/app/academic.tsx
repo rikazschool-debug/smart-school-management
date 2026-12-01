@@ -1,7 +1,7 @@
 import { CalendarDays, Layers, LayoutGrid, BookOpen, UserCog, Wallet } from "lucide-react";
 import { FeeSetup } from "@/components/student-finance/fee-setup";
 import { SchoolYearsStatus } from "@/components/school-years";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useRouterState } from "@tanstack/react-router";
 import { CrudTable } from "@/components/crud-page";
 import { PageHeader } from "@/components/states";
 import { RequireSchool } from "@/components/require-school";
@@ -16,7 +16,8 @@ import { db, type Row } from "@/components/crud-page";
 import { SubjectNameSelect } from "@/components/subject-preset-picker";
 import { SUBJECT_PRESETS } from "@/lib/subject-presets";
 import { selectCls } from "@/components/ui/native-select";
-import { GradeNameSelect } from "@/components/academic-preset-picker";
+import { YearStructureList, useYearStructure } from "@/components/year-structure";
+import { useWorkspaceYear } from "@/lib/workspace-year";
 import { displayAcademicYear } from "@/lib/academic-year";
 import { useT, t as tr } from "@/i18n";
 
@@ -48,7 +49,10 @@ function Academic({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t
         const vice = ctx.role === "vice_principal";
         const principal = ctx.role === "principal";
         const central = ["academic_years", "academic_terms", "academic_stages", "academic_grades"];
-const stages = useQuery({ queryKey: ["academic-stage-options", ctx.schoolId], queryFn: async () => { const { data, error } = await db.from("stages").select("id,name").eq("school_id", ctx.schoolId).eq("available", true).order("sort_order"); if (error) throw error; return data as Row[]; } });
+        const scope = useWorkspaceYear(ctx.schoolId);
+        const year = scope?.year?.id ?? "";
+        const structure = useYearStructure(ctx.schoolId, year);
+        const requestedTab = useRouterState({ select: (state) => String((state.location.search as Record<string, unknown>)["tab"] ?? "") });
         const kind = useQuery({ queryKey: ["school-kind", ctx.schoolId], queryFn: async () => { const { data, error } = await db.from("schools").select("kind,activity").eq("id", ctx.schoolId).maybeSingle(); if (error) throw error; return data as Row | null; } });
         if (!p || kind.isLoading) return <LoadingState />;
         if (kind.data?.["kind"] === "branch") return <ForbiddenState />;
@@ -62,7 +66,7 @@ const stages = useQuery({ queryKey: ["academic-stage-options", ctx.schoolId], qu
           <>
             <PageHeader title={tx("ws25.acad.16")} desc={tx("ws25.acad.17", { schoolName: ctx.schoolName })} />
             {owner && <p className="mb-4 rounded-xl border bg-muted/40 p-3 text-sm text-muted-foreground">الأعوام والفصول والمراحل والصفوف تُهيّأ من «إدارة المدارس والفروع ← إدارة الأعوام الدراسية»، وتُعرض هنا للقراءة فقط.</p>}
-            <Tabs defaultValue={firstTab} key={tabs.join(",")} dir="rtl">
+            <Tabs defaultValue={tabs.includes(requestedTab) ? requestedTab : firstTab} key={`${tabs.join(",")}-${requestedTab}`} dir="rtl">
               <TabsList className="mb-6 flex h-auto w-full justify-start gap-2 overflow-x-auto rounded-2xl border bg-card p-2 shadow-sm [scrollbar-width:none] lg:grid lg:grid-cols-6">
                 {ACAD_TABS.filter((t) => (tabs as string[]).includes(t.v)).map((t) => (
                   <TabsTrigger key={t.v} value={t.v} aria-label={t.label} className="group flex min-w-[11rem] shrink-0 h-auto items-center justify-start gap-3 rounded-xl border border-transparent px-3 py-2.5 text-start transition-all hover:bg-muted data-[state=active]:border-primary/20 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-md lg:min-w-0">
@@ -75,31 +79,21 @@ const stages = useQuery({ queryKey: ["academic-stage-options", ctx.schoolId], qu
                 <SchoolYearsStatus school={s} />
               </TabsContent>
               <TabsContent value="structure" className="space-y-10">
-                {access("academic_stages") && <CrudTable title={tx("ws25.acad.18")} table="stages" schoolId={s} defaults={{ available: true }} filter={owner ? {} : { available: true }} canDelete={false} canWrite={false} order="sort_order" searchKeys={["name"]}
-                  fields={[{ key: "name", label: tx("ws25.acad.19"), required: true }, { key: "sort_order", label: tx("ws25.acad.20"), type: "number" }, { key: "available", label: tx("ws25.acad.21"), type: "checkbox" }]}
-                  columns={[{ label: tx("ws25.acad.22"), render: (r) => r["name"] }, { label: tx("ws25.acad.20"), render: (r) => r["sort_order"] }]} />}
-                {access("academic_grades") && <CrudTable title={tx("ws25.acad.23")} table="grades" schoolId={s} defaults={{ available: true }} filter={owner ? {} : { available: true }} canDelete={false} canWrite={false} order="sort_order" select="*, stages(name)" searchKeys={["name"]}
-                  filters={[{ key: "stage_id", label: tx("ws25.acad.22"), remote: { table: "stages", label: "name" } }]}
-                  fields={[
-                    { key: "stage_id", label: tx("ws25.acad.22"), type: "select", required: true, options: { table: "stages", label: "name" }, resetFields: ["name", "sort_order"] },
-                    { key: "name", label: tx("ws25.acad.24"), required: true, custom: (p) => <GradeNameSelect org={ctx.orgId ?? ""} school={s} {...p} /> },
-                    { key: "sort_order", label: tx("ws25.acad.20"), type: "number" },
-                    { key: "available", label: tx("ws25.acad.21"), type: "checkbox" },
-                  ]}
-                  columns={[{ label: tx("ws25.acad.24"), render: (r) => r["name"] }, { label: tx("ws25.acad.22"), render: (r) => r["stages"]?.name }]} />}
+                <h2 className="font-bold">{ctx.schoolName} · {displayAcademicYear(scope?.year?.name ?? "")}</h2>
+                {year && (access("academic_stages") || access("academic_grades")) && <YearStructureList key={`${s}-${year}`} school={s} year={year} />}
               </TabsContent>
               <TabsContent value="sections">
                 {access("academic_sections") && <CrudTable title={tx("ws25.acad.5")} table="sections" schoolId={s} canWrite={edit("academic_sections")} order="name"
                   select="*, grades(name,stage_id), academic_years(name), enrollments(count)" searchKeys={["name"]}
                   fields={[
-                    { key: "year_id", label: tx("ws25.acad.25"), type: "select", required: true, options: { table: "academic_years", label: "name", filter: { available: true } }, resetFields: ["term_id"] },
+                    { key: "year_id", label: tx("ws25.acad.25"), type: "select", required: true, options: year ? [{ value: year, label: displayAcademicYear(scope?.year?.name ?? "") }] : [], resetFields: ["term_id"] },
                     { key: "term_id", label: tx("ws25.acad.26"), type: "select", required: true, options: { table: "terms", label: "name", filter: { available: true } }, dependsOn: { field: "year_id", column: "year_id" } },
-                    { key: "_stage", label: tx("ws25.acad.22"), type: "select", transient: true, initialPath: ["grades", "stage_id"], required: true, options: (stages.data ?? []).map((r) => ({ value: r["id"] as string, label: r["name"] as string })), resetFields: ["grade_id"] },
-                    { key: "grade_id", label: tx("ws25.acad.24"), type: "select", required: true, options: { table: "grades", label: "name", order: "sort_order", filter: { available: true } }, dependsOn: { field: "_stage", column: "stage_id" } },
+                    { key: "_stage", label: tx("ws25.acad.22"), type: "select", transient: true, initialPath: ["grades", "stage_id"], required: true, options: (structure.data?.stages ?? []).map((r) => ({ value: r.id, label: r.name })), resetFields: ["grade_id"] },
+                    { key: "grade_id", label: tx("ws25.acad.24"), type: "select", required: true, custom: ({ value, values, set }) => <select id="grade_id" className={selectCls("w-full")} required value={String(value ?? "")} onChange={(e) => set({ grade_id: e.target.value })}><option value="">— اختر —</option>{(structure.data?.grades ?? []).filter((g) => g.stage_id === values["_stage"]).map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}</select> },
                     { key: "name", label: tx("ws25.acad.27"), required: true },
                     { key: "capacity", label: tx("ws25.acad.28"), type: "number", required: true },
                   ]}
-                  defaults={{ capacity: 30 }}
+                  defaults={{ capacity: 30, year_id: year }}
                   columns={[
                     { label: tx("ws25.acad.29"), render: (r) => r["name"] },
                     { label: tx("ws25.acad.24"), render: (r) => r["grades"]?.name },

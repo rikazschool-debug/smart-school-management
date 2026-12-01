@@ -20467,6 +20467,58 @@ export type Database = {
           },
         ]
       }
+      school_year_stages: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          school_id: string
+          stage_id: string
+          updated_at: string
+          year_id: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          school_id: string
+          stage_id: string
+          updated_at?: string
+          year_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          school_id?: string
+          stage_id?: string
+          updated_at?: string
+          year_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "school_year_stages_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "school_year_stages_stage_id_fkey"
+            columns: ["stage_id"]
+            isOneToOne: false
+            referencedRelation: "stages"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "school_year_stages_year_id_fkey"
+            columns: ["year_id"]
+            isOneToOne: false
+            referencedRelation: "academic_years"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       schools: {
         Row: {
           activity: string | null
@@ -35982,6 +36034,21 @@ export type Database = {
       school_year_grades_set: {
         Args: { _grades: string[]; _school: string; _year: string }
         Returns: number
+      }
+      school_year_structure: {
+        Args: { _school: string; _year: string }
+        Returns: Json
+      }
+      school_year_structure_add: {
+        Args: {
+          _kind: string
+          _name: string
+          _order?: number
+          _school: string
+          _stage?: string
+          _year: string
+        }
+        Returns: string
       }
       search_messages: {
         Args: { _q: string; _school?: string }
