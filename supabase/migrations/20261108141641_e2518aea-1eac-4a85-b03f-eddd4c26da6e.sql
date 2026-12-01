@@ -73,7 +73,7 @@ create or replace function public._cs_my_roles(_org uuid) returns text[] languag
 -- ===== Settings / admin RPCs =====
 create or replace function public.cs_admin(_org uuid) returns jsonb language plpgsql stable security definer set search_path to 'public' as $$
 declare s cs_settings; begin
-  if not _cs_ok(_org,'view') then raise exception 'ليست لدي�� صلاحية لهذا الإجراء'; end if;
+  if not _cs_ok(_org,'view') then raise exception 'ليست لديك صلاحية لهذا الإجراء'; end if;
   s := _cs_get(_org);
   return jsonb_build_object(
     'caps', jsonb_build_object('replies',_cs_ok(_org,'replies'),'autoreply',_cs_ok(_org,'autoreply'),'media',_cs_ok(_org,'media')),

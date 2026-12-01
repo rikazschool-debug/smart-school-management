@@ -81,7 +81,7 @@ begin
   if g.id is null then raise exception 'السجل غير موجود'; end if;
   if not public._gb_teacher(g.course_id) then raise exception 'الرصد لمعلم المقرر بتكليف ساري فقط'; end if;
   if g.status not in ('draft','returned') then raise exception 'السجل ليس مسودة أو معادًا؛ لا يمكن التعديل'; end if;
-  if not public._gb_window(_gb, null) then raise exception 'الرصد غير متاح: فترة الرصد مغلقة ��و خارج مواعيدها'; end if;
+  if not public._gb_window(_gb, null) then raise exception 'الرصد غير متاح: فترة الرصد مغلقة أو خارج مواعيدها'; end if;
   if _source not in ('manual','import') then raise exception 'مصدر غير صالح'; end if;
   if jsonb_typeof(_rows) <> 'array' then raise exception 'بيانات غير صالحة'; end if;
   if _batch is not null and exists(select 1 from gradebook_import_batches where gradebook_id=_gb and batch_key=_batch) then raise exception 'هذا الملف استُورد مسبقًا ��هذ�� السجل؛ لم يُنفَّذ مرة ثانية'; end if;

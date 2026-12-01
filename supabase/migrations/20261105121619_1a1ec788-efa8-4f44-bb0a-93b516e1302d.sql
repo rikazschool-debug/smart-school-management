@@ -43,7 +43,7 @@ declare o uuid := school_org(_school); old jsonb;
 begin
   if o is null or not _hr_at_school_ok(_school,'settings') then raise exception 'غير مصرح'; end if;
   if _lat is null or _lng is null or _lat not between -90 and 90 or _lng not between -180 and 180 then raise exception 'الإحداثيات غير صحيحة'; end if;
-  if _radius is null or _radius < 20 or _radius > 2000 then raise exception 'النطاق يجب أن يكون بين 20 و2000 متر'; end if;
+  if _radius is null or _radius < 20 or _radius > 2000 then raise exception 'النطاق يجب أن يكون ب��ن 20 و2000 متر'; end if;
   if _accuracy is null or _accuracy < 5 or _accuracy > 500 then raise exception 'حد الدقة يجب أن يكون بين 5 و500 متر'; end if;
   select to_jsonb(s) into old from hr_att_sites s where school_id=_school;
   insert into hr_att_sites(school_id,org_id,lat,lng,radius_m,max_accuracy_m,updated_by) values(_school,o,_lat,_lng,_radius,_accuracy,auth.uid())

@@ -73,7 +73,7 @@ try {
   await owner.c.rpc("perm_override_set", { _org: org, _user: t.id, _section: "gate", _action: "operate", _effect: "deny", _scope: null, _reason: "منع مؤقت" });
   check("8 deny removes base (security scan) and grant (teacher gate) on next request",
     !(await yes(sec.c, "att_scanner", { _school: A })) && (await yes(sec.c, "att_gate", { _school: A })) && !(await yes(t.c, "att_gate", { _school: A })));
-  await owner.c.rpc("perm_override_set", { _org: org, _user: sec.id, _section: "gate", _action: "scan", _effect: null, _scope: null, _reason: "إعادة" });
+  await owner.c.rpc("perm_override_set", { _org: org, _user: sec.id, _section: "gate", _action: "scan", _effect: null, _scope: null, _reason: "إعا��ة" });
   await owner.c.rpc("perm_override_set", { _org: org, _user: t.id, _section: "gate", _action: "operate", _effect: null, _scope: null, _reason: "إعادة" });
   check("9 removing the exception restores both", (await yes(sec.c, "att_scanner", { _school: A })) && (await yes(t.c, "att_gate", { _school: A })));
 

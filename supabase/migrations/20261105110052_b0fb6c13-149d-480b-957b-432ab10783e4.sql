@@ -536,7 +536,7 @@ begin
   update hr_pay_runs set totals=jsonb_build_object('employees',n_inc,'gross',tg,'deductions',td,'net',tn,'currencies',to_jsonb(curs),
       'blocked',(select count(*) from hr_pay_lines where run_id=_run and status='included' and jsonb_array_length(blockers)>0),
       'excluded',(select count(*) from hr_pay_lines where run_id=_run and status='excluded')),
-    notes=jsonb_build_array('التأمينات الاجتماعية ومكافأة نهاية الخدمة و��لعمل الإضافي لا تُحتسب حتى تُعتمد سياساتها','بنود العقد السنوية ولمرة واحدة تُضاف بقرار','التقريب لأقرب هللة (منزلتان عشريتان)'),
+    notes=jsonb_build_array('التأمينات الاجتماعية ومكافأة نهاية الخدمة والعمل الإضافي لا تُحتسب حتى تُعتمد سياساتها','بنود العقد السنوية ولمرة واحدة تُضاف بقرار','التقريب لأقرب هللة (منزلتان عشريتان)'),
     prepared_by=auth.uid(), prepared_at=now() where id=_run;
 end $$;
 
@@ -664,7 +664,7 @@ begin
       perform _notify(l.user_id,_hr_emp_school(l.emp),'hr','قسيمة راتب '||to_char(r.month,'YYYY-MM'),'نُشرت قسيمة راتبك','/app/my-employment?tab=money','hr-slip:'||l.id);
     end loop;
   elsif _action in ('post','pay') then
-    if r.status <> 'approved' then raise exception 'لا يُؤكد القيد أو الصرف قبل اعتماد الإدارة العامة'; end if;
+    if r.status <> 'approved' then raise exception 'لا يُؤكد القيد أ�� الصرف قبل اعتماد الإدارة العامة'; end if;
     if not _hr_py_ok(r.org_id,_action) then raise exception 'غير مصرح'; end if;
     select finance_link into lk from hr_pay_settings where org_id=r.org_id;
     if lk is null then raise exception 'بانتظار إعداد الربط المالي: لا يُؤكد القيد أو الصرف قبل أن يسجل المالك الربط المعتمد'; end if;

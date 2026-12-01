@@ -33,7 +33,7 @@ async def main():
         sm = await o.get_by_label("ملخص التذكرة").inner_text()
         check("4 summary shows branch, department, assignee, file", all(x in sm for x in ["مدرسة الرابعة", "الرياضيات", "معلم الرابعة", "note.txt"]), sm)
         await o.screenshot(path=SH + "s6_summary.png")
-        await o.get_by_role("button", name="تأكيد وإنشاء التذكرة").click(); await o.wait_for_timeout(4000)
+        await o.get_by_role("button", name="تأكيد وإن��اء التذكرة").click(); await o.wait_for_timeout(4000)
         check("5 ticket created and opened", "t=" in o.url and await o.get_by_text(T).count() >= 1, o.url)
         t = await login(br, "t4", 390, 844)
         await t.goto(B + "/app/support?tab=assigned"); await t.wait_for_timeout(4000)

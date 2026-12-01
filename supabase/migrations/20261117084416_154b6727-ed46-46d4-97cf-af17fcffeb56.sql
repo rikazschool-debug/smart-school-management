@@ -97,7 +97,7 @@ create or replace function private.sv5_refs(_org uuid) returns jsonb language sq
 
 create or replace function private.sv5_measure_save(_id uuid, _rev int, _p jsonb) returns uuid language plpgsql security definer set search_path=public as $$
 declare m sv5_measures; sch uuid; g grades; secs uuid[]; crs courses; tid uuid; nid uuid; scale numeric; sub uuid; begin
- if _id is not null then m:=private._sv5_get(_id,true); if m.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء وما كتبته باقٍ أمامك'; end if;
+ if _id is not null then m:=private._sv5_get(_id,true); if m.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء وما كتبت�� باقٍ أمامك'; end if;
   if m.origin='system' then raise exception 'بيانات المقياس المرتبط باختبار في النظام تُؤخذ من الاختبار نفسه'; end if; sch:=m.school_id; else sch:=(_p->>'school_id')::uuid; end if;
  select * into g from grades where id=(_p->>'grade_id')::uuid and school_id=sch; if g.id is null then raise exception 'اختر صفًا من الفرع نفسه'; end if;
  secs:=coalesce((select array_agg(x::uuid) from jsonb_array_elements_text(coalesce(_p->'section_ids','[]')) x),'{}');
@@ -313,7 +313,7 @@ declare a sv5_measures; b sv5_measures; why text[]:='{}'; warn text[]:='{}'; sa 
  select count(*), avg(y.score-x.score) into paired, pdiff from private._sv5_scores(a.id) x join private._sv5_scores(b.id) y on y.student_id=x.student_id where x.status='present' and y.status='present';
  if pa=0 or pb=0 then why:=why||'لا توجد نتائج حاضرة في أحد المقياسين'; end if;
  if pa>0 and pb>0 and abs(pa-pb)::numeric/greatest(pa,pb)>0.2 then warn:=warn||format('عدد المشاركين مختلف بوضوح (%s مقابل %s)',pa,pb); end if;
- if pa>0 and pb>0 and paired::numeric/least(pa,pb)<0.5 then warn:=warn||format('الطلاب المشتركون ف�� القياسين قليلون (%s)',paired); end if;
+ if pa>0 and pb>0 and paired::numeric/least(pa,pb)<0.5 then warn:=warn||format('الطلاب المشتركون في القياسين قليلون (%s)',paired); end if;
  if pa<30 or pb<30 then warn:=warn||'عينة صغيرة (أقل من 30)؛ الفروق قد تكون عرضية'; end if;
  sa:=jsonb_build_object('id',a.id,'title',a.title,'kind',a.kind,'measured_on',a.measured_on,'period',a.period_label,'scale_max',a.scale_max,'present',pa,'mean',round(ma,2));
  sb:=jsonb_build_object('id',b.id,'title',b.title,'kind',b.kind,'measured_on',b.measured_on,'period',b.period_label,'scale_max',b.scale_max,'present',pb,'mean',round(mb,2));
