@@ -409,7 +409,7 @@ begin
         nxt := 'done';
       elsif r.kind = 'transfer' then
         select * into b from _pc_bal(c.id);
-        if b.pending > 0 then raise exception 'على العهدة مصروفات قيد المراجعة'; end if;
+        if b.pending > 0 then raise exception 'على العهدة مصروفات ��يد المراجعة'; end if;
         nxt := 'approved';
       else nxt := 'approved'; end if;
     elsif _action = 'return' then nxt := 'draft';
@@ -571,7 +571,7 @@ begin
   select count(*) into reqs from pc_requests where custody_id=_id and kind in ('topup','adjust','transfer','purchase') and status in ('submitted','approved');
   select * into settle from pc_requests where custody_id=_id and kind='settlement' and status in ('submitted','approved','done') order by created_at desc limit 1;
   items := jsonb_build_array(
-    jsonb_build_object('key','settle','label','طلب التسوية معتمد','ok', settle.status in ('approved','done')),
+    jsonb_build_object('key','settle','label','طلب ��لتسوية معتمد','ok', settle.status in ('approved','done')),
     jsonb_build_object('key','pending','label','لا مصروفات قيد المراجعة أو معادة للاستكمال','ok', b.pending = 0, 'value', b.pending),
     jsonb_build_object('key','drafts','label','لا مسودات مصروفات غير مقدّمة','ok', drafts = 0, 'value', drafts),
     jsonb_build_object('key','refunds','label','لا استردادات بانتظار التأكيد','ok', refunds = 0, 'value', refunds),

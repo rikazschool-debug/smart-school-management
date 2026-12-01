@@ -377,7 +377,7 @@ function EmpFields({ f, set, sensitive, withStatus, loginPhone, px, setPx, only,
         {F("hire_date", only ? "تاريخ الالتحاق" : "تاريخ المباشرة", "date")}
       </>}
       {on("contact") && <>
-        {F("phone", loginPhone ? "رقم الجوال المعتمد للدخول" : "الجوال", "tel", { dir: "ltr", inputMode: "tel", placeholder: "05xxxxxxxx" })}
+        {F("phone", loginPhone ? "رقم ال��وال المعتمد للدخول" : "الجوال", "tel", { dir: "ltr", inputMode: "tel", placeholder: "05xxxxxxxx" })}
         {F("email", "البريد الإلكتروني", "email", { dir: "ltr" })}
       </>}
       {withStatus && <>

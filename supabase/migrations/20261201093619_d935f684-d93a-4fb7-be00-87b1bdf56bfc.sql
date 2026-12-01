@@ -123,7 +123,7 @@ BEGIN
   DELETE FROM school_year_stages WHERE year_id=_year AND stage_id=_id AND school_id=_school;
  ELSE
   SELECT coalesce(x.label,g.name) INTO nm FROM school_year_grades x JOIN grades g ON g.id=x.grade_id WHERE x.school_id=_school AND x.year_id=_year AND x.grade_id=_id;
-  IF nm IS NULL THEN RAISE EXCEPTION 'الصف غير م��يأ في المدرسة والعام المحددين'; END IF;
+  IF nm IS NULL THEN RAISE EXCEPTION 'الصف غير مهيأ في المدرسة والعام المحددين'; END IF;
   SELECT count(*) INTO c FROM sections WHERE year_id=_year AND grade_id=_id;
   IF c>0 THEN RAISE EXCEPTION '%', 'هذا الصف مرتبط '||_ar_count(c,'بشعبة واحدة','بشعبتين','شعب','شعبة','بـ') USING errcode='23503'; END IF;
   SELECT count(*) INTO c FROM sf_prices WHERE year_id=_year AND grade_id=_id;

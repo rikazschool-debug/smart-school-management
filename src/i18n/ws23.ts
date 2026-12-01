@@ -257,7 +257,7 @@ const ar: Dict = {
   "ws23.collabc.31": "الإشراف التربوي",
   "ws23.collabc.32": "لا توجد مشاركات بعد",
   "ws23.collabc.33": "تفاعل {p0}",
-  "ws23.collabc.34": "حذف ا��مادة",
+  "ws23.collabc.34": "حذف المادة",
   "ws23.collabc.35": "السابق",
   "ws23.collabc.36": "التالي",
   "ws23.collabc.37": "المادة",

@@ -143,7 +143,7 @@ begin
         coalesce(r.posting_status,'pending_link'),coalesce(r.payment_status,'pending_link')) order by r.month desc),'[]'),
       jsonb_build_object('gross',coalesce(sum((r.totals->>'gross')::numeric),0),'deductions',coalesce(sum((r.totals->>'deductions')::numeric),0),'net',coalesce(sum((r.totals->>'net')::numeric),0))
       into rows, tot from hr_pay_runs r where r.org_id=_org and (_key='R20' or r.status='approved') and (fr is null or r.month >= date_trunc('month',fr)::date) and (t is null or r.month <= t);
-    note := 'الا��تماد منفصل عن القيد والصرف؛ «pending_link» = بانتظار إعداد الربط المالي.';
+    note := 'الاعتماد منفصل عن القيد والصرف؛ «pending_link» = بانتظار إعداد الربط المالي.';
   when 'R21' then
     cols := '["الموظف","البند","النوع","المصدر","المبلغ"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.full_name,i->>'label',i->>'kind',i->>'source',(i->>'amount')::numeric) order by e.full_name),'[]'),

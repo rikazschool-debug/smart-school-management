@@ -1,7 +1,7 @@
 create or replace function public.perm_people(_org uuid)
 returns jsonb language plpgsql stable security definer set search_path to 'public' as $$
 begin
-  if not is_org_owner(_org) then raise exception 'إدارة الصلاحيات لمالك ا��مؤسسة' using errcode='42501'; end if;
+  if not is_org_owner(_org) then raise exception 'إدارة الصلاحيات لمالك المؤسسة' using errcode='42501'; end if;
   return coalesce((
     select jsonb_agg(x order by x->>'name') from (
       select jsonb_build_object(

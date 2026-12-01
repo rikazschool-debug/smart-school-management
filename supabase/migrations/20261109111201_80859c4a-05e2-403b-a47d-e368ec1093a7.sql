@@ -58,5 +58,5 @@ create or replace function public.mq_caps(_org uuid) returns jsonb language sql 
     'dialer_url', (select dialer_url from mq_link where org_id=_org),
     'sync', (select jsonb_build_object('at',last_sync_at,'ok',last_sync_ok) from mq_link where org_id=_org)) end $$;
 
-insert into public.mq_numbers(org_id,number,school_id,label) values ('a9a4b7e2-ab44-4bcf-a1bf-ebce6489f074','966112502572',null,'رقم مشترك لكل الفروع')
+insert into public.mq_numbers(org_id,number,school_id,label) values ('a9a4b7e2-ab44-4bcf-a1bf-ebce6489f074','966112502572',null,'رقم مشترك ل��ل الفروع')
   on conflict (org_id,number) do update set school_id=null, label=coalesce(mq_numbers.label,'رقم مشترك لكل الفروع');

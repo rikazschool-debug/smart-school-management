@@ -232,7 +232,7 @@ declare d hr_documents; staff boolean; self boolean;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into d from hr_documents where id=_id;
-  if not found then raise exception 'غير موجود أو غير مصرح'; end if;
+  if not found then raise exception 'غ��ر موجود أو غير مصرح'; end if;
   staff := _hr_d_see(d.id,'view'); self := _hr_d_self(d.employee_id);
   if not (staff or self) then raise exception 'غير موجود أو غير مصرح'; end if;
   return _hr_d_row(d,true) || jsonb_build_object('self',self and not staff,

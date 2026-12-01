@@ -12,7 +12,7 @@ const UUID = /^[0-9a-f-]{36}$/i;
 export const mqPreparation = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(() => ({ manualNumbers: process.env["MAQSAM_NEW_ONLY"] === "true" }));
-/** The project Maqsam keys belong to this organization only (مجموعة المالكي التعليمية). */
+/** The project Maqsam keys belong to this organization only (مجموعة المالكي التعل��مية). */
 export const MAQSAM_ORG = "a9a4b7e2-ab44-4bcf-a1bf-ebce6489f074";
 
 async function mq(base: string, auth: string, path: string) {
