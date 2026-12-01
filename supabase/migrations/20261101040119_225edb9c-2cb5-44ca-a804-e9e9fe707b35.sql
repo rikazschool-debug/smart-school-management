@@ -409,7 +409,7 @@ declare m record; c record; rid uuid; u uuid; roles app_role[]; begin
   select * into c from conversations where id=m.conversation_id;
   insert into message_reports(org_id, school_id, message_id, file_id, reason) values (c.org_id, c.school_id, _message, _file, left(btrim(_reason), 500))
     on conflict (message_id, reporter_id) do nothing returning id into rid;
-  if rid is null then raise exception 'سبق أن أبلغت عن هذه الرسا��ة'; end if;
+  if rid is null then raise exception 'سبق أن أبلغت عن هذه الرسالة'; end if;
   roles := coalesce((select report_reviewer_roles from comm_settings where school_id=c.school_id), '{principal,vice_principal}');
   for u in select distinct mm.user_id from memberships mm where mm.is_active and mm.user_id<>m.sender_id and
       ((c.school_id is not null and mm.school_id=c.school_id and mm.role = any(roles)) or (c.school_id is null and mm.org_id=c.org_id and mm.role='org_owner')) loop

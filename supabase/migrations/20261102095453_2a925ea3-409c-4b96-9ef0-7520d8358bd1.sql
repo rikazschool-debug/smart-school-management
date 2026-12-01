@@ -326,7 +326,7 @@ end $$;
 create or replace function public.adm_task_complete(_id uuid, _note text, _rev int) returns int language plpgsql security definer set search_path=public as $$
 declare t adm_tasks; ns text; begin
   t := _adm_task_for(_id, _rev, 'assignee');
-  if t.status not in ('new','in_progress','returned') then raise exception 'التكليف م��تم�� أو بانتظار التأكيد'; end if;
+  if t.status not in ('new','in_progress','returned') then raise exception 'التكليف مكتمل أو بانتظار التأكيد'; end if;
   if t.proof_required is not null and coalesce(btrim(_note),'')='' and not exists(select 1 from files f where f.source_type='admin' and f.category='task' and f.source_id=t.id)
     then raise exception 'المطلوب لإثبات الإنجاز: %', t.proof_required; end if;
   ns := case when t.needs_confirmation then 'awaiting_confirmation' else 'done' end;

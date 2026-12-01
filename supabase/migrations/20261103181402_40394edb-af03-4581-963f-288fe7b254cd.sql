@@ -5,7 +5,7 @@ AS $function$
 declare me uuid := auth.uid(); q text := nullif(btrim(coalesce(_q,'')),''); rows jsonb; n bigint;
 begin
   if perm_scope(_org, me, 'procurement', 'view') is null then raise exception 'غير مصرح' using errcode='42501'; end if;
-  if coalesce(_limit,50) > 200 and perm_scope(_org, me, 'procurement', 'export') is null then raise exception 'التصدير غير مصرح' using errcode='42501'; end if;
+  if coalesce(_limit,50) > 200 and perm_scope(_org, me, 'procurement', 'export') is null then raise exception 'ا��تصدير غير مصرح' using errcode='42501'; end if;
   with v as (select c.* from pc_custodies c where c.org_id=_org
       and _pc_ok(_org, me, 'view', c.school_id, c.holder_id, c.created_by)
       and (_school is null or c.school_id=_school) and (not coalesce(_mine,false) or c.holder_id=me)

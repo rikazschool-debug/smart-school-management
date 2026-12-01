@@ -19,7 +19,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  '{"create":["supervisor","principal"],"approve":"principal","autofill":["الخطة","الموعد"],"sections":[
   {"title":"الإجراء","fields":[{"key":"plan_ref","label":"الخطة المرتبطة","type":"text","required":true},{"key":"action","label":"الإجراء المتابَع","type":"text","required":true},{"key":"done","label":"ما نُفّذ","type":"textarea","required":true},{"key":"exec_state","label":"حالة الإنجاز","type":"select","required":true,"options":["مُنجز","جارٍ","متأخر"]},{"key":"delay_reason","label":"سبب التأخر","type":"textarea","required":true,"when":{"field":"exec_state","eq":"متأخر"}}]},
   {"title":"الشاهد","fields":[{"key":"evidence_state","label":"الشاهد","type":"select","required":true,"options":["يوجد دليل","لا يوجد دليل"],"help":"غياب الدليل ليس ضعفًا في الأداء"},{"key":"evidence","label":"وصف الدليل أو رابطه","type":"textarea","required":true,"when":{"field":"evidence_state","eq":"يوجد دليل"}}]},
-  {"title":"الأثر","fields":[{"key":"impact","label":"تحقق الأثر","type":"select","required":true,"options":["لم يُقس بعد","لم يتحقق","تحقق جزئيًا","تحقق"]},{"key":"impact_note","label":"ملاحظة الأثر","type":"textarea"}]}]}',
+  {"title":"الأثر","fields":[{"key":"impact","label":"تحقق الأثر","type":"select","required":true,"options":["لم ��ُقس بعد","لم يتحقق","تحقق جزئيًا","تحقق"]},{"key":"impact_note","label":"ملاحظة الأثر","type":"textarea"}]}]}',
  '{"create":"المسؤول عن الإجراء (المشرف أو المدير)","review":"المشرف","approve":"المدير","view":"كاتب الخطة","export":"المدير"}',
  'يُعرض الإنجاز والأثر منفصلين، ويُطلب سبب التأخر عند التأخر','سجل متابعة'),
 ('support_visit','زيارة الدعم الصفي','ملاحظة وصفية لممارسات التدريس وتقديم تغذية راجعة وتوصيات قابلة للمتابعة','observation',false,
@@ -72,7 +72,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
 ('learning_impact','قياس التعلم والتطبيق والأثر','قياس ما تعلّمه المشارك ومتابعة تطبيقه وأثره','impact',false,
  '{"teacher":true,"create":["supervisor","principal"],"approve":"principal","sections":[
   {"title":"قياس التعلم","fields":[{"key":"program_ref","label":"البرنامج","type":"text","required":true},{"key":"tool","label":"أداة القياس","type":"text","required":true},{"key":"pre","label":"النتيجة قبل","type":"number"},{"key":"post","label":"النتيجة بعد","type":"number"}]},
-  {"title":"التطبيق","fields":[{"key":"application","label":"التطبيق في الصف","type":"select","required":true,"options":["طُبّق","طُ��ّق جزئيًا","لم يُطبّق","لم يُتابع بعد"]},{"key":"application_note","label":"ملاحظة التطبيق","type":"textarea"}]},
+  {"title":"التطبيق","fields":[{"key":"application","label":"التطبيق في الصف","type":"select","required":true,"options":["طُبّق","طُبّق جزئيًا","لم يُطبّق","لم يُتابع بعد"]},{"key":"application_note","label":"ملاحظة التطبيق","type":"textarea"}]},
   {"title":"الأثر","fields":[{"key":"impact","label":"الأثر","type":"select","required":true,"options":["لم يُقس بعد","لم يتحقق","تحقق جزئيًا","تحقق"]},{"key":"impact_evidence","label":"دليل الأثر","type":"textarea","required":true,"when":{"field":"impact","in":["تحقق","تحقق جزئيًا"]}}]}]}',
  '{"create":"المشرف","approve":"المدير","view":"المعلم","export":"المدير"}',
  'التعلم والتطبيق والأثر ثلاث قيم منفصلة','سجل أثر'),
@@ -89,7 +89,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  'الداخلي منفصل عن الرسمي ولا تتغير أي درجة','تقرير تحليل'),
 ('minutes','محضر الاجتماع أو مجتمع التعلم','توثيق اجتماع وقراراته؛ المحرّر لا يعتمد محضره','minutes',true,
  '{"create":["supervisor","principal","dept_head"],"approve":"principal","sections":[
-  {"title":"الاجتماع","fields":[{"key":"meeting_kind","label":"نوع الاجتماع","type":"select","required":true,"options":["اجتماع مدرسي","اجتماع إشرافي","مجتمع تعلم","اجتماع المجموعة"],"help":"محاضر المجموعة يعتمدها المالك أو مفوّضه"},{"key":"held_at","label":"وقت الانعقاد","type":"datetime","required":true},{"key":"attendees","label":"الحضور","type":"textarea","required":true}]},
+  {"title":"الاجتماع","fields":[{"key":"meeting_kind","label":"نوع الاجتماع","type":"select","required":true,"options":["اجتماع مدرسي","اجتماع إشرافي","مجتمع تعلم","اجتماع المجموعة"],"help":"محاضر المجموعة يع��مدها المالك أو مفوّضه"},{"key":"held_at","label":"وقت الانعقاد","type":"datetime","required":true},{"key":"attendees","label":"الحضور","type":"textarea","required":true}]},
   {"title":"المحضر","fields":[{"key":"items","label":"البنود","type":"textarea","required":true},{"key":"decisions","label":"القرارات","type":"textarea","required":true}]}]}',
  '{"create":"المحرر (مشرف أو مدير أو رئيس قسم)","review":"رئيس القسم يراجع أو يحرر","approve":"المدير داخل فرعه؛ المالك أو مفوّضه لمحاضر المجموعة","view":"الأعضاء"}',
  'لا يعتمد المحرّر محضره، ورئيس القسم لا يعتمد إلا بتفويض صريح','محضر معتمد'),

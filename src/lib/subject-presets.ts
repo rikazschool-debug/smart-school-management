@@ -28,7 +28,7 @@ export function presetKeys(stageName: string, gradeName: string): { stage: strin
   if (stage === "رياض الأطفال") {
     const kg = gr.toUpperCase().match(/KG\s*([123])/);
     if (kg) return { stage, grade: `KG${kg[1]}` };
-    const level = ["اول", "ثاني", "ث��لث"].findIndex((o) => gr.split(" ").some((w) => w.replace(/^ال/, "") === o));
+    const level = ["اول", "ثاني", "ثالث"].findIndex((o) => gr.split(" ").some((w) => w.replace(/^ال/, "") === o));
     return level >= 0 ? { stage, grade: `KG${level + 1}` } : null;
   }
   const word = gr.split(" ").map((w) => w.replace(/^ال/, "")).find((w) => ORDINALS[w]);

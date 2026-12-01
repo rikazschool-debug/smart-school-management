@@ -510,7 +510,7 @@ export const waBots = createServerFn({ method: "POST" })
   .middleware([requireWatiInboxAuth])
   .inputValidator((d: { conv: string }) => { if (!UUID.test(d.conv)) throw new Error("bad"); return d; })
   .handler(async ({ data, context }) => {
-    if (!(await caps(context.supabase, data.conv)).bot) throw new Error("لا تملك صلاحية «تشغيل بوت واتساب» لهذه المحادثة");
+    if (!(await caps(context.supabase, data.conv)).bot) throw new Error("لا ��ملك صلاحية «تشغيل بوت واتساب» لهذه المحادثة");
     try {
       const j = await wati("/api/ext/v3/chatbots?page_size=100&page_number=1");
       const bots = ((j["chatbot_list"] as Record<string, unknown>[] | undefined) ?? []).map((b) => ({ id: String(b["id"]), name: String(b["name"] ?? b["id"]) }));

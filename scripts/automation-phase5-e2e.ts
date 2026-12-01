@@ -58,7 +58,7 @@ try {
   const v = await call(owner, "au_validate", { _org: org, _event: "adm.task.overdue", _def: def });
   check("engine accepts the designer definition", v.data?.ok === true, v.data);
   const layout = { v: 1, nodes, edges };
-  const save = await call(owner, "au_rule_save_full", { _org: org, _id: null, _name: "متابعة التكلي��ات المتأخرة (تجريبية)", _description: "مسار من المصمم المرئي", _event: "adm.task.overdue", _schools: [S], _def: def, _layout: layout });
+  const save = await call(owner, "au_rule_save_full", { _org: org, _id: null, _name: "متابعة التكليفات المتأخرة (تجريبية)", _description: "مسار من المصمم المرئي", _event: "adm.task.overdue", _schools: [S], _def: def, _layout: layout });
   check("saved as a draft from the designer", !!save.data && !save.error, save.error);
   const rid = save.data as string;
   let g = (await call(owner, "au_rule_get", { _id: rid })).data;

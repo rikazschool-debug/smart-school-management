@@ -267,7 +267,7 @@ declare nm text; a jsonb:=coalesce(new.after_data,'{}'); b jsonb:=coalesce(new.b
    elsif coalesce((b->>'active')::boolean,false) then t:='إلغاء اشتراك النقل'; end if;
    if t is not null then m:=t||' للطالب '||nm||' في '||case when (a->>'term')='1' then 'الفصل الأول' else 'الفصل الثاني' end||'.'; end if;
   when 'carry_apply' then t:='ترحيل رصيد سابق';
-   m:='يظهر ل��طا��ب '||nm||' في العام الدراسي '||coalesce(a->>'to','')||' رصيد سابق من العام '||coalesce(a->>'from','')
+   m:='يظهر للطالب '||nm||' في العام الدراسي '||coalesce(a->>'to','')||' رصيد سابق من العام '||coalesce(a->>'from','')
     ||case when coalesce((a->>'debit')::numeric,0)>0 then ': مستحق '||_sf_money((a->>'debit')::numeric) else '' end
     ||case when coalesce((a->>'credit')::numeric,0)>0 then ' — رصيد دائن '||_sf_money((a->>'credit')::numeric) else '' end||'.';
   when 'credit_apply' then t:='استخدام رصيد دائن'; m:='استُخدم رصيد دائن بمبلغ '||_sf_money((a->>'amount')::numeric)||' لسداد '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||'.';
