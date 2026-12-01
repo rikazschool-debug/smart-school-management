@@ -86,7 +86,7 @@ begin
   end if;
   if not exists(select 1 from ev_forms where org_id=_org and kind='monthly' and role_key='vice') then
     insert into ev_forms(org_id,kind,role_key,version,title,items,status,published_at) values(_org,'monthly','vice',1,'التقييم الشهري — وكيل المدرسة', jsonb_build_array(
-      jsonb_build_object('code','v1','text','الانضباط المدرسي','desc','نجاحه في ضبط س��وك الطلاب وتطبيق قواعد السلوك والمواظبة','na',true),
+      jsonb_build_object('code','v1','text','الانضباط المدرسي','desc','نجاحه في ضبط سلوك الطلاب وتطبيق قواعد السلوك والمواظبة','na',true),
       jsonb_build_object('code','v2','text','الإشراف على الجداول والخطط','desc','كفاءته في متابعة الجداول وتنظيم حصص الانتظار وسد العجز الطارئ ضمن صلاحياته','na',true),
       jsonb_build_object('code','v3','text','المبادرة وحل المشكلات','desc','التعامل السريع مع المشكلات اليومية والتصعيد عند الحاجة','na',true),
       jsonb_build_object('code','v4','text','القيادة والعمل الجماعي','desc','قيادة اللجان وتوجيه الكادر بمرونة','na',true),

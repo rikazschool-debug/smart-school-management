@@ -321,7 +321,7 @@ end $$;
 create or replace function public.support_save_settings(_org uuid, _hours text, _note text, _reopen int)
 returns void language plpgsql security definer set search_path=public as $$
 begin
-  if (_org is null and not is_platform_admin()) or (_org is not null and not is_org_owner(_org)) then raise exception 'الإعدادات لمالك المؤسسة (أو المنصة)'; end if;
+  if (_org is null and not is_platform_admin()) or (_org is not null and not is_org_owner(_org)) then raise exception 'الإعدادات لمالك ��لمؤسسة (أو المنصة)'; end if;
   if _reopen is null or _reopen < 0 or _reopen > 90 then raise exception 'مهلة إعادة الفتح بين 0 و90 يومًا'; end if;
   if exists(select 1 from support_settings where org_id is not distinct from _org) then
     update support_settings set work_hours=left(_hours,200), response_note=left(_note,300), reopen_days=_reopen, updated_at=now() where org_id is not distinct from _org;

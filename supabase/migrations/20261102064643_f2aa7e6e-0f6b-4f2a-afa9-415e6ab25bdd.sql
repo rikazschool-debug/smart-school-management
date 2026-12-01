@@ -237,7 +237,7 @@ create or replace function public.gb_save_period(_id uuid, _d jsonb) returns uui
 declare sch uuid := coalesce((select school_id from grade_periods where id=_id), (_d->>'school_id')::uuid); pid uuid;
   es date := (_d->>'entry_start')::date; ee date := (_d->>'entry_end')::date;
 begin
-  if not public._gb_admin(sch) then raise exception 'إعداد فترات الرصد لمدير المدرسة أو ال��كيل فقط'; end if;
+  if not public._gb_admin(sch) then raise exception 'إعداد فترات الرصد لمدير المدرسة أو الوكيل فقط'; end if;
   if coalesce(trim(_d->>'name'),'')='' or es is null or ee is null then raise exception 'الاسم وبداية الرصد ونهايته مطلوبة'; end if;
   if ee < es then raise exception 'نهاية الرصد قبل بدايته'; end if;
   if _id is null then

@@ -549,7 +549,7 @@ begin
   if (c->>'uses_balance')::boolean then perform _hr_lv_settle(r, r.days, 'take:' || r.id, 'إجازة معتمدة'); end if;
   perform _hr_lv_sync(r.employee_id, r.parent_id, r.id, r.start_date, r.end_date);
   perform _hr_log(r.org_id,'leave',_id,'hr:approve',null,jsonb_build_object('status','approved','days',r.days,'parent',r.parent_id),_reason);
-  perform _hr_lv_notify_emp(r, 'اعتُمدت ��جازتك', 'hr-lv-ok:' || r.id);
+  perform _hr_lv_notify_emp(r, 'اعتُمدت إجازتك', 'hr-lv-ok:' || r.id);
 end $$;
 
 create or replace function public.hr_leave_cancel(_id uuid, _rev int, _reason text) returns void language plpgsql security definer set search_path=public as $$

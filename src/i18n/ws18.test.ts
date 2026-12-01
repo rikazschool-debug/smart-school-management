@@ -18,7 +18,7 @@ describe("ws18 dictionary", () => {
   });
   it("keeps Arabic calendar and nav labels unchanged", () => {
     expect(ar["dg.1"]).toBe("يناير");
-    expect(ar["dh.1"]).toBe("محرم");
+    expect(ar["dh.1"]).toBe("م��رم");
     expect(ar["nv.2"]).toBe("ملفات الموظفين");
     expect(en["nv.2"]).toBe("Employee files");
   });

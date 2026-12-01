@@ -97,7 +97,7 @@ function PlaceLater({ row, secs }: { row: Row; secs: Row[] }) {
     if (!id) return;
     const { error } = await db.rpc("promo_place" as never, { _item: row["done_item"], _section: id } as never);
     if (error) return void toast.error(arabicError(error));
-    toast.success("سُكّن الطالب في العام الجديد"); void qc.invalidateQueries();
+    toast.success("سُكّن الطالب في العام ��لجديد"); void qc.invalidateQueries();
   };
   return <div className="space-y-1"><span className="rounded-full bg-muted px-2 py-0.5 text-xs">غير مسكّن</span>
     <select aria-label={`تسكين ${row["name"]}`} className={selectCls("min-w-[10rem]")} defaultValue="" onChange={(e) => void place(e.target.value)}>

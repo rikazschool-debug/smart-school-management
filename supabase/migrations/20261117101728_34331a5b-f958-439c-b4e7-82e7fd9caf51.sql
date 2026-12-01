@@ -101,7 +101,7 @@ begin
      {"key":"visit_kind","label":"نوع الزيارة","type":"select","required":true,"options":["مجدولة","بطلب المعلم","متابعة"]},
      {"key":"teacher_request","label":"ما طلبه المعلم","type":"textarea","required":true,"when":{"field":"visit_kind","eq":"بطلب المعلم"},"help":"الجانب الذي طلب المعلم الدعم فيه بكلماته."},
      {"key":"followup_of","label":"التوصية السابقة التي تتابعها الزيارة","type":"textarea","required":true,"when":{"field":"visit_kind","eq":"متابعة"}},
-     {"key":"focus","label":"محور الملاحظة المتفق عليه","type":"select","required":true,"options":["تخطيط التعلم","استراتيجيات التدريس","التقويم أثناء التعلم","بيئة التعلم وإدارة الصف","مراعاة الفروق الفردية","توظيف مصادر التعلم والت��نية"],"help":"الزيارة دعم مهني لمحور متفق عليه، وليست تقييمًا وظيفيًا."},
+     {"key":"focus","label":"محور الملاحظة المتفق عليه","type":"select","required":true,"options":["تخطيط التعلم","استراتيجيات التدريس","التقويم أثناء التعلم","بيئة التعلم وإدارة الصف","مراعاة الفروق الفردية","توظيف مصادر التعلم والتقنية"],"help":"الزيارة دعم مهني لمحور متفق عليه، وليست تقييمًا وظيفيًا."},
      {"key":"pre_meeting","label":"اللقاء القبلي مع المعلم","type":"select","options":["عُقد","لم يُعقد"]}]},
    {"title":"الممارسات الملاحظة","fields":[
      {"key":"obs","label":"الممارسات","type":"indicators","required":true,"evidence":"required",
@@ -162,7 +162,7 @@ begin
   "sections":[
    {"title":"البرنامج","fields":[{"key":"program_ref","label":"البرنامج","type":"text","required":true,"help":"يُعبّأ تلقائيًا من البرنامج."}]},
    {"title":"ملاءمة البرنامج","fields":[
-     {"key":"q1","label":"ارتبط المحتوى باحتياجي المهني","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
+     {"key":"q1","label":"ارتبط المحتوى باحتياج�� المهني","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
      {"key":"q4","label":"كانت أهداف البرنامج واضحة","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
      {"key":"q3","label":"كان الوقت كافيًا لما قُدّم","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]}]},
    {"title":"الممارسة والتطبيق","fields":[

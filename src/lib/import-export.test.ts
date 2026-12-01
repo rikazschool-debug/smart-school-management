@@ -33,7 +33,7 @@ describe("readSheet", () => {
   it("accepts text that starts with = and keeps leading zeros", () => {
     const r = readSheet(mk({ A2: { t: "s", v: "=نص عادي" }, B2: { t: "s", v: "0012" } }));
     expect(r.formulas).toEqual([]);
-    expect(r.rows[0]).toMatchObject({ "الاسم الكامل": "=نص عادي", "رقم الهوية": "0012" });
+    expect(r.rows[0]).toMatchObject({ "ال��سم الكامل": "=نص عادي", "رقم الهوية": "0012" });
   });
 });
 

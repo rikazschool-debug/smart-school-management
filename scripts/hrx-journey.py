@@ -10,7 +10,7 @@ def check(n, c, e=""):
     ok += bool(c); bad += (not c); print("PASS" if c else "FAIL", n, "" if c else str(e)[:900])
 
 HEAD = ["#", "الرقم الوظيفي", "اسم الموظف", "الاسم الكامل - انجليزي", "المسمى الوظيفي", "الفرع", "القسم", "الفريق", "اسم المسؤول المباشر", "رقم المسؤول المباشر", "رقم الجوال", "البريد الإلكتروني", "الجنس", "الحالة الاجتماعية", "الجنسية", "العنوان", "تاريخ الميلاد", "رقم الهوية", "تاريخ إنتهاء الهوية", "رقم جواز السفر", "تاريخ انتهاء جواز السفر", "الديانة", "التعليم", "التخصص", "الإسناد", "طريقة الدفع", "آيبان الحساب البنكي", "اسم البنك", "آيبان الحساب الوسيط", "اسم البنك الوسيط", "اسم الوسيط", "رقم هوية الوسيط", "اسم الكفيل", "رقم الكفيل"]
-SCH = ["مدارس ا��أف�� - بنين", "مدارس الأفق - بنات", "مدارس النخبة", "مدارس الروّاد"]
+SCH = ["مدارس الأفق - بنين", "مدارس الأفق - بنات", "مدارس النخبة", "مدارس الروّاد"]
 NAMES = ["عبدالله بن سعد الحربي", "منى بنت علي الزهراني", "فيصل بن خالد العنزي", "هند بنت محمد الشمري", "تركي بن ناصر المطيري", "أمل بنت سالم الغامدي", "ماجد بن فهد السبيعي", "ريم بنت عمر القرني", "سلطان بن حمد الدوسري", "لمى بنت يوسف العمري", "بندر بن صالح الشهري", "دانة بنت أحمد الحارثي", "أحمد بن سمير المصري", "محمد بن راشد اليامي"]
 PH = ["0501110001", "966501110002", "+966501110003"]
 def row(i):
@@ -117,7 +117,7 @@ async def main():
         await o.locator("#hp-id_expiry").fill("1450/03/01"); await o.locator("#hp-iban").fill("sa03 8000 0000 6080 1016 7599"); await o.locator("#hp-religion").fill("الإسلام")
         await o.locator("#hp-mgr").select_option(index=1)
         await o.get_by_role("button", name="حفظ الموظف").click(); await o.wait_for_timeout(4000)
-        m = db("const e=(await a.from('hr_employees').select('id,phone').eq('org_id',org).eq('full_name','يدوي بن تجربة الاختبار').single()).data; const p=(await a.from('hr_employee_profile').select('id_expiry,id_expiry_cal,iban,religion').eq('employee_id',e.id).single()).data; const s=(await a.from('hr_assignments').select('manager_id').eq('employee_id',e.id).single()).data; console.log(JSON.stringify({...e,...p,...s}))")
+        m = db("const e=(await a.from('hr_employees').select('id,phone').eq('org_id',org).eq('full_name','يدو�� بن تجربة الاختبار').single()).data; const p=(await a.from('hr_employee_profile').select('id_expiry,id_expiry_cal,iban,religion').eq('employee_id',e.id).single()).data; const s=(await a.from('hr_assignments').select('manager_id').eq('employee_id',e.id).single()).data; console.log(JSON.stringify({...e,...p,...s}))")
         check("20 manual form: same normalisation as import", m and m["phone"] == "+966501110009" and m["id_expiry"] == "1450-03-01" and m["id_expiry_cal"] == "hijri" and m["iban"] == "SA0380000000608010167599" and m["manager_id"], m)
         # no bank permission
         u = await login(br, "add")

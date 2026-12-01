@@ -71,7 +71,7 @@ export async function geminiSpeech(
     throw new Error(
       response.status === 429
         ? "بلغت خدمة الصوت حد الاستخدام؛ استخدم الصوت المحلي مؤقتًا"
-        : `تعذر توليد الصوت (${response.status})`,
+        : `تعذر تو��يد الصوت (${response.status})`,
     );
   const raw = await response.text();
   if (raw.length > 8_000_000) throw new Error("استجابة الصوت أكبر من الحد المسموح");

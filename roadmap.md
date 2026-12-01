@@ -136,7 +136,7 @@
 - [~] 6 Previous-balance carry-over (existing sf_carry mechanism reused; not re-tested in this phase) once, linked to origin year
 - [ ] 7 Full test cycle on two schools + one report (web; app repo separate)
 
-## موجز v3 (docs/workspace-years-brief-v3.md) — مفتوح
+## مو��ز v3 (docs/workspace-years-brief-v3.md) — مفتوح
 - [~] Prompt 579: receiving-school promotion, closed-year attendance/debt write gates, signed-in branch/central navigation checks, promoted+graduated financial accounts, exact 1000+3000−400 / reversal browser acceptance; test DB only; one factual report.
 - [~] ١ تسميات وبطاقة الفرع غير التعليمي والوثائق والمستندات (منفّذ دون اختبار متصفح)؛ تنظيف القوائم الجانبية مفتوح
 - [~] بطاقة «الرصيد السابق المتبقي» (منفّذ دون اختبار متصفح)

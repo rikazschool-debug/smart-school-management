@@ -66,7 +66,7 @@ async def main():
             check(f"{rnd}.6 notice preview: 1 recipient in school 3", await o.get_by_text("1 مستلم فريد").count() == 1 and await o.get_by_text("معلم الثالثة").count() >= 1)
             await o.get_by_role("button", name="إرسال", exact=True).click(); await o.wait_for_timeout(1200)
             await o.get_by_role("alertdialog").get_by_role("button", name="إرسال").click(); await o.wait_for_timeout(3500)
-            check(f"{rnd}.7 notice sent once", await o.get_by_text("المستل��ون الفعليون (1)").count() == 1)
+            check(f"{rnd}.7 notice sent once", await o.get_by_text("المستلمون الفعليون (1)").count() == 1)
             # D. meeting for two schools: whole category + a picked person
             await open_hub(o, "الاجتماعات"); await o.screenshot(path=SH + f"{rnd}_3_meetings.png")
             nb = o.get_by_role("button", name="اجتماع جديد")

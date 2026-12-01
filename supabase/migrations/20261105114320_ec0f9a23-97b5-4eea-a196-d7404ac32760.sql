@@ -148,7 +148,7 @@ begin
   if v.id is null or not _hr_rc_ok(v.school_id,'view') then raise exception 'غير موجود أو غير مصرح'; end if;
   if v.rev <> _rev then raise exception 'تغير السجل؛ حدّث الصفحة'; end if;
   if _action in ('approve','reject') then
-    if v.status <> 'requested' or not _hr_rc_ok(v.school_id,'approve') then raise exception 'غير مصرح باعتماد الش��غر'; end if;
+    if v.status <> 'requested' or not _hr_rc_ok(v.school_id,'approve') then raise exception 'غير مصرح باعتماد الشاغر'; end if;
     if v.created_by = auth.uid() then raise exception 'لا يعتمد الشاغر من أنشأ الاحتياج'; end if;
     if _action='reject' and length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اكتب سبب الرفض'; end if;
     update hr_rc_vacancies set status=case when _action='approve' then 'open' else 'rejected' end, decided_by=auth.uid(), decided_at=now(), decision_reason=nullif(btrim(coalesce(_reason,'')),''), rev=rev+1 where id=_id;

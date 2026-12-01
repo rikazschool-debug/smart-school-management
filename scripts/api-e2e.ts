@@ -39,7 +39,7 @@ try {
   const sb = (await admin.from("students").insert({ school_id: B, full_name: "طالب ب تجريبي" }).select("id").single()).data!.id;
 
   const scopes = { students: { read: true, fields: ["full_name", "school_id"] }, admissions: { read: true, create: true, update: true, fields: ["ref", "student_name", "school_id", "external_id"], write_fields: ["guardian_name", "notes", "school_id", "guardian_phone"] }, payments: { read: true, create: true, fields: ["amount", "student_id"], write_fields: ["ref", "payer", "notes"] }, payment_requests: { read: true, fields: ["status", "amount"] } };
-  const p = { name: "مفت��ح اختبار", system_name: "نظام خارجي", env: "test", direction: "both", school_ids: [A], scopes, rate_min: 100 };
+  const p = { name: "مفتاح اختبار", system_name: "نظام خارجي", env: "test", direction: "both", school_ids: [A], scopes, rate_min: 100 };
   const xPr = await pr.c.rpc("api_key_save", { _org: org, _id: null, _p: p, _reason: null });
   const xO2 = await owner2.c.rpc("api_key_save", { _org: org, _id: null, _p: p, _reason: null });
   const xL = await pr.c.rpc("api_keys_list", { _org: org });
