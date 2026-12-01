@@ -32,7 +32,7 @@ async def main():
         check("3 before link: no file message", "لا يوجد ملف وظيفي" in await pr.locator("main").inner_text())
         # HR links
         _, h = await login(br, "hr", "/app/hr")
-        await open_emp(h, "مدي��ة المدرسة")
+        await open_emp(h, "مديرة المدرسة")
         card = h.get_by_label("الوصول إلى الملف الوظيفي")
         await h.screenshot(path=SH + "hr_before_link.png")
         for _ in range(20):

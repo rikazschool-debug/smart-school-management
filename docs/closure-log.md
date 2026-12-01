@@ -325,7 +325,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 ## حزمة الحضور والمواظبة والخروج (2026-11-01)
 - الخادم: scripts/attendance-e2e.ts 66/66 (بيانات معزولة): حدود السماح 07:10:59 حاضر و07:11 متأخر 11 د، احتساب من نهاية السماح، عطلة ترفض المسح، مسح مكرر بلا حركة إضافية، بطاقة ملغاة/مدرسة أخرى مرفوضة، مراجعة الغياب ثم وصول متأخر مع حفظ الحالة السابقة، تسجيل يدوي بسبب، تصحيح معتمد يحفظ الأصل، ولي أمر لابن غير مرتبط/مستلم غير مفوض مرفوض، طلبان متزامنان ← واحد، الأمن لا يعتمد ولا يرى السبب، المرشد يقرأ فقط، الطالب لا يطلب خروجًا، تسليم مرة واحدة متزامنًا، الخروج المبكر ليس غيابًا، عودة مستقلة، إلغاء يزيل النداء، فشل الصوت يُسجل، عزل مؤسسة أخرى. rls-e2e 94/94، vitest 27/27.
 - المتصفح: 25/25 رحلة بأدوار المالك/الأمن/ولي الأمر/الوكيل/المعلم/المرشد على مدرسة معزولة حُذفت بعد الاختبار؛ ملفا XLSX وPDF فُتحا وتحقق العربية والعدد.
-- الأجهزة: لم يُختبر قارئ باركود فعلي (المحاكاة بإدخال الرمز + Enter كما يفعل القارئ). لم تُختبر سماعات فعلية؛ في المتصفح الآل�� فشل النطق وظهر العطل والبديل اليدوي كما هو مصمم — الاختبار الميداني ما زال مطلوبًا.
+- الأجهزة: لم يُختبر قارئ باركود فعلي (المحاكاة بإدخال الرمز + Enter كما يفعل القارئ). لم تُختبر سماعات فعلية؛ في المتصفح الآلي فشل النطق وظهر العطل والبديل اليدوي كما هو مصمم — الاختبار الميداني ما زال مطلوبًا.
 - حدود: صورة الطالب غير متوفرة في السجلات (البطاقة والبوابة تعرضان الاسم والشعبة)، مقارنة الفروع للمالك تتم بالتبديل بين المدارس لا بلوح�� واحدة، المرفق في طلب الاستئذان غير مُنفّذ.
 
 ## A1 حصر الغياب (2026-11-02)
@@ -334,7 +334,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 
 ## A2–A7 (2026-11-02)
 - A2 شاشة /app/attendance-scan: قارئ (Enter، تركيز ثابت، منع تكرار 4ث، الرمز مخفي)، كاميرا (BarcodeDetector code_128 وإلا ZXing، خلفية/اختيار، إطار، إضاءة عند الدعم فقط، إيقاف عند المغادرة/إخفاء الصفحة، رسائل الإذن/عدم وجود كاميرا/ضعف القراءة)، وقت الخادم server_now، حالة الاتصال.
-- A3/A4 تفويض لمرة واحدة داخل الطلب (submit_pickup_request/update_pickup_delegate/decide_delegate/pickup_arrived(_id,_id_last4)/handover)؛ أعمدة الجوال وآخر 4 أرقام الهوية محجوبة عن القراءة المباشرة.
+- A3/A4 تفويض لم��ة واحدة داخل الطلب (submit_pickup_request/update_pickup_delegate/decide_delegate/pickup_arrived(_id,_id_last4)/handover)؛ أعمدة الجوال وآخر 4 أرقام الهوية محجوبة عن القراءة المباشرة.
 - A7 مرفق الاستئذان (create/remove_pickup_file، يقرؤه الطالب والمعتمد فقط) ومقارنة الفروع attendance_compare (مالك فقط، XLSX/PDF).
 - خادم: attendance-e2e 96/96. متصفح (محاكاة): 15/15 — القارئ بالكتابة، الكاميرا بجهاز وهمي (تشغيل/إيقاف/رفض إذن)، التفويض من ولي الأمر حتى تحقق الأمن.
 - غير مختبر ميدانيًا: قارئ باركود حقيقي، قراءة بطاقة مطبوعة بكاميرا هاتف حقيقي، الإضاءة.
@@ -782,7 +782,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - «طلب معلومات» (إيقاف المهلة) يتطلب سببًا يظهر في التذكرة ويُسجّل، ويُمسح عند الاستئناف.
 - support9-e2e 19/19؛ رجعي: support3 14/14 (أُصلح خطوة إسناد قديمة لفرع آخر صارت تتطلب المالك)، support4 10/10، support2 18/18؛ المتصفح: المالك أضاف ساعات فرع وإجازة، والمدير على الجوال أوقف تذكرة بسبب ظهر فيها.
 
-## B3.12 — القبول ال��امل (prompt-186، 7 نوفمبر 2026، النسخة التجريبية فقط)
+## B3.12 — القبول الشامل (prompt-186، 7 نوفمبر 2026، النسخة التجريبية فقط)
 - تشغيل متتابع على قاعدة الاختبار: rls 94/94، idl 23/23، identity 23/23، teacher-id 9/9، accounts 23/23، family 24/24، family-access 16/16، guardian-import 17/17، classroom-room 29/29، lesson-att 26/26، live-signals 11/11، support9 19/19، support2 18/18، support3 14/14، support4 10/10، gv 45/45، gv-live 8/8، gv-viewonly 14/14، perm6 20/20، perm7 20/20، people 30/30، staff 23/23. Vitest 113/113.
 - رحلات المتصفح بحسابات منفصلة (كمبيوتر 1280 وجوال 390): identity-journey 13/13، family-journey 24/24، batch1-journey 13/13، gv-journey 7/7 (خطوة الاستقبال تُتخطى عندما لا يقع الموعد المختار اليوم)، all-dashboards 38/38 (19 لوحة × مقاسان).
 - الرحلات القديمة كانت تدخل عبر نموذج البريد/كلمة المرور الذي أزيل في B3.8؛ صارت تدخل باستعادة جلسة حقيقية عبر scripts/lib/session_login.py. أُضيفت انتظارات تحميل في ثلاث رحلات (التوقيت فقط، لا تغيير في التطبيق).
@@ -894,7 +894,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - B14 (2026-11-09): المسؤول المباشر يُختار لكل صف في معاينة Excel (موظف نشط، حساب المالك، مدير ضمن الدفعة)؛ الخادم يرفض اختيار النفس ومؤسسة أخرى والملف غير النشط والحلقة الإدارية؛ صلاحية التعديل في الموارد البشرية مطلوبة. الإجازة: المسؤول المختار أولًا ثم الموارد. b14-e2e 20/20، b14-journey 19/19.
 - 2026-11-09 Fix: «إعداد المستخدمين والصلاحيات» blank screen (UsersBySection read undefined after perm_section_people hit the statement timeout). Cause: perm_catalog layers re-evaluated their parent per reference (exponential, ~3.5s per call); patched with `offset 0` (now ~0.1s, same 49 sections/9 areas). Page now loads section counts per section (perm_section_people(_org,_sections[]), owner-only, ≤12 keys, 3 in parallel) and the user list never waits on them. Browser: demo owner, 49/49 requests 200, counts in 6.4s, no page errors.
 - 2026-11-09 ZKTeco ADMS link: bridge (bridge/adms-bridge.mjs) + _hr_att_ingest2, serial binding, PIN mapping, unmatched review, device status (last contact / device contact / last record), key rotation. scripts/adms-e2e.ts 21/21 (real bridge process + simulated device pushes); hr-att-e2e 52/52. Physical device not tested yet.
-- 2026-11-09 Maqsam calls in support (B17): calls/follow-ups/reports/settings tabs; keys bound to مجموعة المالكي only (DB mq_link + server constant); real read-only sync pulled 1196 calls (30 days), 5 agents, 1 service number — none mapped yet. maqsam-e2e 39/39, maqsam-journey 10/10 (owner desktop + viewer 390px), support-platform-e2e 10/10. Dialer probe: iframe opens Maqsam sign-in page; employee sign-in inside the frame and microphone inside the frame not tested; voice item open until a real inbound + outbound call from inside Rikaz.
+- 2026-11-09 Maqsam calls in support (B17): calls/follow-ups/reports/settings tabs; keys bound to مجمو��ة المالكي only (DB mq_link + server constant); real read-only sync pulled 1196 calls (30 days), 5 agents, 1 service number — none mapped yet. maqsam-e2e 39/39, maqsam-journey 10/10 (owner desktop + viewer 390px), support-platform-e2e 10/10. Dialer probe: iframe opens Maqsam sign-in page; employee sign-in inside the frame and microphone inside the frame not tested; voice item open until a real inbound + outbound call from inside Rikaz.
 
 ## 2026-11-09 — Internal ticket assignment + in-call tickets
 - support-assign-e2e 14/14. Voice continuity during save not tested (needs an authorised test call).
@@ -1451,14 +1451,14 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - سبب فشل GitHub المثبت: سجل أحداث الأتمتة يحتوي أربعة أحداث موجودة في السحابة ولم تُسجّل إضافتها في ترحيلة؛ أضيفت ترحيلة أمامية صريحة قابلة لإعادة المحاولة، بترتيب معلن قبل أول اعتماد عليها. لا تغيير على السحابة.
 - عُزلت ترحيلة تنظيف اختبارات لمرة واحدة `20261128081647` عن VPS؛ بقي ملفها الأصلي كما هو، واستُخرجت تعليمات البنية والحماية الست فقط في ترحيلة مشتركة جديدة، مع تحقق البصمات وتطابق شجرة SQL. لا تنفيذ لحذف بيانات الاختبار على الإنتاج، ولا بيانات اصطناعية لإخفاء فشل الحماية.
 - عامل ملفات الأتمتة في VPS يُهيّأ بعنوان الإنتاج الداخلي، بسر مستقل جديد عند غيابه فقط. لا نسخ لأسرار أو وجهات Lovable. إرسال الأتمتة يبقى خلف بوابتَي التفعيل؛ لا قواعد نشطة ولا تفريغ طوابير قديمة. لا نسخ للجدولة اليدوية كل دقيقة من السحابة.
-- بيئة الفحص المعزولة صارت تمثّل إعداد Vault وpgsodium ومسار البحث المثبتين في البيئ��ين، بمفتاح مؤقت مستقل داخل tmpfs، دون قراءة أو نسخ مفتاح حي. أُضيف مساعد اختبار cleanup-policy المحدد فقط إلى صورة التحقق.
+- بيئة الفحص المعزولة صارت تمثّل إعداد Vault وpgsodium ومسار البحث المثبتين في البيئتين، بمفتاح مؤقت مستقل داخل tmpfs، دون قراءة أو نسخ مفتاح حي. أُضيف مساعد اختبار cleanup-policy المحدد فقط إلى صورة التحقق.
 - أدلة محلية قبل الدمج: 90 فحص حراسة (81 ناجحًا و9 اختبارات Docker مستقلة)، والاختبارات التسعة نجحت منفصلة؛ 831 اختبار تطبيق ناجح و8 متخطاة، TypeScript ناجح، بناء VPS وتشغيله المعزول وبناء Lovable ناجحة؛ الجسر 55/55، عقد الحركات 57/57، وWordPress 14/14 معزولة.
 - مقارنة قراءة فقط: بنية السحابة وامتيازاتها تطابق إعادة بنائها (11,701 كائن و17,884 امتيازًا). نسخة VPS المحدثة تطابق إعادة بنائه المستقلة (11,703 كائنات و16,098 امتيازًا) مع إبقاء تضييق صلاحيات الإنتاج وفروق MCP المعتمدة. إصلاحا السجل المكافئان لا يفرضان ترحيلة جديدة على السحابة؛ أي فرق غير مثبت يُوقف الفحص.
 - نسخة حديثة استُعيدت في حاوية معزولة قبل تجربة الترحيلات: حُفظت بيانات 445 جدولًا أصليًا من public/auth/storage؛ التغيير الوحيد في السجلات الموجودة كان تحديث قوالب منح الأدوار العامة المقصود، دون بيانات المستخدمين. حُفظ سجل الترحيلات السابق والمهام الاثنتا عشرة، وأضيفت جدولة الرسوم المعلنة فقط. جُرّبت استعادة بيانات القاعدة وبيانات Storage الوصفية، وليست ملفات Storage الثنائية.
 - هذه الأدلة لا تعني نشر الإصدار؛ الدمج وفحص main الناجح واعتماد manifest المحدد ومشغّل النشر المحمي تظل مطلوبة. لا إرسال فعلي أو OTP أو مكالمات أو تشغيل أجهزة في هذه المراجعة.
 
 ## 2026-11-28 — تنظيف قاعدة الاختبار rikaz2027 (موافقة مدير النظام)
-- نسخة احتياطية قبل الحذف: بيانات public 474 جدولًا/66,307 صفًا، استعادة معزولة كاملة مع 834 علاقة (VERIFIED)؛ 893 حساب دخول عبر واجهة إدارة Auth (بلا كلمات مرور)؛ 354 ملفًا من 4 حاويات، md5 مطابق 354/354 (scripts/backup-auth-storage.ts). الأرشيف خاص في ملفات المشروع.
+- نسخة احت��اطية قبل الحذف: بيانات public 474 جدولًا/66,307 صفًا، استعادة معزولة كاملة مع 834 علاقة (VERIFIED)؛ 893 حساب دخول عبر واجهة إدارة Auth (بلا كلمات مرور)؛ 354 ملفًا من 4 حاويات، md5 مطابق 354/354 (scripts/backup-auth-storage.ts). الأرشيف خاص في ملفات المشروع.
 - الحذف: 149 مجموعة معتمدة بمعرّفاتها في 5 ترحيلات، كل منها معاملة واحدة: إيقاف 42 حماية حذف داخل المعاملة فقط مع إعادة تفعيلها والتحقق قبل الالتزام، تتبع العلاقات من المجموعة إلى السجلات التابعة، رفض أي سجل مرتبط بمجموعة محمية، بصمة قبل/بعد لكل جداول المحميتين، وثبات عدد حسابات الدخول.
 - بعد الحذف: مؤسستان و6 مدارس؛ 0 حمايات معطلة و42 مفعّلة؛ دالة حماية إصدارات الأتمتة بنصها الأصلي؛ مقارنة سطرية 11,883 صفًا محميًا بلا فروق (scripts/verify-protected-backup.ts).
 - لم تُحذف حسابات دخول ولا ملفات مرفوعة (الملفات غير المرتبطة تتولاها run_file_cleanup). لا إنتاج ولا نشر ولا رسائل.

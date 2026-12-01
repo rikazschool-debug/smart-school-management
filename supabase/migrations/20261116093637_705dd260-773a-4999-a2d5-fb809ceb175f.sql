@@ -9,7 +9,7 @@ BEGIN
  SELECT * INTO t FROM homework_targets WHERE homework_id=_hw AND student_id=_student;
  IF t.homework_id IS NULL THEN RAISE EXCEPTION 'الطالب ليس ضمن المستهدفين'; END IF;
  SELECT x->'questions' INTO qs FROM jsonb_array_elements(p.forms) x WHERE x->>'id'=_form;
- IF qs IS NULL OR jsonb_typeof(_answers)<>'array' OR jsonb_array_length(_answers)<>jsonb_array_length(qs) THEN RAISE EXCEPTION 'النموذج أو عدد الإجابات غير صحيح'; END IF;
+ IF qs IS NULL OR jsonb_typeof(_answers)<>'array' OR jsonb_array_length(_answers)<>jsonb_array_length(qs) THEN RAISE EXCEPTION 'النموذج أو عدد الإ��ابات غير صحيح'; END IF;
  sid:=_hw_ensure_submission(_hw,_student);
  SELECT * INTO s FROM homework_submissions WHERE id=sid FOR UPDATE;
  SELECT id INTO aid FROM homework_attempts WHERE submission_id=sid AND client_id=_client;

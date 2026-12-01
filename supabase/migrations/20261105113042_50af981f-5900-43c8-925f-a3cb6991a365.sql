@@ -142,7 +142,7 @@ begin
   if cat in ('bonus','overtime','promotion') and it.kind <> 'earning' then raise exception 'هذا النوع يُسجل على بند استحقاق'; end if;
   if cat = 'overtime' then
     hrs := round(nullif(_p->>'hours','')::numeric, 2);
-    if hrs is null or hrs <= 0 then raise exception 'اكت�� ساعات العمل الإضافي المعتمدة'; end if;
+    if hrs is null or hrs <= 0 then raise exception 'اكتب ساعات العمل الإضافي المعتمدة'; end if;
     am := null;
   else
     am := round(nullif(_p->>'amount','')::numeric, 2);
@@ -154,7 +154,7 @@ begin
   tm := case when md='monthly' and nullif(_p->>'to_month','') is not null then _hr_month(_p->>'to_month') end;
   if tm is not null and tm < fm then raise exception 'شهر النهاية قبل البداية'; end if;
   if length(btrim(coalesce(_p->>'reason',''))) < 3 then raise exception 'اكتب سبب القرار'; end if;
-  if exists(select 1 from hr_pay_runs r where r.org_id=_org and r.month=fm and r.status='approved') then raise exception 'مسير هذا الشهر معتمد؛ اختر شهرًا لاحقًا'; end if;
+  if exists(select 1 from hr_pay_runs r where r.org_id=_org and r.month=fm and r.status='approved') then raise exception 'مسير هذا الشهر معتمد؛ اختر شهرًا ل��حقًا'; end if;
   insert into hr_decisions(org_id,employee_id,item_id,kind,amount,hours,category,mode,from_month,to_month,reason,created_by)
   values(_org,emp,it.id,it.kind,am,hrs,cat,md,fm,tm,btrim(_p->>'reason'),auth.uid()) returning id into nid;
   perform _hr_log(_org,'decision',nid,'create',null,jsonb_build_object('employee',emp,'item',it.name,'category',cat,'amount',am,'hours',hrs,'mode',md,'from',fm,'to',tm),btrim(_p->>'reason'));

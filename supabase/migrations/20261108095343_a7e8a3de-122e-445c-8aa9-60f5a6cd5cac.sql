@@ -500,7 +500,7 @@ end $$;
 create or replace function public.evt_save(_p jsonb) returns jsonb
 language plpgsql security definer set search_path to 'public' as $$
 declare i evt_items; sid uuid; nsid uuid; kind text; t text; s jsonb; keep uuid[] := '{}'; n int := 0; sa timestamptz; se timestamptz; cap int; tg jsonb; begin
-  if auth.uid() is null then raise exception 'سجّل الدخول أولًا' using errcode='42501'; end if;
+  if auth.uid() is null then raise exception 'سج��ل الدخول أولًا' using errcode='42501'; end if;
   if nullif(_p->>'id','') is not null then
     select * into i from evt_items where id=(_p->>'id')::uuid for update;
     if i.id is null or not _evt_ok(i.id, 'edit') then raise exception 'ليست لديك صلاحية تعديل هذه الفعالية' using errcode='42501'; end if;

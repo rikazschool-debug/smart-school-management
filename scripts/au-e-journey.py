@@ -33,7 +33,7 @@ async def main():
         text = await page.locator('main').inner_text()
         check('channels: live sending off, WhatsApp simulation, email not ready', 'معطّل' in text and 'محاكاة فقط' in text and 'غير جاهزة' in text)
         check('approved fee templates and reserved templates listed', 'payment_reminder_v1' in text and 'payment_no_response_v1' in text and 'مخصص لخدمة قائمة' in text)
-        await page.get_by_role('combobox', name='تصفية الحالة').select_option('simulated')
+        await page.get_by_role('combobox', name='تصفية الح��لة').select_option('simulated')
         await page.screenshot(path=str(D/'3_channels_filter.png'))
         await page.goto(B+'/app/automation?tab=designer')
         await page.get_by_label('اسم القاعدة', exact=True).wait_for(timeout=30000)

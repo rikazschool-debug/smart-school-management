@@ -508,7 +508,7 @@ begin
       e.ref || coalesce(' — ' || nullif(btrim(coalesce(_reason,'')),''), ''), 'pc-e-' || nxt || ':' || _id || ':' || e.rev);
     if nxt = 'approved' and c.id is not null then
       select * into b from _pc_bal(c.id);
-      if b.book <= st.low_balance then perform _pc_notify(c.holder_id, c.school_id, 'انخفض رصيد العهدة', c.ref || ' — الرصيد ' || b.book || ' ريال', 'pc-low:' || c.id || ':' || _pc_today()); end if;
+      if b.book <= st.low_balance then perform _pc_notify(c.holder_id, c.school_id, 'انخ��ض رصيد العهدة', c.ref || ' — الرصيد ' || b.book || ' ريال', 'pc-low:' || c.id || ':' || _pc_today()); end if;
     end if;
   end if;
 end $$;
