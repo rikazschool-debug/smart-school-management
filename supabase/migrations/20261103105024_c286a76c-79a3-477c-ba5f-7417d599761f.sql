@@ -521,7 +521,7 @@ begin
   if _amount is null or _amount <= 0 or _amount <> round(_amount,2) then raise exception 'المبلغ غير صالح'; end if;
   select * into b from _pc_bal(c.id);
   if _amount > b.available then raise exception 'المبلغ يتجاوز المتاح (% ريال)', b.available; end if;
-  if _method is null or _method not in ('cash','transfer','cheque','other') then raise exception 'طريقة ��لإعادة مطلوبة'; end if;
+  if _method is null or _method not in ('cash','transfer','cheque','other') then raise exception 'طريقة الإعادة مطلوبة'; end if;
   if _file is null or not exists(select 1 from files where id=_file and source_type='pc' and category='custody' and source_id=_custody and uploaded_by=me) then raise exception 'إثبات الاستلام مطلوب'; end if;
   if _doc_date is null or _doc_date > _pc_today() then raise exception 'تاريخ الاستلام غير صالح'; end if;
   insert into pc_moves(org_id, custody_id, kind, amount, ref, method, file_id, doc_date, note, actor, idem_key)
@@ -589,7 +589,7 @@ declare me uuid := auth.uid(); c pc_custodies; chk jsonb;
 begin
   select * into c from pc_custodies where id=_id for update;
   if c.id is null or not section_enabled(c.org_id, 'finance') or not _pc_ok(c.org_id, me, 'approve', c.school_id, null, null) then raise exception 'الإغلاق لمعتمد مخوّل' using errcode='42501'; end if;
-  if me in (c.holder_id, c.created_by) then raise exception 'لا تغلق عهدتك أو عهدة طلبتها؛ تبقى بانتظار معتمد آخر'; end if;
+  if me in (c.holder_id, c.created_by) then raise exception 'لا تغلق عهدتك أو عهدة طلبتها�� تبقى بانتظار معتمد آخر'; end if;
   if c.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
   if c.status <> 'settling' then raise exception 'الإغلاق لعهدة تحت التسوية فقط'; end if;
   chk := _pc_settle_check(_id);

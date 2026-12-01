@@ -99,7 +99,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
   {"title":"المحتوى","fields":[{"key":"summary","label":"الملخص","type":"textarea","required":true},{"key":"linked","label":"السجلات المعتمدة المرتبطة","type":"list","required":true},{"key":"recommendations","label":"التوصيات","type":"textarea"}]}]}',
  '{"create":"المشرف","approve":"المدير","view":"المالك","export":"المدير والمالك"}',
  'لا يُعدّ الشيء نفسه مرتين','تقرير معتمد'),
-('bulletin','النشرة التربوية','محتوى توعوي مستقل عن التقرير الدوري','bulletin',false,
+('bulletin','النشرة التربوية','محتوى توعوي مست��ل عن التقرير الدوري','bulletin',false,
  '{"create":["supervisor"],"approve":"principal","sections":[
   {"title":"النشرة","fields":[{"key":"title","label":"العنوان","type":"text","required":true},{"key":"audience","label":"الجمهور","type":"select","required":true,"options":["المعلمون المسندون","القسم","الفرع"]},{"key":"body","label":"المحتوى","type":"textarea","required":true},{"key":"references","label":"المراجع","type":"textarea"}]}]}',
  '{"create":"المشرف","review":"المدير","approve":"المدير قبل النشر","view":"الجمهور المحدد"}',

@@ -251,7 +251,7 @@ const en: Dict = {
   "هذا المتصفح لا يدعم مشاركة الشاشة": "This browser does not support screen sharing",
   "أُلغي اختيار الشاشة أو رُفض الإذن. أعد المحاولة عند الجاهزية.": "Screen selection was cancelled or permission denied. Try again when ready.",
   "تعذّر بدء مشاركة الشاشة": "Could not start screen sharing",
-  "لم يوفّر المتصفح صوت التبويب؛ تُشارك الصورة فقط.": "The browser did not provide tab audio; only the picture is shared.",
+  "لم يوفّر الم��صفح صوت التبويب؛ تُشارك الصورة فقط.": "The browser did not provide tab audio; only the picture is shared.",
   "أنهى المضيف الاجتماع للجميع.": "The host ended the meeting for everyone.",
   "أزالك المضيف من الاجتماع.": "The host removed you from the meeting.",
   "كتمك المضيف": "The host muted you",

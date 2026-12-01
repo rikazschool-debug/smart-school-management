@@ -245,7 +245,7 @@ begin
   end if;
   if school_org(_school) is distinct from _org then raise exception 'الفرع خارج المؤسسة'; end if;
   ben := array(select distinct x from unnest(coalesce(_school_ids,'{}') || array[_school]) x);
-  if exists(select 1 from unnest(ben) x where school_org(x) is distinct from _org) then raise exception 'فر�� مستفيد خارج المؤسسة'; end if;
+  if exists(select 1 from unnest(ben) x where school_org(x) is distinct from _org) then raise exception 'فرع مستفيد خارج المؤسسة'; end if;
   if _holder is null or not _perm_staff(_org, _holder) then raise exception 'المستلم يجب أن يكون موظفًا نشطًا في المؤسسة'; end if;
   if not _pc_ok(_org, me, 'create', _school, _holder, null) then raise exception 'لا تملك صلاحية إنشاء عهدة لهذا المستلم أو الفرع' using errcode='42501'; end if;
   if length(btrim(coalesce(_purpose,''))) < 3 then raise exception 'الغرض مطلوب'; end if;
@@ -693,7 +693,7 @@ language plpgsql stable security definer set search_path=public as $$
 declare me uuid := auth.uid(); e pc_expenses; c pc_custodies; holder uuid; lim numeric; nf int;
 begin
   select * into e from pc_expenses where id=_id;
-  if e.id is null or not _pc_can_expense(_id, 'view') then raise exception 'المصروف غير موجود أو خارج نطاقك' using errcode='42501'; end if;
+  if e.id is null or not _pc_can_expense(_id, 'view') then raise exception 'المصروف غير موجود أو خارج نطاق��' using errcode='42501'; end if;
   select * into c from pc_custodies where id=e.custody_id;
   holder := coalesce(c.holder_id, e.created_by); lim := _pc_limit(e.org_id, me);
   select count(*) into nf from files where source_type='pc' and category='expense' and source_id=_id;

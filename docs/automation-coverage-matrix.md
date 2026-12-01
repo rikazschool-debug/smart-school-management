@@ -207,7 +207,7 @@
 | قرب انتهاء عقد موظف (`hr.contract.expiring`) | hr_contract_alerts_tick |
 | قرب انتهاء وثيقة موظف (`hr.document.expiring`) | hr_doc_alerts_tick |
 | تقديم طلب إجازة (`hr.leave.requested`) | مسار الإجازات يُشعر المدير |
-| إ��شاء طلب صيانة (`mt.request.created`) | mt_events يُشعر المسؤول |
+| إنشاء طلب صيانة (`mt.request.created`) | mt_events يُشعر المسؤول |
 | تغيير حالة طلب صيانة (`mt.request.status`) | قائم |
 | اجتماع قادم (`adm.meeting.upcoming`) | adm_daily_reminders |
 | طلب شراء بانتظار الاعتماد (`pc.request.pending`) | pc_alerts_tick (ساعيًا) |

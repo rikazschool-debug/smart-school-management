@@ -831,7 +831,7 @@ export const ar: Record<string, string> = {
   "ws25.edu.plan_detail.183": "ملاحظة المعلم",
   "ws25.edu.plan_detail.184": "ما نفّذته، وما تحتاجه من دعم",
   "ws25.edu.plan_detail.185": "أُضيفت الملاحظة",
-  "ws25.edu.plan_detail.186": "إضافة ��لاحظتي",
+  "ws25.edu.plan_detail.186": "إضافة ملاحظتي",
   "ws25.edu.plan_evidence.1": "تعذر تجهيز الصورة",
   "ws25.edu.plan_evidence.2": "لا تملك صلاحية فتح هذا الملف أو لم يعد متاحًا",
   "ws25.edu.plan_evidence.3": "يُقبل الصور وملفات PDF فقط",

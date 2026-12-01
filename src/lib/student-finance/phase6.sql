@@ -251,7 +251,7 @@ declare nm text; a jsonb:=coalesce(new.after_data,'{}'); b jsonb:=coalesce(new.b
  case new.action
   when 'obligation_create' then t:='إنشاء المستحقات المالية'; m:='أُنشئت '||case when a->>'kind'='transport' then 'رسوم النقل' else 'الرسوم الدراسية' end||' للطالب '||nm||' للعام الدراسي '||coalesce((select name from academic_years where id=ob.year_id),'')||'.';
    k:='sf_new:'||new.student_id||':'||coalesce(ob.year_id::text,'')||':'||coalesce(a->>'kind','');
-  when 'discount_apply' then t:=case when a->>'discount' like '%الإخوة%' then 'تطبيق خصم الإخوة' else 'تطبيق خصم' end;
+  when 'discount_apply' then t:=case when a->>'discount' like '%الإ��وة%' then 'تطبيق خصم الإخوة' else 'تطبيق خصم' end;
    m:='طُبّق '||coalesce(a->>'discount','خصم')||' بمبلغ '||_sf_money((a->>'amount')::numeric)||' على '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||'.';
   when 'sibling_ineligible' then t:='إيقاف خصم الإخوة'; m:='توقف خصم الإخوة على '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||' لعدم استيفاء شروطه.';
   when 'discount_edit' then t:='تعديل خصم'; m:='عُد��ل الخصم على '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||' إلى '||_sf_money((a->>'amount')::numeric)||'.';

@@ -10,7 +10,7 @@ begin
   if _spec ? 'print' and jsonb_typeof(_spec->'print')<>'object' then raise exception 'إعدادات الطباعة غير صالحة'; end if;
   for f in select x from jsonb_array_elements(_spec->'sections') s, jsonb_array_elements(s->'fields') x loop
     if coalesce(f->>'key','')='' or coalesce(btrim(f->>'label'),'')='' then raise exception 'كل حقل يحتاج مفتاحًا وتسمية'; end if;
-    if f->>'key' !~ '^[a-z][a-z0-9_]{0,39}$' then raise exception 'مفتاح الحقل ��%» ��قبل حروفًا لاتينية صغيرة وأرقامًا فقط', f->>'label'; end if;
+    if f->>'key' !~ '^[a-z][a-z0-9_]{0,39}$' then raise exception 'مفتاح الحقل «%» يقبل حروفًا لاتينية صغيرة وأرقامًا فقط', f->>'label'; end if;
     if f->>'key' = any(keys) then raise exception 'مفتاح حقل مكرر: %', f->>'key'; end if;
     if f->>'type' not in ('text','textarea','date','datetime','number','select','goals','actions','recs','list','indicators') then raise exception 'نوع حقل غير معروف: %', f->>'type'; end if;
     if f->>'type'='select' and (jsonb_typeof(f->'options') is distinct from 'array' or jsonb_array_length(f->'options')<2) then raise exception 'حقل الاختيار «%» يحتاج خيارين على الأقل', f->>'label'; end if;

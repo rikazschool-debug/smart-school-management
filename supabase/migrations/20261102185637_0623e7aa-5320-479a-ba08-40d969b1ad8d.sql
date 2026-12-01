@@ -228,7 +228,7 @@ create or replace function public.start_timetable_revision(_id uuid) returns uui
 declare t record; nid uuid; begin
   select * into t from timetables where id=_id;
   if t is null or not can_manage_school(t.school_id) then raise exception 'غير مصرح'; end if;
-  if t.status <> 'published' then raise exception 'النسخ يكون من جدول منشور'; end if;
+  if t.status <> 'published' then raise exception 'النسخ يكون من ��دو�� منشور'; end if;
   select id into nid from timetables where based_on=_id and status='draft' limit 1;
   if nid is not null then return nid; end if;
   insert into timetables(school_id, year_id, term_id, name, based_on) values (t.school_id, t.year_id, t.term_id, t.name, _id) returning id into nid;

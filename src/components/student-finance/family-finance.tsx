@@ -81,7 +81,7 @@ export function FamilyFinance() { const tx = useT();
   );
 }
 
-/** Child page «البيانات المالي��»: the same sf_family row as the family accounts (current year + previous balances). */
+/** Child page «البيانات المالية»: the same sf_family row as the family accounts (current year + previous balances). */
 export function ChildFinance({ studentId }: { studentId: string }) { const tx = useT();
   const q = useFamilyFinance(null);
   if (q.isLoading) return <LoadingState />;

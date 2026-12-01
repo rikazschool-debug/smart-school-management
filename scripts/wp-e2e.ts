@@ -43,7 +43,7 @@ try {
   await admin.from("memberships").insert({ user_id: off.id, org_id: org, school_id: A, role: "teacher", is_active: true });
   const roles = (await owner.c.rpc("perm_roles_list", { _org: org })).data as any[];
   await owner.c.rpc("perm_assign", { _org: org, _user: off.id, _role: roles.find((r) => r.name === "مسؤول القبول والتسجيل")?.id, _assign: true, _school_ids: [A], _limit: null, _reason: "تكليف" });
-  const sv = await owner.c.rpc("ad_settings_save", { _org: org, _defaults: { [A]: off.id }, _school_map: { "قناديل الشرق": A }, _stage_map: null, _year: "1448" });
+  const sv = await owner.c.rpc("ad_settings_save", { _org: org, _defaults: { [A]: off.id }, _school_map: { "قناديل ��لشرق": A }, _stage_map: null, _year: "1448" });
   const offC = await off.c.rpc("ad_source_create", { _org: org, _name: "x" });
   const src = (await owner.c.rpc("ad_source_create", { _org: org, _name: "موقع المالكي" })).data as any;
   const x2 = await owner2.c.rpc("ad_source_list", { _org: org });

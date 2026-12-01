@@ -25,7 +25,7 @@ const S = must(await admin.from("schools").select("id").eq("org_id", org).single
 must(await admin.from("memberships").insert({ user_id: teacher.id, org_id: org, school_id: S, role: "teacher" }), "membership");
 const Y = must(await owner.c.from("academic_years").insert({ school_id: S, name: "1448/1449", start_date: "2026-08-01", end_date: "2027-07-31", is_current: true }).select("id").single(), "year")!.id;
 const ST = must(await owner.c.from("stages").insert({ school_id: S, name: "الثانوية" }).select("id").single(), "stage")!.id;
-const G = must(await owner.c.from("grades").insert({ school_id: S, stage_id: ST, name: "أول" }).select("id").single(), "grade")!.id;
+const G = must(await owner.c.from("grades").insert({ school_id: S, stage_id: ST, name: "��ول" }).select("id").single(), "grade")!.id;
 const T1 = must(await owner.c.from("terms").insert({ school_id: S, year_id: Y, name: "الفصل الدراسي الأول", start_date: "2026-08-01", end_date: "2027-01-15" }).select("id").single(), "term")!.id;
 const T2 = must(await owner.c.from("terms").insert({ school_id: S, year_id: Y, name: "الفصل الدراسي الثاني", start_date: "2027-01-16", end_date: "2027-07-31" }).select("id").single(), "term2")!.id;
 const SEC = must(await owner.c.from("sections").insert({ school_id: S, grade_id: G, year_id: Y, term_id: T1, name: "أ", capacity: 30 }).select("id").single(), "section")!.id;
