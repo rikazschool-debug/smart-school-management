@@ -38,7 +38,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('adm.task.due_soon','قرب موعد تكليف',array['assignee'],'admin_tasks','school','adm_tasks','scan','يومي','normal','task_id+due_date','adm_daily_reminders (18:00)','blocked','مغطى بالكامل بوظيفة قائمة'),
  ('adm.request.submitted','تقديم طلب إداري',array['requester','handler'],'admin_requests','school','adm_requests','trigger','فوري','normal','request_id','إشعار للمعالج قائم','registered',null),
  ('adm.request.stale','طلب إداري بلا معالجة',array['handler','principal'],'admin_requests','school','adm_requests','scan','كل 15 دقيقة','normal','request_id+day',null,'registered','فرصة جديدة'),
- ('adm.duty.changed','تغيير مناوبة',array['staff'],'duty_rosters','school','adm_duty_changes','trigger','فوري','normal','change_id','إشعار قائم عند الاستبدا��','registered',null),
+ ('adm.duty.changed','تغيير مناوبة',array['staff'],'duty_rosters','school','adm_duty_changes','trigger','فوري','normal','change_id','إشعار قائم عند الاستبدال','registered',null),
  ('adm.meeting.upcoming','اجتماع قادم',array['organizer','staff'],'meetings','school','adm_meetings','scan','يومي','normal','meeting_id+day','adm_daily_reminders','blocked','مغطى بوظيفة قائمة'),
  ('adm.doc.expiring','قرب انتهاء وثيقة مدرسية',array['principal','owner'],'org_docs','shared','org_docs','scan','يومي','normal','doc_id+expiry',null,'registered',null),
  ('fin.payment.recorded','تسجيل عملية سداد',array['accountant','principal'],'student_finance','school','sf_collections','trigger','فوري','sensitive','collection_id','إشعار ولي الأمر قائم','registered','إشعار داخلي فقط؛ لا مبالغ في النص'),

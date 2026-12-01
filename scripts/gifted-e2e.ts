@@ -107,7 +107,7 @@ async function main() {
   const rv = (lst.find((p) => p.id === P).rev as number) + 1;
   const shrink = await co.c.rpc("gt_plan_save", { _school: S, _id: P, _rev: rv, _p: { ...plan, goals: [goal] } }); check("goals cannot be removed after start", !!shrink.error);
   const noRes = await co.c.rpc("gt_plan_act", { _id: P, _rev: rv, _action: "close", _note: "" }); check("close needs result", !!noRes.error);
-  check("plan closed with result", !(await co.c.rpc("gt_plan_act", { _id: P, _rev: rv, _action: "close", _note: "تحقق الهدف الأ��ل لسارة، والثاني مستمر" })).error);
+  check("plan closed with result", !(await co.c.rpc("gt_plan_act", { _id: P, _rev: rv, _action: "close", _note: "تحقق الهدف الأول لسارة، والثاني مستمر" })).error);
   const cp = await co.c.rpc("gt_plan_copy", { _id: P }); const cpRow = ((await co.c.rpc("gt_plan_list", { _school: S })).data as any[]).find((p) => p.id === cp.data);
   check("copy has no students or follow-ups", !!cpRow && cpRow.status === "draft" && !cpRow.students.length && !cpRow.followups.length, cpRow);
   const ms = await co.c.rpc("gt_measure_save", { _school: S, _student: st[0].id, _p: { name: "مقياس تجريبي", issuer: "جهة اختبار", taken_on: today, result: "مرتفع", verified: true } }); check("coord records measure", !ms.error, ms.error);

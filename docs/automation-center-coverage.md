@@ -36,7 +36,7 @@
 | base_tools | خدمات الموظف الذاتية (`bt_my_employment`) | school | مستثنى | — | خدمات ذاتية |
 | base_tools | الجدول المدرسي (`bt_schedule`) | school | مستثنى | — | عرض فقط |
 | base_tools | الملف الشخصي والإشعارات (`personal_info`) | school | مستثنى | — | إعدادات شخصية |
-| collaboration | المجتمع المهني (`co_community_info`) | school | مس��ثنى | — | محتوى بلا أحداث تشغيلية |
+| collaboration | المجتمع المهني (`co_community_info`) | school | مستثنى | — | محتوى بلا أحداث تشغيلية |
 | collaboration | المكتبة الرقمية (`co_library_info`) | school | مستثنى | — | محتوى بلا أحداث تشغيلية |
 | comm_hub | التعاميم (البوابة) (`hub_circulars_info`) | school | مستثنى | — | يغطيه حدث نشر التعميم |
 | comm_hub | الاجتماعات (البوابة) (`hub_meetings`) | school | مستثنى | `bc.meeting.upcoming` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
@@ -133,7 +133,7 @@
 | تأخر تنفيذ الصيانة (`mt.request.late`) | maint_school | `mt_requests` | existing_job | يومي | normal | request_id+day | mt_alerts_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | قرب انتهاء وثائق المركبة (`mt.bus.docs_expiring`) | maint_bus | `mt_buses` | existing_job | يومي | normal | bus+doc+expiry | mt_alerts_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | محادثة جديدة (`comm.conversation.new`) | bt_chat_direct | `conversations` | trigger | فوري | restricted | conversation_id | إشعار الرسائل القائم | مغطى بوظيفة قائمة / ممنوع — محتوى المحادثات خاص؛ لا أتمتة |
-| تأخر الرد على محادثة عميل (`cs.reply.late`) | customer_service | `wa_conversations` | existing_job | كل 15 دقيقة | sensitive | conversation+window | support_sla_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
+| تأخر الرد على محادثة عميل (`cs.reply.late`) | customer_service | `wa_conversations` | existing_job | كل 15 دقيقة | sensitive | conversation+window | support_sla_tick | مغطى بوظيفة قا��مة / ممنوع — مغطى بوظيفة قائمة |
 | تأخر الرد على تذكرة (`sup.ticket.late_reply`) | support | `support_tickets` | existing_job | كل 15 دقيقة | normal | ticket+window | support_sla_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | تأخر حل التذكرة (`sup.ticket.late_resolve`) | support | `support_tickets` | existing_job | كل 15 دقيقة | normal | ticket+window | support_sla_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | تسجيل حالة صحية (`health.event.recorded`) | health | `health_events` | trigger | فوري | restricted | event_id | — | مغطى بوظيفة قائمة / ممنوع — بيانات صحية؛ لا أتمتة |
@@ -182,7 +182,7 @@
 | تكرار الغياب أو التأخر (`att.student.repeated`) | attendance | `attendance_days` | scan | حسب جدولة القاعدة | sensitive | student+ISO week | — | مرتبط ومختبَر — للإدارة والمرشد فقط؛ لا إشعار للأسرة |
 | غياب أو تأخر موظف (`hr.attendance.absent`) | hr_attendance | `hr_att_days` | scan | حسب جدولة القاعدة (اليوم السابق) | restricted | employee+date | — | مرتبط ومختبَر |
 | طلب إجازة متأخر الاعتماد (`hr.leave.pending_long`) | hr_leave | `hr_leave_requests` | scan | حسب جدولة القاعدة | restricted | request+requested_at | — | مرتبط ومختبَر — لا يكرر إشعار تقديم الطلب القائم |
-| ترشيح موهوب بانتظار القرار (`gifted.nomination`) | gifted_care | `gt_nominations (الحالة فقط)` | scan | يومي | restricted | nomination+status+week | — | مرتبط ومختبَر — متابعة الحالة فقط: رقم ا��ترشيح وحالته ومدة الانتظار — بلا اسم أو مجالات أو مؤشرات؛ لا يصل للأسرة |
+| ترشيح موهوب بانتظار القرار (`gifted.nomination`) | gifted_care | `gt_nominations (الحالة فقط)` | scan | يومي | restricted | nomination+status+week | — | مرتبط ومختبَر — متابعة الحالة فقط: رقم الترشيح وحالته ومدة الانتظار — بلا اسم أو مجالات أو مؤشرات؛ لا يصل للأسرة |
 | عهدة عينية لم تُسترد (`hr.asset.unreturned`) | hr_assets | `hr_asset_custodies` | scan | أسبوعي | restricted | custody+week | — | مرتبط ومختبَر — عهدة مفتوحة لموظف انتهت خدمته أو لم يُقر بها خلال 7 أيام |
 | موعد تقييم الأداء (`hr.performance.due`) | hr_performance | `hr_pf_reviews + hr_pf_cycles` | scan | شهري | restricted | review+cycle+week | — | مرتبط ومختبَر — تقييمات مسندة لم تُرفع وقرب نهاية الدورة — الحالة والموعد فقط، بلا درجات |
 

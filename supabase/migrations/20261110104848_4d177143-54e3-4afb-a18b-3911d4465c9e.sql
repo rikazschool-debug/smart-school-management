@@ -130,7 +130,7 @@ declare c record; m record; begin
     if not _student_admin_ok(c.student_id, c.staff_user_id) then return 'هذه الجهة لم تعد ضمن إدارة مدرسة الطالب الحالية؛ المحادثة للقراءة فقط'; end if;
   elsif c.kind='student' then
     if auth.uid() <> c.staff_user_id then return 'مراسلة المعلم مباشرة متوقفة؛ المحادثة للقراءة فقط. تواصل مع إدارة المدرسة أو المرشد الطلابي'; end if;
-    if not _student_ok(c.student_id, c.staff_user_id) then return '��نت���ت العلاقة التعليمية بين المعلم والطالب؛ المحادثة للقراءة فقط'; end if;
+    if not _student_ok(c.student_id, c.staff_user_id) then return '��نت��ت العلاقة التعليمية بين المعلم والطالب؛ المحادثة للقراءة فقط'; end if;
   end if;
   if c.kind='direct' then
     if not coalesce((select staff_direct_enabled from comm_settings where school_id=c.school_id), true) and not can_manage_school(c.school_id) then return 'أوقفت الإدارة الرسائل الخاصة بين الموظفين؛ مجموعات العمل متاحة'; end if;

@@ -116,7 +116,7 @@ begin
        {"code":"o5","label":"مراعاة الفروق الفردية","look_for":"يقدّم دعمًا أو تحديًا مختلفًا حسب حاجات الطلاب، ولا يكتفي بمسار واحد للجميع."},
        {"code":"o6","label":"توظيف مصادر التعلم والتقنية","look_for":"يستخدم مصادر أو تقنية تخدم الهدف وتزيد مشاركة الطلاب، لا لمجرد العرض."}]},
      {"key":"evidence_more","label":"شواهد إضافية","type":"list","help":"وصف مختصر لما رُئي أو سُمع أو جُمع (مثل: عينة من أعمال الطلاب). لا تكتب أسماء طلاب."}]},
-   {"title":"نقاط القوة وفرص التحسين","fields":[
+   {"title":"نقاط القوة و��رص التحسين","fields":[
      {"key":"strengths","label":"نقاط القوة الملاحظة","type":"textarea","required":true,"example":"أسئلة التحقق من الفهم في منتصف الحصة كشفت خطأً شائعًا وعالجه المعلم مباشرة."},
      {"key":"improvements","label":"فرص التحسين","type":"textarea","required":true,"help":"مرتبطة بالمحور المتفق عليه وبالشواهد، دون أحكام عامة."},
      {"key":"feedback","label":"التغذية الراجعة المقدمة للمعلم","type":"textarea","required":true},
@@ -177,7 +177,7 @@ begin
   select * into v1 from sv_forms where org_id is null and key='program_eval' and version=1;
   insert into sv_forms(org_id, school_id, key, version, title, purpose, kind, source, spec, roles, acceptance, outputs, status, based_on, created_by, updated_by, published_at)
   values (null, null, 'program_eval', 2, 'تقييم البرنامج التدريبي', 'رأي المشارك في ملاءمة البرنامج وفرص التطبيق، بأسئلة منفصلة على مقياس واحد وتعليقات اختيارية. يقيس الرضا فقط، وهو منفصل عن الحضور والتعلم والتطبيق والأثر.',
-    v1.kind, src, spec, v1.roles, 'إجابة لكل سؤال من المقياس نفسه، أو «لا ينطبق»؛ التعل��قات اختيارية.', v1.outputs, 'published', v1.id, null, null, now());
+    v1.kind, src, spec, v1.roles, 'إجابة لكل سؤال من المقياس نفسه، أو «لا ينطبق»؛ التعليقات اختيارية.', v1.outputs, 'published', v1.id, null, null, now());
 
   foreach k in array array['support_visit','pd_plan','program_eval'] loop
     update sv_forms set status='archived', archived_at=now(), rev=rev+1 where org_id is null and key=k and version=1 and status='published';

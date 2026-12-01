@@ -76,7 +76,7 @@ try {
   check("variables rejected in family messages", (await tpl("غياب {{days}}", "att.student.repeated", ["guardian"])).ok === false);
 
   // ---------- 3. simulation is side-effect free ----------
-  const tLong = await task(day(-3), "تكليف متأخر أ"); const tDone = await task(day(-2), "تكليف متأخر ب"); await task(day(5), "تكليف غير متأخر");
+  const tLong = await task(day(-3), "تكليف متأخر أ"); const tDone = await task(day(-2), "تكليف متأخر ��"); await task(day(5), "تكليف غير متأخر");
   const before = { n: await cnt("notifications", "user_id", pr.id), j: await cnt("au_jobs", "org_id", org), o: await cnt("au_outbox", "org_id", org), t: await cnt("adm_tasks", "school_id", S), a: await cnt("au_audit", "org_id", org) };
   const sim = (await call(owner, "au_simulate_def", { _org: org, _event: "adm.task.overdue", _schools: [S], _def: def })).data;
   const after = { n: await cnt("notifications", "user_id", pr.id), j: await cnt("au_jobs", "org_id", org), o: await cnt("au_outbox", "org_id", org), t: await cnt("adm_tasks", "school_id", S), a: await cnt("au_audit", "org_id", org) };
