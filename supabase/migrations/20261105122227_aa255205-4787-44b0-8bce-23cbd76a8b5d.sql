@@ -6,7 +6,7 @@ do $$ declare d text; begin
   if d not like '%new.school_id is null%' then raise exception 'guard patch failed'; end if;
   execute d;
   for d in select pg_get_functiondef(p.oid) from pg_proc p where p.proname in ('hr_asset_hand','hr_asset_close') and p.pronamespace='public'::regnamespace loop
-    d := replace(d, $q$perform _notify(e.user_id,'عهدة جديدة بانتظار إقرارك','استلمت: '||a.name,'/app/my-employment','asset:'||nid)$q$, $q$perform _notify(e.user_id,a.school_id,'hr','عهدة جديدة بانتظار إقرارك','استلمت: '||a.name,'/app/my-employment','asset:'||nid)$q$);
+    d := replace(d, $q$perform _notify(e.user_id,'عهدة جديدة بانتظار إقرارك','استلمت: '||a.name,'/app/my-employment','asset:'||nid)$q$, $q$perform _notify(e.user_id,a.school_id,'hr','عهدة جد��دة بانتظار إقرارك','استلمت: '||a.name,'/app/my-employment','asset:'||nid)$q$);
     execute d;
   end loop;
 end $$;

@@ -111,7 +111,7 @@
 
 - `perm_roles`, `perm_role_grants`, `perm_assignments`, `perm_overrides`, `perm_log`؛ الفحص `perm_allows(_school,_section,_action)` = `_perm_base` + منح − منع.
 - تفعيل الأقسام لكل منظمة: `org_sections` + `section_enabled(_org,_section)` (الافتراضي مفعّل)، سجل `org_section_log`.
-- ��لمالك: `is_org_owner`؛ مدير المنصة: `platform_admins`.
+- المالك: `is_org_owner`؛ مدير المنصة: `platform_admins`.
 - الواجهة: `src/components/perm-tree.tsx` (شجرة واحدة لكل محرر).
 
 ### 1.10 الخدمات المركزية والخلفية
@@ -217,7 +217,7 @@
 | التزامن | `SKIP LOCKED` + `pg_try_advisory_xact_lock(hash(org))` لمنع تشغيلين متداخلين للمنظمة نفسها |
 | إعادة المحاولة | تأخير أُسّي 1، 5، 30 دقيقة، أقصى 3 محاولات |
 | DLQ | `status='dead'` بعد آخر محاولة + إشعار مدير النظام مرة واحدة يوميًا |
-| التعارضات والأولويات | `priority` على القاعدة؛ قاعدة واحدة لكل (حدث، كيان، إجراء، مستلم) خلال نافذة `cooldown` |
+| التعارضات والأولويات | `priority` على القاعدة؛ قاعدة واحدة لكل (حدث، كيان، إجراء�� مستلم) خلال نافذة `cooldown` |
 | منع الحلقات | أحداث يولدها المحرك تحمل `origin='automation'` و`depth`؛ الحد الأقصى depth = 2، ولا تُطابَق القواعد على أحداث المحرك في المرحلة الأولى أصلًا |
 | الإصدارات | `au_rule_versions` غير قابلة للتعديل بعد الاعتماد؛ التعديل = مسودة جديدة؛ التنفيذ يقرأ النسخة المعتمدة المثبتة في الوظيفة |
 | الإيقاف الطارئ | `au_settings.kill_switch` لكل منظمة + مفتاح منصة؛ يفحصه `automation_tick` وكل وظيفة قبل التنفيذ |

@@ -848,7 +848,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 | Multi-account browser journeys, Excel/PDF opening, published-site checks | Not done in this batch | — |
 
 ## 2026-11-08 — Events section forms (B8)
-- Four fixed section forms in «إعدادات النماذج» (trips, general events, courses, registration requests); draft → publish; auto-applied to new items; versions bound per item/course; explicit previewed update; school customization via evt_forms.customize; audit log.
+- Four fixed section forms in «إع��ادات النماذج» (trips, general events, courses, registration requests); draft → publish; auto-applied to new items; versions bound per item/course; explicit previewed update; school customization via evt_forms.customize; audit log.
 - Evidence: scripts/evt-forms-e2e.ts 38/38; evt-e2e 75/75; evt-closure-e2e 43/43; perm7-e2e 20/20; browser journey (owner, desktop + 390px) 13/13: publish «وسيلة النقل» → new trip shows it → answer saved and shown in details.
 - Open: perm6-e2e check 3 (role templates lack evt_* sections) predates this change.
 
@@ -1170,7 +1170,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - org_contractors.community_partner (od_save_contractor/od_list)؛ شارة «موثوق» في البطاقة؛ نموذج إدخال بأقسام وتبويبات علوية جديدة. الدليل: /tmp/browser/fm/od.py (رفض الحفظ الفارغ، إضافة متعهد بالعلام�� وظهور الشارة).
 
 ## 2026-11-17 — prompt-465: حذف قسم صورة المبنى
-- أزيل عرض صورة المبنى ورفعها من الخريطة المدرسية، دون حذف الملفات المحفوظة أو تغيير بيانات المباني والغرف والصلاحيات.
+- أزيل عرض صورة المبنى ورفعها من الخريطة المدرسية�� دون حذف الملفات المحفوظة أو تغيير بيانات المباني والغرف والصلاحيات.
 - منفّذ ومختبَر: 5 اختبارات قواعد الخريطة؛ رحلة قراءة بحساب المالك الاصطناعي تثبت غياب الصورة وأداة الرفع وبقاء إضافة الغرفة وتعديل بيانات المبنى. الدليل: /tmp/browser/fm465/check_map.py وmap.png؛ build OK.
 
 ## 2026-11-17 — Mobile login overlay, review only
@@ -1366,7 +1366,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - automation-registry-e2e 39/39، automation-e2e 30/30، admin-e2e 51/51، تشغيل cron فعلي ناجح. لا قاعدة مفعّلة.
 
 ## 2026-11-26 — مركز الأتمتة: المرحلة الرابعة (الربط) — اختبار فقط
-- 16 حدثًا مرتبطًا ومختبَرًا (3 فورية)، 9 إجراءات جاهزة، 11 نوع تشغيل، مراقبة الوظائف القائمة، إعدادات فترات الهدوء والحد��د. عامل مركزي rikaz-automation كل دقيقة على الاختبار.
+- 16 حدثًا مرتبطًا ومختبَرًا (3 فورية)، 9 إجراءات جاهزة، 11 نوع تشغيل، مراقبة الوظائف القائمة، إعدادات فترات الهدوء والحدود. عامل مركزي rikaz-automation كل دقيقة على الاختبار.
 - automation-phase4-e2e 105/105، automation-e2e 30/30، automation-registry-e2e 39/39، admin-e2e 51/51. لا قاعدة مفعّلة. التفاصيل: docs/automation-center-phase4.md.
 
 ## مركز الأتمتة — استكمال المرحلة الرابعة (اختبار فقط، 2026-11-26)
@@ -1421,7 +1421,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - قنوات مركزية، مرآة قوالب WATI المعتمدة ومحررها، موافقة صريحة للتواصل، محاكاة فقط، إعادة تحقق قبل الإرسال، منع إعادة المحاولات غير المؤكدة، مراقبة بلا هواتف.
 - صيانة باصات MB- وإسنادها ومتابعتها، تطابق المعاينة المجمعة، PDF/Excel خادميان محفوظان وحماية تنزيل، مستند من نص القاعدة المعتمد، محرر مسارات بديلة، تنبيه بعد الحفظ لـ12 مصدرًا.
 - أدلة: E 61/61؛ رحلة متصفح مسجلة الدخول 15/15؛ 42 اختبار Vitest؛ automation 30، registry 42، D 50، phase4 105، phase4b 67، phase5 50، phase6 82، B 67، B2 39، B3 54، C/C2 كل منهما45؛ المطابقة المالية12,668 بلا اختلاف. الملفات تحت عاملين1.275s؛ لا اختبارات إرسال حي.
-- غير مغلق: تشغيل عامل الملفات آليًا ينتظر إعداد اختبار مصرحًا به؛ المرفقات، هوية ملفات الخادم الكاملة والتفاعل الفوري لكل المصادر غير مكتملة. الملاحظات الأمنية السابقة1451 ليست محل هذه الجولة. التفاصيل: docs/automation-platform-phase-e.md؛ مصفوفة التغطية مولدة من السجل الحالي.
+- غير مغلق: تشغيل عامل الملفات آليًا ينتظر إعداد اختبار مصرحًا به؛ المرفقات، هوية ملفات الخادم الكاملة والتفاعل الفوري لكل المصادر غير مكتملة. ال��لاحظات الأمنية السابقة1451 ليست محل هذه الجولة. التفاصيل: docs/automation-platform-phase-e.md؛ مصفوفة التغطية مولدة من السجل الحالي.
 - لم يُلمس الإنتاج أو النشر أو الأسرار أو WATI أو المهام الـ13 أو `_sf_balance`، ولا إرسال خارجي أو قواعد حقيقية نشطة؛ لم تبدأ F.
 
 ## 2026-11-27 — تحسين قائمة مركز الأتمتة (واجهة فقط)
@@ -1496,7 +1496,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - Nov 30: year-transition-e2e 19/19; promo-e2e 12/12 (checks 7/9 updated to the deferred-close rule, guardian-link fixture fixed); school-years 12/12; withdraw 13/13; offered-grades 8/8. Branch gating switched to schools.kind. UI not browser-tested.
 - Nov 30: year-transition 23/23 (server past-year + branch checks), sf-years 14/14 (carry-over re-run), rls 96/96, homework 37/37, promo 12/12, school-years 12/12, withdraw 13/13, offered-grades 8/8; schools-e2e #7 pre-existing.
 ## 2026-11-30 — مراجعة تحديث VPS بعد اللغة والأعوام
-- متابعة صور الإنتاج: ظهرت مفاتيح `header.home` و`sf.*` و`ws25.*`، وبقيت القوائم عربية بعد تبديل الاتجاه. قواميسها صحيحة في المصدر، لكن `sideEffects: false` يسمح بحذف تسجيل القواميس ذات الاستيراد الجانبي في بناء الإنتاج. حُصر استثناء tree shaking بملفات `src/i18n/*.ts` فقط، وأضيف اختبار يجمع نسخة مصغرة فعلية ويقارن أكثر من 17 ألف مفتاح وتنقل اللغة عربي/إنجليزي/عربي في عملية مستقلة، بما فيها عناوين الأدوار والقوائم المحسوبة. عُرّبت تسمية إعدادات مقسم؛ لا ترحيلات أو بيانات أو صلاحيات أو تغييرات خادم ضمن التصحيح.
+- متابعة صور الإنتاج: ظهرت مفاتيح `header.home` و`sf.*` و`ws25.*`، وبقيت القوائم عربية بعد تبديل الاتجاه. قواميسها صحيحة في المصدر، لكن `sideEffects: false` يسمح بحذف ��سجيل القواميس ذات الاستيراد الجانبي في بناء الإنتاج. حُصر استثناء tree shaking بملفات `src/i18n/*.ts` فقط، وأضيف اختبار يجمع نسخة مصغرة فعلية ويقارن أكثر من 17 ألف مفتاح وتنقل اللغة عربي/إنجليزي/عربي في عملية مستقلة، بما فيها عناوين الأدوار والقوائم المحسوبة. عُرّبت تسمية إعدادات مقسم؛ لا ترحيلات أو بيانات أو صلاحيات أو تغييرات خادم ضمن التصحيح.
 - فشل فحص main بعد نجاح PR بسبب توقيت غير ثابت في اختبار جسر البصمة: عند المللي ثانية 950، قطع توقيت ADMS إلى الثانية وضع الحركة قبل حد التفعيل بـ50ms، فرفضها الحارس كما ينبغي. أُعيد إنتاج الفشل محليًا؛ صُحح الاختبار فقط ليغطي 0/899/900/950/999ms بحركة تقع فعلًا بعد التفعيل. بقي اختبار رفض الحركة السابقة للحد ومنطق الجسر دون تعديل. لا أثر على إعدادات الأجهزة أو السجلات أو الخدمات.
 - اكتُشف فرق بيئة موجود قبل النشر: خدمة push_worker وجداول push_* وتعديلات واجهتَي المحادثات والدليل وسياسة صور المحادثات، خارج سجل تطبيق الويب. حُفظت بصمات 61 كائنًا إضافيًا وثلاثة تغييرات و101 امتياز قائم في وصف إنتاج مقيد؛ لا DDL أو أسرار في الوصف. المقارنة ترفض أي تغيير جديد أو تعارض مع مصدر التطبيق، ولا تتجاهل فروقًا ��ير مسجلة. دور الاستعادة المؤقت NOLOGIN بلا كلمة مرور أو صلاحيات إدارية أو عضويات؛ لا تعديل للدور أو الخدمة الحقيقيين. أضيفت 11 حالة حراسة لهذا الحد.
 - فحص الق��اءة الفعلي بدأ من إنتاج `7aafe24e` (763 ترحيلة) مقابل GitHub `f2b9e512`، ثم جرى إدخال الاستبدال المعتمد `946d908e` دون فقد عمل المراجعة. التطبيق والخدمات سليمة؛ بقي الإنتاج دون تغيير أثناء التجهيز.

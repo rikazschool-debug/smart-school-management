@@ -600,7 +600,7 @@ const ar: Dict = {
   "hr.emp.select": "تحديد {name}",
   "hr.emp.teacherRec": "سجل معلم",
   "hr.ext.desc": "لكل امتداد علم تفعيل مستقل بقرار المالك. الامتداد الموقوف لا يظهر لأحد ولا تعمل عملياته.",
-  "hr.ext.enableReason": "سبب ال��فعيل",
+  "hr.ext.enableReason": "سب�� ال��فعيل",
   "hr.ext.lastDecision": "آخر قرار: {by} — {reason}",
   "hr.ext.name.housing": "السكن",
   "hr.ext.name.insurance": "التأمين الطبي",

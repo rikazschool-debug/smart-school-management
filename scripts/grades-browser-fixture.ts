@@ -72,7 +72,7 @@ async function setup() {
   const P = must(await pr.c.rpc("gb_save_period", { _id: null, _d: { school_id: S, year_id: year.id, term_id: term.id, name: "الفترة الأولى", entry_start: day(-3), entry_end: day(10) } }), "period");
   const G = must(await te.c.rpc("gb_open", { _course: course.id, _period: P }), "open");
   mkdirSync(DIR, { recursive: true });
-  const head = [["قالب رصد"], [], ["المعرّف", "الطالب", "أعمال (من 50)", "اختبار (من 100)"]];
+  const head = [["قالب رصد"], [], ["ال��عرّف", "الطالب", "أعمال (من 50)", "اختبار (من 100)"]];
   xlsx(`${DIR}/import-ok.xlsx`, [...head, [st[1].id, names[1], 45, 88], [st[2].id, names[2], 30, "غ"]]);
   xlsx(`${DIR}/import-bad.xlsx`, [...head, [st[1].id, names[1], 45, 88], [st[1].id, names[1], 40, 80], ["00000000-0000-0000-0000-000000000000", "طالب غريب", 10, 10], [st[2].id, names[2], 70, 50]], "D5");
   const fx = { run, pw, org, school: S, gradebook: G, period: P, students: st.map((s) => s.id), names, users: Object.fromEntries(Object.entries({ owner, te, dh, pr, gu, stu }).map(([k, v]) => [k, { email: v.email, id: v.id }])) };

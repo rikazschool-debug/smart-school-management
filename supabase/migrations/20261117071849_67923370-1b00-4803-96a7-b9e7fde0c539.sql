@@ -213,7 +213,7 @@ declare g sv4_programs; begin select * into g from sv4_programs where id=_id for
 create or replace function private.sv4_session_save(_program uuid, _id uuid, _p jsonb) returns uuid language plpgsql security definer set search_path=public as $$
 declare g sv4_programs; s sv4_sessions; st timestamptz:=(_p->>'starts_at')::timestamptz; en timestamptz:=(_p->>'ends_at')::timestamptz; nid uuid; begin
  select * into g from sv4_programs where id=_program; if g.id is null or not private._sv4_prog_manage(g.school_id) or g.status in ('closed','cancelled') then raise exception 'لا تملك إدارة جلسات هذا البرنامج'; end if;
- if st is null or en is null or en<=st or en-st>interval '12 hours' then raise exception 'وقت الجلسة غير صالح (حتى 12 ساع��)'; end if;
+ if st is null or en is null or en<=st or en-st>interval '12 hours' then raise exception 'وقت الجلسة غير صالح (حتى 12 ساعة)'; end if;
  if _id is null then insert into sv4_sessions(program_id,starts_at,ends_at,location) values(_program,st,en,nullif(trim(_p->>'location'),'')) returning id into nid;
  else select * into s from sv4_sessions where id=_id and program_id=_program for update; if s.id is null or s.status<>'scheduled' then raise exception 'الجلسة غير متاحة'; end if;
   if s.rev is distinct from (_p->>'rev')::int then raise exception 'تغيّرت النسخة؛ أعد التحميل'; end if;
@@ -308,7 +308,7 @@ declare o sv4_outcomes; g sv4_programs; mgr boolean; imp text:=coalesce(_p->>'im
   update sv4_outcomes set evidence=trim(_p->>'evidence'),note=nullif(trim(_p->>'note'),''),state='submitted',submitted_at=now(),rev=rev+1 where id=_id;
  elsif o.kind='learning' then if not mgr or o.user_id=auth.uid() or length(trim(coalesce(_p->>'post','')))<1 then raise exception 'تسجيل نتيجة أداة التعلم لإدارة البرنامج'; end if;
   update sv4_outcomes set pre=nullif(trim(_p->>'pre'),''),post=trim(_p->>'post'),note=nullif(trim(_p->>'note'),''),state='submitted',submitted_at=now(),rev=rev+1 where id=_id;
- else if not mgr or o.user_id=auth.uid() or imp not in ('not_measured','not_met','partial','met') or (imp<>'not_measured' and length(trim(coalesce(_p->>'evidence','')))<3) then raise exception 'إثبات الأثر يحتاج دليلًا ويسجله ال��خوّل'; end if;
+ else if not mgr or o.user_id=auth.uid() or imp not in ('not_measured','not_met','partial','met') or (imp<>'not_measured' and length(trim(coalesce(_p->>'evidence','')))<3) then raise exception 'إثبات الأثر يحتاج دليلًا ويسجله المخوّل'; end if;
   update sv4_outcomes set impact=imp,evidence=nullif(trim(_p->>'evidence'),''),note=nullif(trim(_p->>'note'),''),state='submitted',submitted_at=now(),rev=rev+1 where id=_id; end if;
  perform private._sv_ev(g.org_id,g.school_id,'sv4_program',g.id,'outcome_submit',jsonb_build_object('outcome',_id,'kind',o.kind)); end $$;
 create or replace function private.sv4_outcome_verify(_id uuid, _rev int, _note text) returns void language plpgsql security definer set search_path=public as $$

@@ -567,7 +567,7 @@ insert into au_job_catalog(job,section,purpose,recipients,settings,manage,reason
  ('rikaz-hr-contract-alerts','الموارد البشرية','قرب انتهاء العقود','الموارد البشرية والموظف','hr_settings','candidate','إشعارات فقط لكنها بيانات مقيدة'),
  ('rikaz-hr-doc-alerts','الموارد البشرية','قرب انتهاء وثائق الموظفين','الموارد البشرية والموظف','hr_doc_types','candidate','إشعارات فقط لكنها بيانات مقيدة'),
  ('rikaz-hr-insurance-alerts','الموارد البشرية','تنبيهات التأمين الطبي','الموارد البشرية','hr_in_policies','candidate','إشعارات فقط'),
- ('rikaz-sanad-alerts','المالية','تنبيهات السندات والتحو��لات بانتظار المراجعة','المحاسبون ومدير النظام','sf_*','later','مسار مالي معتمد — لا نقل دون اعتماد المالية'),
+ ('rikaz-sanad-alerts','المالية','تنبيهات السندات والتحويلات بانتظار المراجعة','المحاسبون ومدير النظام','sf_*','later','مسار مالي معتمد — لا نقل دون اعتماد المالية'),
  ('rikaz-sf-due','المالية','تذكير الأسر بالمستحقات (08:30 الرياض)','أولياء الأمور','إعدادات الرسوم','keep','رسائل للأسر وقد تمر بواتساب — خارج نطاق المحرك'),
  ('rikaz-homework-tick','الواجبات والدعم','نشر الواجبات وتذكيرها، مهل الدعم، التقييم الشهري، متابعة الاجتماعات، وتشغيل المحرك','الطلاب والأسر والموظفون','homework, support, ev_settings','keep','يغيّر حالات الواجبات والتذاكر — ويبقى مسار احتياط لتشغيل المحرك'),
  ('rikaz-automation','مركز الأتمتة','العامل المركزي للمحرك','حسب القواعد المعتمدة','au_settings','engine','قفل تشغيل واحد يمنع ازدواج التنفيذ مع المهمة كل 15 دقيقة')
@@ -620,7 +620,7 @@ insert into au_variables(event_code,key,label,type,options,source) values
  ('people.student.placed','section','الشعبة','uuid',null,'enrollments.section_id'),
  ('people.student.transferred','school','المدرسة','uuid',null,'enrollments.school_id'),
  ('people.student.transferred','section','الشعبة الجديدة','uuid',null,'enrollments.section_id'),
- ('people.student.transferred','from_section','الشعبة السابقة','uuid',null,'enrollments (ended)'),
+ ('people.student.transferred','from_section','الشعب�� السابقة','uuid',null,'enrollments (ended)'),
  ('edu.results.published','kind','النوع','status','{homework,test}','homework.kind'),
  ('edu.results.published','published_count','عدد النتائج المنشورة','number',null,'homework_grades'),
  ('edu.results.published','avg_pct','متوسط النسبة','percent',null,'homework_grades.score / max_score'),

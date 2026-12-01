@@ -149,7 +149,7 @@ try {
   const md = (await rec.c.rpc("hr_att_emp_days", { _emp: M, _from: "2026-11-03", _to: "2026-11-03" })).data;
   check("punches from different sources within 2 min are both kept", day(md, "2026-11-03")?.punches === 2 && day(md, "2026-11-03")?.duplicates === 0, day(md, "2026-11-03"));
   // location is always verified (details in scripts/hr-loc-assets-e2e.ts)
-  const loc = await emp.c.rpc("hr_att_self_punch", { ...L("m2"), _lat: 24.73 }); check("mobile punch outside the school range refused", has(loc, "خارج نطاق"), loc.error);
+  const loc = await emp.c.rpc("hr_att_self_punch", { ...L("m2"), _lat: 24.73 }); check("mobile punch outside the school range refused", has(loc, "خار�� نطاق"), loc.error);
   // contract alerts: explicit decision recorded as explicit
   await owner.c.rpc("hr_settings_save", { _org: org, _days: [30, 7], _notify_employee: false });
   const sa = await owner.c.rpc("hr_settings_set_alerts", { _org: org, _active: true, _reason: "قرار المالك" }); if (sa.error) console.log("sa err", sa.error);
