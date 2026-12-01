@@ -67,7 +67,7 @@ language sql immutable set search_path=public as $$
  ('au_control','مركز الأتمتة — المراجعة والتحكم',3,'activate','تفعيل القواعد (مدير المدرسة أو الوكيل فقط)',4),
  ('au_control','مركز الأتمتة — المراجعة والتحكم',3,'pause','إيقاف القواعد',5),
  ('au_control','مركز الأتمتة — المراجعة والتحكم',3,'rerun','إعادة تشغيل القواعد',6),
- ('au_control','مركز الأتمتة — المراجعة والتحكم',3,'retry','إعادة محاولة العمليات الفاشلة',7)
+ ('au_control','مركز الأتمتة — المراجعة والتحكم',3,'retry','إعادة محاولة العمليات الف��شل��',7)
 $$;
 
 alter function public.perm_catalog() rename to _perm_catalog_v21;

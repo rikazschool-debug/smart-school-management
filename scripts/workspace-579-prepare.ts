@@ -47,7 +47,7 @@ must(await owner.rpc('sf_setup_save',{_school:B,_kind:'price',_p:{year_id:BY.cur
 must(await owner.rpc('sf_create_tuition',{_student:G,_year:BY.current}),'graduate tuition');
 must(await owner.rpc('promo_apply',{_school:B,_from_year:BY.current,_to_year:BY.next,_items:[{student:G,action:'graduate'}]}),'graduate decision');
 must(await owner.rpc('school_year_approve',{_school:B,_year:BY.next}),'graduate approval');
-must(await owner.rpc('sf_carry_apply',{_org:fx.org,_from:'2026/2027',_to:'2027/2028',_schools:[B],_students:[G],_dirs:['debit'],_request_key:crypto.randomUUID(),_reason:'رصيد خريج اختباري'}),'graduate carry');
+must(await owner.rpc('sf_carry_apply',{_org:fx.org,_from:'2026/2027',_to:'2027/2028',_schools:[B],_students:[G],_dirs:['debit'],_request_key:crypto.randomUUID(),_reason:'رصيد خريج اخت��اري'}),'graduate carry');
 const gr=must(await owner.rpc('sf_report',{_school:B,_year:BY.next}),'graduate roster').students.find((r:any)=>r.id===G);
 check('graduated debtor visible without new fees',gr?.student_status==='graduated'&&Number(gr.previous)===700&&(gr.obligations??[]).length===0);
 const C=must(await owner.rpc('org_school_save',{_org:fx.org,_id:null,_name:'مستودع القبول 579',_code:null,_city:'الرياض',_stage_type:null}),'branch');

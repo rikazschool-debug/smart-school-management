@@ -88,7 +88,7 @@ try {
 
   // frozen text
   const t1 = (await owner.c.rpc("hr_letter_templates", { _org: org })).data.find((t: any) => t.id === T1);
-  await owner.c.rpc("hr_letter_template_save", { _org: org, _id: T1, _p: { name: "تعريف بالعمل", kind: "employment", body: "نص جديد تمامًا {{employee_name}} {{ref_no}}", needs_review: true, employee_request: true, rev: t1.version } });
+  await owner.c.rpc("hr_letter_template_save", { _org: org, _id: T1, _p: { name: "تعريف بالع��ل", kind: "employment", body: "نص جديد تمامًا {{employee_name}} {{ref_no}}", needs_review: true, employee_request: true, rev: t1.version } });
   const me2 = (await emp.c.rpc("hr_letter_get", { _id: L1 })).data;
   const tv = (await admin.from("hr_letter_template_versions").select("version").eq("template_id", T1)).data!;
   check("template edit creates a version and leaves issued text unchanged", me2.body === me1.body && tv.length === 2, { tv: tv.length });

@@ -137,7 +137,7 @@ try {
 
   // per-org resource switch
   const offPr = await pr.c.rpc("api_resource_set", { _org: org, _resource: "students", _enabled: false, _reason: "اختبار" });
-  const off = await owner.c.rpc("api_resource_set", { _org: org, _resource: "students", _enabled: false, _reason: "إيقاف للاختبار" });
+  const off = await owner.c.rpc("api_resource_set", { _org: org, _resource: "students", _enabled: false, _reason: "إيقاف للاختبا��" });
   const offR = await call(k1.secret, "GET", ["students"]);
   const offS = await save({ scope_type: "schools", school_ids: [A], scopes: { students: { read: true } } });
   await owner.c.rpc("api_resource_set", { _org: org, _resource: "students", _enabled: true, _reason: "إعادة التفعيل" });

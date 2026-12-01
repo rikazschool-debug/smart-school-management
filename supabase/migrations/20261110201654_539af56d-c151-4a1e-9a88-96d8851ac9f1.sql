@@ -218,7 +218,7 @@ begin
   else raise exception 'نوع غير معروف'; end if;
   if st is null then raise exception 'السجل غير موجود'; end if;
   ed := _health_editor(st);
-  if ed is null or (ed='guardian' and src<>'guardian') then raise exception 'لا ي��كنك ��ذف هذا السجل'; end if;
+  if ed is null or (ed='guardian' and src<>'guardian') then raise exception 'لا يمكنك ��ذف هذا السجل'; end if;
   if _kind='condition' then update health_conditions set active=false, updated_at=now() where id=_id;
   else update health_meds set active=false, updated_at=now() where id=_id; end if;
   perform _health_log(_health_school(st),st,_kind||'_remove',jsonb_build_object('id',_id,'by',ed));

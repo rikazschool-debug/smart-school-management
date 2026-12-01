@@ -91,7 +91,7 @@ try {
   check("run totals: 2 employees, net 12900", r.totals.employees === 2 && Number(r.totals.net) === 12900, r.totals);
   check("states start separate: draft / posting pending link / payment pending link", r.status === "draft" && r.posting_status === "pending_link" && r.payment_status === "pending_link", r);
 
-  // owner records a finance link (synthetic) → pay advance with reference → recompute deducts installment
+  // owner records a finance link (synthetic) �� pay advance with reference → recompute deducts installment
   const sv = await owner.c.rpc("hr_pay_settings_save", { _org: org, _p: { finance_link: "ربط تجريبي — اختبار آلي", unpaid_leave_types: [], day_divisor: null } }); check("owner records finance link", !sv.error, sv.error);
   const noRef = await fin.c.rpc("hr_advance_act", { _id: AV, _rev: 2, _action: "pay", _ref: "", _reason: null }); check("payment confirmation needs a reference", has(noRef, "مرجع"), noRef.error);
   const pd = await fin.c.rpc("hr_advance_act", { _id: AV, _rev: 2, _action: "pay", _ref: "ADV-PAY-001", _reason: null }); check("advance disbursement confirmed with reference", !pd.error, pd.error);

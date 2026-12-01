@@ -182,7 +182,7 @@ begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into r from hr_perm_requests where id=_id for update;
   if not found or (select user_id from hr_employees where id=r.employee_id) is distinct from auth.uid() or not _hr_lv_self(r.employee_id) then raise exception 'غير موجود أو غير مصرح'; end if;
-  if r.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
+  if r.rev <> _rev then raise exception 'تغيّر الطلب�� حدّث الصفحة'; end if;
   if r.status not in ('pending_manager','pending_hr') then raise exception 'لا يُلغى طلب بُتّ فيه'; end if;
   update hr_perm_requests set status='cancelled', rev=rev+1, cancelled_by=auth.uid(), cancelled_at=now() where id=_id;
   perform _hr_log(r.org_id,'perm',_id,'cancel',null,null,null);
@@ -449,7 +449,7 @@ begin
         and (fr is null or r.date_to >= fr) and (t is null or r.date_from <= t);
     note := 'الاستئذان لا يغيّر الراتب ولا رصيد الإجازات دون سياسة معتمدة. الخروج المبكر والغياب بلا دقائق محسوبة لعدم ربطهما بوردية.';
   when 'R28' then
-    cols := '["الموظف","المبلغ","الأقساط","قيمة القسط","الحالة","الصرف","المسدد","المتبقي"]';
+    cols := '["الموظف","المبلغ","الأ��ساط","قيمة القسط","الحالة","الصرف","المسدد","المتبقي"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.full_name,a.amount,a.installments,a.installment_amount,a.status,coalesce(a.payment_status,'—'),x.paid,x.left_) order by a.requested_at desc),'[]'),
       jsonb_build_object('amount',coalesce(sum(a.amount) filter (where a.status='approved'),0),'paid',coalesce(sum(x.paid) filter (where a.status='approved'),0),'remaining',coalesce(sum(x.left_) filter (where a.status='approved'),0))
       into rows, tot from hr_advances a join hr_employees e on e.id=a.employee_id

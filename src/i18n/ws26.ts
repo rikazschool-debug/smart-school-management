@@ -89,7 +89,7 @@ const ar: Dict = {
   "ws26.classrooms_section_id.70": "العلاقة",
   "ws26.classrooms_section_id.71": "الحساب",
   "ws26.classrooms_section_id.72": "موثّقة",
-  "ws26.classrooms_section_id.73": "بانتظار التوثيق (لا يدخل الفصل)",
+  "ws26.classrooms_section_id.73": "بانتظ��ر التوثيق (لا يدخل الفصل)",
   "ws26.classrooms_section_id.74": "مرتبط",
   "ws26.classrooms_section_id.75": "بلا حساب",
   "ws26.classrooms_section_id.76": "لا يوجد أولياء أمور مرتبطون بطلاب هذا الفصل.",
@@ -537,7 +537,7 @@ const ar: Dict = {
   "ws26.guidance_cases.519": "الحالات",
   "ws26.guidance_cases.520": "لا يمكن فتح هذه الحالة",
   "ws26.guidance_cases.521": "الرابط غير صحيح أو لا تملك صلاحية الاطلاع عليها. لا تظهر الحالات إلا للموجّه المسؤول ومن فُوّض صراحة.",
-  "ws26.guidance_cases.522": "نتيجة الحالة: اكتب رقمًا — {p0}",
+  "ws26.guidance_cases.522": "نتي��ة الحالة: اكتب رقمًا — {p0}",
   "ws26.guidance_cases.523": "اختر رقم النتيجة من القائمة",
   "ws26.guidance_cases.524": "سبب الإغلاق",
   "ws26.guidance_cases.525": "سبب إعادة فتح الحالة",
@@ -1333,7 +1333,7 @@ const ar: Dict = {
   "ws26.homework_submissions.1316": "إرفاق ملف ملاحظات",
   "ws26.homework_list.1317": " · {p0} تصحيح سابق غير ظاهر",
   "ws26.homework_list.1318": " · متأخر {l}",
-  "ws26.homework_submissions.1319": "نشر نتائج الاختبارات المعتمدة",
+  "ws26.homework_submissions.1319": "نشر نتائ�� الاختبارات المعتمدة",
   "ws26.extra.late": " · متأخر",
 };
 

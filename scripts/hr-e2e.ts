@@ -67,7 +67,7 @@ try {
   // 5 teacher record with a login cannot attach to an employee without that login
   const d4 = await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "معلم ب", school_id: B, teacher_id: te2.id } });
   const d5 = await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "معلم ب", school_id: A, teacher_id: te2.id, user_id: t2.id } });
-  check("5 teacher login mismatch / wrong school refused", err(d4).includes("حساب د��ول") && err(d5).includes("لا يتبع"), [err(d4), err(d5)]);
+  check("5 teacher login mismatch / wrong school refused", err(d4).includes("حساب دخول") && err(d5).includes("لا يتبع"), [err(d4), err(d5)]);
   const e2 = (await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "معلم ب", school_id: B, teacher_id: te2.id, user_id: t2.id, national_id: "1111111111" } })).data as string;
   await owner.c.rpc("hr_self_access_set", { _emp: e2, _active: true });
   const e3 = (await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "موظف بلا دخول", school_id: A, teacher_id: teNo.id } })).data as string;

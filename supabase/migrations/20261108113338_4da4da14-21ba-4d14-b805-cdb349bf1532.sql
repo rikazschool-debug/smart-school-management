@@ -30,7 +30,7 @@ begin
     select * into c from person_display_names where org_id=o and norm=n;
     exit when c.src_id = NEW.id or _dn_same(c,uid,nid);
     if NEW.display_name_manual or tries > 3 then
-      raise exception 'الاسم المعرو�� غير متاح' using errcode='23505', hint = 'مقترح: '||_dn_suggest(o,NEW.display_name,uid,nid);
+      raise exception 'الاسم المعروض غير متاح' using errcode='23505', hint = 'مقترح: '||_dn_suggest(o,NEW.display_name,uid,nid);
     end if;
     NEW.display_name := _dn_suggest(o,NEW.display_name,uid,nid); tries := tries + 1;
   end loop;

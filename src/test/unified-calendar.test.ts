@@ -11,7 +11,7 @@ describe("unified calendar merge", () => {
     expect(r[0]!.link).toBe("/app/admin/meetings/m1");
   });
   it("shows an org meeting returned for two branches only once", () => {
-    const m = { kind: "meeting", id: "m1", title: "اجتماع", day: "2026-11-10", start_time: null, end_time: null, status: "scheduled", link: "x" };
+    const m = { kind: "meeting", id: "m1", title: "اجت��اع", day: "2026-11-10", start_time: null, end_time: null, status: "scheduled", link: "x" };
     expect(mergeCalendar([], [m, { ...m }])).toHaveLength(1);
   });
 });

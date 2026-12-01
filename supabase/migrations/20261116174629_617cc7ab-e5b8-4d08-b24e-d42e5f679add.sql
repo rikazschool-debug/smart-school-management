@@ -8,7 +8,7 @@ DECLARE r edu_records; sid uuid; u uuid; sm text:=trim(coalesce(_p->>'summary','
   r := private._edu_case_lock(_id, ARRAY['open','following','closed']);
   IF length(sm) NOT BETWEEN 20 AND 1500 THEN RAISE EXCEPTION 'اكتب ملخصًا واضحًا لولي الأمر (20 حرفًا على الأقل)'; END IF;
   IF length(rc)>1500 THEN RAISE EXCEPTION 'التوصيات طويلة جدًا'; END IF;
-  IF coalesce((_p->>'confirm')::boolean,false) IS NOT TRUE THEN RAISE EXCEPTION 'أكّد أن النص لا يتضمن ملاحظات سرية أو تقارير تخصصية'; END IF;
+  IF coalesce((_p->>'confirm')::boolean,false) IS NOT TRUE THEN RAISE EXCEPTION 'أكّد أن النص لا يتضمن ملاحظات سر��ة أو تقارير تخصصية'; END IF;
   INSERT INTO edu_case_shares(record_id,school_id,student_id,summary,recommendations) VALUES(r.id,r.school_id,r.student_id,sm,rc) RETURNING id INTO sid;
   INSERT INTO edu_events(record_id,action,details) VALUES(r.id,'share_summary',jsonb_build_object('share_id',sid));
   FOR u IN SELECT DISTINCT g.user_id FROM student_guardians sg JOIN guardians g ON g.id=sg.guardian_id JOIN memberships m ON m.user_id=g.user_id AND m.school_id=r.school_id AND m.role='guardian' AND m.is_active AND NOT coalesce(m.branch_suspended,false)
