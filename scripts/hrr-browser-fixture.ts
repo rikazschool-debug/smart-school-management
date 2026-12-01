@@ -20,7 +20,7 @@ const run = Date.now(), pw = "Test-" + crypto.randomUUID();
 const users: Record<string, { id: string; email: string; c: any }> = {};
 for (const t of ["owner", "rc", "apr", "view"]) {
   const email = `hrrb-${t}-${run}@rikaz.test`;
-  await admin.auth.admin.createUser({ email, password: pw, email_confirm: true, user_metadata: { full_name: { owner: "مالكة التوظيف", rc: "م��ؤولة التوظيف", apr: "معتمدة التوظيف", view: "مطلعة التوظيف" }[t] } });
+  await admin.auth.admin.createUser({ email, password: pw, email_confirm: true, user_metadata: { full_name: { owner: "مالكة التوظيف", rc: "مسؤولة التوظيف", apr: "معتمدة التوظيف", view: "مطلعة التوظيف" }[t] } });
   const c = createClient(URL, PK, { auth: { persistSession: false, autoRefreshToken: false }, global: { fetch: shim(PK) as any } });
   const s = await c.auth.signInWithPassword({ email, password: pw }); if (s.error) throw s.error;
   users[t] = { id: s.data.user!.id, email, c };

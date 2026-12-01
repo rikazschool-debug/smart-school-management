@@ -31,7 +31,7 @@
 | المدارس | الطلاب والقبول | رسوم الطلاب والنقل | سندات القبض (`receipts`) | `/api/public/v1/receipts` | قراءة | `id` `school_id` `student_id` `collection_id` `number` `issued_at` | finance | السندات للقراءة فقط ولا تحذف |
 | المدارس | الطلاب والقبول | رسوم الطلاب والنقل | قوائم الرسوم المعتمدة (`fee_prices`) | `/api/public/v1/fee_prices` | قراءة | `id` `school_id` `year_id` `kind` `grade_id` `transport_type` `term1` `term2` `due1` `due2` `updated_at` | finance | القوائم المعتمدة فقط؛ المسودات لا تظهر |
 | المدارس | الطلاب والقبول | رسوم الطلاب والنقل | النقل المدرسي (`transport`) | `/api/public/v1/transport` | قراءة | `id` `school_id` `student_id` `year_id` `term` `transport_type` `bus_id` `starts` `active` `exempt` `updated_at` | finance |  |
-| المدارس | الشؤون التعليمية | الإعداد الأكاديمي | الأعوام الد��اسية (`academic_years`) | `/api/public/v1/academic_years` | قراءة | `id` `school_id` `name` `start_date` `end_date` `is_current` `updated_at` | — |  |
+| المدارس | الشؤون التعليمية | الإعداد الأكاديمي | الأعوام الدراسية (`academic_years`) | `/api/public/v1/academic_years` | قراءة | `id` `school_id` `name` `start_date` `end_date` `is_current` `updated_at` | — |  |
 | المدارس | الشؤون التعليمية | الإعداد الأكاديمي | الفصول الدراسية (`terms`) | `/api/public/v1/terms` | قراءة | `id` `school_id` `year_id` `name` `start_date` `end_date` `available` `updated_at` | — |  |
 | المدارس | الشؤون التعليمية | الإعداد الأكاديمي | المراحل (`stages`) | `/api/public/v1/stages` | قراءة | `id` `school_id` `name` `sort_order` `updated_at` | — |  |
 | المدارس | الشؤون التعليمية | الإعداد الأكاديمي | الصفوف (`grades`) | `/api/public/v1/grades` | قراءة | `id` `school_id` `stage_id` `name` `sort_order` `updated_at` | — |  |
@@ -78,7 +78,7 @@
 | الإدارة المركزية | الموارد البشرية | الإجازات | الإجازات (`hr_leaves`) | `/api/public/v1/hr_leaves` | قراءة | `id` `school_id` `employee_id` `type_id` `start_date` `end_date` `days` `status` `requested_at` `updated_at` | hr | الملاحظات وأسباب القرار لا تُتاح |
 | الإدارة المركزية | الموارد البشرية | الإجازات | أنواع الإجازات (`leave_types`) | `/api/public/v1/leave_types` | قراءة | `id` `name` `is_active` `updated_at` | hr |  |
 | الإدارة المركزية | الموارد البشرية | التوظيف | الوظائف الشاغرة (`hr_vacancies`) | `/api/public/v1/hr_vacancies` | قراءة | `id` `school_id` `ref` `job_title` `subject` `stage` `seats` `status` `updated_at` | hr | الوظائف المعتمدة (مفتوحة/مشغولة/مغلقة)؛ المتقدمون وسيرهم والمقابلات لا تظهر |
-| الإدارة المركزية | الموارد البشرية | الحضور والانصراف | ح��ور الموظفين (`hr_attendance`) | `/api/public/v1/hr_attendance` | قراءة | `id` `school_id` `employee_id` `date` `status` `first_in` `last_out` `late_min` `early_min` `worked_min` | hr | لا يدعم جلب سجل واحد بالمعرّف |
+| الإدارة المركزية | الموارد البشرية | الحضور والانصراف | حضور الموظفين (`hr_attendance`) | `/api/public/v1/hr_attendance` | قراءة | `id` `school_id` `employee_id` `date` `status` `first_in` `last_out` `late_min` `early_min` `worked_min` | hr | لا يدعم جلب سجل واحد بالمعرّف |
 | الإدارة المركزية | الموارد البشرية | الحضور والانصراف | الإجازات الرسمية (`hr_holidays`) | `/api/public/v1/hr_holidays` | قراءة | `id` `school_id` `date` `name` | hr |  |
 | الإدارة المركزية | الموارد البشرية | الأصول | الأصول والعهد العينية (`hr_assets`) | `/api/public/v1/hr_assets` | قراءة | `id` `school_id` `name` `category` `serial` `status` `updated_at` | hr |  |
 | الإدارة المركزية | إدارة الإشعارات | الإشعارات المرسلة | الأخبار والإعلانات (`notices`) | `/api/public/v1/notices` | قراءة | `id` `ref` `title` `body` `sent_at` `updated_at` | comm_hub |  |
@@ -105,7 +105,7 @@
 | واتساب — المحادثات (`wa_inbox`) | مستبعد | محتوى المحادثات وأرقام التواصل شخصية، والمحادثات على مستوى المجموعة دون ربط موثوق بالمدرسة |
 | تعاميم المدرسة (`circulars`) | مغطى | التعاميم المنشورة |
 | مطابقة العقود — الطلاب (`contracts`) | مستبعد | مطابقة العقود إجراء داخلي بالهوية الوطنية |
-| الزيارات الصفية (`ev_visits`) | مغطى جزئيًا | مؤشرات الزيارات الصفية (أعداد) — محجوب: المعلم والمقيّم والدرجات والملاحظات والخطط العلاجية |
+| الزيار��ت الصفية (`ev_visits`) | مغطى جزئيًا | مؤشرات الزيارات الصفية (أعداد) — محجوب: المعلم والمقيّم والدرجات والملاحظات والخطط العلاجية |
 | الفعاليات — إعدادات النماذج (`evt_forms`) | مستبعد | قوالب نماذج داخلية |
 | الفعاليات — الرحلات المدرسية (`evt_trips`) | مغطى | الأنشطة والفعاليات، طلبات المشاركة، مواعيد جلسات الفعاليات |
 | العهد العينية (`hr_assets`) | مغطى | الأصول والعهد العينية |
@@ -129,7 +129,7 @@
 | الفعاليات — الدورات (`evt_courses`) | مغطى | الأنشطة والفعاليات، طلبات المشاركة، مواعيد جلسات الفعاليات |
 | الفعاليات — الفعاليات العامة (`evt_general`) | مغطى | الأنشطة والفعاليات، طلبات المشاركة، مواعيد جلسات الفعاليات |
 | رعاية الموهوبين (`gifted_care`) | مغطى جزئيًا | برامج رعاية الموهوبين — محجوب: الترشيحات والمشاركون والخطط والأعمال والملاحظات |
-| المشتريات والعهد المالية (`procurement`) | مغطى | طلبات المشتريات والعهد، فواتير المصروفات، العهد المالية |
+| المشتريات والعهد المالية (`procurement`) | مغطى | طلبات المشتريات والعهد، ف��اتير المصروفات، العهد المالية |
 | المستخدمون والصلاحيات (`_owner_users`) | مستبعد | المستخدمون والصلاحيات لا تُتاح؛ لا إنشاء حسابات أو رفع صلاحيات عبر API |
 | الفصول الرقمية (`bt_classroom`) | مغطى جزئيًا | الفصول الرقمية — محجوب: المنشورات والمواد والمحادثات والتفاعلات |
 | المقررات (`course_setup`) | مغطى | المقررات |

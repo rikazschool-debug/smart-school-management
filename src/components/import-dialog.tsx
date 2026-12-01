@@ -184,7 +184,7 @@ export function ImportButton({ kind, schoolId }: { kind: ImportKind; schoolId: s
             <li>{kind === "teachers" ? "إضافة ملف المعلم لا تنشئ حسابًا أو دورًا؛ الدعوة للدخول يرسلها مالك المؤسسة." : "التسكين يخضع لسعة الشعبة؛ تُرفض الزيادة ويُضاف الطالب دون تسكين."}</li>
           </ol>
           <div className="flex flex-wrap gap-2">
-            <Button variant="outline" size="sm" onClick={() => downloadTemplate(kind)}>{tl("تنزيل القا��ب")}</Button>
+            <Button variant="outline" size="sm" onClick={() => downloadTemplate(kind)}>{tl("تنزيل القالب")}</Button>
             <label className="inline-flex cursor-pointer items-center rounded-md border bg-background px-3 py-1.5 text-sm hover:bg-muted">
               اختيار ملف .xlsx
               <input type="file" accept=".xlsx,.xls" className="sr-only" aria-label="ملف الاستيراد" disabled={busy} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void onFile(f); }} />
