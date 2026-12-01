@@ -458,7 +458,7 @@ declare tmr date := school_today() + 1; n int := 0; r record; begin
   end loop;
   for r in select m.*, u.u uid from adm_meetings m cross join lateral (select x.user_id u from adm_meeting_members x where x.meeting_id=m.id and x.rsvp <> 'declined' union select m.organizer) u
       where m.status='scheduled' and (m.starts_at at time zone 'Asia/Riyadh')::date=tmr loop
-    perform _notify(r.uid, r.school_id, 'admin', 'تذكير: اجتم��ع غدًا', case when r.privacy='restricted' then to_char(r.starts_at at time zone 'Asia/Riyadh', 'HH24:MI') else r.title || ' — ' || to_char(r.starts_at at time zone 'Asia/Riyadh', 'HH24:MI') end,
+    perform _notify(r.uid, r.school_id, 'admin', 'تذكير: اجتماع غدًا', case when r.privacy='restricted' then to_char(r.starts_at at time zone 'Asia/Riyadh', 'HH24:MI') else r.title || ' — ' || to_char(r.starts_at at time zone 'Asia/Riyadh', 'HH24:MI') end,
       '/app/admin/meetings/' || r.id, 'adm:rem:meet:' || r.id || ':' || r.uid || ':' || tmr); n := n + 1;
   end loop;
   return jsonb_build_object('sent', n, 'for', tmr);

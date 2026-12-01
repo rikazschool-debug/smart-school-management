@@ -10,13 +10,13 @@ const L: string[] = ["# مصفوفة تغطية مركز الأتمتة", "", `�
   `- الأقسام: ${sec.length} (مرتبط ${sec.filter((s) => s.status === "wired").length}، بانتظار الربط ${sec.filter((s) => s.status === "pending").length}، مستثنى ${sec.filter((s) => s.status === "excluded").length}) ضمن ${new Set(sec.map((s) => s.parent)).size} قسمًا رئيسيًا.`,
   `- الأحداث: ${ev.length} — جاهز للتشغيل ${ev.filter((e) => ["wired", "tested"].includes(e.status)).length}، بانتظار الربط ${ev.filter((e) => e.status === "registered").length}، مغطى بوظيفة قائمة/ممنوع ${ev.filter((e) => e.status === "blocked").length}.`,
   `- المتغيرات: ${vars.length}. الإجراءات: ${acts.length} (جاهز ${acts.filter((x) => x.readiness === "ready").length}، ممنوع ${acts.filter((x) => x.readiness === "forbidden").length}).`,
-  `- فحص الاك��ما��: أقسام غير مسجلة ${gaps.unregistered_sections.length}، أقسام بلا أحداث ${gaps.sections_without_events.length}، استثناءات بلا سبب ${gaps.excluded_without_reason.length}.`, "",
+  `- فحص الاكتمال: أقسام غير مسجلة ${gaps.unregistered_sections.length}، أقسام بلا أحداث ${gaps.sections_without_events.length}، استثناءات بلا سبب ${gaps.excluded_without_reason.length}.`, "",
   "## الأقسام", "", "| القسم الرئيسي | القسم | النطاق | الحالة | الأحداث | السبب / ملاحظة |", "|---|---|---|---|---|---|"];
 for (const s of sec.sort((x, y) => `${x.parent}${x.key}`.localeCompare(`${y.parent}${y.key}`))) {
   const es = ev.filter((e) => e.section === s.key).map((e) => `\`${e.code}\``).join(" ");
   L.push(`| ${s.parent ?? ""} | ${s.label} (\`${s.key}\`) | ${s.area} | ${ST[s.status]} | ${es || "—"} | ${s.reason ?? ""} |`);
 }
-L.push("", "## الأحداث", "", "| الحدث | القسم | المصدر | النوع | التوقيت | الحساسية | منع التكرار | الأتمتة القائمة | الحالة |", "|---|---|---|---|---|---|---|---|---|");
+L.push("", "## الأحدا��", "", "| الحدث | القسم | المصدر | النوع | التوقيت | الحساسية | منع التكرار | الأتمتة القائمة | الحالة |", "|---|---|---|---|---|---|---|---|---|");
 for (const e of ev) L.push(`| ${e.label} (\`${e.code}\`) | ${e.section} | \`${e.source}\` | ${e.source_kind} | ${e.timing ?? ""} | ${e.sensitivity} | ${e.dedupe ?? ""} | ${e.existing ?? "—"} | ${ST[e.status]}${e.note ? " — " + e.note : ""} |`);
 L.push("", "## الإجراءات", "", "| الإجراء | الخدمة | الخطورة | موافقة بشرية | الحالة | ملاحظة |", "|---|---|---|---|---|---|");
 for (const x of acts) L.push(`| ${x.label} (\`${x.code}\`) | ${x.service ?? ""} | ${x.risk} | ${x.needs_human ? "نعم" : "لا"} | ${x.readiness} | ${x.note ?? ""} |`);

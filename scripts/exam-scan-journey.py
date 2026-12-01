@@ -15,7 +15,7 @@ async def main():
     print("key panel:", " ".join((await o.locator("div.rounded-xl", has_text="مفتاح الإجابة").first.inner_text()).split())[:300])
     await o.wait_for_function("(document.querySelector(\"select[aria-label='الطالب للطباعة']\")?.options.length||0)>1",timeout=30000)
     await o.locator("select[aria-label='الطالب للطباعة']").select_option(index=1)
-    async with ctx.expect_page() as pi: await o.get_by_role("button",name="طباعة الاختبار وورقة التظلي��").click()
+    async with ctx.expect_page() as pi: await o.get_by_role("button",name="طباعة الاختبار وورقة التظليل").click()
     p=await pi.value; await p.locator("img.sheet").wait_for(timeout=20000); src=await p.locator("img.sheet").get_attribute("src"); await p.close()
     im=Image.open(io.BytesIO(base64.b64decode(src.split(",")[1]))).convert("RGB"); d=ImageDraw.Draw(im)
     for qi,opt in [(0,1),(1,0)]:  # q3 left blank

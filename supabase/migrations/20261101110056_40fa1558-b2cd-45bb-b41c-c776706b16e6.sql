@@ -464,7 +464,7 @@ begin
   if r.id is null or not public.att_gate(r.school_id) then raise exception 'التسليم للأمن والاستقبال أو الإدارة'; end if;
   if r.status='handed_over' then raise exception 'تم التسليم مسبقًا'; end if;
   if r.status='cancelled' then raise exception 'الطلب ملغى'; end if;
-  if r.status <> 'ready' then raise exception 'الطالب غير ج��هز بعد'; end if;
+  if r.status <> 'ready' then raise exception 'الطالب غير جاهز بعد'; end if;
   update pickup_requests set status='handed_over', handed_at=now(), handed_by=auth.uid(), updated_at=now() where id=_id;
   insert into gate_movements(school_id, student_id, date, kind, by_user, pickup_id, note) values (r.school_id, r.student_id, public.school_today(), 'out', auth.uid(), _id, 'سُلّم إلى ' || r.pickup_name);
   update call_queue set status='cancelled' where pickup_id=_id and status in ('queued','playing','failed');

@@ -182,7 +182,7 @@ begin
     if n.id is null then raise exception 'غير موجود'; end if;
     if n.status <> 'draft' then raise exception 'لا تُعدّل إلا المسودة'; end if;
     if n.created_by <> auth.uid() and not _bc_can_all(n.target,'draft') then raise exception 'غير مصرح' using errcode='42501'; end if;
-    if _rev is distinct from n.rev then raise exception 'عدّل ش��ص آخر المسودة؛ حدّث الصفحة'; end if;
+    if _rev is distinct from n.rev then raise exception 'عدّل شخص آخر المسودة؛ حدّث الصفحة'; end if;
     update bc_notices set title=ti, body=bo, target=t, rev=rev+1, updated_at=now() where id=_id returning * into n;
     insert into bc_notice_log(notice_id,action,actor) values (n.id,'edit',auth.uid());
   end if;
