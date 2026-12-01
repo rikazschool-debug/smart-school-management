@@ -477,7 +477,7 @@ end $$;
 create or replace function public.adms_process_now(_org uuid, _limit int default 500) returns jsonb
 language plpgsql security definer set search_path = public as $$
 begin
-  if not _adms_ok(_org) then raise exception 'غير مصرح'; end if;
+  if not _adms_ok(_org) then raise exception 'غي�� مصرح'; end if;
   return _adms_process(_org, _limit);
 end $$;
 

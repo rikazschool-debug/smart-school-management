@@ -80,7 +80,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  '{"create":["supervisor","principal"],"approve":"principal","sections":[
   {"title":"الإجراء","fields":[{"key":"action","label":"الإجراء","type":"text","required":true},{"key":"owner","label":"المسؤول","type":"text","required":true},{"key":"due","label":"الموعد","type":"date","required":true},{"key":"state","label":"الحالة","type":"select","required":true,"options":["مفتوح","مُنجز"]},{"key":"evidence","label":"الشاهد","type":"textarea","required":true,"when":{"field":"state","eq":"مُنجز"}}]}]}',
  '{"create":"مسؤول الإجراء","review":"المشرف","approve":"المدير يغلق","view":"المعنيون"}',
- 'لا يُغلق بلا شاهد؛ التأخر يُحسب من الموعد','إجراء مغلق'),
+ 'لا يُغلق بلا شاهد؛ التأخر يُحسب من الموعد','إجرا�� مغلق'),
 ('outcomes_analysis','تحليل نواتج التعلم','تحليل نتائج من مصدر محدد دون دمج الداخلي بالرسمي','analysis',true,
  '{"create":["supervisor","principal"],"approve":"principal","sections":[
   {"title":"المصدر","fields":[{"key":"source","label":"نوع المصدر","type":"select","required":true,"options":["داخلي","رسمي"]},{"key":"source_name","label":"اسم المصدر","type":"text","required":true},{"key":"period","label":"الفترة","type":"text","required":true},{"key":"scope","label":"النطاق (الصفوف/المواد)","type":"text","required":true}]},
@@ -101,7 +101,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  'لا يُعدّ الشيء نفسه مرتين','تقرير معتمد'),
 ('bulletin','النشرة التربوية','محتوى توعوي مستقل عن التقرير الدوري','bulletin',false,
  '{"create":["supervisor"],"approve":"principal","sections":[
-  {"title":"النشرة","fields":[{"key":"title","label":"العنوان","type":"text","required":true},{"key":"audience","label":"الجمهور","type":"select","required":true,"options":["المعلمون ��لمسندون","القسم","الفرع"]},{"key":"body","label":"المحتوى","type":"textarea","required":true},{"key":"references","label":"المراجع","type":"textarea"}]}]}',
+  {"title":"النشرة","fields":[{"key":"title","label":"العنوان","type":"text","required":true},{"key":"audience","label":"الجمهور","type":"select","required":true,"options":["المعلمون المسندون","القسم","الفرع"]},{"key":"body","label":"المحتوى","type":"textarea","required":true},{"key":"references","label":"المراجع","type":"textarea"}]}]}',
  '{"create":"المشرف","review":"المدير","approve":"المدير قبل النشر","view":"الجمهور المحدد"}',
  'لا تُنشر قبل الاعتماد','نشرة معتمدة'),
 ('portfolio','ملخص ملف إنجاز المعلم','روابط لسجلات المعلم الأصلية دون نسخها','portfolio',false,

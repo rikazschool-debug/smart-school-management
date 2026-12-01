@@ -43,7 +43,7 @@ const mk = async (t: string) => { const id = (await o.rpc("hr_employee_save", { 
 const E = await mk("emp"), M = await mk("mate");
 for (const [emp, basic] of [[E, "6000"], [M, "5000"]] as const) {
   const c = await admin.from("hr_contracts").insert({ org_id: org, employee_id: emp, school_id: A, contract_no: "PB-" + Math.random().toString(36).slice(2, 7), status: "active", in_force: 1, start_date: "2024-09-01" }).select().single();
-  await admin.from("hr_contract_versions").insert({ contract_id: c.data!.id, version: 1, status: "accepted", effective_from: "2024-09-01", data: { kind: "open", start_date: "2024-09-01", comp: [{ kind: "basic", label: "الأجر الأ��اس��", amount: basic, currency: "SAR", period: "monthly" }, { kind: "allowance", label: "بدل سكن", amount: "1500", currency: "SAR", period: "monthly" }] } });
+  await admin.from("hr_contract_versions").insert({ contract_id: c.data!.id, version: 1, status: "accepted", effective_from: "2024-09-01", data: { kind: "open", start_date: "2024-09-01", comp: [{ kind: "basic", label: "الأجر الأساسي", amount: basic, currency: "SAR", period: "monthly" }, { kind: "allowance", label: "بدل سكن", amount: "1500", currency: "SAR", period: "monthly" }] } });
 }
 const d = new Date(); const M0 = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1)).toISOString().slice(0, 7);
 const IB = (await users.hr!.c.rpc("hr_pay_item_save", { _org: org, _id: null, _name: "مكافأة تميز", _kind: "earning", _active: true })).data;

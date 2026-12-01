@@ -277,7 +277,7 @@ const oT = await outsider.c.from("timetable_slots").select("id");
 check("other-role member without link sees no slots", oT.data?.length === 0, oT);
 
 // 10. posts, comments, files
-const post = await teacherU.c.from("classroom_posts").insert({ classroom_id: room.data!.id, title: "مرحبً��", body: "أهلًا", school_id: S }).select().single();
+const post = await teacherU.c.from("classroom_posts").insert({ classroom_id: room.data!.id, title: "مرحبًا", body: "أهلًا", school_id: S }).select().single();
 check("teacher creates draft post", !post.error, post.error);
 const sp0 = await studU.c.from("classroom_posts").select("id");
 check("student cannot see draft", sp0.data?.length === 0, sp0);

@@ -82,7 +82,7 @@ try {
 
   // 8 designated person
   await settings(owner, org, { _escalate: tchB.id });
-  const T2 = await mk(tch, A, "urgent", "��ان��ة");
+  const T2 = await mk(tch, A, "urgent", "ثانية");
   await admin.from("support_tickets").update({ response_due: past(1) }).eq("id", T2);
   await admin.rpc("support_sla_tick", { _only: [T2] });
   const d1 = await notifs(tchB.id, T2), d2 = (await notifs(pr1.id, T2)).filter((n) => n.title.includes("تأخر"));

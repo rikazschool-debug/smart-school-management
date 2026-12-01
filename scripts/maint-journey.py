@@ -56,7 +56,7 @@ async def main(kind,path):
     await f2.screenshot(path=f"/tmp/browser/{kind}_fol.png")
     ok(f"{kind}: auto-assigned to manager, follow-up sees it", mgr in await status(f2))
     c3,m=await login(b,mgr); await openreq(m,path)
-    if await m.get_by_role("button",name="استلام",exact=True).count(): await m.get_by_role("button",name="استلام",exact=True).click(); await m.wait_for_timeout(1500)
+    if await m.get_by_role("button",name="استل��م",exact=True).count(): await m.get_by_role("button",name="استلام",exact=True).click(); await m.wait_for_timeout(1500)
     if kind=="bus":
         ok("bus: hand-over hidden before receiving bus", await m.get_by_role("button",name="تسليم الباص للمدرسة").count()==0)
         await m.get_by_role("button",name="استلام الباص").click(); await m.wait_for_timeout(1500)

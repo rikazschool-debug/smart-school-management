@@ -456,7 +456,7 @@ export function CrudTable({
             <select aria-label={tl("صيغة التصدير")} className={selectCls()} value={selFmt} onChange={(e) => setSelFmt(e.target.value as typeof selFmt)}>
               <option value="xlsx">Excel</option><option value="pdf">PDF</option><option value="print">{tl("طباعة")}</option>
             </select>
-            <Button size="sm" variant="outline" disabled={exporting} onClick={async () => { try { await doExport(selFmt, await resolveIds()); } catch (e) { toast.error(arabicError(e)); } }}>{tl("تصدير المحددين")}</Button>
+            <Button size="sm" variant="outline" disabled={exporting} onClick={async () => { try { await doExport(selFmt, await resolveIds()); } catch (e) { toast.error(arabicError(e)); } }}>{tl("ت��دي�� المحددين")}</Button>
           </div>
         </div>
       )}

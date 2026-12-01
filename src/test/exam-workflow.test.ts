@@ -14,5 +14,5 @@ describe("stored test attempt text", () => {
   it("shows the model and letters, marking blank answers", () => {
     expect(examAnswersText(JSON.stringify({ form: "B", answers: [[0], [], [2]] }))).toBe("النموذج B\n1: A\n2: بدون إجابة\n3: C");
   });
-  it("leaves ordinary homework text unchanged", () => { expect(examAnswersText("إجابة نصية")).toBe("إجا��ة نصية"); });
+  it("leaves ordinary homework text unchanged", () => { expect(examAnswersText("إجابة نصية")).toBe("إجابة نصية"); });
 });

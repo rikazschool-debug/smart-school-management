@@ -20,7 +20,7 @@ async def go(o, path):
     return " ".join((await o.locator("body").inner_text()).split())
 async def links(o):
     return [t.strip() for t in await o.locator("a").all_inner_texts()]
-HIDDEN = ["الحصص الافتراضية", "أرشي�� الدرجات الفصلية"]
+HIDDEN = ["الحصص الافتراضية", "أرشيف الدرجات الفصلية"]
 async def main():
     async with async_playwright() as pw:
         br = await pw.chromium.launch(headless=True)
