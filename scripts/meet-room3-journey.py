@@ -33,7 +33,7 @@ async def main():
         b = await pw.chromium.launch(headless=True, args=ARGS)
         host = await login(b, "owner"); pr = await login(b, "prB"); t = await login(b, "tA"); out = await login(b, "out")
         await host.goto(ROOM); await host.wait_for_timeout(3000)
-        await (host.get_by_role("button", name="بدء الاجتماع") if await host.get_by_role("button", name="بدء الاجتماع").count() else host.get_by_role("button", name="انضمام")).click()
+        await (host.get_by_role("button", name="بدء الاجتماع") if await host.get_by_role("button", name="بدء الاجتماع").count() else host.get_by_role("button", name="انضما��")).click()
         await host.wait_for_timeout(4000); await host.screenshot(path=str(SH / "r0c.png"))
         if await host.get_by_role("button", name="انضمام").count(): await host.get_by_role("button", name="انضمام").click()
         await host.wait_for_timeout(8000); await host.screenshot(path=str(SH / "r0d.png")); print("host errs", host._errs, flush=True)

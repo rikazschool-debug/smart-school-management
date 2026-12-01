@@ -60,7 +60,7 @@ async def main():
         await t2.goto(murl); await t2.wait_for_timeout(2500); await t2.get_by_role("button", name="قبول الدعوة").click(); chk("U14 invitee accepts", await toast(t2, "سُجّل قبولك"))
         await pr.reload(); await pr.wait_for_timeout(2500)
         await pr.get_by_label("حضر").first.check(); await pr.get_by_role("button", name="حفظ الحضور").click(); chk("U15 actual attendance recorded", await toast(pr, "سُجّل الحضور")); await pr.wait_for_timeout(1500)
-        await pr.get_by_role("button", name="كتابة المحضر").click(); await pr.get_by_label("الموضوع 1").fill("الحالة الأولى"); await pr.get_by_label("المناقشة 1").fill("نوقشت وتقرر التواصل")
+        await pr.get_by_role("button", name="كتابة المحضر").click(); await pr.get_by_label("الموضوع 1").fill("الحالة الأولى"); await pr.get_by_label("المناقشة 1").fill("نوقشت وتقرر ال��وا��ل")
         await pr.get_by_role("button", name="حفظ المسودة").click(); mt = await toast(pr, "حُفظت مسودة المحضر"); await pr.wait_for_timeout(1500)
         await pr.get_by_role("button", name="تثبيت الإصدار").first.click(); await dialog(pr); chk("U16 minutes confirmed by organizer", await toast(pr, "ثُبّت المحضر")); await pr.wait_for_timeout(1500)
         await pr.fill("#dc-b", "التواصل مع ولي الأمر"); await pr.get_by_label("منفذ القرار").first.check()

@@ -123,7 +123,7 @@ declare m sv5_measures; sch uuid; g grades; secs uuid[]; crs courses; tid uuid; 
 -- an existing system test becomes a measure; its results stay in the test (read live)
 create or replace function private.sv5_measure_from_test(_homework uuid, _kind text, _period text) returns uuid language plpgsql security definer set search_path=public as $$
 declare h homework; c courses; s sections; tid uuid; nid uuid; begin
- select * into h from homework where id=_homework and kind='test'; if h.id is null then raise exception 'الاختبار غي�� موجود'; end if;
+ select * into h from homework where id=_homework and kind='test'; if h.id is null then raise exception 'الاختبار غير موجود'; end if;
  select * into c from courses where id=h.course_id; select * into s from sections where id=h.section_id;
  select teacher_id into tid from teacher_assignments where course_id=c.id and status='approved' order by start_date desc limit 1;
  if not private._sv5_scope(h.school_id,c.subject_id,c.id,tid) then raise exception 'لا تملك نطاقًا ساريًا لهذا الاختبار'; end if;
@@ -311,7 +311,7 @@ declare a sv5_measures; b sv5_measures; why text[]:='{}'; warn text[]:='{}'; sa 
  select count(*) filter (where status='present'), avg(score) filter (where status='present') into pa, ma from private._sv5_scores(a.id);
  select count(*) filter (where status='present'), avg(score) filter (where status='present') into pb, mb from private._sv5_scores(b.id);
  select count(*), avg(y.score-x.score) into paired, pdiff from private._sv5_scores(a.id) x join private._sv5_scores(b.id) y on y.student_id=x.student_id where x.status='present' and y.status='present';
- if pa=0 or pb=0 then why:=why||'لا توجد نتائج حاضرة في أحد المقياسين'; end if;
+ if pa=0 or pb=0 then why:=why||'لا توجد نتائج حاضرة في أحد المق��اسين'; end if;
  if pa>0 and pb>0 and abs(pa-pb)::numeric/greatest(pa,pb)>0.2 then warn:=warn||format('عدد المشاركين مختلف بوضوح (%s مقابل %s)',pa,pb); end if;
  if pa>0 and pb>0 and paired::numeric/least(pa,pb)<0.5 then warn:=warn||format('الطلاب المشتركون في القياسين قليلون (%s)',paired); end if;
  if pa<30 or pb<30 then warn:=warn||'عينة صغيرة (أقل من 30)؛ الفروق قد تكون عرضية'; end if;

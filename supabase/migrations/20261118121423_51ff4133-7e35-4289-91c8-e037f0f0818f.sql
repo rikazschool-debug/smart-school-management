@@ -31,7 +31,7 @@ begin
   elsif _what='contractors' then
     select * into c from org_contractors where org_id=_org and id=_id for update;
     if not found or not _od_ok(_org, c.school_ids, 'edit', true) then
-      raise exception 'لا تملك صلاحية النقل إلى الأر��يف' using errcode='42501'; end if;
+      raise exception 'لا تملك صلاحية النقل إلى الأرشيف' using errcode='42501'; end if;
     update org_contractors set archived_at=now(), archived_by=auth.uid() where id=c.id and archived_at is null;
   else raise exception 'نوع غير معروف'; end if;
 end $$;

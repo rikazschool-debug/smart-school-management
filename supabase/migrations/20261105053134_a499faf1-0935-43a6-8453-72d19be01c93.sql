@@ -605,7 +605,7 @@ end $$;
 create or replace function public.hr_leave_return(_id uuid, _rev int, _back date, _reason text) returns void language plpgsql security definer set search_path=public as $$
 declare r hr_leave_requests; p hr_leave_policies; d numeric;
 begin
-  if auth.uid() is null then raise exception '��لزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into r from hr_leave_requests where id=_id;
   if not found or _hr_lv_self(r.employee_id) or not _hr_lv_ok(r.employee_id,'approve') then raise exception 'غير موجود أو غير مصرح'; end if;
   perform 1 from hr_employees where id=r.employee_id for update;
