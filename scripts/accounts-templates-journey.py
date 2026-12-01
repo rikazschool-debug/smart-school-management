@@ -58,7 +58,7 @@ async def main():
         check("2 filled template: 4 rows read; missing name, missing ID and an ID starting with 0 flagged before saving; values in Arabic", "4 صف" in tv and "1 صالح" in tv and "الاسم مطلوب" in tv and "رقم الهوية مطلوب" in tv and "ذكر" in tv and "male" not in tv, tv[:700])
         check("3 leading zero of a text ID is kept as typed (not turned into a number)", ("0" + nid(6)[1:]) in tv, tv[:900])
         await page.get_by_role("button", name=re.compile("تأكيد استيراد 1")).click()
-        await page.get_by_text("��لن��يجة:").wait_for(timeout=60000)
+        await page.get_by_text("النتيجة:").wait_for(timeout=60000)
         res = await page.locator("[role=dialog]").inner_text()
         await page.screenshot(path=str(SH / "t2_students_result.png"))
         check("4 only valid rows saved and placed; guardian added", res.count("سُكّن") >= 1 and "أُضيف ولي الأمر" in res, res[:700])

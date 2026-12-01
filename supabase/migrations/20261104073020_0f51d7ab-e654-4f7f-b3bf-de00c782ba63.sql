@@ -28,7 +28,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
       jsonb_build_object('key','meetings','label','الاجتماعات','parent','school_admin','actions',jsonb_build_array('organize'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('organize','تنظيم الاجتماعات ودعوة الموظفين')),
       jsonb_build_object('key','circulars','label','تعاميم المدرسة','parent','school_admin','actions',jsonb_build_array('publish'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('publish','إنشاء ونشر تعاميم على مستوى الفرع')),
+        'labels',jsonb_build_object('publish','إنشاء ونشر تعاميم على مست��ى الفرع')),
       jsonb_build_object('key','groups','label','مجموعات المدرسة','parent','school_admin','actions',jsonb_build_array('create'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('create','إنشاء مجموعات تواصل في الفرع')),
       jsonb_build_object('key','attendance','label','الحضور والمواظبة','parent','school_admin','actions',jsonb_build_array('approve','follow'),'scopes',jsonb_build_array('branch','org'),
@@ -357,7 +357,7 @@ begin
     if t is not null and not (_ad_ok(t,a.school_id,'view') or _ad_ok(t,a.school_id,'view_branch')) then raise exception 'الموظف لا يملك صلاحية القبول في هذا الفرع'; end if;
     update ad_applications set assignee=t where id=_id;
     perform _ad_ev(_id,'assign',reason,jsonb_build_object('assignee',_adm_name(a.assignee)),jsonb_build_object('assignee',_adm_name(t)),_key);
-    if t is not null then perform _ad_notify(a, t, 'طلب قبول مسند ��ليك', 'ad-assign:'||a.id||':'||t||':'||(a.rev+1)); end if;
+    if t is not null then perform _ad_notify(a, t, 'طلب قبول مسند إليك', 'ad-assign:'||a.id||':'||t||':'||(a.rev+1)); end if;
   elsif _action='transfer' then
     t := nullif(_p->>'school','')::uuid;
     if t is null or t = a.school_id or school_org(t) is distinct from a.org_id or not exists(select 1 from schools where id=t and is_active) then raise exception 'اختر فرعًا آخر نشطًا من المؤسسة نفسها'; end if;

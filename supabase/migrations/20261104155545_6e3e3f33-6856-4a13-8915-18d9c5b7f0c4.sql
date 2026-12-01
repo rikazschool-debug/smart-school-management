@@ -103,7 +103,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
         'labels',jsonb_build_object('request','تقديم طلبات صيانة للفرع','execute','تنفيذ طلبات الصيانة المسندة','follow','متابعة الإسناد واعتماد الإنجاز','view','عرض طلبات الفرع')),
       jsonb_build_object('key','maint_bus','label','صيانة الباصات','parent','operations','actions',jsonb_build_array('request','execute','follow','view','fleet'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('request','تقديم طلبات صيانة الباصات','execute','تنفيذ صيانة الباصات المسندة','follow','متابعة الإسناد واعتماد الإنجاز','view','عرض طلبات باصات الفرع','fleet','بيانات الباصات وإعادتها للخدمة'))),
-    'actions', jsonb_build_object('view','عرض','view_branch','عرض الفرع','create','إنشاء','edit','تعديل','assign','إسناد','review','مراجعة','approve','اعتماد','publish','نشر','disburse','صرف','cancel','إلغاء','export','تصدير','settings','إدارة إعدادات','organize','تنظيم','follow','متابعة','operate','تشغيل','scan','مسح','request','تقديم طلب','execute','تنفيذ','fleet','إدارة الباصات','contact','تواصل','transfer','تحويل','decide','قرار','link','ربط','students','الطلاب الحاليون'),
+    'actions', jsonb_build_object('view','عرض','view_branch','عرض الفرع','create','إنشاء','edit','تعديل','assign','إسناد','review','مراجعة','approve','اعتماد','publish','نشر','disburse','صرف','cancel','إلغاء','export','تصدير','settings','إدارة إعدادات','organize','تنظيم','follow','متابعة','operate','تشغيل','scan','مسح','request','تقديم طلب','execute','تنفيذ','fleet','إدارة الباصات','contact','تواصل','transfer','تحويل','decide','قرار','link','��بط','students','الطلاب الحاليون'),
     'scopes', jsonb_build_object('own','سجلاته فقط','assigned','المعلمون المسندون','branch','فروعه','org','المؤسسة كاملة'),
     'locked', jsonb_build_array('إدارة المستخدمين والأدوار والدعوات (للمالك وحده)','الإعداد الأكاديمي والجدول (لمدير المدرسة)','سجلات الطلاب وأولياء الأمور خارج الأقسام أعلاه','التقييم الذاتي والاطلاع على تقييم الشخص نفسه (لا يُمنح لأحد)'))
 $$;
@@ -254,7 +254,7 @@ create or replace function public.ev_m_get(_id uuid) returns jsonb language plpg
 declare m ev_monthly;
 begin
   select * into m from ev_monthly where id=_id;
-  if m.id is null or m.staff_user=auth.uid() or not _ev_ok(m.school_id,'ev_monthly','view') then raise exception 'غير ��صرح'; end if;
+  if m.id is null or m.staff_user=auth.uid() or not _ev_ok(m.school_id,'ev_monthly','view') then raise exception 'غير مصرح'; end if;
   return to_jsonb(m) || jsonb_build_object('score',_ev_score(m.form_snapshot->'items',m.answers),
     'history',coalesce((select jsonb_agg(to_jsonb(h) order by h.version) from ev_monthly_hist h where h.monthly_id=_id),'[]'));
 end $$;

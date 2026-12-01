@@ -226,7 +226,7 @@ begin
   if not is_school_principal(_school) then raise exception 'التقييم الشهري للمدير فقط'; end if;
   if _user = auth.uid() then raise exception 'لا يمكنك تقييم نفسك'; end if;
   if not (_role = any(_ev_staff_roles(_school,_user))) then raise exception 'الموظف لا يؤدي هذا الدور في الفرع'; end if;
-  if _mo > date_trunc('month', school_today())::date then raise exception 'لا يمكن تقييم شهر لم يبدأ'; end if;
+  if _mo > date_trunc('month', school_today())::date then raise exception 'لا يمكن تقييم ��هر لم يبدأ'; end if;
   if not section_enabled(school_org(_school),'evaluation') then raise exception 'القسم غير متاح'; end if;
   for k in select key from jsonb_each_text(coalesce(_answers,'{}')) where value='na' loop
     if coalesce(trim(_na->>k),'')='' then raise exception 'اذكر سبب «غير منطبق»'; end if; end loop;

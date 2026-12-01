@@ -223,7 +223,7 @@ export function solve(input: TTInput, opt: SolveOptions): SolveResult {
   }
   for (const c of input.courses) {
     if (c.daily_max != null) continue;
-    for (const d of m.days) { const n = nCD.get(`${c.id}|${d}`) ?? 0; if (n > 1) softMisses.push(`${c.subject} — ${c.section}: ${n} حص�� يوم ${DAYS_AR[d]} (توزيع غير متوازن)`); }
+    for (const d of m.days) { const n = nCD.get(`${c.id}|${d}`) ?? 0; if (n > 1) softMisses.push(`${c.subject} — ${c.section}: ${n} حصص يوم ${DAYS_AR[d]} (توزيع غير متوازن)`); }
   }
   const complete = perCourse.every((p) => p.placed >= p.required && !p.reason);
   const proven = dead.size > 0 && [...dead.values()].some((r) => r.startsWith("لا يوجد موضع") || r.startsWith("يتجاوز"));
@@ -231,6 +231,6 @@ export function solve(input: TTInput, opt: SolveOptions): SolveResult {
   const note = status === "done" ? "اكتمل التوزيع وفق كل القيود الإلزامية."
     : status === "timeout" ? "انتهى وقت البحث؛ هذا لا يعني استحالة الحل. يمكن إعادة التوليد."
     : proven ? "بعض الحصص لا موضع لها وفق القيود الإلزامية؛ الأسباب أدناه. النتيجة جزئية ولا تخالف أي قيد إلزامي."
-    : "تعذر إكمال التوزيع ضمن حدود البحث؛ النتيجة جزئية ولا تخالف أي قيد إلزامي.";
+    : "تعذر إكمال التوزيع ضمن حدود البحث؛ النتيجة جزئية ولا تخالف أي قيد إلز��مي.";
   return { status, slots: out, kept, perCourse, teacherLoads, softMisses: [...new Set(softMisses)], nodes: iter, ms: Date.now() - t0, note };
 }

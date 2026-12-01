@@ -489,7 +489,7 @@ begin
   if r.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
   if r.status not in ('pending_manager','returned') then raise exception 'لا يمكن تعديل الطلب في حالته الحالية'; end if;
   if length(coalesce(_note,'')) > 500 then raise exception 'الملاحظة أطول من المسموح'; end if;
-  if r.parent_id is not null and _from <> r.start_date then raise exception 'تعد��ل إجازة معتمدة يغيّر تاريخ النهاية فقط'; end if;
+  if r.parent_id is not null and _from <> r.start_date then raise exception 'تعديل إجازة معتمدة يغيّر تاريخ النهاية فقط'; end if;
   c := _hr_lv_check(r.employee_id,r.type_id,_from,_to,r.id,r.parent_id,false);
   mgr := _hr_lv_manager(r.employee_id);
   update hr_leave_requests set start_date=_from, end_date=_to, days=(c->>'days')::numeric, policy_id=(c->>'policy')::uuid, note=nullif(btrim(coalesce(_note,'')),''),
@@ -504,7 +504,7 @@ begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if _decision not in ('approve','return','reject') then raise exception 'قرار غير صحيح'; end if;
   select * into r from hr_leave_requests where id=_id;
-  if not found then raise exception 'غير موجود أو غير مصرح'; end if;
+  if not found then raise exception 'غير موجود أو غي�� مصرح'; end if;
   perform 1 from hr_employees where id=r.employee_id for update;
   select * into r from hr_leave_requests where id=_id for update;
   select * into e from hr_employees where id=r.employee_id;

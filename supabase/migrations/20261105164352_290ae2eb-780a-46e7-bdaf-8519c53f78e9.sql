@@ -396,7 +396,7 @@ create or replace function public._hr_in_member_json(m hr_in_members, _sens bool
 
 create or replace function public.hr_in_overview(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 begin
-  if not _hr_in_any(_org,'view') then raise exception '��ير مصرح'; end if;
+  if not _hr_in_any(_org,'view') then raise exception 'غير مصرح'; end if;
   return jsonb_build_object('can_org', _hr_in_org(_org,'manage'), 'integration', 'not_connected',
     'companies', coalesce((select jsonb_agg(jsonb_build_object('id',c.id,'name',c.name,'contact',c.contact,'active',c.active) order by c.name) from hr_in_companies c where c.org_id=_org),'[]'),
     'policies', coalesce((select jsonb_agg(jsonb_build_object('id',p.id,'policy_no',p.policy_no,'company_id',p.company_id,'company',(select name from hr_in_companies where id=p.company_id),'start_date',p.start_date,'end_date',p.end_date,'alert_days',p.alert_days,
