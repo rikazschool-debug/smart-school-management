@@ -894,7 +894,7 @@ const ar: Record<string, string> = {
   "ws22.pc.workspace.17": "بانتظار اعتماد/صرف",
   "ws22.pc.workspace.18": "إجمالي المصروف للعهد",
   "ws22.pc.workspace.19": "الرصيد الدفتري المفتوح",
-  "ws22.pc.workspace.20": "الاسم",
+  "ws22.pc.workspace.20": "ال��سم",
   "ws22.pc.workspace.21": "عدد العهد",
   "ws22.pc.workspace.22": "ملخص العهد والمشتريات",
   "ws22.pc.workspace.23": "القيمة",

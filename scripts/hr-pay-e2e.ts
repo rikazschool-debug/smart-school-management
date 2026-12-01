@@ -108,7 +108,7 @@ try {
   const g1 = await owner.c.rpc("hr_pay_policy_save", { _org: org, _topic: "gosi", _p: { status: "set", effective_from: M0, reason: "سياسة اختبار", params: { base: "basic", employee_rate: 10, employer_rate: 12 } } }); check("owner sets GOSI policy v1", !g1.error, g1.error);
   await reGet();
   check("GOSI v1: employee share 10% of basic 6000 = 600 deducted; employer 720 shown as cost only", gl(r, E).items.some((i: any) => i.source === "gosi" && Number(i.amount) === 600) && Number(r.totals.employer_gosi) >= 720, [gl(r, E).items, r.totals]);
-  const g2 = await owner.c.rpc("hr_pay_policy_save", { _org: org, _topic: "gosi", _p: { status: "not_applicable", effective_from: M0, reason: "لا تنطبق على المؤسسة التجريبية", params: {} } }); check("GOSI v2 not applicable (new version, history kept)", !g2.error, g2.error);
+  const g2 = await owner.c.rpc("hr_pay_policy_save", { _org: org, _topic: "gosi", _p: { status: "not_applicable", effective_from: M0, reason: "لا تنطبق على المؤسس�� التجريبية", params: {} } }); check("GOSI v2 not applicable (new version, history kept)", !g2.error, g2.error);
   const lockPol = await admin.from("hr_pay_policies").update({ reason: "x" }).eq("org_id", org); check("policy versions cannot be edited", !!lockPol.error, lockPol.error);
   const ph = (await owner.c.rpc("hr_pay_policies_list", { _org: org })).data; check("policy history keeps both versions", ph.history.filter((h: any) => h.topic === "gosi").length === 2, ph.history);
   await owner.c.rpc("hr_pay_policy_save", { _org: org, _topic: "eos", _p: { status: "not_applicable", effective_from: M0, reason: "سياسة اختبار", params: {} } });

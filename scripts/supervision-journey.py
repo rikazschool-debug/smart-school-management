@@ -20,7 +20,7 @@ async def main():
         c, p, errs = await ctx(b, "sup")
         check("supervisor sees the supervision page", await p.get_by_role("heading", name="الإشراف التربوي").count() > 0)
         await p.get_by_role("button", name="نموذج جديد").click()
-        await p.locator("select[aria-label=النموذج]").select_option(label="زيارة الدعم الصفي")
+        await p.locator("select[aria-label=النموذج]").select_option(label="زيارة الدعم الص��ي")
         await p.wait_for_timeout(800)
         opts = await p.locator("select[aria-label=المعلم]").locator("option").all_inner_texts()
         check("teacher list shows only assigned teacher", any("نورة" in o for o in opts) and not any("هند" in o for o in opts))

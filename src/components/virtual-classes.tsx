@@ -103,7 +103,7 @@ function ScheduleForm({ school, courses, canManage, onDone }: { school: string; 
   const [dur, setDur] = useState("45");
   const [busy, setBusy] = useState(false);
   async function save(now: boolean) {
-    if (!course || !tch) { toast.error(tl("اختر الفصل وال��علم")); return; }
+    if (!course || !tch) { toast.error(tl("اختر الفصل والمعلم")); return; }
     setBusy(true);
     try {
       const id = await rpc("vc_save", { _id: null, _course: course, _teacher: tch, _title: title, _starts: now ? new Date().toISOString() : new Date(when).toISOString(), _duration: Number(dur), _rev: 0 });

@@ -130,7 +130,7 @@ try {
 
   // ---------- per-rule schedules end to end ----------
   { const tk = await task(day(-4), { title: "مجدولة" });
-    const id = await rule("يومية", "adm.task.overdue", { steps: [{ type: "notify", recipients: ["assigner"], title: "يومية" }], schedule: { type: "daily", at: "06:00", quiet: false } }); await go(id);
+    const id = await rule("ي��مية", "adm.task.overdue", { steps: [{ type: "notify", recipients: ["assigner"], title: "يومية" }], schedule: { type: "daily", at: "06:00", quiet: false } }); await go(id);
     const nr = (await admin.from("au_rules").select("next_run_at").eq("id", id).single()).data!.next_run_at;
     await tick(); check("daily rule waits for its own time", (await notes(pr.id)).filter((n) => n.title === "يومية").length === 0 && new Date(nr).getTime() > Date.now(), nr);
     check("principal cannot run a rule now", !!(await pr.c.rpc("au_rule_run_now", { _id: id })).error);

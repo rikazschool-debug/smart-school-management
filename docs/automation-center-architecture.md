@@ -194,7 +194,7 @@
 | `au_event_types` | دليل الأحداث (code، القسم، الجدول المصدر، المتغيرات المتاحة وأنواعها، حساسية كل متغير، `psec` لربط `section_enabled`) |
 | `au_action_types` | دليل الإجراءات المغلق (code، الدالة المنفذة، مستوى الخطر، `requires_approval`، الحد الأقصى لكل تشغيل) |
 | `au_rules` | القاعدة (org، النطاق: مدارس محددة/جميع المدارس صراحة، الحالة draft/active/paused/archived، `current_version`) |
-| `au_rule_versions` | نسخ غير قابلة للتعديل بعد الاعتماد: trigger، conditions (شجرة AND/OR محدودة ��لعمق ≤ 4)، actions (≤ 10، تسلسلي/متوازي)، delay، approved_by/at، fingerprint |
+| `au_rule_versions` | نسخ غير قابلة للتعديل بعد الاعتماد: trigger، conditions (شجرة AND/OR محدودة العمق ≤ 4)، actions (≤ 10، تسلسلي/متوازي)، delay، approved_by/at، fingerprint |
 | `au_outbox` | الأحداث الواردة (event_type، org، school، entity_id، payload مختصر، `dedupe_key` فريد، depth) |
 | `au_jobs` | طابور التنفيذ (status: pending/running/done/failed/dead/cancelled، run_at، attempts، next_at، lock، `idem_key` فريد) |
 | `au_runs`, `au_run_steps` | سجل كل تشغيل وخطوة (مدة، نتيجة، خطأ مختصر، simulated) |

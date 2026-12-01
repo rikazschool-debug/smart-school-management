@@ -32,7 +32,7 @@ async def main():
         chk("U4 report states the method; teacher with a class is not assigned today", "يُستبعد" in body and "معلم لديه حصة" not in card and "2/2" in card, card)
         await vp.screenshot(path=SH + "week_draft.png")
         await vp.get_by_role("button", name="معاينة قبل النشر").click(); await vp.wait_for_timeout(1500)
-        chk("U5 preview lists recipients and no conflicts", await vp.get_by_text("معاينة ��لن��ر").count() == 1 and await vp.get_by_text("لا توجد تعارضات").count() == 1)
+        chk("U5 preview lists recipients and no conflicts", await vp.get_by_text("معاينة النشر").count() == 1 and await vp.get_by_text("لا توجد تعارضات").count() == 1)
         await vp.get_by_role("button", name="نشر الجدول").click(); chk("U6 publish", await toast(vp, "نُشر الجدول")); await vp.wait_for_timeout(2000)
         t2 = await login(br, "t2"); await t2.goto(B + "/app/admin/duties"); await t2.wait_for_timeout(2500)
         u7a = await t2.get_by_text("الفسحة الكبرى").count(); u7b = await t2.get_by_role("tab", name="جدول الأسبوع").count()

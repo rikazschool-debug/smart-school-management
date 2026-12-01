@@ -301,7 +301,7 @@ declare c record; pol record; blk text; fid uuid := gen_random_uuid(); path text
   blk := conv_send_block(_conv);
   if blk is not null then raise exception '%', blk; end if;
   if not c.allow_attachments then raise exception 'المرفقات غير مسموحة في هذه المحادثة'; end if;
-  if c.school_id is null then raise exception 'المرفقات غير متاحة في المجموعات العابرة للفروع حا��يً��'; end if;
+  if c.school_id is null then raise exception 'المرفقات غير متاحة في المجموعات العابرة للفروع حاليًا'; end if;
   select * into pol from _file_policy(c.school_id);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
   if _size <= 0 or _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
@@ -634,7 +634,7 @@ declare c record; m record; begin
   if _role not in ('moderator','member') then raise exception 'دور غير صالح'; end if;
   select * into m from conversation_members where conversation_id=_conv and user_id=_user and left_at is null;
   if m is null then raise exception 'ليس عضوًا'; end if;
-  if m.role='owner' then raise exception 'لا يمكن تغيير دور المالك؛ انقل الملكية'; end if;
+  if m.role='owner' then raise exception 'لا يمكن تغيير دور المالك؛ انقل الملك��ة'; end if;
   update conversation_members set role=_role, updated_at=now() where id=m.id;
   perform _audit(c.org_id, c.school_id, _conv, null, 'role_change', jsonb_build_object('user', _user, 'role', _role));
 end $$;

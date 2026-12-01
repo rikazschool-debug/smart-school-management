@@ -46,7 +46,7 @@ begin
     perform _mt_note(r, ex[1], 'أُسند إليك طلب صيانة', 'assign:'||ex[1]);
   else
     update mt_requests set status='awaiting_assign' where id=rid returning * into r;
-    perform _mt_notify_follow(r, case when ex is null then 'طلب جديد ولا يوجد مسؤول صيانة للفرع' else 'طلب جديد بانتظار الإسناد' end, 'new');
+    perform _mt_notify_follow(r, case when ex is null then 'طلب جديد و��ا يوجد مسؤول صيانة للفرع' else 'طلب جديد بانتظار الإسناد' end, 'new');
   end if;
   if r.priority='urgent' then perform _mt_notify_follow(r,'طلب عاجل','urgent'); end if;
   return rid;

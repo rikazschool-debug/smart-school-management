@@ -145,7 +145,7 @@ export function BulkBar({ kind, schoolId, caps, tags, count, mode, total, pageCo
             <option value="">{tt("w28.1150")}</option>
             {actions.map((a) => <option key={a} value={a}>{ACTION[a]}</option>)}
           </select>
-          {action === "place" && !sections.isLoading && (!yearId || sections.data?.length === 0) && <span className="text-sm text-destructive">ل�� توجد شُعب مهيّأة للعام المحدد</span>}
+          {action === "place" && !sections.isLoading && (!yearId || sections.data?.length === 0) && <span className="text-sm text-destructive">لا توجد شُعب مهيّأة للعام المحدد</span>}
           {action === "place" && <select aria-label={tt("w28.1151")} disabled={busy || sections.isLoading || !sections.data?.length} className={selectCls()} value={section} onChange={(e) => setSection(e.target.value)}>
             <option value="">{sections.error ? tt("w28.1152") : tt("w28.1135")}</option>
             {sections.data?.map((s) => <option key={s.id} value={s.id}>{formatAcademicYear(s.academic_years?.name)} · {s.grades?.name} / {s.name}</option>)}

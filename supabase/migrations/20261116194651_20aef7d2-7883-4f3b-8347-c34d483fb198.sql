@@ -38,7 +38,7 @@ CREATE OR REPLACE FUNCTION private._gt_plan_check(p gt_plans, _n int) RETURNS te
 BEGIN
  IF _n=0 THEN RETURN 'أضف طالبًا واحدًا على الأقل'; END IF;
  IF p.kind='individual' AND _n>1 THEN RETURN 'الخطة الفردية لطالب واحد'; END IF;
- IF coalesce(trim(p.need),'')='' THEN RETURN 'اكتب ا��احتياج'; END IF;
+ IF coalesce(trim(p.need),'')='' THEN RETURN 'اكتب الاحتياج'; END IF;
  IF coalesce(trim(p.owner_name),'')='' THEN RETURN 'حدّد المسؤول عن الخطة'; END IF;
  IF p.start_date IS NULL OR p.end_date IS NULL OR p.end_date<p.start_date THEN RETURN 'حدّد مدة صحيحة للخطة'; END IF;
  IF jsonb_array_length(p.goals)=0 THEN RETURN 'أضف هدفًا واحدًا على الأقل'; END IF;
@@ -84,7 +84,7 @@ DECLARE r gt_plans; ns text; e text;
 BEGIN
  SELECT * INTO r FROM gt_plans WHERE id=_id FOR UPDATE;
  IF NOT FOUND OR NOT private._gt_coord(r.school_id) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
- IF r.rev<>_rev THEN RAISE EXCEPTION 'عدّل شخص آخر هذه الخطة، حدّث الصفحة ثم أعد المحاولة'; END IF;
+ IF r.rev<>_rev THEN RAISE EXCEPTION 'عدّل شخص آخر هذه الخطة، حدّث الصفحة ثم أعد المحا��لة'; END IF;
  ns:=CASE WHEN _action='ready' AND r.status='draft' THEN 'ready' WHEN _action='start' AND r.status='ready' THEN 'running'
   WHEN _action='review' AND r.status='running' THEN 'review' WHEN _action='resume' AND r.status='review' THEN 'running'
   WHEN _action='close' AND r.status IN ('running','review') THEN 'closed' WHEN _action='draft' AND r.status='ready' THEN 'draft' END;
