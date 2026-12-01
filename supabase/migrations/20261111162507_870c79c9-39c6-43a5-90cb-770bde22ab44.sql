@@ -20,7 +20,7 @@ create or replace function public._ws_sections() returns jsonb language sql immu
  ('schedule_day','اليوم الدراسي والحصص والفسح','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض إعدادات اليوم الدراسي","edit":"تعديل أيام الدراسة والحصص والفسح"}'::jsonb),
  ('schedule_rooms','القاعات','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض القاعات","edit":"إضافة القاعات وتعديلها وحذفها"}'::jsonb),
  ('schedule_requirements','متطلبات المقررات','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض متطلبات توزيع المقررات","edit":"تعديل متطلبات المقررات للتوليد"}'::jsonb),
- ('schedule_loads','أنصبة المعلمين','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض أنصبة المعلمين","edit":"تعديل أنصبة ا��معلمين"}'::jsonb),
+ ('schedule_loads','أنصبة المعلمين','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض أنصبة المعلمين","edit":"تعديل أنصبة المعلمين"}'::jsonb),
  ('schedule_availability','توفر المعلمين','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض توفر المعلمين","edit":"تعديل توفر المعلمين"}'::jsonb),
  ('schedule_sub_policy','سياسة البدلاء','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض سياسة البدلاء","edit":"تعديل سياسة البدلاء"}'::jsonb)
  ) t(k,l,p,a,labels)

@@ -194,7 +194,7 @@ const en: Dict = {
   "تظهر الأرقام بعد أول مزامنة.": "Numbers appear after the first sync.",
   "فرع {n}": "Branch {n}",
   "— بلا فرع (للمراجعة) —": "— No branch (needs review) —",
-  "رقم مشترك بين أكثر من فرع: اتركه بلا فرع ليحدد المخوَّل الفرع لكل مكالم��.": "Number shared by more than one branch: leave it without a branch so the authorised user sets the branch per call.",
+  "رقم مشترك بين أكثر من فرع: اتركه بلا فرع ليحدد المخوَّل الفرع لكل مكالمة.": "Number shared by more than one branch: leave it without a branch so the authorised user sets the branch per call.",
   "فحص الميكروفون": "Microphone check",
   "مُنح الميكروفون لركاز": "Microphone granted to Rikaz",
   "رُفض الميكروفون أو غير متاح": "Microphone denied or unavailable",

@@ -18,7 +18,7 @@ try {
   await admin.auth.admin.createUser({ email, password: pw, email_confirm: true });
   const oc = createClient(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: false }, global: { fetch: shim(env.VITE_SUPABASE_PUBLISHABLE_KEY) as any } });
   const s = await oc.auth.signInWithPassword({ email, password: pw }); if (s.error) throw s.error; tr.addUser(s.data.user!.id);
-  org = (await oc.rpc("create_organization", { _org_name: "مؤسسة حماية الأعوام", _school_name: "فرع أ" })).data;
+  org = (await oc.rpc("create_organization", { _org_name: "مؤسسة حما��ة الأعوام", _school_name: "فرع أ" })).data;
   const S = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(S);
   const y1 = (await oc.from("academic_years").insert({ school_id: S, name: "1448", start_date: "2026-08-01", end_date: "2027-06-30" }).select("id").single()).data!.id;
   await oc.from("terms").insert({ school_id: S, year_id: y1, name: "الفصل الدراسي الأول", start_date: "2026-08-01", end_date: "2027-01-15" });

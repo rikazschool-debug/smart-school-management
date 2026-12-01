@@ -19,7 +19,7 @@ export const Route = createFileRoute("/api/public/maqsam/recording")({
         if (!cr) return new Response("unavailable", { status: 503 });
         const up = await fetch(`https://api.${cr.base}/v1/recording/${d.ext_id}`, { headers: { Authorization: cr.auth } });
         if (up.status === 404) return new Response("التسجيل غير متاح لهذه المكالمة", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
-        if (!up.ok || !up.body) return new Response("تعذّر جلب التسجيل", { status: 502, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+        if (!up.ok || !up.body) return new Response("تعذّر جلب ��لت��جيل", { status: 502, headers: { "Content-Type": "text/plain; charset=utf-8" } });
         const h = new Headers({ "Content-Type": "audio/mpeg", "Cache-Control": "private, no-store" });
         const len = up.headers.get("content-length"); if (len) h.set("Content-Length", len);
         if (d.mode === "download") h.set("Content-Disposition", `attachment; filename="call-${d.ext_id}.mp3"`);

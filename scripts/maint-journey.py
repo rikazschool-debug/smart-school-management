@@ -62,7 +62,7 @@ async def main(kind,path):
         await m.get_by_role("button",name="استلام الباص").click(); await m.wait_for_timeout(1500)
         ok("bus: bus received and logged", "استُلم الباص" in await status(m))
     await m.get_by_label("موعد الزيارة").fill("2026-12-01T10:00"); await m.get_by_role("button",name="تحديد الموعد").click(); await m.wait_for_timeout(1500)
-    await m.get_by_label("موعد الزيارة").fill("2026-12-02T10:00"); await m.get_by_role("button",name="إعادة ��لجدولة").click(); await reason(m,"تعارض موعد")
+    await m.get_by_label("موعد الزيارة").fill("2026-12-02T10:00"); await m.get_by_role("button",name="إعادة الجدولة").click(); await reason(m,"تعارض موعد")
     ok(f"{kind}: reschedule keeps previous", "الموعد السابق" in await status(m))
     await m.get_by_label("نسبة التقدم %").fill("60"); await m.get_by_placeholder("الأعمال المنفذة أو العوائق").fill("تم استبدال القطعة"); await m.get_by_role("button",name="تسجيل التحديث").click(); await m.wait_for_timeout(1500)
     await m.get_by_placeholder("الأعمال المنفذة أو العوائق").fill("انتهى العمل بالكامل"); await m.get_by_role("button",name=("تسليم الباص للمدرسة" if kind=="bus" else "إنهاء وإرسال للمتابعة")).click(); await m.wait_for_timeout(2000)

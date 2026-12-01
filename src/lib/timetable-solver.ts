@@ -208,7 +208,7 @@ export function solve(input: TTInput, opt: SolveOptions): SolveResult {
   const perCourse = input.courses.map((c) => {
     const n = nC.get(c.id) ?? 0;
     const noDouble = c.needs_double && c.weekly >= 2 && n >= c.weekly && !hasDouble(m, final, c.id);
-    const reason = noDouble ? "لا توجد حصتان متتاليتان؛ استخدم «إعادة التوزيع» أو انقل حصة يدويًا" : n >= c.weekly ? undefined : skipped.get(c.id) ?? deadBy.get(c.id) ?? (timedOut ? "انتهى وقت البحث قبل توزيعه" : "تعذر توزيعه مع بقية الحصص ضمن حدود البحث");
+    const reason = noDouble ? "لا توجد حصتان متتاليتان؛ استخدم «إعادة التوزيع» أو انقل حصة يدويًا" : n >= c.weekly ? undefined : skipped.get(c.id) ?? deadBy.get(c.id) ?? (timedOut ? "انتهى وقت البحث قبل توزيعه" : "تعذر توزيعه مع بقية ��لحصص ضمن حدود البحث");
     return { course_id: c.id, subject: c.subject, section: c.section, required: c.weekly, placed: n, ...(reason ? { reason } : {}) };
   });
   const teacherLoads = input.teachers.filter((x) => taught.has(x.id)).map((x) => ({

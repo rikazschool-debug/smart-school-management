@@ -11,7 +11,7 @@
 
 في طبقة HTTP الخاصة بـ`request-code` و`verify-code` و`student-login` فقط:
 
-- مقارنة Origin بالنص الكامل المعتمد، دون `*` أو مطابقة suffix/نطاق Replit كامل أو الثقة بترويسات forwarded.
+- مقا��نة Origin بالنص الكامل المعتمد، دون `*` أو مطابقة suffix/نطاق Replit كامل أو الثقة بترويسات forwarded.
 - OPTIONS المطابق للأصل وPOST والترويسة Content-Type يعيد 204 وجسمًا فارغًا، قبل قراءة جسم الطلب أو تحميل وحدة الدخول أو استدعاء قاعدة/مزود إرسال.
 - ترويسات النجاح: `Access-Control-Allow-Origin` للأصل المحدد، و`Access-Control-Allow-Methods: POST` و`Access-Control-Allow-Headers: Content-Type`؛ لا Allow-Credentials ولا Expose-Headers ولا Max-Age.
 - أي أصل آخر أو طلب طريقة/ترويسة غير معتمد في preflight يعاد 403 دون ترويسات سماح. OPTIONS غير المرتبط بالمعاينة يحتفظ بسلوك المنع القائم.

@@ -462,7 +462,7 @@ A deny override removes even the base rule. Tests: scripts/identity-e2e.ts, iden
 
 ## الدعم — ساعات العمل والإجازات
 - إضافة/حذف الساعات الخاصة والإجازات: مالك المؤسسة أو من يملك صلاحية إعدادات الدعم.
-- إيقاف المه��ة (��لب معلومات): معالج التذكرة، بسبب إلزامي يراه مقدم الطلب.
+- إيقاف المهلة (طلب معلومات): معالج التذكرة، بسبب إلزامي يراه مقدم الطلب.
 - مجموعات الشعب: الطالب وولي الأمر يريان رسائل نظرائهم باسم «طالب»/«ولي أمر» فقط ولا يريان قائمتهم؛ المعلم المكلف والمدير والكادر المخول في المدرسة يرون الهوية الحقيقية (B6).
 
 ## الفعاليات (الرحلات، الفعاليات العامة، الدورات)
@@ -644,7 +644,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 ## التوجيه الطلابي — الجلسات والمرفقات والتواصل (2026-11-16، المرحلة 3)
 | الدور | الجلسات والمواعيد والمتابعات | مرفقات الحالة | مرفقات الإحالة | ملخص ولي الأمر |
 | --- | --- | --- | --- | --- |
-| الموجّه / من مُنح إدارة التوجيه / المالك | يحجز ويسجل (فردية وجماعية) ويتابع الأهداف للحالات المعتمدة غير المغلقة | يضيف ويفتح برابط مؤقت | يقرأ فقط | يكتب ويشارك ويسحب بسبب، ويرى من اطّلع |
+| الموجّه / من مُنح إدارة التوجيه / المالك | يحجز ويسجل (فرد��ة وجماعية) ويتابع الأهداف للحالات المعتمدة غير المغلقة | يضيف ويفتح برابط مؤقت | يقرأ فقط | يكتب ويشارك ويسحب بسبب، ويرى من اطّلع |
 | معلم الإحالة | لا | لا | يضيف ويرى مرفقاته فقط قبل قرار الفرز (مسودة/مرسلة/تحتاج استكمالًا) | لا |
 | ولي أمر موثق (can_follow) بعضوية نشطة | لا | لا | لا | يقرأ نص الملخص والتوصيات فقط ويؤكد الاطلاع؛ لا يرى الحالة |
 | المدير، معلم آخر، الطالب، مؤسسة أخرى | لا | لا | لا | لا |
@@ -674,7 +674,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 | طلب استكمال / اعتماد | لا | لا | ما لم يكتبه | — | في نطاقه ومدته، ولا ما كتبه | إن كان الكاتب المدير، ومحاضر المجموعة |
 | اطلاع وتعقيب | — | صاحب السجل بعد الإرسال | — | — | — | — |
 | إصدار النماذج المشتركة | — | — | يقترح تخصيص فرعه (مسودة) | — | مفوَّض النماذج ينشر ما لم يُعدّه | يعدّ ويرسل؛ لا ينشر ما أعدّه |
-| بعد انتهاء الإسناد | لا وصول (إلا تفويض قر��ءة محدد) | — | يسلّم المتابعات | — | — | يسلّم ويمنح قراءة |
+| بعد انتهاء الإسناد | لا وصول (إلا تفويض قراءة محدد) | — | يسلّم المتابعات | — | — | يسلّم ويمنح قراءة |
 - Educational supervision forms: base templates are view/preview only; only the org owner or a forms delegate adopts one (sv_form_adopt) into a fixed org version (adopter + date) before any record can use it — enforced server-side.
 - Supervision stage 3: sv3_* uses current exact assignment/branch checks. Principal and owner coordinate visits; supervisor works within live assigned teachers/courses/subjects. Peer teacher writes only own reflection, not confidential documentation. Recommendation owner submits; independent coordinator verifies. Internal evidence denied to teachers and other branches, including signed-link creation after assignment ends.
 

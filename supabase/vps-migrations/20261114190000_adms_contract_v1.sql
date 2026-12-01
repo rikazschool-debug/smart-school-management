@@ -517,7 +517,7 @@ BEGIN
   IF _offset<0 OR _limit<1 OR _limit>100 THEN RAISE EXCEPTION 'invalid_page'; END IF;
   SELECT count(*) INTO total FROM adms_events WHERE org_id=_org AND (_device IS NULL OR device_id=_device);
   SELECT coalesce(jsonb_agg(to_jsonb(x) ORDER BY x.received_at DESC,x.event_id),'[]'::jsonb) INTO result FROM (
-    SELECT e.event_id,e.device_id,coalesce(d.name,'جهاز ينتظر المزامنة')device_name,e.device_pin,e.raw_device_time,
+    SELECT e.event_id,e.device_id,coalesce(d.name,'جهاز ينتظر المز��من��')device_name,e.device_pin,e.raw_device_time,
       e.occurred_at,e.received_at,e.state,e.quality,e.receipt_id
     FROM adms_events e LEFT JOIN adms_devices d ON d.id=e.device_id AND d.bridge_org_id=e.bridge_org_id
     WHERE e.org_id=_org AND (_device IS NULL OR e.device_id=_device)
