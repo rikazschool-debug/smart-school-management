@@ -61,7 +61,7 @@ try {
   const insO = async (tb: string, v: any) => { const r = await owner.c.from(tb).insert({ school_id: S, ...v }).select().single(); if (r.error) throw new Error(tb + ": " + r.error.message); return r.data as any; };
   const year = await insO("academic_years", { name: "1448 تجريبي", start_date: addDays(today, -30), end_date: addDays(today, 250), is_current: true });
   const stage = await insO("stages", { name: "المتوسطة" }); const grade = await insO("grades", { name: "أول", stage_id: stage.id });
-  const term = await insO("terms", { name: "��لفصل الدراسي الأول", year_id: year.id, start_date: addDays(today, -30), end_date: addDays(today, 120) });
+  const term = await insO("terms", { name: "الفصل الدراسي الأول", year_id: year.id, start_date: addDays(today, -30), end_date: addDays(today, 120) });
   const T: any[] = [];
   for (let i = 0; i < 10; i++) T.push(await ins("teachers", { full_name: `معلم ${i + 1}`, user_id: i === 9 ? null : tu[i].id, status: "active" }));
   const tNoAsg = await ins("teachers", { full_name: "معلم بلا تكليف", status: "active" });

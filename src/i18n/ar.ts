@@ -52,7 +52,7 @@ export const ar: Dict = {
   "profile.stage": "المرحلة الدراسية",
   "profile.section": "المرحلة / الصف / الشعبة",
   "profile.children": "الأبناء",
-  "profile.notRecorded": "غير مسجل",
+  "profile.notRecorded": "��ير مسجل",
 
   "auth.heroTitle1": "مدرسة واحدة أو مجموعة كاملة —",
   "auth.heroTitle2": "كل دور يرى ما يخصه فقط.",

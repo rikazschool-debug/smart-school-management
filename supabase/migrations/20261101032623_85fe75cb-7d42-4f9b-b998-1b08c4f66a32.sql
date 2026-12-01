@@ -509,7 +509,7 @@ $$;
 
 create or replace function public.start_direct_conversation(_school uuid, _other uuid) returns uuid language plpgsql security definer set search_path=public as $$
 declare cid uuid; key text; org uuid := school_org(_school); begin
-  if _other = auth.uid() then raise exception 'لا يمكن م��اسلة نفسك'; end if;
+  if _other = auth.uid() then raise exception 'لا يمكن مراسلة نفسك'; end if;
   if not _eligible_staff(org, _school, auth.uid()) or not _eligible_staff(org, _school, _other) then raise exception 'المراسلة الداخلية متاحة بين موظفي المدرسة الساريين فقط'; end if;
   if not coalesce((select staff_direct_enabled from comm_settings where school_id=_school), true) and not can_manage_school(_school) then raise exception 'أوقفت الإدارة الرسائل الخاصة بين الموظفين؛ استخدم مجموعات العمل'; end if;
   key := 'direct:' || _school || ':' || least(auth.uid(), _other) || ':' || greatest(auth.uid(), _other);
@@ -787,7 +787,7 @@ create or replace function public.revise_circular(_id uuid, _title text, _body t
 declare c record; v int; u uuid; begin
   select * into c from circulars where id=_id for update;
   if c is null or not can_manage_school(c.school_id) then raise exception 'غير مصرح'; end if;
-  if c.status<>'published' then raise exception 'الإصدار المعدّل للتعاميم المنشورة فقط'; end if;
+  if c.status<>'published' then raise exception 'الإصدار المعدّل للتعاميم الم��شورة فقط'; end if;
   v := c.version + 1;
   insert into circular_versions(circular_id, version, title, body, requires_ack, ack_due, audience, published_by) values (_id, v, btrim(_title), coalesce(_body,''), c.requires_ack or coalesce(_requires_new_ack,false), c.ack_due, c.audience, auth.uid());
   update circulars set title=btrim(_title), body=coalesce(_body,''), version=v, requires_ack=c.requires_ack or coalesce(_requires_new_ack,false) where id=_id;

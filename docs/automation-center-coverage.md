@@ -76,7 +76,7 @@
 | schedule_workspace | متطلبات المقررات (`schedule_requirements`) | school | مستثنى | — | إعداد ثابت |
 | schedule_workspace | القاعات (`schedule_rooms`) | school | مستثنى | — | إعداد ثابت |
 | schedule_workspace | سياسة البدلاء (`schedule_sub_policy`) | school | مستثنى | — | سياسة ثابتة |
-| schedule_workspace | الجدول المدرسي — عرض المدرسة كاملة (`school_schedule`) | school | مستثنى | — | عرض فقط؛ النشر في المسودات |
+| schedule_workspace | الجدول المدرسي — عرض المدرسة كا��لة (`school_schedule`) | school | مستثنى | — | عرض فقط؛ النشر في المسودات |
 | school_admin | الحضور والمواظبة (`attendance`) | school | مرتبط | `att.student.absent` `att.student.repeated` |  |
 | school_admin | الدعم الفني — المكالمات (Maqsam) (`calls`) | school | مستثنى | — | مكالمات Maqsam حية؛ لا أتمتة صوتية |
 | school_admin | ضبط المحادثات — الردود المحفوظة والآلية والصوتيات (`chat_settings`) | school | مستثنى | — | إعدادات |
@@ -87,7 +87,7 @@
 | school_admin | الفعاليات — إعدادات النماذج (`evt_forms`) | school | مستثنى | — | إعداد نماذج |
 | school_admin | الفعاليات — الفعاليات العامة (`evt_general`) | school | مرتبط | `evt.registration.opened` `evt.item.upcoming` `evt.registration.closed` `evt.capacity.full` |  |
 | school_admin | الفعاليات — الرحلات المدرسية (`evt_trips`) | school | مرتبط | `evt.trip.upcoming` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
-| school_admin | البوابة والاستلام (`gate`) | school | بانتظار الربط | `gate.exit.requested` | أحداثه مسجلة أو مرشحة؛ الربط ف�� المرحلة الرابعة |
+| school_admin | البوابة والاستلام (`gate`) | school | بانتظار الربط | `gate.exit.requested` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | school_admin | رعاية الموهوبين (`gifted_care`) | school | مرتبط | `gifted.nomination` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | school_admin | مجموعات المدرسة (`groups`) | school | مستثنى | — | محادثات جماعية خاصة؛ لا أتمتة على محتواها |
 | school_admin | زيارات أولياء الأمور (`guardian_visits`) | school | بانتظار الربط | `gv.visit.requested` | أحداثه مسجلة أو مرشحة؛ الربط في المر��لة الرابعة |

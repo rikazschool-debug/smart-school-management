@@ -815,7 +815,7 @@ declare a evt_applications; i evt_items; target text; need text; ri text := _evt
   end if;
   if _action = 'review' and a.status <> 'new' then raise exception 'المراجعة للطلبات الجديدة'; end if;
   if _action = 'info' then
-    if a.status not in ('new','review') then raise exception 'طل�� الاستكمال للطلبات الجديدة أو قيد المراجعة'; end if;
+    if a.status not in ('new','review') then raise exception 'طلب الاستكمال للطلبات الجديدة أو قيد المراجعة'; end if;
     if msg is null then raise exception 'اكتب للمتقدم ما المطلوب استكماله'; end if;
   end if;
   if _action in ('accept','reject') and a.status not in ('new','review','info_needed') then raise exception 'القرار متخذ مسبقًا؛ استخدم «إعادة النظر»'; end if;

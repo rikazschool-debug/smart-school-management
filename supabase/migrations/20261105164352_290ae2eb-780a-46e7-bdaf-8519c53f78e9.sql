@@ -140,7 +140,7 @@ begin
   if not _hr_hs_ok(spr,'manage') then raise exception 'غير مصرح'; end if;
   if s.end_date is not null then raise exception 'التسكين مغلق'; end if;
   if _unit = s.unit_id then raise exception 'اختر وحدة مختلفة'; end if;
-  if _date is null or _date < s.start_date then raise exception 'تاريخ النقل يسبق ت��ريخ التسكين'; end if;
+  if _date is null or _date < s.start_date then raise exception 'تاريخ النقل يسبق تاريخ التسكين'; end if;
   if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اذكر سبب النقل'; end if;
   update hr_hs_stays set end_date=_date, end_kind='moved', end_reason=btrim(_reason), closed_by=auth.uid(), closed_at=now() where id=_stay;
   begin

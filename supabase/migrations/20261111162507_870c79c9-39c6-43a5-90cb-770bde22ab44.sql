@@ -3,7 +3,7 @@ create or replace function public._ws_sections() returns jsonb language sql immu
  select jsonb_agg(jsonb_build_object('key',k,'label',l,'parent',p,'actions',a,'scopes',jsonb_build_array('branch','org'),'labels',labels)) from (values
  ('academic_years','السنوات الدراسية','academic_setup',jsonb_build_array('view','edit'),'{"view":"عرض السنوات الدراسية","edit":"إضافة السنوات وتعديلها وحذفها"}'::jsonb),
  ('academic_terms','الفصول الدراسية','academic_setup',jsonb_build_array('view','edit'),'{"view":"عرض الفصول الدراسية","edit":"إضافة الفصول وتعديلها وحذفها"}'::jsonb),
- ('academic_stages','المراحل','academic_setup',jsonb_build_array('view','edit'),'{"view":"عرض المراحل","edit":"إضافة المراحل وتعديلها وحذفها"}'::jsonb),
+ ('academic_stages','��لمراحل','academic_setup',jsonb_build_array('view','edit'),'{"view":"عرض المراحل","edit":"إضافة المراحل وتعديلها وحذفها"}'::jsonb),
  ('academic_grades','الصفوف','academic_setup',jsonb_build_array('view','edit'),'{"view":"عرض الصفوف","edit":"إضافة الصفوف وتعديلها وحذفها"}'::jsonb),
  ('academic_sections','الشعب','academic_setup',jsonb_build_array('view','edit'),'{"view":"عرض الشعب","edit":"إضافة الشعب وتعديلها وحذفها"}'::jsonb),
  ('academic_departments','الأقسام التعليمية','academic_setup',jsonb_build_array('view','edit'),'{"view":"عرض الأقسام التعليمية","edit":"إضافة الأقسام وتعديلها وحذفها"}'::jsonb),
@@ -19,7 +19,7 @@ create or replace function public._ws_sections() returns jsonb language sql immu
  ('schedule_drafts','المسودات والتوليد والنشر','schedule_workspace',jsonb_build_array('view','create','edit','generate','publish','revise'),'{"view":"عرض مسودات الجدول","create":"إنشاء مسودة جدول","edit":"تعديل المسودة والحصص والتثبيت","generate":"توليد الجدول وتطبيق النتيجة","publish":"نشر الجدول المدرسي","revise":"بدء نسخة تعديل من جدول منشور"}'::jsonb),
  ('schedule_day','اليوم الدراسي والحصص والفسح','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض إعدادات اليوم الدراسي","edit":"تعديل أيام الدراسة والحصص والفسح"}'::jsonb),
  ('schedule_rooms','القاعات','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض القاعات","edit":"إضافة القاعات وتعديلها وحذفها"}'::jsonb),
- ('schedule_requirements','متطلبات المقررات','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض متطلبات توزيع المقر��ات","edit":"تعديل متطلبات المقررات للتوليد"}'::jsonb),
+ ('schedule_requirements','متطلبات المقررات','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض متطلبات توزيع المقررات","edit":"تعديل متطلبات المقررات للتوليد"}'::jsonb),
  ('schedule_loads','أنصبة المعلمين','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض أنصبة المعلمين","edit":"تعديل أنصبة المعلمين"}'::jsonb),
  ('schedule_availability','توفر المعلمين','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض توفر المعلمين","edit":"تعديل توفر المعلمين"}'::jsonb),
  ('schedule_sub_policy','سياسة البدلاء','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض سياسة البدلاء","edit":"تعديل سياسة البدلاء"}'::jsonb)

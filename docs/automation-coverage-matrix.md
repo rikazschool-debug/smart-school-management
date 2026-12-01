@@ -78,7 +78,7 @@
 | شؤون الطلاب | مؤشرات العيادة المدرسية (مجمعة) | `health_stats` | غير مكتمل — يحتاج خدمة | — | مصدر مجمّع؛ يحتاج خدمة تجميع بحد أدنى للعدد قبل استخدامه في الأتمتة |
 | شؤون الطلاب | مؤشرات زيارات أولياء الأمور (مجمعة) | `guardian_visit_stats` | غير مكتمل — يحتاج خدمة | — | مصدر مجمّع؛ يحتاج خدمة تجميع بحد أدنى للعدد قبل استخدامه في الأتمتة |
 | شؤون الطلاب | المفوضون بالاستلام | `authorized_pickups` | مست��عد | — | بيانات المفوضين بالاستلام حساسة أمنيًا |
-| الأنش��ة والفعاليات | الأنشطة والفعاليات | `events` | منفّذ ومختَبَر | ds.api.events | _api_rows_all:events |
+| الأنشطة والفعاليات | الأنشطة والفعاليات | `events` | منفّذ ومختَبَر | ds.api.events | _api_rows_all:events |
 | الأنشطة والفعاليات | مواعيد جلسات الفعاليات | `event_sessions` | منفّذ ومختَبَر | ds.api.event_sessions | _api_rows_all:event_sessions |
 | الأنشطة والفعاليات | طلبات المشاركة | `event_applications` | منفّذ ومختَبَر | ds.api.event_applications | _api_rows_all:event_applications |
 | التواصل والتعاون | التعاميم المنشورة | `circulars` | منفّذ ومختَبَر | ds.api.circulars | _api_rows_all:circulars |
@@ -220,7 +220,7 @@
 | نشر واجب أو اختبار (`edu.homework.published`) | hw_tick يُشعر الطلاب |
 | طلب زيارة ولي أمر (`gv.visit.requested`) | قائم |
 | زيارة صفية مجدولة (`ev.visit.scheduled`) | قائم |
-| نشر الجدول المدرسي (`tt.timetable.published`) | إشعار قائم |
+| نشر الجد��ل المدرسي (`tt.timetable.published`) | إشعار قائم |
 | تكرار فشل طلبات API (`api.requests.failing`) | _api_alert |
 | تجاوز حدود الاستخدام (`api.limit.exceeded`) | _api_alert |
 | نشر تعميم (`comm.circular.published`) | إشعار المستلمين قائم |

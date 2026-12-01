@@ -102,7 +102,7 @@ begin
   if not coalesce(_confirmed, false) then raise exception 'يجب تأكيد مطابقة الاسم والهوية من الموظف قبل تسجيل الوصول'; end if;
   if r.delegate_mode='authorized' and not exists(select 1 from authorized_pickups where id=r.pickup_person_id and active and student_id=r.student_id) then raise exception 'المستلم لم يعد مفوضًا'; end if;
   if r.delegate_mode='one_time' then
-    if r.delegate_locked_at is not null then raise exception 'أُوقف التفويض بعد محاولات غير مطابقة — يلزم تعديل المستلم من ولي الأمر ومراجعة جديدة'; end if;
+    if r.delegate_locked_at is not null then raise exception 'أُوقف التفويض بعد محاولات غير مطابق�� — يلزم تعديل المستلم من ولي الأمر ومراجعة جديدة'; end if;
     if r.delegate_status is distinct from 'approved' then raise exception 'تفويض المستلم لم يُعتمد بعد'; end if;
     if r.delegate_used_at is not null then raise exception 'استُخدم هذا التفويض مسبقًا'; end if;
     if r.delegate_valid_until < now() then raise exception 'انتهت صلاحية التفويض'; end if;

@@ -29,7 +29,7 @@ const DICT: Record<string, string> = {
   "وكيل": "Vice Principal", "وكيله": "Vice Principal", "وكيل المدرسه": "Vice Principal", "مرشد طلابي": "Student Counselor", "مرشده طلابيه": "Student Counselor",
   "مرشد": "Counselor", "مشرف": "Supervisor", "مشرفه": "Supervisor", "محاسب": "Accountant", "محاسبه": "Accountant", "سكرتير": "Secretary", "سكرتيره": "Secretary",
   "اداري": "Administrator", "اداريه": "Administrator", "مساعد اداري": "Administrative Assistant", "مساعده اداريه": "Administrative Assistant",
-  "حارس": "Security Guard", "حارس امن": "Security Guard", "سائق": "Driver", "عامل": "Worker", "عامله": "Worker", "عامل نظافه": "Cleaner", "عامله نظافه": "Cleaner",
+  "ح��رس": "Security Guard", "حارس امن": "Security Guard", "سائق": "Driver", "عامل": "Worker", "عامله": "Worker", "عامل نظافه": "Cleaner", "عامله نظافه": "Cleaner",
   "ممرض": "Nurse", "ممرضه": "Nurse", "امين مكتبه": "Librarian", "فني": "Technician", "فني صيانه": "Maintenance Technician", "مسؤول صيانه": "Maintenance Officer",
   "مسؤول مشتريات": "Procurement Officer", "مسؤول القبول والتسجيل": "Admissions Officer", "مدير الموارد البشريه": "HR Manager", "مدير اداره الموارد البشريه": "HR Director",
   "موارد بشريه": "Human Resources", "الموارد البشريه": "Human Resources", "رئيس قسم": "Head of Department", "منسق": "Coordinator", "منسقه": "Coordinator",
@@ -55,7 +55,7 @@ const DICT: Record<string, string> = {
   "الشؤون التعليميه": "Academic Affairs", "شؤون الطلاب": "Student Affairs", "الماليه": "Finance", "الصيانه": "Maintenance", "النقل": "Transport", "المشتريات": "Procurement",
   // payment / banks
   "تحويل بنكي": "Bank Transfer", "نقدي": "Cash", "نقدا": "Cash", "شيك": "Cheque", "مصرف الراجحي": "Al Rajhi Bank", "الراجحي": "Al Rajhi Bank", "البنك الاهلي": "Saudi National Bank",
-  "ا��اهلي": "Saudi National Bank", "بنك الرياض": "Riyad Bank", "بنك البلاد": "Bank Albilad", "بنك الانماء": "Alinma Bank", "مصرف الانماء": "Alinma Bank", "البنك السعودي الفرنسي": "Banque Saudi Fransi",
+  "الاهلي": "Saudi National Bank", "بنك الرياض": "Riyad Bank", "بنك البلاد": "Bank Albilad", "بنك الانماء": "Alinma Bank", "مصرف الانماء": "Alinma Bank", "البنك السعودي الفرنسي": "Banque Saudi Fransi",
   "البنك العربي الوطني": "Arab National Bank", "بنك الجزيره": "Bank AlJazira", "البنك السعودي للاستثمار": "Saudi Investment Bank", "ساب": "SAB",
 };
 const DN = new Map(Object.entries(DICT).map(([k, v]) => [norm(k), v]));

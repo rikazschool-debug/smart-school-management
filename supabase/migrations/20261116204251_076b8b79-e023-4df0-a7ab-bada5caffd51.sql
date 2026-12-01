@@ -203,7 +203,7 @@ begin
     if coalesce(f->>'key','')='' or coalesce(f->>'label','')='' then raise exception 'كل حقل يحتاج مفتاحًا وتسمية'; end if;
     if f->>'key' = any(keys) then raise exception 'مفتاح حقل مكرر: %', f->>'key'; end if; keys := keys || (f->>'key');
     if f->>'type' not in ('text','textarea','date','datetime','number','select','goals','actions','recs','list','indicators') then raise exception 'نوع حقل غير معروف: %', f->>'type'; end if;
-    if f ? 'weight' or f->>'type'='score' then raise exception 'لا أوزان ولا درج��ت إجمالية في النماذج'; end if;
+    if f ? 'weight' or f->>'type'='score' then raise exception 'لا أوزان ولا درجات إجمالية في النماذج'; end if;
   end loop; end $$;
 
 create or replace function private._sv_form_for(_org uuid, _school uuid, _key text) returns public.sv_forms language sql stable security definer set search_path=public as $$

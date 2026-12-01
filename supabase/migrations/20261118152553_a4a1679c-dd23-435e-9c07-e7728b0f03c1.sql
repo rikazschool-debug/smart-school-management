@@ -20,7 +20,7 @@ declare nid uuid; loc text := btrim(coalesce(_location,'')); begin
   insert into adm_duty_quick(school_id,user_id,date,location,grade_id,section_id,period_id,note,client_id)
     values (_school,_user,_date,loc,_grade,_section,_period,nullif(btrim(_note),''),_client) returning id into nid;
   perform _adm_log(_school, 'duty_quick', nid, 'assigned', jsonb_build_object('note', _adm_name(_user) || ' — ' || loc || ' ' || _date));
-  perform _notify(_user, _school, 'admin', 'أُسند إليك إسناد سري��', loc || ' — ' || _date, '/app/admin/duties', 'adm:dq:' || nid);
+  perform _notify(_user, _school, 'admin', 'أُسند إليك إسناد سريع', loc || ' — ' || _date, '/app/admin/duties', 'adm:dq:' || nid);
   return nid;
 end $$;
 create function public.adm_duty_quick_save(_school uuid, _user uuid, _date date, _location text, _grade uuid, _section uuid, _period uuid, _note text, _client uuid)

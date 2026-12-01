@@ -152,7 +152,7 @@ end $$;
 create or replace function public.hr_pf_save(_id uuid, _p jsonb, _submit boolean default false) returns jsonb language plpgsql security definer set search_path=public as $$
 declare r hr_pf_reviews; c jsonb; s jsonb := '{}'; ev jsonb := '[]'; src jsonb; refs text[]; x jsonb;
 begin
-  select * into r from hr_pf_reviews where id=_id for update; if not found or r.evaluator<>auth.uid() then raise exception 'غير موجود أو غير مصرح'; end if;
+  select * into r from hr_pf_reviews where id=_id for update; if not found or r.evaluator<>auth.uid() then raise exception 'غير موجود أو غير مص��ح'; end if;
   if not _hr_ext_on(r.org_id,'performance') or not _hr_pf_user_can(r.school_id,auth.uid(),'evaluate') then raise exception 'صلاحية التقييم غير متاحة'; end if;
   if r.status not in ('assigned','returned') then raise exception 'التقييم ليس في مرحلة التعبئة'; end if;
   for c in select * from jsonb_array_elements(r.criteria) loop
