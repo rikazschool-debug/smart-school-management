@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { orderedStructure } from "./year-structure-model";
 describe("school/year structure", () => {
   it("orders stages and grades academically, not by insertion", () => {
-    const result = orderedStructure({ stages: [{ id: "secondary", name: "��لث��نوية", sort_order: 3 }, { id: "primary", name: "الابتدائية", sort_order: 1 }], grades: [{ id: "second", name: "ثاني", stage_id: "primary", sort_order: 2 }, { id: "first", name: "أول", stage_id: "primary", sort_order: 1 }, { id: "senior", name: "أول ثانوي", stage_id: "secondary", sort_order: 1 }] });
+    const result = orderedStructure({ stages: [{ id: "secondary", name: "الثانوية", sort_order: 3 }, { id: "primary", name: "الابتدائية", sort_order: 1 }], grades: [{ id: "second", name: "ثاني", stage_id: "primary", sort_order: 2 }, { id: "first", name: "أول", stage_id: "primary", sort_order: 1 }, { id: "senior", name: "أول ثانوي", stage_id: "secondary", sort_order: 1 }] });
     expect(result.stages.map((s) => s.id)).toEqual(["primary", "secondary"]);
     expect(result.grades.map((g) => g.id)).toEqual(["first", "second", "senior"]);
   });

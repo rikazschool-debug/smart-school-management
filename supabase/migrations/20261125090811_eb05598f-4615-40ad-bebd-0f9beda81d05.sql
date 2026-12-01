@@ -232,7 +232,7 @@ begin
       perform _notify(owner, null, 'integrations', 'عملية سداد واردة بانتظار الاعتماد', k.system_name || ' — ' || total || ' ر.س', '/app/integrations?tab=inbox', 'api-inbox:' || inbox || ':' || owner);
     end loop;
     return jsonb_build_object('status', 202, 'body', jsonb_build_object('data', jsonb_build_object('id', inbox, 'status', 'pending_approval', 'amount', total),
-      'message', 'استُلمت العملية وتنتظر اعتماد الإدارة؛ تابع حالتها عبر payment_requests'), 'rid', inbox, 'sid', stu.school_id, 'changes', jsonb_build_object('queued', inbox));
+      'message', 'استُلمت العملية وتنتظر اعتماد الإ��ار��؛ تابع حالتها عبر payment_requests'), 'rid', inbox, 'sid', stu.school_id, 'changes', jsonb_build_object('queued', inbox));
   end if;
   return _api_err(405, 'operation_not_supported', 'هذه العملية غير مدعومة لهذا المورد');
 end $$;

@@ -50,7 +50,7 @@ begin
   if n is null or n !~ '^[12]\d{9}$' then return jsonb_build_object('action','review','why','رقم الهوية/الإقامة ناقص أو غير صحيح'); end if;
   if ph is null then return jsonb_build_object('action','review','why','الجوال ناقص أو غير صحيح'); end if;
   if exists(select 1 from hr_employees where org_id=_org and _idl_nid(national_id)=n) then return jsonb_build_object('action','review','why','للهوية ملف موظف في المؤسسة'); end if;
-  if exists(select 1 from guardians where _idl_nid(national_id)=n) then return jsonb_build_object('action','review','why','الهوية مسجلة ��ولي أمر'); end if;
+  if exists(select 1 from guardians where _idl_nid(national_id)=n) then return jsonb_build_object('action','review','why','الهوية مسجلة لولي أمر'); end if;
   if exists(select 1 from org_owner_identity where _idl_nid(national_id)=n) then return jsonb_build_object('action','review','why','الهوية مسجلة لمالك مؤسسة'); end if;
   if exists(select 1 from hr_employees where org_id<>_org and _idl_nid(national_id)=n) then return jsonb_build_object('action','review','why','الهوية مسجلة في مؤسسة أخرى'); end if;
   select array_agg(distinct user_id) into by_id from teachers where _idl_nid(national_id)=n and user_id is not null;

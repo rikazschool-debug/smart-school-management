@@ -62,7 +62,7 @@ begin
     exit when c.src_id = NEW.id or _dn_same(c,uid,nid);
     -- same ID number but no verified link: never merge silently — stop for review
     if nid is not null and c.national_id = nid and pg_trigger_depth() = 1 then
-      raise exception 'تعارض يحتاج مراجعة: الاسم المعروض لسجل آخر بنفس رقم الهوية غير مرتبط بالحساب نفسه'
+      raise exception 'تعارض يحتاج مراجع��: الاسم المعروض لسجل آخر بنفس رقم الهوية غير مرتبط بالحساب نفسه'
         using errcode='23505', hint = 'اربط الحساب يدويًا إن كان الشخص نفسه، أو اكتب اسمًا معروضًا مختلفًا';
     end if;
     if NEW.display_name_manual or tries > 3 then

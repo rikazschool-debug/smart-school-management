@@ -32,7 +32,7 @@ Status ladder (§12.4): مخطط → عقوده جاهزة → قيد التنف
 
 ## P2 import hardening (prompt-131) — 2026-11-04
 - Server: `hr_employees.import_key` (unique per org) makes a re-imported/retried row return `IMPORTED:` instead of a duplicate; employee number + national ID matching two different employees raises a conflict (never skipped silently).
-- UI: file type/size (5MB)/row (2000) limits, corrupt/empty file messages, leading zeros kept from text cells, conflict shown in preview, double-click lock, network retry ��3, report cells neutralised against Excel formulas; no automatic account/teacher linking.
+- UI: file type/size (5MB)/row (2000) limits, corrupt/empty file messages, leading zeros kept from text cells, conflict shown in preview, double-click lock, network retry ×3, report cells neutralised against Excel formulas; no automatic account/teacher linking.
 - Evidence: `scripts/hr-import-e2e.ts` 11/11 (idempotent retry, one row only, leading zeros, conflict, out-of-branch direct call, replayed key from other branch, sensitive without grant, audit masks ID, no auto-link); fixtures purged.
 - Not yet done: browser journey desktop/phone with a real XLSX; contracts & documents package not started.
 
@@ -217,4 +217,4 @@ Prepared and tested in isolation; not applied or enabled. See docs/integrations/
 
 Moved the never-applied pending ADMS contract to the VPS-only migration stream; no old migration was edited. Reused the current bridge source and its database. Added independent per-device delivery consent, preserved org/site activation cutoffs, private Unix/HMAC receiver preparation, metadata-only registry worker and authorized paged raw receipt display. Joint isolated test: 57 assertions, including lost ACK, duplicate receipt, cross-org refusal, raw immutability, PIN scope and unchanged mobile punches; existing bridge 54 tests pass. No live device enabled, trial archive preserved, attendance processing remains off and no employees invented. Live installation/acceptance is tracked separately.
 
-- 2026-11-24: قالب Excel للموظ��ين صار بأقسام «إضافة موظف» 1–6 وترتيبها (صف عناوين الأقسام + صف الأعمدة، 42 عمودًا بإضافة نوع الهوية ورقم النسخة وبيانات الجواز والرخصة والاسم المعروض وتاريخ المباشرة)؛ الاستيراد يطابق بالعنوان فتبقى القوالب القديمة صالحة. اختبار hr-fields.test.ts.
+- 2026-11-24: قالب Excel للموظفين صار بأقسام «إضافة موظف» 1–6 وترتيبها (صف عناوين الأقسام + صف الأعمدة، 42 عمودًا بإضافة نوع الهوية ورقم النسخة وبيانات الجواز والرخصة والاسم المعروض وتاريخ المباشرة)؛ الاستيراد يطابق بالعنوان فتبقى القوالب القديمة صالحة. اختبار hr-fields.test.ts.

@@ -41,7 +41,7 @@ async def main():
         await p.goto(B + "/app/calls?mq=live"); await p.wait_for_timeout(3000)
         pages = [x for x in p.context.pages if "maqsam" in x.url]
         check("dialer opened in one separate window", len(pages) == 1)
-        await p.get_by_role("button", name="فتح لوحة Maqsam في نافذة مستقلة").click(); await p.wait_for_timeout(1500)
+        await p.get_by_role("button", name="فتح لوحة Maqsam في نافذة مستق��ة").click(); await p.wait_for_timeout(1500)
         check("same window reused", len([x for x in p.context.pages if "maqsam" in x.url]) == 1)
         await p.get_by_role("button", name="إنشاء تذكرة").click(); await p.wait_for_timeout(1500)
         check("ticket form opens with dialer window still open", not pages[0].is_closed() and await p.get_by_label("نموذج التذكرة").count() == 1)

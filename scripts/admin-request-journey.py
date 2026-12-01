@@ -21,7 +21,7 @@ async def main():
     async with async_playwright() as pw:
         br = await pw.chromium.launch(headless=True)
         pr = await login(br, "pr"); await tab(pr, "إعداد النماذج")
-        await pr.get_by_role("button", name="نموذج جديد").click()
+        await pr.get_by_role("button", name="نمو��ج جديد").click()
         await pr.fill("#f-name", "طلب صيانة رحلة"); await pr.select_option("#f-h", value=F["users"]["t1"]["id"])
         await pr.fill("#f-d", "نموذج اختبار الرحلة"); await pr.get_by_label("اسم الحقل 1").fill("وصف العطل")
         await pr.get_by_role("button", name="حفظ").click(); chk("R1a principal saves form draft", await seen(pr, "حُفظ النموذج"))

@@ -584,7 +584,7 @@ declare i evt_items; r text := _evt_clean(_reason, 1000, 'السبب'); u uuid; 
     if i.kind <> 'course' then raise exception 'التسجيل للدورات فقط'; end if;
     if i.status <> 'published' then raise exception 'انشر الدورة أولًا'; end if;
     if _action = 'open_reg' then
-      if not exists(select 1 from evt_forms where item_id=i.id and version > 0) then raise exception 'انشر نموذج التسجيل أولًا (تبويب إعدادات النموذج)'; end if;
+      if not exists(select 1 from evt_forms where item_id=i.id and version > 0) then raise exception 'انشر نموذج التسجيل أولًا (تبويب إعدادات ��لنموذج)'; end if;
       update evt_items set reg_open=true,
         public_token=coalesce(public_token, encode(extensions.gen_random_bytes(18),'hex')),
         link_active=case when public_token is null then true else link_active end,
@@ -815,7 +815,7 @@ declare a evt_applications; i evt_items; target text; need text; ri text := _evt
   end if;
   if _action = 'review' and a.status <> 'new' then raise exception 'المراجعة للطلبات الجديدة'; end if;
   if _action = 'info' then
-    if a.status not in ('new','review') then raise exception 'طلب الاستكمال للطلبات الجديد�� أو قيد المراجعة'; end if;
+    if a.status not in ('new','review') then raise exception 'طلب الاستكمال للطلبات الجديدة أو قيد المراجعة'; end if;
     if msg is null then raise exception 'اكتب للمتقدم ما المطلوب استكماله'; end if;
   end if;
   if _action in ('accept','reject') and a.status not in ('new','review','info_needed') then raise exception 'القرار متخذ مسبقًا؛ استخدم «إعادة النظر»'; end if;

@@ -598,7 +598,7 @@ end $$;
 
 create or replace function public.hr_att_reopen(_school uuid, _date date, _reason text) returns void language plpgsql security definer set search_path=public as $$
 begin
-  if not _hr_at_school_ok(_school,'close') then raise exception '��ير مصرح'; end if;
+  if not _hr_at_school_ok(_school,'close') then raise exception 'غير مصرح'; end if;
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'سبب إعادة الفتح مطلوب'; end if;
   perform pg_advisory_xact_lock(hashtext('hr_att_close:' || _school || ':' || _date));
   if not _hr_at_closed(_school,_date) then raise exception 'اليوم غير مغلق'; end if;

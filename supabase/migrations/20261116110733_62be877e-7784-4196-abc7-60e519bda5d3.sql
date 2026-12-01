@@ -45,7 +45,7 @@ DECLARE r edu_records; g int:=nullif(_p->>'goal_index','')::int; sid uuid:=nulli
  IF k='link' THEN
   IF lt NOT IN ('homework','exam') OR lid IS NULL OR NOT EXISTS(SELECT 1 FROM homework h WHERE h.id=lid AND h.course_id=r.course_id AND h.school_id=r.school_id AND coalesce(h.kind,'homework')=CASE WHEN lt='exam' THEN 'exam' ELSE coalesce(h.kind,'homework') END) THEN RAISE EXCEPTION 'العنصر المرتبط ليس من مقرر الخطة'; END IF;
  ELSIF k='upload' THEN
-  IF jsonb_typeof(_p->'files')<>'array' OR jsonb_array_length(_p->'files') NOT BETWEEN 1 AND 20 THEN RAISE EXCEPTION 'أضف صفحة و��حدة على الأقل (حتى 20)'; END IF;
+  IF jsonb_typeof(_p->'files')<>'array' OR jsonb_array_length(_p->'files') NOT BETWEEN 1 AND 20 THEN RAISE EXCEPTION 'أضف صفحة واحدة على الأقل (حتى 20)'; END IF;
   SELECT coalesce((SELECT max_bytes FROM file_policies WHERE school_id=r.school_id),10485760) INTO maxb;
   FOR x IN SELECT value FROM jsonb_array_elements(_p->'files') LOOP
    IF x->>'mime' NOT IN ('image/jpeg','image/png','image/webp','application/pdf') THEN RAISE EXCEPTION 'يُقبل الصور وملفات PDF فقط'; END IF;

@@ -119,7 +119,7 @@ try {
   const byName = await sa.c.rpc("upsert_student_guardian", { _student: s2.id, _name: "ولي الأمر", _phone: phone(7), _national_id: "", _relationship: "father" });
   check("4b same name with a different mobile is a different guardian (never matched by name)", (byName.data as any[])?.[0]?.guardian_id !== gid);
   const nA = nid(21), nB = nid(22);
-  const g3 = await sa.c.rpc("upsert_student_guardian", { _student: s2.id, _name: "ولي ثا��ث", _phone: phone(5), _national_id: nA, _relationship: "mother" });
+  const g3 = await sa.c.rpc("upsert_student_guardian", { _student: s2.id, _name: "ولي ثالث", _phone: phone(5), _national_id: nA, _relationship: "mother" });
   const c1 = await sa.c.rpc("upsert_student_guardian", { _student: st.id, _name: "x", _phone: phone(6), _national_id: nA, _relationship: "father" });
   const c2 = await sa.c.rpc("upsert_student_guardian", { _student: st.id, _name: "x", _phone: phone(5), _national_id: nB, _relationship: "father" });
   const c3 = await sa.c.rpc("upsert_student_guardian", { _student: st.id, _name: "x", _phone: phone(0), _national_id: nA, _relationship: "father" });
