@@ -199,7 +199,7 @@ const en: Dict = {
   "مُنح الميكروفون لركاز": "Microphone granted to Rikaz",
   "رُفض الميكروفون أو غير متاح": "Microphone denied or unavailable",
   "لوحة الاتصال (Maqsam)": "Call panel (Maqsam)",
-  "إنشاء تذكرة": "Create ticket",
+  "إنشاء تذك��ة": "Create ticket",
   "لوحة Maqsam مفتوحة في نافذة مستقلة": "Maqsam panel is open in a separate window",
   "لوحة Maqsam غير مفتوحة": "Maqsam panel is not open",
   "فتح لوحة Maqsam في نافذة مستقلة": "Open the Maqsam panel in a separate window",

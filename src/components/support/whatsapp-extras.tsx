@@ -61,7 +61,7 @@ export function ContactCard({ conv }: { conv: string }) {
       </Sec>
       <TransferBox conv={conv} />
       {c.students?.length > 0 && (
-        <Sec t={tr("ws24.whatsappextr.1317")}><ul className="space-y-1 text-sm">{c.students.map((s: Row) => <li key={s.id}>{s.name}<span className="block text-xs text-muted-foreground">{s.school}{s.relationship ? ` · ${s.relationship}` : ""}</span></li>)}</ul></Sec>)}
+        <Sec t={tr("ws24.whatsappextr.1317")}><ul className="space-y-1 text-sm">{c.students.map((s: Row) => <li key={s.id}>{s.name}<span className="block text-xs text-muted-foreground">{s.school}{s.relationship ? ` �� ${s.relationship}` : ""}</span></li>)}</ul></Sec>)}
       {Array.isArray(c.tickets) && (
         <Sec t={tr("ws24.whatsappextr.1318")}>{!c.tickets.length ? <p className="text-xs text-muted-foreground">{tr("ws24.whatsappextr.1347")}</p> : <ul className="space-y-1 text-sm">{c.tickets.map((t: Row) => <li key={t.id}><bdi dir="ltr" className="text-xs">{t.ref}</bdi> {t.title}</li>)}</ul>}</Sec>)}
       {a?.ok && a.params?.length > 0 && (

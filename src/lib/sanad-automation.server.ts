@@ -43,7 +43,7 @@ async function gemini(key: string, system: string, user: string, fast = false): 
   } catch { console.error("sanad-automation unparsable", j.candidates?.[0]?.finishReason, text.length); return { error: "لم يُكوّن سند مسودة صالحة، أعد صياغة الطلب" }; }
 }
 
-const GRAMMAR = `صيغة تعريف القاعدة (JSON) ��لتي يقبلها المحرك:
+const GRAMMAR = `صيغة تعريف القاعدة (JSON) التي يقبلها المحرك:
 { "schedule": {"type":"daily","at":"07:00","quiet":false} | {"type":"weekly","dow":0..6,"at":"07:00","quiet":false} | {"type":"monthly","day":1..28,"at":"07:00","quiet":false} | {"type":"condition","quiet":true},
   "mode": "batch" (اختياري: معالجة مجمعة لمصادر البيانات ds.* فقط؛ الافتراضي معالجة كل سجل مستقلًا),
   "params": {...} (اختياري: إعدادات المصدر المسموحة فقط من قائمة params),
@@ -65,7 +65,7 @@ const GRAMMAR = `صيغة تعريف القاعدة (JSON) ��لتي يقبل
 export async function buildAutomationDraft(sb: SupabaseClient, orgId: string, text: string, key: string): Promise<DraftResult> {
   if (FORBIDDEN.test(text)) return { refused: "لا يستطيع سند إنشاء قواعد تحذف السجلات أو تعدّل الأرصدة أو تعتمد السداد أو تمنح الصلاحيات أو تفعّل القواعد أو ترسل Webhooks. يمكنه إعداد مسودة متابعة أو إشعار أو تقرير فقط، وتبقى المراجعة والاعتماد والتفعيل لك ولمن يخوّله النظام." };
   const reg = await sb.rpc("au_registry" as never, { _org: orgId } as never);
-  if (reg.error) return { error: "لا تملك صلاحية استخدام مركز الأتمتة في هذه المجموعة" };
+  if (reg.error) return { error: "لا تملك صلاحية اس��خدام مركز الأتمتة في هذه المجموعة" };
   const r = reg.data as Any;
   const allEvents = ((r.events ?? []) as Any[]).filter((e) => ["tested", "wired"].includes(e.status));
   const events = allEvents.map((e) => ({ code: e.code, label: e.label }));

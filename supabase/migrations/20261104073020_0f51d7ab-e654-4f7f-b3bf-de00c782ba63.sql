@@ -107,7 +107,7 @@ end $$;
 
 -- templates
 insert into perm_roles(key, name, description) values
- ('admissions_officer','مسؤول القبول والتسجيل','يستلم طل��ات القبول في فروعه ويسجل التواصل والمتابعة ويحدّث الحالة'),
+ ('admissions_officer','مسؤول القبول والتسجيل','يستلم طلبات القبول في فروعه ويسجل التواصل والمتابعة ويحدّث الحالة'),
  ('admissions_follow','موظف متابعة القبول','يتابع الطلبات المسندة إليه ويسجل التواصل')
 on conflict do nothing;
 insert into perm_role_grants(role_id, section, action, scope)

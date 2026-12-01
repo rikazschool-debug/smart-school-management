@@ -35,7 +35,7 @@ export function AccountPanel({ kind, id, canWrite }: { kind: "student" | "teache
           setBusy(true);
           try { const [r] = await provision({ data: { kind, ids: [id] } }); if (r?.state === "error") toast.error(r.msg ?? "تعذّر"); else toast.success(ACCOUNT_STATE[r!.state]); qc.invalidateQueries({ queryKey: ["account-status"] }); }
           catch (e) { toast.error(arabicError(e)); } finally { setBusy(false); }
-        }}>إنشاء حساب الدخول</Button>
+        }}>إنشاء حساب ا��دخول</Button>
       )}
       {canWrite && kind === "student" && !creds && (
         <Button size="sm" className="h-auto min-h-10 max-w-full whitespace-normal text-start" variant="outline" disabled={busy} onClick={async () => {

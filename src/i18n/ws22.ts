@@ -214,7 +214,7 @@ const ar: Record<string, string> = {
   "ws22.mt.requests.158": "أُسند الطلب",
   "ws22.mt.requests.159": "السجل والمحادثة",
   "ws22.mt.requests.160": "داخلية للفريق",
-  "ws22.mt.requests.161": "الموعد السابق: {visit_at} {arrow} ا��جديد: {visit_at2}",
+  "ws22.mt.requests.161": "الموعد السابق: {visit_at} {arrow} الجديد: {visit_at2}",
   "ws22.mt.requests.162": "التقدم: {progress}%",
   "ws22.mt.requests.163": "اكتب التوضيح المطلوب",
   "ws22.mt.requests.164": "اكتب ردًا أو ملاحظة",

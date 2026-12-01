@@ -160,7 +160,7 @@ try {
   await admin.from("org_sections").insert({ org_id: org, section: "school_admin", enabled: false, reason: "اختبار" });
   const afOff = await g(kA, "admin_forms");
   await admin.from("org_sections").delete().eq("org_id", org).eq("section", "school_admin");
-  check("21 switched-off platform section blocks its resources (hr → vacancies, school_admin ��� forms)", hvOff.status === 403 && hvOff.body.error.code === "section_disabled" && afOff.status === 403 && afOff.body.error.code === "section_disabled", [hvOff.body, afOff.body]);
+  check("21 switched-off platform section blocks its resources (hr → vacancies, school_admin → forms)", hvOff.status === 403 && hvOff.body.error.code === "section_disabled" && afOff.status === 403 && afOff.body.error.code === "section_disabled", [hvOff.body, afOff.body]);
   const H = "http://localhost:8080/api/public/v1";
   const h1 = await fetch(H + "/admin_forms?fields=name", { headers: { Authorization: `Bearer ${kA.secret}` } }).then(async (r) => ({ s: r.status, b: await r.json().catch(() => null) }));
   const h2 = await fetch(H + "/health_stats", { headers: { Authorization: `Bearer ${kC.secret}` } }).then((r) => r.status);

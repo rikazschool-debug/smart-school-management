@@ -48,7 +48,7 @@ create or replace function private._sv4_school_teacher(_school uuid) returns uui
 create or replace function private.sv4_need_save(_id uuid, _rev int, _p jsonb) returns uuid language plpgsql security definer set search_path=public as $$
 declare n sv4_needs; sch uuid; tid uuid; src text:=coalesce(_p->>'source',''); self boolean; nid uuid; ref uuid:=nullif(_p->>'source_ref','')::uuid; begin
  if _id is null then sch:=(_p->>'school_id')::uuid; tid:=(_p->>'teacher_id')::uuid; else select * into n from sv4_needs where id=_id for update; sch:=n.school_id; tid:=n.teacher_id; end if;
- if not exists(select 1 from teachers where id=tid and school_id=sch) then raise exception 'المعلم خارج الفرع'; end if;
+ if not exists(select 1 from teachers where id=tid and school_id=sch) then raise exception 'المع��م خارج الفرع'; end if;
  self:=private._sv_is_teacher(tid) and private._sv3_enabled(sch);
  if not (self or private._sv4_work(sch,tid)) then raise exception 'لا تملك نطاقًا ساريًا لهذا المعلم'; end if;
  if self and not private._sv4_work(sch,tid) then src:='teacher_request'; elsif src not in ('visit','recommendation','evidence','results','specialty') then raise exception 'اقتراح الاحتياج يستند إلى زيارة أو توصية أو دليل أو تحليل نتائج أو احتياج تخصصي'; end if;
@@ -281,7 +281,7 @@ declare g sv4_programs; f sv_forms; a jsonb; m text[]; nid uuid; begin select * 
 exception when unique_violation then raise exception 'سجّلت هذا التقييم من قبل'; end $$;
 create or replace function private.sv4_feedback_summary(_program uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare g sv4_programs; res jsonb:='[]'; k text; f sv_forms; n int; att int; begin select * into g from sv4_programs where id=_program;
- if g.id is null or not private._sv4_prog_manage(g.school_id) then raise exception 'ملخص التقييم لإدارة البرن��مج'; end if;
+ if g.id is null or not private._sv4_prog_manage(g.school_id) then raise exception 'ملخص التقييم لإدارة البرنامج'; end if;
  select count(distinct x.user_id) into att from sv4_attendance x join sv4_sessions s on s.id=x.session_id where s.program_id=_program and x.status='present';
  foreach k in array array['program_eval','trainer_eval'] loop
   select count(*) into n from sv4_feedback where program_id=_program and kind=k;
