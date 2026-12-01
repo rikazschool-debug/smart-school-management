@@ -30,7 +30,7 @@ begin
       delegate_ack_at=null, delegate_status=null, delegate_decided_by=null, delegate_decided_at=null, delegate_note=null, delegate_valid_until=null where id=_id;
   elsif _mode='authorized' then
     select * into ap from authorized_pickups where id=_person and student_id=r.student_id and active;
-    if ap.id is null then raise exception 'الم��تلم غير مفوض لهذا الطالب'; end if;
+    if ap.id is null then raise exception 'المستلم غير مفوض لهذا الطالب'; end if;
     update pickup_requests set delegate_mode='authorized', pickup_person_id=ap.id, pickup_name=ap.full_name, delegate_relationship=ap.relationship, delegate_phone=null, delegate_id_last4=null,
       delegate_ack_at=null, delegate_status=null, delegate_decided_by=null, delegate_decided_at=null, delegate_note=null, delegate_valid_until=null where id=_id;
   elsif _mode='one_time' then

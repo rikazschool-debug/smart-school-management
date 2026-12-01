@@ -13,7 +13,7 @@ begin
     ok := true; msg := null;
     select * into e from hr_employees where id=nid and org_id=_org;
     begin
-      if not found or not (_hr_emp_ok(e.id,'edit') or _hr_org_ok(_org,'edit')) then raise exception 'غير مصرح'; end if;
+      if not found or not (_hr_emp_ok(e.id,'edit') or _hr_org_ok(_org,'edit')) then raise exception 'غير م��رح'; end if;
       if e.user_id = auth.uid() and not is_org_owner(_org) then raise exception 'لا تنفّذ هذا الإجراء على ملفك'; end if;
       if _action='transfer' then
         if e.status='archived' then raise exception 'الموظف في الأرشيف'; end if;

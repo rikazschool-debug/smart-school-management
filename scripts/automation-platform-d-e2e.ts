@@ -152,7 +152,7 @@ try {
   // ================= Scenario 3: maintenance — create, assign, follow status, escalate on delay =================
   await admin.from("org_docs").update({ expires_on: day(400) }).eq("org_id", org);
   await ins("org_docs", { org_id: org, school_id: S, kind: "شهادة", name: "شهادة الدفاع المدني", expires_on: day(10) });
-  const MR = await start("صيانة قبل التجديد", "ds.org_docs", { schedule: daily, when: { all: [{ var: "days_left", op: "lte", value: 30 }, { var: "name", op: "contains", value: "الدفاع" }] }, steps: [
+  const MR = await start("صيا��ة قبل التجديد", "ds.org_docs", { schedule: daily, when: { all: [{ var: "days_left", op: "lte", value: 30 }, { var: "name", op: "contains", value: "الدفاع" }] }, steps: [
     { type: "mt_request", key: "req", title: "فحص طفايات الحريق قبل تجديد {{name}}", description: "فحص وتعبئة الطفايات استعدادًا لتجديد الشهادة", category: CAT, place: "المبنى الرئيسي", priority: "high", assign: [{ by: "record", code: "school_maint" }] },
     { type: "wait_until", when: { var: "out_req_status", op: "in", value: ["completed", "closed"] }, every_minutes: 15, max_minutes: 60,
       timeout: [{ type: "escalate", title: "طلب الصيانة {{out_req_ref}} متأخر", groups: [{ by: "role", role: "principal" }] }] }] });

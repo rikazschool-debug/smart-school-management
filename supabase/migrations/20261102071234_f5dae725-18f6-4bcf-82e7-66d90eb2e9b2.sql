@@ -293,7 +293,7 @@ begin
   if _accept then
     bound := case when g.status='reviewed' then g.reviewed_revision else g.submitted_revision end;
     if _revision is not null and _revision <> g.revision then raise exception 'تغيّرت نسخة السجل منذ فتحك الصفحة (المعروضة % والحالية %)؛ حدّث الصفحة وراجع قبل الاعتماد', _revision, g.revision; end if;
-    if bound is not null and bound <> g.revision then raise exception 'تغيّر السجل بعد المراجعة (روجعت النسخة % والحالية %)؛ أعده للمراجعة', bound, g.revision; end if;
+    if bound is not null and bound <> g.revision then raise exception 'تغيّر السجل بعد المراجعة (روجعت النسخة % والحالية %)؛ أعده للمر��جع��', bound, g.revision; end if;
     select count(*) into drift from public._gb_hw_drift(_gb);
     if drift > 0 then raise exception 'تغيّرت درجات واجبات مصدر لـ % خانة بعد الرصد؛ أعد السجل للمعلم لتحديثها قبل الاعتماد', drift; end if;
   end if;

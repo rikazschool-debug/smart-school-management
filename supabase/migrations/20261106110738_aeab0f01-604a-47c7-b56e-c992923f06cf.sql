@@ -111,7 +111,7 @@ create or replace function public.adm_meeting_send(_id uuid, _rev integer)
 returns integer language plpgsql security definer set search_path=public as $$
 declare m adm_meetings; x record; picks uuid[]; begin
   select * into m from adm_meetings where id=_id for update;
-  if m.id is null or m.organizer <> auth.uid() then raise exception 'إرسال الدعوة لمنظم الاجتماع ��قط'; end if;
+  if m.id is null or m.organizer <> auth.uid() then raise exception 'إرسال الدعوة لمنظم الاجتماع فقط'; end if;
   if m.status = 'scheduled' and m.rev = coalesce(_rev,-1) + 1 then return m.rev; end if;
   if m.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا الاجتماع من نافذة أخرى؛ أعد التحميل'; end if;
   if m.status <> 'draft' then raise exception 'أُرسلت الدعوة مسبقًا'; end if;

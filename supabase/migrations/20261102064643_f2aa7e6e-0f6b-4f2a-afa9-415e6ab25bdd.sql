@@ -162,7 +162,7 @@ create policy gr_read on public.grade_results for select to authenticated using 
 create or replace function public.gb_save_plan(_id uuid, _d jsonb) returns uuid language plpgsql security definer set search_path=public as $$
 declare p grade_plans; sch uuid := (_d->>'school_id')::uuid; pid uuid; it jsonb; n int := 0;
 begin
-  if _id is not null then select * into p from grade_plans where id=_id; if not found then raise exception 'ال��طة غير موجودة'; end if; sch := p.school_id;
+  if _id is not null then select * into p from grade_plans where id=_id; if not found then raise exception 'الخطة غير موجودة'; end if; sch := p.school_id;
     if p.status <> 'draft' then raise exception 'الخطة معتمدة؛ أنشئ إصدارًا جديدًا بدل تعديلها'; end if; end if;
   if not public._gb_admin(sch) then raise exception 'إعداد خطط التقييم لمدير المدرسة أو الوكيل فقط'; end if;
   if coalesce(trim(_d->>'name'),'') = '' then raise exception 'اسم الخطة مطلوب'; end if;
@@ -210,7 +210,7 @@ declare p grade_plans; nid uuid;
 begin
   select * into p from grade_plans where id=_id; if not found then raise exception 'الخطة غير موجودة'; end if;
   if not public._gb_admin(p.school_id) then raise exception 'غير مسموح'; end if;
-  if exists(select 1 from grade_plans where root_id=p.root_id and status='draft') then raise exception 'يوجد إصدار مسودة لهذه الخطة بالفعل'; end if;
+  if exists(select 1 from grade_plans where root_id=p.root_id and status='draft') then raise exception 'ي��جد إصدار مسودة لهذه الخطة بالفعل'; end if;
   insert into grade_plans(school_id, year_id, term_id, scope, grade_id, subject_id, name, description, total, decimals, rounding, absent_policy, exempt_policy, version, root_id, effective_from, created_by)
   select school_id, year_id, term_id, scope, grade_id, subject_id, name, description, total, decimals, rounding, absent_policy, exempt_policy,
     (select max(version)+1 from grade_plans where root_id=p.root_id), root_id, public.school_today(), auth.uid() from grade_plans where id=_id returning id into nid;

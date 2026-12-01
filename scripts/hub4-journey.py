@@ -62,7 +62,7 @@ async def main():
             check(f"{rnd}.5 notice composer lists all four schools", all([await o.get_by_label(s, exact=True).count() == 1 for s in ["مدرسة الأولى", "مدرسة الثانية", "مدرسة الثالثة", "مدرسة الرابعة"]]))
             await o.get_by_label("العنوان").fill(f"إشعار مدرسة {rnd}-{RUN}"); await o.get_by_label("النص").fill("نص الإشعار")
             await o.get_by_label("مدرسة الثالثة", exact=True).check(); await o.get_by_label("المعلمون").check()
-            await o.get_by_role("button", name="مع��ينة المستلمين").click(); await o.wait_for_timeout(2500)
+            await o.get_by_role("button", name="معاينة المستلمين").click(); await o.wait_for_timeout(2500)
             check(f"{rnd}.6 notice preview: 1 recipient in school 3", await o.get_by_text("1 مستلم فريد").count() == 1 and await o.get_by_text("معلم الثالثة").count() >= 1)
             await o.get_by_role("button", name="إرسال", exact=True).click(); await o.wait_for_timeout(1200)
             await o.get_by_role("alertdialog").get_by_role("button", name="إرسال").click(); await o.wait_for_timeout(3500)
