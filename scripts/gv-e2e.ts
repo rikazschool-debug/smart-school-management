@@ -36,7 +36,7 @@ check("7 booking on a closed day is refused", !!(await g1.rpc("gv_create", { _p:
 const cl = (await p1.rpc("gv_settings_get", { _school: S1 })).data.closures[0]; await p1.rpc("gv_closure_del", { _id: cl.id });
 
 // guardian request
-const R = await g1.rpc("gv_create", { _p: { source: "guardian", student_id: K.k1, reason_cat: "academic", details: "متابعة الم��تو�� في الرياضيات", slot_date: tmr, slot_time: "08:00" } });
+const R = await g1.rpc("gv_create", { _p: { source: "guardian", student_id: K.k1, reason_cat: "academic", details: "متابعة المستوى في الرياضيات", slot_date: tmr, slot_time: "08:00" } });
 check("8 guardian requests a visit for own child", !R.error, R.error);
 const V1 = R.data as string;
 check("9 request for a student not linked to the guardian is refused", !!(await g1.rpc("gv_create", { _p: { source: "guardian", student_id: K.k3, reason_cat: "academic", details: "محاولة", slot_date: tmr, slot_time: "10:00" } })).error);

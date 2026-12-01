@@ -26,7 +26,7 @@ async function font(origin: string, url: string) {
 const stamp = (iso: string) => new Date(iso).toLocaleString("ar-SA-u-ca-gregory-nu-latn", { timeZone: "Asia/Riyadh" });
 export const cellText = (v: unknown) => v === null || v === undefined || v === "" ? "—" : typeof v === "number" ? v.toLocaleString("en-US", { maximumFractionDigits: 2 }) : typeof v === "boolean" ? (v ? "نعم" : "لا") : String(v);
 function metaLines(r: AuRep) {
-  return [`الجهة: ${r.brand || r.school_name || "—"}`, `القاعدة: ${r.rule_name ?? "—"}`, `تاريخ الإنشاء: ${stamp(r.created_at)}`,
+  return [`الجهة: ${r.brand || r.school_name || "—"}`, `القاعدة: ${r.rule_name ?? "—"}`, `��اريخ الإنشاء: ${stamp(r.created_at)}`,
     ...(r.period_from ? [`الفترة: ${r.period_from} — ${r.period_to ?? ""}`] : []),
     ...(r.summary["doc"] ? [] : [`عدد السجلات: ${r.row_count}${r.truncated ? " (عُرض أول 5000 سجل)" : ""}`])];
 }

@@ -2,7 +2,7 @@ ALTER TABLE public.promo_items ADD COLUMN receiving_school_id uuid REFERENCES pu
 CREATE FUNCTION public.promo_receiving_options(_school uuid,_from_year uuid,_to_year uuid) RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=public AS $$
 DECLARE o uuid:=school_org(_school); yn text;
 BEGIN
- IF auth.uid() IS NULL OR NOT can_place_students(_school) OR NOT year_allowed(_from_year) OR NOT year_writable(_to_year) THEN RAISE EXCEPTION 'ليست لديك صلاحية التسكين' USING ERRCODE='42501'; END IF;
+ IF auth.uid() IS NULL OR NOT can_place_students(_school) OR NOT year_allowed(_from_year) OR NOT year_writable(_to_year) THEN RAISE EXCEPTION 'ليست لديك صلاح��ة التسكين' USING ERRCODE='42501'; END IF;
  SELECT name INTO yn FROM academic_years WHERE id=_to_year AND school_id=_school AND status<>'closed';
  IF yn IS NULL OR NOT EXISTS(SELECT 1 FROM academic_years WHERE id=_from_year AND school_id=_school) THEN RAISE EXCEPTION 'عام غير صالح'; END IF;
  RETURN coalesce((WITH source AS (

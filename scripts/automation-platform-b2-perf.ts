@@ -21,7 +21,7 @@ try {
   await admin.auth.admin.createUser({ email, password: pw, email_confirm: true });
   const c = createClient(URL, PK, { auth: { persistSession: false, autoRefreshToken: false }, global: { fetch: shim(PK) as any } });
   const s = await c.auth.signInWithPassword({ email, password: pw }); if (s.error) throw s.error; tr.addUser(s.data.user!.id);
-  org = must(await c.rpc("create_organization", { _org_name: `حمل ال��تمتة ${run}`, _school_name: "فرع الحمل" }), "org") as string;
+  org = must(await c.rpc("create_organization", { _org_name: `حمل الأتمتة ${run}`, _school_name: "فرع الحمل" }), "org") as string;
   const S = must(await admin.from("schools").select("id").eq("org_id", org).single(), "s")!.id as string; tr.addSchool(S);
   const [, ins] = await time(async () => { for (let i = 0; i < N; i += 1000) must(await admin.from("students").insert(Array.from({ length: Math.min(1000, N - i) }, (_, k) => ({ school_id: S, full_name: `طالب حمل ${i + k}`, gender: (i + k) % 2 ? "male" : "female", status: "active" }))), "ins"); });
   out["insert_ms"] = ins;

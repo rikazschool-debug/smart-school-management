@@ -219,7 +219,7 @@ declare t support_tickets; mgr boolean; me boolean; to_s text; days int; d jsonb
     if not mgr or coalesce(_value,'') not in ('low','normal','high','urgent') then raise exception 'إجراء غير متاح'; end if;
     d := d || jsonb_build_object('from', t.priority, 'to', _value); update support_tickets set priority=_value where id=_ticket;
   elsif _action='category' then
-    if not mgr then raise exception 'إجراء غير متاح'; end if;
+    if not mgr then raise exception 'إ��راء غير متاح'; end if;
     if _value is not null and not exists(select 1 from support_categories c where c.id=_value::uuid and c.is_active and ((t.scope='platform' and c.org_id is null) or (t.scope='school' and c.org_id=t.org_id))) then raise exception 'تصنيف غير صالح'; end if;
     d := d || jsonb_build_object('from', t.category_id, 'to', _value); update support_tickets set category_id=_value::uuid where id=_ticket;
   elsif _action='resolve' then

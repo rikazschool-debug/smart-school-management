@@ -94,7 +94,7 @@
 ### 1.7 واتساب والبريد والقنوات الخارجية
 
 - واتساب (WATI): `src/lib/message-delivery.server.ts` (`sendAutomatic`, `dispatchMessages`, `checkAutomaticTemplate`)، `src/lib/acct-outbox.server.ts`، `src/lib/message-worker.server.ts`، المسار `POST /api/internal/messages/dispatch` (سر `RIKAZ_MESSAGE_WORKER_SECRET` + قائمة سماح منظمات `RIKAZ_MESSAGE_ORG_ALLOWLIST`، و`_rk_delivery_pending` + `rk_delivery_config.not_before`).
-  - **لا توجد مهمة pg_cron تستدعي هذا المسار حاليًا**؛ الإرسال الآلي لوا��ساب غير مُ��عّل فعليًا على الاختبار.
+  - **لا توجد مهمة pg_cron تستدعي هذا المسار حاليًا**؛ الإرسال الآلي لواتساب غير مُ��عّل فعليًا على الاختبار.
   - Webhook الوارد: `src/routes/api/public/wati/webhook.ts` → `wa_webhook_events`.
 - ردود خدمة العملاء الآلية: `cs_auto_rules` / `cs_auto_runs` (أقرب شيء لقواعد أتمتة، لكنه محصور في المحادثات؛ **لا قواعد مسجلة حاليًا**).
 - مقسم (اتصالات): `mq_*` + `mq_followup_tick`.
@@ -238,7 +238,7 @@
 
 | التبويب | المحتوى |
 |---|---|
-| لوحة القيادة | قواعد نشطة/مسودة، تشغيلات 24 ساعة، فشل، DLQ، متوسط زمن التنفيذ، حالة الإيقاف الطارئ |
+| لوحة القيادة | قواعد نشطة/مسودة، تشغيلات 24 ساعة، فشل، DLQ، مت��سط زمن التنفيذ، حالة الإيقاف الطارئ |
 | القواعد | قائمة CrudTable مع الحالة والنسخة والنطاق وآخر تشغيل |
 | المصمم المرئي | ثلاث مناطق «عندما ← إذا ← افعل» بكتل قابلة للسحب، فروع AND/OR، تأخير؛ يتحقق خادميًا عند الحفظ (`au_rule_validate`) |
 | القوالب | قوالب جاهزة (تُنشئ مسودة فقط) |

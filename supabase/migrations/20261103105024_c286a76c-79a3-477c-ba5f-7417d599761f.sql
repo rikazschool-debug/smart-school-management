@@ -87,7 +87,7 @@ begin
     if x->>'type'='choice' then
       if jsonb_typeof(x->'options')<>'array' or jsonb_array_length(x->'options') < 2 then raise exception 'القائمة «%» تحتاج خيارين على الأقل', x->>'label'; end if;
       for o in select * from jsonb_array_elements(x->'options') loop
-        if jsonb_typeof(o) <> 'string' or btrim(o #>> '{}') = '' or not _pc_safe(o #>> '{}') then raise exception 'خ��ار غير صالح في «%»', x->>'label'; end if;
+        if jsonb_typeof(o) <> 'string' or btrim(o #>> '{}') = '' or not _pc_safe(o #>> '{}') then raise exception 'خيار غير صالح في «%»', x->>'label'; end if;
       end loop;
     end if;
     k := coalesce(nullif(x->>'key',''), 'c' || i);
@@ -598,7 +598,7 @@ begin
   update pc_custodies set status='closed', closed_at=now(), closed_by=me, rev=rev+1, updated_at=now() where id=_id;
   update pc_requests set status='done', done_by=me, done_at=now(), rev=rev+1, updated_at=now() where id=(chk->>'settle_request')::uuid;
   perform _pc_log(c.org_id, 'custody', _id, 'close', jsonb_build_object('status','settling'), jsonb_build_object('status','closed','check', chk->'items'), _reason);
-  perform _pc_notify(c.holder_id, c.school_id, 'سُوّيت عهدتك وأُغلقت', c.ref, 'pc-close:' || _id);
+  perform _pc_notify(c.holder_id, c.school_id, 'سُوّيت عهدت�� وأُغلقت', c.ref, 'pc-close:' || _id);
 end $$;
 
 create or replace function public.pc_custody_caps(_id uuid) returns jsonb

@@ -169,7 +169,7 @@ declare i evt_items; pol record; fid uuid := gen_random_uuid(); p text; begin
   if btrim(coalesce(_name,'')) = '' then raise exception 'اسم الملف مطلوب'; end if;
   select * into pol from _file_policy(i.school_id);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
-  if _size is null or _size <= 0 or _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
+  if _size is null or _size <= 0 or _size > pol.max_bytes then raise exception 'حجم ��لم��ف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
   p := i.school_id || '/evt/' || fid;
   insert into files(id, school_id, storage_path, name, mime_type, size_bytes, source_type, source_id, uploaded_by)
     values (fid, i.school_id, p, left(_name,200), _mime, _size, 'evt_item', i.id, auth.uid());

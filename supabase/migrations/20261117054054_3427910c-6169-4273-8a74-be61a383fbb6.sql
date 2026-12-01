@@ -13,7 +13,7 @@ begin if _id is null then sch:=(_p->>'school_id')::uuid; else select school_id,d
 pool:=private.sv3_pool(sch);
 if pid is not null then select * into parent from sv_plan_details where record_id=pid; if parent.year_id is distinct from y or (k='weekly' and parent.term_id is distinct from t) then raise exception 'الخطة المرتبطة يجب أن تتطابق في العام والفصل'; end if; end if;
 foreach groupkey in array array['goals','actions'] loop
-if _p->'data' ? groupkey and jsonb_typeof(_p->'data'->groupkey) is distinct from 'array' then raise exception 'بنود الخطة غير صالحة'; end if;
+if _p->'data' ? groupkey and jsonb_typeof(_p->'data'->groupkey) is distinct from 'array' then raise exception 'بنود الخطة غير صا��حة'; end if;
 for item in select value from jsonb_array_elements(coalesce(_p->'data'->groupkey,'[]')) loop
 if coalesce(item->>'owner','')<>'' and item->>'owner'<>auth.uid()::text and not exists(select 1 from jsonb_array_elements(pool->'teachers') x where x->>'user_id'=item->>'owner') and not exists(select 1 from jsonb_array_elements(coalesce(olddata->groupkey,'[]')) x where x->>'owner'=item->>'owner') then raise exception 'مسؤول الهدف أو النشاط خارج النطاق الساري'; end if;
 if groupkey='actions' then if coalesce(item->>'state','not_started') not in ('not_started','ongoing','submitted','completed','blocked') then raise exception 'حالة النشاط غير صالحة'; end if; if item->>'state' in ('completed','blocked') and length(trim(coalesce(item->>'proof','')))<3 then raise exception 'إكمال النشاط أو تعذره يحتاج دليلًا أو سببًا'; end if; end if;

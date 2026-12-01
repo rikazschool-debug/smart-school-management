@@ -28,7 +28,7 @@ create or replace function public._au_tpl_problem(_org uuid, t public.au_templat
 declare d jsonb; begin
   begin d := _au_tpl_fill(t.def, t.params, _au_tpl_defaults(_org, t.params));
   exception when others then
-    if exists (select 1 from jsonb_array_elements(t.params) p where p->>'type'='letter_template') then return 'لا يوجد قالب خطاب مفعّل في المجموعة؛ أضِف قالبًا من قسم الموارد البشرية أولًا'; end if;
+    if exists (select 1 from jsonb_array_elements(t.params) p where p->>'type'='letter_template') then return 'لا يوجد قالب خطاب مفعّل في المجموعة؛ أضِف قالبًا من قسم الموارد البشرية أول��ا'; end if;
     return sqlerrm; end;
   return _au_tpl_check(t.event_code, d); end $$;
 revoke execute on function public._au_tpl_problem(uuid, public.au_templates) from public, anon, authenticated;

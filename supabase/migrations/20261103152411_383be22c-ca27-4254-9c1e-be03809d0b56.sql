@@ -161,7 +161,7 @@ begin
     update pc_requests set status='done', done_by=me, done_at=now(), close_note=nullif(btrim(coalesce(_reason,'')),''), rev=rev+1, updated_at=now() where id=_id;
   else raise exception 'إجراء غير معروف'; end if;
   perform _pc_log(r.org_id, 'request', _id, 'need_' || _action, jsonb_build_object('status', r.status), null, _reason);
-  perform _pc_notify(r.created_by, r.school_id, case _action when 'cancel' then 'أُلغي طلب الاحتياج' else 'اكتمل طلب الاحتياج' end, r.ref || coalesce(' — ' || nullif(btrim(coalesce(_reason,'')),''), ''), 'pc-need-' || _action || ':' || _id);
+  perform _pc_notify(r.created_by, r.school_id, case _action when 'cancel' then '��ُلغي طلب الاحتياج' else 'اكتمل طلب الاحتياج' end, r.ref || coalesce(' — ' || nullif(btrim(coalesce(_reason,'')),''), ''), 'pc-need-' || _action || ':' || _id);
 end $$;
 
 create or replace function public._pc_need_lines_json(_id uuid) returns jsonb

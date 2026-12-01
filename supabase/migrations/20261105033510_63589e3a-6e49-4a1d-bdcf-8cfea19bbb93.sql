@@ -183,7 +183,7 @@ end $$;
 create or replace function public.hr_contract_get(_id uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare c hr_contracts; e hr_employees; comp boolean; self boolean;
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception '��لزم تسجيل الدخول'; end if;
   select * into c from hr_contracts where id=_id;
   if not found or not section_enabled(c.org_id,'hr') then raise exception 'غير ��وجود أو غير مصرح'; end if;
   select * into e from hr_employees where id=c.employee_id;
