@@ -488,7 +488,7 @@ declare ro record; n int; tot int := 0; u uuid; begin
       tot := tot + n;
       perform _adm_log(_school, 'duty', ro.id, 'conflict_detected', jsonb_build_object('note', n || ' مناوبة متعارضة بعد تغيير الجدول أو الغياب', 'count', n));
       for u in select distinct m.user_id from memberships m where m.school_id=_school and m.is_active and m.role in ('principal','vice_principal') loop
-        perform _notify(u, _school, 'admin', 'تعارض في جدول المناوبات', n || ' مناوبة تتعارض بعد تغيير الجدول أو الغياب — أسبوع ' || ro.week_start, '/app/admin/duties', 'adm:duty:conf:' || ro.id || ':' || _key);
+        perform _notify(u, _school, 'admin', 'ت��ار�� في جدول المناوبات', n || ' مناوبة تتعارض بعد تغيير الجدول أو الغياب — أسبوع ' || ro.week_start, '/app/admin/duties', 'adm:duty:conf:' || ro.id || ':' || _key);
       end loop;
     end if;
   end loop;

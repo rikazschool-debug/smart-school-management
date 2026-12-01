@@ -25,7 +25,7 @@ if (!count) {
   ]));
   must(await a.from("rooms").insert([{ school_id: S, name: "قاعة 101" }, { school_id: S, name: "معمل العلوم" }]));
 }
-const sci = (await a.from("teachers").select("id").eq("school_id", S).eq("full_name", "أ. فهد القحطاني").maybeSingle()).data;
+const sci = (await a.from("teachers").select("id").eq("school_id", S).eq("full_name", "أ. فهد الق��طاني").maybeSingle()).data;
 if (!sci) {
   const t = must(await a.from("teachers").insert({ school_id: S, full_name: "أ. فهد القحطاني", specialization: "علوم" }).select().single()) as { id: string };
   const c = must(await a.from("courses").select("id, subjects!inner(name)").eq("school_id", S).eq("subjects.name", "العلوم").limit(1).single()) as { id: string };

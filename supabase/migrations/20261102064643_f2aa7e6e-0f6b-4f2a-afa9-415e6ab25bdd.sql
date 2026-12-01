@@ -308,7 +308,7 @@ begin
     st := coalesce(r->>'status','score'); sc := nullif(r->>'score','')::numeric;
     if st not in ('missing','score','absent','exempt') then raise exception 'حالة غير صالحة'; end if;
     if st='score' and (sc is null or sc < 0 or sc > it.max_score) then raise exception 'الدرجة في بند «%» يجب أن تكون بين 0 و%', it.name, it.max_score; end if;
-    if st='exempt' and pl.exempt_policy='not_allowed' then raise exception 'سياسة الخطة لا تسمح بالإعفاء'; end if;
+    if st='exempt' and pl.exempt_policy='not_allowed' then raise exception 'سياسة الخطة لا ��سمح بالإعفاء'; end if;
     if st <> 'score' then sc := null; end if;
     insert into gradebook_entries(gradebook_id, student_id, item_id, status, score, source, entered_by, entered_at)
     values (_gb, (r->>'student_id')::uuid, it.id, st, sc, _source, auth.uid(), now())
@@ -377,7 +377,7 @@ create or replace function public.gb_approve(_gb uuid, _accept boolean, _reason 
 declare g gradebooks;
 begin
   select * into g from gradebooks where id=_gb;
-  if not public._gb_admin(g.school_id) then raise exception 'الاعتماد ل��دي�� المدرسة أو الوكيل فقط'; end if;
+  if not public._gb_admin(g.school_id) then raise exception 'الاعتماد لمدير المدرسة أو الوكيل فقط'; end if;
   if not (g.status='reviewed' or (g.status='submitted' and not public._gb_has_dept(g.course_id))) then raise exception 'السجل لم يُراجع بعد'; end if;
   if not _accept and coalesce(trim(_reason),'')='' then raise exception 'سبب الإعادة مطلوب'; end if;
   update gradebooks set status=case when _accept then 'approved' else 'returned' end, return_reason=case when _accept then null else trim(_reason) end,

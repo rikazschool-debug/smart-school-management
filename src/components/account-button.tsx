@@ -15,7 +15,7 @@ export function AccountButton({ role, kind, recordId, email, schoolId, label = "
         ? await supabase.rpc("invite_member", { _email: email, _school: schoolId, _role: kind })
         : await supabase.rpc("request_account", { _kind: kind, _record: recordId });
       if (error) toast.error(arabicError(error));
-      else toast.success(owner ? "أُنشئت الدعوة: يدخل صاحب الحساب ببريده ل��رت��ط حسابه" : "أُرسل طلب الحساب إلى مالك المؤسسة للمراجعة");
+      else toast.success(owner ? "أُنشئت الدعوة: يدخل صاحب الحساب ببريده ليرتبط حسابه" : "أُرسل طلب الحساب إلى مالك المؤسسة للمراجعة");
     }}>
       <Send className="size-4" /> {owner ? label : "طلب حساب من المالك"}
     </Button>

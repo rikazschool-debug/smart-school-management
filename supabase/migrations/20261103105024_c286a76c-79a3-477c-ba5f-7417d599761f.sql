@@ -462,7 +462,7 @@ begin
   select * into r from pc_requests where id=_id for update;
   if r.id is null or r.kind <> 'topup' then raise exception 'الطلب غير موجود'; end if;
   select * into c from pc_custodies where id=r.custody_id for update;
-  if not section_enabled(r.org_id, 'finance') or not _pc_ok(r.org_id, me, 'disburse', r.school_id, null, null) then raise exception 'لا تملك صلاحية الصرف لهذا الفرع' using errcode='42501'; end if;
+  if not section_enabled(r.org_id, 'finance') or not _pc_ok(r.org_id, me, 'disburse', r.school_id, null, null) then raise exception 'لا تمل�� صلاحية الصرف لهذا الفرع' using errcode='42501'; end if;
   if c.holder_id = me then raise exception 'لا يمكنك صرف تعزيز لنفسك'; end if;
   if r.status <> 'approved' then raise exception 'الصرف لتعزيز معتمد فقط'; end if;
   if r.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;

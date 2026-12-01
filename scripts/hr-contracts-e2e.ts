@@ -67,7 +67,7 @@ try {
   const ow = await other.c.rpc("hr_contract_ack", { _id: C, _version: 1, _decision: "accept" }); check("other person cannot acknowledge", has(ow, "غير مصرح"), ow.error);
   const amNo = await drafter.c.rpc("hr_contract_save", { _org: org, _id: C, _p: { ...p, comp: [{ ...comp[0], amount: "9000" }] } });
   check("amendment needs reason", has(amNo, "سبب"), amNo.error);
-  const am = await drafter.c.rpc("hr_contract_save", { _org: org, _id: C, _p: { ...p, effective_from: "2027-01-01", comp: [{ ...comp[0], amount: "9000" }, comp[1]] }, _reason: "زيادة سنوية" });
+  const am = await drafter.c.rpc("hr_contract_save", { _org: org, _id: C, _p: { ...p, effective_from: "2027-01-01", comp: [{ ...comp[0], amount: "9000" }, comp[1]] }, _reason: "زي��دة سنوية" });
   check("amendment draft with effective date", !am.error, am.error);
   const noComp = await approver.c.rpc("hr_contract_get", { _id: C });
   const prVer = await pr.c.rpc("hr_contract_get", { _id: C });

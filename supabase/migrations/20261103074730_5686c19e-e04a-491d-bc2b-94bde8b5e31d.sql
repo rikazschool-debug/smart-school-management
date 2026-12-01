@@ -138,7 +138,7 @@ declare t support_tickets; mgr boolean; me boolean; to_s text; days int; d jsonb
     if not support_handler(t) or t.status in ('resolved','closed','cancelled') then raise exception 'إجراء غير متاح'; end if;
     to_s := _action; update support_tickets set status=to_s where id=_ticket;
   elsif _action='priority' then
-    if not mgr or coalesce(_value,'') not in ('low','normal','high','urgent') then raise exception 'إجراء غير م��اح'; end if;
+    if not mgr or coalesce(_value,'') not in ('low','normal','high','urgent') then raise exception 'إجراء غير متاح'; end if;
     d := d || jsonb_build_object('from', t.priority, 'to', _value); update support_tickets set priority=_value where id=_ticket;
   elsif _action='category' then
     if not mgr then raise exception 'إجراء غير متاح'; end if;

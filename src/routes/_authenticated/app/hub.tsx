@@ -25,7 +25,7 @@ type HubTab = "notices" | "meetings" | "circulars";
 type Search = { tab?: HubTab; n?: string; circular?: string };
 export const Route = createFileRoute("/_authenticated/app/hub")({
   validateSearch: (s: Record<string, unknown>): Search => ({ ...(s["tab"] === "meetings" || s["tab"] === "circulars" || s["tab"] === "notices" ? { tab: s["tab"] as HubTab } : {}), ...(typeof s["n"] === "string" ? { n: s["n"] as string } : {}), ...(typeof s["circular"] === "string" ? { circular: s["circular"] as string } : {}) }),
-  head: () => ({ meta: [{ title: "إدارة الإشعارات — ركاز" }, { name: "description", content: "تعاميم لكل الفروع أو فروع وفئات وأشخاص محددين، وإرسال إشعارات موجّهة للفروع والفئات والأشخاص مع معاينة وسجل." }, { property: "og:title", content: "إدارة الإشعارات — ركاز" }, { property: "og:description", content: "إشعارات موجّهة وتعاميم للفروع." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "إدارة الإشعارات — ركاز" }, { name: "description", content: "تعاميم لكل الفروع ��و فروع وفئات وأشخاص محددين، وإرسال إشعارات موجّهة للفروع والفئات والأشخاص مع معاينة وسجل." }, { property: "og:title", content: "إدارة الإشعارات — ركاز" }, { property: "og:description", content: "إشعارات موجّهة وتعاميم للفروع." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

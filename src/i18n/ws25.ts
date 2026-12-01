@@ -779,7 +779,7 @@ export const ar: Record<string, string> = {
   "ws25.edu.plan_detail.131": "المقياس",
   "ws25.edu.plan_detail.132": "صحيح من إجمالي",
   "ws25.edu.plan_detail.133": "سلم تقدير",
-  "ws25.edu.plan_detail.134": "الصحيح",
+  "ws25.edu.plan_detail.134": "الصح��ح",
   "ws25.edu.plan_detail.135": "من",
   "ws25.edu.plan_detail.136": "الإجمالي",
   "ws25.edu.plan_detail.137": "المستوى",
