@@ -298,7 +298,7 @@ export function checkGuardianRows(rows: RawRow[], schoolName: string): GuardianC
     if (scs === "") e.push("رقم C‑Smart غير صالح");
     if (!snid && !scs) e.push("أدخل هوية الابن أو رقمه في C‑Smart");
     if ((v["school"] ?? "").trim() && norm(v["school"]) !== norm(schoolName)) e.push(`المدرسة «${v["school"]}» ليست المدرسة الحالية — استورد صفوفها من مدرستها`);
-    if (nid && ph) { const p = phoneOf.get(nid); if (p && p !== ph) e.push("ولي الأمر نفسه بجوالين مختلفين في الملف"); phoneOf.set(nid, ph); }
+    if (nid && ph) { const p = phoneOf.get(nid); if (p && p !== ph) e.push("و��ي الأمر نفسه بجوالين مختلفين في الملف"); phoneOf.set(nid, ph); }
     const pair = `${nid}|${snid || scs}`;
     if (nid && (snid || scs)) { if (pairs.has(pair)) e.push("العلاقة نفسها مكررة في الملف"); pairs.add(pair); }
     return { errors: e, payload: { full_name: (v["full_name"] ?? "").replace(/\s+/g, " ").trim(), display_name: (v["display_name"] ?? "").replace(/\s+/g, " ").trim(), national_id: nid, phone: ph ?? "", email: (v["email"] ?? "").trim(), relationship: rel, student_nid: snid, student_csmart: scs ?? "" } };

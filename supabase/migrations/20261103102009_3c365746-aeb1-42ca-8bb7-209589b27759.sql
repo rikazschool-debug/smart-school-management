@@ -471,7 +471,7 @@ begin
     if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
     nxt := case when _action='return' then 'returned' else 'rejected' end;
   elsif _action = 'approve' then
-    if e.status not in ('submitted','in_review') then raise exception 'المصروف ليس قيد القرار'; end if;
+    if e.status not in ('submitted','in_review') then raise exception 'المصروف ليس قيد القر��ر'; end if;
     if me in (e.created_by, holder) then raise exception 'لا يمكنك اعتماد مصروفك أو مصروف عهدتك؛ يبقى بانتظار معتمد آخر'; end if;
     if not _pc_ok(e.org_id, me, 'approve', e.school_id, null, null) then raise exception 'لا تملك صلاحية الاعتماد لهذا الفرع' using errcode='42501'; end if;
     lim := _pc_limit(e.org_id, me);
@@ -693,7 +693,7 @@ language plpgsql stable security definer set search_path=public as $$
 declare me uuid := auth.uid(); e pc_expenses; c pc_custodies; holder uuid; lim numeric; nf int;
 begin
   select * into e from pc_expenses where id=_id;
-  if e.id is null or not _pc_can_expense(_id, 'view') then raise exception 'المصروف غير موجود أو خارج نطا��ك' using errcode='42501'; end if;
+  if e.id is null or not _pc_can_expense(_id, 'view') then raise exception 'المصروف غير موجود أو خارج نطاقك' using errcode='42501'; end if;
   select * into c from pc_custodies where id=e.custody_id;
   holder := coalesce(c.holder_id, e.created_by); lim := _pc_limit(e.org_id, me);
   select count(*) into nf from files where source_type='pc' and category='expense' and source_id=_id;

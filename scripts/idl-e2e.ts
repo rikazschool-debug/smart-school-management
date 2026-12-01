@@ -38,7 +38,7 @@ try {
   const ins = async (tb: string, v: any) => { const r = await admin.from(tb).insert({ school_id: S, ...v }).select().single(); if (r.error) throw new Error(tb + ": " + r.error.message); return r.data as any; };
   await ins("teachers", { full_name: "معلم", national_id: nid(1), phone: ph(1), user_id: t1.id });
   await ins("teachers", { full_name: "مزدوج", national_id: nid(2), phone: ph(2), user_id: dual.id });
-  await ins("guardians", { full_name: "مزدوج", national_id: nid(2), phone: "+966 " + ph(2).slice(1), user_id: dual.id });
+  await ins("guardians", { full_name: "مز��وج", national_id: nid(2), phone: "+966 " + ph(2).slice(1), user_id: dual.id });
   await ins("teachers", { full_name: "بلا جوال", national_id: nid(3), user_id: x.id });
   await ins("teachers", { full_name: "متعارض", national_id: nid(4), phone: ph(4), user_id: x.id });
   await ins("guardians", { full_name: "متعارض", national_id: nid(4), phone: ph(5), user_id: x.id });

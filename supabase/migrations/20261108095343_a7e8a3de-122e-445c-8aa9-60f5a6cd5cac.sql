@@ -574,7 +574,7 @@ language plpgsql security definer set search_path to 'public' as $$
 declare i evt_items; r text := _evt_clean(_reason, 1000, 'السبب'); u uuid; begin
   select * into i from evt_items where id=_id for update;
   if i.id is null or not _evt_ok(_id, 'publish') then raise exception 'ليست لديك صلاحية لهذا الإجراء' using errcode='42501'; end if;
-  if i.rev <> _rev then raise exception 'تغيّرت الفعالية من شخص آخر؛ حدّث الصفحة ثم أعد المحا��لة'; end if;
+  if i.rev <> _rev then raise exception 'تغيّرت الفعالية من شخص آخر؛ حدّث الصفحة ثم أعد المحاولة'; end if;
   if _action = 'publish' then
     if i.status <> 'draft' then raise exception 'النشر للمسودات فقط'; end if;
     if not exists(select 1 from evt_sessions where item_id=i.id) then raise exception 'أضف موعدًا واحدًا على الأقل قبل النشر'; end if;

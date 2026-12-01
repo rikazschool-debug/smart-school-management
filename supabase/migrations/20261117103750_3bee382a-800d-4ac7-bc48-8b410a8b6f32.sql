@@ -174,7 +174,7 @@ begin
       {"key":"limits","label":"حدود المقارنة","type":"textarea","required":true,"help":"مثل اختلاف الاختبار أو المقياس أو العينة بين فترتين."}]},
     {"title":"التحليل","fields":[
       {"key":"findings","label":"النتائج والملاحظات","type":"textarea","required":true},
-      {"key":"conclusions","label":"الاستنتاجات","type":"textarea","required":true,"help":"ما تسمح به البيانات فقط، دون ترتيب للمعلمين أو الفروع."},
+      {"key":"conclusions","label":"الاستنتاجات","type":"textarea","required":true,"help":"ما تسمح به البيا��ات فقط، دون ترتيب للمعلمين أو الفروع."},
       {"key":"actions","label":"الإجراءات المقترحة","type":"textarea"}]}]}},
 
   {"key":"minutes","title":"محضر الاجتماع أو مجتمع التعلم",

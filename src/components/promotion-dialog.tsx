@@ -101,5 +101,5 @@ function PlaceLater({ row, secs }: { row: Row; secs: Row[] }) {
   };
   return <div className="space-y-1"><span className="rounded-full bg-muted px-2 py-0.5 text-xs">غير مسكّن</span>
     <select aria-label={`تسكين ${row["name"]}`} className={selectCls("min-w-[10rem]")} defaultValue="" onChange={(e) => void place(e.target.value)}>
-      <option value="">��سكين في شعبة…</option>{secs.map((s) => { const n = Number(s["enrollments"]?.[0]?.count ?? 0); return <option key={s["id"]} value={s["id"]} disabled={n >= Number(s["capacity"])}>{s["name"]} ({n}/{s["capacity"]})</option>; })}</select></div>;
+      <option value="">تسكين في شعبة…</option>{secs.map((s) => { const n = Number(s["enrollments"]?.[0]?.count ?? 0); return <option key={s["id"]} value={s["id"]} disabled={n >= Number(s["capacity"])}>{s["name"]} ({n}/{s["capacity"]})</option>; })}</select></div>;
 }

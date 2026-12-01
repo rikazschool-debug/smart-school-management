@@ -122,7 +122,7 @@ try {
   await inst("people.student.created", ["vice"], vp, async () => { await ins("students", { school_id: S, full_name: "طالب جديد فوري" }); });
   await inst("fin.transport.subscribed", ["principal"], pr, async () => { await ins("sf_transport", { student_id: st.id, school_id: S, year_id: yr.id, term: 1, starts: day(0) }); });
   await inst("evt.capacity.full", ["organizer"], pr, async () => {
-    const it = await ins("evt_items", { org_id: org, school_id: S, kind: "general", title: "فعالية سعتها 1", created_by: pr.id, status: "published", capacity: 1 });
+    const it = await ins("evt_items", { org_id: org, school_id: S, kind: "general", title: "فعال��ة سعتها 1", created_by: pr.id, status: "published", capacity: 1 });
     await ins("evt_applications", { item_id: it.id, org_id: org, school_id: S, ref: "R" + run, category: "internal", source: "account", form_version: 1, fields: [], answers: {}, participant_name: "مشارك", status: "new" });
   });
   check("schedule 'event' rejected for scan events", !!(await owner.c.rpc("au_rule_save", { _org: org, _id: null, _name: "x", _event: "adm.task.overdue", _schools: null, _def: { ...say("x"), schedule: { type: "event" } } })).error);

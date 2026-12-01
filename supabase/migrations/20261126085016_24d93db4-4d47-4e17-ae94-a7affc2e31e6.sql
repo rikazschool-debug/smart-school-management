@@ -33,7 +33,7 @@ update public.au_sections set status='wired', reason=null where key in ('maint_s
 
 -- fields (variables)
 insert into public.au_variables(event_code,key,label,type,options,source,lookup,unit,flags) values
- ('ds.student_accounts','student','ال��الب','uuid',null,'students.id','students',null,'{}'),
+ ('ds.student_accounts','student','الطالب','uuid',null,'students.id','students',null,'{}'),
  ('ds.student_accounts','student_name','اسم الطالب','text',null,'students.display_name',null,null,'{family}'),
  ('ds.student_accounts','guardian_name','اسم ولي الأمر','text',null,'guardians (متابعة)',null,null,'{family}'),
  ('ds.student_accounts','school','المدرسة','uuid',null,'students.school_id','schools',null,'{group}'),
@@ -125,7 +125,7 @@ insert into public.au_variables(event_code,key,label,type,options,source,lookup,
  ('ds.hr_docs','record','نوع السجل','status','{document,contract}','وثيقة أو عقد',null,null,'{group}'),
  ('ds.hr_docs','doc_type','نوع الوثيقة','uuid',null,'hr_documents.type_id (غير السرية)','hr_doc_types',null,'{group}'),
  ('ds.hr_docs','doc_type_name','اسم نوع الوثيقة','text',null,'hr_doc_types.name',null,null,'{}'),
- ('ds.hr_docs','contract_kind','نوع العقد','status','{fixed,open,part_time,temporary}','hr_contract_versions.data.kind (النسخة السارية)',null,null,'{group}'),
+ ('ds.hr_docs','contract_kind','نوع العقد','status','{fixed,open,part_time,temporary}','hr_contract_versions.data.kind (النسخة السار��ة)',null,null,'{group}'),
  ('ds.hr_docs','contract_no','رقم العقد','text',null,'hr_contracts.contract_no',null,null,'{}'),
  ('ds.hr_docs','employee','الموظف','uuid',null,'hr_employees.id','employees',null,'{}'),
  ('ds.hr_docs','employee_name','اسم الموظف','text',null,'hr_employees.display_name',null,null,'{}'),

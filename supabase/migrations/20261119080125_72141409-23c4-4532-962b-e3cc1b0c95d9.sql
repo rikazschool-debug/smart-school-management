@@ -131,7 +131,7 @@ begin
     insert into timetable_activations(school_id, timetable_id, previous_id, activated_by) values (t.school_id, _id, latest, auth.uid());
     for u in select distinct te.user_id from timetable_slots s join teachers te on te.id=s.teacher_id where s.timetable_id=_id
              union select x from (select distinct section_id from timetable_slots where timetable_id=_id) q, lateral _section_users(q.section_id, t.year_id, true) x loop
-      perform _notify(u, t.school_id, 'timetable', 'تحديث على الجدول المدرسي', 'يسري من ' || _effective_from, '/app/schedule', 'tt:' || _id);
+      perform _notify(u, t.school_id, 'timetable', 'تحديث على الجدول المدرسي', 'يسري م�� ' || _effective_from, '/app/schedule', 'tt:' || _id);
     end loop;
   end if;
   return v;

@@ -149,7 +149,7 @@ export function PagerBar({ page, total, setPage, size = ADM_PAGE }: { page: numb
 export const riyadhToday = () => new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
 export const addDays = (d: string, n: number) => new Date(Date.parse(d + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10);
 export const weekStartOf = (d: string) => addDays(d, -new Date(d + "T00:00:00Z").getUTCDay());
-export const DAY_NAMES = ["الأحد", "الاثنين", "��لث��اثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+export const DAY_NAMES = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
 export const dayName = (d: string) => tw(DAY_NAMES[new Date(d + "T00:00:00Z").getUTCDay()]!);
 export const hm = (t?: string | null) => (t ? t.slice(0, 5) : "");
 export const riyadhDate = (ts: string) => new Date(ts).toLocaleDateString("en-CA", { timeZone: "Asia/Riyadh" });

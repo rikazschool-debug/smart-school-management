@@ -282,7 +282,7 @@ create or replace function public.gb_sheet(_gb uuid) returns jsonb language plpg
 declare g gradebooks;
 begin
   select * into g from gradebooks where id=_gb;
-  if g.id is null or not public._gb_read(g.course_id, g.school_id) then raise exception 'غير مسموح'; end if;
+  if g.id is null or not public._gb_read(g.course_id, g.school_id) then raise exception 'غير مسم��ح'; end if;
   return jsonb_build_object(
     'gradebook', to_jsonb(g) || jsonb_build_object('course_label', public._gb_course_label(g.course_id), 'can_enter', public._gb_can_enter(_gb),
        'is_teacher', public._gb_teacher(g.course_id), 'is_dept', public._gb_dept(g.course_id), 'has_dept', public._gb_has_dept(g.course_id), 'is_admin', public._gb_admin(g.school_id)),

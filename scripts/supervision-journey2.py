@@ -110,7 +110,7 @@ async def main():
         # 12. owner ends the supervisor's assignment; supervisor loses access at once
         c, p, errs = await ctx(b, "owner", path="/app/supervision?tab=assign")
         card = p.locator("li, article, div.rounded-2xl").filter(has_text="أ. سلمى المشرفة").filter(has=p.get_by_role("button", name="إنهاء")).last
-        btn = card.get_by_role("button", name="إن��اء").first if await card.count() else p.get_by_role("button", name="إنهاء").first
+        btn = card.get_by_role("button", name="إنهاء").first if await card.count() else p.get_by_role("button", name="إنهاء").first
         await btn.click(); await confirm(p, "انتهاء فترة الإسناد للاختبار")
         await p.get_by_role("button", name="المنتهية").click(); await p.wait_for_timeout(1500)
         check("ended assignment listed under ended", await p.get_by_text("أ. سلمى المشرفة").count() > 0)

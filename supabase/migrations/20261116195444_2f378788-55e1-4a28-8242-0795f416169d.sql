@@ -103,7 +103,7 @@ BEGIN
   IF _value<>'approved' AND p.reg_status='registered' THEN RAISE EXCEPTION 'ألغِ التسجيل أولًا'; END IF;
   IF _value='declined' AND coalesce(trim(_note),'')='' THEN RAISE EXCEPTION 'اكتب السبب'; END IF;
   UPDATE gt_participants SET nom_status=_value,note=coalesce(nullif(trim(_note),''),note) WHERE program_id=_program AND student_id=_student;
-  IF _value='approved' AND r.needs_consent AND p.consent='pending' THEN PERFORM private._gt_notify_guardians(_student,r.school_id,'مطلوب موافقتك على مشاركة','رُشّح ابنك لبرنا��ج إثرائي ويحتاج موافقتك','/app/family','gt_consent:'||_program||':'||_student); END IF;
+  IF _value='approved' AND r.needs_consent AND p.consent='pending' THEN PERFORM private._gt_notify_guardians(_student,r.school_id,'مطلوب موافقتك على مشاركة','رُشّح ابنك لبرنامج إثرائي ويحتاج موافقتك','/app/family','gt_consent:'||_program||':'||_student); END IF;
  ELSIF _field='reg' THEN
   IF _value NOT IN ('none','registered','withdrawn') THEN RAISE EXCEPTION 'قيمة غير صالحة'; END IF;
   IF _value='registered' THEN
