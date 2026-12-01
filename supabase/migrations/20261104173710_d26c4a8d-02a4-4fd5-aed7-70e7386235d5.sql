@@ -232,7 +232,7 @@ begin
   if no is not null and exists(select 1 from hr_employees where org_id=_org and employee_no=no and id is distinct from _id) then raise exception 'الرقم الوظيفي مستخدم'; end if;
 
   if _id is null then
-    if sch is null then raise exception 'اختر مدرسة التعيين الأول'; end if;
+    if sch is null then raise exception 'اختر مدرسة التعيين ��لأول'; end if;
     if school_org(sch) is distinct from _org then raise exception 'المدرسة لا تتبع المؤسسة'; end if;
     if not (_hr_org_ok(_org,'create') or _hr_school_ok(sch,'create')) then raise exception 'غير مصرح بإضافة موظف في هذه المدرسة'; end if;
     sens := _hr_org_ok(_org,'sensitive') or _hr_school_ok(sch,'sensitive');

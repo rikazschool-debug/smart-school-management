@@ -17,7 +17,7 @@ language plpgsql security definer set search_path=public as $$
 declare s students; y date;
 begin
   select * into s from students where id=_student;
-  if s.id is null then raise exception 'الطالب غير مو��ود'; end if;
+  if s.id is null then raise exception 'الطالب غير موجود'; end if;
   perform _ct_check(s.school_id);
   _year := coalesce(_ct_txt(_year),'لا يوجد'); _status := coalesce(_ct_txt(_status),'لا يوجد'); _type := coalesce(_ct_txt(_type),'لا يوجد');
   if length(_year)>60 or length(_status)>120 or length(_type)>120 then raise exception 'القيمة طويلة جدًا'; end if;

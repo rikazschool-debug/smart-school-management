@@ -2,7 +2,7 @@ DO $mig$
 declare d text; o text;
 begin
   d := pg_get_functiondef('public.pc_expense_action'::regproc); o := d;
-  d := replace(d, $x$    if nfiles = 0 and st.require_attachment and length(coalesce(e.no_attachment_reason,'')) < 5 then raise exception 'المرفق مطلوب للتقديم، أو اكتب سبب الاستثناء'; end if;
+  d := replace(d, $x$    if nfiles = 0 and st.require_attachment and length(coalesce(e.no_attachment_reason,'')) < 5 then raise exception 'المرفق مطلوب للتقديم، ��و اكتب سبب الاستثناء'; end if;
 $x$, '');
   d := replace(d, $x$    if nfiles = 0 and st.require_attachment and length(btrim(coalesce(_reason,''))) < 5 then raise exception 'المصروف بلا مرفق: اكتب سبب موافقتك على الاستثناء'; end if;
 $x$, '');

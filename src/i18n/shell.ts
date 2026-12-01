@@ -54,7 +54,7 @@ export const shellEn: Dict = {
   "وسوم تصنيف الطلاب والكادر لاستخدامها في التصفية والاستهداف.": "Tags to classify students and staff for filtering and targeting.",
   "إعدادات المحادثات والردود المحفوظة والتلقائية.": "Chat settings, saved replies and automatic replies.",
   "إنشاء الواجبات ومتابعة التسليم والتصحيح.": "Create homework and follow submission and marking.",
-  "إعداد الاختبارات وتصحيحها و��عتماد نتائجها ونشرها.": "Prepare tests, mark them, approve and publish results.",
+  "إعداد الاختبارات وتصحيحها واعتماد نتائجها ونشرها.": "Prepare tests, mark them, approve and publish results.",
   "سجلات التوجيه الطلابي والمتابعة والخطط الفردية.": "Student guidance records, follow-up and individual plans.",
   "برامج رعاية الموهوبين والترشيحات والمشاركين.": "Gifted-care programs, nominations and participants.",
   "الخطط العلاجية للطلاب ومتابعة تنفيذها.": "Students' remedial plans and their follow-up.",
@@ -79,7 +79,7 @@ export const shellEn: Dict = {
   "وصولك موقوف حاليًا": "Your access is currently suspended", "أوقفت إدارة المؤسسة وصول حسابك. سجلك في المدرسة لم يتغير. تواصل مع الإدارة لإعادة الوصول، ثم اضغط «تحديث».": "The organization has suspended your account access. Your school record is unchanged. Contact administration to restore access, then press “Refresh”.",
   "تحديث": "Refresh", "خروج": "Sign out", "حسابك بانتظار استكمال الربط": "Your account is waiting to be linked", "دخلت بنجاح، لكن حسابك غير مرتبط بعد بسجلك في المدرسة. تواصل مع إدارة المدرسة لاستكمال الربط، ثم اضغط «تحديث».": "You signed in, but your account is not yet linked to your school record. Contact the school administration to finish linking, then press “Refresh”.",
   "مرحبًا بك في ركاز": "Welcome to Rikaz", "لا توجد لك عضوية بعد. إن كانت مدرستك قد دعتك، اطلب منهم التأكد من بريدك ثم حدّث الصفحة. أو سجّل مؤسستك الآن لتصبح مالكها.": "You have no membership yet. If your school invited you, ask them to check your email, then refresh the page. Or register your organization now to become its owner.",
-  "تم إنشاء المؤسسة والمدرسة": "Organization and school created", "اسم المؤسسة أو المجموعة التعليمية": "Organization or education group name", "اسم أول مدرسة أو فرع": "Name of the first school or branch",
+  "تم إنشاء ا��مؤسسة والمدرسة": "Organization and school created", "اسم المؤسسة أو المجموعة التعليمية": "Organization or education group name", "اسم أول مدرسة أو فرع": "Name of the first school or branch",
   "جارٍ…": "Working…", "تسجيل المؤسسة": "Register organization",
   // shared components
   "جارٍ التحميل…": "Loading…", "إعادة المحاولة": "Try again", "ليست لديك صلاحية لهذه الصفحة في السياق الحالي.": "You do not have permission for this page in the current context.",

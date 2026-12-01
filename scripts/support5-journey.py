@@ -21,7 +21,7 @@ async def main():
         await o.screenshot(path=SH + "s1_summary.png")
         await o.get_by_role("button", name="تذكرة جديدة").click(); await o.wait_for_timeout(1500)
         opt = await o.locator("#it-school option", has_text="مدرسة الرابعة").get_attribute("value"); await o.select_option("#it-school", opt)
-        await o.fill("#it-title", T); await o.fill("#it-body", "جهاز العرض في القاعة لا يعمل")
+        await o.fill("#it-title", T); await o.fill("#it-body", "جهاز العرض في القاعة لا ��عمل")
         await o.fill("#rp-who", "معلم الرابعة"); await o.wait_for_timeout(2500)
         await o.get_by_role("button", name="معلم الرابعة").first.click()
         check("2 picked assignee shows role and branch", await o.get_by_role("button", name="إزالة المسؤول").count() == 1 and "مدرسة الرابعة" in await o.get_by_role("button", name="إزالة المسؤول").locator("..").inner_text())

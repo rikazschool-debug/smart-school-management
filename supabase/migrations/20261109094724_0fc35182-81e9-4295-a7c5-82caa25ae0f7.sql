@@ -170,7 +170,7 @@ end $$;
 create or replace function public.mq_ticket_search(_id uuid, _q text) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare c mq_calls; begin
   select * into c from mq_calls where id=_id;
-  if c.id is null or not _mq_can(c,'link') then raise exception 'غير مصر��'; end if;
+  if c.id is null or not _mq_can(c,'link') then raise exception 'غير مصرح'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('id',t.id,'ref',t.ref,'title',t.title,'status',t.status,'school',(select name from schools where id=t.school_id)) order by t.created_at desc)
     from (select * from support_tickets t where t.org_id=c.org_id and (coalesce(_q,'')='' or t.ref ilike '%'||_q||'%' or t.title ilike '%'||_q||'%') and support_can_read(t.id) order by created_at desc limit 15) t),'[]');
 end $$;

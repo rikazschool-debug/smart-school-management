@@ -11,7 +11,7 @@ $q$  if _id is null and nullif(_p->>'import_key','') is not null then
       raise exception 'IMPORTED:%', new_id; end if;
   end if;
   if no is not null and nid is not null and exists(select 1 from hr_employees a, hr_employees b where a.org_id=_org and b.org_id=_org and a.employee_no=no and b.national_id=nid and a.id<>b.id) then
-    raise exception 'تعارض: ال��قم الوظيفي والهوية يخصان موظفين مختلفين'; end if;
+    raise exception 'تعارض: الرقم الوظيفي والهوية يخصان موظفين مختلفين'; end if;
   if nid is not null and exists(select 1 from hr_employees where org_id=_org and national_id=nid and id is distinct from _id) then raise exception 'رقم الهوية مسجل لموظف آخر في المؤسسة'; end if;$q$);
   d := replace(d, $q$hire_date,status,end_date,notes,created_by)
     values(_org,$q$, $q$hire_date,status,end_date,notes,created_by,import_key)

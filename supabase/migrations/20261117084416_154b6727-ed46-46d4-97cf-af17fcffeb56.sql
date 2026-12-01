@@ -253,7 +253,7 @@ declare x sv5_mastery; src sv5_mastery; nid uuid; begin
    case when src.id is null then 1 else (select max(version)+1 from sv5_mastery where id=coalesce(src.version_of,src.id) or version_of=coalesce(src.version_of,src.id)) end, coalesce(src.version_of,src.id),auth.uid(),auth.uid()) returning id into nid;
   perform private._sv_ev(_org,null,'sv5_mastery',nid,'create',null); return nid; end if;
  select * into x from sv5_mastery where id=_id and org_id=_org for update; if x.id is null or x.status<>'draft' then raise exception 'المستويات المنشورة لا تُعدّل؛ أنشئ إصدارًا جديدًا'; end if;
- if x.rev is distinct from _rev then raise exception 'تغيّرت ال��سخ��؛ لم يُحفظ شيء'; end if;
+ if x.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء'; end if;
  update sv5_mastery set title=trim(_title),levels=(select jsonb_agg(jsonb_build_object('label',trim(e->>'label'),'min_pct',(e->>'min_pct')::numeric) order by (e->>'min_pct')::numeric desc) from jsonb_array_elements(_levels) e),note=nullif(trim(_note),''),updated_by=auth.uid(),rev=rev+1 where id=x.id;
  perform private._sv_ev(_org,null,'sv5_mastery',x.id,'save',null); return x.id; end $$;
 create or replace function private.sv5_mastery_publish(_id uuid, _rev int) returns void language plpgsql security definer set search_path=public as $$
@@ -307,7 +307,7 @@ declare a sv5_measures; b sv5_measures; why text[]:='{}'; warn text[]:='{}'; sa 
  if a.scale_max<>b.scale_max then why:=why||format('سلم الدرجات مختلف (%s مقابل %s)',a.scale_max,b.scale_max); end if;
  if (a.kind=any(std) or b.kind=any(std)) and a.kind<>b.kind then why:=why||'نوع القياس مختلف (اختبار وطني/معياري مقابل اختبار آخر)'; end if;
  if a.grade_id<>b.grade_id then warn:=warn||'الصف مختلف: الفئة ليست نفسها'; end if;
- if a.kind<>b.kind and not (a.kind=any(std) or b.kind=any(std)) then warn:=warn||'نوعا الاختبار مختلفان؛ تأكد أن الأداتين تقيسان المحتوى نفسه'; end if;
+ if a.kind<>b.kind and not (a.kind=any(std) or b.kind=any(std)) then warn:=warn||'نوعا الاختبار مختلفان؛ تأكد أن الأداتين تقيسان ��لمحتوى نفسه'; end if;
  select count(*) filter (where status='present'), avg(score) filter (where status='present') into pa, ma from private._sv5_scores(a.id);
  select count(*) filter (where status='present'), avg(score) filter (where status='present') into pb, mb from private._sv5_scores(b.id);
  select count(*), avg(y.score-x.score) into paired, pdiff from private._sv5_scores(a.id) x join private._sv5_scores(b.id) y on y.student_id=x.student_id where x.status='present' and y.status='present';

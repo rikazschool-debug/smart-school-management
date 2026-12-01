@@ -155,7 +155,7 @@ create or replace function public._people_pool(_purpose text, _school uuid, _org
  language plpgsql stable security definer set search_path = public as $function$
 declare org uuid; begin
  if _purpose in ('task','admin_form_handler') then
- if _school is null or not (case when _purpose='task' then _ws_ok(_school,'admin_tasks','create') else _ws_ok(_school,'admin_forms','edit') end) then raise exception 'غي�� مصرح باختيار المستلمين' using errcode='42501'; end if;
+ if _school is null or not (case when _purpose='task' then _ws_ok(_school,'admin_tasks','create') else _ws_ok(_school,'admin_forms','edit') end) then raise exception 'غير مصرح باختيار المستلمين' using errcode='42501'; end if;
  return query select m.user_id,m.school_id,m.role::text from memberships m join schools s on s.id=m.school_id where m.school_id=_school and m.is_active and not coalesce(m.branch_suspended,false) and s.is_active and m.role not in ('student','guardian','org_owner') and (case when _purpose='task' then _task_target_ok(_school,m.user_id) else true end); return;
  end if;
   if _purpose = 'facility_resp' then

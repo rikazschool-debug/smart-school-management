@@ -850,7 +850,7 @@ const ar: Dict = {
   "ws23.prio.normal": "عادي",
   "ws23.prio.important": "مهم",
   "ws23.prio.urgent": "عاجل",
-  "ws23.role.org_owner": "��دير النظام",
+  "ws23.role.org_owner": "مدير النظام",
   "ws23.role.principal": "مدير المدرسة",
   "ws23.role.vice_principal": "الوكيل",
   "ws23.role.dept_head": "رئيس قسم",
