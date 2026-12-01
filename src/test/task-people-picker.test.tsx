@@ -10,7 +10,7 @@ afterEach(() => { cleanup(); rpc.mockReset(); });
 
 const facets = [
   { kind: "role", id: "teacher", label: "teacher" },
-  { kind: "dept", id: "science", label: "العلوم" },
+  { kind: "dept", id: "science", label: "ال��لوم" },
   { kind: "stage", id: "primary", label: "الابتدائية" },
   { kind: "title", id: "معلم علوم", label: "معلم علوم" },
 ];

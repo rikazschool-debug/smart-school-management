@@ -208,7 +208,7 @@ const en: Dict = {
   "نموذج التذكرة": "Ticket form",
   "اختر الفرع حسب موضوع المكالمة": "Choose the branch by the call topic",
   "حُفظت التذكرة — بانتظار ربط المكالمة": "Ticket saved, awaiting the call link",
-  "حُفظت التذكرة وربطت بالمكالمة": "Ticket saved and linked to the call",
+  "حُفظت التذكرة و��بط�� بالمكالمة": "Ticket saved and linked to the call",
   "حُفظت التذكرة": "Ticket saved",
   "بانتظار ربط المكالمة": "Awaiting call link",
   "مرتبطة بالمكالمة": "Linked to the call",

@@ -1,4 +1,4 @@
-// ws/17 (HR batch A): قاموس ش��شا�� الموارد البشرية — يُسجَّل بسطر واحد في dict.ts.
+// ws/17 (HR batch A): قاموس شاشات الموارد البشرية — يُسجَّل بسطر واحد في dict.ts.
 // العربية هي الافتراضي وتبقى مطابقة للنصوص الأصلية؛ الإنجليزية تُفعَّل من مبدّل اللغة.
 import { registerDict, type Dict, type Params } from "./core";
 
@@ -2270,7 +2270,7 @@ const en: Dict = {
   "hr.imp.repRow": "Row",
   "hr.imp.repSheet": "Results",
   "hr.imp.reportBtn": "Results report",
-  "hr.imp.roleNotAllowed": "The role of «{title}» is not yours to grant at this school — choose a role",
+  "hr.imp.roleNotAllowed": "The role of «{title}» is not yours to grant at this school ��� choose a role",
   "hr.imp.rowRoleAria": "Role of row {row}",
   "hr.imp.rowSchoolAria": "School of row {row}",
   "hr.imp.rowsCount": "{n} rows",

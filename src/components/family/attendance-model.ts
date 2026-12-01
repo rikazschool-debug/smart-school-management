@@ -1,5 +1,5 @@
 
-import { t } from "@/i18n";/** Pure helpers for the family attendance calendar/report (no React). Days with no record stay «لم يُرصد», never «غائب». */
+import { t } from "@/i18n";/** Pure helpers for the family attendance calendar/report (no React). Days with no record stay «لم يُرصد», never «غائ��». */
 export type AttRow = { date: string; status: string; note: string | null; recorded_at: string; updated_at: string };
 export const ATT_STATUSES = ["present", "late", "excused", "absent", "in_school_absent", "pending_review"] as const;
 export const ATT_LABEL: Record<string, string> = {

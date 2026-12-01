@@ -69,7 +69,7 @@ declare cid uuid; c record; u record; begin
   if cid is null then return null; end if;
   select * into c from conversations where id=cid;
   perform set_config('rikaz.sync', '1', true);
-  for u in update conversation_members x set left_at=now(), left_reason='انتهى التسكين أو التكليف', updated_at=now()
+  for u in update conversation_members x set left_at=now(), left_reason='ا��تهى التسكين أو التكليف', updated_at=now()
       where x.conversation_id=cid and x.left_at is null and x.source='derived'
         and x.user_id not in (
           select st.user_id from enrollments e join students st on st.id=e.student_id

@@ -77,7 +77,7 @@ try {
   check("7 connection down → stays pending with attempt + later retry time; retry later succeeds once", m5._rikaz_status === "pending" && m5._rikaz_attempts === 1 && m5._rikaz_next > Date.now() / 1000 && r5b.meta[104]._rikaz_status === "success", [m5, r5b.meta?.[104]]);
   const r6 = php({ settings, meta: { 105: { ...meta(105, {})[105], reg_student_name: "" } }, send: [105] });
   check("8 fields not complete yet → nothing sent, stays pending", r6.meta[105]._rikaz_status === "pending" && /لم تكتمل/.test(r6.meta[105]._rikaz_error), r6.meta[105]);
-  const body = { wp_id: 106, student_name: "طالب تزامن", phone: "0551112227", school: "قناديل الشرق", grade: "المتوسط" };
+  const body = { wp_id: 106, student_name: "طالب تزامن", phone: "0551112227", school: "قناديل الشرق", grade: "المت��سط" };
   const par = await Promise.all([1, 2, 3, 4].map(() => signed(src.id, src.secret, body)));
   const n6 = (await admin.from("ad_applications").select("id").eq("source_key", `wp:${src.id}:106`)).data!.length;
   check("9 four concurrent sends of one post → one application, all answered with the same ref", n6 === 1 && par.every((p) => p.status === 200 && p.j.ref === par[0].j.ref), par.map((p) => [p.status, p.j]));

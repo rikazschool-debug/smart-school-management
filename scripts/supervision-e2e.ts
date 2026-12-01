@@ -132,7 +132,7 @@ async function main() {
   const visitBase = forms.find((f) => f.key === "support_visit");
   const r1 = must(await sup.c.rpc("sv_rec_save", { _id: null, _rev: null, _p: { school_id: A, form_key: "support_visit", teacher_id: te1.id, data: { lesson: "الخلية" } } }), "visit") as string;
   const draft = must(await owner.c.rpc("sv_form_draft", { _org: org, _from: visitBase.id, _school: null }), "draft") as string;
-  const spec2 = JSON.parse(JSON.stringify(visitBase.spec)); spec2.sections[0].fields[2].label = "الدرس (إصدار 2)";
+  const spec2 = JSON.parse(JSON.stringify(visitBase.spec)); spec2.sections[0].fields[2].label = "ا��درس (إصدار 2)";
   const fw = must(await owner.c.rpc("sv_form_list", { _org: org }), "f") as any[]; const d0 = fw.find((f) => f.id === draft);
   const wBad = await owner.c.rpc("sv_form_save", { _id: draft, _rev: d0.rev, _p: { spec: { sections: [{ title: "x", fields: [{ key: "w", label: "وزن", type: "score" }] }] } } }); check("weighted/score field refused", err(wBad, /أوزان|نوع/), wBad.error);
   check("draft saved", !(await owner.c.rpc("sv_form_save", { _id: draft, _rev: d0.rev, _p: { spec: spec2 } })).error);

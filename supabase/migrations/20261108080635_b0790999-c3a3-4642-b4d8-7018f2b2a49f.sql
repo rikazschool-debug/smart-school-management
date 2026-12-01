@@ -88,7 +88,7 @@ create or replace function public._msg_file_row_ok(_file uuid) returns boolean l
 $$;
 
 create or replace function public._cg_generic_label2(_conv uuid, _user uuid) returns text language sql stable security definer set search_path=public as $$
-  select case when 'guardian' = any(coalesce(m.reasons,'{}')) then 'ولي أ��ر' when 'student' = any(coalesce(m.reasons,'{}')) then 'طالب'
+  select case when 'guardian' = any(coalesce(m.reasons,'{}')) then 'ولي أمر' when 'student' = any(coalesce(m.reasons,'{}')) then 'طالب'
     when exists(select 1 from memberships x where x.user_id=_user and x.role='student') then 'طالب' else 'ولي أمر' end
   from (select 1) d left join conversation_members m on m.conversation_id=_conv and m.user_id=_user order by m.left_at nulls first limit 1
 $$;

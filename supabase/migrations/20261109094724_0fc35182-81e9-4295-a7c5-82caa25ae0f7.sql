@@ -251,7 +251,7 @@ begin
 end $$;
 create or replace function public.mq_agent_map(_org uuid, _identifier text, _user uuid) returns void language plpgsql security definer set search_path=public as $$
 begin
-  if not _mq_ok(_org,null,'manage') then raise exception 'غير مصرح'; end if;
+  if not _mq_ok(_org,null,'manage') then raise exception 'غي�� مصرح'; end if;
   if _user is not null and not exists(select 1 from memberships where user_id=_user and org_id=_org and is_active and role not in ('student','guardian')) then raise exception 'المستخدم ليس من موظ��ي المجموعة'; end if;
   update mq_agents set user_id=_user, updated_at=now() where org_id=_org and identifier=_identifier;
   if not found then raise exception 'موظف Maqsam غير موجود'; end if;

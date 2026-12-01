@@ -66,7 +66,7 @@ async function setup() {
   const c = await ins("courses", { year_id: year.id, subject_id: subj.id, section_id: sec.id, weekly_periods: 1 });
   const a = await ins("teacher_assignments", { course_id: c.id, teacher_id: tch.id });
   await pr.c.rpc("decide_assignment", { _id: a.id, _approve: true });
-  const tt = await ins("timetables", { year_id: year.id, name: "الجدول", created_by: pr.id });
+  const tt = await ins("timetables", { year_id: year.id, name: "��لج��ول", created_by: pr.id });
   const sl = await pr.c.from("timetable_slots").insert({ timetable_id: tt.id, school_id: S, day: dow, period_id: P2.id, course_id: c.id, section_id: sec.id, teacher_id: tch.id });
   if (sl.error) throw sl.error;
   const pb = await pr.c.rpc("publish_timetable", { _id: tt.id, _effective_from: today }); if (pb.error) throw pb.error;
