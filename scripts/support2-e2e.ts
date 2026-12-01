@@ -40,7 +40,7 @@ try {
   await admin.from("memberships").update({ is_active: false }).eq("user_id", off.id);
   await admin.from("platform_admins").insert({ user_id: pa.id }); padmin = pa.id;
 
-  const T = (await tch.c.rpc("support_create", { _scope: "school", _school: A, _title: "مشكلة في الحضور", _body: "لا يحفظ الحضور للحصة الثالثة", _priority: "normal", _category: null, _student: null, _client_key: null })).data as string;
+  const T = (await tch.c.rpc("support_create", { _scope: "school", _school: A, _title: "مشكلة في الحضور", _body: "لا ي��فظ الحضور للحصة الثالثة", _priority: "normal", _category: null, _student: null, _client_key: null })).data as string;
   const TB = (await tchB.c.rpc("support_create", { _scope: "school", _school: B, _title: "طلب في فرع ب", _body: "تذكرة خاصة بفرع ب", _priority: "normal", _category: null, _student: null, _client_key: null })).data as string;
 
   // 1 assignment pool & refusals

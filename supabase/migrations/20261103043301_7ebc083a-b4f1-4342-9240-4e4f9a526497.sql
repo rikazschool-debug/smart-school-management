@@ -15,7 +15,7 @@ declare m adm_meetings; x adm_meeting_members; n text := nullif(btrim(coalesce(_
   update adm_meeting_members set rsvp=_rsvp, rsvp_note=n, rsvp_at=now() where meeting_id=_id and user_id=auth.uid();
   perform _adm_log(m.school_id, 'meeting', _id, 'rsvp_' || _rsvp, jsonb_build_object('note', n));
   if _rsvp <> 'accepted' then
-    perform _notify(m.organizer, m.school_id, 'admin', case when _rsvp='rejected' then 'رفض دعوة اجتماع: ' else 'اعتذار عن اجتماع: ' end || m.title,
+    perform _notify(m.organizer, m.school_id, 'admin', case when _rsvp='rejected' then '��فض دعوة اجتماع: ' else 'اعتذار عن اجتماع: ' end || m.title,
       _adm_name(auth.uid()) || ' — ' || n, '/app/admin/meetings/' || _id, 'adm:meet:' || _id || ':' || _rsvp || ':' || auth.uid() || ':' || md5(n));
   end if;
 end $function$;

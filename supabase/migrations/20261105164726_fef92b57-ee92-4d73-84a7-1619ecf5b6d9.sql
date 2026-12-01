@@ -27,7 +27,7 @@ create or replace function public.hr_pf_form_save(_org uuid, _id uuid, _p jsonb)
 declare f hr_pf_forms; c jsonb; cur jsonb; nid uuid;
 begin
   if not _hr_pf_any(_org,'assign') then raise exception 'غير مصرح'; end if;
-  if length(btrim(coalesce(_p->>'name',''))) < 2 then raise exception 'اكتب اسم الن��وذج'; end if;
+  if length(btrim(coalesce(_p->>'name',''))) < 2 then raise exception 'اكتب اسم النموذج'; end if;
   c := _hr_pf_check_criteria(coalesce(_p->'criteria','[]'));
   if _id is null then
     insert into hr_pf_forms(org_id,name,category,created_by,current_version) values(_org,btrim(_p->>'name'),coalesce(nullif(_p->>'category',''),'staff'),auth.uid(),1) returning id into nid;

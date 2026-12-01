@@ -58,7 +58,7 @@ try {
   const room = must(await admin.from("classrooms").upsert({ school_id: S[0], course_id: co, title: "رياضيات الرابع أ" }, { onConflict: "course_id" }).select("id").single())!.id;
   const kid = async (school: string, name: string, extra: Record<string, unknown> = {}) => must(await admin.from("students").insert({ school_id: school, full_name: name, ...extra }).select("id").single())!.id as string;
   const k1 = await kid(S[0]!, "سالم الأسرة", { csmart_no: "CS-" + run, user_id: users.s1 });
-  const k2 = await kid(S[1]!, "سلمى الأسرة");
+  const k2 = await kid(S[1]!, "سلمى الأس��ة");
   const k3 = await kid(S[0]!, "خالد آخر");
   const k4 = await kid(S[0]!, "ابن غير موثق");
   must(await admin.from("enrollments").insert({ school_id: S[0], student_id: k1, section_id: sec, year_id: y, status: "active" }));

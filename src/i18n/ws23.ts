@@ -3,7 +3,7 @@ import { fmtDate, fmtTime, getLang, registerDict, translate, type Dict } from ".
 /** Communication batch (ws/23): chat, circulars, collaboration, notifications, virtual classes. Registered with one import line in dict.ts. */
 const ar: Dict = {
   "ws23.sep": "، ",
-  "ws23.calls.1": "المكالمات ��لهاتفية — ركاز",
+  "ws23.calls.1": "المكالمات الهاتفية — ركاز",
   "ws23.calls.2": "لوحة الاتصال وسجل المكالمات والمتابعات وتقارير الاتصال.",
   "ws23.calls.3": "المكالمات الهاتفية",
   "ws23.calls.4": "لوحة الاتصال والمكالمات والمتابعات — التذاكر تبقى في «الدعم الفني والمساعدة».",

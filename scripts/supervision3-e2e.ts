@@ -41,7 +41,7 @@ const dep = await ins("departments", { name: "العلوم" }); const subject = 
 const course = await ins("courses", { year_id: year.id, subject_id: subject.id, section_id: section.id });
 const teachers: string[] = [];
 for (const who of ["t1", "t2"]) {
-  const t = must(await admin.from("teachers").insert({ school_id: school, full_name: who === "t1" ? "معلم الزيارة الاصطناعي" : "معلم التبادل الا��طن��عي", user_id: getUser(who).id, email: getUser(who).email }).select().single(), "fixture teacher"); teachers.push(t.id);
+  const t = must(await admin.from("teachers").insert({ school_id: school, full_name: who === "t1" ? "معلم الزيارة الاصطناعي" : "معلم التبادل الاصطناعي", user_id: getUser(who).id, email: getUser(who).email }).select().single(), "fixture teacher"); teachers.push(t.id);
   if (who === "t1") must(await admin.from("teacher_assignments").insert({ school_id: school, teacher_id: t.id, course_id: course.id, start_date: "2026-08-20", status: "approved" }), "fixture course assignment");
 }
 const teacher = teachers[0], peer = teachers[1]; if (!teacher || !peer) throw Error("teachers missing");

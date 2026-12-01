@@ -196,7 +196,7 @@ async function main() {
   // guardian summary
   check("summary without confirmation refused", !!(await co.c.rpc("edu_case_share", { _id: caseId, _p: { summary: "نتابع مع ابنكم تنظيم الحضور الصباحي بخطة أسبوعية" } })).error);
   check("teacher cannot share a summary", !!(await t1.c.rpc("edu_case_share", { _id: caseId, _p: { summary: "نتابع مع ابنكم تنظيم الحضور الصباحي بخطة أسبوعية", confirm: true } })).error);
-  const sh = await co.c.rpc("edu_case_share", { _id: caseId, _p: { summary: "نتاب�� مع ابنكم تنظيم الحضور الصباحي بخطة أسبوعية", recommendations: "النوم مبكرًا", confirm: true } });
+  const sh = await co.c.rpc("edu_case_share", { _id: caseId, _p: { summary: "نتابع مع ابنكم تنظيم الحضور الصباحي بخطة أسبوعية", recommendations: "النوم مبكرًا", confirm: true } });
   check("counselor shares a chosen summary", !sh.error, sh.error); const shId = sh.data as string;
   const fam = must(await g1.c.rpc("edu_family_guidance", { _student: st[0].id }), "fam") as any[];
   check("guardian sees only the summary text", fam.length === 1 && Object.keys(fam[0]).sort().join() === "date,id,read,recommendations,summary", fam);

@@ -126,7 +126,7 @@ REVOKE ALL ON FUNCTION public.au_people_titles(uuid,uuid[]) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.au_people_titles(uuid,uuid[]) TO authenticated;
 
 INSERT INTO public.au_recipients(code,label,resolver,available) VALUES
- ('school_accountant','المحاسب المسؤول عن المدرسة','school_responsibilities kind accountant (يحدده مدير النظام في صفحة المدارس)',true),
+ ('school_accountant','المحاسب المسؤول عن المدرسة','school_responsibilities kind accountant (يحدده مدير النظام في صفحة المدا��س)',true),
  ('school_maint','مسؤول الصيانة في المدرسة','school_responsibilities kind maintenance',true),
  ('school_transport','مسؤول النقل في المدرسة','school_responsibilities kind transport',true),
  ('school_hr','مسؤول الموارد البشرية في المدرسة','school_responsibilities kind hr',true),

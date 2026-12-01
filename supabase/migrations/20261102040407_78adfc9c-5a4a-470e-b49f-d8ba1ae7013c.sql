@@ -37,7 +37,7 @@ begin
     nm := regexp_replace(trim(coalesce(_d->>'name','')), '\s+', ' ', 'g'); rel := trim(coalesce(_d->>'relationship',''));
     ph := regexp_replace(coalesce(_d->>'phone',''), '[\s-]', '', 'g'); l4 := trim(coalesce(_d->>'id_last4',''));
     if array_length(string_to_array(nm, ' '), 1) is null or array_length(string_to_array(nm, ' '), 1) < 3 then raise exception 'اكتب الاسم الكامل للمفوَّض (ثلاثي على الأقل)'; end if;
-    if rel = '' then raise exception 'صلة القرابة أو العلاقة مطلو��ة'; end if;
+    if rel = '' then raise exception 'صلة القرابة أو العلاقة مطلوبة'; end if;
     if ph !~ '^\+?[0-9]{9,15}$' then raise exception 'رقم الجوال غير صحيح'; end if;
     if l4 !~ '^[0-9]{4}$' then raise exception 'آخر 4 أرقام من هوية المفوَّض مطلوبة'; end if;
     if coalesce((_d->>'ack')::boolean, false) is not true then raise exception 'إقرار ولي الأمر بالتفويض مطلوب'; end if;
