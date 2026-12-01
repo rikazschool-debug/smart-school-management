@@ -196,7 +196,7 @@ begin
       into rows, tot from hr_advances a join hr_employees e on e.id=a.employee_id cross join lateral (select coalesce(sum(m.amount),0) pd from hr_advance_moves m where m.advance_id=a.id and m.kind='installment') x
       where a.org_id=_org and _hr_mn_ok(e.id,'view') and (sch is null or _hr_emp_school(e.id)=sch) and (st is null or a.status=st);
   when 'R29' then
-    cols := '["الموظف","النوع","التابع","الوثيقة","الفئة","من","إلى","الحالة","هوية التابع","رقم العضوية"]';
+    cols := '["الموظف","النوع","التابع","الوثي��ة","الفئة","من","إلى","الحالة","هوية التابع","رقم العضوية"]';
     select coalesce(jsonb_agg(jsonb_build_array(j->>'employee',j->>'kind',j->>'dep_name',j->>'policy_no',j->>'class',j->>'start_date',j->>'end_date',j->>'status',j->>'dep_national_id',j->>'member_no') order by j->>'employee'),'[]') into rows
       from (select _hr_in_member_json(m, _hr_in_ok(_hr_emp_school(m.employee_id),'sensitive')) j from hr_in_members m where m.org_id=_org and _hr_in_ok(_hr_emp_school(m.employee_id),'view')) z
       where st is null or j->>'status'=st;

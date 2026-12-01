@@ -266,7 +266,7 @@ begin
   if length(trim(coalesce(_data->>'description',''))) < 5 then raise exception 'وصف العطل مطلوب'; end if;
   if coalesce(_data->>'priority','normal') not in ('low','normal','high','urgent') then raise exception 'أولوية غير صالحة'; end if;
   select * into cat from mt_categories where id=nullif(_data->>'category_id','')::uuid and kind=_kind and parent_id is null and active and (org_id is null or org_id=org);
-  if cat.id is null then raise exception 'اختر التصنيف الرئيسي'; end if;
+  if cat.id is null then raise exception 'اختر التصنيف ال��ئي��ي'; end if;
   if nullif(_data->>'subcategory_id','') is not null then
     select * into sub from mt_categories where id=(_data->>'subcategory_id')::uuid and parent_id=cat.id and active;
     if sub.id is null then raise exception 'التصنيف الفرعي لا يتبع التصنيف الرئيسي'; end if;
@@ -538,7 +538,7 @@ language plpgsql stable security definer set search_path=public as $$
 declare r mt_requests;
 begin
   select * into r from mt_requests where id=_id;
-  if r.id is null or not (_perm_owner(auth.uid(), r.org_id) or _mt_ok(auth.uid(), r.school_id, r.kind, 'follow')) then raise exception 'غير مص��ح' using errcode='42501'; end if;
+  if r.id is null or not (_perm_owner(auth.uid(), r.org_id) or _mt_ok(auth.uid(), r.school_id, r.kind, 'follow')) then raise exception 'غير مصرح' using errcode='42501'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('id',u,'name',_adm_name(u),
       'open',(select count(*) from mt_requests x where x.assignee_id=u and x.status not in ('closed','cancelled'))) order by _adm_name(u))
     from _mt_users(r.school_id, r.kind, 'execute') u),'[]');

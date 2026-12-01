@@ -335,7 +335,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 ## A2–A7 (2026-11-02)
 - A2 شاشة /app/attendance-scan: قارئ (Enter، تركيز ثابت، منع تكرار 4ث، الرمز مخفي)، كاميرا (BarcodeDetector code_128 وإلا ZXing، خلفية/اختيار، إطار، إضاءة عند الدعم فقط، إيقاف عند المغادرة/إخفاء الصفحة، رسائل الإذن/عدم وجود كاميرا/ضعف القراءة)، وقت الخادم server_now، حالة الاتصال.
 - A3/A4 تفويض لمرة واحدة داخل الطلب (submit_pickup_request/update_pickup_delegate/decide_delegate/pickup_arrived(_id,_id_last4)/handover)؛ أعمدة الجوال وآخر 4 أرقام الهوية محجوبة عن القراءة المباشرة.
-- A7 مرفق الاستئذان (create/remove_pickup_file، يقرؤه الطالب والمعتمد فقط) ومقارنة الفروع attendance_compare (مالك فقط، XLSX/PDF).
+- A7 مرفق الاس��ئذان (create/remove_pickup_file، يقرؤه الطالب والمعتمد فقط) ومقارنة الفروع attendance_compare (مالك فقط، XLSX/PDF).
 - خادم: attendance-e2e 96/96. متصفح (محاكاة): 15/15 — القارئ بالكتابة، الكاميرا بجهاز وهمي (تشغيل/إيقاف/رفض إذن)، التفويض من ولي الأمر حتى تحقق الأمن.
 - غير مختبر ميدانيًا: قارئ باركود حقيقي، قراءة بطاقة مطبوعة بكاميرا هاتف حقيقي، الإضاءة.
 - rls-e2e: 4 حالات جدول تفشل لأن الاختبار يستخدم تاريخ سريان ثابتًا (2026-11-01) أصبح ماضيًا — لا علاقة لها بالحضور.
@@ -396,7 +396,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - خادم: scripts/hw-closure-e2e.ts — 29/29 (وكيل، تعارض نسخ، عدم تكرار السجل/الإشعار، انتهاء التكليف، إظهار التصحيحات القديمة، أرشيف الدرجات، مراجعة set_homework_kind وhomework_list).
 - متصفح: /tmp/browser/hw/closure.py — 22/22 (وكيل، نافذتان فعليتان، إظهار فردي/جماعي بمعاينة، Excel/PDF للمراقب والأسرة).
 - تغييرات: revealed_by/revealed_at في homework_grades؛ حدث legacy_revealed؛ إزالة اطلاع الطالب/ولي الأمر المباشر على grade_results؛ تصدير Excel/PDF للواجبات؛ إبقاء إدخال المعلم عند التعارض؛ عبارات «ظاهرة» بدل «منشورة».
-- مراجعة التنبيهين: set_homework_kind — معلم المقرر الساري فقط؛ رُفض لمعلم آخر ومؤسسة أخرى وطال�� ووكيل وقيمة غير صالحة. homework_list — مقيدة بـhw_staff؛ لا صفوف لطالب أو معلم غير مكلف أو مؤسسة أخرى؛ لا تعيد درجات فردية. الحكم خاص بهاتين؛ التنبيهات الأقدم «لم تُراجع».
+- مراجعة التنبيهين: set_homework_kind — معلم المقرر الساري فقط؛ رُفض لمعلم آخر ومؤسسة أخرى وطالب ووكيل وقيمة غير صالحة. homework_list — مقيدة بـhw_staff؛ لا صفوف لطالب أو معلم غير مكلف أو مؤسسة أخرى؛ لا تعيد درجات فردية. الحكم خاص بهاتين؛ التنبيهات الأقدم «لم تُراجع».
 - لم يُختبر: PDF متعدد الصفحات لتقارير الواجبات، الأجهزة الحقيقية.
 
 ## School admin — attachments & department delete (2026-11-02)
@@ -1306,7 +1306,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - Evidence: scripts/sf-notify-e2e.ts 14/14 PASS. Code-read only (not run): discount/sibling, transport and adjustment notices, auto-creation failure. Not verified: signed-in screen appearance. No WhatsApp/SMS.
 
 ## Finance phase 6 — section reorganisation, academic years, previous balances (Nov 24 2026, test DB)
-- «المالية والمحاسبة»: tabs «العهد والمشتريات» (default) / «حسابات الطلاب»; grouped sub-menu; one academic-year selector drives dashboard, accounts, collection, statements, arrears, buses, pending, bulk setup.
+- «المالية والمحاسبة»: tabs «العهد ��المشتريات» (default) / «حسابات الطلاب»; grouped sub-menu; one academic-year selector drives dashboard, accounts, collection, statements, arrears, buses, pending, bulk setup.
 - Previous balances: owner-only preview → approved carry (sf_carry_runs/sf_carries) pointing to the original obligation; idempotent retry; no new debt; original due date kept; credit use/refund owner-only (sf_credit_moves), not counted as cash. Receipts name the original year.
 - Guardian «الرصيد المالي» box, child finance tab and Sanad now read the same sf_* source (old fin_student_accounts mirror kept only as the Wafeq panel when linked). Fixed sibling-discount total (dashboard/family used a kind that never exists).
 - Evidence: scripts/sf-carry-e2e.ts 19/19, sf-notify-e2e 14/14, vitest finance 26/26 + statement 3/3, typecheck OK; owner screens opened in browser (dashboard, accounts, carry page, procurement tab). Not verified: guardian and accountant screens signed-in, PDF/Excel files opened, main system dashboard KPIs, detailed reports catalogue.

@@ -69,7 +69,7 @@ create or replace function public.accept_invitation(_token uuid) returns uuid la
 declare r public.invitations; em text; conf timestamptz;
 begin
   select lower(email), email_confirmed_at into em, conf from auth.users where id=auth.uid();
-  if em is null then raise exception 'يجب تسجيل ا��دخول'; end if;
+  if em is null then raise exception 'يجب تسجيل الدخول'; end if;
   select * into r from invitations where token=_token for update;
   if r.id is null then raise exception 'الدعوة غير موجودة'; end if;
   if r.accepted_at is not null then raise exception 'تم استخدام هذه الدعوة مسبقًا'; end if;

@@ -208,7 +208,7 @@ declare m adm_meetings; x record; begin
   if m.status = 'cancelled' then return m.rev; end if;
   if m.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا الاجتماع من نافذة أخرى؛ أعد التحميل'; end if;
   if m.status = 'held' or m.live_status <> 'idle' then raise exception 'لا يُلغى اجتماع منعقد أو بدأ بثه'; end if;
-  if coalesce(btrim(_reason),'') = '' then raise exception 'اكتب سب�� الإلغاء'; end if;
+  if coalesce(btrim(_reason),'') = '' then raise exception 'اكتب سبب الإلغاء'; end if;
   update adm_meetings set status='cancelled', cancel_reason=btrim(_reason), rev=rev + 1, updated_at=now() where id=_id;
   if m.status = 'scheduled' then
     for x in select user_id, school_id from adm_meeting_members where meeting_id=_id loop

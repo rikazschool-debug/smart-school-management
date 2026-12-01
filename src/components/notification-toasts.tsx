@@ -64,7 +64,7 @@ export function NotificationToasts({ list }: { list: UnreadRow[] | undefined }) 
 
 export function SectionBadge({ n, label }: { n: number; label?: string }) {
   if (!n) return null;
-  return <span aria-label={`${n} ${tl("��شع��ر جديد")}${label ? ` ${tl("في")} ${label}` : ""}`} className="ms-auto min-w-5 shrink-0 rounded-full bg-destructive px-1.5 text-center text-[11px] font-bold leading-5 text-destructive-foreground">{n > 99 ? "99+" : n}</span>;
+  return <span aria-label={`${n} ${tl("إشعار جديد")}${label ? ` ${tl("في")} ${label}` : ""}`} className="ms-auto min-w-5 shrink-0 rounded-full bg-destructive px-1.5 text-center text-[11px] font-bold leading-5 text-destructive-foreground">{n > 99 ? "99+" : n}</span>;
 }
 
 /** Opening a section clears its counter: marks that section's unread notifications read once. */
