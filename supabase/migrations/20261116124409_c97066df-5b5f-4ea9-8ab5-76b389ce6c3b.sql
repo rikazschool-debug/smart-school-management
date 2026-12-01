@@ -160,7 +160,7 @@ CREATE OR REPLACE FUNCTION private.edu_case_follow(_id uuid, _rev integer, _p js
 DECLARE r edu_records; g int:=nullif(_p->>'goal_index','')::int; pr text:=nullif(_p->>'progress',''); nt text:=trim(coalesce(_p->>'note','')); fid uuid; BEGIN
   r := private._edu_case_lock(_id, ARRAY['open','following']);
   IF r.rev IS DISTINCT FROM _rev THEN RAISE EXCEPTION 'عُدل السجل؛ أعد فتحه'; END IF;
-  IF g IS NOT NULL AND (g<0 OR g>=jsonb_array_length(r.goals)) THEN RAISE EXCEPTION 'هدف غير صالح'; END IF;
+  IF g IS NOT NULL AND (g<0 OR g>=jsonb_array_length(r.goals)) THEN RAISE EXCEPTION 'هدف غ��ر صالح'; END IF;
   IF g IS NOT NULL AND (pr IS NULL OR pr NOT IN ('in_progress','partial','achieved','not_achieved')) THEN RAISE EXCEPTION 'اختر مستوى التقدم في الهدف'; END IF;
   IF g IS NULL THEN pr:=NULL; END IF;
   IF length(nt) NOT BETWEEN 3 AND 4000 THEN RAISE EXCEPTION 'اكتب ملاحظة المتابعة'; END IF;

@@ -142,7 +142,7 @@ begin
   select array_agg(distinct user_id) filter (where user_id is not null), array_agg(distinct _idl_phone(phone)) filter (where phone is not null)
     into g, gph from guardians where _idl_nid(national_id)=_n;
   if g is null then return jsonb_build_object('action','review','why','الهوية لولي أمر بلا حساب دخول'); end if;
-  if array_length(g,1) > 1 then return jsonb_build_object('action','review','why','الهوية مرتبطة بأكثر م�� حساب ولي أمر'); end if;
+  if array_length(g,1) > 1 then return jsonb_build_object('action','review','why','الهوية مرتبطة بأكثر من حساب ولي أمر'); end if;
   u := g[1];
   select array_agg(distinct x) into others from (
       select user_id x from hr_employees where _idl_phone(phone)=_ph and user_id is not null

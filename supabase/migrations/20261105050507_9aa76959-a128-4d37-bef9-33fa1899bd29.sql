@@ -273,7 +273,7 @@ end $$;
 create or replace function public.hr_letter_create(_org uuid, _employee uuid, _template uuid, _purpose text, _addressee text) returns uuid
 language plpgsql security definer set search_path=public as $$
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم ��سجيل الدخول'; end if;
   if not exists(select 1 from hr_employees where id=_employee and org_id=_org and status <> 'ended') or not _hr_l_ok(_employee,'create') then raise exception 'غير مصرح'; end if;
   if _hr_l_self(_employee) then raise exception 'اطلب خطابك من خدماتي الوظيفية'; end if;
   return _hr_l_new(_org, _employee, _template, _purpose, _addressee, null);
