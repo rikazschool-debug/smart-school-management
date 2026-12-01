@@ -148,7 +148,7 @@
 | خدمة العملاء والمحادثات | `support_events`, `wa_webhook_events` | SLA | تصعيد داخلي | — | رسالة واتساب جديدة | `support_sla_tick`, `cs_auto_rules` |
 | زيارات أولياء الأمور/التقييم | `gv_events`, `cv_events`, `ev_*` | — | إشعار | — | كشف تقييم فردي | `gv_expire_due`, `ev_monthly_tick` |
 | الجداول والاحتياط | `substitutions` RPCs | غياب معلم | إشعار الوكيل | تعيين البديل | تعديل الجدول | `record_absence/assign_substitute` |
-| الملفات | `files` | — | — | — | حذف ملفات | `run_file_cleanup` |
+| الملف��ت | `files` | — | — | — | حذف ملفات | `run_file_cleanup` |
 | الصلاحيات والحسابات | `perm_log`, `access_audit` | تغيير صلاحية حساسة | إشعار مدير النظام | — | **منح/سحب صلاحية أو إنشاء حساب** | — |
 | التكاملات | `api_requests`, `api_inbox` | فشل متكرر، طلب معلق | إشعار مدير النظام | اعتماد الوارد | إرسال Webhook | `_api_alert` |
 
@@ -210,7 +210,7 @@
 | Event Bus | triggers على سجلات الأحداث القائمة (لا تعديل في RPCs الأقسام)؛ الفحص الأول `exists(select 1 from au_rules where active and event=…)` بفهرس جزئي، مثل `_api_emit` |
 | Transactional Outbox | الإدراج في `au_outbox` داخل نفس معاملة الحدث؛ إذا تراجعت المعاملة لا يوجد حدث |
 | Job Queue | `au_jobs` + `FOR UPDATE SKIP LOCKED` + دفعات (افتراضي 200) + حد زمني للتشغيل (≤ 3 ثوانٍ ثم يتوقف ويكمل في الدورة التالية) |
-| الشروط المتفرعة | مُقيِّم plpgsql لشجرة JSON بمشغلات محدودة (=, ≠, >, <, in, between, is_empty, contains) على متغيرات من الدليل فقط — لا SQL ديناميكي من المست��دم إطلاقًا |
+| الشروط المتفرعة | مُقيِّم plpgsql لشجرة JSON بمشغلات محدودة (=, ≠, >, <, in, between, is_empty, contains) على متغيرات من الدليل فقط — لا SQL ديناميكي من المستخدم إطلاقًا |
 | التنفيذ الفوري/المؤجل | `run_at = now()` أو `now() + delay`؛ «فوري» = الدورة التالية |
 | تسلسلي/متوازي | الخطوات مرتبة داخل الوظيفة؛ «متوازي» = وظائف مستقلة بنفس run |
 | Idempotency | `au_outbox.dedupe_key` فريد + `au_jobs.idem_key = rule_version:entity:action:period` فريد + `_notify` يمنع التكرار بـ `dedupe_key` |

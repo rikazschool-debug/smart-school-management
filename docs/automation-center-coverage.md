@@ -16,7 +16,7 @@
 | _owner | المدارس والفروع (`_owner_schools`) | central | مستثنى | — | تفعيل/إيقاف الفروع قرار بشري لمدير النظام فقط |
 | _owner | الاشتراكات وأقسام المنصة (`_owner_subscriptions`) | central | مستثنى | — | تغييرات الاشتراك تخص مالك المنصة ولا تُؤتمت |
 | academic_setup | الأقسام التعليمية (`academic_departments`) | school | مستثنى | — | إعداد أكاديمي ثابت |
-| academic_setup | ال��فوف (`academic_grades`) | school | مستثنى | — | إعداد أكاديمي ثابت |
+| academic_setup | الصفوف (`academic_grades`) | school | مستثنى | — | إعداد أكاديمي ثابت |
 | academic_setup | نطاق الوكلاء والمشرفين (`academic_scopes`) | school | مستثنى | — | نطاقات صلاحيات؛ لا أتمتة |
 | academic_setup | الشعب (`academic_sections`) | school | مستثنى | — | إعداد أكاديمي ثابت |
 | academic_setup | المراحل (`academic_stages`) | school | مستثنى | — | إعداد أكاديمي ثابت |
@@ -81,7 +81,7 @@
 | school_admin | الدعم الفني — المكالمات (Maqsam) (`calls`) | school | مستثنى | — | مكالمات Maqsam حية؛ لا أتمتة صوتية |
 | school_admin | ضبط المحادثات — الردود المحفوظة والآلية والصوتيات (`chat_settings`) | school | مستثنى | — | إعدادات |
 | school_admin | تعاميم المدرسة (`circulars`) | school | بانتظار الربط | `comm.circular.published` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
-| school_admin | مطابقة العقود — الطلاب (`contracts`) | school | مستثنى | — | مطابقة يدوية |
+| school_admin | مطابقة العقود — الطلاب (`contracts`) | school | مستثنى | �� | مطابقة يدوية |
 | school_admin | خدمة العملاء (`customer_service`) | school | مستثنى | `cs.reply.late` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
 | school_admin | الفعاليات — الدورات (`evt_courses`) | school | مرتبط | `evt.course.upcoming` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | school_admin | الفعاليات — إعدادات النماذج (`evt_forms`) | school | مستثنى | — | إعداد نماذج |
@@ -114,7 +114,7 @@
 
 | الحدث | القسم | المصدر | النوع | التوقيت | الحساسية | منع التكرار | الأتمتة القائمة | الحالة |
 |---|---|---|---|---|---|---|---|---|
-| إلغاء عملية سداد (`fin.payment.cancelled`) | student_finance | `sf_events (سجل الأحداث المالية المركزي)` | trigger | فوري | sensitive | collection_id | — | مرتبط ومختبَر — مدير النظام يُشعَر أصلًا عبر _sf_owners_notify والأسرة عبر _sf_notify_guardians — لا تكرار؛ المتاح: المحاسب ومدير المدر��ة ومهام وطلبات مراجعة |
+| إلغاء عملية سداد (`fin.payment.cancelled`) | student_finance | `sf_events (سجل الأحداث المالية المركزي)` | trigger | فوري | sensitive | collection_id | — | مرتبط ومختبَر — مدير النظام يُشعَر أصلًا عبر _sf_owners_notify والأسرة عبر _sf_notify_guardians — لا تكرار؛ المتاح: المحاسب ومدير المدرسة ومهام وطلبات مراجعة |
 | تسجيل خصم أو تسوية (`fin.discount.applied`) | student_finance | `sf_events (سجل الأحداث المالية المركزي)` | trigger | فوري | sensitive | discount_id | — | مرتبط ومختبَر — مدير النظام يُشعَر أصلًا عبر _sf_owners_notify والأسرة عبر _sf_notify_guardians — لا تكرار؛ المتاح: المحاسب ومدير المدرسة ومهام وطلبات مراجعة |
 | نشر النتائج (`edu.results.published`) | bt_homework | `homework_grades (published_at)` | trigger | فوري | sensitive | homework_id | — | مرتبط ومختبَر — الأسرة تُشعَر أصلًا عبر _hw_notify — غير متاحة هنا |
 | بداية التسجيل في فعالية (`evt.registration.opened`) | evt_general | `evt_items + evt_sessions` | scan | عند الموعد | normal | item | — | مرتبط ومختبَر — الأسر تُبلَّغ عبر مسار الفعاليات القائم — للمنظمين والإدارة فقط |
@@ -151,7 +151,7 @@
 | طلب إداري بلا معالجة (`adm.request.stale`) | admin_requests | `adm_requests` | scan | حسب جدولة القاعدة | normal | request+submitted | — | مرتبط ومختبَر — لا تداخل مع إشعار التقديم القائم |
 | اعتماد أو رفض إجازة (`hr.leave.decided`) | hr_leave | `hr_leave_moves` | trigger | فوري | restricted | request_id+stage | إشعار قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | نشر واجب أو اختبار (`edu.homework.published`) | bt_homework | `homework` | trigger | فوري | normal | homework_id | hw_tick يُشعر الطلاب | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
-| عدم تنفيذ واجب (`edu.homework.missed`) | bt_homework | `homework_targets` | scan | بعد الموعد | sensitive | homework+student | hw_tick | مغطى بوظيفة قائمة / ممنوع — لا تنبيه للأسرة في هذه المرحلة — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
+| عدم تنفيذ واجب (`edu.homework.missed`) | bt_homework | `homework_targets` | scan | بعد الموعد | sensitive | homework+student | hw_tick | مغطى بوظيفة قائمة / ممنوع — لا تنبيه لل��سرة في هذه المرحلة — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تسجيل غياب طالب (`att.student.absent`) | attendance | `attendance_days` | trigger | عند الاعتماد | sensitive | student+day | att_tick + إشعار الأسرة القائم | مغطى بوظيفة قائمة / ممنوع — لا تكرار إشعار الأسرة — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تسجيل مخالفة سلوكية (`beh.violation.recorded`) | student_guidance | `edu_records` | trigger | فوري | restricted | record_id | edu_records يُشعر المرشد | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | ��نشاء طلب استئذان (`gate.exit.requested`) | gate | `gate_movements` | trigger | فوري | sensitive | movement_id | قائم في البوابة | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |

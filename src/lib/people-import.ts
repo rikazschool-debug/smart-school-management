@@ -34,7 +34,7 @@ export const FIELDS: Record<IKind, Field[]> = {
   ],
   teachers: [
     { key: "full_name", label: "الإسم", required: true, hint: "مطلوب", syn: ["الإسم", "الاسم", "الاسم الكامل", "اسم المعلم", "اسم المعلمة"] },
-    { key: "display_name", label: "الاسم المعروض", hint: "اختياري — يُملأ تلقائيًا بالاسم الأول والأخير، ويجب ألا يتكرر لشخص آخ�� في المؤسسة", syn: ["الاسم المعروض", "اسم العرض", "display name"] },
+    { key: "display_name", label: "الاسم المعروض", hint: "اختياري — يُملأ تلقائيًا بالاسم الأول والأخير، ويجب ألا يتكرر لشخص آخر في المؤسسة", syn: ["الاسم المعروض", "اسم العرض", "display name"] },
     { key: "national_id", label: "رقم الهوية أو الإقامة", hint: "10 أرقام يُكتب نصًا — يلزم للدخول بالهوية ثم رمز التحقق", syn: ["رقم الهوية أو الإقامة", "رقم الهوية", "الهوية", "السجل المدني", "رقم الإقامة"] },
     { key: "phone", label: "الجوال", required: true, hint: "مطلوب — 05XXXXXXXX، يدخل به المعلم برمز واتساب", syn: ["الجوال", "رقم الجوال", "جوال"] },
     { key: "email", label: "البريد الإلكتروني", hint: "اختياري", syn: ["البريد الإلكتروني", "البريد", "البريد الالكتروني"] },
@@ -314,7 +314,7 @@ export function validate(kind: PKind, rows: RawRow[], lk: Lookups): CheckedRow[]
     const data: Record<string, string | null> = { full_name: v["full_name"]!.replace(/\s+/g, " ").trim() };
     data["display_name"] = (v["display_name"] ?? "").replace(/\s+/g, " ").trim() || null;
     if ((data["display_name"] ?? "").length > 80) e.push("الاسم المعروض طويل (حتى 80 حرفًا)");
-    if (r.formulas.length) e.push(`خلايا صيغ مرفوضة: ${r.formulas.join("، ")}`);
+    if (r.formulas.length) e.push(`خلايا ��يغ مرفوضة: ${r.formulas.join("، ")}`);
     if (!data["full_name"]) e.push("الاسم مطلوب");
     const out: CheckedRow = { ...r, data, errors: e, notes };
     const nid = latinDigits(v["national_id"]).replace(/\D/g, "");

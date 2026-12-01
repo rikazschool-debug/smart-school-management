@@ -59,7 +59,7 @@ try {
   check("server report action ready since phase D", R.actions.find((a: any) => a.code === "report")?.readiness === "ready");
   check("system review request ready and marked as needing a human", R.actions.find((a: any) => a.code === "request_review")?.readiness === "ready" && R.actions.find((a: any) => a.code === "request_review")?.needs_human === true);
   // validation
-  const base = { recipients: ["assigner"], title: "تكليف ��تأخر", grace_days: 0 };
+  const base = { recipients: ["assigner"], title: "تكليف متأخر", grace_days: 0 };
   const V = async (when: any, ev = "adm.task.overdue", d: any = base) => (await owner.c.rpc("au_validate", { _org: org, _event: ev, _def: when === undefined ? d : { ...d, when } })).data as any;
   check("simple condition valid", (await V({ var: "priority", op: "eq", value: "high" })).ok);
   check("compound AND/OR/NOT valid", (await V({ all: [{ var: "days_overdue", op: "gte", value: 3 }, { any: [{ var: "priority", op: "in", value: ["high", "normal"] }, { not: { var: "progress", op: "between", value: [50, 100] } }] }, { var: "title", op: "not_contains", value: "تجربة" }, { var: "due", op: "within_days", value: 30 }] })).ok);

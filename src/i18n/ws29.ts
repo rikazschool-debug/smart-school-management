@@ -464,7 +464,7 @@ const en: Dict = {
   "حضور: {t}": "Attendance: {t}",
   "الصفة": "Role",
   "أول دخول": "First joined",
-  "آخر ظهور/خر��ج": "Last seen / left",
+  "آخر ظهور/خروج": "Last seen / left",
   "مرات الدخول": "Joins",
   "طالب": "Student",
   "حضر": "Attended",

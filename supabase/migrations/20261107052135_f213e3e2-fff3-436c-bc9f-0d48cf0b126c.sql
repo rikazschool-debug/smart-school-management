@@ -255,7 +255,7 @@ language sql stable security definer set search_path to 'public' as $$
 create or replace function public.gv_students(_school uuid, _q text) returns jsonb
 language plpgsql stable security definer set search_path to 'public' as $$
 declare q text := nullif(btrim(coalesce(_q,'')),''); begin
-  if not _gv_ok(_school,'manage') then raise exception 'غير ��صرح' using errcode='42501'; end if;
+  if not _gv_ok(_school,'manage') then raise exception 'غير مصرح' using errcode='42501'; end if;
   return coalesce((select jsonb_agg(x order by x->>'name') from (
     select jsonb_build_object('id',s.id,'name',s.full_name,'section',(select se.name from enrollments e join sections se on se.id=e.section_id where e.student_id=s.id and e.status='active' order by e.created_at desc limit 1)) x
     from students s where s.school_id=_school and coalesce(s.status,'active')='active' and (q is null or s.full_name ilike '%'||q||'%' or coalesce(s.national_id,'') like q||'%')

@@ -37,7 +37,7 @@ declare co record; r jsonb; begin
       'نتائج ظاهرة', (select count(*) from homework_grades g where g.homework_id=h.id and g.published_at is not null)) x
       from homework h where h.course_id=_course and hw_staff(h.id) order by h.due_at) q;
   elsif _kind='submissions' then
-    select coalesce(jsonb_agg(x), '[]') into r from (select jsonb_build_object('ا��واجب', h.title, 'الطالب', st.full_name, 'المحاولة', a.attempt_no, 'النوع', case a.kind when 'paper' then 'ورقي' else 'إلكتروني' end,
+    select coalesce(jsonb_agg(x), '[]') into r from (select jsonb_build_object('الواجب', h.title, 'الطالب', st.full_name, 'المحاولة', a.attempt_no, 'النوع', case a.kind when 'paper' then 'ورقي' else 'إلكتروني' end,
       'وقت التسليم', to_char(a.submitted_at at time zone 'Asia/Riyadh', 'YYYY-MM-DD HH24:MI'), 'الموعد المطبق', to_char(a.due_applied at time zone 'Asia/Riyadh', 'YYYY-MM-DD HH24:MI'), 'متأخر', case when a.is_late then 'نعم' else 'لا' end) x
       from homework_attempts a join homework h on h.id=a.homework_id join students st on st.id=a.student_id
       where h.course_id=_course and hw_staff(h.id) order by h.due_at, st.full_name, a.attempt_no) q;

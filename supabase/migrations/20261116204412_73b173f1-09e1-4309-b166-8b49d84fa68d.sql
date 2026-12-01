@@ -91,7 +91,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  '{"create":["supervisor","principal","dept_head"],"approve":"principal","sections":[
   {"title":"الاجتماع","fields":[{"key":"meeting_kind","label":"نوع الاجتماع","type":"select","required":true,"options":["اجتماع مدرسي","اجتماع إشرافي","مجتمع تعلم","اجتماع المجموعة"],"help":"محاضر المجموعة يعتمدها المالك أو مفوّضه"},{"key":"held_at","label":"وقت الانعقاد","type":"datetime","required":true},{"key":"attendees","label":"الحضور","type":"textarea","required":true}]},
   {"title":"المحضر","fields":[{"key":"items","label":"البنود","type":"textarea","required":true},{"key":"decisions","label":"القرارات","type":"textarea","required":true}]}]}',
- '{"create":"��لمحرر (مشرف أو مدير أو رئيس قسم)","review":"رئيس القسم يراجع أو يحرر","approve":"المدير داخل فرعه؛ المالك أو مفوّضه لمحاضر المجموعة","view":"الأعضاء"}',
+ '{"create":"المحرر (مشرف أو مدير أو رئيس قسم)","review":"رئيس القسم يراجع أو يحرر","approve":"المدير داخل فرعه؛ المالك أو مفوّضه لمحاضر المجموعة","view":"الأعضاء"}',
  'لا يعتمد المحرّر محضره، ورئيس القسم لا يعتمد إلا بتفويض صريح','محضر معتمد'),
 ('periodic_report','التقرير الإشرافي الدوري','تقرير فترة مبني على السجلات المعتمدة فقط','report',false,
  '{"create":["supervisor"],"approve":"principal","sections":[
@@ -101,7 +101,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  'لا يُعدّ الشيء نفسه مرتين','تقرير معتمد'),
 ('bulletin','النشرة التربوية','محتوى توعوي مستقل عن التقرير الدوري','bulletin',false,
  '{"create":["supervisor"],"approve":"principal","sections":[
-  {"title":"النشرة","fields":[{"key":"title","label":"العنوان","type":"text","required":true},{"key":"audience","label":"الجمهور","type":"select","required":true,"options":["المعلمون المسندون","القسم","الفرع"]},{"key":"body","label":"المحتوى","type":"textarea","required":true},{"key":"references","label":"المراجع","type":"textarea"}]}]}',
+  {"title":"النشرة","fields":[{"key":"title","label":"العنوان","type":"text","required":true},{"key":"audience","label":"الجمهور","type":"select","required":true,"options":["المعلمون المسندون","القسم","الفرع"]},{"key":"body","label":"المحتوى","type":"textarea","required":true},{"key":"references","label":"المر��جع","type":"textarea"}]}]}',
  '{"create":"المشرف","review":"المدير","approve":"المدير قبل النشر","view":"الجمهور المحدد"}',
  'لا تُنشر قبل الاعتماد','نشرة معتمدة'),
 ('portfolio','ملخص ملف إنجاز المعلم','روابط لسجلات المعلم الأصلية دون نسخها','portfolio',false,

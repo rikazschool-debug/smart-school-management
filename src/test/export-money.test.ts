@@ -12,7 +12,7 @@ describe("Excel money cells", () => {
     expect(moneyValue("1095541038")).toBeNull();
   });
   it("writes money as a numeric cell", () => {
-    const ws = buildSheet({ title: "t", filters: [] }, ["a", "b"], [["0551234567", "٥٬٠��٠٫٠٠ ر.س"]]);
+    const ws = buildSheet({ title: "t", filters: [] }, ["a", "b"], [["0551234567", "٥٬٠٠٠٫٠٠ ر.س"]]);
     const cells = Object.values(ws).filter((c: any) => c && c.t) as any[];
     expect(cells.some((c) => c.t === "n" && c.v === 5000)).toBe(true);
     expect(cells.some((c) => c.t === "s" && c.v === "0551234567")).toBe(true);
