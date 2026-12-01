@@ -75,7 +75,7 @@ try {
 
   const l = await owner.c.rpc("api_key_save", { _org: org, _id: null, _p: { ...p, name: "مفتاح إنتاج", env: "live" }, _reason: null });
   const lsec = (l.data as any)?.secret as string, lid = (l.data as any)?.key?.id;
-  const body = { school_id: A, external_id: "ext-2", student_name: "متقدم حقي��ي تجريبي", guardian_phone: "0553334444" };
+  const body = { school_id: A, external_id: "ext-2", student_name: "متقدم حقيقي تجريبي", guardian_phone: "0553334444" };
   const c1 = await call(lsec, "POST", ["admissions"], {}, body, "idem-adm-0001");
   const c2 = await call(lsec, "POST", ["admissions"], {}, body, "idem-adm-0001");
   const c3 = await call(lsec, "POST", ["admissions"], {}, { ...body, student_name: "آخر" }, "idem-adm-0001");

@@ -78,7 +78,7 @@ async function main() {
   const dm2 = await sa.c.rpc("start_direct_conversation", { _school: S, _other: pr.id }); const conv2 = (typeof dm2.data === "string" ? dm2.data : dm2.data?.[0]?.id ?? dm2.data?.id) as string;
   const cid = crypto.randomUUID();
   await sa.c.rpc("send_message", { _conv: conv2, _body: "السلام عليكم", _client_id: cid, _reply_to: null, _files: [] });
-  await sa.c.rpc("send_message", { _conv: conv2, _body: "السلام عليكم", _client_id: cid, _reply_to: null, _files: [] }); // retry same client id
+  await sa.c.rpc("send_message", { _conv: conv2, _body: "��لسلام عليكم", _client_id: cid, _reply_to: null, _files: [] }); // retry same client id
   const m2 = ((await sa.c.rpc("conv_messages", { _conv: conv2, _before: null, _limit: 50 })).data ?? []) as any[];
   const autos = m2.filter((m) => m.kind === "auto");
   ok("17 welcome reply sent once on a new private chat (retry does not duplicate)", autos.length === 1, `autos=${autos.length}`);

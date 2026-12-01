@@ -35,7 +35,7 @@ async def main():
         await (start if await start.count() else host.get_by_role("button", name="انضمام")).click()
         await host.wait_for_timeout(3000)
         if await host.get_by_role("button", name="انضمام").count(): await host.get_by_role("button", name="انضمام").click()
-        await host.get_by_role("button", name="مغادرة").wait_for(timeout=40000)
+        await host.get_by_role("button", name="مغاد��ة").wait_for(timeout=40000)
         await t.goto(ROOM); await t.get_by_role("button", name="انضمام").click(timeout=40000)
         await t.get_by_role("button", name="مغادرة").wait_for(timeout=40000)
         check("1 host and invited participant joined from two separate browsers", True)

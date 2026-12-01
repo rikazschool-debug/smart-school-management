@@ -25,7 +25,7 @@ const can = async (c: any, school: string, sec: string, act: string) => (await c
 try {
   const owner = await user("owner"), owner2 = await user("owner2"), m = await user("maint"), f = await user("follow"), tro = await user("transport"), prin = await user("principal"), st = await user("student");
   const { data: org } = await owner.c.rpc("create_organization", { _org_name: "مؤسسة ص", _school_name: "فرع أ" }); orgs.push(org);
-  const { data: org2 } = await owner2.c.rpc("create_organization", { _org_name: "مؤسسة صب", _school_name: "فرع خ" }); orgs.push(org2);
+  const { data: org2 } = await owner2.c.rpc("create_organization", { _org_name: "م��سسة صب", _school_name: "فرع خ" }); orgs.push(org2);
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
   const B = (await admin.from("schools").insert({ org_id: org, name: "فرع ب" }).select("id").single()).data!.id; tr.addSchool(B);
   const X = (await admin.from("schools").select("id").eq("org_id", org2).single()).data!.id; tr.addSchool(X);

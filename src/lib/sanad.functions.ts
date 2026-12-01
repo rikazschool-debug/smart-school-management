@@ -70,7 +70,7 @@ export const askSanad = createServerFn({ method: "POST" })
       // family totals are sums of the server balances of each child, never recomputed from fees
       return { data: { children: rows, family_total: { children: rows.length, this_year_net: t("this_year_net"), this_year_paid: t("this_year_paid"), this_year_remaining: t("this_year_remaining"), previous_due: t("previous_due"), total_due: t("total_due"), credit_available: t("credit_available"), overdue: t("overdue") } }, error: null, count: rows.length };
     };
-    const STOP = new Set(["كم", "رسوم", "رصيد", "متبقي", "المتبقي", "مسدد", "المسدد", "الطالب", "الطالبه", "ما", "هل", "على", "علي", "في", "من", "عن", "لـ", "حساب", "سداد", "مستحقات", "الرسوم"]);
+    const STOP = new Set(["كم", "رسوم", "رصيد", "متبقي", "المتبقي", "مسدد", "المسدد", "الطالب", "الطالبه", "ما", "هل", "على", "علي", "في", "من", "عن", "لـ", "حساب", "سداد", "مستحقا��", "الرسوم"]);
     const STOP2 = new Set(["اي", "مرحله", "المرحله", "صف", "الصف", "شعبه", "الشعبه", "فصل", "الفصل", "يدرس", "تدرس", "هو", "هي", "له", "لها", "كذلك", "وما", "وكم", "العام", "عام", "السابق", "الحالي", "الماضي", "خصم", "الخصم", "الخصومات", "خصومات", "الاخوه", "اخوه", "النقل", "نقل", "الباص", "سند", "سندات", "القبض", "كشف", "اخر", "اخري", "عمليه", "تاريخ", "تواريخ", "الاستحقاق", "متاخرات", "المتاخرات", "دائن", "الدائن", "مدين", "المدفوع", "دفع", "كامل", "التفاصيل", "تفاصيل", "ابني", "ابنتي", "ابنائي", "عندي", "عليه", "عليها", "طلاب", "الطلاب", "كل", "الف"]);
     const toks = (t: string) => norm(t).split(/\s+/).filter((w) => w.length >= 2 && !/^\d/.test(w) && !STOP.has(w) && !STOP2.has(w));
     let tokens: string[] = [];
@@ -199,7 +199,7 @@ ${JSON.stringify(facts).slice(0, 30000)}`;
     if (!res.ok) {
       const detail = await res.text().catch(() => "");
       console.error("sanad gemini HTTP", res.status, detail.slice(0, 300));
-      if (res.status === 429 && /quota/i.test(detail)) return { error: "انتهت حصة الاستخدام المتاحة لمفتاح Gemini حاليًا؛ حاول لاحقًا أو ارفع حد الاستخدام من حساب Google AI Studio" };
+      if (res.status === 429 && /quota/i.test(detail)) return { error: "انتهت حصة الاستخدام المتاحة لمفتاح Gemini حاليًا؛ حاول لا��قًا أو ارفع حد الاستخدام من حساب Google AI Studio" };
       return { error: [429, 503].includes(res.status) ? "خدمة الذكاء الاصطناعي مزدحمة الآن، حاول بعد دقيقة" : res.status === 403 || res.status === 401 ? "مفتاح Gemini غير صالح أو بلا صلاحية" : "تعذر الوصول إلى المساعد" };
     }
     const j = (await res.json()) as { candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] } }[] };

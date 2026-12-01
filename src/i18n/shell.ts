@@ -32,7 +32,7 @@ export const shellEn: Dict = {
   // support tabs
   "الملخص": "Summary", "تذاكري": "My tickets", "المسندة إليّ": "Assigned to me", "أتابعها": "Following", "طلبات الإفادة": "Info requests", "التذاكر": "Tickets", "واتساب": "WhatsApp", "الإعدادات والتصنيفات": "Settings & categories",
   // sub menus
-  "طلبات الاحتياج": "Needs requests", "العهد": "Custodies", "تسجيل المشتريات": "Record purchases", "الفواتير المسجلة": "Recorded invoices", "الطلبات": "Requests", "الأرشيف": "Archive",
+  "طلبات الاحتياج": "Needs requests", "العهد": "Custodies", "تسجيل المشتريات": "Record purchases", "الفواتير المسجلة": "Recorded invoices", "الطل��ات": "Requests", "الأرشيف": "Archive",
   "طلبات القبول": "Applications", "الإعدادات والربط (WordPress)": "Settings & WordPress link", "تقويم الأنشطة": "Activities calendar", "الفعاليات العامة": "Public events", "الرحلات المدرسية": "School trips",
   "الدورات": "Courses", "طلبات المشاركة": "Participation requests", "إعدادات النماذج": "Form settings", "الملخص والمؤشرات": "Summary & indicators", "تقييمات أولياء الأمور": "Guardian ratings",
   "التقييم الشهري": "Monthly evaluation", "النماذج والإعدادات": "Forms & settings", "المجتمع المهني": "Professional community", "المكتبة الرقمية": "Digital library",
@@ -115,7 +115,7 @@ export const shellEn: Dict = {
   "ما واجباتي المفتوحة؟": "What are my open assignments?", "كم طالبًا في شعبي؟": "How many students are in my sections?", "ما واجباتي القادمة؟": "What are my upcoming assignments?", "ما درجاتي الأخيرة؟": "What are my latest grades?",
   // people picker / owner portal / files
   "مالك المؤسسة": "Organization owner", "وكيل": "Vice principal", "رئيس قسم": "Department head", "مشرف تربوي": "Supervisor", "معلم": "Teacher", "طالب": "Student", "ولي أمر": "Guardian", "مرشد": "Counselor", "التوجيه الصحي ": "School nurse", "الأمن": "Security",
-  "الأشخاص": "People", "اختر الفرع أولًا.": "Choose a branch first.", "الاسم أو الرقم ا��وظيفي": "Name or employee number", "اكتب أول أحرف الاسم": "Type the first letters of the name", "بحث في": "Search in",
+  "الأشخاص": "People", "اختر الفرع أولًا.": "Choose a branch first.", "الاسم أو الرقم الوظيفي": "Name or employee number", "اكتب أول أحرف الاسم": "Type the first letters of the name", "بحث في": "Search in",
   "الفئة": "Category", "كل الفئات": "All categories", "القسم التعليمي": "Academic department", "القسم": "Department", "كل الأقسام التعليمية": "All academic departments", "كل الأقسام": "All departments",
   "المسمى الوظيفي": "Job title", "كل المسميات الوظيفية": "All job titles", "المرحلة التعليمية": "Education stage", "كل المراحل التعليمية": "All stages", "الفرع": "Branch", "كل الفروع": "All branches",
   "المختارون": "Selected", "غير متاح ضمن النطاق": "Not available in scope", "إزالة": "Remove", "لا يوجد أشخاص مطابقون ضمن صلاحيتك": "No matching people within your permissions",

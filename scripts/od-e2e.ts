@@ -57,7 +57,7 @@ try {
   check("16 principal sees contractor of own branch only", pc.length === 1 && pc[0].id === C1.data, pc);
   await owner.rpc("perm_override_set", { _org: org, _user: id.p1, _section: "org_docs", _action: "edit", _effect: "grant", _scope: "branch", _reason: "اختبار الوثائق" });
   check("17 edit on one branch cannot edit a two-branch contractor", !!(await p1.rpc("od_save_contractor", { _org: org, _p: { id: C1.data, name: "x", service: "المقصف", school_ids: [S1, S2] } })).error);
-  check("18 principal with edit updates own-branch doc", !(await p1.rpc("od_save_doc", { _org: org, _p: { id: D1.data, kind: "ترخيص تعليمي", name: "ترخيص الأولى المحدث", school_id: S1 } })).error);
+  check("18 principal with edit updates own-branch doc", !(await p1.rpc("od_save_doc", { _org: org, _p: { id: D1.data, kind: "ترخيص تعليمي", name: "ت��خيص الأولى المحدث", school_id: S1 } })).error);
   check("19 cannot move a doc to another branch", !!(await p1.rpc("od_save_doc", { _org: org, _p: { id: D1.data, kind: "ترخيص تعليمي", name: "x", school_id: S2 } })).error);
   check("20 no direct table read", ((await p1.from("org_docs" as any).select("id")).data ?? []).length === 0);
 } finally {
