@@ -64,7 +64,7 @@ BEGIN
   IF NOT FOUND THEN RAISE EXCEPTION 'المؤسسة غير موجودة'; END IF;
   IF _owner IS NULL THEN RETURN; END IF;
   IF NOT EXISTS (SELECT 1 FROM memberships WHERE org_id = _org AND user_id = _owner AND role = 'org_owner') THEN RAISE EXCEPTION 'هذا الشخص ليس مالك المؤسسة'; END IF;
-  IF length(trim(coalesce(_owner_name,''))) < 2 OR length(_owner_name) > 120 THEN RAISE EXCEPTION 'اسم الما��ك مطلوب'; END IF;
+  IF length(trim(coalesce(_owner_name,''))) < 2 OR length(_owner_name) > 120 THEN RAISE EXCEPTION 'اسم المالك مطلوب'; END IF;
   IF _nid IS NOT NULL AND trim(_nid) <> '' AND (n IS NULL OR n !~ '^[12]\d{9}$') THEN RAISE EXCEPTION 'رقم الهوية أو الإقامة يجب أن يكون 10 أرقام ويبدأ بـ1 أو 2'; END IF;
   IF _phone IS NOT NULL AND trim(_phone) <> '' AND ph IS NULL THEN RAISE EXCEPTION 'رقم الجوال غير صحيح'; END IF;
   IF n IS NOT NULL AND (

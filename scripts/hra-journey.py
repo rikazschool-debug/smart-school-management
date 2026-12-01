@@ -22,7 +22,7 @@ async def main():
         check("1 owner: empty shifts state", await o.get_by_text("لا توجد ورديات").count() >= 1)
         await o.get_by_label("الاسم", exact=True).fill("صباحية"); await o.get_by_label("البداية").fill("07:00"); await o.get_by_label("النهاية").fill("14:00")
         await o.get_by_role("button", name="إضافة وردية").click(); await o.wait_for_timeout(2000)
-        check("2 missing grace/break refused", await o.get_by_text("لا توجد قيم افتراضية").count() >= 1)
+        check("2 missing grace/break refused", await o.get_by_text("ل�� توجد قيم افتراضية").count() >= 1)
         await o.get_by_label("سماح الدخول (د)").fill("10"); await o.get_by_label("سماح الخروج (د)").fill("10"); await o.get_by_label("الراحة (د)").fill("30")
         await o.get_by_role("button", name="إضافة وردية").click(); await o.wait_for_timeout(2500)
         await o.get_by_label("الوردية", exact=True).select_option(label="صباحية"); await o.get_by_label("من", exact=True).fill("2026-10-01")

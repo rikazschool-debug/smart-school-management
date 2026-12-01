@@ -31,7 +31,7 @@ async function mk(tag: string, name: string) {
   const r = await admin.auth.admin.createUser({ email, password: pw, email_confirm: true, user_metadata: { full_name: name } }); if (r.error) throw r.error;
   users.push(r.data.user.id); await admin.from("profiles").update({ full_name: name }).eq("id", r.data.user.id); return { email, id: r.data.user.id };
 }
-const owner = await mk("owner", "مدير نظام تجريبي");
+const owner = await mk("owner", "مد��ر نظام تجريبي");
 const c = createClient(URL, PK, { auth: { persistSession: false }, global: { fetch: shim(PK) as any } });
 await c.auth.signInWithPassword({ email: owner.email, password: pw });
 const org = (await c.rpc("create_organization", { _org_name: "مجموعة شاشات D", _school_name: "فرع الشاشات D" })).data;

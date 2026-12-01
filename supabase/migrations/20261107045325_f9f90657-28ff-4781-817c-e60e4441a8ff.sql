@@ -127,7 +127,7 @@ declare d org_docs; sch uuid := nullif(_p->>'school_id','')::uuid; sc uuid[]; fi
   sc := case when sch is null then '{}'::uuid[] else array[sch] end;
   if sch is not null and not exists(select 1 from schools where id=sch and org_id=_org) then raise exception 'المدرسة خارج المجموعة'; end if;
   if length(trim(coalesce(_p->>'name',''))) < 2 or length(trim(coalesce(_p->>'kind',''))) < 2 then raise exception 'اكتب نوع الوثيقة واسمها'; end if;
-  if (_p->>'issued_on') is not null and (_p->>'expires_on') is not null and (_p->>'expires_on')::date < (_p->>'issued_on')::date then raise exception 'تاريخ الانتهاء ق��ل تاريخ الإصدار'; end if;
+  if (_p->>'issued_on') is not null and (_p->>'expires_on') is not null and (_p->>'expires_on')::date < (_p->>'issued_on')::date then raise exception 'تاريخ الانتهاء قبل تاريخ الإصدار'; end if;
   if nullif(_p->>'id','') is null then
     if not _od_ok(_org, sc, 'create', false) then raise exception 'لا تملك صلاحية الإضافة' using errcode='42501'; end if;
     perform _od_claim(_org, fid);

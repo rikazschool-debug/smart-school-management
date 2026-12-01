@@ -97,7 +97,7 @@ describe("validation rules (import and single add)", () => {
     expect(r.existingId).toBe("OLD"); expect(r.errors).toEqual([]);
   });
   it("section number is never mapped to a letter automatically; an explicit choice is required", () => {
-    const l2: Lookups = { ...empty, sections: new Map([["الاول|ب", { id: "SB", year_id: "Y", capacity: null, used: 0 }]]) };
+    const l2: Lookups = { ...empty, sections: new Map([["الا��ل|ب", { id: "SB", year_id: "Y", capacity: null, used: 0 }]]) };
     const row = raw({ full_name: "أ", national_id: "1000000021", grade: "الأول", section: "2" });
     const before = validate("students", [row], l2)[0]!;
     expect(before.section).toBeUndefined(); expect(before.unmatchedSection?.key).toBe("الاول|2"); expect(before.errors.join()).toMatch(/اختر الشعبة/);

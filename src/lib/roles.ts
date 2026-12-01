@@ -278,7 +278,7 @@ export function scheduleTabs(role: Role): ScheduleTab[] {
   return [];
 }
 export function scheduleLabel(role: Role) {
-  return canEditSchedule(role) || role === "vice_principal" ? tl("الجد��ل المدرسي") : tl("جدولي");
+  return canEditSchedule(role) || role === "vice_principal" ? tl("الجدول المدرسي") : tl("جدولي");
 }
 
 /** Card/camera/name check-in is for the gate account only (mirrors att_scanner). */

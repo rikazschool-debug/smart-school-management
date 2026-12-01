@@ -1,7 +1,7 @@
 create or replace function public._perm_catalog_v14()
 returns jsonb language sql stable security definer set search_path = public as $$
   select jsonb_set(b, '{sections}', (b->'sections') || jsonb_build_array(
-    jsonb_build_object('key','people_staff','label','الكادر التعليمي وال��داري','parent','school_admin',
+    jsonb_build_object('key','people_staff','label','الكادر التعليمي والإداري','parent','school_admin',
       'actions',jsonb_build_array('view','edit'),'scopes',jsonb_build_array('branch','org'),
       'labels',jsonb_build_object('view','عرض دليل الكادر وسجلات المعلمين وتصديرها','edit','إضافة سجلات المعلمين وتعديلها وحذفها')),
     jsonb_build_object('key','people_family','label','أولياء الأمور والطلاب','parent','school_admin',

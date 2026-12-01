@@ -134,7 +134,7 @@ try {
     const a2 = check("payment cancelled: principal without finance permission not notified and the skip is logged",
       (await notes(pr.id, "أُلغيت دفعة-مدير")).length === 0 && (await skips(rp)).some((s) => s.reason === "not_allowed:principal"), await skips(rp));
     if (a1 && a2) passedEvents.push("fin.payment.cancelled");
-    if (check("adjustment: condition on operation type → only the manual edit", once(await notes(acc.id, "تعديل خصم يدوي")))) passedEvents.push("fin.discount.applied");
+    if (check("adjustment: condition on operation type �� only the manual edit", once(await notes(acc.id, "تعديل خصم يدوي")))) passedEvents.push("fin.discount.applied");
     const own = ((await admin.from("notifications").select("dedupe_key").eq("user_id", owner.id).like("dedupe_key", "sf_adm:%")).data ?? []).length;
     check("existing owner alert from the finance service still arrives exactly as before (no automation duplicate)", own >= 2 && (await notes(owner.id)).length === 0, own);
     check("no balance or payment record was changed by automation", ((await admin.from("sf_collections").select("id").eq("school_id", S)).data ?? []).length === 0);

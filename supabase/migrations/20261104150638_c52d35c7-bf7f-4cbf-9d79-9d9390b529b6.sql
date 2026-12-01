@@ -93,7 +93,7 @@ begin
       jsonb_build_object('code','v5','text','توثيق السجلات والتقارير','desc','دقة وجودة المل��ات والسجلات والتقارير','na',true)),'published',now());
   end if;
   if not exists(select 1 from ev_forms where org_id=_org and kind='monthly' and role_key='supervisor') then
-    insert into ev_forms(org_id,kind,role_key,version,title,items,status,published_at) values(_org,'monthly','supervisor',1,'التقييم الشهري — المشرف التربوي', jsonb_build_array(
+    insert into ev_forms(org_id,kind,role_key,version,title,items,status,published_at) values(_org,'monthly','supervisor',1,'التقييم الشهري ��� المشرف التربوي', jsonb_build_array(
       jsonb_build_object('code','s1','text','متابعة أداء المعلمين','desc','الالتزام بالزيارات ودقة رصد الأداء','na',true),
       jsonb_build_object('code','s2','text','التطوير والتدريب المهني','desc','معالجة الاحتياجات المهنية','na',true),
       jsonb_build_object('code','s3','text','تحليل النتائج','desc','وضع خطط علاجية واضحة','na',true),

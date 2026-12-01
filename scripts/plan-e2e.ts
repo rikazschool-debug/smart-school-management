@@ -39,7 +39,7 @@ const iso = (min: number) => new Date(Date.now() + min * 60000).toISOString();
 async function main() {
   const owner = await user("owner", "مالك الاختبارات"), t1 = await user("t1", "أ. نورة المعلمة"), t2 = await user("t2", "أ. هند معلمة أخرى");
   const s1 = await user("s1", "سارة المستهدفة"), s2 = await user("s2", "ليان غير المستهدفة"), s3 = await user("s3", "جود الشعبة ب"), g1 = await user("g1", "ولي أمر سارة"), g2 = await user("g2", "ولي أمر ليان");
-  const org = must(await owner.c.rpc("create_organization", { _org_name: `مؤسسة اختبا��ات ${run}`, _school_name: "فرع الاختبارات" }), "org") as string;
+  const org = must(await owner.c.rpc("create_organization", { _org_name: `مؤسسة اختبارات ${run}`, _school_name: "فرع الاختبارات" }), "org") as string;
   const S = must(await owner.c.from("schools").select("id").eq("org_id", org).single(), "school")!.id;
   const ins = async (t: string, v: any) => must(await (["teachers","students","guardians","enrollments"].includes(t) ? admin : owner.c).from(t).insert({ ...v, school_id: S }).select().single(), t) as any;
   const year = await ins("academic_years", { name: "1448/1449", start_date: "2026-08-20", end_date: "2027-06-10", is_current: true });
@@ -77,7 +77,7 @@ async function main() {
   check("draft status stored", r.status === "draft");
   const goal = { skill: "جمع الكسور", baseline: "1 من 5", target: "4 من 5", mastery: "4 من 5 مرتين", activity: "تدريب موجه", strategy: "", resources: "", owner: "معلم المقرر", start: "2026-11-16", review: "2026-11-30", end: "2026-12-14", verify: "اختبار قصير", evidence: "" };
   const plan = { skills: ["جمع الكسور"], unit: "الكسور", strengths: "يتقن الضرب", evidence: ["diagnostic"], baseline: { type: "count", score: "1", total: "5" }, notes: "", goal_details: [goal] };
-  const incomplete = await t1.c.rpc("edu_save", { _school: S, _id: id, _rev: r.rev, _p: P({ status: "ready", description: "يخطئ في توحيد المقامات", goals: ["يجمع كسرين"], plan: { ...plan, goal_details: [{ ...goal, mastery: "" }] } }) });
+  const incomplete = await t1.c.rpc("edu_save", { _school: S, _id: id, _rev: r.rev, _p: P({ status: "ready", description: "يخطئ ��ي توحيد المقامات", goals: ["يجمع كسرين"], plan: { ...plan, goal_details: [{ ...goal, mastery: "" }] } }) });
   check("ready refused when a goal lacks mastery criterion", !!incomplete.error, incomplete.error);
   const over = await t1.c.rpc("edu_save", { _school: S, _id: id, _rev: r.rev, _p: P({ description: "x", plan: { baseline: { type: "count", score: "6", total: "5" } } }) });
   check("baseline correct > total refused", !!over.error);

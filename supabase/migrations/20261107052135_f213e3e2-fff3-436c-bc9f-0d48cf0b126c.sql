@@ -374,7 +374,7 @@ declare v gv_visits; side text; mgr boolean; rec boolean; d date; t time; why te
     return _gv_row(v, 'full');
   elsif _action = 'host' then
     if not mgr or v.status not in ('pending','proposed','confirmed') then raise exception 'لا يمكن تغيير المسؤول الآن'; end if;
-    if host is null or not _gv_host_ok(v.school_id, host) then raise exception 'اختر موظفًا من المدرسة'; end if;
+    if host is null or not _gv_host_ok(v.school_id, host) then raise exception 'اخ��ر موظفًا من المدرسة'; end if;
     update gv_visits set host_id=host, rev=rev+1, updated_at=now() where id=v.id returning * into v;
     perform _gv_log(v.id, 'host', jsonb_build_object('host_id',host), true);
     if v.status='confirmed' then perform _notify(host, v.school_id, 'visit', 'أُسندت إليك زيارة ولي أمر', (select full_name from students where id=v.student_id), '/app/family-visits?v='||v.id, 'gv:'||v.id||':'||v.rev); end if;

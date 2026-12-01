@@ -60,7 +60,7 @@ describe("role rules", () => {
     expect(NAV_BY_ROLE.nurse).toEqual(["home", "health", "admin", "duties", "meetings", "events", "communication", "notifications", "family_visits", "collaboration"]);
     expect(NAV_BY_ROLE.security).toEqual(["home", "attendance", "station", "admin", "duties", "meetings", "events", "communication", "notifications", "family_visits", "collaboration"]);
   });
-  it("students get their own chats only �� no circulars, groups or management; class groups live in the classroom", () => {
+  it("students get their own chats only — no circulars, groups or management; class groups live in the classroom", () => {
     expect(commTabs("student")).toEqual(["inbox", "archive"]);
     expect(commTabs("student")).not.toContain("circulars");
     expect(commTabs("student")).not.toContain("manage");

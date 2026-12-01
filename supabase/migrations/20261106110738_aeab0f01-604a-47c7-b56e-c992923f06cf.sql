@@ -118,7 +118,7 @@ declare m adm_meetings; x record; picks uuid[]; begin
   if m.scope='org' and not section_enabled(m.org_id,'comm_hub') then raise exception 'بوابة الإشعارات والاجتماعات معلّقة لهذه المؤسسة' using errcode='42501'; end if;
   if m.audience is not null then
     select coalesce(array_agg(user_id),'{}') into picks from adm_meeting_members where meeting_id=_id and via='pick';
-    if _adm_meet_fp(m.audience, picks) is distinct from m.audience_fp then raise exception 'تغيّرت قائمة المدعوين منذ المعاينة؛ أعد الم��اينة ثم أرسل'; end if;
+    if _adm_meet_fp(m.audience, picks) is distinct from m.audience_fp then raise exception 'تغيّرت قائمة المدعوين منذ المعاينة؛ أعد المعاينة ثم أرسل'; end if;
   end if;
   if not exists(select 1 from adm_meeting_members where meeting_id=_id) then raise exception 'أضف مشاركًا واحدًا على الأقل'; end if;
   update adm_meetings set status='scheduled', sent_at=now(), rev=rev + 1, updated_at=now() where id=_id;

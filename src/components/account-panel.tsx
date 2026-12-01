@@ -29,7 +29,7 @@ export function AccountPanel({ kind, id, canWrite }: { kind: "student" | "teache
   return (
     <div className="space-y-4 rounded-lg border bg-muted/20 p-4 text-sm">
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3"><span className="font-semibold">حساب الدخول</span><span className="flex shrink-0 items-center gap-1.5 rounded-md bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary"><ShieldCheck className="size-3.5" />{st.isLoading ? "…" : ACCOUNT_STATE[state] ?? state}</span></div>
-      <p className="text-xs text-muted-foreground">{kind === "student" ? "يدخل الطالب برقم هويته أو إقامته ورقمه الداخلي في C‑Smart." : "الدخول بالهوية أو الإقامة ثم رمز تحقق يصل إلى الجوال المعتمد."}</p>
+      <p className="text-xs text-muted-foreground">{kind === "student" ? "يدخل الطالب برقم هويته أو إقامته ورقمه الداخلي في C‑Smart." : "الدخول بالهوية أو الإقامة ثم رمز تحقق يصل ��لى الجوال المعتمد."}</p>
       {canWrite && state === "none" && (
         <Button size="sm" className="h-auto min-h-10 max-w-full whitespace-normal text-start" variant="outline" disabled={busy} onClick={async () => {
           setBusy(true);
