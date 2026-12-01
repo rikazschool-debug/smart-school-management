@@ -455,7 +455,7 @@ const en: Dict = {
   "المعلم": "Teacher",
   "العنوان (اختياري)": "Title (optional)",
   "مثال: مراجعة الوحدة الثانية": "Example: Unit 2 review",
-  "الموعد": "Time",
+  "المو��د": "Time",
   "المدة (دقيقة)": "Duration (minutes)",
   "يُدعى طلاب الشعبة المسجّلون تلقائيًا ويصلهم إشعار. الجلسة صوت جماعي ومشاركة شاشة؛ يبدؤها المعلم قبل الموعد بثلاثين دقيقة كحد أقصى.": "Enrolled section students are invited automatically and notified. The session is group audio and screen sharing; the teacher can start it up to thirty minutes before the scheduled time.",
   "جدولة": "Schedule",

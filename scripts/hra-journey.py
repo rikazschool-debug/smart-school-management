@@ -1,5 +1,5 @@
 # HR attendance browser journey (needs: bun scripts/hra-browser-fixture.ts setup). Owner adds shift (no defaults) and assigns →
-# employee (phone) requests a punch correction → HR approves → board shows present → HR closes the day → manager team summary → colleague blocked.
+# employee (phone) requests a punch correction → HR approves → board shows present → HR closes the day ��� manager team summary → colleague blocked.
 import asyncio, json, datetime
 from playwright.async_api import async_playwright
 B = "http://localhost:8080"; F = json.load(open("/tmp/browser/hra/fixture.json")); SH = "/tmp/browser/hra/"

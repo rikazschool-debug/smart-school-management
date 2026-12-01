@@ -109,7 +109,7 @@ create or replace function public._sf_credit_move(_student uuid,_request_key uui
  if _amount is null or _amount<=0 or _amount='NaN'::numeric or _amount<>round(_amount,2) then raise exception 'مبلغ غير صالح'; end if;
  select * into src from sf_obligations where id=_source and student_id=_student for update; if src.id is null then raise exception 'غير مصرح' using errcode='42501'; end if;
  perform _sf_guard(src.school_id,'setup');
- if _amount>(_sf_balance(src.id)->>'credit')::numeric then raise exception 'ال��بلغ يتجاوز الرصيد الدائن المتاح'; end if;
+ if _amount>(_sf_balance(src.id)->>'credit')::numeric then raise exception 'المبلغ يتجاوز الرصيد الدائن المتاح'; end if;
  if _kind='apply' then
   select * into tg from sf_obligations where id=_target and student_id=_student for update;
   if tg.id is null or tg.id=src.id or tg.status<>'pending' then raise exception 'اختر مستحقًا قائمًا للطالب'; end if;

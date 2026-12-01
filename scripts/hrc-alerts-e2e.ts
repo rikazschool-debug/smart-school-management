@@ -130,7 +130,7 @@ try {
   check("stopping alerts needs a reason", !!offNo.error, offNo.error);
   const off = await owner.c.rpc("hr_settings_set_alerts", { _org: org, _active: false, _reason: "مراجعة السياسة" });
   await setEnd(day(1)); before = (await notes(drafter)).length; await admin.from("hr_contracts").update({ status: "cancelled" }).eq("id", rn.data); await tick();
-  check("stopped alerts: nothing sent, reason kept", !off.error && (await notes(drafter)).length === before && (await owner.c.rpc("hr_settings_get", { _org: org })).data.decision_reason === "م��اجعة السياسة", off.error);
+  check("stopped alerts: nothing sent, reason kept", !off.error && (await notes(drafter)).length === before && (await owner.c.rpc("hr_settings_get", { _org: org })).data.decision_reason === "مراجعة السياسة", off.error);
 } catch (e) { bad++; console.log("FAIL crash", e); }
 finally { for (const o of orgs) await tr.purgeOrg(o).catch((e: unknown) => console.log("cleanup", e)); for (const u of tr.users) await admin.auth.admin.deleteUser(u); }
 console.log(`\n${ok} passed, ${bad} failed`); process.exit(bad ? 1 : 0);

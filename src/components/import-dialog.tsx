@@ -195,7 +195,7 @@ export function ImportButton({ kind, schoolId }: { kind: ImportKind; schoolId: s
             <div className="space-y-2">
               <p className="text-sm">المعاينة: <b>{rows.length}</b> صف — <span className="text-primary">{valid} صالح</span> · <span className="text-destructive">{rows.length - valid} به أخطاء</span></p>
               <div className="max-h-72 overflow-auto rounded-lg border">
-                <table className="w-full text-xs"><thead className="sticky top-0 bg-muted"><tr><th className="p-1.5 text-start">ا��سطر</th>{s.cols.map((c) => <th key={c.key} className="p-1.5 text-start">{c.h}</th>)}<th className="p-1.5 text-start">الحالة</th></tr></thead>
+                <table className="w-full text-xs"><thead className="sticky top-0 bg-muted"><tr><th className="p-1.5 text-start">السطر</th>{s.cols.map((c) => <th key={c.key} className="p-1.5 text-start">{c.h}</th>)}<th className="p-1.5 text-start">الحالة</th></tr></thead>
                   <tbody>{rows.map((r) => (
                     <tr key={r.line} className={`border-t ${r.errors.length ? "bg-destructive/5" : ""}`}>
                       <td className="p-1.5">{r.line}</td>{s.cols.map((c) => <td key={c.key} className="p-1.5">{String(r.data[c.key] ?? "")}</td>)}

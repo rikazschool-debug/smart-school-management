@@ -95,7 +95,7 @@ begin
     if it.id is null then code := 'item'; err := 'بند غير تابع لخطة السجل';
     elsif not exists(select 1 from public._gb_roster(_gb) x where x.student_id=sid and x.active) then code := 'student'; err := 'الطالب ليس ضمن طلاب المقرر الحاليين';
     elsif st not in ('missing','score','absent','exempt') then code := 'status'; err := 'حالة غير صالحة';
-    elsif st='score' and (sc is null or sc < 0 or sc > it.max_score) then code := 'range'; err := format('الدرجة في بند «%s» يجب أن تكون بين 0 و%s', it.name, it.max_score);
+    elsif st='score' and (sc is null or sc < 0 or sc > it.max_score) then code := 'range'; err := format('الدرجة في بند «%s» يجب أن تكون بين 0 ��%s', it.name, it.max_score);
     elsif st='exempt' and pl.exempt_policy='not_allowed' then code := 'exempt'; err := 'سياسة الخطة لا تسمح بالإعفاء';
     elsif not public._gb_window(_gb, sid) then code := 'window'; err := 'خارج موعد الرصد لهذا الطالب';
     end if;
@@ -256,7 +256,7 @@ create or replace function public.gb_submit(_gb uuid) returns void language plpg
 declare g gradebooks; miss int; u uuid; dep uuid;
 begin
   select * into g from gradebooks where id=_gb for update;
-  if not public._gb_teacher(g.course_id) then raise exception 'الإرسال لمعلم المقرر بتكليف ساري'; end if;
+  if not public._gb_teacher(g.course_id) then raise exception 'الإرسال لمعلم ال��قرر بتكليف ساري'; end if;
   if g.status not in ('draft','returned') then raise exception 'السجل ليس مسودة أو معادًا'; end if;
   select count(*) into miss from public._gb_roster(_gb) x cross join grade_plan_items i
     left join gradebook_entries e on e.gradebook_id=_gb and e.student_id=x.student_id and e.item_id=i.id

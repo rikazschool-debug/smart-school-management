@@ -62,7 +62,7 @@ async function setup() {
   const g = await ins("guardians", { full_name: "أبو سعد", email: gu.email });
   await admin.from("guardians").update({ user_id: gu.id }).eq("id", g.id);
   for (const s of st.slice(0, 2)) await admin.from("student_guardians").insert({ school_id: S, student_id: s.id, guardian_id: g.id, relationship: "أب", can_follow: true, verified: true });
-  const t = await ins("teachers", { full_name: "أ. نورة المعلمة", email: te.email, department_id: dep.id });
+  const t = await ins("teachers", { full_name: "أ. ن��رة المعلمة", email: te.email, department_id: dep.id });
   await admin.from("teachers").update({ user_id: te.id }).eq("id", t.id);
   await admin.from("teacher_assignments").insert({ school_id: S, course_id: course.id, teacher_id: t.id, start_date: day(-30), status: "approved" });
   for (const [u, role, d] of [[te, "teacher", null], [dh, "dept_head", dep.id], [pr, "principal", null], [gu, "guardian", null], [stu, "student", null]] as const)
