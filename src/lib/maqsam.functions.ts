@@ -125,7 +125,7 @@ export const mqSaveCreds = createServerFn({ method: "POST" })
       catch (e) { return { ok: false, error: (e instanceof Error ? e.message : "خطأ") + " — بقي الربط السابق كما هو" }; }
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       const r = await supabaseAdmin.rpc("_mq_creds_base" as never, { _org: data.orgId, _base: nb, _user: context.userId } as never);
-      if (r.error || r.data !== true) return { ok: false, error: "تعذّر حفظ ال��بط" };
+      if (r.error || r.data !== true) return { ok: false, error: "تعذّر حفظ الربط" };
       return { ok: true, kept: true };
     }
     if (!data.keyId || !data.secret) return { ok: false, error: "أدخل رقم المفتاح وكلمة المرور معًا" };

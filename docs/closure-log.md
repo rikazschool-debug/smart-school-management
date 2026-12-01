@@ -140,7 +140,7 @@ Updated: 2026-11-01.
 - Verification: latest preview build OK; 36/36 tests passed (employee opening/selection, HR field rules, role rules). Browser /app/hr redirected to /auth with no page errors; authenticated desktop/mobile visual acceptance remains blocked, not completed.
 
 ## 2026-11-11 — التفويض الفعلي للأقسام (prompt-334/335)
-- عشرون قسمًا فرعيًا بإجراءات مستقلة؛ شجرة الأدوار والأ��خاص وصفحات العرض/الإجراءات متصلة بفحص التفويض، دون تغيير موظفين حقيقيين.
+- عشرون قسمًا فرعيًا بإجراءات مستقلة؛ شجرة الأدوار والأشخاص وصفحات العرض/الإجراءات متصلة بفحص التفويض، دون تغيير موظفين حقيقيين.
 - workspace-perm-e2e: 36/36؛ base-tools: 23/23؛ scope: 37/37؛ admin: 51/51؛ timetable: 31/31؛ unit: 11/11.
 - المتصفح: حفظ دور من الشجرة، إسناده لحساب اختبار، إنشاء سنة دراسية وقراءتها؛ فحص الجوال ضمن الجولة النهائية. سجلات الاختبار في /tmp/browser/ws334.
 - فحص RLS العام كشف بطء قراءة بعض حصص الجدول؛ أضيف حد تنفيذ يمنع توسيع استعلام التحقق المتكرر دون تغيير نطاق البيانات، وتُراجع نتيجة الإعادة النهائية.
@@ -395,7 +395,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 ## جولة إغلاق الواجبات والاختبارات بعد التبسيط (2026-11-02)
 - خادم: scripts/hw-closure-e2e.ts — 29/29 (وكيل، تعارض نسخ، عدم تكرار السجل/الإشعار، انتهاء التكليف، إظهار التصحيحات القديمة، أرشيف الدرجات، مراجعة set_homework_kind وhomework_list).
 - متصفح: /tmp/browser/hw/closure.py — 22/22 (وكيل، نافذتان فعليتان، إظهار فردي/جماعي بمعاينة، Excel/PDF للمراقب والأسرة).
-- تغييرات: revealed_by/revealed_at في homework_grades؛ حدث legacy_revealed؛ إزالة اطلاع الطالب/ولي الأمر المباشر على grade_results؛ تصدير Excel/PDF للواجبات؛ إبقاء إدخال المعلم عند التعارض؛ عبارات «ظاهرة» بدل «منشورة».
+- تغييرات: revealed_by/revealed_at في homework_grades؛ حدث legacy_revealed؛ إزالة اطلاع الطالب/ولي الأمر المباشر على grade_results؛ تصدير Excel/PDF ل��واجبات؛ إبقاء إدخال المعلم عند التعارض؛ عبارات «ظاهرة» بدل «منشورة».
 - مراجعة التنبيهين: set_homework_kind — معلم المقرر الساري فقط؛ رُفض لمعلم آخر ومؤسسة أخرى وطالب ووكيل وقيمة غير صالحة. homework_list — مقيدة بـhw_staff؛ لا صفوف لطالب أو معلم غير مكلف أو مؤسسة أخرى؛ لا تعيد درجات فردية. الحكم خاص بهاتين؛ التنبيهات الأقدم «لم تُراجع».
 - لم يُختبر: PDF متعدد الصفحات لتقارير الواجبات، الأجهزة الحقيقية.
 
@@ -870,7 +870,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - الاستيراد: عمود الاسم المعروض (معلمون/طلاب/أولياء أمور) والتصنيف + الاسم المعروض (الموارد البشرية) في القوالب والمعاينة وتقرير النتائج؛ اختبارات الوحدة 28/28؛ لم يُجرَّب رفع ملف في المتصفح.
 
 ## 2026-11-08 — الإيقاف الجماعي
-- pp_bulk: account_off/on = هذه المدرسة وهذه الصفة فقط؛ org_login_off/on = كل عضويات الشخص في المؤسسة (الإعادة تفتح فقط ما أوقفه هذا الإجراء عبر access_audit). pp_access_preview يعرض الأثر في نافذة التأكيد. my_access_paused يعرض «وصولك موقوف حاليًا». الأدلة: people2-e2e 55/55، people-journey 23/23، people-suspend-journey 7/7.
+- pp_bulk: account_off/on = هذه المدرسة وهذه الصفة فقط؛ org_login_off/on = كل عضويات الشخص في المؤسسة (الإعادة تفتح فقط ما أوقفه هذا الإجراء عبر access_audit). pp_access_preview يعرض الأثر في ن��فذة التأكيد. my_access_paused يعرض «وصولك موقوف حاليًا». الأدلة: people2-e2e 55/55، people-journey 23/23، people-suspend-journey 7/7.
 
 ## 2026-11-08 — مكتب الدعم لدى مالك المنصة + محادثة ولي الأمر
 - كل التذاكر لمالك المنصة فقط؛ المدير/مالك المجموعة لا يريان تذاكر غيرهم. support-platform-e2e 10/10.
@@ -952,7 +952,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - Fixes: _idl_student also opens a new student's waiting account (idl-e2e 26/26, new 19b–19d); attendance page now closed by direct link without a grant (RequireSchool extra uses ATT_GRANTS); «تحديث قائمة الغياب» only for approvers; CrudTable add form pre-fills `defaults` and select fields get ids. accounts-e2e 23/23, vice-att-e2e 11/11.
 
 ## Nov 10 2026 — Portal-bound sign-in + student direct entry
-- ID sign-in checks the chosen entry server-side (_idl_portal_ok, service-only): guardian entry only for guardian accounts, staff entry only for staff/platform accounts; checked at code send and again at verify. Evidence: demo guardian → guardian ✓ staff ✗; demo principal → staff ✓ guardian ✗; demo student → neither.
+- ID sign-in checks the chosen entry server-side (_idl_portal_ok, service-only): guardian entry only for guardian accounts, staff entry only for staff/platform accounts; checked at code send and again at verify. Evidence: demo guardian → guardian ✓ staff ✗; demo principal → staff ��� guardian ✗; demo student → neither.
 - Student ID + C-Smart sign-in completes the first-login step (_idl_student_finish) — no initial-password page; portal opens directly. idl-e2e 26/26, accounts-e2e 23/23.
 
 ## Nov 10 2026 — Principal notices
@@ -1440,7 +1440,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - الدليل: rls-e2e 96/96، people-e2e 30/30، scope-e2e 37/37، family-readonly-e2e لم تعد تنتهي مهلتها (29/30؛ الفحص المتبقي تعديل ولي الأمر من المالك، لا علاقة له بقراءة الطلاب، لم يُحقق فيه). صفحات الطلاب والمعلمين والحضور والمالية فتحت بلا أخطاء على الكمبيوتر والجوال.
 - المدقق نبّه أن المستخدم المسجل يستطيع استدعاء الدالتين؛ ذلك لازم لتقييم القاعدة، وتعيدان فقط ما يراه المستخدم أصلًا.
 
-## 28 نوفمبر 2026 — تسريع قراءة تسعة جداول مرتبطة بالطلاب (الاختبار فقط)
+## 28 نوفمبر 2026 — تسريع قراءة تسعة جداول م��تب��ة بالطلاب (الاختبار فقط)
 - الجداول: الحضور اليومي، حركة البوابة، التسجيل، روابط أولياء الأمور، أولياء الأمور، المفوَّضون بالاستلام، طلبات الاستلام، طلبات الأسرة، درجات حضور الحصة.
 - كل قاعدة قراءة صارت تستخدم مجموعات `_sv_*` المحسوبة مرة لكل طلب، وكل مجموعة تستدعي الدالة الأصلية نفسها (staff_view, can_manage_students, att_counselor, att_gate, att_approver, _ad_me_ok) أو تنسخ شروط is_teacher_of_student/is_guardian_of/is_student_self/is_supervised_student حرفيًا. لم يتغير من يرى ماذا.
 - الدليل: rls 96/96، الحضور 106/106، قراءة الأسرة 30/30، الأسرة 24/24، الأشخاص 30/30، النطاقات 37/37، القبول 18/18، مجموعة الفصل 54/54؛ صفحات الطلاب والحضور فتحت دون أخطاء على الكمبيوتر والجوال.
@@ -1459,7 +1459,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## 2026-11-28 — تنظيف قاعدة الاختبار rikaz2027 (موافقة مدير النظام)
 - نسخة احتياطية قبل الحذف: بيانات public 474 جدولًا/66,307 صفًا، استعادة معزولة كاملة مع 834 علاقة (VERIFIED)؛ 893 حساب دخول عبر واجهة إدارة Auth (بلا كلمات مرور)؛ 354 ملفًا من 4 حاويات، md5 مطابق 354/354 (scripts/backup-auth-storage.ts). الأرشيف خاص في ملفات المشروع.
-- الحذف: 149 مجموعة معتمدة بمعرّفاتها في 5 ترحيل��ت، كل منها معاملة واحدة: إيقاف 42 حماية حذف داخل المعاملة فقط مع إعادة تفعيلها والتحقق قبل الالتزام، تتبع العلاقات من المجموعة إلى السجلات التابعة، رفض أي سجل مرتبط بمجموعة محمية، بصمة قبل/بعد لكل جداول المحميتين، وثبات عدد حسابات الدخول.
+- الحذف: 149 مجموعة معتمدة بمعرّفاتها في 5 ترحيلات، كل منها معاملة واحدة: إيقاف 42 حماية حذف داخل المعاملة فقط مع إعادة تفعيلها والتحقق قبل الالتزام، تتبع العلاقات من المجموعة إلى السجلات التابعة، رفض أي سجل مرتبط بمجموعة محمية، بصمة قبل/بعد لكل جداول المحميتين، وثبات عدد حسابات الدخول.
 - بعد الحذف: مؤسستان و6 مدارس؛ 0 حمايات معطلة و42 مفعّلة؛ دالة حماية إصدارات الأتمتة بنصها الأصلي؛ مقارنة سطرية 11,883 صفًا محميًا بلا فروق (scripts/verify-protected-backup.ts).
 - لم تُحذف حسابات دخول ولا ملفات مرفوعة (الملفات غير المرتبطة تتولاها run_file_cleanup). لا إنتاج ولا نشر ولا رسائل.
 
@@ -1525,7 +1525,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - المتصفح: عائق تسجيل الدخول مثبت؛ لا اختبار مسجّل ولا لقطتا تهيئة. التقرير docs/closed-year-finance-results-20261201.md يميز الفحوص المحلية والخادم والمتصفح. TS2686 غير مُعاد إنتاجه؛ الملف يستورد useEffect/useState مباشرةً.
 
 ## 2026-12-01 — إدارة مقسم وواتي من «الخدمات المتصلة» (بيئة الاختبار فقط)
-- النقل: بطاقتا مقسم وواتي في «التكاملات وواجهات API»؛ «إ��ارة التكامل» تفتح نفس إعدادات مقسم ونفس ربط موظفي/فرق واتي. «إعدادات مقسم» أُزيلت من قسم المكالمات (الرابط القديم يُحوَّل للمالك)، وزر الربط في صندوق واتساب صار «إدارة التكامل». لا تغيير في وظائف التشغيل أو عناوين استقبال الأحداث أو صلاحيات الموظفين.
+- النقل: بطاقتا مقسم وواتي في «التكاملات وواجهات API»؛ «إدارة التكامل» تفتح نفس إعدادات مقسم ونفس ربط موظفي/فرق واتي. «إعدادات مقسم» أُزيلت من قسم المكالمات (الرابط القديم يُحوَّل للمالك)، وزر الربط في صندوق واتساب صار «إدارة التكامل». لا تغيير في وظائف التشغيل أو عناوين استقبال الأحداث أو صلاحيات الموظفين.
 - الإعداد ≠ التحقق: «تم التحقق» فقط بعد اختبار ناجح بعد آخر تغيير. تغيير الرابط الأساسي لمقسم دون مفتاح جديد يُبقي المفتاح المحفوظ بعد اختباره على الرابط الجديد.
 - المتصفح (مجموعة اختبار معزولة mqb-، حُذفت بعد الاختبار): 22/22 (المالك: البطاقات، فتح الإعدادات الحالية، اختبار بلا ربط محفوظ، تحويل الرابط القديم، القائمة؛ الموظف: المكالمات كما هي، لا رابط إدارة، صفحة التكاملات ممنوعة؛ الخادم يرفض الموظف ومالك مجموعة أخرى والكاتبات الداخلية).
 - إعادة الأحداث (معاملة مُلغاة): 6/6 — حالة رسالة واتي تُحدَّث مرة واحدة ولا ترجع للخلف، حدث واتي يُخزَّن مرة واحدة، مكالمة مقسم صف واحد بالحالة الأخيرة، ربط واحد لكل خدمة. تأكدنا من عدم بقاء أي أثر.

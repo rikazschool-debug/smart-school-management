@@ -342,7 +342,7 @@ declare c record; ex record; blk text; r record; nseq bigint; mid uuid := gen_ra
   insert into messages(id, conversation_id, school_id, seq, sender_id, body, reply_to, client_id) values (mid, _conv, c.school_id, nseq, auth.uid(), b, _reply_to, _client_id);
   update files set source_type='message', source_id=mid where files.id = any(coalesce(_files,'{}'));
   update conversation_members set last_read_seq=nseq where conversation_id=_conv and user_id=auth.uid() and left_at is null;
-  title := case when c.kind='group' then 'رسالة جديدة في ' || c.title else 'رسالة جديدة ��ن ' || coalesce((select full_name from profiles where profiles.id=auth.uid()),'مستخدم') end;
+  title := case when c.kind='group' then 'رسالة جديدة في ' || c.title else 'رسالة جديدة من ' || coalesce((select full_name from profiles where profiles.id=auth.uid()),'مستخدم') end;
   begin
     for mem in select user_id from conversation_members where conversation_id=_conv and left_at is null and not muted and user_id<>auth.uid() loop
       perform _notify(mem.user_id, c.school_id, 'message', title, null, _conv_link(_conv), 'msg:' || mid);
@@ -412,7 +412,7 @@ language sql stable security definer set search_path=public as $$
     c.school_id, s.name,
     (select st.full_name from students st where st.id=c.student_id),
     case when c.kind='family' then case when c.staff_user_id=auth.uid() then 'ولي الأمر' else case c.staff_kind when 'teacher' then 'المعلم' else 'الإدارة' end end else null end,
-    (select case when x.deleted_at is not null then 'رسالة محذوفة' when x.body='' then '📎 مرفق' else left(x.body, 80) end from messages x where x.conversation_id=c.id and x.created_at>=m.visible_from order by x.seq desc limit 1),
+    (select case when x.deleted_at is not null then 'رسالة محذ��فة' when x.body='' then '📎 مرفق' else left(x.body, 80) end from messages x where x.conversation_id=c.id and x.created_at>=m.visible_from order by x.seq desc limit 1),
     coalesce(c.last_message_at, c.created_at), c.last_seq,
     (select count(*) from messages x where x.conversation_id=c.id and x.seq>m.last_read_seq and x.sender_id<>auth.uid() and x.deleted_at is null and x.created_at>=m.visible_from),
     m.muted, m.archived, c.status, m.role, conv_send_block(c.id)

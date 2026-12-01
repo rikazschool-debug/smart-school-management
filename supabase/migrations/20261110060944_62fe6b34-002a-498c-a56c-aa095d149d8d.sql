@@ -37,7 +37,7 @@ grant execute on function public.signup_request_submit(jsonb) to anon, authentic
 create or replace function public.platform_signup_requests() returns setof jsonb
 language plpgsql stable security definer set search_path = public as $$
 begin
-  if not public.is_platform_admin() then raise exception 'غير ��سموح'; end if;
+  if not public.is_platform_admin() then raise exception 'غير مسموح'; end if;
   return query select to_jsonb(r) || jsonb_build_object('ref','RZ-'||lpad(r.serial::text,4,'0')) from signup_requests r order by r.serial desc;
 end $$;
 revoke all on function public.platform_signup_requests() from public, anon;

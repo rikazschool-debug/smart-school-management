@@ -27,7 +27,7 @@ try {
   const B = (await admin.from("schools").insert({ org_id: org, name: "فرع ب" }).select().single()).data!.id; tr.addSchool(B);
   await admin.from("memberships").insert({ user_id: pr.id, org_id: org, school_id: A, role: "principal" });
   await owner.c.rpc("perm_override_set", { _org: org, _user: pr.id, _section: "hr_employees", _action: "create", _effect: "grant", _scope: "branch", _reason: "اختبار" });
-  const save = (u: any, p: any) => u.c.rpc("hr_employee_save", { _org: org, _id: null, _p: p, _reason: "اس��يراد اختبار" });
+  const save = (u: any, p: any) => u.c.rpc("hr_employee_save", { _org: org, _id: null, _p: p, _reason: "استيراد اختبار" });
   const row = { full_name: "سارة العتيبي", school_id: A, employee_no: "0071", national_id: "0123456789", import_key: "k1-" + run };
   const r1 = await save(owner, row); check("first import saves", !r1.error, r1.error);
   const r2 = await save(owner, row); check("same row retry not duplicated", String(r2.error?.message).includes("IMPORTED:"), r2.error);

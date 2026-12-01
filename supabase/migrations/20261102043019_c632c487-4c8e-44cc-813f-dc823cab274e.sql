@@ -89,7 +89,7 @@ begin
   if not public.att_gate(_school) then raise exception 'غير مصرح بتسجيل الحضور'; end if;
   select token into tok from student_cards where student_id=_student and school_id=_school and status='active' limit 1;
   if tok is null then
-    return jsonb_build_object('result','rejected','message','لا توجد بطاقة نشطة لهذا الطالب — استخدم التسجيل اليدوي الاستثنائي','student_id',_student);
+    return jsonb_build_object('result','rejected','message','لا توجد بطاقة نشطة لهذا الطالب — استخدم التسجيل ا��يدوي الاستثنائي','student_id',_student);
   end if;
   res := public.scan_attendance(_school, tok);
   if res->>'result' in ('present','late') then

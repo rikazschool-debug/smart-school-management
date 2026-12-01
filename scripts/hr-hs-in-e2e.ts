@@ -92,7 +92,7 @@ try {
   const M1 = (await ins.c.rpc("hr_in_member_add", { _class: VIP, _emp: E1, _p: { member_no: "MN123456", start_date: day(-50) } })).data as string; check("employee covered", !!M1);
   check("overlapping coverage refused", has(await ins.c.rpc("hr_in_member_add", { _class: CB, _emp: E1, _p: { start_date: day(-10) } }), "متداخلة"));
   check("bad dependent id refused", has(await ins.c.rpc("hr_in_member_add", { _class: VIP, _emp: E1, _p: { kind: "dependent", dep_name: "سارة", dep_relation: "daughter", dep_national_id: "12", start_date: day(-50) } }), "10 أرقام"));
-  const D1 = (await ins.c.rpc("hr_in_member_add", { _class: VIP, _emp: E1, _p: { kind: "dependent", dep_name: "سارة", dep_relation: "daughter", dep_national_id: "1234567890", start_date: day(-50) } })).data as string; check("dependent added", !!D1);
+  const D1 = (await ins.c.rpc("hr_in_member_add", { _class: VIP, _emp: E1, _p: { kind: "dependent", dep_name: "سار��", dep_relation: "daughter", dep_national_id: "1234567890", start_date: day(-50) } })).data as string; check("dependent added", !!D1);
   check("branch B cannot add branch A employee", has(await insB.c.rpc("hr_in_member_add", { _class: CB, _emp: E2, _p: {} }), "غير مصرح"));
   const M3 = (await insB.c.rpc("hr_in_member_add", { _class: CB, _emp: E3, _p: {} })).data as string; check("branch B adds own employee", !!M3);
   const full = (await ins.c.rpc("hr_in_members", { _org: org, _f: {} })).data as any[];

@@ -43,7 +43,7 @@ INSERT INTO public.au_actions(code,label,enabled,side_effects,service,required,o
 ON CONFLICT (code) DO NOTHING;
 UPDATE public.au_actions SET enabled=true, readiness='ready', required=array['title','source','share'], optional=array['fields','filter','notify','key','on_fail'],
   service='au_reports: لقطة بيانات من مصدر معتمد على الخادم، تُفتح PDF/Excel بخدمة التصدير القائمة بهوية المدرسة', side_effects='au_reports + au_report_access (+ إشعار اختياري)',
-  dedupe='md5(job+step)', note='المعتمد يجب أن يملك قراءة ��لم��در لحظة التنفيذ؛ مصدر حضور أسبوعي مدمج rep.attendance_week'
+  dedupe='md5(job+step)', note='المعتمد يجب أن يملك قراءة المصدر لحظة التنفيذ؛ مصدر حضور أسبوعي مدمج rep.attendance_week'
  WHERE code='report';
 
 -- ===== 3. outputs =====

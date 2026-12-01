@@ -258,7 +258,7 @@ begin
   if not _mq_ok(_org,null,'manage') then raise exception 'غير مصرح'; end if;
   if _user is not null and not exists(select 1 from memberships where user_id=_user and org_id=_org and is_active and role not in ('student','guardian')) then raise exception 'المستخدم ليس من موظفي المجموعة'; end if;
   update mq_agents set user_id=_user, updated_at=now() where org_id=_org and identifier=_identifier;
-  if not found then raise exception 'موظف Maqsam غير موجود'; end if;
+  if not found then raise exception 'موظف Maqsam غير ��وج��د'; end if;
   update mq_calls set agent_user=_user where org_id=_org and agent_ids[1]=_identifier;
   perform _mq_log(_org,'agent_map',null,jsonb_build_object('agent',_identifier,'user',_user));
 end $$;
