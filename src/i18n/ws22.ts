@@ -726,7 +726,7 @@ const ar: Record<string, string> = {
   "ws22.pc.requests.6": "منفّذ",
   "ws22.pc.requests.7": "العهدة {custody_amount}",
   "ws22.pc.requests.8": "سجل طلبات المشتريات والعهد",
-  "ws22.pc.requests.9": "المرجع أو ا��غر�� أو العهدة",
+  "ws22.pc.requests.9": "المرجع أو الغرض أو العهدة",
   "ws22.pc.requests.10": "كل الأنواع",
   "ws22.pc.requests.11": "لا توجد طلبات",
   "ws22.pc.requests.12": "التعزيز والتسوية والشراء المسبق ومعالجة الفروق ونقل العهدة تُطلب من هنا أو من داخل العهدة.",

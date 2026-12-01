@@ -198,7 +198,7 @@ begin
   perform 1 from hr_employees where id=r.employee_id for update;
   select * into r from hr_perm_requests where id=_id for update;
   if r.status not in ('pending_manager','pending_hr') then
-    if r.rev <> _rev then raise exception 'تغيّر الط��ب؛ حدّث الصفحة'; end if;
+    if r.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
     raise exception 'تم البت في هذا الطلب سابقًا';
   end if;
   if not _hr_pm_can_decide(r) then

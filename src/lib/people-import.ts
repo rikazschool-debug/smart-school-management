@@ -39,7 +39,7 @@ export const FIELDS: Record<IKind, Field[]> = {
     { key: "phone", label: "الجوال", required: true, hint: "مطلوب — 05XXXXXXXX، يدخل به المعلم برمز واتساب", syn: ["الجوال", "رقم الجوال", "جوال"] },
     { key: "email", label: "البريد الإلكتروني", hint: "اختياري", syn: ["البريد الإلكتروني", "البريد", "البريد الالكتروني"] },
     { key: "specialization", label: "التخصص", hint: "اختياري", syn: ["التخصص"] },
-    { key: "department", label: "القسم", hint: "اسم قسم موجود (اختياري)", syn: ["القسم"] },
+    { key: "department", label: "القسم", hint: "اسم قسم موجود (اخت��اري)", syn: ["القسم"] },
   ],
 };
 

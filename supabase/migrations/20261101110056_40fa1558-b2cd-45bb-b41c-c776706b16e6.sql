@@ -190,7 +190,7 @@ begin
   owner := public.is_org_owner(_org);
   if _school is null and not owner then raise exception 'السياسة المركزية لمالك المؤسسة فقط'; end if;
   if _school is not null and (public.school_org(_school) <> _org or not (owner or public.has_school_role(_school, array['principal']::public.app_role[]))) then raise exception 'غير مصرح'; end if;
-  if _effective_from < public.school_today() then raise exception 'لا يمكن تغيير إعدادات أيام سابقة؛ اختر تاريخ سريان اليوم أو بعده'; end if;
+  if _effective_from < public.school_today() then raise exception 'لا يمكن تغيير إعدادات أيام سابقة؛ اخ��ر تاريخ سريان اليوم أو بعده'; end if;
   select * into orgp from attendance_policies where org_id=_org and school_id is null and effective_from <= _effective_from order by effective_from desc, version desc limit 1;
   if _school is null then base := orgp; else base := coalesce(public.attendance_policy(_school, _effective_from), orgp); end if;
   if base.id is null then base := public._att_default_policy(coalesce(_school, (select id from schools where org_id=_org limit 1))); end if;
@@ -432,7 +432,7 @@ declare r pickup_requests; p attendance_policies;
 begin
   select * into r from pickup_requests where id=_id for update;
   if r.id is null or not public.att_gate(r.school_id) then raise exception 'غير مصرح'; end if;
-  if r.status <> 'approved' then raise exception 'لا يبدأ التجهيز قبل اعتما�� الطلب (الحالة الحالية: %)', r.status; end if;
+  if r.status <> 'approved' then raise exception 'لا يبدأ التجهيز قبل اعتماد الطلب (الحالة الحالية: %)', r.status; end if;
   if r.pickup_person_id is not null and not exists(select 1 from authorized_pickups where id=r.pickup_person_id and active) then raise exception 'المستلم لم يعد مفوضًا'; end if;
   p := public._att_default_policy(r.school_id);
   update pickup_requests set status='arrived', arrived_at=now(), arrived_by=auth.uid(), updated_at=now() where id=_id;

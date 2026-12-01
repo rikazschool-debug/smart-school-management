@@ -148,7 +148,7 @@ try {
   // approval-queued writes
   const cat0 = (await admin.from("mt_categories").select("id").is("org_id", null).is("parent_id", null).eq("kind", "school").eq("active", true).limit(1).single()).data!.id;
   const live = (await save({ env: "live", direction: "both", scope_type: "central", scopes: { building_maintenance: { read: true, create: true, fields: ["ref", "status"], write_fields: ["school_id", "priority"] }, support_tickets: { create: true, write_fields: ["school_id"] }, inbox_requests: { read: true, cancel: true, fields: ["status", "resource", "result_id"] } } })).data as any;
-  const body = { school_id: A, title: "تسرب مياه", description: "تسرب في دورة مياه الدور الأول", category_id: cat0, place: "الدور الأول", priority: "high" };
+  const body = { school_id: A, title: "تسرب مياه", description: "تسرب في دورة مياه الدور الأو��", category_id: cat0, place: "الدور الأول", priority: "high" };
   const noSchool = await call(live.secret, "POST", ["building_maintenance"], {}, { ...body, school_id: undefined }, "idem-mt-0000");
   const pf = await call(live.secret, "POST", ["building_maintenance"], {}, { ...body, building: "أ" }, "idem-mt-0001");
   const q1 = await call(live.secret, "POST", ["building_maintenance"], {}, body, "idem-mt-0002");

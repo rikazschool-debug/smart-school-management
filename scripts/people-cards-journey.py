@@ -38,7 +38,7 @@ async def main():
                     await goto(p, "/app"); await p.wait_for_timeout(2500); b = p.get_by_role("button", name=re.compile("القائمة"))
                     if await b.count(): await b.first.click(); await p.wait_for_timeout(800)
                     return await p.locator("body").inner_text()
-            g = await pick(p, "ولي الأمر"); g = await menu() if mobile else g
+            g = await pick(p, "ول�� الأمر"); g = await menu() if mobile else g
             check(f"{tag}: as guardian, no staff menu (duties) and no people tools", "المناوبات" not in g, g[:300])
             tch = await pick(p, "المعلم"); tch = await menu() if mobile else tch
             check(f"{tag}: switching to teacher shows the staff menu", "المناوبات" in tch, tch[:300])

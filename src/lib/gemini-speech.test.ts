@@ -47,7 +47,7 @@ describe("VPS speech format and provider boundary", () => {
   });
   it("rejects a model change before any provider request", async () => {
     const f = vi.fn();
-    await expect(geminiSpeech("ا��تبار", "synthetic-key", "unreviewed-model", f)).rejects.toThrow();
+    await expect(geminiSpeech("اختبار", "synthetic-key", "unreviewed-model", f)).rejects.toThrow();
     expect(f).not.toHaveBeenCalled();
   });
   it("limits parallel requests and prevents double release", () => {

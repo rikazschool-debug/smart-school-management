@@ -202,7 +202,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
         'labels',jsonb_build_object('view','عرض الفعاليات','create','إنشاء فعالية','edit','تعديل الفعالية','publish','النشر والإلغاء والإكمال','attend','تسجيل الحضور','export','الطباعة والتصدير')),
       jsonb_build_object('key','evt_courses','label','الفعاليات — الدورات','parent','school_admin',
         'actions',jsonb_build_array('view','create','edit','publish','link','forms','apps','review','decide','files','attend','export','settings'),'scopes',jsonb_build_array('branch'),
-        'labels',jsonb_build_object('view','عرض الدورات','create','إنشاء دورة','edit','تعديل الدورة','publish','النشر وفتح التسجيل وإغلاقه والإلغاء','link','إدارة رابط التسجيل','forms','تحرير نماذج التسجيل','apps','عرض الطلبات','review','مراجعة الطلبات وطلب الاستكمال','decide','القبول والرفض وإعادة النظر','files','عرض المرفقات','attend','تسجيل الحضور','export','الطباعة والتصدير','settings','الإعدادات وتفويض الموظفين'))))
+        'labels',jsonb_build_object('view','عرض الدورات','create','إنشاء دورة','edit','تعدي�� الدورة','publish','النشر وفتح التسجيل وإغلاقه والإلغاء','link','إدارة رابط التسجيل','forms','تحرير نماذج التسجيل','apps','عرض الطلبات','review','مراجعة الطلبات وطلب الاستكمال','decide','القبول والرفض وإعادة النظر','files','عرض المرفقات','attend','تسجيل الحضور','export','الطباعة والتصدير','settings','الإعدادات وتفويض الموظفين'))))
   from (select _perm_catalog_v4() b) x $$;
 revoke all on function public.perm_catalog() from public, anon;
 grant execute on function public.perm_catalog() to authenticated;
@@ -582,7 +582,7 @@ declare i evt_items; r text := _evt_clean(_reason, 1000, 'السبب'); u uuid; 
     if i.kind <> 'course' then perform _evt_tell_family(i.id, case i.kind when 'trip' then 'رحلة مدرسية جديدة' else 'فعالية جديدة' end, 'evt-pub:' || i.id); end if;
   elsif _action in ('open_reg','close_reg') then
     if i.kind <> 'course' then raise exception 'التسجيل للدورات فقط'; end if;
-    if i.status <> 'published' then raise exception 'انشر الدورة أولًا'; end if;
+    if i.status <> 'published' then raise exception 'انشر ��لدورة أولًا'; end if;
     if _action = 'open_reg' then
       if not exists(select 1 from evt_forms where item_id=i.id and version > 0) then raise exception 'انشر نموذج التسجيل أولًا (تبويب إعدادات النموذج)'; end if;
       update evt_items set reg_open=true,

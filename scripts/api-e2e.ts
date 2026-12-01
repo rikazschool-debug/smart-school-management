@@ -68,7 +68,7 @@ try {
   check("8 DELETE → 405; resource not granted → 403", del.status === 405 && nores.status === 403, [del.status, nores.status]);
 
   const before = (await admin.from("ad_applications").select("id", { count: "exact", head: true }).eq("org_id", org)).count;
-  const dry = await call(tsec, "POST", ["admissions"], { }, { school_id: A, external_id: "ext-1", student_name: "متقدم تجريبي", guardian_phone: "0551112222" }, "dry-key-0001");
+  const dry = await call(tsec, "POST", ["admissions"], { }, { school_id: A, external_id: "ext-1", student_name: "متقد�� تجريبي", guardian_phone: "0551112222" }, "dry-key-0001");
   const after = (await admin.from("ad_applications").select("id", { count: "exact", head: true }).eq("org_id", org)).count;
   if (dry.status >= 500) console.log("dbg", (await admin.from("api_requests").select("code").eq("key_id", tk.key.id).eq("status", 500).limit(1)).data);
   check("9 test key: full validation, dry_run, nothing saved", dry.status < 300 && dry.body.dry_run === true && before === after, [dry, before, after]);

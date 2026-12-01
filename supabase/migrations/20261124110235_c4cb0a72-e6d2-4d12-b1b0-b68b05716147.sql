@@ -103,7 +103,7 @@ create function public._sf_validate() returns trigger language plpgsql set searc
   if new.kind not in ('tuition','transport') or new.status not in ('draft','approved','inactive') or new.term1<0 or new.term2<0 or new.term1='NaN'::numeric or new.term2='NaN'::numeric then raise exception 'تهيئة رسوم غير صالحة'; end if;
   if not exists(select 1 from academic_years where id=new.year_id and school_id=new.school_id) then raise exception 'العام خارج الفرع'; end if;
   if new.kind='tuition' then
-   if new.transport_type<>'' or not exists(select 1 from grades where id=new.grade_id and school_id=new.school_id) then raise exception 'اختر صفاً من الفرع'; end if;
+   if new.transport_type<>'' or not exists(select 1 from grades where id=new.grade_id and school_id=new.school_id) then raise exception 'اختر ص��اً من الفرع'; end if;
   elsif new.grade_id is not null or new.transport_type not in ('round_trip','outbound','return') then raise exception 'نوع نقل غير صالح'; end if;
  elsif tg_table_name='sf_discounts' then
   if length(btrim(new.name))=0 or length(new.name)>160 or length(btrim(new.year_key))=0 or new.value_type not in ('percent','fixed') or new.kind not in ('tuition','transport','both') or new.value<0 or new.value='NaN'::numeric or (new.value_type='percent' and new.value>100) or new.starts>new.ends or (new.cap is not null and (new.cap<0 or new.cap='NaN'::numeric)) or new.fixed_scope not in ('per_item','per_term','total') or new.sibling_mode not in ('all','second','tiers') or (new.sibling_min is not null and new.sibling_min<2) or cardinality(new.terms)=0 or not new.terms <@ array[1,2] then raise exception 'تهيئة خصم غير صالحة'; end if;
@@ -221,7 +221,7 @@ create function public._sf_create_tuition(_student uuid,_year uuid) returns void
  select * into st from students where id=_student for update;
  select se.grade_id into g from enrollments en join sections se on se.id=en.section_id where en.student_id=_student and en.year_id=_year and en.status='active' order by en.created_at desc limit 1;
  select * into p from sf_prices where school_id=st.school_id and year_id=_year and grade_id=g and kind='tuition' and status='approved';
- if p.id is null then raise exception 'الرسوم الدراسية غير مهيأة أو غير معتمدة'; end if;
+ if p.id is null then raise exception 'الر��وم الدراسية غير مهيأة أو غير معتمدة'; end if;
  for t in 1..2 loop
   insert into sf_obligations(student_id,school_id,year_id,term,kind,price_id,price_snapshot,original,amount) values(st.id,st.school_id,_year,t,'tuition',p.id,to_jsonb(p),case when t=1 then p.term1 else p.term2 end,case when t=1 then p.term1 else p.term2 end) on conflict do nothing returning id into bid;
   if bid is not null then perform _sf_event(st.school_id,st.id,'obligation_create',bid,null,jsonb_build_object('term',t,'kind','tuition','amount',case when t=1 then p.term1 else p.term2 end)); end if;
@@ -265,7 +265,7 @@ create function public.sf_discount_preview(_student uuid,_discount uuid,_obligat
  end$$;
 create function public.sf_discount_apply(_student uuid,_discount uuid,_obligations uuid[]) returns void language plpgsql security definer set search_path=public as $$declare s uuid; b record; begin
  select school_id into s from students where id=_student for update; perform _sf_guard(s,'discount');
- if cardinality(_obligations)=0 or cardinality(_obligations)>4 or exists(select 1 from unnest(_obligations) x where not exists(select 1 from sf_obligations where id=x and student_id=_student)) then raise exception 'اختر ��ستحقات الطالب'; end if;
+ if cardinality(_obligations)=0 or cardinality(_obligations)>4 or exists(select 1 from unnest(_obligations) x where not exists(select 1 from sf_obligations where id=x and student_id=_student)) then raise exception 'اختر مستحقات الطالب'; end if;
  for b in select id from sf_obligations where id=any(_obligations) order by term,kind,id loop
   if exists(select 1 from sf_applied where obligation_id=b.id and discount_id=_discount) then raise exception 'الخصم مطبق مسبقاً أو مستثنى'; end if;
   if _sf_discount_amount(b.id,_discount) is null then raise exception 'الخصم غير متاح أو يخالف شروط الجمع'; end if;

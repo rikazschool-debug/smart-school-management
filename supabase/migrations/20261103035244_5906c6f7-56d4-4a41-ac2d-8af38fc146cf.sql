@@ -147,7 +147,7 @@ create or replace function public.adm_create_task(_school uuid, _d jsonb, _clien
 declare nid uuid; parts uuid[]; p uuid; due date; st date; begin
   if not has_school_role(_school, array['principal','vice_principal','supervisor']::app_role[]) then raise exception 'إنشاء التكليفات للمدير والوكيل والمشرف'; end if;
   if _client is not null then select id into nid from adm_tasks where assigner=auth.uid() and client_id=_client; if nid is not null then return nid; end if; end if;
-  if not _task_target_ok(_school, (_d->>'assignee')::uuid) then raise exception 'المسؤول خارج نطاقك في المدرسة'; end if;
+  if not _task_target_ok(_school, (_d->>'assignee')::uuid) then raise exception '��لم��ؤول خارج نطاقك في المدرسة'; end if;
   select coalesce(array_agg(distinct x::uuid), '{}') into parts from jsonb_array_elements_text(coalesce(_d->'participants','[]')) x where x::uuid <> (_d->>'assignee')::uuid;
   foreach p in array parts loop if not _task_target_ok(_school, p) then raise exception 'مشارك خارج نطاقك في المدرسة'; end if; end loop;
   st := coalesce((_d->>'start_date')::date, school_today()); due := (_d->>'due_date')::date;

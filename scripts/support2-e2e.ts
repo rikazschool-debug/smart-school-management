@@ -59,7 +59,7 @@ try {
   // 4 notes: private (bound to recipient) and team
   const pn = await pr1.c.rpc("support_add_note", { _ticket: T, _kind: "private", _recipient: tchB.id, _body: "سري: تحقق من إعدادات الحصة", _client_key: "n1" });
   const pn2 = await pr1.c.rpc("support_add_note", { _ticket: T, _kind: "private", _recipient: tchB.id, _body: "سري: تحقق من إعدادات الحصة", _client_key: "n1" });
-  const tn = await tchB.c.rpc("support_add_note", { _ticket: T, _kind: "team", _recipient: null, _body: "ملاحظة الفريق: المشكلة في الشعبة 2", _client_key: null });
+  const tn = await tchB.c.rpc("support_add_note", { _ticket: T, _kind: "team", _recipient: null, _body: "ملاح��ة الفريق: المشكلة في الشعبة 2", _client_key: null });
   const pnReq = await pr1.c.rpc("support_add_note", { _ticket: T, _kind: "private", _recipient: tch.id, _body: "x", _client_key: null });
   const noteByReq = await tch.c.rpc("support_add_note", { _ticket: T, _kind: "team", _recipient: null, _body: "x", _client_key: null });
   const [gB, gO, gR] = await Promise.all([get(tchB, T), get(owner, T), get(tch, T)]);

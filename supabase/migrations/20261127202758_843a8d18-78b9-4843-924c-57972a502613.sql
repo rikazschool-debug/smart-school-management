@@ -75,4 +75,4 @@ update public.au_templates set def = jsonb_set(def, '{steps,1,max_minutes}', '43
 update public.au_templates set def = jsonb_set(def, '{steps,0}', '{"type": "hr_letter", "key": "letter", "template": "$p:letter", "purpose": "تجديد عقد {{employee_name}} المنتهي في {{expires_on}}"}'::jsonb),
   params='[{"key": "days", "label": "قبل انتهاء العقد", "type": "days_n", "default": 45, "min": 1, "max": 180, "unit": "يوم"}, {"key": "letter", "label": "قالب الخطاب", "type": "letter_template"}]'::jsonb, version=version+1, updated_at=now() where org_id is null and code='hr.contract_letter';
 insert into public.au_template_versions(template_id,version,def,params,note)
-  select id,version,def,params,'مطابقة قواعد المحرك (المستلمون/��لتصعيد/المهلة/قالب الخطاب)' from public.au_templates where org_id is null and version=2;
+  select id,version,def,params,'مطابقة قواعد المحرك (المستلمون/التصعيد/المهلة/قالب الخطاب)' from public.au_templates where org_id is null and version=2;

@@ -357,7 +357,7 @@ declare l hr_letters; staff boolean;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into l from hr_letters where id=_id for update;
-  if not found then raise exception 'غير موجود أو ��ير مصرح'; end if;
+  if not found then raise exception 'غير موجود أو غير مصرح'; end if;
   staff := _hr_l_ok(l.employee_id,'issue') and not _hr_l_self(l.employee_id);
   if not (staff or l.requested_by = auth.uid()) then raise exception 'غير موجود أو غير مصرح'; end if;
   if l.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;

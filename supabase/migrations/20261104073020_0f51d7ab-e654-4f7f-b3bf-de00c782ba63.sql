@@ -225,7 +225,7 @@ language plpgsql stable security definer set search_path=public as $$
 declare me uuid := auth.uid(); q text := nullif(trim(coalesce(_f->>'q','')),''); exp boolean := coalesce((_f->>'export')::boolean,false);
   today date := (now() at time zone 'Asia/Riyadh')::date; tot int; rows jsonb;
 begin
-  if not section_enabled(_org,'admissions') then raise exception 'القسم معلّق لمؤسستك' using errcode='42501'; end if;
+  if not section_enabled(_org,'admissions') then raise exception 'القسم معلّق لمؤس��تك' using errcode='42501'; end if;
   if exp then _limit := least(greatest(_limit,1),5000); else _limit := least(greatest(_limit,1),200); end if;
   with v as (
     select a.* from ad_applications a where a.org_id=_org and _ad_read(a, me)

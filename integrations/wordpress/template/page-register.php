@@ -247,7 +247,7 @@ $post_school = $_POST['school'] ?? '';
             <label class="form-label fw-bold">المرحلة الدراسية <span class="text-danger">*</span></label>
             <select name="grade" class="form-select form-select-lg rounded-3" required>
               <option value="">اختر المرحلة...</option>
-              <?php foreach ( array( 'رياض الأطف��ل', 'الابتدائي', 'المتوسط', 'الثانوي' ) as $g ) : ?>
+              <?php foreach ( array( 'رياض الأطفال', 'الابتدائي', 'المتوسط', 'الثانوي' ) as $g ) : ?>
                 <option value="<?php echo esc_attr( $g ); ?>"
                   <?php selected( ( $_POST['grade'] ?? '' ), $g ); ?>>
                   <?php echo esc_html( $g ); ?>
