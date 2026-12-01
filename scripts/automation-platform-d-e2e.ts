@@ -172,7 +172,7 @@ try {
   const w = waiting[0]; w.steps[0]._deadline = new Date(Date.now() - 60000).toISOString();
   await admin.from("au_jobs").update({ steps: w.steps }).eq("id", w.id);
   await resume(MR);
-  const esc = await notes(pr.id, "%طلب الصيانة%متأخر%");
+  const esc = await notes(pr.id, "%طلب الصيانة%متأ��ر%");
   check("deadline passed: principal escalated with the request reference from the step output", esc.length === 1 && esc[0].title.includes(req[0].ref), esc);
 
   // ================= Scenario 4: weekly attendance report (PDF/Excel data stored on the server) =================

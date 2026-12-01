@@ -393,7 +393,7 @@ const en: Dict = {
   "سبب الإعادة": "Reason for returning",
   "أُعيد للكاتب": "Returned to the author",
   "إعادة للكاتب": "Return to author",
-  "أُنشئت مسودة إصدار جديد": "New version draft created",
+  "أُنشئت مسودة إ��دار جديد": "New version draft created",
   "إصدار جديد": "New version",
   "سبب الإيقاف": "Reason for withdrawing",
   "أُوقف المورد": "Resource withdrawn",

@@ -79,7 +79,7 @@ try {
   const ap = await pr.c.rpc("gb_approve_plan", { _id: plan.data });
   check("valid plan approved", !ap.error, ap.error?.message);
   const editAp = await pr.c.rpc("gb_save_plan", { _id: plan.data, _d: { name: "تعديل صامت" } });
-  check("approved plan cannot be edited silently", !!editAp.error && /إص��ار/.test(editAp.error.message), editAp.error?.message);
+  check("approved plan cannot be edited silently", !!editAp.error && /إصدار/.test(editAp.error.message), editAp.error?.message);
   const items = (await pr.c.from("grade_plan_items").select("id, name").eq("plan_id", plan.data).order("sort_order")).data!;
   const [iWork, iExam] = [items[0]!.id, items[1]!.id];
 

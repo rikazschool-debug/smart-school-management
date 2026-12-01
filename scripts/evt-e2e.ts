@@ -50,7 +50,7 @@ try {
   };
   const OA = await mk("ownerA", "مجموعة تجربة الفعاليات", "مدرسة الفعاليات الأولى");
   const S1 = S[0]!;
-  const S2 = (await admin.from("schools").insert({ org_id: OA, name: "مدرسة الفعاليات الثانية" }).select("id").single()).data!.id; S.push(S2); tr.addSchool(S2);
+  const S2 = (await admin.from("schools").insert({ org_id: OA, name: "مدرسة الف��اليات الثانية" }).select("id").single()).data!.id; S.push(S2); tr.addSchool(S2);
   const OB = await mk("ownerB", "مؤسسة أخرى للفعاليات", "مدرسة المؤسسة الأخرى");
   const SB = S[2]!; save();
   const mem = (u: string, o: string, s: string, role: string) => ({ user_id: users[u]!.id, org_id: o, school_id: s, role });

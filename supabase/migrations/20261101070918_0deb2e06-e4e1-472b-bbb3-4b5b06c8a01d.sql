@@ -396,7 +396,7 @@ declare h record; has_att boolean; important boolean := false; nd timestamptz; l
   select * into h from homework where id=_id;
   perform _hw_event(_id, null, 'revised', jsonb_build_object('version', h.version, 'note', _note, 'important', important));
   if important and h.status='published' then
-    perform _hw_notify(_id, null, 'homework', 'تعديل على الواجب: ' || h.title, _note, 'v' || h.version);
+    perform _hw_notify(_id, null, 'homework', 'تعديل عل�� الواجب: ' || h.title, _note, 'v' || h.version);
   end if;
   return h.version;
 end $$;

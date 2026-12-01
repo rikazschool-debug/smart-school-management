@@ -40,7 +40,7 @@ export function buildOpenApi(cat: SpecRes[], base: string) {
         requestBody: { required: true, content: { "application/json": { schema: { ...schemaOf(body), required: body.filter((f) => f.r).map((f) => f.k) } } } },
         responses: { "201": { description: "أُنشئ" }, "202": { description: "استُلم وينتظر الاعتماد" }, "403": ERR, "422": ERR } };
     }
-    if (r.ops.update) item["patch"] = { tags: [tag], summary: `تعديل ${r.label}`, requestBody: { content: { "application/json": { schema: schemaOf([...r.fields.filter((f) => f.u), { k: "rev", l: "رقم النسخة" }]) } } }, responses: { "200": { description: "نجاح" }, "409": ERR } };
+    if (r.ops.update) item["patch"] = { tags: [tag], summary: `تعديل ${r.label}`, requestBody: { content: { "application/json": { schema: schemaOf([...r.fields.filter((f) => f.u), { k: "rev", l: "رقم النسخة" }]) } } }, responses: { "200": { description: "ن��اح" }, "409": ERR } };
     if (Object.keys(coll).length) paths[`/${r.key}`] = coll;
     if (Object.keys(item).length) paths[`/${r.key}/{id}`] = { parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }], ...item };
     for (const a of r.actions ?? []) paths[`/${r.key}/{id}/${a}`] = { post: { tags: [tag], summary: a === "cancel" ? `إلغاء طلب معلّق في ${r.label}` : a, parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }], responses: { "200": { description: "نجاح" }, "409": ERR } } };

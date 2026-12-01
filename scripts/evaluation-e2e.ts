@@ -48,7 +48,7 @@ try {
   const st1 = await ins("students", { full_name: "الابن الأول" }), st2 = await ins("students", { full_name: "الابن الثاني" }), st3 = await ins("students", { full_name: "طالب آخر" });
   for (const s of [st1, st2]) await ins("enrollments", { student_id: s.id, section_id: sec.id, year_id: year.id, start_date: "2026-08-20" });
   await ins("enrollments", { student_id: st3.id, section_id: sec2.id, year_id: year.id, start_date: "2026-08-20" });
-  const gu = await ins("guardians", { full_name: "ولي الأمر", user_id: g.id }), gu2 = await ins("guardians", { full_name: "ولية الأمر", user_id: g2.id });
+  const gu = await ins("guardians", { full_name: "ولي الأمر", user_id: g.id }), gu2 = await ins("guardians", { full_name: "ولية الأم��", user_id: g2.id });
   for (const s of [st1, st2]) await ins("student_guardians", { student_id: s.id, guardian_id: gu.id, relationship: "father", verified: true, can_follow: true });
   const link2 = await ins("student_guardians", { student_id: st1.id, guardian_id: gu2.id, relationship: "mother", verified: true, can_follow: true });
 

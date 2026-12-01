@@ -67,7 +67,7 @@ try {
   const n1 = (await admin.from("notifications").select("user_id").eq("dedupe_key", "hr-lv-new:" + R1)).data ?? [];
   check("direct manager notified", n1.some((x: any) => x.user_id === mgr.id), n1);
   let g = (await emp.c.rpc("hr_leave_get", { _id: R1 })).data;
-  check("routed to direct manager first", g.status === "pending_manager" && g.days === 5 && g.manager === "ال��ديرة المباشرة", g);
+  check("routed to direct manager first", g.status === "pending_manager" && g.days === 5 && g.manager === "المديرة المباشرة", g);
   const hrEarly = await hr.c.rpc("hr_leave_decide", { _id: R1, _rev: g.rev, _decision: "approve" }); check("HR cannot act before the manager", has(hrEarly, "غير مصرح"), hrEarly.error);
   const selfD = await emp.c.rpc("hr_leave_decide", { _id: R1, _rev: g.rev, _decision: "approve" }); check("employee cannot decide own request", !!selfD.error, selfD.error);
   const mgNo = await mgr.c.rpc("hr_leave_decide", { _id: R1, _rev: g.rev, _decision: "return" }); check("return needs a reason", has(mgNo, "السبب"), mgNo.error);
