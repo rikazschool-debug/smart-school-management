@@ -1036,7 +1036,7 @@ const ar: Dict = {
   "ws26.homework_exam_paper.1018": "الشعبة {p0}",
   "ws26.homework_exam_paper.1019": "<html dir=\"rtl\"><head><title>{p0}</title><style>body{font-family:Cairo,sans-serif;margin:24px}section{break-inside:avoid;margin:22px 0}li{margin:8px 0}.sheet{width:100%;page-break-before:always}table.info{width:100%;border-collapse:collapse;margin:12px 0 18px}table.info th,table.info td{border:1px solid #999;padding:6px 10px;text-align:right}table.info th{background:#f2f4f3;width:16%;white-space:nowrap}table.info td{width:34%;height:22px}@page{size:A4;margin:15mm}</style></head><body>{p1}<h1>{p2}</h1><table class=\"info\"><tr><th>اسم الطالب</th><td>{p3}</td><th>رقم C-Smart</th><td>{p4}</td></tr><tr><th>المرحلة</th><td>{p5}</td><th>الصف</th><td>{p6}</td></tr><tr><th>الشعبة</th><td>{p7}</td><th>المقرر</th><td>{p8}</td></tr><tr><th>النموذج</th><td>{p9}</td><th>الدرجة</th><td>........ من {p10}</td></tr></table><p>{p11}</p>{p12}{p13}</body></html>",
   "ws26.homework_exam_paper.1020": "اختبار تظليل",
-  "ws26.homework_exam_paper.1021": "اختبار ورقي",
+  "ws26.homework_exam_paper.1021": "اختب��ر ورقي",
   "ws26.homework_exam_paper.1022": "— كيف يتم التسليم؟",
   "ws26.homework_exam_paper.1023": "يُحل الاختبار داخل الصف على ورقة مطبوعة يوزّعها المعلم في موعد الاختبار؛ لا يوجد حل أو تسليم إلكتروني.",
   "ws26.homework_exam_paper.1024": "ظلّل إجابة واحدة لكل سؤال في ورقة التظليل التي تحمل اسمك ورقم C-Smart، ولا تكتب على رمز QR.",

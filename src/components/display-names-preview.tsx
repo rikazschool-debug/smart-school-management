@@ -21,7 +21,7 @@ export function DisplayNamesPreview({ org }: { org: string }) {
     onError: (e) => toast.error(arabicError(e)),
   });
   return (
-    <section className="mt-6 rounded-xl border bg-card p-4" aria-label="الأسماء المعروضة للسجلات الحالية">
+    <section className="mt-6 rounded-xl border bg-card p-4" aria-label="الأسماء المعروضة للس��لات الحالية">
       <div className="flex flex-wrap items-center gap-2">
         <p className="flex-1 font-bold">الأسماء المعروضة للسجلات الحالية</p>
         <Button size="sm" variant="outline" onClick={() => setOpen(!open)}>{open ? "إخفاء المعاينة" : "معاينة"}</Button>

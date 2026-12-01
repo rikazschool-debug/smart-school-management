@@ -86,7 +86,7 @@ async function main() {
   const tAdd = await t1.c.rpc("class_group_add_member", { _conv: gA, _user: staff.id, _reason: "x" }); ok("12 teacher cannot add members", !!tAdd.error);
   const noReason = await pr.c.rpc("class_group_add_member", { _conv: gA, _user: staff.id, _reason: "" }); ok("13 adding staff needs a reason", !!noReason.error);
   const addSt = await pr.c.rpc("class_group_add_member", { _conv: gA, _user: g1.id, _reason: "x" });
-  const add = await pr.c.rpc("class_group_add_member", { _conv: gA, _user: staff.id, _reason: "��تابعة سلوك" });
+  const add = await pr.c.rpc("class_group_add_member", { _conv: gA, _user: staff.id, _reason: "متابعة سلوك" });
   ok("14 principal adds staff with reason", !add.error && one(await mem(gA), staff.id)[0]?.reasons?.includes("manual"), add.error?.message);
   const rm = await pr.c.rpc("class_group_remove_member", { _conv: gA, _user: g1.id, _reason: "طلب ولي الأمر" });
   await owner.c.from("academic_years").update({ name: "1448" }).eq("id", year.id); // resync (academic rows are owner-only)

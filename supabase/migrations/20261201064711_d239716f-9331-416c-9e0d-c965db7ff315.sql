@@ -19,7 +19,7 @@ BEGIN
       END IF;
     END IF;
     IF EXISTS(SELECT 1 FROM academic_years a WHERE a.school_id=s AND d BETWEEN a.start_date AND a.end_date AND NOT year_writable(a.id)) THEN
-      RAISE EXCEPTION 'العام الدراسي مغلق: لا يمكن تعديل الحضور بصل��حية العرض فقط' USING ERRCODE='42501';
+      RAISE EXCEPTION 'العام الدراسي مغلق: لا يمكن تعديل الحضور بصلاحية العرض فقط' USING ERRCODE='42501';
     END IF;
   END LOOP;
   RETURN CASE WHEN TG_OP='DELETE' THEN OLD ELSE NEW END;

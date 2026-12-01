@@ -39,6 +39,6 @@ export function brandHeaderHtml(opts: { fallbackName?: string | undefined; side?
   if (!name && !b.logo && !opts.side) return "";
   const logo = b.logo ? `<img src="${esc(b.logo)}" alt="" style="width:58px;height:58px;object-fit:contain;border-radius:10px;border:1px solid #dde3e1;background:#fff;padding:3px">` : "";
   return `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:3px solid #1f5f4f;padding-bottom:10px;margin-bottom:14px">
-    <div style="display:flex;align-items:center;gap:12px">${logo}<div><div style="font-size:19px;font-weight:700;color:#1f2a44">${esc(name)}</div><div style="font-size:10px;color:#667">تقرير صادر من ��نصة ركاز</div></div></div>
+    <div style="display:flex;align-items:center;gap:12px">${logo}<div><div style="font-size:19px;font-weight:700;color:#1f2a44">${esc(name)}</div><div style="font-size:10px;color:#667">تقرير صادر من منصة ركاز</div></div></div>
     ${opts.side ? `<div style="font-size:11px;color:#444;line-height:1.8;text-align:left">${opts.side}</div>` : ""}</div>`;
 }

@@ -321,7 +321,7 @@ create function public.sf_collect(_student uuid,_request_key uuid,_p jsonb) retu
 create function public.sf_reverse(_student uuid,_collection uuid,_reason text) returns void language plpgsql security definer set search_path=public as $$declare c sf_collections; s uuid; begin
  select school_id into s from students where id=_student for update; perform _sf_guard(s,'setup');
  select * into c from sf_collections where id=_collection and student_id=_student for update;
- if c.id is null or length(btrim(coalesce(_reason,'')))<3 then raise exception 'اختر العملية وأدخل السبب'; end if;
+ if c.id is null or length(btrim(coalesce(_reason,'')))<3 then raise exception 'ا��تر العملية وأدخل السبب'; end if;
  if c.accounting_confirmed then raise exception 'العكس المحاسبي يتطلب اعتماد وافق'; end if;
  if c.status='reversed' then return; end if;
  update sf_collections set status='reversed',updated_at=now() where id=c.id;

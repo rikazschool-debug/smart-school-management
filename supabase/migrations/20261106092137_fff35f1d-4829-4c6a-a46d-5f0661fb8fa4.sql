@@ -234,7 +234,7 @@ end $$;
 create or replace function public.hr_perm_list(_org uuid, _f jsonb default '{}') returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare st text := nullif(_f->>'status',''); sch uuid := nullif(_f->>'school','')::uuid; team boolean := coalesce((_f->>'team')::boolean,false);
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخ��ل'; end if;
   if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
   return coalesce((select jsonb_agg(_hr_pm_row(r) order by (r.status in ('pending_manager','pending_hr')) desc, r.date_from desc) from hr_perm_requests r join hr_employees e on e.id=r.employee_id
     where r.org_id=_org and e.user_id is distinct from auth.uid()

@@ -44,7 +44,7 @@ const def = { schedule: { type: "daily", at: "07:00", quiet: false }, when: { va
   { type: "mt_request", key: "req", title: "فحص طفايات الحريق قبل تجديد {{name}}", description: "فحص وتعبئة الطفايات", category: cat, place: "المبنى الرئيسي", priority: "high" },
   { type: "wait_until", key: "w", when: { var: "out_req_status", op: "in", value: ["completed", "closed"] }, every_minutes: 60, max_minutes: 2880, timeout: [{ type: "escalate", title: "طلب الصيانة {{out_req_ref}} متأخر", groups: [{ by: "role", role: "principal" }] }] },
   { type: "report", key: "rep", title: "تقرير الحضور الأسبوعي", source: "rep.attendance_week", share: [{ by: "role", role: "principal" }], notify: true }] };
-const rule = await c.rpc("au_rule_save", { _org: org, _id: null, _name: "صيانة قبل تجديد الشهادات", _event: "ds.org_docs", _schools: null, _def: def });
+const rule = await c.rpc("au_rule_save", { _org: org, _id: null, _name: "صيانة قبل تجديد الشهاد��ت", _event: "ds.org_docs", _schools: null, _def: def });
 if (rule.error) throw rule.error;
 const days = Array.from({ length: 7 }, (_, i) => new Date(Date.now() + 3 * 3600e3 - (7 - i) * 864e5).toISOString().slice(0, 10));
 const rows = days.map((d, i) => ({ date: d, present: 180 + i, late: 6 - (i % 3), absent: 9 + (i % 4), excused: 2, pending: 0, total: 197 + i }));

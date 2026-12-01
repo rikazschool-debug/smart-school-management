@@ -220,7 +220,7 @@ begin
   if c.rev <> _rev then raise exception 'تغير السجل؛ حدّث الصفحة'; end if;
   if c.stage in ('converted','rejected','withdrawn') then raise exception 'المرشح في حالة نهائية'; end if;
   if _stage not in ('screening','shortlisted','interview','rejected','withdrawn') then raise exception 'المرحلة تُحدد من الفرز أو المقابلة؛ العرض والقبول عبر العرض'; end if;
-  if _stage in ('rejected','withdrawn') and length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اكتب السبب'; end if;
+  if _stage in ('rejected','withdrawn') and length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اك��ب السبب'; end if;
   if c.stage in ('offer','accepted') and _stage not in ('rejected','withdrawn') then raise exception 'المرشح لديه عرض؛ لا يعود لمرحلة سابقة'; end if;
   update hr_rc_candidates set stage=_stage, stage_reason=nullif(btrim(coalesce(_reason,'')),''), rev=rev+1 where id=_id;
   if _stage in ('rejected','withdrawn') then update hr_rc_offers set status='withdrawn' where candidate_id=_id and status in ('draft','approved'); end if;
@@ -294,7 +294,7 @@ begin
   if c.stage <> 'accepted' then raise exception 'التحويل بعد قبول المرشح للعرض المعتمد فقط'; end if;
   select * into o from hr_rc_offers where candidate_id=_cand and status='accepted' order by version desc limit 1;
   if o.id is null then raise exception 'لا يوجد عرض مقبول'; end if;
-  if (select count(*) from hr_rc_candidates where vacancy_id=v.id and stage='converted') >= v.seats then raise exception '��كت��ل عدد شواغر هذا الاحتياج'; end if;
+  if (select count(*) from hr_rc_candidates where vacancy_id=v.id and stage='converted') >= v.seats then raise exception 'اكتمل عدد شواغر هذا الاحتياج'; end if;
   if c.national_id is not null then select * into e from hr_employees where org_id=c.org_id and national_id=c.national_id; end if;
   if e.id is not null then
     if coalesce((_p->>'link_existing')::boolean,false) is not true then raise exception 'EXISTS:يوجد ملف موظف بنفس الهوية (%). أكّد الربط به بدل إنشاء ملف مكرر', e.employee_no; end if;
