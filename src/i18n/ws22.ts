@@ -582,7 +582,7 @@ const ar: Record<string, string> = {
   "ws22.pc.expense.90": "قيود التصحيح",
   "ws22.pc.expense.91": "مُستلم",
   "ws22.pc.expense.92": "بانتظار التأكيد",
-  "ws22.pc.expense.93": "إرفاق سند ��لا��ترداد",
+  "ws22.pc.expense.93": "إرفاق سند الاسترداد",
   "ws22.pc.expense.94": "تأكيد الاستلام",
   "ws22.pc.expense.95": "تأكد الاسترداد وأُضيف للرصيد",
   "ws22.pc.expense.96": "نموذج الإصدار {version}",

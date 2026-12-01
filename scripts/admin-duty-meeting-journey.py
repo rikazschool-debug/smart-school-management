@@ -35,7 +35,7 @@ async def main():
         chk("U5 preview lists recipients and no conflicts", await vp.get_by_text("معاينة النشر").count() == 1 and await vp.get_by_text("لا توجد تعارضات").count() == 1)
         await vp.get_by_role("button", name="نشر الجدول").click(); chk("U6 publish", await toast(vp, "نُشر الجدول")); await vp.wait_for_timeout(2000)
         t2 = await login(br, "t2"); await t2.goto(B + "/app/admin/duties"); await t2.wait_for_timeout(2500)
-        u7a = await t2.get_by_text("الفسحة ��لكبرى").count(); u7b = await t2.get_by_role("tab", name="جدول الأسبوع").count()
+        u7a = await t2.get_by_text("الفسحة الكبرى").count(); u7b = await t2.get_by_role("tab", name="جدول الأسبوع").count()
         chk("U7 teacher sees own published duties only, no management tabs", u7a > 0 and u7b == 0, [u7a, u7b])
         await t2.get_by_role("button", name="إقرار الاستلام").first.click(); chk("U8 acknowledge", await toast(t2, "سُجّل اطلاعك")); await t2.wait_for_timeout(1500)
         await t2.get_by_role("button", name="نُفذت").first.click(); await dialog(t2, "تمت المناوبة"); chk("U9 execution documented", await toast(t2, "وُثّق التنفيذ"))
@@ -50,7 +50,7 @@ async def main():
         await pr.goto(B + "/app/admin/meetings"); await pr.wait_for_timeout(2000)
         await pr.get_by_role("button", name="اجتماع جديد").click()
         await pr.fill("#m-title", "لجنة متابعة الحالات"); await pr.fill("#m-purpose", "مراجعة"); await pr.fill("#m-date", T); await pr.fill("#m-time", "09:30")
-        await pr.fill("#m-loc", "مكتب الوكيل"); await pr.fill("#m-agenda", "1. حالة خاصة"); await pr.locator("#m-priv").select_option("restricted")
+        await pr.fill("#m-loc", "مكتب ا��وكيل"); await pr.fill("#m-agenda", "1. حالة خاصة"); await pr.locator("#m-priv").select_option("restricted")
         await pr.wait_for_timeout(1500)
         for n in ["معلم لديه حصة", "معلم المناوبة أ"]: await pr.get_by_label(n).first.check()
         await pr.get_by_role("button", name="حفظ مسودة", exact=True).click(); await pr.wait_for_url("**/admin/meetings/**", timeout=15000); await pr.wait_for_timeout(2500); murl = pr.url

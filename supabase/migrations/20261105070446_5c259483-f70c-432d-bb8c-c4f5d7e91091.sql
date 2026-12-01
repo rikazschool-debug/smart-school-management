@@ -423,7 +423,7 @@ begin
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'السبب مطلوب'; end if;
   if nullif(btrim(coalesce(_key,'')),'') is null then raise exception 'مفتاح العملية مطلوب'; end if;
   sch := _hr_emp_school(_emp);
-  if _hr_at_closed(sch,(_at at time zone 'Asia/Riyadh')::date) then raise exception 'يوم الحضور مغلق؛ أعد فتحه أولًا'; end if;
+  if _hr_at_closed(sch,(_at at time zone 'Asia/Riyadh')::date) then raise exception 'يوم الحضور مغلق؛ ��عد فتحه أولًا'; end if;
   k := _source || ':' || left(btrim(_key),120);
   insert into hr_att_punches(org_id,employee_id,at,source,key,reason,created_by) values(e.org_id,_emp,_at,_source,k,btrim(_reason),auth.uid()) on conflict (org_id,key) do nothing;
   if not found then return jsonb_build_object('duplicate',true); end if;

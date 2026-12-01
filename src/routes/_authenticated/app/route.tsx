@@ -72,7 +72,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   members: { to: "/app/members", label: "المستخدمون والأدوار", icon: UserCog },
   academic: { to: "/app/academic", label: "الهيكل الأكاديمي", icon: Network },
   teachers: { to: "/app/teachers", label: "الكادر التعليمي", icon: UsersRound },
-  courses: { to: "/app/courses", label: "المقررات الدراسية وإسنادها", icon: BookOpen },
+  courses: { to: "/app/courses", label: "المقررات ال��راسية وإسنادها", icon: BookOpen },
   students: { to: "/app/students", label: "الطلاب", icon: GraduationCap },
   guardians: { to: "/app/guardians", label: "أولياء الأمور", icon: Users },
   tags: { to: "/app/tags", label: "الوسوم", icon: Tags },
@@ -533,7 +533,7 @@ function Onboarding({ onSignOut }: { onSignOut: () => void }) {
         <div>
           <h1 className="font-display text-2xl">{tl("مرحبًا بك في ركاز")}</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            {tl("لا توجد لك عضوية بعد. إن كانت مدرستك قد دعتك، اطلب منهم التأكد من بريدك ثم حدّث الصفحة. أو ��جّل مؤسستك الآن لتصبح مالكها.")}
+            {tl("لا توجد لك عضوية بعد. إن كانت مدرستك قد دعتك، اطلب منهم التأكد من بريدك ثم حدّث الصفحة. أو سجّل مؤسستك الآن لتصبح مالكها.")}
           </p>
         </div>
         <form

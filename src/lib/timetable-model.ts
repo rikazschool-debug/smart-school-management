@@ -125,7 +125,7 @@ export function readiness(input: TTInput, mode: "fill" | "redistribute"): ReadyI
   const weekSlots = m.days.reduce((a, d) => a + (m.dayLessons.get(d)?.length ?? 0), 0);
   const need = new Map<string, number>();
   for (const c of input.courses) {
-    if (!c.teacher_id) { out.push({ level: "warn", text: `${c.subject} — ${c.section}: لا يوجد تكليف معتمد ساري؛ لن يُوزَّع` }); continue; }
+    if (!c.teacher_id) { out.push({ level: "warn", text: `${c.subject} — ${c.section}: ل�� يوجد تكليف معتمد ساري؛ لن يُوزَّع` }); continue; }
     if (c.teacher_count > 1) out.push({ level: "warn", text: `${c.subject} — ${c.section}: أكثر من معلم مكلف؛ يُستخدم ${m.teacher.get(c.teacher_id)?.name}` });
     if (c.needs_double && c.weekly < 2) out.push({ level: "warn", text: `${c.subject} — ${c.section}: ��لحصة المزدوجة تتطلب حصتين أسبوعيًا على الأقل` });
     need.set(c.teacher_id, (need.get(c.teacher_id) ?? 0) + c.weekly);

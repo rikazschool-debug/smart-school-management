@@ -46,7 +46,7 @@ export const shellEn: Dict = {
   "طلبات أولياء الأمور المقدَّمة للمدرسة ومتابعة حالتها والرد عليها.": "Guardian requests submitted to the school: track status and reply.",
   "طلبات الانضمام إلى المنصة ومراجعتها واتخاذ القرار بشأنها.": "Requests to join the platform: review and decide.",
   "إشعارات تصدرها المنصة للمجموعات والمستخدمين.": "Notices the platform sends to groups and users.",
-  "اشتراكات المجموعات والأقسام المتاحة في كل باقة.": "Group subscriptions and the sections included in each plan.",
+  "اشتراكات المجموعات والأقسام المتاحة في ��ل باقة.": "Group subscriptions and the sections included in each plan.",
   "بيانات المدارس والفروع التابعة للمجموعة وحالتها.": "Data and status of the group's schools and branches.",
   "المراحل والصفوف والشعب والأقسام والمواد التي يقوم عليها العمل الدراسي.": "The stages, grades, sections, departments and subjects that school work is built on.",
   "سجل الكادر التعليمي والإداري في الفرع مع الإسناد والوسوم.": "The branch's teaching and admin staff register with assignments and tags.",

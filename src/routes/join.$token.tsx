@@ -14,7 +14,7 @@ import { useT, t } from "@/i18n";
 
 export const Route = createFileRoute("/join/$token")({
   head: () => ({ meta: [
-    { title: "التسجيل ��ي دورة — ركاز" }, { name: "description", content: "نموذج التسجيل في دورة تنظمها المدرسة. لا يلزم حساب في ركاز." },
+    { title: "التسجيل في دورة — ركاز" }, { name: "description", content: "نموذج التسجيل في دورة تنظمها المدرسة. لا يلزم حساب في ركاز." },
     { property: "og:title", content: "التسجيل في دورة — ركاز" }, { property: "og:description", content: "سجّل في الدورة وتابع حالة طلبك برابط آمن." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" },
   ] }),

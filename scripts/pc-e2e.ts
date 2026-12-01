@@ -191,7 +191,7 @@ try {
   let owg = (await off.c.rpc("pc_expense_get", { _id: own.data })).data as any;
   await off.c.rpc("pc_expense_action", { _id: own.data, _action: "submit", _rev: owg.rev, _reason: null });
   owg = (await apr.c.rpc("pc_expense_get", { _id: own.data })).data as any;
-  const owa = await apr.c.rpc("pc_expense_action", { _id: own.data, _action: "approve", _rev: owg.rev, _reason: "موافقة استثن��ء" });
+  const owa = await apr.c.rpc("pc_expense_action", { _id: own.data, _action: "approve", _rev: owg.rev, _reason: "موافقة استثناء" });
   check("22 own-money expense needs approval and touches no custody balance", !own.error && !owa.error && Number((await get(off.c, C1)).bal.book) === 650 && Number(g2.bal.book) === 300, [own.error, owa.error]);
   // cancel after disbursement refused
   g = await get(off.c, C1);

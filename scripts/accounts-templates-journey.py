@@ -22,7 +22,7 @@ async def download(page, path):
         await page.get_by_role("button", name="تنزيل القالب الفارغ").click()
     await (await dl.value).save_as(str(path)); return path
 def inspect(path):
-    wb = openpyxl.load_workbook(path); ws = wb["البيا��ات"]
+    wb = openpyxl.load_workbook(path); ws = wb["البيانات"]
     heads = [c.value for c in ws[1] if c.value]
     data = [r for r in ws.iter_rows(min_row=2, values_only=True) if any(v not in (None, "") for v in r)]
     return wb, ws, heads, data, ws.cell(2, 2).number_format
@@ -44,7 +44,7 @@ async def main():
         col = lambda name: heads.index(name) + 1
         fmt = ws.cell(2, col("رقم الهوية")).number_format
         check("1 blank student template: Rikaz columns incl. display name, no rows, ID column kept as text, instructions sheet", heads[:3] == ["اسم الطالب", "الاسم المعروض", "رقم الهوية"] and not data and fmt == "@" and "تعليمات" in wb.sheetnames, [heads, len(data), fmt])
-        K = ["اسم الطالب", "رقم الهوية", "تاريخ الميلاد", "الجنس", "الصف", "الفصل", "اسم ولي الأمر", "هوية ولي الأمر", "جوال ولي الأمر", "صلة القرابة"]
+        K = ["اسم الطالب", "رقم الهوية", "تاريخ الميلاد", "الجنس", "الصف", "الفصل", "اسم ولي الأمر", "هوية ولي الأمر", "جو��ل ولي الأمر", "صلة القرابة"]
         rows = [["طالب قالب أول", nid(8), "2015-03-01", "ذكر", "الأول الابتدائي", "أ", "ولي قالب", "", ph(8), "أب"],
                 ["", nid(9), "2015-03-02", "ذكر", "الأول الابتدائي", "أ"],
                 ["طالب بلا هوية", "", "2015-03-03", "ذكر", "الأول الابتدائي", "أ"],

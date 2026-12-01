@@ -210,7 +210,7 @@ create or replace function public.adm_meeting_save(_id uuid, _school uuid, _d js
 declare m adm_meetings; mem uuid[]; old uuid[]; nid uuid; p uuid; ts timestamptz; dur int; wr uuid; dep uuid; moved boolean := false; nr int; begin
   if _id is null then
     if _client is not null then select * into m from adm_meetings where organizer=auth.uid() and client_id=_client; if m.id is not null then return jsonb_build_object('id', m.id, 'rev', m.rev); end if; end if;
-    if _school is null or not has_school_role(_school, array['principal','vice_principal','dept_head']::app_role[]) then raise exception 'تنظيم الاجتماعات لمدير المدرسة والوكيل ورؤساء الأقسام'; end if;
+    if _school is null or not has_school_role(_school, array['principal','vice_principal','dept_head']::app_role[]) then raise exception 'تنظيم الاجتماعات لمدير ا��مدرسة والوكيل ورؤساء الأقسام'; end if;
   else
     select * into m from adm_meetings where id=_id for update;
     if m.id is null or m.organizer <> auth.uid() then raise exception 'تعديل الاجتماع لمنظمه فقط'; end if;

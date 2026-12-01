@@ -73,7 +73,7 @@ async function main() {
   const prNo = await pr.c.rpc("sv_asg_save", { _id: null, _rev: null, _p: P() }); check("principal without delegation cannot assign", err(prNo, /صلاحية/), prNo.error);
   const outT = await owner.c.rpc("sv_asg_save", { _id: null, _rev: null, _p: P({ teacher_ids: [te1.id, teB.id] }) }); check("teacher of another branch refused", err(outT, /معلم خارج/), outT.error);
   const outC = await owner.c.rpc("sv_asg_save", { _id: null, _rev: null, _p: P({ course_ids: [b.course.id] }) }); check("course of another branch refused", err(outC, /مقرر خارج/), outC.error);
-  const notTaught = await owner.c.rpc("sv_asg_save", { _id: null, _rev: null, _p: P({ course_ids: [course2.id] }) }); check("course not taught by chosen teachers refused", err(notTaught, /لا يد��ّس��/), notTaught.error);
+  const notTaught = await owner.c.rpc("sv_asg_save", { _id: null, _rev: null, _p: P({ course_ids: [course2.id] }) }); check("course not taught by chosen teachers refused", err(notTaught, /لا يدرّسه/), notTaught.error);
   const notSup = await owner.c.rpc("sv_asg_save", { _id: null, _rev: null, _p: P({ supervisor_id: t1.id }) }); check("non-supervisor refused", err(notSup, /ليس مشرفًا/), notSup.error);
   const badT = await owner.c.rpc("sv_asg_save", { _id: null, _rev: null, _p: P({ ends_at: iso(-120) }) }); check("end before start refused", err(badT), badT.error);
   const asg = await owner.c.rpc("sv_asg_save", { _id: null, _rev: null, _p: P() }); check("owner assigns supervisor to branch A + teacher 1", !asg.error, asg.error);

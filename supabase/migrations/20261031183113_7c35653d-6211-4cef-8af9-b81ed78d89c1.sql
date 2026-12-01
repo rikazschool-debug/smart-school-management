@@ -134,7 +134,7 @@ begin
   if per.kind <> 'lesson' then raise exception 'لا يمكن وضع حصة في فترة راحة'; end if;
   select study_days into days from school_day_settings where school_id=tt.school_id;
   if not (new.day = any(coalesce(days,'{0,1,2,3,4}'))) then raise exception 'اليوم % ليس يوم دراسة', dn[new.day+1]; end if;
-  if new.room_id is not null and (select school_id from rooms where id=new.room_id) <> tt.school_id then raise exception 'القاعة لا تتبع المدرسة'; end if;
+  if new.room_id is not null and (select school_id from rooms where id=new.room_id) <> tt.school_id then raise exception 'القاعة لا ت��بع المدرسة'; end if;
   d := coalesce(tt.effective_from, current_date);
   if not exists(select 1 from teacher_assignments a where a.course_id=new.course_id and a.teacher_id=new.teacher_id and a.status='approved' and a.start_date<=d and (a.end_date is null or a.end_date>=d)) then
     raise exception 'المعلم غير مكلف بهذا المقرر في تاريخ %', d; end if;
