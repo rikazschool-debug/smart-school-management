@@ -90,9 +90,11 @@ function StudentSingleExtras({ schoolId, v, set, plain }: { schoolId: string; v:
   useEffect(() => {
     let off = false;
     void (async () => {
+      // with an open year, stage/grade choices come from that year's offered structure (same source as the academic setup)
+      const structure = yearId ? await db.rpc("school_year_structure", { _school: schoolId, _year: yearId }) : null;
       const [st, gr, se] = await Promise.all([
-        db.from("stages").select("id, name, sort_order").eq("school_id", schoolId).order("sort_order"),
-        db.from("grades").select("id, name, stage_id, sort_order").eq("school_id", schoolId).order("sort_order"),
+        structure ? Promise.resolve({ data: structure.data?.stages ?? [] }) : db.from("stages").select("id, name, sort_order").eq("school_id", schoolId).order("sort_order"),
+        structure ? Promise.resolve({ data: structure.data?.grades ?? [] }) : db.from("grades").select("id, name, stage_id, sort_order").eq("school_id", schoolId).order("sort_order"),
         (yearId ? db.from("sections").select("id, name, grade_id").eq("school_id", schoolId).eq("year_id", yearId).order("name") : db.from("sections").select("id, name, grade_id, academic_years!inner(is_current)").eq("school_id", schoolId).eq("academic_years.is_current", true).order("name")),
       ]);
       if (off) return;

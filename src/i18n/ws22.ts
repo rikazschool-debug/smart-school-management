@@ -599,7 +599,7 @@ const ar: Record<string, string> = {
   "ws22.pc.formbuilder.8": "نُشر الإصدار الجديد",
   "ws22.pc.formbuilder.9": "نموذج إدخال الفواتير",
   "ws22.pc.formbuilder.10": "المنشور: الإصدار {version} ({published_at} — {published_by})",
-  "ws22.pc.formbuilder.11": "لا يوجد إصدار منشور — يُستخدم النموذج الافتراضي",
+  "ws22.pc.formbuilder.11": "لا يوجد إصدار منش��ر — يُستخدم النموذج الافتراضي",
   "ws22.pc.formbuilder.12": " · مسودة الإصدار {version}",
   "ws22.pc.formbuilder.13": "إخفاء المعاينة",
   "ws22.pc.formbuilder.14": "معاينة",

@@ -21,5 +21,5 @@ it("access denial exposes neither download nor file content",async()=>{
 });
 it("editing section derives its stage and never persists transient selector",async()=>{
  const save=vi.fn();render(<RecordForm schoolId="school" initial={{grades:{stage_id:"stage"},grade_id:"grade",available:true}} fields={[{key:"_stage",label:"Stage",type:"select",transient:true,initialPath:["grades","stage_id"],options:[{value:"stage",label:"Stage"}]},{key:"grade_id",label:"Grade"},{key:"available",label:"Available",type:"checkbox"}]} submitting={false} onSubmit={save}/>,{wrapper});
- fireEvent.click(screen.getByRole("button",{name:"حفظ"}));await waitFor(()=>expect(save).toHaveBeenCalledWith({grade_id:"grade",available:true}));
+ fireEvent.click(screen.getByRole("button",{name:"حفظ"}));await waitFor(()=>expect(save).toHaveBeenCalledWith({grade_id:"grade",available:true},expect.objectContaining({_stage:"stage"})));
 });

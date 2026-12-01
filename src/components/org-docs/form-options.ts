@@ -3,7 +3,7 @@ export const DOCUMENT_TYPES = [
   "رخصة البلدية", "شهادة الزكاة والضريبة", "وثيقة تأمين", "هوية رقمية", "أخرى",
 ];
 
-export const SERVICE_TYPES = ["المقصف", "الزي المدرسي", "ا��نظافة", "الحراسة", "النقل", "الصيانة", "أخرى"];
+export const SERVICE_TYPES = ["المقصف", "الزي المدرسي", "النظافة", "الحراسة", "النقل", "الصيانة", "أخرى"];
 
 export const ATTACHMENT_ACCEPT = "application/pdf,image/png,image/jpeg";
 

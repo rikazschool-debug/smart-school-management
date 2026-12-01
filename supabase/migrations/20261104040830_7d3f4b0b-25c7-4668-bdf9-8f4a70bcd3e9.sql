@@ -373,7 +373,7 @@ begin
       perform _mt_ev(_id,'reply','public',body,null,null);
     end if;
     if me <> n.requested_by then perform _mt_note(n, n.requested_by, 'رد جديد على طلبك', 'reply:'||n.rev); end if;
-    if n.assignee_id is not null then perform _mt_note(n, n.assignee_id, 'رد جديد على الطلب', 'reply:'||n.rev); end if;
+    if n.assignee_id is not null then perform _mt_note(n, n.assignee_id, 'رد جديد على الط��ب', 'reply:'||n.rev); end if;
 
   elsif _action = 'note' then
     if not _mt_team(r, me) then raise exception 'الملاحظات الداخلية لفريق الصيانة' using errcode='42501'; end if;
@@ -554,7 +554,7 @@ begin
     or not _mt_can_read(_id, me) then raise exception 'غير مصرح بإرفاق ملف هنا' using errcode='42501'; end if;
   select * into pol from _file_policy(r.school_id);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
-  if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغا��ايت)', pol.max_bytes/1048576; end if;
+  if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
   p := r.school_id || '/mt/' || fid;
   insert into files(id, school_id, storage_path, name, mime_type, size_bytes, source_type, source_id, category, uploaded_by)
     values (fid, r.school_id, p, left(_name,200), _mime, _size, 'maint', _id, r.kind, me);

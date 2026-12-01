@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useYearStructure } from "@/components/year-structure";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
@@ -27,7 +28,9 @@ const STATE: Record<string, string> = lazyMap(() => ({ new: tx("sf.230"), exists
 export function BulkSetup({ schoolId, yearId }: { schoolId: string; yearId: string }) { const tx = useT();
   const qc = useQueryClient();
   const [grade, setGrade] = useState("");
-  const grades = useQuery({ queryKey: ["sf-grades", schoolId], queryFn: async () => { const { data, error } = await db.from("grades").select("id,name,stages(name)").eq("school_id", schoolId); if (error) throw error; return data as Row[]; } });
+  // grade choices follow the year's offered structure (same source as the academic setup)
+  const structure = useYearStructure(schoolId, yearId);
+  const grades = { data: (structure.data?.grades ?? []).map((g) => ({ id: g.id, name: g.name, stages: { name: structure.data?.stages.find((st) => st.id === g.stage_id)?.name } })) as Row[] };
   const pv = useQuery({ enabled: !!yearId, queryKey: [...SF_KEY, "bulk", schoolId, yearId, grade], queryFn: async () => { const { data, error } = await db.rpc("sf_bulk_preview", { _school: schoolId, _year: yearId, _grade: grade || null, _students: null }); if (error) throw error; return data as Row; }, retry: false });
   const [busy, setBusy] = useState(false);
   const rows = (pv.data?.["rows"] ?? []) as Row[];

@@ -72,7 +72,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   members: { to: "/app/members", label: "المستخدمون والأدوار", icon: UserCog },
   academic: { to: "/app/academic", label: "الهيكل الأكاديمي", icon: Network },
   teachers: { to: "/app/teachers", label: "الكادر التعليمي", icon: UsersRound },
-  courses: { to: "/app/courses", label: "المقررات ال��راسية وإسنادها", icon: BookOpen },
+  courses: { to: "/app/courses", label: "المقررات الدراسية وإسنادها", icon: BookOpen },
   students: { to: "/app/students", label: "الطلاب", icon: GraduationCap },
   guardians: { to: "/app/guardians", label: "أولياء الأمور", icon: Users },
   tags: { to: "/app/tags", label: "الوسوم", icon: Tags },

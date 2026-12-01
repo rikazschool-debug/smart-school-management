@@ -40,7 +40,7 @@ export function initTheme(): Theme {
 }
 
 export function setTheme(t: Theme): void {
-  try { localStorage.setItem(KEY, t); } catch { /* يبقى ف�� الذاكرة لهذه الجلسة */ }
+  try { localStorage.setItem(KEY, t); } catch { /* يبقى في الذاكرة لهذه الجلسة */ }
   setThemeMemory(t);
 }
 

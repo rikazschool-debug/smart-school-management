@@ -1,16 +1,20 @@
-import { useState } from "react";
-import { SUBJECT_PRESETS, subjectPresets } from "@/lib/subject-presets";
+import { useEffect, useState } from "react";
+import { SUBJECT_PRESETS, subjectPresets, subjectPresetsFor } from "@/lib/subject-presets";
+import { Input } from "@/components/ui/input";
 import { selectCls } from "@/components/ui/native-select";
 import { Label } from "@/components/ui/label";
 
-export function SubjectNameSelect({ value, values, set }: { value: unknown; values: Record<string, unknown>; set: (patch: Record<string, unknown>) => void }) {
+/** Course name choices for the chosen stage/grade. `stageName`/`gradeName` are the school's own names when the
+ * stage/grade values are IDs from the school-year structure; without them the values are preset keys. */
+export function SubjectNameSelect({ value, values, set, stageName, gradeName }: { value: unknown; values: Record<string, unknown>; set: (patch: Record<string, unknown>) => void; stageName?: string | undefined; gradeName?: string | undefined }) {
   const stage = String(values["_subjectStage"] ?? "");
   const grade = String(values["_subjectGrade"] ?? "");
-  const names = subjectPresets(stage, grade);
+  const names = stageName !== undefined ? subjectPresetsFor(stageName, gradeName ?? "") : subjectPresets(stage, grade);
   const current = String(value ?? "");
+  if (stage && grade && !names.length) return <Input id="name" value={current} maxLength={150} onChange={e => set({ name: e.target.value })} />;
   return <select id="name" className={selectCls("w-full")} value={current} disabled={!stage || !grade} onChange={e => set({ name: e.target.value })}>
     <option value="">{!stage ? "اختر المرحلة أولًا" : !grade ? "اختر الصف أولًا" : "اختر المقرر"}</option>
-    {!stage && current && <option value={current}>{current}</option>}
+    {current && !names.includes(current) && <option value={current}>{current}</option>}
     {names.map(name => <option key={name} value={name}>{name}</option>)}
   </select>;
 }
@@ -40,4 +44,22 @@ export function SubjectPresetPicker({ onSelect }: { onSelect: (name: string) => 
       </div>
     </div>
   </section>;
+}
+type Opt = { id: string; name: string };
+/** Stage/grade select fed by the open school-year structure: one stage is chosen automatically, and a value that is no
+ * longer offered (school, year or stage switched) is cleared together with the choices that depend on it. */
+export function StructureSelect({ id, options, value, set, field, clears, auto = false, placeholder }: { id: string; options: Opt[]; value: unknown; set: (patch: Record<string, unknown>) => void; field: string; clears: string[]; auto?: boolean; placeholder: string }) {
+  const current = String(value ?? "");
+  const valid = options.some((o) => o.id === current);
+  const only = auto && options.length === 1 ? options[0]!.id : "";
+  const reset = Object.fromEntries(clears.map((k) => [k, ""]));
+  useEffect(() => {
+    if (current && !valid) set({ [field]: "", ...reset });
+    else if (!current && only) set({ [field]: only });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [current, valid, only]);
+  return <select id={id} className={selectCls("w-full")} value={valid ? current : ""} disabled={!options.length} onChange={(e) => set({ [field]: e.target.value, ...reset })}>
+    <option value="">{options.length ? placeholder : "لا توجد خيارات مهيّأة لهذا العام"}</option>
+    {options.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
+  </select>;
 }

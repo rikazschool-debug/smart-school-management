@@ -118,7 +118,8 @@ export function RecordForm({
   fields: Field[];
   schoolId: string;
   initial: Row;
-  onSubmit: (v: Row) => void;
+  /** `all` also carries transient fields, for screens that save through a validating RPC */
+  onSubmit: (v: Row, all?: Row) => void;
   submitting: boolean;
   onCancel?: (() => void) | undefined;
 }) {
@@ -153,7 +154,7 @@ export function RecordForm({
           if (f.type === "checkbox") val = !!val;
           out[f.key] = val;
         }
-        onSubmit(out);
+        onSubmit(out, v);
       }}
     >
       <div className="grid gap-4 sm:grid-cols-2">
@@ -199,7 +200,7 @@ export function RecordForm({
 
 export function CrudTable({
   title, table, schoolId, select = "*", fields, columns, searchKeys, filter, filters, canWrite,
-  canDelete = canWrite, canCreate = canWrite, order = "created_at", defaults, extraActions, toolbar, exportable = true, searchPlaceholder, multiTags = false, onCreated, onUpdated, person, formExtra,
+  canDelete = canWrite, canCreate = canWrite, order = "created_at", defaults, extraActions, toolbar, exportable = true, searchPlaceholder, multiTags = false, onCreated, onUpdated, person, formExtra, onSave,
 }: {
   title: string; table: string; schoolId: string; select?: string; fields: Field[]; columns: Column[];
   searchKeys: string[]; filter?: Record<string, unknown>; filters?: FilterDef[]; canWrite: boolean; /** hide the generic «إضافة» when a screen owns its own add flow */ canCreate?: boolean;
@@ -210,6 +211,7 @@ export function CrudTable({
   /** called with the row id after a successful edit */ onUpdated?: ((id: string) => void) | undefined;
   /** people lists: name opens the side card; selection, tag filter and bulk actions (all re-checked on the server) */ person?: { kind: PersonKind } | undefined;
   /** shown above the add form; `fill` merges values into it (e.g. copy from an HR file) */ formExtra?: ((fill: (v: Row) => void, close: () => void) => ReactNode) | undefined;
+  /** replaces the direct insert/update with a server-validated save; receives persisted and transient values */ onSave?: ((v: Row, all: Row, id: string | null) => Promise<void>) | undefined;
 }) {
   const qc = useQueryClient();
   const scope = useWorkspaceYear(schoolId);
@@ -324,7 +326,8 @@ export function CrudTable({
     return (count ?? 0) as number;
   } });
   const save = useMutation({
-    mutationFn: async (v: Row) => {
+    mutationFn: async ({ v, all }: { v: Row; all: Row }) => {
+      if (onSave) { const id = (editing?.["id"] as string | undefined) ?? null; await onSave(v, all, id); if (id) onUpdated?.(id); return null; }
       const payload = { ...defaults, ...v, school_id: schoolId };
       if (editing?.["id"]) { const res = await db.from(table).update(v).eq("id", editing["id"]); if (res.error) throw res.error; onUpdated?.(editing["id"] as string); return null; }
       const res = onCreated ? await db.from(table).insert(payload).select().single() : await db.from(table).insert(payload);
@@ -539,7 +542,7 @@ export function CrudTable({
             </div>
           )}
           {editing && !editing["id"] && formExtra?.((v) => { setEditing((e) => ({ ...(e ?? {}), ...v })); setFormKey((k) => k + 1); }, () => { setEditing(null); void qc.invalidateQueries(); })}
-          {editing && <RecordForm key={formKey} fields={fields} schoolId={schoolId} initial={editing} onSubmit={(v) => save.mutate(v)} submitting={save.isPending} onCancel={() => setEditing(null)} />}
+          {editing && <RecordForm key={formKey} fields={fields} schoolId={schoolId} initial={editing} onSubmit={(v, all) => save.mutate({ v, all: all ?? v })} submitting={save.isPending} onCancel={() => setEditing(null)} />}
         </DialogContent>
       </Dialog>
     </section>

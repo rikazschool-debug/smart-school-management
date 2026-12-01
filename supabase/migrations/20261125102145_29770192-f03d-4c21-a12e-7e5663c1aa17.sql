@@ -6,7 +6,7 @@ begin
   stg := _api_ids(_p->'stage_ids'); grd := _api_ids(_p->'grade_ids'); sec := _api_ids(_p->'section_ids');
   alls := coalesce((_p->>'all_schools')::boolean, false);
   if alls then sch := null; end if;
-  if sch is not null and exists (select 1 from unnest(sch) i where not exists (select 1 from schools s where s.id = i and s.org_id = _org)) then raise exception 'مد��سة خارج المجموعة'; end if;
+  if sch is not null and exists (select 1 from unnest(sch) i where not exists (select 1 from schools s where s.id = i and s.org_id = _org)) then raise exception 'مدرسة خارج المجموعة'; end if;
   if yrs is not null and exists (select 1 from unnest(yrs) i where not exists (select 1 from academic_years y join schools s on s.id = y.school_id where y.id = i and s.org_id = _org and (sch is null or s.id = any(sch)))) then raise exception 'عام دراسي خارج النطاق'; end if;
   if trm is not null and exists (select 1 from unnest(trm) i where not exists (select 1 from terms t join schools s on s.id = t.school_id where t.id = i and s.org_id = _org and (sch is null or s.id = any(sch)) and (yrs is null or t.year_id = any(yrs)))) then raise exception 'فصل دراسي خارج النطاق أو لا يتبع العام المختار'; end if;
   if stg is not null and exists (select 1 from unnest(stg) i where not exists (select 1 from stages t join schools s on s.id = t.school_id where t.id = i and s.org_id = _org and (sch is null or s.id = any(sch)))) then raise exception 'مرحلة خارج النطاق'; end if;
@@ -56,7 +56,7 @@ begin
   end loop;
   st := coalesce(_api_tstz(_p->>'starts_at'), now()); ex := _api_tstz(nullif(_p->>'expires_at', ''));
   if ex is not null and ex <= st then raise exception 'تاريخ الانتهاء يجب أن يكون بعد البداية'; end if;
-  if coalesce(_p->>'direction', 'out') not in ('out', 'in', 'both') or coalesce(_p->>'master', 'rikaz') not in ('rikaz', 'external') or coalesce(_p->>'on_conflict', 'reject') not in ('reject', 'overwrite') then raise exception 'إعداد غير صالح'; end if;
+  if coalesce(_p->>'direction', 'out') not in ('out', 'in', 'both') or coalesce(_p->>'master', 'rikaz') not in ('rikaz', 'external') or coalesce(_p->>'on_conflict', 'reject') not in ('reject', 'overwrite') then raise exception 'إعداد ��ير صالح'; end if;
   return jsonb_build_object('name', btrim(coalesce(_p->>'name', '')), 'system_name', btrim(coalesce(_p->>'system_name', '')), 'description', coalesce(_p->>'description', ''),
     'scope_type', styp, 'all_schools', alls,
     'school_ids', to_jsonb(sch), 'year_ids', to_jsonb(yrs), 'term_ids', to_jsonb(trm), 'stage_ids', to_jsonb(stg), 'grade_ids', to_jsonb(grd), 'section_ids', to_jsonb(sec),

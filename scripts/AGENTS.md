@@ -192,3 +192,4 @@
 - scripts/promo-e2e.ts: promotion batch (preview, grade/capacity, last grade, withdrawn re-check, no duplicate, same record + guardian links; 12 checks).
 - scripts/offered-grades-e2e.ts: per-year offered grades (owner-only, sections refused, promotion preview, audit; 8 checks).
 - scripts/year-transition-e2e.ts: new year alongside current (placements kept until approval, no-section promotion + promo_place), past-year access grants (19 checks).
+- scripts/year-structure-manage-rollback.sql: stage/grade rename/remove/duplicate and course-save checks (14) on the authorized test project, run as one DO block that always rolls back.

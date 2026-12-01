@@ -364,7 +364,7 @@ declare cid uuid := _id; c record; org uuid := school_org(_school); sc text := c
       returning id into cid;
   else
     select * into c from circulars where id=cid for update;
-    if c is null or c.org_id<>org or not _can_circ_scope(c.org_id, c.scope, c.school_id) then raise exception 'غير ��وجود'; end if;
+    if c is null or c.org_id<>org or not _can_circ_scope(c.org_id, c.scope, c.school_id) then raise exception 'غير موجود'; end if;
     if c.status<>'draft' then raise exception 'التعميم منشور؛ استخدم «إصدار معدّل»'; end if;
     update circulars set school_id=_school, title=btrim(_title), body=coalesce(_body,''), publisher_label=_circ_label(sc, _school, org), priority=coalesce(_priority,'normal'), requires_ack=coalesce(_requires_ack,false), ack_due=_ack_due, audience=coalesce(_aud,'{}'), scope=sc, target_schools=tg where id=cid;
   end if;

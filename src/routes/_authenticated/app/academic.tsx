@@ -15,8 +15,7 @@ import type { AppContext } from "@/lib/session";
 import { ForbiddenState, LoadingState } from "@/components/states";
 import { useQuery } from "@tanstack/react-query";
 import { db, type Row } from "@/components/crud-page";
-import { SubjectNameSelect } from "@/components/subject-preset-picker";
-import { SUBJECT_PRESETS } from "@/lib/subject-presets";
+import { StructureSelect, SubjectNameSelect } from "@/components/subject-preset-picker";
 import { selectCls } from "@/components/ui/native-select";
 import { YearStructureList, useYearStructure } from "@/components/year-structure";
 import { useWorkspaceYear } from "@/lib/workspace-year";
@@ -98,7 +97,7 @@ function Academic({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t
                   defaults={{ capacity: 30, year_id: year }}
                   columns={[
                     { label: tx("ws25.acad.29"), render: (r) => r["name"] },
-                    { label: tx("ws25.acad.24"), render: (r) => r["grades"]?.name },
+                    { label: tx("ws25.acad.24"), render: (r) => structure.data?.grades.find((g) => g.id === r["grade_id"])?.name ?? r["grades"]?.name },
                     { label: tx("ws25.acad.25"), render: (r) => displayAcademicYear(r["academic_years"]?.name) },
                     { label: tx("ws25.acad.30"), render: (r) => `${r["enrollments"]?.[0]?.count ?? 0} / ${r["capacity"]}` },
                   ]} />}
@@ -107,11 +106,11 @@ function Academic({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t
                 {access("academic_departments") && <CrudTable title={tx("ws25.acad.31")} table="departments" schoolId={s} canWrite={edit("academic_departments")} order="name" searchKeys={["name"]}
                   fields={[{ key: "name", label: tx("ws25.acad.32"), required: true }]}
                   columns={[{ label: tx("ws25.acad.33"), render: (r) => r["name"] }]} />}
-                {access("academic_subjects") && <CrudTable title={tx("ws25.acad.34")} table="subjects" schoolId={s} canWrite={edit("academic_subjects")} order="name" select="*, departments(name)" searchKeys={["name", "code"]}
+                {access("academic_subjects") && <CrudTable key={`subjects-${s}-${year}`} title={tx("ws25.acad.34")} table="subjects" schoolId={s} onSave={async (v, all, id) => { const { error } = await db.rpc("subject_save", { _school: s, _year: year, _stage: all["_subjectStage"] || null, _grade: all["_subjectGrade"] || null, _id: id, _name: v["name"], _code: v["code"], _department: v["department_id"] }); if (error) throw error; }} canWrite={edit("academic_subjects")} order="name" select="*, departments(name)" searchKeys={["name", "code"]}
                   fields={[
-                    { key: "_subjectStage", label: tx("ws25.acad.22"), type: "select", transient: true, options: Object.keys(SUBJECT_PRESETS).map(value => ({ value, label: value })), resetFields: ["_subjectGrade", "name"] },
-                    { key: "_subjectGrade", label: tx("ws25.acad.35"), transient: true, custom: ({ value, values, set }) => <select id="_subjectGrade" className={selectCls("w-full")} disabled={!values["_subjectStage"]} value={String(value ?? "")} onChange={e => set({ _subjectGrade: e.target.value, name: "" })}><option value="">{values["_subjectStage"] ? tx("ws25.acad.36") : tx("ws25.acad.37")}</option>{Object.keys(SUBJECT_PRESETS[String(values["_subjectStage"] ?? "")] ?? {}).map(g => <option key={g} value={g}>{g}</option>)}</select> },
-                    { key: "name", label: tx("ws25.acad.38"), required: true, custom: (p) => <SubjectNameSelect {...p} /> },
+                    { key: "_subjectStage", label: tx("ws25.acad.22"), transient: true, custom: ({ value, set }) => <StructureSelect id="_subjectStage" field="_subjectStage" clears={["_subjectGrade", "name"]} auto options={structure.data?.stages ?? []} value={value} set={set} placeholder={tx("ws25.acad.22")} /> },
+                    { key: "_subjectGrade", label: tx("ws25.acad.35"), transient: true, custom: ({ value, values, set }) => <StructureSelect id="_subjectGrade" field="_subjectGrade" clears={["name"]} options={(structure.data?.grades ?? []).filter((g) => g.stage_id === values["_subjectStage"])} value={value} set={set} placeholder={values["_subjectStage"] ? tx("ws25.acad.36") : tx("ws25.acad.37")} /> },
+                    { key: "name", label: tx("ws25.acad.38"), required: true, custom: (p) => <SubjectNameSelect {...p} stageName={structure.data?.stages.find((st) => st.id === p.values["_subjectStage"])?.name ?? ""} gradeName={structure.data?.grades.find((g) => g.id === p.values["_subjectGrade"])?.name ?? ""} /> },
                     { key: "code", label: tx("ws25.acad.39") },
                     { key: "department_id", label: tx("ws25.acad.33"), type: "select", options: { table: "departments", label: "name" } },
                   ]}

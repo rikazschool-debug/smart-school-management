@@ -90,7 +90,7 @@ try {
   const f = (await admin.from("ad_applications").select("org_id").eq("source_key", `wp:${src.id}:110`).single()).data;
   check("11 organization comes from the connection, never from the body", forged.status === 200 && f?.org_id === org, [forged.status, f]);
   await admin.from("org_sections").upsert({ org_id: org, section: "admissions", enabled: false, reason: "اختبار" });
-  const r7 = php({ settings, meta: meta(111, { s: "طالب أثناء التعليق", p: "0551112228", sc: "قناديل الشرق" }), send: [111] });
+  const r7 = php({ settings, meta: meta(111, { s: "طالب أثناء التعليق", p: "0551112228", sc: "قنا��يل الشرق" }), send: [111] });
   await admin.from("org_sections").delete().eq("org_id", org);
   const n7 = (await admin.from("ad_applications").select("id").eq("source_key", `wp:${src.id}:111`)).data!.length;
   const r7b = php({ settings, meta: { 111: r7.meta[111] }, send: [111] });

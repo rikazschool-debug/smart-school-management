@@ -13,7 +13,8 @@ import { ErrorState } from "@/components/states";
 import { arabicError } from "@/lib/session";
 import { displayAcademicYear } from "@/lib/academic-year";
 import { YearStructureList } from "./year-structure";
-import type { StructureStage } from "./year-structure-model";
+import type { StructureItem, StructureStage } from "./year-structure-model";
+import { ask, askText } from "@/components/confirm";
 
 /** One atomic allocation per school/year; definitions are reused by the server. */
 export function YearsStagesTab({ org }: { org: string }) {
@@ -42,6 +43,31 @@ export function YearsStagesTab({ org }: { org: string }) {
       setAdding(null); toast.success("حُفظت الإضافة للمدرسة والعام المحددين");
     } catch (error) { toast.error(arabicError(error)); } finally { setBusy(false); }
   };
+  const where = () => `«${selectedSchool?.["name"] ?? ""}» · ${displayAcademicYear(selectedYear?.["name"] ?? "")}`;
+  const refresh = () => Promise.all([qc.invalidateQueries({ queryKey: ["year-structure", school, year] }), qc.invalidateQueries({ queryKey: ["opts"] })]);
+  const rename = async (item: StructureItem) => {
+    if (!canAdd || busy) return;
+    const next = await askText(`تعديل اسم ${item.kind === "stage" ? "المرحلة" : "الصف"} «${item.name}» في ${where()}`, { required: true, initial: item.name, ok: "حفظ" });
+    if (next === null || next.trim() === item.name) return;
+    setBusy(true);
+    try {
+      const { data, error } = await db.rpc("school_year_structure_rename", { _school: school, _year: year, _kind: item.kind, _id: item.id, _name: next });
+      if (error) throw error;
+      await refresh();
+      toast.success((data as Row | null)?.["mode"] === "year" ? "صُحّح الاسم لهذه المدرسة وهذا العام فقط؛ التعريف مستخدم في أعوام أخرى ويبقى كما هو فيها" : "صُحّح الاسم مع الإبقاء على جميع الارتباطات");
+    } catch (error) { toast.error(arabicError(error)); } finally { setBusy(false); }
+  };
+  const remove = async (item: StructureItem) => {
+    if (!canAdd || busy) return;
+    if (!(await ask(`إزالة ${item.kind === "stage" ? "المرحلة" : "الصف"} «${item.name}» من ${where()}؟ تُزال من هذه المدرسة وهذا العام فقط، ولا يُحذف أي سجل. تُرفض الإزالة إذا كان العنصر مستخدمًا.`, { destructive: true, ok: "إزالة" }))) return;
+    setBusy(true);
+    try {
+      const { error } = await db.rpc("school_year_structure_remove", { _school: school, _year: year, _kind: item.kind, _id: item.id });
+      if (error) throw error;
+      await refresh();
+      toast.success("أُزيل العنصر من هذه المدرسة وهذا العام");
+    } catch (error) { toast.error(arabicError(error)); } finally { setBusy(false); }
+  };
   return <div className="space-y-5" dir="rtl">
     <div className="grid items-end gap-3 border-b pb-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
       <div className="min-w-0 space-y-2"><label htmlFor="ys-school" className="text-sm font-semibold">المدرسة</label><select id="ys-school" className={selectCls("w-full")} value={school} onChange={(e) => { setSchool(e.target.value); setYear(""); setAdding(null); }}><option value="">اختر المدرسة</option>{(schools.data ?? []).map((s) => <option key={s["id"]} value={s["id"]}>{s["name"]}</option>)}</select></div>
@@ -51,7 +77,7 @@ export function YearsStagesTab({ org }: { org: string }) {
     {(schools.error || years.error) && <ErrorState message={arabicError(schools.error ?? years.error)} />}
     {school && year && selectedYear ? <>
       <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-base font-bold">{selectedSchool?.["name"]} <span className="font-normal text-muted-foreground">· {displayAcademicYear(selectedYear["name"])}</span></h2><Button variant="outline" size="sm" asChild><Link to="/app/academic" search={{ s: school, y: year, tab: "structure" }}><ExternalLink className="size-4" />عرض الهيكل الأكاديمي</Link></Button></div>
-      <YearStructureList key={`${school}-${year}`} school={school} year={year} {...(canAdd ? { onAddGrade: (stage: StructureStage) => open(stage) } : {})} />
+      <YearStructureList key={`${school}-${year}`} school={school} year={year} {...(canAdd ? { onAddGrade: (stage: StructureStage) => open(stage), onEdit: (item: StructureItem) => void rename(item), onRemove: (item: StructureItem) => void remove(item) } : {})} />
     </> : <p className="py-10 text-center text-sm text-muted-foreground">اختر المدرسة والعام الدراسي</p>}
     <Dialog open={!!adding} onOpenChange={(value) => { if (!value && !busy) setAdding(null); }}><DialogContent dir="rtl"><DialogHeader><DialogTitle>{adding?.kind === "grade" ? "إضافة صف" : "إضافة مرحلة"}</DialogTitle><DialogDescription>{selectedSchool?.["name"]} · {displayAcademicYear(selectedYear?.["name"] ?? "")}{adding?.stage ? ` · ${adding.stage.name}` : ""}</DialogDescription></DialogHeader>
       <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); void save(); }}>
