@@ -134,7 +134,7 @@ async function main() {
   await admin.from("gate_movements").delete().eq("school_id", S);
   const sec2 = await t1.c.rpc("la_section_today", { _slot: sl2.data.id });
   ok("19f later-period teacher reads today's result", !sec2.error && (sec2.data as any).students.length === 3, sec2.error?.message);
-  const rp = await t1.c.rpc("la_report_missing", { _slot: sl2.data.id, _student: studs[2].id, _note: "غير موجود" });
+  const rp = await t1.c.rpc("la_report_missing", { _slot: sl2.data.id, _student: studs[2].id, _note: "غي�� موجود" });
   ok("19g later-period teacher reports a missing student", !rp.error, rp.error?.message);
   const late = await pr.c.rpc("att_day_event", { _student: studs[1].id, _kind: "late_arrival", _reason: "وصل مع ولي أمره" });
   const r2 = (await admin.from("attendance_days").select("status,note,class_session_id").eq("student_id", studs[1].id).eq("date", today).single()).data;

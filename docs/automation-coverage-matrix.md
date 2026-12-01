@@ -79,7 +79,7 @@
 | شؤون الطلاب | مؤشرات زيارات أولياء الأمور (مجمعة) | `guardian_visit_stats` | غير مكتمل — يحتاج خدمة | — | مصدر مجمّع؛ يحتاج خدمة تجميع بحد أدنى للعدد قبل استخدامه في الأتمتة |
 | شؤون الطلاب | المفوضون بالاستلام | `authorized_pickups` | مست��عد | — | بيانات المفوضين بالاستلام حساسة أمنيًا |
 | الأنشطة والفعاليات | الأنشطة والفعاليات | `events` | منفّذ ومختَبَر | ds.api.events | _api_rows_all:events |
-| الأنشطة والفعاليات | مواعيد جلسات الفعاليات | `event_sessions` | ��نفّذ ومختَبَر | ds.api.event_sessions | _api_rows_all:event_sessions |
+| الأنشطة والفعاليات | مواعيد جلسات الفعاليات | `event_sessions` | منفّذ ومختَبَر | ds.api.event_sessions | _api_rows_all:event_sessions |
 | الأنشطة والفعاليات | طلبات المشاركة | `event_applications` | منفّذ ومختَبَر | ds.api.event_applications | _api_rows_all:event_applications |
 | التواصل والتعاون | التعاميم المنشورة | `circulars` | منفّذ ومختَبَر | ds.api.circulars | _api_rows_all:circulars |
 | التقارير | التقارير والإحصائيات | `reports` | غير مكتمل — مؤجل | — | مؤجل لمرحلة التقارير (D) |
@@ -210,7 +210,7 @@
 | إنشاء طلب صيانة (`mt.request.created`) | mt_events يُشعر المسؤول |
 | تغيير حالة طلب صيانة (`mt.request.status`) | قائم |
 | اجتماع قادم (`adm.meeting.upcoming`) | adm_daily_reminders |
-| طلب شراء بانتظار الاعتماد (`pc.request.pending`) | pc_alerts_tick (ساعيًا) |
+| طلب شراء بانت��ار الاعتماد (`pc.request.pending`) | pc_alerts_tick (ساعيًا) |
 | قرب موعد الاستحقاق (`fin.due.soon`) | sf_due_tick (08:30) يذكّر الأسر |
 | تسجيل مخالفة سلوكية (`beh.violation.recorded`) | edu_records يُشعر المرشد |
 | تسجيل غياب طالب (`att.student.absent`) | att_tick + إشعار الأسرة القائم |

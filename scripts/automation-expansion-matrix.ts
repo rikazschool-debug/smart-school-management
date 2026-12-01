@@ -37,7 +37,7 @@ L.push("", "## التفصيل لكل مورد — بلا تداخل", "", "| ا�
 for (const c of catalog) { const s = byApi.get(c.key); L.push(`| ${c.menu} | ${txt(c.label)} | \`${c.key}\` | ${state[s.status] ?? txt(s.status)} | ${txt(s.covered_by ?? s.event_code)} | ${txt(s.reason ?? s.service)} |`); }
 L.push("", "## المصادر الداخلية غير المصنفة كمورد API مستقل", "", "| المصدر | الحدث | الحالة | السبب / الخدمة |", "|---|---|---|---|");
 for (const s of sources.filter((s) => !String(s.key).startsWith("api:"))) L.push(`| ${txt(s.label)} | ${txt(s.event_code ?? s.key)} | ${state[s.status] ?? txt(s.status)} | ${txt(s.reason ?? s.service)} |`);
-L.push("", "## قنوات الاتصال", "", "| القناة | الجاهزية | ملاحظات |", "|---|---|---|");
+L.push("", "## قنو��ت الاتصال", "", "| القناة | الجاهزية | ملاحظات |", "|---|---|---|");
 for (const c of channels) L.push(`| ${c.label} | ${c.readiness === "ready" ? "جاهزة" : c.readiness === "simulation" ? "محاكاة فقط" : "غير جاهزة"} | ${txt(c.note)} |`);
 const wired = [...new Set(wiring.map((w) => w.event_code))].sort();
 L.push("", "## التفاعل بعد حفظ المعاملة", "", `التفاعل خلال دورة العامل التالي مربوط حاليًا لـ${wired.length} مصدرًا من ${sources.filter((s) => s.status === "tested").length} مصدر بيانات مختبر. بقية المصادر تبقى على المسح المجدول؛ التغطية الفورية الكاملة غير مكتملة.`, "", ...wired.map((s) => `- \`${s}\``), "",

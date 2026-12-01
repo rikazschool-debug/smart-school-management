@@ -157,7 +157,7 @@ create function public.sv3_visit_list(_org uuid) returns jsonb language sql stab
  select coalesce(jsonb_agg(private._sv3_visit_json(v) order by v.starts_at desc),'[]') from sv_scheduled_visits v where v.org_id=_org and private._sv3_visit_read(v) $$;
 create function public.sv3_visit_get(_id uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
  declare v sv_scheduled_visits; begin select * into v from sv_scheduled_visits where id=_id;
- if not private._sv3_visit_read(v) then raise exception 'الزيارة غير موجودة أو لا تملك عرضها'; end if;
+ if not private._sv3_visit_read(v) then raise exception 'الزيارة غير م��جودة أو لا تملك عرضها'; end if;
  return private._sv3_visit_json(v)||jsonb_build_object('recommendations',coalesce((select jsonb_agg(to_jsonb(r)||jsonb_build_object('can_update',r.responsible_id=auth.uid(),'can_verify',private._sv3_visit_work(v) and r.responsible_id<>auth.uid(),'overdue',r.due<school_today() and r.state<>'completed') order by r.no) from sv_recommendations r where r.visit_id=_id and (private._sv3_visit_work(v) or r.responsible_id=auth.uid() or private._sv_is_teacher(v.teacher_id))),'[]'),
  'reflections',coalesce((select jsonb_agg(to_jsonb(r)||jsonb_build_object('teacher',(select full_name from teachers where id=r.teacher_id))) from sv_visit_reflections r where r.visit_id=_id and (private._sv3_visit_work(v) or private._sv_is_teacher(r.teacher_id))),'[]'),
  'events',case when private._sv3_visit_work(v) then coalesce((select jsonb_agg(jsonb_build_object('action',action,'actor',private._sv_name(actor),'at',at,'details',details) order by at desc) from sv_events where entity='scheduled_visit' and entity_id=_id),'[]') else '[]'::jsonb end); end $$;
