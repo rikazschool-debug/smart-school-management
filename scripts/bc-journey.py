@@ -1,5 +1,5 @@
 # Notifications hub browser journey (needs: bun scripts/bc-browser-fixture.ts setup). Owner: portal card → all guardians of one branch
-# (preview 1 though two children) → send ��� guardian (phone) sees it once → history shows read; picked people from two branches; meetings tab.
+# (preview 1 though two children) → send → guardian (phone) sees it once → history shows read; picked people from two branches; meetings tab.
 import asyncio, json
 from playwright.async_api import async_playwright
 B = "http://localhost:8080"; F = json.load(open("/tmp/browser/bc/fixture.json")); SH = "/tmp/browser/bc/"

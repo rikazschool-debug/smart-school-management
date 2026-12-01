@@ -210,7 +210,7 @@ const en: Dict = {
   "حُفظت التذكرة — بانتظار ربط المكالمة": "Ticket saved, awaiting the call link",
   "حُفظت التذكرة وربطت بالمكالمة": "Ticket saved and linked to the call",
   "حُفظت التذكرة": "Ticket saved",
-  "بانتظار ربط المكالمة": "Awaiting call link",
+  "��ان��ظار ربط المكالمة": "Awaiting call link",
   "مرتبطة بالمكالمة": "Linked to the call",
   "بعد مزامنة المكالمة، اربطها من سجل المكالمات.": "After the call syncs, link it from the call log.",
   "فتح التذكرة": "Open ticket",

@@ -689,7 +689,7 @@ declare g record; h record; sc numeric; nr int; begin
   if g is null or not is_course_teacher(h.course_id) then raise exception 'غير مصرح'; end if;
   if g.published_at is null then raise exception 'النتيجة غير منشورة؛ عدّلها مباشرة'; end if;
   if coalesce(btrim(_reason),'')='' then raise exception 'اذكر سبب تعديل النتيجة المنشورة'; end if;
-  if g.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا التصحيح في جلسة أخرى؛ أعد تحميل الصفحة'; end if;
+  if g.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا التصحيح في جلسة أخرى؛ أعد تحم��ل الصفحة'; end if;
   sc := _hw_check_score(h, _score, _criteria);
   insert into homework_grade_history(grade_id, old_score, new_score, old_feedback, new_feedback, reason, actor) values (g.id, g.score, sc, g.feedback, nullif(_feedback,''), _reason, auth.uid());
   update homework_grades set score=sc, criteria_scores=coalesce(_criteria,'[]'), feedback=nullif(_feedback,''), graded_by=auth.uid(), graded_at=now(), rev=rev+1, needs_review=false where id=g.id returning rev into nr;

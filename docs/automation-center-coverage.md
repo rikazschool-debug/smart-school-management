@@ -45,7 +45,7 @@
 | course_workspace | المقررات (`course_setup`) | school | مستثنى | — | إعداد؛ الحدث في تكليفات المعلمين |
 | evaluation | النماذج والإعدادات (`ev_forms`) | school | مستثنى | — | إعداد نماذج |
 | evaluation | تقييمات أولياء الأمور (`ev_guardian`) | school | مستثنى | — | تقييمات أولياء الأمور سرية؛ لا تنبيه يكشف المقيِّم |
-| evaluation | التقييم الشهري (`ev_monthly`) | school | مستثنى | `ev.monthly.due` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
+| evaluation | التقييم الشهري (`ev_monthly`) | school | مستثنى | `ev.monthly.due` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكر��ر |
 | evaluation | الملخص والمؤشرات (`ev_summary`) | school | مستثنى | — | مؤشرات قراءة فقط |
 | evaluation | الزيارات الصفية (`ev_visits`) | school | بانتظار الربط | `ev.visit.scheduled` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | finance | المحاسبة العامة ورسوم الطلاب (`accounting_info`) | school | مستثنى | — | المحاسبة العامة في وافق؛ لا تعديل أرصدة |
@@ -74,7 +74,7 @@
 | schedule_workspace | المسودات والتوليد والنشر (`schedule_drafts`) | school | بانتظار الربط | `tt.timetable.published` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | schedule_workspace | أنصبة المعلمين (`schedule_loads`) | school | مستثنى | — | إعداد ثابت |
 | schedule_workspace | متطلبات المقررات (`schedule_requirements`) | school | مستثنى | — | إعداد ثابت |
-| schedule_workspace | القاعات (`schedule_rooms`) | school | ��ستثنى | — | إعداد ثابت |
+| schedule_workspace | القاعات (`schedule_rooms`) | school | مستثنى | — | إعداد ثابت |
 | schedule_workspace | سياسة البدلاء (`schedule_sub_policy`) | school | مستثنى | — | سياسة ثابتة |
 | schedule_workspace | الجدول المدرسي — عرض المدرسة كاملة (`school_schedule`) | school | مستثنى | — | عرض فقط؛ النشر في المسودات |
 | school_admin | الحضور والمواظبة (`attendance`) | school | مرتبط | `att.student.absent` `att.student.repeated` |  |

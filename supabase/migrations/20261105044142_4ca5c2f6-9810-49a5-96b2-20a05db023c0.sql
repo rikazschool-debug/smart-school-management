@@ -105,7 +105,7 @@ begin
     'active',s.alerts_active,'decided_at',s.alerts_decided_at,'decided_by',(select full_name from profiles where id=s.alerts_decided_by),'decision_reason',s.alerts_decision_reason,
     'history', coalesce((select jsonb_agg(jsonb_build_object('action',h.action,'at',h.created_at,'by',(select full_name from profiles where id=h.actor),'reason',h.reason,'after',h.after) order by h.created_at desc)
         from (select * from hr_events where org_id=_org and entity='settings' and action like 'contract_alerts%' order by created_at desc limit 10) h),'[]'),
-    'job_time','يوميً�� 08:15 بتوقيت الرياض');
+    'job_time','يوميًا 08:15 بتوقيت الرياض');
 end $function$;
 
 create or replace function public.hr_contract_list(_org uuid, _f jsonb default '{}'::jsonb) returns jsonb

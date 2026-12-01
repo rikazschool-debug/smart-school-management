@@ -198,7 +198,7 @@ declare g sv4_programs; sch uuid; md text:=coalesce(_p->>'mode',''); u text:=nul
  select coalesce(array_agg(value::uuid),'{}') into needs from jsonb_array_elements_text(coalesce(_p->'need_ids','[]'));
  foreach x in array needs loop if not exists(select 1 from sv4_needs where id=x and school_id=sch and status in ('accepted','linked')) then raise exception 'الاحتياج المرتبط غير معتمد في الفرع'; end if; end loop;
  if _id is null then insert into sv4_programs(org_id,school_id,title,objectives,need_ids,audience,trainer_name,mode,location,meeting_url,created_by) values(school_org(sch),sch,trim(_p->>'title'),trim(_p->>'objectives'),needs,coalesce(trim(_p->>'audience'),''),trim(_p->>'trainer_name'),md,nullif(trim(_p->>'location'),''),u,auth.uid()) returning id into nid;
- else if g.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء وما كتبته ��اق�� أمامك'; end if; if g.status in ('closed','cancelled') then raise exception 'البرنامج مغلق'; end if;
+ else if g.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء وما كتبته باقٍ أمامك'; end if; if g.status in ('closed','cancelled') then raise exception 'البرنامج مغلق'; end if;
   update sv4_programs set title=trim(_p->>'title'),objectives=trim(_p->>'objectives'),need_ids=needs,audience=coalesce(trim(_p->>'audience'),''),trainer_name=trim(_p->>'trainer_name'),mode=md,location=nullif(trim(_p->>'location'),''),meeting_url=u,rev=rev+1,updated_at=now() where id=_id; nid:=_id; end if;
  update sv4_needs set status='linked',updated_at=now() where id=any(needs) and status='accepted';
  perform private._sv_ev(school_org(sch),sch,'sv4_program',nid,case when _id is null then 'create' else 'save' end,null); return nid; end $$;
@@ -213,7 +213,7 @@ declare g sv4_programs; begin select * into g from sv4_programs where id=_id for
 create or replace function private.sv4_session_save(_program uuid, _id uuid, _p jsonb) returns uuid language plpgsql security definer set search_path=public as $$
 declare g sv4_programs; s sv4_sessions; st timestamptz:=(_p->>'starts_at')::timestamptz; en timestamptz:=(_p->>'ends_at')::timestamptz; nid uuid; begin
  select * into g from sv4_programs where id=_program; if g.id is null or not private._sv4_prog_manage(g.school_id) or g.status in ('closed','cancelled') then raise exception 'لا تملك إدارة جلسات هذا البرنامج'; end if;
- if st is null or en is null or en<=st or en-st>interval '12 hours' then raise exception 'وقت الجلسة غير صالح (حتى 12 ساعة)'; end if;
+ if st is null or en is null or en<=st or en-st>interval '12 hours' then raise exception 'وقت الجلس�� غير صالح (حتى 12 ساعة)'; end if;
  if _id is null then insert into sv4_sessions(program_id,starts_at,ends_at,location) values(_program,st,en,nullif(trim(_p->>'location'),'')) returning id into nid;
  else select * into s from sv4_sessions where id=_id and program_id=_program for update; if s.id is null or s.status<>'scheduled' then raise exception 'الجلسة غير متاحة'; end if;
   if s.rev is distinct from (_p->>'rev')::int then raise exception 'تغيّرت النسخة؛ أعد التحميل'; end if;

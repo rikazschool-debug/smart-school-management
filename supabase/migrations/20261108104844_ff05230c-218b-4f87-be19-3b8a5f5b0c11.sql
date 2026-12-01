@@ -113,7 +113,7 @@ declare f jsonb; core jsonb := '{}'; k text; v jsonb; ids text[]; begin
         core := core || jsonb_build_object(k, jsonb_strip_nulls(jsonb_build_object('label', _evt_clean(v->>'label', 80, 'اسم الحقل'), 'help', _evt_clean(v->>'help', 300, 'وصف الحقل'))));
       end loop;
     end if;
-    if exists(select 1 from jsonb_array_elements(f) x where (x->>'id') = any(ids)) then raise exception 'معرّف ��قل مستخدم لحقل أساسي'; end if;
+    if exists(select 1 from jsonb_array_elements(f) x where (x->>'id') = any(ids)) then raise exception 'معرّف حقل مستخدم لحقل أساسي'; end if;
   end if;
   return jsonb_build_object('fields', f, 'core', core);
 end $$;

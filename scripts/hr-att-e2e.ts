@@ -54,7 +54,7 @@ try {
   const a2 = await owner.c.rpc("hr_att_assign", { _org: org, _emps: [E], _shift: NIGHT, _from: "2026-10-15", _to: "2026-10-20" });
   check("overlapping assignment refused", has(a2, "تعارض"), a2.error);
   await owner.c.rpc("hr_att_assign", { _org: org, _emps: [N], _shift: NIGHT, _from: "2026-10-01", _to: null });
-  const edit = await owner.c.rpc("hr_att_shift_save", { _org: org, _id: DAY, _p: { name: "صبا��ية", start_time: "07:30", end_time: "14:00", grace_in_min: 10, grace_out_min: 10, break_min: 30 } });
+  const edit = await owner.c.rpc("hr_att_shift_save", { _org: org, _id: DAY, _p: { name: "صباحية", start_time: "07:30", end_time: "14:00", grace_in_min: 10, grace_out_min: 10, break_min: 30 } });
   check("used shift times are frozen", has(edit, "مستخدمة"), edit.error);
 
   // punches

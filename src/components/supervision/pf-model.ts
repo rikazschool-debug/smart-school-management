@@ -9,7 +9,7 @@ export const PF_STATUS: Record<string, string> = lz(() => ({ proposed: tr("ws19.
 export const PF_SOURCE: Record<string, string> = lz(() => ({ record: tr("ws19.pf_model.11"), pd_session: tr("ws19.pf_model.12"), dev_plan: tr("ws19.pf_model.13"), action: tr("ws19.pf_model.14") }));
 export const PF_LOG: Record<string, string> = lz(() => ({ propose: tr("ws19.pf_model.15"), edit: tr("ws19.pf_model.16"), repropose: tr("ws19.pf_model.17"), return: tr("ws19.pf_model.18"), verify: tr("ws19.pf_model.19"), withdraw: tr("ws19.pf_model.20") }));
 export const PF_NOTE = () => tr("ws19.pf_model.21");
-export const NO_YEAR = "خارج الأعوام الدراسية المسجّلة"; // stable sentinel key, shown through tl()
+export const NO_YEAR = "خارج ال��عو��م الدراسية المسجّلة"; // stable sentinel key, shown through tl()
 export const NO_TERM = "دون فصل مسجّل"; // stable sentinel key, shown through tl()
 
 export type PfSource = { title: string; date: string; detail: string; hours?: number };

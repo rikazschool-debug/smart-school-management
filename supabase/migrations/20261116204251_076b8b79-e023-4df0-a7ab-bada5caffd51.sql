@@ -179,7 +179,7 @@ begin
       when 'recs' then
         if jsonb_typeof(v) is distinct from 'array' or jsonb_array_length(v)=0 then out := out || lab; else
           i := 0; for it in select * from jsonb_array_elements(v) loop i := i+1;
-            if coalesce(btrim(it->>'text'),'')='' or coalesce(it->>'follow_due','')='' then out := out || (lab||' '||i||': التوصية وموعد متابعتها'); end if; end loop; end if;
+            if coalesce(btrim(it->>'text'),'')='' or coalesce(it->>'follow_due','')='' then out := out || (lab||' '||i||': التوصية وموعد متا��عتها'); end if; end loop; end if;
       when 'list' then
         if jsonb_typeof(v) is distinct from 'array' or not exists(select 1 from jsonb_array_elements_text(v) x where btrim(x)<>'') then out := out || lab; end if;
       when 'indicators' then

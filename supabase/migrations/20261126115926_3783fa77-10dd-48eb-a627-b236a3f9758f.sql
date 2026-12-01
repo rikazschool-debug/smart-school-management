@@ -41,5 +41,5 @@ declare q text := nullif(trim(coalesce(_q,'')),''); begin
         and (_status is null or _od_status(c.ends_on)=_status)
         and (q is null or c.name ilike '%'||q||'%' or c.service ilike '%'||q||'%' or coalesce(c.contact_name,'') ilike '%'||q||'%')), '[]'::jsonb);
   end if;
-  raise exception 'نوع غير معروف';
+  raise exception 'نوع غ��ر معروف';
 end $function$;

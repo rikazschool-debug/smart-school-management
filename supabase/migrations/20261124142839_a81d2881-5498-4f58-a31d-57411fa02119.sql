@@ -270,7 +270,7 @@ declare nm text; a jsonb:=coalesce(new.after_data,'{}'); b jsonb:=coalesce(new.b
    m:='يظهر للطالب '||nm||' في العام الدراسي '||coalesce(a->>'to','')||' رصيد سابق من العام '||coalesce(a->>'from','')
     ||case when coalesce((a->>'debit')::numeric,0)>0 then ': مستحق '||_sf_money((a->>'debit')::numeric) else '' end
     ||case when coalesce((a->>'credit')::numeric,0)>0 then ' — رصيد دائن '||_sf_money((a->>'credit')::numeric) else '' end||'.';
-  when 'credit_apply' then t:='استخدام رصيد دائن'; m:='استُخدم رصيد دائن بمبلغ '||_sf_money((a->>'amount')::numeric)||' لسداد '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||'.';
+  when 'credit_apply' then t:='استخدام رصيد دائن'; m:='استُخدم رصيد دائن بمبلغ '||_sf_money((a->>'amount')::numeric)||' ل��داد '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||'.';
   when 'credit_refund' then t:='استرداد رصيد دائن'; m:='سُجّل استرداد رصيد دائن بمبلغ '||_sf_money((a->>'amount')::numeric)||' للطالب '||nm||'.';
   else null;
  end case;
