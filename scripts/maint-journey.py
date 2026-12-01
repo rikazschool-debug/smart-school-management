@@ -67,7 +67,7 @@ async def main(kind,path):
     await m.get_by_label("نسبة التقدم %").fill("60"); await m.get_by_placeholder("الأعمال المنفذة أو العوائق").fill("تم استبدال القطعة"); await m.get_by_role("button",name="تسجيل التحديث").click(); await m.wait_for_timeout(1500)
     await m.get_by_placeholder("الأعمال المنفذة أو العوائق").fill("انتهى العمل بالكامل"); await m.get_by_role("button",name=("تسليم الباص للمدرسة" if kind=="bus" else "إنهاء وإرسال للمتابعة")).click(); await m.wait_for_timeout(2000)
     ok(f"{kind}: executor cannot approve own work", await m.get_by_role("button",name="تأكيد: تمت الصيانة").count()==0)
-    await openreq(f2,path); await f2.get_by_role("button",name="إعادة بملاحظات").click(); await reason(f2,"أرفق صورة بعد الإصلاح")
+    await openreq(f2,path); await f2.get_by_role("button",name="إعادة بملاحظات").click(); await reason(f2,"أرفق ص��رة بعد الإصلاح")
     ok(f"{kind}: returned for completion", "أرفق صورة" in await status(f2))
     await openreq(m,path); await m.get_by_placeholder("الأعمال المنفذة أو العوائق").fill("أضيفت الصورة واكتمل"); await m.get_by_role("button",name=("تسليم الباص للمدرسة" if kind=="bus" else "إنهاء وإرسال للمتابعة")).click(); await m.wait_for_timeout(2000)
     await openreq(f2,path); await f2.get_by_role("button",name="تأكيد: تمت الصيانة").click(); await f2.wait_for_timeout(2000)

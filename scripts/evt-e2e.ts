@@ -155,7 +155,7 @@ try {
   const rj = await R(p1, "evt_app_act", { _id: lr.id, _rev: lr.rev, _action: "reject", _internal: "اكتمال العدد", _message: "نعتذر لاكتمال المقاعد" });
   check("29 reject with internal reason + applicant message", rj.d?.status === "rejected", rj.e);
   const lrow = (await admin.from("evt_applications").select("reason_internal,applicant_message,rev").eq("id", lr.id).single()).data!;
-  check("30 internal reason kept separate from applicant message", lrow.reason_internal === "��كتمال العدد" && lrow.applicant_message === "نعتذر لاكتمال المقاعد", lrow);
+  check("30 internal reason kept separate from applicant message", lrow.reason_internal === "اكتمال العدد" && lrow.applicant_message === "نعتذر لاكتمال المقاعد", lrow);
   const rc = await R(p1, "evt_app_act", { _id: lr.id, _rev: lrow.rev, _action: "reconsider", _internal: "مراجعة بعد اعتذار" });
   check("31 reconsider returns to review with a reason", rc.d?.status === "review", rc.e);
   const lrev = (await admin.from("evt_applications").select("rev").eq("id", lr.id).single()).data!.rev;

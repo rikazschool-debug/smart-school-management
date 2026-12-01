@@ -242,7 +242,7 @@ begin
       i := i + 1;
       cat := nullif(l->>'category_id','')::uuid; q := nullif(l->>'qty','')::numeric;
       if cat is not null and not exists(select 1 from pc_categories where id=cat and org_id=e.org_id) then raise exception 'تصنيف البند % غير صالح', i; end if;
-      if q is not null and (q <= 0 or q <> round(q,2)) then raise exception 'كمية البند % غير صالحة', i; end if;
+      if q is not null and (q <= 0 or q <> round(q,2)) then raise exception 'كمي�� البند % غير صالحة', i; end if;
       if nullif(l->>'need_line_id','') is not null then
         select * into nl from pc_need_lines where id=(l->>'need_line_id')::uuid;
         if nl.id is null or v is null or nl.request_id <> v or pr.kind <> 'need' then raise exception 'البند % مرتبط ببند خارج طلب الاحتياج', i; end if;

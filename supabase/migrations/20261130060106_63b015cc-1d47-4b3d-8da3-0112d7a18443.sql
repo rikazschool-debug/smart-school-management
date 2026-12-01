@@ -35,8 +35,8 @@ begin
   if e.status <> 'active' then raise exception 'القيد غير نشط'; end if;
   if _effective is null then raise exception 'حدد تاريخ سريان الانسحاب'; end if;
   if _effective < e.start_date then raise exception 'تاريخ السريان قبل بداية القيد'; end if;
-  if _has_file is null or _noor is null or _promissory is null or _legal is null then raise exception 'أجب عن جميع أسئل�� الانسحاب'; end if;
-  if _to_school is not null and (school_org(_to_school) is distinct from school_org(e.school_id) or _to_school = e.school_id) then raise exception 'المدرسة المُرحّل إليها غير صالحة'; end if;
+  if _has_file is null or _noor is null or _promissory is null or _legal is null then raise exception 'أجب عن جميع أسئلة الانسحاب'; end if;
+  if _to_school is not null and (school_org(_to_school) is distinct from school_org(e.school_id) or _to_school = e.school_id) then raise exception 'المدرسة المُرحّل إليها غير ��الحة'; end if;
   insert into student_withdrawals(enrollment_id, student_id, school_id, year_id, section_id, effective_date, to_school_id, to_school_name, has_file, noor_blocked, has_promissory, legal_action, notes, approved_by)
   values (e.id, e.student_id, e.school_id, e.year_id, e.section_id, _effective, _to_school, case when _to_school is null then nullif(trim(coalesce(_to_name,'')),'') end, _has_file, _noor, _promissory, _legal, nullif(trim(coalesce(_notes,'')),''), auth.uid()) returning id into wid;
   update enrollments set status='ended', end_date=_effective where id=e.id;

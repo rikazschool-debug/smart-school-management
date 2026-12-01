@@ -194,7 +194,7 @@ GRANT EXECUTE ON FUNCTION public._edu_validate(jsonb),public._edu_section(text),
 -- Stateless invariant tests: no business data, accounts or notifications are created.
 DO $$ BEGIN
  PERFORM _edu_validate('{"kind":"student_plan","title":"خطة اختبار","description":"قصور في القراءة","goals":["قراءة فقرة"],"shared":true}'::jsonb);
- BEGIN PERFORM _edu_validate('{"kind":"case","title":"حالة اختبار","shared":true}'::jsonb); RAISE EXCEPTION 'test failed: secret sharing allowed'; EXCEPTION WHEN OTHERS THEN IF SQLERRM='test failed: secret sharing allowed' THEN RAISE; END IF; END;
+ BEGIN PERFORM _edu_validate('{"kind":"case","title":"حال�� اختبار","shared":true}'::jsonb); RAISE EXCEPTION 'test failed: secret sharing allowed'; EXCEPTION WHEN OTHERS THEN IF SQLERRM='test failed: secret sharing allowed' THEN RAISE; END IF; END;
  BEGIN PERFORM _edu_validate('{"kind":"teacher_plan","title":"خطة اختبار","description":"وصف","goals":[]}'::jsonb); RAISE EXCEPTION 'test failed: empty goals allowed'; EXCEPTION WHEN OTHERS THEN IF SQLERRM='test failed: empty goals allowed' THEN RAISE; END IF; END;
  IF _edu_ok(NULL,'case','view') THEN RAISE EXCEPTION 'test failed: anonymous access'; END IF;
 END $$;

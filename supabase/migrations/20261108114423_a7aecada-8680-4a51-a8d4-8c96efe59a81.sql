@@ -348,7 +348,7 @@ begin
           for m in select id, is_active from memberships where user_id=r.uid and school_id=_school and role::text=_kind loop
             if m.is_active <> (_action='account_on') then perform set_membership_active(m.id, _action='account_on', rsn); msg := ''; end if;
           end loop;
-          if not found then st := 'refused'; msg := 'لا توجد عضوية بهذه الصفة في المدرسة'; end if;
+          if not found then st := 'refused'; msg := 'لا توجد عضوية بهذه الصف�� في المدرسة'; end if;
         end if;
       end if;
     exception when others then st := 'failed'; msg := SQLERRM;

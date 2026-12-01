@@ -20,7 +20,7 @@ async def login(br, w=1280):
     s = requests.post(env["VITE_SUPABASE_URL"] + "/auth/v1/token?grant_type=password", headers={"apikey": env["VITE_SUPABASE_PUBLISHABLE_KEY"]}, json={"email": F["owner"], "password": F["pw"]}).json()
     await p.goto(B + "/"); await p.evaluate("([k,v]) => localStorage.setItem(k,v)", [f"sb-{env['VITE_SUPABASE_PROJECT_ID']}-auth-token", json.dumps(s)])
     await p.goto(B + "/app"); await p.wait_for_timeout(2500); return p
-TABS = ["البيانات الشخصية", "الهوية والوثائق", "البيانات الوظيفية", "المؤهلات", "بيانات التواصل", "البيانات البنكية والدفع", "الحساب والصلاحيات", "المراجعة والتأ��يد"]
+TABS = ["البيانات الشخصية", "الهوية والوثائق", "البيانات الوظيفية", "المؤهلات", "بيانات التواصل", "البيانات البن��ية والدفع", "الحساب والصلاحيات", "المراجعة والتأ��يد"]
 async def tab(p, i): await p.get_by_role("tab", name=TABS[i]).click(); await p.wait_for_timeout(400)
 async def opts(p, sel): return [o.strip() for o in await p.locator(f"{sel} option").all_inner_texts()]
 async def main():

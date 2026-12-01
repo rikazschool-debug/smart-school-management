@@ -192,7 +192,7 @@ try {
   await admin.from("au_msgs").update({ status: "simulated", detail: "محاكاة: الإرسال الخارجي معطّل" }).eq("id", liveMessage.id);
   const sk = await skips(FR);
   M["skips1"] = sk;
-  check("guardian without a registered phone: internal notice only, WhatsApp skipped with a reason", (await notes(g3.id, "مطا��بة رسوم%")).length === 1 && sk.some((s) => s.user_id === g3.id && s.reason === "wa:no_registered_phone"), sk);
+  check("guardian without a registered phone: internal notice only, WhatsApp skipped with a reason", (await notes(g3.id, "مطالبة رسوم%")).length === 1 && sk.some((s) => s.user_id === g3.id && s.reason === "wa:no_registered_phone"), sk);
   check("opted-out guardian: no WhatsApp, reason logged, internal notice kept", of(g4.id).length === 0 && sk.some((s) => s.user_id === g4.id && s.reason === "wa:no_consent") && (await notes(g4.id, "مطالبة رسوم%")).length === 1, sk);
   check("guardian not allowed to follow the student receives nothing", (await notes(g5.id, "مطالبة%")).length === 0 && of(g5.id).length === 0);
   check("claim already sent today by the existing fee service is not repeated on any channel", of(g6.id).length === 0 && (await notes(g6.id, "مطالبة رسوم%")).length === 0 && sk.some((s) => s.user_id === g6.id && s.reason === "covered_by_existing:sf_due"), sk);

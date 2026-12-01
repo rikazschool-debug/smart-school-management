@@ -14,7 +14,7 @@ BEGIN
  SELECT * INTO s FROM homework_submissions WHERE id=sid FOR UPDATE;
  SELECT id INTO aid FROM homework_attempts WHERE submission_id=sid AND client_id=_client;
  IF aid IS NOT NULL THEN RETURN aid; END IF;
- IF s.attempt_count>0 THEN RAISE EXCEPTION 'سبق رصد ورقة لهذا الطالب؛ عدّل النتيجة من شاشة التصحيح بدل رصدها مرة أخرى'; END IF;
+ IF s.attempt_count>0 THEN RAISE EXCEPTION 'سبق رصد ورقة لهذا ��لطالب؛ عدّل النتيجة من شاشة التصحيح بدل رصدها مرة أخرى'; END IF;
  FOR i IN 0..jsonb_array_length(qs)-1 LOOP
   q:=qs->i; a:=_answers->i;
   IF q->>'type' IN ('single','truefalse','multiple') THEN

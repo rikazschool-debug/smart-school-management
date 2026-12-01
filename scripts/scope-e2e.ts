@@ -42,7 +42,7 @@ try {
   for (const [u, r] of [[pr, "principal"], [v1, "vice_principal"], [v2, "vice_principal"], [sup, "supervisor"], [sec, "security"], [sa, "student_affairs"], ...tu.map((x) => [x, "teacher"])] as any[])
     await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: S, role: r });
   const ins = async (tb: string, v: any) => { const r = await admin.from(tb).insert({ school_id: S, ...v }).select().single(); if (r.error) throw new Error(tb + ": " + r.error.message); return r.data as any; };
-  const D1 = await ins("departments", { name: "العل��م" }), D2 = await ins("departments", { name: "اللغات" });
+  const D1 = await ins("departments", { name: "العلوم" }), D2 = await ins("departments", { name: "اللغات" });
   const T = [await ins("teachers", { full_name: "معلم 1", user_id: tu[0]!.id, department_id: D1.id, status: "active" }),
     await ins("teachers", { full_name: "معلم 2", user_id: tu[1]!.id, department_id: D2.id, status: "active" }),
     await ins("teachers", { full_name: "معلم 3", user_id: tu[2]!.id, department_id: D2.id, status: "active" })];

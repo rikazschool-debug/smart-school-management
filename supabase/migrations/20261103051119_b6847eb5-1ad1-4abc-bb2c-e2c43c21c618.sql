@@ -46,7 +46,7 @@ begin
   if a.id is not null and b.id is not null and a.id <> b.id then raise exception 'تعارض: رقم الهوية والجوال مسجلان لوليي أمر مختلفين — راجع السجلين يدويًا'; end if;
   g := coalesce(a, b);
   if a.id is null and b.id is not null and nid is not null and _nid(b.national_id) is not null and _nid(b.national_id) <> nid then raise exception 'تعارض: الجوال مسجل لولي أمر برقم هوية مختلف — راجع يدويًا'; end if;
-  if a.id is not null and ph is not null and a.phone is not null and coalesce(norm_phone(a.phone), regexp_replace(a.phone,'\D','','g')) <> ph then raise exception 'تعارض: رقم الهوية مسجل بجوال مختلف — حدّث جوال ولي الأمر من صفحته أولًا'; end if;
+  if a.id is not null and ph is not null and a.phone is not null and coalesce(norm_phone(a.phone), regexp_replace(a.phone,'\D','','g')) <> ph then raise exception 'تعارض: رق�� الهوية مسجل بجوال مختلف — حدّث جوال ولي الأمر من صفحته أولًا'; end if;
   if g.id is null then
     insert into guardians(school_id, full_name, phone, national_id) values (st.school_id, trim(_name), ph, nid) returning * into g;
     made := true;

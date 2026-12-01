@@ -395,7 +395,7 @@ function Shell() {
               })}
             </div>;
           // a group holding one entry of the same name, «الرئيسية» and alerts show their links directly (no second fold)
-          const flat = familyAppearance || !g.label || g.label === "التنبيهات ��ال��عم" || g.label === "الرئيسية";
+          const flat = familyAppearance || !g.label || g.label === "التنبيهات والدعم" || g.label === "الرئيسية";
           return !flat ? <NavigationSection key={g.label} label={tl(g.label)} active={g.keys.some(navActive)} open={(openGroup ?? activeGroup) === g.label} onOpenChange={(v) => setOpenGroup(v ? g.label : "")} routeKey={path + supTab} badge={<SectionBadge n={g.keys.reduce((a, k) => a + secCount(k), 0)} label={tl(g.label)} />}>{content}</NavigationSection> : <div key={g.label}>{content}</div>;
         })}
       </div>

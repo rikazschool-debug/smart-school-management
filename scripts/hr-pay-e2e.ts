@@ -104,7 +104,7 @@ try {
   const gl = (x: any, e: string) => x.lines.find((l: any) => l.employee_id === e);
   const reGet = async () => { r = (await hr.c.rpc("hr_pay_run_get", { _id: R })).data; await hr.c.rpc("hr_pay_run_act", { _id: R, _rev: r.rev, _action: "prepare", _reason: null, _ref: null }); r = (await hr.c.rpc("hr_pay_run_get", { _id: R })).data; };
   check("without GOSI policy every included employee is held", gl(r, E).blockers.some((b: any) => b.code === "gosi_policy") && r.totals.pending_policies.includes("gosi"), gl(r, E).blockers);
-  const hp = await hr.c.rpc("hr_pay_policy_save", { _org: org, _topic: "gosi", _p: { status: "not_applicable", effective_from: M0, reason: "سي��سة اختبار", params: {} } }); check("policies need owner or the policies permission", has(hp, "المالك أو المفوض"), hp.error);
+  const hp = await hr.c.rpc("hr_pay_policy_save", { _org: org, _topic: "gosi", _p: { status: "not_applicable", effective_from: M0, reason: "سياسة اختبار", params: {} } }); check("policies need owner or the policies permission", has(hp, "المالك أو المفوض"), hp.error);
   const g1 = await owner.c.rpc("hr_pay_policy_save", { _org: org, _topic: "gosi", _p: { status: "set", effective_from: M0, reason: "سياسة اختبار", params: { base: "basic", employee_rate: 10, employer_rate: 12 } } }); check("owner sets GOSI policy v1", !g1.error, g1.error);
   await reGet();
   check("GOSI v1: employee share 10% of basic 6000 = 600 deducted; employer 720 shown as cost only", gl(r, E).items.some((i: any) => i.source === "gosi" && Number(i.amount) === 600) && Number(r.totals.employer_gosi) >= 720, [gl(r, E).items, r.totals]);

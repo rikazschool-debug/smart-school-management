@@ -190,7 +190,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
   select jsonb_set(b, '{sections}', (b->'sections') || jsonb_build_array(
       jsonb_build_object('key','guardian_visits','label','زيارات أولياء الأمور','parent','school_admin',
         'actions',jsonb_build_array('view','manage','settings','reception'),'scopes',jsonb_build_array('branch'),
-        'labels',jsonb_build_object('view','عرض كل زيارات المد��سة','manage','الاستدعاء والرد على الطلبات','settings','ضبط المواعيد والإغلاق','reception','الاستقبال وتسجيل الوصول')),
+        'labels',jsonb_build_object('view','عرض كل زيارات المدرسة','manage','الاستدعاء والرد على الطلبات','settings','ضبط المواعيد والإغلاق','reception','الاستقبال وتسجيل الوصول')),
       jsonb_build_object('key','people_identity','label','هويات الدخول (المعلمون والموظفون)','parent','school_admin',
         'actions',jsonb_build_array('view','edit'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض الهوية وجاهزية الدخول','edit','تعديل الهوية واعتمادها')),
@@ -505,7 +505,7 @@ declare i evt_items; sid uuid; nsid uuid; kind text; t text; s jsonb; keep uuid[
     select * into i from evt_items where id=(_p->>'id')::uuid for update;
     if i.id is null or not _evt_ok(i.id, 'edit') then raise exception 'ليست لديك صلاحية تعديل هذه الفعالية' using errcode='42501'; end if;
     if i.rev <> coalesce((_p->>'rev')::int, -1) then raise exception 'تغيّرت الفعالية من شخص آخر؛ حدّث الصفحة ثم أعد المحاولة'; end if;
-    if i.status in ('cancelled','archived','completed') then raise exception 'لا يمكن تعديل فعالية ملغاة أو مكتملة أو مؤرشفة'; end if;
+    if i.status in ('cancelled','archived','completed') then raise exception 'لا يم��ن تعديل فعالية ملغاة أو مكتملة أو مؤرشفة'; end if;
     kind := i.kind; sid := i.school_id;
   else
     kind := _p->>'kind'; sid := nullif(_p->>'school_id','')::uuid;
