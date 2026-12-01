@@ -14,7 +14,7 @@ BEGIN
  st:=_hw_my_student(_hw); SELECT * INTO h FROM homework WHERE id=_hw FOR UPDATE;
  IF st IS NULL OR h.kind IS DISTINCT FROM 'test' THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
  SELECT * INTO p FROM exam_papers WHERE homework_id=_hw;
- IF p.delivery<>'online' THEN RAISE EXCEPTION 'هذ�� الاختبار ورقي'; END IF;
+ IF p.delivery<>'online' THEN RAISE EXCEPTION 'هذا الاختبار ورقي'; END IF;
  SELECT x->'questions' INTO qs FROM jsonb_array_elements(p.forms) x WHERE x->>'id'=_form;
  IF qs IS NULL OR jsonb_typeof(_answers)<>'array' OR jsonb_array_length(_answers)<>jsonb_array_length(qs) THEN RAISE EXCEPTION 'النموذج أو عدد الإجابات غير صحيح'; END IF;
  sid:=_hw_ensure_submission(_hw,st);

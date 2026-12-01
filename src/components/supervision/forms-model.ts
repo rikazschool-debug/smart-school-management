@@ -44,7 +44,7 @@ export function filterCards(cards: FormCard[], f: FormFilter): FormCard[] {
     && (!q || `${c.main.title} ${c.main.purpose}`.toLowerCase().includes(q)));
 }
 
-/** Usable for new records only when the org (or the branch) has a published copy �� never a template. */
+/** Usable for new records only when the org (or the branch) has a published copy — never a template. */
 export const canUse = (f: SvForm) => !!f.org_id && f.status === "published" && !f.spec.embedded;
 
 // ---- version comparison -------------------------------------------------

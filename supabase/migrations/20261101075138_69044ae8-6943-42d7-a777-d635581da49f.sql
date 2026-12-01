@@ -25,7 +25,7 @@ declare g record; h record; pol record; fid uuid := gen_random_uuid(); p text; b
   select * into h from homework where homework.id=g.homework_id;
   if g is null or not is_course_teacher(h.course_id) then raise exception 'إرفاق ملاحظات التصحيح للمعلم المكلف فقط'; end if;
   if h.status in ('archived','cancelled') then raise exception 'الواجب مؤرشف'; end if;
-  if (select count(*) from files f where f.source_type='feedback' and f.source_id=_grade) >= 5 then raise exception 'الحد الأقصى 5 مرفقات للملاحظات'; end if;
+  if (select count(*) from files f where f.source_type='feedback' and f.source_id=_grade) >= 5 then raise exception 'الحد الأقصى 5 مرفقا�� للملاحظات'; end if;
   select * into pol from _file_policy(h.school_id);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
   if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;

@@ -220,7 +220,7 @@ begin
     end loop;
     if basic is null then
       insert into hr_pay_lines(run_id,org_id,employee_id,status,exclude_reason,notes,exception) values(_run,r.org_id,e.id,'excluded','لا يوجد أجر أساسي شهري في العقد الساري',notes,
-        jsonb_build_object('kind','no_basic','reason','لا يوجد أجر أساسي شهري في العقد الساري','effect','لا يُحتسب له مستحق حتى يُصحح العقد'));
+        jsonb_build_object('kind','no_basic','reason','لا يوجد أجر أساسي شهري في العقد الساري','effect','لا يُحتسب له مستحق حتى ��ُصحح العقد'));
       n_exc := n_exc + 1; continue;
     end if;
     if partial and p_pro.id is null then
@@ -236,7 +236,7 @@ begin
     end if;
     if ending then
       if p_eos.id is null then blk := blk || jsonb_build_array(jsonb_build_object('code','eos_policy','msg','انتهاء خدمة داخل الشهر: التسوية معلقة حتى تُضبط سياسة نهاية الخدمة'));
-      elsif p_eos.status = 'set' then notes := notes || jsonb_build_array('انتهاء خدمة: ا��تسوية بقرار مستقل وفق السياسة (الإصدار '||p_eos.version||')');
+      elsif p_eos.status = 'set' then notes := notes || jsonb_build_array('انتهاء خدمة: التسوية بقرار مستقل وفق السياسة (الإصدار '||p_eos.version||')');
       end if;
     end if;
     for d in select x.*, i.name item from hr_decisions x join hr_pay_items i on i.id=x.item_id where x.employee_id=e.id and x.status='approved'

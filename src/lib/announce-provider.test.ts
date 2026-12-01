@@ -20,7 +20,7 @@ describe("VPS speech permissions", () => {
     vi.stubGlobal("fetch", f);
     await expect(
       (speakArabic as any)({
-        data: { text: "اختبار", school, pickup },
+        data: { text: "ا��تبار", school, pickup },
         context: { userId: "qa", supabase: { rpc: vi.fn().mockResolvedValue({ data: false }) } },
       }),
     ).rejects.toThrow("غير مصرح");

@@ -5,7 +5,7 @@ export const ACADEMIC_PARTS = [
   { key: "academic_terms", tab: "years", label: "الفصول الدراسية" },
   { key: "academic_stages", tab: "structure", label: "المراحل" },
   { key: "academic_grades", tab: "structure", label: "الصفوف" },
-  { key: "academic_sections", tab: "sections", label: "الشعب" },
+  { key: "academic_sections", tab: "sections", label: "الشع��" },
   { key: "academic_departments", tab: "subjects", label: "الأقسام" },
   { key: "academic_subjects", tab: "subjects", label: "المقررات" },
   { key: "academic_scopes", tab: "scopes", label: "نطاق الوكلاء والمشرفين" },

@@ -97,7 +97,7 @@ begin
   if tg_op = 'DELETE' then raise exception 'الحركات المالية والسجل لا تُحذف'; end if;
   if tg_table_name = 'pc_moves' and old.holder_ack_at is null and new.holder_ack_at is not null
      and (to_jsonb(new) - 'holder_ack_at' - 'holder_ack_by') = (to_jsonb(old) - 'holder_ack_at' - 'holder_ack_by') then return new; end if;
-  raise exception 'الحر��ات المالية والسجل لا تُعدّل؛ استخدم حركة تصحيحية';
+  raise exception 'الحركات المالية والسجل لا تُعدّل؛ استخدم حركة تصحيحية';
 end $$;
 create trigger pc_moves_immutable before update or delete on public.pc_moves for each row execute function public._pc_immutable_trg();
 create trigger pc_log_immutable before update or delete on public.pc_log for each row execute function public._pc_immutable_trg();

@@ -49,7 +49,7 @@ declare oid uuid; iid uuid; em text := lower(trim(_email));
 begin
   oid := school_org(_school);
   if oid is null then raise exception 'مدرسة غير موجودة'; end if;
-  if em !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'بريد غير ص��لح'; end if;
+  if em !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'بريد غير ص��ل��'; end if;
   if not can_invite(_school, _role) then raise exception 'إدارة المستخدمين والدعوات لمالك المؤسسة فقط'; end if;
   if _department is not null and not exists(select 1 from departments where id=_department and school_id=_school) then raise exception 'القسم لا يتبع المدرسة'; end if;
   select id into iid from invitations where lower(email)=em and school_id=_school and role=_role and accepted_at is null and revoked_at is null and expires_at>now() and not needs_review;
@@ -230,7 +230,7 @@ declare cid uuid; org uuid := coalesce(school_org(_school), _org); owner uuid :=
     perform _add_member(cid, u, 'moderator', 'manual', '-infinity');
   end loop;
   foreach u in array coalesce(_members,'{}') loop
-    if not _eligible_staff(org, _school, u) then raise exception 'مستخدم خارج نطاق المجموعة'; end if;
+    if not _eligible_staff(org, _school, u) then raise exception 'مس��خد�� خارج نطاق المجموعة'; end if;
     perform _add_member(cid, u, 'member', 'manual', '-infinity');
   end loop;
   perform sync_derived_group(cid);

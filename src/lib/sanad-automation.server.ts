@@ -14,7 +14,7 @@ export type DraftResult =
   | { event: string; event_label: string; name: string; description: string; def: Any; ok: boolean; problem: string | null;
       summary: string; questions: string[]; template: { id: string; name: string } | null; similar: { id: string; name: string; status: string }[] };
 
-const FORBIDDEN = /(احذف|حذف|امسح|مسح السجلات|عدّل الرصيد|عدل الرصيد|غيّر الرصيد|اعتمد السداد|اعتماد السداد|امنح صلاحي|منح صل��حي|فعّل القاعدة|فعل القاعدة|فعّلها|اعتمد القاعدة|webhook|ويب هوك)/;
+const FORBIDDEN = /(احذف|حذف|امسح|مسح السجلات|عدّل الرصيد|عدل الرصيد|غيّر الرصيد|اعتمد السداد|اعتماد السداد|امنح صلاحي|منح صلاحي|فعّل القاعدة|فعل القاعدة|فعّلها|اعتمد القاعدة|webhook|ويب هوك)/;
 
 async function gemini(key: string, system: string, user: string, fast = false): Promise<{ json?: Any; error?: string }> {
   // fast = the short source-picking step: same model, no thinking budget (a lighter model picked wrong sources in tests)
@@ -74,7 +74,7 @@ export async function buildAutomationDraft(sb: SupabaseClient, orgId: string, te
   const tplList = ((tpls.data ?? []) as Any[]).filter((t) => !t.problem).map((t) => ({ id: t.id, name: t.name, event: t.event }));
 
   const s1 = await gemini(key, `أنت «سند» في مركز الأتمتة بمنصة ركاز. مهمتك الأولى اختيار مصدر البيانات أو الحدث الأنسب لطلب المستخدم من القائمة فقط.
-أعد JSON: {"event": "<رمز من القائمة أو null>", "template": "<id قالب جاهز مناسب أو null>", "questions": ["أسئلة قصيرة فقط عن معلومات ناقصة ومؤثرة"], "refuse": "<سبب الرفض إن كان الطلب حذفًا أو تعديل أرصدة أو منح صلاحيات أو تفعيل أو إرسالًا خارجيًا، وإلا null>"}
+أعد JSON: {"event": "<رمز من القائمة أو null>", "template": "<id قالب جاهز مناسب أو null>", "questions": ["أسئلة قصيرة فقط عن معلومات ناقصة ومؤثرة"], "refuse": "<سبب الرفض إن كان الطلب حذفًا أو تعديل أرصدة أو منح صلاحيات أ�� تفعيل أو إرسالًا خارجيًا، وإلا null>"}
 إن لم يناسب أي عنصر في القائمة فأعد event null واذكر سؤالًا.
 الأحداث والمصادر المتاحة لهذا المستخدم: ${JSON.stringify(events)}
 القوالب الجاهزة المتاحة: ${JSON.stringify(tplList)}`, `طلب المستخدم: ${text}`, true);

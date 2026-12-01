@@ -446,7 +446,7 @@ language plpgsql stable security definer set search_path=public as $$
 declare me uuid := auth.uid(); q text := nullif(trim(coalesce(_f->>'q','')),''); tot int; rows jsonb;
 begin
   if not section_enabled(_org,'admissions') then raise exception 'القسم معلّق لمؤسستك' using errcode='42501'; end if;
-  if not exists(select 1 from schools where org_id=_org and _ad_ok(me,id,'students')) then raise exception 'لا تملك عرض الطلاب الحاليين' using errcode='42501'; end if;
+  if not exists(select 1 from schools where org_id=_org and _ad_ok(me,id,'students')) then raise exception 'لا تملك عرض الطل��ب الحاليين' using errcode='42501'; end if;
   _limit := least(greatest(_limit,1), case when coalesce((_f->>'export')::boolean,false) then 5000 else 200 end);
   with v as (
     select s.id, s.full_name, s.school_id, sc.name school_name, s.user_id is not null has_login, e.status enr_status, y.name year_name, g.name grade_name, stg.name stage_name, sec.name section_name,

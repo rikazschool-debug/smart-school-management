@@ -279,7 +279,7 @@ Followers: read ticket, status, public replies and attachments; get alerts on ad
 |---|---|---|
 | مدير مدرسة (base) | request, view (own branch) | view (own branch) |
 | مسؤول صيانة مدارس | execute | — |
-| مسؤول صيانة باص��ت | — | execute |
+| مسؤول صيانة باصات | — | execute |
 | مسؤول متابعة صيانة المدارس | follow, view | — |
 | مسؤول متابعة صيانة الباصات | — | follow, view |
 | مسؤول متابعة الصيانة | follow, view | follow, view |
@@ -510,7 +510,7 @@ A deny override removes even the base rule. Tests: scripts/identity-e2e.ts, iden
 - Base-role tools (bt_*): come with the base role only; the owner may stop them per employee (deny) or follow the role; never granted or put in templates. Deny currently applies to the employee in all branches of the org.
 
 - Administrative assistant (template «مساعد إداري», school scope): school_schedule.view (whole published timetable, read-only), attendance.view (today board, records), attendance.record (manual exceptional entry with reason). No lesson sheets, pickups, approvals or HR.
-- HR director (template «مدير إدارة الموارد البشرية», org scope): HR files view/create/edit/sensitive, leave/permission approval, payroll preparation, in every school; may sit in the central administration (no school). Created only by the owner. Cannot approve own leave.
+- HR director (template ��مدير إدارة الموارد البشرية», org scope): HR files view/create/edit/sensitive, leave/permission approval, payroll preparation, in every school; may sit in the central administration (no school). Created only by the owner. Cannot approve own leave.
 - Direct manager may be a named group-owner account (owner approves first, then a separate HR approver); nobody can be their own manager.
 
 - B14 (2026-11-09): المسؤول المباشر يُختار لكل صف في معاينة Excel (موظف نشط، حساب المالك، مدير ضمن الدفعة)؛ الخادم يرفض اختيار النفس ومؤسسة أخرى والملف غير النشط والحلقة الإدارية؛ صلاحية التعديل في الموارد البشرية مطلوبة. الإجازة: المسؤول المختار أولًا ثم الموارد. b14-e2e 20/20، b14-journey 19/19.
@@ -819,7 +819,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 | الإعدادات والإيقاف الطارئ والتفويض والمصفوفة | فقط | لا | لا | لا |
 
 
-## مركز الأتمتة — المرحلة B: مصادر البيانات (Nov 26 2026)
+## مركز الأتمتة — المرحلة B: مصادر البيا��ات (Nov 26 2026)
 | الإجراء | من يستطيع |
 |---|---|
 | الاستعلام عن مصدر (au_query) والقوائم (au_lookup) | مدير النظام؛ أو صاحب au_manage (designer/create/edit/simulate) مع تفويض ساري يغطي المدرسة والقسم، **و** صلاحية عرض القسم الأصلي للمصدر في كل مدرسة ضمن الطلب |
@@ -883,7 +883,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 | هوية HR في my_profile | هوية صاحب الجلسة نفسه من الملف النشط عند غياب هويته السابقة؛ لا تعديل بيانات، ولا تنفيذ للزائر؛ الترحيلة البديلة لا تُطبق مرتين |
 
 ### موجز 579 — اختبار فقط
-- النقل يتطلب can_place_students في المدر��تين وكتابة العامين؛ لا ينشئ حسابًا أو رابط أسرة جديدًا.
+- النقل يتطلب can_place_students في المدرستين وكتابة العامين؛ لا ينشئ حسابًا أو رابط أسرة جديدًا.
 - كتابة الحضور وأصل المطالبة تتطلب year_writable؛ السداد يتحقق من مدرسة كل مطالبة ويمنع خلط مدارس في تحصيل واحد.
 - الأسرة تقرأ المطالبات الأصلية عبر رابطها المتحقق؛ التقرير يحتفظ بتاريخ المدرسة الأصلية. وصول واجهة المحاسب بعد النقل غير مكتمل.
 

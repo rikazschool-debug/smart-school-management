@@ -43,7 +43,7 @@ try {
   const tget = await admin.from("support_tickets").select("assignee").eq("id", tg.data).single();
   check("platform owner assigns the guardian's ticket to a teacher", tget.data?.assignee === t.id, asg.error ?? tget.data);
   check("assignee can read it", !!(await t.c.rpc("support_can_read", { _ticket: tg.data })).data);
-  const rep = await t.c.rpc("support_reply", { _ticket: tg.data, _body: "تمت ا��مع��لجة", _client_key: randomUUID() });
+  const rep = await t.c.rpc("support_reply", { _ticket: tg.data, _body: "تمت المعالجة", _client_key: randomUUID() });
   check("assignee replies", !rep.error, rep.error);
   check("principal still cannot read the assigned ticket", !(await pr.c.rpc("support_can_read", { _ticket: tg.data })).data);
 } catch (e) { bad++; console.error("ERROR", e); }

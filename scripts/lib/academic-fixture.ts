@@ -5,7 +5,7 @@
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Any = any;
 const ACAD = new Set(["academic_years", "terms", "stages", "grades", "sections"]);
-const STAGE: Record<string, string> = { "متوسط": "المتوسطة", "ابتدائي": "الابتدائية", "ثانوي": "الثانوية" };
+const STAGE: Record<string, string> = { "متوسط": "المتوسطة", "ابتدائي": "الابتدائية", "ثانوي": "الثا��وية" };
 const ORD: Record<string, string> = { "الأول": "أول", "الثاني": "ثاني", "الثالث": "ثالث", "الرابع": "رابع", "الخامس": "خامس", "السادس": "سادس" };
 export const normStage = (n: string) => STAGE[n.trim()] ?? n;
 export const normGrade = (n: string) => {
