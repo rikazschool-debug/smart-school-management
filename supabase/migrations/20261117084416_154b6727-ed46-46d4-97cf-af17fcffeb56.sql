@@ -244,11 +244,11 @@ create or replace function private.sv5_mastery_list(_org uuid) returns jsonb lan
  from sv5_mastery where org_id=_org and (is_org_owner(_org) or exists(select 1 from schools s where s.org_id=_org and (private._sv4_lead(s.id) or exists(select 1 from private._sv_live(s.id))))) $$;
 create or replace function private.sv5_mastery_save(_org uuid, _id uuid, _rev int, _title text, _levels jsonb, _note text, _from uuid) returns uuid language plpgsql security definer set search_path=public as $$
 declare x sv5_mastery; src sv5_mastery; nid uuid; begin
- if not (is_org_owner(_org) or exists(select 1 from schools s where s.org_id=_org and private._sv3_enabled(s.id) and private._sv_principal(s.id))) then raise exception 'يقترح مستويات الإتقا�� مالك المؤسسة أو مدير فرع'; end if;
+ if not (is_org_owner(_org) or exists(select 1 from schools s where s.org_id=_org and private._sv3_enabled(s.id) and private._sv_principal(s.id))) then raise exception 'يقترح مستويات الإتقان مالك المؤسسة أو مدير فرع'; end if;
  perform private._sv5_levels_ok(_levels); if length(trim(coalesce(_title,'')))<3 then raise exception 'اكتب عنوانًا'; end if;
  if _id is null then
   if _from is not null then select * into src from sv5_mastery where id=_from and org_id=_org; if src.id is null or src.status='draft' then raise exception 'الإصدار السابق غير متاح'; end if;
-   if exists(select 1 from sv5_mastery where version_of=coalesce(src.version_of,src.id) and status='draft') then raise exception 'توجد مسودة إصدار جديد مفتوحة'; end if; end if;
+   if exists(select 1 from sv5_mastery where version_of=coalesce(src.version_of,src.id) and status='draft') then raise exception '��وجد مسودة إصدار جديد مفتوحة'; end if; end if;
   insert into sv5_mastery(org_id,title,levels,note,version,version_of,created_by,updated_by) values(_org,trim(_title),(select jsonb_agg(jsonb_build_object('label',trim(e->>'label'),'min_pct',(e->>'min_pct')::numeric) order by (e->>'min_pct')::numeric desc) from jsonb_array_elements(_levels) e),nullif(trim(_note),''),
    case when src.id is null then 1 else (select max(version)+1 from sv5_mastery where id=coalesce(src.version_of,src.id) or version_of=coalesce(src.version_of,src.id)) end, coalesce(src.version_of,src.id),auth.uid(),auth.uid()) returning id into nid;
   perform private._sv_ev(_org,null,'sv5_mastery',nid,'create',null); return nid; end if;

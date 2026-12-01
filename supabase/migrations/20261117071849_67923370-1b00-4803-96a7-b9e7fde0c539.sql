@@ -103,7 +103,7 @@ create or replace function private._sv4_plan_missing(d jsonb) returns text[] lan
  select array_remove(array[
   case when jsonb_array_length(coalesce(d->'need_ids','[]'))=0 then 'احتياج معتمد واحد على الأقل' end,
   case when jsonb_array_length(coalesce(d->'goals','[]'))=0 or exists(select 1 from jsonb_array_elements(coalesce(d->'goals','[]')) g where length(trim(coalesce(g->>'goal','')))<3 or length(trim(coalesce(g->>'indicator','')))<3 or length(trim(coalesce(g->>'target','')))<2 or coalesce(g->>'due','')='' or coalesce(g->>'owner','')='') then 'هدف كامل: الوصف والمؤشر والمستهدف والموعد والمسؤول' end,
-  case when jsonb_array_length(coalesce(d->'activities','[]'))=0 or exists(select 1 from jsonb_array_elements(coalesce(d->'activities','[]')) a where coalesce(a->>'type','')='' or length(trim(coalesce(a->>'title','')))<3 or coalesce(a->>'due','')='' or coalesce(a->>'owner','')='') then 'نشاط كامل: النوع و��لعنوان والموعد والمسؤول' end],null) $$;
+  case when jsonb_array_length(coalesce(d->'activities','[]'))=0 or exists(select 1 from jsonb_array_elements(coalesce(d->'activities','[]')) a where coalesce(a->>'type','')='' or length(trim(coalesce(a->>'title','')))<3 or coalesce(a->>'due','')='' or coalesce(a->>'owner','')='') then 'نشاط كامل: النوع والعنوان والموعد والمسؤول' end],null) $$;
 create or replace function private.sv4_plan_save(_id uuid, _rev int, _p jsonb) returns uuid language plpgsql security definer set search_path=public as $$
 declare p sv4_dev_plans; sch uuid; tid uuid; d jsonb:=coalesce(_p->'data','{}'); a uuid; nid uuid; begin
  if _id is null then sch:=(_p->>'school_id')::uuid; tid:=(_p->>'teacher_id')::uuid;
@@ -205,7 +205,7 @@ declare g sv4_programs; sch uuid; md text:=coalesce(_p->>'mode',''); u text:=nul
 create or replace function private.sv4_program_act(_id uuid, _rev int, _action text, _text text) returns void language plpgsql security definer set search_path=public as $$
 declare g sv4_programs; begin select * into g from sv4_programs where id=_id for update;
  if g.id is null or not private._sv4_prog_manage(g.school_id) then raise exception 'غير مصرح'; end if; if g.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ أعد التحميل'; end if;
- if _action='open' and g.status='draft' then if not exists(select 1 from sv4_sessions where program_id=_id and status='scheduled') then raise exception 'أضف جلسة واحدة على الأقل قبل فتح التسجيل'; end if; update sv4_programs set status='open',rev=rev+1,updated_at=now() where id=_id;
+ if _action='open' and g.status='draft' then if not exists(select 1 from sv4_sessions where program_id=_id and status='scheduled') then raise exception 'أضف جلسة واحدة على الأقل ��بل فتح التسجيل'; end if; update sv4_programs set status='open',rev=rev+1,updated_at=now() where id=_id;
  elsif _action='close' and g.status='open' then update sv4_programs set status='closed',rev=rev+1,updated_at=now() where id=_id;
  elsif _action='cancel' and g.status in ('draft','open') then if length(trim(coalesce(_text,'')))<5 then raise exception 'سبب الإلغاء مطلوب'; end if; update sv4_programs set status='cancelled',cancel_reason=_text,rev=rev+1,updated_at=now() where id=_id;
  else raise exception 'إجراء غير صالح لحالة البرنامج'; end if;

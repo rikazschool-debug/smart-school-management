@@ -20,7 +20,7 @@ async def main():
         await o.get_by_role("button", name="خططي").click(); await o.wait_for_function(f"document.querySelectorAll('table tbody tr').length > {n_active}", timeout=20000); check("clicking «خططي» card includes drafts", True)
         await o.get_by_role("button", name="المغلقة").click(); await o.wait_for_function("[...document.querySelectorAll('table tbody tr')].every(r => r.innerText.includes('مغلقة')) || document.body.innerText.includes('لا توجد خطط مطابقة')", timeout=20000); check("closed card shows only closed plans", True)
         await o.get_by_role("button", name="المغلقة").click(); await o.locator("table tbody tr").first.wait_for(timeout=20000)
-        await o.get_by_label("المقرر", exact=True).select_option(index=1); await o.locator("table tbody tr").first.wait_for(timeout=20000); check("course filter keeps the course's plans", await o.locator("table tbody tr").count() > 0)
+        await o.get_by_label("ال��قرر", exact=True).select_option(index=1); await o.locator("table tbody tr").first.wait_for(timeout=20000); check("course filter keeps the course's plans", await o.locator("table tbody tr").count() > 0)
         async with o.expect_download(timeout=30000) as dl: await o.get_by_role("button", name="Excel").first.click()
         check("dashboard Excel export downloads", (await dl.value).suggested_filename.endswith(".xlsx"))
         await o.get_by_text("خطة المرحلة 2").first.click(); d = o.get_by_role("dialog"); await d.get_by_role("button", name="تقرير PDF").wait_for(timeout=20000)

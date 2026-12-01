@@ -27,7 +27,7 @@ async function wati(path: string, init?: RequestInit) {
   return JSON.parse(text || "{}") as Record<string, unknown>;
 }
 /** WATI workspace (tenant) id, needed only by legacy v1 routes (voice notes). */
-function tenant() { const t = process.env["WATI_TENANT_ID"] ?? "1056520"; if (!/^\d+$/.test(t)) throw new Error("رقم ��ساب WATI غير صالح"); return t; }
+function tenant() { const t = process.env["WATI_TENANT_ID"] ?? "1056520"; if (!/^\d+$/.test(t)) throw new Error("رقم حساب WATI غير صالح"); return t; }
 async function admin() { return (await import("@/integrations/supabase/client.server")).supabaseAdmin; }
 async function mustAdmin(sb: { rpc: (f: never, a?: never) => PromiseLike<{ data: unknown; error: unknown }> }) {
   const { data, error } = await sb.rpc("wa_ok" as never);

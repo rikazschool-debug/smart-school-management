@@ -19,7 +19,7 @@ const rev = async (t: string) => (await admin.from("support_tickets").select("re
 // departments: «الرياضيات» with t1 in S1, an empty one in S1, one in S2
 for (const n of ["الرياضيات h4x", "قسم فارغ h4x", "العلوم h4x"]) await admin.from("departments").delete().eq("name", n).in("school_id", f.schools);
 const mk = async (school: string, name: string) => (await admin.from("departments").insert({ school_id: school, name }).select("id").single()).data!.id as string;
-const MATH = await mk(S1, "الرياضيا�� h4x"), EMPTY = await mk(S1, "قسم فارغ h4x"), D2 = await mk(S2, "العلوم h4x");
+const MATH = await mk(S1, "الرياضيات h4x"), EMPTY = await mk(S1, "قسم فارغ h4x"), D2 = await mk(S2, "العلوم h4x");
 await admin.from("memberships").update({ department_id: MATH }).eq("user_id", id.t1).eq("school_id", S1);
 
 const ds = await owner.rpc("support_route_departments", { _school: S1 });
@@ -62,7 +62,7 @@ const asg = ((await t1.rpc("support_list", { _box: "assigned" })).data ?? []) as
 check("17 shows in «assigned to me» with department name", asg.some((r) => r.id === T && r.department_name === "الرياضيات h4x"));
 
 // department only, no assignee
-const o2 = await owner.rpc("support_open", { _school: S1, _title: "طلب للقسم", _body: "يتابعه قسم الرياضيات", _dept: MATH, _client_key: crypto.randomUUID() });
+const o2 = await owner.rpc("support_open", { _school: S1, _title: "طلب لل��سم", _body: "يتابعه قسم الرياضيات", _dept: MATH, _client_key: crypto.randomUUID() });
 const un = ((await owner.rpc("support_list", { _box: "manage", _status: "unassigned", _dept: MATH })).data ?? []) as any[];
 check("18 department-only ticket in unassigned list filtered by department", !o2.error && un.some((r) => r.id === o2.data) && un.every((r) => r.department_name === "الرياضيات h4x"), o2.error);
 const tRead = await t1.rpc("support_get", { _ticket: o2.data });

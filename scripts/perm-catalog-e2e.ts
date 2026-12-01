@@ -40,7 +40,7 @@ try {
   for (const [s, a, sc] of cases) {
     const g = await owner.c.rpc("perm_apply", { _org: org, _user: t.id, _changes: { overrides: [{ section: s, action: a, effect: "grant", scope: sc }] }, _reason: "فحص المنح" });
     const e1 = await eff(`${s}.${a}`);
-    const d = await owner.c.rpc("perm_apply", { _org: org, _user: t.id, _changes: { overrides: [{ section: s, action: a, effect: "deny", scope: sc }] }, _reason: "فحص المنع" });
+    const d = await owner.c.rpc("perm_apply", { _org: org, _user: t.id, _changes: { overrides: [{ section: s, action: a, effect: "deny", scope: sc }] }, _reason: "��حص المنع" });
     const e2 = await eff(`${s}.${a}`);
     check(`2 ${s}.${a}: grant saves and gives the right, deny removes it`, !g.error && !d.error && (e1?.allowed_schools ?? []).length > 0 && (e2?.allowed_schools ?? []).length === 0, { g: g.error?.message, d: d.error?.message, e1, e2 });
   }
