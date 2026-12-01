@@ -37,7 +37,7 @@ await owner.c.rpc("perm_assign", { _org: org, _user: fol.id, _role: roles.find((
 for (const a of ["export", "link", "assign"]) await admin.from("perm_overrides").insert({ org_id: org, user_id: off.id, section: "admissions", action: a, effect: "grant", scope: "branch", reason: "منح للاختبار", created_by: owner.id });
 await owner.c.rpc("ad_settings_save", { _org: org, _defaults: { [A]: off.id }, _school_map: null, _stage_map: null, _year: null });
 const ids: string[] = [];
-for (const [s, n] of [[A, "��ار�� التجريبية"], [A, "خالد التجريبي"], [B, "فرع آخر تجريبي"]] as const) ids.push((await owner.c.rpc("ad_create", { _org: org, _school: s, _d: { student_name: n, guardian_name: "ولي تجريبي", guardian_phone: "0559998877", stage: "الابتدائي" }, _key: crypto.randomUUID() })).data as string);
+for (const [s, n] of [[A, "سارة التجريبية"], [A, "خالد التجريبي"], [B, "فرع آخر تجريبي"]] as const) ids.push((await owner.c.rpc("ad_create", { _org: org, _school: s, _d: { student_name: n, guardian_name: "ولي تجريبي", guardian_phone: "0559998877", stage: "الابتدائي" }, _key: crypto.randomUUID() })).data as string);
 await admin.from("students").insert({ school_id: A, full_name: "سارة التجريبية" });
 writeFileSync(F, JSON.stringify({ org, schools: [A, B], users, creds, pw, ids }));
 console.log("setup ok", ids.length);

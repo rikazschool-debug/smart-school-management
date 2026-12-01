@@ -62,7 +62,7 @@ try {
   const other2 = (await other.c.rpc("staff_logins_list", { _org: org })).data as any[];
   check("non-owner sees no usernames", !other2?.length, other2);
 
-  // employee signs in by username ��� no data until password change
+  // employee signs in by username → no data until password change
   const emp = client();
   const s1 = await emp.auth.signInWithPassword({ email: `${uname.toUpperCase().toLowerCase()}@${D}`, password: init });
   check("employee signs in with username + initial password", !s1.error, s1.error);

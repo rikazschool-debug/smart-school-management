@@ -263,7 +263,7 @@ begin
   if e.user_id = auth.uid() and not is_org_owner(_org) then raise exception 'لا يعدّل الموظف ملفه الوظيفي بنفسه'; end if;
   sens := _hr_emp_ok(e.id,'sensitive');
   if not sens and (nid is distinct from e.national_id and _p ? 'national_id' or (_p ? 'birth_date' and nullif(_p->>'birth_date','')::date is distinct from e.birth_date)
-       or (_p ? 'nationality' and nullif(_p->>'nationality','') is distinct from e.nationality)) then raise exception 'تعديل البيانات الحساسة يحتاج صلاحي�� مستقلة'; end if;
+       or (_p ? 'nationality' and nullif(_p->>'nationality','') is distinct from e.nationality)) then raise exception 'تعديل البيانات الحساسة يحتاج صلاحية مستقلة'; end if;
   if e.status <> st and nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر سبب تغيير الحالة'; end if;
   old := _hr_emp_json(e,true);
   update hr_employees set employee_no=coalesce(no,employee_no), user_id=case when _p ? 'user_id' then uid else user_id end, full_name=btrim(_p->>'full_name'),

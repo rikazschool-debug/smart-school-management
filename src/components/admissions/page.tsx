@@ -350,7 +350,7 @@ function Students({ orgId, orgName, me }: { orgId: string; orgName: string; me: 
 }
 
 const PUBLISHED_ORIGIN = "https://project--45bfe8fb-92a3-482f-bb8a-47942fa599de.lovable.app";
-const FORM_SCHOOLS = ["قناديل الشرق", "أجيال المعالي", "الضاحية (بنات)", "الضاحية (بنين)"];
+const FORM_SCHOOLS = ["قناديل الشرق", "��جيال المعالي", "الضاحية (بنات)", "الضاحية (بنين)"];
 function SettingsTab({ orgId }: { orgId: string }) { const tt = useT();
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ["ad-settings", orgId], queryFn: async () => { const { data, error } = await db.rpc("ad_settings_get", { _org: orgId }); if (error) throw error; return data as Row; } });

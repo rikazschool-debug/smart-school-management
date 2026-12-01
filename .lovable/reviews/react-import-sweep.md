@@ -1,4 +1,4 @@
-# React import flow sweep — 24 November 2026
+# React import flow sweep ��� 24 November 2026
 
 ## User-facing rule
 Every screen must load without trying to use React features that were not imported. This is the rule behind the reported TS2686 error.

@@ -64,7 +64,7 @@ declare e hr_employees;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into e from hr_employees where id=_id;
-  if not found or not section_enabled(e.org_id,'hr') or not _hr_emp_ok(e.id,'view') then raise exception 'غير موجود أو غير مصرح'; end if;
+  if not found or not section_enabled(e.org_id,'hr') or not _hr_emp_ok(e.id,'view') then raise exception 'غير مو��ود أو غير مصرح'; end if;
   return _hr_emp_account(_id);
 end $$;
 revoke all on function public.hr_employee_account(uuid) from public, anon;

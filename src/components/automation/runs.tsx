@@ -50,7 +50,7 @@ export function RunsTab({ orgId, failed = false }: { orgId: string; failed?: boo
             <tbody>{rows.map((x) => { const s = JOB_ST[x.status]; return (
               <tr key={x.id} className="border-b align-top last:border-0">
                 <td className="p-2 text-xs text-muted-foreground">{x.id}</td>
-                <td className="p-2"><div className="font-semibold">{x.rule_name ?? "��"}</div><div className="text-[11px] text-muted-foreground">{tr("au.runs.37", { p1: x.version })}</div></td>
+                <td className="p-2"><div className="font-semibold">{x.rule_name ?? "—"}</div><div className="text-[11px] text-muted-foreground">{tr("au.runs.37", { p1: x.version })}</div></td>
                 <td className="p-2 text-xs"><div>{x.event_label ?? x.event}</div><div className="max-w-56 truncate text-muted-foreground">{x.item}</div></td>
                 <td className="p-2 text-xs">{x.school ?? tr("au.page.137")}<div className="text-muted-foreground">{x.section}</div></td>
                 <td className="p-2 text-xs">{fmt(x.created_at)}<div className="text-muted-foreground">{fmt(x.done_at)}</div></td>

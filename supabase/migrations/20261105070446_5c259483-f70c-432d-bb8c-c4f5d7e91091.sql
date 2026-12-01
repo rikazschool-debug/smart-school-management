@@ -308,7 +308,7 @@ declare a hr_shift_assign;
 begin
   select * into a from hr_shift_assign where id=_id for update; if not found then raise exception 'غير موجود'; end if;
   if not _hr_at_ok(a.employee_id,'settings') then raise exception 'غير مصرح'; end if;
-  if _end is null or _end < a.start_date - 1 then raise exception 'تاريخ النها��ة غير صالح'; end if;
+  if _end is null or _end < a.start_date - 1 then raise exception 'تاريخ النهاية غير صالح'; end if;
   if a.end_date is not null and _end > a.end_date then raise exception 'لا يمكن تمديد تعيين منتهٍ؛ أضف تعيينًا جديدًا'; end if;
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'السبب مطلوب'; end if;
   if _end < a.start_date then

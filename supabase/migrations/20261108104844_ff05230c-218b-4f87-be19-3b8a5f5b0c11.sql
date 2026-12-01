@@ -237,7 +237,7 @@ end $$;
 
 create or replace function public.evt_tpl_use(_school uuid, _kind text, _custom boolean) returns void language plpgsql security definer set search_path to 'public' as $$
 declare t evt_tpls; o uuid := school_org(_school); begin
-  if not _evt_tpl_can(o, _school, 'edit') then raise exception 'ليست لديك صلاحية تخصيص نموذج المدرسة' using errcode='42501'; end if;
+  if not _evt_tpl_can(o, _school, 'edit') then raise exception 'لي��ت لديك صلاحية تخصيص نموذج المدرسة' using errcode='42501'; end if;
   select * into t from evt_tpls where org_id=o and school_id=_school and kind=_kind for update;
   if t.id is null or (t.version = 0 and _custom) then raise exception 'انشر تخصيص المدرسة أولًا'; end if;
   update evt_tpls set use_custom=_custom, updated_by=auth.uid(), updated_at=now() where id=t.id;

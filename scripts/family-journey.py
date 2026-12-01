@@ -56,7 +56,7 @@ async def main():
         t = await go(o, "/app/finance"); await o.screenshot(path=SH + "5_owner_finance.png")
         check("owner sees branch bank/payment settings", "الحسابات البنكية وروابط السداد" in t and "حفظ إعدادات الفرع" in t, t[:600])
         await o.get_by_label("رابط السداد").first.fill("http://bad.example"); await o.get_by_role("button", name="حفظ إعدادات الفرع").click(); await o.wait_for_timeout(2000); t = await text(o)
-        check("owner: non-https link refused with clear message", "https://" in t and "��جب أن يبدأ" in t, t[-400:])
+        check("owner: non-https link refused with clear message", "https://" in t and "يجب أن يبدأ" in t, t[-400:])
         await br.close()
     print(f"{ok} passed, {bad} failed"); sys.exit(1 if bad else 0)
 asyncio.run(main())
