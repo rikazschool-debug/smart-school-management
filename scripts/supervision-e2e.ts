@@ -43,7 +43,7 @@ const err = (r: any, re?: RegExp) => !!r.error && (!re || re.test(r.error.messag
 
 async function main() {
   const owner = await user("owner", "مالك الإشراف"), pr = await user("pr", "مديرة الفرع أ"), sup = await user("sup", "أ. سلمى المشرفة"), sup2 = await user("sup2", "أ. ريم مشرفة ثانية");
-  const t1 = await user("t1", "أ. نورة المعلمة"), t2 = await user("t2", "أ. هند غير مسندة"), prB = await user("prb", "مدير الفرع ب"), dlg = await user("dlg", "وكيلة مفوَّضة"), x = await user("x", "مالك مؤسسة أخرى");
+  const t1 = await user("t1", "أ. نورة المعلمة"), t2 = await user("t2", "أ. هند غير مسندة"), prB = await user("prb", "مدير الفرع ب"), dlg = await user("dlg", "وكيلة ��فوَّضة"), x = await user("x", "مالك مؤسسة أخرى");
   const org = must(await owner.c.rpc("create_organization", { _org_name: `مؤسسة إشراف ${run}`, _school_name: "الفرع أ" }), "org") as string;
   must(await x.c.rpc("create_organization", { _org_name: `مؤسسة أخرى ${run}`, _school_name: "فرع آخر" }), "org2");
   const A = must(await owner.c.from("schools").select("id").eq("org_id", org).single(), "school")!.id as string;

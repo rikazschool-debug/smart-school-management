@@ -483,7 +483,7 @@ update public.au_events set note=coalesce(note||' — ','')||'بانتظار: '|
   when code like 'fin.%' then 'مصدر حدث معاملات معتمد من المالية'
   when code like 'hr.%' then 'قاعدة الموارد البشرية تحدد المستلم المسؤول'
   when code like 'gifted.%' then 'سرية الترشيح — يحتاج قرارًا'
-  else 'مصدر فوري موثوق (trigger) و��خت��ار مستقل' end where status='registered';
+  else 'مصدر فوري موثوق (trigger) واختبار مستقل' end where status='registered';
 update public.au_sections s set status='wired', reason=null where exists (select 1 from public.au_events e where e.section=s.key and e.status in ('wired','tested'));
 
 delete from public.au_variables where event_code <> 'adm.task.overdue';
@@ -535,7 +535,7 @@ update public.au_recipients set resolver='غير متاح: المدير المب
 update public.au_recipients set resolver='غير متاح: إشعارات الأسرة تبقى عبر المسارات القائمة' where code='guardian';
 insert into public.au_recipients values
  ('student_affairs','شؤون الطلاب','memberships role student_affairs',true),('transport_officer','مسؤول النقل','perm maint_bus view',true),
- ('maint_officer','مسؤول الصيان��','perm maint_school view',true) on conflict (code) do nothing;
+ ('maint_officer','مسؤول الصيان���','perm maint_school view',true) on conflict (code) do nothing;
 update public.au_trigger_types set available=true, note=null where code in ('event','condition','every_5m','every_15m','every_30m','hourly','daily','weekly','monthly','at','manual');
 
 revoke all on function public._au_src(text,uuid,uuid[],int,uuid), public._au_rcpt(text,uuid,uuid,text,jsonb,uuid[]), public._au_rcpt_ok(uuid,uuid,uuid,text,text),

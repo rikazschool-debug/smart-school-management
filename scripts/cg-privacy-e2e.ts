@@ -99,7 +99,7 @@ async function main() {
   ok("15 search shows real name to teacher", srT[0]?.sender_name === "ولي شعبتين");
   const rep = by(stv, stv.find((x: any) => x.reply_to === mG)?.id ?? "");
   ok("16 reply quoting guardian msg: replier masked for other student, quoted id kept", rep?.sender_name === "طالب" && rep?.reply_to === mG);
-  const notif = ((await admin.from("notifications").select("title").eq("user_id", st2.id).ilike("title", "%ولي شعبت��ن%")).data ?? []);
+  const notif = ((await admin.from("notifications").select("title").eq("user_id", st2.id).ilike("title", "%ولي شعبتين%")).data ?? []);
   ok("17 notifications carry no guardian name", notif.length === 0);
   const dm2 = await st2.c.rpc("start_direct_conversation", { _school: S, _other: g2.id });
   ok("18 student cannot start private chat with another guardian", !!dm2.error);

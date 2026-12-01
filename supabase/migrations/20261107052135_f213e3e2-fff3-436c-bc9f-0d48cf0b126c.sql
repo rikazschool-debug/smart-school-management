@@ -329,7 +329,7 @@ declare v gv_visits; side text; mgr boolean; rec boolean; d date; t time; why te
     if side is null or v.status not in ('pending','proposed','confirmed') then raise exception 'لا يمكن تعديل موعد هذه الزيارة'; end if;
     if v.status in ('pending','proposed') and v.awaiting is distinct from side then raise exception 'بانتظار رد الطرف الآخر على الموعد الحالي'; end if;
     d := nullif(_p->>'slot_date','')::date; t := nullif(_p->>'slot_time','')::time;
-    if d = v.slot_date and t = v.slot_time then raise exception 'اختر مو��دًا مختلفًا'; end if;
+    if d = v.slot_date and t = v.slot_time then raise exception 'اختر موعدًا مختلفًا'; end if;
     err := _gv_slot_err(v.school_id, d, t);
     if err is not null then raise exception '%', err; end if;
     begin

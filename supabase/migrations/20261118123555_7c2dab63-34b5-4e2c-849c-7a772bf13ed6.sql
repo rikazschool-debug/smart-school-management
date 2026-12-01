@@ -93,7 +93,7 @@ create or replace function public.adm_duty_quick_list(_school uuid, _from date, 
  returns table(id uuid, user_id uuid, user_name text, date date, post_id uuid, post text, grade text, section text, period text, period_time text, note text, status text, cancel_reason text, created_by_name text, created_at timestamptz)
  language plpgsql stable security definer set search_path to 'public'
 as $$ begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception '��لزم تسجيل الدخول'; end if;
   if not coalesce(_mine,false) and not _adm_duty_view(_school) then raise exception 'لا تملك صلاحية عرض المناوبات' using errcode='42501'; end if;
   return query select q.id, q.user_id, _adm_name(q.user_id), q.date, q.post_id, p.name, g.name, s.name, pe.name,
       case when pe.id is null then null else to_char(pe.start_time,'HH24:MI') || '–' || to_char(pe.end_time,'HH24:MI') end,

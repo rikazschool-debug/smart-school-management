@@ -1,6 +1,6 @@
 import asyncio, sys, time
 from playwright.async_api import async_playwright
-B="http://localhost:8080"; T=f"بخ-{int(time.time())%100000}"; R=[]
+B="http://localhost:8080"; T=f"��خ-{int(time.time())%100000}"; R=[]
 def ok(n,c): R.append((n,c)); print(("PASS " if c else "FAIL ")+n, flush=True)
 async def login(b,label):
     ctx=await b.new_context(viewport={"width":1280,"height":1800}); p=await ctx.new_page()
