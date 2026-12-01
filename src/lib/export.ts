@@ -21,7 +21,7 @@ const metaLines = (m: ExportMeta, n: number) => [
   ...(m.note ? [m.note] : []), ...(m.count === false ? [] : [`${tl("عدد السجلات")}: ${n}`]),
 ];
 
-/** "٥٬٠٠٠٫��٠ ر.س" / "-1,250.50 ر.س" → 5000 / -1250.5; anything without the riyal sign stays text (IDs, phones). */
+/** "٥٬٠٠٠٫٠٠ ر.س" / "-1,250.50 ر.س" → 5000 / -1250.5; anything without the riyal sign stays text (IDs, phones). */
 export function moneyValue(v: string): number | null {
   if (!/ر\.س/.test(v)) return null;
   const t = v.replace(/ر\.س/g, "").replace(/[\u200e\u200f\u061c\s]/g, "")

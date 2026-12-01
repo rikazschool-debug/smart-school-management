@@ -41,7 +41,7 @@ async def main():
         for sec in ["الدعم الفني — المكالمات (Maqsam)", "واتساب — المحادثات"]:
             await p.get_by_text(sec, exact=True).first.click(); await p.wait_for_timeout(800)
         cb = lambda t: p.locator("label", has_text=t).locator("input[type=checkbox]").first
-        await cb("عرض مكالمات الفرع ومتابعاتها").check(); await cb("محادثاتي (المسن��ة إليّ في WATI)").check()
+        await cb("عرض مكالمات الفرع ومتابعاتها").check(); await cb("محادثاتي (المسندة إليّ في WATI)").check()
         await save(p, "تجربة منح من المتصفح", "b_grant")
         check("1 grant saved from the browser gives calls view + WhatsApp mine", eff("calls.view") > 0 and eff("wa_inbox.mine") > 0, (eff("calls.view"), eff("wa_inbox.mine")))
         await open_person(p)

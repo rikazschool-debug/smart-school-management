@@ -4,7 +4,7 @@
 - [x] Verify 1,000 SAR historical debt → 400 SAR cash → 600 SAR and one internal receipt without repricing (live rollback + isolated delegated accountant).
 - [x] Server recheck: stage/grade management, KG course choices, two-school/year setup parity 4/4; seven-table 278-row baseline unchanged; targeted tests 66/66.
 - [x] One factual report: docs/closed-year-finance-results-20261201.md; no publishing/production changes.
-- [ ] Signed-in ⋮/course/setup/school-switch browser journeys and matching screenshots — blocked: user-managed Supabase session minting refused.
+- [ ] Signed-in ���/course/setup/school-switch browser journeys and matching screenshots — blocked: user-managed Supabase session minting refused.
 
 - [x] Nov 28 approval: clean the exact 149 remaining non-protected org IDs on rikaz2027 only, after a restorable backup; preserve both protected orgs and all six schools; administrative-only temporary exception, then restore original guards.
 - [x] Nov 28: complete the comprehensive assignment through stage 9 without publishing or touching production (closed functionally Nov 30; see docs/automation-phase-9-final-review.md).

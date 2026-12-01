@@ -196,7 +196,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
         'labels',jsonb_build_object('view','عرض الهوية وجاهزية الدخول','edit','تعديل الهوية واعتمادها')),
       jsonb_build_object('key','evt_trips','label','الفعاليات — الرحلات المدرسية','parent','school_admin',
         'actions',jsonb_build_array('view','create','edit','publish','consents','attend','export'),'scopes',jsonb_build_array('branch'),
-        'labels',jsonb_build_object('view','عرض الرحلات','create','إنشاء رحلة','edit','تعديل ال��حلة','publish','النشر والإلغاء والإكمال','consents','متابعة موافقات أولياء الأمور وبيانات الطوارئ','attend','تسجيل الحضور','export','الطباعة والتصدير')),
+        'labels',jsonb_build_object('view','عرض الرحلات','create','إنشاء رحلة','edit','تعديل الرحلة','publish','النشر والإلغاء والإكمال','consents','متابعة موافقات أولياء الأمور وبيانات الطوارئ','attend','تسجيل الحضور','export','الطباعة والتصدير')),
       jsonb_build_object('key','evt_general','label','الفعاليات — الفعاليات العامة','parent','school_admin',
         'actions',jsonb_build_array('view','create','edit','publish','attend','export'),'scopes',jsonb_build_array('branch'),
         'labels',jsonb_build_object('view','عرض الفعاليات','create','إنشاء فعالية','edit','تعديل الفعالية','publish','النشر والإلغاء والإكمال','attend','تسجيل الحضور','export','الطباعة والتصدير')),
@@ -510,7 +510,7 @@ declare i evt_items; sid uuid; nsid uuid; kind text; t text; s jsonb; keep uuid[
   else
     kind := _p->>'kind'; sid := nullif(_p->>'school_id','')::uuid;
     if kind not in ('trip','general','course') then raise exception 'نوع الفعالية غير معروف'; end if;
-    if sid is null or not _evt_school_ok(sid, kind, 'create') then raise exception 'ليست لديك صلاحية الإنشاء في هذه المدرسة' using errcode='42501'; end if;
+    if sid is null or not _evt_school_ok(sid, kind, 'create') then raise exception '��يست لديك صلاحية الإنشاء في هذه المدرسة' using errcode='42501'; end if;
   end if;
   t := _evt_clean(_p->>'title', 150, 'الاسم');
   if t is null or length(t) < 3 then raise exception 'اكتب اسمًا واضحًا (3 أحرف على الأقل)'; end if;

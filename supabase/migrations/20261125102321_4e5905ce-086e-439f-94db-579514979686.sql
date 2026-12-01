@@ -74,7 +74,7 @@ begin
     perform _notify(owner, null, 'integrations', 'طلب وارد بانتظار الاعتماد', k.system_name || ' — ' || (_r->>'label') || ': ' || left(ttl, 80), '/app/integrations?tab=inbox', 'api-inbox:' || inbox || ':' || owner);
   end loop;
   return jsonb_build_object('status', 202, 'body', jsonb_build_object('data', jsonb_build_object('id', inbox, 'status', 'pending_approval'),
-    'message', 'استُلم الطلب وينتظر اعتماد الإدارة؛ تابع حال��ه عبر inbox_requests'), 'rid', inbox, 'sid', sch, 'changes', jsonb_build_object('queued', inbox));
+    'message', 'استُلم الطلب وينتظر اعتماد الإدارة؛ تابع حالته عبر inbox_requests'), 'rid', inbox, 'sid', sch, 'changes', jsonb_build_object('queued', inbox));
 end $$;
 revoke all on function public._api_write_v1(public.api_keys, text, jsonb, jsonb, text[], uuid[], boolean, uuid[], uuid, text, jsonb), public._api_write(public.api_keys, text, jsonb, jsonb, text[], uuid[], boolean, uuid[], uuid, text, jsonb) from public, anon, authenticated;
 grant execute on function public._api_write_v1(public.api_keys, text, jsonb, jsonb, text[], uuid[], boolean, uuid[], uuid, text, jsonb), public._api_write(public.api_keys, text, jsonb, jsonb, text[], uuid[], boolean, uuid[], uuid, text, jsonb) to service_role;

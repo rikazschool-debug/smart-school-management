@@ -46,7 +46,7 @@ begin
   if cl.id is null then return null; end if;
   select * into co from courses where id = cl.course_id;
   if co.section_id is null then return null; end if;
-  select g.name || ' ��� شعبة ' || s.name || coalesce(' — ' || y.name, '') into t
+  select g.name || ' — شعبة ' || s.name || coalesce(' — ' || y.name, '') into t
     from sections s join grades g on g.id = s.grade_id left join academic_years y on y.id = s.year_id where s.id = co.section_id;
   insert into section_rooms (school_id, section_id, year_id, title)
     select s.school_id, s.id, s.year_id, coalesce(t, s.name) from sections s where s.id = co.section_id

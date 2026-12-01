@@ -79,7 +79,7 @@ begin
     'empty', (select count(*) from raw where nid is not null)=0,
     'year_mismatch', coalesce((select jsonb_agg(distinct yr) from raw where yr is not null and ycode<>'' and _ct_yr(yr)<>'' and position(_ct_yr(yr) in ycode)=0 and position(ycode in _ct_yr(yr))=0), '[]'),
     'no_id_rows', (select count(*) from raw where nid is null),
-    'problems', coalesce((select jsonb_agg(jsonb_build_object('line',line,'nid',nid,'why', case when dup>1 then 'هوية مكررة في الملف' when st is null then 'حالة العقد ناقصة' else 'نوع العقد ناقص' end) order by nid) from bad), '[]'),
+    'problems', coalesce((select jsonb_agg(jsonb_build_object('line',line,'nid',nid,'why', case when dup>1 then 'هوية مكررة ��ي الملف' when st is null then 'حالة العقد ناقصة' else 'نوع العقد ناقص' end) order by nid) from bad), '[]'),
     'unknown', coalesce((select jsonb_agg(jsonb_build_object('line',line,'nid',nid)) from good g where not exists(select 1 from st s where _ct_nid(s.national_id)=g.nid)), '[]'),
     'matched', coalesce((select jsonb_agg(jsonb_build_object('id',id,'name',full_name,'nid',national_id,
         'old', jsonb_build_object('year',contract_year,'status',contract_status,'type',contract_type),
@@ -131,7 +131,7 @@ begin
     if (e->>'newer')::boolean or not (e->>'changed')::boolean then continue; end if;
     update students set contract_year='يحتاج تحديث', contract_status='لا يوجد', contract_type='لا يوجد',
       contract_year_start=y.start_date, contract_synced_at=now(), contract_batch=b where id=(e->>'id')::uuid and school_id=_school;
-    nmiss := nmiss + 1; ch := ch || jsonb_build_array(jsonb_build_object('id',e->'id','old',e->'old','new',jsonb_build_object('year','يحتاج ت��دي��','status','لا يوجد','type','لا يوجد')));
+    nmiss := nmiss + 1; ch := ch || jsonb_build_array(jsonb_build_object('id',e->'id','old',e->'old','new',jsonb_build_object('year','يحتاج تحديث','status','لا يوجد','type','لا يوجد')));
   end loop;
   perform set_config('rikaz.ct_sync','',true);
   insert into ct_batches(id,org_id,school_id,year_id,year_name,file_hash,counts,changes,applied_by)
