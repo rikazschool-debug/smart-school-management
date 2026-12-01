@@ -30,7 +30,7 @@ export function MyAssets({ org }: { org: string }) {
           <li key={c.id} className="rounded-xl border bg-card p-3 text-sm">
             <div className="flex items-center gap-2"><span className="flex-1 font-semibold">{c.asset}</span><span className="rounded bg-muted px-1.5 text-xs">{lab(t, "hr.as.cat." + c.category, AS_CAT[c.category] ?? c.category)}</span>
               <span className={"rounded px-1.5 text-xs " + (c.closed_at ? "bg-muted" : c.ack_at ? "bg-success/10 text-success" : "bg-warning/10 text-warning")}>{c.closed_at ? lab(t, "hr.as.out." + (c.outcome ?? ""), AS_OUT[c.outcome ?? ""]) : c.ack_at ? t("hr.as.inMyCustody") : t("hr.as.pendingAck")}</span></div>
-            <p className="text-xs text-muted-foreground">{c.serial && <>{t("hr.as.serial")} <bdi dir="ltr">{c.serial}</bdi> · </>}{t("hr.as.handed", { date: dt(c.handed_at) })} · {t("hr.as.condition", { cond: c.condition_out })}{c.closed_at ? t("hr.as.closed", { date: dt(c.closed_at) }) : ""}</p>
+            <p className="text-xs text-muted-foreground">{c.serial && <>{t("hr.as.serial")} <bdi dir="ltr">{c.serial}</bdi> · </>}{t("hr.as.handed", { date: dt(c.handed_at) })} �� {t("hr.as.condition", { cond: c.condition_out })}{c.closed_at ? t("hr.as.closed", { date: dt(c.closed_at) }) : ""}</p>
             {!c.closed_at && !c.ack_at && <Button size="sm" className="mt-2" disabled={ack.isPending} onClick={() => ack.mutate(c.id)}>{t("hr.as.ack")}</Button>}
           </li>))}</ul>)}
     </Section>

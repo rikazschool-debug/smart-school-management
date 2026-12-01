@@ -77,7 +77,7 @@ begin
   if tg_op='DELETE' then
     if current_setting('rikaz.hr_purge', true) is not null and current_setting('rikaz.hr_purge', true) <> '' then return old; end if;
     if not exists(select 1 from hr_documents d where d.id=old.document_id) then return old; end if;
-    raise exception 'لا تُ��ذف نسخ المستندات';
+    raise exception 'لا تُحذف نسخ المستندات';
   end if;
   if old.status in ('accepted','rejected','superseded') and (new.file_id is distinct from old.file_id or new.expires_on is distinct from old.expires_on or new.doc_no is distinct from old.doc_no) then
     raise exception 'النسخة مقفلة بعد القرار'; end if;

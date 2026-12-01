@@ -297,7 +297,7 @@ begin
   if it.id is null then raise exception 'اختر بندًا فعالًا من بنود الاستحقاق والاستقطاع'; end if;
   am := round(nullif(_p->>'amount','')::numeric, 2);
   if am is null or am <= 0 then raise exception 'المبلغ يجب أن يكون أكبر من صفر'; end if;
-  if md not in ('once','monthly') then raise exception 'حدد التكرار'; end if;
+  if md not in ('once','monthly') then raise exception 'حدد الت��رار'; end if;
   fm := _hr_month(_p->>'from_month');
   tm := case when md='monthly' and nullif(_p->>'to_month','') is not null then _hr_month(_p->>'to_month') end;
   if tm is not null and tm < fm then raise exception 'شهر النهاية قبل البداية'; end if;

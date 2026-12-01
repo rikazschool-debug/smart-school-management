@@ -25,7 +25,7 @@ export function resMissing(r: ResDraft): string[] {
   return m;
 }
 /** Mirrors the server refusal to label internal content as officially approved. */
-export const OFFICIAL_CLAIM = /(معتمد|معتمدة|اعتماد|مُعتمد|مُعتمدة)\s*(رسمي|رسمية|رسميا|رسميًا|��ن الوزارة|من وزارة)/;
+export const OFFICIAL_CLAIM = /(معتمد|معتمدة|اعتماد|مُعتمد|مُعتمدة)\s*(رسمي|رسمية|رسميا|رسميًا|من الوزارة|من وزارة)/;
 export type ResFilter = { kind: string; domain: string; subject: string; stage: string; q: string };
 const norm = (s: string) => s.replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").toLowerCase();
 /** Library search over already-permitted rows: kind, domain, subject, stage and keywords in title/summary/keywords. */

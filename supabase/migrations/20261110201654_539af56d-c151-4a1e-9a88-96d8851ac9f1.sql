@@ -47,7 +47,7 @@ create or replace function public._perm_catalog_v16() returns jsonb language sql
   from (select _perm_catalog_v15() b offset 0) x $$;
 create or replace function public.perm_catalog() returns jsonb language sql stable security definer set search_path to 'public' as $function$
   select jsonb_set(c, '{sections}', (select jsonb_agg(case when s->>'key'='hr_employees'
-      then jsonb_set(jsonb_set(s,'{actions}',(s->'actions')||'["print"]'::jsonb),'{labels,print}', to_jsonb('طباعة ملفات الموظفين (فردي وجماعي)'::text))
+      then jsonb_set(jsonb_set(s,'{actions}',(s->'actions')||'["print"]'::jsonb),'{labels,print}', to_jsonb('طباعة ملفا�� الموظفين (فردي وجماعي)'::text))
       else s end order by o) from jsonb_array_elements(c->'sections') with ordinality t(s,o)))
   from (select _perm_catalog_v16() c offset 0) x
 $function$;

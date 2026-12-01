@@ -125,7 +125,7 @@ try {
   check("exempt item redistributes declared weight: 80/100×70 ×100/70 = 80", Number(tot(s3.id)) === 80, tot(s3.id));
 
   // ---- 5. homework link (published grades only) ----
-  const hw = await admin.from("homework").insert({ school_id: A, course_id: cMath.id, section_id: secA.id, year_id: year.id, title: "واجب 1", due_at: new Date().toISOString(), max_score: 10, status: "published", created_by: te.id }).select().single();
+  const hw = await admin.from("homework").insert({ school_id: A, course_id: cMath.id, section_id: secA.id, year_id: year.id, title: "واج�� 1", due_at: new Date().toISOString(), max_score: 10, status: "published", created_by: te.id }).select().single();
   if (hw.error) throw new Error("hw " + hw.error.message);
   for (const [s, sc, pub] of [[s1, 8, true], [s2, 5, false]] as const) {
     const sb = await admin.from("homework_submissions").insert({ homework_id: hw.data.id, student_id: s.id, school_id: A, status: "submitted" }).select().single();

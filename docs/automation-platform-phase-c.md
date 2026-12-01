@@ -48,7 +48,7 @@
 
 ## 3. ملاحظات أمنية
 - الدوال الداخلية (`_au_people`, `_au_groups`, …) غير متاحة للمستخدمين.
-- الدوال المتاحة للمستخدم المسجّل (`au_rcpt_options`, `school_resp_*`, `org_doc_set_responsible`, `mt_bus_set_responsible`, `au_people_titles`) تتحقق داخليًا من مدير النظام أو التفويض الحي؛ تن��يه الفاحص عنها متوقع وفق نمط المشروع (الوصول عبر RPC فقط).
+- الدوال المتاحة للمستخدم المسجّل (`au_rcpt_options`, `school_resp_*`, `org_doc_set_responsible`, `mt_bus_set_responsible`, `au_people_titles`) تتحقق داخليًا من مدير النظام أو التفويض الحي؛ تنبيه الفاحص عنها متوقع وفق نمط المشروع (الوصول عبر RPC فقط).
 - `school_responsibilities` و`au_step_people` بلا سياسات عمدًا: لا قراءة مباشرة إلا عبر الدوال.
 
 ## 4. إغلاق نواقص C (26 نوفمبر)

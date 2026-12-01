@@ -403,7 +403,7 @@ begin
     select * into r from _pc_calc(amt, v_tax and coalesce((l->>'taxable')::boolean, true), st.vat_rate, v_incl);
     tn := tn + r.net; tv := tv + r.vat; tt := tt + r.total;
   end loop;
-  if tt = 0 then raise exception 'الإجمالي لا يكون صفرًا'; end if;
+  if tt = 0 then raise exception 'ا��إجمالي لا يكون صفرًا'; end if;
   if v_inv is not null and v_corr is null then
     select x.id into dup from pc_expenses x where x.org_id=_org and lower(btrim(x.supplier))=lower(btrim(_d->>'supplier')) and lower(btrim(x.invoice_no))=lower(v_inv)
       and x.status not in ('rejected','cancelled') and x.corrects_id is null and x.id is distinct from _id limit 1;

@@ -326,7 +326,7 @@ begin
   if k is null or k not in ('topup','settlement','purchase','adjust','transfer') then raise exception 'نوع الطلب غير صالح'; end if;
   if v_custody is not null then
     select * into c from pc_custodies where id=v_custody and org_id=_org;
-    if c.id is null then raise exception 'العهدة غير موجودة'; end if;
+    if c.id is null then raise exception 'العهدة غير م��جودة'; end if;
     if not (me = c.holder_id or _pc_ok(_org, me, 'create', c.school_id, c.holder_id, null)) or perm_scope(_org, me, 'procurement', 'create') is null then
       raise exception 'لا تملك تقديم طلب على هذه العهدة' using errcode='42501'; end if;
     v_school := c.school_id;
@@ -734,7 +734,7 @@ begin
   if not section_enabled(_org, 'finance') or perm_scope(_org, me, 'procurement', 'settings') is distinct from 'org' then raise exception 'نشر النموذج لمن يملك صلاحية الإعدادات' using errcode='42501'; end if;
   if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
   select id, version into fid, v from pc_forms where org_id=_org and status='draft' for update;
-  if fid is null then raise exception 'لا مسودة لن��رها'; end if;
+  if fid is null then raise exception 'لا مسودة لنشرها'; end if;
   update pc_forms set status='archived', updated_at=now() where org_id=_org and status='published';
   update pc_forms set status='published', published_by=me, published_at=now(), updated_at=now() where id=fid;
   perform _pc_log(_org, 'settings', fid, 'form_publish', null, jsonb_build_object('version', v), _reason);

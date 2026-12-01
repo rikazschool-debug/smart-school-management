@@ -296,7 +296,7 @@ const en: Dict = {
   "يتحدث": "Speaking",
   "مكتوم من المضيف": "Muted by host",
   "✋ رفع يده": "✋ Hand raised",
-  "يشارك الشاشة": "Sharing screen",
+  "يشارك الشا��ة": "Sharing screen",
   "مُزال": "Removed",
   " · حاضر": " · present",
   " · غير متصل": " · not connected",

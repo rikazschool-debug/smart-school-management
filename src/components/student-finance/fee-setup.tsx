@@ -78,7 +78,7 @@ function CopyYear({ schoolId, schoolName, toName, years, to }: { schoolId: strin
       <div className="space-y-1"><Label htmlFor="sf-from">{tx("sf.154")}</Label>
         <select id="sf-from" className={selectCls("min-w-40")} value={from} onChange={(e) => setFrom(e.target.value)}><option value="">{tx("sf.155")}</option>{others.map((y) => <option key={y["id"]} value={y["id"]}>{fy(y["name"])}</option>)}</select></div>
       <Button variant="outline" disabled={!from} onClick={async () => {
-        if (!(await ask(`${tx("sf.105")}\nالمدرسة: ${schoolName ?? "—"} · من ${fy(String(others.find((y) => y["id"] === from)?.["name"] ?? ""))} إلى ${fy(toName)}`))) return;
+        if (!(await ask(`${tx("sf.105")}\nالمدرسة: ${schoolName ?? "—"} · م�� ${fy(String(others.find((y) => y["id"] === from)?.["name"] ?? ""))} إلى ${fy(toName)}`))) return;
         const { data, error } = await db.rpc("sf_copy_prices", { _school: schoolId, _from: from, _to: to });
         if (error) toast.error(arabicError(error)); else { toast.success(tx("sf.t14", { p0: data })); void qc.invalidateQueries({ queryKey: SF_KEY }); }
       }}><Copy className="size-4" /> {tx("sf.140")}</Button>

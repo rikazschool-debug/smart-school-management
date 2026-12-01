@@ -29,7 +29,7 @@ const call = async (secret: string, method: string, path: string[], q: any = {},
 const orgs: string[] = [];
 try {
   const owner = await user("owner"), owner2 = await user("owner2"), pr = await user("pr");
-  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة تكامل ٢", _school_name: "مدرسة أ" })).data as string; orgs.push(org);
+  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة تكامل ٢", _school_name: "مدرسة ��" })).data as string; orgs.push(org);
   const org2 = (await owner2.c.rpc("create_organization", { _org_name: "مؤسسة أخرى ٢", _school_name: "مدرسة خ" })).data as string; orgs.push(org2);
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
   const X = (await admin.from("schools").select("id").eq("org_id", org2).single()).data!.id; tr.addSchool(X);
@@ -227,7 +227,7 @@ try {
   const exr = await call(ex.secret, "GET", ["students"]);
   const rv = await owner.c.rpc("api_key_status", { _id: fa.key.id, _status: "revoked", _reason: "اختبار الإلغاء" });
   const rvr = await call(fa.secret, "GET", ["students"]);
-  const rvs = await owner.c.rpc("api_key_save", { _org: org, _id: fa.key.id, _p: { name: "x", system_name: "y", scope_type: "schools", school_ids: [A], scopes: {}, rev: 1 }, _reason: "تعديل بعد ��لإلغاء" });
+  const rvs = await owner.c.rpc("api_key_save", { _org: org, _id: fa.key.id, _p: { name: "x", system_name: "y", scope_type: "schools", school_ids: [A], scopes: {}, rev: 1 }, _reason: "تعديل بعد الإلغاء" });
   const ro = await owner.c.rpc("api_key_rotate", { _id: fb.key.id, _grace_min: 0, _reason: "تدوير" });
   const roOld = await call(fb.secret, "GET", ["students"]), roNew = await call((ro.data as any)?.secret, "GET", ["students"]);
   check("27 expired key 401; revoked key 401 and cannot be edited; rotation with no grace stops the old secret", exr.status === 401 && !rv.error && rvr.status === 401 && !!rvs.error && roOld.status === 401 && roNew.status === 200, [exr.body, rvr.status, rvs.error?.message, roOld.status, roNew.status]);

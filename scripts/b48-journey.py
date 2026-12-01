@@ -71,7 +71,7 @@ async def student_login(br, vp):
     await pg.get_by_role("button", name="الدخول إلى حساب الطالب").click(); await pg.wait_for_timeout(800)
     await pg.fill("#st-nid", F["nid"]["st"]); await pg.fill("#st-no", "WRONG-1"); await pg.get_by_role("button", name="دخول", exact=True).click(); await pg.wait_for_timeout(3000)
     check("A student: wrong C-Smart number refused", await pg.get_by_role("alert").count() > 0 and "/auth" in pg.url)
-    await pg.fill("#st-no", F["csmart"]); await pg.get_by_role("button", name="دخو��", exact=True).click()
+    await pg.fill("#st-no", F["csmart"]); await pg.get_by_role("button", name="دخول", exact=True).click()
     await pg.wait_for_function("location.pathname.startsWith('/app')", timeout=25000); await pg.wait_for_timeout(3000)
     await pg.screenshot(path=SH + "a_student_home.png")
     methods.append(("st", "ID + C-Smart (REAL, no code)"))
