@@ -28,7 +28,7 @@ export const FIELDS: Record<IKind, Field[]> = {
     { key: "phone", label: "الجوال المعتمد", required: true, hint: "مطلوب — 05XXXXXXXX، يُرسل إليه رمز الدخول", syn: ["الجوال المعتمد", "جوال ولي الأمر", "الجوال", "رقم الجوال", "جوال ولي الامر"] },
     { key: "email", label: "البريد (اختياري)", hint: "اختياري", syn: ["البريد (اختياري)", "البريد", "البريد الإلكتروني"] },
     { key: "relationship", label: "صلة القرابة", hint: "أب / أم / أخ / أخت / أخرى", syn: ["صلة القرابة", "القرابة", "صلة ولي الأمر"] },
-    { key: "student_nid", label: "هوية الابن", hint: "هوية الابن أو رقمه في C‑Smart (أحدهما على الأقل)", syn: ["هوية الابن", "هوية الطالب", "رقم هوية الطالب"] },
+    { key: "student_nid", label: "��وية الابن", hint: "هوية الابن أو رقمه في C‑Smart (أحدهما على الأقل)", syn: ["هوية الابن", "هوية الطالب", "رقم هوية الطالب"] },
     { key: "student_csmart", label: "رقم الابن في C‑Smart", hint: "يُكتب نصًا وتُحفظ الأصفار الأولى", syn: ["رقم الابن في C‑Smart", "رقم الطالب الداخلي", "رقم C-Smart", "C-Smart"] },
     { key: "school", label: "مدرسة الابن", hint: "اسم المدرسة كما في ركاز — يجب أن تطابق المدرسة الحالية", syn: ["مدرسة الابن", "المدرسة", "مدرسة الطالب"] },
   ],
@@ -339,7 +339,7 @@ export function validate(kind: PKind, rows: RawRow[], lk: Lookups): CheckedRow[]
       if (byCs && cs && byCsStored && byCsStored !== cs) e.push(`تعارض: رقم C‑Smart «${cs}» يطابق الرقم المسجل «${byCsStored}» بعد تجاهل حالة الحروف فقط — يُرفض حتى تُعتمد مواصفا�� C‑Smart، صحّح الرقم ليطابق المسجل حرفيًا`);
       else if (byCs && byCs !== byNid) e.push(byNid ? "تعارض: رقم C‑Smart مسجل لطالب آخر غير صاحب الهوية — راجع السجلين يدويًا" : "تعارض: رقم C‑Smart مسجل لطالب آخر بهوية مختلفة — راجع يدويًا");
       else if (byNid && cs && stored && stored !== cs) e.push(`تعارض: الطالب مسجل برقم C‑Smart مختلف (${stored}) — لن يُستبدل تلقائيًا`);
-      if (byNid) { out.existingId = byNid; notes.push(cs && !stored ? "الطالب موجود مسبقًا — سيُضاف رقم C‑Smart لسجله" : "الطالب موجود مسبقًا — لن يُكرر، تُستك��ل بقية الخطوات"); }
+      if (byNid) { out.existingId = byNid; notes.push(cs && !stored ? "الطالب موجود مسبقًا — سيُضاف رقم C‑Smart لسجله" : "الطالب موجود مسبقًا — لن يُكرر، تُستكمل بقية الخطوات"); }
       if (!cs) notes.push("ينقص رقم C‑Smart — لن يتمكن الطالب من الدخول حتى يُضاف");
       const bd = parseDate(v["birth_date"] ?? ""); if (bd.err) e.push(`تاريخ الميلاد: ${bd.err}`); data["birth_date"] = bd.v;
       if (bd.hijri) notes.push(`تاريخ الميلاد هجري «${(v["birth_date"] ?? "").trim()}» حُوّل إلى ${bd.v} (تقويم أم القرى)`);

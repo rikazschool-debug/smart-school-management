@@ -465,7 +465,7 @@ update public.au_events e set status='wired', source_kind=v.kind, recipients=v.r
  ('fin.collection.low','scan',array['accountant'],'حسب جدولة القاعدة',null,null,'sf_obligations + sf_allocations','school+ISO week','تجميعي للإدارة فقط'),
  ('hr.attendance.absent','scan',array['hr_officer','employee'],'حسب جدولة القاعدة (اليوم السابق)',null,null,null,'employee+date',null),
  ('edu.remedial.late','scan',array['counselor','vice'],'حسب جدولة القاعدة',null,null,null,'program+end_date',null),
- ('adm.doc.expiring','scan',array['owner'],'حسب جدولة القاعد��',null,'shared',null,'doc+expires_on',null),
+ ('adm.doc.expiring','scan',array['owner'],'حسب جدولة القاعدة',null,'shared',null,'doc+expires_on',null),
  ('evt.registration.closed','scan',array['organizer'],'حسب جدولة القاعدة',null,null,null,'item',null),
  ('evt.capacity.full','trigger',array['organizer'],'فوري بعد حفظ المعاملة',null,null,null,'item',null),
  ('fin.transport.subscribed','trigger',array['accountant','transport_officer'],'فوري بعد حفظ المعاملة',null,null,null,'transport row',null),
@@ -522,7 +522,7 @@ update public.au_actions set enabled=true, readiness='ready', service=v.svc, not
  ('wait','au_jobs.next_at (طابور دائم)','5 دقائق حتى 30 يومًا'),
  ('recheck','_au_eval على بيانات محدّثة','خطوة «إذا» مع فرعين'),
  ('stop','المحرك','ينهي المسار')) v(code,svc,nt) where au_actions.code=v.code;
-update public.au_actions set note='غير جاهز: الطلبات الإدارية تتطلب نموذجًا ومقدّم طلب حقيقيًا؛ لا مسار إنشاء آلي دون انتحال مقدّم' where code='request_review';
+update public.au_actions set note='غير جاهز: الطلبات الإدارية تتطلب نموذجًا ومقدّم طلب حقيقيًا؛ لا مسار إنشاء آلي دو�� انتحال مقدّم' where code='request_review';
 update public.au_actions set note='غير جاهز: التقارير تُولَّد عند الطلب في الشاشات ولا يوجد مخزن تقارير معتمد' where code='report';
 insert into public.au_actions(code,label,enabled,side_effects,service,risk,needs_human,readiness,note) values
  ('parallel','تنفيذ متوازٍ',true,'none','المحرك','low',false,'ready','2–3 فروع'),

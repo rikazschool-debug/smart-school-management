@@ -263,7 +263,7 @@ $post_school = $_POST['school'] ?? '';
             </label>
             <select name="school" id="school-select" class="form-select form-select-lg rounded-3" required
                     onchange="syncCardFromSelect(this.value)">
-              <option value="">— اختر ا��مدرسة —</option>
+              <option value="">— اختر المدرسة —</option>
               <?php foreach ( $schools as $s ) : ?>
                 <option value="<?php echo esc_attr( $s['short'] ); ?>"
                   <?php selected( $post_school, $s['short'] ); ?>>

@@ -665,7 +665,7 @@ end $$;
 create or replace function public.evt_form_save(_item uuid, _rev int, _fields jsonb) returns jsonb
 language plpgsql security definer set search_path to 'public' as $$
 declare f evt_forms; clean jsonb; begin
-  if not _evt_ok(_item, 'forms') or (select kind from evt_items where id=_item) <> 'course' then raise exception 'ليست ل��يك صلاحية تحرير النموذج' using errcode='42501'; end if;
+  if not _evt_ok(_item, 'forms') or (select kind from evt_items where id=_item) <> 'course' then raise exception 'ليست لديك صلاحية تحرير النموذج' using errcode='42501'; end if;
   clean := _evt_check_fields(_fields);
   select * into f from evt_forms where item_id=_item for update;
   if f.id is null then

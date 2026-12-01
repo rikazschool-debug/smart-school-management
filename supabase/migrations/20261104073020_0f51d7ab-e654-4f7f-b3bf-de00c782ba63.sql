@@ -278,7 +278,7 @@ begin
   if length(coalesce(_key,'')) < 8 then raise exception 'مفتاح الطلب مطلوب'; end if;
   select * into a from ad_applications where org_id=_org and source_key='manual:'||_key;
   if a.id is not null then return a.id; end if;
-  if _ad_phone(_d->>'guardian_phone') is null then raise exception 'جوال ولي الأمر مطلوب'; end if;
+  if _ad_phone(_d->>'guardian_phone') is null then raise exception 'جوال ولي الأمر مطل��ب'; end if;
   dflt := nullif((select defaults->>_school::text from ad_settings where org_id=_org),'')::uuid;
   if dflt is not null and not (_ad_ok(dflt,_school,'view') or _ad_ok(dflt,_school,'view_branch')) then dflt := null; end if;
   insert into ad_applications(org_id, school_id, ref, source, source_key, student_name, guardian_name, guardian_phone, phone_raw, email, stage, grade, year_label, notes, assignee, created_by, submitted_at)

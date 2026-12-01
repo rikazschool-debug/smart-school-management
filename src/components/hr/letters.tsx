@@ -71,7 +71,7 @@ export function LetterPanel({ id, onClose, self }: { id: string; onClose: () => 
     if (!x.body || !x.ref_no) return;
     setPdfBusy(true);
     try {
-      const v = x.status === "cancelled" ? "خطاب ملغى" : x.status === "superseded" ? "خطاب مستبدل بتصحيح" : null;
+      const v = x.status === "cancelled" ? "��طا�� ملغى" : x.status === "superseded" ? "خطاب مستبدل بتصحيح" : null;
       const n = await exportLetterPdf({ org: x.org_name, title: x.template, ref: x.ref_no, issued: (x.issued_at ?? "").slice(0, 10), body: x.body, void: v });
       toast.success(t("hr.lt.downloaded", { n }));
     } catch (e) { toast.error(arabicError(e)); } finally { setPdfBusy(false); }

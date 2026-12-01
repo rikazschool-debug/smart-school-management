@@ -58,7 +58,7 @@ begin
   for r in select x.* from mt_requests x where x.status not in ('closed','cancelled','awaiting_approval') and x.expected_done is not null and x.expected_done < today and section_enabled(x.org_id,'operations') loop
     lnk := '/app/' || case when r.kind='bus' then 'bus-maintenance' else 'maintenance' end || '?r=' || r.id;
     for u in select distinct v from (select r.assignee_id v union select _mt_users(r.school_id, r.kind, 'follow')) s where v is not null loop
-      perform _notify(u, r.school_id, 'maintenance', 'طلب صيانة متأخر: ' || r.ref, r.title || ' — كان الإنجاز متوقعًا ' || r.expected_done, lnk, 'mt-od:' || r.id || ':' || r.expected_done);
+      perform _notify(u, r.school_id, 'maintenance', 'طلب صيانة متأخر: ' || r.ref, r.title || ' — كان الإنجا�� متوقعًا ' || r.expected_done, lnk, 'mt-od:' || r.id || ':' || r.expected_done);
     end loop;
     n := n + 1;
   end loop;

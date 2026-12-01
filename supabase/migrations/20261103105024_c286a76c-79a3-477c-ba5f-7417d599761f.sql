@@ -107,7 +107,7 @@ begin
   for x in select * from jsonb_array_elements(coalesce(_fields,'[]')) loop
     v := nullif(btrim(coalesce(_a->>(x->>'key'), '')), '');
     if v is null then
-      if _strict and (x->>'required')::boolean then raise exception 'الحقل «%» مطلوب', x->>'label'; end if;
+      if _strict and (x->>'required')::boolean then raise exception '��لحقل «%» مطلوب', x->>'label'; end if;
       continue;
     end if;
     if x->>'type'='number' and v !~ '^-?\d+(\.\d+)?$' then raise exception 'الحقل «%» يقبل رقمًا', x->>'label'; end if;
@@ -598,7 +598,7 @@ begin
   update pc_custodies set status='closed', closed_at=now(), closed_by=me, rev=rev+1, updated_at=now() where id=_id;
   update pc_requests set status='done', done_by=me, done_at=now(), rev=rev+1, updated_at=now() where id=(chk->>'settle_request')::uuid;
   perform _pc_log(c.org_id, 'custody', _id, 'close', jsonb_build_object('status','settling'), jsonb_build_object('status','closed','check', chk->'items'), _reason);
-  perform _pc_notify(c.holder_id, c.school_id, 'سُوّيت عهدت�� وأُغلقت', c.ref, 'pc-close:' || _id);
+  perform _pc_notify(c.holder_id, c.school_id, 'سُوّيت عهدتك وأُغلقت', c.ref, 'pc-close:' || _id);
 end $$;
 
 create or replace function public.pc_custody_caps(_id uuid) returns jsonb

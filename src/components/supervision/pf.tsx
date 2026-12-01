@@ -19,7 +19,7 @@ import { lc } from "@/i18n/ws19-locale";
 type Go = (s: SvSearch, replace?: boolean) => void;
 const uniq = (xs: string[]) => [...new Set(xs)].filter(Boolean).sort((a, b) => a.localeCompare(b, lc("ar")));
 
-/** «الملف ��لمهني» — the teacher proposes permitted work, someone in scope verifies. All rules live in sv5_pf_*. */
+/** «الملف المهني» — the teacher proposes permitted work, someone in scope verifies. All rules live in sv5_pf_*. */
 export function Portfolio({ org, me, go }: { org: string; me: SvMe; go: Go }) { const tr = useT();
   const list = useLo<PfItem[]>(["pf", org], "sv5_pf_list", { _org: org });
   const [f, setF] = useState<PfFilter>({ teacher: "", year: "", term: "", domain: "", status: "" });

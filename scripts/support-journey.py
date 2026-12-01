@@ -57,7 +57,7 @@ async def main():
         await go(t, f"?t={T}"); tb = await body(t)
         chk("J7 requester sees none of the internal notes/questions/answers", TITLE in tb and not any(x in tb for x in ["سري-ج", "ملاحظة-فريق-ج", "فرع ب؟", "نعم ظهرت"]), "")
         o = P["owner"]; await go(o, f"?t={T}")
-        await o.locator("#sp-branch").select_option(label="فرع ب التجريبي"); await o.get_by_label("سبب التحويل").fill("الاختصاص في ��رع ب"); await o.get_by_role("button", name="تحويل", exact=True).click()
+        await o.locator("#sp-branch").select_option(label="فرع ب التجريبي"); await o.get_by_label("سبب التحويل").fill("الاختصاص في فرع ب"); await o.get_by_role("button", name="تحويل", exact=True).click()
         try: await dialog(o)
         except Exception: await o.wait_for_timeout(2000)
         await go(p1, f"?t={T}"); p1b = await body(p1); p2 = P["pr2"]; await go(p2, f"?t={T}"); p2b = await body(p2)

@@ -231,7 +231,7 @@ function rikaz_adm_page() {
 			'meta_query' => array( array( 'key' => '_rikaz_status', 'compare' => 'NOT EXISTS' ) ) ) );
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" onsubmit="return confirm(\'إرسال الطلبات المحددة إلى ركاز؟\');"><input type="hidden" name="action" value="rikaz_adm_retry"><input type="hidden" name="history" value="1">';
 		wp_nonce_field( 'rikaz_adm_retry' );
-		echo '<table class="widefat striped"><thead><tr><th></th><th>الطلب</th><th>الطالب</th><th>ا��مد��سة</th><th>التاريخ</th></tr></thead><tbody>';
+		echo '<table class="widefat striped"><thead><tr><th></th><th>الطلب</th><th>الطالب</th><th>المدرسة</th><th>التاريخ</th></tr></thead><tbody>';
 		foreach ( $q as $p ) {
 			echo '<tr><td><input type="checkbox" name="ids[]" value="' . (int) $p->ID . '"></td><td>#' . (int) $p->ID . '</td><td>' . esc_html( get_post_meta( $p->ID, 'reg_student_name', true ) ) . '</td><td>' . esc_html( get_post_meta( $p->ID, 'reg_school', true ) ) . '</td><td>' . esc_html( get_post_meta( $p->ID, 'reg_date', true ) ) . '</td></tr>';
 		}

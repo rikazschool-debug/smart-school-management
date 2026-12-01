@@ -41,7 +41,7 @@ try {
   await admin.from("hr_assignments").update({ manager_id: MG, teacher_id: T }).eq("employee_id", E);
 
   // settings (owner only), dated policies
-  const noSet = await hr.c.rpc("hr_leave_type_save", { _org: org, _id: null, _name: "سنوية", _active: true }); check("settings need their own permission", has(noSet, "غير مصرح"), noSet.error);
+  const noSet = await hr.c.rpc("hr_leave_type_save", { _org: org, _id: null, _name: "سنوية", _active: true }); check("settings need their own permission", has(noSet, "غير م��رح"), noSet.error);
   const TY = (await owner.c.rpc("hr_leave_type_save", { _org: org, _id: null, _name: "إجازة سنوية", _active: true })).data;
   const pol = { effective_from: "2026-01-01", uses_balance: true, annual_days: 30, count_mode: "work", max_days: 15 };
   const noWd = await owner.c.rpc("hr_leave_policy_save", { _org: org, _type: TY, _p: pol }); check("work-day policy blocked until work days are set", has(noWd, "أيام العمل"), noWd.error);
