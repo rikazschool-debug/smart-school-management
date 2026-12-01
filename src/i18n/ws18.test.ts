@@ -14,7 +14,7 @@ describe("ws18 dictionary", () => {
   it("keeps Arabic locale output unchanged", () => {
     expect(localeOf("ar")).toBe("ar-SA-u-nu-latn");
     expect(ar["w18.arrow"]).toBe("←");
-    expect(en["w18.arrow"]).toBe("���");
+    expect(en["w18.arrow"]).toBe("→");
   });
   it("keeps Arabic calendar and nav labels unchanged", () => {
     expect(ar["dg.1"]).toBe("يناير");

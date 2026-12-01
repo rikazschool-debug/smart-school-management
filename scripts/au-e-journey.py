@@ -46,7 +46,7 @@ async def main():
         await page.get_by_label('العام الدراسي', exact=True).select_option('1448/1449')
         await field(panel,page,'الفصل الدراسي','select').select_option('all')
         await field(panel,page,'نوع الرسوم','select').select_option('tuition')
-        await field(panel,page,'��كرار معالجة السجل نفسه','select').select_option('once')
+        await field(panel,page,'تكرار معالجة السجل نفسه','select').select_option('once')
         await field(panel,page,'نوع التشغيل','select').select_option('daily')
         await panel.get_by_role('checkbox',name='احترام فترة منع الإشعارات').uncheck()
         await page.get_by_role('button',name='شرط القاعدة',exact=True).click()

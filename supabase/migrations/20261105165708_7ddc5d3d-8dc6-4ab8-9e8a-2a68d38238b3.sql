@@ -43,7 +43,7 @@ create or replace function public._hr_rep_meta() returns jsonb language sql immu
  {"key":"R22","title":"إحصائي الرواتب","sec":"hr_payroll","source":"مسيرات معتمدة","filters":["from","to"],"rule":"مجاميع فقط دون تفصيل فردي"},
  {"key":"R23","title":"إحصائي موظف","sec":"hr_payroll","source":"قسائم معتمدة","filters":["from","to"],"rule":"لكل موظف في الفترة"},
  {"key":"R24","title":"مسير الرواتب","sec":"hr_payroll","source":"بنود المسير","filters":["month"],"rule":"حالة الاعتماد والمجاميع والنسخة"},
- {"key":"R25","title":"كشف البنوك","sec":"hr_payroll","source":"—","filters":[],"unavailable":"بانتظا�� إعداد الربط المالي وبيانات الحسابات البنكية المعتمدة"},
+ {"key":"R25","title":"كشف البنوك","sec":"hr_payroll","source":"—","filters":[],"unavailable":"بانتظار إعداد الربط المالي وبيانات الحسابات البنكية المعتمدة"},
  {"key":"R26","title":"الصرف النقدي","sec":"hr_payroll","source":"—","filters":[],"unavailable":"بانتظار إعداد الربط المالي؛ تأكيد الصرف منفصل عن الطباعة"},
  {"key":"R27","title":"المراجعة والاعتماد والتنفيذ","sec":"hr_employees","source":"سجل أحداث الموارد البشرية","filters":["from","to"],"rule":"للمالك ومن يملك عرض الموظفين على مستوى المؤسسة؛ دون القيم الحساسة"},
  {"key":"R28","title":"السلف","sec":"hr_money","source":"السلف وحركاتها","filters":["school","status"],"rule":"الصرف والأقساط والرصيد"},
@@ -172,7 +172,7 @@ begin
       where r.org_id=_org and r.month = coalesce(mon, (select max(month) from hr_pay_runs where org_id=_org));
     note := 'المستبعدون يظهرون بسببهم ولا يدخلون المجاميع.';
   when 'R16' then
-    cols := '["الموظف","الورد��ة","المدرسة","من","إلى"]';
+    cols := '["الموظف","الوردية","المدرسة","من","إلى"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.full_name,s.name,(select name from schools where id=s.school_id),a.start_date,a.end_date) order by a.start_date desc),'[]')
       into rows from hr_shift_assign a join hr_shifts s on s.id=a.shift_id join hr_employees e on e.id=a.employee_id
       where a.org_id=_org and _hr_at_ok(e.id,'view') and (sch is null or s.school_id=sch) and (fr is null or coalesce(a.end_date,'9999-12-31') >= fr) and (t is null or a.start_date <= t);

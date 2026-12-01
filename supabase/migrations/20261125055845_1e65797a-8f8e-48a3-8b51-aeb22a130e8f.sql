@@ -90,7 +90,7 @@ begin
   select * into v_t from signup_form_tokens where id = v_tok for update;
   if v_t.id is null or v_t.used_at is not null or v_t.ip_hash <> v_hash or v_t.issued_at < now() - interval '6 hours' then
     insert into signup_attempts(ip_hash, outcome) values (v_hash, 'token');
-    raise exception 'انتهت صلاحية النموذج، أعد تحميل الصفح�� وحاول مرة أخرى' using errcode = 'P0001';
+    raise exception 'انتهت صلاحية النموذج، أعد تحميل الصفحة وحاول مرة أخرى' using errcode = 'P0001';
   end if;
   if v_t.issued_at > now() - interval '3 seconds' then
     insert into signup_attempts(ip_hash, outcome) values (v_hash, 'fast');

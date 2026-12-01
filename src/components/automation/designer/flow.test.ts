@@ -8,7 +8,7 @@ const overdue = { var: "days_overdue", op: "gt", value: 0 };
 
 describe("designer compile", () => {
   it("preserves a bus request and its alternative path without requiring a building place", () => {
-    const step = { type: "mt_request", kind: "bus", bus: "record", category: "bus-category", title: "صيانة الباص", description: "فحص الباص الدوري", on_fail: [{ type: "stop" }] };
+    const step = { type: "mt_request", kind: "bus", bus: "record", category: "bus-category", title: "صيانة الباص", description: "فحص الباص الد��ري", on_fail: [{ type: "stop" }] };
     const g = decompile({ steps: [step] });
     expect(compile(g.nodes, g.edges).issues).toEqual([]);
     expect(compile(g.nodes, g.edges).def.steps).toEqual([step]);

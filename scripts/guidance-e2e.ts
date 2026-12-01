@@ -89,7 +89,7 @@ async function main() {
   check("stale revision refused", !!(await co.c.rpc("edu_ref_act", { _id: id, _rev: c.rev, _action: "triage", _p: {} })).error);
   r = must(await t1.c.rpc("edu_detail", { _id: id }), "d3") as any;
   check("teacher sees the request and may complete it", r.status === "needs_info" && r.can_edit && r.plan.request_note, r);
-  check("teacher resends after completing", !(await t1.c.rpc("edu_save", { _school: S, _id: id, _rev: r.rev, _p: R({ status: "sent", description: "تأخر في الحصة ال��ولى أيام الأحد والثلاثاء", plan: { observed_on: today, class_tips: "x" } }) })).error);
+  check("teacher resends after completing", !(await t1.c.rpc("edu_save", { _school: S, _id: id, _rev: r.rev, _p: R({ status: "sent", description: "تأخر في الحصة الأولى أيام الأحد والثلاثاء", plan: { observed_on: today, class_tips: "x" } }) })).error);
   r = must(await t1.c.rpc("edu_detail", { _id: id }), "d4") as any;
   check("counselor request note kept, teacher tips ignored", r.plan.request_note && !r.plan.class_tips, r.plan);
   c = must(await co.c.rpc("edu_detail", { _id: id }), "co d2") as any;

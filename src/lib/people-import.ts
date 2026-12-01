@@ -17,7 +17,7 @@ export const FIELDS: Record<IKind, Field[]> = {
     { key: "grade", label: "الصف", hint: "اسم الصف كما في ركاز", syn: ["الصف"] },
     { key: "section", label: "الفصل", hint: "اسم الشعبة كما في ركاز", syn: ["الفصل", "الشعبة"] },
     { key: "guardian_name", label: "اسم ولي الأمر", hint: "مطلوب — يُضاف ولي الأمر ويُربط بالطالب تلقائيًا", syn: ["اسم ولي الأمر", "ولي الأمر", "اسم ولي الامر"] },
-    { key: "guardian_id", label: "هوية ولي الأمر", hint: "مطلوب مع اسم ولي الأمر — 10 أرقام", syn: ["هوية ولي الأمر", "رقم هوية ولي الأمر", "هوية ولي الامر"] },
+    { key: "guardian_id", label: "هوية ولي الأمر", hint: "مطلوب مع اسم ولي الأمر — 10 أرقام", syn: ["هوية ولي ال��مر", "رقم هوية ولي الأمر", "هوية ولي الامر"] },
     { key: "guardian_phone", label: "جوال ولي الأمر", hint: "اختياري — 05XXXXXXXX، يلزم لرمز الدخول ورسالة الجوال", syn: ["جوال ولي الأمر", "رقم جوال ولي الأمر", "جوال ولي الامر"] },
     { key: "relationship", label: "صلة القرابة", hint: "أب / أم / أخ / أخت / أخرى", syn: ["صلة القرابة", "القرابة", "صلة ولي الأمر"] },
   ],
@@ -128,7 +128,7 @@ export function parseDate(s: string): { v: string | null; err?: string; hijri?: 
   const iso = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
   const dt = new Date(iso + "T00:00:00Z");
   if (Number.isNaN(dt.getTime()) || dt.getUTCMonth() + 1 !== m || dt.getUTCDate() !== d) return { v: null, err: "تاريخ غير صالح" };
-  if (y < 1940 || dt.getTime() > Date.now()) return { v: null, err: "تا��يخ خارج النطاق" };
+  if (y < 1940 || dt.getTime() > Date.now()) return { v: null, err: "تاريخ خارج النطاق" };
   return { v: iso };
 }
 

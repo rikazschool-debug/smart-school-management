@@ -1079,7 +1079,7 @@ declare a evt_applications; i evt_items; chk jsonb; b jsonb; begin
     where id=a.id returning * into a;
   exception when unique_violation then return jsonb_build_object('error', 'duplicate'); end;
   insert into evt_log(item_id, app_id, action, details) values (i.id, a.id, 'complete_info', '{}');
-  perform _evt_tell_staff(i.id, a.id, 'است��مل متقدم بياناته', i.title || ' — ' || a.participant_name, 'evt-upd:' || a.id || ':' || a.rev);
+  perform _evt_tell_staff(i.id, a.id, 'استكمل متقدم بياناته', i.title || ' — ' || a.participant_name, 'evt-upd:' || a.id || ':' || a.rev);
   return jsonb_build_object('ok', true);
 end $$;
 

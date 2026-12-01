@@ -261,7 +261,7 @@ begin
   if c.id is null then raise exception 'العهدة غير موجودة'; end if;
   if c.status <> 'draft' then raise exception 'لا تُعدّل العهدة بعد تقديمها'; end if;
   if me not in (c.created_by, c.holder_id) then raise exception 'غير مصرح' using errcode='42501'; end if;
-  if c.rev <> _rev then raise exception 'تغيّر السجل؛ ح��ّث الصفحة'; end if;
+  if c.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
   update pc_custodies set holder_id=_holder, school_id=_school, school_ids=ben, purpose=btrim(_purpose), amount=_amount, settle_due=_due, rev=rev+1, updated_at=now() where id=_id;
   perform _pc_log(_org, 'custody', _id, 'update', to_jsonb(c), (select to_jsonb(x) from pc_custodies x where id=_id), null);
   return _id;

@@ -16,7 +16,7 @@ export const METHODS = [
 ] as const;
 export const METHOD_LABEL: Record<string, string> = Object.fromEntries(METHODS.map((t) => [t.value, t.label]));
 export const PRICE_STATUS: Record<string, string> = { draft: "مسودة", approved: "معتمدة", inactive: "معطلة" };
-export const DISCOUNT_STATUS: Record<string, string> = { active: "نشط", scheduled: "مجدول", expired: "منتهي", disabled: "معطل" };
+export const DISCOUNT_STATUS: Record<string, string> = { active: "نشط", scheduled: "مجدول", expired: "منته��", disabled: "معطل" };
 export const COLLECTION_STATUS: Record<string, string> = { pending_accounting: "مسجلة — بانتظار الاعتماد المحاسبي", reversed: "ملغاة" };
 export const TERM_LABEL = (t: number) => (t === 1 ? "الفصل الأول" : "الفصل الثاني");
 

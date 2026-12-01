@@ -46,7 +46,7 @@ async def main():
             if not phone:
                 dlg = o.get_by_role("dialog"); await dlg.get_by_role("button", name="بدء التنفيذ").click(); await dlg.get_by_role("button", name="إرسال للمراجعة").wait_for(timeout=20000)
                 await dlg.get_by_role("tab", name="القياس").click(); await o.locator("#ms-phase").select_option("pre"); await o.locator("#ms-tool").fill("اختبار قصير"); await o.locator("#ms-score").fill("1"); await o.locator("#ms-total").fill("5")
-                await dlg.get_by_role("button", name="تسجي�� القياس").click(); await dlg.get_by_text("قياس واحد فقط").wait_for(timeout=20000)
+                await dlg.get_by_role("button", name="تسجيل القياس").click(); await dlg.get_by_text("قياس واحد فقط").wait_for(timeout=20000)
                 await o.locator("#ms-phase").select_option("post"); await o.locator("#ms-score").fill("4"); await dlg.get_by_role("button", name="تسجيل القياس").click()
                 await dlg.get_by_text("+3 من 5 (+60 نقطة مئوية)").wait_for(timeout=20000); check("[desktop] pre/post change shown on the same tool", True); await o.screenshot(path=SH + "measures.png")
                 await dlg.get_by_role("tab", name="الجلسات والمتابعة").click(); await o.locator("#ses-act").fill("تدريب موجه على 5 مسائل"); await o.locator("#ses-ach").fill("حل 3 مسائل"); await dlg.get_by_role("button", name="تسجيل الجلسة").click()

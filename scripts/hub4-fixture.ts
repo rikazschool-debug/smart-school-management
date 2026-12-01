@@ -31,7 +31,7 @@ const PK = env.VITE_SUPABASE_PUBLISHABLE_KEY;
 const shim = (input: any, init: any = {}) => { const h = new Headers(init.headers); if (h.get("Authorization") === `Bearer ${PK}`) h.delete("Authorization"); h.set("apikey", PK); return fetch(input, { ...init, headers: h }); };
 const run = Date.now(), pw = "Test-" + crypto.randomUUID();
 const NAMES: Record<string, string> = { owner: "مالك المجموعة", other: "مالك مؤسسة أخرى", p1: "مدير المدرسة الأولى", g1: "ولي أمر الأولى",
-  t1: "معلم الأولى", t2: "معلم الثانية", t3: "معلم الثالثة", t4: "معلم الرابعة", x1: "معلم خارج المجموعة 1", x2: "معلم خارج المجموعة 2", a1: "إداري الأولى", a2: "إداري الثانية" };
+  t1: "معلم الأولى", t2: "معلم الث��نية", t3: "معلم الثالثة", t4: "معلم الرابعة", x1: "معلم خارج المجموعة 1", x2: "معلم خارج المجموعة 2", a1: "إداري الأولى", a2: "إداري الثانية" };
 const users: Record<string, { id: string; email: string }> = {};
 mkdirSync(DIR, { recursive: true });
 const orgs: string[] = []; const S: string[] = []; const groups: string[] = [];

@@ -15,7 +15,7 @@ declare n bc_notices; pol record; fid uuid := gen_random_uuid(); path text; sch 
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into n from bc_notices x where x.id=_id for update;
-  if n.id is null or n.status <> 'draft' or not (n.created_by=auth.uid() or _bc_can_all(n.target,'draft')) then raise exception 'غير مصرح' using errcode='42501'; end if;
+  if n.id is null or n.status <> 'draft' or not (n.created_by=auth.uid() or _bc_can_all(n.target,'draft')) then raise exception 'غير مص��ح' using errcode='42501'; end if;
   sch := (select s::uuid from jsonb_array_elements_text(n.target->'schools') s where _bc_ok(s::uuid,'draft') limit 1);
   if sch is null then raise exception 'اختر فرعًا قبل إرفاق الملفات'; end if;
   if (select count(*) from files f where f.source_type='notice' and f.source_id=_id) >= 5 then raise exception 'الحد الأقصى 5 مرفقات'; end if;

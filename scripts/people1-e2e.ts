@@ -63,7 +63,7 @@ try {
   check("same person (same login) as teacher reuses one display name", same.data?.display_name === "خالد العتيبي", same);
   const g1 = await admin.from("guardians").insert({ school_id: A, full_name: "نورة الأحمد", national_id: "1100000001" }).select("id, display_name").single();
   const s1 = await admin.from("students").insert({ school_id: B, full_name: "نوره سالم الأحمد" }).select("id, display_name").single();
-  check("student with same short name as guardian gets variant", s1.data?.display_name === "نورة الأحمد 2" || s1.data?.display_name === "نوره الأحمد", s1);
+  check("student with same short name as guardian gets variant", s1.data?.display_name === "نو��ة الأحمد 2" || s1.data?.display_name === "نوره الأحمد", s1);
   const twin = await admin.from("hr_employees").insert({ org_id: org, employee_no: "X1", full_name: "نورة الأحمد", national_id: "1100000001" }).select("display_name").single();
   check("same ID number without verified link is stopped for review (never merged)", String(twin.error?.message).includes("تعارض يحتاج مراجعة"), twin);
   await admin.from("guardians").update({ display_name: "أم سالم" }).eq("id", g1.data!.id);

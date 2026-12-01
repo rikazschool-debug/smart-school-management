@@ -171,7 +171,7 @@ function StudentReview({ h, r, editable, prev, next, refresh, onDirty }: { h: Ro
   async function call(fn: string, args: Row, ok: string) {
     const { error } = await db.rpc(fn, args);
     if (error) {
-      const stale = /rev|stale|تعارض|حديث|جلسة/i.test(error.message ?? "");
+      const stale = /rev|stale|تعارض|��دي��|جلسة/i.test(error.message ?? "");
       if (stale && sub) {
         // keep the teacher's input on screen; load the newer saved version next to it — nothing is overwritten automatically
         const { data } = await db.from("homework_grades").select("*").eq("submission_id", sub["id"]).maybeSingle();

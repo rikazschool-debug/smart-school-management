@@ -546,7 +546,7 @@ begin
                  and (r.teacher_id is null or r.teacher_id = any(a.teacher_ids)))) then raise exception 'المستلم ليس مديرًا ولا مشرفًا مسندًا إليه هذا المعلم الآن'; end if;
   update sv_records set handled_by=_to, rev=rev+1, updated_at=now() where id=_id;
   perform private._sv_ev(r.org_id, r.school_id, 'record', r.id, 'handover', jsonb_build_object('to', _to, 'reason', _reason));
-  perform _notify(_to, r.school_id, 'supervision', 'سُلّم إليك سجل إشرافي للمتابعة', r.form_snapshot->>'title', '/app/supervision?tab=records&id='||r.id, 'sv-ho-'||r.id||'-'||_to);
+  perform _notify(_to, r.school_id, 'supervision', 'سُلّم إ��يك سجل إشرافي للمتابعة', r.form_snapshot->>'title', '/app/supervision?tab=records&id='||r.id, 'sv-ho-'||r.id||'-'||_to);
 end $$;
 
 create or replace function public.sv_rec_list(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
