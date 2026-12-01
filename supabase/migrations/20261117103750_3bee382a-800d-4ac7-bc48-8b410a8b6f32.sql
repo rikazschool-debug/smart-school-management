@@ -43,7 +43,7 @@ begin
       {"key":"domain","label":"المجال","type":"select","required":true,"options":["التدريس","نواتج التعلم","التوجيه الطلابي","الأنشطة المدرسية"]},
       {"key":"priority","label":"الأولوية ومبرّرها","type":"textarea","required":true,"example":"ضعف توظيف التقويم أثناء التعلم في الصفوف العليا؛ ظهر في 7 من 10 زيارات هذا الفصل."},
       {"key":"data_source","label":"مصدر البيانات","type":"select","required":true,"options":["زيارات صفية","نتائج اختبارات","تقويم ذاتي للمدرسة","تقويم خارجي","استبانات","أخرى"]},
-      {"key":"need_evidence","label":"الدليل الذي بُنيت عليه الأولوية","type":"textarea","required":true,"help":"صف البيانات باختصار. إن لم تتوفر بيانات كافية فاكتب ذلك صراحة."},
+      {"key":"need_evidence","label":"الدليل الذي بُنيت عليه الأولوية","type":"textarea","required":true,"help":"صف ال��يانات باختصار. إن لم تتوفر بيانات كافية فاكتب ذلك صراحة."},
       {"key":"period_from","label":"بداية الخطة","type":"date","required":true},
       {"key":"period_to","label":"نهاية الخطة","type":"date","required":true}]},
     {"title":"الأهداف","fields":[
@@ -74,7 +74,7 @@ begin
       {"key":"evidence","label":"وصف الدليل أو رابطه","type":"textarea","required":true,"when":{"field":"evidence_state","eq":"يوجد دليل"}}]},
     {"title":"الأثر","fields":[
       {"key":"impact","label":"تحقق الأثر","type":"select","required":true,"options":["لم يُقس بعد","لم يتحقق","تحقق جزئيًا","تحقق"],"help":"الإنجاز لا يعني تحقق الأثر؛ يُحكم على الأثر بقياس."},
-      {"key":"impact_note","label":"ملاح��ة الأثر","type":"textarea","required":true,"when":{"field":"impact","in":["لم يتحقق","تحقق جزئيًا","تحقق"]},"help":"ما القياس الذي استند إليه الحكم؟"}]}]}},
+      {"key":"impact_note","label":"ملاحظة الأثر","type":"textarea","required":true,"when":{"field":"impact","in":["لم يتحقق","تحقق جزئيًا","تحقق"]},"help":"ما القياس الذي استند إليه الحكم؟"}]}]}},
 
   {"key":"action_close","title":"متابعة الإجراء وإغلاقه",
    "purpose":"متابعة إجراء محدد حتى إغلاقه بشاهد، أو توثيق تعذر إغلاقه وسببه.",
@@ -158,7 +158,7 @@ begin
   {"key":"outcomes_analysis","title":"تحليل نواتج التعلم",
    "purpose":"قراءة نتيجة من مصدر محدد بعينتها وحدودها، دون دمج الداخلي بالرسمي ودون تغيير أي درجة.",
    "acceptance":"مصدر ونوعه، والعينة ومن لم يُقس، وحدود المقارنة، واستنتاجات وإجراءات مقترحة؛ الغائب والمعفى لا يُحتسبان صفرًا؛ لا ترتيب للمعلمين.",
-   "note":"نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة.",
+   "note":"��مو��ج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة.",
    "refs":[{"s":"moe","use":"مجال نواتج التعلم","limits":"صياغة داخلية."},
            {"s":"etec","use":"مجال نواتج التعلم في معايير التقويم المدرسي","limits":"استرشادي؛ لا يمثل نتائج رسمية."}],
    "spec":{"approve":"principal","create":["supervisor","principal"],"steps":true,"sections":[

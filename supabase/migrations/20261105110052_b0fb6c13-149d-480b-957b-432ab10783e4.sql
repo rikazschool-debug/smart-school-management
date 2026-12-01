@@ -420,7 +420,7 @@ begin
     perform _hr_log(a.org_id,'advance',_id,_action,null,null,_reason);
   elsif _action='cancel' then
     if not ((a.status='requested' and (a.requested_by=auth.uid() or _hr_mn_ok(a.employee_id,'approve'))) or (a.status='approved' and a.payment_status='pending_link' and _hr_mn_ok(a.employee_id,'approve'))) then
-      raise exception 'لا ي��كن إلغاء هذه السلفة'; end if;
+      raise exception 'لا يمكن إلغاء هذه السلفة'; end if;
     if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اكتب سبب الإلغاء'; end if;
     if a.status='approved' then
       insert into hr_advance_moves(org_id,advance_id,employee_id,kind,amount,key,reason,created_by) values(a.org_id,a.id,a.employee_id,'reverse',-_hr_adv_left(a.id),'cancel:'||a.id,btrim(_reason),auth.uid()) on conflict (org_id,key) do nothing;

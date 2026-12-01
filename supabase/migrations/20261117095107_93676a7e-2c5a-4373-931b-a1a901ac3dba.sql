@@ -29,7 +29,7 @@ create or replace function private._sv5_pf_src(_kind text, _id uuid, _teacher uu
 declare tu uuid; sch uuid; j jsonb; begin
  select user_id, school_id into tu, sch from teachers where id=_teacher;
  if _kind='record' then
-  select jsonb_build_object('title',coalesce(nullif(r.form_snapshot->>'title',''),'سجل إشرافي'),'date',(coalesce(r.approved_at,r.updated_at) at time zone 'Asia/Riyadh')::date,'detail','سجل إشرافي معتم��') into j
+  select jsonb_build_object('title',coalesce(nullif(r.form_snapshot->>'title',''),'سجل إشرافي'),'date',(coalesce(r.approved_at,r.updated_at) at time zone 'Asia/Riyadh')::date,'detail','سجل إشرافي معتمد') into j
   from sv_records r where r.id=_id and r.teacher_id=_teacher and r.school_id=sch and r.status='approved';
  elsif _kind='pd_session' then
   select jsonb_build_object('title',g.title,'date',(s.starts_at at time zone 'Asia/Riyadh')::date,'detail','حضور موثّق في برنامج تطوير — '||round((extract(epoch from s.ends_at-s.starts_at)/3600)::numeric,2)||' ساعة','hours',round((extract(epoch from s.ends_at-s.starts_at)/3600)::numeric,2)) into j

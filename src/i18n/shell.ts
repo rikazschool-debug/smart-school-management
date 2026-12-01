@@ -24,7 +24,7 @@ export const shellEn: Dict = {
   "المجموعات الإدارية": "Admin groups", "الفعاليات": "Events", "التعاون": "Collaboration", "القبول والتسجيل": "Admissions", "المشتريات والعهد": "Procurement & custody", "الكادر التعليمي والإداري": "Teaching & admin staff",
   "جدولي": "My timetable", "خدمة العملاء": "Customer service", "الرئيسية": "Home",
   // groups
-  "إدارة المدرسة": "School administration", "الطلاب والقبول": "Students & admissions", "��لشؤون التعليمية": "Academic affairs", "شؤون الطلاب": "Student affairs", "التواصل والتعاون": "Communication & collaboration",
+  "إدارة المدرسة": "School administration", "الطلاب والقبول": "Students & admissions", "الشؤون التعليمية": "Academic affairs", "شؤون الطلاب": "Student affairs", "التواصل والتعاون": "Communication & collaboration",
   "التقارير": "Reports", "الإعدادات": "Settings", "الموارد والخدمات": "Resources & services", "إدارة المنصة": "Platform management", "الحساب": "Account", "التنبيهات والدعم": "Alerts & support",
   // owner sections
   "إدارة المدارس": "School management", "العهد والمشتريات ": "Custody & procurement", "المواصلات وصيانة المركبات": "School transport & vehicle maintenance", "المستخدمون والصلاحيات": "Users & permissions",
@@ -50,7 +50,7 @@ export const shellEn: Dict = {
   "بيانات المدارس والفروع التابعة للمجموعة وحالتها.": "Data and status of the group's schools and branches.",
   "المراحل والصفوف والشعب والأقسام والمواد التي يقوم عليها العمل الدراسي.": "The stages, grades, sections, departments and subjects that school work is built on.",
   "سجل الكادر التعليمي والإداري في الفرع مع الإسناد والوسوم.": "The branch's teaching and admin staff register with assignments and tags.",
-  "المقررات الدراسية لكل شعبة وإسنادها إلى المعلمين.": "Courses for each section and their assignment to teachers.",
+  "المقررات الدر��سية لكل شعبة وإسنادها إلى المعلمين.": "Courses for each section and their assignment to teachers.",
   "وسوم تصنيف الطلاب والكادر لاستخدامها في التصفية والاستهداف.": "Tags to classify students and staff for filtering and targeting.",
   "إعدادات المحادثات والردود المحفوظة والتلقائية.": "Chat settings, saved replies and automatic replies.",
   "إنشاء الواجبات ومتابعة التسليم والتصحيح.": "Create homework and follow submission and marking.",

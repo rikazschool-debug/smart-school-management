@@ -37,7 +37,7 @@ async def main():
         await p.screenshot(path=OUT + "1_supervisor_draft.png")
         await p.locator("#f-lesson").fill("تغيير غير محفوظ")
         await p.get_by_role("button", name="العودة إلى السجلات").click(); await p.wait_for_timeout(600)
-        check("unsaved-changes warning", await p.get_by_text("لديك تغييرات غير محفوظ��").count() > 0)
+        check("unsaved-changes warning", await p.get_by_text("لديك تغييرات غير محفوظة").count() > 0)
         check("no page errors (supervisor)", not errs); await c.close()
         # teacher on phone: approved visit — ack info, no approve button
         c, p, errs = await ctx(b, "t1", 390, 844, f"/app/supervision?tab=records&id={FX['visit']}")

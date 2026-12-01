@@ -346,7 +346,7 @@ begin
   if _kind in ('assign','approve','read') and _school is null then raise exception 'حدّد الفرع'; end if;
   if _kind='assign' and not exists(select 1 from memberships where user_id=_who and school_id=_school and role='principal' and is_active) then raise exception 'تفويض الإسناد لمدير الفرع نفسه فقط'; end if;
   if _kind in ('approve','read') and not exists(select 1 from memberships where user_id=_who and school_id=_school and is_active) then raise exception 'المفوَّض ليس من منسوبي الفرع'; end if;
-  if _kind='forms' and not exists(select 1 from memberships where user_id=_who and org_id=_org and is_active) then raise exception 'ال��فو��ّض ليس من منسوبي المجموعة'; end if;
+  if _kind='forms' and not exists(select 1 from memberships where user_id=_who and org_id=_org and is_active) then raise exception 'المفوَّض ليس من منسوبي المجموعة'; end if;
   if _kind='read' and not exists(select 1 from sv_assignments where id=_asg and school_id=_school) then raise exception 'تفويض القراءة يحتاج إسنادًا محددًا من الفرع نفسه'; end if;
   if _rec is not null and not exists(select 1 from sv_records where id=_rec and school_id=_school) then raise exception 'السجل خارج الفرع'; end if;
   if _rec is not null and exists(select 1 from sv_records where id=_rec and (author_id=_who or handled_by=_who)) then raise exception 'لا يعتمد المفوَّض عملًا كتبه'; end if;
@@ -403,7 +403,7 @@ declare b sv_forms; _id uuid; _v int;
 begin
   select * into b from sv_forms where id=_from and (org_id is null or org_id=_org); if not found then raise exception 'النموذج غير موجود'; end if;
   if _school is null then if not private._sv_forms_admin(_org) then raise exception 'النماذج المشتركة يعدّها مالك المجموعة أو مفوَّضه'; end if;
-  else if school_org(_school) is distinct from _org then raise exception 'الفرع خارج المجموعة'; end if;
+  else if school_org(_school) is distinct from _org then raise exception 'الفرع خارج ��لم��موعة'; end if;
     if not (private._sv_principal(_school) or private._sv_forms_admin(_org)) then raise exception 'تخصيص الفرع يقترحه مدير الفرع'; end if; end if;
   if exists(select 1 from sv_forms where key=b.key and org_id=_org and school_id is not distinct from _school and status in ('draft','review')) then raise exception 'توجد مسودة مفتوحة لهذا النموذج'; end if;
   select coalesce(max(version),0)+1 into _v from sv_forms where key=b.key and (org_id is null or org_id=_org);

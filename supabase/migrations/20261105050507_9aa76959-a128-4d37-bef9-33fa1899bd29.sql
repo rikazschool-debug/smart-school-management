@@ -106,7 +106,7 @@ select jsonb_build_array(
   jsonb_build_object('key','org_name','label','اسم المؤ��سة'),
   jsonb_build_object('key','contract_kind','label','نوع العقد'),
   jsonb_build_object('key','contract_start','label','بداية العقد'),
-  jsonb_build_object('key','contract_end','label','ن��اية العقد'),
+  jsonb_build_object('key','contract_end','label','نهاية العقد'),
   jsonb_build_object('key','basic_salary','label','الراتب الأساسي','comp',true),
   jsonb_build_object('key','addressee','label','الجهة الموجه إليها'),
   jsonb_build_object('key','purpose','label','الغرض'),

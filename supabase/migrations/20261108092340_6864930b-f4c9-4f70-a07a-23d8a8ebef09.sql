@@ -72,7 +72,7 @@ BEGIN
     OR EXISTS (SELECT 1 FROM hr_employees e WHERE _idl_nid(e.national_id) = n AND coalesce(e.status,'') <> 'terminated' AND e.user_id IS DISTINCT FROM _owner)
     OR EXISTS (SELECT 1 FROM guardians g WHERE _idl_nid(g.national_id) = n AND g.user_id IS DISTINCT FROM _owner)
     OR EXISTS (SELECT 1 FROM org_owner_identity o WHERE _idl_nid(o.national_id) = n AND o.user_id <> _owner))
-  THEN RAISE EXCEPTION 'رقم الهوية مسجل لشخ�� آخر'; END IF;
+  THEN RAISE EXCEPTION 'رقم الهوية مسجل لشخص آخر'; END IF;
   SELECT to_jsonb(i) INTO old FROM org_owner_identity i WHERE user_id = _owner;
   UPDATE profiles SET full_name = trim(_owner_name), updated_at = now() WHERE id = _owner;
   INSERT INTO org_owner_identity(user_id, national_id, phone, updated_by) VALUES (_owner, n, ph, auth.uid())

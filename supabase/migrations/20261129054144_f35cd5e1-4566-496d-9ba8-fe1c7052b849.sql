@@ -53,7 +53,7 @@ DECLARE def text; n0 text;
 BEGIN
   SELECT pg_get_functiondef('public.au_tpl_use(uuid,uuid,text,uuid[],jsonb)'::regprocedure) INTO def; n0 := def;
   def := replace(def, '     raise exception ''اختر قالب خطاب مفعّلًا من مجموعتك''; end if;',
-    '     raise exception ''اختر ق��لب خطاب مفعّلًا من مجموعتك''; end if;
+    '     raise exception ''اختر قالب خطاب مفعّلًا من مجموعتك''; end if;
    if p->>''type''=''mt_category'' and not exists (select 1 from jsonb_array_elements(coalesce(_au_tpl_choices(_org,''mt_category''),''[]'')) c where c->>''id'' = _vals->>(p->>''key'')) then
      raise exception ''اختر فئة صيانة مفعّلة من مجموعتك''; end if;');
   IF def = n0 THEN RAISE EXCEPTION 'au_tpl_use patch did not apply'; END IF;

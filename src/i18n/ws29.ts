@@ -320,7 +320,7 @@ const en: Dict = {
   "جارٍ الانضمام…": "Joining…",
   "انضمام": "Join",
   "بدء الاجتماع": "Start meeting",
-  "لم يبد�� المضيف الاجتماع بعد. تتحدث هذه الصفحة تلقائيًا عند البدء.": "The host has not started the meeting yet. This page joins automatically when it starts.",
+  "لم يبدأ المضيف الاجتماع بعد. تتحدث هذه الصفحة تلقائيًا عند البدء.": "The host has not started the meeting yet. This page joins automatically when it starts.",
   "رجوع": "Back",
   "الموارد والتقارير": "Resources and reports",
   "النشرات والموارد المنشورة": "Published bulletins and resources",
