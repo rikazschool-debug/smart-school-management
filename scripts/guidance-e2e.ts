@@ -113,7 +113,7 @@ async function main() {
   const tf = must(await t2.c.rpc("edu_find", { _school: S, _kind: "case", _f: {}, _offset: 0, _limit: 50 }), "find t2") as any;
   check("case search shows nothing to a teacher", tf.total === 0, tf.total);
   check("close without reason refused", !!(await co.c.rpc("edu_ref_act", { _id: id, _rev: c.rev, _action: "close", _p: {} })).error);
-  must(await co.c.rpc("edu_ref_act", { _id: id, _rev: c.rev, _action: "close", _p: { note: "تحسن الانضباط ��عد المتابعة" } }), "close");
+  must(await co.c.rpc("edu_ref_act", { _id: id, _rev: c.rev, _action: "close", _p: { note: "تحسن الانضباط بعد المتابعة" } }), "close");
   r = must(await t1.c.rpc("edu_detail", { _id: id }), "d6") as any;
   check("teacher sees closed with reason", r.status === "closed" && r.plan.close_reason, r);
   c = must(await co.c.rpc("edu_detail", { _id: id }), "co d6") as any;

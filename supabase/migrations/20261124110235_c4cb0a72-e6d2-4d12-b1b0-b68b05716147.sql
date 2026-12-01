@@ -106,7 +106,7 @@ create function public._sf_validate() returns trigger language plpgsql set searc
    if new.transport_type<>'' or not exists(select 1 from grades where id=new.grade_id and school_id=new.school_id) then raise exception 'اختر صفاً من الفرع'; end if;
   elsif new.grade_id is not null or new.transport_type not in ('round_trip','outbound','return') then raise exception 'نوع نقل غير صالح'; end if;
  elsif tg_table_name='sf_discounts' then
-  if length(btrim(new.name))=0 or length(new.name)>160 or length(btrim(new.year_key))=0 or new.value_type not in ('percent','fixed') or new.kind not in ('tuition','transport','both') or new.value<0 or new.value='NaN'::numeric or (new.value_type='percent' and new.value>100) or new.starts>new.ends or (new.cap is not null and (new.cap<0 or new.cap='NaN'::numeric)) or new.fixed_scope not in ('per_item','per_term','total') or new.sibling_mode not in ('all','second','tiers') or (new.sibling_min is not null and new.sibling_min<2) or cardinality(new.terms)=0 or not new.terms <@ array[1,2] then raise exception 'تهيئ�� خصم غير صالحة'; end if;
+  if length(btrim(new.name))=0 or length(new.name)>160 or length(btrim(new.year_key))=0 or new.value_type not in ('percent','fixed') or new.kind not in ('tuition','transport','both') or new.value<0 or new.value='NaN'::numeric or (new.value_type='percent' and new.value>100) or new.starts>new.ends or (new.cap is not null and (new.cap<0 or new.cap='NaN'::numeric)) or new.fixed_scope not in ('per_item','per_term','total') or new.sibling_mode not in ('all','second','tiers') or (new.sibling_min is not null and new.sibling_min<2) or cardinality(new.terms)=0 or not new.terms <@ array[1,2] then raise exception 'تهيئة خصم غير صالحة'; end if;
   if exists(select 1 from unnest(new.school_ids) x where not exists(select 1 from schools where id=x and org_id=new.org_id)) or exists(select 1 from unnest(new.grade_ids) x where not exists(select 1 from grades g join schools sc on sc.id=g.school_id where g.id=x and sc.org_id=new.org_id)) or exists(select 1 from unnest(new.stage_ids) x where not exists(select 1 from stages g join schools sc on sc.id=g.school_id where g.id=x and sc.org_id=new.org_id)) then raise exception 'نطاق الخصم خارج المجموعة'; end if;
  elsif tg_table_name='sf_obligations' then
   if new.term not in (1,2) or new.kind not in ('tuition','transport') or new.amount<0 or new.original<0 or new.amount='NaN'::numeric or new.original='NaN'::numeric or new.status not in ('pending','exempt','void') then raise exception 'مستحق غير صالح'; end if;
@@ -279,7 +279,7 @@ create function public.sf_override(_student uuid,_action text,_id uuid,_amount n
   select * into a from sf_applied where id=_id for update; select * into b from sf_obligations where id=a.obligation_id and student_id=_student for update; old:=to_jsonb(a);
  else select * into b from sf_obligations where id=_id and student_id=_student and kind='transport' for update; old:=to_jsonb(b); end if;
  if b.id is null then raise exception 'غير مصرح' using errcode='42501'; end if;
- if b.accounting_confirmed then raise exception 'المستند معتمد في وافق؛ التسوية مؤجلة لحين الربط'; end if;
+ if b.accounting_confirmed then raise exception 'المستن�� معتمد في وافق؛ التسوية مؤجلة لحين الربط'; end if;
  if _action='discount_edit' then
   select coalesce(sum(amount),0) into used from sf_applied where obligation_id=b.id and active and id<>a.id;
   if _amount is null or _amount<0 or _amount='NaN'::numeric or _amount+used>b.amount then raise exception 'الخصم يتجاوز الرسوم'; end if;

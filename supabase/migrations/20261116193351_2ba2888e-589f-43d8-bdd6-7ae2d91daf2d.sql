@@ -83,7 +83,7 @@ BEGIN
  SELECT * INTO r FROM gt_nominations WHERE id=_id FOR UPDATE;
  IF NOT FOUND OR NOT (private._gt_coord(r.school_id) OR (r.nominated_by=auth.uid() AND _edu_ok(r.school_id,'talent','view'))) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
  IF r.status='rejected' THEN RAISE EXCEPTION 'الترشيح مغلق'; END IF;
- IF r.rev<>_rev THEN RAISE EXCEPTION 'عد��ل شخص آخر هذا الترشيح، حدّث الصفحة ثم أعد المحاولة'; END IF;
+ IF r.rev<>_rev THEN RAISE EXCEPTION 'عدّل شخص آخر هذا الترشيح، حدّث الصفحة ثم أعد المحاولة'; END IF;
  IF length(trim(coalesce(_item->>'note','')))<10 OR (_item->>'date') IS NULL OR (_item->>'date')::date>school_today(r.school_id) THEN RAISE EXCEPTION 'لكل شاهد وصف لا يقل عن 10 أحرف وتاريخ لا يتجاوز اليوم'; END IF;
  UPDATE gt_nominations SET indicators=indicators||jsonb_build_array(jsonb_build_object('domain',_item->>'domain','note',trim(_item->>'note'),'date',_item->>'date','by',auth.uid(),'added',true)),rev=rev+1,updated_at=now() WHERE id=_id;
  PERFORM private._gt_ev(r.school_id,'nomination',_id,'evidence');

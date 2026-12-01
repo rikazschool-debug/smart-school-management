@@ -46,7 +46,7 @@ declare r text[]:='{}'; begin
  if length(trim(coalesce(a.goals,'')))<5 then r:=array_append(r,'الأهداف'::text); end if;
  if jsonb_array_length(a.indicators)=0 or exists(select 1 from jsonb_array_elements(a.indicators) i where coalesce(trim(i->>'label'),'')='' or coalesce(trim(i->>'baseline'),'')='' or coalesce(trim(i->>'target'),'')='') then r:=array_append(r,'المؤشرات مع خط الأساس والمستهدف'::text); end if;
  if a.due_on is null then r:=array_append(r,'الموعد'::text); end if;
- if a.owner_id is null then r:=array_append(r,'ال��سؤول'::text); end if;
+ if a.owner_id is null then r:=array_append(r,'المسؤول'::text); end if;
  return r; end $$;
 
 create or replace function private._sv5_link_title(_kind text, _ref uuid, _school uuid) returns text language plpgsql stable security definer set search_path=public as $$

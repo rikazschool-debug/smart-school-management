@@ -220,7 +220,7 @@ begin
     for it in select y from jsonb_array_elements(allocs) y loop
       select * into ob from sf_obligations where id = _api_uuid(it->>'obligation_id') and student_id = stu.id;
       amt := _api_num(it->>'amount');
-      if ob.id is null or ob.status <> 'pending' then return _api_err(422, 'invalid_field', 'allocations: مستحق غير موجود لهذا الطالب أو غير قائم'); end if;
+      if ob.id is null or ob.status <> 'pending' then return _api_err(422, 'invalid_field', 'allocations: مستح�� غير موجود لهذا الطالب أو غير قائم'); end if;
       if amt is null or amt <= 0 or amt <> round(amt, 2) or amt > (_sf_balance(ob.id)->>'remaining')::numeric then return _api_err(422, 'invalid_amount', 'allocations: المبلغ غير صالح أو أكبر من المتبقي'); end if;
       total := total + amt;
     end loop;

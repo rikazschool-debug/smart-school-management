@@ -77,7 +77,7 @@ try {
   const c1 = list.find((x) => x.student_id === k1);
   check("child card has school, grade, section, C-Smart number", c1?.school === "مدرسة الأسرة الأولى" && c1?.grade === "رابع" && c1?.section === "أ" && c1?.csmart_no === "CS-" + run, c1);
   const o1 = must(await G1.rpc("family_child", { _student: k1 })) as any;
-  check("child overview: timetable from published schedule", o1.timetable.length === 1 && o1.timetable[0].subject === "الرياضيات");
+  check("child overview: timetable from published schedule", o1.timetable.length === 1 && o1.timetable[0].subject === "الري��ضيات");
   check("child overview: digital classroom of the section", o1.classrooms.some((c: any) => c.id === room));
   check("finance shows 'awaiting link' when not linked", o1.finance?.linked === false);
   const o2 = await G1.rpc("family_child", { _student: k2 });

@@ -132,7 +132,7 @@ Since the homework/tests simplification, term gradebooks are a read-only adminis
 | See draft roster | ✔ | ✔ | ✘ | ✘ | ✘ | ✘ |
 | See own published duties, acknowledge, document done/not done, request excuse/change | ✔ | ✔ | ✔ | ✔ | ✘ | ✘ |
 | Decide excuse/change requests | ✔ | ✔ | ✘ | ✘ | ✘ | ✘ |
-| Organize meeting (create/edit/send/cancel/confirm minutes/add decisions) | ✔ (own school only) | ✘ (since 2026-11-03) | ✘ (since 2026-11-03) | ✘ | ✔ one branch or several branches of own org (host branch + room) | ✘ |
+| Organize meeting (create/edit/send/cancel/confirm minutes/add decisions) | ✔ (own school only) | ✘ (since 2026-11-03) | ✘ (since 2026-11-03) | ��� | ✔ one branch or several branches of own org (host branch + room) | ✘ |
 | Invitees allowed | active staff of own school | same | same | — | active staff of any branch in own org | never invited |
 | Draft minutes | organizer or assigned writer | | | writer if assigned | ✘ | ✘ |
 | Read normal meeting | ✔ | ✔ | own department | invited | ✘ | ✘ |
@@ -463,7 +463,7 @@ A deny override removes even the base rule. Tests: scripts/identity-e2e.ts, iden
 - ولي الأمر/الطالب: سجلات الابن/الطالب نفسه فقط.
 
 ## الدعم — ساعات العمل والإجازات
-- إضافة/حذف الساعات الخاصة والإجازات: مالك المؤسسة أو من يملك صلاحية إعدادات الدعم.
+- إضافة/حذف الساعات الخاصة وا��إجازات: مالك المؤسسة أو من يملك صلاحية إعدادات الدعم.
 - إيقاف المهلة (طلب معلومات): معالج التذكرة، بسبب إلزامي يراه مقدم الطلب.
 - مجموعات الشعب: الطالب وولي الأمر يريان رسائل نظرائهم باسم «طالب»/«ولي أمر» فقط ولا يريان قائمتهم؛ المعلم المكلف والمدير والكادر المخول في المدرسة يرون الهوية الحقيقية (B6).
 
@@ -576,7 +576,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 
 ## Nov 11 2026 — شجرة منطقة العمل والتسكين (prompt-332)
 - «أولياء الأمور والطلاب ← تسكين الطلاب ونقلهم بين الشعب» (people_family.place) يمنحه المالك للموظف أو لدور مخصص بنطاق الفرع/المجموعة. لا يمنح تعديل ملفات الطلاب أو أولياء الأمور أو ربطهم؛ يحتاج الموظف أيضًا صلاحية عرض الطلاب إن لم يكن العرض ضمن دوره.
-- تفويض people_family.edit القائم يحتفظ بالتسكين للتوافق؛ منع place الصريح يوقف التسكين حتى مع edit. الوكيل بلا تفويض لا يسكّن.
+- تفويض people_family.edit القائم يحتفظ بالتسكين للتوافق؛ منع place الصريح يوقف التسكين حتى مع edit. الوكيل بلا ت��ويض لا يسكّن.
 - الوسوم تحت «الوسوم وبطاقات الأشخاص والملاحظات»: عرض البطاقة people.view، تعيين/إزالة الوسوم people.tags_assign، إدارة القاموس people.tags_manage (المجموعة فقط). لا تعديل ملفات أو إنشاء حسابات بسبب تفويض الوسوم.
 - الإعداد الأكاديمي والمقررات/التكليفات والتكليفات/الطلبات والنتائج تظهر مع أقسامها الفرعية وقيد الدور الحالي. هذه عناصر توضيحية مقفلة، وليست منحًا جديدًا لإدارة الأكاديميات أو الجدول أو النماذج. عرض الجدول المنشور لكل المدرسة يبقى تفويض school_schedule.view المستقل.
 - لم تُعدل صلاحيات أي موظف فعلي تلقائيًا. تحقق: placement-perm-e2e 21/21، rls-e2e 94/94، رحلة مالك للشجرة ووكيل تجريبي للتسكين على الكمبيوتر والجوال.
@@ -676,7 +676,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 | طلب استكمال / اعتماد | لا | لا | ما لم يكتبه | — | في نطاقه ومدته، ولا ما كتبه | إن كان الكاتب المدير، ومحاضر المجموعة |
 | اطلاع وتعقيب | — | صاحب السجل بعد الإرسال | — | — | — | — |
 | إصدار النماذج المشتركة | — | — | يقترح تخصيص فرعه (مسودة) | — | مفوَّض النماذج ينشر ما لم يُعدّه | يعدّ ويرسل؛ لا ينشر ما أعدّه |
-| بعد انتهاء الإسناد | لا وصول (إلا تفويض قراءة محدد) | — | يسلّم المتابعات | — | — | يسلّم ويمنح قراءة |
+| بعد انتهاء الإس��اد | لا وصول (إلا تفويض قراءة محدد) | — | يسلّم المتابعات | — | — | يسلّم ويمنح قراءة |
 - Educational supervision forms: base templates are view/preview only; only the org owner or a forms delegate adopts one (sv_form_adopt) into a fixed org version (adopter + date) before any record can use it — enforced server-side.
 - Supervision stage 3: sv3_* uses current exact assignment/branch checks. Principal and owner coordinate visits; supervisor works within live assigned teachers/courses/subjects. Peer teacher writes only own reflection, not confidential documentation. Recommendation owner submits; independent coordinator verifies. Internal evidence denied to teachers and other branches, including signed-link creation after assignment ends.
 
@@ -705,7 +705,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 - الكتابة: المالك (لكل المجموعة)، مدير الفرع أو مشرف بإسناد ساري (لفرعه). تعديل المسودة لكاتبها فقط.
 - النشر أو الإعادة بسبب: المالك لموارد المجموعة، مدير الفرع لموارد فرعه؛ لا ينشر أحد ما كتبه أو عدّله.
 - القراءة: المنشور لموظفي المجموعة (أو الفرع المعني)، والمسودات لكاتبها ومن ينشر فقط؛ المرفقات بالقاعدة نفسها.
-- المنشور لا يُعدّل؛ التغيير إصدار جد��د ويبقى السابق «إصدار سابق». المعلم ومدير فرع آخر ومشرف بلا إسناد: لا كتابة.
+- المنشور لا يُعدّل؛ التغيير إصدار جديد ويبقى السابق «إصدار سابق». المعلم ومدير فرع آخر ومشرف بلا إسناد: لا كتابة.
 
 ## الإشراف التربوي — المرحلة 5: الملف المهني (2026-11-17)
 - الاقتراح والتعديل والسحب: المعلم صاحب الملف فقط، ومن أعماله المعتمدة أو الموثّقة فقط.

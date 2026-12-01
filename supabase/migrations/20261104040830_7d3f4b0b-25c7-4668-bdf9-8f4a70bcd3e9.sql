@@ -277,7 +277,7 @@ begin
     if b.id is null then raise exception 'اختر باصًا من باصات الفرع'; end if;
     if nullif(_data->>'odometer','') is not null and b.odometer is not null and (_data->>'odometer')::int < b.odometer then raise exception 'قراءة العداد أقل من آخر قراءة مسجلة (%)', b.odometer; end if;
   else
-    if length(trim(coalesce(_data->>'place',''))) < 2 then raise exception 'حدد المكان'; end if;
+    if length(trim(coalesce(_data->>'place',''))) < 2 then raise exception 'حدد الم��ان'; end if;
   end if;
   yr := extract(year from now() at time zone 'Asia/Riyadh');
   insert into mt_counters(org_id,kind,yr,n) values (org,_kind,yr,1) on conflict (org_id,kind,yr) do update set n=mt_counters.n+1 returning mt_counters.n into n;
