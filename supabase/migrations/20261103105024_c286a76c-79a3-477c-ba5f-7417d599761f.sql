@@ -444,7 +444,7 @@ begin
   if nxt = 'submitted' then
     perform _pc_notify_can(r.org_id, r.school_id, 'approve', array[r.created_by, holder], 'طلب ' || label || ' بانتظار الاعتماد', r.ref || coalesce(' — ' || r.amount || ' ريال', ''), 'pc-q-sub:' || _id || ':' || r.rev);
   elsif nxt in ('approved','done','rejected','draft') and _action <> 'decline' then
-    perform _pc_notify(r.created_by, r.school_id, case nxt when 'rejected' then 'رُفض طلب ' || label when 'draft' then 'أُعيد طل�� ' || label || ' للاستكمال' else 'اعتُمد طلب ' || label end,
+    perform _pc_notify(r.created_by, r.school_id, case nxt when 'rejected' then 'رُفض طلب ' || label when 'draft' then 'أُعيد طلب ' || label || ' للاستكمال' else 'اعتُمد طلب ' || label end,
       r.ref || coalesce(' — ' || btrim(_reason), ''), 'pc-q-' || nxt || ':' || _id || ':' || r.rev);
     if nxt = 'approved' and r.kind = 'topup' then
       perform _pc_notify_can(r.org_id, r.school_id, 'disburse', array[holder], 'تعزيز معتمد بانتظار الصرف', r.ref || ' — ' || r.amount || ' ريال', 'pc-q-dis:' || _id);

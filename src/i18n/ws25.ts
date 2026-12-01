@@ -698,7 +698,7 @@ export const ar: Record<string, string> = {
   "ws25.edu.plan_detail.50": "النشاط المنفذ",
   "ws25.edu.plan_detail.51": "ما تحقق / الملاحظة",
   "ws25.edu.plan_detail.52": "التوقيع",
-  "ws25.edu.plan_detail.53": "ور��ة متابعة",
+  "ws25.edu.plan_detail.53": "ورقة متابعة",
   "ws25.edu.plan_detail.54": "متأخرة عن موعد المراجعة",
   "ws25.edu.plan_detail.55": "تقرير PDF",
   "ws25.edu.plan_detail.56": "طباعة",
@@ -874,7 +874,7 @@ export const ar: Record<string, string> = {
   "ws25.edu.plan_evidence.40": "مشاركة هذا الدليل مع ولي الأمر",
   "ws25.edu.plan_wizard.1": "لديك تغييرات غير محفوظة في الخطة. هل تريد المغادرة دون حفظ؟",
   "ws25.edu.plan_wizard.2": "مغادرة دون حفظ",
-  "ws25.edu.plan_wizard.3": "خطة علاجية — {p0}",
+  "ws25.edu.plan_wizard.3": "خطة علاجي�� — {p0}",
   "ws25.edu.plan_wizard.4": "اختر الطالب والمقرر أولًا",
   "ws25.edu.plan_wizard.5": "اكتب نص كل هدف أو احذفه",
   "ws25.edu.plan_wizard.6": "حُفظت المسودة — يمكنك استكمالها لاحقًا",
@@ -1381,7 +1381,7 @@ export const ar: Record<string, string> = {
   "ws25.gift.nominations.20": "المرشِّح",
   "ws25.gift.nominations.21": "المصدر",
   "ws25.gift.nominations.22": "القرار",
-  "ws25.gift.nominations.23": "المطلوب ��ست��ماله",
+  "ws25.gift.nominations.23": "المطلوب استكماله",
   "ws25.gift.nominations.24": "المؤشرات والشواهد (",
   "ws25.gift.nominations.25": "عام",
   "ws25.gift.nominations.26": " · شاهد إضافي",
@@ -1854,7 +1854,7 @@ export const ar: Record<string, string> = {
   "ws25.co.org_years.21": "لا توجد سنوات دراسية بعد.",
   "ws25.co.org_years.22": " · في {schools} مدرسة",
   "ws25.co.org_years.23": "تعديل {name}",
-  "ws25.co.org_years.24": "لا توجد فصو��",
+  "ws25.co.org_years.24": "لا توجد فصول",
 };
 
 export const en: Record<string, string> = {

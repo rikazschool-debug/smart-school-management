@@ -366,12 +366,12 @@ declare h record; has_att boolean; important boolean := false; nd timestamptz; l
   if h is null or not is_course_teacher(h.course_id) then raise exception 'غير مصرح'; end if;
   if h.status not in ('scheduled','published','closed') then raise exception 'لا يمكن تعديل واجب بحالة %', h.status; end if;
   has_att := exists(select 1 from homework_attempts where homework_id=_id);
-  if coalesce(btrim(_note),'') = '' then raise exception 'اذ��ر سبب التعديل'; end if;
+  if coalesce(btrim(_note),'') = '' then raise exception 'اذكر سبب التعديل'; end if;
   mx := case when _d ? 'max_score' then nullif(_d->>'max_score','')::numeric else h.max_score end;
   crit := coalesce(_d->'criteria', h.criteria);
   types := case when _d ? 'submission_types' then array(select jsonb_array_elements_text(_d->'submission_types')) else h.submission_types end;
   if (mx is distinct from h.max_score or crit <> h.criteria or types <> h.submission_types) and has_att then
-    raise exception 'لا يمكن تغيير الدرجة القصوى أو المعايير أو نوع التسليم بعد وجود تسليمات؛ أنشئ واجبًا جديدًا أو ألغِ هذا بإجراء موثق';
+    raise exception 'لا يمكن تغيير الدرجة القصوى أو المعايير أو نوع التسليم بعد وجود تسليمات؛ أنشئ واجبًا جد��دًا أو ألغِ هذا بإجراء موثق';
   end if;
   if mx is not null and (mx <= 0 or mx > 1000) then raise exception 'الدرجة القصوى بين 0 و1000'; end if;
   if jsonb_array_length(crit) > 0 then

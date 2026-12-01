@@ -10,7 +10,7 @@ insert into public.au_sections(key,label,parent,area,status,reason) values
  ('_owner_integrations','التكاملات وواجهات API','_owner','central','pending','أحداث المفاتيح وفشل Webhooks مسجلة؛ الربط في المرحلة الرابعة'),
  ('_owner_subscriptions','الاشتراكات وأقسام المنصة','_owner','central','excluded','تغييرات الاشتراك تخص مالك المنصة ولا تُؤتمت'),
  ('_owner_schools','المدارس والفروع','_owner','central','excluded','تفعيل/إيقاف الفروع قرار بشري لمدير النظام فقط'),
- ('_owner_automation','م��كز الأتمتة','_owner','central','excluded','منع الحلقات: الأتمتة لا تُطلق أتمتة من سجلاتها');
+ ('_owner_automation','مركز الأتمتة','_owner','central','excluded','منع الحلقات: الأتمتة لا تُطلق أتمتة من سجلاتها');
 update public.au_sections set status='wired', reason=null where key='admin_tasks';
 update public.au_sections set status='excluded', reason=r from (values
  ('permissions_info','منح الصلاحيات ممنوع على الأتمتة'),('members_info','الدعوات والعضويات للمالك فقط عبر RPCs مدققة'),('branches_info','قرار بشري'),
@@ -64,7 +64,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('edu.homework.published','نشر واجب أو اختبار',array['teacher'],'bt_homework','school','homework','trigger','فوري','normal','homework_id','hw_tick يُشعر الطلاب','registered',null),
  ('edu.homework.missed','عدم تنفيذ واجب',array['teacher','counselor'],'bt_homework','school','homework_targets','scan','بعد الموعد','sensitive','homework+student','hw_tick','registered','لا تنبيه للأسرة في هذه المرحلة'),
  ('edu.results.published','نشر النتائج',array['teacher'],'bt_homework','school','homework_grades','trigger','فوري','sensitive','homework_id',null,'registered',null),
- ('edu.achievement.low','انخفاض مستوى التحصيل',array['teacher','counselor'],'bt_homework','school','homework_grades','scan','أسبوعي','sensitive','student+week',null,'registered','تجميعي'),
+ ('edu.achievement.low','انخفاض مستوى التحصيل',array['teacher','counselor'],'bt_homework','school','homework_grades','scan','أسبو��ي','sensitive','student+week',null,'registered','تجميعي'),
  ('edu.remedial.late','تأخر تنفيذ خطة علاجية',array['counselor','principal'],'remedial_plans','school','edu_programs','scan','يومي','sensitive','program+day',null,'registered',null),
  ('att.student.absent','تسجيل غياب طالب',array['counselor','staff'],'attendance','school','attendance_days','trigger','عند الاعتماد','sensitive','student+day','att_tick + إشعار الأسرة القائم','registered','لا تكرار إشعار الأسرة'),
  ('att.student.repeated','تكرار الغياب أو التأخر',array['counselor','principal'],'attendance','school','attendance_days','scan','يومي','sensitive','student+week',null,'registered','فرصة جديدة'),

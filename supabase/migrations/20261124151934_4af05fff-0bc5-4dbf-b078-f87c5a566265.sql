@@ -16,7 +16,7 @@ begin
  if not found then raise exception 'عملية السداد غير موجودة'; end if;
  perform _sf_guard(c.school_id,'collect');
  if c.method<>'bank' then raise exception 'إرفاق صورة الحوالة متاح للتحويل البنكي فقط'; end if;
- if c.status='reversed' then raise exception 'عملية ا��سداد ملغاة'; end if;
+ if c.status='reversed' then raise exception 'عملية السداد ملغاة'; end if;
  if _mime not in ('image/jpeg','image/png','image/webp','application/pdf') then raise exception 'يُقبل الصور وملفات PDF فقط'; end if;
  select coalesce((select max_bytes from file_policies where school_id=c.school_id),10485760) into maxb;
  if coalesce(_size,0)<=0 or _size>maxb then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', maxb/1048576; end if;

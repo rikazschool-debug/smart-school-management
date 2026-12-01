@@ -17,7 +17,7 @@ create or replace function public._hr_addr_json(a hr_employee_addresses, _full b
 create or replace function public.hr_address_get(_emp uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare e hr_employees; a hr_employee_addresses; self boolean;
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم ت��جيل الدخول'; end if;
   select * into e from hr_employees where id=_emp;
   if not found or not section_enabled(e.org_id,'hr') then raise exception 'غير مصرح'; end if;
   self := e.user_id = auth.uid() and e.self_access and e.status='active';

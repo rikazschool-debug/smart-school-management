@@ -13,7 +13,7 @@ async def main():
             o = await (await br.new_context(viewport=vp)).new_page(); errs = []; o.on("pageerror", lambda e: errs.append(str(e)))
             await sign_in(o, B, F["users"]["co"], F["pw"]); await o.wait_for_function("location.pathname.startsWith('/app')", timeout=30000); await o.goto(B + "/app/student-guidance")
             try:
-                await o.get_by_role("button", name="��لحالات ودراسة الحالة").click()
+                await o.get_by_role("button", name="الحالات ودراسة الحالة").click()
                 await o.get_by_role("button", name="فتح حالة").click()
                 await o.get_by_role("button", name="ليان").first.click(); await o.get_by_role("button", name="التالي").click()
                 await o.get_by_role("button", name="تعثر دراسي").click(); await o.get_by_label("وصف الاحتياج").fill("يحتاج دعمًا في تنظيم المذاكرة")

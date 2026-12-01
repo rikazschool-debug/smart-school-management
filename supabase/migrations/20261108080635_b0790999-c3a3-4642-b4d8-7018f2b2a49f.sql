@@ -115,7 +115,7 @@ create or replace function public.search_messages(_q text, _school uuid default 
  returns table(message_id uuid, conversation_id uuid, seq bigint, body text, created_at timestamp with time zone, conv_title text, sender_name text)
  language sql stable security definer set search_path to 'public' as $function$
   select x.id, x.conversation_id, x.seq, left(x.body, 200), x.created_at, coalesce(nullif(c.title,''), 'محادثة'),
-    case when x.sender_id=auth.uid() then 'أ��ت' when _cg_msg_visible(c.id, x.sender_id, x.sent_as) then coalesce((select p.full_name from profiles p where p.id=x.sender_id),'مستخدم') else _cg_generic_label2(c.id, x.sender_id) end
+    case when x.sender_id=auth.uid() then 'أنت' when _cg_msg_visible(c.id, x.sender_id, x.sent_as) then coalesce((select p.full_name from profiles p where p.id=x.sender_id),'مستخدم') else _cg_generic_label2(c.id, x.sender_id) end
   from conversation_members m join conversations c on c.id=m.conversation_id join messages x on x.conversation_id=c.id and x.created_at>=m.visible_from
   where m.user_id=auth.uid() and m.left_at is null and conv_access_ok(c.id) and x.deleted_at is null
     and length(btrim(_q))>=2 and x.body ilike '%' || replace(replace(btrim(_q),'%','\%'),'_','\_') || '%'
