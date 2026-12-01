@@ -26,7 +26,7 @@ export const money = (v: unknown) => `${num(v).toLocaleString("ar-SA", { minimum
 /** One status per obligation; exempt is distinct from fully paid. */
 export function paymentState(o: Pick<Obligation, "status" | "balance"> | null | undefined): string {
   if (!o) return "الرسوم غير مهيأة";
-  if (o.status === "exempt") return "معفى من الرسوم";
+  if (o.status === "exempt") return "معفى ��ن الرسوم";
   if (o.status === "void") return "ملغى";
   const b = o.balance;
   if (num(b.credit) > 0) return "يوجد رصيد دائن";

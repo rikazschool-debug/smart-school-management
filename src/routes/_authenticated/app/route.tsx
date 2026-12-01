@@ -69,7 +69,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   platform_notices: { to: "/app/platform-notices", label: "إشعارات المنصة", icon: Send },
   platform_subs: { to: "/app/platform-subs", label: "الاشتراكات والصلاحيات", icon: ShieldCheck },
   schools: { to: "/app/schools", label: "المدارس والفروع", icon: Building2 },
-  members: { to: "/app/members", label: "المستخدمون والأدوار", icon: UserCog },
+  members: { to: "/app/members", label: "الم��تخدمون والأدوار", icon: UserCog },
   academic: { to: "/app/academic", label: "الهيكل الأكاديمي", icon: Network },
   teachers: { to: "/app/teachers", label: "الكادر التعليمي", icon: UsersRound },
   courses: { to: "/app/courses", label: "المقررات الدراسية وإسنادها", icon: BookOpen },

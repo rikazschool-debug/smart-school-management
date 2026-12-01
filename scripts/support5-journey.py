@@ -25,7 +25,7 @@ async def main():
         await o.fill("#rp-who", "معلم الرابعة"); await o.wait_for_timeout(2500)
         await o.get_by_role("button", name="معلم الرابعة").first.click()
         check("2 picked assignee shows role and branch", await o.get_by_role("button", name="إزالة المسؤول").count() == 1 and "مدرسة الرابعة" in await o.get_by_role("button", name="إزالة المسؤول").locator("..").inner_text())
-        await o.get_by_role("button", name="م��ابعة للمراجعة").click(); await o.wait_for_timeout(800); await o.get_by_role("button", name="تأكيد وإنشاء التذكرة").click(); await o.wait_for_timeout(4000)
+        await o.get_by_role("button", name="متابعة للمراجعة").click(); await o.wait_for_timeout(800); await o.get_by_role("button", name="تأكيد وإنشاء التذكرة").click(); await o.wait_for_timeout(4000)
         check("3 ticket created and opened", "t=" in o.url and await o.get_by_text(T).count() >= 1, o.url)
         await o.goto(B + "/app/support?tab=summary"); await o.wait_for_timeout(3500)
         await o.get_by_role("button", name="المفتوحة").click(); await o.wait_for_timeout(3500)

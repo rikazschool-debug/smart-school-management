@@ -210,7 +210,7 @@ try {
   check("guardian cannot add an unverified pickup person", !!gAdd.error);
   const ap1 = (await owner.c.rpc("add_authorized_pickup", { _student: s1.id, _name: "عم خالد", _national_id: "1099", _relationship: "عم", _phone: null })).data;
   const [ra, rb] = await Promise.all([
-    gu.c.rpc("create_pickup_request", { _student: s1.id, _kind: "permission", _reason: "موعد طبي سري", _planned_at: null, _person: ap1 }),
+    gu.c.rpc("create_pickup_request", { _student: s1.id, _kind: "permission", _reason: "موعد طبي س��ي", _planned_at: null, _person: ap1 }),
     gu.c.rpc("create_pickup_request", { _student: s1.id, _kind: "permission", _reason: "موعد طبي سري", _planned_at: null, _person: ap1 }),
   ]);
   check("two concurrent requests → exactly one", [ra, rb].filter((r) => !r.error).length === 1, [ra.error?.message, rb.error?.message]);

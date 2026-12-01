@@ -108,7 +108,7 @@ begin
     op := act;
   end if;
   if op is null then return _api_err(405, 'method_not_allowed', 'العملية غير مدعومة'); end if;
-  if op = 'delete' then return _api_err(405, 'delete_not_supported', 'الحذف غير متاح عبر API؛ الإلغاء والتسويات تتم داخل ركاز بالإجراءات المعتمدة'); end if;
+  if op = 'delete' then return _api_err(405, 'delete_not_supported', 'الحذف غ��ر متاح عبر API؛ الإلغاء والتسويات تتم داخل ركاز بالإجراءات المعتمدة'); end if;
   if not coalesce((r->'ops'->>op)::boolean, false) then return _api_err(405, 'operation_not_supported', 'هذه العملية غير مدعومة لهذا المورد'); end if;
   if op = 'create' and _path[2] is not null then return _api_err(405, 'method_not_allowed', 'الإضافة تتم على المورد دون معرّف'); end if;
   if op = 'update' and _path[2] is null then return _api_err(405, 'method_not_allowed', 'التعديل يتطلب معرّف السجل'); end if;
