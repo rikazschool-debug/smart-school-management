@@ -323,7 +323,7 @@ end $$;
 create or replace function public.gb_pull_homework(_gb uuid, _item uuid, _homework uuid[]) returns int language plpgsql security definer set search_path=public as $$
 declare g gradebooks; it grade_plan_items; n int := 0; r record;
 begin
-  if not public._gb_can_enter(_gb) then raise exception 'الرصد غير متا��'; end if;
+  if not public._gb_can_enter(_gb) then raise exception 'الرصد غير متاح'; end if;
   select * into g from gradebooks where id=_gb; select * into it from grade_plan_items where id=_item and plan_id=g.plan_id;
   if it.id is null then raise exception 'بند غير تابع لخطة السجل'; end if;
   if it.source <> 'homework' then raise exception 'هذا البند يدوي وليس مرتبطًا بالواجبات'; end if;

@@ -282,7 +282,7 @@ function Detail({ id, org, onClose }: { id: string; org: string; onClose: () => 
     <section className="space-y-4 rounded-xl border bg-card p-4" aria-label={tr("ctr.149")}>
       <div className="flex flex-wrap items-start gap-2">
         <div className="min-w-0 flex-1">
-          <p className="text-lg font-bold">{tr("ctr.26")} <bdi dir="ltr">{c.contract_no}</bdi> �� {c.employee}</p>
+          <p className="text-lg font-bold">{tr("ctr.26")} <bdi dir="ltr">{c.contract_no}</bdi> — {c.employee}</p>
           <p className="text-sm text-muted-foreground"><bdi dir="ltr">{c.employee_no}</bdi> · {c.school} · {C_STATUS[c.status]}{c.in_force ? tr("ctr.150", { in_force: c.in_force }) : ""}{c.parent_no ? tr("ctr.151", { parent_no: c.parent_no }) : ""}{!c.has_login ? tr("ctr.152") : ""}</p>
           {c.ended_on && <p className="text-sm text-muted-foreground">{tr("ctr.27", { p: c.status === "cancelled" ? tr("ctr.153") : tr("ctr.154") })} <bdi dir="ltr">{c.ended_on}</bdi> — {c.end_reason}</p>}
         </div>

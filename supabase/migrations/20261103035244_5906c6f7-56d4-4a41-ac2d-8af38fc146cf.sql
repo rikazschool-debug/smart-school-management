@@ -152,7 +152,7 @@ declare nid uuid; parts uuid[]; p uuid; due date; st date; begin
   foreach p in array parts loop if not _task_target_ok(_school, p) then raise exception 'مشارك خارج نطاقك في المدرسة'; end if; end loop;
   st := coalesce((_d->>'start_date')::date, school_today()); due := (_d->>'due_date')::date;
   if due is null or due < st then raise exception 'تاريخ الاستحقاق يجب أن يكون بعد البداية'; end if;
-  if (_d->>'department_id') is not null and not exists(select 1 from departments where id=(_d->>'department_id')::uuid and school_id=_school) then raise exception 'قسم غي�� صالح'; end if;
+  if (_d->>'department_id') is not null and not exists(select 1 from departments where id=(_d->>'department_id')::uuid and school_id=_school) then raise exception 'قسم غير صالح'; end if;
   insert into adm_tasks(school_id, department_id, title, description, assignee, participants, start_date, due_date, priority, proof_required, needs_confirmation, client_id, decision_id)
   values (_school, (_d->>'department_id')::uuid, btrim(_d->>'title'), nullif(btrim(_d->>'description'),''), (_d->>'assignee')::uuid, parts, st, due,
     coalesce(_d->>'priority','normal'), nullif(btrim(_d->>'proof_required'),''), coalesce((_d->>'needs_confirmation')::boolean,false), _client, (_d->>'decision_id')::uuid) returning id into nid;

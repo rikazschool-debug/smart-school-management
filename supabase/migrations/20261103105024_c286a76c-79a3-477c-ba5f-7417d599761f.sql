@@ -536,7 +536,7 @@ language plpgsql security definer set search_path=public as $$
 declare me uuid := auth.uid(); a pc_custodies; t pc_custodies; b record; ref text; mid uuid;
 begin
   if _key is not null then select id into mid from pc_moves where idem_key=_key and actor=me; if mid is not null then return mid; end if; end if;
-  if _from = _to then raise exception 'اختر عهدة أخرى'; end if;
+  if _from = _to then raise exception 'اختر ��هد�� أخرى'; end if;
   perform 1 from pc_custodies where id in (_from, _to) order by id for update;
   select * into a from pc_custodies where id=_from;
   select * into t from pc_custodies where id=_to;

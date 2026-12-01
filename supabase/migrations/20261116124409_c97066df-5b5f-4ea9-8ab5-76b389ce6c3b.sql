@@ -206,7 +206,7 @@ DECLARE r edu_records; sid uuid:=nullif(_p->>'session_id','')::uuid; dt text:=co
   SELECT coalesce((SELECT max_bytes FROM file_policies WHERE school_id=r.school_id),10485760) INTO maxb;
   FOR x IN SELECT value FROM jsonb_array_elements(_p->'files') LOOP
     IF x->>'mime' NOT IN ('image/jpeg','image/png','image/webp','application/pdf') THEN RAISE EXCEPTION 'يُقبل الصور وملفات PDF فقط'; END IF;
-    IF coalesce((x->>'size')::bigint,0)<=0 OR (x->>'size')::bigint>maxb THEN RAISE EXCEPTION 'حجم الملف ي��جا��ز الحد المسموح (% ميغابايت)', maxb/1048576; END IF;
+    IF coalesce((x->>'size')::bigint,0)<=0 OR (x->>'size')::bigint>maxb THEN RAISE EXCEPTION 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', maxb/1048576; END IF;
     fid:=gen_random_uuid();
     INSERT INTO files(id,school_id,storage_path,name,mime_type,size_bytes,source_type,source_id,category) VALUES(fid,r.school_id,r.school_id||'/edu/'||fid,left(coalesce(x->>'name','page'),200),x->>'mime',(x->>'size')::bigint,'edu_evidence',ev,'edu');
     ids:=ids||fid; out:=out||jsonb_build_object('id',fid,'path',r.school_id||'/edu/'||fid);

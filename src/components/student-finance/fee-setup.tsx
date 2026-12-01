@@ -191,7 +191,7 @@ function TuitionPrices({ schoolId, year, d, ro, offered }: { schoolId: string; y
               <td className="p-2"><span className="rounded-full bg-muted px-2 py-0.5 text-xs">{p ? PRICE_STATUS[p["status"]] : tx("sf.126")}</span></td>
               {!ro && <td className="p-2"><div className="flex gap-1"><Button size="sm" variant="ghost" aria-label={tx("sf.127")} onClick={() => setEdit({ grades: [g], ...(p ? { price: p } : {}) })}><Pencil className="size-4" /></Button>{p && <PriceActions p={p} save={save} />}</div></td>}
             </tr>); })}</tbody></table>
-        {!grades.length && <p className="p-6 text-center text-sm text-muted-foreground">{offered === undefined ? "…" : "لا توجد صفوف م��عّلة لهذه المدرسة في العام المختار. فعّلها من «المراحل والصفوف»."}</p>}
+        {!grades.length && <p className="p-6 text-center text-sm text-muted-foreground">{offered === undefined ? "…" : "لا توجد صفوف مفعّلة لهذه المدرسة في العام المختار. فعّلها من «المراحل والصفوف»."}</p>}
       </div>
       {edit && <PriceDialog title={edit.grades.length > 1 ? tx("sf.t18", { p0: edit.grades.length }) : tx("sf.t19", { p0: edit.grades[0]?.["name"] })} pending={save.isPending} onClose={() => setEdit(null)}
         initial={{ term1: String(edit.price?.["term1"] ?? ""), term2: String(edit.price?.["term2"] ?? ""), notes: String(edit.price?.["notes"] ?? "") }}

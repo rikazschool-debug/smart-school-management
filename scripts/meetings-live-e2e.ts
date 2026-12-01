@@ -28,7 +28,7 @@ try {
   const stu = await user("stu"), gua = await user("gua"), off = await user("off"), other = await user("otherorg"), outsider = await user("outsider");
   const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة الاجتماعات", _school_name: "الفرع أ" })).data; orgs.push(org);
   const A = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
-  const sb = await admin.from("schools").insert({ org_id: org, name: "الفرع ب" }).select().single(); if (sb.error) throw sb.error;
+  const sb = await admin.from("schools").insert({ org_id: org, name: "الفرع ��" }).select().single(); if (sb.error) throw sb.error;
   const B = sb.data.id; tr.addSchool(B);
   const org2 = (await other.c.rpc("create_organization", { _org_name: "مؤسسة أخرى", _school_name: "فرع" })).data; orgs.push(org2);
   const C = (await other.c.from("schools").select("id").eq("org_id", org2).single()).data!.id; tr.addSchool(C);

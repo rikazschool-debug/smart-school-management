@@ -21,7 +21,7 @@ BEGIN
  FOR pi IN SELECT * FROM promo_items WHERE to_year_id=_year AND receiving_school_id IS NOT NULL AND to_enrollment_id IS NULL FOR UPDATE LOOP
   SELECT * INTO st FROM students WHERE id=pi.student_id FOR UPDATE;
   SELECT * INTO y FROM academic_years WHERE id=pi.receiving_year_id;
-  IF st.status IN ('withdrawn','graduated','transferred') OR EXISTS(SELECT 1 FROM student_withdrawals WHERE enrollment_id=pi.from_enrollment_id) THEN RAISE EXCEPTION 'الطالب لم يعد متاحًا للنقل'; END IF;
+  IF st.status IN ('withdrawn','graduated','transferred') OR EXISTS(SELECT 1 FROM student_withdrawals WHERE enrollment_id=pi.from_enrollment_id) THEN RAISE EXCEPTION 'الطالب لم يع�� متاحًا للنقل'; END IF;
   IF NOT can_place_students(pi.school_id) OR NOT can_place_students(pi.receiving_school_id) OR NOT year_writable(y.id) OR y.status='closed' OR NOT _grade_offered(y.id,pi.to_grade_id) OR NOT EXISTS(SELECT 1 FROM schools WHERE id=pi.receiving_school_id AND is_active AND kind='school' AND org_id=school_org(pi.school_id)) THEN RAISE EXCEPTION 'المدرسة المستقبلة أو الصلاحية لم تعد متاحة' USING ERRCODE='42501'; END IF;
   SELECT * INTO sec FROM sections WHERE id=pi.to_section_id AND school_id=pi.receiving_school_id AND year_id=y.id AND grade_id=pi.to_grade_id;
   IF sec.id IS NULL THEN RAISE EXCEPTION 'شعبة الاستقبال غير متاحة'; END IF;

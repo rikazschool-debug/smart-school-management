@@ -140,7 +140,7 @@ try {
 
   // ── employee who already has a guardian account ──
   const gu = await user("guardian"), gnid = String(nid0 + 3), gph = ph(3);
-  const gid = (await admin.from("guardians").insert({ school_id: A, user_id: gu.id, full_name: "ولي أمر موظف", national_id: gnid, phone: gph }).select("id").single()).data!.id;
+  const gid = (await admin.from("guardians").insert({ school_id: A, user_id: gu.id, full_name: "ولي أ��ر موظف", national_id: gnid, phone: gph }).select("id").single()).data!.id;
   await admin.from("memberships").insert({ user_id: gu.id, org_id: org, school_id: A, role: "guardian" });
   const st = (await admin.from("students").insert({ school_id: A, full_name: "ابن ولي الأمر" }).select("id").single()).data!.id;
   await admin.from("student_guardians").insert({ school_id: A, student_id: st, guardian_id: gid, relationship: "father" });

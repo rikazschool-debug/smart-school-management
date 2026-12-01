@@ -87,7 +87,7 @@ async def main():
         c, p, errs = await ctx(b, "t1", 390, 844); await open_rec(p, F2["r2"])
         await p.get_by_role("button", name="اطلعت").click(); await p.wait_for_timeout(2000)
         check("teacher ack recorded", await p.get_by_text("اطّلع المعلم في").count() > 0)
-        await p.get_by_label("تعقيبك").fill("شكرًا، سأعمل على تنويع أسئلة التقويم"); await p.get_by_role("button", name="حفظ التعقيب").click(); await p.wait_for_timeout(2000)
+        await p.get_by_label("تعق��بك").fill("شكرًا، سأعمل على تنويع أسئلة التقويم"); await p.get_by_role("button", name="حفظ التعقيب").click(); await p.wait_for_timeout(2000)
         check("teacher comment saved", await p.get_by_text("سأعمل على تنويع أسئلة التقويم").count() > 0)
         check("ack/comment did not change status", await status_is(p, "مُرسل للمراجعة"))
         check("teacher has no approve button", await p.get_by_role("button", name="اعتماد", exact=True).count() == 0)

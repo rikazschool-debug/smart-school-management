@@ -45,7 +45,7 @@ create or replace function public.wa_tag_def_delete(_org uuid, _id uuid)
 returns void language plpgsql security definer set search_path=public as $$
 declare n text;
 begin
-  if not _wa_can(_org) then raise exception 'إدارة الوسوم لمدير النظام فقط' using errcode='42501'; end if;
+  if not _wa_can(_org) then raise exception 'إدارة الوسوم لمدير النظام فق��' using errcode='42501'; end if;
   delete from wa_tag_defs where id=_id and org_id=_org returning name into n;
   if n is null then raise exception 'الوسم غير موجود'; end if;
   delete from wa_conv_tags where org_id=_org and name=n;

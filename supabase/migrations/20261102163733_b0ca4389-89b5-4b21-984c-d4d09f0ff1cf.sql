@@ -282,7 +282,7 @@ declare m adm_meetings; p uuid; begin
   select * into m from adm_meetings where id=_id for update;
   if m.id is null or m.organizer <> auth.uid() then raise exception 'إلغاء الاجتماع لمنظمه فقط'; end if;
   if m.status = 'cancelled' then return m.rev; end if;
-  if m.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا الاجتماع من نافذة أخرى؛ أعد التحميل'; end if;
+  if m.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا الاجتماع من نافذة أخرى؛ أع�� التحميل'; end if;
   if m.status = 'held' then raise exception 'لا يُلغى اجتماع منعقد'; end if;
   if coalesce(btrim(_reason),'') = '' then raise exception 'اكتب سبب الإلغاء'; end if;
   update adm_meetings set status='cancelled', cancel_reason=btrim(_reason), rev=rev + 1, updated_at=now() where id=_id;
