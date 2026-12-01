@@ -11,7 +11,7 @@ BEGIN
  SELECT * INTO p FROM exam_papers WHERE homework_id=_hw;
  n:=jsonb_array_length(coalesce(p.questions,'[]'));
  IF n=0 THEN RAISE EXCEPTION 'أضف الأسئلة أولًا'; END IF;
- IF _delivery='bubble' AND (n>35 OR EXISTS(SELECT 1 FROM jsonb_array_elements(p.questions) x WHERE x->>'type' NOT IN ('single','truefalse') OR jsonb_array_length(x->'options')>6)) THEN RAISE EXCEPTION 'التظ��يل يدعم حتى 35 سؤالًا بإجابة واحدة وحتى ستة بدائل'; END IF;
+ IF _delivery='bubble' AND (n>35 OR EXISTS(SELECT 1 FROM jsonb_array_elements(p.questions) x WHERE x->>'type' NOT IN ('single','truefalse') OR jsonb_array_length(x->'options')>6)) THEN RAISE EXCEPTION 'التظليل يدعم حتى 35 سؤالًا بإجابة واحدة وحتى ستة بدائل'; END IF;
  FOR k IN 0.._count-1 LOOP
   qs:='[]';
   FOR i IN 0..n-1 LOOP

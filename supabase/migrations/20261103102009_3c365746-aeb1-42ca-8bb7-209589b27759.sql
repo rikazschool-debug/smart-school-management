@@ -826,4 +826,4 @@ grant execute on function public.pc_me(uuid), public.pc_custody_save(uuid,uuid,u
   public.pc_tasks(uuid), public.pc_summary(uuid,uuid,date,date), public.pc_settings_save(uuid,numeric,boolean,boolean,boolean,numeric,int,text), public.pc_category_save(uuid,uuid,text,boolean),
   public.pc_settings_log(uuid) to authenticated;
 
-insert into public.pc_categories(org_id, name) select o.id, x.n from public.organizations o cross join (values ('قرطاسية'),('صيانة'),('ضيافة'),('نظافة'),('أخرى')) x(n) on conflict do nothing;
+insert into public.pc_categories(org_id, name) select o.id, x.n from public.organizations o cross join (values ('قرطاسية'),('صيانة'),('ضيافة'),('ن��افة'),('أخرى')) x(n) on conflict do nothing;

@@ -10,7 +10,7 @@ create or replace function public.create_organization(_org_name text, _school_na
  returns uuid language plpgsql security definer set search_path to 'public' as $function$
 declare oid uuid; sid uuid;
 begin
-  if auth.uid() is null then raise exception 'يجب تسجيل ال��خول'; end if;
+  if auth.uid() is null then raise exception 'يجب تسجيل الدخول'; end if;
   if exists(select 1 from account_setup a where a.user_id=auth.uid())
      or exists(select 1 from auth.users u where u.id=auth.uid() and coalesce(u.email,'')='') then
     raise exception 'هذا الحساب أنشأته المدرسة ولا يمكنه تسجيل مؤسسة. تواصل مع الإدارة لاستكمال الربط';

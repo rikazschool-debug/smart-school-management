@@ -60,7 +60,7 @@ export function useOpsStaff(active: AppContext | null, userId: string | undefine
   const hasPc = !!pc.data?.enabled && !!pc.data.caps?.view;
   const hasAd = hasAdmissions(ad.data);
   const asst = hasAssistantPerms(sp);
-  // customer service agent (template «مسؤول خدمة العملاء»): only tickets assigned to him, checked by support_* on the server
+  // customer service agent (template «مسؤول خدمة العمل��ء»): only tickets assigned to him, checked by support_* on the server
   const cs = !!sp?.["customer_service.handle"];
   const hasOps = hasMt || hasPc || hasAd || asst || cs;
   const opsOnly = central || (isTeacherType && teachRow.data === false && hasOps);

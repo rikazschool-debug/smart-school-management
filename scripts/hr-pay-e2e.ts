@@ -81,7 +81,7 @@ try {
   // ---- run
   const noRun = await mn.c.rpc("hr_pay_run_create", { _org: org, _month: M0 }); check("only payroll preparer creates a run", has(noRun, "غير مصرح"), noRun.error);
   const R = (await hr.c.rpc("hr_pay_run_create", { _org: org, _month: M0 })).data;
-  const twice = await hr.c.rpc("hr_pay_run_create", { _org: org, _month: M0 }); check("one run per month", has(twice, "يوجد م��ير"), twice.error);
+  const twice = await hr.c.rpc("hr_pay_run_create", { _org: org, _month: M0 }); check("one run per month", has(twice, "يوجد مسير"), twice.error);
   let r = (await hr.c.rpc("hr_pay_run_get", { _id: R })).data;
   const le = r.lines.find((x: any) => x.employee_id === E), lm = r.lines.find((x: any) => x.employee_id === MT), ln = r.lines.find((x: any) => x.employee_id === N);
   check("line = contract monthly (6000+1500) + approved bonus 500 − monthly deduction 100 → net 7900", Number(le.gross) === 8000 && Number(le.deductions) === 100 && Number(le.net) === 7900, le);

@@ -222,7 +222,7 @@ begin
   else
     select * into v from cv_visits where id=_id for update;
     if v.id is null or v.evaluator_id <> auth.uid() then raise exception 'غير مصرح'; end if;
-    if v.status not in ('draft','returned') then raise exception 'لا يمكن تع��يل زيارة مرسلة أو معتمدة'; end if;
+    if v.status not in ('draft','returned') then raise exception 'لا يمكن تعديل زيارة مرسلة أو معتمدة'; end if;
     update cv_visits set teacher_id=_teacher, school_id=_school, visit_date=_date, lesson=_lesson, scores=coalesce(_scores,'{}'), notes=coalesce(_notes,'{}'),
       summary=_summary, status=case when _submit then 'submitted' else status end, updated_at=now() where id=_id returning * into v;
   end if;
@@ -324,7 +324,7 @@ begin
   for i in select * from jsonb_array_elements(_items) loop
     if coalesce(i->>'code','')='' or coalesce(trim(i->>'text'),'')='' then raise exception 'لكل بند رمز ونص'; end if;
     if i->>'code' = any(codes) then raise exception 'رمز بند مكرر'; end if; codes := codes || (i->>'code');
-    if i ? 'weight' and (i->>'weight')::numeric <= 0 then raise exception 'الوزن يجب أن يكون موجبًا'; end if;
+    if i ? 'weight' and (i->>'weight')::numeric <= 0 then raise exception 'الوزن يجب أن يكون ��وجبًا'; end if;
   end loop;
   select id into _id from ev_forms where org_id=_org and kind=_kind and role_key=_role and status='draft';
   if _id is null then

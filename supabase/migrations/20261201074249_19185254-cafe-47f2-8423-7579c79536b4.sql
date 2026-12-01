@@ -38,7 +38,7 @@ RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public' AS $$
 declare st students; sch uuid; o uuid; old sf_pending_transfers; item jsonb; b sf_obligations; v numeric; total numeric:=0; tid uuid;
 begin
   if auth.uid() is null then raise exception 'غير مصرح' using errcode='42501'; end if;
-  if _request_key is null or _p->>'method'<>'bank' or jsonb_typeof(_p->'allocations') is distinct from 'array' or jsonb_array_length(_p->'allocations') not between 1 and 4 then raise exception 'بيانات سداد غير صالحة'; end if;
+  if _request_key is null or _p->>'method'<>'bank' or jsonb_typeof(_p->'allocations') is distinct from 'array' or jsonb_array_length(_p->'allocations') not between 1 and 4 then raise exception 'بي��نا�� سداد غير صالحة'; end if;
   select * into st from students where id=_student for update;
   select school_id into sch from sf_obligations where id=(_p->'allocations'->0->>'obligation_id')::uuid and student_id=_student;
   perform _sf_guard(sch,'collect');

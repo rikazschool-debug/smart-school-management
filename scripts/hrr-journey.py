@@ -47,7 +47,7 @@ async def main():
         await panel.get_by_role("button", name="تسجيل مقابلة").click()
         await r.fill("#i-p", "المديرة والمشرفة"); await r.get_by_label("المعيار 1", exact=True).fill("التمكن العلمي")
         await r.get_by_role("button", name="حفظ المقابلة").click(); await r.wait_for_timeout(3000)
-        await panel.get_by_role("button", name="إعداد عرض").click()
+        await panel.get_by_role("button", name="إع��اد عرض").click()
         await r.fill("#o-s", "2027-01-10"); await r.fill("#o-b", "7000")
         await r.get_by_role("button", name="حفظ العرض").click(); await r.wait_for_timeout(3000)
         t = await panel.inner_text()
