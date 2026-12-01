@@ -40,7 +40,7 @@ try {
   const V = (await admin.from("cv_visits").insert({ school_id: A, teacher_id: T, evaluator_id: owner.id, visit_date: "2026-10-01", form_version: 1, scores: {}, notes: {}, summary: "أداء جيد", status: "approved", subject: "رياضيات", lesson: "الكسور" }).select("id").single());
   const VID = V.data?.id; if (V.error) console.log("visit insert", V.error.message);
 
-  check("performance off: setup refused", has(await hr.c.rpc("hr_pf_setup", { _org: org }), "غير مص��ح"));
+  check("performance off: setup refused", has(await hr.c.rpc("hr_pf_setup", { _org: org }), "غير مصرح"));
   await owner.c.rpc("hr_ext_set", { _org: org, _ext: "performance", _on: true, _reason: "تجربة الأداء" });
   check("bad criteria refused", has(await hr.c.rpc("hr_pf_form_save", { _org: org, _id: null, _p: { name: "نموذج", criteria: [{ key: "a", label: "تخطيط", weight: 0, max: 5 }] } }), "وزن"));
   check("evaluator cannot create forms", has(await evu.c.rpc("hr_pf_form_save", { _org: org, _id: null, _p: { name: "نموذج", criteria: [{ key: "a", label: "تخطيط", weight: 1, max: 5 }] } }), "غير مصرح"));

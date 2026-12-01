@@ -588,7 +588,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - C Alerts: due-soon once per due date, a new due date alerts once more; low balance once, none after top-up above threshold, a new drop alerts again once; nothing while finance is suspended.
 - C1 real run: rikaz-pc-alerts at 07:20 UTC sent the due-soon alert once to the holder of an isolated custody (pc-closure-e2e --cron-check); fixture removed.
 
-## Admissions (القبول والتسجيل) — phase 1 (2026-11-04)
+## Admissions (القبول و��لتسجيل) — phase 1 (2026-11-04)
 - Scope: section + area, templates «مسؤول القبول والتسجيل»/«موظف متابعة القبول», applications lifecycle, contact log, follow-ups, decision, assign, transfer, reopen, explicit link, current students (read), summary, settings, daily alerts.
 - Server: scripts/admissions-e2e.ts 18/18. Browser: owner summary/apps/settings render with no errors.
 - Open: WordPress receiver + plugin ZIP (needs reference PHP template + install), officer/phone browser journey.
@@ -784,7 +784,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 
 ## B3.12 — القبول الشامل (prompt-186، 7 نوفمبر 2026، النسخة التجريبية فقط)
 - تشغيل متتابع على قاعدة الاختبار: rls 94/94، idl 23/23، identity 23/23، teacher-id 9/9، accounts 23/23، family 24/24، family-access 16/16، guardian-import 17/17، classroom-room 29/29، lesson-att 26/26، live-signals 11/11، support9 19/19، support2 18/18، support3 14/14، support4 10/10، gv 45/45، gv-live 8/8، gv-viewonly 14/14، perm6 20/20، perm7 20/20، people 30/30، staff 23/23. Vitest 113/113.
-- رحلات المتصفح بحسابات منفصلة (كمبيوتر 1280 وجوال 390): identity-journey 13/13، family-journey 24/24، batch1-journey 13/13، gv-journey 7/7 (خطوة الاستقبال تُتخطى عندما لا يقع الموعد المختار اليوم)، all-dashboards 38/38 (19 لوحة × مقاسان).
+- رحلات المتصفح بحسابات منفصلة (كمبيوتر 1280 وج��ال 390): identity-journey 13/13، family-journey 24/24، batch1-journey 13/13، gv-journey 7/7 (خطوة الاستقبال تُتخطى عندما لا يقع الموعد المختار اليوم)، all-dashboards 38/38 (19 لوحة × مقاسان).
 - الرحلات القديمة كانت تدخل عبر نموذج البريد/كلمة المرور الذي أزيل في B3.8؛ صارت تدخل باستعادة جلسة حقيقية عبر scripts/lib/session_login.py. أُضيفت انتظارات تحميل في ثلاث رحلات (التوقيت فقط، لا تغيير في التطبيق).
 - بيانات الاختبار أزيلت (teardown لكل fixture).
 - ما زال منفصلًا: اختبار واتساب الحقيقي (ينتظر رقمًا بموافقة صاحبه)، والنشر — لم يُنشر.
@@ -1006,7 +1006,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - الأدلة: workspace-perm-e2e 47/47، rls-e2e 94/94، admin2-e2e 45/45، timetable-e2e 31/31، scope-e2e 37/37، admin-e2e 51/51، base-tools 23/23، placement 21/21، perm7 20/20؛ فحص متصفح لموظف بعرض المناوبات فقط + تعديل الإعداد.
 
 ## 2026-11-11 — تنظيم شجرة الصلاحيات (prompt-337)
-- فحص الكتالوج الفعلي: 14 قسمًا رئيسيًا و86 قسمًا فرعيًا؛ لا مفاتيح مكررة ولا أسماء فرعية مكررة داخل نفس ��لقسم الرئيسي.
+- فحص الكتالوج الفعلي: 14 قسمًا رئيسيًا و86 قسمًا فرعيًا؛ لا مفاتيح مكررة ولا أسماء فرعية مكررة داخل نفس القسم الرئيسي.
 - إزالة قائمة التخصيص المكررة من شاشة الموظف، واعتماد شجرة مشتركة واحدة ذات تنقل رئيسي وعدّادات وبحث عام وأقسام فرعية قابلة للطي وإلغاء مؤكد؛ لا تغيير لصلاحيات الحسابات أو قواعد الخدمة.
 - الأدلة: 11 اختبارًا ناجحًا للاختيار والإلغاء والتصفية والقواعد؛ فحص معزول للشجرة على الكمبيوتر والجوال دون تجاوز عرض الشاشة. آخر فحص للمعاينة ناجح؛ رحلة الحفظ بحساب فعلي غير متاحة للتحقق في Supabase الخارجي.
 
@@ -1154,7 +1154,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - 2026-11-17 Stage 5 batch 5 dashboard (sv5_dash): scoped indicators with definition/denominator/period/last update and drill-down; no_data vs zero vs not measured; no edu cases; dash.py 16 PASS, dashui.py OK.
 
 ## 2026-11-17 — مكتبة نماذج الإشراف (الدفعة 1)
-- قوالب إ2 لزيارة الدعم الصفي وخطة التطوير الفردية وتقييم البرنامج؛ تحقق خادمي للمواصفة؛ الشاهد لكل بند؛ حذف البنود الداخلية من نسخة المعلم في الخادم؛ مكتبة بفلاتر ��مقارنة إصدارات ومحرر وطباعة A4.
+- قوالب إ2 لزيارة الدعم الصفي وخطة التطوير الفردية وتقييم البرنامج؛ تحقق خادمي للمواصفة؛ الشاهد لكل بند؛ حذف البنود الداخلية من نسخة المعلم في الخادم؛ مكتبة بفلاتر ومقارنة إصدارات ومحرر وطباعة A4.
 - الأدلة: /tmp/browser/sv460 (forms 26، priv 3، pilots 5، formsui)، supervision-forms.test.ts (7)، الحزمة الكاملة 549 ناجحًا. المتبقي: محتوى 14 نموذجًا (الدفعة 2).
 
 ## 2026-11-17 — مكتبة نماذج الإشراف (الدفعة 2)
@@ -1238,7 +1238,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 - prompt-493: ترتيب أعمدة سجل الكادر من اليمين إلى اليسار، وإضافة مؤشر «أخرى» للخدمات المساندة والفئات غير المطابقة، وخمسة فلاتر متعددة الاختيار بدل محددات العرض القديمة. لا تغييرات في البيانات أو الحسابات أو الصلاحيات، ولا نشر.
 
-- prompt-494: قوائم نوع الوثيقة والخدمة واتجاه عربي، مع إبقاء الأنواع المحفو��ة والمرفقات وحقول الشراكة والبيانات الاختيارية دون تغيير قاعدة البيانات أو صلاحياتها. لم يُنشر التحديث ولم يُتحقق من الحفظ والرفع بحساب مسجّل.
+- prompt-494: قوائم نوع الوثيقة والخدمة واتجاه عربي، مع إبقاء الأنواع المحفوظة والمرفقات وحقول الشراكة والبيانات الاختيارية دون تغيير قاعدة البيانات أو صلاحياتها. لم يُنشر التحديث ولم يُتحقق من الحفظ والرفع بحساب مسجّل.
 
 - prompt-495: محددا المسؤول والمشاركين يبحثان بالاسم أو الرقم الوظيفي ويصفيان بالفئة والمسمى والقسم والمرحلة من الفرع المحدد. النموذج والقائمة والتفاصيل تعرض تاريخ بداية التكليف؛ لم تُعدّل السجلات السابقة. ترحيل البحث على قاعدة الاختبار فقط، دون نشر.
 

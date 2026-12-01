@@ -6,7 +6,7 @@ returns void language plpgsql security definer set search_path to 'public' as $f
 declare m adm_meetings; x adm_meeting_members; n text := nullif(btrim(coalesce(_note,'')),''); begin
   select * into m from adm_meetings where id=_id;
   select * into x from adm_meeting_members where meeting_id=_id and user_id=auth.uid() for update;
-  if m.id is null or x.user_id is null then raise exception 'الرد على الدعوة للمدعوين فقط'; end if;
+  if m.id is null or x.user_id is null then raise exception 'الرد على الدعوة للمدعوين ف��ط'; end if;
   if m.status <> 'scheduled' or m.live_status = 'ended' then raise exception 'الاجتماع غير متاح للرد'; end if;
   if _rsvp not in ('accepted','declined','rejected') then raise exception 'رد غير صالح'; end if;
   if _rsvp in ('declined','rejected') and n is null then raise exception 'اكتب سبب الرفض أو الاعتذار'; end if;

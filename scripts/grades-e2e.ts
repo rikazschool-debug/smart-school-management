@@ -54,7 +54,7 @@ try {
   const g1 = await ins(owner.c, A, "guardians", { full_name: "أبو أحمد", email: gu.email, user_id: gu.id });
   await admin.from("student_guardians").insert({ school_id: A, student_id: s1.id, guardian_id: g1.id, relationship: "أب", can_follow: true, verified: true });
   const g2 = await ins(owner.c, A, "guardians", { full_name: "أبو بدر", email: gu2.email, user_id: gu2.id });
-  await admin.from("student_guardians").insert({ school_id: A, student_id: s2.id, guardian_id: g2.id, relationship: "أ��", can_follow: true, verified: false });
+  await admin.from("student_guardians").insert({ school_id: A, student_id: s2.id, guardian_id: g2.id, relationship: "أب", can_follow: true, verified: false });
   const tRow = await ins(owner.c, A, "teachers", { full_name: "معلم الرياضيات", email: te.email, department_id: depMath.id });
   await admin.from("teachers").update({ user_id: te.id }).eq("id", tRow.id);
   const asg = await ins(owner.c, A, "teacher_assignments", { course_id: cMath.id, teacher_id: tRow.id, start_date: day(-30) });

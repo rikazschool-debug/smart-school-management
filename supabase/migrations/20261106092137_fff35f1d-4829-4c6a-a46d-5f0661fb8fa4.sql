@@ -43,7 +43,7 @@ begin
   if vals->>'postal_code' is not null and vals->>'postal_code' !~ '^[0-9]{5}$' then raise exception 'الرمز البريدي 5 أرقام'; end if;
   if vals->>'city' is null and (vals->>'district' is not null or vals->>'street' is not null or vals->>'building' is not null) then raise exception 'المدينة مطلوبة'; end if;
   select * into old from hr_employee_addresses where employee_id=_emp for update;
-  if old.employee_id is not null and nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر سبب تعديل العنوان'; end if;
+  if old.employee_id is not null and nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر سبب تعديل ا��عن��ان'; end if;
   foreach k in array array['city','district','street','building','postal_code','details'] loop
     if (to_jsonb(old)->>k) is distinct from (vals->>k) then changed := changed || k; end if;
   end loop;

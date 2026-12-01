@@ -50,7 +50,7 @@ begin
   end if;
   for item in select x from jsonb_array_elements(_p->'allocations') x loop
     select * into b from sf_obligations where id=(item->>'obligation_id')::uuid and student_id=_student;
-    if b.school_id is distinct from sch then raise exception 'لا يمكن جمع مطالبات مدرستين في سداد واحد'; end if;
+    if b.school_id is distinct from sch then raise exception 'ل�� يمكن جمع مطالبات مدرستين في سداد واحد'; end if;
     v:=(item->>'amount')::numeric;
     if b.status<>'pending' or v is null or v<=0 or v<>round(v,2) or v>(_sf_balance(b.id)->>'remaining')::numeric then raise exception 'مبلغ السداد غير صالح أو أكبر من المتبقي'; end if;
     total:=total+v;

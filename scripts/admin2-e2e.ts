@@ -218,7 +218,7 @@ try {
   const dc = crypto.randomUUID();
   const dw = await t[0]!.c.rpc("adm_decision_create", { _meeting: M, _d: { body: "x", assignee: t[1]!.id, due_date: today }, _client: null });
   const D = (await mpr.c.rpc("adm_decision_create", { _meeting: M, _d: { body: "متابعة ولي الأمر خلال أسبوع", assignee: t[1]!.id, due_date: addDays(today, 3), priority: "high" }, _client: dc })).data as string;
-  const Db = (await mpr.c.rpc("adm_decision_create", { _meeting: M, _d: { body: "متابعة ولي الأمر خلال أسبوع", assignee: t[1]!.id, due_date: addDays(today, 3), priority: "high" }, _client: dc })).data as string;
+  const Db = (await mpr.c.rpc("adm_decision_create", { _meeting: M, _d: { body: "مت��بعة ولي الأمر خلال أسبوع", assignee: t[1]!.id, due_date: addDays(today, 3), priority: "high" }, _client: dc })).data as string;
   const dec = (await admin.from("adm_decisions").select("*").eq("id", D).single()).data!;
   const task = (await t[1]!.c.from("adm_tasks").select("*").eq("id", dec.task_id).maybeSingle()).data;
   check("M8 decision (organizer only, idempotent) creates one linked task through the task service", !!dw.error && D === Db && !!task && task.decision_id === D && task.assignee === t[1]!.id, [dw.error, task]);
