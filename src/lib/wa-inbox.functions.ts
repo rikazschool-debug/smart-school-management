@@ -421,7 +421,7 @@ export const waTransferVerify = createServerFn({ method: "POST" })
   .inputValidator((d: { id: string }) => { if (!UUID.test(d.id)) throw new Error("bad"); return d; })
   .handler(async ({ data, context }) => {
     const g = await context.supabase.rpc("wa_transfer_get" as never, { _id: data.id } as never);
-    if (g.error) throw new Error("��ير مصرح");
+    if (g.error) throw new Error("غير مصرح");
     const st = (g.data as unknown as { status: string }).status;
     if (st === "done" || st === "failed") return { status: st };
     return await verifyJob(await admin(), data.id);

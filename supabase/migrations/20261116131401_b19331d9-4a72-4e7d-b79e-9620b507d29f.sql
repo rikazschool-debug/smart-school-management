@@ -96,7 +96,7 @@ DECLARE g edu_programs; why text:=trim(coalesce(_p->>'reason','')); oc text:=tri
     UPDATE edu_programs SET status='in_progress',rev=rev+1 WHERE id=_id;
   ELSIF _action='complete' THEN
     IF g.status NOT IN ('planned','in_progress') THEN RAISE EXCEPTION 'لا يمكن إنهاء البرنامج في حالته الحالية'; END IF;
-    IF g.start_date>school_today() THEN RAISE EXCEPTION 'لا يُسجل تنفيذ برنامج قبل بدايته'; END IF;
+    IF g.start_date>school_today() THEN RAISE EXCEPTION 'لا يُسجل ت��فيذ برنامج قبل بدايته'; END IF;
     IF length(oc)<10 THEN RAISE EXCEPTION 'اكتب ما تحقق مقارنة بمؤشر النجاح (10 أحرف على الأقل)'; END IF;
     n := nullif(_p->>'participants','')::int; IF n IS NULL OR n<0 OR n>100000 THEN RAISE EXCEPTION 'أدخل عدد المستفيدين'; END IF;
     UPDATE edu_programs SET status='done',outcome=oc,participants=n,rev=rev+1 WHERE id=_id;
@@ -126,7 +126,7 @@ END $$;
 CREATE OR REPLACE FUNCTION private.edu_guidance_report(_school uuid, _from date, _to date) RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=public AS $$
 BEGIN
   IF NOT private._edu_counselor(_school) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
-  IF _to<_from OR _to-_from>366 THEN RAISE EXCEPTION 'نطاق التقرير لا يتجاو�� سنة'; END IF;
+  IF _to<_from OR _to-_from>366 THEN RAISE EXCEPTION 'نطاق التقرير لا يتجاوز سنة'; END IF;
   RETURN jsonb_build_object('today',school_today(),
    'cases',coalesce((SELECT jsonb_agg(x ORDER BY x->>'ref_no') FROM (SELECT jsonb_build_object('id',r.id,'ref_no',r.ref_no,'person',st.full_name,'status',r.status,'category',r.category,'record_date',r.record_date,'due_date',r.due_date,
       'overdue',r.status<>'closed' AND r.due_date IS NOT NULL AND r.due_date<school_today(),

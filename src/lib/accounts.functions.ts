@@ -201,7 +201,7 @@ export const autoAccounts = createServerFn({ method: "POST" })
 /** Issues a one-time initial password for a student (shown once to the authorized manager, never stored). Also the safe recovery path. */
 export const issueStudentPassword = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { studentId: string }) => { if (!UUID.test(d?.studentId ?? "")) throw new Error("معرّف غير صالح"); return d; })
+  .inputValidator((d: { studentId: string }) => { if (!UUID.test(d?.studentId ?? "")) throw new Error("معرّ�� غير صالح"); return d; })
   .handler(async ({ data, context }) => {
     const { data: s } = await context.supabase.from("students").select("id, school_id, national_id, user_id, full_name").eq("id", data.studentId).maybeSingle();
     if (!s) throw new Error("الطالب غير موجود");

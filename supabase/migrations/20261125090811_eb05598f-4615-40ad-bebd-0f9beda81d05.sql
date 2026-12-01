@@ -216,7 +216,7 @@ begin
     allocs := _body->'allocations';
     if jsonb_typeof(allocs) <> 'array' or jsonb_array_length(allocs) not between 1 and 4 then return _api_err(422, 'invalid_field', 'allocations: من 1 إلى 4 مستحقات'); end if;
     select count(distinct y->>'obligation_id') into n from jsonb_array_elements(allocs) y;
-    if n <> jsonb_array_length(allocs) then return _api_err(422, 'invalid_field', 'allocations: مستحق مكرر'); end if;
+    if n <> jsonb_array_length(allocs) then return _api_err(422, 'invalid_field', 'allocations: مست��ق مكرر'); end if;
     for it in select y from jsonb_array_elements(allocs) y loop
       select * into ob from sf_obligations where id = _api_uuid(it->>'obligation_id') and student_id = stu.id;
       amt := _api_num(it->>'amount');

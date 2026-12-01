@@ -31,7 +31,7 @@ async def main():
                 await o.reload(); await o.get_by_role("button", name="الحالات ودراسة الحالة").click()
                 await o.get_by_role("tab", name="مفتوحة").click(); await expect(o.get_by_role("button", name="ليان").first).to_be_visible(timeout=20000); check(f"{tag}: open case persists after reload", True)
                 bs = o.get_by_role("button", name="ليان"); txt = [await bs.nth(i).inner_text() for i in range(await bs.count())]
-                newest = max(range(len(txt)), key=lambda i: int((re.search(r"CASE-(\d+)", txt[i]) or [0, "0"])[1]))  # the e2e fixture already has an older case for ��يان
+                newest = max(range(len(txt)), key=lambda i: int((re.search(r"CASE-(\d+)", txt[i]) or [0, "0"])[1]))  # the e2e fixture already has an older case for ليان
                 await bs.nth(newest).click(); await o.get_by_role("button", name="دراسة الحالة", exact=True).click()
                 await expect(o.get_by_text("يحتاج جدولًا منزليًا")).to_be_visible(); check(f"{tag}: study tab shows assessment separately", True)
                 await o.get_by_role("button", name="خطة التدخل").click(); await expect(o.get_by_text("مؤشر التحقق: تسليم 4 واجبات متتالية")).to_be_visible(); check(f"{tag}: plan tab shows goal details", True)

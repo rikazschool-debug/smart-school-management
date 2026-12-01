@@ -21,14 +21,14 @@ async def main():
         opts = await o.get_by_label("ربط بحساب موجود (اختياري)").locator("option").all_inner_texts()
         check("2 add form lists existing staff accounts (no student, no owner)", any("معلم التجربة" in x for x in opts) and not any("طالب" in x for x in opts) and not any("مالك" in x for x in opts), opts)
         t = [x for x in opts if "معلم التجربة" in x][0]
-        await o.get_by_label("ربط بحساب موجود (اختياري)").select_option(label=t); await o.wait_for_timeout(600)
+        await o.get_by_label("ربط بحساب ��وجود (اختياري)").select_option(label=t); await o.wait_for_timeout(600)
         tv = await o.get_by_label("ربط بسجل معلم موجود في المدرسة (اختياري)").input_value()
         check("3 picking the account pre-selects its school and existing teacher record", tv != "" and await o.get_by_label("الاسم الكامل").input_value() == "معلم التجربة")
         await o.get_by_label("رقم الهوية / الإقامة").fill("0012345678"); await o.get_by_label("تاريخ المباشرة").fill("2026-08-20")
         await o.get_by_role("button", name="حفظ الموظف").click(); await o.wait_for_timeout(3000)
         await o.screenshot(path=SH + "1_owner_file.png")
         panel = o.get_by_role("region", name="ملف معلم التجربة")
-        check("4 saved file opens: number, full ID with leading zeros, teacher link", await panel.count() == 1 and await panel.get_by_text("E0001").count() >= 1 and await panel.get_by_text("0012345678").count() == 1 and await panel.get_by_text("سجل المعلم: معل�� التجربة").count() == 1)
+        check("4 saved file opens: number, full ID with leading zeros, teacher link", await panel.count() == 1 and await panel.get_by_text("E0001").count() >= 1 and await panel.get_by_text("0012345678").count() == 1 and await panel.get_by_text("سجل المعلم: معلم التجربة").count() == 1)
         # second branch assignment
         await panel.get_by_role("button", name="تعيين جديد").click()
         await o.get_by_label("المدرسة", exact=True).last.select_option(label="فرع الموارد ب"); await o.get_by_label("من", exact=True).fill("2026-09-01")

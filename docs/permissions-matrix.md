@@ -140,7 +140,7 @@ Since the homework/tests simplification, term gradebooks are a read-only adminis
 | Personal calendar | own items | own | own | own | own meetings | ✘ |
 | Virtual room: start / mute / ask to unmute / remove & allow back / grant-revoke screen / end for all | organizer only | organizer only | organizer only | ✘ | organizer only | ✘ |
 | Virtual room: join, raise hand, request screen share, share after permission, leave | invited (not removed, active account) | same | same | same | same | ✘ |
-| Communication → «الاجتماعات» tab (virtual meetings from the same record) | ✔ own | ✔ own | ✔ own | ✔ own | ✔ own | tab hidden |
+| Communication → ��الاجتماعات» tab (virtual meetings from the same record) | ✔ own | ✔ own | ✔ own | ✔ own | ✔ own | tab hidden |
 | Branch counts (duties this week, uncovered slots, upcoming meetings, open decisions) | — | — | — | — | ✔ counts only | ✘ |
 
 Virtual meetings (2026-11-02): tokens are minted on the server only after adm_live_join re-checks invitation, active membership in scope and live state; renewals re-check. Removal, suspension, screen-permission revocation, host mute and end are enforced at Agora (kicking rules) through the service-role queue adm_meeting_revocations. Restricted meetings give owner/principal no automatic access.
@@ -304,7 +304,7 @@ Request access: owner (all, no execution), requester, current assignee (lost on 
 Pending-branch applications: owner or settings at org scope only. Platform can pause the section (data kept).
 
 | الزيارات الصفية | المشرف: معلموه المسندون فقط · المدير/المالك: كل معلمي الفرع · الاعتماد/الإعادة بسبب: المدير/المالك · الوكيل ورئيس القسم والمعلم: لا وصول (المعلم لا يطّلع) |
-| نظام التقييم الشامل | المالك: كل فروع مؤسسته + النماذج · المدير: فرعه + التقييم الشهري (مع الدرجة والنسبة وسجل 12 شهرًا للموظف) + ملف المعلم · المشرف: الزيارات لمعلميه فقط · ولي الأمر: معلمو أبنائه الحاليون فقط · مالك المنصة: بمنح صريح مسجل لكل مؤسسة · الموظف/المعلم/الوكيل: لا يرى تقييمه ولا تقييمات زملائه |
+| نظام التقييم الشامل | المالك: كل فروع مؤسسته + النماذج · المدير: فرعه + التقييم الشهري (مع الدرجة والنسبة وسجل 12 شهرًا للموظف) + ملف ال��علم · المشرف: الزيارات لمعلميه فقط · ولي الأمر: معلمو أبنائه الحاليون فقط · مالك المنصة: بمنح صريح مسجل لكل مؤسسة · الموظف/المعلم/الوكيل: لا يرى تقييمه ولا تقييمات زملائه |
 
 
 ## نظام التقييم الشامل في شجرة الصلاحيات
@@ -423,7 +423,7 @@ Pending-branch applications: owner or settings at org scope only. Platform can p
 - ولي الأمر: زيارات أبنائه الموثّقين فقط (طلب، تأكيد، اعتذار، طلب تغيير، إلغاء)، دون الملاحظات الداخلية.
 - المسؤول المستقبِل: يرى الزيارة المسندة إليه وتقويمه ويكتب ملاحظة داخلية.
 - قابلة للمنح/السحب لكل فرع عبر شجرة الصلاحيات.
-- مالك المجموعة: كل مدارس مجموعته؛ المدير والوكيل والاستقبال: مدرستهم فقط وما يُمنح ��را��ةً.
+- مالك المجموعة: كل مدارس مجموعته؛ المدير والوكيل والاستقبال: مدرستهم فقط وما يُمنح صراحةً.
 - الطلب المعلّق الذي مضى موعده يصبح «انقضى الموعد» ويُحفظ في السجل؛ لا يمكن تأكيد موعد مضى.
 - التحديث الفوري: إشعار تغيير بلا بيانات شخصية (gv_signals) يصل فقط لطرفي الزيارة ومن يملك صلاحية في مدرستها، ثم تُجلب البيانات عبر الدوال المحمية.
 
@@ -469,7 +469,7 @@ A deny override removes even the base rule. Tests: scripts/identity-e2e.ts, iden
 - مالك المجموعة: كل الإجراءات في كل مدارسه، مع فلتر المدرسة.
 - مدير المدرسة: كل الإجراءات في مدرسته (إنشاء، تعديل، نشر، رابط التسجيل، النماذج، المراجعة، القبول والرفض، الحضور، التصدير، التفويض).
 - الوكيل: عرض وتسجيل حضور فقط افتراضيًا؛ لا يرى موافقات الرحلات والبيانات الصحية.
-- أي موظف: بمنح من شجرة الصلاحيات (الفعاليات — الرحلات / العامة / الدورات) أو بتفويض لدورة واحدة (إدارة، طلبات، قرار، حضور)؛ السحب فوري.
+- أي موظف: بمنح من شجرة الصلاحيات (الفعاليات — الرحلات / ��لع��مة / الدورات) أو بتفويض لدورة واحدة (إدارة، طلبات، قرار، حضور)؛ السحب فوري.
 - ولي الأمر: يرى الرحلات والفعاليات الموجهة لأبنائه، ويوافق أو يرفض لكل ابن قبل آخر موعد، ويسجّل أبناءه في الدورات الداخلية.
 - الطالب: يرى فعالياته ويسجل في الدورات الداخلية لنفسه.
 - المتقدم الخارجي: رابط عام بلا حساب + رابط متابعة خاص بطلبه فقط.

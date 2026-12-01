@@ -71,7 +71,7 @@ try {
   const xb = await as.c.rpc("attendance_board", { _school: otherS, _date: today });
   check("assistant sees nothing of another school", !!xb.error || !xb.data, xb.data); void prB;
 
-  // ���─ own org: owner عبدالرحمن, schools A/B, central HR director زياد ──
+  // ── own org: owner عبدالرحمن, schools A/B, central HR director زياد ──
   const owner = await user("owner"), hr2 = await user("hr2");
   const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة ب13", _school_name: "فرع أ" })).data; orgs.push(org);
   await admin.from("profiles").update({ full_name: "عبدالرحمن المالك" }).eq("id", owner.id);

@@ -29,7 +29,7 @@ async def main():
         await p.goto("http://localhost:8080/app/integrations?tab=keys", wait_until="domcontentloaded"); await p.wait_for_timeout(5000)
         await p.get_by_role("button", name="مفتاح جديد").click(); await p.wait_for_timeout(1500)
         dlg = p.locator("[role=dialog]").last
-        await dlg.get_by_placeholder("مثال: تطبيق الجوال — قراءة").fill("مفتاح النماذج")
+        await dlg.get_by_placeholder("مثال: تطبيق الجوال — قراءة").fill("مفتاح الن��اذج")
         await dlg.get_by_placeholder("مثال: نظام نور، الموقع الإلكتروني").fill("نظام تجريبي")
         await dlg.get_by_role("button", name="جميع المدارس", exact=True).click(); await p.wait_for_timeout(400)
         await dlg.get_by_placeholder("ابحث عن قسم أو مورد أو حقل…").fill("النماذج"); await p.wait_for_timeout(800)

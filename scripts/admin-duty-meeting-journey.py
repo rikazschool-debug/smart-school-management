@@ -49,7 +49,7 @@ async def main():
         # meetings (organized by the principal; vice principals no longer organize — scope-e2e 6a)
         await pr.goto(B + "/app/admin/meetings"); await pr.wait_for_timeout(2000)
         await pr.get_by_role("button", name="اجتماع جديد").click()
-        await pr.fill("#m-title", "لجنة متابعة الحالا��"); await pr.fill("#m-purpose", "مراجعة"); await pr.fill("#m-date", T); await pr.fill("#m-time", "09:30")
+        await pr.fill("#m-title", "لجنة متابعة الحالات"); await pr.fill("#m-purpose", "مراجعة"); await pr.fill("#m-date", T); await pr.fill("#m-time", "09:30")
         await pr.fill("#m-loc", "مكتب الوكيل"); await pr.fill("#m-agenda", "1. حالة خاصة"); await pr.locator("#m-priv").select_option("restricted")
         await pr.wait_for_timeout(1500)
         for n in ["معلم لديه حصة", "معلم المناوبة أ"]: await pr.get_by_label(n).first.check()
