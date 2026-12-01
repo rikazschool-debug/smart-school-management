@@ -55,7 +55,7 @@ try {
   check("10 student account cannot get admin role or grant", !!s1.error && !!s2.error);
   const self = await owner.c.rpc("perm_assign", { _org: org, _user: owner.id, _role: officer.id, _assign: true, _school_ids: null, _limit: null, _reason: "x" });
   check("11 owner cannot change own permissions", !!self.error);
-  const tSelf = await t.c.rpc("perm_override_set", { _org: org, _user: t.id, _section: "procurement", _action: "approve", _effect: "grant", _scope: "org", _reason: "تصعيد" });
+  const tSelf = await t.c.rpc("perm_override_set", { _org: org, _user: t.id, _section: "procurement", _action: "approve", _effect: "grant", _scope: "org", _reason: "تصع��د" });
   const tRoles = await t.c.rpc("perm_roles_list", { _org: org });
   check("12 staff cannot self-escalate or list roles", !!tSelf.error && !!tRoles.error);
   check("13 staff can read own effective permissions", (await eff(t.c, org, t.id, "create"))?.scope === "own");

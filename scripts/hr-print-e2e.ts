@@ -28,7 +28,7 @@ try {
   must(await admin.from("memberships").insert([{ user_id: users.hr, org_id: org, school_id: S, role: "student_affairs" }, { user_id: users.tc, org_id: org, school_id: S, role: "teacher" }]));
   const emp = async (no: string, name: string, uid: string | null) =>
     must(await admin.from("hr_employees").insert({ org_id: org, employee_no: no, full_name: name, user_id: uid, national_id: "1" + no.slice(-1) + run.toString().slice(-8), nationality: "سعودي", phone: "966500000000", status: "active" }).select("id").single())!.id as string;
-  const e1 = await emp("HPX-1", "موظف الفرع", users.tc!), e2 = await emp("HPX-2", "موظف فرع آخر", null);
+  const e1 = await emp("HPX-1", "موظف الفرع", users.tc!), e2 = await emp("HPX-2", "��وظف فرع آخر", null);
   must(await admin.from("hr_assignments").insert([e1, e2].map((e, i) => ({ org_id: org, employee_id: e, school_id: i ? S2 : S, start_date: "2026-01-01", is_primary: true, job_title: "وظيفة" }))));
   must(await admin.from("hr_employee_profile").upsert({ org_id: org, employee_id: e1, iban: "SA0380000000608010167519", education: "بكالوريوس" }));
   // owner: both, full data, account roles, no secrets

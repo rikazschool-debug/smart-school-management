@@ -77,7 +77,7 @@ create or replace function public._hr_rc_offer_lock() returns trigger language p
 begin
   if tg_op = 'DELETE' then
     if current_setting('rikaz.hr_purge', true) = old.org_id::text then return old; end if;
-    raise exception 'العروض لا تُحذف';
+    raise exception 'العروض ل�� تُحذف';
   end if;
   if old.status <> 'draft' and (new.terms is distinct from old.terms or new.version <> old.version) then raise exception 'العرض المعتمد لا يُعدّل؛ أنشئ إصدارًا جديدًا'; end if;
   return new;

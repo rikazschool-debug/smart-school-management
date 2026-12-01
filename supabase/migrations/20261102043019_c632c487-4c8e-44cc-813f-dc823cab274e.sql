@@ -57,7 +57,7 @@ select cron.schedule('rikaz-attendance-tick', '*/10 * * * *', $$select public.at
 create or replace function public.att_tick_status(_school uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare p attendance_policies; r attendance_tick_runs; d date := public.school_today(); lt time := (now() at time zone 'Asia/Riyadh')::time; last_ok attendance_tick_runs;
 begin
-  if not (public.att_approver(_school) or public.att_gate(_school)) then raise exception 'غ��ر مصرح'; end if;
+  if not (public.att_approver(_school) or public.att_gate(_school)) then raise exception 'غير مصرح'; end if;
   p := public.attendance_policy(_school, d);
   select * into r from attendance_tick_runs where school_id=_school and date=d;
   select * into last_ok from attendance_tick_runs where school_id=_school and status='ok' order by date desc limit 1;

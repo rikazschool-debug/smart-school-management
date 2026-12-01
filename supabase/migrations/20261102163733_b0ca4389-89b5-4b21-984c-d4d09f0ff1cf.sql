@@ -454,7 +454,7 @@ declare tmr date := school_today() + 1; n int := 0; r record; begin
   end loop;
   for r in select a.*, po.name pn from adm_duty_assignments a join adm_duty_posts po on po.id=a.post_id join adm_duty_rosters ro on ro.id=a.roster_id
       where a.date=tmr and a.status='assigned' and ro.status='published' loop
-    perform _notify(r.user_id, r.school_id, 'admin', 'تذكير: لديك مناوبة غدًا', r.pn || ' — ' || to_char(r.start_time, 'HH24:MI'), '/app/admin/duties', 'adm:rem:duty:' || r.id); n := n + 1;
+    perform _notify(r.user_id, r.school_id, 'admin', 'تذكير: لدي�� مناوبة غدًا', r.pn || ' — ' || to_char(r.start_time, 'HH24:MI'), '/app/admin/duties', 'adm:rem:duty:' || r.id); n := n + 1;
   end loop;
   for r in select m.*, u.u uid from adm_meetings m cross join lateral (select x.user_id u from adm_meeting_members x where x.meeting_id=m.id and x.rsvp <> 'declined' union select m.organizer) u
       where m.status='scheduled' and (m.starts_at at time zone 'Asia/Riyadh')::date=tmr loop
