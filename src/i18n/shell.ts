@@ -27,7 +27,7 @@ export const shellEn: Dict = {
   "إدارة المدرسة": "School administration", "الطلاب والقبول": "Students & admissions", "الشؤون التعليمية": "Academic affairs", "شؤون الطلاب": "Student affairs", "التواصل والتعاون": "Communication & collaboration",
   "التقارير": "Reports", "الإعدادات": "Settings", "الموارد والخدمات": "Resources & services", "إدارة المنصة": "Platform management", "الحساب": "Account", "التنبيهات والدعم": "Alerts & support",
   // owner sections
-  "إدارة المدارس": "School management", "العهد وال��شتريات ": "Custody & procurement", "النقل المدرسي وصيانة المركبات": "School transport & vehicle maintenance", "المستخدمون والصلاحيات": "Users & permissions",
+  "إدارة المدارس": "School management", "العهد والمشتريات ": "Custody & procurement", "النقل المدرسي وصيانة المركبات": "School transport & vehicle maintenance", "المستخدمون والصلاحيات": "Users & permissions",
   "إدارة الإشعارات": "Notification management", "الدعم الفني والمساعدة": "Technical support & help",
   // support tabs
   "الملخص": "Summary", "تذاكري": "My tickets", "المسندة إليّ": "Assigned to me", "أتابعها": "Following", "طلبات الإفادة": "Info requests", "التذاكر": "Tickets", "واتساب": "WhatsApp", "الإعدادات والتصنيفات": "Settings & categories",
@@ -64,7 +64,7 @@ export const shellEn: Dict = {
   "تسجيل الحضور والغياب والاستئذان ومتابعته.": "Record and follow attendance, absence and permissions.",
   "مسح بطاقات الطلاب عند البوابة ونداء الانصراف.": "Scan student cards at the gate and call dismissal.",
   "طلبات خروج الطلاب واستئذانهم وتسليمهم.": "Student exit requests, permissions and handover.",
-  "مواقع المناوبة والإشراف اليومي وجدول توزيعها.": "Duty locations, daily supervision and the roster.",
+  "مواقع المناوبة والإشراف اليوم�� وجدول توزيعها.": "Duty locations, daily supervision and the roster.",
   "كل التنبيهات الواردة إليك في مكان واحد.": "All your alerts in one place.",
   "تذاكر الدعم الفني ومتابعة طلبات المساعدة.": "Support tickets and help requests.",
   "سجل المكالمات الهاتفية وقوائم الانتظار.": "Phone call log and waiting queues.",

@@ -14,7 +14,7 @@ import { tw } from "@/i18n/ws28";
 
 const STAGES = [["kg", "رياض الأطفال"], ["primary", "ابتدائي"], ["middle", "متوسط"], ["secondary", "ثانوي"], ["intl", "مسار دولي"]] as const;
 const mkSchema = () => z.object({
-  org_name: z.string().trim().min(2, tw("اسم المؤسسة مطلوب")).max(150),
+  org_name: z.string().trim().min(2, tw("��سم المؤسسة مطلوب")).max(150),
   contact_name: z.string().trim().min(2, tw("اسم المسؤول مطلوب")).max(100),
   job_title: z.string().trim().max(100),
   phone: z.string().trim().regex(/^\+?[0-9]{9,15}$/, tw("رقم الجوال غير صحيح")),

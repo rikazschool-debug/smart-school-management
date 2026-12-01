@@ -75,7 +75,7 @@ create or replace function public.adm_meeting_set_audience(_id uuid, _rev int, _
 returns jsonb language plpgsql security definer set search_path=public as $$
 declare m adm_meetings; t jsonb; picks uuid[]; fp text; begin
   select * into m from adm_meetings where id=_id for update;
-  if m.id is null or m.organizer <> auth.uid() or m.course_id is not null then raise exception 'تعديل المدعوين لمنظم الاجتماع فقط' using errcode='42501'; end if;
+  if m.id is null or m.organizer <> auth.uid() or m.course_id is not null then raise exception 'تعديل المدعوين ��منظم الاجتماع فقط' using errcode='42501'; end if;
   if m.status <> 'draft' then raise exception 'تُحدد الفئات قبل إرسال الدعوات فقط'; end if;
   if m.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا الاجتماع من نافذة أخرى؛ أعد التحميل'; end if;
   if m.scope='org' and not section_enabled(m.org_id,'comm_hub') then raise exception 'بوابة الإشعارات والاجتماعات معلّقة لهذه المؤسسة' using errcode='42501'; end if;
@@ -206,7 +206,7 @@ declare m adm_meetings; mem uuid[]; old uuid[]; nid uuid; p uuid; ts timestamptz
   org uuid; sc text; md text; reason text; bs uuid; begin
   if _id is null then
     if _client is not null then select * into m from adm_meetings where organizer=auth.uid() and client_id=_client; if m.id is not null then return jsonb_build_object('id', m.id, 'rev', m.rev); end if; end if;
-    if _school is null or not _adm_can_organize(_school) then raise exception 'تنظيم الاجتماعات لمالك المؤسسة ومدير المدرسة والوكيل ورؤساء الأق��ام'; end if;
+    if _school is null or not _adm_can_organize(_school) then raise exception 'تنظيم الاجتماعات لمالك المؤسسة ومدير المدرسة والوكيل ورؤساء الأقسام'; end if;
     sc := coalesce(_d->>'scope','school');
   else
     select * into m from adm_meetings where id=_id for update;
