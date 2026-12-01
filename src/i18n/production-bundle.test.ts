@@ -26,7 +26,7 @@ describe("production language dictionaries", () => {
     const ordered = [...keys].sort();
     expect(ordered.length).toBeGreaterThan(10000);
     expect(snapshot("ar", ["header.home", "sf.sar"]).entries).toEqual([
-      ["header.home", "الشاشة الرئيسية"], ["sf.sar", "ر.س"],
+      ["header.home", "الشاشة الر��يسية"], ["sf.sar", "ر.س"],
     ]);
     const languages = ["ar", "en", "ar"] as const;
     const expected = languages.map((lang) => hash(snapshot(lang, ordered)));

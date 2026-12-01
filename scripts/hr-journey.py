@@ -32,7 +32,7 @@ async def main():
         # second branch assignment
         await panel.get_by_role("button", name="تعيين جديد").click()
         await o.get_by_label("المدرسة", exact=True).last.select_option(label="فرع الموارد ب"); await o.get_by_label("من", exact=True).fill("2026-09-01")
-        await o.get_by_role("button", name="حفظ التعيين").click(); await o.wait_for_timeout(2500)
+        await o.get_by_role("button", name="��فظ التعيين").click(); await o.wait_for_timeout(2500)
         check("5 second-branch assignment added; history logged", await panel.get_by_text("فرع الموارد ب").count() >= 1 and await panel.get_by_text("سجل التغييرات").count() == 1)
         # HR officer
         h = await login(br, "hr")

@@ -395,7 +395,7 @@ begin
   if v_pd is null or v_pd > _pc_today() then raise exception 'تاريخ الشراء غير صالح'; end if;
   if v_id is not null and v_id > _pc_today() then raise exception 'تاريخ الفاتورة لا يتجاوز اليوم'; end if;
   if v_cat is not null and not exists(select 1 from pc_categories where id=v_cat and org_id=_org) then raise exception 'تصنيف غير صالح'; end if;
-  if jsonb_typeof(_d->'lines') is distinct from 'array' or jsonb_array_length(_d->'lines') = 0 or jsonb_array_length(_d->'lines') > 50 then raise exception 'أضف بندًا واح��ًا على الأقل (حتى 50 بندًا)'; end if;
+  if jsonb_typeof(_d->'lines') is distinct from 'array' or jsonb_array_length(_d->'lines') = 0 or jsonb_array_length(_d->'lines') > 50 then raise exception 'أضف بندًا واحدًا على الأقل (حتى 50 بندًا)'; end if;
   for l in select * from jsonb_array_elements(_d->'lines') loop
     amt := (l->>'amount')::numeric;
     if amt is null or amt = 0 or amt <> round(amt, 2) or (amt < 0 and v_corr is null) then raise exception 'مبلغ بند غير صالح'; end if;

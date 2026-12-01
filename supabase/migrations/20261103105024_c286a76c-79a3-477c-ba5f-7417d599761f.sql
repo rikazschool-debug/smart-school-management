@@ -319,7 +319,7 @@ begin
   if _id is not null then
     select * into r from pc_requests where id=_id and org_id=_org for update;
     if r.id is null or r.created_by <> me then raise exception 'غير مصرح' using errcode='42501'; end if;
-    if r.status <> 'draft' then raise exception 'لا يُعدّل ��لطلب بعد تقديمه'; end if;
+    if r.status <> 'draft' then raise exception 'لا يُعدّل الطلب بعد تقديمه'; end if;
     if r.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
     k := r.kind; v_custody := r.custody_id;
   else k := _d->>'kind'; end if;

@@ -977,7 +977,7 @@ const ar: Dict = {
   "au.sanad_inspection.17": "المطابقة:",
   "au.sanad_inspection.18": "· المستبعدة:",
   "au.sanad_inspection.19": "· السجلات المعاينة:",
-  "au.sanad_inspection.20": "النتائج التالية ��خص السجلات المعاينة، ولا تعني اكتمال فحص كل السجلات.",
+  "au.sanad_inspection.20": "النتائج التالية تخص السجلات المعاينة، ولا تعني اكتمال فحص كل السجلات.",
   "au.sanad_inspection.21": "اختيارات بلا مستلم مؤهل: {p1}. {p2}",
   "au.sanad_inspection.22": "تعارضات: {p1}. {p2}",
   "au.sanad_inspection.23": "تسليمات مؤجلة: {p1}. {p2}",

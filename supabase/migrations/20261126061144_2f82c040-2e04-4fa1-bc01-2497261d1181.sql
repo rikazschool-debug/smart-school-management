@@ -608,7 +608,7 @@ update au_actions set enabled=true, readiness='ready', side_effects='adm_tasks (
 update au_actions set note='غير جاهز: لا يوجد مخزن تقارير معتمد على الخادم (التصدير الحالي في المتصفح). العقد المقترح: {report_code, scope, recipients} عبر منشئ التقارير المستقبلي' where code='report';
 
 insert into au_variables(event_code,key,label,type,options,source) values
- ('fin.payment.cancelled','amount','مبلغ الدفعة الملغاة','number',null,'sf_events.before_data.amount'),
+ ('fin.payment.cancelled','amount','مبلغ الدفع�� الملغاة','number',null,'sf_events.before_data.amount'),
  ('fin.payment.cancelled','method','طريقة الدفع','text',null,'sf_events.before_data.method'),
  ('fin.payment.cancelled','has_reason','مسجل معها سبب','bool',null,'sf_events.reason'),
  ('fin.payment.cancelled','school','المدرسة','uuid',null,'sf_events.school_id'),

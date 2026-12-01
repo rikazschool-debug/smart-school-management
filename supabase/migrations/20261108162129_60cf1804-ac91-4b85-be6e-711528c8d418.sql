@@ -51,7 +51,7 @@ language plpgsql security definer set search_path to 'public' as $$
 declare me uuid := auth.uid(); sch uuid := nullif(_p->>'school_id','')::uuid; n text := _idl_nid(_p->>'national_id'); ph text := _idl_phone(_p->>'phone');
   pend hr_login_pending; c jsonb; mid uuid; tid uuid; rid uuid; nm text := btrim(coalesce(_p->>'full_name',''));
 begin
-  if me is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if me is null then raise exception 'يلزم تسج��ل الدخول'; end if;
   select * into pend from hr_login_pending where user_id=_uid for update;
   if pend.user_id is null or pend.actor<>me or pend.org_id<>_org or pend.national_id<>n then raise exception 'حساب الدخول غير صالح لهذا الطلب' using errcode='42501'; end if;
   if sch is null or school_org(sch) is distinct from _org then raise exception 'اختر مدرسة من المؤسسة'; end if;

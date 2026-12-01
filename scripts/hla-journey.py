@@ -61,7 +61,7 @@ async def main():
         _, m = await login(br, "mgr", "/app/hr/assets")
         await m.get_by_role("button", name="صنف جديد").click()
         await m.fill("#a-n", "حاسب محمول تجريبي"); await m.fill("#a-sr", "HLA-77")
-        await m.get_by_role("button", name="حفظ الصنف").click(); await m.wait_for_timeout(2500)
+        await m.get_by_role("button", name="حف�� الصنف").click(); await m.wait_for_timeout(2500)
         card = m.get_by_role("region", name="الصنف حاسب محمول تجريبي")
         await card.get_by_role("button", name="تسليم لموظف").click(); await m.wait_for_timeout(2000)
         await card.get_by_label("الموظف المستلم").select_option(label="موظفة الحضور (EMP1)")

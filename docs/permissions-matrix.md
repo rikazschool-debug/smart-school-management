@@ -282,7 +282,7 @@ Followers: read ticket, status, public replies and attachments; get alerts on ad
 | مسؤول متابعة صيانة الباصات | — | follow, view |
 | مسؤول متابعة الصيانة | follow, view | follow, view |
 | مسؤول حركة النقل بالمدرسة | — | request, view, fleet |
-All scopes are per assigned branches; the platform switch «النقل المد��سي والصيانة» (operations) disables every action. Owner-only assignment, logged; no self-assignment; students/guardians excluded.
+All scopes are per assigned branches; the platform switch «النقل المدرسي والصيانة» (operations) disables every action. Owner-only assignment, logged; no self-assignment; students/guardians excluded.
 Request access: owner (all, no execution), requester, current assignee (lost on reassign), follow/view holders of the branch; executors of the branch see only unassigned requests to claim. Internal notes: assignee, follow-up, owner.
 
 | Maintenance → purchase need | maintenance executor/follow-up: suggest items only · principal: create need (own branch) · owner: view amounts · others: no access |
@@ -425,7 +425,7 @@ Pending-branch applications: owner or settings at org scope only. Platform can p
 - قابلة للمنح/السحب لكل فرع عبر شجرة الصلاحيات.
 - مالك المجموعة: كل مدارس مجموعته؛ المدير والوكيل والاستقبال: مدرستهم فقط وما يُمنح صراحةً.
 - الطلب المعلّق الذي مضى موعده يصبح «انقضى الموعد» ويُحفظ في السجل؛ لا يمكن تأكيد موعد مضى.
-- التحديث الفوري: إشعار تغيير بلا بيانات شخصية (gv_signals) يصل فقط لطرفي الزيارة ومن يملك صلاحية في مدرستها، ثم تُجلب البيانات عبر الدوال المحمية.
+- التحديث الفوري: إشعار تغيير بلا بيانات شخصية (gv_signals) يصل فقط لطرفي الزيارة ومن يملك صلاحية في مدرستها، ثم ت��جلب البيانات عبر الدوال المحمية.
 
 ## Sign-in by ID/iqama
 - Staff, teachers, guardians: ID → code to the school-record mobile (WhatsApp); refused generically when the record is missing, has no mobile, or has conflicting accounts/mobiles.
@@ -558,7 +558,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 | المعلم | فصوله المسندة | كما كان | يرسل |
 | المدير/المالك | يفتحها من الفصول ويديرها | كما كان | — |
 
-| ملفات الموظفين — طباعة (فردي/جماعي) | المالك؛ مدير إدارة الموارد البشرية (المؤسسة)؛ غيرهم بمنح صريح بنطاق الفرع — يُشترط العرض أيضًا |
+| ملفات الموظفين �� طباعة (فردي/جماعي) | المالك؛ مدير إدارة الموارد البشرية (المؤسسة)؛ غيرهم بمنح صريح بنطاق الفرع — يُشترط العرض أيضًا |
 
 - Sign-in entries (Nov 10 2026): student entry = students only (ID + C-Smart, no password step); guardian entry = guardian accounts only; admin & staff entry = staff accounts only. Enforced on the server.
 
@@ -570,7 +570,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 - واتساب: مالك المجموعة يرى كل المحادثات ويربط الأكواد؛ «محادثاتي» (wa_inbox.mine) = المسندة إليّ في WATI؛ «محادثات الفرع» (wa_inbox.branch) = فرق WATI المربوطة بفرعي؛ الانتماء للفرع وحده لا يكفي.
 
 - واتساب — تحويل المحادثة: «تحويل داخل الفرع» (wa_inbox.transfer_branch) و«تحويل بين الفروع» (wa_inbox.transfer_org) يمنحهما مالك المجموعة؛ المالك يحوّل لأي فرع.
-- واتساب — القوالب والبوت: «إرسال قوالب واتساب» (wa_inbox.send_template) و«تشغيل بوت واتساب» (wa_inbox.run_bot) صلاحيتان مستقلتان يمنحهما مالك المجمو��ة؛ تلزمان الوصول للمحادثة نفسها (الإسناد أو الفرع) مع المنح على فرعها، ويتحقق الخادم من الإسناد في WATI قبل التنفيذ. المالك يملكهما على كل المحادثات. قوالب المصادقة ورموز الدخول لا تُرسل يدويًا.
+- واتساب — القوالب والبوت: «إرسال قوالب واتساب» (wa_inbox.send_template) و«تشغيل بوت واتساب» (wa_inbox.run_bot) صلاحيتان مستقلتان يمنحهما مالك المجموعة؛ تلزمان الوصول للمحادثة نفسها (الإسناد أو الفرع) مع المنح على فرعها، ويتحقق الخادم من الإسناد في WATI قبل التنفيذ. المالك يملكهما على كل المحادثات. قوالب المصادقة ورموز الدخول لا تُرسل يدويًا.
 
 ## Nov 11 2026 — شجرة منطقة العمل والتسكين (prompt-332)
 - «أولياء الأمور والطلاب ← تسكين الطلاب ونقلهم بين الشعب» (people_family.place) يمنحه المالك للموظف أو لدور مخصص بنطاق الفرع/المجموعة. لا يمنح تعديل ملفات الطلاب أو أولياء الأمور أو ربطهم؛ يحتاج الموظف أيضًا صلاحية عرض الطلاب إن لم يكن العرض ضمن دوره.
@@ -667,7 +667,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 ## الإشراف التربوي — المرحلة 2 (2026-11-16)
 | الإجراء | المشرف | المعلم | المدير | مدير بتفويض | مفوَّض اعتماد | المالك |
 |---|---|---|---|---|---|---|
-| إسناد مشرف (فرع واحد، معلمون/مقررات/تخصصات، م��ة) | — | — | قراءة فرعه | ينشئ ويعدّل وينهي في فرعه | — | الكل |
+| إسناد مشرف (فرع واحد، معلمون/مقررات/تخصصات، مدة) | — | — | قراءة فرعه | ينشئ ويعدّل وينهي في فرعه | — | الكل |
 | منح/إلغاء التفويضات | — | — | — | — | — | فقط |
 | إنشاء سجل | داخل إسناد ساري ولمعلميه | نماذج المعلم لنفسه | نماذج المدير | — | — | قراءة |
 | تعديل مسودة/مستكمل | صاحبه ما دام الإسناد ساريًا | صاحبه | صاحبه أو المستلَم | — | — | — |
@@ -875,7 +875,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 | العملية | الحدود |
 |---|---|
 | تنظيف مجموعات اختبار السحابة | سبعة مصادر ثابتة البصمة تخص السحابة فقط، خارج ترحيلات VPS؛ لا تنفيذ حذف في QA، ولا اختراع سجل سحابي مفقود |
-| اختيار سنة المقرر متعدد الشعب | خيارات المدرسة المقروءة بالصلاحيات الحالية فقط؛ لا اعتماد تلقائي لسنة قيد التجهيز، ولا تغيير لعام المدرسة الحالي |
+| اختيار سنة المقرر متعدد الشعب | خيارات المدرسة المقروءة ��ال��لاحيات الحالية فقط؛ لا اعتماد تلقائي لسنة قيد التجهيز، ولا تغيير لعام المدرسة الحالي |
 | هوية HR في my_profile | هوية صاحب الجلسة نفسه من الملف النشط عند غياب هويته السابقة؛ لا تعديل بيانات، ولا تنفيذ للزائر؛ الترحيلة البديلة لا تُطبق مرتين |
 
 ### موجز 579 — اختبار فقط
