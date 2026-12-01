@@ -104,7 +104,7 @@
 | school_admin | التوجيه الطلابي (`student_guidance`) | school | بانتظار الربط | `beh.violation.recorded` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | school_admin | الإشراف التربوي (`supervision_info`) | school | مستثنى | — | الإشراف بلا درجات رقمية؛ لا أتمتة تقييم |
 | support | التواصل — خدمة العملاء (`cs_comm`) | school | مستثنى | — | يغطيها حدث تأخر الرد في خدمة العملاء |
-| support | تذاكر الدعم الداخلية (`support`) | school | بانتظار الربط | `sup.ticket.late_reply` `sup.ticket.late_resolve` `sup.ticket.created` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الراب��ة |
+| support | تذاكر الدعم الداخلية (`support`) | school | بانتظار الربط | `sup.ticket.late_reply` `sup.ticket.late_resolve` `sup.ticket.created` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | support | واتساب — المحادثات (`wa_inbox`) | school | مستثنى | — | يغطيها حدث تأخر الرد في خدمة العملاء؛ لا واتساب في هذه المرحلة |
 | users_admin | الفروع ولوحة المدرسة (`branches_info`) | school | مستثنى | — | قرار بشري |
 | users_admin | المستخدمون والدعوات (`members_info`) | school | مستثنى | — | الدعوات والعضويات للمالك فقط عبر RPCs مدققة |
@@ -154,7 +154,7 @@
 | عدم تنفيذ واجب (`edu.homework.missed`) | bt_homework | `homework_targets` | scan | بعد الموعد | sensitive | homework+student | hw_tick | مغطى بوظيفة قائمة / ممنوع — لا تنبيه للأسرة في هذه المرحلة — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تسجيل غياب طالب (`att.student.absent`) | attendance | `attendance_days` | trigger | عند الاعتماد | sensitive | student+day | att_tick + إشعار الأسرة القائم | مغطى بوظيفة قائمة / ممنوع — لا تكرار إشعار الأسرة — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تسجيل مخالفة سلوكية (`beh.violation.recorded`) | student_guidance | `edu_records` | trigger | فوري | restricted | record_id | edu_records يُشعر المرشد | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
-| ��نشاء طلب استئذان (`gate.exit.requested`) | gate | `gate_movements` | trigger | فوري | sensitive | movement_id | قائم في البوابة | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
+| ��نشاء طلب استئذان (`gate.exit.requested`) | gate | `gate_movements` | trigger | فوري | sensitive | movement_id | قائم في البوابة | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستل�� نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | إنشاء طلب صيانة (`mt.request.created`) | maint_school | `mt_requests` | trigger | فوري | normal | request_id | mt_events يُشعر المسؤول | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تغيير حالة طلب صيانة (`mt.request.status`) | maint_school | `mt_events` | trigger | فوري | normal | request_id+status | قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | طلب صيانة باص (`mt.bus.request`) | maint_bus | `mt_requests` | trigger | فوري | normal | request_id | قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |

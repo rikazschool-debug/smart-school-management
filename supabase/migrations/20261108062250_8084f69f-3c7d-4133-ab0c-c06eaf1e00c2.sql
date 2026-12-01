@@ -100,7 +100,7 @@ begin
   if a.id is null then raise exception 'غير مصرح'; end if;
   if a.kind <> 'daily' then raise exception 'سجلات حضور الحصص السابقة للعرض فقط'; end if;
   if a.status <> 'draft' then raise exception 'الكشف معتمد مسبقًا'; end if;
-  if a.date <> school_today() then raise exception 'انتهى ي��م الرصد'; end if;
+  if a.date <> school_today() then raise exception 'انتهى يوم الرصد'; end if;
   w := public._la_writer(a);
   if w is null then raise exception 'لست معلم الحصة الأولى لهذه الشعبة'; end if;
   if a.rev <> _rev then raise exception 'تغيّر الكشف من جلسة أخرى، أعد التحميل'; end if;

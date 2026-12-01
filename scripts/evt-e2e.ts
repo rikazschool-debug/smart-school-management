@@ -173,7 +173,7 @@ try {
 
   // ---------- form version 2: old app keeps its version ----------
   const fd = (await R(p1, "evt_form_get", { _item: C1 })).d;
-  const f2 = await R(p1, "evt_form_save", { _item: C1, _rev: fd.draft_rev, _fields: [...fields.filter((f) => f.id !== "level"), { id: "notes", kind: "textarea", label: "ملاح��ات" }] });
+  const f2 = await R(p1, "evt_form_save", { _item: C1, _rev: fd.draft_rev, _fields: [...fields.filter((f) => f.id !== "level"), { id: "notes", kind: "textarea", label: "ملاحظات" }] });
   const pub2 = await R(p1, "evt_form_publish", { _item: C1, _rev: f2.d.draft_rev });
   check("37 form version 2 published", pub2.d?.version === 2, pub2);
   const old = (await R(p1, "evt_app_get", { _id: A1.id })).d;

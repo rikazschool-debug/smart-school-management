@@ -86,7 +86,7 @@ declare v1 sv_forms; src_moe jsonb; src_etec jsonb; src_lf jsonb; spec jsonb; sr
 begin
   src_moe := jsonb_build_object('kind','saudi','issuer','وزارة التعليم','title','النموذج الإشرافي في ضوء تمكين المدرسة','version','الإصدار الثاني 1446هـ',
     'url','https://www.moe.gov.sa/media/uploads/93/93360b271632bd063826c5f17390a2e8ed522f89897b200fae1a6210523cbc51.pdf','checked_on','2026-11-17');
-  src_etec := jsonb_build_object('kind','saudi','issuer','هيئة تقويم التعليم والتدريب','title','معايير التقويم والاعتماد المدرسي','version','لم يُتحقق من ر��م الإصدار النافذ من الوثيقة الأصلية',
+  src_etec := jsonb_build_object('kind','saudi','issuer','هيئة تقويم التعليم والتدريب','title','معايير التقويم والاعتماد المدرسي','version','لم يُتحقق من رقم الإصدار النافذ من الوثيقة الأصلية',
     'url','https://se.etec.gov.sa/','checked_on','2026-11-17');
   src_lf := jsonb_build_object('kind','intl','issuer','Learning Forward','title','Standards for Professional Learning','version','الإصدار المعدّل — أبريل 2022',
     'url','https://standards.learningforward.org/standards-for-professional-learning/','checked_on','2026-11-17');
@@ -154,7 +154,7 @@ begin
       src_lf || jsonb_build_object('use','معايير Evidence وLearning Designs وImplementation: الاحتياج من البيانات، أهداف التعلم، التطبيق والمتابعة، قياس الأثر','limits','ممارسة دولية استرشادية؛ ليست متطلبًا سعوديًا ولم يُنسخ نصها.')));
   select * into v1 from sv_forms where org_id is null and key='pd_plan' and version=1;
   insert into sv_forms(org_id, school_id, key, version, title, purpose, kind, source, spec, roles, acceptance, outputs, status, based_on, created_by, updated_by, published_at)
-  values (null, null, 'pd_plan', 2, 'خطة التطوير الفردية', 'خطة تطوير مهني لمعلم تبدأ من احتياج موثّق بدليل، وتحدد الأهداف والأنشطة والمسؤوليات، وكيف يظهر التطبيق في الصف وكيف يُقاس الأثر.',
+  values (null, null, 'pd_plan', 2, 'خطة التطوير الفردية', 'خطة تطوير مهني لمعلم تبدأ من احتياج موثّق بدليل، وتحدد الأهداف وا��أنشطة والمسؤوليات، وكيف يظهر التطبيق في الصف وكيف يُقاس الأثر.',
     v1.kind, src, spec, v1.roles, 'احتياج بمصدره ودليله، وهدف واحد على الأقل بمؤشر وخط أساس ومستهدف، ونشاط بمسؤول وموعد وشاهد، وطريقة التطبيق وقياس الأثر وموعد المراجعة.', v1.outputs, 'published', v1.id, null, null, now());
 
   -- program_eval (select questions keep the same scale; new options only extend it)

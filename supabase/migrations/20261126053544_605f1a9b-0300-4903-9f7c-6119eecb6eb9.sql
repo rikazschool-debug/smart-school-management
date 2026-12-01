@@ -500,7 +500,7 @@ insert into public.au_variables(event_code,key,label,type,options,source) values
  ('hr.attendance.absent','status','الحالة','status',array['absent','late'],'hr_att_days.status'),('hr.attendance.absent','late_min','دقائق التأخر','number',null,'hr_att_days.late_min'),
  ('hr.attendance.absent','school','المدرسة','uuid',null,'hr_att_days.school_id'),
  ('hr.leave.pending_long','days_pending','أيام الانتظار','number',null,'requested_at'),('hr.leave.pending_long','status','مرحلة الاعتماد','status',array['pending_manager','pending_hr'],'hr_leave_requests.status'),
- ('hr.leave.pending_long','days','مدة الإجازة (أيام)','number',null,'hr_leave_requests.days'),('hr.leave.pending_long','start','تاريخ البداية','date',null,'hr_leave_requests.start_date'),
+ ('hr.leave.pending_long','days','مدة الإجازة (أيام)','number',null,'hr_leave_requests.days'),('hr.leave.pending_long','start','��اريخ البداية','date',null,'hr_leave_requests.start_date'),
  ('edu.remedial.late','days_late','أيام التأخر','number',null,'school_today() - end_date'),('edu.remedial.late','status','الحالة','status',array['planned','in_progress'],'edu_programs.status'),
  ('edu.remedial.late','kind','نوع الخطة','text',null,'edu_programs.kind'),('edu.remedial.late','school','المدرسة','uuid',null,'edu_programs.school_id'),
  ('adm.doc.expiring','days_left','الأيام المتبقية','number',null,'expires_on - school_today()'),('adm.doc.expiring','kind','نوع الوثيقة','text',null,'org_docs.kind'),
@@ -531,7 +531,7 @@ insert into public.au_actions(code,label,enabled,side_effects,service,risk,needs
 update public.au_recipients set available=true where code in ('assigner','assignee','owner','principal','vice','counselor','nurse','accountant','hr_officer','staff','requester','handler','organizer','employee','dept_head');
 update public.au_recipients set resolver='غير متاح: لا سياق معلم في الأحداث المرتبطة؛ البث لكل المعلمين ممنوع' where code='teacher';
 update public.au_recipients set resolver='غير متاح: نطاق المشرف عبر supervisor_teachers لا يرتبط بالأحداث الحالية' where code='supervisor';
-update public.au_recipients set resolver='غير مت��ح: المدير المباشر في الموارد البشرية مسار اعتماد قائم' where code='manager';
+update public.au_recipients set resolver='غير متاح: المدير المباشر في الموارد البشرية مسار اعتماد قائم' where code='manager';
 update public.au_recipients set resolver='غير متاح: إشعارات الأسرة تبقى عبر المسارات القائمة' where code='guardian';
 insert into public.au_recipients values
  ('student_affairs','شؤون الطلاب','memberships role student_affairs',true),('transport_officer','مسؤول النقل','perm maint_bus view',true),
