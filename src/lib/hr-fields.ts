@@ -51,7 +51,7 @@ export const HR_FIELDS: HrField[] = [
   { key: "id_expiry", label: "تاريخ إنتهاء الهوية", group: "docs", kind: "docdate", where: "prof", sensitive: true, template: true, syn: ["تاريخ انتهاء الهوية", "انتهاء الهوية"] },
   { key: "passport_no", label: "رقم جواز السفر", group: "docs", kind: "text", where: "prof", sensitive: true, template: true, syn: ["رقم الجواز", "الجواز", "passport"] },
   { key: "passport_expiry", label: "تاريخ انتهاء جواز السفر", group: "docs", kind: "docdate", where: "prof", sensitive: true, template: true, syn: ["تاريخ إنتهاء جواز السفر", "انتهاء الجواز"] },
-  { key: "passport_issue", label: "تاريخ إصدار جواز الس��ر", group: "docs", kind: "docdate", where: "prof", sensitive: true, syn: ["تاريخ اصدار الجواز", "passport issue date"] },
+  { key: "passport_issue", label: "تاريخ إصدار جواز السفر", group: "docs", kind: "docdate", where: "prof", sensitive: true, syn: ["تاريخ اصدار الجواز", "passport issue date"] },
   { key: "passport_place", label: "مكان إصدار جواز السفر", group: "docs", kind: "text", where: "prof", sensitive: true, syn: ["مكان اصدار الجواز", "passport place of issue"] },
   { key: "has_licence", label: "لديه رخصة قيادة", group: "docs", kind: "check", where: "prof", syn: ["رخصة القيادة", "driving licence"] },
   { key: "licence_type", label: "نوع الرخصة", group: "docs", kind: "text", where: "prof", syn: ["licence type"] },
@@ -158,7 +158,7 @@ export function cleanValue(f: HrField, raw: unknown): { v: string; cal?: Cal | n
     case "iban": { const s = cleanIban(t); return !s || ibanOk(s) ? { v: s } : { v: s, err: `${f.label} غير صحيح` }; }
     case "idtype": { if (!t) return { v: "" }; const k = ID_TYPES[t] ? t : Object.keys(ID_TYPES).find((x) => norm(ID_TYPES[x]) === norm(t)); return k ? { v: k } : { v: t, err: "نوع الهوية غير معروف" }; }
     case "check": { if (!t) return { v: "" }; return ["yes", "نعم", "1", "true"].includes(norm(t)) ? { v: "yes" } : ["no", "لا", "0", "false"].includes(norm(t)) ? { v: "" } : { v: t, err: `${f.label}: نعم أو لا` }; }
-    case "digits": { const s = t.replace(/\s/g, ""); return !s || /^\d{5,20}$/.test(s) ? { v: s } : { v: s, err: `${f.label}: أرقام فقط (5–20)` }; }
+    case "digits": { const s = t.replace(/\s/g, ""); return !s || /^\d{5,20}$/.test(s) ? { v: s } : { v: s, err: `${f.label}: أرقام ف��ط (5–20)` }; }
     default: return f.max && t.length > f.max ? { v: t, err: `${f.label}: لا يزيد عن ${f.max} خانة` } : t.length > 300 ? { v: t, err: `${f.label} طويل` } : { v: t };
   }
 }

@@ -251,7 +251,7 @@ declare c record; m record; begin
   if m is null or not conv_access_ok(_conv) then return 'لست عضوًا في هذه المحادثة'; end if;
   if c.status='archived' then return 'المحادثة مؤرشفة؛ الإرسال متوقف'; end if;
   if c.expires_at is not null and c.expires_at < current_date then return 'انتهت مدة هذه المجموعة'; end if;
-  if c.kind='group' and c.post_policy='moderators' and m.role not in ('owner','moderator') then return 'النشر في هذه المجموعة للمشرفين فقط'; end if;
+  if c.kind='group' and c.post_policy='moderators' and m.role not in ('owner','moderator') then return 'ا��نشر في هذه المجموعة للمشرفين فقط'; end if;
   if c.kind='family' and not _family_ok(c.student_id, c.guardian_id, c.staff_user_id, c.staff_kind) then return 'انتهت العلاقة التعليمية أو الأسرية التي قامت عليها المحادثة؛ متاحة للقراءة فقط'; end if;
   if c.kind='direct' then
     if not coalesce((select staff_direct_enabled from comm_settings where school_id=c.school_id), true) and not can_manage_school(c.school_id) then return 'أوقفت الإدارة الرسائل الخاصة بين الموظفين؛ مجموعات العمل متاحة'; end if;

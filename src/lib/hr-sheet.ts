@@ -17,7 +17,7 @@ export const MASKED = "محجوب — يحتاج صلاحية البيانات �
 const GENDER: Record<string, string> = { male: "ذكر", female: "أنثى" };
 const STATUS: Record<string, string> = { active: "على رأس العمل", suspended: "موقوف مؤقتًا", ended: "انتهت الخدمة" };
 
-/** field order inside each section (keys from HR_FIELDS; a few computed rows use «@��) */
+/** field order inside each section (keys from HR_FIELDS; a few computed rows use «@») */
 const ORDER: Record<string, string[]> = {
   personal: ["full_name", "display_name", "name_en", "gender", "birth_date", "nationality", "marital_status", "religion", "address"],
   docs: ["id_type", "national_id", "id_version", "iqama_profession", "id_expiry", "passport_no", "passport_issue", "passport_expiry", "passport_place", "sponsor_name", "sponsor_no", "has_licence", "licence_type", "licence_expiry"],

@@ -19,7 +19,7 @@ async def main():
         await d.get_by_label("تاريخ البداية").fill("2026-09-01"); await d.get_by_label("تاريخ النهاية").fill("2027-08-31")
         await d.get_by_label("فترة التجربة (أيام، إن وُجدت)").fill("90")
         await d.get_by_role("button", name="إضافة بند").click()
-        await d.get_by_label("اسم البند").fill("ا��راتب الأساسي"); await d.get_by_label("المبلغ").fill("7500"); await d.get_by_label("العملة").fill("SAR")
+        await d.get_by_label("اسم البند").fill("الراتب الأساسي"); await d.get_by_label("المبلغ").fill("7500"); await d.get_by_label("العملة").fill("SAR")
         await d.get_by_role("button", name="حفظ المسودة").click(); await d.wait_for_timeout(3500)
         await d.screenshot(path=SH + "1_draft.png")
         reg = d.get_by_role("region", name="تفاصيل العقد")

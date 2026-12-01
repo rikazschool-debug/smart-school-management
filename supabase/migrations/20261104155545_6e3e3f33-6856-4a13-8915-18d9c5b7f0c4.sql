@@ -105,7 +105,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
         'labels',jsonb_build_object('request','تقديم طلبات صيانة الباصات','execute','تنفيذ صيانة الباصات المسندة','follow','متابعة الإسناد واعتماد الإنجاز','view','عرض طلبات باصات الفرع','fleet','بيانات الباصات وإعادتها للخدمة'))),
     'actions', jsonb_build_object('view','عرض','view_branch','عرض الفرع','create','إنشاء','edit','تعديل','assign','إسناد','review','مراجعة','approve','اعتماد','publish','نشر','disburse','صرف','cancel','إلغاء','export','تصدير','settings','إدارة إعدادات','organize','تنظيم','follow','متابعة','operate','تشغيل','scan','مسح','request','تقديم طلب','execute','تنفيذ','fleet','إدارة الباصات','contact','تواصل','transfer','تحويل','decide','قرار','link','ربط','students','الطلاب الحاليون'),
     'scopes', jsonb_build_object('own','سجلاته فقط','assigned','المعلمون المسندون','branch','فروعه','org','المؤسسة كاملة'),
-    'locked', jsonb_build_array('��دارة المستخدمين والأدوار والدعوات (للمالك وحده)','الإعداد الأكاديمي والجدول (لمدير المدرسة)','سجلات الطلاب وأولياء الأمور خارج الأقسام أعلاه','التقييم الذاتي والاطلاع على تقييم الشخص نفسه (لا يُمنح لأحد)'))
+    'locked', jsonb_build_array('إدارة المستخدمين والأدوار والدعوات (للمالك وحده)','الإعداد الأكاديمي والجدول (لمدير المدرسة)','سجلات الطلاب وأولياء الأمور خارج الأقسام أعلاه','التقييم الذاتي والاطلاع على تقييم الشخص نفسه (لا يُمنح لأحد)'))
 $$;
 
 -- ===== monthly cycle settings =====
@@ -207,7 +207,7 @@ end $$;
 create or replace function public.cv_save(_id uuid, _teacher uuid, _date date, _lesson text, _scores jsonb, _notes jsonb, _summary text, _submit boolean) returns uuid language plpgsql security definer set search_path=public as $$
 declare v cv_visits; k text; s int; _school uuid;
 begin
-  if auth.uid() is null then raise exception 'غير مصرح'; end if;
+  if auth.uid() is null then raise exception 'غير ��صرح'; end if;
   if not _cv_can_eval(_teacher) then raise exception 'لا تملك صلاحية تقييم هذا المعلم'; end if;
   select school_id into _school from teachers where id=_teacher;
   if _date is null or _date > (now() at time zone 'Asia/Riyadh')::date then raise exception 'تاريخ الزيارة غير صالح'; end if;

@@ -339,7 +339,7 @@ begin
     end if;
     update hr_decisions set status='cancelled', cancelled_by=auth.uid(), cancelled_at=now(), cancel_reason=btrim(_reason), rev=rev+1 where id=_id;
     perform _hr_log(d.org_id,'decision',_id,'cancel',null,null,_reason);
-  else raise exception 'إجراء غير معروف'; end if;
+  else raise exception 'إ��راء غير معروف'; end if;
 end $$;
 
 -- ===== advances =====

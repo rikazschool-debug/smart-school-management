@@ -127,7 +127,7 @@ export function LetterPanel({ id, onClose, self }: { id: string; onClose: () => 
         </div>
       )}
       {l.events && l.events.length > 0 && <details><summary className="cursor-pointer text-muted-foreground">{t("hr.lv.log")}</summary>
-        <ul className="mt-1 space-y-0.5 text-xs">{l.events.map((e, i) => <li key={i}><bdi dir="ltr">{dt(e.at)}</bdi> · {e.by} �� {t(EVENT[e.action] ?? e.action)}{e.reason ? ` — ${e.reason}` : ""}</li>)}</ul></details>}
+        <ul className="mt-1 space-y-0.5 text-xs">{l.events.map((e, i) => <li key={i}><bdi dir="ltr">{dt(e.at)}</bdi> · {e.by} · {t(EVENT[e.action] ?? e.action)}{e.reason ? ` — ${e.reason}` : ""}</li>)}</ul></details>}
     </section>
   );
 }

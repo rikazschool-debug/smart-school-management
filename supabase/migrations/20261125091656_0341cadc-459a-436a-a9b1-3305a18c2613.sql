@@ -49,7 +49,7 @@ begin
     if coalesce((r->>'all_schools_only')::boolean, false) and sch is not null then raise exception '% متاح فقط لمفاتيح جميع المدارس', r->>'label'; end if;
     cat := array(select f->>'k' from jsonb_array_elements(r->'fields') f);
     fl := array(select distinct x2 from jsonb_array_elements_text(coalesce(e.value->'fields', '[]')) x2);
-    if exists (select 1 from unnest(fl) y where not y = any(cat)) then raise exception 'حقل غير معروف في %', r->>'label'; end if;
+    if exists (select 1 from unnest(fl) y where not y = any(cat)) then raise exception 'حقل ��ير معروف في %', r->>'label'; end if;
     okw := array(select f->>'k' from jsonb_array_elements(r->'fields') f where coalesce((f->>'c')::boolean, false) or coalesce((f->>'u')::boolean, false));
     wf := array(select distinct x2 from jsonb_array_elements_text(coalesce(e.value->'write_fields', '[]')) x2);
     if exists (select 1 from unnest(wf) y where not y = any(okw)) then raise exception 'حقل كتابة غير مسموح في %', r->>'label'; end if;

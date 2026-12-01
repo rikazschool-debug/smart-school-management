@@ -237,7 +237,7 @@ declare g sv4_programs; u uuid:=coalesce(_user,auth.uid()); mgr boolean; self bo
  elsif _action='register' then if g.status<>'open' then raise exception 'التسجيل متاح عند فتح البرنامج فقط'; end if; if cur.status='registered' then raise exception 'مسجل بالفعل؛ لا يتكرر التسجيل'; end if; st:='registered';
  elsif _action='excuse' then if cur.id is null or cur.status not in ('nominated','registered') or length(trim(coalesce(_reason,'')))<3 then raise exception 'الاعتذار يحتاج سببًا لتسجيل قائم'; end if; st:='excused';
  elsif _action='cancel' then if not mgr or cur.id is null or length(trim(coalesce(_reason,'')))<5 then raise exception 'إلغاء التسجيل لإدارة البرنامج بسبب'; end if; st:='cancelled';
- else raise exception 'إجراء غير صالح'; end if;
+ else raise exception 'إجراء غي�� صالح'; end if;
  insert into sv4_enrollments(program_id,user_id,status,reason) values(_program,u,st,nullif(trim(_reason),'')) on conflict(program_id,user_id) do update set status=excluded.status,reason=excluded.reason,actor=auth.uid(),at=now();
  perform private._sv_ev(g.org_id,g.school_id,'sv4_program',_program,'enroll_'||_action,jsonb_build_object('user',u,'reason',_reason)); end $$;
 create or replace function private.sv4_attend(_session uuid, _user uuid, _status text) returns void language plpgsql security definer set search_path=public as $$
@@ -281,7 +281,7 @@ declare g sv4_programs; f sv_forms; a jsonb; m text[]; nid uuid; begin select * 
 exception when unique_violation then raise exception 'سجّلت هذا التقييم من قبل'; end $$;
 create or replace function private.sv4_feedback_summary(_program uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare g sv4_programs; res jsonb:='[]'; k text; f sv_forms; n int; att int; begin select * into g from sv4_programs where id=_program;
- if g.id is null or not private._sv4_prog_manage(g.school_id) then raise exception 'ملخص الت��ييم لإدارة البرنامج'; end if;
+ if g.id is null or not private._sv4_prog_manage(g.school_id) then raise exception 'ملخص التقييم لإدارة البرنامج'; end if;
  select count(distinct x.user_id) into att from sv4_attendance x join sv4_sessions s on s.id=x.session_id where s.program_id=_program and x.status='present';
  foreach k in array array['program_eval','trainer_eval'] loop
   select count(*) into n from sv4_feedback where program_id=_program and kind=k;

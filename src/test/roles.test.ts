@@ -198,7 +198,7 @@ describe("staff directory", () => {
   });
   it("uses the unified menu label without granting the unified HR directory", () => {
     for (const role of ALL) {
-      expect(teachersLabel(role)).toBe(role === "teacher" ? "الكادر التعليمي" : "الكادر التعليمي والإداري");
+      expect(teachersLabel(role)).toBe(role === "teacher" ? "الكادر التعليم��" : "الكادر التعليمي والإداري");
     }
     expect(seesStaffDirectory("vice_principal")).toBe(false);
     expect(seesStaffDirectory("teacher")).toBe(false);
