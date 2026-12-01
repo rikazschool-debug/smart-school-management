@@ -57,7 +57,7 @@ begin
   select * into ty from academic_years where id=pi.to_year_id;
   select * into sec from sections where id=_section;
   if sec.id is null or sec.year_id<>pi.to_year_id or sec.school_id<>pi.school_id then raise exception 'اختر شعبة من العام الجديد'; end if;
-  if sec.grade_id<>pi.to_grade_id then raise exception 'الشعبة لا تطابق صف ال��الب'; end if;
+  if sec.grade_id<>pi.to_grade_id then raise exception 'الشعبة لا تطابق صف الطالب'; end if;
   insert into enrollments(school_id, student_id, section_id, year_id, start_date, status)
     values (pi.school_id, pi.student_id, sec.id, pi.to_year_id, greatest(school_today(), ty.start_date), 'active') returning id into new_e;
   update promo_items set to_section_id=sec.id, to_enrollment_id=new_e where id=pi.id;

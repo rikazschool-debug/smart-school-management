@@ -309,7 +309,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 - القائمة المشتركة (CrudTable) أصبحت: بحث وفلاتر على الخادم (count exact + range)، ترقيم 25، إعادة الصفحة للبداية عند أي تغيير، مفتاح استعلام يحمل كل المعاملات (لا يستبدل طلب قديم نتيجة أحدث)، شرائح الفلاتر النشطة و«مسح الفلاتر»، حالتان فارغتان مختلفتان، بطاقات على الهاتف ولوحة فلاتر سفلية بعدد الفلاتر النشطة، وتصدير Excel/PDF في موضع ثابت.
   طُبق تلقائيًا على: الطلاب (حالة/جنس/شعبة)، المعلمون (قسم/حالة)، أولياء الأمور، الإعداد الأكاديمي، المقررات.
   لم يُعمم بعد: الجدول، البدلاء، المستخدمون والدعوات، الفصول الرقمية، التعاميم (شاشات مخصصة خارج CrudTable).
-- الاستيراد: قالبا XLSX (بيانات + تعليمات)، رفع، تحقق (مطلوب، صي��ة ��لتاريخ، الجنس، البريد، تكرار داخل الملف ومع الموجود، الشعبة في السنة الحالية، القسم)، معاينة، استيراد صف بصف عبر العميل المقيد بـRLS، تسكين يخضع للسعة، ��قرير نتائج XLSX. ملف المعلم لا ينشئ دورًا أو دعوة.
+- الاستيراد: قالبا XLSX (بيانات + تعليمات)، رفع، تحقق (مطلوب، صي��ة ��لتاريخ، الجنس، البريد، تكرار داخل الملف ومع الموجود، الشعبة في السنة الحالية، القسم)، معاينة، استيراد صف بصف عبر العميل المقيد بـRLS، تسكين يخضع للسعة، تقرير نتائج XLSX. ملف المعلم لا ينشئ دورًا أو دعوة.
 - التصدير: XLSX حقيقي (RTL، رأس بالعنوان والجهة والتاريخ والفلاتر، حماية الصيغ) وتقرير PDF عربي مستقل (رؤوس متكررة، أرقام صفحات، التفاف) عبر «حفظ كـPDF» في المتصفح؛ يصدّر كل النتائج المطابقة لا الصفحة فقط.
 - اختبار المتصفح (بيانات معزولة): 19/20 للطلاب (36 صفًا: 32 ناجح/4 مرفوض بأسباب، إعادة الاستيراد = 0 صالح، ترقيم، بحث، فلتر الشعبة، مسح، XLSX مفلتر ومفتوح، تقرير PDF، الهاتف)، والمعلمون (تكرار البريد بلا حساسية حالة، قسم غير موجود، تقرير PDF مقروء). البند الفاشل كان صيغة Excel حقيقية في ملف الاختبار (تُقرأ قيمتها)؛ حماية النص المكتوب مختبرة بوحدة.
 - اختبارات وحدة: 19/19 (import-export.test.ts).
@@ -459,7 +459,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - Not tested yet: export files opened, file upload in browser, platform admin view in browser.
 
 ### Support tickets — phase 2 (Nov 3)
-- Built: assign/unassign to a person (people picker, org staff only, suspended/outside refused), owner-only branch transfer with required reason (from/to branch, actor kept; old branch and old assignee lose access), information requests (asked person — staff, or student/guardian of the ticket's branch — sees only the question in «طلبات ال��فادة» and answers once), private notes bound to one recipient at writing time, team notes (managers + current assignee), owner escalation to platform support as a new linked ticket with only the text the owner writes. Internal steps hidden from the requester; notifications carry no content.
+- Built: assign/unassign to a person (people picker, org staff only, suspended/outside refused), owner-only branch transfer with required reason (from/to branch, actor kept; old branch and old assignee lose access), information requests (asked person — staff, or student/guardian of the ticket's branch — sees only the question in «طلبات الإفادة» and answers once), private notes bound to one recipient at writing time, team notes (managers + current assignee), owner escalation to platform support as a new linked ticket with only the text the owner writes. Internal steps hidden from the requester; notifications carry no content.
 - Tested: scripts/support2-e2e.ts 17/17 (two orgs, two branches; phase 1 still 17/17). Browser: demo principal adds team note + asks demo student → student answers on phone width (no horizontal scroll, ticket text not shown, opening ticket refused) → requester sees no internal items → principal sees the answer.
 - Not tested in browser: branch transfer and escalation screens (server-tested only), platform admin view.
 
@@ -779,7 +779,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 ## B3.11 — ساعات عمل الدعم (prompt-185)
 - إجازات بالاسم والتاريخ لكل الفروع أو لفرع واحد؛ أيامها لا تُحتسب في موعد الرد والحل؛ لا تُكرر الإجازة نفسها.
 - ساعات خاصة لفرع أو لقسم داخل فرع؛ التذكرة تتبع قسمها ثم فرعها ثم الساعات العامة.
-- «طلب معلومات» (إيقاف المهلة) يتطلب سببًا يظهر في التذكرة ويُسجّل، ويُمسح عند الاستئناف.
+- «طلب معلومات» (إيق��ف المهلة) يتطلب سببًا يظهر في التذكرة ويُسجّل، ويُمسح عند الاستئناف.
 - support9-e2e 19/19؛ رجعي: support3 14/14 (أُصلح خطوة إسناد قديمة لفرع آخر صارت تتطلب المالك)، support4 10/10، support2 18/18؛ المتصفح: المالك أضاف ساعات فرع وإجازة، والمدير على الجوال أوقف تذكرة بسبب ظهر فيها.
 
 ## B3.12 — القبول الشامل (prompt-186، 7 نوفمبر 2026، النسخة التجريبية فقط)
@@ -860,7 +860,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - اختبار من داخل النظام (EV-2611-B6172B، حُذف بعده): استلام ثم قبول → أُرسلت رسالة القبول فقط (accepted)، الاستلام superseded، إعادة التشغيل لم ترسل شيئًا، تكرار القبول رُفض؛ السجل: notify sent/superseded.
 
 ## 2026-11-08 — إدارة الأشخاص P1–P2
-- تصنيفات وظيفية للمؤسسة (hr_job_categories) على تعيينات الموارد البشرية؛ لا ت��نح دورًا أو صلاحية. الاسم المعروض لكل الفئات بفرادة على مستوى المؤسسة (person_display_names). people1-e2e 28/28؛ فحص متصفح لمالك المجموعة (التصنيفات، معاينة الأسما��) بلا أخطاء.
+- تصنيفات وظيفية للمؤسسة (hr_job_categories) على تعيينات الموارد البشرية؛ لا ت��نح دورًا أو صلاحية. الاسم المعروض لكل الفئات بفرادة على مستوى المؤسسة (person_display_names). people1-e2e 28/28؛ فحص متصفح لمالك المجموعة (التصنيفات، معاينة الأسماء) بلا أخطاء.
 
 ## 2026-11-08 — إدارة الأشخاص الدفعة 1 (الإغلاق)
 - الربط: الاسم المعروض يتوحد فقط بالحساب الموثق نفسه؛ تطابق رقم الهوية دون ربط يوقف الحفظ للمراجعة. people1-e2e 28/28.
@@ -975,7 +975,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - Codes from WATI conversations/query linked by the owner (staff code → login, team code → branch); perms wa_inbox.mine / wa_inbox.branch; unlinked = owner only; server checks on list/messages/media/reply + fresh sync before send. scripts/wa-assign-e2e.ts 17/17 (two branches, real WATI sync, simulated move then real re-sync).
 
 ## 2026-11-11 — WhatsApp «تحويل المحادثة»
-- scripts/wa-transfer-e2e.ts 25/25. Real WATI transfer on test chat 966570567341 (owner session, from the screen): first attempt failed with WATI 5006 «Assignee Not Found» (lower-cased email) and kept the assignment; after fix, transfer to محمد رفعت ابراهيم confirmed by WATI re-read; then restored to the original WATI bot assignee and verified. Team transfer not exercised live (no team names recorded yet).
+- scripts/wa-transfer-e2e.ts 25/25. Real WATI transfer on test chat 966570567341 (owner session, from the screen): first attempt failed with WATI 5006 «Assignee Not Found» (lower-cased email) and kept the assignment; after fix, transfer to محمد رفعت ابرا��يم confirmed by WATI re-read; then restored to the original WATI bot assignee and verified. Team transfer not exercised live (no team names recorded yet).
 
 - 2026-11-11: transfer of a Solved WATI chat failed with 5007. waTransfer now reopens (status open) and retries once; verified on test chat 966570567341 (solved → 5007 → open → assign 200 → re-read assignee matched), then restored to open + Bot.
 
@@ -1448,7 +1448,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - المدقق ينبّه أن المستخدم المسجّل يستطيع استدعاء الدوال الجديدة؛ ذلك لازم لقواعد القراءة، ولا تُرجع إلا معرّفات يراها المستخدم أصلًا.
 ## 2026-11-28 — فحص إصدار VPS بعد تحديثات Lovable
 - نقطة المراجعة: `938bb2f0f140c132fd503bee104744463d00064b` مقابل إصدار الإنتاج `42a1fe3ba443b658a330086574694b1a5b427ee6` (130 commit، 536 ملفًا، 146 ملف ترحيل جديدًا قبل إصلاحات هذه المراجعة). لا تعديل لملفات الترحيلات القديمة أو سجلها.
-- سبب فشل GitHub المثبت: سجل أحداث الأتمتة يحتوي أربعة أحداث موجودة في السحابة ولم تُسجّل إضافتها في ترحيلة؛ أضيفت ترحيلة أمامية صريحة قابلة لإعادة المحاولة، بترتيب معلن قبل أول اعتماد عليها. لا تغيير على السحابة.
+- سبب فشل GitHub المثبت: سجل أحداث الأتمتة يحتوي أربعة أحداث موجودة في السحابة ولم تُسجّل إضافتها في ترحيلة؛ أضيفت ترحيلة أمامية صريحة قابلة لإعادة المحاولة، بترتيب معلن قبل أول ��عتماد عليها. لا تغيير على السحابة.
 - عُزلت ترحيلة تنظيف اختبارات لمرة واحدة `20261128081647` عن VPS؛ بقي ملفها الأصلي كما هو، واستُخرجت تعليمات البنية والحماية الست فقط في ترحيلة مشتركة جديدة، مع تحقق البصمات وتطابق شجرة SQL. لا تنفيذ لحذف بيانات الاختبار على الإنتاج، ولا بيانات اصطناعية لإخفاء فشل الحماية.
 - عامل ملفات الأتمتة في VPS يُهيّأ بعنوان الإنتاج الداخلي، بسر مستقل جديد عند غيابه فقط. لا نسخ لأسرار أو وجهات Lovable. إرسال الأتمتة يبقى خلف بوابتَي التفعيل؛ لا قواعد نشطة ولا تفريغ طوابير قديمة. لا نسخ للجدولة اليدوية كل دقيقة من السحابة.
 - بيئة الفحص المعزولة صارت تمثّل إعداد Vault وpgsodium ومسار البحث المثبتين في البيئتين، بمفتاح مؤقت مستقل داخل tmpfs، دون قراءة أو نسخ مفتاح حي. أُضيف مساعد اختبار cleanup-policy المحدد فقط إلى صورة التحقق.

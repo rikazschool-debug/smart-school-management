@@ -191,7 +191,7 @@ end $$;
 create or replace function public.hr_perm_decide(_id uuid, _rev int, _decision text, _reason text default null) returns void language plpgsql security definer set search_path=public as $$
 declare r hr_perm_requests; stg text;
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يل��م تسجيل الدخول'; end if;
   if _decision not in ('approve','reject') then raise exception 'قرار غير ص��يح'; end if;
   select * into r from hr_perm_requests where id=_id;
   if not found then raise exception 'غير موجود أو غير مصرح'; end if;
@@ -447,7 +447,7 @@ begin
       into rows, tot from hr_perm_requests r join hr_employees e on e.id=r.employee_id
       where r.org_id=_org and _hr_lv_ok(e.id,'view') and (sch is null or _hr_emp_school(e.id)=sch) and (st is null or r.status=st)
         and (fr is null or r.date_to >= fr) and (t is null or r.date_from <= t);
-    note := 'الاستئذان لا يغيّر الراتب ولا رصيد الإجازات دون سياسة معتمدة. الخروج المبكر والغياب بلا دقائق محسوبة ��عدم ربطهما بوردية.';
+    note := 'الاستئذان لا يغيّر الراتب ولا رصيد الإجازات دون سياسة معتمدة. الخروج المبكر والغياب بلا دقائق محسوبة لعدم ربطهما بوردية.';
   when 'R28' then
     cols := '["الموظف","المبلغ","الأقساط","قيمة القسط","الحالة","الصرف","المسدد","المتبقي"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.full_name,a.amount,a.installments,a.installment_amount,a.status,coalesce(a.payment_status,'—'),x.paid,x.left_) order by a.requested_at desc),'[]'),

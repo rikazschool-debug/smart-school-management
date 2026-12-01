@@ -40,7 +40,7 @@ async def main():
                     return await p.locator("body").inner_text()
             g = await pick(p, "ولي الأمر"); g = await menu() if mobile else g
             check(f"{tag}: as guardian, no staff menu (duties) and no people tools", "المناوبات" not in g, g[:300])
-            tch = await pick(p, "المع��م"); tch = await menu() if mobile else tch
+            tch = await pick(p, "المعلم"); tch = await menu() if mobile else tch
             check(f"{tag}: switching to teacher shows the staff menu", "المناوبات" in tch, tch[:300])
             g2 = await pick(p, "ولي الأمر"); g2 = await menu() if mobile else g2
             check(f"{tag}: back to guardian clears staff items (no stale screen)", "المناوبات" not in g2, g2[:300])

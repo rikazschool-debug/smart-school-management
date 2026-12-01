@@ -79,7 +79,7 @@ CREATE OR REPLACE FUNCTION public.mt_bus_set_responsible(_bus uuid, _user uuid)
 AS $f$
 declare b mt_buses; begin
  select * into b from mt_buses where id=_bus;
- if b.id is null or not is_org_owner(b.org_id) then raise exception 'تحديد ��سؤ��ل المركبة لمدير النظام فقط' using errcode='42501'; end if;
+ if b.id is null or not is_org_owner(b.org_id) then raise exception 'تحديد مسؤول المركبة لمدير النظام فقط' using errcode='42501'; end if;
  if _user is not null and not _resp_staff_ok(b.org_id, b.school_id, _user) then raise exception 'المسؤول يجب أن يكون موظفًا نشطًا في مدرسة المركبة'; end if;
  update mt_buses set responsible_user=_user, updated_at=now() where id=_bus;
  insert into mt_bus_events(bus_id, actor, action, before, after, note) values (_bus, auth.uid(), 'responsible', jsonb_build_object('user',b.responsible_user), jsonb_build_object('user',_user), null);

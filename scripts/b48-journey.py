@@ -109,7 +109,7 @@ async def main():
         await g1.goto(B + "/app/family-visits"); await g1.wait_for_timeout(4000)
         gt = await g1.locator("main").inner_text()
         await g1.screenshot(path=SH + "b4_guardian.png")
-        check("B5 guardian sees the visit as completed", "مكتملة" in gt or "ح��ر" in gt, gt[:400])
+        check("B5 guardian sees the visit as completed", "مكتملة" in gt or "حضر" in gt, gt[:400])
 
         # ---- C. calendar on phone ----
         await h1.goto(B + "/app/admin/calendar"); await h1.wait_for_timeout(4500)

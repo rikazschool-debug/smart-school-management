@@ -704,7 +704,7 @@ declare f evt_forms; clean jsonb; aud text; begin
   if not exists(select 1 from jsonb_array_elements(clean) x where x->>'role' = 'name' and x->>'audience' in ('all','external')) and aud <> 'internal' then
     raise exception 'اربط حقلًا بـ«اسم المشارك» يظهر للخارجيين قبل النشر'; end if;
   if aud <> 'internal' and not exists(select 1 from jsonb_array_elements(clean) x where x->>'role' = 'phone' and x->>'required' = 'true' and x->>'audience' in ('all','external')) then
-    raise exception 'اربط حقل جوال إلزاميًا بـ«جوال التواصل» يظهر للخارجيين قبل النشر'; end if;
+    raise exception 'اربط حقل جوال إلزاميًا بـ«جوال ال��واصل» يظهر للخارجيين قبل النشر'; end if;
   if f.version > 0 and (select fields from evt_form_versions where form_id=f.id and version=f.version) = clean then raise exception 'لا تغييرات منذ آخر إصدار منشور'; end if;
   update evt_forms set version=version+1, updated_at=now() where id=f.id returning * into f;
   insert into evt_form_versions(form_id, version, fields, published_by) values (f.id, f.version, clean, auth.uid());

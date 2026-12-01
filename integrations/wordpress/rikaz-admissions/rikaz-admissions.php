@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: ركاز — مزامنة طلبات التسجيل
- * Description: يرسل طلبات التسجيل المحفوظة (almalki_registration) إلى قسم «القبول والتسجيل» في ركاز بتوقيع سري، مع قائمة انتظار وإعادة محاولة ومنع التكرار. لا يغيّر النموذج أو البريد أو فتح واتساب.
+ * Description: يرسل طلبات التسجيل المحفوظة (almalki_registration) إلى قسم «القبول والتسجيل» في ركاز بتوقيع سري، مع قائمة انتظار وإعاد�� محاولة ومنع التكرار. لا يغيّر النموذج أو البريد أو فتح واتساب.
  * Version: 1.1.0
  * Requires at least: 5.6
  * Requires PHP: 7.4
@@ -209,7 +209,7 @@ function rikaz_adm_page() {
 		wp_nonce_field( 'rikaz_adm_save' );
 		echo '<table class="form-table"><tr><th>عنوان الاستقبال في ركاز</th><td><input class="regular-text ltr" dir="ltr" name="endpoint" value="' . esc_attr( $s['endpoint'] ) . '" placeholder="https://…/api/public/admissions/wordpress"></td></tr>';
 		echo '<tr><th>معرّف الربط</th><td><input class="regular-text ltr" dir="ltr" name="source" value="' . esc_attr( $s['source'] ) . '"></td></tr>';
-		echo '<tr><th>المفتاح السري</th><td><input type="password" autocomplete="new-password" class="regular-text ltr" dir="ltr" name="secret" value="" placeholder="' . ( $s['secret'] ? esc_attr( '•••• ' . substr( $s['secret'], -4 ) . ' (مح��وظ — اتركه فارغًا للإبقاء)' ) : 'الصقه من ركاز' ) . '"></td></tr>';
+		echo '<tr><th>المفتاح السري</th><td><input type="password" autocomplete="new-password" class="regular-text ltr" dir="ltr" name="secret" value="" placeholder="' . ( $s['secret'] ? esc_attr( '•••• ' . substr( $s['secret'], -4 ) . ' (محفوظ — اتركه فارغًا للإبقاء)' ) : 'الصقه من ركاز' ) . '"></td></tr>';
 		echo '<tr><th>عام التقديم</th><td><input class="regular-text" name="year" value="' . esc_attr( $s['year'] ) . '" placeholder="مثال 1448"><p class="description">يُستخدم في القالب المعدّل لمنع التكرار داخل العام نفسه فقط.</p></td></tr></table>';
 		echo '<p><label><input type="checkbox" name="enabled" value="1" ' . checked( ! empty( $s['enabled'] ), true, false ) . '> تفعيل إرسال الطلبات الجديدة فقط من وقت الاعتماد. لا تُرسل الطلبات القديمة أو تُغيّر الصفحة والبريد الحاليان.</label></p>';
 		submit_button( 'حفظ' );

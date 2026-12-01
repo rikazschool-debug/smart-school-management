@@ -300,7 +300,7 @@ begin
   if c.in_force is null then update hr_contracts set status='pending' where id=c.id; end if;
   perform _hr_log(c.org_id,'contract',c.id,'issue',null,jsonb_build_object('version',v.version,'self_owner',v.created_by=auth.uid()),_reason);
   if e.user_id is not null then
-    perform _notify(e.user_id, c.school_id, 'hr', 'عقد بانتظار إقرارك', 'العقد '||c.contract_no||' (��لإصدار '||v.version||') بانتظار قبولك أو رفضك.', '/app/my-employment', 'hr-c-issue:'||v.id);
+    perform _notify(e.user_id, c.school_id, 'hr', 'عقد بانتظار إقرارك', 'العقد '||c.contract_no||' (الإصدار '||v.version||') بانتظار قبولك أو رفضك.', '/app/my-employment', 'hr-c-issue:'||v.id);
   end if;
 end $$;
 

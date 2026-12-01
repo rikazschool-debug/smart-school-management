@@ -55,7 +55,7 @@ check("14 stale revision refused (concurrent edits)", !!stale.error);
 const ev = (await admin.from("support_events").select("action").eq("ticket_id", T)).data ?? [];
 check("15 timeline keeps created/assign/transfer/resolve/close", ["created", "assign", "transfer", "resolve", "close"].every((a) => ev.some((e: any) => e.action === a)), ev.map((e: any) => e.action));
 // unassigned queue + summary
-const o2 = await owner.rpc("support_open", { _school: S3, _title: "طلب بلا مسؤول", _body: "ينتظر من يستلمه", _client_key: crypto.randomUUID() });
+const o2 = await owner.rpc("support_open", { _school: S3, _title: "طلب بلا ��سؤول", _body: "ينتظر من يستلمه", _client_key: crypto.randomUUID() });
 const sm = (await owner.rpc("support_summary", { _school: null })).data as any;
 const un = await owner.rpc("support_list", { _box: "manage", _status: "unassigned" });
 check("16 unassigned ticket counted and filtered", sm?.unassigned >= 1 && ((un.data ?? []) as any[]).some((r) => r.id === o2.data) && sm.resolved >= 1, sm);

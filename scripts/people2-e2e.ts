@@ -88,7 +88,7 @@ try {
   check("notes tables unreadable directly", ((await pA.c.from("pp_notes" as any).select("id")).data ?? []).length === 0);
 
   // ---------- tags
-  check("principal cannot manage tag dictionary", denied(await pA.c.rpc("pp_tag_save", { _org: org, _id: null, _name: "��تميز", _color: "green", _kinds: ["teacher"], _active: true })));
+  check("principal cannot manage tag dictionary", denied(await pA.c.rpc("pp_tag_save", { _org: org, _id: null, _name: "متميز", _color: "green", _kinds: ["teacher"], _active: true })));
   const tag = (await owner.c.rpc("pp_tag_save", { _org: org, _id: null, _name: "متميز", _color: "green", _kinds: ["teacher", "student"], _active: true })).data;
   const tagG = (await owner.c.rpc("pp_tag_save", { _org: org, _id: null, _name: "متابعة", _color: "amber", _kinds: ["guardian"], _active: true })).data;
   check("duplicate tag name refused", denied(await owner.c.rpc("pp_tag_save", { _org: org, _id: null, _name: " متميز ", _color: "red", _kinds: ["teacher"], _active: true })));
