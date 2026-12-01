@@ -123,7 +123,7 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' && isset( $_POST['almalki_register_no
                 }
 
                 /* ---- Build WhatsApp URL ---- */
-                $wa_text  = "\u{1F393} *طلب ت��جيل جديد — مجموعة المالكي التعليمية*\n\n";
+                $wa_text  = "\u{1F393} *طلب تسجيل جديد — مجموعة المالكي التعليمية*\n\n";
                 $wa_text .= "\u{1F4CC} *المدرسة:* {$school}\n";
                 $wa_text .= "\u{1F464} *اسم الطالب:* {$student_name}\n";
                 $wa_text .= "\u{1F4DA} *المرحلة الدراسية:* {$grade}\n";
@@ -309,7 +309,7 @@ $post_school = $_POST['school'] ?? '';
 
 <!-- ══════════════════════════════════════════════════════
      قسم الشروط والمستندات
-══════════════════════════════════════════════════════ -->
+═════════════════════════════════════════════════��════ -->
 <section id="reg-conditions" dir="rtl" style="background:linear-gradient(180deg,#f0f4ff 0%,#fff 100%);padding:72px 0 80px;">
   <div class="container">
 
@@ -379,7 +379,7 @@ $post_school = $_POST['school'] ?? '';
               'اجتياز الطالب لاختبارات القبول والمقابلة الشخصية.',
               'توفر مقاعد شاغرة في المرحلة أو الصف المطلوب.',
               'الالتزام بسداد الرسوم الدراسية وفق الجداول المحددة.',
-              'تقديم جميع ال��ستندات المطلوبة بشكل كامل وصحيح.',
+              'تقديم جميع المستندات المطلوبة بشكل كامل وصحيح.',
             ] as $item): ?>
             <li style="display:flex;align-items:flex-start;gap:10px;font-size:.88rem;color:#374151;line-height:1.65;">
               <span style="width:20px;height:20px;border-radius:50%;background:#c1b678;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.65rem;flex-shrink:0;margin-top:2px;">✓</span>

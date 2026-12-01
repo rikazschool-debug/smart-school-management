@@ -35,7 +35,7 @@ try {
   await asg(apr.id, R("معتمد مالي"));
   const get = async (cl: any, id: string) => (await cl.rpc("pc_need_get", { _id: id })) as any;
   const act = async (cl: any, id: string, action: string, reason: string | null = null, u: string | null = null) => cl.rpc("pc_need_action", { _id: id, _action: action, _rev: (await get(owner.c, id)).data.rev, _reason: reason, _user: u });
-  const lines = [{ description: "أقلام", qty: 10, unit_price: 2 }, { description: "دف��تر", qty: 5, unit_price: 10 }];
+  const lines = [{ description: "أقلام", qty: 10, unit_price: 2 }, { description: "دفاتر", qty: 5, unit_price: 10 }];
 
   const tNo = await tch.c.rpc("pc_need_save", { _org: org, _id: null, _d: { school_id: A, purpose: "احتياج قرطاسية", lines }, _rev: 0, _key: k() });
   const n1 = await pri.c.rpc("pc_need_save", { _org: org, _id: null, _d: { school_id: A, purpose: "احتياج قرطاسية", lines }, _rev: 0, _key: k() });

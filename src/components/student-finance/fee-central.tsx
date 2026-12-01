@@ -17,7 +17,7 @@ export function FeeCentral({ org, initialSchool = "", initialYear = "", section 
     <div className="max-w-md space-y-2"><label htmlFor="fc-school" className="text-sm font-semibold">المدرسة</label>
       <select id="fc-school" className={selectCls("w-full")} value={school} onChange={(e) => setSchool(e.target.value)}><option value="">اختر المدرسة</option>{(schools.data ?? []).map((s) => <option key={s["id"]} value={s["id"]}>{s["name"]}</option>)}</select></div>
     {picked ? <>
-      <p className="rounded-xl border border-primary/30 bg-primary/5 p-3 text-sm">التهيئة تُحفظ على: <b>{picked["name"]}</b> والعام الظاهر أدناه.</p>
+      <p className="rounded-xl border border-primary/30 bg-primary/5 p-3 text-sm">التهيئة تُحفظ على: <b>{picked["name"]}</b> وا��عام الظاهر أدناه.</p>
       <FeeSetup key={school} schoolId={school} schoolName={String(picked["name"])} initialYear={school === initialSchool ? initialYear : ""} section={section} />
     </> : <p className="rounded-xl border bg-card p-6 text-center text-sm text-muted-foreground">اختر المدرسة لعرض تهيئة الرسوم والنقل والخصومات.</p>}
   </div>;

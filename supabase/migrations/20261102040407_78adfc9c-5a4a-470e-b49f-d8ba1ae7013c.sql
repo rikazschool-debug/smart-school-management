@@ -81,7 +81,7 @@ begin
   if r.id is null or not public.att_approver(r.school_id) then raise exception 'اعتماد التفويض للمخولين فقط'; end if;
   if r.delegate_mode <> 'one_time' or r.delegate_status <> 'pending' then raise exception 'لا يوجد تفويض بانتظار القرار'; end if;
   if r.status in ('handed_over','cancelled','rejected') then raise exception 'الطلب مغلق'; end if;
-  if not _approve and coalesce(trim(_note),'')='' then raise exception 'سبب رفض التفويض مطلوب'; end if;
+  if not _approve and coalesce(trim(_note),'')='' then raise exception 'سبب رف�� التفويض مطلوب'; end if;
   update pickup_requests set delegate_status=case when _approve then 'approved' else 'rejected' end, delegate_decided_by=auth.uid(), delegate_decided_at=now(), delegate_note=_note, updated_at=now() where id=_id;
   perform public._att_event(r.school_id, 'pickup', _id, case when _approve then 'delegate_approve' else 'delegate_reject' end, null, null, _note);
   perform public._notify(r.requested_by, r.school_id, 'pickup', case when _approve then 'اعتُمد التفويض' else 'رُفض التفويض' end, r.pickup_name || coalesce(' — ' || _note, ''), '/app/pickup', 'pickup-deldec:' || _id || ':' || extract(epoch from now())::bigint);

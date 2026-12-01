@@ -59,7 +59,7 @@ async function main() {
   for (const [u, role] of [[co, "counselor"], [t1, "teacher"], [t2, "teacher"], [s1, "student"], [g1, "guardian"], [pr, "principal"]] as const)
     must(await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: S, role }) as any, "member " + role);
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Riyadh" }).format(new Date());
-  const note = "صمّم ��مو��جًا يعمل دون توجيه من المعلم";
+  const note = "صمّم نموذجًا يعمل دون توجيه من المعلم";
   // teacher t1 teaches section A → can nominate; t2 cannot
   const p = (status: string, dom = ["creative"]) => ({ status, student_id: st[0].id, domains: dom, indicators: [{ domain: dom[0], note, date: today }], source: "teacher" });
   const n1 = await t1.c.rpc("gt_nom_save", { _school: S, _id: null, _rev: null, _p: p("draft") }); check("teacher saves draft", !n1.error, n1.error);

@@ -163,7 +163,7 @@ begin
    {"title":"البرنامج","fields":[{"key":"program_ref","label":"البرنامج","type":"text","required":true,"help":"يُعبّأ تلقائيًا من البرنامج."}]},
    {"title":"ملاءمة البرنامج","fields":[
      {"key":"q1","label":"ارتبط المحتوى باحتياجي المهني","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
-     {"key":"q4","label":"كانت أهداف ا��برنامج واضحة","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
+     {"key":"q4","label":"كانت أهداف البرنامج واضحة","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
      {"key":"q3","label":"كان الوقت كافيًا لما قُدّم","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]}]},
    {"title":"الممارسة والتطبيق","fields":[
      {"key":"q5","label":"أتاح البرنامج ممارسة أو تطبيقًا أثناء الجلسات","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
