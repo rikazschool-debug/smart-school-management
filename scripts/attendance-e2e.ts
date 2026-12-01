@@ -346,7 +346,7 @@ try {
   const ts = await sec.c.from("pickup_requests").update({ status: "ready" }).eq("id", r6).select("id");
   const st6 = (await admin.from("pickup_requests").select("status").eq("id", r6).single()).data!;
   check("browser cannot jump status to ready", (!!tg.error || !tg.data?.length) && (!!ts.error || !ts.data?.length) && st6.status === "approved", { tg: tg.error?.message, ts: ts.error?.message, st6 });
-  await gu.c.rpc("update_pickup_delegate", { _id: r6, _mode: "one_time", _person: null, _delegate: { ...D, name: "��خص بديل كامل" } });
+  await gu.c.rpc("update_pickup_delegate", { _id: r6, _mode: "one_time", _person: null, _delegate: { ...D, name: "شخص بديل كامل" } });
   const rs6 = (await admin.from("pickup_requests").select("delegate_locked_at,delegate_failed_attempts,delegate_status").eq("id", r6).single()).data!;
   check("new recipient resets lockout and needs new review", rs6.delegate_locked_at === null && rs6.delegate_failed_attempts === 0 && rs6.delegate_status === "pending", rs6);
   await vp.c.rpc("decide_pickup", { _id: r6, _approve: true, _note: null }); await vp.c.rpc("decide_delegate", { _id: r6, _approve: true, _note: null });

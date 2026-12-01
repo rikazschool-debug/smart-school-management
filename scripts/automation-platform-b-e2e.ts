@@ -55,7 +55,7 @@ try {
   const dsv = (ev: string) => vars.filter((v) => v.event_code === ev);
   check("fields are typed with lookups; no ID/phone/IBAN fields registered", ["national_id", "phone", "iban", "salary", "notes", "email"].every((k) => !vars.some((v) => v.event_code.startsWith("ds.") && v.key.includes(k))) && dsv("ds.student_accounts").filter((v) => v.lookup).length >= 5, dsv("ds.student_accounts").length);
   check("existing events got lookup lists for school/section/department/doc kind", vars.some((v) => v.event_code === "adm.task.overdue" && v.key === "school" && v.lookup === "schools") && vars.some((v) => v.event_code === "adm.doc.expiring" && v.key === "kind" && v.lookup === "org_doc_kinds"));
-  check("operator «ليس ضمن ال��ائمة» registered", (reg.operators as any[]).some((o) => o.code === "not_in"));
+  check("operator «ليس ضمن القائمة» registered", (reg.operators as any[]).some((o) => o.code === "not_in"));
 
   // ---------- 2. finance fixture through the real finance services ----------
   const mkYear = async (s: string, name: string, a: string, b: string, cur: boolean) => must(await owner.c.from("academic_years").insert({ school_id: s, name, start_date: a, end_date: b, is_current: cur }).select("id").single(), "year")!.id as string;

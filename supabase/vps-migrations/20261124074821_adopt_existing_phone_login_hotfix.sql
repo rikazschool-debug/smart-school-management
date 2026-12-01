@@ -203,7 +203,7 @@ BEGIN
     RAISE EXCEPTION 'جوال سعودي صحيح مطلوب لتغيير رقم الدخول' USING ERRCODE='22023';
   END IF;
   IF NEW.user_id IS DISTINCT FROM OLD.user_id THEN
-    RAISE EXCEPTION 'لا يمكن تغيير ارتباط الحساب مع تغيير الجوال' USING ERRCODE='22023';
+    RAISE EXCEPTION 'لا يمكن تغيير ارتباط الحساب مع تغيير الجو��ل' USING ERRCODE='22023';
   END IF;
   uid := OLD.user_id;
   -- A pending school account is not linked until first sign-in. Resolve it by

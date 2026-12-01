@@ -143,7 +143,7 @@ Since the homework/tests simplification, term gradebooks are a read-only adminis
 | Virtual room: start / mute / ask to unmute / remove & allow back / grant-revoke screen / end for all | organizer only | organizer only | organizer only | ✘ | organizer only | ✘ |
 | Virtual room: join, raise hand, request screen share, share after permission, leave | invited (not removed, active account) | same | same | same | same | ✘ |
 | Communication → «الاجتماعات» tab (virtual meetings from the same record) | ✔ own | ✔ own | ✔ own | ✔ own | ✔ own | tab hidden |
-| Branch counts (duties this week, uncovered slots, upcoming meetings, open decisions) | — | — | — | — | ✔ counts only | ✘ |
+| Branch counts (duties this week, uncovered slots, upcoming meetings, open decisions) | — | — | — | — | ��� counts only | ✘ |
 
 Virtual meetings (2026-11-02): tokens are minted on the server only after adm_live_join re-checks invitation, active membership in scope and live state; renewals re-check. Removal, suspension, screen-permission revocation, host mute and end are enforced at Agora (kicking rules) through the service-role queue adm_meeting_revocations. Restricted meetings give owner/principal no automatic access.
 
@@ -306,7 +306,7 @@ Request access: owner (all, no execution), requester, current assignee (lost on 
 Pending-branch applications: owner or settings at org scope only. Platform can pause the section (data kept).
 
 | الزيارات الصفية | المشرف: معلموه المسندون فقط · المدير/المالك: كل معلمي الفرع · الاعتماد/الإعادة بسبب: المدير/المالك · الوكيل ورئيس القسم والمعلم: لا وصول (المعلم لا يطّلع) |
-| نظام التقييم الشامل | المالك: كل فروع مؤسسته + النماذج · المدير: فرعه + التقييم الشهري (مع الدرجة والنسبة وسجل 12 شهرًا للموظف) + ملف المعلم · المشرف: الزيارات لمعلميه فقط · ولي الأمر: معلمو أبنائه الحاليون فقط · مالك المنصة: بمنح صريح مسجل لكل مؤسسة · الموظف/المعلم/الوكيل: لا يرى تقييمه ولا تقييمات زملائه |
+| نظام التقييم الشامل | المالك: كل فروع مؤسسته + النماذج · المدير: فرعه + التقييم الشهري (مع الدرجة والنسبة وسجل 12 شهرًا للموظف) + ملف المعلم · المشرف: الزيارات لمعلميه فقط · ولي الأمر: معلمو أبنائه الحاليون فقط · مالك المنصة: بمنح صريح مسجل لكل مؤسسة · الموظف/المعلم/الوكيل: لا ��رى تقييمه ولا تقييمات زملائه |
 
 
 ## نظام التقييم الشامل في شجرة الصلاحيات
@@ -513,7 +513,7 @@ A deny override removes even the base rule. Tests: scripts/identity-e2e.ts, iden
 - HR director (template «مدير إدارة الموارد البشرية», org scope): HR files view/create/edit/sensitive, leave/permission approval, payroll preparation, in every school; may sit in the central administration (no school). Created only by the owner. Cannot approve own leave.
 - Direct manager may be a named group-owner account (owner approves first, then a separate HR approver); nobody can be their own manager.
 
-- B14 (2026-11-09): المسؤول المباشر يُختار لكل صف في معاينة Excel (موظف نش��، حساب المالك، مدير ضمن الدفعة)؛ الخادم يرفض اختيار النفس ومؤسسة أخرى والملف غير النشط والحلقة الإدارية؛ صلاحية التعديل في الموارد البشرية مطلوبة. الإجازة: المسؤول المختار أولًا ثم الموارد. b14-e2e 20/20، b14-journey 19/19.
+- B14 (2026-11-09): المسؤول المباشر يُختار لكل صف في معاينة Excel (موظف نشط، حساب المالك، مدير ضمن الدفعة)؛ الخادم يرفض اختيار النفس ومؤسسة أخرى والملف غير النشط والحلقة الإدارية؛ صلاحية التعديل في الموارد البشرية مطلوبة. الإجازة: المسؤول المختار أولًا ثم الموارد. b14-e2e 20/20، b14-journey 19/19.
 
 ## Calls (Maqsam, perm section `calls`) — 2026-11-09
 | Action | Owner | Granted staff |
@@ -824,7 +824,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 | الاستعلام على «كل المدارس» أو الوثائق المركزية | مدير النظام، أو تفويض بلا قيد مدارس |
 | قراءة الدليل (au_sources) | عبر au_registry فقط وبالشروط نفسها؛ لا وصول مباشر للجدول |
 | الدوال الداخلية _au_ds/_au_srcp/_au_check_params/_sf_balances | لا أحد من المستخدمين (الخادم فقط) |
-| مصادر دليل التكاملات (ds.api.*، 33 مصدرًا) | كما في au_query؛ ويُشترط الإجراء الحقيقي لقسم المصدر في كل مدرسة (مثل meetings:organize، circulars:publish، gate:operate، وإلا view)؛ المصادر المركزية تتطلب تفويضًا يشمل البيان��ت المركزية؛ إيقاف القسم منصّيًا يُخفي البيانات |
+| مصادر دليل التكاملات (ds.api.*، 33 مصدرًا) | كما في au_query؛ ويُشترط الإجراء الحقيقي لقسم المصدر في كل مدرسة (مثل meetings:organize، circulars:publish، gate:operate، وإلا view)؛ المصادر المركزية تتطلب تفويضًا يشمل البيانات المركزية؛ إيقاف القسم منصّيًا يُخفي البيانات |
 | الدوال الداخلية _au_ds_api/_au_api_ctx/_au_api_extra/_au_ps_ok/_au_fin_guard | لا أحد من المستخدمين (الخادم فقط) |
 | الوثائق السرية للموظفين، الهوية، الجوال، الرواتب | غير متاحة في أي مصدر |
 

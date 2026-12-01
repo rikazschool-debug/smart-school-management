@@ -146,7 +146,7 @@ begin
   p := public.attendance_policy(_school, public.school_today());
   if p.id is null then p.org_id := public.school_org(_school); p.study_days := '{0,1,2,3,4}'; p.holidays := '{}'; p.extra_days := '{}';
     p.arrival_open := '06:30'; p.day_start := '07:00'; p.day_end := '13:00'; p.grace_minutes := 10; p.late_from := 'day_start';
-    p.absence_review_at := '09:00'; p.approver_roles := '{vice_principal,student_affairs}'; p.guardian_cancel_until := 'arrived'; p.notify_arrival := true; p.call_point := 'البوابة الرئيسي��'; end if;
+    p.absence_review_at := '09:00'; p.approver_roles := '{vice_principal,student_affairs}'; p.guardian_cancel_until := 'arrived'; p.notify_arrival := true; p.call_point := 'البوابة الرئيسية'; end if;
   return p;
 end $$;
 create or replace function public.att_approver(_school uuid) returns boolean language sql stable security definer set search_path=public as $$
@@ -464,7 +464,7 @@ begin
   if r.id is null or not public.att_gate(r.school_id) then raise exception 'التسليم للأمن والاستقبال أو الإدارة'; end if;
   if r.status='handed_over' then raise exception 'تم التسليم مسبقًا'; end if;
   if r.status='cancelled' then raise exception 'الطلب ملغى'; end if;
-  if r.status <> 'ready' then raise exception 'الطالب غير جاهز بعد'; end if;
+  if r.status <> 'ready' then raise exception 'ال��الب غير جاهز بعد'; end if;
   update pickup_requests set status='handed_over', handed_at=now(), handed_by=auth.uid(), updated_at=now() where id=_id;
   insert into gate_movements(school_id, student_id, date, kind, by_user, pickup_id, note) values (r.school_id, r.student_id, public.school_today(), 'out', auth.uid(), _id, 'سُلّم إلى ' || r.pickup_name);
   update call_queue set status='cancelled' where pickup_id=_id and status in ('queued','playing','failed');

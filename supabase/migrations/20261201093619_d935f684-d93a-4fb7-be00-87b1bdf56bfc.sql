@@ -146,7 +146,7 @@ BEGIN
  IF _grade IS NOT NULL AND _stage IS NULL THEN RAISE EXCEPTION 'اختر المرحلة قبل الصف'; END IF;
  IF _stage IS NOT NULL AND NOT EXISTS(SELECT 1 FROM school_year_stages x JOIN stages s ON s.id=x.stage_id WHERE x.school_id=_school AND x.year_id=_year AND x.stage_id=_stage AND s.school_id=_school) THEN RAISE EXCEPTION 'المرحلة غير مهيأة في المدرسة والعام المحددين'; END IF;
  IF _grade IS NOT NULL AND NOT EXISTS(SELECT 1 FROM school_year_grades x JOIN grades g ON g.id=x.grade_id WHERE x.school_id=_school AND x.year_id=_year AND x.grade_id=_grade AND g.stage_id=_stage AND g.school_id=_school) THEN RAISE EXCEPTION 'الصف لا يتبع المرحلة المختارة في المدرسة والعام المحددين'; END IF;
- IF _department IS NOT NULL AND NOT EXISTS(SELECT 1 FROM departments WHERE id=_department AND school_id=_school) THEN RAISE EXCEPTION 'القسم لا يتبع هذه المدرسة'; END IF;
+ IF _department IS NOT NULL AND NOT EXISTS(SELECT 1 FROM departments WHERE id=_department AND school_id=_school) THEN RAISE EXCEPTION 'القسم لا يتبع هذه ال��درسة'; END IF;
  IF _id IS NULL THEN
   INSERT INTO subjects(school_id,name,code,department_id) VALUES(_school,n,nullif(trim(coalesce(_code,'')),''),_department) RETURNING id INTO i;
  ELSE

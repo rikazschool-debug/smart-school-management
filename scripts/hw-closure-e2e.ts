@@ -120,7 +120,7 @@ try {
   // ---- HC3 legacy hidden grades ----
   const legacy = async (subId: string, st: any, score: number) => (await admin.from("homework_grades").insert({ submission_id: subId, homework_id: hw, student_id: st.id, attempt_no: 1, score, status: "graded", graded_by: t1.id, rubric_version: 1 }).select().single()).data!;
   const L2 = await legacy(sub2, st2, 4);
-  const hw2 = (await t1.c.rpc("save_homework", { _id: null, _d: { ...base, title: "واجب قديم" } })).data as string;
+  const hw2 = (await t1.c.rpc("save_homework", { _id: null, _d: { ...base, title: "وا��ب قديم" } })).data as string;
   await t1.c.rpc("publish_homework", { _id: hw2 });
   for (const s of [s1, s2]) await s.c.rpc("submit_homework", { _hw: hw2, _client: crypto.randomUUID() }).then(async (r) => { if (r.error) { await s.c.rpc("save_submission_draft", { _hw: hw2, _body: "ب", _link: null }); await s.c.rpc("submit_homework", { _hw: hw2, _client: crypto.randomUUID() }); } });
   const sb = async (st: any) => (await admin.from("homework_submissions").select("id").eq("homework_id", hw2).eq("student_id", st.id).single()).data!.id as string;

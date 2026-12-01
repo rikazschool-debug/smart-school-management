@@ -24,7 +24,7 @@ insert into public.au_operators(code,label,types,arity) values ('not_in','ليس
 insert into public.au_events(code,label,recipients,section,area,source,source_kind,timing,sensitivity,dedupe,status,note,delivery) values
  ('ds.student_accounts','مصدر بيانات: حسابات الطلاب','{accountant,principal,owner,staff}','student_finance','school','sf_obligations + _sf_balance + sf_carries','scan','حسب جدولة القاعدة','sensitive','rule+student+year:term:kind (+تكرار)','wired','قراءة فقط عبر _sf_balance؛ لا تعديل أرصدة','scheduled_scan'),
  ('ds.org_docs','مصدر بيانات: وثائق المجموعة والمدارس','{owner,principal,staff}','org_docs','shared','org_docs','scan','حسب جدولة القاعدة','normal','rule+doc+expires_on (+تكرار)','wired',null,'scheduled_scan'),
- ('ds.student_absence','مصدر بيانات: غياب الطلاب','{counselor,student_affairs,vice,principal,owner,staff}','attendance','school','attendance_days','scan','حسب جدولة القاعدة','sensitive','rule+student+range (+تكرار)','wired','��عريفات نظام الحضور: غياب = absent/in_school_absent، بعذر = excused','scheduled_scan'),
+ ('ds.student_absence','مصدر بيانات: غياب الطلاب','{counselor,student_affairs,vice,principal,owner,staff}','attendance','school','attendance_days','scan','حسب جدولة القاعدة','sensitive','rule+student+range (+تكرار)','wired','تعريفات نظام الحضور: غياب = absent/in_school_absent، بعذر = excused','scheduled_scan'),
  ('ds.maintenance','مصدر بيانات: الصيانة (المباني والمركبات)','{handler,requester,principal,maint_officer,transport_officer,owner,staff}','maint_school','school','mt_requests','scan','حسب جدولة القاعدة','normal','rule+request+expected_done (+تكرار)','wired',null,'scheduled_scan'),
  ('ds.hr_docs','مصدر بيانات: وثائق وعقود الموظفين','{hr_officer,employee,manager,owner,staff}','hr_documents','school','hr_documents + hr_document_versions + hr_contracts','scan','حسب جدولة القاعدة','sensitive','rule+record+expiry (+تكرار)','wired','الأنواع السرية والرواتب والهوية مستثناة','scheduled_scan'),
  ('ds.admin_tasks','مصدر بيانات: التكليفات الإدارية','{assigner,assignee,principal,dept_head,owner,staff}','admin_tasks','school','adm_tasks','scan','حسب جدولة القاعدة','normal','rule+task+due (+تكرار)','wired',null,'scheduled_scan')
@@ -70,7 +70,7 @@ insert into public.au_variables(event_code,key,label,type,options,source,lookup,
  ('ds.org_docs','scope','نطاق الوثيقة','status','{school,central}','org_docs.school_id',null,null,'{group}'),
  ('ds.org_docs','school','المدرسة','uuid',null,'org_docs.school_id','schools',null,'{group}'),
  ('ds.org_docs','school_name','اسم المدرسة','text',null,'schools.name',null,null,'{}'),
- ('ds.org_docs','kind','نوع الوثيقة','text',null,'org_docs.kind','org_doc_kinds',null,'{group}'),
+ ('ds.org_docs','kind','نوع ا��وثيقة','text',null,'org_docs.kind','org_doc_kinds',null,'{group}'),
  ('ds.org_docs','name','اسم الوثيقة','text',null,'org_docs.name',null,null,'{}'),
  ('ds.org_docs','doc_no','رقم الوثيقة','text',null,'org_docs.doc_no',null,null,'{}'),
  ('ds.org_docs','issuer','جهة الإصدار','text',null,'org_docs.issuer',null,null,'{}'),

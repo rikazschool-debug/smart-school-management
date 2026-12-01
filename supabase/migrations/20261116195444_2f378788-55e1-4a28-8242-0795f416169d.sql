@@ -107,7 +107,7 @@ BEGIN
  ELSIF _field='reg' THEN
   IF _value NOT IN ('none','registered','withdrawn') THEN RAISE EXCEPTION 'قيمة غير صالحة'; END IF;
   IF _value='registered' THEN
-   IF r.status<>'open' THEN RAISE EXCEPTION 'البرنامج غ��ر مفتوح للتسجيل'; END IF;
+   IF r.status<>'open' THEN RAISE EXCEPTION 'البرنامج غير مفتوح للتسجيل'; END IF;
    IF p.nom_status<>'approved' THEN RAISE EXCEPTION 'يُسجَّل الطالب بعد إقرار ترشيحه للبرنامج'; END IF;
    IF p.consent NOT IN ('granted','not_needed') THEN RAISE EXCEPTION 'بانتظار موافقة ولي الأمر'; END IF;
    SELECT count(*) INTO used FROM gt_participants WHERE program_id=_program AND reg_status='registered';
@@ -116,7 +116,7 @@ BEGIN
   UPDATE gt_participants SET reg_status=_value WHERE program_id=_program AND student_id=_student;
  ELSIF _field='att' THEN
   IF _value NOT IN ('none','attending','absent') THEN RAISE EXCEPTION 'قيمة غير صالحة'; END IF;
-  IF p.reg_status<>'registered' THEN RAISE EXCEPTION 'يُوثَّق الحضور للمسجلين فقط'; END IF;
+  IF p.reg_status<>'registered' THEN RAISE EXCEPTION 'يُوثَّق ا��حضور للمسجلين فقط'; END IF;
   IF r.starts_on>school_today() AND _value<>'none' THEN RAISE EXCEPTION 'لم يبدأ البرنامج بعد'; END IF;
   UPDATE gt_participants SET att_status=_value WHERE program_id=_program AND student_id=_student;
  ELSIF _field='done' THEN

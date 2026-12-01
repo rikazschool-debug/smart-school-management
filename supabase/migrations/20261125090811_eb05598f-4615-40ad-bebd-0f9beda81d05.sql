@@ -171,7 +171,7 @@ begin
     values (k.org_id, sch, _ad_new_ref(k.org_id), 'api', skey, sname, gname, _ad_phone(phone), left(phone, 40), em, stg, grd, st.year_label, nts, dflt, now())
     returning * into a;
     insert into ad_events(app_id, actor, action, body) values (a.id, null, 'create', 'ورد عبر التكامل (' || k.system_name || ' — ' || k.name || ')' || case when sch is null then ' — بانتظار تحديد الفرع' else '' end);
-    if dflt is not null then perform _ad_notify(a, dflt, 'طلب ق��ول جديد مسند إليك', 'ad-assign:' || a.id || ':' || dflt); end if;
+    if dflt is not null then perform _ad_notify(a, dflt, 'طلب قبول جديد مسند إليك', 'ad-assign:' || a.id || ':' || dflt); end if;
     if sch is null then
       for owner in select user_id from memberships where org_id = k.org_id and role = 'org_owner' and is_active loop
         perform _notify(owner, null, 'admissions', 'طلب قبول بانتظار تحديد الفرع', a.ref || ' — ' || k.system_name, '/app/admissions?r=' || a.id, 'ad-pending:' || a.id || ':' || owner);
@@ -336,7 +336,7 @@ begin
   if _q ? 'q' then
     qtext := btrim(_q->>'q');
     if r->>'search' is null then return _api_err(400, 'bad_parameter', 'البحث غير مدعوم لهذا المورد'); end if;
-    if not (r->>'search') = any(f) then return _api_err(403, 'forbidden_fields', 'لا يمكن البحث بحقل غ��ر مصرح به'); end if;
+    if not (r->>'search') = any(f) then return _api_err(403, 'forbidden_fields', 'لا يمكن البحث بحقل غير مصرح به'); end if;
     if length(qtext) > 100 then return _api_err(400, 'bad_parameter', 'q: حتى 100 حرف'); end if;
     qtext := replace(replace(replace(qtext, '\', '\\'), '%', '\%'), '_', '\_');
   end if;

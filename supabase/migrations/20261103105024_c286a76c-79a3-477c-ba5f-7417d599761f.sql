@@ -548,7 +548,7 @@ begin
   if t.status not in ('approved','disbursed') then raise exception 'العهدة المرحَّل إليها يجب أن تكون معتمدة أو مفتوحة'; end if;
   if _amount is null or _amount <= 0 or _amount <> round(_amount,2) then raise exception 'المبلغ غير صالح'; end if;
   select * into b from _pc_bal(a.id);
-  if _amount > b.available then raise exception 'المبلغ يتجاوز ��لمتاح (% ريال)', b.available; end if;
+  if _amount > b.available then raise exception 'المبلغ يتجاوز المتاح (% ريال)', b.available; end if;
   if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
   ref := _pc_ref(a.org_id, 'move', 'MV');
   insert into pc_moves(org_id, custody_id, kind, amount, ref, doc_date, note, actor, idem_key) values (a.org_id, a.id, 'carry_out', -_amount, ref, _pc_today(), 'ترحيل إلى ' || t.ref || ' — ' || btrim(_reason), me, _key) returning id into mid;

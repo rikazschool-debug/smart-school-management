@@ -145,7 +145,7 @@
 
 ## موجز v3 (docs/workspace-years-brief-v3.md) — مفتوح
 - [~] Prompt 579: receiving-school promotion, closed-year attendance/debt write gates, signed-in branch/central navigation checks, promoted+graduated financial accounts, exact 1000+3000−400 / reversal browser acceptance; test DB only; one factual report.
-- [~] ١ تسميات وبطاقة الفرع غير التعل��مي والوثائق والمستندات (منفّذ دون اختبار متصفح)؛ تنظيف القوائم الجانبية مفتوح
+- [~] ١ تسميات وبطاقة الفرع غير التعليمي والوثائق والمستندات (منفّذ دون اختبار متصفح)؛ تنظيف القوائم الجانبية مفتوح
 - [~] بطاقة «الرصيد السابق المتبقي» (منفّذ دون اختبار متصفح)
 - [ ] ٢ حصر أثر العام داخل المدرسة (الأقسام المركزية لا ترث العام)
 - [ ] ٣ صلاحيات الأعوام السابقة لكل مستخدم: مغلق / عرض فقط / عرض وتعديل، وإلغاء منح الأدوار
