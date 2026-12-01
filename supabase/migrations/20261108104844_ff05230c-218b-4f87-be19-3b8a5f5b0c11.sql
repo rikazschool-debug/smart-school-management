@@ -77,7 +77,7 @@ create or replace function public._evt_core(_kind text) returns jsonb language s
   || case _kind
     when 'course' then jsonb_build_array(
       jsonb_build_object('id','trainer','label','المدرب (اختياري)','why','يظهر في صفحة التسجيل'),
-      jsonb_build_object('id','capacity','label','السعة (المقاعد)','why','يعتمد عليها حجز المقاعد ع��د القبول'),
+      jsonb_build_object('id','capacity','label','السعة (المقاعد)','why','يعتمد عليها حجز المقاعد عند القبول'),
       jsonb_build_object('id','reg_window','label','فترة التسجيل','why','تتحكم في فتح رابط التسجيل وإغلاقه'),
       jsonb_build_object('id','conditions','label','الشروط','why','تظهر للمتقدم قبل الإرسال'))
     when 'trip' then jsonb_build_array(

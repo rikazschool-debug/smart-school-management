@@ -257,7 +257,7 @@ begin
         insert into adm_tasks(school_id,title,description,assignee,assigner,start_date,due_date,priority,status,needs_confirmation,client_id,auto_rule_id)
           values (o.school_id,
                   case when t='review' then 'طلب مراجعة: ' else '' end || (st->>'title'),
-                  case when t='review' then 'أنشأه النظام آ��يً�� بموجب قاعدة الأتمتة «'||ru.name||'» (الإصدار '||j.version||').'||E'\n'||'السبب: '||coalesce(nullif(btrim(st->>'reason'),''),'—')
+                  case when t='review' then 'أنشأه النظام آليًا بموجب قاعدة الأتمتة «'||ru.name||'» (الإصدار '||j.version||').'||E'\n'||'السبب: '||coalesce(nullif(btrim(st->>'reason'),''),'—')
                        ||E'\n'||'المرجع: '||coalesce(ctx->>'label','')||' '||coalesce(ctx->>'link','')
                        else coalesce(ctx->>'label','')||E'\n'||'أنشئت آليًا بموجب قاعدة «'||ru.name||'».' end,
                   u, boss, school_today(), school_today() + coalesce((st->>'due_in_days')::int, 3),
@@ -568,7 +568,7 @@ insert into au_job_catalog(job,section,purpose,recipients,settings,manage,reason
  ('rikaz-hr-doc-alerts','الموارد البشرية','قرب انتهاء وثائق الموظفين','الموارد البشرية والموظف','hr_doc_types','candidate','إشعارات فقط لكنها بيانات مقيدة'),
  ('rikaz-hr-insurance-alerts','الموارد البشرية','تنبيهات التأمين الطبي','الموارد البشرية','hr_in_policies','candidate','إشعارات فقط'),
  ('rikaz-sanad-alerts','المالية','تنبيهات السندات والتحويلات بانتظار المراجعة','المحاسبون ومدير النظام','sf_*','later','مسار مالي معتمد — لا نقل دون اعتماد المالية'),
- ('rikaz-sf-due','المالية','تذكير الأسر بالمستحقات (08:30 الرياض)','أولياء الأمور','إعدادات الرسوم','keep','رسائل للأسر وقد تمر بواتساب — خارج نطاق المحرك'),
+ ('rikaz-sf-due','المالية','تذكير الأسر بالمستحقات (08:30 الرياض)','أولياء الأمور','إعدادات الرسوم','keep','رسا��ل للأسر وقد تمر بواتساب — خارج نطاق المحرك'),
  ('rikaz-homework-tick','الواجبات والدعم','نشر الواجبات وتذكيرها، مهل الدعم، التقييم الشهري، متابعة الاجتماعات، وتشغيل المحرك','الطلاب والأسر والموظفون','homework, support, ev_settings','keep','يغيّر حالات الواجبات والتذاكر — ويبقى مسار احتياط لتشغيل المحرك'),
  ('rikaz-automation','مركز الأتمتة','العامل المركزي للمحرك','حسب القواعد المعتمدة','au_settings','engine','قفل تشغيل واحد يمنع ازدواج التنفيذ مع المهمة كل 15 دقيقة')
 on conflict (job) do update set section=excluded.section, purpose=excluded.purpose, recipients=excluded.recipients, settings=excluded.settings, manage=excluded.manage, reason=excluded.reason;

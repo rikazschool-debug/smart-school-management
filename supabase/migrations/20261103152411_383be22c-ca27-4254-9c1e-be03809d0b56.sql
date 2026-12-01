@@ -139,7 +139,7 @@ begin
     if _user in (r.created_by, r.need_approved_by) then raise exception 'لا يُسند الشراء لمن طلب الاحتياج أو اعتمده'; end if;
     if not exists(select 1 from _pc_need_officers(r.org_id, r.school_id) x where x=_user) then raise exception 'الشخص لا يملك صلاحية الشراء لهذا الفرع'; end if;
     if r.assigned_to is not null and r.assigned_to <> _user and exists(select 1 from pc_expenses e where e.purchase_request_id=_id and e.created_by=r.assigned_to and e.status in ('draft','submitted','in_review','returned')) then
-      raise exception 'للم��ؤول الحالي فواتير مفتوحة على الطلب؛ أنهها أو ألغها أولًا'; end if;
+      raise exception 'للمسؤول الحالي فواتير مفتوحة على الطلب؛ أنهها أو ألغها أولًا'; end if;
     if owner and length(btrim(coalesce(_reason,''))) < 3 and r.assigned_to is not null then raise exception 'سبب إعادة الإسناد مطلوب'; end if;
     update pc_requests set status='in_progress', assigned_to=_user, assigned_at=now(), rev=rev+1, updated_at=now() where id=_id;
     perform _pc_log(r.org_id, 'request', _id, 'need_assigned', jsonb_build_object('to', r.assigned_to), jsonb_build_object('to', _user, 'claim', _user = me), nullif(btrim(coalesce(_reason,'')),''));

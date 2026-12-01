@@ -160,7 +160,7 @@ begin
       raise exception using errcode = 'RZ001';
     exception when sqlstate 'RZ001' then null;
     end;
-    return jsonb_set(out - 'changes', '{body}', coalesce(out->'body', '{}'::jsonb) || jsonb_build_object('dry_run', true, 'note', 'مفتاح اختبار أو مستكشف: تحقق كامل دون حفظ'));
+    return jsonb_set(out - 'changes', '{body}', coalesce(out->'body', '{}'::jsonb) || jsonb_build_object('dry_run', true, 'note', 'مفتاح اختبار أو ��ستكشف: تحقق كامل دون حفظ'));
   end if;
 
   if _path[2] is not null then

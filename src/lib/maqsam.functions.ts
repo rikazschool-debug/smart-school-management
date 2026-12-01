@@ -73,7 +73,7 @@ export const mqSync = createServerFn({ method: "POST" })
   });
 
 const credIn = (d: { orgId: string; base?: string; keyId?: string; secret?: string }) => {
-  if (!UUID.test(d?.orgId ?? "")) throw new Error("معرّف غير صالح");
+  if (!UUID.test(d?.orgId ?? "")) throw new Error("معرّف غي�� صالح");
   const t = (v?: string) => (typeof v === "string" ? v.trim().slice(0, 300) : "");
   return { orgId: d.orgId, base: t(d.base), keyId: t(d.keyId), secret: t(d.secret) };
 };

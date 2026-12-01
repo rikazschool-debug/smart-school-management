@@ -41,7 +41,7 @@ $$ select 2*6371000*asin(sqrt(power(sin(radians(a2-a1)/2),2) + cos(radians(a1))*
 create or replace function public.hr_att_site_save(_school uuid, _lat double precision, _lng double precision, _radius integer, _accuracy integer) returns void language plpgsql security definer set search_path=public as $$
 declare o uuid := school_org(_school); old jsonb;
 begin
-  if o is null or not _hr_at_school_ok(_school,'settings') then raise exception 'غير مصرح'; end if;
+  if o is null or not _hr_at_school_ok(_school,'settings') then raise exception 'غير مصر��'; end if;
   if _lat is null or _lng is null or _lat not between -90 and 90 or _lng not between -180 and 180 then raise exception 'الإحداثيات غير صحيحة'; end if;
   if _radius is null or _radius < 20 or _radius > 2000 then raise exception 'النطاق يجب أن يكون بين 20 و2000 متر'; end if;
   if _accuracy is null or _accuracy < 5 or _accuracy > 500 then raise exception 'حد الدقة يجب أن يكون بين 5 و500 متر'; end if;

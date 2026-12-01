@@ -109,7 +109,7 @@ function ScheduleForm({ school, courses, canManage, onDone }: { school: string; 
       const id = await rpc("vc_save", { _id: null, _course: course, _teacher: tch, _title: title, _starts: now ? new Date().toISOString() : new Date(when).toISOString(), _duration: Number(dur), _rev: 0 });
       qc.invalidateQueries({ queryKey: ["vc-list"] });
       if (now) { await action({ data: { id, action: "start" } }); nav({ to: "/app/virtual-classes/room/$id", params: { id } }); return; }
-      toast.success(tl("جُدولت الحصة وأُبلغ ��لطلاب")); onDone();
+      toast.success(tl("جُدولت الحصة وأُبلغ الطلاب")); onDone();
     } catch (e) { toast.error(arabicError(e)); } finally { setBusy(false); }
   }
   void school;

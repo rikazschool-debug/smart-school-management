@@ -357,7 +357,7 @@ begin
     if t is not null and not (_ad_ok(t,a.school_id,'view') or _ad_ok(t,a.school_id,'view_branch')) then raise exception 'الموظف لا يملك صلاحية القبول في هذا الفرع'; end if;
     update ad_applications set assignee=t where id=_id;
     perform _ad_ev(_id,'assign',reason,jsonb_build_object('assignee',_adm_name(a.assignee)),jsonb_build_object('assignee',_adm_name(t)),_key);
-    if t is not null then perform _ad_notify(a, t, 'طلب قبو�� مسند إليك', 'ad-assign:'||a.id||':'||t||':'||(a.rev+1)); end if;
+    if t is not null then perform _ad_notify(a, t, 'طلب قبول مسند إليك', 'ad-assign:'||a.id||':'||t||':'||(a.rev+1)); end if;
   elsif _action='transfer' then
     t := nullif(_p->>'school','')::uuid;
     if t is null or t = a.school_id or school_org(t) is distinct from a.org_id or not exists(select 1 from schools where id=t and is_active) then raise exception 'اختر فرعًا آخر نشطًا من المؤسسة نفسها'; end if;

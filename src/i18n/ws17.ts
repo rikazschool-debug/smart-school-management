@@ -468,7 +468,7 @@ const ar: Dict = {
   "hr.dev.keyNote": "انسخها الآن إلى برنامج الربط؛ لن يظهر المفتاح مرة أخرى، والمفتاح السابق توقف.",
   "hr.dev.keyRotated": "آخر تغيير للمفتاح: {date}",
   "hr.dev.lastOf": "آخرها {date}",
-  "hr.dev.lastPunch": "آخر سجل وصل: ",
+  "hr.dev.lastPunch": "آخر س��ل وصل: ",
   "hr.dev.lastSeen": "آخر اتصال: ",
   "hr.dev.linkDone": "رُبط الرقم ونُقلت {n} حركة إلى ملف الموظف",
   "hr.dev.linkMove": "ربط ونقل الحركات",

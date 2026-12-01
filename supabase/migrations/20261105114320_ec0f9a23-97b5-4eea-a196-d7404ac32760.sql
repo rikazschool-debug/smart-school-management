@@ -252,7 +252,7 @@ begin
   if c.stage not in ('interview','offer') then raise exception 'يُعدّ العرض بعد المقابلة'; end if;
   if not exists(select 1 from hr_rc_interviews where candidate_id=_cand and result='pass') then raise exception 'لا توجد مقابلة ناجحة لهذا المرشح'; end if;
   if v.status <> 'open' then raise exception 'الشاغر غير مفتوح'; end if;
-  if nullif(_p->>'start_date','') is null then raise exception 'حدد تاريخ المباشرة المقتر��'; end if;
+  if nullif(_p->>'start_date','') is null then raise exception 'حدد تاريخ المباشرة المقترح'; end if;
   b := nullif(_p->>'basic','')::numeric; if b is null or b <= 0 then raise exception 'اكتب الأجر الأساسي المعروض'; end if;
   t := jsonb_build_object('job_title',coalesce(nullif(btrim(coalesce(_p->>'job_title','')),''),v.job_title),'start_date',(_p->>'start_date')::date,'basic',round(b,2),
     'allowances',nullif(btrim(coalesce(_p->>'allowances','')),''),'currency','SAR','notes',nullif(btrim(coalesce(_p->>'notes','')),''));
