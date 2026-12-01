@@ -149,7 +149,7 @@ export function ownerSection(path: string, prev: OwnerSection | null = null): Ow
 export function ownerSectionNav(section: OwnerSection, allowed: NavKey[]): NavKey[] {
   const own = OWNER_SECTION_KEYS[section].filter((k) => allowed.includes(k) || k === "school_home" || k === "finance" || k === "hr" || k === "permissions" || k === "procurement" || k === "operations" || k === "transport" || k === "maintenance" || k === "bus_maintenance" || k === "admissions" || k === "org_docs" || k === "school_map" || k === "family_visits" || k === "health" || k === "tags" || k === "chat_settings" || k === "events" || k === "evaluation" || k === "hr_training" || section === "hub");
   // "calls" is added to `allowed` only when mq_caps grants a section
-  return [...new Set([...own, ...OWNER_COMMON])];
+  return [...new Set([...own, ...(section === "hub" ? OWNER_COMMON : OWNER_COMMON.filter((k) => k !== "notifications" && k !== "support"))])];
 }
 
 /** School administration sub-sections (duties, meetings) for every staff role; the personal calendar lives in «الفعاليات ← الملخص والتقويم». */

@@ -265,7 +265,7 @@ function Shell() {
   let nav = owner && section ? ownerSectionNav(section, [...new Set(baseNav)]) : [...new Set(baseNav)];
   // owner's branch list (no school opened yet): only the owner's general account menu (communication, notices, support)
   if (groupView && section === "school_admin")
-    nav = [...new Set(baseNav)].filter((k) => ["home", "profile", "communication", "comm_groups", "meetings", "circulars", "comm_manage", "chat_settings", "notifications", "support", "calls", "collaboration"].includes(k));
+    nav = [...new Set(baseNav)].filter((k) => ["home", "profile"].includes(k));
   // platform owner on the platform account: platform menu only; picking a branch switches to the group context (full group menu)
   if (active.role === "platform_admin") nav = nav.filter((k) => ["home", "profile", "platform", "platform_subs", "signup_requests", "platform_notices", "schools", "notifications", "support", "collaboration"].includes(k));
   const branchOnly = unitKind.data === "branch" && !groupView;
@@ -359,7 +359,7 @@ function Shell() {
                   {k === "calls" && (
                     <div className="me-6 mt-0.5 space-y-0.5 border-e border-sidebar-border pe-2">
                       {mqSecs.map((t, i) => (
-                        <Link key={t} to="/app/calls" search={{ mq: t }} onClick={() => setOpen(false)} className={SUB_CLS + (mqTab === t || (!mqTab && i === 0) ? " bg-sidebar-accent font-semibold text-sidebar-primary" : "")}>{MQ_LABEL[t]}</Link>
+                        <Link key={t} to="/app/calls" search={{ mq: t }} onClick={() => setOpen(false)} className={SUB_CLS + (cleanPath === "/app/calls" && (mqTab === t || (!mqTab && i === 0)) ? " bg-sidebar-accent font-semibold text-sidebar-primary" : "")}>{MQ_LABEL[t]}</Link>
                       ))}
                     </div>
                   )}
