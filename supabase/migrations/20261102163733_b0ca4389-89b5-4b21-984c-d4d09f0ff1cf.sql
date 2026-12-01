@@ -241,7 +241,7 @@ declare m adm_meetings; mem uuid[]; old uuid[]; nid uuid; p uuid; ts timestamptz
       link=nullif(btrim(_d->>'link'),''), agenda=nullif(btrim(_d->>'agenda'),''), privacy=coalesce(_d->>'privacy','normal'), needs_rsvp=coalesce((_d->>'needs_rsvp')::boolean, true),
       minutes_writer=wr, rev=rev + 1, updated_at=now() where id=_id;
     nr := m.rev + 1;
-    perform _adm_log(_school, 'meeting', nid, 'updated', case when moved then jsonb_build_object('note', 'الموعد السابق ' || to_char(m.starts_at at time zone 'Asia/Riyadh', 'YYYY-MM-DD HH24:MI') || ' (' || m.duration_min || ' دقيقة)' || coalesce(' — ' || m.location, '')) else '{}' end);
+    perform _adm_log(_school, 'meeting', nid, 'updated', case when moved then jsonb_build_object('note', 'المو��د السابق ' || to_char(m.starts_at at time zone 'Asia/Riyadh', 'YYYY-MM-DD HH24:MI') || ' (' || m.duration_min || ' دقيقة)' || coalesce(' — ' || m.location, '')) else '{}' end);
   end if;
   select coalesce(array_agg(user_id), '{}') into old from adm_meeting_members where meeting_id=nid;
   delete from adm_meeting_members where meeting_id=nid and not (user_id = any(mem));

@@ -5,7 +5,7 @@ insert into public.au_platform(id) values (true);
 create table public.au_actions (code text primary key, label text not null, enabled boolean not null default true, side_effects text not null);
 insert into public.au_actions values ('notify_internal','إشعار داخلي',true,'notifications only');
 create table public.au_events (code text primary key, label text not null, recipients text[] not null);
-insert into public.au_events values ('adm.task.overdue','تكليف إداري متأخر', array['assigner','assignee']);
+insert into public.au_events values ('adm.task.overdue','تكليف إداري متأ��ر', array['assigner','assignee']);
 
 create table public.au_rules (
   id uuid primary key default gen_random_uuid(), org_id uuid not null references public.organizations(id) on delete cascade,

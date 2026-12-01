@@ -150,7 +150,7 @@ begin
     {"title":"التطبيق","fields":[
       {"key":"application","label":"التطبيق في الصف","type":"select","required":true,"options":["طُبّق","طُبّق جزئيًا","لم يُطبّق","لم يُتابع بعد"]},
       {"key":"observed_via","label":"كيف لوحظ التطبيق؟","type":"select","required":true,"options":["زيارة صفية","عينة من أعمال الطلاب","تقرير المعلم","أخرى"],"when":{"field":"application","in":["طُبّق","طُبّق جزئيًا"]}},
-      {"key":"application_note","label":"مل��حظة التطبيق","type":"textarea"}]},
+      {"key":"application_note","label":"ملاحظة التطبيق","type":"textarea"}]},
     {"title":"الأثر","fields":[
       {"key":"impact","label":"الأثر","type":"select","required":true,"options":["لم يُقس بعد","لم يتحقق","تحقق جزئيًا","تحقق"]},
       {"key":"impact_evidence","label":"دليل الأثر","type":"textarea","required":true,"when":{"field":"impact","in":["تحقق","تحقق جزئيًا"]},"help":"قياس لتعلم الطلاب، لا الحضور ولا الرضا."}]}]}},

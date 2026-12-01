@@ -30,7 +30,7 @@ const notifs = async (uid: string, T: string) => ((await admin.from("notificatio
 try {
   const owner = await user("owner"), pr1 = await user("pr1"), pr2 = await user("pr2"), tch = await user("tch"), tchB = await user("tchB"), tchA2 = await user("tchA2"),
     stu = await user("stu"), gua = await user("gua"), off = await user("off"), pa = await user("pa"), owner2 = await user("owner2");
-  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة د��م 2", _school_name: "فرع أ" })).data; orgs.push(org);
+  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة دعم 2", _school_name: "فرع أ" })).data; orgs.push(org);
   const A = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
   const B = (await admin.from("schools").insert({ org_id: org, name: "فرع ب" }).select().single()).data!.id; tr.addSchool(B);
   const org2 = (await owner2.c.rpc("create_organization", { _org_name: "مؤسسة أخرى 2", _school_name: "فرع س" })).data; orgs.push(org2);

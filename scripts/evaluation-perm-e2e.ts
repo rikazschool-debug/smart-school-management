@@ -34,7 +34,7 @@ try {
   for (const [u, r] of [[pr, "principal"], [sup, "supervisor"], [vice, "vice_principal"], [t1, "teacher"], [t2, "teacher"], [sa, "student_affairs"]] as const)
     await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: S, role: r });
   const ins = async (t: string, v: any) => { const r = await admin.from(t).insert({ ...v, school_id: S }).select().single(); if (r.error) console.log(t, r.error); return r.data as any; };
-  const te1 = await ins("teachers", { full_name: "معلم أول", user_id: t1.id }), te2 = await ins("teachers", { full_name: "معلم ثان", user_id: t2.id });
+  const te1 = await ins("teachers", { full_name: "م��لم أول", user_id: t1.id }), te2 = await ins("teachers", { full_name: "معلم ثان", user_id: t2.id });
   await admin.from("supervisor_teachers").insert({ school_id: S, supervisor_user_id: sup.id, teacher_id: te1.id });
   const vs = await admin.from("vice_scopes").insert({ school_id: S, vice_user_id: vice.id, teacher_id: te2.id }); if (vs.error) console.log("vice_scopes", vs.error);
   const grant = (u: string, s: string, a: string, scope = "branch") => owner.c.rpc("perm_override_set", { _org: org, _user: u, _section: s, _action: a, _effect: "grant", _scope: scope, _reason: "اختبار الصلاحيات" });

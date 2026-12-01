@@ -249,7 +249,7 @@ begin
   if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
   if nullif(_p->>'document_id','') is not null then
     select * into d from hr_documents where id=(_p->>'document_id')::uuid and org_id=_org for update;
-    if not found then raise exception 'غير موجود أو غير مصرح'; end if;
+    if not found then raise exception 'غير م��جود أو غير مصرح'; end if;
     select * into e from hr_employees where id=d.employee_id; select * into t from hr_doc_types where id=d.type_id;
   else
     select * into e from hr_employees where id=(_p->>'employee_id')::uuid and org_id=_org;
