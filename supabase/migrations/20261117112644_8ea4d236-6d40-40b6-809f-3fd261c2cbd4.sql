@@ -13,7 +13,7 @@ declare c org_contractors; sc uuid[]; fs uuid[]; f uuid; cp boolean := coalesce(
     if not _od_ok(_org, sc, 'create', true) then raise exception 'لا تملك صلاحية الإضافة لكل المدارس المختارة' using errcode='42501'; end if;
   else
     select * into c from org_contractors where id=(_p->>'id')::uuid and org_id=_org;
-    if c.id is null or not _od_ok(_org, c.school_ids, 'edit', true) or not _od_ok(_org, sc, 'edit', true) then raise exception 'لا تملك صلاحية التعديل' using errcode='42501'; end if;
+    if c.id is null or not _od_ok(_org, c.school_ids, 'edit', true) or not _od_ok(_org, sc, 'edit', true) then raise exception '��ا تملك صلاحية التعديل' using errcode='42501'; end if;
     if exists(select 1 from unnest(c.file_ids) x where not x = any(fs)) then raise exception 'لا يمكن حذف مرفق محفوظ'; end if;
   end if;
   foreach f in array fs loop

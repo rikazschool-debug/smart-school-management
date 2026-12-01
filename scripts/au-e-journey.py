@@ -54,7 +54,7 @@ async def main():
         await page.get_by_role('button',name='إشعار',exact=True).click()
         await panel.get_by_role('checkbox',name='ولي الأمر',exact=True).check()
         await field(panel,page,'عنوان الإشعار','input').fill('مطالبة {{student_name}}')
-        await field(panel,page,'نص الإشعار (اختياري — الافتراضي وصف السجل)','textarea').fill('المتأخر {{overdue}} ريال — {{school_name}} — {{year_name}}')
+        await field(panel,page,'نص الإش��ار (اختياري — الافتراضي وصف السجل)','textarea').fill('المتأخر {{overdue}} ريال — {{school_name}} — {{year_name}}')
         await panel.get_by_role('checkbox',name=re.compile('واتساب')).check()
         await panel.locator('select').filter(has=page.locator('option[value="payment_reminder_v1"]')).select_option('payment_reminder_v1')
         for k,v in [('1','guardian_name'),('2','overdue'),('3','overdue_since'),('4','term_label')]:

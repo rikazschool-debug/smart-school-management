@@ -283,7 +283,7 @@ create or replace function public._evt_check_fields(_f jsonb) returns jsonb
 language plpgsql immutable set search_path to 'public' as $$
 declare outp jsonb := '[]'; e jsonb; k text; fid text; ids text[] := '{}'; roles text[] := '{}'; r text; o text; opts jsonb; lbl text; aud text; begin
   if _f is null or jsonb_typeof(_f) <> 'array' then raise exception 'صيغة النموذج غير صحيحة'; end if;
-  if jsonb_array_length(_f) > 80 then raise exception 'عدد البنود أكبر من المسمو�� (80)'; end if;
+  if jsonb_array_length(_f) > 80 then raise exception 'عدد البنود أكبر من المسموح (80)'; end if;
   for e in select * from jsonb_array_elements(_f) loop
     if jsonb_typeof(e) <> 'object' then raise exception 'صيغة النموذج غير صحيحة'; end if;
     k := e->>'kind'; fid := e->>'id';
@@ -1106,7 +1106,7 @@ CREATE OR REPLACE FUNCTION public._people_pool(_purpose text, _school uuid, _org
 AS $function$
 begin
   if _purpose = 'visit_host' then
-    if _school is null or not _gv_ok(_school,'manage') then raise exception 'اختيار المسؤول لمن يدير الزيارات' using errcode='42501'; end if;
+    if _school is null or not _gv_ok(_school,'manage') then raise exception 'اختيار ��لمسؤول لمن يدير الزيارات' using errcode='42501'; end if;
     return query select m.user_id, m.school_id, m.role::text from memberships m
       where m.is_active and not coalesce(m.branch_suspended,false) and m.school_id=_school and m.role not in ('student','guardian','org_owner');
     return;

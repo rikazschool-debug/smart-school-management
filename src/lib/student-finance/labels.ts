@@ -18,7 +18,7 @@ export const METHOD_LABEL: Record<string, string> = Object.fromEntries(METHODS.m
 export const PRICE_STATUS: Record<string, string> = { draft: "مسودة", approved: "معتمدة", inactive: "معطلة" };
 export const DISCOUNT_STATUS: Record<string, string> = { active: "نشط", scheduled: "مجدول", expired: "منتهي", disabled: "معطل" };
 export const COLLECTION_STATUS: Record<string, string> = { pending_accounting: "مسجلة — بانتظار الاعتماد المحاسبي", reversed: "ملغاة" };
-export const TERM_LABEL = (t: number) => (t === 1 ? "الفصل الأول" : "الفصل الثاني");
+export const TERM_LABEL = (t: number) => (t === 1 ? "الفصل الأول" : "ا��فصل الثاني");
 
 export const num = (v: unknown) => { const n = Number(v ?? 0); return Number.isFinite(n) ? n : 0; };
 export const money = (v: unknown) => `${num(v).toLocaleString("ar-SA", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ر.س`;

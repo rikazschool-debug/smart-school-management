@@ -18,7 +18,7 @@ const ob=must(await owner.rpc('sf_get',{_student:P,_year:Y.current}),'get').obli
 const r0=await rem(),c0=await receipts();
 const p={method:'bank',paid_at:'2026-11-30',ref:'TR-TEST',payer:'',notes:'اختبار حوالة',allocations:[{obligation_id:ob,amount:100}]};
 const direct=await accountant.rpc('sf_collect',{_student:P,_request_key:crypto.randomUUID(),_p:p});
-check('direct bank payment refused',!!direct.error&&direct.error.message.includes('بانتظار الاعتماد'));
+check('direct bank payment refused',!!direct.error&&direct.error.message.includes('بانتظار ال��عتماد'));
 const tkey=crypto.randomUUID();
 const tid=must(await accountant.rpc('sf_transfer_submit',{_student:P,_request_key:tkey,_p:p}),'submit');
 check('resubmit returns same pending transfer',must(await accountant.rpc('sf_transfer_submit',{_student:P,_request_key:tkey,_p:p}),'resubmit')===tid);

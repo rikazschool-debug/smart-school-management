@@ -49,7 +49,7 @@ RETURNS text LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
 DECLARE t record; n text := _idl_nid(translate(coalesce(_nid,''), '٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789'));
 BEGIN
   SELECT * INTO t FROM teachers WHERE id = _teacher;
-  IF t.id IS NULL OR NOT is_school_principal(t.school_id) THEN RAISE EXCEPTION 'غير ��صرح'; END IF;
+  IF t.id IS NULL OR NOT is_school_principal(t.school_id) THEN RAISE EXCEPTION 'غير مصرح'; END IF;
   IF coalesce(n,'') = '' THEN UPDATE teachers SET national_id = NULL WHERE id = _teacher; RETURN NULL; END IF;
   IF n !~ '^[12]\d{9}$' THEN RAISE EXCEPTION 'رقم الهوية أو الإقامة 10 أرقام يبدأ بـ1 أو 2'; END IF;
   IF EXISTS (SELECT 1 FROM teachers o WHERE o.id <> t.id AND _idl_nid(o.national_id) = n AND o.user_id IS DISTINCT FROM t.user_id)

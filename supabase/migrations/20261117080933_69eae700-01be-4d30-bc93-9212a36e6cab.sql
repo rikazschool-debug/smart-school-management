@@ -1,6 +1,6 @@
 create or replace function private.sv4_feedback_save(_program uuid, _kind text, _named boolean, _answers jsonb) returns uuid language plpgsql security definer set search_path=public as $$
 declare g sv4_programs; f sv_forms; a jsonb; m text[]; nid uuid; begin select * into g from sv4_programs where id=_program;
- if g.id is null or _kind not in ('program_eval','trainer_eval') or _named is null then raise exception 'طلب غير صا��ح'; end if;
+ if g.id is null or _kind not in ('program_eval','trainer_eval') or _named is null then raise exception 'طلب غير صالح'; end if;
  if g.status<>'open' then raise exception 'انتهت فترة التقييم: يُقبل التقييم والبرنامج مفتوح فقط'; end if;
  if not exists(select 1 from sv4_attendance x join sv4_sessions s on s.id=x.session_id where s.program_id=_program and x.user_id=auth.uid() and x.status='present') then raise exception 'التقييم لمن حضر جلسة واحدة على الأقل'; end if;
  f:=private._sv_form_for(g.org_id,g.school_id,_kind); if f.id is null then raise exception 'لم يعتمد المالك أو مفوضه نموذج التقييم بعد'; end if;

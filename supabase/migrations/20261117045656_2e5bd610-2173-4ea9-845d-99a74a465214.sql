@@ -79,7 +79,7 @@ create function public.sv3_file_create(_p jsonb) returns jsonb language plpgsql 
  if (pid is null)=(vid is null) then raise exception 'اربط المرفق بخطة أو زيارة واحدة'; end if;
  if pid is not null then select * into r from sv_records where id=pid; if not private._sv3_record_work(r) or not exists(select 1 from sv_plan_details where record_id=pid) then raise exception 'غير مصرح برفع شاهد للخطة'; end if; sch:=r.school_id;
  else select * into v from sv_scheduled_visits where id=vid; select * into rec from sv_recommendations where id=recid;
- if recid is not null and rec.visit_id is distinct from vid then raise exception 'التوصية ليست من الزيارة'; end if;
+ if recid is not null and rec.visit_id is distinct from vid then raise exception 'ال��وص��ة ليست من الزيارة'; end if;
  if not private._sv3_visit_work(v) then if not (private._sv3_visit_read(v) and rec.responsible_id=auth.uid() and rec.state<>'completed') then raise exception 'رفع المعلم لشواهد توصيته فقط'; end if; shared:=true; end if; sch:=v.school_id; end if;
  if mime not in ('image/jpeg','image/png','image/webp','application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document') or size is null or size<=0 or size>10485760 or length(trim(coalesce(_p->>'name','')))=0 then raise exception 'الملف: صور وPDF وWord فقط، بحد أقصى 10 ميغابايت'; end if;
  path:=sch::text||'/sv/'||fid::text;
