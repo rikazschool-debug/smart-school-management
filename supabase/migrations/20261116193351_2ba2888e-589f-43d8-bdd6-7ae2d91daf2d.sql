@@ -71,7 +71,7 @@ BEGIN
   nid:=_id; PERFORM private._gt_ev(_school,'nomination',nid,'edit',jsonb_build_object('status',st));
  END IF;
  IF st='sent' THEN
-  PERFORM _notify(m.user_id,_school,'gifted','ترشيح موهبة جديد','��صل ترشيح جديد لمراجعته','/app/gifted-care?tab=nominations&id='||nid,'gt_nom_sent:'||nid||':'||coalesce(r.rev,0))
+  PERFORM _notify(m.user_id,_school,'gifted','ترشيح موهبة جديد','وصل ترشيح جديد لمراجعته','/app/gifted-care?tab=nominations&id='||nid,'gt_nom_sent:'||nid||':'||coalesce(r.rev,0))
   FROM (SELECT DISTINCT mm.user_id FROM memberships mm WHERE mm.school_id=_school AND mm.active AND mm.role='counselor') m;
  END IF;
  RETURN nid;

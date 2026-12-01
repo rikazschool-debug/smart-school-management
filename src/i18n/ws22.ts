@@ -194,7 +194,7 @@ const ar: Record<string, string> = {
   "ws22.mt.requests.138": "نسبة التقدم %",
   "ws22.mt.requests.139": "بانتظار قطع أو جهة خارجية",
   "ws22.mt.requests.140": "استُلم الباص: {bus_received_at}",
-  "ws22.mt.requests.141": "است��ام الباص",
+  "ws22.mt.requests.141": "استلام الباص",
   "ws22.mt.requests.142": "سُجل استلام الباص",
   "ws22.mt.requests.143": "الخطوة الأولى: استلام الباص، ثم الصيانة مع الملاحظات، ثم تسليمه للمدرسة.",
   "ws22.mt.requests.144": "الأعمال المنفذة أو العوائق",

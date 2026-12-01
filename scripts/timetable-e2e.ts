@@ -76,7 +76,7 @@ try {
     for (const [name, w, ti, extra] of subj) {
       const sb = s === 0 ? await ins("subjects", { name }) : (await admin.from("subjects").select("*").eq("school_id", S).eq("name", name).single()).data;
       const tIdx = ti <= 1 && s >= 3 ? 9 : ti;
-      const c = await ins("courses", { year_id: year.id, subject_id: sb.id, section_id: sec.id, weekly_periods: w, daily_max: name === "رياضيات" || name === "لغة عربية" ? 2 : 1, ...(extra ?? {}) });
+      const c = await ins("courses", { year_id: year.id, subject_id: sb.id, section_id: sec.id, weekly_periods: w, daily_max: name === "رياضيات" || name === "لغة ع��بية" ? 2 : 1, ...(extra ?? {}) });
       const a = await ins("teacher_assignments", { course_id: c.id, teacher_id: T[tIdx].id, start_date: addDays(today, -20) });
       await pr.c.rpc("decide_assignment", { _id: a.id, _approve: true });
       courses.push({ ...c, subject: name, sec: s, teacher: T[tIdx] });

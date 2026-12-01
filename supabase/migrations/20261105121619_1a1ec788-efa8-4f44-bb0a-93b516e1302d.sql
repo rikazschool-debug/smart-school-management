@@ -80,7 +80,7 @@ begin
   if dist > st.radius_m then raise exception 'أنت خارج نطاق المدرسة (% م، المسموح % م)', round(dist), st.radius_m; end if;
   if _hr_at_closed(_school,_hr_today()) then raise exception 'يوم الحضور مغلق'; end if;
   k := 'mobile:' || left(btrim(coalesce(_key,'')),120);
-  if k = 'mobile:' then raise exception 'مفتاح العملية مطلو��'; end if;
+  if k = 'mobile:' then raise exception 'مفتاح العملية مطلوب'; end if;
   insert into hr_att_punches(org_id,employee_id,at,source,key,created_by,school_id,distance_m,accuracy_m)
     values(_org,emp,t,'mobile',k,auth.uid(),_school,round(dist),round(_accuracy)) on conflict (org_id,key) do nothing;
   if not found then return jsonb_build_object('duplicate',true); end if;

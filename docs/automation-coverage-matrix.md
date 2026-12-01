@@ -80,7 +80,7 @@
 | شؤون الطلاب | المفوضون بالاستلام | `authorized_pickups` | مست��عد | — | بيانات المفوضين بالاستلام حساسة أمنيًا |
 | الأنشطة والفعاليات | الأنشطة والفعاليات | `events` | منفّذ ومختَبَر | ds.api.events | _api_rows_all:events |
 | الأنشطة والفعاليات | مواعيد جلسات الفعاليات | `event_sessions` | منفّذ ومختَبَر | ds.api.event_sessions | _api_rows_all:event_sessions |
-| الأنشطة والفعاليات | طلبات المشاركة | `event_applications` | منفّذ و��خت��بَر | ds.api.event_applications | _api_rows_all:event_applications |
+| الأنشطة والفعاليات | طلبات المشاركة | `event_applications` | منفّذ ومختَبَر | ds.api.event_applications | _api_rows_all:event_applications |
 | التواصل والتعاون | التعاميم المنشورة | `circulars` | منفّذ ومختَبَر | ds.api.circulars | _api_rows_all:circulars |
 | التقارير | التقارير والإحصائيات | `reports` | غير مكتمل — مؤجل | — | مؤجل لمرحلة التقارير (D) |
 | التقارير | مؤشرات الزيارات الصفية (أعداد) | `class_visit_stats` | غير مكتمل — يحتاج خدمة | — | مصدر مجمّع؛ يحتاج خدمة تجميع بحد أدنى للعدد قبل استخدامه في الأتمتة |

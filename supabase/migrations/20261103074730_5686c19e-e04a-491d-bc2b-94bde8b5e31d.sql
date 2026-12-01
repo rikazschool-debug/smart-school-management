@@ -142,7 +142,7 @@ declare t support_tickets; mgr boolean; me boolean; to_s text; days int; d jsonb
     d := d || jsonb_build_object('from', t.priority, 'to', _value); update support_tickets set priority=_value where id=_ticket;
   elsif _action='category' then
     if not mgr then raise exception 'إجراء غير متاح'; end if;
-    if nullif(_value,'') is not null and not exists(select 1 from support_categories c where c.id=_value::uuid and c.is_active and ((t.scope='platform' and c.org_id is null) or (t.scope='school' and c.org_id=t.org_id))) then raise exception 'ت��نيف غير صالح'; end if;
+    if nullif(_value,'') is not null and not exists(select 1 from support_categories c where c.id=_value::uuid and c.is_active and ((t.scope='platform' and c.org_id is null) or (t.scope='school' and c.org_id=t.org_id))) then raise exception 'تصنيف غير صالح'; end if;
     d := d || jsonb_build_object('from', t.category_id, 'to', nullif(_value,'')); update support_tickets set category_id=nullif(_value,'')::uuid where id=_ticket;
   elsif _action='resolve' then
     if not support_handler(t) or t.status in ('resolved','closed','cancelled') then raise exception 'إجراء غير متاح'; end if;
@@ -193,7 +193,7 @@ declare t support_tickets; nid uuid; begin
     if nid is not null then return nid; end if;
   end if;
   if _kind not in ('private','team') then raise exception 'نوع غير صالح'; end if;
-  if length(trim(coalesce(_body,''))) = 0 then raise exception 'اكتب الملاحظة'; end if;
+  if length(trim(coalesce(_body,''))) = 0 then raise exception 'اك��ب الملاحظة'; end if;
   if _kind='private' then
     if _recipient is null or _recipient=auth.uid() or _recipient=t.requester then raise exception 'اختر مستلم الملاحظة'; end if;
     if not (_recipient=t.assignee or exists(select 1 from memberships m where m.user_id=_recipient and m.is_active and

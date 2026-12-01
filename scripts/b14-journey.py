@@ -60,7 +60,7 @@ async def main():
         await p.get_by_label("بحث المسؤول للصف 2").fill("زياد"); await p.wait_for_timeout(300)
         check("3 a row cannot pick itself", "لا نتائج" in await p.get_by_label("نتائج المسؤول للصف 2").inner_text())
         await p.get_by_label("المسؤول المباشر للصف 2").click(); await p.wait_for_timeout(300)
-        await pick(p, 2, "��بدالرحمن", "عبدالرحمن المالك")
+        await pick(p, 2, "عبدالرحمن", "عبدالرحمن المالك")
         await pick(p, 2, "عبدالرحمن", "عبدالرحمن السالم")
         check("4 changed to the other manager", "عبدالرحمن السالم" in await p.get_by_label("المسؤول المباشر للصف 2").inner_text())
         await pick(p, 2, "عبدالرحمن", "عبدالرحمن المالك")

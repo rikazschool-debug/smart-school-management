@@ -453,7 +453,7 @@ begin
   if r.id is null or not (public.att_gate(r.school_id) or public.is_teacher_of_student(r.student_id)) then raise exception 'غير مصرح'; end if;
   if _to='preparing' and r.status='arrived' then update pickup_requests set status='preparing', preparing_at=now(), updated_at=now() where id=_id;
   elsif _to='ready' and r.status in ('arrived','preparing') then update pickup_requests set status='ready', ready_at=now(), ready_by=auth.uid(), updated_at=now() where id=_id;
-  else raise exception 'انتقال غير مسموح ��ن الحالة %', r.status; end if;
+  else raise exception 'انتقال غير مسموح من الحالة %', r.status; end if;
   perform public._att_event(r.school_id, 'pickup', _id, _to, null, null, null);
 end $$;
 

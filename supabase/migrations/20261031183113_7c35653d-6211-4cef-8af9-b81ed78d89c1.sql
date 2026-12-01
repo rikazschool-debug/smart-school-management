@@ -243,7 +243,7 @@ end $$;
 create or replace function public.record_absence(_teacher uuid, _date date, _note text default null) returns uuid language plpgsql security definer set search_path=public as $$
 declare sid uuid; aid uuid; begin
   select school_id into sid from teachers where id=_teacher;
-  if sid is null or not can_manage_school(sid) then raise exception 'غير مصرح'; end if;
+  if sid is null or not can_manage_school(sid) then raise exception 'غير م��رح'; end if;
   insert into teacher_absences(school_id, teacher_id, date, note) values (sid, _teacher, _date, _note) on conflict (teacher_id, date) do update set note=coalesce(excluded.note, teacher_absences.note) returning id into aid;
   return aid;
 end $$;

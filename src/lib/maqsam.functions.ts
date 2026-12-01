@@ -131,7 +131,7 @@ export const mqSaveCreds = createServerFn({ method: "POST" })
     if (!data.keyId || !data.secret) return { ok: false, error: "أدخل رقم المفتاح وكلمة المرور معًا" };
     let base: string;
     try { base = c.normBase(data.base || "mq.maqsam.com"); await c.probe(base, c.authHeader(data.keyId, data.secret)); }
-    catch (e) { return { ok: false, error: (e instanceof Error ? e.message : "خطأ") + " — بقي الرب�� السابق كما هو" }; }
+    catch (e) { return { ok: false, error: (e instanceof Error ? e.message : "خطأ") + " — بقي الربط السابق كما هو" }; }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const r = await supabaseAdmin.rpc("_mq_creds_put" as never, { _org: data.orgId, _base: base, _kenc: await c.encrypt(data.keyId), _senc: await c.encrypt(data.secret),
       _hint: "…" + data.keyId.slice(-4), _user: context.userId } as never);

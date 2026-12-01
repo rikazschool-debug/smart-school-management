@@ -304,7 +304,7 @@ export function HrImport({ org, m, existing, onClose, onDone }: { org: string; m
   };
   const report = () => {
     const ws = XLSX.utils.aoa_to_sheet([[t("hr.imp.repRow"), t("hr.f.full_name"), t("hr.f.employee_no"), t("hr.c.school"), t("hr.imp.repResult"), t("hr.imp.repDetails")], ...res!.map((r) => [r.i, safe(r.p["full_name"] ?? ""), safe(r.p["employee_no"] ?? ""), safe(schools.find((s) => s.id === r.p["school_id"])?.name ?? r.schoolName), t(LBL[r.state]), safe([...r.errs, r.msg].filter(Boolean).join("، "))])]);
-    const b = XLSX.utils.book_new(); b.Workbook = { Views: [{ RTL: true }] }; XLSX.utils.book_append_sheet(b, ws, t("hr.imp.repSheet")); XLSX.writeFile(b, "تقرير-استيراد-الموظفين.xlsx");
+    const b = XLSX.utils.book_new(); b.Workbook = { Views: [{ RTL: true }] }; XLSX.utils.book_append_sheet(b, ws, t("hr.imp.repSheet")); XLSX.writeFile(b, "تقرير-استيراد-المو��فين.xlsx");
   };
   const shown = res ?? rows;
   const unmapped = head.map((h, k) => ({ h, k })).filter(({ h, k }) => h && h !== "#" && !Object.values(map).includes(k));

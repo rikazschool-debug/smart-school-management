@@ -14,6 +14,6 @@ begin
     raise exception 'لا يُحذف إصدار عقد؛ استخدم الإلغاء';
   end if;
   if old.status <> 'draft' and (new.data is distinct from old.data or new.effective_from is distinct from old.effective_from or new.version <> old.version) then
-    raise exception 'إصدار العقد مقفل بعد إصداره'; end if;
+    raise exception 'إصدا�� العقد مقفل بعد إصداره'; end if;
   return new;
 end $$;

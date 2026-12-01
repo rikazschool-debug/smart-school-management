@@ -153,7 +153,7 @@ begin
       sch := _api_uuid(_body->>'school_id');
       if sch is null or not sch = any(_sch) then return _api_err(403, 'out_of_scope', 'المدرسة خارج نطاق المفتاح'); end if;
     elsif not _all and cardinality(_sch) = 1 then sch := _sch[1];
-    elsif not _all then return _api_err(422, 'school_required', 'school_id مطلوب لهذا المفتاح');
+    elsif not _all then return _api_err(422, 'school_required', 'school_id مطلوب لهذا ��لم��تاح');
     end if;
     if not section_enabled(k.org_id, 'admissions') then return _api_err(503, 'section_paused', 'قسم القبول معلّق حاليًا'); end if;
     skey := 'api:' || k.id || ':' || ext;

@@ -258,7 +258,7 @@ declare c record; ex record; blk text; r record; reply_sender uuid; nseq bigint;
       perform _notify(mem.user_id, c.school_id, 'message', title, null, _conv_link(_conv), 'msg:' || mid);
     end loop;
     if reply_sender is not null and reply_sender<>auth.uid() then
-      perform _notify(reply_sender, c.school_id, 'reply', 'رد على رسالتك', null, _conv_link(_conv), 'reply:' || mid);
+      perform _notify(reply_sender, c.school_id, 'reply', 'رد ع��ى رسالتك', null, _conv_link(_conv), 'reply:' || mid);
     end if;
   exception when others then null;
   end;

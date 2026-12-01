@@ -484,7 +484,7 @@ declare g record; kind text; st record; cid uuid; key text; begin
   if g is null or st is null then raise exception 'بيانات غير صالحة'; end if;
   if auth.uid() not in (_staff_user, g.user_id) then raise exception 'لا يمكنك بدء محادثة باسم مستخدم آخر'; end if;
   kind := case when _family_ok(_student, _guardian, _staff_user, 'teacher') then 'teacher' when _family_ok(_student, _guardian, _staff_user, 'admin') then 'admin' else null end;
-  if kind is null then raise exception 'لا توجد علاقة تعليمية أو أسرية سارية تسمح بهذه المحادثة'; end if;
+  if kind is null then raise exception 'لا توجد علاقة تعليمية أو ��سرية سارية تسمح بهذه المحادثة'; end if;
   key := 'family:' || _student || ':' || _guardian || ':' || _staff_user;
   insert into conversations(org_id, school_id, kind, student_id, guardian_id, staff_user_id, staff_kind, dedupe_key, created_by)
     values (school_org(st.school_id), st.school_id, 'family', _student, _guardian, _staff_user, kind, key, auth.uid())
@@ -777,7 +777,7 @@ declare c record; n int; u uuid; begin
   insert into circular_versions(circular_id, version, title, body, requires_ack, ack_due, audience, published_by) values (_id, 1, c.title, c.body, c.requires_ack, c.ack_due, c.audience, auth.uid());
   update circulars set status='published', version=1, published_at=now() where id=_id;
   for u in select user_id from circular_recipients where circular_id=_id and user_id<>auth.uid() loop
-    perform _notify(u, c.school_id, 'circular', case when c.requires_ack then 'تعميم يتطلب إقر��رك: ' else 'تعميم جديد: ' end || c.title, c.publisher_label, '/app/communication?tab=circulars&circular=' || _id, 'circ:' || _id || ':1');
+    perform _notify(u, c.school_id, 'circular', case when c.requires_ack then 'تعميم يتطلب إقرارك: ' else 'تعميم جديد: ' end || c.title, c.publisher_label, '/app/communication?tab=circulars&circular=' || _id, 'circ:' || _id || ':1');
   end loop;
   perform _audit(c.org_id, c.school_id, null, _id, 'circular_publish', jsonb_build_object('version', 1, 'recipients', n));
   return n;

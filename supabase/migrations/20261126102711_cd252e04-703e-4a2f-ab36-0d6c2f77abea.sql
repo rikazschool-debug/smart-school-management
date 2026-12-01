@@ -133,7 +133,7 @@ AS $function$
 $function$;
 
 INSERT INTO public.au_sections(key,label,parent,area,status,reason)
-VALUES ('au_data','مركز الأتمتة — قراءة بيانات الأقسام التشغيلية','users_admin','central','excluded','صلاحيات قراءة لمركز الأتم��ة نفسه؛ لا تُبنى عليها قواعد أتمتة')
+VALUES ('au_data','مركز الأتمتة — قراءة بيانات الأقسام التشغيلية','users_admin','central','excluded','صلاحيات قراءة لمركز الأتمتة نفسه؛ لا تُبنى عليها قواعد أتمتة')
 ON CONFLICT (key) DO NOTHING;
 
 -- 'section:action' entries: view = section view; operational actions (organize/publish/operate) are satisfied either by
