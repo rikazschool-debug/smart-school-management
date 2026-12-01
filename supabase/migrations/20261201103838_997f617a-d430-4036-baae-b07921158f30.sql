@@ -4,7 +4,7 @@ DECLARE y academic_years;
 BEGIN
  SELECT * INTO y FROM academic_years WHERE id=_year AND school_id=_school FOR SHARE;
  IF y.id IS NULL THEN RAISE EXCEPTION 'العام خارج المدرسة'; END IF;
- IF y.status='closed' THEN RAISE EXCEPTION 'العام مغلق — التهيئة المالية للقر��ءة فقط' USING ERRCODE='42501'; END IF;
+ IF y.status='closed' THEN RAISE EXCEPTION 'العام مغلق — التهيئة المالية للقراءة فقط' USING ERRCODE='42501'; END IF;
 END $$;
 REVOKE ALL ON FUNCTION public._sf_setup_year_guard(uuid,uuid) FROM PUBLIC,anon,authenticated;
 GRANT EXECUTE ON FUNCTION public._sf_setup_year_guard(uuid,uuid) TO service_role;

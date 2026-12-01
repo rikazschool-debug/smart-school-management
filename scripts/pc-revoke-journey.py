@@ -34,7 +34,7 @@ async def main():
         d=a.get_by_role("alertdialog").or_(a.get_by_role("dialog"))
         await a.screenshot(path=str(S/"1_confirm.png")); ta=await d.locator("textarea").count()
         chk("2 approving an invoice with no file asks only for confirmation (no reason box)",ta==0,ta)
-        await d.get_by_role("button").filter(has_text=re.compile("تأكيد|نعم|موافق|متابع��|اعتماد")).first.click(); await a.wait_for_timeout(3000)
+        await d.get_by_role("button").filter(has_text=re.compile("تأكيد|نعم|موافق|متابعة|اعتماد")).first.click(); await a.wait_for_timeout(3000)
         _,g2=rpc(tok("officer"),"pc_expense_get",{"_id":e2}); await a.screenshot(path=str(S/"2_approved.png"))
         chk("3 invoice approved without attachment; no exception recorded",g2["status"]=="approved" and not g2.get("no_attachment_ok_by"),[g2["status"],g2.get("no_attachment_ok_by")])
         # live session: open E3, keep page, owner withdraws the approver role

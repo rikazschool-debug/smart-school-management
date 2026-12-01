@@ -37,7 +37,7 @@ async def main():
             await expect(p.get_by_text("غير مفعّل. التفعيل يوقف كل القواعد فورًا", exact=False)).to_be_visible()
             check("resume from the settings screen", True)
             await p.goto(f"{B}/app/automation?tab=overview")
-            await expect(p.get_by_text("ا��محرك المركزي: يعمل")).to_be_visible(timeout=30_000)
+            await expect(p.get_by_text("المحرك المركزي: يعمل")).to_be_visible(timeout=30_000)
             await expect(p.get_by_text("· آخر دورة", exact=False)).to_be_visible()
             check("overview shows the engine running again with its last cycle", True); await p.screenshot(path=f"{D}/4-overview-running.png")
             await p.goto(f"{B}/app/automation?tab=audit")

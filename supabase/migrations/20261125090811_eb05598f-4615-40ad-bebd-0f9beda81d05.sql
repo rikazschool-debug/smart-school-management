@@ -327,7 +327,7 @@ begin
   if _q ? 'sort' then
     srt := _q->>'sort';
     if not exists (select 1 from jsonb_array_elements_text(r->'sortable') s where s = srt) then return _api_err(400, 'bad_parameter', 'sort: غير مدعوم لهذا المورد'); end if;
-    if not srt = any(f) then return _api_err(403, 'forbidden_fields', 'لا يمكن الفرز بحقل غير مصرح به'); end if;
+    if not srt = any(f) then return _api_err(403, 'forbidden_fields', 'لا ي��كن الفرز بحقل غير مصرح به'); end if;
   else
     srt := coalesce((select s from jsonb_array_elements_text(r->'sortable') s where s = any(f) limit 1), 'id');
   end if;

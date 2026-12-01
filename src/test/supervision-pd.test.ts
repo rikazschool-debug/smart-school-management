@@ -28,7 +28,7 @@ describe("meeting link", () => {
 
 describe("meeting links in reports", () => {
   it("counts each linked kind including visits", () => {
-    expect(linkSummary([{ kind: "visit" }, { kind: "plan" }, { kind: "need" }, { kind: "need" }])).toBe("خطة 1، ا��تياج 2، زيارة 1");
+    expect(linkSummary([{ kind: "visit" }, { kind: "plan" }, { kind: "need" }, { kind: "need" }])).toBe("خطة 1، احتياج 2، زيارة 1");
   });
   it("says no links instead of an empty cell", () => { expect(linkSummary([])).toBe("لا روابط"); });
 });

@@ -88,7 +88,7 @@ begin
   n := _api_key_norm(_org, coalesce(_p, '{}'));
   if _id is null then
     env := coalesce(_p->>'env', 'test');
-    if env not in ('test', 'live') then raise exception 'بيئ�� غير صالحة'; end if;
+    if env not in ('test', 'live') then raise exception 'بيئة غير صالحة'; end if;
     secret := _api_secret('rk_' || env || '_');
     insert into api_keys(org_id, name, system_name, description, env, key_hash, key_hint, school_ids, year_ids, term_ids, stage_ids, grade_ids, section_ids, scopes, direction, master, on_conflict, starts_at, expires_at, rate_min, rate_day, ip_allow, created_by)
     values (_org, n->>'name', n->>'system_name', n->>'description', env, _api_sha(secret), '…' || right(secret, 4),
@@ -215,7 +215,7 @@ begin
   perform _api_owner(_org);
   select * into k from api_keys where id = _api_uuid(_p->>'key_id') and org_id = _org;
   if k.id is null or k.status = 'revoked' then raise exception 'اختر مفتاحًا فعّالًا'; end if;
-  if not _api_url_ok(_p->>'url') then raise exception 'الرابط يجب أن يكون https باسم نطاق عام دون منفذ أو عنوان IP أو بيانات دخول'; end if;
+  if not _api_url_ok(_p->>'url') then raise exception 'الرابط يجب أن يكون https باسم نطاق عام دون منفذ أو عنوان IP أو بيا��ات دخول'; end if;
   ev := array(select distinct e from jsonb_array_elements_text(coalesce(_p->'events', '[]')) e);
   if cardinality(ev) = 0 then raise exception 'اختر حدثًا واحدًا على الأقل'; end if;
   foreach x in array ev loop

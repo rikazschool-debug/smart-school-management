@@ -116,7 +116,7 @@ describe("validation rules (import and single add)", () => {
     expect(b.existingId).toBeUndefined(); expect(b.errors.join()).toMatch(/تعارض/);
   });
   it("section capacity is enforced before saving", () => {
-    const r = validate("students", [raw({ full_name: "أ", national_id: "1000000011", grade: "الأول", section: "أ" }), raw({ full_name: "ب", national_id: "1000000012", grade: "الأول", section: "أ" })], lk);
+    const r = validate("students", [raw({ full_name: "أ", national_id: "1000000011", grade: "ا��أول", section: "أ" }), raw({ full_name: "ب", national_id: "1000000012", grade: "الأول", section: "أ" })], lk);
     expect(r[0]!.errors).toEqual([]); expect(r[1]!.errors.join()).toMatch(/ممتلئة/);
   });
   it("guardian needs a name and a valid mobile; never matched by name alone", () => {
