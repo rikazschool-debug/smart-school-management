@@ -118,7 +118,7 @@ const en: Dict = {
   "إنجاز": "Complete",
   "النتيجة": "Outcome",
   "موعد المتابعة (اختياري)": "Follow-up due (optional)",
-  "المسؤول عن ��لمتابعة": "Follow-up owner",
+  "المسؤول عن المتابعة": "Follow-up owner",
   "— بلا مسؤول —": "— No owner —",
   "ملاحظات": "Notes",
   "تم تسجيل النتيجة": "Outcome recorded",

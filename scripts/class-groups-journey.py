@@ -50,7 +50,7 @@ async def main():
         check("restore brings member back", await p.get_by_text("أزالهم المدير").count() == 0 and await p.locator("aside li", has_text="ولي ابنين").count() > 0)
         await p.get_by_role("button", name="إعدادات المجموعة").click(); await p.wait_for_timeout(500)
         await p.get_by_role("menuitemcheckbox", name="النشر للمعلمين والمشرفين وأولياء الأمور").click(); await p.wait_for_timeout(2500)
-        check("policy chip updated", await p.get_by_text("النشر للمعلمين والمشرفين وأولياء الأمور").first.is_visible())
+        check("policy chip updated", await p.get_by_text("النشر للمعلمين والمشرفين وأولياء ا��أمور").first.is_visible())
         await p.screenshot(path=f"{OUT}/1_principal.png"); await ctx.close()
         # 2. posting allowed/blocked on phones
         async def try_send(who, text):

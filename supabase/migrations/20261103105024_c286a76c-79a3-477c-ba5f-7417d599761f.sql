@@ -163,7 +163,7 @@ begin
   for x in select * from jsonb_array_elements(coalesce(f.core, _pc_core_default())) loop
     if (x->>'required')::boolean then
       if x->>'key'='invoice_date' and e.invoice_date is null then raise exception 'الحقل «%» مطلوب', x->>'label'; end if;
-      if x->>'key'='invoice_no' and e.invoice_no is null then raise exception 'الحقل «%» مطلوب', x->>'label'; end if;
+      if x->>'key'='invoice_no' and e.invoice_no is null then raise exception '��لحقل «%» مطلوب', x->>'label'; end if;
       if x->>'key'='category' and e.category_id is null then raise exception 'الحقل «%» مطلوب', x->>'label'; end if;
       if x->>'key'='notes' and e.notes is null then raise exception 'الحقل «%» مطلوب', x->>'label'; end if;
     end if;
@@ -374,7 +374,7 @@ begin
   select * into r from pc_requests where id=_id for update;
   if r.id is null or not _pc_req_ok(_id, 'view') then raise exception 'الطلب غير موجود أو خارج نطاقك' using errcode='42501'; end if;
   if not section_enabled(r.org_id, 'finance') then raise exception 'القسم غير مفعّل' using errcode='42501'; end if;
-  if r.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
+  if r.rev <> _rev then raise exception 'تغيّر السجل؛ حدّ�� الصفحة'; end if;
   if r.custody_id is not null then select * into c from pc_custodies where id=r.custody_id for update; end if;
   holder := coalesce(c.holder_id, r.created_by);
   label := case r.kind when 'topup' then 'تعزيز' when 'settlement' then 'تسوية' when 'purchase' then 'شراء مسبق' when 'adjust' then 'معالجة فرق' else 'نقل عهدة' end;

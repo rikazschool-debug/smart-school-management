@@ -71,7 +71,7 @@
 - `_sf_event_notify_trg` (sf_events)، `_sf_receipt_notify_trg` (sf_receipts)، `_sf_reverse_notify_trg` (sf_collections).
 - `_support_follow_notify_trg` (support_events)، `notify_post` (classroom_posts)، `_evt_outbox_trg` (evt_applications)، `_hr_login_follow_trg` (hr_assignments)، `_hr_alerts_src_trg` (hr_settings).
 
-### 1.5 مسارات الموافقات والاعتمادات (يجب ألا يتجاوزها المحرك)
+### 1.5 مسارات الموافقات والاعتمادات (يجب أ��ا يتجاوزها المحرك)
 
 | المسار | الآلية الحالية |
 |---|---|
@@ -215,7 +215,7 @@
 | تسلسلي/متوازي | الخطوات مرتبة داخل الوظيفة؛ «متوازي» = وظائف مستقلة بنفس run |
 | Idempotency | `au_outbox.dedupe_key` فريد + `au_jobs.idem_key = rule_version:entity:action:period` فريد + `_notify` يمنع التكرار بـ `dedupe_key` |
 | التزامن | `SKIP LOCKED` + `pg_try_advisory_xact_lock(hash(org))` لمنع تشغيلين متداخلين للمنظمة نفسها |
-| إعادة المحاولة | تأخير أُسّي 1، 5، 30 دقيقة، أقصى 3 محاولات |
+| إعادة المحا��لة | تأخير أُسّي 1، 5، 30 دقيقة، أقصى 3 محاولات |
 | DLQ | `status='dead'` بعد آخر محاولة + إشعار مدير النظام مرة واحدة يوميًا |
 | التعارضات والأولويات | `priority` على القاعدة؛ قاعدة واحدة لكل (حدث، كيان، إجراء، مستلم) خلال نافذة `cooldown` |
 | منع الحلقات | أحداث يولدها المحرك تحمل `origin='automation'` و`depth`؛ الحد الأقصى depth = 2، ولا تُطابَق القواعد على أحداث المحرك في المرحلة الأولى أصلًا |

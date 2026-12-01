@@ -125,7 +125,7 @@ try {
   const pvr = await hr.c.rpc("hr_open_preview", { _org: org, _kind: "leave", _rows: leaveRows }); if (pvr.error) console.log("preview error", pvr.error.message); const pv = pvr.data as any;
   check("preview: 3 ok, 3 errors (unknown no, duplicate in file, unknown type)", pv.ok === 3 && pv.errors === 3 && pv.input_rows === 6, pv);
   check("preview total = 63.5 and split by branch", Number(pv.total) === 63.5 && pv.by_school["فرع أ"].rows === 1 && pv.by_school["فرع ب"].rows === 2 && Number(pv.by_school["فرع ب"].total) === 42.5, pv.by_school);
-  check("save refused while errors remain", has(await hr.c.rpc("hr_open_save", { _org: org, _kind: "leave", _p: { title: "أرصدة 2026", source_ref: "نظام سابق.xlsx", source_rows: 6, source_total: 63.5, rows: leaveRows } }), "ص��ّح"));
+  check("save refused while errors remain", has(await hr.c.rpc("hr_open_save", { _org: org, _kind: "leave", _p: { title: "أرصدة 2026", source_ref: "نظام سابق.xlsx", source_rows: 6, source_total: 63.5, rows: leaveRows } }), "صحّح"));
   check("view-only cannot preview", has(await view.c.rpc("hr_open_preview", { _org: org, _kind: "leave", _rows: leaveRows }), "غير مصرح"));
   const good = leaveRows.slice(0, 3);
   const LB = (await hr.c.rpc("hr_open_save", { _org: org, _kind: "leave", _p: { title: "أرصدة 2026", source_ref: "نظام سابق.xlsx", source_rows: 3, source_total: 60, rows: good } })).data as string;

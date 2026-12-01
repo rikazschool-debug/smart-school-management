@@ -10,7 +10,7 @@ begin
     else
       if e not in ('grant','deny') then raise exception 'نوع غير معروف'; end if;
       if not _perm_valid(r->>'section', r->>'action', case when e='grant' then sc end) then raise exception 'صلاحية غير مدعومة'; end if;
-      if e='grant' and sc is null then raise exception 'حد�� النطاق'; end if;
+      if e='grant' and sc is null then raise exception 'حدد النطاق'; end if;
       insert into perm_overrides(org_id,user_id,section,action,effect,scope,reason,created_by)
         values (_org,_uid,r->>'section',r->>'action',e,case when e='grant' then sc end,btrim(_reason),_actor)
         on conflict (org_id,user_id,section,action) do update set effect=excluded.effect, scope=excluded.scope, reason=excluded.reason, created_by=excluded.created_by, created_at=now();
