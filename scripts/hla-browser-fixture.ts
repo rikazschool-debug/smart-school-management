@@ -27,7 +27,7 @@ for (const t of Object.keys(names)) {
   users[t] = { id: s.data.user!.id, email, c };
 }
 const o = users.owner!.c;
-const org = (await o.rpc("create_organization", { _org_name: "مؤسسة تجربة الموقع", _school_name: "فرع الموقع" })).data as string;
+const org = (await o.rpc("create_organization", { _org_name: "مؤس��ة تجربة الموقع", _school_name: "فرع الموقع" })).data as string;
 const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id;
 await admin.from("memberships").insert([{ user_id: users.mgr!.id, org_id: org, school_id: A, role: "teacher" }, { user_id: users.emp!.id, org_id: org, school_id: A, role: "teacher" }, { user_id: users.pr!.id, org_id: org, school_id: A, role: "principal" }]);
 for (const t of ["emp", "pr"]) {

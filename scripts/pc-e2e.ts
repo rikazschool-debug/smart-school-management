@@ -187,7 +187,7 @@ try {
   // separate balances per custody, no auto-compensation
   check("21 each custody keeps its own balance", Number((await get(off.c, C1)).bal.book) === 650 && Number(g2.bal.book) === 300);
   // own funds path
-  const own = await off.c.rpc("pc_expense_save", { _org: org, _id: null, _d: { own_funds: true, school_id: A, purchase_date: today, description: "من مالي", supplier: "محل", lines: [{ description: "x", amount: 40 }], no_attachment_reason: "فقدت الف��تورة الأصلية" }, _rev: 0, _key: k() });
+  const own = await off.c.rpc("pc_expense_save", { _org: org, _id: null, _d: { own_funds: true, school_id: A, purchase_date: today, description: "من مالي", supplier: "محل", lines: [{ description: "x", amount: 40 }], no_attachment_reason: "فقدت الفاتورة الأصلية" }, _rev: 0, _key: k() });
   let owg = (await off.c.rpc("pc_expense_get", { _id: own.data })).data as any;
   await off.c.rpc("pc_expense_action", { _id: own.data, _action: "submit", _rev: owg.rev, _reason: null });
   owg = (await apr.c.rpc("pc_expense_get", { _id: own.data })).data as any;

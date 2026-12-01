@@ -120,7 +120,7 @@ declare tt record; co record; per record; te record; days int[]; ref date; c rec
     return 'المعلم ' || te.full_name || ' لديه حصة في فرع آخر في هذا الوقت (' || w || ')'; end if;
   -- course count / daily cap
   select count(*) into n from timetable_slots where timetable_id=_tt and course_id=_course and id is distinct from _id;
-  if n + 1 > co.weekly_periods then return 'تجاوز عدد حصص المقرر ال��سبوعي (' || co.weekly_periods || ')'; end if;
+  if n + 1 > co.weekly_periods then return 'تجاوز عدد حصص المقرر الأسبوعي (' || co.weekly_periods || ')'; end if;
   if co.daily_max is not null then
     select count(*) into n from timetable_slots where timetable_id=_tt and course_id=_course and day=_day and id is distinct from _id;
     if n + 1 > co.daily_max then return 'تجاوز الحد اليومي للمادة (' || co.daily_max || ') يوم ' || dn[_day+1]; end if;
@@ -291,7 +291,7 @@ end $$;
 create or replace function public.tt_gen_apply(_run uuid, _slots jsonb) returns int language plpgsql security definer set search_path=public as $$
 declare r record; t record; x jsonb; n int := 0; begin
   select * into r from tt_gen_runs where id=_run for update;
-  if r.id is null or not can_manage_school(r.school_id) then raise exception 'غير مصرح'; end if;
+  if r.id is null or not can_manage_school(r.school_id) then raise exception 'غير ��صرح'; end if;
   if r.status not in ('done','partial','timeout') then raise exception 'لا توجد نتيجة قابلة للتطبيق لهذا التشغيل'; end if;
   select * into t from timetables where id=r.timetable_id for update;
   if t.status <> 'draft' then raise exception 'المسودة لم تعد مسودة'; end if;

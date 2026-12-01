@@ -250,7 +250,7 @@ function People({ org, school, initialUser = null }: { org: string; school: stri
                           <span className="block truncate font-semibold">{p.name}{login(p.user_id) && <span dir="ltr" className="ms-2 font-mono text-xs font-normal text-muted-foreground">{login(p.user_id)!.username}</span>}{login(p.user_id)?.pending && <span className="ms-2 rounded bg-warning/15 px-1.5 text-xs font-normal">{tr("ws24.permissions.1582")}</span>}</span>
                           <span className="block truncate text-xs text-muted-foreground">
                             {p.base.map((b) => `${ROLE_LABELS[b.role] ?? b.role}${b.school ? ` — ${b.school}` : ""}${b.active ? "" : tr("ws24.permissions.1571")}`).join(tr("ws24.panels.201")) || "—"}
-                            {p.roles.length ? ` ��� ${p.roles.map((id) => roles.data!.find((r) => r["id"] === id)?.["name"]).filter(Boolean).join(tr("ws24.panels.201"))}` : ""}
+                            {p.roles.length ? ` • ${p.roles.map((id) => roles.data!.find((r) => r["id"] === id)?.["name"]).filter(Boolean).join(tr("ws24.panels.201"))}` : ""}
                           </span>
                         </span>
                         <span className="shrink-0 text-xs text-primary">{tr("ws24.permissions.1603")}</span>

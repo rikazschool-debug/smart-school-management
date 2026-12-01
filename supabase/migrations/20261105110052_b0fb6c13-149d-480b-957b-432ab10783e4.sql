@@ -319,7 +319,7 @@ begin
   if _action='approve' then
     if d.status <> 'draft' then raise exception 'القرار ليس مسودة'; end if;
     if not _hr_mn_ok(d.employee_id,'approve') then raise exception 'غير مصرح بالاعتماد'; end if;
-    if d.created_by = auth.uid() then raise exception 'لا يع��مد القرار من أعدّه'; end if;
+    if d.created_by = auth.uid() then raise exception 'لا يعتمد القرار من أعدّه'; end if;
     if e.user_id = auth.uid() then raise exception 'لا يمكنك اعتماد قرار يخصك'; end if;
     if exists(select 1 from hr_pay_runs r where r.org_id=d.org_id and r.month=d.from_month and r.status='approved') and d.mode='once' then raise exception 'مسير شهر القرار معتمد؛ أنشئ قرارًا لشهر لاحق'; end if;
     update hr_decisions set status='approved', approved_by=auth.uid(), approved_at=now(), rev=rev+1 where id=_id;
@@ -431,7 +431,7 @@ begin
     if a.status <> 'approved' or a.payment_status <> 'pending_link' then raise exception 'السلفة ليست بانتظار تأكيد الصرف'; end if;
     if not _hr_py_ok(a.org_id,'pay') then raise exception 'غير مصرح بتأكيد الصرف'; end if;
     select finance_link into lk from hr_pay_settings where org_id=a.org_id;
-    if lk is null then raise exception 'بانتظار إعداد الربط المالي: لا يُؤكد الصرف قبل أن يسجل المالك الربط المعتمد'; end if;
+    if lk is null then raise exception 'بانتظار إعداد الربط المالي: لا يُؤكد الصرف قبل أن يسجل المالك ا��ربط المعتمد'; end if;
     if length(btrim(coalesce(_ref,''))) < 2 then raise exception 'اكتب مرجع الصرف'; end if;
     update hr_advances set payment_status='paid', payment_ref=btrim(_ref), paid_by=auth.uid(), paid_at=now(), rev=rev+1 where id=_id;
     perform _hr_log(a.org_id,'advance',_id,'pay',null,jsonb_build_object('ref',btrim(_ref)),null);

@@ -60,7 +60,7 @@ try {
   check("RM4 scoped run touches only the listed schools (live data untouched)", !job.error && (job.data as any).sent === 0, job.data);
 
   // ---- old notification after request transfer ----
-  const f1 = (await pr.c.rpc("adm_save_form", { _id: null, _school: S, _d: { name: "ط��ب", purpose: "x", audience: ["teacher"], handler_user: vp.id, allow_files: true, fields: [{ label: "الموضوع", type: "text", required: true }] } })).data as string;
+  const f1 = (await pr.c.rpc("adm_save_form", { _id: null, _school: S, _d: { name: "طلب", purpose: "x", audience: ["teacher"], handler_user: vp.id, allow_files: true, fields: [{ label: "الموضوع", type: "text", required: true }] } })).data as string;
   await pr.c.rpc("adm_set_form_status", { _id: f1, _status: "active" });
   const rq = (await t1.c.rpc("adm_save_request", { _id: null, _form: f1, _answers: { f1: "موضوع" }, _rev: null })).data as any;
   const fr = (await t1.c.rpc("create_admin_file", { _entity: "request", _id: rq.id, _name: "a.pdf", _mime: "application/pdf", _size: 9 })).data as any;
