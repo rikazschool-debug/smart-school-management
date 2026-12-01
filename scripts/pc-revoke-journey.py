@@ -24,7 +24,7 @@ async def main():
     def mk(desc,amt):
         s,eid=rpc(off,"pc_expense_save",{"_org":org,"_id":None,"_d":{"custody_id":cid,"purchase_date":today,"description":desc,"supplier":"بقالة الحي","lines":[{"description":desc,"amount":amt}]},"_rev":0,"_key":str(__import__("uuid").uuid4())})
         s2,g=rpc(off,"pc_expense_get",{"_id":eid}); s3,_=rpc(off,"pc_expense_action",{"_id":eid,"_action":"submit","_rev":g["rev"],"_reason":None}); return eid,s3
-    e2,s2=mk("ماء للضيافة",25); e3,s3=mk("مناديل",15)
+    e2,s2=mk("ماء ��لضيافة",25); e3,s3=mk("مناديل",15)
     chk("1 invoices without any attachment are submitted (no reason)",s2 in (200,204) and s3 in (200,204),[s2,s3])
     async with async_playwright() as p:
         b=await p.chromium.launch(headless=True)

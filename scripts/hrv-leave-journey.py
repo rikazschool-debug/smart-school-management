@@ -49,7 +49,7 @@ async def main():
         check("6 employee phone: «إجازاتي» shows balance 30", await e.get_by_text("30").count() >= 1 and await e.get_by_text("يوم متاح").count() == 1)
         await e.get_by_role("button", name="طلب إجازة").click()
         await e.get_by_label("من").fill("2026-11-15"); await e.get_by_label("إلى").fill("2026-11-21"); await e.wait_for_timeout(2500)
-        check("7 live count: 5 work days, routed via manager", await e.get_by_text("المدة 5 يوم").count() == 1 and await e.get_by_text("المديرة المباشرة").count() >= 1)
+        check("7 live count: 5 work days, routed via manager", await e.get_by_text("الم��ة 5 يوم").count() == 1 and await e.get_by_text("المديرة المباشرة").count() >= 1)
         await e.get_by_role("button", name="إرسال الطلب").dblclick(); await e.wait_for_timeout(3500)
         n = cnt("hr_leave_requests", {"employee_id": F["employee"]})
         check("8 double tap → exactly one request", n == "1", n)

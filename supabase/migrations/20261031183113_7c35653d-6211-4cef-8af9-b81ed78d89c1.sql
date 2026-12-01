@@ -123,7 +123,7 @@ create or replace function public.check_slot() returns trigger language plpgsql 
 declare tt record; co record; per record; days int[]; d date; c record; dn text[] := array['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 begin
   select * into tt from timetables where id=new.timetable_id;
-  if tt.status <> 'draft' then raise exception 'لا يمكن تعديل جدول منشور؛ أنشئ نسخة تعديل منه'; end if;
+  if tt.status <> 'draft' then raise exception 'لا يمكن تعديل جد��ل منشور؛ أنشئ نسخة تعديل منه'; end if;
   new.school_id := tt.school_id;
   select * into co from courses where id=new.course_id;
   if co.school_id <> tt.school_id or co.year_id <> tt.year_id then raise exception 'المقرر لا يتبع سنة هذا الجدول'; end if;

@@ -18,7 +18,7 @@ begin
   if e.user_id=auth.uid() and not is_org_owner(_org) then raise exception 'لا يعدّل الموظف ملفه الوظيفي بنفسه'; end if;
   sens := _hr_emp_ok(e.id,'sensitive');
   foreach k in array sk loop
-    if not sens and nullif(btrim(coalesce(_p->>k,'')),'') is not null then raise exception 'إدخال البيانات الحساسة يحتاج صلاحية مستقلة'; end if;
+    if not sens and nullif(btrim(coalesce(_p->>k,'')),'') is not null then raise exception 'إدخال البيانات الحساسة يحتاج ��لاحية مستقلة'; end if;
   end loop;
   for k in select unnest(array['id_expiry','passport_expiry','passport_issue','licence_expiry']) loop
     v := nullif(btrim(coalesce(_p->>k,'')),'');

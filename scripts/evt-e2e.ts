@@ -163,7 +163,7 @@ try {
 
   // ---------- info needed + tracking ----------
   const A2b = await appId(a2.ref);
-  const inf = await R(p1, "evt_app_act", { _id: A2b.id, _rev: A2b.rev, _action: "info", _message: "أرفق صحة تاريخ الميلاد" });
+  const inf = await R(p1, "evt_app_act", { _id: A2b.id, _rev: A2b.rev, _action: "info", _message: "أرفق صح�� تاريخ الميلاد" });
   check("33 request more info (message to applicant)", inf.d?.status === "info_needed", inf.e);
   const t2 = (await admin.rpc("_evt_public_track", { _code: a2.track, _ip: "ip-t" })).data as any;
   check("34 tracking link shows status + message + editable answers", t2.status === "info_needed" && t2.can_update && t2.message === "أرفق صحة تاريخ الميلاد" && t2.fields?.length > 0, t2);

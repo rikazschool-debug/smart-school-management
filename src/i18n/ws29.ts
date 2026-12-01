@@ -177,7 +177,7 @@ const en: Dict = {
   "مكالمات بانتظار المراجعة (فرع غير محدد أو تطابقات متعددة):": "Calls awaiting review (branch not set or multiple matches):",
   "تمت المزامنة": "Sync complete",
   "تُحفظ المكالمات الجديدة منذ بدء الربط فقط؛ لا يُستورد تاريخ الحساب تلقائيًا. تكرار السجل لا يضيف مكالمة.": "Only new calls since the link started are saved; account history is not imported automatically. Repeating a record does not add a call.",
-  "تتم المزامنة تلقائيًا عند فتح شاشة المكالمات (مرة كل دقيقة على الأكثر) مع تداخل زمني لاستدراك أي انقطاع؛ تكرار السجل لا يضيف مكالمة.": "Sync runs automatically when the calls screen opens (at most once a minute) with a time overlap to cover any gap; repeating a record does not add a call.",
+  "تتم المزامنة تلقائيًا عند فتح شاشة المكالمات (مرة كل دقيقة على الأكثر) مع تداخل زمني لاستدراك أي انقطا��؛ تكرار السجل لا يضيف مكالمة.": "Sync runs automatically when the calls screen opens (at most once a minute) with a time overlap to cover any gap; repeating a record does not add a call.",
   "موظفو Maqsam ↔ مستخدمو ركاز": "Maqsam agents ↔ Rikaz users",
   "لا يوجد موظفون بعد — شغّل المزامنة.": "No agents yet. Run a sync.",
   "غير نشط": "Inactive",

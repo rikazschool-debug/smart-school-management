@@ -52,7 +52,7 @@ async function main() {
   ok("5 owner of org2 manages only org2", !(await o2.c.rpc("cs_admin", { _org: org2 })).error);
 
   // 2) saved replies
-  const r1 = await owner.c.rpc("cs_reply_save", { _org: org, _id: null, _title: "ترحيب", _shortcut: "/Hello", _body: "<b>مرحبًا</b> بكم", _roles: ["all"], _active: true });
+  const r1 = await owner.c.rpc("cs_reply_save", { _org: org, _id: null, _title: "ترحيب", _shortcut: "/Hello", _body: "<b>مرح��ًا</b> بكم", _roles: ["all"], _active: true });
   ok("6 owner creates reply (shortcut normalized)", !r1.error);
   ok("7 duplicate shortcut (case-insensitive) refused", !!(await owner.c.rpc("cs_reply_save", { _org: org, _id: null, _title: "مكرر", _shortcut: "HELLO", _body: "x", _roles: ["all"], _active: true })).error);
   ok("8 shortcut with spaces refused", !!(await owner.c.rpc("cs_reply_save", { _org: org, _id: null, _title: "س", _shortcut: "a b", _body: "x", _roles: ["all"], _active: true })).error);

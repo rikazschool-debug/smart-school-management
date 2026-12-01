@@ -105,7 +105,7 @@
 
 - `api_keys`, `api_requests`, `api_webhooks`, `api_deliveries`, `api_inbox`, `api_idem`، البوابة `src/routes/api/public/v1/$.ts` → `_api_call`.
 - الإرسال: `api_dispatch_claim` / `api_dispatch_result` يُستدعيان **يدويًا** من لوحة المالك (`dispatchWebhooks` في `src/lib/integrations.functions.ts`). `api_deliveries` فارغ حاليًا.
-- **قرار ملزم:** مفاتيح API الخارجية لا تُستخدم لأي أتمتة داخلية، والمحرك لا يرسل Webhooks.
+- **قرار ملزم:** مفاتيح API الخارجية لا تُستخدم لأي أتمتة داخلية، والمحرك ��ا يرسل Webhooks.
 
 ### 1.9 الصلاحيات والنطاقات
 
@@ -148,7 +148,7 @@
 | خدمة العملاء والمحادثات | `support_events`, `wa_webhook_events` | SLA | تصعيد داخلي | — | رسالة واتساب جديدة | `support_sla_tick`, `cs_auto_rules` |
 | زيارات أولياء الأمور/التقييم | `gv_events`, `cv_events`, `ev_*` | — | إشعار | — | كشف تقييم فردي | `gv_expire_due`, `ev_monthly_tick` |
 | الجداول والاحتياط | `substitutions` RPCs | غياب معلم | إشعار الوكيل | تعيين البديل | تعديل الجدول | `record_absence/assign_substitute` |
-| الملف��ت | `files` | — | — | — | حذف ملفات | `run_file_cleanup` |
+| الملفات | `files` | — | — | — | حذف ملفات | `run_file_cleanup` |
 | الصلاحيات والحسابات | `perm_log`, `access_audit` | تغيير صلاحية حساسة | إشعار مدير النظام | — | **منح/سحب صلاحية أو إنشاء حساب** | — |
 | التكاملات | `api_requests`, `api_inbox` | فشل متكرر، طلب معلق | إشعار مدير النظام | اعتماد الوارد | إرسال Webhook | `_api_alert` |
 
