@@ -126,7 +126,7 @@ begin
   if tt.status <> 'draft' then raise exception 'لا يمكن تعديل جدول منشور؛ أنشئ نسخة تعديل منه'; end if;
   new.school_id := tt.school_id;
   select * into co from courses where id=new.course_id;
-  if co.school_id <> tt.school_id or co.year_id <> tt.year_id then raise exception 'المقرر لا يتبع سنة هذا الجدول'; end if;
+  if co.school_id <> tt.school_id or co.year_id <> tt.year_id then raise exception 'ال��قرر لا يتبع سنة هذا الجدول'; end if;
   if co.term_id is not null and tt.term_id is not null and co.term_id <> tt.term_id then raise exception 'المقرر لا يتبع الفصل الدراسي لهذا الجدول'; end if;
   new.section_id := co.section_id;
   select * into per from periods where id=new.period_id;

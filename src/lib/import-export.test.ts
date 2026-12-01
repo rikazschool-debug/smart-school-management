@@ -50,6 +50,6 @@ describe("validateRows", () => {
   });
   it("teachers: duplicate email case-insensitive, unknown department", () => {
     const r = validateRows("teachers", [{ "الاسم الكامل": "أ", "البريد": "X@a.com" }, { "الاسم الكامل": "ب", "البريد": "x@a.com", "القسم": "غير موجود" }], none, lk);
-    expect(r[1]!.errors).toEqual(expect.arrayContaining(["البريد مكرر", "القسم غير موجود"]));
+    expect(r[1]!.errors).toEqual(expect.arrayContaining(["البريد مكرر", "القسم غ��ر موجود"]));
   });
 });

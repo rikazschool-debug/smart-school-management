@@ -10,7 +10,7 @@ export const ar: Dict = {
   "prefs.theme": "المظهر",
   "prefs.themeLight": "فاتح",
   "prefs.themeDark": "داكن",
-  "prefs.toLight": "الت��ديل إلى المظهر الفاتح",
+  "prefs.toLight": "التبديل إلى المظهر الفاتح",
   "prefs.toDark": "التبديل إلى المظهر الداكن",
   "prefs.language": "اللغة",
   "prefs.toEnglish": "التبديل إلى الإنجليزية",

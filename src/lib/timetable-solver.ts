@@ -183,7 +183,7 @@ export function solve(input: TTInput, opt: SolveOptions): SolveResult {
       for (const j of b) cost += 100 + 20 * (ejected.get(j) ?? 0) + units[j]!.size * 10;
       if (cost < bestCost) { bestCost = cost; chosen = p; chosenB = b; }
     }
-    if (!chosen) { dead.set(i, "لا يوجد موضع يحقق القيود الإلزامية مع الحصص المثبتة والحدود اليومية"); continue; }
+    if (!chosen) { dead.set(i, "لا يوجد موضع يحقق القيود الإلزامية مع الحصص المثبتة والحدود ا��يومية"); continue; }
     for (const j of chosenB!) {
       const pj = pos[j]!;
       tabu.set(`${j}|${pj.day}|${pj.periods[0]}|${pj.room}`, iter + 12 + Math.floor(rand() * 8));

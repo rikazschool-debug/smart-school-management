@@ -111,7 +111,7 @@ async function main() {
   check("teacher logs a session", !(await t1.c.rpc("edu_session_add", { _id: p2, _p: { goal_index: 0, activity: "تدريب موجه", achieved: "3 مسائل", note: "تحسن" } })).error);
   check("future session date refused", !!(await t1.c.rpc("edu_session_add", { _id: p2, _p: { activity: "تدريب", session_date: "2099-01-01" } })).error);
   check("other teacher cannot log a session", !!(await t2.c.rpc("edu_session_add", { _id: p2, _p: { activity: "تدريب" } })).error);
-  check("measure score above total refused", !!(await t1.c.rpc("edu_measure_add", { _id: p2, _p: { phase: "post", goal_index: 0, scale: "count", score: "6", total: "5", tool: "اختبار قصير" } })).error);
+  check("measure score above total refused", !!(await t1.c.rpc("edu_measure_add", { _id: p2, _p: { phase: "post", goal_index: 0, scale: "count", score: "6", total: "5", tool: "اخ��بار قصير" } })).error);
   check("activity mark", !(await t1.c.rpc("edu_mark", { _id: p2, _goal: 0, _mark: "activity", _done: true, _note: "" })).error);
   check("duplicate mark refused", !!(await t1.c.rpc("edu_mark", { _id: p2, _goal: 0, _mark: "activity", _done: true, _note: "" })).error);
   check("undo without reason refused", !!(await t1.c.rpc("edu_mark", { _id: p2, _goal: 0, _mark: "activity", _done: false, _note: "" })).error);

@@ -48,7 +48,7 @@ async function main() {
   const secA = await ins("sections", { name: "أ", grade_id: grade.id, year_id: year.id, term_id: term.id, capacity: 30 });
   const dep = await ins("departments", { name: "العلوم" }); const subj = await ins("subjects", { name: "علوم", department_id: dep.id });
   const course = await ins("courses", { year_id: year.id, subject_id: subj.id, section_id: secA.id });
-  const te1 = await ins("teachers", { full_name: "أ. نورة المعلمة", email: t1.email, department_id: dep.id }), te2 = await ins("teachers", { full_name: "أ. هند", email: t2.email, department_id: dep.id });
+  const te1 = await ins("teachers", { full_name: "أ. ��ورة المعلمة", email: t1.email, department_id: dep.id }), te2 = await ins("teachers", { full_name: "أ. هند", email: t2.email, department_id: dep.id });
   const st = [await ins("students", { full_name: "سارة المحالة", csmart_no: `CS${run}1` }), await ins("students", { full_name: "ليان", csmart_no: `CS${run}2` })];
   const gu1 = await ins("guardians", { full_name: "ولي أمر سارة" });
   await admin.from("teachers").update({ user_id: t1.id }).eq("id", te1.id); await admin.from("teachers").update({ user_id: t2.id }).eq("id", te2.id);
