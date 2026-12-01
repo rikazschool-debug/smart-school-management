@@ -97,7 +97,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  '{"create":["supervisor"],"approve":"principal","sections":[
   {"title":"الفترة","fields":[{"key":"period_from","label":"من","type":"date","required":true},{"key":"period_to","label":"إلى","type":"date","required":true}]},
   {"title":"المحتوى","fields":[{"key":"summary","label":"الملخص","type":"textarea","required":true},{"key":"linked","label":"السجلات المعتمدة المرتبطة","type":"list","required":true},{"key":"recommendations","label":"التوصيات","type":"textarea"}]}]}',
- '{"create":"المشرف","approve":"المدير","view":"المالك","export":"المدير والمالك"}',
+ '{"create":"المشرف","approve":"الم��ير","view":"المالك","export":"المدير والمالك"}',
  'لا يُعدّ الشيء نفسه مرتين','تقرير معتمد'),
 ('bulletin','النشرة التربوية','محتوى توعوي مستقل عن التقرير الدوري','bulletin',false,
  '{"create":["supervisor"],"approve":"principal","sections":[

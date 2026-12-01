@@ -40,7 +40,7 @@ try {
   const mA = await ins("courses", { year_id: year.id, subject_id: math.id, section_id: secA.id });
   const mB = await ins("courses", { year_id: year.id, subject_id: math.id, section_id: secB.id });
   const pA = await ins("courses", { year_id: year.id, subject_id: phys.id, section_id: secA.id });
-  const te1 = await ins("teachers", { full_name: "معلم الرياضيات", email: t1.email }), te2 = await ins("teachers", { full_name: "معلم العلوم", email: t2.email });
+  const te1 = await ins("teachers", { full_name: "معلم ا��ري��ضيات", email: t1.email }), te2 = await ins("teachers", { full_name: "معلم العلوم", email: t2.email });
   const st1 = await ins("students", { full_name: "طالب 1" }), st2 = await ins("students", { full_name: "طالب 2" });
   const gu = await ins("guardians", { full_name: "ولي 1" });
   await admin.from("teachers").update({ user_id: t1.id }).eq("id", te1.id); await admin.from("teachers").update({ user_id: t2.id }).eq("id", te2.id);

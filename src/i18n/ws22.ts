@@ -474,7 +474,7 @@ const ar: Record<string, string> = {
   "ws22.pc.expensegrid.19": "الضريبة",
   "ws22.pc.expensegrid.20": "التاريخ {p}",
   "ws22.pc.expensegrid.21": "المورد {p}",
-  "ws22.pc.expensegrid.22": "رقم الفاتور�� {p}",
+  "ws22.pc.expensegrid.22": "رقم الفاتورة {p}",
   "ws22.pc.expensegrid.23": "البيان {p}",
   "ws22.pc.expensegrid.24": "التصنيف {p}",
   "ws22.pc.expensegrid.25": "المبلغ {p}",

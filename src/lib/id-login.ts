@@ -21,5 +21,5 @@ export function idLoginMessage(key: string): string {
 
 export function maskPhone(p: string): string {
   const d = p.replace(/\D/g, "");
-  return d.length < 4 ? "••••" : `••••••${d.slice(-3)}`;
+  return d.length < 4 ? "••••" : `•••���••${d.slice(-3)}`;
 }

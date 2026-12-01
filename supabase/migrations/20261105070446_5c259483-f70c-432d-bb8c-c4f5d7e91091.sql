@@ -282,7 +282,7 @@ begin
   select * into s from hr_shifts where id=_shift and org_id=_org; if not found then raise exception 'الوردية غير موجودة'; end if;
   if not s.is_active then raise exception 'الوردية موقوفة'; end if;
   if _from is null then raise exception 'تاريخ السريان مطلوب'; end if;
-  if _to is not null and _to < _from then raise exception 'تاريخ النهاية قب�� البداية'; end if;
+  if _to is not null and _to < _from then raise exception 'تاريخ النهاية قبل البداية'; end if;
   if coalesce(cardinality(_emps),0)=0 then raise exception 'اختر موظفًا واحدًا على الأقل'; end if;
   for e in select * from hr_employees where id = any(_emps) order by id for update loop
     if e.org_id <> _org then raise exception 'موظف من مؤسسة أخرى'; end if;

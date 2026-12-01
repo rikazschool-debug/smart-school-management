@@ -275,7 +275,7 @@ begin
   if coalesce((r->>'all_schools_only')::boolean, false) and not _all then return _api_err(403, 'out_of_scope', 'هذا المورد متاح فقط لمفاتيح جميع المدارس'); end if;
   if _q ? 'school_id' then
     vs := _api_uuid(_q->>'school_id');
-    if vs is null or not vs = any(_sch) then return _api_err(403, 'out_of_scope', 'المدر��ة خارج نطاق المفتاح'); end if;
+    if vs is null or not vs = any(_sch) then return _api_err(403, 'out_of_scope', 'المدرسة خارج نطاق المفتاح'); end if;
     _sch := array[vs]; _all := false;
   end if;
   _yrs := k.year_ids;

@@ -360,7 +360,7 @@ try {
   check("principal grants a one-student exception", !!ex.data, ex.error?.message);
   const exSave = (await te.c.rpc("gb_save_entries", { _gb: G3, _rows: [{ student_id: s1.id, item_id: hX, status: "score", score: 50 }, { student_id: s2.id, item_id: hX, status: "score", score: 50 }] })).data;
   check("exception opens only that student", exSave?.saved === 1 && exSave?.errors?.[0]?.student_id === s2.id && exSave.errors[0].code === "window", exSave);
-  await pr.c.rpc("gb_revoke_exception", { _id: ex.data, _reason: "انتهى ��لعذر" });
+  await pr.c.rpc("gb_revoke_exception", { _id: ex.data, _reason: "انتهى العذر" });
   const afterRevoke = await te.c.rpc("gb_save_entries", { _gb: G3, _rows: [{ student_id: s1.id, item_id: hX, status: "score", score: 40 }] });
   check("revoked exception closes entry again", !!afterRevoke.error);
   await pr.c.rpc("gb_set_period_status", { _id: per3.data, _status: "locked", _reason: null });

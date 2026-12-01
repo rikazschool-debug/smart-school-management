@@ -54,7 +54,7 @@ export const ar: Dict = {
   "profile.children": "الأبناء",
   "profile.notRecorded": "غير مسجل",
 
-  "auth.heroTitle1": "مدرسة واحدة أو مجموعة كاملة —",
+  "auth.heroTitle1": "مدرس�� واحدة أو مجموعة كاملة —",
   "auth.heroTitle2": "كل دور يرى ما يخصه فقط.",
   "auth.heroPoint1": "الطالب برقم الهوية ورقم الطالب",
   "auth.heroPoint2": "ولي الأمر برمز يصل إلى جواله",

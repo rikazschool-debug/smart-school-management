@@ -303,7 +303,7 @@ function ResetPassword({ org, user, username }: { org: string; user: string; use
   );
 }
 
-/** «إدارة المستخدمين»: main areas → sections → the people who actually hold access there (each person once per section). */
+/** «إدارة المستخدمين»: main areas �� sections → the people who actually hold access there (each person once per section). */
 function UsersBySection({ org, c }: { org: string; c: Catalog }) {
   const people = useQuery({ queryKey: ["perm-people", org], queryFn: async () => (await call("perm_people", { _org: org })) as PermPerson[] });
   // One section per request, at most 3 at a time: each request stays well under the database time limit

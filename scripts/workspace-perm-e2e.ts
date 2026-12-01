@@ -55,7 +55,7 @@ try {
   const role = must(await owner.c.rpc("perm_role_save", { _org: org, _id: null, _name: "مفوّض أقسام التجربة", _description: "صلاحيات مستقلة", _grants: grants, _reason: "تجربة" }));
   must(await owner.c.rpc("perm_assign", { _org: org, _user: delegate.id, _role: role, _assign: true, _school_ids: [a], _limit: null, _reason: "تجربة" }));
   // academic years are owner-only (owner decision Nov 25 2026): even an explicit grant does not let staff create/edit them
-  check("granted staff still cannot create an academic year", !!(await delegate.c.from("academic_years").insert({ school_id: a, name: "ممنوع", start_date: "2026-08-01", end_date: "2027-07-31" })).error);
+  check("granted staff still cannot create an academic year", !!(await delegate.c.from("academic_years").insert({ school_id: a, name: "م��نوع", start_date: "2026-08-01", end_date: "2027-07-31" })).error);
   const year = must(await owner.c.from("academic_years").insert({ school_id: a, name: "سنة المالك", start_date: "2026-08-01", end_date: "2027-07-31", is_current: true }).select("id").single()).id;
   check("staff read the owner's year", must(await delegate.c.from("academic_years").select("name").eq("id", year).single()).name === "سنة المالك");
   const ued = await delegate.c.from("academic_years").update({ name: "ممنوع" }).eq("id", year).select("id");

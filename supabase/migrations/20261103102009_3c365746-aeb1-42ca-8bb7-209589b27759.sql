@@ -312,7 +312,7 @@ begin
     perform _pc_notify_can(c.org_id, c.school_id, 'approve', array[c.holder_id, c.created_by], 'عهدة بانتظار الاعتماد', c.ref || ' — ' || c.amount || ' ريال', 'pc-c-sub:' || _id || ':' || c.rev);
   elsif nxt = 'approved' then
     perform _pc_notify(c.holder_id, c.school_id, 'اعتُمدت عهدتك', c.ref || ' — بانتظار الصرف', 'pc-c-apr:' || _id);
-    perform _pc_notify_can(c.org_id, c.school_id, 'disburse', array[c.holder_id], 'عهدة معتمدة بانتظار الصرف', c.ref || ' — ' || c.amount || ' ريال', 'pc-c-dis:' || _id);
+    perform _pc_notify_can(c.org_id, c.school_id, 'disburse', array[c.holder_id], 'عهدة معتمدة ب��نتظار الصرف', c.ref || ' — ' || c.amount || ' ريال', 'pc-c-dis:' || _id);
   elsif nxt in ('rejected','draft') then
     perform _pc_notify(c.created_by, c.school_id, case when nxt='rejected' then 'رُفضت العهدة' else 'أُعيدت العهدة للاستكمال' end, c.ref || ' — ' || btrim(_reason), 'pc-c-' || nxt || ':' || _id || ':' || c.rev);
   end if;
@@ -389,7 +389,7 @@ begin
     if o.id is null or o.status <> 'approved' or o.corrects_id is not null or o.custody_id is distinct from v_custody then raise exception 'التصحيح يرتبط بمصروف أصلي معتمد على العهدة نفسها'; end if;
     if length(btrim(coalesce(_d->>'notes',''))) < 5 then raise exception 'سبب التصحيح مطلوب في الملاحظات'; end if;
   end if;
-  if length(btrim(coalesce(_d->>'description',''))) < 2 then raise exception 'البيا�� مطلوب'; end if;
+  if length(btrim(coalesce(_d->>'description',''))) < 2 then raise exception 'البيان مطلوب'; end if;
   if length(btrim(coalesce(_d->>'supplier',''))) < 2 then raise exception 'المورد مطلوب'; end if;
   if v_tax and v_inv is null then raise exception 'رقم الفاتورة مطلوب للفاتورة الضريبية'; end if;
   if v_pd is null or v_pd > _pc_today() then raise exception 'تاريخ الشراء غير صالح'; end if;
