@@ -39,7 +39,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
 
 create or replace function public._perm_valid(_section text, _action text, _scope text) returns boolean language sql immutable set search_path to 'public' as $$
   select case when _section='evt_forms' then _action in ('view','edit','publish','customize') and (_scope is null or _scope in ('branch','org'))
-    -- base tools: only «deny» or «follow role» (no scope = never a grant, never inside a role template)
+    -- base tools: only ��deny» or «follow role» (no scope = never a grant, never inside a role template)
     when _section in ('bt_schedule','bt_my_employment') then _action='view' and _scope is null
     when _section='bt_classroom' then _action in ('view','post') and _scope is null
     when _section='bt_homework' then _action in ('view','create') and _scope is null

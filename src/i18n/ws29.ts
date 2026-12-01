@@ -380,7 +380,7 @@ const en: Dict = {
   "النص": "Text",
   "مرفق": "Attachment",
   "طباعة": "Print",
-  "��تبه": "Written by",
+  "كتبه": "Written by",
   "النشر": "Publication",
   "لم يُنشر": "Not published",
   "ملاحظة المراجعة:": "Review note:",

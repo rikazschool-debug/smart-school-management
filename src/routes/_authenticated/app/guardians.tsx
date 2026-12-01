@@ -154,7 +154,7 @@ function GuardianDetail({ g, canManage }: { g: Row; canManage: boolean }) { cons
         <div>
           <h3 className="mb-2 font-semibold">{t("w28.2054")}</h3>
           {!log.data?.length ? <p className="text-muted-foreground">{t("w28.2055")}</p> : log.data.map((l, i) => (
-            <p key={i} className="text-xs"><span dir="ltr">{localPhone(l["old_phone"]) || "���"} ← {localPhone(l["new_phone"]) || "—"}</span> · {new Date(l["created_at"]).toLocaleString(lo("ar-SA"))}</p>
+            <p key={i} className="text-xs"><span dir="ltr">{localPhone(l["old_phone"]) || "—"} ← {localPhone(l["new_phone"]) || "—"}</span> · {new Date(l["created_at"]).toLocaleString(lo("ar-SA"))}</p>
           ))}
         </div>
       )}

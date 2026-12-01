@@ -30,12 +30,12 @@
 | انتهاء الصلاحية: كل طلب جديد بما فيه الطلب القديم | 443 expiry: التقط الطلب المصرح ثم أنهى الإسناد الجديد، أعاد نفس URL/body/header فرُفض؛ زر الشاشة القديمة رفض تنزيل جديد؛ محاولة Storage توقيع رفضت | منفذ ومختبر لمسار التطبيق؛ روابط Storage الموقعة منذ 442 لم يعد يصدرها التطبيق وانقضت قبل الجولة، **لم يختبر رابط Storage صادر قبل التعديل داخل مدة صلاحيته**؛ البيانات المحملة لا يُطلب سحبها وفق توضيح 443 |
 | ملفات قديمة/المالكي/لا نقل/لا تنظيف/لا إنتاج | لا كتابة بمجموعة المالكي/four branches أو VPS؛ مؤسسة الاختبار نفسها f3dbd494…؛ حسابات Auth الستة نفسها، لا تغيير عضو/دور/كلمة مرور؛ جداول/teacher تعليمي اصطناعي للضغط فقط | لا نشر/تنظيف/رسائل حقيقية؛ الترحيلات الجديدة فقط؛ ملفات sv قديمة غير validated تبقى غير معروضة، ترحيل محتواها للتحقق غير منفذ |
 | كاميرا فعلية | الهاتف الحقيقي غير متاح؛ لم يعد رفع صورة نجاح كاميرا | غير متحقق مستقل |
-| GitHub النهائي | لا تشغيل مطا��ق مثبت للنسخة النهائية | غير متحقق مستقل؛ لا ادعاء نجاح نسخة سابقة |
+| GitHub النهائي | لا تشغيل مطابق مثبت للنسخة النهائية | غير متحقق مستقل؛ لا ادعاء نجاح نسخة سابقة |
 
 ## الأدلة
 - 27/27 Vitest: supervision-model/work/files/report؛ قواعد عددية ومحتوى ملفات وغياب نموذج داخلي من snapshot غير مسموح.
 - /tmp/browser/sv443: conflicts.log (4 رفض +4 مجاورة)، rpc_checks.log (7 قواعد)، continue3/approve_revision/handover/expiry/files_reports/privacy/text3/text4/copy_privacy/local_guard2.log.
-- الصور: peer-approved، revision2-approved، recipient، expired-request، document-stale، recommendation-stale، files، copied-draft، print-owner/pr/t1/t2، private-teacher-print.
+- الص��ر: peer-approved، revision2-approved، recipient، expired-request، document-stale، recommendation-stale، files، copied-draft، print-owner/pr/t1/t2، private-teacher-print.
 - خمسة evidence/download ملفات؛ report-owner/pr/t1/t2.xlsx/pdf، private-teacher.xlsx/pdf.
 - اختبارات 441/442 السابقة مرجع للدورة الأساسية، لا إعادة تعبئة نتائجها؛ الجلسات داخل /tmp فقط ولم تنسخ للمشروع.
 - أخطاء انتظار نص إشعار «إرسال للمراجعة» بدل «إرسال»، محدد توصية متعدد، ومحاولة تكرار جدولة رُفضت: توقفت الرحلة وفُحصت الحالة ثم استؤنفت من السجل الموجود؛ لا retry شبكة تلقائي ولا ضغط/مهلة DB مرصودة.

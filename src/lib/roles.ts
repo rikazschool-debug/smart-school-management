@@ -152,7 +152,7 @@ export function ownerSectionNav(section: OwnerSection, allowed: NavKey[]): NavKe
   return [...new Set([...own, ...(section === "hub" ? OWNER_COMMON : OWNER_COMMON.filter((k) => k !== "notifications" && k !== "support"))])];
 }
 
-/** School administration sub-sections (duties, meetings) for every staff role; the personal calendar lives in «ال��عاليات ← الملخص والتقويم». */
+/** School administration sub-sections (duties, meetings) for every staff role; the personal calendar lives in «الفعاليات ← الملخص والتقويم». */
 const ADMIN_KEYS: NavKey[] = ["admin", "duties", "meetings"];
 
 const MANAGE: NavKey[] = [

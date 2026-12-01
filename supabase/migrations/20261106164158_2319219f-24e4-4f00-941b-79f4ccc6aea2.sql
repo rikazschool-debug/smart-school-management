@@ -88,7 +88,7 @@ end $$;
 select _support_patch('public.support_action(uuid,text,integer,text,text)'::regprocedure, array[
   'if not mgr or t.status not in (''new'',''waiting_internal'',''in_progress'') then',
   'if not _support_tcan(t,''assign'') or t.status not in (''new'',''waiting_internal'',''in_progress'') then',
-  'if not mgr or t.scope<>''school'' or t.status in (''resolved'',''closed'',''cancelled'') then raise exception ''إجراء غير متاح''; end if;
+  'if not mgr or t.scope<>''school'' or t.status in (''resolved'',''closed'',''cancelled'') then raise exception ''إج��اء غير متاح''; end if;
     nu :=',
   'if not _support_tcan(t,''assign'') or t.scope<>''school'' or t.status in (''resolved'',''closed'',''cancelled'') then raise exception ''إجراء غير متاح''; end if;
     nu :=',

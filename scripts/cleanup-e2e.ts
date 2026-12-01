@@ -3,7 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { demoPassword } from "./lib/demo-login";
 const a = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } });
 let pass = 0, fail = 0;
-const ok = (c: boolean, m: string) => { c ? pass++ : fail++; console.log(c ? "✓" : "��", m); };
+const ok = (c: boolean, m: string) => { c ? pass++ : fail++; console.log(c ? "✓" : "✗", m); };
 const conv = (await a.from("conversations").select("id,school_id").not("school_id", "is", null).limit(1).single()).data!;
 const user = (await a.from("conversation_members").select("user_id").eq("conversation_id", conv.id).limit(1).single()).data!.user_id;
 const old = new Date(Date.now() - 3 * 3600e3).toISOString();

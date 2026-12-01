@@ -91,7 +91,7 @@
 - `adm_duty_*` (المناوبات)، `adm_meetings`, `adm_minutes`, `adm_decisions` (القرارات قد تولّد تكليفات).
 - `edu_followups`, `gt_followups`, `mt_*` (أوامر عمل الصيانة)، `support_tickets` (SLA عبر `support_sla_tick`).
 
-### 1.7 واتساب والبريد والقنوات الخارجية
+### 1.7 واتساب والبريد والقنوات الخارج��ة
 
 - واتساب (WATI): `src/lib/message-delivery.server.ts` (`sendAutomatic`, `dispatchMessages`, `checkAutomaticTemplate`)، `src/lib/acct-outbox.server.ts`، `src/lib/message-worker.server.ts`، المسار `POST /api/internal/messages/dispatch` (سر `RIKAZ_MESSAGE_WORKER_SECRET` + قائمة سماح منظمات `RIKAZ_MESSAGE_ORG_ALLOWLIST`، و`_rk_delivery_pending` + `rk_delivery_config.not_before`).
   - **لا توجد مهمة pg_cron تستدعي هذا المسار حاليًا**؛ الإرسال الآلي لواتساب غير مُفعّل فعليًا على الاختبار.
