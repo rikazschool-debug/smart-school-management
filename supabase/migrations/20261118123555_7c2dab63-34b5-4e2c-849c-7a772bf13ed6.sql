@@ -67,7 +67,7 @@ declare nid uuid; po adm_duty_posts; begin
   if po.id is null then raise exception 'اختر الموقع'; end if;
   if not exists(select 1 from memberships m where m.school_id=_school and m.user_id=_user and m.is_active and not coalesce(m.branch_suspended,false) and m.role not in ('student','guardian','org_owner')) then raise exception 'اختر معلمًا أو إداريًا من الفرع'; end if;
   if _grade is not null and not exists(select 1 from grades where id=_grade and school_id=_school) then raise exception 'الصف غير صالح'; end if;
-  if _section is not null and not exists(select 1 from sections where id=_section and school_id=_school and (_grade is null or grade_id=_grade)) then raise exception 'الشعبة غير صالحة'; end if;
+  if _section is not null and not exists(select 1 from sections where id=_section and school_id=_school and (_grade is null or grade_id=_grade)) then raise exception 'الشعبة غير صا��حة'; end if;
   if _period is not null and not exists(select 1 from periods where id=_period and school_id=_school) then raise exception 'الحصة غير صالحة'; end if;
   insert into adm_duty_quick(school_id,user_id,date,post_id,grade_id,section_id,period_id,note,client_id)
     values (_school,_user,_date,_post,_grade,_section,_period,nullif(btrim(_note),''),_client) returning id into nid;

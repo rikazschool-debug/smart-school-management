@@ -117,7 +117,7 @@ async def main():
         await p.goto(B + "/app/hr"); await p.wait_for_timeout(3000)
         check("16 principal has no import button", await p.get_by_role("button", name="استيراد Excel").count() == 0)
         await p.goto(B + "/app/hr?imp=1"); await p.wait_for_timeout(3000)
-        check("17 principal direct link shows no import panel", await p.get_by_text("استيراد موظفين من Excel").count() == 0)
+        check("17 principal direct link shows no import panel", await p.get_by_text("استيراد موظ��ين من Excel").count() == 0)
 
         # data-entry account: add employees, NO sensitive permission — desktop then phone
         make(SH + "nosens.xlsx", [H, ["هند المطيري", A, "E0300", "0077700004", "0533333333", "2026-10-01"]])

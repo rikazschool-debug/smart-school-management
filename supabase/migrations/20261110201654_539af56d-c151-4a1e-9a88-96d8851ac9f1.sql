@@ -237,7 +237,7 @@ begin
   perform _health_log(s,_student,'event_add',jsonb_build_object('id',i,'kind',k));
   if sh then
     lbl := case k when 'visit' then 'زيارة للعيادة' when 'med_given' then 'إعطاء دواء' when 'injury' then 'إصابة' when 'sent_home' then 'إرسال للمنزل'
-      when 'referral' then 'تحويل طبي' when 'screening' then 'فحص دوري' when 'vaccination' then 'تطعيم' when 'guardian_call' then 'تواصل مع ولي الأمر' else 'ملاحظة صحي��' end;
+      when 'referral' then 'تحويل طبي' when 'screening' then 'فحص دوري' when 'vaccination' then 'تطعيم' when 'guardian_call' then 'تواصل مع ولي الأمر' else 'ملاحظة صحية' end;
     select coalesce(display_name, full_name) into n from students where id=_student;
     for u in select distinct g.user_id from student_guardians sg join guardians g on g.id=sg.guardian_id where sg.student_id=_student and sg.verified and sg.can_follow and g.user_id is not null loop
       perform _notify(u, s, 'health', 'العيادة المدرسية — ' || lbl, coalesce(n,'') || ': ' || left(trim(_p->>'summary'),140), '/app/child/' || _student, 'health-e:' || i);

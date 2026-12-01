@@ -73,7 +73,7 @@ function SessionList({ rows, onAttendance }: { rows: Row[]; onAttendance: (s: Ro
             <div className="min-w-0 flex-1">
               <p className="font-medium">{s.title}</p>
               <p className="text-xs text-muted-foreground">{s.course} · {tr("المعلم: {n}", { n: s.teacher })} · {fmt(s.starts_at)} · {tr("{n} دقيقة", { n: s.duration_min })}{s.my_role !== "member" ? ` · ${tr("حضر {a} من {b}", { a: s.attended, b: s.invited })}` : ""}</p>
-              {s.cancel_reason && <p className="text-xs text-destructive">{tr("سبب الإلغاء: {r}", { r: s.cancel_reason })}</p>}
+              {s.cancel_reason && <p className="text-xs text-destructive">{tr("سبب ا��إلغاء: {r}", { r: s.cancel_reason })}</p>}
             </div>
             <Pill tone={tone as "ok"}>{label}</Pill>
             {open && s.my_role === "host" && <Button size="sm" onClick={() => void start(s)}><Radio className="size-4" />{s.live_status === "live" ? tl("العودة للغرفة") : tl("بدء الجلسة")}</Button>}

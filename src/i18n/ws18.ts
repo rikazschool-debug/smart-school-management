@@ -1393,7 +1393,7 @@ export const ar: Record<string, string> = {
   "vc.16": "{probation_days} يومًا",
   "vc.17": "القالب",
   "vc.18": "{template_name} (نسخة {template_version})",
-  "vc.19": "أعدّه: {created_by}",
+  "vc.19": "أعدّ��: {created_by}",
   "vc.20": "اعتمده: {issued_by}",
   "vc.21": "رُفض",
   "vc.22": "أُقر",

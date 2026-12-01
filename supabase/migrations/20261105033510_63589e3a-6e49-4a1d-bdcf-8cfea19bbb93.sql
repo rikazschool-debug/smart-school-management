@@ -209,7 +209,7 @@ declare c hr_contracts; e hr_employees; v hr_contract_versions; prev hr_contract
   no text; ce boolean; eff date; nv int;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
-  if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
+  if not section_enabled(_org,'hr') then raise exception 'قس�� الموارد البشرية موقوف لهذه المؤسسة'; end if;
   if _id is null then
     select * into e from hr_employees where id=nullif(_p->>'employee_id','')::uuid and org_id=_org;
     if not found then raise exception 'اختر الموظف'; end if;

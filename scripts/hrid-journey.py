@@ -70,7 +70,7 @@ async def main():
         check("ID number saved", (pr.get("e") or [{}])[0].get("national_id") == "1098765432", pr)
         # reopen: values shown in the edit form
         await p.goto(B + "/app/hr?emp=" + json.dumps(eid)); await p.wait_for_timeout(4000)
-        await p.get_by_role("button", name="تعديل الملف").click(); await p.wait_for_timeout(1500)
+        await p.get_by_role("button", name="تعد��ل الملف").click(); await p.wait_for_timeout(1500)
         vals = [await p.input_value(s) for s in ["#hr-id_type", "#hr-id_version", "#hp-passport_issue", "#hp-passport_place", "#hp-licence_type", "#hp-licence_expiry"]]
         check("reopened file shows saved values", vals == ["national", "0042", "2030-01-01", "الرياض", "خاصة", "2031-06-30"] and await p.is_checked("#hp-has_licence"), vals)
         await p.locator("fieldset").filter(has_text="الهوية والوثائق").screenshot(path=SH + "edit_reopen_licence.png")

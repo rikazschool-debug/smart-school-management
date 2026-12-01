@@ -16,7 +16,7 @@ async def login(b,tag):
 async def dialog_ok(pg, text=None):
     await pg.wait_for_timeout(600); d=pg.get_by_role("alertdialog").or_(pg.get_by_role("dialog")).last
     if text is not None: await d.locator("textarea, input").first.fill(text)
-    await d.get_by_role("button").filter(has_text=re.compile("تأكيد|نعم|موافق|متابعة|اعتماد|حفظ|نشر")).first.click(); await pg.wait_for_timeout(2500)
+    await d.get_by_role("button").filter(has_text=re.compile("تأكيد|نعم|موافق|متابعة|اعتماد|حفظ|��شر")).first.click(); await pg.wait_for_timeout(2500)
 async def go(pg,url): await pg.goto(B+url,wait_until="networkidle"); await pg.wait_for_timeout(2500)
 async def main():
     async with async_playwright() as p:

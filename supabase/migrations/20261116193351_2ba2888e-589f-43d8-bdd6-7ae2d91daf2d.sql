@@ -100,7 +100,7 @@ BEGIN
   WHEN _action='approve' AND r.status IN ('sent','review') THEN 'approved'
   WHEN _action='reject' AND r.status IN ('sent','review') THEN 'rejected' END;
  IF ns IS NULL THEN RAISE EXCEPTION 'لا يمكن تنفيذ هذا الإجراء في الحالة الحالية'; END IF;
- IF ns IN ('needs_info','rejected','approved') AND rs IS NULL THEN RAISE EXCEPTION 'اكتب السبب أو الملاحظة'; END IF;
+ IF ns IN ('needs_info','rejected','approved') AND rs IS NULL THEN RAISE EXCEPTION 'ا��تب السبب أو الملاحظة'; END IF;
  IF ns<>'review' AND r.nominated_by=auth.uid() AND NOT _perm_owner(auth.uid(),school_org(r.school_id)) THEN RAISE EXCEPTION 'لا يقرر صاحب الترشيح في ترشيحه'; END IF;
  UPDATE gt_nominations SET status=ns,rev=rev+1,updated_at=now(),
   request_note=CASE WHEN ns='needs_info' THEN rs ELSE request_note END,

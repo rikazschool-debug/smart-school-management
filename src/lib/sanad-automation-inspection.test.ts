@@ -4,7 +4,7 @@ import { failureAdvice, inspectRule, inspectRuns, inspectSimulation } from "./sa
 describe("read-only Sanad inspection", () => {
   it("keeps the 2000-SAR threshold and three-day wait unchanged", () => {
     const report = inspectRule({ event: "ds.finance", active: false, draft: { when: { var: "overdue", op: "gt", value: 2000 }, steps: [{ type: "wait", minutes: 4320 }, { type: "if", when: { var: "overdue", op: "gt", value: 2000 }, then: [{ type: "escalate" }], else: [{ type: "stop" }] }] } }, { variables: [{ event_code: "ds.finance", key: "overdue", label: "المتأخرات" }] });
-    expect(report.condition).toBe("المتأخرات أكبر من 2000");
+    expect(report.condition).toBe("المتأخرات أ��بر من 2000");
     expect(report.steps[0]?.minutes).toBe(4320);
     expect(report.steps.map((s) => s.type)).toEqual(["wait", "if", "escalate", "stop"]);
     expect(report.active).toBe(false);

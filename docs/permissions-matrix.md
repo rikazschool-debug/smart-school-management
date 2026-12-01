@@ -258,7 +258,7 @@ Followers: read ticket, status, public replies and attachments; get alerts on ad
 | Disburse a top-up, receive returned cash | «disburse» in scope, proof required |
 | Carry balance / close custody | «approve» in scope; close only when every reconciliation check passes |
 | Reports + Excel/PDF export | «export» in scope (server re-checks scope on every export) |
-| Invoice attachment | Optional at create/submit/review/approve (owner decision 2026-11-04) �� no reason or exception approval; when added: only the invoice creator, while draft/returned, type/size per file policy; readable by branch approvers, not other orgs. Custody disbursement/refund proof stays mandatory |
+| Invoice attachment | Optional at create/submit/review/approve (owner decision 2026-11-04) — no reason or exception approval; when added: only the invoice creator, while draft/returned, type/size per file policy; readable by branch approvers, not other orgs. Custody disbursement/refund proof stays mandatory |
 | Invoice form versions (custom fields) | «settings» at org level; protected core fields; old invoices keep their version |
 | Settings (VAT rate, rules, categories) | «settings» (owner by default); changes logged, old records keep their rate |
 | Platform admin, students, guardians, other orgs | No access |
@@ -423,7 +423,7 @@ Pending-branch applications: owner or settings at org scope only. Platform can p
 | settings | المدير، الوكيل، مالك المجموعة | أيام الزيارة ووقت البداية والنهاية ومدة الخانة (10–120 دقيقة) وأيام الإغلاق لكل مدرسة؛ لا حد ثابت للنهاية |
 | reception | الأمن والاستقبال (+ من يملك manage) | زيارات اليوم المؤكدة فقط، دون السبب أو التفاصيل؛ وصول/مغادرة/لم يحضر |
 - ولي الأمر: زيارات أبنائه الموثّقين فقط (طلب، تأكيد، اعتذار، طلب تغيير، إلغاء)، دون الملاحظات الداخلية.
-- المسؤول المستقبِل: يرى الزيارة ا��مسندة إليه وتقويمه ويكتب ملاحظة داخلية.
+- المسؤول المستقبِل: يرى الزيارة المسندة إليه وتقويمه ويكتب ملاحظة داخلية.
 - قابلة للمنح/السحب لكل فرع عبر شجرة الصلاحيات.
 - مالك المجموعة: كل مدارس مجموعته؛ المدير والوكيل والاستقبال: مدرستهم فقط وما يُمنح صراحةً.
 - الطلب المعلّق الذي مضى موعده يصبح «انقضى الموعد» ويُحفظ في السجل؛ لا يمكن تأكيد موعد مضى.
@@ -492,7 +492,7 @@ A deny override removes even the base rule. Tests: scripts/identity-e2e.ts, iden
 ## إدارة الأشخاص (قسم الصلاحيات `people`) — 2026-11-08
 | الإجراء | المالك | مدير المدرسة | غيره�� |
 |---|---|---|---|
-| فتح البطاقة الجانبية | كل الفروع | مدرسته فقط | بتفويض صريح |
+| فتح البطاقة الجانبي�� | كل الفروع | مدرسته فقط | بتفويض صريح |
 | عرض/إضافة ملاحظات داخلية | كل الفروع | مدرسته فقط، لا عن نفسه | بتفويض صريح |
 | تعديل ملاحظات الآخرين | نعم | لا | بتفويض صريح |
 | قاموس الوسوم | نعم | لا | تفويض بنطاق المجموعة |
@@ -552,7 +552,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 - داخل الفصل الرقمي أربعة أقسام في الصفحة والقائمة الجانبية: المواد والمعلمون، الطلاب، أولياء الأمور، مجموعة الفصل. المدير/المالك/الوكيل/شؤون الطلاب يرون الأربعة؛ المعلم بلا قائمة أولياء الأمور؛ ولي الأمر والطالب «المواد والمعلمون» فقط، ويحجب الخادم قوائم الطلاب وأولياء الأمور عنهم. ولي الأمر يدخل الفصل تلقائيًا بالعلاقة الموثّقة وتسكين ابنه، ويتبعه عند النقل، ويدخل أكثر من فصل إن تعدد الأبناء. رابط مجموعة الفصل يظهر لأعضائها فقط ولا يضيف أعضاء. classroom-room-e2e 42/42؛ تحقق المتصفح: مدير وولي أمر.
 
 ## Nov 10 2026 — قالب «تجهيز حساب ولي الأمر»
-- ربط القالب المعتمد rikaz_guardian_account_ready (المتغيرات من WATI: 1 = اسم ولي الأمر، 2 = اسم المدرسة). الإشعار يُ��سل مرة واحدة فقط عند إنشاء حساب ولي أمر جديد بجوال صالح؛ ربط أخ أو فرع آخر أو إعادة الاستيراد لا يكرره؛ هوية ولي الأمر نفسها في فرع آخر تستخدم الحساب نفسه. حالة الإشعار ظاهرة في قائمة أولياء الأمور. تحقق: استيراد Excel لأخوين بولي واحد (رسالة واحدة)، إعادة الاستيراد (لا رسالة)، إضافة يدوية بلا جوال ثم إضافة الجوال مرتين (رسالة واحدة)، أخ في فرع آخر (الحساب نفسه، لا رسالة). الصف الوحيد المنتظر قبل اعتماد القالب عُلّم «لم يُرسل».
+- ربط القالب المعتمد rikaz_guardian_account_ready (المتغيرات من WATI: 1 = اسم ولي الأمر، 2 = اسم المدرسة). الإشعار يُرسل مرة واحدة فقط عند إنشاء حساب ولي أمر جديد بجوال صالح؛ ربط أخ أو فرع آخر أو إعادة الاستيراد لا يكرره؛ هوية ولي الأمر نفسها في فرع آخر تستخدم الحساب نفسه. حالة الإشعار ظاهرة في قائمة أولياء الأمور. تحقق: استيراد Excel لأخوين بولي واحد (رسالة واحدة)، إعادة الاستيراد (لا رسالة)، إضافة يدوية بلا جوال ثم إضافة الجوال مرتين (رسالة واحدة)، أخ في فرع آخر (الحساب نفسه، لا رسالة). الصف الوحيد المنتظر قبل اعتماد القالب عُلّم «لم يُرسل».
 
 ## التواصل (تحديث Nov 10 2026)
 | الدور | مجموعة الفصل | محادثة جديدة | محادثات المعلم السابقة |
@@ -873,7 +873,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 | بيانات الإنتاج والأسرار وMCP | الصلاحيات المعتمدة الحالية محفوظة؛ لا نسخ بيانات أو مفاتيح إلى السحابة، ولا توسيع صلاحيات MCP |
 - 2026-11-30: no capability changes. publish_timetable now re-checks duty conflicts after the new version becomes current (alerts principal/vice once); who may publish is unchanged.
 ### حدود مراجعة تحديث VPS — 2026-11-30
-- تصحيح تحميل قواميس اللغة: إعداد حزم الواجهة واختبار إنتاج مصغر فقط؛ تبديل اللغة لا يغير ا��سياق أو الأدوار أو RLS أو البيانات. تُعرض أسماء المدارس والأشخاص المسجلة كما هي، ولا تُترجم بيانات المستخدمين آليًا.
+- تصحيح تحميل قواميس اللغة: إعداد حزم الواجهة واختبار إنتاج مصغر فقط؛ تبديل اللغة لا يغير السياق أو الأدوار أو RLS أو البيانات. تُعرض أسماء المدارس والأشخاص المسجلة كما هي، ولا تُترجم بيانات المستخدمين آليًا.
 - اختبار توقيت الجسر ثابت عبر حواف المللي ثانية؛ لا تغيير لصلاحية الاستقبال أو التفعيل أو حارس الحركات قبل حد الاعتماد. التعديل يخص بيانات الاختبار فقط.
 - فروق خدمة إشعارات الجوال الموجودة: وصف بصمات وصلاحيات قائمة فقط؛ المقارنة صارمة خارجها وتمنع أي تعارض لاحق مع ملفات التطبيق. دور push_worker في الاستعادة المعزولة هوية بلا تسجيل دخول أو كلمة مرور أو عضويات أو تجاوز RLS، وليس تعديلًا للدور الحقيقي. لا تغيير لصلاحيات MCP أو الخدمات.
 | العملية | الحدود |

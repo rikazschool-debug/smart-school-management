@@ -169,7 +169,7 @@ declare v cv_visits; k text; s int;
 begin
   select * into v from cv_visits where id=_id for update;
   if v.id is null or not is_school_principal(v.school_id) then raise exception 'التصحيح للمدير فقط'; end if;
-  if v.status <> 'approved' then raise exception 'التصحيح للز��ار��ت المعتمدة فقط'; end if;
+  if v.status <> 'approved' then raise exception 'التصحيح للزيارات المعتمدة فقط'; end if;
   if coalesce(trim(_reason),'')='' then raise exception 'سبب التصحيح مطلوب'; end if;
   for k in select jsonb_object_keys(coalesce(_scores,'{}')) loop
     if not k = any(_cv_codes()) then raise exception 'بند غير معروف'; end if;

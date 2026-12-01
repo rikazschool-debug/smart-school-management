@@ -43,7 +43,7 @@ BEGIN
  IF p.start_date IS NULL OR p.end_date IS NULL OR p.end_date<p.start_date THEN RETURN 'حدّد مدة صحيحة للخطة'; END IF;
  IF jsonb_array_length(p.goals)=0 THEN RETURN 'أضف هدفًا واحدًا على الأقل'; END IF;
  IF EXISTS(SELECT 1 FROM jsonb_array_elements(p.goals) g WHERE length(trim(coalesce(g->>'text','')))<5 OR coalesce(trim(g->>'criteria'),'')='' OR coalesce(trim(g->>'owner'),'')='' OR (g->>'due') IS NULL) THEN RETURN 'لكل هدف نص ومعيار تحقق ومسؤول وموعد'; END IF;
- IF jsonb_array_length(p.activities)=0 THEN RETURN 'أضف ن��اطًا إثرائيًا واحدًا عل�� الأقل'; END IF;
+ IF jsonb_array_length(p.activities)=0 THEN RETURN 'أضف نشاطًا إثرائيًا واحدًا عل�� الأقل'; END IF;
  RETURN NULL;
 END $$;
 

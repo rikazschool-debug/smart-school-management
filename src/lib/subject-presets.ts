@@ -22,7 +22,7 @@ const plain = (s: string) => s.trim().replace(/[أإآ]/g, "ا").replace(/\s+/g,
 /** Maps a school's own stage/grade names (e.g. «المرحلة الابتدائية» / «اول ابتدائي») to the preset keys. */
 export function presetKeys(stageName: string, gradeName: string): { stage: string; grade: string } | null {
   const st = plain(stageName);
-  const stage = st.includes("رياض") ? "رياض الأطفال" : st.includes("ابتدائ") ? "الابتدائية" : st.includes("متوسط") ? "المتوسطة" : st.includes("ثانو") ? "الثانوية" : null;
+  const stage = st.includes("رياض") ? "رياض الأطفال" : st.includes("ابتدائ") ? "الابت��ائية" : st.includes("متوسط") ? "المتوسطة" : st.includes("ثانو") ? "الثانوية" : null;
   if (!stage) return null;
   const gr = plain(gradeName);
   if (stage === "رياض الأطفال") {
