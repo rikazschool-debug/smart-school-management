@@ -493,7 +493,7 @@ insert into public.au_variables(event_code,key,label,type,options,source) values
  ('att.student.repeated','absences_30d','أيام الغياب (30 يومًا)','number',null,'attendance_days'),('att.student.repeated','lates_30d','مرات التأخر (30 يومًا)','number',null,'attendance_days'),
  ('att.student.repeated','absences_7d','أيام الغياب (7 أيام)','number',null,'attendance_days'),('att.student.repeated','excused_30d','غياب بعذر (30 يومًا)','number',null,'attendance_days'),
  ('att.student.repeated','school','المدرسة','uuid',null,'attendance_days.school_id'),
- ('fin.due.overdue','overdue_count','��دد المستحقات المتأخرة','number',null,'sf_obligations'),('fin.due.overdue','overdue_amount','المبلغ المتبقي المتأخر','number',null,'amount - allocations'),
+ ('fin.due.overdue','overdue_count','عدد المستحقات المتأخرة','number',null,'sf_obligations'),('fin.due.overdue','overdue_amount','المبلغ المتبقي المتأخر','number',null,'amount - allocations'),
  ('fin.due.overdue','max_days_overdue','أطول مدة تأخير (أيام)','number',null,'school_today() - due_date'),('fin.due.overdue','school','المدرسة','uuid',null,'schools.id'),
  ('fin.collection.low','collection_rate','نسبة التحصيل','percent',null,'paid / due'),('fin.collection.low','due_amount','المستحق حتى اليوم','number',null,'sf_obligations.amount'),
  ('fin.collection.low','paid_amount','المسدد','number',null,'sf_allocations.amount'),('fin.collection.low','school','المدرسة','uuid',null,'schools.id'),
@@ -534,7 +534,7 @@ update public.au_recipients set resolver='غير متاح: نطاق المشرف
 update public.au_recipients set resolver='غير متاح: المدير المباشر في الموارد البشرية مسار اعتماد قائم' where code='manager';
 update public.au_recipients set resolver='غير متاح: إشعارات الأسرة تبقى عبر المسارات القائمة' where code='guardian';
 insert into public.au_recipients values
- ('student_affairs','شؤون الطلاب','memberships role student_affairs',true),('transport_officer','مسؤول النقل','perm maint_bus view',true),
+ ('student_affairs','شؤون ا��طلاب','memberships role student_affairs',true),('transport_officer','مسؤول النقل','perm maint_bus view',true),
  ('maint_officer','مسؤول الصيان��','perm maint_school view',true) on conflict (code) do nothing;
 update public.au_trigger_types set available=true, note=null where code in ('event','condition','every_5m','every_15m','every_30m','hourly','daily','weekly','monthly','at','manual');
 

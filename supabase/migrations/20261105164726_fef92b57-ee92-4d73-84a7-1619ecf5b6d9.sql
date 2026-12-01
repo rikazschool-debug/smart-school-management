@@ -190,7 +190,7 @@ begin
   select * into r from hr_pf_reviews where id=_id for update; if not found or not _hr_pf_ok(r.school_id,'publish') then raise exception 'غير موجود أو غير مصرح'; end if;
   select * into e from hr_employees where id=r.employee_id;
   if e.user_id=auth.uid() then raise exception 'لا ينشر الموظف تقييمه'; end if;
-  if r.status<>'reviewed' then raise exception 'النشر بعد المراجعة فقط'; end if;
+  if r.status<>'reviewed' then raise exception 'النشر بعد الم��اجعة فقط'; end if;
   update hr_pf_reviews set status='published', publisher=auth.uid(), published_at=now(), published_total=r.total, published_scores=r.scores, published_comments=r.comments, final_total=r.total where id=_id;
   perform _hr_log(r.org_id,'pf_review',_id,'publish',null,jsonb_build_object('total',r.total),null);
   if e.user_id is not null and e.self_access then perform _notify(e.user_id, r.school_id, 'hr', 'نُشرت نتيجة تقييم أدائك', 'يمكنك الاطلاع عليها والإقرار بها أو الاعتراض.', '/app/my-employment?tab=performance', 'hr-pf-pub:'||_id); end if;

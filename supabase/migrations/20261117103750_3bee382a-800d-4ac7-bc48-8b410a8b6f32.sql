@@ -115,7 +115,7 @@ begin
    "purpose":"تعريف برنامج تطوير مهني: الاحتياج والأهداف والتصميم وطريقة المتابعة. الحضور والساعات تُسجَّل في جلسات البرنامج فقط.",
    "acceptance":"عنوان ونوع وتاريخ وساعات، واحتياج مرتبط، وأهداف تعلم، وطريقة متابعة التطبيق؛ رابط الاجتماع https فقط.",
    "note":"نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة.",
-   "refs":[{"s":"lf","use":"معياري Learning Designs وImplementation: تصميم التعلم والمتابعة بعد البرنامج","limits":"ممارسة دولية استرشادية."},
+   "refs":[{"s":"lf","use":"معياري Learning Designs وImplementation: تصميم ال��علم والمتابعة بعد البرنامج","limits":"ممارسة دولية استرشادية."},
            {"s":"moe","use":"التطوير المهني ضمن مهام الإشراف","limits":"صياغة داخلية."}],
    "spec":{"approve":"principal","create":["supervisor","principal"],"steps":true,"sections":[
     {"title":"البرنامج","fields":[
@@ -168,7 +168,7 @@ begin
       {"key":"period","label":"الفترة","type":"text","required":true},
       {"key":"scope","label":"النطاق (الصفوف/المواد)","type":"text","required":true}]},
     {"title":"العينة والحدود","fields":[
-      {"key":"sample","label":"العينة","type":"textarea","required":true,"example":"84 طالبًا مقيسًا من 90؛ 4 غائبون و2 ��عفيان (لا يُحتسبون صفرًا)."},
+      {"key":"sample","label":"العينة","type":"textarea","required":true,"example":"84 طالبًا مقيسًا من 90؛ 4 غائبون و2 معفيان (لا يُحتسبون صفرًا)."},
       {"key":"skills_map","label":"ربط النتائج بالمهارات","type":"select","required":true,"options":["يوجد ربط موثّق","لا يوجد ربط موثّق"]},
       {"key":"skills","label":"المهارات وفق الربط الموثّق","type":"textarea","required":true,"when":{"field":"skills_map","eq":"يوجد ربط موثّق"}},
       {"key":"limits","label":"حدود المقارنة","type":"textarea","required":true,"help":"مثل اختلاف الاختبار أو المقياس أو العينة بين فترتين."}]},

@@ -130,7 +130,7 @@ create or replace function public.hr_rc_vacancy_save(_org uuid, _p jsonb) return
 declare sc uuid := nullif(_p->>'school_id','')::uuid; nid uuid; n int; st int := coalesce(nullif(_p->>'seats','')::int,1);
 begin
   if sc is null or school_org(sc) is distinct from _org then raise exception 'اختر المدرسة'; end if;
-  if not _hr_rc_ok(sc,'manage') then raise exception 'غير مصرح بإنش��ء احتياج لهذه المدرسة'; end if;
+  if not _hr_rc_ok(sc,'manage') then raise exception 'غير مصرح بإنشاء احتياج لهذه المدرسة'; end if;
   if length(btrim(coalesce(_p->>'job_title',''))) < 2 then raise exception 'اكتب المسمى الوظيفي'; end if;
   if length(btrim(coalesce(_p->>'reason',''))) < 3 then raise exception 'اكتب مبرر الاحتياج'; end if;
   if st < 1 or st > 50 then raise exception 'عدد الشواغر بين 1 و50'; end if;

@@ -101,7 +101,7 @@ async def main():
         await r1.get_by_role("button", name="تسجيل المغادرة").first.click(); await r1.wait_for_timeout(1500)
         dlg = r1.get_by_role("alertdialog").or_(r1.get_by_role("dialog"))
         if await dlg.count():
-            await dlg.get_by_role("button").filter(has_text="تسجيل المغادرة").or_(dlg.get_by_role("button", name="تأكيد")).last.click(); await r1.wait_for_timeout(2500)
+            await dlg.get_by_role("button").filter(has_text="تسجيل المغاد��ة").or_(dlg.get_by_role("button", name="تأكيد")).last.click(); await r1.wait_for_timeout(2500)
         await r1.wait_for_timeout(2000)
         st = requests.get(f"{SURL}/rest/v1/gv_visits?id=eq.{F['visit']}&select=status,arrived_at,left_at", headers={"apikey": SKEY, "Authorization": f"Bearer {SKEY}"}).json()[0]
         await r1.screenshot(path=SH + "b3_departed.png")

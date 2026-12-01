@@ -94,6 +94,6 @@ insert into public.au_templates(org_id,code,name,description,goal,category,secti
 on conflict do nothing;
 
 insert into public.au_template_versions(template_id,version,def,params,note)
-select t.id,1,t.def,t.params,'الإصدار الأول' from public.au_templates t
+select t.id,1,t.def,t.params,'الإصدار الأ��ل' from public.au_templates t
 where t.org_id is null and t.code in ('mt.category_followup','evt.registration_opened','evt.upcoming_reminder','evt.trip_low_registration','evt.capacity_full','evt.course_upcoming','api.key_expiring','api.webhook_failures')
   and not exists (select 1 from public.au_template_versions v where v.template_id=t.id);

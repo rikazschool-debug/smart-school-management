@@ -19,7 +19,7 @@ export const HR_OPTIONS: Record<string, string[]> = {
   religion: ["مسلم", "غير مسلم"],
   pay_method: ["تحويل بنكي", "نقداً", "وسيط"],
 };
-/** the intermediary (وسيط) bank fields are open only when the payment method is ��وسيط» */
+/** the intermediary (وسيط) bank fields are open only when the payment method is «وسيط» */
 export const MID_KEYS = ["mid_name", "mid_id", "mid_bank", "mid_iban"];
 export const isMidPay = (v: string | undefined) => norm(v) === norm("وسيط");
 /** a fixed non-intermediary method (bank transfer / cash) was picked → intermediary data is not used */

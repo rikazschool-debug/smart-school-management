@@ -38,7 +38,7 @@
 - UI UX Pro Max:
   https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
 
-مكونات ومراجع:
+مكونات ��مراجع:
 - https://github.com/shadcn-ui/ui
 - https://ui.shadcn.com/blocks
 - https://ui.shadcn.com/docs/rtl

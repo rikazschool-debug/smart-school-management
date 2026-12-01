@@ -11,7 +11,7 @@ export type Dash = { scope: string; from: string; to: string; generated_at: stri
 export const IND_STATE: Record<IndState, string> = lz(() => ({ value: "", zero: tr("ws19.dash_model.1"), no_data: tr("ws19.dash_model.2"), not_measured: tr("ws19.dash_model.3") }));
 export const DASH_NOTE = () => tr("ws19.dash_model.4");
 
-/** Display value: never shows 0 for «لا توجد بيانات»/«��م يُقس». */
+/** Display value: never shows 0 for «لا توجد بيانات»/«لم يُقس». */
 export function indValue(i: Pick<Indicator, "state" | "unit" | "num" | "den">): string {
   if (i.state === "no_data" || i.state === "not_measured") return IND_STATE[i.state];
   const n = Number.isInteger(i.num) ? String(i.num) : i.num.toFixed(2);

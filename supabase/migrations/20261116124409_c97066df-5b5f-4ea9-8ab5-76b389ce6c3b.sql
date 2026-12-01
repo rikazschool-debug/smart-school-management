@@ -16,7 +16,7 @@ CREATE INDEX IF NOT EXISTS edu_sessions_status_date_idx ON public.edu_sessions(s
 
 CREATE OR REPLACE FUNCTION private._edu_session_lock() RETURNS trigger LANGUAGE plpgsql SET search_path=public AS $$
 BEGIN
-  IF OLD.status <> 'planned' THEN RAISE EXCEPTION 'الجلسة المسجلة لا تُعدّل؛ أضف متابعة جديدة'; END IF;
+  IF OLD.status <> 'planned' THEN RAISE EXCEPTION 'الجلسة المسجلة لا تُع��ّل؛ أضف متابعة جديدة'; END IF;
   RETURN NEW;
 END $$;
 DROP TRIGGER IF EXISTS edu_sessions_lock ON public.edu_sessions;
@@ -193,7 +193,7 @@ DECLARE r edu_records; sid uuid:=nullif(_p->>'session_id','')::uuid; dt text:=co
   SELECT * INTO r FROM edu_records WHERE id=_id FOR UPDATE;
   IF r.id IS NULL OR NOT _edu_read(r) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
   IF r.kind='case' THEN
-    IF NOT _edu_manage(r) THEN RAISE EXCEPTION 'غير مصر��' USING ERRCODE='42501'; END IF;
+    IF NOT _edu_manage(r) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
     IF r.status='closed' THEN RAISE EXCEPTION 'أعد فتح الحالة قبل إضافة مرفق'; END IF;
   ELSIF r.kind='referral' THEN
     IF r.created_by IS DISTINCT FROM auth.uid() OR NOT is_teacher_of_student(r.student_id) THEN RAISE EXCEPTION 'يرفق مستندات الإحالة معلمها فقط' USING ERRCODE='42501'; END IF;

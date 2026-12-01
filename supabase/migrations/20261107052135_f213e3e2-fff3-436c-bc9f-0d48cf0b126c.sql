@@ -289,7 +289,7 @@ declare st students; g guardians; v gv_visits; src text := _p->>'source'; d date
     select g2.* into g from guardians g2 join student_guardians sg on sg.guardian_id=g2.id
       where sg.student_id=st.id and g2.user_id=auth.uid() and sg.verified and sg.can_follow order by g2.created_at limit 1;
     if g.id is null then raise exception 'هذا الطالب غير مرتبط بحسابك' using errcode='42501'; end if;
-    if det is null or length(det) < 3 then raise exception 'اكتب تفاص��ل سبب الزيارة'; end if;
+    if det is null or length(det) < 3 then raise exception 'اكتب تفاصيل سبب الزيارة'; end if;
     host := null;
   else raise exception 'مصدر غير معروف'; end if;
   err := _gv_slot_err(st.school_id, d, t);
