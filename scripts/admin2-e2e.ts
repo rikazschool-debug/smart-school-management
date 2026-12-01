@@ -138,7 +138,7 @@ try {
   const cx = futureOther[0] ? await vp.c.rpc("adm_duty_remove", { _id: futureOther[0].id, _reason: "" }) : { error: null };
   const cy = futureOther[0] ? await vp.c.rpc("adm_duty_remove", { _id: futureOther[0].id, _reason: "نشاط خارجي" }) : { error: "none" };
   check("D6b cancelling a published duty needs a reason and notifies", !!cx.error && !cy.error && (await notes(t[4]!.id, "أُلغيت مناوبتك")) === 1, [cx.error, cy.error]);
-  // ---- timetable change after publish �� conflict alert, no silent change ----
+  // ---- timetable change after publish → conflict alert, no silent change ----
   const sub6t = await ins("teachers", { full_name: "t6", user_id: sub6.id });
   tch.push(sub6t); const cC = await course("ج", 5);
   const rev = (await pr.c.rpc("start_timetable_revision", { _id: tt.id })).data as string;

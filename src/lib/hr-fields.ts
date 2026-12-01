@@ -57,7 +57,7 @@ export const HR_FIELDS: HrField[] = [
   { key: "licence_type", label: "نوع الرخصة", group: "docs", kind: "text", where: "prof", syn: ["licence type"] },
   { key: "licence_expiry", label: "تاريخ انتهاء الرخصة", group: "docs", kind: "docdate", where: "prof", syn: ["انتهاء الرخصة", "licence expiry date"] },
   { key: "religion", label: "الديانة", group: "personal", kind: "text", where: "prof", template: true, syn: ["الدين", "religion"] },
-  { key: "education", label: "التعليم", group: "qual", kind: "text", where: "prof", template: true, syn: ["المؤهل", "المؤهل العل��ي", "education"] },
+  { key: "education", label: "التعليم", group: "qual", kind: "text", where: "prof", template: true, syn: ["المؤهل", "المؤهل العلمي", "education"] },
   { key: "specialization", label: "التخصص", group: "qual", kind: "text", where: "prof", template: true, syn: ["specialization", "major"] },
   { key: "assignment_note", label: "الإسناد", group: "job", kind: "text", where: "prof", template: true, syn: ["الاسناد"] },
   { key: "pay_method", label: "طريقة الدفع", group: "pay", kind: "text", where: "prof", template: true, syn: ["payment method"] },

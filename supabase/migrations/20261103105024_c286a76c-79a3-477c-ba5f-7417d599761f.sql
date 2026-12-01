@@ -402,7 +402,7 @@ begin
       if r.kind = 'adjust' then
         if c.status not in ('disbursed','settling') then raise exception 'العهدة ليست مفتوحة'; end if;
         select * into b from _pc_bal(c.id);
-        if b.book + r.amount < b.pending then raise exception 'العجز يتجاوز الرصيد بعد ��لمعلّق'; end if;
+        if b.book + r.amount < b.pending then raise exception 'العجز يتجاوز الرصيد بعد المعلّق'; end if;
         insert into pc_moves(org_id, custody_id, kind, amount, ref, doc_date, note, actor)
           values (r.org_id, c.id, 'adjust', r.amount, r.ref, _pc_today(), (case when r.amount < 0 then 'عجز: ' else 'زيادة: ' end) || r.purpose, me) returning id into mid;
         perform _pc_log(r.org_id, 'custody', c.id, 'adjust', null, jsonb_build_object('move', mid, 'amount', r.amount, 'request', r.id), r.purpose);
@@ -545,7 +545,7 @@ begin
   if me in (a.holder_id, a.created_by, t.created_by) then raise exception 'لا تعتمد ترحيل عهدتك أو طلبك'; end if;
   if t.holder_id <> a.holder_id then raise exception 'الترحيل لعهدة جديدة للمستلم نفسه؛ للنقل لشخص آخر استخدم طلب النقل'; end if;
   if a.status not in ('disbursed','settling') then raise exception 'العهدة المرحَّل منها ليست مفتوحة'; end if;
-  if t.status not in ('approved','disbursed') then raise exception 'العهدة المرحَّل إليها يجب أن تكون معتمدة أو مفتوحة'; end if;
+  if t.status not in ('approved','disbursed') then raise exception 'العهدة المرحَّل إليها يجب أن تكون معتمدة أو مفت��حة'; end if;
   if _amount is null or _amount <= 0 or _amount <> round(_amount,2) then raise exception 'المبلغ غير صالح'; end if;
   select * into b from _pc_bal(a.id);
   if _amount > b.available then raise exception 'المبلغ يتجاوز المتاح (% ريال)', b.available; end if;

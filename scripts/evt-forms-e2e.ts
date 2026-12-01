@@ -53,7 +53,7 @@ try {
 
   // 2. trip: add «وسيلة النقل», rename a core label → draft only
   const trip0 = await R(ownerA, "evt_tpl_get", { _org: OA, _school: null, _kind: "trip" });
-  const tripBody = { fields: [{ id: "transport", kind: "select", label: "وسيلة النقل", required: true, options: ["حافلة المدرسة", "سي��رة خاصة"] }], core: { title: { label: "اسم الرحلة" } } };
+  const tripBody = { fields: [{ id: "transport", kind: "select", label: "وسيلة النقل", required: true, options: ["حافلة المدرسة", "سيارة خاصة"] }], core: { title: { label: "اسم الرحلة" } } };
   const sv = await R(ownerA, "evt_tpl_save", { _org: OA, _school: null, _kind: "trip", _rev: trip0.d.draft_rev, _body: tripBody });
   check("trip draft saved", !sv.e, sv.e);
   const effDraft = await R(p1, "evt_tpl_effective", { _school: S1, _kind: "trip" });

@@ -458,7 +458,7 @@ end $$;
 -- ===== registry: wire events, variables, actions, recipients, triggers =====
 update public.au_events e set status='wired', source_kind=v.kind, recipients=v.rc, timing=v.tm, section=coalesce(v.sec,e.section), area=coalesce(v.area,e.area), source=coalesce(v.src,e.source),
   dedupe=v.dd, note=v.nt from (values
- ('adm.task.overdue','scan',array['assigner','assignee'],'حسب جدولة ��لقاعدة',null,null,null,'task+due_date',null),
+ ('adm.task.overdue','scan',array['assigner','assignee'],'حسب جدولة القاعدة',null,null,null,'task+due_date',null),
  ('adm.request.stale','scan',array['handler','requester'],'حسب جدولة القاعدة',null,null,null,'request+submitted','لا تداخل مع إشعار التقديم القائم'),
  ('att.student.repeated','scan',array['counselor','student_affairs','vice'],'حسب جدولة القاعدة',null,null,null,'student+ISO week','للإدارة والمرشد فقط؛ لا إشعار للأسرة'),
  ('fin.due.overdue','scan',array['accountant'],'حسب جدولة القاعدة',null,null,'sf_obligations + sf_allocations','school+ISO week','تجميعي للإدارة فقط؛ لا تذكير للأسر (يبقى sf_due_tick)'),
@@ -467,7 +467,7 @@ update public.au_events e set status='wired', source_kind=v.kind, recipients=v.r
  ('edu.remedial.late','scan',array['counselor','vice'],'حسب جدولة القاعدة',null,null,null,'program+end_date',null),
  ('adm.doc.expiring','scan',array['owner'],'حسب جدولة القاعدة',null,'shared',null,'doc+expires_on',null),
  ('evt.registration.closed','scan',array['organizer'],'حسب جدولة القاعدة',null,null,null,'item',null),
- ('evt.capacity.full','trigger',array['organizer'],'فوري بعد حفظ المعاملة',null,null,null,'item',null),
+ ('evt.capacity.full','trigger',array['organizer'],'��وري بعد حفظ المعاملة',null,null,null,'item',null),
  ('fin.transport.subscribed','trigger',array['accountant','transport_officer'],'فوري بعد حفظ المعاملة',null,null,null,'transport row',null),
  ('people.student.created','trigger',array['student_affairs','vice'],'فوري بعد حفظ المعاملة',null,null,null,'student',null),
  ('api.key.expiring','scan',array['owner'],'حسب جدولة القاعدة',null,'central',null,'key+expires_at',null),

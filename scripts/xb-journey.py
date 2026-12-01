@@ -62,7 +62,7 @@ async def main():
         got = requests.get(f"{URL}/storage/v1{sg.json().get('signedURL','')}") if sg.ok else None
         check("B can open the attachment (signed link, same as the screen)", got is not None and "ملف تجريبي" in got.content.decode("utf-8", "ignore"), sg.text)
         # presence in A's header while B online
-        await ap.reload(); await ap.get_by_label("ن�� الرسالة").wait_for(timeout=20000); await ap.wait_for_timeout(4000)
+        await ap.reload(); await ap.get_by_label("نص الرسالة").wait_for(timeout=20000); await ap.wait_for_timeout(4000)
         head = await ap.locator("body").inner_text(); await ap.screenshot(path=S + "4-a-presence-online.png")
         check("A sees B online in cross-branch chat", "متصل" in head, head[:600])
         await bp.get_by_label("نص الرسالة").fill("أهلًا من فرع الجنوب"); await bp.keyboard.press("Enter"); await bp.wait_for_timeout(5000)

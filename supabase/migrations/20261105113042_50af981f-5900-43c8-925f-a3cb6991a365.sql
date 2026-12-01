@@ -3,7 +3,7 @@ do $$ declare d text; begin
   d := pg_get_functiondef('public.perm_catalog()'::regprocedure);
   d := replace(d, $q$'actions',jsonb_build_array('view','prepare','finance_review','approve','post','pay','export'),'scopes',jsonb_build_array('org'),
         'labels',jsonb_build_object('view','عرض المسيرات والقسائم',$q$, $q$'actions',jsonb_build_array('view','prepare','finance_review','approve','post','pay','policies','export'),'scopes',jsonb_build_array('org'),
-        'labels',jsonb_build_object('policies','ضبط سياسات الأجور المؤرخة (التأمينات، نهاية ��لخدمة، الإضافي، الجزئي، غير المدفوعة)','view','عرض المسيرات والقسائم',$q$);
+        'labels',jsonb_build_object('policies','ضبط سياسات الأجور المؤرخة (التأمينات، نهاية الخدمة، الإضافي، الجزئي، غير المدفوعة)','view','عرض المسيرات والقسائم',$q$);
   if d not like '%ضبط سياسات الأجور%' then raise exception 'catalog patch failed'; end if;
   execute d;
   d := pg_get_functiondef('public._perm_valid(text,text,text)'::regprocedure);
@@ -231,7 +231,7 @@ begin
         blk := blk || jsonb_build_array(jsonb_build_object('code','partial','msg','المؤسسة لا تسمح باستثناء الشهر الجزئي؛ يبقى الراتب معلقًا حتى تُعتمد سياسة الاحتساب الجزئي'));
       else
         blk := blk || jsonb_build_array(jsonb_build_object('code','partial','msg','معلّق للمراجعة: شهر جزئي ('||days||' يوم خدمة من '||mdays||') ولا توجد سياسة احتساب جزئي معتمدة'
-          || case when coalesce(s.allow_partial_exception,false) then '؛ يمكن تسجيل استثناء موثق أو الاستبعاد' else '؛ اضبط السياسة أو استبعد الموظف' end));
+          || case when coalesce(s.allow_partial_exception,false) then '؛ يمكن تسج��ل استثناء موثق أو الاستبعاد' else '؛ اضبط السياسة أو استبعد الموظف' end));
       end if;
     end if;
     if ending then

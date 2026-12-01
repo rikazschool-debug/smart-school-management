@@ -4,7 +4,7 @@ import { maqsamCutoff, maqsamSince, currentMaqsamCalls } from "./maqsam-window";
 
 /**
  * Maqsam (call center) — server side only. The access key/secret are project secrets bound to the one organization that has a
- * mq_link row (مجموعة الم��لكي التعليمية); every function checks the caller's right on that org through their own RLS client first.
+ * mq_link row (مجموعة المالكي التعليمية); every function checks the caller's right on that org through their own RLS client first.
  * Sync pulls the call log (overlapping window, idempotent upsert by Maqsam call id) — calls are never placed from here.
  */
 const UUID = /^[0-9a-f-]{36}$/i;

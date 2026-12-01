@@ -38,7 +38,7 @@ try {
   const pick = (u: any, purpose: string) => u.c.rpc("people_pick", { _purpose: purpose, _school: S, _org: null, _q: null, _role: null, _dept: null, _branch: null, _post: null, _ids: null, _limit: 200 });
   const pools = await Promise.all(["group", "meeting", "task", "duty", "direct"].map((p) => pick(pr, p)));
   const names = pools.map((r) => ((r.data ?? []) as any[]).map((x) => x.full_name));
-  check("2 he never appears as a choosable chat member, invitee, task or duty assignee (only accounts can sign in)", pools.every((r) => !r.error) && names.every((n) => !n.includes("معلم بلا حساب")) && names[1]!.includes("مست��دم tw"), [pools.map((r) => r.error?.message), names]);
+  check("2 he never appears as a choosable chat member, invitee, task or duty assignee (only accounts can sign in)", pools.every((r) => !r.error) && names.every((n) => !n.includes("معلم بلا حساب")) && names[1]!.includes("مستخدم tw"), [pools.map((r) => r.error?.message), names]);
   const dir = ((await pr.c.rpc("staff_directory", { _school: S })).data ?? []) as any[];
   const aud = await admin.rpc("_circular_audience", { _school: S, _aud: { roles: ["teacher"] } });
   check("3 circular people list and teacher audience contain only the teacher with a login", !dir.some((x) => x.full_name === "معلم بلا حساب") && JSON.stringify(aud.data) === JSON.stringify([tw.id]), [dir.map((x) => x.full_name), aud.data]);

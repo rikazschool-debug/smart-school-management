@@ -47,7 +47,7 @@ begin
       {"key":"period_from","label":"بداية الخطة","type":"date","required":true},
       {"key":"period_to","label":"نهاية الخطة","type":"date","required":true}]},
     {"title":"الأهداف","fields":[
-      {"key":"goals","label":"الأهداف","type":"goals","required":true,"help":"لكل هدف مؤشر تحقق ومسؤول وموعد؛ خط الأساس والمستهدف عند توفرهما دون اختلاق أرقام."}]},
+      {"key":"goals","label":"الأ��داف","type":"goals","required":true,"help":"لكل هدف مؤشر تحقق ومسؤول وموعد؛ خط الأساس والمستهدف عند توفرهما دون اختلاق أرقام."}]},
     {"title":"الإجراءات والموارد","fields":[
       {"key":"actions","label":"الإجراءات","type":"actions","required":true,"help":"لكل إجراء مسؤول وموعد وشاهد متوقع."},
       {"key":"resources","label":"الموارد اللازمة","type":"textarea"},
@@ -220,7 +220,7 @@ begin
    "purpose":"تقرير فترة مبني على السجلات المعتمدة فقط: الإنجازات والعوائق والتوصيات، دون عدّ الشيء نفسه مرتين.",
    "acceptance":"فترة صحيحة، وملخص، وإنجازات، وسجلات معتمدة مرتبطة؛ «لا توجد بيانات» تُكتب نصًا ولا تُستبدل بصفر.",
    "note":"نموذج داخلي من إعداد ركاز.",
-   "refs":[{"s":"moe","use":"تقارير ا��إشراف الدورية","limits":"صياغة داخلية."}],
+   "refs":[{"s":"moe","use":"تقارير الإشراف الدورية","limits":"صياغة داخلية."}],
    "spec":{"approve":"principal","create":["supervisor"],"steps":true,"sections":[
     {"title":"الفترة","fields":[
       {"key":"period_from","label":"من","type":"date","required":true},

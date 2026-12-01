@@ -49,7 +49,7 @@ async def main():
         r = await login(br, "r1", phone=True)
         await r.goto(B + "/app/family-visits?tab=reception"); await r.wait_for_timeout(3500)
         rt = await r.locator("main").inner_text()
-        check("6 reception list hides reason details", "أرغب بمناقشة" not in rt and "ملاحظات سلوكية" not in rt, rt[:400])
+        check("6 reception list hides reason details", "أرغب بمناقشة" not in rt and "ملاحظات ��لوكية" not in rt, rt[:400])
         await r.screenshot(path=SH + "4a_reception_list.png")
         row = r.locator("li", has_text=picked).filter(has_text="ولي أمر له ابنان").filter(has=r.get_by_role("button", name="تسجيل الوصول")).first
         if await row.count():
