@@ -236,7 +236,7 @@ declare g sv4_programs; u uuid:=coalesce(_user,auth.uid()); mgr boolean; self bo
  if _action='nominate' then if not mgr or g.status not in ('draft','open') then raise exception 'الترشيح لإدارة البرنامج قبل إغلاقه'; end if; if cur.id is not null and cur.status in ('registered','nominated') then raise exception 'المعلم مرشح أو مسجل بالفعل'; end if; st:='nominated';
  elsif _action='register' then if g.status<>'open' then raise exception 'التسجيل متاح عند فتح البرنامج فقط'; end if; if cur.status='registered' then raise exception 'مسجل بالفعل؛ لا يتكرر التسجيل'; end if; st:='registered';
  elsif _action='excuse' then if cur.id is null or cur.status not in ('nominated','registered') or length(trim(coalesce(_reason,'')))<3 then raise exception 'الاعتذار يحتاج سببًا لتسجيل قائم'; end if; st:='excused';
- elsif _action='cancel' then if not mgr or cur.id is null or length(trim(coalesce(_reason,'')))<5 then raise exception 'إلغاء التسجيل لإدارة الب��نامج بسبب'; end if; st:='cancelled';
+ elsif _action='cancel' then if not mgr or cur.id is null or length(trim(coalesce(_reason,'')))<5 then raise exception 'إلغاء التسجيل لإدارة البرنامج بسبب'; end if; st:='cancelled';
  else raise exception 'إجراء غير صالح'; end if;
  insert into sv4_enrollments(program_id,user_id,status,reason) values(_program,u,st,nullif(trim(_reason),'')) on conflict(program_id,user_id) do update set status=excluded.status,reason=excluded.reason,actor=auth.uid(),at=now();
  perform private._sv_ev(g.org_id,g.school_id,'sv4_program',_program,'enroll_'||_action,jsonb_build_object('user',u,'reason',_reason)); end $$;

@@ -164,7 +164,7 @@ create or replace function public.hr_perm_request(_org uuid, _p jsonb) returns u
 declare emp uuid := _hr_me_emp(_org); c jsonb; mgr uuid; r hr_perm_requests;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
-  if emp is null or not _hr_lv_self(emp) then raise exception 'لا يوجد ��لف وظيفي نشط لك'; end if;
+  if emp is null or not _hr_lv_self(emp) then raise exception 'لا يوجد ملف وظيفي نشط لك'; end if;
   perform 1 from hr_employees where id=emp for update;
   c := _hr_pm_check(emp, _p, null);
   mgr := _hr_lv_manager(emp);

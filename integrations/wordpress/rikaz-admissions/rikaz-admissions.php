@@ -111,7 +111,7 @@ function rikaz_adm_send( $post_id ) {
 		'body'    => $body,
 	) );
 	delete_transient( $lock );
-	if ( is_wp_error( $res ) ) { rikaz_adm_fail( $post_id, 'تعذر الاتصال بركاز', true ); return; }
+	if ( is_wp_error( $res ) ) { rikaz_adm_fail( $post_id, 'تعذر الاتصال بر��از', true ); return; }
 	$code = (int) wp_remote_retrieve_response_code( $res );
 	$j = json_decode( wp_remote_retrieve_body( $res ), true );
 	if ( $code === 200 && is_array( $j ) && ! empty( $j['ok'] ) && ! empty( $j['ref'] ) ) {

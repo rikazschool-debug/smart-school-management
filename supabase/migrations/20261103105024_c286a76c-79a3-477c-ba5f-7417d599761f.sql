@@ -78,7 +78,7 @@ create or replace function public._pc_check_custom(_f jsonb) returns jsonb langu
 declare x jsonb; o jsonb; out jsonb := '[]'; i int := 0; k text; keys text[] := '{}';
 begin
   if jsonb_typeof(coalesce(_f,'[]')) <> 'array' then raise exception 'بنية الحقول الإضافية غير صالحة'; end if;
-  if jsonb_array_length(coalesce(_f,'[]')) > 20 then raise exception 'الحد الأقصى 20 ��قلًا إضافيًا'; end if;
+  if jsonb_array_length(coalesce(_f,'[]')) > 20 then raise exception 'الحد الأقصى 20 حقلًا إضافيًا'; end if;
   for x in select * from jsonb_array_elements(coalesce(_f,'[]')) loop
     i := i + 1;
     if coalesce(btrim(x->>'label'),'') = '' then raise exception 'لكل حقل إضافي اسم'; end if;

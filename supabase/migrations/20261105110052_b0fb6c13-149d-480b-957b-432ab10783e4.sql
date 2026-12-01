@@ -380,7 +380,7 @@ begin
   if e.id is null then raise exception 'الموظف غير موجود'; end if;
   if not _hr_mn_ok(e.id,'draft') then raise exception 'غير مصرح بإعداد السلف لهذا الموظف'; end if;
   if e.user_id = auth.uid() then raise exception 'اطلب سلفتك من «خدماتي الوظيفية»'; end if;
-  if e.status <> 'active' then raise exception 'الموظف غير نشط'; end if;
+  if e.status <> 'active' then raise exception 'الم��ظف غير نشط'; end if;
   return _hr_adv_new(_org, e.id, _p, false);
 end $$;
 

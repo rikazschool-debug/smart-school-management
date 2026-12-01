@@ -21,7 +21,7 @@ async def open_person(p):
 async def save(p, reason, shot):
     await p.get_by_role("button", name="معاينة قبل وبعد").click(); await p.wait_for_timeout(2500)
     await p.screenshot(path=f"/tmp/browser/ptree/{shot}_preview.png")
-    await p.get_by_role("button", name="حفظ ا��تغييرات").first.click(); await p.wait_for_timeout(1200)
+    await p.get_by_role("button", name="حفظ التغييرات").first.click(); await p.wait_for_timeout(1200)
     await p.screenshot(path=f"/tmp/browser/ptree/{shot}_ask.png")
     await p.locator("[role=dialog],[role=alertdialog]").last.locator("textarea, input").first.fill(reason)
     await p.screenshot(path=f"/tmp/browser/ptree/{shot}.png")

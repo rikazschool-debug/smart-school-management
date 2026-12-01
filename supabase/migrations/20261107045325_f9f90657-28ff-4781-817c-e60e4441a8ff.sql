@@ -41,7 +41,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
   select jsonb_set(b, '{sections}', (b->'sections') || jsonb_build_array(
       jsonb_build_object('key','org_docs','label','الوثائق والعقود','parent','school_admin',
         'actions',jsonb_build_array('view','create','edit','download'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض الوثائق والمتعهدين','create','إضافة','edit','تعديل','download','تنزيل الملفات'))))
+        'labels',jsonb_build_object('view','عرض الوثائق ��ال��تعهدين','create','إضافة','edit','تعديل','download','تنزيل الملفات'))))
   from (select _perm_catalog_v3() b) x $$;
 grant execute on function public.perm_catalog() to authenticated;
 

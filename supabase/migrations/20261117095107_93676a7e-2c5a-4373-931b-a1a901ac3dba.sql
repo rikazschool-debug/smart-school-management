@@ -126,7 +126,7 @@ declare p sv5_portfolio; n text:=btrim(coalesce(_note,'')); begin select * into 
  if p.status<>'proposed' then raise exception 'العنصر ليس بانتظار التحقق'; end if;
  if p.rev<>_rev then raise exception 'تغيّر العنصر بعد فتحه؛ حدّث الصفحة'; end if;
  if _decision='verify' then
-  if private._sv5_pf_src(p.source_kind,p.source_id,p.teacher_id) is null then raise exception 'المصدر لم يعد معتمدًا أو موثّقً��؛ أعد العنصر للمعلم'; end if;
+  if private._sv5_pf_src(p.source_kind,p.source_id,p.teacher_id) is null then raise exception 'المصدر لم يعد معتمدًا أو موثّقًا؛ أعد العنصر للمعلم'; end if;
   update sv5_portfolio set status='verified',verified_by=auth.uid(),verified_at=now(),review_note=nullif(n,''),rev=rev+1 where id=_id; perform private._sv5_pf_log(_id,'verify',nullif(n,''));
  elsif _decision='return' then
   if length(n)<3 then raise exception 'اكتب سبب الإعادة'; end if;
