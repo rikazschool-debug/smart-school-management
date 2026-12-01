@@ -639,7 +639,7 @@ end $$;
 create or replace function public.hr_leave_team(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare me uuid := _hr_me_emp(_org);
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'ي��زم تسجيل الدخول'; end if;
   if me is null or not section_enabled(_org,'hr') then return '[]'::jsonb; end if;
   return coalesce((select jsonb_agg(_hr_lv_row(r,false) order by (r.status='pending_manager') desc, r.start_date desc) from hr_leave_requests r
     where r.org_id=_org and r.employee_id <> me and (r.manager_emp=me or exists(select 1 from hr_assignments a where a.employee_id=r.employee_id and a.manager_id=me and (a.end_date is null or a.end_date >= _hr_today())))),'[]');

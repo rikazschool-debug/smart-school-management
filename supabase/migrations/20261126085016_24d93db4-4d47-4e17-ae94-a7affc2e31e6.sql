@@ -34,7 +34,7 @@ update public.au_sections set status='wired', reason=null where key in ('maint_s
 -- fields (variables)
 insert into public.au_variables(event_code,key,label,type,options,source,lookup,unit,flags) values
  ('ds.student_accounts','student','الطالب','uuid',null,'students.id','students',null,'{}'),
- ('ds.student_accounts','student_name','اسم الطا��ب','text',null,'students.display_name',null,null,'{family}'),
+ ('ds.student_accounts','student_name','اسم الطالب','text',null,'students.display_name',null,null,'{family}'),
  ('ds.student_accounts','guardian_name','اسم ولي الأمر','text',null,'guardians (متابعة)',null,null,'{family}'),
  ('ds.student_accounts','school','المدرسة','uuid',null,'students.school_id','schools',null,'{group}'),
  ('ds.student_accounts','school_name','اسم المدرسة','text',null,'schools.name',null,null,'{family}'),

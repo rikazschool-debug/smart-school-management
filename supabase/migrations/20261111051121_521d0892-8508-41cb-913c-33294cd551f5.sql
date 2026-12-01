@@ -115,7 +115,7 @@ begin
     if _new and not (t ilike 'sessionMessageSent%') and not coalesce((p->>'owner')::boolean,false) then
       update wa_conversations set unread=unread+1 where id=_conv;
       for a in select user_id from platform_admins loop
-        perform _notify(a.user_id, null, 'support', 'رسالة واتساب جديدة', left(coalesce(p->>'senderName','')||': '||coalesce(p->>'text','['||coalesce(p->>'type','')||']'),180),
+        perform _notify(a.user_id, null, 'support', 'رسالة واتس��ب جديدة', left(coalesce(p->>'senderName','')||': '||coalesce(p->>'text','['||coalesce(p->>'type','')||']'),180),
           '/app/support?tab=whatsapp', 'wa:'||_conv||':'||to_char(now() at time zone 'Asia/Riyadh','YYYYMMDDHH24'));
       end loop;
     end if;

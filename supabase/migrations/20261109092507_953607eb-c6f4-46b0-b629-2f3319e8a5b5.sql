@@ -126,7 +126,7 @@ declare d hr_att_devices; e hr_employees; u record; res text; ok int := 0; dup i
 begin
   select * into d from hr_att_devices where id=_dev; if not found or not _hrs_org(d.org_id,'hr_attendance','settings') then raise exception 'غير مصرح'; end if;
   if p = '' then raise exception 'رقم المستخدم في الجهاز مطلوب'; end if;
-  select * into e from hr_employees where id=_emp and org_id=d.org_id; if not found then raise exception 'الموظف ليس من المؤسسة'; end if;
+  select * into e from hr_employees where id=_emp and org_id=d.org_id; if not found then raise exception 'الم��ظف ليس من المؤسسة'; end if;
   if e.status <> 'active' then raise exception 'ملف الموظف غير نشط'; end if;
   if d.school_id is not null and _hr_emp_school(e.id) is distinct from d.school_id then raise exception 'الموظف ليس في مدرسة هذا الجهاز'; end if;
   if exists(select 1 from hr_att_device_pins where device_id=_dev and employee_id=_emp and pin<>p) then raise exception 'هذا الموظف مربوط برقم آخر في الجهاز نفسه'; end if;

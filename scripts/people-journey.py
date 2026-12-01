@@ -77,7 +77,7 @@ async def main():
         check("owner page without errors", not errs, errs)
         # tags admin on schools page
         await goto(p, "/app/schools")
-        await p.get_by_role("button", name=re.compile("الوسوم")).click(); await p.wait_for_timeout(2500)
+        await p.get_by_role("button", name=re.compile("الو��وم")).click(); await p.wait_for_timeout(2500)
         check("owner sees tag dictionary with usage count", await p.get_by_text(re.compile("31 إسناد|30 إسناد")).count() >= 1)
         await p.screenshot(path=S+"o4-tags.png")
         await ctx.close()

@@ -16,7 +16,7 @@ async def main():
         b, pg, errs = await as_user(p, "t1", {"width": 390, "height": 1800}, "t")
         await pg.get_by_role("tab", name="رصد حضور اليوم").click(); await pg.wait_for_timeout(1500)
         await pg.screenshot(path="/tmp/browser/la/1_list.png")
-        await pg.get_by_role("button", name="رصد ا��حضور").click(); await pg.wait_for_timeout(2000)
+        await pg.get_by_role("button", name="رصد الحضور").click(); await pg.wait_for_timeout(2000)
         print("marks:", await pg.get_by_test_id("mark").count())
         await pg.get_by_role("radiogroup", name="حالة ريم العتيبي").get_by_role("radio", name="غائب").click()
         await pg.get_by_role("radiogroup", name="حالة سلمان الحربي").get_by_role("radio", name="متأخر").click()

@@ -96,7 +96,7 @@ declare mids uuid[]; begin
   if not exists(select 1 from memberships m where m.user_id=_actor and m.org_id=_org and m.role='org_owner' and m.is_active) then
     raise exception 'لمالك المؤسسة فقط' using errcode='42501'; end if;
   if _uid = _actor then raise exception 'لا يمكن تنفيذ ذلك على حسابك'; end if;
-  if not exists(select 1 from staff_logins where user_id=_uid and org_id=_org) then raise exception 'هذا الموظف لا يدخل باسم مستخدم'; end if;
+  if not exists(select 1 from staff_logins where user_id=_uid and org_id=_org) then raise exception 'هذا الموظف لا ي��خل باسم مستخدم'; end if;
   select array_agg(id) into mids from memberships where user_id=_uid and org_id=_org and is_active;
   update memberships set is_active=false where id = any(coalesce(mids,'{}'));
   insert into account_setup(user_id, school_id, kind, membership_id, need_password, need_phone, restore_active, restore_ids, created_by)

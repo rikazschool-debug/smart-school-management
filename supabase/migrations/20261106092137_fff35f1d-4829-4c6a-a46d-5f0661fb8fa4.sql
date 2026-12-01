@@ -383,7 +383,7 @@ begin
   for r in select * from jsonb_array_elements(c->'rows') loop
     if b.kind='leave' then
       insert into hr_leave_moves(org_id,employee_id,type_id,year,days,kind,key,reason,created_by)
-      values(b.org_id,(r->>'employee_id')::uuid,(r->>'type_id')::uuid,(r->>'year')::int,(r->>'days')::numeric,'opening',r->>'key','رصيد افتتاحي — '||b.title||' ('||b.source_ref||')',auth.uid());
+      values(b.org_id,(r->>'employee_id')::uuid,(r->>'type_id')::uuid,(r->>'year')::int,(r->>'days')::numeric,'opening',r->>'key','رصيد افتت��حي — '||b.title||' ('||b.source_ref||')',auth.uid());
     else
       insert into hr_advances(org_id,employee_id,amount,installments,installment_amount,start_month,reason,self_request,status,requested_by,decided_by,decided_at,decision_reason,payment_status,payment_ref,paid_by,paid_at)
       values(b.org_id,(r->>'employee_id')::uuid,(r->>'amount')::numeric,least(240,greatest(1,ceil((r->>'remaining')::numeric/(r->>'installment_amount')::numeric)::int)),(r->>'installment_amount')::numeric,(r->>'start_month')::date,

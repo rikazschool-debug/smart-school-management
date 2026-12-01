@@ -271,7 +271,7 @@ begin
     select * into sub from mt_categories where id=(_data->>'subcategory_id')::uuid and parent_id=cat.id and active;
     if sub.id is null then raise exception 'التصنيف الفرعي لا يتبع التصنيف الرئيسي'; end if;
   end if;
-  if cat.is_other and length(trim(coalesce(_data->>'other_text',''))) < 3 then raise exception 'صف نوع العطل عند اختيار «أخرى»'; end if;
+  if cat.is_other and length(trim(coalesce(_data->>'other_text',''))) < 3 then raise exception 'صف نوع العطل عند ��ختيار «أخرى»'; end if;
   if _kind='bus' then
     select * into b from mt_buses where id=nullif(_data->>'bus_id','')::uuid and school_id=_school and active for update;
     if b.id is null then raise exception 'اختر باصًا من باصات الفرع'; end if;
@@ -553,7 +553,7 @@ begin
   if r.id is null or r.status in ('closed','cancelled') or not (me=r.requested_by or (r.assignee_id=me and _mt_ok(me,r.school_id,r.kind,'execute')) or _perm_owner(me,r.org_id) or _mt_ok(me,r.school_id,r.kind,'follow'))
     or not _mt_can_read(_id, me) then raise exception 'غير مصرح بإرفاق ملف هنا' using errcode='42501'; end if;
   select * into pol from _file_policy(r.school_id);
-  if not (_mime = any(pol.allowed_types)) then raise exception 'نوع ا��ملف غير مسموح'; end if;
+  if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
   if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
   p := r.school_id || '/mt/' || fid;
   insert into files(id, school_id, storage_path, name, mime_type, size_bytes, source_type, source_id, category, uploaded_by)
