@@ -25,7 +25,7 @@ test('authoritative registry, privacy and immutable history',async t=>{
  await t.test('stable identities, global serial uniqueness, administrative sites and local boats lock',()=>{
   const f=fixture(),s=f.store;const boat=s.saveSite({org_id:f.org.id,name:'مكتب البوا��ر',mode:'rikaz',active:true});assert.equal(boat.mode,'local');assert.equal(boat.local_lock,1);
   const updated=s.saveSite({...boat,name:'Renamed',mode:'rikaz',active:true});assert.equal(updated.mode,'local');assert.equal(updated.id,boat.id);
-  const office=s.saveSite({org_id:f.org.id,name:'مكتب الإد��رة المالية',mode:'rikaz',active:true});assert.equal(office.timezone,'Asia/Riyadh');assert.equal(office.delivery_from,null);
+  const office=s.saveSite({org_id:f.org.id,name:'مكتب الإدارة المالية',mode:'rikaz',active:true});assert.equal(office.timezone,'Asia/Riyadh');assert.equal(office.delivery_from,null);
   assert.throws(()=>s.saveDevice({...f.device,id:undefined,org_id:f.other.id,site_id:f.site.id}),/organization_scope_mismatch/);
   assert.throws(()=>s.saveDevice({...f.device,id:undefined}),/serial_already_registered/);
   const changed=s.saveDevice({...f.device,name:'Renamed device',active:false});assert.equal(changed.id,f.device.id);assert.equal(changed.last_seen,null);s.close();
@@ -91,7 +91,7 @@ test('durable outbox, receiver acknowledgement and retries',async t=>{
 });
 test('real service listeners: admin CRUD, scoped sync, local intake, durable receipt and no activation',async()=>{
  const dir=path.join(tmp,'http');fs.mkdirSync(dir);const f=fixture(path.join(dir,'data.sqlite'));const token=crypto.randomBytes(32).toString('hex'),password=crypto.randomBytes(32).toString('hex'),salt=crypto.randomBytes(16).toString('hex');
- const local=f.store.saveSite({org_id:f.org.id,name:'مكتب البواخر',mode:'local',active:true});f.store.saveDevice({...f.device,site_id:local.id,active:true});f.store.close();
+ const local=f.store.saveSite({org_id:f.org.id,name:'مكتب البواخ��',mode:'local',active:true});f.store.saveDevice({...f.device,site_id:local.id,active:true});f.store.close();
  f.keys.devices[f.device.id]={rotation_confirmed:true,ingest_mode:'bearer',ingest_token_hash:sha(token),allowed_sources:['127.0.0.1/32']};const keyfile=path.join(dir,'keys.json');fs.writeFileSync(keyfile,JSON.stringify(f.keys));
  async function port(){const s=await postServer(()=>{}),p=s.address().port;await new Promise(r=>s.close(r));return p;}
  const c={keys_file:keyfile,database_file:path.join(dir,'data.sqlite'),admin_username:'test-admin',admin_hash:salt+':'+crypto.scryptSync(password,Buffer.from(salt,'hex'),64).toString('hex'),public_origin:'https://isolated.invalid',admin_port:await port(),intake_port:await port(),intake_enabled:true,transport_approved:true,delivery_enabled:false,delivery_mode:'disabled',bind_host:'127.0.0.1'};

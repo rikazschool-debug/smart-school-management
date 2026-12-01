@@ -137,7 +137,7 @@ async function main() {
   const wBad = await owner.c.rpc("sv_form_save", { _id: draft, _rev: d0.rev, _p: { spec: { sections: [{ title: "x", fields: [{ key: "w", label: "وزن", type: "score" }] }] } } }); check("weighted/score field refused", err(wBad, /أوزان|نوع/), wBad.error);
   check("draft saved", !(await owner.c.rpc("sv_form_save", { _id: draft, _rev: d0.rev, _p: { spec: spec2 } })).error);
   check("sent to review", !(await owner.c.rpc("sv_form_act", { _id: draft, _rev: d0.rev + 1, _action: "review", _reason: null })).error);
-  const selfPub = await owner.c.rpc("sv_form_act", { _id: draft, _rev: d0.rev + 2, _action: "publish", _reason: null }); check("author cannot publish own version", err(selfPub, /لا يعتمد/), selfPub.error);
+  const selfPub = await owner.c.rpc("sv_form_act", { _id: draft, _rev: d0.rev + 2, _action: "publish", _reason: null }); check("author cannot publish own version", err(selfPub, /لا ��عتمد/), selfPub.error);
   check("owner delegates forms publishing", !(await owner.c.rpc("sv_deleg_save", { _p: { org_id: org, school_id: null, delegate_id: dlg.id, kind: "forms", starts_at: iso(-5), ends_at: iso(3600), reason: "اعتماد النماذج" } })).error);
   const pub = await dlg.c.rpc("sv_form_act", { _id: draft, _rev: d0.rev + 2, _action: "publish", _reason: null }); check("independent delegate publishes v2", !pub.error, pub.error);
   const inPlace = await admin.from("sv_forms").update({ title: "تغيير" }).eq("id", draft); check("published version cannot change in place (even service)", !!inPlace.error, inPlace.error);

@@ -321,7 +321,7 @@ begin
     if not _hr_mn_ok(d.employee_id,'approve') then raise exception 'غير مصرح بالاعتماد'; end if;
     if d.created_by = auth.uid() then raise exception 'لا يعتمد القرار من أعدّه'; end if;
     if e.user_id = auth.uid() then raise exception 'لا يمكنك اعتماد قرار يخصك'; end if;
-    if exists(select 1 from hr_pay_runs r where r.org_id=d.org_id and r.month=d.from_month and r.status='approved') and d.mode='once' then raise exception 'مسير شهر القرار معتمد؛ أنشئ قرارًا لشهر لاحق'; end if;
+    if exists(select 1 from hr_pay_runs r where r.org_id=d.org_id and r.month=d.from_month and r.status='approved') and d.mode='once' then raise exception 'مسير شه�� القرار معتمد؛ أنشئ قرارًا لشهر لاحق'; end if;
     update hr_decisions set status='approved', approved_by=auth.uid(), approved_at=now(), rev=rev+1 where id=_id;
     perform _hr_log(d.org_id,'decision',_id,'approve',null,null,_reason);
   elsif _action='cancel' then
@@ -664,7 +664,7 @@ begin
       perform _notify(l.user_id,_hr_emp_school(l.emp),'hr','قسيمة راتب '||to_char(r.month,'YYYY-MM'),'نُشرت قسيمة راتبك','/app/my-employment?tab=money','hr-slip:'||l.id);
     end loop;
   elsif _action in ('post','pay') then
-    if r.status <> 'approved' then raise exception 'لا يُؤكد القيد أو الصرف قبل اعتماد الإدارة العامة'; end if;
+    if r.status <> 'approved' then raise exception 'لا يُؤكد القيد أو الصرف قبل اعتماد الإدا��ة العامة'; end if;
     if not _hr_py_ok(r.org_id,_action) then raise exception 'غير مصرح'; end if;
     select finance_link into lk from hr_pay_settings where org_id=r.org_id;
     if lk is null then raise exception 'بانتظار إعداد الربط المالي: لا يُؤكد القيد أو الصرف قبل أن يسجل المالك الربط المعتمد'; end if;

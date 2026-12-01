@@ -3,7 +3,7 @@ do $$ declare d text; begin
   d := pg_get_functiondef('public.perm_catalog()'::regprocedure);
   d := replace(d, $q$jsonb_build_object('key','hr','label','الموارد البشرية','soon',true))$q$, $q$jsonb_build_object('key','hr','label','الموارد البشرية'))$q$);
   d := replace(d, $q$      jsonb_build_object('key','procurement',$q$, $q$      jsonb_build_object('key','hr_employees','label','ملفات الموظفين','parent','hr','actions',jsonb_build_array('view','sensitive','create','edit','export'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض ملفات ��لم��ظفين وتعييناتهم','sensitive','عرض البيانات الحساسة (الهوية وتاريخ الميلاد)','create','إضافة موظف وربطه بحسابه أو سجل المعلم','edit','تعديل الملف والتعيينات','export','تصدير قائمة الموظفين'),'sensitive',true),
+        'labels',jsonb_build_object('view','عرض ملفات الموظفين وتعييناتهم','sensitive','عرض البيانات الحساسة (الهوية وتاريخ الميلاد)','create','إضافة موظف وربطه بحسابه أو سجل المعلم','edit','تعديل الملف والتعيينات','export','تصدير قائمة الموظفين'),'sensitive',true),
       jsonb_build_object('key','procurement',$q$);
   d := replace(d, $q$'students','الطلاب الحاليون')$q$, $q$'students','الطلاب الحاليون','sensitive','البيانات الحساسة')$q$);
   execute d;
@@ -252,7 +252,7 @@ begin
     perform _hr_log(_org,'employee',e.id,'create',null,_hr_emp_json(e,false),_reason);
     perform _hr_log(_org,'assignment',new_id,'create',null,_hr_assign_json(e.id,false),null);
     if e.user_id is not null then
-      perform _notify(e.user_id, sch, 'hr', 'أُنشئ ملفك الوظيفي', 'يمكنك الاطلاع على بياناتك الوظيفية وتعييناتك.', '/app/my-employment', 'hr-file:'||e.id);
+      perform _notify(e.user_id, sch, 'hr', 'أُنشئ ملفك الوظيفي', 'يمكنك الاطلاع على بيانات�� الوظيفية وتعييناتك.', '/app/my-employment', 'hr-file:'||e.id);
     end if;
     return e.id;
   end if;

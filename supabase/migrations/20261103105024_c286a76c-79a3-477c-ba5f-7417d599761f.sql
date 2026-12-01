@@ -326,7 +326,7 @@ begin
   if k is null or k not in ('topup','settlement','purchase','adjust','transfer') then raise exception 'نوع الطلب غير صالح'; end if;
   if v_custody is not null then
     select * into c from pc_custodies where id=v_custody and org_id=_org;
-    if c.id is null then raise exception 'العهدة ��ير موجودة'; end if;
+    if c.id is null then raise exception 'العهدة غير موجودة'; end if;
     if not (me = c.holder_id or _pc_ok(_org, me, 'create', c.school_id, c.holder_id, null)) or perm_scope(_org, me, 'procurement', 'create') is null then
       raise exception 'لا تملك تقديم طلب على هذه العهدة' using errcode='42501'; end if;
     v_school := c.school_id;
@@ -493,7 +493,7 @@ begin
   if c.status <> 'disbursed' then raise exception 'العهدة ليست مفتوحة'; end if;
   select * into b from _pc_bal(c.id);
   if b.pending > 0 then raise exception 'على العهدة مصروفات قيد المراجعة'; end if;
-  if b.book <= 0 then raise exception 'لا رصيد لنقله'; end if;
+  if b.book <= 0 then raise exception 'لا رصيد لن��له'; end if;
   insert into pc_custodies(org_id, ref, holder_id, school_id, school_ids, purpose, amount, settle_due, status, created_by, submitted_at, decided_by, decided_at, decision_reason)
     values (c.org_id, _pc_ref(c.org_id, 'custody', 'CU'), me, c.school_id, c.school_ids, left('منقولة من ' || c.ref || ' — ' || c.purpose, 500), b.book, greatest(c.settle_due, _pc_today()), 'disbursed',
       r.created_by, r.submitted_at, r.decided_by, r.decided_at, 'نقل عهدة ' || r.ref) returning * into n;

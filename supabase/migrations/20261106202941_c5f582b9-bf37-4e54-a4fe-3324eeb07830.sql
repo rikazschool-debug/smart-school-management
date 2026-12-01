@@ -34,7 +34,7 @@ end $p$;
 select _support_patch('public.support_action(uuid,text,integer,text,text)'::regprocedure, array[
   'if nu is not null and not exists(select 1 from _people_pool(''support_assign'', t.school_id, null, t.id) p where p.user_id=nu) then
       raise exception ''لا يمكن الإسناد لهذا الشخص (خارج المؤسسة أو موقوف)''; end if;',
-  'if nu is not null and nu = t.requester then raise exception ''لا يُسند الطلب لمقدّمه''; end if;
+  'if nu is not null and nu = t.requester then raise exception ''��ا يُسند الطلب لمقدّمه''; end if;
     if nu is not null and _support_assign_target(t, nu) is null then
       raise exception ''لا يمكن الإسناد لهذا الشخص: خارج الفرع ولا تملك صلاحية الإحالة لفرعه، أو الحساب موقوف'' using errcode=''42501''; end if;
     if nu is not null and _support_assign_target(t, nu) = ''cross'' then

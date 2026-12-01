@@ -106,7 +106,7 @@ begin
       jsonb_build_object('code','a2','text','جودة خدمة المستفيدين','desc','جودة خدمة المستفيدين','na',true),
       jsonb_build_object('code','a3','text','إتقان الأنظمة الإلكترونية','desc','إتقان الأنظمة الإلكترونية المطلوبة لوظيفته','na',true),
       jsonb_build_object('code','a4','text','المحافظة على العهد والسرية','desc','المحافظة على العهد وسرية البيانات والملفات','na',true),
-      jsonb_build_object('code','a5','text','المرونة و��لتعاون','desc','المرونة والتعاون ودعم الفريق','na',true)),'published',now());
+      jsonb_build_object('code','a5','text','المرونة والتعاون','desc','المرونة والتعاون ودعم الفريق','na',true)),'published',now());
   end if;
 end $$;
 select public._ev_seed(id) from public.organizations;

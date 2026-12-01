@@ -36,7 +36,7 @@ BEGIN
       WHEN c.ph IS NOT NULL AND c.hph IS NOT NULL AND c.ph <> c.hph THEN 'الجوال يختلف عن ملف الموارد البشرية'
       ELSE concat_ws('، ',
         CASE WHEN c.nid IS NULL AND c.hnid IS NOT NULL THEN 'الهوية متاحة من ملف الموارد البشرية — اعتمدها'
-             WHEN c.nid IS NULL THEN 'رقم الهوية' END,
+             WHEN c.nid IS NULL THEN '��قم الهوية' END,
         CASE WHEN c.ph IS NULL THEN 'الجوال المعتمد' END,
         CASE WHEN c.user_id IS NULL THEN 'حساب الدخول' END) END
   FROM c;
