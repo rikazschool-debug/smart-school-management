@@ -104,7 +104,7 @@ language plpgsql security definer set search_path to 'public' as $$
 declare i evt_items; f evt_forms; r jsonb; begin
   if auth.uid() is null then raise exception 'سجّل الدخول أولًا' using errcode='42501'; end if;
   select * into i from evt_items where id = _item;
-  if i.id is null or i.kind <> 'course' or i.audience = 'external' or _evt_reg_state(i.id) <> 'open' or _client_key is null then raise exception 'التسجيل غير متاح لهذه الدورة'; end if;
+  if i.id is null or i.kind <> 'course' or i.audience = 'external' or _evt_reg_state(i.id) <> 'open' or _client_key is null then raise exception 'التسجيل غير متاح لهذ�� الدورة'; end if;
   if not (exists(select 1 from students st where st.user_id = auth.uid() and school_org(st.school_id) = i.org_id)
       or exists(select 1 from students st where _evt_guardian_of(st.id, auth.uid()) and school_org(st.school_id) = i.org_id)) then
     raise exception 'التسجيل لنفسك أو لابنك الموثق فقط' using errcode='42501'; end if;

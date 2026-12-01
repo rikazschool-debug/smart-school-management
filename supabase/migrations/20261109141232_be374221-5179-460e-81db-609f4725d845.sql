@@ -8,7 +8,7 @@ begin
   if s.id is null then raise exception 'المدرسة غير موجودة'; end if;
   if not (is_platform_admin() or is_org_owner(s.org_id) or is_school_principal(_school)) then raise exception 'ليست لديك صلاحية لهذا الإجراء'; end if;
   if length(coalesce(_address,'')) > 300 then raise exception 'العنوان طويل جدًا'; end if;
-  if p is not null and length(p) not between 7 and 15 then raise exception 'رقم الهاتف غير صحيح'; end if;
+  if p is not null and length(p) not between 7 and 15 then raise exception 'رقم الهاتف غ��ر صحيح'; end if;
   update schools set address=nullif(btrim(coalesce(_address,'')),''), phone=p, updated_at=now() where id=_school;
   perform _access_audit(s.org_id, _school, 'school_profile', auth.uid(), null, null,
     jsonb_build_object('address', s.address, 'phone', s.phone), jsonb_build_object('address', nullif(btrim(coalesce(_address,'')),''), 'phone', p), null);

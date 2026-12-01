@@ -109,7 +109,7 @@ const en: Dict = {
   "ابحث برقم التذكرة أو عنوانها": "Search by ticket number or title",
   "تم الربط": "Linked",
   "ربط": "Link",
-  "نتيجة الاتصال والمتابعة": "Call outcome and follow-up",
+  "نتيجة ال��تصال والمتابعة": "Call outcome and follow-up",
   "،": ",",
   " — موعد: {d}": " — due: {d}",
   " — المسؤول: {n}": " — owner: {n}",

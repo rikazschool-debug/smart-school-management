@@ -29,6 +29,6 @@ async def main():
       print("alert:", await o.get_by_role("alert").all_inner_texts()); await o.locator("img[alt='ورقة الطالب المصورة بعد التحسين']").screenshot(path="/tmp/browser/exam/preview.png"); raise
     print("after:", " ".join((await o.locator("text=الدرجة المقترحة").inner_text()).split()), "| unresolved:", await o.get_by_text("غير واضحة أو مزدوجة").count())
     for i in (1,2,3): print(i, await o.locator(f"select[aria-label='مراجعة إجابة السؤال {i}']").input_value())
-    await o.locator("img[alt='ورقة الطالب ��لم��ورة بعد التحسين']").screenshot(path="/tmp/browser/exam/preview.png")
+    await o.locator("img[alt='ورقة الطالب المصورة بعد التحسين']").screenshot(path="/tmp/browser/exam/preview.png")
     print("errors", errs); await br.close()
 asyncio.run(main())

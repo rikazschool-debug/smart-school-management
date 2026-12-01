@@ -29,7 +29,7 @@ try {
   const oc = await as("owner"); ocRef = oc;
   org = must(await oc.rpc("create_organization", { _org_name: "مجموعة تجربة الفصول", _school_name: "مدرسة الفصول" })) as string;
   S.push(must(await admin.from("schools").select("id").eq("org_id", org).single())!.id);
-  S.push((await ins("schools", { org_id: org, name: "مدرسة الفصول الثانية" })).id);
+  S.push((await ins("schools", { org_id: org, name: "مدرسة ا��فص��ل الثانية" })).id);
   S.forEach((s) => tr.addSchool(s));
   const s0 = S[0]!;
   const mem = (u: string, s: string, role: string) => ({ user_id: users[u], org_id: org, school_id: s, role });

@@ -76,7 +76,7 @@ begin
   md := coalesce(_t->>'mode','all');
   if coalesce((_t->>'all_schools')::boolean, false) then sc := allowed; end if;
   if exists(select 1 from unnest(sc) s where not (s = any(allowed))) then raise exception 'فرع خارج نطاق صلاحيتك'; end if;
-  if exists(select 1 from unnest(cats) c where c not in ('guardian','student','teacher','staff')) then raise exception 'فئة ��ير معروفة'; end if;
+  if exists(select 1 from unnest(cats) c where c not in ('guardian','student','teacher','staff')) then raise exception 'فئة غير معروفة'; end if;
   if md not in ('all','pick') then raise exception 'طريقة اختيار غير صحيحة'; end if;
   if coalesce(array_length(us,1),0) > 500 then raise exception 'الحد الأقصى 500 شخص محدد'; end if;
   if exists(select 1 from unnest(deps) d where not exists(select 1 from departments x where x.id=d and x.school_id = any(sc))) then raise exception 'قسم لا يتبع الفروع المختارة'; end if;
@@ -126,7 +126,7 @@ create or replace function public._bc_cat_label(_c text) returns text language s
 create or replace function public.bc_scope(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare v uuid[] := _bc_schools(_org,'view'); d uuid[] := _bc_schools(_org,'draft'); s uuid[] := _bc_schools(_org,'send');
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل ال��خول'; end if;
   return jsonb_build_object('view', to_jsonb(v), 'draft', to_jsonb(d), 'send', to_jsonb(s), 'any', coalesce(array_length(v||d||s,1),0) > 0,
     'schools', coalesce((select jsonb_agg(jsonb_build_object('id',x.id,'name',x.name) order by x.name) from schools x where x.id = any(v||d||s)),'[]'),
     'departments', coalesce((select jsonb_agg(jsonb_build_object('id',x.id,'name',x.name,'school_id',x.school_id) order by x.name) from departments x where x.school_id = any(d||s)),'[]'));

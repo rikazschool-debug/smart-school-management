@@ -461,7 +461,7 @@ begin
     nxt := 'submitted';
   elsif _action = 'review' then
     if e.status <> 'submitted' then raise exception 'المصروف ليس مقدّمًا'; end if;
-    if me in (e.created_by, holder) then raise exception 'لا تراجع مصرو��ك'; end if;
+    if me in (e.created_by, holder) then raise exception 'لا تراجع مصروفك'; end if;
     if not _pc_ok(e.org_id, me, 'review', e.school_id, null, null) then raise exception 'لا تملك صلاحية المراجعة' using errcode='42501'; end if;
     nxt := 'in_review';
   elsif _action in ('return','reject') then
