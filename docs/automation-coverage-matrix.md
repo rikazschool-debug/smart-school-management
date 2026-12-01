@@ -202,7 +202,7 @@
 | اجتماع بوابة قادم (`bc.meeting.upcoming`) | adm_daily_reminders |
 | إنشاء طلب تسجيل (`ad.application.created`) | _ad_notify قائم |
 | تأخر استكمال طلب التسجيل (`ad.application.stale`) | ad_alerts_tick |
-| تغيير حالة طلب الت��جي�� (`ad.application.status`) | _ad_notify |
+| تغيير حالة طلب التسجيل (`ad.application.status`) | _ad_notify |
 | تغيير مناوبة (`adm.duty.changed`) | إشعار قائم عند الاستبدال |
 | قرب انتهاء عقد موظف (`hr.contract.expiring`) | hr_contract_alerts_tick |
 | قرب انتهاء وثيقة موظف (`hr.document.expiring`) | hr_doc_alerts_tick |

@@ -72,7 +72,7 @@ begin
   if not coalesce((select allow_self_punch from hr_att_settings where org_id=_org),false) then raise exception 'تسجيل الحضور من الجوال غير مفعّل لمؤسستك'; end if;
   if _school is null or not exists(select 1 from _hr_att_my_schools(emp) m where m.school_id=_school) then raise exception 'لست معيّنًا في هذه المدرسة اليوم'; end if;
   select * into st from hr_att_sites where school_id=_school;
-  if not found then raise exception 'لم يُضبط موقع المدرسة ��عد؛ تواصل مع الموارد البشرية'; end if;
+  if not found then raise exception 'لم يُضبط موقع المدرسة بعد؛ تواصل مع الموارد البشرية'; end if;
   if _lat is null or _lng is null or _accuracy is null or _read_at is null then raise exception 'تعذّر الحصول على موقعك؛ اسمح بالوصول للموقع وأعد المحاولة'; end if;
   if _read_at > t + interval '10 seconds' or _read_at < t - interval '60 seconds' then raise exception 'قراءة الموقع قديمة؛ أعد المحاولة'; end if;
   if _accuracy > st.max_accuracy_m then raise exception 'دقة الموقع ضعيفة (% م، المسموح % م)؛ انتقل لمكان مفتوح وأعد المحاولة', round(_accuracy), st.max_accuracy_m; end if;
@@ -147,7 +147,7 @@ end $$;
 
 create or replace function public.hr_asset_list(_org uuid, _school uuid default null, _q text default null, _status text default null) returns jsonb language plpgsql stable security definer set search_path=public as $$
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم ت��جي�� الدخول'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('id',a.id,'school_id',a.school_id,'school',s.name,'name',a.name,'category',a.category,'serial',a.serial,'notes',a.notes,'status',a.status,
       'can_manage',_hr_as_ok(a.school_id,'manage'),
       'open',(select _hr_as_json(c) from hr_asset_custodies c where c.asset_id=a.id and c.closed_at is null),

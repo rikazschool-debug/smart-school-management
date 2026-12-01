@@ -31,7 +31,7 @@ try {
   check("owner may assign in both branches", (caps?.assign_new ?? []).length === 2, caps?.assign_new);
   const list = ((await owner.c.rpc("support_new_assignees", { _school: A })).data ?? []).map((x: any) => x.user_id);
   check("branch A list has only A's active staff", list.includes(ta.id) && !list.includes(tb.id) && !list.includes(g.id), list);
-  const open = (who: string, school: string) => owner.c.rpc("support_open", { _school: school, _title: "عطل في الطابعة", _body: "الطابعة لا تعم�� في المكتب", _priority: "normal", _category: null, _assignee: who, _client_key: randomUUID(), _dept: null, _files: null });
+  const open = (who: string, school: string) => owner.c.rpc("support_open", { _school: school, _title: "عطل في الطابعة", _body: "الطابعة لا تعمل في المكتب", _priority: "normal", _category: null, _assignee: who, _client_key: randomUUID(), _dept: null, _files: null });
   const t1 = await open(ta.id, A);
   check("owner creates an internal ticket assigned to a branch A employee", !t1.error && !!t1.data, t1.error);
   const box = await ta.c.rpc("support_list", { _box: "assigned", _school: null, _q: null, _status: null, _priority: null, _category: null, _from: null, _to: null, _limit: 50, _offset: 0, _assignee: null, _dept: null });

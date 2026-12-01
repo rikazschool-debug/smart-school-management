@@ -39,7 +39,7 @@ end $$;
 create function public.od_archive_list(_org uuid) returns jsonb
 language plpgsql stable security definer set search_path = public as $$
 begin
-  if auth.uid() is null then raise exception 'سجّل الدخول أولًا' using errcode='42501'; end if;
+  if auth.uid() is null then raise exception 'سجّل ال��خول أولًا' using errcode='42501'; end if;
   return coalesce((select jsonb_agg(r.item order by r.archived_at desc, r.id) from (
     select d.archived_at, d.id, (to_jsonb(d) - 'org_id' - 'created_by' - 'updated_by' - 'archived_by') || jsonb_build_object(
       'record_type','docs','school',s.name,'status',_od_status(d.expires_on),'file_name',f.name,

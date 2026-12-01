@@ -25,7 +25,7 @@ async def save(p, reason, shot):
     await p.screenshot(path=f"/tmp/browser/ptree/{shot}_ask.png")
     await p.locator("[role=dialog],[role=alertdialog]").last.locator("textarea, input").first.fill(reason)
     await p.screenshot(path=f"/tmp/browser/ptree/{shot}.png")
-    await p.locator("[role=dialog],[role=alertdialog]").last.get_by_role("button", name="حفظ التغييرات").click(); await p.wait_for_timeout(3500)
+    await p.locator("[role=dialog],[role=alertdialog]").last.get_by_role("button", name="حفظ ا��تغييرات").click(); await p.wait_for_timeout(3500)
 async def toggle(p, section, nth=0):
     await p.get_by_text(section, exact=True).first.click(); await p.wait_for_timeout(800)
     box = p.locator("label", has_text=re.compile(".")).filter(has=p.locator("input[type=checkbox]")).locator("input[type=checkbox]")

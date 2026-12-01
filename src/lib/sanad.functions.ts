@@ -139,7 +139,7 @@ export const askSanad = createServerFn({ method: "POST" })
       pick("الحسابات المالية للأبناء (ركاز)", famFinance()),
       pick("الواجبات والاختبارات", sb.from("homework").select("title,kind,status,due_at,max_score").order("due_at", { ascending: false }).limit(30)),
       pick("درجات الواجبات", sb.from("homework_grades").select("homework_id,score,status").limit(100)),
-      pick("الحضور (آخر ال��يام)", sb.from("attendance_days").select("date,status,late_minutes").order("date", { ascending: false }).limit(60)),
+      pick("الحضور (آخر الأيام)", sb.from("attendance_days").select("date,status,late_minutes").order("date", { ascending: false }).limit(60)),
     ] : [
       pick("المعلمون", sc(sb.from("teachers").select("display_name,full_name,specialization,status", { count: "exact" }).limit(60))),
       pick("الطلاب", sc(sb.from("students").select("id,display_name,full_name,status", { count: "exact" }).limit(60))),
@@ -162,7 +162,7 @@ export const askSanad = createServerFn({ method: "POST" })
 ${staff ? "" : "- المستخدم ولي أمر/طالب: أجب فقط عن بياناته وبيانات أبنائه الواردة في السجلات، وارفض أي سؤال عن طلاب آخرين أو المدرسة عمومًا أو أي موضوع آخر بعبارة: «أستطيع الإجابة فقط عن بياناتك وبيانات أبنائك».\n"}- placement فيه المرحلة (stage) والصف (grade) والشعبة (section) للطالب؛ إذا سُئلت عن مرحلة/صف طالب ذُكر سابقًا في المحادثة فأجب منها.
 - named_students فيه الحساب الكامل للطالب المذكور بالاسم من المصدر المالي لركاز: fees لكل بند (النوع، الفصل، تاريخ الاستحقاق due_date، قبل الخصم، الخصم، الصافي، المسدد، المتبقي، overdue = متأخر)، discounts (sibling_discount = خصم إخوة)، transport، previous_balances (أرصدة الأعوام السابقة: مدين على الطالب أو دائن له)، totals، last_payment (آخر عملية سداد)، receipts (سندات القبض).
 - إذا سُئلت عن رسوم طالب فاعرض لكل بند: الأصل والخصم والصافي والمسدد والمتبقي، ثم الإجمالي من totals كما هو.
-- للأسرة: children حساب كل ابن، وfamily_total هو الإجمالي المجمع للأبناء؛ انقله كما هو ولا تجمع بنفسك.
+- للأسرة: children حساب كل ابن، وfamily_total هو ��لإجمالي المجمع للأبناء؛ انقله كما هو ولا تجمع بنفسك.
 - العام الدراسي المعروض هو academic_year؛ اذكره في الإجابة. إن سُئلت عن عام غير موجود في available_years فقل إنه غير متاح.
 - الرصيد الدائن (credit_available) رصيد للطالب وليس دَينًا عليه، ولا يُحسب سدادًا نقديًا.
 - ارفض بلطف أي سؤال خارج المنصة أو خارج صلاحيات هذا المستخدم (أخبار، برمجة، مواضيع عامة...)، ولا تذكر أي طالب غير وارد في السجلات.

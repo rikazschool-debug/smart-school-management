@@ -6,7 +6,7 @@ begin
   if exists(select 1 from jsonb_array_elements(_spec->'sections') s where coalesce(btrim(s->>'title'),'')='') then raise exception 'كل قسم يحتاج عنوانًا'; end if;
   if exists(select 1 from jsonb_array_elements(_spec->'sections') s where jsonb_typeof(s->'fields') is distinct from 'array' or jsonb_array_length(s->'fields')=0) then raise exception 'كل قسم يحتاج حقلًا واحدًا على الأقل'; end if;
   if _spec::text ~* '"(weight|weights|score|scores|points|total_score)"\s*:' then raise exception 'لا أوزان ولا درجات إجمالية في النماذج'; end if;
-  if _spec ? 'steps' and jsonb_typeof(_spec->'steps')<>'boolean' then raise exception 'إعد��د الخطوات غير صالح'; end if;
+  if _spec ? 'steps' and jsonb_typeof(_spec->'steps')<>'boolean' then raise exception 'إعداد الخطوات غير صالح'; end if;
   if _spec ? 'print' and jsonb_typeof(_spec->'print')<>'object' then raise exception 'إعدادات الطباعة غير صالحة'; end if;
   for f in select x from jsonb_array_elements(_spec->'sections') s, jsonb_array_elements(s->'fields') x loop
     if coalesce(f->>'key','')='' or coalesce(btrim(f->>'label'),'')='' then raise exception 'كل حقل يحتاج مفتاحًا وتسمية'; end if;
@@ -107,7 +107,7 @@ begin
      {"key":"obs","label":"الممارسات","type":"indicators","required":true,"evidence":"required",
       "help":"اختر المستوى الذي يصف ما شاهدته فعلًا، واكتب الشاهد. «لم يُلاحظ» تعني غياب الدليل في هذه الحصة، وليست ضعفًا.",
       "levels":["يحتاج دعمًا","في طور النمو","متمكن","ممارسة متقدمة"],
-      "level_desc":{"يحتاج دعمًا":"لم تظهر الممارسة بوضوح مع أن الموقف يناسبها، ويحتاج المعلم دعمًا مباشرًا.","في طور النمو":"ظهرت الممارسة جزئيًا أو مع بعض الطلاب، وتحتاج اتساقًا.","متمكن":"ظهرت الممارسة بوضوح واتساق، وأثرها ملحوظ في تعلم معظم الطلاب.","ممارسة متقدمة":"ظهرت الممارسة بثبات ويوظفها الطلاب أنفسهم، ويمكن مشاركتها نموذجًا مع الزملاء."},
+      "level_desc":{"يحتاج دعمًا":"لم تظهر الممارسة بوضوح مع أن الموقف يناسبها، وي��تاج المعلم دعمًا مباشرًا.","في طور النمو":"ظهرت الممارسة جزئيًا أو مع بعض الطلاب، وتحتاج اتساقًا.","متمكن":"ظهرت الممارسة بوضوح واتساق، وأثرها ملحوظ في تعلم معظم الطلاب.","ممارسة متقدمة":"ظهرت الممارسة بثبات ويوظفها الطلاب أنفسهم، ويمكن مشاركتها نموذجًا مع الزملاء."},
       "items":[
        {"code":"o1","label":"وضوح أهداف التعلم للطلاب","look_for":"يعرض الهدف بلغة يفهمها الطلاب، ويربط الأنشطة به، ويستطيع الطلاب قول ما يتعلمونه."},
        {"code":"o2","label":"تنوع استراتيجيات التدريس","look_for":"يستخدم أكثر من أسلوب يناسب الهدف، ويُشرك الطلاب في التفكير والنقاش لا في الاستماع فقط."},

@@ -16,7 +16,7 @@ async def main():
         try:
             await expect(co.get_by_role("button", name="لوحة العمل والمواعيد")).to_be_visible(timeout=30000)
             t = await co.locator("main").inner_text()
-            check("counselor sees all seven sections", all(x in t for x in ["الإحالات الطلا��ية", "الحالات ودراسة الحالة", "الجلسات والمتابعات", "خطط التدخل", "البرامج والخطة السنوية", "التقارير"]))
+            check("counselor sees all seven sections", all(x in t for x in ["الإحالات الطلابية", "الحالات ودراسة الحالة", "الجلسات والمتابعات", "خطط التدخل", "البرامج والخطة السنوية", "التقارير"]))
             await expect(co.get_by_text("قيد الفرز").first).to_be_visible(timeout=20000)
             check("board shows defined KPIs", "إحالات أرسلها المعلمون" in await co.locator("main").inner_text())
             await co.screenshot(path=SH + "board.png")
