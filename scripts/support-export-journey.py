@@ -35,7 +35,7 @@ async def main():
         flat = json.dumps(R, ensure_ascii=False, default=str)
         chk("E2 Excel is Arabic: Arabic statuses/priorities, no raw codes", all(r[2] in ("جديدة",) or re.search("[a-z]", str(r[2])) is None for r in A) and "urgent" not in flat and "in_progress" not in flat, A[:1])
         chk("E3 private/internal text absent from export", "وصف تجريبي" not in flat, "")
-        await p.locator("select").filter(has_text="كل الأولويا��").first.select_option("urgent"); await p.wait_for_timeout(2500)
+        await p.locator("select").filter(has_text="كل الأولويات").first.select_option("urgent"); await p.wait_for_timeout(2500)
         Rf = xrows(await dl(p, "Excel", D + "pr1-urgent.xlsx")); Af = data_rows(Rf, "تذكرة فرع أ")
         chk("E4 filtered Excel (urgent) has exactly 30 rows, all urgent, and states the filter", len(Af) == 30 and all(r[3] == "عاجلة" for r in Af) and "الأولوية: عاجلة" in json.dumps(Rf, ensure_ascii=False, default=str), (len(Af), Rf[:3]))
         pdf = await dl(p, "PDF", D + "pr1-urgent.pdf")

@@ -271,7 +271,7 @@ begin
     select * into sub from mt_categories where id=(_data->>'subcategory_id')::uuid and parent_id=cat.id and active;
     if sub.id is null then raise exception 'التصنيف الفرعي لا يتبع التصنيف الرئيسي'; end if;
   end if;
-  if cat.is_other and length(trim(coalesce(_data->>'other_text',''))) < 3 then raise exception 'صف نوع العطل عند ��ختيار «أخرى»'; end if;
+  if cat.is_other and length(trim(coalesce(_data->>'other_text',''))) < 3 then raise exception 'صف نوع العطل عند اختيار «أخرى»'; end if;
   if _kind='bus' then
     select * into b from mt_buses where id=nullif(_data->>'bus_id','')::uuid and school_id=_school and active for update;
     if b.id is null then raise exception 'اختر باصًا من باصات الفرع'; end if;

@@ -1,5 +1,5 @@
 insert into public.au_variables(event_code,key,label,type,options,source,lookup,unit,flags)
-values ('ds.student_accounts','overdue_since','تاريخ استحقاق المتأخر','date',null,'sf_obligations.due_date (أقدم متأخر غير مسدد)',null,null,'{family}')
+values ('ds.student_accounts','overdue_since','تاريخ استحقاق المتأخر','date',null,'sf_obligations.due_date (أق��م متأخر غير مسدد)',null,null,'{family}')
 on conflict do nothing;
 
 alter function public._au_srcp(text, uuid, uuid[], integer, uuid, jsonb) rename to _au_srcp_core;

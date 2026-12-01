@@ -5,7 +5,7 @@ import { GradeNameSelect, stageKey } from "@/components/academic-preset-picker";
 
 vi.mock("@/components/crud-page", () => ({
   db: {},
-  useOptions: () => ({ data: [{ value: "st-p", label: "المرحلة الابتدائية" }, { value: "st-kg", label: "رياض ��لأطفال" }], isLoading: false }),
+  useOptions: () => ({ data: [{ value: "st-p", label: "المرحلة الابتدائية" }, { value: "st-kg", label: "رياض الأطفال" }], isLoading: false }),
 }));
 function mount(stage: string, set: (p: Record<string, unknown>) => void) {
   const c = new QueryClient(); c.setQueryData(["academic-catalog", "o"], [

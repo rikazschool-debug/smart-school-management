@@ -14,7 +14,7 @@ export const recordRow = (d: DayRow) => [
 ];
 export const PICKUP_STATUS: Record<string, string> = {
   submitted: "مقدم", under_review: "تحت المراجعة", approved: "معتمد", rejected: "مرفوض", arrived: "وصل المستلم",
-  preparing: "جارٍ التجهيز", ready: "جاهز", handed_over: "تم التسليم", cancelled: "ملغى",
+  preparing: "جارٍ التجهيز", ready: "جاهز", handed_over: "تم التسليم", cancelled: "م��غى",
 };
 export const MOVE_KIND: Record<string, string> = { in: "دخول", out: "خروج", return: "عودة" };
 export const KIND: Record<string, string> = { quick: "استلام سريع", permission: "استئذان" };

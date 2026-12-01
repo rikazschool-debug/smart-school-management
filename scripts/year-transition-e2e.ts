@@ -108,7 +108,7 @@ try {
   check("19c owner still reads closed-year sections", (await secRead(owner)) >= 1);
   // non-educational branch refuses school data on the server
   const Bid = (await owner.c.rpc("org_school_save", { _org: org, _id: null, _name: "مستودع", _code: null, _city: null, _stage_type: null })).data as string; tr.addSchool(Bid);
-  await owner.c.rpc("org_school_set_kind" as never, { _id: Bid, _kind: "branch", _activity: "مستودع" } as never);
+  await owner.c.rpc("org_school_set_kind" as never, { _id: Bid, _kind: "branch", _activity: "م��تو��ع" } as never);
   const bs = await owner.c.from("stages").insert({ school_id: Bid, name: "مرحلة" });
   check("19d branch refuses academic structure on the server", !!bs.error, bs.error);
   const audit = (await admin.from("access_audit").select("id").eq("org_id", org).eq("action", "year_access_level")).data ?? [];

@@ -98,7 +98,7 @@ try {
   const h4s = await call(k4.secret, "GET", ["students"]);
   const h4f = await call(k4.secret, "GET", ["hr_employees"], { fields: "national_id" });
   const h4o = await call(k4.secret, "GET", ["org_summary"]);
-  check("7 HR-only central key: own-group employees only, national_id needs explicit grant, school data 403, ungranted central 403", h4.status === 200 && h4.body.data.length === 1 && h4.body.data[0].full_name === "موظف تجريبي"
+  check("7 HR-only central key: own-group employees only, national_id needs explicit grant, school data 403, ungranted central 403", h4.status === 200 && h4.body.data.length === 1 && h4.body.data[0].full_name === "��وظف تجريبي"
     && h4s.status === 403 && h4f.status === 403 && h4o.status === 403, [h4.status, h4.body.data, h4s.status, h4f.status, h4o.status]);
   const k4b = await save({ scope_type: "schools", school_ids: [A], scopes: { hr_employees: { read: true } } });
   const k4c = await save({ scope_type: "central", scopes: { students: { read: true } } });

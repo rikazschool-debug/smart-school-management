@@ -31,6 +31,6 @@ if (!sci) {
   const c = must(await a.from("courses").select("id, subjects!inner(name)").eq("school_id", S).eq("subjects.name", "العلوم").limit(1).single()) as { id: string };
   must(await a.from("teacher_assignments").insert({ school_id: S, course_id: c.id, teacher_id: t.id, status: "approved", start_date: "2026-08-23", decided_at: new Date().toISOString() }));
   const cr = (await a.from("classrooms").select("id").eq("course_id", c.id).maybeSingle()).data;
-  if (!cr) must(await a.from("classrooms").insert({ school_id: S, course_id: c.id, title: "العلوم — أول متوسط — شعبة أ — 1448 هـ" }));
+  if (!cr) must(await a.from("classrooms").insert({ school_id: S, course_id: c.id, title: "العلوم — أول متوسط — شع��ة أ — 1448 هـ" }));
 }
 console.log("demo schedule data ready");

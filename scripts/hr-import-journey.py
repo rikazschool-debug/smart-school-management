@@ -115,7 +115,7 @@ async def main():
         # principal: no import
         p = await login(br, "pr")
         await p.goto(B + "/app/hr"); await p.wait_for_timeout(3000)
-        check("16 principal has no import button", await p.get_by_role("button", name="استيراد Excel").count() == 0)
+        check("16 principal has no import button", await p.get_by_role("button", name="استيرا�� Excel").count() == 0)
         await p.goto(B + "/app/hr?imp=1"); await p.wait_for_timeout(3000)
         check("17 principal direct link shows no import panel", await p.get_by_text("استيراد موظفين من Excel").count() == 0)
 

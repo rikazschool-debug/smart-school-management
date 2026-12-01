@@ -221,7 +221,7 @@ create or replace function public._hr_owner_emp(_org uuid, _uid uuid) returns uu
 language plpgsql security definer set search_path to 'public' as $$
 declare rid uuid; no text; nm text;
 begin
-  if not exists(select 1 from memberships where org_id=_org and user_id=_uid and role='org_owner' and is_active) then raise exception 'الحساب المختار ليس مالكًا للمجموعة'; end if;
+  if not exists(select 1 from memberships where org_id=_org and user_id=_uid and role='org_owner' and is_active) then raise exception 'الحساب المختار ليس مالكًا لل��جموعة'; end if;
   select id into rid from hr_employees where org_id=_org and user_id=_uid;
   if rid is not null then return rid; end if;
   perform pg_advisory_xact_lock(hashtext('hr_no:'||_org));

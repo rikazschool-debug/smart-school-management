@@ -71,7 +71,7 @@ begin
   end if;
   if old.issued_at is not null and (new.body_snapshot is distinct from old.body_snapshot or new.vars_snapshot is distinct from old.vars_snapshot
       or new.ref_no is distinct from old.ref_no or new.issued_at is distinct from old.issued_at or new.issued_by is distinct from old.issued_by) then
-    raise exception 'الخطاب الصادر مقفل؛ استخدم التصحيح أو إعادة الإصدار'; end if;
+    raise exception 'الخطاب الصادر مق��ل؛ استخدم التصحيح أو إعادة الإصدار'; end if;
   return new;
 end $$;
 create trigger hr_l_guard before update or delete on public.hr_letters for each row execute function public._hr_l_guard();

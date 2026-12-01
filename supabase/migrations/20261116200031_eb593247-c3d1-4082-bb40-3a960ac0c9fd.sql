@@ -49,7 +49,7 @@ BEGIN
   SELECT * INTO r FROM gt_works WHERE id=_id FOR UPDATE;
   IF NOT FOUND OR r.school_id<>_school THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
   IF r.rev<>_rev THEN RAISE EXCEPTION 'عدّل شخص آخر هذا السجل، حدّث الصفحة ثم أعد المحاولة'; END IF;
-  IF r.kind<>k THEN RAISE EXCEPTION 'لا يتغير نو�� السجل؛ وثّق الإنجاز في سجل مستقل'; END IF;
+  IF r.kind<>k THEN RAISE EXCEPTION 'لا يتغير نوع السجل؛ وثّق الإنجاز في سجل مستقل'; END IF;
   UPDATE gt_works SET title=trim(_p->>'title'),domain=coalesce(nullif(_p->>'domain',''),domain),description=_p->>'description',supervisor=_p->>'supervisor',stages=coalesce(_p->'stages','[]'),outputs=_p->>'outputs',event_name=_p->>'event_name',organizer=_p->>'organizer',event_date=ed,level=nullif(_p->>'level',''),result=_p->>'result',program_id=pid,links=coalesce(_p->'links','[]'),
    verify=CASE WHEN verify='verified' THEN 'pending' ELSE verify END,rev=rev+1,updated_at=now() WHERE id=_id;
   DELETE FROM gt_work_members WHERE work_id=_id; nid:=_id;

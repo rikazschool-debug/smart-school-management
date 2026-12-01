@@ -287,7 +287,7 @@ Followers: read ticket, status, public replies and attachments; get alerts on ad
 All scopes are per assigned branches; the platform switch «النقل المدرسي والصيانة» (operations) disables every action. Owner-only assignment, logged; no self-assignment; students/guardians excluded.
 Request access: owner (all, no execution), requester, current assignee (lost on reassign), follow/view holders of the branch; executors of the branch see only unassigned requests to claim. Internal notes: assignee, follow-up, owner.
 
-| Maintenance → purchase need | maintenance executor/follow-up: suggest items only · principal: create need (own branch) · owner: view amounts �� others: no access |
+| Maintenance → purchase need | maintenance executor/follow-up: suggest items only · principal: create need (own branch) · owner: view amounts · others: no access |
 
 | Platform overview | platform admin: platform-wide counts per section only (no org records) · everyone else: refused |
 
@@ -574,7 +574,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 - واتساب: مالك المجموعة يرى كل المحادثات ويربط الأكواد؛ «محادثاتي» (wa_inbox.mine) = المسندة إليّ في WATI؛ «محادثات الفرع» (wa_inbox.branch) = فرق WATI المربوطة بفرعي؛ الانتماء للفرع وحده لا يكفي.
 
 - واتساب — تحويل المحادثة: «تحويل داخل الفرع» (wa_inbox.transfer_branch) و«تحويل بين الفروع» (wa_inbox.transfer_org) يمنحهما مالك المجموعة؛ المالك يحوّل لأي فرع.
-- ��اتساب — القوالب والبوت: «إرسال قوالب واتساب» (wa_inbox.send_template) و«تشغيل بوت واتساب» (wa_inbox.run_bot) صلاحيتان مستقلتان يمنحهما مالك المجموعة؛ تلزمان الوصول للمحادثة نفسها (الإسناد أو الفرع) مع المنح على فرعها، ويتحقق الخادم من الإسناد في WATI قبل التنفيذ. المالك يملكهما على كل المحادثات. قوالب المصادقة ورموز الدخول لا تُرسل يدويًا.
+- واتساب — القوالب والبوت: «إرسال قوالب واتساب» (wa_inbox.send_template) و«تشغيل بوت واتساب» (wa_inbox.run_bot) صلاحيتان مستقلتان يمنحهما مالك المجموعة؛ تلزمان الوصول للمحادثة نفسها (الإسناد أو الفرع) مع المنح على فرعها، ويتحقق الخادم من الإسناد في WATI قبل التنفيذ. المالك يملكهما على كل المحادثات. قوالب المصادقة ورموز الدخول لا تُرسل يدويًا.
 
 ## Nov 11 2026 — شجرة منطقة العمل والتسكين (prompt-332)
 - «أولياء الأمور والطلاب ← تسكين الطلاب ونقلهم بين الشعب» (people_family.place) يمنحه المالك للموظف أو لدور مخصص بنطاق الفرع/المجموعة. لا يمنح تعديل ملفات الطلاب أو أولياء الأمور أو ربطهم؛ يحتاج الموظف أيضًا صلاحية عرض الطلاب إن لم يكن العرض ضمن دوره.
@@ -669,7 +669,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 - رعاية الموهوبين (الأسرة): الطالب نفسه وولي الأمر الموثّق المخوّل بالمتابعة يقرآن ملف رعاية الابن فقط (خطط معتمدة، برامج مُقرّة، أعمال متحقق منها؛ بلا مقاييس أو ترشيحات) ويرسلان ملاحظات/روابط بانتظار المراجعة؛ ولي الأمر وحده يوافق على المشاركة. المنسق وحده يراجع مشاركات الأسرة. المنسق والمدير/الوكيل المخوّل يصدّرون التقارير (يُسجّل كل تصدير).
 
 ## الإشراف التربوي — المرحلة 2 (2026-11-16)
-| الإجراء | المشرف | الم��لم | المدير | مدير بتفويض | مفوَّض اعتماد | المالك |
+| الإجراء | المشرف | المعلم | المدير | مدير بتفويض | مفوَّض اعتماد | المالك |
 |---|---|---|---|---|---|---|
 | إسناد مشرف (فرع واحد، معلمون/مقررات/تخصصات، مدة) | — | — | قراءة فرعه | ينشئ ويعدّل وينهي في فرعه | — | الكل |
 | منح/إلغاء التفويضات | — | — | — | — | — | فقط |
@@ -704,7 +704,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 - معلم المقرر: يقرأ إجراءات مقرره (عدا المسودات) وطلابها؛ معلم آخر ومدير فرع آخر ومشرف بلا إسناد: مرفوضون.
 
 ## الإشراف التربوي — المرحلة 5: الموارد والنشرات (2026-11-17)
-- الكتابة: المالك (لكل المجموعة)، مدير الفرع أو مشرف بإسناد ساري (لفرعه). تعديل المسودة لكاتبها فقط.
+- الكتابة: الما��ك (��كل المجموعة)، مدير الفرع أو مشرف بإسناد ساري (لفرعه). تعديل المسودة لكاتبها فقط.
 - النشر أو الإعادة بسبب: المالك لموارد المجموعة، مدير الفرع لموارد فرعه؛ لا ينشر أحد ما كتبه أو عدّله.
 - القراءة: المنشور لموظفي المجموعة (أو الفرع المعني)، والمسودات لكاتبها ومن ينشر فقط؛ المرفقات بالقاعدة نفسها.
 - المنشور لا يُعدّل؛ التغيير إصدار جديد ويبقى السابق «إصدار سابق». المعلم ومدير فرع آخر ومشرف بلا إسناد: لا كتابة.
