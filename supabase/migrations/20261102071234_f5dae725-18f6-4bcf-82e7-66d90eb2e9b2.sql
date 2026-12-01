@@ -53,7 +53,7 @@ declare g gradebooks; xid uuid;
 begin
   select * into g from gradebooks where id=_gb; if g.id is null then raise exception 'السجل غير موجود'; end if;
   if not public._gb_admin(g.school_id) then raise exception 'منح استثناء موعد الرصد لمدير المدرسة أو الوكيل فقط'; end if;
-  if coalesce(trim(_reason),'')='' then raise exception 'سبب الاستثناء مطلوب'; end if;
+  if coalesce(trim(_reason),'')='' then raise exception 'سبب الاستث��اء مطلوب'; end if;
   if _until is null or _until <= now() then raise exception 'تاريخ انتهاء الاستثناء يجب أن يكون في المستقبل'; end if;
   if _until > now() + interval '30 days' then raise exception 'مدة الاستثناء لا تتجاوز 30 يومًا'; end if;
   if (select status from grade_periods where id=g.period_id)='locked' then raise exception 'الفترة مقفلة؛ لا تُمنح استثناءات عليها'; end if;
@@ -185,7 +185,7 @@ begin
   if exists(select 1 from unnest(_homework) x where not exists(select 1 from homework h where h.id=x and h.course_id=g.course_id and h.max_score is not null)) then raise exception 'يجب أن تكون الواجبات من المقرر نفسه وبدرجة قصوى'; end if;
   select string_agg(distinct h.title || ' ← ' || i.name, '، ') into dup from gradebook_entries e join grade_plan_items i on i.id=e.item_id
     join homework h on h.id = any(e.homework_ids) where e.gradebook_id=_gb and e.item_id <> _item and h.id = any(_homework);
-  if dup is not null then raise exception 'واجبات محسوبة مسبقًا في بند آخر من السجل نفسه (%)؛ لا يُحتسب ا��واجب مرتين', dup; end if;
+  if dup is not null then raise exception 'واجبات محسوبة مسبقًا في بند آخر من السجل نفسه (%)؛ لا يُحتسب الواجب مرتين', dup; end if;
 end $$;
 
 create or replace function public.gb_homework_preview(_gb uuid, _item uuid, _homework uuid[], _method text default 'average', _missing text default 'available') returns jsonb language plpgsql stable security definer set search_path=public as $$

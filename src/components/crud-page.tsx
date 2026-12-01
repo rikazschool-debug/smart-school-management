@@ -549,7 +549,7 @@ export function CrudTable({
     return (<>
       {extraActions?.(r)}
       {canWrite && <Button variant="ghost" size="icon" aria-label={tl("تعديل")} onClick={() => setEditing(r)}><Pencil className="size-4" /></Button>}
-      {canDelete && <Button variant="ghost" size="icon" aria-label={tl("حذف")} onClick={async () => { if (await ask("تأكيد الحذف؟ لن يُحذف السجل إن كان مرتبطًا بسجلات أخرى.", { destructive: true, ok: tl("حذف") })) del.mutate(r["id"]); }}><Trash2 className="size-4 text-destructive" /></Button>}
+      {canDelete && <Button variant="ghost" size="icon" aria-label={tl("حذف")} onClick={async () => { if (await ask("تأكيد الحذف؟ لن يُحذف السجل إن كان مرتبطًا بسجلات أخرى.", { destructive: true, ok: tl("حذ��") })) del.mutate(r["id"]); }}><Trash2 className="size-4 text-destructive" /></Button>}
     </>);
   }
 }

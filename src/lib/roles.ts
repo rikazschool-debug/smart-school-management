@@ -314,7 +314,7 @@ export function commTabLabel(role: Role, t: CommTab): string {
   return tl(L[t]);
 }
 export function commTitle(role: Role): { title: string; desc: string } {
-  if (role === "student") return { title: tl("التواصل مع إدارة المدرسة"), desc: tl("راسل إدارة مدرستك أو المرشد الطلابي. مجموعة فصلك داخل الفصل الافتراضي.") };
+  if (role === "student") return { title: tl("التو��صل مع إدارة المدرسة"), desc: tl("راسل إدارة مدرستك أو المرشد الطلابي. مجموعة فصلك داخل الفصل الافتراضي.") };
   if (role === "guardian") return { title: tl("التواصل مع المدرسة"), desc: tl("إدارة مدرسة الابن والمرشد الطلابي والتعاميم الموجهة إليك. مجموعات الفصول داخل الفصول الافتراضية.") };
   return { title: tl("التواصل"), desc: tl("لا يطّلع أحد على محادثة لست طرفًا فيها.") };
 }

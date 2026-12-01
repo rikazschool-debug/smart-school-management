@@ -94,7 +94,7 @@ create or replace function private._sv4_plan_read(p sv4_dev_plans) returns boole
 create or replace function private._sv4_plan_check(_school uuid, _teacher uuid, d jsonb) returns void language plpgsql stable security definer set search_path=public as $$
 declare x jsonb; tu uuid:=private._sv4_teacher_user(_teacher); begin
  if jsonb_typeof(d) is distinct from 'object' or length(d::text)>100000 then raise exception 'بيانات الخطة غير صالحة'; end if;
- for x in select value from jsonb_array_elements(coalesce(d->'need_ids','[]')) loop if not exists(select 1 from sv4_needs where id=(x#>>'{}')::uuid and teacher_id=_teacher and school_id=_school and status in ('accepted','linked')) then raise exception 'الاحتياج المرتبط غير معتمد أو لا يخص المعلم'; end if; end loop;
+ for x in select value from jsonb_array_elements(coalesce(d->'need_ids','[]')) loop if not exists(select 1 from sv4_needs where id=(x#>>'{}')::uuid and teacher_id=_teacher and school_id=_school and status in ('accepted','linked')) then raise exception 'الا��تياج المرتبط غير معتمد أو لا يخص المعلم'; end if; end loop;
  for x in select value from jsonb_array_elements(coalesce(d->'goals','[]')||coalesce(d->'activities','[]')) loop
   if coalesce(x->>'owner','')<>'' and x->>'owner' not in (auth.uid()::text, coalesce(tu::text,'-')) and not exists(select 1 from memberships m where m.user_id::text=x->>'owner' and m.school_id=_school and m.is_active and m.role in ('principal','supervisor')) then raise exception 'المسؤول خارج الفرع أو غير مرتبط بالخطة'; end if; end loop;
  for x in select value from jsonb_array_elements(coalesce(d->'activities','[]')) loop
@@ -271,7 +271,7 @@ create or replace function private.sv4_hr_hours(_school uuid) returns jsonb lang
 create or replace function private.sv4_feedback_save(_program uuid, _kind text, _named boolean, _answers jsonb) returns uuid language plpgsql security definer set search_path=public as $$
 declare g sv4_programs; f sv_forms; a jsonb; m text[]; nid uuid; begin select * into g from sv4_programs where id=_program;
  if g.id is null or _kind not in ('program_eval','trainer_eval') or _named is null then raise exception 'طلب غير صالح'; end if;
- if not exists(select 1 from sv4_attendance x join sv4_sessions s on s.id=x.session_id where s.program_id=_program and x.user_id=auth.uid() and x.status='present') then raise exception 'التقييم لمن حضر جلسة واحدة ع��ى الأقل'; end if;
+ if not exists(select 1 from sv4_attendance x join sv4_sessions s on s.id=x.session_id where s.program_id=_program and x.user_id=auth.uid() and x.status='present') then raise exception 'التقييم لمن حضر جلسة واحدة على الأقل'; end if;
  f:=private._sv_form_for(g.org_id,g.school_id,_kind); if f.id is null then raise exception 'لم يعتمد المالك أو مفوضه نموذج التقييم بعد'; end if;
  if jsonb_typeof(_answers) is distinct from 'object' then raise exception 'الإجابات غير صالحة'; end if;
  a:=_answers||jsonb_build_object('program_ref',g.title)||case when _kind='trainer_eval' then jsonb_build_object('trainer',g.trainer_name) else '{}'::jsonb end;

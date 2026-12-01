@@ -67,7 +67,7 @@ const d2 = await act(p1, V2, await rev(V2), "decline", { reason: "الموعد �
 check("21 school rejects a request with a reason", !d2.error && d2.data.status === "rejected", d2.error ?? d2.data);
 const g2v = a.data ? g1 : g2;
 const seen = (await get(g2v, V2)).data;
-check("22 guardian sees the rejection reason", seen?.status === "rejected" && seen?.decision_reason?.includes("الاختبا��ات"), seen);
+check("22 guardian sees the rejection reason", seen?.status === "rejected" && seen?.decision_reason?.includes("الاختبارات"), seen);
 check("23 rejected slot is free again", !(await g2.rpc("gv_create", { _p: { source: "guardian", student_id: K.k3, reason_cat: "admin", details: "إعادة حجز", slot_date: tmr, slot_time: "08:20" } })).error);
 
 // school call → guardian proposes → school confirms → school proposes → guardian keeps → guardian cancels

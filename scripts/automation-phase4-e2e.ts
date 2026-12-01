@@ -63,7 +63,7 @@ try {
     "att.student.repeated": async () => { for (const d of [-1, -2, -3]) await ins("attendance_days", { school_id: S, student_id: st.id, date: day(d), status: "absent", source: "manual" }); },
     "fin.due.overdue": async () => { await ins("sf_obligations", { student_id: st.id, school_id: S, year_id: yr.id, term: 1, kind: "tuition", price_snapshot: {}, original: 1000, amount: 1000, status: "pending", due_date: day(-10) }); },
     "fin.collection.low": async () => {},
-    "hr.attendance.absent": async () => { const e = await ins("hr_employees", { org_id: org, employee_no: "E" + run, full_name: "موظف اختبار", user_id: t1.id });
+    "hr.attendance.absent": async () => { const e = await ins("hr_employees", { org_id: org, employee_no: "E" + run, full_name: "م��ظف اختبار", user_id: t1.id });
       await ins("hr_assignments", { org_id: org, employee_id: e.id, school_id: S, start_date: day(-100), is_primary: true }); await ins("hr_att_days", { employee_id: e.id, date: day(-1), org_id: org, school_id: S, status: "absent" }); M["emp"] = e.id; },
     "hr.leave.pending_long": async () => { const lt = await ins("hr_leave_types", { org_id: org, name: "اعتيادية" });
       await ins("hr_leave_requests", { org_id: org, employee_id: M["emp"], type_id: lt.id, start_date: day(5), end_date: day(6), days: 2, status: "pending_hr", requested_by: t1.id, requested_at: new Date(Date.now() - 3 * 864e5).toISOString() }); },

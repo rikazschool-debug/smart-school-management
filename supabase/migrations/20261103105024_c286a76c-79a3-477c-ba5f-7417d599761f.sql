@@ -465,7 +465,7 @@ begin
   if not section_enabled(r.org_id, 'finance') or not _pc_ok(r.org_id, me, 'disburse', r.school_id, null, null) then raise exception 'لا تملك صلاحية الصرف لهذا الفرع' using errcode='42501'; end if;
   if c.holder_id = me then raise exception 'لا يمكنك صرف تعزيز لنفسك'; end if;
   if r.status <> 'approved' then raise exception 'الصرف لتعزيز معتمد فقط'; end if;
-  if r.rev <> _rev then raise exception 'تغيّر ال��جل؛ حدّث الصفحة'; end if;
+  if r.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
   if c.status <> 'disbursed' then raise exception 'العهدة ليست مفتوحة'; end if;
   if _method is null or _method not in ('cash','transfer','cheque','other') then raise exception 'طريقة الصرف مطلوبة'; end if;
   if _method <> 'cash' and length(btrim(coalesce(_external_ref,''))) < 2 then raise exception 'مرجع الصرف مطلوب لغير النقدي'; end if;

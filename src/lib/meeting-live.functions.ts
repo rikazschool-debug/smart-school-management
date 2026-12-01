@@ -11,7 +11,7 @@ function agoraEnv() {
   const cert = process.env["AGORA_APP_CERTIFICATE"];
   const cid = process.env["AGORA_CUSTOMER_ID"];
   const csec = process.env["AGORA_CUSTOMER_SECRET"];
-  if (!appId || !cert) throw new Error("إعدادات Agora ناقصة على الخادم (معرّف التطبيق أو الش��ادة)");
+  if (!appId || !cert) throw new Error("إعدادات Agora ناقصة على الخادم (معرّف التطبيق أو الشهادة)");
   return { appId, cert, rest: cid && csec ? "Basic " + btoa(`${cid}:${csec}`) : null };
 }
 

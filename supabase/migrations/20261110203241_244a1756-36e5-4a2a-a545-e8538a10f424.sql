@@ -69,7 +69,7 @@ revoke all on function public._cs_reach(uuid,uuid,uuid) from public, anon, authe
 create or replace function public.cs_start_conversation(_org uuid, _other uuid) returns uuid language plpgsql security definer set search_path to 'public' as $$
 declare cid uuid; key text; begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
-  if _other = auth.uid() then raise exception 'لا يمكن مراسلة ن��سك'; end if;
+  if _other = auth.uid() then raise exception 'لا يمكن مراسلة نفسك'; end if;
   if not _cs_reach(_org, auth.uid(), _other) then raise exception 'هذا الشخص خارج المدارس المصرح لك بمراسلتها' using errcode='42501'; end if;
   key := 'csdirect:' || _org || ':' || auth.uid() || ':' || _other;
   insert into conversations(org_id, school_id, kind, dedupe_key, created_by) values (_org, null, 'direct', key, auth.uid())

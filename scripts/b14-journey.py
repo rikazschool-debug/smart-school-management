@@ -86,7 +86,7 @@ async def main():
             check(f"12 {tag}: «الجنسية / Nationality» label above one field", await q.get_by_text("الجنسية / Nationality", exact=True).count() == 1 and await q.get_by_label("الجنسية / Nationality").count() == 1)
             await q.get_by_label("المسمى الوظيفي / Job Title").fill("معلم"); await q.wait_for_timeout(300)
             check(f"13 {tag}: typing «معلم» shows Teacher under job title", await q.locator('[data-en-hint="job_title"]').inner_text() == "Teacher")
-            await q.get_by_label("��لا��م الرسمي الكامل / Full Official Name").fill("معلم سعودي"); await q.wait_for_timeout(300)
+            await q.get_by_label("الاسم الرسمي الكامل / Full Official Name").fill("معلم سعودي"); await q.wait_for_timeout(300)
             check(f"14 {tag}: names stay as typed (no translation)", await q.locator('[data-en-hint="full_name"]').count() == 0 and await q.get_by_label("الاسم الرسمي الكامل / Full Official Name").input_value() == "معلم سعودي")
             await q.get_by_label("المسمى الوظيفي / Job Title").fill(""); await q.wait_for_timeout(300)
             check(f"15 {tag}: hint hidden when cleared", await q.locator('[data-en-hint="job_title"]').count() == 0)

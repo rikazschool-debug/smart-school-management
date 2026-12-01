@@ -9,7 +9,7 @@ export const Route = createFileRoute("/register")({
       { title: "طلب تسجيل مؤسسة — ركاز" },
       { name: "description", content: "سجّل بيانات مدارسك وسيتواصل معك فريق ركاز لتجهيز حسابك." },
       { property: "og:title", content: "طلب تسجيل مؤسسة — ركاز" },
-      { property: "og:description", content: "أرسل بيانات مدارسك واحصل على رقم طلب لمتابع��ه." },
+      { property: "og:description", content: "أرسل بيانات مدارسك واحصل على رقم طلب لمتابعته." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

@@ -100,7 +100,7 @@ DECLARE ids uuid[]; m text:=coalesce(_p->>'mode','individual'); st text:=coalesc
   IF m='group' THEN g:=NULL; gid:=gen_random_uuid(); END IF;
   FOREACH cid IN ARRAY ids LOOP
     r := private._edu_case_lock(cid, ARRAY['open','following']);
-    IF sch IS NULL THEN sch:=r.school_id; ELSIF sch<>r.school_id THEN RAISE EXCEPTION 'الحالات من مدارس مختلفة'; END IF;
+    IF sch IS NULL THEN sch:=r.school_id; ELSIF sch<>r.school_id THEN RAISE EXCEPTION 'الحال��ت من مدارس مختلفة'; END IF;
     IF g IS NOT NULL AND (g<0 OR g>=jsonb_array_length(r.goals)) THEN RAISE EXCEPTION 'هدف غير صالح'; END IF;
     per := coalesce(_p->'per'->(cid::text), '{}'::jsonb);
     IF length(coalesce(per->>'achieved', _p->>'achieved',''))>2000 OR length(coalesce(per->>'note', _p->>'note',''))>4000 THEN RAISE EXCEPTION 'النص طويل جدًا'; END IF;

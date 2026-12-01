@@ -84,7 +84,7 @@ begin perform private._sv3_record_guard(_id,false); result:=public._sv_rec_get_s
 do $mig$
 declare v1 sv_forms; src_moe jsonb; src_etec jsonb; src_lf jsonb; spec jsonb; src jsonb; k text;
 begin
-  src_moe := jsonb_build_object('kind','saudi','issuer','وزارة التعليم','title','النموذج الإشرافي في ضوء تمكين المدرسة','version','الإصدار الثاني 1446هـ',
+  src_moe := jsonb_build_object('kind','saudi','issuer','وزارة التعليم','title','النموذج الإشرافي في ضوء تمكين ��لمدرسة','version','الإصدار الثاني 1446هـ',
     'url','https://www.moe.gov.sa/media/uploads/93/93360b271632bd063826c5f17390a2e8ed522f89897b200fae1a6210523cbc51.pdf','checked_on','2026-11-17');
   src_etec := jsonb_build_object('kind','saudi','issuer','هيئة تقويم التعليم والتدريب','title','معايير التقويم والاعتماد المدرسي','version','لم يُتحقق من رقم الإصدار النافذ من الوثيقة الأصلية',
     'url','https://se.etec.gov.sa/','checked_on','2026-11-17');
@@ -109,7 +109,7 @@ begin
       "levels":["يحتاج دعمًا","في طور النمو","متمكن","ممارسة متقدمة"],
       "level_desc":{"يحتاج دعمًا":"لم تظهر الممارسة بوضوح مع أن الموقف يناسبها، ويحتاج المعلم دعمًا مباشرًا.","في طور النمو":"ظهرت الممارسة جزئيًا أو مع بعض الطلاب، وتحتاج اتساقًا.","متمكن":"ظهرت الممارسة بوضوح واتساق، وأثرها ملحوظ في تعلم معظم الطلاب.","ممارسة متقدمة":"ظهرت الممارسة بثبات ويوظفها الطلاب أنفسهم، ويمكن مشاركتها نموذجًا مع الزملاء."},
       "items":[
-       {"code":"o1","label":"وضوح أهداف التعلم للطلاب","look_for":"يعرض الهدف بلغة يفهمه�� الطلاب، ويربط الأنشطة به، ويستطيع الطلاب قول ما يتعلمونه."},
+       {"code":"o1","label":"وضوح أهداف التعلم للطلاب","look_for":"يعرض الهدف بلغة يفهمها الطلاب، ويربط الأنشطة به، ويستطيع الطلاب قول ما يتعلمونه."},
        {"code":"o2","label":"تنوع استراتيجيات التدريس","look_for":"يستخدم أكثر من أسلوب يناسب الهدف، ويُشرك الطلاب في التفكير والنقاش لا في الاستماع فقط."},
        {"code":"o3","label":"إدارة الصف وبيئة التعلم","look_for":"التعليمات واضحة، والوقت مستثمر في التعلم، والتعامل محترم وآمن للمشاركة."},
        {"code":"o4","label":"التقويم أثناء التعلم","look_for":"يتحقق من الفهم بأسئلة أو مهام قصيرة، ويعدّل تدريسه بناءً على ما يلاحظه."},
@@ -173,7 +173,7 @@ begin
      {"key":"apply_first","label":"ما الذي ستطبقه أولًا؟","type":"textarea"},
      {"key":"comments","label":"ملاحظات أخرى","type":"textarea","help":"لا تظهر النصوص الحرة في ملخص الإدارة."}]}]}$j$::jsonb;
   src := jsonb_build_object('type','internal','note','نموذج داخلي من إعداد ركاز يقيس رضا المشارك وملاءمة البرنامج فقط، ولا يقيس التعلم أو التطبيق أو الأثر.',
-    'refs', jsonb_build_array(src_lf || jsonb_build_object('use','معيار Evidence: فصل الرضا عن التعلم والتطبيق والأثر في تقويم التطوير المهني','limits','ممارسة دولية استرشادية؛ الأسئلة صياغة داخلية.')));
+    'refs', jsonb_build_array(src_lf || jsonb_build_object('use','معيار Evidence: فصل الرضا عن التعلم والتطبيق والأثر في تقويم التطوير المهني','limits','ممارسة دولية استرشادية؛ الأسئلة صياغة ��اخلية.')));
   select * into v1 from sv_forms where org_id is null and key='program_eval' and version=1;
   insert into sv_forms(org_id, school_id, key, version, title, purpose, kind, source, spec, roles, acceptance, outputs, status, based_on, created_by, updated_by, published_at)
   values (null, null, 'program_eval', 2, 'تقييم البرنامج التدريبي', 'رأي المشارك في ملاءمة البرنامج وفرص التطبيق، بأسئلة منفصلة على مقياس واحد وتعليقات اختيارية. يقيس الرضا فقط، وهو منفصل عن الحضور والتعلم والتطبيق والأثر.',
