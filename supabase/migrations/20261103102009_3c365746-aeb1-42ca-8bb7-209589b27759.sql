@@ -279,7 +279,7 @@ begin
     if me not in (c.created_by, c.holder_id) or not _pc_ok(c.org_id, me, 'create', c.school_id, c.holder_id, c.created_by) then raise exception 'غير مصرح' using errcode='42501'; end if;
     nxt := 'submitted';
   elsif _action in ('approve','reject','return') then
-    if c.status <> 'submitted' then raise exception 'العهد�� ليست بانتظار القرار'; end if;
+    if c.status <> 'submitted' then raise exception 'العهدة ليست بانتظار القرار'; end if;
     if me in (c.holder_id, c.created_by) then raise exception 'لا يمكنك البت في عهدة أنت مستلمها أو مقدّمها؛ تبقى بانتظار معتمد آخر'; end if;
     if not _pc_ok(c.org_id, me, 'approve', c.school_id, null, null) then raise exception 'لا تملك صلاحية الاعتماد لهذا الفرع' using errcode='42501'; end if;
     if _action = 'approve' then
@@ -391,7 +391,7 @@ begin
   end if;
   if length(btrim(coalesce(_d->>'description',''))) < 2 then raise exception 'البيان مطلوب'; end if;
   if length(btrim(coalesce(_d->>'supplier',''))) < 2 then raise exception 'المورد مطلوب'; end if;
-  if v_tax and v_inv is null then raise exception 'رقم الفاتورة مطلوب للفاتورة الضريبية'; end if;
+  if v_tax and v_inv is null then raise exception 'رقم الفاتورة مطلوب للف��تورة الضريبية'; end if;
   if v_pd is null or v_pd > _pc_today() then raise exception 'تاريخ الشراء غير صالح'; end if;
   if v_id is not null and v_id > _pc_today() then raise exception 'تاريخ الفاتورة لا يتجاوز اليوم'; end if;
   if v_cat is not null and not exists(select 1 from pc_categories where id=v_cat and org_id=_org) then raise exception 'تصنيف غير صالح'; end if;

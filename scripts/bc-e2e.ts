@@ -42,7 +42,7 @@ try {
   const s1 = (await admin.from("students").insert({ school_id: A, full_name: "ابن أول", status: "active", user_id: stu.id }).select("id").single()).data!.id;
   const s2 = (await admin.from("students").insert({ school_id: A, full_name: "ابن ثان", status: "active" }).select("id").single()).data!.id;
   const s3 = (await admin.from("students").insert({ school_id: B, full_name: "ابن في ب", status: "active" }).select("id").single()).data!.id;
-  const s4 = (await admin.from("students").insert({ school_id: A, full_name: "ابن غير موثق", status: "active" }).select("id").single()).data!.id;
+  const s4 = (await admin.from("students").insert({ school_id: A, full_name: "ابن غ��ر موثق", status: "active" }).select("id").single()).data!.id;
   const G1 = (await admin.from("guardians").insert({ school_id: A, user_id: g1.id, full_name: "سعاد ولية أمر" }).select("id").single()).data!.id;
   const G1b = (await admin.from("guardians").insert({ school_id: B, user_id: g1.id, full_name: "سعاد ولية أمر" }).select("id").single()).data!.id;
   const G2 = (await admin.from("guardians").insert({ school_id: A, user_id: g2.id, full_name: "سعيد ولي أمر" }).select("id").single()).data!.id;

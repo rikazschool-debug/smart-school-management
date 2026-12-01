@@ -14,7 +14,7 @@ import { useT } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/results")({
   head: () => ({ meta: [{ title: "النتائج — ركاز" }, { name: "description", content: "النتائج المنشورة للطالب ولأبناء ولي الأمر." },
-    { property: "og:title", content: "النتائج — ركاز" }, { property: "og:description", content: "النتائج المنشو��ة في ركاز." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+    { property: "og:title", content: "النتائج — ركاز" }, { property: "og:description", content: "النتائج المنشورة في ركاز." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

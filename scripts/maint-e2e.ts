@@ -141,7 +141,7 @@ try {
   check("20 closing bus repair moves bus to «awaiting inspection», not back to service", (await get(tro.c, BR)).status === "closed" && (await busRow()).op_status === "inspection");
   const rs0 = await tro.c.rpc("mt_bus_set_status", { _bus: bus.data, _status: "available", _note: "" });
   const rsP = await prin.c.rpc("mt_bus_set_status", { _bus: bus.data, _status: "available", _note: "فحص" });
-  const rs = await tro.c.rpc("mt_bus_set_status", { _bus: bus.data, _status: "available", _note: "فحص الفرامل على الطريق سل��م" });
+  const rs = await tro.c.rpc("mt_bus_set_status", { _bus: bus.data, _status: "available", _note: "فحص الفرامل على الطريق سليم" });
   const log = (await tro.c.rpc("mt_bus_log", { _bus: bus.data })).data as any[];
   check("21 return to service is a separate inspected action by the movement officer", !!rs0.error && !!rsP.error && !rs.error && (await busRow()).op_status === "available" && log.some((l) => l.action === "return_to_service"), rs.error);
   await act(tro.c, BR, "reopen", { reason: "الصوت عاد" }); const bro = await act(fol.c, BR, "reopen_decide", { approve: true, reason: "مقبول" });

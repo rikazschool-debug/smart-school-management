@@ -14,6 +14,7 @@ import { ask } from "@/components/confirm";
 import { ErrorState, LoadingState } from "@/components/states";
 import { arabicError } from "@/lib/session";
 import { SF_KEY, num } from "@/lib/student-finance/labels";
+import { discountVisible, setupReadOnly } from "@/lib/student-finance/setup-lock";
 import { DISCOUNT_STATUS, KIND_LABEL, PRICE_STATUS, TRANSPORT_TYPES, money, fy } from "./sf-i18n";
 import { t as tx, useT } from "@/i18n";
 
@@ -28,10 +29,13 @@ export function FeeSetup({ schoolId, schoolName, readOnly = false, initialYear =
   const [yearId, setYearId] = useState<string>(initialYear);
   const year = (years.some((y) => y["id"] === yearId) ? yearId : "") || (current?.["id"] as string) || "";
   const structure = useYearStructure(schoolId, year);
-  const yearName = String(years.find((y) => y["id"] === year)?.["name"] ?? "");
+  const selectedYear = years.find((y) => y["id"] === year);
+  const yearName = String(selectedYear?.["name"] ?? "");
+  const ro = setupReadOnly(readOnly, selectedYear);
   if (q.isLoading) return <LoadingState />;
   if (q.error) return <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />;
-  const d = q.data!;
+  const d = q.data;
+  if (!d) return <LoadingState />;
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-end gap-3 rounded-2xl border bg-card p-4">
@@ -39,16 +43,17 @@ export function FeeSetup({ schoolId, schoolName, readOnly = false, initialYear =
           <select id="sf-year" className={selectCls("min-w-48")} value={year} onChange={(e) => setYearId(e.target.value)}>
             {years.map((y) => <option key={y["id"]} value={y["id"]}>{fy(y["name"])}</option>)}
           </select></div>
-        {year && !readOnly && <CopyYear schoolId={schoolId} schoolName={schoolName} toName={yearName} years={years} to={year} />}
+        {year && !ro && <CopyYear key={year} schoolId={schoolId} schoolName={schoolName} toName={yearName} years={years} to={year} />}
         {year && manageHref?.(year, tab)}
         <p className="basis-full text-xs text-muted-foreground">{readOnly ? "عرض للقراءة فقط وفق المدرسة والعام المفتوحين؛ التعديل من «إدارة الأعوام الدراسية ← الرسوم والخصومات»." : tx("sf.149")}</p>
+        {selectedYear?.["status"] === "closed" && <p role="status" className="basis-full text-sm font-semibold text-muted-foreground">العام مغلق — التهيئة المالية للقراءة فقط، بما فيها رسوم الدراسة والنقل والخصومات.</p>}
       </div>
       {!years.length ? <p className="rounded-xl border bg-card p-6 text-center text-sm text-muted-foreground">{tx("sf.150")}</p> : (
-        <Tabs value={tab} onValueChange={setTab} dir="rtl">
+        <Tabs key={`${year}-${ro}`} value={tab} onValueChange={setTab} dir="rtl">
           <TabsList><TabsTrigger value="tuition">{tx("sf.151")}</TabsTrigger><TabsTrigger value="transport">{tx("sf.152")}</TabsTrigger><TabsTrigger value="discounts">{tx("sf.153")}</TabsTrigger></TabsList>
-          <TabsContent value="tuition"><TuitionPrices schoolId={schoolId} year={year} d={d} ro={readOnly} offered={structure.data?.grades.map((g) => g.id)} /></TabsContent>
-          <TabsContent value="transport"><TransportPrices schoolId={schoolId} year={year} d={d} ro={readOnly} /></TabsContent>
-          <TabsContent value="discounts"><Discounts schoolId={schoolId} d={d} yearName={yearName} ro={readOnly} /></TabsContent>
+          <TabsContent value="tuition"><TuitionPrices schoolId={schoolId} year={year} d={d} ro={ro} offered={structure.data?.grades.map((g) => g.id)} /></TabsContent>
+          <TabsContent value="transport"><TransportPrices schoolId={schoolId} year={year} d={d} ro={ro} /></TabsContent>
+          <TabsContent value="discounts"><Discounts schoolId={schoolId} d={d} yearName={yearName} ro={ro} /></TabsContent>
         </Tabs>)}
     </div>
   );
@@ -228,7 +233,7 @@ const EMPTY_DISCOUNT: Row = { name: "", description: "", value_type: "percent", 
 function Discounts({ schoolId, d, yearName, ro }: { schoolId: string; d: Setup; yearName: string; ro: boolean }) { const tx = useT();
   const save = useSave(schoolId);
   const [edit, setEdit] = useState<Row | null>(null);
-  const list = d.discounts.filter((x) => !yearName || x["year_key"] === yearName);
+  const list = d.discounts.filter((x) => x["year_key"] === yearName && discountVisible(schoolId, x["school_ids"] as string[]));
   const submit = (v: Row) => {
     const p: Row = { ...v, year_key: v["year_key"] || yearName, value: Number(v["value"]), cap: v["cap"] === "" ? "" : Number(v["cap"]), sibling_min: v["sibling"] ? Number(v["sibling_min"]) : "", sibling_mode: v["sibling"] ? v["sibling_mode"] : "all", sibling_tiers: v["sibling"] && v["sibling_mode"] === "tiers" ? v["sibling_tiers"] : [] };
     delete p["sibling"]; delete p["date_status"]; delete p["org_id"]; delete p["created_at"]; delete p["updated_at"]; delete p["created_by"];
@@ -236,8 +241,8 @@ function Discounts({ schoolId, d, yearName, ro }: { schoolId: string; d: Setup; 
   };
   return (
     <div className="space-y-3">
-      {!ro && <div className="flex gap-2"><Button size="sm" onClick={() => setEdit({ ...EMPTY_DISCOUNT })}><Plus className="size-4" /> {tx("sf.145")}</Button>
-        <Button size="sm" variant="outline" onClick={() => setEdit({ ...EMPTY_DISCOUNT, name: tx("sf.129"), automatic: true, sibling: true })}>{tx("sf.178")}</Button></div>}
+      {!ro && <div className="flex gap-2"><Button size="sm" onClick={() => setEdit({ ...EMPTY_DISCOUNT, school_ids: [schoolId] })}><Plus className="size-4" /> {tx("sf.145")}</Button>
+        <Button size="sm" variant="outline" onClick={() => setEdit({ ...EMPTY_DISCOUNT, school_ids: [schoolId], name: tx("sf.129"), automatic: true, sibling: true })}>{tx("sf.178")}</Button></div>}
       <div className="overflow-x-auto rounded-2xl border bg-card">
         <table className="w-full text-sm"><thead className="bg-muted/50 text-xs"><tr>{[tx("sf.130"), tx("sf.131"), tx("sf.132"), tx("sf.133"), tx("sf.134"), tx("sf.113"), tx("sf.135"), tx("sf.136"), tx("sf.084"), ...(ro ? [] : [tx("sf.089")])].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
           <tbody>{list.map((x) => (
@@ -251,9 +256,9 @@ function Discounts({ schoolId, d, yearName, ro }: { schoolId: string; d: Setup; 
               <td className="p-2 text-xs">{x["starts"]}</td><td className="p-2 text-xs">{x["ends"]}</td>
               <td className="p-2"><span className="rounded-full bg-muted px-2 py-0.5 text-xs">{DISCOUNT_STATUS[x["date_status"]]}</span></td>
               {!ro && <td className="p-2"><div className="flex gap-1">
-                <Button size="sm" variant="ghost" aria-label={tx("sf.127")} onClick={() => setEdit({ ...x, sibling: !!x["sibling_min"], sibling_min: x["sibling_min"] ?? 2, cap: x["cap"] ?? "" })}><Pencil className="size-4" /></Button>
+                <Button size="sm" variant="ghost" disabled={!!x["setup_locked"]} aria-label={tx("sf.127")} onClick={() => setEdit({ ...x, sibling: !!x["sibling_min"], sibling_min: x["sibling_min"] ?? 2, cap: x["cap"] ?? "" })}><Pencil className="size-4" /></Button>
                 <Button size="sm" variant="ghost" aria-label={tx("sf.140")} onClick={() => setEdit({ ...x, id: undefined, name: tx("sf.t21", { p0: x["name"] }), sibling: !!x["sibling_min"], sibling_min: x["sibling_min"] ?? 2, cap: x["cap"] ?? "" })}><Copy className="size-4" /></Button>
-                <Button size="sm" variant="outline" onClick={() => submit({ ...x, active: !x["active"], sibling: !!x["sibling_min"], cap: x["cap"] ?? "" })}>{x["active"] ? tx("sf.141") : tx("sf.142")}</Button>
+                <Button size="sm" variant="outline" disabled={!!x["setup_locked"]} onClick={() => submit({ ...x, active: !x["active"], sibling: !!x["sibling_min"], cap: x["cap"] ?? "" })}>{x["active"] ? tx("sf.141") : tx("sf.142")}</Button>
               </div></td>}
             </tr>))}</tbody></table>
         {!list.length && <p className="p-6 text-center text-sm text-muted-foreground">{tx("sf.181")}</p>}

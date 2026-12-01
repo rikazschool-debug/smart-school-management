@@ -27,7 +27,7 @@ async function wati(path: string, init?: RequestInit) {
   return JSON.parse(text || "{}") as Record<string, unknown>;
 }
 /** WATI workspace (tenant) id, needed only by legacy v1 routes (voice notes). */
-function tenant() { const t = process.env["WATI_TENANT_ID"] ?? "1056520"; if (!/^\d+$/.test(t)) throw new Error("رقم حساب WATI غير صالح"); return t; }
+function tenant() { const t = process.env["WATI_TENANT_ID"] ?? "1056520"; if (!/^\d+$/.test(t)) throw new Error("رقم حساب WATI غي�� صالح"); return t; }
 async function admin() { return (await import("@/integrations/supabase/client.server")).supabaseAdmin; }
 async function mustAdmin(sb: { rpc: (f: never, a?: never) => PromiseLike<{ data: unknown; error: unknown }> }) {
   const { data, error } = await sb.rpc("wa_ok" as never);
@@ -510,7 +510,7 @@ export const waBots = createServerFn({ method: "POST" })
   .middleware([requireWatiInboxAuth])
   .inputValidator((d: { conv: string }) => { if (!UUID.test(d.conv)) throw new Error("bad"); return d; })
   .handler(async ({ data, context }) => {
-    if (!(await caps(context.supabase, data.conv)).bot) throw new Error("لا تملك صلاحية «تشغيل بوت واتساب» لهذه المحادثة");
+    if (!(await caps(context.supabase, data.conv)).bot) throw new Error("لا تملك صلا��ية «تشغيل بوت واتساب» لهذه المحادثة");
     try {
       const j = await wati("/api/ext/v3/chatbots?page_size=100&page_number=1");
       const bots = ((j["chatbot_list"] as Record<string, unknown>[] | undefined) ?? []).map((b) => ({ id: String(b["id"]), name: String(b["name"] ?? b["id"]) }));

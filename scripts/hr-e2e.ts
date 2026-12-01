@@ -98,7 +98,7 @@ try {
 
   // 13 edit sensitive without right refused; edit basic ok
   await grant(prA.id, "edit");
-  const ed1 = await prA.c.rpc("hr_employee_save", { _org: org, _id: e1, _p: { full_name: "معلم أ", national_id: "9999999999", job_title: "معلم" } });
+  const ed1 = await prA.c.rpc("hr_employee_save", { _org: org, _id: e1, _p: { full_name: "��علم أ", national_id: "9999999999", job_title: "معلم" } });
   const ed2 = await prA.c.rpc("hr_employee_save", { _org: org, _id: e1, _p: { full_name: "معلم أ", job_title: "معلم أول رياضيات", hire_date: "2026-08-20" } });
   const g13 = (await owner.c.rpc("hr_employee_get", { _id: e1 })).data as any;
   check("13 sensitive edit needs its own right; basic edit saved, ID unchanged", err(ed1).includes("الحساسة") && !ed2.error && g13.employee.job_title === "معلم أول رياضيات" && g13.employee.national_id === "0123456789", [err(ed1), ed2.error]);

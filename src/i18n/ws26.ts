@@ -58,7 +58,7 @@ const ar: Dict = {
   "ws26.classrooms_index.39": "غيّر كلمة البحث.",
   "ws26.classrooms_index.40": "؟",
   "ws26.classrooms_index.41": "شعبة",
-  "ws26.classrooms_index.42": "ف��لي",
+  "ws26.classrooms_index.42": "فصلي",
   "ws26.classrooms_index.43": "مقرر",
   "ws26.classrooms_index.44": "معلم",
   "ws26.classrooms_index.45": "طالب",

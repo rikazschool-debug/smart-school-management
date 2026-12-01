@@ -1,4 +1,10 @@
 # Automation center handover (stages A–G, 7, 8, 9) — test only
+## Prompt 5 — closed-year financial setup (test only)
+- [ ] Freeze tuition/transport/discount configuration on the server and central UI, including bulk edits and copy destinations; allow closed-year copy sources.
+- [ ] Verify 1,000 SAR historical debt → 400 SAR cash → 600 SAR and one internal receipt without repricing.
+- [ ] Recheck stage/grade management, KG course choices, and two-school/year setup parity.
+- [ ] One factual report; signed-in screen checks and matching screenshots blocked by user-managed Supabase session refusal.
+
 - [x] Nov 28 approval: clean the exact 149 remaining non-protected org IDs on rikaz2027 only, after a restorable backup; preserve both protected orgs and all six schools; administrative-only temporary exception, then restore original guards.
 - [x] Nov 28: complete the comprehensive assignment through stage 9 without publishing or touching production (closed functionally Nov 30; see docs/automation-phase-9-final-review.md).
 - [x] Verify GitHub/Lovable/test-DB sync (746/746 migrations)

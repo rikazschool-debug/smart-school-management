@@ -258,7 +258,7 @@ try {
   await admin.from("mt_categories").update({ active: false }).eq("id", cat2.id);
   await due(FX); await tick();
   const sk = await skips(FX);
-  check("failure path: category withdrawn after approval → logged reason, no request, principal informed", sk.some((s) => s.reason === "mt_request:category_unavailable") && (await notes(pr.id, "تعذر إنشاء طلب الصيانة")).length === 1
+  check("failure path: category withdrawn after approval → logged reason, no request, principal informed", sk.some((s) => s.reason === "mt_request:category_unavailable") && (await notes(pr.id, "تعذر إنشاء طلب الصيا��ة")).length === 1
     && ((await admin.from("mt_requests").select("id").eq("org_id", org)).data ?? []).length === 1, sk);
   await allOff();
   const live = (await admin.from("au_rules").select("id").eq("org_id", org).eq("active", true)).data ?? [];

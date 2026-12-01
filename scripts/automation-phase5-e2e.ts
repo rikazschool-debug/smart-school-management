@@ -175,7 +175,7 @@ try {
   check("layout size is bounded", !!(await call(owner, "au_rule_save_full", { _org: org, _id: null, _name: "كبير", _description: "", _event: "adm.task.overdue", _schools: null, _def: def, _layout: { v: 1, pad: "x".repeat(120000) } })).error);
 
   // ---------- 10. load ----------
-  const big = Array.from({ length: 200 }, (_, i) => n(`a${i}`, "notify", { title: "إشعار", recipients: ["assigner"] }));
+  const big = Array.from({ length: 200 }, (_, i) => n(`a${i}`, "notify", { title: "إش��ار", recipients: ["assigner"] }));
   let t0 = performance.now(); compile([n("t", "trigger"), ...big], [e("t", "out", "a0"), ...big.slice(1).map((_, i) => e(`a${i}`, "out", `a${i + 1}`))]); M["compile_200_nodes_ms"] = Math.round(performance.now() - t0);
   const manyDefs = Array.from({ length: 120 }, (_, i) => ({ _org: org, _id: null, _name: `قاعدة حمل ${i}`, _description: "", _event: "adm.task.overdue", _schools: null, _def: { schedule: { type: "daily", at: "07:00" }, steps: [{ type: "notify", recipients: ["assigner"], title: "حمل" }] }, _layout: null }));
   for (let i = 0; i < manyDefs.length; i += 20) await Promise.all(manyDefs.slice(i, i + 20).map((a) => call(owner, "au_rule_save_full", a)));
