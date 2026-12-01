@@ -98,7 +98,7 @@ async function setup() {
   // second child's homework (other teacher) + one family chat per child
   const hw2 = must(await t2.c.rpc("save_homework", { _id: null, _d: { ...base, course_id: course2.id, title: "واجب التفاعلات الكيميائية" } }), "hw2") as string;
   must(await t2.c.rpc("publish_homework", { _id: hw2 }), "publish2");
-  must(await s4.c.rpc("save_submission_draft", { _hw: hw2, _body: "إجابة سلمى", _link: null }), "draft4");
+  must(await s4.c.rpc("save_submission_draft", { _hw: hw2, _body: "إجاب�� سلمى", _link: null }), "draft4");
   must(await s4.c.rpc("submit_homework", { _hw: hw2, _client: crypto.randomUUID() }), "submit4");
   const fam1 = must(await t1.c.rpc("start_family_conversation", { _student: st[0].id, _guardian: gu.id, _staff_user: t1.id }), "fam1");
   const fam2 = must(await t2.c.rpc("start_family_conversation", { _student: st4.id, _guardian: gu.id, _staff_user: t2.id }), "fam2");

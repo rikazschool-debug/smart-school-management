@@ -130,7 +130,7 @@ async def main():
         await page.set_input_files("input[aria-label='ملف استيراد أولياء الأمور']", str(D / "tpl-guardians-filled.xlsx"))
         await page.get_by_text("المعاينة (").wait_for(timeout=20000); await page.wait_for_timeout(1500)
         g2 = await dlg.inner_text(); await page.screenshot(path=str(SH / "t6_guardians_reimport.png"))
-        check("8f re-importing the guardian file: already linked, nothing new", "مربوط مس��قًا: 1" in g2 and "إنشاء: 0" in g2, g2[g2.find("المعاينة ("):][:300])
+        check("8f re-importing the guardian file: already linked, nothing new", "مربوط مسبقًا: 1" in g2 and "إنشاء: 0" in g2, g2[g2.find("المعاينة ("):][:300])
         await page.keyboard.press("Escape"); await page.wait_for_timeout(500)
         # phone width
         m = await b.new_context(viewport={"width": 390, "height": 844}); mp = await m.new_page()

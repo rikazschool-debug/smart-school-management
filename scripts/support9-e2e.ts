@@ -86,7 +86,7 @@ try {
   await act(pr, T, "claim", null);
   const noR = await act(pr, T, "waiting_requester", null, null);
   check("11 pausing without a reason is refused", !!noR.error && /سبب/.test(noR.error.message), noR.error);
-  const yes = await act(pr, T, "waiting_requester", null, "نح��اج رقم الطابعة");
+  const yes = await act(pr, T, "waiting_requester", null, "نحتاج رقم الطابعة");
   const tp = (await get(tch, T)).data;
   check("12 pause reason stored and visible to the requester; clock paused", !yes.error && tp.ticket.pause_reason === "نحتاج رقم الطابعة" && !!tp.ticket.paused_at, [yes.error, tp.ticket.pause_reason]);
   check("13 pause reason logged in the timeline", (tp.events as any[]).some((e) => e.action === "waiting_requester" && JSON.stringify(e).includes("نحتاج رقم الطابعة")), tp.events);

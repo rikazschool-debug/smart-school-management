@@ -45,7 +45,7 @@ async def main():
         await save(p, "تجربة منح من المتصفح", "b_grant")
         check("1 grant saved from the browser gives calls view + WhatsApp mine", eff("calls.view") > 0 and eff("wa_inbox.mine") > 0, (eff("calls.view"), eff("wa_inbox.mine")))
         await open_person(p)
-        for sec in ["الدعم الفني — المكالمات (Maqsam)", "وا��ساب — المحادثات"]:
+        for sec in ["الدعم الفني — المكالمات (Maqsam)", "واتساب — المحادثات"]:
             await p.get_by_text(sec, exact=True).first.click(); await p.wait_for_timeout(800)
         check("2 reopened tree shows the saved grants ticked", await cb("عرض مكالمات الفرع ومتابعاتها").is_checked() and await cb("محادثاتي (المسندة إليّ في WATI)").is_checked())
         await cb("عرض مكالمات الفرع ومتابعاتها").uncheck(); await cb("محادثاتي (المسندة إليّ في WATI)").uncheck()

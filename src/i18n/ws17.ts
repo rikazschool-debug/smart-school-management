@@ -679,7 +679,7 @@ const ar: Dict = {
   "hr.home.approvedPhone": "الجوال المعتمد",
   "hr.home.assignPrefix": "تعيين: ",
   "hr.home.autoGen": "يُولَّد تلقائيًا",
-  "hr.home.byWhom": " بواس��ة {by}",
+  "hr.home.byWhom": " بواسطة {by}",
   "hr.home.centralNoId": "ملف الإدارة المركزية بلا هوية غير ممكن",
   "hr.home.centralRoleNote": "للإدارة المركزية دور «مدير إدارة الموارد البشرية» فقط.",
   "hr.home.changeLog": "سجل التغييرات ({n})",

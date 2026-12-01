@@ -83,7 +83,7 @@ try {
   check("central administration offers only the HR director role", JSON.stringify(central) === JSON.stringify([HRD]), central);
   check("non-owner gets no central roles", ((await hr2.c.rpc("hr_login_central_roles", { _org: org })).data ?? []).length === 0);
   const pz = await pending(org, owner.id, String(nid0 + 2));
-  const noSch = await owner.c.rpc("hr_employee_create_login", { _org: org, _uid: pz.id, _base: "counselor", _p: { full_name: "زياد", national_id: String(nid0 + 2), phone: ph(2) } });
+  const noSch = await owner.c.rpc("hr_employee_create_login", { _org: org, _uid: pz.id, _base: "counselor", _p: { full_name: "زيا��", national_id: String(nid0 + 2), phone: ph(2) } });
   check("other roles still need a school", !!noSch.error, noSch.error);
   const cz = await owner.c.rpc("hr_employee_create_login", { _org: org, _uid: pz.id, _base: HRD, _p: { full_name: "زياد مدير الموارد", national_id: String(nid0 + 2), phone: ph(2), hire_date: "2024-09-01" } });
   check("HR director created in the central administration", !cz.error && !!cz.data, cz.error);

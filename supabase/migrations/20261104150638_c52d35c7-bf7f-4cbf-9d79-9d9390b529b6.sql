@@ -78,7 +78,7 @@ begin
       jsonb_build_object('code','g3','text','تشجيع الطالب وتحفيزه','desc','مدى قدرة المعلم على تحفيز ابنك وحبه للمادة الدراسية','na',true),
       jsonb_build_object('code','g4','text','حجم الواجبات والمهام','desc','مدى ملاءمة حجم الواجبات المنزلية والمهام التي يطلبها المعلم بدون إرهاق للطالب','na',true),
       jsonb_build_object('code','g5','text','الرضا العام عن تطور الطالب','desc','تقييمك الإجمالي للأثر الإيجابي للمعلم على مستوى ابنك الدراسي وسلوكه','na',true),
-      jsonb_build_object('code','g6','text','وضوح الشرح','desc','مدى و��وح شرح المعلم للمادة كما ينعكس على فهم ابنك وقدرته على أداء مهامه','na',true),
+      jsonb_build_object('code','g6','text','وضوح الشرح','desc','مدى وضوح شرح المعلم للمادة كما ينعكس على فهم ابنك وقدرته على أداء مهامه','na',true),
       jsonb_build_object('code','g7','text','احترام الطالب','desc','مدى شعور ابنك بالاحترام والتقدير والأمان في التعامل مع المعلم','na',true),
       jsonb_build_object('code','g8','text','مراعاة الفروق الفردية','desc','مدى مراعاة المعلم لاحتياجات ابنك وقدراته ومساعدته عند مواجهة صعوبة','na',true),
       jsonb_build_object('code','g9','text','وضوح المتطلبات','desc','مدى وضوح تعليمات الواجبات والاختبارات والمواعيد والمتطلبات الدراسية','na',true),
@@ -94,7 +94,7 @@ begin
   end if;
   if not exists(select 1 from ev_forms where org_id=_org and kind='monthly' and role_key='supervisor') then
     insert into ev_forms(org_id,kind,role_key,version,title,items,status,published_at) values(_org,'monthly','supervisor',1,'التقييم الشهري — المشرف التربوي', jsonb_build_array(
-      jsonb_build_object('code','s1','text','متابعة أداء المعلمين','desc','الالتزام بالزيارات ودقة رصد الأداء','na',true),
+      jsonb_build_object('code','s1','text','متابع�� أداء المعلمين','desc','الالتزام بالزيارات ودقة رصد الأداء','na',true),
       jsonb_build_object('code','s2','text','التطوير والتدريب المهني','desc','معالجة الاحتياجات المهنية','na',true),
       jsonb_build_object('code','s3','text','تحليل النتائج','desc','وضع خطط علاجية واضحة','na',true),
       jsonb_build_object('code','s4','text','تفعيل الخطط والوسائل','desc','متابعة تفعيل الخطط والوسائل والتقنيات التعليمية','na',true),

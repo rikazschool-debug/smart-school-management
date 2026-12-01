@@ -174,7 +174,7 @@ export function ImportButton({ kind, schoolId }: { kind: ImportKind; schoolId: s
   const valid = rows?.filter((r) => !r.errors.length).length ?? 0;
   return (
     <>
-      <Button variant="outline" size="sm" onClick={() => { reset(); setOpen(true); }}><FileUp className="size-4" /> استيراد</Button>
+      <Button variant="outline" size="sm" onClick={() => { reset(); setOpen(true); }}><FileUp className="size-4" /> استير��د</Button>
       <Dialog open={open} onOpenChange={(o) => { if (!busy) setOpen(o); }}>
         <DialogContent dir="rtl" className="max-h-[90dvh] max-w-3xl overflow-y-auto">
           <DialogHeader><DialogTitle>استيراد {s.title} من Excel</DialogTitle></DialogHeader>

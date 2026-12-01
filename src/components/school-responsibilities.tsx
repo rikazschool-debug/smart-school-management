@@ -81,7 +81,7 @@ export function RecordResponsible({ kind, id, school, org, userId, name, onSaved
         </span>
       </div>
       <p className="text-xs text-muted-foreground">يُستخدم في قواعد الأتمتة عند اختيار «المسؤول المرتبط بالسجل»، ويُسجَّل كل تغيير.</p>
-      {open && <PeoplePicker purpose="resp" school={school} org={org} single value={userId ? [userId] : []} onChange={(v) => v[0] && void setUser(v[0])} label="اختر الموظ��" compact />}
+      {open && <PeoplePicker purpose="resp" school={school} org={org} single value={userId ? [userId] : []} onChange={(v) => v[0] && void setUser(v[0])} label="اختر الموظف" compact />}
     </div>
   );
 }

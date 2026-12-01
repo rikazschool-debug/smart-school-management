@@ -18,7 +18,7 @@ async def main():
             await sign_in(o, B, F["users"]["t1"], F["pw"]); await o.wait_for_function("location.pathname.startsWith('/app')", timeout=30000)
             await o.goto(B + "/app/remedial-plans"); btn = o.get_by_role("button", name="إنشاء خطة")
             await btn.wait_for(timeout=40000); check(f"[{tag}] «إنشاء خطة» replaces «إضافة سجل»", await o.get_by_text("إضافة سجل").count() == 0)
-            await btn.click(); stu = o.get_by_role("list", name="الطلاب").get_by_role("button").first
+            await btn.click(); stu = o.get_by_role("list", name="��لطلاب").get_by_role("button").first
             await stu.wait_for(timeout=30000); txt = await o.get_by_role("list", name="الطلاب").inner_text()
             check(f"[{tag}] student cards show grade, section and C-Smart", "ثاني" in txt and "شعبة أ" in txt and "C-Smart" in txt, txt)
             await o.get_by_label("بحث عن طالب").fill(f"CS{F['run']}1"); await expect(o.get_by_role("list", name="الطلاب").get_by_role("button")).to_have_count(1, timeout=20000)
