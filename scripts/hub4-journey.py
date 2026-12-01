@@ -79,7 +79,7 @@ async def main():
             for sn in ["مدرسة الأولى", "مدرسة الثانية"]: await fr.get_by_label(sn, exact=True).check()
             await o.get_by_label("فئات الدعوة").get_by_label("المعلمون").check(); await o.wait_for_timeout(3000)
             cnt = await o.get_by_text("عدد المدعوين الفريدين").first.inner_text()
-            check(f"{rnd}.8 meeting category: 4 unique teachers over two schools", "4" in cnt and "��لأولى" in cnt and "الثانية" in cnt, cnt)
+            check(f"{rnd}.8 meeting category: 4 unique teachers over two schools", "4" in cnt and "الأولى" in cnt and "الثانية" in cnt, cnt)
             await o.screenshot(path=SH + f"{rnd}_4_meeting_form.png")
         check("9 no page errors", not errs, errs[:3])
         await br.close()

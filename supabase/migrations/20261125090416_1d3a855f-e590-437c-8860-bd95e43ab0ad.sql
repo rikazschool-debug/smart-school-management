@@ -160,7 +160,7 @@ select $j$[
  {"key":"attendance","label":"الحضور والغياب","group":"التشغيل اليومي","ops":{"read":true},"date":"date","sortable":["date","updated_at"],"filters":["school_id","student_id","status"],
   "events":["attendance.recorded"],
   "fields":[{"k":"id","l":"المعرّف"},{"k":"school_id","l":"المدرسة"},{"k":"student_id","l":"الطالب"},{"k":"date","l":"التاريخ"},{"k":"status","l":"الحالة"},{"k":"late_minutes","l":"دقائق التأخر"},{"k":"first_in_at","l":"وقت الدخول"},{"k":"source","l":"مصدر التسجيل"},{"k":"updated_at","l":"آخر تحديث"}]},
- {"key":"transport","label":"النقل المدرسي","group":"التشغيل اليوم��","ops":{"read":true},"sortable":["starts","updated_at"],"filters":["school_id","student_id","year_id","active"],
+ {"key":"transport","label":"النقل المدرسي","group":"التشغيل اليومي","ops":{"read":true},"sortable":["starts","updated_at"],"filters":["school_id","student_id","year_id","active"],
   "events":["transport.updated"],
   "fields":[{"k":"id","l":"المعرّف"},{"k":"school_id","l":"المدرسة"},{"k":"student_id","l":"الطالب"},{"k":"year_id","l":"العام"},{"k":"term","l":"الفصل"},{"k":"transport_type","l":"نوع الاشتراك"},{"k":"bus_id","l":"الباص"},{"k":"starts","l":"بداية الاشتراك"},{"k":"active","l":"نشط"},{"k":"exempt","l":"معفى"},{"k":"updated_at","l":"آخر تحديث"}]},
  {"key":"timetables","label":"الجداول الدراسية المعتمدة","group":"الشؤون التعليمية","ops":{"read":true},"search":"name","sortable":["name","published_at"],"filters":["school_id","year_id","term_id","is_active"],

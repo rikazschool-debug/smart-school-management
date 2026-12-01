@@ -187,7 +187,7 @@ try {
   const bus = (await admin.from("mt_buses").insert({ org_id: org, school_id: A, code: `BUS-${run % 10000}`, plate: "ا ب ج 1234", odometer: 50000, active: true, created_by: owner.id }).select("id").single());
   if (bus.error) console.log("bus:", bus.error.message);
   const liveB = (await save({ env: "live", direction: "both", scope_type: "central", scopes: { bus_maintenance: { read: true, create: true, fields: ["ref", "bus_id", "odometer"], write_fields: ["school_id", "odometer"] } } })).data as any;
-  const bb = { school_id: A, title: "صوت في المكابح", description: "صوت عند الضغط على المكابح", category_id: bcat, bus_id: bus.data?.id, odometer: 50120 };
+  const bb = { school_id: A, title: "صوت في المكابح", description: "صوت عند ال��غط على المكابح", category_id: bcat, bus_id: bus.data?.id, odometer: 50120 };
   const low = await call(liveB.secret, "POST", ["bus_maintenance"], {}, { ...bb, odometer: 100 }, "idem-bus-0001");
   const bq = await call(liveB.secret, "POST", ["bus_maintenance"], {}, bb, "idem-bus-0002");
   const bap = await owner.c.rpc("api_inbox_decide", { _id: bq.body?.data?.id, _approve: true, _reason: null });

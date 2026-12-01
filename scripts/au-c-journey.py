@@ -19,7 +19,7 @@ async def main():
         await p.goto("http://localhost:8080/app/org-docs", wait_until="domcontentloaded"); await p.wait_for_timeout(6000)
         await p.screenshot(path=f"{D}/1_docs.png")
         await p.get_by_role("button", name="تعديل").first.click(); await p.wait_for_timeout(1200)
-        blk = p.get_by_text("م��ؤول الوثيقة").first
+        blk = p.get_by_text("مسؤول الوثيقة").first
         check("doc form shows responsible block", await blk.count() > 0)
         await p.get_by_role("button", name="تحديد").first.click(); await p.wait_for_timeout(2500)
         await p.screenshot(path=f"{D}/2_doc_pick.png")

@@ -31,7 +31,7 @@ async function school(owner: any, name: string) {
   const S = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(S);
   const ins = async (t: string, v: any) => { const r = await acadClient(t, t === "teachers" ? admin : owner.c, owner.c).from(t).insert(await acadRow(owner.c, t, { ...v, school_id: S })).select().single(); if (r.error) console.log(t, r.error); return r.data; };
   const year = await ins("academic_years", { name: "1448", start_date: "2026-08-20", end_date: "2027-06-10", is_current: true });
-  const stage = await ins("stages", { name: "ثانوي" }); const grade = await ins("grades", { name: "��ول", stage_id: stage.id });
+  const stage = await ins("stages", { name: "ثانوي" }); const grade = await ins("grades", { name: "أول", stage_id: stage.id });
   const sec = await ins("sections", { name: "أ", grade_id: grade.id, year_id: year.id, capacity: 30 });
   const dep = await ins("departments", { name: "العلوم" });
   const subj = await ins("subjects", { name: "فيزياء", department_id: dep.id });

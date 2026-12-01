@@ -89,7 +89,7 @@ try {
   const yes = await act(pr, T, "waiting_requester", null, "نحتاج رقم الطابعة");
   const tp = (await get(tch, T)).data;
   check("12 pause reason stored and visible to the requester; clock paused", !yes.error && tp.ticket.pause_reason === "نحتاج رقم الطابعة" && !!tp.ticket.paused_at, [yes.error, tp.ticket.pause_reason]);
-  check("13 pause reason logged in the timeline", (tp.events as any[]).some((e) => e.action === "waiting_requester" && JSON.stringify(e).includes("نحتاج رقم الطابعة")), tp.events);
+  check("13 pause reason logged in the timeline", (tp.events as any[]).some((e) => e.action === "waiting_requester" && JSON.stringify(e).includes("نح��اج رقم الطابعة")), tp.events);
   await act(pr, T, "in_progress", null);
   const tr2 = (await get(pr, T)).data.ticket;
   check("14 resuming clears the pause and its reason", tr2.pause_reason == null && tr2.paused_at == null, tr2);

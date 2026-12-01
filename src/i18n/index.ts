@@ -50,7 +50,7 @@ function syncHardcodedDir(rtl: boolean): void {
 
 /** يحفظ التفضيل ويغيّر اللغة فورًا. */
 export function setLanguage(l: Lang): void {
-  try { localStorage.setItem(KEY, l); } catch { /* يبقى في الذاكرة ��هذ�� الجلسة */ }
+  try { localStorage.setItem(KEY, l); } catch { /* يبقى في الذاكرة لهذه الجلسة */ }
   setLangMemory(l);
   applyDirection(l);
 }

@@ -35,6 +35,6 @@ it("maps a school's own stage and grade names to the course presets", () => {
   expect(subjectPresetsFor("رياض الأطفال", "KG3")).not.toContain("الفيزياء");
 });
 it("offers no presets for names it cannot place", () => {
-  expect(presetKeys("مرحلة خاصة", "أول")).toBeNull();
+  expect(presetKeys("مرحلة ��اصة", "أول")).toBeNull();
   expect(subjectPresetsFor("الثانوية", "مسار عام")).toEqual([]);
 });
