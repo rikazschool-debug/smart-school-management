@@ -63,7 +63,7 @@
 
 ### 1.4 الأحداث الناتجة عن الإنشاء والتعديل والاعتماد
 
-**سجلات أحداث لكل قسم (append-only)** — مص��ر جاهز لمحرك الأحداث دون تعديل الأقسام:
+**سجلات أحداث لكل قسم (append-only)** — مصدر جاهز لمحرك الأحداث دون تعديل الأقسام:
 `adm_events` (نماذج/طلبات/تكليفات/مناوبات/اجتماعات)، `attendance_events`, `lesson_attendance_events`, `homework_events`, `gradebook_events`, `mt_events`, `mt_bus_events`, `pc_log`, `sf_events`, `hr_events`, `support_events`, `sv_events`, `edu_events`, `edu_program_events`, `gt_events`, `gv_events`, `cv_events`, `ev_log`, `ad_events`, `evt_log`, `health_log`, `perm_log`, `access_audit`, `comm_audit`, `org_section_log`, `wa_webhook_events`.
 
 **Triggers تفاعلية قائمة على الأحداث** (`pg_trigger`):
@@ -213,7 +213,7 @@
 | الشروط المتفرعة | مُقيِّم plpgsql لشجرة JSON بمشغلات محدودة (=, ≠, >, <, in, between, is_empty, contains) على متغيرات من الدليل فقط — لا SQL ديناميكي من المستخدم إطلاقًا |
 | التنفيذ الفوري/المؤجل | `run_at = now()` أو `now() + delay`؛ «فوري» = الدورة التالية |
 | تسلسلي/متوازي | الخطوات مرتبة داخل الوظيفة؛ «متوازي» = وظائف مستقلة بنفس run |
-| Idempotency | `au_outbox.dedupe_key` فريد + `au_jobs.idem_key = rule_version:entity:action:period` فريد + `_notify` يمنع التكرار بـ `dedupe_key` |
+| Idempotency | `au_outbox.dedupe_key` فريد + `au_jobs.idem_key = rule_version:entity:action:period` فريد + `_notify` يم��ع التكرار بـ `dedupe_key` |
 | التزامن | `SKIP LOCKED` + `pg_try_advisory_xact_lock(hash(org))` لمنع تشغيلين متداخلين للمنظمة نفسها |
 | إعادة المحاولة | تأخير أُسّي 1، 5، 30 دقيقة، أقصى 3 محاولات |
 | DLQ | `status='dead'` بعد آخر محاولة + إشعار مدير النظام مرة واحدة يوميًا |

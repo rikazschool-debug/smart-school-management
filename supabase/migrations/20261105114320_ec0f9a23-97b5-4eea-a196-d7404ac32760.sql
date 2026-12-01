@@ -105,7 +105,7 @@ begin
   if not (is_org_owner(_org) and section_enabled(_org,'hr')) then raise exception 'تفعيل امتدادات الموارد البشرية قرار المالك'; end if;
   if _ext not in ('recruit','performance','insurance','housing') then raise exception 'امتداد غير معروف'; end if;
   if _ext in ('performance','insurance','housing') and _on then raise exception 'هذا الامتداد لم يُبنَ بعد في ركاز؛ لا يمكن تفعيله'; end if;
-  if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اكتب سبب القرار'; end if;
+  if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'ا��تب سبب القرار'; end if;
   insert into hr_ext_settings(org_id,ext,enabled,reason,by_user,at) values(_org,_ext,_on,btrim(_reason),auth.uid(),now())
   on conflict (org_id,ext) do update set enabled=_on, reason=btrim(_reason), by_user=auth.uid(), at=now();
   perform _hr_log(_org,'extension',_org,_ext||case when _on then ':on' else ':off' end,null,jsonb_build_object('ext',_ext,'enabled',_on),btrim(_reason));
@@ -132,7 +132,7 @@ begin
   if sc is null or school_org(sc) is distinct from _org then raise exception 'اختر المدرسة'; end if;
   if not _hr_rc_ok(sc,'manage') then raise exception 'غير مصرح بإنشاء احتياج لهذه المدرسة'; end if;
   if length(btrim(coalesce(_p->>'job_title',''))) < 2 then raise exception 'اكتب المسمى الوظيفي'; end if;
-  if length(btrim(coalesce(_p->>'reason',''))) < 3 then raise exception 'اكتب مبر�� الاحتياج'; end if;
+  if length(btrim(coalesce(_p->>'reason',''))) < 3 then raise exception 'اكتب مبرر الاحتياج'; end if;
   if st < 1 or st > 50 then raise exception 'عدد الشواغر بين 1 و50'; end if;
   insert into hr_rc_counters(org_id,n) values(_org,1) on conflict (org_id) do update set n=hr_rc_counters.n+1 returning hr_rc_counters.n into n;
   insert into hr_rc_vacancies(org_id,school_id,ref,job_title,subject,stage,seats,reason,created_by)

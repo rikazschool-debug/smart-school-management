@@ -71,7 +71,7 @@ export const shellEn: Dict = {
   "فروع المجموعة وتفاصيل كل مدرسة.": "The group's branches and each school's details.",
   "ملفات الموظفين وكل خدمات الموارد البشرية.": "Employee files and all HR services.",
   "بياناتك الوظيفية وطلباتك لدى الموارد البشرية.": "Your employment data and HR requests.",
-  "أدوار المستخدمين وصلاحياتهم في ك�� قسم.": "User roles and their permissions in each section.",
+  "أدوار المستخدمين وصلاحياتهم في كل قسم.": "User roles and their permissions in each section.",
   "بوابة النقل المدرسي وصيانة المركبات.": "School transport and vehicle maintenance portal.",
   "سجلات المركبات الأساسية.": "Core vehicle records.",
   // shell

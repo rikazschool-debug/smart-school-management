@@ -6,7 +6,7 @@ alter table public.hr_settings
 
 -- Orgs that already reviewed their days explicitly keep alerts running (their decision is recorded as the activation).
 update public.hr_settings set alerts_active = true, alerts_decided_by = updated_by, alerts_decided_at = updated_at,
-  alerts_decision_reason = 'ترحيل: سبق اعتماد المواعيد قبل فصل التفعيل'
+  alerts_decision_reason = 'ترحيل: سبق اعتماد المواع��د قبل فصل التفعيل'
  where alert_days_reviewed and alerts_decided_at is null;
 
 create or replace function public._hr_settings(_org uuid) returns hr_settings

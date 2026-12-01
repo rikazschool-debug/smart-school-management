@@ -87,7 +87,7 @@ try {
   await owner.c.rpc("pc_settings_save", { _org: org, _vat_rate: 15, _vat_inclusive: false, _require_attachment: true, _block_overdue: true, _low_balance: 300, _rev: me.settings.rev, _reason: "تفعيل الشراء المسبق", _purchase_above: 400, _due_soon: 3 });
   const eBig = await expense(off.c, C, 450, { tax_invoice: true, invoice_no: "PR-1" });
   const sNo = await submitE(off.c, eBig);
-  const pr = await req(off.c, { kind: "purchase", custody_id: C, amount: 600, purpose: "شراء طابعة", supplier: "مورد الطابع��ت" });
+  const pr = await req(off.c, { kind: "purchase", custody_id: C, amount: 600, purpose: "شراء طابعة", supplier: "مورد الطابعات" });
   await act(off.c, pr.data, "submit"); await act(apr.c, pr.data, "approve");
   g = await get(off.c, C);
   const balAfterPr = Number(g.bal.book);

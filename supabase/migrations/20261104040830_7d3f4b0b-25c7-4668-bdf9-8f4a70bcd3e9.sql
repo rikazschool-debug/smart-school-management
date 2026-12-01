@@ -349,7 +349,7 @@ begin
     perform _mt_note(n, n.requested_by, 'استُلم طلبك', 'accept:'||n.rev);
 
   elsif _action = 'decline' then
-    if not is_exec or r.status not in ('assigned','in_progress','scheduled','clarify','returned') then raise exception 'لا يمكن الاعتذار في ه��ه الحالة'; end if;
+    if not is_exec or r.status not in ('assigned','in_progress','scheduled','clarify','returned') then raise exception 'لا يمكن الاعتذار في هذه الحالة'; end if;
     if body is null then raise exception 'سبب الاعتذار مطلوب'; end if;
     update mt_requests set status='awaiting_assign', assignee_id=null, accepted_at=null, rev=rev+1, updated_at=now() where id=_id returning * into n;
     perform _mt_ev(_id,'decline','public',body,jsonb_build_object('assignee',me),null);

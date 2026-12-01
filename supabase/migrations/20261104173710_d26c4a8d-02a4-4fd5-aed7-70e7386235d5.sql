@@ -148,7 +148,7 @@ create or replace function public.hr_employee_list(_org uuid, _school uuid defau
 language plpgsql stable security definer set search_path=public as $$
 declare q text := nullif(btrim(coalesce(_q,'')),'');
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجي�� الدخول'; end if;
   if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
   return coalesce((select jsonb_agg(_hr_emp_json(e, _hr_emp_ok(e.id,'sensitive')) || jsonb_build_object('assignments', _hr_assign_json(e.id,true)) order by e.full_name)
     from hr_employees e
