@@ -87,8 +87,8 @@
 | school_admin | الفعاليات — إعدادات النماذج (`evt_forms`) | school | مستثنى | — | إعداد نماذج |
 | school_admin | الفعاليات — الفعاليات العامة (`evt_general`) | school | مرتبط | `evt.registration.opened` `evt.item.upcoming` `evt.registration.closed` `evt.capacity.full` |  |
 | school_admin | الفعاليات — الرحلات المدرسية (`evt_trips`) | school | مرتبط | `evt.trip.upcoming` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
-| school_admin | البوابة والاستلام (`gate`) | school | بانتظار الربط | `gate.exit.requested` | أحداثه مسجلة أو مرشحة؛ الرب�� في المرحلة الرابعة |
-| school_admin | رعاية الموهوبين (`gifted_care`) | school | مرتبط | `gifted.nomination` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
+| school_admin | البوابة والاستلام (`gate`) | school | بانتظار الربط | `gate.exit.requested` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
+| school_admin | رعاية الموهوبين (`gifted_care`) | school | مرتبط | `gifted.nomination` | أحدا��ه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | school_admin | مجموعات المدرسة (`groups`) | school | مستثنى | — | محادثات جماعية خاصة؛ لا أتمتة على محتواها |
 | school_admin | زيارات أولياء الأمور (`guardian_visits`) | school | بانتظار الربط | `gv.visit.requested` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | school_admin | الصحة المدرسية — الملف الصحي للطلاب (`health`) | school | مرتبط | `health.event.recorded` `health.awareness.upcoming` |  |
@@ -154,8 +154,8 @@
 | عدم تنفيذ واجب (`edu.homework.missed`) | bt_homework | `homework_targets` | scan | بعد الموعد | sensitive | homework+student | hw_tick | مغطى بوظيفة قائمة / ممنوع — لا تنبيه للأسرة في هذه المرحلة — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تسجيل غياب طالب (`att.student.absent`) | attendance | `attendance_days` | trigger | عند الاعتماد | sensitive | student+day | att_tick + إشعار الأسرة القائم | مغطى بوظيفة قائمة / ممنوع — لا تكرار إشعار الأسرة — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تسجيل مخالفة سلوكية (`beh.violation.recorded`) | student_guidance | `edu_records` | trigger | فوري | restricted | record_id | edu_records يُشعر المرشد | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
-| إنشاء طلب استئذان (`gate.exit.requested`) | gate | `gate_movements` | trigger | فوري | sensitive | movement_id | قائم في البوابة | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي ��لمستلم نفسه؛ يبقى ��لمسار الحالي لمنع التكرار |
-| إنشاء طلب صيانة (`mt.request.created`) | maint_school | `mt_requests` | trigger | فوري | normal | request_id | mt_events يُشعر المسؤول | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
+| إنشاء طلب استئذان (`gate.exit.requested`) | gate | `gate_movements` | trigger | فوري | sensitive | movement_id | قائم في البوابة | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
+| إنشاء طلب صيانة (`mt.request.created`) | maint_school | `mt_requests` | trigger | ف��ري | normal | request_id | mt_events يُشعر المسؤول | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تغيير حالة طلب صيانة (`mt.request.status`) | maint_school | `mt_events` | trigger | فوري | normal | request_id+status | قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | طلب صيانة باص (`mt.bus.request`) | maint_bus | `mt_requests` | trigger | فوري | normal | request_id | قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | نشر تعميم (`comm.circular.published`) | circulars | `circulars` | trigger | فوري | normal | circular_id+version | إشعار المستلمين قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |

@@ -348,7 +348,7 @@ create or replace function public._hr_open_json(b hr_open_batches) returns jsonb
 create or replace function public.hr_open_save(_org uuid, _kind text, _p jsonb) returns uuid language plpgsql security definer set search_path=public as $$
 declare c jsonb; nid uuid; ttl text := btrim(coalesce(_p->>'title','')); ref text := btrim(coalesce(_p->>'source_ref','')); srows int; stot numeric;
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception '��لزم تسجيل الدخول'; end if;
   if _kind not in ('leave','advance') then raise exception 'نوع غير معروف'; end if;
   if not _hr_open_gate(_org,_kind, case _kind when 'leave' then 'balances' else 'draft' end) then raise exception 'غير مصرح'; end if;
   if length(ttl) < 3 then raise exception 'اكتب عنوان الدفعة'; end if;

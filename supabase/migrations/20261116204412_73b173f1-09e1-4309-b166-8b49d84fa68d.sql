@@ -33,7 +33,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  'لا درجة ولا مجموع؛ الوقت المجدول والفعلي منفصلان؛ لكل توصية موعد متابعة؛ اطلاع المعلم لا يعني الاعتماد','تقرير زيارة وصفي'),
 ('teacher_ack','اطلاع المعلم وتعقيبه','تسجيل اطلاع المعلم على السجل وتعقيبه دون أن يعني ذلك موافقة','ack',false,
  '{"embedded":true,"create":[],"approve":"none","sections":[{"title":"الاطلاع","fields":[{"key":"ack","label":"اطلعت","type":"text"},{"key":"comment","label":"التعقيب","type":"textarea"}]}]}',
- '{"create":"المعلم صاحب السجل من داخل السجل نفسه","approve":"لا يوجد","view":"المشرف والمدير"}',
+ '{"create":"��لم��لم صاحب السجل من داخل السجل نفسه","approve":"لا يوجد","view":"المشرف والمدير"}',
  'الاطلاع لا يغيّر حالة الاعتماد','اطلاع وتعقيب داخل السجل'),
 ('work_review','مراجعة عمل المعلم','ملاحظة المشرف على عمل من أعمال المعلم مع طلب استكمال عند الحاجة','review',false,
  '{"teacher":true,"create":["supervisor"],"approve":"none","sections":[
@@ -74,7 +74,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
   {"title":"قياس التعلم","fields":[{"key":"program_ref","label":"البرنامج","type":"text","required":true},{"key":"tool","label":"أداة القياس","type":"text","required":true},{"key":"pre","label":"النتيجة قبل","type":"number"},{"key":"post","label":"النتيجة بعد","type":"number"}]},
   {"title":"التطبيق","fields":[{"key":"application","label":"التطبيق في الصف","type":"select","required":true,"options":["طُبّق","طُبّق جزئيًا","لم يُطبّق","لم يُتابع بعد"]},{"key":"application_note","label":"ملاحظة التطبيق","type":"textarea"}]},
   {"title":"الأثر","fields":[{"key":"impact","label":"الأثر","type":"select","required":true,"options":["لم يُقس بعد","لم يتحقق","تحقق جزئيًا","تحقق"]},{"key":"impact_evidence","label":"دليل الأثر","type":"textarea","required":true,"when":{"field":"impact","in":["تحقق","تحقق جزئيًا"]}}]}]}',
- '{"create":"ا��مشرف","approve":"المدير","view":"المعلم","export":"المدير"}',
+ '{"create":"المشرف","approve":"المدير","view":"المعلم","export":"المدير"}',
  'التعلم والتطبيق والأثر ثلاث قيم منفصلة','سجل أثر'),
 ('action_close','متابعة الإجراء وإغلاقه','متابعة إجراء حتى إغلاقه بشاهد','action',false,
  '{"create":["supervisor","principal"],"approve":"principal","sections":[

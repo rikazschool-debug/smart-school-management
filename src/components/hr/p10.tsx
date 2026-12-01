@@ -205,7 +205,7 @@ export function OpeningBalances({ org, kind }: { org: string; kind: "leave" | "a
   });
   const act = useMutation({
     mutationFn: async ({ b, a }: { b: Batch; a: "approve" | "cancel" }) => {
-      if (a === "approve") { if (!(await ask(tr("p10.113", { title: b.title, row_count: b.row_count }), { ok: tr("p10.30") }))) throw new Error("أُلغي"); return rpc("hr_open_approve", { _id: b.id, _rev: b.rev }); }
+      if (a === "approve") { if (!(await ask(tr("p10.113", { title: b.title, row_count: b.row_count }), { ok: tr("p10.30") }))) throw new Error("أُلغ��"); return rpc("hr_open_approve", { _id: b.id, _rev: b.rev }); }
       const r = await askText(tr("p10.114"), { required: true, ok: tr("p10.115") }); if (!r) throw new Error("أُلغي");
       return rpc("hr_open_cancel", { _id: b.id, _rev: b.rev, _reason: r });
     },

@@ -113,7 +113,7 @@ try {
   const dupSt = await req(off.c, { kind: "settlement", custody_id: C, purpose: "مكرر" });
   await act(off.c, st1.data, "submit");
   g = await get(off.c, C);
-  const noTopupNow = await req(off.c, { kind: "topup", custody_id: C, amount: 10, purpose: "أثناء التسوية" });
+  const noTopupNow = await req(off.c, { kind: "topup", custody_id: C, amount: 10, purpose: "أثناء ا��تس��ية" });
   const early = await act(apr.c, st1.data, "approve"); // approves the pending invoice with the sheet: book 980 - 100 = 880
   g = await get(apr.c, C);
   const close1 = await apr.c.rpc("pc_custody_close", { _id: C, _rev: g.rev, _reason: "إغلاق" });

@@ -85,7 +85,7 @@ try {
   check("vice assigns tag without record edit", !(await vp.c.rpc("pp_tag_set", { _kind: "student", _id: kid, _tag: tag, _on: true })).error);
   check("tag grant cannot manage dictionary", !!(await vp.c.rpc("pp_tag_save", { _org: org, _id: null, _name: "غير مسموح", _color: "green", _kinds: ["student"], _active: true })).error);
   check("tag branch isolation", !!(await vp.c.rpc("pp_tag_set", { _kind: "student", _id: foreign, _tag: tag, _on: true })).error);
-  must(await owner.c.rpc("perm_override_set", { _org: org, _user: vp.id, _section: "people_family", _action: "place", _effect: "deny", _scope: null, _reason: "تجربة المنع" }));
+  must(await owner.c.rpc("perm_override_set", { _org: org, _user: vp.id, _section: "people_family", _action: "place", _effect: "deny", _scope: null, _reason: "تج��بة المنع" }));
   check("explicit deny defeats role", !!(await place(vp.c, kid, s1)).error);
   const direct = await vp.c.from("enrollments").insert({ school_id: a, student_id: kid, section_id: s1, year_id: year });
   check("direct enrollment insert also refused after deny", !!direct.error);

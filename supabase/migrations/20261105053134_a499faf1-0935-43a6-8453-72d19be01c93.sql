@@ -211,7 +211,7 @@ begin
   if r.status='pending_manager' then
     select user_id into mu from hr_employees where id=r.manager_emp;
     perform _notify(mu, _hr_emp_school(r.employee_id), 'hr', 'طلب إجازة من فريقك بانتظار قرارك', (select full_name from hr_employees where id=r.employee_id), '/app/team-leave?r=' || r.id, _key);
-  elsif r.status='pending_hr' then perform _hr_lv_notify_hr(r, 'طلب إجازة بانتظار اعتماد الموارد البشرية', _key);
+  elsif r.status='pending_hr' then perform _hr_lv_notify_hr(r, 'طلب إجازة ��ان��ظار اعتماد الموارد البشرية', _key);
   end if;
 end $$;
 

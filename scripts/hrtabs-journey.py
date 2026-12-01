@@ -97,7 +97,7 @@ async def main():
         await p.fill("#hr-full_name", "موظف مكرر للتجربة")
         await tab(p, 1); await p.fill("#hr-national_id", nid)
         await tab(p, 2); await p.select_option("#hr-sch", index=1); await p.fill("#hr-employee_no", eno)
-        await tab(p, 5); await p.select_option("#hp-pay_method", "تحويل ��نكي")
+        await tab(p, 5); await p.select_option("#hp-pay_method", "تحويل بنكي")
         check("intermediary frozen for bank transfer", await p.locator("#hp-mid_name").is_disabled())
         await tab(p, 6); await p.get_by_role("radio", name="ربط بحساب موجود").click()
         await tab(p, 7); await p.wait_for_timeout(2000)

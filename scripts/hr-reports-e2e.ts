@@ -49,7 +49,7 @@ try {
   const o1 = (await owner.c.rpc("hr_report", { _org: org, _key: "R01", _f: {}, _mode: "view" })).data;
   check("owner R01: both schools, full national id", o1.count === 2 && o1.rows.some((r: any[]) => r[6] === "1234567890"), o1.rows);
   const b1 = (await br.c.rpc("hr_report", { _org: org, _key: "R01", _f: {}, _mode: "view" })).data;
-  check("branch viewer R01: own school only, national id masked", b1.count === 1 && b1.rows[0][1] === "موظف أ" && b1.rows[0][6] === "••••90", b1.rows);
+  check("branch viewer R01: own school only, national id masked", b1.count === 1 && b1.rows[0][1] === "موظف أ" && b1.rows[0][6] === "��•••90", b1.rows);
   const bTamper = (await br.c.rpc("hr_report", { _org: org, _key: "R01", _f: { school: B }, _mode: "view" })).data;
   check("switching the filter to another branch returns nothing", bTamper.count === 0, bTamper.rows);
   const b2 = (await br.c.rpc("hr_report", { _org: org, _key: "R02", _f: {}, _mode: "view" })).data;

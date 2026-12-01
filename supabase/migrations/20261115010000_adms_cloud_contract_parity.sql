@@ -428,7 +428,7 @@ language plpgsql security definer set search_path = public as $$
 declare nid uuid;
 begin
   if not _adms_ok(_org) then raise exception 'غير مصرح'; end if;
-  if nullif(btrim(coalesce(_name, '')), '') is null or length(btrim(_name)) > 160 then raise exception 'اس�� الموقع الإداري مطلوب'; end if;
+  if nullif(btrim(coalesce(_name, '')), '') is null or length(btrim(_name)) > 160 then raise exception 'اسم الموقع الإداري مطلوب'; end if;
   if _id is null then
     insert into adms_admin_sites(org_id, name, created_by) values (_org, btrim(_name), auth.uid()) returning id into nid;
   else
