@@ -22,7 +22,7 @@ async function user(tag: string) {
 const orgs: string[] = [];
 try {
   const owner = await user("owner"), t = await user("t"), inv = await user("inv"), stu = await user("stu");
-  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة الأ��ان", _school_name: "فرع" })).data; orgs.push(org);
+  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة الأمان", _school_name: "فرع" })).data; orgs.push(org);
   const S = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(S);
   for (const [u, r] of [[t, "teacher"], [inv, "teacher"], [stu, "student"]] as const) { const x = await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: S, role: r }); if (x.error) throw x.error; }
 

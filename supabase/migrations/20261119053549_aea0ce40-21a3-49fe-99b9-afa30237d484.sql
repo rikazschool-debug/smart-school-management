@@ -100,7 +100,7 @@ declare c record; begin
   select * into c from circulars where id=_id for update;
   if c is null or not _can_circ_scope(c.org_id, c.scope, c.school_id) then raise exception 'غير مصرح'; end if;
   if _fp is null or _fp is distinct from private.circ_fp(_circ_targets(c.org_id, c.scope, c.school_id, c.target_schools), c.audience) then
-    raise exception 'تغيّر المستلمون منذ المعاينة؛ أعد المعاينة قبل النشر';
+    raise exception 'تغيّر المستلمون منذ المعاينة�� أعد المعاينة قبل النشر';
   end if;
   return public.publish_circular(_id);
 end $$;

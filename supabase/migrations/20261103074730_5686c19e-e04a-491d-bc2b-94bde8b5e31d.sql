@@ -173,7 +173,7 @@ declare t support_tickets; mgr boolean; me boolean; to_s text; days int; d jsonb
   if _action='assign' then
     perform _support_notify_one(t.assignee, t, 'أُسندت إليك تذكرة دعم', '/app/support?t=' || t.id, 'assign:' || t.id || ':' || t.rev);
   elsif _action='transfer' then
-    perform _support_notify(t, true, 'support', 'حُوّلت إلى فرعكم تذكرة دعم', 'transfer:' || t.rev);
+    perform _support_notify(t, true, 'support', 'حُوّ��ت إلى فرعكم تذكرة دعم', 'transfer:' || t.rev);
     perform _support_notify(t, false, 'support', 'حُوّلت تذكرتك إلى فرع آخر', 'transfer:' || t.rev);
   elsif _action in ('resolve','waiting_requester') or (_action in ('reopen','cancel','claim') and not me) then
     perform _support_notify(t, false, 'support', case _action when 'resolve' then 'تم حل تذكرتك' when 'waiting_requester' then 'مطلوب معلومات منك' when 'reopen' then 'أُعيد فتح تذكرتك' when 'claim' then 'استُلمت تذكرتك' else 'أُلغيت تذكرتك' end, _action || ':' || t.rev);

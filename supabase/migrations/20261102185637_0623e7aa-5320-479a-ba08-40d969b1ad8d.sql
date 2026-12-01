@@ -95,7 +95,7 @@ declare tt record; co record; per record; te record; days int[]; ref date; c rec
   if not (_day = any(coalesce(days,'{0,1,2,3,4}'))) then return 'اليوم ' || dn[_day+1] || ' ليس يوم دراسة'; end if;
   select * into co from courses where id=_course;
   if co.id is null or co.school_id <> tt.school_id or co.year_id <> tt.year_id then return 'المقرر لا يتبع سنة هذا الجدول'; end if;
-  if co.term_id is not null and tt.term_id is not null and co.term_id <> tt.term_id then return 'المقرر لا ي��بع الفصل الدراسي لهذا الجدول'; end if;
+  if co.term_id is not null and tt.term_id is not null and co.term_id <> tt.term_id then return 'المقرر لا يتبع الفصل الدراسي لهذا الجدول'; end if;
   select * into te from teachers where id=_teacher;
   if te.id is null or te.school_id <> tt.school_id then return 'المعلم لا يتبع المدرسة'; end if;
   if te.status <> 'active' then return 'المعلم ' || te.full_name || ' غير نشط'; end if;

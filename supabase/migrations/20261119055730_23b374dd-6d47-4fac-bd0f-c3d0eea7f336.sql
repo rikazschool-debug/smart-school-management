@@ -48,7 +48,7 @@ begin
     if nullif(btrim(coalesce(_p->>'iqama_profession','')),'') is not null and
        (case when _mode='fill' then coalesce(p.id_type,nullif(btrim(_p->>'id_type'),''))
              when _p ? 'id_type' then nullif(btrim(_p->>'id_type'),'') else p.id_type end) is distinct from 'resident' then
-      raise exception 'المهنة في الإقامة ��تاحة لهوية المقيم فقط';
+      raise exception 'المهنة في الإقامة متاحة لهوية المقيم فقط';
     end if;
   end if;
   foreach k in array prof loop

@@ -99,7 +99,7 @@ returns integer language plpgsql security definer set search_path = public as $$
 declare c record; n int; r record; tg uuid[]; begin
   select * into c from circulars where id=_id for update;
   if c is null or not _can_circ_scope(c.org_id, c.scope, c.school_id) then raise exception 'غير مصرح'; end if;
-  if c.status<>'draft' then raise exception 'التعميم منشور مسبقًا'; end if;
+  if c.status<>'draft' then raise exception 'التعميم ��نشور مسبقًا'; end if;
   tg := _circ_targets(c.org_id, c.scope, c.school_id, c.target_schools);
   insert into circular_recipients(circular_id, user_id, first_version, ack_required_version, school_id, roles, added_reason, added_by)
     select _id, a.user_id, 1, case when c.requires_ack then 1 else null end, a.school_id,

@@ -439,7 +439,7 @@ $post_school = $_POST['school'] ?? '';
 
 <!-- ══════════════════════════════════════════════════════
      SUCCESS MODAL
-═════════════���════════════════════════════════════════ -->
+══════════════════════════════════════════════════════ -->
 <div id="reg-success-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" dir="rtl"
      style="display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;padding:16px;">
   <!-- Backdrop -->

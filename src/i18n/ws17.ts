@@ -288,7 +288,7 @@ const ar: Dict = {
   "hr.atb.sourcesDesc": "الجوال معطّل افتراضيًا. أجهزة ZKTeco (وضع ADMS) تتصل عبر برنامج الربط، ويُنقل الحضور والانصراف فقط بلا قوالب بصمة أو وجه.",
   "hr.atb.sourcesTitle": "مصادر التسجيل",
   "hr.atb.startLbl": "البداية",
-  "hr.atb.statLine": "حاضر {present} · متأخر {late} · غائب {absent} · ناقص {incomplete} · إجازة {leave} �� معذور {excused} · تأخير {lateMin}د · عمل {worked}",
+  "hr.atb.statLine": "حاضر {present} · متأخر {late} · غائب {absent} · ناقص {incomplete} · إجازة {leave} · معذور {excused} · تأخير {lateMin}د · عمل {worked}",
   "hr.atb.suspendedBadge": "موقوفة",
   "hr.atb.tab.corrections": "التصحيحات",
   "hr.atb.tab.day": "اليوم",

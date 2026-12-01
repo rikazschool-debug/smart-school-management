@@ -174,7 +174,7 @@ async function main() {
   check("teacher plan cannot be shared", !!(await owner.c.rpc("edu_save", { _school: S, _id: null, _rev: null, _p: { kind: "teacher_plan", title: "خطة معلم", category: "planning", teacher_id: te1.id, status: "draft", shared: true, goals: [], plan: {} } })).error);
 
   // ---- stage 5: teacher improvement plans (supervisor-owned)
-  const sup = await user("sup", "مشرف ت��بوي"); const sup2 = await user("sup2", "مشرف آخر");
+  const sup = await user("sup", "مشرف تربوي"); const sup2 = await user("sup2", "مشرف آخر");
   for (const u of [sup, sup2]) await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: S, role: "supervisor" });
   await admin.from("supervisor_teachers").insert({ school_id: S, supervisor_user_id: sup.id, teacher_id: te1.id });
   const TP = (x: any = {}) => ({ kind: "teacher_plan", title: "خطة تحسين", category: "assessment", teacher_id: te1.id, status: "draft", goals: [], plan: {}, ...x });

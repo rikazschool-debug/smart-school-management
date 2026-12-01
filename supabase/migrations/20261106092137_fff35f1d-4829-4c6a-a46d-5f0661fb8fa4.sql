@@ -123,7 +123,7 @@ begin
   if length(rs) > 500 then raise exception 'السبب أطول من المسموح'; end if;
   rg := _hr_pm_range(k, df, dt, tf, tt);
   if exists(select 1 from hr_perm_requests r where r.employee_id=_emp and r.id is distinct from _except and r.status in ('pending_manager','pending_hr','approved')
-            and _hr_pm_range(r.kind, r.date_from, r.date_to, r.time_from, r.time_to) && rg) then raise exception 'يتداخل مع استئذان آخر لك'; end if;
+            and _hr_pm_range(r.kind, r.date_from, r.date_to, r.time_from, r.time_to) && rg) then raise exception 'يتداخل مع استئذان ��خر لك'; end if;
   if exists(select 1 from hr_leave_requests l where l.employee_id=_emp and l.status in ('pending_manager','pending_hr','approved')
             and l.start_date <= dt and coalesce(l.actual_end, l.end_date) >= df) then raise exception 'يتداخل مع إجازة لك في الفترة نفسها'; end if;
   mins := case when k in ('late_arrival','out_return','mission') then (extract(epoch from (upper(rg) - lower(rg))) / 60)::int end;
@@ -304,7 +304,7 @@ begin
       begin am := round(nullif(x->>'amount','')::numeric,2); rm := round(nullif(x->>'remaining','')::numeric,2); ia := round(nullif(x->>'installment_amount','')::numeric,2);
         sm := _hr_month(x->>'start_month'); exception when others then sm := null; end;
       if am is null or am <= 0 then errs := errs || 'مبلغ السلفة الأصلي غير صحيح'; end if;
-      if rm is null or rm <= 0 then errs := errs || 'الرصيد المتبقي غير صحيح';
+      if rm is null or rm <= 0 then errs := errs || 'الرصيد المتبقي ��ير صحيح';
       elsif am is not null and rm > am then errs := errs || 'المتبقي أكبر من مبلغ السلفة'; end if;
       if ia is null or ia <= 0 then errs := errs || 'قيمة القسط غير صحيحة'; end if;
       if sm is null then errs := errs || 'شهر بداية الاستقطاع غير صحيح'; elsif sm < cm then errs := errs || 'شهر بداية الاستقطاع مضى'; end if;

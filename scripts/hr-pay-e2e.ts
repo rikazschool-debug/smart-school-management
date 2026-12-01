@@ -178,7 +178,7 @@ try {
   check("posting confirmed with reference (payment still pending)", !pst.error && r.posting_status === "posted" && r.payment_status === "pending_link", [pst.error, r.posting_status]);
   const pay = await fin.c.rpc("hr_pay_run_act", { _id: R, _rev: r.rev, _action: "pay", _ref: "PAY-TEST-01", _reason: null }); r = (await fin.c.rpc("hr_pay_run_get", { _id: R })).data;
   check("payment confirmed with reference", !pay.error && r.payment_status === "paid" && r.payment_ref === "PAY-TEST-01", pay.error);
-  const cD = await mapr.c.rpc("hr_decision_act", { _id: D1, _rev: 2, _action: "cancel", _reason: "خ��أ" }); check("decision used in approved run cannot be cancelled", has(cD, "معاكس"), cD.error);
+  const cD = await mapr.c.rpc("hr_decision_act", { _id: D1, _rev: 2, _action: "cancel", _reason: "خطأ" }); check("decision used in approved run cannot be cancelled", has(cD, "معاكس"), cD.error);
   const lnk = await owner.c.rpc("hr_pay_settings_save", { _org: org, _p: { finance_link: "", unpaid_leave_types: [], day_divisor: null } });
   const R2 = (await hr.c.rpc("hr_pay_run_create", { _org: org, _month: ym(new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth() + 2, 1))) })).data;
   check("next month: monthly deduction continues", !lnk.error && !!R2);

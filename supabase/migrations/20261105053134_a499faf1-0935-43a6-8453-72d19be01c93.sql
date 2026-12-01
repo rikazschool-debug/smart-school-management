@@ -175,7 +175,7 @@ begin
   if p.id is null then raise exception 'لا توجد سياسة سارية لهذا النوع في تاريخ البداية؛ تضبطها الموارد البشرية'; end if;
   d := _hr_lv_days(e.org_id, _from, _to, p.count_mode);
   if d <= 0 then raise exception 'لا توجد أيام عمل ضمن الفترة'; end if;
-  if p.max_days is not null and d > p.max_days then raise exception 'المدة (% يوم) أكبر من الحد الأعلى للطلب في السياسة (% يوم)', d, p.max_days; end if;
+  if p.max_days is not null and d > p.max_days then raise exception 'المدة (% ��وم) أكبر من الحد الأعلى للطلب في السياسة (% يوم)', d, p.max_days; end if;
   if exists(select 1 from hr_leave_requests r where r.employee_id=_emp and r.id is distinct from _self and r.id is distinct from _parent
       and r.status in ('pending_manager','pending_hr','returned','approved')
       and daterange(r.start_date, coalesce(r.actual_end, r.end_date), '[]') && daterange(_from,_to,'[]')) then

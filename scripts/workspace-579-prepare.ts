@@ -31,7 +31,7 @@ check('live view-only attendance correction denied by year guard',blocked.error?
 must(await level('edit'),'edit grant');
 const correction=must(await principal.rpc('request_attendance_correction',{_day:day,_new_status:'absent',_new_late:0,_reason:'اختبار السماح بالتعديل'}),'edit correction');
 must(await level('view'),'downgrade');
-const decision=await principal.rpc('decide_attendance_correction',{_id:correction,_approve:false,_note:'اختبار تخ��يض المنح'});
+const decision=await principal.rpc('decide_attendance_correction',{_id:correction,_approve:false,_note:'اختبار تخفيض المنح'});
 check('live downgrade blocks pending correction decision',decision.error?.code==='42501');
 must(await owner.rpc('decide_attendance_correction',{_id:correction,_approve:false,_note:'إغلاق طلب اختباري'}),'owner close correction');
 // Before placement or new-year fee setup: one imported student, zero obligations.
