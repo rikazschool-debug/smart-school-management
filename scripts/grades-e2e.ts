@@ -122,7 +122,7 @@ try {
   check("submit blocked while cells are not entered", !!sub1.error && /غير مرصودة/.test(sub1.error.message), sub1.error?.message);
   await te.c.rpc("gb_set_entries", { _gb: G, _rows: [{ student_id: s3.id, item_id: iExam, status: "score", score: 80 }] });
   sh = (await te.c.rpc("gb_sheet", { _gb: G })).data;
-  check("exempt item redistributes declared weight: 80/100×70 ×100/70 = 80", Number(tot(s3.id)) === 80, tot(s3.id));
+  check("exempt item redistributes declared weight: 80/100��70 ×100/70 = 80", Number(tot(s3.id)) === 80, tot(s3.id));
 
   // ---- 5. homework link (published grades only) ----
   const hw = await admin.from("homework").insert({ school_id: A, course_id: cMath.id, section_id: secA.id, year_id: year.id, title: "واجب 1", due_at: new Date().toISOString(), max_score: 10, status: "published", created_by: te.id }).select().single();

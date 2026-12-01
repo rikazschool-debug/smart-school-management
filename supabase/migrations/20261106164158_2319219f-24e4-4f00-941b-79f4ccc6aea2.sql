@@ -190,7 +190,7 @@ declare t support_tickets; nm text; begin
     if t.status in ('closed','cancelled') then raise exception 'التذكرة مغلقة'; end if;
     if _user=t.requester then raise exception 'مقدم الطلب يطّلع على تذكرته أصلًا'; end if;
     if _user is not distinct from t.assignee then raise exception 'المسؤول عن المعالجة ليس متابعًا'; end if;
-    if not _support_staff_live(t, _user) then raise exception 'المتابع يجب أن يكون موظفًا نشطًا ف�� فرع التذكرة'; end if;
+    if not _support_staff_live(t, _user) then raise exception 'المتابع يجب أن يكون موظفًا نشطًا في فرع التذكرة'; end if;
     if exists(select 1 from support_followers f where f.ticket_id=_ticket and f.user_id=_user) then return; end if;
     insert into support_followers(ticket_id, user_id, added_by) values (_ticket, _user, auth.uid());
     update support_tickets set rev=rev+1, updated_at=now() where id=_ticket;
@@ -213,7 +213,7 @@ declare t support_tickets; u uuid; ttl text; begin
   if t.id is null or t.scope<>'school' then return new; end if;
   ttl := case new.action when 'reply' then 'رد جديد على تذكرة تتابعها' when 'resolve' then 'حُلّت تذكرة تتابعها' when 'close' then 'أُغلقت تذكرة تتابعها'
     when 'confirm' then 'أُغلقت تذكرة تتابعها' when 'reopen' then 'أُعيد فتح تذكرة تتابعها' when 'cancel' then 'أُلغيت تذكرة تتابعها'
-    when 'transfer' then 'حُوّلت تذكرة تتابعها إلى فرع آخر' when 'assign' then 'تغيّر المسؤول عن تذكرة تتابعها' else 'تغيّرت حالة تذكرة تتابعها' end;
+    when 'transfer' then 'حُوّلت تذكرة تتابعها إلى فرع آخر' when 'assign' then 'تغيّر المسؤول عن تذكرة تتابعها' else 'تغيّرت حالة ��ذكرة تتابعها' end;
   for u in select f.user_id from support_followers f where f.ticket_id=t.id loop
     if _support_staff_live(t, u) then
       perform _support_notify_one(u, t, ttl, '/app/support?t=' || t.id, 'sfollow:' || new.id || ':' || u);

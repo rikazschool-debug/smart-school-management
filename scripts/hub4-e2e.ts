@@ -42,7 +42,7 @@ check("7 person matching group + picked counted once", n2 === 1);
 const T = { schools: [S1], categories: ["teacher"], departments: [], mode: "all", users: [] };
 const np = (await owner.rpc("bc_preview", { _org: org, _t: T })).data as any;
 check("8 notice preview one school = 2 teachers", np?.count === 2, np);
-const nd = (await owner.rpc("bc_save", { _org: org, _id: null, _p: { title: "إشعار مدرسة واحدة", body: "نص الإشعار", target: T }, _client: crypto.randomUUID() })).data as any;
+const nd = (await owner.rpc("bc_save", { _org: org, _id: null, _p: { title: "إشعار مدرسة وا��دة", body: "نص الإشعار", target: T }, _client: crypto.randomUUID() })).data as any;
 const ns = await owner.rpc("bc_send", { _id: nd.id, _rev: nd.rev, _fingerprint: np.fingerprint });
 check("9 notice sent once to S1 teachers only", !ns.error && (ns.data as any)?.count === 2, ns.error);
 

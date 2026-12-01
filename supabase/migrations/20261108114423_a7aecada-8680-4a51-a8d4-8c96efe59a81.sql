@@ -268,7 +268,7 @@ create or replace function public.pp_card(_kind text, _id uuid) returns jsonb
 language plpgsql stable security definer set search_path to 'public' as $$
 declare r record; me uuid := auth.uid(); own boolean; vis uuid[]; nv boolean; ev jsonb := '[]'; j jsonb;
 begin
-  if not _pp_ok(_kind,_id,'view') then raise exception 'ليست لديك صلاحية لهذا الإجراء'; end if;
+  if not _pp_ok(_kind,_id,'view') then raise exception 'ليست لديك صلاحية لهذا ال��جراء'; end if;
   select * into r from _pp_rec(_kind,_id);
   own := is_org_owner(r.org);
   vis := case when own then r.schools else array(select s from unnest(r.schools) s where perm_allows(s,'people','view')) end;

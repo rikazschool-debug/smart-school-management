@@ -304,7 +304,7 @@ declare a sv5_measures; b sv5_measures; why text[]:='{}'; warn text[]:='{}'; sa 
  a:=private._sv5_get(_a,false); b:=private._sv5_get(_b,false);
  if a.id=b.id then raise exception 'اختر مقياسين مختلفين'; end if;
  if a.subject_id<>b.subject_id then why:=why||'المادة مختلفة'; end if;
- if a.scale_max<>b.scale_max then why:=why||format('سلم الدرجات مختلف (%s مقابل %s)',a.scale_max,b.scale_max); end if;
+ if a.scale_max<>b.scale_max then why:=why||format('سلم الدرجات مختلف (%s مقاب�� %s)',a.scale_max,b.scale_max); end if;
  if (a.kind=any(std) or b.kind=any(std)) and a.kind<>b.kind then why:=why||'نوع القياس مختلف (اختبار وطني/معياري مقابل اختبار آخر)'; end if;
  if a.grade_id<>b.grade_id then warn:=warn||'الصف مختلف: الفئة ليست نفسها'; end if;
  if a.kind<>b.kind and not (a.kind=any(std) or b.kind=any(std)) then warn:=warn||'نوعا الاختبار مختلفان؛ تأكد أن الأداتين تقيسان المحتوى نفسه'; end if;

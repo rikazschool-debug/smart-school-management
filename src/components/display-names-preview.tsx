@@ -17,7 +17,7 @@ export function DisplayNamesPreview({ org }: { org: string }) {
   const q = useQuery({ queryKey: ["dn-preview", org], enabled: open, queryFn: () => rpc<Pv>("people_dn_preview", { _org: org }) });
   const apply = useMutation({
     mutationFn: () => rpc<{ applied: number; skipped: number }>("people_dn_apply", { _org: org }),
-    onSuccess: (r) => { toast.success(`طُبّق ${r.applied} اسمًا، وتُرك ${r.skipped} للمراجعة`); qc.invalidateQueries({ queryKey: ["dn-preview", org] }); },
+    onSuccess: (r) => { toast.success(`��ُب��ق ${r.applied} اسمًا، وتُرك ${r.skipped} للمراجعة`); qc.invalidateQueries({ queryKey: ["dn-preview", org] }); },
     onError: (e) => toast.error(arabicError(e)),
   });
   return (

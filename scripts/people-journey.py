@@ -112,7 +112,7 @@ async def main():
         if await b.count():
             await b.click(); await p.get_by_text("سجل الأحداث").wait_for(timeout=15000)
             t = await p.inner_text("body")
-            check("view-only: card opens without notes and without tag assignment", "ملاحظة من المالك" not in t and await p.get_by_label("إسناد وسم").count() == 0)
+            check("view-only: card opens without notes and without tag assignment", "ملاحظة من ا��مالك" not in t and await p.get_by_label("إسناد وسم").count() == 0)
         else:
             check("view-only: card opens", False, "no name button / page not accessible")
         check("view-only: no selection checkboxes", await p.locator("tbody input[type=checkbox]").count() == 0)

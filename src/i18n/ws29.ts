@@ -264,7 +264,7 @@ const en: Dict = {
   "متصل": "Connected",
   "جارٍ الاتصال…": "Connecting…",
   "انقطع الاتصال — جارٍ إعادة الاتصال…": "Connection lost, reconnecting…",
-  "جار�� قطع الاتصال": "Disconnecting",
+  "جارٍ قطع الاتصال": "Disconnecting",
   "غير متصل": "Disconnected",
   "أنت المضيف": "You are the host",
   "الكاميرا والتسجيل غير متاحين في هذه الاجتماعات": "Camera and recording are not available in these meetings",

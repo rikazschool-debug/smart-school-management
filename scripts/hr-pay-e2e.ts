@@ -65,7 +65,7 @@ try {
   const empSelf = await emp.c.rpc("hr_decision_list", { _org: org, _f: {} }); check("employee cannot list staff decisions", has(empSelf, "غير مصرح"), empSelf.error);
 
   // ---- advances: self request → approve → pending link → paid with ref (synthetic link)
-  const AV = (await emp.c.rpc("hr_advance_request", { _org: org, _p: { amount: 1000, installments: 3, start_month: M0, reason: "ظرف طارئ" } })).data;
+  const AV = (await emp.c.rpc("hr_advance_request", { _org: org, _p: { amount: 1000, installments: 3, start_month: M0, reason: "ظرف طار��" } })).data;
   const dup = await emp.c.rpc("hr_advance_request", { _org: org, _p: { amount: 200, installments: 1, start_month: M0, reason: "أخرى" } }); check("one pending advance at a time", has(dup, "معلق"), dup.error);
   const sa = await emp.c.rpc("hr_advance_act", { _id: AV, _rev: 1, _action: "approve", _reason: null, _ref: null }); check("employee cannot approve own advance", !!sa.error, sa.error);
   const ap = await mapr.c.rpc("hr_advance_act", { _id: AV, _rev: 1, _action: "approve", _reason: null, _ref: null }); check("approver approves advance", !ap.error, ap.error);

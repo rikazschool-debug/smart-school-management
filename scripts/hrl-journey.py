@@ -20,7 +20,7 @@ const org = '{F['org']}'; const S = {json.dumps(F['schools'])};
 sfx = str(int(time.time()))[-7:]
 NEWPW = "Hr-" + secrets.token_urlsafe(18)
 nid = lambda n: f"1{sfx}{n:02d}"; ph = lambda n: f"05{sfx}{n}"
-SCH = ["مدارس الأفق - بنين", "مدارس الأفق - بنات", "م��ارس النخبة", "مدارس الروّاد"]
+SCH = ["مدارس الأفق - بنين", "مدارس الأفق - بنات", "مدارس النخبة", "مدارس الروّاد"]
 FAHD = db("const r=(await a.from('teachers').select('id,phone,user_id').like('phone','%536649779')).data; console.log(JSON.stringify(r))")
 seed = db(f"""const u=(await a.auth.admin.createUser({{email:'hrl-exist-{sfx}@rikaz.test',email_confirm:true,user_metadata:{{full_name:'معلم موجود'}}}})).data.user.id;
 await a.from('profiles').upsert({{id:u,full_name:'معلم موجود'}});

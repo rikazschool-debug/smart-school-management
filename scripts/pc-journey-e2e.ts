@@ -77,7 +77,7 @@ try {
   const g1b = await eget(apr.c, E1);
   const log = (g1b.log ?? []) as any[];
   check("4 reviewer edits amount/supplier with reason; VAT recalculated; officer/outsider/no-reason refused; logged and notified",
-    !!selfEdit.error && !!noReason.error && !!outsider.error && !ed.error && Number(g1b.total) === 4100 && g1b.supplier === "مورد أ المع��ل" && log.some((l) => l.action === "review_edit") && (await notes(off.id, `pc-e-edit:${E1}%`)) === 1,
+    !!selfEdit.error && !!noReason.error && !!outsider.error && !ed.error && Number(g1b.total) === 4100 && g1b.supplier === "مورد أ المعدل" && log.some((l) => l.action === "review_edit") && (await notes(off.id, `pc-e-edit:${E1}%`)) === 1,
     [selfEdit.error?.message, noReason.error?.message, outsider.error?.message, ed.error, g1b.total, g1b.supplier]);
 
   // 5 one settlement approval decides the whole sheet (all submitted invoices approved together)
