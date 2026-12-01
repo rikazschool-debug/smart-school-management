@@ -351,7 +351,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 - حد: كل المدارس بتوقيت الرياض؛ لا يوجد حقل منطقة زمنية لكل مدرسة (ينتظر قرار المالك).
 - AC2: rls-e2e 94/94 بعد الإصلاح السابق (تواريخ مشتقة من اليوم).
 - AC3 وقت الخادم: حالات تحميل/فشل/إعادة محاولة؛ لا مسح قبل التحقق؛ وقت الوصول من رد الخادم (at). متصفح 14/14 (j1).
-- AC4 التفويض: pickup_arrived(_id,_id_last4,_confirmed) يتطلب تأكيدًا صريحًا من الموظف، الطلب لليوم نفسه، 3 محاولات غير مطابقة توقف التفوي�� وتُشعر المعتمدين، تعديل المستلم يعيد العدّاد والمراجعة؛ identity_checked_by/at يُسجلان دون رقم الهوية. متصفح 12/12 (j2) من ولي الأمر ← الوكيل ← الأمن، تسليم متزامن مرة ��احدة.
+- AC4 التفويض: pickup_arrived(_id,_id_last4,_confirmed) يتطلب تأكيدًا صريحًا من الموظف، الطلب لليوم نفسه، 3 محاولات غير مطابقة توقف التفوي�� وتُشعر المعتمدين، تعديل المستلم يعيد العدّاد والمراجعة؛ identity_checked_by/at يُسجلان د��ن رقم الهوية. متصفح 12/12 (j2) من ولي الأمر ← الوكيل ← الأمن، تسليم متزامن مرة واحدة.
 - AC5: تكرار الإطارات (BarcodeDetector وهمي) → طلب واحد، جلستان متزامنتان → تسجيل واحد ومسبقًا، ملغاة، فرع آخر، انقطاع أثناء الطلب ثم إعادة، الفصل بين «قُرئت» و«أكد الخادم». دليل ميداني داخل «حضور الطلاب والنداء بالمسح» (تبويب دليل الاختبار الميداني).
 - AC6 فرعان (متصفح 17/17، j3): حضور في الموعد (أ) ووصول متأخر (ب)، مراجعة ثم اعتماد، وصول بعد الاعتماد = متأخر، استئذان وتسليم وخروج ثم عودة (حضر 2 / داخل الآن 1 ثم 2)، تسكين قادم مستبعد. XLSX وPDF فُتحا: المقارنة أ=2/2/خروج 1/100%، ب=3 سجلات/متأخر 2/غائب 1/66.7% (المقام = السجلات المحسومة). اكتُشف وأُصلح: المرشد والأمن كانوا يرون السجلات بلا أسماء (att_day_rows).
 - AC7: من دوال الحضور القابلة للاستدعاء، attendance_policy كانت بلا فحص → أُغلقت (اختبار). create/submit_pickup_request تتحقق من صلة ولي الأمر الموثقة. بقية الدوال تفحص الدور داخليًا.
@@ -916,7 +916,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - الدليل: staff-dir-e2e 18/18، family-readonly 30/30، rls 94/94، family-access 16/16، guardian-import 17/17. perm6 فحص 3 كان يفشل سابقًا بفروق قوالب قديمة.
 
 ## Nov 10 2026 — التقويم الموحّد داخل الفعاليات
-- أُزيل «تقويمي» من القوائم؛ /app/admin/calendar يحوّل إلى «الفعاليات ← الملخص والتقويم». يجمع التقويم الفعاليات (حسب صلاحي��ت evt_*) مع تكليفات/قرارات/مناوبات/اجتماعات المستخدم نفسه (adm_calendar)، دون تكرار. الكادر بلا صلاحيات فعاليات يرى تبويب الملخص بعناصره الشخصية فقط؛ ولي الأمر والطالب دون تغيير. تحقق المتصفح: معلم، ممرض، مدير، ولي أمر.
+- أُزيل «تقويمي» من القوائم؛ /app/admin/calendar يحوّل إلى «الفعاليات ← الملخص والتقويم». يجمع التقويم الفعاليات (حسب صلاحيات evt_*) مع تكليفات/قرارات/مناوبات/اجتماعات المستخدم نفسه (adm_calendar)، دون تكرار. الكادر بلا صلاحيات فعاليات يرى تبويب الملخص بعناصره الشخصية فقط؛ ولي الأمر والطالب دون تغيير. تحقق المتصفح: معلم، ممرض، مدير، ولي أمر.
 
 ## Nov 10 2026 — تعديل بيانات الطلاب وأولياء الأمور والكادر
 - لا يعدّل أحد بيانات الطلاب أو أولياء الأمور أو الكادر غير مالك المجموعة، أو من يمنحه المالك «تعديل» في شجرة الصلاحيات (people_family.edit / people_staff.edit). أُزيل التعديل الافتراضي عن شؤون الطلاب (القاعدة الأساسية + قالب «شؤون الطلاب»)؛ يبقى العرض. الاختبار: staff-dir-e2e 24/24، accounts-e2e 23/23 (يمنح الصلاحية صراحة).
@@ -995,7 +995,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - SECURITY DEFINER executable warnings on can_place_students/student_place are intentional authenticated helper/RPC boundaries with no anonymous execute and explicit authorization; tests include ungranted, self-grant and cross-branch refusals. Other pre-existing linter warnings were not changed. Test fixtures only; no real students, staff permissions or WATI conversations were modified.
 
 ## 2026-11-11 — كل الأقسام الرئيسية والفرعية ظاهرة في شجرة الصلاحيات (prompt-333)
-- perm_catalog يضيف قسمًا رئيسيًا «المستخدمون والفروع والصلاحيات» وأقسامًا معلوماتية (الفروع، المستخدمون، الصلاحيات، المناوبات، التواصل، تعاميم البوابة، التدريب، المحاسبة/النقل المؤجلان، الملف الشخصي) مع أقسامها الفرعية وسبب عدم التفويض؛ وأقسامًا فرعية للحضور والبوابة والفصول والوسوم.
+- perm_catalog يضيف قسمًا رئيسيًا «المستخدمون والفروع والصلاحيات�� وأقسامًا معلوماتية (الفروع، المستخدمون، الصلاحيات، المناوبات، التواصل، تعاميم البوابة، التدريب، المحاسبة/النقل المؤجلان، الملف الشخصي) مع أقسامها الفرعية وسبب عدم التفويض؛ وأقسامًا فرعية للحضور والبوابة والفصول والوسوم.
 - الأقسام المعلوماتية بلا إجراءات فلا تمنح شيئًا؛ تُستبعد من عدّ «إدارة المستخدمين».
 - الأدلة: placement-perm-e2e 21/21، perm-tree-rules 2/2، فحص متصفح لقالب دور جديد كمالك (كل الأقسام ظاهرة ومقفلة).
 
@@ -1315,7 +1315,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 - 2026-11-24 — تصميم سند القبض الجديد (أقسام بيانات الطالب/السداد، جدول البنود، الإجماليات، التوقيع) وتثبيت «الموظف المسدِّد» من الخادم؛ السندات الجديدة تحفظ المرحلة/الصف/الشعبة/ولي الأمر. منفّذ ومختَبَر (sf-transfer-e2e 11/11 + معاينة الشكل). الطباعة الفعلية من الشاشة بحساب موقّع غير متحقق.
 
-- 2026-11-24 المالية: صفحات الخصومات المطبقة وحسابات النقل والتسويات، كتالوج 61 تقريرًا، مؤشرات مالية في لوحة الفرع؛ sf-security-e2e 25/25 + فحص متصفح بح��اب مالك تجريبي.
+- 2026-11-24 المالية: صفحات الخصومات المطبقة وحسابات النقل والتسويات، كتالوج 61 تقريرًا، مؤشرات مالية في لوحة الفرع؛ sf-security-e2e 25/25 + فحص متصفح بحساب مالك تجريبي.
 
 ## Finance phase 4 — Sanad answers, receipts by year, filters, documents (Nov 24 2026, test DB)
 - Sanad reads each named student's full account from sf_get + sf_student_receipts (fees per term with due dates/overdue, discounts incl. sibling, transport, previous debit/credit, last payment, receipts); guardians get per-child accounts and a family total summed from server balances; a year named in the question (1447/1448) is used; group-level owners read only their own group's branches; staff need only finance view (sf_obligation_lines) instead of export; financial actions refused.
@@ -1398,7 +1398,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## 2026-11-26 — مركز الأتمتة: استكمال المرحلة B (33 مصدرًا من دليل التكاملات، اختبار فقط)
 - الحالة: منفّذ ومختَبَر لـ25 مصدرًا؛ منفّذ دون اختبار ببيانات لـ8 (لا سجلات اختبار). 74 موردًا مصنفة بلا تداخل (33 مربوط، 33 مغطى مع ذكر المغطِّي، 4 تحتاج خدمة، 1 مؤجل للتقارير، 3 مستبعدة) + 8 مصادر داخلية محصورة.
-- التغييرات: _au_ds_api (قارئ موحد فوق _api_rows_all)، _au_api_ctx/_au_api_extra، صلاحيات `قسم:إجراء` عبر _au_ps_ok في _au_ds_ok، au_query (count_distinct، pct، تجميع زمني، سجل واحد)، au_lookup (ترقيم، قوائم مترابطة، رفض مدارس خارجية)، _au_fin_guard، عزل أعطال المسح في automation_tick، أعمدة au_sources: date_field/org_section/covered_by وحالة deferred.
+- التغييرات: _au_ds_api (قارئ موحد فوق _api_rows_all)، _au_api_ctx/_au_api_extra، صلاحيات `قسم:إجراء` عبر _au_ps_ok في _au_ds_ok، au_query (count_distinct�� pct، تجميع زمني، سجل واحد)، au_lookup (ترقيم، قوائم مترابطة، رفض مدارس خارجية)، _au_fin_guard، عزل أعطال المسح في automation_tick، أعمدة au_sources: date_field/org_section/covered_by وحالة deferred.
 - الأدلة: automation-platform-b2-e2e 39/39؛ انحدار: platform-b 67/67، registry 40/40، automation 30/30، phase4 105/105، phase4b 67/67، phase5 50/50، phase6 82/82، sf-carry 19/19. حمل 10 آلاف طالب: دفعة 0.8s، استعلام كامل 3.1s. 50 ألفًا لم يُقس (حد معروف موثق).
 - التقرير: docs/automation-platform-phase-b-final.md. لا إنتاج، لا نشر، لا قواعد مفعّلة، لا رسائل، لا تغيير مهام مجدولة.
 

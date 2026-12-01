@@ -42,7 +42,7 @@ CREATE FUNCTION public.promo_apply_with_transfers(_school uuid,_from_year uuid,_
 DECLARE opts jsonb; it jsonb; opt jsonb; st students; en enrollments; regular jsonb; result jsonb; n integer:=0; skipped jsonb:='[]';
 BEGIN
  opts:=promo_receiving_options(_school,_from_year,_to_year);
- IF jsonb_typeof(_items)<>'array' OR jsonb_array_length(_items)>1000 THEN RAISE EXCEPTION 'دفعة غير صالحة'; END IF;
+ IF jsonb_typeof(_items)<>'array' OR jsonb_array_length(_items)>1000 THEN RAISE EXCEPTION 'دفعة غير ��الحة'; END IF;
  SELECT coalesce(jsonb_agg(x),'[]') INTO regular FROM jsonb_array_elements(_items) x WHERE nullif(x->>'receiving_school','') IS NULL;
  result:=promo_apply(_school,_from_year,_to_year,regular);
  FOR it IN SELECT x FROM jsonb_array_elements(_items) x WHERE nullif(x->>'receiving_school','') IS NOT NULL LOOP

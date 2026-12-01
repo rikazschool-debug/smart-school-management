@@ -78,7 +78,7 @@ create function public.perm_catalog() returns jsonb language sql stable security
  select jsonb_set(jsonb_set(b.c,'{sections}', coalesce(b.c->'sections','[]'::jsonb) || s.j
           || jsonb_build_array(jsonb_build_object('key','au_settings_info','label','مركز الأتمتة — الإعدادات والإيقاف الطارئ','parent','automation','actions','[]'::jsonb,'scopes','[]'::jsonb,
              'locked_reason','إعدادات المحرك والإيقاف الطارئ لمدير النظام فقط ولا تُفوَّض'))),
-        '{areas}', coalesce(b.c->'areas','[]'::jsonb) || '[{"key":"automation","label":"مركز الأتمتة الذكية"}]'::jsonb)
+        '{areas}', coalesce(b.c->'areas','[]'::jsonb) || '[{"key":"automation","label":"مركز الأتمتة الذكي��"}]'::jsonb)
  from b, s
 $$;
 revoke all on function public._perm_catalog_v21() from public, anon, authenticated;

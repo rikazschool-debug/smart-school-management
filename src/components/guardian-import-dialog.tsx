@@ -92,7 +92,7 @@ export function GuardianImport({ schoolId }: { schoolId: string }) { const tt = 
   }
   function report() {
     if (!lines) return;
-    const head = [tt("w28.825"), tt("w28.362"), tt("w28.826"), tt("w28.827"), "C‑Smart", tt("w28.828"), tt("w28.426"), tt("w28.829")];
+    const head = [tt("w28.825"), tt("w28.362"), tt("w28.826"), tt("w28.827"), "C��Smart", tt("w28.828"), tt("w28.426"), tt("w28.829")];
     const body = lines.map((l) => { const o = l.result ?? l.preview; return [`${l.row.sheet} · ${l.row.line}`, l.payload["full_name"], l.payload["national_id"], l.payload["student_nid"], l.payload["student_csmart"], LABEL[l.preview.action], l.result ? LABEL[l.result.action] : "—", o.reason]; });
     const ws = XLSX.utils.aoa_to_sheet([head, ...body]);
     // keep IDs as text in the report too (leading zeros)

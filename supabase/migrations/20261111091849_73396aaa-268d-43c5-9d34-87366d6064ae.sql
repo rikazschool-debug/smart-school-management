@@ -87,7 +87,7 @@ begin
           from wa_operator_links l where l.org_id=c.org_id and _wa_op_in(c.org_id, l.user_id, p.id)), '[]'::jsonb),
       'teams', coalesce((select jsonb_agg(jsonb_build_object('code', t.wati_id, 'name', coalesce(t.wati_name, t.label, t.wati_id), 'ready', t.wati_name is not null, 'current', t.wati_id=any(c.wati_team_ids)))
           from wa_team_links t where t.org_id=c.org_id and t.school_id=p.id), '[]'::jsonb)) order by p.ord, p.name), '[]'::jsonb) into br
-    from (select c.org_id id, 'الإدا��ة المركزية'::text name, 0 ord union all
+    from (select c.org_id id, 'الإدارة المركزية'::text name, 0 ord union all
           select s.id, s.name, 1 from schools s where s.org_id=c.org_id and s.is_active) p
     where _wa_transfer_scope(c, p.id) is not null;
   select to_jsonb(x) into pend from (select id, status, error, kind, created_at from wa_transfers where conversation_id=c.id and status in ('pending','unknown') order by created_at desc limit 1) x;

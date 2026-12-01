@@ -226,7 +226,7 @@ end $$;
 create or replace function public.hr_perm_my(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare emp uuid := _hr_me_emp(_org);
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجي�� الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if emp is null or not _hr_lv_self(emp) then return jsonb_build_object('active',false,'items','[]'::jsonb); end if;
   return jsonb_build_object('active',true,'items',coalesce((select jsonb_agg(_hr_pm_row(r) order by r.date_from desc, r.requested_at desc) from hr_perm_requests r where r.employee_id=emp),'[]'));
 end $$;

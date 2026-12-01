@@ -453,7 +453,7 @@ function Shell() {
             >
               {contexts.map((c) => (
                 <option key={c.key} value={c.key}>
-                  {opsOnly && c.schoolId === active.schoolId && c.role === active.role ? (ops.title === "عملي" ? tl("متعدد الأدوار") : tl(ops.title ?? "")) : ROLE_LABELS[c.role]} · {c.schoolName}
+                  {opsOnly && c.schoolId === active.schoolId && c.role === active.role ? (ops.title === "عمل��" ? tl("متعدد الأدوار") : tl(ops.title ?? "")) : ROLE_LABELS[c.role]} · {c.schoolName}
                 </option>
               ))}
             </select>}

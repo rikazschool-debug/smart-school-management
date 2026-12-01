@@ -277,7 +277,7 @@ declare st students; g guardians; v gv_visits; src text := _p->>'source'; d date
   host uuid := nullif(_p->>'host_id','')::uuid; cat text := _p->>'reason_cat'; det text := nullif(btrim(coalesce(_p->>'details','')),''); err text; begin
   if auth.uid() is null then raise exception 'سجّل الدخول أولًا'; end if;
   select * into st from students where id=nullif(_p->>'student_id','')::uuid;
-  if st.id is null then raise exception 'اختر الطالب'; end if;
+  if st.id is null then raise exception 'اختر الطا��ب'; end if;
   if cat is null or cat not in ('academic','behavior','attendance','health','admin','other') then raise exception 'اختر تصنيف السبب'; end if;
   if src = 'school' then
     if not _gv_ok(st.school_id,'manage') then raise exception 'الاستدعاء لمن يملك صلاحية إدارة الزيارات في مدرسة الطالب' using errcode='42501'; end if;
