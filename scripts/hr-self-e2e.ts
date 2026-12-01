@@ -88,7 +88,7 @@ try {
 
   // re-link resets
   await hr.c.rpc("hr_self_access_set", { _emp: PR, _active: true });
-  await hr.c.rpc("hr_employee_save", { _org: org, _id: PR, _p: { full_name: "مديرة المدرسة", user_id: null, job_title: "م��يرة" } });
+  await hr.c.rpc("hr_employee_save", { _org: org, _id: PR, _p: { full_name: "مديرة المدرسة", user_id: null, job_title: "مديرة" } });
   await hr.c.rpc("hr_employee_save", { _org: org, _id: PR, _p: { full_name: "مديرة المدرسة", user_id: pr.id, job_title: "مديرة" } });
   check("re-link resets access", (await admin.from("hr_employees").select("self_access").eq("id", PR).single()).data!.self_access === false);
 

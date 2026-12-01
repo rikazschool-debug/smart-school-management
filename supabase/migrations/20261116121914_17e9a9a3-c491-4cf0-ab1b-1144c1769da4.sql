@@ -11,7 +11,7 @@ BEGIN
  IF st='draft' THEN RETURN; END IF;
  IF length(trim(coalesce(_p->>'description','')))<10 THEN RAISE EXCEPTION 'صف الاحتياج قبل اعتماد الحالة'; END IF;
  IF length(trim(coalesce(pl->>'assessment','')))<10 THEN RAISE EXCEPTION 'اكتب التقدير المهني قبل اعتماد الحالة'; END IF;
- IF n=0 OR jsonb_array_length(coalesce(pl->'goal_details','[]'))<>n THEN RAISE EXCEPTION 'أضف هدفًا واحدًا على الأقل بتفاصيله'; END IF;
+ IF n=0 OR jsonb_array_length(coalesce(pl->'goal_details','[]'))<>n THEN RAISE EXCEPTION 'أضف هدفًا واحدًا ��لى الأقل بتفاصيله'; END IF;
  FOR d IN SELECT value FROM jsonb_array_elements(pl->'goal_details') LOOP
   i:=i+1;
   IF length(trim(coalesce(d->>'actions','')))=0 OR length(trim(coalesce(d->>'owner','')))=0 OR nullif(d->>'due','') IS NULL OR length(trim(coalesce(d->>'indicator','')))=0 THEN RAISE EXCEPTION 'الهدف %: أكمل الإجراء والمسؤول والموعد ومؤشر التحقق', i; END IF;

@@ -260,7 +260,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 
 ## 2026-11-01 — Role-scoped communication
 - Server: scripts/comm-roles-e2e.ts 36/36; comm-e2e 95/95 (updated to subject groups and owner-only member removal); rls-e2e 94/94.
-- Browser: student sees «فصولي ورسائل معلميّ» with tabs مجموعات موادي/رسائل معلميّ/الأرشيف, no new-chat button, ?tab=circulars falls back; guardian sees الوارد/التعاميم/الأرشيف; teacher sees مجموعات موادي/الوارد/محادثاتي الخاصة/مجموعاتي الإدارية/التعاميم/الأرشيف.
+- Browser: student sees «فصولي ورسائل معلميّ» with tabs مجموعات موادي/رسائل معلميّ/الأرشيف, no new-chat button, ?tab=circulars falls back; guardian sees الوارد/التعاميم/الأرشيف; teacher sees مجموعات موادي/الوارد/محادثاتي الخاصة/مجموعاتي الإ��ار��ة/التعاميم/الأرشيف.
 - Legacy: all general section groups archived (comm_audit section_group_archived); past student circular recipients lose read access (comm_audit circular_student_access_revoked); no content deleted.
 
 ## 2026-11-01 — Package 7 (part 1: homework completion)
@@ -817,7 +817,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - Results: cg-privacy-e2e 24/24, class-groups-e2e 32/32, comm-e2e 95/95, comm-roles-e2e 36/36. Browser journey not yet run.
 - Note: a guardian who is also school staff is treated as staff (sees and is shown with real identity).
 - Follow-up: cg-privacy-e2e 27/27 (authorized staff manually added sees real senders of new messages, loses access on removal; history before joining stays hidden by visible_from). Browser cg-privacy-journey 10/10: student & guardian on 390px see «ولي أمر»/«طالب» and no peer names in messages or members; teacher & principal on 1280px see real names. Test data removed. Not published.
-- B6.2 (preview only, not published): active capacity stored server-side (set_active_context, verified against memberships); dual staff+guardian treated as guardian until staff capacity chosen; reveal needs staff capacity + group membership with staff reason or principal grant; messages.sent_as keeps old guardian-capacity messages masked. Live: topic-only 'msg' signals, refetch on reconnect. Results: cg-privacy-e2e 32/32, cg-live-journey 10/10 (live between accounts, offline→reconnect, access removed while open), cg-switch-journey 6/6 (390 & 1280, guardian→teacher���guardian, no stale cache), cg-privacy-journey 10/10, class-groups 32/32, comm 95/95, comm-roles 36/36, live-signals 11/11. Member count kept as total only. Test data removed.
+- B6.2 (preview only, not published): active capacity stored server-side (set_active_context, verified against memberships); dual staff+guardian treated as guardian until staff capacity chosen; reveal needs staff capacity + group membership with staff reason or principal grant; messages.sent_as keeps old guardian-capacity messages masked. Live: topic-only 'msg' signals, refetch on reconnect. Results: cg-privacy-e2e 32/32, cg-live-journey 10/10 (live between accounts, offline→reconnect, access removed while open), cg-switch-journey 6/6 (390 & 1280, guardian→teacher→guardian, no stale cache), cg-privacy-journey 10/10, class-groups 32/32, comm 95/95, comm-roles 36/36, live-signals 11/11. Member count kept as total only. Test data removed.
 
 ## 2026-11-08 — Demo buttons on published site + platform owner login
 - Demo account buttons now show on preview and published site (user request).
@@ -1001,7 +1001,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 
 ## 2026-11-11 — المناوبات قابلة للتخصيص وتسريع فحص الصلاحيات (prompt-336)
 - قسمان جديدان في الشجرة: «جداول المناوبة» (عرض/إدارة) و«إعداد المناوبات» (عرض/تعديل)، الافتراضي كما كان (المدير والوكيل / المدير)؛ أزيل سطرا «المناوبات» و«التواصل والمحادثات» المقفلان (التواصل يُمنح من أقسامه الفعلية).
-- كل دوال المناوبات وقوائمها ومنتقي الموظفين تتحقق من الصلاحية المسماة؛ المالك يبقى على ملخص ا��أعداد.
+- كل دوال المناوبات وقوائمها ومنتقي الموظفين تتحقق من الصلاحية المسماة؛ المالك يبقى على ملخص الأعداد.
 - سياسات الجدول والمقررات والإعداد الأكاديمي تحسب نطاق المستخدم مرة لكل طلب (_ws_*_schools)؛ عولج انتهاء مهلة قراءة حصص الجدول.
 - الأدلة: workspace-perm-e2e 47/47، rls-e2e 94/94، admin2-e2e 45/45، timetable-e2e 31/31، scope-e2e 37/37، admin-e2e 51/51، base-tools 23/23، placement 21/21، perm7 20/20؛ فحص متصفح لموظف بعرض المناوبات فقط + تعديل الإعداد.
 
@@ -1217,7 +1217,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - Library: co_materials.stage_name/grade_name (optional); form with description, optional stage/grade, files queued before save.
 - prompt-476: «التكليفات» label everywhere; smooth menu-group animation; library grade list follows the chosen stage (branch grades + standard Saudi grades); attendance + gate/scan + pickup are one menu entry «المواظبة والاستئذان» with an in-page section switcher (AttHubNav), no sub-menu.
 
-- prompt-478: عمود المرحلة للموظف بلا إسناد تدريسي يعرض «جميع مراحل الفرع» (أو اسم المرحلة الوحيدة) بدل سرد كل المراحل؛ staff_extra فقط، دون تغيير صلاحيات. منفّذ دون اختبار متصفح.
+- prompt-478: عمود المرحلة للموظف بلا إسناد تدريسي يعرض «جمي�� مراحل الفرع» (أو اسم المرحلة الوحيدة) بدل سرد كل المراحل؛ staff_extra فقط، دون تغيير صلاحيات. منفّذ دون اختبار متصفح.
 - prompt-479: الكادر — حُذف عمود «المسمى الوظيفي» (يُكتفى بمسمى الإسناد، والفلتر صار على الإسناد)، نُقلت الهوية بعد الرقم الوظيفي في الجدول والتصدير، والمرحلة للإداري تُستنتج من مرحلة الفرع المذكورة في مسمى الإسناد (staff_extra + _stage_key) وإلا «جميع مراحل الفرع». مطابقة المسمى مختبرة بـSQL؛ الواجهة دون اختبار متصفح.
 - prompt-480: حُذف عمود «التصنيف» وفلتره من قائمة الكادر والتصدير (عرض فقط؛ بيانات الموارد البشرية لم تتغير).
 - prompt-483: تتبع طباعة الخريطة تصنيف الغرف المختار. أُضيفت الوسوم وفلترها وإجراءات المحددين، وأُزيل تبويب سجلات المعلمين من دليل الكادر دون حذف سجلات أو توسيع وصول بقية الأدوار. طُبّق ترحيلان على قاعدة الاختبار؛ اجتازت الاختبارات ذات الصلة وفحوص PostgreSQL المحلية على بيانات اصطناعية، ولم تُتحقق رحلة متصفح بحساب مسجّل. لا نشر.

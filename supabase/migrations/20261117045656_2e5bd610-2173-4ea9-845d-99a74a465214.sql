@@ -34,7 +34,7 @@ create function private._sv3_record_guard(_id uuid,_write boolean) returns void 
  if not private._sv3_record_read(r) then raise exception 'السجل خارج النطاق الساري'; end if;
  select * into v from sv_scheduled_visits where record_id=_id;
  if v.id is not null and not (private._sv3_visit_work(v) or private._sv_is_teacher(v.teacher_id) or private._sv_deleg('approve',r.org_id,r.school_id,r.form_key,r.id)) then raise exception 'توثيق الزيارة سري ولا يُتاح للمشارك'; end if;
- if _write and not private._sv3_record_work(r) then raise exception 'لا تملك تعديل هذا ال��جل الآن'; end if; end if; end $$;
+ if _write and not private._sv3_record_work(r) then raise exception 'لا تملك تعديل هذا السجل الآن'; end if; end if; end $$;
 create function public.sv_rec_save(_id uuid,_rev int,_p jsonb) returns uuid language plpgsql security definer set search_path=public as $$ begin if _id is not null then perform private._sv3_record_guard(_id,true); end if; return public._sv_rec_save_stage2(_id,_rev,_p); end $$;
 create function public.sv_rec_get(_id uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$ begin perform private._sv3_record_guard(_id,false); return public._sv_rec_get_stage2(_id); end $$;
 create function public.sv_rec_act(_id uuid,_rev int,_action text,_text text) returns void language plpgsql security definer set search_path=public as $$ declare r sv_records; p sv_plan_details; begin

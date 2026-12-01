@@ -127,7 +127,7 @@ try {
   const accT = ((await admin.from("adm_tasks").select("id,title,assignee").eq("auto_rule_id", FR)).data ?? []) as any[];
   M["finance_task"] = accT;
   check("grouped: one task for the school accountant (concurrent ticks did not duplicate)", accT.length === 1 && accT[0].assignee === acc.id, { accT, sk: await skips(FR), j: (await jobs(FR)).map((x) => [x.status, x.path, x.last_error]), ob: (await admin.from("au_outbox").select("payload,status").eq("rule_id", FR)).data, tr: (await admin.from("au_trace").select("path,type,outcome").eq("org_id", org)).data });
-  check("grouped: count and total come from live balances (2 students, 7000)", /متابعة 2 طالبًا/.test(accT[0]?.title ?? "") && /7000/.test(accT[0]?.title ?? ""), accT[0]?.title);
+  check("grouped: count and total come from live balances (2 students, 7000)", /��تابعة 2 طالبًا/.test(accT[0]?.title ?? "") && /7000/.test(accT[0]?.title ?? ""), accT[0]?.title);
   const colAfter = (await admin.from("sf_collections").select("id", { count: "exact", head: true }).in("student_id", Object.values(F))).count;
   check("automation recorded no payment and changed no balance", colBefore === colAfter, { colBefore, colAfter });
   must(await pay(F["X"]!, [{ obligation_id: oX[0].id, amount: 3000 }, { obligation_id: oX[1].id, amount: 2000 }]), "pay X");

@@ -37,7 +37,7 @@ const DICT: Record<string, string> = {
   // marital status
   "اعزب": "Single", "عزباء": "Single", "متزوج": "Married", "متزوجه": "Married", "مطلق": "Divorced", "مطلقه": "Divorced", "ارمل": "Widowed", "ارمله": "Widowed",
   // gender / status
-  "ذكر": "Male", "انثى": "Female", "انثي": "Female", "نشط": "Active", "موقوف": "Suspended", "منتهي": "Ended", "منتهيه الخدمه": "Ended",
+  "ذكر": "Male", "انثى": "Female", "انثي": "Female", "نشط": "Active", "موقوف": "Suspended", "م��تهي": "Ended", "منتهيه الخدمه": "Ended",
   // nationality
   "سعودي": "Saudi", "سعوديه": "Saudi", "مصري": "Egyptian", "مصريه": "Egyptian", "اردني": "Jordanian", "اردنيه": "Jordanian", "سوداني": "Sudanese", "سودانيه": "Sudanese",
   "سوري": "Syrian", "سوريه": "Syrian", "يمني": "Yemeni", "يمنيه": "Yemeni", "فلسطيني": "Palestinian", "فلسطينيه": "Palestinian", "لبناني": "Lebanese", "لبنانيه": "Lebanese",
@@ -55,7 +55,7 @@ const DICT: Record<string, string> = {
   "الشؤون التعليميه": "Academic Affairs", "شؤون الطلاب": "Student Affairs", "الماليه": "Finance", "الصيانه": "Maintenance", "النقل": "Transport", "المشتريات": "Procurement",
   // payment / banks
   "تحويل بنكي": "Bank Transfer", "نقدي": "Cash", "نقدا": "Cash", "شيك": "Cheque", "مصرف الراجحي": "Al Rajhi Bank", "الراجحي": "Al Rajhi Bank", "البنك الاهلي": "Saudi National Bank",
-  "الاهلي": "Saudi National Bank", "بنك الرياض": "Riyad Bank", "بنك البلاد": "Bank Albilad", "بنك الانماء": "Alinma Bank", "مصرف الانماء": "Alinma Bank", "البنك السع��دي الفرنسي": "Banque Saudi Fransi",
+  "الاهلي": "Saudi National Bank", "بنك الرياض": "Riyad Bank", "بنك البلاد": "Bank Albilad", "بنك الانماء": "Alinma Bank", "مصرف الانماء": "Alinma Bank", "البنك السعودي الفرنسي": "Banque Saudi Fransi",
   "البنك العربي الوطني": "Arab National Bank", "بنك الجزيره": "Bank AlJazira", "البنك السعودي للاستثمار": "Saudi Investment Bank", "ساب": "SAB",
 };
 const DN = new Map(Object.entries(DICT).map(([k, v]) => [norm(k), v]));

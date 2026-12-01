@@ -310,7 +310,7 @@ returns table(old_body text, reason text, created_at timestamptz) language sql s
 create or replace function public.support_save_category(_org uuid, _id uuid, _name text, _active boolean)
 returns uuid language plpgsql security definer set search_path=public as $$
 declare cid uuid; begin
-  if (_org is null and not is_platform_admin()) or (_org is not null and not is_org_owner(_org)) then raise exception 'إدارة التصنيفات لمالك المؤسسة (أو المنصة)'; end if;
+  if (_org is null and not is_platform_admin()) or (_org is not null and not is_org_owner(_org)) then raise exception 'إدارة ا��تصنيفات لمالك المؤسسة (أو المنصة)'; end if;
   if length(trim(coalesce(_name,''))) < 2 then raise exception 'اكتب اسم التصنيف'; end if;
   if _id is null then insert into support_categories(org_id, name, is_active) values (_org, left(trim(_name),80), coalesce(_active,true)) returning id into cid;
   else update support_categories set name=left(trim(_name),80), is_active=coalesce(_active,true) where id=_id and org_id is not distinct from _org returning id into cid;
