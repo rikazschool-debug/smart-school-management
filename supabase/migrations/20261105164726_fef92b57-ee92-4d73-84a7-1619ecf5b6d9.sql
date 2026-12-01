@@ -92,7 +92,7 @@ begin
   insert into hr_pf_reviews(org_id,cycle_id,employee_id,school_id,form_version_id,criteria,evaluator,created_by)
     values(cy.org_id,_cycle,_emp,sch,v.id,v.criteria,_evaluator,auth.uid()) returning id into nid;
   perform _hr_log(cy.org_id,'pf_review',nid,'assign',null,jsonb_build_object('employee',_emp,'form',f.id,'version',v.version,'evaluator',_evaluator),null);
-  perform _notify(_evaluator, sch, 'hr', 'تكليف بتقييم أداء', 'كُلّفت بتقييم '||e.full_name||' في '||cy.name||'.', '/app/hr/performance', 'hr-pf-as:'||nid);
+  perform _notify(_evaluator, sch, 'hr', 'تكليف بتقييم أداء', 'كُلّفت بت��ييم '||e.full_name||' في '||cy.name||'.', '/app/hr/performance', 'hr-pf-as:'||nid);
   return nid;
 exception when unique_violation then raise exception 'للموظف تقييم في هذه الدورة';
 end $$;

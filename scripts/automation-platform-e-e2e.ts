@@ -253,7 +253,7 @@ try {
     { type: "report", key: "rep", title: "أرصدة الطلاب المتأخرة", source: "ds.student_accounts", fields: ["student_name", "overdue", "remaining"], filter: { var: "overdue", op: "gt", value: 0 }, share: [{ by: "person", users: [acc.id] }] }] });
   const reps = ((await admin.from("au_reports").select("id,title,summary").eq("rule_id", DR)).data ?? []) as any[];
   const docRep = reps.find((r) => r.summary?.doc), dataRep = reps.find((r) => !r.summary?.doc);
-  check("document created from the rule template with real values (not an official letter)", !!docRep && docRep.summary.body.includes("رخصة ��لدفاع المدني E") && docRep.summary.body.includes(day(15)), reps);
+  check("document created from the rule template with real values (not an official letter)", !!docRep && docRep.summary.body.includes("رخصة الدفاع المدني E") && docRep.summary.body.includes(day(15)), reps);
   const fq = ((await admin.from("au_files").select("id,format,status").in("report_id", reps.map((r) => r.id))).data ?? []) as any[];
   check("files queued automatically: document → PDF, report → PDF + Excel", fq.length === 3 && fq.every((f) => f.status === "pending"), fq);
   const renderStart = performance.now();

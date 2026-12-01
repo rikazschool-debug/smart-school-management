@@ -22,7 +22,7 @@ const ST: Record<string, string> = { get sending() { return tr("ws24.whatsapp.13
 const KIND: Record<string, string> = { get image() { return tr("ws24.whatsappacti.1247"); }, get document() { return tr("ws24.whatsappacti.1249"); }, get video() { return tr("ws24.whatsappacti.1248"); }, get audio() { return tr("ws24.whatsapp.1393"); }, get voice() { return tr("ws24.whatsapp.1394"); }, get sticker() { return tr("ws24.whatsapp.1395"); } };
 import { waWhen as when } from "@/lib/wa-time";
 
-/** «واتساب» tab: conversations visible per WATI assignment (owner = all; «محادثاتي» / «محادثات الفرع» by permission). The server filters. */
+/** «واتساب» tab: conversations visible per WATI assignment (owner = all; «محادثاتي» / «محاد��ات الفرع» by permission). The server filters. */
 export function WhatsAppInbox() {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<string | null>(null);

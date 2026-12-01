@@ -115,7 +115,7 @@ begin
     return jsonb_build_object('already', true); end if;
   p := _ct_plan(_school,_year,_rows);
   if (p->>'empty')::boolean then raise exception 'الملف فارغ أو لا يحتوي أرقام هوية'; end if;
-  if jsonb_array_length(p->'year_mismatch') > 0 then raise exception 'العام ال��راسي في الملف لا يطابق العام المختار'; end if;
+  if jsonb_array_length(p->'year_mismatch') > 0 then raise exception 'العام الدراسي في الملف لا يطابق العام المختار'; end if;
   if jsonb_array_length(p->'missing') > 0 and not coalesce(_full_confirmed,false) then
     raise exception 'أكّد أن الملف هو الكشف الكامل للمدرسة والعام قبل الاعتماد'; end if;
   select * into y from academic_years where id=_year;

@@ -94,7 +94,7 @@ DECLARE rid uuid; r edu_records; BEGIN
  SELECT record_id INTO rid FROM edu_evidence WHERE id=_ev;
  IF rid IS NULL THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
  r:=private._edu_plan_lock(rid,ARRAY['ready','active','review']);
- IF r.kind<>'student_plan' THEN RAISE EXCEPTION 'المشاركة لخطط الطلاب فقط'; END IF;
+ IF r.kind<>'student_plan' THEN RAISE EXCEPTION 'المشاركة لخطط الطلاب ��قط'; END IF;
  UPDATE edu_evidence SET shared=coalesce(_shared,false),updated_at=now() WHERE id=_ev;
  INSERT INTO edu_events(record_id,action,details) VALUES(rid,CASE WHEN _shared THEN 'evidence_share' ELSE 'evidence_unshare' END,jsonb_build_object('evidence_id',_ev));
 END $f$;
