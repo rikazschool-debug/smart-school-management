@@ -983,7 +983,7 @@ declare i evt_items; begin
   if i.id is null or i.kind <> 'course' or i.audience = 'external' then raise exception 'التسجيل غير متاح لهذه الدورة'; end if;
   if not (exists(select 1 from students where id=_student and user_id=auth.uid()) or _evt_guardian_of(_student, auth.uid())) then
     raise exception 'التسجيل لنفسك أو لابنك الموثق فقط' using errcode='42501'; end if;
-  if (select sc.org_id from students st join schools sc on sc.id=st.school_id where st.id=_student) <> i.org_id then raise exception 'الدورة ليست من مؤسسة هذا الطالب'; end if;
+  if (select sc.org_id from students st join schools sc on sc.id=st.school_id where st.id=_student) <> i.org_id then raise exception 'الدورة ليست م�� مؤسسة هذا الطالب'; end if;
   if _evt_reg_state(_item) <> 'open' then return jsonb_build_object('error', 'closed'); end if;
   return _evt_insert_app(_item, 'internal', 'account', _version, _answers, _client_key, _student, auth.uid());
 end $$;

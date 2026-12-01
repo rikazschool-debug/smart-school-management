@@ -47,7 +47,7 @@ export function PropertiesPage() {
   if (q.error) return (q.error as { code?: string }).code === "42501" ? <ForbiddenState /> : <ErrorState message={arabicError(q.error)} onRetry={() => void q.refetch()} />;
   const all = (q.data?.rows ?? []).filter((r) => !r.archived);
   const can = !!q.data?.can_edit;
-  const kpis: [string, number][] = [["إجمالي العقار��ت", all.length], ["سكنية", all.filter((r) => r.category === "residential").length], ["تجارية", all.filter((r) => r.category === "commercial").length], ["مؤجَّرة", all.filter((r) => r.status === "rented").length], ["شاغرة", all.filter((r) => r.status === "vacant").length]];
+  const kpis: [string, number][] = [["إجمالي العقارات", all.length], ["سكنية", all.filter((r) => r.category === "residential").length], ["تجارية", all.filter((r) => r.category === "commercial").length], ["مؤجَّرة", all.filter((r) => r.status === "rented").length], ["شاغرة", all.filter((r) => r.status === "vacant").length]];
   return (
     <div className="space-y-5">
       <PageHeader eyebrow="إدارة العقارات وصيانة المباني" title="العقارات" desc="سجل العقارات السكنية والتجارية وحالتها وبيانات الإيجار." action={can ? <Button onClick={() => setEdit("new")}><Plus className="size-4" />إضافة عقار</Button> : undefined} />

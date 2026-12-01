@@ -245,7 +245,7 @@ begin
     for u in select distinct m.user_id from memberships m where m.is_active and m.role in ('principal','vice_principal') and m.school_id=coalesce(t.school_id,_hr_emp_school(_emp)) loop
       perform _notify(u, coalesce(t.school_id,_hr_emp_school(_emp)), 'substitution',
         case when added > 0 then 'إجازة معلم معتمدة — تحتاج تعيين بديل' else 'تغيّرت إجازة معلم — راجع البدلاء' end,
-        coalesce(nm,e.full_name) || case when _from is not null then ' ' || _from || ' ← ' || _to else ' (أُلغيت)' end || case when kept > 0 then ' · ' || kept || ' يوم عليه بديل معيّن: ألغِ البديل إن لم ��عد لازمًا' else '' end,
+        coalesce(nm,e.full_name) || case when _from is not null then ' ' || _from || ' ← ' || _to else ' (أُلغيت)' end || case when kept > 0 then ' · ' || kept || ' يوم عليه بديل معيّن: ألغِ البديل إن لم يعد لازمًا' else '' end,
         '/app/schedule?tab=subs', 'hr-lv-abs:' || coalesce(_new,_old) || ':' || coalesce(_from::text,'x') || ':' || coalesce(_to::text,'x'));
     end loop;
   end if;
@@ -316,7 +316,7 @@ begin
     perform _hr_log(_org,'leave_type',_id,'update',jsonb_build_object('name',t.name,'is_active',t.is_active),jsonb_build_object('name',nm,'is_active',coalesce(_active,true)),null);
   end if;
   return t.id;
-exception when unique_violation then raise exception 'يوجد نوع إجازة بالاسم نفسه';
+exception when unique_violation then raise exception 'يوجد نوع إج��زة بالاسم نفسه';
 end $$;
 
 create or replace function public.hr_leave_policy_save(_org uuid, _type uuid, _p jsonb) returns uuid language plpgsql security definer set search_path=public as $$

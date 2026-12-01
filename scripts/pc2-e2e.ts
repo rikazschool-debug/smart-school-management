@@ -43,7 +43,7 @@ try {
   const rget = async (cl: any, id: string) => (await cl.rpc("pc_request_get", { _id: id })).data as any;
   const file = async (cl: any, entity: string, id: string) => { const r = await cl.rpc("create_pc_file", { _entity: entity, _id: id, _name: "p.pdf", _mime: "application/pdf", _size: 100 }); if (r.error) throw r.error; return (r.data as any[])[0].id as string; };
   async function openCustody(holder: any, amount: number, due = later) {
-    const s = await holder.c.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: null, _holder: holder.id, _purpose: "عهدة اختبار", _amount: amount, _due: due, _rev: 0, _key: k() });
+    const s = await holder.c.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: null, _holder: holder.id, _purpose: "ع��دة اختبار", _amount: amount, _due: due, _rev: 0, _key: k() });
     if (s.error) throw s.error;
     let g = await get(holder.c, s.data); await holder.c.rpc("pc_custody_action", { _id: s.data, _action: "submit", _rev: g.rev, _reason: null });
     g = await get(apr.c, s.data); const a = await apr.c.rpc("pc_custody_action", { _id: s.data, _action: "approve", _rev: g.rev, _reason: null }); if (a.error) throw a.error;

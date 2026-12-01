@@ -125,7 +125,7 @@ export function parseDate(v: unknown, allowHijri: boolean): DateRes {
   }
   const cal: Cal = forced ?? (y >= 1300 && y <= 1500 ? "hijri" : "gregorian");
   if (cal === "hijri") {
-    if (!allowHijri) return { ok: false, err: "أدخل التاريخ بالميلادي" };
+    if (!allowHijri) return { ok: false, err: "أدخل التاريخ ��الميلادي" };
     if (y < 1300 || y > 1500 || m < 1 || m > 12 || d < 1 || d > 30) return { ok: false, err: "تاريخ هجري غير صحيح" };
   } else {
     if (y < 1900 || y > 2100) return { ok: false, err: "سنة غير صحيحة" };

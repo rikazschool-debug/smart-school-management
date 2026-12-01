@@ -24,7 +24,7 @@ declare e hr_employees; self boolean;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into e from hr_employees where id=_emp;
-  if not found or not section_enabled(e.org_id,'hr') then raise exception 'غير موجود أو غير مصر��'; end if;
+  if not found or not section_enabled(e.org_id,'hr') then raise exception 'غير موجود أو غير مصرح'; end if;
   self := e.user_id=auth.uid() and e.self_access;
   if not (self or _hr_emp_ok(e.id,'view')) then raise exception 'غير موجود أو غير مصرح'; end if;
   return _hr_prof_json(e.id, self or _hr_emp_ok(e.id,'sensitive'))

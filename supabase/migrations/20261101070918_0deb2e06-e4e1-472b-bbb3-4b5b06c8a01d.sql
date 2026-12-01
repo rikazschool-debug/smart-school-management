@@ -462,7 +462,7 @@ declare h record; pol record; fid uuid := gen_random_uuid(); p text; begin
   if h is null or not is_course_teacher(h.course_id) or h.status not in ('draft','scheduled','published') then raise exception 'غير مصرح بإرفاق ملف لهذا الواجب'; end if;
   select * into pol from _file_policy(h.school_id);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
-  if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الح�� المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
+  if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
   p := h.school_id || '/' || fid;
   insert into files(id, school_id, storage_path, name, mime_type, size_bytes, source_type, source_id, category) values (fid, h.school_id, p, left(_name,200), _mime, _size, 'homework', _hw, 'instructions');
   return query select fid, p;
