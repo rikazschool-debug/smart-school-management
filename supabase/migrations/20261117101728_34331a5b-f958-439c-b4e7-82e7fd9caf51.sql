@@ -101,7 +101,7 @@ begin
      {"key":"visit_kind","label":"نوع الزيارة","type":"select","required":true,"options":["مجدولة","بطلب المعلم","متابعة"]},
      {"key":"teacher_request","label":"ما طلبه المعلم","type":"textarea","required":true,"when":{"field":"visit_kind","eq":"بطلب المعلم"},"help":"الجانب الذي طلب المعلم الدعم فيه بكلماته."},
      {"key":"followup_of","label":"التوصية السابقة التي تتابعها الزيارة","type":"textarea","required":true,"when":{"field":"visit_kind","eq":"متابعة"}},
-     {"key":"focus","label":"محور الملاحظة المتفق عليه","type":"select","required":true,"options":["تخطيط التعلم","استراتيجيات التدريس","التقويم أثناء التعلم","بيئة التعلم وإدارة الصف","مراعاة الفروق الفردية","توظيف مصادر التعلم والتقنية"],"help":"الزيارة دعم مهني لمحور متفق عليه، وليست تقييمًا وظيفيًا."},
+     {"key":"focus","label":"محور الملاحظة المتفق عليه","type":"select","required":true,"options":["تخطيط التعلم","استراتيجيات التدريس","التقويم أثناء ال��عل��","بيئة التعلم وإدارة الصف","مراعاة الفروق الفردية","توظيف مصادر التعلم والتقنية"],"help":"الزيارة دعم مهني لمحور متفق عليه، وليست تقييمًا وظيفيًا."},
      {"key":"pre_meeting","label":"اللقاء القبلي مع المعلم","type":"select","options":["عُقد","لم يُعقد"]}]},
    {"title":"الممارسات الملاحظة","fields":[
      {"key":"obs","label":"الممارسات","type":"indicators","required":true,"evidence":"required",
@@ -135,7 +135,7 @@ begin
   spec := $j${"teacher":true,"approve":"principal","create":["supervisor","principal"],"autofill":["الفرع","المعلم"],"steps":true,
   "sections":[
    {"title":"الاحتياج والدليل","fields":[
-     {"key":"need_ref","label":"الاحتياج المرتبط","type":"text","required":true,"example":"توظيف التقويم أثناء التع��م في حصص الرياضيات"},
+     {"key":"need_ref","label":"الاحتياج المرتبط","type":"text","required":true,"example":"توظيف التقويم أثناء التعلم في حصص الرياضيات"},
      {"key":"need_source","label":"مصدر الاحتياج","type":"select","required":true,"options":["زيارة صفية","تحليل نتائج","مراجعة أعمال","طلب المعلم","احتياج تخصصي معتمد"]},
      {"key":"need_evidence","label":"الدليل على الاحتياج","type":"textarea","required":true,"help":"ما الذي يدل على الاحتياج؟ مثل ملاحظة متكررة في زيارتين، أو نتيجة مهارة في اختبار. غياب الشاهد ليس ضعفًا."}]},
    {"title":"الأهداف","fields":[

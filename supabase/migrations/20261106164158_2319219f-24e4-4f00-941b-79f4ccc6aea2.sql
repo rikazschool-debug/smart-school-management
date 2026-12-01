@@ -189,7 +189,7 @@ declare t support_tickets; nm text; begin
     if not (_support_tcan(t,'followers') or (_user=auth.uid() and _support_tcan(t,'follow'))) then raise exception 'لا تملك صلاحية إدارة المتابعين' using errcode='42501'; end if;
     if t.status in ('closed','cancelled') then raise exception 'التذكرة مغلقة'; end if;
     if _user=t.requester then raise exception 'مقدم الطلب يطّلع على تذكرته أصلًا'; end if;
-    if _user is not distinct from t.assignee then raise exception 'المسؤول عن المعالجة ليس متابعًا'; end if;
+    if _user is not distinct from t.assignee then raise exception 'ا��مسؤول عن المعالجة ليس متابعًا'; end if;
     if not _support_staff_live(t, _user) then raise exception 'المتابع يجب أن يكون موظفًا نشطًا في فرع التذكرة'; end if;
     if exists(select 1 from support_followers f where f.ticket_id=_ticket and f.user_id=_user) then return; end if;
     insert into support_followers(ticket_id, user_id, added_by) values (_ticket, _user, auth.uid());

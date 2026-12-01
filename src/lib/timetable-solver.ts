@@ -145,7 +145,7 @@ export function solve(input: TTInput, opt: SolveOptions): SolveResult {
   const needT = new Map<string, number>();
   units.forEach((u, i) => {
     const tc = t(u), before = (needT.get(u.teacher) ?? 0) + (cnt.get(`tw|${u.teacher}`) ?? 0);
-    if (before + u.size > tc.weekly_max!) dead.set(i, "يتجاوز النصاب الأسبوعي للمعلم");
+    if (before + u.size > tc.weekly_max!) dead.set(i, "يتجاوز النص��ب الأسبوعي للمعلم");
     else needT.set(u.teacher, (needT.get(u.teacher) ?? 0) + u.size);
     if (!statics[i]!.length) dead.set(i, "لا يوجد موضع يحقق القيود الإلزامية (التوافر أو القاعة أو الحصص المثبتة)");
   });

@@ -43,7 +43,7 @@ try {
   const gi = must(await oc.rpc("import_guardian_row", { _school: S, _row: { full_name: "ولي", national_id: "12" + sfx + "01", phone: "9665011" + sfx.slice(0, 5), relationship: "father", student_csmart: "00-12a" + sfx }, _dry: true })) as any;
   check("5 guardian import finds the child by the exact number", gi.action !== "error" && gi.action !== "conflict", gi);
   const gc = must(await oc.rpc("import_guardian_row", { _school: S, _row: { full_name: "ولي", national_id: "12" + sfx + "01", phone: "9665011" + sfx.slice(0, 5), relationship: "father", student_csmart: "00-12A" + sfx }, _dry: true })) as any;
-  check("5b guardian import rejects a case-only difference and explains it", gc.action === "conflict" && /حالة الحروف/.test(gc.reason), gc);
+  check("5b guardian import rejects a case-only difference and explains it", gc.action === "conflict" && /��الة الحروف/.test(gc.reason), gc);
 
   // --- ID permission comes from the permission tree
   const t1 = must(await admin.from("teachers").insert({ school_id: S, full_name: "معلم الهوية", phone: "966501" + sfx.slice(0, 3) + "001", user_id: users.t1, national_id: nid(1), status: "active" }).select("id").single())!.id;

@@ -11,7 +11,7 @@ BEGIN
  BEGIN PERFORM school_year_structure_add(sch,y49,'stage','الابتدائية',NULL,0); r:=r||E'\nT3 FAIL duplicate added'; EXCEPTION WHEN others THEN r:=r||E'\nT3 duplicate refused: '||SQLERRM; END;
  st := school_year_structure_add(sch,y51,'stage','مرحلة تجريبية',NULL,9);
  gr := school_year_structure_add(sch,y51,'grade','صف تجريبي',st,1);
- j := school_year_structure_rename(sch,y51,'grade',gr,'صف تجريبي مصحح'); r:=r||E'\nT4 grade rename mode='||(j->>'mode')||' same id='||(SELECT (name='صف تجريبي مصحح')::text FROM grades WHERE id=gr);
+ j := school_year_structure_rename(sch,y51,'grade',gr,'صف تجريبي مصحح'); r:=r||E'\nT4 grade rename mode='||(j->>'mode')||' same id='||(SELECT (name='صف تجريبي مصح��')::text FROM grades WHERE id=gr);
  j := school_year_structure_rename(sch,y51,'stage',st,'مرحلة مصححة'); r:=r||E'\nT5 stage rename mode='||(j->>'mode')||' structure shows='||(SELECT string_agg(e->>'name',',') FROM jsonb_array_elements(school_year_structure(sch,y51)->'stages') e WHERE e->>'id'=st::text);
  BEGIN PERFORM school_year_structure_remove(sch,y51,'stage',st); r:=r||E'\nT6 FAIL removed stage with grade'; EXCEPTION WHEN others THEN r:=r||E'\nT6 stage with grade refused: '||SQLERRM; END;
  PERFORM school_year_structure_remove(sch,y51,'grade',gr); PERFORM school_year_structure_remove(sch,y51,'stage',st);

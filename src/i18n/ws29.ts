@@ -311,7 +311,7 @@ const en: Dict = {
   "قبل الانضمام": "Before joining",
   "تنضم بميكروفون مكتوم؛ لا يُشغَّل الصوت ولا الشاشة إلا بضغطك.": "You join with the microphone muted; audio and screen are only turned on when you press.",
   "إعادة فحص الميكروفون": "Re-check microphone",
-  "الميكروفون": "Microphone",
+  "الم��كروفون": "Microphone",
   "الافتراضي": "Default",
   "ميكروفون": "Microphone",
   "مستوى الصوت": "Volume level",

@@ -92,7 +92,7 @@ export function receiptLines(r: Row): [string, string][] {
   const cls = [st["stage"], st["grade"], st["section"] && tx("sf.t25", { p0: st["section"] })].filter(Boolean).join(" — ");
   return [
     [tx("sf.085"), r["number"]], [tx("sf.258"), s["paid_at"]], [tx("sf.259"), issuedAt(r)],
-    [tx("sf.077"), s["school"]], [tx("sf.000"), st["name"]], [tx("sf.260"), st["national_id"] ?? "—"], ...(st["csmart_no"] ? [[tx("sf.261"), st["csmart_no"]]] : []),
+    [tx("sf.077"), s["school"]], [tx("sf.000"), st["name"]], [tx("sf.260"), st["national_id"] ?? "���"], ...(st["csmart_no"] ? [[tx("sf.261"), st["csmart_no"]]] : []),
     ...(cls ? [[tx("sf.124"), cls]] : []), ...(st["guardian"] ? [[tx("sf.262"), st["guardian"]]] : []),
     [tx("sf.063"), s["year"] ? fy(s["year"]) : "—"],
     ...allocs(s).map((a) => [a.label, money(a.amount)] as [string, string]),

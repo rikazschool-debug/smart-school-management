@@ -23,7 +23,7 @@ begin
   wf := array(select jsonb_array_elements_text(coalesce(_sc->'write_fields', '[]')));
   allowed := array(select f->>'k' from jsonb_array_elements(_r->'fields') f where coalesce((f->>'c')::boolean, false));
   reqd := array(select f->>'k' from jsonb_array_elements(_r->'fields') f where coalesce((f->>'r')::boolean, false));
-  if jsonb_typeof(_body) <> 'object' then return _api_err(400, 'bad_body', 'جسم الطلب يجب أن يكون كائن JSON'); end if;
+  if jsonb_typeof(_body) <> 'object' then return _api_err(400, 'bad_body', 'جسم الطلب يجب أن ي��ون كائن JSON'); end if;
   bad := array(select key from jsonb_object_keys(_body) key where not exists (select 1 from jsonb_array_elements(_r->'fields') f where f->>'k' = key));
   if cardinality(bad) > 0 then return _api_err(422, 'unknown_field', 'حقول غير معروفة: ' || array_to_string(bad, '، ')); end if;
   bad := array(select key from jsonb_object_keys(_body) key where not key = any(allowed));

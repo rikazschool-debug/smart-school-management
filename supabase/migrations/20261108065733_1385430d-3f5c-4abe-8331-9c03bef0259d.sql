@@ -234,7 +234,7 @@ declare c record; begin
   select * into c from conversations where id=_conv for update;
   if c is null or c.group_type not in ('section','course','class') then raise exception 'مجموعة غير صالحة'; end if;
   if c.group_type='class' and not is_school_principal(c.school_id) then raise exception 'إعدادات مجموعة الفصل لمدير المدرسة أو المالك فقط'; end if;
-  if c.group_type<>'class' and not _group_admin(_conv) then raise exception 'إعدادات المج��وع�� للمعلم المكلف أو الإدارة فقط'; end if;
+  if c.group_type<>'class' and not _group_admin(_conv) then raise exception 'إعدادات المجموعة للمعلم المكلف أو الإدارة فقط'; end if;
   if _post_policy not in ('all','moderators','staff_guardians') or (_post_policy='staff_guardians' and c.group_type<>'class') then raise exception 'إعداد غير صالح'; end if;
   update conversations set post_policy=_post_policy, allow_replies=coalesce(_allow_replies, true), allow_attachments=coalesce(_allow_attachments, true), updated_at=now() where id=_conv;
   perform _audit(c.org_id, c.school_id, _conv, null, 'settings_update', jsonb_build_object('post_policy', _post_policy, 'replies', _allow_replies, 'attachments', _allow_attachments));

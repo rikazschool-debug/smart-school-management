@@ -638,7 +638,7 @@ declare total numeric := 0; e record; i int := 0; begin
   if jsonb_array_length(h.criteria) > 0 then
     if jsonb_array_length(coalesce(_criteria,'[]')) <> jsonb_array_length(h.criteria) then raise exception 'أدخل درجة لكل بند'; end if;
     for e in select c.value cv, s.value sv from jsonb_array_elements(h.criteria) with ordinality c(value, ord) join jsonb_array_elements(_criteria) with ordinality s(value, ord) using (ord) loop
-      if (e.sv#>>'{}')::numeric < 0 or (e.sv#>>'{}')::numeric > (e.cv->>'max')::numeric then raise exception 'درجة البند «%» خارج الحدود (0 - %)', e.cv->>'label', e.cv->>'max'; end if;
+      if (e.sv#>>'{}')::numeric < 0 or (e.sv#>>'{}')::numeric > (e.cv->>'max')::numeric then raise exception 'در��ة البند «%» خارج الحدود (0 - %)', e.cv->>'label', e.cv->>'max'; end if;
       total := total + (e.sv#>>'{}')::numeric;
     end loop;
     return total;

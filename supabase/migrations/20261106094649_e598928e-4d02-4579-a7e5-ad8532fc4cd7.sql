@@ -202,7 +202,7 @@ begin
   if n.status <> 'draft' then raise exception 'المسودة ملغاة'; end if;
   if _rev is distinct from n.rev then raise exception 'تغيّرت المسودة؛ راجع المعاينة من جديد'; end if;
   t := _bc_target(n.org_id, n.target, 'send');
-  if not _bc_can_all(t,'send') then raise exception 'لا تملك صلاحية الإرسال لكل الفروع المختارة' using errcode='42501'; end if;
+  if not _bc_can_all(t,'send') then raise exception 'لا تملك صلاحي�� الإرسال لكل الفروع المختارة' using errcode='42501'; end if;
   fp := _bc_fp(t);
   select count(*) into c from _bc_audience(t);
   if c = 0 then raise exception 'لا يوجد مستلمون'; end if;
