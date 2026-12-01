@@ -78,7 +78,7 @@ export const shellEn: Dict = {
   "القائمة الرئيسية": "Main menu", "مدارس تُدار بذكاء": "Smartly managed schools", "ركاز": "Rikaz", "تم تسجيل الدخول": "Signed in", "عملي": "My work", "متعدد الأدوار": "Multiple roles",
   "وصولك موقوف حاليًا": "Your access is currently suspended", "أوقفت إدارة المؤسسة وصول حسابك. سجلك في المدرسة لم يتغير. تواصل مع الإدارة لإعادة الوصول، ثم اضغط «تحديث».": "The organization has suspended your account access. Your school record is unchanged. Contact administration to restore access, then press “Refresh”.",
   "تحديث": "Refresh", "خروج": "Sign out", "حسابك بانتظار استكمال الربط": "Your account is waiting to be linked", "دخلت بنجاح، لكن حسابك غير مرتبط بعد بسجلك في المدرسة. تواصل مع إدارة المدرسة لاستكمال الربط، ثم اضغط «تحديث».": "You signed in, but your account is not yet linked to your school record. Contact the school administration to finish linking, then press “Refresh”.",
-  "مرحبًا بك في ركاز": "Welcome to Rikaz", "لا توجد لك عضوية بعد. إن كانت مدرستك قد دعتك، اطلب منهم التأكد من بريدك ثم حدّث الصفحة. أو سجّل مؤسستك الآن لتصبح مالكها.": "You have no membership yet. If your school invited you, ask them to check your email, then refresh the page. Or register your organization now to become its owner.",
+  "مرحبًا بك في ركاز": "Welcome to Rikaz", "لا توجد لك عضوية بعد. إن كانت مدرستك قد دعتك، اطلب منهم التأكد من بريدك ثم حدّث الصفحة. أو سجّل مؤسستك الآن لتصبح ��الكها.": "You have no membership yet. If your school invited you, ask them to check your email, then refresh the page. Or register your organization now to become its owner.",
   "تم إنشاء المؤسسة والمدرسة": "Organization and school created", "اسم المؤسسة أو المجموعة التعليمية": "Organization or education group name", "اسم أول مدرسة أو فرع": "Name of the first school or branch",
   "جارٍ…": "Working…", "تسجيل المؤسسة": "Register organization",
   // shared components
@@ -103,7 +103,7 @@ export const shellEn: Dict = {
   "محاولات كثيرة؛ انتظر قليلًا ثم حاول مجددًا.": "Too many attempts. Wait a moment and try again.",
   "لم يتم تأكيد البريد الإلكتروني بعد.": "Email address not confirmed yet.",
   "تعذّر الاتصال بالإنترنت، ولم يُحفظ شيء. ما كتبته باقٍ في الصفحة؛ أعد المحاولة بعد عودة الاتصال.": "Could not reach the internet and nothing was saved. What you typed is still on the page; try again when you are back online.",
-  "عدّل شخ�� آخر هذا السجل بعد فتحك له، فلم تُحفظ تعديلاتك حتى لا تُمحى تعديلاته. انسخ ما كتبته ثم أعد فتح السجل.": "Someone else edited this record after you opened it, so your changes were not saved to avoid erasing theirs. Copy what you wrote and reopen the record.",
+  "عدّل شخص آخر هذا السجل بعد فتحك له، فلم تُحفظ تعديلاتك حتى لا تُمحى تعديلاته. انسخ ما كتبته ثم أعد فتح السجل.": "Someone else edited this record after you opened it, so your changes were not saved to avoid erasing theirs. Copy what you wrote and reopen the record.",
   // sanad
   "الأحد–الخميس، 7:00 ص – 3:00 م": "Sunday–Thursday, 7:00 AM – 3:00 PM", "نرد عادة خلال يوم عمل واحد.": "We usually reply within one working day.",
   "المساعد سند": "Sanad assistant", "سند": "Sanad", "يجيب من سجلاتك فقط": "Answers from your records only", "إغلاق": "Close",

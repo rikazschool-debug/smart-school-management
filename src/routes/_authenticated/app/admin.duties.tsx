@@ -471,7 +471,7 @@ function Setup({ ctx }: { ctx: Ctx }) { const t = useT();
           <ul className="space-y-2">{posts.data.map((p) => (
             <li key={p.id} className="flex flex-wrap items-center gap-2 rounded-xl border bg-card p-3 text-sm">
               <span className="font-semibold">{p.name}</span><span>{DUTY_KIND[p.kind]}</span><span>{hm(p.start_time)}–{hm(p.end_time)}</span><span>{t("w28.1731")} {p.required}</span>
-              <span className="text-xs text-muted-foreground">{(p.days as number[]).map((d) => DAY_NAMES[d]).join(t("w28.443"))} · {(p.eligible_roles as string[]).map((r) => STAFF_ROLES[r] ?? r).join(t("w28.443"))}</span>
+              <span className="text-xs text-muted-foreground">{(p.days as number[]).map((d) => DAY_NAMES[d]).join(t("w28.443"))} �� {(p.eligible_roles as string[]).map((r) => STAFF_ROLES[r] ?? r).join(t("w28.443"))}</span>
               {!p.active && <Pill>{t("w28.1805")}</Pill>}
               <Button size="sm" variant="outline" className="ms-auto" onClick={() => setEdit({ ...p })}>{t("w28.249")}</Button>
             </li>

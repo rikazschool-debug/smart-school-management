@@ -12,7 +12,7 @@
 |---|---|
 | موظف بالاسم (`person`) | قائمة الأشخاص المعتمدة `people_pick` بغرض `automation` (أسماء فقط) |
 | الدور (`role`) — الجميع / أشخاص محددون / المرتبط بالسجل | العضويات الحالية + القواعد القائمة `_au_rcpt` |
-| ا��مسمى الوظيفي (`title`) | `hr_assignments.job_title` السارية |
+| المسمى الوظيفي (`title`) | `hr_assignments.job_title` السارية |
 | التصنيف الوظيفي (`category`) | `hr_assignments.category_id` ← `hr_job_categories` |
 | القسم (`dept`) رئيسي أو أكاديمي | `hr_assignments.department` / `memberships.department_id` |
 | المدير المباشر وما فوقه 1–3 (`manager`) | سلسلة `hr_assignments.manager_id` |

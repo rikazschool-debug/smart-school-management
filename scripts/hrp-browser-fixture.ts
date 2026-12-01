@@ -46,7 +46,7 @@ for (const [emp, basic] of [[E, "6000"], [M, "5000"]] as const) {
   await admin.from("hr_contract_versions").insert({ contract_id: c.data!.id, version: 1, status: "accepted", effective_from: "2024-09-01", data: { kind: "open", start_date: "2024-09-01", comp: [{ kind: "basic", label: "الأجر الأساسي", amount: basic, currency: "SAR", period: "monthly" }, { kind: "allowance", label: "بدل سكن", amount: "1500", currency: "SAR", period: "monthly" }] } });
 }
 const d = new Date(); const M0 = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1)).toISOString().slice(0, 7);
-const IB = (await users.hr!.c.rpc("hr_pay_item_save", { _org: org, _id: null, _name: "��كافأة تميز", _kind: "earning", _active: true })).data;
+const IB = (await users.hr!.c.rpc("hr_pay_item_save", { _org: org, _id: null, _name: "مكافأة تميز", _kind: "earning", _active: true })).data;
 const D = (await users.hr!.c.rpc("hr_decision_save", { _org: org, _p: { employee_id: E, item_id: IB, amount: 500, mode: "once", from_month: M0, reason: "تميز" } })).data;
 await users.mapr!.c.rpc("hr_decision_act", { _id: D, _rev: 1, _action: "approve", _reason: null });
 const AV = (await users.emp!.c.rpc("hr_advance_request", { _org: org, _p: { amount: 900, installments: 3, start_month: M0, reason: "ظرف طارئ" } })).data;

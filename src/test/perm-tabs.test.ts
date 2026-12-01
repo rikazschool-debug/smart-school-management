@@ -3,7 +3,7 @@ import { peopleForTab, type PermPerson } from "@/lib/perm-tabs";
 
 const people: PermPerson[] = [
   { user_id: "a", name: "أحمد", base: [{ role: "teacher", school: "فرع 1", active: true }], roles: ["r1"] },
-  { user_id: "b", name: "س��رة", base: [{ role: "vice_principal", school: "فرع 2", active: true }], roles: [] },
+  { user_id: "b", name: "سارة", base: [{ role: "vice_principal", school: "فرع 2", active: true }], roles: [] },
 ];
 
 describe("permissions page tabs", () => {

@@ -214,7 +214,7 @@ begin
   select * into e from hr_employees where id=r.employee_id;
   if r.evaluator=auth.uid() or e.user_id=auth.uid() then raise exception 'يبت في الاعتراض غير المقيّم وغير الموظف'; end if;
   if r.status<>'objected' then raise exception 'لا يوجد اعتراض قائم'; end if;
-  if length(btrim(coalesce(_note,''))) < 3 then raise exception 'اكتب نتيجة ��لبت'; end if;
+  if length(btrim(coalesce(_note,''))) < 3 then raise exception 'اكتب نتيجة البت'; end if;
   if _amend and (_total is null or _total < 0 or _total > 100) then raise exception 'النتيجة المعدلة بين 0 و100'; end if;
   update hr_pf_reviews set status='resolved', resolution=case when _amend then 'amended' else 'upheld' end, resolution_note=btrim(_note), resolved_by=auth.uid(), resolved_at=now(),
     final_total=case when _amend then round(_total,2) else r.published_total end where id=_id;
