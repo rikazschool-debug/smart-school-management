@@ -45,7 +45,7 @@ if (cmd === "setup") {
   if (ex && !ex.mine) throw new Error("this number already belongs to a real login — refusing to touch it");
   let uid = ex?.id;
   if (!uid) {
-    const { data, error } = await admin.auth.admin.createUser({ phone, phone_confirm: false, user_metadata: { full_name: "حساب ت��رب�� رمز واتساب", otp_live_test: true } });
+    const { data, error } = await admin.auth.admin.createUser({ phone, phone_confirm: false, user_metadata: { full_name: "حساب تجربة رمز واتساب", otp_live_test: true } });
     if (error) throw error;
     uid = data.user.id;
   }

@@ -37,7 +37,7 @@ try {
   const sc = await pr.c.rpc("set_staff_scope", { _school: S, _user: vp.id, _kind: "vice", _departments: [], _teachers: tRows });
   if (sc.error) throw sc.error;
   const formD = { name: "طلب نشاط مدرسي", purpose: "أنشطة", audience: ["teacher"], handler_user: vp.id, allow_files: true,
-    fields: [{ label: "اسم النشاط", type: "text", required: true }, { label: "التاري��", type: "date", required: true }, { label: "النوع", type: "choice", options: ["ثقافي", "رياضي"], required: false }] };
+    fields: [{ label: "اسم النشاط", type: "text", required: true }, { label: "التاريخ", type: "date", required: true }, { label: "النوع", type: "choice", options: ["ثقافي", "رياضي"], required: false }] };
   // ---- forms ----
   const fx = await vp.c.rpc("adm_save_form", { _id: null, _school: S, _d: formD });
   check("F1 vice principal cannot create forms", !!fx.error);

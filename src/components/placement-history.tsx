@@ -5,7 +5,7 @@ import { arabicError } from "@/lib/session";
 import { formatAcademicYear } from "@/lib/academic-year";
 
 const ST: Record<string, string> = { active: "حالي", ended: "منتهٍ", transferred: "منقول", withdrawn: "منسحب", completed: "مكتمل" };
-const d = (s?: string | null) => (s ? new Date(s).toLocaleDateString("ar-SA-u-nu-latn") : "—");
+const d = (s?: string | null) => (s ? new Date(s).toLocaleDateString("ar-SA-u-nu-latn") : "���");
 export const placementLabel = (e?: Row) => (e ? `${e["sections"]?.grades?.name ?? ""} / شعبة ${e["sections"]?.name ?? ""}` : "");
 
 export function usePlacements(studentId: string) {

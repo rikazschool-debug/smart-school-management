@@ -118,7 +118,7 @@ begin
     if dt < df then raise exception 'تاريخ النهاية قبل البداية'; end if;
     if dt - df > 30 then raise exception 'الغياب أطول من 31 يومًا'; end if;
   end if;
-  if df < td - 30 or df > td + 180 then raise exception 'التاريخ خار�� المدى المسموح (30 يومًا ماضية حتى 180 يومًا قادمة)'; end if;
+  if df < td - 30 or df > td + 180 then raise exception 'التاريخ خارج المدى المسموح (30 يومًا ماضية حتى 180 يومًا قادمة)'; end if;
   if length(rs) < 3 then raise exception 'اكتب السبب'; end if;
   if length(rs) > 500 then raise exception 'السبب أطول من المسموح'; end if;
   rg := _hr_pm_range(k, df, dt, tf, tt);
@@ -357,7 +357,7 @@ begin
   if srows is null or stot is null then raise exception 'عدد صفوف المصدر وإجماليه مطلوبان'; end if;
   c := _hr_open_check(_org,_kind,_p->'rows','prepare');
   if (c->>'errors')::int > 0 then raise exception 'صحّح الصفوف الخاطئة قبل الحفظ (%)', c->>'errors'; end if;
-  if (c->>'ok')::int = 0 then raise exception 'لا صفوف جديدة؛ كل الصفوف مسجلة سابقًا'; end if;
+  if (c->>'ok')::int = 0 then raise exception 'لا صف��ف جديدة؛ كل الصفوف مسجلة سابقًا'; end if;
   insert into hr_open_batches(org_id,kind,title,source_ref,source_rows,source_total,rows,row_count,skipped,total,by_school,prepared_by)
   values(_org,_kind,ttl,ref,srows,stot,(select jsonb_agg(r) from jsonb_array_elements(c->'rows') r where r->>'status'='ok'),(c->>'ok')::int,(c->>'duplicates')::int,(c->>'total')::numeric,c->'by_school',auth.uid())
   returning hr_open_batches.id into nid;

@@ -504,7 +504,7 @@ begin
     update sv_records set status='submitted', submitted_at=now(), needs_reason=null, rev=rev+1, updated_at=now() where id=_id returning * into r;
     if not _none then
       for u in select distinct m.user_id from memberships m where m.school_id=r.school_id and m.role='principal' and m.is_active and m.user_id<>r.author_id loop
-        perform _notify(u.user_id, r.school_id, 'supervision', 'سجل إشرافي بانتظار الم��اجعة', r.form_snapshot->>'title', '/app/supervision?tab=records&id='||r.id, 'sv-sub-'||r.id||'-'||r.rev); end loop;
+        perform _notify(u.user_id, r.school_id, 'supervision', 'سجل إشرافي بانتظار المراجعة', r.form_snapshot->>'title', '/app/supervision?tab=records&id='||r.id, 'sv-sub-'||r.id||'-'||r.rev); end loop;
     end if;
     if r.teacher_id is not null then perform _notify((select user_id from teachers where id=r.teacher_id), r.school_id, 'supervision', 'سجل إشرافي يخصك', r.form_snapshot->>'title', '/app/supervision?tab=records&id='||r.id, 'sv-t-'||r.id||'-'||r.rev); end if;
   elsif _action='request_info' then

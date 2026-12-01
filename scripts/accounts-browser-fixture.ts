@@ -55,7 +55,7 @@ function sheet(grade: string, fasl: string, people: [string, string, string][]) 
   aoa[24] = ["ملاحظات", "بيانات القيد", "تاريخ الميلاد", "بيانات الهوية", null, "اسم الطالب", "م"];
   aoa[25] = [null, "حالة القيد", "Date of birth", "رقمها", "نوعها", "Student's Name", null];
   people.forEach(([n, i, d], k) => { aoa.push(["", "مستجد", d, i, "رقم الهوية", n, k + 1]); aoa.push(["", "", d, "", "", "TEST NAME", ""]); });
-  aoa.push([]); aoa.push(["طُبع آل��ًا"]);
+  aoa.push([]); aoa.push(["طُبع آليًا"]);
   return XLSX.utils.aoa_to_sheet(aoa.map((r) => r ?? []));
 }
 mkdirSync(DIR, { recursive: true });

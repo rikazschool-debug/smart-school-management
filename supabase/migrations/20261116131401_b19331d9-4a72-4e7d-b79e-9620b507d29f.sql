@@ -102,7 +102,7 @@ DECLARE g edu_programs; why text:=trim(coalesce(_p->>'reason','')); oc text:=tri
     UPDATE edu_programs SET status='done',outcome=oc,participants=n,rev=rev+1 WHERE id=_id;
   ELSIF _action='cancel' THEN
     IF g.status NOT IN ('planned','in_progress') THEN RAISE EXCEPTION 'لا يمكن إلغاء البرنامج في حالته الحالية'; END IF;
-    IF length(why)<3 THEN RAISE EXCEPTION 'اكتب سبب الإلغاء'; END IF;
+    IF length(why)<3 THEN RAISE EXCEPTION '��كتب سبب الإلغاء'; END IF;
     UPDATE edu_programs SET status='cancelled',reason=why,rev=rev+1 WHERE id=_id;
   ELSIF _action='reopen' THEN
     IF g.status NOT IN ('done','cancelled') THEN RAISE EXCEPTION 'البرنامج مفتوح'; END IF;
