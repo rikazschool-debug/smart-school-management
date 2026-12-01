@@ -56,7 +56,7 @@ $$;
 -- programs
 CREATE OR REPLACE FUNCTION private._edu_prog_check(_p jsonb) RETURNS void LANGUAGE plpgsql IMMUTABLE SET search_path=public AS $$
 DECLARE s date:=nullif(_p->>'start_date','')::date; e date:=nullif(_p->>'end_date','')::date; BEGIN
-  IF coalesce(_p->>'kind','') NOT IN ('preventive','developmental','remedial') THEN RAISE EXCEPTION 'اختر نوع البرنامج'; END IF;
+  IF coalesce(_p->>'kind','') NOT IN ('preventive','developmental','remedial') THEN RAISE EXCEPTION '��ختر نوع البرنامج'; END IF;
   IF coalesce(_p->>'domain','') NOT IN ('academic','behavioral','social','psychological','health','vocational','other') THEN RAISE EXCEPTION 'اختر مجال البرنامج'; END IF;
   IF length(trim(coalesce(_p->>'title',''))) NOT BETWEEN 3 AND 200 THEN RAISE EXCEPTION 'اكتب عنوان البرنامج'; END IF;
   IF length(trim(coalesce(_p->>'objectives',''))) NOT BETWEEN 10 AND 3000 THEN RAISE EXCEPTION 'اكتب أهداف البرنامج (10 أحرف على الأقل)'; END IF;

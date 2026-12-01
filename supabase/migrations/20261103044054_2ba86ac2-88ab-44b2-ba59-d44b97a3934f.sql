@@ -113,7 +113,7 @@ declare a account_setup; conf boolean; org uuid; begin
   if a.need_password and not _password_changed then raise exception 'يلزم تغيير كلمة المرور أولًا'; end if;
   if a.need_phone then
     select phone_confirmed_at is not null into conf from auth.users where id=_uid;
-    if not coalesce(conf,false) then raise exception 'يلزم تأكيد الجوال برمز واتساب أولًا'; end if;
+    if not coalesce(conf,false) then raise exception '��لزم تأكيد الجوال برمز واتساب أولًا'; end if;
   end if;
   if a.kind = 'student' then update students set user_id=_uid where id=a.subject_id and (user_id is null or user_id=_uid);
   elsif a.kind = 'teacher' then update teachers set user_id=_uid where id=a.subject_id and (user_id is null or user_id=_uid);

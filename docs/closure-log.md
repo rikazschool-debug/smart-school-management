@@ -787,7 +787,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - رحلات المتصفح بحسابات منفصلة (كمبيوتر 1280 وجوال 390): identity-journey 13/13، family-journey 24/24، batch1-journey 13/13، gv-journey 7/7 (خطوة الاستقبال تُتخطى عندما لا يقع الموعد المختار اليوم)، all-dashboards 38/38 (19 لوحة × مقاسان).
 - الرحلات القديمة كانت تدخل عبر نموذج البريد/كلمة المرور الذي أزيل في B3.8؛ صارت تدخل باستعادة جلسة حقيقية عبر scripts/lib/session_login.py. أُضيفت انتظارات تحميل في ثلاث رحلات (التوقيت فقط، لا تغيير في التطبيق).
 - بيانات الاختبار أزيلت (teardown لكل fixture).
-- ما زال منفصلًا: اختبار واتساب الحقيقي (ينتظر رقمًا بموافقة صاحب��)، والنشر — لم يُنشر.
+- ما زال منفصلًا: اختبار واتساب الحقيقي (ينتظر رقمًا بموافقة صاحبه)، والنشر — لم يُنشر.
 
 
 ## B4 — Daily attendance by first-period teacher (Nov 8 2026, staging)
@@ -931,7 +931,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - داخل الفصل الرقمي أربعة أقسام في الصفحة والقائمة الجانبية: المواد والمعلمون، الطلاب، أولياء الأمور، مجموعة الفصل. المدير/المالك/الوكيل/شؤون الطلاب يرون الأربعة؛ المعلم بلا قائمة أولياء الأمور؛ ولي الأمر والطالب «المواد والمعلمون» فقط، ويحجب الخادم قوائم الطلاب وأولياء الأمور عنهم. ولي الأمر يدخل الفصل تلقائيًا بالعلاقة الموثّقة وتسكين ابنه، ويتبعه عند النقل، ويدخل أكثر من فصل إن تعدد الأبناء. رابط مجموعة الفصل يظهر لأعضائها فقط ولا يضيف أعضاء. classroom-room-e2e 42/42؛ تحقق المتصفح: مدير وولي أمر.
 
 ## Nov 10 2026 — قالب «تجهيز حساب ولي الأمر»
-- ربط القالب المعتمد rikaz_guardian_account_ready (المتغيرات من WATI: 1 = اسم ولي الأمر، 2 = اسم المدرسة). الإشعار يُرسل مرة واحدة فقط عند إنشاء حساب ولي أمر جديد بجوال صالح؛ ربط أخ أو فرع آخر أو إعادة الاستيراد لا يكرره؛ هوية ولي الأمر نفسها في فرع آخر تستخدم الحساب نفسه. حالة الإشعار ظاهرة في قائمة أولياء الأمور. تحقق: استيراد Excel لأخوين بولي واحد (رسالة واحدة)، إعادة الاستيراد (لا رسالة)، إضافة يدوية بلا جوال ثم إضافة الجوال مرتين (رسالة واحدة)، أخ في فرع آخر (الحساب نفسه، لا رسالة). الصف الوحيد المنتظر قبل اعتماد القالب عُلّم «لم يُرسل».
+- ربط القالب المعتمد rikaz_guardian_account_ready (المتغيرات من WATI: 1 = اسم ولي الأمر�� 2 = اسم المدرسة). الإشعار يُرسل مرة واحدة فقط عند إنشاء حساب ولي أمر جديد بجوال صالح؛ ربط أخ أو فرع آخر أو إعادة الاستيراد لا يكرره؛ هوية ولي الأمر نفسها في فرع آخر تستخدم الحساب نفسه. حالة الإشعار ظاهرة في قائمة أولياء الأمور. تحقق: استيراد Excel لأخوين بولي واحد (رسالة واحدة)، إعادة الاستيراد (لا رسالة)، إضافة يدوية بلا جوال ثم إضافة الجوال مرتين (رسالة واحدة)، أخ في فرع آخر (الحساب نفسه، لا رسالة). الصف الوحيد المنتظر قبل اعتماد القالب عُلّم «لم يُرسل».
 
 - Nov 10 2026 10:38 UTC: رسالة تجربة واحدة بقالب rikaz_guardian_account_ready إلى الرقم الذي وافق عليه المستخدم ببيانات وهمية (ولي أمر تجريبي / مدرسة ركاز التجريبية)؛ WATI قبلها (accepted)، والسحب الثاني لم يُعد الإرسال؛ حُذف سجل التجربة.
 
@@ -1245,7 +1245,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - 2026-11-19: منع إعادة تجهيز حساب ولي أمر أو معلم له حساب معلّق لنفس السجل والفرع، دون تغيير صلاحيات الإنشاء. لا تغيير لقاعدة البيانات أو إرسال رسائل أو نشر؛ تفعيل الدخول وتغيير جوال الحساب بانتظار الملفات الأصلية ونسخة احتياطية للاختبار.
 
 ## 2026-11-19 — أول دخول بالهوية وتغيير الجوال (مطابقة لإصلاح الخادم)
-- قاعدة الاختبار: _idl_resolve_staged_guardian/_teacher، _idl_issue/_idl_verify (تفعيل بعد صحة الرمز فقط)، مشغّل preserve_login_phone على guardians/teachers/hr_employees/org_owner_identity. منفّذ ومختَبَر جزئيًا: الدوال والمشغلات موجودة والصلاحيات مغلقة�� 12 اختبار SQL معزول نجحت؛ 23 اختبار دخول نجحت.
+- قاعدة الاختبار: _idl_resolve_staged_guardian/_teacher، _idl_issue/_idl_verify (تفعيل بعد صحة الرمز فقط)، مشغّل preserve_login_phone على guardians/teachers/hr_employees/org_owner_identity. منفّذ ومختَبَر جزئيًا: الدوال والمشغلات موجودة والصلاحيات مغلقة؛ 12 اختبار SQL م��زول نجحت؛ 23 اختبار دخول نجحت.
 - الكود: guardian-activation.server.ts + verifyIdCode. حماية الحساب المجهّز في accounts.functions.ts موجودة مسبقًا (أشد من الرقعة).
 - غير متحقق: دخول حقيقي برمز واتساب على قاعدة الاختبار، وتغيير جوال فعلي من الشاشة.
 
@@ -1492,7 +1492,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 ## 2026-11-30 — Promotion (stage 3, test DB)
 - promo_items + promo_preview/promo_apply; «استيراد وترقية الطلاب» in الطلاب والتسكين. Evidence: promo-e2e 12/12 (منفّذ ومختَبَر); UI منفّذ دون اختبار. Open: receiving-school transfer (غير مكتمل).
 - Nov 30: withdraw-e2e 13/13 — withdrawn student/guardian lose course access, guardian keeps child record and finance read.
-- Nov 30: offered-grades-e2e 8/8; students list gains «العام الدراسي» filter; promotion hides «بقاء» when the grade is not offered.
+- Nov 30: offered-grades-e2e 8/8; students list gains «العام الدر��سي» filter; promotion hides «بقاء» when the grade is not offered.
 - Nov 30: year-transition-e2e 19/19; promo-e2e 12/12 (checks 7/9 updated to the deferred-close rule, guardian-link fixture fixed); school-years 12/12; withdraw 13/13; offered-grades 8/8. Branch gating switched to schools.kind. UI not browser-tested.
 - Nov 30: year-transition 23/23 (server past-year + branch checks), sf-years 14/14 (carry-over re-run), rls 96/96, homework 37/37, promo 12/12, school-years 12/12, withdraw 13/13, offered-grades 8/8; schools-e2e #7 pre-existing.
 ## 2026-11-30 — مراجعة تحديث VPS بعد اللغة والأعوام

@@ -95,7 +95,7 @@ async function main() {
   const rp = await pr.c.rpc("class_group_remove_member", { _conv: gA, _user: pr.id, _reason: "x" }); ok("16 principal cannot be removed", !!rp.error);
   await pr.c.rpc("class_group_restore_auto", { _conv: gA, _user: g1.id });
   ok("17 restore automatic membership", one(await mem(gA), g1.id).length === 1);
-  const blk = await g1.c.rpc("send_message", { _conv: gA, _body: "مرحبا", _client_id: crypto.randomUUID() }); ok("18 guardian can post under default policy", !blk.error, blk.error?.message);
+  const blk = await g1.c.rpc("send_message", { _conv: gA, _body: "مر��با", _client_id: crypto.randomUUID() }); ok("18 guardian can post under default policy", !blk.error, blk.error?.message);
   await pr.c.rpc("set_class_group_settings", { _conv: gA, _post_policy: "staff_guardians", _allow_replies: true, _allow_attachments: true });
   const sb = await st.c.rpc("send_message", { _conv: gA, _body: "طالب", _client_id: crypto.randomUUID() });
   const gb = await g1.c.rpc("send_message", { _conv: gA, _body: "ولي", _client_id: crypto.randomUUID() });

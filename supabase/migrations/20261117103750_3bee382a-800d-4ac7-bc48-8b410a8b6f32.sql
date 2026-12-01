@@ -97,7 +97,7 @@ begin
    "acceptance":"مصدر ومرجع ودليل ووصف للاحتياج؛ رأي المعلم اختياري ويُحفظ منفصلًا.",
    "note":"نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة.",
    "refs":[{"s":"lf","use":"معيار Evidence: بناء التعلم المهني على بيانات","limits":"ممارسة دولية استرشادية."},
-           {"s":"etec","use":"دعم التطوير المهني وفق نتائج التقويم والاحتياجات","limits":"النص من ملحق استطلاع؛ لم يُتحقق من الإصدار النافذ."}],
+           {"s":"etec","use":"دعم التطوير المهني وفق نتائج التقويم والاحتياجات","limits":"النص من ملحق استطلاع�� لم يُتحقق من الإصدار النافذ."}],
    "spec":{"approve":"principal","teacher":true,"create":["supervisor","principal","teacher"],"steps":true,"sections":[
     {"title":"المصدر","fields":[
       {"key":"source","label":"مصدر الاحتياج","type":"select","required":true,"options":["زيارة","تحليل نتائج","مراجعة أعمال","طلب المعلم","احتياج تخصصي معتمد"]},
@@ -120,7 +120,7 @@ begin
    "spec":{"approve":"principal","create":["supervisor","principal"],"steps":true,"sections":[
     {"title":"البرنامج","fields":[
       {"key":"title","label":"عنوان البرنامج","type":"text","required":true},
-      {"key":"kind","label":"ا��نوع","type":"select","required":true,"options":["ورشة","درس تطبيقي","تبادل زيارات","دورة","مجتمع تعلم","قراءة موجهة"]},
+      {"key":"kind","label":"النوع","type":"select","required":true,"options":["ورشة","درس تطبيقي","تبادل زيارات","دورة","مجتمع تعلم","قراءة موجهة"]},
       {"key":"starts","label":"التاريخ","type":"date","required":true},
       {"key":"ends","label":"تاريخ الانتهاء","type":"date"},
       {"key":"hours","label":"الساعات المخططة","type":"number","required":true,"help":"الساعات المعتمدة تُحسب من الحضور الفعلي فقط."},

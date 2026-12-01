@@ -487,7 +487,7 @@ language plpgsql security definer set search_path = public as $$
 begin
   if not is_org_owner(_org) then raise exception 'غير مصرح'; end if;
   update adms_orgs set processing_enabled = coalesce(_on, false) where org_id = _org;
-  if not found then raise exception 'لا يوجد ربط بالجسر'; end if;
+  if not found then raise exception 'لا يوجد ربط بالجس��'; end if;
   perform _adms_log(_org, 'processing_set', null, jsonb_build_object('on', _on));
 end $$;
 

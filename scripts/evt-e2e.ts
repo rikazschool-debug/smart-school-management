@@ -127,7 +127,7 @@ try {
   const vOld = await sub("هند", "0555000222", crypto.randomUUID(), "2014-01-01", 9);
   check("18 stale form version returns the current fields", vOld.error === "version" && vOld.version === 1 && Array.isArray(vOld.fields), vOld);
   const bad = await sub("هند", "12", crypto.randomUUID());
-  check("19 invalid phone refused with a clear message", bad.error === "invalid" && /الجوا��/.test(bad.message), bad);
+  check("19 invalid phone refused with a clear message", bad.error === "invalid" && /الجوال/.test(bad.message), bad);
   const a3 = await sub("هند الثالثة", "0555000333", crypto.randomUUID());
   const a4 = await sub("نورة الرابعة", "0555000444", crypto.randomUUID());
   const apps = (await R(p1, "evt_apps", { _org: OA, _item: C1 })).d;

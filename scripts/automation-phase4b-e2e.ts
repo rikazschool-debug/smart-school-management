@@ -208,7 +208,7 @@ try {
     const rf = await rule("تقييم مستحق", "hr.performance.due", cond(["handler", "manager"], "تقييم أداء مستحق", { when: { var: "days_left", op: "lte", value: 7 } })); await go(rf);
     await tick(); await tick();
     if (check("unreturned custody: direct manager (from HR structure) and owner once", once(await notes(mgr.id, "عهدة بلا إقرار")) && once(await notes(owner.id, "عهدة بلا إقرار")))) passedEvents.push("hr.asset.unreturned");
-    const pf = await notes(pr.id, "تقييم أداء مستحق");
+    const pf = await notes(pr.id, "تقييم أ��اء مستحق");
     const pOk = check("performance due: evaluator and direct manager once", once(pf) && once(await notes(mgr.id, "تقييم أداء مستحق")));
     if (check("performance notification has no score", !!pf[0] && !/99/.test(JSON.stringify({ t: pf[0]?.title, b: pf[0]?.body })), pf[0]) && pOk) passedEvents.push("hr.performance.due");
     await off(ra); await off(rf); }
@@ -233,7 +233,7 @@ try {
   // ---------- priority + conflicts ----------
   { await admin.from("adm_tasks").update({ status: "done" }).eq("school_id", S);
     await ins("adm_tasks", { school_id: S, title: "تعارض", assignee: te.id, assigner: vp.id, due_date: day(-2), status: "new" });
-    const lo = await rule("منخفضة", "adm.task.overdue", cond(["assigner"], "أولو��ة منخفضة", { priority: 9 }));
+    const lo = await rule("منخفضة", "adm.task.overdue", cond(["assigner"], "أولوية منخفضة", { priority: 9 }));
     const hi = await rule("عالية", "adm.task.overdue", cond(["assigner"], "أولوية عالية", { priority: 1 }));
     await go(lo); await go(hi); await owner.c.rpc("au_rule_run_now", { _id: lo }); await tick(); await tick();
     check("two rules on the same record and person: higher priority delivers", once(await notes(vp.id, "أولوية عالية")));

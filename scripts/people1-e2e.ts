@@ -50,7 +50,7 @@ try {
   check("disabled category refused for new assignments", has(await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "موظف آخر", school_id: A, category_id: cT } }), "غير متاح"));
   check("past use of disabled category kept", (await admin.from("hr_assignments").select("id").eq("category_id", cT)).data!.length === 1);
   const g = (await owner.c.rpc("hr_employee_get", { _id: E.data })).data as any;
-  check("employee file shows category per assignment", g.assignments.some((x: any) => x.category === "معلم") && g.assignments.some((x: any) => x.category === "مدير ��درسة"), g.assignments);
+  check("employee file shows category per assignment", g.assignments.some((x: any) => x.category === "معلم") && g.assignments.some((x: any) => x.category === "مدير مدرسة"), g.assignments);
 
   // ---------- display names
   const emp = (await admin.from("hr_employees").select("display_name, display_name_manual").eq("id", E.data).single()).data!;

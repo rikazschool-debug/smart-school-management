@@ -313,7 +313,7 @@ begin
   if _action='receive' then
     if a.status <> 'new' then raise exception 'الطلب مستلم مسبقًا'; end if;
     update ad_applications set status='received', first_taken_at=coalesce(first_taken_at,now()), assignee=coalesce(assignee,me) where id=_id;
-    perform _ad_ev(_id,'status','تم الاستلام',jsonb_build_object('status',a.status),jsonb_build_object('status','received'),_key);
+    perform _ad_ev(_id,'status','��م الاستلام',jsonb_build_object('status',a.status),jsonb_build_object('status','received'),_key);
   elsif _action='claim' then
     if a.assignee is not null then raise exception 'الطلب مسند لشخص آخر'; end if;
     update ad_applications set assignee=me where id=_id;

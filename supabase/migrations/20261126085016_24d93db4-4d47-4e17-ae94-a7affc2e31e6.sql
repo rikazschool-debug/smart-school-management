@@ -207,7 +207,7 @@ select 'api:'||(c->>'key'), c->>'key', coalesce(c->>'menu','—'), c->>'sub', co
   when c->>'key' in ('health_stats','guardian_visit_stats','class_visit_stats','guardian_rating_stats','reports') then 'needs_service'
   else 'eligible' end,
  case
-  when c->>'key' = 'fin_obligations' then '��رتبط عبر «حسابات الطلاب» لكل طالب'
+  when c->>'key' = 'fin_obligations' then 'مرتبط عبر «حسابات الطلاب» لكل طالب'
   when c->>'key' = 'org_documents' then 'مرتبط عبر «وثائق المجموعة والمدارس»'
   when c->>'key' = 'attendance' then 'مرتبط عبر «غياب الطلاب»'
   when c->>'key' in ('building_maintenance','bus_maintenance') then 'مرتبط عبر «صيانة المباني والمركبات»'

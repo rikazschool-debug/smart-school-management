@@ -49,7 +49,7 @@ async def main():
         await (await fc.value).set_files("/tmp/browser/xb/note.txt"); await ap.wait_for_timeout(2000)
         await ap.get_by_label("نص الرسالة").fill("مرفق للزميل"); await ap.get_by_role("button", name="إرسال", exact=True).click(force=True); await ap.wait_for_timeout(6000)
         await ap.screenshot(path=S + "2-a-sent.png")
-        check("attachment message sent (chip cleared, shown in thread)", "مرفق للز��يل" in await ap.locator("body").inner_text() and await ap.get_by_text("جاهز").count() == 0)
+        check("attachment message sent (chip cleared, shown in thread)", "مرفق للزميل" in await ap.locator("body").inner_text() and await ap.get_by_text("جاهز").count() == 0)
         # B side
         b, bp, berr = await login(br, "b")
         await bp.goto(B + "/app/communication", wait_until="domcontentloaded"); await bp.wait_for_timeout(5000)
