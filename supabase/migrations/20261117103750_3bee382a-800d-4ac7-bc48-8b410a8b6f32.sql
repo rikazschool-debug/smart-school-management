@@ -213,7 +213,7 @@ begin
       {"key":"practice","label":"تطبيق مقترح في الصف","type":"textarea","example":"جرّب بطاقة خروج من سؤالين في حصتين هذا الأسبوع."}]},
     {"title":"المصدر والحقوق","fields":[
       {"key":"source_kind","label":"مصدر المحتوى","type":"select","required":true,"options":["محتوى داخلي","مقتبس من مرجع منشور"]},
-      {"key":"references","label":"المراجع","type":"textarea","required":true,"when":{"field":"source_kind","eq":"مقتبس من مرجع منشور"}},
+      {"key":"references","label":"المراجع","type":"textarea","required":true,"when":{"field":"source_kind","eq":"مقتب�� من مرجع منشور"}},
       {"key":"rights","label":"حقوق الاستخدام","type":"textarea","required":true,"when":{"field":"source_kind","eq":"مقتبس من مرجع منشور"},"help":"مثل: اقتباس قصير مع الإحالة، أو رخصة مفتوحة."}]}]}},
 
   {"key":"periodic_report","title":"التقرير الإشرافي الدوري",

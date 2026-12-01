@@ -191,7 +191,7 @@ begin
       if v <> a.rev then return _api_err(409, 'stale_record', 'تغيّر السجل في ركاز منذ آخر قراءة؛ أعد القراءة ثم أرسل التعديل'); end if;
     end if;
     if _body ? 'guardian_name' then gname := nullif(btrim(coalesce(_body->>'guardian_name', '')), ''); if length(coalesce(gname, '')) > 120 then return _api_err(422, 'invalid_field', 'guardian_name أطول من المسموح'); end if; changed := changed || 'guardian_name'; end if;
-    if _body ? 'email' then em := nullif(btrim(coalesce(_body->>'email', '')), ''); if em is not null and (length(em) > 160 or em !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$') then return _api_err(422, 'invalid_field', 'email: صيغة بريد غير صح��حة'); end if; changed := changed || 'email'; end if;
+    if _body ? 'email' then em := nullif(btrim(coalesce(_body->>'email', '')), ''); if em is not null and (length(em) > 160 or em !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$') then return _api_err(422, 'invalid_field', 'email: صيغة بريد غير صحيحة'); end if; changed := changed || 'email'; end if;
     if _body ? 'notes' then nts := nullif(btrim(coalesce(_body->>'notes', '')), ''); if length(coalesce(nts, '')) > 2000 then return _api_err(422, 'invalid_field', 'notes أطول من المسموح'); end if; changed := changed || 'notes'; end if;
     if cardinality(changed) = 0 then return _api_err(422, 'nothing_to_update', 'لا توجد حقول للتعديل'); end if;
     update ad_applications set
@@ -400,7 +400,7 @@ begin
     select count(*) into n from api_requests where key_id = k.id and at > now() - interval '1 minute' and outcome <> 'rate_limited';
     if n >= k.rate_min then
       out := _api_err(429, 'rate_limited', 'تجاوزت حد الطلبات في الدقيقة');
-      perform _api_alert(k.org_id, k.id, 'rate', 'تجاوز حد الطلبات', k.name || ' — ' || k.rate_min || ' طلب/دقيقة');
+      perform _api_alert(k.org_id, k.id, 'rate', 'تجاوز حد الطلبات', k.name || ' — ' || k.rate_min || ' ط��ب/دقيقة');
     elsif (select count(*) from api_requests where key_id = k.id and at > now() - interval '1 day' and outcome <> 'rate_limited') >= k.rate_day then
       out := _api_err(429, 'rate_limited_daily', 'تجاوزت حد الطلبات اليومي');
       perform _api_alert(k.org_id, k.id, 'rate_day', 'تجاوز الحد اليومي للطلبات', k.name || ' — ' || k.rate_day || ' طلب/يوم');

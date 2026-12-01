@@ -51,7 +51,7 @@ async def main():
         await panel.get_by_role('checkbox',name='احترام فترة منع الإشعارات').uncheck()
         await page.get_by_role('button',name='شرط القاعدة',exact=True).click()
         await condition(panel)
-        await page.get_by_role('button',name='��شع��ر',exact=True).click()
+        await page.get_by_role('button',name='إشعار',exact=True).click()
         await panel.get_by_role('checkbox',name='ولي الأمر',exact=True).check()
         await field(panel,page,'عنوان الإشعار','input').fill('مطالبة {{student_name}}')
         await field(panel,page,'نص الإشعار (اختياري — الافتراضي وصف السجل)','textarea').fill('المتأخر {{overdue}} ريال — {{school_name}} — {{year_name}}')

@@ -488,7 +488,7 @@ begin
     end if;
     nxt := 'approved';
   elsif _action = 'cancel' then
-    if e.status not in ('draft','returned') then raise exception 'يُلغى المصروف قبل تقديمه فقط'; end if;
+    if e.status not in ('draft','returned') then raise exception 'ي��لغى المصروف قبل تقديمه فقط'; end if;
     if e.created_by <> me then raise exception 'غير مصرح' using errcode='42501'; end if;
     nxt := 'cancelled';
   else raise exception 'إجراء غير معروف'; end if;
@@ -674,7 +674,7 @@ create or replace function public.pc_expense_list(_org uuid, _status text, _q te
 returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare me uuid := auth.uid(); q text := nullif(btrim(coalesce(_q,'')),''); rows jsonb; n bigint; sums jsonb;
 begin
-  if perm_scope(_org, me, 'procurement', 'view') is null then raise exception 'غير مصرح' using errcode='42501'; end if;
+  if perm_scope(_org, me, 'procurement', 'view') is null then raise exception 'غير م��رح' using errcode='42501'; end if;
   with v as (select e.* from pc_expenses e left join pc_custodies c on c.id=e.custody_id where e.org_id=_org
       and _pc_ok(_org, me, 'view', e.school_id, coalesce(c.holder_id, e.created_by), e.created_by)
       and (_school is null or e.school_id=_school or e.benefit_school_id=_school) and (_custody is null or e.custody_id=_custody) and (_category is null or e.category_id=_category)

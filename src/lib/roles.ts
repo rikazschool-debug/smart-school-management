@@ -309,7 +309,7 @@ export function commTabs(role: Role): CommTab[] {
   return canManage(role) ? [...base, "manage"] : base;
 }
 export function commTabLabel(role: Role, t: CommTab): string {
-  if (role === "student") return tl(({ inbox: "رسائلي", archive: "الأرشيف" } as Record<string, string>)[t] ?? t);
+  if (role === "student") return tl(({ inbox: "رسائلي", archive: "ا��أرشيف" } as Record<string, string>)[t] ?? t);
   const L: Record<CommTab, string> = { inbox: "الوارد", mine: "محادثاتي الخاصة", groups: "المجموعات الإدارية", classes: "مجموعات الفصول", circulars: "التعاميم", meetings: "الاجتماعات", archive: "الأرشيف", manage: "إدارة المجموعات والإعدادات" };
   return tl(L[t]);
 }

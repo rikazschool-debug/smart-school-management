@@ -34,7 +34,7 @@ async def main():
         # open card, add note, assign tag
         await p.get_by_role("button", name=re.compile("أحمد محمد العتيبي")).first.click()
         await p.get_by_text("سجل الأحداث").wait_for(timeout=15000)
-        await p.get_by_label("نص ��لملاحظة").fill("ملاحظة من المالك pbx")
+        await p.get_by_label("نص الملاحظة").fill("ملاحظة من المالك pbx")
         await p.get_by_role("button", name="إضافة", exact=True).last.click()
         await p.get_by_text("ملاحظة من المالك pbx").first.wait_for(timeout=10000)
         check("owner adds an internal note from the card", True)

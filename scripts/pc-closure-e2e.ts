@@ -86,7 +86,7 @@ try {
   if (n.error) throw n.error; const N = n.data as string;
   await pri.c.rpc("pc_need_action", { _id: N, _action: "approve", _rev: (await nget(N)).rev, _reason: null, _user: null });
   let g = await nget(N); const L1 = g.lines[0].id;
-  const e1 = await off.c.rpc("pc_expense_save", { _org: org, _id: null, _d: { custody_id: C, purchase_date: today, description: "أحب��ر", supplier: "مورد الأحبار", purchase_request_id: N, lines: [{ description: "حبر أسود", amount: 200, taxable: false, need_line_id: L1, qty: 4 }] }, _rev: 0, _key: k() });
+  const e1 = await off.c.rpc("pc_expense_save", { _org: org, _id: null, _d: { custody_id: C, purchase_date: today, description: "أحبار", supplier: "مورد الأحبار", purchase_request_id: N, lines: [{ description: "حبر أسود", amount: 200, taxable: false, need_line_id: L1, qty: 4 }] }, _rev: 0, _key: k() });
   if (e1.error) throw e1.error; const E1 = e1.data as string;
   await file(off.c, "expense", E1); await eact(off.c, E1, "submit"); const a1 = await eact(apr.c, E1, "approve");
   g = await nget(N); let cb = await cget(off.c, C);

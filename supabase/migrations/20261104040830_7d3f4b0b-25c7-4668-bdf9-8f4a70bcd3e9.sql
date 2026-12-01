@@ -360,7 +360,7 @@ begin
     if body is null then raise exception 'اكتب المطلوب توضيحه'; end if;
     update mt_requests set status_before_clarify=r.status, status='clarify', rev=rev+1, updated_at=now() where id=_id returning * into n;
     perform _mt_ev(_id,'clarify','public',body,null,null);
-    perform _mt_note(n, n.requested_by, 'مطل��ب توضيح على طلبك', 'clarify:'||n.rev);
+    perform _mt_note(n, n.requested_by, 'مطلوب توضيح على طلبك', 'clarify:'||n.rev);
 
   elsif _action = 'reply' then
     if body is null then raise exception 'اكتب الرد'; end if;

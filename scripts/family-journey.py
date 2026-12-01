@@ -26,7 +26,7 @@ async def main():
             tag = "phone" if phone else "desktop"
             g = await login(br, "g1", phone)
             t = await go(g, "/app"); await g.screenshot(path=SH + f"1_guardian_home_{tag}.png")
-            check(f"[{tag}] guardian first screen lists both children with school/grade/section/C-Smart", all(x in t for x in ["أبنائي", "سالم الأسرة", "سلمى الأسرة", "مدرسة الأسرة الأولى", "مدرسة ��لأسرة الثانية", "الرابع", "رقم C‑Smart"]), t[:600])
+            check(f"[{tag}] guardian first screen lists both children with school/grade/section/C-Smart", all(x in t for x in ["أبنائي", "سالم الأسرة", "سلمى الأسرة", "مدرسة الأسرة الأولى", "مدرسة الأسرة الثانية", "الرابع", "رقم C‑Smart"]), t[:600])
             await g.get_by_role("link", name="سالم الأسرة").first.click(); await g.wait_for_timeout(3500); t = await text(g)
             await g.screenshot(path=SH + f"2_child_schedule_{tag}.png")
             check(f"[{tag}] child overview keeps the child visible + timetable", "تتابع الآن" in t and "سالم الأسرة" in t and "الرياضيات" in t and "الأحد" in t, t[:600])
