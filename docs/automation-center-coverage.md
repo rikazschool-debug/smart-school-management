@@ -47,7 +47,7 @@
 | evaluation | تقييمات أولياء الأمور (`ev_guardian`) | school | مستثنى | — | تقييمات أولياء الأمور سرية؛ لا تنبيه يكشف المقيِّم |
 | evaluation | التقييم الشهري (`ev_monthly`) | school | مستثنى | `ev.monthly.due` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
 | evaluation | الملخص والمؤشرات (`ev_summary`) | school | مستثنى | — | مؤشرات قراءة فقط |
-| evaluation | الزيارات الصفية (`ev_visits`) | school | بانتظار الربط | `ev.visit.scheduled` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
+| evaluation | الزيارات الصفية (`ev_visits`) | school | بانتظار الربط | `ev.visit.scheduled` | أحداثه مسجلة أو مر��حة؛ الربط في المرحلة الرابعة |
 | finance | المحاسبة العامة ورسوم الطلاب (`accounting_info`) | school | مستثنى | — | المحاسبة العامة في وافق؛ لا تعديل أرصدة |
 | finance | المشتريات والعهد المالية (`procurement`) | school | مستثنى | `pc.request.pending` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
 | finance | رسوم الطلاب والنقل (`student_finance`) | school | مرتبط | `fin.payment.cancelled` `fin.discount.applied` `fin.due.soon` `fin.payment.recorded` `fin.due.overdue` `fin.collection.low` `fin.transport.subscribed` |  |

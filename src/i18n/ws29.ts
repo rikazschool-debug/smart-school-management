@@ -69,7 +69,7 @@ const en: Dict = {
   "تم تحديد الفرع": "Branch set",
   "— لم يُحدَّد (للمراجعة) —": "— Not set (needs review) —",
   "لم يُحدَّد": "Not set",
-  "يُحدَّد الفرع من رقم الخدمة، أو يختا��ه المخوَّل هنا — لا من المدرسة المفتوحة حاليًا.": "The branch is set from the service number, or chosen here by an authorised user, not from the school currently open.",
+  "يُحدَّد الفرع من رقم الخدمة، أو يختاره المخوَّل هنا — لا من المدرسة المفتوحة حاليًا.": "The branch is set from the service number, or chosen here by an authorised user, not from the school currently open.",
   "لا يوجد تطابق لهذا الرقم داخل المجموعة.": "No match for this number within the group.",
   "تطابقات متعددة — اختر الصحيح، لا يُربط تلقائيًا.": "Multiple matches: choose the right one. It is not linked automatically.",
   "ولي أمر": "Guardian",

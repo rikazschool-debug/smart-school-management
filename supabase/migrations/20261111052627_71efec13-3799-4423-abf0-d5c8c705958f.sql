@@ -3,7 +3,7 @@ create function public.org_schools_overview(_org uuid)
 returns table(id uuid, name text, code text, city text, stage_type text, is_active boolean, staff jsonb, staff_total integer, students integer, paused integer, pending_invites integer, address text, phone text, teachers integer, admins integer)
 language plpgsql stable security definer set search_path=public as $$
 begin
-  if not (is_platform_admin() or is_org_owner(_org)) then raise exception 'ليست لديك صلاحية لهذا ال��جراء'; end if;
+  if not (is_platform_admin() or is_org_owner(_org)) then raise exception 'ليست لديك صلاحية لهذا الإجراء'; end if;
   return query
   with emp as (
     select distinct a.school_id, a.employee_id, (a.teacher_id is not null) as is_t
