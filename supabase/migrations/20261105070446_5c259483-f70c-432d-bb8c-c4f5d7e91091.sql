@@ -315,7 +315,7 @@ begin
     if exists(select 1 from hr_att_days d where d.employee_id=a.employee_id and d.date >= a.start_date and _hr_at_closed(d.school_id,d.date)) then raise exception 'يوجد يوم مغلق ضمن التعيين'; end if;
     delete from hr_shift_assign where id=_id;
   else
-    if exists(select 1 from hr_att_days d where d.employee_id=a.employee_id and d.date > _end and d.date <= coalesce(a.end_date,_hr_today()) and _hr_at_closed(d.school_id,d.date)) then raise exception 'يوجد يوم مغلق بعد تاريخ النهاية'; end if;
+    if exists(select 1 from hr_att_days d where d.employee_id=a.employee_id and d.date > _end and d.date <= coalesce(a.end_date,_hr_today()) and _hr_at_closed(d.school_id,d.date)) then raise exception 'يوجد يوم مغل�� بعد تاريخ النهاية'; end if;
     update hr_shift_assign set end_date=_end where id=_id;
   end if;
   perform _hr_log(a.org_id,'shift_assign',a.employee_id,'end',jsonb_build_object('end',a.end_date),jsonb_build_object('end',_end),_reason);
@@ -346,7 +346,7 @@ create or replace function public.hr_att_holiday_save(_org uuid, _school uuid, _
 declare nid uuid; e uuid;
 begin
   if not _hrs_org(_org,'hr_attendance','settings') then raise exception 'غير مصرح'; end if;
-  if _date is null or nullif(btrim(coalesce(_name,'')),'') is null then raise exception 'التاريخ والا��م مطلوبان'; end if;
+  if _date is null or nullif(btrim(coalesce(_name,'')),'') is null then raise exception 'التاريخ والاسم مطلوبان'; end if;
   if _school is not null and school_org(_school) <> _org then raise exception 'المدرسة ليست من المؤسسة'; end if;
   if exists(select 1 from schools s where s.org_id=_org and (_school is null or s.id=_school) and _hr_at_closed(s.id,_date)) then raise exception 'اليوم مغلق؛ أعد فتحه أولًا'; end if;
   insert into hr_att_holidays(org_id,school_id,date,name,created_by) values(_org,_school,_date,btrim(_name),auth.uid()) returning id into nid;

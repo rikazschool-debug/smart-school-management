@@ -85,7 +85,7 @@ begin
   select * into old from api_keys where id = _id and org_id = _org for update;
   if old.id is null then raise exception 'المفتاح غير موجود'; end if;
   if old.status = 'revoked' then raise exception 'لا يمكن تعديل مفتاح ملغى'; end if;
-  if _p ? 'rev' and (_p->>'rev')::int <> old.rev then raise exception 'عُدّل المفتاح من جلسة أخرى؛ أعد الت��ميل' using errcode = '40001'; end if;
+  if _p ? 'rev' and (_p->>'rev')::int <> old.rev then raise exception 'عُدّل المفتاح من جلسة أخرى؛ أعد التحميل' using errcode = '40001'; end if;
   if length(btrim(coalesce(_reason, ''))) < 3 then raise exception 'سبب التعديل مطلوب'; end if;
   update api_keys set name = n->>'name', system_name = n->>'system_name', description = n->>'description', scope_type = n->>'scope_type', all_schools = (n->>'all_schools')::boolean,
     school_ids = _api_ids(n->'school_ids'), year_ids = _api_ids(n->'year_ids'), term_ids = _api_ids(n->'term_ids'), stage_ids = _api_ids(n->'stage_ids'), grade_ids = _api_ids(n->'grade_ids'), section_ids = _api_ids(n->'section_ids'),

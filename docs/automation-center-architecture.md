@@ -234,7 +234,7 @@
 
 ## 4. تصور الواجهات (`/app/automation`، RTL، هوية ركاز)
 
-نفس بنية `src/components/integrations/page.tsx` (بطاقات التبويب بالشبكة دون ت��رير)، وعناصر `PageHeader`، `selectCls`، `ask/askText`، `PeoplePicker`، `PermTree`.
+نفس بنية `src/components/integrations/page.tsx` (بطاقات التبويب بالشبكة دون تمرير)، وعناصر `PageHeader`، `selectCls`، `ask/askText`، `PeoplePicker`، `PermTree`.
 
 | التبويب | المحتوى |
 |---|---|

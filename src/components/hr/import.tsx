@@ -55,7 +55,7 @@ export function HrImport({ org, m, existing, onClose, onDone }: { org: string; m
   const titles = useQuery({ enabled: withLogin, queryKey: ["hr-title-roles", org], queryFn: () => rpc<{ title: string; norm: string; base: string }[]>("hr_title_role_list", { _org: org }) });
   const tmap = useMemo(() => new Map((titles.data ?? []).map((x) => [x.norm, x.base])), [titles.data]);
 
-  // template = the «إضافة موظف» sections in order: row 1 section names (merged), row 2 column names, row 3 example
+  // template = the «إض��فة موظف» sections in order: row 1 section names (merged), row 2 column names, row 3 example
   const template = () => {
     const secs = TEMPLATE_SECTIONS.map((s) => ({ ...s, fields: s.fields.filter((f) => fields.some((x) => x.key === f.key)) })).filter((s) => s.fields.length);
     const top: string[] = [""], head: string[] = ["#"], merges: XLSX.Range[] = [];

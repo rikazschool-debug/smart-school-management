@@ -59,7 +59,7 @@ async def main():
         # 4. chooser now offers the adopted form; old record keeps its version
         c, p, errs = await ctx(b, "sup")
         await p.get_by_role("button", name="نموذج جديد").click(); await p.wait_for_timeout(1000)
-        opts = await p.locator("select[aria-label=النموذ��]").locator("option").all_inner_texts()
+        opts = await p.locator("select[aria-label=النموذج]").locator("option").all_inner_texts()
         check("chooser shows newly adopted form", any(F2["tpl_title"] in o for o in opts))
         await open_rec(p, FX["visit"])
         check("old approved record still shows its version", await p.get_by_text("الإصدار 2").count() > 0 or "الإصدار" in await p.inner_text("main"))

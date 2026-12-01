@@ -23,6 +23,6 @@ it("does not overwrite an assignment when another profile field is edited", () =
 });
 
 it("saves a changed assignment and distinguishes clearing from leaving it unchanged", () => {
-  expect(assignmentChange("  التنسيق  ", "الإشراف")).toEqual({ assignment_note: "ال��نس��ق" });
+  expect(assignmentChange("  التنسيق  ", "الإشراف")).toEqual({ assignment_note: "التنسيق" });
   expect(assignmentChange("", "الإشراف")).toEqual({ assignment_note: "" });
 });
