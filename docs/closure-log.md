@@ -556,7 +556,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 
 ## 2026-11-04 — users & permissions reorganisation (prompt-102)
 - Done: section tree (tri-state areas/sections, search, view-only on tick, strong actions separate, platform-locked areas, HR «تحت الإنشاء») in role templates and per-employee panel; per-employee draft (add/withdraw roles with branch scope, personal grant/deny via tree) → server before/after preview with source and deny effect → single atomic save; employee menu preview (permissions only, no login/session, no personal data); «إدارة المستخدمين» by main area → sub-section/role/branch/status/username filters, counts from effective access, one row per person; multi-role ops accounts get «لوحة عملي» with role chips and a procurement card; pending (pre-first-login) staff can be edited.
-- Tested: perm7-e2e 20/20, staff-e2e 23/23, perm5 20/20, perm6 20/20, maint-roles 12/12; browser desktop 1280 + phone 390 (no horizontal scroll): add two roles + tick section/action �� preview → save → reopen shows saved roles; multi-role account home shows «لوحة عملي».
+- Tested: perm7-e2e 20/20, staff-e2e 23/23, perm5 20/20, perm6 20/20, maint-roles 12/12; browser desktop 1280 + phone 390 (no horizontal scroll): add two roles + tick section/action → preview → save → reopen shows saved roles; multi-role account home shows «لوحة عملي».
 - Open: wizard has no per-person tree (customise after save in the panel); preview for pending/suspended accounts cannot show branch sections until activation (noted on screen).
 
 ## 2026-11-04 — add-employee wizard with the permission tree (prompt-103) — users & permissions reorganisation CLOSED
@@ -646,7 +646,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 
 ## 2026-11-04 (f) — Comprehensive evaluation (on top of class visits)
 - Reused cv_visits (5 axes / 24 items / principal approval, data kept); added subject/section/type, improvement plan + follow-up (cv_plan), correction of approved visits by new version + reason (cv_correct, old scores kept in cv_events).
-- ev_forms (versioned guardian/monthly forms, draft/published/archived, weights, N/A, required; ratings snapshot form text), ev_guardian (one current per guardian–student–teacher–year, edits append ev_guardian_hist), ev_monthly (one per staff–role–branch–month, approved changes need reason → version + ev_monthly_hist), ev_platform_access (explicit per-org grant for platform admins, SQL only), ev_log (form publish, monthly save/approve/correct, exports).
+- ev_forms (versioned guardian/monthly forms, draft/published/archived, weights, N/A, required; ratings snapshot form text), ev_guardian (one current per guardian–student–teacher���year, edits append ev_guardian_hist), ev_monthly (one per staff–role–branch–month, approved changes need reason → version + ev_monthly_hist), ev_platform_access (explicit per-org grant for platform admins, SQL only), ev_log (form publish, monthly save/approve/correct, exports).
 - Evidence: scripts/evaluation-e2e.ts 26/26; visits-e2e 24/24; browser scripts/evaluation-journey.py 18/18 (guardian on 390px phone incl. keyboard stars, principal file/Excel/PDF/monthly, vice denied, owner card + form v2 publish, guardian told form changed); Vitest stars.test 3/3.
 - Not yet built: in-app reminders for monthly cycle start/overdue (no cron yet), delegated forms permission node in the perm tree UI (server check perm_allows('evaluation','forms') exists), trend charts across periods, feedback publication to staff (off by policy).
 
@@ -859,7 +859,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - متبقٍّ: تحديث طلب تجريبي من داخل النظام.
 - اختبار من داخل النظام (EV-2611-B6172B، حُذف بعده): استلام ثم قبول → أُرسلت رسالة القبول فقط (accepted)، الاستلام superseded، إعادة التشغيل لم ترسل شيئًا، تكرار القبول رُفض؛ السجل: notify sent/superseded.
 
-## 2026-11-08 — إدارة الأشخاص P1��P2
+## 2026-11-08 — إدارة الأشخاص P1–P2
 - تصنيفات وظيفية للمؤسسة (hr_job_categories) على تعيينات الموارد البشرية؛ لا تمنح دورًا أو صلاحية. الاسم المعروض لكل الفئات بفرادة على مستوى المؤسسة (person_display_names). people1-e2e 28/28؛ فحص متصفح لمالك المجموعة (التصنيفات، معاينة الأسماء) بلا أخطاء.
 
 ## 2026-11-08 — إدارة الأشخاص الدفعة 1 (الإغلاق)
@@ -1250,7 +1250,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - غير متحقق: دخول حقيقي برمز واتساب على قاعدة الاختبار، وتغيير جوال فعلي من الشاشة.
 
 ## prompt-506 — تصميم صفحات المستخدمين
-- رموز ألوان محلية لواجهات المدرسة: خلفية نعناعية، تمييز تركوازي للقائمة والأزرار، ولمسات ذهبية للعناوين. رؤوس الصفحات، بطاقات المؤشرات، وشريط التنقل مشتركة؛ واجهتا مدير النظام وأدمن المنصة تبقيان على التصميم الحالي.
+- رموز ألوان محلية لواجهات المدرسة: خلفية نعناعية، تمييز تركوازي للقائمة والأزرار، ولمسات ذهبية للعناوين. رؤوس الصفحات، بطاقات المؤشرات، وشريط التنقل مشتركة؛ واجهتا مدير النظام وأدمن المنصة تبقيان على التصم��م الحالي.
 - رئيسية الطالب تستعمل جدوله وأعماله الحالية؛ بطاقات الاختبارات تعرض الدرجات المنشورة فقط. لا تغيير في الأقسام أو قواعد الوصول أو قاعدة البيانات، ولم يُنشر التحديث.
 - متحقق محليًا ببيانات محاكاة: رئيسية الطالب ومسار الحضور والاختبارات على الكمبيوتر والجوال، رئيسية ولي الأمر والمدير، واستثناء دورَي المالك. نجح اختبار استثناء المالكين. في الاختبارات الأوسع ظهر إخفاقان سابقان في ترتيب الخريطة المدرسية وتسمية الكادر للوكيل. الاتصال بجلسة فعلية غير متحقق.
 
@@ -1436,7 +1436,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - انحدار: phase6 82/82، registry 42/42، E 61/61. لا إنتاج ولا نشر ولا إرسال ولا تفعيل. المهام الـ13 و`_sf_balance` وWATI دون تغيير.
 
 ## 28 نوفمبر 2026 — تسريع قراءة جدول الطلاب (الاختبار فقط)
-- قاعدة «student read�� صارت تحسب مرة واحدة لكل طلب: `_student_read_schools()` (staff_view أو مالك المدرسة) و`_student_read_ids()` (معلم بإسناد ساري، ولي أمر موثّق متابع، الطالب نفسه، مشرف). الشروط منقولة حرفيًا من `can_view_student` و`is_supervised_student`؛ لم يتغير من يرى ماذا.
+- قاعدة «student read» صارت تحسب مرة واحدة لكل طلب: `_student_read_schools()` (staff_view أو مالك المدرسة) و`_student_read_ids()` (معلم بإسناد ساري، ولي أمر موثّق متابع، الطالب نفسه، مشرف). الشروط منقولة حرفيًا من `can_view_student` و`is_supervised_student`؛ لم يتغير من يرى ماذا.
 - الدليل: rls-e2e 96/96، people-e2e 30/30، scope-e2e 37/37، family-readonly-e2e لم تعد تنتهي مهلتها (29/30؛ الفحص المتبقي تعديل ولي الأمر من المالك، لا علاقة له بقراءة الطلاب، لم يُحقق فيه). صفحات الطلاب والمعلمين والحضور والمالية فتحت بلا أخطاء على الكمبيوتر والجوال.
 - المدقق نبّه أن المستخدم المسجل يستطيع استدعاء الدالتين؛ ذلك لازم لتقييم القاعدة، وتعيدان فقط ما يراه المستخدم أصلًا.
 
@@ -1500,7 +1500,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - فشل فحص main بعد نجاح PR بسبب توقيت غير ثابت في اختبار جسر البصمة: عند المللي ثانية 950، قطع توقيت ADMS إلى الثانية وضع الحركة قبل حد التفعيل بـ50ms، فرفضها الحارس كما ينبغي. أُعيد إنتاج الفشل محليًا؛ صُحح الاختبار فقط ليغطي 0/899/900/950/999ms بحركة تقع فعلًا بعد التفعيل. بقي اختبار رفض الحركة السابقة للحد ومنطق الجسر دون تعديل. لا أثر على إعدادات الأجهزة أو السجلات أو الخدمات.
 - اكتُشف فرق بيئة موجود قبل النشر: خدمة push_worker وجداول push_* وتعديلات واجهتَي المحادثات والدليل وسياسة صور المحادثات، خارج سجل تطبيق الويب. حُفظت بصمات 61 كائنًا إضافيًا وثلاثة تغييرات و101 امتياز قائم في وصف إنتاج مقيد؛ لا DDL أو أسرار في الوصف. المقارنة ترفض أي تغيير جديد أو تعارض مع مصدر التطبيق، ولا تتجاهل فروقًا غير مسجلة. دور الاستعادة المؤقت NOLOGIN بلا كلمة مرور أو صلاحيات إدارية أو عضويات؛ لا تعديل للدور أو الخدمة الحقيقيين. أضيفت 11 حالة حراسة لهذا الحد.
 - فحص الق��اءة الفعلي بدأ من إنتاج `7aafe24e` (763 ترحيلة) مقابل GitHub `f2b9e512`، ثم جرى إدخال الاستبدال المعتمد `946d908e` دون فقد عمل المراجعة. التطبيق والخدمات سليمة؛ بقي الإنتاج دون تغيير أثناء التجهيز.
-- عُزلت سبع عمليات تنظيف مجموعات اختبار سحابية عن مسار VPS صراحةً في `cloud-data-operations.json`. المل��ات الأصلية لم تتغير؛ بصمة المصدر ونوع العملية مثبتان في manifest، وإعادة البناء المعزولة تسجل مكانها بفحص عديم الأثر، ولا تنفذ حذفًا أو تعطيل حراس. تدقيق السحابة يشترط وجود كل عملية في سجلها بالمصدر نفسه. الاختبارات ترفض تغيير المصدر أو إعادة إدخال العملية إلى سجل VPS أو إدخال أثر في ملف QA.
+- عُزلت سبع عمليات تنظيف مجموعات اختبار سحابية عن مسار VPS صراحةً في `cloud-data-operations.json`. الملفات الأصلية لم تتغير؛ بصمة المصدر ونوع العملية مثبتان في manifest، وإعادة البناء المعزولة تسجل مكانها بفحص عديم الأثر، ولا تنفذ حذفًا أو تعطيل حراس. تدقيق السحابة يشترط وجود كل عملية في سجلها بالمصدر نفسه. الاختبارات ترفض تغيير المصدر أو إعادة إدخال العملية إلى سجل VPS أو إدخال أثر في ملف QA.
 - استُبدل ملف `20261129094500` غير المطبق في القاعدتين بملف `20261130101938` المطابق لمحتواه في commit جديد من Lovable. تحقق مستقل للقراءة من السحابة: النسخة الجديدة واحدة، القديمة صفر، مقطع HR حاضر؛ anon ممنوع وauthenticated/service_role يحتفظان بالتنفيذ. لا حسابات حقيقية أو OTP للاختبار.
 - تصحيح نموذج المقرر متعدد الشعب: قيمة السنة مرتبطة بخيارات المدرسة الحالية، ومع غياب العام الحالي يظهر اختيار صريح؛ اختيار سنة قيد التجهيز لا يعتمدها أو يغيّر القاعدة. أضيفت أربع حالات تحقق للسنة الحالية، والقيد التجهيزي، والاختيار الصريح، وتغيير المدرسة. وضع «مدرسة الاختبار» الحالي قُرئ دون تعديل: سنة حالية واحدة وبها شعبة.
 - فحوص الحراسة الأولية: 112 فحصًا، 102 ناجحًا و10 Docker مؤجلة إلى فحوص GitHub الكاملة، بينها استعادة فعلية لامتياز العامل بدور بلا تسجيل دخول أو كلمة مرور. بناء البيئتين واستعادة النسخة وتجربة الترحيلات ومقارنة البنية وفحص main تظل متطلبات قبل النشر؛ هذه الفقرة لا تدّعي نشرًا أو فحص رحلة مسجل دخول فعلية.

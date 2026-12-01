@@ -78,7 +78,7 @@ create or replace function public.decide_delegate(_id uuid, _approve boolean, _n
 declare r pickup_requests;
 begin
   select * into r from pickup_requests where id=_id for update;
-  if r.id is null or not public.att_approver(r.school_id) then raise exception 'اعتماد التفويض للمخولين فقط'; end if;
+  if r.id is null or not public.att_approver(r.school_id) then raise exception 'اعتماد التفو��ض للمخولين فقط'; end if;
   if r.delegate_mode <> 'one_time' or r.delegate_status <> 'pending' then raise exception 'لا يوجد تفويض بانتظار القرار'; end if;
   if r.status in ('handed_over','cancelled','rejected') then raise exception 'الطلب مغلق'; end if;
   if not _approve and coalesce(trim(_note),'')='' then raise exception 'سبب رفض التفويض مطلوب'; end if;
@@ -168,7 +168,7 @@ declare r pickup_requests; pol record; fid uuid := gen_random_uuid(); p text; be
   if (select count(*) from files f where f.source_type='pickup' and f.source_id=_pickup) >= 3 then raise exception 'الحد الأقصى 3 مرفقات'; end if;
   select * into pol from _file_policy(r.school_id);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
-  if _size > pol.max_bytes then raise exception '��جم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
+  if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
   p := r.school_id || '/' || fid;
   insert into files(id, school_id, storage_path, name, mime_type, size_bytes, source_type, source_id, category) values (fid, r.school_id, p, left(_name,200), _mime, _size, 'pickup', _pickup, 'pickup');
   perform public._att_event(r.school_id, 'pickup', _pickup, 'attach', null, jsonb_build_object('file', fid), null);

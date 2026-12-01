@@ -113,7 +113,7 @@ create or replace function public.sf_transport_save(_student uuid,_year uuid,_te
    if n>=b.capacity then raise exception 'سعة الباص مكتملة في %', case d when 'out' then 'الذهاب' else 'العودة' end; end if;
   end loop;
   select * into price from sf_prices where school_id=st.school_id and year_id=_year and kind='transport' and transport_type=_p->>'transport_type' and status='approved';
-  if price.id is null then raise exception 'رسوم النقل غير مهي��ة أو غير معتمدة'; end if;
+  if price.id is null then raise exception 'رسوم النقل غير مهيأة أو غير معتمدة'; end if;
  end if;
  select * into ob from sf_obligations where student_id=st.id and year_id=_year and term=_term and kind='transport' for update;
  if ob.accounting_confirmed then raise exception 'المستحق مرتبط بوافق؛ يتطلب تسوية معتمدة'; end if;

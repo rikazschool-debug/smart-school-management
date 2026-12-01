@@ -314,7 +314,7 @@ export function validate(kind: PKind, rows: RawRow[], lk: Lookups): CheckedRow[]
     const data: Record<string, string | null> = { full_name: v["full_name"]!.replace(/\s+/g, " ").trim() };
     data["display_name"] = (v["display_name"] ?? "").replace(/\s+/g, " ").trim() || null;
     if ((data["display_name"] ?? "").length > 80) e.push("الاسم المعروض طويل (حتى 80 حرفًا)");
-    if (r.formulas.length) e.push(`خلايا صيغ مرفوضة: ${r.formulas.join("، ")}`);
+    if (r.formulas.length) e.push(`خل��يا صيغ مرفوضة: ${r.formulas.join("، ")}`);
     if (!data["full_name"]) e.push("الاسم مطلوب");
     const out: CheckedRow = { ...r, data, errors: e, notes };
     const nid = latinDigits(v["national_id"]).replace(/\D/g, "");

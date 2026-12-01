@@ -188,7 +188,7 @@ language plpgsql security definer set search_path=public as $$
 declare base attendance_policies; orgp attendance_policies; nid uuid; k text; ver int; owner boolean;
 begin
   owner := public.is_org_owner(_org);
-  if _school is null and not owner then raise exception 'السيا��ة المركزية لمالك المؤسسة فقط'; end if;
+  if _school is null and not owner then raise exception 'السياسة المركزية لمالك المؤسسة فقط'; end if;
   if _school is not null and (public.school_org(_school) <> _org or not (owner or public.has_school_role(_school, array['principal']::public.app_role[]))) then raise exception 'غير مصرح'; end if;
   if _effective_from < public.school_today() then raise exception 'لا يمكن تغيير إعدادات أيام سابقة؛ اختر تاريخ سريان اليوم أو بعده'; end if;
   select * into orgp from attendance_policies where org_id=_org and school_id is null and effective_from <= _effective_from order by effective_from desc, version desc limit 1;

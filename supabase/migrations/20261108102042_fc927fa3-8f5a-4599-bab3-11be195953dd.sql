@@ -187,7 +187,7 @@ end $$;
 
 create or replace function public.evt_files(_item uuid) returns jsonb language plpgsql stable security definer set search_path to 'public', 'storage' as $$
 begin
-  if not _evt_item_file_ok(_item) then raise exception 'المرفقات غير متاحة' using errcode='42501'; end if;
+  if not _evt_item_file_ok(_item) then raise exception 'المرف��ات غير متاحة' using errcode='42501'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('id', f.id, 'name', f.name, 'mime_type', f.mime_type, 'size_bytes', f.size_bytes, 'storage_path', f.storage_path, 'created_at', f.created_at) order by f.created_at)
     from files f where f.source_type = 'evt_item' and f.source_id = _item
       and exists(select 1 from storage.objects o where o.bucket_id = 'rikaz-files' and o.name = f.storage_path)), '[]');

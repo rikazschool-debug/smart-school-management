@@ -12,7 +12,7 @@ const item = (sensitive: boolean) => ({
 describe("employee file sheet", () => {
   it("uses the «إضافة موظف» section order, then account and permissions", () => {
     expect(buildSheet(item(true)).map((s) => s.title)).toEqual([...HR_GROUPS.map((g) => g.label), ACCOUNT_TITLE]);
-    expect(HR_GROUPS.map((g) => g.label)).toEqual(["ا��بيانات الشخصية", "الهوية والوثائق", "البيانات الوظيفية", "المؤهلات", "ب��انات التواصل", "البيانات البنكية والدفع"]);
+    expect(HR_GROUPS.map((g) => g.label)).toEqual(["البيانات الشخصية", "الهوية والوثائق", "البيانات الوظيفية", "المؤهلات", "ب��انات التواصل", "البيانات البنكية والدفع"]);
   });
   it("without sensitive permission, sensitive fields stay masked", () => {
     const rows = buildSheet(item(false)).flatMap((s) => s.rows);

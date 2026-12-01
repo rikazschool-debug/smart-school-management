@@ -464,7 +464,7 @@ begin
     on conflict (gradebook_id, student_id, item_id) do update set status=excluded.status, score=excluded.score, source='correction', homework_ids=null, entered_by=auth.uid(), entered_at=now();
     perform public._gb_log(g.id, 'correction_applied', jsonb_build_object('correction', _id, 'student', c.student_id, 'item', c.item_id,
       'old', jsonb_build_object('status', c.old_status, 'score', c.old_score), 'new', jsonb_build_object('status', c.new_status, 'score', c.new_score), 'reason', c.reason));
-    if g.status='published' then perform public._gb_snapshot(g.id, c.student_id, 'تحديث بعد تصحيح معت��د'); end if;
+    if g.status='published' then perform public._gb_snapshot(g.id, c.student_id, 'تحديث بعد تصحيح معتمد'); end if;
   else perform public._gb_log(g.id, 'correction_rejected', jsonb_build_object('correction', _id)); end if;
   perform public._notify(c.requested_by, g.school_id, 'grades', case when _approve then 'اعتُمد طلب التصحيح' else 'رُفض طلب التصحيح' end, coalesce(trim(_note),''), '/app/grades?gb=' || g.id, 'gcd-' || _id);
 end $$;

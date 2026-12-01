@@ -194,7 +194,7 @@ async function main() {
   const cr = must(await co.c.rpc("edu_detail", { _id: rf }), "rf co") as any;
   check("counselor sees the referral attachment", (cr.evidence ?? []).length === 1, cr.evidence);
   // guardian summary
-  check("summary without confirmation refused", !!(await co.c.rpc("edu_case_share", { _id: caseId, _p: { summary: "نتابع مع ابنكم تنظيم الحضور الصباحي بخطة أسبوعية" } })).error);
+  check("summary without confirmation refused", !!(await co.c.rpc("edu_case_share", { _id: caseId, _p: { summary: "نتابع ��ع ابنكم تنظيم الحضور الصباحي بخطة أسبوعية" } })).error);
   check("teacher cannot share a summary", !!(await t1.c.rpc("edu_case_share", { _id: caseId, _p: { summary: "نتابع مع ابنكم تنظيم الحضور الصباحي بخطة أسبوعية", confirm: true } })).error);
   const sh = await co.c.rpc("edu_case_share", { _id: caseId, _p: { summary: "نتابع مع ابنكم تنظيم الحضور الصباحي بخطة أسبوعية", recommendations: "النوم مبكرًا", confirm: true } });
   check("counselor shares a chosen summary", !sh.error, sh.error); const shId = sh.data as string;

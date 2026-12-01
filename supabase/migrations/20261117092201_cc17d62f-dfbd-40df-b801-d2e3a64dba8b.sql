@@ -109,7 +109,7 @@ declare a sv5_actions; m sv5_measures; secs uuid[]; studs uuid[]; tk text:=coale
  if tk not in ('measure','sections','students') then raise exception 'اختر الفئة المستهدفة'; end if;
  secs:=case when tk='sections' then coalesce((select array_agg(distinct x::uuid) from jsonb_array_elements_text(coalesce(_p->'section_ids','[]')) x),'{}') else '{}' end;
  studs:=case when tk='students' then coalesce((select array_agg(distinct x::uuid) from jsonb_array_elements_text(coalesce(_p->'student_ids','[]')) x),'{}') else '{}' end;
- if exists(select 1 from unnest(secs) s where s not in (select section_id from private._sv5_scores(m.id) where section_id is not null)) then raise exception 'الفصول المختارة ليست ضمن المقياس'; end if;
+ if exists(select 1 from unnest(secs) s where s not in (select section_id from private._sv5_scores(m.id) where section_id is not null)) then raise exception 'الفصول المختارة ليست ضم�� المقياس'; end if;
  if exists(select 1 from unnest(studs) s where s not in (select student_id from private._sv5_scores(m.id))) then raise exception 'يُختار الطلاب من المستهدفين في المقياس نفسه فقط'; end if;
  if jsonb_typeof(ind)<>'array' or jsonb_array_length(ind)>8 then raise exception 'المؤشرات قائمة من 8 بنود على الأكثر'; end if;
  ind:=(select coalesce(jsonb_agg(jsonb_build_object('label',trim(coalesce(i->>'label','')),'baseline',trim(coalesce(i->>'baseline','')),'target',trim(coalesce(i->>'target','')),'unit',trim(coalesce(i->>'unit','')))),'[]') from jsonb_array_elements(ind) i);

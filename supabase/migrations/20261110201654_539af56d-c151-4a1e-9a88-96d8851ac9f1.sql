@@ -231,7 +231,7 @@ begin
   if not _health_ok(s,'record') then raise exception 'غير مصرح لك بتسجيل أحداث العيادة'; end if;
   if k not in ('visit','med_given','injury','sent_home','referral','screening','vaccination','guardian_call','note') then raise exception 'نوع الحدث غير معروف'; end if;
   if coalesce(trim(_p->>'summary'),'')='' then raise exception 'اكتب وصف الحدث'; end if;
-  if nullif(_p->>'med_id','') is not null and not exists(select 1 from health_meds where id=(_p->>'med_id')::uuid and student_id=_student) then raise exception 'الدواء لا يخص هذا الطالب'; end if;
+  if nullif(_p->>'med_id','') is not null and not exists(select 1 from health_meds where id=(_p->>'med_id')::uuid and student_id=_student) then raise exception '��لدواء لا يخص هذا الطالب'; end if;
   insert into health_events(student_id, school_id, kind, occurred_at, summary, action_taken, med_id, shared, created_by)
   values (_student, s, k, coalesce(nullif(_p->>'occurred_at','')::timestamptz, now()), left(trim(_p->>'summary'),500), nullif(left(_p->>'action_taken',1000),''), nullif(_p->>'med_id','')::uuid, sh, auth.uid()) returning id into i;
   perform _health_log(s,_student,'event_add',jsonb_build_object('id',i,'kind',k));

@@ -56,7 +56,7 @@ try {
   const hrOverview = ((await owner.c.rpc("org_schools_overview", { _org: org })).data as any[]).find((row) => row.id === B);
   check("7b overview counts actual active HR staff once: 1 teacher and 1 administrator", hrOverview?.staff_total === 2 && hrOverview?.teachers === 1 && hrOverview?.admins === 1);
 
-  const su = await owner.c.rpc("org_school_set_active", { _id: B, _active: false, _reason: "إغ��اق مؤقت" });
+  const su = await owner.c.rpc("org_school_set_active", { _id: B, _active: false, _reason: "إغلاق مؤقت" });
   const mem = (await admin.from("memberships").select("user_id, is_active, branch_suspended").eq("school_id", B)).data as any[];
   check("8 suspending pauses active branch accounts only", !su.error && su.data === 2 && mem.filter((m) => m.is_active).length === 0 && mem.filter((m) => m.branch_suspended).length === 2, su.error ?? mem);
   const tRead = await t.c.from("schools").select("id").eq("id", B);

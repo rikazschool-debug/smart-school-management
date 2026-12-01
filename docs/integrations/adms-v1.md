@@ -14,7 +14,7 @@
 
 ### السلوك
 - **المصادقة:** HMAC-SHA256 على `METHOD\nPATH?QUERY\nKEY_ID\nTIMESTAMP\nNONCE\nsha256(raw body)`، نافذة ±300 ث، مقارنة ثابتة الوقت، مفاتيح مستقلة لكل مؤسسة واتجاه. مفتاح الاستقبال مربوط بالزوج (bridge org, Rikaz org) ونطاق `events:ingest`؛ أي اختلاف 403.
-- **منع replay:** `(key_id, nonce)` بقيد فريد 10 دقائق في `adms_nonces` داخل معاملة الحفظ نفسها؛ المكرر 409 `request_replayed`.
+- **منع replay:** `(key_id, nonce)` بقيد فريد 10 دقائق في `adms_nonces` داخل معاملة الحفظ نفسها؛ الم��رر 409 `request_replayed`.
 - **الحفظ قبل الإقرار:** `_adms_ingest` (خدمي فقط) يحفظ nonce وكل حركة في معاملة واحدة؛ الرد 200 يُبنى من النتيجة بعد COMMIT. تفرّد `(bridge_org_id, event_id)` مع بصمة الحمولة: مطابق ← `duplicate` بالإيصال نفسه؛ مختلف ← `rejected/event_id_payload_conflict` ويُحفظ في `adms_conflicts` دون overwrite. الخام append-only بمشغّل يمنع التعديل والحذف.
 - **نتيجة لكل حركة:** accepted/duplicate (durable + receipt_id) أو rejected برمز: `invalid_event`، `time_inconsistent` (الوقت الخام − 03:00 ≠ UTC)، `scope_or_mapping_requires_review`. فشل الحفظ ← 503 دون أي إقرار.
 - **المزامنة:** health يجب أن يعيد org_id المربوط؛ كل صفحة تُطبّق مع مؤشرها في معاملة (`_adms_apply_page`) وبفحص أن المؤشر لم يتغير؛ upsert بمعرف الجسر، remove = تعطيل وسحب مع حفظ الربط والتاريخ؛ تعارض الملكية يوقف التطبيق. ربط مؤسسة الجسر بمؤسسة ركاز يتم عند أول تطبيق ناجح من زوج المفتاح الخادمي، ولا يتبدل بعد ذلك (مشغّل).
@@ -24,7 +24,7 @@
 - **لم يُمس:** المستقبل القديم `/api/public/hr/attendance` وأجهزته الثمانية وسجلاته، حضور الجوال ومواقع المدارس.
 
 ## الاختبارات
-- `bunx vitest run src/lib/adms` — **12/12**: تطابق HMAC مع node:crypto الخاص بالجسر، replay، الوقت القديم/��لمستقبلي، تغيير body/path/query/method/key، عزل المؤسسات، تعارض الحمولة، نتيجة لكل حركة، PIN بأصفار، حدود 100 و256KB، الإغلاق الافتراضي، فشل الحفظ، صفحات المزامنة والاستئناف.
+- `bunx vitest run src/lib/adms` — **12/12**: تطابق HMAC مع node:crypto الخاص بالجسر، replay، الوقت القديم/المستقبلي، تغيير body/path/query/method/key، عزل المؤسسات، تعارض الحمولة، نتيجة لكل حركة، PIN بأصفار، حدود 100 و256KB، الإغلاق الافتراضي، فشل الحفظ، صفحات المزامنة والاستئناف.
 - `ADMS_TEST_DB_URL=postgres://postgres@127.0.0.1:55432/postgres BRIDGE_SRC=<bridge/service> NODE_PATH=node_modules bun scripts/adms-v1-isolated.ts` — **53/53** على Postgres محلي مؤقت (ليس قاعدة المشروع) بأسرار اصطناعية، منها **5 فحوص مشتركة مع كود الجسر الحقيقي** (Store + Worker + API القراءة الموقّع من حزمة التسليم 2.0.0): مزامنة موقّعة، عدم ظهور مكتب البواخر، تسليم حركتين بإيصالات دائمة، فقد الإقرار بعد COMMIT ← retry بالمعرف نفسه ← delivered بالإيصال نفسه دون صف ثانٍ.
 - المعاينة: المسار يرد 503 `intake_disabled` على POST و405 على GET. لم يُرسل أي طلب إلى الجسر الحي أو قاعدة الإنتاج.
 

@@ -129,7 +129,7 @@ function CleanupHealth() {
         <div><dt className="text-muted-foreground">{tr("ws24.platform.1668")}</dt><dd>{String(h["stuck_files"] ?? 0)}</dd></div>
       </dl>
       <p className={"mt-3 " + (alerts.length ? "text-destructive" : "text-muted-foreground")}>
-        {alerts.length ? alerts.map((a) => tr("ws24.platform.1644", { v0: KIND[a["kind"]] ?? a["kind"], v1: t(a["opened_at"]) })).join(" ��� ") : tr("ws24.platform.1645")}
+        {alerts.length ? alerts.map((a) => tr("ws24.platform.1644", { v0: KIND[a["kind"]] ?? a["kind"], v1: t(a["opened_at"]) })).join(" • ") : tr("ws24.platform.1645")}
       </p>
     </section>
   );
