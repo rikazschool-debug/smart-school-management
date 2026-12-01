@@ -70,7 +70,7 @@
 ## 4. الموارد الجديدة (15 موردًا، كلها للقراءة فقط)
 - **المدارس:** `admin_forms`، `admin_requests`، `duty_posts`، `duty_rosters`، `duty_assignments`، `schedule_rooms`، `classrooms`، `guidance_programs`، `gifted_programs`، `health_calendar`، `health_stats`، `guardian_visit_stats`، `class_visit_stats`.
 - **الإدارة المركزية:** `org_documents`، `hr_vacancies`.
-- **ربطها بأقسام المنصة:** موارد إدارة المدرسة تتبع قسم `school_admin`، والوظائ�� الشاغرة تتبع قسم `hr`. إيقاف القسم يوقف موارده فورًا.
+- **ربطها بأقسام المنصة:** موارد إدارة المدرسة تتبع قسم `school_admin`، والوظائف الشاغرة تتبع قسم `hr`. إيقاف القسم يوقف موارده فورًا.
 
 ## 5. التخصيص والعمليات
 - لم يتغير شيء في نموذج المفتاح. الموارد الجديدة تظهر تلقائيًا في شجرة الموارد حسب نوع المفتاح، وفي المستكشف، والتوثيق، وملفي OpenAPI وPostman، لأنها كلها تُبنى من الدليل نفسه.

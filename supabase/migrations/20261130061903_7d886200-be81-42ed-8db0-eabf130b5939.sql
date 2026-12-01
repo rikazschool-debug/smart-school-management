@@ -49,7 +49,7 @@ CREATE OR REPLACE FUNCTION public.promo_place(_item uuid, _section uuid) RETURNS
 declare pi promo_items; sec sections; ty academic_years; new_e uuid; s students;
 begin
   select * into pi from promo_items where id=_item for update;
-  if pi.id is null or auth.uid() is null or not can_place_students(pi.school_id) then raise exception 'ليست لديك صلاحية التسكين' using errcode='42501'; end if;
+  if pi.id is null or auth.uid() is null or not can_place_students(pi.school_id) then raise exception 'ليست لديك صلا��ية التسكين' using errcode='42501'; end if;
   if pi.action not in ('promote','repeat') then raise exception 'هذا الطالب ليس ضمن المرقّين'; end if;
   if pi.to_enrollment_id is not null then raise exception 'الطالب مسكّن مسبقًا في العام الجديد'; end if;
   select * into s from students where id=pi.student_id;

@@ -39,7 +39,7 @@ try {
   const me0 = (await pr.c.rpc("hr_me", { _org: org })).data as any;
   check("principal has no HR management caps", me0?.caps?.view === false && me0?.schools?.length === 0, me0);
   const MATE = (await hr.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "زميلة", school_id: A, user_id: mate.id, job_title: "معلمة" } })).data as string;
-  check("principal cannot open colleague file", has(await pr.c.rpc("hr_employee_get", { _id: MATE }), "غير مصر��"));
+  check("principal cannot open colleague file", has(await pr.c.rpc("hr_employee_get", { _id: MATE }), "غير مصرح"));
   check("principal sees no employee list", ((await pr.c.rpc("hr_employee_list", { _org: org, _school: null, _q: null, _status: null })).data ?? []).length === 0);
 
   // HR creates file without login, then links it by hand

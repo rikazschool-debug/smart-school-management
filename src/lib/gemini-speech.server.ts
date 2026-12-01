@@ -91,7 +91,7 @@ export function reserveSpeech(user: string, now = Date.now()): () => void {
   for (const [id, value] of limits) if (now - value.at > 60_000) limits.delete(id);
   const current = limits.get(user) ?? { at: now, count: 0 };
   if (current.count >= 6 || busy >= 2 || limits.size > 2000)
-    throw new Error("انتظر قليلًا قبل نداء جديد");
+    throw new Error("انتظر ��ليلًا قبل نداء جديد");
   limits.set(user, { at: current.at, count: current.count + 1 });
   busy++;
   let released = false;

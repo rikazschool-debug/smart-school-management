@@ -161,7 +161,7 @@ declare p sv4_dev_plans; act jsonb; me text:=auth.uid()::text; teacher boolean; 
  if p.status<>'approved' then raise exception 'تُتابع الأنشطة بعد اعتماد الخطة فقط'; end if;
  act:=p.data->'activities'->_idx; if act is null then raise exception 'النشاط غير موجود في الخطة المعتمدة'; end if;
  teacher:=private._sv_is_teacher(p.teacher_id); work:=private._sv4_plan_work(p) or private._sv4_lead(p.school_id);
- if _state in ('completed','reopened') then if not work or teacher or act->>'owner'=me then raise exception 'التحقق من الإنجاز للمخوّل فقط ولا يتحقق ��سؤول النشاط من نشاطه'; end if;
+ if _state in ('completed','reopened') then if not work or teacher or act->>'owner'=me then raise exception 'التحقق من الإنجاز للمخوّل فقط ولا يتحقق مسؤول النشاط من نشاطه'; end if;
  elsif _state in ('ongoing','submitted','blocked') then if not (teacher or act->>'owner'=me or work) then raise exception 'تحديث النشاط للمعلم أو مسؤوله'; end if;
  else raise exception 'حالة غير صالحة'; end if;
  if _state<>'ongoing' and length(trim(coalesce(_note,'')))<3 then raise exception 'هذه الحالة تحتاج شاهدًا أو سببًا'; end if;

@@ -6,7 +6,7 @@ import { NAV_BY_ROLE } from "@/lib/roles";
 import { useT } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/admin/room/$id")({
-  head: () => ({ meta: [{ title: "غرفة الاجتماع الافتراضي | ركاز" }, { name: "description", content: "صوت جماعي ومشاركة شاشة لاجتماعات الموظفين" }] }),
+  head: () => ({ meta: [{ title: "غرفة الاجتماع الافتراضي | ركاز" }, { name: "description", content: "صوت جماعي ومشاركة ��اشة لاجتماعات الموظفين" }] }),
   component: Room,
 });
 

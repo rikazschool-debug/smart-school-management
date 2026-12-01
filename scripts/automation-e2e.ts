@@ -37,7 +37,7 @@ try {
   for (const [u, r] of [[pr, "principal"], [t1, "teacher"]] as any[]) await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: S, role: r });
   const task = async (due: string, status = "new") => { const r = await admin.from("adm_tasks").insert({ school_id: S, title: "تكليف " + due, assignee: t1.id, assigner: pr.id, due_date: due, status }).select("id").single(); if (r.error) throw r.error; return r.data.id as string; };
   const late = await task(day(-2)); await task(day(-3), "done"); await task(day(2));
-  const def = { recipients: ["assigner"], title: "تكلي�� متأخر يحتاج متابعة", grace_days: 0 };
+  const def = { recipients: ["assigner"], title: "تكليف متأخر يحتاج متابعة", grace_days: 0 };
 
   // no rule → nothing
   await tick(); check("no rule → no notification", (await auNotes(pr.id)) === 0);

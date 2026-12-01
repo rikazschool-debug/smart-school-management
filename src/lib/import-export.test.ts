@@ -43,7 +43,7 @@ describe("validateRows", () => {
     expect(validateRows("students", [{ "الاسم الكامل": "أ", "رقم الهوية": "1" }, { "الاسم الكامل": "ب", "رقم الهوية": "1" }], none, lk)[1]!.errors).toContain("رقم الهوية مكرر");
     expect(validateRows("students", [{ "الاسم الكامل": "أ", "رقم الهوية": "9" }], { ids: new Set(["9"]), emails: new Set() }, lk)[0]!.errors).toContain("رقم الهوية مكرر");
   });
-  it("rejects an invalid date", () => expect(validateRows("students", [{ "الاسم الكامل": "أ", "تاريخ الميلاد": "2012-13-40" }], none, lk)[0]!.errors).toContain("تاريخ الميلاد بصيغة YYYY-MM-DD"));
+  it("rejects an invalid date", () => expect(validateRows("students", [{ "الاسم الكام��": "أ", "تاريخ الميلاد": "2012-13-40" }], none, lk)[0]!.errors).toContain("تاريخ الميلاد بصيغة YYYY-MM-DD"));
   it("resolves only known current-year sections", () => {
     expect(validateRows("students", [{ "الاسم الكامل": "أ", "الشعبة": "الأول / أ" }], none, lk)[0]!.section_id).toBe("s1");
     expect(validateRows("students", [{ "الاسم الكامل": "أ", "الشعبة": "الثاني/ب" }], none, lk)[0]!.errors).toContain("الشعبة غير موجودة في السنة الحالية");

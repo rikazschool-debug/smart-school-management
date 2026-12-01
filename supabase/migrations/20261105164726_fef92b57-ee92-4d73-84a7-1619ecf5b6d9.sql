@@ -10,7 +10,7 @@ begin
   if jsonb_typeof(_c) <> 'array' or jsonb_array_length(_c) = 0 then raise exception 'أضف معيارًا واحدًا على الأقل'; end if;
   for i in select * from jsonb_array_elements(_c) loop
     if length(btrim(coalesce(i->>'label',''))) < 2 then raise exception 'لكل معيار اسم'; end if;
-    if coalesce((i->>'weight')::numeric,0) <= 0 then raise exception 'وزن المعيار أكبر من صفر'; end if;
+    if coalesce((i->>'weight')::numeric,0) <= 0 then raise exception 'وزن المعيار أكبر ��ن صفر'; end if;
     if coalesce((i->>'max')::int,0) not between 1 and 10 then raise exception 'الدرجة القصوى للمعيار بين 1 و10'; end if;
     if coalesce(i->>'key','') = '' or i->>'key' = any(keys) then raise exception 'مفاتيح المعايير مكررة أو فارغة'; end if;
     keys := keys || (i->>'key');

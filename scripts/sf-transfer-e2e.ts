@@ -28,7 +28,7 @@ try {
   const G = must(await owner.c.from("grades").insert({ school_id: S, stage_id: STG, name: "أول" }).select("id").single(), "grade")!.id;
   const T = must(await owner.c.from("terms").insert({ school_id: S, year_id: Y, name: "الفصل الدراسي الأول", start_date: "2026-08-01", end_date: "2027-07-31" }).select("id").single(), "term")!.id;
   const SEC = must(await owner.c.from("sections").insert({ school_id: S, grade_id: G, year_id: Y, term_id: T, name: "أ", capacity: 30 }).select("id").single(), "section")!.id;
-  const P = must(await owner.c.from("students").insert({ school_id: S, full_name: `طالب حو��لة ${run}`, status: "active" }).select("id").single(), "student")!.id as string;
+  const P = must(await owner.c.from("students").insert({ school_id: S, full_name: `طالب حوالة ${run}`, status: "active" }).select("id").single(), "student")!.id as string;
   must(await owner.c.rpc("sf_setup_save", { _school: S, _kind: "price", _p: { year_id: Y, kind: "tuition", grade_id: G, term1: 5000, term2: 5000, status: "approved" } }), "price");
   must(await admin.from("enrollments").insert({ school_id: S, student_id: P, section_id: SEC, year_id: Y, status: "active" }), "enr");
   await owner.c.rpc("sf_create_tuition", { _student: P, _year: Y });

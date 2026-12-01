@@ -58,7 +58,7 @@ begin
   {"key":"plan_followup","title":"متابعة تنفيذ الخطة",
    "purpose":"متابعة إنجاز إجراء من إجراءات الخطة، مع فصل حالة الإنجاز عن الشاهد وعن تحقق الأثر.",
    "acceptance":"حالة إنجاز، وسبب عند التأخر أو التعذر، ووصف الدليل إن وُجد، وحالة أثر مستقلة؛ غياب الدليل ليس ضعفًا في الأداء.",
-   "note":"نم��ذج داخلي من إعداد ركاز.",
+   "note":"نموذج داخلي من إعداد ركاز.",
    "refs":[{"s":"moe","use":"متابعة تنفيذ الخطط الإشرافية","limits":"صياغة داخلية."}],
    "spec":{"approve":"principal","autofill":["الخطة","الموعد"],"create":["supervisor","principal"],"steps":true,"sections":[
     {"title":"الإجراء","fields":[
@@ -119,7 +119,7 @@ begin
            {"s":"moe","use":"التطوير المهني ضمن مهام الإشراف","limits":"صياغة داخلية."}],
    "spec":{"approve":"principal","create":["supervisor","principal"],"steps":true,"sections":[
     {"title":"البرنامج","fields":[
-      {"key":"title","label":"عنوان البرنامج","type":"text","required":true},
+      {"key":"title","label":"عنو��ن البرنامج","type":"text","required":true},
       {"key":"kind","label":"النوع","type":"select","required":true,"options":["ورشة","درس تطبيقي","تبادل زيارات","دورة","مجتمع تعلم","قراءة موجهة"]},
       {"key":"starts","label":"التاريخ","type":"date","required":true},
       {"key":"ends","label":"تاريخ الانتهاء","type":"date"},
@@ -171,7 +171,7 @@ begin
       {"key":"sample","label":"العينة","type":"textarea","required":true,"example":"84 طالبًا مقيسًا من 90؛ 4 غائبون و2 معفيان (لا يُحتسبون صفرًا)."},
       {"key":"skills_map","label":"ربط النتائج بالمهارات","type":"select","required":true,"options":["يوجد ربط موثّق","لا يوجد ربط موثّق"]},
       {"key":"skills","label":"المهارات وفق الربط الموثّق","type":"textarea","required":true,"when":{"field":"skills_map","eq":"يوجد ربط موثّق"}},
-      {"key":"limits","label":"حدود المقارنة","type":"textarea","required":true,"help":"مثل اختلاف الا��تبار أو المقياس أو العينة بين فترتين."}]},
+      {"key":"limits","label":"حدود المقارنة","type":"textarea","required":true,"help":"مثل اختلاف الاختبار أو المقياس أو العينة بين فترتين."}]},
     {"title":"التحليل","fields":[
       {"key":"findings","label":"النتائج والملاحظات","type":"textarea","required":true},
       {"key":"conclusions","label":"الاستنتاجات","type":"textarea","required":true,"help":"ما تسمح به البيانات فقط، دون ترتيب للمعلمين أو الفروع."},

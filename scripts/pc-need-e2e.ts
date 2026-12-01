@@ -103,7 +103,7 @@ try {
   const n2 = await pri.c.rpc("pc_need_save", { _org: org, _id: null, _d: { school_id: A, purpose: "احتياج آخر", lines: [{ description: "حبر", qty: 1 }] }, _rev: 0, _key: k() });
   await act(pri.c, n2.data, "approve"); g = (await get(off.c, n2.data)).data;
   check("11 one authorized officer → assigned automatically", g.status === "in_progress" && g.assigned_to === off.id, [g.status, g.assigned_to]);
-  const pc = await act(off.c, n2.data, "close", "المورد لم يوفر الصنف"); g = (await get(off.c, n2.data)).data;
+  const pc = await act(off.c, n2.data, "close", "المورد لم يوفر ا��صنف"); g = (await get(off.c, n2.data)).data;
   check("15 partial close with reason → «closed_partial», not done", !pc.error && g.status === "closed_partial" && g.close_note, [pc.error, g.status]);
   await asg(off2.id, R("مسؤول مشتريات"));
   const n3 = await pri.c.rpc("pc_need_save", { _org: org, _id: null, _d: { school_id: A, purpose: "احتياج ثالث", lines: [{ description: "ورق", qty: 2 }] }, _rev: 0, _key: k() });
