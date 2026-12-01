@@ -590,7 +590,7 @@ update au_events set status='wired', label='ترشيح موهوب بانتظار
  where code='gifted.nomination';
 update au_events set status='wired', note='عهدة مفتوحة لموظف انتهت خدمته أو لم يُقر بها خلال 7 أيام', recipients='{hr_officer,manager,owner}', source='hr_asset_custodies', source_kind='scan', delivery='scheduled_scan'
  where code='hr.asset.unreturned';
-update au_events set status='wired', note='تقييمات مسندة ل�� تُرفع وقرب نهاية الدورة — الحالة والموعد فقط، بلا درجات', recipients='{handler,manager,hr_officer}', source='hr_pf_reviews + hr_pf_cycles', source_kind='scan', dedupe='review+cycle+week', delivery='scheduled_scan'
+update au_events set status='wired', note='تقييمات مسندة لم تُرفع وقرب نهاية الدورة — الحالة والموعد فقط، بلا درجات', recipients='{handler,manager,hr_officer}', source='hr_pf_reviews + hr_pf_cycles', source_kind='scan', dedupe='review+cycle+week', delivery='scheduled_scan'
  where code='hr.performance.due';
 update au_events set recipients = recipients || '{teacher,supervisor,guardian}'::text[] where code='att.student.repeated' and not 'guardian' = any(recipients);
 update au_events set recipients = recipients || '{manager}'::text[] where code in ('hr.attendance.absent','hr.leave.pending_long') and not 'manager' = any(recipients);

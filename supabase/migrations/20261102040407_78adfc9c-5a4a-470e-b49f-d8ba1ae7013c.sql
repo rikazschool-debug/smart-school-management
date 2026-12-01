@@ -39,7 +39,7 @@ begin
     if array_length(string_to_array(nm, ' '), 1) is null or array_length(string_to_array(nm, ' '), 1) < 3 then raise exception 'اكتب الاسم الكامل للمفوَّض (ثلاثي على الأقل)'; end if;
     if rel = '' then raise exception 'صلة القرابة أو العلاقة مطلوبة'; end if;
     if ph !~ '^\+?[0-9]{9,15}$' then raise exception 'رقم الجوال غير صحيح'; end if;
-    if l4 !~ '^[0-9]{4}$' then raise exception 'آخر 4 أرقام من هوية ال��فو��ّض مطلوبة'; end if;
+    if l4 !~ '^[0-9]{4}$' then raise exception 'آخر 4 أرقام من هوية المفوَّض مطلوبة'; end if;
     if coalesce((_d->>'ack')::boolean, false) is not true then raise exception 'إقرار ولي الأمر بالتفويض مطلوب'; end if;
     update pickup_requests set delegate_mode='one_time', pickup_person_id=null, pickup_name=nm, delegate_relationship=left(rel,60), delegate_phone=ph, delegate_id_last4=l4,
       delegate_ack_at=now(), delegate_status='pending', delegate_decided_by=null, delegate_decided_at=null, delegate_note=null,
@@ -79,7 +79,7 @@ declare r pickup_requests;
 begin
   select * into r from pickup_requests where id=_id for update;
   if r.id is null or not public.att_approver(r.school_id) then raise exception 'اعتماد التفويض للمخولين فقط'; end if;
-  if r.delegate_mode <> 'one_time' or r.delegate_status <> 'pending' then raise exception 'لا يوجد تفويض بانتظار القرار'; end if;
+  if r.delegate_mode <> 'one_time' or r.delegate_status <> 'pending' then raise exception 'لا يوجد تفويض بانتظ��ر القرار'; end if;
   if r.status in ('handed_over','cancelled','rejected') then raise exception 'الطلب مغلق'; end if;
   if not _approve and coalesce(trim(_note),'')='' then raise exception 'سبب رفض التفويض مطلوب'; end if;
   update pickup_requests set delegate_status=case when _approve then 'approved' else 'rejected' end, delegate_decided_by=auth.uid(), delegate_decided_at=now(), delegate_note=_note, updated_at=now() where id=_id;

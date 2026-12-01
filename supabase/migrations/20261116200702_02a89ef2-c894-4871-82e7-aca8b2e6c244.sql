@@ -84,7 +84,7 @@ END $$;
 -- export log only (no content copied): report name, format, row count, filters
 CREATE OR REPLACE FUNCTION public.gt_export_log(_school uuid,_report text,_format text,_rows int,_filters jsonb) RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$
 BEGIN
- IF NOT private._gt_viewer(_school) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
+ IF NOT private._gt_viewer(_school) THEN RAISE EXCEPTION 'غير م��رح' USING ERRCODE='42501'; END IF;
  IF _format NOT IN ('pdf','xlsx','print') THEN RAISE EXCEPTION 'صيغة غير صالحة'; END IF;
  PERFORM private._gt_ev(_school,'export',_school,_format,jsonb_build_object('report',left(coalesce(_report,''),60),'rows',_rows,'filters',coalesce(_filters,'{}')));
 END $$;

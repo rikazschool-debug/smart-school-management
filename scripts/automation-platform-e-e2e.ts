@@ -201,7 +201,7 @@ try {
   check("other organization's family untouched", (await admin.from("au_msgs").select("id").eq("user_id", gB.id)).data?.length === 0 && ((await admin.from("notifications").select("id").eq("user_id", gB.id).like("dedupe_key", "au:%")).data ?? []).length === 0);
   // repeat scan: same students are not claimed again
   await due(FR); await tick();
-  check("re-running the rule does not repeat any claim (WhatsApp or internal)", (await msgs(FR)).length === mm.length && (await notes(g1.id, "مطالبة رسوم%")).length === 2);
+  check("re-running the rule does not repeat any claim (WhatsApp or internal)", (await msgs(FR)).length === mm.length && (await notes(g1.id, "مطالبة ��سوم%")).length === 2);
   // after 3 days: A paid, E still overdue
   const oA = await obs("A");
   must(await pay(F["A"]!, [{ obligation_id: oA[0].id, amount: 3000 }]), "pay A");

@@ -387,7 +387,7 @@ declare t adm_tasks; ns text; begin
     ns := 'returned'; if coalesce(btrim(_reason),'')='' then raise exception 'اكتب سبب الإعادة'; end if;
   elsif _action='cancel' and t.status not in ('done') then
     ns := 'cancelled'; if coalesce(btrim(_reason),'')='' then raise exception 'اكتب سبب الإلغاء'; end if;
-  else raise exception 'الإجراء غي�� متاح في الحالة الحالية'; end if;
+  else raise exception 'الإجراء غير متاح في الحالة الحالية'; end if;
   update adm_tasks set status=ns, done_at=case when ns='done' then now() end, progress=case when ns='returned' then least(progress, 90) else progress end, rev=rev+1, updated_at=now() where id=_id;
   perform _adm_log(t.school_id, 'task', t.id, ns, jsonb_build_object('reason', nullif(btrim(_reason),'')));
   perform _notify(t.assignee, t.school_id, 'admin', case ns when 'done' then 'تأكد إنجاز تكليف: ' when 'returned' then 'أُعيد تكليف للاستكمال: ' else 'أُلغي تكليف: ' end || t.title,

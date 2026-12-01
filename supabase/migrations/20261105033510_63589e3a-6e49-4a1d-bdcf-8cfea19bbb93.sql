@@ -259,7 +259,7 @@ begin
     if eff is null then raise exception 'حدّد تاريخ سريان التعديل'; end if;
     if c.in_force is not null then
       if eff < prev.effective_from then raise exception 'تاريخ السريان قبل الإصدار الساري'; end if;
-      if (d->>'start_date')::date <> c.start_date then raise exception 'لا ��ُغ��َّر بداية عقد ساري؛ استخدم التجديد'; end if;
+      if (d->>'start_date')::date <> c.start_date then raise exception 'لا تُغيَّر بداية عقد ساري؛ استخدم التجديد'; end if;
     end if;
     select max(version)+1 into nv from hr_contract_versions where contract_id=c.id;
     insert into hr_contract_versions(contract_id,version,data,effective_from,reason,created_by,updated_by)

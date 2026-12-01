@@ -295,7 +295,7 @@ begin
     if _revision is not null and _revision <> g.revision then raise exception 'تغيّرت نسخة السجل منذ فتحك الصفحة (المعروضة % والحالية %)؛ حدّث الصفحة وراجع قبل الاعتماد', _revision, g.revision; end if;
     if bound is not null and bound <> g.revision then raise exception 'تغيّر السجل بعد المراجعة (روجعت النسخة % والحالية %)؛ أعده للمراجعة', bound, g.revision; end if;
     select count(*) into drift from public._gb_hw_drift(_gb);
-    if drift > 0 then raise exception 'تغيّرت درجات واجبات مصدر لـ % خانة بعد الرصد؛ أعد السجل للمعلم لتحديثها قبل الاعتماد', drift; end if;
+    if drift > 0 then raise exception 'تغيّرت درجا�� واجبات مصدر لـ % خانة بعد الرصد؛ أعد السجل للمعلم لتحديثها قبل الاعتماد', drift; end if;
   end if;
   update gradebooks set status=case when _accept then 'approved' else 'returned' end, return_reason=case when _accept then null else trim(_reason) end,
     approved_by=case when _accept then auth.uid() end, approved_at=case when _accept then now() end, approved_revision=case when _accept then revision end, updated_at=now() where id=_gb;

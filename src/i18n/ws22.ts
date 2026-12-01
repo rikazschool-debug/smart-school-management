@@ -458,7 +458,7 @@ const ar: Record<string, string> = {
   "ws22.pc.expensegrid.3": "تعذّر الحفظ",
   "ws22.pc.expensegrid.4": "حُفظت {ok} فاتورة — يبقى الكشف كما هو حتى «إنهاء وإرسال للمراجعة»",
   "ws22.pc.expensegrid.5": "لم تُحفظ {bad} — راجع الصفوف المظللة",
-  "ws22.pc.expensegrid.6": "أُرسلت {sent} فاتورة للمراج��ة",
+  "ws22.pc.expensegrid.6": "أُرسلت {sent} فاتورة للمراجعة",
   "ws22.pc.expensegrid.7": "كشف الإدخال",
   "ws22.pc.expensegrid.8": "النموذج: الإصدار {version}",
   "ws22.pc.expensegrid.9": "فاتورة ·",

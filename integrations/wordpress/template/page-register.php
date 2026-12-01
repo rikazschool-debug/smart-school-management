@@ -99,7 +99,7 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' && isset( $_POST['almalki_register_no
             if ( $post_id && ! is_wp_error( $post_id ) ) {
 
                 /* ---- Admin email ---- */
-                $subject = 'طلب تسجيل جديد — ' . get_bloginfo( 'name' );
+                $subject = 'طلب تسجيل ��ديد — ' . get_bloginfo( 'name' );
                 $message = "تم استلام طلب تسجيل جديد عبر الموقع:\n\n"
                          . "اسم ولي الأمر : {$parent_name}\n"
                          . "رقم الجوال    : {$phone}\n"

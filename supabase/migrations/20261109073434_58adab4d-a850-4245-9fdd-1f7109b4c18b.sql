@@ -54,7 +54,7 @@ insert into public.perm_roles(org_id, key, name, description)
 select null, 'admin_assistant', 'مساعد إداري', 'عرض الجدول المدرسي وحضور الطلاب وتسجيل الحضور اليدوي في مدرسته فقط'
 where not exists (select 1 from public.perm_roles where org_id is null and key='admin_assistant');
 insert into public.perm_roles(org_id, key, name, description)
-select null, 'hr_director', 'مدير إدارة الموارد البشرية', 'ملفات الموظفين (عرض/إضافة/تعديل/بيانات حساسة) واعتماد الإجازات والاستئذان وإعداد المسير على مستوى المجموعة'
+select null, 'hr_director', 'مدير إدارة الموارد البشرية', 'ملفات الموظفين (عرض/إضافة/تعديل/بيانات حساسة) واعتماد الإجازا�� والاستئذان وإعداد المسير على مستوى المجموعة'
 where not exists (select 1 from public.perm_roles where org_id is null and key='hr_director');
 insert into public.perm_role_grants(role_id, section, action, scope)
 select r.id, g.s, g.a, g.sc from public.perm_roles r

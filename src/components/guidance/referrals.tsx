@@ -79,7 +79,7 @@ function ReferralView({ id, counselor, back, edit, changed, openCase }: { id: st
     {p.close_reason && r.status === "closed" && <p className="rounded-lg bg-muted p-3 text-sm"><b>{t("ws26.guidance_referrals.424")}{" "}</b>{p.close_reason}</p>}
     <section className="grid gap-4 rounded-2xl border bg-card p-5 text-sm sm:grid-cols-3">
       <div><p className="text-muted-foreground">{t("ws26.guidance_referrals.425")}</p><p>{p.observed_on ?? "—"}</p></div><div><p className="text-muted-foreground">{t("ws26.guidance_referrals.426")}</p><p>{REF_CONTEXT[p.context ?? ""] ?? "—"}</p></div><div><p className="text-muted-foreground">{t("ws26.guidance_referrals.427")}</p><p>{REF_FREQUENCY[p.frequency ?? ""] ?? "—"}</p></div>
-      <div className="sm:col-span-3"><p className="text-muted-foreground">{t("ws26.guidance_referrals.428")}</p><p className="whitespace-pre-wrap">{r.description || "���"}</p></div>
+      <div className="sm:col-span-3"><p className="text-muted-foreground">{t("ws26.guidance_referrals.428")}</p><p className="whitespace-pre-wrap">{r.description || "—"}</p></div>
       <div className="sm:col-span-3"><p className="text-muted-foreground">{t("ws26.guidance_referrals.429")}</p><p className="whitespace-pre-wrap">{p.prior_support || "—"}</p></div>
     </section>
     <section className="space-y-3 rounded-2xl border bg-card p-5"><h3 className="font-semibold">{t("ws26.guidance_referrals.430")}</h3>{!counselor && ["draft", "sent", "needs_info"].includes(r.status) && <p className="text-xs text-muted-foreground">{t("ws26.guidance_referrals.431")}</p>}<CaseFiles r={r as Parameters<typeof CaseFiles>[0]["r"]} canAdd={!counselor && ["draft", "sent", "needs_info"].includes(r.status)} sessions={false} refresh={async () => { await d.refetch(); }} /></section>
