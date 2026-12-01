@@ -6,7 +6,7 @@
 - الأقسام في الدليل: 101 — مغطاة 53 (منها جزئيًا 13)، مستبعدة بسبب موثق 48، غير مسجلة 0.
 - موارد API: 74 (المدارس 52، الإدارة المركزية 22).
 
-## الموارد
+## ا��موارد
 
 | المنطقة | القسم الرئيسي | القسم الفرعي | المورد | نقطة الوصول | العمليات | الحقول (● حساس) | قسم المنصة | ملاحظات |
 |---|---|---|---|---|---|---|---|---|
@@ -82,7 +82,7 @@
 | الإدارة المركزية | الموارد البشرية | الحضور والانصراف | الإجازات الرسمية (`hr_holidays`) | `/api/public/v1/hr_holidays` | قراءة | `id` `school_id` `date` `name` | hr |  |
 | الإدارة المركزية | الموارد البشرية | الأصول | الأصول والعهد العينية (`hr_assets`) | `/api/public/v1/hr_assets` | قراءة | `id` `school_id` `name` `category` `serial` `status` `updated_at` | hr |  |
 | الإدارة المركزية | إدارة الإشعارات | الإشعارات المرسلة | الأخبار والإعلانات (`notices`) | `/api/public/v1/notices` | قراءة | `id` `ref` `title` `body` `sent_at` `updated_at` | comm_hub |  |
-| الإدارة المركزية | الدعم الفني والمساعدة | التذاكر | تذاكر الدعم (`support_tickets`) | `/api/public/v1/support_tickets` | قراءة، إضا��ة باعتماد | `id` `school_id` `ref` `title` ●`body` `priority` `topic` `status` `created_at` `first_response_at` `resolved_at` `closed_at` `updated_at` | — | الملاحظات الداخلية والمحادثات لا تُتاح؛ التذكرة الواردة تنتظر اعتماد مدير النظام ثم تُفتح عبر مسار الدعم باسمه |
+| الإدارة المركزية | الدعم الفني والمساعدة | التذاكر | تذاكر الدعم (`support_tickets`) | `/api/public/v1/support_tickets` | قراءة، إضافة باعتماد | `id` `school_id` `ref` `title` ●`body` `priority` `topic` `status` `created_at` `first_response_at` `resolved_at` `closed_at` `updated_at` | — | الملاحظات الداخلية والمحادثات لا تُتاح؛ التذكرة الواردة تنتظر اعتماد مدير النظام ثم تُفتح عبر مسار الدعم باسمه |
 | الإدارة المركزية | الدعم الفني والمساعدة | العمليات الواردة | طلبات واردة بانتظار الاعتماد (`inbox_requests`) | `/api/public/v1/inbox_requests` | قراءة، إلغاء طلب | `id` `school_id` `resource` `status` `result_id` `reason` `created_at` `decided_at` | — | يرى المفتاح طلباته فقط |
 
 ## تغطية أقسام المنصة
@@ -187,6 +187,6 @@
 | academic_setup_info (`academic_setup_info`) | مستبعد | قسم إرشادي بلا سجلات بيانات |
 | سياسة البدلاء (`schedule_sub_policy`) | مستبعد | إعدادات داخلية |
 | الأقسام التعليمية (`academic_departments`) | مغطى | الأقسام العلمية |
-| توفر المعلمين (`schedule_availability`) | مستبعد | قيود ��وف�� فردية للمعلمين؛ لا قيمة تكاملية دون كشف ظروف وظيفية شخصية |
+| توفر المعلمين (`schedule_availability`) | مستبعد | قيود توفر فردية للمعلمين؛ لا قيمة تكاملية دون كشف ظروف وظيفية شخصية |
 | متطلبات المقررات (`schedule_requirements`) | مستبعد | إعدادات مولّد الجدول؛ الحصص الأسبوعية متاحة في «المقررات» |
 | course_assignments_info (`course_assignments_info`) | مستبعد | قسم إرشادي بلا سجلات بيانات |

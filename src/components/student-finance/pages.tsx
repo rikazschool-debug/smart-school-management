@@ -75,7 +75,7 @@ export function AppliedDiscounts({ schoolId, yearId }: { schoolId: string; yearI
     headers={H} rows={data} ids={rows.map((r) => String(r["student_id"]))} names={rows.map((r) => String(r["name"]))} empty={tx("sf.404")} count={[s, f.name, f.grade].filter(Boolean)} />;
 }
 
-/** «حسابات النقل المدرسي»: the same sf_transport subscriptions and transport obligations as the bus rosters. */
+/** «حسابات النق�� المدرسي»: the same sf_transport subscriptions and transport obligations as the bus rosters. */
 export function TransportAccounts({ schoolId, yearId }: { schoolId: string; yearId: string }) { const tx = useT();
   const q = useRpc("sf_transport_accounts", schoolId, yearId); const match = useStudentSearch(schoolId);
   const [s, setS] = useState(""); const [f, setF] = useState({ grade: "", term: "", bus: "", type: "", sub: "", pay: "", ex: "", late: "", prev: "" });

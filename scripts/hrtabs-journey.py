@@ -72,7 +72,7 @@ async def main():
         check("intermediary fields frozen without «وسيط»", await p.locator("#hp-mid_name").is_disabled() and await p.locator("#hp-mid_iban").is_disabled())
         await p.select_option("#hp-pay_method", "وسيط"); await p.wait_for_timeout(200)
         check("intermediary fields open for «وسيط»", await p.locator("#hp-mid_name").is_enabled() and await p.locator("#hp-mid_id").is_enabled())
-        await p.fill("#hp-mid_name", "سع�� الوسيط"); await p.fill("#hp-bank_name", "الراجحي")
+        await p.fill("#hp-mid_name", "سعد الوسيط"); await p.fill("#hp-bank_name", "الراجحي")
         await p.screenshot(path=SH + "tabs6.png")
         # 7 account: new login, no role yet
         await tab(p, 6)

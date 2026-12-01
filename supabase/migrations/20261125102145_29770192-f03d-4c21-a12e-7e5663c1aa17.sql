@@ -46,7 +46,7 @@ begin
   end loop;
   styp := coalesce(nullif(_p->>'scope_type', ''), case when n_central > 0 and n_school > 0 then 'mixed' when n_central > 0 then 'central' else 'schools' end);
   if styp not in ('schools', 'central', 'mixed') then raise exception 'نوع نطاق غير صالح'; end if;
-  if styp = 'schools' and n_central > 0 then raise exception 'مفتاح المدارس لا يشمل موارد الإدارة المركزية؛ اختر «مفتاح مشترك»'; end if;
+  if styp = 'schools' and n_central > 0 then raise exception 'مفتاح ا��مد��رس لا يشمل موارد الإدارة المركزية؛ اختر «مفتاح مشترك»'; end if;
   if styp = 'central' and n_school > 0 then raise exception 'مفتاح الإدارة المركزية لا يشمل موارد المدارس؛ اختر «مفتاح مشترك»'; end if;
   if styp = 'central' then sch := null; alls := false; yrs := null; trm := null; stg := null; grd := null; sec := null; end if;
   if n_school > 0 and not alls and sch is null then raise exception 'اختر مدرسة واحدة على الأقل أو «جميع المدارس» صراحة'; end if;

@@ -62,7 +62,7 @@ DECLARE s date:=nullif(_p->>'start_date','')::date; e date:=nullif(_p->>'end_dat
   IF length(trim(coalesce(_p->>'objectives',''))) NOT BETWEEN 10 AND 3000 THEN RAISE EXCEPTION 'اكتب أهداف البرنامج (10 أحرف على الأقل)'; END IF;
   IF length(trim(coalesce(_p->>'indicator',''))) NOT BETWEEN 3 AND 1000 THEN RAISE EXCEPTION 'حدد مؤشر نجاح البرنامج'; END IF;
   IF length(coalesce(_p->>'target',''))>500 OR length(coalesce(_p->>'activities',''))>3000 THEN RAISE EXCEPTION 'النص طويل جدًا'; END IF;
-  IF s IS NULL OR e IS NULL OR e<s THEN RAISE EXCEPTION 'حدد بداية البرنامج ونهايته (النهاية ب��د البداية)'; END IF;
+  IF s IS NULL OR e IS NULL OR e<s THEN RAISE EXCEPTION 'حدد بداية البرنامج ونهايته (النهاية بعد البداية)'; END IF;
   IF e-s>366 THEN RAISE EXCEPTION 'مدة البرنامج لا تتجاوز سنة'; END IF;
 END $$;
 

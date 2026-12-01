@@ -819,7 +819,7 @@ const ar: Dict = {
   "hr.imp.central": "الإدارة المركزية",
   "hr.imp.centralNoSchool": "الإدارة المركزية (بلا مدرسة)",
   "hr.imp.centralRoleOnly": "دور «مدير إدارة الموارد البشرية» فقط",
-  "hr.imp.changedStop": "توقف: الهوية أو الجوال تغيّر وضعهما — أعد المعاينة",
+  "hr.imp.changedStop": "توق��: الهوية أو الجوال تغيّر وضعهما — أعد المعاينة",
   "hr.imp.checking": "جارٍ فحص الحساب…",
   "hr.imp.childrenCount": " ({n} من الأبناء)",
   "hr.imp.colAria": "عمود {label}",
