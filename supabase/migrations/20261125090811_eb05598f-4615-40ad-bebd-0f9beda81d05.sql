@@ -257,7 +257,7 @@ begin
   r := _api_res(res);
   if r is null then return _api_err(404, 'unknown_resource', 'المورد غير موجود'); end if;
   op := case _method when 'GET' then 'read' when 'POST' then 'create' when 'PATCH' then 'update' when 'PUT' then 'update' when 'DELETE' then 'delete' end;
-  if op is null then return _api_err(405, 'method_not_allowed', 'العملية غير مدعو��ة'); end if;
+  if op is null then return _api_err(405, 'method_not_allowed', 'العملية غير مدعومة'); end if;
   if op = 'delete' then return _api_err(405, 'delete_not_supported', 'الحذف غير متاح عبر API؛ الإلغاء والتسويات تتم داخل ركاز بالإجراءات المعتمدة'); end if;
   if not coalesce((r->'ops'->>op)::boolean, false) then return _api_err(405, 'operation_not_supported', 'هذه العملية غير مدعومة لهذا المورد'); end if;
   if op = 'create' and _path[2] is not null then return _api_err(405, 'method_not_allowed', 'الإضافة تتم على المورد دون معرّف'); end if;
@@ -326,7 +326,7 @@ begin
   if per is null or per < 1 or per > 100 then return _api_err(400, 'bad_parameter', 'per_page: من 1 إلى 100'); end if;
   if _q ? 'sort' then
     srt := _q->>'sort';
-    if not exists (select 1 from jsonb_array_elements_text(r->'sortable') s where s = srt) then return _api_err(400, 'bad_parameter', 'sort: غير مدعوم لهذا المورد'); end if;
+    if not exists (select 1 from jsonb_array_elements_text(r->'sortable') s where s = srt) then return _api_err(400, 'bad_parameter', 'sort: غير مدعوم لهذا المو��د'); end if;
     if not srt = any(f) then return _api_err(403, 'forbidden_fields', 'لا يمكن الفرز بحقل غير مصرح به'); end if;
   else
     srt := coalesce((select s from jsonb_array_elements_text(r->'sortable') s where s = any(f) limit 1), 'id');

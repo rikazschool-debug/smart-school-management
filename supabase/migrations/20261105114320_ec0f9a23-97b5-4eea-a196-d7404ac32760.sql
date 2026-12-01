@@ -153,7 +153,7 @@ begin
     if _action='reject' and length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اكتب سبب الرفض'; end if;
     update hr_rc_vacancies set status=case when _action='approve' then 'open' else 'rejected' end, decided_by=auth.uid(), decided_at=now(), decision_reason=nullif(btrim(coalesce(_reason,'')),''), rev=rev+1 where id=_id;
   elsif _action='close' then
-    if v.status not in ('open','requested') or not _hr_rc_ok(v.school_id,'manage') then raise exception 'لا يمكن الإ��لا��'; end if;
+    if v.status not in ('open','requested') or not _hr_rc_ok(v.school_id,'manage') then raise exception 'لا يمكن الإغلاق'; end if;
     if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اكتب سبب الإغلاق'; end if;
     update hr_rc_vacancies set status='closed', decision_reason=btrim(_reason), rev=rev+1 where id=_id;
   else raise exception 'إجراء غير معروف'; end if;

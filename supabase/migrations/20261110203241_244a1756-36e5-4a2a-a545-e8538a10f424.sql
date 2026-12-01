@@ -1,6 +1,6 @@
 create or replace function public._perm_catalog_v17() returns jsonb language sql stable security definer set search_path to 'public' as $$
   select jsonb_set(b, '{sections}', (b->'sections') || jsonb_build_array(
-    jsonb_build_object('key','cs_comm','label','التواص�� — خدمة العملاء','parent','support',
+    jsonb_build_object('key','cs_comm','label','التواصل — خدمة العملاء','parent','support',
       'actions',jsonb_build_array('message'),'scopes',jsonb_build_array('branch','org'),
       'labels',jsonb_build_object('message','مراسلة أي موظف أو ولي أمر في المدارس المصرح بها'))))
   from (select _perm_catalog_v16() b offset 0) x $$;
@@ -46,7 +46,7 @@ declare org uuid; begin
     return;
   end if;
   if _purpose = 'visit_host' then
-    if _school is null or not _gv_ok(_school,'manage') then raise exception 'اختيار المسؤول لمن يدير الزيارات' using errcode='42501'; end if;
+    if _school is null or not _gv_ok(_school,'manage') then raise exception 'اخت��ار المسؤول لمن يدير الزيارات' using errcode='42501'; end if;
     return query select m.user_id, m.school_id, m.role::text from memberships m
       where m.is_active and not coalesce(m.branch_suspended,false) and m.school_id=_school and m.role not in ('student','guardian','org_owner');
     return;

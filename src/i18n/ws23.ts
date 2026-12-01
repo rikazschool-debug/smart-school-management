@@ -1437,7 +1437,7 @@ const en: Dict = {
   "ws23.manage.31": "Manual: the people you choose; does not change when their departments change",
   "ws23.manage.32": "Derived: teachers of a specific department; updates automatically when the department changes",
   "ws23.manage.33": "Department",
-  "ws23.manage.34": "— choose —",
+  "ws23.manage.34": "— choose ���",
   "ws23.manage.35": "Link to an academic year (optional)",
   "ws23.manage.36": "End date (optional)",
   "ws23.manage.37": "Owner (you by default)",

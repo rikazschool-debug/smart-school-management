@@ -299,7 +299,7 @@ end $$;
 create or replace function public.gb_set_entries(_gb uuid, _rows jsonb, _source text default 'manual') returns int language plpgsql security definer set search_path=public as $$
 declare r jsonb; it grade_plan_items; pl grade_plans; st text; sc numeric; n int := 0;
 begin
-  if not public._gb_can_enter(_gb) then raise exception 'الرصد غير متاح: تحقق من تكليفك وحالة السجل وفترة الرصد'; end if;
+  if not public._gb_can_enter(_gb) then raise exception 'الر��د غير متاح: تحقق من تكليفك وحالة السجل وفترة الرصد'; end if;
   select p.* into pl from gradebooks g join grade_plans p on p.id=g.plan_id where g.id=_gb;
   for r in select * from jsonb_array_elements(_rows) loop
     select * into it from grade_plan_items where id=(r->>'item_id')::uuid and plan_id=pl.id;

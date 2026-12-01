@@ -57,7 +57,7 @@ describe("guardian import rows", () => {
   it("one guardian may repeat for two children, but not the same pair", () => {
     const rs = checkGuardianRows([g({}), g({ student_csmart: "0008" }, 3), g({}, 4)], "مدرسة");
     expect(rs[1]!.errors).toEqual([]);
-    expect(rs[2]!.errors).toContain("العلاقة نفسها مكررة في الملف");
+    expect(rs[2]!.errors).toContain("العلاقة ��فسها مكررة في الملف");
   });
   it("rejects the same guardian with two mobiles and another school", () => {
     const rs = checkGuardianRows([g({}), g({ phone: "0559999999", student_csmart: "9" }, 3), g({ school: "أخرى", student_csmart: "10" }, 4)], "مدرسة");

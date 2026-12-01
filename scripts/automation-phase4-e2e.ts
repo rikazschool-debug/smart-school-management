@@ -207,7 +207,7 @@ try {
     await admin.from("au_rate").delete().eq("user_id", pr.id);
     for (let i = 0; i < 4; i++) await task(day(-2), { title: "حد " + i });
     const lid = await rule("حد يومي", "adm.task.overdue", { steps: [{ type: "notify", recipients: ["assigner"], title: "حد يومي" }], schedule: { type: "condition", quiet: false } }); await go(lid); await tick(); await tick();
-    check("per-user daily cap enforced (2)", (await notes(pr.id)).filter((n) => n.title === "حد يومي").length === 2, (await notes(pr.id)).filter((n) => n.title === "حد يوم��").length);
+    check("per-user daily cap enforced (2)", (await notes(pr.id)).filter((n) => n.title === "حد يومي").length === 2, (await notes(pr.id)).filter((n) => n.title === "حد يومي").length);
     await off(lid); await owner.c.rpc("au_settings_save", { _org: org, _quiet_start: null, _quiet_end: null, _workdays: [0, 1, 2, 3, 4], _max: 200 });
   }
 

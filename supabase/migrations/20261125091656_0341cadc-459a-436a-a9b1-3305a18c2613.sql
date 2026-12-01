@@ -420,7 +420,7 @@ begin
   if p[1] = 'v1' then p := p[2:]; end if;
   begin
     out := _api_exec(k, _method, p, coalesce(_q, '{}'), _body, true);
-  exception when others then out := _api_err(500, 'internal_error', 'تعذر تنفيذ الطلب');
+  exception when others then out := _api_err(500, 'internal_error', 'تعذ�� تنفيذ الطلب');
   end;
   st := (out->>'status')::int;
   insert into api_requests(org_id, key_id, env, via, ip, method, resource, op, record_id, school_id, status, outcome, code, ms, params)

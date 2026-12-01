@@ -28,7 +28,7 @@ const STEPS = ["بيانات الموظف والفروع", "الدور الأس�
 const USERNAME = /^[a-z0-9][a-z0-9._-]{2,29}$/;
 
 /**
- * «إضاف�� موظف جديد»: nothing is created while moving between steps; the final save runs one server call
+ * «إضافة موظف جديد»: nothing is created while moving between steps; the final save runs one server call
  * (createStaffAccount) that writes memberships, roles and the first-login lock together.
  */
 export function StaffWizard({ org, school, grantText, onDone, onCancel, catalog }: { org: string; school: string | null; grantText: (g: Grant[]) => string; onDone: (uid: string) => void; onCancel: () => void; catalog: PermCatalog }) { const tt = useT();

@@ -150,7 +150,7 @@ add_action( RIKAZ_ADM_CRON, function () {
 
 /* ---------- admin page ---------- */
 add_action( 'admin_menu', function () {
-	add_options_page( 'ربط ركاز', 'ربط ركاز (القبول)', 'manage_options', 'rikaz-admissions', 'rikaz_adm_page' );
+	add_options_page( 'ربط ركاز', 'ربط ركاز (ال��بول)', 'manage_options', 'rikaz-admissions', 'rikaz_adm_page' );
 } );
 
 add_action( 'admin_post_rikaz_adm_save', function () {

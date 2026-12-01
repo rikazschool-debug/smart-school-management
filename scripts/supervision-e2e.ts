@@ -52,7 +52,7 @@ async function main() {
   const mk = async (S: string) => {
     const year = await ins(S, "academic_years", { name: "1448", start_date: "2026-08-20", end_date: "2027-06-10", is_current: true });
     const term = await ins(S, "terms", { year_id: year.id, name: "الأول", start_date: "2026-08-20", end_date: "2027-01-10" });
-    const stage = await ins(S, "stages", { name: "المتوسطة" }); const grade = await ins(S, "grades", { name: "ثاني", stage_id: stage.id });
+    const stage = await ins(S, "stages", { name: "المتوسطة" }); const grade = await ins(S, "grades", { name: "ث��ني", stage_id: stage.id });
     const sec = await ins(S, "sections", { name: "أ", grade_id: grade.id, year_id: year.id, term_id: term.id, capacity: 30 });
     const dep = await ins(S, "departments", { name: "العلوم" }); const subj = await ins(S, "subjects", { name: "علوم", department_id: dep.id });
     const course = await ins(S, "courses", { year_id: year.id, subject_id: subj.id, section_id: sec.id });
@@ -157,7 +157,7 @@ async function main() {
   check("incomplete draft submit refused with missing fields", err(sub0, /حقول ناقصة: .*الموعد المجدول.*التغذية الراجعة/), sub0.error);
   // the current support-visit template also requires an agreed focus, strengths, improvements and the observed evidence per rated practice
   const obsEv = "شاهد ملاحظ في الحصة";
-  const full = { scheduled_at: iso(-3600), actual_at: iso(-3000), lesson: "الخلية", visit_kind: "مجدولة", focus: "استراتيجيات التدريس", strengths: "تفاعل الطلاب", improvements: "تنويع أسئلة التقويم", feedback: "تغذية راجعة وصفية", feedback_at: iso(-2000),
+  const full = { scheduled_at: iso(-3600), actual_at: iso(-3000), lesson: "الخلية", visit_kind: "مجدولة", focus: "استراتيجيات التد��يس", strengths: "تفاعل الطلاب", improvements: "تنويع أسئلة التقويم", feedback: "تغذية راجعة وصفية", feedback_at: iso(-2000),
     obs: { o1: { level: "متمكن", evidence: obsEv }, o2: { state: "nl" }, o3: { level: "في طور النمو", evidence: obsEv }, o4: { state: "na", reason: "" }, o5: { level: "متمكن", evidence: obsEv }, o6: { level: "متمكن", evidence: obsEv } }, recs: [{ text: "تنويع أسئلة التقويم", follow_due: "2026-12-01" }] };
   const sv1 = await sup.c.rpc("sv_rec_save", { _id: r1, _rev: g1.rev, _p: { data: full } }); check("draft saved", !sv1.error, sv1.error);
   const sub1 = await sup.c.rpc("sv_rec_act", { _id: r1, _rev: g1.rev + 1, _action: "submit", _text: null }); check("«لا ينطبق» without reason refused", err(sub1, /سبب «لا ينطبق»/), sub1.error);
