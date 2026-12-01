@@ -41,7 +41,7 @@ begin
    "spec":{"approve":"principal","autofill":["الفرع","المعد","التاريخ"],"create":["supervisor","principal"],"steps":true,"sections":[
     {"title":"المجال والأولوية","fields":[
       {"key":"domain","label":"المجال","type":"select","required":true,"options":["التدريس","نواتج التعلم","التوجيه الطلابي","الأنشطة المدرسية"]},
-      {"key":"priority","label":"الأولوية ومبرّرها","type":"textarea","required":true,"example":"ضعف توظيف التقو��م أثناء التعلم في الصفوف العليا؛ ظهر في 7 من 10 زيارات هذا الفصل."},
+      {"key":"priority","label":"الأولوية ومبرّرها","type":"textarea","required":true,"example":"ضعف توظيف التقويم أثناء التعلم في الصفوف العليا؛ ظهر في 7 من 10 زيارات هذا الفصل."},
       {"key":"data_source","label":"مصدر البيانات","type":"select","required":true,"options":["زيارات صفية","نتائج اختبارات","تقويم ذاتي للمدرسة","تقويم خارجي","استبانات","أخرى"]},
       {"key":"need_evidence","label":"الدليل الذي بُنيت عليه الأولوية","type":"textarea","required":true,"help":"صف البيانات باختصار. إن لم تتوفر بيانات كافية فاكتب ذلك صراحة."},
       {"key":"period_from","label":"بداية الخطة","type":"date","required":true},
@@ -153,7 +153,7 @@ begin
       {"key":"application_note","label":"ملاحظة التطبيق","type":"textarea"}]},
     {"title":"الأثر","fields":[
       {"key":"impact","label":"الأثر","type":"select","required":true,"options":["لم يُقس بعد","لم يتحقق","تحقق جزئيًا","تحقق"]},
-      {"key":"impact_evidence","label":"دليل الأثر","type":"textarea","required":true,"when":{"field":"impact","in":["تحقق","تحقق ��زئيًا"]},"help":"قياس لتعلم الطلاب، لا الحضور ولا الرضا."}]}]}},
+      {"key":"impact_evidence","label":"دليل الأثر","type":"textarea","required":true,"when":{"field":"impact","in":["تحقق","تحقق جزئيًا"]},"help":"قياس لتعلم الطلاب، لا الحضور ولا الرضا."}]}]}},
 
   {"key":"outcomes_analysis","title":"تحليل نواتج التعلم",
    "purpose":"قراءة نتيجة من مصدر محدد بعينتها وحدودها، دون دمج الداخلي بالرسمي ودون تغيير أي درجة.",
@@ -168,7 +168,7 @@ begin
       {"key":"period","label":"الفترة","type":"text","required":true},
       {"key":"scope","label":"النطاق (الصفوف/المواد)","type":"text","required":true}]},
     {"title":"العينة والحدود","fields":[
-      {"key":"sample","label":"العينة","type":"textarea","required":true,"example":"84 طالبًا مقيسًا من 90؛ 4 غائبون و2 معفيان (لا يُحتسبون صفرًا)."},
+      {"key":"sample","label":"العينة","type":"textarea","required":true,"example":"84 طالبً�� مقيسًا من 90؛ 4 غائبون و2 معفيان (لا يُحتسبون صفرًا)."},
       {"key":"skills_map","label":"ربط النتائج بالمهارات","type":"select","required":true,"options":["يوجد ربط موثّق","لا يوجد ربط موثّق"]},
       {"key":"skills","label":"المهارات وفق الربط الموثّق","type":"textarea","required":true,"when":{"field":"skills_map","eq":"يوجد ربط موثّق"}},
       {"key":"limits","label":"حدود المقارنة","type":"textarea","required":true,"help":"مثل اختلاف الاختبار أو المقياس أو العينة بين فترتين."}]},

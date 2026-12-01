@@ -76,7 +76,7 @@ begin
   -- connection-level limits apply before any other work, whatever phone or email is sent
   if (select count(*) from signup_attempts where ip_hash = v_hash and created_at > now() - interval '1 hour') >= 10
      or (select count(*) from signup_attempts where ip_hash = v_hash and outcome = 'ok' and created_at > now() - interval '1 day') >= 10 then
-    raise exception 'طلبات كثيرة من هذا الاتصال، حاول لاحقًا' using errcode = 'P0001';
+    raise exception 'طلبات كثيرة من هذا الاتصال، حاول لاح��ًا' using errcode = 'P0001';
   end if;
   if (select count(*) from signup_attempts where outcome = 'ok' and created_at > now() - interval '1 hour') >= 100 then
     raise exception 'الخدمة مشغولة حاليًا، حاول بعد قليل' using errcode = 'P0001';

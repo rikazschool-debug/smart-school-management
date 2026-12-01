@@ -174,7 +174,7 @@ try {
   check("principal: catalog empty", ((await pr.c.rpc("hr_report_catalog", { _org: org })).data ?? []).length === 0);
   check("principal: report refused", has(await pr.c.rpc("hr_report", { _org: org, _key: "R01", _f: {}, _mode: "view" }), "غير مصرح"));
   check("principal: export refused", !!(await pr.c.rpc("hr_report", { _org: org, _key: "R01", _f: {}, _mode: "export" })).error);
-  check("principal: search returns nothing", ((await pr.c.rpc("hr_employee_list", { _org: org, _school: null, _q: "موظ��", _status: null })).data ?? []).length === 0);
+  check("principal: search returns nothing", ((await pr.c.rpc("hr_employee_list", { _org: org, _school: null, _q: "موظف", _status: null })).data ?? []).length === 0);
   check("principal: colleague address refused", has(await pr.c.rpc("hr_address_get", { _emp: E }), "غير مصرح"));
   check("principal: opening batches refused", has(await pr.c.rpc("hr_open_list", { _org: org, _kind: "leave" }), "غير مصرح"));
   check("principal: own file still works", ((await pr.c.rpc("hr_my_employment", { _org: org })).data as any)?.employee?.id === PR);

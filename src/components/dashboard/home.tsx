@@ -321,7 +321,7 @@ function GuardianHome() { const t = useT();
     <div className="space-y-6">
       <KpiGrid>
         <Kpi tone={0} label={t("w28.632")} value={kids.data?.length ?? 0} icon={GraduationCap} hint={t("w28.633", { length: open.length })} />
-        <Kpi tone={1} label={t("w28.634")} value={avg == null ? "��" : `${avg}%`} icon={CalendarCheck} to={first ? `/app/child/${first}` : undefined} />
+        <Kpi tone={1} label={t("w28.634")} value={avg == null ? "—" : `${avg}%`} icon={CalendarCheck} to={first ? `/app/child/${first}` : undefined} />
         <Kpi tone={2} label={t("w28.635")} value={st?.absent ?? (ids.length ? undefined : 0)} icon={CalendarDays} to={first ? `/app/child/${first}` : undefined} />
         <Kpi tone={3} label={t("w28.636")} value={fam.isLoading ? undefined : due == null ? "—" : money(due)} icon={Wallet} hint={due == null ? t("w28.637") : t("w28.638")} />
         <Kpi tone={4} label={t("w28.639")} value="←" icon={PartyPopper} to="/app/events" />

@@ -288,7 +288,7 @@ declare g gradebooks; bound int; drift int;
 begin
   select * into g from gradebooks where id=_gb for update;
   if not public._gb_admin(g.school_id) then raise exception 'الاعتماد لمدير المدرسة أو الوكيل فقط'; end if;
-  if not (g.status='reviewed' or (g.status='submitted' and not public._gb_has_dept(g.course_id))) then raise exception 'السجل لم ��ُراجع بعد'; end if;
+  if not (g.status='reviewed' or (g.status='submitted' and not public._gb_has_dept(g.course_id))) then raise exception 'السجل لم يُراجع بعد'; end if;
   if not _accept and coalesce(trim(_reason),'')='' then raise exception 'سبب الإعادة مطلوب'; end if;
   if _accept then
     bound := case when g.status='reviewed' then g.reviewed_revision else g.submitted_revision end;
