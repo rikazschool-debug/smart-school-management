@@ -105,7 +105,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   procurement: { to: "/app/procurement", label: "العهد والمشتريات", icon: ReceiptText },
   school_home: { to: "/app/school-home", label: "لوحة المدرسة", icon: LayoutDashboard },
   finance: { to: "/app/finance", label: "حسابات الطلاب", icon: Wallet },
-  hr: { to: "/app/hr", label: "الموارد البشرية", icon: IdCard },
+  hr: { to: "/app/hr", label: "الموارد ال��شرية", icon: IdCard },
   my_hr: { to: "/app/my-employment", label: "ملفي الوظيفي", icon: IdCard },
   permissions: { to: "/app/permissions", label: "الأدوار والصلاحيات", icon: KeyRound },
   operations: { to: "/app/operations", label: "بوابة النقل والصيانة", icon: Bus },

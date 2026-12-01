@@ -102,7 +102,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
 ('bulletin','النشرة التربوية','محتوى توعوي مستقل عن التقرير الدوري','bulletin',false,
  '{"create":["supervisor"],"approve":"principal","sections":[
   {"title":"النشرة","fields":[{"key":"title","label":"العنوان","type":"text","required":true},{"key":"audience","label":"الجمهور","type":"select","required":true,"options":["المعلمون المسندون","القسم","الفرع"]},{"key":"body","label":"المحتوى","type":"textarea","required":true},{"key":"references","label":"المراجع","type":"textarea"}]}]}',
- '{"create":"المشرف","review":"المدير","approve":"المدير قبل النشر","view":"الجمهور المحدد"}',
+ '{"create":"الم��رف","review":"المدير","approve":"المدير قبل النشر","view":"الجمهور المحدد"}',
  'لا تُنشر قبل الاعتماد','نشرة معتمدة'),
 ('portfolio','ملخص ملف إنجاز المعلم','روابط لسجلات المعلم الأصلية دون نسخها','portfolio',false,
  '{"teacher":true,"create":["teacher","supervisor"],"approve":"none","sections":[

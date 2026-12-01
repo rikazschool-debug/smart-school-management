@@ -34,7 +34,7 @@ async def main():
                 newest = max(range(len(txt)), key=lambda i: int((re.search(r"CASE-(\d+)", txt[i]) or [0, "0"])[1]))  # the e2e fixture already has an older case for ليان
                 await bs.nth(newest).click(); await o.get_by_role("button", name="دراسة الحالة", exact=True).click()
                 await expect(o.get_by_text("يحتاج جدولًا منزليًا")).to_be_visible(); check(f"{tag}: study tab shows assessment separately", True)
-                await o.get_by_role("button", name="خطة التدخل").click(); await expect(o.get_by_text("مؤشر التحقق: تسليم 4 واجبات متتالية")).to_be_visible(); check(f"{tag}: plan tab shows goal details", True)
+                await o.get_by_role("button", name="خطة ا��تدخل").click(); await expect(o.get_by_text("مؤشر التحقق: تسليم 4 واجبات متتالية")).to_be_visible(); check(f"{tag}: plan tab shows goal details", True)
                 await o.screenshot(path=SH + f"case_page_{tag}.png")
                 if tag == "phone": w = await o.evaluate("document.documentElement.scrollWidth"); check("phone: no sideways page scroll", w <= 392, w)
                 check(f"{tag}: no page errors", not errs, errs)

@@ -74,7 +74,7 @@ export async function buildAutomationDraft(sb: SupabaseClient, orgId: string, te
   const tplList = ((tpls.data ?? []) as Any[]).filter((t) => !t.problem).map((t) => ({ id: t.id, name: t.name, event: t.event }));
 
   const s1 = await gemini(key, `أنت «سند» في مركز الأتمتة بمنصة ركاز. مهمتك الأولى اختيار مصدر البيانات أو الحدث الأنسب لطلب المستخدم من القائمة فقط.
-أعد JSON: {"event": "<رمز من القائمة أو null>", "template": "<id قالب جاهز مناسب أو null>", "questions": ["أسئلة قصيرة فقط عن معلومات ناقصة ومؤثرة"], "refuse": "<سبب الرفض إن كان الطلب حذفًا أو تعديل أرصدة أو منح صلاحيات أ�� تفعيل أو إرسالًا خارجيًا، وإلا null>"}
+أعد JSON: {"event": "<رمز من القائمة أو null>", "template": "<id قالب جاهز مناسب أو null>", "questions": ["أسئلة قصيرة فقط عن معلومات ناقصة ومؤثرة"], "refuse": "<سبب الرفض إن كان الطلب حذفًا أو تعديل أرصدة أو منح صلاحيات أو تفعيل أو إرسالًا خارجيًا، وإلا null>"}
 إن لم يناسب أي عنصر في القائمة فأعد event null واذكر سؤالًا.
 الأحداث والمصادر المتاحة لهذا المستخدم: ${JSON.stringify(events)}
 القوالب الجاهزة المتاحة: ${JSON.stringify(tplList)}`, `طلب المستخدم: ${text}`, true);

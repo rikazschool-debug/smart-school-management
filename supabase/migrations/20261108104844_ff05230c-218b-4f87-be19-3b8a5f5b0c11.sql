@@ -103,7 +103,7 @@ declare f jsonb; core jsonb := '{}'; k text; v jsonb; ids text[]; begin
   f := _evt_check_fields(coalesce(_body->'fields','[]'));
   if _kind <> 'apply' then
     if exists(select 1 from jsonb_array_elements(f) x where x ? 'role') then raise exception 'ربط الحقول متاح في نموذج طلبات التسجيل فقط'; end if;
-    if exists(select 1 from jsonb_array_elements(f) x where x->>'kind'='file') then raise exception 'المرفقات تُضاف من «المرفقات» داخل صفحة العنصر؛ حقل المرفق متاح في نموذج طلبا�� التسجيل'; end if;
+    if exists(select 1 from jsonb_array_elements(f) x where x->>'kind'='file') then raise exception 'المرفقات تُضاف من «المرفقات» داخل صفحة العنصر؛ حقل المرفق متاح في نموذج طلبات التسجيل'; end if;
     select coalesce(jsonb_agg(x - 'audience' || '{"audience":"all"}'), '[]') into f from jsonb_array_elements(f) x;
     select array_agg(x->>'id') into ids from jsonb_array_elements(_evt_core(_kind)) x;
     if jsonb_typeof(_body->'core') = 'object' then

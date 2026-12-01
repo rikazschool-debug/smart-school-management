@@ -1442,7 +1442,7 @@ export const ar: Record<string, string> = {
   "ws25.gift.plans.5": "كل الحالات",
   "ws25.gift.plans.6": "إنشاء خطة رعاية",
   "ws25.gift.plans.7": "لا توجد خطط رعاية",
-  "ws25.gift.plans.8": "أنشئ خطة فردية أو جماعية لطلبة أُقرّ ��رش��حهم.",
+  "ws25.gift.plans.8": "أنشئ خطة فردية أو جماعية لطلبة أُقرّ ترشيحهم.",
   "ws25.gift.plans.9": "جماعية · {length} طلاب",
   "ws25.gift.plans.10": "فردية",
   "ws25.gift.plans.11": "هذه الخطة غير متاحة لحسابك.",

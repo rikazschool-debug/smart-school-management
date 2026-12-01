@@ -1,7 +1,7 @@
 create or replace function public.perm_section_people(_org uuid) returns jsonb language plpgsql stable security definer set search_path to 'public' as $function$
 declare cat jsonb := perm_catalog();
 begin
-  if not is_org_owner(_org) then raise exception 'إدارة الصلاحيات لمالك ا��مؤسسة' using errcode='42501'; end if;
+  if not is_org_owner(_org) then raise exception 'إدارة الصلاحيات لمالك المؤسسة' using errcode='42501'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('user_id', u, 'sections', secs)) from (
     select u, array_agg(sec->>'key') secs
     from (select distinct user_id u from memberships where org_id=_org and role not in ('guardian','student')) us,

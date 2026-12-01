@@ -283,7 +283,7 @@ declare c record; h record; nid uuid; types text[]; crit jsonb; csum numeric; mx
   if coalesce(_d->>'audience','all')='selected' then
     if cardinality(sel)=0 then raise exception 'اختر طالبًا واحدًا على الأقل'; end if;
     select count(*) into bad from unnest(sel) s where not exists(select 1 from enrollments e where e.student_id=s and e.section_id=c.section_id and e.year_id=c.year_id and e.status='active');
-    if bad > 0 then raise exception 'بعض ال��لاب المختارين ليسوا ضمن شعبة المقرر'; end if;
+    if bad > 0 then raise exception 'بعض الطلاب المختارين ليسوا ضمن شعبة المقرر'; end if;
   else sel := '{}'; end if;
 
   if _id is null then
@@ -471,7 +471,7 @@ end $$;
 create or replace function public.remove_homework_file(_file uuid) returns void language plpgsql security definer set search_path=public as $$
 declare f record; begin
   select x.* into f from files x where x.id=_file and x.source_type='homework';
-  if f is null or not hw_teacher(f.source_id) then raise exception 'غ��ر مصرح'; end if;
+  if f is null or not hw_teacher(f.source_id) then raise exception 'غير مصرح'; end if;
   if exists(select 1 from homework where id=f.source_id and status<>'draft') and exists(select 1 from storage.objects o where o.bucket_id='rikaz-files' and o.name=f.storage_path) then
     raise exception 'لا يُحذف مرفق واجب منشور؛ استخدم «تعديل بعد النشر» لتوضيح التغيير';
   end if;
@@ -578,7 +578,7 @@ declare st uuid; sid uuid; s record; h record; d record; js jsonb; aid uuid; nfi
   select count(*), count(*) filter (where not exists(select 1 from storage.objects o where o.bucket_id='rikaz-files' and o.name=f.storage_path))
     into nfiles, missing from homework_submission_files sf join files f on f.id=sf.file_id where sf.submission_id=sid and sf.attempt_no is null;
   if missing > 0 then raise exception 'بعض المرفقات لم يكتمل رفعها؛ انتظر اكتمال الرفع أو احذفها ثم سلّم'; end if;
-  if coalesce(btrim(d.body),'') = '' and d.link_url is null and nfiles = 0 then raise exception 'لا يوجد محتوى للتسليم'; end if;
+  if coalesce(btrim(d.body),'') = '' and d.link_url is null and nfiles = 0 then raise exception 'لا يوجد م��توى للتسليم'; end if;
   eff := (js->>'effective_due')::timestamptz;
   n := s.attempt_count + 1;
   insert into homework_attempts(submission_id, homework_id, student_id, attempt_no, kind, body, link_url, submitted_at, due_applied, is_late, homework_version, client_id)

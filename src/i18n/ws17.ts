@@ -656,7 +656,7 @@ const ar: Dict = {
   "hr.f.sponsor_no": "رقم الكفيل",
   "hr.f.team": "الفريق",
   "hr.home.accAria": "الوصول إلى الملف الوظيفي",
-  "hr.home.accLbl": "��لحساب",
+  "hr.home.accLbl": "الحساب",
   "hr.home.accTitle": "وصول الموظف إلى «ملفي الوظيفي»",
   "hr.home.accType": "نوع الحساب",
   "hr.home.accTypeAria": "نوع الحساب",

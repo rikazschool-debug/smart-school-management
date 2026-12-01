@@ -270,7 +270,7 @@ begin
   end if;
   select * into s from hr_shifts where id=_id and org_id=_org for update; if not found then raise exception 'غير موجود'; end if;
   if exists(select 1 from hr_shift_assign where shift_id=_id) and (s.start_time,s.end_time,s.grace_in_min,s.grace_out_min,s.break_min,s.school_id) is distinct from (st,en,gi,go,br,sch) then
-    raise exception 'الوردية مستخدمة؛ لا تُغير أوقاتها لأنها تؤثر على أيام سابقة. أنشئ وردية جديدة وعيّنها بتاريخ سريان';
+    raise exception 'الوردية مستخدمة؛ لا تُغير أوقاتها لأن��ا تؤثر على أيام سابقة. أنشئ وردية جديدة وعيّنها بتاريخ سريان';
   end if;
   update hr_shifts set name=nm, school_id=sch, start_time=st, end_time=en, grace_in_min=gi, grace_out_min=go, break_min=br, is_active=coalesce((_p->>'is_active')::boolean, is_active) where id=_id;
   perform _hr_log(_org,'shift',_id,'update',to_jsonb(s),_p,null); return _id;
@@ -455,7 +455,7 @@ begin
   if _date is null or _date > _hr_today() or _date < _hr_today() - 60 then raise exception 'التاريخ خارج المدة المسموحة (60 يومًا)'; end if;
   if _kind='punch' and (_at is null or _at > now() or abs(extract(epoch from (_at - ((_date)::timestamp at time zone 'Asia/Riyadh'))))/3600 > 36) then raise exception 'وقت البصمة لا يطابق اليوم'; end if;
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'السبب مطلوب'; end if;
-  if _hr_at_closed(_hr_emp_school(emp),_date) then raise exception 'يوم الحضور مغلق؛ تواصل مع الموارد البشرية'; end if;
+  if _hr_at_closed(_hr_emp_school(emp),_date) then raise exception 'يو�� الحضور مغلق؛ تواصل مع الموارد البشرية'; end if;
   if exists(select 1 from hr_att_corrections where employee_id=emp and date=_date and kind=_kind and status='pending' and (_kind='excuse' or at=_at)) then raise exception 'يوجد طلب مماثل قيد المراجعة'; end if;
   insert into hr_att_corrections(org_id,employee_id,date,kind,at,reason,requested_by) values(_org,emp,_date,_kind,case when _kind='punch' then _at end,btrim(_reason),auth.uid()) returning id into nid;
   perform _hr_log(_org,'att_correction',nid,'request',null,jsonb_build_object('date',_date,'kind',_kind,'at',_at),_reason);
