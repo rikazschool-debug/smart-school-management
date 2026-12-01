@@ -335,7 +335,7 @@ begin
   dsc := lower(coalesce(_q->>'order', case when srt like '%_at' or srt like '%date%' then 'desc' else 'asc' end)) = 'desc';
   if _q ? 'q' then
     qtext := btrim(_q->>'q');
-    if r->>'search' is null then return _api_err(400, 'bad_parameter', 'البحث غير مدعوم لهذا المورد'); end if;
+    if r->>'search' is null then return _api_err(400, 'bad_parameter', 'البحث غير مدع��م لهذا المورد'); end if;
     if not (r->>'search') = any(f) then return _api_err(403, 'forbidden_fields', 'لا يمكن البحث بحقل غير مصرح به'); end if;
     if length(qtext) > 100 then return _api_err(400, 'bad_parameter', 'q: حتى 100 حرف'); end if;
     qtext := replace(replace(replace(qtext, '\', '\\'), '%', '\%'), '_', '\_');

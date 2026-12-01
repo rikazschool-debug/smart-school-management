@@ -104,7 +104,7 @@ begin
     if tg_table_name='hr_leave_moves' and not exists(select 1 from hr_employees e where e.id=old.employee_id) then return old; end if;
     if tg_table_name='hr_leave_policies' and not exists(select 1 from hr_leave_types t where t.id=old.type_id) then return old; end if;
     if tg_table_name='hr_leave_requests' and not exists(select 1 from hr_employees e where e.id=old.employee_id) then return old; end if;
-    raise exception 'سجلات الإجازات لا تُحذف';
+    raise exception 'سجلات الإجا��ات لا تُحذف';
   end if;
   if tg_table_name='hr_leave_moves' then
     if new.request_id is distinct from old.request_id and new.request_id is null and new.days=old.days and new.key=old.key then return new; end if;
@@ -648,7 +648,7 @@ end $$;
 create or replace function public.hr_leave_list(_org uuid, _f jsonb default '{}'::jsonb) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare q text := nullif(btrim(coalesce(_f->>'q','')),'');
 begin
-  if auth.uid() is null then raise exception 'يلزم ��سجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
   return coalesce((select jsonb_agg(x order by x->>'start_date' desc) from (
     select _hr_lv_row(r,false) x from hr_leave_requests r join hr_employees e on e.id=r.employee_id

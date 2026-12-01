@@ -60,7 +60,7 @@ try {
   // who may activate
   check("principal cannot activate own file", has(await pr.c.rpc("hr_self_access_set", { _emp: PR, _active: true }), "بنفسه") || !!(await pr.c.rpc("hr_self_access_set", { _emp: PR, _active: true })).error);
   check("view-only HR cannot activate", has(await view.c.rpc("hr_self_access_set", { _emp: PR, _active: true }), "غير مصرح"));
-  check("other org cannot activate", has(await stranger.c.rpc("hr_self_access_set", { _emp: PR, _active: true }), "غير مصر��"));
+  check("other org cannot activate", has(await stranger.c.rpc("hr_self_access_set", { _emp: PR, _active: true }), "غير مصرح"));
   const direct = await pr.c.from("hr_employees").update({ self_access: true }).eq("id", PR);
   check("no direct table write", (await admin.from("hr_employees").select("self_access").eq("id", PR).single()).data!.self_access === false, direct.error);
   const on = await hr.c.rpc("hr_self_access_set", { _emp: PR, _active: true });

@@ -82,7 +82,7 @@ try {
   const reopen = await vp.c.rpc("adm_handle_request", { _id: rq.id, _action: "reject", _note: "x", _rev: done.data });
   check("R12 final request cannot change", !!reopen.error);
   // versioning
-  const v2 = (await pr.c.rpc("adm_save_form", { _id: f1, _school: null, _d: { ...formD, fields: [...formD.fields, { label: "عدد الطلاب", type: "number", required: true }] } })).data as string;
+  const v2 = (await pr.c.rpc("adm_save_form", { _id: f1, _school: null, _d: { ...formD, fields: [...formD.fields, { label: "عدد ال��لاب", type: "number", required: true }] } })).data as string;
   await pr.c.rpc("adm_set_form_status", { _id: v2, _status: "active" });
   const old = (await admin.from("adm_requests").select("form_version,fields").eq("id", rq.id).single()).data!;
   const fs = (await admin.from("adm_forms").select("id,version,status").in("id", [f1, v2])).data!;

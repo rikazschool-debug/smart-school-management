@@ -156,7 +156,7 @@ try {
   // ---------- 7. high risk: system manager only ----------
   const fin = (await admin.from("au_events").select("code,recipients").eq("code", "fin.due.overdue").single()).data as any;
   const finRc = (Array.isArray(fin.recipients) ? fin.recipients : [])[0] ?? "accountant";
-  const r3 = await owner.c.rpc("au_rule_save", { _org: org, _id: null, _name: "قاعدة ��الية", _event: "fin.due.overdue", _schools: [A], _def: { schedule: { type: "condition", quiet: false }, steps: [{ type: "notify", recipients: [finRc], title: "متأخرات" }] } });
+  const r3 = await owner.c.rpc("au_rule_save", { _org: org, _id: null, _name: "قاعدة مالية", _event: "fin.due.overdue", _schools: [A], _def: { schedule: { type: "condition", quiet: false }, steps: [{ type: "notify", recipients: [finRc], title: "متأخرات" }] } });
   const R3 = r3.data as string;
   g = (await owner.c.rpc("au_rule_get", { _id: R3 })).data;
   check("finance event classifies the rule as high risk", g?.risk === "high", [r3.error, g?.risk]);

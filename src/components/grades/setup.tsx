@@ -174,7 +174,7 @@ export function PeriodsTab({ S, admin }: { S: string; admin: boolean }) { useT()
       {admin && <div className="mb-4 grid gap-3 rounded-xl border bg-card p-3 md:grid-cols-4">
         <div className="space-y-1"><Label htmlFor="ps-name">{tr("w27.0207")}</Label><Input id="ps-name" value={f["name"]} onChange={set("name")} /></div>
         <div className="space-y-1"><Label htmlFor="ps-y">{tr("w27.0088")}</Label><select id="ps-y" className={sel} value={f["year_id"]} onChange={set("year_id")} disabled={!!f.id}><option value="">—</option>{years.data?.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</select></div>
-        <div className="space-y-1"><Label htmlFor="ps-t">{tr("w27.1277")}</Label><select id="ps-t" className={sel} value={f["term_id"]} onChange={set("term_id")}><option value="">���</option>{terms.data?.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</select></div>
+        <div className="space-y-1"><Label htmlFor="ps-t">{tr("w27.1277")}</Label><select id="ps-t" className={sel} value={f["term_id"]} onChange={set("term_id")}><option value="">—</option>{terms.data?.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</select></div>
         {D("entry_start", tr("w27.1278"))}{D("entry_end", tr("w27.1279"))}{D("submit_by", tr("w27.1280"))}{D("review_by", tr("w27.0301"))}{D("approve_by", tr("w27.1281"))}{D("publish_by", tr("w27.1282"))}
         <div className="flex items-end gap-2"><Button disabled={busy} onClick={save}>{busy ? "…" : f.id ? tr("w27.0439") : tr("w27.1283")}</Button>{f.id && <Button variant="ghost" onClick={() => setF(blank)}>{tr("w27.0246")}</Button>}</div>
       </div>}

@@ -234,7 +234,7 @@ try {
   const nBefore = (await admin.from("notifications").select("id", { count: "exact", head: true }).in("user_id", orgUsers)).count;
   const OR = await start("رفع أولوية الطلبات المفتوحة", "ds.maintenance", { schedule: daily, when: { var: "open", op: "eq", value: true }, steps: [
     { type: "set", field: "priority", value: "urgent" },
-    { type: "report", key: "snap", title: "لقطة طلبا�� الصيانة", source: "ds.maintenance", fields: ["ref", "title", "status", "days_open"], share: [{ by: "role", role: "principal" }] }] });
+    { type: "report", key: "snap", title: "لقطة طلبات الصيانة", source: "ds.maintenance", fields: ["ref", "title", "status", "days_open"], share: [{ by: "role", role: "principal" }] }] });
   const pri = must(await admin.from("mt_requests").select("priority").eq("id", req[0]?.id).single(), "pri") as any;
   // files render asynchronously in the shared worker (kicked from the tick), so wait for this rule's file-ready notice before counting
   const rep6id = (((await admin.from("au_reports").select("id").eq("rule_id", OR)).data ?? []) as any[])[0]?.id;

@@ -50,7 +50,7 @@ async def main():
                 await expect(card).to_be_visible(timeout=90_000)
                 await card.get_by_role("button", name="معاينة").click()
                 det = p.get_by_role("region", name=f"تفاصيل {tname}")
-                use = det.get_by_role("button", name="استخدام القالب وإنشا�� مسودة")
+                use = det.get_by_role("button", name="استخدام القالب وإنشاء مسودة")
                 await expect(use).to_be_visible()
                 prob = det.locator("p.bg-warning\\/10")
                 if not await use.is_enabled():

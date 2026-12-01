@@ -145,7 +145,7 @@ declare r hr_pf_reviews;
 begin
   select * into r from hr_pf_reviews where id=_id;
   if not found or (select user_id from hr_employees where id=r.employee_id) is not distinct from auth.uid()
-     or not (r.evaluator=auth.uid() or _hr_pf_ok(r.school_id,'view') or _hr_pf_ok(r.school_id,'review') or _hr_pf_ok(r.school_id,'publish')) then raise exception 'غير موجود أو غير م��رح'; end if;
+     or not (r.evaluator=auth.uid() or _hr_pf_ok(r.school_id,'view') or _hr_pf_ok(r.school_id,'review') or _hr_pf_ok(r.school_id,'publish')) then raise exception 'غير موجود أو غير مصرح'; end if;
   return _hr_pf_row(r,true);
 end $$;
 

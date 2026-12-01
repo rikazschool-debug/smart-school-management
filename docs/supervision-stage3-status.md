@@ -37,7 +37,7 @@
 - /tmp/browser/sv443: conflicts.log (4 رفض +4 مجاورة)، rpc_checks.log (7 قواعد)، continue3/approve_revision/handover/expiry/files_reports/privacy/text3/text4/copy_privacy/local_guard2.log.
 - الصور: peer-approved، revision2-approved، recipient، expired-request، document-stale، recommendation-stale، files، copied-draft، print-owner/pr/t1/t2، private-teacher-print.
 - خمسة evidence/download ملفات؛ report-owner/pr/t1/t2.xlsx/pdf، private-teacher.xlsx/pdf.
-- اختبارات 441/442 السابقة مرجع للدورة الأساسية، لا إعادة تعبئة نتائجها؛ الجلسات داخل /tmp فقط ولم تنسخ للمشروع.
+- اختبارات 441/442 السابقة مرجع للدورة الأساسية، لا إعادة تعبئة نتائجها؛ الجلسات داخل /tmp فقط ول�� تنسخ للمشروع.
 - أخطاء انتظار نص إشعار «إرسال للمراجعة» بدل «إرسال»، محدد توصية متعدد، ومحاولة تكرار جدولة رُفضت: توقفت الرحلة وفُحصت الحالة ثم استؤنفت من السجل الموجود؛ لا retry شبكة تلقائي ولا ضغط/مهلة DB مرصودة.
 
 ## التغييرات

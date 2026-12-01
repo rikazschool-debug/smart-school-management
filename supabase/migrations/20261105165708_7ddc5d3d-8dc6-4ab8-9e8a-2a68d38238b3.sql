@@ -25,7 +25,7 @@ create or replace function public._hr_rep_meta() returns jsonb language sql immu
  {"key":"R04","title":"عناوين الموظفين","sec":"hr_employees","source":"—","filters":[],"unavailable":"لا يوجد حقل عنوان في الملف الوظيفي حاليًا؛ يُضاف عند اعتماد جمعه"},
  {"key":"R05","title":"انتهاء المستندات","sec":"hr_documents","source":"المستندات المعتمدة","filters":["school","from","to"],"rule":"حسب النوع وتاريخ الانتهاء"},
  {"key":"R06","title":"العهد العينية","sec":"hr_assets","source":"سجل العهد العينية","filters":["school","status"],"rule":"الموظف والصنف وحالة التسليم"},
- {"key":"R07","title":"حركة التسكين","sec":"hr_housing","ext":"housing","source":"سجل التسكين","filters":["school","from","to"],"rule":"بيانات إقامة محدودة"},
+ {"key":"R07","title":"حركة التسكين","sec":"hr_housing","ext":"housing","source":"سجل التسكين","filters":["school","from","to"],"rule":"بيانات إقامة مح��ودة"},
  {"key":"R08","title":"بيانات العقارات","sec":"hr_housing","ext":"housing","source":"العقارات","filters":["school"],"rule":"حقول الاستثمار غير مفعلة"},
  {"key":"R09","title":"الوحدات والسعة والإشغال","sec":"hr_housing","ext":"housing","source":"الوحدات","filters":["school"],"rule":"هيكل وسعة وإشغال"},
  {"key":"R10","title":"الأداء الوظيفي","sec":"hr_performance","ext":"performance","source":"تقييمات الأداء","filters":["school","status"],"rule":"بلا أدلة؛ يظهر النشر والاعتراض"},
@@ -97,7 +97,7 @@ begin
       into rows from hr_asset_custodies c join hr_assets a on a.id=c.asset_id join hr_employees e on e.id=c.employee_id
       where c.org_id=_org and _hr_as_ok(a.school_id,'view') and (sch is null or a.school_id=sch) and (st is null or (st='open' and c.closed_at is null) or (st='closed' and c.closed_at is not null));
   when 'R07' then
-    cols := '["الموظف","العقار","الوح��ة","الفرع","من","إلى","الإنهاء","السبب"]';
+    cols := '["الموظف","العقار","الوحدة","الفرع","من","إلى","الإنهاء","السبب"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.full_name,p.name,u.label,(select name from schools where id=p.school_id),s.start_date,s.end_date,s.end_kind,s.end_reason) order by s.start_date desc),'[]')
       into rows from hr_hs_stays s join hr_hs_units u on u.id=s.unit_id join hr_hs_properties p on p.id=u.property_id join hr_employees e on e.id=s.employee_id
       where s.org_id=_org and _hr_hs_ok(p.school_id,'view') and (sch is null or p.school_id=sch) and (fr is null or coalesce(s.end_date,'9999-12-31') >= fr) and (t is null or s.start_date <= t);

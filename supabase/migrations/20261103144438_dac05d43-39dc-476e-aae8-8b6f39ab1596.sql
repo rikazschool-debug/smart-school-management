@@ -35,7 +35,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
     'sections', jsonb_build_array(
       jsonb_build_object('key','meetings','label','الاجتماعات','parent','school_admin','actions',jsonb_build_array('organize'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('organize','تنظيم الاجتماعات ودعوة الموظفين')),
-      jsonb_build_object('key','circulars','label','تعاميم المدرسة','parent','school_admin','actions',jsonb_build_array('publish'),'scopes',jsonb_build_array('branch','org'),
+      jsonb_build_object('key','circulars','label','تعا��يم المدرسة','parent','school_admin','actions',jsonb_build_array('publish'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('publish','إنشاء ونشر تعاميم على مستوى الفرع')),
       jsonb_build_object('key','groups','label','مجموعات المدرسة','parent','school_admin','actions',jsonb_build_array('create'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('create','إنشاء مجموعات تواصل في الفرع')),
@@ -213,7 +213,7 @@ insert into public.perm_roles(key,name,description,base_role) values
  ('base_vice','وكيل','ما يملكه الوكيل اليوم: التعاميم، اعتماد الحضور، البوابة','vice_principal'),
  ('base_student_affairs','شؤون الطلاب','اعتماد الحضور (حسب سياسة المدرسة) وتشغيل البوابة','student_affairs'),
  ('base_security','أمن واستقبال','تشغيل البوابة ومسح البطاقات','security'),
- ('base_gate','البوابة والاستلام','تشغيل ال��وابة والاستلام والنداء دون مسح البطاقات',null),
+ ('base_gate','البوابة والاستلام','تشغيل البوابة والاستلام والنداء دون مسح البطاقات',null),
  ('base_counselor','مرشد طلابي','متابعة المواظبة والسجلات','counselor')
 on conflict (key) where org_id is null do nothing;
 insert into public.perm_role_grants(role_id,section,action,scope)

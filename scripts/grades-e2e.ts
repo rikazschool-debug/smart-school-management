@@ -28,7 +28,7 @@ const orgs: string[] = [];
 try {
   const owner = await user("owner"), pr = await user("principal"), dh = await user("depthead"), dh2 = await user("depthead2"), te = await user("teacher"), te2 = await user("teacher2"),
     sup = await user("supervisor"), co = await user("counselor"), gu = await user("guardian"), gu2 = await user("guardian2"), stu = await user("student"), owner2 = await user("owner2");
-  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة الدرجات", _school_name: "فرع د" })).data; orgs.push(org);
+  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة الدرجات", _school_name: "فرع ��" })).data; orgs.push(org);
   const A = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
   const org2 = (await owner2.c.rpc("create_organization", { _org_name: "مؤسسة أخرى", _school_name: "فرع ي" })).data; orgs.push(org2);
   const B = (await owner2.c.from("schools").select("id").eq("org_id", org2).single()).data!.id; tr.addSchool(B);
