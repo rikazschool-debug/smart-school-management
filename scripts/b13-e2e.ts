@@ -99,7 +99,7 @@ try {
   const zEdit = await zc.c.rpc("hr_employee_save", { _org: org, _id: EB, _p: { full_name: "موظف فرع ب", school_id: B, job_title: "معلم أول", hire_date: "2024-09-01" }, _reason: "تعديل" });
   check("HR director edits a file in school B", !zEdit.error, zEdit.error);
 
-  // ─��� named owner as direct manager; no self-manager ──
+  // ── named owner as direct manager; no self-manager ──
   const owners = (await owner.c.rpc("hr_org_owners", { _org: org })).data as any[];
   check("owner accounts listed for the manager choice", owners?.some((o) => o.user_id === owner.id), owners);
   const setM = await owner.c.rpc("hr_employee_profile_save", { _org: org, _emp: Z, _p: { manager_owner: owner.id }, _mode: "set", _reason: "المسؤول المباشر" });

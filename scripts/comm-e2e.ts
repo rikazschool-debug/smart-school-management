@@ -120,7 +120,7 @@ check("guardian starts chat with administration about child 2", !f2.error, f2.er
 const cid = f1.data as string;
 const k1 = uuid();
 const m1 = await prin.c.rpc("send_message", { _conv: cid, _body: "السلام عليكم، سارة متميزة", _client_id: k1 });
-const m1b = await prin.c.rpc("send_message", { _conv: cid, _body: "السلام ع��يك��، سارة متميزة", _client_id: k1 });
+const m1b = await prin.c.rpc("send_message", { _conv: cid, _body: "السلام عليكم، سارة متميزة", _client_id: k1 });
 check("11 retry with same client id does not duplicate", !m1.error && m1b.data?.[0]?.id === m1.data?.[0]?.id, [m1, m1b]);
 const cnt = await admin.from("messages").select("id", { count: "exact", head: true }).eq("conversation_id", cid);
 check("exactly one message stored", cnt.count === 1, cnt.count);

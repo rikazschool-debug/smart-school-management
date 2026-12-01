@@ -143,7 +143,7 @@ declare r text; tt uuid; dw int := extract(dow from _date)::int; begin
   select 'حصة انتظار: ' || p.name into r from substitutions sb join teachers t on t.id=sb.substitute_teacher_id join timetable_slots sl on sl.id=sb.slot_id join periods p on p.id=sl.period_id
     where sb.school_id=_school and sb.date=_date and sb.status='active' and t.user_id=_user and p.start_time < _e and p.end_time > _s limit 1;
   if r is not null then return r; end if;
-  select 'مناوبة متداخلة: ' || po.name into r from adm_duty_assignments a join adm_duty_posts po on po.id=a.post_id join adm_duty_rosters ro on ro.id=a.roster_id
+  select 'منا��بة متداخلة: ' || po.name into r from adm_duty_assignments a join adm_duty_posts po on po.id=a.post_id join adm_duty_rosters ro on ro.id=a.roster_id
     where a.school_id=_school and a.user_id=_user and a.date=_date and a.status='assigned' and ro.status <> 'archived'
       and a.id is distinct from _exclude and a.start_time < _e and a.end_time > _s limit 1;
   return r;
@@ -319,7 +319,7 @@ declare a adm_duty_assignments; ro adm_duty_rosters; why text; nid uuid; pname t
   select * into a from adm_duty_assignments where id=_id for update;
   if a.id is null then raise exception 'غير موجود'; end if;
   ro := _duty_roster_for(a.roster_id, null);
-  if ro.status <> 'published' then raise exception 'البديل للجدول المنشور؛ عدّل المسودة مباشرة'; end if;
+  if ro.status <> 'published' then raise exception 'البديل للجدول المنشور؛ عدّل المسودة مب��شرة'; end if;
   if a.status <> 'assigned' then raise exception 'المناوبة لم تعد قائمة؛ أعد التحميل'; end if;
   if a.date < school_today() then raise exception 'لا يُعيّن بديل لتاريخ مضى'; end if;
   if coalesce(btrim(_reason),'') = '' then raise exception 'اكتب سبب البديل'; end if;

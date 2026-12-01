@@ -300,7 +300,7 @@ function PublishPreview({ p, busy, onCancel, onPublish }: { p: Row; busy: boolea
     <div className="mb-3 rounded-xl border bg-card p-3 text-sm" data-testid="publish-preview">
       <div className="mb-2 font-semibold">{tr("w27.1362")}</div>
       <ul className="mb-2 space-y-1">
-        <li>{tr("w27.1406")} <b>{p["scope"]}</b> �� {p["period"]} {tr("w27.1407")}</li>
+        <li>{tr("w27.1406")} <b>{p["scope"]}</b> — {p["period"]} {tr("w27.1407")}</li>
         <li>{tr("w27.1408")} {p["students"]}{p["transferred"] ? tr("w27.1409", { p0: String(p["transferred"]) }) : ""} {tr("w27.1410")} {p["complete"]} {tr("w27.1411")} {inc.length}</li>
         <li>{tr("w27.1412")} {p["recipients"]} {tr("w27.1413")}</li>
         <li>{tr("w27.1414")} {p["revision"]}{p["result_version"] > 0 ? tr("w27.1415", { p0: String(p["result_version"] + 1) }) : ""}</li>

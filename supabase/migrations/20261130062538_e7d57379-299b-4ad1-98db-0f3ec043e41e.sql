@@ -1,6 +1,6 @@
 CREATE OR REPLACE FUNCTION public._no_branch_academics() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$
 begin
-  if exists(select 1 from schools where id=NEW.school_id and kind='branch') then raise exception 'هذا فرع غير تعليمي؛ الأقسام المدرسية غير متاح�� فيه' using errcode='42501'; end if;
+  if exists(select 1 from schools where id=NEW.school_id and kind='branch') then raise exception 'هذا فرع غير تعليمي؛ الأقسام المدرسية غير متاحة فيه' using errcode='42501'; end if;
   return NEW;
 end $$;
 REVOKE EXECUTE ON FUNCTION public._no_branch_academics() FROM public, anon, authenticated;

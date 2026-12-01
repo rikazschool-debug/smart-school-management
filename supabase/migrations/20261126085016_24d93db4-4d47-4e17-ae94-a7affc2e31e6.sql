@@ -162,7 +162,7 @@ insert into public.au_variables(event_code,key,label,type,options,source,lookup,
  ('ds.admin_tasks','days_left','الأيام المتبقية','number',null,'الاستحقاق - اليوم',null,'days','{agg}'),
  ('ds.admin_tasks','progress','نسبة الإنجاز','percent',null,'adm_tasks.progress',null,null,'{agg}'),
  ('ds.admin_tasks','blocked','متعثر','bool',null,'blocked_at',null,null,'{group}'),
- ('ds.admin_tasks','needs_confirmation','يتطلب تأك��دً��','bool',null,'needs_confirmation',null,null,'{group}'),
+ ('ds.admin_tasks','needs_confirmation','يتطلب تأكيدًا','bool',null,'needs_confirmation',null,null,'{group}'),
  ('ds.admin_tasks','automated','أنشأته الأتمتة','bool',null,'auto_rule_id',null,null,'{group}')
 on conflict (event_code,key) do nothing;
 

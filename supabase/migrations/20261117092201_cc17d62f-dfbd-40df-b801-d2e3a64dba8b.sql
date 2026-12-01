@@ -166,7 +166,7 @@ declare a sv5_actions; base sv5_measures; x sv5_measures; cmp jsonb; snap jsonb;
  select * into base from sv5_measures where id=a.measure_id; x:=private._sv5_get(_measure,false);
  if x.school_id<>a.school_id or x.subject_id<>a.subject_id or x.id=base.id or x.measured_on<base.measured_on then raise exception 'القياس اللاحق يجب أن يكون من الفرع والمادة نفسيهما وبعد قياس الأساس'; end if;
  cmp:=private.sv5_compare(base.id,x.id);
- if not (cmp->>'comparable')::boolean and _status<>'not_comparable' then raise exception 'القياسان ��ير قابلين للمقارنة: %؛ سجّل «غير قابل للمقارنة»', (select string_agg(v,'، ') from jsonb_array_elements_text(cmp->'reasons') v); end if;
+ if not (cmp->>'comparable')::boolean and _status<>'not_comparable' then raise exception 'القياسان غير قابلين للمقارنة: %؛ سجّل «غير قابل للمقارنة»', (select string_agg(v,'، ') from jsonb_array_elements_text(cmp->'reasons') v); end if;
  snap:=jsonb_build_object('compare',cmp,'values',coalesce((select jsonb_agg(jsonb_build_object('label',i->>'label','baseline',i->>'baseline','target',i->>'target','actual',coalesce(trim(_values->>(o::int-1)),''))) from jsonb_array_elements(a.indicators) with ordinality t(i,o)),'[]'));
  update sv5_actions set impact_status=_status,impact_measure_id=x.id,impact_snapshot=snap,impact_note=trim(_note),impact_by=auth.uid(),impact_at=now(),rev=rev+1,updated_at=now() where id=a.id;
  perform private._sv5_act_log(a.id,'impact',trim(_note),jsonb_build_object('impact',a.impact_status),jsonb_build_object('impact',_status,'measure',x.title)); end $$;
