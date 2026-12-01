@@ -13,7 +13,7 @@
 |---|---|---|---|---|---|
 | _owner | مركز الأتمتة (`_owner_automation`) | central | مستثنى | — | منع الحلقات: الأتمتة لا تُطلق أتمتة من سجلاتها |
 | _owner | التكاملات وواجهات API (`_owner_integrations`) | central | مرتبط | `api.requests.failing` `api.limit.exceeded` `api.key.expiring` `api.webhook.failed` |  |
-| _owner | المدارس والفروع (`_owner_schools`) | central | مستثنى | — | تفعيل/إيقاف الفروع قرار بش��ي لمدير النظام فقط |
+| _owner | المدارس والفروع (`_owner_schools`) | central | مستثنى | — | تفعيل/إيقاف الفروع قرار بشري لمدير النظام فقط |
 | _owner | الاشتراكات وأقسام المنصة (`_owner_subscriptions`) | central | مستثنى | — | تغييرات الاشتراك تخص مالك المنصة ولا تُؤتمت |
 | academic_setup | الأقسام التعليمية (`academic_departments`) | school | مستثنى | — | إعداد أكاديمي ثابت |
 | academic_setup | الصفوف (`academic_grades`) | school | مستثنى | — | إعداد أكاديمي ثابت |
@@ -92,7 +92,7 @@
 | school_admin | مجموعات المدرسة (`groups`) | school | مستثنى | — | محادثات جماعية خاصة؛ لا أتمتة على محتواها |
 | school_admin | زيارات أولياء الأمور (`guardian_visits`) | school | بانتظار الربط | `gv.visit.requested` | أحداثه مسجلة أو مرشحة؛ الربط في المر��لة الرابعة |
 | school_admin | الصحة المدرسية — الملف الصحي للطلاب (`health`) | school | مرتبط | `health.event.recorded` `health.awareness.upcoming` |  |
-| school_admin | الاجتماعات (`meetings`) | school | مستثنى | `adm.meeting.upcoming` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
+| school_admin | الاجتماعات (`meetings`) | school | مستثنى | `adm.meeting.upcoming` | كل أحداثه مغطاة ��وظائف قائمة؛ لا تكرار |
 | school_admin | الوثائق والعقود (`org_docs`) | school | مرتبط | `adm.doc.expiring` |  |
 | school_admin | الوسوم وبطاقات الأشخاص والملاحظات (`people`) | school | مستثنى | — | وسوم وملاحظات شخصية حساسة |
 | school_admin | أولياء الأمور والطلاب (`people_family`) | school | مرتبط | `people.student.created` `people.student.placed` `people.student.transferred` |  |
@@ -157,7 +157,7 @@
 | ��نشاء طلب استئذان (`gate.exit.requested`) | gate | `gate_movements` | trigger | فوري | sensitive | movement_id | قائم في البوابة | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | إنشاء طلب صيانة (`mt.request.created`) | maint_school | `mt_requests` | trigger | فوري | normal | request_id | mt_events يُشعر المسؤول | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تغيير حالة طلب صيانة (`mt.request.status`) | maint_school | `mt_events` | trigger | فوري | normal | request_id+status | قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
-| طلب صيانة باص (`mt.bus.request`) | maint_bus | `mt_requests` | trigger | فوري | normal | request_id | قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
+| طلب صيانة باص (`mt.bus.request`) | maint_bus | `mt_requests` | trigger | فوري | normal | request_id | قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم ��غط�� المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | نشر تعميم (`comm.circular.published`) | circulars | `circulars` | trigger | فوري | normal | circular_id+version | إشعار المستلمين قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | إنشاء تذكرة دعم (`sup.ticket.created`) | support | `support_tickets` | trigger | فوري | normal | ticket_id | support_* يُشعر المعالج | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | طلب زيارة ولي أمر (`gv.visit.requested`) | guardian_visits | `gv_visits` | trigger | فوري | sensitive | visit_id | قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
@@ -166,7 +166,7 @@
 | قرار تكليف معلم بمقرر (`course.assignment.decided`) | course_assignments | `teacher_assignments` | trigger | فوري | normal | assignment_id | decide_assignment | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تكرار فشل طلبات API (`api.requests.failing`) | _owner_integrations | `api_requests` | scan | كل 15 دقيقة | sensitive | key+hour | _api_alert | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تجاوز حدود الاستخدام (`api.limit.exceeded`) | _owner_integrations | `api_requests` | trigger | فوري | sensitive | key+window | _api_alert | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
-| تأخر السداد (`fin.due.overdue`) | student_finance | `sf_obligations + sf_allocations` | scan | حسب جدولة القاعدة | sensitive | school+ISO week | sf_due_tick | مرتبط ومختبَر — تجميعي ل��إدارة فقط؛ لا تذكير للأسر (يبقى sf_due_tick) |
+| تأخر السداد (`fin.due.overdue`) | student_finance | `sf_obligations + sf_allocations` | scan | حسب جدولة القاعدة | sensitive | school+ISO week | sf_due_tick | مرتبط ومختبَر — تجميعي للإدارة فقط؛ لا تذكير للأسر (يبقى sf_due_tick) |
 | انخفاض نسبة التحصيل (`fin.collection.low`) | student_finance | `sf_obligations + sf_allocations` | scan | حسب جدولة القاعدة | sensitive | school+ISO week | — | مرتبط ومختبَر — تجميعي للإدارة فقط |
 | اشتراك طالب في النقل (`fin.transport.subscribed`) | student_finance | `sf_transport` | trigger | فوري بعد حفظ المعاملة | normal | transport row | — | مرتبط ومختبَر |
 | تسجيل طالب جديد (`people.student.created`) | people_family | `students` | trigger | فوري بعد حفظ المعاملة | sensitive | student | — | مرتبط ومختبَر |

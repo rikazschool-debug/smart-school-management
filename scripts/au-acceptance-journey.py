@@ -23,7 +23,7 @@ async def designer_cycle(p, tag):
     rid = re.search(r"rule=([0-9a-f-]{36})", p.url).group(1)
     name = p.get_by_label("اسم القاعدة") if await p.get_by_label("اسم القاعدة").count() else None
     if name is None:
-        await p.get_by_text("البداية", exact=True).first.click()
+        await p.get_by_text("البدا��ة", exact=True).first.click()
         name = p.get_by_label("اسم القاعدة")
     await name.fill(f"قبول {tag}")
     await p.get_by_role("button", name="حفظ المسودة").click()

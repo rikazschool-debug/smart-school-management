@@ -99,7 +99,7 @@ create or replace function public._evt_tpl_default(_kind text) returns jsonb lan
 
 create or replace function public._evt_tpl_clean(_kind text, _body jsonb) returns jsonb language plpgsql stable set search_path to 'public' as $$
 declare f jsonb; core jsonb := '{}'; k text; v jsonb; ids text[]; begin
-  if _body is null or jsonb_typeof(_body) <> 'object' then raise exception 'صيغة النموذج غير صحيح��'; end if;
+  if _body is null or jsonb_typeof(_body) <> 'object' then raise exception 'صيغة النموذج غير صحيحة'; end if;
   f := _evt_check_fields(coalesce(_body->'fields','[]'));
   if _kind <> 'apply' then
     if exists(select 1 from jsonb_array_elements(f) x where x ? 'role') then raise exception 'ربط الحقول متاح في نموذج طلبات التسجيل فقط'; end if;

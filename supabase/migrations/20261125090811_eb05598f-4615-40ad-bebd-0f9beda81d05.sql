@@ -207,7 +207,7 @@ begin
 
   if _res = 'payments' and _op = 'create' then
     select * into stu from students where id = _api_uuid(_body->>'student_id') and school_id = any(_sch) and (_stu is null or id = any(_stu));
-    if stu.id is null then return _api_err(403, 'out_of_scope', 'الطالب غير موجود أو خارج نطاق المف��اح'); end if;
+    if stu.id is null then return _api_err(403, 'out_of_scope', 'الطالب غير موجود أو خارج نطاق المفتاح'); end if;
     meth := _body->>'method';
     if meth not in ('cash', 'bank', 'mada', 'credit_card', 'electronic', 'other') then return _api_err(422, 'invalid_field', 'method: cash|bank|mada|credit_card|electronic|other'); end if;
     paid := _api_date(_body->>'paid_at');

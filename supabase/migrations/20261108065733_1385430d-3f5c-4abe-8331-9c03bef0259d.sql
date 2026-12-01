@@ -244,7 +244,7 @@ end $$;
 create or replace function public._cg_admin(_conv uuid) returns conversations language plpgsql security definer set search_path to 'public' as $$
 declare c conversations; begin
   select * into c from conversations where id=_conv for update;
-  if c.id is null or c.group_type<>'class' then raise exception 'مجموعة فصل غير موجودة'; end if;
+  if c.id is null or c.group_type<>'class' then raise exception 'مج��وعة فصل غير موجودة'; end if;
   if not is_school_principal(c.school_id) then raise exception 'إدارة مجموعة الفصل لمدير المدرسة أو المالك فقط'; end if;
   if c.status<>'active' then raise exception 'المجموعة مؤرشفة'; end if;
   return c;

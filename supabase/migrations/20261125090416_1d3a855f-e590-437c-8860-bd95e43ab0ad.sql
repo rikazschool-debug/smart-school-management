@@ -141,7 +141,7 @@ alter table public.api_deliveries enable row level security;
 create or replace function public._api_catalog() returns jsonb language sql immutable set search_path = public as $c$
 select $j$[
  {"key":"schools","label":"المدارس والفروع","group":"المدارس والهيكل","ops":{"read":true},"search":"name","sortable":["name","updated_at"],"filters":["is_active"],
-  "fields":[{"k":"id","l":"المعرّف"},{"k":"name","l":"اسم المدرسة"},{"k":"code","l":"الرمز"},{"k":"city","l":"المدينة"},{"k":"stage_type","l":"نوع المراحل"},{"k":"student_gender","l":"البنين/البنات"},{"k":"address","l":"العنوان"},{"k":"phone","l":"الهاتف"},{"k":"is_active","l":"نشطة"},{"k":"updated_at","l":"آخر تحديث"}]},
+  "fields":[{"k":"id","l":"المعرّف"},{"k":"name","l":"اسم المدرسة"},{"k":"code","l":"ال��مز"},{"k":"city","l":"المدينة"},{"k":"stage_type","l":"نوع المراحل"},{"k":"student_gender","l":"البنين/البنات"},{"k":"address","l":"العنوان"},{"k":"phone","l":"الهاتف"},{"k":"is_active","l":"نشطة"},{"k":"updated_at","l":"آخر تحديث"}]},
  {"key":"academic_years","label":"الأعوام الدراسية","group":"المدارس والهيكل","ops":{"read":true},"search":"name","sortable":["name","start_date"],"filters":["school_id","is_current"],
   "fields":[{"k":"id","l":"المعرّف"},{"k":"school_id","l":"المدرسة"},{"k":"name","l":"اسم العام"},{"k":"start_date","l":"البداية"},{"k":"end_date","l":"النهاية"},{"k":"is_current","l":"العام الحالي"},{"k":"updated_at","l":"آخر تحديث"}]},
  {"key":"stages","label":"المراحل","group":"المدارس والهيكل","ops":{"read":true},"search":"name","sortable":["name","sort_order"],"filters":["school_id"],

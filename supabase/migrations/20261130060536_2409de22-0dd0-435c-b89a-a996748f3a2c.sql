@@ -61,7 +61,7 @@ declare it jsonb; s students; e enrollments; act text; sec sections; nxt uuid; t
 begin
   if auth.uid() is null or not can_place_students(_school) then raise exception 'ليست لديك صلاحية التسكين' using errcode='42501'; end if;
   select * into fy from academic_years where id=_from_year and school_id=_school;
-  if fy.id is null or not exists(select 1 from academic_years where id=_to_year and school_id=_school and status<>'closed') or _from_year=_to_year then raise exception 'اختر عامًا مصدرًا وعامًا جديدًا صحيحين'; end if;
+  if fy.id is null or not exists(select 1 from academic_years where id=_to_year and school_id=_school and status<>'closed') or _from_year=_to_year then raise exception 'اختر عامًا مصدرًا وعامًا جديدً�� صحيحين'; end if;
   if jsonb_typeof(_items) <> 'array' then raise exception 'قائمة الطلاب غير صالحة'; end if;
   for it in select * from jsonb_array_elements(_items) loop
     act := it->>'action';

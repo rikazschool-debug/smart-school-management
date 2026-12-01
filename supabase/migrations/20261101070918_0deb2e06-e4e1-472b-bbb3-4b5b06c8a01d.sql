@@ -249,7 +249,7 @@ create or replace function public.save_homework(_id uuid, _d jsonb) returns uuid
 declare c record; h record; nid uuid; types text[]; crit jsonb; csum numeric; mx numeric; pol record; sel uuid[]; bad int;
   avail timestamptz; due timestamptz; lp text; lu timestamptz; att int; resub boolean; ftypes text[]; fmax bigint; begin
   select co.* into c from courses co where co.id=(_d->>'course_id')::uuid;
-  if c is null or not is_course_teacher(c.id) then raise exception 'لا تملك تكليفًا ساريًا على هذا المقرر'; end if;
+  if c is null or not is_course_teacher(c.id) then raise exception 'لا ��ملك تكليفًا ساريًا على هذا المقرر'; end if;
   if _hw_year_archived(c.year_id) then raise exception 'العام الدراسي مؤرشف؛ لا يمكن إنشاء أو تعديل واجبات فيه'; end if;
   if coalesce(btrim(_d->>'title'),'') = '' then raise exception 'العنوان مطلوب'; end if;
   types := array(select jsonb_array_elements_text(coalesce(_d->'submission_types','["text"]')));

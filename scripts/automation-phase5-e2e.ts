@@ -82,7 +82,7 @@ try {
   const after = { n: await cnt("notifications", "user_id", pr.id), j: await cnt("au_jobs", "org_id", org), o: await cnt("au_outbox", "org_id", org), t: await cnt("adm_tasks", "school_id", S), a: await cnt("au_audit", "org_id", org) };
   check("simulation finds both overdue tasks", sim?.ok && sim.matched === 2, sim);
   check("simulation lists the assigner as eligible recipient", (sim.items as any[]).every((it) => it.recipients.some((r: any) => r.code === "assigner" && r.eligible === 1)), sim.items);
-  check("simulation renders the message from real data", /تكليف متأخر \d+ يوم: تك��يف متأخر/.test(sim.preview?.[0]?.title ?? ""), sim.preview);
+  check("simulation renders the message from real data", /تكليف متأخر \d+ يوم: تكليف متأخر/.test(sim.preview?.[0]?.title ?? ""), sim.preview);
   check("simulation wrote nothing (notifications, jobs, outbox, tasks, audit)", JSON.stringify(before) === JSON.stringify(after), { before, after });
   const simX = (await call(owner, "au_simulate_def", { _org: org, _event: "adm.task.overdue", _schools: [S], _def: { ...def, when: { var: "days_overdue", op: "gt", value: 2 } } })).data;
   check("simulation reports excluded records with the reason", simX.excluded >= 1 && (simX.excluded_items as any[]).some((x) => x.reason === "condition_false"), simX);

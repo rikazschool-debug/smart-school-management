@@ -34,7 +34,7 @@ describe("plan measurement comparison", () => {
 });
 import { tPlanIssues } from "@/components/education/model";
 describe("teacher plan readiness", () => {
-  const ok = { description: "احتياج", goals: ["هدف"], plan: { source: "visit", opportunity: "فرصة", goal_details: [{ indicator: "مؤشر", support: "دعم" }] } };
+  const ok = { description: "احتياج", goals: ["هدف"], plan: { source: "visit", opportunity: "��رصة", goal_details: [{ indicator: "مؤشر", support: "دعم" }] } };
   it("complete plan is ready", () => { expect(tPlanIssues(ok, "ready")).toEqual([]); });
   it("needs source, opportunity, description, indicator and support", () => { expect(tPlanIssues({ description: "", goals: ["هدف"], plan: { goal_details: [{}] } }, "ready")).toHaveLength(4); });
   it("drafts are free", () => { expect(tPlanIssues({ goals: [], plan: {} }, "draft")).toEqual([]); });

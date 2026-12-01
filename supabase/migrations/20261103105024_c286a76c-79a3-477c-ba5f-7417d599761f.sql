@@ -132,7 +132,7 @@ begin
   select * into b from _pc_bal(c.id);
   if b.available > st.low_balance then return; end if;
   select count(*) into n from pc_moves where custody_id=c.id and kind in ('disburse','topup','carry_in');
-  perform _pc_notify(c.holder_id, c.school_id, 'انخفض ��صيد عهدتك', c.ref || ' — المتاح ' || b.available || ' ريال', 'pc-low:' || c.id || ':' || n);
+  perform _pc_notify(c.holder_id, c.school_id, 'انخفض رصيد عهدتك', c.ref || ' — المتاح ' || b.available || ' ريال', 'pc-low:' || c.id || ':' || n);
 end $$;
 
 create or replace function public._pc_expense_ext(_eid uuid, _d jsonb, _new boolean) returns void
@@ -349,7 +349,7 @@ begin
     if v_custody is not null and c.status not in ('approved','disbursed','settling') then raise exception 'العهدة غير مفتوحة'; end if;
   elsif k = 'adjust' then
     if c.status not in ('disbursed','settling') then raise exception 'المعالجة لعهدة مصروفة فقط'; end if;
-    if v_amount is null or v_amount = 0 or v_amount <> round(v_amount,2) then raise exception 'مبلغ الفرق غير صالح (سالب للعجز، موج�� للزيادة)'; end if;
+    if v_amount is null or v_amount = 0 or v_amount <> round(v_amount,2) then raise exception 'مبلغ الفرق غير صالح (سالب للعجز، موجب للزيادة)'; end if;
     if length(v_purpose) < 5 then raise exception 'اشرح سبب العجز أو الزيادة'; end if;
   elsif k = 'transfer' then
     if c.status <> 'disbursed' then raise exception 'النقل لعهدة مصروفة مفتوحة فقط'; end if;

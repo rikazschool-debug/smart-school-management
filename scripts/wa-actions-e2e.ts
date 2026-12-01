@@ -5,7 +5,7 @@ import { createClient } from "@supabase/supabase-js";
 const URL_ = process.env.VITE_SUPABASE_URL!, ANON = process.env.VITE_SUPABASE_PUBLISHABLE_KEY!, SR = process.env.SUPABASE_SERVICE_ROLE_KEY!;
 const admin = createClient(URL_, SR, { auth: { persistSession: false } });
 let pass = 0, fail = 0;
-const ok = (n: string, c: boolean, x = "") => { c ? pass++ : fail++; console.log(`${c ? "��" : "✗"} ${n}${x ? " — " + x : ""}`); };
+const ok = (n: string, c: boolean, x = "") => { c ? pass++ : fail++; console.log(`${c ? "✓" : "✗"} ${n}${x ? " — " + x : ""}`); };
 const run = Math.random().toString(36).slice(2, 8);
 const hex = (p: string) => (p + run + "0".repeat(24)).replace(/[^0-9a-f]/g, "a").slice(0, 24);
 const made: string[] = []; let org = "", conv = ""; const codes = [hex("f1"), hex("f2")];
