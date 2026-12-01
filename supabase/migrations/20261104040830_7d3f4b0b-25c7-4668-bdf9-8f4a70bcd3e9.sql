@@ -385,7 +385,7 @@ begin
     if not is_exec or r.status not in ('assigned','in_progress','scheduled','returned','waiting_parts') then raise exception 'تحديد الموعد للمسؤول المسند'; end if;
     if nullif(_data->>'visit_at','') is null then raise exception 'حدد موعد الزيارة'; end if;
     if r.visit_at is not null and body is null then raise exception 'سبب إعادة الجدولة مطلوب'; end if;
-    if (_data->>'visit_at')::timestamptz < now() - interval '1 hour' then raise exception 'الموعد في ال��اض��'; end if;
+    if (_data->>'visit_at')::timestamptz < now() - interval '1 hour' then raise exception 'الموعد في الماضي'; end if;
     update mt_requests set visit_at=(_data->>'visit_at')::timestamptz, expected_done=coalesce(nullif(_data->>'expected_done','')::date, expected_done),
       status='scheduled', accepted_at=coalesce(accepted_at,now()), rev=rev+1, updated_at=now() where id=_id returning * into n;
     perform _mt_ev(_id, case when r.visit_at is null then 'schedule' else 'reschedule' end,'public',body,

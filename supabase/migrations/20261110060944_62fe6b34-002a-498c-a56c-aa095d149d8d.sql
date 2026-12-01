@@ -16,7 +16,7 @@ declare v_org text := btrim(coalesce(_p->>'org_name','')); v_name text := btrim(
  v_phone text := regexp_replace(coalesce(_p->>'phone',''),'[^0-9+]','','g'); v_email text := nullif(lower(btrim(coalesce(_p->>'email',''))),'');
  v_sc int; v_st int; v_serial bigint; v_stages text[];
 begin
-  if length(v_org) < 2 or length(v_org) > 150 then raise exception 'اسم المؤسسة م��لوب'; end if;
+  if length(v_org) < 2 or length(v_org) > 150 then raise exception 'اسم المؤسسة مطلوب'; end if;
   if length(v_name) < 2 or length(v_name) > 100 then raise exception 'اسم المسؤول مطلوب'; end if;
   if v_phone !~ '^\+?[0-9]{9,15}$' then raise exception 'رقم الجوال غير صحيح'; end if;
   if v_email is not null and (length(v_email) > 255 or v_email !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$') then raise exception 'البريد الإلكتروني غير صحيح'; end if;

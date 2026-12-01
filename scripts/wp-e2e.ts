@@ -84,7 +84,7 @@ try {
   const old = await signed(src.id, src.secret, { ...body, wp_id: 107 }, { ts: Math.floor(Date.now() / 1000) - 900 });
   const once = await signed(src.id, src.secret, { ...body, wp_id: 108 });
   const replay = await signed(src.id, src.secret, { ...body, wp_id: 108 }, { nonce: once.nonce });
-  const inv = await signed(src.id, src.secret, { wp_id: 109, student_name: "��", phone: "1" });
+  const inv = await signed(src.id, src.secret, { wp_id: 109, student_name: "ط", phone: "1" });
   check("10 old timestamp 401, replayed nonce 409, invalid data 422", old.status === 401 && once.status === 200 && replay.status === 409 && inv.status === 422, [old.status, replay.status, inv.status]);
   const forged = await signed(src.id, src.secret, { ...body, wp_id: 110, org_id: org2 });
   const f = (await admin.from("ad_applications").select("org_id").eq("source_key", `wp:${src.id}:110`).single()).data;

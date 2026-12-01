@@ -7,7 +7,7 @@ const a = (p: Partial<StaffAbsence>): StaffAbsence => ({ employee_id: p.name ?? 
 
 describe("dashboard follow-up", () => {
   it("lists teacher absences before administrative staff", () => {
-    const out = sortAbsences([a({ name: "إداري", category: "admin" }), a({ name: "معل��", category: "teacher", teacher_id: "t1", status: "not_in" })]);
+    const out = sortAbsences([a({ name: "إداري", category: "admin" }), a({ name: "معلم", category: "teacher", teacher_id: "t1", status: "not_in" })]);
     expect(out.map((x) => x.name)).toEqual(["معلم", "إداري"]);
   });
   it("opens the substitutes tab with the absent teacher and day picked", () => {

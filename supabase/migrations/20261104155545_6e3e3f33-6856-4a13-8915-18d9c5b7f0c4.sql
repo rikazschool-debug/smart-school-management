@@ -316,7 +316,7 @@ create or replace function public.ev_form_save(_org uuid, _kind text, _role text
 declare _id uuid; _v int; i jsonb; codes text[] := '{}';
 begin
   if not _ev_forms_can(_org,'edit') then raise exception 'تحرير النماذج للمالك أو من مُنح «تحرير النماذج»'; end if;
-  if _publish and not _ev_forms_can(_org,'publish') then raise exception 'نشر النموذج يحتاج صلاحية «نشر إ��دار جديد»'; end if;
+  if _publish and not _ev_forms_can(_org,'publish') then raise exception 'نشر النموذج يحتاج صلاحية «نشر إصدار جديد»'; end if;
   if not section_enabled(_org,'evaluation') then raise exception 'القسم غير متاح'; end if;
   if _kind not in ('guardian','monthly') then raise exception 'نوع غير صالح'; end if;
   if _kind='guardian' then _role := ''; elsif _role not in ('vice','supervisor','admin','teacher') then raise exception 'دور غير صالح'; end if;

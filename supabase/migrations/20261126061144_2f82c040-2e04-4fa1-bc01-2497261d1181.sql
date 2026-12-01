@@ -567,7 +567,7 @@ insert into au_job_catalog(job,section,purpose,recipients,settings,manage,reason
  ('rikaz-hr-contract-alerts','الموارد البشرية','قرب انتهاء العقود','الموارد البشرية والموظف','hr_settings','candidate','إشعارات فقط لكنها بيانات مقيدة'),
  ('rikaz-hr-doc-alerts','الموارد البشرية','قرب انتهاء وثائق الموظفين','الموارد البشرية والموظف','hr_doc_types','candidate','إشعارات فقط لكنها بيانات مقيدة'),
  ('rikaz-hr-insurance-alerts','الموارد البشرية','تنبيهات التأمين الطبي','الموارد البشرية','hr_in_policies','candidate','إشعارات فقط'),
- ('rikaz-sanad-alerts','المالية','تنبيهات السندات والتحويلات بانتظار المراجعة','المحاسبون ومدير النظام','sf_*','later','مسار مالي معتمد — لا نقل دون اعتماد المالية'),
+ ('rikaz-sanad-alerts','المالي��','تنبيهات السندات والتحويلات بانتظار المراجعة','المحاسبون ومدير النظام','sf_*','later','مسار مالي معتمد — لا نقل دون اعتماد المالية'),
  ('rikaz-sf-due','المالية','تذكير الأسر بالمستحقات (08:30 الرياض)','أولياء الأمور','إعدادات الرسوم','keep','رسائل للأسر وقد تمر بواتساب — خارج نطاق المحرك'),
  ('rikaz-homework-tick','الواجبات والدعم','نشر الواجبات وتذكيرها، مهل الدعم، التقييم الشهري، متابعة الاجتماعات، وتشغيل المحرك','الطلاب والأسر والموظفون','homework, support, ev_settings','keep','يغيّر حالات الواجبات والتذاكر — ويبقى مسار احتياط لتشغيل المحرك'),
  ('rikaz-automation','مركز الأتمتة','العامل المركزي للمحرك','حسب القواعد المعتمدة','au_settings','engine','قفل تشغيل واحد يمنع ازدواج التنفيذ مع المهمة كل 15 دقيقة')
@@ -649,7 +649,7 @@ insert into au_variables(event_code,key,label,type,options,source) values
  ('evt.registration.opened','school','المدرسة','uuid',null,'evt_items.school_id'),
  ('gifted.nomination','days_pending','أيام الانتظار','number',null,'gt_nominations.updated_at'),
  ('gifted.nomination','status','الحالة','status','{sent,review,needs_info}','gt_nominations.status'),
- ('gifted.nomination','school','المدر��ة','uuid',null,'gt_nominations.school_id'),
+ ('gifted.nomination','school','المدرسة','uuid',null,'gt_nominations.school_id'),
  ('hr.asset.unreturned','days_open','أيام منذ التسليم','number',null,'hr_asset_custodies.handed_at'),
  ('hr.asset.unreturned','reason','السبب','status','{employee_ended,not_acknowledged}','hr_employees.status / ack_at'),
  ('hr.asset.unreturned','acknowledged','أقر الموظف بالاستلام','bool',null,'hr_asset_custodies.ack_at'),
