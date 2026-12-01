@@ -40,7 +40,7 @@ async def main():
         await o.locator("label").filter(has_text="تحرير النماذج (مسودة)").get_by_role("checkbox").check()
         await o.screenshot(path=SH + "tree.png")
         txt = await save(o)
-        check("3 owner preview lists the new evaluation access with its source", "التقييم الشهري ← عرض التقييمات الشهرية" in txt and "النماذج والإعدادات ← تحرير النماذج (مسودة)" in txt and "نظام التقييم الشامل" in txt, txt[-1500:])
+        check("3 owner preview lists the new evaluation access with its source", "التقييم الشهري ��� عرض التقييمات الشهرية" in txt and "النماذج والإعدادات ← تحرير النماذج (مسودة)" in txt and "نظام التقييم الشامل" in txt, txt[-1500:])
         await o.goto(B + "/app/permissions"); await o.wait_for_timeout(3000)
         await o.get_by_role("navigation", name="الأقسام").get_by_role("button").filter(has_text="نظام التقييم الشامل").click(); await o.wait_for_timeout(800)
         check("4 users page: vice listed under the evaluation area", await o.get_by_role("listitem").filter(has_text="وكيل التجربة").count() == 1 and await o.get_by_role("listitem").filter(has_text="مدير التجربة").count() == 1)

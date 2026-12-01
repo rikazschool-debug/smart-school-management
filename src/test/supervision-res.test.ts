@@ -16,5 +16,5 @@ describe("wording and search", () => {
     expect(filterRes(list, { kind: "", domain: "", subject: "علوم", stage: "", q: "" }).map((x) => x.id)).toEqual(["a"]);
     expect(filterRes(list, { kind: "", domain: "", subject: "", stage: "المتوسطة", q: "اسئلة" }).map((x) => x.id)).toEqual(["b"]);
   });
-  it("splits Arabic comma lists without duplicates", () => expect(splitList("علوم، رياضيات,علوم")).toEqual(["علوم", "رياضيات"]));
+  it("splits Arabic comma lists without duplicates", () => expect(splitList("علوم، رياضيات,علوم")).toEqual(["علو��", "رياضيات"]));
 });

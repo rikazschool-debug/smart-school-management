@@ -6,7 +6,7 @@ describe("attendance records export row", () => {
     expect(recordRow({ status: "present", source: "class" })[6]).toBe("كشف الفصل");
   });
   it("labels in_school_absent with its Arabic status (not blank)", () => {
-    expect(recordRow({ status: "in_school_absent", source: "class" })[3]).toBe("دخل المدرسة ولم يحضر الفصل");
+    expect(recordRow({ status: "in_school_absent", source: "class" })[3]).toBe("دخل المدرسة ولم يحضر ال��صل");
   });
   it("keeps one cell per header", () => {
     expect(recordRow({ status: "late", late_minutes: 7 }).length).toBe(RECORD_HEADERS.length);

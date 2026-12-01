@@ -43,7 +43,7 @@ SHA-256 للمرجع: `76f70cc08bfb096024480e372ba0dc1fd4c9b7c520c19792e5100ee77
 
 `_adms_apply_page`, `_adms_event_guard_trg`, `_adms_ingest`, `_adms_log`, `_adms_ok`, `_adms_org_guard_trg`, `_adms_process`, `_adms_sync_note`, `adms_admin_site_save`, `adms_can_sync`, `adms_device_legacy_link`, `adms_events_list`, `adms_overview`, `adms_pin_link`, `adms_pin_unlink`, `adms_pins_list`, `adms_process_now`, `adms_processing_set`, `adms_site_link`, `adms_unmatched_list`.
 
-الترحيلة لا تحتوي إدخال بيانات تجريبية، ولا تستدعي دوال معالجة الحضور أو إنشاء الحسابات أو الرسائل. تمكّن RLS على الجداول الجديدة وتحتفظ بفصل RPC المستخدم عن دوال الخدمة. بعد الإنشاء تسحب TRUNCATE وTRIGGER وREFERENCES وMAINTAIN من anon وauthenticated على الجداول التسعة فقط، لأن defaults السحابة تمنح صلاحيات أوسع من defaults منشئ الجداول في الإنتاج. لا تعدّل defaults العامة أو الجداول القديمة أو أدوار المستخدمين.
+الترحيلة لا تحتوي إدخال بيانات تجريبية، ولا تستدعي دوال معالجة الحضور أو إنشاء الحسابات أ�� الرسائل. تمكّن RLS على الجداول الجديدة وتحتفظ بفصل RPC المستخدم عن دوال الخدمة. بعد الإنشاء تسحب TRUNCATE وTRIGGER وREFERENCES وMAINTAIN من anon وauthenticated على الجداول التسعة فقط، لأن defaults السحابة تمنح صلاحيات أوسع من defaults منشئ الجداول في الإنتاج. لا تعدّل defaults العامة أو الجداول القديمة أو أدوار المستخدمين.
 
 إذا وجدت بعض الكائنات فقط، تتوقف. وإذا وجدت العقد كاملًا، تتحقق من الأعمدة والأنواع وnullability وأجسام الدوال وتوقيعاتها وخصائص أمنها وRLS وحدود الصلاحيات؛ لا تستبدله ولا تصلحه جماعيًا. العقد المطابق يمر دون كتابة إلى جداول التكامل أو تغيير تعريفاته.
 

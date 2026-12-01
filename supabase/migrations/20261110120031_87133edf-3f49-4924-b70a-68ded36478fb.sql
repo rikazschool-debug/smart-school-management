@@ -75,7 +75,7 @@ create or replace function public.hr_employee_print(_org uuid, _ids uuid[]) retu
 declare i uuid; e hr_employees; items jsonb := '[]'; refused int := 0; g jsonb;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
-  if not section_enabled(_org,'hr') then raise exception 'القسم غير مفعّل'; end if;
+  if not section_enabled(_org,'hr') then raise exception 'الق��م غير مفعّل'; end if;
   if _ids is null or cardinality(_ids) = 0 then raise exception 'اختر موظفًا واحدًا على الأقل'; end if;
   if cardinality(_ids) > 300 then raise exception 'الحد الأقصى 300 موظف في الطباعة الواحدة'; end if;
   foreach i in array (select array_agg(x order by o) from (select x, min(o) o from unnest(_ids) with ordinality t(x,o) group by x) q) loop

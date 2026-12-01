@@ -35,7 +35,7 @@ async def main():
             if await p.locator(s).count() != 1: check(f"personal tab has {s}", False)
         check("personal tab has all 9 fields", all([await p.locator(s).count() == 1 for s in ["#hr-full_name", "#hp-name_en", "#hr-display_name", "#hr-gender", "#hr-birth_date", "#hr-nationality", "#hp-marital_status", "#hp-religion", "#hp-address"]]))
         check("contact fields not on personal tab", await p.locator("#hr-phone").count() == 0)
-        check("nationality list", (await opts(p, "#hr-nationality"))[1:] == ["سع��دي", "مصري", "سوداني", "يمني", "هندي", "بنقلاديشي", "باكستاني", "بدون"], await opts(p, "#hr-nationality"))
+        check("nationality list", (await opts(p, "#hr-nationality"))[1:] == ["سعودي", "مصري", "سوداني", "يمني", "هندي", "بنقلاديشي", "باكستاني", "بدون"], await opts(p, "#hr-nationality"))
         check("marital + religion lists", (await opts(p, "#hp-marital_status"))[1:] == ["متزوج", "غير متزوج"] and (await opts(p, "#hp-religion"))[1:] == ["مسلم", "غير مسلم"])
         await p.fill("#hp-name_en", "A" * 50)
         check("English name capped at 35", len(await p.input_value("#hp-name_en")) == 35)
