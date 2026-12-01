@@ -289,7 +289,7 @@ begin
               || coalesce((select jsonb_agg(jsonb_build_object('at',q.requested_at,'type','perm','title','طلب استئذان '||q.date_from,'by',_pp_name(q.requested_by),'status',q.status,'link','/app/team-leave')) from hr_perm_requests q where q.employee_id=_id), '[]');
   end if;
   if _kind in ('guardian','student') then
-    ev := ev || coalesce((select jsonb_agg(jsonb_build_object('at',v.created_at,'type','visit','title','زيارة و��ي أمر '||coalesce(v.conf_date,v.slot_date)::text,'by',_pp_name(v.created_by),'status',v.status,'link','/app/family-visits'))
+    ev := ev || coalesce((select jsonb_agg(jsonb_build_object('at',v.created_at,'type','visit','title','زيارة ولي أمر '||coalesce(v.conf_date,v.slot_date)::text,'by',_pp_name(v.created_by),'status',v.status,'link','/app/family-visits'))
       from gv_visits v where ((_kind='guardian' and v.guardian_id=_id) or (_kind='student' and v.student_id=_id)) and _gv_ok(v.school_id,'view')), '[]');
   end if;
   if own and r.uid is not null then

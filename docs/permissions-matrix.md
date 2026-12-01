@@ -167,7 +167,7 @@ Vice principals and supervisors are scoped individually: same role ≠ same acce
 | Set vice scope (departments/teachers) and supervisor teachers (`set_staff_scope`, audited) | ✔ | ✔ own school | ✘ | ✘ | ✘ | ✘ | ✘ |
 | Academic setup writes (years, terms, stages, grades, sections, departments, subjects, courses, teachers, assignments, periods, rooms, loads, availability) | ✔ | ✔ | ✘ read only | ✘ | ✘ | ✘ | ✘ |
 | Timetable setup/generate/edit/publish/revise | ✔ | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ |
-| Published timetable view | school | school | scope teachers only | assigned teachers | school | ✘ | own (unchanged) |
+| Published timetable view | school | school | scope teachers only | assigned teachers | school | �� | own (unchanged) |
 | Daily substitutes (absence, assign, cancel) | ✔ | ✔ | ✔ unchanged | ✘ | ✘ | ✘ | ✘ |
 | Card scan / camera / name check-in (`scan_attendance`, `checkin_student`, `att_search_students`) | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | ✘ |
 | Manual attendance, records, pickups, returns | as before | as before | as before (kept) | ✘ | as before | as before | ✘ |
@@ -697,14 +697,14 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 - مدير فرع آخر ومعلم آخر ومشرف بلا إسناد ساري: مرفوضون من الخادم.
 
 ## الإشراف التربوي — المرحلة 5: إجراءات التحسين من النتائج (2026-11-17)
-- من يملك نطاق المقياس (المالك، مدير الفرع، مشرف بإسناد ساري): ينشئ الإجراء من نتيجة المقياس، ويختار الطلاب من مستهدفيه فقط، ويربطه بخطط يملك قراءتها.
+- من يملك نطاق المقياس (المالك، مدير الفرع، مشرف بإسناد ساري): ينشئ الإجراء من نتيجة المقياس، ويختار الطلاب من مستهدفيه فقط�� ويربطه بخطط يملك قراءتها.
 - مدير الفرع أو المالك: يعتمد أو يعيد بسبب؛ لا يعتمد إجراءً كتبه أو هو المسؤول عن تنفيذه.
 - المسؤول عن التنفيذ (من مجموعة الخادم: مدير، مشرف مسند، معلم المقرر): يبدأ التنفيذ ويسجل المتابعة وينهيه؛ لا يقيس أثر إجرائه.
 - قياس الأثر: من يملك النطاق وليس المسؤول، مقابل قياس لاحق من المادة والفرع نفسيهما؛ غير القابل للمقارنة يُسجل «غير قابل للمقارنة» فقط.
 - معلم المقرر: يقرأ إجراءات مقرره (عدا المسودات) وطلابها؛ معلم آخر ومدير فرع آخر ومشرف بلا إسناد: مرفوضون.
 
 ## الإشراف التربوي — المرحلة 5: الموارد والنشرات (2026-11-17)
-- الكتابة: الما��ك (��كل المجموعة)، مدير الفرع أو مشرف بإسناد ساري (لفرعه). تعديل المسودة لكاتبها فقط.
+- الكتابة: المالك (لكل المجموعة)، مدير الفرع أو مشرف بإسناد ساري (لفرعه). تعديل المسودة لكاتبها فقط.
 - النشر أو الإعادة بسبب: المالك لموارد المجموعة، مدير الفرع لموارد فرعه؛ لا ينشر أحد ما كتبه أو عدّله.
 - القراءة: المنشور لموظفي المجموعة (أو الفرع المعني)، والمسودات لكاتبها ومن ينشر فقط؛ المرفقات بالقاعدة نفسها.
 - المنشور لا يُعدّل؛ التغيير إصدار جديد ويبقى السابق «إصدار سابق». المعلم ومدير فرع آخر ومشرف بلا إسناد: لا كتابة.
@@ -805,7 +805,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 | قائمة القواعد، فتح قاعدة، نسخ، أرشفة، استعادة إصدار | نعم | لا | لا |
 | محاكاة مسودة (au_simulate_def) بلا أي كتابة | نعم | لا | لا |
 | اعتماد إصدار / تفعيل (خطوتان منفصلتان) | نعم | لا | لا |
-| لوحة المؤشرات، قائمة العمليات وتفاصيلها، سجل التدقيق | نعم | لا | لا |
+| لوحة المؤشرات�� قائمة العمليات وتفاصيلها، سجل التدقيق | نعم | لا | لا |
 | إعادة محاولة عملية معزولة | نعم | لا | لا |
 | قراءة جدول مسار الخطوات au_trace مباشرة | لا (عبر au_job_detail فقط) | لا | لا |
 

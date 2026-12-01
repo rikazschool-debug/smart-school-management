@@ -47,7 +47,7 @@ BEGIN
   IF NOT FOUND OR r.school_id<>_school THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
   IF r.rev<>_rev THEN RAISE EXCEPTION 'عدّل شخص آخر هذا البرنامج، حدّث الصفحة ثم أعد المحاولة'; END IF;
   IF r.status IN ('closed','cancelled') THEN RAISE EXCEPTION 'البرنامج مغلق'; END IF;
-  IF seats IS NOT NULL AND seats<(SELECT count(*) FROM gt_participants WHERE program_id=_id AND reg_status='registered') THEN RAISE EXCEPTION 'المقاعد أقل من عدد المسجلين'; END IF;
+  IF seats IS NOT NULL AND seats<(SELECT count(*) FROM gt_participants WHERE program_id=_id AND reg_status='registered') THEN RAISE EXCEPTION 'ا��مقاعد أقل من عدد المسجلين'; END IF;
   IF coalesce((_p->>'needs_consent')::boolean,false) AND NOT r.needs_consent AND EXISTS(SELECT 1 FROM gt_participants WHERE program_id=_id AND reg_status='registered') THEN RAISE EXCEPTION 'لا تُضاف موافقة ولي الأمر بعد تسجيل طلاب؛ أنشئ برنامجًا جديدًا'; END IF;
   UPDATE gt_programs SET kind=k,title=trim(_p->>'title'),domain=coalesce(nullif(_p->>'domain',''),domain),organizer=_p->>'organizer',audience=_p->>'audience',description=_p->>'description',owner_name=_p->>'owner_name',starts_on=st,ends_on=en,apply_by=ab,seats=seats,
    needs_consent=coalesce((_p->>'needs_consent')::boolean,false),source_url=nullif(_p->>'source_url',''),verified_on=nullif(_p->>'verified_on','')::date,rev=rev+1,updated_at=now() WHERE id=_id;

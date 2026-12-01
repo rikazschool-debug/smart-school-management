@@ -82,7 +82,7 @@ const ar: Dict = {
   "ws26.classrooms_section_id.63": "بلا معلم",
   "ws26.classrooms_section_id.64": "واجبات المقرر",
   "ws26.classrooms_section_id.65": "��ولياء الأمور (",
-  "ws26.classrooms_section_id.66": "يدخل ولي الأمر الفصل تلقائيًا ما دام ابنه مسكّنًا فيه وعلاقتهما موثّقة، ويخرج منه عند نقل الابن إلى فصل آخر.",
+  "ws26.classrooms_section_id.66": "يدخل ولي الأمر ��لف��ل تلقائيًا ما دام ابنه مسكّنًا فيه وعلاقتهما موثّقة، ويخرج منه عند نقل الابن إلى فصل آخر.",
   "ws26.classrooms_section_id.67": "ولي الأمر",
   "ws26.classrooms_section_id.68": "الابن",
   "ws26.classrooms_section_id.69": "الصلة",

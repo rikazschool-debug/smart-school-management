@@ -152,7 +152,7 @@ function PreviousSheet({ open, onOpenChange, kids }: { open: boolean; onOpenChan
         const b = p.obligation.balance; const credit = num(b.credit) > 0;
         return <li key={p.carry_id} className="space-y-1 rounded-xl border bg-card p-3 text-sm">
           <div className="flex items-center justify-between gap-2"><span className="font-semibold">{KIND_LABEL[String(p.obligation.kind)] ?? String(p.obligation.kind)}</span><span className={credit ? "font-bold text-emerald-600" : "font-bold text-destructive"}>{money(credit ? num(b.credit) : num(b.remaining))}</span></div>
-          <div className="text-xs text-muted-foreground">{credit ? "رصيد دائن (لصالح ولي الأمر)" : "رصيد مدين متبقٍ"} · {fy(p.year)} · {p.school}{p.days_late ? ` · متأخر ${p.days_late} يومًا` : ""}</div>
+          <div className="text-xs text-muted-foreground">{credit ? "رصيد دائن (لصالح ولي الأمر)" : "رصيد مدين متبقٍ"} · {fy(p.year)} · {p.school}{p.days_late ? ` · متأ��ر ${p.days_late} يومًا` : ""}</div>
           <div className="text-xs">حساب ولي الأمر: <span className="font-medium">{String(f.student["name"])}</span>{f.student["guardian_name"] ? ` — ${String(f.student["guardian_name"])}` : ""}</div>
         </li>; })}</ul>}
     </SheetContent>

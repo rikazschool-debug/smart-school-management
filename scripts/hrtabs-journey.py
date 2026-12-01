@@ -41,7 +41,7 @@ async def main():
         check("English name capped at 35", len(await p.input_value("#hp-name_en")) == 35)
         await p.fill("#hp-name_en", "Khalid Saad Alharbi")
         await p.fill("#hr-full_name", "خالد بن سعد الحربي")
-        check("display name auto = first + last", await p.input_value("#hr-display_name") == "خالد الحربي", await p.input_value("#hr-display_name"))
+        check("display name auto = first + last", await p.input_value("#hr-display_name") == "خالد ��لح��بي", await p.input_value("#hr-display_name"))
         await p.select_option("#hr-gender", "male"); await p.fill("#hr-birth_date", "1990-05-01")
         await p.select_option("#hr-nationality", "سعودي"); await p.select_option("#hp-marital_status", "متزوج"); await p.select_option("#hp-religion", "مسلم"); await p.fill("#hp-address", "الرياض - النرجس")
         await p.screenshot(path=SH + "tabs1.png")

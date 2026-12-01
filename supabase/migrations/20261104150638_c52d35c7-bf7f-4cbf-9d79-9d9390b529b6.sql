@@ -75,7 +75,7 @@ begin
     insert into ev_forms(org_id,kind,role_key,version,title,items,status,published_at) values(_org,'guardian','',1,'تقييم ولي الأمر للمعلم', jsonb_build_array(
       jsonb_build_object('code','g1','text','التواصل والرد','desc','مدى رضاك عن تواصل المعلم معك واستجابته لاستفساراتك','na',true),
       jsonb_build_object('code','g2','text','وضوح الملاحظات والتصحيح','desc','تقييمك لمتابعة المعلم لواجبات واختبارات ابنك وتقديم ملاحظات مفيدة','na',true),
-      jsonb_build_object('code','g3','text','تشجيع الطالب وتحفيزه','desc','��دى قدرة المعلم على تحفيز ابنك وحبه للمادة الدراسية','na',true),
+      jsonb_build_object('code','g3','text','تشجيع الطالب وتحفيزه','desc','مدى قدرة المعلم على تحفيز ابنك وحبه للمادة الدراسية','na',true),
       jsonb_build_object('code','g4','text','حجم الواجبات والمهام','desc','مدى ملاءمة حجم الواجبات المنزلية والمهام التي يطلبها المعلم بدون إرهاق للطالب','na',true),
       jsonb_build_object('code','g5','text','الرضا العام عن تطور الطالب','desc','تقييمك الإجمالي للأثر الإيجابي للمعلم على مستوى ابنك الدراسي وسلوكه','na',true),
       jsonb_build_object('code','g6','text','وضوح الشرح','desc','مدى وضوح شرح المعلم للمادة كما ينعكس على فهم ابنك وقدرته على أداء مهامه','na',true),
@@ -225,7 +225,7 @@ declare f ev_forms; m ev_monthly; _mo date := date_trunc('month',_month)::date; 
 begin
   if not is_school_principal(_school) then raise exception 'التقييم الشهري للمدير فقط'; end if;
   if _user = auth.uid() then raise exception 'لا يمكنك تقييم نفسك'; end if;
-  if not (_role = any(_ev_staff_roles(_school,_user))) then raise exception 'الموظف لا يؤدي هذا الدور في ا��فرع'; end if;
+  if not (_role = any(_ev_staff_roles(_school,_user))) then raise exception 'الموظف لا يؤدي هذا الدور في الفرع'; end if;
   if _mo > date_trunc('month', school_today())::date then raise exception 'لا يمكن تقييم شهر لم يبدأ'; end if;
   if not section_enabled(school_org(_school),'evaluation') then raise exception 'القسم غير متاح'; end if;
   for k in select key from jsonb_each_text(coalesce(_answers,'{}')) where value='na' loop
