@@ -188,7 +188,7 @@ end $$;
 
 create or replace function public.adm_duty_set_exempt(_school uuid, _user uuid, _reason text, _until date, _remove boolean) returns void language plpgsql security definer set search_path=public as $$
 begin
-  if not _adm_principal(_school) then raise exception 'الاستثناءات لمدير المدرسة فقط'; end if;
+  if not _adm_principal(_school) then raise exception 'الاستثناءات لمد��ر المدرسة فقط'; end if;
   if _remove then delete from adm_duty_exempt where school_id=_school and user_id=_user; return; end if;
   if not _adm_staff(_school, _user) then raise exception 'الموظف ليس من المدرسة'; end if;
   if coalesce(btrim(_reason),'') = '' then raise exception 'اكتب سبب الاستثناء'; end if;

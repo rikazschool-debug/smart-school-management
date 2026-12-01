@@ -513,7 +513,7 @@ insert into public.au_variables(event_code,key,label,type,options,source) values
  ('people.student.created','school','المدرسة','uuid',null,'students.school_id'),
  ('api.key.expiring','days_left','الأيام المتبقية','number',null,'expires_at'),('api.key.expiring','env','البيئة','status',array['test','live'],'api_keys.env'),
  ('api.webhook.failed','failed_24h','فشل خلال 24 ساعة','number',null,'api_deliveries'),('api.webhook.failed','dead_24h','معزول خلال 24 ساعة','number',null,'api_deliveries'),
- ('health.awareness.upcoming','days_left','الأيام المتبقية','number',null,'health_calendar.starts_on'),('health.awareness.upcoming','school','ا��مدرسة','uuid',null,'schools.id');
+ ('health.awareness.upcoming','days_left','الأيام المتبقية','number',null,'health_calendar.starts_on'),('health.awareness.upcoming','school','المدرسة','uuid',null,'schools.id');
 
 update public.au_actions set enabled=true, readiness='ready', service=v.svc, note=v.nt from (values
  ('reminder','_notify (نافذة تكرار عبر dedupe الحدث)','يُستخدم مع الانتظار لتذكير متكرر'),

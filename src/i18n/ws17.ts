@@ -1,5 +1,5 @@
 // ws/17 (HR batch A): قاموس شاشات الموارد البشرية — يُسجَّل بسطر واحد في dict.ts.
-// العربية هي الافتراضي وتبقى مطابقة للنصوص الأصل��ة؛ الإنجليزية تُفعَّل من مبدّل اللغة.
+// العربية هي الافتراضي وتبقى مطابقة للنصوص الأصلية؛ الإنجليزية تُفعَّل من مبدّل اللغة.
 import { registerDict, type Dict, type Params } from "./core";
 
 const ar: Dict = {
@@ -248,7 +248,7 @@ const ar: Dict = {
   "hr.atb.noShift": "بلا وردية",
   "hr.atb.ongoing": " (مستمر)",
   "hr.atb.openBadge": "مفتوح للتعديل",
-  "hr.atb.pageDesc": "البصمات الخام تُحفظ كما وصلت ولا تُعدّل، ونتيجة اليوم تُحسب من��ا حسب الوردية والعطلات والإجازات المعتمدة. التصحيح بسبب مؤرخ، واليوم المغلق لا يُعدّل إلا بإعادة فتحه.",
+  "hr.atb.pageDesc": "البصمات الخام تُحفظ كما وصلت ولا تُعدّل، ونتيجة اليوم تُحسب منها حسب الوردية والعطلات والإجازات المعتمدة. التصحيح بسبب مؤرخ، واليوم المغلق لا يُعدّل إلا بإعادة فتحه.",
   "hr.atb.pickOpt": "— اختر —",
   "hr.atb.pickShiftEmps": "اختر الوردية والموظفين",
   "hr.atb.punchBadTime": "اكتب الوقت بصيغة 07:15",
@@ -472,7 +472,7 @@ const ar: Dict = {
   "hr.dev.lastSeen": "آخر اتصال: ",
   "hr.dev.linkDone": "رُبط الرقم ونُقلت {n} حركة إلى ملف الموظف",
   "hr.dev.linkMove": "ربط ونقل الحركات",
-  "hr.dev.linkedTitle": "أرقام مربوطة يدويًا",
+  "hr.dev.linkedTitle": "��رقام مربوطة يدويًا",
   "hr.dev.match": "مطابقة أرقام الجهاز",
   "hr.dev.newKey": "مفتاح ربط جديد",
   "hr.dev.reason.inactive": "ملف غير نشط",
@@ -918,7 +918,7 @@ const ar: Dict = {
   "hr.imp.thRole": "دور الدخول",
   "hr.imp.title": "استيراد موظفين من Excel",
   "hr.imp.titleLinked": "رُبط «{title}» بدور {role}",
-  "hr.imp.titleMapAria": "ربط المسميات بالأدوار",
+  "hr.imp.titleMapAria": "ربط المسميات بالأدوا��",
   "hr.imp.titleMapNote": "مسميات وظيفية غير مربوطة بدور دخول (يعتمدها المالك ويُحفظ الربط للمرات القادمة)",
   "hr.imp.titleNoRole": "المسمى «{title}» غير مربوط بدور — اختر الدور",
   "hr.imp.titleRoleAria": "دور المسمى {title}",
@@ -1149,7 +1149,7 @@ const ar: Dict = {
   "hr.lv.previewDuration": "المدة",
   "hr.lv.previewGoes": " · يمر على {via}الموارد البشرية",
   "hr.lv.previewRemain": " · المتاح بعد الطلب {n} يوم",
-  "hr.lv.previewViaManager": "المدير المباشر ({m}) ثم ",
+  "hr.lv.previewViaManager": "المدير المباشر ({m}) ��م ",
   "hr.lv.readonlyNote": "عرض فقط. يضبط الأنواع والسياسات المالك أو من يملك صلاحية «إعداد أنواع الإجازات وسياساتها».",
   "hr.lv.recordReturn": "تسجيل العودة",
   "hr.lv.reject": "رفض",

@@ -60,7 +60,7 @@ begin
   if length(n) = 0 or length(n) > 40 then raise exception 'اسم الوسم غير صالح'; end if;
   if _on then
     if not exists(select 1 from wa_tag_defs where org_id=c.org_id and name=n) then
-      raise exception 'اختر وسمًا من القائمة المعتمدة؛ إنشاء الوسوم لمدير النظام فقط'; end if;
+      raise exception 'اختر وسمًا من القائمة المعتمدة؛ إنش��ء الوسوم لمدير النظام فقط'; end if;
     insert into wa_conv_tags(conversation_id, org_id, name, added_by) values (c.id, c.org_id, n, auth.uid()) on conflict do nothing;
   else delete from wa_conv_tags where conversation_id=c.id and name=n; end if;
   insert into access_audit(org_id, actor, action, after, reason) values (c.org_id, auth.uid(), case when _on then 'wa_tag_add' else 'wa_tag_remove' end, jsonb_build_object('conversation', c.id, 'tag', n), null);

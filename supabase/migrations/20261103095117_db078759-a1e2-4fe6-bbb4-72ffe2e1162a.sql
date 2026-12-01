@@ -37,7 +37,7 @@ alter table public.perm_log enable row level security;
 -- Catalog: what each section supports (single server source; UI reads it).
 create or replace function public.perm_catalog() returns jsonb language sql immutable as $$
   select jsonb_build_object(
-    'sections', jsonb_build_array(jsonb_build_object('key','procurement','label','المشتريات والعهد المالية','parent','finance',
+    'sections', jsonb_build_array(jsonb_build_object('key','procurement','label','المشتريات وا��عهد المالية','parent','finance',
       'actions', jsonb_build_array('view','create','edit','review','approve','disburse','cancel','export','settings'))),
     'actions', jsonb_build_object('view','عرض','create','إنشاء','edit','تعديل','assign','إسناد','review','مراجعة','approve','اعتماد','publish','نشر','disburse','صرف','cancel','إلغاء','export','تصدير','settings','إدارة إعدادات'),
     'scopes', jsonb_build_object('own','سجلاته فقط','assigned','المسند إليه','branch','فروع محددة','org','المؤسسة كاملة'))

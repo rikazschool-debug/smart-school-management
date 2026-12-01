@@ -73,7 +73,7 @@ try {
   const hist = (await hs.c.rpc("hr_hs_history", { _org: org, _f: {} })).data as any[];
   check("history keeps move + vacate", hist.filter((h: any) => h.employee === "موظفة أولى").map((h: any) => h.end_kind).sort().join() === "moved,vacated", hist);
   const my1 = (await e1.c.rpc("hr_hs_my", { _org: org })).data as any; check("employee sees own housing only", my1.stays.length === 2 && JSON.stringify(my1).indexOf("موظفة ثانية") < 0, my1);
-  check("employee cannot list housing", has(await e1.c.rpc("hr_hs_list", { _org: org }), "غير ��صرح"));
+  check("employee cannot list housing", has(await e1.c.rpc("hr_hs_list", { _org: org }), "غير مصرح"));
   check("other org cannot list", has(await stranger.c.rpc("hr_hs_list", { _org: org }), "غير مصرح"));
   await owner.c.rpc("hr_self_access_set", { _emp: E2, _active: false, _reason: "تجربة إيقاف" });
   check("suspended self access hides housing", ((await e2.c.rpc("hr_hs_my", { _org: org })).data as any).stays.length === 0);

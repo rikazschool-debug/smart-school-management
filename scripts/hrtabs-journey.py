@@ -109,7 +109,7 @@ async def main():
         await tab(p, 1); await p.fill("#hr-national_id", "")
         await tab(p, 2); await p.fill("#hr-employee_no", "")
         await tab(p, 7); await p.wait_for_timeout(800)
-        await p.get_by_role("button", name="حفظ بيانات الموظف").click(); await p.wait_for_timeout(4000)
+        await p.get_by_role("button", name="ح��ظ بيانات الموظف").click(); await p.wait_for_timeout(4000)
         r2 = db("const e=(await a.from('hr_employees').select('id,employee_no,user_id').eq('org_id',org).eq('full_name','موظف مكرر للتجربة')).data; console.log(JSON.stringify(e));") or []
         check("file saved without login, number auto-generated", len(r2) == 1 and not r2[0]["user_id"] and r2[0]["employee_no"] and r2[0]["employee_no"] != eno, r2)
         check("no page errors", not errs, errs[:3])

@@ -47,7 +47,7 @@ async def main(kind,path):
     if await inputs.count(): await inputs.fill(T)
     await p.get_by_label("وصف العطل").fill(T+" وصف اختبار رحلة المتصفح")
     if kind=="school": await p.get_by_label("المكان المحدد").fill(T)
-    await p.get_by_role("button",name="إرسال الطلب").click(); await p.wait_for_timeout(2500)
+    await p.get_by_role("button",name="إرسال الطل��").click(); await p.wait_for_timeout(2500)
     await p.screenshot(path=f"/tmp/browser/{kind}1.png")
     ok(f"{kind}: requester created request", "العنوان مطلوب" not in await status(p) and "إرسال الطلب" not in await status(p))
     fol="متابعة صيانة المدارس" if kind=="school" else "متابعة صيانة الباصات"

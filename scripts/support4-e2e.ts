@@ -53,7 +53,7 @@ try {
     await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: s, role: r });
   await admin.from("platform_admins").insert({ user_id: pa.id }); padmin = pa.id;
   await owner.c.rpc("support_save_settings", { _org: org, _note: "", _reopen: 7, _days: [0, 1, 2, 3, 4, 5, 6], _start: "00:00", _end: "23:59", _sla: sla, _escalate: null });
-  const mk = async (title: string, prio = "urgent") => (await tch.c.rpc("support_create", { _scope: "school", _school: A, _title: title, _body: "وصف عام", _priority: prio, _category: null, _student: null, _client_key: null })).data as string;
+  const mk = async (title: string, prio = "urgent") => (await tch.c.rpc("support_create", { _scope: "school", _school: A, _title: title, _body: "وصف ��ام", _priority: prio, _category: null, _student: null, _client_key: null })).data as string;
 
   // 1 pause/resume
   const T1 = await mk("انتظار");
