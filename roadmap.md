@@ -150,3 +150,11 @@
 - [x] حماية الكتابة و600/3600 ثم عكس السداد وExcel، وتحقق السداد المالي بعد النقل (docs/workspace-579-results.md).
 - [ ] إغلاق النقل: فحص الفصل التاريخي للمعلم/الطالب بعد الاعتماد ورحلة محاسب المدرسة الأصلية؛ نتائج المتصفح غير مكتملة، ليست قبولًا نهائيًا.
 - [ ] PDF/طباعة والأسرة بعد النقل بالمتصفح وتطبيق الجوال (مستودع الجوال غير متاح).
+
+## Brief 2026-12-01 (docs/academic-setup-brief-20261201.md) — test DB only
+- [ ] 1. Academic setup (years/terms/stages/grades per school+year) only in group «إدارة الأعوام الدراسية»; school view read-only; remove in-school create/edit entries
+- [ ] 2. Years screen in four tabs (years & terms / per-school approval / stages & grades / past-year access), desktop + phone
+- [ ] 3. Section picker scoped to open school+year, server checks school/year/grade/capacity, single + bulk
+- [ ] 4. Promotion target = page's open year; empty-eligible message; receiving-school transfer from preview; teacher roster continuity
+- [ ] 5. Accountant payments: bank transfer pending approval → one receipt on approval; other methods immediate
+- [ ] Remaining items per brief
