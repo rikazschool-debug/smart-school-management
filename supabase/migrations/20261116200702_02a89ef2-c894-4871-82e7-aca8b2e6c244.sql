@@ -56,7 +56,7 @@ BEGIN
  INSERT INTO gt_family_notes(school_id,student_id,kind,body,url,by_user,by_role) VALUES(sch,_student,_kind,trim(_body),nullif(trim(coalesce(_url,'')),''),auth.uid(),role) RETURNING id INTO nid;
  PERFORM private._gt_ev(sch,'family_note',nid,'send',jsonb_build_object('role',role,'kind',_kind));
  FOR m IN SELECT DISTINCT ms.user_id FROM memberships ms WHERE ms.school_id=sch AND ms.role='counselor' AND ms.is_active AND NOT coalesce(ms.branch_suspended,false) LOOP
-  PERFORM _notify(m.user_id,sch,'gifted','مشاركة من الأسرة','وصلت ملاحظة أو ش��هد من الأسرة لمراجعته','/app/gifted-care?tab=reports','gt_fam:'||nid);
+  PERFORM _notify(m.user_id,sch,'gifted','مشاركة من الأسرة','وصلت ملاحظة أو شاهد من الأسرة لمراجعته','/app/gifted-care?tab=reports','gt_fam:'||nid);
  END LOOP;
  RETURN nid;
 END $$;
@@ -78,7 +78,7 @@ BEGIN
  IF _decision='rejected' AND length(trim(coalesce(_note,'')))<5 THEN RAISE EXCEPTION 'اكتب سبب عدم القبول'; END IF;
  UPDATE gt_family_notes SET status=_decision,review_note=nullif(trim(coalesce(_note,'')),''),reviewed_by=auth.uid(),reviewed_at=now() WHERE id=_id;
  PERFORM private._gt_ev(r.school_id,'family_note',_id,_decision);
- PERFORM _notify(r.by_user,r.school_id,'gifted','قرار على مشاركتكم',CASE WHEN _decision='accepted' THEN 'قُبلت مشاركتكم في ملف الرعاية' ELSE 'لم تُقبل مشاركتكم، اطلعوا على السبب' END,NULL,'gt_fam_rev:'||_id);
+ PERFORM _notify(r.by_user,r.school_id,'gifted','قرا�� على مشاركتكم',CASE WHEN _decision='accepted' THEN 'قُبلت مشاركتكم في ملف الرعاية' ELSE 'لم تُقبل مشاركتكم، اطلعوا على السبب' END,NULL,'gt_fam_rev:'||_id);
 END $$;
 
 -- export log only (no content copied): report name, format, row count, filters

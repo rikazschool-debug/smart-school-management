@@ -22,7 +22,7 @@ async def main():
         check("1 owner home shows the integrations card", await card.count() > 0)
         await p.screenshot(path=f"{D}/1_home.png")
         await p.goto("http://localhost:8080/app/integrations?tab=keys", wait_until="domcontentloaded"); await p.wait_for_timeout(5000)
-        await p.get_by_role("button", name="مف��اح جديد").click(); await p.wait_for_timeout(1500)
+        await p.get_by_role("button", name="مفتاح جديد").click(); await p.wait_for_timeout(1500)
         dlg = p.locator("[role=dialog]").last
         await dlg.get_by_placeholder("مثال: تطبيق الجوال — قراءة").fill("مفتاح المتصفح")
         await dlg.get_by_placeholder("مثال: نظام نور، الموقع الإلكتروني").fill("نظام تجريبي")

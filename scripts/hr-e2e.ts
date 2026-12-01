@@ -130,7 +130,7 @@ try {
 
   // 19 multi-school: e3 now in A and B → principal B sees e3; ending B assignment removes it
   const lb1 = await list(prB);
-  await owner.c.rpc("hr_assignment_save", { _employee: e3, _id: ma.data, _p: { school_id: B, start_date: "2026-09-01", end_date: "2026-09-30", manager_id: e2 } , _reason: "انتهى ال��كليف" });
+  await owner.c.rpc("hr_assignment_save", { _employee: e3, _id: ma.data, _p: { school_id: B, start_date: "2026-09-01", end_date: "2026-09-30", manager_id: e2 } , _reason: "انتهى التكليف" });
   const lb2 = await list(prB);
   check("19 multi-school employee visible per active assignment; ended assignment withdraws branch view, history kept", lb1.some((x) => x.id === e3) && !lb2.some((x) => x.id === e3) && ((await owner.c.rpc("hr_employee_get", { _id: e3 })).data as any).assignments.length === 2, [lb1.length, lb2.length]);
 

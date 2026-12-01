@@ -67,7 +67,7 @@ select cron.schedule('rikaz-attendance-tick', '*/10 * * * *', $$select public.at
 create or replace function public.build_absence_review(_school uuid, _date date) returns int language plpgsql security definer set search_path=public as $$
 declare p attendance_policies; res jsonb;
 begin
-  if not (public.att_gate(_school) or public.att_approver(_school)) then raise exception 'غير ��صرح'; end if;
+  if not (public.att_gate(_school) or public.att_approver(_school)) then raise exception 'غير مصرح'; end if;
   if _date > public.school_today() then raise exception 'لا يمكن إعداد مراجعة ليوم قادم'; end if;
   p := public.attendance_policy(_school, _date);
   if p.id is null or not public.att_is_school_day(p, _date) then raise exception 'ليس يوم دراسة'; end if;

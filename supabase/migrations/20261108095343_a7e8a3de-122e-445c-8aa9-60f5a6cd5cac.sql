@@ -375,7 +375,7 @@ declare f jsonb; k text; fid text; v jsonb; s text; lbl text; req boolean; outp 
       if s is null then raise exception 'رقم الجوال في «%» غير صحيح', lbl; end if;
     elsif k = 'email' then
       s := lower(s);
-      if length(s) > 200 or s !~ '^[^@\s<>"]+@[^@\s<>"]+\.[a-z]{2,}$' then raise exception 'البريد الإلكتروني في «%» غير صحيح', lbl; end if;
+      if length(s) > 200 or s !~ '^[^@\s<>"]+@[^@\s<>"]+\.[a-z]{2,}$' then raise exception 'البريد الإلكتروني في «%» غير صحي��', lbl; end if;
     elsif k = 'select' then
       if not ((f->'options') ? s) then raise exception 'اختيار غير صالح في «%»', lbl; end if;
     end if;

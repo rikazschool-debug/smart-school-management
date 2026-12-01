@@ -118,7 +118,7 @@ export function LogsTab({ orgId }: { orgId: string }) {
                   <TableCell className="text-xs">{r["school_name"] ?? "—"}</TableCell>
                   <TableCell><Badge cls={OUTCOME[r["outcome"]]?.cls}>{r["status"]} · {OUTCOME[r["outcome"]]?.l ?? r["outcome"]}</Badge></TableCell>
                   <TableCell className="text-xs font-mono" dir="ltr">{r["code"] ?? ""}</TableCell>
-                  <TableCell className="text-xs">{r["via"] === "explorer" ? tr("ws24.panels.150") : (r["ip"] ?? "—")}</TableCell>
+                  <TableCell className="text-xs">{r["via"] === "explorer" ? tr("ws24.panels.150") : (r["ip"] ?? "��")}</TableCell>
                 </TableRow>
               ))}
             </TableBody>

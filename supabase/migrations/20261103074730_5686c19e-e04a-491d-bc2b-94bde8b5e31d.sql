@@ -176,7 +176,7 @@ declare t support_tickets; mgr boolean; me boolean; to_s text; days int; d jsonb
     perform _support_notify(t, true, 'support', 'حُوّلت إلى فرعكم تذكرة دعم', 'transfer:' || t.rev);
     perform _support_notify(t, false, 'support', 'حُوّلت تذكرتك إلى فرع آخر', 'transfer:' || t.rev);
   elsif _action in ('resolve','waiting_requester') or (_action in ('reopen','cancel','claim') and not me) then
-    perform _support_notify(t, false, 'support', case _action when 'resolve' then 'تم حل تذكرتك' when 'waiting_requester' then 'مطلوب معلومات منك' when 'reopen' then 'أُعيد فتح تذكرتك' when 'claim' then 'استُلمت تذكرت��' else 'أُلغيت تذكرتك' end, _action || ':' || t.rev);
+    perform _support_notify(t, false, 'support', case _action when 'resolve' then 'تم حل تذكرتك' when 'waiting_requester' then 'مطلوب معلومات منك' when 'reopen' then 'أُعيد فتح تذكرتك' when 'claim' then 'استُلمت تذكرتك' else 'أُلغيت تذكرتك' end, _action || ':' || t.rev);
   elsif _action in ('reopen','cancel','confirm') and me then
     perform _support_notify(t, true, 'support', case _action when 'reopen' then 'أعاد مقدم الطلب فتح التذكرة' when 'confirm' then 'أكد مقدم الطلب الحل' else 'ألغى مقدم الطلب التذكرة' end, _action || ':' || t.rev);
   end if;
@@ -273,7 +273,7 @@ declare t support_tickets; nid uuid; begin
     select id into nid from support_tickets where requester=auth.uid() and client_key=_client_key;
     if nid is not null then return nid; end if;
   end if;
-  if length(trim(coalesce(_title,''))) < 3 or length(trim(coalesce(_body,''))) < 5 then raise exception 'اكتب عنوانًا ووصفًا لما تريد مشاركته'; end if;
+  if length(trim(coalesce(_title,''))) < 3 or length(trim(coalesce(_body,''))) < 5 then raise exception 'اكتب عنوانًا ووصفًا لما تر��د مشاركته'; end if;
   insert into support_tickets(scope, org_id, school_id, requester, requester_role, title, body, priority, client_key, linked_ticket)
     values ('platform', t.org_id, t.school_id, auth.uid(), 'org_owner', left(trim(_title),200), left(trim(_body),8000), t.priority, _client_key, t.id) returning id into nid;
   perform _support_event(nid, 'created', null, 'new', jsonb_build_object('escalated', true));

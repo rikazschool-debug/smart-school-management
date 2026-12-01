@@ -437,7 +437,7 @@ begin
   p := public._att_default_policy(r.school_id);
   update pickup_requests set status='arrived', arrived_at=now(), arrived_by=auth.uid(), updated_at=now() where id=_id;
   insert into call_queue(school_id, pickup_id, announce)
-  select r.school_id, _id, 'الطالب ' || s.full_name || '، ' || public._att_section(s.id) || '، يتوجه إلى ' || p.call_point from students s where s.id=r.student_id
+  select r.school_id, _id, 'الطالب ' || s.full_name || '، ' || public._att_section(s.id) || '�� يتوجه إلى ' || p.call_point from students s where s.id=r.student_id
   on conflict (pickup_id) do update set status='queued', last_error=null;
   perform public._notify(t.user_id, r.school_id, 'pickup', 'تجهيز طالب للاستلام', s.full_name || ' — ' || public._att_section(s.id), '/app/attendance', 'pickup-prep:' || _id)
     from students s, enrollments e join courses co on co.section_id=e.section_id and co.year_id=e.year_id

@@ -194,7 +194,7 @@ try {
   const f2 = await s1.c.rpc("create_submission_file", { _hw: hw, _name: "b.pdf", _mime: "application/pdf", _size: 50 });
   check("11 closed attempt budget blocks new uploads too", !!f2.error);
   // 12 paper homework targeted to one student. (The old "test" variant of this block is superseded: since Nov 16 2026 tests
-  // need questions/forms and follow preliminary result → review ��� approval → publication, covered by exam-e2e.)
+  // need questions/forms and follow preliminary result → review → approval → publication, covered by exam-e2e.)
   const tst = (await t1.c.rpc("save_homework", { _id: null, _d: { ...base, title: "واجب ورقي قصير", due_at: iso(120), criteria: [], audience: "selected", students: [st1.id], submission_types: ["paper"] } })).data as string;
   const kdBad = await pr.c.rpc("set_homework_kind", { _id: tst, _kind: "test" });
   await t1.c.rpc("publish_homework", { _id: tst });

@@ -156,7 +156,7 @@ function DayBoard({ org, k, onOpen }: { org: string; k: Caps; onOpen: (e: string
   );
 }
 
-/** Excel import: columns الرقم الوظيفي | التاريخ | الوقت. Each row goes through hr_att_punch_add with a row key, so re-importing adds nothing. */
+/** Excel import: columns ��لرقم الوظيفي | التاريخ | الوقت. Each row goes through hr_att_punch_add with a row key, so re-importing adds nothing. */
 function ImportPunches({ org, onDone }: { org: string; onDone: () => void }) {
   const t = useT();
   const [busy, setBusy] = useState(false);

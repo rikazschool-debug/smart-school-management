@@ -10,7 +10,7 @@ describe("HR employee list interaction", () => {
   it("opens the selected employee file by its identifier", () => {
     const onOpen = vi.fn();
     render(<HrEmployeeList rows={rows} selected={new Set()} selectable onSelect={vi.fn()} onOpen={onOpen} />);
-    fireEvent.click(screen.getByRole("button", { name: "فتح ملف موظف ��ختبار" }));
+    fireEvent.click(screen.getByRole("button", { name: "فتح ملف موظف اختبار" }));
     expect(onOpen).toHaveBeenCalledWith("employee-1");
   });
   it("selects an employee without opening their file", () => {

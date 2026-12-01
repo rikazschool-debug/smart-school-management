@@ -40,7 +40,7 @@ try {
   const roles = (await owner.c.rpc("perm_roles_list", { _org: org })).data as any[];
   const R = (n: string) => roles.find((r) => r.name === n).id;
   const asg = (u: string, r: string, schools: string[] | null, limit: number | null) => owner.c.rpc("perm_assign", { _org: org, _user: u, _role: r, _assign: true, _school_ids: schools, _limit: limit, _reason: "اختبار" });
-  await asg(off.id, R("مسؤول مشتريات"), null, null);
+  await asg(off.id, R("مسؤول مشتري��ت"), null, null);
   await asg(apr.id, R("معتمد مالي"), [A], 1000);
   await asg(aprB.id, R("معتمد مالي"), [B], null);
   await asg(dis.id, R("منفذ صرف"), [A], null);

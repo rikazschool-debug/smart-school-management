@@ -173,7 +173,7 @@
         │ تكتب كالعادة
         ▼
  سجل أحداث القسم (adm_events, mt_events ...)
-        │ AFTER INSERT trigger خفيف: يخرج فورًا إن لم توجد قاعدة نشطة لهذا الحدث
+        │ AFTER INSERT trigger خفيف: يخرج فورًا إن لم توجد ق��عد�� نشطة لهذا الحدث
         ▼
  au_outbox  (نفس المعاملة → لا فقد للأحداث)
         │ automation_tick() — FOR UPDATE SKIP LOCKED, دفعات

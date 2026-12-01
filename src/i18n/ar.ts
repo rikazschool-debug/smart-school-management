@@ -59,7 +59,7 @@ export const ar: Dict = {
   "auth.heroPoint1": "الطالب برقم الهوية ورقم الطالب",
   "auth.heroPoint2": "ولي الأمر برمز يصل إلى جواله",
   "auth.heroPoint3": "الإدارة والموظفون برمز تحقق",
-  "auth.tagline": "منصة إدارة المدارس",
+  "auth.tagline": "منصة إدارة ال��دارس",
   "auth.backToSite": "العودة للموقع",
   "auth.welcome": "مرحبًا بك في ركاز",
   "auth.chooseType": "اختر نوع حسابك للمتابعة",

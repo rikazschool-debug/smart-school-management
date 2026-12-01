@@ -21,7 +21,7 @@ import { tr, useTr } from "@/i18n/ws18";
 import { lz } from "@/i18n/ws18";
 
 export const Route = createFileRoute("/_authenticated/app/hr_/performance")({
-  head: () => ({ meta: [{ title: "الأداء الوظيفي — الموارد البشرية — ركاز" }, { name: "description", content: "نماذج تقييم بإصدارات، دورات وتحديد المقيّم، مراجعة ونشر، وإقرار الموظف أو اعتراضه ومتابعة نتيجته." }, { property: "og:title", content: "الأداء الوظيفي — ركاز" }, { property: "og:description", content: "دورة تقييم الأداء الوظيفي في ركاز." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "الأداء الوظيفي — الموارد البشرية — ركاز" }, { name: "description", content: "نماذج تقييم بإصدارات، دورات وتحديد المقيّم، مراجعة ونشر، وإقرار الموظف أو اعتراضه ومتابعة نتيجته." }, { property: "og:title", content: "ال��داء الوظيفي — ركاز" }, { property: "og:description", content: "دورة تقييم الأداء الوظيفي في ركاز." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 
