@@ -78,7 +78,7 @@ try {
   const r1 = await call(k1.secret, "GET", ["students"]);
   const ids1 = (r1.body.data ?? []).map((x: any) => x.id);
   const hr1 = await call(k1.secret, "GET", ["hr_employees"]);
-  check("4 one-school key: only school A, no national_id; central resource → 403 area_denied", r1.status === 200 && ids1.includes(sa) && !ids1.includes(sb) && !("national_id" in (r1.body.data?.[0] ?? {})) && hr1.status === 403 && hr1.body.error.code === "area_denied", [r1.status, ids1, hr1.body]);
+  check("4 one-school key: only school A, no national_id; central resource ��� 403 area_denied", r1.status === 200 && ids1.includes(sa) && !ids1.includes(sb) && !("national_id" in (r1.body.data?.[0] ?? {})) && hr1.status === 403 && hr1.body.error.code === "area_denied", [r1.status, ids1, hr1.body]);
 
   // multi school + per-resource narrowing
   const k2 = (await save({ scope_type: "schools", school_ids: [A, B], scopes: { students: { read: true, fields: ["full_name"] }, enrollments: { read: true, fields: ["student_id", "school_id"], school_ids: [B] } } })).data as any;

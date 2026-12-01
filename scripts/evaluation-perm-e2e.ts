@@ -27,7 +27,7 @@ const orgs: string[] = [];
 const month = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 7) + "-01";
 try {
   const owner = await user("owner"), pr = await user("pr"), sup = await user("sup"), vice = await user("vice"), t1 = await user("t1"), t2 = await user("t2"), sa = await user("sa"), out = await user("out");
-  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة صلاحيا�� التقييم", _school_name: "فرع أ" })).data; orgs.push(org);
+  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة صلاحيات التقييم", _school_name: "فرع أ" })).data; orgs.push(org);
   const S = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(S);
   const org2 = (await out.c.rpc("create_organization", { _org_name: "مؤسسة خارجية", _school_name: "فرع خارجي" })).data; orgs.push(org2);
   const SX = (await out.c.from("schools").select("id").eq("org_id", org2).single()).data!.id; tr.addSchool(SX);

@@ -401,7 +401,7 @@ $post_school = $_POST['school'] ?? '';
         </div>
         <div>
           <h3 style="font-size:1.1rem;font-weight:700;color:var(--almalki-primary);margin:0 0 3px;">المستندات المطلوبة للتسجيل</h3>
-          <p style="font-size:.82rem;color:#6b7280;margin:0;">يُرجى تجهيز المستندات التالية كاملةً قبل الحضور</p>
+          <p style="font-size:.82rem;color:#6b7280;margin:0;">يُرجى تجهيز المستندات التالية كاملةً قبل الح��ور</p>
         </div>
       </div>
       <div class="row g-3">

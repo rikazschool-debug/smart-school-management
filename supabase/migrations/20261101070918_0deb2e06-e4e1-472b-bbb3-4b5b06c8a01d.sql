@@ -536,7 +536,7 @@ end $$;
 create or replace function public.create_submission_file(_hw uuid, _name text, _mime text, _size bigint) returns table(id uuid, storage_path text) language plpgsql security definer set search_path=public as $$
 declare st uuid; sid uuid; h record; pol record; js jsonb; fid uuid := gen_random_uuid(); p text; types text[]; mx bigint; begin
   st := _hw_my_student(_hw);
-  if st is null then raise exception 'غير مصرح'; end if;
+  if st is null then raise exception 'غير مصر��'; end if;
   js := hw_state(_hw, st);
   if not (js->>'can_submit')::boolean then raise exception '%', js->>'reason'; end if;
   select * into h from homework where homework.id=_hw;

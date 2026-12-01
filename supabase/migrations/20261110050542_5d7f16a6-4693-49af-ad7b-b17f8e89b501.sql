@@ -106,7 +106,7 @@ declare c record; begin
   if c.kind='group' and c.group_type in ('section','class','course') and _bt_off('bt_chat_groups','use') then return 'أوقف مالك المؤسسة الإرسال في مجموعات الشعب لحسابك'; end if;
   if c.kind='direct' and c.school_id is null and c.dedupe_key like 'xdirect:%' then
     if exists(select 1 from conversation_members o where o.conversation_id=_conv and o.left_at is null and not _xb_ok(c.org_id, o.user_id)) then
-      return 'التواصل بين الفروع لم يعد متاحًا لأحد الطرفين؛ المحادثة للقراءة فقط'; end if;
+      return 'التواصل بين الفر��ع لم يعد متاحًا لأحد الطرفين؛ المحادثة للقراءة فقط'; end if;
   end if;
   return _conv_send_block_v1(_conv);
 end $function$;

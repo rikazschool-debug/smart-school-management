@@ -55,7 +55,7 @@ begin
   if _path[1] is not null and _path[1] not in ('', 'me') then
     r := _api_res(_path[1]);
     if r ? 'psec' and not section_enabled(k.org_id, r->>'psec') then
-      return _api_err(403, 'section_disabled', 'القسم الذي يتبعه هذا المورد غير مفعّل لهذه المجموعة');
+      return _api_err(403, 'section_disabled', 'القسم الذي يت��عه هذا المورد غير مفعّل لهذه المجموعة');
     end if;
   end if;
   return public._api_exec_v2(k, _method, _path, _q, _body, _dry);

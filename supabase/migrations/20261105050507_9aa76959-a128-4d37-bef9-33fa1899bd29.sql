@@ -265,7 +265,7 @@ declare emp uuid := _hr_me_emp(_org);
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if emp is null or not _hr_l_self(emp) then raise exception 'لا يوجد ملف وظيفي نشط لك'; end if;
-  if not exists(select 1 from hr_letter_templates where id=_template and org_id=_org and is_active and employee_request) then raise exception 'نوع الخطاب غير متاح للطلب'; end if;
+  if not exists(select 1 from hr_letter_templates where id=_template and org_id=_org and is_active and employee_request) then raise exception 'نوع ال��طاب غير متاح للطلب'; end if;
   if exists(select 1 from hr_letters where employee_id=emp and template_id=_template and status in ('requested','approved','returned')) then raise exception 'لديك طلب مفتوح لهذا النوع'; end if;
   return _hr_l_new(_org, emp, _template, _purpose, _addressee, null);
 end $$;

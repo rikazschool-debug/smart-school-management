@@ -442,7 +442,7 @@ begin
    where id=_id;
   perform _pc_log(r.org_id, 'request', _id, _action, jsonb_build_object('status', r.status), jsonb_build_object('status', nxt, 'move', mid), _reason);
   if nxt = 'submitted' then
-    perform _pc_notify_can(r.org_id, r.school_id, 'approve', array[r.created_by, holder], 'طلب ' || label || ' بانتظار الاعتماد', r.ref || coalesce(' — ' || r.amount || ' ريال', ''), 'pc-q-sub:' || _id || ':' || r.rev);
+    perform _pc_notify_can(r.org_id, r.school_id, 'approve', array[r.created_by, holder], 'طلب ' || label || ' بانت��ار الاعتماد', r.ref || coalesce(' — ' || r.amount || ' ريال', ''), 'pc-q-sub:' || _id || ':' || r.rev);
   elsif nxt in ('approved','done','rejected','draft') and _action <> 'decline' then
     perform _pc_notify(r.created_by, r.school_id, case nxt when 'rejected' then 'رُفض طلب ' || label when 'draft' then 'أُعيد طلب ' || label || ' للاستكمال' else 'اعتُمد طلب ' || label end,
       r.ref || coalesce(' — ' || btrim(_reason), ''), 'pc-q-' || nxt || ':' || _id || ':' || r.rev);
@@ -462,7 +462,7 @@ begin
   select * into r from pc_requests where id=_id for update;
   if r.id is null or r.kind <> 'topup' then raise exception 'الطلب غير موجود'; end if;
   select * into c from pc_custodies where id=r.custody_id for update;
-  if not section_enabled(r.org_id, 'finance') or not _pc_ok(r.org_id, me, 'disburse', r.school_id, null, null) then raise exception 'لا تمل�� صلاحية الصرف لهذا الفرع' using errcode='42501'; end if;
+  if not section_enabled(r.org_id, 'finance') or not _pc_ok(r.org_id, me, 'disburse', r.school_id, null, null) then raise exception 'لا تملك صلاحية الصرف لهذا الفرع' using errcode='42501'; end if;
   if c.holder_id = me then raise exception 'لا يمكنك صرف تعزيز لنفسك'; end if;
   if r.status <> 'approved' then raise exception 'الصرف لتعزيز معتمد فقط'; end if;
   if r.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;

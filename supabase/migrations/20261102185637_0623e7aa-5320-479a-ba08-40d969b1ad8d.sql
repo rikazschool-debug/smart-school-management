@@ -84,7 +84,7 @@ declare u record; les uuid[]; n int; dn text[] := array['الأحد','الإثن
 create or replace function public._tt_slot_problem(_tt uuid, _id uuid, _day int, _period uuid, _course uuid, _teacher uuid, _room uuid) returns text
 language plpgsql stable security definer set search_path=public as $$
 declare tt record; co record; per record; te record; days int[]; ref date; c record; ld record; n int; rm record; hit text;
-  dn text[] := array['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت']; w text; begin
+  dn text[] := array['الأحد','الإثنين','ا��ثل��ثاء','الأربعاء','الخميس','الجمعة','السبت']; w text; begin
   select * into tt from timetables where id=_tt;
   select * into per from periods where id=_period;
   if per.id is null or per.school_id <> tt.school_id then return 'الحصة لا تتبع المدرسة'; end if;

@@ -27,7 +27,7 @@ await a.from("platform_admins").upsert({ user_id: ids["platform_admin"] });
 const ins = async (t: string, v: object) => must(await a.from(t).insert({ ...v, school_id: S }).select().single()) as any;
 
 const year = await ins("academic_years", { name: "1447 هـ", start_date: "2025-08-24", end_date: "2026-06-11", is_current: true });
-await ins("terms", { year_id: year.id, name: "الفصل الأول", start_date: "2025-08-24", end_date: "2026-01-08" });
+await ins("terms", { year_id: year.id, name: "ا��فصل الأول", start_date: "2025-08-24", end_date: "2026-01-08" });
 const stage = await ins("stages", { name: "المتوسطة", sort_order: 1 });
 const grade = await ins("grades", { stage_id: stage.id, name: "أول متوسط", sort_order: 1 });
 const secA = await ins("sections", { grade_id: grade.id, year_id: year.id, name: "أ", capacity: 30 });
