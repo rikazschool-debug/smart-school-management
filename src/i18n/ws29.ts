@@ -104,7 +104,7 @@ const en: Dict = {
   "عادية": "Normal",
   "عالية": "High",
   "عاجلة": "Urgent",
-  "أُنش��ت التذكرة وربطت بالمكالمة": "Ticket created and linked to the call",
+  "أُنشئت التذكرة وربطت بالمكالمة": "Ticket created and linked to the call",
   "إنشاء التذكرة": "Create ticket",
   "ابحث برقم التذكرة أو عنوانها": "Search by ticket number or title",
   "تم الربط": "Linked",

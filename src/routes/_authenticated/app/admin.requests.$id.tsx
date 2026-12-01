@@ -20,7 +20,7 @@ import { AdminFiles, REQ_STATUS, STAFF_ROLES, Pill, Timeline, fmt, useStaff, typ
 import { useT } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/admin/requests/$id")({
-  head: () => ({ meta: [{ title: "تفاصيل الطلب | ركاز" }, { name: "description", content: "متابعة طلب إداري" }] }),
+  head: () => ({ meta: [{ title: "تفاصيل الطلب | ركاز" }, { name: "description", content: "م��اب��ة طلب إداري" }] }),
   component: () => <RequireSchool nav="admin" extra={(p) => workspacePages(p).includes("admin")}>{(ctx) => <Req role={ctx.role} school={ctx.schoolId} />}</RequireSchool>,
 });
 

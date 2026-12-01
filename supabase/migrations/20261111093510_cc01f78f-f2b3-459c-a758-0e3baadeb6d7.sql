@@ -33,7 +33,7 @@ begin
   select school_id, central into b, bc from wa_team_links where org_id=o and wati_id=_code;
   if _school is null then delete from wa_team_links where org_id=o and wati_id=_code;
   else
-    if not cen and not exists(select 1 from schools s where s.id=_school and s.org_id=o) then raise exception 'ا��فر�� ليس ضمن المجموعة'; end if;
+    if not cen and not exists(select 1 from schools s where s.id=_school and s.org_id=o) then raise exception 'الفرع ليس ضمن المجموعة'; end if;
     insert into wa_team_links(org_id, wati_id, school_id, central, label, updated_by) values (o, _code, case when cen then null else _school end, cen, nullif(trim(_label),''), auth.uid())
       on conflict (org_id, wati_id) do update set school_id=excluded.school_id, central=excluded.central, label=coalesce(excluded.label, wa_team_links.label), updated_by=excluded.updated_by, updated_at=now();
   end if;

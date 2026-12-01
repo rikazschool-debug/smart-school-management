@@ -494,7 +494,7 @@ declare h record; t record; s record; eff timestamptz; cutoff timestamptz; reaso
   reason := case
     when t is null then 'غير مستهدف'
     when t.removed_at is not null then 'لم يعد الطالب ضمن الشعبة؛ السجل محفوظ للاطلاع'
-    when not online then 'هذا الواجب يُسلَّم ورقيًا للمعلم'
+    when not online then 'هذا الواجب يُ��لَ��م ورقيًا للمعلم'
     when h.available_from > now() then 'لم تُفتح الإتاحة بعد'
     when h.status not in ('published','closed','scheduled','archived','cancelled') then 'الواجب غير متاح'
     when h.status='closed' and not t.reopened then 'أُغلق التسليم'

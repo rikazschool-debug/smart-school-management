@@ -81,7 +81,7 @@ async function main() {
   check("ready refused when a goal lacks mastery criterion", !!incomplete.error, incomplete.error);
   const over = await t1.c.rpc("edu_save", { _school: S, _id: id, _rev: r.rev, _p: P({ description: "x", plan: { baseline: { type: "count", score: "6", total: "5" } } }) });
   check("baseline correct > total refused", !!over.error);
-  const ready = await t1.c.rpc("edu_save", { _school: S, _id: id, _rev: r.rev, _p: P({ status: "ready", shared: true, description: "يخطئ في توحيد المق��مات", goals: ["يجمع كسرين"], plan }) });
+  const ready = await t1.c.rpc("edu_save", { _school: S, _id: id, _rev: r.rev, _p: P({ status: "ready", shared: true, description: "يخطئ في توحيد المقامات", goals: ["يجمع كسرين"], plan }) });
   check("complete plan becomes ready and shared", !ready.error, ready.error);
   r = must(await t1.c.rpc("edu_detail", { _id: id }), "detail2") as any;
   check("diagnosis and goal details persisted", r.status === "ready" && r.plan.goal_details[0].mastery === goal.mastery && r.plan.baseline.total === "5", r.plan);

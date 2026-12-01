@@ -8,7 +8,7 @@ it.each(["أول", "ثاني", "ثالث"])("lower primary %s preserves enrichme
   expect(subjectPresets("الابتدائية", grade)).toEqual(["التربية الإسلامية", "لغتي", "الرياضيات", "العلوم", "اللغة الإنجليزية", "التربية البدنية", "التربية الفنية", "المهارات الحياتية", "النشاط", "الحاسب الآلي (إثرائي)"]);
 });
 it.each(["رابع", "خامس", "سادس"])("upper primary %s has eleven supplied subjects", grade => {
-  expect(subjectPresets("الابتدائية", grade)).toEqual(["التربية الإسلامية", "لغتي", "الرياضيات", "العلوم", "اللغة الإنجليزية", "الدراسات الاجتماعية", "التربية البدنية", "التربية الفنية", "المهارات ��لحياتية", "النشاط", "الحاسب الآلي"]);
+  expect(subjectPresets("الابتدائية", grade)).toEqual(["التربية الإسلامية", "لغتي", "الرياضيات", "العلوم", "اللغة الإنجليزية", "الدراسات الاجتماعية", "التربية البدنية", "التربية الفنية", "المهارات الحياتية", "النشاط", "الحاسب الآلي"]);
 });
 it.each(["أول", "ثاني", "ثالث"])("middle %s adds critical thinking only for third grade", grade => {
   expect(subjectPresets("المتوسطة", grade)).toEqual(["التربية الإسلامية", "لغتي", "الرياضيات", "العلوم", "اللغة الإنجليزية", "الدراسات الاجتماعية", "التربية البدنية", "التربية الفنية", "المهارات الحياتية", "النشاط", "الحاسب الآلي", ...(grade === "ثالث" ? ["التفكير الناقد"] : [])]);
@@ -32,7 +32,7 @@ it("maps a school's own stage and grade names to the course presets", () => {
   expect(presetKeys("المتوسطة", "الثالث المتوسط")).toEqual({ stage: "المتوسطة", grade: "ثالث" });
   expect(presetKeys("رياض الأطفال", "KG2")).toEqual({ stage: "رياض الأطفال", grade: "KG2" });
   expect(subjectPresetsFor("رياض الأطفال", "KG3")).toContain("الحلقة");
-  expect(subjectPresetsFor("رياض الأطفال", "KG3")).not.toContain("الفيزياء");
+  expect(subjectPresetsFor("رياض الأطفال", "KG3")).not.toContain("الف��زياء");
 });
 it("offers no presets for names it cannot place", () => {
   expect(presetKeys("مرحلة خاصة", "أول")).toBeNull();

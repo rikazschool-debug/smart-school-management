@@ -480,7 +480,7 @@ begin
   select * into c from hr_att_corrections where id=_id for update; if not found then raise exception 'غير موجود'; end if;
   select * into e from hr_employees where id=c.employee_id;
   if not _hr_at_ok(c.employee_id,'correct') then raise exception 'غير مصرح'; end if;
-  if e.user_id = auth.uid() or c.requested_by = auth.uid() then raise exception 'لا تبت في طلب تصحيح يخص��'; end if;
+  if e.user_id = auth.uid() or c.requested_by = auth.uid() then raise exception 'لا تبت في طلب تصحيح يخصك'; end if;
   if c.status <> 'pending' then raise exception 'تم البت في الطلب مسبقًا'; end if;
   if _hr_at_closed(_hr_emp_school(c.employee_id),c.date) then raise exception 'يوم الحضور مغلق؛ أعد فتحه أولًا'; end if;
   if not _approve and nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'سبب الرفض مطلوب'; end if;
