@@ -31,7 +31,7 @@ export function pickNavKey(path: string, entries: { key: NavKey; to: string; tab
 export const NAV_DESC: Partial<Record<NavKey, string>> = trLabels({
   collaboration: "مساحة مهنية للكادر لتبادل الخبرات ومواد المكتبة الرقمية.",
   family_requests: "طلبات أولياء الأمور المقدَّمة للمدرسة ومتابعة حالتها والرد عليها.",
-  signup_requests: "طلبات الانضمام إلى المنصة ومراجعتها واتخاذ القرار بشأنها.",
+  signup_requests: "طلبا�� الانضمام إلى المنصة ومراجعتها واتخاذ القرار بشأنها.",
   platform_notices: "إشعارات تصدرها المنصة للمجموعات والمستخدمين.",
   platform_subs: "اشتراكات المجموعات والأقسام المتاحة في كل باقة.",
   schools: "بيانات المدارس والفروع التابعة للمجموعة وحالتها.",

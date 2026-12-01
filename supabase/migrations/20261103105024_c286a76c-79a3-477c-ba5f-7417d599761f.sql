@@ -671,7 +671,7 @@ create or replace function public.pc_tasks(_org uuid) returns jsonb
 language plpgsql stable security definer set search_path=public as $$
 declare me uuid := auth.uid(); st pc_settings;
 begin
-  if not section_enabled(_org, 'finance') then raise exception 'القسم غير مفعّل' using errcode='42501'; end if;
+  if not section_enabled(_org, 'finance') then raise exception 'القسم غير مفع��ل' using errcode='42501'; end if;
   if perm_scope(_org, me, 'procurement', 'view') is null and not exists(select 1 from pc_requests where org_id=_org and to_holder=me and status='approved') then raise exception 'غير مصرح' using errcode='42501'; end if;
   st := _pc_settings(_org);
   return jsonb_build_object(

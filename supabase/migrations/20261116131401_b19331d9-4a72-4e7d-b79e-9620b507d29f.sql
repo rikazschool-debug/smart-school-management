@@ -187,7 +187,7 @@ END $$;
 
 CREATE OR REPLACE FUNCTION private.edu_access_view(_school uuid, _record uuid) RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=public AS $$
 BEGIN
-  IF NOT private._edu_counselor(_school) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
+  IF NOT private._edu_counselor(_school) THEN RAISE EXCEPTION 'غير مصر��' USING ERRCODE='42501'; END IF;
   IF _record IS NOT NULL AND NOT EXISTS(SELECT 1 FROM edu_records r WHERE r.id=_record AND r.school_id=_school) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
   RETURN coalesce((SELECT jsonb_agg(jsonb_build_object('action',l.action,'details',l.details,'created_at',l.created_at,'name',_adm_name(l.user_id)) ORDER BY l.created_at DESC)
     FROM (SELECT * FROM edu_access_log l WHERE l.school_id=_school AND ((_record IS NOT NULL AND l.record_id=_record) OR (_record IS NULL AND l.action='export')) ORDER BY l.created_at DESC LIMIT 200) l),'[]');

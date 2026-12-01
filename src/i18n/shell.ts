@@ -16,7 +16,7 @@ export const shellEn: Dict = {
   "المسح والبوابة والنداء": "Scan, gate & dismissal call", "الخروج والاستئذان": "Exit & permissions", "التكليفات": "Assignments", "المناوبات": "Duty rosters", "الاجتماعات": "Meetings",
   "المحادثات": "Chats", "المجموعات": "Groups", "التعاميم": "Circulars", "إدارة المجموعات": "Manage groups", "الملف الشخصي": "Profile", "الإشعارات": "Notifications",
   "الدعم والمساعدة": "Help & support", "المكالمات الهاتفية": "Phone calls", "العهد والمشتريات": "Custody & procurement", "لوحة المدرسة": "School dashboard", "حسابات الطلاب": "Student accounts",
-  "الموارد البشرية": "Human resources", "ملفي الوظيفي": "My employment file", "الأدوار والصلاحيات": "Roles & permissions", "بوابة النقل والصيانة": "Transport & maintenance portal",
+  "الموارد البشرية": "Human resources", "��لفي الوظيفي": "My employment file", "الأدوار والصلاحيات": "Roles & permissions", "بوابة النقل والصيانة": "Transport & maintenance portal",
   "النقل المدرسي": "School transport", "إدارة صيانة المباني": "Building maintenance", "إدارة تشغيل وصيانة الباصات": "Bus operations & maintenance", "طلبات القبول والتسجيل": "Admission requests",
   "مركز الأتمتة الذكية": "Smart automation center", "الوثائق والعقود": "Documents & contracts", "الخريطة المدرسية": "School map", "التدريب والتطوير": "Training & development",
   "الزيارات الصفية": "Classroom visits", "الزيارات": "Visits", "الصحة المدرسية": "School health", "الأنشطة والفعاليات": "Activities & events", "نظام التقييم الشامل": "Comprehensive evaluation",
@@ -126,7 +126,7 @@ export const shellEn: Dict = {
   "فشل رفع الملف؛ أعد المحاولة": "File upload failed; try again", "اكتمل رفع الملف": "File uploaded", "جارٍ رفع": "Uploading", "الرفع وحده لا يعني التسليم": "uploading alone does not mean submitting", "إلغاء الرفع": "Cancel upload",
   // crud / lists / pickers
   "— اختر —": "— Select —", "حقل": "Field", "مطلوب": "is required", "مطلوبة": "are required", "جارٍ الحفظ…": "Saving…", "حفظ": "Save", "تم الحفظ": "Saved", "تم الحذف": "Deleted",
-  "لا توجد سجل��ت مطابقة للتصدير": "No matching records to export", "صُدّر": "Exported", "سجل": "records", "معطل": "inactive",
+  "لا توجد سجلات مطابقة للتصدير": "No matching records to export", "صُدّر": "Exported", "سجل": "records", "معطل": "inactive",
   "لا توجد وسوم بعد — أضفها من صفحة المدارس (قاموس الوسوم)": "No tags yet. Add them from the Schools page (tag dictionary).", "تنزيل Excel": "Download Excel", "جارٍ التجهيز…": "Preparing…",
   "يفتح نافذة الطباعة في المتصفح": "Opens the browser print dialog", "طباعة": "Print", "إضافة": "Add", "ابحث في": "Search", "الوسم": "Tag", "الوسوم: لا توجد بعد": "Tags: none yet", "الوسم: الكل": "Tag: all",
   "الفلاتر": "Filters", "فلاتر": "Filters", "جارٍ التحديث…": "Refreshing…", "التحديد": "Selection", "جميع النتائج": "All results", "محدد": "selected", "تحديد هذه الصفحة": "Select this page",

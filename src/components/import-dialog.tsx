@@ -42,7 +42,7 @@ const SPEC: Record<ImportKind, { title: string; cols: Col[]; sample: string[] }>
 export function downloadTemplate(kind: ImportKind) {
   const s = SPEC[kind];
   const ws = XLSX.utils.aoa_to_sheet([s.cols.map((c) => c.h), s.sample]);
-  // text format on the data area (rows 2–1001) so IDs/phones keep leading zeros when typed in Excel
+  // text format on the data area (rows 2���1001) so IDs/phones keep leading zeros when typed in Excel
   for (let r = 1; r <= 1000; r++) s.cols.forEach((_, c) => { const a = XLSX.utils.encode_cell({ r, c }); ws[a] = ws[a] ?? { t: "s", v: "" }; ws[a].z = "@"; });
   ws["!ref"] = XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: 1000, c: s.cols.length - 1 } });
   ws["!cols"] = s.cols.map(() => ({ wch: 24 }));

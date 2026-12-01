@@ -126,7 +126,7 @@ Since the homework/tests simplification, term gradebooks are a read-only adminis
 | Action | Principal | Vice principal | Dept head | Teacher / other staff | Org owner | Student / Guardian |
 |---|---|---|---|---|---|---|
 | Duty posts, weekly cap, exemptions | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ |
-| Open/suggest/edit/publish weekly roster, substitute, cancel (reason) | ✔ | ✔ | ✘ | ✘ | ✘ | ✘ |
+| Open/suggest/edit/publish weekly roster, substitute, cancel (reason) | ✔ | ✔ | ✘ | ��� | ✘ | ✘ |
 | See draft roster | ✔ | ✔ | ✘ | ✘ | ✘ | ✘ |
 | See own published duties, acknowledge, document done/not done, request excuse/change | ✔ | ✔ | ✔ | ✔ | ✘ | ✘ |
 | Decide excuse/change requests | ✔ | ✔ | ✘ | ✘ | ✘ | ✘ |
@@ -163,7 +163,7 @@ Vice principals and supervisors are scoped individually: same role ≠ same acce
 | Capability | Org owner | Principal | Vice principal | Supervisor | Student affairs | Security (gate) | Others |
 |---|---|---|---|---|---|---|---|
 | Set vice scope (departments/teachers) and supervisor teachers (`set_staff_scope`, audited) | ✔ | ✔ own school | ✘ | ✘ | ✘ | ✘ | ✘ |
-| Academic setup writes (years, terms, stages, grades, sections, departments, subjects, courses, teachers, assignments, periods, rooms, loads, availability) | ✔ | ✔ | ✘ read only | ✘ | ✘ | ✘ | ��� |
+| Academic setup writes (years, terms, stages, grades, sections, departments, subjects, courses, teachers, assignments, periods, rooms, loads, availability) | ✔ | ✔ | ✘ read only | ✘ | ✘ | ✘ | ✘ |
 | Timetable setup/generate/edit/publish/revise | ✔ | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ |
 | Published timetable view | school | school | scope teachers only | assigned teachers | school | ✘ | own (unchanged) |
 | Daily substitutes (absence, assign, cancel) | ✔ | ✔ | ✔ unchanged | ✘ | ✘ | ✘ | ✘ |
@@ -696,7 +696,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 - من يملك نطاق المقياس (المالك، مدير الفرع، مشرف بإسناد ساري): ينشئ الإجراء من نتيجة المقياس، ويختار الطلاب من مستهدفيه فقط، ويربطه بخطط يملك قراءتها.
 - مدير الفرع أو المالك: يعتمد أو يعيد بسبب؛ لا يعتمد إجراءً كتبه أو هو المسؤول عن تنفيذه.
 - المسؤول عن التنفيذ (من مجموعة الخادم: مدير، مشرف مسند، معلم المقرر): يبدأ التنفيذ ويسجل المتابعة وينهيه؛ لا يقيس أثر إجرائه.
-- قياس الأثر: من يملك النطاق وليس المسؤول، مقابل قياس ��احق من المادة والفرع نفسيهما؛ غير القابل للمقارنة يُسجل «غير قابل للمقارنة» فقط.
+- قياس الأثر: من يملك النطاق وليس المسؤول، مقابل قياس لاحق من المادة والفرع نفسيهما؛ غير القابل للمقارنة يُسجل «غير قابل للمقارنة» فقط.
 - معلم المقرر: يقرأ إجراءات مقرره (عدا المسودات) وطلابها؛ معلم آخر ومدير فرع آخر ومشرف بلا إسناد: مرفوضون.
 
 ## الإشراف التربوي — المرحلة 5: الموارد والنشرات (2026-11-17)

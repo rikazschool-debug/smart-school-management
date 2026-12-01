@@ -2,7 +2,7 @@ CREATE OR REPLACE FUNCTION public.pc_branch_overview(_org uuid)
 RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path TO 'public' AS $f$
 declare me uuid := auth.uid(); sc text := perm_scope(_org, me, 'procurement', 'view');
 begin
-  if sc is null or sc not in ('branch','org') then raise exception 'غير مصرح' using errcode='42501'; end if;
+  if sc is null or sc not in ('branch','org') then raise exception 'غير مص��ح' using errcode='42501'; end if;
   return coalesce((select jsonb_agg(row_to_json(t) order by t.name) from (
     select s.id, s.name,
       (select count(*) from pc_requests r where r.school_id=s.id and r.kind='need' and r.status in ('submitted','awaiting_assignment','in_progress')) needs_open,

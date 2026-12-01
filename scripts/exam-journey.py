@@ -25,7 +25,7 @@ async def main():
         for phone in (False, True):
             tag = "phone" if phone else "desktop"
             t = await page_for(br, "t1", phone); x = await open_hw(t, F["hw_bubble"], "تصحيح بالتصوير"); await t.screenshot(path=SH + f"teacher_bubble_{tag}.png")
-            check(f"[{tag}] teacher sees bubble test with model selector, print and photo grading", "اختبار تظليل" in x and "تصحيح بالتصوير" in x and await t.locator("select[aria-label='النموذج ��لطباعة والتصحيح'] option").count() == 2, x[:400])
+            check(f"[{tag}] teacher sees bubble test with model selector, print and photo grading", "اختبار تظليل" in x and "تصحيح بالتصوير" in x and await t.locator("select[aria-label='النموذج للطباعة والتصحيح'] option").count() == 2, x[:400])
             x = await open_hw(t, F["hw_online"], "سارة المستهدفة"); await t.screenshot(path=SH + f"teacher_online_{tag}.png")
             check(f"[{tag}] teacher results list shows the targeted student only", "سارة المستهدفة" in x and "ليان غير المستهدفة" not in x, x[:400])
             s = await page_for(br, "s1", phone); x = await open_hw(s, F["hw_online"], "الدرجة: 5 من 5"); await s.get_by_text("سلّمت هذا الاختبار").first.wait_for(timeout=20000); x = await body(s); await s.screenshot(path=SH + f"student_result_{tag}.png")

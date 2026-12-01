@@ -659,7 +659,7 @@ const ar: Dict = {
   "ws26.guidance_plans.641": " · الجلسة القادمة {p0}",
   "ws26.guidance_plans.642": "مراجعة متأخرة",
   "ws26.guidance_plans.643": "تحقق {p0} من {p1} أهداف",
-  "ws26.guidance_plans.644": "بلا متابعة",
+  "ws26.guidance_plans.644": "بلا مت��بعة",
   "ws26.guidance_case_model.645": "إحالة معلم",
   "ws26.guidance_case_model.646": "ملاحظة الموجّه",
   "ws26.guidance_case_model.647": "طلب ولي الأمر",

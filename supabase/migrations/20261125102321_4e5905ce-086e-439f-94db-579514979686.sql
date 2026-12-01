@@ -62,7 +62,7 @@ begin
       end if;
       if length(coalesce(_body->>'bus_location', '')) > 200 then return _api_err(422, 'invalid_field', 'bus_location أطول من المسموح'); end if;
     else
-      if length(btrim(coalesce(_body->>'place', ''))) not between 2 and 200 then return _api_err(422, 'invalid_field', 'place: من 2 إ��ى 200 حرف'); end if;
+      if length(btrim(coalesce(_body->>'place', ''))) not between 2 and 200 then return _api_err(422, 'invalid_field', 'place: من 2 إلى 200 حرف'); end if;
       if length(coalesce(_body->>'building', '')) > 80 or length(coalesce(_body->>'floor', '')) > 40 then return _api_err(422, 'invalid_field', 'أحد الحقول أطول من المسموح'); end if;
     end if;
     pl := jsonb_strip_nulls(jsonb_build_object('title', ttl, 'description', dsc, 'priority', pri, 'category_id', mc.id, 'subcategory_id', ms.id,

@@ -272,7 +272,7 @@ declare c record; pol record; blk text; fid uuid := gen_random_uuid(); path text
   select * into c from conversations where conversations.id=_conv;
   blk := conv_send_block(_conv);
   if blk is not null then raise exception '%', blk; end if;
-  if not c.allow_attachments then raise exception 'المرفقات غير مسموحة في هذه المحادثة'; end if;
+  if not c.allow_attachments then raise exception 'المرفقات غير مسمو��ة في هذه المحادثة'; end if;
   -- cross-branch groups: the file is owned by the uploader's own branch in the same organization and follows that branch's file policy
   sch := coalesce(c.school_id, (select m.school_id from memberships m where m.user_id=auth.uid() and m.is_active and m.org_id=c.org_id and m.school_id is not null order by m.created_at limit 1));
   if sch is null then raise exception 'لا يوجد فرع سارٍ لك في هذه المؤسسة لحفظ المرفق'; end if;

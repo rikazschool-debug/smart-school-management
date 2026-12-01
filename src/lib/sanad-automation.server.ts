@@ -93,7 +93,7 @@ export async function buildAutomationDraft(sb: SupabaseClient, orgId: string, te
 رموز المستلمين المسموحة لهذا الحدث فقط (في recipients): ${JSON.stringify(((r.recipients ?? []) as Any[]).filter((x) => ((allEvents.find((e) => e.code === ev.code)?.recipients ?? []) as string[]).includes(x.code)).map((x) => ({ code: x.code, label: x.label })))}
 بديل للمستلمين: "groups":[{"by":"role","role":"principal|vice_principal|student_affairs|counselor|teacher"}] عند الحاجة لدور غير موجود في القائمة.
 العوامل: ${JSON.stringify(((r.operators ?? []) as Any[]).map((o) => o.code))}`;
-  const sys2 = `أنت «سند». حوّل طلب المستخدم إلى مسودة قاعدة أتمتة للمراجعة فقط (لن تُحفظ أو تُفعّل تلقائيًا).
+  const sys2 = `أنت «سند». حوّل طلب المستخدم إلى مسودة قاع��ة أتمتة للمراجعة فقط (لن تُحفظ أو تُفعّل تلقائيًا).
 ${GRAMMAR}
 ${ctx}
 أعد JSON: {"name":"اسم عربي 3..80 حرفًا","description":"وصف قصير","def":{...},"summary":"شرح عربي مختصر بنقاط يبدأ كل سطر بـ - لما ستفعله القاعدة","questions":["معلومات ناقصة ومؤثرة فقط"]}`;
