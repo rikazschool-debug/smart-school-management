@@ -82,7 +82,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   homework: { to: "/app/homework", label: "مذكرة الواجبات", icon: ClipboardList },
   tests: { to: "/app/tests", label: "الاختبارات", icon: ClipboardCheck },
   student_guidance: { to: "/app/student-guidance", label: "التوجيه الطلابي", icon: UsersRound },
-  gifted_care: { to: "/app/gifted-care", label: "رعاية الموهوبين", icon: Award },
+  gifted_care: { to: "/app/gifted-care", label: "رعاية المو��وبين", icon: Award },
   remedial_plans: { to: "/app/remedial-plans", label: "الخطط العلاجية", icon: BookOpen },
   supervision: { to: "/app/supervision", label: "الإشراف التربوي", icon: ClipboardList },
   grades: { to: "/app/grades", label: "أرشيف الدرجات الفصلية", icon: Award },

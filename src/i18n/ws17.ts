@@ -1019,7 +1019,7 @@ const ar: Dict = {
   "hr.lt.th.employee": "الموظف",
   "hr.lt.th.issued": "تاريخ الإصدار",
   "hr.lt.th.no": "الرقم الوظيفي",
-  "hr.lt.th.ref": "الرقم المرجعي",
+  "hr.lt.th.ref": "ا��رقم المرجعي",
   "hr.lt.th.requested": "تاريخ الطلب",
   "hr.lt.th.school": "المدرسة",
   "hr.lt.th.status": "الحالة",

@@ -1001,7 +1001,7 @@ const ar: Dict = {
   "ws26.health_health_file.983": "سجّله:",
   "ws26.homework_list.984": "واجبات مقرراتك: الإعداد والنشر والتصحيح.",
   "ws26.homework_list.985": "متابعة الواجبات ضمن نطاق صلاحيتك (اطلاع فقط).",
-  "ws26.homework_list.986": "واجب جديد",
+  "ws26.homework_list.986": "و��جب جديد",
   "ws26.homework_list.987": "بحث بالعنوان",
   "ws26.homework_list.988": "كل المقررات",
   "ws26.homework_list.989": "مسح الفلاتر",

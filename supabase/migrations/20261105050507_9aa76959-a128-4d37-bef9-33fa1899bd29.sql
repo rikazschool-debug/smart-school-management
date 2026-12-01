@@ -376,7 +376,7 @@ begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into l from hr_letters where id=_id for update;
   if not found or not _hr_l_ok(l.employee_id,'issue') or _hr_l_self(l.employee_id) then raise exception 'غير موجود أو غير مصرح'; end if;
-  if l.status <> 'issued' then raise exception 'إعادة الإصدار للخ��ابات الصادرة فقط'; end if;
+  if l.status <> 'issued' then raise exception 'إعادة الإصدار للخطابات الصادرة فقط'; end if;
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر سبب التصحيح أو إعادة الإصدار'; end if;
   if exists(select 1 from hr_letters where parent_id=_id and status in ('requested','approved','returned')) then raise exception 'يوجد تصحيح مفتوح لهذا الخطاب'; end if;
   nid := _hr_l_new(l.org_id, l.employee_id, l.template_id, l.purpose, l.addressee, _id);

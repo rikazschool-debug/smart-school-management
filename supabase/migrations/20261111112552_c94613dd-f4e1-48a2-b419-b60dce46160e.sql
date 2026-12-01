@@ -19,7 +19,7 @@ info(k, l, p, r, ch) as (values
 kids(k, ch) as (values
  ('attendance', jsonb_build_array('حضور اليوم','حضور الحصص','السجلات','المتابعة','البطاقات','المقارنة','الإعدادات')),
  ('gate', jsonb_build_array('محطة المسح والبوابة','الخروج والاستئذان','النداء')),
- ('bt_classroom', jsonb_build_array('الفصول ال��قمية','الحصص الافتراضية')),
+ ('bt_classroom', jsonb_build_array('الفصول الرقمية','الحصص الافتراضية')),
  ('bt_my_employment', jsonb_build_array('ملفي الوظيفي','طلباتي ومستنداتي')),
  ('people', jsonb_build_array('قاموس الوسوم — للمجموعة','إسناد الوسوم','بطاقة الشخص والملاحظات'))
 )
