@@ -87,7 +87,7 @@ create or replace function public._stage_student_password(_student uuid, _uid uu
 returns void language plpgsql security definer set search_path=public as $$
 declare s record; mid uuid; was boolean; org uuid; begin
   select * into s from students where id=_student;
-  if s is null then raise exception 'الطالب غير موج��د'; end if;
+  if s is null then raise exception 'الطالب غير موجود'; end if;
   if s.user_id is not null and s.user_id <> _uid then raise exception 'الطالب مرتبط بحساب آخر'; end if;
   select org_id into org from schools where id=s.school_id;
   select id, is_active into mid, was from memberships where user_id=_uid and school_id=s.school_id and role='student';

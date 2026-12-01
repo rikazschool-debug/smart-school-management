@@ -35,7 +35,7 @@ async def main():
         await host.goto(ROOM); await host.wait_for_timeout(3000)
         await (host.get_by_role("button", name="بدء الاجتماع") if await host.get_by_role("button", name="بدء الاجتماع").count() else host.get_by_role("button", name="انضمام")).click()
         await host.wait_for_timeout(4000); await host.screenshot(path=str(SH / "r0c.png"))
-        if await host.get_by_role("button", name="انضمام").count(): await host.get_by_role("button", name="انضم��م").click()
+        if await host.get_by_role("button", name="انضمام").count(): await host.get_by_role("button", name="انضمام").click()
         await host.wait_for_timeout(8000); await host.screenshot(path=str(SH / "r0d.png")); print("host errs", host._errs, flush=True)
         await host.get_by_role("button", name="مغادرة").wait_for(timeout=30000)
         for p in (pr, t):

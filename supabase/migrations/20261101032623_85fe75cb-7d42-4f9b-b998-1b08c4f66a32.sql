@@ -815,7 +815,7 @@ create or replace function public.ack_circular(_id uuid) returns integer languag
 declare c record; r record; begin
   select * into c from circulars where id=_id;
   select * into r from circular_recipients where circular_id=_id and user_id=auth.uid();
-  if c is null or r is null or not can_read_circular(_id) then raise exception 'ل��ت ضمن مستلمي هذا التعميم'; end if;
+  if c is null or r is null or not can_read_circular(_id) then raise exception 'لست ضمن مستلمي هذا التعميم'; end if;
   if c.status<>'published' then raise exception 'التعميم غير منشور'; end if;
   if r.ack_required_version is null then raise exception 'هذا التعميم لا يتطلب إقرارًا'; end if;
   insert into circular_acks(circular_id, user_id, version) values (_id, auth.uid(), c.version) on conflict do nothing;

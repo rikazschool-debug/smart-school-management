@@ -81,7 +81,7 @@ Updated: 2026-11-01.
 
 ## 2026-11-15 — Ready academic subject choices (prompt-375)
 - Added the exact supplied kindergarten, primary and middle-school subject lists as reusable presets; lower-primary computer enrichment and third-middle critical thinking retain their exact distinctions. No secondary-school subjects were invented.
-- The existing «المواد» create dialog now offers stage → grade/level ��� subject selectors, filling the name without manual typing. Existing manual add/edit, department/code fields, school scope and RLS save path remain unchanged. No automatic inserts, course creation, record updates, migrations, accounts, provider calls or publishing.
+- The existing «المواد» create dialog now offers stage → grade/level → subject selectors, filling the name without manual typing. Existing manual add/edit, department/code fields, school scope and RLS save path remain unchanged. No automatic inserts, course creation, record updates, migrations, accounts, provider calls or publishing.
 - Authenticated hosted creation cannot be verified with external unmanaged Supabase; isolated selector and exact-list tests are recorded separately from that missing acceptance.
 - Verification: 22 tests passed across exact subject lists (13), selector interaction (1), existing form interactions (3), and academic permissions (5). Latest preview build OK at 12:06:26 UTC. Root AGENTS.md remains over its size budget; the focused form architecture rule is recorded in src/components/AGENTS.md.
 
@@ -720,7 +720,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - Abandoned document draft files (org_doc_pending) now removed by run_file_cleanup after 24h: od-cleanup-e2e 6/6.
 - Owner notifications card renamed «إدارة الإشعارات», meetings link moved to «إدارة المدارس»; old /app/hub?tab=meetings opens /app/admin/meetings.
 - Acceptance: batch1-journey 13/13 (owner/principal/teacher, desktop+phone), gv-journey 8/8, gv-e2e 45/45, od-e2e 20/20, support-cleanup-e2e 7/7, vitest 92/92.
-- 2026-11-07 زيارات أولياء الأمور: انقضاء المواعيد، ساعات قابلة للضبط بلا حد 1 ظهرًا، تحديث فوري؛ gv-e2e 45/45، gv-live-e2e 8/8 (مالك ع��ر مدرستين، عزل المدير).
+- 2026-11-07 زيارات أولياء الأمور: انقضاء المواعيد، ساعات قابلة للضبط بلا حد 1 ظهرًا، تحديث فوري؛ gv-e2e 45/45، gv-live-e2e 8/8 (مالك عبر مدرستين، عزل المدير).
 
 ## B2.2 ID sign-in (Nov 7 2026, staging)
 - Server (scripts/idl-e2e.ts): 22/22 — code wrong/expired/reused/locked, cooldown, 3-per-15-min, missing/conflicting mobile, unknown ID, staff+guardian one account, existing-account token (no new user, single use), student match/mismatch/lockout, other-student read blocked, anon/auth lockdown.
@@ -918,7 +918,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 ## Nov 10 2026 — التقويم الموحّد داخل الفعاليات
 - أُزيل «تقويمي» من القوائم؛ /app/admin/calendar يحوّل إلى «الفعاليات ← الملخص والتقويم». يجمع التقويم الفعاليات (حسب صلاحيات evt_*) مع تكليفات/قرارات/مناوبات/اجتماعات المستخدم نفسه (adm_calendar)، دون تكرار. الكادر بلا صلاحيات فعاليات يرى تبويب الملخص بعناصره الشخصية فقط؛ ولي الأمر والطالب دون تغيير. تحقق المتصفح: معلم، ممرض، مدير، ولي أمر.
 
-## Nov 10 2026 — تعديل بيانات الطلاب وأول��اء الأمور والكادر
+## Nov 10 2026 — تعديل بيانات الطلاب وأولياء الأمور والكادر
 - لا يعدّل أحد بيانات الطلاب أو أولياء الأمور أو الكادر غير مالك المجموعة، أو من يمنحه المالك «تعديل» في شجرة الصلاحيات (people_family.edit / people_staff.edit). أُزيل التعديل الافتراضي عن شؤون الطلاب (القاعدة الأساسية + قالب «شؤون الطلاب»)؛ يبقى العرض. الاختبار: staff-dir-e2e 24/24، accounts-e2e 23/23 (يمنح الصلاحية صراحة).
 
 ## Nov 10 2026 — تعديل بيانات الطلاب وأولياء الأمور والكادر
@@ -1082,12 +1082,12 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## prompt-389 — menu tidy + report builder (2026-11-15)
 - Sidebar: single-entry groups with the same name (الأنشطة والفعاليات) and «الرئيسية» render their links directly; main group headings larger/bold. Presentation only.
-- Admissions sub-menu/tabs: «الطلاب الحاليون» removed (students stay under their own page); remaining: طلبات القبول، طلبات ولي الأمر، الإعدا��ات والربط.
+- Admissions sub-menu/tabs: «الطلاب الحاليون» removed (students stay under their own page); remaining: طلبات القبول، طلبات ولي الأمر، الإعدادات والربط.
 - New /app/reports «منشئ التقارير» (nav key reports: owner, principal, vice, student affairs): report type + from/to period + summary/detail, PDF/Excel/print via src/lib/export.ts. Reads only through the RLS client, so each user sees only permitted rows. Test: src/test/report-builder.test.ts.
 
 ## 2026-11-15 — Report builder: more report types (prompt-390)
 - Report types are grouped by section (الطلاب، الحضور والغياب، المعلمون والجدول، الشؤون التعليمية، التواصل، إدارة المدرسة، الموارد والخدمات).
-- New: إشغال الشعب، المفوّضون بالاستلام، طلبات أولياء الأمور، طلبات القبول (ad_list)، تصحيح الحضور، الاستئذان والاستلام، حركة البوابة، غياب المعلمين، حصص الانتظار، إسناد المواد، الزيارات الصفية (cv_list)، تسليمات الواجبات، منشورات الفصول، التعاميم، التكليفات والطلبات الإدارية (adm_*_list)، صيانة المدارس/الباصات (mt_list)، المشتريات والعهد (pc_request_list)، تذاكر الدعم (support_list).
+- New: إشغال الشعب، المفوّضون بالاستلام، طلبات أولياء الأمور، طلبات القبول (ad_list)، تصحيح الحضور، الاستئذان والاستلام، حركة البوابة، غياب المعلمين، حصص الان��ظار، إسناد المواد، الزيارات الصفية (cv_list)، تسليمات الواجبات، منشورات الفصول، التعاميم، التكليفات والطلبات الإدارية (adm_*_list)، صيانة المدارس/الباصات (mt_list)، المشتريات والعهد (pc_request_list)، تذاكر الدعم (support_list).
 - Protected sections are read only through their own list RPCs, so each person sees only what that section already allows; a refusal shows «لا تملك صلاحية عرض بيانات هذا القسم». No new SQL.
 - Evidence: typecheck clean; report-builder tests 3/3; all direct selects validated against the test DB. Not covered yet: health, HR.
 
@@ -1473,7 +1473,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - غير مغلق: evaluation-e2e #25 وevt-closure #24/#26؛ 3 مجموعات اختبار موقوفة بسجل مالي محمي.
 
 ## 2026-11-30 — إغلاق المرحلة 9 للأتمتة (قاعدة الاختبار rikaz2027 فقط)
-- القرارات المعتمدة: المشغّل كل دقيقة؛ الإيقاف الطارئ ��لغي المنتظر مع السبب؛ «مستبدلة» لرسالة فعالية حلّت محلها أحدث للطلب نفسه؛ تأجيل المراجعة الأمنية وصلاحيات التقييم.
+- القرارات المعتمدة: المشغّل كل دقيقة؛ الإيقاف الطارئ يلغي المنتظر مع السبب؛ «مستبدلة» لرسالة فعالية حلّت محلها أحدث للطلب نفسه؛ تأجيل المراجعة الأمنية وصلاحيات التقييم.
 - حذف أتمتة D وE و4ب ثم مجموعة «اختبار المالية» المتبقية: نسختان احتياطيتان جديدتان استُعيدتا معزولتين (474 جدولًا، 834 علاقة)، ثم معاملة واحدة لكل حذف بالإجراء المعتمد. النتيجة: مجموعتان و6 مدارس، 11,913 صفًا محميًا بلا فرق.
 - إصلاح: publish_timetable يعيد فحص تعارض المناوبات بعد تبديل الجدول المعتمد (admin2 D7، timetable 31/31).
 - أدلة: السيناريو 10 من الواجهة 6/6، سند كاملًا 10/10، admin 51، admin2 45، admin-gaps 6، supervision 91، homework 37، homework2 25، hw-closure 30، lesson-att 40، evt 75، evt-forms 38، evt-closure 43، attendance 106، rls 96، comm 95، people 30، perm7 20، student-finance 32، hr 25، maint 32، pc 31/32 (مؤجل أمنيًا).

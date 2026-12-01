@@ -68,7 +68,7 @@ async def main():
         await page.get_by_role('button',name='إعادة التحقق (إذا / وإلا)',exact=True).click()
         await condition(panel)
         await page.get_by_role('button',name='تذكير',exact=True).click()
-        await panel.get_by_role('checkbox',name='ولي الأمر',exact=True).check()
+        await panel.get_by_role('checkbox',name='ولي ا��أمر',exact=True).check()
         await field(panel,page,'عنوان الإشعار','input').fill('تذكير {{student_name}} — {{overdue}} ريال')
         await page.locator('.react-flow__node').filter(has=page.get_by_text('إعادة التحقق (إذا / وإلا)',exact=True)).click()
         await page.get_by_role('button',name='إنهاء المسار',exact=True).click()
@@ -106,7 +106,7 @@ async def main():
         cp=await browser.new_context(locale='ar'); p=await cp.new_page()
         p.on('pageerror',lambda e:errors.append(str(e)))
         await sign_in(p,B,F['principal'],F['password'],f'/app/auto-reports/{F["document"]}')
-        await p.get_by_text('ال��لف��ت المحفوظة على الخادم:',exact=True).wait_for(timeout=30000)
+        await p.get_by_text('الملفات المحفوظة على الخادم:',exact=True).wait_for(timeout=30000)
         check('principal opens only the shared document', await p.get_by_text('يرجى البدء بإجراءات التجديد.',exact=False).count()>0)
         async with p.expect_popup() as new:
             await p.get_by_role('button',name='PDF',exact=True).click()

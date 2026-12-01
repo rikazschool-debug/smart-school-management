@@ -227,7 +227,7 @@ end $$;
 create or replace function public.start_timetable_revision(_id uuid) returns uuid language plpgsql security definer set search_path=public as $$
 declare t record; nid uuid; begin
   select * into t from timetables where id=_id;
-  if t is null or not can_manage_school(t.school_id) then raise exception 'غير مصر��'; end if;
+  if t is null or not can_manage_school(t.school_id) then raise exception 'غير مصرح'; end if;
   if t.status <> 'published' then raise exception 'النسخ يكون من جدول منشور'; end if;
   select id into nid from timetables where based_on=_id and status='draft' limit 1;
   if nid is not null then return nid; end if;

@@ -83,13 +83,13 @@ begin
   end if;
   c := _wa_conv_ok(_conv);
   if not _wa_act_ok(c, case _kind when 'template' then 'send_template' else 'run_bot' end) then
-    raise exception '%', case _kind when 'template' then 'لا تملك صلاحية «إرسال قوالب واتساب» لهذه المحادثة' else 'لا تملك صلاحية «تشغيل بوت واتساب» لهذه المحادثة' end using errcode='42501'; end if;
+    raise exception '%', case _kind when 'template' then 'لا تملك صلاحية «إرسال قوالب واتساب» لهذه المحادثة' else 'لا تملك صلاحية ��تشغيل بوت واتساب» لهذه المحادثة' end using errcode='42501'; end if;
   perform 1 from wa_conversations where id=c.id for update;
   if exists(select 1 from wa_actions where conversation_id=c.id and kind=_kind and status in ('pending','unknown') and created_at > now() - interval '10 minutes') then
     raise exception '%', case _kind when 'template' then 'يوجد إرسال قالب لم تتأكد نتيجته بعد؛ راجع المحادثة قبل الإعادة' else 'يوجد تشغيل بوت لم تتأكد نتيجته بعد؛ راجع المحادثة قبل الإعادة' end; end if;
   fp := md5(_kind || '|' || _ref || '|' || p::text);
   if _kind = 'template' and exists(select 1 from wa_actions where conversation_id=c.id and fingerprint=fp and status='accepted' and created_at > now() - interval '10 minutes') then
-    raise exception 'أُرسل هذا ا��قالب بالقيم نفسها لهذه المحادثة قبل أقل من 10 دقائق'; end if;
+    raise exception 'أُرسل هذا القالب بالقيم نفسها لهذه المحادثة قبل أقل من 10 دقائق'; end if;
   if _kind = 'bot' and exists(select 1 from wa_actions where conversation_id=c.id and kind='bot' and status='accepted' and created_at > now() - interval '5 minutes') then
     raise exception 'شُغّل بوت على هذه المحادثة قبل أقل من 5 دقائق'; end if;
   insert into wa_actions(org_id, conversation_id, actor, client_key, kind, ref, ref_label, params, fingerprint, before)

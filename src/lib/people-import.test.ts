@@ -102,7 +102,7 @@ describe("validation rules (import and single add)", () => {
     const before = validate("students", [row], l2)[0]!;
     expect(before.section).toBeUndefined(); expect(before.unmatchedSection?.key).toBe("الاول|2"); expect(before.errors.join()).toMatch(/اختر الشعبة/);
     const after = validate("students", [row], { ...l2, sectionChoice: new Map([["الاول|2", "SB"]]) })[0]!;
-    expect(after.section?.id).toBe("SB"); expect(after.errors).toEqual([]); expect(after.notes.join()).toMatch(/باختيارك/);
+    expect(after.section?.id).toBe("SB"); expect(after.errors).toEqual([]); expect(after.notes.join()).toMatch(/باخ��يا��ك/);
   });
   it("Hijri conversion is shown in the row note with both dates", () => {
     const r = validate("students", [raw({ full_name: "أ", national_id: "1000000022", birth_date: "1436/05/10" })], empty)[0]!;

@@ -19,7 +19,7 @@ const DAYS = ["السبت", "الأحد", "الاثنين", "الثلاثاء", 
 export const satWeekStart = (d: string) => addDays(d, -((new Date(d + "T00:00:00Z").getUTCDay() + 1) % 7));
 const dayNum = (d: string) => Number(d.slice(8, 10));
 
-/** Weekly view of the same calendar as «الأنشطة والفعاليات ← تقويم الأنشطة»: event sessions (evt_calendar)
+/** Weekly view of the same calendar as «الأنشطة ��الفعاليات ← تقويم الأنشطة»: event sessions (evt_calendar)
  *  + the viewer's administrative items (adm_calendar); both server-filtered per user. */
 export function WeekCalendar({ org, school }: { org: string | null; school: string }) { const t = useT();
   const today = riyadhToday();

@@ -64,7 +64,7 @@ async def main():
         except Exception: n = 0
         chk("Q8 scope 'mine' exports none for principal", n == 0, n)
         await p.locator("select[aria-label='النطاق']").select_option("all"); await p.get_by_label("بحث في الطلبات").fill("وكيل"); await p.wait_for_timeout(2500)
-        n = len([r for r in rows(await dl(p, "Excel", D + "req-q.xlsx")) if r and r[0] == "نموذج تصدير"])
+        n = len([r for r in rows(await dl(p, "Excel", D + "req-q.xlsx")) if r and r[0] == "نم��ذج تصدير"])
         chk("Q9 search applied (20 by vice principal)", n == 20, n)
         await p.get_by_label("بحث في الطلبات").fill(""); await p.wait_for_timeout(2000)
         await dl(p, "تنزيل PDF", D + "req.pdf")
