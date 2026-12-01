@@ -236,7 +236,7 @@ BEGIN
   -- Cascades update other records belonging to this SAME user; they never
   -- recurse into another identity. A mismatch still fails closed.
   IF pg_trigger_depth()>1 THEN
-    IF target IS DISTINCT FROM current_phone THEN RAISE EXCEPTION 'تعارض في مزامنة الجوال'; END IF;
+    IF target IS DISTINCT FROM current_phone THEN RAISE EXCEPTION 'تعارض في مز��منة الجوال'; END IF;
     RETURN NEW;
   END IF;
   IF current_phone IS DISTINCT FROM previous AND current_phone IS DISTINCT FROM target THEN

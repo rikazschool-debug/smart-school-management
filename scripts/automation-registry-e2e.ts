@@ -34,7 +34,7 @@ try {
   const owner = await user("owner"), pr = await user("pr"), t1 = await user("t1"), ownerB = await user("ownerb");
   const org = (await owner.c.rpc("create_organization", { _org_name: "دليل الأتمتة", _school_name: "فرع" })).data; orgs.push(org);
   const S = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(S);
-  const orgB = (await ownerB.c.rpc("create_organization", { _org_name: "أخرى", _school_name: "فرع" })).data; orgs.push(orgB);
+  const orgB = (await ownerB.c.rpc("create_organization", { _org_name: "أخرى", _school_name: "��رع" })).data; orgs.push(orgB);
   tr.addSchool((await ownerB.c.from("schools").select("id").eq("org_id", orgB).single()).data!.id);
   for (const [u, r] of [[pr, "principal"], [t1, "teacher"]] as any[]) await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: S, role: r });
   const reg = await owner.c.rpc("au_registry", { _org: org }); const R = reg.data as any;

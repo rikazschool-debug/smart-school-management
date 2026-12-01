@@ -54,7 +54,7 @@ begin
   if _duration is null or _duration < 5 or _duration > 600 then raise exception 'المدة بين 5 و600 دقيقة'; end if;
   if _starts is null then raise exception 'حدد موعد الحصة'; end if;
   if _id is null then
-    if _starts < now() - interval '5 minutes' then raise exception 'الموع�� في الماضي'; end if;
+    if _starts < now() - interval '5 minutes' then raise exception 'الموعد في الماضي'; end if;
     insert into adm_meetings(school_id, title, organizer, starts_at, duration_min, mode, status, needs_rsvp, privacy, course_id, sent_at)
       values (c.school_id, left(t, 200), _teacher, _starts, _duration, 'virtual', 'scheduled', false, 'restricted', _course, now()) returning id into mid;
   else

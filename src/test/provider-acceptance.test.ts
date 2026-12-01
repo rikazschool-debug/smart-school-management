@@ -210,7 +210,7 @@ describe.skipIf(!enabled)(
       const result: any = await (askSanad as any)({
         data: {
           schoolId: f.schoolB,
-          roleLabel: "مالك مجموعة اختبار معزولة",
+          roleLabel: "مالك مج��وعة اختبار معزولة",
           messages: [
             { role: "user", text: "كيف أستخدم شاشة المدارس في ركاز؟" },
           ],

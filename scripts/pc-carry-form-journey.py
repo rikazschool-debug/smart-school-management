@@ -58,7 +58,7 @@ async def main():
         await o.get_by_label(re.compile(r"^رقم.* 1$")).first.fill("INV-77")
         await o.get_by_label(re.compile(r"^البيان 1$")).fill("أحبار طابعة")
         await o.get_by_label(re.compile(r"^المبلغ 1$")).fill("50")
-        await o.get_by_label(re.compile(r"^رقم أمر العم�� 1$")).fill("WO-55")
+        await o.get_by_label(re.compile(r"^رقم أمر العمل 1$")).fill("WO-55")
         await o.screenshot(path=str(S/"7_grid.png"))
         await o.get_by_role("button",name="حفظ",exact=True).click(); await o.wait_for_timeout(3500)
         await go(o,"/app/procurement?tab=invoices"); await o.get_by_text("مورد النموذج").first.click(); await o.wait_for_timeout(2500)

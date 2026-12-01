@@ -37,7 +37,7 @@ declare nm text; a jsonb:=coalesce(new.after_data,'{}'); b jsonb:=coalesce(new.b
  if t is not null then perform _sf_notify_guardians(new.student_id,new.school_id,t,m,k); end if;
  -- Administration: system failures and adjustments/cancellations made by someone else.
  if new.action='auto_create_failed' then
-  perform _sf_owners_notify(new.school_id,null,'تعذر إنشاء رسوم طالب','ت��ذر إنشاء رسوم الطالب '||nm||' تلقائيًا عند التسكين. راجع «طلاب بانتظار إنشاء الرسوم».','sf_fail:'||new.student_id||':'||_sf_today());
+  perform _sf_owners_notify(new.school_id,null,'تعذر إنشاء رسوم طالب','تعذر إنشاء رسوم الطالب '||nm||' تلقائيًا عند التسكين. راجع «طلاب بانتظار إنشاء الرسوم».','sf_fail:'||new.student_id||':'||_sf_today());
  elsif new.action in ('collection_reverse','discount_edit','discount_remove','transport_edit','transport_exempt','transport_cancel') then
   perform _sf_owners_notify(new.school_id,new.actor,case when new.action='collection_reverse' then 'إلغاء دفعة' else 'تسوية مالية' end,
    'عملية «'||case new.action when 'collection_reverse' then 'إلغاء دفعة' when 'discount_edit' then 'تعديل خصم' when 'discount_remove' then 'إلغاء خصم' when 'transport_edit' then 'تعديل رسوم النقل' when 'transport_exempt' then 'إعفاء من النقل' else 'إلغاء النقل' end||'» للطالب '||nm||coalesce(' — السبب: '||new.reason,'')||'.','sf_adm:'||new.id);

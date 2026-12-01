@@ -92,7 +92,7 @@ try {
   const del = await admin.from("hr_document_versions").delete().eq("id", V1); check("versions never deleted", !!del.error, del);
 
   const mg = await mate.c.rpc("hr_doc_get", { _id: D }); check("colleague cannot open document by id", has(mg, "غير مصرح"), mg.error);
-  const mf = await mate.c.rpc("hr_doc_file", { _version: r3.data.version_id }); check("colleague cannot get file", has(mf, "غير ��صرح"), mf.error);
+  const mf = await mate.c.rpc("hr_doc_file", { _version: r3.data.version_id }); check("colleague cannot get file", has(mf, "غير مصرح"), mf.error);
   const path = (await admin.from("files").select("storage_path").eq("source_id", r3.data.version_id).single()).data!.storage_path;
   const ms = await mate.c.storage.from("rikaz-files").createSignedUrl(path, 60); check("storage refuses colleague signed URL", !!ms.error, ms.data);
   const es = await emp.c.storage.from("rikaz-files").createSignedUrl(path, 60); check("employee opens own file", !es.error, es.error);
