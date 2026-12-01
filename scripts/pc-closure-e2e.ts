@@ -158,7 +158,7 @@ try {
   const tp = await dis.c.rpc("pc_topup_disburse", { _id: t.data, _rev: (await dis.c.rpc("pc_request_get", { _id: t.data })).data.rev, _method: "cash", _external_ref: null, _file: tf.data?.[0]?.id, _doc_date: today, _note: null, _key: k() });
   await tick();
   const low3 = await keys(`pc-low:${D}`);
-  const ex2 = await off.c.rpc("pc_expense_save", { _org: org, _id: null, _d: { custody_id: D, purchase_date: today, description: "أدوات 2", supplier: "مورد", lines: [{ description: "أدوات", amount: 180, taxable: false }] }, _rev: 0, _key: k() });
+  const ex2 = await off.c.rpc("pc_expense_save", { _org: org, _id: null, _d: { custody_id: D, purchase_date: today, description: "أدوات 2", supplier: "مورد", lines: [{ description: "أ��وات", amount: 180, taxable: false }] }, _rev: 0, _key: k() });
   await file(off.c, "expense", ex2.data); await eact(off.c, ex2.data, "submit"); await eact(apr.c, ex2.data, "approve");
   await tick(); await tick();
   const low4 = await keys(`pc-low:${D}`);

@@ -26,7 +26,7 @@ function open(accounts = false) {
 }
 async function choosePlacement() {
   await waitFor(() => expect(screen.getByRole("option", { name: "التسكين" })).toBeInTheDocument());
-  fireEvent.change(screen.getByLabelText("الإجراء الج��اعي"), { target: { value: "place" } });
+  fireEvent.change(screen.getByLabelText("الإجراء الجماعي"), { target: { value: "place" } });
   await waitFor(() => expect(screen.getByRole("option", { name: "QA · 1 / A" })).toBeInTheDocument());
   fireEvent.change(screen.getByLabelText("شعبة التسكين الجماعي"), { target: { value: "section" } });
 }

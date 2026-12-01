@@ -214,7 +214,7 @@ create or replace function public.hr_asset_set_status(_asset uuid, _status text,
 declare a hr_assets;
 begin
   select * into a from hr_assets where id=_asset for update; if not found or not _hr_as_ok(a.school_id,'manage') then raise exception 'غير مصرح'; end if;
-  if a.status='assigned' then raise exception 'أغلق العهدة أولًا'; end if;
+  if a.status='assigned' then raise exception 'أغلق ا��عه��ة أولًا'; end if;
   if _status not in ('available','retired') then raise exception 'حالة غير صالحة'; end if;
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'السبب مطلوب'; end if;
   update hr_assets set status=_status,updated_at=now() where id=_asset;

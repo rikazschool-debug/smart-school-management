@@ -220,7 +220,7 @@ begin
     for it in select y from jsonb_array_elements(allocs) y loop
       select * into ob from sf_obligations where id = _api_uuid(it->>'obligation_id') and student_id = stu.id;
       amt := _api_num(it->>'amount');
-      if ob.id is null or ob.status <> 'pending' then return _api_err(422, 'invalid_field', 'allocations: مستحق غير موجود لهذا الطالب أو غير قائم'); end if;
+      if ob.id is null or ob.status <> 'pending' then return _api_err(422, 'invalid_field', 'allocations: مستحق غير موجود لهذا الطالب أ�� غير قائم'); end if;
       if amt is null or amt <= 0 or amt <> round(amt, 2) or amt > (_sf_balance(ob.id)->>'remaining')::numeric then return _api_err(422, 'invalid_amount', 'allocations: المبلغ غير صالح أو أكبر من المتبقي'); end if;
       total := total + amt;
     end loop;
@@ -395,7 +395,7 @@ begin
     out := _api_err(403, 'ip_not_allowed', 'عنوان الاتصال غير مسموح لهذا المفتاح');
     perform _api_alert(k.org_id, k.id, 'ip', 'اتصال من عنوان غير مسموح', k.name || ' — ' || coalesce(_ip, 'عنوان غير معروف'));
   end if;
-  if out is not null and k.status in ('paused', 'revoked') then perform _api_alert(k.org_id, k.id, 'blocked', 'محاولة استخدام مفتاح موقوف أو ملغى', k.name); end if;
+  if out is not null and k.status in ('paused', 'revoked') then perform _api_alert(k.org_id, k.id, 'blocked', 'محاولة استخد��م مفتاح موقوف أو ملغى', k.name); end if;
   if out is null then
     select count(*) into n from api_requests where key_id = k.id and at > now() - interval '1 minute' and outcome <> 'rate_limited';
     if n >= k.rate_min then

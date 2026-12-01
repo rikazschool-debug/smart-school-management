@@ -82,7 +82,7 @@ declare cy hr_pf_cycles; e hr_employees; f hr_pf_forms; v hr_pf_form_versions; s
 begin
   select * into cy from hr_pf_cycles where id=_cycle; if not found then raise exception 'الدورة غير موجودة'; end if;
   if cy.status<>'open' then raise exception 'الدورة مغلقة'; end if;
-  select * into e from hr_employees where id=_emp; if not found or e.org_id<>cy.org_id then raise exception 'الموظف غير موجود في المؤسسة'; end if;
+  select * into e from hr_employees where id=_emp; if not found or e.org_id<>cy.org_id then raise exception 'الموظف غير موجود في ��لمؤسسة'; end if;
   sch := _hr_emp_school(e.id);
   if sch is null or not _hr_pf_ok(sch,'assign') then raise exception 'غير مصرح'; end if;
   select * into f from hr_pf_forms where id=_form and org_id=cy.org_id and active; if not found then raise exception 'النموذج غير متاح'; end if;

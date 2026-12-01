@@ -193,7 +193,7 @@ const en: Dict = {
   "أضف الرقم الفعلي من حساب مقسم. هذه الخطوة تسجله في ركاز فقط ولا تشتري رقمًا أو تغيّر توجيه المكالمات.": "Add the actual number from the Maqsam account. This only registers it in Rikaz; it does not buy a number or change call routing.",
   "تظهر الأرقام بعد أول مزامنة.": "Numbers appear after the first sync.",
   "فرع {n}": "Branch {n}",
-  "— بلا فرع (لل��راجعة) —": "— No branch (needs review) —",
+  "— بلا فرع (للمراجعة) —": "— No branch (needs review) —",
   "رقم مشترك بين أكثر من فرع: اتركه بلا فرع ليحدد المخوَّل الفرع لكل مكالمة.": "Number shared by more than one branch: leave it without a branch so the authorised user sets the branch per call.",
   "فحص الميكروفون": "Microphone check",
   "مُنح الميكروفون لركاز": "Microphone granted to Rikaz",

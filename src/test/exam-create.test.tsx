@@ -15,7 +15,7 @@ it("saves selected student, presentation mode, questions and models atomically w
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(<QueryClientProvider client={client}><ExamCreate /></QueryClientProvider>);
   await screen.findByLabelText("اسم الاختبار");
-  fireEvent.change(screen.getByLabelText("اسم الاختبار"), { target: { value: "اختبار ح��اب" } });
+  fireEvent.change(screen.getByLabelText("اسم الاختبار"), { target: { value: "اختبار حساب" } });
   fireEvent.change(screen.getByLabelText("وقت النهاية"), { target: { value: "2027-01-01T12:00" } });
   fireEvent.click(screen.getByRole("button", { name: /الاستهداف/ }));
   await waitFor(() => expect(screen.getByLabelText("المقرر والشعبة").querySelectorAll("option")).toHaveLength(2));

@@ -303,7 +303,7 @@ begin
         into full_done from pc_need_lines l where l.request_id=pr.id;
       if full_done then
         update pc_requests set status='done', done_by=auth.uid(), done_at=now(), rev=rev+1, updated_at=now() where id=pr.id;
-        perform _pc_notify(pr.created_by, pr.school_id, 'اكتمل تنفيذ طلب ال��حتياج', pr.ref, 'pc-need-done:' || pr.id);
+        perform _pc_notify(pr.created_by, pr.school_id, 'اكتمل تنفيذ طلب الاحتياج', pr.ref, 'pc-need-done:' || pr.id);
       end if;
     else
       update pc_requests set status='done', done_by=auth.uid(), done_at=now(), rev=rev+1, updated_at=now() where id=e.purchase_request_id and status='approved';

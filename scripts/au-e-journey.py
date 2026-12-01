@@ -68,7 +68,7 @@ async def main():
         await page.get_by_role('button',name='إعادة التحقق (إذا / وإلا)',exact=True).click()
         await condition(panel)
         await page.get_by_role('button',name='تذكير',exact=True).click()
-        await panel.get_by_role('checkbox',name='ولي ا��أمر',exact=True).check()
+        await panel.get_by_role('checkbox',name='ولي الأمر',exact=True).check()
         await field(panel,page,'عنوان الإشعار','input').fill('تذكير {{student_name}} — {{overdue}} ريال')
         await page.locator('.react-flow__node').filter(has=page.get_by_text('إعادة التحقق (إذا / وإلا)',exact=True)).click()
         await page.get_by_role('button',name='إنهاء المسار',exact=True).click()

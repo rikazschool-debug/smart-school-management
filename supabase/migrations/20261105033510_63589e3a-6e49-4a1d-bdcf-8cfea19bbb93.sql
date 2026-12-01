@@ -81,7 +81,7 @@ $$ select coalesce((select _hrs_org(c.org_id,'hr_contracts',_action) or _hrs_sch
 create or replace function public._hr_c_data(_p jsonb, _keep jsonb, _comp_edit boolean) returns jsonb language plpgsql stable set search_path=public as $$
 declare comp jsonb; l jsonb; basics int := 0;
 begin
-  if nullif(_p->>'kind','') is null or _p->>'kind' not in ('fixed','open','part_time','temporary') then raise exception 'نو�� العقد غير صحيح'; end if;
+  if nullif(_p->>'kind','') is null or _p->>'kind' not in ('fixed','open','part_time','temporary') then raise exception 'نوع العقد غير صحيح'; end if;
   if nullif(_p->>'start_date','') is null then raise exception 'تاريخ البداية مطلوب'; end if;
   if _p->>'kind' in ('fixed','temporary') and nullif(_p->>'end_date','') is null then raise exception 'العقد محدد المدة يحتاج تاريخ نهاية'; end if;
   if nullif(_p->>'end_date','') is not null and (_p->>'end_date')::date < (_p->>'start_date')::date then raise exception 'تاريخ النهاية قبل البداية'; end if;

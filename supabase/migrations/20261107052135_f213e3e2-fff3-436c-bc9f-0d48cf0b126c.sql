@@ -198,7 +198,7 @@ declare d int[]; st time; en time; sm int; begin
   if array_length(d,1) is null or exists(select 1 from unnest(d) x where x < 0 or x > 6) then raise exception 'اختر يومًا واحدًا على الأقل'; end if;
   st := (_p->>'start_time')::time; en := (_p->>'end_time')::time; sm := (_p->>'slot_minutes')::int;
   if st is null or en is null or en <= st then raise exception 'وقت النهاية يجب أن يكون بعد البداية'; end if;
-  if en > '13:00'::time then raise exception 'مو��عي�� الزيارة صباحية فقط (حتى 1:00 ظهرًا)'; end if;
+  if en > '13:00'::time then raise exception 'مواعيد الزيارة صباحية فقط (حتى 1:00 ظهرًا)'; end if;
   if sm is null or sm < 10 or sm > 120 then raise exception 'مدة الخانة بين 10 و120 دقيقة'; end if;
   if st + make_interval(mins => sm) > en then raise exception 'الفترة أقصر من خانة واحدة'; end if;
   insert into gv_settings(school_id, enabled, days, start_time, end_time, slot_minutes, updated_by, updated_at)

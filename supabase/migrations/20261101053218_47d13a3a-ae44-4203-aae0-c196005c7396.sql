@@ -396,7 +396,7 @@ end $$;
 create or replace function public.revise_circular(_id uuid, _title text, _body text, _requires_new_ack boolean) returns integer language plpgsql security definer set search_path=public as $$
 declare c record; v int; r record; begin
   select * into c from circulars where id=_id for update;
-  if c is null or not _can_circ_scope(c.org_id, c.scope, c.school_id) then raise exception 'غير م��رح'; end if;
+  if c is null or not _can_circ_scope(c.org_id, c.scope, c.school_id) then raise exception 'غير مصرح'; end if;
   if c.status<>'published' then raise exception 'الإصدار المعدّل للتعاميم المنشورة فقط'; end if;
   v := c.version + 1;
   -- the publishing body stays as published (history is never rewritten silently)
