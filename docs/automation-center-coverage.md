@@ -13,7 +13,7 @@
 |---|---|---|---|---|---|
 | _owner | مركز الأتمتة (`_owner_automation`) | central | مستثنى | — | منع الحلقات: الأتمتة لا تُطلق أتمتة من سجلاتها |
 | _owner | التكاملات وواجهات API (`_owner_integrations`) | central | مرتبط | `api.requests.failing` `api.limit.exceeded` `api.key.expiring` `api.webhook.failed` |  |
-| _owner | المدار�� والفروع (`_owner_schools`) | central | مستثنى | — | تفعيل/إيقاف الفروع قرار بشري لمدير النظام فقط |
+| _owner | المدارس والفروع (`_owner_schools`) | central | مستثنى | — | تفعيل/إيقاف الفروع قرار بشري لمدير النظام فقط |
 | _owner | الاشتراكات وأقسام المنصة (`_owner_subscriptions`) | central | مستثنى | — | تغييرات الاشتراك تخص مالك المنصة ولا تُؤتمت |
 | academic_setup | الأقسام التعليمية (`academic_departments`) | school | مستثنى | — | إعداد أكاديمي ثابت |
 | academic_setup | الصفوف (`academic_grades`) | school | مستثنى | — | إعداد أكاديمي ثابت |
@@ -101,14 +101,14 @@
 | school_admin | الخطط العلاجية (`remedial_plans`) | school | مرتبط | `edu.remedial.late` |  |
 | school_admin | النتائج (`results_info`) | school | مستثنى | ��� | أرشيف للقراءة فقط |
 | school_admin | الخريطة المدرسية (`school_map`) | school | مستثنى | — | بيانات مرجعية |
-| school_admin | التوجيه الطلابي (`student_guidance`) | school | بانتظار الربط | `beh.violation.recorded` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
+| school_admin | التوجيه الطلابي (`student_guidance`) | school | بانتظار الربط | `beh.violation.recorded` | أحداثه مسجلة أو مرشحة؛ الربط في ا��مرحلة الرابعة |
 | school_admin | الإشراف التربوي (`supervision_info`) | school | مستثنى | — | الإشراف بلا درجات رقمية؛ لا أتمتة تقييم |
 | support | التواصل — خدمة العملاء (`cs_comm`) | school | مستثنى | — | يغطيها حدث تأخر الرد في خدمة العملاء |
 | support | تذاكر الدعم الداخلية (`support`) | school | بانتظار الربط | `sup.ticket.late_reply` `sup.ticket.late_resolve` `sup.ticket.created` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | support | واتساب — المحادثات (`wa_inbox`) | school | مستثنى | — | يغطيها حدث تأخر الرد في خدمة العملاء؛ لا واتساب في هذه المرحلة |
 | users_admin | الفروع ولوحة المدرسة (`branches_info`) | school | مستثنى | — | قرار بشري |
 | users_admin | المستخدمون والدعوات (`members_info`) | school | مستثنى | — | الدعوات والعضويات للمالك فقط عبر RPCs مدققة |
-| users_admin | الصلاحيات والأدوار (`permissions_info`) | school | مستثنى | — | منح الصلاحيات ممنوع على الأتمتة |
+| users_admin | ال��لاحيات والأدوار (`permissions_info`) | school | مستثنى | — | منح الصلاحيات ممنوع على الأتمتة |
 
 ## الأحداث
 
@@ -165,8 +165,8 @@
 | نشر الجدول المدرسي (`tt.timetable.published`) | schedule_drafts | `timetables` | trigger | فوري | normal | timetable+version | إشعار قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | قرار تكليف معلم بمقرر (`course.assignment.decided`) | course_assignments | `teacher_assignments` | trigger | فوري | normal | assignment_id | decide_assignment | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تكرار فشل طلبات API (`api.requests.failing`) | _owner_integrations | `api_requests` | scan | كل 15 دقيقة | sensitive | key+hour | _api_alert | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
-| تجاوز حدود الاستخدام (`api.limit.exceeded`) | _owner_integrations | `api_requests` | trigger | فوري | sensitive | key+window | _api_alert | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
-| تأخر السداد (`fin.due.overdue`) | student_finance | `sf_obligations + sf_allocations` | scan | حسب جدولة القاعدة | sensitive | school+ISO week | sf_due_tick | مرتبط ومختبَر — تجميعي ��لإدارة فقط؛ لا تذكير للأسر (يبقى sf_due_tick) |
+| تجاوز حدود الاستخدام (`api.limit.exceeded`) | _owner_integrations | `api_requests` | trigger | فوري | sensitive | key+window | _api_alert | مغطى بوظي��ة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
+| تأخر السداد (`fin.due.overdue`) | student_finance | `sf_obligations + sf_allocations` | scan | حسب جدولة القاعدة | sensitive | school+ISO week | sf_due_tick | مرتبط ومختبَر — تجميعي للإدارة فقط؛ لا تذكير للأسر (يبقى sf_due_tick) |
 | انخفاض نسبة التحصيل (`fin.collection.low`) | student_finance | `sf_obligations + sf_allocations` | scan | حسب جدولة القاعدة | sensitive | school+ISO week | — | مرتبط ومختبَر — تجميعي للإدارة فقط |
 | اشتراك طالب في النقل (`fin.transport.subscribed`) | student_finance | `sf_transport` | trigger | فوري بعد حفظ المعاملة | normal | transport row | — | مرتبط ومختبَر |
 | تسجيل طالب جديد (`people.student.created`) | people_family | `students` | trigger | فوري بعد حفظ المعاملة | sensitive | student | — | مرتبط ومختبَر |

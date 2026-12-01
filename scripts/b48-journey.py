@@ -130,7 +130,7 @@ async def main():
         await t2.goto(B + "/app/admin/calendar"); await t2.wait_for_timeout(4500)
         await t2.screenshot(path=SH + "c5_other_teacher.png")
         check("C5 non-invited teacher does not see the meeting", await t2.locator(f"button[title='{F['meeting']}']").count() == 0)
-        check("C6 non-invited teacher still sees own duty", await t2.locator("button[title='مناوبة الف��حة']").count() > 0)
+        check("C6 non-invited teacher still sees own duty", await t2.locator("button[title='مناوبة الفسحة']").count() > 0)
 
         errs = h1.errs + t2.errs + r1.errs + g1.errs
         check("Z no page errors", not errs, errs)

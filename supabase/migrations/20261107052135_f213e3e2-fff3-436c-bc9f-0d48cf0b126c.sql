@@ -339,7 +339,7 @@ declare v gv_visits; side text; mgr boolean; rec boolean; d date; t time; why te
     title := case side when 'guardian' then 'ولي الأمر يطلب تغيير موعد الزيارة' else 'المدرسة تقترح موعدًا بديلًا للزيارة' end;
   elsif _action = 'keep' then
     if side is null or v.status <> 'proposed' or v.awaiting is distinct from side or v.conf_date is null then raise exception 'لا يوجد موعد مؤكد سابق للإبقاء عليه'; end if;
-    if (v.conf_date + v.conf_time) <= nowl then raise exception 'الموعد المؤكد السابق مضى'; end if;
+    if (v.conf_date + v.conf_time) <= nowl then raise exception 'الموعد المؤكد ال��اب�� مضى'; end if;
     begin
       update gv_visits set slot_date=conf_date, slot_time=conf_time, status='confirmed', awaiting=null, proposed_by=null, decision_reason=why, rev=rev+1, updated_at=now() where id=v.id returning * into v;
     exception when unique_violation then raise exception 'الموعد المؤكد السابق لم يعد متاحًا' using errcode='23505'; end;

@@ -148,7 +148,7 @@ DECLARE nid uuid;
 BEGIN
  IF NOT private._gt_coord(_school) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
  IF NOT EXISTS(SELECT 1 FROM students WHERE id=_student AND school_id=_school) THEN RAISE EXCEPTION 'طالب خارج المدرسة'; END IF;
- IF coalesce(trim(_p->>'name'),'')='' OR coalesce(trim(_p->>'issuer'),'')='' OR coalesce(trim(_p->>'result'),'')='' OR (_p->>'taken_on') IS NULL THEN RAISE EXCEPTION 'أكمل اسم المقياس والجهة والتاريخ والنت��جة'; END IF;
+ IF coalesce(trim(_p->>'name'),'')='' OR coalesce(trim(_p->>'issuer'),'')='' OR coalesce(trim(_p->>'result'),'')='' OR (_p->>'taken_on') IS NULL THEN RAISE EXCEPTION 'أكمل اسم المقياس والجهة والتاريخ والنتيجة'; END IF;
  IF (_p->>'taken_on')::date>school_today() THEN RAISE EXCEPTION 'التاريخ بعد اليوم'; END IF;
  INSERT INTO gt_measures(school_id,student_id,name,issuer,taken_on,result,verified,note,created_by)
  VALUES(_school,_student,trim(_p->>'name'),trim(_p->>'issuer'),(_p->>'taken_on')::date,trim(_p->>'result'),coalesce((_p->>'verified')::boolean,false),_p->>'note',auth.uid()) RETURNING id INTO nid;

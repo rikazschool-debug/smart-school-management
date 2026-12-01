@@ -57,7 +57,7 @@ export function failureAdvice(reason: string) {
   if (/cap:/.test(reason)) return "راجع الحد اليومي وموعد التأجيل؛ لا تتجاوز الحد بإعادة المحاولة.";
   if (/loop_guard/.test(reason)) return "راجع مصدر السجل ومسار الخطوات لمنع الحلقة.";
   if (/unknown|timeout|network/.test(reason)) return "تحقق من النتيجة المسجلة أولًا؛ لا تُعد المحاولة تلقائيًا عند غموض النتيجة.";
-  return "راجع السبب المسجل ومسار العملية؛ لا توجد نتيجة مؤكدة تبرر إجراءً تلقائيًا.";
+  return "راجع السبب المسجل ومسار العملية؛ لا توجد ��تيجة مؤكدة تبرر إجراءً تلقائيًا.";
 }
 
 export function inspectRuns(value: Json) {

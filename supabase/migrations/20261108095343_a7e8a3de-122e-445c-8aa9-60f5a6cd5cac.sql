@@ -261,7 +261,7 @@ create or replace function public._evt_clean(_s text, _max int, _label text) ret
 language plpgsql immutable set search_path to 'public' as $$
 declare v text := nullif(btrim(coalesce(_s,'')), ''); begin
   if v is null then return null; end if;
-  if length(v) > _max then raise exception '% طويل جدًا (ال��د % حرفًا)', _label, _max; end if;
+  if length(v) > _max then raise exception '% طويل جدًا (الحد % حرفًا)', _label, _max; end if;
   if v ~* '<\s*/?\s*[a-z!?]' or v ~* 'javascript\s*:' or v ~* 'data\s*:\s*text/html' then raise exception '% يحتوي رموزًا غير مسموحة', _label; end if;
   return v;
 end $$;

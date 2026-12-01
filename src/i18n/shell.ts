@@ -110,7 +110,7 @@ export const shellEn: Dict = {
   "مرحبًا، أنا سند. اسألني عن بيانات لوحتك أو عن طريقة استخدام أقسام ركاز.": "Hi, I'm Sanad. Ask me about your dashboard data or how to use Rikaz sections.",
   "سند يراجع سجلاتك…": "Sanad is checking your records…", "اكتب سؤالك…": "Type your question…", "سؤال لسند": "Question for Sanad", "إرسال السؤال": "Send question", "تعذر الوصول إلى المساعد": "Could not reach the assistant",
   "ما الذي يمكنك مساعدتي فيه؟": "What can you help me with?", "لخّص لي أهم الأرقام في لوحتي": "Summarize the key numbers on my dashboard",
-  "ما آخر درجات أبنائي؟": "What are my children's latest grades?", "هل توجد رحلات أو فعاليات قادمة؟": "Are there upcoming trips or events?", "كم الرسوم المتبقية على أبنائي؟": "How much is still owed for my children?",
+  "ما آخر درجات أبنائي؟": "What are my children's latest grades?", "هل توجد رحلات أو فعاليات قا��مة؟": "Are there upcoming trips or events?", "كم الرسوم المتبقية على أبنائي؟": "How much is still owed for my children?",
   "كم عدد المعلمين وتخصصاتهم؟": "How many teachers are there and what do they teach?", "ما الشعب وعدد الطلاب في كل شعبة؟": "What are the sections and how many students in each?", "ما الواجبات المستحقة هذا الأسبوع؟": "What homework is due this week?",
   "ما واجباتي المفتوحة؟": "What are my open assignments?", "كم طالبًا في شعبي؟": "How many students are in my sections?", "ما واجباتي القادمة؟": "What are my upcoming assignments?", "ما درجاتي الأخيرة؟": "What are my latest grades?",
   // people picker / owner portal / files
@@ -145,7 +145,7 @@ export const shellEn: Dict = {
   "الكادر التعليمي والإداري ": "Teaching & admin staff", "الرقم الوظيفي": "Employee no.", "الاسم": "Name", "الهوية": "National ID", "رقم الجوال": "Mobile", "المسمى الوظيفي ": "Job title", "الإسناد": "Assignment",
   "بحث في الكادر": "Search staff", "إجراءات المحددين": "Actions for selected", "لا يوجد موظفون مكلّفون بهذه المدرسة في الموارد البشرية": "No HR employees are assigned to this school", "تحديد الكادر المعروض": "Select shown staff",
   "الحالة": "Status", "تصدير": "Export", "المحددون": "Selected", "تعذّر تحميل الوسوم وإجراءات التعديل": "Could not load tags and edit actions",
-  "تنزيل القالب": "Download template", "تنزيل تقرير النتائج": "Download results report", "دفعة جديدة": "New batch", "تنزيل القالب الفارغ": "Download blank template", "تنزيل تقري�� الأخطاء": "Download errors report",
+  "تنزيل القالب": "Download template", "تنزيل تقرير النتائج": "Download results report", "دفعة جديدة": "New batch", "تنزيل القالب الفارغ": "Download blank template", "تنزيل تقرير الأخطاء": "Download errors report",
   "الجهة": "Organization", "تاريخ التصدير": "Export date", "بدون": "None", "عدد السجلات": "Record count", "البيانات": "Data", "لا توجد سجلات مطابقة للفلاتر المحددة": "No records match the selected filters", "تابع": "continued", "اسمح بالنوافذ المنبثقة للطباعة": "Allow pop-up windows to print", "حُفظ التغيير لـ": "Change saved for", "من الكادر": "staff member(s)", "تعديل الإسناد": "Edit assignment", "إدارة الوسوم": "Manage tags", "من الكادر المحدد": "selected staff member(s)", " · يُحفظ في البيانات الوظيفية للموظف. اتركه فارغًا لمسحه.": " · Saved in the employee's job data. Leave empty to clear it.", "الإسناد الجديد": "New assignment", "سبب التعديل": "Reason for change", "الإجراء": "Action", "إضافة وسم": "Add tag", "إزالة وسم": "Remove tag", "اختر الوسم": "Choose tag", "لا توجد وسوم متاحة": "No tags available",
   "ينقص: ": "Missing: ",
 };

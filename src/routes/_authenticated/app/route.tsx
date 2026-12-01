@@ -119,7 +119,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   hr_training: { to: "/app/hr/training", label: "التدريب والتطوير", icon: GraduationCap },
   visits: { to: "/app/visits", label: "الزيارات الصفية", icon: ClipboardList },
   family_visits: { to: "/app/family-visits", label: "الزيارات", icon: CalendarDays },
-  health: { to: "/app/health", label: "الصحة المدر��ية", icon: HeartPulse },
+  health: { to: "/app/health", label: "الصحة المدرسية", icon: HeartPulse },
   events: { to: "/app/events", label: "الأنشطة والفعاليات", icon: PartyPopper },
   evaluation: { to: "/app/evaluation", label: "نظام التقييم الشامل", icon: Award },
   hub_notices: { to: "/app/hub", tab: "notices", label: "الإشعارات", icon: Megaphone },
@@ -507,7 +507,7 @@ function Onboarding({ onSignOut }: { onSignOut: () => void }) {
     <div className="flex min-h-screen items-center justify-center p-6">
       <div className="w-full max-w-lg space-y-4 rounded-2xl border bg-card p-8 shadow-sm">
         <h1 className="font-display text-2xl">{tl("وصولك موقوف حاليًا")}</h1>
-        <p className="text-sm text-muted-foreground">{tl("أوقفت إدارة المؤسسة وصول حسابك. سجلك في المدرسة لم يتغير. تواصل مع الإدارة لإعادة الوصول، ثم اضغط «تحديث».")}</p>
+        <p className="text-sm text-muted-foreground">{tl("أوقفت إدارة المؤسسة وصول حسابك. سجلك في المدرسة لم يتغي��. تواصل مع الإدارة لإعادة الوصول، ثم اضغط «تحديث».")}</p>
         <div className="flex gap-2">
           <Button type="button" variant="outline" onClick={refresh}>{tl("تحديث")}</Button>
           <Button type="button" variant="ghost" onClick={onSignOut}>{tl("خروج")}</Button>
