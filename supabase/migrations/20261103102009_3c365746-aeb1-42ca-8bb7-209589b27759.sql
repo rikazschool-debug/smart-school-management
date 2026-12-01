@@ -296,7 +296,7 @@ begin
       nxt := case when _action='reject' then 'rejected' else 'draft' end;
     end if;
   elsif _action = 'cancel' then
-    if c.status not in ('draft','submitted','approved') then raise exception 'بعد الصرف تُعالج العهدة بالتسوية أو بحركة تصحيحية، لا بالإلغاء'; end if;
+    if c.status not in ('draft','submitted','approved') then raise exception 'بعد الصرف تُعال�� العهدة بالتسوية أو بحركة تصحيحية، لا بالإلغاء'; end if;
     if me not in (c.created_by, c.holder_id) and not _pc_ok(c.org_id, me, 'cancel', c.school_id, null, null) then raise exception 'غير مصرح' using errcode='42501'; end if;
     if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
     nxt := 'cancelled';
@@ -545,7 +545,7 @@ begin
   if r.status <> 'pending' then raise exception 'تم البت فيه مسبقًا'; end if;
   if _collect then
     select id into f from files where source_type='pc' and category='refund' and source_id=_id order by created_at desc limit 1;
-    if f is null then raise exception 'إثبات التحصيل مط��وب'; end if;
+    if f is null then raise exception 'إثبات التحصيل مطلوب'; end if;
     insert into pc_moves(org_id, custody_id, kind, amount, ref, file_id, expense_id, doc_date, note, actor)
       values (r.org_id, c.id, 'refund', r.amount, _pc_ref(r.org_id, 'move', 'MV'), f, r.expense_id, _pc_today(), r.reason, me) returning id into mid;
   elsif length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;

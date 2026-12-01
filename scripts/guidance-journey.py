@@ -42,7 +42,7 @@ async def main():
             check("teacher view: tips shown, no decision tools", "توصيات صفية" in tt and "قرار الموجّه" not in tt, tt[:300]); await t1.screenshot(path=SH + "referral_teacher.png")
             await t1.get_by_role("button", name="الإحالات").click(); await t1.get_by_role("button", name="إحالة جديدة").click()
             await t1.get_by_role("button", name="ليان").click(); await t1.get_by_role("button", name="التالي").click()
-            await t1.get_by_role("button", name="تحصيل دراسي").click(); await t1.get_by_label("الملاحظات الواقعية").fill("لم يسلّم ثلاثة واجبات متتالية في العلوم")
+            await t1.get_by_role("button", name="تحصيل دراسي").click(); await t1.get_by_label("الملاحظات الواقعية").fill("لم يسلّم ث��اث�� واجبات متتالية في العلوم")
             await t1.screenshot(path=SH + "wizard_step2.png")
             await t1.get_by_role("button", name="التالي").click(); await t1.get_by_label("ما اتُّخذ من دعم سابق (اختياري)").fill("تذكير فردي")
             await t1.get_by_role("button", name="التالي").click(); await expect(t1.get_by_role("button", name="إرسال إلى الموجّه")).to_be_enabled()

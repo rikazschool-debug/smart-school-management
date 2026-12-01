@@ -65,7 +65,7 @@ try {
   const re = await admin.from("memberships").update({ is_active: true }).eq("user_id", t.id).eq("school_id", B);
   const joinS = await admin.from("memberships").insert({ user_id: owner2.id, org_id: org, school_id: B, role: "teacher" });
   check("10 nobody can be activated or join a suspended branch", !!re.error && !!joinS.error);
-  const last = await owner.c.rpc("org_school_set_active", { _id: A, _active: false, _reason: "تجربة" });
+  const last = await owner.c.rpc("org_school_set_active", { _id: A, _active: false, _reason: "��جربة" });
   check("11 last active branch cannot be suspended", !!last.error);
 
   const ac = await owner.c.rpc("org_school_set_active", { _id: B, _active: true, _reason: null });

@@ -102,7 +102,7 @@ async def main():
         check("principal A sees no account switching action", True)
         await p.keyboard.press("Escape"); await p.wait_for_timeout(500)
         await p.locator("tbody input[type=checkbox]").first.check()
-        opts = await p.get_by_label("ا��إجراء الجماعي").inner_text()
+        opts = await p.get_by_label("الإجراء الجماعي").inner_text()
         check("principal A bulk menu has tags but not login accounts", "إسناد وسم" in opts and "حساب الدخول" not in opts, opts)
         await ctx.close()
         # ---------- view-only, desktop

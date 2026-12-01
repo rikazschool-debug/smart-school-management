@@ -66,7 +66,7 @@ CREATE OR REPLACE FUNCTION public.org_doc_set_responsible(_doc uuid, _user uuid)
 AS $f$
 declare d org_docs; begin
  select * into d from org_docs where id=_doc;
- if d.id is null or not is_org_owner(d.org_id) then raise exception 'تحديد مسؤول الوثيقة لمدير النظام فقط' using errcode='42501'; end if;
+ if d.id is null or not is_org_owner(d.org_id) then raise exception 'تحدي�� مسؤول الوثيقة لمدير النظام فقط' using errcode='42501'; end if;
  if _user is not null and not _resp_staff_ok(d.org_id, d.school_id, _user) then raise exception 'المسؤول يجب أن يكون موظفًا نشطًا في مدرسة الوثيقة'; end if;
  update org_docs set responsible_user=_user, updated_at=now(), updated_by=auth.uid() where id=_doc;
  perform _access_audit(d.org_id, d.school_id, 'doc_responsible', _user, null, null, jsonb_build_object('doc',_doc,'user',d.responsible_user), jsonb_build_object('doc',_doc,'user',_user), null);

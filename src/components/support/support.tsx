@@ -101,7 +101,7 @@ export function TicketList({ ctx, box, onOpen, initialStatus, caps }: { ctx: Ctx
   const [dept, setDept] = useState("");
   const [page, setPage] = useState(0);
   const platform = ctx.role === "platform_admin";
-  // branches come from support.view (support_caps); one branch ��� fixed, several → a branch filter
+  // branches come from support.view (support_caps); one branch → fixed, several → a branch filter
   const viewBranches = caps?.view ?? [];
   const owner = box === "manage" && !platform && viewBranches.length > 1;
   const scopeSchool = box === "manage" && !platform && !owner ? (viewBranches[0]?.id ?? ctx.schoolId) : null;

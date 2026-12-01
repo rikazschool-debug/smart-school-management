@@ -48,7 +48,7 @@ async function branch(S: string, names: string[], futureLast = false) {
   }
   return { y, sec, kids };
 }
-const a = await branch(A, ["خالد بن أ��مد", "سعد بن أحمد", "ريان العتيبي"]);
+const a = await branch(A, ["خالد بن أحمد", "سعد بن أحمد", "ريان العتيبي"]);
 const b = await branch(B, ["بدر المتأخر", "باسل الغائب", "بسام الواصل بعد الاعتماد", "براء لم يبدأ تسكينه"], true);
 for (const [u, S, role] of [[vpA, A, "vice_principal"], [secA, A, "security"], [gu, A, "guardian"], [te, A, "teacher"], [co, A, "counselor"], [vpB, B, "vice_principal"], [secB, B, "security"]] as const) {
   const r = await owner.c.rpc("invite_member", { _email: u.email, _school: S, _role: role }); if (r.error) throw new Error("invite " + r.error.message);

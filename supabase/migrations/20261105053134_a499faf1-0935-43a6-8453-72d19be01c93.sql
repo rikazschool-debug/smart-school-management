@@ -175,7 +175,7 @@ begin
   if p.id is null then raise exception 'لا توجد سياسة سارية لهذا النوع في تاريخ البداية؛ تضبطها الموارد البشرية'; end if;
   d := _hr_lv_days(e.org_id, _from, _to, p.count_mode);
   if d <= 0 then raise exception 'لا توجد أيام عمل ضمن الفترة'; end if;
-  if p.max_days is not null and d > p.max_days then raise exception 'المدة (% يوم) ��كبر من الحد الأعلى للطلب في السياسة (% يوم)', d, p.max_days; end if;
+  if p.max_days is not null and d > p.max_days then raise exception 'المدة (% يوم) أكبر من الحد الأعلى للطلب في السياسة (% يوم)', d, p.max_days; end if;
   if exists(select 1 from hr_leave_requests r where r.employee_id=_emp and r.id is distinct from _self and r.id is distinct from _parent
       and r.status in ('pending_manager','pending_hr','returned','approved')
       and daterange(r.start_date, coalesce(r.actual_end, r.end_date), '[]') && daterange(_from,_to,'[]')) then
@@ -355,7 +355,7 @@ end $$;
 create or replace function public.hr_leave_grant(_org uuid, _type uuid, _year int, _school uuid default null) returns jsonb language plpgsql security definer set search_path=public as $$
 declare e record; p hr_leave_policies; n int := 0; skipped int := 0; at date := make_date(_year,1,1); k text;
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل ��لدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if _year is null or _year < 2000 or _year > extract(year from _hr_today())::int + 1 then raise exception 'السنة غير صحيحة'; end if;
   if not (_hrs_org(_org,'hr_leave','balances') or (_school is not null and _hrs_school(_school,'hr_leave','balances'))) then raise exception 'غير مصرح'; end if;
   if not exists(select 1 from hr_leave_types where id=_type and org_id=_org and is_active) then raise exception 'نوع الإجازة غير متاح'; end if;

@@ -58,7 +58,7 @@ async def main(kind,path):
     c3,m=await login(b,mgr); await openreq(m,path)
     if await m.get_by_role("button",name="استلام",exact=True).count(): await m.get_by_role("button",name="استلام",exact=True).click(); await m.wait_for_timeout(1500)
     if kind=="bus":
-        ok("bus: hand-over hidden before receiving bus", await m.get_by_role("button",name="تسليم الباص للمدرس��").count()==0)
+        ok("bus: hand-over hidden before receiving bus", await m.get_by_role("button",name="تسليم الباص للمدرسة").count()==0)
         await m.get_by_role("button",name="استلام الباص").click(); await m.wait_for_timeout(1500)
         ok("bus: bus received and logged", "استُلم الباص" in await status(m))
     await m.get_by_label("موعد الزيارة").fill("2026-12-01T10:00"); await m.get_by_role("button",name="تحديد الموعد").click(); await m.wait_for_timeout(1500)
