@@ -198,7 +198,7 @@ end $$;
 
 create or replace function public.adm_duty_roster_open(_school uuid, _week date) returns uuid language plpgsql security definer set search_path=public as $$
 declare rid uuid; begin
-  if not _adm_lead(_school) then raise exception 'إدارة جداول المناوبة لمد��ر المدرسة والوكيل'; end if;
+  if not _adm_lead(_school) then raise exception 'إدارة جداول المناوبة لمدير المدرسة والوكيل'; end if;
   if extract(dow from _week) <> 0 then raise exception 'يبدأ الأسبوع يوم الأحد'; end if;
   insert into adm_duty_rosters(school_id, week_start) values (_school, _week) on conflict (school_id, week_start) do nothing returning id into rid;
   if rid is null then select id into rid from adm_duty_rosters where school_id=_school and week_start=_week;

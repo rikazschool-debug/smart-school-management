@@ -98,7 +98,7 @@ try {
   const Y = await mkYear("1448/1449", "2026-08-01", "2027-07-31");
   const st = must(await owner.c.from("stages").insert({ school_id: S, name: "الثانوية" }).select("id").single(), "stage")!.id;
   const g = must(await owner.c.from("grades").insert({ school_id: S, stage_id: st, name: "أول" }).select("id").single(), "grade")!.id;
-  const t1 = must(await owner.c.from("terms").insert({ school_id: S, year_id: Y, name: "الفصل الدراسي الأول", start_date: "2026-08-01", end_date: "2027-01-15" }).select("id").single(), "term")!.id;
+  const t1 = must(await owner.c.from("terms").insert({ school_id: S, year_id: Y, name: "الفصل الدرا��ي الأول", start_date: "2026-08-01", end_date: "2027-01-15" }).select("id").single(), "term")!.id;
   const t2 = must(await owner.c.from("terms").insert({ school_id: S, year_id: Y, name: "الفصل الدراسي الثاني", start_date: "2027-01-16", end_date: "2027-07-31" }).select("id").single(), "term2")!.id;
   const sec = must(await owner.c.from("sections").insert({ school_id: S, grade_id: g, year_id: Y, term_id: t1, name: "أ", capacity: 40 }).select("id").single(), "sec")!.id;
   const sec2 = must(await owner.c.from("sections").insert({ school_id: S, grade_id: g, year_id: Y, term_id: t2, name: "ب", capacity: 40 }).select("id").single(), "sec2")!.id;

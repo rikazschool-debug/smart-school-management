@@ -55,7 +55,7 @@ async def main():
         if await row.count():
             await row.get_by_role("button", name="تسجيل الوصول").click(); await r.wait_for_timeout(3000)
             await r.screenshot(path=SH + "4_reception_arrived.png")
-            check("7 reception records arrival", "تسجيل المغا��رة" in await r.locator("main").inner_text())
+            check("7 reception records arrival", "تسجيل المغادرة" in await r.locator("main").inner_text())
         else: print("SKIP 7 visit is not today (picked", picked, ")")
         errs = g.errs + p.errs + r.errs
         check("8 no page errors", not errs, errs)

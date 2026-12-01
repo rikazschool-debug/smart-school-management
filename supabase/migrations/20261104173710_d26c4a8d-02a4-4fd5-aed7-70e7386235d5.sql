@@ -1,7 +1,7 @@
 -- ===== permission catalog: HR area becomes active with one section =====
 do $$ declare d text; begin
   d := pg_get_functiondef('public.perm_catalog()'::regprocedure);
-  d := replace(d, $q$jsonb_build_object('key','hr','label','الموارد البشرية','soon',true))$q$, $q$jsonb_build_object('key','hr','label','الموارد ا��بش��ية'))$q$);
+  d := replace(d, $q$jsonb_build_object('key','hr','label','الموارد البشرية','soon',true))$q$, $q$jsonb_build_object('key','hr','label','الموارد البشرية'))$q$);
   d := replace(d, $q$      jsonb_build_object('key','procurement',$q$, $q$      jsonb_build_object('key','hr_employees','label','ملفات الموظفين','parent','hr','actions',jsonb_build_array('view','sensitive','create','edit','export'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض ملفات الموظفين وتعييناتهم','sensitive','عرض البيانات الحساسة (الهوية وتاريخ الميلاد)','create','إضافة موظف وربطه بحسابه أو سجل المعلم','edit','تعديل الملف والتعيينات','export','تصدير قائمة الموظفين'),'sensitive',true),
       jsonb_build_object('key','procurement',$q$);

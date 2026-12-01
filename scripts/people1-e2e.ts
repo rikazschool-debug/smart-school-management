@@ -57,7 +57,7 @@ try {
   check("auto display name = first + last", emp.display_name === "خالد العتيبي" && !emp.display_name_manual, emp);
   const t1 = await admin.from("teachers").insert({ school_id: A, full_name: "خالد محمد العتيبي" }).select("id, display_name").single();
   check("different person with same first+last gets a free variant automatically", t1.data?.display_name === "خالد العتيبي 2", t1);
-  const t1b = await admin.from("teachers").insert({ school_id: B, full_name: "سعيد الغامدي", display_name: "  خالد   العتيبي " });
+  const t1b = await admin.from("teachers").insert({ school_id: B, full_name: "سعيد ا��غامدي", display_name: "  خالد   العتيبي " });
   check("typed duplicate refused across branches + suggestion", String(t1b.error?.message).includes("غير متاح") && String((t1b.error as any)?.hint).includes("مقترح"), t1b.error);
   const same = await admin.from("teachers").insert({ school_id: B, full_name: "خالد عبدالله سعد العتيبي", user_id: multi.id }).select("display_name").single();
   check("same person (same login) as teacher reuses one display name", same.data?.display_name === "خالد العتيبي", same);

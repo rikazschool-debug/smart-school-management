@@ -6,7 +6,7 @@ declare m record; begin
   if m is null or not is_org_owner(m.org_id) then raise exception 'إدارة العضويات لمالك المؤسسة فقط'; end if;
   if m.is_active = _active then return; end if;
   if m.role='org_owner' and not _active and not exists(select 1 from memberships x where x.org_id=m.org_id and x.role='org_owner' and x.is_active and x.id<>m.id) then
-    raise exception 'لا يمكن إيقاف آخر مالك فعال للمؤس��ة'; end if;
+    raise exception 'لا يمكن إيقاف آخر مالك فعال للمؤسسة'; end if;
   update memberships set is_active=_active, updated_at=now() where id=_id;
   perform _access_audit(m.org_id, m.school_id, case when _active then 'membership_activate' else 'membership_deactivate' end, m.user_id, _id, null,
     jsonb_build_object('is_active', m.is_active, 'role', m.role), jsonb_build_object('is_active', _active), _reason);

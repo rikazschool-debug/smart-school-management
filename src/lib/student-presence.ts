@@ -1,7 +1,7 @@
 /** Presentation-only grouping of the existing academic status; never daily attendance. */
 export const STUDENT_PRESENCE = [
   { value: "present", label: "موجود" },
-  { value: "absent", label: "غير موجود" },
+  { value: "absent", label: "��ير موجود" },
 ];
 export const STUDENT_PRESENCE_VALUES: Record<string, string[]> = {
   present: ["active"],

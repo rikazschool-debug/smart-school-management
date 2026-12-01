@@ -113,7 +113,7 @@ Since the homework/tests simplification, term gradebooks are a read-only adminis
 | Assessment plans & grading periods | create/approve/version/lock | read | read | read | read | — | — |
 | Enter / import / link homework marks, family note | — | — | own live-assignment courses, open period, reopen or live exception only | — | — | — | — |
 | Deadline exception (course or one student, reason, expiry ≤30 days, revoke) | yes (not on a locked period) | — | — | — | — | — | — |
-| Review (accept / return with reason) | only if the subject's department has no active head (flagged) | own department only | — | — | — | ��� | — |
+| Review (accept / return with reason) | only if the subject's department has no active head (flagged) | own department only | — | — | — | — | — |
 | Approve (bound to the reviewed version, blocked on homework source drift) + lock, publish preview/publish (incomplete needs confirmation, repeat = no-op), reopen one gradebook (reason) | yes | — | — | — | — | — | — |
 | Correction request after lock | decide | — | request | — | — | — | — |
 | Read gradebooks / reports | school | own department | own courses | assigned teachers' courses | branch summary (no student marks edit) | none (no direct archive path since simplification) | none |
@@ -550,7 +550,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 | الدور | مجموعة الفصل | محادثة جديدة | محادثات المعلم السابقة |
 |---|---|---|---|
 | الطالب | تبويب في فصله | إدارة مدرسته + المرشد الطلابي | قراءة فقط |
-| ولي الأمر | تبويب في فصول أبنائه | إ��ار�� مدرسة الابن المختار + المرشد الطلابي | قراءة فقط |
+| ولي الأمر | تبويب في فصول أبنائه | إدارة مدرسة الابن المختار + المرشد الطلابي | قراءة فقط |
 | المعلم | فصوله المسندة | كما كان | يرسل |
 | المدير/المالك | يفتحها من الفصول ويديرها | كما كان | — |
 
@@ -870,6 +870,6 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 - فروق خدمة إشعارات الجوال الموجودة: وصف بصمات وصلاحيات قائمة فقط؛ المقارنة صارمة خارجها وتمنع أي تعارض لاحق مع ملفات التطبيق. دور push_worker في الاستعادة المعزولة هوية بلا تسجيل دخول أو كلمة مرور أو عضويات أو تجاوز RLS، وليس تعديلًا للدور الحقيقي. لا تغيير لصلاحيات MCP أو الخدمات.
 | العملية | الحدود |
 |---|---|
-| تنظيف مجموعات اختبار السحابة | سبعة مصادر ثابتة ��لبصمة تخص السحابة فقط، خارج ترحيلات VPS؛ لا تنفيذ حذف في QA، ولا اختراع سجل سحابي مفقود |
+| تنظيف مجموعات اختبار السحابة | سبعة مصادر ثابتة البصمة تخص السحابة فقط، خارج ترحيلات VPS؛ لا تنفيذ حذف في QA، ولا اختراع سجل سحابي مفقود |
 | اختيار سنة المقرر متعدد الشعب | خيارات المدرسة المقروءة بالصلاحيات الحالية فقط؛ لا اعتماد تلقائي لسنة قيد التجهيز، ولا تغيير لعام المدرسة الحالي |
 | هوية HR في my_profile | هوية صاحب الجلسة نفسه من الملف النشط عند غياب هويته السابقة؛ لا تعديل بيانات، ولا تنفيذ للزائر؛ الترحيلة البديلة لا تُطبق مرتين |

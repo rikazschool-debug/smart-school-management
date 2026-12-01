@@ -67,7 +67,7 @@ create or replace function public.org_schools_overview(_org uuid)
 returns table(id uuid, name text, code text, city text, stage_type text, is_active boolean, staff jsonb, staff_total integer, students integer, paused integer, pending_invites integer)
 language plpgsql stable security definer set search_path=public as $$
 begin
-  if not (is_platform_admin() or is_org_owner(_org)) then raise exception 'ليست لديك ��لاحية لهذا الإجراء'; end if;
+  if not (is_platform_admin() or is_org_owner(_org)) then raise exception 'ليست لديك صلاحية لهذا الإجراء'; end if;
   return query
   select s.id, s.name, s.code, s.city, s.stage_type, s.is_active,
     coalesce((select jsonb_object_agg(x.role, x.c) from (select m.role::text role, count(*)::int c from memberships m where m.school_id=s.id and m.is_active and m.role not in ('student','guardian') group by m.role) x), '{}'::jsonb),

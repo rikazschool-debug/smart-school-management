@@ -75,7 +75,7 @@ CREATE OR REPLACE FUNCTION private.edu_detail(_id uuid)
 AS $function$
 DECLARE r edu_records; inner_view boolean; BEGIN
  SELECT * INTO r FROM edu_records WHERE id=_id;
- IF r.id IS NULL OR NOT _edu_read(r) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
+ IF r.id IS NULL OR NOT _edu_read(r) THEN RAISE EXCEPTION 'غير م��رح' USING ERRCODE='42501'; END IF;
  inner_view := private._edu_inner(r);
  RETURN to_jsonb(r)||jsonb_build_object('can_edit',_edu_manage(r),'can_ack',r.kind='student_plan' AND r.shared AND is_guardian_of(r.student_id),
  'person',coalesce((SELECT full_name FROM students WHERE id=r.student_id),(SELECT full_name FROM teachers WHERE id=r.teacher_id)),

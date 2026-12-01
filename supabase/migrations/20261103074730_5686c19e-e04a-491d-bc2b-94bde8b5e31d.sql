@@ -66,7 +66,7 @@ declare org uuid := coalesce(_org, school_org(_school)); er text[]; t support_ti
     select * into t from support_tickets where id=_post;
     if t.id is null or t.scope<>'school' then raise exception 'تذكرة غير صالحة'; end if;
     if _purpose='support_assign' and not support_manager(t) then raise exception 'الإسناد لمدير المدرسة ومالك المؤسسة'; end if;
-    if _purpose='support_info' and not support_handler(t) then raise exception 'طلب الإفادة لمعا��ج التذكرة'; end if;
+    if _purpose='support_info' and not support_handler(t) then raise exception 'طلب الإفادة لمعالج التذكرة'; end if;
     return query
       select m.user_id, m.school_id, m.role::text from memberships m join schools s on s.id=m.school_id
       where m.is_active and s.org_id=t.org_id and m.user_id<>auth.uid() and m.user_id<>t.requester

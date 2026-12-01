@@ -393,7 +393,7 @@ begin
   select * into s from students where id=_student;
   if s.status <> 'active' then raise exception 'الطالب غير نشط'; end if;
   p := public.attendance_policy(s.school_id, d);
-  if p.id is null or not public.att_is_school_day(p, d) then raise exception 'اليوم ليس يوم دراسة'; end if;
+  if p.id is null or not public.att_is_school_day(p, d) then raise exception 'اليو�� ليس يوم دراسة'; end if;
   if _kind not in ('quick','permission') then raise exception 'نوع غير صحيح'; end if;
   if _kind='quick' and lt < p.day_end then raise exception 'الاستلام السريع بعد نهاية الدوام (%). أثناء الدوام قدّم استئذانًا', to_char(p.day_end,'HH24:MI'); end if;
   if _kind='permission' and coalesce(trim(_reason),'')='' then raise exception 'سبب الاستئذان مطلوب'; end if;
