@@ -35,7 +35,7 @@ begin
         end loop;
         if not hit then st := 'refused'; msg := 'لا توجد عضوية بهذه الصفة في ا��مدرسة'; end if;
       elsif _action = 'org_login_off' then
-        if exists(select 1 from memberships where user_id=r.uid and org_id=o and role='org_owner') then st := 'refused'; msg := 'لا ��ُوقف دخول مالك المجموعة من هنا';
+        if exists(select 1 from memberships where user_id=r.uid and org_id=o and role='org_owner') then st := 'refused'; msg := 'لا يُوقف دخول مالك المجموعة من هنا';
         else
           msg := 'لا تغيير';
           for m in select id from memberships where user_id=r.uid and org_id=o and is_active loop

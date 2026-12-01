@@ -33,7 +33,7 @@ async def main():
         await pg.get_by_role("button", name="ربط", exact=True).first.click(); await pg.wait_for_timeout(2500)
         await pg.get_by_label("إسناد").select_option(label="موظف متابعة تجريبي"); await pg.wait_for_timeout(2500)
         t = await pg.inner_text("body"); await pg.screenshot(path=str(OUT / "2_officer_detail_phone.png"))
-        check("2 receive → contact → incomplete → manual link → assign recorded on the timeline", all(x in t for x in ["تم الاستلام", "تواصل", "شهادة الصف السابق", "ربط بسجل طالب", "موظف ��تا��عة تجريبي"]), t[:400])
+        check("2 receive → contact → incomplete → manual link → assign recorded on the timeline", all(x in t for x in ["تم الاستلام", "تواصل", "شهادة الصف السابق", "ربط بسجل طالب", "موظف متابعة تجريبي"]), t[:400])
         check("3 officer has no decision buttons", await pg.get_by_role("button", name="قبول", exact=True).count() == 0)
         await pg.goto(B + "/app/admissions?tab=apps"); await pg.wait_for_timeout(3500)
         async with pg.expect_download() as dx: await pg.get_by_role("button", name="Excel").click()

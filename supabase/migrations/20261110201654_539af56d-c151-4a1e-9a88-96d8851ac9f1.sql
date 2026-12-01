@@ -141,7 +141,7 @@ create or replace function public.health_file(_student uuid) returns jsonb langu
 declare s uuid := _health_school(_student); staff boolean; g boolean; r jsonb;
 begin
   staff := _health_ok(s,'view'); g := is_guardian_of(_student);
-  if not (staff or g) then raise exception 'غير مصرح لك بهذا الملف الصحي'; end if;
+  if not (staff or g) then raise exception 'غير مصرح لك به��ا الملف الصحي'; end if;
   select jsonb_build_object(
     'viewer', case when staff then 'staff' else 'guardian' end,
     'can_record', staff and _health_ok(s,'record'), 'can_manage', (staff and _health_ok(s,'manage')) or g,

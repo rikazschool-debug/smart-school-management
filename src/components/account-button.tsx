@@ -17,7 +17,7 @@ export function AccountButton({ role, kind, recordId, email, schoolId, label = "
       if (error) toast.error(arabicError(error));
       else toast.success(owner ? "أُنشئت الدعوة: يدخل صاحب الحساب ببريده ليرتبط حسابه" : "أُرسل طلب الحساب إلى مالك المؤسسة للمراجعة");
     }}>
-      <Send className="size-4" /> {owner ? label : "طلب حساب من المالك"}
+      <Send className="size-4" /> {owner ? label : "طلب حساب من ��لم��لك"}
     </Button>
   );
 }

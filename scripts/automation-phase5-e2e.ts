@@ -58,7 +58,7 @@ try {
   const v = await call(owner, "au_validate", { _org: org, _event: "adm.task.overdue", _def: def });
   check("engine accepts the designer definition", v.data?.ok === true, v.data);
   const layout = { v: 1, nodes, edges };
-  const save = await call(owner, "au_rule_save_full", { _org: org, _id: null, _name: "متابعة التكليفات المتأخرة (تجريبية)", _description: "مسار من المصمم المرئي", _event: "adm.task.overdue", _schools: [S], _def: def, _layout: layout });
+  const save = await call(owner, "au_rule_save_full", { _org: org, _id: null, _name: "متابعة الت��لي��ات المتأخرة (تجريبية)", _description: "مسار من المصمم المرئي", _event: "adm.task.overdue", _schools: [S], _def: def, _layout: layout });
   check("saved as a draft from the designer", !!save.data && !save.error, save.error);
   const rid = save.data as string;
   let g = (await call(owner, "au_rule_get", { _id: rid })).data;
@@ -70,7 +70,7 @@ try {
   // ---------- 2. message template guards ----------
   const tpl = async (title: string, ev = "adm.task.overdue", rc = ["assigner"]) => (await call(owner, "au_validate", { _org: org, _event: ev, _def: { schedule: { type: ev === "adm.task.overdue" ? "condition" : "condition" }, steps: [{ type: "notify", recipients: rc, title }] } })).data;
   check("registered variable allowed in a message", (await tpl("متأخر {{days_overdue}} يوم")).ok === true);
-  check("identifier variable rejected in a message", (await tpl("فر�� {{school}}")).ok === false);
+  check("identifier variable rejected in a message", (await tpl("فرع {{school}}")).ok === false);
   check("unknown variable rejected", (await tpl("{{password}} x")).ok === false);
   check("markup / code rejected in a message", (await tpl("<script>x</script>")).ok === false && (await tpl("x {select 1}")).ok === false);
   check("variables rejected in family messages", (await tpl("غياب {{days}}", "att.student.repeated", ["guardian"])).ok === false);

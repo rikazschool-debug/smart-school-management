@@ -111,7 +111,7 @@ try {
   const noR = await vp.c.rpc("adm_task_update", { _id: T, _due: plus(8), _assignee: null, _reason: "", _rev: pg });
   check("T8 change after start requires reason", !!noR.error);
   const nT1 = await notes(t1.id);
-  const up = (await vp.c.rpc("adm_task_update", { _id: T, _due: plus(8), _assignee: null, _reason: "تأخر البيانات", _rev: pg })).data as number;
+  const up = (await vp.c.rpc("adm_task_update", { _id: T, _due: plus(8), _assignee: null, _reason: "تأخر ��لبيانات", _rev: pg })).data as number;
   const ch = (await admin.from("adm_events").select("details").eq("entity_id", T).eq("action", "changed").single()).data!;
   check("T9 due change logged with old/new + reason and notified", (ch.details as any).due_from === plus(5) && (ch.details as any).reason === "تأخر البيانات" && (await notes(t1.id)) === nT1 + 1, ch);
   const noProof = await t1.c.rpc("adm_task_complete", { _id: T, _note: "", _rev: up });

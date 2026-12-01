@@ -46,7 +46,7 @@ create policy sv3_no_direct_storage_read on storage.objects as restrictive for s
 create policy sv3_no_direct_storage_upload on storage.objects as restrictive for insert to authenticated with check(bucket_id<>'rikaz-files' or name not like '%/sv/%');
 create function private.sv3_file_meta(_file uuid,_write boolean) returns jsonb language plpgsql stable security definer set search_path=public as $$ declare f files; e sv_evidence; begin
 select * into f from files where id=_file; select * into e from sv_evidence where file_id=_file;
-if not private._sv3_file_ok(_file,_write) or (not _write and e.validated_at is null) or (_write and (f.uploaded_by<>auth.uid() or e.validated_at is not null)) then raise exception 'الملف غير متاح ضمن صلاحيتك الحالي��'; end if;
+if not private._sv3_file_ok(_file,_write) or (not _write and e.validated_at is null) or (_write and (f.uploaded_by<>auth.uid() or e.validated_at is not null)) then raise exception 'الملف غير متاح ضمن صلاحيتك الحالية'; end if;
 return jsonb_build_object('id',f.id,'path',f.storage_path,'name',f.name,'mime',f.mime_type,'size',f.size_bytes,'hash',e.validation_hash); end $$;
 create function public.sv3_file_meta(_file uuid,_write boolean default false) returns jsonb language sql security invoker set search_path=public as $$ select private.sv3_file_meta(_file,_write) $$;
 revoke all on function private.sv3_file_meta(uuid,boolean),public.sv3_file_meta(uuid,boolean) from public,anon; grant execute on function private.sv3_file_meta(uuid,boolean),public.sv3_file_meta(uuid,boolean) to authenticated;

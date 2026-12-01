@@ -99,7 +99,7 @@ async def main():
         check('failure path can be edited visually', await panel.get_by_role('button',name='حذف الخطوة',exact=True).count()>0)
         await panel.screenshot(path=str(D/'6_bus_and_failure.png'))
         # Save before navigating; never approve or activate.
-        await page.get_by_role('button',name='حف�� المسودة',exact=True).click()
+        await page.get_by_role('button',name='حفظ المسودة',exact=True).click()
         await page.wait_for_timeout(1500)
         await c.close()
         # Real shared principal session: saved document bytes through the UI.
