@@ -383,7 +383,7 @@ const en: Dict = {
   "كتبه": "Written by",
   "النشر": "Publication",
   "لم يُنشر": "Not published",
-  "��لا��ظة المراجعة:": "Review note:",
+  "ملاحظة المراجعة:": "Review note:",
   "تعديل": "Edit",
   "أكمل: {m}": "Complete: {m}",
   "أُرسل للمراجعة": "Submitted for review",

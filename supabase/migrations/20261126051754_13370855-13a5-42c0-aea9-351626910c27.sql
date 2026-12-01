@@ -34,7 +34,7 @@ alter table public.au_events add constraint au_events_sens check (sensitivity in
 update public.au_events set section='admin_tasks', source='adm_tasks', source_kind='scan', timing='كل 15 دقيقة (فحص مفهرس school_id,status,due_date)',
   dedupe='task_id + due_date', status='tested', existing='adm_daily_reminders يذكّر المكلَّف قبل الموعد بيوم — لا تداخل', recipients=array['assigner','assignee'] where code='adm.task.overdue';
 insert into public.au_events(code,label,recipients,section,area,source,source_kind,timing,sensitivity,dedupe,existing,status,note) values
- ('adm.task.created','إنشاء تكليف إداري',array['assigner','assignee'],'admin_tasks','school','adm_tasks','trigger','فوري عند الإدراج','normal','task_id','adm_task_create يُشعر المكلَّف','registered','تكرار مع إشعار قائم'),
+ ('adm.task.created','إنشاء تكليف إداري',array['assigner','assignee'],'admin_tasks','school','adm_tasks','trigger','فوري عند الإدراج','normal','task_id','adm_task_create يُشعر المكلَ��ف','registered','تكرار مع إشعار قائم'),
  ('adm.task.due_soon','قرب موعد تكليف',array['assignee'],'admin_tasks','school','adm_tasks','scan','يومي','normal','task_id+due_date','adm_daily_reminders (18:00)','blocked','مغطى بالكامل بوظيفة قائمة'),
  ('adm.request.submitted','تقديم طلب إداري',array['requester','handler'],'admin_requests','school','adm_requests','trigger','فوري','normal','request_id','إشعار للمعالج قائم','registered',null),
  ('adm.request.stale','طلب إداري بلا معالجة',array['handler','principal'],'admin_requests','school','adm_requests','scan','كل 15 دقيقة','normal','request_id+day',null,'registered','فرصة جديدة'),
@@ -103,7 +103,7 @@ insert into public.au_operators values
  ('eq','يساوي',array['number','percent','text','status','date','bool','uuid'],'one'),('neq','لا يساوي',array['number','percent','text','status','date','bool','uuid'],'one'),
  ('gt','أكبر من',array['number','percent','date'],'one'),('lt','أقل من',array['number','percent','date'],'one'),
  ('gte','أكبر من أو يساوي',array['number','percent','date'],'one'),('lte','أقل من أو يساوي',array['number','percent','date'],'one'),
- ('contains','يحتوي',array['text'],'one'),('not_contains','لا يحتوي',array['text'],'one'),('in','ض��ن القائمة',array['status','text','uuid'],'list'),
+ ('contains','يحتوي',array['text'],'one'),('not_contains','لا يحتوي',array['text'],'one'),('in','ضمن القائمة',array['status','text','uuid'],'list'),
  ('between','بين قيمتين',array['number','percent','date'],'two'),('empty','فارغ',array['number','percent','text','status','date','uuid'],'none'),
  ('not_empty','غير فارغ',array['number','percent','text','status','date','uuid'],'none'),('before','قبل تاريخ',array['date'],'one'),('after','بعد تاريخ',array['date'],'one'),
  ('within_days','خلال مدة (أيام)',array['date'],'one');

@@ -177,7 +177,7 @@ try {
   await admin.from("student_guardians").update({ can_follow: true }).eq("student_id", F["A"]).eq("guardian_id", GR["g1"].id);
   must(await owner.c.rpc("au_contact_pref_set", { _org: org, _user: g1.id, _channel: "whatsapp", _allowed: false, _reason: "سحب الموافقة للاختبار فقط" }), "withdraw consent");
   check("withdrawing consent blocks an already prepared message", (await admin.rpc("_au_msg_guard", { _id: liveMessage.id })).data === "no_consent");
-  must(await owner.c.rpc("au_contact_pref_set", { _org: org, _user: g1.id, _channel: "whatsapp", _allowed: true, _reason: "إعادة الموافقة الاصطناعية للاختبار" }), "restore consent");
+  must(await owner.c.rpc("au_contact_pref_set", { _org: org, _user: g1.id, _channel: "whatsapp", _allowed: true, _reason: "إعادة الموافقة الاصطناعي�� للاختبار" }), "restore consent");
   // Provider events are simulated against our own message only: no request goes to WATI.
   await admin.from("au_msgs").update({ status: "sending" }).eq("id", liveMessage.id);
   must(await admin.rpc("_au_msg_status", { _ref: liveMessage.client_ref, _status: "read" }), "read callback");

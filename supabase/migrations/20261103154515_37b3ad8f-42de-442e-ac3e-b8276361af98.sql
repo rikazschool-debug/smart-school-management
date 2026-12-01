@@ -33,7 +33,7 @@ create trigger pc_need_corr before insert or update of need_line_id on public.pc
 do $$ declare d text; begin
   -- draft save: compare others' reservations + this invoice
   d := pg_get_functiondef('public._pc_expense_ext(uuid,jsonb,boolean)'::regprocedure);
-  d := replace(d, $x$if _pc_need_used(nl.id, false) > nl.qty then raise exception 'الكمية لبند «%» تتجاوز المتبقي (% ��ن %)', nl.description, nl.qty - (_pc_need_used(nl.id, false) - (select sum(qty) from pc_expense_lines where expense_id=_eid and need_line_id=nl.id)), nl.qty; end if;$x$,
+  d := replace(d, $x$if _pc_need_used(nl.id, false) > nl.qty then raise exception 'الكمية لبند «%» تتجاوز المتبقي (% من %)', nl.description, nl.qty - (_pc_need_used(nl.id, false) - (select sum(qty) from pc_expense_lines where expense_id=_eid and need_line_id=nl.id)), nl.qty; end if;$x$,
     $x$if _pc_need_used_excl(nl.id, _eid) + (select sum(qty) from pc_expense_lines where expense_id=_eid and need_line_id=nl.id) > nl.qty then raise exception 'الكمية لبند «%» تتجاوز المتبقي (% من %)', nl.description, nl.qty - _pc_need_used_excl(nl.id, _eid), nl.qty; end if;$x$);
   if d not like '%_pc_need_used_excl%' then raise exception 'ext patch failed'; end if;
   execute d;

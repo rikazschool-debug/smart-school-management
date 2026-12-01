@@ -540,7 +540,7 @@ begin
   perform 1 from pc_custodies where id in (_from, _to) order by id for update;
   select * into a from pc_custodies where id=_from;
   select * into t from pc_custodies where id=_to;
-  if a.id is null or t.id is null or a.org_id <> t.org_id then raise exception 'العهدة غير موجودة'; end if;
+  if a.id is null or t.id is null or a.org_id <> t.org_id then raise exception 'العهدة غير موج��دة'; end if;
   if not section_enabled(a.org_id, 'finance') or not _pc_ok(a.org_id, me, 'approve', a.school_id, null, null) then raise exception 'الترحيل يحتاج معتمدًا مخوّلًا' using errcode='42501'; end if;
   if me in (a.holder_id, a.created_by, t.created_by) then raise exception 'لا تعتمد ترحيل عهدتك أو طلبك'; end if;
   if t.holder_id <> a.holder_id then raise exception 'الترحيل لعهدة جديدة للمستلم نفسه؛ للنقل لشخص آخر استخدم طلب النقل'; end if;

@@ -24,7 +24,7 @@ declare r schools; nid uuid; nm text := nullif(trim(coalesce(_name,'')),'');
 begin
   if nm is null then raise exception 'اسم المدرسة مطلوب'; end if;
   if _id is null then
-    if not (is_platform_admin() or is_org_owner(_org)) then raise exception 'ليست لديك ��لاحية لهذا الإجراء'; end if;
+    if not (is_platform_admin() or is_org_owner(_org)) then raise exception 'ليست لديك صلاحية لهذا الإجراء'; end if;
     if exists(select 1 from schools where org_id=_org and lower(name)=lower(nm)) then raise exception 'توجد مدرسة بالاسم نفسه في المؤسسة'; end if;
     insert into schools(org_id, name, code, city, stage_type) values (_org, nm, nullif(trim(_code),''), nullif(trim(_city),''), nullif(trim(_stage_type),'')) returning id into nid;
     perform _access_audit(_org, nid, 'school_create', null, null, null, null, jsonb_build_object('name', nm, 'code', _code, 'city', _city, 'stage_type', _stage_type), null);

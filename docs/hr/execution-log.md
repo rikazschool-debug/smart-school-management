@@ -11,7 +11,7 @@ Status ladder (§12.4): مخطط → عقوده جاهزة → قيد التنف
 | P4 | Requests engine, leave → manager → HR → vice cover | منفذ ومختبر (غير منشور) | P2, D5 (owner enters types/policies) | hr-leave-e2e 54/54; hrv-leave-journey 18/18 |
 | P5 | Attendance, shifts, devices | منفذ ومختبر (غير منشور)؛ جهاز فعلي غير متصل — اختُبر الاستقبال فقط | P2, P4 | hr-att-e2e 49/49; hra-journey 12/12 |
 | P6 | Financial movements, advances | منفذ ومختبر (غير منشور) | سياسات المالك | hr-pay-e2e 74/74 |
-| P7 | Payroll: HR prepares, finance reviews, management approves; posting ≠ payment | منفذ ومختبر (غير منشور)؛ القيد والصرف بانتظار الربط المالي | الربط المالي | hr-pay-e2e 74/74; hrp-journey 22/22 |
+| P7 | Payroll: HR prepares, finance reviews, management approves; posting ≠ payment | منفذ ومختبر (غير منشور)؛ ال��يد والصرف بانتظار الربط المالي | الربط المالي | hr-pay-e2e 74/74; hrp-journey 22/22 |
 | P8 | Extensions (recruiting, insurance, housing…) | P8.1 التوظيف منفذ ومختبر (غير منشور)؛ الأداء والتأمين والسكن مخططة (مفاتيحها موقوفة) | — | hr-recruit-e2e 35/35; hrr-journey 12/12 |
 | P9 | Reports, cross-role review | مخطط | all | — |
 | P10 | Migration, launch | مخطط | all | — |
@@ -217,4 +217,4 @@ Prepared and tested in isolation; not applied or enabled. See docs/integrations/
 
 Moved the never-applied pending ADMS contract to the VPS-only migration stream; no old migration was edited. Reused the current bridge source and its database. Added independent per-device delivery consent, preserved org/site activation cutoffs, private Unix/HMAC receiver preparation, metadata-only registry worker and authorized paged raw receipt display. Joint isolated test: 57 assertions, including lost ACK, duplicate receipt, cross-org refusal, raw immutability, PIN scope and unchanged mobile punches; existing bridge 54 tests pass. No live device enabled, trial archive preserved, attendance processing remains off and no employees invented. Live installation/acceptance is tracked separately.
 
-- 2026-11-24: قا��ب Excel للموظفين صار بأقسام «إضافة موظف» 1–6 وترتيبها (صف عناوين الأقسام + صف الأعمدة، 42 عمودًا بإضافة نوع الهوية ورقم النسخة وبيانات الجواز والرخصة والاسم المعروض وتاريخ المباشرة)؛ الاستيراد يطابق بالعنوان فتبقى القوالب القديمة صالحة. اختبار hr-fields.test.ts.
+- 2026-11-24: قالب Excel للموظفين صار بأقسام «إضافة موظف» 1–6 وترتيبها (صف عناوين الأقسام + صف الأعمدة، 42 عمودًا بإضافة نوع الهوية ورقم النسخة وبيانات الجواز والرخصة والاسم المعروض وتاريخ المباشرة)؛ الاستيراد يطابق بالعنوان فتبقى القوالب القديمة صالحة. اختبار hr-fields.test.ts.

@@ -28,7 +28,7 @@ describe("readSheet", () => {
     expect(r.formulas).toEqual(["السطر 2، عمود «الاسم الكامل»"]);
   });
   it("reports a formula without a cached value", () => {
-    expect(readSheet(mk({ B3: { t: "n", f: "1+1" } as XLSX.CellObject })).formulas).toEqual(["السطر 3، عمود «رقم الهوية»"]);
+    expect(readSheet(mk({ B3: { t: "n", f: "1+1" } as XLSX.CellObject })).formulas).toEqual(["السطر 3، عمود «رق�� الهوية»"]);
   });
   it("accepts text that starts with = and keeps leading zeros", () => {
     const r = readSheet(mk({ A2: { t: "s", v: "=نص عادي" }, B2: { t: "s", v: "0012" } }));

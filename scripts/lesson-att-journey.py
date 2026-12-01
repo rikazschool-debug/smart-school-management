@@ -24,7 +24,7 @@ async def main():
         await pg.screenshot(path="/tmp/browser/la/2_approved.png")
         print("approved badge:", await pg.get_by_text("معتمد").count())
         await pg.get_by_role("radiogroup", name="حالة ريم العتيبي").get_by_role("radio", name="بعذر").click()
-        await pg.get_by_role("button", name="حفظ التعديل (بسبب)").click(); await pg.wait_for_timeout(800)
+        await pg.get_by_role("button", name="��فظ التعديل (بسبب)").click(); await pg.wait_for_timeout(800)
         await pg.get_by_role("textbox").last.fill("عذر طبي"); await pg.get_by_role("button", name="حفظ التعديل").last.click(); await pg.wait_for_timeout(2500)
         await pg.get_by_text("سجل الحصة").click(); await pg.wait_for_timeout(500)
         await pg.screenshot(path="/tmp/browser/la/3_log.png")

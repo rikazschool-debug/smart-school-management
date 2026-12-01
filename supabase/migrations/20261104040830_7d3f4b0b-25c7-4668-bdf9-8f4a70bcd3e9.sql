@@ -72,7 +72,7 @@ declare c uuid; r record; s text;
 begin
   for r in select * from (values
     ('school',1,'مبانٍ',false,array['جدران وأسقف','أبواب ونوافذ','دهانات','أرضيات']),
-    ('school',2,'سباكة ودورات مياه',false,array['تسريب','انسداد','خلاطات وأدوات صحية','خزانات ومضخات']),
+    ('school',2,'سباكة ودورات مياه',false,array['تسريب','انسداد','خلاطا�� وأدوات صحية','خزانات ومضخات']),
     ('school',3,'كهرباء',false,array['إنارة','أفياش ومفاتيح','لوحات وقواطع','انقطاع']),
     ('school',4,'تكييف',false,array['لا يبرد','تسريب ماء','صوت أو اهتزاز','صيانة دورية']),
     ('school',5,'أجهزة وتجهيزات',false,array['أجهزة عرض','حاسبات وشبكات','أثاث','أجهزة مختبر']),
@@ -174,7 +174,7 @@ create or replace function public.mt_category_add(_org uuid, _kind text, _parent
 language plpgsql security definer set search_path=public as $$
 declare id uuid;
 begin
-  if not _perm_owner(auth.uid(),_org) then raise exception 'إدارة التصن��فات لمالك المؤسسة' using errcode='42501'; end if;
+  if not _perm_owner(auth.uid(),_org) then raise exception 'إدارة التصنيفات لمالك المؤسسة' using errcode='42501'; end if;
   if _kind not in ('school','bus') or length(trim(coalesce(_name,''))) < 2 then raise exception 'اسم التصنيف مطلوب'; end if;
   if _parent is not null and not exists(select 1 from mt_categories where id=_parent and kind=_kind and parent_id is null and (org_id is null or org_id=_org)) then raise exception 'تصنيف رئيسي غير صالح'; end if;
   insert into mt_categories(org_id,kind,parent_id,name,sort) values (_org,_kind,_parent,trim(_name),5) returning mt_categories.id into id;
