@@ -390,7 +390,7 @@ const ar: Dict = {
   "hr.bulk.done": "تم التنفيذ على {ok} من {total}",
   "hr.bulk.failedOn": "لم يُنفَّذ على:",
   "hr.bulk.needBranch": "اختر الفرع المنقول إليه",
-  "hr.bulk.newBranch": "الفرع الجديد",
+  "hr.bulk.newBranch": "ا��فرع الجديد",
   "hr.bulk.none": "لم يُنفَّذ على أي موظف",
   "hr.bulk.pickBranch": "اختر الفرع",
   "hr.bulk.reasonTitle": "{action} — {n} موظف. اكتب السبب",
@@ -880,7 +880,7 @@ const ar: Dict = {
   "hr.imp.pick": "— اختر —",
   "hr.imp.pickCols": "حدد عمود: {cols}",
   "hr.imp.pickFile": "اختيار ملف",
-  "hr.imp.pickMgr": "اخت�� المسؤول المباشر",
+  "hr.imp.pickMgr": "اختر المسؤول المباشر",
   "hr.imp.pickRole": "اختر دور الدخول",
   "hr.imp.pickSchool": "اختر المدرسة",
   "hr.imp.pickSchoolRow": "«{name}» ← اختر",
@@ -1378,7 +1378,7 @@ const ar: Dict = {
   "hr.tr.pdHours": "ساعات التطوير المهني الموثقة",
   "hr.tr.perfDesc": "دورات تقييم الأداء ونماذجها.",
   "hr.tr.perfTitle": "تقييم الأداء الوظيفي",
-  "hr.tr.title": "التدريب و��لتطوير",
+  "hr.tr.title": "التدريب والتطوير",
 };
 
 const en: Dict = {

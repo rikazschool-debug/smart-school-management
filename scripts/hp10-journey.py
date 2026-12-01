@@ -46,7 +46,7 @@ async def main():
         # opening balances
         await o.goto(B + "/app/hr/opening"); await o.wait_for_timeout(3000)
         await o.set_input_files("input[type=file]", SH + "opening-bad.xlsx"); await o.wait_for_timeout(3500)
-        check("7 preview flags unknown employee and blocks save", await o.get_by_text("الرقم الوظيفي غير موجود في المؤسسة").count() == 1 and await o.get_by_text("صحّح الأخطاء").count() == 1)
+        check("7 preview flags unknown employee and blocks save", await o.get_by_text("الرقم الوظ��في غير موجود في المؤسسة").count() == 1 and await o.get_by_text("صحّح الأخطاء").count() == 1)
         await o.set_input_files("input[type=file]", SH + "opening.xlsx"); await o.wait_for_timeout(3500)
         await o.get_by_label("اسم الدفعة").fill("أرصدة النظام السابق"); await o.get_by_label("إجمالي المصدر (يوم)").fill("27.5")
         await o.get_by_role("button", name="حفظ الدفعة للاعتماد").click(); await o.wait_for_timeout(3000)

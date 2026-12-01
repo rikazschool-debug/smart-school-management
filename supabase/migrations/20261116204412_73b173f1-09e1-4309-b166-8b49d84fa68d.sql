@@ -30,7 +30,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
     jsonb_build_object('code','o4','label','التقويم أثناء الدرس'),jsonb_build_object('code','o5','label','مراعاة الفروق الفردية'),jsonb_build_object('code','o6','label','توظيف مصادر التعلم'))))),
   jsonb_build_object('title','التغذية الراجعة والتوصيات','fields',jsonb_build_array(jsonb_build_object('key','strengths','label','نقاط القوة الملاحظة','type','textarea'),jsonb_build_object('key','feedback','label','التغذية الراجعة','type','textarea','required',true),jsonb_build_object('key','feedback_at','label','وقت تقديم التغذية الراجعة','type','datetime','required',true),jsonb_build_object('key','recs','label','التوصيات','type','recs','required',true,'help','لكل توصية موعد متابعة')))))::text,
  '{"create":"المشرف المسند إليه المعلم","review":"المعلم يطّلع ويعقّب","approve":"المدير يعتمد التقرير أو يعيده","view":"المعلم والمدير والمالك","export":"المشرف والمدير"}',
- 'لا درجة ولا مجموع؛ الوقت المجدول والفعلي منفصلان؛ لكل توصية موعد متابعة؛ اطلاع المعلم لا يعني الاعتماد','��قرير زيارة وصفي'),
+ 'لا درجة ولا مجموع؛ الوقت المجدول والفعلي منفصلان؛ لكل توصية موعد متابعة؛ اطلاع المعلم لا يعني الاعتماد','تقرير زيارة وصفي'),
 ('teacher_ack','اطلاع المعلم وتعقيبه','تسجيل اطلاع المعلم على السجل وتعقيبه دون أن يعني ذلك موافقة','ack',false,
  '{"embedded":true,"create":[],"approve":"none","sections":[{"title":"الاطلاع","fields":[{"key":"ack","label":"اطلعت","type":"text"},{"key":"comment","label":"التعقيب","type":"textarea"}]}]}',
  '{"create":"المعلم صاحب السجل من داخل السجل نفسه","approve":"لا يوجد","view":"المشرف والمدير"}',
@@ -54,7 +54,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
   {"title":"الأنشطة","fields":[{"key":"actions","label":"الأنشطة","type":"actions","required":true},{"key":"review_date","label":"موعد المراجعة","type":"date"}]}]}',
  '{"create":"المشرف مع المعلم","approve":"المدير","view":"المعلم","export":"المدير"}',
  'مرتبطة باحتياج واحد على الأقل','خطة تطوير'),
-('program','البرنامج والحضور','تعريف برنامج أو نشاط تطوير؛ تسجيل الحضور والساعات يُشغَّل في المرحلة الرابعة','program',true,
+('program','البرنامج والحضور','تعريف برنامج أو نشاط تطوير؛ تسجيل الحضو�� والساعات يُشغَّل في المرحلة الرابعة','program',true,
  '{"create":["supervisor","principal"],"approve":"principal","sections":[
   {"title":"البرنامج","fields":[{"key":"title","label":"عنوان البرنامج","type":"text","required":true},{"key":"kind","label":"النوع","type":"select","required":true,"options":["ورشة","درس تطبيقي","تبادل زيارات","دورة","مجتمع تعلم"]},{"key":"starts","label":"التاريخ","type":"date","required":true},{"key":"hours","label":"الساعات المخططة","type":"number","required":true},{"key":"target","label":"الفئة المستهدفة والاحتياج","type":"textarea","required":true},{"key":"trainer","label":"المدرب أو المقدم","type":"text"}]}]}',
  '{"create":"المشرف أو المدير","approve":"المدير، أو المالك أو مفوّض مستقل إن كان الكاتب هو المدير","view":"الحضور والموارد البشرية (المرحلة 4)","export":"المدير"}',

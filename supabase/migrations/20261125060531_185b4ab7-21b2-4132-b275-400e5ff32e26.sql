@@ -7,7 +7,7 @@ AS $function$
 declare t record; prev uuid; u uuid; begin
   select * into t from timetables where id=_id for update;
   if t is null or not _ws_ok(t.school_id,'schedule_drafts','publish') then raise exception 'غير مصرح'; end if;
-  if t.status <> 'published' then raise exception 'انشر الجدول أولًا ثم اعتمده'; end if;
+  if t.status <> 'published' then raise exception 'انشر الجدول أولًا ثم اعتمد��'; end if;
   perform pg_advisory_xact_lock(hashtext('tt-act:' || t.school_id));
   select id into prev from timetables where school_id=t.school_id and is_active;
   if prev = _id then return _id; end if;

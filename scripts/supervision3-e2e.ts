@@ -79,7 +79,7 @@ const recommendation = await rpc("sup2", "sv3_recommendation_save", { _visit: vi
 v = await rpc("t1", "sv3_visit_get", { _id: visit }); let rr = v.recommendations[0]; check("overdue recommendation remains open", rr.overdue && rr.state === "not_started");
 await rpc("t1", "sv3_recommendation_act", { _id: recommendation, _rev: rr.rev, _state: "submitted", _text: "أعددت نموذجًا للأسئلة" }); v = await rpc("t1", "sv3_visit_get", { _id: visit }); rr = v.recommendations[0];
 await denied("t1", "sv3_recommendation_act", { _id: recommendation, _rev: rr.rev, _state: "completed", _text: "أعتمد تنفيذي" }, "teacher cannot verify own completion");
-await rpc("sup2", "sv3_recommendation_act", { _id: recommendation, _rev: rr.rev, _state: "completed", _text: "��م التحقق من نموذج الأسئلة" }); v = await rpc("t1", "sv3_visit_get", { _id: visit }); check("independent recommendation verification", v.recommendations[0].state === "completed");
+await rpc("sup2", "sv3_recommendation_act", { _id: recommendation, _rev: rr.rev, _state: "completed", _text: "تم التحقق من نموذج الأسئلة" }); v = await rpc("t1", "sv3_visit_get", { _id: visit }); check("independent recommendation verification", v.recommendations[0].state === "completed");
 await denied("prb", "sv3_visit_get", { _id: visit }, "other branch direct visit link denied");
 const peerVisit = await rpc("pr", "sv3_visit_save", { _id: null, _rev: null, _p: { ...vp, kind: "peer", participant_ids: [peer], starts_at: new Date(start.getTime() + 7200000).toISOString(), ends_at: new Date(end.getTime() + 7200000).toISOString() } });
 v = await rpc("pr", "sv3_visit_get", { _id: peerVisit }); const peerDoc = await rpc("pr", "sv3_visit_act", { _id: peerVisit, _rev: v.rev, _action: "execute", _text: null });

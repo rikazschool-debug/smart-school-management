@@ -323,7 +323,7 @@ declare l hr_letters; t hr_letter_templates; tv hr_letter_template_versions; e h
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into l from hr_letters where id=_id for update;
-  if not found or not _hr_l_ok(l.employee_id,'issue') then raise exception 'غير موجود أو ��ير مصرح'; end if;
+  if not found or not _hr_l_ok(l.employee_id,'issue') then raise exception 'غير موجود أو غير مصرح'; end if;
   select * into e from hr_employees where id=l.employee_id; select * into t from hr_letter_templates where id=l.template_id;
   if e.user_id = auth.uid() then raise exception 'لا يصدر الموظف خطابًا لنفسه'; end if;
   if l.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
