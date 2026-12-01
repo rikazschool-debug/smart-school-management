@@ -64,7 +64,7 @@ async function main() {
   ok("10 teacher sees 'all' reply but not principal-only reply", tR.some((x: any) => x.shortcut === "hello") && !tR.some((x: any) => x.shortcut === "pr1"));
   ok("11 principal sees both", pR.some((x: any) => x.shortcut === "pr1") && pR.some((x: any) => x.shortcut === "hello"));
   ok("12 non-member gets no replies for a foreign conversation", ((await sa.c.rpc("cs_my_replies", { _conv: conv })).data ?? []).length === 0 || !!(await sa.c.rpc("cs_my_replies", { _conv: conv })).error);
-  await owner.c.rpc("cs_reply_save", { _org: org, _id: r1.data, _title: "ترحيب", _shortcut: "hello", _body: "<b>مرحبًا</b> ��كم", _roles: ["all"], _active: false });
+  await owner.c.rpc("cs_reply_save", { _org: org, _id: r1.data, _title: "ترحيب", _shortcut: "hello", _body: "<b>مرحبًا</b> بكم", _roles: ["all"], _active: false });
   ok("13 disabled reply disappears from composer list", !((await t1.c.rpc("cs_my_replies", { _conv: conv })).data ?? []).some((x: any) => x.shortcut === "hello"));
   ok("14 reply text stored as plain text (no HTML execution path)", ((await owner.c.rpc("cs_admin", { _org: org })).data?.replies ?? []).some((x: any) => x.body === "<b>مرحبًا</b> بكم"));
 

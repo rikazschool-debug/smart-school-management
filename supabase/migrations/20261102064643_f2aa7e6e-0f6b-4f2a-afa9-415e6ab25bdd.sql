@@ -446,7 +446,7 @@ begin
   insert into grade_corrections(gradebook_id, student_id, item_id, old_status, old_score, new_status, new_score, reason, evidence, requested_by)
   values (_gb, _student, _item, coalesce(e.status,'missing'), e.score, _status, case when _status='score' then _score end, trim(_reason), nullif(trim(_evidence),''), auth.uid()) returning id into cid;
   perform public._gb_log(_gb, 'correction_requested', jsonb_build_object('correction', cid));
-  perform public._notify(m.user_id, g.school_id, 'grades', 'طلب تصحيح درجة', public._gb_course_label(g.course_id), '/app/grades?tab=corrections', 'gc-' || cid)
+  perform public._notify(m.user_id, g.school_id, 'grades', 'طلب تصحيح ��رجة', public._gb_course_label(g.course_id), '/app/grades?tab=corrections', 'gc-' || cid)
     from memberships m where m.school_id=g.school_id and m.is_active and m.role in ('principal','vice_principal');
   return cid;
 end $$;

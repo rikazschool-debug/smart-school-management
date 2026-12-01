@@ -106,7 +106,7 @@ language plpgsql security definer set search_path to 'public' as $$
 declare b cs_replies; a cs_replies; sc text := lower(regexp_replace(_cs_clean(_shortcut,30), '^/+', '')); begin
   if not _cs_ok(_org,'replies') then raise exception 'ليست لديك صلاحية لهذا الإجراء'; end if;
   if _cs_clean(_title,80) = '' then raise exception 'العنوان مطلوب'; end if;
-  if sc !~ '^[[:alnum:]_\-\u0600-\u06FF]{1,30}$' then raise exception 'ا��اختصار حروف أو أرقام بلا مسافات (حتى 30)'; end if;
+  if sc !~ '^[[:alnum:]_\-\u0600-\u06FF]{1,30}$' then raise exception 'الاختصار حروف أو أرقام بلا مسافات (حتى 30)'; end if;
   if _cs_clean(_body,2000) = '' then raise exception 'نص الرد مطلوب'; end if;
   if coalesce(array_length(_roles,1),0)=0 then raise exception 'اختر الفئات التي تستخدم الرد'; end if;
   if exists(select 1 from cs_replies r where r.org_id=_org and lower(r.shortcut)=sc and r.id is distinct from _id) then raise exception 'الاختصار مستخدم لرد آخر'; end if;

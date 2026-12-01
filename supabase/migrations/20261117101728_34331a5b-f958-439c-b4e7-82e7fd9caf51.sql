@@ -96,7 +96,7 @@ begin
   "sections":[
    {"title":"سياق الزيارة","fields":[
      {"key":"scheduled_at","label":"الموعد المجدول","type":"datetime","required":true},
-     {"key":"actual_at","label":"ا��وقت الفعلي للزيارة","type":"datetime","required":true},
+     {"key":"actual_at","label":"الوقت الفعلي للزيارة","type":"datetime","required":true},
      {"key":"lesson","label":"الدرس أو الحصة","type":"text","required":true,"example":"رياضيات — الثاني المتوسط/2 — الحصة الثالثة — الكسور العشرية"},
      {"key":"visit_kind","label":"نوع الزيارة","type":"select","required":true,"options":["مجدولة","بطلب المعلم","متابعة"]},
      {"key":"teacher_request","label":"ما طلبه المعلم","type":"textarea","required":true,"when":{"field":"visit_kind","eq":"بطلب المعلم"},"help":"الجانب الذي طلب المعلم الدعم فيه بكلماته."},
@@ -164,7 +164,7 @@ begin
    {"title":"ملاءمة البرنامج","fields":[
      {"key":"q1","label":"ارتبط المحتوى باحتياجي المهني","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
      {"key":"q4","label":"كانت أهداف البرنامج واضحة","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
-     {"key":"q3","label":"كان الوقت كافيًا لما قُدّم","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]}]},
+     {"key":"q3","label":"كان الوقت كافيًا لما قُدّم","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطب��"]}]},
    {"title":"الممارسة والتطبيق","fields":[
      {"key":"q5","label":"أتاح البرنامج ممارسة أو تطبيقًا أثناء الجلسات","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
      {"key":"q2","label":"أستطيع تطبيق ما تعلمته في صفي","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},

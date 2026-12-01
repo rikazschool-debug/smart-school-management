@@ -8,7 +8,7 @@ begin
   for x in select * from jsonb_array_elements(_rows) loop
     i := i + 1; errs := '{}'; st := 'ok'; e := null; ty := null; k := null; sn := null;
     select * into e from hr_employees where org_id=_org and lower(btrim(employee_no)) = lower(btrim(coalesce(x->>'employee_no',''))) and btrim(coalesce(x->>'employee_no','')) <> '';
-    if e.id is null then errs := errs || 'الرقم الوظيفي غير موجود في المؤسسة'::text;
+    if e.id is null then errs := errs || 'الرقم الوظيفي غير م��جود في المؤسسة'::text;
     elsif not _hr_open_row_ok(_kind, e.id, _stage) then errs := errs || 'الموظف خارج نطاق صلاحيتك'::text; e := null;
     elsif e.user_id = auth.uid() then errs := errs || 'لا يُدخل الموظف رصيده'::text; 
     elsif e.status = 'ended' then errs := errs || 'خدمة الموظف منتهية'::text; end if;

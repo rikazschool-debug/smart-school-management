@@ -100,7 +100,7 @@ const en: Dict = {
   "عنوان التذكرة": "Ticket title",
   "التفاصيل": "Details",
   "الأولوية": "Priority",
-  "من��فض��": "Low",
+  "منخفضة": "Low",
   "عادية": "Normal",
   "عالية": "High",
   "عاجلة": "Urgent",

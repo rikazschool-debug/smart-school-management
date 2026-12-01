@@ -23,7 +23,7 @@ describe("student plan readiness", () => {
   it("closing needs an outcome with evidence", () => { expect(planIssues(full(), "closed")).toHaveLength(1); const p = full(); p.plan.outcome = "partial"; p.plan.outcome_note = "القياس البعدي 3 من 5"; expect(planIssues(p, "closed")).toEqual([]); });
 });
 import { compareMeasures, type Measure } from "@/components/education/model";
-const M = (p: Partial<Measure>): Measure => ({ id: Math.random().toString(), goal_index: 0, phase: "formative", scale: "count", score: 1, total: 5, level: "", scale_label: "", tool: "اختبار قصير", sample: 5, measured_on: "2026-11-01", note: "", actor_name: "م", created_at: "2026-11-01T08:00:00Z", ...p });
+const M = (p: Partial<Measure>): Measure => ({ id: Math.random().toString(), goal_index: 0, phase: "formative", scale: "count", score: 1, total: 5, level: "", scale_label: "", tool: "اختبار قص��ر", sample: 5, measured_on: "2026-11-01", note: "", actor_name: "م", created_at: "2026-11-01T08:00:00Z", ...p });
 describe("plan measurement comparison", () => {
   it("one measure gives no change", () => { expect(compareMeasures([M({ phase: "pre" })]).change).toBeUndefined(); });
   it("pre and post on the same tool and total show points and percentage points", () => { expect(compareMeasures([M({ phase: "pre" }), M({ phase: "post", score: 4, measured_on: "2026-11-20" })]).change).toBe("+3 من 5 (+60 نقطة مئوية)"); });

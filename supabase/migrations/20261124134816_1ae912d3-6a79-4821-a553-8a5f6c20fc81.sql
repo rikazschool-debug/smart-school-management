@@ -53,7 +53,7 @@ declare r record; d date:=_sf_today(); soon int:=0; late int:=0; begin
    and (b.due_date=d+3 or b.due_date between d-30 and d-1) loop
   continue when r.rem<=0;
   if r.due_date=d+3 then
-   perform _sf_notify_guardians(r.student_id,r.school_id,'اقتراب موعد الاستحقاق','يستحق '||_sf_money(r.rem)||' من '||_sf_lbl(r.kind,r.term)||' ��لط��لب '||r.full_name||' بتاريخ '||to_char(r.due_date,'YYYY-MM-DD')||'.','sf_soon:'||r.id||':'||r.due_date); soon:=soon+1;
+   perform _sf_notify_guardians(r.student_id,r.school_id,'اقتراب موعد الاستحقاق','يستحق '||_sf_money(r.rem)||' من '||_sf_lbl(r.kind,r.term)||' للطالب '||r.full_name||' بتاريخ '||to_char(r.due_date,'YYYY-MM-DD')||'.','sf_soon:'||r.id||':'||r.due_date); soon:=soon+1;
   else
    perform _sf_notify_guardians(r.student_id,r.school_id,'تأخر السداد','تجاوز '||_sf_lbl(r.kind,r.term)||' للطالب '||r.full_name||' تاريخ استحقاقه '||to_char(r.due_date,'YYYY-MM-DD')||'، والمتبقي '||_sf_money(r.rem)||'.','sf_late:'||r.id||':'||r.due_date); late:=late+1;
   end if;

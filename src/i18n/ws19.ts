@@ -1368,7 +1368,7 @@ export const ar19: Dict = {
   "ws19.pd_plans.80": "لا تحديث بعد",
   "ws19.pd_plans.81": "تنزيل {name}",
   "ws19.pd_plans.82": "حالة النشاط {p}",
-  "ws19.pd_plans.83": "شاهد أو سبب النشاط {p}",
+  "ws19.pd_plans.83": "شاهد أو ��بب النشاط {p}",
   "ws19.pd_plans.84": "حفظ",
   "ws19.pd_plans.85": "إلغاء",
   "ws19.pd_plans.86": "تحديث النشاط",

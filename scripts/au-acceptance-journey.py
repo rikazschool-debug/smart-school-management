@@ -34,7 +34,7 @@ async def designer_cycle(p, tag):
     await expect(p.get_by_role("button", name="تحقق ومحاكاة")).to_be_enabled(timeout=20_000)
     await p.get_by_role("button", name="تحقق ومحاكاة").click()
     await expect(p.get_by_role("heading", name="نتيجة المحاكاة").or_(p.get_by_text("لا يمكن المحاكاة")).first).to_be_visible(timeout=60_000)
-    ok = await p.get_by_role("heading", name="��تيجة المحاكاة").count() > 0 and await p.get_by_text("لا يمكن المحاكاة").count() == 0
+    ok = await p.get_by_role("heading", name="نتيجة المحاكاة").count() > 0 and await p.get_by_text("لا يمكن المحاكاة").count() == 0
     r = rule(rid); return rid, ok, r
 async def main():
     async with async_playwright() as pw:

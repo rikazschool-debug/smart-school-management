@@ -83,7 +83,7 @@ export function ResourcesTab({ orgId }: { orgId: string }) {
                           <div><b>{tr("ws24.resources.291")}</b><div className="mt-1 flex flex-wrap gap-1">{f.map((x) => <Badge key={x.k} cls={x.s ? "bg-warning/15 text-warning-foreground" : undefined}>{x.s ? "● " : ""}{x.l} <span dir="ltr" className="ms-1 font-mono opacity-60">{x.k}</span></Badge>)}</div></div>
                           <div className="space-y-1">
                             <div><b>{tr("ws24.resources.305")} </b>{r["approval"] ?? (ops.some((o) => o !== "read") ? "—" : tr("ws24.resources.295"))}</div>
-                            <div><b>{tr("ws24.resources.306")} </b>{r["search"] ?? "��"} · <b>{tr("ws24.resources.307")} </b>{r["date"] ?? "—"}</div>
+                            <div><b>{tr("ws24.resources.306")} </b>{r["search"] ?? "—"} · <b>{tr("ws24.resources.307")} </b>{r["date"] ?? "—"}</div>
                             <div><b>{tr("ws24.panels.257")} </b>{((r["filters"] ?? []) as string[]).join(tr("ws24.panels.201")) || "—"}</div>
                             {r["note"] && <div><b>{tr("ws24.resources.308")} </b>{r["note"]}</div>}
                           </div>

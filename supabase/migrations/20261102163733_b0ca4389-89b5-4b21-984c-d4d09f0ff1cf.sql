@@ -300,7 +300,7 @@ declare m adm_meetings; x adm_meeting_members; begin
   select * into m from adm_meetings where id=_id;
   select * into x from adm_meeting_members where meeting_id=_id and user_id=auth.uid() for update;
   if m.id is null or x.user_id is null then raise exception 'الرد على الدعوة للمدعوين فقط'; end if;
-  if m.status <> 'scheduled' then raise exception 'الاجتماع غير متاح لل��د'; end if;
+  if m.status <> 'scheduled' then raise exception 'الاجتماع غير متاح للرد'; end if;
   if _rsvp not in ('accepted','declined') then raise exception 'رد غير صالح'; end if;
   if x.rsvp = _rsvp and coalesce(x.rsvp_note,'') = coalesce(nullif(btrim(_note),''),'') then return; end if;
   update adm_meeting_members set rsvp=_rsvp, rsvp_note=nullif(btrim(_note),''), rsvp_at=now() where meeting_id=_id and user_id=auth.uid();

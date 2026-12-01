@@ -17,7 +17,7 @@ async def main():
             try:
                 await o.get_by_role("button", name="الجلسات والمتابعات").click()
                 await expect(o.get_by_text("إدارة الوقت").first).to_be_visible(timeout=20000); check(f"{tag}: agenda shows today's group session", True)
-                await expect(o.get_by_text("لم يحض��").first).to_be_visible(); check(f"{tag}: absent participant marked", True)
+                await expect(o.get_by_text("لم يحضر").first).to_be_visible(); check(f"{tag}: absent participant marked", True)
                 if tag == "desk": await o.screenshot(path=SH + "agenda_desk.png")
                 await o.get_by_role("button", name="الحالات ودراسة الحالة").click(); await o.get_by_role("button", name="سارة المحالة").first.click()
                 await o.get_by_role("button", name="الجلسات", exact=True).click()
@@ -41,7 +41,7 @@ async def main():
                 await expect(o.get_by_text("مرفقات المعلم مع الإحالة")).to_be_visible(timeout=20000); check(f"{tag}: linked referral shown", True)
                 await o.get_by_label("الملخص المشترك").fill(f"نشكر تعاونكم؛ نتابع مع ابنتكم تنظيم الحضور الصباحي ({U})")
                 await o.get_by_text("أؤكد أن النص").click(); await o.get_by_role("button", name="مشاركة مع ولي الأمر").click()
-                await expect(o.get_by_text("لم يُطّلع عليه بعد").first).to_be_visible(timeout=20000); check(f"{tag}: summary shared", True)
+                await expect(o.get_by_text("لم يُ��ّلع عليه بعد").first).to_be_visible(timeout=20000); check(f"{tag}: summary shared", True)
                 await o.screenshot(path=SH + f"case_share_{tag}.png")
                 if tag == "phone": w = await o.evaluate("document.documentElement.scrollWidth"); check("phone: no sideways page scroll", w <= 392, w)
                 check(f"{tag}: no page errors (counselor)", not errs, errs)
