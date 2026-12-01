@@ -411,7 +411,7 @@ language sql stable security definer set search_path=public as $$
       (select string_agg(p.full_name, '، ') from conversation_members o join profiles p on p.id=o.user_id where o.conversation_id=c.id and o.user_id<>auth.uid()), 'محادثة') end,
     c.school_id, s.name,
     (select st.full_name from students st where st.id=c.student_id),
-    case when c.kind='family' then case when c.staff_user_id=auth.uid() then 'ولي الأمر' else case c.staff_kind when 'teacher' then 'المعلم' else 'الإدارة' end end else null end,
+    case when c.kind='family' then case when c.staff_user_id=auth.uid() then 'ولي الأمر' else case c.staff_kind when 'teacher' then 'ال��عل��' else 'الإدارة' end end else null end,
     (select case when x.deleted_at is not null then 'رسالة محذوفة' when x.body='' then '📎 مرفق' else left(x.body, 80) end from messages x where x.conversation_id=c.id and x.created_at>=m.visible_from order by x.seq desc limit 1),
     coalesce(c.last_message_at, c.created_at), c.last_seq,
     (select count(*) from messages x where x.conversation_id=c.id and x.seq>m.last_read_seq and x.sender_id<>auth.uid() and x.deleted_at is null and x.created_at>=m.visible_from),

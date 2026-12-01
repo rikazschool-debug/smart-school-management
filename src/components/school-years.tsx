@@ -118,7 +118,7 @@ export function OfferedGrades({ org }: { org: string }) { const t = useT();
       <select aria-label={t("ws25.co.school_years.14")} className={selectCls("min-w-[12rem]")} value={school} onChange={(e) => { setSchool(e.target.value); setYear(""); setSel(null); }}>
         <option value="">{t("ws25.co.school_years.22")}</option>{(schools.data ?? []).map((s) => <option key={s["id"]} value={s["id"]}>{s["name"]}</option>)}</select>
       <select aria-label={t("ws25.co.school_years.23")} className={selectCls("min-w-[12rem]")} value={year} disabled={!school} onChange={(e) => { setYear(e.target.value); setSel(null); }}>
-        <option value="">{t("ws25.co.school_years.24")}</option>{(years.data ?? []).filter((y) => y["status"] !== "closed").map((y) => <option key={y["id"]} value={y["id"]}>{displayAcademicYear(y["name"])} — {YEAR_STATUS[y["status"]] ?? ""}</option>)}</select>
+        <option value="">{t("ws25.co.school_years.24")}</option>{(years.data ?? []).filter((y) => y["status"] !== "closed").map((y) => <option key={y["id"]} value={y["id"]}>{displayAcademicYear(y["name"])} �� {YEAR_STATUS[y["status"]] ?? ""}</option>)}</select>
     </div>
     {school && year && (grades.isLoading || saved.isLoading ? <LoadingState rows={2} /> : !all.length ? <p className="text-sm text-muted-foreground">{t("ws25.co.school_years.25")}</p> : <>
       <div className="flex flex-wrap gap-2">{(grades.data ?? []).map((g) => { const id = String(g["id"]); const on = cur.includes(id);

@@ -217,7 +217,7 @@ declare c record; pol record; fid uuid := gen_random_uuid(); path text; begin
   if c is null or not _can_circ_scope(c.org_id, c.scope, c.school_id) or c.status<>'draft' then raise exception 'المرفقات تضاف للمسودة من الإدارة'; end if;
   select * into pol from _file_policy(c.school_id);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
-  if _size <= 0 or _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح'; end if;
+  if _size <= 0 or _size > pol.max_bytes then raise exception 'حج�� الملف يتجاوز الحد المسموح'; end if;
   path := c.school_id || '/c/' || _circular || '/' || fid;
   insert into files(id, school_id, storage_path, name, mime_type, size_bytes, source_type, source_id) values (fid, c.school_id, path, left(_name,200), _mime, _size, 'circular', _circular);
   return query select fid, path;

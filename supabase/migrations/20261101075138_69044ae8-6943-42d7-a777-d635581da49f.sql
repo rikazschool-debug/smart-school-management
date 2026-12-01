@@ -117,7 +117,7 @@ create or replace function public.decide_late_joiner(_hw uuid, _student uuid, _a
 declare h record; t record; begin
   select * into h from homework where id=_hw;
   if h is null or not is_course_teacher(h.course_id) then raise exception 'غير مصرح'; end if;
-  if h.status not in ('published','scheduled') then raise exception 'الواجب مغلق أو مؤرشف؛ لا يُلحق به طلاب'; end if;
+  if h.status not in ('published','scheduled') then raise exception '��لواجب مغلق أو مؤرشف؛ لا يُلحق به طلاب'; end if;
   select * into t from homework_targets where homework_id=_hw and student_id=_student for update;
   if t is null or t.join_status is distinct from 'pending' then raise exception 'لا يوجد طلب إلحاق معلق لهذا الطالب'; end if;
   if not exists(select 1 from enrollments e where e.student_id=_student and e.section_id=h.section_id and e.year_id=h.year_id and e.status='active') then raise exception 'الطالب لم يعد مسكنًا في هذه الشعبة'; end if;

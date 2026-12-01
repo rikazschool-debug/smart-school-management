@@ -43,7 +43,7 @@ declare co record; r jsonb; begin
       where h.course_id=_course and hw_staff(h.id) order by h.due_at, st.full_name, a.attempt_no) q;
   elsif _kind='pending' then
     select coalesce(jsonb_agg(x), '[]') into r from (select jsonb_build_object('الواجب', h.title, 'الطالب', st.full_name, 'الحالة',
-      case when g.id is null then 'بانتظار التصحيح' when g.status='in_progress' then 'تصحيح ��ير مكتمل' when g.needs_review then 'يحتاج مراجعة' else 'تصحيح سابق غير ظاهر' end) x
+      case when g.id is null then 'بانتظار التصحيح' when g.status='in_progress' then 'تصحيح غير مكتمل' when g.needs_review then 'يحتاج مراجعة' else 'تصحيح سابق غير ظاهر' end) x
       from homework_submissions s join homework h on h.id=s.homework_id join students st on st.id=s.student_id left join homework_grades g on g.submission_id=s.id
       where h.course_id=_course and hw_staff(h.id) and s.attempt_count>0 and s.status<>'returned' and (g.id is null or g.published_at is null) order by h.due_at, st.full_name) q;
   elsif _kind='results' then

@@ -28,7 +28,7 @@ begin
       {"key":"q4","label":"ربط المحتوى بأمثلة من الصف","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
       {"key":"q2","label":"تفاعل مع المشاركين وأشركهم","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
       {"key":"q5","label":"أدار الوقت والأنشطة بفاعلية","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
-      {"key":"q6","label":"أجاب عن الأسئلة بوضوح","type":"select","required":true,"options":["موافق","مح��يد","غير موافق","لا ينطبق"]}]},
+      {"key":"q6","label":"أجاب عن الأسئلة بوضوح","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]}]},
     {"title":"تعليقات اختيارية","fields":[
       {"key":"comments","label":"ملاحظات للمقدم","type":"textarea","help":"لا تظهر النصوص الحرة في ملخص الإدارة."}]}]}},
 
@@ -87,7 +87,7 @@ begin
       {"key":"source_ref","label":"مصدر الإجراء","type":"text","help":"مثل: توصية زيارة، أو إجراء في خطة، أو قرار اجتماع."},
       {"key":"owner","label":"المسؤول","type":"text","required":true},
       {"key":"due","label":"الموعد","type":"date","required":true},
-      {"key":"state","label":"الحالة","type":"select","required":true,"options":["مفتوح","مُنجز","تعذّر الإغلاق"]},
+      {"key":"state","label":"الحال��","type":"select","required":true,"options":["مفتوح","مُنجز","تعذّر الإغلاق"]},
       {"key":"evidence","label":"الشاهد","type":"textarea","required":true,"when":{"field":"state","eq":"مُنجز"}},
       {"key":"closed_at","label":"تاريخ الإغلاق","type":"date","required":true,"when":{"field":"state","eq":"مُنجز"}},
       {"key":"blocker","label":"سبب التعذر وما يلزم","type":"textarea","required":true,"when":{"field":"state","eq":"تعذّر الإغلاق"}}]}]}},
@@ -142,7 +142,7 @@ begin
    "spec":{"approve":"principal","teacher":true,"create":["supervisor","principal"],"steps":true,"sections":[
     {"title":"قياس التعلم","fields":[
       {"key":"program_ref","label":"البرنامج","type":"text","required":true},
-      {"key":"tool","label":"أداة القي��س","type":"text","required":true,"example":"اختبار قصير من 5 أسئلة عن التقويم البنائي"},
+      {"key":"tool","label":"أداة القياس","type":"text","required":true,"example":"اختبار قصير من 5 أسئلة عن التقويم البنائي"},
       {"key":"same_tool","label":"هل استُخدمت الأداة نفسها قبل وبعد؟","type":"select","required":true,"options":["نعم","لا — أداتان مختلفتان","قياس بعدي فقط"]},
       {"key":"pre","label":"النتيجة قبل","type":"number","when":{"field":"same_tool","eq":"نعم"},"help":"اتركه فارغًا إن لم يُقس؛ الفارغ ليس صفرًا."},
       {"key":"post","label":"النتيجة بعد","type":"number","when":{"field":"same_tool","in":["نعم","قياس بعدي فقط"]}},

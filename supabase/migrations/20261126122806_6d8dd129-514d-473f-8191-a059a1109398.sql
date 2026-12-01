@@ -35,7 +35,7 @@ begin
    if u is not null then
      update mt_requests set status='assigned', assignee_id=u where id=rid returning * into r;
      perform _au_mt_ev(rid, boss, 'auto_assign', jsonb_build_object('assignee',u,'source','automation'));
-     perform _mt_note(r, u, 'أُسند إليك طلب صيانة', 'assign:'||u);
+     perform _mt_note(r, u, 'أُسند إليك طلب ��يانة', 'assign:'||u);
    else
      update mt_requests set status='awaiting_assign' where id=rid returning * into r;
      perform _mt_notify_follow(r, 'طلب جديد بانتظار الإسناد', 'new');

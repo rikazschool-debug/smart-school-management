@@ -102,7 +102,7 @@ declare m sv5_measures; sch uuid; g grades; secs uuid[]; crs courses; tid uuid; 
  select * into g from grades where id=(_p->>'grade_id')::uuid and school_id=sch; if g.id is null then raise exception 'اختر صفًا من الفرع نفسه'; end if;
  secs:=coalesce((select array_agg(x::uuid) from jsonb_array_elements_text(coalesce(_p->'section_ids','[]')) x),'{}');
  if exists(select 1 from unnest(secs) s where not exists(select 1 from sections where id=s and grade_id=g.id and school_id=sch and year_id=(_p->>'year_id')::uuid)) then raise exception 'الفصول المختارة ليست من الصف والعام نفسيهما'; end if;
- if not exists(select 1 from academic_years where id=(_p->>'year_id')::uuid and school_id=sch) then raise exception 'اختر العام الدراسي'; end if;
+ if not exists(select 1 from academic_years where id=(_p->>'year_id')::uuid and school_id=sch) then raise exception 'اختر العام ال��راسي'; end if;
  if nullif(_p->>'term_id','') is not null and not exists(select 1 from terms where id=(_p->>'term_id')::uuid and year_id=(_p->>'year_id')::uuid) then raise exception 'الفصل الدراسي ليس من العام المختار'; end if;
  sub:=(_p->>'subject_id')::uuid; if not exists(select 1 from subjects where id=sub and school_id=sch) then raise exception 'اختر المادة'; end if;
  if nullif(_p->>'course_id','') is not null then select * into crs from courses where id=(_p->>'course_id')::uuid and school_id=sch and subject_id=sub; if crs.id is null then raise exception 'المقرر ليس من المادة والفرع'; end if;
