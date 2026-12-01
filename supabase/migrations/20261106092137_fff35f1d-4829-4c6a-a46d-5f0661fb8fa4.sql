@@ -349,7 +349,7 @@ create or replace function public.hr_open_save(_org uuid, _kind text, _p jsonb) 
 declare c jsonb; nid uuid; ttl text := btrim(coalesce(_p->>'title','')); ref text := btrim(coalesce(_p->>'source_ref','')); srows int; stot numeric;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
-  if _kind not in ('leave','advance') then raise exception 'نوع غير معروف'; end if;
+  if _kind not in ('leave','advance') then raise exception 'ن��ع غير معروف'; end if;
   if not _hr_open_gate(_org,_kind, case _kind when 'leave' then 'balances' else 'draft' end) then raise exception 'غير مصرح'; end if;
   if length(ttl) < 3 then raise exception 'اكتب عنوان الدفعة'; end if;
   if length(ref) < 2 then raise exception 'اذكر مرجع المصدر (اسم الملف أو النظام السابق)'; end if;
@@ -377,7 +377,7 @@ begin
   -- re-validate on the approver's scope; totals must equal the source before anything is posted
   c := _hr_open_check(b.org_id,b.kind,b.rows,'approve');
   if (c->>'errors')::int > 0 then raise exception 'تغيّرت بيانات % صف منذ الإعداد أو هي خارج نطاقك؛ ألغِ الدفعة وأعد إعدادها', c->>'errors'; end if;
-  if (c->>'duplicates')::int > 0 then raise exception 'سُ��ل % صف من مصدر آخر بعد الإعداد؛ ألغِ الدفعة وأعد إعدادها', c->>'duplicates'; end if;
+  if (c->>'duplicates')::int > 0 then raise exception 'سُجل % صف من مصدر آخر بعد الإعداد؛ ألغِ الدفعة وأعد إعدادها', c->>'duplicates'; end if;
   if (c->>'total')::numeric <> b.source_total then raise exception 'إجمالي الدفعة (%) لا يطابق إجمالي المصدر (%)', c->>'total', b.source_total; end if;
   if (c->>'ok')::int + b.skipped <> b.source_rows then raise exception 'عدد الصفوف (% جديدة + % مسجلة سابقًا) لا يطابق عدد صفوف المصدر (%)', c->>'ok', b.skipped, b.source_rows; end if;
   for r in select * from jsonb_array_elements(c->'rows') loop

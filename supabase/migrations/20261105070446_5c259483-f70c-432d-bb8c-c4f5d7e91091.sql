@@ -257,7 +257,7 @@ create or replace function public.hr_att_shift_save(_org uuid, _id uuid, _p json
 declare s hr_shifts; nm text := nullif(btrim(coalesce(_p->>'name','')),''); sch uuid := nullif(_p->>'school_id','')::uuid;
   st time; en time; gi int; go int; br int; nid uuid;
 begin
-  if not _hrs_org(_org,'hr_attendance','settings') then raise exception 'غير مصرح'; end if;
+  if not _hrs_org(_org,'hr_attendance','settings') then raise exception 'غير مص��ح'; end if;
   if nm is null then raise exception 'اسم الوردية مطلوب'; end if;
   if sch is not null and school_org(sch) <> _org then raise exception 'المدرسة ليست من المؤسسة'; end if;
   begin st := (_p->>'start_time')::time; en := (_p->>'end_time')::time; gi := (_p->>'grace_in_min')::int; go := (_p->>'grace_out_min')::int; br := (_p->>'break_min')::int;

@@ -600,7 +600,7 @@ update au_sections set status='wired' where key in ('bt_homework','evt_trips','e
 update au_recipients set available=true, resolver='المعلمون المسندون فعليًا لشعبة الطالب أو منشئ الواجب (teacher_assignments حية) — لا بث جماعي' where code='teacher';
 update au_recipients set available=true, resolver='المشرف المسند لمعلمي السياق عبر supervisor_teachers في نفس المدرسة' where code='supervisor';
 update au_recipients set available=true, resolver='المدير المباشر من hr_assignments.manager_id النشط — مسارات الاعتماد القائمة لا تتغير' where code='manager';
-update au_recipients set available=true, resolver='ولي أمر الطالب في السياق: رابط student_guardians (can_follow) + عضوية ولي أمر نشطة في نفس ال��درسة؛ إشعار داخلي فقط' where code='guardian';
+update au_recipients set available=true, resolver='ولي أمر الطالب في السياق: رابط student_guardians (can_follow) + عضوية ولي أمر نشطة في نفس المدرسة؛ إشعار داخلي فقط' where code='guardian';
 
 update au_actions set enabled=true, readiness='ready', side_effects='adm_tasks (needs_confirmation) + notifications', service='adm_tasks + _adm_log + _notify — مسار التأكيد القائم',
   required=array['to','title','reason'], optional=array['due_in_days'], risk='medium', needs_human=true, retry='5 محاولات ثم عزل', dedupe='client_id = md5(job+step)',

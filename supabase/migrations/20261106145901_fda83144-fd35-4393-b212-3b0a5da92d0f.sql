@@ -17,7 +17,7 @@ grant execute on function public.support_new_candidates(uuid,text) to authentica
 create or replace function public.support_open(_school uuid, _title text, _body text, _priority text default 'normal', _category uuid default null, _assignee uuid default null, _client_key text default null)
 returns uuid language plpgsql security definer set search_path=public as $$
 declare org uuid; r text; t support_tickets; existing uuid; begin
-  if auth.uid() is null then raise exception 'سجّل الدخ��ل أولًا'; end if;
+  if auth.uid() is null then raise exception 'سجّل الدخول أولًا'; end if;
   if _client_key is not null then
     select id into existing from support_tickets where requester=auth.uid() and client_key=_client_key;
     if existing is not null then return existing; end if;

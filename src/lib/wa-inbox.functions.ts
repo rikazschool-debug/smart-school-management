@@ -182,7 +182,7 @@ async function pullAssign(a: Adm, maxAgeSec: number) {
   } catch (e) {
     const m = e instanceof Error ? e.message : "sync";
     await a.rpc("_wa_assign_fail" as never, { _err: m } as never);
-    throw new Error(`تعذّرت مزامنة الإسنا�� من WATI: ${m.slice(0, 120)}`);
+    throw new Error(`تعذّرت مزامنة الإسناد من WATI: ${m.slice(0, 120)}`);
   }
 }
 
@@ -464,7 +464,7 @@ export const waTemplates = createServerFn({ method: "POST" })
   .middleware([requireWatiInboxAuth])
   .inputValidator((d: { conv: string }) => { if (!UUID.test(d.conv)) throw new Error("bad"); return d; })
   .handler(async ({ data, context }) => {
-    if (!(await caps(context.supabase, data.conv)).template) throw new Error("لا تملك صلاحية «إرسال قوالب واتساب» لهذه المحادثة");
+    if (!(await caps(context.supabase, data.conv)).template) throw new Error("لا تملك صلاحية «إ��سال قوالب واتساب» لهذه المحادثة");
     try { return { ok: true as const, templates: await liveTemplates() }; }
     catch (e) { return { ok: false as const, templates: [] as WaTpl[], error: e instanceof Error ? e.message.slice(0, 160) : "WATI" }; }
   });

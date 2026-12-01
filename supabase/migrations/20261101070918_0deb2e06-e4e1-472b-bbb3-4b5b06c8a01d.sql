@@ -263,7 +263,7 @@ declare c record; h record; nid uuid; types text[]; crit jsonb; csum numeric; mx
   if lp='until' and (lu is null or lu <= due) then raise exception 'الموعد النهائي الإضافي يجب أن يكون بعد موعد التسليم'; end if;
   if lp<>'until' then lu := null; end if;
   mx := nullif(_d->>'max_score','')::numeric;
-  if mx is not null and (mx <= 0 or mx > 1000) then raise exception 'الدرجة القصوى بين 0 و1000'; end if;
+  if mx is not null and (mx <= 0 or mx > 1000) then raise exception 'ا��درجة القصوى بين 0 و1000'; end if;
   crit := coalesce(_d->'criteria','[]'::jsonb);
   if jsonb_array_length(crit) > 0 then
     if mx is null then raise exception 'معايير التصحيح تتطلب درجة قصوى'; end if;

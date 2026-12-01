@@ -433,7 +433,7 @@ const en: Dict = {
   "{n} د": "{n} min",
   "الحصص": "Sessions",
   "تقرير المعلمين والطلاب": "Teachers and students report",
-  "جدولة حص�� / جلسة فورية": "Schedule a class / instant session",
+  "جدولة حصة / جلسة فورية": "Schedule a class / instant session",
   "لا توجد حصص افتراضية": "No virtual classes",
   "ستظهر هنا الحصص التي يجدولها معلموك، ويصلك إشعار بموعدها.": "Classes your teachers schedule will appear here, and you will be notified of their time.",
   "جدول حصة لفصل، أو ابدأ جلسة فورية: صوت جماعي ومشاركة شاشة لطلاب الشعبة.": "Schedule a class for a section, or start an instant session: group audio and screen sharing for the section's students.",
