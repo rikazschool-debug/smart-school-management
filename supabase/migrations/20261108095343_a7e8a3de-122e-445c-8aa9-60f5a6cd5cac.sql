@@ -197,7 +197,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
       jsonb_build_object('key','evt_trips','label','الفعاليات — الرحلات المدرسية','parent','school_admin',
         'actions',jsonb_build_array('view','create','edit','publish','consents','attend','export'),'scopes',jsonb_build_array('branch'),
         'labels',jsonb_build_object('view','عرض الرحلات','create','إنشاء رحلة','edit','تعديل الرحلة','publish','النشر والإلغاء والإكمال','consents','متابعة موافقات أولياء الأمور وبيانات الطوارئ','attend','تسجيل الحضور','export','الطباعة والتصدير')),
-      jsonb_build_object('key','evt_general','label','الفعاليات — الفعاليات العامة','parent','school_admin',
+      jsonb_build_object('key','evt_general','label','الفعاليات �� الفعاليات العامة','parent','school_admin',
         'actions',jsonb_build_array('view','create','edit','publish','attend','export'),'scopes',jsonb_build_array('branch'),
         'labels',jsonb_build_object('view','عرض الفعاليات','create','إنشاء فعالية','edit','تعديل الفعالية','publish','النشر والإلغاء والإكمال','attend','تسجيل الحضور','export','الطباعة والتصدير')),
       jsonb_build_object('key','evt_courses','label','الفعاليات — الدورات','parent','school_admin',
@@ -702,7 +702,7 @@ declare f evt_forms; clean jsonb; aud text; begin
   clean := _evt_check_fields(f.draft);
   if not exists(select 1 from jsonb_array_elements(clean) x where x->>'kind' <> 'section') then raise exception 'أضف حقلًا واحدًا على الأقل'; end if;
   if not exists(select 1 from jsonb_array_elements(clean) x where x->>'role' = 'name' and x->>'audience' in ('all','external')) and aud <> 'internal' then
-    raise exception 'اربط حقلًا بـ«اسم المشارك» يظهر للخارجيين قبل النشر'; end if;
+    raise exception 'اربط حقلًا بـ«اسم المشارك» يظهر للخارجيي�� قبل النشر'; end if;
   if aud <> 'internal' and not exists(select 1 from jsonb_array_elements(clean) x where x->>'role' = 'phone' and x->>'required' = 'true' and x->>'audience' in ('all','external')) then
     raise exception 'اربط حقل جوال إلزاميًا بـ«جوال التواصل» يظهر للخارجيين قبل النشر'; end if;
   if f.version > 0 and (select fields from evt_form_versions where form_id=f.id and version=f.version) = clean then raise exception 'لا تغييرات منذ آخر إصدار منشور'; end if;

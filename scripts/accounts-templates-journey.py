@@ -45,7 +45,7 @@ async def main():
         fmt = ws.cell(2, col("رقم الهوية")).number_format
         check("1 blank student template: Rikaz columns incl. display name, no rows, ID column kept as text, instructions sheet", heads[:3] == ["اسم الطالب", "الاسم المعروض", "رقم الهوية"] and not data and fmt == "@" and "تعليمات" in wb.sheetnames, [heads, len(data), fmt])
         K = ["اسم الطالب", "رقم الهوية", "تاريخ الميلاد", "الجنس", "الصف", "الفصل", "اسم ولي الأمر", "هوية ولي الأمر", "جوال ولي الأمر", "صلة القرابة"]
-        rows = [["طالب قالب أول", nid(8), "2015-03-01", "ذكر", "الأول الا��تد��ئي", "أ", "ولي قالب", "", ph(8), "أب"],
+        rows = [["طالب قالب أول", nid(8), "2015-03-01", "ذكر", "الأول الابتدائي", "أ", "ولي قالب", "", ph(8), "أب"],
                 ["", nid(9), "2015-03-02", "ذكر", "الأول الابتدائي", "أ"],
                 ["طالب بلا هوية", "", "2015-03-03", "ذكر", "الأول الابتدائي", "أ"],
                 ["طالب قالب رابع", "0" + nid(6)[1:], "05/04/2015", "ذكر", "الأول الابتدائي", "أ"]]
@@ -57,7 +57,7 @@ async def main():
         await page.screenshot(path=str(SH / "t1_students_preview.png"))
         check("2 filled template: 4 rows read; missing name, missing ID and an ID starting with 0 flagged before saving; values in Arabic", "4 صف" in tv and "1 صالح" in tv and "الاسم مطلوب" in tv and "رقم الهوية مطلوب" in tv and "ذكر" in tv and "male" not in tv, tv[:700])
         check("3 leading zero of a text ID is kept as typed (not turned into a number)", ("0" + nid(6)[1:]) in tv, tv[:900])
-        await page.get_by_role("button", name=re.compile("تأكيد استيراد 1")).click()
+        await page.get_by_role("button", name=re.compile("تأكيد ��ستيراد 1")).click()
         await page.get_by_text("النتيجة:").wait_for(timeout=60000)
         res = await page.locator("[role=dialog]").inner_text()
         await page.screenshot(path=str(SH / "t2_students_result.png"))

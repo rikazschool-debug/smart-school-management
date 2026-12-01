@@ -596,7 +596,7 @@ begin
   select * into r from hr_pay_runs where id=_run for update;
   if r.id is null or not _hr_py_ok(r.org_id,'prepare') then raise exception 'غير مصرح'; end if;
   if r.status <> 'draft' then raise exception 'المسير ليس مسودة'; end if;
-  if r.rev <> _rev then raise exception 'تغير المسير؛ حدّث الصفحة'; end if;
+  if r.rev <> _rev then raise exception 'ت��ير المسير؛ حدّث الصفحة'; end if;
   if _mode = 'clear' then delete from hr_pay_resolutions where run_id=_run and employee_id=_emp;
   else
     if _mode not in ('exclude','confirm') then raise exception 'إجراء غير معروف'; end if;

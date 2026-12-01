@@ -66,7 +66,7 @@ create or replace function public._sf_carry_check(_org uuid,_from text,_to text,
  if coalesce(cardinality(_dirs),0)=0 or not _dirs <@ array['debit','credit'] then raise exception 'اختر نوع الأرصدة'; end if; end$$;
 
 create or replace function public.sf_org_years(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$begin
- if auth.uid() is null or not (coalesce(is_org_owner(_org),false) or exists(select 1 from schools sc where sc.org_id=_org and coalesce(_sf_ok(sc.id,'view'),false))) then raise exception 'غير مصرح' using errcode='42501'; end if;
+ if auth.uid() is null or not (coalesce(is_org_owner(_org),false) or exists(select 1 from schools sc where sc.org_id=_org and coalesce(_sf_ok(sc.id,'view'),false))) then raise exception 'غير م��رح' using errcode='42501'; end if;
  return coalesce((select jsonb_agg(jsonb_build_object('name',name,'start',st,'current',cur) order by st desc) from (select y.name,min(y.start_date) st,bool_or(y.is_current) cur from academic_years y join schools sc on sc.id=y.school_id where sc.org_id=_org group by y.name) q),'[]'); end$$;
 
 create or replace function public.sf_carry_preview(_org uuid,_from text,_to text,_schools uuid[],_students uuid[],_dirs text[]) returns jsonb language plpgsql stable security definer set search_path=public as $$begin

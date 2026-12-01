@@ -74,7 +74,7 @@ declare o uuid := school_org(_school); y academic_years; prev uuid; pe date; n_e
 begin
   if o is null or not is_org_owner(o) then raise exception 'اعتماد العام من صلاحية مدير النظام فقط'; end if;
   select * into y from academic_years where id=_year and school_id=_school for update;
-  if y.id is null then raise exception 'العام غير موجود في هذه المدرسة'; end if;
+  if y.id is null then raise exception 'العام غير موجود في هذه ال��درسة'; end if;
   if y.is_current then return jsonb_build_object('ok',true,'already',true); end if;
   if y.status = 'closed' then raise exception 'لا يمكن اعتماد عام مغلق'; end if;
   select id, end_date into prev, pe from academic_years where school_id=_school and is_current for update;

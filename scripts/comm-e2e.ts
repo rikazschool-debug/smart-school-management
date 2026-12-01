@@ -298,7 +298,7 @@ const hid = await t3.c.from("messages").select("body, deleted_at").eq("id", msgD
 check("moderation hides content, revision kept", !dec.error && hid.data?.body === "" && !!hid.data?.deleted_at, [dec.error, hid]);
 
 // --- 14-16 circulars ---
-const circ = await owner.c.rpc("save_circular", { _id: null, _school: S, _title: "تعميم الاختبارات", _body: "تبدأ الاختبارات الأحد", _publisher: "إدارة المدرسة", _priority: "important", _requires_ack: true, _ack_due: "2026-11-10", _aud: { roles: ["teacher"] } });
+const circ = await owner.c.rpc("save_circular", { _id: null, _school: S, _title: "تعميم الاختبارات", _body: "تبدأ ��لاختبارات الأحد", _publisher: "إدارة المدرسة", _priority: "important", _requires_ack: true, _ack_due: "2026-11-10", _aud: { roles: ["teacher"] } });
 check("save circular draft", !circ.error, circ.error);
 const pv = await owner.c.rpc("preview_circular_audience", { _school: S, _aud: { roles: ["teacher"] } });
 check("audience preview = 3 teachers", pv.data?.length === 3, pv);

@@ -20,7 +20,7 @@ create or replace function public._ws_sections() returns jsonb language sql immu
  ('schedule_day','اليوم الدراسي والحصص والفسح','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض إعدادات اليوم الدراسي","edit":"تعديل أيام الدراسة والحصص والفسح"}'::jsonb),
  ('schedule_rooms','القاعات','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض القاعات","edit":"إضافة القاعات وتعديلها وحذفها"}'::jsonb),
  ('schedule_requirements','متطلبات المقررات','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض متطلبات توزيع المقررات","edit":"تعديل متطلبات المقررات للتوليد"}'::jsonb),
- ('schedule_loads','أنصبة المعلمين','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض أنصبة المعلمين","edit":"تعديل أنصبة المع��مين"}'::jsonb),
+ ('schedule_loads','أنصبة المعلمين','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض أنصبة المعلمين","edit":"تعديل أنصبة المعلمين"}'::jsonb),
  ('schedule_availability','توفر المعلمين','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض توفر المعلمين","edit":"تعديل توفر المعلمين"}'::jsonb),
  ('schedule_sub_policy','سياسة البدلاء','schedule_workspace',jsonb_build_array('view','edit'),'{"view":"عرض سياسة البدلاء","edit":"تعديل سياسة البدلاء"}'::jsonb)
  ) t(k,l,p,a,labels)
@@ -64,7 +64,7 @@ do $m$ declare f record; d text; n text; begin
     n := case f.k when 'view' then replace(d,'_adm_lead(','_adm_duty_view(')
                  when 'manage' then replace(d,'_adm_lead(','_adm_duty_manage(')
                  else replace(d,'_adm_principal(','_adm_duty_setup(') end;
-    n := replace(n,'إدارة جداول المناوبة لمدير المدرسة والوكيل','لا تملك صلاحية إدارة جداول المناوبة');
+    n := replace(n,'إدارة جداول المناو��ة لمدير المدرسة والوكيل','لا تملك صلاحية إدارة جداول المناوبة');
     if n = d then raise exception 'no guard replaced in %', f.fn; end if;
     execute n;
   end loop;

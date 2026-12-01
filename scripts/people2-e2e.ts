@@ -90,7 +90,7 @@ try {
   // ---------- tags
   check("principal cannot manage tag dictionary", denied(await pA.c.rpc("pp_tag_save", { _org: org, _id: null, _name: "متميز", _color: "green", _kinds: ["teacher"], _active: true })));
   const tag = (await owner.c.rpc("pp_tag_save", { _org: org, _id: null, _name: "متميز", _color: "green", _kinds: ["teacher", "student"], _active: true })).data;
-  const tagG = (await owner.c.rpc("pp_tag_save", { _org: org, _id: null, _name: "متابع��", _color: "amber", _kinds: ["guardian"], _active: true })).data;
+  const tagG = (await owner.c.rpc("pp_tag_save", { _org: org, _id: null, _name: "متابعة", _color: "amber", _kinds: ["guardian"], _active: true })).data;
   check("duplicate tag name refused", denied(await owner.c.rpc("pp_tag_save", { _org: org, _id: null, _name: " متميز ", _color: "red", _kinds: ["teacher"], _active: true })));
   check("principal assigns tag in own school", !(await pA.c.rpc("pp_tag_set", { _kind: "teacher", _id: T2, _tag: tag, _on: true })).error);
   check("assigning the same tag twice is harmless", !(await pA.c.rpc("pp_tag_set", { _kind: "teacher", _id: T2, _tag: tag, _on: true })).error && (await admin.from("pp_tag_links").select("id").eq("rec_id", T2).is("removed_at", null)).data!.length === 1);
