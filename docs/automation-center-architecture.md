@@ -118,7 +118,7 @@
 
 - Outboxes: `acct_outbox` (رسالة «الحساب جاهز»)، `evt_outbox` (الفعاليات)، `sf_outbox` (910 صف `blocked` بانتظار ربط وافق — وافق معطل)، `api_deliveries`.
 - جولات التشغيل: `attendance_tick_runs`, `ev_tick_runs`, `file_cleanup_runs`, `cleanup_alerts`, `sf_carry_runs`, `tt_gen_runs`, `class_group_runs`.
-- مساعد «سند»: `src/lib/sanad.functions.ts` (`askSanad`، قراءة فقط بعميل RLS للمستخدم، مفتاح `GEMINI_API_KEY`)، و`src/components/sanad.tsx`.
+- مسا��د «سند»: `src/lib/sanad.functions.ts` (`askSanad`، قراءة فقط بعميل RLS للمستخدم، مفتاح `GEMINI_API_KEY`)، و`src/components/sanad.tsx`.
 - مكان المركز المقترح: بطاقة جديدة في `src/components/owner-portal.tsx` بجوار بطاقة «التكاملات وواجهات API» (السطر 143)، ومسار `/app/automation` بنفس نمط `/app/integrations` (شريط تبويبات خاص بلا قائمة جانبية، `src/lib/roles.ts` السطر 129).
 
 ---
@@ -210,7 +210,7 @@
 | Event Bus | triggers على سجلات الأحداث القائمة (لا تعديل في RPCs الأقسام)؛ الفحص الأول `exists(select 1 from au_rules where active and event=…)` بفهرس جزئي، مثل `_api_emit` |
 | Transactional Outbox | الإدراج في `au_outbox` داخل نفس معاملة الحدث؛ إذا تراجعت المعاملة لا يوجد حدث |
 | Job Queue | `au_jobs` + `FOR UPDATE SKIP LOCKED` + دفعات (افتراضي 200) + حد زمني للتشغيل (≤ 3 ثوانٍ ثم يتوقف ويكمل في الدورة التالية) |
-| الشروط المتفرعة | م��قيِّم plpgsql لشجرة JSON بمشغلات محدودة (=, ≠, >, <, in, between, is_empty, contains) على متغيرات من الدليل فقط — لا SQL ديناميكي من المستخدم إطلاقًا |
+| الشروط المتفرعة | مُقيِّم plpgsql لشجرة JSON بمشغلات محدودة (=, ≠, >, <, in, between, is_empty, contains) على متغيرات من الدليل فقط — لا SQL ديناميكي من المستخدم إطلاقًا |
 | التنفيذ الفوري/المؤجل | `run_at = now()` أو `now() + delay`؛ «فوري» = الدورة التالية |
 | تسلسلي/متوازي | الخطوات مرتبة داخل الوظيفة؛ «متوازي» = وظائف مستقلة بنفس run |
 | Idempotency | `au_outbox.dedupe_key` فريد + `au_jobs.idem_key = rule_version:entity:action:period` فريد + `_notify` يمنع التكرار بـ `dedupe_key` |
@@ -258,7 +258,7 @@
 قسم جديد في دليل الصلاحيات `automation` بأفعال مستقلة:
 `view`, `create`, `edit_draft`, `simulate`, `approve`, `toggle`, `templates`, `view_runs`, `retry`, `kill_switch`.
 
-- **الاعتماد النهائي `approve` ومفتاح الإيقاف الطارئ الشامل: مدير النظام فقط** (`is_org_owner`)، غير قابلين للتفويض في المرحلة الأولى.
+- **الاعتماد النهائي `approve` ومفتاح الإ��قا�� الطارئ الشامل: مدير النظام فقط** (`is_org_owner`)، غير قابلين للتفويض في المرحلة الأولى.
 - البقية قابلة للتفويض عبر `perm_apply` حسب المجموعة/المدرسة/القسم، والقاعدة لا تعمل خارج نطاق مدارس منشئها المفوَّض.
 - لا اعتماد ذاتي: من أنشأ النسخة لا يعتمدها إلا إذا كان هو مدير النظام (مسجل في `au_log`).
 - كل إجراء يُنفَّذ بهوية «المحرك نيابة عن القاعدة X» ويحترم `section_enabled` ونطاق القاعدة؛ المستلمون يُحسبون من دوال النطاق القائمة (أعضاء الفرع النشطين) — لا مستلم من خارج المنظمة.

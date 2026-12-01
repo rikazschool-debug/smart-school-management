@@ -212,7 +212,7 @@ begin
       d := replace(d, $x$if perm_scope(_org, me, 'procurement', 'view') is null then raise exception 'غير مصرح' using errcode='42501'; end if;$x$,
         $x$if perm_scope(_org, me, 'procurement', 'view') is null then raise exception 'غير مصرح' using errcode='42501'; end if;
   if coalesce(_limit,50) > 200 and perm_scope(_org, me, 'procurement', 'export') is null then raise exception 'التصدير غير مصرح' using errcode='42501'; end if;$x$);
-      if position('التصدير ��ير مصرح' in d) = 0 then raise exception 'list export patch failed'; end if;
+      if position('التصدير غير مصرح' in d) = 0 then raise exception 'list export patch failed'; end if;
       execute d;
     end if;
   end loop;

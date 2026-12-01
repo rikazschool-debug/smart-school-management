@@ -3,7 +3,7 @@ import { buildSheet, sheetHtml, ACCOUNT_TITLE, MASKED } from "@/lib/hr-sheet";
 import { HR_GROUPS } from "@/lib/hr-fields";
 
 const item = (sensitive: boolean) => ({
-  employee: { id: "1", employee_no: "E-7", full_name: "أحمد ع��ي", status: "active", phone: "+966500000000", national_id: sensitive ? "1012345678" : "••••78", nationality: sensitive ? "سعودي" : null, sensitive, password: "x" },
+  employee: { id: "1", employee_no: "E-7", full_name: "أحمد علي", status: "active", phone: "+966500000000", national_id: sensitive ? "1012345678" : "••••78", nationality: sensitive ? "سعودي" : null, sensitive, password: "x" },
   assignments: [{ school: "فرع الضاحية", start_date: "2026-01-01", is_primary: true, active: true }],
   profile: { iban: sensitive ? "SA0380000000608010167519" : "••••7519", sensitive },
   account: { has_login: true, self_access: false, roles: [{ role: "teacher", school: "فرع الضاحية", active: true }], templates: [] },

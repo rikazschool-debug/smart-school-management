@@ -33,7 +33,7 @@ const identities = must(await client.rpc("staff_hr_identity", { _school: school.
 check("HR ID without login link", identities.some((r) => r.employee_id === employee && r.national_id === "1000000477"));
 must(await admin.from("hr_employee_profile").update({ assignment_note: "" }).eq("employee_id", employee));
 const fallback = must(await client.rpc("staff_extra", { _school: school.id })) as Record<string, unknown>[];
-check("job title fallback", fallback.find((r) => r.employee_id === employee)?.assignment_title === "مساعد إد��ري");
+check("job title fallback", fallback.find((r) => r.employee_id === employee)?.assignment_title === "مساعد إداري");
 must(await client.rpc("hr_employee_profile_save", { _org: org, _emp: employee, _p: { assignment_note: "مسؤول شؤون الكادر" }, _mode: "set" }));
 const anon = createClient(url, key, { auth: { persistSession: false } });
 check("anonymous identity read refused", !!(await anon.rpc("staff_hr_identity", { _school: school.id })).error);

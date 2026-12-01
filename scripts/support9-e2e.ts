@@ -58,7 +58,7 @@ try {
   // 4 baseline: Sun 2026-11-29 14:00 + 2h → Mon 2026-11-30 08:00
   const b0 = await add("2026-11-29 14:00", 2, [0, 1, 2, 3, 4], "07:00", "15:00", A);
   check("4 baseline (no holiday): Sun 14:00 + 2h → Mon 08:00", riyadh(b0.data) === "2026-11-30 08:00", [b0.data, b0.error]);
-  // 5 org-wide holiday on Mon–Tue → Wed 08:00
+  // 5 org-wide holiday on Mon–Tue �� Wed 08:00
   const hol = await owner.c.rpc("support_holiday_save", { _org: org, _school: null, _from: "2026-11-30", _to: "2026-12-01", _name: "إجازة اختبار" });
   const b1 = await add("2026-11-29 14:00", 2, [0, 1, 2, 3, 4], "07:00", "15:00", A);
   check("5 org-wide holiday Mon–Tue skipped: → Wed 08:00", !hol.error && riyadh(b1.data) === "2026-12-02 08:00", [hol.error, b1.data]);

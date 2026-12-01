@@ -105,7 +105,7 @@ try {
   check("coordinator history: A notices + own draft, not the B-only ones", lA.some((n) => n.id === d1.id) && lA.some((n) => n.id === dA.id) && lA.some((n) => n.id === d3.id), lA.map((n) => n.title));
   check("principal without grant sees no history", ((await pr.c.rpc("bc_list", { _org: org, _f: {} })).data as any[]).length === 0);
   check("principal cannot open a notice", has(await pr.c.rpc("bc_get", { _id: d1.id }), "غير مصرح"));
-  check("outsider cannot preview", has(await x.c.rpc("bc_preview", { _org: org, _t: T1 }), "خارج نطاق"));
+  check("outsider cannot preview", has(await x.c.rpc("bc_preview", { _org: org, _t: T1 }), "خا��ج نطاق"));
   check("no direct table read", ((await owner.c.from("bc_notices").select("id")).data ?? []).length === 0);
 
   // history: read counts and filters

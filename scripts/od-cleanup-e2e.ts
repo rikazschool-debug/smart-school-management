@@ -1,4 +1,4 @@
-// Abandoned «الوثائ�� والعقود» draft files: run_file_cleanup removes org_doc_pending files older than 24h, keeps fresh ones
+// Abandoned «الوثائق والعقود» draft files: run_file_cleanup removes org_doc_pending files older than 24h, keeps fresh ones
 // (may still be uploading) and never touches files of saved documents (source_type 'org_doc'). Uses an existing school/user,
 // creates only its own marked files and removes them. Run: NODE_PATH=node_modules bun scripts/od-cleanup-e2e.ts
 import { createClient } from "@supabase/supabase-js";

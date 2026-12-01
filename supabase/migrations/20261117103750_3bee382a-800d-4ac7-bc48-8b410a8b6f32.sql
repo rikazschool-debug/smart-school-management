@@ -190,7 +190,7 @@ begin
       {"key":"agenda","label":"جدول الأعمال","type":"list","required":true},
       {"key":"attendees","label":"الحضور","type":"textarea","required":true},
       {"key":"absent","label":"المعتذرون والغائبون","type":"textarea"}]},
-    {"title":"مجتمع التعلم","fields":[
+    {"title":"مجتمع الت��لم","fields":[
       {"key":"plc_focus","label":"سؤال التعلم أو مشكلة الممارسة","type":"textarea","required":true,"when":{"field":"meeting_kind","eq":"مجتمع تعلم"}},
       {"key":"plc_data","label":"البيانات أو أعمال الطلاب التي نوقشت","type":"textarea","when":{"field":"meeting_kind","eq":"مجتمع تعلم"},"help":"دون أسماء طلاب."}]},
     {"title":"المحضر","fields":[
@@ -207,7 +207,7 @@ begin
    "spec":{"approve":"principal","create":["supervisor"],"sections":[
     {"title":"النشرة","fields":[
       {"key":"title","label":"العنوان","type":"text","required":true},
-      {"key":"audience","label":"الجمهور","type":"select","required":true,"options":["��لمعلمون المسندون","القسم","الفرع"]},
+      {"key":"audience","label":"الجمهور","type":"select","required":true,"options":["المعلمون المسندون","القسم","الفرع"]},
       {"key":"purpose","label":"الهدف من النشرة","type":"textarea","required":true},
       {"key":"body","label":"المحتوى","type":"textarea","required":true},
       {"key":"practice","label":"تطبيق مقترح في الصف","type":"textarea","example":"جرّب بطاقة خروج من سؤالين في حصتين هذا الأسبوع."}]},

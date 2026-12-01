@@ -49,7 +49,7 @@ async def main():
         await p.goto(B + "/app/hr"); await p.wait_for_timeout(3500)
         await p.get_by_role("button", name="استيراد Excel").click(); await p.wait_for_timeout(2000)
         await p.set_input_files('input[aria-label="ملف الاستيراد"]', SH + "b14.xlsx"); await p.wait_for_timeout(2500)
-        lg = p.get_by_label("إنشاء حسابات الدخول مع الملفا��")
+        lg = p.get_by_label("إنشاء حسابات الدخول مع الملفات")
         if await lg.count() and await lg.is_checked(): await lg.uncheck(); await p.wait_for_timeout(800)
         # similar-name search shows the owner (login only) and the batch employee with the batch tag
         await p.get_by_label("المسؤول المباشر للصف 2").click()

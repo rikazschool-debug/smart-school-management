@@ -4,7 +4,7 @@
 - [x] Calls/WhatsApp screens: settings replaced by «إدارة التكامل» (owner); staff use unchanged; page independent of school year
 - [x] Continuity: replay tests (rollback 6/6), browser journey 22/22, receivers unchanged
 - [ ] Real provider connection — blocked: saved values in this copied environment are not the working ones (Maqsam key cannot be read with this environment's encryption key; WATI server address invalid); needs the real values re-entered
-- [ ] WATI key replacement from the page — waits on the owner's answer (default: view + test only)
+- [x] WATI management decision — owner approved view + read-only connection testing only; no key replacement from the page (2026-12-01).
 
 # Automation center handover (stages A–G, 7, 8, 9) — test only
 ## Prompt 5 — closed-year financial setup (test only)

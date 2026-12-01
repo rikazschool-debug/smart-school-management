@@ -33,7 +33,7 @@ describe("VPS speech format and provider boundary", () => {
           ],
         }),
       );
-    expect((await geminiSpeech("اسم اصطناعي", "synthetic-key", undefined, f)).type).toBe(
+    expect((await geminiSpeech("ا��م اصطناعي", "synthetic-key", undefined, f)).type).toBe(
       "audio/wav",
     );
     expect(f.mock.calls[0]![0]).not.toContain("synthetic-key");
