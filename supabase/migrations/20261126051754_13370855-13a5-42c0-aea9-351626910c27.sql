@@ -58,7 +58,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('hr.contract.expiring','قرب انتهاء عقد موظف',array['hr_officer'],'hr_contracts','school','hr_contracts','existing_job','يومي','restricted','contract_id+expiry','hr_contract_alerts_tick','blocked','مغطى بوظيفة قائمة'),
  ('hr.document.expiring','قرب انتهاء وثيقة موظف',array['hr_officer'],'hr_documents','school','hr_documents','existing_job','يومي','restricted','document_id+expiry','hr_doc_alerts_tick','blocked','مغطى بوظيفة قائمة'),
  ('hr.insurance.expiring','قرب انتهاء التأمين',array['hr_officer'],'hr_insurance','school','hr_*','existing_job','يومي','restricted','policy+expiry','hr_in_alerts_tick','blocked','مغطى بوظيفة قائمة'),
- ('hr.attendance.absent','غيا�� أو تأخر موظف',array['hr_officer','principal'],'hr_attendance','school','hr_att_days','trigger','عند إقفال اليوم','restricted','employee+day',null,'registered',null),
+ ('hr.attendance.absent','غياب أو تأخر موظف',array['hr_officer','principal'],'hr_attendance','school','hr_att_days','trigger','عند إقفال اليوم','restricted','employee+day',null,'registered',null),
  ('hr.leave.requested','تقديم طلب إجازة',array['manager','hr_officer'],'hr_leave','school','hr_leave_requests','trigger','فوري','restricted','request_id','مسار الإجازات يُشعر المدير','registered',null),
  ('hr.leave.decided','اعتماد أو رفض إجازة',array['employee'],'hr_leave','school','hr_leave_moves','trigger','فوري','restricted','request_id+stage','إشعار قائم','registered',null),
  ('edu.homework.published','نشر واجب أو اختبار',array['teacher'],'bt_homework','school','homework','trigger','فوري','normal','homework_id','hw_tick يُشعر الطلاب','registered',null),
@@ -103,7 +103,7 @@ insert into public.au_operators values
  ('eq','يساوي',array['number','percent','text','status','date','bool','uuid'],'one'),('neq','لا يساوي',array['number','percent','text','status','date','bool','uuid'],'one'),
  ('gt','أكبر من',array['number','percent','date'],'one'),('lt','أقل من',array['number','percent','date'],'one'),
  ('gte','أكبر من أو يساوي',array['number','percent','date'],'one'),('lte','أقل من أو يساوي',array['number','percent','date'],'one'),
- ('contains','يحتوي',array['text'],'one'),('not_contains','لا يحتوي',array['text'],'one'),('in','ضمن القائمة',array['status','text','uuid'],'list'),
+ ('contains','يحتوي',array['text'],'one'),('not_contains','ل�� يحتوي',array['text'],'one'),('in','ضمن القائمة',array['status','text','uuid'],'list'),
  ('between','بين قيمتين',array['number','percent','date'],'two'),('empty','فارغ',array['number','percent','text','status','date','uuid'],'none'),
  ('not_empty','غير فارغ',array['number','percent','text','status','date','uuid'],'none'),('before','قبل تاريخ',array['date'],'one'),('after','بعد تاريخ',array['date'],'one'),
  ('within_days','خلال مدة (أيام)',array['date'],'one');

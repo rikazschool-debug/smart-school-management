@@ -278,7 +278,7 @@ begin
       amt := round(base * (p_gosi.params->>'employee_rate')::numeric / 100, 2);
       if amt > 0 then items := items || jsonb_build_array(jsonb_build_object('label','التأمينات الاجتماعية (حصة الموظف)','kind','deduction','amount',amt,'source','gosi')); end if;
       amt := round(base * (p_gosi.params->>'employer_rate')::numeric / 100, 2);
-      if amt > 0 then notes := notes || jsonb_build_array('حصة صاحب العمل في التأمينات: '||amt||' (تكلفة لا تُخصم من الموظف)'); ercost := ercost + amt; end if;
+      if amt > 0 then notes := notes || jsonb_build_array('حصة صاحب العمل في التأمينات: '||amt||' (تكلفة ��ا تُخصم من الموظف)'); ercost := ercost + amt; end if;
     end if;
     for a in select * from hr_advances where employee_id=e.id and status='approved' and start_month <= ms order by requested_at loop
       if a.payment_status <> 'paid' then

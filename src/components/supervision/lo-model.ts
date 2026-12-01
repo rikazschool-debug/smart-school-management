@@ -68,7 +68,7 @@ export function mapProblems(map: Field[]): string[] {
   if (new Set(used).size !== used.length) p.push(tr("ws19.lo_model.33"));
   return p;
 }
-/** «لم يُقس» when nobody was measured, never a zero mean. */
+/** «لم يُ��س» when nobody was measured, never a zero mean. */
 export const meanText = (a: Pick<Analysis, "present" | "mean" | "mean_pct" | "scale_max">) => (a.present === 0 || a.mean === null ? tr("ws19.lo_model.34") : tr("ws19.lo_model.35", { mean: String(a.mean), scale_max: String(a.scale_max), mean_pct: String(a.mean_pct) }));
 /** Count cell: «لا توجد بيانات» when nothing is targeted, a real 0 otherwise. */
 export const countText = (n: number, targeted: number) => (targeted === 0 ? tr("ws19.lo_model.36") : String(n));

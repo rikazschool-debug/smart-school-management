@@ -84,7 +84,7 @@ export function validateRows(kind: ImportKind, raw: Row[], existing: { ids: Set<
     const d: Row = {};
     for (const c of SPEC[kind].cols) d[c.key] = String(r[c.h] ?? "").trim();
     const e: string[] = [];
-    if (!d["full_name"]) e.push("الاسم مطلوب");
+    if (!d["full_name"]) e.push("ال��سم مطلوب");
     const email = (d["email"] as string).toLowerCase();
     if (email && !isEmail(email)) e.push("بريد غير صالح");
     if (email && (seenEmail.has(email) || existing.emails.has(email))) e.push("البريد مكرر");

@@ -91,7 +91,7 @@ async def main():
         await mt.goto(B + "/app/team-leave"); await mt.wait_for_timeout(3000)
         check("17 colleague: no HR access, no team requests", c1 == 0 and await mt.get_by_text("لا توجد طلبات من فريقك").count() == 1)
         await h.reload(); await h.wait_for_timeout(3000)
-        await h.get_by_role("button", name="إلغاء الإج��زة").click(); await reason(h, "إعادة جدولة بطلب الإدارة")
+        await h.get_by_role("button", name="إلغاء الإجازة").click(); await reason(h, "إعادة جدولة بطلب الإدارة")
         ab2 = cnt("teacher_absences", {"teacher_id": F["teacher"]})
         await e.reload(); await e.wait_for_timeout(3000)
         check("18 HR cancel: absences released, employee balance back to 30", ab2 == "0" and await e.get_by_text("ملغاة").count() >= 1 and await e.get_by_text("30").count() >= 1, ab2)

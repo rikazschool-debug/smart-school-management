@@ -31,7 +31,7 @@
 | `/api/public/auth/verify-code` | `challenge`, `code`, `portal` | `token` لمرة واحدة |
 | `/api/public/auth/student-login` | `nid`, `csmart` | `token` لمرة واحدة |
 
-خد��ات Supabase تبقى على `https://api.kalmalki.com` منفصلة عن هذه الخدمات. لا فتح لـ`/api/public/auth/send-sms` أو مسارات إدارة Auth، ولا تغيير للمفتاح العام أو أسرار الإنتاج.
+خدمات Supabase تبقى على `https://api.kalmalki.com` منفصلة عن هذه الخدمات. لا فتح لـ`/api/public/auth/send-sms` أو مسارات إدارة Auth، ولا تغيير للمفتاح العام أو أسرار الإنتاج.
 
 **عائق التوجيه الحالي مثبت:** كتلة HTTPS للتطبيق في `/etc/nginx/sites-enabled/rikaz-domains.conf` تحتوي `location ^~ /api/public/ { return 503; }`، مع استثناءات قائمة للخدمات المعتمدة. GET للمسارات الثلاثة أعاد 503 من الخارج. لا يكفي نشر كود routes وحده.
 

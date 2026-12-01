@@ -225,7 +225,7 @@ end $$;
 create or replace function public.hr_att_setup(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare staff boolean := _hr_at_any(_org,'view') or _hr_at_any(_org,'settings') or _hr_at_any(_org,'record');
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل ا��دخ��ل'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
   if not staff then raise exception 'غير مصرح'; end if;
   return jsonb_build_object(
@@ -345,7 +345,7 @@ end $$;
 create or replace function public.hr_att_holiday_save(_org uuid, _school uuid, _date date, _name text) returns uuid language plpgsql security definer set search_path=public as $$
 declare nid uuid; e uuid;
 begin
-  if not _hrs_org(_org,'hr_attendance','settings') then raise exception 'غ��ر مصرح'; end if;
+  if not _hrs_org(_org,'hr_attendance','settings') then raise exception 'غير مصرح'; end if;
   if _date is null or nullif(btrim(coalesce(_name,'')),'') is null then raise exception 'التاريخ والاسم مطلوبان'; end if;
   if _school is not null and school_org(_school) <> _org then raise exception 'المدرسة ليست من المؤسسة'; end if;
   if exists(select 1 from schools s where s.org_id=_org and (_school is null or s.id=_school) and _hr_at_closed(s.id,_date)) then raise exception 'اليوم مغلق؛ أعد فتحه أولًا'; end if;
