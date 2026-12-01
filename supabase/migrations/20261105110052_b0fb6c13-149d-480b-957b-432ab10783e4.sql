@@ -378,7 +378,7 @@ declare e hr_employees;
 begin
   select * into e from hr_employees where id=nullif(_p->>'employee_id','')::uuid and org_id=_org;
   if e.id is null then raise exception 'الموظف غير موجود'; end if;
-  if not _hr_mn_ok(e.id,'draft') then raise exception 'غير مصرح بإعداد السلف لهذا الموظف'; end if;
+  if not _hr_mn_ok(e.id,'draft') then raise exception 'غي�� مصرح بإعداد السلف لهذا الموظف'; end if;
   if e.user_id = auth.uid() then raise exception 'اطلب سلفتك من «خدماتي الوظيفية»'; end if;
   if e.status <> 'active' then raise exception 'الموظف غير نشط'; end if;
   return _hr_adv_new(_org, e.id, _p, false);
@@ -536,7 +536,7 @@ begin
   update hr_pay_runs set totals=jsonb_build_object('employees',n_inc,'gross',tg,'deductions',td,'net',tn,'currencies',to_jsonb(curs),
       'blocked',(select count(*) from hr_pay_lines where run_id=_run and status='included' and jsonb_array_length(blockers)>0),
       'excluded',(select count(*) from hr_pay_lines where run_id=_run and status='excluded')),
-    notes=jsonb_build_array('التأمينات الاجتماعية ومكافأة نهاية الخدمة والعمل الإضافي لا تُحتسب حتى تُعتمد سياساتها','بنود العقد السنوية ولمرة واحدة تُضاف بقرار','التقريب لأقرب هللة (منزلتا�� عشريتان)'),
+    notes=jsonb_build_array('التأمينات الاجتماعية ومكافأة نهاية الخدمة والعمل الإضافي لا تُحتسب حتى تُعتمد سياساتها','بنود العقد السنوية ولمرة واحدة تُضاف بقرار','التقريب لأقرب هللة (منزلتان عشريتان)'),
     prepared_by=auth.uid(), prepared_at=now() where id=_run;
 end $$;
 

@@ -67,7 +67,7 @@ declare a lesson_attendance; m jsonb; old text; ch jsonb := '[]'; st text; w tex
 begin
   select * into a from lesson_attendance where id=_id for update;
   if a.id is null then raise exception 'غير مصرح'; end if;
-  if a.kind <> 'daily' then raise exception 'سجلات حضور الحصص السابقة للعرض ��قط'; end if;
+  if a.kind <> 'daily' then raise exception 'سجلات حضور الحصص السابقة للعرض فقط'; end if;
   w := public._la_writer(a);
   if w is null then
     if public._la_mine(a.slot_id, a.date) then raise exception 'انتهت مدة تعديل المعلم لهذا الكشف'; end if;

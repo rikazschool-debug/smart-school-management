@@ -177,7 +177,7 @@ returns integer language plpgsql security definer set search_path = public as $$
 declare c record; n int; r record; begin
   select * into c from circulars where id=_id for update;
   if c is null or not _can_circ_scope(c.org_id, c.scope, c.school_id) then raise exception 'غير مصرح'; end if;
-  if c.status<>'published' then raise exception 'الإضافة للتعاميم المنشورة فقط'; end if;
+  if c.status<>'published' then raise exception 'الإضافة للتعاميم المنشورة ��قط'; end if;
   insert into circular_recipients(circular_id, user_id, first_version, ack_required_version, school_id, roles, added_reason, added_by)
     select distinct on (m.user_id) _id, m.user_id, c.version, case when c.requires_ack and coalesce(_require_ack,true) then c.version else null end, m.school_id,
       (select string_agg(distinct x.role::text, ',') from memberships x where x.user_id=m.user_id and x.school_id=m.school_id and x.is_active), 'manual', auth.uid()

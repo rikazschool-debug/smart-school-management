@@ -158,7 +158,7 @@ declare co record; r jsonb; begin
       where h.course_id=_course and h.status in ('published','closed') and hw_family(h.id, t.student_id) and not hw_staff(h.id)) q;
     return r;
   end if;
-  if not exists(select 1 from homework h where h.course_id=_course and hw_staff(h.id)) and not is_course_teacher(_course) then raise exception 'لا تملك صلاحية تقارير هذا المقرر'; end if;
+  if not exists(select 1 from homework h where h.course_id=_course and hw_staff(h.id)) and not is_course_teacher(_course) then raise exception 'لا تملك صلاحية تقارير هذ�� المقرر'; end if;
   if _kind='homework' then
     select coalesce(jsonb_agg(x), '[]') into r from (select jsonb_build_object('الواجب', h.title, 'الحالة', h.status, 'الإتاحة', to_char(h.available_from at time zone 'Asia/Riyadh', 'YYYY-MM-DD HH24:MI'),
       'الموعد', to_char(h.due_at at time zone 'Asia/Riyadh', 'YYYY-MM-DD HH24:MI'), 'المستهدفون', (select count(*) from homework_targets t where t.homework_id=h.id and t.removed_at is null),

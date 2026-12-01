@@ -543,7 +543,7 @@ begin
   if a.id is null or t.id is null or a.org_id <> t.org_id then raise exception 'العهدة غير موجودة'; end if;
   if not section_enabled(a.org_id, 'finance') or not _pc_ok(a.org_id, me, 'approve', a.school_id, null, null) then raise exception 'الترحيل يحتاج معتمدًا مخوّلًا' using errcode='42501'; end if;
   if me in (a.holder_id, a.created_by, t.created_by) then raise exception 'لا تعتمد ترحيل عهدتك أو طلبك'; end if;
-  if t.holder_id <> a.holder_id then raise exception 'الترحيل لعهدة جديدة للمستلم نفسه؛ للنقل لشخص آخر استخدم طلب النقل'; end if;
+  if t.holder_id <> a.holder_id then raise exception 'الترحيل لعهدة جديدة للمستلم نفسه؛ لل��قل لشخص آخر استخدم طلب النقل'; end if;
   if a.status not in ('disbursed','settling') then raise exception 'العهدة المرحَّل منها ليست مفتوحة'; end if;
   if t.status not in ('approved','disbursed') then raise exception 'العهدة المرحَّل إليها يجب أن تكون معتمدة أو مفتوحة'; end if;
   if _amount is null or _amount <= 0 or _amount <> round(_amount,2) then raise exception 'المبلغ غير صالح'; end if;
@@ -716,7 +716,7 @@ create or replace function public.pc_form_save(_org uuid, _core jsonb, _fields j
 language plpgsql security definer set search_path=public as $$
 declare me uuid := auth.uid(); fid uuid; c jsonb := _pc_check_core(_core); f jsonb := _pc_check_custom(_fields);
 begin
-  if not section_enabled(_org, 'finance') or perm_scope(_org, me, 'procurement', 'settings') is distinct from 'org' then raise exception 'تخصيص النموذج لمن يملك صلاحية ��لإ��دادات' using errcode='42501'; end if;
+  if not section_enabled(_org, 'finance') or perm_scope(_org, me, 'procurement', 'settings') is distinct from 'org' then raise exception 'تخصيص النموذج لمن يملك صلاحية الإعدادات' using errcode='42501'; end if;
   if not _pc_safe(_note) then raise exception 'ملاحظة غير صالحة'; end if;
   select id into fid from pc_forms where org_id=_org and status='draft' for update;
   if fid is null then

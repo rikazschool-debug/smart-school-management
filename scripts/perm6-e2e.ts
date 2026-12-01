@@ -94,7 +94,7 @@ try {
   check("13 owner cannot be restricted; students cannot receive gate roles", !!so.error && !!sst.error);
   const self = await t.c.rpc("perm_override_set", { _org: org, _user: t.id, _section: "circulars", _action: "publish", _effect: "grant", _scope: "org", _reason: "تصعيد" });
   check("14 staff cannot self-grant", !!self.error && !(await yes(t.c, "_can_circ_scope", { _org: org, _scope: "school", _home: A })));
-  const x1 = await owner2.c.rpc("perm_override_set", { _org: org, _user: t.id, _section: "gate", _action: "operate", _effect: "grant", _scope: "org", _reason: "خارجي" });
+  const x1 = await owner2.c.rpc("perm_override_set", { _org: org, _user: t.id, _section: "gate", _action: "operate", _effect: "grant", _scope: "org", _reason: "خار��ي" });
   const x2 = await owner.c.rpc("perm_assign", { _org: org, _user: t.id, _role: tpl("وكيل").id, _assign: true, _school_ids: [X], _limit: null, _reason: "x" });
   check("15 other org owner refused; foreign branch refused", !!x1.error && !!x2.error);
   const bad1 = await owner.c.rpc("perm_role_save", { _org: org, _id: null, _name: "سيئ", _description: null, _grants: [{ section: "gate", action: "operate", scope: "own" }], _reason: "x" });

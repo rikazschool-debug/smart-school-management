@@ -466,7 +466,7 @@ declare a ad_applications;
 begin
   select * into a from ad_applications where id=_id;
   if a.id is null or a.school_id is null or not _ad_ok(auth.uid(),a.school_id,'link') then raise exception 'غير مصرح' using errcode='42501'; end if;
-  return (select coalesce(jsonb_agg(jsonb_build_object('id',id,'name',full_name,'national_id',case when national_id is null then null else '•••'||right(national_id,4) end)),'[]')
+  return (select coalesce(jsonb_agg(jsonb_build_object('id',id,'name',full_name,'national_id',case when national_id is null then null else '���••'||right(national_id,4) end)),'[]')
     from (select * from students where school_id=a.school_id and length(trim(coalesce(_q,'')))>=2 and full_name ilike '%'||trim(_q)||'%' order by full_name limit 20) s);
 end $$;
 
@@ -489,7 +489,7 @@ begin
   select * into cur from ad_settings where org_id=_org;
   d := coalesce(cur.defaults,'{}');
   for k, v in select * from jsonb_each_text(coalesce(_defaults,'{}')) loop
-    if school_org(k::uuid) is distinct from _org then raise exception 'فرع خار�� المؤسسة'; end if;
+    if school_org(k::uuid) is distinct from _org then raise exception 'فرع خارج المؤسسة'; end if;
     if not (_ad_org_level(me,_org) or _ad_ok(me,k::uuid,'settings')) then raise exception 'لا تملك إعدادات هذا الفرع' using errcode='42501'; end if;
     if nullif(v,'') is not null and not (_ad_ok(v::uuid,k::uuid,'view') or _ad_ok(v::uuid,k::uuid,'view_branch')) then raise exception 'المسؤول الافتراضي لا يملك صلاحية القبول في الفرع'; end if;
     d := case when nullif(v,'') is null then d - k else d || jsonb_build_object(k, v) end;

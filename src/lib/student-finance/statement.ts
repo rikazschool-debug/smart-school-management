@@ -15,7 +15,7 @@ export function statementLines(fins: R[], f: { term?: number | undefined; kind?:
     const ids = new Set(obs.map((o) => o["id"]));
     for (const o of obs) raw.push({ date: String(o["created_at"] ?? ""), student: name, text: `${KIND[String(o["kind"])] ?? ""} — ${TERM(o["term"])}${o["status"] === "exempt" ? " (معفى)" : ""}`, debit: num(o["original"]), credit: 0, first: true });
     for (const d of (fin["discounts"] as R[]) ?? []) if (d["active"] !== false && ids.has(d["obligation_id"])) raw.push({ date: String(d["created_at"] ?? ""), student: name, text: `خصم: ${String(d["name"] ?? "")} — ${TERM(d["term"])}`, debit: 0, credit: num(d["amount"]) });
-    for (const o of obs) { const g = num(o["original"]) - num((o["balance"] as R)["gross"]); if (g !== 0) raw.push({ date: String(o["updated_at"] ?? ""), student: name, text: `تسوية سع�� — ${KIND[String(o["kind"])] ?? ""} ${TERM(o["term"])}`, debit: g < 0 ? -g : 0, credit: g > 0 ? g : 0 }); }
+    for (const o of obs) { const g = num(o["original"]) - num((o["balance"] as R)["gross"]); if (g !== 0) raw.push({ date: String(o["updated_at"] ?? ""), student: name, text: `تسوية سعر — ${KIND[String(o["kind"])] ?? ""} ${TERM(o["term"])}`, debit: g < 0 ? -g : 0, credit: g > 0 ? g : 0 }); }
     // Previous balances carried into this year: one opening line per item at its carried value (never a new fee), later moves only.
     const prev = ((fin["previous"] as R[]) ?? []).filter((p) => { const o = p["obligation"] as R; return (!f.term || Number(o["term"]) === f.term) && (!f.kind || o["kind"] === f.kind); });
     const since = new Map(prev.map((p) => [(p["obligation"] as R)["id"], String(p["carried_at"] ?? "")]));

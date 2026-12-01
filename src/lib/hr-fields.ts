@@ -51,7 +51,7 @@ export const HR_FIELDS: HrField[] = [
   { key: "id_expiry", label: "تاريخ إنتهاء الهوية", group: "docs", kind: "docdate", where: "prof", sensitive: true, template: true, syn: ["تاريخ انتهاء الهوية", "انتهاء الهوية"] },
   { key: "passport_no", label: "رقم جواز السفر", group: "docs", kind: "text", where: "prof", sensitive: true, template: true, syn: ["رقم الجواز", "الجواز", "passport"] },
   { key: "passport_expiry", label: "تاريخ انتهاء جواز السفر", group: "docs", kind: "docdate", where: "prof", sensitive: true, template: true, syn: ["تاريخ إنتهاء جواز السفر", "انتهاء الجواز"] },
-  { key: "passport_issue", label: "تاريخ إصدار جواز السفر", group: "docs", kind: "docdate", where: "prof", sensitive: true, syn: ["تاريخ اصدار الجواز", "passport issue date"] },
+  { key: "passport_issue", label: "��اريخ إصدار جواز السفر", group: "docs", kind: "docdate", where: "prof", sensitive: true, syn: ["تاريخ اصدار الجواز", "passport issue date"] },
   { key: "passport_place", label: "مكان إصدار جواز السفر", group: "docs", kind: "text", where: "prof", sensitive: true, syn: ["مكان اصدار الجواز", "passport place of issue"] },
   { key: "has_licence", label: "لديه رخصة قيادة", group: "docs", kind: "check", where: "prof", syn: ["رخصة القيادة", "driving licence"] },
   { key: "licence_type", label: "نوع الرخصة", group: "docs", kind: "text", where: "prof", syn: ["licence type"] },

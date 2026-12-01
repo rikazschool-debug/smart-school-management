@@ -4,7 +4,7 @@ import type { Dict } from "./core";
 export const shellEn: Dict = {
   // roles
   "أدمن المنصة": "Platform admin", "مدير النظام": "System owner", "مدير المدرسة": "Principal", "الوكيل": "Vice principal", "رئيس القسم": "Department head",
-  "المشرف ا��تربوي": "Educational supervisor", "شؤون الطلاب والقبول": "Student affairs & admissions", "المعلم": "Teacher", "ولي الأمر": "Guardian", "الطالب": "Student",
+  "المشرف التربوي": "Educational supervisor", "شؤون الطلاب والقبول": "Student affairs & admissions", "المعلم": "Teacher", "ولي الأمر": "Guardian", "الطالب": "Student",
   "المرشد الطلابي": "Student counselor", "التوجيه الصحي": "School nurse", "الأمن والاستقبال": "Security & reception",
   // nav labels
   "لوحة التحكم المركزية": "Central dashboard", "المجتمع المهني والمكتبة": "Professional community & library", "طلبات ولي الأمر": "Guardian requests", "المجموعات والصلاحيات": "Groups & permissions",
