@@ -282,7 +282,7 @@ Followers: read ticket, status, public replies and attachments; get alerts on ad
 | مسؤول صيانة باصات | — | execute |
 | مسؤول متابعة صيانة المدارس | follow, view | — |
 | مسؤول متابعة صيانة الباصات | — | follow, view |
-| مسؤول متابعة الصيانة | follow, view | follow, view |
+| مسؤول ��تا��عة الصيانة | follow, view | follow, view |
 | مسؤول حركة النقل بالمدرسة | — | request, view, fleet |
 All scopes are per assigned branches; the platform switch «النقل المدرسي والصيانة» (operations) disables every action. Owner-only assignment, logged; no self-assignment; students/guardians excluded.
 Request access: owner (all, no execution), requester, current assignee (lost on reassign), follow/view holders of the branch; executors of the branch see only unassigned requests to claim. Internal notes: assignee, follow-up, owner.
@@ -705,7 +705,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 
 ## الإشراف التربوي — المرحلة 5: الموارد والنشرات (2026-11-17)
 - الكتابة: المالك (لكل المجموعة)، مدير الفرع أو مشرف بإسناد ساري (لفرعه). تعديل المسودة لكاتبها فقط.
-- النشر أو الإع��دة بسبب: المالك لموارد المجموعة، مدير الفرع لموارد فرعه؛ لا ينشر أحد ما كتبه أو عدّله.
+- النشر أو الإعادة بسبب: المالك لموارد المجموعة، مدير الفرع لموارد فرعه؛ لا ينشر أحد ما كتبه أو عدّله.
 - القراءة: المنشور لموظفي المجموعة (أو الفرع المعني)، والمسودات لكاتبها ومن ينشر فقط؛ المرفقات بالقاعدة نفسها.
 - المنشور لا يُعدّل؛ التغيير إصدار جديد ويبقى السابق «إصدار سابق». المعلم ومدير فرع آخر ومشرف بلا إسناد: لا كتابة.
 
@@ -819,7 +819,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 | الإعدادات والإيقاف الطارئ والتفويض والمصفوفة | فقط | لا | لا | لا |
 
 
-## مركز الأتمتة — المرحلة B: مصادر ال��يانات (Nov 26 2026)
+## مركز الأتمتة — المرحلة B: مصادر البيانات (Nov 26 2026)
 | الإجراء | من يستطيع |
 |---|---|
 | الاستعلام عن مصدر (au_query) والقوائم (au_lookup) | مدير النظام؛ أو صاحب au_manage (designer/create/edit/simulate) مع تفويض ساري يغطي المدرسة والقسم، **و** صلاحية عرض القسم الأصلي للمصدر في كل مدرسة ضمن الطلب |
@@ -883,7 +883,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 | هوية HR في my_profile | هوية صاحب الجلسة نفسه من الملف النشط عند غياب هويته السابقة؛ لا تعديل بيانات، ولا تنفيذ للزائر؛ الترحيلة البديلة لا تُطبق مرتين |
 
 ### موجز 579 — اختبار فقط
-- النقل يتطلب can_place_students في المدرستين وكتابة العامين؛ لا ينشئ حسابًا أو رابط أسرة جديدًا.
+- النقل يتطلب can_place_students في المدرستين وكتابة العامين؛ لا ينشئ حسابًا أ�� رابط أسرة جديدًا.
 - كتابة الحضور وأصل المطالبة تتطلب year_writable؛ السداد يتحقق من مدرسة كل مطالبة ويمنع خلط مدارس في تحصيل واحد.
 - الأسرة تقرأ المطالبات الأصلية عبر رابطها المتحقق؛ التقرير يحتفظ بتاريخ المدرسة الأصلية. وصول واجهة المحاسب بعد النقل غير مكتمل.
 

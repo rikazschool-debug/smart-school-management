@@ -123,7 +123,7 @@ export function parseDate(s: string): { v: string | null; err?: string; hijri?: 
   let mt = t.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/);
   if (mt) { y = +mt[1]!; m = +mt[2]!; d = +mt[3]!; }
   else if ((mt = t.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/))) { d = +mt[1]!; m = +mt[2]!; y = +mt[3]!; }
-  else return { v: null, err: "صيغة التاريخ غير مفهومة" };
+  else return { v: null, err: "صيغة التاريخ غير م��هومة" };
   if (y >= 1300 && y <= 1500) { const g = hijriToGregorian(y, m, d); return g ? { v: g, hijri: true } : { v: null, err: "تاريخ هجري غير صالح" }; }
   const iso = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
   const dt = new Date(iso + "T00:00:00Z");

@@ -137,7 +137,7 @@ declare tt record; co record; per record; te record; days int[]; ref date; c rec
   if _room is not null then
     select * into rm from rooms where id=_room;
     if rm.school_id <> tt.school_id then return 'القاعة لا تتبع المدرسة'; end if;
-    if not rm.is_active then return 'القاعة ' || rm.name || ' غير متاحة'; end if;
+    if not rm.is_active then return '��لقاعة ' || rm.name || ' غير متاحة'; end if;
   end if;
   if co.room_kind is not null then
     if _room is null then return 'المقرر يتطلب قاعة من نوع «' || co.room_kind || '»'; end if;

@@ -177,7 +177,7 @@ try {
   const D = "ds.org_docs";
   for (const d of [{ school_id: S1, kind: "رخصة الدفاع المدني", name: "رخصة أ", expires_on: day(20) }, { school_id: S1, kind: "رخصة الدفاع المدني", name: "رخصة أ2", expires_on: day(45) },
     { school_id: S2, kind: "سجل تجاري", name: "سجل ب", expires_on: day(10) }, { school_id: null, kind: "سجل تجاري", name: "سجل المجموعة", expires_on: day(25) },
-    { school_id: S1, kind: "رخصة الدفاع المدني", name: "رخصة منتهية", expires_on: day(-5) }, { school_id: S1, kind: "رخصة الدفاع المدني", name: "مؤرشفة", expires_on: day(5), archived_at: new Date().toISOString() }])
+    { school_id: S1, kind: "رخصة الد��اع المدني", name: "رخصة منتهية", expires_on: day(-5) }, { school_id: S1, kind: "رخصة الدفاع المدني", name: "مؤرشفة", expires_on: day(5), archived_at: new Date().toISOString() }])
     await ins("org_docs", { org_id: org, ...d });
   const kinds: any = must(await owner.c.rpc("au_lookup", { _org: org, _event: D, _key: "kind", _q: null, _schools: null }), "kinds");
   check("document types come from the real records", (kinds as any[]).map((k) => k.l).sort().join("|") === ["رخصة الدفاع المدني", "سجل تجاري"].sort().join("|"), kinds);
