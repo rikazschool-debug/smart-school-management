@@ -4,7 +4,7 @@ import type { Dict } from "./core";
 export const shellEn: Dict = {
   // roles
   "أدمن المنصة": "Platform admin", "مدير النظام": "System owner", "مدير المدرسة": "Principal", "الوكيل": "Vice principal", "رئيس القسم": "Department head",
-  "المشرف التربوي": "Educational supervisor", "شؤون الطلاب والقبول": "Student affairs & admissions", "المعلم": "Teacher", "��لي الأمر": "Guardian", "الطالب": "Student",
+  "المشرف التربوي": "Educational supervisor", "شؤون الطلاب والقبول": "Student affairs & admissions", "المعلم": "Teacher", "ولي الأمر": "Guardian", "الطالب": "Student",
   "المرشد الطلابي": "Student counselor", "التوجيه الصحي": "School nurse", "الأمن والاستقبال": "Security & reception",
   // nav labels
   "لوحة التحكم المركزية": "Central dashboard", "المجتمع المهني والمكتبة": "Professional community & library", "طلبات ولي الأمر": "Guardian requests", "المجموعات والصلاحيات": "Groups & permissions",
@@ -28,7 +28,7 @@ export const shellEn: Dict = {
   "التقارير": "Reports", "الإعدادات": "Settings", "الموارد والخدمات": "Resources & services", "إدارة المنصة": "Platform management", "الحساب": "Account", "التنبيهات والدعم": "Alerts & support",
   // owner sections
   "إدارة المدارس": "School management", "العهد والمشتريات ": "Custody & procurement", "النقل المدرسي وصيانة المركبات": "School transport & vehicle maintenance", "المستخدمون والصلاحيات": "Users & permissions",
-  "إدارة الإشعارات": "Notification management", "الدعم الفني والمساعدة": "Technical support & help",
+  "إدارة الإشعا��ات": "Notification management", "الدعم الفني والمساعدة": "Technical support & help",
   // support tabs
   "الملخص": "Summary", "تذاكري": "My tickets", "المسندة إليّ": "Assigned to me", "أتابعها": "Following", "طلبات الإفادة": "Info requests", "التذاكر": "Tickets", "واتساب": "WhatsApp", "الإعدادات والتصنيفات": "Settings & categories",
   // sub menus
@@ -87,7 +87,7 @@ export const shellEn: Dict = {
   "إلغاء": "Cancel", "تأكيد": "Confirm", "طي": "Collapse", "فتح": "Expand", "اضغط لفتح القسم": "Tap to open the section", "إشعار جديد": "new notification", "في": "in",
   "بحث": "Search", "لا توجد سجلات للتصدير": "No records to export", "تعذر التصدير، حاول مرة أخرى": "Export failed, try again", "الكل": "All", "مسح الفلاتر": "Clear filters", "نتيجة": "results",
   "تنزيل PDF": "Download PDF", "تعذر جلب السجلات للتصدير": "Could not fetch records to export", "غير مقروء": "unread", "دعوة": "Invite", "طلب حساب من المالك": "Request account from owner",
-  "أُنشئت الدعوة: يدخل ��احب الحساب ببريده ليرتبط حسابه": "Invitation created: the account holder signs in with their email to link the account", "أُرسل طلب الحساب إلى مالك المؤسسة للمراجعة": "The account request was sent to the organization owner for review",
+  "أُنشئت الدعوة: يدخل صاحب الحساب ببريده ليرتبط حسابه": "Invitation created: the account holder signs in with their email to link the account", "أُرسل طلب الحساب إلى مالك المؤسسة للمراجعة": "The account request was sent to the organization owner for review",
   "حساب الدخول": "Login account", "يدخل الطالب برقم هويته أو إقامته ورقمه الداخلي في C‑Smart.": "The student signs in with national ID or iqama and their internal C‑Smart number.",
   "الدخول بالهوية أو الإقامة ثم رمز تحقق يصل إلى الجوال المعتمد.": "Sign in with national ID or iqama, then a verification code sent to the registered mobile.",
   "تعذّر": "Failed", "إنشاء حساب الدخول": "Create login account", "إصدار كلمة مرور أولية جديدة يوقف دخول الطالب الحالي حتى يغيّرها. متابعة؟": "Issuing a new initial password blocks the student's current login until they change it. Continue?",

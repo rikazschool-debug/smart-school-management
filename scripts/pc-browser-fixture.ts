@@ -56,7 +56,7 @@ if (process.argv.includes("--open")) {
   const f = (await dis.rpc("create_pc_file", { _entity: "custody", _id: cid, _name: "سند-صرف.pdf", _mime: "application/pdf", _size: 100 })).data[0].id;
   const mv = (await dis.rpc("pc_disburse", { _id: cid, _rev: await rev(dis), _method: "transfer", _external_ref: "TRX-100", _file: f, _doc_date: today, _note: null, _key: crypto.randomUUID() })).data;
   await off.rpc("pc_ack", { _move: mv });
-  const eid = (await off.rpc("pc_expense_save", { _org: org, _id: null, _d: { custody_id: cid, purchase_date: today, description: "قرط��سية", supplier: "مكتبة الرياض", tax_invoice: true, invoice_no: "INV-1", lines: [{ description: "أوراق", amount: 200 }] }, _rev: 0, _key: crypto.randomUUID() })).data;
+  const eid = (await off.rpc("pc_expense_save", { _org: org, _id: null, _d: { custody_id: cid, purchase_date: today, description: "قرطاسية", supplier: "مكتبة الرياض", tax_invoice: true, invoice_no: "INV-1", lines: [{ description: "أوراق", amount: 200 }] }, _rev: 0, _key: crypto.randomUUID() })).data;
   await off.rpc("create_pc_file", { _entity: "expense", _id: eid, _name: "فاتورة.pdf", _mime: "application/pdf", _size: 100 });
   const er = async (cl: any) => (await cl.rpc("pc_expense_get", { _id: eid })).data.rev;
   await off.rpc("pc_expense_action", { _id: eid, _action: "submit", _rev: await er(off), _reason: null });

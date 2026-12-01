@@ -3,7 +3,7 @@
  * client grants; read only through the service-only _mq_creds_get. The project secrets MAQSAM_ACCESS_* remain a fallback for
  * the original organization only, until its owner saves its own link.
  */
-const LEGACY_ORG = "a9a4b7e2-ab44-4bcf-a1bf-ebce6489f074";
+export const LEGACY_ORG = "a9a4b7e2-ab44-4bcf-a1bf-ebce6489f074";
 
 async function aesKey() {
   const raw = process.env["MQ_CRED_KEY"];
@@ -21,8 +21,14 @@ export async function encrypt(plain: string) {
 }
 async function decrypt(s: string) {
   const [iv, ct] = s.split(".");
-  const p = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(iv!) }, await aesKey(), unb64(ct!));
-  return new TextDecoder().decode(p);
+  const key = await aesKey();
+  try {
+    const p = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(iv!) }, key, unb64(ct!));
+    return new TextDecoder().decode(p);
+  } catch {
+    // AES-GCM refuses a different MQ_CRED_KEY than the one the link was saved with (e.g. a copied environment)
+    throw new Error("تعذّر قراءة المفتاح المحفوظ: مفتاح التشفير في هذه البيئة لا يطابق المفتاح الذي حُفظ به الربط — أعد حفظ مفتاح مقسم أو صحّح مفتاح التشفير");
+  }
 }
 
 export const authHeader = (id: string, secret: string) => "Basic " + btoa(`${id}:${secret}`);
@@ -34,11 +40,17 @@ export function normBase(u: string) {
   return h;
 }
 
-export async function orgCreds(orgId: string): Promise<{ base: string; auth: string } | null> {
+/** Only the organization's own saved link (no project-secret fallback). */
+export async function storedCreds(orgId: string): Promise<{ base: string; auth: string } | null> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const r = await supabaseAdmin.rpc("_mq_creds_get" as never, { _org: orgId } as never);
   const c = r.data as unknown as { base_url: string; key_enc: string; secret_enc: string } | null;
-  if (c?.key_enc) return { base: c.base_url, auth: authHeader(await decrypt(c.key_enc), await decrypt(c.secret_enc)) };
+  return c?.key_enc ? { base: c.base_url, auth: authHeader(await decrypt(c.key_enc), await decrypt(c.secret_enc)) } : null;
+}
+
+export async function orgCreds(orgId: string): Promise<{ base: string; auth: string } | null> {
+  const own = await storedCreds(orgId);
+  if (own) return own;
   if (orgId === LEGACY_ORG) {
     const id = process.env["MAQSAM_ACCESS_KEY_ID"], secret = process.env["MAQSAM_ACCESS_SECRET"];
     if (id && secret) return { base: "mq.maqsam.com", auth: authHeader(id, secret) };

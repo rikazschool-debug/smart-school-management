@@ -106,15 +106,29 @@ export const mqTest = createServerFn({ method: "POST" })
     }
   });
 
-/** Owner-only: verifies new credentials with a read-only call first; the working link is replaced only when they pass. */
+/** Owner-only: verifies new credentials with a read-only call first; the working link is replaced only when they pass.
+ *  Without a new key+secret, only the base address changes: the stored key is probed at the new address and kept. */
 export const mqSaveCreds = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(credIn)
   .handler(async ({ data, context }) => {
     const { data: ok } = await context.supabase.rpc("mq_owner_check" as never, { _org: data.orgId } as never);
     if (!ok) throw new Error("غير مصرح");
-    if (!data.keyId || !data.secret) return { ok: false, error: "أدخل رقم المفتاح وكلمة المرور" };
     const c = await import("./maqsam-creds.server");
+    if (!data.keyId && !data.secret) {
+      const stored = await c.storedCreds(data.orgId);
+      if (!stored) return { ok: false, error: "أدخل رقم المفتاح وكلمة المرور" };
+      let nb: string;
+      try { nb = c.normBase(data.base || stored.base); } catch (e) { return { ok: false, error: e instanceof Error ? e.message : "خطأ" }; }
+      if (nb === stored.base) return { ok: false, error: "لا يوجد تغيير للحفظ — المفتاح المحفوظ باقٍ كما هو" };
+      try { await c.probe(nb, stored.auth); }
+      catch (e) { return { ok: false, error: (e instanceof Error ? e.message : "خطأ") + " — بقي الربط السابق كما هو" }; }
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const r = await supabaseAdmin.rpc("_mq_creds_base" as never, { _org: data.orgId, _base: nb, _user: context.userId } as never);
+      if (r.error || r.data !== true) return { ok: false, error: "تعذّر حفظ الربط" };
+      return { ok: true, kept: true };
+    }
+    if (!data.keyId || !data.secret) return { ok: false, error: "أدخل رقم المفتاح وكلمة المرور معًا" };
     let base: string;
     try { base = c.normBase(data.base || "mq.maqsam.com"); await c.probe(base, c.authHeader(data.keyId, data.secret)); }
     catch (e) { return { ok: false, error: (e instanceof Error ? e.message : "خطأ") + " — بقي الربط السابق كما هو" }; }

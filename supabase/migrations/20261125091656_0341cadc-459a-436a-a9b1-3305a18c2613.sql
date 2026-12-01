@@ -118,7 +118,7 @@ create or replace function public.api_key_status(_id uuid, _status text, _reason
 declare old api_keys; k api_keys;
 begin
   select * into old from api_keys where id = _id for update;
-  if old.id is null then raise exception 'المفتاح غير موجود'; end if;
+  if old.id is null then raise exception 'المفتاح غير موجو��'; end if;
   perform _api_owner(old.org_id);
   if _status not in ('active', 'paused', 'revoked') then raise exception 'حالة غير صالحة'; end if;
   if old.status = 'revoked' then raise exception 'المفتاح ملغى نهائيًا'; end if;

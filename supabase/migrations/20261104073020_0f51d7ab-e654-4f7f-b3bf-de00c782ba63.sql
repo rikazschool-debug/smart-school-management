@@ -30,7 +30,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
       jsonb_build_object('key','circulars','label','تعاميم المدرسة','parent','school_admin','actions',jsonb_build_array('publish'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('publish','إنشاء ونشر تعاميم على مستوى الفرع')),
       jsonb_build_object('key','groups','label','مجموعات المدرسة','parent','school_admin','actions',jsonb_build_array('create'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('create','إنش��ء مجموعات تواصل في الفرع')),
+        'labels',jsonb_build_object('create','إنشاء مجموعات تواصل في الفرع')),
       jsonb_build_object('key','attendance','label','الحضور والمواظبة','parent','school_admin','actions',jsonb_build_array('approve','follow'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('approve','اعتماد الحضور والتصحيحات','follow','متابعة المواظبة (الإرشاد)'),'sensitive',true),
       jsonb_build_object('key','gate','label','البوابة والاستلام','parent','school_admin','actions',jsonb_build_array('operate','scan'),'scopes',jsonb_build_array('branch','org'),
@@ -320,7 +320,7 @@ begin
     perform _ad_ev(_id,'assign','استلم الطلب لنفسه',null,jsonb_build_object('assignee',_adm_name(me)),_key);
   elsif _action='contact' then
     if coalesce(_p->>'channel','') not in ('call','whatsapp','sms','email','visit','other') then raise exception 'اختر وسيلة التواصل'; end if;
-    if coalesce(_p->>'outcome','') not in ('reached','no_answer','wrong_number','callback','other') then raise exception 'اختر نتيجة التواصل'; end if;
+    if coalesce(_p->>'outcome','') not in ('reached','no_answer','wrong_number','callback','other') then raise exception 'ا��تر نتيجة التواصل'; end if;
     update ad_applications set first_contact_at=coalesce(first_contact_at,now()), first_taken_at=coalesce(first_taken_at,now()),
       status=case when status in ('new','received') then 'following' else status end,
       next_follow=case when _p ? 'next_follow' then nullif(_p->>'next_follow','')::date else next_follow end where id=_id;

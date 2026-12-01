@@ -13,7 +13,7 @@ begin
     act := it->>'action';
     if act not in ('promote','repeat','graduate','exclude') then raise exception 'إجراء غير صالح'; end if;
     select * into s from students where id=(it->>'student')::uuid and school_id=_school for update;
-    if s.id is null then raise exception 'طالب غير موجود في المدرسة'; end if;
+    if s.id is null then raise exception 'طا��ب غير موجود في المدرسة'; end if;
     select * into e from enrollments where student_id=s.id and year_id=_from_year order by (status='active') desc, start_date desc, created_at desc limit 1 for update;
     if e.id is null then raise exception 'لا يوجد قيد للطالب % في العام المصدر', s.full_name; end if;
     if s.status in ('withdrawn','graduated','transferred') or exists(select 1 from student_withdrawals w where w.enrollment_id=e.id) then

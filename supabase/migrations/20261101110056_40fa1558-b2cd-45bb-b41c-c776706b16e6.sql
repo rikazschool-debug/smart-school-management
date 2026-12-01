@@ -389,7 +389,7 @@ declare g guardians; s students; ap authorized_pickups; p attendance_policies; d
 begin
   select gu.* into g from student_guardians sg join guardians gu on gu.id=sg.guardian_id
     where sg.student_id=_student and gu.user_id=auth.uid() and sg.verified and sg.can_pickup limit 1;
-  if g.id is null then raise exception 'لا يمكنك تقديم طلب لهذا ال��الب'; end if;
+  if g.id is null then raise exception 'لا يمكنك تقديم طلب لهذا الطالب'; end if;
   select * into s from students where id=_student;
   if s.status <> 'active' then raise exception 'الطالب غير نشط'; end if;
   p := public.attendance_policy(s.school_id, d);

@@ -53,7 +53,7 @@ import { NAV_DESC, PageMetaProvider, pickNavKey, type PageMeta } from "@/lib/pag
 import { PageHeader } from "@/components/states";
 import { usesSchoolAppearance } from "@/lib/workspace-appearance";
 import { PrefToggles } from "@/components/pref-toggles";
-import { isRtlLang, tl, useLang, useT } from "@/i18n";
+import { isRtlLang, tl, tr, useLang, useT } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app")({
   head: () => ({ meta: [{ title: "لوحة ركاز — إدارة المدرسة" }, { name: "description", content: "إدارة شؤون المدرسة وأقسامها في منصة ركاز." }, { property: "og:title", content: "لوحة ركاز — إدارة المدرسة" }, { property: "og:description", content: "إدارة شؤون المدرسة وأقسامها في منصة ركاز." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
@@ -65,7 +65,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   family_requests: { to: "/app/family-requests", label: "طلبات ولي الأمر", icon: ClipboardList },
   home: { to: "/app", label: "لوحة التحكم المركزية", icon: Home },
   platform: { to: "/app/platform", label: "المجموعات والصلاحيات", icon: ShieldCheck },
-  signup_requests: { to: "/app/signup-requests", label: "طلبات التسجيل", icon: Inbox },
+  signup_requests: { to: "/app/signup-requests", label: "طلبا�� التسجيل", icon: Inbox },
   platform_notices: { to: "/app/platform-notices", label: "إشعارات المنصة", icon: Send },
   platform_subs: { to: "/app/platform-subs", label: "الاشتراكات والصلاحيات", icon: ShieldCheck },
   schools: { to: "/app/schools", label: "المدارس والفروع", icon: Building2 },
@@ -261,7 +261,7 @@ function Shell() {
   if (opsOnly) baseNav.splice(0, baseNav.length, ...baseNav.filter((k) => ["home", "finance", "profile", "support", "notifications", "communication", "procurement", "maintenance", "bus_maintenance", "admissions", "evaluation", "hr", "my_hr", "events", "automation", ...delegatedPages, ...(peopleRead.data === true || sp?.["people_family.view"] || sp?.["people_family.edit"] ? ["students", "guardians"] : []), ...(sp?.["people.view"] ? ["tags"] : []), ...(ops.asst ? ["schedule", "attendance"] : [])].includes(k)));
   if (ops.asst && !sp?.["school_schedule.view"] && !delegatedPages.includes("schedule")) baseNav.splice(0, baseNav.length, ...baseNav.filter((k) => k !== "schedule"));
   if (ops.asst && !(sp?.["attendance.view"] || sp?.["attendance.record"])) baseNav.splice(0, baseNav.length, ...baseNav.filter((k) => k !== "attendance"));
-  if (mqSecs.length) baseNav.push("calls");
+  if (mqSecs.length || mqCaps.data?.owner) baseNav.push("calls");
   const pcNeedsOnly = !owner && !!pc.data && !pc.data.caps.view;
   let nav = owner && section ? ownerSectionNav(section, [...new Set(baseNav)]) : [...new Set(baseNav)];
   // owner's branch list (no school opened yet): only the owner's general account menu (communication, notices, support)
@@ -314,7 +314,7 @@ function Shell() {
                 const n = NAV[k];
                 const hasSubmenu = ["collaboration", "procurement", "admissions", "finance"].includes(k) ||
                   (k === "evaluation" && evStaff) || (k === "support" && inSupport && !platformHelp && (active.role === "platform_admin" || !!sCaps.data)) ||
-                  (k === "calls" && mqSecs.length > 0) || (k === "classrooms" && path.startsWith("/app/classrooms/section/")) ||
+                  (k === "calls" && (mqSecs.length > 0 || !!mqCaps.data?.owner)) || (k === "classrooms" && path.startsWith("/app/classrooms/section/")) ||
                   (k === "events" && !["guardian", "student"].includes(active.role));
                 const link = <Link
                     to={n.to}
@@ -362,6 +362,7 @@ function Shell() {
                       {mqSecs.map((t, i) => (
                         <Link key={t} to="/app/calls" search={{ mq: t }} onClick={() => setOpen(false)} className={SUB_CLS + (cleanPath === "/app/calls" && (mqTab === t || (!mqTab && i === 0)) ? " bg-sidebar-accent font-semibold text-sidebar-primary" : "")}>{MQ_LABEL[t]}</Link>
                       ))}
+                      {mqCaps.data?.owner && <Link to="/app/integrations" search={{ tab: "services", svc: "maqsam" }} onClick={() => setOpen(false)} className={SUB_CLS}>{tr("w31.manage")}</Link>}
                     </div>
                   )}
                   {k === "classrooms" && path.startsWith("/app/classrooms/section/") && (

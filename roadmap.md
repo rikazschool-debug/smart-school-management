@@ -1,3 +1,11 @@
+# Prompt 6 — central management of Maqsam & WATI (test only)
+- [x] Review current links (settings, keys, functions, event receivers, screens) before changing
+- [x] «الخدمات المتصلة» cards: configured vs verified, last test + date, last error; «إدارة التكامل» opens the existing settings
+- [x] Calls/WhatsApp screens: settings replaced by «إدارة التكامل» (owner); staff use unchanged; page independent of school year
+- [x] Continuity: replay tests (rollback 6/6), browser journey 22/22, receivers unchanged
+- [ ] Real provider connection — blocked: saved values in this copied environment are not the working ones (Maqsam key cannot be read with this environment's encryption key; WATI server address invalid); needs the real values re-entered
+- [ ] WATI key replacement from the page — waits on the owner's answer (default: view + test only)
+
 # Automation center handover (stages A–G, 7, 8, 9) — test only
 ## Prompt 5 — closed-year financial setup (test only)
 - [x] Freeze tuition/transport/discount configuration on the server and central UI; server 9/9, UI rules tested locally (signed-in presentation unverified).
@@ -17,7 +25,7 @@
 - [x] Templates needing org choices: maintenance category (same list as the maintenance section), 5 activities, 2 integrations (48/48)
 - [x] Phase G security: classify linter findings, revoke 31 unused internal helpers, registry-read/delegation/direct-call test (automation-security-g-e2e 23/23)
 - [x] Fix stale fixtures in attendance-e2e / class-room-group-e2e (approved catalogue names, term, teacher row)
-- [x] attendance-e2e midnight wrap fixed (look-back capped to minutes since midnight; waits out 23:55–00:02) — 106/106; midnight path itself not run
+- [x] attendance-e2e midnight wrap fixed (look-back capped to minutes since midnight; waits out 23:55��00:02) — 106/106; midnight path itself not run
 - [x] B2 39/39 after purging leftover load orgs; load suites now clean up in chunks (scripts/lib/load-cleanup.ts)
 - [x] students read policy: same rule, computed once per request (test DB) — rls 96/96, people 30/30, scope 37/37, family-readonly no timeout
 - [x] nine student-linked read policies use the same once-per-request sets (test DB); family-readonly 30/30 (guardian phone edit now via phone-change flow)

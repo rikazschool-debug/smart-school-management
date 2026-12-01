@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
@@ -26,7 +27,6 @@ import { waWhen as when } from "@/lib/wa-time";
 export function WhatsAppInbox() {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<string | null>(null);
-  const [links, setLinks] = useState(false);
   const sync = useServerFn(waSync);
   const syncAssign = useServerFn(waSyncAssign);
   const qc = useQueryClient();
@@ -115,15 +115,6 @@ export function WhatsAppInbox() {
         hint={tr("ws24.whatsapp.1403")}
       />
     );
-  if (links)
-    return (
-      <WaLinks
-        onBack={() => {
-          setLinks(false);
-          void refreshAll();
-        }}
-      />
-    );
   return (
     <div className="space-y-2">
       {!runtime.data.history && (
@@ -162,8 +153,8 @@ export function WhatsAppInbox() {
             </span>
           )}
           {me.data.owner && (
-            <Button size="sm" variant="outline" onClick={() => setLinks(true)}>
-              <Link2 className="size-4" /> {tr("ws24.whatsapp.1443")}
+            <Button size="sm" variant="outline" asChild>
+              <Link to="/app/integrations" search={{ tab: "services", svc: "wati" }}><Link2 className="size-4" /> {tr("w31.manage")}</Link>
             </Button>
           )}
         </div>
@@ -288,7 +279,7 @@ function WatiId({ kind, code, cur, guess, onSaved }: { kind: "op" | "team"; code
     <Button size="sm" variant="outline" className="shrink-0" disabled={v.trim() === cur} onClick={() => void save()}>{tr("ws24.panels.235")}</Button></div>);
 }
 
-function WaLinks({ onBack }: { onBack: () => void }) {
+export function WaLinks({ onBack }: { onBack?: () => void }) {
   const qc = useQueryClient();
   const d = useQuery({ queryKey: ["wa-codes"], queryFn: async () => { const r = await supabase.rpc("wa_codes" as never); if (r.error) throw r.error; return r.data as Row; } });
   const [pick, setPick] = useState<Record<string, string>>({});
@@ -344,7 +335,7 @@ function WaLinks({ onBack }: { onBack: () => void }) {
       <div className="flex items-center justify-between">
         <div><h2 className="text-lg font-semibold">{tr("ws24.whatsapp.1443")}</h2>
           <p className="text-sm text-muted-foreground">{tr("ws24.whatsapp.1458")}</p></div>
-        <Button variant="outline" onClick={onBack}>{tr("ws24.whatsapp.1459")}</Button>
+        {onBack && <Button variant="outline" onClick={onBack}>{tr("ws24.whatsapp.1459")}</Button>}
       </div>
       <section className="space-y-2"><h3 className="font-semibold">{tr("ws24.whatsapp.1460")}</h3>
         {d.data.operators.length ? <div className="grid gap-3 lg:grid-cols-2 2xl:grid-cols-3">{d.data.operators.map((c: Row) => <Card key={c.code} c={c} kind="op" />)}</div> : <EmptyState title={tr("ws24.whatsapp.1425")} />}</section>

@@ -328,7 +328,8 @@ function LinkCard({ orgId, info }: { orgId: string; info: Row }) {
   const [dialer, setDialer] = useState<string>(info.dialer_url ?? "");
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
-  const refresh = () => { qc.invalidateQueries({ queryKey: ["mq"] }); qc.invalidateQueries({ queryKey: ["mq-caps", orgId] }); };
+  const baseChanged = base.trim().replace(/^https?:\/\//i, "").replace(/\/.*$/, "").toLowerCase() !== String(info.base_url ?? "mq.maqsam.com");
+  const refresh = () => { qc.invalidateQueries({ queryKey: ["mq"] }); qc.invalidateQueries({ queryKey: ["mq-caps", orgId] }); qc.invalidateQueries({ queryKey: ["int-services", orgId] }); };
   const doTest = async () => {
     setBusy(true); setResult(null);
     try { const r = await test({ data: { orgId, base, keyId, secret } }); setResult(r.ok ? { ok: true, text: tr("ws24.calls.720", { agents: r.agents, v1: "unsaved" in r && r.unsaved ? tr("ws24.calls.719") : "" }) } : { ok: false, text: r.error ?? tr("ws24.calls.721") }); }
@@ -336,7 +337,7 @@ function LinkCard({ orgId, info }: { orgId: string; info: Row }) {
   };
   const doSave = async () => {
     setBusy(true); setResult(null);
-    try { const r = await save({ data: { orgId, base, keyId, secret } }); if (r.ok) { setKeyId(""); setSecret(""); setResult({ ok: true, text: tr("ws24.calls.722") }); toast.success(tr("ws24.calls.723")); } else setResult({ ok: false, text: r.error ?? tr("ws24.calls.724") }); }
+    try { const r = await save({ data: { orgId, base, keyId, secret } }); if (r.ok) { const kept = "kept" in r && r.kept; setKeyId(""); setSecret(""); setResult({ ok: true, text: kept ? tr("w31.baseSaved") : tr("ws24.calls.722") }); toast.success(kept ? tr("w31.baseSaved") : tr("ws24.calls.723")); } else setResult({ ok: false, text: r.error ?? tr("ws24.calls.724") }); }
     catch (e) { setResult({ ok: false, text: arabicError(e) }); } finally { setBusy(false); refresh(); }
   };
   return (
@@ -354,10 +355,11 @@ function LinkCard({ orgId, info }: { orgId: string; info: Row }) {
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <Button size="sm" variant="outline" disabled={busy} onClick={doTest}>{tr("ws24.calls.815")}</Button>
-        <Button size="sm" disabled={busy || !keyId || !secret} onClick={doSave}>{tr("ws24.calls.816")}</Button>
+        <Button size="sm" disabled={busy || !((keyId && secret) || (info.has_creds && !keyId && !secret && baseChanged))} onClick={doSave}>{tr("ws24.calls.816")}</Button>
         {result && <Pill tone={result.ok ? "ok" : "bad"}>{result.text}</Pill>}
       </div>
       <p className="text-xs text-muted-foreground">{tr("ws24.calls.817")}</p>
+      {info.has_creds && <p className="text-xs text-muted-foreground">{tr("w31.keepKey")}</p>}
       {info.linked && (
         <div className="space-y-1 border-t pt-3">
           <Label htmlFor="mq-dialer">{tr("ws24.calls.818")}</Label>

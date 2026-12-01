@@ -178,7 +178,7 @@
  au_outbox  (نفس المعاملة → لا فقد للأحداث)
         │ automation_tick() — FOR UPDATE SKIP LOCKED, دفعات
         ▼
- مطابقة القواعد (au_rule_versions المعتمدة) → تقييم الشروط (JSON محدود)
+ مطابقة القواعد (au_rule_versions المعتمدة) → تقييم ا��شروط (JSON محدود)
         ▼
  au_jobs (طابور تنفيذ: فوري/مؤجل run_at، أولوية، idempotency_key)
         ▼

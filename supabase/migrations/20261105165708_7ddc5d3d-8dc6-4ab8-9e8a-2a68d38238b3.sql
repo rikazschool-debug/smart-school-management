@@ -145,7 +145,7 @@ begin
       into rows, tot from hr_pay_runs r where r.org_id=_org and (_key='R20' or r.status='approved') and (fr is null or r.month >= date_trunc('month',fr)::date) and (t is null or r.month <= t);
     note := 'الاعتماد منفصل عن القيد والصرف؛ «pending_link» = بانتظار إعداد الربط المالي.';
   when 'R21' then
-    cols := '["الموظف","البند","النوع","المصدر","المبلغ"]';
+    cols := '["الموظف","البند","��لنوع","المصدر","المبلغ"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.full_name,i->>'label',i->>'kind',i->>'source',(i->>'amount')::numeric) order by e.full_name),'[]'),
       jsonb_build_object('earning',coalesce(sum((i->>'amount')::numeric) filter (where i->>'kind'='earning'),0),'deduction',coalesce(sum((i->>'amount')::numeric) filter (where i->>'kind'='deduction'),0))
       into rows, tot from hr_pay_runs r join hr_pay_lines l on l.run_id=r.id join hr_employees e on e.id=l.employee_id cross join lateral jsonb_array_elements(l.items) i
