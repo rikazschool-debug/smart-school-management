@@ -28,7 +28,7 @@ const mk = async (orgName: string) => {
 const made: string[] = [];
 let A: { org: string; rule: string } | null = null, B: { org: string; rule: string } | null = null;
 try {
-  A = await mk("استثناء أ " + run); B = await mk("ا��تثناء ب " + run);
+  A = await mk("استثناء أ " + run); B = await mk("استثناء ب " + run);
   const up = await admin.from("au_rule_versions").update({ fingerprint: "changed" }).eq("rule_id", A.rule).select();
   check("editing a rule version is refused even for the service role", !!up.error || !(up.data ?? []).length, up);
   const del = await admin.from("au_rule_versions").delete().eq("rule_id", A.rule).select();

@@ -50,7 +50,7 @@ try {
   check("2 owner sees unlinked staff accounts and teacher records (no students, no owner)", cand.accounts.some((x: any) => x.user_id === t1.id) && !cand.accounts.some((x: any) => x.user_id === st.id || x.user_id === owner.id) && cand.teachers.length === 3, cand);
 
   // 3 owner creates employee from existing teacher + login
-  const e1r = await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "��علم أ", user_id: t1.id, school_id: A, teacher_id: te1.id, national_id: "0123456789", job_title: "معلم رياضيات", hire_date: "2026-08-20" } });
+  const e1r = await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "معلم أ", user_id: t1.id, school_id: A, teacher_id: te1.id, national_id: "0123456789", job_title: "معلم رياضيات", hire_date: "2026-08-20" } });
   const e1 = e1r.data as string;
   await owner.c.rpc("hr_self_access_set", { _emp: e1, _active: true });
   const tcount = (await admin.from("teachers").select("id", { count: "exact", head: true }).eq("school_id", A)).count;

@@ -82,7 +82,7 @@ export function MultiSectionAssign({ schoolId, canCreateCourses, canApprove = fa
         ok++;
         if (canApprove && approveNow) {
           const d = await supabase.rpc("decide_assignment", { _id: a.data.id as string, _approve: true });
-          if (d.error) throw new Error(`أُرسل التكليف لكن تعذر اع��ماده: ${arabicError(d.error)}`);
+          if (d.error) throw new Error(`أُرسل التكليف لكن تعذر اعتماده: ${arabicError(d.error)}`);
           approved++;
         }
       } catch (e) { fails.push(`${name}: ${arabicError(e)}`); }

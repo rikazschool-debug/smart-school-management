@@ -1,4 +1,4 @@
--- ADMS Bridge ↔ Rikaz, contract v1 — Rikaz side.
+-- ADMS Bridge ↔ Rikaz, contract v1 ��� Rikaz side.
 -- STATUS: PREPARED, NOT APPLIED. Tested only on an isolated local Postgres with stubs
 -- (scripts/adms-v1-isolated.ts). Apply later through the migration tool after explicit approval.
 -- Rules: raw events are append-only and stored before any acknowledgement; processing into HR

@@ -99,7 +99,7 @@ const en: Dict = {
   "حدّد فرع المكالمة أولًا.": "Set the call branch first.",
   "عنوان التذكرة": "Ticket title",
   "التفاصيل": "Details",
-  "الأولو��ة": "Priority",
+  "الأولوية": "Priority",
   "منخفضة": "Low",
   "عادية": "Normal",
   "عالية": "High",

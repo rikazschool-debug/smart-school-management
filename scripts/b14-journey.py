@@ -24,7 +24,7 @@ ROWS = [["Z-1", "زياد التجريبي", "معلم", "مدارس الأفق 
         ["B-2", "تابع ضمن الدفعة", "معلم", "مدارس النخبة", "سالم مدير الدفعة", "B-1"],
         ["B-3", "صف رقم مدير خاطئ", "معلم", "مدارس النخبة", "", "NOPE-9"],
         ["S-1", "عبدالرحمن السالم", "معلم", "مدارس الروّاد", "", ""]]
-wb = xlsxwriter.Workbook(SH + "b14.xlsx"); ws = wb.add_worksheet("البيانات الأساسية")
+wb = xlsxwriter.Workbook(SH + "b14.xlsx"); ws = wb.add_worksheet("البيانات الأ��اسية")
 for k, h in enumerate(HEAD): ws.write_string(0, k, h)
 for i, r in enumerate(ROWS):
     for k, v in enumerate(r): ws.write_string(i + 1, k, v)

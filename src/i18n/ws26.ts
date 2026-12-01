@@ -628,7 +628,7 @@ const ar: Dict = {
   "ws26.guidance_referral_wizard.610": "مراجعة وإرسال",
   "ws26.guidance_referral_wizard.611": "إحالة — {p0}",
   "ws26.guidance_referral_wizard.612": "أُرسلت الإحالة إلى الموجّه الطلابي",
-  "ws26.guidance_referral_wizard.613": "استكما�� الإحالة",
+  "ws26.guidance_referral_wizard.613": "استكمال الإحالة",
   "ws26.guidance_referral_wizard.614": "إحالة طالب إلى الموجّه",
   "ws26.guidance_referral_wizard.615": "نموذج مختصر: اكتب ما شاهدته فعلًا، والموجّه يقرر الإجراء المناسب.",
   "ws26.guidance_referral_wizard.616": "اسم الطالب أو رقم C‑Smart أو الهوية",

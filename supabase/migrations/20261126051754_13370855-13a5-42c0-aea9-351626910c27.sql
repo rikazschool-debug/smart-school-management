@@ -15,7 +15,7 @@ update public.au_sections set status='wired', reason=null where key='admin_tasks
 update public.au_sections set status='excluded', reason=r from (values
  ('permissions_info','منح الصلاحيات ممنوع على الأتمتة'),('members_info','الدعوات والعضويات للمالك فقط عبر RPCs مدققة'),('branches_info','قرار بشري'),
  ('people_identity','هويات الدخول حساسة؛ لا أتمتة'),('accounting_info','المحاسبة العامة في وافق؛ لا تعديل أرصدة'),('hr_payroll','الرواتب تمر بمراحل اعتماد بشرية'),
- ('hr_money','قرارات مالية للموظفين؛ لا أتمتة'),('academic_years','إعداد أكاديمي ثابت'),('academic_terms','إعداد أكاديمي ثابت'),('academic_stages','إعداد أكاديمي ثابت'),
+ ('hr_money','قرارات مالية للموظفين؛ لا أتمتة'),('academic_years','إعداد أكاديمي ثابت'),('academic_terms','إعداد أكاديمي ثابت'),('academic_stages','إع��اد أكاديمي ثابت'),
  ('academic_grades','إعداد أكاديمي ثابت'),('academic_sections','إعداد أكاديمي ثابت'),('academic_departments','إعداد أكاديمي ثابت'),('academic_subjects','إعداد أكاديمي ثابت'),
  ('academic_scopes','نطاقات صلاحيات؛ لا أتمتة'),('schedule_day','إعداد ثابت'),('schedule_rooms','إعداد ثابت'),('schedule_requirements','إعداد ثابت'),('schedule_loads','إعداد ثابت'),
  ('schedule_availability','إعداد ثابت'),('schedule_sub_policy','سياسة ثابتة'),('ev_forms','إعداد نماذج'),('evt_forms','إعداد نماذج'),('chat_settings','إعدادات'),
@@ -79,7 +79,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('comm.circular.published','نشر تعميم',array['staff'],'circulars','school','circulars','trigger','فوري','normal','circular_id+version','إشعار المستلمين قائم','registered',null),
  ('cs.reply.late','تأخر الرد على محادثة عميل',array['handler','principal'],'customer_service','school','wa_conversations','existing_job','كل 15 دقيقة','sensitive','conversation+window','support_sla_tick','blocked','مغطى بوظيفة قائمة'),
  ('evt.item.upcoming','قرب موعد فعالية',array['organizer'],'evt_general','school','evt_items','scan','يومي','normal','item+day',null,'registered',null),
- ('evt.registration.opened','بداية التسجيل في فعالية',array['organizer'],'evt_general','school','evt_items','scan','عند ال��وعد','normal','item',null,'registered',null),
+ ('evt.registration.opened','بداية التسجيل في فعالية',array['organizer'],'evt_general','school','evt_items','scan','عند الموعد','normal','item',null,'registered',null),
  ('evt.registration.closed','انتهاء التسجيل',array['organizer'],'evt_general','school','evt_items','scan','عند الموعد','normal','item',null,'registered',null),
  ('evt.capacity.full','اكتمال العدد المسموح',array['organizer'],'evt_general','school','evt_applications','trigger','فوري','normal','item',null,'registered',null),
  ('sup.ticket.created','إنشاء تذكرة دعم',array['handler'],'support','shared','support_tickets','trigger','فوري','normal','ticket_id','support_* يُشعر المعالج','registered',null),
@@ -94,7 +94,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('course.assignment.decided','قرار تكليف معلم بمقرر',array['teacher'],'course_assignments','school','teacher_assignments','trigger','فوري','normal','assignment_id','decide_assignment','registered',null),
  ('api.key.expiring','قرب انتهاء صلاحية مفتاح API',array['owner'],'_owner_integrations','central','api_keys','scan','يومي','sensitive','key+expiry','_api_alert جزئيًا','registered',null),
  ('api.requests.failing','تكرار فشل طلبات API',array['owner'],'_owner_integrations','central','api_requests','scan','كل 15 دقيقة','sensitive','key+hour','_api_alert','registered',null),
- ('api.limit.exceeded','تجاوز حدود الاستخدام',array['owner'],'_owner_integrations','central','api_requests','trigger','فوري','sensitive','key+window','_api_alert','registered',null),
+ ('api.limit.exceeded','تجاوز حدود ��لاستخدام',array['owner'],'_owner_integrations','central','api_requests','trigger','فوري','sensitive','key+window','_api_alert','registered',null),
  ('api.webhook.failed','فشل إرسال Webhook',array['owner'],'_owner_integrations','central','api_deliveries','trigger','عند الإرسال اليدوي','sensitive','delivery_id',null,'registered','الإرسال يبقى يدويًا');
 
 -- ===== variables / operators =====

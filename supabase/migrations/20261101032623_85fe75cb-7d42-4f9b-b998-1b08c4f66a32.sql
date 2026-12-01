@@ -630,7 +630,7 @@ end $$;
 create or replace function public.set_group_role(_conv uuid, _user uuid, _role text) returns void language plpgsql security definer set search_path=public as $$
 declare c record; m record; begin
   select * into c from conversations where id=_conv for update;
-  if c is null or not (_scope_manager(c.org_id, c.school_id) or exists(select 1 from conversation_members x where x.conversation_id=_conv and x.user_id=auth.uid() and x.left_at is null and x.role='owner')) then raise exception 'تعيين المشرفين للمالك أو الإدارة فقط'; end if;
+  if c is null or not (_scope_manager(c.org_id, c.school_id) or exists(select 1 from conversation_members x where x.conversation_id=_conv and x.user_id=auth.uid() and x.left_at is null and x.role='owner')) then raise exception 'تعيين المشرفي�� للمالك أو الإدارة فقط'; end if;
   if _role not in ('moderator','member') then raise exception 'دور غير صالح'; end if;
   select * into m from conversation_members where conversation_id=_conv and user_id=_user and left_at is null;
   if m is null then raise exception 'ليس عضوًا'; end if;

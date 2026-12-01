@@ -119,7 +119,7 @@ try {
   const pfields = pg.d?.fields ?? pg.d?.form?.fields ?? [];
   check("public link shows the registration field", !pg.e && JSON.stringify(pg.d).includes("مقاس القميص"), pg.e ?? pg.d);
   const sub = await R(admin, "_evt_public_submit", { _token: cg3.d.token, _ip: "evf-" + run, _version: 1, _client_key: crypto.randomUUID(),
-    _answers: { full_name: "متقدم تجربة النماذج", phone: "0551234567", tshirt: "M", _fill_ms: 9000 } });
+    _answers: { full_name: "م��قدم تجربة النماذج", phone: "0551234567", tshirt: "M", _fill_ms: 9000 } });
   check("public application submitted", !sub.e, sub.e);
   const apps = await R(p1, "evt_apps", { _org: OA, _item: c1.d.id });
   const appRows = apps.d?.rows ?? apps.d ?? [];

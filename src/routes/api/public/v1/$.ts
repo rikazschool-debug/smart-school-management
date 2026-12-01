@@ -12,7 +12,7 @@ const err = (status: number, code: string, message: string) => new Response(JSON
 async function handle(request: Request, splat: string | undefined): Promise<Response> {
   const method = request.method.toUpperCase();
   const path = apiPath(splat ?? "");
-  if (!path) return err(404, "not_found", "المس��ر غير موجود");
+  if (!path) return err(404, "not_found", "المسار غير موجود");
   const token = bearer(request.headers);
   const env = keyEnv(token);
   const q: Record<string, string> = {};
