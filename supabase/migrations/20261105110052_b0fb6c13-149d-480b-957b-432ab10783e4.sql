@@ -314,7 +314,7 @@ declare d hr_decisions; e hr_employees;
 begin
   select * into d from hr_decisions where id=_id for update;
   if d.id is null then raise exception 'القرار غير موجود'; end if;
-  if d.rev <> _rev then raise exception 'تغير القرار؛ حدّث الصفحة'; end if;
+  if d.rev <> _rev then raise exception 'تغير الق��ار؛ حدّث الصفحة'; end if;
   select * into e from hr_employees where id=d.employee_id;
   if _action='approve' then
     if d.status <> 'draft' then raise exception 'القرار ليس مسودة'; end if;

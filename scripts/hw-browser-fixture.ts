@@ -96,7 +96,7 @@ async function setup() {
   // legacy hidden grade (saved before simplification, never shown) for the second student
   must(await admin.from("homework_grades").insert({ submission_id: subs[1], homework_id: hw, student_id: st[1].id, attempt_no: 1, score: 6, status: "graded", graded_by: t1.id, rubric_version: 1 }) as any, "legacy grade");
   // second child's homework (other teacher) + one family chat per child
-  const hw2 = must(await t2.c.rpc("save_homework", { _id: null, _d: { ...base, course_id: course2.id, title: "واجب التفاعلات الكيميائية" } }), "hw2") as string;
+  const hw2 = must(await t2.c.rpc("save_homework", { _id: null, _d: { ...base, course_id: course2.id, title: "واجب التفاعلات ا��كيميائية" } }), "hw2") as string;
   must(await t2.c.rpc("publish_homework", { _id: hw2 }), "publish2");
   must(await s4.c.rpc("save_submission_draft", { _hw: hw2, _body: "إجابة سلمى", _link: null }), "draft4");
   must(await s4.c.rpc("submit_homework", { _hw: hw2, _client: crypto.randomUUID() }), "submit4");

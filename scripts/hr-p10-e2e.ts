@@ -157,7 +157,7 @@ try {
   ];
   const apv = (await hr.c.rpc("hr_open_preview", { _org: org, _kind: "advance", _rows: advRows })).data as any;
   check("advance preview: remaining > amount and past month refused", apv.ok === 2 && apv.errors === 2 && Number(apv.total) === 7000, apv);
-  const AB = (await hr.c.rpc("hr_open_save", { _org: org, _kind: "advance", _p: { title: "سلف قائمة", source_ref: "كشف السل��.xlsx", source_rows: 2, source_total: 7000, rows: advRows.slice(0, 2) } })).data as string;
+  const AB = (await hr.c.rpc("hr_open_save", { _org: org, _kind: "advance", _p: { title: "سلف قائمة", source_ref: "كشف السلف.xlsx", source_rows: 2, source_total: 7000, rows: advRows.slice(0, 2) } })).data as string;
   const apa = await hr2.c.rpc("hr_open_approve", { _id: AB, _rev: 1 });
   check("advance batch approved by another person", !apa.error, apa.error);
   const advs = (await admin.from("hr_advances").select("employee_id, amount, installments, payment_status, status").eq("org_id", org)).data!;

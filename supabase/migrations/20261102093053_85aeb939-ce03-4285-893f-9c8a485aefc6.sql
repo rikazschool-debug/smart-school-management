@@ -51,7 +51,7 @@ declare co record; r jsonb; begin
       'النسبة %', case when h.max_score > 0 and g.score is not null then round(g.score * 100 / h.max_score, 1) end, 'تاريخ الظهور', to_char(g.published_at at time zone 'Asia/Riyadh', 'YYYY-MM-DD HH24:MI')) x
       from homework_grades g join homework h on h.id=g.homework_id join students st on st.id=g.student_id
       where h.course_id=_course and hw_staff(h.id) and g.published_at is not null order by h.due_at, st.full_name) q;
-  else raise exception 'نوع تق��ير غير معروف';
+  else raise exception 'نوع تقرير غير معروف';
   end if;
   return r;
 end $$;

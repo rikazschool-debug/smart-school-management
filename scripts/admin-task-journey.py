@@ -33,7 +33,7 @@ async def main():
         await t1.fill("#pg", "40"); await t1.fill("#nt", "بدأت"); await t1.get_by_role("button", name="حفظ التقدم").click(); chk("B3 progress saved", await toast(t1, "حُدّث التقدم"))
         await t1.fill("#cm", "سؤال عن الصيغة"); await t1.get_by_role("button", name="طلب توضيح").click(); await t1.wait_for_timeout(1500)
         await t1.get_by_role("button", name="الإبلاغ عن عائق").click(); await reason(t1, "بانتظار بيانات"); chk("B4 blocker reported", await toast(t1, "أُبلغ المكلِّف بالعائق"))
-        await t1.reload(); await t1.get_by_role("button", name="تم الإنجاز").click(); chk("B5 completion blocked without proof", await toast(t1, "إثبات") or await toast(t1, "ا��إثبات"))
+        await t1.reload(); await t1.get_by_role("button", name="تم الإنجاز").click(); chk("B5 completion blocked without proof", await toast(t1, "إثبات") or await toast(t1, "الإثبات"))
         async with t1.expect_file_chooser() as fc: await t1.get_by_text("إرفاق ملف").first.click()
         open("/tmp/browser/adm/proof.pdf","wb").write(b"%PDF-1.4\n%proof\n"); await (await fc.value).set_files("/tmp/browser/adm/proof.pdf")
         chk("B6 proof uploaded from UI", await toast(t1, "اكتمل رفع الملف"))

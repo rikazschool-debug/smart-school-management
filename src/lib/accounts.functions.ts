@@ -247,7 +247,7 @@ export const completeFirstPassword = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: a } = await supabaseAdmin.from("account_setup" as never).select("need_password, completed_at").eq("user_id", context.userId).maybeSingle();
     const row = a as { need_password: boolean; completed_at: string | null } | null;
-    if (!row || row.completed_at || !row.need_password) throw new Error("لا يلزم تغيير كلمة المرور");
+    if (!row || row.completed_at || !row.need_password) throw new Error("لا يلزم تغيير كلمة ��لم��ور");
     const u = await supabaseAdmin.auth.admin.updateUserById(context.userId, { password: data.password });
     if (u.error) throw new Error("تعذّر حفظ كلمة المرور");
     const { error } = await supabaseAdmin.rpc("_complete_account_setup" as never, { _uid: context.userId, _password_changed: true } as never);
