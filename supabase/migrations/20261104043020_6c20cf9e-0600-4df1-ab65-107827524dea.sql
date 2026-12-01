@@ -16,7 +16,7 @@ begin
     clean := clean || jsonb_build_array(jsonb_build_object('description', btrim(l->>'description'), 'qty', round((l->>'qty')::numeric,2)));
   end loop;
   update mt_requests set parts=clean, rev=rev+1, updated_at=now() where id=_id;
-  perform _mt_ev(_id, 'parts', 'internal', i || ' بند مق��رح للشراء', jsonb_build_object('parts', r.parts), jsonb_build_object('parts', clean));
+  perform _mt_ev(_id, 'parts', 'internal', i || ' بند مقترح للشراء', jsonb_build_object('parts', r.parts), jsonb_build_object('parts', clean));
   perform _notify(m.user_id, 'بنود شراء مقترحة لطلب صيانة', r.ref || ' — ' || r.title, '/app/' || case when r.kind='bus' then 'bus-maintenance' else 'maintenance' end || '?r=' || _id, 'mt-parts:' || _id || ':' || (r.rev+1))
     from (select distinct user_id from memberships where school_id=r.school_id and role='principal' and is_active) m;
 end $$;

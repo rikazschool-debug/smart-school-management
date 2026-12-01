@@ -27,7 +27,7 @@ export function PlacementHistory({ studentId }: { studentId: string }) {
         <div className="rounded-lg border border-primary/30 bg-primary/5 p-3 text-sm">
           <div className="mb-2 flex items-center gap-2 font-bold text-primary"><MapPin className="size-4" />التسكين الحالي</div>
           <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
-            {[["المرحلة", cur["sections"]?.grades?.stages?.name], ["الصف", cur["sections"]?.grades?.name], ["الشعبة", cur["sections"]?.name], ["العام", formatAcademicYear(cur["academic_years"]?.name)], ["منذ", d(cur["start_date"] ?? cur["created_at"])]].map(([k, v]) => <div key={k as string}><span className="block text-muted-foreground">{k}</span><span className="font-medium">{(v as string) || "—"}</span></div>)}
+            {[["المرحلة", cur["sections"]?.grades?.stages?.name], ["الصف", cur["sections"]?.grades?.name], ["الشعبة", cur["sections"]?.name], ["العام", formatAcademicYear(cur["academic_years"]?.name)], ["منذ", d(cur["start_date"] ?? cur["created_at"])]].map(([k, v]) => <div key={k as string}><span className="block text-muted-foreground">{k}</span><span className="font-medium">{(v as string) || "��"}</span></div>)}
           </div>
         </div>
       ) : <p className="rounded-lg border border-dashed p-3 text-center text-xs text-muted-foreground">الطالب غير مسكّن حاليًا.</p>}

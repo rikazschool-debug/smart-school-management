@@ -103,7 +103,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
         'labels',jsonb_build_object('request','تقديم طلبات صيانة للفرع','execute','تنفيذ طلبات الصيانة المسندة','follow','متابعة الإسناد واعتماد الإنجاز','view','عرض طلبات الفرع')),
       jsonb_build_object('key','maint_bus','label','صيانة الباصات','parent','operations','actions',jsonb_build_array('request','execute','follow','view','fleet'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('request','تقديم طلبات صيانة الباصات','execute','تنفيذ صيانة الباصات المسندة','follow','متابعة الإسناد واعتماد الإنجاز','view','عرض طلبات باصات الفرع','fleet','بيانات الباصات وإعادتها للخدمة'))),
-    'actions', jsonb_build_object('view','عرض','view_branch','عرض الفرع','create','إنشاء','edit','تعديل','assign','إسناد','review','مراجعة','approve','اعتماد','publish','نشر','disburse','صرف','cancel','إلغاء','export','تصدير','settings','إدارة إعدادات','organize','تنظيم','follow','متابعة','operate','تشغيل','scan','مسح','request','تقديم طل��','execute','تنفيذ','fleet','إدارة الباصات','contact','تواصل','transfer','تحويل','decide','قرار','link','ربط','students','الطلاب الحاليون'),
+    'actions', jsonb_build_object('view','عرض','view_branch','عرض الفرع','create','إنشاء','edit','تعديل','assign','إسناد','review','مراجعة','approve','اعتماد','publish','نشر','disburse','صرف','cancel','إلغاء','export','تصدير','settings','إدارة إعدادات','organize','تنظيم','follow','متابعة','operate','تشغيل','scan','مسح','request','تقديم طلب','execute','تنفيذ','fleet','إدارة الباصات','contact','تواصل','transfer','تحويل','decide','قرار','link','ربط','students','الطلاب الحاليون'),
     'scopes', jsonb_build_object('own','سجلاته فقط','assigned','المعلمون المسندون','branch','فروعه','org','المؤسسة كاملة'),
     'locked', jsonb_build_array('إدارة المستخدمين والأدوار والدعوات (للمالك وحده)','الإعداد الأكاديمي والجدول (لمدير المدرسة)','سجلات الطلاب وأولياء الأمور خارج الأقسام أعلاه','التقييم الذاتي والاطلاع على تقييم الشخص نفسه (لا يُمنح لأحد)'))
 $$;
@@ -176,7 +176,7 @@ begin
   update cv_visits set status=case when _approve then 'approved' else 'returned' end, return_reason=case when _approve then null else _reason end,
     decided_by=auth.uid(), decided_at=now(), updated_at=now() where id=_id;
   insert into cv_events(visit_id,actor,action,details) values(_id,auth.uid(), case when _approve then 'approve' else 'return' end, jsonb_build_object('reason',_reason));
-  perform _notify(v.evaluator_id, v.school_id, 'visit', case when _approve then 'اعتُمدت الزيارة الصفية' else 'أعيدت الزيارة الصفية للتعديل' end, _reason, '/app/visits?id='||_id, 'cv-dec-'||_id||'-'||extract(epoch from now())::bigint);
+  perform _notify(v.evaluator_id, v.school_id, 'visit', case when _approve then 'اعتُمدت الزيارة الصفية' else 'أعيدت الزيارة الص��ية للتعديل' end, _reason, '/app/visits?id='||_id, 'cv-dec-'||_id||'-'||extract(epoch from now())::bigint);
 end $$;
 
 create or replace function public.cv_correct(_id uuid, _scores jsonb, _notes jsonb, _summary text, _reason text) returns void language plpgsql security definer set search_path=public as $$

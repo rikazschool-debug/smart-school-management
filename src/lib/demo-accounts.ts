@@ -25,7 +25,7 @@ export const DEMO_ACCOUNTS: { role: Role; email: string; name: string; label?: s
   // Maintenance staff: membership role teacher + an owner-assigned permission template (scripts/seed-maint-demo.ts).
   { role: "teacher", email: "demo-maint-school@rikaz.demo", name: "مدير صيانة المباني", label: "مدير صيانة المباني", template: "مسؤول صيانة مدارس" },
   { role: "teacher", email: "demo-maint-bus@rikaz.demo", name: "مدير صيانة المركبات", label: "مدير صيانة المركبات", template: "مسؤول صيانة باصات" },
-  { role: "teacher", email: "demo-follow-school@rikaz.demo", name: "متابعة صيانة المباني", label: "متابعة صيانة المباني", template: "مسؤول متابعة صيانة المباني" },
+  { role: "teacher", email: "demo-follow-school@rikaz.demo", name: "متابعة صيانة المباني", label: "متابعة صيانة المب��ني", template: "مسؤول متابعة صيانة المباني" },
   { role: "teacher", email: "demo-procurement@rikaz.demo", name: "مسؤول المشتريات", label: "مسؤول المشتريات", template: "مسؤول مشتريات" },
   { role: "teacher", email: "demo-follow-bus@rikaz.demo", name: "متابعة صيانة المركبات", label: "متابعة صيانة المركبات", template: "مسؤول متابعة صيانة المركبات" },
   { role: "teacher", email: "demo-transport@rikaz.demo", name: "مسؤول حركة النقل", label: "مسؤول حركة النقل", template: "مسؤول حركة النقل بالمدرسة" },

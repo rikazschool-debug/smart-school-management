@@ -83,7 +83,7 @@ begin
     ('bus',4,'كهرباء',false,array['بطارية','إنارة','حساسات']),
     ('bus',5,'تكييف',false,array['لا يبرد','تسريب']),
     ('bus',6,'هيكل',false,array['أبواب','زجاج','مقاعد','صدمات']),
-    ('bus',7,'صيانة دورية',false,array['تغيير زيت','فحص دوري','فلاتر']),
+    ('bus',7,'صيانة دورية',false,array['تغيير زيت','ف��ص دوري','فلاتر']),
     ('bus',9,'أخرى',true,array[]::text[])) v(kind,sort,name,oth,subs) loop
     insert into mt_categories(kind,name,is_other,sort) values (r.kind,r.name,r.oth,r.sort) returning id into c;
     foreach s in array r.subs loop insert into mt_categories(kind,parent_id,name) values (r.kind,c,s); end loop;

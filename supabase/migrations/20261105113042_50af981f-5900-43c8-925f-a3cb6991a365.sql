@@ -250,7 +250,7 @@ begin
           items := items || jsonb_build_array(jsonb_build_object('label',d.item||' ('||d.hours||' ساعة)','kind','earning','amount',amt,'source','overtime','ref',d.id::text));
         end if;
       elsif d.category = 'settlement' and p_eos.status is distinct from 'set' then
-        blk := blk || jsonb_build_array(jsonb_build_object('code','eos_policy','msg','قرار تسوية معلق حتى تُضبط سياسة نهاية الخدمة'));
+        blk := blk || jsonb_build_array(jsonb_build_object('code','eos_policy','msg','قرار تسوية معلق حتى تُضبط سياسة ��هاية الخدمة'));
       else
         items := items || jsonb_build_array(jsonb_build_object('label',d.item,'kind',d.kind,'amount',d.amount,'source','decision','ref',d.id::text,'category',d.category));
       end if;

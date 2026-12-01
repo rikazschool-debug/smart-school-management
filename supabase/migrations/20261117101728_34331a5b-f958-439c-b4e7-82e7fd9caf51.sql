@@ -13,7 +13,7 @@ begin
     if f->>'key' !~ '^[a-z][a-z0-9_]{0,39}$' then raise exception 'مفتاح الحقل «%» يقبل حروفًا لاتينية صغيرة وأرقامًا فقط', f->>'label'; end if;
     if f->>'key' = any(keys) then raise exception 'مفتاح حقل مكرر: %', f->>'key'; end if;
     if f->>'type' not in ('text','textarea','date','datetime','number','select','goals','actions','recs','list','indicators') then raise exception 'نوع حقل غير معروف: %', f->>'type'; end if;
-    if f->>'type'='select' and (jsonb_typeof(f->'options') is distinct from 'array' or jsonb_array_length(f->'options')<2) then raise exception 'حقل الاختيار «%» يح��اج خيارين على الأقل', f->>'label'; end if;
+    if f->>'type'='select' and (jsonb_typeof(f->'options') is distinct from 'array' or jsonb_array_length(f->'options')<2) then raise exception 'حقل الاختيار «%» يحتاج خيارين على الأقل', f->>'label'; end if;
     if f->>'type'='indicators' then
       if jsonb_typeof(f->'items') is distinct from 'array' or jsonb_array_length(f->'items')=0 then raise exception 'حقل المؤشرات «%» يحتاج بندًا واحدًا على الأقل', f->>'label'; end if;
       if jsonb_typeof(f->'levels') is distinct from 'array' or jsonb_array_length(f->'levels')<2 then raise exception 'حقل المؤشرات «%» يحتاج مستويين وصفيين على الأقل', f->>'label'; end if;

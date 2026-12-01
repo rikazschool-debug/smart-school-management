@@ -310,7 +310,7 @@ declare m adm_meetings; did uuid; tid uuid; mid uuid; due date; who uuid; body t
   ex := coalesce(nullif(_d->>'school_id','')::uuid, m.school_id);
   if ex <> m.school_id and (m.scope <> 'org' or school_org(ex) <> m.org_id) then raise exception 'فرع التنفيذ يجب أن يكون فرع الاجتماع'; end if;
   who := (_d->>'assignee')::uuid;
-  if not _adm_staff(ex, who) then raise exception 'مسؤول التنفيذ يجب أن يكون من موظفي فرع التنفيذ'; end if;
+  if not _adm_staff(ex, who) then raise exception 'مسؤول التنفيذ يجب أن يكون من موظفي فرع الت��فيذ'; end if;
   due := (_d->>'due_date')::date;
   if due is null or due < school_today() then raise exception 'حدد موعدًا من اليوم فصاعدًا'; end if;
   if coalesce(_d->>'priority','normal') not in ('low','normal','high') then raise exception 'أولوية غير صالحة'; end if;

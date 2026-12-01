@@ -86,7 +86,7 @@ try {
   const offAfter = await off.c.rpc("ad_get", { _id: id });
   check("12 transfer needs grant; never to another org; after transfer officer of A loses access", !!tr1.error && !!trX.error && !trOk.error && !!offAfter.error, [tr1.error?.message, trX.error?.message, trOk.error?.message]);
   await act(owner, "transfer", { school: A, reason: "رجوع" });
-  const { data: stu } = await admin.from("students").insert({ school_id: A, full_name: "طالب ��جريبي أول" }).select("id").single();
+  const { data: stu } = await admin.from("students").insert({ school_id: A, full_name: "طالب تجريبي أول" }).select("id").single();
   const lk = await act(owner, "link", { student: stu!.id });
   const lk2 = await act(owner, "link", { student: stu!.id });
   const stuRow = (await admin.from("students").select("user_id,full_name").eq("id", stu!.id).single()).data;

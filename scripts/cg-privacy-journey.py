@@ -28,7 +28,7 @@ async def main():
             side = p.get_by_role("button", name="الأعضاء", exact=True)
             if await side.count(): await side.first.click(); await p.wait_for_timeout(2000)
             t2 = await p.locator("body").inner_text()
-            check(f"{who} phone: member list hides other guardian", "ولي شعبتين" not in t2)
+            check(f"{who} phone: member list hides other guardian", "ول�� شعبتين" not in t2)
             await p.screenshot(path=f"{OUT}/{who}_members.png"); await ctx.close()
         for who in ["teacher", "principal"]:
             ctx, p = await open_as(b, who, 1280, 1800); t = await p.locator("body").inner_text()
