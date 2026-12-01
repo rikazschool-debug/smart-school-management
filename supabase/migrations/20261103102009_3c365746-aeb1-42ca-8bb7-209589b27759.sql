@@ -443,7 +443,7 @@ returns void language plpgsql security definer set search_path=public as $$
 declare me uuid := auth.uid(); e pc_expenses; c pc_custodies; b record; lim numeric; st pc_settings; nfiles int; nxt text; holder uuid; mid uuid;
 begin
   select * into e from pc_expenses where id=_id for update;
-  if e.id is null or not _pc_can_expense(_id, 'view') then raise exception 'المصر��ف غير موجود' using errcode='42501'; end if;
+  if e.id is null or not _pc_can_expense(_id, 'view') then raise exception 'المصروف غير موجود' using errcode='42501'; end if;
   if e.custody_id is not null then select * into c from pc_custodies where id=e.custody_id for update; end if;
   holder := coalesce(c.holder_id, e.created_by);
   if e.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;

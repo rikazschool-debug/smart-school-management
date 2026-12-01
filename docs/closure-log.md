@@ -690,7 +690,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - Separate link and activation (hr_self_access_set), audited self_link/self_on/self_off/self_unlink with actor; suspension hides open page within 30 s; school dashboard unaffected.
 - Evidence: hr-self-e2e 31/31; hse-journey 12/12 (desktop + 390px); regression hr-e2e, hr-leave, hr-docs, hr-letters, hr-contracts, hr-pay, hr-att, hrc-alerts, hr-loc-assets, hr-recruit, hr-import all passing.
 
-- Nov 5 2026 — HR P9 report catalog (R01–R29): hr-reports-e2e 26/26, hr-pay-e2e 81/81; owner browser check of /app/hr/reports.
+- Nov 5 2026 — HR P9 report catalog (R01���R29): hr-reports-e2e 26/26, hr-pay-e2e 81/81; owner browser check of /app/hr/reports.
 
 - 2026-11-06 HR P10: addresses/hourly permissions/opening balances — hr-p10-e2e 75/75, hp10-journey 12/12, HR regression suites green (reports 26, pay 81, leave 54, self 31, core 25, import 11).
 
@@ -793,7 +793,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 ## B4 — Daily attendance by first-period teacher (Nov 8 2026, staging)
 - Effective from 2026-11-08 (att_daily_since). Only the section's first-period slot opens; substitute takes over; approval writes attendance_days (source class); gate entry + class absence = in_school_absent; gate entries after approval flagged, never override; teacher edits same day only with reason.
 - lesson-att-e2e 31/31 (incl. 19a–19e new). Not yet: guardian child daily view, late arrival/exit events, later-teacher exception report, vice exception path, configurable edit window, browser journeys, B4.8 acceptance items.
-- Nov 8 (cont.): edit-window setting, manager exception sheet, late arrival/exit events, later-teacher report, guardian «الحضور» tab (today + 30 days), live refresh topics la/att-day. lesson-att-e2e 39/39, live-signals-e2e 11/11, lesson-att-journey (teacher 390px + principal desktop) passed. Not yet: Excel/PDF match check, guardian tab browser check, B4.8 acceptance items.
+- Nov 8 (cont.): edit-window setting, manager exception sheet, late arrival/exit events, later-teacher report, guardian «ا��حضور» tab (today + 30 days), live refresh topics la/att-day. lesson-att-e2e 39/39, live-signals-e2e 11/11, lesson-att-journey (teacher 390px + principal desktop) passed. Not yet: Excel/PDF match check, guardian tab browser check, B4.8 acceptance items.
 
 ## 2026-11-08 — B4.4/B4.7 daily attendance: screen ↔ Excel/PDF match
 - Fix: records export labelled class-sheet rows «مراجعة» and left «دخل المدرسة ولم يحضر الفصل» blank; today board had no tile for it. Now one row builder (recordRow) feeds screen and files; attendance_board adds in_school_absent + recorded.
@@ -928,7 +928,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - إنشاء الحسابات يدويًا (حسابات الكادر، إصدار كلمة مرور الطالب، زر «إنشاء حساب دخول») لمالك المجموعة فقط، ويُرفض من الخادم لغيره. إضافة طالب تضيف ولي الأمر (الاسم + الهوية إلزاميان، الجوال اختياري) وتنشئ الحسابين تلقائيًا بالهوية لمن لديه صلاحية تعديل الطلاب. ولي أمر بلا جوال = «بيانات ناقصة» حتى يُضاف الجوال فيُنشأ حسابه وتُرسل رسالة واتساب واحدة (acct_outbox). تحقق المتصفح: المالك أضاف طالبًا بلا جوال لولي الأمر ثم أضاف الجوال (رسالة بانتظار القالب)؛ المدير وشؤون الطلاب رُفضوا من الخادم. accounts-e2e 23/23، people-import 20/20.
 
 ## Nov 10 2026 — الفصول الرقمية: الأقسام والعضوية
-- داخل الفصل الرقمي أربعة أقسام في الصفحة والقائمة الجانبية: المواد والمعلمون، الطلاب، أولياء الأمور، مجموعة الفصل. المدير/المالك/الوكيل/شؤون الطلاب يرون الأربعة؛ المعلم بلا قائمة أولياء الأمور؛ ولي الأمر والطالب «المواد والمعلمون» فقط، ويحجب الخادم قوائم الطلاب وأولياء الأمور عنهم. ولي الأمر يدخل الفصل تلقائيًا بالعلاقة الموثّقة وتسكين ابنه، ويتبعه عند النقل، ويدخل أكثر من فصل إن تعدد الأ��ناء. رابط مجموعة الفصل يظهر لأعضائها فقط ولا يضيف أعضاء. classroom-room-e2e 42/42؛ تحقق المتصفح: مدير وولي أمر.
+- داخل الفصل الرقمي أربعة أقسام في الصفحة والقائمة الجانبية: المواد والمعلمون، الطلاب، أولياء الأمور، مجموعة الفصل. المدير/المالك/الوكيل/شؤون الطلاب يرون الأربعة؛ المعلم بلا قائمة أولياء الأمور؛ ولي الأمر والطالب «المواد والمعلمون» فقط، ويحجب الخادم قوائم الطلاب وأولياء الأمور عنهم. ولي الأمر يدخل الفصل تلقائيًا بالعلاقة الموثّقة وتسكين ابنه، ويتبعه عند النقل، ويدخل أكثر من فصل إن تعدد الأبناء. رابط مجموعة الفصل يظهر لأعضائها فقط ولا يضيف أعضاء. classroom-room-e2e 42/42؛ تحقق المتصفح: مدير وولي أمر.
 
 ## Nov 10 2026 — قالب «تجهيز حساب ولي الأمر»
 - ربط القالب المعتمد rikaz_guardian_account_ready (المتغيرات من WATI: 1 = اسم ولي الأمر، 2 = اسم المدرسة). الإشعار يُرسل مرة واحدة فقط عند إنشاء حساب ولي أمر جديد بجوال صالح؛ ربط أخ أو فرع آخر أو إعادة الاستيراد لا يكرره؛ هوية ولي الأمر نفسها في فرع آخر تستخدم الحساب نفسه. حالة الإشعار ظاهرة في قائمة أولياء الأمور. تحقق: استيراد Excel لأخوين بولي واحد (رسالة واحدة)، إعادة الاستيراد (لا رسالة)، إضافة يدوية بلا جوال ثم إضافة الجوال م��تين (رسالة واحدة)، أخ في فرع آخر (الحساب نفسه، لا رسالة). الصف الوحيد المنتظر قبل اعتماد القالب عُلّم «لم يُرسل».
@@ -1013,7 +1013,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 ## 2026-11-12 — إعادة تنسيق الموارد البشرية (prompt-339)
 - استعادة بطاقات الموظفين السابقة بدل الجدول مع الاسم والرقم الوظيفي والوظيفة والفروع وشارات الحالة والحساب وسجل المعلم؛ التحديد مستقل عن فتح الملف.
 - الأقسام العلوية أصبحت 14 بطاقة تنقل منفصلة بأيقونات وحالة نشطة؛ لا تعديل للبيانات أو صلاحيات الوصول.
-- اختبارات فتح الملف وال��حديد وحقول الموظف والطباعة: 13/13. التحقق داخل الحساب الفعلي محجوب لعدم توفر جلسة Supabase الخارجية.
+- اختبارات فتح الملف والتحديد وحقول الموظف والطباعة: 13/13. التحقق داخل الحساب الفعلي محجوب لعدم توفر جلسة Supabase الخارجية.
 - فحص متصفح معزول: 14 بطاقة قسم، فتح الملف والتحديد المستقل ناجحان، ولا تجاوز أفقي عند 1677px و390px؛ لا أخطاء تشغيل، وآخر فحص للمعاينة ناجح. ليس تحققًا من الدخول الفعلي.
 
 ## 2026-11-12 — ADMS Bridge contract v1, Rikaz side (prompt-341)
@@ -1244,7 +1244,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 - 2026-11-19: منع إعادة تجهيز حساب ولي أمر أو معلم له حساب معلّق لنفس السجل والفرع، دون تغيير صلاحيات الإنشاء. لا تغيير لقاعدة البيانات أو إرسال رسائل أو نشر؛ تفعيل الدخول وتغيير جوال الحساب بانتظار الملفات الأصلية ونسخة احتياطية للاختبار.
 
-## 2026-11-19 — أول دخول بالهوية وتغيير الجوال (مطابقة لإصل��ح الخادم)
+## 2026-11-19 — أول دخول بالهوية وتغيير الجوال (مطابقة لإصلاح الخادم)
 - قاعدة الاختبار: _idl_resolve_staged_guardian/_teacher، _idl_issue/_idl_verify (تفعيل بعد صحة الرمز فقط)، مشغّل preserve_login_phone على guardians/teachers/hr_employees/org_owner_identity. منفّذ ومختَبَر جزئيًا: الدوال والمشغلات موجودة والصلاحيات مغلقة؛ 12 اختبار SQL معزول نجحت؛ 23 اختبار دخول نجحت.
 - الكود: guardian-activation.server.ts + verifyIdCode. حماية الحساب المجهّز في accounts.functions.ts موجودة مسبقًا (أشد من الرقعة).
 - غير متحقق: دخول حقيقي برمز واتساب على قاعدة الاختبار، وتغيير جوال فعلي من الشاشة.
@@ -1454,7 +1454,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - بيئة الفحص المعزولة صارت تمثّل إعداد Vault وpgsodium ومسار البحث المثبتين في البيئتين، بمفتاح مؤقت مستقل داخل tmpfs، دون قراءة أو نسخ مفتاح حي. أُضيف مساعد اختبار cleanup-policy المحدد فقط إلى صورة التحقق.
 - أدلة محلية قبل الدمج: 90 فحص حراسة (81 ناجحًا و9 اختبارات Docker مستقلة)، والاختبارات التسعة نجحت منفصلة؛ 831 اختبار تطبيق ناجح و8 متخطاة، TypeScript ناجح، بناء VPS وتشغيله المعزول وبناء Lovable ناجحة؛ الجسر 55/55، عقد الحركات 57/57، وWordPress 14/14 معزولة.
 - مقارنة قراءة فقط: بنية السحابة وامتيازاتها تطابق إعادة بنائها (11,701 كائن و17,884 امتيازًا). نسخة VPS المحدثة تطابق إعادة بنائه المستقلة (11,703 كائنات و16,098 امتيازًا) مع إبقاء تضييق صلاحيات الإنتاج وفروق MCP المعتمدة. إصلاحا السجل المكافئان لا يفرضان ترحيلة جديدة على السحابة؛ أي فرق غير مثبت يُوقف الفحص.
-- نسخة حديثة استُعيدت في حاوية معزولة قبل تجربة الترحيلات: حُفظت بيانات 445 جدولًا أصليًا من public/auth/storage؛ التغيير الوحيد في السجلات الموجودة كان تحديث قوالب منح الأدوار العامة المقصود، دون بيانات المستخدمين. حُفظ سجل الترحيلات السابق والمهام الاثنتا عشرة، وأضيفت جدولة الرسوم المعلنة فقط. جُرّبت استعادة بيانات القاعدة وبيانات Storage الوصفية، وليست ملفات Storage الثنائية.
+- نسخة حديثة استُعيدت في حاوية معزولة قبل تجربة الترحيلات: حُفظت بيانات 445 جدولًا أصليًا من public/auth/storage؛ التغيير الوحيد في السجلات الموجودة كان تحديث قوالب منح الأدوار ال��ام�� المقصود، دون بيانات المستخدمين. حُفظ سجل الترحيلات السابق والمهام الاثنتا عشرة، وأضيفت جدولة الرسوم المعلنة فقط. جُرّبت استعادة بيانات القاعدة وبيانات Storage الوصفية، وليست ملفات Storage الثنائية.
 - هذه الأدلة لا تعني نشر الإصدار؛ الدمج وفحص main الناجح واعتماد manifest المحدد ومشغّل النشر المحمي تظل مطلوبة. لا إرسال فعلي أو OTP أو مكالمات أو تشغيل أجهزة في هذه المراجعة.
 
 ## 2026-11-28 — تنظيف قاعدة الاختبار rikaz2027 (موافقة مدير النظام)
@@ -1519,7 +1519,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 ## 2026-12-01 — قفل التهيئة المالية بعد إغلاق عام المدرسة
 - بيئة الاختبار فقط: حراس sf_prices/sf_discounts للقديم والجديد مع قفل مشترك على سجل العام؛ النسخ يتحقق من الوجهة حتى لو كان المصدر فارغًا. صُحح تعارض اسم متغير ظهر في اختبار الخصومات بترحيلة إضافية.
 - الخادم المتصل: 9/9 لقفل الدراسة والنقل ومواعيد الأسعار والخصم الفردي/المشترك والجماعي والنسخ في الاتجاهين. تحصيل 400 من 1000 لعام مغلق أعطى 600 وسندًا داخليًا واحدًا والسعر محفوظًا؛ المعاملات ملغاة عمدًا.
-- مطابقة التهيئة 4/4 (مدرستان × عامان): دراسة 1234/5678، نقل 234/345، خصم 7%. العام التجهيزي غير المهيأ في أجيال خُصص له KG1 مؤقت داخل المعاملة الملغاة فقط. بقي مجموع الديون وعدد السندات ثابتين.
+- مطابقة التهيئة 4/4 (مدرستان × عامان): دراسة 1234/5678، نقل 234/345، خصم 7%. العام التجهيزي غير المهيأ في أجيال خُصص له KG1 مؤ��ت داخل المعاملة الملغاة فقط. بقي مجموع الديون وعدد السندات ثابتين.
 - إعادة فحص الهيكل: تصحيح أسماء المرحلة والصف بنفس المعرّفات، إزالة الفارغ، رفض المستخدم بسبب «هذا الصف مرتبط بشعبة واحدة»، مصدر KG1–KG3 فقط وحفظ مقرر KG ورفض المرحلة الخارجية. لا حذف قائم.
 - مقارنة قبل/بعد: 278 صفًا في 7 جداول مالية/أعوام لم تتغير. النسخة محدودة للصفوف مع تحقق استعادة JSON وليست استعادة شاملة للمشروع.
 - المتصفح: عائق تسجيل الدخول مثبت؛ لا اختبار مسجّل ولا لقطتا تهيئة. التقرير docs/closed-year-finance-results-20261201.md يميز الفحوص المحلية والخادم والمتصفح. TS2686 غير مُعاد إنتاجه؛ الملف يستورد useEffect/useState مباشرةً.

@@ -231,7 +231,7 @@ begin
         blk := blk || jsonb_build_array(jsonb_build_object('code','partial','msg','المؤسسة لا تسمح باستثناء الشهر الجزئي؛ يبقى الراتب معلقًا حتى تُعتمد سياسة الاحتساب الجزئ��'));
       else
         blk := blk || jsonb_build_array(jsonb_build_object('code','partial','msg','معلّق للمراجعة: شهر جزئي ('||days||' يوم خدمة من '||mdays||') ولا توجد سياسة احتساب جزئي معتمدة'
-          || case when coalesce(s.allow_partial_exception,false) then '؛ يمكن تسجيل استثناء موثق أو الاستبعاد' else '؛ ا��بط السياسة أو استبعد الموظف' end));
+          || case when coalesce(s.allow_partial_exception,false) then '؛ يمكن تسجيل استثناء موثق أو الاستبعاد' else '؛ اضبط السياسة أو استبعد الموظف' end));
       end if;
     end if;
     if ending then
@@ -295,7 +295,7 @@ begin
     end if;
     gross := coalesce((select sum((x->>'amount')::numeric) from jsonb_array_elements(items) x where x->>'kind'='earning'),0);
     ded := coalesce((select sum((x->>'amount')::numeric) from jsonb_array_elements(items) x where x->>'kind'='deduction'),0);
-    if gross - ded < 0 then blk := blk || jsonb_build_array(jsonb_build_object('code','negative','msg','صافي الراتب سالب')); end if;
+    if gross - ded < 0 then blk := blk || jsonb_build_array(jsonb_build_object('code','negative','msg','صاف�� الراتب سالب')); end if;
     if res.mode = 'exclude' then
       insert into hr_pay_lines(run_id,org_id,employee_id,status,items,gross,deductions,net,currency,notes,exclude_reason,exception) values(_run,r.org_id,e.id,'excluded',items,gross,ded,gross-ded,cur,notes,'استبعاد: '||res.reason,
         jsonb_build_object('kind','excluded','reason',res.reason,'by',_hr_name(res.by_user),'at',res.at,'effect','لم يُصرف مستحق الشهر المحسوب ('||(gross-ded)||') ويبقى للمتابعة'));

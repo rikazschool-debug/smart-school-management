@@ -28,7 +28,7 @@ async def main():
         r = await login(br, "rc")
         await r.get_by_role("button", name="احتياج جديد").click()
         await r.fill("#v-jt", "معلمة علوم"); await r.fill("#v-su", "علوم"); await r.fill("#v-re", "نقص نصاب العلوم")
-        await r.get_by_role("button", name="إرسال للاعتماد").click(); await r.wait_for_timeout(3000)
+        await r.get_by_role("button", name="إر��ال للاعتماد").click(); await r.wait_for_timeout(3000)
         t = await r.locator("main").inner_text()
         check("3 need created, waiting for approval; requester has no approve button", "احتياج بانتظار الاعتماد" in t and await r.get_by_role("button", name="اعتماد الشاغر").count() == 0, t[:600])
         a = await login(br, "apr", 390, 844)

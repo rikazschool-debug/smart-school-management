@@ -139,7 +139,7 @@ declare org uuid; begin
   end if;
   if _purpose = 'cs_contact' then
     org := coalesce(_org, school_org(_school));
-    if org is null or not cs_comm_me(org) then raise exception 'مراسلات خدمة العملاء غير مف��ّلة لحسابك' using errcode='42501'; end if;
+    if org is null or not cs_comm_me(org) then raise exception 'مراسلات خدمة العملاء غير مفعّلة لحسابك' using errcode='42501'; end if;
     return query select m.user_id, m.school_id, m.role::text from memberships m join schools s on s.id=m.school_id
       where m.is_active and not coalesce(m.branch_suspended,false) and s.org_id=org and s.is_active and m.role not in ('student')
         and m.user_id <> auth.uid() and (_school is null or m.school_id=_school) and _cs_contact_ok(m.school_id, auth.uid());

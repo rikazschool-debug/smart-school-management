@@ -31,7 +31,7 @@ function tenant() { const t = process.env["WATI_TENANT_ID"] ?? "1056520"; if (!/
 async function admin() { return (await import("@/integrations/supabase/client.server")).supabaseAdmin; }
 async function mustAdmin(sb: { rpc: (f: never, a?: never) => PromiseLike<{ data: unknown; error: unknown }> }) {
   const { data, error } = await sb.rpc("wa_ok" as never);
-  if (error || data !== true) throw new Error("غير مصرح");
+  if (error || data !== true) throw new Error("غير م��رح");
 }
 
 /** Pull from WATI: without conv → refresh the conversation list (30 latest); with conv → that chat's last 100 messages. */
@@ -479,7 +479,7 @@ export const waSendTemplate = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     await freshAccess(context.supabase, data.conv);
     const tpl = (await liveTemplates()).find((t) => t.name === data.name);
-    if (!tpl) throw new Error("القالب غير متاح للإرسال (غير معتمد في WATI أو قالب مصادقة)");
+    if (!tpl) throw new Error("القالب غير متاح للإرسال (غير معتمد في WATI أو ��الب مصادقة)");
     const vals = Object.fromEntries(Object.entries(data.values).map(([k, v]) => [k, String(v ?? "").trim()]));
     const bad = waTplCheck(tpl, vals); if (bad) throw new Error(bad);
     const params = tpl.vars.map((v) => ({ name: v.name, value: vals[v.name]! }));
