@@ -280,7 +280,7 @@ declare ro adm_duty_rosters; po adm_duty_posts; nid uuid; why text; begin
   if not exists(select 1 from memberships m where m.school_id=ro.school_id and m.user_id=_user and m.is_active and m.role::text = any(po.eligible_roles)) then raise exception 'الموظف غير مؤهل لهذا الموقع'; end if;
   if (select count(*) from adm_duty_assignments a where a.post_id=_post and a.date=_date and a.status='assigned') >= po.required then raise exception 'اكتمل العدد المطلوب لهذا الموقع'; end if;
   why := _duty_busy(ro.school_id, _user, _date, po.start_time, po.end_time, null);
-  if why is not null then raise exception 'لا يمكن الإسناد: %', why; end if;
+  if why is not null then raise exception 'لا يمكن الإسن��د: %', why; end if;
   insert into adm_duty_assignments(school_id, roster_id, post_id, date, start_time, end_time, user_id, source, client_id)
     values (ro.school_id, _roster, _post, _date, po.start_time, po.end_time, _user, 'manual', _client) returning id into nid;
   update adm_duty_rosters set rev=rev + 1, updated_at=now() where id=_roster;

@@ -284,7 +284,7 @@ declare c hr_contracts; v hr_contract_versions; e hr_employees; ed date; sd date
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into c from hr_contracts where id=_id for update;
-  if not found or not _hr_c_ok(c.id,'approve') then raise exception 'غير موجود أو غير مصرح'; end if;
+  if not found or not _hr_c_ok(c.id,'approve') then raise exception 'غير موجود أو ��ير مصرح'; end if;
   select * into e from hr_employees where id=c.employee_id;
   if e.user_id = auth.uid() then raise exception 'لا يعتمد الموظف عقده'; end if;
   select * into v from hr_contract_versions where contract_id=c.id and version=_version for update;

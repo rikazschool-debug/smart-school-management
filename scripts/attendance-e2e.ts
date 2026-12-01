@@ -162,7 +162,7 @@ try {
   const dAbs = (await admin.from("attendance_days").select("id").eq("student_id", sAbs.id).single()).data!;
   check("security cannot escalate", !!(await sec.c.rpc("escalate_absence", { _day: dAbs.id, _reason: "x" })).error);
   check("escalation needs reason", !!(await vp.c.rpc("escalate_absence", { _day: dAbs.id, _reason: "" })).error);
-  const esc = await vp.c.rpc("escalate_absence", { _day: dAbs.id, _reason: "غياب متكرر" });
+  const esc = await vp.c.rpc("escalate_absence", { _day: dAbs.id, _reason: "غياب ��تكرر" });
   check("approver escalates to vice principal", !esc.error, esc.error?.message);
   const vpN = (await admin.from("notifications").select("id").eq("user_id", vp.id).like("dedupe_key", `att-esc:${dAbs.id}%`)).data ?? [];
   check("vice principal notified once", vpN.length === 1, vpN.length);

@@ -167,7 +167,7 @@ const en: Dict = {
   "اختبار الاتصال": "Test connection",
   "حفظ الربط": "Save link",
   "الاختبار طلب قراءة فقط (قائمة الموظفين) ولا يُجري أي مكالمة. بدون بيانات جديدة يُختبر الربط المحفوظ.": "The test is a read-only request (agent list) and makes no call. Without new details, the saved link is tested.",
-  "عنوان لوحة المك��لمات للمؤسسة": "Organisation call panel URL",
+  "عنوان لوحة المكالمات للمؤسسة": "Organisation call panel URL",
   "تم الحفظ": "Saved",
   "المزامنة": "Sync",
   "آخر مزامنة:": "Last sync:",

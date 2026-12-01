@@ -78,7 +78,7 @@ try {
     !!oldB.error && !newA2.error && !bodies(newA2).some((b) => b.startsWith("سري")) && bodies(newA2).some((b) => b.startsWith("ملاحظة الفريق")) && !ids(await list(tchB, "assigned")).includes(T), [oldB.error, bodies(newA2)]);
 
   // 8 info request from a student — partial view only
-  const iq = await tchA2.c.rpc("support_request_info", { _ticket: T, _to: stu.id, _question: "هل كنت حاض��ًا في الحصة الثالثة يوم الأحد؟", _client_key: "q1" });
+  const iq = await tchA2.c.rpc("support_request_info", { _ticket: T, _to: stu.id, _question: "هل كنت حاضرًا في الحصة الثالثة يوم الأحد؟", _client_key: "q1" });
   const iq2 = await tchA2.c.rpc("support_request_info", { _ticket: T, _to: stu.id, _question: "هل كنت حاضرًا في الحصة الثالثة يوم الأحد؟", _client_key: "q1" });
   const inbox = await stu.c.rpc("support_info_inbox");
   const row = ((inbox.data ?? []) as any[])[0] ?? {};

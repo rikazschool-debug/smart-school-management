@@ -286,7 +286,7 @@ begin
     elsif not _hr_open_row_ok(_kind, e.id, _stage) then errs := errs || 'الموظف خارج نطاق صلاحيتك'; e := null;
     elsif e.user_id = auth.uid() then errs := errs || 'لا يُدخل الموظف رصيده'; 
     elsif e.status = 'ended' then errs := errs || 'خدمة الموظف منتهية'; end if;
-    if e.id is not null then sn := coalesce((select name from schools where id=_hr_emp_school(e.id)),'بلا مدرسة'); end if;
+    if e.id is not null then sn := coalesce((select name from schools where id=_hr_emp_school(e.id)),'بلا مدرس��'); end if;
     if _kind='leave' then
       select id into ty from hr_leave_types where org_id=_org and is_active and btrim(name)=btrim(coalesce(x->>'type',''));
       if ty is null then errs := errs || 'نوع الإجازة غير معروف'; end if;
@@ -307,7 +307,7 @@ begin
       if rm is null or rm <= 0 then errs := errs || 'الرصيد المتبقي غير صحيح';
       elsif am is not null and rm > am then errs := errs || 'المتبقي أكبر من مبلغ السلفة'; end if;
       if ia is null or ia <= 0 then errs := errs || 'قيمة القسط غير صحيحة'; end if;
-      if sm is null then errs := errs || 'شهر بداية الاستقطاع غير صحيح'; elsif sm < cm then errs := errs || 'ش��ر بداية الاستقطاع مضى'; end if;
+      if sm is null then errs := errs || 'شهر بداية الاستقطاع غير صحيح'; elsif sm < cm then errs := errs || 'شهر بداية الاستقطاع مضى'; end if;
       if e.id is not null then
         k := 'open-adv:' || e.id;
         if k = any(seen) then errs := errs || 'الموظف مكرر في الملف'; end if;

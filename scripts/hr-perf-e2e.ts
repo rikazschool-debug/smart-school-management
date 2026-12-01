@@ -91,7 +91,7 @@ try {
   check("employee sees resolution; published total unchanged", my2.resolution === "amended" && Number(my2.final_total) === 95 && Number(my2.total) === 92, my2);
   check("other org sees nothing", ((await stranger.c.rpc("hr_pf_list", { _org: org, _f: {} })).data ?? []).length === 0);
   const nts = (await admin.from("notifications").select("title").eq("user_id", emp.id)).data!.map((x: any) => x.title);
-  check("employee notified on publish + resolution", nts.includes("نُشرت نتي��ة تقييم أدائك") && nts.includes("صدرت نتيجة اعتراضك على تقييم الأداء"), nts);
+  check("employee notified on publish + resolution", nts.includes("نُشرت نتيجة تقييم أدائك") && nts.includes("صدرت نتيجة اعتراضك على تقييم الأداء"), nts);
   const ev = (await admin.from("hr_events").select("action").eq("entity_id", R)).data!.map((x: any) => x.action);
   check("full trail logged", ["assign", "submit", "return", "review_ok", "publish", "object", "amend"].every((a) => ev.includes(a)), ev);
   check("no payroll effect", (await admin.from("hr_decisions").select("id").eq("org_id", org)).data!.length === 0);

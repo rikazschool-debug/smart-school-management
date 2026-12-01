@@ -74,7 +74,7 @@ declare sc uuid := nullif(_p->>'school_id','')::uuid; r hr_hs_properties; nid uu
 begin
   if _id is not null then select * into r from hr_hs_properties where id=_id and org_id=_org; if not found then raise exception 'غير موجود أو غير مصرح'; end if; sc := coalesce(sc, r.school_id); end if;
   if sc is null or school_org(sc) is distinct from _org or not _hr_hs_ok(sc,'manage') or (_id is not null and not _hr_hs_ok(r.school_id,'manage')) then raise exception 'غير مصرح'; end if;
-  if length(btrim(coalesce(_p->>'name',''))) < 2 then raise exception 'اكتب اسم ال��قا��'; end if;
+  if length(btrim(coalesce(_p->>'name',''))) < 2 then raise exception 'اكتب اسم العقار'; end if;
   if _id is null then
     insert into hr_hs_properties(org_id,school_id,name,kind,address,notes,created_by) values(_org,sc,btrim(_p->>'name'),coalesce(nullif(_p->>'kind',''),'building'),nullif(btrim(coalesce(_p->>'address','')),''),nullif(btrim(coalesce(_p->>'notes','')),''),auth.uid()) returning id into nid;
     perform _hr_log(_org,'hs_property',nid,'create',null,_p,null); return nid;
@@ -396,7 +396,7 @@ create or replace function public._hr_in_member_json(m hr_in_members, _sens bool
 
 create or replace function public.hr_in_overview(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 begin
-  if not _hr_in_any(_org,'view') then raise exception 'غير مصرح'; end if;
+  if not _hr_in_any(_org,'view') then raise exception '��ير مصرح'; end if;
   return jsonb_build_object('can_org', _hr_in_org(_org,'manage'), 'integration', 'not_connected',
     'companies', coalesce((select jsonb_agg(jsonb_build_object('id',c.id,'name',c.name,'contact',c.contact,'active',c.active) order by c.name) from hr_in_companies c where c.org_id=_org),'[]'),
     'policies', coalesce((select jsonb_agg(jsonb_build_object('id',p.id,'policy_no',p.policy_no,'company_id',p.company_id,'company',(select name from hr_in_companies where id=p.company_id),'start_date',p.start_date,'end_date',p.end_date,'alert_days',p.alert_days,

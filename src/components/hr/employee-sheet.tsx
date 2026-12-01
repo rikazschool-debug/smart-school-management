@@ -57,7 +57,7 @@ function translateSheet(secs: SheetSection[], t: Tf): SheetSection[] {
   }));
 }
 
-/** On-screen employee file: same sections and order as «إضافة موظف» and the printout. */
+/** On-screen employee file: same sections and order as «إضافة م��ظف» and the printout. */
 export function EmployeeSheetView({ item }: { item: SheetItem }) {
   const t = useT();
   const secs = translateSheet(buildSheet(item, roleLabel), t);

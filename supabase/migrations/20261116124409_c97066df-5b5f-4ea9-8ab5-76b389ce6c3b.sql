@@ -141,7 +141,7 @@ DECLARE s edu_sessions; r edu_records; st text:=_p->>'status'; d date; n int:=0;
   d := coalesce(nullif(_p->>'session_date','')::date, s.session_date);
   IF st='done' THEN
     IF d>school_today() THEN RAISE EXCEPTION 'لا تُسجل جلسة منفذة قبل موعدها'; END IF;
-    IF length(trim(coalesce(_p->>'activity',s.activity))) NOT BETWEEN 2 AND 1000 THEN RAISE EXCEPTION 'اكتب النشاط المنفّذ'; END IF;
+    IF length(trim(coalesce(_p->>'activity',s.activity))) NOT BETWEEN 2 AND 1000 THEN RAISE EXCEPTION 'اكتب الن��اط المنفّذ'; END IF;
     IF length(coalesce(_p->>'achieved',''))>2000 OR length(coalesce(_p->>'note',''))>4000 OR length(coalesce(_p->>'next_step',''))>1000 THEN RAISE EXCEPTION 'النص طويل جدًا'; END IF;
   END IF;
   UPDATE edu_sessions SET status=st, session_date=CASE WHEN st='done' THEN d ELSE session_date END,

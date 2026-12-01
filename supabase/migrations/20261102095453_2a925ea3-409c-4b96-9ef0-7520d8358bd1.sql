@@ -259,7 +259,7 @@ declare r adm_requests; begin
   if r.handler_user=_user then return; end if;
   update adm_requests set handler_user=_user, rev=rev+1, updated_at=now() where id=_id;
   perform _adm_log(r.school_id, 'request', r.id, 'reassigned', jsonb_build_object('from', _adm_name(r.handler_user), 'to', _adm_name(_user), 'reason', _reason));
-  perform _notify(_user, r.school_id, 'admin', 'حُوّل إ��يك طلب: ' || r.form_name, _reason, '/app/admin/requests/' || r.id, 'adm:req:' || r.id || ':to:' || _user || ':' || (r.rev+1));
+  perform _notify(_user, r.school_id, 'admin', 'حُوّل إليك طلب: ' || r.form_name, _reason, '/app/admin/requests/' || r.id, 'adm:req:' || r.id || ':to:' || _user || ':' || (r.rev+1));
 end $$;
 
 create or replace function public.adm_request_list(_school uuid, _scope text, _q text, _status text, _form uuid, _limit int, _offset int)

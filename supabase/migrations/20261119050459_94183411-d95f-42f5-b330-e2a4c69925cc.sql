@@ -57,7 +57,7 @@ begin
         and (_stage is null or _stage = any(p.stage_ids)) and (_title is null or _title = p.job_title)
         and not (p.user_id = any(coalesce(_exclude, '{}'::uuid[])))
         and (q is null or p.full_name ilike q || '%' or p.full_name ilike '% ' || q || '%'
-          or translate(p.employee_no, '٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵��۷۸۹','01234567890123456789') ilike translate(q, '٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹','01234567890123456789') || '%')
+          or translate(p.employee_no, '٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹','01234567890123456789') ilike translate(q, '٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹','01234567890123456789') || '%')
       order by p.full_name,p.user_id limit 50
     ) r) end
   );

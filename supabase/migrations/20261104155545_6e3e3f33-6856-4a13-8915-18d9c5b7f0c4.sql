@@ -254,7 +254,7 @@ create or replace function public.ev_m_get(_id uuid) returns jsonb language plpg
 declare m ev_monthly;
 begin
   select * into m from ev_monthly where id=_id;
-  if m.id is null or m.staff_user=auth.uid() or not _ev_ok(m.school_id,'ev_monthly','view') then raise exception 'غير مصرح'; end if;
+  if m.id is null or m.staff_user=auth.uid() or not _ev_ok(m.school_id,'ev_monthly','view') then raise exception 'غير ��صرح'; end if;
   return to_jsonb(m) || jsonb_build_object('score',_ev_score(m.form_snapshot->'items',m.answers),
     'history',coalesce((select jsonb_agg(to_jsonb(h) order by h.version) from ev_monthly_hist h where h.monthly_id=_id),'[]'));
 end $$;
