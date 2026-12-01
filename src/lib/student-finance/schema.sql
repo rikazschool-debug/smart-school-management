@@ -307,7 +307,7 @@ create function public.sf_collect(_student uuid,_request_key uuid,_p jsonb) retu
  select * into old from sf_collections where org_id=o and request_key=_request_key;
  if old.id is not null then if old.student_id<>_student or old.payload<>_p then raise exception 'مفتاح إعادة المحاولة مستخدم لعملية أخرى'; end if; return old.id; end if;
  if _request_key is null or _p->>'method' not in ('cash','bank','mada','credit_card','electronic','other') or not coalesce(jsonb_typeof(_p->'allocations')='array',false) or jsonb_array_length(_p->'allocations') not between 1 and 4 then raise exception 'بيانات سداد غير صالحة'; end if;
- select count(distinct x->>'obligation_id') into n from jsonb_array_elements(_p->'allocations') x; if n<>jsonb_array_length(_p->'allocations') then raise exception 'المستحق مكرر'; end if;
+ select count(distinct x->>'obligation_id') into n from jsonb_array_elements(_p->'allocations') x; if n<>jsonb_array_length(_p->'allocations') then raise exception 'المستحق ��كرر'; end if;
  for item in select x from jsonb_array_elements(_p->'allocations') x order by x->>'obligation_id' loop
   select * into b from sf_obligations where id=(item->>'obligation_id')::uuid and student_id=_student for update;
   v:=(item->>'amount')::numeric;

@@ -35,7 +35,7 @@ async def main():
         await o.get_by_role("button", name="نسخة سياسة جديدة").click()
         await o.get_by_label("تاريخ السريان").fill("2026-01-01")
         await o.get_by_label("يُخصم من رصيد؟").select_option("yes"); await o.get_by_label("الاستحقاق السنوي (يوم)").fill("30")
-        await o.get_by_role("button", name="حفظ النسخة").click(); await o.wait_for_timeout(2000)
+        await o.get_by_role("button", name="حفظ ��لنسخة").click(); await o.wait_for_timeout(2000)
         check("3 missing counting rule refused (nothing guessed)", await o.get_by_text("حدد طريقة احتساب الأيام").count() >= 1)
         await o.get_by_label("احتساب الأيام").select_option("work"); await o.get_by_label("الحد الأعلى للطلب الواحد (اختياري)").fill("15")
         await o.get_by_role("button", name="حفظ النسخة").click(); await o.wait_for_timeout(2500)

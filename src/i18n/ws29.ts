@@ -463,7 +463,7 @@ const en: Dict = {
   "→ الحصص": "← Sessions",
   "حضور: {t}": "Attendance: {t}",
   "الصفة": "Role",
-  "أول دخول": "First joined",
+  "أول د��ول": "First joined",
   "آخر ظهور/خروج": "Last seen / left",
   "مرات الدخول": "Joins",
   "طالب": "Student",

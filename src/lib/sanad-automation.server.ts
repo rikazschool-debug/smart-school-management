@@ -53,7 +53,7 @@ const GRAMMAR = `صيغة تعريف القاعدة (JSON) التي يقبلها
 - {"type":"notify","key":"n1","title":"...","body":"...","recipients":["<رمز مستلم>"],"channels":["internal"]}
 - {"type":"reminder", نفس حقول notify}
 - {"type":"escalate","title":"...","to":"principal"|"owner"}
-- {"type":"wait","minutes":<عدد الدقا��ق؛ اليوم 1440>}
+- {"type":"wait","minutes":<عدد الدقائق؛ اليوم 1440>}
 - {"type":"if","when":<شرط>,"then":[خطوات],"else":[خطوات]}
 - {"type":"stop"}
 - {"type":"report","key":"r1","title":"...","source":"<رمز الحدث نفسه إن كان ds.*>","fields":["<مفاتيح متغيرات>"],"share":[{"by":"role","role":"principal"}],"notify":true} (مع mode batch)

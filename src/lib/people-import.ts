@@ -351,7 +351,7 @@ export function validate(kind: PKind, rows: RawRow[], lk: Lookups): CheckedRow[]
         const chosen = lk.sectionChoice?.get(key);
         const sec = lk.sections.get(key) ?? (chosen ? [...lk.sections.values()].find((x) => x.id === chosen) : undefined);
         if (chosen && sec) notes.push(`الشعبة «${g} / ${s}» قوبلت باختيارك`);
-        if (!g || !s) e.push("الصف والفصل ��عًا مطلوبان للتسكين");
+        if (!g || !s) e.push("الصف والفصل معًا مطلوبان للتسكين");
         else if (!sec) { out.unmatchedSection = { key, grade: g, section: s }; e.push(`الشعبة «${g} / ${s}» لا تطابق شعبة في السنة الحالية — اختر الشعبة المقابلة أعلى المعاينة`); }
         else if (!out.existingId) {
           const k = sec.id; const n = (planned.get(k) ?? 0) + 1; planned.set(k, n);

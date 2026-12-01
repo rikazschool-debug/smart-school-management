@@ -176,7 +176,7 @@ begin
   if sch is null or school_org(sch) is distinct from _org then raise exception 'اختر مدرسة من المؤسسة'; end if;
   if not (_hr_org_ok(_org,'sensitive') or _hr_school_ok(sch,'sensitive')) then raise exception 'يلزم صلاحية البيانات الحساسة' using errcode='42501'; end if;
   if not (_base = any(_hr_login_roles(_org, sch))) then raise exception 'لا يمكنك منح هذا الدور' using errcode='42501'; end if;
-  if nm = '' then raise exception 'الاسم مطلوب'; end if;
+  if nm = '' then raise exception 'الاسم ��طلوب'; end if;
   perform pg_advisory_xact_lock(hashtext('hr_nid:'||coalesce(n,'')));
   pl := _hr_login_plan_one(_org, n, ph);
   if pl->>'action' <> 'link_guardian' or (pl->>'user_id')::uuid <> _uid then raise exception 'تغيّر وضع الحساب؛ أعد المعاينة'; end if;

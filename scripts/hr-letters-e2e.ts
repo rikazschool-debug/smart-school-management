@@ -92,7 +92,7 @@ try {
   const me2 = (await emp.c.rpc("hr_letter_get", { _id: L1 })).data;
   const tv = (await admin.from("hr_letter_template_versions").select("version").eq("template_id", T1)).data!;
   check("template edit creates a version and leaves issued text unchanged", me2.body === me1.body && tv.length === 2, { tv: tv.length });
-  const staleT = await owner.c.rpc("hr_letter_template_save", { _org: org, _id: T1, _p: { name: "تعريف بالعمل", body: "x {{employee_name}} آخر", rev: t1.version } }); check("stale template edit refused", has(staleT, "مستخدم آخر"), staleT.error);
+  const staleT = await owner.c.rpc("hr_letter_template_save", { _org: org, _id: T1, _p: { name: "تعريف ��العمل", body: "x {{employee_name}} آخر", rev: t1.version } }); check("stale template edit refused", has(staleT, "مستخدم آخر"), staleT.error);
   const lock = await admin.from("hr_letters").update({ body_snapshot: "مزور" }).eq("id", L1); check("issued text locked in the database", !!lock.error, lock);
   const del = await admin.from("hr_letters").delete().eq("id", L1); check("letters never deleted", !!del.error, del);
 
