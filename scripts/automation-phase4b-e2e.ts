@@ -273,7 +273,7 @@ try {
     check("principal cannot change family cap", !!(await pr.c.rpc("au_settings_save", { _org: org, _quiet_start: null, _quiet_end: null, _workdays: [0, 1], _max: 20, _family_max: 5 })).error);
     const ex = ((await admin.from("au_rate").select("n").eq("user_id", g1.id)).data ?? [])[0]?.n ?? 0;
     check("guardian already over the family cap of 1 today (from earlier tests)", ex >= 1, ex);
-    const rg = await rule("أسرة فوق الحد", "people.student.placed", event(["guardian"], "فوق حد الأسرة")); await go(rg);
+    const rg = await rule("أس��ة فوق الحد", "people.student.placed", event(["guardian"], "فوق حد الأسرة")); await go(rg);
     await ins("enrollments", { school_id: S, student_id: st2.id, section_id: secA.id, year_id: yr.id, start_date: day(0) });
     await admin.from("au_rate").upsert({ user_id: g2.id, day: day(0), n: 1 });
     await tick(); await tick();

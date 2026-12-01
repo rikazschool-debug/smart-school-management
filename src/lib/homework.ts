@@ -20,7 +20,7 @@ export const GRADE_STATUS: Record<string, string> = {
   none: "لم يبدأ",
   in_progress: "تحت التصحيح",
   graded: "م��تمد ولم يُنشر",
-  published: "ظاهرة للطا��ب وولي الأمر",
+  published: "ظاهرة للطالب وولي الأمر",
 };
 export const TYPE_LABEL: Record<string, string> = { text: "نص", file: "ملفات", link: "رابط", paper: "ورقي" };
 export const LATE_LABEL: Record<string, string> = {

@@ -17,13 +17,13 @@ export function DisplayNamesPreview({ org }: { org: string }) {
   const q = useQuery({ queryKey: ["dn-preview", org], enabled: open, queryFn: () => rpc<Pv>("people_dn_preview", { _org: org }) });
   const apply = useMutation({
     mutationFn: () => rpc<{ applied: number; skipped: number }>("people_dn_apply", { _org: org }),
-    onSuccess: (r) => { toast.success(`طُبّق ${r.applied} اسمًا، وتُرك ${r.skipped} للمراج��ة`); qc.invalidateQueries({ queryKey: ["dn-preview", org] }); },
+    onSuccess: (r) => { toast.success(`طُبّق ${r.applied} اسمًا، وتُرك ${r.skipped} للمراجعة`); qc.invalidateQueries({ queryKey: ["dn-preview", org] }); },
     onError: (e) => toast.error(arabicError(e)),
   });
   return (
     <section className="mt-6 rounded-xl border bg-card p-4" aria-label="الأسماء المعروضة للسجلات الحالية">
       <div className="flex flex-wrap items-center gap-2">
-        <p className="flex-1 font-bold">الأسماء المعروضة للسجلات الحالية</p>
+        <p className="flex-1 font-bold">الأسماء المعروضة للسجلات ال��الية</p>
         <Button size="sm" variant="outline" onClick={() => setOpen(!open)}>{open ? "إخفاء المعاينة" : "معاينة"}</Button>
       </div>
       <p className="mt-1 text-xs text-muted-foreground">السجلات القديمة بلا اسم معروض تُعرض بالاسم الرسمي. المعاينة لا تغيّر شيئًا، والمتعارض لا يُطبّق تلقائيًا ولا تُدمج السجلات.</p>

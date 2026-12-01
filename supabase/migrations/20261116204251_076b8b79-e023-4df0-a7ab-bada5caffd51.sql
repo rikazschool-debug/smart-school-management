@@ -349,7 +349,7 @@ begin
   if _kind='forms' and not exists(select 1 from memberships where user_id=_who and org_id=_org and is_active) then raise exception 'المفوَّض ليس من منسوبي المجموعة'; end if;
   if _kind='read' and not exists(select 1 from sv_assignments where id=_asg and school_id=_school) then raise exception 'تفويض القراءة يحتاج إسنادًا محددًا من الفرع نفسه'; end if;
   if _rec is not null and not exists(select 1 from sv_records where id=_rec and school_id=_school) then raise exception 'السجل خارج الفرع'; end if;
-  if _rec is not null and exists(select 1 from sv_records where id=_rec and (author_id=_who or handled_by=_who)) then raise exception 'لا يعتمد المفوَّض عملًا كتبه'; end if;
+  if _rec is not null and exists(select 1 from sv_records where id=_rec and (author_id=_who or handled_by=_who)) then raise exception 'لا يعتم�� المفوَّض عملًا كتبه'; end if;
   if _st is null or _en is null or _en<=_st or _en<=now() then raise exception 'حدّد مدة صحيحة لم تنتهِ'; end if;
   if length(_why)<3 then raise exception 'سبب التفويض مطلوب'; end if;
   insert into sv_delegations(org_id, school_id, delegate_id, kind, form_key, record_id, assignment_id, starts_at, ends_at, reason, granted_by)

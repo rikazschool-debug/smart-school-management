@@ -105,7 +105,7 @@ try {
   check("3b one account cannot be linked to a second teacher record in the same school", !!steal.error);
 
   await admin.from("teachers").update({ national_id: nid(11) }).eq("id", t2.id);
-  const t3 = await ins("teachers", { full_name: "شخص آخر بنفس ال��وال", national_id: nid(12), phone: phone(9), status: "active" }, pr.c);
+  const t3 = await ins("teachers", { full_name: "شخص آخر بنفس الجوال", national_id: nid(12), phone: phone(9), status: "active" }, pr.c);
   const rv = await admin.rpc("_provision_link", { _kind: "teacher", _subject: t3.id, _uid: ex.data.user!.id, _actor: pr.id, _pending: false });
   const t3row = (await admin.from("teachers").select("user_id").eq("id", t3.id).single()).data;
   check("3c existing account of a person with another national ID → review, not linked", rv.data === "review" && !t3row?.user_id, [rv.error, rv.data]);

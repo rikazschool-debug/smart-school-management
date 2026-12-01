@@ -39,7 +39,7 @@ it("homework selection loads active students only after choosing the course and 
 });
 it("camera cannot open against an empty target list", async () => {
   mount(<ExamPaper h={{ id: "exam", isTeacher: true, status: "draft" }} />);
-  await waitFor(() => expect(screen.getByRole("button", { name: "��صحيح بالتصوير" })).toBeDisabled());
+  await waitFor(() => expect(screen.getByRole("button", { name: "تصحيح بالتصوير" })).toBeDisabled());
   expect(screen.queryByLabelText("صورة ورقة التظليل")).not.toBeInTheDocument();
   expect(state.filters).toHaveBeenCalledWith("homework_targets", "homework_id", "exam");
 });

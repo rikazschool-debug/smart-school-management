@@ -76,7 +76,7 @@ begin
       jsonb_build_object('code','g1','text','التواصل والرد','desc','مدى رضاك عن تواصل المعلم معك واستجابته لاستفساراتك','na',true),
       jsonb_build_object('code','g2','text','وضوح الملاحظات والتصحيح','desc','تقييمك لمتابعة المعلم لواجبات واختبارات ابنك وتقديم ملاحظات مفيدة','na',true),
       jsonb_build_object('code','g3','text','تشجيع الطالب وتحفيزه','desc','مدى قدرة المعلم على تحفيز ابنك وحبه للمادة الدراسية','na',true),
-      jsonb_build_object('code','g4','text','حجم الواجبات والمهام','desc','مدى ملاءمة حجم الواجبات المنزلية والمهام التي يطلبها المعلم بدون إرهاق للطالب','na',true),
+      jsonb_build_object('code','g4','text','حجم الواجبات والمهام','desc','مدى ملاءمة حجم الواجبات المنزلية والمهام التي يطل��ها المعلم بدون إرهاق للطالب','na',true),
       jsonb_build_object('code','g5','text','الرضا العام عن تطور الطالب','desc','تقييمك الإجمالي للأثر الإيجابي للمعلم على مستوى ابنك الدراسي وسلوكه','na',true),
       jsonb_build_object('code','g6','text','وضوح الشرح','desc','مدى وضوح شرح المعلم للمادة كما ينعكس على فهم ابنك وقدرته على أداء مهامه','na',true),
       jsonb_build_object('code','g7','text','احترام الطالب','desc','مدى شعور ابنك بالاحترام والتقدير والأمان في التعامل مع المعلم','na',true),
@@ -311,7 +311,7 @@ end $$;
 create or replace function public.ev_form_save(_org uuid, _kind text, _role text, _title text, _desc text, _items jsonb, _publish boolean) returns uuid language plpgsql security definer set search_path=public as $$
 declare _id uuid; _v int; i jsonb; codes text[] := '{}';
 begin
-  if not _ev_forms_admin(_org) then raise exception 'إدارة النماذج للمالك أو الم��وّ�� فقط'; end if;
+  if not _ev_forms_admin(_org) then raise exception 'إدارة النماذج للمالك أو المفوّض فقط'; end if;
   if _kind not in ('guardian','monthly') then raise exception 'نوع غير صالح'; end if;
   if _kind='guardian' then _role := ''; elsif _role not in ('vice','supervisor','admin','teacher') then raise exception 'دور غير صالح'; end if;
   if coalesce(trim(_title),'')='' or jsonb_typeof(_items)<>'array' or jsonb_array_length(_items)=0 then raise exception 'العنوان والبنود مطلوبة'; end if;

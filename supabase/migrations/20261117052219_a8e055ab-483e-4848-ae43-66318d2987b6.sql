@@ -18,7 +18,7 @@ perform private._sv_ev(r.org_id,r.school_id,'record',nid,'revision',jsonb_build_
 create function public.sv3_plan_revision(_id uuid,_rev int,_reason text) returns uuid language sql security invoker set search_path=public as $$ select private.sv3_plan_revision(_id,_rev,_reason) $$;
 revoke all on function private.sv3_plan_revision(uuid,int,text),public.sv3_plan_revision(uuid,int,text) from public,anon; grant execute on function private.sv3_plan_revision(uuid,int,text),public.sv3_plan_revision(uuid,int,text) to authenticated;
 create function private._sv3_keep_approved() returns trigger language plpgsql set search_path=public as $$ begin
-if old.status='approved' and new.status<>'approved' and exists(select 1 from sv_plan_details where record_id=old.id) then raise exception 'الخطة المعتمدة محفوظة؛ أنشئ مراجعة جديدة بدل إعادة فتحها'; end if; return new; end $$;
+if old.status='approved' and new.status<>'approved' and exists(select 1 from sv_plan_details where record_id=old.id) then raise exception 'الخطة المعتمدة محفوظة؛ ��نشئ مراجعة جديدة بدل إعادة فتحها'; end if; return new; end $$;
 create trigger sv3_keep_approved before update on public.sv_records for each row execute function private._sv3_keep_approved();
 create function private._sv3_timetable_guard() returns trigger language plpgsql security definer set search_path=public as $$
 declare tt uuid; d date:=(new.starts_at at time zone 'Asia/Riyadh')::date; who uuid:=coalesce(new.handled_by,new.author_id); begin

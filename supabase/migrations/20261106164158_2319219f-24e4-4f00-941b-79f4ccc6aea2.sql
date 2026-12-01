@@ -95,7 +95,7 @@ select _support_patch('public.support_action(uuid,text,integer,text,text)'::regp
   'if not is_org_owner(t.org_id) or t.scope<>''school'' or t.status in (''closed'',''cancelled'') then raise exception ''التحويل بين الفروع لمالك المؤسسة فقط''; end if;',
   'if t.scope<>''school'' or t.status in (''closed'',''cancelled'') or not _support_tcan(t,''transfer'') then raise exception ''لا تملك صلاحية التحويل بين الفروع'' using errcode=''42501''; end if;',
   'if ns is null or ns=t.school_id',
-  'if ns is not null and not (is_org_owner(t.org_id) or _support_ok(ns,''transfer'')) then raise exception ''لا تملك صلاحية التحويل إ��ى هذا الفرع'' using errcode=''42501''; end if;
+  'if ns is not null and not (is_org_owner(t.org_id) or _support_ok(ns,''transfer'')) then raise exception ''لا تملك صلاحية التحويل إلى هذا الفرع'' using errcode=''42501''; end if;
     if ns is null or ns=t.school_id',
   'mgr := support_manager(t);', 'mgr := _support_tcan(t,''status'');'
 ]);

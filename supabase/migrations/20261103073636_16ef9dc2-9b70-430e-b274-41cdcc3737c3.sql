@@ -314,7 +314,7 @@ declare cid uuid; begin
   if length(trim(coalesce(_name,''))) < 2 then raise exception 'اكتب اسم التصنيف'; end if;
   if _id is null then insert into support_categories(org_id, name, is_active) values (_org, left(trim(_name),80), coalesce(_active,true)) returning id into cid;
   else update support_categories set name=left(trim(_name),80), is_active=coalesce(_active,true) where id=_id and org_id is not distinct from _org returning id into cid;
-    if cid is null then raise exception 'الت��نيف غير موجود'; end if; end if;
+    if cid is null then raise exception 'التصنيف غير موجود'; end if; end if;
   return cid;
 end $$;
 

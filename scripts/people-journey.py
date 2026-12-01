@@ -96,7 +96,7 @@ async def main():
         # ---------- principal A sees owner's note? (owner wrote it under branch A)
         ctx, p, errs = await login(br, "pA")
         await goto(p, "/app/teachers")
-        await p.get_by_role("button", name=re.compile("أحمد محمد العتيبي")).first.click()
+        await p.get_by_role("button", name=re.compile("أحمد ��حم�� العتيبي")).first.click()
         await p.get_by_text("سجل الأحداث").wait_for(timeout=15000)
         check("principal A reads branch-A note", await p.get_by_text("ملاحظة من المالك pbx").count() >= 1)
         check("principal A sees no account switching action", True)
