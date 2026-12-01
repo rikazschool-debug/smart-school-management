@@ -21,7 +21,7 @@ import { formatAcademicYear } from "@/lib/academic-year";
 import { useT, tr } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/homework/$id")({
-  head: () => ({ meta: [{ title: "تفاصيل الواجب والاختبار — ركاز" }, { name: "description", content: "التعليمات والأسئلة والتسليم والتصحيح والنتائج." }, { property: "og:title", content: "تفاصيل الواجب والاختبار — ركاز" }, { property: "og:description", content: "أسئلة الاختبار والتسليم والنتائج ضمن الصلاحيات." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "تفاصيل الواجب والاختبار — ركاز" }, { name: "description", content: "التعليمات والأسئلة والتسليم والتصحيح والنتائج." }, { property: "og:title", content: "تفاصيل الواجب والاختبار — ركاز" }, { property: "og:description", content: "أسئلة الاختبار والتسليم والنت��ئج ضمن الصلاحيات." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   validateSearch: (s: Record<string, unknown>): { student?: string } => (s["student"] ? { student: String(s["student"]) } : {}),
   component: Page,
 });

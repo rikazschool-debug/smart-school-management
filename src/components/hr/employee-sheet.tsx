@@ -20,7 +20,7 @@ const ROW_KEY: Record<string, string> = {
   "الحالة": "hr.c.status",
   "تاريخ انتهاء الخدمة": "hr.sheet.endDate",
   "حساب الدخول": "hr.sheet.accLogin",
-  "الوصول إلى «ملفي الوظيفي»": "hr.sheet.accSelf",
+  "الوصو�� إلى «ملفي الوظيفي»": "hr.sheet.accSelf",
   "الأدوار": "hr.sheet.accRoles",
   "قوالب الصلاحيات": "hr.sheet.accTemplates",
 };

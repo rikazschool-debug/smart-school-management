@@ -183,7 +183,7 @@ create or replace function private.sv5_act_link(_id uuid, _rev int, _kind text, 
 declare a sv5_actions; ok boolean; begin a:=private._sv5_act_get(_id); if a.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ حدّث الصفحة'; end if;
  if a.status='cancelled' or not private._sv5_scope(a.school_id,a.subject_id,a.course_id,a.teacher_id) then raise exception 'لا يمكنك ربط هذا الإجراء'; end if;
  if _kind not in ('sv_plan','dev_plan','remedial') then raise exception 'نوع الربط غير معروف'; end if;
- if _remove then delete from sv5_action_links where action_id=a.id and kind=_kind and ref_id=_ref; if not found then raise exception 'الراب�� غير موجود'; end if;
+ if _remove then delete from sv5_action_links where action_id=a.id and kind=_kind and ref_id=_ref; if not found then raise exception 'الرابط غير موجود'; end if;
  else
   ok:=exists(select 1 from jsonb_array_elements(private.sv5_act_link_refs(a.id)->_kind) e where (e->>'id')::uuid=_ref);
   if not coalesce(ok,false) then raise exception 'العنصر غير متاح لصلاحيتك أو ليس من نطاق الإجراء نفسه'; end if;

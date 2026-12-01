@@ -400,7 +400,7 @@ begin
   if _person is null then pname := g.full_name;
   else
     select * into ap from authorized_pickups where id=_person and student_id=_student and active;
-    if ap.id is null then raise exception 'المستلم غير مف��ض لهذا الطالب'; end if;
+    if ap.id is null then raise exception 'المستلم غير مفوض لهذا الطالب'; end if;
     pname := ap.full_name;
   end if;
   insert into pickup_requests(school_id, student_id, guardian_id, requested_by, kind, req_date, planned_at, reason, pickup_person_id, pickup_name, status)

@@ -45,7 +45,7 @@ mkdirSync(DIR, { recursive: true });
 const yr = new Date().getFullYear();
 const ws = XLSX.utils.aoa_to_sheet([["الرقم الوظيفي", "نوع الإجازة", "السنة", "الرصيد الافتتاحي (أيام)"], ["P-101", "سنوية", yr, 18], ["P-102", "سنوية", yr, 9.5], ["P-999", "سنوية", yr, 4]]);
 const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "الأرصدة"); writeFileSync(DIR + "/opening-bad.xlsx", XLSX.write(wb, { type: "buffer", bookType: "xlsx" }));
-const ws2 = XLSX.utils.aoa_to_sheet([["الرقم الوظيفي", "نوع الإجازة", "السنة", "الرصيد الافتتاحي (أيام)"], ["P-101", "سنوية", yr, 18], ["P-102", "سنوية", yr, 9.5]]);
+const ws2 = XLSX.utils.aoa_to_sheet([["الرقم الوظيفي", "نوع الإج��زة", "السنة", "الرصيد الافتتاحي (أيام)"], ["P-101", "سنوية", yr, 18], ["P-102", "سنوية", yr, 9.5]]);
 const wb2 = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb2, ws2, "الأرصدة"); writeFileSync(DIR + "/opening.xlsx", XLSX.write(wb2, { type: "buffer", bookType: "xlsx" }));
 writeFileSync(FX, JSON.stringify({ org, schools: [A], users: Object.values(users).map((u) => u.id), pw, ...Object.fromEntries(Object.entries(users).map(([k, v]) => [k, v.email])) }));
 console.log("setup ok");

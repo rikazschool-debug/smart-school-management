@@ -115,7 +115,7 @@ try {
   const isec = (ipk.data as any).secret;
   const ib = await call(isec, "GET", ["students"], {}, null, null, "198.51.100.7"), ig = await call(isec, "GET", ["students"], {}, null, null, "203.0.113.9");
   check("16 IP allow-list enforced", ib.status === 403 && ig.status === 200, [ib.status, ig.status]);
-  const ps = await owner.c.rpc("api_key_status", { _id: lid, _status: "paused", _reason: "اختبار الإيقاف" });
+  const ps = await owner.c.rpc("api_key_status", { _id: lid, _status: "paused", _reason: "ا��تبار الإيقاف" });
   const pz = await call(lsec, "GET", ["students"]);
   await owner.c.rpc("api_key_status", { _id: lid, _status: "active", _reason: "إعادة التفعيل" });
   check("17 paused key → 401 key_paused; reason required and logged", !ps.error && pz.status === 401 && pz.body.error.code === "key_paused", [ps.error?.message, pz]);

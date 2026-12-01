@@ -216,7 +216,7 @@ try {
   check("37 answering after the deadline refused", /انتهى/.test((await R(g1, "evt_consent", { _item: T, _student: kids.k2, _decision: "approved", _p: {} })).e?.message ?? ""));
 
   // ---------- general event: create → publish → attendance ----------
-  const ge = await R(p1, "evt_save", { _p: { kind: "general", school_id: S1, title: "الي��م المفتوح", target: { all: true }, sessions: [{ starts_at: soon(5) }] } });
+  const ge = await R(p1, "evt_save", { _p: { kind: "general", school_id: S1, title: "اليوم المفتوح", target: { all: true }, sessions: [{ starts_at: soon(5) }] } });
   await R(p1, "evt_set_status", { _id: ge.d.id, _rev: ge.d.rev, _action: "publish" });
   const ro = (await R(p1, "evt_roster", { _item: ge.d.id })).d;
   const mkA = await R(p1, "evt_mark", { _session: ro.sessions[0].id, _app: null, _student: kids.k3, _status: "present" });

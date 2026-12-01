@@ -315,7 +315,7 @@ export function validate(kind: PKind, rows: RawRow[], lk: Lookups): CheckedRow[]
     data["display_name"] = (v["display_name"] ?? "").replace(/\s+/g, " ").trim() || null;
     if ((data["display_name"] ?? "").length > 80) e.push("الاسم المعروض طويل (حتى 80 حرفًا)");
     if (r.formulas.length) e.push(`خلايا صيغ مرفوضة: ${r.formulas.join("، ")}`);
-    if (!data["full_name"]) e.push("الاسم مط��وب");
+    if (!data["full_name"]) e.push("الاسم مطلوب");
     const out: CheckedRow = { ...r, data, errors: e, notes };
     const nid = latinDigits(v["national_id"]).replace(/\D/g, "");
     if (nid && !isNationalId(nid)) e.push("رقم الهوية 10 أرقام يبدأ بـ1 أو 2");

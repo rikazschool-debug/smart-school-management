@@ -836,7 +836,7 @@ declare a evt_applications; i evt_items; target text; need text; ri text := _evt
       decided_at=case when _action in ('accept','reject','cancel') then now() else decided_at end
     where id=_id returning * into a;
   exception when unique_violation then
-    raise exception 'يوجد طلب نشط آخر للمشارك نفسه في هذه الدورة';
+    raise exception 'يوجد طلب ��شط آخر للمشارك نفسه في هذه الدورة';
   end;
   perform _evt_log(i.id, a.id, _action, jsonb_strip_nulls(jsonb_build_object('status', target, 'message', msg)), false);
   if ri is not null then perform _evt_log(i.id, a.id, 'reason', jsonb_build_object('text', ri), true); end if;

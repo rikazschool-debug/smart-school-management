@@ -432,7 +432,7 @@ begin
   select * into f from sv_forms where id=_id for update; if not found or f.org_id is null then raise exception 'النموذج غير موجود'; end if;
   if f.rev<>_rev then raise exception 'تغيّر النموذج من مستخدم آخر؛ أعد تحميله'; end if;
   if _action='review' then
-    if f.status<>'draft' then raise exception 'تُرسل المسودة فقط للمراجعة'; end if;
+    if f.status<>'draft' then raise exception 'تُرسل المسودة فقط للمراجع��'; end if;
     if not (case when f.school_id is null then private._sv_forms_admin(f.org_id) else private._sv_principal(f.school_id) or private._sv_forms_admin(f.org_id) end) then raise exception 'غير مصرح'; end if;
     perform private._sv_spec_ok(f.spec);
     update sv_forms set status='review', review_by=auth.uid(), return_reason=null, rev=rev+1, updated_at=now() where id=_id;

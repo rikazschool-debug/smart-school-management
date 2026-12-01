@@ -64,7 +64,7 @@ do $m$ declare f record; d text; n text; begin
     n := case f.k when 'view' then replace(d,'_adm_lead(','_adm_duty_view(')
                  when 'manage' then replace(d,'_adm_lead(','_adm_duty_manage(')
                  else replace(d,'_adm_principal(','_adm_duty_setup(') end;
-    n := replace(n,'إدارة جداول المناوبة لمدير المدرسة وا��وكيل','لا تملك صلاحية إدارة جداول المناوبة');
+    n := replace(n,'إدارة جداول المناوبة لمدير المدرسة والوكيل','لا تملك صلاحية إدارة جداول المناوبة');
     if n = d then raise exception 'no guard replaced in %', f.fn; end if;
     execute n;
   end loop;

@@ -609,7 +609,7 @@ const ar: Dict = {
   "ws26.guidance_agenda.591": "سُجلت الجلسة",
   "ws26.guidance_agenda.592": "جلسة فردية",
   "ws26.guidance_agenda.593": "جلسة جماعية",
-  "ws26.guidance_agenda.594": "موع�� قادم",
+  "ws26.guidance_agenda.594": "موعد قادم",
   "ws26.guidance_agenda.595": "جلسة منفذة",
   "ws26.guidance_agenda.596": "المشاركون ({p0})",
   "ws26.guidance_agenda.597": "اسم الطالب أو رقم الحالة",
