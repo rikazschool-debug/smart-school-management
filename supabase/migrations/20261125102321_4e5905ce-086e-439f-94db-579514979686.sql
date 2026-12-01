@@ -60,7 +60,7 @@ begin
         odo := _api_int(_body->>'odometer');
         if odo is null or odo < 0 or (bb.odometer is not null and odo < bb.odometer) then return _api_err(422, 'invalid_field', 'odometer أقل من آخر قراءة مسجلة'); end if;
       end if;
-      if length(coalesce(_body->>'bus_location', '')) > 200 then return _api_err(422, 'invalid_field', 'bus_location أطول من المسموح'); end if;
+      if length(coalesce(_body->>'bus_location', '')) > 200 then return _api_err(422, 'invalid_field', 'bus_location أ��ول من المسموح'); end if;
     else
       if length(btrim(coalesce(_body->>'place', ''))) not between 2 and 200 then return _api_err(422, 'invalid_field', 'place: من 2 إلى 200 حرف'); end if;
       if length(coalesce(_body->>'building', '')) > 80 or length(coalesce(_body->>'floor', '')) > 40 then return _api_err(422, 'invalid_field', 'أحد الحقول أطول من المسموح'); end if;

@@ -5,7 +5,7 @@ const sample = { kind: "إداري", department: "الإدارة", job_title: "�
 
 it("counts each employee once, with support staff and unmatched categories in أخرى", () => {
   const counts = staffCounts([
-    { ...sample, kind: "تع��يمي" }, sample,
+    { ...sample, kind: "تعليمي" }, sample,
     { ...sample, department: "الخَدَمات المساندة / Support" },
     { ...sample, job_title: "سائق حافلة" },
     { ...sample, kind: "متعاون" },

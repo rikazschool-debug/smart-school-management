@@ -887,7 +887,7 @@ const ar: Record<string, string> = {
   "ws22.pc.workspace.10": "عهد منقولة إليك بانتظار تسلّمك",
   "ws22.pc.workspace.11": "طلبات بانتظار اعتمادك",
   "ws22.pc.workspace.12": "تعزيزات معتمدة بانتظار الصرف",
-  "ws22.pc.workspace.13": "تسويات جاهزة للمطابقة والإغلاق",
+  "ws22.pc.workspace.13": "تسويات جاهزة للمطابقة والإغل��ق",
   "ws22.pc.workspace.14": "اقترب أو فات موعد تسوية عهدك",
   "ws22.pc.workspace.15": "التسوية {settle_due}",
   "ws22.pc.workspace.16": "طلباتي المفتوحة",

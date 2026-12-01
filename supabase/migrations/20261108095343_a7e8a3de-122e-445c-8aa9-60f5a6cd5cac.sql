@@ -601,7 +601,7 @@ declare i evt_items; r text := _evt_clean(_reason, 1000, 'السبب'); u uuid; 
       perform _notify(u, i.school_id, 'event', 'أُلغيت الدورة: ' || i.title, r, '/app/events?tab=family', 'evt-cancel:' || i.id);
     end loop;
   elsif _action = 'complete' then
-    if i.status <> 'published' then raise exception 'الإكمال للفعاليات المنشورة فقط'; end if;
+    if i.status <> 'published' then raise exception 'الإكمال للف��اليات المنشورة فقط'; end if;
     update evt_items set status='completed', reg_open=false, rev=rev+1, updated_at=now() where id=_id returning * into i;
   elsif _action = 'archive' then
     if i.status not in ('completed','cancelled') then raise exception 'الأرشفة بعد الإكمال أو الإلغاء'; end if;

@@ -1047,7 +1047,7 @@ const ar: Dict = {
   "ws26.homework_exam_paper.1029": "النموذج",
   "ws26.homework_exam_paper.1030": "بيانات الطالب في الورقة المطبوعة",
   "ws26.homework_exam_paper.1031": "الطالب للطباعة",
-  "ws26.homework_exam_paper.1032": "ور��ة بدون اسم (يكتب الطالب بياناته)",
+  "ws26.homework_exam_paper.1032": "ورقة بدون اسم (يكتب الطالب بياناته)",
   "ws26.homework_exam_paper.1033": "��ل الاختبار",
   "ws26.homework_exam_paper.1034": "ورقة الاختبار",
   "ws26.homework_exam_paper.1035": "تعديل الاختبار والأسئلة",

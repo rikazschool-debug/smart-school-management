@@ -585,7 +585,7 @@ create or replace function public.hr_att_close(_school uuid, _date date) returns
 declare e uuid; n int := 0; pend int;
 begin
   if not _hr_at_school_ok(_school,'close') then raise exception 'غير مصرح'; end if;
-  if _date is null or _date >= _hr_today() then raise exception 'يُغلق الي��م بعد انقضائه فقط'; end if;
+  if _date is null or _date >= _hr_today() then raise exception 'يُغلق اليوم بعد انقضائه فقط'; end if;
   perform pg_advisory_xact_lock(hashtext('hr_att_close:' || _school || ':' || _date));
   if _hr_at_closed(_school,_date) then raise exception 'اليوم مغلق مسبقًا'; end if;
   select count(*) into pend from hr_att_corrections c where c.date=_date and c.status='pending' and _hr_emp_school(c.employee_id)=_school;

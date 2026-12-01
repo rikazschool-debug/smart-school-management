@@ -94,7 +94,7 @@ try {
   const m2b = (await e2.c.rpc("hr_asset_my", { _org: org })).data as any[], m1b = (await e1.c.rpc("hr_asset_my", { _org: org })).data as any[];
   check("history: e1 closed as transferred, e2 open", m1b[0].outcome === "transferred" && m2b.length === 1 && !m2b[0].closed_at, [m1b, m2b]);
   const lostNo = await mgr.c.rpc("hr_asset_close", { _custody: tr2, _outcome: "lost", _condition: null, _note: "" }); check("loss needs description", has(lostNo, "وصف"), lostNo.error);
-  const ret = await mgr.c.rpc("hr_asset_close", { _custody: tr2, _outcome: "returned", _condition: "خدش بسيط", _note: null }); check("return closes custody", !ret.error, ret.error);
+  const ret = await mgr.c.rpc("hr_asset_close", { _custody: tr2, _outcome: "returned", _condition: "خدش ��سيط", _note: null }); check("return closes custody", !ret.error, ret.error);
   const again = await mgr.c.rpc("hr_asset_close", { _custody: tr2, _outcome: "returned", _condition: "x", _note: null }); check("closed custody cannot close again", has(again, "مغلقة"), again.error);
   const lst = (await mgr.c.rpc("hr_asset_list", { _org: org })).data as any[]; check("asset available again with 2-entry history", lst[0].status === "available" && lst[0].history.length === 2 && lst[0].open === null, lst[0]);
   const C3 = (await mgr.c.rpc("hr_asset_hand", { _asset: AS, _emp: E1, _condition: "خدش بسيط" })).data;

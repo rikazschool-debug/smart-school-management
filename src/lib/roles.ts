@@ -221,7 +221,7 @@ export const NAV_LABELS: Partial<Record<NavKey, string>> = trLabels({
   family_visits: "الزيارات",
   events: "الفعاليات",
   hr_training: "التدريب والتطوير",
-  home: "لوحة التحكم المركزية", academic: "الإعداد الأكاديمي", teachers: "الكادر التعليمي", courses: "المقررات والتكليفات", students: "الطلاب وال��سكين", guardians: "أولياء الأمور", tags: "الوسوم", chat_settings: "ضبط المحادثات",
+  home: "لوحة التحكم المركزية", academic: "الإعداد الأكاديمي", teachers: "الكادر التعليمي", courses: "المقررات والتكليفات", students: "الطلاب والتسكين", guardians: "أولياء الأمور", tags: "الوسوم", chat_settings: "ضبط المحادثات",
   classrooms: "الفصول الرقمية", virtual: "الحصص الافتراضية", homework: "مذكرة الواجبات", grades: "أرشيف الدرجات الفصلية", results: "النتائج", schedule: "الجدول المدرسي",
   attendance: "المواظبة والاستئذان", station: "المسح والبوابة والنداء", pickup: "الخروج والاستئذان", admin: "التكليفات", duties: "المناوبات", meetings: "الاجتماعات",
   communication: "التواصل", circulars: "التعاميم", comm_groups: "المجموعات", comm_manage: "إدارة المجموعات", notifications: "الإشعارات", support: "الدعم والمساعدة", calls: "المكالمات الهاتفية",
@@ -359,7 +359,7 @@ export function supportTabs(role: Role, canView = role === "org_owner" || role =
 /** Flexible school permissions of the signed-in person in the active branch (perm_my_school; keys like "gate.operate").
  *  UI mirror only — the server resolves the same rule (base role + owner grants − explicit deny) on every request. */
 export type SchoolPerms = Record<string, boolean>;
-/** Owner grants that open «الحضور» for a role without it by default (same list adds the side-menu entry); none = page closed even by direct link. */
+/** Owner grants that open «��لحضور» for a role without it by default (same list adds the side-menu entry); none = page closed even by direct link. */
 export const ATT_GRANTS = ["gate.operate", "attendance.approve", "attendance.follow", "attendance.view", "attendance.record"] as const;
 export function attTabsWith(role: Role, p?: SchoolPerms): AttTab[] {
   // keep the role's own order (its first tab is the default); grants append, denials remove

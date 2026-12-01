@@ -121,7 +121,7 @@ declare t support_tickets; mgr boolean; me boolean; to_s text; days int; d jsonb
     if not mgr or t.scope<>'school' or t.status in ('resolved','closed','cancelled') then raise exception 'إجراء غير متاح'; end if;
     nu := nullif(_value,'')::uuid;
     if nu is not null and not exists(select 1 from _people_pool('support_assign', t.school_id, null, t.id) p where p.user_id=nu) then
-      raise exception 'لا يمكن الإسناد لهذا الشخص (خارج المؤسسة أو موقوف)'; end if;
+      raise exception 'لا يمكن ال��سناد لهذا الشخص (خارج المؤسسة أو موقوف)'; end if;
     if nu is not distinct from t.assignee then raise exception 'المسؤول نفسه'; end if;
     d := d || jsonb_build_object('from', (select full_name from profiles where id=t.assignee), 'to', (select full_name from profiles where id=nu));
     update support_tickets set assignee=nu, status=case when t.status='new' and nu is not null then 'in_progress' else t.status end where id=_ticket;

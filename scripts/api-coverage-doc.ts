@@ -26,7 +26,7 @@ try {
   L.push(`- موارد API: ${res.length} (المدارس ${res.filter((r) => r.area === "school").length}، الإدارة المركزية ${res.filter((r) => r.area === "central").length}).`, "");
   L.push("## الموارد", "", "| المنطقة | القسم الرئيسي | القسم الفرعي | المورد | نقطة الوصول | العمليات | الحقول (● حساس) | قسم المنصة | ملاحظات |", "|---|---|---|---|---|---|---|---|---|");
   for (const r of res) {
-    const ops = Object.entries(r.ops).filter(([, v]) => v).map(([k]) => (k === "create" && r.create_mode === "approval" ? "إض��فة باعتماد" : opl[k] ?? k)).join("، ");
+    const ops = Object.entries(r.ops).filter(([, v]) => v).map(([k]) => (k === "create" && r.create_mode === "approval" ? "إضافة باعتماد" : opl[k] ?? k)).join("، ");
     const f = r.fields.map((x: any) => `${x.s ? "●" : ""}\`${x.k}\``).join(" ");
     L.push(`| ${r.area === "central" ? "الإدارة المركزية" : "المدارس"} | ${r.menu} | ${r.sub ?? ""} | ${r.label} (\`${r.key}\`) | \`${r.endpoint}\` | ${ops} | ${f} | ${r.psec ?? "—"} | ${[r.note, r.approval].filter(Boolean).join("؛ ")} |`);
   }
