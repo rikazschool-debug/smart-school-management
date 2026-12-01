@@ -353,7 +353,7 @@ declare t adm_tasks; begin
   if coalesce(btrim(_body),'')='' then raise exception 'اكتب التعليق'; end if;
   if _client is not null and exists(select 1 from adm_events where actor=auth.uid() and client_id=_client) then return; end if;
   insert into adm_events(school_id, entity, entity_id, action, details, client_id) values (t.school_id, 'task', t.id, case when _clarify then 'clarify' else 'comment' end, jsonb_build_object('body', left(btrim(_body), 2000)), _client);
-  if _clarify then perform _notify(t.assigner, t.school_id, 'admin', 'طلب توضيح في تكليف: ' || t.title, left(btrim(_body),120), '/app/admin/tasks/' || t.id, 'adm:task:' || t.id || ':q:' || coalesce(_client::text, md5(_body))); end if;
+  if _clarify then perform _notify(t.assigner, t.school_id, 'admin', 'طلب توضيح في ت��ليف: ' || t.title, left(btrim(_body),120), '/app/admin/tasks/' || t.id, 'adm:task:' || t.id || ':q:' || coalesce(_client::text, md5(_body))); end if;
 end $$;
 
 create or replace function public.adm_task_update(_id uuid, _due date, _assignee uuid, _reason text, _rev int) returns int language plpgsql security definer set search_path=public as $$

@@ -115,7 +115,7 @@ declare s gv_settings; nowl timestamp := now() at time zone 'Asia/Riyadh'; begin
   select * into s from gv_settings where school_id=_school;
   if s.school_id is null then return 'لم تُضبط مواعيد الزيارات لهذه المدرسة بعد'; end if;
   if not s.enabled then return 'الزيارات متوقفة في هذه المدرسة'; end if;
-  if _d is null or _t is null then return 'اختر الموعد'; end if;
+  if _d is null or _t is null then return 'اختر ا��مو��د'; end if;
   if not (extract(dow from _d)::int = any(s.days)) then return 'هذا اليوم ليس من أيام الزيارة'; end if;
   if exists(select 1 from gv_closures c where c.school_id=_school and c.on_date=_d) then return 'المدرسة مغلقة في هذا اليوم'; end if;
   if _t < s.start_time or _t + make_interval(mins => s.slot_minutes) > s.end_time
@@ -359,7 +359,7 @@ declare v gv_visits; side text; mgr boolean; rec boolean; d date; t time; why te
     update gv_visits set status='arrived', arrived_at=now(), rev=rev+1, updated_at=now() where id=v.id returning * into v;
     tell_school := false; title := 'وصل ولي الأمر للزيارة';
   elsif _action = 'no_show' then
-    if not rec or v.status <> 'confirmed' or v.slot_date <> nowl::date then raise exception 'لزيا��ات اليوم المؤكدة فقط'; end if;
+    if not rec or v.status <> 'confirmed' or v.slot_date <> nowl::date then raise exception 'لزيارات اليوم المؤكدة فقط'; end if;
     if nowl < (v.slot_date + v.slot_time) then raise exception 'لم يحن موعد الزيارة بعد'; end if;
     update gv_visits set status='no_show', rev=rev+1, updated_at=now() where id=v.id returning * into v;
     tell_school := false; title := null;

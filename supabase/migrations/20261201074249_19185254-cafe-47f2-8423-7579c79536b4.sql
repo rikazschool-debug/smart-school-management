@@ -69,7 +69,7 @@ begin
   if t.id is null then raise exception 'الحوالة غير موجودة'; end if;
   perform _sf_guard(t.school_id,'approve');
   if t.status='approved' and _approve then return t.collection_id; end if;
-  if t.status<>'pending' then raise exception 'تم البت في ا��حوالة مسبقًا'; end if;
+  if t.status<>'pending' then raise exception 'تم البت في الحوالة مسبقًا'; end if;
   if _approve then
     perform set_config('rikaz.sf_transfer_ok','on',true);
     cid := sf_collect(t.student_id, t.request_key, t.payload);

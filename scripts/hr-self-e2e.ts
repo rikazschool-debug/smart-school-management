@@ -32,7 +32,7 @@ try {
   for (const u of [hr, view, mate]) await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: A, role: "teacher" });
   await admin.from("memberships").insert({ user_id: pr.id, org_id: org, school_id: A, role: "principal" });
   for (const a of ["view", "create", "edit", "sensitive"]) await owner.c.rpc("perm_override_set", { _org: org, _user: hr.id, _section: "hr_employees", _action: a, _effect: "grant", _scope: "branch", _reason: "تجربة" });
-  await owner.c.rpc("perm_override_set", { _org: org, _user: view.id, _section: "hr_employees", _action: "view", _effect: "grant", _scope: "branch", _reason: "��جربة" });
+  await owner.c.rpc("perm_override_set", { _org: org, _user: view.id, _section: "hr_employees", _action: "view", _effect: "grant", _scope: "branch", _reason: "تجربة" });
 
   // before link
   check("before link: no personal file", (await pr.c.rpc("hr_my_employment", { _org: org })).data === null);

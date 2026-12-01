@@ -137,7 +137,7 @@ try {
   const folAssign = await act(fol.c, BR, "assign", { user: bex.id });
   const rcv = await act(bex.c, BR, "receive_bus", { body: "استلمت الباص من الساحة" });
   check("19b bus: hand-over blocked before receiving the bus; follow-up cannot assign bus requests; receive logged", !!early.error && !!folAssign.error && !rcv.error && !!(await get(fol.c, BR)).bus_received_at, [early.error, folAssign.error, rcv.error]);
-  await act(bex.c, BR, "submit_completion", { body: "تبدي�� الفحمات واختبار الفرامل" }); await act(fol.c, BR, "approve");
+  await act(bex.c, BR, "submit_completion", { body: "تبديل الفحمات واختبار الفرامل" }); await act(fol.c, BR, "approve");
   check("20 closing bus repair moves bus to «awaiting inspection», not back to service", (await get(tro.c, BR)).status === "closed" && (await busRow()).op_status === "inspection");
   const rs0 = await tro.c.rpc("mt_bus_set_status", { _bus: bus.data, _status: "available", _note: "" });
   const rsP = await prin.c.rpc("mt_bus_set_status", { _bus: bus.data, _status: "available", _note: "فحص" });

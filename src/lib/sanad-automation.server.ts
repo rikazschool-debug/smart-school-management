@@ -14,7 +14,7 @@ export type DraftResult =
   | { event: string; event_label: string; name: string; description: string; def: Any; ok: boolean; problem: string | null;
       summary: string; questions: string[]; template: { id: string; name: string } | null; similar: { id: string; name: string; status: string }[] };
 
-const FORBIDDEN = /(احذف|حذف|امسح|مسح السجلات|عدّل الرصيد|عدل الرصيد|غيّر الرصيد|اعتمد السداد|اعتماد السداد|امنح صلاحي|منح صلاحي|فعّل القاعدة|فعل القاعدة|فعّلها|اعتمد القاعدة|webhook|ويب هوك)/;
+const FORBIDDEN = /(احذف|حذف|امسح|مسح السجلات|عدّل الرصيد|عدل الرصيد|غيّر الرصيد|اعتمد السداد|اعتماد السداد|امنح صلاحي|منح صلاحي|فعّل القاعدة|فعل القاعدة|فعّلها|��عتمد القاعدة|webhook|ويب هوك)/;
 
 async function gemini(key: string, system: string, user: string, fast = false): Promise<{ json?: Any; error?: string }> {
   // fast = the short source-picking step: same model, no thinking budget (a lighter model picked wrong sources in tests)

@@ -152,7 +152,7 @@ declare sch uuid; ok boolean := false; pol record; fid uuid := gen_random_uuid()
   else raise exception 'نوع غير مدعوم'; end if;
   if not coalesce(ok,false) then raise exception 'غير مصرح بإرفاق ملف هنا'; end if;
   select * into pol from _file_policy(sch);
-  if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مس��وح'; end if;
+  if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
   if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
   p := sch || '/' || fid;
   insert into files(id, school_id, storage_path, name, mime_type, size_bytes, source_type, source_id, category, uploaded_by) values (fid, sch, p, left(_name,200), _mime, _size, 'admin', _id, _entity, auth.uid());
@@ -360,7 +360,7 @@ declare x adm_minutes; m adm_meetings; p uuid; begin
   update adm_meetings set status='held', updated_at=now() where id=m.id and status='scheduled';
   perform _adm_log(m.school_id, 'meeting', m.id, 'minutes_confirmed', jsonb_build_object('note', 'إصدار ' || x.version));
   for p in select user_id from adm_meeting_members where meeting_id=m.id loop
-    perform _notify(p, m.school_id, 'admin', 'ثُبّت محضر اجتماع: ' || m.title, 'إصدار ' || x.version, '/app/admin/meetings/' || m.id, 'adm:min:' || x.id || ':' || p);
+    perform _notify(p, m.school_id, 'admin', 'ثُبّت محضر اجتماع: ' || m.title, '��صدار ' || x.version, '/app/admin/meetings/' || m.id, 'adm:min:' || x.id || ':' || p);
   end loop;
 end $$;
 

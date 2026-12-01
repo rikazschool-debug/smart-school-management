@@ -1150,7 +1150,7 @@ const ar: Dict = {
   "hr.lv.previewGoes": " · يمر على {via}الموارد البشرية",
   "hr.lv.previewRemain": " · المتاح بعد الطلب {n} يوم",
   "hr.lv.previewViaManager": "المدير المباشر ({m}) ثم ",
-  "hr.lv.readonlyNote": "عرض فقط. يضبط الأنواع والسياسات المالك أو من يملك صلاحية «إعداد أنواع ا��إج��زات وسياساتها».",
+  "hr.lv.readonlyNote": "عرض فقط. يضبط الأنواع والسياسات المالك أو من يملك صلاحية «إعداد أنواع الإجازات وسياساتها».",
   "hr.lv.recordReturn": "تسجيل العودة",
   "hr.lv.reject": "رفض",
   "hr.lv.rejectReason": "سبب الرفض",

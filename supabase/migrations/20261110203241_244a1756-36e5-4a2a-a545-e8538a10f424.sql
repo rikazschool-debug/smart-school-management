@@ -84,7 +84,7 @@ end $$;
 create or replace function public.conv_send_block(_conv uuid) returns text language plpgsql stable security definer set search_path to 'public' as $function$
 declare c record; ag uuid; ot uuid; begin
   select kind, group_type, school_id, org_id, dedupe_key, status, created_by into c from conversations where id=_conv;
-  if c.kind in ('direct','family','student') and _bt_off('bt_chat_direct','use') then return 'أوقف مالك المؤسسة المحادثات الخاصة لحسابك؛ يمك��ك القراءة فقط'; end if;
+  if c.kind in ('direct','family','student') and _bt_off('bt_chat_direct','use') then return 'أوقف مالك المؤسسة المحادثات الخاصة لحسابك؛ يمكنك القراءة فقط'; end if;
   if c.kind='group' and c.group_type in ('section','class','course') and _bt_off('bt_chat_groups','use') then return 'أوقف مالك المؤسسة الإرسال في مجموعات الشعب لحسابك'; end if;
   if c.kind='direct' and c.school_id is null and c.dedupe_key like 'csdirect:%' then
     if not exists(select 1 from conversation_members where conversation_id=_conv and user_id=auth.uid() and left_at is null) or not conv_access_ok(_conv) then return 'لست عضوًا في هذه المحادثة'; end if;

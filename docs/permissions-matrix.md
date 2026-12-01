@@ -403,7 +403,7 @@ Pending-branch applications: owner or settings at org scope only. Platform can p
 | Personal HR file access (self_access) | HR with hr_employees.edit in scope (or owner) links + activates/suspends; the employee/principal cannot change own access; linked-but-inactive sees nothing of own file |
 | HR address (full) | hr_employees.sensitive (+ edit to change); view = city only; employee reads own |
 | HR hourly permission | employee requests; direct manager then hr_leave.approve decide; hr_leave.view lists |
-| HR opening balances | leave: hr_leave.balances prepares/approves; advances: hr_money.draft prepares, hr_money.approve approves; preparer �� approver |
+| HR opening balances | leave: hr_leave.balances prepares/approves; advances: hr_money.draft prepares, hr_money.approve approves; preparer ≠ approver |
 | Hub notices | notices.view (history), notices.draft (drafts/preview), notices.send — per branch/org; owner always |
 | Hub meetings | hub_meetings.* in the tree; meetings themselves still enforced by meetings.organize + organizer/invitee rules |
 
@@ -846,7 +846,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 |---|---|
 | قنوات وقوالب الأتمتة | مدير النظام أو صاحب عرض المركز وتفويضه الساري؛ مزامنة WATI بعد تحقق au_manage؛ لا إرسال من المتصفح |
 | سجل الرسائل | au_view.runs مع تفويض ونطاق القاعدة؛ نص المعاينة الكامل لمدير النظام فقط؛ دون أرقام الهواتف |
-| تنزيل ملف PDF/Excel محفوظ | قراء التقرير المسموحون بـRLS فقط، برابط 60 ثانية؛ السحب لا يبطل رابطًا صدر قبل أقل من دقيقة |
+| تنزيل ملف PDF/Excel محفوظ | قراء التقرير الم��مو��ون بـRLS فقط، برابط 60 ثانية؛ السحب لا يبطل رابطًا صدر قبل أقل من دقيقة |
 | الموافقة على التواصل | تسجيل مدير النظام فقط؛ وجود الهاتف وحده لا يُعد موافقة؛ يعاد فحصها قبل الإرسال |
 | إعادة حسم رسالة غير مؤكدة | مدير النظام في المجموعة فقط، بعد التحقق من المزود؛ لا إعادة إرسال آلية |
 | العامل الخادمي | سر خادمي ثم دوال داخلية خدمية؛ عامل الإرسال يحتاج بوابتين حيتين مطفأتين حاليًا؛ لا تغيير لصلاحيات التشغيل الأصلية |

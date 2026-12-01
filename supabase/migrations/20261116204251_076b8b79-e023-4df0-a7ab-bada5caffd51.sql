@@ -88,7 +88,7 @@ create or replace function private._sv_form_guard() returns trigger language plp
 begin
   if old.status in ('published','archived') and (new.spec is distinct from old.spec or new.title is distinct from old.title or new.purpose is distinct from old.purpose
      or new.source is distinct from old.source or new.roles is distinct from old.roles or new.acceptance is distinct from old.acceptance or new.outputs is distinct from old.outputs or new.version<>old.version or new.key<>old.key) then
-    raise exception 'الإصدار المنشور لا يُعدَّل؛ أنشئ إصدارً�� جديدًا'; end if;
+    raise exception 'الإصدار المنشور لا يُعدَّل؛ أنشئ إصدارًا جديدًا'; end if;
   if old.status='archived' and new.status<>'archived' then raise exception 'الإصدار المؤرشف لا يعود'; end if;
   return new; end $$;
 create trigger sv_form_guard before update on public.sv_forms for each row execute function private._sv_form_guard();
@@ -279,7 +279,7 @@ begin
   if exists(select 1 from unnest(_s) x where not exists(select 1 from subjects where id=x and school_id=_school)) then raise exception 'تخصص أو مادة خارج نطاق الفرع'; end if;
   if exists(select 1 from unnest(_c) x where not exists(select 1 from courses where id=x and school_id=_school)) then raise exception 'مقرر خارج نطاق الفرع'; end if;
   if exists(select 1 from unnest(_c) x where not exists(select 1 from teacher_assignments ta where ta.course_id=x and ta.status='approved' and ta.teacher_id = any(_t))) then raise exception 'مقرر لا يدرّسه أي من المعلمين المختارين'; end if;
-  if _st is null or _en is null or _en<=_st then raise exception 'حدّد بداية ونهاية صحيحتين (النهاية بعد البداية)'; end if;
+  if _st is null or _en is null or _en<=_st then raise exception 'حدّد بداية و��ها��ة صحيحتين (النهاية بعد البداية)'; end if;
   if _en<=now() then raise exception 'نهاية الإسناد في الماضي'; end if;
   if length(_why)<3 then raise exception 'سبب الإسناد مطلوب'; end if;
   if exists(select 1 from sv_assignments o where o.school_id=_school and o.supervisor_id=_sup and o.cancelled_at is null and o.id is distinct from _id
