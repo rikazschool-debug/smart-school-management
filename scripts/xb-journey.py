@@ -26,7 +26,7 @@ async def main():
         a, ap, aerr = await login(br, "a")
         await ap.goto(B + "/app/communication", wait_until="domcontentloaded"); await ap.wait_for_timeout(5000)
         await ap.get_by_role("button", name="محادثة جديدة").first.click(); await ap.wait_for_timeout(1000)
-        await ap.get_by_role("button", name="مع زميل ��و الإدارة").click(); await ap.wait_for_timeout(800)
+        await ap.get_by_role("button", name="مع زميل أو الإدارة").click(); await ap.wait_for_timeout(800)
         await ap.get_by_role("button", name="زميل في فرع آخر").click(); await ap.wait_for_timeout(2500)
         dlg = ap.get_by_role("dialog")
         await dlg.get_by_label("بحث في الموظف").fill("بدر"); await ap.wait_for_timeout(2500)

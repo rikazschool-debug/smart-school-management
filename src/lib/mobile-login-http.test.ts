@@ -7,7 +7,7 @@ const challenge = "11111111-1111-4111-8111-111111111111";
 const service = () => ({
   requestIdCode: vi.fn(async () => ({
     challenge,
-    masked: "••••��•001",
+    masked: "••••••001",
     phone: "private-phone",
     user_id: "private-user",
   })),

@@ -226,7 +226,7 @@ export function TicketList({ ctx, box, onOpen, initialStatus, caps }: { ctx: Ctx
 
 /* ---------------- create ---------------- */
 export function NewTicket({ ctx, onDone, onCancel, internal = false, branches = [], assignable = [] }: { ctx: Ctx; onDone: (id: string) => void; onCancel: () => void; internal?: boolean; branches?: Branch[]; assignable?: Branch[] }) {
-  // «دعم منصة رك��ز» stays the default path (تذاكري); owners / support.create holders may also open an internal branch ticket with assignment.
+  // «دعم منصة ركاز» stays the default path (تذاكري); owners / support.create holders may also open an internal branch ticket with assignment.
   const [mode, setMode] = useState<"own" | "internal">("own");
   if (internal && mode === "internal") return <InternalTicket ctx={ctx as never} branches={branches} assignable={assignable} onDone={onDone} onCancel={onCancel} onOwn={() => setMode("own")} />;
   return <OwnTicket ctx={ctx} onDone={onDone} onCancel={onCancel} onInternal={internal ? () => setMode("internal") : undefined} />;

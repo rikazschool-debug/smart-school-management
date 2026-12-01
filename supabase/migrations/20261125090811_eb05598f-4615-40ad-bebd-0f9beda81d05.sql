@@ -234,7 +234,7 @@ begin
     return jsonb_build_object('status', 202, 'body', jsonb_build_object('data', jsonb_build_object('id', inbox, 'status', 'pending_approval', 'amount', total),
       'message', 'استُلمت العملية وتنتظر اعتماد الإدارة؛ تابع حالتها عبر payment_requests'), 'rid', inbox, 'sid', stu.school_id, 'changes', jsonb_build_object('queued', inbox));
   end if;
-  return _api_err(405, 'operation_not_supported', 'هذه العملية غير مدعومة لهذا المورد');
+  return _api_err(405, 'operation_not_supported', 'هذه العملية غير مدع��مة لهذا المورد');
 end $$;
 
 -- Scope + validation + dispatch for one request (no authentication here; callers authenticate the key first).
@@ -414,7 +414,7 @@ begin
       if found then new_idem := true;
       else
         select * into idm from api_idem where key_id = k.id and idem_key = _idem;
-        if idm.req_hash <> h then out := _api_err(422, 'idempotency_conflict', 'Idempotency-Key مستخدم لطلب مختلف');
+        if idm.req_hash <> h then out := _api_err(422, 'idempotency_conflict', 'Idempotency-Key مستخدم لطلب مخ��لف');
         elsif idm.response is null then out := _api_err(409, 'in_progress', 'طلب بنفس Idempotency-Key قيد التنفيذ');
         else out := idm.response || jsonb_build_object('replay', true);
         end if;

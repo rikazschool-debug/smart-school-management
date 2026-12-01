@@ -80,7 +80,7 @@ function DecisionList({ ctx }: { ctx: Ctx }) { const tt = useT(); const t = useT
               <Pill tone={d.status === "done" ? "ok" : d.status === "cancelled" ? "muted" : "warn"}>{TASK_STATUS[d.status]}</Pill>
               {d.overdue && <Pill tone="bad">{t("w28.545")}</Pill>}{d.priority === "high" && <Pill tone="bad">{t("w28.1852")}</Pill>}
             </div>
-            <p className="mt-1 text-sm text-muted-foreground">{t("w28.1853")} {d.assignee_name}  {t("w28.1976")} {d.due_date} �� {d.can_open_meeting ? <Link to="/app/admin/meetings/$id" params={{ id: d.meeting_id }} className="text-primary underline">{d.meeting_title}</Link> : d.meeting_title}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{t("w28.1853")} {d.assignee_name}  {t("w28.1976")} {d.due_date} · {d.can_open_meeting ? <Link to="/app/admin/meetings/$id" params={{ id: d.meeting_id }} className="text-primary underline">{d.meeting_title}</Link> : d.meeting_title}</p>
           </li>
         ))}</ul>
       )}

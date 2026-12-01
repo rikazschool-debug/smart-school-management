@@ -377,7 +377,7 @@ create or replace function public.hr_advance_save(_org uuid, _p jsonb) returns u
 declare e hr_employees;
 begin
   select * into e from hr_employees where id=nullif(_p->>'employee_id','')::uuid and org_id=_org;
-  if e.id is null then raise exception 'الموظف غير موجود'; end if;
+  if e.id is null then raise exception 'الموظف غير موجو��'; end if;
   if not _hr_mn_ok(e.id,'draft') then raise exception 'غير مصرح بإعداد السلف لهذا الموظف'; end if;
   if e.user_id = auth.uid() then raise exception 'اطلب سلفتك من «خدماتي الوظيفية»'; end if;
   if e.status <> 'active' then raise exception 'الموظف غير نشط'; end if;

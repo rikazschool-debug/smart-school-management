@@ -228,7 +228,7 @@ begin
   end if;
   insert into cv_events(visit_id,actor,action) values(v.id,auth.uid(), case when _submit then 'submit' else 'save' end);
   if _submit then
-    perform _notify(u.user_id, v.school_id, 'visit', 'زيارة صفية بانتظار الاعتماد', null, '/app/visits?id='||v.id, 'cv-sub-'||v.id||'-'||extract(epoch from now())::bigint)
+    perform _notify(u.user_id, v.school_id, 'visit', 'ز��ارة صفية بانتظار الاعتماد', null, '/app/visits?id='||v.id, 'cv-sub-'||v.id||'-'||extract(epoch from now())::bigint)
     from (select distinct m.user_id from memberships m where m.school_id=v.school_id and m.is_active and m.user_id<>auth.uid()
             and _perm_allows_user(v.school_id, m.user_id, 'ev_visits', 'approve')
             and not exists(select 1 from teachers t where t.id=v.teacher_id and t.user_id=m.user_id)) u;
@@ -406,7 +406,7 @@ create or replace function public.ev_me(_school uuid) returns jsonb language sql
 -- ===== settings + reminders =====
 create or replace function public.ev_settings_save(_org uuid, _due_day int, _reminders boolean) returns void language plpgsql security definer set search_path=public as $$
 begin
-  if not is_org_owner(_org) then raise exception 'إعدادات دورة التقييم للمالك فقط'; end if;
+  if not is_org_owner(_org) then raise exception 'إعدا��ات دورة التقييم للمالك فقط'; end if;
   if _due_day is null or _due_day < 1 or _due_day > 28 then raise exception 'يوم الاستحقاق من 1 إلى 28'; end if;
   insert into ev_settings(org_id,due_day,reminders,updated_by) values(_org,_due_day,coalesce(_reminders,true),auth.uid())
     on conflict (org_id) do update set due_day=excluded.due_day, reminders=excluded.reminders, updated_by=auth.uid(), updated_at=now();

@@ -1129,7 +1129,7 @@ const ar: Dict = {
   "hr.lv.noTypes": "لم تُضبط أنواع الإجازات بعد؛ تضبطها الموارد البشرية.",
   "hr.lv.nonZero": "أدخل رقمًا غير صفري",
   "hr.lv.notePrivacy": "لا تكتب تفاصيل طبية في الملاحظة؛ يرى الملاحظة مديرك المباشر والموارد البشرية فقط.",
-  "hr.lv.ongoing": " (مس��مرة)",
+  "hr.lv.ongoing": " (مستمرة)",
   "hr.lv.openChange": "يوجد طلب تعديل مدة قيد الاعتماد؛ تبقى هذه الإجازة سارية حتى يُعتمد.",
   "hr.lv.openingPrefix": " · افتتاحي {n}",
   "hr.lv.overridesOrg": "(تتقدم على المؤسسة)",
@@ -2765,7 +2765,7 @@ registerDict("en", en);
 
 type Tf = (key: string, params?: Params) => string;
 
-/** ترجمة مفتاح مع احتياط لنص عربي من خرائط مشتركة خارج نطاق هذه الدفعة (تُستعمل مع t من useT). */
+/** ترجمة مفتاح مع اح��يا�� لنص عربي من خرائط مشتركة خارج نطاق هذه الدفعة (تُستعمل مع t من useT). */
 export const lab = (t: Tf, key: string, fallback?: string | null): string => {
   const v = t(key);
   return v === key ? (fallback ?? key) : v;

@@ -24,7 +24,7 @@ declare sch uuid[]; cats text[]; deps uuid[]; begin
   end if;
   if coalesce(array_length(sch,1),0)=0 then raise exception 'اختر فرعًا واحدًا على الأقل'; end if;
   select array_agg(distinct x) into cats from jsonb_array_elements_text(coalesce(_t->'categories','[]')) x;
-  if coalesce(array_length(cats,1),0)=0 then raise exception 'اختر فئة واحدة على ��لأقل'; end if;
+  if coalesce(array_length(cats,1),0)=0 then raise exception 'اختر فئة واحدة على الأقل'; end if;
   if exists(select 1 from unnest(cats) c where c not in ('guardian','teacher','staff')) then raise exception 'فئة غير مسموحة في الاجتماعات (الطلاب لا يُدعون)'; end if;
   select array_agg(distinct x::uuid) into deps from jsonb_array_elements_text(coalesce(_t->'departments','[]')) x;
   if exists(select 1 from unnest(coalesce(deps,'{}')) d where not exists(select 1 from departments z where z.id=d and z.school_id = any(sch))) then raise exception 'قسم غير صالح'; end if;
