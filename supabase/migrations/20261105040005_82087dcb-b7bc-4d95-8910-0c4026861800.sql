@@ -21,7 +21,7 @@ create or replace function public.hr_settings_get(_org uuid) returns jsonb langu
 declare s hr_settings;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
-  if not (_hrs_org(_org,'hr_contracts','view') or exists(select 1 from schools x where x.org_id=_org and _hrs_school(x.id,'hr_contracts','view'))) then raise exception 'غ��ر مصرح'; end if;
+  if not (_hrs_org(_org,'hr_contracts','view') or exists(select 1 from schools x where x.org_id=_org and _hrs_school(x.id,'hr_contracts','view'))) then raise exception 'غير مصرح'; end if;
   s := _hr_settings(_org);
   return jsonb_build_object('contract_alert_days',to_jsonb(s.contract_alert_days),'reviewed',s.alert_days_reviewed,'notify_employee',s.notify_employee_expiry,
     'updated_at',s.updated_at,'updated_by',(select full_name from profiles where id=s.updated_by),'can_edit',_hrs_org(_org,'hr_contracts','approve'),

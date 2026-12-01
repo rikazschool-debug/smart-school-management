@@ -6,7 +6,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
       jsonb_build_object('key','notices','label','الإشعارات','parent','comm_hub','actions',jsonb_build_array('view','draft','send'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض سجل الإشعارات المرسلة','draft','إنشاء المسودات وتعديلها','send','إرسال الإشعارات')),
       jsonb_build_object('key','hub_meetings','label','الاجتماعات (البوابة)','parent','comm_hub','actions',jsonb_build_array('view','create','publish','start','edit','manage','attend'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض سجل الاجتماعات','create','إنشاء الاجتماعات (مسودة)','publish','النشر وإرسال الدعوات','start','بدء الاجتماع الأونلاين','edit','تعديل الموعد أو الإلغاء','manage','إدارة الجلسة (كتم، مشاركة، إخراج)','attend','تسجيل الحضور الفعلي'))))
+        'labels',jsonb_build_object('view','عرض سجل الاجتماعات','create','إنشاء الاجتماعات (مسودة)','publish','النشر وإرسال الدع��ات','start','بدء الاجتماع الأونلاين','edit','تعديل الموعد أو الإلغاء','manage','إدارة الجلسة (كتم، مشاركة، إخراج)','attend','تسجيل الحضور الفعلي'))))
   from (select _perm_catalog_base() b) x $$;
 grant execute on function public.perm_catalog() to authenticated;
 

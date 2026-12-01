@@ -39,7 +39,7 @@ try {
   else check("platform-wide maintenance categories are offered, as in the maintenance section", !mt0?.problem && ((mt0?.choices?.cat ?? []) as any[]).length >= hadCats, mt0?.problem);
   let cat = ((await admin.from("mt_categories").select("id").eq("org_id", org).eq("active", true).is("parent_id", null).eq("kind", "school").limit(1)).data ?? [])[0]?.id as string | undefined;
   if (!cat) cat = (await admin.from("mt_categories").insert({ org_id: org, kind: "school", name: "كهرباء" }).select("id").single()).data!.id;
-  const foreign = (await admin.from("mt_categories").insert({ org_id: org2, kind: "school", name: "سباكة أخرى" }).select("id").single()).data!.id;
+  const foreign = (await admin.from("mt_categories").insert({ org_id: org2, kind: "school", name: "سباكة أ��رى" }).select("id").single()).data!.id;
   const list = ((await owner.c.rpc("au_tpl_list", { _org: org })).data ?? []) as any[];
   for (const code of NEW) {
     const t = list.find((x) => x.code === code);

@@ -283,7 +283,7 @@ Followers: read ticket, status, public replies and attachments; get alerts on ad
 | مسؤول متابعة صيانة المدارس | follow, view | — |
 | مسؤول متابعة صيانة الباصات | — | follow, view |
 | مسؤول متابعة الصيانة | follow, view | follow, view |
-| مسؤول حركة النقل بالمدرسة | — | request, view, fleet |
+| مسؤول حركة ال��قل بالمدرسة | — | request, view, fleet |
 All scopes are per assigned branches; the platform switch «النقل المدرسي والصيانة» (operations) disables every action. Owner-only assignment, logged; no self-assignment; students/guardians excluded.
 Request access: owner (all, no execution), requester, current assignee (lost on reassign), follow/view holders of the branch; executors of the branch see only unassigned requests to claim. Internal notes: assignee, follow-up, owner.
 
@@ -545,7 +545,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 ## Nov 10 2026 — تعديل بيانات الطلاب وأولياء الأمور والكادر
 - لا يعدّل أحد بيانات الطلاب أو أولياء الأمور أو الكادر غير مالك المجموعة، أو من يمنحه المالك «تعديل» في شجرة الصلاحيات (people_family.edit / people_staff.edit). أُزيل التعديل الافتراضي عن شؤون الطلاب (القاعدة الأساسية + قالب «شؤون الطلاب»)؛ يبقى العرض. الاختبار: staff-dir-e2e 24/24، accounts-e2e 23/23.
 
-## Nov 10 2026 — إنشا�� حسابات الدخول
+## Nov 10 2026 — إنشاء حسابات الدخول
 - إنشاء الحسابات يدويًا (حسابات الكادر، إصدار كلمة مرور الطالب، زر «إنشاء حساب دخول») لمالك المجموعة فقط، ويُرفض من الخادم لغيره. إضافة طالب تضيف ولي الأمر (الاسم + الهوية إلزاميان، الجوال اختياري) وتنشئ الحسابين تلقائيًا بالهوية لمن لديه صلاحية تعديل الطلاب. ولي أمر بلا جوال = «بيانات ناقصة» حتى يُضاف الجوال فيُنشأ حسابه وتُرسل رسالة واتساب واحدة (acct_outbox). تحقق المتصفح: المالك أضاف طالبًا بلا جوال لولي الأمر ثم أضاف الجوال (رسالة بانتظار القالب)؛ المدير وشؤون الطلاب رُفضوا من الخادم. accounts-e2e 23/23، people-import 20/20.
 
 ## Nov 10 2026 — الفصول الرقمية: الأقسام والعضوية

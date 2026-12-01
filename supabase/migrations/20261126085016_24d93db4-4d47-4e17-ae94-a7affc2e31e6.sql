@@ -100,7 +100,7 @@ insert into public.au_variables(event_code,key,label,type,options,source,lookup,
  ('ds.student_absence','recorded_days','الأيام المسجلة','number',null,'attendance_days',null,'days','{agg}'),
  ('ds.student_absence','absence_rate','نسبة الغياب','percent',null,'total_absent / recorded_days',null,null,'{agg}'),
  ('ds.student_absence','last_absence','آخر يوم غياب','date',null,'attendance_days.date',null,null,'{}'),
- ('ds.student_absence','range_from','بداية ��لفترة','date',null,'إعداد المصدر',null,null,'{}'),
+ ('ds.student_absence','range_from','بداية الفترة','date',null,'إعداد المصدر',null,null,'{}'),
  ('ds.student_absence','range_to','نهاية الفترة','date',null,'إعداد المصدر',null,null,'{}'),
 
  ('ds.maintenance','kind','نوع الصيانة','status','{school,bus}','mt_requests.kind',null,null,'{group}'),

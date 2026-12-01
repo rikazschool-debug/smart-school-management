@@ -14,7 +14,7 @@ export function useMqCaps(orgId: string | null) {
 }
 
 export const MQ_LABEL: Record<MqSection, string> = { get live() { return tr("ws24.callscaps.639"); }, get calls() { return tr("ws24.callscaps.640"); }, get followups() { return tr("ws24.callscaps.641"); }, get reports() { return tr("ws24.callscaps.642"); }, get settings() { return tr("ws24.callscaps.643"); } };
-/** Link settings moved to «التكام��ات وواجهات API ← الخدمات المتصلة» (owner): the calls section lists only working pages. */
+/** Link settings moved to «التكاملات وواجهات API ← الخدمات المتصلة» (owner): the calls section lists only working pages. */
 export function mqSections(c: MqCaps): Exclude<MqSection, "settings">[] {
   if (!c.enabled) return [];
   return ["live", "calls", "followups", ...(c.export ? (["reports"] as const) : [])];

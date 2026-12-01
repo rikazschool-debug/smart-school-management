@@ -4,7 +4,7 @@ do $$ declare d text; begin
   d := replace(d, $q$jsonb_build_object('key','hr_attendance',$q$, $q$jsonb_build_object('key','hr_money','label','القرارات والمستحقات والسلف','parent','hr','actions',jsonb_build_array('view','draft','approve','items','export'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض القرارات والسلف والعهد','draft','إعداد القرارات والسلف','approve','اعتماد القرارات والسلف','items','إدارة بنود الاستحقاق والاستقطاع','export','تصدير التقارير'),'sensitive',true),
       jsonb_build_object('key','hr_payroll','label','مسير الرواتب','parent','hr','actions',jsonb_build_array('view','prepare','finance_review','approve','post','pay','export'),'scopes',jsonb_build_array('org'),
-        'labels',jsonb_build_object('view','عرض المسيرات والقسائم','prepare','إعداد المسير ونشر القسائم (الموارد البشرية)','finance_review','المراجعة المالية','approve','اعتماد الإدارة العامة','post','تأكيد القيد المحاسبي بمرجع','pay','تأكيد الصرف بمرج��','export','تصدير التقارير'),'sensitive',true),
+        'labels',jsonb_build_object('view','عرض المسيرات والقسائم','prepare','إعداد المسير ونشر القسائم (الموارد البشرية)','finance_review','المراجعة المالية','approve','اعتماد الإدارة العامة','post','تأكيد القيد المحاسبي بمرجع','pay','تأكيد الصرف بمرجع','export','تصدير التقارير'),'sensitive',true),
       jsonb_build_object('key','hr_attendance',$q$);
   if d not like '%hr_payroll%' then raise exception 'catalog patch failed'; end if;
   execute d;

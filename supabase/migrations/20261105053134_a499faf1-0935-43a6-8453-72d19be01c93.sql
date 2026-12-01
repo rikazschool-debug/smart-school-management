@@ -305,7 +305,7 @@ declare t hr_leave_types; nm text := nullif(btrim(coalesce(_name,'')),'');
 begin
   if auth.uid() is null or not _hrs_org(_org,'hr_leave','settings') then raise exception 'غير مصرح'; end if;
   if nm is null then raise exception 'اسم النوع مطلوب'; end if;
-  if length(nm) > 80 then raise exception 'الاسم طويل جدًا'; end if;
+  if length(nm) > 80 then raise exception 'الاسم طويل جد��ا'; end if;
   if _id is null then
     insert into hr_leave_types(org_id,name,is_active,updated_by) values(_org,nm,coalesce(_active,true),auth.uid()) returning * into t;
     perform _hr_log(_org,'leave_type',t.id,'create',null,jsonb_build_object('name',nm),null);

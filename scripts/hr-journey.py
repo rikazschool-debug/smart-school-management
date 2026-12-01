@@ -64,7 +64,7 @@ async def main():
         # student
         s = await login(br, "st")
         await s.goto(B + "/app/hr"); await s.wait_for_timeout(2500)
-        check("14 student refused", await s.get_by_text("ليست لديك صلاحية").count() == 1 and await s.get_by_text("معلم التجربة").count() == 0)
+        check("14 student refused", await s.get_by_text("ليست لد��ك صلاحية").count() == 1 and await s.get_by_text("معلم التجربة").count() == 0)
         await br.close()
     print(f"\n{ok} passed, {bad} failed")
 asyncio.run(main())

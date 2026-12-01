@@ -20,7 +20,7 @@ declare t record; prev uuid; u uuid; begin
   -- same audience and dedupe key as publishing a revision of the active timetable: one notice per version
   for u in select distinct te.user_id from timetable_slots s join teachers te on te.id=s.teacher_id where s.timetable_id=_id and te.user_id is not null
            union select x from (select distinct section_id from timetable_slots where timetable_id=_id) q, lateral _section_users(q.section_id, t.year_id, true) x loop
-    perform _notify(u, t.school_id, 'timetable', '��حديث على الجدول المدرسي', 'يسري من ' || coalesce(t.effective_from, school_today())::text, '/app/schedule', 'tt:' || _id);
+    perform _notify(u, t.school_id, 'timetable', 'تحديث على الجدول المدرسي', 'يسري من ' || coalesce(t.effective_from, school_today())::text, '/app/schedule', 'tt:' || _id);
   end loop;
   return _id;
 end $function$;
