@@ -97,7 +97,7 @@ BEGIN
  IF coalesce(_p->>'status','open') NOT IN ('open','following','completed','closed') THEN RAISE EXCEPTION 'حالة غير صالحة'; END IF;
  IF coalesce((_p->>'shared')::boolean,false) AND k<>'student_plan' THEN RAISE EXCEPTION 'المشاركة لخطط الطلاب فقط'; END IF;
  IF jsonb_typeof(coalesce(_p->'goals','[]'::jsonb))<>'array' THEN RAISE EXCEPTION 'الأهداف يجب أن تكون قائمة'; END IF;
- IF k IN ('student_plan','teacher_plan') AND (jsonb_array_length(coalesce(_p->'goals','[]'))=0 OR length(trim(coalesce(_p->>'description','')))=0) THEN RAISE EXCEPTION 'أضف وصف جانب القصور وهدفًا واحدًا على الأقل'; END IF;
+ IF k IN ('student_plan','teacher_plan') AND (jsonb_array_length(coalesce(_p->'goals','[]'))=0 OR length(trim(coalesce(_p->>'description','')))=0) THEN RAISE EXCEPTION 'أضف وصف جانب القصو�� وهدفًا واحدًا على الأقل'; END IF;
  FOR g IN SELECT value FROM jsonb_array_elements(coalesce(_p->'goals','[]')) LOOP
  IF jsonb_typeof(g)<>'string' OR length(trim(g#>>'{}')) NOT BETWEEN 1 AND 1000 THEN RAISE EXCEPTION 'هدف غير صالح'; END IF;
  END LOOP;

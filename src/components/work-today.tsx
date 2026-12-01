@@ -44,7 +44,7 @@ export function WorkToday({ schoolId }: { schoolId: string }) {
     { n: d.requests_mine, label: tw("طلب إداري قدّمته"), to: "/app/admin", icon: Inbox },
     ...mt("school"), ...mt("bus"),
     { n: d.pc ?? 0, label: tw("مهمة مشتريات وعهد بانتظاري"), to: "/app/procurement", icon: ReceiptText },
-    { n: d.support_assigned, label: tw("تذكرة دعم مسندة إليّ"), to: "/app/support", search: { tab: "assigned" }, icon: LifeBuoy },
+    { n: d.support_assigned, label: tw("تذكرة دعم مسندة ��ليّ"), to: "/app/support", search: { tab: "assigned" }, icon: LifeBuoy },
     { n: d.support_mine, label: tw("تذكرة دعم مفتوحة لي"), to: "/app/support", search: { tab: "mine" }, icon: LifeBuoy },
     { n: d.notifications, label: tw("إشعار غير مقروء"), to: "/app/notifications", icon: Bell },
   ].filter((i) => i.n > 0);

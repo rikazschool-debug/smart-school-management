@@ -27,7 +27,7 @@ begin
       {"key":"q3","label":"أظهر المقدم تمكنًا من المحتوى","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
       {"key":"q4","label":"ربط المحتوى بأمثلة من الصف","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
       {"key":"q2","label":"تفاعل مع المشاركين وأشركهم","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
-      {"key":"q5","label":"أدار الوقت والأنشطة بفاعلية","type":"select","required":true,"options":["موافق","محايد","غير موافق","ل�� ينطبق"]},
+      {"key":"q5","label":"أدار الوقت والأنشطة بفاعلية","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
       {"key":"q6","label":"أجاب عن الأسئلة بوضوح","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]}]},
     {"title":"تعليقات اختيارية","fields":[
       {"key":"comments","label":"ملاحظات للمقدم","type":"textarea","help":"لا تظهر النصوص الحرة في ملخص الإدارة."}]}]}},
@@ -140,7 +140,7 @@ begin
    "note":"نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة.",
    "refs":[{"s":"lf","use":"معياري Evidence وImplementation: قياس التعلم والتطبيق والأثر كلٌّ على حدة","limits":"ممارسة دولية استرشادية."}],
    "spec":{"approve":"principal","teacher":true,"create":["supervisor","principal"],"steps":true,"sections":[
-    {"title":"قياس التعلم","fields":[
+    {"title":"قي��س التعلم","fields":[
       {"key":"program_ref","label":"البرنامج","type":"text","required":true},
       {"key":"tool","label":"أداة القياس","type":"text","required":true,"example":"اختبار قصير من 5 أسئلة عن التقويم البنائي"},
       {"key":"same_tool","label":"هل استُخدمت الأداة نفسها قبل وبعد؟","type":"select","required":true,"options":["نعم","لا — أداتان مختلفتان","قياس بعدي فقط"]},

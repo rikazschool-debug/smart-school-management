@@ -30,7 +30,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
   select jsonb_set(b, '{sections}', (
       select jsonb_agg(case when s->>'key'='attendance' then
           jsonb_set(jsonb_set(s,'{actions}',(s->'actions') || '["view","record"]'::jsonb),'{labels}',
-            coalesce(s->'labels','{}'::jsonb) || jsonb_build_object('view','عرض لوحة اليوم وس��لا�� الحضور','record','تسجيل الحضور اليدوي'))
+            coalesce(s->'labels','{}'::jsonb) || jsonb_build_object('view','عرض لوحة اليوم وسجلات الحضور','record','تسجيل الحضور اليدوي'))
         else s end order by o) from jsonb_array_elements(b->'sections') with ordinality t(s,o))
     || jsonb_build_array(
     jsonb_build_object('key','contracts','label','مطابقة العقود — الطلاب','parent','school_admin',
@@ -205,7 +205,7 @@ create or replace function public.hr_org_owners(_org uuid) returns jsonb
 language sql stable security definer set search_path to 'public' as $$
   select case when auth.uid() is null or not section_enabled(_org,'hr')
       or not (_hr_org_ok(_org,'view') or exists(select 1 from schools s where s.org_id=_org and _hr_school_ok(s.id,'view'))) then '[]'::jsonb else
-    coalesce((select jsonb_agg(jsonb_build_object('user_id',m.user_id,'name',coalesce(nullif(p.full_name,''),'مالك المجموعة'),
+    coalesce((select jsonb_agg(jsonb_build_object('user_id',m.user_id,'name',coalesce(nullif(p.full_name,''),'ما��ك المجموعة'),
         'employee_id',(select e.id from hr_employees e where e.org_id=_org and e.user_id=m.user_id)) order by p.full_name)
       from (select distinct user_id from memberships where org_id=_org and role='org_owner' and is_active) m left join profiles p on p.id=m.user_id),'[]'::jsonb) end $$;
 revoke all on function public.hr_org_owners(uuid) from public, anon;

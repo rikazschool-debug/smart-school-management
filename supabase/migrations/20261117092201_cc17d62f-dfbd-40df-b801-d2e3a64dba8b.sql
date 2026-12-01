@@ -16,7 +16,7 @@ grant all on public.sv5_actions to service_role; alter table public.sv5_actions 
 grant all on public.sv5_action_links to service_role; alter table public.sv5_action_links enable row level security;
 grant all on public.sv5_action_log to service_role; alter table public.sv5_action_log enable row level security;
 
-create or replace function private._sv5_log_guard() returns trigger language plpgsql set search_path=public as $$ begin raise exception 'سجل الإجراء لا يُعدّل ولا يُحذف'; end $$;
+create or replace function private._sv5_log_guard() returns trigger language plpgsql set search_path=public as $$ begin raise exception 'سجل الإجر��ء لا يُعدّل ولا يُحذف'; end $$;
 create trigger sv5_action_log_guard before update or delete on public.sv5_action_log for each row execute function private._sv5_log_guard();
 
 create or replace function private._sv5_act_log(_a uuid, _kind text, _note text, _before jsonb, _after jsonb) returns void language sql security definer set search_path=public as $$
@@ -133,7 +133,7 @@ declare a sv5_actions; miss text[]; begin a:=private._sv5_act_get(_id); if a.rev
 create or replace function private.sv5_act_review(_id uuid, _rev int, _decision text, _note text) returns void language plpgsql security definer set search_path=public as $$
 declare a sv5_actions; ns text; begin a:=private._sv5_act_get(_id); if a.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ حدّث الصفحة'; end if;
  if a.status<>'submitted' then raise exception 'الإجراء ليس بانتظار المراجعة'; end if;
- if not private._sv4_lead(a.school_id) then raise exception 'يراجع الإجراء مدير الفرع أو المالك'; end if;
+ if not private._sv4_lead(a.school_id) then raise exception 'يراجع الإجراء مدير الفر�� أو المالك'; end if;
  if auth.uid()=a.created_by or auth.uid() is not distinct from a.owner_id then raise exception 'لا يراجع أحد إجراءً كتبه أو هو مسؤول عن تنفيذه'; end if;
  if _decision not in ('approve','return') then raise exception 'قرار غير معروف'; end if;
  if _decision='return' and length(trim(coalesce(_note,'')))<5 then raise exception 'اكتب سبب الإعادة'; end if;

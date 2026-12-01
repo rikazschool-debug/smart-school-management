@@ -572,7 +572,7 @@ begin
     ok := r.id is not null and r.status='pending' and (r.created_by = me or ((_pc_ok(r.org_id, me, 'disburse', c.school_id, null, null) or _pc_ok(r.org_id, me, 'approve', c.school_id, null, null)) and me <> c.holder_id));
     sch := c.school_id;
   end if;
-  if not coalesce(ok,false) then raise exception 'غ��ر مصرح بإرفاق ملف هنا' using errcode='42501'; end if;
+  if not coalesce(ok,false) then raise exception 'غير مصرح بإرفاق ملف هنا' using errcode='42501'; end if;
   select * into pol from _file_policy(sch);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
   if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;

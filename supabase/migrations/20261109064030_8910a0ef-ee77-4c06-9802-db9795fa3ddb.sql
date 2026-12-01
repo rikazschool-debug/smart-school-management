@@ -30,7 +30,7 @@ do $$ declare d text; begin
   execute d;
   d := pg_get_functiondef('public.hr_leave_decide(uuid,integer,text,text)'::regprocedure);
   d := replace(d, 'if not _hr_lv_ok(r.employee_id,''approve'') then raise exception ''غير موجود أو غير مصرح''; end if;',
-                  'if not _hr_lv_ok(r.employee_id,''approve'') then raise exception ''غير موجود أو غير مصرح''; end if;
+                  'if not _hr_lv_ok(r.employee_id,''approve'') then raise exception ''غير موجود أو غي�� مصرح''; end if;
     if _hr_mgr_kind(r.employee_id)=''owner'' and not is_org_owner(r.org_id) then raise exception ''المسؤول المباشر لهذا الموظف مالك المجموعة؛ القرار له''; end if;');
   execute d;
   -- profile save: accept manager_kind

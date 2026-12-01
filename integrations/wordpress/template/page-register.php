@@ -343,7 +343,7 @@ $post_school = $_POST['school'] ?? '';
         </div>
       </div>
 
-      <!-- الصف الأول الابتدائي -->
+      <!-- الصف الأول ا��ابتدائي -->
       <div class="col-lg-4 cond-card" data-delay="120">
         <div style="background:#fff;border-radius:20px;padding:28px 24px;height:100%;box-shadow:0 6px 24px rgba(2,48,127,.08);border-top:4px solid var(--almalki-primary);">
           <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
@@ -377,7 +377,7 @@ $post_school = $_POST['school'] ?? '';
           <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;">
             <?php foreach([
               'اجتياز الطالب لاختبارات القبول والمقابلة الشخصية.',
-              'توفر مقاعد شاغرة في المرحلة أو الصف المطلوب.',
+              'توفر مقاعد شاغرة في المرحلة أ�� الصف المطلوب.',
               'الالتزام بسداد الرسوم الدراسية وفق الجداول المحددة.',
               'تقديم جميع المستندات المطلوبة بشكل كامل وصحيح.',
             ] as $item): ?>

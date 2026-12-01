@@ -18,7 +18,7 @@ const org = '{F['org']}';
     try: return json.loads(r.stdout.strip() or "null")
     except Exception: print(r.stdout, r.stderr); return None
 db("const o=(await a.from('memberships').select('user_id').eq('org_id',org).eq('role','org_owner').limit(1).single()).data; await a.from('profiles').update({full_name:'عبدالرحمن المالك'}).eq('id',o.user_id); console.log('1')")
-HEAD = ["الرقم الوظيفي", "اسم الموظف", "المسمى الوظيفي", "الفرع", "اسم المسؤول المباشر", "رقم المسؤول المباشر"]
+HEAD = ["الرقم الوظيفي", "اسم الموظف", "المسمى الوظي��ي", "الفرع", "اسم المسؤول المباشر", "رقم المسؤول المباشر"]
 ROWS = [["Z-1", "زياد التجريبي", "معلم", "مدارس الأفق - بنين", "", ""],
         ["B-1", "سالم مدير الدفعة", "مدير", "مدارس الأفق - بنين", "", ""],
         ["B-2", "تابع ضمن الدفعة", "معلم", "مدارس النخبة", "سالم مدير الدفعة", "B-1"],
@@ -61,7 +61,7 @@ async def main():
         check("3 a row cannot pick itself", "لا نتائج" in await p.get_by_label("نتائج المسؤول للصف 2").inner_text())
         await p.get_by_label("المسؤول المباشر للصف 2").click(); await p.wait_for_timeout(300)
         await pick(p, 2, "عبدالرحمن", "عبدالرحمن المالك")
-        await pick(p, 2, "ع��دالرحمن", "عبدالرحمن السالم")
+        await pick(p, 2, "عبدالرحمن", "عبدالرحمن السالم")
         check("4 changed to the other manager", "عبدالرحمن السالم" in await p.get_by_label("المسؤول المباشر للصف 2").inner_text())
         await pick(p, 2, "عبدالرحمن", "عبدالرحمن المالك")
         check("5 owner chosen again before approval", "عبدالرحمن المالك" in await p.get_by_label("المسؤول المباشر للصف 2").inner_text())
