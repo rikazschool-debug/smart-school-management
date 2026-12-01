@@ -246,7 +246,7 @@ try {
     const t1 = await ins("adm_tasks", { school_id: S, title: "حد-1", assignee: te.id, assigner: vp.id, due_date: day(-2), status: "new" });
     const t2 = await ins("adm_tasks", { school_id: S, title: "حد-2", assignee: te.id, assigner: vp.id, due_date: day(-2), status: "new" });
     const t3 = await ins("adm_tasks", { school_id: S, title: "حد-3", assignee: te.id, assigner: vp.id, due_date: day(-2), status: "new" });
-    const r = await rule("حد", "adm.task.overdue", cond(["assigner"], "حد يومي")); await go(r); await tick(); await tick();
+    const r = await rule("حد", "adm.task.overdue", cond(["assigner"], "حد يو��ي")); await go(r); await tick(); await tick();
     const dj = ((await admin.from("au_jobs").select("id,next_at,status,path").eq("rule_id", r).like("path", "c%")).data ?? []) as any[];
     check("over the cap: 1 delivered, 2 deferred to tomorrow 07:00 Riyadh (none dropped)", (await notes(vp.id, "حد يومي")).length === 1 && dj.length === 2 && dj.every((j) => j.status === "queued" && new Date(j.next_at).getTime() > Date.now()), dj);
     check("deferral is logged", (await skips(r)).filter((s) => s.reason === "cap:deferred_next_day").length === 2);

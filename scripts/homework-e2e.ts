@@ -83,7 +83,7 @@ try {
   check("3a student, guardian, principal see it; other-dept head and unassigned supervisor and other teacher do not", (await vis(s1)) === 1 && (await vis(g1)) === 1 && (await vis(pr)) === 1 && (await vis(dhO)) === 0 && (await vis(sup)) === 0 && (await vis(t2)) === 0);
 
   // 4 submission: draft privacy, link validation, idempotent submit
-  const dr = await s1.c.rpc("save_submission_draft", { _hw: hw, _body: "إجابتي", _link: null });
+  const dr = await s1.c.rpc("save_submission_draft", { _hw: hw, _body: "��جابتي", _link: null });
   const badLink = await s1.c.rpc("save_submission_draft", { _hw: hw, _body: "x", _link: "javascript:alert(1)" });
   check("4a draft saved; unsafe link rejected", !dr.error && !!badLink.error, [dr.error, badLink.data]);
   const tDraft = (await t1.c.from("homework_drafts").select("body")).data!.length;

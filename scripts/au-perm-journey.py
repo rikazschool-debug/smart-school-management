@@ -20,7 +20,7 @@ async def main():
         await expect(p.get_by_text("ليست لديك صلاحية لهذه الصفحة في السياق الحالي.")).to_be_visible(timeout=30_000)
         check("principal without a grant is refused the automation center", True); await p.screenshot(path=f"{D}/1-principal-denied.png")
         await p.goto(f"{B}/app/auto-reports/{F['report']}")
-        await expect(p.get_by_text("تقرير الحضور ا��أسبوعي").first).to_be_visible(timeout=30_000)
+        await expect(p.get_by_text("تقرير الحضور الأسبوعي").first).to_be_visible(timeout=30_000)
         check("principal opens the report shared with them", True); await p.screenshot(path=f"{D}/2-principal-report.png")
         q = await page()
         await sign_in(q, B, F["outsider"], F["pw"], f"/app/automation?tab=designer&rule={F['rule']}")

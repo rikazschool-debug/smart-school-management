@@ -65,7 +65,7 @@ function Students({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t
   const [payMode, setPayMode] = useState(false);
   const [withdrawing, setWithdrawing] = useState<Row | null>(null);
   const [guarding, setGuarding] = useState<Row | null>(null);
-  // contract filters list every value present in this school (+ «لا ��وجد» for empty)
+  // contract filters list every value present in this school (+ «لا يوجد» for empty)
   const ctVals = useQuery({ queryKey: ["ct-vals", ctx.schoolId], queryFn: async () => {
     const { data } = await db.from("students").select("contract_year, contract_status, contract_type").eq("school_id", ctx.schoolId).limit(5000);
     const opts = (k: string) => [{ value: "__none", label: t("w28.2177") }, ...[...new Set(((data ?? []) as Row[]).map((r) => r[k]).filter((x) => x && x !== "لا يوجد"))].sort().map((x) => ({ value: x as string, label: x as string }))];

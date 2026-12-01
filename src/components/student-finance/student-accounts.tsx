@@ -43,7 +43,7 @@ export function StudentAccounts({ schoolId, yearId, mode = "accounts" }: { schoo
   const H = [tx("sf.000"), tx("sf.124"), tx("sf.547"), tx("sf.052"), tx("sf.071"), tx("sf.116"), tx("sf.056"), tx("sf.004"), tx("sf.080"), tx("sf.006"), tx("sf.084")];
   const picked = sel.size ? shown.filter((r) => sel.has(r.id)) : shown;
   const toggle = (id: string) => setSel((x) => { const n = new Set(x); if (n.has(id)) n.delete(id); else n.add(id); return n; });
-  const data = picked.map((r) => [r.name, (r.graduated ? "متخرج" : r.grade || (r.placed ? "—" : tx("sf.454"))) + (r.feesUnset && !r.graduated ? " · رسوم العام غير مهيّأة" : ""), money(r.previous), money(r.tuition), money(r.transport), money(r.discount), money(r.net), money(r.recorded), money(r.remaining), money(r.credit + r.prevCredit), STATE[state(r)] ?? ""]);
+  const data = picked.map((r) => [r.name, (r.graduated ? "متخر��" : r.grade || (r.placed ? "—" : tx("sf.454"))) + (r.feesUnset && !r.graduated ? " · رسوم العام غير مهيّأة" : ""), money(r.previous), money(r.tuition), money(r.transport), money(r.discount), money(r.net), money(r.recorded), money(r.remaining), money(r.credit + r.prevCredit), STATE[state(r)] ?? ""]);
   const meta = { totals: true, title: mode === "collect" ? tx("sf.217") : tx("sf.214"), filters: [search, st === "due" ? tx("sf.548") : STATE[st] ?? "", flag, sel.size ? tx("sf.t42", { p0: picked.length }) : ""].filter(Boolean) };
   const pageRows = shown.slice(page * PAGE, page * PAGE + PAGE);
   const loadFin = (id: string) => async () => { const { data: d, error } = await db.rpc("sf_get", { _student: id, _year: yearId }); if (error) throw error; return [d as Row]; };
