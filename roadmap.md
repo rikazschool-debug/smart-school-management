@@ -15,7 +15,7 @@
 - [x] students read policy: same rule, computed once per request (test DB) — rls 96/96, people 30/30, scope 37/37, family-readonly no timeout
 - [x] nine student-linked read policies use the same once-per-request sets (test DB); family-readonly 30/30 (guardian phone edit now via phone-change flow)
 - [x] Sanad empty draft: def normalised + one retry; source step thinking minimal (20/20 in 16s once)
-- [x] Sanad full browser journey (write → draft → edit → simulate → analyse → duplicate warning) 10/10 on Nov 30
+- [x] Sanad full browser journey (write �� draft → edit → simulate → analyse → duplicate warning) 10/10 on Nov 30
 - [x] Nov 29: narrow permanent exception — rule versions deletable only inside the service-only test purge (au-purge-exception-e2e 14/14)
 - [x] Phase G performance: load 1k/10k/50k real execution, recovery/emergency stop 9/9, 1-min vs 5-min measured (no schedule change)
 - [x] Phase 9: UI acceptance scenarios 1–10, 39-source sweep 470/470, automation regression rerun

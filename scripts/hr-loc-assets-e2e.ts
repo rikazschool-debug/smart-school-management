@@ -89,7 +89,7 @@ try {
   check("employee sees only own custody", m1.length === 1 && !!m1[0].ack_at && m2.length === 0, [m1, m2]);
   const e2list = await e2.c.rpc("hr_asset_list", { _org: org }); check("employee without permission sees no register", (e2list.data as any[]).length === 0, e2list);
   const open = (await owner.c.rpc("hr_asset_emp_open", { _emp: E1 })).data as any[]; check("open custody shown in employee file (end of service)", open.length === 1 && open[0].asset === "حاسب محمول", open);
-  const selfClose = await e1.c.rpc("hr_asset_close", { _custody: C1, _outcome: "returned", _condition: "جيد", _note: null }); check("employee cannot close own custody", has(selfClose, "غير مصرح"), selfClose.error);
+  const selfClose = await e1.c.rpc("hr_asset_close", { _custody: C1, _outcome: "returned", _condition: "جيد", _note: null }); check("employee cannot close own custody", has(selfClose, "غي�� مصرح"), selfClose.error);
   const tr2 = (await mgr.c.rpc("hr_asset_close", { _custody: C1, _outcome: "transferred", _condition: "جيد", _note: "نقل", _to_emp: E2 })).data; check("transfer opens custody for employee 2", !!tr2);
   const m2b = (await e2.c.rpc("hr_asset_my", { _org: org })).data as any[], m1b = (await e1.c.rpc("hr_asset_my", { _org: org })).data as any[];
   check("history: e1 closed as transferred, e2 open", m1b[0].outcome === "transferred" && m2b.length === 1 && !m2b[0].closed_at, [m1b, m2b]);

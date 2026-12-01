@@ -207,7 +207,7 @@ const en: Dict = {
   "تبقى نافذة Maqsam مفتوحة ولا يُعاد تحميلها أثناء فتح نموذج التذكرة أو حفظه. اختر الفرع حسب موضوع المكالمة؛ إن لم يظهر سجل المكالمة بعد تُحفظ التذكرة «بانتظار ربط المكالمة».": "The Maqsam window stays open and is not reloaded while you open or save the ticket form. Choose the branch by the call topic; if the call record has not appeared yet, the ticket is saved as “awaiting call link”.",
   "نموذج التذكرة": "Ticket form",
   "اختر الفرع حسب موضوع المكالمة": "Choose the branch by the call topic",
-  "حُفظت التذكرة — بانتظار ربط المكالمة": "Ticket saved, awaiting the call link",
+  "حُفظت الت��كرة — بانتظار ربط المكالمة": "Ticket saved, awaiting the call link",
   "حُفظت التذكرة وربطت بالمكالمة": "Ticket saved and linked to the call",
   "حُفظت التذكرة": "Ticket saved",
   "بانتظار ربط المكالمة": "Awaiting call link",

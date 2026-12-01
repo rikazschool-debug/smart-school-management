@@ -161,7 +161,7 @@ async function main() {
     obs: { o1: { level: "متمكن", evidence: obsEv }, o2: { state: "nl" }, o3: { level: "في طور النمو", evidence: obsEv }, o4: { state: "na", reason: "" }, o5: { level: "متمكن", evidence: obsEv }, o6: { level: "متمكن", evidence: obsEv } }, recs: [{ text: "تنويع أسئلة التقويم", follow_due: "2026-12-01" }] };
   const sv1 = await sup.c.rpc("sv_rec_save", { _id: r1, _rev: g1.rev, _p: { data: full } }); check("draft saved", !sv1.error, sv1.error);
   const sub1 = await sup.c.rpc("sv_rec_act", { _id: r1, _rev: g1.rev + 1, _action: "submit", _text: null }); check("«لا ينطبق» without reason refused", err(sub1, /سبب «لا ينطبق»/), sub1.error);
-  full.obs.o4.reason = "لا يوجد تقويم في هذه الحصة";
+  full.obs.o4.reason = "لا يوجد تقويم ف�� هذه الحصة";
   // ---- 8. stale concurrent edit ----
   const stale = await sup.c.rpc("sv_rec_save", { _id: r1, _rev: g1.rev, _p: { data: { lesson: "قديم" } } }); check("stale edit refused", err(stale, /تغيّر/), stale.error);
   const afterStale = must(await sup.c.rpc("sv_rec_get", { _id: r1 }), "g") as any; check("stale edit lost nothing", afterStale.data.lesson === "الخلية" && afterStale.data.feedback, afterStale.data.lesson);
@@ -203,7 +203,7 @@ async function main() {
   check("owner grants scoped substitute", !(await owner.c.rpc("sv_deleg_save", { _p: { org_id: org, school_id: A, delegate_id: dlg.id, kind: "approve", form_key: "program", record_id: prog, starts_at: iso(-10), ends_at: iso(3600), reason: "بديل مستقل" } })).error);
   const okAp = await dlg.c.rpc("sv_rec_act", { _id: prog, _rev: gp.rev + 1, _action: "approve", _text: null }); check("independent substitute approves within scope", !okAp.error, okAp.error);
   // group minutes need the owner
-  const mins = must(await pr.c.rpc("sv_rec_save", { _id: null, _rev: null, _p: { school_id: A, form_key: "minutes", data: { meeting_kind: "اجتماع المجموعة", held_at: iso(-100), attendees: "الجم��ع", agenda: ["مراجعة خطة الفصل"], items: "بند", decisions: "قرار" } } }), "min") as string;
+  const mins = must(await pr.c.rpc("sv_rec_save", { _id: null, _rev: null, _p: { school_id: A, form_key: "minutes", data: { meeting_kind: "اجتماع المجموعة", held_at: iso(-100), attendees: "الجميع", agenda: ["مراجعة خطة الفصل"], items: "بند", decisions: "قرار" } } }), "min") as string;
   check("minutes submitted", !(await pr.c.rpc("sv_rec_act", { _id: mins, _rev: 1, _action: "submit", _text: null })).error);
   const minPr = await pr.c.rpc("sv_rec_act", { _id: mins, _rev: 2, _action: "approve", _text: null }); check("editor cannot approve own minutes", err(minPr), minPr.error);
   check("owner approves group minutes", !(await owner.c.rpc("sv_rec_act", { _id: mins, _rev: 2, _action: "approve", _text: null })).error);

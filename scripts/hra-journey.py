@@ -40,7 +40,7 @@ async def main():
         await e.screenshot(path=SH + "2_emp_phone.png")
         h = await login(br, "hr")
         await h.goto(B + "/app/hr/attendance?tab=corrections"); await h.wait_for_timeout(3500)
-        await h.get_by_role("button", name="اعتماد").first.click(); await h.wait_for_timeout(2500)
+        await h.get_by_role("button", name="اعت��اد").first.click(); await h.wait_for_timeout(2500)
         check("7 HR approves correction", await h.get_by_text("سُجل القرار").count() >= 1)
         await h.goto(B + "/app/hr/attendance"); await h.wait_for_timeout(1500); await h.get_by_label("اليوم", exact=True).fill(Y); await h.wait_for_timeout(3500)
         card = h.locator("li", has_text="معلمة الإجازات").first

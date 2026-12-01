@@ -26,7 +26,7 @@ begin
   if _what='docs' then
     select * into d from org_docs where org_id=_org and id=_id for update;
     if not found or not _od_ok(_org, case when d.school_id is null then '{}'::uuid[] else array[d.school_id] end, 'edit', false) then
-      raise exception 'لا تملك صلاحية النقل إلى الأرشيف' using errcode='42501'; end if;
+      raise exception 'لا تملك صلاحية النقل إل�� الأرشيف' using errcode='42501'; end if;
     update org_docs set archived_at=now(), archived_by=auth.uid() where id=d.id and archived_at is null;
   elsif _what='contractors' then
     select * into c from org_contractors where org_id=_org and id=_id for update;

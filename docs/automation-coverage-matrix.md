@@ -124,7 +124,7 @@
 | الزيارات الصفية | int:class_visits | غير مكتمل — يحتاج خدمة | التقييم سري؛ تجميع فقط عبر خدمة إحصاءات بحد أدنى |
 | ترشيحات الموهوبين | int:gifted_nominations | مستبعد | مخفية عن الأسرة؛ لا تُتاح للأتمتة في هذه المرحلة |
 | سجلات الإرشاد | int:counseling_records | مستبعد | سرية — مستبعدة |
-| الملفات الصحية | int:health_records | مستبعد | بيانات صحية مقيدة — مستبعدة |
+| ا��مل��ات الصحية | int:health_records | مستبعد | بيانات صحية مقيدة — مستبعدة |
 | مسيرات الرواتب | int:payroll | مستبعد | رواتب — مستبعدة |
 | المحادثات والرسائل | int:conversations | مستبعد | محتوى خاص — مستبعد |
 
@@ -212,7 +212,7 @@
 | اجتماع قادم (`adm.meeting.upcoming`) | adm_daily_reminders |
 | طلب شراء بانتظار الاعتماد (`pc.request.pending`) | pc_alerts_tick (ساعيًا) |
 | قرب موعد الاستحقاق (`fin.due.soon`) | sf_due_tick (08:30) يذكّر الأسر |
-| تسجيل مخالفة سلوكية (`beh.violation.recorded`) | edu_records يُشع�� المرشد |
+| تسجيل مخالفة سلوكية (`beh.violation.recorded`) | edu_records يُشعر المرشد |
 | تسجيل غياب طالب (`att.student.absent`) | att_tick + إشعار الأسرة القائم |
 | إنشاء طلب استئذان (`gate.exit.requested`) | قائم في البوابة |
 | اعتماد أو رفض إجازة (`hr.leave.decided`) | إشعار قائم |

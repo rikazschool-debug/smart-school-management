@@ -5,7 +5,7 @@ describe("academic year format", () => {
   it("unifies the stored variants of the same year", () => {
     expect(formatAcademicYear("1448")).toBe("1448/1449 هـ");
     expect(formatAcademicYear("1448 هـ")).toBe("1448/1449 هـ");
-    expect(formatAcademicYear("العام الدراسي 1448/1449")).toBe("1448/1449 هـ");
+    expect(formatAcademicYear("العام ��لدراسي 1448/1449")).toBe("1448/1449 هـ");
     expect(formatAcademicYear("2026-2027")).toBe("2026/2027 م");
   });
   it("defaults to the current year, then offers the following years", () => {

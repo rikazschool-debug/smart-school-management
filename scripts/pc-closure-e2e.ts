@@ -61,7 +61,7 @@ try {
   const cget = async (cl: any, id: string) => (await cl.rpc("pc_custody_get", { _id: id })).data as any;
   const file = async (cl: any, entity: string, id: string) => { const r = await cl.rpc("create_pc_file", { _entity: entity, _id: id, _name: "p.pdf", _mime: "application/pdf", _size: 100 }); if (r.error) throw r.error; return (r.data as any[])[0] as { id: string; storage_path: string }; };
   async function openCustody(amount: number, due = plus(40)) {
-    const s = await off.c.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: null, _holder: off.id, _purpose: "عهدة اختبار", _amount: amount, _due: due, _rev: 0, _key: k() }); if (s.error) throw s.error;
+    const s = await off.c.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: null, _holder: off.id, _purpose: "��هدة اختبار", _amount: amount, _due: due, _rev: 0, _key: k() }); if (s.error) throw s.error;
     let g = await cget(off.c, s.data); await off.c.rpc("pc_custody_action", { _id: s.data, _action: "submit", _rev: g.rev, _reason: null });
     g = await cget(apr.c, s.data); const a = await apr.c.rpc("pc_custody_action", { _id: s.data, _action: "approve", _rev: g.rev, _reason: null }); if (a.error) throw a.error;
     g = await cget(dis.c, s.data); const f = await file(dis.c, "custody", s.data);

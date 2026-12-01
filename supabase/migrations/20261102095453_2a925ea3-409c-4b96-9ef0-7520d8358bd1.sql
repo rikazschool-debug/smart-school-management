@@ -299,7 +299,7 @@ create or replace function public._adm_task_for(_id uuid, _rev int, _who text) r
 declare t adm_tasks; begin
   select * into t from adm_tasks where id=_id for update;
   if t.id is null then raise exception 'غير موجود'; end if;
-  if _who='assignee' and t.assignee<>auth.uid() then raise exception 'هذا الإجراء لمسؤول ا��تك��يف فقط'; end if;
+  if _who='assignee' and t.assignee<>auth.uid() then raise exception 'هذا الإجراء لمسؤول التكليف فقط'; end if;
   if _who='assigner' and not (t.assigner=auth.uid() or _adm_lead(t.school_id)) then raise exception 'هذا الإجراء لمن أنشأ التكليف أو إدارة المدرسة'; end if;
   if _rev is not null and t.rev<>_rev then raise exception 'عُدّل هذا التكليف من نافذة أخرى؛ أعد التحميل'; end if;
   if t.status='cancelled' then raise exception 'التكليف ملغى'; end if;
@@ -451,7 +451,7 @@ declare sch uuid; ok boolean := false; pol record; fid uuid := gen_random_uuid()
   if not coalesce(ok,false) then raise exception 'غير مصرح بإرفاق ملف هنا'; end if;
   select * into pol from _file_policy(sch);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
-  if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
+  if _size > pol.max_bytes then raise exception '��جم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
   p := sch || '/' || fid;
   insert into files(id, school_id, storage_path, name, mime_type, size_bytes, source_type, source_id, category, uploaded_by) values (fid, sch, p, left(_name,200), _mime, _size, 'admin', _id, _entity, auth.uid());
   perform _adm_log(sch, _entity, _id, 'file_added', jsonb_build_object('name', left(_name,200)));

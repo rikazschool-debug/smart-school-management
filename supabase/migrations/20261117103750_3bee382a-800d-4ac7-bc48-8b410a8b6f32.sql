@@ -123,7 +123,7 @@ begin
       {"key":"kind","label":"النوع","type":"select","required":true,"options":["ورشة","درس تطبيقي","تبادل زيارات","دورة","مجتمع تعلم","قراءة موجهة"]},
       {"key":"starts","label":"التاريخ","type":"date","required":true},
       {"key":"ends","label":"تاريخ الانتهاء","type":"date"},
-      {"key":"hours","label":"الساعات المخططة","type":"number","required":true,"help":"الساعات المعتمدة تُحسب من الحضور الفعلي فقط."},
+      {"key":"hours","label":"الساعات المخطط��","type":"number","required":true,"help":"الساعات المعتمدة تُحسب من الحضور الفعلي فقط."},
       {"key":"delivery","label":"طريقة التقديم","type":"select","options":["حضوري","عن بعد","مدمج"]},
       {"key":"meeting_link","label":"رابط الاجتماع","type":"text","when":{"field":"delivery","in":["عن بعد","مدمج"]},"help":"رابط يبدأ بـ https فقط."},
       {"key":"trainer","label":"المدرب أو المقدم","type":"text"}]},

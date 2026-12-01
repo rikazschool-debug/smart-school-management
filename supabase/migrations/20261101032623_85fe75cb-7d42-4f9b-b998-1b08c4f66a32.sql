@@ -584,7 +584,7 @@ declare cid uuid; org uuid := coalesce(school_org(_school), _org); owner uuid :=
     returning id into cid;
   insert into conversation_members(conversation_id, user_id, role, source, visible_from, added_by) values (cid, owner, 'owner', 'manual', '-infinity', auth.uid());
   foreach u in array coalesce(_moderators,'{}') loop
-    if not _eligible_staff(org, _school, u) then raise exception 'مستخدم خارج نطاق المجموعة'; end if;
+    if not _eligible_staff(org, _school, u) then raise exception 'مستخدم خارج نطاق ا��مج��وعة'; end if;
     perform _add_member(cid, u, 'moderator', 'manual', '-infinity');
   end loop;
   foreach u in array coalesce(_members,'{}') loop

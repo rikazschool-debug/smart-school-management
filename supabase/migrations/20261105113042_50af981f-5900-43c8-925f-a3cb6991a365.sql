@@ -3,7 +3,7 @@ do $$ declare d text; begin
   d := pg_get_functiondef('public.perm_catalog()'::regprocedure);
   d := replace(d, $q$'actions',jsonb_build_array('view','prepare','finance_review','approve','post','pay','export'),'scopes',jsonb_build_array('org'),
         'labels',jsonb_build_object('view','عرض المسيرات والقسائم',$q$, $q$'actions',jsonb_build_array('view','prepare','finance_review','approve','post','pay','policies','export'),'scopes',jsonb_build_array('org'),
-        'labels',jsonb_build_object('policies','ضبط سياسات الأجور المؤرخة (التأمينات، نهاية الخدمة، ا��إضافي، الجزئي، غير المدفوعة)','view','عرض المسيرات والقسائم',$q$);
+        'labels',jsonb_build_object('policies','ضبط سياسات الأجور المؤرخة (التأمينات، نهاية الخدمة، الإضافي، الجزئي، غير المدفوعة)','view','عرض المسيرات والقسائم',$q$);
   if d not like '%ضبط سياسات الأجور%' then raise exception 'catalog patch failed'; end if;
   execute d;
   d := pg_get_functiondef('public._perm_valid(text,text,text)'::regprocedure);
@@ -215,7 +215,7 @@ begin
         allm := allm + (l->>'amount')::numeric;
         if cur is null then cur := l->>'currency'; elsif cur <> l->>'currency' then blk := blk || jsonb_build_array(jsonb_build_object('code','currency','msg','عملات مختلفة في بنود العقد')); end if;
       else
-        notes := notes || jsonb_build_array('بند «' || coalesce(l->>'label','') || '» ' || case l->>'period' when 'annual' then 'سنوي' else 'لمرة واحدة' end || ' لا يدخل المسير آليًا؛ يُضاف بقرار عند استحقاقه');
+        notes := notes || jsonb_build_array('بند «' || coalesce(l->>'label','') || '» ' || case l->>'period' when 'annual' then 'سنوي' else 'لمرة واحدة' end || ' لا يدخل المسير آل��ًا�� يُضاف بقرار عند استحقاقه');
       end if;
     end loop;
     if basic is null then

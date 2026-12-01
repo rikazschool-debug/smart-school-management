@@ -21,7 +21,7 @@ if (process.argv[2] === "teardown") {
   }
   const c = createClient(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: false } });
   await c.auth.signInWithPassword({ email: users.owner!.email, password: pw });
-  const org = (await c.rpc("create_organization", { _org_name: "مجموعة اختبار المكالما��", _school_name: "فرع أ" })).data;
+  const org = (await c.rpc("create_organization", { _org_name: "مجموعة اختبار المكالمات", _school_name: "فرع أ" })).data;
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id;
   const B = (await admin.from("schools").insert({ org_id: org, name: "فرع ب" }).select("id").single()).data!.id;
   await admin.from("memberships").insert({ user_id: users.viewer!.id, org_id: org, school_id: A, role: "teacher" });

@@ -336,7 +336,7 @@ declare t support_tickets; pol record; fid uuid := gen_random_uuid(); p text; be
   if t.id is null or not support_can_read(_ticket) or t.status in ('closed','cancelled') then raise exception 'غير مصرح بإرفاق ملف هنا'; end if;
   select * into pol from _file_policy(t.school_id);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
-  if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
+  if _size > pol.max_bytes then raise exception 'حجم الملف يتج��وز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
   p := t.school_id || '/' || fid;
   insert into files(id, school_id, storage_path, name, mime_type, size_bytes, source_type, source_id, category, uploaded_by)
     values (fid, t.school_id, p, left(_name,200), _mime, _size, 'support', _ticket, 'ticket', auth.uid());

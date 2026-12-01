@@ -71,7 +71,7 @@ BEGIN
   IF (st,te,c) IS DISTINCT FROM (r.student_id,r.teacher_id,r.course_id) THEN RAISE EXCEPTION 'لا يمكن تغيير صاحب السجل أو المقرر'; END IF;
   IF stt='draft' AND r.status<>'draft' THEN RAISE EXCEPTION 'لا تعود الخطة إلى مسودة بعد اعتمادها'; END IF;
   IF r.status='closed' AND r.kind IN ('student_plan','teacher_plan') THEN RAISE EXCEPTION 'الخطة مغلقة'; END IF;
-  IF (_p->'goals' IS DISTINCT FROM r.goals OR coalesce(_p->'plan'->'goal_details','[]') IS DISTINCT FROM coalesce(r.plan->'goal_details','[]')) AND EXISTS(SELECT 1 FROM edu_followups f WHERE f.record_id=r.id AND f.goal_index IS NOT NULL) THEN RAISE EXCEPTION 'الأهداف المتابَعة محفوظة؛ أضف خطة جديدة بدل تغييرها'; END IF;
+  IF (_p->'goals' IS DISTINCT FROM r.goals OR coalesce(_p->'plan'->'goal_details','[]') IS DISTINCT FROM coalesce(r.plan->'goal_details','[]')) AND EXISTS(SELECT 1 FROM edu_followups f WHERE f.record_id=r.id AND f.goal_index IS NOT NULL) THEN RAISE EXCEPTION 'الأهداف المتابَعة محفوظة؛ أضف خطة جديدة بدل تغييره��'; END IF;
  ELSE
   r.school_id:=_school; r.kind:=k; r.student_id:=st; r.teacher_id:=te; r.course_id:=c; r.created_by:=auth.uid();
   IF NOT _edu_manage(r) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
