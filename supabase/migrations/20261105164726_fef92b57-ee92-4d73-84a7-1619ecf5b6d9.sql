@@ -7,7 +7,7 @@ revoke all on function public._hr_pf_lock() from public, anon, authenticated;
 create or replace function public._hr_pf_check_criteria(_c jsonb) returns jsonb language plpgsql immutable set search_path=public as $$
 declare i jsonb; keys text[] := '{}'; out jsonb := '[]';
 begin
-  if jsonb_typeof(_c) <> 'array' or jsonb_array_length(_c) = 0 then raise exception 'أضف معيارًا واحدًا على الأقل'; end if;
+  if jsonb_typeof(_c) <> 'array' or jsonb_array_length(_c) = 0 then raise exception 'أضف معيارًا واح��ًا على الأقل'; end if;
   for i in select * from jsonb_array_elements(_c) loop
     if length(btrim(coalesce(i->>'label',''))) < 2 then raise exception 'لكل معيار اسم'; end if;
     if coalesce((i->>'weight')::numeric,0) <= 0 then raise exception 'وزن المعيار أكبر من صفر'; end if;
@@ -178,7 +178,7 @@ begin
   select * into r from hr_pf_reviews where id=_id for update; if not found or not _hr_pf_ok(r.school_id,'review') then raise exception 'غير موجود أو غير مصرح'; end if;
   if r.evaluator=auth.uid() or (select user_id from hr_employees where id=r.employee_id)=auth.uid() then raise exception 'المراجع غير المقيّم وغير الموظف'; end if;
   if r.status<>'submitted' then raise exception 'التقييم ليس بانتظار المراجعة'; end if;
-  if not _approve and length(btrim(coalesce(_note,''))) < 3 then raise exception 'اذكر سبب الإعادة'; end if;
+  if not _approve and length(btrim(coalesce(_note,''))) < 3 then raise exception 'اذكر سبب الإع��دة'; end if;
   update hr_pf_reviews set status=case when _approve then 'reviewed' else 'returned' end, reviewer=auth.uid(), reviewed_at=now(), review_note=nullif(btrim(coalesce(_note,'')),'') where id=_id;
   perform _hr_log(r.org_id,'pf_review',_id,case when _approve then 'review_ok' else 'return' end,null,null,nullif(btrim(coalesce(_note,'')),''));
   if not _approve then perform _notify(r.evaluator, r.school_id, 'hr', 'أُعيد تقييم أداء للتعديل', btrim(_note), '/app/hr/performance', 'hr-pf-ret:'||_id||':'||r.rev); end if;

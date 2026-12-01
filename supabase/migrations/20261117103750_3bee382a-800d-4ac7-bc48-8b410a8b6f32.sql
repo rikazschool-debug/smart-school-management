@@ -5,7 +5,7 @@ do $mig$
 declare v1 sv_forms; f jsonb; r jsonb; refs jsonb; srcs jsonb; forms jsonb;
 begin
   srcs := jsonb_build_object(
-    'moe', jsonb_build_object('kind','saudi','issuer','وزارة التعليم','title','النموذج الإشرافي في ضوء تمكين المدرسة','version','الإصدار الثاني 1446هـ',
+    'moe', jsonb_build_object('kind','saudi','issuer','وزارة التعليم','title','النموذج الإشرافي في ضوء تمكين المدرسة','version','الإص��ار الثاني 1446هـ',
       'url','https://www.moe.gov.sa/media/uploads/93/93360b271632bd063826c5f17390a2e8ed522f89897b200fae1a6210523cbc51.pdf','checked_on','2026-11-17'),
     'etec', jsonb_build_object('kind','saudi','issuer','هيئة تقويم التعليم والتدريب','title','معايير التقويم والاعتماد المدرسي','version','لم يُتحقق من رقم الإصدار النافذ من الوثيقة الأصلية',
       'url','https://se.etec.gov.sa/','checked_on','2026-11-17'),
@@ -28,7 +28,7 @@ begin
       {"key":"q4","label":"ربط المحتوى بأمثلة من الصف","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
       {"key":"q2","label":"تفاعل مع المشاركين وأشركهم","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
       {"key":"q5","label":"أدار الوقت والأنشطة بفاعلية","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
-      {"key":"q6","label":"أجاب عن الأسئلة بوضوح","type":"select","required":true,"options":["موافق","محايد","غير موا��ق","لا ينطبق"]}]},
+      {"key":"q6","label":"أجاب عن الأسئلة بوضوح","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]}]},
     {"title":"تعليقات اختيارية","fields":[
       {"key":"comments","label":"ملاحظات للمقدم","type":"textarea","help":"لا تظهر النصوص الحرة في ملخص الإدارة."}]}]}},
 
@@ -237,7 +237,7 @@ begin
   {"key":"work_review","title":"مراجعة عمل المعلم",
    "purpose":"ملاحظة وصفية على عمل من أعمال المعلم مع طلب استكمال عند الحاجة؛ العمل الأصلي يبقى دون تغيير.",
    "acceptance":"نوع العمل ومرجعه، وملاحظة، وقرار الاستكمال وموعده عند الحاجة؛ البنود الوصفية اختيارية ولا درجات.",
-   "note":"نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة.",
+   "note":"نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكور��.",
    "refs":[{"s":"etec","use":"مجال التعليم والتعلم","limits":"استرشادي؛ البنود صياغة داخلية."}],
    "spec":{"approve":"none","teacher":true,"create":["supervisor"],"steps":true,"sections":[
     {"title":"العمل","fields":[

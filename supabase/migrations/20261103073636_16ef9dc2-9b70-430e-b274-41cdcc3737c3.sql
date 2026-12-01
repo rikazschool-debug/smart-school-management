@@ -168,7 +168,7 @@ declare t support_tickets; mid uuid; mgr boolean; new_status text; begin
     select id into mid from support_messages where ticket_id=_ticket and author=auth.uid() and client_key=_client_key;
     if mid is not null then return mid; end if;
   end if;
-  if t.status in ('closed','cancelled') then raise exception 'التذكرة مغلقة؛ أعد فتحها أولًا'; end if;
+  if t.status in ('closed','cancelled') then raise exception 'التذكرة مغلقة؛ أعد ��تح��ا أولًا'; end if;
   if length(trim(coalesce(_body,''))) = 0 then raise exception 'اكتب الرد'; end if;
   mgr := support_manager(t) or t.assignee=auth.uid();
   insert into support_messages(ticket_id, author, body, client_key) values (_ticket, auth.uid(), left(trim(_body),8000), _client_key) returning id into mid;

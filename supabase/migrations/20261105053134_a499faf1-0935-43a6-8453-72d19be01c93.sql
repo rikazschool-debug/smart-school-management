@@ -327,7 +327,7 @@ begin
   if auth.uid() is null or not _hrs_org(_org,'hr_leave','settings') then raise exception 'غير مصرح'; end if;
   if not exists(select 1 from hr_leave_types where id=_type and org_id=_org) then raise exception 'غير موجود'; end if;
   if sch is not null and not exists(select 1 from schools where id=sch and org_id=_org) then raise exception 'المدرسة ليست في المؤسسة'; end if;
-  if f is null then raise exception 'تاري�� السريان مطلوب'; end if;
+  if f is null then raise exception 'تاريخ السريان مطلوب'; end if;
   if ub is null then raise exception 'حدد هل يُخصم النوع من رصيد'; end if;
   if cm is null or cm not in ('calendar','work') then raise exception 'حدد طريقة احتساب الأيام'; end if;
   if ub and ad is null then raise exception 'حدد الاستحقاق السنوي بالأيام'; end if;

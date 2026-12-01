@@ -39,7 +39,7 @@ try{
  const shape=(await q(db,admsShape)).hash;await db.exec(migration);
  check('repeat installation is a read-only no-op',(await q(db,admsShape)).hash===shape&&(await q(db,legacyHash)).hash===before);
  check('anonymous client cannot truncate a new table',await rejected(db,'SET ROLE anon;TRUNCATE public.adms_orgs;',/permission denied/i));await db.exec('RESET ROLE');
- check('unprivileged user cannot read the organization RPC',await rejected(db,"SET ROLE authenticated;SELECT adms_overview('"+org+"');",/غير ��صرح|forbidden/i));await db.exec('RESET ROLE');
+ check('unprivileged user cannot read the organization RPC',await rejected(db,"SET ROLE authenticated;SELECT adms_overview('"+org+"');",/غير مصرح|forbidden/i));await db.exec('RESET ROLE');
  await db.exec(`SET ROLE authenticated;SELECT set_config('request.jwt.claim.sub','${owner}',false);`);
  const overview=(await q(db,`SELECT adms_overview('${org}')v`)).v;
  check('existing owner can use the same overview RPC',overview.bound===true&&overview.processing_enabled===false);await db.exec('RESET ROLE');

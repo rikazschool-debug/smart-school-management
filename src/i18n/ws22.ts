@@ -876,7 +876,7 @@ const ar: Record<string, string> = {
   "ws22.pc.ui.8": "التالي",
   "ws22.pc.ui.9": "العودة",
   "ws22.pc.workspace.1": "لا مهام بانتظارك",
-  "ws22.pc.workspace.2": "ستظهر هنا العهد والفواتير التي تحتاج قرارك أو استكمالك.",
+  "ws22.pc.workspace.2": "ستظهر هنا العهد والفواتي�� التي تحتاج قرارك أو استكمالك.",
   "ws22.pc.workspace.3": "بانتظارك",
   "ws22.pc.workspace.4": "بانتظار تأكيد استلامك",
   "ws22.pc.workspace.5": "صُرف لك {amount} · {at}",

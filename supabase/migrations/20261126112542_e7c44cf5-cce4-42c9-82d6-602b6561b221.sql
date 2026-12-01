@@ -102,7 +102,7 @@ $x$  if _purpose = 'automation' then
   end if;
   if _purpose = 'resp' then
     org := coalesce(_org, school_org(_school));
-    if org is null or not is_org_owner(org) then raise exception 'تحديد المسؤ��لين لمدير النظام فقط' using errcode='42501'; end if;
+    if org is null or not is_org_owner(org) then raise exception 'تحديد المسؤولين لمدير النظام فقط' using errcode='42501'; end if;
     return query select m.user_id, m.school_id, m.role::text from memberships m join schools s on s.id=m.school_id and s.org_id=org and s.is_active
       where m.is_active and not coalesce(m.branch_suspended,false) and m.role not in ('student','guardian') and (_school is null or m.school_id=_school);
     return;

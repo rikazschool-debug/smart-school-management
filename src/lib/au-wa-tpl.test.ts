@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { auTplRow } from "./au-wa-tpl";
-const t = (o: Record<string, unknown>) => ({ status: "APPROVED", category: "UTILITY", body_original: "مرحبًا {{1}} المب��غ {{2}}", header: { type: "none" }, buttons: [], ...o });
+const t = (o: Record<string, unknown>) => ({ status: "APPROVED", category: "UTILITY", body_original: "مرحبًا {{1}} المبلغ {{2}}", header: { type: "none" }, buttons: [], ...o });
 describe("automation WhatsApp templates", () => {
   it("approved utility template is usable with its variables", () => {
     const r = auTplRow(t({ name: "payment_reminder_v1" }))!;
