@@ -4,7 +4,7 @@ begin
   o := d;
   d := replace(d, $a$      if c.status <> 'disbursed' then raise exception 'العهدة ليست مفتوحة'; end if;
       update pc_custodies set status='settling'$a$, $b$      if c.status <> 'disbursed' then raise exception 'العهدة ليست مفتوحة'; end if;
-      if exists(select 1 from pc_expenses where custody_id=c.id and status in ('draft','returned')) then raise exception 'ع��ى العهدة فواتير مسودة أو معادة لم تُرسل؛ أرسلها للمراجعة أو احذفها قبل طلب التسوية'; end if;
+      if exists(select 1 from pc_expenses where custody_id=c.id and status in ('draft','returned')) then raise exception 'على العهدة فواتير مسودة أو معادة لم تُرسل؛ أرسلها للمراجعة أو احذفها قبل طلب التسوية'; end if;
       update pc_custodies set status='settling'$b$);
   if d = o then raise exception 'patch 1 failed'; end if;
   o := d;

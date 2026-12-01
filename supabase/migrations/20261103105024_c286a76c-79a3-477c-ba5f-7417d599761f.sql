@@ -395,7 +395,7 @@ begin
     if r.status <> 'submitted' then raise exception 'الطلب ليس بانتظار القرار'; end if;
     if me in (r.created_by, holder) or me is not distinct from r.to_holder then raise exception 'لا يمكنك البت في طلب أنت مقدّمه أو صاحب العهدة فيه؛ يبقى بانتظار معتمد آخر'; end if;
     if not _pc_ok(r.org_id, me, 'approve', r.school_id, null, null) then raise exception 'لا تملك صلاحية الاعتماد لهذا الفرع' using errcode='42501'; end if;
-    if _action <> 'approve' and length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
+    if _action <> 'approve' and length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب ��طلوب'; end if;
     if _action = 'approve' then
       lim := _pc_limit(r.org_id, me);
       if lim is not null and r.kind in ('topup','purchase','adjust') and abs(r.amount) > lim then raise exception 'المبلغ يتجاوز حد اعتمادك (% ريال)', lim; end if;
@@ -423,7 +423,7 @@ begin
     if length(btrim(coalesce(_reason,''))) < 3 then raise exception '��لسبب مطلوب'; end if;
     nxt := 'rejected';
   elsif _action = 'cancel' then
-    if r.status not in ('draft','submitted','approved') then raise exception 'لا يُ��غى هذا الطلب'; end if;
+    if r.status not in ('draft','submitted','approved') then raise exception 'لا يُلغى هذا الطلب'; end if;
     if me <> r.created_by and not _pc_ok(r.org_id, me, 'cancel', r.school_id, null, null) then raise exception 'غير مصرح' using errcode='42501'; end if;
     if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
     if r.kind = 'settlement' and c.status = 'settling' then

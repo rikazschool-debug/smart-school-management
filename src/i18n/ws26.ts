@@ -641,7 +641,7 @@ const ar: Dict = {
   "ws26.guidance_referral_wizard.623": "يظهر الطلاب المسندون إليك فقط",
   "ws26.guidance_referral_wizard.624": "لا يوجد طالب مطابق ضمن طلابك",
   "ws26.guidance_referral_wizard.625": "لا يوجد طلاب مسندون إليك في هذا الفرع",
-  "ws26.guidance_referral_wizard.626": "غير م��كّن",
+  "ws26.guidance_referral_wizard.626": "غير مسكّن",
   "ws26.guidance_referral_wizard.627": "في الحالات العاجلة أو إذا كان الطالب في خطر، اتبع آلية المدرسة وأبلغ الإدارة والجهات المختصة فورًا؛ لا تكتفِ بهذه الإحالة.",
   "ws26.guidance_referral_wizard.628": "سبب الإحالة",
   "ws26.guidance_referral_wizard.629": "صف ما شاهدته أو سمعته فعلًا: متى وأين وكيف تكرر. مثال: تأخر عن الحصة الأولى 4 مرات خلال أسبوعين، ولا يُحضر أدواته.",

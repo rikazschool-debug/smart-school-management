@@ -6,7 +6,7 @@ R = str(F["run"])
 async def card_from_list(p, path, name, shot):
     await goto(p, path)
     await p.get_by_role("button", name=re.compile(name)).first.click()
-    await p.get_by_text("سجل الأ��داث").wait_for(timeout=15000); await p.wait_for_timeout(800)
+    await p.get_by_text("سجل الأحداث").wait_for(timeout=15000); await p.wait_for_timeout(800)
     dlg = p.locator("[role=dialog]", has_text="سجل الأحداث").last; t = await dlg.inner_text(); await p.screenshot(path=S + shot)
     over = await p.evaluate("document.documentElement.scrollWidth > window.innerWidth + 1")
     await p.keyboard.press("Escape"); await p.wait_for_timeout(500); return t, over

@@ -46,7 +46,7 @@ const pay = async (allocations: any[], key = crypto.randomUUID()) => owner.c.rpc
 must(await pay([{ obligation_id: o1, amount: 5000 }, { obligation_id: o2, amount: 3000 }]), "pay y0");
 // lower term-1 price after payment → term 1 now has a 1,000 credit
 must(await owner.c.rpc("sf_setup_save", { _school: S, _kind: "price", _p: { id: P0, term1: 4000, term2: 5000, status: "approved" } }), "lower price");
-const rp = await owner.c.rpc("sf_reprice_apply", { _price: P0, _mode: "selected", _students: [P], _reason: "اختبار رصيد دائن" });
+const rp = await owner.c.rpc("sf_reprice_apply", { _price: P0, _mode: "selected", _students: [P], _reason: "��ختبار رصيد دائن" });
 const b1: any = must(await owner.c.rpc("sf_get", { _student: P, _year: Y0 }), "get y0");
 const credit1 = N(b1.obligations.find((o: any) => o.id === o1)?.balance.credit);
 check("last year: 2,000 remaining on term 2, credit on term 1 after lowering the price", N(b1.summary.annual.remaining) === 2000 && credit1 === 1000, { rp: rp.error?.message, s: b1.summary.annual, credit1 });

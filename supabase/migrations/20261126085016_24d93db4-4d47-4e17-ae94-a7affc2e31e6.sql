@@ -22,7 +22,7 @@ insert into public.au_operators(code,label,types,arity) values ('not_in','ليس
 
 -- ===== six data-source events =====
 insert into public.au_events(code,label,recipients,section,area,source,source_kind,timing,sensitivity,dedupe,status,note,delivery) values
- ('ds.student_accounts','مصدر بيانات: حسابات الطلاب','{accountant,principal,owner,staff}','student_finance','school','sf_obligations + _sf_balance + sf_carries','scan','حسب جدولة القاعدة','sensitive','rule+student+year:term:kind (+تكرار)','wired','قراءة فقط عبر _sf_balance؛ لا تعديل أرصدة','scheduled_scan'),
+ ('ds.student_accounts','مص��ر بيانات: حسابات الطلاب','{accountant,principal,owner,staff}','student_finance','school','sf_obligations + _sf_balance + sf_carries','scan','حسب جدولة القاعدة','sensitive','rule+student+year:term:kind (+تكرار)','wired','قراءة فقط عبر _sf_balance؛ لا تعديل أرصدة','scheduled_scan'),
  ('ds.org_docs','مصدر بيانات: وثائق المجموعة والمدارس','{owner,principal,staff}','org_docs','shared','org_docs','scan','حسب جدولة القاعدة','normal','rule+doc+expires_on (+تكرار)','wired',null,'scheduled_scan'),
  ('ds.student_absence','مصدر بيانات: غياب الطلاب','{counselor,student_affairs,vice,principal,owner,staff}','attendance','school','attendance_days','scan','حسب جدولة القاعدة','sensitive','rule+student+range (+تكرار)','wired','تعريفات نظام الحضور: غياب = absent/in_school_absent، بعذر = excused','scheduled_scan'),
  ('ds.maintenance','مصدر بيانات: الصيانة (المباني والمركبات)','{handler,requester,principal,maint_officer,transport_officer,owner,staff}','maint_school','school','mt_requests','scan','حسب جدولة القاعدة','normal','rule+request+expected_done (+تكرار)','wired',null,'scheduled_scan'),
@@ -188,7 +188,7 @@ insert into public.au_sources(key,api_key,event_code,menu,sub,label,service,perm
   '[{"f":"note","why":"ملاحظات حرة"},{"f":"escalation_note","why":"مل��حظات حرة"}]','wired',null,1000),
  ('maintenance','building_maintenance','ds.maintenance','الصيانة','طلبات الصيانة','صيانة المباني والمركبات','mt_requests','{maint_school,maint_bus}','school','[{"to":"mt_categories"},{"to":"buses","via":"bus_id"}]',
   '[{"key":"repeat","label":"تكرار معالجة السجل نفسه","type":"choice","options":[{"v":"once","l":"مرة واحدة لكل موعد تنفيذ"},{"v":"daily","l":"مرة يوميًا كحد أقصى"},{"v":"weekly","l":"مرة أسبوعيًا كحد أقصى"},{"v":"monthly","l":"مرة شهريًا كحد أقصى"}],"default":"once"}]',
-  '[{"f":"est_cost/actual_cost","why":"مبالغ — لا أتمتة مالية"},{"f":"contact","why":"بيانات اتصا��"}]','wired',null,1000),
+  '[{"f":"est_cost/actual_cost","why":"مبالغ — لا أتمتة مالية"},{"f":"contact","why":"بيانات اتصال"}]','wired',null,1000),
  ('hr_docs',null,'ds.hr_docs','الموارد البشرية','الوثائق والعقود','وثائق وعقود الموظفين','hr_documents (النسخة المعتمدة) + hr_contracts','{hr_documents,hr_contracts}','school','[{"to":"hr_employees"},{"to":"hr_assignments","via":"التكليف الساري"},{"to":"manager","via":"hr_assignments.manager_id"}]',
   '[{"key":"record","label":"نوع السجل","type":"choice","options":[{"v":"all","l":"الوثائق والعقود"},{"v":"document","l":"وثائق الموظفين"},{"v":"contract","l":"العقود"}],"default":"all"},{"key":"repeat","label":"تكرار معالجة السجل نفسه","type":"choice","options":[{"v":"once","l":"مرة واحدة لكل تاريخ انتهاء"},{"v":"daily","l":"مرة يوميًا كحد أقصى"},{"v":"weekly","l":"مرة أسبوعيًا كحد أقصى"},{"v":"monthly","l":"مرة شهريًا كحد أقصى"}],"default":"once"}]',
   '[{"f":"الأنواع السرية","why":"hr_doc_types.confidential"},{"f":"national_id/phone/iban/salary","why":"بيانات شخصية ومالية"},{"f":"compensation","why":"الرواتب"}]','wired',null,1000),

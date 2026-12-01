@@ -105,7 +105,7 @@ export function MultiSectionAssign({ schoolId, canCreateCourses, canApprove = fa
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1"><Label htmlFor="ma-t">{isCourse ? "المعلم (اختياري)" : "المعلم *"}</Label>
               <select id="ma-t" className={sel} disabled={!canAssign} value={teacher} onChange={(e) => { setTeacher(e.target.value); setPicked(new Set()); }}>
-                <option value="">{isCourse ? "— بدون تكليف الآن —" : "— اختر المعلم —"}</option>{data.data?.teachers.map((t) => <option key={t["id"]} value={t["id"]}>{t["full_name"]}</option>)}
+                <option value="">{isCourse ? "— بدون تكليف الآن ��" : "— اختر المعلم —"}</option>{data.data?.teachers.map((t) => <option key={t["id"]} value={t["id"]}>{t["full_name"]}</option>)}
               </select></div>
             <div className="space-y-1"><Label htmlFor="ma-s">المقرر *</Label>
               <select id="ma-s" className={sel} value={subject} onChange={(e) => { setSubject(e.target.value); setPicked(new Set()); }}>
@@ -123,7 +123,7 @@ export function MultiSectionAssign({ schoolId, canCreateCourses, canApprove = fa
           </div>
           <div className="space-y-3">
             <div className="flex items-center justify-between"><Label>الشعب *</Label><span className="text-xs text-muted-foreground">المختار: {picked.size}</span></div>
-            {!subject ? <p className="text-sm text-muted-foreground">اختر المقرر ��ولًا لعرض الشعب.</p> : !groups.length ? <p className="text-sm text-muted-foreground">لا توجد شعب في هذه السنة.</p> : groups.map((g) => (
+            {!subject ? <p className="text-sm text-muted-foreground">اختر المقرر أولًا لعرض الشعب.</p> : !groups.length ? <p className="text-sm text-muted-foreground">لا توجد شعب في هذه السنة.</p> : groups.map((g) => (
               <fieldset key={g.label} className="rounded-lg border p-3">
                 <legend className="px-1 text-sm font-semibold">{g.label}</legend>
                 <div className="flex flex-wrap gap-2">

@@ -55,7 +55,7 @@ export function AcademicPresetPicker({ kind, org, school, onSelect }: {
   </section>;
 }
 
-/** «المرحلة الابتدائية» and «الابتدا��ية» are the same stage (matches server _academic_stage_key). */
+/** «المرحلة الابتدائية» and «الابتدائية» are the same stage (matches server _academic_stage_key). */
 export const stageKey = (n: unknown) => String(n ?? "").trim().replace(/^المرحلة\s+/, "");
 
 /** Grade name select: lists only the approved grades of the stage chosen in the same form. */

@@ -105,7 +105,7 @@ end $$;
 create or replace function public._hr_hs_place(_unit uuid, _emp uuid, _start date) returns uuid language plpgsql security definer set search_path=public as $$
 declare u hr_hs_units; pr hr_hs_properties; e hr_employees; occ int; last date; nid uuid;
 begin
-  select * into u from hr_hs_units where id=_unit for update; if not found then raise exception 'الوحدة غير موجودة'; end if;
+  select * into u from hr_hs_units where id=_unit for update; if not found then raise exception 'الوحدة غير موجو��ة'; end if;
   select * into pr from hr_hs_properties where id=u.property_id;
   if not _hr_hs_ok(pr.school_id,'manage') then raise exception 'غير مصرح'; end if;
   if not u.active or not pr.active then raise exception 'الوحدة أو العقار غير نشط'; end if;

@@ -34,7 +34,7 @@ async def main():
         await e.goto(B + "/app/my-employment?tab=attendance"); await e.wait_for_timeout(4000)
         check("4 employee phone: own shift shown", await e.get_by_text("صباحية من 07:00 إلى 14:00").count() >= 1)
         check("5 yesterday shows absent", await e.get_by_text("غائب").count() >= 1)
-        await e.get_by_label("اليوم", exact=True).fill(Y); await e.get_by_label("الوقت").fill("07:02"); await e.get_by_label("السبب").fill("نسيت البصمة")
+        await e.get_by_label("اليوم", exact=True).fill(Y); await e.get_by_label("الوقت").fill("07:02"); await e.get_by_label("السبب").fill("ن��يت البصمة")
         await e.get_by_role("button", name="إرسال").click(); await e.wait_for_timeout(2500)
         check("6 correction sent and pending", await e.get_by_text("قيد المراجعة").count() >= 1)
         await e.screenshot(path=SH + "2_emp_phone.png")

@@ -1,5 +1,5 @@
 import "./lib/user-pool.ts";
-// Group years approved per school: new years start «قيد التجهيز» in every school, approving makes it current for that school only and
+// Group years approved per school: new years start «قيد التجهيز�� in every school, approving makes it current for that school only and
 // closes its previous year, closed years cannot be re-approved, only the owner approves, and school kind/activity are owner-only.
 // Run: NODE_PATH=node_modules bun scripts/school-years-e2e.ts
 import { createClient } from "@supabase/supabase-js";

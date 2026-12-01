@@ -25,7 +25,7 @@
 - [ ] Deferred security review (owner decision Nov 30): evaluation-e2e #25 and pc-e2e #26 — platform admin acts as owner in every org (summary/finance reads)
 - [ ] Leaked-password protection — blocked: owner turns it on in the Supabase dashboard
 
-# Final closure assignment (28 Nov) — test only
+# Final closure assignment (28 Nov) �� test only
 - [x] Preview diagnosis: app loads locally desktop+mobile signed in; gray screen = Lovable frame during sandbox restart
 - [x] Shared academic fixture adapter; fixed: assignment-validity 9/9, classroom-room 42/42, comm-roles 33/33, family 24/24, homework2 25/25, vc 9/9, evt 75/75, phase4b 67/67
 - [x] Old tests re-run Nov 30: admin2 45/45, supervision 91/91, hw-closure 30/30, homework 37/37, lesson-att 40/40, evt-closure 43/43 (stale fixtures updated to approved rules; real fix: duty-conflict alert after publishing a timetable revision)

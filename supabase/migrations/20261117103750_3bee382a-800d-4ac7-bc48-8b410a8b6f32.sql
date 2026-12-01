@@ -9,7 +9,7 @@ begin
       'url','https://www.moe.gov.sa/media/uploads/93/93360b271632bd063826c5f17390a2e8ed522f89897b200fae1a6210523cbc51.pdf','checked_on','2026-11-17'),
     'etec', jsonb_build_object('kind','saudi','issuer','هيئة تقويم التعليم والتدريب','title','معايير التقويم والاعتماد المدرسي','version','لم يُتحقق من رقم الإصدار النافذ من الوثيقة الأصلية',
       'url','https://se.etec.gov.sa/','checked_on','2026-11-17'),
-    'lf', jsonb_build_object('kind','intl','issuer','Learning Forward','title','Standards for Professional Learning','version','الإصدار المعدّل — أبريل 2022',
+    'lf', jsonb_build_object('kind','intl','issuer','Learning Forward','title','Standards for Professional Learning','version','��لإصدار المعدّل — أبريل 2022',
       'url','https://standards.learningforward.org/standards-for-professional-learning/','checked_on','2026-11-17'));
 
   forms := $j$[
@@ -119,7 +119,7 @@ begin
            {"s":"moe","use":"التطوير المهني ضمن مهام الإشراف","limits":"صياغة داخلية."}],
    "spec":{"approve":"principal","create":["supervisor","principal"],"steps":true,"sections":[
     {"title":"البرنامج","fields":[
-      {"key":"title","label":"عنو��ن البرنامج","type":"text","required":true},
+      {"key":"title","label":"عنوان البرنامج","type":"text","required":true},
       {"key":"kind","label":"النوع","type":"select","required":true,"options":["ورشة","درس تطبيقي","تبادل زيارات","دورة","مجتمع تعلم","قراءة موجهة"]},
       {"key":"starts","label":"التاريخ","type":"date","required":true},
       {"key":"ends","label":"تاريخ الانتهاء","type":"date"},
@@ -242,7 +242,7 @@ begin
    "spec":{"approve":"none","teacher":true,"create":["supervisor"],"steps":true,"sections":[
     {"title":"العمل","fields":[
       {"key":"work_kind","label":"نوع العمل","type":"select","required":true,"options":["تحضير","ورقة عمل","اختبار","واجب","خطة علاجية","أخرى"]},
-      {"key":"work_ref","label":"مرجع العمل الأصلي","type":"text","required":true,"help":"رابط أو معرّف السجل الأصلي؛ لا يُنسخ."}]},
+      {"key":"work_ref","label":"مرجع العمل الأصلي","type":"text","required":true,"help":"رابط أو معرّف السجل ا��أصلي؛ لا يُنسخ."}]},
     {"title":"البنود الوصفية","fields":[
       {"key":"review","label":"جوانب العمل","type":"indicators","evidence":"optional",
        "levels":["يحتاج استكمالًا","مكتمل جزئيًا","مكتمل"],
