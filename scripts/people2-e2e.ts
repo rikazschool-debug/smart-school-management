@@ -69,7 +69,7 @@ try {
   check("principal B cannot add note to school A record", denied(await pB.c.rpc("pp_note_add", { _kind: "teacher", _id: T, _school: A, _body: "x" })));
   check("principal B adds note on same person's branch-B record", !(await pB.c.rpc("pp_note_add", { _kind: "teacher", _id: TB, _school: B, _body: "ملاحظة ب" })).error);
   const pbCard = (await pB.c.rpc("pp_card", { _kind: "teacher", _id: TB })).data as any;
-  check("principal B sees only branch-B notes", pbCard.notes.length === 1 && pbCard.notes[0].body === "م��اح��ة ب", pbCard.notes);
+  check("principal B sees only branch-B notes", pbCard.notes.length === 1 && pbCard.notes[0].body === "ملاحظة ب", pbCard.notes);
   const self = (await tUser.c.rpc("pp_card", { _kind: "teacher", _id: T }));
   check("the teacher never reads notes about themself", denied(self) || (self.data as any)?.notes === null);
   const deleg1 = (await deleg.c.rpc("pp_card", { _kind: "teacher", _id: T })).data as any;

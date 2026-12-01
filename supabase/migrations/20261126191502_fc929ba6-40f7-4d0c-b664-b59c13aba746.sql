@@ -22,7 +22,7 @@ insert into public.au_actions(code,label,enabled,side_effects,service,required,o
 on conflict (code) do update set enabled=true, readiness='ready', note=excluded.note, service=excluded.service;
 update public.au_actions set enabled=true, readiness='ready', service='au_msgs → WATI v3 messageTemplates/send (الخدمة القائمة)', dedupe='claim: قاعدة+سجل+مستلم (مستقل عن القناة والقالب)',
   note='قناة ضمن خطوة الإشعار؛ محاكاة فقط حتى الموافقة الصريحة على الإرسال الحقيقي', required='{template}' where code='whatsapp';
-update public.au_actions set note='غير جاهز: لا توجد خدمة بريد مفعّلة' where code='email';
+update public.au_actions set note='غير جاهز: ل�� توجد خدمة بريد مفعّلة' where code='email';
 
 create table if not exists public.au_wa_templates (
   name text primary key, category text, language text, status text, body text, header jsonb, buttons jsonb,

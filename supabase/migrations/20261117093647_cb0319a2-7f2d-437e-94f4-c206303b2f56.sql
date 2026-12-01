@@ -85,7 +85,7 @@ declare r sv5_resources; org uuid; sch uuid; nid uuid; k text:=_p->>'kind'; t te
   if r.status<>'draft' or r.created_by<>auth.uid() then raise exception 'تُعدّل المسودة من كاتبها فقط قبل إرسالها'; end if; org:=r.org_id; sch:=r.school_id; end if;
  if not private._sv5_res_writer(org,sch) then raise exception 'لا تملك صلاحية كتابة موارد في هذا النطاق'; end if;
  if k not in ('bulletin','guide','strategy','assessment_tool','template','training') then raise exception 'اختر نوع المورد'; end if;
- if length(t)<3 or length(t)>200 then raise exception 'اكتب عنوانًا من 3 إلى 200 حرف'; end if;
+ if length(t)<3 or length(t)>200 then raise exception 'اكتب عنوانًا من 3 إ��ى 200 حرف'; end if;
  if length(coalesce(_p->>'body',''))>20000 or length(coalesce(_p->>'summary',''))>1000 then raise exception 'النص أطول من المسموح'; end if;
  if concat_ws(' ',t,_p->>'summary') ~ '(معتمد|اعتماد) (رسمي|رسميًا|من الوزارة)' then raise exception 'لا يوصف المحتوى الداخلي بأنه معتمد رسميًا'; end if;
  if _id is null then nid:=gen_random_uuid();

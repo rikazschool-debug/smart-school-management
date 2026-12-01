@@ -144,7 +144,7 @@ begin
     where s.timetable_id=new.timetable_id and s.day=new.day and s.period_id=new.period_id and s.id<>new.id
       and (s.teacher_id=new.teacher_id or s.section_id=new.section_id or (new.room_id is not null and s.room_id=new.room_id)) limit 1;
   if c.id is not null then
-    raise exception '��عارض (%) يوم % في %: % — % — شعبة %',
+    raise exception 'تعارض (%) يوم % في %: % — % — شعبة %',
       case when c.teacher_id=new.teacher_id then 'المعلم' when c.section_id=new.section_id then 'الشعبة' else 'القاعة' end,
       dn[new.day+1], per.name, c.tn, c.subn, c.secn;
   end if;

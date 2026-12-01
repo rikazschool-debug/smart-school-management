@@ -107,7 +107,7 @@ export function MultiSectionAssign({ schoolId, canCreateCourses, canApprove = fa
               <select id="ma-t" className={sel} disabled={!canAssign} value={teacher} onChange={(e) => { setTeacher(e.target.value); setPicked(new Set()); }}>
                 <option value="">{isCourse ? "— بدون تكليف الآن —" : "— اختر المعلم —"}</option>{data.data?.teachers.map((t) => <option key={t["id"]} value={t["id"]}>{t["full_name"]}</option>)}
               </select></div>
-            <div className="space-y-1"><Label htmlFor="ma-s">المقرر *</Label>
+            <div className="space-y-1"><Label htmlFor="ma-s">ا��مقرر *</Label>
               <select id="ma-s" className={sel} value={subject} onChange={(e) => { setSubject(e.target.value); setPicked(new Set()); }}>
                 <option value="">— اختر المقرر —</option>{data.data?.subjects.map((t) => <option key={t["id"]} value={t["id"]}>{t["name"]}</option>)}
               </select></div>

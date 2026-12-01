@@ -37,7 +37,7 @@ export function WorkToday({ schoolId }: { schoolId: string }) {
   const items: Item[] = [
     { n: d.child_absent ?? 0, label: tw("غياب أو تأخر لأبنائي اليوم"), to: "/app/attendance", icon: UserX, urgent: true },
     { n: d.hw_to_grade ?? 0, label: tw("تسليم واجب أو اختبار بانتظار تصحيحي"), to: "/app/homework", icon: BookOpenCheck },
-    { n: d.hw_due ?? 0, label: tw("واجب يستحق خلال 3 أيام ولم أسلّمه"), to: "/app/homework", icon: BookOpenCheck, urgent: true },
+    { n: d.hw_due ?? 0, label: tw("واجب يستحق خلال 3 أي��م ولم أسلّمه"), to: "/app/homework", icon: BookOpenCheck, urgent: true },
     { n: d.tasks_overdue, label: tw("تكليف متأخر"), to: "/app/admin", icon: ClipboardCheck, urgent: true },
     { n: d.tasks, label: tw("تكليف مفتوح لي"), to: "/app/admin", icon: ClipboardCheck },
     { n: d.requests_handle, label: tw("طلب إداري أعالجه"), to: "/app/admin", icon: Inbox },

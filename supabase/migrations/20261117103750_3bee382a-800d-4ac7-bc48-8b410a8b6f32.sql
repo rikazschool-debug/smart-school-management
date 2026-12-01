@@ -5,7 +5,7 @@ do $mig$
 declare v1 sv_forms; f jsonb; r jsonb; refs jsonb; srcs jsonb; forms jsonb;
 begin
   srcs := jsonb_build_object(
-    'moe', jsonb_build_object('kind','saudi','issuer','وزارة التعليم','title','النموذج الإشرافي في ض��ء تمكين المدرسة','version','الإصدار الثاني 1446هـ',
+    'moe', jsonb_build_object('kind','saudi','issuer','وزارة التعليم','title','النموذج الإشرافي في ضوء تمكين المدرسة','version','الإصدار الثاني 1446هـ',
       'url','https://www.moe.gov.sa/media/uploads/93/93360b271632bd063826c5f17390a2e8ed522f89897b200fae1a6210523cbc51.pdf','checked_on','2026-11-17'),
     'etec', jsonb_build_object('kind','saudi','issuer','هيئة تقويم التعليم والتدريب','title','معايير التقويم والاعتماد المدرسي','version','لم يُتحقق من رقم الإصدار النافذ من الوثيقة الأصلية',
       'url','https://se.etec.gov.sa/','checked_on','2026-11-17'),
@@ -260,7 +260,7 @@ begin
       {"key":"sup_notes","label":"ملاحظات داخلية للمشرف","type":"textarea","private":true,"help":"لا تظهر في نسخة المعلم ولا في طباعته."}]}]}},
 
   {"key":"portfolio","title":"ملخص ملف إنجاز المعلم",
-   "purpose":"ملخص يجمع روابط لسجلات المعلم النهائية دون نسخها ودون حكم على الجودة، مع تأمل المعلم.",
+   "purpose":"ملخص يجمع روابط لسجلات المعلم النهائية دون نسخها ودون حكم على ا��جودة، مع تأمل المعلم.",
    "acceptance":"كل بند رابط لسجل أصلي يفتح بقاعدة قراءته؛ لا نسخ للملفات ولا تقدير.",
    "note":"نموذج داخلي من إعداد ركاز.",
    "refs":[],

@@ -21,7 +21,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
   {"title":"الشاهد","fields":[{"key":"evidence_state","label":"الشاهد","type":"select","required":true,"options":["يوجد دليل","لا يوجد دليل"],"help":"غياب الدليل ليس ضعفًا في الأداء"},{"key":"evidence","label":"وصف الدليل أو رابطه","type":"textarea","required":true,"when":{"field":"evidence_state","eq":"يوجد دليل"}}]},
   {"title":"الأثر","fields":[{"key":"impact","label":"تحقق الأثر","type":"select","required":true,"options":["لم يُقس بعد","لم يتحقق","تحقق جزئيًا","تحقق"]},{"key":"impact_note","label":"ملاحظة الأثر","type":"textarea"}]}]}',
  '{"create":"المسؤول عن الإجراء (المشرف أو المدير)","review":"المشرف","approve":"المدير","view":"كاتب الخطة","export":"المدير"}',
- 'يُعرض الإنجاز والأثر منفصلين، و��ُطلب سبب التأخر عند التأخر','سجل متابعة'),
+ 'يُعرض الإنجاز والأثر منفصلين، ويُطلب سبب التأخر عند التأخر','سجل متابعة'),
 ('support_visit','زيارة الدعم الصفي','ملاحظة وصفية لممارسات التدريس وتقديم تغذية راجعة وتوصيات قابلة للمتابعة','observation',false,
  jsonb_build_object('teacher',true,'ack',true,'create',jsonb_build_array('supervisor'),'approve','principal','autofill',jsonb_build_array('الفرع','المعلم','المشرف'),'sections',jsonb_build_array(
   jsonb_build_object('title','الموعد','fields',jsonb_build_array(jsonb_build_object('key','scheduled_at','label','الموعد المجدول','type','datetime','required',true),jsonb_build_object('key','actual_at','label','الوقت الفعلي للزيارة','type','datetime','required',true),jsonb_build_object('key','lesson','label','الدرس أو الحصة','type','text','required',true),jsonb_build_object('key','visit_kind','label','نوع الزيارة','type','select','required',true,'options',jsonb_build_array('مجدولة','بطلب المعلم','متابعة')))),
@@ -66,7 +66,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  'لا ينتج رقمًا إجماليًا','آراء المشاركين'),
 ('trainer_eval','تقييم المدرب','رأي في أداء مقدم البرنامج منفصل عن تقييم البرنامج','trainer_eval',false,
  '{"create":["supervisor","principal","teacher"],"approve":"none","sections":[
-  {"title":"التقييم","fields":[{"key":"program_ref","label":"البرنامج","type":"text","required":true},{"key":"trainer","label":"المدرب","type":"text","required":true},{"key":"q1","label":"وضوح العرض","type":"select","required":true,"options":["موافق","محايد","غير موافق"]},{"key":"q2","label":"التفاعل مع المشاركين","type":"select","required":true,"options":["موافق","محايد","غير موافق"]},{"key":"comments","label":"ملاحظات","type":"textarea"}]}]}',
+  {"title":"التقييم","fields":[{"key":"program_ref","label":"البرنامج","type":"text","required":true},{"key":"trainer","label":"المدرب","type":"text","required":true},{"key":"q1","label":"وضوح العرض","type":"select","required":true,"options":["موافق","محايد","غير موافق"]},{"key":"q2","label":"التفاعل مع ��لمشاركين","type":"select","required":true,"options":["موافق","محايد","غير موافق"]},{"key":"comments","label":"ملاحظات","type":"textarea"}]}]}',
  '{"create":"المشاركون أو المشرف","approve":"لا يوجد","view":"المشرف والمدير"}',
  'منفصل عن تقييم البرنامج','آراء في المدرب'),
 ('learning_impact','قياس التعلم والتطبيق والأثر','قياس ما تعلّمه المشارك ومتابعة تطبيقه وأثره','impact',false,

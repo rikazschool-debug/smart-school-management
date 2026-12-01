@@ -484,7 +484,7 @@ begin
       end if;
     end loop;
     if basic is null then
-      insert into hr_pay_lines(run_id,org_id,employee_id,status,exclude_reason,notes) values(_run,r.org_id,e.id,'excluded','لا ��وج�� أجر أساسي شهري في العقد الساري',notes);
+      insert into hr_pay_lines(run_id,org_id,employee_id,status,exclude_reason,notes) values(_run,r.org_id,e.id,'excluded','لا يوجد أجر أساسي شهري في العقد الساري',notes);
       continue;
     end if;
     cend := coalesce(c.ended_on, c.end_date);

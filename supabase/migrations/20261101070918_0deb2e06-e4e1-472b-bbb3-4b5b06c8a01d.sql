@@ -686,7 +686,7 @@ create or replace function public.correct_result(_sub uuid, _score numeric, _cri
 declare g record; h record; sc numeric; nr int; begin
   select * into g from homework_grades where submission_id=_sub for update;
   select * into h from homework where id=g.homework_id;
-  if g is null or not is_course_teacher(h.course_id) then raise exception 'غير مص��ح'; end if;
+  if g is null or not is_course_teacher(h.course_id) then raise exception 'غير مصرح'; end if;
   if g.published_at is null then raise exception 'النتيجة غير منشورة؛ عدّلها مباشرة'; end if;
   if coalesce(btrim(_reason),'')='' then raise exception 'اذكر سبب تعديل النتيجة المنشورة'; end if;
   if g.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا التصحيح في جلسة أخرى؛ أعد تحميل الصفحة'; end if;
