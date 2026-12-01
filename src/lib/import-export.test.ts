@@ -22,7 +22,7 @@ describe("export cells", () => {
 });
 
 describe("readSheet", () => {
-  const mk = (cells: Record<string, XLSX.CellObject>) => { const ws: XLSX.WorkSheet = { A1: { t: "s", v: "الاسم الكامل" }, B1: { t: "s", v: "رقم الهوية" }, ...cells, "!ref": "A1:B3" }; return toBuf(ws); };
+  const mk = (cells: Record<string, XLSX.CellObject>) => { const ws: XLSX.WorkSheet = { A1: { t: "s", v: "الاسم الك��مل" }, B1: { t: "s", v: "رقم الهوية" }, ...cells, "!ref": "A1:B3" }; return toBuf(ws); };
   it("reports a formula with a cached value (row + column)", () => {
     const r = readSheet(mk({ A2: { t: "s", v: "x", f: 'HYPERLINK("http://e")' } }));
     expect(r.formulas).toEqual(["السطر 2، عمود «الاسم الكامل»"]);

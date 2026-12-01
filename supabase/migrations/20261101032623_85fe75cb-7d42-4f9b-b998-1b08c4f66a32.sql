@@ -411,7 +411,7 @@ language sql stable security definer set search_path=public as $$
       (select string_agg(p.full_name, '، ') from conversation_members o join profiles p on p.id=o.user_id where o.conversation_id=c.id and o.user_id<>auth.uid()), 'محادثة') end,
     c.school_id, s.name,
     (select st.full_name from students st where st.id=c.student_id),
-    case when c.kind='family' then case when c.staff_user_id=auth.uid() then 'ولي الأمر' else case c.staff_kind when 'teacher' then 'المعلم' else 'الإدارة' end end else null end,
+    case when c.kind='family' then case when c.staff_user_id=auth.uid() then 'ولي الأمر' else case c.staff_kind when 'teacher' then 'المعلم' else '��لإدارة' end end else null end,
     (select case when x.deleted_at is not null then 'رسالة محذوفة' when x.body='' then '📎 مرفق' else left(x.body, 80) end from messages x where x.conversation_id=c.id and x.created_at>=m.visible_from order by x.seq desc limit 1),
     coalesce(c.last_message_at, c.created_at), c.last_seq,
     (select count(*) from messages x where x.conversation_id=c.id and x.seq>m.last_read_seq and x.sender_id<>auth.uid() and x.deleted_at is null and x.created_at>=m.visible_from),
@@ -688,7 +688,7 @@ create or replace function public.report_message(_message uuid, _reason text, _f
 declare m record; c record; rid uuid; u uuid; begin
   select * into m from messages where id=_message;
   if m is null or not can_read_conv_at(m.conversation_id, m.created_at) then raise exception 'غير مصرح'; end if;
-  if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اذكر سبب البل��غ'; end if;
+  if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اذكر سبب البلاغ'; end if;
   if _file is not null and not exists(select 1 from files f where f.id=_file and f.source_type='message' and f.source_id=_message) then raise exception 'المرفق لا يتبع الرسالة'; end if;
   select * into c from conversations where id=m.conversation_id;
   insert into message_reports(org_id, school_id, message_id, file_id, reason) values (c.org_id, c.school_id, _message, _file, left(btrim(_reason), 500))
@@ -769,7 +769,7 @@ create or replace function public.publish_circular(_id uuid) returns integer lan
 declare c record; n int; u uuid; begin
   select * into c from circulars where id=_id for update;
   if c is null or not can_manage_school(c.school_id) then raise exception 'غير مصرح'; end if;
-  if c.status<>'draft' then raise exception 'التعميم منشور مسبقًا'; end if;
+  if c.status<>'draft' then raise exception 'التع��يم منشور مسبقًا'; end if;
   insert into circular_recipients(circular_id, user_id, first_version, ack_required_version)
     select _id, a, 1, case when c.requires_ack then 1 else null end from _circular_audience(c.school_id, c.audience) a on conflict do nothing;
   get diagnostics n = row_count;

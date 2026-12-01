@@ -73,7 +73,7 @@ const nf = new Intl.NumberFormat("ar-SA");
 export function lastSeenText(iso: string | null, now = Date.now()): string {
   if (!iso) return "آخر ظهور غير متاح";
   const d = new Date(iso), s = Math.max(0, Math.round((now - d.getTime()) / 1000));
-  if (s < 60) return "آ��ر ظهور منذ لحظات";
+  if (s < 60) return "آخر ظهور منذ لحظات";
   const m = Math.round(s / 60);
   if (m < 60) return `آخر ظهور منذ ${m === 1 ? "دقيقة" : m === 2 ? "دقيقتين" : `${nf.format(m)} ${m <= 10 ? "دقائق" : "دقيقة"}`}`;
   const h = Math.round(m / 60);

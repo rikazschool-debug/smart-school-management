@@ -81,7 +81,7 @@ try {
   // disburse
   const noProof = await dis.c.rpc("pc_disburse", { _id: C1, _rev: g.rev, _method: "cash", _external_ref: null, _file: null, _doc_date: today, _note: null, _key: k() });
   const holderFile = await off.c.rpc("create_pc_file", { _entity: "custody", _id: C1, _name: "x.pdf", _mime: "application/pdf", _size: 1000 });
-  const f = await dis.c.rpc("create_pc_file", { _entity: "custody", _id: C1, _name: "إيصال.pdf", _mime: "application/pdf", _size: 1000 });
+  const f = await dis.c.rpc("create_pc_file", { _entity: "custody", _id: C1, _name: "إي��ال.pdf", _mime: "application/pdf", _size: 1000 });
   const fid = (f.data as any[])[0].id;
   const key = k();
   const d1 = await dis.c.rpc("pc_disburse", { _id: C1, _rev: g.rev, _method: "transfer", _external_ref: "TRX-1", _file: fid, _doc_date: today, _note: "تحويل", _key: key });

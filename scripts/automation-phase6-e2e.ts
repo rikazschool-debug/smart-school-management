@@ -150,7 +150,7 @@ try {
   await prA.c.rpc("au_rule_validate", { _id: R2 }); await prA.c.rpc("au_rule_simulate", { _id: R2 }); await prA.c.rpc("au_rule_submit", { _id: R2 });
   check("teacher reviewer passes it on", (await tA.c.rpc("au_rule_decide", { _id: R2, _decision: "pass", _note: "مراجعة سليمة" })).data === "pending_approval");
   check("reject requires a reason", denied(await viceA.c.rpc("au_rule_decide", { _id: R2, _decision: "reject", _note: null })));
-  check("vice rejects with a reason", (await viceA.c.rpc("au_rule_decide", { _id: R2, _decision: "reject", _note: "لا حاجة ل��ا" })).data === "rejected");
+  check("vice rejects with a reason", (await viceA.c.rpc("au_rule_decide", { _id: R2, _decision: "reject", _note: "لا حاجة لها" })).data === "rejected");
   check("rejected rule cannot be approved", denied(await viceA.c.rpc("au_rule_approve", { _id: R2 })));
 
   // ---------- 7. high risk: system manager only ----------

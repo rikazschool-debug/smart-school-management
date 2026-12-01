@@ -630,7 +630,7 @@ create or replace function public.pc_request_list(_org uuid, _kind text, _status
 language plpgsql stable security definer set search_path=public as $$
 declare me uuid := auth.uid(); q text := nullif(btrim(coalesce(_q,'')),''); rows jsonb; n bigint;
 begin
-  if not section_enabled(_org, 'finance') then raise exception 'القسم غير مفعّل' using errcode='42501'; end if;
+  if not section_enabled(_org, 'finance') then raise exception 'القسم غير م��عّ��' using errcode='42501'; end if;
   if perm_scope(_org, me, 'procurement', 'view') is null and not exists(select 1 from pc_requests where org_id=_org and to_holder=me) then raise exception 'غير مصرح' using errcode='42501'; end if;
   if coalesce(_limit,50) > 200 and perm_scope(_org, me, 'procurement', 'export') is null then raise exception 'التصدير غير مصرح' using errcode='42501'; end if;
   with v as (select r.* from pc_requests r left join pc_custodies c on c.id=r.custody_id where r.org_id=_org

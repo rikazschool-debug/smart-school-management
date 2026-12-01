@@ -267,7 +267,7 @@ begin
    "spec":{"approve":"none","teacher":true,"create":["teacher","supervisor"],"sections":[
     {"title":"البنود","fields":[
       {"key":"period","label":"الفترة","type":"text"},
-      {"key":"items","label":"روابط السجلات الأصلية","type":"list","required":true,"help":"سجلات نهائية فقط (زيارة معتمدة، حضور برنامج، خطة معتمدة، إجراء منجز)."},
+      {"key":"items","label":"روابط السجلات الأصلية","type":"list","required":true,"help":"سجلات نهائية فقط (زيارة معتمدة، حضور برنامج�� خطة معتمدة، إجراء منجز)."},
       {"key":"teacher_note","label":"ملاحظة المعلم","type":"textarea"}]},
     {"title":"التأمل","fields":[
       {"key":"reflection","label":"ما الذي تعلمته وطبقته؟","type":"textarea"},

@@ -81,7 +81,7 @@ try {
   check("both roles on one account", pa.length === 2, pa);
 
   // existing account: add another role, password unchanged
-  const e = await provision(owner.id, org!, { uid: a.uid!, base: "teacher", schools: [S], roles: [{ role_id: R("م��ؤول صيانة مدارس"), school_ids: null, limit: null }] });
+  const e = await provision(owner.id, org!, { uid: a.uid!, base: "teacher", schools: [S], roles: [{ role_id: R("مسؤول صيانة مدارس"), school_ids: null, limit: null }] });
   check("existing account linked without duplicate", !e.error && (await admin.from("memberships").select("id").eq("user_id", a.uid!)).data!.length === 1, e.error);
   const s2 = await client().auth.signInWithPassword({ email: `${uname}@${D}`, password: NEW_PW });
   check("existing password unchanged after adding roles", !s2.error, s2.error);

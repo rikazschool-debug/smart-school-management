@@ -217,7 +217,7 @@ begin
   if k.id is null or k.status = 'revoked' then raise exception 'اختر مفتاحًا فعّالًا'; end if;
   if not _api_url_ok(_p->>'url') then raise exception 'الرابط يجب أن يكون https باسم نطاق عام دون منفذ أو عنوان IP أو بيانات دخول'; end if;
   ev := array(select distinct e from jsonb_array_elements_text(coalesce(_p->'events', '[]')) e);
-  if cardinality(ev) = 0 then raise exception 'اختر حدث��ا واحدًا على الأقل'; end if;
+  if cardinality(ev) = 0 then raise exception 'اختر حدثًا واحدًا على الأقل'; end if;
   foreach x in array ev loop
     res := _api_event_res(x);
     if res is null then raise exception 'حدث غير معروف: %', x; end if;

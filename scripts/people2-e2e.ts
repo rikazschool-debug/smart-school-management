@@ -51,7 +51,7 @@ try {
   check("…a different typed name saves as a separate person", !e3.error, e3.error);
   await admin.from("guardians").update({ display_name: "أبو خالد" }).eq("id", g2.data!.id);
   check("renaming one does not change the unlinked same-ID record", (await admin.from("hr_employees").select("display_name").eq("id", e3.data!.id).single()).data!.display_name === "فيصل العنزي (موظف)");
-  const twin2 = await admin.from("teachers").insert({ school_id: B, full_name: "ماجد علي القحطا��ي" }).select("display_name").single();
+  const twin2 = await admin.from("teachers").insert({ school_id: B, full_name: "ماجد علي القحطاني" }).select("display_name").single();
   check("identical official names, different people → automatic variant", twin2.data?.display_name === "ماجد القحطاني 2", twin2.data);
 
   // ---------- card

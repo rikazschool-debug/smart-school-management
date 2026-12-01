@@ -8,7 +8,7 @@
 
 ## 0. الخلاصة التنفيذية
 
-- ركاز يملك اليوم **13 مهمة ��جدولة** في `pg_cron` و**نحو 35 دالة إشعار/تنبيه** متفرقة لكل قسم، وجميعها تكتب في جدول واحد `notifications` عبر `_notify` مع منع تكرار بمفتاح `(user_id, dedupe_key)`.
+- ركاز يملك اليوم **13 مهمة مجدولة** في `pg_cron` و**نحو 35 دالة إشعار/تنبيه** متفرقة لكل قسم، وجميعها تكتب في جدول واحد `notifications` عبر `_notify` مع منع تكرار بمفتاح `(user_id, dedupe_key)`.
 - لا يوجد محرك قواعد عام. الأتمتة الحالية **مُبرمجة داخل كل قسم** (hard-coded) وتعمل بشكل سليم؛ يجب **عدم استبدالها أو تكرارها**.
 - يوجد بالفعل نمطان صالحان لإعادة الاستخدام: **Outbox** (`acct_outbox`, `evt_outbox`, `sf_outbox`, `api_deliveries`) و**Triggers تُدرج في قائمة انتظار** (`_api_emit_trg` على 6 جداول).
 - البنية المقترحة: **محرك داخل Postgres بالكامل** (SQL + SECURITY DEFINER) بدون خدمات خارجية: Outbox للأحداث ← طابور تنفيذ بـ `FOR UPDATE SKIP LOCKED` ← إجراءات داخلية مسجلة في دليل مغلق (Action Registry) تستدعي RPCs القائمة فقط.
@@ -145,7 +145,7 @@
 | القبول والتسجيل | `ad_events`, `ad_applications` | حالة الطلب، مدة الانتظار | إشعار مسؤول القبول | القبول/الرفض | إنشاء طالب أو حساب | `ad_alerts_tick`, `_ad_notify` |
 | الفعاليات | `evt_log`, `evt_applications` | — | إشعار المنظم | الموافقة على المشارك | إرسال واتساب | `evt_outbox` |
 | التعاميم والإشعارات المركزية | `bc_notices`, `circular_*` | عدم الإقرار | تذكير إقرار داخلي | النشر | النشر التلقائي | `remind_circular_ack` |
-| خدمة العملاء والم��ادثات | `support_events`, `wa_webhook_events` | SLA | تصعيد داخلي | — | رسالة واتساب جديدة | `support_sla_tick`, `cs_auto_rules` |
+| خدمة العملاء والمحادثات | `support_events`, `wa_webhook_events` | SLA | تصعيد داخلي | — | رسالة واتساب جديدة | `support_sla_tick`, `cs_auto_rules` |
 | زيارات أولياء الأمور/التقييم | `gv_events`, `cv_events`, `ev_*` | — | إشعار | — | كشف تقييم فردي | `gv_expire_due`, `ev_monthly_tick` |
 | الجداول والاحتياط | `substitutions` RPCs | غياب معلم | إشعار الوكيل | تعيين البديل | تعديل الجدول | `record_absence/assign_substitute` |
 | الملفات | `files` | — | — | — | حذف ملفات | `run_file_cleanup` |

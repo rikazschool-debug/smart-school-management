@@ -43,7 +43,7 @@ async def main():
         await p.fill("#hr-full_name", "خالد بن سعد الحربي")
         check("display name auto = first + last", await p.input_value("#hr-display_name") == "خالد الحربي", await p.input_value("#hr-display_name"))
         await p.select_option("#hr-gender", "male"); await p.fill("#hr-birth_date", "1990-05-01")
-        await p.select_option("#hr-nationality", "سعودي"); await p.select_option("#hp-marital_status", "متزوج"); await p.select_option("#hp-religion", "مس��م"); await p.fill("#hp-address", "الرياض - النرجس")
+        await p.select_option("#hr-nationality", "سعودي"); await p.select_option("#hp-marital_status", "متزوج"); await p.select_option("#hp-religion", "مسلم"); await p.fill("#hp-address", "الرياض - النرجس")
         await p.screenshot(path=SH + "tabs1.png")
         # 2 docs
         await tab(p, 1)
@@ -72,7 +72,7 @@ async def main():
         check("intermediary fields frozen without «وسيط»", await p.locator("#hp-mid_name").is_disabled() and await p.locator("#hp-mid_iban").is_disabled())
         await p.select_option("#hp-pay_method", "وسيط"); await p.wait_for_timeout(200)
         check("intermediary fields open for «وسيط»", await p.locator("#hp-mid_name").is_enabled() and await p.locator("#hp-mid_id").is_enabled())
-        await p.fill("#hp-mid_name", "سعد الوسيط"); await p.fill("#hp-bank_name", "الراجحي")
+        await p.fill("#hp-mid_name", "��عد الوسيط"); await p.fill("#hp-bank_name", "الراجحي")
         await p.screenshot(path=SH + "tabs6.png")
         # 7 account: new login, no role yet
         await tab(p, 6)
