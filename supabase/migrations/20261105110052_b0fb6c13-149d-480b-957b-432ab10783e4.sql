@@ -490,7 +490,7 @@ begin
     cend := coalesce(c.ended_on, c.end_date);
     if (c.start_date > ms or (cend is not null and cend < me) or (e.hire_date is not null and e.hire_date > ms) or (e.end_date is not null and e.end_date < me))
        and not (res.mode is not distinct from 'confirm') then
-      blk := blk || jsonb_build_array(jsonb_build_object('code','partial','msg','شهر جزئي (بداية أو نهاية العقد/الخدمة داخل الشهر): لا يوجد احتساب جزئي معتمد؛ أكّد البنود كما هي أو ��ستبعد الموظف أو أضف قرارًا'));
+      blk := blk || jsonb_build_array(jsonb_build_object('code','partial','msg','شهر جزئي (بداية أو نهاية العقد/الخدمة داخل الشهر): لا يوجد احتساب جزئي معتمد؛ أكّد البنود كما هي أو استبعد الموظف أو أضف قرارًا'));
     end if;
     for d in select x.*, i.name item from hr_decisions x join hr_pay_items i on i.id=x.item_id where x.employee_id=e.id and x.status='approved'
         and ((x.mode='once' and x.from_month=ms) or (x.mode='monthly' and x.from_month<=ms and (x.to_month is null or x.to_month>=ms))) order by x.created_at loop

@@ -57,7 +57,7 @@ begin
   select array_agg(distinct x) into by_ph from (
     select user_id x from hr_employees where _idl_phone(phone)=ph and user_id is not null
     union select user_id from teachers where _idl_phone(phone)=ph and user_id is not null) q;
-  if coalesce(array_length(by_id,1),0) > 1 then return jsonb_build_object('action','review','why','الهوية مرتبطة بأكثر من حساب'); end if;
+  if coalesce(array_length(by_id,1),0) > 1 then return jsonb_build_object('action','review','why','اله��ية مرتبطة بأكثر من حساب'); end if;
   if by_id is not null and by_ph is not null and not (by_ph <@ by_id) then return jsonb_build_object('action','review','why','الهوية والجوال يخصان حسابين مختلفين'); end if;
   if by_id is null and by_ph is not null then return jsonb_build_object('action','review','why','الجوال مسجّل لحساب شخص آخر'); end if;
   if by_id is null then return jsonb_build_object('action','create'); end if;

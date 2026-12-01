@@ -137,7 +137,7 @@ begin
   if new.room_id is not null and (select school_id from rooms where id=new.room_id) <> tt.school_id then raise exception 'القاعة لا تتبع المدرسة'; end if;
   d := coalesce(tt.effective_from, current_date);
   if not exists(select 1 from teacher_assignments a where a.course_id=new.course_id and a.teacher_id=new.teacher_id and a.status='approved' and a.start_date<=d and (a.end_date is null or a.end_date>=d)) then
-    raise exception 'المع��م غير مكلف بهذا المقرر في تاريخ %', d; end if;
+    raise exception 'المعلم غير مكلف بهذا المقرر في تاريخ %', d; end if;
   if exists(select 1 from teacher_unavailability u where u.teacher_id=new.teacher_id and u.day=new.day and u.period_id=new.period_id) then
     raise exception 'المعلم غير متاح يوم % في %', dn[new.day+1], per.name; end if;
   select s.*, te.full_name tn, sec.name secn, sub.name subn into c from timetable_slots s join teachers te on te.id=s.teacher_id join sections sec on sec.id=s.section_id join courses cc on cc.id=s.course_id join subjects sub on sub.id=cc.subject_id

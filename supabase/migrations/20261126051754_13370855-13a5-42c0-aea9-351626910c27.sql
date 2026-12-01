@@ -70,7 +70,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('att.student.repeated','تكرار الغياب أو التأخر',array['counselor','principal'],'attendance','school','attendance_days','scan','يومي','sensitive','student+week',null,'registered','فرصة جديدة'),
  ('beh.violation.recorded','تسجيل مخالفة سلوكية',array['counselor','principal'],'student_guidance','school','edu_records','trigger','فوري','restricted','record_id','edu_records يُشعر المرشد','registered',null),
  ('gate.exit.requested','إنشاء طلب استئذان',array['staff'],'gate','school','gate_movements','trigger','فوري','sensitive','movement_id','قائم في البوابة','registered',null),
- ('mt.request.created','إنشاء طلب صيانة',array['handler'],'maint_school','school','mt_requests','trigger','فوري','normal','request_id','mt_events يُشعر المسؤول','registered',null),
+ ('mt.request.created','إنشاء طلب صيانة',array['handler'],'maint_school','school','mt_requests','trigger','��وري','normal','request_id','mt_events يُشعر المسؤول','registered',null),
  ('mt.request.status','تغيير حالة طلب صيانة',array['requester'],'maint_school','school','mt_events','trigger','فوري','normal','request_id+status','قائم','registered',null),
  ('mt.request.late','تأخر تنفيذ الصيانة',array['handler','principal'],'maint_school','school','mt_requests','existing_job','يومي','normal','request_id+day','mt_alerts_tick','blocked','مغطى بوظيفة قائمة'),
  ('mt.bus.request','طلب صيانة باص',array['handler'],'maint_bus','school','mt_requests','trigger','فوري','normal','request_id','قائم','registered',null),

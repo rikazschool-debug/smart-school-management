@@ -172,7 +172,7 @@ async function main() {
   const t2read = await t2.c.rpc("sv_rec_get", { _id: r1 }); check("another teacher cannot read", err(t2read), t2read.error);
   let g = must(await t1.c.rpc("sv_rec_get", { _id: r1 }), "t") as any;
   check("teacher acknowledges", !(await t1.c.rpc("sv_rec_act", { _id: r1, _rev: g.rev, _action: "ack", _text: null })).error);
-  check("teacher comments", !(await t1.c.rpc("sv_rec_act", { _id: r1, _rev: g.rev + 1, _action: "comment", _text: "شكرًا، سأطبّق التوصية" })).error);
+  check("teacher comments", !(await t1.c.rpc("sv_rec_act", { _id: r1, _rev: g.rev + 1, _action: "comment", _text: "شكرًا، سأطبّق ال��وص��ة" })).error);
   g = must(await pr.c.rpc("sv_rec_get", { _id: r1 }), "p") as any;
   check("ack does not change approval status", g.status === "submitted" && !!g.teacher_ack_at && g.teacher_comment, g.status);
   const tApprove = await t1.c.rpc("sv_rec_act", { _id: r1, _rev: g.rev, _action: "approve", _text: null }); check("teacher cannot approve", err(tApprove), tApprove.error);
