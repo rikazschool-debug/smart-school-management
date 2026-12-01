@@ -333,7 +333,7 @@ begin
   if _file is null or not exists(select 1 from files where id=_file and source_type='pc' and category='custody' and source_id=_id and uploaded_by=me) then raise exception 'إثبات الصرف مطلوب'; end if;
   if _doc_date is null or _doc_date > _pc_today() then raise exception 'تاريخ الصرف غير صالح'; end if;
   st := _pc_settings(c.org_id);
-  if st.block_overdue and _pc_overdue(c.org_id, c.holder_id, c.id) > 0 and c.overdue_exception is null then raise exception '��لمستلم عهدة متأخرة التسوية دون استثناء معتمد'; end if;
+  if st.block_overdue and _pc_overdue(c.org_id, c.holder_id, c.id) > 0 and c.overdue_exception is null then raise exception 'للمستلم عهدة متأخرة التسوية دون استثناء معتمد'; end if;
   insert into pc_moves(org_id, custody_id, kind, amount, ref, method, external_ref, file_id, doc_date, note, actor, idem_key)
     values (c.org_id, _id, 'disburse', c.amount, _pc_ref(c.org_id, 'move', 'MV'), _method, nullif(btrim(coalesce(_external_ref,'')),''), _file, _doc_date, nullif(btrim(coalesce(_note,'')),''), me, _key) returning id into mid;
   update pc_custodies set status='disbursed', rev=rev+1, updated_at=now() where id=_id;

@@ -190,7 +190,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
   select jsonb_set(b, '{sections}', (b->'sections') || jsonb_build_array(
       jsonb_build_object('key','guardian_visits','label','زيارات أولياء الأمور','parent','school_admin',
         'actions',jsonb_build_array('view','manage','settings','reception'),'scopes',jsonb_build_array('branch'),
-        'labels',jsonb_build_object('view','عرض كل زيارات المدرسة','manage','الاستدعاء والرد على الطلبات','settings','ضبط المواعيد و��لإغلاق','reception','الاستقبال وتسجيل الوصول')),
+        'labels',jsonb_build_object('view','عرض كل زيارات المدرسة','manage','الاستدعاء والرد على الطلبات','settings','ضبط المواعيد والإغلاق','reception','الاستقبال وتسجيل الوصول')),
       jsonb_build_object('key','people_identity','label','هويات الدخول (المعلمون والموظفون)','parent','school_admin',
         'actions',jsonb_build_array('view','edit'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض الهوية وجاهزية الدخول','edit','تعديل الهوية واعتمادها')),
@@ -557,7 +557,7 @@ declare i evt_items; sid uuid; nsid uuid; kind text; t text; s jsonb; keep uuid[
         update evt_sessions set seq=n, title=_evt_clean(s->>'title',120,'عنوان الجلسة'), starts_at=sa, ends_at=se, location=_evt_clean(s->>'location',200,'مكان الجلسة') where id=(s->>'id')::uuid;
         keep := keep || (s->>'id')::uuid;
       else
-        insert into evt_sessions(item_id, seq, title, starts_at, ends_at, location) values (i.id, n, _evt_clean(s->>'title',120,'عنوان الجلسة'), sa, se, _evt_clean(s->>'location',200,'��كان الجلسة')) returning id into nsid;
+        insert into evt_sessions(item_id, seq, title, starts_at, ends_at, location) values (i.id, n, _evt_clean(s->>'title',120,'عنوان الجلسة'), sa, se, _evt_clean(s->>'location',200,'مكان الجلسة')) returning id into nsid;
         keep := keep || nsid;
       end if;
     end loop;

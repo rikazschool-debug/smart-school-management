@@ -40,7 +40,7 @@ async def login(br, w=1280, h=1800):
 async def pick(p, row, q, name):
     await p.get_by_label(f"المسؤول المباشر للصف {row}").click()
     await p.get_by_label(f"بحث المسؤول للصف {row}").fill(q); await p.wait_for_timeout(300)
-    await p.get_by_label(f"نتائج المسؤول للصف {row}").get_by_role("option").filter(has_text=name).first.click(); await p.wait_for_timeout(400)
+    await p.get_by_label(f"نتا��ج المسؤول للصف {row}").get_by_role("option").filter(has_text=name).first.click(); await p.wait_for_timeout(400)
 
 async def main():
     async with async_playwright() as pw:

@@ -62,7 +62,7 @@ try {
   const stX = await ins("students", { school_id: X, full_name: "طالب خارجي" });
   const at = "2026-11-10T08:00:00+03:00";
   for (let i = 0; i < 6; i++) await ins("health_events", { student_id: st, school_id: A, kind: "visit", summary: "صداع " + i, occurred_at: at });
-  for (let i = 0; i < 2; i++) await ins("health_events", { student_id: st, school_id: A, kind: "injury", summary: "جرح", occurred_at: at });
+  for (let i = 0; i < 2; i++) await ins("health_events", { student_id: st, school_id: A, kind: "injury", summary: "ج��ح", occurred_at: at });
   for (let i = 0; i < 7; i++) await ins("health_events", { student_id: stX, school_id: X, kind: "visit", summary: "خارجي", occurred_at: at });
   const gd = await ins("guardians", { school_id: A, full_name: "ولي أمر" });
   await ins("gv_visits", { org_id: org, school_id: A, student_id: st, guardian_id: gd, guardian_user: owner.id, source: "school", reason_cat: "health", slot_date: "2026-11-12", slot_time: "09:00", status: "pending", created_by: owner.id, details: "تفاصيل" });

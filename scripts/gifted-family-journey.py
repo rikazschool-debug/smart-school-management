@@ -29,7 +29,7 @@ async def main():
             await g.reload(); await step(f"{tag}: note persists after reload", expect(g.get_by_text(note)).to_be_visible(timeout=30000))
             await g.screenshot(path=SH + f"guardian_{tag}.png")
             s, se = await page(br, vp, "s1"); await s.goto(B + "/app"); await s.get_by_role("tab", name="رعاية الموهبة").click()
-            await step(f"{tag}: student sees own care file", expect(s.get_by_text("المشاركات والإ��جازات الموثقة")).to_be_visible(timeout=30000))
+            await step(f"{tag}: student sees own care file", expect(s.get_by_text("المشاركات والإنجازات الموثقة")).to_be_visible(timeout=30000))
             check(f"{tag}: student has no consent buttons", await s.get_by_role("button", name="أوافق").count() == 0)
             o, oe = await page(br, vp, "co"); await o.goto(B + "/app/gifted-care")
             await step(f"{tag}: board shows running-plan card", expect(o.get_by_text("طلبة في خطط جارية")).to_be_visible(timeout=30000))

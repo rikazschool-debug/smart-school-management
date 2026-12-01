@@ -63,7 +63,7 @@
 
 ### 1.4 الأحداث الناتجة عن الإنشاء والتعديل والاعتماد
 
-**سجلات أحداث لكل قسم (append-only)** — مصدر جاهز لمحرك الأحداث دون تعديل الأقسام:
+**سجلات ��حداث لكل قسم (append-only)** — مصدر جاهز لمحرك الأحداث دون تعديل الأقسام:
 `adm_events` (نماذج/طلبات/تكليفات/مناوبات/اجتماعات)، `attendance_events`, `lesson_attendance_events`, `homework_events`, `gradebook_events`, `mt_events`, `mt_bus_events`, `pc_log`, `sf_events`, `hr_events`, `support_events`, `sv_events`, `edu_events`, `edu_program_events`, `gt_events`, `gv_events`, `cv_events`, `ev_log`, `ad_events`, `evt_log`, `health_log`, `perm_log`, `access_audit`, `comm_audit`, `org_section_log`, `wa_webhook_events`.
 
 **Triggers تفاعلية قائمة على الأحداث** (`pg_trigger`):
@@ -208,7 +208,7 @@
 | المطلب | الحل |
 |---|---|
 | Event Bus | triggers على سجلات الأحداث القائمة (لا تعديل في RPCs الأقسام)؛ الفحص الأول `exists(select 1 from au_rules where active and event=…)` بفهرس جزئي، مثل `_api_emit` |
-| Transactional Outbox | الإدراج في `au_outbox` داخل نفس معاملة الحدث؛ إذا تراجعت المعاملة لا يوجد حدث |
+| Transactional Outbox | الإدراج في `au_outbox` داخل نفس معام��ة الحدث؛ إذا تراجعت المعاملة لا يوجد حدث |
 | Job Queue | `au_jobs` + `FOR UPDATE SKIP LOCKED` + دفعات (افتراضي 200) + حد زمني للتشغيل (≤ 3 ثوانٍ ثم يتوقف ويكمل في الدورة التالية) |
 | الشروط المتفرعة | مُقيِّم plpgsql لشجرة JSON بمشغلات محدودة (=, ≠, >, <, in, between, is_empty, contains) على متغيرات من الدليل فقط — لا SQL ديناميكي من المستخدم إطلاقًا |
 | التنفيذ الفوري/المؤجل | `run_at = now()` أو `now() + delay`؛ «فوري» = الدورة التالية |
@@ -226,7 +226,7 @@
 
 ### 3.4 الجدولة دون تكلفة إضافية
 
-- **الشريحة الأولى:** لا `cron.schedule` جديد. يُلحَق `select public.automation_tick();` بأمر `rikaz-homework-tick` القائم (كل 15 دق��قة = 96 تشغيل/يوم موجودة أصلًا). الدالة تخرج خلال < 5 ms عند فراغ الطابور وعدم وجود قواعد زمنية مستحقة.
+- **الشريحة الأولى:** لا `cron.schedule` جديد. يُلحَق `select public.automation_tick();` بأمر `rikaz-homework-tick` القائم (كل 15 دقيقة = 96 تشغيل/يوم موجودة أصلًا). الدالة تخرج خلال < 5 ms عند فراغ الطابور وعدم وجود قواعد زمنية مستحقة.
 - الأحداث الزمنية (مثل «تأخر التكليف») تُولَّد بمسح مفهرس محدود (`due_date < school_today()` + حالات مفتوحة) **فقط للمنظمات التي لديها قاعدة نشطة من هذا النوع**، مرة يوميًا لكل قاعدة.
 - إن احتاج المستخدم زمن استجابة أقل من 15 دقيقة لاحقًا: مهمة مستقلة كل 5 دقائق = 288 تشغيل/يوم — قرار للمستخدم.
 

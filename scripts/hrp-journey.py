@@ -27,7 +27,7 @@ async def main():
         await h.screenshot(path=SH + "1_hr_draft.png")
         check("2b month reads «month name year» and dated policies shown on the run", F["mlabel"] in t and "التأمينات الاجتماعية: لا تنطبق" in t and "الاحتساب الجزئي للشهر: غير مضبوطة" in t, t[:700])
         await sec.get_by_role("button", name="إرسال للمراجعة المالية").click(); await h.wait_for_timeout(3500)
-        check("3 submitted → under finance review", "تحت المراجعة المالية" in await sec.inner_text())
+        check("3 submitted → under finance review", "تحت الم��اجعة المالية" in await sec.inner_text())
         check("4 preparer has no review button", await sec.get_by_role("button", name="تأكيد المراجعة المالية للنسخة 1").count() == 0)
         f = await login(br, "fin"); await open_run(f)
         fs = f.get_by_role("region", name="مسير " + F["mlabel"])

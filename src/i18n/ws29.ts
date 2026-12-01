@@ -359,7 +359,7 @@ const en: Dict = {
   "مثال: التدريس، التقويم": "Example: teaching, assessment",
   "المواد (يفصلها فاصلة)": "Subjects (separate with commas)",
   "المواد": "Subjects",
-  "المراحل (يفصلها فاصلة)": "Stages (separate with commas)",
+  "المراحل (يفصله�� فاصلة)": "Stages (separate with commas)",
   "المراحل": "Stages",
   "المصدر": "Source",
   "إعداد داخلي، أو مرجع منشور مع رابطه": "Internal preparation, or a published reference with its link",

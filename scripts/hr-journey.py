@@ -53,7 +53,7 @@ async def main():
         # teacher self-service on phone
         t1 = await login(br, "t1", 390, 844)
         await t1.get_by_role("button", name="القائمة").click(); await t1.wait_for_timeout(600)
-        check("10 teacher menu shows «ملفي الوظيفي» but not the HR workspace", await t1.get_by_role("link", name="ملفي الوظيفي").is_visible() and await t1.get_by_role("link", name="الموارد البشرية").count() == 0)
+        check("10 teacher menu shows «ملفي الوظيفي» but not the HR workspace", await t1.get_by_role("link", name="ملفي الوظيفي").is_visible() and await t1.get_by_role("link", name="الموا��د البشرية").count() == 0)
         await t1.goto(B + "/app/my-employment"); await t1.wait_for_timeout(3000)
         await t1.screenshot(path=SH + "3_teacher_phone.png")
         check("11 teacher sees own file (full ID) and both assignments on phone", await t1.get_by_text("0012345678").count() == 1 and await t1.get_by_text("��رع الموارد ب").count() == 1)
