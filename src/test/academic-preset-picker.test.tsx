@@ -19,7 +19,7 @@ function mount(kind: "stage" | "grade", onSelect: (values: Record<string, unknow
 }
 it("fills a catalog stage without changing any record", () => {
   const fill = vi.fn(); mount("stage", fill);
-  fireEvent.change(screen.getByLabelText("المرحلة الجاهزة"), { target: { value: "primary" } });
+  fireEvent.change(screen.getByLabelText("الم��حلة الجاهزة"), { target: { value: "primary" } });
   expect(fill).toHaveBeenCalledExactlyOnceWith({ name: "الابتدائية", sort_order: 2 });
 });
 it("fills a grade with its matching school stage from one list, without a second stage picker", () => {

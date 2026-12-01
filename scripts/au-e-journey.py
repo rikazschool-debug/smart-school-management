@@ -62,7 +62,7 @@ async def main():
         param_options = await field(panel,page,'متغير القالب {{1}}','select').inner_text()
         check('family template picker exposes allowed family fields but not section name', 'اسم الطالب' in param_options and 'اسم الشعبة' not in param_options)
         await panel.screenshot(path=str(D/'4_channel_mapping.png'))
-        await page.get_by_role('button',name='ان��ظا��',exact=True).click()
+        await page.get_by_role('button',name='انتظار',exact=True).click()
         await panel.locator('select').select_option('1440')
         await panel.locator('input[type=number]').fill('3')
         await page.get_by_role('button',name='إعادة التحقق (إذا / وإلا)',exact=True).click()

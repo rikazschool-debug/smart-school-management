@@ -97,7 +97,7 @@ try {
   check("empty audience cannot be sent", await (async () => { const d = (await owner.c.rpc("bc_save", { _org: org, _id: null, _p: { title: "فارغ", body: "لا أحد", target: { schools: [B], categories: ["student"], mode: "all" } } })).data as any; const p = (await owner.c.rpc("bc_preview", { _org: org, _t: { schools: [B], categories: ["student"], mode: "all" } })).data as any; return p.count === 0 && has(await owner.c.rpc("bc_send", { _id: d.id, _rev: d.rev, _fingerprint: p.fingerprint }), "لا يوجد مستلمون"); })());
 
   // scope: branch coordinator
-  check("coordinator cannot target branch B", has(await staffA.c.rpc("bc_preview", { _org: org, _t: { schools: [B], categories: ["teacher"], mode: "all" } }), "خارج نطاق"));
+  check("coordinator cannot target branch B", has(await staffA.c.rpc("bc_preview", { _org: org, _t: { schools: [B], categories: ["teacher"], mode: "all" } }), "خارج ن��اق"));
   const dA = (await staffA.c.rpc("bc_save", { _org: org, _id: null, _p: { title: "مسودة المنسقة", body: "نص المسودة", target: { schools: [A], categories: ["teacher"], mode: "all" } } })).data as any;
   const pA = (await staffA.c.rpc("bc_preview", { _org: org, _t: { schools: [A], categories: ["teacher"], mode: "all" } })).data as any;
   check("coordinator cannot send (no send grant)", has(await staffA.c.rpc("bc_send", { _id: dA.id, _rev: dA.rev, _fingerprint: pA.fingerprint }), "صلاحيتك"));

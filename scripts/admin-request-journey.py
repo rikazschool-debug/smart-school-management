@@ -34,7 +34,7 @@ async def main():
         await t2.locator("input[type=text], textarea").first.fill("المكيف معطل")
         await t2.get_by_role("button", name="حفظ مسودة").click(); chk("R2a staff saves draft", await seen(t2, "حُفظت المسودة"))
         await t2.set_input_files("input[type=file]", "/tmp/browser/adm/bad.exe"); await t2.wait_for_timeout(3000)
-        chk("R9b forbidden file type rejected", await t2.get_by_text("bad.exe").count() == 0 or await seen(t2, "غير مسموح", 2000))
+        chk("R9b forbidden file type rejected", await t2.get_by_text("bad.exe").count() == 0 or await seen(t2, "غير مس��وح", 2000))
         open("/tmp/browser/adm/att.pdf","wb").write(b"%PDF-1.4\n%att\n")
         fail = {"n": 1}
         async def drop(route):

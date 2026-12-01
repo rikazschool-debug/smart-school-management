@@ -24,7 +24,7 @@ async def main():
         txt = await c.inner_text() if await c.count() else ""
         check("2 candidates show branch staff only with role and branch", "إداري الأولى" in txt and "إداري الثانية" not in txt and "مدرسة الأولى" in txt, txt)
         await c.get_by_role("button").first.click(); await o.wait_for_timeout(2500)
-        check("3 follower added and listed", "إداري الأول��" in await panel.inner_text())
+        check("3 follower added and listed", "إداري الأولى" in await panel.inner_text())
         await o.screenshot(path=SH + "s7_owner.png")
         a = await login(br, "a1", 390, 844)
         await a.goto(B + "/app/support?tab=following"); await a.wait_for_timeout(4000)

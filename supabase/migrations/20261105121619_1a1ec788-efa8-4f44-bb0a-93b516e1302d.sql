@@ -129,7 +129,7 @@ $$ select jsonb_build_object('id',c.id,'employee_id',c.employee_id,'employee',(s
 create or replace function public.hr_asset_save(_org uuid, _id uuid, _school uuid, _name text, _category text, _serial text, _notes text) returns uuid language plpgsql security definer set search_path=public as $$
 declare a hr_assets; nid uuid;
 begin
-  if school_org(_school) is distinct from _org or not _hr_as_ok(_school,'manage') then raise exception '��ير مصرح'; end if;
+  if school_org(_school) is distinct from _org or not _hr_as_ok(_school,'manage') then raise exception 'غير مصرح'; end if;
   if nullif(btrim(coalesce(_name,'')),'') is null then raise exception 'اسم الصنف مطلوب'; end if;
   if coalesce(_category,'') not in ('device','key','vehicle','furniture','uniform','other') then raise exception 'نوع غير صالح'; end if;
   if nullif(btrim(coalesce(_serial,'')),'') is not null and exists(select 1 from hr_assets where org_id=_org and lower(serial)=lower(btrim(_serial)) and id is distinct from _id) then raise exception 'الرقم التسلسلي مسجل لصنف آخر'; end if;

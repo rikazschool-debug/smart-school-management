@@ -474,7 +474,7 @@ const en: Dict = {
   "عُقدت": "Held",
   "إجمالي الدقائق": "Total minutes",
   "أول حصة": "First class",
-  "��خر حصة": "Last class",
+  "آخر حصة": "Last class",
   "الطلاب": "Students",
   "لا دعوات في الفترة.": "No invitations in the period.",
   "الطالب": "Student",

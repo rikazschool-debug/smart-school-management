@@ -67,7 +67,7 @@ begin
   update attendance_days set escalated_at=now(), escalated_by=auth.uid(), escalation_note=_reason, updated_at=now() where id=_day;
   perform public._att_event(day.school_id, 'day', _day, 'escalate', null, null, _reason);
   select full_name into sname from students where id=day.student_id;
-  perform public._notify(m.user_id, day.school_id, 'attendance', 'ت��عيد غياب', coalesce(sname,'') || ' — ' || day.date || ': ' || _reason, '/app/attendance', 'att-esc:' || _day || ':' || m.user_id)
+  perform public._notify(m.user_id, day.school_id, 'attendance', 'تصعيد غياب', coalesce(sname,'') || ' — ' || day.date || ': ' || _reason, '/app/attendance', 'att-esc:' || _day || ':' || m.user_id)
   from memberships m where m.school_id=day.school_id and m.is_active and m.role='vice_principal';
 end $$;
 revoke execute on function public.escalate_absence(uuid,text) from public, anon;

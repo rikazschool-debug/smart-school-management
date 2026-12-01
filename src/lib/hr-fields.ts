@@ -63,7 +63,7 @@ export const HR_FIELDS: HrField[] = [
   { key: "pay_method", label: "طريقة الدفع", group: "pay", kind: "text", where: "prof", template: true, syn: ["payment method"] },
   { key: "iban", label: "آيبان الحساب البنكي", group: "pay", kind: "iban", where: "prof", sensitive: true, template: true, syn: ["الايبان", "رقم الايبان", "iban"] },
   { key: "bank_name", label: "اسم البنك", group: "pay", kind: "text", where: "prof", template: true, syn: ["البنك", "bank"] },
-  { key: "mid_iban", label: "آيبان الحساب ��لوسيط", group: "pay", kind: "iban", where: "prof", sensitive: true, template: true, syn: ["ايبان الوسيط"] },
+  { key: "mid_iban", label: "آيبان الحساب الوسيط", group: "pay", kind: "iban", where: "prof", sensitive: true, template: true, syn: ["ايبان الوسيط"] },
   { key: "mid_bank", label: "اسم البنك الوسيط", group: "pay", kind: "text", where: "prof", sensitive: true, template: true, syn: ["بنك الوسيط"] },
   { key: "mid_name", label: "اسم الوسيط", group: "pay", kind: "text", where: "prof", sensitive: true, template: true, syn: ["الوسيط"] },
   { key: "mid_id", label: "رقم هوية الوسيط", group: "pay", kind: "digits", where: "prof", sensitive: true, template: true, syn: ["هوية الوسيط"] },

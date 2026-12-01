@@ -46,7 +46,7 @@ async def main():
         body = await tp.locator("body").inner_text()
         check("9 teacher on phone: no virtual classes / grades archive", not any(x in body for x in HIDDEN), body[:400])
         op = await login(br, "owner", phone=True); t = await go(op, "/app")
-        try: await op.get_by_text("إدارة الإ��عارات").first.wait_for(timeout=15000); t = " ".join((await op.locator("body").inner_text()).split())
+        try: await op.get_by_text("إدارة الإشعارات").first.wait_for(timeout=15000); t = " ".join((await op.locator("body").inner_text()).split())
         except Exception: pass
         await op.screenshot(path=SH + "6_owner_phone.png")
         check("10 owner on phone sees renamed sections", "إدارة صيانة المباني" in t and "إدارة الإشعارات" in t, t[:400])

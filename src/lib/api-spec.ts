@@ -18,7 +18,7 @@ const listParams = (r: SpecRes) => [
   ...(r.fields.some((f) => f.k === "updated_at") ? [{ name: "updated_since", in: "query", schema: { type: "string", format: "date-time" } }] : []),
   ...(r.filters ?? []).filter((f) => f !== "school_id").map((f) => ({ name: f, in: "query", schema: { type: "string" } })),
 ];
-const schemaOf = (fields: SpecField[]) => ({ type: "object", properties: Object.fromEntries(fields.map((f) => [f.k, { description: f.l + (f.s ? " (حساس: يُمنح صراحة)" : "") }])) });
+const schemaOf = (fields: SpecField[]) => ({ type: "object", properties: Object.fromEntries(fields.map((f) => [f.k, { description: f.l + (f.s ? " (حساس: يُ��نح صراحة)" : "") }])) });
 
 export function buildOpenApi(cat: SpecRes[], base: string) {
   const paths: Record<string, Record<string, unknown>> = {

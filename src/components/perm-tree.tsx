@@ -40,7 +40,7 @@ export function PermTree({ c, value, onChange, disabledAreas = [], readOnly, den
   const has = (s: string, a: string) => value.find((g) => g.section === s && g.action === a);
   const set = (s: PermSec, a: string, scope: string) => onChange([...value.filter((g) => !(g.section === s.key && g.action === a)), ...(scope ? [{ section: s.key, action: a, scope }] : [])]);
   const term = q.trim();
-  const SYN: Record<string, string> = { "محادث": "تواصل رسائل مجموعات", "واجب": "اختبارات", "موظف": "موارد بشرية", "صيانة": "باصات", "مالي": "مشتريات عهد" };
+  const SYN: Record<string, string> = { "محادث": "تواصل رسائل مجموعات", "واجب": "اختبارات", "مو��ف": "موارد بشرية", "صيانة": "باصات", "مالي": "مشتريات عهد" };
   const syn = (t: string) => Object.entries(SYN).filter(([k, v]) => t.includes(k) || v.includes(t)).map(([k]) => k);
   const hit = (txt: string) => !term || txt.includes(term) || txt.includes(term.replace(/^ال/, "")) || syn(term).some((x) => txt.includes(x));
   const keep = (s: PermSec, a: string) => { const k = `${s.key}.${a}`; const on = !!has(s.key, a);

@@ -61,7 +61,7 @@ async def main():
         check("3 missing phone stops the row", "الجوال ناقص" in t, t)
         check("4 existing account offered for confirmed linking", "ربط بحساب موجود بعد التأكيد" in t, t)
         await o.get_by_label("دور المسمى معلم رياضيات").select_option("teacher"); await o.wait_for_timeout(2500)
-        await o.get_by_label("دور المسمى مرشد ��لابي").select_option("counselor"); await o.wait_for_timeout(2500)
+        await o.get_by_label("دور المسمى مرشد طلابي").select_option("counselor"); await o.wait_for_timeout(2500)
         await o.get_by_label("دور الصف 4").select_option("security"); await o.wait_for_timeout(800)
         check("5 before link confirmation 4 ready", await o.get_by_role("button", name="إضافة 4 موظفًا").count() == 1)
         await o.get_by_label("تأكيد ربط الصف 5").check(); await o.wait_for_timeout(500)
