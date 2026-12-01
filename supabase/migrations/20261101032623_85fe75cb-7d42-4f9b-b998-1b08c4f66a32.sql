@@ -705,7 +705,7 @@ language plpgsql security definer set search_path=public as $$
 declare r record; begin
   select * into r from message_reports where id=_id;
   if r is null or not _scope_manager(r.org_id, r.school_id) then raise exception 'مراجعة البلاغات للجهة المخولة فقط'; end if;
-  perform _audit(r.org_id, r.school_id, null, null, 'report_view', jsonb_build_object('report', _id, 'message', r.message_id, 'reason', 'مراجعة بلاغ'));
+  perform _audit(r.org_id, r.school_id, null, null, 'report_view', jsonb_build_object('report', _id, 'message', r.message_id, 'reason', 'مراجعة بل��غ'));
   return query select coalesce(nullif(m.body,''), (select rv.body from message_revisions rv where rv.message_id=m.id order by rv.created_at desc limit 1), ''),
     coalesce(p.full_name,'—'), coalesce(nullif(c.title,''), case c.kind when 'family' then 'محادثة أسرة' else 'محادثة خاصة' end), m.created_at, m.deleted_at is not null
     from messages m join conversations c on c.id=m.conversation_id left join profiles p on p.id=m.sender_id where m.id=r.message_id;

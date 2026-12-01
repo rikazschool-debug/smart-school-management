@@ -41,7 +41,7 @@ create or replace function public.la_open(_slot uuid, _date date) returns uuid l
 declare s timetable_slots; id_ uuid; tk uuid;
 begin
   if _date <> school_today() then raise exception 'يُفتح الرصد في يومه فقط'; end if;
-  if not public._la_is_daily(_slot, _date) then raise exception 'الرصد اليومي يتم في الحصة الأولى للشعبة فقط'; end if;
+  if not public._la_is_daily(_slot, _date) then raise exception 'الرصد اليومي يتم ف�� الحصة الأولى للشعبة فقط'; end if;
   if not public._la_mine(_slot, _date) then raise exception 'لست معلم الحصة الأولى لهذه الشعبة اليوم'; end if;
   select id into id_ from lesson_attendance where slot_id=_slot and date=_date;
   if id_ is not null then return id_; end if;

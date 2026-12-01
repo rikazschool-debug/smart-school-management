@@ -154,7 +154,7 @@ create or replace function public.mq_call_link_ticket(_id uuid, _ticket uuid) re
 declare c mq_calls; t support_tickets; begin
   select * into c from mq_calls where id=_id;
   select * into t from support_tickets where id=_ticket;
-  if c.id is null or not _mq_can(c,'link') or t.id is null or t.org_id is distinct from c.org_id or not support_can_read(t.id) then raise exception 'غير م��رح'; end if;
+  if c.id is null or not _mq_can(c,'link') or t.id is null or t.org_id is distinct from c.org_id or not support_can_read(t.id) then raise exception 'غير مصرح'; end if;
   insert into mq_call_tickets(call_id,ticket_id,linked_by) values (_id,_ticket,auth.uid()) on conflict do nothing;
   perform _mq_log(c.org_id,'link_ticket',_id,jsonb_build_object('ticket',_ticket));
 end $$;

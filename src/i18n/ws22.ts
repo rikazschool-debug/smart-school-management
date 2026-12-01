@@ -561,7 +561,7 @@ const ar: Record<string, string> = {
   "ws22.pc.expense.69": "ما المطلوب استكماله؟",
   "ws22.pc.expense.70": "رُفض",
   "ws22.pc.expense.71": "سبب الرفض",
-  "ws22.pc.expense.72": "أُل��ي",
+  "ws22.pc.expense.72": "أُلغي",
   "ws22.pc.expense.73": "سبب الإلغاء",
   "ws22.pc.expense.74": "قيد تصحيح",
   "ws22.pc.expense.75": "استرداد",

@@ -69,7 +69,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   platform_notices: { to: "/app/platform-notices", label: "إشعارات المنصة", icon: Send },
   platform_subs: { to: "/app/platform-subs", label: "الاشتراكات والصلاحيات", icon: ShieldCheck },
   schools: { to: "/app/schools", label: "المدارس والفروع", icon: Building2 },
-  members: { to: "/app/members", label: "الم��تخدمون والأدوار", icon: UserCog },
+  members: { to: "/app/members", label: "المستخدمون والأدوار", icon: UserCog },
   academic: { to: "/app/academic", label: "الهيكل الأكاديمي", icon: Network },
   teachers: { to: "/app/teachers", label: "الكادر التعليمي", icon: UsersRound },
   courses: { to: "/app/courses", label: "المقررات الدراسية وإسنادها", icon: BookOpen },
@@ -271,6 +271,8 @@ function Shell() {
   if (active.role === "platform_admin") nav = nav.filter((k) => ["home", "profile", "platform", "platform_subs", "signup_requests", "platform_notices", "schools", "notifications", "support", "collaboration"].includes(k));
   const branchOnly = unitKind.data === "branch" && !(cleanPath === "/app/school-home" && (!schoolPicked || openingSchool !== active.schoolId)) && (section === "school_admin" || cleanPath === "/app/org-docs" || workspaceYearPage(cleanPath));
   if (branchOnly) nav = nav.filter((k) => k === "org_docs");
+  // inside an opened school «المدارس والفروع» is not listed; it stays on the schools & branches page itself
+  if (!groupView && section === "school_admin" && active.role !== "platform_admin") nav = nav.filter((k) => k !== "schools");
   // class visits live under the evaluation sub-menu for roles that have both
   if (evStaff && nav.includes("evaluation")) nav = nav.filter((k) => k !== "visits");
   // one «الحضور والمواظبة» entry: exit/permission and gate/scan pages become its sub-items (same pages and permissions, no duplicate menu entries)

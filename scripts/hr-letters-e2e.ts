@@ -134,7 +134,7 @@ try {
   const can0 = await hr.c.rpc("hr_letter_cancel", { _id: L2, _rev: gL2.rev, _reason: "" }); check("cancel needs a reason", has(can0, "سبب"), can0.error);
   const can = await hr.c.rpc("hr_letter_cancel", { _id: L2, _rev: gL2.rev, _reason: "صدر بالخطأ" });
   const gc = (await emp.c.rpc("hr_letter_get", { _id: L2 })).data;
-  check("cancelled letter keeps record, reason and text", !can.error && gc.status === "cancelled" && gc.cancel_reason === "صدر بالخطأ" && gc.body.includes("8000"), can.error ?? gc);
+  check("cancelled letter keeps record, reason and text", !can.error && gc.status === "cancelled" && gc.cancel_reason === "صدر بالخ��أ" && gc.body.includes("8000"), can.error ?? gc);
   const ev = (await hr.c.rpc("hr_letter_get", { _id: L1 })).data.events.map((x: any) => x.action);
   check("history logged (request, return, resubmit, approve, issue, reissue, open)", ["request", "review:return", "resubmit", "review:approve", "issue", "reissue", "open"].every((a) => ev.includes(a)), ev);
 

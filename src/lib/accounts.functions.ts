@@ -280,7 +280,7 @@ export const createStaffAccount = createServerFn({ method: "POST" })
     if (!Array.isArray(d.roles) || d.roles.length > 20 || !d.roles.every((r) => UUID.test(r.role_id))) throw new Error("أدوار غير صالحة");
     if (!d.reason?.trim()) throw new Error("السبب مطلوب");
     if (d.overrides && (!Array.isArray(d.overrides) || d.overrides.length > 200)) throw new Error("تخصيص غير صالح");
-    if (d.existingUserId) { if (!UUID.test(d.existingUserId)) throw new Error("حساب ��ير صالح"); return d; }
+    if (d.existingUserId) { if (!UUID.test(d.existingUserId)) throw new Error("حساب غير صالح"); return d; }
     const u = (d.username ?? "").trim().toLowerCase();
     if (!USERNAME.test(u)) throw new Error("اسم المستخدم: 3–30 حرفًا إنجليزيًا صغيرًا أو أرقامًا أو . _ -");
     if ((d.fullName ?? "").trim().length < 3) throw new Error("اسم الموظف مطلوب");

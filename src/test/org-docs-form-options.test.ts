@@ -5,7 +5,7 @@ describe("organization document and contractor options", () => {
   it("offers the nine requested document types for new documents", () => {
     expect(withSavedOption(DOCUMENT_TYPES)).toEqual([
       "السجل التجاري", "الرمز الموحد", "الترخيص التعليمي", "شهادة الدفاع المدني",
-      "رخصة البلدية", "شهادة ال��كا�� والضريبة", "وثيقة تأمين", "هوية رقمية", "أخرى",
+      "رخصة البلدية", "شهادة الزكاة والضريبة", "وثيقة تأمين", "هوية رقمية", "أخرى",
     ]);
   });
 
