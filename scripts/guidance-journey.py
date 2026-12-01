@@ -39,7 +39,7 @@ async def main():
             await t1.get_by_role("button", name="سارة المحالة").first.click()
             await expect(t1.get_by_text("ملف التوجيه سري")).to_be_visible(timeout=20000)
             tt = await t1.locator("main").inner_text()
-            check("teacher view: tips shown, no decision tools", "توصيات صفية" in tt and "قرار الموجّه" not in tt, tt[:300]); await t1.screenshot(path=SH + "referral_teacher.png")
+            check("teacher view: tips shown, no decision tools", "توصيات ص��ية" in tt and "قرار الموجّه" not in tt, tt[:300]); await t1.screenshot(path=SH + "referral_teacher.png")
             await t1.get_by_role("button", name="الإحالات").click(); await t1.get_by_role("button", name="إحالة جديدة").click()
             await t1.get_by_role("button", name="ليان").click(); await t1.get_by_role("button", name="التالي").click()
             await t1.get_by_role("button", name="تحصيل دراسي").click(); await t1.get_by_label("الملاحظات الواقعية").fill("لم يسلّم ثلاثة واجبات متتالية في العلوم")

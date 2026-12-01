@@ -88,7 +88,7 @@ insert into public.perm_roles(key,name,description) values
  ('maint_bus_officer','مسؤول صيانة باصات','ينفذ طلبات صيانة الباصات المسندة إليه في فروعه'),
  ('maint_follow_school','مسؤول متابعة صيانة المدارس','يسند الطلبات ويعتمد إنجاز صيانة المدارس'),
  ('maint_follow_bus','مسؤول متابعة صيانة الباصات','يسند الطلبات ويعتمد إنجاز صيانة الباصات'),
- ('maint_follow_all','مسؤول متابعة الصيانة','متابعة صيانة المدارس والباصات معًا'),
+ ('maint_follow_all','مس��ول متابعة الصيانة','متابعة صيانة المدارس والباصات معًا'),
  ('transport_officer','مسؤول حركة النقل بالمدرسة','بيانات باصات الفرع وطلبات صيانتها وإعادتها للخدمة')
 on conflict do nothing;
 insert into public.perm_role_grants(role_id,section,action,scope)

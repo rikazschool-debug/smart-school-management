@@ -17,7 +17,7 @@ insert into public.health_calendar(title,starts_on,ends_on,source_year,source_ur
 ('يوم الصحة العالمي','2026-04-07','2026-04-07',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','تعزيز الصحة والوقاية.'),
 ('الأسبوع العالمي للتحصين','2026-04-26','2026-04-30',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','التوعية بأهمية التحصين.'),
 ('اليوم العالمي للامتناع عن التدخين','2026-05-31','2026-05-31',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','التوعية بمخاطر التدخين والوقاية.'),
-('اليوم العالمي لسلامة الغذاء','2026-06-07','2026-06-07',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','التوعية بسلامة الغذاء.'),
+('اليوم العالمي لسلامة الغذاء','2026-06-07','2026-06-07',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','التوعية ��سلامة الغذاء.'),
 ('اليوم العالمي للإسعافات الأولية','2026-09-12','2026-09-12',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','التوعية بالإسعافات الأولية.'),
 ('اليوم العالمي للقلب','2026-09-29','2026-09-29',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','التوعية بصحة القلب.'),
 ('شهر التوعية بسرطان الثدي','2026-10-01','2026-10-31',2026,'https://www.moh.gov.sa/en/healthawareness/healthday/2026/pages/default.aspx','التوعية والكشف المبكر.'),

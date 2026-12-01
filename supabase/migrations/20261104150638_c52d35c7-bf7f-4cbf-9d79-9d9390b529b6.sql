@@ -96,7 +96,7 @@ begin
     insert into ev_forms(org_id,kind,role_key,version,title,items,status,published_at) values(_org,'monthly','supervisor',1,'التقييم الشهري — المشرف التربوي', jsonb_build_array(
       jsonb_build_object('code','s1','text','متابعة أداء المعلمين','desc','الالتزام بالزيارات ودقة رصد الأداء','na',true),
       jsonb_build_object('code','s2','text','التطوير والتدريب المهني','desc','معالجة الاحتياجات المهنية','na',true),
-      jsonb_build_object('code','s3','text','تحليل النتائج','desc','وضع خطط علاجية واضحة','na',true),
+      jsonb_build_object('code','s3','text','تحليل النتائج','desc','وضع خ��ط علاجية واضحة','na',true),
       jsonb_build_object('code','s4','text','تفعيل الخطط والوسائل','desc','متابعة تفعيل الخطط والوسائل والتقنيات التعليمية','na',true),
       jsonb_build_object('code','s5','text','الموضوعية والتغذية الراجعة','desc','الموضوعية والتغذية الراجعة البناءة','na',true)),'published',now());
   end if;
@@ -150,7 +150,7 @@ begin
   if not section_enabled(_org,'evaluation') then raise exception 'القسم غير متاح'; end if;
   f := _ev_form(_org,'guardian','');
   perform _ev_check(f.items, _answers, false);
-  if not exists(select 1 from jsonb_each_text(coalesce(_answers,'{}')) where value ~ '^[1-5]$') then raise exception 'أج�� عن سؤال واحد على الأقل'; end if;
+  if not exists(select 1 from jsonb_each_text(coalesce(_answers,'{}')) where value ~ '^[1-5]$') then raise exception 'أجب عن سؤال واحد على الأقل'; end if;
   select * into r from ev_guardian where guardian_user=auth.uid() and student_id=_student and teacher_id=_teacher and year_id=x.year_id for update;
   if r.id is null then
     insert into ev_guardian(school_id,guardian_user,student_id,teacher_id,year_id,form_id,form_snapshot,answers,comment)

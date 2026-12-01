@@ -51,7 +51,7 @@ try {
   const priAssign = await act(owner.c, N, "assign", null, pri.id);
   const tchAssign = await act(owner.c, N, "assign", null, tch.id);
   check("3 cannot assign the need approver or someone without purchase permission", !!priAssign.error && !!tchAssign.error, [priAssign.error, tchAssign.error]);
-  await asg(off.id, R("مسؤول مشت��يات")); await asg(off2.id, R("مسؤول مشتريات"));
+  await asg(off.id, R("مسؤول مشتريات")); await asg(off2.id, R("مسؤول مشتريات"));
   const claimOther = await act(off.c, N, "assign", null, off2.id);
   const claim = await act(off.c, N, "assign", null, off.id);
   g = (await get(pri.c, N)).data;

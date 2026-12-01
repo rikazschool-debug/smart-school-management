@@ -163,5 +163,5 @@ async function handleMobileLoginPost(
   if (path === "request-code" && result.challenge)
     return reply({ challenge: result.challenge, masked: result.masked ?? "" }, 200);
   if (path !== "request-code" && result.token) return reply({ token: result.token }, 200);
-  return reply({ error: "تعذّر إتمام الدخول. حاول مرة أخ��ى." }, 500);
+  return reply({ error: "تعذّر إتمام الدخول. حاول مرة أخرى." }, 500);
 }

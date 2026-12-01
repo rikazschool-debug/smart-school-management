@@ -269,7 +269,7 @@ export const waMedia = createServerFn({ method: "POST" })
     const res = await fetch(`${c.origin}/api/ext/v3/conversations/messages/file/${encodeURIComponent(m.wati_msg_id)}`, { headers: { Authorization: c.auth, "User-Agent": "Rikaz/1.0" }, signal: AbortSignal.timeout(30_000) });
     if (!res.ok || !res.body) throw new Error(`WATI ${res.status}: ${(await res.text().catch(() => "")).slice(0, 160)}`);
     const len = Number(res.headers.get("content-length") ?? 0);
-    if (len > MAX_DOWN) throw new Error("الملف أكبر من 16 ميغابايت");
+    if (len > MAX_DOWN) throw new Error("الملف أكبر من 16 م��غابايت");
     const reader = res.body.getReader(); const parts: Uint8Array[] = []; let total = 0;
     for (;;) {
       const { done, value } = await reader.read();

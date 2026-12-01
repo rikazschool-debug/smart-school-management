@@ -94,7 +94,7 @@ begin
     else mgr := nullif(_p->>'manager_id','')::uuid; end if;
     if mgr is not null and mgr = e.id then raise exception 'لا يكون الشخص مسؤولًا مباشرًا لنفسه'; end if;
     if mgr is not null and (mgr=e.id or not exists(select 1 from hr_employees where id=mgr and org_id=_org) or (not _hr_emp_ok(mgr,'view') and not _hr_is_owner_emp(mgr))) then raise exception 'المسؤول المباشر خارج النطاق المسموح'; end if;
-    if a.id is null and mgr is not null then raise exception 'لا يوجد تعيين قائم لربط الم��ؤو�� المباشر'; end if;
+    if a.id is null and mgr is not null then raise exception 'لا يوجد تعيين قائم لربط المسؤول المباشر'; end if;
     if a.id is not null and a.manager_id is distinct from mgr and (_mode='set' or (a.manager_id is null and mgr is not null)) then
       update hr_assignments set manager_id=mgr where id=a.id; changed := changed || 'manager'::text;
     end if;
