@@ -42,7 +42,7 @@ INSERT INTO public.au_actions(code,label,enabled,side_effects,service,required,o
    array['when'],array['every_minutes','max_minutes','timeout'],'low',false,null,'مفتاح لكل جولة','ready','يُعاد قراءة السجل والمخرجات في كل جولة؛ مسار عند انتهاء المهلة')
 ON CONFLICT (code) DO NOTHING;
 UPDATE public.au_actions SET enabled=true, readiness='ready', required=array['title','source','share'], optional=array['fields','filter','notify','key','on_fail'],
-  service='au_reports: لقطة بيانات من مصدر معتمد على الخادم، تُفتح PDF/Excel بخدمة التصدير القائمة بهوية المدرسة', side_effects='au_reports + au_report_access (+ إشعار اختياري)',
+  service='au_reports: لقطة بيانات من مصدر معتمد على الخادم، تُفتح PDF/Excel بخدمة التصدير القائمة بهوية المد��سة', side_effects='au_reports + au_report_access (+ إشعار اختياري)',
   dedupe='md5(job+step)', note='المعتمد يجب أن يملك قراءة المصدر لحظة التنفيذ؛ مصدر حضور أسبوعي مدمج rep.attendance_week'
  WHERE code='report';
 

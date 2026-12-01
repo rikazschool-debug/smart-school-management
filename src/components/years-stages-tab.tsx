@@ -54,7 +54,7 @@ export function YearsStagesTab({ org }: { org: string }) {
       const { data, error } = await db.rpc("school_year_structure_rename", { _school: school, _year: year, _kind: item.kind, _id: item.id, _name: next });
       if (error) throw error;
       await refresh();
-      toast.success((data as Row | null)?.["mode"] === "year" ? "صُحّح الاسم لهذه المدرسة وهذا العام فقط؛ التعريف مستخدم في أعوام أخرى ويبقى كما هو فيها" : "صُحّح الاسم مع الإبقاء على جميع الارتباطات");
+      toast.success((data as Row | null)?.["mode"] === "year" ? "صُحّح الاسم لهذه المدرسة وهذا العام فقط؛ التعريف مستخدم في أعوام أخرى ويبقى كما هو فيها" : "صُحّح الاسم مع الإبقاء على جميع الارتباطا��");
     } catch (error) { toast.error(arabicError(error)); } finally { setBusy(false); }
   };
   const remove = async (item: StructureItem) => {

@@ -82,7 +82,7 @@ try {
   const late2 = await task(day(-1)); await tick();
   check("kill switch blocks execution", (await auNotes(pr.id)) === 1);
   await owner.c.rpc("au_set_kill", { _org: org, _on: false, _reason: "" }); await tick();
-  check("after release �� delivered once", (await auNotes(pr.id)) === 2);
+  check("after release → delivered once", (await auNotes(pr.id)) === 2);
   const n2 = (await admin.from("notifications").select("title").eq("user_id", pr.id).like("dedupe_key", `au:%${late2}%`).single()).data;
   check("unapproved draft not used in execution", n2?.title === def.title, n2);
   // condition revalidated at execution: task completed / recipient out of scope

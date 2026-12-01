@@ -12,7 +12,7 @@
 - لا يوجد محرك قواعد عام. الأتمتة الحالية **مُبرمجة داخل كل قسم** (hard-coded) وتعمل بشكل سليم؛ يجب **عدم استبدالها أو تكرارها**.
 - يوجد بالفعل نمطان صالحان لإعادة الاستخدام: **Outbox** (`acct_outbox`, `evt_outbox`, `sf_outbox`, `api_deliveries`) و**Triggers تُدرج في قائمة انتظار** (`_api_emit_trg` على 6 جداول).
 - البنية المقترحة: **محرك داخل Postgres بالكامل** (SQL + SECURITY DEFINER) بدون خدمات خارجية: Outbox للأحداث ← طابور تنفيذ بـ `FOR UPDATE SKIP LOCKED` ← إجراءات داخلية مسجلة في دليل مغلق (Action Registry) تستدعي RPCs القائمة فقط.
-- **لا مهمة cron جديدة في الشريحة الأولى**: يُضاف استدعاء `automation_tick()` إلى مهمة قائمة (`rikaz-homework-tick` كل 15 دقيقة) بشرط خروج فوري عند فراغ الطا��ور.
+- **لا مهمة cron جديدة في الشريحة الأولى**: يُضاف استدعاء `automation_tick()` إلى مهمة قائمة (`rikaz-homework-tick` كل 15 دقيقة) بشرط خروج فوري عند فراغ الطابور.
 - **أول شريحة رأسية مقترحة**: «متابعة التكليفات الإدارية المتأخرة» → إشعار داخلي لمُسنِد التكليف فقط (لا مال، لا واتساب، لا تعديل بيانات)، بقاعدة معطلة افتراضيًا، ومحاكاة قبل الاعتماد، واعتماد مدير النظام.
 
 ---
@@ -117,7 +117,7 @@
 ### 1.10 الخدمات المركزية والخلفية
 
 - Outboxes: `acct_outbox` (رسالة «الحساب جاهز»)، `evt_outbox` (الفعاليات)، `sf_outbox` (910 صف `blocked` بانتظار ربط وافق — وافق معطل)، `api_deliveries`.
-- جولات التشغيل: `attendance_tick_runs`, `ev_tick_runs`, `file_cleanup_runs`, `cleanup_alerts`, `sf_carry_runs`, `tt_gen_runs`, `class_group_runs`.
+- ج��لا�� التشغيل: `attendance_tick_runs`, `ev_tick_runs`, `file_cleanup_runs`, `cleanup_alerts`, `sf_carry_runs`, `tt_gen_runs`, `class_group_runs`.
 - مساعد «سند»: `src/lib/sanad.functions.ts` (`askSanad`، قراءة فقط بعميل RLS للمستخدم، مفتاح `GEMINI_API_KEY`)، و`src/components/sanad.tsx`.
 - مكان المركز المقترح: بطاقة جديدة في `src/components/owner-portal.tsx` بجوار بطاقة «التكاملات وواجهات API» (السطر 143)، ومسار `/app/automation` بنفس نمط `/app/integrations` (شريط تبويبات خاص بلا قائمة جانبية، `src/lib/roles.ts` السطر 129).
 

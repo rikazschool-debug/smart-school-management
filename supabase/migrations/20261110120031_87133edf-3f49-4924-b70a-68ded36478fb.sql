@@ -29,7 +29,7 @@ create or replace function public._perm_valid(_section text, _action text, _scop
 
 insert into perm_role_grants(role_id, section, action, scope)
 select r.id, 'hr_employees', 'print', 'org' from perm_roles r
-where r.name='مدير إدارة الموارد البشرية' and r.archived_at is null
+where r.name='مدير إدارة الموا��د البشرية' and r.archived_at is null
   and not exists (select 1 from perm_role_grants g where g.role_id=r.id and g.section='hr_employees' and g.action='print');
 
 -- 2) hr_me exposes caps.print

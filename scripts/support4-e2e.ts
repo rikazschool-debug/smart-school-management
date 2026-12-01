@@ -92,7 +92,7 @@ try {
   // 5 reopen re-arms the resolution alert
   await pr1.c.rpc("support_reply", { _ticket: T2, _body: "تم الحل", _client_key: null });
   await act(pr1, T2, "resolve", null, "تم الإصلاح");
-  await act(tch, T2, "reopen", null, "عا��ت");
+  await act(tch, T2, "reopen", null, "عادت");
   const t5 = (await get(pr1, T2)).data.ticket;
   await admin.from("support_tickets").update({ resolve_due: past(0.1) }).eq("id", T2);
   await tick([T2]);

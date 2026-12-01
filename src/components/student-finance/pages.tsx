@@ -18,7 +18,7 @@ import { t as tx, useT } from "@/i18n";
 
 type Cell = string | number;
 const useRpc = (name: string, schoolId: string, yearId: string) => useQuery({ queryKey: [...SF_KEY, name, schoolId, yearId], queryFn: async () => { const { data, error } = await db.rpc(name, { _school: schoolId, _year: yearId || null }); if (error) throw error; return data as Row[]; }, retry: false });
-// grade names repeat across stages («أول» الا��تدائية / المتوسطة), so grade filters always carry the stage
+// grade names repeat across stages («أول» الابتدائية / المتوسطة), so grade filters always carry the stage
 const gradeKey = (c: Row | null | undefined) => (c?.["grade"] ? [c["stage"], c["grade"]].filter(Boolean).join(" — ") : "");
 const clsText = (c: Row | null | undefined) => [c?.["stage"], c?.["grade"], c?.["section"]].filter(Boolean).join(" / ");
 const uniq = (xs: unknown[]) => [...new Set(xs.filter(Boolean).map(String))].sort();

@@ -32,7 +32,7 @@ if (process.argv.includes("--teardown")) {
 let fx: any = {};
 try {
   const owner = await user("owner"), pr = await user("pr"), t1 = await user("t1"), t2 = await user("t2"), t3 = await user("t3"), out = await user("out");
-  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة اجتماعات التواصل", _school_name: "فرع" })).data; orgs.push(org);
+  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة اجتماع��ت التواصل", _school_name: "فرع" })).data; orgs.push(org);
   const S = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(S);
   for (const [u, r] of [[pr, "principal"], [t1, "teacher"], [t2, "teacher"], [t3, "teacher"], [out, "teacher"]] as any[]) await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: S, role: r });
   fx = { org, schools: [S], pw, pr: pr.email, t1: t1.email, t2: t2.email };

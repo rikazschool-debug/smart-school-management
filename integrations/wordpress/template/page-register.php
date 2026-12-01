@@ -27,7 +27,7 @@ $wa_url  = '';
 if ( $_SERVER['REQUEST_METHOD'] === 'POST' && isset( $_POST['almalki_register_nonce'] ) ) {
 
     if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['almalki_register_nonce'] ) ), 'almalki_register_action' ) ) {
-        $error = '��دث خطأ في التحقق الأمني. يرجى المحاولة مرة أخرى.';
+        $error = 'حدث خطأ في التحقق الأمني. يرجى المحاولة مرة أخرى.';
     } else {
 
         $parent_name  = sanitize_text_field( wp_unslash( $_POST['parent_name']   ?? '' ) );
@@ -307,7 +307,7 @@ $post_school = $_POST['school'] ?? '';
   </div>
 </section>
 
-<!-- ═══════════════════════════════════���══════════════════
+<!-- ══════════════════════════════════════════════════════
      قسم الشروط والمستندات
 ══════════════════════════════════════════════════════ -->
 <section id="reg-conditions" dir="rtl" style="background:linear-gradient(180deg,#f0f4ff 0%,#fff 100%);padding:72px 0 80px;">

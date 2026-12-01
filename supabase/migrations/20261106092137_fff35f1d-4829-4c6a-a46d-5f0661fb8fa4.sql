@@ -332,7 +332,7 @@ create or replace function public.hr_open_preview(_org uuid, _kind text, _rows j
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if _kind not in ('leave','advance') then raise exception 'نوع غير معروف'; end if;
-  if not _hr_open_gate(_org,_kind, case _kind when 'leave' then 'balances' else 'draft' end) then raise exception 'غير مصرح'; end if;
+  if not _hr_open_gate(_org,_kind, case _kind when 'leave' then 'balances' else 'draft' end) then raise exception 'غير مص��ح'; end if;
   return _hr_open_check(_org,_kind,_rows,'prepare');
 end $$;
 
@@ -434,7 +434,7 @@ begin
   when 'R04' then
     cols := '["الرقم","الاسم","المدرسة","المدينة","الحي","الشارع","المبنى","الرمز البريدي"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.employee_no,e.full_name,(select name from schools where id=_hr_emp_school(e.id)),coalesce(a.city,'غير مسجل'),
-        case when a.district is null then null when z.s then a.district else '��•••' end, case when a.street is null then null when z.s then a.street else '••••' end,
+        case when a.district is null then null when z.s then a.district else '••••' end, case when a.street is null then null when z.s then a.street else '••••' end,
         case when a.building is null then null when z.s then a.building else '••••' end, case when a.postal_code is null then null when z.s then a.postal_code else '••••' end) order by e.full_name),'[]'),
       jsonb_build_object('count',count(*),'with_address',count(a.employee_id),'without_address',count(*)-count(a.employee_id))
       into rows, tot from hr_employees e left join hr_employee_addresses a on a.employee_id=e.id cross join lateral (select _hr_emp_ok(e.id,'sensitive') s) z

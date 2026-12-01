@@ -146,7 +146,7 @@ begin
   if not is_org_owner(_org) then raise exception 'إدارة الصلاحيات لمالك المؤسسة' using errcode='42501'; end if;
   if not exists(select 1 from perm_roles where id=_id and org_id=_org) then raise exception 'قوالب النظام لا تُؤرشف'; end if;
   select count(*) into n from perm_assignments where role_id=_id;
-  if _archive and n > 0 then raise exception 'الدور مسند إلى % مستخدم؛ انقل إسناداتهم أ��لًا', n; end if;
+  if _archive and n > 0 then raise exception 'الدور مسند إلى % مستخدم؛ انقل إسناداتهم أولًا', n; end if;
   update perm_roles set archived_at = case when _archive then now() end, updated_at=now() where id=_id;
   insert into perm_log(org_id,actor,action,role_id,reason) values (_org,auth.uid(),case when _archive then 'role_archive' else 'role_restore' end,_id,_reason);
 end $$;

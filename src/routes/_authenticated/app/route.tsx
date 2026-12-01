@@ -100,7 +100,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   comm_manage: { to: "/app/communication", label: "إدارة المجموعات", icon: UserCog, tab: "manage" },
   profile: { to: "/app/profile", label: "الملف الشخصي", icon: UserCircle },
   notifications: { to: "/app/notifications", label: "الإشعارات", icon: Bell },
-  support: { to: "/app/support", label: "الدعم وال��ساعدة", icon: LifeBuoy },
+  support: { to: "/app/support", label: "الدعم والمساعدة", icon: LifeBuoy },
   calls: { to: "/app/calls", label: "المكالمات الهاتفية", icon: Phone },
   procurement: { to: "/app/procurement", label: "العهد والمشتريات", icon: ReceiptText },
   school_home: { to: "/app/school-home", label: "لوحة المدرسة", icon: LayoutDashboard },

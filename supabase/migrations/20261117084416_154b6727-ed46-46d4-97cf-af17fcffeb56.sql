@@ -111,7 +111,7 @@ declare m sv5_measures; sch uuid; g grades; secs uuid[]; crs courses; tid uuid; 
  if coalesce(_p->>'kind','') not in ('school','diagnostic','formative','final','nafes','qudrat','tahsili') then raise exception 'اختر نوع المقياس'; end if;
  scale:=nullif(_p->>'scale_max','')::numeric; if scale is null or scale<=0 or scale>1000 then raise exception 'حدد الدرجة العظمى لسلم القياس (أكبر من صفر)'; end if;
  if length(trim(coalesce(_p->>'title','')))<3 or length(trim(coalesce(_p->>'source_note','')))<3 or length(trim(coalesce(_p->>'period_label','')))<2 or nullif(_p->>'measured_on','') is null then raise exception 'أكمل العنوان ومصدر البيانات والفترة وتاريخ القياس'; end if;
- if _id is not null and scale<>m.scale_max and exists(select 1 from sv5_results where measure_id=m.id) then raise exception 'لا يتغير سلم الدرجات بعد إدخال نتائج'; end if;
+ if _id is not null and scale<>m.scale_max and exists(select 1 from sv5_results where measure_id=m.id) then raise exception 'لا يتغير سلم الدرجات بعد إدخال ن��ائج'; end if;
  if _id is null then
   insert into sv5_measures(org_id,school_id,origin,kind,title,source_note,measured_on,year_id,term_id,period_label,stage_id,grade_id,section_ids,subject_id,course_id,teacher_id,scale_max,scale_note,created_by)
   values(school_org(sch),sch,'external',_p->>'kind',trim(_p->>'title'),trim(_p->>'source_note'),(_p->>'measured_on')::date,(_p->>'year_id')::uuid,nullif(_p->>'term_id','')::uuid,trim(_p->>'period_label'),g.stage_id,g.id,secs,sub,crs.id,tid,scale,nullif(trim(_p->>'scale_note'),''),auth.uid()) returning id into nid;

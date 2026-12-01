@@ -146,7 +146,7 @@ declare v hr_rc_vacancies;
 begin
   select * into v from hr_rc_vacancies where id=_id for update;
   if v.id is null or not _hr_rc_ok(v.school_id,'view') then raise exception 'غير موجود أو غير مصرح'; end if;
-  if v.rev <> _rev then raise exception 'تغير السجل؛ حدّث الصفحة'; end if;
+  if v.rev <> _rev then raise exception 'تغير السج��؛ حدّث الصفحة'; end if;
   if _action in ('approve','reject') then
     if v.status <> 'requested' or not _hr_rc_ok(v.school_id,'approve') then raise exception 'غير مصرح باعتماد الشاغر'; end if;
     if v.created_by = auth.uid() then raise exception 'لا يعتمد الشاغر من أنشأ الاحتياج'; end if;
@@ -302,7 +302,7 @@ begin
   else
     select 'E'||lpad((coalesce(max(nullif(regexp_replace(employee_no,'\D','','g'),'')::int),0)+1)::text,4,'0') into no from hr_employees where org_id=c.org_id and employee_no ~ '^E[0-9]+$';
     insert into hr_employees(org_id,employee_no,full_name,national_id,phone,email,job_title,hire_date,status,notes,created_by)
-    values(c.org_id,no,c.full_name,c.national_id,c.phone,c.email,o.terms->>'job_title',(o.terms->>'start_date')::date,'active','من التوظيف: '||v.ref,auth.uid()) returning id into nid;
+    values(c.org_id,no,c.full_name,c.national_id,c.phone,c.email,o.terms->>'job_title',(o.terms->>'start_date')::date,'active','من التو��يف: '||v.ref,auth.uid()) returning id into nid;
     insert into hr_assignments(org_id,employee_id,school_id,job_title,start_date,is_primary,created_by) values(c.org_id,nid,v.school_id,o.terms->>'job_title',(o.terms->>'start_date')::date,true,auth.uid());
   end if;
   update hr_rc_candidates set stage='converted', employee_id=nid, converted_by=auth.uid(), converted_at=now(), rev=rev+1 where id=_cand;

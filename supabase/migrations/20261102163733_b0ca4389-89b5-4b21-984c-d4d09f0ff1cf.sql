@@ -327,7 +327,7 @@ create or replace function public.adm_minutes_save(_meeting uuid, _d jsonb, _rev
 declare m adm_meetings; x adm_minutes; c adm_minutes; allowed uuid[]; pr uuid[]; ab uuid[]; nid uuid; begin
   select * into m from adm_meetings where id=_meeting;
   if m.id is null or not (m.organizer=auth.uid() or m.minutes_writer=auth.uid()) then raise exception 'تحرير المحضر للمنظم أو كاتب المحضر المعيّن'; end if;
-  if m.status in ('draft','cancelled') then raise exception 'يُك��ب المحضر بعد إرسال الدعوة'; end if;
+  if m.status in ('draft','cancelled') then raise exception 'يُكتب المحضر بعد إرسال الدعوة'; end if;
   if jsonb_typeof(coalesce(_d->'topics','[]')) <> 'array' then raise exception 'صيغة الموضوعات غير صالحة'; end if;
   select array_agg(user_id) || m.organizer into allowed from adm_meeting_members where meeting_id=_meeting;
   select coalesce(array_agg(distinct v::uuid), '{}') into pr from jsonb_array_elements_text(coalesce(_d->'present','[]')) v;
