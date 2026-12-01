@@ -94,7 +94,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('course.assignment.decided','قرار تكليف معلم بمقرر',array['teacher'],'course_assignments','school','teacher_assignments','trigger','فوري','normal','assignment_id','decide_assignment','registered',null),
  ('api.key.expiring','قرب انتهاء صلاحية مفتاح API',array['owner'],'_owner_integrations','central','api_keys','scan','يومي','sensitive','key+expiry','_api_alert جزئيًا','registered',null),
  ('api.requests.failing','تكرار فشل طلبات API',array['owner'],'_owner_integrations','central','api_requests','scan','كل 15 دقيقة','sensitive','key+hour','_api_alert','registered',null),
- ('api.limit.exceeded','تجاوز حدود الاستخدام',array['owner'],'_owner_integrations','central','api_requests','trigger','فوري','sensitive','key+window','_api_alert','registered',null),
+ ('api.limit.exceeded','ت��اوز حدود الاستخدام',array['owner'],'_owner_integrations','central','api_requests','trigger','فوري','sensitive','key+window','_api_alert','registered',null),
  ('api.webhook.failed','فشل إرسال Webhook',array['owner'],'_owner_integrations','central','api_deliveries','trigger','عند الإرسال اليدوي','sensitive','delivery_id',null,'registered','الإرسال يبقى يدويًا');
 
 -- ===== variables / operators =====

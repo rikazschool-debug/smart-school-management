@@ -14,7 +14,7 @@ begin
 
   forms := $j$[
   {"key":"trainer_eval","title":"تقييم مقدم البرنامج",
-   "purpose":"رأي المشارك في أداء مقدم البرنامج بأسئلة منفصلة على مقياس واحد. منفصل عن تقييم ا��بر��امج، ولا يقيس التعلم أو التطبيق أو الأثر.",
+   "purpose":"رأي المشارك في أداء مقدم البرنامج بأسئلة منفصلة على مقياس واحد. منفصل عن تقييم البرنامج، ولا يقيس التعلم أو التطبيق أو الأثر.",
    "acceptance":"إجابة لكل سؤال من المقياس نفسه أو «لا ينطبق»؛ التعليقات اختيارية ولا تظهر في ملخص الإدارة.",
    "note":"نموذج داخلي من إعداد ركاز يقيس رأي المشارك في المقدم فقط.",
    "refs":[{"s":"lf","use":"معيار Evidence: فصل الرضا عن التعلم والتطبيق والأثر","limits":"ممارسة دولية استرشادية؛ الأسئلة صياغة داخلية."}],
@@ -101,7 +101,7 @@ begin
    "spec":{"approve":"principal","teacher":true,"create":["supervisor","principal","teacher"],"steps":true,"sections":[
     {"title":"المصدر","fields":[
       {"key":"source","label":"مصدر الاحتياج","type":"select","required":true,"options":["زيارة","تحليل نتائج","مراجعة أعمال","طلب المعلم","احتياج تخصصي معتمد"]},
-      {"key":"source_ref","label":"مرجع المصدر","type":"text","required":true,"example":"زيارة SV-1A2B3C4D بتاريخ 10/11"},
+      {"key":"source_ref","label":"مرجع ا��مصدر","type":"text","required":true,"example":"زيارة SV-1A2B3C4D بتاريخ 10/11"},
       {"key":"need_evidence","label":"الدليل على الاحتياج","type":"textarea","required":true,"help":"ما الذي لوحظ أو قيس؟ لا تكتب حكمًا عامًا."}]},
     {"title":"الاحتياج","fields":[
       {"key":"need","label":"وصف الاحتياج","type":"textarea","required":true},

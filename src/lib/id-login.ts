@@ -14,7 +14,7 @@ export function idLoginMessage(key: string): string {
     case "send_failed": return "تعذر إرسال الرمز الآن. حاول لاحقًا. " + CONTACT;
     case "student_mismatch": return "تعذر الدخول بالبيانات المدخلة. تأكد من رقم الهوية ورقم الطالب.";
     case "not_found": case "no_account": case "no_phone": case "conflict_account": case "conflict_phone":
-      return "تعذر إرسال رمز لهذا الرقم. تأكد من اختيار البوابة الصحيحة. " + CONTACT;
+      return "تعذر إرسال رمز لهذا الر��م. ��أكد من اختيار البوابة الصحيحة. " + CONTACT;
     default: return "حدث خطأ غير متوقع. حاول مرة أخرى.";
   }
 }

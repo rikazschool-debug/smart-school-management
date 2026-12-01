@@ -1,5 +1,5 @@
 // Shared attendance labels/helpers. All rules live in SQL (scan_attendance, pickup_* RPCs); these only label them.
-export const DAY_STATUS: Record<string, string> = { present: "حاضر", late: "متأخر", pending_review: "غياب يحتاج مراجعة", absent: "غائب", excused: "غياب بعذر", in_school_absent: "دخل المدرسة ولم يحضر الفصل" };
+export const DAY_STATUS: Record<string, string> = { present: "حاضر", late: "مت��خر", pending_review: "غياب يحتاج مراجعة", absent: "غائب", excused: "غياب بعذر", in_school_absent: "دخل المدرسة ولم يحضر الفصل" };
 export const DAY_TONE: Record<string, string> = {
   present: "bg-primary/10 text-primary", late: "bg-amber-500/15 text-amber-700 dark:text-amber-300", pending_review: "bg-muted text-foreground",
   absent: "bg-destructive/10 text-destructive", excused: "bg-secondary text-secondary-foreground", in_school_absent: "bg-destructive/10 text-destructive",

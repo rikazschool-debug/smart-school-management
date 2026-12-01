@@ -97,7 +97,7 @@ declare g record; _k text; st record; cid uuid; key text; begin
   else
     _k := case when _family_ok(_student, _guardian, _staff_user, 'teacher') then 'teacher' when _family_ok(_student, _guardian, _staff_user, 'admin') then 'admin' else null end;
   end if;
-  if _k is null then raise exception 'لا توجد علاقة تعليمية أو أسرية سارية تس��ح بهذه المحادثة'; end if;
+  if _k is null then raise exception 'لا توجد علاقة تعليمية أو أسرية سارية تسمح بهذه المحادثة'; end if;
   key := 'family:' || _student || ':' || _guardian || ':' || _staff_user;
   insert into conversations(org_id, school_id, kind, student_id, guardian_id, staff_user_id, staff_kind, dedupe_key, created_by)
     values (school_org(st.school_id), st.school_id, 'family', _student, _guardian, _staff_user, _k, key, auth.uid())

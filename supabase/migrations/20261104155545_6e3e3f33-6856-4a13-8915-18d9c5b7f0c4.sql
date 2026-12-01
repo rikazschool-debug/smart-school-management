@@ -66,7 +66,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
   select jsonb_build_object(
     'areas', jsonb_build_array(
       jsonb_build_object('key','school_admin','label','إدارة المدارس'),
-      jsonb_build_object('key','evaluation','label','نظام التقييم الشامل'),
+      jsonb_build_object('key','evaluation','label','نظا�� التقييم الشامل'),
       jsonb_build_object('key','admissions','label','القبول والتسجيل'),
       jsonb_build_object('key','finance','label','المالية والمحاسبة'),
       jsonb_build_object('key','operations','label','النقل المدرسي والصيانة'),
@@ -324,7 +324,7 @@ begin
   for i in select * from jsonb_array_elements(_items) loop
     if coalesce(i->>'code','')='' or coalesce(trim(i->>'text'),'')='' then raise exception 'لكل بند رمز ونص'; end if;
     if i->>'code' = any(codes) then raise exception 'رمز بند مكرر'; end if; codes := codes || (i->>'code');
-    if i ? 'weight' and (i->>'weight')::numeric <= 0 then raise exception 'الوزن يجب أن يكون ��وجبًا'; end if;
+    if i ? 'weight' and (i->>'weight')::numeric <= 0 then raise exception 'الوزن يجب أن يكون موجبًا'; end if;
   end loop;
   select id into _id from ev_forms where org_id=_org and kind=_kind and role_key=_role and status='draft';
   if _id is null then

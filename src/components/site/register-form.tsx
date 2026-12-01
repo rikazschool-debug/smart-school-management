@@ -12,7 +12,7 @@ import { CheckCircle2, ClipboardList, Headphones, ShieldCheck } from "lucide-rea
 import { useT, t } from "@/i18n";
 import { tw } from "@/i18n/ws28";
 
-const STAGES = [["kg", "رياض الأطفال"], ["primary", "ابتدائي"], ["middle", "متوسط"], ["secondary", "ثانوي"], ["intl", "مسار دولي"]] as const;
+const STAGES = [["kg", "رياض الأطفا��"], ["primary", "ابتدائي"], ["middle", "متوسط"], ["secondary", "ثانوي"], ["intl", "مسار دولي"]] as const;
 const mkSchema = () => z.object({
   org_name: z.string().trim().min(2, tw("اسم المؤسسة مطلوب")).max(150),
   contact_name: z.string().trim().min(2, tw("اسم المسؤول مطلوب")).max(100),

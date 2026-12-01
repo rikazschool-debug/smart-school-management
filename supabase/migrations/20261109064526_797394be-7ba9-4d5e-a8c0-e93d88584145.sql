@@ -49,10 +49,10 @@ declare n text := _idl_nid(_nid); ph text := _idl_phone(_phone); by_id uuid[]; b
 begin
   if n is null or n !~ '^[12]\d{9}$' then return jsonb_build_object('action','review','why','رقم الهوية/الإقامة ناقص أو غير صحيح'); end if;
   if ph is null then return jsonb_build_object('action','review','why','الجوال ناقص أو غير صحيح'); end if;
-  if exists(select 1 from hr_employees where org_id=_org and _idl_nid(national_id)=n) then return jsonb_build_object('action','review','why','للهوية ملف موظف في ال��ؤسسة'); end if;
+  if exists(select 1 from hr_employees where org_id=_org and _idl_nid(national_id)=n) then return jsonb_build_object('action','review','why','للهوية ملف موظف في المؤسسة'); end if;
   if exists(select 1 from guardians where _idl_nid(national_id)=n) then return jsonb_build_object('action','review','why','الهوية مسجلة لولي أمر'); end if;
   if exists(select 1 from org_owner_identity where _idl_nid(national_id)=n) then return jsonb_build_object('action','review','why','الهوية مسجلة لمالك مؤسسة'); end if;
-  if exists(select 1 from hr_employees where org_id<>_org and _idl_nid(national_id)=n) then return jsonb_build_object('action','review','why','الهوية مسجلة في مؤسسة أخرى'); end if;
+  if exists(select 1 from hr_employees where org_id<>_org and _idl_nid(national_id)=n) then return jsonb_build_object('action','review','why','الهوية مسجلة ��ي مؤسسة أخرى'); end if;
   select array_agg(distinct user_id) into by_id from teachers where _idl_nid(national_id)=n and user_id is not null;
   select array_agg(distinct x) into by_ph from (
     select user_id x from hr_employees where _idl_phone(phone)=ph and user_id is not null

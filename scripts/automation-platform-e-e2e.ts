@@ -116,7 +116,7 @@ try {
   }
   const GR: Record<string, any> = {};
   const phone: Record<string, string | null> = { g1: "0551234561", g2: "0551234562", g3: null, g4: "0551234564", g5: "0551234565", g6: "0551234566" };
-  for (const [k, u] of [["g1", g1], ["g2", g2], ["g3", g3], ["g4", g4], ["g5", g5], ["g6", g6]] as any[]) { GR[k] = await ins("guardians", { school_id: S, full_name: `و��ي ${k}`, user_id: u.id, phone: phone[k] }); await ins("memberships", { user_id: u.id, org_id: org, school_id: S, role: "guardian" }); }
+  for (const [k, u] of [["g1", g1], ["g2", g2], ["g3", g3], ["g4", g4], ["g5", g5], ["g6", g6]] as any[]) { GR[k] = await ins("guardians", { school_id: S, full_name: `ولي ${k}`, user_id: u.id, phone: phone[k] }); await ins("memberships", { user_id: u.id, org_id: org, school_id: S, role: "guardian" }); }
   const link = (s: string, gk: string, follow = true) => ins("student_guardians", { school_id: S, student_id: F[s], guardian_id: GR[gk].id, relationship: "أب", can_follow: follow, can_pickup: follow, verified: true });
   await link("A", "g1"); await link("E", "g1"); await link("B", "g2"); await link("C", "g3"); await link("D", "g4"); await link("F", "g6"); await link("A", "g5", false);
   const stB = await ins("students", { school_id: SB, full_name: "طالب منظمة أخرى" });
