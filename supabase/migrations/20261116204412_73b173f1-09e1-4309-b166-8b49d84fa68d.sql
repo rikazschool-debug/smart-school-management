@@ -44,7 +44,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
 ('pd_need','الاحتياج التدريبي','توثيق احتياج مهني من مصدر موثّق','need',false,
  '{"teacher":true,"create":["supervisor","principal","teacher"],"approve":"principal","sections":[
   {"title":"المصدر","fields":[{"key":"source","label":"مصدر الاحتياج","type":"select","required":true,"options":["زيارة","تحليل نتائج","مر��جعة أعمال","طلب المعلم","احتياج تخصصي معتمد"]},{"key":"source_ref","label":"مرجع المصدر","type":"text","required":true}]},
-  {"title":"الاحتياج","fields":[{"key":"need","label":"وصف الاحتياج","type":"textarea","required":true},{"key":"domain","label":"المجال","type":"select","options":["التدريس","نواتج التعلم","التوجيه الطلابي","الأنشطة المدرسية"]},{"key":"priority","label":"الأولوية","type":"select","options":["عالية","متوسطة","منخفضة"]}]}]}',
+  {"title":"الاحتياج","fields":[{"key":"need","label":"وصف الاحتياج","type":"textarea","required":true},{"key":"domain","label":"المجال","type":"select","options":["التدريس","نواتج التعلم","التوجيه الطلا��ي","الأنشطة المدرسية"]},{"key":"priority","label":"الأولوية","type":"select","options":["عالية","متوسطة","منخفضة"]}]}]}',
  '{"create":"المشرف أو المدير أو المعلم بطلبه","review":"المشرف","approve":"المدير","view":"المعلم","export":"المدير"}',
  'المصدر إلزامي ولا يُشترط وجود زيارة','احتياج معتمد'),
 ('pd_plan','خطة التطوير الفردية','خطة لمعالجة احتياج مهني موثّق','pd_plan',false,
@@ -64,7 +64,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
   {"title":"التقييم","fields":[{"key":"program_ref","label":"البرنامج","type":"text","required":true},{"key":"q1","label":"ارتباط المحتوى باحتياجي","type":"select","required":true,"options":["موافق","محايد","غير موافق"]},{"key":"q2","label":"قابلية التطبيق في الصف","type":"select","required":true,"options":["��وافق","محايد","غير موافق"]},{"key":"q3","label":"كفاية الوقت","type":"select","required":true,"options":["موافق","محايد","غير موافق"]},{"key":"comments","label":"ملاحظات","type":"textarea"}]}]}',
  '{"create":"المشاركون","approve":"لا يوجد","view":"المشرف والمدير"}',
  'لا ينتج رقمًا إجماليًا','آراء المشاركين'),
-('trainer_eval','تقييم المدرب','رأي في أداء م��دم البرنامج منفصل عن تقييم البرنامج','trainer_eval',false,
+('trainer_eval','تقييم المدرب','رأي في أداء مقدم البرنامج منفصل عن تقييم البرنامج','trainer_eval',false,
  '{"create":["supervisor","principal","teacher"],"approve":"none","sections":[
   {"title":"التقييم","fields":[{"key":"program_ref","label":"البرنامج","type":"text","required":true},{"key":"trainer","label":"المدرب","type":"text","required":true},{"key":"q1","label":"وضوح العرض","type":"select","required":true,"options":["موافق","محايد","غير موافق"]},{"key":"q2","label":"التفاعل مع المشاركين","type":"select","required":true,"options":["موافق","محايد","غير موافق"]},{"key":"comments","label":"ملاحظات","type":"textarea"}]}]}',
  '{"create":"المشاركون أو المشرف","approve":"لا يوجد","view":"المشرف والمدير"}',

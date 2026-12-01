@@ -98,7 +98,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   comm_groups: { to: "/app/communication", label: "المجموعات", icon: Users, tab: "groups" },
   circulars: { to: "/app/circulars", label: "التعاميم", icon: Megaphone },
   comm_manage: { to: "/app/communication", label: "إدارة المجموعات", icon: UserCog, tab: "manage" },
-  profile: { to: "/app/profile", label: "الملف الشخصي", icon: UserCircle },
+  profile: { to: "/app/profile", label: "المل�� الشخصي", icon: UserCircle },
   notifications: { to: "/app/notifications", label: "الإشعارات", icon: Bell },
   support: { to: "/app/support", label: "الدعم والمساعدة", icon: LifeBuoy },
   calls: { to: "/app/calls", label: "المكالمات الهاتفية", icon: Phone },

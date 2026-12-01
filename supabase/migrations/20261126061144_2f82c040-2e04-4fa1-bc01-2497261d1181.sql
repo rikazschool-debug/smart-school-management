@@ -620,7 +620,7 @@ insert into au_variables(event_code,key,label,type,options,source) values
  ('people.student.placed','section','الشعبة','uuid',null,'enrollments.section_id'),
  ('people.student.transferred','school','المدرسة','uuid',null,'enrollments.school_id'),
  ('people.student.transferred','section','الشعبة الجديدة','uuid',null,'enrollments.section_id'),
- ('people.student.transferred','from_section','الشعب�� السابقة','uuid',null,'enrollments (ended)'),
+ ('people.student.transferred','from_section','الشعبة السابقة','uuid',null,'enrollments (ended)'),
  ('edu.results.published','kind','النوع','status','{homework,test}','homework.kind'),
  ('edu.results.published','published_count','عدد النتائج المنشورة','number',null,'homework_grades'),
  ('edu.results.published','avg_pct','متوسط النسبة','percent',null,'homework_grades.score / max_score'),

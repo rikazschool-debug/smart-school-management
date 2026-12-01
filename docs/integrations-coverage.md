@@ -27,7 +27,7 @@
 | المدارس | الطلاب والقبول | الطلاب وأولياء الأمور | التسكين في الشعب (`enrollments`) | `/api/public/v1/enrollments` | قراءة | `id` `school_id` `student_id` `section_id` `year_id` `status` `start_date` `end_date` `updated_at` | — |  |
 | المدارس | الطلاب والقبول | رسوم الطلاب والنقل | الحسابات المالية (المستحقات) (`fin_obligations`) | `/api/public/v1/fin_obligations` | قراءة | `id` `school_id` `student_id` `year_id` `term` `kind` ●`amount` ●`remaining` `status` `due_date` `updated_at` | finance |  |
 | المدارس | الطلاب والقبول | رسوم الطلاب والنقل | السداد وسندات القبض (`payments`) | `/api/public/v1/payments` | قراءة، إضافة باعتماد | `id` `school_id` `student_id` ●`amount` `method` `paid_at` ●`ref` ●`payer` `notes` `allocations` `status` `receipt_number` `created_at` | finance | كل عملية سداد واردة تنتظر اعتماد مدير النظام ثم تُسجل عبر مسار التحصيل نفسه؛ لا حذف ولا تعديل |
-| المدارس | الطلاب والقبول | رسوم الطلاب والنقل | طلبات السداد الواردة (`payment_requests`) | `/api/public/v1/payment_requests` | قراءة، إلغاء طلب | `id` `school_id` `student_id` ●`amount` `status` `collection_id` `reason` `created_at` `decided_at` | finance | يمكن للنظام المرسل إلغاء طلبه ما دام بانتظار الاعتماد |
+| المدارس | الطلاب والقبول | رسوم الطلاب والنق�� | طلبات السداد الواردة (`payment_requests`) | `/api/public/v1/payment_requests` | قراءة، إلغاء طلب | `id` `school_id` `student_id` ●`amount` `status` `collection_id` `reason` `created_at` `decided_at` | finance | يمكن للنظام المرسل إلغاء طلبه ما دام بانتظار الاعتماد |
 | المدارس | الطلاب والقبول | رسوم الطلاب والنقل | سندات القبض (`receipts`) | `/api/public/v1/receipts` | قراءة | `id` `school_id` `student_id` `collection_id` `number` `issued_at` | finance | السندات للقراءة فقط ولا تحذف |
 | المدارس | الطلاب والقبول | رسوم الطلاب والنقل | قوائم الرسوم المعتمدة (`fee_prices`) | `/api/public/v1/fee_prices` | قراءة | `id` `school_id` `year_id` `kind` `grade_id` `transport_type` `term1` `term2` `due1` `due2` `updated_at` | finance | القوائم المعتمدة فقط؛ المسودات لا تظهر |
 | المدارس | الطلاب والقبول | رسوم الطلاب والنقل | النقل المدرسي (`transport`) | `/api/public/v1/transport` | قراءة | `id` `school_id` `student_id` `year_id` `term` `transport_type` `bus_id` `starts` `active` `exempt` `updated_at` | finance |  |
@@ -143,7 +143,7 @@
 | المستخدمون والدعوات (`members_info`) | مستبعد | الحسابات والعضويات لا تُتاح؛ منع رفع الصلاحيات |
 | الكادر التعليمي والإداري (`people_staff`) | مغطى | بيانات الموظفين |
 | النتائج (`results_info`) | مغطى | التقارير والإحصائيات |
-| اليوم الدراسي والحصص وا��فس�� (`schedule_day`) | مغطى | حصص الانتظار |
+| اليوم الدراسي والحصص والفسح (`schedule_day`) | مغطى | حصص الانتظار |
 | الفروع ولوحة المدرسة (`branches_info`) | مغطى | المدارس والفروع |
 | ضبط المحادثات — الردود المحفوظة والآلية والصوتيات (`chat_settings`) | مستبعد | إعدادات داخلية |
 | الحضور والانصراف (`hr_attendance`) | مغطى | حضور الموظفين، الإجازات الرسمية |

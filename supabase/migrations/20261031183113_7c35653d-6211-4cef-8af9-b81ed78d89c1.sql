@@ -319,7 +319,7 @@ declare p record; pol record; fid uuid := gen_random_uuid(); path text; begin
   select * into pol from file_policies where school_id=p.school_id;
   if pol is null then select * into pol from (select 10485760::bigint max_bytes, '{application/pdf,image/png,image/jpeg,image/webp,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/plain}'::text[] allowed_types) q; end if;
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
-  if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% مي��ابايت)', pol.max_bytes/1048576; end if;
+  if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
   path := p.school_id || '/' || fid;
   insert into files(id, school_id, storage_path, name, description, category, mime_type, size_bytes, source_type, source_id) values (fid, p.school_id, path, left(_name,200), _description, _category, _mime, _size, 'post', _post);
   return query select fid, path;

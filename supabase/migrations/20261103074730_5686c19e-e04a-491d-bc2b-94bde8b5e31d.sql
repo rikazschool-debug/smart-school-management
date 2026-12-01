@@ -203,7 +203,7 @@ declare t support_tickets; nid uuid; begin
   else _recipient := null; end if;
   insert into support_notes(ticket_id, author, kind, recipient, body, client_key) values (_ticket, auth.uid(), _kind, _recipient, left(trim(_body),4000), _client_key) returning id into nid;
   perform _support_event(_ticket, case _kind when 'private' then 'note_private' else 'note_team' end, null, null, '{}');
-  if _kind='private' then perform _support_notify_one(_recipient, t, 'ملاحظة ��اصة لك على تذكرة دعم', '/app/support?t=' || t.id, 'note:' || nid); end if;
+  if _kind='private' then perform _support_notify_one(_recipient, t, 'ملاحظة خاصة لك على تذكرة دعم', '/app/support?t=' || t.id, 'note:' || nid); end if;
   return nid;
 end $$;
 

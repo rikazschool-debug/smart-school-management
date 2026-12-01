@@ -100,7 +100,7 @@ begin
   if exists (select 1 from api_resource_settings s where s.org_id = k.org_id and s.resource = res and not s.enabled) then return _api_err(403, 'resource_disabled', 'المورد موقوف للتكامل في هذه المجموعة'); end if;
   central := r->>'area' = 'central';
   if central and k.scope_type = 'schools' then return _api_err(403, 'area_denied', 'مفتاح المدارس لا يصل إلى موارد الإدارة المركزية'); end if;
-  if not central and k.scope_type = 'central' then return _api_err(403, 'area_denied', 'مفتاح الإدارة ��لمركزية لا يصل إلى موارد المدارس'); end if;
+  if not central and k.scope_type = 'central' then return _api_err(403, 'area_denied', 'مفتاح الإدارة المركزية لا يصل إلى موارد المدارس'); end if;
   op := case _method when 'GET' then 'read' when 'POST' then case when _path[3] is not null then 'action' else 'create' end when 'PATCH' then 'update' when 'PUT' then 'update' when 'DELETE' then 'delete' end;
   if op = 'action' then
     act := _path[3];
@@ -115,7 +115,7 @@ begin
   if op = 'read' and k.direction = 'in' then return _api_err(403, 'direction_denied', 'المفتاح مخصص لاستقبال البيانات في ركاز فقط'); end if;
   if op <> 'read' and k.direction = 'out' then return _api_err(403, 'direction_denied', 'المفتاح مخصص لإرسال البيانات من ركاز فقط'); end if;
   sc := coalesce(k.scopes->res, '{}'::jsonb);
-  if not coalesce((sc->>op)::boolean, false) then return _api_err(403, 'forbidden_operation', 'لا يملك المفتاح صلاحية هذه العملية على هذا المورد'); end if;
+  if not coalesce((sc->>op)::boolean, false) then return _api_err(403, 'forbidden_operation', 'لا يملك المفتاح صلاحية هذه العملية عل�� هذا المورد'); end if;
   cat_f := array(select x->>'k' from jsonb_array_elements(r->'fields') x);
   f := array(select distinct x from jsonb_array_elements_text(coalesce(sc->'fields', '[]'::jsonb)) x where x = any(cat_f));
   if not 'id' = any(f) then f := array['id'] || f; end if;

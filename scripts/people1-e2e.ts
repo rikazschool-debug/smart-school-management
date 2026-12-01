@@ -47,7 +47,7 @@ try {
   const a2 = await owner.c.rpc("hr_assignment_save", { _employee: E.data, _id: null, _p: { school_id: B, start_date: "2026-01-01", category_id: cT } });
   check("same file assigned to a second school (no duplicate file)", !a2.error && ((await admin.from("hr_employees").select("id").eq("org_id", org)).data!.length === 1), a2.error);
   await owner.c.rpc("hr_cat_save", { _org: org, _id: cT, _name: "معلم", _active: false });
-  check("disabled category refused for new assignments", has(await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "موظف آخر", school_id: A, category_id: cT } }), "غير متاح"));
+  check("disabled category refused for new assignments", has(await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "موظف آخر", school_id: A, category_id: cT } }), "غير مت��ح"));
   check("past use of disabled category kept", (await admin.from("hr_assignments").select("id").eq("category_id", cT)).data!.length === 1);
   const g = (await owner.c.rpc("hr_employee_get", { _id: E.data })).data as any;
   check("employee file shows category per assignment", g.assignments.some((x: any) => x.category === "معلم") && g.assignments.some((x: any) => x.category === "مدير مدرسة"), g.assignments);

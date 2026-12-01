@@ -60,7 +60,7 @@ export const askSanad = createServerFn({ method: "POST" })
         receipts: A(rc.data).slice(0, 8).map((r) => { const y = R(r), sn = R(y["snapshot"]); return { number: y["number"], date: sn["paid_at"], amount: N(sn["amount"]), status: y["status"] === "valid" ? "ساري" : "ملغى" }; }),
         statement: "كشف الحساب التفصيلي متاح من صفحة الحساب المالي للطالب (طباعة/PDF)" };
     };
-    const userQs = data.messages.filter((m) => m.role === "user").map((m) => m.text.replace(/[؟?!.,،]/g, " ")).reverse();
+    const userQs = data.messages.filter((m) => m.role === "user").map((m) => m.text.replace(/[؟?!.,��]/g, " ")).reverse();
     const norm = (t: string) => t.replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[٠-٩]/g, (c) => String("٠١٢٣٤٥٦٧٨٩".indexOf(c))).trim();
     const famFinance = async () => {
       const r = await sb.rpc("sf_family" as never, { _year: null } as never); if (r.error) return r;
