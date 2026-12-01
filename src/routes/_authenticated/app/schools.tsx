@@ -143,12 +143,12 @@ function SchoolsPage() {
                   <span className={"shrink-0 rounded-full px-2 py-0.5 text-xs " + (s["is_active"] ? "bg-success/10 text-success" : "bg-muted text-muted-foreground")}>{s["is_active"] ? tr("ws24.platformhome.559") : tr("ws24.platformhome.560")}</span>
                 </div>
                 <div className="flex flex-wrap gap-1.5 text-xs">
-                  <span className="rounded-full bg-secondary px-2 py-1">{s["staff_total"]} {tr("ws24.calls.685")}</span>
-                  <span className="rounded-full bg-secondary px-2 py-1">{s["students"]} {tr("ws24.panels.185")}</span>
+                  {genders.data?.[s["id"]]?.["kind"] !== "branch" && <><span className="rounded-full bg-secondary px-2 py-1">{s["staff_total"]} {tr("ws24.calls.685")}</span>
+                  <span className="rounded-full bg-secondary px-2 py-1">{s["students"]} {tr("ws24.panels.185")}</span></>}
                   {Number(s["pending_invites"]) > 0 && <span className="rounded-full bg-warning/15 px-2 py-1">{s["pending_invites"]} {tr("ws24.schools.1719")}</span>}
                   {!s["is_active"] && Number(s["paused"]) > 0 && <span className="rounded-full bg-muted px-2 py-1">{s["paused"]} {tr("ws24.schools.1720")}</span>}
                 </div>
-                {staff.length > 0 && (
+                {staff.length > 0 && genders.data?.[s["id"]]?.["kind"] !== "branch" && (
                   <p className="text-xs text-muted-foreground">{staff.map(([r, n]) => `${ROLE_LABELS[r as Role] ?? r}: ${n}`).join(" · ")}</p>
                 )}
                 <div className="mt-auto flex flex-wrap gap-2 pt-1">
