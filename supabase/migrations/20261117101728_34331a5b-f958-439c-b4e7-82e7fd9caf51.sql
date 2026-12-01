@@ -121,7 +121,7 @@ begin
      {"key":"improvements","label":"فرص التحسين","type":"textarea","required":true,"help":"مرتبطة بالمحور المتفق عليه وبالشواهد، دون أحكام عامة."},
      {"key":"feedback","label":"التغذية الراجعة المقدمة للمعلم","type":"textarea","required":true},
      {"key":"feedback_at","label":"وقت تقديم التغذية الراجعة","type":"datetime","required":true},
-     {"key":"recs","label":"التوصيات","type":"recs","required":true,"help":"رتّب التوصيات حسب الأولوية، ولكل توصية موعد متابعة."},
+     {"key":"recs","label":"التوصيات","type":"recs","required":true,"help":"رتّب التوصيات حسب الأولوية، ولكل توصية مو��د متابعة."},
      {"key":"sup_notes","label":"ملاحظات داخلية للمشرف","type":"textarea","private":true,"help":"لا تظهر في نسخة المعلم ولا في طباعته."}]}]}$j$::jsonb;
   src := jsonb_build_object('type','internal','note','نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة دون ادعاء اعتماد رسمي أو توافق كامل.',
     'refs', jsonb_build_array(src_moe || jsonb_build_object('use','توجيه الزيارة نحو الدعم والتمكين ضمن مجال «التدريس»','limits','لم تُنسخ أدوات الوثيقة؛ بنود الملاحظة وسلّمها صياغة داخلية.'),
@@ -139,7 +139,7 @@ begin
      {"key":"need_source","label":"مصدر الاحتياج","type":"select","required":true,"options":["زيارة صفية","تحليل نتائج","مراجعة أعمال","طلب المعلم","احتياج تخصصي معتمد"]},
      {"key":"need_evidence","label":"الدليل على الاحتياج","type":"textarea","required":true,"help":"ما الذي يدل على الاحتياج؟ مثل ملاحظة متكررة في زيارتين، أو نتيجة مهارة في اختبار. غياب الشاهد ليس ضعفًا."}]},
    {"title":"الأهداف","fields":[
-     {"key":"goals","label":"ا��أهداف","type":"goals","required":true,"help":"لكل هدف مؤشر تحقق وخط أساس ومستهدف. إن لم يتوفر خط الأساس اكتب «غير متوفر — يُجمع في أول متابعة»."}]},
+     {"key":"goals","label":"الأهداف","type":"goals","required":true,"help":"لكل هدف مؤشر تحقق وخط أساس ومستهدف. إن لم يتوفر خط الأساس اكتب «غير متوفر — يُجمع في أول متابعة»."}]},
    {"title":"الأنشطة والدعم","fields":[
      {"key":"actions","label":"الأنشطة","type":"actions","required":true,"help":"رتّبها حسب التسلسل؛ لكل نشاط مسؤول وموعد وشاهد متوقع."},
      {"key":"support_kind","label":"نوع الدعم الأساسي","type":"select","options":["برنامج تدريبي","تدريس مصغر","زيارة تبادلية","قراءة موجهة","مجتمع تعلم مهني","إرشاد فردي"]}]},

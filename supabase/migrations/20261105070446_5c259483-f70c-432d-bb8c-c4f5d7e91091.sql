@@ -436,7 +436,7 @@ create or replace function public.hr_att_self_punch(_org uuid, _key text) return
 declare emp uuid := _hr_me_emp(_org); t timestamptz := now(); k text;
 begin
   if emp is null or not _hr_lv_self(emp) then raise exception 'غير مصرح'; end if;
-  if not coalesce((select allow_self_punch from hr_att_settings where org_id=_org),false) then raise exception 'تسجيل الحضور من الجوال غير م��عّل لمؤسستك'; end if;
+  if not coalesce((select allow_self_punch from hr_att_settings where org_id=_org),false) then raise exception 'تسجيل الحضور من الجوال غير مفعّل لمؤسستك'; end if;
   if _hr_at_closed(_hr_emp_school(emp),_hr_today()) then raise exception 'يوم الحضور مغلق'; end if;
   k := 'mobile:' || left(btrim(coalesce(_key,'')),120);
   if k = 'mobile:' then raise exception 'مفتاح العملية مطلوب'; end if;
@@ -561,7 +561,7 @@ end $$;
 create or replace function public.hr_att_my(_org uuid, _from date, _to date) returns jsonb language plpgsql security definer set search_path=public as $$
 declare emp uuid := _hr_me_emp(_org);
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم ت��جيل الدخول'; end if;
   if emp is null or not _hr_lv_self(emp) then return jsonb_build_object('employee',false); end if;
   return hr_att_emp_days(emp,_from,_to) || jsonb_build_object('employee',true,'allow_self_punch',coalesce((select allow_self_punch from hr_att_settings where org_id=_org),false));
 end $$;

@@ -39,7 +39,7 @@ try {
   const run = Date.now(), password = `Test-${crypto.randomUUID()}`;
   async function user(tag: string) {
     const email = `wsy-${tag}-${run}@rikaz.test`;
-    const created = must(await admin.auth.admin.createUser({ email, password, email_confirm: true, user_metadata: { full_name: `اختبار الأعوام ${tag}` } }), "synthetic account");
+    const created = must(await admin.auth.admin.createUser({ email, password, email_confirm: true, user_metadata: { full_name: `اختبار ال��عوام ${tag}` } }), "synthetic account");
     tr.addUser(created.user.id);
     const c = client(); const auth = must(await c.auth.signInWithPassword({ email, password }), "sign in");
     accounts[tag] = { id: auth.user.id, email, password };

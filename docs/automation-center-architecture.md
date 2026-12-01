@@ -98,7 +98,7 @@
   - Webhook الوارد: `src/routes/api/public/wati/webhook.ts` → `wa_webhook_events`.
 - ردود خدمة العملاء الآلية: `cs_auto_rules` / `cs_auto_runs` (أقرب شيء لقواعد أتمتة، لكنه محصور في المحادثات؛ **لا قواعد مسجلة حاليًا**).
 - مقسم (اتصالات): `mq_*` + `mq_followup_tick`.
-- الرسائل النصية: `src/routes/api/public/auth/send-sms.ts` (لرموز الد��ول فقط).
+- الرسائل النصية: `src/routes/api/public/auth/send-sms.ts` (لرموز الدخول فقط).
 - البريد: لا يوجد مسار بريد معاملاتي للتطبيق (فقط بريد Supabase Auth).
 
 ### 1.8 مركز التكاملات وWebhooks

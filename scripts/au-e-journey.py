@@ -79,7 +79,7 @@ async def main():
         await page.wait_for_url(re.compile(r'.*[?&]rule='),timeout=20000)
         saved_url = page.url
         await page.get_by_role('button',name='محاكاة',exact=True).click()
-        await page.get_by_text('معاينة الرسالة على أو�� سجل مطابق',exact=True).wait_for(timeout=30000)
+        await page.get_by_text('معاينة الرسالة على أول سجل مطابق',exact=True).wait_for(timeout=30000)
         text = await page.locator('main').inner_text()
         check('new financial rule saved and simulated entirely from designer', 'مطالبة بصرية مستقلة E' in text and 'واتساب ·' in text and '3000' in text)
         await page.screenshot(path=str(D/'5_saved_simulation.png'))

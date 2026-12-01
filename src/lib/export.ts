@@ -5,7 +5,7 @@ import { tl } from "@/i18n";
 // PDF:  direct download. Pages are laid out as HTML (browser shapes Arabic + RTL with the Cairo font), rendered to
 //        images with html-to-image and assembled by jsPDF — no popup needed. Text in the PDF is an image (not selectable).
 // Print: optional separate path (browser print dialog).
-// Callers pass only already-permitted rows (fetched with the RLS-bound client) — never secrets or private file URLs.
+// Callers pass only already-permitted rows (fetched with the RLS-bound client) �� never secrets or private file URLs.
 import * as XLSX from "xlsx";
 import { brandHeaderHtml, getExportBrand } from "@/lib/export-brand";
 
