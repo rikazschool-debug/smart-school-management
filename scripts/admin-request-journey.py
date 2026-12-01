@@ -70,7 +70,7 @@ async def main():
         u3 = await new_req(t2, "طلب صيانة رحلة"); await t2.locator("input[type=text], textarea").first.fill("طلب ثالث"); await t2.get_by_role("button", name="تقديم الطلب").click(); await seen(t2, "قُدّم الطلب")
         await pr.goto(u3); await pr.wait_for_timeout(2500); await pr.select_option("#re", value=F["users"]["vp"]["id"]); await pr.get_by_role("button", name="تحويل").click(); await reason(pr, "إعادة توزيع")
         chk("R7a principal reassigns", await seen(pr, "حُوّل الطلب"))
-        vp = await login(br, "vp"); await vp.goto(u3); await vp.wait_for_timeout(2500); chk("R7b new handler can act", await vp.get_by_role("button", name="بدء المعالجة").count() > 0)
+        vp = await login(br, "vp"); await vp.goto(u3); await vp.wait_for_timeout(2500); chk("R7b new handler can act", await vp.get_by_role("button", name="بدء المع��لجة").count() > 0)
         await vp.goto(B + "/app/notifications"); await vp.wait_for_timeout(2500); chk("R7d new handler notified", await vp.get_by_text("طلب صيانة رحلة").count() > 0)
         await t1.goto(u3); await t1.wait_for_timeout(2500); chk("R7c old handler loses access", await t1.get_by_text("غير موجود أو لا تملك").count() > 0)
         await tab(pr, "إعداد النماذج"); await pr.locator("li", has_text="طلب صيانة رحلة").first.get_by_role("button", name="إصدار جديد").click()

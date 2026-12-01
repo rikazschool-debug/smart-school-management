@@ -321,7 +321,7 @@ declare a adm_duty_assignments; ro adm_duty_rosters; why text; nid uuid; pname t
   ro := _duty_roster_for(a.roster_id, null);
   if ro.status <> 'published' then raise exception 'البديل للجدول المنشور؛ عدّل المسودة مباشرة'; end if;
   if a.status <> 'assigned' then raise exception 'المناوبة لم تعد قائمة؛ أعد التحميل'; end if;
-  if a.date < school_today() then raise exception 'لا يُعيّن بديل لتاريخ مضى'; end if;
+  if a.date < school_today() then raise exception 'لا يُعيّن بدي�� لتاريخ مضى'; end if;
   if coalesce(btrim(_reason),'') = '' then raise exception 'اكتب سبب البديل'; end if;
   if _user = a.user_id then raise exception 'اختر موظفًا آخر'; end if;
   if not exists(select 1 from memberships m join adm_duty_posts po on po.id=a.post_id where m.school_id=a.school_id and m.user_id=_user and m.is_active and m.role::text = any(po.eligible_roles)) then raise exception 'الموظف غير مؤهل لهذا الموقع'; end if;

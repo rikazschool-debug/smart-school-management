@@ -607,7 +607,7 @@ declare r hr_leave_requests; p hr_leave_policies; d numeric;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into r from hr_leave_requests where id=_id;
-  if not found or _hr_lv_self(r.employee_id) or not _hr_lv_ok(r.employee_id,'approve') then raise exception 'غير موجود أو غير مصرح'; end if;
+  if not found or _hr_lv_self(r.employee_id) or not _hr_lv_ok(r.employee_id,'approve') then raise exception '��ير موجود أو غير مصرح'; end if;
   perform 1 from hr_employees where id=r.employee_id for update;
   select * into r from hr_leave_requests where id=_id for update;
   if r.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;

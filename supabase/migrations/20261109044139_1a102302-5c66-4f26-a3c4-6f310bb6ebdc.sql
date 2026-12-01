@@ -87,7 +87,7 @@ alter function public.conv_send_block(uuid) rename to _conv_send_block_v1;
 create function public.conv_send_block(_conv uuid) returns text language plpgsql stable security definer set search_path to 'public' as $$
 declare c record; begin
   select kind, group_type into c from conversations where id=_conv;
-  if c.kind in ('direct','family','student') and _bt_off('bt_chat_direct','use') then return 'أوقف مالك المؤسسة المحادثات الخاصة لحسابك؛ يمكنك القراءة فقط'; end if;
+  if c.kind in ('direct','family','student') and _bt_off('bt_chat_direct','use') then return 'أوقف مالك المؤسسة المحادثات الخاصة لحس��بك؛ يمكنك القراءة فقط'; end if;
   if c.kind='group' and c.group_type in ('section','class','course') and _bt_off('bt_chat_groups','use') then return 'أوقف مالك المؤسسة الإرسال في مجموعات الشعب لحسابك'; end if;
   return _conv_send_block_v1(_conv);
 end $$;

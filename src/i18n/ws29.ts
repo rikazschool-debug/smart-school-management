@@ -155,7 +155,7 @@ const en: Dict = {
   "ربط حساب Maqsam": "Link Maqsam account",
   "الربط محفوظ مشفّرًا في الخادم (المفتاح المنتهي بـ": "The link is stored encrypted on the server (key ending in",
   "، حُدّث": ", updated",
-  "). أدخل بيانات جديدة لاستبداله؛ يبقى الربط الحالي حتى تنجح البيانات الجديدة.": "). Enter new details to replace it; the current link stays until the new details work.",
+  "). أدخل بيان��ت جديدة لاستبداله؛ يبقى الربط الحالي حتى تنجح البيانات الجديدة.": "). Enter new details to replace it; the current link stays until the new details work.",
   "الحساب مربوط حاليًا بمفاتيح الإعداد الأولي. احفظ الربط هنا لتصبح بيانات المؤسسة مشفّرة ومستقلة.": "The account is linked with the initial setup keys. Save the link here so the organisation's credentials are encrypted and independent.",
   "لا يوجد ربط بعد.": "No link yet.",
   "آخر اتصال ناجح:": "Last successful connection:",
