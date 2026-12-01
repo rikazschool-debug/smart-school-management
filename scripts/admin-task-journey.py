@@ -37,7 +37,7 @@ async def main():
         async with t1.expect_file_chooser() as fc: await t1.get_by_text("إرفاق ملف").first.click()
         open("/tmp/browser/adm/proof.pdf","wb").write(b"%PDF-1.4\n%proof\n"); await (await fc.value).set_files("/tmp/browser/adm/proof.pdf")
         chk("B6 proof uploaded from UI", await toast(t1, "اكتمل رفع الملف"))
-        await t1.reload(); await t1.get_by_role("button", name="تم الإ��جاز").click(); chk("B7 completion sent for confirmation", await toast(t1, "أُرسل للتأكيد"))
+        await t1.reload(); await t1.get_by_role("button", name="تم الإنجاز").click(); chk("B7 completion sent for confirmation", await toast(t1, "أُرسل للتأكيد"))
         t2 = await login(br, "t2"); await t2.goto(url); await t2.wait_for_timeout(2500)
         chk("N2 participant sees party names", await names_ok(t2))
         chk("B8 participant sees task without assignee/confirm controls", await t2.get_by_text("تقرير رحلة المتصفح").count() > 0 and await t2.get_by_role("button", name="تأكيد الإنجاز").count() == 0 and await t2.get_by_role("button", name="تم الإنجاز").count() == 0)

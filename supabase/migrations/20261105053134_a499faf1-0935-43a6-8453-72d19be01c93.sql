@@ -466,7 +466,7 @@ declare emp uuid := _hr_me_emp(_org); c jsonb; r hr_leave_requests; mgr uuid;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if emp is null or not _hr_lv_self(emp) then raise exception 'لا يوجد ملف وظيفي نشط لك'; end if;
-  if length(coalesce(_note,'')) > 500 then raise exception 'الملاحظة أطول من المسموح'; end if;
+  if length(coalesce(_note,'')) > 500 then raise exception 'الملا��ظة أطول من المسموح'; end if;
   perform 1 from hr_employees where id=emp for update;
   c := _hr_lv_check(emp,_type,_from,_to,null,null,false);
   mgr := _hr_lv_manager(emp);

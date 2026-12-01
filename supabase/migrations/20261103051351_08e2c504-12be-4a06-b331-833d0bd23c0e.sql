@@ -16,7 +16,7 @@ begin
   -- never merge on a partial match: ID and mobile must point to the same person (or one side unknown)
   if a_id is not null and b_id is not null and a_id <> b_id then raise exception 'تعارض: رقم الهوية والجوال مسجلان لوليي أمر مختلفين — راجع السجلين يدويًا'; end if;
   if a_id is null and b_id is not null and nid is not null and b_nid is not null and b_nid <> nid then raise exception 'تعارض: الجوال مسجل لولي أمر برقم هوية مختلف — راجع يدويًا'; end if;
-  if a_id is not null and ph is not null and a_phone is not null and coalesce(norm_phone(a_phone), regexp_replace(a_phone,'\D','','g')) <> ph then raise exception 'تعارض: رقم الهوية مسجل بجوال مختلف — حدّث جوال ولي الأمر من صفحت�� أولًا'; end if;
+  if a_id is not null and ph is not null and a_phone is not null and coalesce(norm_phone(a_phone), regexp_replace(a_phone,'\D','','g')) <> ph then raise exception 'تعارض: رقم الهوية مسجل بجوال مختلف — حدّث جوال ولي الأمر من صفحته أولًا'; end if;
   select * into g from guardians where id = coalesce(a_id, b_id);
   if g.id is null then
     insert into guardians(school_id, full_name, phone, national_id) values (st.school_id, trim(_name), ph, nid) returning * into g;

@@ -65,7 +65,7 @@ await ins("enrollments", { student_id: kid.id, section_id: sec.id, year_id: year
 const gd = await ins("guardians", { full_name: NAMES.g1, national_id: nid(5), phone: ph(5), user_id: U.g1!.id });
 const sg = await admin.from("student_guardians").insert({ school_id: S, student_id: kid.id, guardian_id: gd.id, relationship: "أب", can_follow: true, can_pickup: true, verified: true }); if (sg.error) throw sg.error;
 
-// visit confirmed for today at the next free 20-minute slot (�� 30 min from now, Riyadh)
+// visit confirmed for today at the next free 20-minute slot (≥ 30 min from now, Riyadh)
 const gs = await U.pr!.c.rpc("gv_settings_save", { _school: S, _p: { enabled: true, days: [0, 1, 2, 3, 4, 5, 6], start_time: "00:00", end_time: "23:40", slot_minutes: 20 } }); if (gs.error) throw gs.error;
 const slots = ((await U.g1!.c.rpc("gv_slots", { _school: S, _from: today, _to: today })).data ?? []) as any[];
 const nowMin = riyadh().getUTCHours() * 60 + riyadh().getUTCMinutes() + 30;

@@ -19,6 +19,6 @@ it("lists only the chosen stage's grades and fills the order", () => {
   const set = vi.fn(); mount("st-p", set);
   expect(screen.queryByRole("option", { name: "KG1" })).toBeNull();
   fireEvent.change(screen.getByRole("combobox"), { target: { value: "سادس" } });
-  expect(set).toHaveBeenCalledWith({ name: "سا��س", sort_order: 6 });
+  expect(set).toHaveBeenCalledWith({ name: "سادس", sort_order: 6 });
 });
 it("is disabled until a stage is chosen", () => { mount("", vi.fn()); expect(screen.getByRole("combobox")).toBeDisabled(); });

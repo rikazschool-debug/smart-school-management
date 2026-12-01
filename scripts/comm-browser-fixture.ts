@@ -46,7 +46,7 @@ async function user(tag: string, name: string) {
 async function setup() {
   await teardown();
   const owner = await user("owner", "مالك التجربة"), prin = await user("prin", "مدير التجربة"), t1 = await user("t1", "أ. معلم التجربة"),
-    g1 = await user("g1", "ولي أمر التجربة"), stud = await user("stud", "طالبة التجربة"), staff = await user("staff", "موظف مؤقت");
+    g1 = await user("g1", "ول�� أمر التجربة"), stud = await user("stud", "طالبة التجربة"), staff = await user("staff", "موظف مؤقت");
   const { data: orgId, error: oe } = await owner.c.rpc("create_organization", { _org_name: "مؤسسة رحلات التواصل", _school_name: "مدرسة رحلات التواصل" });
   if (oe) throw oe;
   const S = (await owner.c.from("schools").select("id").eq("org_id", orgId).single()).data!.id;

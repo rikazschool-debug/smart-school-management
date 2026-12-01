@@ -223,7 +223,7 @@
 | نشر الجدول المدرسي (`tt.timetable.published`) | إشعار قائم |
 | تكرار فشل طلبات API (`api.requests.failing`) | _api_alert |
 | تجاوز حدود الاستخدام (`api.limit.exceeded`) | _api_alert |
-| نشر تعميم (`comm.circular.published`) | إشعار ��لمستلمين قائم |
+| نشر تعميم (`comm.circular.published`) | إشعار المستلمين قائم |
 | قرار تكليف معلم بمقرر (`course.assignment.decided`) | decide_assignment |
 | طلب صيانة باص (`mt.bus.request`) | قائم |
 | تسجيل عملية سداد (`fin.payment.recorded`) | إشعار ولي الأمر قائم |

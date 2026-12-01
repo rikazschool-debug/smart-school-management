@@ -13,7 +13,7 @@ export const Route = createFileRoute("/invite/$token")({
       { title: "قبول دعوة — ركاز" },
       { name: "description", content: "قبول دعوة الانضمام إلى مدرسة على منصة ركاز." },
       { property: "og:title", content: "قبول دعوة — ركاز" },
-      { property: "og:description", content: "قبول دعوة الانضمام إلى مدرسة ��لى منصة ركاز." },
+      { property: "og:description", content: "قبول دعوة الانضمام إلى مدرسة على منصة ركاز." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

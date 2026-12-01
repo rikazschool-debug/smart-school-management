@@ -89,7 +89,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
       jsonb_build_object('key','ev_visits','label','الزيارات الصفية','parent','evaluation','actions',jsonb_build_array('view','execute','approve','edit'),'scopes',jsonb_build_array('assigned','branch','org'),
         'labels',jsonb_build_object('view','عرض الزيارات الصفية','execute','تنفيذ زيارات صفية','approve','اعتماد الزيارات أو إعادتها','edit','تصحيح زيارة معتمدة بسبب')),
       jsonb_build_object('key','ev_monthly','label','التقييم الشهري','parent','evaluation','actions',jsonb_build_array('view','execute','approve','edit','export'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض التقييمات ��لشهرية','execute','إجراء التقييم الشهري (مسودة)','approve','اعتماد التقييم الشهري','edit','تصحيح تقييم معتمد بسبب','export','تصدير التقييم الشهري')),
+        'labels',jsonb_build_object('view','عرض التقييمات الشهرية','execute','إجراء التقييم الشهري (مسودة)','approve','اعتماد التقييم الشهري','edit','تصحيح تقييم معتمد بسبب','export','تصدير التقييم الشهري')),
       jsonb_build_object('key','ev_forms','label','النماذج والإعدادات','parent','evaluation','actions',jsonb_build_array('view','edit','publish'),'scopes',jsonb_build_array('org'),
         'labels',jsonb_build_object('view','عرض النماذج وإصداراتها','edit','تحرير النماذج (مسودة)','publish','نشر إصدار جديد من النموذج')),
       jsonb_build_object('key','admissions','label','طلبات القبول','parent','admissions',
@@ -228,7 +228,7 @@ begin
   end if;
   insert into cv_events(visit_id,actor,action) values(v.id,auth.uid(), case when _submit then 'submit' else 'save' end);
   if _submit then
-    perform _notify(u.user_id, v.school_id, 'visit', 'زيارة صفية بانتظار الاعتماد', null, '/app/visits?id='||v.id, 'cv-sub-'||v.id||'-'||extract(epoch from now())::bigint)
+    perform _notify(u.user_id, v.school_id, 'visit', 'زيارة صفية بانتظار الاعتما��', null, '/app/visits?id='||v.id, 'cv-sub-'||v.id||'-'||extract(epoch from now())::bigint)
     from (select distinct m.user_id from memberships m where m.school_id=v.school_id and m.is_active and m.user_id<>auth.uid()
             and _perm_allows_user(v.school_id, m.user_id, 'ev_visits', 'approve')
             and not exists(select 1 from teachers t where t.id=v.teacher_id and t.user_id=m.user_id)) u;

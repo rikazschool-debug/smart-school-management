@@ -28,7 +28,7 @@ const supportDepartments = new Set(["الخدمات المساندة", "خدما
 const supportTitles = new Set(["دعم الخدمات المساندة", "عامل نظافة", "عاملة نظافة", "حارس امن", "حارسة امن", "حارس مدرسة", "حارسة مدرسة", "سائق حافلة", "سائق حافلة مدرسية", "فني صيانة", "فنية صيانة", "مستخدم", "مستخدمة"]);
 
 function staffCategory(row: StaffFields): StaffCategory {
-  if (row.kind === "تعليمي") return "تعليمي";
+  if (row.kind === "تعلي��ي") return "تعليمي";
   if (row.kind !== "إداري" || supportDepartments.has(normalizedLabel(row.department).toLowerCase()) || supportTitles.has(normalizedLabel(row.job_title))) return "أخرى";
   return "إداري";
 }

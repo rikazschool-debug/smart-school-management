@@ -70,7 +70,7 @@ begin
   if a.kind <> 'daily' then raise exception 'سجلات حضور الحصص السابقة للعرض فقط'; end if;
   w := public._la_writer(a);
   if w is null then
-    if public._la_mine(a.slot_id, a.date) then raise exception 'انتهت مدة تعديل المعلم لهذا الكشف'; end if;
+    if public._la_mine(a.slot_id, a.date) then raise exception 'انتهت مدة تعديل المعل�� لهذا الكشف'; end if;
     raise exception 'لست معلم الحصة الأولى لهذه الشعبة';
   end if;
   if a.rev <> _rev then raise exception 'تغيّر الكشف من جلسة أخرى، أعد التحميل'; end if;
