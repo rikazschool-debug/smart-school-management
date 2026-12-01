@@ -202,7 +202,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
         'labels',jsonb_build_object('view','عرض الفعاليات','create','إنشاء فعالية','edit','تعديل الفعالية','publish','النشر والإلغاء والإكمال','attend','تسجيل الحضور','export','الطباعة والتصدير')),
       jsonb_build_object('key','evt_courses','label','الفعاليات — الدورات','parent','school_admin',
         'actions',jsonb_build_array('view','create','edit','publish','link','forms','apps','review','decide','files','attend','export','settings'),'scopes',jsonb_build_array('branch'),
-        'labels',jsonb_build_object('view','عرض الدورات','create','إنشاء دورة','edit','تعديل الدورة','publish','النشر وفتح التسجيل وإغلاقه والإلغاء','link','إدارة رابط التسجيل','forms','تحرير نماذج التسجيل','apps','عرض الطلبات','review','مراجعة الطلبات وطلب الاستكمال','decide','القبول والرفض وإعادة النظر','files','عرض المرفقات','attend','تسجيل الحضور','export','الطباعة والتصدير','settings','الإعدادات وتفويض الموظفين'))))
+        'labels',jsonb_build_object('view','عرض الدورات','create','إنشاء دورة','edit','تعديل الدورة','publish','النشر وفتح التسجيل وإغلاقه والإلغاء','link','إدارة رابط التسجيل','forms','تحرير نماذج التسجيل','apps','��رض الطلبات','review','مراجعة الطلبات وطلب الاستكمال','decide','القبول والرفض وإعادة النظر','files','عرض المرفقات','attend','تسجيل الحضور','export','الطباعة والتصدير','settings','الإعدادات وتفويض الموظفين'))))
   from (select _perm_catalog_v4() b) x $$;
 revoke all on function public.perm_catalog() from public, anon;
 grant execute on function public.perm_catalog() to authenticated;
@@ -584,7 +584,7 @@ declare i evt_items; r text := _evt_clean(_reason, 1000, 'السبب'); u uuid; 
     if i.kind <> 'course' then raise exception 'التسجيل للدورات فقط'; end if;
     if i.status <> 'published' then raise exception 'انشر الدورة أولًا'; end if;
     if _action = 'open_reg' then
-      if not exists(select 1 from evt_forms where item_id=i.id and version > 0) then raise exception 'انشر نموذج التسجيل أولًا (تبويب إعدادات النموذج)'; end if;
+      if not exists(select 1 from evt_forms where item_id=i.id and version > 0) then raise exception 'انشر نموذج ال��سج��ل أولًا (تبويب إعدادات النموذج)'; end if;
       update evt_items set reg_open=true,
         public_token=coalesce(public_token, encode(extensions.gen_random_bytes(18),'hex')),
         link_active=case when public_token is null then true else link_active end,
@@ -819,7 +819,7 @@ declare a evt_applications; i evt_items; target text; need text; ri text := _evt
     if msg is null then raise exception 'اكتب للمتقدم ما المطلوب استكماله'; end if;
   end if;
   if _action in ('accept','reject') and a.status not in ('new','review','info_needed') then raise exception 'القرار متخذ مسبقًا؛ استخدم «إعادة النظر»'; end if;
-  if _action = 'reject' and (ri is null or length(ri) < 3) then raise exception 'اكت�� سبب الرفض (داخلي)'; end if;
+  if _action = 'reject' and (ri is null or length(ri) < 3) then raise exception 'اكتب سبب الرفض (داخلي)'; end if;
   if _action = 'cancel' and (a.status in ('rejected','cancelled') or ri is null) then raise exception 'اكتب سبب الإلغاء'; end if;
   if _action = 'reconsider' and (a.status not in ('accepted','rejected','cancelled') or ri is null or length(ri) < 3) then raise exception 'إعادة النظر لطلب متخذ فيه قرار، مع سبب'; end if;
   if _action = 'accept' then

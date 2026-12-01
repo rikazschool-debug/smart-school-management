@@ -411,7 +411,7 @@ create or replace function public.gb_publish(_gb uuid) returns int language plpg
 declare g gradebooks; n int;
 begin
   select * into g from gradebooks where id=_gb;
-  if not public._gb_admin(g.school_id) then raise exception 'النشر لمدير المدرسة أو الوك��ل فقط'; end if;
+  if not public._gb_admin(g.school_id) then raise exception 'النشر لمدير المدرسة أو الوكيل فقط'; end if;
   if g.status <> 'approved' then raise exception 'لا يُنشر إلا سجل معتمد'; end if;
   n := public._gb_snapshot(_gb, null, case when g.result_version > 0 then 'إعادة نشر بعد فتح السجل' end);
   update gradebooks set status='published', published_at=now(), result_version=result_version+1, updated_at=now() where id=_gb;

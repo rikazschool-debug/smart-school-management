@@ -61,7 +61,7 @@ async function run() {
 }
 
 export function announceText(name: string, section?: string | null) {
-  return `الطالب ${name}${section ? `، ${section}` : ""}، يُرجى التوجه إلى الب��ابة.`;
+  return `الطالب ${name}${section ? `، ${section}` : ""}، يُرجى التوجه إلى البوابة.`;
 }
 
 /** Queue a call (spoken 3 times). Resolves after it has played. */

@@ -96,7 +96,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
         'actions',jsonb_build_array('view','view_branch','create','edit','contact','assign','transfer','decide','export','link','students','settings'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض الطلبات المسندة إليه','view_branch','عرض جميع طلبات الفرع','create','إضافة طلب يدويًا','edit','تعديل البيانات وتحديث الحالة',
           'contact','تسجيل التواصل والملاحظات والمتابعة','assign','الإسناد وإعادة الإسناد','transfer','التحويل بين الفروع','decide','قرار القبول أو عدم القبول',
-          'export','تصدير الطلبات','link','ربط الطلب بسجل طالب','students','عرض الطلاب الحا��يي�� (قراءة)','settings','إعدادات القبول والربط'),'sensitive',true),
+          'export','تصدير الطلبات','link','ربط الطلب بسجل طالب','students','عرض الطلاب الحاليين (قراءة)','settings','إعدادات القبول والربط'),'sensitive',true),
       jsonb_build_object('key','procurement','label','المشتريات والعهد المالية','parent','finance',
         'actions',jsonb_build_array('view','create','edit','review','approve','disburse','cancel','export','settings'),'scopes',jsonb_build_array('own','assigned','branch','org')),
       jsonb_build_object('key','maint_school','label','صيانة المدارس','parent','operations','actions',jsonb_build_array('request','execute','follow','view'),'scopes',jsonb_build_array('branch','org'),
@@ -387,7 +387,7 @@ end $$;
 create or replace function public.ev_export_log(_org uuid, _what text) returns void language plpgsql security definer set search_path=public as $$
 declare sec text := case when _what like 'monthly%' then 'ev_monthly' when _what like 'summary%' then 'ev_summary' else 'ev_guardian' end;
 begin
-  if not (is_org_owner(_org) or _ev_org_read(_org) or exists(select 1 from schools s where s.org_id=_org and _ev_ok(s.id,sec,'export'))) then raise exception 'لا تملك صلاحية التصدير'; end if;
+  if not (is_org_owner(_org) or _ev_org_read(_org) or exists(select 1 from schools s where s.org_id=_org and _ev_ok(s.id,sec,'export'))) then raise exception 'لا تملك صلاحية الت��دير'; end if;
   insert into ev_log(org_id,action,details) values(_org,'export',jsonb_build_object('what',_what));
 end $$;
 
@@ -431,7 +431,7 @@ begin
     continue when r.required = 0;
     select count(*) into c from (
       select _notify(w.user_id, r.school_id, 'evaluation', 'بدأت دورة التقييم الشهري',
-               'مطلوب '||r.required||' تقييمًا شهريًا في الفرع لشهر '||to_char(_mo,'YYYY-MM')||' �� الاستحقاق يوم '||r.due||'.', '/app/evaluation?tab=monthly',
+               'مطلوب '||r.required||' تقييمًا شهريًا في الفرع لشهر '||to_char(_mo,'YYYY-MM')||' — الاستحقاق يوم '||r.due||'.', '/app/evaluation?tab=monthly',
                'ev-start-'||r.school_id||'-'||to_char(_mo,'YYYY-MM'))
       from (select distinct m.user_id from memberships m where m.school_id=r.school_id and m.is_active and m.role not in ('student','guardian')
               and _perm_allows_user(r.school_id, m.user_id, 'ev_monthly', 'execute')) w) x;

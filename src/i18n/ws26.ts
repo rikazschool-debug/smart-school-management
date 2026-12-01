@@ -763,7 +763,7 @@ const ar: Dict = {
   "ws26.guidance_hub.745": "الجلسات والمتابعات",
   "ws26.guidance_hub.746": "الأهداف والتقدم",
   "ws26.guidance_hub.747": "خطط التدخل",
-  "ws26.guidance_hub.748": "الخطة والبرامج",
+  "ws26.guidance_hub.748": "الخطة وال��رامج",
   "ws26.guidance_hub.749": "البرامج والخطة السنوية",
   "ws26.guidance_hub.750": "تشغيلي وإحصائي",
   "ws26.guidance_hub.751": "التقارير",

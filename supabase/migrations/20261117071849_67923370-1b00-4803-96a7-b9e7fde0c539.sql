@@ -224,7 +224,7 @@ create or replace function private.sv4_session_cancel(_id uuid, _reason text) re
 declare s sv4_sessions; g sv4_programs; begin select * into s from sv4_sessions where id=_id for update; select * into g from sv4_programs where id=s.program_id;
  if g.id is null or not private._sv4_prog_manage(g.school_id) or s.status<>'scheduled' then raise exception 'غير مصرح'; end if;
  if length(trim(coalesce(_reason,'')))<5 then raise exception 'سبب الإلغاء مطلوب'; end if;
- if exists(select 1 from sv4_attendance where session_id=_id and status='present') then raise exception 'سُجل حضور للجل��ة؛ لا تُلغى'; end if;
+ if exists(select 1 from sv4_attendance where session_id=_id and status='present') then raise exception 'سُجل حضور للجلسة؛ لا تُلغى'; end if;
  update sv4_sessions set status='cancelled',cancel_reason=_reason,rev=rev+1 where id=_id; perform private._sv_ev(g.org_id,g.school_id,'sv4_program',g.id,'session_cancel',jsonb_build_object('session',_id,'reason',_reason)); end $$;
 create or replace function private.sv4_enroll(_program uuid, _user uuid, _action text, _reason text) returns void language plpgsql security definer set search_path=public as $$
 declare g sv4_programs; u uuid:=coalesce(_user,auth.uid()); mgr boolean; self boolean; cur sv4_enrollments; st text; begin

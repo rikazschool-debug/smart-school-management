@@ -235,7 +235,7 @@ create or replace function public.adm_handle_request(_id uuid, _action text, _no
 declare r adm_requests; ns text; label text; begin
   select * into r from adm_requests where id=_id for update;
   if r.id is null or r.handler_user<>auth.uid() then raise exception 'معالجة الطلب للمسؤول المحدد فقط'; end if;
-  if r.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا الطلب من نافذة أخرى؛ أعد التحميل'; end if;
+  if r.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا الطلب من نافذة أخرى؛ أعد ��لتحميل'; end if;
   if _action='start' and r.status='submitted' then ns := 'in_progress'; label := 'بدأت معالجة طلبك';
   elsif _action in ('complete','reject','return') and r.status in ('submitted','in_progress') then
     ns := case _action when 'complete' then 'completed' when 'reject' then 'rejected' else 'returned' end;
@@ -451,7 +451,7 @@ declare sch uuid; ok boolean := false; pol record; fid uuid := gen_random_uuid()
   if not coalesce(ok,false) then raise exception 'غير مصرح بإرفاق ملف هنا'; end if;
   select * into pol from _file_policy(sch);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
-  if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% مي��ابايت)', pol.max_bytes/1048576; end if;
+  if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
   p := sch || '/' || fid;
   insert into files(id, school_id, storage_path, name, mime_type, size_bytes, source_type, source_id, category, uploaded_by) values (fid, sch, p, left(_name,200), _mime, _size, 'admin', _id, _entity, auth.uid());
   perform _adm_log(sch, _entity, _id, 'file_added', jsonb_build_object('name', left(_name,200)));

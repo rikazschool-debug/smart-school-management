@@ -39,7 +39,7 @@ BEGIN
   SELECT public._idl_phone(phone) INTO current_phone FROM auth.users WHERE id=uid FOR UPDATE;
   IF NOT FOUND THEN RAISE EXCEPTION 'حساب الدخول المرتبط غير موجود'; END IF;
   IF pg_trigger_depth()>1 THEN
-    IF target IS DISTINCT FROM current_phone THEN RAISE EXCEPTION 'تعارض في م��امنة الجوال'; END IF;
+    IF target IS DISTINCT FROM current_phone THEN RAISE EXCEPTION 'تعارض في مزامنة الجوال'; END IF;
     RETURN NEW;
   END IF;
   IF current_phone IS DISTINCT FROM previous AND current_phone IS DISTINCT FROM target THEN

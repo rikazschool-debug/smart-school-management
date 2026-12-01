@@ -373,7 +373,7 @@ begin
   if not found or not _hr_open_gate(b.org_id,b.kind,case b.kind when 'leave' then 'balances' else 'approve' end) then raise exception 'غير موجود أو غير مصرح'; end if;
   if b.rev <> _rev then raise exception 'تغيّرت الدفعة؛ حدّث الصفحة'; end if;
   if b.status <> 'draft' then raise exception 'الدفعة ليست مسودة'; end if;
-  if b.prepared_by = auth.uid() then raise exception 'ي��تمد الدفعة شخص ��ير من أعدّها'; end if;
+  if b.prepared_by = auth.uid() then raise exception 'ي��تمد الدفعة شخص غير من أعدّها'; end if;
   -- re-validate on the approver's scope; totals must equal the source before anything is posted
   c := _hr_open_check(b.org_id,b.kind,b.rows,'approve');
   if (c->>'errors')::int > 0 then raise exception 'تغيّرت بيانات % صف منذ الإعداد أو هي خارج نطاقك؛ ألغِ الدفعة وأعد إعدادها', c->>'errors'; end if;
