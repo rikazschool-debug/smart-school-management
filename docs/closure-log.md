@@ -556,7 +556,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 
 ## 2026-11-04 — users & permissions reorganisation (prompt-102)
 - Done: section tree (tri-state areas/sections, search, view-only on tick, strong actions separate, platform-locked areas, HR «تحت الإنشاء») in role templates and per-employee panel; per-employee draft (add/withdraw roles with branch scope, personal grant/deny via tree) → server before/after preview with source and deny effect → single atomic save; employee menu preview (permissions only, no login/session, no personal data); «إدارة المستخدمين» by main area → sub-section/role/branch/status/username filters, counts from effective access, one row per person; multi-role ops accounts get «لوحة عملي» with role chips and a procurement card; pending (pre-first-login) staff can be edited.
-- Tested: perm7-e2e 20/20, staff-e2e 23/23, perm5 20/20, perm6 20/20, maint-roles 12/12; browser desktop 1280 + phone 390 (no horizontal scroll): add two roles + tick section/action → preview → save → reopen shows saved roles; multi-role account home shows «لوحة عملي».
+- Tested: perm7-e2e 20/20, staff-e2e 23/23, perm5 20/20, perm6 20/20, maint-roles 12/12; browser desktop 1280 + phone 390 (no horizontal scroll): add two roles + tick section/action �� preview → save → reopen shows saved roles; multi-role account home shows «لوحة عملي».
 - Open: wizard has no per-person tree (customise after save in the panel); preview for pending/suspended accounts cannot show branch sections until activation (noted on screen).
 
 ## 2026-11-04 — add-employee wizard with the permission tree (prompt-103) — users & permissions reorganisation CLOSED
@@ -680,7 +680,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - Server hr-att-e2e 49/49; browser hra-journey 12/12 (desktop + 390px phone, 5 accounts); hr-leave-e2e 54/54 regression. Test data removed. Not published. Real device not tested (none connected).
 
 - 2026-11-05 HR letters: downloadable PDF per issued letter (browser-built, not stored). Evidence: hrl-journey 15/15, 1/7-page render check.
-- 2026-11-05 HR import (no-sensitive account) 22/22; P6 decisions/advances/custody link + P7 payroll (HR→finance��management, separate posting/payment states, payslips): hr-pay-e2e 56/56, hrp-journey 21/21. Real posting/payment pending finance link.
+- 2026-11-05 HR import (no-sensitive account) 22/22; P6 decisions/advances/custody link + P7 payroll (HR→finance→management, separate posting/payment states, payslips): hr-pay-e2e 56/56, hrp-journey 21/21. Real posting/payment pending finance link.
 
 - 2026-11-05 HR P6/P7 acceptance fixes: month label «month year», dated pay policies (GOSI/EOS/overtime/proration/unpaid leave; unset = held), owner partial-month exception switch, exceptions sheet, decision categories + overtime hours. Evidence: hr-pay-e2e 74/74, hrp-journey 22/22, month.test 2/2.
 - 2026-11-05 HR P8.1 recruitment + extension switches. Evidence: hr-recruit-e2e 35/35, hrr-journey 12/12 (desktop + 390px). Regression: perm5 20, hr-e2e 24, hr-leave 54, hr-att 53, pc-e2e 32, hr-contracts 31.
@@ -859,7 +859,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - متبقٍّ: تحديث طلب تجريبي من داخل النظام.
 - اختبار من داخل النظام (EV-2611-B6172B، حُذف بعده): استلام ثم قبول → أُرسلت رسالة القبول فقط (accepted)، الاستلام superseded، إعادة التشغيل لم ترسل شيئًا، تكرار القبول رُفض؛ السجل: notify sent/superseded.
 
-## 2026-11-08 — إدارة الأشخاص P1–P2
+## 2026-11-08 — إدارة الأشخاص P1��P2
 - تصنيفات وظيفية للمؤسسة (hr_job_categories) على تعيينات الموارد البشرية؛ لا تمنح دورًا أو صلاحية. الاسم المعروض لكل الفئات بفرادة على مستوى المؤسسة (person_display_names). people1-e2e 28/28؛ فحص متصفح لمالك المجموعة (التصنيفات، معاينة الأسماء) بلا أخطاء.
 
 ## 2026-11-08 — إدارة الأشخاص الدفعة 1 (الإغلاق)
@@ -1049,7 +1049,7 @@ Added a dedicated owner-portal card and sidebar subsection links with persisted 
 
 Added «أخرى» to the shared creation/filter/detail/export kind catalog. New test-only migration `20261115110158_9ae245e2-25c2-4c4e-a467-2e977e239516.sql` extends the existing guard without changing prior migrations, records, permissions or downstream actions. Isolated PostgreSQL tests cover free-text preservation, school scope, admissions visibility, unrelated-child rejection and invalid details/types alongside the original request regression suite. Actual authenticated UI acceptance remains unavailable for the external Supabase session. The React hook already imports React and was not changed; no observed TS2686 failure. The migration introduced no linter findings; 1167 findings predate it. No production/VPS changes, accounts, messages or publishing.
 
-- 15 Nov 2026 — إصلاح «التعاون» لمالك المجموعة: `_co_ok` كان يشترط تطابق فرع السياق مع عضوية المالك (الفرع فارغ في العضوية)، فرُفض المالك عند فتح أي فرع. ترحيلة جديدة ��سم�� لعضوية المالك على مستوى المج��وعة بأي فرع نشط من المؤسسة نفسها فقط؛ تحقق: محاكاة الشرط على سياق المالك الفعلي في قاعدة الاختبار = مسموح. لم يُختبر من الواجهة بجلسة فعلية.
+- 15 Nov 2026 — إصلاح «التعاون» لمالك المجموعة: `_co_ok` كان يشترط تطابق فرع السياق مع عضوية المالك (الفرع فارغ في العضوية)، فرُفض المالك عند فتح أي فرع. ترحيلة جديدة تسمح لعضوية المالك على مستوى المج��وعة بأي فرع نشط من المؤسسة نفسها فقط؛ تحقق: محاكاة الشرط على سياق المالك الفعلي في قاعدة الاختبار = مسموح. لم يُختبر من الواجهة بجلسة فعلية.
 
 ## 15 Nov 2026 — Grade presets: single stage field
 - Removed the duplicate «مرحلة الصف الجاهز» selector; ready grades are one list grouped by stage and fill the form's own stage field. Test: academic-preset-picker (2 passed).
@@ -1376,7 +1376,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## مركز الأتمتة — المرحلة الخامسة (2026-11-26، قاعدة الاختبار فقط)
 - مصمم مرئي (React Flow) يحوّل الرسم إلى تعريف المحرك نفسه ويعيد رسم المسودات المحفوظة؛ الخادم يبقى المتحقق الوحيد. حفظ مسودة + المخطط، محاكاة بلا كتابة، إصدارات واستعادة، الاعتماد مستقل عن التفعيل، نسخ وأرشفة (السجلات محفوظة).
-- مراقبة: لوحة مؤشرات من بيانات حقيقية، قائمة عمل��ات بترقيم على الخادم، مسار الخطوات على الرسم، إعادة محاولة للمعزولة فقط، سجل تدقيق.
+- مراقبة: لوحة مؤشرات من بيانات حقيقية، قائمة عمليات بترقيم على الخادم، مسار الخطوات على الرسم، إعادة محاولة للمعزولة فقط، سجل تدقيق.
 - أ��ن: الأوامر الجديدة للمالك فقط (_au_owner) ومرفوضة للمدير ولمالك مجموعة أخرى وللزائر؛ سُحبت أي صلاحية مباشرة على au_trace وtest_pool_claims؛ لا تنبيهات أمنية جديدة من الترحيل.
 - اختبارات: automation-phase5-e2e 50/50؛ ومعها بالتوازي automation-phase4 105/105، phase4b 67/67، registry 40/40، automation-e2e 30/30، admin-e2e 51/51. القياسات: رسم 200 عنصر 2ms، قائمة 121 قاعدة 39ms، لوحة 1000 عملية 51ms.
 - واجهة (Playwright بحساب مالك اصطناعي): بناء قاعدة «تكليف متأخر → إشعار لمسند التكليف» بالمتغير، حفظ المسودة، المحاكاة، ظهورها في القائمة — دون أخطاء صفحة.
@@ -1436,7 +1436,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - انحدار: phase6 82/82، registry 42/42، E 61/61. لا إنتاج ولا نشر ولا إرسال ولا تفعيل. المهام الـ13 و`_sf_balance` وWATI دون تغيير.
 
 ## 28 نوفمبر 2026 — تسريع قراءة جدول الطلاب (الاختبار فقط)
-- قاعدة «student read» صارت تحسب مرة واحدة لكل طلب: `_student_read_schools()` (staff_view أو مالك المدرسة) و`_student_read_ids()` (معلم بإسناد ساري، ولي أمر موثّق متابع، الطالب نفسه، مشرف). الشروط منقولة حرفيًا من `can_view_student` و`is_supervised_student`؛ لم يتغير من يرى ماذا.
+- قاعدة «student read�� صارت تحسب مرة واحدة لكل طلب: `_student_read_schools()` (staff_view أو مالك المدرسة) و`_student_read_ids()` (معلم بإسناد ساري، ولي أمر موثّق متابع، الطالب نفسه، مشرف). الشروط منقولة حرفيًا من `can_view_student` و`is_supervised_student`؛ لم يتغير من يرى ماذا.
 - الدليل: rls-e2e 96/96، people-e2e 30/30، scope-e2e 37/37، family-readonly-e2e لم تعد تنتهي مهلتها (29/30؛ الفحص المتبقي تعديل ولي الأمر من المالك، لا علاقة له بقراءة الطلاب، لم يُحقق فيه). صفحات الطلاب والمعلمين والحضور والمالية فتحت بلا أخطاء على الكمبيوتر والجوال.
 - المدقق نبّه أن المستخدم المسجل يستطيع استدعاء الدالتين؛ ذلك لازم لتقييم القاعدة، وتعيدان فقط ما يراه المستخدم أصلًا.
 
@@ -1500,7 +1500,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - فشل فحص main بعد نجاح PR بسبب توقيت غير ثابت في اختبار جسر البصمة: عند المللي ثانية 950، قطع توقيت ADMS إلى الثانية وضع الحركة قبل حد التفعيل بـ50ms، فرفضها الحارس كما ينبغي. أُعيد إنتاج الفشل محليًا؛ صُحح الاختبار فقط ليغطي 0/899/900/950/999ms بحركة تقع فعلًا بعد التفعيل. بقي اختبار رفض الحركة السابقة للحد ومنطق الجسر دون تعديل. لا أثر على إعدادات الأجهزة أو السجلات أو الخدمات.
 - اكتُشف فرق بيئة موجود قبل النشر: خدمة push_worker وجداول push_* وتعديلات واجهتَي المحادثات والدليل وسياسة صور المحادثات، خارج سجل تطبيق الويب. حُفظت بصمات 61 كائنًا إضافيًا وثلاثة تغييرات و101 امتياز قائم في وصف إنتاج مقيد؛ لا DDL أو أسرار في الوصف. المقارنة ترفض أي تغيير جديد أو تعارض مع مصدر التطبيق، ولا تتجاهل فروقًا غير مسجلة. دور الاستعادة المؤقت NOLOGIN بلا كلمة مرور أو صلاحيات إدارية أو عضويات؛ لا تعديل للدور أو الخدمة الحقيقيين. أضيفت 11 حالة حراسة لهذا الحد.
 - فحص الق��اءة الفعلي بدأ من إنتاج `7aafe24e` (763 ترحيلة) مقابل GitHub `f2b9e512`، ثم جرى إدخال الاستبدال المعتمد `946d908e` دون فقد عمل المراجعة. التطبيق والخدمات سليمة؛ بقي الإنتاج دون تغيير أثناء التجهيز.
-- عُزلت سبع عمليات تنظيف مجموعات اختبار سحابية عن مسار VPS صراحةً في `cloud-data-operations.json`. الملفات الأصلية لم تتغير؛ بصمة المصدر ونوع العملية مثبتان في manifest، وإعادة البناء المعزولة تسجل مكانها بفحص عديم الأثر، ولا تنفذ حذفًا أو تعطيل حراس. تدقيق السحابة يشترط وجود كل عملية في سجلها بالمصدر نفسه. الاختبارات ترفض تغيير المصدر أو إعادة إدخال العملية إلى سجل VPS أو إدخال أثر في ملف QA.
+- عُزلت سبع عمليات تنظيف مجموعات اختبار سحابية عن مسار VPS صراحةً في `cloud-data-operations.json`. المل��ات الأصلية لم تتغير؛ بصمة المصدر ونوع العملية مثبتان في manifest، وإعادة البناء المعزولة تسجل مكانها بفحص عديم الأثر، ولا تنفذ حذفًا أو تعطيل حراس. تدقيق السحابة يشترط وجود كل عملية في سجلها بالمصدر نفسه. الاختبارات ترفض تغيير المصدر أو إعادة إدخال العملية إلى سجل VPS أو إدخال أثر في ملف QA.
 - استُبدل ملف `20261129094500` غير المطبق في القاعدتين بملف `20261130101938` المطابق لمحتواه في commit جديد من Lovable. تحقق مستقل للقراءة من السحابة: النسخة الجديدة واحدة، القديمة صفر، مقطع HR حاضر؛ anon ممنوع وauthenticated/service_role يحتفظان بالتنفيذ. لا حسابات حقيقية أو OTP للاختبار.
 - تصحيح نموذج المقرر متعدد الشعب: قيمة السنة مرتبطة بخيارات المدرسة الحالية، ومع غياب العام الحالي يظهر اختيار صريح؛ اختيار سنة قيد التجهيز لا يعتمدها أو يغيّر القاعدة. أضيفت أربع حالات تحقق للسنة الحالية، والقيد التجهيزي، والاختيار الصريح، وتغيير المدرسة. وضع «مدرسة الاختبار» الحالي قُرئ دون تعديل: سنة حالية واحدة وبها شعبة.
 - فحوص الحراسة الأولية: 112 فحصًا، 102 ناجحًا و10 Docker مؤجلة إلى فحوص GitHub الكاملة، بينها استعادة فعلية لامتياز العامل بدور بلا تسجيل دخول أو كلمة مرور. بناء البيئتين واستعادة النسخة وتجربة الترحيلات ومقارنة البنية وفحص main تظل متطلبات قبل النشر؛ هذه الفقرة لا تدّعي نشرًا أو فحص رحلة مسجل دخول فعلية.

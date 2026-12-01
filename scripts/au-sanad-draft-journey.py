@@ -27,7 +27,7 @@ async def main():
             await box.screenshot(path=str(D / "1_draft.png"))
             await expect(ok).to_be_visible(timeout=1000)
             print("check 2 ok: draft passed the engine check:", (await box.locator("[aria-live=polite]").last.inner_text())[:160].replace("\n", " | "))
-            await expect(box.get_by_text("توجد قواعد على الم��در نفسه قد تتداخل", exact=False)).to_have_count(0)
+            await expect(box.get_by_text("توجد قواعد على المصدر نفسه قد تتداخل", exact=False)).to_have_count(0)
             await box.get_by_role("button", name="حفظ كمسودة وفتحها في المصمم").click()
             await expect(p.get_by_role("button", name="تحقق ومحاكاة")).to_be_visible(timeout=30_000)
             await p.screenshot(path=str(D / "2_designer.png"))

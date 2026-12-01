@@ -66,7 +66,7 @@ declare r pickup_requests;
 begin
   select * into r from pickup_requests where id=_id for update;
   if r.id is null or r.requested_by <> auth.uid() then raise exception 'غير مصرح'; end if;
-  if r.status not in ('submitted','under_review','approved') then raise exception 'لا يمكن تعديل المستلم بعد بدء التنفيذ أو إغلاق الط��ب'; end if;
+  if r.status not in ('submitted','under_review','approved') then raise exception 'لا يمكن تعديل المستلم بعد بدء التنفيذ أو إغلاق الطلب'; end if;
   perform public._pickup_delegate_set(_id, _mode, _person, _delegate);
   if r.kind='permission' and r.status='approved' then
     update pickup_requests set status='under_review', decided_by=null, decided_at=null, updated_at=now() where id=_id;
@@ -168,7 +168,7 @@ declare r pickup_requests; pol record; fid uuid := gen_random_uuid(); p text; be
   if (select count(*) from files f where f.source_type='pickup' and f.source_id=_pickup) >= 3 then raise exception 'الحد الأقصى 3 مرفقات'; end if;
   select * into pol from _file_policy(r.school_id);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
-  if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
+  if _size > pol.max_bytes then raise exception '��جم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
   p := r.school_id || '/' || fid;
   insert into files(id, school_id, storage_path, name, mime_type, size_bytes, source_type, source_id, category) values (fid, r.school_id, p, left(_name,200), _mime, _size, 'pickup', _pickup, 'pickup');
   perform public._att_event(r.school_id, 'pickup', _pickup, 'attach', null, jsonb_build_object('file', fid), null);

@@ -248,7 +248,7 @@ declare r support_info_requests; t support_tickets; begin
   update support_tickets set status=case when status='waiting_internal' and not exists(select 1 from support_info_requests x where x.ticket_id=t.id and x.status='open') then 'in_progress' else status end,
     rev=rev+1, updated_at=now() where id=t.id;
   perform _support_event(t.id, 'info_answered', null, null, jsonb_build_object('by', (select full_name from profiles where id=auth.uid())));
-  perform _support_notify_one(r.asked_by, t, 'وصلت إفادة على تذكرة دعم', '/app/support?t=' || t.id, 'info_ans:' || r.id);
+  perform _support_notify_one(r.asked_by, t, 'وصلت إفادة على ت��كرة دعم', '/app/support?t=' || t.id, 'info_ans:' || r.id);
 end $$;
 
 create or replace function public.support_info_cancel(_req uuid)

@@ -201,7 +201,7 @@ begin
   if not public._gb_admin(p.school_id) then raise exception 'الاعتماد لمدير المدرسة أو الوكيل فقط'; end if;
   if p.status <> 'draft' then raise exception 'الخطة ليست مسودة'; end if;
   select count(*), coalesce(sum(weight),0) into n, sw from grade_plan_items where plan_id=_id;
-  if n = 0 then raise exception 'أضف ��ندًا واحدًا على الأقل'; end if;
+  if n = 0 then raise exception 'أضف بندًا واحدًا على الأقل'; end if;
   if sw <> p.total then raise exception 'مجموع الأوزان (%) لا يساوي مجموع الخطة (%)؛ لا يمكن اعتماد خطة غير متسقة', sw, p.total; end if;
   update grade_plans set status='approved', approved_by=auth.uid(), approved_at=now(), updated_at=now() where id=_id;
 end $$;
@@ -365,7 +365,7 @@ create or replace function public.gb_review(_gb uuid, _accept boolean, _reason t
 declare g gradebooks;
 begin
   select * into g from gradebooks where id=_gb;
-  if not (public._gb_dept(g.course_id) or (not public._gb_has_dept(g.course_id) and public._gb_admin(g.school_id))) then raise exception 'المراجعة لرئيس قسم المادة ��قط'; end if;
+  if not (public._gb_dept(g.course_id) or (not public._gb_has_dept(g.course_id) and public._gb_admin(g.school_id))) then raise exception 'المراجعة لرئيس قسم المادة فقط'; end if;
   if g.status <> 'submitted' then raise exception 'السجل ليس بانتظار المراجعة'; end if;
   if not _accept and coalesce(trim(_reason),'')='' then raise exception 'سبب الإعادة مطلوب'; end if;
   update gradebooks set status=case when _accept then 'reviewed' else 'returned' end, return_reason=case when _accept then null else trim(_reason) end,
@@ -464,7 +464,7 @@ begin
     on conflict (gradebook_id, student_id, item_id) do update set status=excluded.status, score=excluded.score, source='correction', homework_ids=null, entered_by=auth.uid(), entered_at=now();
     perform public._gb_log(g.id, 'correction_applied', jsonb_build_object('correction', _id, 'student', c.student_id, 'item', c.item_id,
       'old', jsonb_build_object('status', c.old_status, 'score', c.old_score), 'new', jsonb_build_object('status', c.new_status, 'score', c.new_score), 'reason', c.reason));
-    if g.status='published' then perform public._gb_snapshot(g.id, c.student_id, 'تحديث بعد تصحيح معتمد'); end if;
+    if g.status='published' then perform public._gb_snapshot(g.id, c.student_id, 'تحديث بعد تصحيح معت��د'); end if;
   else perform public._gb_log(g.id, 'correction_rejected', jsonb_build_object('correction', _id)); end if;
   perform public._notify(c.requested_by, g.school_id, 'grades', case when _approve then 'اعتُمد طلب التصحيح' else 'رُفض طلب التصحيح' end, coalesce(trim(_note),''), '/app/grades?gb=' || g.id, 'gcd-' || _id);
 end $$;

@@ -1245,7 +1245,7 @@ const ar: Dict = {
   "ws26.homework_exam_model.1227": "ورقة التظليل تستوعب 35 سؤالًا كحد أقصى",
   "ws26.homework_exam_model.1228": "أكمل نص ودرجة السؤال {p0}",
   "ws26.homework_exam_model.1229": "التظليل يحتاج إجابة واحدة لكل سؤال",
-  "ws26.homework_exam_model.1230": "أكمل بدائل السؤال {p0}",
+  "ws26.homework_exam_model.1230": "أكمل ب��ائل السؤال {p0}",
   "ws26.homework_exam_model.1231": "حدد الإجابة الصحيحة للسؤال {p0}",
   "ws26.homework_exam_model.1232": "أكمل الإجابة النموذجية للسؤال {p0}",
   "ws26.homework_exam_model.1233": "تعذر تحديد علامات الورقة الأربع؛ صوّر الورقة كاملة وبإضاءة واضحة",

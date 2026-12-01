@@ -59,7 +59,7 @@
 - كاتب واحد: `_notify(_user,_school,_kind,_title,_body,_link,_key)` — `insert … on conflict do nothing` (قاعدة المشروع: الإشعارات تُدرج فقط من SECURITY DEFINER).
 - الواجهة: `src/components/notification-bell.tsx`, `notification-toasts.tsx`، والتحديث الحي عبر `live_signals` (`src/lib/live-signals.ts`).
 - دوال تغليف لكل قسم: `_ad_notify`, `_att_notify_guardians`, `_gb_notify_teacher`, `_health_notify_staff`, `_hr_l_notify`, `_hr_lv_notify_emp/_hr`, `_hr_pm_notify`, `_hr_py_notify`, `_hw_notify`, `_mt_notify_follow`, `_pc_notify(_can)`, `_pc_need_notify_owners`, `_sf_notify_guardians`, `_sf_owners_notify`, `_support_notify(_one)`, `_wa_notify_targets`, `notify_post`, `remind_circular_ack`, `sf_remind`.
-- توزيع الأنواع الحالي (اختبار): finance 343، message 133، group 100، support 88�� supervision 59، maintenance 52، integrations 41، procurement 31، admin 24، hr 21، substitution 16، evaluation 14، circular 13، timetable 11، وغيرها.
+- توزيع الأنواع الحالي (اختبار): finance 343، message 133، group 100، support 88، supervision 59، maintenance 52، integrations 41، procurement 31، admin 24، hr 21، substitution 16، evaluation 14، circular 13، timetable 11، وغيرها.
 
 ### 1.4 الأحداث الناتجة عن الإنشاء والتعديل والاعتماد
 
@@ -135,7 +135,7 @@
 | الحضور والغياب (طلاب) | `attendance_days` / `attendance_events` | عدد أيام الغياب، المرحلة، الجنس | إشعار المرشد/الوكيل، مهمة متابعة | تواصل مع ولي الأمر خارجيًا | تعديل سجل الحضور | `att_tick`, `_att_notify_guardians`, `sanad_alerts_tick` (غياب 3 أيام) — لا يُكرر |
 | حضور الموظفين | `hr_att_*` | التأخر، الغياب غير المبرر | إشعار HR | خصم/إجراء إداري | أي خصم راتب | `hr_*_alerts_tick` |
 | الواجبات والاختبارات | `homework_events` | قرب الموعد، عدم التسليم | إشعار المعلم بنسبة عدم التسليم | — | تعديل الدرجة | `hw_tick` (نشر مجدول + تذكير) |
-| الإشراف التربوي | `sv_events` | زيارة متأخرة عن الخطة | إشعار المشرف | اعتماد التقرير | الاعتماد الذاتي | — |
+| الإشراف التربوي | `sv_events` | زيارة متأخرة عن الخطة | إشعار المشرف | اعتماد التقرير | ��لاعتماد الذاتي | — |
 | التوجيه والموهوبين | `edu_events`, `gt_events` | — | مهمة متابعة للمرشد | موافقة الأسرة | إظهار الترشيح للأسرة | قيود الذاكرة: الترشيحات مخفية |
 | الصحة | `health_events` | نوع الحالة | إشعار الممرض/المدير | — | مشاركة بيانات صحية | `_health_notify_staff` |
 | الصيانة | `mt_events`, `mt_bus_events` | الأولوية، العمر | تصعيد إشعار | إسناد فني | أي مبلغ | `mt_alerts_tick`, `_mt_notify_follow` |

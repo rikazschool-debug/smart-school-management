@@ -81,10 +81,10 @@ begin
     end if;
     if stage='expired' then
       ttl := 'انتهت مدة عقد ' || r.full_name || ' دون تجديد ساري';
-      body := 'العقد ' || r.contract_no || ' انتهى في ' || r.end_date || '. ج��ّد العقد أو أنهِه بسبب موثق.';
+      body := 'العقد ' || r.contract_no || ' انتهى في ' || r.end_date || '. جدّد العقد أو أنهِه بسبب موثق.';
     else
       ttl := 'عقد ' || r.full_name || ' ينتهي بعد ' || r.left_days || ' يومًا';
-      body := 'العقد ' || r.contract_no || ' ينتهي في ' || r.end_date || '.';
+      body := '��لعقد ' || r.contract_no || ' ينتهي في ' || r.end_date || '.';
     end if;
     for u in select distinct v from (
         select m.user_id v from memberships m

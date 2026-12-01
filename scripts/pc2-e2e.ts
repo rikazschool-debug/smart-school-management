@@ -202,7 +202,7 @@ try {
 
   // 13 reports + export guard
   const pur = (await acc.c.rpc("pc_report", { _org: org, _kind: "purchases", _d: { group: "supplier" }, _limit: 50, _offset: 0 })).data as any;
-  const row = pur.rows.find((r: any) => r.name === "��ورد الطابعات");
+  const row = pur.rows.find((r: any) => r.name === "مورد الطابعات");
   const per = (await acc.c.rpc("pc_report", { _org: org, _kind: "person", _d: {}, _limit: 50, _offset: 0 })).data as any;
   const pm = (await acc.c.rpc("pc_report", { _org: org, _kind: "person_moves", _d: { holder: off.id }, _limit: 50, _offset: 0 })).data as any;
   const stl = (await acc.c.rpc("pc_report", { _org: org, _kind: "settlements", _d: {}, _limit: 50, _offset: 0 })).data as any;

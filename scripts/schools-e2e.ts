@@ -32,7 +32,7 @@ try {
   check("1 owner adds a school", !add.error && !!B, add.error);
   const dup = await owner.c.rpc("org_school_save", { _org: org, _id: null, _name: "فرع ب", _code: null, _city: null, _stage_type: null });
   check("2 duplicate school name in same org refused", !!dup.error);
-  const ed = await owner.c.rpc("org_school_save", { _org: org, _id: B, _name: "فرع ب المطوّر", _code: "B2", _city: "��دة", _stage_type: "متوسط" });
+  const ed = await owner.c.rpc("org_school_save", { _org: org, _id: B, _name: "فرع ب المطوّر", _code: "B2", _city: "جدة", _stage_type: "متوسط" });
   const row = (await admin.from("schools").select("name, city").eq("id", B).single()).data;
   check("3 owner edits school data", !ed.error && row?.name === "فرع ب المطوّر" && row?.city === "جدة", ed.error ?? row);
 
@@ -56,7 +56,7 @@ try {
   const hrOverview = ((await owner.c.rpc("org_schools_overview", { _org: org })).data as any[]).find((row) => row.id === B);
   check("7b overview counts actual active HR staff once: 1 teacher and 1 administrator", hrOverview?.staff_total === 2 && hrOverview?.teachers === 1 && hrOverview?.admins === 1);
 
-  const su = await owner.c.rpc("org_school_set_active", { _id: B, _active: false, _reason: "إغلاق مؤقت" });
+  const su = await owner.c.rpc("org_school_set_active", { _id: B, _active: false, _reason: "إغ��اق مؤقت" });
   const mem = (await admin.from("memberships").select("user_id, is_active, branch_suspended").eq("school_id", B)).data as any[];
   check("8 suspending pauses active branch accounts only", !su.error && su.data === 2 && mem.filter((m) => m.is_active).length === 0 && mem.filter((m) => m.branch_suspended).length === 2, su.error ?? mem);
   const tRead = await t.c.from("schools").select("id").eq("id", B);
