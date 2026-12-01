@@ -47,7 +47,7 @@ BEGIN
    cat := coalesce(nullif(_p->>'category',''), CASE WHEN r.category = ANY(private.edu_options('case','category')) THEN r.category END);
    IF cat IS NULL OR cat <> ALL(private.edu_options('case','category')) THEN RAISE EXCEPTION 'اختر تصنيف الحالة'; END IF;
    INSERT INTO edu_records(school_id,kind,category,student_id,title,description,record_date,goals,status,priority,created_by,plan)
-    VALUES(r.school_id,'case',cat,r.student_id,'درا��ة حالة — '||r.ref_no,'',school_today(),'[]','draft',coalesce(pr,r.priority),auth.uid(),jsonb_build_object('referral_id',r.id,'source','referral')) RETURNING * INTO c;
+    VALUES(r.school_id,'case',cat,r.student_id,'دراسة حالة — '||r.ref_no,'',school_today(),'[]','draft',coalesce(pr,r.priority),auth.uid(),jsonb_build_object('referral_id',r.id,'source','referral')) RETURNING * INTO c;
    INSERT INTO edu_events(record_id,action,details) VALUES(c.id,'create',jsonb_build_object('rev',c.rev,'status',c.status,'from_referral',r.ref_no));
    r.plan := r.plan||jsonb_build_object('case_id',c.id); nw:='accepted';
   ELSE RAISE EXCEPTION 'إجراء غير معروف';

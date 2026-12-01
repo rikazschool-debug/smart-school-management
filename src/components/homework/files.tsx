@@ -24,7 +24,7 @@ export function FileList({ files, onRemove }: { files: Row[]; onRemove?: ((f: Ro
         <li key={f["id"]} className="flex items-center gap-2">
           <Paperclip className="h-3.5 w-3.5" />
           <button className="text-primary underline-offset-2 hover:underline" onClick={() => openFile(f)}>{f["name"]}</button>
-          <span className="text-xs text-muted-foreground">{Math.ceil(f["size_bytes"] / 1024)} {tl("ك.ب")}</span>
+          <span className="text-xs text-muted-foreground">{Math.ceil(f["size_bytes"] / 1024)} {tl("��.ب")}</span>
           {onRemove && <Button variant="ghost" size="sm" onClick={() => onRemove(f)}>{tl("حذف")}</Button>}
         </li>
       ))}

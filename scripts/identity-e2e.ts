@@ -42,7 +42,7 @@ try {
   check("4 sign-in without the dash does not match", (await admin.rpc("_idl_student", { _nid: "11" + sfx + "01", _csmart: "0012a" + sfx })).data?.user_id == null);
   const gi = must(await oc.rpc("import_guardian_row", { _school: S, _row: { full_name: "ولي", national_id: "12" + sfx + "01", phone: "9665011" + sfx.slice(0, 5), relationship: "father", student_csmart: "00-12a" + sfx }, _dry: true })) as any;
   check("5 guardian import finds the child by the exact number", gi.action !== "error" && gi.action !== "conflict", gi);
-  const gc = must(await oc.rpc("import_guardian_row", { _school: S, _row: { full_name: "ولي", national_id: "12" + sfx + "01", phone: "9665011" + sfx.slice(0, 5), relationship: "father", student_csmart: "00-12A" + sfx }, _dry: true })) as any;
+  const gc = must(await oc.rpc("import_guardian_row", { _school: S, _row: { full_name: "��لي", national_id: "12" + sfx + "01", phone: "9665011" + sfx.slice(0, 5), relationship: "father", student_csmart: "00-12A" + sfx }, _dry: true })) as any;
   check("5b guardian import rejects a case-only difference and explains it", gc.action === "conflict" && /حالة الحروف/.test(gc.reason), gc);
 
   // --- ID permission comes from the permission tree

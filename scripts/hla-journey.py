@@ -70,7 +70,7 @@ async def main():
         check("9 handed: waiting for acknowledgement", "بانتظار إقراره" in await card.inner_text() and await card.get_by_role("button", name="تسليم لموظف").count() == 0)
         await e.goto(B + "/app/my-employment"); await e.wait_for_timeout(3500)
         check("10 employee sees own item", "حاسب محمول تجريبي" in await e.locator("main").inner_text())
-        await e.get_by_role("button", name="أق��ّ بالاستلام").click(); await e.wait_for_timeout(2500)
+        await e.get_by_role("button", name="أقرّ بالاستلام").click(); await e.wait_for_timeout(2500)
         check("11 employee acknowledges", "في عهدتي" in await e.locator("main").inner_text())
         await e.screenshot(path=SH + "2_phone_assets.png")
         await m.reload(); await m.wait_for_timeout(3500)

@@ -149,7 +149,7 @@ begin
       {"key":"learning_note","label":"ملاحظة التعلم","type":"textarea","help":"عند اختلاف الأداتين لا تُقارن النتيجتان رقميًا."}]},
     {"title":"التطبيق","fields":[
       {"key":"application","label":"التطبيق في الصف","type":"select","required":true,"options":["طُبّق","طُبّق جزئيًا","لم يُطبّق","لم يُتابع بعد"]},
-      {"key":"observed_via","label":"كيف لوحظ التطبيق؟","type":"select","required":true,"options":["زيارة ��فية","عينة من أعمال الطلاب","تقرير المعلم","أخرى"],"when":{"field":"application","in":["طُبّق","طُبّق جزئيًا"]}},
+      {"key":"observed_via","label":"كيف لوحظ التطبيق؟","type":"select","required":true,"options":["زيارة صفية","عينة من أعمال الطلاب","تقرير المعلم","أخرى"],"when":{"field":"application","in":["طُبّق","طُبّق جزئيًا"]}},
       {"key":"application_note","label":"ملاحظة التطبيق","type":"textarea"}]},
     {"title":"الأثر","fields":[
       {"key":"impact","label":"الأثر","type":"select","required":true,"options":["لم يُقس بعد","لم يتحقق","تحقق جزئيًا","تحقق"]},
@@ -218,7 +218,7 @@ begin
 
   {"key":"periodic_report","title":"التقرير الإشرافي الدوري",
    "purpose":"تقرير فترة مبني على السجلات المعتمدة فقط: الإنجازات والعوائق والتوصيات، دون عدّ الشيء نفسه مرتين.",
-   "acceptance":"فترة صحيحة، وملخص، وإنجازات، وسجلات معتمدة مرتبطة؛ «لا توجد بيانات» تُكتب نصًا ولا تُستبدل بصفر.",
+   "acceptance":"فترة صحيحة، وملخص، وإنجازات، وسجلات م��تم��ة مرتبطة؛ «لا توجد بيانات» تُكتب نصًا ولا تُستبدل بصفر.",
    "note":"نموذج داخلي من إعداد ركاز.",
    "refs":[{"s":"moe","use":"تقارير الإشراف الدورية","limits":"صياغة داخلية."}],
    "spec":{"approve":"principal","create":["supervisor"],"steps":true,"sections":[

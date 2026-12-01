@@ -372,7 +372,7 @@ begin
   select * into b from hr_open_batches where id=_id for update;
   if not found or not _hr_open_gate(b.org_id,b.kind,case b.kind when 'leave' then 'balances' else 'approve' end) then raise exception 'غير موجود أو غير مصرح'; end if;
   if b.rev <> _rev then raise exception 'تغيّرت الدفعة؛ حدّث الصفحة'; end if;
-  if b.status <> 'draft' then raise exception 'الدفعة ليست مسودة'; end if;
+  if b.status <> 'draft' then raise exception 'الد��عة ليست مسودة'; end if;
   if b.prepared_by = auth.uid() then raise exception 'ي��تمد الدفعة شخص غير من أعدّها'; end if;
   -- re-validate on the approver's scope; totals must equal the source before anything is posted
   c := _hr_open_check(b.org_id,b.kind,b.rows,'approve');
@@ -422,7 +422,7 @@ end $$;
 alter function public._hr_rep_meta() rename to _hr_rep_meta_v1;
 create or replace function public._hr_rep_meta() returns jsonb language sql stable set search_path=public as $$
   select jsonb_agg(case x->>'key'
-    when 'R04' then '{"key":"R04","title":"عناوين الموظفين","sec":"hr_employees","source":"عناوين الموظفين","filters":["school"],"rule":"المدينة لمن يملك العرض؛ الحي والشارع والمبنى والرمز البريدي ��صلاحية البيانات الحساسة"}'::jsonb
+    when 'R04' then '{"key":"R04","title":"عناوين الموظفين","sec":"hr_employees","source":"عناوين الموظفين","filters":["school"],"rule":"المدينة لمن يملك العرض؛ الحي والشارع والمبنى والرمز البريدي بصلاحية البيانات الحساسة"}'::jsonb
     when 'R14' then '{"key":"R14","title":"الاستئذان","sec":"hr_leave","source":"طلبات الاستئذان","filters":["school","from","to","status"],"rule":"النوع والتاريخ والوقت والحالة؛ لا أثر على الراتب أو الرصيد دون سياسة معتمدة"}'::jsonb
     else x end order by x->>'key') from jsonb_array_elements(_hr_rep_meta_v1()) x $$;
 

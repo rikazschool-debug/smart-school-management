@@ -96,7 +96,7 @@ async def main(kind,path):
     st=await status(f2); await f2.screenshot(path=f"/tmp/browser/{kind}_reopen.png")
     ok(f"{kind}: approved → new cycle, previous closure kept", "دورة المعالجة رقم 2" in st and "قبول إعادة الفتح (دورة جديدة)" in st and "انتهى العمل بالكامل" in st)
     if kind=="bus":
-        await m.goto(B+path); await m.wait_for_timeout(2000); await m.get_by_text("الباصات وحالة ��لتشغيل",exact=True).click(); await m.wait_for_timeout(2000)
+        await m.goto(B+path); await m.wait_for_timeout(2000); await m.get_by_text("الباصات وحالة التشغيل",exact=True).click(); await m.wait_for_timeout(2000)
         ok("bus: reopening left bus in service", "متاح للخدمة" in await m.locator("tbody tr").filter(has_text=BUS).inner_text())
     await b.close()
 kind=sys.argv[1]; asyncio.run(main(kind, sys.argv[2]))

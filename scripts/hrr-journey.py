@@ -66,7 +66,7 @@ async def main():
         check("9 acceptance recorded with reference", "قبل العرض" in await r.locator("main").inner_text())
         await r.screenshot(path=SH + "1_officer.png")
         await a.reload(); await a.wait_for_timeout(3500)
-        await a.get_by_role("button").filter(has_text="معلمة علوم —").click(); await a.wait_for_timeout(2500)
+        await a.get_by_role("button").filter(has_text="معلمة ع��وم —").click(); await a.wait_for_timeout(2500)
         await a.get_by_role("button").filter(has_text="سارة المرشحة").click(); await a.wait_for_timeout(2500)
         await a.get_by_role("button", name="تحويل إلى موظف").click(); await a.wait_for_timeout(800); await dialog(a)
         t = await a.locator("main").inner_text()
