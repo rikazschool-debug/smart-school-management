@@ -544,7 +544,7 @@ declare i evt_items; sid uuid; nsid uuid; kind text; t text; s jsonb; keep uuid[
     need_medical=kind='trip' and coalesce(_p->>'need_medical','false')='true',
     rev=rev+1, updated_at=now()
   where id=i.id returning * into i;
-  if i.consent_required and i.consent_deadline is null then raise exception 'حدد آخر م��عد لرد أولياء الأمور'; end if;
+  if i.consent_required and i.consent_deadline is null then raise exception 'حدد آخر موعد لرد أولياء الأمور'; end if;
   -- sessions: upsert by id; a session with recorded attendance cannot be removed
   if jsonb_typeof(_p->'sessions') = 'array' then
     for s in select * from jsonb_array_elements(_p->'sessions') loop

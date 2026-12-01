@@ -404,7 +404,7 @@ export const waTransfer = createServerFn({ method: "POST" })
     } catch (e) {
       let msg = e instanceof Error ? e.message : String(e);
       if (/^WATI \d{3}/.test(msg)) {
-        if (/5007|ticket is Solved/i.test(msg)) msg = "المحادثة مغلقة (محلولة) في WATI، وWATI لا يسند المحادثات المغلقة";
+        if (/5007|ticket is Solved/i.test(msg)) msg = "المحادثة مغلقة (محلو��ة) في WATI، وWATI لا يسند المحادثات المغلقة";
         else if (reopened) msg = `أُعيد فتح المحادثة في WATI لكن رُفض الإسناد: ${msg}`;
         await a.rpc("_wa_transfer_finish" as never, { _id: t.id, _status: "failed", _error: msg.slice(0, 300), _observed: null } as never);
         return { id: t.id, status: "failed", error: msg.slice(0, 300) };

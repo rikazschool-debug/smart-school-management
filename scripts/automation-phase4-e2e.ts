@@ -168,7 +168,7 @@ try {
     check("recheck true → escalation delivered", prN2.filter((n) => n.title === "تصعيد: تصعيد التكليف").length === 1, prN2.map((n) => n.title));
     check("stop ends the flow", prN2.filter((n) => n.title === "لا-يصل").length === 0);
     await tick(); await tick();
-    check("no duplicate tasks or notifications on re-run", ((await admin.from("adm_tasks").select("id").eq("school_id", S).eq("title", "متا��عة آلية للتكليف")).data ?? []).length === 1 && (await notes(pr.id)).filter((n) => n.title === "خطوة1").length === 1);
+    check("no duplicate tasks or notifications on re-run", ((await admin.from("adm_tasks").select("id").eq("school_id", S).eq("title", "متابعة آلية للتكليف")).data ?? []).length === 1 && (await notes(pr.id)).filter((n) => n.title === "خطوة1").length === 1);
     // recheck false: the source is closed before the continuation fires → cancelled, nothing sent
     const wt2 = await task(day(-2), { title: "مسار ثانٍ" }); await tick();
     const c2 = ((await admin.from("au_jobs").select("id").eq("rule_id", id).eq("status", "queued").neq("path", "0")).data ?? []);

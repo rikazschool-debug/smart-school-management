@@ -71,7 +71,7 @@ declare sch uuid := nullif(_f->>'school','')::uuid; fr date := nullif(_f->>'from
 begin
   case _key
   when 'R01' then
-    cols := '["الرقم","الاسم","المسمى","المدرسة","الحالة","تاريخ ��لمباشرة","الهوية","حساب دخول"]';
+    cols := '["الرقم","الاسم","المسمى","المدرسة","الحالة","تاريخ المباشرة","الهوية","حساب دخول"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.employee_no,e.full_name,e.job_title,(select name from schools where id=_hr_emp_school(e.id)),e.status,e.hire_date,
         case when _hr_emp_ok(e.id,'sensitive') then e.national_id when e.national_id is null then null else '••••'||right(e.national_id,2) end, e.user_id is not null) order by e.full_name),'[]')
       into rows from hr_employees e where e.org_id=_org and _hr_emp_ok(e.id,'view') and (sch is null or _hr_emp_school(e.id)=sch) and (st is null or e.status=st);

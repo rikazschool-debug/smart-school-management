@@ -12,7 +12,7 @@ create function public._ws_sections() returns jsonb language sql immutable set s
  ('academic_sections','الشعب','academic_setup',jsonb_build_array('view','edit'),'{"view":"عرض الشعب","edit":"إضافة الشعب وتعديلها وحذفها"}'::jsonb),
  ('academic_departments','الأقسام التعليمية','academic_setup',jsonb_build_array('view','edit'),'{"view":"عرض الأقسام التعليمية","edit":"إضافة الأقسام وتعديلها وحذفها"}'::jsonb),
  ('academic_subjects','المواد','academic_setup',jsonb_build_array('view','edit'),'{"view":"عرض المواد","edit":"إضافة المواد وتعديلها وحذفها"}'::jsonb),
- ('academic_scopes','نطاق الوكلاء والمشرفين','academic_setup',jsonb_build_array('view','edit'),'{"view":"عرض نطاق الوكلاء والمشرفين","edit":"تعديل نطاق الوكلاء والمشرفين د��ن تغيير أدوارهم"}'::jsonb),
+ ('academic_scopes','نطاق الوكلاء والمشرفين','academic_setup',jsonb_build_array('view','edit'),'{"view":"عرض نطاق الوكلاء والمشرفين","edit":"تعديل نطاق الوكلاء والمشرفين دون تغيير أدوارهم"}'::jsonb),
  ('course_setup','المقررات','course_workspace',jsonb_build_array('view','create','edit'),'{"view":"عرض المقررات","create":"إضافة مقرر لشعبة أو عدة شعب","edit":"تعديل المقررات وحذفها"}'::jsonb),
  ('course_assignments','تكليفات المعلمين','course_workspace',jsonb_build_array('view','assign','approve','cancel'),'{"view":"عرض تكليفات المعلمين","assign":"تكليف معلم بشعبة أو عدة شعب","approve":"اعتماد تكليف المعلم أو رفضه","cancel":"إنهاء تكليف المعلم"}'::jsonb),
  ('admin_tasks','التكليفات الإدارية','admin_workspace',jsonb_build_array('view','create','manage'),'{"view":"عرض التكليفات ضمن النطاق","create":"إنشاء تكليف ضمن نطاق المستلمين","manage":"تعديل وإدارة التكليفات المسموح بها"}'::jsonb),

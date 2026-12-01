@@ -213,7 +213,7 @@ begin
   if _id is null then
     select * into e from hr_employees where id=nullif(_p->>'employee_id','')::uuid and org_id=_org;
     if not found then raise exception 'اختر الموظف'; end if;
-    if e.user_id = auth.uid() then raise exception 'لا ي��شئ الموظف عقده بنفسه'; end if;
+    if e.user_id = auth.uid() then raise exception 'لا ينشئ الموظف عقده بنفسه'; end if;
     if e.status = 'ended' then raise exception 'خدمة الموظف منتهية'; end if;
     if sch is null or school_org(sch) is distinct from _org then raise exception 'اختر مكان العمل'; end if;
     if not (_hrs_org(_org,'hr_contracts','draft') or _hrs_school(sch,'hr_contracts','draft')) then raise exception 'غير مصرح بإنشاء عقد في هذه المدرسة'; end if;

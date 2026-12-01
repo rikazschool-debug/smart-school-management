@@ -30,7 +30,7 @@ export function PlacementHistory({ studentId }: { studentId: string }) {
             {[["المرحلة", cur["sections"]?.grades?.stages?.name], ["الصف", cur["sections"]?.grades?.name], ["الشعبة", cur["sections"]?.name], ["العام", formatAcademicYear(cur["academic_years"]?.name)], ["منذ", d(cur["start_date"] ?? cur["created_at"])]].map(([k, v]) => <div key={k as string}><span className="block text-muted-foreground">{k}</span><span className="font-medium">{(v as string) || "—"}</span></div>)}
           </div>
         </div>
-      ) : <p className="rounded-lg border border-dashed p-3 text-center text-xs text-muted-foreground">الطالب غير مسكّن حاليًا.</p>}
+      ) : <p className="rounded-lg border border-dashed p-3 text-center text-xs text-muted-foreground">الطالب غير مسكّ�� حاليًا.</p>}
       {past.length > 0 && (
         <div className="space-y-1">
           <div className="flex items-center gap-1 text-xs font-bold text-muted-foreground"><History className="size-3.5" />التسكينات السابقة ({past.length})</div>

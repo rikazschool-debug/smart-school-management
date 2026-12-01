@@ -42,7 +42,7 @@ export function connectionStatus(store,config,keys,deviceId,now=Date.now()){
  }
  if(config.managed_ingress?.enabled){
   const p=store.ingressStatus(config,deviceId,now);result.onboarding=p;result.status=p.receiving_enabled?'ready':'blocked';result.reason=p.reason;result.reason_ar=p.reason_ar;result.settings=p.settings;result.last_contact_at=p.last_contact_after_approval?new Date(p.last_contact_after_approval).toISOString():null;
-  result.checks=[['السجل الإداري للمؤسسة والموقع والجهاز',Boolean(device.active&&site?.active&&org?.active)],['اعتماد مصدر شبكة الموقع',p.source_approved],['تأكيد دعم ADMS لهذا الجهاز',p.adms_confirmed],['تفعي�� استقبال الحركات واعتماد النقل والمدة',p.receiving_enabled]].map(([label,passed],i)=>({key:'managed_'+i,label,passed}));
+  result.checks=[['السجل الإداري للمؤسسة والموقع والجهاز',Boolean(device.active&&site?.active&&org?.active)],['اعتماد مصدر شبكة الموقع',p.source_approved],['تأكيد دعم ADMS لهذا الجهاز',p.adms_confirmed],['تفعيل استقبال الحركات واعتماد النقل والمدة',p.receiving_enabled]].map(([label,passed],i)=>({key:'managed_'+i,label,passed}));
  }
  return result;
 }

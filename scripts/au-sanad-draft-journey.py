@@ -20,7 +20,7 @@ async def main():
             box = p.get_by_role("region", name="إنشاء مسودة بمساعدة سند")
             await expect(box.get_by_label("وصف الأتمتة المطلوبة")).to_be_visible(timeout=90_000)
             await box.get_by_label("وصف الأتمتة المطلوبة").fill(TEXT)
-            await box.get_by_role("button", name="إ��داد المسودة").click()
+            await box.get_by_role("button", name="إعداد المسودة").click()
             print("check 1 ok: request sent to Sanad")
             ok = box.get_by_text("اجتازت فحص المحرك")
             await expect(ok.or_(box.get_by_text("رفضها المحرك")).or_(box.get_by_text("يحتاج سند إلى توضيح")).first).to_be_visible(timeout=120_000)

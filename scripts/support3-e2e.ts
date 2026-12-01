@@ -89,7 +89,7 @@ try {
   check("8 with a designated person, only that person gets the overdue alert", d1.some((n) => n.title.includes("تأخر")) && d2.length === 0 && d1.every((n) => !n.body.includes("وصف")), [d1, d2]);
 
   // 9 no alert while waiting for the requester
-  const T3 = await mk(tch, A, "urgent", "ثالثة");
+  const T3 = await mk(tch, A, "urgent", "ثا��ثة");
   await act(pr1, T3, "waiting_requester", null, "نحتاج صورة الخطأ");
   await admin.from("support_tickets").update({ response_due: past(1), resolve_due: past(1) }).eq("id", T3);
   const k9 = await admin.rpc("support_sla_tick", { _only: [T3] });

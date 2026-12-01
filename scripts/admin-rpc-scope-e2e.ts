@@ -39,7 +39,7 @@ try {
   await admin.from("memberships").insert({ user_id: prB.id, org_id: orgB, school_id: SB, role: "principal" });
   await admin.from("school_day_settings").insert({ school_id: S, study_days: [0, 1, 2, 3, 4, 5, 6] });
   const days = [0, 1, 2, 3, 4, 5, 6];
-  const post = (await pr.c.rpc("adm_duty_save_post", { _id: null, _school: S, _d: { name: "البوابة", kind: "gate", days, start_time: "06:45", end_time: "07:15", required: 1 } })).data as string;
+  const post = (await pr.c.rpc("adm_duty_save_post", { _id: null, _school: S, _d: { name: "البواب��", kind: "gate", days, start_time: "06:45", end_time: "07:15", required: 1 } })).data as string;
   const R = ((await pr.c.rpc("adm_duty_roster_open", { _school: S, _week: week })).data as any);
   const RID = typeof R === "string" ? R : R?.id;
   const as = await pr.c.rpc("adm_duty_assign", { _roster: RID, _post: post, _date: addDays(today, 1), _user: t.id, _client: crypto.randomUUID() });
