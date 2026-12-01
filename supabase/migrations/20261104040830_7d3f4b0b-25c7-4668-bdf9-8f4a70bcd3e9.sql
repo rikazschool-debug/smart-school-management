@@ -506,7 +506,7 @@ language plpgsql stable security definer set search_path=public as $$
 declare me uuid := auth.uid(); r mt_requests; team boolean; follow boolean; exec boolean; own boolean;
 begin
   select * into r from mt_requests where id=_id;
-  if r.id is null or not _mt_can_read(_id, me) then raise exception 'الطل�� غير متاح' using errcode='42501'; end if;
+  if r.id is null or not _mt_can_read(_id, me) then raise exception 'الطلب غير متاح' using errcode='42501'; end if;
   team := _mt_team(r, me); own := _perm_owner(me, r.org_id);
   follow := own or _mt_ok(me, r.school_id, r.kind, 'follow');
   exec := r.assignee_id = me and _mt_ok(me, r.school_id, r.kind, 'execute');

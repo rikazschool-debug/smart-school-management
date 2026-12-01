@@ -614,7 +614,7 @@ declare r hr_pay_runs; lk text; snap jsonb; l record; it jsonb; ttl text;
 begin
   select * into r from hr_pay_runs where id=_id for update;
   if r.id is null or not _hr_py_ok(r.org_id,'view') then raise exception 'غير مصرح'; end if;
-  if r.rev <> _rev then raise exception 'تغير المسير؛ حدّث الصفحة'; end if;
+  if r.rev <> _rev then raise exception 'تغير المسير؛ ح��ّث الصفحة'; end if;
   ttl := 'مسير ' || to_char(r.month,'YYYY-MM');
   if _action='prepare' then
     if r.status <> 'draft' or not _hr_py_ok(r.org_id,'prepare') then raise exception 'لا يمكن إعادة الاحتساب'; end if;

@@ -52,7 +52,7 @@ create or replace function public._scope_rank(_s text) returns int language sql 
 
 -- System templates (no one holds them automatically; existing accounts keep exactly their current access).
 insert into public.perm_roles(key,name,description) values
- ('procurement_officer','مسؤول مشتريات','عهده وفواتيره و��لباته'),
+ ('procurement_officer','مسؤول مشتريات','عهده وفواتيره وطلباته'),
  ('fin_reviewer','مراجع مالي','مراجعة المصروفات وإعادتها للاستكمال'),
  ('fin_approver','معتمد مالي','القرار ضمن نطاقه وحدوده المالية'),
  ('fin_disburser','منفذ صرف','تسجيل الصرف وإثباته'),

@@ -32,7 +32,7 @@ async def main():
         await dlg.get_by_placeholder("مثال: تطبيق الجوال — قراءة").fill("مفتاح النماذج")
         await dlg.get_by_placeholder("مثال: نظام نور، الموقع الإلكتروني").fill("نظام تجريبي")
         await dlg.get_by_role("button", name="جميع المدارس", exact=True).click(); await p.wait_for_timeout(400)
-        await dlg.get_by_placeholder("ابحث عن قسم أو مورد أو حقل…").fill("النماذج"); await p.wait_for_timeout(800)
+        await dlg.get_by_placeholder("ابحث عن قسم أو ��ورد أو حقل…").fill("النماذج"); await p.wait_for_timeout(800)
         await dlg.get_by_role("button", name="توسيع الكل").click(); await p.wait_for_timeout(600)
         dt = await dlg.inner_text()
         check("3 key dialog tree shows the new school resources", "نماذج الطلبات المفعّلة" in dt, dt[:400])

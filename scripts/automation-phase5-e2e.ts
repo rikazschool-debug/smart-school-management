@@ -73,7 +73,7 @@ try {
   check("identifier variable rejected in a message", (await tpl("فرع {{school}}")).ok === false);
   check("unknown variable rejected", (await tpl("{{password}} x")).ok === false);
   check("markup / code rejected in a message", (await tpl("<script>x</script>")).ok === false && (await tpl("x {select 1}")).ok === false);
-  check("variables rejected in family messages", (await tpl("غياب {{days}}", "att.student.repeated", ["guardian"])).ok === false);
+  check("variables rejected in family messages", (await tpl("��ياب {{days}}", "att.student.repeated", ["guardian"])).ok === false);
 
   // ---------- 3. simulation is side-effect free ----------
   const tLong = await task(day(-3), "تكليف متأخر أ"); const tDone = await task(day(-2), "تكليف متأخر ب"); await task(day(5), "تكليف غير متأخر");

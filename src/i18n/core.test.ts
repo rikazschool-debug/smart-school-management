@@ -16,7 +16,7 @@ describe("i18n core", () => {
     expect(translate("t.hello", {}, "en")).toBe("Hello {name}");
   });
   it("falls back to Arabic, then to the key", () => {
-    expect(translate("t.onlyAr", undefined, "en")).toBe("بالعربية فقط");
+    expect(translate("t.onlyAr", undefined, "en")).toBe("با��عربية فقط");
     expect(translate("t.missing", undefined, "en")).toBe("t.missing");
   });
   it("notifies subscribers on language change", () => {
