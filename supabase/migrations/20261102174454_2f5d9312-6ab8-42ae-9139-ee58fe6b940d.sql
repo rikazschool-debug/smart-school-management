@@ -308,7 +308,7 @@ declare m adm_meetings; did uuid; tid uuid; mid uuid; due date; who uuid; body t
   body := btrim(coalesce(_d->>'body',''));
   if length(body) < 2 then raise exception 'اكتب نص القرار'; end if;
   ex := coalesce(nullif(_d->>'school_id','')::uuid, m.school_id);
-  if ex <> m.school_id and (m.scope <> 'org' or school_org(ex) <> m.org_id) then raise exception 'فرع التنفيذ يجب أن يكون فرع الاجتماع'; end if;
+  if ex <> m.school_id and (m.scope <> 'org' or school_org(ex) <> m.org_id) then raise exception 'فرع التنف��ذ يجب أن يكون فرع الاجتماع'; end if;
   who := (_d->>'assignee')::uuid;
   if not _adm_staff(ex, who) then raise exception 'مسؤول التنفيذ يجب أن يكون من موظفي فرع التنفيذ'; end if;
   due := (_d->>'due_date')::date;

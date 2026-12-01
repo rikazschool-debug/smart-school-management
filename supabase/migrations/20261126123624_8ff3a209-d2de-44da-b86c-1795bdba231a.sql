@@ -1,4 +1,4 @@
-UPDATE public.au_events e SET note = e.note || ' — أتمتة تشغيلية مشروعة متاحة عبر المصدر ' || m.ds || ' (مهام، طلبات صيانة، تقارير، تحديث حقول) دون تكرار الإشعار القائم'
+UPDATE public.au_events e SET note = e.note || ' — أتمتة تشغيلية مشروعة متاحة عبر المصدر ' || m.ds || ' (مهام، طلبات صيانة، تقارير، تحدي�� حقول) دون تكرار الإشعار القائم'
 FROM (VALUES
  ('adm.request.submitted','ds.api.admin_requests'),('adm.task.created','ds.admin_tasks'),('adm.task.due_soon','ds.admin_tasks'),
  ('ad.application.created','ds.api.admissions'),('ad.application.stale','ds.api.admissions'),('ad.application.status','ds.api.admissions'),

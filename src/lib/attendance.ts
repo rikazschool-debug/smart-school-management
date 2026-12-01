@@ -16,7 +16,7 @@ export const PICKUP_STATUS: Record<string, string> = {
   submitted: "مقدم", under_review: "تحت المراجعة", approved: "معتمد", rejected: "مرفوض", arrived: "وصل المستلم",
   preparing: "جارٍ التجهيز", ready: "جاهز", handed_over: "تم التسليم", cancelled: "ملغى",
 };
-export const MOVE_KIND: Record<string, string> = { in: "دخول", out: "��روج", return: "عودة" };
+export const MOVE_KIND: Record<string, string> = { in: "دخول", out: "خروج", return: "عودة" };
 export const KIND: Record<string, string> = { quick: "استلام سريع", permission: "استئذان" };
 export const riyadhToday = () => new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
 export const hm = (t?: string | null) => (t ? new Date(t).toLocaleTimeString("ar-SA-u-nu-latn", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Riyadh" }) : "—");

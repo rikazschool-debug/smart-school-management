@@ -96,7 +96,7 @@ export const shellEn: Dict = {
   "نُسخت": "Copied", "نسخ": "Copy", "اختر مدرسة من شريط السياق أولًا": "Choose a school from the context bar first", "شعار المدرسة": "School logo",
   // errors
   "الاسم المعروض غير متاح": "Display name is not available",
-  "لا يمكن الحذف: السجل مرتبط بسجلات أخرى. أوقفه أو انقل ارتباطاته أولًا.": "Cannot delete: the record is linked to other records. Deactivate it or move its links first.",
+  "لا يمكن الحذف: السجل م��تبط بسجلات أخرى. أوقفه أو انقل ارتباطاته أولًا.": "Cannot delete: the record is linked to other records. Deactivate it or move its links first.",
   "السجل موجود مسبقًا (تكرار غير مسموح).": "The record already exists (duplicates are not allowed).",
   "ليست لديك صلاحية لهذا الإجراء.": "You do not have permission for this action.",
   "بيانات الدخول غير صحيحة.": "Incorrect login details.",

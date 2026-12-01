@@ -29,7 +29,7 @@ async def main():
             check(f"[{tag}] guardian first screen lists both children with school/grade/section/C-Smart", all(x in t for x in ["أبنائي", "سالم الأسرة", "سلمى الأسرة", "مدرسة الأسرة الأولى", "مدرسة الأسرة الثانية", "الرابع", "رقم C‑Smart"]), t[:600])
             await g.get_by_role("link", name="سالم الأسرة").first.click(); await g.wait_for_timeout(3500); t = await text(g)
             await g.screenshot(path=SH + f"2_child_schedule_{tag}.png")
-            check(f"[{tag}] child overview keeps the child visible + timetable", "تتابع الآن" in t and "سالم الأسرة" in t and "الرياضيات" in t and "ا��أحد" in t, t[:600])
+            check(f"[{tag}] child overview keeps the child visible + timetable", "تتابع الآن" in t and "سالم الأسرة" in t and "الرياضيات" in t and "الأحد" in t, t[:600])
             await g.get_by_role("tab", name="الفصل الرقمي").click(); await g.wait_for_timeout(800); t = await text(g)
             check(f"[{tag}] child classroom tab shows the section room + subjects", "فصل الرابع — شعبة أ" in t and "الرياضيات" in t and "تتابع الآن" in t, t[:400])
             await g.get_by_role("link", name="الرياضيات").first.click(); await g.wait_for_timeout(3500); t = await text(g); await g.screenshot(path=SH + f"2b_section_room_{tag}.png")

@@ -12,7 +12,7 @@ declare me uuid := auth.uid(); r mt_requests; n mt_requests; body text := nullif
 begin
   if _action not in ('reopen','reopen_decide') then
     select * into r from mt_requests where id=_id;
-    if r.reopen_pending is not null and _action <> 'reply' and _action <> 'note' then raise exception 'يوجد طلب إعادة فتح بانتظار القرار'; end if;
+    if r.reopen_pending is not null and _action <> 'reply' and _action <> 'note' then raise exception 'يوجد طل�� إعادة فتح بانتظار القرار'; end if;
     return _mt_action_core(_id,_rev,_action,_data);
   end if;
   select * into r from mt_requests where id=_id for update;

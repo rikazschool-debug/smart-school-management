@@ -50,7 +50,7 @@ export function Uploader({ create, onDone, release, label = tl("إرفاق مل�
     setBusy(null);
     if (r !== "ok") {
       await Promise.resolve().then(() => release(rec.id)).catch(() => undefined);
-      toast.error(r === "aborted" ? tl("أُلغي الرفع") : tl("فشل رفع الملف؛ أعد ال��حاولة"));
+      toast.error(r === "aborted" ? tl("أُلغي الرفع") : tl("فشل رفع الملف؛ أعد المحاولة"));
     } else toast.success(tl("اكتمل رفع الملف"));
     onDone();
   }

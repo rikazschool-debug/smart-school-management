@@ -223,7 +223,7 @@ declare c record; m record; begin
   if c.kind='student' and not _student_ok(c.student_id, c.staff_user_id) then return 'انتهت العلاقة التعليمية بين المعلم والطالب؛ المحادثة للقراءة فقط'; end if;
   if c.kind='direct' then
     if not coalesce((select staff_direct_enabled from comm_settings where school_id=c.school_id), true) and not can_manage_school(c.school_id) then return 'أوقفت الإدارة الرسائل الخاصة بين الموظفين؛ مجموعات العمل متاحة'; end if;
-    if exists(select 1 from conversation_members o where o.conversation_id=_conv and o.left_at is null and not _eligible_staff(c.org_id, c.school_id, o.user_id)) then return 'الطرف الآخر لم يعد عضوًا س��ري��ا في المدرسة'; end if;
+    if exists(select 1 from conversation_members o where o.conversation_id=_conv and o.left_at is null and not _eligible_staff(c.org_id, c.school_id, o.user_id)) then return 'الطرف الآخر لم يعد عضوًا ساريًا في المدرسة'; end if;
   end if;
   return null;
 end $$;
@@ -345,7 +345,7 @@ $$;
 
 create or replace function public.class_group_log(_conv uuid)
 returns table(action text, actor_name text, details jsonb, created_at timestamptz) language sql stable security definer set search_path to 'public' as $$
-  select a.action, coalesce(p.full_name, 'النظام'), a.details, a.created_at from comm_audit a
+  select a.action, coalesce(p.full_name, 'النظ��م'), a.details, a.created_at from comm_audit a
     join conversations c on c.id=a.conversation_id and c.group_type='class' and is_school_principal(c.school_id)
     left join profiles p on p.id=a.actor where a.conversation_id=_conv order by a.created_at desc limit 200 $$;
 

@@ -76,7 +76,7 @@ export function RecordResponsible({ kind, id, school, org, userId, name, onSaved
         <span className="font-semibold">{kind === "doc" ? "مسؤول الوثيقة" : "مسؤول المركبة"}</span>
         <span className={userId ? "" : "text-muted-foreground"}>{userId ? (name ?? "—") : "غير محدد"}</span>
         <span className="ms-auto flex gap-2">
-          <Button type="button" size="sm" variant="outline" onClick={() => setOpen(!open)}>{userId ? "تغيير" : "تحديد"}</Button>
+          <Button type="button" size="sm" variant="outline" onClick={() => setOpen(!open)}>{userId ? "تغي��ر" : "تحديد"}</Button>
           {userId && <Button type="button" size="sm" variant="ghost" onClick={() => void setUser(null)}>إزالة</Button>}
         </span>
       </div>

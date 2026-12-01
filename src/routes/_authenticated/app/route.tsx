@@ -93,7 +93,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   pickup: { to: "/app/pickup", label: "الخروج والاستئذان", icon: DoorOpen },
   admin: { to: "/app/admin", label: "التكليفات", icon: Briefcase },
   duties: { to: "/app/admin/duties", label: "المناوبات", icon: ShieldCheck },
-  meetings: { to: "/app/admin/meetings", label: "الاجتماعا��", icon: UsersRound },
+  meetings: { to: "/app/admin/meetings", label: "الاجتماعات", icon: UsersRound },
   communication: { to: "/app/communication", label: "المحادثات", icon: MessagesSquare },
   comm_groups: { to: "/app/communication", label: "المجموعات", icon: Users, tab: "groups" },
   circulars: { to: "/app/circulars", label: "التعاميم", icon: Megaphone },
