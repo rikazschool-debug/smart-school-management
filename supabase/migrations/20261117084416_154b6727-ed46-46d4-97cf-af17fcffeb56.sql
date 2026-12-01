@@ -99,7 +99,7 @@ create or replace function private.sv5_measure_save(_id uuid, _rev int, _p jsonb
 declare m sv5_measures; sch uuid; g grades; secs uuid[]; crs courses; tid uuid; nid uuid; scale numeric; sub uuid; begin
  if _id is not null then m:=private._sv5_get(_id,true); if m.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء وما كتبته باقٍ أمامك'; end if;
   if m.origin='system' then raise exception 'بيانات المقياس المرتبط باختبار في النظام تُؤخذ من الاختبار نفسه'; end if; sch:=m.school_id; else sch:=(_p->>'school_id')::uuid; end if;
- select * into g from grades where id=(_p->>'grade_id')::uuid and school_id=sch; if g.id is null then raise exception 'اختر صفًا من الفرع نفسه'; end if;
+ select * into g from grades where id=(_p->>'grade_id')::uuid and school_id=sch; if g.id is null then raise exception 'اختر صفًا ��ن الفرع نفسه'; end if;
  secs:=coalesce((select array_agg(x::uuid) from jsonb_array_elements_text(coalesce(_p->'section_ids','[]')) x),'{}');
  if exists(select 1 from unnest(secs) s where not exists(select 1 from sections where id=s and grade_id=g.id and school_id=sch and year_id=(_p->>'year_id')::uuid)) then raise exception 'الفصول المختارة ليست من الصف والعام نفسيهما'; end if;
  if not exists(select 1 from academic_years where id=(_p->>'year_id')::uuid and school_id=sch) then raise exception 'اختر العام الدراسي'; end if;

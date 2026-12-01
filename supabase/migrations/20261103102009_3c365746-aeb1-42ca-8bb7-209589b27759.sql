@@ -327,7 +327,7 @@ begin
   if c.id is null or not _pc_ok(c.org_id, me, 'disburse', c.school_id, null, null) then raise exception 'لا تملك صلاحية الصرف لهذا الفرع' using errcode='42501'; end if;
   if c.holder_id = me then raise exception 'لا يمكنك صرف عهدة لنفسك'; end if;
   if c.status <> 'approved' then raise exception 'الصرف لعهدة معتمدة فقط'; end if;
-  if c.rev <> _rev then raise exception 'تغيّر السجل؛ ��دّث الصفحة'; end if;
+  if c.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
   if _method is null or _method not in ('cash','transfer','cheque','other') then raise exception 'طريقة الصرف مطلوبة'; end if;
   if _method <> 'cash' and length(btrim(coalesce(_external_ref,''))) < 2 then raise exception 'مرجع الصرف مطلوب لغير النقدي'; end if;
   if _file is null or not exists(select 1 from files where id=_file and source_type='pc' and category='custody' and source_id=_id and uploaded_by=me) then raise exception 'إثبات الصرف مطلوب'; end if;

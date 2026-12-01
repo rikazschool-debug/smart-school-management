@@ -73,7 +73,7 @@ export function ExportButtons({ title, school, headers, rows, filters = [] }: { 
   const run = async (kind: "xlsx" | "pdf") => {
     setBusy(true);
     let r: Cell[][];
-    try { r = await rows(); } catch { setBusy(false); return void toast.error(tl("تعذر جلب السجلات للتصدير")); }
+    try { r = await rows(); } catch { setBusy(false); return void toast.error(tl("تعذر جلب السج��ات للتصدير")); }
     if (!r.length) { setBusy(false); return void toast.error(tl("لا توجد سجلات للتصدير")); }
     try { const meta = { title, school, filters }; if (kind === "xlsx") exportXlsx(meta, headers, r); else await exportPdf(meta, headers, r); }
     catch { toast.error(tl("تعذر التصدير، حاول مرة أخرى")); } finally { setBusy(false); }

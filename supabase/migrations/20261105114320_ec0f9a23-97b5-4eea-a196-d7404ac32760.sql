@@ -269,7 +269,7 @@ declare o hr_rc_offers; c hr_rc_candidates; v hr_rc_vacancies;
 begin
   select * into o from hr_rc_offers where id=_offer for update;
   select * into c from hr_rc_candidates where id=o.candidate_id for update; select * into v from hr_rc_vacancies where id=c.vacancy_id;
-  if o.id is null or not _hr_rc_ok(v.school_id,'view') then raise exception 'غي�� موجود أو غير مصرح'; end if;
+  if o.id is null or not _hr_rc_ok(v.school_id,'view') then raise exception 'غير موجود أو غير مصرح'; end if;
   if _action='approve' then
     if o.status <> 'draft' or not _hr_rc_ok(v.school_id,'approve') then raise exception 'غير مصرح باعتماد العرض'; end if;
     if o.created_by = auth.uid() then raise exception 'لا يعتمد العرض من أعدّه'; end if;

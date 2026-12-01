@@ -574,7 +574,7 @@ begin
     jsonb_build_object('key','settle','label','طلب التسوية معتمد','ok', settle.status in ('approved','done')),
     jsonb_build_object('key','pending','label','لا مصروفات قيد المراجعة أو معادة للاستكمال','ok', b.pending = 0, 'value', b.pending),
     jsonb_build_object('key','drafts','label','لا مسودات مصروفات غير مقدّمة','ok', drafts = 0, 'value', drafts),
-    jsonb_build_object('key','refunds','label','لا استردادات بانتظار التأكيد','ok', refunds = 0, 'value', refunds),
+    jsonb_build_object('key','refunds','label','لا استرداد��ت بانتظار التأكيد','ok', refunds = 0, 'value', refunds),
     jsonb_build_object('key','requests','label','لا طلبات تعزيز أو معالجة أو شراء مفتوحة','ok', reqs = 0, 'value', reqs),
     jsonb_build_object('key','balance','label','المتبقي صفر (أُعيد أو رُحّل أو عولج الفرق بقيد معتمد)','ok', b.book = 0, 'value', b.book));
   return jsonb_build_object('items', items, 'ok', not exists(select 1 from jsonb_array_elements(items) x where not (x->>'ok')::boolean),

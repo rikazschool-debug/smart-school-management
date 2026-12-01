@@ -32,7 +32,7 @@ async function gemini(key: string, system: string, user: string, fast = false): 
     if (res?.status === 400) res = await call(m, 25000, true);
     if (res && ![404, 429, 500, 503, 504].includes(res.status)) break;
   }
-  if (!res) return { error: "تأخ�� رد سند، حاول مرة أخرى" };
+  if (!res) return { error: "تأخر رد سند، حاول مرة أخرى" };
   if (!res.ok) { console.error("sanad-automation HTTP", res.status, (await res.text().catch(() => "")).slice(0, 300)); return { error: res.status === 429 ? "خدمة سند مزدحمة الآن، حاول بعد دقيقة" : "تعذر الوصول إلى سند" }; }
   const j = (await res.json()) as { candidates?: { finishReason?: string; content?: { parts?: { text?: string; thought?: boolean }[] } }[] };
   const text = (j.candidates?.[0]?.content?.parts ?? []).filter((p) => !p.thought).map((p) => p.text ?? "").join("").trim();
@@ -45,7 +45,7 @@ async function gemini(key: string, system: string, user: string, fast = false): 
 
 const GRAMMAR = `صيغة تعريف القاعدة (JSON) التي يقبلها المحرك:
 { "schedule": {"type":"daily","at":"07:00","quiet":false} | {"type":"weekly","dow":0..6,"at":"07:00","quiet":false} | {"type":"monthly","day":1..28,"at":"07:00","quiet":false} | {"type":"condition","quiet":true},
-  "mode": "batch" (اختياري: معالجة مجمعة لمصادر البيانات ds.* فقط؛ الافتراضي معالجة كل سجل مستقلًا),
+  "mode": "batch" (اختياري: معالجة مجمعة لم��ادر البيانات ds.* فقط؛ الافتراضي معالجة كل سجل مستقلًا),
   "params": {...} (اختياري: إعدادات المصدر المسموحة فقط من قائمة params),
   "when": {"var":"<مفتاح متغير>","op":"<عامل>","value":<قيمة>} | {"all":[...]} | {"any":[...]} (اختياري),
   "steps": [ خطوات ] }

@@ -43,7 +43,7 @@ export const shellEn: Dict = {
   "لا يطّلع أحد على محادثة لست طرفًا فيها.": "No one can read a conversation you are not part of.",
   // nav desc
   "مساحة مهنية للكادر لتبادل الخبرات ومواد المكتبة الرقمية.": "A professional space for staff to share experience and digital library materials.",
-  "طلبات أولياء الأمور المقدَّمة للمدرسة ومتابعة حالتها والرد عليها.": "Guardian requests submitted to the school: track status and reply.",
+  "طلبات أولياء الأمور المقدَّمة للمدرسة ومتابعة حالتها والرد ع��يها.": "Guardian requests submitted to the school: track status and reply.",
   "طلبات الانضمام إلى المنصة ومراجعتها واتخاذ القرار بشأنها.": "Requests to join the platform: review and decide.",
   "إشعارات تصدرها المنصة للمجموعات والمستخدمين.": "Notices the platform sends to groups and users.",
   "اشتراكات المجموعات والأقسام المتاحة في كل باقة.": "Group subscriptions and the sections included in each plan.",
@@ -68,7 +68,7 @@ export const shellEn: Dict = {
   "كل التنبيهات الواردة إليك في مكان واحد.": "All your alerts in one place.",
   "تذاكر الدعم الفني ومتابعة طلبات المساعدة.": "Support tickets and help requests.",
   "سجل المكالمات الهاتفية وقوائم الانتظار.": "Phone call log and waiting queues.",
-  "فروع المجموعة وتفاصي�� كل مدرسة.": "The group's branches and each school's details.",
+  "فروع المجموعة وتفاصيل كل مدرسة.": "The group's branches and each school's details.",
   "ملفات الموظفين وكل خدمات الموارد البشرية.": "Employee files and all HR services.",
   "بياناتك الوظيفية وطلباتك لدى الموارد البشرية.": "Your employment data and HR requests.",
   "أدوار المستخدمين وصلاحياتهم في كل قسم.": "User roles and their permissions in each section.",

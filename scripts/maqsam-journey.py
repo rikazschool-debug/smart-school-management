@@ -31,7 +31,7 @@ async def main():
         check("missed card opens matching list (1)", "1 مكالمة" in await p.locator("main").inner_text())
         await p.goto(B + "/app/calls?mq=settings"); await p.wait_for_timeout(4000)
         t = await p.locator("main").inner_text(); await p.screenshot(path=f"{S}/owner-settings.png")
-        check("settings show agents and numbers", "وكيل الاختبا��" in t and "966920000011" in t)
+        check("settings show agents and numbers", "وكيل الاختبار" in t and "966920000011" in t)
         check("settings show link card", "ربط حساب Maqsam" in t and "Access Key Secret" in t)
         await p.goto(B + "/app/support"); await p.wait_for_timeout(4000)
         t = await p.locator("main").inner_text()

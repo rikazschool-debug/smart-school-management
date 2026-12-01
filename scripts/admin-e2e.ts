@@ -93,7 +93,7 @@ try {
   const tx = await t1.c.rpc("adm_create_task", { _school: S, _d: { title: "x", assignee: t2.id, due_date: plus(3) }, _client: null });
   const dx = await dh.c.rpc("adm_create_task", { _school: S, _d: { title: "x", assignee: t2.id, due_date: plus(3) }, _client: null });
   check("T1 teacher / dept head cannot create tasks", !!tx.error && !!dx.error);
-  const outside = await vp.c.rpc("adm_create_task", { _school: S, _d: { title: "تكل��ف", assignee: ownerB.id, due_date: plus(3) }, _client: null });
+  const outside = await vp.c.rpc("adm_create_task", { _school: S, _d: { title: "تكليف", assignee: ownerB.id, due_date: plus(3) }, _client: null });
   check("T2 assignee outside school rejected", !!outside.error);
   const cl = crypto.randomUUID(); const nT0 = await notes(t1.id);
   const td = { title: "إعداد تقرير الأنشطة", assignee: t1.id, participants: [t2.id], due_date: plus(5), priority: "high", proof_required: "رفع التقرير", needs_confirmation: true, department_id: dep.id };
