@@ -10,7 +10,7 @@ export const FIELDS: Record<IKind, Field[]> = {
   students: [
     { key: "full_name", label: "اسم الطالب", required: true, hint: "مطلوب — الاسم بالعربية", syn: ["اسم الطالب", "الاسم الكامل", "الاسم", "الإسم", "اسم الطالبة"] },
     { key: "display_name", label: "الاسم المعروض", hint: "اختياري — يُملأ تلقائيًا بالاسم الأول والأخير، ويجب ألا يتكرر لشخص آخر في المؤسسة", syn: ["الاسم المعروض", "اسم العرض", "display name"] },
-    { key: "national_id", label: "رقم الهوية", required: true, hint: "مطلوب — 10 أرقام، يُكتب نصًا", syn: ["رقم الهوية", "رقمها", "الهوية", "السجل المدني", "رقم السجل المد��ي", "رقم الهوية/الإقامة"] },
+    { key: "national_id", label: "رقم الهوية", required: true, hint: "مطلوب — 10 أرقام، يُكتب نصًا", syn: ["رقم الهوية", "رقمها", "الهوية", "السجل المدني", "رقم السجل المدني", "رقم الهوية/الإقامة"] },
     { key: "csmart_no", label: "رقم الطالب الداخلي — C‑Smart", hint: "يُكتب نصًا وتُحفظ الأصفار الأولى — مطلوب لدخول الطالب", syn: ["رقم الطالب الداخلي — C‑Smart", "رقم الطالب الداخلي", "رقم الطالب", "رقم C-Smart", "رقم سي سمارت", "C-Smart", "csmart"] },
     { key: "birth_date", label: "تاريخ الميلاد", hint: "ميلادي YYYY-MM-DD أو DD/MM/YYYY", syn: ["تاريخ الميلاد", "تاريخ الولادة", "date of birth"] },
     { key: "gender", label: "الجنس", hint: "ذكر / أنثى", syn: ["الجنس", "النوع"] },
@@ -378,7 +378,7 @@ export function validate(kind: PKind, rows: RawRow[], lk: Lookups): CheckedRow[]
       if (ph) { if (seenPhone.has(ph)) e.push("الجوال مكرر في الملف"); seenPhone.add(ph); }
       const byId = nid ? lk.existingIds.get(nid) : undefined, byPhone = ph ? lk.existingPhones.get(ph) : undefined;
       if (!byId && byPhone && nid && lk.rowNid?.get(byPhone) && lk.rowNid.get(byPhone) !== nid) e.push("تعارض: الجوال مسجل لمعلم برقم هوية مختلف — راجع يدويًا");
-      if (byId && byPhone && byId !== byPhone) e.push("تعارض: رقم الهوية لمعلم والجوال لمعلم آخر — راجع السجلين يدويًا");
+      if (byId && byPhone && byId !== byPhone) e.push("تعارض: رقم الهوية لمعلم والجوال لمعلم آخر — راجع السجلين يد��يً��");
       const conflict = (byId && byPhone && byId !== byPhone) || (!byId && byPhone && nid && lk.rowNid?.get(byPhone) && lk.rowNid.get(byPhone) !== nid);
       const ex = conflict ? undefined : byId ?? byPhone;
       if (ex) { out.existingId = ex; notes.push("المعلم موجود مسبقًا — لن يُكرر، يُستكمل الحساب"); }

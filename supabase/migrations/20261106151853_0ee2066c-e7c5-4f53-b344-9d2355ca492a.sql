@@ -91,7 +91,7 @@ declare org uuid; r text; t support_tickets; existing uuid; f record; n int := 0
   if _assignee is not null and not exists(select 1 from support_route_candidates(_school, _dept, null, null) c where c.user_id=_assignee) then
     raise exception 'لا يمكن الإسناد لهذا الشخص (خارج الفرع أو القسم المختار)'; end if;
   for f in select x.* from files x where x.id = any(coalesce(_files,'{}')) loop
-    if f.uploaded_by is distinct from auth.uid() or f.source_type<>'support_pending' or f.school_id<>_school then raise exception 'مرفق غير ��الح'; end if;
+    if f.uploaded_by is distinct from auth.uid() or f.source_type<>'support_pending' or f.school_id<>_school then raise exception 'مرفق غير صالح'; end if;
     if not exists(select 1 from storage.objects o where o.bucket_id='rikaz-files' and o.name=f.storage_path) then raise exception 'لم يكتمل رفع الملف «%»؛ أعد رفعه أو أزله', f.name; end if;
   end loop;
   if cardinality(coalesce(_files,'{}')) <> (select count(*) from files x where x.id = any(coalesce(_files,'{}'))) then raise exception 'مرفق غير صالح'; end if;

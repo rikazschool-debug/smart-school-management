@@ -21,7 +21,7 @@ export function formatAcademicYear(name: string | null | undefined): string {
 /** Current year first (default), then the following years in the same format. */
 export function academicYearOptions(current: string | null | undefined, following = 2): string[] {
   const base = formatAcademicYear(current);
-  const m = base.match(/^(\d{4})\/\d{4} (��ـ|م)$/);
+  const m = base.match(/^(\d{4})\/\d{4} (هـ|م)$/);
   if (!m) return base ? [base] : [];
   const y = Number(m[1]);
   return Array.from({ length: following + 1 }, (_, i) => `${y + i}/${y + i + 1} ${m[2]}`);

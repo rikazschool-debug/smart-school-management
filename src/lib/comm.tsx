@@ -57,7 +57,7 @@ export async function uploadMessageFile(conv: string, file: File): Promise<{ id:
   const up = await db.storage.from(BUCKET).upload(rec["storage_path"], file, { contentType: file.type });
   if (up.error) {
     await db.from("files").delete().eq("id", rec["id"]);
-    throw new Error(tl("تعذر رفع الملف؛ لم يُحفظ. أعد ��لم��اولة."));
+    throw new Error(tl("تعذر رفع الملف؛ لم يُحفظ. أعد المحاولة."));
   }
   return { id: rec["id"], path: rec["storage_path"] };
 }

@@ -232,7 +232,7 @@ BEGIN
   IF uid IS NULL THEN RETURN NEW; END IF;
   PERFORM pg_advisory_xact_lock(hashtextextended('login-phone:'||uid::text,0));
   SELECT public._idl_phone(phone) INTO current_phone FROM auth.users WHERE id=uid FOR UPDATE;
-  IF NOT FOUND THEN RAISE EXCEPTION 'حساب الدخول المرتبط غير موجود'; END IF;
+  IF NOT FOUND THEN RAISE EXCEPTION '��سا�� الدخول المرتبط غير موجود'; END IF;
   -- Cascades update other records belonging to this SAME user; they never
   -- recurse into another identity. A mismatch still fails closed.
   IF pg_trigger_depth()>1 THEN

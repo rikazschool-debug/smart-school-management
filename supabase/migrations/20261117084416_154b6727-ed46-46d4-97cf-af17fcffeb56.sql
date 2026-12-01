@@ -127,7 +127,7 @@ declare h homework; c courses; s sections; tid uuid; nid uuid; begin
  select * into c from courses where id=h.course_id; select * into s from sections where id=h.section_id;
  select teacher_id into tid from teacher_assignments where course_id=c.id and status='approved' order by start_date desc limit 1;
  if not private._sv5_scope(h.school_id,c.subject_id,c.id,tid) then raise exception 'لا تملك نطاقًا ساريًا لهذا الاختبار'; end if;
- if h.status not in ('published','closed') then raise exception 'يُحلَّل الاختبار بعد نشره'; end if;
+ if h.status not in ('published','closed') then raise exception 'يُحلَّل الاختبار ��عد نشره'; end if;
  if coalesce(_kind,'') not in ('school','diagnostic','formative','final') then raise exception 'نوع الاختبار المدرسي: مدرسي أو تشخيصي أو تكويني أو ختامي'; end if;
  if coalesce(h.max_score,0)<=0 then raise exception 'الاختبار بلا درجة عظمى؛ لا يمكن تحليله'; end if;
  if exists(select 1 from sv5_measures where homework_id=h.id) then raise exception 'الاختبار مضاف مقياسًا من قب��'; end if;

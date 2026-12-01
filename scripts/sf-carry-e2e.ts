@@ -1,5 +1,5 @@
 import "./lib/user-pool.ts";
-// Previous balances (carry forward) + credit use on the shared test DB (synthetic org «اختبار المالية …», never Al-Malek). In-app only.
+// Previous balances (carry forward) + credit use on the shared test DB (synthetic org «ا��تبار المالية …», never Al-Malek). In-app only.
 // Run: NODE_PATH=node_modules bun scripts/sf-carry-e2e.ts
 import { createClient } from "@supabase/supabase-js";
 import { readFileSync } from "fs";

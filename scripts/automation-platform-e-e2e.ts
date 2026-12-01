@@ -222,7 +222,7 @@ try {
 
   // ---------- grouped preview = real run ----------
   const bDef = { mode: "batch", batch: { sum: "overdue" }, schedule: daily, params: { year: "current" }, when: { var: "overdue", op: "gt", value: 2000 }, steps: [
-    { type: "task", key: "acc", title: "متابعة {{batch_count}} طالبًا متأخرًا بمبل�� {{batch_total}}", due_in_days: 3, groups: [{ by: "record", code: "school_accountant" }] }] };
+    { type: "task", key: "acc", title: "متابعة {{batch_count}} طالبًا متأخرًا بمبلغ {{batch_total}}", due_in_days: 3, groups: [{ by: "record", code: "school_accountant" }] }] };
   const bsim = must(await owner.c.rpc("au_simulate_def", { _org: org, _event: "ds.student_accounts", _schools: null, _def: bDef }), "bsim") as any;
   M["bsim"] = bsim.items;
   const BR = await start("متابعة مجمعة", "ds.student_accounts", bDef);

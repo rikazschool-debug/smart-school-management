@@ -36,7 +36,7 @@ declare tu uuid; sch uuid; j jsonb; begin
   from sv4_attendance a join sv4_sessions s on s.id=a.session_id join sv4_programs g on g.id=s.program_id
   where a.id=_id and tu is not null and a.user_id=tu and a.status='present' and s.status='scheduled' and g.status<>'cancelled' and g.school_id=sch;
  elsif _kind='dev_plan' then
-  select jsonb_build_object('title','خطة التطوير المهني — الإصدار '||p.version,'date',(coalesce(p.approved_at,p.updated_at) at time zone 'Asia/Riyadh')::date,'detail','خطة تطوير مهني معتم��ة') into j
+  select jsonb_build_object('title','خطة التطوير المهني — الإصدار '||p.version,'date',(coalesce(p.approved_at,p.updated_at) at time zone 'Asia/Riyadh')::date,'detail','خطة تطوير مهني معتمدة') into j
   from sv4_dev_plans p where p.id=_id and p.teacher_id=_teacher and p.school_id=sch and p.status in ('approved','superseded');
  elsif _kind='action' then
   select jsonb_build_object('title',a.title,'date',(a.updated_at at time zone 'Asia/Riyadh')::date,'detail','إجراء تحسين منفّذ (التنفيذ لا يعني قياس الأثر)') into j
@@ -77,7 +77,7 @@ declare p sv5_portfolio; begin select * into p from sv5_portfolio where id=_id;
 
 create or replace function private.sv5_pf_candidates(_school uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare t uuid; tu uuid; begin
- if not private._sv3_enabled(_school) then raise exception 'الإشراف التربوي غير متاح في هذا الفرع'; end if;
+ if not private._sv3_enabled(_school) then raise exception 'الإشر��ف التربوي غير متاح في هذا الفرع'; end if;
  t:=private._sv4_school_teacher(_school); if t is null then raise exception 'اقتراح عناصر الملف المهني للمعلم نفسه فقط'; end if; tu:=auth.uid();
  return coalesce((select jsonb_agg(jsonb_build_object('kind',c.kind,'id',c.id,'source',c.src)||coalesce(private._sv5_pf_period(_school,(c.src->>'date')::date),'{}') order by c.src->>'date' desc)
   from (select x.kind, x.id, private._sv5_pf_src(x.kind,x.id,t) src from (
