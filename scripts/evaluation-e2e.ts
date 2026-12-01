@@ -99,7 +99,7 @@ try {
   const fp = await pr.c.rpc("ev_form_save", { _org: org, _kind: "guardian", _role: "", _title: "x", _desc: null, _items: [{ code: "g1", text: "x" }], _publish: true });
   check("12 principal (not delegated) cannot edit forms", !!fp.error);
   const items = (tl.form.items as any[]).slice(0, 9).map((i, k) => (k === 0 ? { ...i, weight: 2 } : i));
-  const pub = await owner.c.rpc("ev_form_save", { _org: org, _kind: "guardian", _role: "", _title: "تقييم ولي الأمر v2", _desc: null, _items: items, _publish: true });
+  const pub = await owner.c.rpc("ev_form_save", { _org: org, _kind: "guardian", _role: "", _title: "��قييم ولي الأمر v2", _desc: null, _items: items, _publish: true });
   const old = (await admin.from("ev_guardian").select("form_snapshot").eq("student_id", st2.id).single()).data!;
   check("13 owner publishes v2 without g10; old rating keeps v1 text (10 items)", !pub.error && old.form_snapshot.version === 1 && old.form_snapshot.items.length === 10, pub.error);
   const nv = await g.c.rpc("ev_g_save", { _student: st2.id, _teacher: te1.id, _answers: { ...all(2, 9), g1: 5 }, _comment: null });

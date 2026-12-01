@@ -34,7 +34,7 @@ alter table public.au_events add constraint au_events_sens check (sensitivity in
 update public.au_events set section='admin_tasks', source='adm_tasks', source_kind='scan', timing='كل 15 دقيقة (فحص مفهرس school_id,status,due_date)',
   dedupe='task_id + due_date', status='tested', existing='adm_daily_reminders يذكّر المكلَّف قبل الموعد بيوم — لا تداخل', recipients=array['assigner','assignee'] where code='adm.task.overdue';
 insert into public.au_events(code,label,recipients,section,area,source,source_kind,timing,sensitivity,dedupe,existing,status,note) values
- ('adm.task.created','إنشاء تكليف إداري',array['assigner','assignee'],'admin_tasks','school','adm_tasks','trigger','فوري عند الإدراج','normal','task_id','adm_task_create يُشعر المكلَّف','registered','تكرار مع إشعار قائم'),
+ ('adm.task.created','إنشاء تكليف إداري',array['assigner','assignee'],'admin_tasks','school','adm_tasks','trigger','فوري عند الإدراج','normal','task_id','adm_task_create يُشعر ��لمكلَّف','registered','تكرار مع إشعار قائم'),
  ('adm.task.due_soon','قرب موعد تكليف',array['assignee'],'admin_tasks','school','adm_tasks','scan','يومي','normal','task_id+due_date','adm_daily_reminders (18:00)','blocked','مغطى بالكامل بوظيفة قائمة'),
  ('adm.request.submitted','تقديم طلب إداري',array['requester','handler'],'admin_requests','school','adm_requests','trigger','فوري','normal','request_id','إشعار للمعالج قائم','registered',null),
  ('adm.request.stale','طلب إداري بلا معالجة',array['handler','principal'],'admin_requests','school','adm_requests','scan','كل 15 دقيقة','normal','request_id+day',null,'registered','فرصة جديدة'),

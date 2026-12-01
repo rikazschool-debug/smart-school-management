@@ -20,7 +20,7 @@ import { fmtDT as fmt } from "@/i18n/ws29";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Row = any;
 const rpc = async (fn: string, args: Record<string, unknown>) => { const { data, error } = await db.rpc(fn as never, args as never); if (error) throw error; return data as Row; };
-const STATUS = (s: Row) => s.status === "cancelled" ? [tl("ملغا��"), "muted"] : s.live_status === "live" ? [tl("جارية الآن"), "ok"] : s.live_status === "ended" ? [tl("انتهت"), "muted"] : [tl("مجدولة"), "warn"];
+const STATUS = (s: Row) => s.status === "cancelled" ? [tl("ملغاة"), "muted"] : s.live_status === "live" ? [tl("جارية الآن"), "ok"] : s.live_status === "ended" ? [tl("انتهت"), "muted"] : [tl("مجدولة"), "warn"];
 const localNow = () => { const d = new Date(Date.now() - new Date().getTimezoneOffset() * 60000); return d.toISOString().slice(0, 16); };
 const mins = (m: Row) => (m == null ? "—" : tr("{n} د", { n: m }));
 
@@ -45,7 +45,7 @@ export function VirtualClasses({ school, canManage, isStudent }: { school: strin
       {form && <ScheduleForm school={school} courses={courses.data ?? []} canManage={canManage} onDone={() => setForm(false)} />}
       {tab === "report" && canManage ? <Report school={school} from={from} to={to} /> : att ? <Attendance s={att} back={() => setAtt(null)} /> :
         list.isLoading ? <LoadingState /> : list.error ? <ErrorState message={arabicError(list.error)} /> : !list.data.length ? (
-          <EmptyState title={tl("لا توجد حصص افتراضية")} hint={isStudent ? tl("ستظهر هنا الحصص التي يجدولها معلموك، ويصلك إشعار بموعدها.") : tl("جدول حصة لفصل، أو ابدأ جلسة فورية: صوت جماعي ومشاركة شاشة لطلاب الشعبة.")} />
+          <EmptyState title={tl("لا توجد حصص افتراضية")} hint={isStudent ? tl("ستظهر ه��ا الحصص التي يجدولها معلموك، ويصلك إشعار بموعدها.") : tl("جدول حصة لفصل، أو ابدأ جلسة فورية: صوت جماعي ومشاركة شاشة لطلاب الشعبة.")} />
         ) : <SessionList rows={list.data} onAttendance={setAtt} />}
     </div>
   );

@@ -1,5 +1,5 @@
 # HR leave browser journey (needs: bun scripts/hrv-browser-fixture.ts setup). Owner enters work days/type/policy → HR grants? (owner) →
-# employee (phone) requests with live day count + double tap → manager returns → employee edits ��� manager approves → HR approves →
+# employee (phone) requests with live day count + double tap → manager returns → employee edits → manager approves → HR approves →
 # balance drops, teacher absences exist, vice notified; colleague sees nothing; HR export; HR cancels → balance restored.
 import asyncio, json, os, subprocess
 from playwright.async_api import async_playwright
