@@ -105,7 +105,7 @@ declare a sv5_actions; m sv5_measures; secs uuid[]; studs uuid[]; tk text:=coale
   if a.status not in ('draft','needs_info') or a.created_by<>auth.uid() then raise exception 'يُعدّل الإجراء كاتبه قبل الاعتماد فقط'; end if;
   select * into m from sv5_measures where id=a.measure_id; end if;
  if not private._sv5_scope(m.school_id,m.subject_id,m.course_id,m.teacher_id) then raise exception 'لا تملك نطاقًا ساريًا لهذا المقياس'; end if;
- if length(trim(coalesce(_p->>'title','')))<3 then raise exception 'اكتب عنوان الإجراء'; end if;
+ if length(trim(coalesce(_p->>'title','')))<3 then raise exception 'اكتب عنوان الإ��راء'; end if;
  if tk not in ('measure','sections','students') then raise exception 'اختر الفئة المستهدفة'; end if;
  secs:=case when tk='sections' then coalesce((select array_agg(distinct x::uuid) from jsonb_array_elements_text(coalesce(_p->'section_ids','[]')) x),'{}') else '{}' end;
  studs:=case when tk='students' then coalesce((select array_agg(distinct x::uuid) from jsonb_array_elements_text(coalesce(_p->'student_ids','[]')) x),'{}') else '{}' end;

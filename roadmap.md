@@ -168,7 +168,7 @@
 - [ ] PDF/طباعة والأسرة بعد النقل بالمتصفح وتطبيق الجوال (مستودع الجوال غير متاح).
 
 ## Brief 2026-12-01 (docs/academic-setup-brief-20261201.md) — test DB only
-- [x] 1. (code done, browser untested) Academic setup (years/terms/stages/grades per school+year) only in group «إدارة الأعو��م الدراسية»; school view read-only; remove in-school create/edit entries
+- [x] 1. (code done, browser untested) Academic setup (years/terms/stages/grades per school+year) only in group «إدارة الأعوام الدراسية»; school view read-only; remove in-school create/edit entries
 - [~] 2. (tabs done; phone check pending) Years screen in four tabs (years & terms / per-school approval / stages & grades / past-year access), desktop + phone
 - [x] 3. (code+unit test; browser untested) Section picker scoped to open school+year, server checks school/year/grade/capacity, single + bulk
 - [x] 4. (server 12/12; browser partial) Promotion target = page's open year; empty-eligible message; receiving-school transfer from preview; teacher roster continuity

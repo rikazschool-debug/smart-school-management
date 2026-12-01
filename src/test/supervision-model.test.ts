@@ -5,7 +5,7 @@ const spec: SvSpec = { create: ["supervisor"], sections: [{ title: "a", fields: 
   { key: "kind", label: "النوع", type: "select", required: true, options: ["أ", "ب"] },
   { key: "why", label: "السبب", type: "textarea", required: true, when: { field: "kind", eq: "ب" } },
   { key: "ev", label: "الدليل", type: "textarea", required: true, when: { field: "kind", in: ["أ"] } },
-  { key: "goals", label: "الأهداف", type: "goals", required: true },
+  { key: "goals", label: "ا��أهداف", type: "goals", required: true },
   { key: "acts", label: "الإجراءات", type: "actions", required: true },
   { key: "obs", label: "المؤشرات", type: "indicators", required: true, items: [{ code: "o1", label: "م1" }, { code: "o2", label: "م2" }] },
   { key: "note", label: "ملاحظة", type: "textarea" },

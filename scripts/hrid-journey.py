@@ -36,7 +36,7 @@ async def main():
         check("licence fields hidden until ticked", await p.locator("#hp-licence_type").count() == 0)
         await p.check("#hp-has_licence"); await p.wait_for_timeout(300)
         check("add screen: licence fields appear when ticked", await p.locator("#hp-licence_type").count() == 1 and await p.locator("#hp-licence_expiry").count() == 1)
-        await p.fill("#hp-licence_type", "عمومي"); await p.fill("#hp-licence_expiry", "2030-12-31")
+        await p.fill("#hp-licence_type", "عمو��ي"); await p.fill("#hp-licence_expiry", "2030-12-31")
         await p.locator("#hp-has_licence").scroll_into_view_if_needed(); await p.locator("fieldset").filter(has_text="الهوية والوثائق").screenshot(path=SH + "add_licence.png")
         await p.uncheck("#hp-has_licence"); await p.wait_for_timeout(300)
         check("add screen: licence fields hide when unticked", await p.locator("#hp-licence_type").count() == 0)

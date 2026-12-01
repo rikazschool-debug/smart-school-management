@@ -127,7 +127,7 @@ BEGIN
   SELECT count(*) INTO c FROM sections WHERE year_id=_year AND grade_id=_id;
   IF c>0 THEN RAISE EXCEPTION '%', 'هذا الصف مرتبط '||_ar_count(c,'بشعبة واحدة','بشعبتين','شعب','شعبة','بـ') USING errcode='23503'; END IF;
   SELECT count(*) INTO c FROM sf_prices WHERE year_id=_year AND grade_id=_id;
-  IF c>0 THEN RAISE EXCEPTION '%', 'هذا الصف مرتبط '||_ar_count(c,'بسعر رسوم واحد','بسعرَي رسوم','أسعار رسوم','سعر رسوم','بـ')||' في هذا العام' USING errcode='23503'; END IF;
+  IF c>0 THEN RAISE EXCEPTION '%', 'هذا الصف مرتبط '||_ar_count(c,'بسعر رسوم واحد','بسعرَي رسوم','أس��ار رسوم','سعر رسوم','بـ')||' في هذا العام' USING errcode='23503'; END IF;
   IF EXISTS(SELECT 1 FROM grade_plans WHERE year_id=_year AND grade_id=_id) THEN RAISE EXCEPTION 'هذا الصف مرتبط بخطط تقويم في هذا العام' USING errcode='23503'; END IF;
   IF EXISTS(SELECT 1 FROM sv5_measures WHERE year_id=_year AND grade_id=_id) THEN RAISE EXCEPTION 'هذا الصف مرتبط بمقاييس إشرافية في هذا العام' USING errcode='23503'; END IF;
   DELETE FROM school_year_grades WHERE year_id=_year AND grade_id=_id AND school_id=_school;
