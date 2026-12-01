@@ -162,7 +162,7 @@ type PreviewRow = { i: number; employee_no: string; employee: string | null; sch
 type Preview = { rows: PreviewRow[]; input_rows: number; ok: number; errors: number; duplicates: number; total: number; by_school: Record<string, { rows: number; total: number }> };
 type Batch = { id: string; kind: string; title: string; source_ref: string; source_rows: number; source_total: number; row_count: number; skipped: number; total: number; by_school: Record<string, { rows: number; total: number }>; status: string; rev: number; prepared_by: string; prepared_at: string; approved_by: string | null; approved_at: string | null; cancel_reason: string | null; matches: boolean; rows: PreviewRow[]; can: { approve: boolean; cancel: boolean } };
 const COLS = {
-  leave: [["employee_no", "الرقم الوظيفي"], ["type", "نوع الإجازة"], ["year", "السنة"], ["days", "الرصيد الافتتاحي (أيام)"]],
+  leave: [["employee_no", "الرقم الوظيفي"], ["type", "ن��ع الإجازة"], ["year", "السنة"], ["days", "الرصيد الافتتاحي (أيام)"]],
   advance: [["employee_no", "الرقم الوظيفي"], ["amount", "مبلغ السلفة الأصلي"], ["remaining", "المتبقي"], ["installment_amount", "قيمة القسط"], ["start_month", "شهر بداية الاستقطاع (YYYY-MM)"]],
 } as const;
 const B_STATUS: Record<string, string> = lz({ draft: "p10.100", approved: "p10.101", cancelled: "p10.102" });

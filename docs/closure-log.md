@@ -140,7 +140,7 @@ Updated: 2026-11-01.
 - Verification: latest preview build OK; 36/36 tests passed (employee opening/selection, HR field rules, role rules). Browser /app/hr redirected to /auth with no page errors; authenticated desktop/mobile visual acceptance remains blocked, not completed.
 
 ## 2026-11-11 — التفويض الفعلي للأقسام (prompt-334/335)
-- عشرون قسمًا فرعيًا بإجراءات مستقلة؛ شجرة الأدوار والأشخاص وصفحات العرض/الإجراءات متصلة بفحص ��لت��ويض، دون تغيير موظفين حقيقيين.
+- عشرون قسمًا فرعيًا بإجراءات مستقلة؛ شجرة الأدوار والأشخاص وصفحات العرض/الإجراءات متصلة بفحص التفويض، دون تغيير موظفين حقيقيين.
 - workspace-perm-e2e: 36/36؛ base-tools: 23/23؛ scope: 37/37؛ admin: 51/51؛ timetable: 31/31؛ unit: 11/11.
 - المتصفح: حفظ دور من الشجرة، إسناده لحساب اختبار، إنشاء سنة دراسية وقراءتها؛ فحص الجوال ضمن الجولة النهائية. سجلات الاختبار في /tmp/browser/ws334.
 - فحص RLS العام كشف بطء قراءة بعض حصص الجدول؛ أضيف حد تنفيذ يمنع توسيع استعلام التحقق المتكرر دون تغيير نطاق البيانات، وتُراجع نتيجة الإعادة النهائية.
@@ -604,7 +604,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - الضاحية للبنين = بنين؛ الضاحية للبنات، أجيال المعالي، قناديل الشرق = بنين وبنات.
 - Correction: الضاحية للبنات was briefly set to «بنات» by inference from its name; restored to «بنين وبنات» per the owner's explicit data. Rule: never infer category from a name.
 - Automated re-runs accepted: maint 26/26, maint-roles 12/12, maint-need 8/8, maint-alerts 6/6, perm6 20/20 (principal template now includes admissions view/view_branch/decide), perm7 20/20, staff 23/23, scope 37/37, bounds 8/8, schools 13/13. Browser journeys remain separate items.
-- Browser journeys (scripts/maint-journey.py, separate accounts): school 6/6 (create → auto-assign → schedule + reschedule keeps previous → progress → executor cannot approve → return with notes → resubmit → follow-up approves → closed); bus 9/9 (transport officer adds bus → request with stop → same cycle → closed repair leaves bus «بانتظار فحص» → transport officer returns it with inspection note → «متاح ل��خدمة»).
+- Browser journeys (scripts/maint-journey.py, separate accounts): school 6/6 (create → auto-assign → schedule + reschedule keeps previous → progress → executor cannot approve → return with notes → resubmit → follow-up approves → closed); bus 9/9 (transport officer adds bus → request with stop → same cycle → closed repair leaves bus «بانتظار فحص» → transport officer returns it with inspection note → «متاح للخدمة»).
 - Fixed: adding a bus with an empty odometer failed with a technical error (mt_bus_save). Added demo account «مسؤول حركة النقل» (template مسؤول حركة النقل بالمدرسة).
 - Open: reopen after close not offered to follow-up in UI (decide if intended); live-session permission withdrawal in browser not yet run.
 - Timetable: timetable-e2e 30/30 three times in a row today; the earlier intermittent busy-teacher step (fixed with scope work) did not recur. No constraint weakened, no timeouts added.
@@ -1218,7 +1218,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - prompt-476: «التكليفات» label everywhere; smooth menu-group animation; library grade list follows the chosen stage (branch grades + standard Saudi grades); attendance + gate/scan + pickup are one menu entry «المواظبة والاستئذان» with an in-page section switcher (AttHubNav), no sub-menu.
 
 - prompt-478: عمود المرحلة للموظف بلا إسناد تدريسي يعرض «جميع مراحل الفرع» (أو اسم المرحلة الوحيدة) بدل سرد كل المراحل؛ staff_extra فقط، دون تغيير صلاحيات. منفّذ دون اختبار متصفح.
-- prompt-479: الكادر — حُذف عمود «المسمى الوظيفي» (يُكتفى بمسمى الإسناد، والفلتر صار على الإسناد)، نُقلت الهوية بعد الرقم الوظيفي في الجدول والتصدير، والمرحلة للإداري تُستنتج من مرحلة الفرع المذكورة في مسمى الإسناد (staff_extra + _stage_key) وإلا «جميع مراحل الفرع». مطابقة المسمى مختبرة بـSQL؛ الواجهة دون اختبار متصفح.
+- prompt-479: الكادر — حُذف عمود «ا��مسمى الوظيفي» (يُكتفى بمسمى الإسناد، والفلتر صار على الإسناد)، نُقلت الهوية بعد الرقم الوظيفي في الجدول والتصدير، والمرحلة للإداري تُستنتج من مرحلة الفرع المذكورة في مسمى الإسناد (staff_extra + _stage_key) وإلا «جميع مراحل الفرع». مطابقة المسمى مختبرة بـSQL؛ الواجهة دون اختبار متصفح.
 - prompt-480: حُذف عمود «التصنيف» وفلتره من قائمة الكادر والتصدير (عرض فقط؛ بيانات الموارد البشرية لم تتغير).
 - prompt-483: تتبع طباعة الخريطة تصنيف الغرف المختار. أُضيفت الوسوم وفلترها وإجراءات المحددين، وأُزيل تبويب سجلات المعلمين من دليل الكادر دون حذف سجلات أو توسيع وصول بقية الأدوار. طُبّق ترحيلان على قاعدة الاختبار؛ اجتازت الاختبارات ذات الصلة وفحوص PostgreSQL المحلية على بيانات اصطناعية، ولم تُتحقق رحلة متصفح بحساب مسجّل. لا نشر.
 - prompt-484: تحديث قراءات الإسناد بعد الحفظ من الكادر أو الملف الوظيفي، وعدم إعادة إرسال الإسناد عند تعديل بيانات أخرى. التصنيف يبقى من الربط بسجل معلم في الفرع، وليس من المسمى أو الإسناد. لا ترحيل أو نشر.
@@ -1461,7 +1461,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - نسخة احتياطية قبل الحذف: بيانات public 474 جدولًا/66,307 صفًا، استعادة معزولة كاملة مع 834 علاقة (VERIFIED)؛ 893 حساب دخول عبر واجهة إدارة Auth (بلا كلمات مرور)؛ 354 ملفًا من 4 حاويات، md5 مطابق 354/354 (scripts/backup-auth-storage.ts). الأرشيف خاص في ملفات المشروع.
 - الحذف: 149 مجموعة معتمدة بمعرّفاتها في 5 ترحيلات، كل منها معاملة واحدة: إيقاف 42 حماية حذف داخل المعاملة فقط مع إعادة تفعيلها والتحقق قبل الالتزام، تتبع العلاقات من المجموعة إلى السجلات التابعة، رفض أي سجل مرتبط بمجموعة محمية، بصمة قبل/بعد لكل جداول المحميتين، وثبات عدد حسابات الدخول.
 - بعد الحذف: مؤسستان و6 مدارس؛ 0 حمايات معطلة و42 مفعّلة؛ دالة حماية إصدارات الأتمتة بنصها الأصلي؛ مقارنة سطرية 11,883 صفًا محميًا بلا فروق (scripts/verify-protected-backup.ts).
-- لم تُحذف حسابات دخول و��ا ملفات مرفوعة (الملفات غير المرتبطة تتولاها run_file_cleanup). لا إنتاج ولا نشر ولا رسائل.
+- لم تُحذف حسابات دخول ولا ملفات مرفوعة (الملفات غير المرتبطة تتولاها run_file_cleanup). لا إنتاج ولا نشر ولا رسائل.
 
 ## 2026-11-29 — Automation rule-version purge exception (test DB only)
 - User chose «نعم، استثناء دائم ضيق». `_au_version_guard`: UPDATE always refused; DELETE allowed only when `rikaz.au_purge` (set solely by service-only `_purge_test_org`) names the rule's org and that org is not one of the two protected orgs.

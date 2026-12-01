@@ -125,7 +125,7 @@ DECLARE s edu_sessions; r edu_records; st text:=_p->>'status'; d date; n int:=0;
   SELECT * INTO s FROM edu_sessions WHERE id=_sid FOR UPDATE;
   IF s.id IS NULL THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
   r := private._edu_case_lock(s.record_id, ARRAY['open','following']);
-  IF s.status<>'planned' THEN RAISE EXCEPTION '��ُجلت نتيجة هذه الجلسة من قبل'; END IF;
+  IF s.status<>'planned' THEN RAISE EXCEPTION 'سُجلت نتيجة هذه الجلسة من قبل'; END IF;
   IF st NOT IN ('done','missed','cancelled') THEN RAISE EXCEPTION 'اختر نتيجة الموعد'; END IF;
   IF st IN ('missed','cancelled') AND length(trim(coalesce(_p->>'reason',''))) NOT BETWEEN 3 AND 500 THEN RAISE EXCEPTION 'اكتب السبب'; END IF;
   IF st='cancelled' AND coalesce((_p->>'whole_group')::boolean,false) AND s.group_id IS NOT NULL THEN

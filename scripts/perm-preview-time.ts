@@ -23,7 +23,7 @@ const on = (eff: any, sec: string, act: string) => { const e = eff.effective.fin
 let org: string | null = null;
 try {
   const owner = await user("owner"), emp = await user("emp");
-  org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة pt", _school_name: "فرع pt1" })).data;
+  org = (await owner.c.rpc("create_organization", { _org_name: "مؤسس�� pt", _school_name: "فرع pt1" })).data;
   const S = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(S);
   for (const n of [2, 3, 4]) { const { data } = await admin.from("schools").insert({ org_id: org, name: "فرع pt" + n }).select("id").single(); tr.addSchool(data!.id); }
   await admin.from("memberships").insert({ user_id: emp.id, org_id: org, school_id: S, role: "supervisor" });

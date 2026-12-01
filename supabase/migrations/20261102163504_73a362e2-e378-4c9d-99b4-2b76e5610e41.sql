@@ -172,7 +172,7 @@ declare nid uuid; _days int[]; _roles text[]; begin
   if _id is not null then select school_id into _school from adm_duty_posts where id=_id; end if;
   if _school is null or not _adm_principal(_school) then raise exception 'إعداد مواقع المناوبة لمدير المدرسة فقط'; end if;
   select coalesce(array_agg(distinct x::int), '{}') into _days from jsonb_array_elements_text(coalesce(_d->'days','[]')) x;
-  if cardinality(_days) = 0 or exists(select 1 from unnest(_days) d where d not between 0 and 6) then raise exception 'اختر يومًا واحدًا على الأقل'; end if;
+  if cardinality(_days) = 0 or exists(select 1 from unnest(_days) d where d not between 0 and 6) then raise exception 'اختر يومًا واحدًا على ال��قل'; end if;
   select coalesce(array_agg(distinct x), '{}') into _roles from jsonb_array_elements_text(coalesce(_d->'eligible_roles','["teacher"]')) x;
   if cardinality(_roles) = 0 or exists(select 1 from unnest(_roles) r where r in ('student','guardian','org_owner')) then raise exception 'حدد فئات مؤهلة من الموظفين'; end if;
   if _id is null then

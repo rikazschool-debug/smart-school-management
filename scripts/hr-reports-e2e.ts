@@ -70,7 +70,7 @@ try {
   const bogus = await owner.c.rpc("hr_report", { _org: org, _key: "R99; drop", _f: {}, _mode: "view" }); check("tampered report key refused", has(bogus, "غير معروف"), bogus.error);
   const mode = await owner.c.rpc("hr_report", { _org: org, _key: "R01", _f: {}, _mode: "admin" }); check("unknown mode refused", has(mode, "وضع"), mode.error);
   const una = await owner.c.rpc("hr_report", { _org: org, _key: "R25", _f: {}, _mode: "view" }); check("unavailable report cannot be forced", !!una.error, una.error);
-  const xs = await stranger.c.rpc("hr_report", { _org: org, _key: "R01", _f: {}, _mode: "view" }); check("other organisation refused", has(xs, "غير م��رح"), xs.error);
+  const xs = await stranger.c.rpc("hr_report", { _org: org, _key: "R01", _f: {}, _mode: "view" }); check("other organisation refused", has(xs, "غير مصرح"), xs.error);
   const xc = (await stranger.c.rpc("hr_report_catalog", { _org: org })).data as any[]; check("other organisation gets an empty catalog", Array.isArray(xc) && xc.length === 0, xc);
 
   // every available report runs (extensions switched on) and its totals are computed from the returned rows

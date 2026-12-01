@@ -32,7 +32,7 @@ try {
   const sup = await user("sup", "سعد المشرف");
   const a1 = await user("a1", "أحمد سالم"), a2 = await user("a2", "أحمد خالد"), s3 = await user("s3", "سارة علي");
   const stu = await user("stu", "أحمد الطالب"), gua = await user("gua", "أحمد ولي"), off = await user("off", "أحمد الموقوف");
-  const prB = await user("prB", "بدر مدير ب"), tB = await user("tB", "��حمد فرع ب");
+  const prB = await user("prB", "بدر مدير ب"), tB = await user("tB", "أحمد فرع ب");
   org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة الاختيار", _school_name: "الفرع أ" })).data;
   const S = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(S);
   const sb = await admin.from("schools").insert({ org_id: org, name: "الفرع ب" }).select().single(); if (sb.error) throw sb.error;

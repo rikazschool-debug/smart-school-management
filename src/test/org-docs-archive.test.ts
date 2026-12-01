@@ -20,6 +20,6 @@ describe("organization documents archive", () => {
   it("keeps document identifiers and contractor contact, notes, and attachments in report data", () => {
     expect(new Map(archiveDetails(doc)).get("رقم الوثيقة")).toBe("011");
     const details = new Map(archiveDetails(contractor));
-    expect([...details.values()]).toEqual(expect.arrayContaining(["0500000000", "م��اح��ات العقد", "contract.pdf"]));
+    expect([...details.values()]).toEqual(expect.arrayContaining(["0500000000", "ملاحظات العقد", "contract.pdf"]));
   });
 });

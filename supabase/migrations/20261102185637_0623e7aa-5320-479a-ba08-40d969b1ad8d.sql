@@ -188,7 +188,7 @@ declare t record; s record; p text; r record; les uuid[]; ok boolean; d int; beg
         if exists(select 1 from timetable_slots a join timetable_slots b on b.timetable_id=a.timetable_id and b.course_id=a.course_id and b.day=a.day
                    where a.timetable_id=_tt and a.course_id=r.id and a.day=d and array_position(les, b.period_id) = array_position(les, a.period_id) + 1) then ok := true; end if;
       end loop;
-      if not ok then code := 'double'; message := r.subn || ' — ' || r.secn || ': يتطلب حصتين متتاليتين مرة واحدة على الأقل'; return next; end if;
+      if not ok then code := 'double'; message := r.subn || ' — ' || r.secn || ': يتطلب حصتين متتاليتين مرة واحدة على ا��أق��'; return next; end if;
     end if;
   end loop;
 end $$;

@@ -59,7 +59,7 @@ try {
   // punches
   const inR = await P(e1, "in"); check("check-in inside range recorded with distance", !inR.error && inR.data.duplicate === false && inR.data.distance_m < 5, inR);
   const edge = await P(e1, "edge", { _lat: LAT + dLat(95) }); check("check-out at the boundary (95 m of 100) recorded", !edge.error && edge.data.distance_m <= 100, edge);
-  const out = await P(e1, "out", { _lat: LAT + dLat(140) }); check("outside range refused with distance", has(out, "خارج نط��ق"), out.error);
+  const out = await P(e1, "out", { _lat: LAT + dLat(140) }); check("outside range refused with distance", has(out, "خارج نطاق"), out.error);
   const acc = await P(e1, "acc", { _accuracy: 80 }); check("weak accuracy refused", has(acc, "دقة الموقع"), acc.error);
   const old = await P(e1, "old", { _read_at: new Date(Date.now() - 5 * 60e3).toISOString() }); check("stale reading refused", has(old, "قديمة"), old.error);
   const fut = await P(e1, "fut", { _read_at: new Date(Date.now() + 5 * 60e3).toISOString() }); check("future reading refused", has(fut, "قديمة"), fut.error);

@@ -194,7 +194,7 @@ begin
   select * into r from _pp_rec(_kind,_id);
   select * into t from pp_tags where id=_tag;
   if r.org is null or t.id is null or t.org_id <> r.org then return 'refused:السجل أو الوسم غير موجود'; end if;
-  if not _pp_ok(_kind,_id,'tags_assign') then return 'refused:ليست لدي�� صلاحية لهذا السجل'; end if;
+  if not _pp_ok(_kind,_id,'tags_assign') then return 'refused:ليست لديك صلاحية لهذا السجل'; end if;
   if _on then
     if not t.active then return 'refused:الوسم معطل'; end if;
     if not (_kind = any(t.kinds)) then return 'refused:الوسم غير مسموح لهذه الفئة'; end if;
