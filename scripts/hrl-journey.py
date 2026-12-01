@@ -56,7 +56,7 @@ async def main():
         br = await pw.chromium.launch(headless=True); o = await login(br)
         await open_import(o)
         t = await o.locator("table").inner_text()
-        check("1 unmapped title asks for a role", "غير مربوط بدور" in t, t[:800])
+        check("1 unmapped title asks for a role", "غير مربو�� بدور" in t, t[:800])
         check("2 Salem stays for review (phone of another person)", "الجوال مسجّل لحساب شخص آخر" in t, t)
         check("3 missing phone stops the row", "الجوال ناقص" in t, t)
         check("4 existing account offered for confirmed linking", "ربط بحساب موجود بعد التأكيد" in t, t)

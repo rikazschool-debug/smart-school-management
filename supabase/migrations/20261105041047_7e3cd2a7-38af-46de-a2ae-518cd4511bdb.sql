@@ -266,7 +266,7 @@ begin
   if cid is not null and not exists(select 1 from hr_contracts where id=cid and employee_id=e.id) then raise exception 'العقد لا يخص هذا الموظف'; end if;
   sch := _hr_emp_school(e.id);
   select * into pol from _file_policy(sch);
-  if not (_mime = any(pol.allowed_types)) then raise exception 'نوع ال��لف غير مسموح'; end if;
+  if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
   if _size <= 0 then raise exception 'الملف فارغ'; end if;
   if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
   if d.id is null then

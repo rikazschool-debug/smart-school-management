@@ -129,7 +129,7 @@ try {
   check("time schedule rejected for instant events", !!(await owner.c.rpc("au_rule_save", { _org: org, _id: null, _name: "x", _event: "people.student.created", _schools: null, _def: { ...say("x"), schedule: { type: "daily", at: "07:00" } } })).error);
 
   // ---------- per-rule schedules end to end ----------
-  { const tk = await task(day(-4), { title: "مجدولة" });
+  { const tk = await task(day(-4), { title: "مجدو��ة" });
     const id = await rule("يومية", "adm.task.overdue", { steps: [{ type: "notify", recipients: ["assigner"], title: "يومية" }], schedule: { type: "daily", at: "06:00", quiet: false } }); await go(id);
     const nr = (await admin.from("au_rules").select("next_run_at").eq("id", id).single()).data!.next_run_at;
     await tick(); check("daily rule waits for its own time", (await notes(pr.id)).filter((n) => n.title === "يومية").length === 0 && new Date(nr).getTime() > Date.now(), nr);

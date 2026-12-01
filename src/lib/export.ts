@@ -9,7 +9,7 @@ import { tl } from "@/i18n";
 import * as XLSX from "xlsx";
 import { brandHeaderHtml, getExportBrand } from "@/lib/export-brand";
 
-/** details: labelled lines for a single-person document (replaces the «الفلاتر» line); count: false hides «عدد السجلات». */
+/** details: labelled lines for a single-person document (replaces the «��لفلاتر» line); count: false hides «عدد السجلات». */
 /** totals: append a «الإجمالي» row summing every column whose cells are all riyal amounts (string[] = headers never summed). */
 export type ExportMeta = { title: string; school?: string | undefined; filters: string[]; note?: string | undefined; details?: string[] | undefined; count?: boolean | undefined; totals?: boolean | string[] | undefined };
 type Cell = string | number | null | undefined;

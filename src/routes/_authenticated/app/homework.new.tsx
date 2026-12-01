@@ -15,7 +15,7 @@ import { ExamCreate } from "@/components/homework/exam-create";
 import { useT } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/homework/new")({
-  head: () => ({ meta: [{ title: "إعداد واجب أو اختبار — ركاز" }, { name: "description", content: "إعداد المقرر والمستهدفين والتسليم والدرجة." }, { property: "og:title", content: "إعداد واجب أو اختبار — ركاز" }, { property: "og:description", content: "إنشاء الواجب والاختبار وحفظ المسودة." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "إعداد واجب أو اختبار — ركاز" }, { name: "description", content: "إعداد المقرر والمستهدفين والتسليم و��لدرجة." }, { property: "og:title", content: "إعداد واجب أو اختبار — ركاز" }, { property: "og:description", content: "إنشاء الواجب والاختبار وحفظ المسودة." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   validateSearch: (s: Record<string, unknown>): { edit?: string; kind?: "homework" | "test" } => ({ ...(s["edit"] ? { edit: String(s["edit"]) } : {}), ...(s["kind"] === "test" ? { kind: "test" } : {}) }),
   component: Entry,
 });

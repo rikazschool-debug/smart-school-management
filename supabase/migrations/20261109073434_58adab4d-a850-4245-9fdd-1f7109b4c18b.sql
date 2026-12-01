@@ -192,7 +192,7 @@ begin
   end if;
   rid := hr_employee_save(_org, null, (_p - 'teacher_id' - 'user_id') || jsonb_build_object('user_id', _uid, 'phone', '+'||ph, 'national_id', n)
           || case when tid is not null then jsonb_build_object('teacher_id', tid) else '{}'::jsonb end, _reason);
-  if tpl is not null then perform perm_assign(_org, _uid, tpl, true, array[sch], null, coalesce(_reason,'إضافة صفة وظيفية لحساب ولي أمر')); end if;
+  if tpl is not null then perform perm_assign(_org, _uid, tpl, true, array[sch], null, coalesce(_reason,'إضافة صفة ��ظيفية لحساب ولي أمر')); end if;
   insert into access_audit(org_id, school_id, actor, action, target_user, target_membership, after, reason)
     values (_org, sch, me, 'hr_linked_guardian', _uid, mid, jsonb_build_object('employee', rid, 'base', _base, 'teacher', tid), coalesce(_reason,'ربط ملف موظف بحساب ولي أمر وإضافة الصفة الوظيفية'));
   return rid;

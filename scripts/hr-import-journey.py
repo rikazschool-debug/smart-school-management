@@ -86,7 +86,7 @@ async def main():
         k = next((r for r in rows if r["employee_no"] == "E0101"), {})
         check("9 leading zeros kept (ID + phone), dd/mm/yyyy date parsed", s.get("national_id") == "0012300001" and s.get("phone") == "0501234567" and k.get("national_id") == "0098700002" and k.get("hire_date") == "2026-09-01", (s, k))
         async with o.expect_download() as dl:
-            await o.get_by_role("button", name="��قرير النتائج").click()
+            await o.get_by_role("button", name="تقرير النتائج").click()
         check("10 results report downloads", (await dl.value).suggested_filename.endswith(".xlsx"))
         # re-import the same file: nothing new
         await o.get_by_role("button", name="إغلاق").first.click(); await o.wait_for_timeout(800)

@@ -601,7 +601,7 @@ declare h record; t record; sid uuid; s record; eff timestamptz; n int; aid uuid
   select * into t from homework_targets where homework_id=_hw and student_id=_student;
   if t is null then raise exception 'الطالب ليس ضمن المستهدفين'; end if;
   at := coalesce(_received, now());
-  if at > now() + interval '1 minute' then raise exception 'تاريخ الاستلام لا يكون في المس��قب��'; end if;
+  if at > now() + interval '1 minute' then raise exception 'تاريخ الاستلام لا يكون في المستقبل'; end if;
   sid := _hw_ensure_submission(_hw, _student);
   select * into s from homework_submissions where id=sid for update;
   if s.attempt_count >= h.max_attempts and s.status <> 'returned' then raise exception 'نفدت المحاولات المتاحة'; end if;

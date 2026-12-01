@@ -172,7 +172,7 @@ async function main() {
   check("stale revision refused", !!(await co.c.rpc("edu_case_follow", { _id: caseId, _rev: k.rev - 1, _p: { goal_index: 0, progress: "partial", note: "تحسن بسيط" } })).error);
   check("partial progress recorded", !(await co.c.rpc("edu_case_follow", { _id: caseId, _rev: k.rev, _p: { goal_index: 0, progress: "partial", note: "تأخر مرة واحدة هذا الأسبوع" } })).error);
   k = must(await co.c.rpc("edu_detail", { _id: caseId }), "k6") as any;
-  check("achieved with indicator evidence recorded", !(await co.c.rpc("edu_case_follow", { _id: caseId, _rev: k.rev, _p: { goal_index: 0, progress: "achieved", note: "سجل الحضور: لا تأخر خلال أربعة أسابيع متتالية" } })).error);
+  check("achieved with indicator evidence recorded", !(await co.c.rpc("edu_case_follow", { _id: caseId, _rev: k.rev, _p: { goal_index: 0, progress: "achieved", note: "سجل الحضور: لا ت��خر خلال أربعة أسابيع متتالية" } })).error);
   k = must(await co.c.rpc("edu_detail", { _id: caseId }), "k7") as any;
   check("events log without copying text", k.events.some((e: any) => e.action === "case_follow") && k.events.every((e: any) => !JSON.stringify(e.details).includes("سجل الحضور")), k.events.slice(0, 3));
   // attachments
