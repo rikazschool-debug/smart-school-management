@@ -107,7 +107,7 @@ begin
   if k = 'early_exit' then
     if tf is null then raise exception 'حدد ساعة الخروج'; end if; tt := null;
   elsif k in ('late_arrival','out_return') then
-    if tf is null or tt is null then raise exception 'حدد وقت البداية والنهاية'; end if;
+    if tf is null or tt is null then raise exception '��دد وقت البداية والنهاية'; end if;
     if tt <= tf then raise exception 'وقت النهاية يجب أن يكون بعد البداية في اليوم نفسه'; end if;
   elsif k = 'mission' then
     if tf is null or tt is null or nullif(_p->>'date_to','') is null then raise exception 'حدد تاريخ ووقت البداية والنهاية'; end if;
@@ -199,7 +199,7 @@ begin
   select * into r from hr_perm_requests where id=_id for update;
   if r.status not in ('pending_manager','pending_hr') then
     if r.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
-    raise exception 'تم الب�� في هذا الطلب سابقًا';
+    raise exception 'تم البت في هذا الطلب سابقًا';
   end if;
   if not _hr_pm_can_decide(r) then
     if r.status='pending_hr' and r.manager_by = auth.uid() then raise exception 'وافقتَ مديرًا مباشرًا؛ يلزم معتمد آخر من الموارد البشرية'; end if;

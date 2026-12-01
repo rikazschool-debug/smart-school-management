@@ -110,7 +110,7 @@ async function main() {
   check("plan closed with result", !(await co.c.rpc("gt_plan_act", { _id: P, _rev: rv, _action: "close", _note: "تحقق الهدف الأول لسارة، والثاني مستمر" })).error);
   const cp = await co.c.rpc("gt_plan_copy", { _id: P }); const cpRow = ((await co.c.rpc("gt_plan_list", { _school: S })).data as any[]).find((p) => p.id === cp.data);
   check("copy has no students or follow-ups", !!cpRow && cpRow.status === "draft" && !cpRow.students.length && !cpRow.followups.length, cpRow);
-  const ms = await co.c.rpc("gt_measure_save", { _school: S, _student: st[0].id, _p: { name: "مقياس تجريبي", issuer: "ج��ة اختبار", taken_on: today, result: "مرتفع", verified: true } }); check("coord records measure", !ms.error, ms.error);
+  const ms = await co.c.rpc("gt_measure_save", { _school: S, _student: st[0].id, _p: { name: "مقياس تجريبي", issuer: "جهة اختبار", taken_on: today, result: "مرتفع", verified: true } }); check("coord records measure", !ms.error, ms.error);
   check("teacher cannot record measure", !!(await t1.c.rpc("gt_measure_save", { _school: S, _student: st[0].id, _p: { name: "x", issuer: "y", taken_on: today, result: "z" } })).error);
   const file = (await co.c.rpc("gt_student_file", { _school: S, _student: st[0].id })).data as any;
   check("student file joins nominations, plans and measures", file?.nominations?.length === 1 && file.plans.length === 1 && file.plans[0].achieved === 1 && file.measures.length === 1, file);

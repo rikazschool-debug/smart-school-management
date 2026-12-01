@@ -403,7 +403,7 @@ declare b sv_forms; _id uuid; _v int;
 begin
   select * into b from sv_forms where id=_from and (org_id is null or org_id=_org); if not found then raise exception 'النموذج غير موجود'; end if;
   if _school is null then if not private._sv_forms_admin(_org) then raise exception 'النماذج المشتركة يعدّها مالك المجموعة أو مفوَّضه'; end if;
-  else if school_org(_school) is distinct from _org then raise exception 'الفرع خارج ��لم��موعة'; end if;
+  else if school_org(_school) is distinct from _org then raise exception 'الفرع خارج المجموعة'; end if;
     if not (private._sv_principal(_school) or private._sv_forms_admin(_org)) then raise exception 'تخصيص الفرع يقترحه مدير الفرع'; end if; end if;
   if exists(select 1 from sv_forms where key=b.key and org_id=_org and school_id is not distinct from _school and status in ('draft','review')) then raise exception 'توجد مسودة مفتوحة لهذا النموذج'; end if;
   select coalesce(max(version),0)+1 into _v from sv_forms where key=b.key and (org_id is null or org_id=_org);
