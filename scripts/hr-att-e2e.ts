@@ -85,14 +85,14 @@ try {
   check("employee cannot record punches", has(selfRec, "غير مصرح"), selfRec.error);
   const C1 = (await emp.c.rpc("hr_att_corr_request", { _org: org, _date: "2026-11-03", _kind: "punch", _at: T("2026-11-03", "14:00"), _reason: "نسيت البصمة" })).data;
   const dupC = await emp.c.rpc("hr_att_corr_request", { _org: org, _date: "2026-11-03", _kind: "punch", _at: T("2026-11-03", "14:00"), _reason: "مكرر" });
-  check("duplicate correction request refused", has(dupC, "مماثل"), dupC.error);
+  check("duplicate correction request refused", has(dupC, "مم��ثل"), dupC.error);
   const wrongDay = await emp.c.rpc("hr_att_corr_request", { _org: org, _date: "2026-11-03", _kind: "punch", _at: T("2026-10-20", "14:00"), _reason: "x" });
   check("correction time must match the day", has(wrongDay, "لا يطابق"), wrongDay.error);
   const recDec = await rec.c.rpc("hr_att_corr_decide", { _id: C1, _approve: true, _reason: null }); check("record permission cannot approve corrections", has(recDec, "غير مصرح"), recDec.error);
   const rejNo = await cor.c.rpc("hr_att_corr_decide", { _id: C1, _approve: false, _reason: "" }); check("reject needs reason", has(rejNo, "سبب"), rejNo.error);
   const app = await cor.c.rpc("hr_att_corr_decide", { _id: C1, _approve: true, _reason: null }); check("HR applies correction", !app.error, app.error);
   const app2 = await cor.c.rpc("hr_att_corr_decide", { _id: C1, _approve: true, _reason: null }); check("second decision refused", has(app2, "مسبقًا"), app2.error);
-  const C2 = (await emp.c.rpc("hr_att_corr_request", { _org: org, _date: "2026-11-04", _kind: "excuse", _at: null, _reason: "��راجعة مستشفى" })).data;
+  const C2 = (await emp.c.rpc("hr_att_corr_request", { _org: org, _date: "2026-11-04", _kind: "excuse", _at: null, _reason: "مراجعة مستشفى" })).data;
   await cor.c.rpc("hr_att_corr_decide", { _id: C2, _approve: true, _reason: null });
   d = await empDays("2026-11-03", "2026-11-04");
   check("applied correction recomputes day → present", day(d, "2026-11-03")?.status === "present", day(d, "2026-11-03"));

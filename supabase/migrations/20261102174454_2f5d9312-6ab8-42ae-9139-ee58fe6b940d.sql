@@ -359,7 +359,7 @@ declare m adm_meetings; r text; u int; x adm_meeting_members; pr adm_meeting_pre
   if m.id is null or r is null then raise exception 'لست مدعوًا لهذا الاجتماع أو أُوقف وصولك'; end if;
   if m.mode <> 'virtual' or m.status <> 'scheduled' then raise exception 'الاجتماع غير متاح للانضمام'; end if;
   if m.live_status = 'ended' then raise exception 'انتهى الاجتماع'; end if;
-  if m.live_status <> 'live' then raise exception 'لم يبدأ المضيف الاجتماع بعد'; end if;
+  if m.live_status <> 'live' then raise exception 'لم يبدأ المضي�� الاجتماع بعد'; end if;
   if _kind not in ('join','renew','screen') then raise exception 'طلب غير صالح'; end if;
   select * into x from adm_meeting_members where meeting_id=_id and user_id=auth.uid();
   if _kind = 'screen' and m.screen_sharer is distinct from auth.uid() then raise exception 'لا تملك مشاركة الشاشة الآن'; end if;

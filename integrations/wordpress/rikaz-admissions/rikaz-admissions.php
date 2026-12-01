@@ -95,7 +95,7 @@ function rikaz_adm_send( $post_id ) {
 	if ( get_transient( $lock ) ) { return; }
 	set_transient( $lock, 1, 60 );
 	$p = rikaz_adm_payload( $post_id );
-	if ( $p['student_name'] === '' || $p['phone'] === '' ) { delete_transient( $lock ); rikaz_adm_fail( $post_id, 'حقول الطلب لم تكتمل بعد', true ); return; }
+	if ( $p['student_name'] === '' || $p['phone'] === '' ) { delete_transient( $lock ); rikaz_adm_fail( $post_id, 'حقول الطلب لم تكت��ل بعد', true ); return; }
 	$body  = wp_json_encode( $p, JSON_UNESCAPED_UNICODE );
 	$ts    = (string) time();
 	$nonce = wp_generate_uuid4();

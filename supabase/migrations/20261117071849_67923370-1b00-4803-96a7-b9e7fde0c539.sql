@@ -162,7 +162,7 @@ declare p sv4_dev_plans; act jsonb; me text:=auth.uid()::text; teacher boolean; 
  act:=p.data->'activities'->_idx; if act is null then raise exception 'النشاط غير موجود في الخطة المعتمدة'; end if;
  teacher:=private._sv_is_teacher(p.teacher_id); work:=private._sv4_plan_work(p) or private._sv4_lead(p.school_id);
  if _state in ('completed','reopened') then if not work or teacher or act->>'owner'=me then raise exception 'التحقق من الإنجاز للمخوّل فقط ولا يتحقق مسؤول النشاط من نشاطه'; end if;
- elsif _state in ('ongoing','submitted','blocked') then if not (teacher or act->>'owner'=me or work) then raise exception 'تحديث النشاط للمعلم أو مسؤ��له'; end if;
+ elsif _state in ('ongoing','submitted','blocked') then if not (teacher or act->>'owner'=me or work) then raise exception 'تحديث النشاط للمعلم أو مسؤوله'; end if;
  else raise exception 'حالة غير صالحة'; end if;
  if _state<>'ongoing' and length(trim(coalesce(_note,'')))<3 then raise exception 'هذه الحالة تحتاج شاهدًا أو سببًا'; end if;
  if _state='completed' and coalesce((select state from sv4_activity_log where plan_id=_plan and idx=_idx order by at desc limit 1),'')<>'submitted' then raise exception 'يُتحقق من نشاط قُدّم بشاهد فقط'; end if;
@@ -281,7 +281,7 @@ declare g sv4_programs; f sv_forms; a jsonb; m text[]; nid uuid; begin select * 
 exception when unique_violation then raise exception 'سجّلت هذا التقييم من قبل'; end $$;
 create or replace function private.sv4_feedback_summary(_program uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare g sv4_programs; res jsonb:='[]'; k text; f sv_forms; n int; att int; begin select * into g from sv4_programs where id=_program;
- if g.id is null or not private._sv4_prog_manage(g.school_id) then raise exception 'ملخص التقييم لإدارة البرنامج'; end if;
+ if g.id is null or not private._sv4_prog_manage(g.school_id) then raise exception 'ملخص التقييم لإدارة البرنا��ج'; end if;
  select count(distinct x.user_id) into att from sv4_attendance x join sv4_sessions s on s.id=x.session_id where s.program_id=_program and x.status='present';
  foreach k in array array['program_eval','trainer_eval'] loop
   select count(*) into n from sv4_feedback where program_id=_program and kind=k;

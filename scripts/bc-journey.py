@@ -47,7 +47,7 @@ async def main():
         await g.screenshot(path=SH + "2b_guardian_notice.png")
         o2 = await login(br, "owner", 1280, 1800)
         await o2.goto(B + "/app/hub"); await o2.wait_for_timeout(3000)
-        side = o2.get_by_role("navigation", name="القائمة الرئيسية")
+        side = o2.get_by_role("navigation", name="القائمة الر��يسية")
         check("4c hub sidebar shows only its sub-sections", await side.get_by_role("link", name="التعاميم").count() == 1 and await side.get_by_role("link", name="الاجتماعات").count() == 1 and await side.get_by_role("link", name="الطلاب").count() == 0)
         await side.get_by_role("link", name="التعاميم").click(); await o2.wait_for_timeout(3500)
         check("4d circulars sub-section opens inside the hub", "tab=circulars" in o2.url and await o2.get_by_role("heading", name="التعاميم").count() >= 1, o2.url)

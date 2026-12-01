@@ -41,7 +41,7 @@ const roles = (await o.c.rpc("perm_roles_list", { _org: org })).data as any[];
 const R = (n: string) => roles.find((r) => r.name === n).id;
 await o.c.rpc("perm_assign", { _org: org, _user: users.officer!.id, _role: R("مسؤول مشتريات"), _assign: true, _school_ids: null, _limit: null, _reason: "تجربة" });
 await o.c.rpc("perm_assign", { _org: org, _user: users.approver!.id, _role: R("معتمد مالي"), _assign: true, _school_ids: [A], _limit: 5000, _reason: "تجربة" });
-await o.c.rpc("perm_assign", { _org: org, _user: users.disburser!.id, _role: R("منفذ صرف"), _assign: true, _school_ids: [A], _limit: null, _reason: "ت��ربة" });
+await o.c.rpc("perm_assign", { _org: org, _user: users.disburser!.id, _role: R("منفذ صرف"), _assign: true, _school_ids: [A], _limit: null, _reason: "تجربة" });
 await o.c.rpc("perm_assign", { _org: org, _user: users.officer2!.id, _role: R("مسؤول مشتريات"), _assign: true, _school_ids: null, _limit: null, _reason: "تجربة" });
 await o.c.rpc("perm_assign", { _org: org, _user: users.disburser!.id, _role: R("محاسب"), _assign: true, _school_ids: null, _limit: null, _reason: "تجربة" });
 let openCustody: string | null = null;

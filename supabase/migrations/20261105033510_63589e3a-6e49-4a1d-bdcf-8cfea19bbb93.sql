@@ -220,7 +220,7 @@ begin
     ce := _hrs_org(_org,'hr_contracts','comp_edit') or _hrs_school(sch,'hr_contracts','comp_edit');
     d := _hr_c_data(_p, '{}'::jsonb, ce);
     if nullif(d->>'assignment_id','') is not null and not exists(select 1 from hr_assignments where id=(d->>'assignment_id')::uuid and employee_id=e.id and school_id=sch) then
-      raise exception 'التعيين المختار لا يخص هذا الموظف في هذه المدرسة'; end if;
+      raise exception 'التعيين المختار لا يخص ه��ا الموظف في هذه المدرسة'; end if;
     if nullif(_p->>'parent_id','') is not null and not exists(select 1 from hr_contracts where id=(_p->>'parent_id')::uuid and employee_id=e.id) then raise exception 'العقد الأصلي لا يخص هذا الموظف'; end if;
     no := nullif(btrim(coalesce(_p->>'contract_no','')),'');
     if no is null then
@@ -270,7 +270,7 @@ begin
   end if;
   if c.in_force is not null then
     if eff < (select effective_from from hr_contract_versions where contract_id=c.id and version=c.in_force) then raise exception 'تاريخ السريان قبل الإصدار الساري'; end if;
-    if (d->>'start_date')::date <> c.start_date then raise exception 'لا تُغيَّر بداية عقد سا��ي؛ استخدم التجديد'; end if;
+    if (d->>'start_date')::date <> c.start_date then raise exception 'لا تُغيَّر بداية عقد ساري؛ استخدم التجديد'; end if;
   end if;
   update hr_contract_versions set data=d, effective_from=eff, updated_by=auth.uid(), reason=coalesce(nullif(btrim(coalesce(_reason,'')),''),reason) where id=v.id;
   if c.in_force is null then update hr_contracts set start_date=(d->>'start_date')::date, end_date=nullif(d->>'end_date','')::date where id=c.id; end if;

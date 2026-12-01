@@ -69,7 +69,7 @@ try {
   await admin.from("guardians").update({ display_name: "أم سالم" }).eq("id", g1.data!.id);
   check("guardian rename saved as manual", (await admin.from("guardians").select("display_name_manual").eq("id", g1.data!.id).single()).data!.display_name_manual === true);
   check("old name released after rename", !(await admin.from("teachers").insert({ school_id: A, full_name: "س", display_name: "نورة الأحمد" })).error);
-  await admin.from("guardians").update({ full_name: "نورة محم�� الأحمد" }).eq("id", g1.data!.id);
+  await admin.from("guardians").update({ full_name: "نورة محمد الأحمد" }).eq("id", g1.data!.id);
   check("manual name not replaced when official name changes", (await admin.from("guardians").select("display_name").eq("id", g1.data!.id).single()).data!.display_name === "أم سالم");
   await admin.from("students").update({ full_name: "نوره سالم الزهراني" }).eq("id", s1.data!.id);
   check("automatic name follows official name", (await admin.from("students").select("display_name").eq("id", s1.data!.id).single()).data!.display_name === "نوره الزهراني");

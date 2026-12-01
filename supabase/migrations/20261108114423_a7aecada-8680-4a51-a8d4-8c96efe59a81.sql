@@ -251,7 +251,7 @@ declare n pp_notes; b text := btrim(coalesce(_body,''));
 begin
   select * into n from pp_notes where id=_note for update;
   if n.id is null or n.removed_at is not null then raise exception 'الملاحظة غير موجودة'; end if;
-  if not _pp_note_can(n,'edit') then raise exception 'ليست لديك صلاحية لهذا ��لإ��راء'; end if;
+  if not _pp_note_can(n,'edit') then raise exception 'ليست لديك صلاحية لهذا الإجراء'; end if;
   if _remove then
     update pp_notes set removed_at=now(), removed_by=auth.uid() where id=_note;
     insert into pp_note_log(note_id,action,actor,old_body,reason) values(_note,'remove',auth.uid(),n.body,nullif(btrim(coalesce(_reason,'')),''));

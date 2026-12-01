@@ -4,7 +4,7 @@ create table public.au_sections (key text primary key, label text not null, pare
   status text not null default 'pending' check (status in ('wired','pending','excluded')), reason text, existing text);
 grant all on public.au_sections to service_role; alter table public.au_sections enable row level security;
 insert into public.au_sections(key,label,parent,area,status,reason)
-  select s->>'key', s->>'label', s->>'parent', 'school', 'pending', 'أحداثه مسجلة أو مرشحة؛ الربط في ا��مرحلة الرابعة'
+  select s->>'key', s->>'label', s->>'parent', 'school', 'pending', 'أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة'
   from jsonb_array_elements(public.perm_catalog()->'sections') s on conflict do nothing;
 insert into public.au_sections(key,label,parent,area,status,reason) values
  ('_owner_integrations','التكاملات وواجهات API','_owner','central','pending','أحداث المفاتيح وفشل Webhooks مسجلة؛ الربط في المرحلة الرابعة'),
@@ -59,7 +59,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('hr.document.expiring','قرب انتهاء وثيقة موظف',array['hr_officer'],'hr_documents','school','hr_documents','existing_job','يومي','restricted','document_id+expiry','hr_doc_alerts_tick','blocked','مغطى بوظيفة قائمة'),
  ('hr.insurance.expiring','قرب انتهاء التأمين',array['hr_officer'],'hr_insurance','school','hr_*','existing_job','يومي','restricted','policy+expiry','hr_in_alerts_tick','blocked','مغطى بوظيفة قائمة'),
  ('hr.attendance.absent','غياب أو تأخر موظف',array['hr_officer','principal'],'hr_attendance','school','hr_att_days','trigger','عند إقفال اليوم','restricted','employee+day',null,'registered',null),
- ('hr.leave.requested','تقديم طلب إجازة',array['manager','hr_officer'],'hr_leave','school','hr_leave_requests','trigger','فوري','restricted','request_id','مسار الإجازات يُشعر المدير','registered',null),
+ ('hr.leave.requested','تقديم طلب إجازة',array['manager','hr_officer'],'hr_leave','school','hr_leave_requests','trigger','فوري','restricted','request_id','مسار الإجازات يُشعر ا��مد��ر','registered',null),
  ('hr.leave.decided','اعتماد أو رفض إجازة',array['employee'],'hr_leave','school','hr_leave_moves','trigger','فوري','restricted','request_id+stage','إشعار قائم','registered',null),
  ('edu.homework.published','نشر واجب أو اختبار',array['teacher'],'bt_homework','school','homework','trigger','فوري','normal','homework_id','hw_tick يُشعر الطلاب','registered',null),
  ('edu.homework.missed','عدم تنفيذ واجب',array['teacher','counselor'],'bt_homework','school','homework_targets','scan','بعد الموعد','sensitive','homework+student','hw_tick','registered','لا تنبيه للأسرة في هذه المرحلة'),
@@ -85,7 +85,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('sup.ticket.created','إنشاء تذكرة دعم',array['handler'],'support','shared','support_tickets','trigger','فوري','normal','ticket_id','support_* يُشعر المعالج','registered',null),
  ('sup.ticket.late_reply','تأخر الرد على تذكرة',array['handler','principal'],'support','shared','support_tickets','existing_job','كل 15 دقيقة','normal','ticket+window','support_sla_tick','blocked','مغطى بوظيفة قائمة'),
  ('sup.ticket.late_resolve','تأخر حل التذكرة',array['handler','principal'],'support','shared','support_tickets','existing_job','كل 15 دقيقة','normal','ticket+window','support_sla_tick','blocked','مغطى بوظيفة قائمة'),
- ('gv.visit.requested','طلب زيارة ولي أمر',array['handler'],'guardian_visits','school','gv_visits','trigger','فوري','sensitive','visit_id','قائ��','registered',null),
+ ('gv.visit.requested','طلب زيارة ولي أمر',array['handler'],'guardian_visits','school','gv_visits','trigger','فوري','sensitive','visit_id','قائم','registered',null),
  ('health.event.recorded','تسجيل حالة صحية',array['nurse'],'health','school','health_events','trigger','فوري','restricted','event_id',null,'blocked','بيانات صحية؛ لا أتمتة'),
  ('gifted.nomination','ترشيح موهوب',array['counselor'],'gifted_care','school','gt_nominations','trigger','فوري','restricted','nomination_id',null,'registered','لا يظهر للأسرة'),
  ('ev.visit.scheduled','زيارة صفية مجدولة',array['teacher'],'ev_visits','school','cv_visits','trigger','فوري','sensitive','visit_id','قائم','registered',null),

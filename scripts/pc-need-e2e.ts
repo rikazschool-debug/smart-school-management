@@ -105,7 +105,7 @@ try {
   check("11 one authorized officer → assigned automatically", g.status === "in_progress" && g.assigned_to === off.id, [g.status, g.assigned_to]);
   const pc = await act(off.c, n2.data, "close", "المورد لم يوفر الصنف"); g = (await get(off.c, n2.data)).data;
   check("15 partial close with reason → «closed_partial», not done", !pc.error && g.status === "closed_partial" && g.close_note, [pc.error, g.status]);
-  await asg(off2.id, R("مسؤو�� مشتريات"));
+  await asg(off2.id, R("مسؤول مشتريات"));
   const n3 = await pri.c.rpc("pc_need_save", { _org: org, _id: null, _d: { school_id: A, purpose: "احتياج ثالث", lines: [{ description: "ورق", qty: 2 }] }, _rev: 0, _key: k() });
   await act(pri.c, n3.data, "approve"); const rv = (await get(owner.c, n3.data)).data.rev;
   const cl2 = await Promise.all([off, off2].map((u) => u.c.rpc("pc_need_action", { _id: n3.data, _action: "assign", _rev: rv, _reason: null, _user: u.id })));
