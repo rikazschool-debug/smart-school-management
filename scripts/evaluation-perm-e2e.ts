@@ -38,7 +38,7 @@ try {
   await admin.from("supervisor_teachers").insert({ school_id: S, supervisor_user_id: sup.id, teacher_id: te1.id });
   const vs = await admin.from("vice_scopes").insert({ school_id: S, vice_user_id: vice.id, teacher_id: te2.id }); if (vs.error) console.log("vice_scopes", vs.error);
   const grant = (u: string, s: string, a: string, scope = "branch") => owner.c.rpc("perm_override_set", { _org: org, _user: u, _section: s, _action: a, _effect: "grant", _scope: scope, _reason: "اختبار الصلاحيات" });
-  const deny = (u: string, s: string, a: string) => owner.c.rpc("perm_override_set", { _org: org, _user: u, _section: s, _action: a, _effect: "deny", _scope: null, _reason: "اختب��ر المنع" });
+  const deny = (u: string, s: string, a: string) => owner.c.rpc("perm_override_set", { _org: org, _user: u, _section: s, _action: a, _effect: "deny", _scope: null, _reason: "اختبار المنع" });
   const clear = (u: string, s: string, a: string) => owner.c.rpc("perm_override_set", { _org: org, _user: u, _section: s, _action: a, _effect: null, _scope: null, _reason: null });
   const caps = async (u: { c: any }) => ((await u.c.rpc("ev_me", { _school: S })).data as any)?.caps ?? {};
 

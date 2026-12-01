@@ -85,7 +85,7 @@ const aB = await ins("teacher_assignments", { course_id: cB.id, teacher_id: T2.i
 await owner.c.rpc("decide_assignment", { _id: aA.id, _approve: true });
 await owner.c.rpc("decide_assignment", { _id: aB.id, _approve: true });
 const s1 = await ins("students", { full_name: "سارة", email: stud.email });
-const s2 = await ins("students", { full_name: "ر��م" });
+const s2 = await ins("students", { full_name: "ريم" });
 for (const [st, gg] of [[s1, G1], [s2, G1], [s1, G2]] as const) {
   const l = await ins("student_guardians", { student_id: st.id, guardian_id: gg.id, relationship: "parent" });
   await owner.c.rpc("verify_guardian_link", { _id: l.id });

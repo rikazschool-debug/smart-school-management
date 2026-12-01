@@ -106,7 +106,7 @@ create or replace function public._sf_credit_move(_student uuid,_request_key uui
  select * into old from sf_credit_moves where org_id=o and request_key=_request_key;
  if old.id is not null then if old.student_id<>_student or old.kind<>_kind or old.source_obligation_id<>_source or old.target_obligation_id is distinct from _target or old.amount<>_amount then raise exception 'مفتاح إعادة المحاولة مستخدم لعملية أخرى'; end if; return old.id; end if;
  if _request_key is null or length(btrim(coalesce(_reason,'')))<3 then raise exception 'سبب العملية مطلوب'; end if;
- if _amount is null or _amount<=0 or _amount='NaN'::numeric or _amount<>round(_amount,2) then raise exception 'مبل�� غير صالح'; end if;
+ if _amount is null or _amount<=0 or _amount='NaN'::numeric or _amount<>round(_amount,2) then raise exception 'مبلغ غير صالح'; end if;
  select * into src from sf_obligations where id=_source and student_id=_student for update; if src.id is null then raise exception 'غير مصرح' using errcode='42501'; end if;
  perform _sf_guard(src.school_id,'setup');
  if _amount>(_sf_balance(src.id)->>'credit')::numeric then raise exception 'المبلغ يتجاوز الرصيد الدائن المتاح'; end if;

@@ -479,7 +479,7 @@ create or replace function public.mt_list(_org uuid, _f jsonb) returns jsonb
 language plpgsql stable security definer set search_path=public as $$
 declare me uuid := auth.uid(); lim int := least(coalesce((_f->>'limit')::int,25),500); off int := coalesce((_f->>'offset')::int,0); res jsonb; tot int;
 begin
-  if not (_perm_owner(me,_org) or _perm_staff(_org,me)) then raise exception 'غير مص��ح' using errcode='42501'; end if;
+  if not (_perm_owner(me,_org) or _perm_staff(_org,me)) then raise exception 'غير مصرح' using errcode='42501'; end if;
   with x as (
     select r.* from mt_requests r where r.org_id=_org and _mt_can_read(r.id, me)
       and (nullif(_f->>'kind','') is null or r.kind=_f->>'kind')

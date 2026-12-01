@@ -213,7 +213,7 @@ begin
   if _id is null then
     select * into e from hr_employees where id=nullif(_p->>'employee_id','')::uuid and org_id=_org;
     if not found then raise exception 'اختر الموظف'; end if;
-    if e.user_id = auth.uid() then raise exception 'ل�� ينشئ الموظف عقده بنفسه'; end if;
+    if e.user_id = auth.uid() then raise exception 'لا ينشئ الموظف عقده بنفسه'; end if;
     if e.status = 'ended' then raise exception 'خدمة الموظف منتهية'; end if;
     if sch is null or school_org(sch) is distinct from _org then raise exception 'اختر مكان العمل'; end if;
     if not (_hrs_org(_org,'hr_contracts','draft') or _hrs_school(sch,'hr_contracts','draft')) then raise exception 'غير مصرح بإنشاء عقد في هذه المدرسة'; end if;
@@ -221,7 +221,7 @@ begin
     d := _hr_c_data(_p, '{}'::jsonb, ce);
     if nullif(d->>'assignment_id','') is not null and not exists(select 1 from hr_assignments where id=(d->>'assignment_id')::uuid and employee_id=e.id and school_id=sch) then
       raise exception 'التعيين المختار لا يخص هذا الموظف في هذه المدرسة'; end if;
-    if nullif(_p->>'parent_id','') is not null and not exists(select 1 from hr_contracts where id=(_p->>'parent_id')::uuid and employee_id=e.id) then raise exception 'العقد الأصلي لا يخص هذا الموظف'; end if;
+    if nullif(_p->>'parent_id','') is not null and not exists(select 1 from hr_contracts where id=(_p->>'parent_id')::uuid and employee_id=e.id) then raise exception 'العقد الأصلي ��ا يخص هذا الموظف'; end if;
     no := nullif(btrim(coalesce(_p->>'contract_no','')),'');
     if no is null then
       perform pg_advisory_xact_lock(hashtext('hr_cno:'||_org));

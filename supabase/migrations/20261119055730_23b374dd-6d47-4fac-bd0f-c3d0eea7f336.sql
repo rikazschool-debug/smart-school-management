@@ -27,7 +27,7 @@ begin
   end loop;
   for k in select unnest(array['iban','mid_iban']) loop
     v := upper(regexp_replace(coalesce(_p->>k,''),'\s','','g'));
-    if v <> '' and v !~ '^[A-Z]{2}[0-9]{2}[A-Z0-9]{10,30}$' then raise exception 'رقم الآيبان غير صحيح'; end if;
+    if v <> '' and v !~ '^[A-Z]{2}[0-9]{2}[A-Z0-9]{10,30}$' then raise exception 'رقم الآيبان ��ير صحيح'; end if;
     if v <> '' then _p := jsonb_set(_p, array[k], to_jsonb(v)); end if;
   end loop;
   if nullif(_p->>'mid_id','') is not null and regexp_replace(_p->>'mid_id','\s','','g') !~ '^[0-9]{5,20}$' then raise exception 'رقم هوية الوسيط أرقام فقط'; end if;

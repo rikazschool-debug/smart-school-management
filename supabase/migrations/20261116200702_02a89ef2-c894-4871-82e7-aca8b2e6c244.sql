@@ -52,7 +52,7 @@ BEGIN
  IF length(trim(coalesce(_body,'')))<10 OR length(_body)>2000 THEN RAISE EXCEPTION 'اكتب وصفًا من 10 إلى 2000 حرف'; END IF;
  IF _kind='evidence' AND coalesce(_url,'') !~ '^https://' THEN RAISE EXCEPTION 'الشاهد يحتاج رابطًا آمنًا يبدأ بـ https://'; END IF;
  IF coalesce(_url,'')<>'' AND _url !~ '^https://' THEN RAISE EXCEPTION 'رابط غير صالح'; END IF;
- IF (SELECT count(*) FROM gt_family_notes WHERE student_id=_student AND status='pending')>=10 THEN RAISE EXCEPTION 'لديكم عشر مشاركات بانتظار المراجعة؛ انتظروا قر��ر المدرسة'; END IF;
+ IF (SELECT count(*) FROM gt_family_notes WHERE student_id=_student AND status='pending')>=10 THEN RAISE EXCEPTION 'لديكم عشر مشاركات بانتظار المراجعة؛ انتظروا قرار المدرسة'; END IF;
  INSERT INTO gt_family_notes(school_id,student_id,kind,body,url,by_user,by_role) VALUES(sch,_student,_kind,trim(_body),nullif(trim(coalesce(_url,'')),''),auth.uid(),role) RETURNING id INTO nid;
  PERFORM private._gt_ev(sch,'family_note',nid,'send',jsonb_build_object('role',role,'kind',_kind));
  FOR m IN SELECT DISTINCT ms.user_id FROM memberships ms WHERE ms.school_id=sch AND ms.role='counselor' AND ms.is_active AND NOT coalesce(ms.branch_suspended,false) LOOP

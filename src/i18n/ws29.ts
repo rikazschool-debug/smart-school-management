@@ -388,7 +388,7 @@ const en: Dict = {
   "أكمل: {m}": "Complete: {m}",
   "أُرسل للمراجعة": "Submitted for review",
   "إرسال للمراجعة": "Submit for review",
-  "نُشر المورد": "Resource published",
+  "نُشر المور��": "Resource published",
   "نشر": "Publish",
   "سبب الإعادة": "Reason for returning",
   "أُعيد للكاتب": "Returned to the author",

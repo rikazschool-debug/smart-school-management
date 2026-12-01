@@ -515,7 +515,7 @@ const ar: Dict = {
   "au.d_props.51": "اسم الخطوة (حروف إنجليزية صغيرة وأرقام)",
   "au.d_props.52": "لاستخدام نتيجتها لاحقًا، مثل حالة الطلب في «انتظار حتى شرط».",
   "au.d_props.53": "نوع الصيانة",
-  "au.d_props.54": "البا��",
+  "au.d_props.54": "الباص",
   "au.d_props.55": "يُنشأ الطلب بترقيم صيانة الباصات (MB-) ويُسند لمنفّذ صيانة الباصات في الفرع.",
   "au.d_props.56": "عنوان الطلب",
   "au.d_props.57": "وصف العطل",
@@ -568,7 +568,7 @@ const ar: Dict = {
   "au.d_props.104": "ساعة",
   "au.d_props.105": "يوم",
   "au.d_props.106": "معاينة الصياغة",
-  "au.d_props.107": "الرابط: يفتح السجل المرتبط حسب صلاحية المستلم",
+  "au.d_props.107": "الرابط: يفتح السجل المرتبط حسب صلاحية المستل��",
   "au.d_props.108": "صيانة المدرسة",
   "au.d_props.109": "صيانة الباصات",
   "au.d_props.110": "الباص نفسه (سجل الحدث)",
@@ -734,7 +734,7 @@ const ar: Dict = {
   "au.d_designer.51": "تراجع (Ctrl+Z)",
   "au.d_designer.52": "إعادة (Ctrl+Y)",
   "au.d_designer.53": "نسخ المحدد (Ctrl+D)",
-  "au.d_designer.54": "��رتيب تلقائي",
+  "au.d_designer.54": "ترتيب تلقائي",
   "au.d_designer.55": "عرض الخطوات (وضع مبسّط)",
   "au.d_designer.56": "عرض المخطط (وضع متقدم)",
   "au.d_designer.57": "إنهاء ملء الشاشة",
@@ -2323,7 +2323,7 @@ const en: Dict = {
   "محاولات كثيرة؛ انتظر قليلًا ثم حاول مجددًا.": "Too many attempts; wait a moment and try again.",
   "لم يتم تأكيد البريد الإلكتروني بعد.": "The email address has not been confirmed yet.",
   "تعذّر الاتصال بالإنترنت، ولم يُحفظ شيء. ما كتبته باقٍ في الصفحة؛ أعد المحاولة بعد عودة الاتصال.": "Could not connect to the internet and nothing was saved. What you typed is still on the page; try again once you are back online.",
-  "عدّل شخص آخر هذا السجل بعد فتحك له، فلم تُحفظ تعديلاتك حتى لا تُمحى تعديلاته. انسخ ما كتبته ثم أعد فتح السجل.": "Someone else edited this record after you opened it, so your changes were not saved to avoid overwriting theirs. Copy what you typed, then reopen the record.",
+  "عدّل شخص آ��ر هذا السجل بعد فتحك له، فلم تُحفظ تعديلاتك حتى لا تُمحى تعديلاته. انسخ ما كتبته ثم أعد فتح السجل.": "Someone else edited this record after you opened it, so your changes were not saved to avoid overwriting theirs. Copy what you typed, then reopen the record.",
 };
 
 registerDict("ar", ar);
