@@ -189,7 +189,7 @@ declare m adm_meetings; x record; begin
   select * into m from adm_meetings where id=_id for update;
   if m.id is null or m.organizer <> auth.uid() then raise exception 'إرسال الدعوة لمنظم الاجتماع فقط'; end if;
   if m.status = 'scheduled' and m.rev = coalesce(_rev,-1) + 1 then return m.rev; end if;
-  if m.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا ال��جتماع من نافذة أخرى؛ أعد التحميل'; end if;
+  if m.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا الاجتماع من نافذة أخرى؛ أعد التحميل'; end if;
   if m.status <> 'draft' then raise exception 'أُرسلت الدعوة مسبقًا'; end if;
   if not exists(select 1 from adm_meeting_members where meeting_id=_id) then raise exception 'أضف مشاركًا واحدًا على الأقل'; end if;
   update adm_meetings set status='scheduled', sent_at=now(), rev=rev + 1, updated_at=now() where id=_id;
@@ -413,7 +413,7 @@ declare m adm_meetings; r text; x adm_meeting_members; begin
     if r = 'host' or x.can_share then return; end if;
     update adm_meeting_members set share_req_at=now() where meeting_id=_id and user_id=auth.uid();
   elsif _action = 'share_start' then
-    if r <> 'host' and not coalesce(x.can_share, false) then raise exception 'اطلب إذن المضيف لمشاركة الشا��ة'; end if;
+    if r <> 'host' and not coalesce(x.can_share, false) then raise exception 'اطلب إذن المضيف لمشاركة الشاشة'; end if;
     if m.screen_sharer is not null and m.screen_sharer <> auth.uid() then raise exception 'يشارك % شاشته الآن؛ انتظر حتى يتوقف', _adm_name(m.screen_sharer); end if;
     update adm_meetings set screen_sharer=auth.uid(), screen_since=now() where id=_id;
   elsif _action = 'share_stop' then

@@ -283,7 +283,7 @@ declare c record; h record; nid uuid; types text[]; crit jsonb; csum numeric; mx
   if coalesce(_d->>'audience','all')='selected' then
     if cardinality(sel)=0 then raise exception 'اختر طالبًا واحدًا على الأقل'; end if;
     select count(*) into bad from unnest(sel) s where not exists(select 1 from enrollments e where e.student_id=s and e.section_id=c.section_id and e.year_id=c.year_id and e.status='active');
-    if bad > 0 then raise exception 'بعض الطل��ب المختارين ليسوا ضمن شعبة المقرر'; end if;
+    if bad > 0 then raise exception 'بعض الطلاب المختارين ليسوا ضمن شعبة المقرر'; end if;
   else sel := '{}'; end if;
 
   if _id is null then
@@ -380,7 +380,7 @@ declare h record; has_att boolean; important boolean := false; nd timestamptz; l
     if csum <> mx then raise exception 'مجموع بنود المعايير لا يساوي الدرجة القصوى'; end if;
   end if;
   nd := coalesce(nullif(_d->>'due_at','')::timestamptz, h.due_at);
-  if nd <> h.due_at and nd <= now() then raise exception 'لا يمكن تقديم الموعد إلى وقت مضى؛ التسليمات السابقة تبقى محكومة بموعدها الأصلي'; end if;
+  if nd <> h.due_at and nd <= now() then raise exception 'لا يمكن تقديم الموعد إ��ى وقت مضى؛ التسليمات السابقة تبقى محكومة بموعدها الأصلي'; end if;
   lp := coalesce(_d->>'late_policy', h.late_policy);
   lu := case when _d ? 'late_until' then nullif(_d->>'late_until','')::timestamptz else h.late_until end;
   if lp='until' and (lu is null or lu <= nd) then raise exception 'الموعد النهائي الإضافي يجب أن يكون بعد موعد التسليم'; end if;
@@ -652,7 +652,7 @@ create or replace function public.grade_submission(_sub uuid, _score numeric, _c
 declare s record; h record; g record; sc numeric; begin
   select * into s from homework_submissions where id=_sub for update;
   select * into h from homework where id=s.homework_id;
-  if s is null or not is_course_teacher(h.course_id) then raise exception 'غير مص��ح بالتصحيح'; end if;
+  if s is null or not is_course_teacher(h.course_id) then raise exception 'غير مصرح بالتصحيح'; end if;
   if s.attempt_count = 0 then raise exception 'لا يوجد تسليم لتصحيحه'; end if;
   if s.status = 'returned' then raise exception 'التسليم معاد للطالب للاستكمال'; end if;
   sc := _hw_check_score(h, _score, _criteria);

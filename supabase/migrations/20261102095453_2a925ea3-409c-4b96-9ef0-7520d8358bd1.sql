@@ -155,7 +155,7 @@ declare f adm_forms; nid uuid; aud text[]; begin
       handler_user=(_d->>'handler_user')::uuid, fields=_adm_check_fields(_d->'fields'), allow_files=coalesce((_d->>'allow_files')::boolean,false), updated_at=now() where id=f.id;
     perform _adm_log(_school, 'form', f.id, 'edited', '{}'); return f.id;
   end if;
-  if f.id is not null and exists(select 1 from adm_forms x where x.root_id=f.root_id and x.status='draft') then raise exception 'يوجد إصدار مسودة لهذا النموذج؛ عدّله بدل إنشاء إصدا�� آخر'; end if;
+  if f.id is not null and exists(select 1 from adm_forms x where x.root_id=f.root_id and x.status='draft') then raise exception 'يوجد إصدار مسودة لهذا النموذج؛ عدّله بدل إنشاء إصدار آخر'; end if;
   insert into adm_forms(school_id, root_id, version, name, description, purpose, audience, handler_user, fields, allow_files)
   values (_school, coalesce(f.root_id, gen_random_uuid()), coalesce((select max(version)+1 from adm_forms where root_id=f.root_id), 1), btrim(_d->>'name'), nullif(btrim(_d->>'description'),''),
     nullif(btrim(_d->>'purpose'),''), aud, (_d->>'handler_user')::uuid, _adm_check_fields(_d->'fields'), coalesce((_d->>'allow_files')::boolean,false)) returning id into nid;
@@ -280,7 +280,7 @@ create or replace function public.adm_create_task(_school uuid, _d jsonb, _clien
 declare nid uuid; parts uuid[]; p uuid; due date; st date; begin
   if not _adm_lead(_school) then raise exception 'إنشاء التكليفات لمدير المدرسة والوكيل'; end if;
   if _client is not null then select id into nid from adm_tasks where assigner=auth.uid() and client_id=_client; if nid is not null then return nid; end if; end if;
-  if not _adm_staff(_school, (_d->>'assignee')::uuid) then raise exception 'المسؤول يجب أن يكون من ��وظفي المدرسة'; end if;
+  if not _adm_staff(_school, (_d->>'assignee')::uuid) then raise exception 'المسؤول يجب أن يكون من موظفي المدرسة'; end if;
   select coalesce(array_agg(distinct x::uuid), '{}') into parts from jsonb_array_elements_text(coalesce(_d->'participants','[]')) x where x::uuid <> (_d->>'assignee')::uuid;
   foreach p in array parts loop if not _adm_staff(_school, p) then raise exception 'مشارك من خارج المدرسة'; end if; end loop;
   st := coalesce((_d->>'start_date')::date, school_today()); due := (_d->>'due_date')::date;
@@ -390,7 +390,7 @@ declare t adm_tasks; ns text; begin
   else raise exception 'الإجراء غير متاح في الحالة الحالية'; end if;
   update adm_tasks set status=ns, done_at=case when ns='done' then now() end, progress=case when ns='returned' then least(progress, 90) else progress end, rev=rev+1, updated_at=now() where id=_id;
   perform _adm_log(t.school_id, 'task', t.id, ns, jsonb_build_object('reason', nullif(btrim(_reason),'')));
-  perform _notify(t.assignee, t.school_id, 'admin', case ns when 'done' then 'ت��كد إنجاز تكليف: ' when 'returned' then 'أُعيد تكليف للاستكمال: ' else 'أُلغي تكليف: ' end || t.title,
+  perform _notify(t.assignee, t.school_id, 'admin', case ns when 'done' then 'تأكد إنجاز تكليف: ' when 'returned' then 'أُعيد تكليف للاستكمال: ' else 'أُلغي تكليف: ' end || t.title,
     coalesce(nullif(btrim(_reason),''), ''), '/app/admin/tasks/' || t.id, 'adm:task:' || t.id || ':r' || (t.rev+1));
   return t.rev+1;
 end $$;

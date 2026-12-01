@@ -38,7 +38,7 @@ async def main():
         await o.get_by_role("button", name="حفظ النسخة").click(); await o.wait_for_timeout(2000)
         check("3 missing counting rule refused (nothing guessed)", await o.get_by_text("حدد طريقة احتساب الأيام").count() >= 1)
         await o.get_by_label("احتساب الأيام").select_option("work"); await o.get_by_label("الحد الأعلى للطلب الواحد (اختياري)").fill("15")
-        await o.get_by_role("button", name="حفظ النسخة").click(); await o.wait_for_timeout(2500)
+        await o.get_by_role("button", name="حفظ ا��نسخة").click(); await o.wait_for_timeout(2500)
         check("4 dated policy version saved", await o.get_by_text("نسخة 1").count() == 1 and await o.get_by_text("استحقاق 30 يوم سنويًا").count() >= 1)
         await o.screenshot(path=SH + "1_settings.png")
         await o.goto(B + "/app/hr/leave?tab=balances"); await o.wait_for_timeout(3000)

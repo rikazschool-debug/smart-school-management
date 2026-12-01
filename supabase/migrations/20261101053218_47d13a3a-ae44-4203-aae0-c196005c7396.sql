@@ -49,7 +49,7 @@ declare oid uuid; iid uuid; em text := lower(trim(_email));
 begin
   oid := school_org(_school);
   if oid is null then raise exception 'مدرسة غير موجودة'; end if;
-  if em !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'بريد غير ص��ل��'; end if;
+  if em !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'بريد غير ص��لح'; end if;
   if not can_invite(_school, _role) then raise exception 'إدارة المستخدمين والدعوات لمالك المؤسسة فقط'; end if;
   if _department is not null and not exists(select 1 from departments where id=_department and school_id=_school) then raise exception 'القسم لا يتبع المدرسة'; end if;
   select id into iid from invitations where lower(email)=em and school_id=_school and role=_role and accepted_at is null and revoked_at is null and expires_at>now() and not needs_review;
@@ -218,7 +218,7 @@ declare cid uuid; org uuid := coalesce(school_org(_school), _org); owner uuid :=
   if _membership_mode='derived' and (_department is null or _school is null) then raise exception 'العضوية المشتقة تتطلب قسمًا داخل مدرسة'; end if;
   if _department is not null and not exists(select 1 from departments d where d.id=_department and d.school_id=_school) then raise exception 'القسم لا يتبع هذه المدرسة'; end if;
   if _request_key is not null then select id into cid from conversations where dedupe_key='group:' || auth.uid() || ':' || _request_key; if cid is not null then return cid; end if; end if;
-  if not _eligible_staff(org, _school, owner) then raise exception 'المالك ال��ختار خارج نطاق المجموعة'; end if;
+  if not _eligible_staff(org, _school, owner) then raise exception 'المالك المختار خارج نطاق المجموعة'; end if;
   insert into conversations(org_id, school_id, kind, group_type, title, description, department_id, membership_mode, post_policy, allow_attachments, history_policy, expires_at, year_id, dedupe_key)
     values (org, _school, 'group', coalesce(_group_type,'custom'), btrim(_title), _description, _department, coalesce(_membership_mode,'manual'), coalesce(_post_policy,'all'),
             coalesce(_allow_attachments,true), coalesce(_history_policy,'from_join'), _expires_at, _year,

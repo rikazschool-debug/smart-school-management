@@ -71,7 +71,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('beh.violation.recorded','تسجيل مخالفة سلوكية',array['counselor','principal'],'student_guidance','school','edu_records','trigger','فوري','restricted','record_id','edu_records يُشعر المرشد','registered',null),
  ('gate.exit.requested','إنشاء طلب استئذان',array['staff'],'gate','school','gate_movements','trigger','فوري','sensitive','movement_id','قائم في البوابة','registered',null),
  ('mt.request.created','إنشاء طلب صيانة',array['handler'],'maint_school','school','mt_requests','trigger','فوري','normal','request_id','mt_events يُشعر المسؤول','registered',null),
- ('mt.request.status','تغيير حالة طلب صيانة',array['requester'],'maint_school','school','mt_events','trigger','فوري','normal','request_id+status','قائم','registered',null),
+ ('mt.request.status','تغي��ر حالة طلب صيانة',array['requester'],'maint_school','school','mt_events','trigger','فوري','normal','request_id+status','قائم','registered',null),
  ('mt.request.late','تأخر تنفيذ الصيانة',array['handler','principal'],'maint_school','school','mt_requests','existing_job','يومي','normal','request_id+day','mt_alerts_tick','blocked','مغطى بوظيفة قائمة'),
  ('mt.bus.request','طلب صيانة باص',array['handler'],'maint_bus','school','mt_requests','trigger','فوري','normal','request_id','قائم','registered',null),
  ('mt.bus.docs_expiring','قرب انتهاء وثائق المركبة',array['handler'],'maint_bus','school','mt_buses','existing_job','يومي','normal','bus+doc+expiry','mt_alerts_tick','blocked','مغطى بوظيفة قائمة'),
@@ -149,7 +149,7 @@ create table public.au_recipients (code text primary key, label text not null, r
 insert into public.au_recipients values
  ('assigner','مُسنِد التكليف','payload.assigner + _adm_staff',true),('assignee','المكلَّف بالمهمة','payload.assignee + _adm_staff',true),
  ('owner','مدير النظام','is_org_owner',false),('principal','مدير المدرسة','memberships role principal',false),('vice','وكيل المدرسة','vice_principal',false),
- ('dept_head','مسؤول القسم','dept_head + department',false),('accountant','المحاسب','perm_allows student_finance',false),('hr_officer','مسؤول الموارد البش��ية','perm_allows hr_*',false),
+ ('dept_head','مسؤول القسم','dept_head + department',false),('accountant','المحاسب','perm_allows student_finance',false),('hr_officer','مسؤول الموارد البشرية','perm_allows hr_*',false),
  ('counselor','المرشد الطلابي','counselor',false),('supervisor','المشرف التربوي','supervisor_teachers',false),('teacher','المعلم','teacher_assignments',false),
  ('staff','موظف محدد','people_pick',false),('requester','منشئ الطلب','payload.requester',false),('handler','المعالج','payload.handler',false),
  ('organizer','المنظم','payload.organizer',false),('manager','المدير المباشر','hr_assignments',false),('employee','الموظف','payload.employee',false),('nurse','التوجيه الصحي','nurse',false),

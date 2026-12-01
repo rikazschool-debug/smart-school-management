@@ -14,7 +14,7 @@ export const Route = createFileRoute("/delete-account")({
   component: DeleteAccount,
 });
 
-/** بريد الدعم ومدة المعالجة: نفس القيم المعلن�� في تطبيق الجوال (accountDeletion.ts). */
+/** بريد الدعم ومدة المعالجة: نفس القيم المعلنة في تطبيق الجوال (accountDeletion.ts). */
 const SUPPORT_EMAIL = "info@rikazschool.com";
 
 const H = ({ children }: { children: React.ReactNode }) => <h2 className="mb-3 mt-10 font-display text-2xl">{children}</h2>;

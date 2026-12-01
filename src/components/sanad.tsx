@@ -84,7 +84,7 @@ export function Sanad({ schoolId, role, roleLabel }: { schoolId: string | null; 
           </div>
           <form className="flex items-end gap-2 border-t p-3" onSubmit={(e) => { e.preventDefault(); void send(q); }}>
             <textarea ref={ta} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void send(q); } }} rows={1} placeholder={tl("اكتب سؤالك…")} aria-label={tl("سؤال لسند")} className="max-h-28 min-h-10 flex-1 resize-none rounded-xl border bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring" />
-            <Button type="submit" size="icon" disabled={busy || !q.trim()} aria-label={tl("إرسال السؤال")}><Send className="size-4" /></Button>
+            <Button type="submit" size="icon" disabled={busy || !q.trim()} aria-label={tl("إرسال الس��ال")}><Send className="size-4" /></Button>
           </form>
         </div>
       )}

@@ -1015,7 +1015,7 @@ export const ar: Record<string, string> = {
   "ws25.edu.teacher_plan.11": "إغلاق",
   "ws25.edu.teacher_plan.12": "خطة دعم مهني سرية بين المشرف والمعلم ومن له الصلاحية. ليست جزاءً ولا تقييمًا وظيفيًا، ولا تُشارك مع أولياء الأمور.",
   "ws25.edu.teacher_plan.13": "المعلم والاحتياج",
-  "ws25.edu.teacher_plan.14": "المعلم",
+  "ws25.edu.teacher_plan.14": "الم��لم",
   "ws25.edu.teacher_plan.15": "بحث عن معلم",
   "ws25.edu.teacher_plan.16": "بحث بالاسم",
   "ws25.edu.teacher_plan.17": "لا يوجد معلمون مسندون إليك",

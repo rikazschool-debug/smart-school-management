@@ -36,7 +36,7 @@ describe("platform owner login", () => {
     render(<Page />);
     fireEvent.click(screen.getByRole("button", { name: "مالك المنصة" }));
     fireEvent.change(screen.getByLabelText("البريد الإلكتروني لمالك المنصة"), { target: { value: "owner@example.invalid" } });
-    fireEvent.change(screen.getByLabelText("كلمة م��ور مالك المنصة"), { target: { value: "Synthetic-Test-Only-1234" } });
+    fireEvent.change(screen.getByLabelText("كلمة مرور مالك المنصة"), { target: { value: "Synthetic-Test-Only-1234" } });
     fireEvent.click(screen.getByRole("button", { name: "دخول مالك المنصة" }));
   }
 

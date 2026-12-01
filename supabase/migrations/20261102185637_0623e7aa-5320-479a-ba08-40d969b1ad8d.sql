@@ -97,7 +97,7 @@ declare tt record; co record; per record; te record; days int[]; ref date; c rec
   if co.id is null or co.school_id <> tt.school_id or co.year_id <> tt.year_id then return 'المقرر لا يتبع سنة هذا الجدول'; end if;
   if co.term_id is not null and tt.term_id is not null and co.term_id <> tt.term_id then return 'المقرر لا يتبع الفصل الدراسي لهذا الجدول'; end if;
   select * into te from teachers where id=_teacher;
-  if te.id is null or te.school_id <> tt.school_id then return '��لمعلم لا يتبع المدرسة'; end if;
+  if te.id is null or te.school_id <> tt.school_id then return 'المعلم لا يتبع المدرسة'; end if;
   if te.status <> 'active' then return 'المعلم ' || te.full_name || ' غير نشط'; end if;
   ref := _tt_ref_date(_tt);
   if not exists(select 1 from teacher_assignments a where a.course_id=_course and a.teacher_id=_teacher and a.status='approved' and (a.start_date is null or a.start_date<=ref) and (a.end_date is null or a.end_date>=ref)) then

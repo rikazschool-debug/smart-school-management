@@ -319,7 +319,7 @@ begin
   if _id is not null then
     select * into r from pc_requests where id=_id and org_id=_org for update;
     if r.id is null or r.created_by <> me then raise exception 'غير مصرح' using errcode='42501'; end if;
-    if r.status <> 'draft' then raise exception 'لا يُعدّل الطل�� بعد تقديمه'; end if;
+    if r.status <> 'draft' then raise exception 'لا يُعدّل الطلب بعد تقديمه'; end if;
     if r.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
     k := r.kind; v_custody := r.custody_id;
   else k := _d->>'kind'; end if;
@@ -442,7 +442,7 @@ begin
    where id=_id;
   perform _pc_log(r.org_id, 'request', _id, _action, jsonb_build_object('status', r.status), jsonb_build_object('status', nxt, 'move', mid), _reason);
   if nxt = 'submitted' then
-    perform _pc_notify_can(r.org_id, r.school_id, 'approve', array[r.created_by, holder], '��لب ' || label || ' بانتظار الاعتماد', r.ref || coalesce(' — ' || r.amount || ' ريال', ''), 'pc-q-sub:' || _id || ':' || r.rev);
+    perform _pc_notify_can(r.org_id, r.school_id, 'approve', array[r.created_by, holder], 'طلب ' || label || ' بانتظار الاعتماد', r.ref || coalesce(' — ' || r.amount || ' ريال', ''), 'pc-q-sub:' || _id || ':' || r.rev);
   elsif nxt in ('approved','done','rejected','draft') and _action <> 'decline' then
     perform _pc_notify(r.created_by, r.school_id, case nxt when 'rejected' then 'رُفض طلب ' || label when 'draft' then 'أُعيد طلب ' || label || ' للاستكمال' else 'اعتُمد طلب ' || label end,
       r.ref || coalesce(' — ' || btrim(_reason), ''), 'pc-q-' || nxt || ':' || _id || ':' || r.rev);
@@ -607,7 +607,7 @@ declare me uuid := auth.uid(); c pc_custodies; can_create boolean; open_settle b
 begin
   select * into c from pc_custodies where id=_id;
   if c.id is null or not _pc_ok(c.org_id, me, 'view', c.school_id, c.holder_id, c.created_by) then raise exception 'العهدة غير موجودة أو خارج نطاقك' using errcode='42501'; end if;
-  if not section_enabled(c.org_id, 'finance') then raise exception 'الق��م غير مفعّل' using errcode='42501'; end if;
+  if not section_enabled(c.org_id, 'finance') then raise exception 'القسم غير مفعّل' using errcode='42501'; end if;
   can_create := perm_scope(c.org_id, me, 'procurement', 'create') is not null and (me = c.holder_id or _pc_ok(c.org_id, me, 'create', c.school_id, c.holder_id, null));
   open_settle := exists(select 1 from pc_requests where custody_id=_id and kind='settlement' and status in ('draft','submitted','approved'));
   return jsonb_build_object(

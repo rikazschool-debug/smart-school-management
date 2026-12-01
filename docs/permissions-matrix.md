@@ -281,7 +281,7 @@ Followers: read ticket, status, public replies and attachments; get alerts on ad
 | مسؤول متابعة صيانة المدارس | follow, view | — |
 | مسؤول متابعة صيانة الباصات | — | follow, view |
 | مسؤول متابعة الصيانة | follow, view | follow, view |
-| مسؤول حركة النقل بالمدرسة | — | request, view, fleet |
+| مسؤول حركة النق�� بالمدرسة | — | request, view, fleet |
 All scopes are per assigned branches; the platform switch «النقل المدرسي والصيانة» (operations) disables every action. Owner-only assignment, logged; no self-assignment; students/guardians excluded.
 Request access: owner (all, no execution), requester, current assignee (lost on reassign), follow/view holders of the branch; executors of the branch see only unassigned requests to claim. Internal notes: assignee, follow-up, owner.
 
@@ -661,7 +661,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 | --- | --- | --- | --- |
 | الموجّه / المالك | يفتح الحالة | يفتح الإحالة | — |
 | المعلم المحيل | يُعرض أول قسم متاح دون أي حالة | يفتح إحالته بالعرض المحدود | — |
-| معلم آخر / المدير / الوكيل / ولي الأمر | مرفوض بنفس رد «غير موجود» | مرفوض | ولي الأمر الموثّق فقط: صفحة الابن على «رسائل ال��تابعة» |
+| معلم آخر / المدير / الوكيل / ولي الأمر | مرفوض بنفس رد «غير موجود» | مرفوض | ولي الأمر الموثّق فقط: صفحة الابن على «رسائل المتابعة» |
 - رعاية الموهوبين (الأسرة): الطالب نفسه وولي الأمر الموثّق المخوّل بالمتابعة يقرآن ملف رعاية الابن فقط (خطط معتمدة، برامج مُقرّة، أعمال متحقق منها؛ بلا مقاييس أو ترشيحات) ويرسلان ملاحظات/روابط بانتظار المراجعة؛ ولي الأمر وحده يوافق على المشاركة. المنسق وحده يراجع مشاركات الأسرة. المنسق والمدير/الوكيل المخوّل يصدّرون التقارير (يُسجّل كل تصدير).
 
 ## الإشراف التربوي — المرحلة 2 (2026-11-16)
@@ -880,7 +880,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 
 ### موجز 579 — اختبار فقط
 - النقل يتطلب can_place_students في المدرستين وكتابة العامين؛ لا ينشئ حسابًا أو رابط أسرة جديدًا.
-- كتابة الحضور وأصل المطالبة تتطلب year_writable؛ السداد يتحقق من م��رس�� كل مطالبة ويمنع خلط مدارس في تحصيل واحد.
+- كتابة الحضور وأصل المطالبة تتطلب year_writable؛ السداد يتحقق من مدرسة كل مطالبة ويمنع خلط مدارس في تحصيل واحد.
 - الأسرة تقرأ المطالبات الأصلية عبر رابطها المتحقق؛ التقرير يحتفظ بتاريخ المدرسة الأصلية. وصول واجهة المحاسب بعد النقل غير مكتمل.
 
 2026-12-01 (stages/grades rename/remove, course save): school_year_structure_rename/_remove are SECURITY DEFINER with live is_org_owner plus open-year checks (anon/PUBLIC revoked; non-owner refused in test). subject_save is SECURITY INVOKER, so subjects RLS (_ws_ok_schools academic_subjects edit) still decides writers; it only adds the school/year stage-grade check.

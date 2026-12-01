@@ -56,7 +56,7 @@ async function main() {
   ok("6 owner creates reply (shortcut normalized)", !r1.error);
   ok("7 duplicate shortcut (case-insensitive) refused", !!(await owner.c.rpc("cs_reply_save", { _org: org, _id: null, _title: "مكرر", _shortcut: "HELLO", _body: "x", _roles: ["all"], _active: true })).error);
   ok("8 shortcut with spaces refused", !!(await owner.c.rpc("cs_reply_save", { _org: org, _id: null, _title: "س", _shortcut: "a b", _body: "x", _roles: ["all"], _active: true })).error);
-  const r2 = await sa.c.rpc("cs_reply_save", { _org: org, _id: null, _title: "ل��مديرين", _shortcut: "pr1", _body: "نص للمدير", _roles: ["principal"], _active: true });
+  const r2 = await sa.c.rpc("cs_reply_save", { _org: org, _id: null, _title: "للمديرين", _shortcut: "pr1", _body: "نص للمدير", _roles: ["principal"], _active: true });
   ok("9 delegated person creates role-limited reply", !r2.error);
   const dm = await t1.c.rpc("start_direct_conversation", { _school: S, _other: pr.id }); if (dm.error) throw dm.error;
   const conv = (typeof dm.data === "string" ? dm.data : dm.data?.[0]?.id ?? dm.data?.id) as string;

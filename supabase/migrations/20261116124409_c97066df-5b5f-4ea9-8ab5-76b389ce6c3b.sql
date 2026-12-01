@@ -164,7 +164,7 @@ DECLARE r edu_records; g int:=nullif(_p->>'goal_index','')::int; pr text:=nullif
   IF g IS NOT NULL AND (pr IS NULL OR pr NOT IN ('in_progress','partial','achieved','not_achieved')) THEN RAISE EXCEPTION 'اختر مستوى التقدم في الهدف'; END IF;
   IF g IS NULL THEN pr:=NULL; END IF;
   IF length(nt) NOT BETWEEN 3 AND 4000 THEN RAISE EXCEPTION 'اكتب ملاحظة المتابعة'; END IF;
-  IF pr='achieved' AND length(nt)<15 THEN RAISE EXCEPTION 'تحقق الهدف يحتاج دليلًا مكتوبًا على مؤشر ال��حقق، لا مجرد حضور الجلسات'; END IF;
+  IF pr='achieved' AND length(nt)<15 THEN RAISE EXCEPTION 'تحقق الهدف يحتاج دليلًا مكتوبًا على مؤشر التحقق، لا مجرد حضور الجلسات'; END IF;
   INSERT INTO edu_followups(record_id,goal_index,completed,note,mark,progress) VALUES(_id,g,CASE WHEN g IS NULL THEN NULL ELSE pr='achieved' END,nt,CASE WHEN g IS NULL THEN 'activity' ELSE 'mastery' END,pr) RETURNING id INTO fid;
   UPDATE edu_records SET rev=rev+1, updated_at=now(), status=CASE WHEN status='open' THEN 'following' ELSE status END WHERE id=_id;
   INSERT INTO edu_events(record_id,action,details) VALUES(_id,'case_follow',jsonb_build_object('followup_id',fid,'goal',g,'progress',pr));

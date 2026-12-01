@@ -245,7 +245,7 @@ declare c record; ex record; blk text; r record; reply_sender uuid; nseq bigint;
   select count(*) into locked from (select x.id from files x where x.id = any(coalesce(_files,'{}')) and x.source_type='message_pending' and x.source_id=_conv and x.uploaded_by=auth.uid() for update) q;
   if locked <> coalesce(array_length(_files,1),0) then raise exception 'مرفق غير صالح لهذه المحادثة أو انتهت مهلته؛ أعد رفعه'; end if;
   foreach f in array coalesce(_files,'{}') loop
-    if not exists(select 1 from storage.objects o join files x on x.storage_path=o.name where x.id=f and o.bucket_id='rikaz-files') then raise exception 'المرفق لم يكتم�� رفعه؛ أعد المحاولة'; end if;
+    if not exists(select 1 from storage.objects o join files x on x.storage_path=o.name where x.id=f and o.bucket_id='rikaz-files') then raise exception 'المرفق لم يكتمل رفعه؛ أعد المحاولة'; end if;
   end loop;
   update conversations set last_seq=last_seq+1, last_message_at=now() where conversations.id=_conv returning * into c;
   nseq := c.last_seq;
@@ -352,7 +352,7 @@ create or replace function public.start_student_conversation(_student uuid) retu
 declare st record; cid uuid; key text; sec uuid; begin
   select * into st from students where id=_student;
   if st is null then raise exception 'بيانات غير صالحة'; end if;
-  if st.user_id is null then raise exception 'المراسلة المباشرة غير متاحة حتى تفعيل حساب الطالب ور��طه'; end if;
+  if st.user_id is null then raise exception 'المراسلة المباشرة غير متاحة حتى تفعيل حساب الطالب وربطه'; end if;
   if not _student_ok(_student, auth.uid()) then raise exception 'لا يمكنك مراسلة طالب خارج نطاق تكليفك'; end if;
   select e.section_id into sec from enrollments e where e.student_id=_student and e.status='active' and _teaches_section(e.section_id, auth.uid()) limit 1;
   key := 'student:' || _student || ':' || auth.uid();

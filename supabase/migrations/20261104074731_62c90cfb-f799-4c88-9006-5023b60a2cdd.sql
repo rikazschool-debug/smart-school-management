@@ -22,7 +22,7 @@ create or replace function public.ad_source_create(_org uuid, _name text) return
 declare s ad_sources;
 begin
   if not _perm_owner(auth.uid(), _org) then raise exception 'إنشاء الربط لمالك المؤسسة فقط' using errcode='42501'; end if;
-  if length(trim(coalesce(_name,''))) < 2 then raise exception 'اسم الربط مطلوب'; end if;
+  if length(trim(coalesce(_name,''))) < 2 then raise exception 'ا��م الربط مطلوب'; end if;
   insert into ad_sources(org_id, name, secret, created_by) values (_org, left(trim(_name),80), encode(extensions.gen_random_bytes(32),'hex'), auth.uid()) returning * into s;
   return jsonb_build_object('id', s.id, 'secret', s.secret);
 end $$;
