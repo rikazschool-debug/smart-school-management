@@ -26,7 +26,7 @@ async def main():
         await o.get_by_text("خطة المرحلة 2").first.click(); d = o.get_by_role("dialog"); await d.get_by_role("button", name="تقرير PDF").wait_for(timeout=20000)
         async with o.expect_download(timeout=40000) as dl: await d.get_by_role("button", name="تقرير PDF").click()
         check("single-plan PDF report downloads", (await dl.value).suggested_filename.endswith(".pdf"))
-        async with o.expect_download(timeout=40000) as dl: await d.get_by_role("button", name="��رقة متابعة").click()
+        async with o.expect_download(timeout=40000) as dl: await d.get_by_role("button", name="ورقة متابعة").click()
         check("follow-up sheet downloads", (await dl.value).suggested_filename.endswith(".pdf"))
         async with o.expect_download(timeout=30000) as dl: await d.get_by_role("button", name="Excel").click()
         check("single-plan Excel downloads", (await dl.value).suggested_filename.endswith(".xlsx"))

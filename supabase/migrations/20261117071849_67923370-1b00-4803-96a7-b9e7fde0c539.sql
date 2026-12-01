@@ -152,7 +152,7 @@ declare p sv4_dev_plans; begin select * into p from sv4_dev_plans where id=_id f
  if p.id is null or not private._sv4_lead(p.school_id) then raise exception 'التسليم لمدير الفرع أو المالك'; end if;
  if length(trim(coalesce(_reason,'')))<5 or p.status='superseded' then raise exception 'حدد سببًا لخطة سارية'; end if;
  if not (exists(select 1 from memberships where user_id=_to and is_active and ((school_id=p.school_id and role='principal') or (org_id=p.org_id and role='org_owner')))
-  or exists(select 1 from sv_assignments a where a.supervisor_id=_to and a.school_id=p.school_id and a.cancelled_at is null and a.starts_at<=now() and a.ends_at>now() and p.teacher_id=any(a.teacher_ids) and exists(select 1 from memberships where user_id=_to and school_id=p.school_id and role='supervisor' and is_active))) then raise exception 'المستلم يحتاج إسنادًا ساريًا مطابقًا'; end if;
+  or exists(select 1 from sv_assignments a where a.supervisor_id=_to and a.school_id=p.school_id and a.cancelled_at is null and a.starts_at<=now() and a.ends_at>now() and p.teacher_id=any(a.teacher_ids) and exists(select 1 from memberships where user_id=_to and school_id=p.school_id and role='supervisor' and is_active))) then raise exception 'المستلم يحتاج إسناد��ا ساريًا مطابقًا'; end if;
  update sv4_dev_plans set handled_by=_to,rev=rev+1,updated_at=now() where id=_id;
  perform private._sv_ev(p.org_id,p.school_id,'sv4_plan',_id,'handover',jsonb_build_object('original_author',p.author_id,'previous_handler',p.handled_by,'to',_to,'reason',_reason)); end $$;
 create or replace function private.sv4_activity_update(_plan uuid, _idx int, _state text, _note text) returns uuid language plpgsql security definer set search_path=public as $$

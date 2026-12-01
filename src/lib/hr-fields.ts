@@ -43,7 +43,7 @@ export const HR_FIELDS: HrField[] = [
   { key: "phone", label: "رقم الجوال", group: "contact", kind: "phone", where: "base", template: true, syn: ["الجوال", "الهاتف", "phone", "mobile"] },
   { key: "email", label: "البريد الإلكتروني", group: "contact", kind: "email", where: "base", template: true, syn: ["البريد", "البريد الوظيفي", "email"] },
   { key: "gender", label: "الجنس", group: "personal", kind: "gender", where: "base", template: true, syn: ["gender"] },
-  { key: "marital_status", label: "الحالة الاجتماعية", group: "personal", kind: "text", where: "prof", template: true, syn: ["marital status"] },
+  { key: "marital_status", label: "الحالة ��لاجتماعية", group: "personal", kind: "text", where: "prof", template: true, syn: ["marital status"] },
   { key: "nationality", label: "الجنسية", group: "personal", kind: "text", where: "base", sensitive: true, template: true, syn: ["nationality"] },
   { key: "address", label: "العنوان", group: "personal", kind: "text", where: "prof", sensitive: true, template: true, syn: ["address"] },
   { key: "birth_date", label: "تاريخ الميلاد", group: "personal", kind: "date", where: "base", sensitive: true, template: true, syn: ["الميلاد", "birth date"] },

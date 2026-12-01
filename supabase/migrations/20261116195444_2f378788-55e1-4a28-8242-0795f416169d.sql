@@ -95,7 +95,7 @@ BEGIN
  SELECT * INTO r FROM gt_programs WHERE id=_program FOR UPDATE;
  IF NOT FOUND OR NOT private._gt_coord(r.school_id) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
  SELECT * INTO p FROM gt_participants WHERE program_id=_program AND student_id=_student FOR UPDATE;
- IF NOT FOUND THEN RAISE EXCEPTION 'الطالب ليس ضمن البرنامج'; END IF;
+ IF NOT FOUND THEN RAISE EXCEPTION 'الطالب ليس ضمن البرنام��'; END IF;
  IF p.rev<>_rev THEN RAISE EXCEPTION 'عدّل شخص آخر هذه المشاركة، حدّث الصفحة ثم أعد المحاولة'; END IF;
  IF r.status='cancelled' THEN RAISE EXCEPTION 'البرنامج ملغى'; END IF;
  IF _field='nom' THEN

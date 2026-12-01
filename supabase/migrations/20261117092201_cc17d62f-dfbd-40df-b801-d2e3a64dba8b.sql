@@ -113,7 +113,7 @@ declare a sv5_actions; m sv5_measures; secs uuid[]; studs uuid[]; tk text:=coale
  if exists(select 1 from unnest(studs) s where s not in (select student_id from private._sv5_scores(m.id))) then raise exception 'يُختار الطلاب من المستهدفين في المقياس نفسه فقط'; end if;
  if jsonb_typeof(ind)<>'array' or jsonb_array_length(ind)>8 then raise exception 'المؤشرات قائمة من 8 بنود على الأكثر'; end if;
  ind:=(select coalesce(jsonb_agg(jsonb_build_object('label',trim(coalesce(i->>'label','')),'baseline',trim(coalesce(i->>'baseline','')),'target',trim(coalesce(i->>'target','')),'unit',trim(coalesce(i->>'unit','')))),'[]') from jsonb_array_elements(ind) i);
- if own is not null and own not in (select user_id from private._sv5_act_people(m)) then raise exception 'المسؤول يجب ��ن يكون ضمن من يملكون نطاق هذا المقياس'; end if;
+ if own is not null and own not in (select user_id from private._sv5_act_people(m)) then raise exception 'المسؤول يجب أن يكون ضمن من يملكون نطاق هذا المقياس'; end if;
  if nullif(_p->>'due_on','') is not null and (_p->>'due_on')::date < m.measured_on then raise exception 'الموعد قبل تاريخ القياس'; end if;
  if _id is null then
   snap:=private.sv5_analysis(m.id, nullif(_p->>'mastery_id','')::uuid, nullif(_p->>'section_id','')::uuid) - 'measure' - 'items';
@@ -159,7 +159,7 @@ create or replace function private.sv5_act_impact(_id uuid, _rev int, _measure u
 declare a sv5_actions; base sv5_measures; x sv5_measures; cmp jsonb; snap jsonb; begin a:=private._sv5_act_get(_id); if a.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ حدّث الصفحة'; end if;
  if a.status not in ('running','done') then raise exception 'يُقاس الأثر بعد بدء التنفيذ'; end if;
  if not private._sv5_scope(a.school_id,a.subject_id,a.course_id,a.teacher_id) then raise exception 'لا تملك نطاقًا ساريًا لقياس الأثر'; end if;
- if auth.uid() is not distinct from a.owner_id then raise exception 'لا يقيس المسؤول عن التنفيذ أثر إجرائه'; end if;
+ if auth.uid() is not distinct from a.owner_id then raise exception 'لا يقيس المسؤول عن التنفيذ ��ثر إجرائه'; end if;
  if _status not in ('met','partial','not_met','not_comparable') then raise exception 'اختر نتيجة الأثر'; end if;
  if length(trim(coalesce(_note,'')))<10 then raise exception 'اكتب دليل الأثر'; end if;
  if _measure is null then raise exception 'اختر قياسًا لاحقًا للمقارنة؛ لا يُسجل أثر بلا قياس'; end if;

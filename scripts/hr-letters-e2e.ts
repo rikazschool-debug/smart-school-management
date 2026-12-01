@@ -139,7 +139,7 @@ try {
   check("history logged (request, return, resubmit, approve, issue, reissue, open)", ["request", "review:return", "resubmit", "review:approve", "issue", "reissue", "open"].every((a) => ev.includes(a)), ev);
 
   // isolation
-  const mg = await mate.c.rpc("hr_letter_get", { _id: L1 }); check("colleague cannot open a letter", has(mg, "غير مصرح"), mg.error);
+  const mg = await mate.c.rpc("hr_letter_get", { _id: L1 }); check("colleague cannot open a letter", has(mg, "غير م��رح"), mg.error);
   const ml = (await mate.c.rpc("hr_letter_mine", { _org: org })).data; check("colleague's own list is empty", Array.isArray(ml) && ml.length === 0, ml);
   const bl = (await brB.c.rpc("hr_letter_list", { _org: org, _f: {} })).data; check("other branch sees nothing", Array.isArray(bl) && bl.length === 0, bl);
   const xo = await stranger.c.rpc("hr_letter_get", { _id: L1 }); check("other organisation cannot read", has(xo, "غير مصرح"), xo.error);
