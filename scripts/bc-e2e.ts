@@ -38,7 +38,7 @@ try {
   const SCI = (await admin.from("departments").insert({ school_id: A, name: "العلوم" }).select("id").single()).data!.id;
   await mem(staffA, A, "student_affairs"); await mem(pr, A, "principal"); await mem(t1, A, "teacher", MATH); await mem(t2, A, "teacher", SCI);
   await mem(tB, B, "teacher"); await mem(vp, B, "vice_principal"); await mem(g1, A, "guardian"); await mem(g2, A, "guardian"); await mem(g1, B, "guardian"); await mem(stu, A, "student");
-  await admin.from("teachers").insert([{ school_id: A, user_id: t1.id, full_name: "معلمة الرياضيات", department_id: MATH, status: "active" }, { school_id: A, user_id: t2.id, full_name: "معلم العلوم", department_id: SCI, status: "active" }]);
+  await admin.from("teachers").insert([{ school_id: A, user_id: t1.id, full_name: "معلمة الرياض��ات", department_id: MATH, status: "active" }, { school_id: A, user_id: t2.id, full_name: "معلم العلوم", department_id: SCI, status: "active" }]);
   const s1 = (await admin.from("students").insert({ school_id: A, full_name: "ابن أول", status: "active", user_id: stu.id }).select("id").single()).data!.id;
   const s2 = (await admin.from("students").insert({ school_id: A, full_name: "ابن ثان", status: "active" }).select("id").single()).data!.id;
   const s3 = (await admin.from("students").insert({ school_id: B, full_name: "ابن في ب", status: "active" }).select("id").single()).data!.id;

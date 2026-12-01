@@ -7,7 +7,7 @@ export type HrGroup = "personal" | "docs" | "job" | "qual" | "contact" | "pay";
 export const HR_GROUPS: { key: HrGroup; label: string }[] = [
   { key: "personal", label: "البيانات الشخصية" },
   { key: "docs", label: "الهوية والوثائق" },
-  { key: "job", label: "الب��انات الوظيفية" },
+  { key: "job", label: "البيانات الوظيفية" },
   { key: "qual", label: "المؤهلات" },
   { key: "contact", label: "بيانات التواصل" },
   { key: "pay", label: "البيانات البنكية والدفع" },
@@ -154,7 +154,7 @@ export function cleanValue(f: HrField, raw: unknown): { v: string; cal?: Cal | n
     }
     case "phone": { if (!t) return { v: "" }; const p = normPhone(t); return p ? { v: "+" + p } : { v: t, err: "رقم الجوال ��ير صحيح (05 أو 9665 أو ‎+9665)" }; }
     case "email": return !t || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(t) ? { v: t } : { v: t, err: "بريد غير صحيح" };
-    case "gender": { const g = parseGender(t); return g === null ? { v: t, err: "الجنس: ذكر أو أن��ى" } : { v: g }; }
+    case "gender": { const g = parseGender(t); return g === null ? { v: t, err: "الجنس: ذكر أو أنثى" } : { v: g }; }
     case "iban": { const s = cleanIban(t); return !s || ibanOk(s) ? { v: s } : { v: s, err: `${f.label} غير صحيح` }; }
     case "idtype": { if (!t) return { v: "" }; const k = ID_TYPES[t] ? t : Object.keys(ID_TYPES).find((x) => norm(ID_TYPES[x]) === norm(t)); return k ? { v: k } : { v: t, err: "نوع الهوية غير معروف" }; }
     case "check": { if (!t) return { v: "" }; return ["yes", "نعم", "1", "true"].includes(norm(t)) ? { v: "yes" } : ["no", "لا", "0", "false"].includes(norm(t)) ? { v: "" } : { v: t, err: `${f.label}: نعم أو لا` }; }

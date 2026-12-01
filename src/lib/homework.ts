@@ -22,7 +22,7 @@ export const GRADE_STATUS: Record<string, string> = {
   graded: "م��تمد ولم يُنشر",
   published: "ظاهرة للطالب وولي الأمر",
 };
-export const TYPE_LABEL: Record<string, string> = { text: "نص", file: "ملفات", link: "رابط", paper: "ور��ي" };
+export const TYPE_LABEL: Record<string, string> = { text: "نص", file: "ملفات", link: "رابط", paper: "ورقي" };
 export const LATE_LABEL: Record<string, string> = {
   none: "لا يُقبل التأخر",
   allow: "يُقبل التأخر حتى إغلاق التسليم (يُوسم متأخرًا)",

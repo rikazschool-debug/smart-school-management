@@ -189,7 +189,7 @@ begin
    if o.school_id is null then return 'no_school'; end if;
    if not _au_ps_ok(o.school_id, boss, 'attendance') then return 'approver_cannot_read_source'; end if;
    d1 := school_today() - 7; d2 := school_today() - 1;
-   cols := '[{"key":"date","label":"اليوم"},{"key":"present","label":"حاضر"},{"key":"late","label":"متأخر"},{"key":"absent","label":"غائب"},{"key":"excused","label":"بع��ر"},{"key":"pending","label":"بانتظار المراجعة"},{"key":"total","label":"الإجمالي"}]';
+   cols := '[{"key":"date","label":"اليوم"},{"key":"present","label":"حاضر"},{"key":"late","label":"متأخر"},{"key":"absent","label":"غائب"},{"key":"excused","label":"بعذر"},{"key":"pending","label":"بانتظار المراجعة"},{"key":"total","label":"الإجمالي"}]';
    select coalesce(jsonb_agg(jsonb_build_object('date', dd::date, 'present', c.pr, 'late', c.lt, 'absent', c.ab, 'excused', c.ex, 'pending', c.pe, 'total', c.tt) order by dd), '[]')
      into rws from generate_series(d1, d2, interval '1 day') dd
      cross join lateral (select count(*) filter (where a.status='present') pr, count(*) filter (where a.status='late') lt,

@@ -59,7 +59,7 @@ begin
   if _topic not in ('proration','gosi','overtime','eos','unpaid_leave') then raise exception 'سياسة غير معروفة'; end if;
   if st is null or st not in ('set','not_applicable') then raise exception 'حدد حالة السياسة'; end if;
   ef := _hr_month(_p->>'effective_from');
-  if length(btrim(coalesce(_p->>'reason',''))) < 3 then raise exception 'اكتب سبب ضبط الس��اسة أو مرجعها'; end if;
+  if length(btrim(coalesce(_p->>'reason',''))) < 3 then raise exception 'اكتب سبب ضبط السياسة أو مرجعها'; end if;
   if exists(select 1 from hr_pay_runs r where r.org_id=_org and r.month >= ef and r.status='approved') then raise exception 'يوجد مسير معتمد في شهر السريان أو بعده؛ لا يُغيّر المعتمد بصمت — اختر شهرًا لاحقًا'; end if;
   if exists(select 1 from hr_pay_runs r where r.org_id=_org and r.month >= ef and r.status='finance_review') then raise exception 'يوجد مسير تحت المراجعة المالية متأثر؛ يُعاد للتعديل أولًا'; end if;
   if st = 'set' then
@@ -231,7 +231,7 @@ begin
         blk := blk || jsonb_build_array(jsonb_build_object('code','partial','msg','المؤسسة لا تسمح باستثناء الشهر الجزئي؛ يبقى الراتب معلقًا حتى تُعتمد سياسة الاحتساب الجزئ��'));
       else
         blk := blk || jsonb_build_array(jsonb_build_object('code','partial','msg','معلّق للمراجعة: شهر جزئي ('||days||' يوم خدمة من '||mdays||') ولا توجد سياسة احتساب جزئي معتمدة'
-          || case when coalesce(s.allow_partial_exception,false) then '؛ يمكن تسجيل استثناء موثق أو الاستبعاد' else '؛ اضبط السياسة أو استبعد الموظف' end));
+          || case when coalesce(s.allow_partial_exception,false) then '؛ يمكن تسجي�� استثناء موثق أو الاستبعاد' else '؛ اضبط السياسة أو استبعد الموظف' end));
       end if;
     end if;
     if ending then

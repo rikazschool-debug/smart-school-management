@@ -180,7 +180,7 @@ create or replace function public.course_roster(_course uuid) returns table(stud
 language plpgsql stable security definer set search_path=public as $$
 declare co record; begin
   select * into co from courses where id=_course;
-  if co is null or not (is_course_teacher(_course) or can_manage_school(co.school_id)) then raise exception 'قائمة طلاب المادة للمعلم المكلف أو الإدارة فقط'; end if;
+  if co is null or not (is_course_teacher(_course) or can_manage_school(co.school_id)) then raise exception 'قائمة طلاب المادة للمعلم المكل�� أو الإدارة فقط'; end if;
   return query
     select st.id, st.full_name, st.user_id is not null, _student_ok(st.id, auth.uid()), c.id,
       coalesce((select count(*) from messages x join conversation_members m on m.conversation_id=c.id and m.user_id=auth.uid() and m.left_at is null

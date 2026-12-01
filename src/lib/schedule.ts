@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { db, type Row } from "@/components/crud-page";
 import { useWorkspaceYear } from "@/lib/workspace-year";
 
-export const DAY_NAMES = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+export const DAY_NAMES = ["الأحد", "الإث��ين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
 
 export const SLOT_SELECT =
   "id, timetable_id, day, period_id, course_id, section_id, teacher_id, room_id, pinned, periods(name, sort_order, start_time, end_time), courses(subjects(name, department_id)), sections(name, grades(name)), teachers(full_name, department_id), rooms(name)";

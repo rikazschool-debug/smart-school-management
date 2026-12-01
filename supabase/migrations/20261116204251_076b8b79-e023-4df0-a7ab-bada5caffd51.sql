@@ -551,7 +551,7 @@ end $$;
 
 create or replace function public.sv_rec_list(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 begin
-  if auth.uid() is null then raise exception 'غ��ر مصرح'; end if;
+  if auth.uid() is null then raise exception 'غير مصرح'; end if;
   return coalesce((select jsonb_agg(private._sv_rec_json(r) - 'data' order by r.updated_at desc) from sv_records r where r.org_id=_org and private._sv_can_read(r)),'[]');
 end $$;
 

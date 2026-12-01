@@ -254,7 +254,7 @@ check("owner cannot leave without transfer", !!lo.error);
 const tr = await owner.c.rpc("transfer_group_owner", { _conv: G, _user: t2.id });
 check("owner transfer to member", !tr.error, tr.error);
 const st1 = await owner.c.from("conversations").select("updated_at").eq("id", G).single();
-const us1 = await t2.c.rpc("update_group_settings", { _conv: G, _expected: st1.data!.updated_at, _title: "لجنة الاختبارات", _description: "", _post_policy: "moderators", _allow_attachments: true, _history_policy: "from_join", _expires_at: null });
+const us1 = await t2.c.rpc("update_group_settings", { _conv: G, _expected: st1.data!.updated_at, _title: "لجنة الاختبا��ات", _description: "", _post_policy: "moderators", _allow_attachments: true, _history_policy: "from_join", _expires_at: null });
 const us2 = await owner.c.rpc("update_group_settings", { _conv: G, _expected: st1.data!.updated_at, _title: "x", _description: "", _post_policy: "all", _allow_attachments: true, _history_policy: "from_join", _expires_at: null });
 check("concurrent settings edit: second is rejected", !us1.error && !!us2.error, [us1.error, us2.error]);
 const pm = await t1.c.rpc("send_message", { _conv: G, _body: "x", _client_id: uuid() });
