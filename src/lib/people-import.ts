@@ -37,7 +37,7 @@ export const FIELDS: Record<IKind, Field[]> = {
     { key: "display_name", label: "الاسم المعروض", hint: "اختياري — يُملأ تلقائيًا بالاسم الأول والأخير، ويجب ألا يتكرر لشخص آخر في المؤسسة", syn: ["الاسم المعروض", "اسم العرض", "display name"] },
     { key: "national_id", label: "رقم الهوية أو الإقامة", hint: "10 أرقام يُكتب نصًا — يلزم للدخول بالهوية ثم رمز التحقق", syn: ["رقم الهوية أو الإقامة", "رقم الهوية", "الهوية", "السجل المدني", "رقم الإقامة"] },
     { key: "phone", label: "الجوال", required: true, hint: "مطلوب — 05XXXXXXXX، يدخل به المعلم برمز واتساب", syn: ["الجوال", "رقم الجوال", "جوال"] },
-    { key: "email", label: "البريد الإلكتروني", hint: "اختياري", syn: ["البريد الإلكتروني", "البريد", "البريد الالكتروني"] },
+    { key: "email", label: "ا��بريد الإلكتروني", hint: "اختياري", syn: ["البريد الإلكتروني", "البريد", "البريد الالكتروني"] },
     { key: "specialization", label: "التخصص", hint: "اختياري", syn: ["التخصص"] },
     { key: "department", label: "القسم", hint: "اسم قسم موجود (اختياري)", syn: ["القسم"] },
   ],
@@ -329,7 +329,7 @@ export function validate(kind: PKind, rows: RawRow[], lk: Lookups): CheckedRow[]
       if (cs) {
         const prev = seenCs.get(csmartKey(cs));
         if (prev === cs) e.push("رقم C‑Smart مكرر في الملف");
-        else if (prev) e.push(`تعارض: رقم C‑Smart «${cs}» يختلف عن «${prev}» في الملف بحالة الحروف فقط — لا يُعدّان رقمًا واحدًا ولا رقمين مختلفين حتى تُ��تم�� مواصفات C‑Smart`);
+        else if (prev) e.push(`تعارض: رقم C‑Smart «${cs}» يختلف عن «${prev}» في الملف بحالة الحروف فقط — لا يُعدّان رقمًا واحدًا ولا رقمين مختلفين حتى تُعتمد مواصفات C‑Smart`);
         else seenCs.set(csmartKey(cs), cs);
       }
       const byNid = nid ? lk.existingIds.get(nid) : undefined, byCs = cs ? lk.existingCsmart?.get(csmartKey(cs)) : undefined;

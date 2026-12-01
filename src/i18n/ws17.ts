@@ -202,7 +202,7 @@ const ar: Dict = {
   "hr.atb.deviceSchoolAria": "مدرسة الجهاز",
   "hr.atb.deviceSchoolOpt": "مدرسة الجهاز…",
   "hr.atb.dupSuffix": " · {n} مكررة",
-  "hr.atb.earlySuffix": " · مبكر {n}د",
+  "hr.atb.earlySuffix": " · ��بكر {n}د",
   "hr.atb.empLog": "سجل الموظف",
   "hr.atb.empLogDesc": "آخر 31 يومًا: النتيجة المحسوبة ثم البصمات الخام بمصدرها.",
   "hr.atb.emptyCorr": "لا توجد طلبات تصحيح",

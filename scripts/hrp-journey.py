@@ -49,7 +49,7 @@ async def main():
             await e.goto(B + "/app/my-employment?tab=money"); await e.get_by_text("قسائم راتبي").wait_for(timeout=30000); await e.wait_for_timeout(2500)
             et = await e.locator("main").inner_text()
             tag = "phone" if i == 0 else "desktop"
-            check(f"10{tag} employee sees own advance (repaid 300, remaining 600)", "س��فة 900.00" in et and "600.00" in et and "300.00" in et, et[:800])
+            check(f"10{tag} employee sees own advance (repaid 300, remaining 600)", "سلفة 900.00" in et and "600.00" in et and "300.00" in et, et[:800])
             check(f"11{tag} employee sees own custody", "CU-TEST-1" in et, et[:800])
             check(f"12{tag} employee sees published payslip", "قسيمة " + F["mlabel"] in et and "7,700.00" in et, et[:800])
             check(f"13{tag} no colleague data", "زميلة القسائم" not in et and "6,500.00" not in et)

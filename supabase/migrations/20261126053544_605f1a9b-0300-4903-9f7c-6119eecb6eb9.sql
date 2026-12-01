@@ -523,13 +523,13 @@ update public.au_actions set enabled=true, readiness='ready', service=v.svc, not
  ('recheck','_au_eval على بيانات محدّثة','خطوة «إذا» مع فرعين'),
  ('stop','المحرك','ينهي المسار')) v(code,svc,nt) where au_actions.code=v.code;
 update public.au_actions set note='غير جاهز: الطلبات الإدارية تتطلب نموذجًا ومقدّم طلب حقيقيًا؛ لا مسار إنشاء آلي دون انتحال مقدّم' where code='request_review';
-update public.au_actions set note='غير جاهز: التقارير تُولَّد عند الطلب في الشاشات ولا يوجد مخزن تقارير معتمد' where code='report';
+update public.au_actions set note='غير جاهز: التقارير تُولَّد عند ��لطلب في الشاشات ولا يوجد مخزن تقارير معتمد' where code='report';
 insert into public.au_actions(code,label,enabled,side_effects,service,risk,needs_human,readiness,note) values
  ('parallel','تنفيذ متوازٍ',true,'none','المحرك','low',false,'ready','2–3 فروع'),
  ('sequence','تنفيذ متسلسل',true,'none','المحرك','low',false,'ready','ترتيب الخطوات')
  on conflict (code) do nothing;
 update public.au_recipients set available=true where code in ('assigner','assignee','owner','principal','vice','counselor','nurse','accountant','hr_officer','staff','requester','handler','organizer','employee','dept_head');
-update public.au_recipients set resolver='غير ��تاح: لا سياق معلم في الأحداث المرتبطة؛ البث لكل المعلمين ممنوع' where code='teacher';
+update public.au_recipients set resolver='غير متاح: لا سياق معلم في الأحداث المرتبطة؛ البث لكل المعلمين ممنوع' where code='teacher';
 update public.au_recipients set resolver='غير متاح: نطاق المشرف عبر supervisor_teachers لا يرتبط بالأحداث الحالية' where code='supervisor';
 update public.au_recipients set resolver='غير متاح: المدير المباشر في الموارد البشرية مسار اعتماد قائم' where code='manager';
 update public.au_recipients set resolver='غير متاح: إشعارات الأسرة تبقى عبر المسارات القائمة' where code='guardian';

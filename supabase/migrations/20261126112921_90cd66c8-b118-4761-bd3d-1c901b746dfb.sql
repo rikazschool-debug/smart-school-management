@@ -233,7 +233,7 @@ AS $f$ declare r record; t text := st->>'type'; tid uuid; n int := 0; k text := 
      on conflict (assigner, client_id) where client_id is not null do nothing returning id into tid;
    if tid is not null then
      perform _adm_log(o.school_id, 'task', tid, 'create', jsonb_build_object('source','automation','kind',t,'rule',ru.id,'version',j.version,'via',r.via));
-     perform _notify(r.user_id, o.school_id, 'admin', case when t='review' then 'طلب مراجعة من الن��ام' else 'تكليف جديد' end, _au_render(st->>'title', ctx, o.event_code), '/app/admin/tasks/'||tid, 'au:'||t||':'||tid);
+     perform _notify(r.user_id, o.school_id, 'admin', case when t='review' then 'طلب مراجعة من النظام' else 'تكليف جديد' end, _au_render(st->>'title', ctx, o.event_code), '/app/admin/tasks/'||tid, 'au:'||t||':'||tid);
    end if;
  end loop;
 end $f$;

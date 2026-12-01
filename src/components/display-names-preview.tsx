@@ -35,7 +35,7 @@ export function DisplayNamesPreview({ org }: { org: string }) {
             <table className="w-full text-sm"><thead className="bg-muted/50"><tr><th className="p-2 text-start">الاسم الرسمي</th><th className="p-2 text-start">الصفة</th><th className="p-2 text-start">المقترح</th><th className="p-2 text-start">الحالة</th></tr></thead>
               <tbody>{q.data.rows.slice(0, 300).map((r) => (
                 <tr key={r.table + r.id} className="border-t"><td className="p-2">{r.full_name}</td><td className="p-2">{T[r.table]}</td><td className="p-2">{r.proposed}</td>
-                  <td className="p-2">{r.conflict ? <span className="text-destructive">متعارض — يُحدد يدو��ًا</span> : <span className="text-success">متاح</span>}</td></tr>
+                  <td className="p-2">{r.conflict ? <span className="text-destructive">متعارض — يُحدد يدويًا</span> : <span className="text-success">متاح</span>}</td></tr>
               ))}</tbody></table>
           </div>
         </div>
