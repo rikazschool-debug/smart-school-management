@@ -202,7 +202,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
         'labels',jsonb_build_object('view','عرض الفعاليات','create','إنشاء فعالية','edit','تعديل الفعالية','publish','النشر والإلغاء والإكمال','attend','تسجيل الحضور','export','الطباعة والتصدير')),
       jsonb_build_object('key','evt_courses','label','الفعاليات — الدورات','parent','school_admin',
         'actions',jsonb_build_array('view','create','edit','publish','link','forms','apps','review','decide','files','attend','export','settings'),'scopes',jsonb_build_array('branch'),
-        'labels',jsonb_build_object('view','عرض الدورات','create','إنشاء دورة','edit','تعديل الدورة','publish','النشر وفتح التسجيل وإغلاقه والإلغاء','link','إدارة رابط التسجيل','forms','تحرير نماذج التسجيل','apps','عرض الطلبات','review','مراجعة الطلبات وطلب الاستكمال','decide','القبول والرفض وإعادة النظر','files','عرض المرفقات','attend','تسجيل الحضور','export','الطباعة والتصدير','settings','الإعدادات وتفويض الموظفين'))))
+        'labels',jsonb_build_object('view','عرض الدورات','create','إنشاء دورة','edit','تعديل الدورة','publish','النشر وفتح التسجيل وإغلاقه والإلغاء','link','إدارة رابط التسجيل','forms','تحرير نماذج التسجيل','apps','عرض الطلبات','review','مراجعة الطلبات ��طلب الاستكمال','decide','القبول والرفض وإعادة النظر','files','عرض المرفقات','attend','تسجيل الحضور','export','الطباعة والتصدير','settings','الإعدادات وتفويض الموظفين'))))
   from (select _perm_catalog_v4() b) x $$;
 revoke all on function public.perm_catalog() from public, anon;
 grant execute on function public.perm_catalog() to authenticated;
@@ -584,7 +584,7 @@ declare i evt_items; r text := _evt_clean(_reason, 1000, 'السبب'); u uuid; 
     if i.kind <> 'course' then raise exception 'التسجيل للدورات فقط'; end if;
     if i.status <> 'published' then raise exception 'انشر الدورة أولًا'; end if;
     if _action = 'open_reg' then
-      if not exists(select 1 from evt_forms where item_id=i.id and version > 0) then raise exception 'انشر نموذج التسجيل أولًا (تبويب إعدادات النموذج)'; end if;
+      if not exists(select 1 from evt_forms where item_id=i.id and version > 0) then raise exception 'انشر نموذج التسجيل أولًا (تبويب إعدادات النموذ��)'; end if;
       update evt_items set reg_open=true,
         public_token=coalesce(public_token, encode(extensions.gen_random_bytes(18),'hex')),
         link_active=case when public_token is null then true else link_active end,
@@ -885,7 +885,7 @@ declare it uuid; before text; begin
   select item_id into it from evt_sessions where id=_session;
   if it is null or not _evt_ok(it, 'attend') then raise exception 'ليست لديك صلاحية تسجيل الحضور' using errcode='42501'; end if;
   if (select status from evt_items where id=it) in ('draft','cancelled','archived') then raise exception 'الحضور للفعاليات المنشورة أو المكتملة'; end if;
-  if _status is not null and _status not in ('present','absent','late','excused') then raise exception 'حالة غير معرو��ة'; end if;
+  if _status is not null and _status not in ('present','absent','late','excused') then raise exception 'حالة غير معروفة'; end if;
   if not exists(select 1 from _evt_roster(it) r where (_app is not null and r.app_id=_app) or (_app is null and _student is not null and r.app_id is null and r.student_id=_student)) then
     raise exception 'المشارك ليس ضمن كشف هذه الفعالية'; end if;
   if _app is not null then

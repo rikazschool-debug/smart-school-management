@@ -358,7 +358,7 @@ declare m au_msgs; begin
   select * into m from au_msgs where id=_id; if m.id is null then raise exception 'not found'; end if;
   if not is_org_owner(m.org_id) then raise exception 'forbidden' using errcode='42501'; end if;
   if m.status <> 'unknown' or _status not in ('accepted','failed') then raise exception 'only an unconfirmed message can be settled after checking the provider'; end if;
-  update au_msgs set status=_status, detail='حُسمت يدويًا بعد التحقق من المزود', updated_at=now() where id=_id;
+  update au_msgs set status=_status, detail='حُسمت يدويًا بعد التحقق من ا��مزود', updated_at=now() where id=_id;
   insert into au_audit(org_id,rule_id,actor,action,details) values (m.org_id,m.rule_id,auth.uid(),'msg_resolve',jsonb_build_object('msg',_id,'status',_status));
 end $$;
 

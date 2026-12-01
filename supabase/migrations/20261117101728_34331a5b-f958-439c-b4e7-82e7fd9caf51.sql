@@ -9,7 +9,7 @@ begin
   if _spec ? 'steps' and jsonb_typeof(_spec->'steps')<>'boolean' then raise exception 'إعداد الخطوات غير صالح'; end if;
   if _spec ? 'print' and jsonb_typeof(_spec->'print')<>'object' then raise exception 'إعدادات الطباعة غير صالحة'; end if;
   for f in select x from jsonb_array_elements(_spec->'sections') s, jsonb_array_elements(s->'fields') x loop
-    if coalesce(f->>'key','')='' or coalesce(btrim(f->>'label'),'')='' then raise exception 'كل حقل يحتاج مفتاحًا وتسم��ة'; end if;
+    if coalesce(f->>'key','')='' or coalesce(btrim(f->>'label'),'')='' then raise exception 'كل حقل يحتاج مفتاحًا وتسمية'; end if;
     if f->>'key' !~ '^[a-z][a-z0-9_]{0,39}$' then raise exception 'مفتاح الحقل «%» يقبل حروفًا لاتينية صغيرة وأرقامًا فقط', f->>'label'; end if;
     if f->>'key' = any(keys) then raise exception 'مفتاح حقل مكرر: %', f->>'key'; end if;
     if f->>'type' not in ('text','textarea','date','datetime','number','select','goals','actions','recs','list','indicators') then raise exception 'نوع حقل غير معروف: %', f->>'type'; end if;
@@ -25,7 +25,7 @@ begin
       end loop;
       if f ? 'level_desc' and (jsonb_typeof(f->'level_desc')<>'object' or exists(select 1 from jsonb_object_keys(f->'level_desc') k where not ((f->'levels') ? k))) then raise exception 'وصف مستوى غير موجود في سلّم «%»', f->>'label'; end if;
     end if;
-    if f ? 'evidence' and (f->>'type'<>'indicators' or f->>'evidence' not in ('required','optional')) then raise exception 'ربط الشاهد بالبند متاح لحقول المؤشرات فقط'; end if;
+    if f ? 'evidence' and (f->>'type'<>'indicators' or f->>'evidence' not in ('required','optional')) then raise exception 'ربط الشاهد بالبند ��تا�� لحقول المؤشرات فقط'; end if;
     if f ? 'private' and jsonb_typeof(f->'private')<>'boolean' then raise exception 'إعداد الخصوصية غير صالح'; end if;
     w := f->'when';
     if w is not null then

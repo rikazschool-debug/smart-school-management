@@ -39,7 +39,7 @@ try {
   const asg = await owner.c.rpc("perm_assign", { _org: org, _user: off.id, _role: offRole, _assign: true, _school_ids: [A], _limit: null, _reason: "تكليف" }); if (asg.error) console.log("assign", asg.error.message);
   // Owner limits
   const selfA = await owner.c.rpc("pc_custody_save_approve", { _org: org, _school: A, _school_ids: [A], _holder: owner.id, _purpose: "عهدة لنفسي", _amount: 100, _due: DUE, _key: crypto.randomUUID() });
-  const selfD = await owner.c.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: [A], _holder: owner.id, _purpose: "عهد�� لنفسي", _amount: 100, _due: DUE, _rev: null, _key: crypto.randomUUID() });
+  const selfD = await owner.c.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: [A], _holder: owner.id, _purpose: "عهدة لنفسي", _amount: 100, _due: DUE, _rev: null, _key: crypto.randomUUID() });
   let selfApr: any = { error: "no draft" };
   if (!selfD.error) {
     const id = (selfD.data as any)?.id ?? selfD.data; const g = (await owner.c.rpc("pc_custody_get", { _id: id })).data as any;

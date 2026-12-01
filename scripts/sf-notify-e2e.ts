@@ -19,7 +19,7 @@ async function user(tag: string) {
   return { c, id: s.data.user!.id };
 }
 const owner = await user("owner"), teacher = await user("teacher"), parent = await user("parent");
-const org = must(await owner.c.rpc("create_organization", { _org_name: `اختبار المالية ${run}`, _school_name: "فرع المالية" }), "org") as string;
+const org = must(await owner.c.rpc("create_organization", { _org_name: `اختبار المالية ${run}`, _school_name: "فرع ��لمالية" }), "org") as string;
 const S = must(await admin.from("schools").select("id").eq("org_id", org).single(), "school")!.id as string;
 must(await admin.from("memberships").insert({ user_id: teacher.id, org_id: org, school_id: S, role: "teacher" }), "membership");
 const Y = must(await owner.c.from("academic_years").insert({ school_id: S, name: "1448/1449", start_date: "2026-08-01", end_date: "2027-07-31", is_current: true }).select("id").single(), "year")!.id;

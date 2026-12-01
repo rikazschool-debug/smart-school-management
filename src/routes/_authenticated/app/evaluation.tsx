@@ -223,7 +223,7 @@ function TeacherFile({ id, onBack }: { id: string; onBack: () => void }) { const
         <section key={v.version} className="mb-4 rounded-lg border bg-card p-3">
           <h4 className="font-semibold">{v.title} {tx("ws25.eval.78")} {v.version}</h4>
           <p className="mb-2 text-sm">{tx("ws25.eval.79")} {fmt(v.avg)} {tx("ws25.eval.80")} {v.n}{v.n < 5 && tx("ws25.eval.81")}</p>
-          <p className="mb-2 text-xs text-muted-foreground">{tx("ws25.eval.82")} {[5, 4, 3, 2, 1].map((s) => `${s}★ ${v.stars[String(s)] ?? 0}`).join(" · ")}</p>
+          <p className="mb-2 text-xs text-muted-foreground">{tx("ws25.eval.82")} {[5, 4, 3, 2, 1].map((s) => `${s}��� ${v.stars[String(s)] ?? 0}`).join(" · ")}</p>
           <table className="w-full text-sm"><tbody>{v.items.map((i) => <tr key={i.code} className="border-t"><td className="py-1.5">{i.text}{i.weight !== 1 && <span className="text-xs text-muted-foreground"> {tx("ws25.eval.83")} {i.weight})</span>}</td><td className="py-1.5">{fmt(i.avg)}</td><td className="py-1.5 text-xs text-muted-foreground">{i.n} {tx("ws25.eval.84")} {i.na} {tx("ws25.eval.85")}</td></tr>)}</tbody></table>
         </section>)))}
       {t === "g" && d.guardian.comments.length > 0 && <section className="rounded-lg border bg-card p-3"><h4 className="mb-2 font-semibold">{tx("ws25.eval.86")}</h4>{d.guardian.comments.map((c, i) => <p key={i} className="border-t py-1.5 text-sm">{c.comment}</p>)}</section>}

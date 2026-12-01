@@ -556,7 +556,7 @@ begin
   if t.status = 'approved' then update pc_custodies set status='disbursed', rev=rev+1, updated_at=now() where id=t.id; end if;
   perform _pc_log(a.org_id, 'custody', a.id, 'carry_out', null, jsonb_build_object('to', t.id, 'amount', _amount, 'move', mid), _reason);
   perform _pc_log(a.org_id, 'custody', t.id, 'carry_in', jsonb_build_object('status', t.status), jsonb_build_object('from', a.id, 'amount', _amount), _reason);
-  perform _pc_notify(a.holder_id, a.school_id, 'رُحّل رصيد إلى عهدتك الجديدة — أكّد الا��تلام', a.ref || ' → ' || t.ref || ' — ' || _amount || ' ريال', 'pc-carry:' || mid);
+  perform _pc_notify(a.holder_id, a.school_id, 'رُحّل رصيد إلى عهدتك الجديدة — أكّد الاستلام', a.ref || ' → ' || t.ref || ' — ' || _amount || ' ريال', 'pc-carry:' || mid);
   return mid;
 end $$;
 
