@@ -333,9 +333,9 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 - اختبار خادمي: scripts/attendance-e2e.ts 78/78. لم يُختبر تشغيل المهمة المجدولة فعليًا في موعدها (مسجّلة ونشطة).
 
 ## A2–A7 (2026-11-02)
-- A2 شاشة /app/attendance-scan: قارئ (Enter، تركيز ثابت، منع تكرار 4ث، الرمز مخفي)، كاميرا (BarcodeDetector code_128 وإ��ا ZXing، خلفية/اختيار، إطار، إضاءة عند الدعم فقط، إيقاف عند المغادرة/إخفاء الصفحة، رسائل الإذن/عدم وجود كاميرا/ضعف القراءة)، وقت الخادم server_now، حالة الاتصال.
+- A2 شاشة /app/attendance-scan: قارئ (Enter، تركيز ثابت، منع تكرار 4ث، الرمز مخفي)، كاميرا (BarcodeDetector code_128 وإلا ZXing، خلفية/اختيار، إطار، إضاءة عند الدعم فقط، إيقاف عند المغادرة/إخفاء الصفحة، رسائل الإذن/عدم وجود كاميرا/ضعف القراءة)، وقت الخادم server_now، حالة الاتصال.
 - A3/A4 تفويض لمرة واحدة داخل الطلب (submit_pickup_request/update_pickup_delegate/decide_delegate/pickup_arrived(_id,_id_last4)/handover)؛ أعمدة الجوال وآخر 4 أرقام الهوية محجوبة عن القراءة المباشرة.
-- A7 مرفق الاستئذان (create/remove_pickup_file، يقرؤه الطالب والمعتمد فقط) ومقارنة الفروع attendance_compare (مالك فقط، XLSX/PDF).
+- A7 م��فق الاستئذان (create/remove_pickup_file، يقرؤه الطالب والمعتمد فقط) ومقارنة الفروع attendance_compare (مالك فقط، XLSX/PDF).
 - خادم: attendance-e2e 96/96. متصفح (محاكاة): 15/15 — القارئ بالكتابة، الكاميرا بجهاز وهمي (تشغيل/إيقاف/رفض إذن)، التفويض من ولي الأمر حتى تحقق الأمن.
 - غير مختبر ميدانيًا: قارئ باركود حقيقي، قراءة بطاقة مطبوعة بكاميرا هاتف حقيقي، الإضاءة.
 - rls-e2e: 4 حالات جدول تفشل لأن الاختبار يستخدم تاريخ سريان ثابتًا (2026-11-01) أصبح ماضيًا — لا علاقة لها بالحضور.
@@ -796,7 +796,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - Nov 8 (cont.): edit-window setting, manager exception sheet, late arrival/exit events, later-teacher report, guardian «الحضور» tab (today + 30 days), live refresh topics la/att-day. lesson-att-e2e 39/39, live-signals-e2e 11/11, lesson-att-journey (teacher 390px + principal desktop) passed. Not yet: Excel/PDF match check, guardian tab browser check, B4.8 acceptance items.
 
 ## 2026-11-08 — B4.4/B4.7 daily attendance: screen ↔ Excel/PDF match
-- Fix: records export labelled class-sheet rows «مراجعة» and left «دخل المدرسة ��لم يحضر الفصل» blank; today board had no tile for it. Now one row builder (recordRow) feeds screen and files; attendance_board adds in_school_absent + recorded.
+- Fix: records export labelled class-sheet rows «مراجعة» and left «دخل المدرسة ولم يحضر الفصل» blank; today board had no tile for it. Now one row builder (recordRow) feeds screen and files; attendance_board adds in_school_absent + recorded.
 - Evidence: lesson-att-e2e 40/40 (19e2 list = board counts); vitest attendance.test.ts 3/3; browser (vice principal 1280px): 3 screen rows = 3 Excel rows, statuses/sources identical; guardian 390px: own child shows today status incl. «بانتظار تحقق المدرسة», unlinked child refused. att-browser-fixture fixed (teachers via service role) and torn down.
 
 ## 2026-11-08 — B4.8 acceptance closure (staging)
@@ -984,7 +984,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - 2026-11-11 — read-only block investigation (prompt-331; no bot starts, messages or status writes): WATI event 6af444d258770675dd49e40e at 10:34:58.861Z identifies flow «اختيار الفرع», trigger_source API; block event 6af444d3b57c168edcb08d9e at 10:34:59.390Z has detailed_event_description {type:8, actor:Bot, status:blocked}, without flow/step/rule/request identity; end event 6af444d3b57c168edcb08da4 at 10:34:59.480Z identifies that flow, trigger_source API. The previous diagnostic scripts/logs show status solved (200) at 10:34:29, status open (200) before the successful legacy start, and status open (200) afterwards, producing unblock event 6af444e6c21639736df18345 at 10:35:18.374Z. No direct block request appears in those scripts/logs; opening by API is itself labelled actor Bot, so that label cannot distinguish automation from API actions. The documented chatbot list returns only id/name/created, not flow nodes or automation-rule provenance: exact block origin remains unverified. Fresh WATI query at 10:44:28.321Z reports status open and session_state open; latest block-state event is unblocked, contact_status valid and allow_broadcast true. No additional unblock needed or performed. Prior claim of a confirmed blocking flow step is withdrawn; inspect WATI flow execution/automation audit before modifying flow settings or any new test.
 
 ## 2026-11-11 — WhatsApp bot repeat guard clarity
-- Report: «شُغّل بوت على هذه المحادث�� قبل أقل من 5 دقائق» when trying Welcome. Cause (wa_actions): «شرح الخدمة» was accepted on the test chat at 13:37 Riyadh; the 5-minute bot guard worked as designed.
+- Report: «شُغّل بوت على هذه المحادثة قبل أقل من 5 دقائق» when trying Welcome. Cause (wa_actions): «شرح الخدمة» was accepted on the test chat at 13:37 Riyadh; the 5-minute bot guard worked as designed.
 - wa_act_caps now returns recent_bot (label, at, until, by); BotDialog shows it and disables confirm until the window passes; wa_act_begin error names the bot, its time and the allowed time. Sync timeout note shown in Arabic.
 
 ## 2026-11-11 — Workspace permission tree and student placement (prompt-332)
@@ -1220,7 +1220,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - prompt-478: عمود المرحلة للموظف بلا إسناد تدريسي يعرض «جميع مراحل الفرع» (أو اسم المرحلة الوحيدة) بدل سرد كل المراحل؛ staff_extra فقط، دون تغيير صلاحيات. منفّذ دون اختبار متصفح.
 - prompt-479: الكادر — حُذف عمود «المسمى الوظيفي» (يُكتفى بمسمى الإسناد، والفلتر صار على الإسناد)، نُقلت الهوية بعد الرقم الوظيفي في الجدول والتصدير، والمرحلة للإداري تُستنتج من مرحلة الفرع المذكورة في مسمى الإسناد (staff_extra + _stage_key) وإلا «جميع مراحل الفرع». مطابقة المسمى مختبرة بـSQL؛ الواجهة دون اختبار متصفح.
 - prompt-480: حُذف عمود «التصنيف» وفلتره من قائمة الكادر والتصدير (عرض فقط؛ بيانات الموارد البشرية لم تتغير).
-- prompt-483: تتبع طباعة الخريطة تصنيف الغرف المختار. أُضيفت الوسوم وفلترها وإجراءات المحددين، وأُزيل تبويب سجلات المعلمين من دليل الكادر دون حذف سجلات أو توسيع وصول بقية الأدوار. طُبّق ترحيلان على قاعدة الاختبار؛ اجتازت الاختبارات ذات الصلة وفحوص PostgreSQL المحلية على بيانات اصطناعية، ولم تُتحقق رحلة متصفح بحساب مسجّل. لا نشر.
+- prompt-483: تتبع طباعة الخريطة تصنيف الغرف المختار. أُضيفت الوسوم وفلترها وإجراءات المحددين، وأُزيل تبويب سجلات المعلمين من دليل ��لكادر دون حذف سجلات أو توسيع وصول بقية الأدوار. طُبّق ترحيلان على قاعدة الاختبار؛ اجتازت الاختبارات ذات الصلة وفحوص PostgreSQL المحلية على بيانات اصطناعية، ولم تُتحقق رحلة متصفح بحساب مسجّل. لا نشر.
 - prompt-484: تحديث قراءات الإسناد بعد الحفظ من الكادر أو الملف الوظيفي، وعدم إعادة إرسال الإسناد عند تعديل بيانات أخرى. التصنيف يبقى من الربط بسجل معلم في الفرع، وليس من المسمى أو الإسناد. لا ترحيل أو نشر.
 - prompt-485: إزالة عمود النوع من جدول الكادر والطباعة والتصدير مع إبقاء الفلتر والإحصاءات وقاعدة التصنيف دون تغيير.
 - prompt-486: إخفاء التصنيف والوظيفة الخاصة بالتعيين في ملف الموارد البشرية وتسمية «الفرع» في الملف ونموذج التعيين والطباعة. المسمى الوظيفي العام والبيانات المحفوظة والصلاحيات لم تتغير. اجتاز 20 اختبارًا؛ التحقق بحساب مسجّل غير متاح، ولا نشر.
@@ -1306,7 +1306,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - Evidence: scripts/sf-notify-e2e.ts 14/14 PASS. Code-read only (not run): discount/sibling, transport and adjustment notices, auto-creation failure. Not verified: signed-in screen appearance. No WhatsApp/SMS.
 
 ## Finance phase 6 — section reorganisation, academic years, previous balances (Nov 24 2026, test DB)
-- «المالية والمحاسبة»: tabs «العهد والمشتريات» (default) / «حسابات الطلاب»; grouped sub-menu; one academic-year selector drives dashboard, accounts, collection, statements, arrears, buses, pending, bulk setup.
+- «المالية والمحاسبة»: tabs «العهد والم��تريات» (default) / «حسابات الطلاب»; grouped sub-menu; one academic-year selector drives dashboard, accounts, collection, statements, arrears, buses, pending, bulk setup.
 - Previous balances: owner-only preview → approved carry (sf_carry_runs/sf_carries) pointing to the original obligation; idempotent retry; no new debt; original due date kept; credit use/refund owner-only (sf_credit_moves), not counted as cash. Receipts name the original year.
 - Guardian «الرصيد المالي» box, child finance tab and Sanad now read the same sf_* source (old fin_student_accounts mirror kept only as the Wafeq panel when linked). Fixed sibling-discount total (dashboard/family used a kind that never exists).
 - Evidence: scripts/sf-carry-e2e.ts 19/19, sf-notify-e2e 14/14, vitest finance 26/26 + statement 3/3, typecheck OK; owner screens opened in browser (dashboard, accounts, carry page, procurement tab). Not verified: guardian and accountant screens signed-in, PDF/Excel files opened, main system dashboard KPIs, detailed reports catalogue.
@@ -1385,7 +1385,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## Nov 26 2026 — مركز الأتمتة: المرحلة السادسة (اختبار فقط)
 - صلاحيات au_view/au_manage/au_control في الشجرة دون منح تلقائي؛ تفويضات au_delegations محددة النطاق والمدة؛ دورة تحقق ← محاكاة ← إرسال ← مراجعة ← اعتماد ← تفعيل؛ خطورة على الخادم؛ إعادة تحقق عند كل تنفيذ.
-- الأدلة: automation-phase6-e2e 82/82؛ automation 30/30، registry 40/40، phase4 105/105، phase4b 67/67، phase5 50/50، admin 51/51، perm-catalog 9/9، perm6 20/20، perm7 20/20؛ اختبارات الواجهة 25/25؛ جولة متصفح بثلاثة أدوار. ا��تقرير: docs/automation-center-phase6.md.
+- الأدلة: automation-phase6-e2e 82/82؛ automation 30/30، registry 40/40، phase4 105/105، phase4b 67/67، phase5 50/50، admin 51/51، perm-catalog 9/9، perm6 20/20، perm7 20/20؛ اختبارات الواجهة 25/25؛ جولة متصفح بثلاثة أدوار. التقرير: docs/automation-center-phase6.md.
 
 ## 2026-11-26 — مركز الأتمتة: توسعة المنصة التشغيلية — المرحلة A (مراجعة وخطة)
 - الحالة: منفّذ (تحليل فقط) — لا تعديل على المحرك أو المصمم أو قاعدة البيانات أو الوظائف المجدولة؛ لا قواعد مفعّلة؛ لا إرسال.
@@ -1455,7 +1455,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - أدلة محلية قبل الدمج: 90 فحص حراسة (81 ناجحًا و9 اختبارات Docker مستقلة)، والاختبارات التسعة نجحت منفصلة؛ 831 اختبار تطبيق ناجح و8 متخطاة، TypeScript ناجح، بناء VPS وتشغيله المعزول وبناء Lovable ناجحة؛ الجسر 55/55، عقد الحركات 57/57، وWordPress 14/14 معزولة.
 - مقارنة قراءة فقط: بنية السحابة وامتيازاتها تطابق إعادة بنائها (11,701 كائن و17,884 امتيازًا). نسخة VPS المحدثة تطابق إعادة بنائه المستقلة (11,703 كائنات و16,098 امتيازًا) مع إبقاء تضييق صلاحيات الإنتاج وفروق MCP المعتمدة. إصلاحا السجل المكافئان لا يفرضان ترحيلة جديدة على السحابة؛ أي فرق غير مثبت يُوقف الفحص.
 - نسخة حديثة استُعيدت في حاوية معزولة قبل تجربة الترحيلات: حُفظت بيانات 445 جدولًا أصليًا من public/auth/storage؛ التغيير الوحيد في السجلات الموجودة كان تحديث قوالب منح الأدوار العامة المقصود، دون بيانات المستخدمين. حُفظ سجل الترحيلات السابق والمهام الاثنتا عشرة، وأضيفت جدولة الرسوم المعلنة فقط. جُرّبت استعادة بيانات القاعدة وبيانات Storage الوصفية، وليست ملفات Storage الثنائية.
-- هذه الأدلة لا تعني نشر الإصدار؛ الدمج وفحص main الناجح واعتماد manifest ��لمحدد ومشغّل النشر المحمي تظل مطلوبة. لا إرسال فعلي أو OTP أو مكالمات أو تشغيل أجهزة في هذه المراجعة.
+- هذه الأدلة لا تعني نشر الإصدار؛ الدمج وفحص main الناجح واعتماد manifest المحدد ومشغّل النشر المحمي تظل مطلوبة. لا إرسال فعلي أو OTP أو مكالمات أو تشغيل أجهزة في هذه المراجعة.
 
 ## 2026-11-28 — تنظيف قاعدة الاختبار rikaz2027 (موافقة مدير النظام)
 - نسخة احتياطية قبل الحذف: بيانات public 474 جدولًا/66,307 صفًا، استعادة معزولة كاملة مع 834 علاقة (VERIFIED)؛ 893 حساب دخول عبر واجهة إدارة Auth (بلا كلمات مرور)؛ 354 ملفًا من 4 حاويات، md5 مطابق 354/354 (scripts/backup-auth-storage.ts). الأرشيف خاص في ملفات المشروع.

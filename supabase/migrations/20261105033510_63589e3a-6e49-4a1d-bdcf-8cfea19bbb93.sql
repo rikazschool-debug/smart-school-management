@@ -270,7 +270,7 @@ begin
   end if;
   if c.in_force is not null then
     if eff < (select effective_from from hr_contract_versions where contract_id=c.id and version=c.in_force) then raise exception 'تاريخ السريان قبل الإصدار الساري'; end if;
-    if (d->>'start_date')::date <> c.start_date then raise exception 'لا تُغيَّر بداية عقد ��ار��؛ استخدم التجديد'; end if;
+    if (d->>'start_date')::date <> c.start_date then raise exception 'لا تُغيَّر بداية عقد ساري؛ استخدم التجديد'; end if;
   end if;
   update hr_contract_versions set data=d, effective_from=eff, updated_by=auth.uid(), reason=coalesce(nullif(btrim(coalesce(_reason,'')),''),reason) where id=v.id;
   if c.in_force is null then update hr_contracts set start_date=(d->>'start_date')::date, end_date=nullif(d->>'end_date','')::date where id=c.id; end if;
@@ -282,7 +282,7 @@ create or replace function public.hr_contract_issue(_id uuid, _version int, _rea
 language plpgsql security definer set search_path=public as $$
 declare c hr_contracts; v hr_contract_versions; e hr_employees; ed date; sd date;
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception '��لزم تسجيل الدخول'; end if;
   select * into c from hr_contracts where id=_id for update;
   if not found or not _hr_c_ok(c.id,'approve') then raise exception 'غير موجود أو غير مصرح'; end if;
   select * into e from hr_employees where id=c.employee_id;

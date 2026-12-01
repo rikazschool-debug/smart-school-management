@@ -348,7 +348,7 @@ begin
     perform _ad_ev(_id,'decide',coalesce(reason,_p->>'note'),jsonb_build_object('status',a.status),jsonb_build_object('status',_p->>'decision'),_key);
   elsif _action='reopen' then
     if not (a.status = any(closed)) then raise exception 'الطلب مفتوح'; end if;
-    if reason is null then raise exception 'سبب إعادة الفتح ��طلوب'; end if;
+    if reason is null then raise exception 'سبب إعادة الفتح مطلوب'; end if;
     if a.status in ('accepted','rejected') and not _ad_ok(me,a.school_id,'decide') then raise exception 'إعادة فتح طلب له قرار تحتاج صلاحية القرار' using errcode='42501'; end if;
     update ad_applications set status='following', decision=null, decided_by=null, decided_at=null where id=_id;
     perform _ad_ev(_id,'reopen',reason,jsonb_build_object('status',a.status,'decision_note',a.decision_note),jsonb_build_object('status','following'),_key);

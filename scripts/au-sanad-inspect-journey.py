@@ -16,7 +16,7 @@ async def main():
         try:
             await sign_in(p, B, F["owner"], F["pw"], "/app/automation?tab=templates")
             box = p.get_by_role("region", name="سند: مراجعة قاعدة موجودة")
-            pick = box.get_by_label("القاعدة التي يراج��ها سند")
+            pick = box.get_by_label("القاعدة التي يراجعها سند")
             await expect(pick.locator("option", has_text="صيانة قبل تجديد الشهادات")).to_have_count(1)
             await pick.select_option(F["rule"]); print("check 1 ok: saved rule listed and selected")
             await box.get_by_role("button", name="شرح القاعدة").click()

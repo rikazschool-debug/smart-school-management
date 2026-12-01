@@ -107,7 +107,7 @@ const noReason = await owner.c.rpc("sf_reprice_apply", { _price: price, _mode: "
 check("reprice needs a reason", !!noReason.error, noReason.data);
 const tre = await teacher.c.rpc("sf_reprice_apply", { _price: price, _mode: "selected", _students: [P], _reason: "تجربة" });
 check("teacher cannot reprice", !!tre.error, tre.data);
-const ap: any = must(await owner.c.rpc("sf_reprice_apply", { _price: price, _mode: "selected", _students: [P], _reason: "ت��ديل معتمد" }), "reprice apply");
+const ap: any = must(await owner.c.rpc("sf_reprice_apply", { _price: price, _mode: "selected", _students: [P], _reason: "تعديل معتمد" }), "reprice apply");
 f = must(await owner.c.rpc("sf_get", { _student: P, _year: Y }), "get5");
 const t1 = f.obligations.find((o: any) => o.kind === "tuition" && o.term === 1);
 check("selected reprice moves term 1 to 6000, payment kept, remaining 4000", ap.updated === 1 && Number(t1.amount) === 6000 && Number(t1.balance.recorded) === 2000 && Number(t1.balance.remaining) === 4000, t1);

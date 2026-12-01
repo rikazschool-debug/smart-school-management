@@ -961,7 +961,7 @@ const ar: Dict = {
   "ws26.health_health_file.943": "· بواسطة",
   "ws26.health_health_file.944": "المدرسة",
   "ws26.health_health_file.945": "أدخله ولي الأمر",
-  "ws26.health_health_file.946": "أدخلته المدرسة",
+  "ws26.health_health_file.946": "أدخلت�� المدرسة",
   "ws26.health_health_file.947": "الأمراض والحالات الصحية",
   "ws26.health_health_file.948": "إضافة",
   "ws26.health_health_file.949": "اسم الحالة",
