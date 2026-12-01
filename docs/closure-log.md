@@ -156,7 +156,7 @@ Updated: 2026-11-01.
 | Cancel substitution | principal | rls-e2e | before: student + guardian see "بديل:", substitute sees "حصص التغطية", vice sees it on التبديل والبدلاء, other-section student unaffected; principal cancels with reason → gone from all five, cancel notification with reason for student/guardian/substitute/teacher | done |
 | Guardian with 2 children | guardian | rls-e2e | two children in sections أ and ب: both on home, both classrooms listed, schedule filter per child halves the lessons, each classroom shows only its own post | done (family chats per child: covered in comm-e2e) |
 | Supervisor | supervisor | rls-e2e (5 new checks) | unassigned → empty schedule; principal assigns in إعداد اليوم الدراسي → teacher's lessons + classes visible; removes → empty again; direct classroom URL / API / file path denied while unassigned | done — **bug fixed**: supervisors previously read the whole school (students, posts, files, slots); now limited to assigned teachers, read-only (no comments) |
-| Class files open/download, expired link | student, guardian, outsider | rls-e2e | student signs + downloads (PDF bytes); 1-second link fetched after 3.5 s → 400 expired; other-section file path denied; guardian opens both children's files; other-section student: classroom URL "غير موجود أو ليس ضمن صلاحياتك", sign + download denied | done |
+| Class files open/download, expired link | student, guardian, outsider | rls-e2e | student signs + downloads (PDF bytes); 1-second link fetched after 3.5 s → 400 expired; other-section file path denied; guardian opens both children's files; other-section student: classroom URL "غير موجود أو ليس ضمن صلا��يا��ك", sign + download denied | done |
 
 ## Communication / class groups
 
@@ -317,7 +317,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 
 ## P12 جولة 4 — PDF مباشر، الصيغ، تمديد للجميع — 2026-11-01
 - PDF: زر «تنزيل PDF» ينتج ملفًا مباشرًا دون نوافذ منبثقة (تخطيط HTML بخط Cairo يُرسم صورًا عبر html-to-image ويُجمع بـjsPDF). «طباعة» خيار منفصل. اختُبر: ملف صالح (%PDF)، صفحتان لـ70 سجلًا، رأس الجدول متكرر، «صفحة 2 من 2»، عربية متصلة، التفاف الأسماء الطويلة، اتجاه أفقي تلقائي لأكثر من 6 أعمدة، ملف واضح عند عدم وجود نتائج (والزر معطل حينها في القائمة). على الهاتف: ملف صالح. حد: النص في PDF صورة غير قابلة للتحديد/البحث.
-- الاستيراد: تُكتشف خلايا الصيغ (بقيمة مخبأة أو بدونها، sheetStubs) وتُرفض برسالة السطر والعمود؛ لا تنفيذ صيغ أو ماكرو؛ القالب بتنسيق نص لحفظ الأصفار الأولى؛ تجاهل الصفوف الفارغة المنسقة في القالب. اختُبر في المتصفح (صيغ�� → رفض «السطر 2، عمود الاسم الكامل»، 70 هوية بأصفار أولى حُفظت).
+- الاستيراد: تُكتشف خلايا الصيغ (بقيمة مخبأة أو بدونها، sheetStubs) وتُرفض برسالة السطر والعمود؛ لا تنفيذ صيغ أو ماكرو؛ القالب بتنسيق نص لحفظ الأصفار الأولى؛ تجاهل الصفوف الفارغة المنسقة في القالب. اختُبر في المتصفح (صيغة → رفض «السطر 2، عمود الاسم الكامل»، 70 هوية بأصفار أولى حُفظت).
 - التصدير XLSX: خلايا نصية صريحة (t=s) لا صيغ؛ «=...» يبقى نصًا، الأصفار الأولى محفوظة، الأرقام أرقام؛ أُلغي إلحاق «'» الذي كان يغيّر القيمة. اختُبر بفتح الملف (openpyxl) وباختبارات وحدة 10/10 (المجموع 24/24).
 - «تمديد للجميع» من الواجهة: الموعد تغيّر للجميع، المحاولات السابقة احتفظت بموعدها المطبق، أُرسلت إشعارات، وظهر في سجل الواجب (4/4).
 
@@ -769,7 +769,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - مسودة لكل حصة في يومها (الكل حاضر) → المعلم يحدد الغائب/المتأخر/بعذر → يعتمد. البديل في يومه هو من يرصد، والمعلم الغائب لا يعدّل.
 - التعديل بعد الاعتماد خلال 7 أيام بسبب إلزامي، ويُسجّل من/إلى والمنفّذ والوقت.
 - الإدارة (مالك/مدير/وكيل/شؤون الطلاب) ترى حالة كل حصص اليوم؛ ولي الأمر يرى سجل ابنه فقط.
-- lesson-att-e2e 26/26؛ رحلة المت��فح: معلم على 390px (رصد، اعتماد، تعديل بسبب، السجل) ومدير على الكمبيوتر — بلا أخطاء. Vitest roles 29/29.
+- lesson-att-e2e 26/26؛ رحلة المتصفح: معلم على 390px (رصد، اعتماد، تعديل بسبب، السجل) ومدير على الكمبيوتر — بلا أخطاء. Vitest roles 29/29.
 
 ## B3.10 — التحديث الفوري (prompt-184)
 - live_signals: إشارة «تغيّر شيء» بلا محتوى للطلبات والقرارات وطلبات الاستلام والإشعارات؛ الشاشات تعيد التحميل بصلاحياتها المعتادة.
@@ -878,7 +878,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 
 ## 2026-11-08 — إغلاق B7
 - الاستيراد من الشاشة: طلاب/معلمون/أولياء أمور (accounts-templates-journey 17/17 مع قالب قديم وإعادة استيراد)، موظفون (hr-import-journey 22/22).
-- البطاقة الجانبية وتعدد الصفات: people-cards-journey 17/17. المحاد��ات الجديدة: chat-extras-journey 14/14 (ميكروفون وهمي في المتصفح). زر «إرسال» الرئيسي يرسل التسجيل المعاين أيضًا.
+- البطاقة الجانبية وتعدد الصفات: people-cards-journey 17/17. المحادثات الجديدة: chat-extras-journey 14/14 (ميكروفون وهمي في المتصفح). زر «إرسال» الرئيسي يرسل التسجيل المعاين أيضًا.
 
 ## 2026-11-08 — HR: add employee with new login
 - hr-login-e2e 17/17. Browser (demo owner, desktop 1280 + phone 390): form, role list, confirm step, conflict shown for سالم الدوسري (mobile already used by demo teacher); nothing created.
@@ -1087,7 +1087,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## 2026-11-15 — Report builder: more report types (prompt-390)
 - Report types are grouped by section (الطلاب، الحضور والغياب، المعلمون والجدول، الشؤون التعليمية، التواصل، إدارة المدرسة، الموارد والخدمات).
-- New: إشغال الشعب، المفوّضون بالاستلام، طلبات أولياء الأمور، طلبات القبول (ad_list)، تصحيح الحضور، الاستئذان والاستلام، حركة البوابة، غياب المعلمين، حصص الانتظار، إسناد المواد، الزيارات الصفية (cv_list)، تسليمات الواجبات، منشورات الفصول، التعاميم، التكليفات والطلبات الإدارية (adm_*_list)، صيانة المدارس/الباصات (mt_list)، المشتريات والعهد (pc_request_list)، تذاكر الدعم (support_list).
+- New: إشغال الشعب، المفوّضون بالاستلام، طلبات أولياء الأمور، طلبات القبول (ad_list)، تصحيح الحضور، الاستئذان والاستلام، حركة البوابة، غياب المعلمين، حصص الانتظار، إسناد المواد، الزيارات الصفية (cv_list)، تسليمات الواجبات، منشورات الفصول، التعاميم، التكليفات والطلبات الإدارية (adm_*_list)، صيانة ��لمدارس/الباصات (mt_list)، المشتريات والعهد (pc_request_list)، تذاكر الدعم (support_list).
 - Protected sections are read only through their own list RPCs, so each person sees only what that section already allows; a refusal shows «لا تملك صلاحية عرض بيانات هذا القسم». No new SQL.
 - Evidence: typecheck clean; report-builder tests 3/3; all direct selects validated against the test DB. Not covered yet: health, HR.
 
@@ -1236,7 +1236,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 - prompt-492: «إسناد سريع» tab removed from the duties page (stored adm_duty_quick rows kept, no UI).
 
-- prompt-493: ترتيب أعمدة سجل الكادر من اليمين إلى اليسار، وإضافة مؤشر «أخرى» للخدمات المساندة والفئات غير المطابقة، وخمسة فلاتر متعددة الاختيار بدل محددات العرض القديمة. لا تغييرات في البيانات أو الحسابات أو الصلاحيات، ولا نشر.
+- prompt-493: ترتيب أعمدة سجل الكادر من الي��ين إلى اليسار، وإضافة مؤشر «أخرى» للخدمات المساندة والفئات غير المطابقة، وخمسة فلاتر متعددة الاختيار بدل محددات العرض القديمة. لا تغييرات في البيانات أو الحسابات أو الصلاحيات، ولا نشر.
 
 - prompt-494: قوائم نوع الوثيقة والخدمة واتجاه عربي، مع إبقاء الأنواع المحفوظة والمرفقات وحقول الشراكة والبيانات الاختيارية دون تغيير قاعدة البيانات أو صلاحياتها. لم يُنشر التحديث ولم يُتحقق من الحفظ والرفع بحساب مسجّل.
 
@@ -1503,7 +1503,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - عُزلت سبع عمليات تنظيف مجموعات اختبار سحابية عن مسار VPS صراحةً في `cloud-data-operations.json`. الملفات الأصلية لم تتغير؛ بصمة المصدر ونوع العملية مثبتان في manifest، وإعادة البناء المعزولة تسجل مكانها بفحص عديم الأثر، ولا تنفذ حذفًا أو تعطيل حراس. تدقيق السحابة يشترط وجود كل عملية في سجلها بالمصدر نفسه. الاختبارات ترفض تغيير المصدر أو إعادة إدخال العملية إلى سجل VPS أو إدخال أثر في ملف QA.
 - استُبدل ملف `20261129094500` غير المطبق في القاعدتين بملف `20261130101938` المطابق لمحتواه في commit جديد من Lovable. تحقق مستقل للقراءة من السحابة: النسخة الجديدة واحدة، القديمة صفر، مقطع HR حاضر؛ anon ممنوع وauthenticated/service_role يحتفظان بالتنفيذ. لا حسابات حقيقية أو OTP للاختبار.
 - تصحيح نموذج المقرر متعدد الشعب: قيمة السنة مرتبطة بخيارات المدرسة الحالية، ومع غياب العام الحالي يظهر اختيار صريح؛ اختيار سنة قيد التجهيز لا يعتمدها أو يغيّر القاعدة. أضيفت أربع حالات تحقق للسنة الحالية، والقيد التجهيزي، والاختيار الصريح، وتغيير المدرسة. وضع «مدرسة الاختبار» الحالي قُرئ دون تعديل: سنة حالية واحدة وبها شعبة.
-- فحوص الحراسة الأولية: 112 فحصًا، 102 ناجحًا و10 Docker مؤجلة إلى فحوص GitHub الكاملة، بينها استعادة فعلية لامتياز العامل بدور بلا تسجيل دخول أو كلمة مرور. بناء البيئتين واستعادة النسخة وت��ربة الترحيلات ومقارنة البنية وفحص main تظل متطلبات قبل النشر؛ هذه الفقرة لا تدّعي نشرًا أو فحص رحلة مسجل دخول فعلية.
+- فحوص الحراسة الأولية: 112 فحصًا، 102 ناجحًا و10 Docker مؤجلة إلى فحوص GitHub الكاملة، بينها استعادة فعلية لامتياز العامل بدور بلا تسجيل دخول أو كلمة مرور. بناء البيئتين واستعادة النسخة وتجربة الترحيلات ومقارنة البنية وفحص main تظل متطلبات قبل النشر؛ هذه الفقرة لا تدّعي نشرًا أو فحص رحلة مسجل دخول فعلية.
 
 ## 2026-12-01 — موجز 579
 اختبار فقط: حماية الكتابة 14/14، انتقال الأعوام 27/27، النقل 11/11، المالية بعد النقل 9/9، الترقية 12/12، RLS 96/96، sf-years 14/14. المتصفح أثبت 600/3600 ثم 1000/4000 وExcel؛ رحلة الفصل بعد النقل ورحلة المحاسب لم تغلقا. التقرير المفصل docs/workspace-579-results.md؛ لا قبول كامل ولا نشر.

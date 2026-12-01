@@ -23,7 +23,7 @@ try {
   const y1 = (await oc.from("academic_years").insert({ school_id: S, name: "1448", start_date: "2026-08-01", end_date: "2027-06-30" }).select("id").single()).data!.id;
   await oc.from("terms").insert({ school_id: S, year_id: y1, name: "الفصل الدراسي الأول", start_date: "2026-08-01", end_date: "2027-01-15" });
   const d1 = await oc.from("academic_years").delete().eq("id", y1).select("id");
-  check("1 year with linked data cannot be deleted (even by the owner)", !!d1.error && /��رتبط/.test(d1.error.message), d1);
+  check("1 year with linked data cannot be deleted (even by the owner)", !!d1.error && /مرتبط/.test(d1.error.message), d1);
   const y2 = (await oc.from("academic_years").insert({ school_id: S, name: "1449", start_date: "2027-08-01", end_date: "2028-06-30" }).select("id").single()).data!.id;
   const d2 = await oc.from("academic_years").delete().eq("id", y2).select("id");
   check("2 empty year can be deleted by the owner", !d2.error && d2.data?.length === 1, d2.error);

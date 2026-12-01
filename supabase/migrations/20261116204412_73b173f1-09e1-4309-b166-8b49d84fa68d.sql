@@ -6,7 +6,7 @@ alter function private._sv_spec_ok(jsonb) set search_path = public;
 with src as (select
   '{"type":"official","issuer":"وزارة التعليم","title":"النموذج الإشرافي في ضوء تمكين المدرسة","version":"الإصدار الثاني 1446هـ","url":"https://www.moe.gov.sa/media/uploads/93/93360b271632bd063826c5f17390a2e8ed522f89897b200fae1a6210523cbc51.pdf","checked_on":"2026-11-16","limits":"استُخدم اسم الاستمارة ومجالاتها من الوثيقة؛ حقولها التفصيلية داخلية مقترحة. لم يُتحقق من وجود إصدار أحدث."}'::jsonb off,
   '{"type":"internal","note":"نموذج داخلي مقترح — لا يستند إلى وثيقة رسمية متحقق منها"}'::jsonb intl),
-lv as (select '["يحتاج دعمًا","في طور النمو","متمكن","ممارسة متقدمة"]'::jsonb l),
+lv as (select '["يحتاج دعمًا","في طور ا��نمو","متمكن","ممارسة متقدمة"]'::jsonb l),
 d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (values
 ('improvement_plan','خطة التحسين الإشرافية','تخطيط تحسين مجال من مجالات الممارسات الإشرافية في الفرع','plan',true,
  '{"create":["supervisor","principal"],"approve":"principal","autofill":["الفرع","المعد","التاريخ"],"sections":[
@@ -54,7 +54,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
   {"title":"الأنشطة","fields":[{"key":"actions","label":"الأنشطة","type":"actions","required":true},{"key":"review_date","label":"موعد المراجعة","type":"date"}]}]}',
  '{"create":"المشرف مع المعلم","approve":"المدير","view":"المعلم","export":"المدير"}',
  'مرتبطة باحتياج واحد على الأقل','خطة تطوير'),
-('program','البرنامج والحضور','تعريف برنامج أو نشاط تطوير؛ تسجيل الحضور والساعات يُشغَّل في ا��مرحلة الرابعة','program',true,
+('program','البرنامج والحضور','تعريف برنامج أو نشاط تطوير؛ تسجيل الحضور والساعات يُشغَّل في المرحلة الرابعة','program',true,
  '{"create":["supervisor","principal"],"approve":"principal","sections":[
   {"title":"البرنامج","fields":[{"key":"title","label":"عنوان البرنامج","type":"text","required":true},{"key":"kind","label":"النوع","type":"select","required":true,"options":["ورشة","درس تطبيقي","تبادل زيارات","دورة","مجتمع تعلم"]},{"key":"starts","label":"التاريخ","type":"date","required":true},{"key":"hours","label":"الساعات المخططة","type":"number","required":true},{"key":"target","label":"الفئة المستهدفة والاحتياج","type":"textarea","required":true},{"key":"trainer","label":"المدرب أو المقدم","type":"text"}]}]}',
  '{"create":"المشرف أو المدير","approve":"المدير، أو المالك أو مفوّض مستقل إن كان الكاتب هو المدير","view":"الحضور والموارد البشرية (المرحلة 4)","export":"المدير"}',

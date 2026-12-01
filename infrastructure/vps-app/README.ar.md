@@ -28,7 +28,7 @@
 - integrations.env.example وsupabase-wati-hook.override.yml.example: إعدادات مستقلة لخدمات VPS وAuth SMS الخاص؛ لا تُطبّق آليًا ولا تحتوي مفاتيح.
 - message-worker.py ووحدتا systemd: عامل localhost بمستخدم مؤقت وLoadCredential وقائمة مؤسسات خادمية. لا يشغل مجرد إضافتها أي مهمة. cloud-message-worker.sql.example مرجع جدولة مستقل للاختبار السحابي، دون تغيير المهام الحالية.
 
-لا تطبع ملفات الاعتماد أو docker compose config الموسع، ولا تضع بيانات دخول في التوثيق. SITE_URL والتحويلات وVault والتخزين إعدادات بيئة تُراجع مستقلًا؛ لا تستب��ل ملف Supabase الكامل أو تغير مفاتيحه القائمة.
+لا تطبع ملفات الاعتماد أو docker compose config الموسع، ولا تضع بيانات دخول في التوثيق. SITE_URL والتحويلات وVault والتخزين إعدادات بيئة تُراجع مستقلًا؛ لا تستبدل ملف Supabase الكامل أو تغير مفاتيحه القائمة.
 
 ## ربط Auth SMS داخل الخادم
 

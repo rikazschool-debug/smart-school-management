@@ -33,7 +33,7 @@ begin
       {"key":"comments","label":"ملاحظات للمقدم","type":"textarea","help":"لا تظهر النصوص الحرة في ملخص الإدارة."}]}]}},
 
   {"key":"improvement_plan","title":"خطة التحسين الإشرافية",
-   "purpose":"تخطيط تحسين مجال من ��جالات النموذج الإشرافي في الفرع، تبدأ من أولوية مبنية على بيانات، ولكل هدف مؤشر ولكل إجراء مسؤول وموعد وشاهد.",
+   "purpose":"تخطيط تحسين مجال من مجالات النموذج الإشرافي في الفرع، تبدأ من أولوية مبنية على بيانات، ولكل هدف مؤشر ولكل إجراء مسؤول وموعد وشاهد.",
    "acceptance":"أولوية بدليلها ومصدر بياناتها، وهدف واحد على الأقل بمؤشر ومسؤول وموعد، وإجراء بمسؤول وموعد وشاهد متوقع، وطريقة متابعة.",
    "note":"نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة دون ادعاء اعتماد رسمي أو توافق كامل.",
    "refs":[{"s":"moe","use":"المجالات الأربعة للنموذج الإشرافي (التدري��، نواتج التعلم، التوجيه الطلابي، الأنشطة المدرسية)","limits":"لم تُنسخ نماذج الوثيقة."},
@@ -277,7 +277,7 @@ begin
   for f in select * from jsonb_array_elements(forms) loop
     perform private._sv_spec_ok(f->'spec');
     select * into v1 from sv_forms where org_id is null and key=f->>'key' and version=1;
-    if v1.id is null then raise exception 'قالب غير موجود: %', f->>'key'; end if;
+    if v1.id is null then raise exception 'ق��لب غير موجود: %', f->>'key'; end if;
     refs := '[]';
     for r in select * from jsonb_array_elements(f->'refs') loop
       refs := refs || jsonb_build_array((srcs->(r->>'s')) || jsonb_build_object('use', r->>'use', 'limits', r->>'limits'));

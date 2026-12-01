@@ -24,7 +24,7 @@ const orgs: string[] = [];
 const DUE = new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10);
 try {
   const owner = await user("owner"), owner2 = await user("owner2"), off = await user("off"), t = await user("teacher"), idle = await user("idle");
-  const { data: org } = await owner.c.rpc("create_organization", { _org_name: "مؤسسة حدود", _school_name: "فرع أ" }); orgs.push(org);
+  const { data: org } = await owner.c.rpc("create_organization", { _org_name: "مؤ��سة حدود", _school_name: "فرع أ" }); orgs.push(org);
   const { data: org2 } = await owner2.c.rpc("create_organization", { _org_name: "مؤسسة أخرى", _school_name: "فرع خ" }); orgs.push(org2);
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
   tr.addSchool((await admin.from("schools").select("id").eq("org_id", org2).single()).data!.id);

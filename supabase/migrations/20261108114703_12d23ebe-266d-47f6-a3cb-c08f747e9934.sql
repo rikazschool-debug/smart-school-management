@@ -9,7 +9,7 @@ begin
   if n is null or length(n) > 40 then raise exception 'اسم الوسم مطلوب (حتى 40 حرفًا)'; end if;
   if _color is null or _color not in ('slate','red','amber','green','teal','blue','violet','pink') then raise exception 'لون غير معروف'; end if;
   if _kinds is null or cardinality(_kinds)=0 or not (_kinds <@ array['teacher','employee','student','guardian']) then raise exception 'اختر فئة واحدة على الأقل'; end if;
-  if exists(select 1 from pp_tags where org_id=_org and lower(name)=lower(n) and id is distinct from _id) then raise exception 'يوجد وسم بالاسم نفسه'; end if;
+  if exists(select 1 from pp_tags where org_id=_org and lower(name)=lower(n) and id is distinct from _id) then raise exception 'يوجد وسم بالاسم نف��ه'; end if;
   if _id is null then insert into pp_tags(org_id,name,color,kinds,active,created_by) values(_org,n,_color,_kinds,coalesce(_active,true),auth.uid()) returning id into r;
   else update pp_tags set name=n,color=_color,kinds=_kinds,active=coalesce(_active,true),updated_at=now() where id=_id and org_id=_org returning id into r;
     if r is null then raise exception 'الوسم غير موجود'; end if; end if;
