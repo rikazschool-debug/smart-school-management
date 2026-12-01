@@ -461,7 +461,7 @@ begin
   if auth.uid() is null then raise exception 'غير مصرح'; end if;
   if jsonb_typeof(_data)<>'object' or length(_data::text)>200000 then raise exception 'بيانات النموذج غير صالحة'; end if;
   if _id is null then
-    _org := school_org(_school); if _org is null then raise exception 'الفرع غير موج��د'; end if;
+    _org := school_org(_school); if _org is null then raise exception 'الفرع غير موجود'; end if;
     f := private._sv_form_for(_org, _school, _p->>'form_key'); if f.id is null then raise exception 'لا يوجد إصدار منشور لهذا النموذج'; end if;
     if coalesce((f.spec->>'embedded')::boolean,false) then raise exception 'هذا النموذج يُعبّأ من داخل سجل آخر'; end if;
     select array_agg(x) into _roles from jsonb_array_elements_text(coalesce(f.spec->'create','[]')) x;

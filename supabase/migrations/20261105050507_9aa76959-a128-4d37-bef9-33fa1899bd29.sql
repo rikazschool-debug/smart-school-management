@@ -265,7 +265,7 @@ declare emp uuid := _hr_me_emp(_org);
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if emp is null or not _hr_l_self(emp) then raise exception 'لا يوجد ملف وظيفي نشط لك'; end if;
-  if not exists(select 1 from hr_letter_templates where id=_template and org_id=_org and is_active and employee_request) then raise exception 'نوع ال��طاب غير متاح للطلب'; end if;
+  if not exists(select 1 from hr_letter_templates where id=_template and org_id=_org and is_active and employee_request) then raise exception 'نوع الخطاب غير متاح للطلب'; end if;
   if exists(select 1 from hr_letters where employee_id=emp and template_id=_template and status in ('requested','approved','returned')) then raise exception 'لديك طلب مفتوح لهذا النوع'; end if;
   return _hr_l_new(_org, emp, _template, _purpose, _addressee, null);
 end $$;
@@ -417,7 +417,7 @@ language plpgsql stable security definer set search_path=public as $$
 declare q text := nullif(btrim(coalesce(_f->>'q','')),'');
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
-  if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
+  if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤس��ة'; end if;
   return coalesce((select jsonb_agg(x order by x->>'requested_at' desc) from (
     select _hr_l_row(l,false) x from hr_letters l join hr_employees e on e.id=l.employee_id
      where l.org_id=_org and _hr_l_ok(l.employee_id,'view') and e.user_id is distinct from auth.uid()

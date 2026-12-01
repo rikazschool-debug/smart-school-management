@@ -47,7 +47,7 @@ create or replace function private._sv_missing(_spec jsonb, _data jsonb) returns
  goals:=_data->'goals'; if jsonb_typeof(goals) is distinct from 'array' or jsonb_array_length(goals)=0 then miss:=array_append(miss,'الأهداف'); else
  for row in select * from jsonb_array_elements(goals) loop i:=i+1;
  if trim(coalesce(row->>'goal',''))='' or trim(coalesce(row->>'indicator',''))='' or trim(coalesce(row->>'owner',''))='' or trim(coalesce(row->>'due',''))='' then miss:=miss||('الأهداف '||i||': الوصف والمؤشر والمسؤول والموعد'); end if; end loop; end if;
- if nullif(_data->>'period_from','') is not null and nullif(_data->>'period_to','') is not null and (_data->>'period_to')::date<(_data->>'period_from')::date then miss:=array_append(miss,'نهاية الخطة قبل بدايتها'); end if;
+ if nullif(_data->>'period_from','') is not null and nullif(_data->>'period_to','') is not null and (_data->>'period_to')::date<(_data->>'period_from')::date then miss:=array_append(miss,'نهاية الخطة قبل بدايته��'); end if;
  end if;
  for sec in select * from jsonb_array_elements(coalesce(_spec->'sections','[]')) loop
    for f in select * from jsonb_array_elements(coalesce(sec->'fields','[]')) loop

@@ -184,7 +184,7 @@ declare c mq_calls; f uuid; begin
   if c.id is null or not _mq_can(c,'link') then raise exception 'غير مصرح'; end if;
   if coalesce(trim(_outcome),'')='' then raise exception 'اختر نتيجة الاتصال'; end if;
   if _assignee is not null and not exists(select 1 from memberships m where m.user_id=_assignee and m.org_id=c.org_id and m.is_active and m.role not in ('student','guardian')
-     and (c.school_id is null or m.school_id=c.school_id or m.role='org_owner')) then raise exception 'المسؤول ليس من موظفي ا��فرع'; end if;
+     and (c.school_id is null or m.school_id=c.school_id or m.role='org_owner')) then raise exception 'المسؤول ليس من موظفي الفرع'; end if;
   insert into mq_followups(org_id,call_id,school_id,outcome,note,due_at,assignee,created_by) values (c.org_id,_call,c.school_id,trim(_outcome),nullif(trim(_note),''),_due,_assignee,auth.uid()) returning id into f;
   perform _mq_log(c.org_id,'followup_add',_call,jsonb_build_object('followup',f));
   return f;

@@ -32,7 +32,7 @@ const org = (await o.rpc("create_organization", { _org_name: "مؤسسة تجر�
 const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id;
 await admin.from("memberships").insert([{ user_id: users.hr!.id, org_id: org, school_id: A, role: "teacher" }, { user_id: users.mate!.id, org_id: org, school_id: A, role: "teacher" }, { user_id: users.pr!.id, org_id: org, school_id: A, role: "principal" }]);
 for (const a of ["view", "create", "edit", "sensitive"]) await o.rpc("perm_override_set", { _org: org, _user: users.hr!.id, _section: "hr_employees", _action: a, _effect: "grant", _scope: "branch", _reason: "تجربة" });
-const PR = (await o.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: names.pr, school_id: A, job_title: "مديرة مدرسة", hire_date: "2020-09-01" } })).data as string;
+const PR = (await o.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: names.pr, school_id: A, job_title: "مد��رة مدرسة", hire_date: "2020-09-01" } })).data as string;
 const MATE = (await o.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: names.mate, school_id: A, user_id: users.mate!.id, job_title: "معلمة" } })).data as string;
 await o.rpc("hr_self_access_set", { _emp: MATE, _active: true });
 writeFileSync(FX, JSON.stringify({ org, schools: [A], users: Object.values(users).map((u) => u.id), pw, pr_emp: PR, mate_emp: MATE, ...Object.fromEntries(Object.entries(users).map(([k, v]) => [k, v.email])) }));

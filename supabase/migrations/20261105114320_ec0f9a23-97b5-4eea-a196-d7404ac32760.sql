@@ -93,7 +93,7 @@ $$ select _hr_ext_on(_org,'recruit') and (is_org_owner(_org) or exists(select 1 
 
 create or replace function public.hr_ext_list(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 begin
-  if not (is_org_owner(_org) or exists(select 1 from memberships m where m.org_id=_org and m.user_id=auth.uid())) then raise exception 'غير مصرح'; end if;
+  if not (is_org_owner(_org) or exists(select 1 from memberships m where m.org_id=_org and m.user_id=auth.uid())) then raise exception 'غير م��رح'; end if;
   return jsonb_build_object('owner', is_org_owner(_org), 'hr', section_enabled(_org,'hr'),
     'items', (select jsonb_agg(jsonb_build_object('ext',x,'enabled',coalesce(s.enabled,false),'reason',s.reason,'by',_hr_name(s.by_user),'at',s.at) order by x)
       from unnest(array['recruit','performance','insurance','housing']) x left join hr_ext_settings s on s.org_id=_org and s.ext=x),
@@ -250,7 +250,7 @@ begin
   if c.id is null or not _hr_rc_ok(v.school_id,'manage') then raise exception 'غير مصرح'; end if;
   if c.rev <> _rev then raise exception 'تغير السجل؛ حدّث الصفحة'; end if;
   if c.stage not in ('interview','offer') then raise exception 'يُعدّ العرض بعد المقابلة'; end if;
-  if not exists(select 1 from hr_rc_interviews where candidate_id=_cand and result='pass') then raise exception 'لا توجد مقابلة ناجحة لهذا المرشح'; end if;
+  if not exists(select 1 from hr_rc_interviews where candidate_id=_cand and result='pass') then raise exception 'لا توجد مقابلة نا��حة لهذا المرشح'; end if;
   if v.status <> 'open' then raise exception 'الشاغر غير مفتوح'; end if;
   if nullif(_p->>'start_date','') is null then raise exception 'حدد تاريخ المباشرة المقترح'; end if;
   b := nullif(_p->>'basic','')::numeric; if b is null or b <= 0 then raise exception 'اكتب الأجر الأساسي المعروض'; end if;

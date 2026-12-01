@@ -196,7 +196,7 @@ begin
   if base.id is null then base := public._att_default_policy(coalesce(_school, (select id from schools where org_id=_org limit 1))); end if;
   base.principal_editable := coalesce(orgp.principal_editable, base.principal_editable, '{holidays,extra_days,arrival_open,day_start,day_end,grace_minutes,absence_review_at,notify_arrival,call_point}');
   for k in select jsonb_object_keys(_v) loop
-    if _school is not null and not owner and not (k = any(base.principal_editable)) then raise exception 'البند % تحدده سياسة المؤسسة ولا يعدّله المدير', k; end if;
+    if _school is not null and not owner and not (k = any(base.principal_editable)) then raise exception 'البند % تحدده سياسة المؤسسة ولا ��عدّله المدير', k; end if;
   end loop;
   select coalesce(max(version),0)+1 into ver from attendance_policies where org_id=_org and school_id is not distinct from _school;
   insert into attendance_policies(org_id, school_id, version, effective_from, study_days, holidays, extra_days, arrival_open, day_start, day_end, grace_minutes, late_from,

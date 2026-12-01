@@ -223,7 +223,7 @@ create or replace function public.ev_m_form(_school uuid, _role text) returns js
 create or replace function public.ev_m_save(_school uuid, _user uuid, _role text, _month date, _answers jsonb, _na jsonb, _notes text, _approve boolean, _reason text) returns uuid language plpgsql security definer set search_path=public as $$
 declare f ev_forms; m ev_monthly; _mo date := date_trunc('month',_month)::date; k text;
 begin
-  if not is_school_principal(_school) then raise exception 'التق��يم الشهري للمدير فقط'; end if;
+  if not is_school_principal(_school) then raise exception 'التقييم الشهري للمدير فقط'; end if;
   if _user = auth.uid() then raise exception 'لا يمكنك تقييم نفسك'; end if;
   if not (_role = any(_ev_staff_roles(_school,_user))) then raise exception 'الموظف لا يؤدي هذا الدور في الفرع'; end if;
   if _mo > date_trunc('month', school_today())::date then raise exception 'لا يمكن تقييم شهر لم يبدأ'; end if;

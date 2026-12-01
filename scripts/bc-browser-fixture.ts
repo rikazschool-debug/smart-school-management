@@ -17,7 +17,7 @@ const env = Object.fromEntries(readFileSync("/dev-server/.env", "utf8").split("\
 const PK = env.VITE_SUPABASE_PUBLISHABLE_KEY;
 const shim = (input: any, init: any = {}) => { const h = new Headers(init.headers); if (h.get("Authorization") === `Bearer ${PK}`) h.delete("Authorization"); h.set("apikey", PK); return fetch(input, { ...init, headers: h }); };
 const run = Date.now(), pw = "Test-" + crypto.randomUUID(); const users: Record<string, { id: string; email: string }> = {};
-const NAMES: Record<string, string> = { owner: "مالك البوابة", g1: "منى ولية أمر", t1: "هند معلمة", tb: "خالد معلم الفرع ب" };
+const NAMES: Record<string, string> = { owner: "مالك البوابة", g1: "منى ولية أمر", t1: "هند ��علمة", tb: "خالد معلم الفرع ب" };
 mkdirSync(DIR, { recursive: true });
 let org = "", A = "", B = "";
 const saveFx = () => writeFileSync(FX, JSON.stringify({ org, schools: [A, B].filter(Boolean), users: Object.values(users).map((u) => u.id), pw, ...Object.fromEntries(Object.entries(users).map(([k, v]) => [k, v.email])) }));

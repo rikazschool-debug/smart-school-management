@@ -41,7 +41,7 @@ export function FeeSetup({ schoolId, schoolName, readOnly = false, initialYear =
           </select></div>
         {year && !readOnly && <CopyYear schoolId={schoolId} schoolName={schoolName} toName={yearName} years={years} to={year} />}
         {year && manageHref?.(year, tab)}
-        <p className="basis-full text-xs text-muted-foreground">{readOnly ? "عرض للقراءة فقط وفق المدرسة والعام المفتوحين؛ التعديل من «إدارة الأعوام الدراسية ← الرسوم والخصومات»." : tx("sf.149")}</p>
+        <p className="basis-full text-xs text-muted-foreground">{readOnly ? "عرض للقراءة فقط وفق المدرسة والعام المفتوحين؛ التعديل من «إدارة الأعوام الدراسية ← الرس��م والخصومات»." : tx("sf.149")}</p>
       </div>
       {!years.length ? <p className="rounded-xl border bg-card p-6 text-center text-sm text-muted-foreground">{tx("sf.150")}</p> : (
         <Tabs value={tab} onValueChange={setTab} dir="rtl">

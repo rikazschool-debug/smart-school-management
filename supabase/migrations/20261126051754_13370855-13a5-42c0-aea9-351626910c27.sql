@@ -47,7 +47,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('fin.due.overdue','تأخر السداد',array['accountant','principal'],'student_finance','school','sf_obligations','scan','يومي','sensitive','obligation_id+week','sf_due_tick','registered','للإدارة فقط'),
  ('fin.collection.low','انخفاض نسبة التحصيل',array['owner','principal'],'student_finance','shared','sf_dashboard','scan','أسبوعي','sensitive','school+week',null,'registered','تجميعي'),
  ('fin.discount.applied','تسجيل خصم أو تسوية',array['owner','accountant'],'student_finance','school','sf_discounts','trigger','فوري','sensitive','discount_id',null,'registered',null),
- ('fin.transport.subscribed','اش��راك طالب في النقل',array['accountant'],'student_finance','school','sf_transport','trigger','فوري','normal','transport_id',null,'registered',null),
+ ('fin.transport.subscribed','اشتراك طالب في النقل',array['accountant'],'student_finance','school','sf_transport','trigger','فوري','normal','transport_id',null,'registered',null),
  ('pc.request.pending','طلب شراء بانتظار الاعتماد',array['principal'],'procurement','school','pc_requests','scan','كل 15 دقيقة','sensitive','request_id+day','pc_alerts_tick (ساعيًا)','blocked','مغطى بوظيفة قائمة'),
  ('ad.application.created','إنشاء طلب تسجيل',array['handler'],'admissions','school','ad_applications','trigger','فوري','sensitive','application_id','_ad_notify قائم','registered',null),
  ('ad.application.status','تغيير حالة طلب التسجيل',array['handler'],'admissions','school','ad_events','trigger','فوري','sensitive','application_id+status','_ad_notify','registered',null),

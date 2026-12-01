@@ -19,7 +19,7 @@ import { tr, useTr } from "@/i18n/ws18";
 import { lz } from "@/i18n/ws18";
 
 export const Route = createFileRoute("/_authenticated/app/hr_/insurance")({
-  head: () => ({ meta: [{ title: "التأمين الطبي — الموارد البشرية — ركاز" }, { name: "description", content: "شركات التأمين والوثائق وال��ئا�� والتغطيات للموظفين والتابعين، بتواريخ السريان والانتهاء والتجديد." }, { property: "og:title", content: "التأمين الطبي — ركاز" }, { property: "og:description", content: "متابعة تغطيات التأمين الطبي في ركاز." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "التأمين الطبي — الموارد البشرية — ركاز" }, { name: "description", content: "شركات التأمين والوثائق والفئات والتغطيات للموظفين والتابعين، بتواريخ السريان والانتهاء والتجديد." }, { property: "og:title", content: "التأمين الطبي — ركاز" }, { property: "og:description", content: "متابعة تغطيات التأمين الطبي في ركاز." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

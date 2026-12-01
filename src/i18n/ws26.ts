@@ -532,7 +532,7 @@ const ar: Dict = {
   "ws26.guidance_cases.514": "من فتح هذه الحالة ومتى (مرة كل 10 دقائق لكل شخص).",
   "ws26.guidance_cases.515": "لا يوجد.",
   "ws26.guidance_cases.516": "تعذر فتح الإحالة المرتبطة.",
-  "ws26.guidance_cases.517": "· أرسلها",
+  "ws26.guidance_cases.517": "· أرس��ها",
   "ws26.guidance_cases.518": "مرفقات المعلم مع الإحالة:",
   "ws26.guidance_cases.519": "الحالات",
   "ws26.guidance_cases.520": "لا يمكن فتح هذه الحالة",

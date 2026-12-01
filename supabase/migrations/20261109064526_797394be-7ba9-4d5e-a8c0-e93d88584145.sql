@@ -99,7 +99,7 @@ begin
   rid := hr_employee_save(_org, null, (_p - 'teacher_id' - 'user_id') || jsonb_build_object('user_id', _uid, 'national_id', n)
           || case when pl->>'teacher_id' is not null then jsonb_build_object('teacher_id', pl->>'teacher_id') else '{}'::jsonb end, _reason);
   insert into access_audit(org_id, school_id, actor, action, target_user, after, reason)
-    values (_org, nullif(_p->>'school_id','')::uuid, auth.uid(), 'hr_linked_login', _uid, jsonb_build_object('employee', rid), coalesce(_reason,'ربط ملف موظف بحساب موجود'));
+    values (_org, nullif(_p->>'school_id','')::uuid, auth.uid(), 'hr_linked_login', _uid, jsonb_build_object('employee', rid), coalesce(_reason,'ربط مل�� موظف بحساب موجود'));
   return rid;
 end $$;
 
