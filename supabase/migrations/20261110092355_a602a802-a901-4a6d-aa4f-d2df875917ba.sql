@@ -6,7 +6,7 @@ returns jsonb language sql stable security definer set search_path = public as $
       'labels',jsonb_build_object('view','عرض دليل الكادر وسجلات المعلمين وتصديرها','edit','إضافة سجلات المعلمين وتعديلها وحذفها')),
     jsonb_build_object('key','people_family','label','أولياء الأمور والطلاب','parent','school_admin',
       'actions',jsonb_build_array('view','edit'),'scopes',jsonb_build_array('branch','org'),
-      'labels',jsonb_build_object('view','عرض الطلاب والتسكين وأولياء الأمور وتصديرها','edit','إضا��ة الطلاب وأولياء الأمور والتسكين والربط وتعديلها'))))
+      'labels',jsonb_build_object('view','عرض الطلاب والتسكين وأولياء الأمور وتصديرها','edit','إضافة الطلاب وأولياء الأمور والتسكين والربط وتعديلها'))))
   from (select _perm_catalog_v13() b offset 0) x $$;
 revoke all on function public._perm_catalog_v14() from public, anon, authenticated;
 

@@ -9,7 +9,7 @@
 
 ## الأقسام
 
-| القسم الرئيسي | ال��سم | النطاق | الحالة | الأحداث | السبب / ملاحظة |
+| القسم الرئيسي | القسم | النطاق | الحالة | الأحداث | السبب / ملاحظة |
 |---|---|---|---|---|---|
 | _owner | مركز الأتمتة (`_owner_automation`) | central | مستثنى | — | منع الحلقات: الأتمتة لا تُطلق أتمتة من سجلاتها |
 | _owner | التكاملات وواجهات API (`_owner_integrations`) | central | مرتبط | `api.requests.failing` `api.limit.exceeded` `api.key.expiring` `api.webhook.failed` |  |

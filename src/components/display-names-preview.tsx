@@ -9,7 +9,7 @@ import { arabicError } from "@/lib/session";
 import { rpc } from "@/components/hr/shared";
 
 type Pv = { total: number; conflicts: number; rows: { table: string; id: string; full_name: string; proposed: string; conflict: boolean }[] };
-const T: Record<string, string> = { hr_employees: "موظف", teachers: "مع��م", students: "طالب", guardians: "ولي أمر" };
+const T: Record<string, string> = { hr_employees: "موظف", teachers: "معلم", students: "طالب", guardians: "ولي أمر" };
 
 export function DisplayNamesPreview({ org }: { org: string }) {
   const qc = useQueryClient();

@@ -314,7 +314,7 @@ const en: Dict = {
   "الميكروفون": "Microphone",
   "الافتراضي": "Default",
   "ميكروفون": "Microphone",
-  "مس��وى الصوت": "Volume level",
+  "مستوى الصوت": "Volume level",
   "تحدّث وراقب المؤشر.": "Speak and watch the indicator.",
   "إعادة المحاولة": "Try again",
   "جارٍ الانضمام…": "Joining…",

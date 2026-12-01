@@ -30,7 +30,7 @@ const supportTitles = new Set(["دعم الخدمات المساندة", "عام
 function staffCategory(row: StaffFields): StaffCategory {
   if (row.kind === "تعليمي") return "تعليمي";
   if (row.kind !== "إداري" || supportDepartments.has(normalizedLabel(row.department).toLowerCase()) || supportTitles.has(normalizedLabel(row.job_title))) return "أخرى";
-  return "��داري";
+  return "إداري";
 }
 
 export function staffCounts(rows: readonly StaffFields[]) {

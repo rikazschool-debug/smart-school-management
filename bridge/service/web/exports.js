@@ -3,7 +3,7 @@
 // as Rikaz's src/lib/export.ts. Assets are pinned and served locally, never CDN at runtime.
 (()=>{
  const scripts=new Map();
- function load(name){if(scripts.has(name))return scripts.get(name);const promise=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='/assets/vendor/'+name;s.onload=resolve;s.onerror=()=>{scripts.delete(name);s.remove();reject(Error('��عذّر تحميل أداة التصدير المحلية. أعد المحاولة.'));};document.head.append(s);});scripts.set(name,promise);return promise;}
+ function load(name){if(scripts.has(name))return scripts.get(name);const promise=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='/assets/vendor/'+name;s.onload=resolve;s.onerror=()=>{scripts.delete(name);s.remove();reject(Error('����عذّر تحميل أداة التصدير المحلية. أعد المحاولة.'));};document.head.append(s);});scripts.set(name,promise);return promise;}
  const escape=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const date=report=>new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{timeZone:'Asia/Riyadh',dateStyle:'medium',timeStyle:'short'}).format(new Date(report.generated_at));
  const filename=(report,ext)=>'ركاز-'+report.title.replace(/[\\/:*?"<>|]/g,'-')+'-'+new Date(Date.parse(report.generated_at)+10800000).toISOString().slice(0,10)+'.'+ext;
@@ -29,7 +29,7 @@
    const doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'px',format:[1123,794],hotfixes:['px_scaling'],compress:true});doc.setProperties({title:report.title,author:'ركاز — '+report.brand,subject:report.filters.join('، ')});
    // Explicit local fonts avoid stylesheet scanners adding a <base> element;
    // the administration site's strict base-uri 'none' remains in place.
-   const fontCSS=(await Promise.all([['cairo-regular.ttf','400 600'],['cairo-bold.ttf','700 900']].map(async([file,weight])=>{const response=await fetch('/assets/vendor/'+file,{credentials:'same-origin'});if(!response.ok)throw Error('تعذر تحميل الخط العربي ا��محلي للتقرير.');const blob=await response.blob(),url=await new Promise((ok,no)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=no;reader.readAsDataURL(blob);});return '@font-face{font-family:Cairo;font-style:normal;font-weight:'+weight+';src:url("'+url+'") format("truetype");}';}))).join('\n');
+   const fontCSS=(await Promise.all([['cairo-regular.ttf','400 600'],['cairo-bold.ttf','700 900']].map(async([file,weight])=>{const response=await fetch('/assets/vendor/'+file,{credentials:'same-origin'});if(!response.ok)throw Error('تعذر تحميل الخط العربي المحلي للتقرير.');const blob=await response.blob(),url=await new Promise((ok,no)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=no;reader.readAsDataURL(blob);});return '@font-face{font-family:Cairo;font-style:normal;font-weight:'+weight+';src:url("'+url+'") format("truetype");}';}))).join('\n');
    for(let p=0;p<pages.length;p++){progress('إنشاء صفحة '+(p+1)+' من '+pages.length+'…');const {section,rows}=pages[p],node=mount(section,rows,p+1,pages.length);const image=await window.htmlToImage.toJpeg(node,{width:1123,height:794,pixelRatio:2,quality:.94,backgroundColor:'#ffffff',fontEmbedCSS:fontCSS});if(p)doc.addPage([1123,794],'landscape');doc.addImage(image,'JPEG',0,0,1123,794,undefined,'FAST');}
    download(doc.output('arraybuffer'),filename(report,'pdf'),'application/pdf');return {pages:pages.length};
   }finally{host.remove();}

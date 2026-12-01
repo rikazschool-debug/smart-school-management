@@ -331,7 +331,7 @@ begin
   if _method is null or _method not in ('cash','transfer','cheque','other') then raise exception 'طريقة الصرف مطلوبة'; end if;
   if _method <> 'cash' and length(btrim(coalesce(_external_ref,''))) < 2 then raise exception 'مرجع الصرف مطلوب لغير النقدي'; end if;
   if _file is null or not exists(select 1 from files where id=_file and source_type='pc' and category='custody' and source_id=_id and uploaded_by=me) then raise exception 'إثبات الصرف مطلوب'; end if;
-  if _doc_date is null or _doc_date > _pc_today() then raise exception 'تاريخ ال��رف غير صالح'; end if;
+  if _doc_date is null or _doc_date > _pc_today() then raise exception 'تاريخ الصرف غير صالح'; end if;
   st := _pc_settings(c.org_id);
   if st.block_overdue and _pc_overdue(c.org_id, c.holder_id, c.id) > 0 and c.overdue_exception is null then raise exception 'للمستلم عهدة متأخرة التسوية دون استثناء معتمد'; end if;
   insert into pc_moves(org_id, custody_id, kind, amount, ref, method, external_ref, file_id, doc_date, note, actor, idem_key)
@@ -541,7 +541,7 @@ begin
   select * into c from pc_custodies where id=r.custody_id for update;
   select * into e from pc_expenses where id=r.expense_id;
   if not (_pc_ok(r.org_id, me, 'disburse', c.school_id, null, null) or _pc_ok(r.org_id, me, 'approve', c.school_id, null, null)) then raise exception 'غير مصرح' using errcode='42501'; end if;
-  if me in (r.created_by, c.holder_id) then raise exception 'لا تؤكد استردادًا قدّمت�� أو يخص عهدتك'; end if;
+  if me in (r.created_by, c.holder_id) then raise exception 'لا تؤكد استردادًا قدّمته أو يخص عهدتك'; end if;
   if r.status <> 'pending' then raise exception 'تم البت فيه مسبقًا'; end if;
   if _collect then
     select id into f from files where source_type='pc' and category='refund' and source_id=_id order by created_at desc limit 1;

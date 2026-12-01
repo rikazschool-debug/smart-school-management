@@ -142,7 +142,7 @@ begin
   if cat in ('bonus','overtime','promotion') and it.kind <> 'earning' then raise exception 'هذا النوع يُسجل على بند استحقاق'; end if;
   if cat = 'overtime' then
     hrs := round(nullif(_p->>'hours','')::numeric, 2);
-    if hrs is null or hrs <= 0 then raise exception 'اكتب ساعات العمل الإضافي المعتمدة'; end if;
+    if hrs is null or hrs <= 0 then raise exception 'اكت�� ساعات العمل الإضافي المعتمدة'; end if;
     am := null;
   else
     am := round(nullif(_p->>'amount','')::numeric, 2);

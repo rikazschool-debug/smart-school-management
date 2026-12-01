@@ -216,7 +216,7 @@ try {
   // ---------- system review request + loop guard ----------
   { await admin.from("adm_tasks").update({ status: "done" }).eq("school_id", S);
     const src = await ins("adm_tasks", { school_id: S, title: "تكليف متأخر للمراجعة", assignee: te.id, assigner: vp.id, due_date: day(-3), status: "new" });
-    const rv = await rule("مراجعة التأخر", "adm.task.overdue", { steps: [{ type: "review", to: "principal", title: "تكليف متأخر يحتاج قرارًا", reason: "تأخر أكثر من يومين", due_in_days: 2 }], schedule: { type: "condition", quiet: false } });
+    const rv = await rule("مراجعة التأخر", "adm.task.overdue", { steps: [{ type: "review", to: "principal", title: "تكليف متأخر يحتاج ق��ارًا", reason: "تأخر أكثر من يومين", due_in_days: 2 }], schedule: { type: "condition", quiet: false } });
     await go(rv); await tick(); await tick();
     const rt = ((await admin.from("adm_tasks").select("*").eq("auto_rule_id", rv)).data ?? []) as any[];
     check("review request created once in the existing tasks flow", rt.length === 1 && rt[0].title === "طلب مراجعة: تكليف متأخر يحتاج قرارًا", rt);
@@ -273,7 +273,7 @@ try {
     check("principal cannot change family cap", !!(await pr.c.rpc("au_settings_save", { _org: org, _quiet_start: null, _quiet_end: null, _workdays: [0, 1], _max: 20, _family_max: 5 })).error);
     const ex = ((await admin.from("au_rate").select("n").eq("user_id", g1.id)).data ?? [])[0]?.n ?? 0;
     check("guardian already over the family cap of 1 today (from earlier tests)", ex >= 1, ex);
-    const rg = await rule("أسرة فوق الحد", "people.student.placed", event(["guardian"], "��وق حد الأسرة")); await go(rg);
+    const rg = await rule("أسرة فوق الحد", "people.student.placed", event(["guardian"], "فوق حد الأسرة")); await go(rg);
     await ins("enrollments", { school_id: S, student_id: st2.id, section_id: secA.id, year_id: yr.id, start_date: day(0) });
     await admin.from("au_rate").upsert({ user_id: g2.id, day: day(0), n: 1 });
     await tick(); await tick();

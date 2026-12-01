@@ -1000,7 +1000,7 @@ const ar: Dict = {
   "au.dashboard.13": "نسبة النجاح",
   "au.dashboard.14": "منفّذة ÷ (منفّذة + فاشلة)",
   "au.dashboard.15": "عمليات ناجحة",
-  "au.dashboard.16": "فاشلة",
+  "au.dashboard.16": "��اش��ة",
   "au.dashboard.17": "{p1} بانتظار إعادة المحاولة",
   "au.dashboard.18": "منتظرة",
   "au.dashboard.19": "تغيّر الشرط أو النطاق",

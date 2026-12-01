@@ -62,7 +62,7 @@ create function public.sf_bulk_preview(_school uuid,_year uuid,_grade uuid defau
   'existing',(select count(*) from jsonb_array_elements(rows) x where x->>'state' in('exists','partial')),
   'no_price',(select count(*) from jsonb_array_elements(rows) x where x->>'state'='no_price'),
   'new_total',(select coalesce(sum((x->>'price')::numeric),0)::text from jsonb_array_elements(rows) x where x->>'state'='new'),
-  'note','الخصومات التلقائية تُحسب عند الإنشاء وتظهر في ملف كل طالب.'); end$$;
+  'note','الخصوم��ت التلقائية تُحسب عند الإنشاء وتظهر في ملف كل طالب.'); end$$;
 
 create function public.sf_bulk_apply(_school uuid,_year uuid,_grade uuid default null,_students uuid[] default null) returns jsonb language plpgsql security definer set search_path=public as $$
  declare r record; n integer; created integer:=0; students_n integer:=0; begin
