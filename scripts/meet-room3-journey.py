@@ -55,7 +55,7 @@ async def main():
         await host.screenshot(path=str(SH / "r_host_before_grant.png"))
         if not await host.get_by_role("button", name="السماح بمشاركة الشاشة").count(): await host.get_by_role("button", name="المشاركون").click()
         await host.get_by_role("button", name="السماح بمشاركة الشاشة").click(); await t.wait_for_timeout(3000)
-        await t.get_by_role("button", name="م��اركة الشاشة").click()
+        await t.get_by_role("button", name="مشاركة الشاشة").click()
         await t.get_by_test_id("my-screen-preview").wait_for(timeout=20000); await t.wait_for_timeout(6000)
         check("4 sharer sees a live preview of the shared screen inside the meeting box", await video_ok(t, "my-screen-preview"))
         await t.screenshot(path=str(SH / "r1_sharer_preview.png"))

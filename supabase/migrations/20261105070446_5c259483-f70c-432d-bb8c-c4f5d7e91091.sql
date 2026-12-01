@@ -421,7 +421,7 @@ begin
   if _source not in ('manual','import') then raise exception 'مصدر غير صالح'; end if;
   if _at is null or _at > now() + interval '5 minutes' then raise exception 'الوقت غير صالح'; end if;
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'السبب مطلوب'; end if;
-  if nullif(btrim(coalesce(_key,'')),'') is null then raise exception 'مفتاح العملية م��لوب'; end if;
+  if nullif(btrim(coalesce(_key,'')),'') is null then raise exception 'مفتاح العملية مطلوب'; end if;
   sch := _hr_emp_school(_emp);
   if _hr_at_closed(sch,(_at at time zone 'Asia/Riyadh')::date) then raise exception 'يوم الحضور مغلق؛ أعد فتحه أولًا'; end if;
   k := _source || ':' || left(btrim(_key),120);

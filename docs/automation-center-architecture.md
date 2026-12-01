@@ -34,7 +34,7 @@
 
 ### 1.2 المهام المجدولة الفعلية (`cron.job`)
 
-| المهمة | الجدول (UTC) | الدالة | متوسط/أقصى زمن (48 ساعة) |
+| المهمة | الجدول (UTC) | الدالة | متوسط/أقصى زمن (48 س��عة) |
 |---|---|---|---|
 | rikaz-attendance-tick | `*/10 * * * *` | `att_tick()` — إقفال الحضور وإشعار أولياء الأمور `_att_notify_guardians` | 46 / 212 ms |
 | rikaz-homework-tick | `*/15 * * * *` | `hw_tick(); support_sla_tick(); ev_monthly_tick(); mq_followup_tick();` | 52 / 717 ms |

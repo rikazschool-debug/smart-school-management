@@ -4,7 +4,7 @@ import { ChevronDown } from "lucide-react";
 import { t as tx, useT } from "@/i18n";
 import { SF_GROUPS, SF_OWNER_VIEWS, type SfView } from "./finance-shell";
 
-/** «حسابات الطلاب» side menu: accordion groups (opening one closes the other), items listed directly under their group. */
+/** «حسابات الطل��ب» side menu: accordion groups (opening one closes the other), items listed directly under their group. */
 export function SfNav({ current, onPick, itemCls, owner = true }: { current: SfView | null; onPick: () => void; itemCls: string; owner?: boolean }) { const tx = useT();
   const here = SF_GROUPS.find((g) => g.items.some((i) => i[0] === current))?.label ?? SF_GROUPS[0].label;
   const [open, setOpen] = useState<string | null>(here);

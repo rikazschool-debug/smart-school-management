@@ -20,7 +20,7 @@ const env = Object.fromEntries(readFileSync("/dev-server/.env", "utf8").split("\
 const PK = env.VITE_SUPABASE_PUBLISHABLE_KEY;
 const shim = (input: any, init: any = {}) => { const h = new Headers(init.headers); if (h.get("Authorization") === `Bearer ${PK}`) h.delete("Authorization"); h.set("apikey", PK); return fetch(input, { ...init, headers: h }); };
 const run = Date.now(), pw = "Test-" + crypto.randomUUID(); const users: Record<string, { id: string; email: string; c: any }> = {};
-const NAMES: Record<string, string> = { owner: "مالك الرواتب", hr: "معدّة المسير", fin: "المراجع المالي", gm: "المدير العام", mapr: "معتمد السلف", emp: "موظفة الق��ائم", mate: "زميلة القسائم" };
+const NAMES: Record<string, string> = { owner: "مالك الرواتب", hr: "معدّة المسير", fin: "المراجع المالي", gm: "المدير العام", mapr: "معتمد السلف", emp: "موظفة القسائم", mate: "زميلة القسائم" };
 for (const t of Object.keys(NAMES)) {
   const email = `hrpb-${t}-${run}@rikaz.test`;
   const r = await admin.auth.admin.createUser({ email, password: pw, email_confirm: true, user_metadata: { full_name: NAMES[t] } });

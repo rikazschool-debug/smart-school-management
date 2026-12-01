@@ -259,7 +259,7 @@ create or replace function public.mt_create(_school uuid, _kind text, _data json
 language plpgsql security definer set search_path=public as $$
 declare me uuid := auth.uid(); org uuid := school_org(_school); rid uuid; cat mt_categories; sub mt_categories; b mt_buses; yr int; n int; ref text; ex uuid[]; r mt_requests;
 begin
-  if _kind not in ('school','bus') then raise exception 'نوع غير معروف'; end if;
+  if _kind not in ('school','bus') then raise exception '��وع غير معروف'; end if;
   if not _mt_ok(me,_school,_kind,'request') then raise exception 'لا تملك تقديم طلبات % لهذا الفرع', case _kind when 'school' then 'صيانة المدارس' else 'صيانة الباصات' end using errcode='42501'; end if;
   if _key is not null then select id into rid from mt_requests where requested_by=me and client_key=_key; if rid is not null then return rid; end if; end if;
   if length(trim(coalesce(_data->>'title',''))) < 3 then raise exception 'العنوان مطلوب'; end if;
@@ -551,7 +551,7 @@ declare me uuid := auth.uid(); r mt_requests; pol record; fid uuid := gen_random
 begin
   select * into r from mt_requests x where x.id=_id;
   if r.id is null or r.status in ('closed','cancelled') or not (me=r.requested_by or (r.assignee_id=me and _mt_ok(me,r.school_id,r.kind,'execute')) or _perm_owner(me,r.org_id) or _mt_ok(me,r.school_id,r.kind,'follow'))
-    or not _mt_can_read(_id, me) then raise exception 'غير مصر�� بإرفاق ملف هنا' using errcode='42501'; end if;
+    or not _mt_can_read(_id, me) then raise exception 'غير مصرح بإرفاق ملف هنا' using errcode='42501'; end if;
   select * into pol from _file_policy(r.school_id);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
   if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
