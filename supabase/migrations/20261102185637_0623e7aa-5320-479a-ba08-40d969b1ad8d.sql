@@ -180,7 +180,7 @@ declare t record; s record; p text; r record; les uuid[]; ok boolean; d int; beg
            from _tt_courses(_tt) x join courses c on c.id=x.course_id join subjects sub on sub.id=c.subject_id join sections sec on sec.id=c.section_id join grades g on g.id=sec.grade_id loop
     slot_id := null; course_id := r.id;
     if r.teacher_id is null then code := 'no_teacher'; message := r.subn || ' — ' || r.secn || ': لا يوجد تكليف معتمد ساري'; return next;
-    elsif r.placed < r.weekly_periods then code := 'missing'; message := r.subn || ' ��� ' || r.secn || ': موزّع ' || r.placed || ' من ' || r.weekly_periods; return next; end if;
+    elsif r.placed < r.weekly_periods then code := 'missing'; message := r.subn || ' — ' || r.secn || ': موزّع ' || r.placed || ' من ' || r.weekly_periods; return next; end if;
     if r.needs_double and r.placed >= 2 then
       ok := false;
       for d in select distinct z.day from timetable_slots z where z.timetable_id=_tt and z.course_id=r.id loop

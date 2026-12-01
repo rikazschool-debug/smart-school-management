@@ -25,7 +25,7 @@ function normalizedLabel(value: string | null) {
 }
 
 const supportDepartments = new Set(["الخدمات المساندة", "خدمات مساندة", "الخدمات العامة", "خدمات عامة", "support", "support services"]);
-const supportTitles = new Set(["دعم الخدمات المساندة", "عامل نظافة", "عاملة نظافة", "حارس امن", "حارسة امن", "حارس مدرسة", "حارسة مدرسة", "سائق حافلة", "سائق حافلة مدرسية", "فني صيانة", "فنية صيانة", "مستخدم", "مستخدمة"]);
+const supportTitles = new Set(["دعم الخدمات المساندة", "عامل نظافة", "عاملة نظافة", "حارس امن", "حار��ة امن", "حارس مدرسة", "حارسة مدرسة", "سائق حافلة", "سائق حافلة مدرسية", "فني صيانة", "فنية صيانة", "مستخدم", "مستخدمة"]);
 
 function staffCategory(row: StaffFields): StaffCategory {
   if (row.kind === "تعليمي") return "تعليمي";

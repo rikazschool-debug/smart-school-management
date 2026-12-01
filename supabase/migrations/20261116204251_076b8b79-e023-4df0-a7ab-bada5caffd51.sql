@@ -283,7 +283,7 @@ begin
   if _en<=now() then raise exception 'نهاية الإسناد في الماضي'; end if;
   if length(_why)<3 then raise exception 'سبب الإسناد مطلوب'; end if;
   if exists(select 1 from sv_assignments o where o.school_id=_school and o.supervisor_id=_sup and o.cancelled_at is null and o.id is distinct from _id
-      and tstzrange(o.starts_at, o.ends_at) && tstzrange(_st, _en)) then raise exception 'يوجد إسناد آخر لهذا المشرف في الفرع نفسه يتداخل مع هذه ��لمدة'; end if;
+      and tstzrange(o.starts_at, o.ends_at) && tstzrange(_st, _en)) then raise exception 'يوجد إسناد آخر لهذا المشرف في الفرع نفسه يتداخل مع هذه المدة'; end if;
   if _id is null then
     insert into sv_assignments(org_id, school_id, supervisor_id, teacher_ids, course_ids, subject_ids, starts_at, ends_at, reason, created_by, updated_by)
     values (_org, _school, _sup, _t, _c, _s, _st, _en, _why, auth.uid(), auth.uid()) returning * into a;
@@ -442,7 +442,7 @@ begin
     update sv_forms set status='draft', return_reason=_reason, rev=rev+1, updated_at=now() where id=_id;
   elsif _action='publish' then
     if f.status<>'review' then raise exception 'يُنشر النموذج بعد المراجعة فقط'; end if;
-    if not private._sv_forms_admin(f.org_id) then raise exception 'ينشر النماذج مالك المجموعة أو مفوَّض��'; end if;
+    if not private._sv_forms_admin(f.org_id) then raise exception 'ينشر النماذج مالك المجموعة أو مفوَّضه'; end if;
     if auth.uid() = f.created_by or auth.uid() = f.updated_by then raise exception 'لا يعتمد أحد عمله: يحتاج النشر شخصًا غير من أعدّ الإصدار'; end if;
     update sv_forms set status='archived', archived_at=now(), rev=rev+1 where key=f.key and org_id=f.org_id and school_id is not distinct from f.school_id and status='published';
     update sv_forms set status='published', published_by=auth.uid(), published_at=now(), rev=rev+1, updated_at=now() where id=_id;

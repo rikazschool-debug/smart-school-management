@@ -374,7 +374,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 - G11 homework link: average or sum, "available" or "require all", preview with reasons (not submitted / returned / unpublished), latest published attempt only, never zero, no homework in two items, source grade id+rev stored; later changes are flagged (drift) and block approval, never applied silently.
 - G12 import: formula cells, duplicates, out-of-course students and out-of-range values listed with a downloadable error report; all-or-nothing; diff preview of changed cells only; same file (SHA-256) refused twice per gradebook.
 - G13 approval bound to the reviewed/submitted revision and to the revision on screen; department without an active head → administration reviews (flagged, notified); publish preview (scope = one course × period, counts, recipients); incomplete results need explicit confirmation; repeat publish = no-op (no version, no notification).
-- G14 family: child picker (verified children only), teacher note (gradebook_notes → grade_results.note after publish), publish date/version, per-child XLSX/PDF.
+- G14 family: child picker (verified children only), teacher note (gradebook_notes ��� grade_results.note after publish), publish date/version, per-child XLSX/PDF.
 - Evidence: scripts/grades-e2e.ts 100/100; vitest 37/37 (grades-calc 7); rls-e2e 94/94; Playwright (scripts/grades-browser-fixture.ts): teacher 12/12 (preview 73, revision, two-window conflict, row error, bad/good import, re-import no-op, note, submit), review→publish→family 12/13 — the one failure was a wrong expected value in the script (88.6 shown is correct: 45/50×30 + 88/100×70), fixed but not re-run.
 - Not verified: opening the exported PDF files (XLSX opened and checked); real devices.
 
@@ -449,7 +449,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - Gate pickup list: «نداء» beside each student; queued Arabic call ×3 on the gate device (announcer.ts).
 - Login toast «تم تسجيل الدخول إلى حساب <الدور>» (verified with demo teacher).
 - /app/profile for every account via my_profile(_school) (caller's own data only): name, photo (private avatars bucket, own folder), ID, mobile as 966…, teacher specialization/department/stages, vice stages, student class, guardian children. Verified with demo teacher.
-- Menu group «التواصل والعمل»: ال��واصل / الاجتماعات / التعميمات (/app/circulars); chat page no longer shows circulars/meetings tabs.
+- Menu group «التواصل والعمل»: التواصل / الاجتماعات / التعميمات (/app/circulars); chat page no longer shows circulars/meetings tabs.
 - Single student add now requires guardian name + mobile → auto-linked via upsert_student_guardian (import already linked when guardian columns filled).
 - create_organization refuses school-provisioned/phone-only logins; they see «حسابك بانتظار استكمال الربط».
 
@@ -933,7 +933,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 ## Nov 10 2026 — قالب «تجهيز حساب ولي الأمر»
 - ربط القالب المعتمد rikaz_guardian_account_ready (المتغيرات من WATI: 1 = اسم ولي الأمر، 2 = اسم المدرسة). الإشعار يُرسل مرة واحدة فقط عند إنشاء حساب ولي أمر جديد بجوال صالح؛ ربط أخ أو فرع آخر أو إعادة الاستيراد لا يكرره؛ هوية ولي الأمر نفسها في فرع آخر تستخدم الحساب نفسه. حالة الإشعار ظاهرة في قائمة أولياء الأمور. تحقق: استيراد Excel لأخوين بولي واحد (رسالة واحدة)، إعادة الاستيراد (لا رسالة)، إضافة يدوية بلا جوال ثم إضافة الجوال مرتين (رسالة واحدة)، أخ في فرع آخر (الحساب نفسه، لا رسالة). الصف الوحيد المنتظر قبل اعتماد القالب عُلّم «لم يُرسل».
 
-- Nov 10 2026 10:38 UTC: رسالة تجربة واحدة بقالب rikaz_guardian_account_ready إلى الرقم الذي وافق عليه المستخدم ببيانات وهمية (ولي أمر تجريبي / مدرسة ركاز التجريبية)؛ WATI قبلها (accepted)، والسحب الثاني لم يُعد الإرسال؛ حُذف سجل التجربة.
+- Nov 10 2026 10:38 UTC: رسالة تجربة واحدة بقالب rikaz_guardian_account_ready إلى الرقم الذي وافق عليه المستخدم ببيانات وهمية (ولي أمر تجريبي / مدرسة ركاز التجريبية)؛ WATI قبلها (accepted)، والسحب الثا��ي لم يُعد الإرسال؛ حُذف سجل التجربة.
 
 ## Nov 10 2026 — مجموعة الفصل داخل الفصل الافتراضي + تواصل الأسرة والطالب
 - مجموعة الفصل تبويب داخل الفصل الافتراضي لكل الحسابات المصرّح لها؛ إنشاء الفصل يجهّز المجموعة أو يعيد استخدام الموجودة؛ الروابط والإشعارات القديمة تُوجَّه للتبويب؛ صفحة «المجموعات» إدارية فقط.
@@ -1171,7 +1171,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## 2026-11-17 — prompt-465: حذف قسم صورة المبنى
 - أزيل عرض صورة المبنى ورفعها من الخريطة المدرسية، دون حذف الملفات المحفوظة أو تغيير بيانات المباني والغرف والصلاحيات.
-- منفّذ ومختبَر: 5 اختبارات قواعد الخريطة؛ رحلة قراءة بحساب المالك الاصطناعي تثبت غياب الصورة وأداة الرفع وبقاء إضافة الغرفة وتعديل بيانات المبنى. الدليل: /tmp/browser/fm465/check_map.py وmap.png؛ build OK.
+- منفّذ ومختبَر: 5 اختبارات قواعد الخريطة؛ رحلة قراءة بحساب المال�� الاصطناعي تثبت غياب الصورة وأداة الرفع وبقاء إضافة الغرفة وتعديل بيانات المبنى. الدليل: /tmp/browser/fm465/check_map.py وmap.png؛ build OK.
 
 ## 2026-11-17 — Mobile login overlay, review only
 
@@ -1252,7 +1252,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 ## prompt-506 — تصميم صفحات المستخدمين
 - رموز ألوان محلية لواجهات المدرسة: خلفية نعناعية، تمييز تركوازي للقائمة والأزرار، ولمسات ذهبية للعناوين. رؤوس الصفحات، بطاقات المؤشرات، وشريط التنقل مشتركة؛ واجهتا مدير النظام وأدمن المنصة تبقيان على التصميم الحالي.
 - رئيسية الطالب تستعمل جدوله وأعماله الحالية؛ بطاقات الاختبارات تعرض الدرجات المنشورة فقط. لا تغيير في الأقسام أو قواعد الوصول أو قاعدة البيانات، ولم يُنشر التحديث.
-- متحقق محليًا ببيانات محاكاة: رئيسية الطالب ومسار الحضور والاختبارات على الكمبيوتر والجوال، رئيسية ولي الأمر والمدير، واستثناء دورَي المالك. نجح اختبار استثناء ��لمالكين. في الاختبارات الأوسع ظهر إخفاقان سابقان في ترتيب الخريطة المدرسية وتسمية الكادر للوكيل. الاتصال بجلسة فعلية غير متحقق.
+- متحقق محليًا ببيانات محاكاة: رئيسية الطالب ومسار الحضور والاختبارات على الكمبيوتر والجوال، رئيسية ولي الأمر والمدير، واستثناء دورَي المالك. نجح اختبار استثناء المالكين. في الاختبارات الأوسع ظهر إخفاقان سابقان في ترتيب الخريطة المدرسية وتسمية الكادر للوكيل. الاتصال بجلسة فعلية غير متحقق.
 
 - prompt-507: خلفية الصفحات المدرسية في الوضع الفاتح ‎#F7F4ED‎. تحقق اللون في معاينة المتصفح ببيانات محاكاة على الكمبيوتر والجوال، مع بقاء القائمة الجانبية والوضع الداكن وواجهتَي المالك دون تغيير. لا نشر.
 
@@ -1422,7 +1422,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - صيانة باصات MB- وإسنادها ومتابعتها، تطابق المعاينة المجمعة، PDF/Excel خادميان محفوظان وحماية تنزيل، مستند من نص القاعدة المعتمد، محرر مسارات بديلة، تنبيه بعد الحفظ لـ12 مصدرًا.
 - أدلة: E 61/61؛ رحلة متصفح مسجلة الدخول 15/15؛ 42 اختبار Vitest؛ automation 30، registry 42، D 50، phase4 105، phase4b 67، phase5 50، phase6 82، B 67، B2 39، B3 54، C/C2 كل منهما45؛ المطابقة المالية12,668 بلا اختلاف. الملفات تحت عاملين1.275s؛ لا اختبارات إرسال حي.
 - غير مغلق: تشغيل عامل الملفات آليًا ينتظر إعداد اختبار مصرحًا به؛ المرفقات، هوية ملفات الخادم الكاملة والتفاعل الفوري لكل المصادر غير مكتملة. الملاحظات الأمنية السابقة1451 ليست محل هذه الجولة. التفاصيل: docs/automation-platform-phase-e.md؛ مصفوفة التغطية مولدة من السجل الحالي.
-- لم يُلمس الإنتاج أو النشر أو الأسرار أو WATI أو المهام الـ13 أو `_sf_balance`، ولا إرسال خارجي أو قواعد حقيقية نشطة؛ لم تبدأ F.
+- لم يُلمس الإنتاج أو ال��شر أو الأسرار أو WATI أو المهام الـ13 أو `_sf_balance`، ولا إرسال خارجي أو قواعد حقيقية نشطة؛ لم تبدأ F.
 
 ## 2026-11-27 — تحسين قائمة مركز الأتمتة (واجهة فقط)
 - قائمة من مستويين: أربع مجموعات واضحة بأيقونات ووصف وعدد الأقسام، ثم أقسام المجموعة المختارة فقط؛ إبراز القسم الحالي وتباين وتركيز لوحة مفاتيح واضحان.
@@ -1496,7 +1496,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - Nov 30: year-transition-e2e 19/19; promo-e2e 12/12 (checks 7/9 updated to the deferred-close rule, guardian-link fixture fixed); school-years 12/12; withdraw 13/13; offered-grades 8/8. Branch gating switched to schools.kind. UI not browser-tested.
 - Nov 30: year-transition 23/23 (server past-year + branch checks), sf-years 14/14 (carry-over re-run), rls 96/96, homework 37/37, promo 12/12, school-years 12/12, withdraw 13/13, offered-grades 8/8; schools-e2e #7 pre-existing.
 ## 2026-11-30 — مراجعة تحديث VPS بعد اللغة والأعوام
-- متابعة صور الإنتاج: ظهرت مفاتيح `header.home` و`sf.*` و`ws25.*`، وبقيت القوائم عربية بعد تبديل الاتجاه. قواميسها صحيحة في المصدر، لكن `sideEffects: false` يسمح بحذف تسجيل القواميس ذات الاستيراد الجانبي في بناء الإنتاج. حُصر استثناء tree shaking بملفات `src/i18n/*.ts` فقط، وأضيف اختبار يجمع نسخة مصغرة فعلية ويقارن أكثر من 17 ألف مفتاح وتنقل اللغة عربي/إنجليزي/عربي في عملية مستقلة، بما فيها عناوين الأدوار والقوائم المحسوبة. عُرّبت تسمية إعدادات مقسم؛ لا ترحيلات أو بيانات أو صلاحي��ت أو تغييرات خادم ضمن التصحيح.
+- متابعة صور الإنتاج: ظهرت مفاتيح `header.home` و`sf.*` و`ws25.*`، وبقيت القوائم عربية بعد تبديل الاتجاه. قواميسها صحيحة في المصدر، لكن `sideEffects: false` يسمح بحذف تسجيل القواميس ذات الاستيراد الجانبي في بناء الإنتاج. حُصر استثناء tree shaking بملفات `src/i18n/*.ts` فقط، وأضيف اختبار يجمع نسخة مصغرة فعلية ويقارن أكثر من 17 ألف مفتاح وتنقل اللغة عربي/إنجليزي/عربي في عملية مستقلة، بما فيها عناوين الأدوار والقوائم المحسوبة. عُرّبت تسمية إعدادات مقسم؛ لا ترحيلات أو بيانات أو صلاحيات أو تغييرات خادم ضمن التصحيح.
 - فشل فحص main بعد نجاح PR بسبب توقيت غير ثابت في اختبار جسر البصمة: عند المللي ثانية 950، قطع توقيت ADMS إلى الثانية وضع الحركة قبل حد التفعيل بـ50ms، فرفضها الحارس كما ينبغي. أُعيد إنتاج الفشل محليًا؛ صُحح الاختبار فقط ليغطي 0/899/900/950/999ms بحركة تقع فعلًا بعد التفعيل. بقي اختبار رفض الحركة السابقة للحد ومنطق الجسر دون تعديل. لا أثر على إعدادات الأجهزة أو السجلات أو الخدمات.
 - اكتُشف فرق بيئة موجود قبل النشر: خدمة push_worker وجداول push_* وتعديلات واجهتَي المحادثات والدليل وسياسة صور المحادثات، خارج سجل تطبيق الويب. حُفظت بصمات 61 كائنًا إضافيًا وثلاثة تغييرات و101 امتياز قائم في وصف إنتاج مقيد؛ لا DDL أو أسرار في الوصف. المقارنة ترفض أي تغيير جديد أو تعارض مع مصدر التطبيق، ولا تتجاهل فروقًا غير مسجلة. دور الاستعادة المؤقت NOLOGIN بلا كلمة مرور أو صلاحيات إدارية أو عضويات؛ لا تعديل للدور أو الخدمة الحقيقيين. أضيفت 11 حالة حراسة لهذا الحد.
 - فحص الق��اءة الفعلي بدأ من إنتاج `7aafe24e` (763 ترحيلة) مقابل GitHub `f2b9e512`، ثم جرى إدخال الاستبدال المعتمد `946d908e` دون فقد عمل المراجعة. التطبيق والخدمات سليمة؛ بقي الإنتاج دون تغيير أثناء التجهيز.

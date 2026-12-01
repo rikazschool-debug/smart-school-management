@@ -145,7 +145,7 @@ begin
   if auth.uid() is null or not is_guardian_of(_student) then raise exception 'غير مصرح'; end if;
   select * into x from _ev_g_teachers(_student) where teacher_id=_teacher;
   if x.teacher_id is null then raise exception 'هذا المعلم لا يدرّس ابنك حاليًا'; end if;
-  if exists(select 1 from teachers where id=_teacher and user_id=auth.uid()) then raise exception 'لا يمكنك تقييم نفسك'; end if;
+  if exists(select 1 from teachers where id=_teacher and user_id=auth.uid()) then raise exception 'لا ��مكنك تقييم نفسك'; end if;
   _org := school_org(x.school_id);
   if not section_enabled(_org,'evaluation') then raise exception 'القسم غير متاح'; end if;
   f := _ev_form(_org,'guardian','');
@@ -317,7 +317,7 @@ begin
   if coalesce(trim(_title),'')='' or jsonb_typeof(_items)<>'array' or jsonb_array_length(_items)=0 then raise exception 'العنوان والبنود مطلوبة'; end if;
   for i in select * from jsonb_array_elements(_items) loop
     if coalesce(i->>'code','')='' or coalesce(trim(i->>'text'),'')='' then raise exception 'لكل بند رمز ونص'; end if;
-    if i->>'code' = any(codes) then raise exception 'رمز بند مكرر'; end if; codes := codes || (i->>'code');
+    if i->>'code' = any(codes) then raise exception 'ر��ز بند مكرر'; end if; codes := codes || (i->>'code');
     if i ? 'weight' and (i->>'weight')::numeric <= 0 then raise exception 'الوزن يجب أن يكون موجبًا'; end if;
   end loop;
   -- replace an existing draft, else new version

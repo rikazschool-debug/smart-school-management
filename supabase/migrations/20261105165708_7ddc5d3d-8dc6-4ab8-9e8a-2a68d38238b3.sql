@@ -29,7 +29,7 @@ create or replace function public._hr_rep_meta() returns jsonb language sql immu
  {"key":"R08","title":"بيانات العقارات","sec":"hr_housing","ext":"housing","source":"العقارات","filters":["school"],"rule":"حقول الاستثمار غير مفعلة"},
  {"key":"R09","title":"الوحدات والسعة والإشغال","sec":"hr_housing","ext":"housing","source":"الوحدات","filters":["school"],"rule":"هيكل وسعة وإشغال"},
  {"key":"R10","title":"الأداء الوظيفي","sec":"hr_performance","ext":"performance","source":"تقييمات الأداء","filters":["school","status"],"rule":"بلا أدلة؛ يظهر النشر والاعتراض"},
- {"key":"R11","title":"حضور الجوال","sec":"hr_attendance","source":"البصمات الخام (جوال)","filters":["school","from","to"],"rule":"المسافة والدقة لمن يملك إعدادات الحض��ر فقط"},
+ {"key":"R11","title":"حضور الجوال","sec":"hr_attendance","source":"البصمات الخام (جوال)","filters":["school","from","to"],"rule":"المسافة والدقة لمن يملك إعدادات الحضور فقط"},
  {"key":"R12","title":"حضور البصمة","sec":"hr_attendance","source":"البصمات الخام (جهاز) والنتيجة اليومية","filters":["school","from","to"],"rule":"الخام مقابل النتيجة"},
  {"key":"R13","title":"الإجازات","sec":"hr_leave","source":"طلبات الإجازة","filters":["school","from","to","status"],"rule":"الحالة والمدة"},
  {"key":"R14","title":"الاستئذان","sec":"hr_leave","source":"—","filters":[],"unavailable":"لا يوجد في ركاز استئذان بالساعات حاليًا؛ الإجازات بالأيام فقط"},

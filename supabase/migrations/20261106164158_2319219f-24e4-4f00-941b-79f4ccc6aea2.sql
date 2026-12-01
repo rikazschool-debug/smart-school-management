@@ -167,7 +167,7 @@ declare t support_tickets; q text := nullif(btrim(coalesce(_q,'')),''); begin
   if t.id is null or t.scope<>'school' or not _support_tcan(t,'followers') then raise exception 'غير مصرح' using errcode='42501'; end if;
   if q is not null then q := replace(replace(replace(q, '\', '\\'), '%', '\%'), '_', '\_'); end if;
   return query
-    select distinct on (m.user_id) m.user_id, coalesce(p.full_name,'—')::text, m.role::text, s.name::text, dd.name::text
+    select distinct on (m.user_id) m.user_id, coalesce(p.full_name,'���')::text, m.role::text, s.name::text, dd.name::text
     from memberships m join schools s on s.id=m.school_id left join profiles p on p.id=m.user_id
       left join teachers tt on tt.user_id=m.user_id and tt.school_id=m.school_id
       left join departments dd on dd.id=coalesce(m.department_id, tt.department_id)

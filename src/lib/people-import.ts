@@ -26,7 +26,7 @@ export const FIELDS: Record<IKind, Field[]> = {
     { key: "display_name", label: "الاسم المعروض", hint: "اختياري — يُملأ تلقائيًا بالاسم الأول والأخير، ويجب ألا يتكرر لشخص آخر في المؤسسة", syn: ["الاسم المعروض", "اسم العرض", "display name"] },
     { key: "national_id", label: "هوية ولي الأمر أو إقامته", required: true, hint: "مطلوب — 10 أرقام، يُكتب نصًا", syn: ["هوية ولي الأمر أو إقامته", "هوية ولي الأمر", "رقم هوية ولي الأمر", "هوية ولي الامر", "رقم الهوية"] },
     { key: "phone", label: "الجوال المعتمد", required: true, hint: "مطلوب — 05XXXXXXXX، يُرسل إليه رمز الدخول", syn: ["الجوال المعتمد", "جوال ولي الأمر", "الجوال", "رقم الجوال", "جوال ولي الامر"] },
-    { key: "email", label: "البريد (اختياري)", hint: "اختياري", syn: ["البريد (اختياري)", "البريد", "البريد الإلكتروني"] },
+    { key: "email", label: "البريد (اختياري)", hint: "اختي��ري", syn: ["البريد (اختياري)", "البريد", "البريد الإلكتروني"] },
     { key: "relationship", label: "صلة القرابة", hint: "أب / أم / أخ / أخت / أخرى", syn: ["صلة القرابة", "القرابة", "صلة ولي الأمر"] },
     { key: "student_nid", label: "هوية الابن", hint: "هوية الابن أو رقمه في C‑Smart (أحدهما على الأقل)", syn: ["هوية الابن", "هوية الطالب", "رقم هوية الطالب"] },
     { key: "student_csmart", label: "رقم الابن في C‑Smart", hint: "يُكتب نصًا وتُحفظ الأصفار الأولى", syn: ["رقم الابن في C‑Smart", "رقم الطالب الداخلي", "رقم C-Smart", "C-Smart"] },
@@ -337,7 +337,7 @@ export function validate(kind: PKind, rows: RawRow[], lk: Lookups): CheckedRow[]
       const byCsStored = byCs ? lk.rowCsmart?.get(byCs) : undefined;
       // never re-point an existing link or merge two students: any mismatch is a conflict for manual review
       if (byCs && cs && byCsStored && byCsStored !== cs) e.push(`تعارض: رقم C‑Smart «${cs}» يطابق الرقم المسجل «${byCsStored}» بعد تجاهل حالة الحروف فقط — يُرفض حتى تُعتمد مواصفات C‑Smart، صحّح الرقم ليطابق المسجل حرفيًا`);
-      else if (byCs && byCs !== byNid) e.push(byNid ? "تعارض: رقم C‑Smart مسجل لطالب آخر غير صاحب الهوية — راجع السجلين يدويًا" : "تعارض: رقم C‑Smart مسجل ل��الب آخر بهوية مختلفة — راجع يدويًا");
+      else if (byCs && byCs !== byNid) e.push(byNid ? "تعارض: رقم C‑Smart مسجل لطالب آخر غير صاحب الهوية — راجع السجلين يدويًا" : "تعارض: رقم C‑Smart مسجل لطالب آخر بهوية مختلفة — راجع يدويًا");
       else if (byNid && cs && stored && stored !== cs) e.push(`تعارض: الطالب مسجل برقم C‑Smart مختلف (${stored}) — لن يُستبدل تلقائيًا`);
       if (byNid) { out.existingId = byNid; notes.push(cs && !stored ? "الطالب موجود مسبقًا — سيُضاف رقم C‑Smart لسجله" : "الطالب موجود مسبقًا — لن يُكرر، تُستكمل بقية الخطوات"); }
       if (!cs) notes.push("ينقص رقم C‑Smart — لن يتمكن الطالب من الدخول حتى يُضاف");

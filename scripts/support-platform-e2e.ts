@@ -28,7 +28,7 @@ try {
   const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة دعم", _school_name: "فرع" })).data; orgs.push(org);
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
   await admin.from("memberships").insert([{ user_id: pr.id, org_id: org, school_id: A, role: "principal" }, { user_id: t.id, org_id: org, school_id: A, role: "teacher" }, { user_id: g.id, org_id: org, school_id: A, role: "guardian" }]);
-  const mk = (c: any) => c.rpc("support_create", { _scope: "school", _school: A, _title: "مشكلة دخول", _body: "لا أستطيع فتح الصفحة", _priority: "normal", _category: null, _student: null, _client_key: randomUUID() });
+  const mk = (c: any) => c.rpc("support_create", { _scope: "school", _school: A, _title: "مشكلة دخول", _body: "ل�� أستطيع فتح الصفحة", _priority: "normal", _category: null, _student: null, _client_key: randomUUID() });
   const tt = await mk(t.c), tg = await mk(g.c), tp = await mk(pr.c), to = await mk(owner.c);
   check("teacher, guardian, principal and group owner can all open a ticket", !tt.error && !tg.error && !tp.error && !to.error, [tt.error, tg.error, tp.error, to.error]);
   const L = (c: any, box: string) => c.rpc("support_list", { _box: box, _school: null, _q: null, _status: null, _priority: null, _category: null, _from: null, _to: null, _limit: 100, _offset: 0, _assignee: null, _dept: null });

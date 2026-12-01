@@ -71,7 +71,7 @@ async def main():
         btn = await t.get_by_role("button", name="مشاركة الشاشة", exact=True).count()
         check("6 revoking permission stops the share for everyone and removes the share button", gone and btn == 0, [gone, btn, await t.get_by_test_id("my-screen-preview").count(), await pr.get_by_test_id("screen-view").count()])
         # remove principal, cannot return
-        await host.get_by_test_id("person-مديرة ال��رع ب").get_by_role("button", name="إزالة").click(); await confirm(host)
+        await host.get_by_test_id("person-مديرة الفرع ب").get_by_role("button", name="إزالة").click(); await confirm(host)
         await pr.wait_for_timeout(6000)
         removed = await pr.get_by_role("button", name="مغادرة").count() == 0
         await pr.goto(ROOM); await pr.wait_for_timeout(5000)

@@ -326,7 +326,7 @@ begin
   if per is null or per < 1 or per > 100 then return _api_err(400, 'bad_parameter', 'per_page: من 1 إلى 100'); end if;
   if _q ? 'sort' then
     srt := _q->>'sort';
-    if not exists (select 1 from jsonb_array_elements_text(r->'sortable') s where s = srt) then return _api_err(400, 'bad_parameter', 'sort: غير مدعوم لهذا المو��د'); end if;
+    if not exists (select 1 from jsonb_array_elements_text(r->'sortable') s where s = srt) then return _api_err(400, 'bad_parameter', 'sort: غير مدعوم لهذا المورد'); end if;
     if not srt = any(f) then return _api_err(403, 'forbidden_fields', 'لا يمكن الفرز بحقل غير مصرح به'); end if;
   else
     srt := coalesce((select s from jsonb_array_elements_text(r->'sortable') s where s = any(f) limit 1), 'id');

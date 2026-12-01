@@ -73,7 +73,7 @@ try {
   if (dry.status >= 500) console.log("dbg", (await admin.from("api_requests").select("code").eq("key_id", tk.key.id).eq("status", 500).limit(1)).data);
   check("9 test key: full validation, dry_run, nothing saved", dry.status < 300 && dry.body.dry_run === true && before === after, [dry, before, after]);
 
-  const l = await owner.c.rpc("api_key_save", { _org: org, _id: null, _p: { ...p, name: "مفتاح إنتاج", env: "live" }, _reason: null });
+  const l = await owner.c.rpc("api_key_save", { _org: org, _id: null, _p: { ...p, name: "مفتاح إنتا��", env: "live" }, _reason: null });
   const lsec = (l.data as any)?.secret as string, lid = (l.data as any)?.key?.id;
   const body = { school_id: A, external_id: "ext-2", student_name: "متقدم حقيقي تجريبي", guardian_phone: "0553334444" };
   const c1 = await call(lsec, "POST", ["admissions"], {}, body, "idem-adm-0001");

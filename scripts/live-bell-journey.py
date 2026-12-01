@@ -16,7 +16,7 @@ async def main():
         print("insert", r.status_code)
         await pg.wait_for_timeout(4000)
         after = await pg.locator('a[aria-label^="الإشعارات"]').get_attribute("aria-label")
-        print("before:", before, "| after:", after, "| in list:", await pg.get_by_text("إشعار فو��ي للتجربة").count())
+        print("before:", before, "| after:", after, "| in list:", await pg.get_by_text("إشعار فوري للتجربة").count())
         await pg.screenshot(path="/tmp/browser/la/live_bell.png")
         await b.close()
 asyncio.run(main())

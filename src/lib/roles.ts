@@ -19,7 +19,7 @@ export const ROLE_LABELS: Record<Role, string> = trLabels({
   org_owner: "مدير النظام",
   principal: "مدير المدرسة",
   vice_principal: "الوكيل",
-  dept_head: "رئيس القسم",
+  dept_head: "رئ��س القسم",
   supervisor: "المشرف التربوي",
   student_affairs: "شؤون الطلاب والقبول",
   teacher: "المعلم",

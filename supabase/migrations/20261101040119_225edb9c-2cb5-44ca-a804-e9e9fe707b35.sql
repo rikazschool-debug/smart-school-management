@@ -434,7 +434,7 @@ create or replace function public.decide_report(_id uuid, _status text, _decisio
 declare r record; m record; begin
   select * into r from message_reports where id=_id for update;
   if r is null or not _report_reviewer(r.org_id, r.school_id) then raise exception 'غير مصرح'; end if;
-  if _status not in ('resolved','dismissed','open') then raise exception 'حالة غير صالحة'; end if;
+  if _status not in ('resolved','dismissed','open') then raise exception 'حالة غير ��ال��ة'; end if;
   if length(btrim(coalesce(_decision,''))) < 3 then raise exception 'اذكر سبب القرار'; end if;
   update message_reports set status=_status, decision=_decision, reviewed_by=auth.uid(), reviewed_at=now() where id=_id;
   if _hide and _status<>'open' then
