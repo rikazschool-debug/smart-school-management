@@ -23,7 +23,7 @@ async def main():
                 await o.get_by_label("عنوان البرنامج").fill(f"برنامج مهارات المذاكرة {U}"); await o.get_by_label("البداية").fill(today); await o.get_by_label("النهاية").fill(today)
                 await o.get_by_label("الأهداف").fill("تحسين تنظيم وقت المذاكرة لدى الطلاب"); await o.get_by_label("مؤشر النجاح").fill("انتظام تسليم الواجبات")
                 await o.get_by_role("button", name="حفظ البرنامج").click()
-                card = o.locator("li").filter(has_text=f"برنامج مهارات المذاك��ة {U}")
+                card = o.locator("li").filter(has_text=f"برنامج مهارات المذاكرة {U}")
                 await expect(card).to_be_visible(timeout=20000); check(f"{tag}: program appears in the annual plan", True)
                 await card.get_by_role("button", name="تسجيل التنفيذ").click(); await answer(o, "ما الذي تحقق", "انتظم 18 طالبًا في تسليم الواجبات"); await answer(o, "عدد المستفيدين", "18")
                 await expect(card.get_by_text("المستفيدون: 18")).to_be_visible(timeout=20000); check(f"{tag}: program execution recorded with outcome", True)

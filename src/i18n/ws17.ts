@@ -1177,7 +1177,7 @@ const ar: Dict = {
   "hr.lv.st.rejected": "مرفوض",
   "hr.lv.st.returned": "أُعيد للتعديل",
   "hr.lv.st.superseded": "عُدّلت بطلب لاحق",
-  "hr.lv.subDays": "أ��ام غياب مسجلة للبدلاء: ",
+  "hr.lv.subDays": "أيام غياب مسجلة للبدلاء: ",
   "hr.lv.submitted": "قُدّم",
   "hr.lv.suspended": "موقوف",
   "hr.lv.tab.balances": "الأرصدة",

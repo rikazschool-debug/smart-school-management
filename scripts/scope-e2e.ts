@@ -73,7 +73,7 @@ try {
 
   // ---- 1. scope management: principal only, role-checked, audited ----
   const setScope = (u: any, who: any, kind: string, d: string[], t: string[]) => u.c.rpc("set_staff_scope", { _school: S, _user: who.id, _kind: kind, _departments: d, _teachers: t });
-  check("1a principal sets vice 1 scope = department ��لعلوم", !(await setScope(pr, v1, "vice", [D1.id], [])).error);
+  check("1a principal sets vice 1 scope = department العلوم", !(await setScope(pr, v1, "vice", [D1.id], [])).error);
   check("1b principal sets vice 2 scope = teacher 3 by name", !(await setScope(pr, v2, "vice", [], [T[2].id])).error);
   check("1c principal assigns teacher 2 to the supervisor", !(await setScope(pr, sup, "supervisor", [], [T[1].id])).error);
   const vSelf = await setScope(v1, v1, "vice", [D1.id, D2.id], []);

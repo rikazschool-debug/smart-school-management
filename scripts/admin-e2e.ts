@@ -36,7 +36,7 @@ try {
   const tRows = []; for (const u of [t1, t2]) tRows.push((await admin.from("teachers").insert({ school_id: S, full_name: "معلم " + u.id.slice(0, 4), user_id: u.id, status: "active" }).select().single()).data!.id);
   const sc = await pr.c.rpc("set_staff_scope", { _school: S, _user: vp.id, _kind: "vice", _departments: [], _teachers: tRows });
   if (sc.error) throw sc.error;
-  const formD = { name: "طلب نشاط مدرسي", purpose: "أنشطة", audience: ["teacher"], handler_user: vp.id, allow_files: true,
+  const formD = { name: "طل�� نشاط مدرسي", purpose: "أنشطة", audience: ["teacher"], handler_user: vp.id, allow_files: true,
     fields: [{ label: "اسم النشاط", type: "text", required: true }, { label: "التاريخ", type: "date", required: true }, { label: "النوع", type: "choice", options: ["ثقافي", "رياضي"], required: false }] };
   // ---- forms ----
   const fx = await vp.c.rpc("adm_save_form", { _id: null, _school: S, _d: formD });

@@ -36,7 +36,7 @@ async def main():
             if who == "st2":
                 import os
                 SB = os.environ["SUPABASE_URL"]; SR = os.environ["SUPABASE_SERVICE_ROLE_KEY"]
-                rr = rpc(F["principal"], "class_group_remove_member", {"_conv": F["gA"], "_user": json.loads(requests.get(f"{_URL}/auth/v1/user", headers={"apikey": _PK, "Authorization": "Bearer " + tok(F["st2"])}).text)["id"], "_reason": "اختب��ر سحب الوصول"})
+                rr = rpc(F["principal"], "class_group_remove_member", {"_conv": F["gA"], "_user": json.loads(requests.get(f"{_URL}/auth/v1/user", headers={"apikey": _PK, "Authorization": "Bearer " + tok(F["st2"])}).text)["id"], "_reason": "اختبار سحب الوصول"})
                 t3 = f"بعد السحب {uuid.uuid4().hex[:5]}"; send(F["teacher"], t3)
                 await p.wait_for_timeout(8000)
                 check("st2: after access removed while open, new messages do not appear", rr.ok and not await seen(p, t3, 2000))
