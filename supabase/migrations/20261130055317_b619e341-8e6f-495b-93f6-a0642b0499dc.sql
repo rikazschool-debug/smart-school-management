@@ -30,7 +30,7 @@ create or replace function public.school_year_approve(_school uuid, _year uuid) 
 language plpgsql security definer set search_path=public as $$
 declare o uuid := school_org(_school); y academic_years; prev uuid;
 begin
-  if o is null or not is_org_owner(o) then raise exception 'اعتماد العام من صلاحية مدير ��لنظام فقط'; end if;
+  if o is null or not is_org_owner(o) then raise exception 'اعتماد العام من صلاحية مدير النظام فقط'; end if;
   select * into y from academic_years where id=_year and school_id=_school for update;
   if y.id is null then raise exception 'العام غير موجود في هذه المدرسة'; end if;
   if y.is_current then return jsonb_build_object('ok',true,'already',true); end if;

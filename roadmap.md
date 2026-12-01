@@ -4,7 +4,7 @@
 - [x] Verify 1,000 SAR historical debt → 400 SAR cash → 600 SAR and one internal receipt without repricing (live rollback + isolated delegated accountant).
 - [x] Server recheck: stage/grade management, KG course choices, two-school/year setup parity 4/4; seven-table 278-row baseline unchanged; targeted tests 66/66.
 - [x] One factual report: docs/closed-year-finance-results-20261201.md; no publishing/production changes.
-- [ ] Signed-in ���/course/setup/school-switch browser journeys and matching screenshots — blocked: user-managed Supabase session minting refused.
+- [ ] Signed-in ⋮/course/setup/school-switch browser journeys and matching screenshots — blocked: user-managed Supabase session minting refused.
 
 - [x] Nov 28 approval: clean the exact 149 remaining non-protected org IDs on rikaz2027 only, after a restorable backup; preserve both protected orgs and all six schools; administrative-only temporary exception, then restore original guards.
 - [x] Nov 28: complete the comprehensive assignment through stage 9 without publishing or touching production (closed functionally Nov 30; see docs/automation-phase-9-final-review.md).
@@ -145,7 +145,7 @@
 
 ## موجز v3 (docs/workspace-years-brief-v3.md) — مفتوح
 - [~] Prompt 579: receiving-school promotion, closed-year attendance/debt write gates, signed-in branch/central navigation checks, promoted+graduated financial accounts, exact 1000+3000−400 / reversal browser acceptance; test DB only; one factual report.
-- [~] ١ تسميات وبطاقة الفرع غير التعليمي والوثائق والمستندات (منفّذ دون اختبار متصفح)؛ تنظيف القوائم الجانبية مفتوح
+- [~] ١ تسميات وبطاقة الفرع غير التعليمي والوثائق والمستندات (من��ّذ دون اختبار متصفح)؛ تنظيف القوائم الجانبية مفتوح
 - [~] بطاقة «الرصيد السابق المتبقي» (منفّذ دون اختبار متصفح)
 - [ ] ٢ حصر أثر العام داخل المدرسة (الأقسام المركزية لا ترث العام)
 - [ ] ٣ صلاحيات الأعوام السابقة لكل مستخدم: مغلق / عرض فقط / عرض وتعديل، وإلغاء منح الأدوار

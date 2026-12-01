@@ -263,7 +263,7 @@ begin
   if not _mt_ok(me,_school,_kind,'request') then raise exception 'لا تملك تقديم طلبات % لهذا الفرع', case _kind when 'school' then 'صيانة المدارس' else 'صيانة الباصات' end using errcode='42501'; end if;
   if _key is not null then select id into rid from mt_requests where requested_by=me and client_key=_key; if rid is not null then return rid; end if; end if;
   if length(trim(coalesce(_data->>'title',''))) < 3 then raise exception 'العنوان مطلوب'; end if;
-  if length(trim(coalesce(_data->>'description',''))) < 5 then raise exception 'و��ف العطل مطلوب'; end if;
+  if length(trim(coalesce(_data->>'description',''))) < 5 then raise exception 'وصف العطل مطلوب'; end if;
   if coalesce(_data->>'priority','normal') not in ('low','normal','high','urgent') then raise exception 'أولوية غير صالحة'; end if;
   select * into cat from mt_categories where id=nullif(_data->>'category_id','')::uuid and kind=_kind and parent_id is null and active and (org_id is null or org_id=org);
   if cat.id is null then raise exception 'اختر التصنيف الرئيسي'; end if;

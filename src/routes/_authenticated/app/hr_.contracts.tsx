@@ -426,7 +426,7 @@ function Templates({ org, admin, onClose }: { org: string; admin: boolean; onClo
   return (
     <section className="rounded-xl border bg-card p-4" aria-label={tr("ctr.183")}>
       <div className="mb-3 flex items-center gap-2"><p className="flex-1 font-bold">{tr("ctr.64")}</p>{admin && !f && <Button size="sm" onClick={() => setF({ id: null, name: "", body: "", active: true })}><Plus className="size-4" />{tr("ctr.65")}</Button>}<Button variant="ghost" size="sm" onClick={onClose} aria-label={tr("ctr.155")}><X className="size-4" /></Button></div>
-      <p className="mb-2 text-xs text-muted-foreground">{tr("ctr.71")} {"{{الاسم}} {{الرقم_الوظيفي}} {{الوظيفة}} {{المدرسة}} {{رقم_العقد}} {{البداية}} {{النهاية}}"}{tr("ctr.72")} {admin ? "" : tr("ctr.185")}</p>
+      <p className="mb-2 text-xs text-muted-foreground">{tr("ctr.71")} {"{{الاسم}} {{الرقم_الوظيف��}} {{الوظيفة}} {{المدرسة}} {{رقم_العقد}} {{البداية}} {{النهاية}}"}{tr("ctr.72")} {admin ? "" : tr("ctr.185")}</p>
       {f && (
         <form className="mb-3 space-y-2" onSubmit={(e) => { e.preventDefault(); save.mutate(); }}>
           <Input aria-label={tr("ctr.186")} placeholder={tr("ctr.186")} required value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />

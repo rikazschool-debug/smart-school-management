@@ -106,7 +106,7 @@ declare p sv5_portfolio; sch uuid; t uuid; src jsonb; per jsonb; ttl text:=btrim
  select * into p from sv5_portfolio where id=_id for update;
  if p.id is null or not private._sv5_pf_read(p) then raise exception 'عنصر الملف المهني غير متاح لصلاحيتك'; end if;
  if not private._sv_is_teacher(p.teacher_id) then raise exception 'يعدّل العنصر المعلم صاحب الملف فقط'; end if;
- if p.status not in ('proposed','returned') then raise exception 'العنصر المتحقق منه لا يُعدّل'; end if;
+ if p.status not in ('proposed','returned') then raise exception 'العنصر ال��تحقق منه لا يُعدّل'; end if;
  if p.rev<>_rev then raise exception 'تغيّر العنصر بعد فتحه؛ حدّث الصفحة'; end if;
  if length(ttl)<3 then raise exception 'العنوان قصير'; end if;
  update sv5_portfolio set domain=dom,title=ttl,reflection=refl,status='proposed',rev=rev+1 where id=_id;

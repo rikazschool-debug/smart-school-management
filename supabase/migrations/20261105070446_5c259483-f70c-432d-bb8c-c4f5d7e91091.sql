@@ -419,7 +419,7 @@ begin
   if not _hr_at_ok(_emp,'record') then raise exception 'غير مصرح'; end if;
   if e.user_id = auth.uid() then raise exception 'لا تسجل بصمة لنفسك يدويًا؛ قدّم طلب تصحيح'; end if;
   if _source not in ('manual','import') then raise exception 'مصدر غير صالح'; end if;
-  if _at is null or _at > now() + interval '5 minutes' then raise exception 'الوق�� غير صالح'; end if;
+  if _at is null or _at > now() + interval '5 minutes' then raise exception 'الوقت غير صالح'; end if;
   if nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'السبب مطلوب'; end if;
   if nullif(btrim(coalesce(_key,'')),'') is null then raise exception 'مفتاح العملية مطلوب'; end if;
   sch := _hr_emp_school(_emp);

@@ -315,7 +315,7 @@ try {
   await admin.from("homework_grades").update({ score: 10, rev: 3 }).eq("id", hw2g[s1.id]!);
   const rv = sh2.gradebook.revision;
   const apStale = await pr.c.rpc("gb_approve", { _gb: G2, _accept: true, _reason: null, _revision: rv - 1 });
-  check("approving a stale on-screen version is refused", !!apStale.error && /��سخة/.test(apStale.error.message), apStale.error?.message);
+  check("approving a stale on-screen version is refused", !!apStale.error && /نسخة/.test(apStale.error.message), apStale.error?.message);
   const apOk = await pr.c.rpc("gb_approve", { _gb: G2, _accept: true, _reason: null, _revision: rv });
   check("approval binds the reviewed version", !apOk.error, apOk.error?.message);
   const bound = (await pr.c.from("gradebooks").select("revision, reviewed_revision, approved_revision").eq("id", G2).single()).data;

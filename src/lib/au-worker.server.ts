@@ -15,7 +15,7 @@ export async function dispatchAuMessages(limit = 20) {
   let sent = 0;
   for (const m of (data ?? []) as unknown as { id: number; phone: string; template: string; params: Record<string, string>; client_ref: string }[]) {
     const out = await sendAutomatic(base, token, m.template, m.phone, `au-${m.client_ref}`, m.params);
-    await a.rpc("_au_msg_done" as never, { _id: m.id, _status: out.status, _provider: out.providerRef, _detail: out.status === "accepted" ? null : "رفض المزود أو لم يؤ��د الاستلام" } as never);
+    await a.rpc("_au_msg_done" as never, { _id: m.id, _status: out.status, _provider: out.providerRef, _detail: out.status === "accepted" ? null : "رفض المزود أو لم يؤكد الاستلام" } as never);
     sent++;
   }
   return { sent, paused: false };

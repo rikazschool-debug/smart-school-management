@@ -205,7 +205,7 @@ begin
     if r.status='pending_hr' and r.manager_by = auth.uid() then raise exception 'وافقتَ مديرًا مباشرًا؛ يلزم معتمد آخر من الموارد البشرية'; end if;
     raise exception 'غير موجود أو غير مصرح';
   end if;
-  if r.rev <> _rev then raise exception 'تغيّر الطلب؛ ��دّث الصفحة'; end if;
+  if r.rev <> _rev then raise exception '��غيّر الطلب؛ ��دّث الصفحة'; end if;
   if _decision='reject' and nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر سبب الرفض'; end if;
   stg := case when r.status='pending_manager' then 'manager:' else 'hr:' end;
   if _decision='reject' then
