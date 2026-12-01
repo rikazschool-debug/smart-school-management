@@ -32,7 +32,7 @@ async def main():
         await a.get_by_text(X["title"]).first.click(); await a.wait_for_timeout(3500)
         body = await a.locator("main").inner_text()
         check("5 follower reads the public reply", "رد علني من المالك" in body)
-        check("6 follower sees no internal note and no reply box", "ملاح��ة داخلية سرية" not in body and await a.locator("textarea").count() == 0, body[:300])
+        check("6 follower sees no internal note and no reply box", "ملاحظة داخلية سرية" not in body and await a.locator("textarea").count() == 0, body[:300])
         check("7 follower sees a read-only notice", "متابع لهذه التذكرة" in body)
         await a.screenshot(path=SH + "s7_follower_phone.png")
         p = await login(br, "p1")

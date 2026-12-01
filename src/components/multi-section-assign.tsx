@@ -76,7 +76,7 @@ export function MultiSectionAssign({ schoolId, canCreateCourses, canApprove = fa
           if (c.error) throw c.error; cid = c.data.id as string; made++;
         }
         if (!teacher) { ok++; continue; }
-        if (takenBy(sec)) throw new Error(`��كلف بها ${takenBy(sec)}`);
+        if (takenBy(sec)) throw new Error(`مكلف بها ${takenBy(sec)}`);
         const a = await db.from("teacher_assignments").insert({ school_id: schoolId, course_id: cid, teacher_id: teacher, start_date: start, end_date: end || null, status: "pending" }).select("id").single();
         if (a.error) throw a.error;
         ok++;

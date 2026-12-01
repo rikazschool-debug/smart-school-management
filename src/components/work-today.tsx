@@ -39,7 +39,7 @@ export function WorkToday({ schoolId }: { schoolId: string }) {
     { n: d.hw_to_grade ?? 0, label: tw("تسليم واجب أو اختبار بانتظار تصحيحي"), to: "/app/homework", icon: BookOpenCheck },
     { n: d.hw_due ?? 0, label: tw("واجب يستحق خلال 3 أيام ولم أسلّمه"), to: "/app/homework", icon: BookOpenCheck, urgent: true },
     { n: d.tasks_overdue, label: tw("تكليف متأخر"), to: "/app/admin", icon: ClipboardCheck, urgent: true },
-    { n: d.tasks, label: tw("تكليف مفتوح لي"), to: "/app/admin", icon: ClipboardCheck },
+    { n: d.tasks, label: tw("��كليف مفتوح لي"), to: "/app/admin", icon: ClipboardCheck },
     { n: d.requests_handle, label: tw("طلب إداري أعالجه"), to: "/app/admin", icon: Inbox },
     { n: d.requests_mine, label: tw("طلب إداري قدّمته"), to: "/app/admin", icon: Inbox },
     ...mt("school"), ...mt("bus"),

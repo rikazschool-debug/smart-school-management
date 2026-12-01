@@ -49,7 +49,7 @@ declare s students; old student_cards; nid uuid;
 begin
   select * into s from students where id=_student;
   if s.id is null or not public.can_manage_students(s.school_id) then raise exception 'غير مصرح'; end if;
-  if s.status <> 'active' then raise exception 'الطالب غير ��شط'; end if;
+  if s.status <> 'active' then raise exception 'الطالب غير نشط'; end if;
   select * into old from student_cards where student_id=_student and status='active' for update;
   if old.id is not null then
     if coalesce(trim(_reason),'') = '' then return old.id; end if; -- already has a card (auto-issued)

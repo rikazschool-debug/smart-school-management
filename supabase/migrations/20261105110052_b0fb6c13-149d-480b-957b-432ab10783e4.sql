@@ -4,7 +4,7 @@ do $$ declare d text; begin
   d := replace(d, $q$jsonb_build_object('key','hr_attendance',$q$, $q$jsonb_build_object('key','hr_money','label','القرارات والمستحقات والسلف','parent','hr','actions',jsonb_build_array('view','draft','approve','items','export'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض القرارات والسلف والعهد','draft','إعداد القرارات والسلف','approve','اعتماد القرارات والسلف','items','إدارة بنود الاستحقاق والاستقطاع','export','تصدير التقارير'),'sensitive',true),
       jsonb_build_object('key','hr_payroll','label','مسير الرواتب','parent','hr','actions',jsonb_build_array('view','prepare','finance_review','approve','post','pay','export'),'scopes',jsonb_build_array('org'),
-        'labels',jsonb_build_object('view','عرض المسيرات والقسائم','prepare','إعداد المسير ونشر القسائم (الموارد البشرية)','finance_review','المراجعة المالية','approve','اعتماد الإدارة العامة','post','تأكيد القيد المحاسبي بمرجع','pay','تأكيد الصرف بمرجع','export','تصدير التقارير'),'sensitive',true),
+        'labels',jsonb_build_object('view','عرض المسيرات والقسائم','prepare','إعداد المسير ونشر القسائم (الموارد البشرية)','finance_review','المراجعة المالية','approve','اعتماد الإدارة العامة','post','تأكيد القيد المحاسبي بمرجع','pay','تأكيد الصرف بمرج��','export','تصدير التقارير'),'sensitive',true),
       jsonb_build_object('key','hr_attendance',$q$);
   if d not like '%hr_payroll%' then raise exception 'catalog patch failed'; end if;
   execute d;
@@ -431,7 +431,7 @@ begin
     if a.status <> 'approved' or a.payment_status <> 'pending_link' then raise exception 'السلفة ليست بانتظار تأكيد الصرف'; end if;
     if not _hr_py_ok(a.org_id,'pay') then raise exception 'غير مصرح بتأكيد الصرف'; end if;
     select finance_link into lk from hr_pay_settings where org_id=a.org_id;
-    if lk is null then raise exception 'بانتظار إعداد الرب�� المالي: لا يُؤكد الصرف قبل أن يسجل المالك الربط المعتمد'; end if;
+    if lk is null then raise exception 'بانتظار إعداد الربط المالي: لا يُؤكد الصرف قبل أن يسجل المالك الربط المعتمد'; end if;
     if length(btrim(coalesce(_ref,''))) < 2 then raise exception 'اكتب مرجع الصرف'; end if;
     update hr_advances set payment_status='paid', payment_ref=btrim(_ref), paid_by=auth.uid(), paid_at=now(), rev=rev+1 where id=_id;
     perform _hr_log(a.org_id,'advance',_id,'pay',null,jsonb_build_object('ref',btrim(_ref)),null);

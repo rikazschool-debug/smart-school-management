@@ -38,7 +38,7 @@ export function ListTools({ s, placeholder, count, exp }: {
   const run = async (kind: "xlsx" | "pdf") => {
     if (!exp) return;
     const rows = exp.rows();
-    if (!rows.length) return void toast.error(tl("لا توجد سجلات للتص��ير"));
+    if (!rows.length) return void toast.error(tl("لا توجد سجلات للتصدير"));
     setBusy(true);
     try {
       const meta = { title: exp.title, school: exp.school, filters: filterDesc };

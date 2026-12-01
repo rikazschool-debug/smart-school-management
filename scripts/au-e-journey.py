@@ -38,7 +38,7 @@ async def main():
         await page.goto(B+'/app/automation?tab=designer')
         await page.get_by_label('اسم القاعدة', exact=True).wait_for(timeout=30000)
         panel = page.locator('main aside').last
-        await page.get_by_label('اسم القاعدة', exact=True).fill('مطالبة بصرية مستقلة E')
+        await page.get_by_label('اسم الق��عدة', exact=True).fill('مطالبة بصرية مستقلة E')
         await field(panel,page,'القسم','select').select_option(label='رسوم الطلاب والنقل')
         await field(panel,page,'الحدث','select').select_option('ds.student_accounts')
         await field(panel,page,'نطاق التطبيق','select').select_option('one')

@@ -27,7 +27,7 @@ create or replace function private._sv5_act_read(a sv5_actions) returns boolean 
   else private._sv5_scope(a.school_id,a.subject_id,a.course_id,a.teacher_id) or private._sv5_is_course_teacher(a.school_id,a.course_id,a.teacher_id) end,false) $$;
 create or replace function private._sv5_act_get(_id uuid) returns sv5_actions language plpgsql security definer set search_path=public as $$
 declare a sv5_actions; begin select * into a from sv5_actions where id=_id for update;
- if a.id is null or not private._sv5_act_read(a) then raise exception 'الإجراء غير ��تاح لصلاحيتك'; end if; return a; end $$;
+ if a.id is null or not private._sv5_act_read(a) then raise exception 'الإجراء غير متاح لصلاحيتك'; end if; return a; end $$;
 
 create or replace function private._sv5_act_people(m sv5_measures) returns table(user_id uuid, role text) language sql stable security definer set search_path=public as $$
  select distinct on (x.user_id) x.user_id, x.role from (
@@ -42,7 +42,7 @@ create or replace function private._sv5_act_missing(a sv5_actions) returns text[
 declare r text[]:='{}'; begin
  if length(trim(coalesce(a.evidence,'')))<10 then r:=array_append(r,'الدليل من النتيجة'::text); end if;
  if a.target_kind='sections' and cardinality(a.section_ids)=0 then r:=array_append(r,'الفصول المستهدفة'::text); end if;
- if a.target_kind='students' and cardinality(a.student_ids)=0 then r:=array_append(r,'الطلاب المستهدفون'::text); end if;
+ if a.target_kind='students' and cardinality(a.student_ids)=0 then r:=array_append(r,'الطلاب المس��هدفون'::text); end if;
  if length(trim(coalesce(a.goals,'')))<5 then r:=array_append(r,'الأهداف'::text); end if;
  if jsonb_array_length(a.indicators)=0 or exists(select 1 from jsonb_array_elements(a.indicators) i where coalesce(trim(i->>'label'),'')='' or coalesce(trim(i->>'baseline'),'')='' or coalesce(trim(i->>'target'),'')='') then r:=array_append(r,'المؤشرات مع خط الأساس والمستهدف'::text); end if;
  if a.due_on is null then r:=array_append(r,'الموعد'::text); end if;

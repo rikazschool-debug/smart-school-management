@@ -79,7 +79,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   chat_settings: { to: "/app/chat-settings", label: "ضبط المحادثات", icon: MessagesSquare },
   classrooms: { to: "/app/classrooms", label: "الفصول الرقمية", icon: School },
   virtual: { to: "/app/virtual-classes", label: "الحصص الافتراضية", icon: MonitorPlay },
-  homework: { to: "/app/homework", label: "مذكرة الواجبات", icon: ClipboardList },
+  homework: { to: "/app/homework", label: "مذكرة الو��جب��ت", icon: ClipboardList },
   tests: { to: "/app/tests", label: "الاختبارات", icon: ClipboardCheck },
   student_guidance: { to: "/app/student-guidance", label: "التوجيه الطلابي", icon: UsersRound },
   gifted_care: { to: "/app/gifted-care", label: "رعاية الموهوبين", icon: Award },

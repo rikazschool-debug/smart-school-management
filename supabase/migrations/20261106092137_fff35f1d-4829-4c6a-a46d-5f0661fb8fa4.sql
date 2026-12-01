@@ -441,7 +441,7 @@ begin
       where e.org_id=_org and e.status <> 'ended' and _hr_emp_ok(e.id,'view') and (sch is null or _hr_emp_school(e.id)=sch);
     note := 'التفاصيل غير المدينة مخفية لمن لا يملك صلاحية البيانات الحساسة.';
   when 'R14' then
-    cols := '["الموظف","المدرسة","النوع","من تاريخ","إلى تاريخ","من الساعة","إلى الساعة","الدقائق","الحالة"]';
+    cols := '["الموظف","المدرسة","النوع","من تاريخ","��لى تاريخ","من الساعة","إلى الساعة","الدقائق","الحالة"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.full_name,(select name from schools where id=_hr_emp_school(e.id)),_hr_pm_label(r.kind),r.date_from,r.date_to,to_char(r.time_from,'HH24:MI'),to_char(r.time_to,'HH24:MI'),r.minutes,r.status) order by r.date_from desc, e.full_name),'[]'),
       jsonb_build_object('count',count(*),'approved',count(*) filter (where r.status='approved'),'approved_minutes',coalesce(sum(r.minutes) filter (where r.status='approved'),0))
       into rows, tot from hr_perm_requests r join hr_employees e on e.id=r.employee_id
