@@ -162,7 +162,7 @@ export function cleanValue(f: HrField, raw: unknown): { v: string; cal?: Cal | n
     default: return f.max && t.length > f.max ? { v: t, err: `${f.label}: لا يزيد عن ${f.max} خانة` } : t.length > 300 ? { v: t, err: `${f.label} طويل` } : { v: t };
   }
 }
-export const ID_TYPES: Record<string, string> = { national: "هوية وطنية", resident: "هوية مقيم", gcc: "هوية خليجية", border: "رقم حد��د", none: "لا يوجد" };
+export const ID_TYPES: Record<string, string> = { national: "هوية وطنية", resident: "هوية مقيم", gcc: "هوية خليجية", border: "رقم حدود", none: "لا يوجد" };
 export const hasIqamaProfession = (idType: unknown) => idType === "resident";
 /** passport expiry before issue (same calendar) → message shown under the field and refused by the server */
 export function passportDateErr(f: Record<string, string | undefined>): string {

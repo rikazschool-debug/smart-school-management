@@ -264,7 +264,7 @@ async function main() {
   check("opening a confidential case is logged with the name", acc.some((l: any) => l.action === "open_case" && l.name === "مالك التوجيه") && acc.some((l: any) => l.action === "open_case"), acc.map((l: any) => l.name));
   const n1 = acc.filter((l: any) => l.name === "مالك التوجيه").length; await owner.c.rpc("edu_detail", { _id: caseId });
   const acc2 = must(await co.c.rpc("edu_access_view", { _school: S, _record: caseId }), "acc2") as any[];
-  check("repeated opens within 10 minutes not duplicated", acc2.filter((l: any) => l.name === "مالك التوجيه").length === n1, n1);
+  check("repeated opens within 10 minutes not duplicated", acc2.filter((l: any) => l.name === "مالك التوجي��").length === n1, n1);
   check("teacher cannot read the access log", !!(await t1.c.rpc("edu_access_view", { _school: S, _record: caseId })).error);
   check("principal cannot read the access log", !!(await pr.c.rpc("edu_access_view", { _school: S, _record: caseId })).error);
   // stage 5: direct links and concurrent edits — an id alone opens nothing, and the same refusal covers missing ids

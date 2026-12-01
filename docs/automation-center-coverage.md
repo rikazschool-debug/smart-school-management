@@ -62,7 +62,7 @@
 | hr | الخطابات (`hr_letters`) | school | مستثنى | — | خطابات تصدر بطلب بشري |
 | hr | القرارات والمستحقات والسلف (`hr_money`) | school | مستثنى | — | قرارات مالية للموظفين؛ لا أتمتة |
 | hr | مسير الرواتب (`hr_payroll`) | school | مستثنى | — | الرواتب تمر بمراحل اعتماد بشرية |
-| hr | الأداء الوظيفي (`hr_performance`) | school | مرتبط | `hr.performance.due` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
+| hr | الأداء الوظيفي (`hr_performance`) | school | مرتب�� | `hr.performance.due` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | hr | التوظيف (`hr_recruit`) | school | مستثنى | — | مسار توظيف بشري |
 | hr | طباعة تقارير الموارد البشرية (`hr_reports`) | school | مستثنى | — | طباعة فقط |
 | hr | التدريب والتطوير (`hr_training_info`) | school | مستثنى | — | غير مبني بعد |
@@ -122,7 +122,7 @@
 | قرب موعد رحلة مدرسية (`evt.trip.upcoming`) | evt_trips | `evt_items + evt_sessions` | scan | يومي | normal | item+day | — | مرتبط ومختبَر — الأسر تُبلَّغ عبر مسار الفعاليات القائم — للمنظمين والإدارة فقط |
 | قرب موعد دورة (`evt.course.upcoming`) | evt_courses | `evt_items + evt_sessions` | scan | يومي | normal | item+day | — | مرتبط ومختبَر — الأسر تُبلَّغ عبر مسار الفعاليات القائم — للمنظمين والإدارة فقط |
 | قرب انتهاء وثيقة مدرسية (`adm.doc.expiring`) | org_docs | `org_docs` | scan | حسب جدولة القاعدة | normal | doc+expires_on | — | مرتبط ومختبَر |
-| قرب موعد تكليف (`adm.task.due_soon`) | admin_tasks | `adm_tasks` | scan | يومي | normal | task_id+due_date | adm_daily_reminders (18:00) | مغطى بوظيفة قائمة / ممنوع — مغطى ��الكامل بوظيفة قائمة |
+| قرب موعد تكليف (`adm.task.due_soon`) | admin_tasks | `adm_tasks` | scan | يومي | normal | task_id+due_date | adm_daily_reminders (18:00) | مغطى بوظيفة قائمة / ممنوع — مغطى بالكامل بوظيفة قائمة |
 | اجتماع قادم (`adm.meeting.upcoming`) | meetings | `adm_meetings` | scan | يومي | normal | meeting_id+day | adm_daily_reminders | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | قرب موعد الاستحقاق (`fin.due.soon`) | student_finance | `sf_obligations` | existing_job | يومي 08:30 | sensitive | obligation_id+due | sf_due_tick (08:30) يذكّر الأسر | مغطى بوظيفة قائمة / ممنوع — لا تكرار تذكير الأسر |
 | طلب شراء بانتظار الاعتماد (`pc.request.pending`) | procurement | `pc_requests` | scan | كل 15 دقيقة | sensitive | request_id+day | pc_alerts_tick (ساعيًا) | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
@@ -141,7 +141,7 @@
 | إرسال إشعار من البوابة (`bc.notice.sent`) | notices | `bc_notices` | trigger | فوري | normal | notice_id | bc_* يرسل بنفسه | مغطى بوظيفة قائمة / ممنوع — الأتمتة لا تعيد إرسال إشعار مرسل |
 | اجتماع بوابة قادم (`bc.meeting.upcoming`) | hub_meetings | `adm_meetings` | scan | يومي | normal | meeting+day | adm_daily_reminders | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | إنشاء تكليف إداري (`adm.task.created`) | admin_tasks | `adm_tasks` | trigger | فوري عند الإدراج | normal | task_id | adm_task_create يُشعر المكلَّف | مغطى بوظيفة قائمة / ممنوع — تكرار مع إشعار قائم — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
-| تقديم طلب إداري (`adm.request.submitted`) | admin_requests | `adm_requests` | trigger | فوري | normal | request_id | إشعار للمعالج قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
+| تقديم طلب إداري (`adm.request.submitted`) | admin_requests | `adm_requests` | trigger | فوري | normal | request_id | إشعار للمعالج قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع ال��كرار |
 | تغيير مناوبة (`adm.duty.changed`) | duty_rosters | `adm_duty_changes` | trigger | فوري | normal | change_id | إشعار قائم عند الاستبدال | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تسجيل عملية سداد (`fin.payment.recorded`) | student_finance | `sf_collections` | trigger | فوري | sensitive | collection_id | إشعار ولي الأمر قائم | مغطى بوظيفة قائمة / ممنوع — إشعار داخلي فقط؛ لا مبالغ في النص — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | إنشاء طلب تسجيل (`ad.application.created`) | admissions | `ad_applications` | trigger | فوري | sensitive | application_id | _ad_notify قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |

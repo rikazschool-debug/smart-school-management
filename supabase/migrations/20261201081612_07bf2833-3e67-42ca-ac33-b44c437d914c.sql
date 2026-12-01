@@ -36,7 +36,7 @@ DECLARE o uuid:=school_org(_school); n text:=regexp_replace(trim(_name),'\s+',' 
 BEGIN
  IF o IS NULL OR NOT is_org_owner(o) THEN RAISE EXCEPTION 'هذا الإجراء لمدير النظام فقط' USING errcode='42501'; END IF;
  IF NOT EXISTS(SELECT 1 FROM schools WHERE id=_school AND kind='school') THEN RAISE EXCEPTION 'الفرع غير التعليمي لا يقبل هيكلًا أكاديميًا'; END IF;
- IF NOT EXISTS(SELECT 1 FROM academic_years WHERE id=_year AND school_id=_school AND available AND status<>'closed') THEN RAISE EXCEPTION 'اخت�� عامًا مفتوحًا لهذه المدرسة'; END IF;
+ IF NOT EXISTS(SELECT 1 FROM academic_years WHERE id=_year AND school_id=_school AND available AND status<>'closed') THEN RAISE EXCEPTION 'اختر عامًا مفتوحًا لهذه المدرسة'; END IF;
  IF _kind NOT IN ('stage','grade') OR n IS NULL OR n='' OR length(n)>100 OR _order<0 THEN RAISE EXCEPTION 'بيانات الإضافة غير صالحة'; END IF;
  PERFORM pg_advisory_xact_lock(hashtextextended(_year::text,0));
  IF _kind='grade' THEN SELECT s.name INTO sn FROM stages s JOIN school_year_stages x ON x.stage_id=s.id WHERE s.id=_stage AND x.school_id=_school AND x.year_id=_year; IF sn IS NULL THEN RAISE EXCEPTION 'المرحلة غير مهيأة في المدرسة والعام المحددين'; END IF; END IF;

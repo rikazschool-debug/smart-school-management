@@ -13,7 +13,7 @@ BEGIN
   IF next_definition = d THEN RAISE EXCEPTION 'Missing sensitive field allowlist'; END IF;
   d := next_definition;
   next_definition := replace(d, $old$  foreach k in array prof loop$old$, $new$  if _p ? 'iqama_profession' then
-    if not sens then raise exception 'إدخال البيانا�� الحساسة يحتاج صلاحية مستقلة'; end if;
+    if not sens then raise exception 'إدخال البيانات الحساسة يحتاج صلاحية مستقلة'; end if;
     if char_length(btrim(coalesce(_p->>'iqama_profession',''))) > 300 then raise exception 'المهنة في الإقامة طويلة'; end if;
     if nullif(btrim(coalesce(_p->>'iqama_profession','')),'') is not null and
        (case when _mode='fill' then coalesce(p.id_type,nullif(btrim(_p->>'id_type'),''))

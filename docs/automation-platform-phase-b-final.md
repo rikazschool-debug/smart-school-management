@@ -38,7 +38,7 @@
 
 ## 4. مراجعة الأحداث القائمة
 - الأحداث الـ29 المربوطة لم تتغير؛ تُستعلم بالمحرك نفسه (اختبار المرحلة B: «generic query also works on the existing overdue-task event»).
-- الأحداث الخمسة بلا قوائم (`api.key.expiring`, `api.webhook.failed`, `evt.capacity.full`, `evt.registration.closed`, `hr.leave.pending_long`) لا تحتاج قوائم إضافية الآن: حقولها أرقام/أيام/حالات ثابتة؛ ويمكن استخدام المصادر ال��ديدة `ds.api.events` و`ds.api.hr_leaves` لنفس الأغراض مع قوائم المدارس والحالات.
+- الأحداث الخمسة بلا قوائم (`api.key.expiring`, `api.webhook.failed`, `evt.capacity.full`, `evt.registration.closed`, `hr.leave.pending_long`) لا تحتاج قوائم إضافية الآن: حقولها أرقام/أيام/حالات ثابتة؛ ويمكن استخدام المصادر الجديدة `ds.api.events` و`ds.api.hr_leaves` لنفس الأغراض مع قوائم المدارس والحالات.
 - الأحداث المغطاة بمهام قائمة تبقى «محجوبة» ولم تُعطّل أي مهمة قائمة.
 
 ## 5. الاختبارات (بعد آخر تغيير)

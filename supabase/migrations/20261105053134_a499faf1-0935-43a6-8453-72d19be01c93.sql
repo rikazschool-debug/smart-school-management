@@ -621,7 +621,7 @@ begin
   if _hr_lv_taken(r.id) > 0 then perform _hr_lv_settle(r, d, 'ret:' || r.id, 'عودة مبكرة'); end if;
   perform _hr_lv_sync(r.employee_id, r.id, r.id, r.start_date, _back - 1);
   perform _hr_log(r.org_id,'leave',_id,'early_return',jsonb_build_object('end',r.end_date),jsonb_build_object('back',_back,'days_used',d),_reason);
-  perform _hr_lv_notify_emp(r, 'سُجلت عودتك من ا��إجازة', 'hr-lv-ret:' || r.id);
+  perform _hr_lv_notify_emp(r, 'سُجلت عودتك من الإجازة', 'hr-lv-ret:' || r.id);
 end $$;
 
 create or replace function public.hr_leave_my(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$

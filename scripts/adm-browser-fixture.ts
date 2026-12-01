@@ -33,7 +33,7 @@ const B = (await owner.c.rpc("org_school_save", { _org: org, _id: null, _name: "
 for (const [u, r] of [[off.id, "teacher"], [fol.id, "teacher"], [pr.id, "principal"]]) await admin.from("memberships").insert({ user_id: u, org_id: org, school_id: A, role: r, is_active: true });
 const roles = (await owner.c.rpc("perm_roles_list", { _org: org })).data as any[];
 await owner.c.rpc("perm_assign", { _org: org, _user: off.id, _role: roles.find((r) => r.name === "مسؤول القبول والتسجيل").id, _assign: true, _school_ids: [A], _limit: null, _reason: "تكليف" });
-await owner.c.rpc("perm_assign", { _org: org, _user: fol.id, _role: roles.find((r) => r.name === "موظف متابعة ��لقبول").id, _assign: true, _school_ids: [A], _limit: null, _reason: "تكليف" });
+await owner.c.rpc("perm_assign", { _org: org, _user: fol.id, _role: roles.find((r) => r.name === "موظف متابعة القبول").id, _assign: true, _school_ids: [A], _limit: null, _reason: "تكليف" });
 for (const a of ["export", "link", "assign"]) await admin.from("perm_overrides").insert({ org_id: org, user_id: off.id, section: "admissions", action: a, effect: "grant", scope: "branch", reason: "منح للاختبار", created_by: owner.id });
 await owner.c.rpc("ad_settings_save", { _org: org, _defaults: { [A]: off.id }, _school_map: null, _stage_map: null, _year: null });
 const ids: string[] = [];

@@ -102,7 +102,7 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' && isset( $_POST['almalki_register_no
                 $subject = 'طلب تسجيل جديد — ' . get_bloginfo( 'name' );
                 $message = "تم استلام طلب تسجيل جديد عبر الموقع:\n\n"
                          . "اسم ولي الأمر : {$parent_name}\n"
-                         . "رقم الجوا��    : {$phone}\n"
+                         . "رقم الجوال    : {$phone}\n"
                          . "اسم الطالب    : {$student_name}\n"
                          . "المرحلة       : {$grade}\n"
                          . "المدرسة       : {$school}\n"

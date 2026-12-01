@@ -37,7 +37,7 @@ try {
   const bank = must(await pay("bank"), "bank pay") as string, cash = must(await pay("cash"), "cash pay") as string;
   check("bank payment without an image is accepted (image optional)", !!bank);
   const img = new Blob([new Uint8Array([0xff, 0xd8, 0xff, 0xd9])], { type: "image/jpeg" });
-  const a = await owner.c.rpc("sf_transfer_attach", { _collection: bank, _name: "حوالة.jpg", _mime: "image/jpeg", _size: img.size });
+  const a = await owner.c.rpc("sf_transfer_attach", { _collection: bank, _name: "��وا��ة.jpg", _mime: "image/jpeg", _size: img.size });
   const up = a.error ? null : await owner.c.storage.from("rikaz-files").upload((a.data as any).path, img, { contentType: "image/jpeg" });
   check("collector attaches and uploads the transfer image", !a.error && !up?.error, a.error?.message ?? up?.error?.message);
   check("cash payment refuses a transfer image", !!(await owner.c.rpc("sf_transfer_attach", { _collection: cash, _name: "x.jpg", _mime: "image/jpeg", _size: 4 })).error);

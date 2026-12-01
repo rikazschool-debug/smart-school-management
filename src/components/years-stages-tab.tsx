@@ -57,7 +57,7 @@ export function YearsStagesTab({ org }: { org: string }) {
       <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); void save(); }}>
         <div className="space-y-2"><label htmlFor="ys-name" className="text-sm font-semibold">{adding?.kind === "grade" ? "اسم الصف" : "اسم المرحلة"}</label><Input id="ys-name" list="ys-names" required maxLength={100} value={name} onChange={(e) => { setName(e.target.value); const preset = suggestions.find((s) => s["name"] === e.target.value); if (preset) setOrder(String(preset["sort_order"] ?? 0)); }} /><datalist id="ys-names">{[...new Set(suggestions.map((r) => String(r["name"])))].map((n) => <option key={n} value={n} />)}</datalist></div>
         <div className="space-y-2"><label htmlFor="ys-order" className="text-sm font-semibold">الترتيب الدراسي</label><Input id="ys-order" type="number" min={0} step={1} required value={order} onChange={(e) => setOrder(e.target.value)} /></div>
-        <DialogFooter className="gap-2"><Button type="submit" disabled={busy || !name.trim() || !canAdd}>{busy ? "جارٍ ال��فظ…" : "حفظ"}</Button><Button type="button" variant="outline" disabled={busy} onClick={() => setAdding(null)}>إلغاء</Button></DialogFooter>
+        <DialogFooter className="gap-2"><Button type="submit" disabled={busy || !name.trim() || !canAdd}>{busy ? "جارٍ الحفظ…" : "حفظ"}</Button><Button type="button" variant="outline" disabled={busy} onClick={() => setAdding(null)}>إلغاء</Button></DialogFooter>
       </form>
     </DialogContent></Dialog>
   </div>;

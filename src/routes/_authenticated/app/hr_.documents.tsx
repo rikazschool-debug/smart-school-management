@@ -29,7 +29,7 @@ export const Route = createFileRoute("/_authenticated/app/hr_/documents")({
     if (s["up"]) o.up = "1";
     return o;
   },
-  head: () => ({ meta: [{ title: "مستندات الموظفين — ا��موارد البشرية — ركاز" }, { name: "description", content: "مستندات الموظفين ومتطلباتها ومراجعتها وتنبيهات انتهائها." }, { property: "og:title", content: "مستندات الموظفين — ركاز" }, { property: "og:description", content: "مركز مستندات الموظفين في ركاز." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "مستندات الموظفين — الموارد البشرية — ركاز" }, { name: "description", content: "مستندات الموظفين ومتطلباتها ومراجعتها وتنبيهات انتهائها." }, { property: "og:title", content: "مستندات الموظفين — ركاز" }, { property: "og:description", content: "مركز مستندات الموظفين في ركاز." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

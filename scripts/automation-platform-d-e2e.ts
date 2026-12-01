@@ -215,7 +215,7 @@ try {
   const HRR = await start("خطاب تجديد العقد", "ds.hr_docs", { schedule: daily, params: { record: "contract" }, when: { var: "days_left", op: "lte", value: 30 }, steps: [
     { type: "hr_letter", key: "let", template: T, purpose: "تجديد عقد {{employee_name}}" },
     { type: "wait_until", when: { var: "out_let_status", op: "neq", value: "requested" }, every_minutes: 15, max_minutes: 1440 },
-    { type: "notify", title: "تمت مراجعة طلب ��طاب {{employee_name}}", groups: [{ by: "role", role: "owner" }] }] });
+    { type: "notify", title: "تمت مراجعة طلب خطاب {{employee_name}}", groups: [{ by: "role", role: "owner" }] }] });
   const rk = must(await admin.from("au_rules").select("risk").eq("id", HRR).single(), "risk") as any;
   check("HR letter rule classified high risk", rk.risk === "high", rk);
   const L = ((await admin.from("hr_letters").select("id,status,rev,requested_by,issued_at,purpose").eq("org_id", org)).data ?? []) as any[];

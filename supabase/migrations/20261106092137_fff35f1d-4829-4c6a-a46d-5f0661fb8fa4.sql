@@ -199,7 +199,7 @@ begin
   select * into r from hr_perm_requests where id=_id for update;
   if r.status not in ('pending_manager','pending_hr') then
     if r.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
-    raise exception 'تم البت في هذا ا��طلب سابقًا';
+    raise exception 'تم البت في هذا الطلب سابقًا';
   end if;
   if not _hr_pm_can_decide(r) then
     if r.status='pending_hr' and r.manager_by = auth.uid() then raise exception 'وافقتَ مديرًا مباشرًا؛ يلزم معتمد آخر من الموارد البشرية'; end if;
