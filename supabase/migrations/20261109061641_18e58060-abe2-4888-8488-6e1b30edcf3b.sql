@@ -49,7 +49,7 @@ begin
   if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
   select * into e from hr_employees where id=_emp and org_id=_org for update;
   if not found or not _hr_emp_ok(e.id,'edit') then raise exception 'غير موجود أو غير مصرح'; end if;
-  if e.user_id=auth.uid() and not is_org_owner(_org) then raise exception 'لا يعدّل المو��ف ملفه الوظيفي بنفسه'; end if;
+  if e.user_id=auth.uid() and not is_org_owner(_org) then raise exception 'لا يعدّل الموظف ملفه الوظيفي بنفسه'; end if;
   sens := _hr_emp_ok(e.id,'sensitive');
   foreach k in array sk loop
     if not sens and nullif(btrim(coalesce(_p->>k,'')),'') is not null then raise exception 'إدخال البيانات الحساسة يحتاج صلاحية مستقلة'; end if;

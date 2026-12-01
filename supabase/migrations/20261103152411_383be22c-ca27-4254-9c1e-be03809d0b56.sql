@@ -62,7 +62,7 @@ begin
       case when coalesce(array_length(offs,1),0) = 0 then 'طلب احتياج بانتظار الإسناد: لا يوجد مسؤول مشتريات مخوّل للفرع' else 'طلب احتياج بانتظار الإسناد' end,
       r.ref || ' — ' || (select name from schools where id=r.school_id), 'pc-need-wait:' || _id || ':' || r.rev);
     foreach u in array offs loop
-      perform _pc_notify(u, r.school_id, 'طلب احتياج مت��ح للاستلام', r.ref || ' — ' || r.purpose, 'pc-need-av:' || _id || ':' || u);
+      perform _pc_notify(u, r.school_id, 'طلب احتياج متاح للاستلام', r.ref || ' — ' || r.purpose, 'pc-need-av:' || _id || ':' || u);
     end loop;
   end if;
 end $$;

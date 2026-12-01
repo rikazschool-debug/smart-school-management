@@ -626,7 +626,7 @@ declare s record; h record; begin
   end if;
   update homework_submissions set status='returned', returned_reason=_reason, returned_at=now(), returned_by=auth.uid(), updated_at=now() where id=_sub;
   perform _hw_event(h.id, s.student_id, 'returned', jsonb_build_object('reason', _reason, 'attempt', s.attempt_count));
-  perform _hw_notify(h.id, s.student_id, 'homework', 'أُعيد الواجب للاستكمال: ' || h.title, _reason, 'ret:' || s.attempt_count);
+  perform _hw_notify(h.id, s.student_id, 'homework', 'أُعيد الوا��ب للاستكمال: ' || h.title, _reason, 'ret:' || s.attempt_count);
 end $$;
 
 create or replace function public._hw_check_score(h record, _score numeric, _criteria jsonb) returns numeric language plpgsql security definer set search_path=public as $$

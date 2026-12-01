@@ -65,7 +65,7 @@ begin
   for r in select x.* from mt_requests x where x.status='awaiting_assign' and x.created_at < now() - interval '24 hours' and section_enabled(x.org_id,'operations') loop
     lnk := '/app/' || case when r.kind='bus' then 'bus-maintenance' else 'maintenance' end || '?r=' || r.id;
     for u in select distinct v from (select _mt_users(r.school_id, r.kind, 'follow') v union select _mt_owners(r.org_id)) s where v is not null loop
-      perform _notify(u, r.school_id, 'maintenance', 'طلب صيان�� بلا مسؤول: ' || r.ref, r.title || ' — لم يُسند منذ أكثر من يوم', lnk, 'mt-un:' || r.id);
+      perform _notify(u, r.school_id, 'maintenance', 'طلب صيانة بلا مسؤول: ' || r.ref, r.title || ' — لم يُسند منذ أكثر من يوم', lnk, 'mt-un:' || r.id);
     end loop;
     n := n + 1;
   end loop;

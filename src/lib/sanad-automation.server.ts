@@ -100,7 +100,7 @@ ${ctx}
   // The model sometimes returns def as a JSON string or under another key; an empty def was the intermittent
   // "empty draft". Normalise, and retry once when no definition came back at all.
   const defOf = (x: Any): Any => { let d = x?.def ?? x?.definition ?? x?.rule?.def ?? x?.rule ?? null; if (typeof d === "string") { try { d = JSON.parse(d); } catch { d = null; } } return d && typeof d === "object" && Array.isArray(d.steps) && d.steps.length ? d : null; };
-  let s2 = await gemini(key, sys2, `طلب المستخدم: ${text}`);
+  let s2 = await gemini(key, sys2, `طلب الم��تخ��م: ${text}`);
   if (s2.error) return { error: s2.error };
   if (!defOf(s2.json)) { console.error("sanad-automation empty def", Object.keys(s2.json ?? {})); const again = await gemini(key, sys2, `طلب المستخدم: ${text}\nأعد JSON كاملًا يحتوي الحقل def بخطوات steps غير فارغة.`); if (defOf(again.json)) s2 = again; }
   if (s2.json) s2.json.def = defOf(s2.json);

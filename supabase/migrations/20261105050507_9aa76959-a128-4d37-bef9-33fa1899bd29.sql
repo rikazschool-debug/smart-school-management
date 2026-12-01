@@ -188,7 +188,7 @@ begin
   else
     select * into t from hr_letter_templates where id=_id and org_id=_org for update;
     if not found then raise exception 'غير موجود'; end if;
-    if t.has_comp and not _hrs_org(_org,'hr_letters','comp') then raise exception 'القالب يتضمن الراتب ويحتاج صلاحية «الخطابات التي تتضمن الراتب»'; end if;
+    if t.has_comp and not _hrs_org(_org,'hr_letters','comp') then raise exception 'ا��قالب يتضمن الراتب ويحتاج صلاحية «الخطابات التي تتضمن الراتب»'; end if;
     if nullif(_p->>'rev','')::int is distinct from t.version then raise exception 'عُدّل القالب من مستخدم آخر؛ حدّث الصفحة'; end if;
     if body <> t.body or nm <> t.name then
       update hr_letter_templates set version=version+1 where id=_id returning * into t;

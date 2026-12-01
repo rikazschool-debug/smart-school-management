@@ -18,7 +18,7 @@ try {
   const secs: any[] = pc?.sections ?? [];
   const parents = new Set(secs.map((s) => s.parent).filter(Boolean));
   const res: any[] = d.resources, cov: any[] = d.coverage;
-  const opl: Record<string, string> = { read: "قراءة", create: "إضافة", update: "تعديل", cancel: "إلغاء طلب" };
+  const opl: Record<string, string> = { read: "قراءة", create: "إ��افة", update: "تعديل", cancel: "إلغاء طلب" };
   const L: string[] = [];
   L.push("# مصفوفة تغطية واجهات API في ركاز", "", `مولّدة آليًا من دليل الموارد الفعلي على قاعدة الاختبار بتاريخ ${new Date().toISOString().slice(0, 10)} (scripts/api-coverage-doc.ts). لا تُحرَّر يدويًا.`, "");
   L.push(`- أقسام الصلاحيات المحصورة: ${secs.length} قسمًا فرعيًا ضمن ${parents.size} قسمًا رئيسيًا، إضافة إلى ${cov.filter((x) => x.section.startsWith("_owner")).length} أقسام خاصة بلوحة المالك.`);

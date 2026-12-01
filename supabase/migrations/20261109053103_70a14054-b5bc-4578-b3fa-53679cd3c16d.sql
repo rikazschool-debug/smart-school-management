@@ -60,7 +60,7 @@ language plpgsql stable security definer set search_path=public as $$
 declare y academic_years; res jsonb; ycode text;
 begin
   select * into y from academic_years where id=_year and school_id=_school;
-  if y.id is null then raise exception 'العام الدراسي غير موجود في هذه ا��مدرسة'; end if;
+  if y.id is null then raise exception 'العام الدراسي غير موجود في هذه المدرسة'; end if;
   ycode := _ct_yr(y.name);
   with raw as (
     select (e->>'line') line, _ct_nid(e->>'nid') nid, _ct_txt(e->>'status') st, _ct_txt(e->>'type') ty, _ct_txt(e->>'year') yr

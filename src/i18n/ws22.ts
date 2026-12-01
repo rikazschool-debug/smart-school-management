@@ -418,7 +418,7 @@ const ar: Record<string, string> = {
   "ws22.pc.custody.73": "للمستلم {overdue_count} عهدة متأخرة التسوية. اكتب سبب الاستثناء للاعتماد:",
   "ws22.pc.custody.74": "اعتماد عهدة {amount} لـ {holder}؟ الاعتماد لا يعني الصرف.",
   "ws22.pc.custody.75": "اعتُمدت العهدة",
-  "ws22.pc.custody.76": "كشف حساب ال��هدة {ref}",
+  "ws22.pc.custody.76": "كشف حساب العهدة {ref}",
   "ws22.pc.custody.77": "المستلم: {holder}",
   "ws22.pc.custody.78": "الفرع: {school}",
   "ws22.pc.custody.79": "الرصيد الدفتري: {book} — المعلّق: {pending}",

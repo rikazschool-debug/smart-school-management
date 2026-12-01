@@ -74,7 +74,7 @@ try {
   check("guardian cannot set another user's photo path", !!(await G.rpc("set_my_avatar", { _path: `${users.s1}/x.png` })).error);
 
   // owner keeps full edit rights inside the org
-  check("owner edits student", !refused(await oc.from("students").update({ full_name: "ابن القراءة المعدل" }).eq("id", kid).select("id")));
+  check("owner edits student", !refused(await oc.from("students").update({ full_name: "ابن ال��راءة المعدل" }).eq("id", kid).select("id")));
   { // phone of a linked login changes only through the phone-change flow (guard), so edit another field
     const r = await oc.from("guardians").update({ full_name: "ولي القراءة المعدل" }).eq("id", gid).select("id"); check("owner edits guardian", !refused(r), r.error ?? r.data); }
   check("owner edits link", !refused(await oc.from("student_guardians").update({ can_pickup: false }).eq("id", link).select("id")));

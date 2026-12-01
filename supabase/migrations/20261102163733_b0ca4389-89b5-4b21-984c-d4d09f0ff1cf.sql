@@ -317,7 +317,7 @@ declare m adm_meetings; e jsonb; begin
   for e in select * from jsonb_array_elements(coalesce(_marks,'[]')) loop
     update adm_meeting_members set attended=(e->>'attended')::boolean, attendance_note=nullif(btrim(e->>'note'),''), marked_by=auth.uid(), marked_at=now()
       where meeting_id=_id and user_id=(e->>'user_id')::uuid;
-    if not found then raise exception 'المسجل ليس من ا��مدعوين'; end if;
+    if not found then raise exception 'المسجل ليس من المدعوين'; end if;
   end loop;
   update adm_meetings set status='held', updated_at=now() where id=_id and status='scheduled';
   perform _adm_log(m.school_id, 'meeting', _id, 'attendance', jsonb_build_object('count', jsonb_array_length(coalesce(_marks,'[]'))));

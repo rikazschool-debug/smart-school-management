@@ -67,7 +67,7 @@ BEGIN
  IF _id IS NOT NULL THEN
   SELECT * INTO r FROM edu_records WHERE id=_id FOR UPDATE;
   IF r.id IS NULL OR r.school_id IS DISTINCT FROM _school OR r.kind IS DISTINCT FROM k OR NOT _edu_manage(r) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
-  IF r.rev IS DISTINCT FROM _rev THEN RAISE EXCEPTION 'عُدل السجل؛ أعد فتحه'; END IF;
+  IF r.rev IS DISTINCT FROM _rev THEN RAISE EXCEPTION 'عُدل السجل؛ أعد ��تحه'; END IF;
   IF (st,te,c) IS DISTINCT FROM (r.student_id,r.teacher_id,r.course_id) THEN RAISE EXCEPTION 'لا يمكن تغيير صاحب السجل أو المقرر'; END IF;
   IF stt='draft' AND r.status<>'draft' THEN RAISE EXCEPTION 'لا تعود الخطة إلى مسودة بعد اعتمادها'; END IF;
   IF r.status='closed' AND r.kind IN ('student_plan','teacher_plan') THEN RAISE EXCEPTION 'الخطة مغلقة'; END IF;
