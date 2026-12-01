@@ -29,7 +29,7 @@ async def main():
         await pg.get_by_role("button", name="استلام الطلب").click(); await pg.wait_for_timeout(2500)
         await pg.get_by_label("ملاحظة").fill("تم الاتصال وطلب شهادة"); await pg.get_by_role("button", name="تسجيل التواصل").click(); await pg.wait_for_timeout(2500)
         await pg.get_by_label("تحديث الحالة").select_option("incomplete"); await answer(pg, "شهادة الصف السابق")
-        await pg.get_by_placeholder("ابحث باسم الطالب في الفرع").fill("سارة"); await pg.wait_for_timeout(2500)
+        await pg.get_by_placeholder("ابحث باسم الطالب في الفرع").fill("س��رة"); await pg.wait_for_timeout(2500)
         await pg.get_by_role("button", name="ربط", exact=True).first.click(); await pg.wait_for_timeout(2500)
         await pg.get_by_label("إسناد").select_option(label="موظف متابعة تجريبي"); await pg.wait_for_timeout(2500)
         t = await pg.inner_text("body"); await pg.screenshot(path=str(OUT / "2_officer_detail_phone.png"))

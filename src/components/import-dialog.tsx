@@ -64,7 +64,7 @@ export function readSheet(buf: ArrayBuffer): { rows: Row[]; formulas: string[] }
   const head = Array.from({ length: range.e.c + 1 }, (_, c) => String(ws[XLSX.utils.encode_cell({ r: 0, c })]?.v ?? ""));
   for (let r = 1; r <= range.e.r; r++) for (let c = 0; c <= range.e.c; c++) {
     const cell = ws[XLSX.utils.encode_cell({ r, c })];
-    if (cell?.f) formulas.push(`السطر ${r + 1}، عمود «${head[c] || XLSX.utils.encode_col(c)}»`);
+    if (cell?.f) formulas.push(`السطر ${r + 1}، عمو�� «${head[c] || XLSX.utils.encode_col(c)}»`);
   }
   // w = displayed text: keeps leading zeros of text cells; numbers come as typed
   const rows = XLSX.utils.sheet_to_json<Row>(ws, { defval: "", raw: false, dateNF: "yyyy-mm-dd" })

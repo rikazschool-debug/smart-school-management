@@ -830,7 +830,7 @@ declare a evt_applications; i evt_items; target text; need text; ri text := _evt
   begin
     update evt_applications set status=target, rev=rev+1, updated_at=now(),
       reason_internal=case when _action in ('reject','cancel','reconsider') then ri else reason_internal end,
-      applicant_message=case when _action in ('info','accept','reject','cancel') then coalesce(msg, case _action when 'accept' then 'تم قبول طلبك.' when 'reject' then 'نعتذر، لم يُقبل طلبك.' when 'cancel' then 'أُ��غي تسجيلك.' end)
+      applicant_message=case when _action in ('info','accept','reject','cancel') then coalesce(msg, case _action when 'accept' then 'تم قبول طلبك.' when 'reject' then 'نعتذر، لم يُقبل طلبك.' when 'cancel' then 'أُلغي تسجيلك.' end)
         when _action = 'reconsider' then 'طلبك قيد المراجعة.' else applicant_message end,
       decided_by=case when _action in ('accept','reject','cancel') then auth.uid() else decided_by end,
       decided_at=case when _action in ('accept','reject','cancel') then now() else decided_at end

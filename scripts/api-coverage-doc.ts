@@ -33,7 +33,7 @@ try {
   L.push("", "## تغطية أقسام المنصة", "", "| القسم | الحالة | الموارد / سبب الاستبعاد |", "|---|---|---|");
   const lab = Object.fromEntries(res.map((r) => [r.key, r.label]));
   for (const x of cov) L.push(`| ${x.label} (\`${x.section}\`) | ${x.status === "covered" ? (x.withheld ? "مغطى جزئيًا" : "مغطى") : "مستبعد"} | ${x.status === "covered" ? x.resources.map((k: string) => lab[k] ?? k).join("، ") + (x.withheld ? ` — محجوب: ${x.withheld}` : "") : x.excluded} |`);
-  if (d.unregistered.length) { L.push("", "## أقسام غير مس��لة", ""); for (const x of d.unregistered) L.push(`- ${x.label} (\`${x.section}\`)`); }
+  if (d.unregistered.length) { L.push("", "## أقسام غير مسجلة", ""); for (const x of d.unregistered) L.push(`- ${x.label} (\`${x.section}\`)`); }
   writeFileSync("/dev-server/docs/integrations-coverage.md", L.join("\n") + "\n");
   console.log("written", res.length, cov.length, d.unregistered.length, secs.length, parents.size);
 } finally { await tr.purgeOrg(org).catch((e) => console.log("cleanup", e.message)); }

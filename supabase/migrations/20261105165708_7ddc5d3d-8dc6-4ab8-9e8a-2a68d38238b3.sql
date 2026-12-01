@@ -126,7 +126,7 @@ begin
       where p.org_id=_org and p.source='mobile' and _hr_at_ok(e.id,'view') and (sch is null or p.school_id=sch) and (fr is null or (p.at at time zone 'Asia/Riyadh')::date >= fr) and (t is null or (p.at at time zone 'Asia/Riyadh')::date <= t);
     note := 'المسافة والدقة تظهر لمن يملك إعدادات الحضور فقط.';
   when 'R12' then
-    cols := '["الموظف","التاريخ","بصمات الجهاز (��ام)","النتيجة اليومية","أول دخول","آخر خروج","تأخر (د)"]';
+    cols := '["الموظف","التاريخ","بصمات الجهاز (خام)","النتيجة اليومية","أول دخول","آخر خروج","تأخر (د)"]';
     select coalesce(jsonb_agg(jsonb_build_array(e.full_name,d.date,(select count(*) from hr_att_punches p where p.employee_id=d.employee_id and p.source='device' and (p.at at time zone 'Asia/Riyadh')::date=d.date),
         d.status,d.first_in,d.last_out,d.late_min) order by d.date desc, e.full_name),'[]')
       into rows from hr_att_days d join hr_employees e on e.id=d.employee_id

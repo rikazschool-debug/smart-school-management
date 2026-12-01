@@ -200,7 +200,7 @@ begin
     if not (_kind = any(t.kinds)) then return 'refused:الوسم غير مسموح لهذه الفئة'; end if;
     select s into sc from unnest(r.schools) s where is_org_owner(r.org) or perm_allows(s,'people','tags_assign') limit 1;
     insert into pp_tag_links(org_id,tag_id,kind,rec_id,school_id,created_by) values(r.org,_tag,_kind,_id,sc,auth.uid()) on conflict do nothing;
-    if not found then return 'ok:موجود مسبقًا'; end if;
+    if not found then return 'ok:موجود ��سب��ًا'; end if;
   else
     update pp_tag_links set removed_at=now(), removed_by=auth.uid() where tag_id=_tag and kind=_kind and rec_id=_id and removed_at is null;
     if not found then return 'ok:غير معيّن أصلًا'; end if;

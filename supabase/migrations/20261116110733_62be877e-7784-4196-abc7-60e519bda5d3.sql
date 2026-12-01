@@ -40,7 +40,7 @@ DECLARE r edu_records; g int:=nullif(_p->>'goal_index','')::int; sid uuid:=nulli
  lt text:=nullif(_p->>'link_type',''); lid uuid:=nullif(_p->>'link_id','')::uuid; ev uuid:=gen_random_uuid(); x jsonb; fid uuid; ids uuid[]:='{}'; out jsonb:='[]'; maxb bigint; BEGIN
  r:=private._edu_plan_lock(_id,ARRAY['ready','active','review']);
  IF g IS NOT NULL AND (g<0 OR g>=jsonb_array_length(r.goals)) THEN RAISE EXCEPTION 'هدف غير صالح'; END IF;
- IF sid IS NOT NULL AND NOT EXISTS(SELECT 1 FROM edu_sessions s WHERE s.id=sid AND s.record_id=_id) THEN RAISE EXCEPTION 'جلسة ��ير صالحة'; END IF;
+ IF sid IS NOT NULL AND NOT EXISTS(SELECT 1 FROM edu_sessions s WHERE s.id=sid AND s.record_id=_id) THEN RAISE EXCEPTION 'جلسة غير صالحة'; END IF;
  IF length(trim(coalesce(_p->>'title',''))) NOT BETWEEN 2 AND 200 OR length(coalesce(_p->>'note',''))>2000 THEN RAISE EXCEPTION 'اكتب عنوانًا للدليل'; END IF;
  IF k='link' THEN
   IF lt NOT IN ('homework','exam') OR lid IS NULL OR NOT EXISTS(SELECT 1 FROM homework h WHERE h.id=lid AND h.course_id=r.course_id AND h.school_id=r.school_id AND coalesce(h.kind,'homework')=CASE WHEN lt='exam' THEN 'exam' ELSE coalesce(h.kind,'homework') END) THEN RAISE EXCEPTION 'العنصر المرتبط ليس من مقرر الخطة'; END IF;

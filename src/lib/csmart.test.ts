@@ -30,7 +30,7 @@ describe("C‑Smart number", () => {
   });
   it("readiness needs ID, number and active status", () => {
     expect(studentReadiness({ national_id: "1", csmart_no: "2", status: "active" })).toEqual([]);
-    expect(studentReadiness({ national_id: "1", csmart_no: null, status: "active" })).toEqual(["رقم C��Smart"]);
+    expect(studentReadiness({ national_id: "1", csmart_no: null, status: "active" })).toEqual(["رقم C‑Smart"]);
   });
 });
 
