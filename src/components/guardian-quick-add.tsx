@@ -56,7 +56,7 @@ export function CreateAccountButton({ guardianId }: { guardianId: string; name?:
 /**
  * Student → guardian by name + national ID (mobile optional). Same ID or mobile in the school reuses the one guardian — never by name alone.
  * After saving, the student's and the guardian's logins are created automatically (autoAccounts); without a mobile the guardian
- * waits as «بيانات ناقصة» and gets the account + message as soon as the mobile is added.
+ * waits as ��بيانات ناقصة» and gets the account + message as soon as the mobile is added.
  */
 export function GuardianQuickAdd({ studentId, onDone }: { studentId: string; studentName?: string | undefined; onDone: () => void }) { const t = useT();
   const qc = useQueryClient();

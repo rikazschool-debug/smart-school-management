@@ -129,7 +129,7 @@ begin
     select l.user_id, l.wati_email into tu, em from wa_operator_links l where l.org_id=c.org_id and l.wati_id=_code and _school = any(_wa_user_schools(c.org_id, l.user_id));
     if tu is null then raise exception 'الموظف غير مرتبط بـWATI في هذا الفرع'; end if;
     if em is null then raise exception 'لم يُسجَّل بريد هذا الموظف في WATI'; end if;
-    if _code = c.wati_assignee then raise exception 'المحادثة مسندة ��هذا الموظف أصلًا'; end if;
+    if _code = c.wati_assignee then raise exception 'المحادثة مسندة لهذا الموظف أصلًا'; end if;
   elsif _kind = 'team' then
     select t2.wati_name into tn from wa_team_links t2 where t2.org_id=c.org_id and t2.wati_id=_code and t2.school_id=_school;
     if not found then raise exception 'الفريق غير مرتبط بهذا الفرع'; end if;

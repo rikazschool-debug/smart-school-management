@@ -369,7 +369,7 @@ export function validate(kind: PKind, rows: RawRow[], lk: Lookups): CheckedRow[]
         else if (!isNationalId(gId)) e.push("هوية ولي الأمر 10 أرقام");
         data["guardian_name"] = gName || null; data["guardian_phone"] = gp; data["guardian_id"] = gId || null;
         const rel = norm(v["relationship"]); data["relationship"] = rel ? REL[rel] ?? null : "father";
-        if (rel && !data["relationship"]) e.push("صلة القرابة: أب / أم / أخ / أخت / أخرى");
+        if (rel && !data["relationship"]) e.push("صلة القر��بة: أب / أم / أخ / أخت / أخرى");
       }
     } else {
       const ph = normPhone(v["phone"]);

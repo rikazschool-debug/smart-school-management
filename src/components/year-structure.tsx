@@ -11,7 +11,7 @@ import { orderedStructure, type StructureItem, type StructureStage, type YearStr
 /** ⋮ menu for one stage or grade; the server re-checks owner rights and links on every action. */
 function ItemMenu({ item, onEdit, onRemove }: { item: StructureItem; onEdit: (item: StructureItem) => void; onRemove: (item: StructureItem) => void }) {
   return <DropdownMenu dir="rtl"><DropdownMenuTrigger asChild><Button variant="ghost" size="icon" className="size-8 shrink-0" aria-label={`إجراءات ${item.name}`}><MoreVertical className="size-4" /></Button></DropdownMenuTrigger>
-    <DropdownMenuContent align="end"><DropdownMenuItem onSelect={() => onEdit(item)}><Pencil className="size-4" />تعديل الاسم</DropdownMenuItem><DropdownMenuItem className="text-destructive focus:text-destructive" onSelect={() => onRemove(item)}><Trash2 className="size-4" />إزالة من هذه المدرسة وهذا العام</DropdownMenuItem></DropdownMenuContent></DropdownMenu>;
+    <DropdownMenuContent align="end"><DropdownMenuItem onSelect={() => onEdit(item)}><Pencil className="size-4" />تعديل الاسم</DropdownMenuItem><DropdownMenuItem className="text-destructive focus:text-destructive" onSelect={() => onRemove(item)}><Trash2 className="size-4" />إزالة من هذه المدرسة ��هذ�� العام</DropdownMenuItem></DropdownMenuContent></DropdownMenu>;
 }
 
 export function useYearStructure(school: string, year: string) {

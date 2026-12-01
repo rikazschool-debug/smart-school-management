@@ -688,7 +688,7 @@ create or replace function public.report_message(_message uuid, _reason text, _f
 declare m record; c record; rid uuid; u uuid; begin
   select * into m from messages where id=_message;
   if m is null or not can_read_conv_at(m.conversation_id, m.created_at) then raise exception 'غير مصرح'; end if;
-  if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اذكر سبب البلاغ'; end if;
+  if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اذكر سب�� البلاغ'; end if;
   if _file is not null and not exists(select 1 from files f where f.id=_file and f.source_type='message' and f.source_id=_message) then raise exception 'المرفق لا يتبع الرسالة'; end if;
   select * into c from conversations where id=m.conversation_id;
   insert into message_reports(org_id, school_id, message_id, file_id, reason) values (c.org_id, c.school_id, _message, _file, left(btrim(_reason), 500))

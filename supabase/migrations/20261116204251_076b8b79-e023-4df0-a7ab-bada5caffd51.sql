@@ -473,7 +473,7 @@ begin
     if not ok and 'principal' = any(_roles) and private._sv_principal(_school) then ok := true; _asg := null; end if;
     if not ok and 'dept_head' = any(_roles) and has_school_role(_school, array['dept_head']::app_role[]) then ok := true; _asg := null; end if;
     if not ok and 'teacher' = any(_roles) and private._sv_is_teacher(_teacher) then ok := true; _asg := null; end if;
-    if not ok then raise exception 'لا تملك صلاحية إنشاء هذا النموذج لهذا المعلم أو الفرع'; end if;
+    if not ok then raise exception 'لا تملك صلاحية إنشاء هذا النم��ذج لهذا المعلم أو الفرع'; end if;
     insert into sv_records(org_id, school_id, form_id, form_key, form_version, form_snapshot, author_id, teacher_id, assignment_id, data)
     values (_org, _school, f.id, f.key, f.version, jsonb_build_object('title', f.title, 'purpose', f.purpose, 'spec', f.spec, 'source', f.source, 'acceptance', f.acceptance), auth.uid(), _teacher, _asg, _data)
     returning * into r;

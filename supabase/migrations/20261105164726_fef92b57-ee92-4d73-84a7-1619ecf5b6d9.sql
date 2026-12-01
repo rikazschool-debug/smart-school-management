@@ -48,7 +48,7 @@ end $$;
 create or replace function public.hr_pf_cycle_save(_org uuid, _id uuid, _p jsonb) returns uuid language plpgsql security definer set search_path=public as $$
 declare nid uuid; s date := nullif(_p->>'period_start','')::date; e date := nullif(_p->>'period_end','')::date;
 begin
-  if not _hr_pf_any(_org,'assign') then raise exception 'غ��ر مصرح'; end if;
+  if not _hr_pf_any(_org,'assign') then raise exception 'غير مصرح'; end if;
   if length(btrim(coalesce(_p->>'name',''))) < 2 then raise exception 'اكتب اسم الدورة'; end if;
   if s is null or e is null or e < s then raise exception 'حدد فترة التقييم بشكل صحيح'; end if;
   if _id is null then insert into hr_pf_cycles(org_id,name,period_start,period_end,created_by) values(_org,btrim(_p->>'name'),s,e,auth.uid()) returning id into nid;

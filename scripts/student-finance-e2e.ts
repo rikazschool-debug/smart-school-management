@@ -73,7 +73,7 @@ check("transport obligation 1500 for term 1", Number(f.obligations.find((o: any)
 // Phase 2: automatic obligations on placement (enrolled terms only), bulk preview, per-direction seats, siblings.
 const SEC2 = must(await owner.c.from("sections").insert({ school_id: S, grade_id: G, year_id: Y, term_id: T1, name: "ب", capacity: 30 }).select("id").single(), "section2")!.id;
 const P2 = must(await owner.c.from("students").insert({ school_id: S, full_name: `أخ مالية ${run}`, status: "active" }).select("id").single(), "student2")!.id;
-const GU = must(await admin.from("guardians").insert({ school_id: S, full_name: `��لي مالية ${run}`, national_id: `1${String(run % 1000000000).padStart(9, "0")}` }).select("id").single(), "guardian")!.id;
+const GU = must(await admin.from("guardians").insert({ school_id: S, full_name: `ولي مالية ${run}`, national_id: `1${String(run % 1000000000).padStart(9, "0")}` }).select("id").single(), "guardian")!.id;
 must(await admin.from("student_guardians").insert([{ school_id: S, student_id: P, guardian_id: GU, verified: true, relationship: "father" }, { school_id: S, student_id: P2, guardian_id: GU, verified: true, relationship: "father" }]), "links");
 must(await admin.from("enrollments").insert({ school_id: S, student_id: P2, section_id: SEC2, year_id: Y, status: "active" }), "enroll2");
 let f2: any = must(await owner.c.rpc("sf_get", { _student: P2, _year: Y }), "get p2");

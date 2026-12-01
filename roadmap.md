@@ -135,7 +135,7 @@
 
 # Schools/branches, academic years, promotion, withdrawal, balance carry-over (brief: docs/schools-years-promotion-withdrawal-brief.md) — test only
 - [~] Dec 1 acceptance: shared selector, scoped student search/counts, empty-year dashboard, and screen grant/live revoke tested. Open: receiving-school promotion implementation; complete finance/grade RPC year gates; full branch/withdrawn/student/teacher/accountant browser cycle; 3,600-SAR finance/export parity (fixture rejected unconfigured tuition). Test only, no publishing/messages/VPS. Report: docs/workspace-years-acceptance-20261201.md.
-- [~] 1 Schools screen (branch = kind, menu+pages limited to documents in UI; server-side per-section refusal for branches not done): schools top / branches bottom, «إدارة الأعوام الدراسية» + «إضافة مدرسة أو فرع», non-educational branches
+- [~] 1 Schools screen (branch = kind, menu+pages limited to documents in UI; server-side per-section refusal for branches not done): schools top / branches bottom, «إدارة الأعوام الدراسية» + «إضافة مدرسة أو فرع��, non-educational branches
 - [~] 2 Group years: shared picker drives student lists, sections, assignments, timetable drafts, grade periods/plans, dashboard and finance view. Owner current/empty/return/search + principal grant/revoke tested; attendance sibling paths, family/student lists, report-wide and all RPC gates still need completion/acceptance.
 - [~] 3 Import & promote students (done server+UI; open: receiving-school transfer from the preview) (promote / repeat / graduate / exclude, receiving school, idempotent batch, capacity)
 - [x] 4 Withdrawal action (done; web UI untested in browser) + record + «الانسحاب» tab + filter; remove standalone pay icon

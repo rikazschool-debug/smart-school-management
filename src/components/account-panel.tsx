@@ -39,7 +39,7 @@ export function AccountPanel({ kind, id, canWrite }: { kind: "student" | "teache
       )}
       {canWrite && kind === "student" && !creds && (
         <Button size="sm" className="h-auto min-h-10 max-w-full whitespace-normal text-start" variant="outline" disabled={busy} onClick={async () => {
-          if (state === "linked" && !(await ask("إصد��ر كلمة مرور أولية جديدة يوقف دخول الطالب الحالي حتى يغيّرها. متابعة؟", { ok: "إصدار" }))) return;
+          if (state === "linked" && !(await ask("إصدار كلمة مرور أولية جديدة يوقف دخول الطالب الحالي حتى يغيّرها. متابعة؟", { ok: "إصدار" }))) return;
           setBusy(true);
           try { setCreds(await issue({ data: { studentId: id } })); qc.invalidateQueries({ queryKey: ["account-status"] }); }
           catch (e) { toast.error(arabicError(e)); } finally { setBusy(false); }

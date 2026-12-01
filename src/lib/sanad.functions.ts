@@ -71,7 +71,7 @@ export const askSanad = createServerFn({ method: "POST" })
       return { data: { children: rows, family_total: { children: rows.length, this_year_net: t("this_year_net"), this_year_paid: t("this_year_paid"), this_year_remaining: t("this_year_remaining"), previous_due: t("previous_due"), total_due: t("total_due"), credit_available: t("credit_available"), overdue: t("overdue") } }, error: null, count: rows.length };
     };
     const STOP = new Set(["كم", "رسوم", "رصيد", "متبقي", "المتبقي", "مسدد", "المسدد", "الطالب", "الطالبه", "ما", "هل", "على", "علي", "في", "من", "عن", "لـ", "حساب", "سداد", "مستحقات", "الرسوم"]);
-    const STOP2 = new Set(["اي", "مرحله", "المرحله", "صف", "الصف", "شعبه", "الشعبه", "فصل", "الفصل", "يدرس", "تدرس", "هو", "هي", "له", "لها", "كذلك", "وما", "وكم", "العام", "عام", "السابق", "الحالي", "الماضي", "خصم", "الخصم", "الخصومات", "خصومات", "الاخوه", "اخوه", "النقل", "نقل", "الباص", "سند", "سندات", "القبض", "كشف", "اخر", "اخري", "عمليه", "تاريخ", "تواريخ", "الاستحقاق", "متاخرات", "المتاخرات", "دائن", "الدائن", "مدين", "المدفوع", "دفع", "كامل", "التفاصيل", "تفاصيل", "ابني", "ابنتي", "ابنائي", "عندي", "عليه", "عليها", "طلاب", "الطلاب", "كل", "الف"]);
+    const STOP2 = new Set(["اي", "مرحله", "المرحله", "صف", "الصف", "شعبه", "الشعبه", "فصل", "الفصل", "يدرس", "تدرس", "هو", "هي", "له", "لها", "كذلك", "وما", "وكم", "العام", "عام", "السابق", "الحالي", "الماضي", "خصم", "الخصم", "الخصومات", "خصومات", "الاخوه", "اخوه", "النقل", "نقل", "الباص", "سند", "سندات", "القبض", "كشف", "اخر", "اخري", "عمليه", "تاريخ", "تواريخ", "الاستحقاق", "متاخرات", "المتاخرات", "دائن", "الدائن", "مدين", "المدفوع", "��فع", "كامل", "التفاصيل", "تفاصيل", "ابني", "ابنتي", "ابنائي", "عندي", "عليه", "عليها", "طلاب", "الطلاب", "كل", "الف"]);
     const toks = (t: string) => norm(t).split(/\s+/).filter((w) => w.length >= 2 && !/^\d/.test(w) && !STOP.has(w) && !STOP2.has(w));
     let tokens: string[] = [];
     const nameScore = (n: unknown) => { const v = norm(String(n ?? "")); return tokens.filter((t) => v.includes(t)).length; };
@@ -147,7 +147,7 @@ export const askSanad = createServerFn({ method: "POST" })
       pick("الشعب", sc(sb.from("sections").select("id,name,capacity", { count: "exact" }).limit(60))),
       pick("التسكين", sc(sb.from("enrollments").select("student_id,section_id,status").eq("status", "active").limit(200))),
       pick("الواجبات والاختبارات", sc(sb.from("homework").select("id,title,kind,status,due_at,max_score,section_id", { count: "exact" }).order("due_at", { ascending: false }).limit(40))),
-      pick("در��ات الواجبات", sb.from("homework_grades").select("homework_id,student_id,score,status").limit(150)),
+      pick("درجات الواجبات", sb.from("homework_grades").select("homework_id,student_id,score,status").limit(150)),
       pick("الحضور (آخر الأيام)", sc(sb.from("attendance_days").select("student_id,date,status,late_minutes").order("date", { ascending: false }).limit(150))),
       pick("الفعاليات والرحلات", sc(sb.from("evt_items").select("title,kind,status,reg_opens,reg_closes,location").order("created_at", { ascending: false }).limit(30))),
       pick("المؤشرات والحسابات المالية (ركاز)", financeFacts()),

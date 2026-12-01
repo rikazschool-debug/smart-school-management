@@ -563,7 +563,7 @@ const ar: Dict = {
   "hr.doc.searchPh": "بحث بالاسم أو الرقم الوظيفي",
   "hr.doc.st.accepted": "مقبول",
   "hr.doc.st.expired": "منتهٍ",
-  "hr.doc.st.missing": "مطلوب — لم يُرفع",
+  "hr.doc.st.missing": "مطلوب — لم ��ُرفع",
   "hr.doc.st.rejected": "مرفوض — يلزم إعادة الرفع",
   "hr.doc.st.required": "مطلوب",
   "hr.doc.st.under_review": "تحت المراجعة",
