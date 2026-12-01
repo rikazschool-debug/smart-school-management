@@ -93,7 +93,7 @@ async def main():
         rt = await r1.locator("main").inner_text()
         await r1.screenshot(path=SH + "b1_reception_list.png")
         check("B1 reception sees today's confirmed visit", F["slotTime"] in rt and "ولي أمر التجربة" in rt, rt[:400])
-        check("B2 reception list hides the visit reason", "متابعة المستوى الدراسي" not in rt)
+        check("B2 reception list hides the visit reason", "متابعة ا��مستوى الدراسي" not in rt)
         row = r1.locator("li", has_text=F["slotTime"]).filter(has=r1.get_by_role("button", name="تسجيل الوصول")).first
         await row.get_by_role("button", name="تسجيل الوصول").click(); await r1.wait_for_timeout(3000)
         check("B3 arrival recorded (departure now offered)", await r1.get_by_role("button", name="تسجيل المغادرة").count() > 0)

@@ -327,7 +327,7 @@ export const createStaffAccount = createServerFn({ method: "POST" })
     }
     if (created) { // login opens only after everything is written
       const ub = await supabaseAdmin.auth.admin.updateUserById(uid!, { ban_duration: "none" });
-      if (ub.error) throw new Error("حُفظت الصلاحيات لكن تعذّر فتح الدخول؛ أعد الحفظ لإكماله");
+      if (ub.error) throw new Error("حُفظت الصلاحيات لكن تعذّر فتح ال��خول؛ أعد الحفظ لإكماله");
     }
     return { userId: uid!, created, ...(res as object) };
   });

@@ -30,7 +30,7 @@
 | admin_workspace | إعداد المناوبات (`duty_setup`) | school | مستثنى | — | إعداد؛ الحدث في جداول المناوبة |
 | admissions | طلبات القبول (`admissions`) | school | بانتظار الربط | `ad.application.stale` `ad.application.created` `ad.application.status` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | base_tools | المحادثات الخاصة (`bt_chat_direct`) | school | مستثنى | `comm.conversation.new` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
-| base_tools | مجموعات الشعب والفصول (`bt_chat_groups`) | school | مستثنى | — | محا��ثات جماعية خاصة |
+| base_tools | مجموعات الشعب والفصول (`bt_chat_groups`) | school | مستثنى | — | محادثات جماعية خاصة |
 | base_tools | الفصول الرقمية (`bt_classroom`) | school | مستثنى | — | منشورات الفصل لها إشعارها القائم notify_post |
 | base_tools | الواجبات والاختبارات (`bt_homework`) | school | مرتبط | `edu.results.published` `edu.homework.published` `edu.homework.missed` `edu.achievement.low` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | base_tools | خدمات الموظف الذاتية (`bt_my_employment`) | school | مستثنى | — | خدمات ذاتية |
@@ -152,7 +152,7 @@
 | اعتماد أو رفض إجازة (`hr.leave.decided`) | hr_leave | `hr_leave_moves` | trigger | فوري | restricted | request_id+stage | إشعار قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | نشر واجب أو اختبار (`edu.homework.published`) | bt_homework | `homework` | trigger | فوري | normal | homework_id | hw_tick يُشعر الطلاب | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | عدم تنفيذ واجب (`edu.homework.missed`) | bt_homework | `homework_targets` | scan | بعد الموعد | sensitive | homework+student | hw_tick | مغطى بوظيفة قائمة / ممنوع — لا تنبيه للأسرة في هذه المرحلة — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
-| تسجيل غياب طالب (`att.student.absent`) | attendance | `attendance_days` | trigger | عند الاعتماد | sensitive | student+day | att_tick + إشعار الأسرة القائم | مغطى بوظيفة قائمة / ممنوع — لا تكرار إشعار الأسرة — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
+| تسجيل غياب طالب (`att.student.absent`) | attendance | `attendance_days` | trigger | عند الاعتماد | sensitive | student+day | att_tick + إشعار الأسرة القائم | مغطى بوظيفة قائمة / ممنوع — لا تكرار إشعار الأسرة — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع الت��را�� |
 | تسجيل مخالفة سلوكية (`beh.violation.recorded`) | student_guidance | `edu_records` | trigger | فوري | restricted | record_id | edu_records يُشعر المرشد | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | ��نشاء طلب استئذان (`gate.exit.requested`) | gate | `gate_movements` | trigger | فوري | sensitive | movement_id | قائم في البوابة | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | إنشاء طلب صيانة (`mt.request.created`) | maint_school | `mt_requests` | trigger | فوري | normal | request_id | mt_events يُشعر المسؤول | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |

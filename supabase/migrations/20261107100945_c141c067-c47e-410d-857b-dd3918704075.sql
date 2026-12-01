@@ -14,7 +14,7 @@ DO $$ DECLARE d text; BEGIN
     $q$IF scs IS NOT NULL THEN
     SELECT id, csmart_no INTO ex FROM students WHERE school_id=_school AND _csmart_key(csmart_no)=_csmart_key(scs);
     IF ex.id IS NOT NULL AND _csmart_exact(ex.csmart_no) <> _csmart_exact(scs) THEN
-      RETURN jsonb_build_object('action','conflict','reason', format('رقم C‑Smart «%s» يطابق الرقم المسجل «%s» بعد تجاهل حالة الحروف فقط — يُرفض ��تى تُعتمد مواصفات C‑Smart، صحّح الرقم ليطابق المسجل حرفيًا', scs, ex.csmart_no));
+      RETURN jsonb_build_object('action','conflict','reason', format('رقم C‑Smart «%s» يطابق الرقم المسجل «%s» بعد تجاهل حالة الحروف فقط — يُرفض حتى تُعتمد مواصفات C‑Smart، صحّح الرقم ليطابق المسجل حرفيًا', scs, ex.csmart_no));
     END IF;
     sb := ex.id;
   END IF;$q$);
@@ -32,7 +32,7 @@ BEGIN
   IF _csmart_exact(o) = _csmart_exact(NEW.csmart_no) THEN
     RAISE EXCEPTION 'رقم C‑Smart «%» مسجل لطالب آخر في هذه المدرسة', NEW.csmart_no USING ERRCODE = '23505';
   END IF;
-  RAISE EXCEPTION 'تعارض: رقم C‑Smart «%» يختلف عن رقم طالب آخر «%» بحالة الحروف فقط — يُرفض حتى تُعتمد مواصفات C‑Smart', NEW.csmart_no, o USING ERRCODE = '23505';
+  RAISE EXCEPTION 'تعارض: رقم C‑Smart «%» يختلف عن رقم طالب آخر «%» بحالة الحروف فقط — يُر��ض حتى تُعتمد مواصفات C‑Smart', NEW.csmart_no, o USING ERRCODE = '23505';
 END $$;
 DROP TRIGGER IF EXISTS students_csmart_guard ON public.students;
 CREATE TRIGGER students_csmart_guard BEFORE INSERT OR UPDATE OF csmart_no ON public.students FOR EACH ROW EXECUTE FUNCTION public._students_csmart_guard();

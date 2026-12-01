@@ -287,7 +287,7 @@ begin
     nullif(trim(_d->>'year_label'),''), left(nullif(trim(_d->>'notes'),''),2000), dflt, me, coalesce(nullif(_d->>'submitted_at','')::timestamptz, now()))
   returning * into a;
   perform _ad_ev(a.id, 'create', 'أُضيف يدويًا', null, null, null);
-  if dflt is not null then perform _ad_notify(a, dflt, 'طلب قبول جديد مس��د إليك', 'ad-assign:'||a.id||':'||dflt); end if;
+  if dflt is not null then perform _ad_notify(a, dflt, 'طلب قبول جديد مسند إليك', 'ad-assign:'||a.id||':'||dflt); end if;
   return a.id;
 end $$;
 

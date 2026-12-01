@@ -42,7 +42,7 @@ try {
   const mk = async (n: string, s = A, c = owner.c, o = org) => (await c.rpc("hr_employee_save", { _org: o, _id: null, _p: { full_name: n, school_id: s, job_title: "معلم", hire_date: "2024-09-01" } })).data as string;
   const M2 = await mk("عبدالرحمن السالم"), EA = await mk("موظف آخر"), X = await mk("موظف مؤسسة أخرى", S2, other.c, org2);
   check("test files created", !!Z && !!M2 && !!EA && !!X, [Z, M2, EA, X]);
-  const save = (emp: string, p: Record<string, string>) => owner.c.rpc("hr_employee_profile_save", { _org: org, _emp: emp, _p: p, _mode: "set", _reason: "اختبار المسؤول" });
+  const save = (emp: string, p: Record<string, string>) => owner.c.rpc("hr_employee_profile_save", { _org: org, _emp: emp, _p: p, _mode: "set", _reason: "اختبا�� المسؤول" });
 
   // choose owner → switch to another manager (similar name) → back to owner
   const r1 = await save(Z, { manager_owner: owner.id });

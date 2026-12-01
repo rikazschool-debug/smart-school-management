@@ -150,7 +150,7 @@ begin
   if not section_enabled(_org,'evaluation') then raise exception 'القسم غير متاح'; end if;
   f := _ev_form(_org,'guardian','');
   perform _ev_check(f.items, _answers, false);
-  if not exists(select 1 from jsonb_each_text(coalesce(_answers,'{}')) where value ~ '^[1-5]$') then raise exception 'أجب عن سؤال واحد على الأقل'; end if;
+  if not exists(select 1 from jsonb_each_text(coalesce(_answers,'{}')) where value ~ '^[1-5]$') then raise exception 'أج�� عن سؤال واحد على الأقل'; end if;
   select * into r from ev_guardian where guardian_user=auth.uid() and student_id=_student and teacher_id=_teacher and year_id=x.year_id for update;
   if r.id is null then
     insert into ev_guardian(school_id,guardian_user,student_id,teacher_id,year_id,form_id,form_snapshot,answers,comment)

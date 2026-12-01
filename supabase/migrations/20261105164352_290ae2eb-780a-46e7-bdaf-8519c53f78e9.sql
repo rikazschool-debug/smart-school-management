@@ -110,7 +110,7 @@ begin
   if not _hr_hs_ok(pr.school_id,'manage') then raise exception 'غير مصرح'; end if;
   if not u.active or not pr.active then raise exception 'الوحدة أو العقار غير نشط'; end if;
   select * into e from hr_employees where id=_emp; if not found or e.org_id<>pr.org_id then raise exception 'الموظف غير موجود في المؤسسة'; end if;
-  if e.status<>'active' then raise exception 'الموظف ��يس على رأس العمل'; end if;
+  if e.status<>'active' then raise exception 'الموظف ليس على رأس العمل'; end if;
   if _start is null then raise exception 'حدد تاريخ السريان'; end if;
   if exists(select 1 from hr_hs_stays where employee_id=_emp and end_date is null) then raise exception 'الموظف مسكّن حاليًا؛ استخدم النقل أو الإخلاء أولًا'; end if;
   select max(end_date) into last from hr_hs_stays where employee_id=_emp;

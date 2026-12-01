@@ -31,7 +31,7 @@ async def main():
     async with async_playwright() as pw:
         bh, host = await login(pw, "owner"); bt, t = await login(pw, "tA")
         await host.goto(ROOM); await host.wait_for_timeout(3000)
-        start = host.get_by_role("button", name="بدء الاجتماع")
+        start = host.get_by_role("button", name="بدء الاجت��اع")
         await (start if await start.count() else host.get_by_role("button", name="انضمام")).click()
         await host.wait_for_timeout(3000)
         if await host.get_by_role("button", name="انضمام").count(): await host.get_by_role("button", name="انضمام").click()

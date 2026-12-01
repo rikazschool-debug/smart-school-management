@@ -149,7 +149,7 @@ try {
     check("title options list current titles", !opt.error && JSON.stringify(opt.data).includes("منسق إداري"), opt);
   }
   // ---------- previous step + task groups ----------
-  { const T = "خطوة سابقة";
+  { const T = "خطوة ��اب��ة";
     const rid = await scenario(T, [
       { type: "notify", key: "first", title: T, groups: [{ by: "role", role: "principal" }] },
       { type: "task", title: "متابعة " + T, due_in_days: 2, groups: [{ by: "step", step: "first" }, { by: "role", role: "vice" }] }]);
