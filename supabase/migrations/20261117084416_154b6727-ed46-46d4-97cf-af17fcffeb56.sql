@@ -182,7 +182,7 @@ declare r jsonb; i int:=0; out jsonb:='[]'; sid uuid; sid2 uuid; st text; sc num
   if err is null then
    if nullif(trim(r->>'score'),'') is null then if st is null then st:='missing'; elsif st='present' then err:='حاضر بلا درجة'; end if;
    elsif trim(r->>'score') !~ '^[0-9]+(\.[0-9]+)?$' then err:='الدرجة ليست رقمًا';
-   else sc:=(trim(r->>'score'))::numeric; if st in ('absent','exempt') then err:='درجة مع حالة غياب/إعفاء'; elsif sc>m.scale_max then err:='الدرجة أكبر من الد��جة العظمى '||m.scale_max; else st:='present'; end if; end if; end if;
+   else sc:=(trim(r->>'score'))::numeric; if st in ('absent','exempt') then err:='درجة مع حالة غياب/إعفاء'; elsif sc>m.scale_max then err:='الدرجة أكبر من الدرجة العظمى '||m.scale_max; else st:='present'; end if; end if; end if;
   if err is null and jsonb_typeof(r->'items')='object' and r->'items'<>'{}'::jsonb then
    if st<>'present' then err:='إجابات أسئلة لطالب غير حاضر';
    elsif m.items_source is null then err:='لا يوجد ربط موثق للأسئلة بالمهارات؛ احذف أعمدة الأسئلة أو أضف الربط أولًا';

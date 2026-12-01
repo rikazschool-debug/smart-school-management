@@ -182,7 +182,7 @@ end $$;
 
 create or replace function public.hr_hs_history(_org uuid, _f jsonb) returns jsonb language plpgsql stable security definer set search_path=public as $$
 begin
-  if not _hr_hs_any(_org,'view') then raise exception 'غي�� مصرح'; end if;
+  if not _hr_hs_any(_org,'view') then raise exception 'غير مصرح'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('id',s.id,'employee',e.full_name,'employee_no',e.employee_no,'property',p.name,'unit',u.label,'school',(select name from schools where id=p.school_id),
       'start_date',s.start_date,'end_date',s.end_date,'end_kind',s.end_kind,'end_reason',s.end_reason,'by',_hr_name(s.created_by),'closed_by',_hr_name(s.closed_by)) order by s.start_date desc, s.created_at desc)
     from hr_hs_stays s join hr_hs_units u on u.id=s.unit_id join hr_hs_properties p on p.id=u.property_id join hr_employees e on e.id=s.employee_id

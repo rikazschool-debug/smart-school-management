@@ -167,7 +167,7 @@ declare r pickup_requests; pol record; fid uuid := gen_random_uuid(); p text; be
   if r.kind <> 'permission' or r.status not in ('submitted','under_review') then raise exception 'يُرفق الملف قبل البت في الاستئذان فقط'; end if;
   if (select count(*) from files f where f.source_type='pickup' and f.source_id=_pickup) >= 3 then raise exception 'الحد الأقصى 3 مرفقات'; end if;
   select * into pol from _file_policy(r.school_id);
-  if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
+  if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غي�� مسموح'; end if;
   if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
   p := r.school_id || '/' || fid;
   insert into files(id, school_id, storage_path, name, mime_type, size_bytes, source_type, source_id, category) values (fid, r.school_id, p, left(_name,200), _mime, _size, 'pickup', _pickup, 'pickup');
