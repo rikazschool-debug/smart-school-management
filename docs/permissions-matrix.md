@@ -424,7 +424,7 @@ Pending-branch applications: owner or settings at org scope only. Platform can p
 | reception | الأمن والاستقبال (+ من يملك manage) | زيارات اليوم المؤكدة فقط، دون السبب أو التفاصيل؛ وصول/مغادرة/لم يحضر |
 - ولي الأمر: زيارات أبنائه الموثّقين فقط (طلب، تأكيد، اعتذار، طلب تغيير، إلغاء)، دون الملاحظات الداخلية.
 - المسؤول المستقبِل: يرى الزيارة المسندة إليه وتقويمه ويكتب ملاحظة داخلية.
-- قابلة للمنح/السحب لكل فرع عبر شجرة الصلاحيات.
+- قابلة للمنح/السحب ل��ل فرع عبر شجرة الصلاحيات.
 - مالك المجموعة: كل مدارس مجموعته؛ المدير والوكيل والاستقبال: مدرستهم فقط وما يُمنح صراحةً.
 - الطلب المعلّق الذي مضى موعده يصبح «انقضى الموعد» ويُحفظ في السجل؛ لا يمكن تأكيد موعد مضى.
 - التحديث الفوري: إشعار تغيير بلا بيانات شخصية (gv_signals) يصل فقط لطرفي الزيارة ومن يملك صلاحية في مدرستها، ثم تُجلب البيانات عبر الدوال المحمية.
@@ -683,7 +683,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 
 ## الإشراف التربوي — المرحلة 4: المعلمون والتطوير المهني (2026-11-17)
 - المشرف: داخل فرعه وإسناده الساري فقط — يقترح احتياجات ويراجع احتياجات غيره، يبني خطط التطوير ويرسلها، يدير البرامج والجلسات والحضور والمتابعات، يتحقق من أنشطة لا يملكها. ينقطع كل ذلك فور انتهاء الإسناد.
-- مدير الفرع: ��ل ما سبق في فرعه، ويعتمد الخطط أو يعيدها (ليس خطة كتبها)، ويسلّم الخطط يدويًا لمستلم مطابق.
+- مدير الفرع: كل ما سبق في فرعه، ويعتمد الخطط أو يعيدها (ليس خطة كتبها)، ويسلّم الخطط يدويًا لمستلم مطابق.
 - المالك: كل الفروع بفلاتر، اعتماد نماذج التقييم الداخلية (أو مفوض النماذج)، ويرى برامج كل الفروع.
 - المعلم: ملفه وما شُورك معه دون الملاحظات الداخلية؛ يسجل احتياجه، يحدّث أنشطته ويرفع شواهدها، يسجل/يعتذر، يقيّم إن حضر، يقدم شاهد التطبيق؛ لا يعتمد ولا يتحقق من نفسه.
 - الموارد البشرية (hr_employees عرض): الساعات الموثقة بالحضور فقط، دون ملاحظات إشرافية.
@@ -791,7 +791,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 2026-11-25: System role templates equal the real role's branch rights (non-delegable items excluded); «مطابقة العقود» can be granted/denied per person or template (branch/org).
 2026-11-25: Calls, WhatsApp inbox, customer service, school schedule view and contracts can be granted/denied per branch or group; chat settings and tags management group-wide only.
 2026-11-25: Academic years — create/edit/close owner only; others select/view; delete refused when linked data exists. ID sign-in limits per device + per ID, temporary only.
-2026-11-25: Integrations & API ��� keys, scopes, logs, webhooks, inbox and explorer are owner-only (platform admin acting as owner); external systems act only through a key; principals and other roles have no access.
+2026-11-25: Integrations & API — keys, scopes, logs, webhooks, inbox and explorer are owner-only (platform admin acting as owner); external systems act only through a key; principals and other roles have no access.
 
 - Integrations v2 (Nov 25 2026): only the org owner manages API keys, resource on/off switches and approves incoming payments/maintenance/support requests; external systems can only read granted fields, submit approval-queued requests and cancel their own pending ones; no delete.
 

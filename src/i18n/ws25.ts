@@ -491,7 +491,7 @@ export const ar: Record<string, string> = {
   "ws25.edu.model.83": "التخطيط",
   "ws25.edu.model.84": "تنفيذ الدرس",
   "ws25.edu.model.85": "التقويم",
-  "ws25.edu.model.86": "الفرو�� الفردية",
+  "ws25.edu.model.86": "الفروق الفردية",
   "ws25.edu.model.87": "التقنية",
   "ws25.edu.model.88": "وصف الحالة ومؤشراتها",
   "ws25.edu.model.89": "الإجراءات الإرشادية المتخذة",

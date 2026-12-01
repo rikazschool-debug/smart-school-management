@@ -3,7 +3,7 @@
 // as Rikaz's src/lib/export.ts. Assets are pinned and served locally, never CDN at runtime.
 (()=>{
  const scripts=new Map();
- function load(name){if(scripts.has(name))return scripts.get(name);const promise=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='/assets/vendor/'+name;s.onload=resolve;s.onerror=()=>{scripts.delete(name);s.remove();reject(Error('��عذّر تحميل ��داة التصدير المحلية. أعد المحاولة.'));};document.head.append(s);});scripts.set(name,promise);return promise;}
+ function load(name){if(scripts.has(name))return scripts.get(name);const promise=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='/assets/vendor/'+name;s.onload=resolve;s.onerror=()=>{scripts.delete(name);s.remove();reject(Error('��عذّر تحميل أداة التصدير المحلية. أعد المحاولة.'));};document.head.append(s);});scripts.set(name,promise);return promise;}
  const escape=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const date=report=>new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{timeZone:'Asia/Riyadh',dateStyle:'medium',timeStyle:'short'}).format(new Date(report.generated_at));
  const filename=(report,ext)=>'ركاز-'+report.title.replace(/[\\/:*?"<>|]/g,'-')+'-'+new Date(Date.parse(report.generated_at)+10800000).toISOString().slice(0,10)+'.'+ext;
@@ -34,6 +34,6 @@
    download(doc.output('arraybuffer'),filename(report,'pdf'),'application/pdf');return {pages:pages.length};
   }finally{host.remove();}
  }
- async function run(format,report,progress=()=>{}){if(!report.sections.length)throw Error('لا يوجد قسم متاح للتصدير.');if(format==='xlsx'){progress('إعداد ملف Excel لجميع الصفوف المطابقة…');await load('xlsx.full.min.js');const data=window.XLSX.write(workbook(report),{bookType:'xlsx',type:'array',compression:true,cellStyles:true});download(data,filename(report,'xlsx'),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');return {sheets:report.sections.length};}if(format==='pdf')return pdf(report,progress);throw Error('صيغة غير مدعومة.');}
+ async function run(format,report,progress=()=>{}){if(!report.sections.length)throw Error('لا يوجد قسم متاح ل��تصدير.');if(format==='xlsx'){progress('إعداد ملف Excel لجميع الصفوف المطابقة…');await load('xlsx.full.min.js');const data=window.XLSX.write(workbook(report),{bookType:'xlsx',type:'array',compression:true,cellStyles:true});download(data,filename(report,'xlsx'),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');return {sheets:report.sections.length};}if(format==='pdf')return pdf(report,progress);throw Error('صيغة غير مدعومة.');}
  window.BridgeExport={run,workbook};
 })();

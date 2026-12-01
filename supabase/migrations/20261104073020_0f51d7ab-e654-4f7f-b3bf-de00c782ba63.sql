@@ -21,7 +21,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
     'areas', jsonb_build_array(
       jsonb_build_object('key','school_admin','label','إدارة المدارس'),
       jsonb_build_object('key','admissions','label','القبول والتسجيل'),
-      jsonb_build_object('key','finance','label','المالية والمحاسبة'),
+      jsonb_build_object('key','finance','label','المالية والمحاسب��'),
       jsonb_build_object('key','operations','label','النقل المدرسي والصيانة'),
       jsonb_build_object('key','hr','label','الموارد البشرية','soon',true)),
     'sections', jsonb_build_array(
@@ -320,7 +320,7 @@ begin
     perform _ad_ev(_id,'assign','استلم الطلب لنفسه',null,jsonb_build_object('assignee',_adm_name(me)),_key);
   elsif _action='contact' then
     if coalesce(_p->>'channel','') not in ('call','whatsapp','sms','email','visit','other') then raise exception 'اختر وسيلة التواصل'; end if;
-    if coalesce(_p->>'outcome','') not in ('reached','no_answer','wrong_number','callback','other') then raise exception 'ا��تر نتيجة التواصل'; end if;
+    if coalesce(_p->>'outcome','') not in ('reached','no_answer','wrong_number','callback','other') then raise exception 'اختر نتيجة التواصل'; end if;
     update ad_applications set first_contact_at=coalesce(first_contact_at,now()), first_taken_at=coalesce(first_taken_at,now()),
       status=case when status in ('new','received') then 'following' else status end,
       next_follow=case when _p ? 'next_follow' then nullif(_p->>'next_follow','')::date else next_follow end where id=_id;

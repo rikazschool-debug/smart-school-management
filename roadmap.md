@@ -25,7 +25,7 @@
 - [x] Templates needing org choices: maintenance category (same list as the maintenance section), 5 activities, 2 integrations (48/48)
 - [x] Phase G security: classify linter findings, revoke 31 unused internal helpers, registry-read/delegation/direct-call test (automation-security-g-e2e 23/23)
 - [x] Fix stale fixtures in attendance-e2e / class-room-group-e2e (approved catalogue names, term, teacher row)
-- [x] attendance-e2e midnight wrap fixed (look-back capped to minutes since midnight; waits out 23:55��00:02) — 106/106; midnight path itself not run
+- [x] attendance-e2e midnight wrap fixed (look-back capped to minutes since midnight; waits out 23:55–00:02) — 106/106; midnight path itself not run
 - [x] B2 39/39 after purging leftover load orgs; load suites now clean up in chunks (scripts/lib/load-cleanup.ts)
 - [x] students read policy: same rule, computed once per request (test DB) — rls 96/96, people 30/30, scope 37/37, family-readonly no timeout
 - [x] nine student-linked read policies use the same once-per-request sets (test DB); family-readonly 30/30 (guardian phone edit now via phone-change flow)

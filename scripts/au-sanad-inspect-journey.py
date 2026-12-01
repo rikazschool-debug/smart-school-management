@@ -33,7 +33,7 @@ async def main():
             print("check 4 ok: runs summarised:", (await box.locator("[aria-live=polite]").last.inner_text())[:200].replace("\n", " | "))
             await box.screenshot(path=str(D / "3_runs.png"))
             await p.goto(B + "/app/automation?tab=rules")
-            await expect(p.get_by_text("صيان�� قبل تجديد الشهادات").first).to_be_visible()
+            await expect(p.get_by_text("صيانة قبل تجديد الشهادات").first).to_be_visible()
             print("check 5 ok: rule still listed after inspection")
         except Exception:
             print("FAILED at", p.url); print(await p.locator("body").aria_snapshot()); await p.screenshot(path=str(D / "failure.png")); raise
