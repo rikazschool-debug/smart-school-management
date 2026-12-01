@@ -57,7 +57,7 @@ async function setup() {
   const course = await ins("courses", { year_id: year.id, subject_id: subj.id, section_id: sec.id });
   const subj2 = await ins("subjects", { name: "كيمياء", department_id: dep.id });
   const course2 = await ins("courses", { year_id: year.id, subject_id: subj2.id, section_id: sec2.id });
-  const te2 = await ins("teachers", { full_name: "أ. م��ى المعلمة", email: t2.email, department_id: dep.id });
+  const te2 = await ins("teachers", { full_name: "أ. منى المعلمة", email: t2.email, department_id: dep.id });
   const st4 = await ins("students", { full_name: "سلمى أخت خالد" });
   const te = await ins("teachers", { full_name: "أ. سامي المعلم", email: t1.email, department_id: dep.id });
   const st = [await ins("students", { full_name: "خالد الطالب" }), await ins("students", { full_name: "ريم الطالبة" }), await ins("students", { full_name: "فهد المنضم" })];

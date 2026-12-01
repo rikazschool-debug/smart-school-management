@@ -258,7 +258,7 @@ create or replace function public.api_webhook_rotate_secret(_id uuid) returns js
 declare w api_webhooks; secret text;
 begin
   select * into w from api_webhooks where id = _id for update;
-  if w.id is null then raise exception 'ال��شع��ر غير موجود'; end if;
+  if w.id is null then raise exception 'الإشعار غير موجود'; end if;
   perform _api_owner(w.org_id);
   secret := 'whsec_' || encode(extensions.gen_random_bytes(24), 'hex');
   update api_webhooks set secret = secret, updated_at = now() where id = _id returning * into w;

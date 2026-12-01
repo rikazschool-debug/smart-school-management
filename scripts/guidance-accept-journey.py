@@ -43,7 +43,7 @@ async def main():
                 check(f"{tag}: guardian notification link opens the follow-up messages tab", True); await g.screenshot(path=SH + f"accept_guardian_{tag}.png"); await g.context.close()
                 if tag == "desk":
                     U = str(int(time.time()) % 100000)
-                    await o.goto(f"{G}?tab=programs"); await o.get_by_role("button", name="برن��مج جديد").click(timeout=20000)
+                    await o.goto(f"{G}?tab=programs"); await o.get_by_role("button", name="برنامج جديد").click(timeout=20000)
                     await o.get_by_label("عنوان البرنامج").fill(f"برنامج دون اتصال {U}")
                     today = await o.evaluate("new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh'}).format(new Date())")
                     await o.get_by_label("البداية").fill(today); await o.get_by_label("النهاية").fill(today)

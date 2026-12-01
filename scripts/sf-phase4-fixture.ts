@@ -65,7 +65,7 @@ must(await owner.c.rpc("sf_setup_save", { _school: A, _kind: "discount", _p: { y
 const BUS = must(await admin.from("mt_buses").insert({ org_id: org, school_id: A, code: "BUS-44", plate: "س ن د 444", capacity: 10, created_by: owner.id }).select("id").single(), "bus")!.id as string;
 const stu = async (sid: string, n: string, nid: string) => must(await admin.from("students").insert({ school_id: sid, full_name: n, national_id: nid, status: "active" }).select("id").single(), "student")!.id as string;
 const tail = String(run).slice(-7);
-const K1 = await stu(A, "يزن منصور الحربي", "11" + tail + "1"), K2 = await stu(A, "لين م��صو�� الحربي", "11" + tail + "2"), K3 = await stu(A, "جود منصور الحربي", "11" + tail + "3");
+const K1 = await stu(A, "يزن منصور الحربي", "11" + tail + "1"), K2 = await stu(A, "لين منصور الحربي", "11" + tail + "2"), K3 = await stu(A, "جود منصور الحربي", "11" + tail + "3");
 const OUT = await stu(A, "مها سعيد القحطاني", "11" + tail + "4"), R = await stu(B, "طالب الفرع الآخر السري", "11" + tail + "5");
 const GU = must(await admin.from("guardians").insert({ school_id: A, full_name: "منصور ولي أمر تجريبي", user_id: parent.id, national_id: "10" + tail + "9" }).select("id").single(), "guardian")!.id;
 must(await admin.from("memberships").insert({ user_id: parent.id, org_id: org, school_id: A, role: "guardian" }), "m-gu");

@@ -31,7 +31,7 @@ declare o uuid; begin
     if not is_platform_admin() then raise exception 'سياق غير صالح'; end if;
   elsif not exists(select 1 from memberships m where m.user_id=auth.uid() and m.is_active and m.role::text=_role
         and (m.school_id is not distinct from _school or (m.role='org_owner' and (_school is null or exists(select 1 from schools s where s.id=_school and s.org_id=m.org_id))))) then
-    raise exception 'سيا�� غير صالح';
+    raise exception 'سياق غير صالح';
   end if;
   select org_id into o from schools where id=_school;
   insert into user_active_context(user_id, role, school_id, org_id) values (auth.uid(), _role, _school, o)

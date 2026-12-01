@@ -36,7 +36,7 @@ try {
   const ov = (u: string, action: string) => ({ org_id: org, user_id: u, section: "people", action, effect: "grant", scope: "branch", reason: "test", created_by: owner.id });
   await admin.from("perm_overrides").insert([ov(viewer.id, "view"), ov(deleg.id, "view"), ov(deleg.id, "notes_view"), ov(deleg.id, "notes_add"), ov(deleg.id, "notes_edit_others")]);
 
-  const T = (await admin.from("teachers").insert({ school_id: A, full_name: "سلمان فهد الحربي", user_id: tUser.id }).select("id").single()).data!.id;
+  const T = (await admin.from("teachers").insert({ school_id: A, full_name: "سلمان فهد ال��ربي", user_id: tUser.id }).select("id").single()).data!.id;
   const T2 = (await admin.from("teachers").insert({ school_id: A, full_name: "ماجد علي القحطاني" }).select("id").single()).data!.id;
   const TB = (await admin.from("teachers").insert({ school_id: B, full_name: "سلمان فهد الحربي", user_id: tUser.id }).select("id").single()).data!.id;
   const G = (await admin.from("guardians").insert({ school_id: A, full_name: "حمد ناصر الدوسري", user_id: gUser.id }).select("id").single()).data!.id;

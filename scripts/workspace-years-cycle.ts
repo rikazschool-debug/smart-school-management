@@ -41,7 +41,7 @@ check("guardian exact balance parity",family&&Number(family.summary.annual.remai
 const preview=must(await owner.rpc("promo_preview",{_school:S,_from_year:Y.current,_to_year:Y.next}),"promotion preview");
 check("promotion preview before withdrawal",preview.some((row:any)=>row.student===fx.students.sibling),"sibling present in preview");
 const enr=must(await admin.from("enrollments").select("id").eq("student_id",fx.students.sibling).eq("year_id",Y.current).eq("status","active").single(),"withdraw enrollment");
-must(await owner.rpc("student_withdraw",{_enrollment:enr.id,_effective:"2026-12-01",_to_school:null,_to_name:null,_has_file:true,_noor:false,_promissory:false,_legal:false,_notes:"اختبار قبول"}),"withdraw");
+must(await owner.rpc("student_withdraw",{_enrollment:enr.id,_effective:"2026-12-01",_to_school:null,_to_name:null,_has_file:true,_noor:false,_promissory:false,_legal:false,_notes:"اختبار قب��ل"}),"withdraw");
 const promo=must(await owner.rpc("promo_apply",{_school:S,_from_year:Y.current,_to_year:Y.next,_items:[{student:P,action:"promote",section:null},{student:fx.students.sibling,action:"promote",section:null}]}),"promotion");
 check("withdrawn between preview and approval excluded",promo.done===1&&promo.skipped.some((row:any)=>row.student===fx.students.sibling),"one imported, withdrawn sibling excluded");
 check("current enrollment remains before year approval",must(await admin.from("enrollments").select("status").eq("student_id",P).eq("year_id",Y.current).single(),"enrollment").status==="active","active");

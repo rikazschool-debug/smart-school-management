@@ -101,7 +101,7 @@ try {
   check("10 filter by person in charge", ids(fa).length === 1 && ids(fa)[0] === T2 && ((opts.data ?? []) as any[]).some((x) => x.id === tchB.id), [ids(fa), opts.data]);
 
   // 11 KPIs + rating, scoped
-  await pr1.c.rpc("support_reply", { _ticket: T, _body: "ن��مل عليها", _client_key: null });
+  await pr1.c.rpc("support_reply", { _ticket: T, _body: "نعمل عليها", _client_key: null });
   await act(pr1, T, "resolve", null, "تم الإصلاح");
   await act(tch, T, "confirm", "4");
   const [sP1, sO, sO2, sT, sPa, sP1B] = await Promise.all([
