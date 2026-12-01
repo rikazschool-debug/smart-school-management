@@ -285,7 +285,7 @@ declare outp jsonb := '[]'; e jsonb; k text; fid text; ids text[] := '{}'; roles
   if _f is null or jsonb_typeof(_f) <> 'array' then raise exception 'صيغة النموذج غير صحيحة'; end if;
   if jsonb_array_length(_f) > 80 then raise exception 'عدد البنود أكبر من المسموح (80)'; end if;
   for e in select * from jsonb_array_elements(_f) loop
-    if jsonb_typeof(e) <> 'object' then raise exception 'صيغة النموذج غير ص��يح��'; end if;
+    if jsonb_typeof(e) <> 'object' then raise exception 'صيغة النموذج غير صحيحة'; end if;
     k := e->>'kind'; fid := e->>'id';
     if k is null or k not in ('section','text','textarea','number','date','phone','email','select','multi','checkbox') then raise exception 'نوع حقل غير معروف'; end if;
     if coalesce(fid,'') !~ '^[a-z0-9_]{1,40}$' then raise exception 'معرّف حقل غير صالح'; end if;

@@ -99,7 +99,7 @@ begin
    "refs":[{"s":"lf","use":"معيار Evidence: بناء التعلم المهني على بيانات","limits":"ممارسة دولية استرشادية."},
            {"s":"etec","use":"دعم التطوير المهني وفق نتائج التقويم والاحتياجات","limits":"النص من ملحق استطلاع؛ لم يُتحقق من الإصدار النافذ."}],
    "spec":{"approve":"principal","teacher":true,"create":["supervisor","principal","teacher"],"steps":true,"sections":[
-    {"title":"الم��در","fields":[
+    {"title":"المصدر","fields":[
       {"key":"source","label":"مصدر الاحتياج","type":"select","required":true,"options":["زيارة","تحليل نتائج","مراجعة أعمال","طلب المعلم","احتياج تخصصي معتمد"]},
       {"key":"source_ref","label":"مرجع المصدر","type":"text","required":true,"example":"زيارة SV-1A2B3C4D بتاريخ 10/11"},
       {"key":"need_evidence","label":"الدليل على الاحتياج","type":"textarea","required":true,"help":"ما الذي لوحظ أو قيس؟ لا تكتب حكمًا عامًا."}]},

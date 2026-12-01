@@ -119,13 +119,13 @@ try {
   check("real zero + absent(zero policy) = 0, not null", Number(tot(s2.id)) === 0, tot(s2.id));
   check("missing exam keeps result incomplete (not zero)", tot(s3.id) === null, tot(s3.id));
   const sub1 = await te.c.rpc("gb_submit", { _gb: G });
-  check("submit blocked while cells are not entered", !!sub1.error && /غير مرصودة/.test(sub1.error.message), sub1.error?.message);
+  check("submit blocked while cells are not entered", !!sub1.error && /غ��ر مرصودة/.test(sub1.error.message), sub1.error?.message);
   await te.c.rpc("gb_set_entries", { _gb: G, _rows: [{ student_id: s3.id, item_id: iExam, status: "score", score: 80 }] });
   sh = (await te.c.rpc("gb_sheet", { _gb: G })).data;
   check("exempt item redistributes declared weight: 80/100×70 ×100/70 = 80", Number(tot(s3.id)) === 80, tot(s3.id));
 
   // ---- 5. homework link (published grades only) ----
-  const hw = await admin.from("homework").insert({ school_id: A, course_id: cMath.id, section_id: secA.id, year_id: year.id, title: "واج�� 1", due_at: new Date().toISOString(), max_score: 10, status: "published", created_by: te.id }).select().single();
+  const hw = await admin.from("homework").insert({ school_id: A, course_id: cMath.id, section_id: secA.id, year_id: year.id, title: "واجب 1", due_at: new Date().toISOString(), max_score: 10, status: "published", created_by: te.id }).select().single();
   if (hw.error) throw new Error("hw " + hw.error.message);
   for (const [s, sc, pub] of [[s1, 8, true], [s2, 5, false]] as const) {
     const sb = await admin.from("homework_submissions").insert({ homework_id: hw.data.id, student_id: s.id, school_id: A, status: "submitted" }).select().single();

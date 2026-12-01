@@ -291,13 +291,13 @@ declare emp uuid := nullif(_p->>'employee_id','')::uuid; it hr_pay_items; am num
 begin
   select * into e from hr_employees where id=emp and org_id=_org;
   if e.id is null then raise exception 'الموظف غير موجود'; end if;
-  if not _hr_mn_ok(emp,'draft') then raise exception 'غير مصرح بإعداد القرارات لهذا الموظف'; end if;
+  if not _hr_mn_ok(emp,'draft') then raise exception 'غير مصرح بإعداد القرارات لهذا الم��ظف'; end if;
   if e.user_id = auth.uid() then raise exception 'لا يمكنك إعداد قرار مالي لنفسك'; end if;
   select * into it from hr_pay_items where id=nullif(_p->>'item_id','')::uuid and org_id=_org and is_active;
   if it.id is null then raise exception 'اختر بندًا فعالًا من بنود الاستحقاق والاستقطاع'; end if;
   am := round(nullif(_p->>'amount','')::numeric, 2);
   if am is null or am <= 0 then raise exception 'المبلغ يجب أن يكون أكبر من صفر'; end if;
-  if md not in ('once','monthly') then raise exception 'حدد الت��رار'; end if;
+  if md not in ('once','monthly') then raise exception 'حدد التكرار'; end if;
   fm := _hr_month(_p->>'from_month');
   tm := case when md='monthly' and nullif(_p->>'to_month','') is not null then _hr_month(_p->>'to_month') end;
   if tm is not null and tm < fm then raise exception 'شهر النهاية قبل البداية'; end if;

@@ -326,7 +326,7 @@ begin
   if k is null or k not in ('topup','settlement','purchase','adjust','transfer') then raise exception 'نوع الطلب غير صالح'; end if;
   if v_custody is not null then
     select * into c from pc_custodies where id=v_custody and org_id=_org;
-    if c.id is null then raise exception 'العهدة غير م��جودة'; end if;
+    if c.id is null then raise exception 'العهدة غير موجودة'; end if;
     if not (me = c.holder_id or _pc_ok(_org, me, 'create', c.school_id, c.holder_id, null)) or perm_scope(_org, me, 'procurement', 'create') is null then
       raise exception 'لا تملك تقديم طلب على هذه العهدة' using errcode='42501'; end if;
     v_school := c.school_id;
@@ -341,7 +341,7 @@ begin
     if c.status <> 'disbursed' then raise exception 'التعزيز لعهدة مصروفة مفتوحة فقط'; end if;
     if v_amount is null or v_amount <= 0 or v_amount <> round(v_amount,2) then raise exception 'المبلغ غير صالح'; end if;
   elsif k = 'settlement' then
-    if c.status <> 'disbursed' then raise exception 'طلب التسوية لعهدة مصروفة مفتوحة فقط'; end if;
+    if c.status <> 'disbursed' then raise exception 'طلب التسوية لعهدة مصروفة م��توحة فقط'; end if;
     if exists(select 1 from pc_requests x where x.custody_id=c.id and x.kind='settlement' and x.status in ('draft','submitted','approved') and x.id is distinct from _id) then raise exception 'يوجد طلب تسوية مفتوح لهذه العهدة'; end if;
     v_amount := null;
   elsif k = 'purchase' then

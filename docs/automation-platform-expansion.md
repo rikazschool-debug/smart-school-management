@@ -4,7 +4,7 @@
 
 الملفات المرافقة: `docs/automation-data-sources.md` · `docs/automation-action-registry.md` · `docs/automation-coverage-matrix.md` (مولّدة من البيانات الفعلية).
 
-## 1. الوضع الحالي (بالأدلة)
+## 1. الوضع الحالي (بالأدل��)
 
 | المكوّن | الموجود | المصدر |
 |---|---|---|
