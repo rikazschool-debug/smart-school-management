@@ -91,7 +91,7 @@ export function LeavePanel({ id, onClose, self }: { id: string; onClose: () => v
   return (
     <section aria-label={t("hr.lv.ariaLeave", { type: r.type })} className="space-y-3 rounded-xl border bg-card p-4 text-sm">
       <div className="flex items-start gap-2">
-        <div className="min-w-0 flex-1"><p className="font-bold">{r.type}{!self && <> — {r.employee}</>}</p>
+        <div className="min-w-0 flex-1"><p className="font-bold">{r.type}{!self && <> ��� {r.employee}</>}</p>
           <p className="text-xs text-muted-foreground">{r.school ?? ""} · {t("hr.lv.submitted")} <bdi dir="ltr">{dt(r.requested_at)}</bdi></p></div>
         <LeaveStatus s={r.status} />
         <Button size="icon" variant="ghost" aria-label={t("hr.c.close")} onClick={onClose}><X className="size-4" /></Button>

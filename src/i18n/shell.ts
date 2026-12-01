@@ -39,7 +39,7 @@ export const shellEn: Dict = {
   // comm
   "رسائلي": "My messages", "الوارد": "Inbox", "محادثاتي الخاصة": "My private chats", "مجموعات الفصول": "Class groups", "إدارة المجموعات والإعدادات": "Manage groups & settings",
   "التواصل مع إدارة المدرسة": "Contact school administration", "راسل إدارة مدرستك أو المرشد الطلابي. مجموعة فصلك داخل الفصل الافتراضي.": "Message your school administration or counselor. Your class group is inside the virtual class.",
-  "التواصل مع المدرسة": "Contact the school", "إدار�� مدرسة الابن والمرشد الطلابي والتعاميم الموجهة إليك. مجموعات الفصول داخل الفصول الافتراضية.": "Your child's school administration, the counselor, and circulars addressed to you. Class groups are inside the virtual classes.",
+  "التواصل مع المدرسة": "Contact the school", "إدارة مدرسة الابن والمرشد الطلابي والتعاميم الموجهة إليك. مجموعات الفصول داخل الفصول الافتراضية.": "Your child's school administration, the counselor, and circulars addressed to you. Class groups are inside the virtual classes.",
   "لا يطّلع أحد على محادثة لست طرفًا فيها.": "No one can read a conversation you are not part of.",
   // nav desc
   "مساحة مهنية للكادر لتبادل الخبرات ومواد المكتبة الرقمية.": "A professional space for staff to share experience and digital library materials.",
@@ -103,7 +103,7 @@ export const shellEn: Dict = {
   "محاولات كثيرة؛ انتظر قليلًا ثم حاول مجددًا.": "Too many attempts. Wait a moment and try again.",
   "لم يتم تأكيد البريد الإلكتروني بعد.": "Email address not confirmed yet.",
   "تعذّر الاتصال بالإنترنت، ولم يُحفظ شيء. ما كتبته باقٍ في الصفحة؛ أعد المحاولة بعد عودة الاتصال.": "Could not reach the internet and nothing was saved. What you typed is still on the page; try again when you are back online.",
-  "عدّل شخص آخر هذا السجل بعد فتحك له، فلم تُحفظ تعديلاتك حتى لا تُمحى تعديلاته. انسخ ما كتبته ثم أعد فتح السجل.": "Someone else edited this record after you opened it, so your changes were not saved to avoid erasing theirs. Copy what you wrote and reopen the record.",
+  "عدّل شخص آخر هذا السجل بعد فتحك له، فلم تُحفظ تعديلاتك حتى لا تُمحى تعديلاته. انسخ ما كتبته ثم أع�� فتح السجل.": "Someone else edited this record after you opened it, so your changes were not saved to avoid erasing theirs. Copy what you wrote and reopen the record.",
   // sanad
   "الأحد–الخميس، 7:00 ص – 3:00 م": "Sunday–Thursday, 7:00 AM – 3:00 PM", "نرد عادة خلال يوم عمل واحد.": "We usually reply within one working day.",
   "المساعد سند": "Sanad assistant", "سند": "Sanad", "يجيب من سجلاتك فقط": "Answers from your records only", "إغلاق": "Close",

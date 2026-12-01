@@ -61,7 +61,7 @@ try {
   check("chat appears in B's list", (list.data ?? []).some((c: any) => (c.id ?? c.conversation_id) === conv), list.error);
   const read = await tB.c.from("messages").select("body").eq("conversation_id", conv);
   check("B reads message", read.data?.some((r: any) => r.body === "مرحبا من فرع أ"), read);
-  const r = await tB.c.rpc("send_message", { _conv: conv, _body: "أهلًا من فرع ب", _client_id: crypto.randomUUID() });
+  const r = await tB.c.rpc("send_message", { _conv: conv, _body: "أ��لًا من فرع ب", _client_id: crypto.randomUUID() });
   check("B replies", !r.error, r.error);
   await new Promise((s) => setTimeout(s, 800));
   const nA = await admin.from("notifications").select("id").eq("user_id", tA.id);

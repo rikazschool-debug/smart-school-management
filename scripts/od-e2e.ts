@@ -30,7 +30,7 @@ try {
   check("3 owner saves a group-wide document", !D2.error, D2.error); created.push(D2.data);
   const D3 = await owner.rpc("od_save_doc", { _org: org, _p: { kind: "رخصة بلدية", name: "رخصة الثانية", school_id: S2 } });
   created.push(D3.data);
-  const bad = await owner.rpc("od_save_doc", { _org: org, _p: { kind: "تأمين", name: "خطأ", issued_on: "2026-05-01", expires_on: "2026-01-01" } });
+  const bad = await owner.rpc("od_save_doc", { _org: org, _p: { kind: "تأمين", name: "خط��", issued_on: "2026-05-01", expires_on: "2026-01-01" } });
   check("4 expiry before issue is refused", !!bad.error);
   const ol = (await owner.rpc("od_list", { _org: org, _what: "docs" })).data as any[];
   check("5 status derived: expiring/expired", ol.find((d) => d.id === D1.data)?.status === "expiring" && ol.find((d) => d.id === D2.data)?.status === "expired", ol);

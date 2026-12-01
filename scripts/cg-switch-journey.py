@@ -28,7 +28,7 @@ async def main():
             ctx = await b.new_context(viewport={"width": w, "height": h}); p = await ctx.new_page()
             await sign_in(p, BASE, F["g2"], F["pw"], "/app")
             await pick(p, "ولي الأمر"); t = await sender_of(p)
-            check(f"{w}px guardian capacity: student shown as «طالب»", t.startswith("طا��ب") and "· طالب" not in t)
+            check(f"{w}px guardian capacity: student shown as «طالب»", t.startswith("طالب") and "· طالب" not in t)
             await pick(p, "المعلم"); t = await sender_of(p)
             check(f"{w}px teacher capacity with explicit grant: real name + role", "· طالب" in t)
             await pick(p, "ولي الأمر"); t = await sender_of(p)

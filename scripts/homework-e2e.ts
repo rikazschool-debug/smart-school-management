@@ -132,7 +132,7 @@ try {
   const sNow = (await s1.c.from("homework_grades").select("score")).data!;
   check("5f teacher edit: history old 8 -> new 9, student sees 9, stale repeat rejected, notifications not duplicated", !ed.error && !!again.error && hist5.length === 1 && hist5[0]!.old_score == 8 && hist5[0]!.new_score == 9 && sNow[0]!.score == 9 && nAfter5 - nGrade5 <= 2, [ed.error, hist5, nGrade5, nAfter5]);
   const rv = (await admin.from("homework_grades").select("rev").eq("submission_id", sub1).single()).data!.rev;
-  const noReason = await t1.c.rpc("correct_result", { _sub: sub1, _score: null, _criteria: [6, 3], _feedback: "جيد", _reason: "", _rev: rv });
+  const noReason = await t1.c.rpc("correct_result", { _sub: sub1, _score: null, _criteria: [6, 3], _feedback: "جي��", _reason: "", _rev: rv });
   const corr = await t1.c.rpc("correct_result", { _sub: sub1, _score: null, _criteria: [6, 3], _feedback: "جيد", _reason: "خطأ جمع", _rev: rv });
   const hist = (await s1.c.from("homework_grade_history").select("old_score,new_score")).data!;
   check("5g legacy correct_result still needs a reason and appends history (2 rows after teacher edit + correction)", !!noReason.error && !corr.error && hist.length === 2 && hist.some((x: any) => x.old_score == 8 && x.new_score == 9), [corr.error, hist]);

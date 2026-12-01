@@ -67,7 +67,7 @@ AS $function$
 declare y uuid;
 begin
   y := case when tg_op = 'DELETE' then (to_jsonb(old)->>'year_id')::uuid else (to_jsonb(new)->>'year_id')::uuid end;
-  if not year_writable(y) then raise exception 'العام الدراسي مغلق: لديك صلاح��ة العرض فقط' using errcode='42501'; end if;
+  if not year_writable(y) then raise exception 'العام الدراسي مغلق: لديك صلاحية العرض فقط' using errcode='42501'; end if;
   if tg_op = 'UPDATE' and (to_jsonb(old)->>'year_id') is distinct from (to_jsonb(new)->>'year_id') and not year_writable((to_jsonb(old)->>'year_id')::uuid) then
     raise exception 'العام الدراسي مغلق: لديك صلاحية العرض فقط' using errcode='42501'; end if;
   return case when tg_op = 'DELETE' then old else new end;

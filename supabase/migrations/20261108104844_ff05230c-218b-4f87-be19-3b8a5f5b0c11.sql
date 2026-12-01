@@ -314,7 +314,7 @@ declare i evt_items; eff jsonb; cur jsonb; begin
   select * into i from evt_items where id=_item;
   if i.id is null or not _evt_ok(_item, case when _which='apply' then 'forms' else 'edit' end) then raise exception 'غير متاح' using errcode='42501'; end if;
   if _which='apply' then
-    if i.kind <> 'course' then raise exception 'غير ��تاح'; end if;
+    if i.kind <> 'course' then raise exception 'غير متاح'; end if;
     eff := _evt_tpl_eff(i.school_id, 'apply');
     cur := jsonb_build_object('fields', coalesce((select v.fields from evt_forms f join evt_form_versions v on v.form_id=f.id and v.version=f.version where f.item_id=_item), '[]'));
   else
