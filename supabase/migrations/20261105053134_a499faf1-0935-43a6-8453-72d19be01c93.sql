@@ -364,7 +364,7 @@ begin
     if p.id is null then p := _hr_lv_policy(e.id, _type, at); end if;
     if p.id is null or not p.uses_balance or coalesce(p.annual_days,0) = 0 then skipped := skipped + 1; continue; end if;
     k := 'grant:' || e.id || ':' || _type || ':' || _year;
-    insert into hr_leave_moves(org_id,employee_id,type_id,year,days,kind,key,reason,created_by) values(_org,e.id,_type,_year,p.annual_days,'grant',k,'استحقاق سنوي — نسخة السيا��ة ' || p.version,auth.uid())
+    insert into hr_leave_moves(org_id,employee_id,type_id,year,days,kind,key,reason,created_by) values(_org,e.id,_type,_year,p.annual_days,'grant',k,'استحقاق سنوي — نسخة السياسة ' || p.version,auth.uid())
       on conflict (org_id,key) do nothing;
     if found then n := n + 1; end if;
   end loop;

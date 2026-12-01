@@ -78,7 +78,7 @@ export function verify(input: TTInput, slots: TTSlot[]): string[] {
     if (!p || p.kind !== "lesson") return void out.push(`ليست حصة تعليمية (${w})`);
     if (!m.days.includes(s.day) || !(m.dayLessons.get(s.day) ?? []).includes(s.period_id)) out.push(`${p.name} لا تُعقد يوم ${DAYS_AR[s.day]}`);
     if (!t || t.status !== "active") out.push(`معلم غير نشط (${w})`);
-    if (c.teacher_id !== s.teacher_id) out.push(`${c.subject} — ${c.section}: المعلم ليس المكلف الساري (${w})`);
+    if (c.teacher_id !== s.teacher_id) out.push(`${c.subject} — ${c.section}: ا��معلم ليس المكلف الساري (${w})`);
     const hit = m.unavHit(s.teacher_id, s.day, s.period_id, true);
     if (hit) out.push(`${t?.name}: ${hit} (${w})`);
     if (m.busyHit(s.teacher_id, s.day, s.period_id)) out.push(`${t?.name}: حصة في فرع آخر (${w})`);

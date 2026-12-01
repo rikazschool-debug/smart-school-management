@@ -310,7 +310,7 @@ Pending-branch applications: owner or settings at org scope only. Platform can p
 
 
 ## نظام التقييم الشامل في شجرة الصلاحيات
-| القسم الفرعي | الإجراءات | النطاقات | الأساس (دون منح) |
+| القسم الفرعي | الإجراءات | النطاق��ت | الأساس (دون منح) |
 |---|---|---|---|
 | الملخص والمؤشرات | عرض، تصدير | الفرع، المؤسسة | المدير لفرعه |
 | تقييمات أولياء الأمور | عرض (مع ملف المعلم)، تصدير | الفرع، المؤسسة | المدير لفرعه |
@@ -325,7 +325,7 @@ Pending-branch applications: owner or settings at org scope only. Platform can p
 ## الموارد البشرية — ملفات الموظفين (الحزمة الأولى)
 | الإجراء | النطاق | الأساس دون منح |
 |---|---|---|
-| عرض الملفات والتع��ينات | الفرع، المؤسسة | المدير لفرعه؛ المالك للمؤسسة |
+| عرض الملفات والتعيينات | الفرع، المؤسسة | المدير لفرعه؛ المالك للمؤسسة |
 | البيانات الحساسة (الهوية، الجنسية، الميلاد) | الفرع، المؤسسة | المالك فقط |
 | إضافة موظف وربطه بحساب أو سجل معلم | الفرع، المؤسسة | المالك فقط |
 | تعديل الملف والتعيينات | الفرع، المؤسسة | المالك فقط |
@@ -473,7 +473,7 @@ A deny override removes even the base rule. Tests: scripts/identity-e2e.ts, iden
 - الوكيل: عرض وتسجيل حضور فقط افتراضيًا؛ لا يرى موافقات الرحلات والبيانات الصحية.
 - أي موظف: بمنح من شجرة الصلاحيات (الفعاليات — الرحلات / العامة / الدورات) أو بتفويض لدورة واحدة (إدارة، طلبات، قرار، حضور)؛ السحب فوري.
 - ولي الأمر: يرى الرحلات والفعاليات الموجهة لأبنائه، ويوافق أو يرفض لكل ابن قبل آخر موعد، ويسجّل أبناءه في الدورات الداخلية.
-- الطالب: يرى فعالياته ويسجل في الدورات الداخلية لنفسه.
+- الطالب: يرى فعالياته ويسجل في الدورات الداخ��ية لنفسه.
 - المتقدم الخارجي: رابط عام بلا حساب + رابط متابعة خاص بطلبه فقط.
 
 ### Events attachments (2026-11-08)
@@ -682,7 +682,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 - Educational supervision forms: base templates are view/preview only; only the org owner or a forms delegate adopts one (sv_form_adopt) into a fixed org version (adopter + date) before any record can use it — enforced server-side.
 - Supervision stage 3: sv3_* uses current exact assignment/branch checks. Principal and owner coordinate visits; supervisor works within live assigned teachers/courses/subjects. Peer teacher writes only own reflection, not confidential documentation. Recommendation owner submits; independent coordinator verifies. Internal evidence denied to teachers and other branches, including signed-link creation after assignment ends.
 
-## الإشراف التربوي — المرحلة 4: المعلمون والتطوير المهني (2026-11-17)
+## الإشراف التربوي — المرحلة 4: المعلمون وال��طوير المهني (2026-11-17)
 - المشرف: داخل فرعه وإسناده الساري فقط — يقترح احتياجات ويراجع احتياجات غيره، يبني خطط التطوير ويرسلها، يدير البرامج والجلسات والحضور والمتابعات، يتحقق من أنشطة لا يملكها. ينقطع كل ذلك فور انتهاء الإسناد.
 - مدير الفرع: كل ما سبق في فرعه، ويعتمد الخطط أو يعيدها (ليس خطة كتبها)، ويسلّم الخطط يدويًا لمستلم مطابق.
 - المالك: كل الفروع بفلاتر، اعتماد نماذج التقييم الداخلية (أو مفوض النماذج)، ويرى برامج كل الفروع.
@@ -796,7 +796,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 
 - Integrations v2 (Nov 25 2026): only the org owner manages API keys, resource on/off switches and approves incoming payments/maintenance/support requests; external systems can only read granted fields, submit approval-queued requests and cancel their own pending ones; no delete.
 
-| مركز الأتمتة (au_*) | مدير النظام: الدليل، التحقق، المسودة/المحاكاة/الاعتماد/التفعيل/التشغيل الآن، المراقبة وإعادة العمليات المعزولة، الإعدادات، الإيقاف الطارئ؛ مالك المنصة: إيقاف عام؛ بقية الأدوار: لا شيء (يستلمون الإشعارات فقط ضمن صلاحياتهم؛ المعلم/المشرف للسجلات المرتبطة بهم فقط؛ ولي الأمر داخل التطبيق لابنه المتابَع وفي الأحداث غير المقيدة فقط؛ مدير المدرسة يستلم طلب المراجعة كتكلي�� يحتاج تأكيده) |
+| مركز الأتمتة (au_*) | مدير النظام: الدليل، التحقق، المسودة/المحاكاة/الاعتماد/التفعيل/التشغيل الآن، المراقبة وإعادة العمليات المعزولة، الإعدادات، الإيقاف الطارئ؛ مالك المنصة: إيقاف عام؛ بقية الأدوار: لا شيء (يستلمون الإشعارات فقط ضمن صلاحياتهم؛ المعلم/المشرف للسجلات المرتبطة بهم فقط؛ ولي الأمر داخل التطبيق لابنه المتابَع وفي الأحداث غير المقيدة فقط؛ مدير المدرسة يستلم طلب المراجعة كتكليف يحتاج تأكيده) |
 
 ### مركز الأتمتة — المرحلة الخامسة (المصمم المرئي والإدارة)
 | الإجراء | مدير النظام | مدير المدرسة / باقي الأدوار | زائر |

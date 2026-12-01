@@ -89,7 +89,7 @@ begin
       {"key":"due","label":"الموعد","type":"date","required":true},
       {"key":"state","label":"الحالة","type":"select","required":true,"options":["مفتوح","مُنجز","تعذّر الإغلاق"]},
       {"key":"evidence","label":"الشاهد","type":"textarea","required":true,"when":{"field":"state","eq":"مُنجز"}},
-      {"key":"closed_at","label":"تاريخ الإغلا��","type":"date","required":true,"when":{"field":"state","eq":"مُنجز"}},
+      {"key":"closed_at","label":"تاريخ الإغلاق","type":"date","required":true,"when":{"field":"state","eq":"مُنجز"}},
       {"key":"blocker","label":"سبب التعذر وما يلزم","type":"textarea","required":true,"when":{"field":"state","eq":"تعذّر الإغلاق"}}]}]}},
 
   {"key":"pd_need","title":"الاحتياج التدريبي",

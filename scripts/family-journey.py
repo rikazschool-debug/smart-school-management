@@ -39,7 +39,7 @@ async def main():
             await g.screenshot(path=SH + f"3_child_finance_{tag}.png")
             check(f"[{tag}] finance: balance from linked account + school's payment methods", "1,500" in t.replace("١٬٥٠٠", "1,500") or "١٬٥٠٠" in t, t[:600])
             check(f"[{tag}] finance: bank + payment link + payment-not-confirmed note", "بنك تجربة" in t and "سداد الرسوم" in t and "لا يعني اكتمال الدفع" in t, t[:600])
-            await go(g, "/app"); await g.get_by_role("link", name="سلمى الأسرة").first.click(); await g.wait_for_timeout(3500)
+            await go(g, "/app"); await g.get_by_role("link", name="سلمى ا��أسرة").first.click(); await g.wait_for_timeout(3500)
             await g.get_by_role("tab", name="البيانات المالية").click(); await g.wait_for_timeout(800); t = await text(g)
             check(f"[{tag}] second child (other school): awaiting financial link, no other branch's bank", "بانتظار الربط المالي" in t and "بنك تجربة" not in t and "مدرسة الأسرة الثانية" in t, t[:600])
             t = await go(g, "/app/child/00000000-0000-0000-0000-000000000001")

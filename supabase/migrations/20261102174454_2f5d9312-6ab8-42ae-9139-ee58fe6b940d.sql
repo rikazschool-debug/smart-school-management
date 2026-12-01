@@ -189,7 +189,7 @@ declare m adm_meetings; x record; begin
   select * into m from adm_meetings where id=_id for update;
   if m.id is null or m.organizer <> auth.uid() then raise exception 'إرسال الدعوة لمنظم الاجتماع فقط'; end if;
   if m.status = 'scheduled' and m.rev = coalesce(_rev,-1) + 1 then return m.rev; end if;
-  if m.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا الاجتماع من نافذة أخرى؛ أعد التحميل'; end if;
+  if m.rev <> coalesce(_rev,-1) then raise exception 'عُدّل هذا الاجتماع من نافذ�� أخرى؛ أعد التحميل'; end if;
   if m.status <> 'draft' then raise exception 'أُرسلت الدعوة مسبقًا'; end if;
   if not exists(select 1 from adm_meeting_members where meeting_id=_id) then raise exception 'أضف مشاركًا واحدًا على الأقل'; end if;
   update adm_meetings set status='scheduled', sent_at=now(), rev=rev + 1, updated_at=now() where id=_id;
@@ -362,7 +362,7 @@ declare m adm_meetings; r text; u int; x adm_meeting_members; pr adm_meeting_pre
   if m.live_status <> 'live' then raise exception 'لم يبدأ المضيف الاجتماع بعد'; end if;
   if _kind not in ('join','renew','screen') then raise exception 'طلب غير صالح'; end if;
   select * into x from adm_meeting_members where meeting_id=_id and user_id=auth.uid();
-  if _kind = 'screen' and m.screen_sharer is distinct from auth.uid() then raise exception 'لا تملك مشاركة الشاشة الآن'; end if;
+  if _kind = 'screen' and m.screen_sharer is distinct from auth.uid() then raise exception 'لا تملك مشا��كة الشاشة الآن'; end if;
   select * into pr from adm_meeting_presence where meeting_id=_id and user_id=auth.uid() for update;
   if pr.user_id is null then
     if _kind <> 'join' then raise exception 'انضم إلى الاجتماع أولًا'; end if;

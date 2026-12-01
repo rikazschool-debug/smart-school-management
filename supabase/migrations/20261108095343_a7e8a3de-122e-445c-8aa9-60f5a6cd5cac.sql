@@ -346,7 +346,7 @@ declare f jsonb; k text; fid text; v jsonb; s text; lbl text; req boolean; outp 
     end if;
     if k = 'multi' then
       if v is null or jsonb_typeof(v) <> 'array' or jsonb_array_length(v) = 0 then
-        if req then raise exception 'اختر خيارًا واحدًا على الأقل ��ي «%»', lbl; end if;
+        if req then raise exception 'اختر خيارًا واحدًا على الأقل في «%»', lbl; end if;
         continue;
       end if;
       if exists(select 1 from jsonb_array_elements(v) x where jsonb_typeof(x) <> 'string' or not ((f->'options') ? (x#>>'{}'))) then raise exception 'خيار غير صالح في «%»', lbl; end if;
@@ -574,7 +574,7 @@ language plpgsql security definer set search_path to 'public' as $$
 declare i evt_items; r text := _evt_clean(_reason, 1000, 'السبب'); u uuid; begin
   select * into i from evt_items where id=_id for update;
   if i.id is null or not _evt_ok(_id, 'publish') then raise exception 'ليست لديك صلاحية لهذا الإجراء' using errcode='42501'; end if;
-  if i.rev <> _rev then raise exception 'تغيّرت الفعالية من شخص آخر؛ حدّث الصفحة ثم أعد المحاولة'; end if;
+  if i.rev <> _rev then raise exception 'تغيّرت الفعالية من شخص آخر؛ حدّث الصفحة ثم أعد المحا��لة'; end if;
   if _action = 'publish' then
     if i.status <> 'draft' then raise exception 'النشر للمسودات فقط'; end if;
     if not exists(select 1 from evt_sessions where item_id=i.id) then raise exception 'أضف موعدًا واحدًا على الأقل قبل النشر'; end if;

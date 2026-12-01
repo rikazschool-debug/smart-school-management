@@ -115,7 +115,7 @@ async def main():
             ws.cell(2, col(k), v)
         wb.save(D / "tpl-guardians-filled.xlsx")
         dlg = page.locator("[role=dialog]")
-        await page.set_input_files("input[aria-label='ملف استيراد ��ولياء الأمور']", str(D / "tpl-guardians-filled.xlsx"))
+        await page.set_input_files("input[aria-label='ملف استيراد أولياء الأمور']", str(D / "tpl-guardians-filled.xlsx"))
         await page.get_by_text("المعاينة (").wait_for(timeout=20000); await page.wait_for_timeout(1500)
         gv = await dlg.inner_text()
         check("8c guardian row linked to an imported student is ready to create", "إنشاء: 1" in gv, gv[gv.find("المعاينة ("):][:300])

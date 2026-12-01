@@ -179,7 +179,7 @@ try {
     _fields: [{ label: "رقم أمر العمل", type: "text", required: true }, { label: "نوع الشراء", type: "choice", options: ["عاجل", "عادي"], required: true }, { label: "صورة المنتج", type: "file", required: true }], _note: "تجربة" });
   const fg0 = (await off.c.rpc("pc_form_get", { _org: org })).data as any;
   const ePre = await expense(off.c, C3, 10);
-  await owner.c.rpc("pc_form_publish", { _org: org, _reason: "اعتماد النموذج" });
+  await owner.c.rpc("pc_form_publish", { _org: org, _reason: "اعتما�� النموذج" });
   const fg = (await owner.c.rpc("pc_form_get", { _org: org })).data as any;
   const pub = fg.versions.find((v: any) => v.status === "published");
   const linesCore = pub.core.find((c: any) => c.key === "lines");

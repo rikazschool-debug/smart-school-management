@@ -373,7 +373,7 @@ create function public.my_conversations(_school uuid default null) returns table
 language sql stable security definer set search_path=public as $$
   select c.id, c.kind, c.group_type,
     case when c.kind='group' then c.title else coalesce(
-      (select string_agg(p.full_name, '، ') from conversation_members o join profiles p on p.id=o.user_id where o.conversation_id=c.id and o.left_at is null and o.user_id<>auth.uid()),
+      (select string_agg(p.full_name, '�� ') from conversation_members o join profiles p on p.id=o.user_id where o.conversation_id=c.id and o.left_at is null and o.user_id<>auth.uid()),
       (select string_agg(p.full_name, '، ') from conversation_members o join profiles p on p.id=o.user_id where o.conversation_id=c.id and o.user_id<>auth.uid()), 'محادثة') end,
     c.school_id, s.name,
     (select st.full_name from students st where st.id=c.student_id),

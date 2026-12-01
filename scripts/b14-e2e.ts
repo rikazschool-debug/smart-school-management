@@ -77,7 +77,7 @@ try {
   await save(Z, { manager_owner: owner.id });
   // leave: chosen manager (owner) first, then HR; Ziad never approves his own
   await owner.c.rpc("hr_self_access_set", { _emp: Z, _active: true });
-  const TY = (await owner.c.rpc("hr_leave_type_save", { _org: org, _id: null, _name: "إج��زة سنوية", _active: true })).data;
+  const TY = (await owner.c.rpc("hr_leave_type_save", { _org: org, _id: null, _name: "إجازة سنوية", _active: true })).data;
   await owner.c.rpc("hr_leave_workdays_save", { _org: org, _days: [0, 1, 2, 3, 4] });
   await owner.c.rpc("hr_leave_policy_save", { _org: org, _type: TY, _p: { effective_from: "2026-01-01", uses_balance: true, annual_days: 30, count_mode: "work", max_days: 15 } });
   await hr2.c.rpc("hr_leave_grant", { _org: org, _type: TY, _year: 2026, _school: null });

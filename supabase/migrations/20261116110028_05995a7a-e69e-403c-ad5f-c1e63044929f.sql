@@ -88,7 +88,7 @@ DECLARE r edu_records; fid uuid; cur boolean; BEGIN
  IF NOT _done AND length(trim(coalesce(_note,'')))<3 THEN RAISE EXCEPTION 'اكتب سبب التراجع عن العلامة'; END IF;
  IF _mark='mastery' AND _done AND NOT EXISTS(SELECT 1 FROM edu_measures m WHERE m.record_id=_id AND m.goal_index=_goal) THEN RAISE EXCEPTION 'سجّل قياسًا لهذا الهدف قبل تأكيد الإتقان'; END IF;
  INSERT INTO edu_followups(record_id,goal_index,completed,note,mark) VALUES(_id,_goal,_done,
-  coalesce(nullif(trim(_note),''), CASE WHEN _mark='activity' THEN 'تأكيد تنفيذ أنشطة الهدف' ELSE 'تأكيد تحقق الإتقان' END),_mark) RETURNING id INTO fid;
+  coalesce(nullif(trim(_note),''), CASE WHEN _mark='activity' THEN 'تأكيد تنفيذ أنشطة ا��هدف' ELSE 'تأكيد تحقق الإتقان' END),_mark) RETURNING id INTO fid;
  INSERT INTO edu_events(record_id,action,details) VALUES(_id,CASE WHEN _done THEN 'mark' ELSE 'unmark' END,jsonb_build_object('goal',_goal,'mark',_mark,'followup_id',fid));
  RETURN fid;
 END $f$;
