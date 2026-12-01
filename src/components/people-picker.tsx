@@ -138,7 +138,7 @@ export function PeoplePicker({ purpose, school, org, post, value, onChange, sing
             const p = chosen.data?.get(id);
             return (
               <span key={id} className="flex items-center gap-1 rounded-md border bg-accent px-2 py-0.5 text-xs">
-                {p?.full_name ?? (chosen.isLoading ? "…" : tl("غير متاح ضمن ال��طا��"))}{multiBranch && p ? ` (${p.school_name})` : ""}
+                {p?.full_name ?? (chosen.isLoading ? "…" : tl("غير متاح ضمن النطاق"))}{multiBranch && p ? ` (${p.school_name})` : ""}
                 <button type="button" aria-label={`${tl("إزالة")} ${p?.full_name ?? ""}`} onClick={() => onChange(value.filter((x) => x !== id))}><X className="size-3" /></button>
               </span>
             );

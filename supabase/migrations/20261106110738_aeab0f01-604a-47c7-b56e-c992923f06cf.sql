@@ -243,7 +243,7 @@ declare m adm_meetings; mem uuid[]; old uuid[]; nid uuid; p uuid; ts timestamptz
   dep := nullif(_d->>'department_id','')::uuid;
   if dep is not null and not exists(select 1 from departments where id=dep and school_id=_school) then raise exception 'قسم غير صالح'; end if;
   reason := nullif(btrim(coalesce(_d->>'change_reason','')),'');
-  if m.id is not null and m.status = 'scheduled' and reason is null then raise exception '��كتب سبب التعديل؛ سيُبلغ به المدعوون'; end if;
+  if m.id is not null and m.status = 'scheduled' and reason is null then raise exception 'اكتب سبب التعديل؛ سيُبلغ به المدعوون'; end if;
   if _id is null then
     insert into adm_meetings(school_id, department_id, title, purpose, starts_at, duration_min, location, link, agenda, privacy, needs_rsvp, minutes_writer, client_id, mode, scope)
     values (_school, dep, btrim(_d->>'title'), nullif(btrim(_d->>'purpose'),''), ts, dur, nullif(btrim(_d->>'location'),''), nullif(btrim(_d->>'link'),''), nullif(btrim(_d->>'agenda'),''),

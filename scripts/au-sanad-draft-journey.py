@@ -38,7 +38,7 @@ async def main():
             await expect(p.get_by_role("button", name="حفظ المسودة")).to_be_disabled(timeout=30_000)
             print("check 3b ok: edited the rule name in the designer and saved the draft")
             await p.get_by_role("button", name="محاكاة", exact=True).click()
-            await expect(p.get_by_role("heading", name="نتيجة المحاكاة")).to_be_visible(timeout=60_000)
+            await expect(p.get_by_role("heading", name="نتيج�� المحاكاة")).to_be_visible(timeout=60_000)
             await p.locator("#au-sim-result").screenshot(path=str(D / "3_sim.png"))
             print("check 4 ok: simulated from the designer, nothing sent")
             import os, re

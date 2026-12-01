@@ -65,7 +65,7 @@ async def main():
         await o.get_by_label("دور الصف 4").select_option("security"); await o.wait_for_timeout(800)
         check("5 before link confirmation 4 ready", await o.get_by_role("button", name="إضافة 4 موظفًا").count() == 1)
         await o.get_by_label("تأكيد ربط الصف 5").check(); await o.wait_for_timeout(500)
-        check("6 after confirmation 5 ready (Salem + no phone not counted)", await o.get_by_role("button", name="إضافة 5 موظفًا").count() == 1)
+        check("6 after confirmation 5 ready (Salem + no phone not counted)", await o.get_by_role("button", name="إضا��ة 5 موظفًا").count() == 1)
         await o.screenshot(path=SH + "1_preview.png")
         await o.get_by_role("button", name="إضافة 5 موظفًا").click(); await o.wait_for_timeout(30000)
         body = await o.locator("body").inner_text(); await o.screenshot(path=SH + "2_result.png")

@@ -249,7 +249,7 @@ declare c record; m record; begin
   if c is null then return 'المحادثة غير موجودة'; end if;
   select * into m from conversation_members where conversation_id=_conv and user_id=auth.uid() and left_at is null;
   if m is null or not conv_access_ok(_conv) then return 'لست عضوًا في هذه المحادثة'; end if;
-  if c.status='archived' then return 'المحادثة مؤرشفة؛ الإر��ال متوقف'; end if;
+  if c.status='archived' then return 'المحادثة مؤرشفة؛ الإرسال متوقف'; end if;
   if c.expires_at is not null and c.expires_at < current_date then return 'انتهت مدة هذه المجموعة'; end if;
   if c.kind='group' and c.post_policy='moderators' and m.role not in ('owner','moderator') then return 'النشر في هذه المجموعة للمشرفين فقط'; end if;
   if c.kind='family' and not _family_ok(c.student_id, c.guardian_id, c.staff_user_id, c.staff_kind) then return 'انتهت العلاقة التعليمية أو الأسرية التي قامت عليها المحادثة؛ متاحة للقراءة فقط'; end if;

@@ -141,7 +141,7 @@ declare p sv4_dev_plans; m text[]; x jsonb; begin select * into p from sv4_dev_p
 create or replace function private.sv4_plan_revise(_id uuid, _rev int, _reason text) returns uuid language plpgsql security definer set search_path=public as $$
 declare p sv4_dev_plans; nid uuid; a uuid; begin select * into p from sv4_dev_plans where id=_id for update;
  if p.id is null or p.status<>'approved' or not private._sv4_work(p.school_id,p.teacher_id) or private._sv_is_teacher(p.teacher_id) then raise exception 'الإصدار الجديد لخطة معتمدة ضمن نطاقك'; end if;
- if p.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ أعد التحميل'; end if;
+ if p.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ أعد التح��يل'; end if;
  if length(trim(coalesce(_reason,'')))<5 then raise exception 'سبب الإصدار الجديد مطلوب'; end if;
  if exists(select 1 from sv4_dev_plans where version_of=_id) then raise exception 'يوجد إصدار جديد لهذه الخطة بالفعل'; end if;
  if not private._sv4_lead(p.school_id) then select x.id into a from private._sv_live(p.school_id) x where p.teacher_id=any(x.teacher_ids) order by x.ends_at desc limit 1; end if;
@@ -230,7 +230,7 @@ create or replace function private.sv4_enroll(_program uuid, _user uuid, _action
 declare g sv4_programs; u uuid:=coalesce(_user,auth.uid()); mgr boolean; self boolean; cur sv4_enrollments; st text; begin
  select * into g from sv4_programs where id=_program; if g.id is null then raise exception 'البرنامج غير متاح'; end if;
  mgr:=private._sv4_prog_manage(g.school_id); self:=u=auth.uid();
- if not exists(select 1 from teachers where school_id=g.school_id and user_id=u) then raise exception 'المشارك يجب أن يكون معلمًا ف�� الفرع'; end if;
+ if not exists(select 1 from teachers where school_id=g.school_id and user_id=u) then raise exception 'المشارك يجب أن يكون معلمًا في الفرع'; end if;
  if not (mgr or (self and private._sv3_enabled(g.school_id))) then raise exception 'غير مصرح'; end if;
  select * into cur from sv4_enrollments where program_id=_program and user_id=u for update;
  if _action='nominate' then if not mgr or g.status not in ('draft','open') then raise exception 'الترشيح لإدارة البرنامج قبل إغلاقه'; end if; if cur.id is not null and cur.status in ('registered','nominated') then raise exception 'المعلم مرشح أو مسجل بالفعل'; end if; st:='nominated';

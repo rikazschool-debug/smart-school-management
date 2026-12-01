@@ -27,7 +27,7 @@ const gm = await gu.c.rpc("health_med_save", { _student: kid, _id: null, _p: { n
 check("7 guardian adds a medication (only valid times kept)", !gm.error && (await admin.from("health_meds").select("times").eq("id", gm.data).single()).data!.times.join() === "10:00", gm.error);
 const nc = await nurse.c.rpc("health_condition_save", { _student: kid, _id: null, _p: { name: "ربو", severity: "high" } });
 check("8 health counselor adds a condition", !nc.error, nc.error);
-check("9 guardian cannot edit the school's entry", !!(await gu.c.rpc("health_condition_save", { _student: kid, _id: nc.data, _p: { name: "��غيير" } })).error);
+check("9 guardian cannot edit the school's entry", !!(await gu.c.rpc("health_condition_save", { _student: kid, _id: nc.data, _p: { name: "تغيير" } })).error);
 check("10 guardian cannot delete the school's entry", !!(await gu.c.rpc("health_item_remove", { _kind: "condition", _id: nc.data })).error);
 const today = (await nurse.c.rpc("health_today", { _school: S })).data as any;
 check("11 at-school medication appears in today's doses", today.doses.some((d: any) => d.med_id === gm.data && !d.given), today.doses);

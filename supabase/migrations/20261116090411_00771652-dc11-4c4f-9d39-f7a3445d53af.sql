@@ -66,7 +66,7 @@ BEGIN
  IF h.kind IS DISTINCT FROM 'test' THEN RETURN _grade_submission_before_exam(_sub,_score,_criteria,_feedback,_final,_rev); END IF;
  IF NOT is_course_teacher(h.course_id) THEN RAISE EXCEPTION 'غير مصرح بالتصحيح' USING ERRCODE='42501'; END IF;
  SELECT * INTO g FROM homework_grades WHERE submission_id=_sub FOR UPDATE;
- IF g.id IS NOT NULL AND g.rev IS DISTINCT FROM _rev THEN RAISE EXCEPTION 'عُدّل هذا التصحيح في جلسة أخرى'; END IF;
+ IF g.id IS NOT NULL AND g.rev IS DISTINCT FROM _rev THEN RAISE EXCEPTION 'عُدّل هذا التصحيح في ج��سة أخرى'; END IF;
  IF g.id IS NOT NULL THEN
  INSERT INTO homework_grade_history(grade_id,old_score,new_score,old_feedback,new_feedback,reason,actor) VALUES(g.id,g.score,_score,g.feedback,_feedback,'تعديل نتيجة اختبار وإعادتها للمراجعة',auth.uid());
  UPDATE homework_grades SET published_at=NULL,status='in_progress',exam_reviewed_at=NULL,exam_reviewed_by=NULL,exam_approved_at=NULL,exam_approved_by=NULL WHERE id=g.id;

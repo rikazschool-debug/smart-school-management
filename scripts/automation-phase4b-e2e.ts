@@ -198,7 +198,7 @@ try {
   { const em = await ins("hr_employees", { org_id: org, employee_no: "M" + run, full_name: "مدير مباشر", user_id: mgr.id });
     const e = await ins("hr_employees", { org_id: org, employee_no: "E" + run, full_name: "موظف العهدة", user_id: evl.id });
     await ins("hr_assignments", { org_id: org, employee_id: e.id, school_id: S, start_date: day(-100), is_primary: true, manager_id: em.id });
-    const as = await ins("hr_assets", { org_id: org, school_id: S, name: "حاسب محمول", status: "assigned" }).catch(async () => ins("hr_assets", { org_id: org, school_id: S, name: "حاسب محمو��" }));
+    const as = await ins("hr_assets", { org_id: org, school_id: S, name: "حاسب محمول", status: "assigned" }).catch(async () => ins("hr_assets", { org_id: org, school_id: S, name: "حاسب محمول" }));
     await ins("hr_asset_custodies", { org_id: org, asset_id: as.id, employee_id: e.id, handed_at: ago(240), condition_out: "جيد" });
     const ra = await rule("عهدة لم تسترد", "hr.asset.unreturned", cond(["manager", "owner"], "عهدة بلا إقرار")); await go(ra);
     const fm = await ins("hr_pf_forms", { org_id: org, name: "نموذج أداء" });

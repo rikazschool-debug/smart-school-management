@@ -50,7 +50,7 @@ DECLARE r edu_records; g int:=nullif(_p->>'goal_index','')::int; d date:=coalesc
  IF g IS NOT NULL AND (g<0 OR g>=jsonb_array_length(r.goals)) THEN RAISE EXCEPTION 'هدف غير صالح'; END IF;
  IF d>school_today() THEN RAISE EXCEPTION 'لا تُسجل جلسة بتاريخ مستقبلي'; END IF;
  IF length(trim(coalesce(_p->>'activity',''))) NOT BETWEEN 2 AND 1000 THEN RAISE EXCEPTION 'اكتب النشاط المنفّذ'; END IF;
- IF length(coalesce(_p->>'achieved',''))>2000 OR length(coalesce(_p->>'note',''))>4000 THEN RAISE EXCEPTION 'النص طويل جدً��'; END IF;
+ IF length(coalesce(_p->>'achieved',''))>2000 OR length(coalesce(_p->>'note',''))>4000 THEN RAISE EXCEPTION 'النص طويل جدًا'; END IF;
  INSERT INTO edu_sessions(record_id,goal_index,session_date,activity,achieved,note) VALUES(_id,g,d,trim(_p->>'activity'),trim(coalesce(_p->>'achieved','')),trim(coalesce(_p->>'note',''))) RETURNING id INTO sid;
  INSERT INTO edu_events(record_id,action,details) VALUES(_id,'session',jsonb_build_object('session_id',sid,'goal',g));
  RETURN sid;

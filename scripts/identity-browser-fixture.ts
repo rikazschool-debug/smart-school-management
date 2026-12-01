@@ -25,7 +25,7 @@ if (cmd === "setup") {
   f.org = must(await oc.rpc("create_organization", { _org_name: "مجموعة هويات المتصفح", _school_name: "مدرسة هويات المتصفح" }));
   f.school = must(await admin.from("schools").select("id").eq("org_id", f.org).single())!.id; tr.addSchool(f.school);
   must(await admin.from("memberships").insert([{ user_id: f.users.vice, org_id: f.org, school_id: f.school, role: "vice_principal" }, { user_id: f.users.hrv, org_id: f.org, school_id: f.school, role: "vice_principal" }]));
-  must(await oc.rpc("perm_override_set", { _org: f.org, _user: f.users.hrv, _section: "people_identity", _action: "view", _effect: "grant", _scope: "branch", _reason: "عرض الهوي��ت" }));
+  must(await oc.rpc("perm_override_set", { _org: f.org, _user: f.users.hrv, _section: "people_identity", _action: "view", _effect: "grant", _scope: "branch", _reason: "عرض الهويات" }));
   f.nidA = "13" + sfx + "11"; f.nidB = "13" + sfx + "22"; f.nidNew = "13" + sfx + "33"; f.nidImp = "13" + sfx + "44";
   f.tA = must(await admin.from("teachers").insert({ school_id: f.school, full_name: "معلم المتصفح أ", phone: "96650" + sfx + "11", national_id: f.nidA, status: "active" }).select("id").single())!.id;
   f.tB = must(await admin.from("teachers").insert({ school_id: f.school, full_name: "معلم المتصفح ب", phone: "96650" + sfx + "22", national_id: f.nidB, status: "active" }).select("id").single())!.id;

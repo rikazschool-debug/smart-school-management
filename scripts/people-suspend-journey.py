@@ -34,7 +34,7 @@ async def main():
         txt2, rep2, _ = await run_owner(br, "org_login_on", "اختبار إعادة")
         check("restore confirmation explains it reopens only org-level stops", "التعليق الخاص بمدرسة يبقى" in txt2, txt2)
         back = await teacher_view(br, "on")
-        check("teacher regains the school after restore", "ا��واجبات والاختبارات" in back and "الواجبات والاختبارات" in before, back[:200])
+        check("teacher regains the school after restore", "الواجبات والاختبارات" in back and "الواجبات والاختبارات" in before, back[:200])
         txt3, rep3, _ = await run_owner(br, "account_off", "تعليق مدرسة")
         check("school-only confirmation says other schools/capacities untouched", "هذه المدرسة بهذه الصفة فقط" in txt3, txt3)
         await run_owner(br, "account_on", "إعادة مدرسة")
