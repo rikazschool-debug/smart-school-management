@@ -94,7 +94,7 @@ export const ar: Dict = {
   "auth.inviteSignUp": "إنشاء حساب للدعوة",
   "auth.forgot": "نسيت كلمة المرور؟",
   "auth.inviteNote": "أنشئ حسابًا بنفس البريد الذي دُعيت به وستظهر لك عضويتك تلقائيًا.",
-  "auth.owner": "مالك المنص��",
+  "auth.owner": "مالك المنصة",
   "auth.ownerEmail": "البريد الإلكتروني لمالك المنصة",
   "auth.ownerPassword": "كلمة مرور مالك المنصة",
   "auth.ownerSignIn": "دخول مالك المنصة",

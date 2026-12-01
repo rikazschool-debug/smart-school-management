@@ -128,7 +128,7 @@ begin
   if rid is null then
     insert into perm_roles(org_id,name,description,created_by) values (_org,trim(_name),_description,auth.uid()) returning id into rid;
   else
-    if not exists(select 1 from perm_roles where id=rid and org_id=_org) then raise exception 'قوالب النظا�� لا تُعدّل؛ انسخها إلى دور مخصص'; end if;
+    if not exists(select 1 from perm_roles where id=rid and org_id=_org) then raise exception 'قوالب النظام لا تُعدّل؛ انسخها إلى دور مخصص'; end if;
     select jsonb_agg(to_jsonb(x)) into prev from perm_role_grants x where role_id=rid;
     update perm_roles set name=trim(_name), description=_description, updated_at=now() where id=rid;
     delete from perm_role_grants where role_id=rid;

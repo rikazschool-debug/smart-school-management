@@ -253,14 +253,14 @@ declare x sv5_mastery; src sv5_mastery; nid uuid; begin
    case when src.id is null then 1 else (select max(version)+1 from sv5_mastery where id=coalesce(src.version_of,src.id) or version_of=coalesce(src.version_of,src.id)) end, coalesce(src.version_of,src.id),auth.uid(),auth.uid()) returning id into nid;
   perform private._sv_ev(_org,null,'sv5_mastery',nid,'create',null); return nid; end if;
  select * into x from sv5_mastery where id=_id and org_id=_org for update; if x.id is null or x.status<>'draft' then raise exception 'المستويات المنشورة لا تُعدّل؛ أنشئ إصدارًا جديدًا'; end if;
- if x.rev is distinct from _rev then raise exception 'تغيّ��ت النسخة؛ لم يُحفظ شيء'; end if;
+ if x.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء'; end if;
  update sv5_mastery set title=trim(_title),levels=(select jsonb_agg(jsonb_build_object('label',trim(e->>'label'),'min_pct',(e->>'min_pct')::numeric) order by (e->>'min_pct')::numeric desc) from jsonb_array_elements(_levels) e),note=nullif(trim(_note),''),updated_by=auth.uid(),rev=rev+1 where id=x.id;
  perform private._sv_ev(_org,null,'sv5_mastery',x.id,'save',null); return x.id; end $$;
 create or replace function private.sv5_mastery_publish(_id uuid, _rev int) returns void language plpgsql security definer set search_path=public as $$
 declare x sv5_mastery; begin select * into x from sv5_mastery where id=_id for update;
  if x.id is null or not is_org_owner(x.org_id) then raise exception 'ينشر مستويات الإتقان مالك المؤسسة'; end if;
  if x.status<>'draft' then raise exception 'منشورة من قبل'; end if; if x.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ راجعها قبل النشر'; end if;
- if x.created_by=auth.uid() or x.updated_by=auth.uid() then raise exception 'لا يعتمد أحد ما كتبه أو عدّله؛ يعتمدها شخص آخر'; end if;
+ if x.created_by=auth.uid() or x.updated_by=auth.uid() then raise exception 'لا يعت��د أحد ما كتبه أو عدّله؛ يعتمدها شخص آخر'; end if;
  update sv5_mastery set status='retired', retired_at=now() where status='published' and x.version_of is not null and (id=x.version_of or version_of=x.version_of) and id<>x.id;
  update sv5_mastery set status='published', published_by=auth.uid(), published_at=now() where id=x.id;
  perform private._sv_ev(x.org_id,null,'sv5_mastery',x.id,'publish',jsonb_build_object('version',x.version)); end $$;

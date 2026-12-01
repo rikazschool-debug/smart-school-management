@@ -513,7 +513,7 @@ A deny override removes even the base rule. Tests: scripts/identity-e2e.ts, iden
 - HR director (template «مدير إدارة الموارد البشرية», org scope): HR files view/create/edit/sensitive, leave/permission approval, payroll preparation, in every school; may sit in the central administration (no school). Created only by the owner. Cannot approve own leave.
 - Direct manager may be a named group-owner account (owner approves first, then a separate HR approver); nobody can be their own manager.
 
-- B14 (2026-11-09): المسؤول المباشر يُختار لكل صف في معاينة Excel (موظف نشط، حساب المالك، مدير ضمن الد��عة)؛ الخادم يرفض اختيار النفس ومؤسسة أخرى والملف غير النشط والحلقة الإدارية؛ صلاحية التعديل في الموارد البشرية مطلوبة. الإجازة: المسؤول المختار أولًا ثم الموارد. b14-e2e 20/20، b14-journey 19/19.
+- B14 (2026-11-09): المسؤول المباشر يُختار لكل صف في معاينة Excel (موظف نشط، حساب المالك، مدير ضمن الدفعة)؛ الخادم يرفض اختيار النفس ومؤسسة أخرى والملف غير النشط والحلقة الإدارية؛ صلاحية التعديل في الموارد البشرية مطلوبة. الإجازة: المسؤول المختار أولًا ثم الموارد. b14-e2e 20/20، b14-journey 19/19.
 
 ## Calls (Maqsam, perm section `calls`) — 2026-11-09
 | Action | Owner | Granted staff |
@@ -707,7 +707,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 - الكتابة: المالك (لكل المجموعة)، مدير الفرع أو مشرف بإسناد ساري (لفرعه). تعديل المسودة لكاتبها فقط.
 - النشر أو الإعادة بسبب: المالك لموارد المجموعة، مدير الفرع لموارد فرعه؛ لا ينشر أحد ما كتبه أو عدّله.
 - القراءة: المنشور لموظفي المجموعة (أو الفرع المعني)، والمسودات لكاتبها ومن ينشر فقط؛ المرفقات بالقاعدة نفسها.
-- المنشور لا يُعدّل؛ التغيير إصدار جديد ويبقى السابق «إصدار سابق». المعلم ومدير فرع آخر ومشرف ب��ا إسناد: لا كتابة.
+- المنشور لا يُعدّل؛ التغيير إصدار جديد ويبقى السابق «إصدار سابق». المعلم ومدير فرع آخر ومشرف بلا إسناد: لا كتابة.
 
 ## الإشراف التربوي — المرحلة 5: الملف المهني (2026-11-17)
 - الاقتراح والتعديل والسحب: المعلم صاحب الملف فقط، ومن أعماله المعتمدة أو الموثّقة فقط.
@@ -888,3 +888,5 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 - الأسرة تقرأ المطالبات الأصلية عبر رابطها المتحقق؛ التقرير يحتفظ بتاريخ المدرسة الأصلية. وصول واجهة المحاسب بعد النقل غير مكتمل.
 
 2026-12-01 (stages/grades rename/remove, course save): school_year_structure_rename/_remove are SECURITY DEFINER with live is_org_owner plus open-year checks (anon/PUBLIC revoked; non-owner refused in test). subject_save is SECURITY INVOKER, so subjects RLS (_ws_ok_schools academic_subjects edit) still decides writers; it only adds the school/year stage-grade check.
+
+2026-12-01 (remix compile repair): repaired the case referrals tab's corrupted comparison only; existing counselor access and server authorization are unchanged. Mobile hook verification required no code change.

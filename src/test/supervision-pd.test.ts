@@ -47,6 +47,6 @@ describe("stage-4 report filters and dates", () => {
     const n = { school: "فرع أ", teacher: "معلم ب" };
     expect(reportFilters("programs", "programs", f, n)).toEqual(["الفرع: فرع أ", "حالة البرنامج: التسجيل مفتوح", "الفترة: 2026-11-01 — …"]);
     expect(reportFilters("meetings", "programs", f, n)).toEqual(["الفرع: فرع أ", "الفترة: 2026-11-01 — …"]);
-    expect(reportFilters("needs", "programs", f, n)).toEqual(["الفرع: فرع أ", "المعلم: معلم ب", "الفترة: 2026-11-01 — …"]);
+    expect(reportFilters("needs", "programs", f, n)).toEqual(["الفرع: فرع أ", "المع��م: معلم ب", "الفترة: 2026-11-01 — …"]);
   });
 });

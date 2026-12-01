@@ -149,7 +149,7 @@ function CasePage({ id, back, edit }: { id: string; back: () => void; edit: (r: 
       {tab === "الجلسات" && <CaseSessions r={r} refresh={refresh} />}
       {tab === "المتابعات والمواعيد" && <CaseFollow r={r} refresh={refresh} />}
       {tab === "المرفقات" && <CaseFiles r={r} canAdd={r.can_edit && r.status !== "closed"} refresh={refresh} />}
-      {tab === "الإحالا�� والتواصل" && <div className="space-y-5"><div className="space-y-2 text-sm"><h4 className="font-semibold">{t("ws26.guidance_cases.540")}</h4>{p.referral_id ? <ReferralFiles id={p.referral_id} /> : <p className="text-muted-foreground">{t("ws26.guidance_cases.541")}</p>}</div><CaseShares r={r} refresh={refresh} /></div>}
+      {tab === "الإحالات والتواصل" && <div className="space-y-5"><div className="space-y-2 text-sm"><h4 className="font-semibold">{t("ws26.guidance_cases.540")}</h4>{p.referral_id ? <ReferralFiles id={p.referral_id} /> : <p className="text-muted-foreground">{t("ws26.guidance_cases.541")}</p>}</div><CaseShares r={r} refresh={refresh} /></div>}
       {tab === "سجل الإجراءات" && <div className="space-y-5"><ol className="space-y-2 border-s ps-4 text-sm">{(r.events ?? []).map((e, i) => <li key={i}><p>{EV[e.action] ?? e.action}{typeof e.details?.["status"] === "string" ? ` ← ${CASE_STATUS[e.details["status"] as string] ?? ""}` : ""}</p><p className="text-xs text-muted-foreground">{e.actor_name} · {new Date(e.created_at).toLocaleString(loc(), { timeZone: "Asia/Riyadh" })}</p></li>)}</ol><AccessLog school={r.school_id} id={r.id} /></div>}
     </section>
   </div>;

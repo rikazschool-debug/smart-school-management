@@ -78,7 +78,7 @@ create or replace function public.hr_settings_set_alerts(_org uuid, _active bool
 language plpgsql security definer set search_path = public as $function$
 declare old hr_settings;
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الد��ول'; end if;
   if not _hrs_org(_org,'hr_contracts','settings') then raise exception 'غير مصرح'; end if;
   old := _hr_settings(_org);
   if old.alerts_active = coalesce(_active,false) then raise exception 'الحالة مطبقة بالفعل؛ حدّث الصفحة'; end if;

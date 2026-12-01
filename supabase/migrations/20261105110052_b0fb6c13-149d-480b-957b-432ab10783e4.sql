@@ -536,7 +536,7 @@ begin
   update hr_pay_runs set totals=jsonb_build_object('employees',n_inc,'gross',tg,'deductions',td,'net',tn,'currencies',to_jsonb(curs),
       'blocked',(select count(*) from hr_pay_lines where run_id=_run and status='included' and jsonb_array_length(blockers)>0),
       'excluded',(select count(*) from hr_pay_lines where run_id=_run and status='excluded')),
-    notes=jsonb_build_array('التأمينات ��لاجتماعية ومكافأة نهاية الخدمة والعمل الإضافي لا تُحتسب حتى تُعتمد سياساتها','بنود العقد السنوية ولمرة واحدة تُضاف بقرار','التقريب لأقرب هللة (منزلتان عشريتان)'),
+    notes=jsonb_build_array('التأمينات الاجتماعية ومكافأة نهاية الخدمة والعمل الإضافي لا تُحتسب حتى تُعتمد سياساتها','بنود العقد السنوية ولمرة واحدة تُضاف بقرار','التقريب لأقرب هللة (منزلتان عشريتان)'),
     prepared_by=auth.uid(), prepared_at=now() where id=_run;
 end $$;
 
@@ -621,7 +621,7 @@ begin
     perform _hr_pay_build(_id);
     update hr_pay_runs set rev=rev+1 where id=_id;
   elsif _action='submit' then
-    if r.status <> 'draft' or not _hr_py_ok(r.org_id,'prepare') then raise exception 'غير مصرح بإرسال المسير'; end if;
+    if r.status <> 'draft' or not _hr_py_ok(r.org_id,'prepare') then raise exception 'غير مصرح بإ��سال المسير'; end if;
     perform _hr_pay_build(_id);
     if not exists(select 1 from hr_pay_lines where run_id=_id and status='included') then raise exception 'لا يوجد موظف مشمول في المسير'; end if;
     if exists(select 1 from hr_pay_lines where run_id=_id and status='included' and jsonb_array_length(blockers)>0) then raise exception 'يوجد موظفون بموانع يجب حلها قبل الإرسال'; end if;

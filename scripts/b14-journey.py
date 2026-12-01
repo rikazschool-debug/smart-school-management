@@ -49,7 +49,7 @@ async def main():
         await p.goto(B + "/app/hr"); await p.wait_for_timeout(3500)
         await p.get_by_role("button", name="استيراد Excel").click(); await p.wait_for_timeout(2000)
         await p.set_input_files('input[aria-label="ملف الاستيراد"]', SH + "b14.xlsx"); await p.wait_for_timeout(2500)
-        lg = p.get_by_label("إنشاء حسابات الدخول مع المل��ات")
+        lg = p.get_by_label("إنشاء حسابات الدخول مع الملفات")
         if await lg.count() and await lg.is_checked(): await lg.uncheck(); await p.wait_for_timeout(800)
         # similar-name search shows the owner (login only) and the batch employee with the batch tag
         await p.get_by_label("المسؤول المباشر للصف 2").click()
@@ -64,7 +64,7 @@ async def main():
         await pick(p, 2, "عبدالرحمن", "عبدالرحمن السالم")
         check("4 changed to the other manager", "عبدالرحمن السالم" in await p.get_by_label("المسؤول المباشر للصف 2").inner_text())
         await pick(p, 2, "عبدالرحمن", "عبدالرحمن المالك")
-        check("5 owner chosen again before approval", "عبدالرحمن المالك" in await p.get_by_label("المسؤول المباشر للصف 2").inner_text())
+        check("5 owner chosen again before approval", "��بدالرحمن المالك" in await p.get_by_label("المسؤول المباشر للصف 2").inner_text())
         b4 = await p.get_by_label("المسؤول المباشر للصف 4").inner_text()
         check("6 number from Excel → batch manager preselected with tag", "سالم مدير الدفعة" in b4 and "ضمن هذه الدفعة" in b4, b4)
         body = await p.locator("table").inner_text()

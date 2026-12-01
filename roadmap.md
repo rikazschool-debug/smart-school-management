@@ -1,6 +1,6 @@
 # Prompt 6 — central management of Maqsam & WATI (test only)
 - [x] Review current links (settings, keys, functions, event receivers, screens) before changing
-- [x] «الخدمات ا��متصلة» cards: configured vs verified, last test + date, last error; «إدارة التكامل» opens the existing settings
+- [x] «الخدمات المتصلة» cards: configured vs verified, last test + date, last error; «إدارة التكامل» opens the existing settings
 - [x] Calls/WhatsApp screens: settings replaced by «إدارة التكامل» (owner); staff use unchanged; page independent of school year
 - [x] Continuity: replay tests (rollback 6/6), browser journey 22/22, receivers unchanged
 - [ ] Real provider connection — blocked: saved values in this copied environment are not the working ones (Maqsam key cannot be read with this environment's encryption key; WATI server address invalid); needs the real values re-entered
@@ -164,7 +164,7 @@
 
 ### نتيجة متابعة 579
 - [x] حماية الكتابة و600/3600 ثم عكس السداد وExcel، وتحقق السداد المالي بعد النقل (docs/workspace-579-results.md).
-- [ ] إغلاق النقل: فحص الفصل التاريخي للمعلم/الطالب بعد الاعتماد ورحلة محاسب المدرسة الأصلية؛ نتائج المتصفح غير مكتملة، ليست قبو��ًا نهائيًا.
+- [ ] إغلاق النقل: فحص الفصل التاريخي للمعلم/الطالب بعد الاعتماد ورحلة محاسب المدرسة الأصلية؛ نتائج المتصفح غير مكتملة، ليست قبولًا نهائيًا.
 - [ ] PDF/طباعة والأسرة بعد النقل بالمتصفح وتطبيق الجوال (مستودع الجوال غير متاح).
 
 ## Brief 2026-12-01 (docs/academic-setup-brief-20261201.md) — test DB only

@@ -108,7 +108,7 @@ begin
         (select count(*) from hr_hs_stays s join hr_hs_units u on u.id=s.unit_id where u.property_id=p.id and s.end_date is null),p.active) order by p.name),'[]')
       into rows from hr_hs_properties p where p.org_id=_org and _hr_hs_ok(p.school_id,'view') and (sch is null or p.school_id=sch);
   when 'R09' then
-    cols := '["العقار","الوح��ة","السعة","المشغول","المتاح","نشطة"]';
+    cols := '["العقار","الوحدة","السعة","المشغول","المتاح","نشطة"]';
     select coalesce(jsonb_agg(jsonb_build_array(p.name,u.label,u.capacity,o.n,greatest(u.capacity-o.n,0),u.active) order by p.name,u.label),'[]'),
            jsonb_build_object('capacity',coalesce(sum(u.capacity) filter (where u.active),0),'occupied',coalesce(sum(o.n),0))
       into rows, tot from hr_hs_units u join hr_hs_properties p on p.id=u.property_id cross join lateral (select count(*)::int n from hr_hs_stays s where s.unit_id=u.id and s.end_date is null) o

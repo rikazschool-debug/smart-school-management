@@ -89,7 +89,7 @@ BEGIN
  UPDATE homework_grades SET exam_reviewed_at=now(),exam_reviewed_by=auth.uid(),rev=rev+1 WHERE id=g.id;
  ELSIF _action='approve' AND g.exam_reviewed_at IS NOT NULL THEN
  UPDATE homework_grades SET status='graded',exam_approved_at=now(),exam_approved_by=auth.uid(),rev=rev+1 WHERE id=g.id;
- ELSE RAISE EXCEPTION 'راجع النتيجة قبل اعتم��دها'; END IF;
+ ELSE RAISE EXCEPTION 'راجع النتيجة قبل اعتمادها'; END IF;
  PERFORM _hw_event(h.id,g.student_id,'exam_result_'||_action,jsonb_build_object('rev',g.rev+1));
  RETURN g.rev+1;
 END $$;

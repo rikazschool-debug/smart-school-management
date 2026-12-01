@@ -25,5 +25,5 @@ end $mig$;
 -- 3) teachers can no longer start private chats with students
 create or replace function public._start_student_conversation_v0(_student uuid) returns uuid language plpgsql security definer set search_path = public as $$
 begin
-  raise exception 'المحادثات الخاصة بين المعلم والطالب متوقفة؛ تواصل عبر مجموعة الفصل';
+  raise exception 'المحادثات الخاصة بين المعلم و��لط��لب متوقفة؛ تواصل عبر مجموعة الفصل';
 end $$;
