@@ -301,7 +301,7 @@ begin
   if coalesce(array_length(ex,1),0) = 1 then
     update mt_requests set status='assigned', assignee_id=ex[1] where id=rid returning * into r;
     perform _mt_ev(rid,'auto_assign','public',null,null,jsonb_build_object('assignee',ex[1]));
-    perform _mt_note(r, ex[1], 'أُسند إليك طلب صيانة', 'assign:'||ex[1]);
+    perform _mt_note(r, ex[1], 'أُسند إليك طلب صيا��ة', 'assign:'||ex[1]);
   else
     update mt_requests set status='awaiting_assign' where id=rid returning * into r;
     perform _mt_notify_follow(r, case when ex is null then 'طلب جديد ولا يوجد مسؤول صيانة للفرع' else 'طلب جديد بانتظار ال��سناد' end, 'new');
@@ -373,7 +373,7 @@ begin
       perform _mt_ev(_id,'reply','public',body,null,null);
     end if;
     if me <> n.requested_by then perform _mt_note(n, n.requested_by, 'رد جديد على طلبك', 'reply:'||n.rev); end if;
-    if n.assignee_id is not null then perform _mt_note(n, n.assignee_id, 'ر�� جديد على الطلب', 'reply:'||n.rev); end if;
+    if n.assignee_id is not null then perform _mt_note(n, n.assignee_id, 'رد جديد على الطلب', 'reply:'||n.rev); end if;
 
   elsif _action = 'note' then
     if not _mt_team(r, me) then raise exception 'الملاحظات الداخلية لفريق الصيانة' using errcode='42501'; end if;

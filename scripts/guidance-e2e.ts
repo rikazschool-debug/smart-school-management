@@ -94,7 +94,7 @@ async function main() {
   check("counselor request note kept, teacher tips ignored", r.plan.request_note && !r.plan.class_tips, r.plan);
   c = must(await co.c.rpc("edu_detail", { _id: id }), "co d2") as any;
   must(await co.c.rpc("edu_ref_act", { _id: id, _rev: c.rev, _action: "triage", _p: {} }), "triage"); c = must(await co.c.rpc("edu_detail", { _id: id }), "co d3") as any;
-  must(await co.c.rpc("edu_ref_act", { _id: id, _rev: c.rev, _action: "accept", _p: { class_tips: "أجلسه في المقدمة وامدح الال��زا��" } }), "accept"); c = must(await co.c.rpc("edu_detail", { _id: id }), "co d4") as any;
+  must(await co.c.rpc("edu_ref_act", { _id: id, _rev: c.rev, _action: "accept", _p: { class_tips: "أجلسه في المقدمة وامدح الالتزام" } }), "accept"); c = must(await co.c.rpc("edu_detail", { _id: id }), "co d4") as any;
   check("accepted without auto case", c.status === "accepted" && !c.plan.case_id, c.plan);
   const oc = await co.c.rpc("edu_ref_act", { _id: id, _rev: c.rev, _action: "open_case", _p: { category: "behavioral" } });
   check("counselor opens a linked case", !oc.error && (oc.data as any).case_id, oc.error); const caseId = (oc.data as any)?.case_id as string;

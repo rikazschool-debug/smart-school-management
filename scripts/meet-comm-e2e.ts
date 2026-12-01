@@ -47,7 +47,7 @@ try {
   const l1 = ((await t1.c.rpc("adm_my_meetings")).data ?? []) as any[];
   const ip = l1.find((x) => x.id === P);
   check("1a invitee sees both in-person and virtual meetings", !!ip && l1.some((x) => x.id === V), l1.map((x) => x.title));
-  check("1b row has invitation date, time, organizer, type, place, status, reply", !!ip?.invited_at && !!ip?.starts_at && ip?.organizer_name === "pr" && ip?.mode === "in_person" && ip?.location === "قاعة الاجتماعات" && ip?.status === "scheduled" && ip?.my_rsvp === "pending", ip);
+  check("1b row has invitation date, time, organizer, type, place, status, reply", !!ip?.invited_at && !!ip?.starts_at && ip?.organizer_name === "pr" && ip?.mode === "in_person" && ip?.location === "قاعة الاجتماع��ت" && ip?.status === "scheduled" && ip?.my_rsvp === "pending", ip);
   check("1c unsent draft is not listed", !l1.some((x) => x.id === D));
   const lo = ((await out.c.rpc("adm_my_meetings")).data ?? []) as any[];
   check("1d non-invitee sees none of them", !lo.some((x) => [P, V, D].includes(x.id)));
@@ -63,7 +63,7 @@ try {
   const rj2 = await t1.c.rpc("adm_meeting_rsvp", { _id: P, _rsvp: "rejected", _note: "لدي حصة" });
   check("2b reject saved with reason; organizer notified once (retry safe)", !rj.error && !rj2.error && (await notes(pr.id, "رفض دعوة اجتماع")) === n0 + 1, rj.error);
   const ex = await t2.c.rpc("adm_meeting_rsvp", { _id: P, _rsvp: "declined", _note: "إجازة" });
-  check("2c excuse saved separately from reject", !ex.error && (await notes(pr.id, "��عت��ار عن اجتماع")) === 1);
+  check("2c excuse saved separately from reject", !ex.error && (await notes(pr.id, "اعتذار عن اجتماع")) === 1);
   const ac = await t1.c.rpc("adm_meeting_rsvp", { _id: P, _rsvp: "accepted", _note: "ignored" });
   const mem = (await admin.from("adm_meeting_members").select("user_id, rsvp, rsvp_note, attended").eq("meeting_id", P)).data ?? [];
   const m1 = mem.find((x) => x.user_id === t1.id), m2 = mem.find((x) => x.user_id === t2.id);

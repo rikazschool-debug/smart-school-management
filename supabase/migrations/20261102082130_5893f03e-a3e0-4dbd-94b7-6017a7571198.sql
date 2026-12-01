@@ -26,7 +26,7 @@ declare s record; h record; g record; sc numeric; nr int; begin
   if g.id is not null then
     if g.rev <> coalesce(_rev, -1) then raise exception 'عُدّل هذا التصحيح في جلسة أخرى؛ أعد تحميل الصفحة'; end if;
     if g.published_at is not null then
-      if not _final then raise exception 'الدرجة ظاهرة للطالب؛ لا يمكن إرجاعها لمسودة'; end if;
+      if not _final then raise exception '��لدرجة ظاهرة للطالب؛ لا يمكن إرجاعها لمسودة'; end if;
       insert into homework_grade_history(grade_id, old_score, new_score, old_feedback, new_feedback, reason, actor)
         values (g.id, g.score, sc, g.feedback, nullif(_feedback,''), 'تعديل المعلم للتصحيح', auth.uid());
       update homework_grades set score=sc, criteria_scores=coalesce(_criteria,'[]'), feedback=nullif(_feedback,''), attempt_no=s.attempt_count,

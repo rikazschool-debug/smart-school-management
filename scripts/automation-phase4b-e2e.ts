@@ -187,7 +187,7 @@ try {
     await tick(); await tick();
     const on = await notes(owner.id, "ترشيح بانتظار القرار");
     const gOk = check("gifted pending: owner notified once", once(on))
-      & +check("gifted notification shows only the nomination number �� no name, domains or indicators", !!on[0] && /^ترشيح رقم \d+$/.test(on[0].body) && !/طالب|math|سري/.test(JSON.stringify(on[0])), on[0])
+      & +check("gifted notification shows only the nomination number — no name, domains or indicators", !!on[0] && /^ترشيح رقم \d+$/.test(on[0].body) && !/طالب|math|سري/.test(JSON.stringify(on[0])), on[0])
       & +check("gifted: nothing reaches any family", (await notes(g1.id)).filter((x) => x.title.includes("ترشيح")).length === 0);
     const cs = (await skips(r)).filter((s) => s.user_id === co.id);
     check("gifted: counselor gets it only with the gifted-care permission (result recorded either way)", (await notes(co.id, "ترشيح بانتظار القرار")).length === 1 || cs.length === 1, cs);

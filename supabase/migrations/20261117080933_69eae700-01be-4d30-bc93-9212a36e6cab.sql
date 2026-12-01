@@ -6,7 +6,7 @@ declare g sv4_programs; f sv_forms; a jsonb; m text[]; nid uuid; begin select * 
  f:=private._sv_form_for(g.org_id,g.school_id,_kind); if f.id is null then raise exception 'لم يعتمد المالك أو مفوضه نموذج التقييم بعد'; end if;
  if jsonb_typeof(_answers) is distinct from 'object' then raise exception 'الإجابات غير صالحة'; end if;
  a:=_answers||jsonb_build_object('program_ref',g.title)||case when _kind='trainer_eval' then jsonb_build_object('trainer',g.trainer_name) else '{}'::jsonb end;
- m:=private._sv_missing(f.spec,a); if cardinality(m)>0 then raise exception 'حقول ناقصة: %', array_to_string(m,'، '); end if;
+ m:=private._sv_missing(f.spec,a); if cardinality(m)>0 then raise exception 'حقول ناقصة: %', array_to_string(m,'�� '); end if;
  insert into sv4_feedback(program_id,kind,form_id,form_version,form_snapshot,named,answers) values(_program,_kind,f.id,f.version,jsonb_build_object('title',f.title,'spec',f.spec,'source',f.source),_named,a) returning id into nid;
  perform private._sv_ev(g.org_id,g.school_id,'sv4_program',_program,'feedback',jsonb_build_object('kind',_kind)); return nid;
 exception when unique_violation then raise exception 'سجّلت هذا التقييم من قبل'; end $$;

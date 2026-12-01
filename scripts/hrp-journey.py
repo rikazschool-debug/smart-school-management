@@ -38,7 +38,7 @@ async def main():
         gs = g.get_by_role("region", name="مسير " + F["mlabel"])
         await gs.get_by_role("button", name="اعتماد النسخة 1 (الإدارة العامة)").click(); await g.wait_for_timeout(3500)
         gt = await gs.inner_text()
-        check("7 management approves on phone: approved, posting/payment still pending", "معتمد من الإدارة العامة" in gt and "القيد: بانتظار إعدا�� الربط المالي" in gt and "الدفع: بانتظار إعداد الربط المالي" in gt, gt[:500])
+        check("7 management approves on phone: approved, posting/payment still pending", "معتمد من الإدارة العامة" in gt and "القيد: بانتظار إعداد الربط المالي" in gt and "الدفع: بانتظار إعداد الربط المالي" in gt, gt[:500])
         sw = await g.evaluate("document.documentElement.scrollWidth"); check("8 phone: no horizontal overflow", sw <= 392, sw)
         await g.screenshot(path=SH + "2_gm_phone.png")
         await open_run(h); sec = h.get_by_role("region", name="مسير " + F["mlabel"])

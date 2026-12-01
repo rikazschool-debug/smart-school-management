@@ -195,7 +195,7 @@ begin
       {"key":"plc_data","label":"البيانات أو أعمال الطلاب التي نوقشت","type":"textarea","when":{"field":"meeting_kind","eq":"مجتمع تعلم"},"help":"دون أسماء طلاب."}]},
     {"title":"المحضر","fields":[
       {"key":"items","label":"البنود","type":"textarea","required":true},
-      {"key":"decisions","label":"القرا��ات","type":"textarea","required":true},
+      {"key":"decisions","label":"القرارات","type":"textarea","required":true},
       {"key":"tasks","label":"المسؤوليات والمواعيد","type":"actions"},
       {"key":"next_meeting","label":"موعد الاجتماع القادم","type":"datetime"}]}]}},
 

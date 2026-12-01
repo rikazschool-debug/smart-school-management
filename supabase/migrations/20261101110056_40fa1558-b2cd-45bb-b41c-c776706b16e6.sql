@@ -240,7 +240,7 @@ declare c student_cards;
 begin
   select * into c from student_cards where id=_card for update;
   if c.id is null or not public.can_manage_students(c.school_id) then raise exception 'غير مصرح'; end if;
-  if coalesce(trim(_reason),'')='' then raise exception 'السبب مطلوب'; end if;
+  if coalesce(trim(_reason),'')='' then raise exception 'السبب ��طلوب'; end if;
   if c.status='revoked' then raise exception 'البطاقة ملغاة مسبقًا'; end if;
   update student_cards set status='revoked', revoked_by=auth.uid(), revoked_at=now(), revoke_reason=_reason where id=_card;
   perform public._att_event(c.school_id, 'card', _card, 'revoke', null, null, _reason);

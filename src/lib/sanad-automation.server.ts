@@ -106,7 +106,7 @@ ${ctx}
   if (s2.json) s2.json.def = defOf(s2.json);
   const check = async (def: Any) => { const v = await sb.rpc("au_validate" as never, { _org: orgId, _event: ev.code, _def: def } as never); if (v.error) return v.error.message.includes("forbidden") ? "لا تملك صلاحية إنشاء قواعد لهذا المصدر" : v.error.message; const d = v.data as Any; return d?.ok ? null : String(d?.error ?? "غير صالح"); };
   let problem = s2.json?.def ? await check(s2.json.def) : "لم يُكوّن تعريف";
-  if (problem && !problem.startsWith("لا تملك")) {
+  if (problem && !problem.startsWith("لا ��ملك")) {
     const fix = await gemini(key, sys2, `طلب المستخدم: ${text}\nالمسودة السابقة: ${JSON.stringify(s2.json?.def ?? null)}\nرفضها المحرك بالسبب: ${problem}\nصحّحها مع الالتزام بالقوائم فقط.`);
     if (fix.json?.def) { const p2 = await check(fix.json.def); if (!p2 || !s2.json?.def) { s2 = fix; problem = p2; } }
   }

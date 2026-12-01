@@ -73,7 +73,7 @@ try {
   const big = await off.c.rpc("pc_custody_save", { _org: org, _id: null, _school: A, _school_ids: null, _holder: off.id, _purpose: "عهدة كبيرة", _amount: 1500, _due: later, _rev: 0, _key: k() });
   let bg = await get(off.c, big.data); await off.c.rpc("pc_custody_action", { _id: big.data, _action: "submit", _rev: bg.rev, _reason: null }); bg = await get(off.c, big.data);
   const overLim = await apr.c.rpc("pc_custody_action", { _id: big.data, _action: "approve", _rev: bg.rev, _reason: null });
-  check("5 approval above the approver limit is refused server-side", !!overLim.error && /حد اعتمادك/.test(overLim.error.message), overLim.error);
+  check("5 approval above the approver limit is refused server-side", !!overLim.error && /حد ا��تم��دك/.test(overLim.error.message), overLim.error);
   g = await get(apr.c, C1);
   const a1 = await apr.c.rpc("pc_custody_action", { _id: C1, _action: "approve", _rev: g.rev, _reason: null });
   g = await get(off.c, C1);

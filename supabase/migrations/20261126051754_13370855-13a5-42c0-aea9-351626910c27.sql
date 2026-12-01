@@ -111,7 +111,7 @@ create table public.au_variables (event_code text not null references public.au_
   type text not null check (type in ('number','percent','text','status','date','bool','uuid')), options text[], source text not null, primary key(event_code,key));
 insert into public.au_variables values
  ('adm.task.overdue','days_overdue','أيام التأخر','number',null,'school_today() - adm_tasks.due_date'),
- ('adm.task.overdue','priority','الأولوية','status',array['low','normal','high'],'adm_tasks.priority'),
+ ('adm.task.overdue','priority','الأ��لوية','status',array['low','normal','high'],'adm_tasks.priority'),
  ('adm.task.overdue','status','حالة التكليف','status',array['new','in_progress','returned'],'adm_tasks.status'),
  ('adm.task.overdue','progress','نسبة الإنجاز','percent',null,'adm_tasks.progress'),
  ('adm.task.overdue','due','تاريخ الاستحقاق','date',null,'adm_tasks.due_date'),

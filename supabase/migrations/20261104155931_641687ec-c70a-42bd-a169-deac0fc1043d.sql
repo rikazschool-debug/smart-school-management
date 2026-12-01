@@ -13,7 +13,7 @@ begin
   loop
     continue when r.required = 0;
     select count(*) into c from (
-      select _notify(w.user_id, r.school_id, 'evaluation', 'بدأت دورة التقييم الشه��ي',
+      select _notify(w.user_id, r.school_id, 'evaluation', 'بدأت دورة التقييم الشهري',
                'مطلوب '||r.required||' تقييمًا شهريًا في الفرع لشهر '||to_char(_mo,'YYYY-MM')||' — الاستحقاق يوم '||r.due||'.', '/app/evaluation?tab=monthly',
                'ev-start-'||r.school_id||'-'||to_char(_mo,'YYYY-MM'))
       from (select distinct m.user_id from memberships m where m.school_id=r.school_id and m.is_active and m.role not in ('student','guardian')

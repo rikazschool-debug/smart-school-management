@@ -14,7 +14,7 @@ begin
     order by e.id, x.is_primary desc nulls last, x.start_date desc nulls last
   )
   select a.id, a.nm, a.eno, a.jt,
-    case when a.teacher_id is not null or exists(select 1 from teachers t where t.school_id=_school and a.uid is not null and t.user_id=a.uid) then 'تعليمي' else 'إداري' end,
+    case when a.teacher_id is not null or exists(select 1 from teachers t where t.school_id=_school and a.uid is not null and t.user_id=a.uid) then 'تع��يمي' else 'إداري' end,
     (select c.name from hr_job_categories c where c.id = a.category_id),
     (select s.name from schools s where s.id = _school),
     case when a.uid is null then 'none'

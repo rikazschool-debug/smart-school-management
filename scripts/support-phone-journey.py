@@ -27,7 +27,7 @@ async def screen(br, who, q, name, must):
 async def main():
     async with async_playwright() as pw:
         br = await pw.chromium.launch(headless=True)
-        await screen(br, "pr1", f"?t={T}", "principal-detail", ["الإسناد والتحويل", "طلب إفادة من شخص", "الملاحظات"])
+        await screen(br, "pr1", f"?t={T}", "principal-detail", ["الإسناد والتحويل", "طلب إفادة من ش��ص", "الملاحظات"])
         await screen(br, "owner", f"?t={T}", "owner-detail", ["تحويل إلى فرع آخر", "الإسناد والتحويل"])
         await screen(br, "tchB", "?tab=info", "info-inbox", ["هل تظهر المشكلة لديكم؟"])
         await screen(br, "pa", f"?t={P}", "platform-detail", ["مقتطف"])
