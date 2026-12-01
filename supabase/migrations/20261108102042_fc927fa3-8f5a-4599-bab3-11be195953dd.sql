@@ -164,7 +164,7 @@ language plpgsql security definer set search_path to 'public' as $$
 declare i evt_items; pol record; fid uuid := gen_random_uuid(); p text; begin
   select * into i from evt_items x where x.id = _item;
   if i.id is null or not _evt_ok(i.id, 'edit') then raise exception 'ليست لديك صلاحية إرفاق ملف هنا' using errcode='42501'; end if;
-  if i.status in ('cancelled','archived') then raise exception 'لا يمكن الإرفاق في فعالية ملغاة أو مؤرشفة'; end if;
+  if i.status in ('cancelled','archived') then raise exception 'لا يمكن الإرفاق في فعالية ملغاة أو مؤ��شف��'; end if;
   if (select count(*) from files f where f.source_type = 'evt_item' and f.source_id = i.id) >= 10 then raise exception 'الحد الأقصى 10 مرفقات'; end if;
   if btrim(coalesce(_name,'')) = '' then raise exception 'اسم الملف مطلوب'; end if;
   select * into pol from _file_policy(i.school_id);

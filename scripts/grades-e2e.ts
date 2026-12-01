@@ -30,7 +30,7 @@ try {
     sup = await user("supervisor"), co = await user("counselor"), gu = await user("guardian"), gu2 = await user("guardian2"), stu = await user("student"), owner2 = await user("owner2");
   const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة الدرجات", _school_name: "فرع د" })).data; orgs.push(org);
   const A = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
-  const org2 = (await owner2.c.rpc("create_organization", { _org_name: "مؤسسة أخرى", _school_name: "فرع ��" })).data; orgs.push(org2);
+  const org2 = (await owner2.c.rpc("create_organization", { _org_name: "مؤسسة أخرى", _school_name: "فرع ي" })).data; orgs.push(org2);
   const B = (await owner2.c.from("schools").select("id").eq("org_id", org2).single()).data!.id; tr.addSchool(B);
   const ins = async (cl: any, school: string, tb: string, v: any) => { const r = await cl.from(tb).insert({ ...v, school_id: school }).select().single(); if (r.error) throw new Error(tb + " " + r.error.message); return r.data; };
   const year = await ins(owner.c, A, "academic_years", { name: "1448", start_date: "2026-01-01", end_date: "2027-12-31", is_current: true });

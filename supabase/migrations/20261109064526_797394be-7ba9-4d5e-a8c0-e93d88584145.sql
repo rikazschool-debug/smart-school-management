@@ -39,7 +39,7 @@ begin
       on conflict (org_id,title_norm) do update set base=excluded.base, title=excluded.title, updated_by=excluded.updated_by, updated_at=now();
   end if;
   insert into access_audit(org_id, actor, action, before, after, reason)
-    values (_org, auth.uid(), 'hr_title_role', jsonb_build_object('title',btrim(_title),'base',old), jsonb_build_object('title',btrim(_title),'base',nullif(_base,'')), 'ربط مسمى وظيفي بدور دخول');
+    values (_org, auth.uid(), 'hr_title_role', jsonb_build_object('title',btrim(_title),'base',old), jsonb_build_object('title',btrim(_title),'base',nullif(_base,'')), 'ربط مسمى ��ظي��ي بدور دخول');
 end $$;
 
 -- per-row login plan for HR import: create / link (existing staff account, after confirmation) / review

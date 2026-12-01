@@ -262,7 +262,7 @@ begin
   if sch is not null and school_org(sch) <> _org then raise exception 'المدرسة ليست من المؤسسة'; end if;
   begin st := (_p->>'start_time')::time; en := (_p->>'end_time')::time; gi := (_p->>'grace_in_min')::int; go := (_p->>'grace_out_min')::int; br := (_p->>'break_min')::int;
   exception when others then raise exception 'قيم الوردية غير صالحة'; end;
-  if st is null or en is null or gi is null or go is null or br is null then raise exception 'أكمل بداية الوردية ونهايتها والسماح والراحة — لا توجد قيم افتراضية'; end if;
+  if st is null or en is null or gi is null or go is null or br is null then raise exception 'أكمل بداية الوردية ونهايتها ��ال��ماح والراحة — لا توجد قيم افتراضية'; end if;
   if _id is null then
     insert into hr_shifts(org_id,school_id,name,start_time,end_time,grace_in_min,grace_out_min,break_min,is_active,created_by)
       values(_org,sch,nm,st,en,gi,go,br,true,auth.uid()) returning id into nid;

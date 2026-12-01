@@ -19,7 +19,7 @@ it("refreshes both staff directories and the selected employee file from the sav
 });
 
 it("does not overwrite an assignment when another profile field is edited", () => {
-  expect(assignmentChange("الإشراف", "الإشراف")).toEqual({});
+  expect(assignmentChange("الإشراف", "ال��شر��ف")).toEqual({});
 });
 
 it("saves a changed assignment and distinguishes clearing from leaving it unchanged", () => {

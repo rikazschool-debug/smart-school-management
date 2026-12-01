@@ -456,7 +456,7 @@ async function begin(sb: unknown, a: { conv: string; kind: "template" | "bot"; r
 /** Non-owners: re-read the WATI assignment first so a chat transferred away cannot be acted on. */
 async function freshAccess(sb: unknown, conv: string) {
   const pre = await (sb as { rpc: (f: never, a: never) => PromiseLike<{ data: unknown; error: unknown }> }).rpc("wa_conv_ref" as never, { _conv: conv } as never);
-  if (pre.error) throw new Error("غير مصرح");
+  if (pre.error) throw new Error("غير مصر��");
   if ((pre.data as { access: string }).access !== "owner") await pullAssign(await admin(), 10);
 }
 
@@ -510,7 +510,7 @@ export const waBots = createServerFn({ method: "POST" })
   .middleware([requireWatiInboxAuth])
   .inputValidator((d: { conv: string }) => { if (!UUID.test(d.conv)) throw new Error("bad"); return d; })
   .handler(async ({ data, context }) => {
-    if (!(await caps(context.supabase, data.conv)).bot) throw new Error("لا ��ملك صلاحية «تشغيل بوت واتساب» لهذه المحادثة");
+    if (!(await caps(context.supabase, data.conv)).bot) throw new Error("لا تملك صلاحية «تشغيل بوت واتساب» لهذه المحادثة");
     try {
       const j = await wati("/api/ext/v3/chatbots?page_size=100&page_number=1");
       const bots = ((j["chatbot_list"] as Record<string, unknown>[] | undefined) ?? []).map((b) => ({ id: String(b["id"]), name: String(b["name"] ?? b["id"]) }));

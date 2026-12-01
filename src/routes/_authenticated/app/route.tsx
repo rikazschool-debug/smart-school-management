@@ -139,7 +139,7 @@ const AD_SUB = [["apps", "طلبات القبول"], ["family_requests", "طلب
 /** Evaluation sub-sections (owner/principal/granted platform); class visits is its own page. "forms" needs owner or evaluation.forms — the page and RPCs re-check. */
 /** Events sub-sections (the page shows only tabs the server allows). */
 const EVT_SUB = [["summary", "تقويم الأنشطة"], ["general", "الفعاليات العامة"], ["trip", "الرحلات المدرسية"], ["course", "الدورات"], ["apps", "طلبات المشاركة"], ["forms", "إعدادات النماذج"], ["reports", "التقارير"]] as const;
-const EV_SUB = [["summary", "الملخص والمؤشرات"], ["guardians", "تقييمات أولياء الأمور"], ["visits", "الزيارات الصفية"], ["monthly", "التقييم ��لشهري"], ["forms", "النماذج والإعدادات"]] as const;
+const EV_SUB = [["summary", "الملخص والمؤشرات"], ["guardians", "تقييمات أولياء الأمور"], ["visits", "الزيارات الصفية"], ["monthly", "التقييم الشهري"], ["forms", "النماذج والإعدادات"]] as const;
 const SUB_CLS = "flex min-h-8 items-center rounded-md px-3 text-[13px] text-sidebar-foreground/80 hover:bg-sidebar-accent data-[status=active]:bg-sidebar-accent data-[status=active]:font-semibold data-[status=active]:text-sidebar-primary";
 
 function AppLayout() {
@@ -273,7 +273,7 @@ function Shell() {
   if (branchOnly) nav = nav.filter((k) => k === "org_docs");
   // class visits live under the evaluation sub-menu for roles that have both
   if (evStaff && nav.includes("evaluation")) nav = nav.filter((k) => k !== "visits");
-  // one «الحضور والمواظبة» entry: exit/permission and gate/scan pages become its sub-items (same pages and permissions, no duplicate menu entries)
+  // one «��لحضور والمواظبة» entry: exit/permission and gate/scan pages become its sub-items (same pages and permissions, no duplicate menu entries)
   const attSubs = nav.includes("attendance") ? (["attendance", "pickup", "station"] as NavKey[]).filter((k) => nav.includes(k)) : [];
   const groups = navigationGroups(nav.filter((k) => (familyAppearance || k !== "profile") && k !== "school_home" && !(attSubs.length > 1 && (k === "pickup" || k === "station"))));
   // red per-section counters: unread notifications grouped by the visible menu entry their link opens

@@ -98,7 +98,7 @@ begin
       jsonb_build_object('code','s2','text','التطوير والتدريب المهني','desc','معالجة الاحتياجات المهنية','na',true),
       jsonb_build_object('code','s3','text','تحليل النتائج','desc','وضع خطط علاجية واضحة','na',true),
       jsonb_build_object('code','s4','text','تفعيل الخطط والوسائل','desc','متابعة تفعيل الخطط والوسائل والتقنيات التعليمية','na',true),
-      jsonb_build_object('code','s5','text','الموضوعية والتغذية الراجعة','desc','الموضوعية والتغذية الراجعة البناءة','na',true)),'published',now());
+      jsonb_build_object('code','s5','text','الموضوعية والتغذية الرا��عة','desc','الموضوعية والتغذية الراجعة البناءة','na',true)),'published',now());
   end if;
   if not exists(select 1 from ev_forms where org_id=_org and kind='monthly' and role_key='admin') then
     insert into ev_forms(org_id,kind,role_key,version,title,items,status,published_at) values(_org,'monthly','admin',1,'التقييم الشهري — الكادر الإداري', jsonb_build_array(

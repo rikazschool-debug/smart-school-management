@@ -171,4 +171,4 @@ export function passportDateErr(f: Record<string, string | undefined>): string {
   const ca = f["passport_issue_cal"] || a.cal, cb = f["passport_expiry_cal"] || b.cal;
   return ca === cb && b.v < a.v ? "تاريخ انتهاء الجواز يسبق تاريخ إصداره" : "";
 }
-export const CAL_LABEL: Record<Cal, string> = { gregorian: "ميلادي", hijri: "��جري" };
+export const CAL_LABEL: Record<Cal, string> = { gregorian: "ميلادي", hijri: "هجري" };

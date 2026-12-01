@@ -63,7 +63,7 @@ try {
   check("7 other school remains unconfigured", (await structure(B, by)).grades.length === 0 && (await structure(B, by)).stages.length === 0);
   check("8 other year remains unconfigured", (await structure(A, other)).stages.length === 0);
   check("9 mismatched school/year refused", !!(await owner.c.rpc("school_year_structure" as never, { _school: B, _year: y } as never)).error);
-  check("10 principal cannot allocate stages", !!(await add("stage", "ا��ثانوية", null, y, principal.c)).error);
+  check("10 principal cannot allocate stages", !!(await add("stage", "الثانوية", null, y, principal.c)).error);
   check("11 principal reads same grade ids", (await structure(A, y, principal.c)).grades[0]?.id === grade);
   check("12 direct link insertion denied", !!(await principal.c.from("school_year_stages" as never).insert({ school_id: A, year_id: y, stage_id: stage } as never)).error);
   check("13 anonymous mutation denied", !!(await add("stage", "الثانوية", null, y, client())).error);
