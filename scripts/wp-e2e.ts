@@ -67,7 +67,7 @@ try {
   const app3 = (await admin.from("ad_applications").select("school_id,raw_school").eq("source_key", `wp:${src.id}:102`).single()).data;
   const offSees = await off.c.rpc("ad_list", { _org: org, _f: { pending: "1" } });
   const ownN = (await admin.from("notifications").select("id").eq("user_id", owner.id).like("dedupe_key", "ad-pending:%")).data?.length;
-  check("5 unknown school �� pending branch, visible to owner only, owner alerted", r3.meta[102]._rikaz_status === "success" && app3?.school_id === null && app3.raw_school === "مدرسة مجهولة" && !(offSees.data as any)?.rows?.length && ownN === 1, [app3, ownN]);
+  check("5 unknown school → pending branch, visible to owner only, owner alerted", r3.meta[102]._rikaz_status === "success" && app3?.school_id === null && app3.raw_school === "مدرسة مجهولة" && !(offSees.data as any)?.rows?.length && ownN === 1, [app3, ownN]);
   const r4 = php({ settings: { ...settings, secret: "0".repeat(64) }, meta: meta(103, { s: "طالب مفتاح خاطئ", p: "0551112225", sc: "قناديل الشرق" }), send: [103] });
   const n4 = (await admin.from("ad_applications").select("id").eq("source_key", `wp:${src.id}:103`)).data!.length;
   check("6 wrong key → failed with a safe reason, nothing saved", r4.meta[103]._rikaz_status === "failed" && /توقيع/.test(r4.meta[103]._rikaz_error) && n4 === 0, r4.meta[103]);

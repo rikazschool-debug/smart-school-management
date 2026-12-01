@@ -5,7 +5,7 @@ alter table public.hr_contract_versions drop constraint hr_contract_versions_con
 create or replace function public._hr_c_nodelete() returns trigger language plpgsql set search_path=public as $$
 begin
   if not exists(select 1 from organizations where id=old.org_id) then return old; end if;
-  raise exception 'لا يُحذف العقد؛ استخدم الإلغاء أو الإنهاء الموثق';
+  raise exception 'لا يُحذف العقد؛ استخدم الإلغاء ��و الإنهاء الموثق';
 end $$;
 create or replace function public._hr_cv_guard() returns trigger language plpgsql set search_path=public as $$
 begin

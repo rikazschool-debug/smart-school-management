@@ -52,7 +52,7 @@ declare sch uuid[]; r1 jsonb; r2 jsonb; r3 jsonb; r4 jsonb; h numeric; r5 jsonb;
  return jsonb_build_object('scope',scope,'from',_from,'to',_to,'generated_at',now(),
   'schools',(select jsonb_agg(jsonb_build_object('id',s.id,'name',s.name) order by s.name) from schools s where s.id=any(sch)),
   'indicators',jsonb_build_array(
-   private._sv5_ind('records','ال��جلات الإشرافية المعتمدة','عدد السجلات الإشرافية التي اعتُمدت من بين السجلات المرسلة في الفترة (حسب تاريخ الإرسال).','السجلات المرسلة غير المسودة في الفترة','ratio',r1),
+   private._sv5_ind('records','السجلات الإشرافية المعتمدة','عدد السجلات الإشرافية التي اعتُمدت من بين السجلات المرسلة في الفترة (حسب تاريخ الإرسال).','السجلات المرسلة غير المسودة في الفترة','ratio',r1),
    private._sv5_ind('visits','الزيارات المنفّذة','عدد الزيارات المجدولة التي نُفّذت من بين الزيارات غير الملغاة التي حلّ موعدها في الفترة.','الزيارات غير الملغاة التي حلّ موعدها','ratio',r2),
    private._sv5_ind('dev_plans','خطط التطوير المعتمدة','عدد خطط التطوير المهني المعتمدة من بين الخطط المرسلة في الفترة (الإصدار الحالي).','الخطط المرسلة أو المعادة أو المعتمدة','ratio',r3),
    private._sv5_ind('pd_hours','ساعات التطوير الموثّقة','مجموع ساعات الجلسات المنعقدة التي سُجّل فيها حضور فعلي؛ التسجيل وحده لا يُحتسب.',null,'hours',r4,h),

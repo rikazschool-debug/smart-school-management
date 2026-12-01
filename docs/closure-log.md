@@ -316,7 +316,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 - حد: PDF يعتمد طباعة المتصفح (يحتاج السماح بالنوافذ المنبثقة)؛ أرقام الصفحات تظهر في Chrome/Edge الحديثة.
 
 ## P12 جولة 4 — PDF مباشر، الصيغ، تمديد للجميع — 2026-11-01
-- PDF: زر «تنزيل PDF» ينتج ملفًا مباشرًا دون نوافذ منبثقة (تخطيط HTML بخط Cairo يُرسم صورًا عبر html-to-image ويُجمع بـjsPDF). «طباعة» خيار منفصل. اختُبر: ملف صالح (%PDF)، صفحتان لـ70 سجلًا، رأس الجدول متكرر، «صفحة 2 من 2»، عربية متصلة، التفاف الأسماء الطويلة، اتجاه أفقي تلقائي لأكثر من 6 أعمدة، ملف واضح عند ��دم وجود نتائج (والزر معطل حينها في القائمة). على الهاتف: ملف صالح. حد: النص في PDF صورة غير قابلة للتحديد/البحث.
+- PDF: زر «تنزيل PDF» ينتج ملفًا مباشرًا دون نوافذ منبثقة (تخطيط HTML بخط Cairo يُرسم صورًا عبر html-to-image ويُجمع بـjsPDF). «طباعة» خيار منفصل. اختُبر: ملف صالح (%PDF)، صفحتان لـ70 سجلًا، رأس الجدول متكرر، «صفحة 2 من 2»، عربية متصلة، التفاف الأسماء الطويلة، اتجاه أفقي تلقائي لأكثر من 6 أعمدة، ملف واضح عند عدم وجود نتائج (والزر معطل حينها في القائمة). على الهاتف: ملف صالح. حد: النص في PDF صورة غير قابلة للتحديد/البحث.
 - الاستيراد: تُكتشف خلايا الصيغ (بقيمة مخبأة أو بدونها، sheetStubs) وتُرفض برسالة السطر والعمود؛ لا تنفيذ صيغ أو ماكرو؛ القالب بتنسيق نص لحفظ الأصفار الأولى؛ تجاهل الصفوف الفارغة المنسقة في القالب. اختُبر في المتصفح (صيغة → رفض «السطر 2، عمود الاسم الكامل»، 70 هوية بأصفار أولى حُفظت).
 - التصدير XLSX: خلايا نصية صريحة (t=s) لا صيغ؛ «=...» يبقى نصًا، الأصفار الأولى محفوظة، الأرقام أرقام؛ أُلغي إلحاق «'» الذي كان يغيّر القيمة. اختُبر بفتح الملف (openpyxl) وباختبارات وحدة 10/10 (المجموع 24/24).
 - «تمديد للجميع» من الواجهة: الموعد تغيّر للجميع، المحاولات السابقة احتفظت بموعدها المطبق، أُرسلت إشعارات، وظهر في سجل الواجب (4/4).
@@ -1315,7 +1315,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 - 2026-11-24 — تصميم سند القبض الجديد (أقسام بيانات الطالب/السداد، جدول البنود، الإجماليات، التوقيع) وتثبيت «الموظف المسدِّد» من الخادم؛ السندات الجديدة تحفظ المرحلة/الصف/الشعبة/ولي الأمر. منفّذ ومختَبَر (sf-transfer-e2e 11/11 + معاينة الشكل). الطباعة الفعلية من الشاشة بحساب موقّع غير متحقق.
 
-- 2026-11-24 المالية: صفحات الخصومات المطبقة وحسابات النقل والتسويات، كتالوج 61 تقريرًا، مؤشرات مالية في لوحة الفرع؛ sf-security-e2e 25/25 + فحص متصفح بحساب مالك تجريبي.
+- 2026-11-24 المالية: صفحات الخصومات المطبقة وحسابات النقل والتسويات، كتالوج 61 تقريرًا، مؤشرات مالية في لوحة الفر��؛ sf-security-e2e 25/25 + فحص متصفح بحساب مالك تجريبي.
 
 ## Finance phase 4 — Sanad answers, receipts by year, filters, documents (Nov 24 2026, test DB)
 - Sanad reads each named student's full account from sf_get + sf_student_receipts (fees per term with due dates/overdue, discounts incl. sibling, transport, previous debit/credit, last payment, receipts); guardians get per-child accounts and a family total summed from server balances; a year named in the question (1447/1448) is used; group-level owners read only their own group's branches; staff need only finance view (sf_obligation_lines) instead of export; financial actions refused.
@@ -1356,7 +1356,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - 2026-11-25 (test DB): guardian_rating_stats API resource (per-school/year average of guardian ratings, ≥5 ratings, no teacher/guardian/student/comment). ev_guardian coverage now partial. 74 resources. api3-e2e 27/27, api2-e2e 29/29, api-e2e 26/26, api-spec 3/3.
 - 2026-11-26 Automation center phase 1 (analysis only, no code/DB change): docs/automation-center-architecture.md — inventory of 13 cron jobs, notification writers, event logs, outboxes, approvals; Postgres-only engine design; first slice proposal (overdue admin task → internal notice to assigner). Awaiting owner approval.
 
-## 2026-11-26 — مركز الأتمتة: المرحلة الثانية (المحرك) �� اختبار فقط
+## 2026-11-26 — مركز الأتمتة: المرحلة الثانية (المحرك) — اختبار فقط
 - جداول au_* ودوال au_rule_save/approve/set_active، au_simulate، au_set_kill، au_platform_kill، au_status، automation_tick؛ ربط بمهمة rikaz-homework-tick القائمة.
 - أول حدث adm.task.overdue → إشعار داخلي لمُسنِد التكليف (لا تكرار مع adm_daily_reminders الذي يذكّر المكلَّف قبل يوم).
 - automation-e2e 30/30، admin-e2e 51/51. لا قاعدة مفعّلة.
@@ -1441,7 +1441,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - المدقق نبّه أن المستخدم المسجل يستطيع استدعاء الدالتين؛ ذلك لازم لتقييم القاعدة، وتعيدان فقط ما يراه المستخدم أصلًا.
 
 ## 28 نوفمبر 2026 — تسريع قراءة تسعة جداول مرتبطة بالطلاب (الاختبار فقط)
-- الجداول: الحضور اليومي، حركة البوابة، التسجيل، روابط أولياء الأمور، أولياء الأمور، المفوَّضون بالاستلام، طلبات ��لاستلام، طلبات الأسرة، درجات حضور الحصة.
+- الجداول: الحضور اليومي، حركة البوابة، التسجيل، روابط أولياء الأمور، أولياء الأمور، المفوَّضون بالاستلام، طلبات الاستلام، طلبات الأسرة، درجات حضور الحصة.
 - كل قاعدة قراءة صارت تستخدم مجموعات `_sv_*` المحسوبة مرة لكل طلب، وكل مجموعة تستدعي الدالة الأصلية نفسها (staff_view, can_manage_students, att_counselor, att_gate, att_approver, _ad_me_ok) أو تنسخ شروط is_teacher_of_student/is_guardian_of/is_student_self/is_supervised_student حرفيًا. لم يتغير من يرى ماذا.
 - الدليل: rls 96/96، الحضور 106/106، قراءة الأسرة 30/30، الأسرة 24/24، الأشخاص 30/30، النطاقات 37/37، القبول 18/18، مجموعة الفصل 54/54؛ صفحات الطلاب والحضور فتحت دون أخطاء على الكمبيوتر والجوال.
 - فحص «المالك يعدّل ولي الأمر» كان يغيّر الجوال مباشرة، وهذا ترفضه حماية تغيير الجوال عمدًا؛ صار الفحص يعدّل الاسم.

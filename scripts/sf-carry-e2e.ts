@@ -62,7 +62,7 @@ check("carrying into an earlier year is refused", !!back.error, back.data);
 const pv = must(await owner.c.rpc("sf_carry_preview", args), "preview") as any[];
 check("preview: one debit (2,000) and one credit (1,000), none carried yet", pv.length === 2 && pv.some((r) => r.direction === "debit" && N(r.remaining) === 2000) && pv.some((r) => r.direction === "credit" && N(r.credit) === 1000) && pv.every((r) => !r.carried), pv);
 const key = crypto.randomUUID();
-const run1: any = must(await owner.c.rpc("sf_carry_apply", { ...args, _request_key: key, _reason: "إقفال العام" }), "apply");
+const run1: any = must(await owner.c.rpc("sf_carry_apply", { ...args, _request_key: key, _reason: "إقفا�� العام" }), "apply");
 const run2: any = must(await owner.c.rpc("sf_carry_apply", { ...args, _request_key: key, _reason: "إقفال العام" }), "apply retry");
 const run3: any = must(await owner.c.rpc("sf_carry_apply", { ...args, _request_key: crypto.randomUUID(), _reason: "إعادة" }), "apply again");
 check("carry once: retry returns same run, a second run carries nothing", run1.counts.items === 2 && run2.id === run1.id && run3.counts.items === 0, { run1, run3 });

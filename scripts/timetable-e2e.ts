@@ -107,7 +107,7 @@ try {
   check("1c readiness has no blocking issue for the solvable demo", readiness(inp, "fill").filter((x) => x.level === "block").length === 0, readiness(inp, "fill"));
 
   // ---------- 11. direct/manual conflicts refused by the server ----------
-  const c0 = courses.find((c) => c.sec === 0 && c.subject === "رياضيات"), c1 = courses.find((c) => c.sec === 1 && c.subject === "رياضيات");
+  const c0 = courses.find((c) => c.sec === 0 && c.subject === "رياضيات"), c1 = courses.find((c) => c.sec === 1 && c.subject === "رياض��ات");
   const cSci = courses.find((c) => c.sec === 0 && c.subject === "علوم"), cDin = courses.find((c) => c.sec === 0 && c.subject === "دين");
   const slot = (c: any, day: number, p: any, room: string | null = null, teacher = c.teacher.id) => pr.c.from("timetable_slots").insert({ timetable_id: tt.id, school_id: S, day, period_id: p.id, course_id: c.id, section_id: c.section_id, teacher_id: teacher, room_id: room }).select().single();
   const s1 = await slot(c0, 0, P[0]);

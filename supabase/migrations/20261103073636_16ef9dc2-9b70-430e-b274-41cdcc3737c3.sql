@@ -149,7 +149,7 @@ declare org uuid; r text; t support_tickets; existing uuid; begin
   if length(trim(coalesce(_body,''))) < 5 then raise exception 'اكتب وصفًا للمشكلة'; end if;
   if _category is not null and not exists(select 1 from support_categories c where c.id=_category and c.is_active and ((_scope='platform' and c.org_id is null) or (_scope='school' and c.org_id=org))) then raise exception 'تصنيف غير صالح'; end if;
   if _student is not null then
-    if r<>'guardian' or not is_guardian_of(_student) or not exists(select 1 from students s where s.id=_student and s.school_id=_school) then raise exception '��مكن ربط التذكرة بأحد أبنائك الموثقين فقط'; end if;
+    if r<>'guardian' or not is_guardian_of(_student) or not exists(select 1 from students s where s.id=_student and s.school_id=_school) then raise exception 'يمكن ربط التذكرة بأحد أبنائك الموثقين فقط'; end if;
   end if;
   insert into support_tickets(scope, org_id, school_id, requester, requester_role, student_id, category_id, title, body, priority, client_key)
     values (_scope, org, _school, auth.uid(), r, _student, _category, left(trim(_title),200), left(trim(_body),8000), _priority, _client_key) returning * into t;

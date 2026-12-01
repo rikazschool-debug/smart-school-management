@@ -34,7 +34,7 @@
 | base_tools | الفصول الرقمية (`bt_classroom`) | school | مستثنى | — | منشورات الفصل لها إشعارها القائم notify_post |
 | base_tools | الواجبات والاختبارات (`bt_homework`) | school | مرتبط | `edu.results.published` `edu.homework.published` `edu.homework.missed` `edu.achievement.low` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | base_tools | خدمات الموظف الذاتية (`bt_my_employment`) | school | مستثنى | — | خدمات ذاتية |
-| base_tools | الجدول المدرسي (`bt_schedule`) | school | مستثنى | — | عرض فق�� |
+| base_tools | الجدول المدرسي (`bt_schedule`) | school | مستثنى | — | عرض فقط |
 | base_tools | الملف الشخصي والإشعارات (`personal_info`) | school | مستثنى | — | إعدادات شخصية |
 | collaboration | المجتمع المهني (`co_community_info`) | school | مستثنى | — | محتوى بلا أحداث تشغيلية |
 | collaboration | المكتبة الرقمية (`co_library_info`) | school | مستثنى | — | محتوى بلا أحداث تشغيلية |

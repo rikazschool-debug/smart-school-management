@@ -126,7 +126,7 @@ try {
   check("approver without delegation for the school sees nothing of school B", !(q.queue as any[]).some((x) => x.id === ownerRuleB));
   const ap = await viceA.c.rpc("au_rule_approve", { _id: R1 });
   g = (await prA.c.rpc("au_rule_get", { _id: R1 })).data;
-  check("vice approves ��� version 1, approved, not active", ap.data === 1 && g.status === "approved" && g.active === false, [ap.error, g.status]);
+  check("vice approves → version 1, approved, not active", ap.data === 1 && g.status === "approved" && g.active === false, [ap.error, g.status]);
   check("activation is separate and requires activate permission", denied(await prA.c.rpc("au_rule_set_active", { _id: R1, _on: true })));
   const act = await viceA.c.rpc("au_rule_set_active", { _id: R1, _on: true });
   check("senior with activate permission activates", !act.error && (await prA.c.rpc("au_rule_get", { _id: R1 })).data.status === "active", act.error);

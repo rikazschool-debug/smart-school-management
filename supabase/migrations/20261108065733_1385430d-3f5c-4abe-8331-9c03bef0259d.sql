@@ -345,7 +345,7 @@ $$;
 
 create or replace function public.class_group_log(_conv uuid)
 returns table(action text, actor_name text, details jsonb, created_at timestamptz) language sql stable security definer set search_path to 'public' as $$
-  select a.action, coalesce(p.full_name, 'النظ��م'), a.details, a.created_at from comm_audit a
+  select a.action, coalesce(p.full_name, 'النظام'), a.details, a.created_at from comm_audit a
     join conversations c on c.id=a.conversation_id and c.group_type='class' and is_school_principal(c.school_id)
     left join profiles p on p.id=a.actor where a.conversation_id=_conv order by a.created_at desc limit 200 $$;
 

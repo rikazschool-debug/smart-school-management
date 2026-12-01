@@ -121,7 +121,7 @@ begin
   select * into r from pc_requests where id=_id and kind='need' for update;
   if r.id is null or not _pc_need_ok(_id) then raise exception 'الطلب غير موجود أو خارج نطاقك' using errcode='42501'; end if;
   if not section_enabled(r.org_id, 'finance') then raise exception 'القسم غير مفعّل' using errcode='42501'; end if;
-  if r.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث ��لص��حة'; end if;
+  if r.rev <> _rev then raise exception 'تغيّر السجل؛ حدّث الصفحة'; end if;
   owner := is_org_owner(r.org_id);
   if _action = 'approve' then
     if r.status <> 'draft' then raise exception 'الطلب ليس مسودة'; end if;

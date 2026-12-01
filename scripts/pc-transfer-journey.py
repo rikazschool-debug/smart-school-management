@@ -44,7 +44,7 @@ async def main():
         await r.goto(f"{B}/app/procurement?tab=requests&r={rid}",wait_until="networkidle"); await r.wait_for_timeout(2500)
         await r.get_by_role("button",name="تسلّم العهدة").click(); await confirm(r)
         await r.wait_for_timeout(1500); await r.screenshot(path=str(S/"5_accepted.png")); t3=await r.inner_text("main")
-        m=re.search(r"المستلم الجديد\s*\n?\s*هند المستلمة\s*·\s*(\S+)",t3)
+        m=re.search(r"المستلم الجديد\s*\n?\s*هند ��لمستلمة\s*·\s*(\S+)",t3)
         chk("4 after acceptance the request links the new custody",bool(m),m.group(1) if m else t3[:300])
         await r.get_by_role("button",name=m.group(1)).click() if m else None; await r.wait_for_timeout(2500)
         newc=re.search(r"c=([0-9a-f-]{36})",r.url); t4=await r.inner_text("main"); await r.screenshot(path=str(S/"6_new_custody.png"))

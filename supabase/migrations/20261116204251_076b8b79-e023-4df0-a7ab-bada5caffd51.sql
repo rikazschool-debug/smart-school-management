@@ -466,7 +466,7 @@ begin
     if coalesce((f.spec->>'embedded')::boolean,false) then raise exception 'هذا النموذج يُعبّأ من داخل سجل آخر'; end if;
     select array_agg(x) into _roles from jsonb_array_elements_text(coalesce(f.spec->'create','[]')) x;
     if coalesce((f.spec->>'teacher')::boolean,false) then
-      if _teacher is null then raise exception 'اختر ال��علم'; end if;
+      if _teacher is null then raise exception 'اختر المعلم'; end if;
       if not exists(select 1 from teachers where id=_teacher and school_id=_school) then raise exception 'المعلم خارج نطاق الفرع'; end if;
     else _teacher := null; end if;
     if 'supervisor' = any(_roles) then select id into _asg from private._sv_live(_school) a where _teacher is null or _teacher = any(a.teacher_ids) order by a.ends_at desc limit 1; ok := _asg is not null; end if;
