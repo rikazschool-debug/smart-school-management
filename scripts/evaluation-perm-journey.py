@@ -29,7 +29,7 @@ async def main():
         br = await pw.chromium.launch(headless=True)
         v = await login(br, "vice")
         side = v.get_by_role("navigation", name="القائمة الرئيسية")
-        check("1 vice before any grant: no evaluation in menu", await side.get_by_role("link", name="نظام التقيي�� الشامل").count() == 0)
+        check("1 vice before any grant: no evaluation in menu", await side.get_by_role("link", name="نظام التقييم الشامل").count() == 0)
         await v.goto(B + "/app/evaluation?tab=monthly"); await v.wait_for_timeout(2500)
         check("2 vice before grant: direct link refused", await v.get_by_text("وكيل التجربة").filter(has_text="معتمد").count() == 0 and await v.get_by_role("table").count() == 0)
         o = await login(br, "owner")

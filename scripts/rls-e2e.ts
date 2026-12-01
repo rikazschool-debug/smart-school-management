@@ -289,7 +289,7 @@ const gp = await guardU.c.from("classroom_posts").select("id");
 check("guardian doesn't see student-only post", gp.data?.length === 0, gp);
 const np = await studU.c.from("notifications").select("id").like("dedupe_key", "post:%");
 check("post notified once", np.data?.length === 1, np);
-const sc = await studU.c.from("post_comments").insert({ post_id: post.data!.id, body: "��كرًا", school_id: S }).select().single();
+const sc = await studU.c.from("post_comments").insert({ post_id: post.data!.id, body: "شكرًا", school_id: S }).select().single();
 check("student comments", !sc.error, sc.error);
 const nCm = await teacherU.c.from("notifications").select("id").like("dedupe_key", "cmt:%");
 check("author notified of comment", nCm.data?.length === 1, nCm);

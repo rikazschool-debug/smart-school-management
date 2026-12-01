@@ -1,5 +1,5 @@
 // ws/17 (HR batch A): قاموس شاشات الموارد البشرية — يُسجَّل بسطر واحد في dict.ts.
-// العربية هي الافتراضي وتبقى مطابقة للنصوص الأصلية؛ ��لإنجليزية تُفعَّل من مبدّل اللغة.
+// العربية هي الافتراضي وتبقى مطابقة للنصوص الأصلية؛ الإنجليزية تُفعَّل من مبدّل اللغة.
 import { registerDict, type Dict, type Params } from "./core";
 
 const ar: Dict = {
@@ -947,7 +947,7 @@ const ar: Dict = {
   "hr.lt.correctionOf": "تصحيح للخطاب: ",
   "hr.lt.corrections": "تصحيحات: ",
   "hr.lt.createBtn": "إنشاء الطلب",
-  "hr.lt.createdToast": "أُ��شئ طلب الخطاب",
+  "hr.lt.createdToast": "أُنشئ طلب الخطاب",
   "hr.lt.directIssue": "إصدار مباشر",
   "hr.lt.downloadPdf": "تنزيل PDF",
   "hr.lt.downloaded": "نُزّل الخطاب ({n} صفحة)",
@@ -1128,7 +1128,7 @@ const ar: Dict = {
   "hr.lv.noRequests": "لا توجد طلبات إجازة بعد.",
   "hr.lv.noTypes": "لم تُضبط أنواع الإجازات بعد؛ تضبطها الموارد البشرية.",
   "hr.lv.nonZero": "أدخل رقمًا غير صفري",
-  "hr.lv.notePrivacy": "لا تكتب تفاصيل طبية في الملاحظة؛ يرى الملاحظة مديرك المباشر والموارد البشرية فقط.",
+  "hr.lv.notePrivacy": "لا تكتب تفاصيل طبية في الملاح��ة؛ يرى الملاحظة مديرك المباشر والموارد البشرية فقط.",
   "hr.lv.ongoing": " (مستمرة)",
   "hr.lv.openChange": "يوجد طلب تعديل مدة قيد الاعتماد؛ تبقى هذه الإجازة سارية حتى يُعتمد.",
   "hr.lv.openingPrefix": " · افتتاحي {n}",
@@ -1182,7 +1182,7 @@ const ar: Dict = {
   "hr.lv.suspended": "موقوف",
   "hr.lv.tab.balances": "الأرصدة",
   "hr.lv.tab.permissions": "الاستئذان",
-  "hr.lv.tab.requests": "الطل��ات",
+  "hr.lv.tab.requests": "الطلبات",
   "hr.lv.tab.settings": "الأنواع والسياسات",
   "hr.lv.teamLink": "طلبات فريقي",
   "hr.lv.th.actualEnd": "آخر يوم فعلي",

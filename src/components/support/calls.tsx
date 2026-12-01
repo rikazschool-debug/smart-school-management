@@ -351,7 +351,7 @@ function LinkCard({ orgId, info }: { orgId: string; info: Row }) {
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="space-y-1"><Label htmlFor="mq-base">{tr("ws24.calls.812")}</Label><Input id="mq-base" dir="ltr" placeholder="https://mq.maqsam.com" value={base} onChange={(e) => setBase(e.target.value)} /></div>
         <div className="space-y-1"><Label htmlFor="mq-key">{tr("ws24.calls.813")}</Label><Input id="mq-key" dir="ltr" autoComplete="off" placeholder={info.has_creds ? tr("ws24.calls.727") : ""} value={keyId} onChange={(e) => setKeyId(e.target.value)} /></div>
-        <div className="space-y-1"><Label htmlFor="mq-secret">{tr("ws24.calls.814")}</Label><Input id="mq-secret" dir="ltr" type="password" autoComplete="new-password" placeholder={info.has_creds ? "•��•••���••" : ""} value={secret} onChange={(e) => setSecret(e.target.value)} /></div>
+        <div className="space-y-1"><Label htmlFor="mq-secret">{tr("ws24.calls.814")}</Label><Input id="mq-secret" dir="ltr" type="password" autoComplete="new-password" placeholder={info.has_creds ? "•��••••••" : ""} value={secret} onChange={(e) => setSecret(e.target.value)} /></div>
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <Button size="sm" variant="outline" disabled={busy} onClick={doTest}>{tr("ws24.calls.815")}</Button>

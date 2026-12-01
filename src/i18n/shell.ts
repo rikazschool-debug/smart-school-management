@@ -9,7 +9,7 @@ export const shellEn: Dict = {
   // nav labels
   "لوحة التحكم المركزية": "Central dashboard", "المجتمع المهني والمكتبة": "Professional community & library", "طلبات ولي الأمر": "Guardian requests", "المجموعات والصلاحيات": "Groups & permissions",
   "طلبات التسجيل": "Sign-up requests", "إشعارات المنصة": "Platform notices", "الاشتراكات والصلاحيات": "Subscriptions & permissions", "المدارس والفروع": "Schools & branches",
-  "المستخدمون والأدوار": "Users & roles", "الهيكل الأكا��يمي": "Academic structure", "الكادر التعليمي": "Teaching staff", "المقررات الدراسية وإسنادها": "Courses & assignments",
+  "المستخدمون والأدوار": "Users & roles", "الهيكل الأكاديمي": "Academic structure", "الكادر التعليمي": "Teaching staff", "المقررات الدراسية وإسنادها": "Courses & assignments",
   "الطلاب": "Students", "أولياء الأمور": "Guardians", "الوسوم": "Tags", "ضبط المحادثات": "Chat settings", "الفصول الرقمية": "Digital classrooms", "الحصص الافتراضية": "Virtual classes",
   "مذكرة الواجبات": "Homework", "الاختبارات": "Tests", "التوجيه الطلابي": "Student guidance", "رعاية الموهوبين": "Gifted care", "الخطط العلاجية": "Remedial plans",
   "الإشراف التربوي": "Educational supervision", "أرشيف الدرجات الفصلية": "Term grades archive", "النتائج": "Results", "الجدول المدرسي": "School timetable", "المواظبة والاستئذان": "Attendance & permissions",

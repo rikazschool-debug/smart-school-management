@@ -22,7 +22,7 @@ async def main():
         await o.screenshot(path=SH + "teacher_plan_form.png"); await o.get_by_role("button", name="حفظ وجعلها جاهزة للتنفيذ").click()
         await o.locator("[data-sonner-toast]").filter(has_not_text="تسجيل الدخول").first.wait_for(timeout=20000); print("TOAST", await o.locator("[data-sonner-toast]").all_inner_texts()); d = o.get_by_role("dialog"); await d.get_by_role("button", name="بدء التنفيذ").wait_for(timeout=30000); x = await d.inner_text()
         check("supervisor sees saved plan with linked visit and indicator", "زيارة صفية" in x and "المؤشر: ملاحظة في زيارتين" in x and "مشاركة ولي الأمر" not in x, x[:600])
-        await d.get_by_role("button", name="بدء ال��نفيذ").click(); await d.get_by_role("button", name="إرسال للمراجعة").wait_for(timeout=20000)
+        await d.get_by_role("button", name="بدء التنفيذ").click(); await d.get_by_role("button", name="إرسال للمراجعة").wait_for(timeout=20000)
         check("supervisor pages have no errors", not o.errs, o.errs)
         t1 = await login(br, "t1"); await t1.get_by_role("tab", name="خطط المعلمين").click()
         await t1.get_by_text("خطة تحسين الأداء المهني").first.click(); d = t1.get_by_role("dialog"); await d.get_by_role("tab", name="ملاحظات المعلم").first.click()

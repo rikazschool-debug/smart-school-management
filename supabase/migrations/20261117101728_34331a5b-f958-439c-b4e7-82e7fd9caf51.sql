@@ -128,7 +128,7 @@ begin
       src_etec || jsonb_build_object('use','اتجاه الممارسات الصفية الملاحظة في مجال «التعليم والتعلم»','limits','استرشادي؛ ليس أداة التقويم الخارجي ولا مؤشراتها.')));
   select * into v1 from sv_forms where org_id is null and key='support_visit' and version=1;
   insert into sv_forms(org_id, school_id, key, version, title, purpose, kind, source, spec, roles, acceptance, outputs, status, based_on, created_by, updated_by, published_at)
-  values (null, null, 'support_visit', 2, 'زيارة الدعم الصفي', 'توثيق زيارة دعم مهني لمحور متفق عليه: سياقها، والممارسات الملاحظة بشواهدها، ونقاط القوة وفرص التحسين، والتوصيات وم��ابعتها. ليست تقييمًا وظيفيًا.',
+  values (null, null, 'support_visit', 2, 'زيارة الدعم الصفي', 'توثيق زيارة دعم مهني لمحور متفق عليه: سياقها، والممارسات الملاحظة بشواهدها، ونقاط القوة وفرص التحسين، والتوصيات ومتابعتها. ليست تقييمًا وظيفيًا.',
     v1.kind, src, spec, v1.roles, 'لكل ممارسة مستوى وصفي مع شاهد، أو «لم يُلاحظ»، أو «لا ينطبق» بسبب؛ ونقاط قوة وفرص تحسين وتغذية راجعة موقوتة وتوصية واحدة على الأقل بموعد متابعة.', v1.outputs, 'published', v1.id, null, null, now());
 
   -- pd_plan
@@ -148,7 +148,7 @@ begin
      {"key":"impact_measure","label":"كيف سيُقاس الأثر في تعلم الطلاب؟","type":"textarea","required":true,"help":"قياس يناسب الهدف. لا يُستنتج الأثر من الحضور أو الرضا."},
      {"key":"review_date","label":"موعد المراجعة","type":"date","required":true},
      {"key":"sup_notes","label":"ملاحظات داخلية","type":"textarea","private":true,"help":"لا تظهر في نسخة المعلم ولا في طباعته."}]}]}$j$::jsonb;
-  src := jsonb_build_object('type','internal','note','نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة دون ادعاء اعتماد رسمي أو توافق كامل.',
+  src := jsonb_build_object('type','internal','note','نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكو��ة دون ادعاء اعتماد رسمي أو توافق كامل.',
     'refs', jsonb_build_array(
       src_etec || jsonb_build_object('use','ربط التطوير المهني بالاحتياجات ونتائج التقويم (معيار التطوير المؤسسي)','limits','النص منشور في منصة استطلاع؛ لم يُتحقق من مطابقته للإصدار النافذ.'),
       src_lf || jsonb_build_object('use','معايير Evidence وLearning Designs وImplementation: الاحتياج من البيانات، أهداف التعلم، التطبيق والمتابعة، قياس الأثر','limits','ممارسة دولية استرشادية؛ ليست متطلبًا سعوديًا ولم يُنسخ نصها.')));

@@ -366,7 +366,7 @@ begin
     update hr_contract_versions set status='withdrawn' where contract_id=c.id and status in ('draft','issued');
     update hr_contracts set status='cancelled', ended_on=_hr_today(), end_reason=btrim(_reason) where id=c.id;
   elsif _action='terminate' then
-    if c.status <> 'active' then raise exception 'لا يُنهى إلا عقد ساري'; end if;
+    if c.status <> 'active' then raise exception 'لا ي��نهى إلا عقد ساري'; end if;
     if _date is null or _date < c.start_date then raise exception 'تاريخ الإنهاء غير صحيح'; end if;
     update hr_contract_versions set status='withdrawn' where contract_id=c.id and status in ('draft','issued');
     update hr_contracts set status='terminated', ended_on=_date, end_reason=btrim(_reason) where id=c.id;

@@ -136,7 +136,7 @@ declare p sv4_dev_plans; m text[]; x jsonb; begin select * into p from sv4_dev_p
   else update sv4_dev_plans set status='approved',approved_by=auth.uid(),approved_at=now(),rev=rev+1,updated_at=now() where id=_id;
    if p.version_of is not null then update sv4_dev_plans set status='superseded',updated_at=now() where id=p.version_of and status='approved'; end if;
    for x in select value from jsonb_array_elements(coalesce(p.data->'need_ids','[]')) loop update sv4_needs set status='linked',updated_at=now() where id=(x#>>'{}')::uuid and status='accepted'; end loop; end if;
- else raise exception 'إجراء غير صالح'; end if;
+ else raise exception 'إجراء غير ص��لح'; end if;
  perform private._sv_ev(p.org_id,p.school_id,'sv4_plan',_id,_action,jsonb_build_object('text',_text)); end $$;
 create or replace function private.sv4_plan_revise(_id uuid, _rev int, _reason text) returns uuid language plpgsql security definer set search_path=public as $$
 declare p sv4_dev_plans; nid uuid; a uuid; begin select * into p from sv4_dev_plans where id=_id for update;
