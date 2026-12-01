@@ -102,7 +102,7 @@ end $$;
 
 create or replace function public.hr_ext_set(_org uuid, _ext text, _on boolean, _reason text) returns void language plpgsql security definer set search_path=public as $$
 begin
-  if not (is_org_owner(_org) and section_enabled(_org,'hr')) then raise exception 'تفعيل امتدادات المو��رد البشرية قرار المالك'; end if;
+  if not (is_org_owner(_org) and section_enabled(_org,'hr')) then raise exception 'تفعيل امتدادات الموارد البشرية قرار المالك'; end if;
   if _ext not in ('recruit','performance','insurance','housing') then raise exception 'امتداد غير معروف'; end if;
   if _ext in ('performance','insurance','housing') and _on then raise exception 'هذا الامتداد لم يُبنَ بعد في ركاز؛ لا يمكن تفعيله'; end if;
   if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اكتب سبب القرار'; end if;

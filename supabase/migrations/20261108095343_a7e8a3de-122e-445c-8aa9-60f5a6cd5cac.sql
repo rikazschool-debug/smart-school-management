@@ -920,7 +920,7 @@ language plpgsql security definer set search_path to 'public' as $$
 declare i evt_items; en text; ep text; ma boolean; mn text; begin
   select * into i from evt_items where id=_item;
   if i.id is null or i.kind <> 'trip' or not _evt_guardian_of(_student, auth.uid()) or not exists(select 1 from _evt_targets(_item) t where t.student_id=_student) then
-    raise exception 'الرحلة غير متاحة لهذا الابن' using errcode='42501'; end if;
+    raise exception 'الرحلة غير متاحة ل��ذا الابن' using errcode='42501'; end if;
   if i.status <> 'published' or not i.consent_required then raise exception 'الرحلة لا تستقبل الردود الآن'; end if;
   if i.consent_deadline is not null and now() > i.consent_deadline then raise exception 'انتهى موعد الرد'; end if;
   if _decision not in ('approved','declined') then raise exception 'اختر موافقة أو رفض'; end if;

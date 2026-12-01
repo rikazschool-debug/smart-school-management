@@ -230,7 +230,7 @@ const en: Dict = {
   "إلغاء": "Cancel",
   "ربط المكالمة بتذكرة قائمة": "Link the call to an existing ticket",
   "اختر المكالمة": "Choose the call",
-  "إذا لم تظهر المكالمة بعد، أنشئ التذكرة الآن واربطها لاحقًا من سجل المكالمات.": "If the call has not appeared yet, create the ticket now and link it later from the call log.",
+  "إذا لم تظهر المكالمة بعد، أنشئ التذكرة الآن واربطها لاحقًا من سجل المكال��ات.": "If the call has not appeared yet, create the ticket now and link it later from the call log.",
   "تذاكر بانتظار ربط المكالمة": "Tickets awaiting a call link",
   "رُبطت التذكرة بالمكالمة": "Ticket linked to the call",
   "ربط بهذه المكالمة": "Link to this call",

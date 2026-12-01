@@ -274,7 +274,7 @@ Followers: read ticket, status, public replies and attachments; get alerts on ad
 | مدير مدرسة (base) | request, view (own branch) | view (own branch) |
 | مسؤول صيانة مدارس | execute | — |
 | مسؤول صيانة باصات | — | execute |
-| مسؤول متابعة صيانة الم��ار�� | follow, view | — |
+| مسؤول متابعة صيانة المدارس | follow, view | — |
 | مسؤول متابعة صيانة الباصات | — | follow, view |
 | مسؤول متابعة الصيانة | follow, view | follow, view |
 | مسؤول حركة النقل بالمدرسة | — | request, view, fleet |
@@ -669,7 +669,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 | تعديل مسودة/مستكمل | صاحبه ما دام الإسناد ساريًا | صاحبه | صاحبه أو المستلَم | — | — | — |
 | طلب استكمال / اعتماد | لا | لا | ما لم يكتبه | — | في نطاقه ومدته، ولا ما كتبه | إن كان الكاتب المدير، ومحاضر المجموعة |
 | اطلاع وتعقيب | — | صاحب السجل بعد الإرسال | — | — | — | — |
-| إصدار النماذج المشتركة | — | — | يقترح تخصيص فرعه (مسودة) | — | مفوَّض النماذج ينشر ما لم يُعدّه | يعدّ ويرسل؛ لا ينشر ما أعدّه |
+| إصدار النماذج المشتركة | — | — | يقترح تخصيص فرعه (مسودة) | — | مفوَّض ا��نماذج ينشر ما لم يُعدّه | يعدّ ويرسل؛ لا ينشر ما أعدّه |
 | بعد انتهاء الإسناد | لا وصول (إلا تفويض قراءة محدد) | — | يسلّم المتابعات | — | — | يسلّم ويمنح قراءة |
 - Educational supervision forms: base templates are view/preview only; only the org owner or a forms delegate adopts one (sv_form_adopt) into a fixed org version (adopter + date) before any record can use it — enforced server-side.
 - Supervision stage 3: sv3_* uses current exact assignment/branch checks. Principal and owner coordinate visits; supervisor works within live assigned teachers/courses/subjects. Peer teacher writes only own reflection, not confidential documentation. Recommendation owner submits; independent coordinator verifies. Internal evidence denied to teachers and other branches, including signed-link creation after assignment ends.

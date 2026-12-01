@@ -1,6 +1,6 @@
 # Supervision stage 5 — status
 
-## Batch 1: ن��اتج التعلم (learning outcomes) — implemented and tested on the test DB
+## Batch 1: نواتج التعلم (learning outcomes) — implemented and tested on the test DB
 - Sources: published Rikaz tests (kind=test) analysed live from published grades; external results (school/diagnostic/formative/final, نافس، القدرات، التحصيلي) entered from a documented file. No official link or API to national systems is assumed.
 - Measure fields: source note, date, year/term, period, stage/grade, sections, subject, course/teacher, score scale.
 - Excel import: column mapping (auto-guess, editable), preview with per-row result (unknown student, out of scope, duplicate in file, two IDs for different students, score above scale, score with absence, name mismatch warning, empty = «لم يُقس»), confirm only after preview with a fingerprint; replace is opt-in and logged in sv5_result_history; every import logged.

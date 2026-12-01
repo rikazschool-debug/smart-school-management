@@ -332,7 +332,7 @@ begin
   if _status='excused' and coalesce(trim(_reason),'')='' then raise exception 'سبب العذر مطلوب'; end if;
   update attendance_days set status=_status, note=_reason, recorded_by=auth.uid(), updated_at=now() where id=_day;
   perform public._att_event(day.school_id, 'day', _day, 'resolve', to_jsonb(day), jsonb_build_object('status',_status), _reason);
-  if _status='absent' then perform public._att_notify_guardians(day.student_id, day.school_id, 'غياب مسجل', 'سُجّل غياب ابنك بتاري�� ' || day.date, 'absent:' || day.student_id || ':' || day.date); end if;
+  if _status='absent' then perform public._att_notify_guardians(day.student_id, day.school_id, 'غياب مسجل', 'سُجّل غياب ابنك بتاريخ ' || day.date, 'absent:' || day.student_id || ':' || day.date); end if;
 end $$;
 
 create or replace function public.request_attendance_correction(_day uuid, _new_status text, _new_late int, _reason text) returns uuid language plpgsql security definer set search_path=public as $$

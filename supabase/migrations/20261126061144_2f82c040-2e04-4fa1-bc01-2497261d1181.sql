@@ -610,7 +610,7 @@ update au_actions set note='غير جاهز: لا يوجد مخزن تقارير
 insert into au_variables(event_code,key,label,type,options,source) values
  ('fin.payment.cancelled','amount','مبلغ الدفعة الملغاة','number',null,'sf_events.before_data.amount'),
  ('fin.payment.cancelled','method','طريقة الدفع','text',null,'sf_events.before_data.method'),
- ('fin.payment.cancelled','has_reason','مسجل معه�� سبب','bool',null,'sf_events.reason'),
+ ('fin.payment.cancelled','has_reason','مسجل معها سبب','bool',null,'sf_events.reason'),
  ('fin.payment.cancelled','school','المدرسة','uuid',null,'sf_events.school_id'),
  ('fin.discount.applied','action','نوع العملية','status','{discount_apply,discount_edit,discount_remove,credit_apply,credit_refund}','sf_events.action'),
  ('fin.discount.applied','amount','المبلغ','number',null,'sf_events.after_data.amount'),

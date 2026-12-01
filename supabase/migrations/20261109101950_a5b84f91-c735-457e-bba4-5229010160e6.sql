@@ -111,7 +111,7 @@ create or replace function public.mq_live_ticket(_org uuid, _school uuid, _title
   _assignee uuid default null, _call uuid default null, _phone text default null, _client_key text default null)
 returns jsonb language plpgsql security definer set search_path=public as $$
 declare tid uuid; c mq_calls; ph text; begin
-  if school_org(_school) is distinct from _org or not _mq_ok(_org, _school, 'link') then raise exception 'لا تملك صلاحية ربط المكالما�� بتذاكر في هذا الفرع' using errcode='42501'; end if;
+  if school_org(_school) is distinct from _org or not _mq_ok(_org, _school, 'link') then raise exception 'لا تملك صلاحية ربط المكالمات بتذاكر في هذا الفرع' using errcode='42501'; end if;
   tid := _support_open_core(_school, _title, _body, _priority, _category, _assignee, _client_key, null, null, true);
   if _call is not null then
     select * into c from mq_calls where id=_call;

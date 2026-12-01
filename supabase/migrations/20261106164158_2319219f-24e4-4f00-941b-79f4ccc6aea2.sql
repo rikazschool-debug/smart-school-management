@@ -164,7 +164,7 @@ returns table(user_id uuid, name text, role text, school_name text, dept_name te
 language plpgsql stable security definer set search_path to 'public' as $$
 declare t support_tickets; q text := nullif(btrim(coalesce(_q,'')),''); begin
   select * into t from support_tickets where id=_ticket;
-  if t.id is null or t.scope<>'school' or not _support_tcan(t,'followers') then raise exception 'غير ��صرح' using errcode='42501'; end if;
+  if t.id is null or t.scope<>'school' or not _support_tcan(t,'followers') then raise exception 'غير مصرح' using errcode='42501'; end if;
   if q is not null then q := replace(replace(replace(q, '\', '\\'), '%', '\%'), '_', '\_'); end if;
   return query
     select distinct on (m.user_id) m.user_id, coalesce(p.full_name,'—')::text, m.role::text, s.name::text, dd.name::text

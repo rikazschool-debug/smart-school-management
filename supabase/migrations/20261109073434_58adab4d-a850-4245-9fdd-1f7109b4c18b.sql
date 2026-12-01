@@ -119,7 +119,7 @@ declare rid uuid; tpl uuid; sch uuid := nullif(_p->>'school_id','')::uuid; centr
 begin
   if _base not like 'tpl:%' then return _hr_employee_create_login_v1(_org,_uid,_base,_p,_reason); end if;
   central := sch is null;
-  if central and not (_base = any(hr_login_central_roles(_org))) then raise exception 'اختر مدرسة من المؤسسة'; end if;
+  if central and not (_base = any(hr_login_central_roles(_org))) then raise exception 'اختر م��رسة من المؤسسة'; end if;
   if not central and not (_base = any(_hr_login_roles(_org, sch))) then raise exception 'لا يمكنك منح هذا الدور' using errcode='42501'; end if;
   select id into tpl from perm_roles where org_id is null and archived_at is null and name = substr(_base,5) limit 1;
   if tpl is null then raise exception 'قالب الصلاحيات غير موجود'; end if;

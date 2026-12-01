@@ -643,7 +643,7 @@ declare total numeric := 0; e record; i int := 0; begin
     end loop;
     return total;
   end if;
-  if _score is null then raise exception 'أدخل الدرجة'; end if;
+  if _score is null then raise exception 'أد��ل الدرجة'; end if;
   if _score < 0 or _score > h.max_score then raise exception 'الدرجة يجب أن تكون بين 0 و%', h.max_score; end if;
   return _score;
 end $$;

@@ -109,7 +109,7 @@ try {
   must(await pay(F["D"]!, [{ obligation_id: o["D"]![0].id, amount: 2500 }]), "pay D");
   must(await pay(F["G"]!, [{ obligation_id: o["G"]![0].id, amount: 3000 }]), "pay G");
   const colG = must(await admin.from("sf_collections").select("id").eq("student_id", F["G"]!).single(), "colG") as any;
-  must(await owner.c.rpc("sf_reverse", { _student: F["G"], _collection: colG.id, _reason: "اختبار الإلغاء" }), "reverse G");
+  must(await owner.c.rpc("sf_reverse", { _student: F["G"], _collection: colG.id, _reason: "اختب��ر الإلغاء" }), "reverse G");
 
   // ---------- 3. student accounts: the 2,000 SAR scenario ----------
   const SA = "ds.student_accounts";

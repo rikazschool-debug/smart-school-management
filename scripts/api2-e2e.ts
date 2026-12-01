@@ -243,7 +243,7 @@ try {
     ["api_resource_directory", { _org: org }], ["api_resource_set", { _org: org, _resource: "students", _enabled: false, _reason: "تجاوز" }], ["api_inbox_list", { _org: org }], ["api_key_scope_options", { _org: org }]];
   const leaks: string[] = [];
   for (const [fn, args] of fns) for (const [who, c] of [["principal", pr.c], ["other-owner", owner2.c], ["anon", anon]] as const) { const r = await c.rpc(fn, args); if (!r.error) leaks.push(`${fn}:${who}`); }
-  const dq = await call(live.secret, "POST", ["support_tickets"], {}, { school_id: A, title: "طلب آ��ر", body: "طلب للتحقق من الرفض" }, "idem-st-0002");
+  const dq = await call(live.secret, "POST", ["support_tickets"], {}, { school_id: A, title: "طلب آخر", body: "طلب للتحقق من الرفض" }, "idem-st-0002");
   for (const [who, c] of [["principal", pr.c], ["other-owner", owner2.c], ["anon", anon]] as const) { const r = await c.rpc("api_inbox_decide", { _id: dq.body?.data?.id, _approve: true, _reason: null }); if (!r.error) leaks.push(`api_inbox_decide:${who}`); }
   for (const fn of ["_api_call", "_api_exec", "_api_rows_all", "_api_catalog"]) { const r = await pr.c.rpc(fn, {}); if (!r.error || !/permission|not find|42501|PGRST/.test(r.error.message + r.error.code)) leaks.push(`${fn}:principal`); }
   check("29 all 7 owner functions refuse principal, other group's owner and anonymous; internal gateway functions not callable", leaks.length === 0, leaks);

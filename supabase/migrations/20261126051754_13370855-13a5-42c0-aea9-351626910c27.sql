@@ -40,7 +40,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('adm.request.stale','طلب إداري بلا معالجة',array['handler','principal'],'admin_requests','school','adm_requests','scan','كل 15 دقيقة','normal','request_id+day',null,'registered','فرصة جديدة'),
  ('adm.duty.changed','تغيير مناوبة',array['staff'],'duty_rosters','school','adm_duty_changes','trigger','فوري','normal','change_id','إشعار قائم عند الاستبدال','registered',null),
  ('adm.meeting.upcoming','اجتماع قادم',array['organizer','staff'],'meetings','school','adm_meetings','scan','يومي','normal','meeting_id+day','adm_daily_reminders','blocked','مغطى بوظيفة قائمة'),
- ('adm.doc.expiring','قرب انتهاء وثيقة م��رسية',array['principal','owner'],'org_docs','shared','org_docs','scan','يومي','normal','doc_id+expiry',null,'registered',null),
+ ('adm.doc.expiring','قرب انتهاء وثيقة مدرسية',array['principal','owner'],'org_docs','shared','org_docs','scan','يومي','normal','doc_id+expiry',null,'registered',null),
  ('fin.payment.recorded','تسجيل عملية سداد',array['accountant','principal'],'student_finance','school','sf_collections','trigger','فوري','sensitive','collection_id','إشعار ولي الأمر قائم','registered','إشعار داخلي فقط؛ لا مبالغ في النص'),
  ('fin.payment.cancelled','إلغاء عملية سداد',array['accountant','owner'],'student_finance','school','sf_events','trigger','فوري','sensitive','collection_id',null,'registered',null),
  ('fin.due.soon','قرب موعد الاستحقاق',array['accountant'],'student_finance','school','sf_obligations','existing_job','يومي 08:30','sensitive','obligation_id+due','sf_due_tick (08:30) يذكّر الأسر','blocked','لا تكرار تذكير الأسر'),
@@ -130,7 +130,7 @@ alter table public.au_actions add constraint au_actions_ready check (readiness i
 update public.au_actions set service='_notify (notifications, unique user_id+dedupe_key)', required=array['recipients','title'], optional=array['grace_days','when'],
   risk='low', retry='5 محاولات بمهلة 2^n دقيقة ثم عزل', dedupe='rule:event:recipient', readiness='ready' where code='notify_internal';
 insert into public.au_actions(code,label,enabled,side_effects,service,required,optional,risk,needs_human,retry,dedupe,readiness,note) values
- ('create_followup_task','إنشاء مهمة متابعة',false,'adm_tasks row','adm_task_create','{assignee,title,due_in_days}','{priority}','medium',false,'محاول�� واحدة','rule:entity','registered','المرحلة الرابعة'),
+ ('create_followup_task','إنشاء مهمة متابعة',false,'adm_tasks row','adm_task_create','{assignee,title,due_in_days}','{priority}','medium',false,'محاولة واحدة','rule:entity','registered','المرحلة الرابعة'),
  ('reminder','إرسال تذكير',false,'notifications','_notify','{recipients,title}','{}','low',false,'كما الإشعار','rule:entity:day','registered','يُبنى على notify_internal مع نافذة تكرار'),
  ('escalate','تصعيد للمسؤول الأعلى',false,'notifications','_notify + هيكل الأدوار','{level}','{}','medium',false,'كما الإشعار','rule:entity:level','registered',null),
  ('request_review','إنشاء طلب مراجعة أو اعتماد',false,'adm_requests row','adm_request_submit','{form,handler}','{}','medium',true,'محاولة واحدة','rule:entity','registered',null),

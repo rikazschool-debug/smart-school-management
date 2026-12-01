@@ -15,7 +15,7 @@ def rpc(who, fn, a):
     return r.json() if r.text.strip() else None
 S = F["S"]; uid = lambda w: F["users"][w]["id"]
 def form(fid, handler):
-    return rpc("pr", "adm_save_form", {"_id": fid, "_school": S, "_d": {"name": "نموذج تصدير", "description": "", "purpose": "", "handler_user": handler, "audience": ["teacher", "vice_principal"], "allow_files": False, "fields": [{"label": "التفاصيل", "type": "text", "required": False, "options": []}]}})
+    return rpc("pr", "adm_save_form", {"_id": fid, "_school": S, "_d": {"name": "نموذج تصدير", "description": "", "purpose": "", "handler_user": handler, "audience": ["teacher", "vice_principal"], "allow_files": False, "fields": [{"label": "ال��فاصيل", "type": "text", "required": False, "options": []}]}})
 f1 = form(None, uid("t1")); f1 = f1 if isinstance(f1, str) else f1.get("id", f1)
 rpc("pr", "adm_set_form_status", {"_id": f1, "_status": "active"})
 def submit(who, fid, n):
