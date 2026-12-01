@@ -212,7 +212,7 @@ begin
   select school_id into _school from teachers where id=_teacher;
   if _date is null or _date > (now() at time zone 'Asia/Riyadh')::date then raise exception 'تاريخ الزيارة غير صالح'; end if;
   for k in select jsonb_object_keys(coalesce(_scores,'{}')) loop
-    if not k = any(_cv_codes()) then raise exception 'بند غير ��عروف'; end if;
+    if not k = any(_cv_codes()) then raise exception 'بند غير معروف'; end if;
     s := (_scores->>k)::int; if s < 1 or s > 5 then raise exception 'الدرجة من 1 إلى 5'; end if;
   end loop;
   if _submit and (select count(*) from jsonb_object_keys(coalesce(_scores,'{}'))) < 24 then raise exception 'أكمل تقييم جميع البنود قبل الإرسال'; end if;

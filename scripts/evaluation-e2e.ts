@@ -142,7 +142,7 @@ try {
   check("21 approved visit corrected only with a reason; new version, old scores kept", !!nr.error && !cr.error && vrow.version === 2 && vrow.scores.c1 === 5 && evs[0]?.details?.old_scores?.c1 === 3, [nr.data, cr.error, vrow]);
   const plan = await pr.c.rpc("cv_plan", { _id: vid, _plan: "خطة تحسين", _follow: "2026-10-01", _subject: "رياضيات", _section: "أ", _type: "مجدولة" });
   const ff = (await pr.c.rpc("ev_teacher_file", { _teacher: te1.id })).data as any;
-  check("22 teacher file shows visit record with plan and follow-up", !plan.error && ff.visits.length === 1 && ff.visits[0].plan === "خ��ة تحسين" && ff.visits[0].version === 2, ff?.visits);
+  check("22 teacher file shows visit record with plan and follow-up", !plan.error && ff.visits.length === 1 && ff.visits[0].plan === "خطة تحسين" && ff.visits[0].version === 2, ff?.visits);
 
   // ---- summaries & platform grant ----
   const so = (await owner.c.rpc("ev_summary", { _org: org, _school: null, _month: month })).data as any;

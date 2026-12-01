@@ -271,7 +271,7 @@ $post_school = $_POST['school'] ?? '';
                 </option>
               <?php endforeach; ?>
             </select>
-            <div id="school-error" class="invalid-feedback">يرجى اختيار المدرسة.</div>
+            <div id="school-error" class="invalid-feedback">يرجى اختيار الم��رسة.</div>
           </div>
           <div class="col-md-6">
             <label class="form-label fw-bold">البريد الإلكتروني</label>

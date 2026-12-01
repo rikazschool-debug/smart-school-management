@@ -198,7 +198,7 @@ begin
 create or replace function private._sv_spec_ok(_spec jsonb) returns void language plpgsql immutable as $$
 declare f jsonb; keys text[] := '{}';
 begin
-  if jsonb_typeof(_spec->'sections') is distinct from 'array' or jsonb_array_length(_spec->'sections')=0 then raise exception 'النموذج ��حت��ج قسمًا واحدًا على الأقل'; end if;
+  if jsonb_typeof(_spec->'sections') is distinct from 'array' or jsonb_array_length(_spec->'sections')=0 then raise exception 'النموذج يحتاج قسمًا واحدًا على الأقل'; end if;
   for f in select x from jsonb_array_elements(_spec->'sections') s, jsonb_array_elements(s->'fields') x loop
     if coalesce(f->>'key','')='' or coalesce(f->>'label','')='' then raise exception 'كل حقل يحتاج مفتاحًا وتسمية'; end if;
     if f->>'key' = any(keys) then raise exception 'مفتاح حقل مكرر: %', f->>'key'; end if; keys := keys || (f->>'key');
@@ -350,7 +350,7 @@ begin
   if _kind='read' and not exists(select 1 from sv_assignments where id=_asg and school_id=_school) then raise exception 'تفويض القراءة يحتاج إسنادًا محددًا من الفرع نفسه'; end if;
   if _rec is not null and not exists(select 1 from sv_records where id=_rec and school_id=_school) then raise exception 'السجل خارج الفرع'; end if;
   if _rec is not null and exists(select 1 from sv_records where id=_rec and (author_id=_who or handled_by=_who)) then raise exception 'لا يعتمد المفوَّض عملًا كتبه'; end if;
-  if _st is null or _en is null or _en<=_st or _en<=now() then raise exception 'حدّد مدة صحيحة لم تنتهِ'; end if;
+  if _st is null or _en is null or _en<=_st or _en<=now() then raise exception 'حدّد مدة صحيحة لم ت��ته��'; end if;
   if length(_why)<3 then raise exception 'سبب التفويض مطلوب'; end if;
   insert into sv_delegations(org_id, school_id, delegate_id, kind, form_key, record_id, assignment_id, starts_at, ends_at, reason, granted_by)
   values (_org, _school, _who, _kind, _form, _rec, _asg, _st, _en, _why, auth.uid()) returning id into _id;

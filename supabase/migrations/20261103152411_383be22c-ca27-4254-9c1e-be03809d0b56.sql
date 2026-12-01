@@ -103,7 +103,7 @@ begin
     i := i + 1;
     q := nullif(l->>'qty','')::numeric; up := nullif(l->>'unit_price','')::numeric; cat := nullif(l->>'category_id','')::uuid;
     if length(btrim(coalesce(l->>'description',''))) < 2 or not _pc_safe(l->>'description') then raise exception 'وصف البند % مطلوب', i; end if;
-    if q is null or q <= 0 or q <> round(q,2) then raise exception 'كمية البند % غير صالحة', i; end if;
+    if q is null or q <= 0 or q <> round(q,2) then raise exception 'كمية البند % ��ير صالحة', i; end if;
     if up is not null and (up < 0 or up <> round(up,2)) then raise exception 'سعر البند % غير صالح', i; end if;
     if cat is not null and not exists(select 1 from pc_categories where id=cat and org_id=_org and archived_at is null) then raise exception 'تصنيف البند % غير صالح', i; end if;
     insert into pc_need_lines(request_id, ord, description, qty, unit_price, category_id) values (rid, i, btrim(l->>'description'), q, up, cat);
@@ -278,7 +278,7 @@ begin
   end loop;
   select * into pr from pc_requests where id=e.purchase_request_id;
   if pr.kind = 'need' then
-    if pr.status <> 'in_progress' or pr.assigned_to is distinct from e.created_by then raise exception 'طلب الاحتياج ليس مسندًا إليك أو ليس قيد التنفيذ'; end if;
+    if pr.status <> 'in_progress' or pr.assigned_to is distinct from e.created_by then raise exception 'طلب الاحتياج ليس مسندًا إليك أ�� ليس قيد التنفيذ'; end if;
     for nl in select n.* from pc_need_lines n where n.request_id=pr.id loop
       if _pc_need_used(nl.id, false) > nl.qty then raise exception 'الكمية لبند «%» تتجاوز المتبقي', nl.description; end if;
     end loop;

@@ -86,7 +86,7 @@ returns table(user_id uuid, full_name text, school_id uuid, school_name text, ro
 language plpgsql stable security definer set search_path=public as $$
 declare org uuid := school_org(_school); begin
   if _school is null or not _adm_can_organize(_school) then raise exception 'اختيار المدعوين لمنظمي الاجتماعات فقط'; end if;
-  if coalesce(_scope,'school') = 'org' and not is_org_owner(org) then raise exception '��لا��تماع بين الفروع لمالك المؤسسة فقط'; end if;
+  if coalesce(_scope,'school') = 'org' and not is_org_owner(org) then raise exception 'الاجتماع بين الفروع لمالك المؤسسة فقط'; end if;
   return query
   with ms as (
     select m.user_id, m.school_id, m.role::text r from memberships m join schools s on s.id=m.school_id

@@ -252,7 +252,7 @@ declare c record; m record; begin
   if c.status='archived' then return 'المحادثة مؤرشفة؛ الإرسال متوقف'; end if;
   if c.expires_at is not null and c.expires_at < current_date then return 'انتهت مدة هذه المجموعة'; end if;
   if c.kind='group' and c.post_policy='moderators' and m.role not in ('owner','moderator') then return 'النشر في هذه المجموعة للمشرفين فقط'; end if;
-  if c.kind='family' and not _family_ok(c.student_id, c.guardian_id, c.staff_user_id, c.staff_kind) then return 'انتهت العلاقة التعليمية أو الأس��ية التي قامت عليها المحادثة؛ متاحة للقراءة فقط'; end if;
+  if c.kind='family' and not _family_ok(c.student_id, c.guardian_id, c.staff_user_id, c.staff_kind) then return 'انتهت العلاقة التعليمية أو الأسرية التي قامت عليها المحادثة؛ متاحة للقراءة فقط'; end if;
   if c.kind='direct' then
     if not coalesce((select staff_direct_enabled from comm_settings where school_id=c.school_id), true) and not can_manage_school(c.school_id) then return 'أوقفت الإدارة الرسائل الخاصة بين الموظفين؛ مجموعات العمل متاحة'; end if;
     if exists(select 1 from conversation_members o where o.conversation_id=_conv and o.left_at is null and not _eligible_staff(c.org_id, c.school_id, o.user_id)) then return 'الطرف الآخر لم يعد عضوًا ساريًا في المدرسة'; end if;
@@ -375,7 +375,7 @@ declare m record; win int; is_mod boolean; begin
   if m.deleted_at is not null then return; end if;
   is_mod := exists(select 1 from conversation_members x join conversations c on c.id=x.conversation_id where x.conversation_id=m.conversation_id and x.user_id=auth.uid() and x.left_at is null and x.role in ('owner','moderator') and c.kind='group');
   win := coalesce((select edit_window_minutes from comm_settings where school_id=m.school_id), 15);
-  if not ((m.sender_id=auth.uid() and m.created_at >= now() - make_interval(mins => win)) or is_mod) then raise exception 'لا يمكنك حذف هذه الرسالة (مهلة الحذف % دقيقة لصاحبها، أو مشرف المجموعة)', win; end if;
+  if not ((m.sender_id=auth.uid() and m.created_at >= now() - make_interval(mins => win)) or is_mod) then raise exception 'لا يمكنك حذف هذه الرسالة (مهلة الحذف % دقيقة ��صاحبها، أو مشرف المجموعة)', win; end if;
   insert into message_revisions(message_id, body, action, actor) values (_id, m.body, 'delete', auth.uid());
   update messages set body='', deleted_at=now(), deleted_by=auth.uid() where id=_id;
   if is_mod and m.sender_id<>auth.uid() then

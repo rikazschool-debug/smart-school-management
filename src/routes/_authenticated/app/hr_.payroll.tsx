@@ -37,7 +37,7 @@ export const Route = createFileRoute("/_authenticated/app/hr_/payroll")({
     if (typeof s["r"] === "string") o.r = s["r"] as string;
     return o;
   },
-  head: () => ({ meta: [{ title: "الرواتب والسلف — الموارد البشرية — ركاز" }, { name: "description", content: "مسير الرواتب: الموارد البشرية تعدّ، المالية تراجع، الإدارة العامة تعتمد؛ مع القرارات والسلف والعهد." }, { property: "og:title", content: "الرواتب والسلف — ركاز" }, { property: "og:description", content: "مسير الرواتب والقرارات و��لسلف في ركاز." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "الرواتب والسلف — الموارد البشرية — ركاز" }, { name: "description", content: "مسير الرواتب: الموارد البشرية تعدّ، المالية تراجع، الإدارة العامة تعتمد؛ مع القرارات والسلف والعهد." }, { property: "og:title", content: "الرواتب والسلف — ركاز" }, { property: "og:description", content: "مسير الرواتب والقرارات والسلف في ركاز." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Page,
 });
 

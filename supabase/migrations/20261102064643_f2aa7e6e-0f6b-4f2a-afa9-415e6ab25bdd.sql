@@ -198,7 +198,7 @@ create or replace function public.gb_approve_plan(_id uuid) returns void languag
 declare p grade_plans; sw numeric; n int;
 begin
   select * into p from grade_plans where id=_id; if not found then raise exception 'الخطة غير موجودة'; end if;
-  if not public._gb_admin(p.school_id) then raise exception 'الاعتماد لمدير المدرسة أو الوك��ل فقط'; end if;
+  if not public._gb_admin(p.school_id) then raise exception 'الاعتماد لمدير المدرسة أو الوكيل فقط'; end if;
   if p.status <> 'draft' then raise exception 'الخطة ليست مسودة'; end if;
   select count(*), coalesce(sum(weight),0) into n, sw from grade_plan_items where plan_id=_id;
   if n = 0 then raise exception 'أضف بندًا واحدًا على الأقل'; end if;

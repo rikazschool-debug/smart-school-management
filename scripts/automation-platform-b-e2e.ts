@@ -87,7 +87,7 @@ try {
   const SECE = must(await owner.c.from("sections").insert({ school_id: S1, grade_id: GE, year_id: Y, term_id: TE, name: "بلا رسوم", capacity: 40 }).select("id").single(), "secE")!.id;
   F["E"] = await stu(S1, "طالب E"); must(await enrol(S1, F["E"]!, SECE, Y), "enrE");
   for (const k of ["A", "B", "C", "D", "G"]) { F[k] = await stu(S1, "طالب " + k); must(await enrol(S1, F[k]!, A1.sec, Y, "ended"), "enr"); must(await enrol(S1, F[k]!, A1.sec2, Y), "enr2"); }
-  F["F"] = await stu(S2, "طالب F"); must(await enrol(S2, F["F"]!, A2.sec, Y2, "ended"), "enrF"); must(await enrol(S2, F["F"]!, A2.sec2, Y2), "enrF2");
+  F["F"] = await stu(S2, "��الب F"); must(await enrol(S2, F["F"]!, A2.sec, Y2, "ended"), "enrF"); must(await enrol(S2, F["F"]!, A2.sec2, Y2), "enrF2");
   // H: last year's debt carried into this year
   F["H"] = await stu(S1, "طالب H");
   must(await enrol(S1, F["H"]!, SEC0, Y0, "ended"), "enrH0a"); const e0 = must(await enrol(S1, F["H"]!, SEC0b, Y0), "enrH0") as any;
