@@ -57,7 +57,7 @@ try {
   must(await oc.rpc("perm_override_set", { _org: org, _user: users.pr, _section: "people_identity", _action: "edit", _effect: "deny", _scope: null, _reason: "تجربة المنع" }));
   check("11 deny wins over the principal's base rule", !!(await PR.rpc("teacher_nid_save", { _teacher: t1, _nid: nid(8) })).error);
 
-  // --- teacher ��� HR conflicts keep the link
+  // --- teacher ↔ HR conflicts keep the link
   const hrT = must(await admin.from("hr_employees").insert({ org_id: org, employee_no: "T" + sfx, full_name: "معلم الهوية", user_id: users.t1, national_id: nid(5), phone: "966501" + sfx.slice(0, 3) + "001", status: "active" }).select("id").single())!.id;
   must(await admin.from("hr_assignments").insert({ org_id: org, employee_id: hrT, school_id: S, start_date: "2026-01-01" }));
   let s = new Map((must(await oc.rpc("teacher_id_status", { _school: S })) as any[]).map((x) => [x.teacher_id, x]));

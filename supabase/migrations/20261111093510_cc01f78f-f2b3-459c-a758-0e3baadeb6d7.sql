@@ -64,7 +64,7 @@ begin
           select n, count(*) k from (
             select distinct on (m.conversation_id) trim(regexp_replace(substring(m.body from 'فريق[^*]*\*([^*]+)\*'), '[^[:alnum:][:space:]]', '', 'g')) n
             from wa_messages m join wa_conversations c on c.id=m.conversation_id
-            where c.org_id=o and c.wati_team_ids = array[e->>'code'] and m.body like '%تحويل محادثتك إلى فريق%'
+            where c.org_id=o and c.wati_team_ids = array[e->>'code'] and m.body like '%تحويل محادثتك ��لى فريق%'
             order by m.conversation_id, m.created_at desc) q where coalesce(n,'')<>'' group by n order by 2 desc limit 3) z))
     order by (e->>'count')::int desc), '[]'::jsonb) into tms
     from jsonb_array_elements(b->'teams') e left join wa_team_links l on l.org_id=o and l.wati_id=e->>'code';

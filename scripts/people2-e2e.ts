@@ -44,7 +44,7 @@ try {
   // ---------- display names: verified link only
   const twinT = await admin.from("teachers").select("display_name").eq("id", TB).single();
   check("same login in two branches shares one display name", twinT.data?.display_name === "سلمان الحربي", twinT.data);
-  const g2 = await admin.from("guardians").insert({ school_id: A, full_name: "فيصل خالد العنزي", national_id: "1200000009" }).select("id, display_name").single();
+  const g2 = await admin.from("guardians").insert({ school_id: A, full_name: "فيصل خالد العنز��", national_id: "1200000009" }).select("id, display_name").single();
   const e2 = await admin.from("hr_employees").insert({ org_id: org, employee_no: "Z9", full_name: "فيصل خالد العنزي", national_id: "1200000009" }).select("display_name");
   check("same ID number without verified link → stopped for review (no merge)", String(e2.error?.message).includes("تعارض يحتاج مراجعة"), e2);
   const e3 = await admin.from("hr_employees").insert({ org_id: org, employee_no: "Z9", full_name: "فيصل خالد العنزي", national_id: "1200000009", display_name: "فيصل العنزي (موظف)" }).select("id, display_name").single();

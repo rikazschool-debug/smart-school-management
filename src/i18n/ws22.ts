@@ -543,7 +543,7 @@ const ar: Record<string, string> = {
   "ws22.pc.expense.51": "طلب شراء مسبق معتمد",
   "ws22.pc.expense.52": " (إلزامي فوق {threshold})",
   "ws22.pc.expense.53": " (اختياري)",
-  "ws22.pc.expense.54": "المصروف فوق {threshold} يحتاج طلب شراء مسبق معتمد.",
+  "ws22.pc.expense.54": "المصروف فوق {threshold} يحتاج ط��ب شراء مسبق معتمد.",
   "ws22.pc.expense.55": "مرفق الفاتورة اخ��ياري؛ يمكنك رفعه بعد الحفظ من قسم المرفقات.",
   "ws22.pc.expense.56": "مبلغ الاسترداد",
   "ws22.pc.expense.57": "السبب",
