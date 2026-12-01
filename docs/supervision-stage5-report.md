@@ -59,7 +59,7 @@
 
 ## Batch 4: الملف المهني — implemented and tested on the test DB
 - Tables sv5_portfolio (reference to the source + frozen summary title/date/description only; year/term derived from academic_years/terms; domain; teacher reflection; proposed/returned/verified/withdrawn) and sv5_portfolio_log (append-only). RPC-only sv5_pf_*.
-- Sources: approved supervision records, present attendance in scheduled PD sessions, approved development plans, done improvement actions owned by the teacher. No files or internal notes are copied; «فتح ��لم��در» shows only when the caller passes the source's own read rule.
+- Sources: approved supervision records, present attendance in scheduled PD sessions, approved development plans, done improvement actions owned by the teacher. No files or internal notes are copied; «فتح المصدر» shows only when the caller passes the source's own read rule.
 - Only the teacher proposes, edits or withdraws; verification/return (with reason) by owner, branch principal or a supervisor whose live assignment covers the teacher — never the teacher. Verified items are immutable; withdrawing frees the source again. Stale revisions refused.
 - UI: «الموارد والتقارير ← الملف المهني», grouped by year → term → domain, filters, queue «بانتظار تحققك», per-item log, Excel/PDF/print with the note that item counts do not indicate quality.
 

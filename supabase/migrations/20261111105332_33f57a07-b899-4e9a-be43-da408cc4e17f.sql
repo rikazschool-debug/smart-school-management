@@ -8,7 +8,7 @@ select jsonb_set(b,'{sections}', (select jsonb_agg(case
  when s->>'key'='people' then jsonb_set(s,'{label}',to_jsonb('الوسوم وبطاقات الأشخاص والملاحظات'::text))
  when s->>'key'='school_schedule' then s||jsonb_build_object('children',jsonb_build_array('عرض الجدول المنشور لكل المدرسة — قابل للتفويض','إعدادات الجدول والتوليد وتعديل المسودة والنشر — للمالك ومدير المدرسة فقط'))
  when s->>'key'='bt_schedule' then s||jsonb_build_object('locked_reason','عرض حسب نطاق الدور الأساسي؛ لا يُمنح من قالب، ويمكن إيقافه للموظف.')
- when s->>'key' like 'bt\_%' then s||jsonb_build_object('locked_reason','مرتبط بالدور الأساسي وتكليفاته؛ لا ي��منح من قالب، ويمكن إيقافه للموظف.')
+ when s->>'key' like 'bt\_%' then s||jsonb_build_object('locked_reason','مرتبط بالدور الأساسي وتكليفاته؛ لا يُمنح من قالب، ويمكن إيقافه للموظف.')
  else s end order by o) from jsonb_array_elements(b->'sections') with ordinality t(s,o))||jsonb_build_array(
  jsonb_build_object('key','academic_setup_info','label','الإعداد الأكاديمي','parent','school_admin','actions','[]'::jsonb,'scopes','[]'::jsonb,'locked_reason','الإدارة للمالك ومدير المدرسة؛ ليست صلاحية قابلة للتفويض حاليًا.','children',jsonb_build_array('السنوات والفصول الدراسية','المراحل والصفوف','الشعب','الأقسام والمواد','نطاق الوكلاء والمشرفين')),
  jsonb_build_object('key','course_assignments_info','label','المقررات والتكليفات','parent','school_admin','actions','[]'::jsonb,'scopes','[]'::jsonb,'locked_reason','الإدارة والاعتماد للمالك ومدير المدرسة؛ العرض وطلبات التكليف حسب الدور والنطاق الحالي.','children',jsonb_build_array('المقررات','تكليفات المعلمين','طلب التكليف','اعتماد التكليف وإنهاؤه')),

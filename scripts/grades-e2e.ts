@@ -168,7 +168,7 @@ try {
   check("principal cannot approve before dept review", !!earlyApprove.error);
   await dh.c.rpc("gb_review", { _gb: G, _accept: false, _reason: "راجع درجة تركي" });
   const st1 = (await te.c.from("gradebooks").select("status, return_reason").eq("id", G).single()).data;
-  check("returned to teacher with reason", st1?.status === "returned" && st1?.return_reason === "راجع درجة تركي", st1);
+  check("returned to teacher with reason", st1?.status === "returned" && st1?.return_reason === "را��ع درجة تركي", st1);
   await te.c.rpc("gb_set_entries", { _gb: G, _rows: [{ student_id: s3.id, item_id: iExam, status: "score", score: 85 }] });
   await te.c.rpc("gb_submit", { _gb: G });
   const rev = await dh.c.rpc("gb_review", { _gb: G, _accept: true, _reason: null });

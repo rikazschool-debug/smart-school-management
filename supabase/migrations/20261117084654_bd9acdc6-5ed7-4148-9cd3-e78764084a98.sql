@@ -12,7 +12,7 @@ declare a sv5_measures; b sv5_measures; why text[]:='{}'; warn text[]:='{}'; sa 
  select count(*) filter (where status='present'), avg(score) filter (where status='present') into pa, ma from private._sv5_scores(a.id);
  select count(*) filter (where status='present'), avg(score) filter (where status='present') into pb, mb from private._sv5_scores(b.id);
  select count(*), avg(y.score-x.score) into paired, pdiff from private._sv5_scores(a.id) x join private._sv5_scores(b.id) y on y.student_id=x.student_id where x.status='present' and y.status='present';
- if pa=0 or pb=0 then why:=array_append(why,'لا توجد نتائج حاضرة في أحد المقياسين'::text); end if;
+ if pa=0 or pb=0 then why:=array_append(why,'لا توجد نتائج حا��رة في أحد المقياسين'::text); end if;
  if pa>0 and pb>0 and abs(pa-pb)::numeric/greatest(pa,pb)>0.2 then warn:=array_append(warn,format('عدد المشاركين مختلف بوضوح (%s مقابل %s)',pa,pb)); end if;
  if pa>0 and pb>0 and paired::numeric/least(pa,pb)<0.5 then warn:=array_append(warn,format('الطلاب المشتركون في القياسين قليلون (%s)',paired)); end if;
  if pa<30 or pb<30 then warn:=array_append(warn,'عينة صغيرة (أقل من 30)؛ الفروق قد تكون عرضية'::text); end if;

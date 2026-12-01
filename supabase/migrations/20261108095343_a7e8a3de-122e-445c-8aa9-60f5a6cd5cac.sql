@@ -305,7 +305,7 @@ declare outp jsonb := '[]'; e jsonb; k text; fid text; ids text[] := '{}'; roles
     opts := null;
     if k in ('select','multi') then
       if jsonb_typeof(e->'options') <> 'array' or jsonb_array_length(e->'options') < 1 or jsonb_array_length(e->'options') > 50 then
-        raise exception 'أضف خيا��ًا واحدًا على الأقل في «%»', lbl; end if;
+        raise exception 'أضف خيارًا واحدًا على الأقل في «%»', lbl; end if;
       opts := '[]';
       for o in select jsonb_array_elements_text(e->'options') loop
         o := _evt_clean(o, 120, 'الخيار');
@@ -503,7 +503,7 @@ declare i evt_items; sid uuid; nsid uuid; kind text; t text; s jsonb; keep uuid[
   if auth.uid() is null then raise exception 'سجّل الدخول أولًا' using errcode='42501'; end if;
   if nullif(_p->>'id','') is not null then
     select * into i from evt_items where id=(_p->>'id')::uuid for update;
-    if i.id is null or not _evt_ok(i.id, 'edit') then raise exception 'لي��ت لديك صلاحية تعديل هذه الفعالية' using errcode='42501'; end if;
+    if i.id is null or not _evt_ok(i.id, 'edit') then raise exception 'ليست لديك صلاحية تعديل هذه الفعالية' using errcode='42501'; end if;
     if i.rev <> coalesce((_p->>'rev')::int, -1) then raise exception 'تغيّرت الفعالية من شخص آخر؛ حدّث الصفحة ثم أعد المحاولة'; end if;
     if i.status in ('cancelled','archived','completed') then raise exception 'لا يمكن تعديل فعالية ملغاة أو مكتملة أو مؤرشفة'; end if;
     kind := i.kind; sid := i.school_id;

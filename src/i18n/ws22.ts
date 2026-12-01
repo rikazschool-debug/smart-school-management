@@ -584,7 +584,7 @@ const ar: Record<string, string> = {
   "ws22.pc.expense.92": "بانتظار التأكيد",
   "ws22.pc.expense.93": "إرفاق سند الاسترداد",
   "ws22.pc.expense.94": "تأكيد الاستلام",
-  "ws22.pc.expense.95": "تأكد الاسترداد و��ُضيف للرصيد",
+  "ws22.pc.expense.95": "تأكد الاسترداد وأُضيف للرصيد",
   "ws22.pc.expense.96": "نموذج الإصدار {version}",
   "ws22.pc.expense.97": "ملف",
   "ws22.pc.expense.98": "مرتبط بطلب شراء مسبق",

@@ -29,7 +29,7 @@ create or replace function public.support_route_candidates(_school uuid, _dept u
 returns table(user_id uuid, name text, role text, school_name text, dept_name text)
 language plpgsql stable security definer set search_path to 'public' as $$
 begin
-  if not _support_route_ok(_school, _ticket) then raise exception 'غير مصرح'; end if;
+  if not _support_route_ok(_school, _ticket) then raise exception 'غير م��رح'; end if;
   if _dept is not null and not exists(select 1 from departments d where d.id=_dept and d.school_id=_school) then raise exception 'القسم لا يتبع هذا الفرع'; end if;
   return query
     select distinct on (m.user_id) m.user_id, coalesce(p.full_name,'—')::text, m.role::text, s.name::text, dd.name::text

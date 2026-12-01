@@ -179,7 +179,7 @@ create or replace function public.perm_override_set(_org uuid, _user uuid, _sect
 language plpgsql security definer set search_path=public as $$
 declare prev jsonb;
 begin
-  if not is_org_owner(_org) then raise exception 'إدارة الصلاحيات لمالك المؤسسة' using errcode='42501'; end if;
+  if not is_org_owner(_org) then raise exception 'إدارة الص��احيات لمالك المؤسسة' using errcode='42501'; end if;
   if _user = auth.uid() then raise exception 'لا يمكن تعديل صلاحياتك بنفسك'; end if;
   if _perm_owner(_user,_org) then raise exception 'مالك المؤسسة يملك جميع الصلاحيات ولا تُقيَّد صلاحياته'; end if;
   if not _perm_staff(_org,_user) then raise exception 'حسابات الطلاب وأولياء الأمور لا تُمنح صلاحيات إدارية'; end if;
@@ -214,7 +214,7 @@ insert into public.perm_roles(key,name,description,base_role) values
  ('base_student_affairs','شؤون الطلاب','اعتماد الحضور (حسب سياسة المدرسة) وتشغيل البوابة','student_affairs'),
  ('base_security','أمن واستقبال','تشغيل البوابة ومسح البطاقات','security'),
  ('base_gate','البوابة والاستلام','تشغيل البوابة والاستلام والنداء دون مسح البطاقات',null),
- ('base_counselor','مرشد طلابي','متابعة المواظبة والسجل��ت','counselor')
+ ('base_counselor','مرشد طلابي','متابعة المواظبة والسجلات','counselor')
 on conflict (key) where org_id is null do nothing;
 insert into public.perm_role_grants(role_id,section,action,scope)
 select r.id,g.sec,g.a,'branch' from public.perm_roles r join (values
