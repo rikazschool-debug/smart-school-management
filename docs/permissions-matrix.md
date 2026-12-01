@@ -103,7 +103,7 @@ Protections: the last active owner cannot be deactivated or demoted; ownership c
 | Branch comparison | yes | no | no | no | no | no | no | no |
 
 - الحضور (جولة الإغلاق): الأمن والمرشد والمعتمدون يرون اسم الطالب وشعبته في سجلات الحضور اليومية لمدرستهم فقط (att_day_rows) دون باقي ملف الطالب. وصول المستلم يتطلب تأكيد الموظف للهوية؛ 3 محاولات غير مطابقة توقف التفويض. سياسة الحضور لا تُقرأ مباشرة من المتصفح.
-- الحسابات التلقائية (دور ثابت لكل سجل): الطالب وولي الأمر ينشئهما مدير الطلاب (مالك/مدير/وكيل/شؤون طلاب)، والمعلم ينشئه المالك/المدير. الطالب: رقم الهوية + كلمة مرور أولية تُعرض مرة واحدة ويلزم تغييرها قبل أي وصول. المعلم وولي الأمر: الجوال + رمز واتساب، ولا وصول قبل أول دخول. الحسابات الموجودة تُربط دون تغيير كلمة المرور أو الأدوار. ولي الأمر حساب واحد لكل أبنائه (مطابقة بالجوال/الهوية فقط). حالة الحساب يراها من ينشئه فقط.
+- الحسابات التلقائية (دور ثابت لكل سجل): الطالب وولي الأمر ينشئهما مدير الطلاب (مالك/مدير/وكيل/شؤون طلاب)، والمعلم ينشئه المالك/المدير. الطالب: رقم الهوية + كلمة مرور أولية تُعرض مرة واحدة ويلزم تغييرها قبل أي وصول. المعلم وولي الأمر: الجوال + رمز واتساب، ولا وصول قبل أول دخول. الحسابات الموجودة تُربط دون تغيير كل��ة المرور أو الأدوار. ولي الأمر حساب واحد لكل أبنائه (مطابقة بالجوال/الهوية فقط). حالة الحساب يراها من ينشئه فقط.
 
 ## Grades & results (archived)
 Since the homework/tests simplification, term gradebooks are a read-only administrative archive for principal / vice principal / org owner. All gb_* write actions (plans, periods, entry, review, approve, publish, reopen, exceptions, corrections) are revoked for every role. The table below describes the archived flow only.
@@ -554,7 +554,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 | المعلم | فصوله المسندة | كما كان | يرسل |
 | المدير/المالك | يفتحها من الفصول ويديرها | كما كان | — |
 
-| ملفات الموظفين — طباعة (فردي/جماعي) | المالك؛ مدير إدارة الموارد البشرية (المؤسسة)؛ غيرهم بمن�� صريح بنطاق الفرع — يُشترط العرض أيضًا |
+| ملفات الموظفين — طباعة (فردي/جماعي) | المالك؛ مدير إدارة الموارد البشرية (ال��ؤسسة)؛ غيرهم بمنح صريح بنطاق الفرع — يُشترط العرض أيضًا |
 
 - Sign-in entries (Nov 10 2026): student entry = students only (ID + C-Smart, no password step); guardian entry = guardian accounts only; admin & staff entry = staff accounts only. Enforced on the server.
 
@@ -758,7 +758,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 
 - prompt-507: تغيير لون خلفية الصفحات المدرسية في الوضع الفاتح فقط؛ الأدوار والصلاحيات بلا تغيير.
 
-- لوحة المدرسة — غياب الكادر (prompt-509): dash_staff_absence لمن يدير المدرسة (can_manage_school: المالك، المدير، الوكيل) أو لديه عرض حضور الموارد البشرية للفرع؛ يعرض الاسم والفئة والحالة ��قط. تسجيل الغياب وتعيين البديل يبقى عبر record_absence/assign_substitute.
+- لوحة المدرسة — غياب الكادر (prompt-509): dash_staff_absence لمن يدير المدرسة (can_manage_school: المالك، المدير، الوكيل) أو لديه عرض حضور الموارد البشرية للفرع؛ يعرض الاسم والفئة والحالة فقط. تسجيل الغياب وتعيين البديل يبقى عبر record_absence/assign_substitute.
 
 2026-11-24 release review: menu labels and navigation order do not grant database access. `seesStaffDirectory` stays limited to organization owner/principal, with explicit vice-principal and teacher denial assertions. The updated label test covers every existing role without widening any server permission.
 
@@ -871,5 +871,5 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 | العملية | الحدود |
 |---|---|
 | تنظيف مجموعات اختبار السحابة | سبعة مصادر ثابتة البصمة تخص السحابة فقط، خارج ترحيلات VPS؛ لا تنفيذ حذف في QA، ولا اختراع سجل سحابي مفقود |
-| اختيار سنة المقرر متعدد الشعب | خيارات المدرسة المقروءة بالصلاحيات الحالية فقط؛ لا اعتماد تلقائي لسنة قيد التجهيز، ولا تغيير لعام المدرسة الحالي |
-| هوية HR في my_profile | هوية صاحب الجلسة نفسه من الملف ا��نشط عند غياب هويته السابقة؛ لا تعديل بيانات، ولا تنفيذ للزائر؛ الترحيلة البديلة لا تُطبق مرتين |
+| اختيار سنة المقرر متعدد الشعب | خيارات المدرسة المقروءة بالصلاحيات الحالية فقط؛ لا اعتماد تلقائي لسنة قيد التجهيز، ولا ��غي��ر لعام المدرسة الحالي |
+| هوية HR في my_profile | هوية صاحب الجلسة نفسه من الملف النشط عند غياب هويته السابقة؛ لا تعديل بيانات، ولا تنفيذ للزائر؛ الترحيلة البديلة لا تُطبق مرتين |

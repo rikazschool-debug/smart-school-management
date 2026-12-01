@@ -1,5 +1,5 @@
 /**
- * يغلّف ثابتًا على مس��وى الوحدة يحوي نصوصًا مترجمة: يُعاد حسابه عند كل قراءة فيتبع اللغة الحالية.
+ * يغلّف ثابتًا على مستوى الوحدة يحوي نصوصًا مترجمة: يُعاد حسابه عند كل قراءة فيتبع اللغة الحالية.
  * Wraps a module-level constant that holds translated text so it re-evaluates on each read and follows the current language.
  */
 export function lz<T extends object>(f: () => T): T {

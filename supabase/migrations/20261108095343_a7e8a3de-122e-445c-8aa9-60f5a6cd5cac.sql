@@ -516,7 +516,7 @@ declare i evt_items; sid uuid; nsid uuid; kind text; t text; s jsonb; keep uuid[
   if t is null or length(t) < 3 then raise exception 'اكتب اسمًا واضحًا (3 أحرف على الأقل)'; end if;
   cap := case when coalesce(_p->>'capacity','') ~ '^\d{1,6}$' and (_p->>'capacity')::int > 0 then (_p->>'capacity')::int end;
   if kind = 'course' and cap is not null and i.id is not null and cap < (select count(*) from evt_applications where item_id=i.id and status='accepted') then
-    raise exception 'السعة أقل من عدد المقب��لين الحاليين'; end if;
+    raise exception 'السعة أقل من عدد المقبولين الحاليين'; end if;
   tg := coalesce(_p->'target', '{"all":true}');
   if kind <> 'course' and not (coalesce(tg->>'all','false')='true' or jsonb_array_length(coalesce(tg->'sections','[]')) > 0 or jsonb_array_length(coalesce(tg->'grades','[]')) > 0) then
     raise exception 'حدد الجمهور (كل الطلاب أو صفوف أو شعب)'; end if;

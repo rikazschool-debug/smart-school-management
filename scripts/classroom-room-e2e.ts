@@ -39,7 +39,7 @@ try {
   const gr = (await ins("grades", { school_id: s0, stage_id: st, name: "الأول" })).id;
   const A = (await ins("sections", { school_id: s0, grade_id: gr, year_id: y, name: "أ" })).id;
   const B = (await ins("sections", { school_id: s0, grade_id: gr, year_id: y, name: "ب" })).id;
-  const math = (await ins("subjects", { school_id: s0, name: "ريا��يات" })).id, sci = (await ins("subjects", { school_id: s0, name: "علوم" })).id;
+  const math = (await ins("subjects", { school_id: s0, name: "رياضيات" })).id, sci = (await ins("subjects", { school_id: s0, name: "علوم" })).id;
   const course = async (sec: string, sj: string) => (await ins("courses", { school_id: s0, year_id: y, subject_id: sj, section_id: sec })).id;
   const cAm = await course(A, math), cAs = await course(A, sci), cBm = await course(B, math);
   const tch = async (k: string) => (await ins("teachers", { school_id: s0, full_name: "معلم " + k, user_id: users[k] })).id;

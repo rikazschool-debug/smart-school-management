@@ -73,7 +73,7 @@ try {
 
   // ── own org: owner عبدالرحمن, schools A/B, central HR director زياد ──
   const owner = await user("owner"), hr2 = await user("hr2");
-  const org = (await owner.c.rpc("create_organization", { _org_name: "��ؤسسة ب13", _school_name: "فرع أ" })).data; orgs.push(org);
+  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة ب13", _school_name: "فرع أ" })).data; orgs.push(org);
   await admin.from("profiles").update({ full_name: "عبدالرحمن المالك" }).eq("id", owner.id);
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
   const B = (await admin.from("schools").insert({ org_id: org, name: "فرع ب" }).select("id").single()).data!.id; tr.addSchool(B);

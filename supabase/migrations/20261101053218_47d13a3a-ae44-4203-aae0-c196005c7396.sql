@@ -249,7 +249,7 @@ declare c record; u uuid; n int := 0; begin
   if c.section_id is not null then raise exception 'عضوية مجموعة الفصل تلقائية'; end if;
   if c.status='archived' then raise exception 'المجموعة مؤرشفة'; end if;
   foreach u in array coalesce(_users,'{}') loop
-    if not _eligible_staff(c.org_id, c.school_id, u) then raise exception 'لا يمك�� إضافة مستخدم خارج نطاق المجموعة'; end if;
+    if not _eligible_staff(c.org_id, c.school_id, u) then raise exception 'لا يمكن إضافة مستخدم خارج نطاق المجموعة'; end if;
     if _add_member(_conv, u, 'member', 'manual', case when c.history_policy='full' then '-infinity'::timestamptz else now() end) then
       n := n + 1;
       perform _notify(u, c.school_id, 'group', 'أُضفت إلى مجموعة: ' || c.title, null, _conv_link(_conv), 'grp-add:' || _conv || ':' || u || ':' || extract(epoch from now())::bigint);

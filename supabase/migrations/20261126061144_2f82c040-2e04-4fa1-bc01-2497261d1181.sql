@@ -108,7 +108,7 @@ begin
    and (_entity is not null or i.reg_opens > now()-interval '2 days') and (_schools is null or i.school_id=any(_schools)) and (_entity is null or i.id=_entity) limit _lim;
  elsif _ev='gifted.nomination' then return query
   select n.id, n.school_id, n.status||':'||to_char(td,'IYYY-IW'), jsonb_build_object('days_pending',td-(n.updated_at at time zone 'Asia/Riyadh')::date,'status',n.status,
-    'school',n.school_id,'label','ترش��ح رقم '||n.no,'link','/app/gifted-care?tab=nominations&id='||n.id)
+    'school',n.school_id,'label','ترشيح رقم '||n.no,'link','/app/gifted-care?tab=nominations&id='||n.id)
   from gt_nominations n join schools s on s.id=n.school_id
   where s.org_id=_org and s.is_active and n.status in ('sent','review','needs_info') and n.updated_at < now()-interval '1 day'
    and (_schools is null or n.school_id=any(_schools)) and (_entity is null or n.id=_entity) limit _lim;

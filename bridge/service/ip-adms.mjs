@@ -22,7 +22,7 @@ export function ipPreparation(config,device,now=Date.now()){
  if(!p?.enabled||!device||p.device_id!==device.id||p.serial_no!==device.serial_no||p.device_epoch!==device.epoch||p.site_id!==device.site_id||!Number.isFinite(t)||t>now)return null;
  const expired=Boolean(p.approved_at&&Date.parse(p.expires_at)<=now),closed=p.trial?.closed_at||null;
  return {server_prepared:true,device_id:device.id,server_ip:p.server_ip,server_port:p.server_port,domain_name:false,https:false,transport:'HTTP',record_intake_enabled:ipPilotActive(config,now),expires_at:p.expires_at||null,closed_at:closed,expired,
-  reason_ar:ipPilotActive(config,now)?'تجربة HTTP محدودة المدة مفعلة لهذا الجهاز ومصدره فقط؛ تحقق من آخر اتصال وحركة فعلية.':closed||expired?'أُغلقت تجربة HTTP؛ سجلاتها محفوظة محليًا في قسم التجربة المعزول وإرسال ركاز متوقف.':'مسار IP الرقمي مجهز ومختبر؛ قبول الحركات متوقف حتى الموافقة الصريحة على تجربة HTTP غير المشفرة.',
+  reason_ar:ipPilotActive(config,now)?'تجربة HTTP محدودة المدة مفعلة لهذا الجهاز ومصدره فقط؛ تحقق من آخر اتصال وحركة فعلية.':closed||expired?'أُغلقت تجربة HTTP؛ سجلاتها محفوظة محليًا في قسم التجربة المعزول وإرسال ركاز متوقف.':'مسار IP الرقمي مجهز ومخ��بر؛ قبول الحركات متوقف حتى الموافقة الصريحة على تجربة HTTP غير المشفرة.',
   observed:p.observed_request?{serial_no:p.observed_request.serial_no,push_version:p.observed_request.push_version,transport:'HTTP/1.1',source_ip:p.observed_request.source_ip,last_rejected_at:p.observed_request.last_rejected_at}:null,
   security_ar:'مقيّد بعنوان الخروج المعتمد وSN وربط الموقع ومدة لا تتجاوز ٣٠ دقيقة. غير مشفّر�� لا يمنع انتحال الجهاز ممن يشارك عنوان الخروج نفسه. لا تفتح صلاحية عامة ولا يبدأ تسليم ركاز.'};
 }

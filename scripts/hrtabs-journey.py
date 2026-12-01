@@ -68,7 +68,7 @@ async def main():
         phone = "05" + "".join(random.choice("0123456789") for _ in range(8)); await p.fill("#hr-phone", phone)
         # 6 pay
         await tab(p, 5)
-        check("payment methods list", (await opts(p, "#hp-pay_method"))[1:] == ["تحويل بنكي", "نقداً", "وسيط"])
+        check("payment methods list", (await opts(p, "#hp-pay_method"))[1:] == ["تحويل بنكي", "نقد��ً", "وسيط"])
         check("intermediary fields frozen without «وسيط»", await p.locator("#hp-mid_name").is_disabled() and await p.locator("#hp-mid_iban").is_disabled())
         await p.select_option("#hp-pay_method", "وسيط"); await p.wait_for_timeout(200)
         check("intermediary fields open for «وسيط»", await p.locator("#hp-mid_name").is_enabled() and await p.locator("#hp-mid_id").is_enabled())

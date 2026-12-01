@@ -90,7 +90,7 @@ function rikaz_adm_send( $post_id ) {
 		update_post_meta( $post_id, '_rikaz_status', 'held' );
 		update_post_meta( $post_id, '_rikaz_error', 'طلب سابق لحد التشغيل — محفوظ للمراجعة دون إرسال' ); return;
 	}
-	if ( ! $s['endpoint'] || ! $s['source'] || ! $s['secret'] ) { rikaz_adm_fail( $post_id, 'الإعداد��ت غير مكتملة', false ); return; }
+	if ( ! $s['endpoint'] || ! $s['source'] || ! $s['secret'] ) { rikaz_adm_fail( $post_id, 'الإعدادات غير مكتملة', false ); return; }
 	$lock = 'rikaz_adm_lock_' . $post_id;
 	if ( get_transient( $lock ) ) { return; }
 	set_transient( $lock, 1, 60 );

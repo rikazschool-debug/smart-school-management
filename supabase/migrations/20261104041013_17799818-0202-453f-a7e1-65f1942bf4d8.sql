@@ -48,6 +48,6 @@ begin
     update mt_requests set status='awaiting_assign' where id=rid returning * into r;
     perform _mt_notify_follow(r, case when ex is null then 'طلب جديد ولا يوجد مسؤول صيانة للفرع' else 'طلب جديد بانتظار الإسناد' end, 'new');
   end if;
-  if r.priority='urgent' then perform _mt_notify_follow(r,'طلب عاج��','urgent'); end if;
+  if r.priority='urgent' then perform _mt_notify_follow(r,'طلب عاجل','urgent'); end if;
   return rid;
 end $$;

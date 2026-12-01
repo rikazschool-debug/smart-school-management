@@ -24,7 +24,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
  'يُعرض الإنجاز والأثر منفصلين، ويُطلب سبب التأخر عند التأخر','سجل متابعة'),
 ('support_visit','زيارة الدعم الصفي','ملاحظة وصفية لممارسات التدريس وتقديم تغذية راجعة وتوصيات قابلة للمتابعة','observation',false,
  jsonb_build_object('teacher',true,'ack',true,'create',jsonb_build_array('supervisor'),'approve','principal','autofill',jsonb_build_array('الفرع','المعلم','المشرف'),'sections',jsonb_build_array(
-  jsonb_build_object('title','الموعد','fields',jsonb_build_array(jsonb_build_object('key','scheduled_at','label','الموعد المجدول','type','datetime','required',true),jsonb_build_object('key','actual_at','label','الوقت الفعلي للزيارة','type','datetime','required',true),jsonb_build_object('key','lesson','label','الدرس أو الحصة','type','text','required',true),jsonb_build_object('key','visit_kind','label','نوع الزيار��','type','select','required',true,'options',jsonb_build_array('مجدولة','بطلب المعلم','متابعة')))),
+  jsonb_build_object('title','الموعد','fields',jsonb_build_array(jsonb_build_object('key','scheduled_at','label','الموعد المجدول','type','datetime','required',true),jsonb_build_object('key','actual_at','label','الوقت الفعلي للزيارة','type','datetime','required',true),jsonb_build_object('key','lesson','label','الدرس أو الحصة','type','text','required',true),jsonb_build_object('key','visit_kind','label','نوع الزيارة','type','select','required',true,'options',jsonb_build_array('مجدولة','بطلب المعلم','متابعة')))),
   jsonb_build_object('title','مؤشرات الملاحظة','fields',jsonb_build_array(jsonb_build_object('key','obs','label','المؤشرات','type','indicators','required',true,'levels',(select l from lv),'items',jsonb_build_array(
     jsonb_build_object('code','o1','label','وضوح أهداف الدرس للطلاب'),jsonb_build_object('code','o2','label','تنوع استراتيجيات التدريس'),jsonb_build_object('code','o3','label','إدارة الصف وبيئة التعلم'),
     jsonb_build_object('code','o4','label','التقويم أثناء الدرس'),jsonb_build_object('code','o5','label','مراعاة الفروق الفردية'),jsonb_build_object('code','o6','label','توظيف مصادر التعلم'))))),
@@ -87,7 +87,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
   {"title":"التحليل","fields":[{"key":"findings","label":"النتائج والملاحظات","type":"textarea","required":true},{"key":"actions","label":"الإجراءات المقترحة","type":"textarea"}]}]}',
  '{"create":"المشرف أو المدير","approve":"المدير","view":"المعلمون المعنيون","export":"المدير"}',
  'الداخلي منفصل عن الرسمي ولا تتغير أي درجة','تقرير تحليل'),
-('minutes','محضر الاجتماع أو مجتمع التعلم','توثيق اجتماع وقراراته؛ المحرّر لا يعتمد محضره','minutes',true,
+('minutes','محضر الاجتماع أو مجتمع التعلم','تو��يق اجتماع وقراراته؛ المحرّر لا يعتمد محضره','minutes',true,
  '{"create":["supervisor","principal","dept_head"],"approve":"principal","sections":[
   {"title":"الاجتماع","fields":[{"key":"meeting_kind","label":"نوع الاجتماع","type":"select","required":true,"options":["اجتماع مدرسي","اجتماع إشرافي","مجتمع تعلم","اجتماع المجموعة"],"help":"محاضر المجموعة يعتمدها المالك أو مفوّضه"},{"key":"held_at","label":"وقت الانعقاد","type":"datetime","required":true},{"key":"attendees","label":"الحضور","type":"textarea","required":true}]},
   {"title":"المحضر","fields":[{"key":"items","label":"البنود","type":"textarea","required":true},{"key":"decisions","label":"القرارات","type":"textarea","required":true}]}]}',
@@ -96,7 +96,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
 ('periodic_report','التقرير الإشرافي الدوري','تقرير فترة مبني على السجلات المعتمدة فقط','report',false,
  '{"create":["supervisor"],"approve":"principal","sections":[
   {"title":"الفترة","fields":[{"key":"period_from","label":"من","type":"date","required":true},{"key":"period_to","label":"إلى","type":"date","required":true}]},
-  {"title":"المحتوى","fields":[{"key":"summary","label":"ا��ملخص","type":"textarea","required":true},{"key":"linked","label":"السجلات المعتمدة المرتبطة","type":"list","required":true},{"key":"recommendations","label":"التوصيات","type":"textarea"}]}]}',
+  {"title":"المحتوى","fields":[{"key":"summary","label":"الملخص","type":"textarea","required":true},{"key":"linked","label":"السجلات المعتمدة المرتبطة","type":"list","required":true},{"key":"recommendations","label":"التوصيات","type":"textarea"}]}]}',
  '{"create":"المشرف","approve":"المدير","view":"المالك","export":"المدير والمالك"}',
  'لا يُعدّ الشيء نفسه مرتين','تقرير معتمد'),
 ('bulletin','النشرة التربوية','محتوى توعوي مستقل عن التقرير الدوري','bulletin',false,

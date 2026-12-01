@@ -57,7 +57,7 @@ try {
   check("view-only sees city only", av.address.city === "الرياض" && av.address.masked === true && !("street" in av.address), av);
   check("view-only (branch A) cannot open branch B address", has(await view.c.rpc("hr_address_get", { _emp: EB }), "غير مصرح"));
   check("employee sees own full address", ((await emp.c.rpc("hr_address_get", { _emp: E })).data as any)?.address?.street === "شارع 15");
-  check("employee cannot open colleague address", has(await emp.c.rpc("hr_address_get", { _emp: EB }), "غير مصرح"));
+  check("employee cannot open colleague address", has(await emp.c.rpc("hr_address_get", { _emp: EB }), "غير ��صرح"));
   check("employee cannot change own address", has(await emp.c.rpc("hr_address_save", { _emp: E, _p: { city: "مكة" } }), "غير مصرح"));
   const alog = (await admin.from("hr_events").select("after").eq("entity", "address").eq("entity_id", E)).data!;
   check("address log keeps field names, not values", alog.length === 1 && JSON.stringify(alog).indexOf("النخيل") < 0 && (alog[0].after as any).fields.includes("street"), alog);

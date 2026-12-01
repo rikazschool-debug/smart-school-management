@@ -67,7 +67,7 @@ try {
   check("4 private note: retry doesn't duplicate; the recipient sees it; the owner (not recipient) and the requester don't; requester can't write notes or receive private notes",
     !pn.error && pn.data === pn2.data && bodies(gB).some((b) => b.startsWith("سري")) && !bodies(gO).some((b) => b.startsWith("سري")) && bodies(gR).length === 0 && !!pnReq.error && !!noteByReq.error,
     [pn.error, bodies(gB), bodies(gO), bodies(gR), pnReq.error?.message, noteByReq.error?.message]);
-  check("5 team note visible to managers and assignee, never to the requester", !tn.error && bodies(gO).some((b) => b.startsWith("ملاحظة الفريق")) && !bodies(gR).some((b) => b.startsWith("ملاحظة الفريق")), [tn.error]);
+  check("5 team note visible to managers and assignee, never to the requester", !tn.error && bodies(gO).some((b) => b.startsWith("ملاحظة ال��ريق")) && !bodies(gR).some((b) => b.startsWith("ملاحظة الفريق")), [tn.error]);
   const nn = await notifs(tchB.id, T);
   check("6 note notification carries no note text", nn.length > 0 && nn.every((n) => !n.body.includes("سري") && !n.title.includes("سري")), nn);
 

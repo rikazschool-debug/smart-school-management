@@ -23,7 +23,7 @@ async def main():
         ctx, pg, errs = await login(b, "off", True)
         await pg.goto(B + "/app/admissions?tab=apps"); await pg.wait_for_timeout(4000)
         body = await pg.inner_text("body")
-        check("1 officer (phone) sees own branch applications only", "سارة التجريبية" in body and "خالد التجريبي" in body and "فرع آخر تجريبي" not in body)
+        check("1 officer (phone) sees own branch applications only", "سارة التجري��ية" in body and "خالد التجريبي" in body and "فرع آخر تجريبي" not in body)
         sw = await pg.evaluate("document.documentElement.scrollWidth"); await pg.screenshot(path=str(OUT / "1_officer_list_phone.png"))
         await pg.get_by_text("سارة التجريبية").first.click(); await pg.wait_for_timeout(3000)
         await pg.get_by_role("button", name="استلام الطلب").click(); await pg.wait_for_timeout(2500)

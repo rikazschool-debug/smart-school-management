@@ -66,7 +66,7 @@ async def main():
         head = await ap.locator("body").inner_text(); await ap.screenshot(path=S + "4-a-presence-online.png")
         check("A sees B online in cross-branch chat", "متصل" in head, head[:600])
         await bp.get_by_label("نص الرسالة").fill("أهلًا من فرع الجنوب"); await bp.keyboard.press("Enter"); await bp.wait_for_timeout(5000)
-        check("A receives reply live", "أهلًا من فرع الجنوب" in await ap.locator("body").inner_text())
+        check("A receives reply live", "أه��ًا من فرع الجنوب" in await ap.locator("body").inner_text())
         n = requests.get(f"{SRV}/rest/v1/notifications?user_id=eq.{F['users']['a']['id']}&select=title,body", headers={"apikey": SK, "Authorization": f"Bearer {SK}"}).json()
         check("A got a notification for the reply", len(n) > 0, n)
         await b.close(); await ap.wait_for_timeout(8000); await ap.reload(); await ap.get_by_label("نص الرسالة").wait_for(timeout=20000); await ap.wait_for_timeout(4000)
