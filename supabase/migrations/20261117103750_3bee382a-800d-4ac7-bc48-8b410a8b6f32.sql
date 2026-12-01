@@ -20,7 +20,7 @@ begin
    "refs":[{"s":"lf","use":"معيار Evidence: فصل الرضا عن التعلم والتطبيق والأثر","limits":"ممارسة دولية استرشادية؛ الأسئلة صياغة داخلية."}],
    "spec":{"approve":"none","create":["supervisor","principal","teacher"],"sections":[
     {"title":"البرنامج والمقدم","fields":[
-      {"key":"program_ref","label":"البرنامج","type":"text","required":true,"help":"ي��عب��أ تلقائيًا من البرنامج."},
+      {"key":"program_ref","label":"البرنامج","type":"text","required":true,"help":"يُعبّأ تلقائيًا من البرنامج."},
       {"key":"trainer","label":"المقدم","type":"text","required":true,"help":"يُعبّأ تلقائيًا من البرنامج."}]},
     {"title":"أداء المقدم","fields":[
       {"key":"q1","label":"كان عرض المحتوى واضحًا ومنظمًا","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},

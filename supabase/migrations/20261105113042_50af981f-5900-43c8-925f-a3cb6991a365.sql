@@ -298,7 +298,7 @@ begin
     if gross - ded < 0 then blk := blk || jsonb_build_array(jsonb_build_object('code','negative','msg','صافي الراتب سالب')); end if;
     if res.mode = 'exclude' then
       insert into hr_pay_lines(run_id,org_id,employee_id,status,items,gross,deductions,net,currency,notes,exclude_reason,exception) values(_run,r.org_id,e.id,'excluded',items,gross,ded,gross-ded,cur,notes,'استبعاد: '||res.reason,
-        jsonb_build_object('kind','excluded','reason',res.reason,'by',_hr_name(res.by_user),'at',res.at,'effect','لم يُصرف مستحق الشهر المحسوب ('||(gross-ded)||') ويب��ى للمتابعة'));
+        jsonb_build_object('kind','excluded','reason',res.reason,'by',_hr_name(res.by_user),'at',res.at,'effect','لم يُصرف مستحق الشهر المحسوب ('||(gross-ded)||') ويبقى للمتابعة'));
       n_exc := n_exc + 1; continue;
     end if;
     if exc is not null then n_exc := n_exc + 1; end if;
@@ -310,7 +310,7 @@ begin
       'blocked',(select count(*) from hr_pay_lines where run_id=_run and status='included' and jsonb_array_length(blockers)>0),
       'excluded',(select count(*) from hr_pay_lines where run_id=_run and status='excluded'),
       'exceptions',n_exc,'pending_policies',to_jsonb(pend)),
-    notes=jsonb_build_array('السياسات تُقرأ بإصداراتها المؤرخة السارية في شهر المسير؛ غير المضبوط منها يعلّق الموظفين المتأثرين','بنود العقد السنوية ولمرة واحدة تُضاف بقرار','نتائج الحضور مدخل مراجعة فقط','التقريب لأقرب هللة (منزلتان عشريتان)'),
+    notes=jsonb_build_array('السياسات تُقرأ بإصداراتها المؤرخة السارية في شهر المسير؛ غير المضبوط منها يعلّق الموظفين المت��ثر��ن','بنود العقد السنوية ولمرة واحدة تُضاف بقرار','نتائج الحضور مدخل مراجعة فقط','التقريب لأقرب هللة (منزلتان عشريتان)'),
     prepared_by=auth.uid(), prepared_at=now() where id=_run;
 end $$;
 

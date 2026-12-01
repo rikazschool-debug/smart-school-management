@@ -418,7 +418,7 @@ export function CrudTable({
         {person && caps?.view && !multiTags && (
           <select aria-label={tl("الوسم")} disabled={kindTags.length === 0} title={kindTags.length === 0 ? tl("لا توجد وسوم بعد — أضفها من صفحة المدارس (قاموس الوسوم)") : undefined}
             className={selectCls("w-full md:w-auto")} value={tagF} onChange={(e) => { setTagF(e.target.value); setPage(0); }}>
-            <option value="">{kindTags.length === 0 ? tl("الوسوم: ل�� توجد بعد") : tl("الوسم: الكل")}</option>
+            <option value="">{kindTags.length === 0 ? tl("الوسوم: لا توجد بعد") : tl("الوسم: الكل")}</option>
             {kindTags.map((t) => <option key={t.id} value={t.id}>{t.name}{t.active ? "" : ` (${tl("معطل")})`}</option>)}
           </select>
         )}

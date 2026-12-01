@@ -212,7 +212,7 @@ begin
     case when _school is null then coalesce((select array_agg(x) from jsonb_array_elements_text(_v->'principal_editable') x), base.principal_editable) else base.principal_editable end,
     auth.uid())
   on conflict (org_id, school_id, effective_from) do nothing returning id into nid;
-  if nid is null then raise exception 'يوجد إصدار بنفس تاريخ السريان؛ اختر تاريخًا آخر'; end if;
+  if nid is null then raise exception 'يوجد إصدا�� بنفس تاريخ السريان؛ اختر تاريخًا آخر'; end if;
   if (select grace_minutes from attendance_policies where id=nid) not between 0 and 120 then raise exception 'فترة السماح بين 0 و120 دقيقة'; end if;
   if (select day_start <= arrival_open or day_end <= day_start from attendance_policies where id=nid) then raise exception 'ترتيب الأوقات غير صحيح'; end if;
   return nid;

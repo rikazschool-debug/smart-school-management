@@ -447,7 +447,7 @@ const ar: Dict = {
   "hr.cal.prevMonth": "الشهر السابق",
   "hr.cal.type": "نوع التقويم",
   "hr.cal.year": "السنة",
-  "hr.cat.desc": "مثل: معلم، وكيل، مدير مدرسة، إداري. التصنيف منفصل عن التعيين بالمدرسة وعن دور الدخول، ولا يمنح أ�� صلاحية.",
+  "hr.cat.desc": "مثل: معلم، وكيل، مدير مدرسة، إداري. التصنيف منفصل عن التعيين بالمدرسة وعن دور الدخول، ولا يمنح أي صلاحية.",
   "hr.cat.empty": "لا توجد تصنيفات بعد.",
   "hr.cat.nameAria": "اسم التصنيف",
   "hr.cat.newAria": "اسم التصنيف الجديد",
@@ -1148,7 +1148,7 @@ const ar: Dict = {
   "hr.lv.policyNote": "لا يملأ النظام أي قيمة افتراضية. كل حفظ نسخة جديدة بتاريخ سريان، والنسخة السابقة تُغلق في اليوم السابق ولا تُعدّل.",
   "hr.lv.previewDuration": "المدة",
   "hr.lv.previewGoes": " · يمر على {via}الموارد البشرية",
-  "hr.lv.previewRemain": " · المتاح بعد الطلب {n} يوم",
+  "hr.lv.previewRemain": " · ا��متاح بعد الطلب {n} يوم",
   "hr.lv.previewViaManager": "المدير المباشر ({m}) ثم ",
   "hr.lv.readonlyNote": "عرض فقط. يضبط الأنواع والسياسات المالك أو من يملك صلاحية «إعداد أنواع الإجازات وسياساتها».",
   "hr.lv.recordReturn": "تسجيل العودة",
@@ -2765,7 +2765,7 @@ registerDict("en", en);
 
 type Tf = (key: string, params?: Params) => string;
 
-/** ترجمة مفتاح مع احتياط لنص عربي من خرائط مشتركة خارج نطاق هذ�� الدفعة (تُستعمل مع t من useT). */
+/** ترجمة مفتاح مع احتياط لنص عربي من خرائط مشتركة خارج نطاق هذه الدفعة (تُستعمل مع t من useT). */
 export const lab = (t: Tf, key: string, fallback?: string | null): string => {
   const v = t(key);
   return v === key ? (fallback ?? key) : v;

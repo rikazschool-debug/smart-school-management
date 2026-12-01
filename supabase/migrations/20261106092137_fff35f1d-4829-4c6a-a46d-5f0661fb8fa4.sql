@@ -286,7 +286,7 @@ begin
     elsif not _hr_open_row_ok(_kind, e.id, _stage) then errs := errs || 'الموظف خارج نطاق صلاحيتك'; e := null;
     elsif e.user_id = auth.uid() then errs := errs || 'لا يُدخل الموظف رصيده'; 
     elsif e.status = 'ended' then errs := errs || 'خدمة الموظف منتهية'; end if;
-    if e.id is not null then sn := coalesce((select name from schools where id=_hr_emp_school(e.id)),'ب��ا مدرسة'); end if;
+    if e.id is not null then sn := coalesce((select name from schools where id=_hr_emp_school(e.id)),'بلا مدرسة'); end if;
     if _kind='leave' then
       select id into ty from hr_leave_types where org_id=_org and is_active and btrim(name)=btrim(coalesce(x->>'type',''));
       if ty is null then errs := errs || 'نوع الإجازة غير معروف'; end if;

@@ -12,9 +12,9 @@ Status ladder (§12.4): مخطط → عقوده جاهزة → قيد التنف
 | P5 | Attendance, shifts, devices | منفذ ومختبر (غير منشور)؛ جهاز فعلي غير متصل — اختُبر الاستقبال فقط | P2, P4 | hr-att-e2e 49/49; hra-journey 12/12 |
 | P6 | Financial movements, advances | منفذ ومختبر (غير منشور) | سياسات المالك | hr-pay-e2e 74/74 |
 | P7 | Payroll: HR prepares, finance reviews, management approves; posting ≠ payment | منفذ ومختبر (غير منشور)؛ القيد والصرف بانتظار الربط المالي | الربط المالي | hr-pay-e2e 74/74; hrp-journey 22/22 |
-| P8 | Extensions (recruiting, insurance, housing…) | P8.1 التوظيف منفذ ومختبر (غير ��نشور)؛ الأداء والتأمين والسكن مخططة (مفاتيحها موقوفة) | — | hr-recruit-e2e 35/35; hrr-journey 12/12 |
+| P8 | Extensions (recruiting, insurance, housing…) | P8.1 التوظيف منفذ ومختبر (غير منشور)؛ الأداء والتأمين والسكن مخططة (مفاتيحها موقوفة) | — | hr-recruit-e2e 35/35; hrr-journey 12/12 |
 | P9 | Reports, cross-role review | مخطط | all | — |
-| P10 | Migration, launch | مخطط | all | — |
+| P10 | Migration, launch | ��خطط | all | — |
 
 ## Entries
 - 2026-11-12 prompt-338: presentation-only cleanup of the HR overview (four navigation groups, desktop employee table/mobile list, expandable categories/readiness, selected-only bulk controls). Existing HR RPCs, scope, sensitive masking and permissions unchanged. Authenticated operational acceptance still requires an available external Supabase session.

@@ -34,7 +34,7 @@ declare a account_setup; conf boolean; org uuid; begin
   update account_setup set need_password=false, need_phone=false, completed_at=now(), restore_ids=null, updated_at=now() where user_id=_uid;
   select org_id into org from schools where id=a.school_id;
   insert into access_audit(org_id, school_id, actor, action, target_user, target_membership, after, reason)
-  values (org, a.school_id, _uid, 'account_setup_completed', _uid, a.membership_id, jsonb_build_object('kind', a.kind), 'أكمل خطوة الدخول ا��أول');
+  values (org, a.school_id, _uid, 'account_setup_completed', _uid, a.membership_id, jsonb_build_object('kind', a.kind), 'أكمل خطوة الدخول الأول');
   return 'done';
 end $function$;
 

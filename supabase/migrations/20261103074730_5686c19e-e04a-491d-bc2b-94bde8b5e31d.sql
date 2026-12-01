@@ -223,7 +223,7 @@ declare t support_tickets; rid uuid; begin
   insert into support_info_requests(ticket_id, asked_by, asked_to, question, client_key) values (_ticket, auth.uid(), _to, left(trim(_question),2000), _client_key) returning id into rid;
   update support_tickets set status=case when status in ('new','in_progress') then 'waiting_internal' else status end, rev=rev+1, updated_at=now() where id=_ticket;
   perform _support_event(_ticket, 'info_requested', t.status, case when t.status in ('new','in_progress') then 'waiting_internal' end, jsonb_build_object('to', (select full_name from profiles where id=_to)));
-  perform _support_notify_one(_to, t, 'مطلوب إ��اد��ك على طلب دعم', '/app/support?tab=info', 'info:' || rid);
+  perform _support_notify_one(_to, t, 'مطلوب إفادتك على طلب دعم', '/app/support?tab=info', 'info:' || rid);
   return rid;
 end $$;
 

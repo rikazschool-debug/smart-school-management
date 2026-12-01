@@ -576,7 +576,7 @@ declare i evt_items; r text := _evt_clean(_reason, 1000, 'السبب'); u uuid; 
   if i.id is null or not _evt_ok(_id, 'publish') then raise exception 'ليست لديك صلاحية لهذا الإجراء' using errcode='42501'; end if;
   if i.rev <> _rev then raise exception 'تغيّرت الفعالية من شخص آخر؛ حدّث الصفحة ثم أعد المحاولة'; end if;
   if _action = 'publish' then
-    if i.status <> 'draft' then raise exception 'النشر للمسودا�� فقط'; end if;
+    if i.status <> 'draft' then raise exception 'النشر للمسودات فقط'; end if;
     if not exists(select 1 from evt_sessions where item_id=i.id) then raise exception 'أضف موعدًا واحدًا على الأقل قبل النشر'; end if;
     update evt_items set status='published', published_at=now(), rev=rev+1, updated_at=now() where id=_id returning * into i;
     if i.kind <> 'course' then perform _evt_tell_family(i.id, case i.kind when 'trip' then 'رحلة مدرسية جديدة' else 'فعالية جديدة' end, 'evt-pub:' || i.id); end if;
@@ -616,7 +616,7 @@ language plpgsql security definer set search_path to 'public' as $$
 declare i evt_items; begin
   select * into i from evt_items where id=_id for update;
   if i.id is null or i.kind <> 'course' or not _evt_ok(_id, 'link') then raise exception 'ليست لديك صلاحية إدارة رابط التسجيل' using errcode='42501'; end if;
-  if i.rev <> _rev then raise exception 'تغيّرت الدورة من شخص آخر؛ حدّث الصفحة ثم أعد المحاولة'; end if;
+  if i.rev <> _rev then raise exception 'تغيّرت الد��رة من شخص آخر؛ حدّث الصفحة ثم أعد المحاولة'; end if;
   if _action = 'enable' then update evt_items set link_active=true, public_token=coalesce(public_token, encode(extensions.gen_random_bytes(18),'hex')), rev=rev+1, updated_at=now() where id=_id returning * into i;
   elsif _action = 'disable' then update evt_items set link_active=false, rev=rev+1, updated_at=now() where id=_id returning * into i;
   elsif _action = 'renew' then update evt_items set public_token=encode(extensions.gen_random_bytes(18),'hex'), link_active=true, rev=rev+1, updated_at=now() where id=_id returning * into i;

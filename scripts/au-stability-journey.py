@@ -7,7 +7,7 @@ sys.path.insert(0, "/dev-server/scripts/lib")
 from playwright.async_api import async_playwright, expect
 from session_login import sign_in
 F = json.load(open("/tmp/browser/aud/fixture.json")); B = "http://localhost:8080"; D = "/tmp/browser/au-s10"
-REASON = "اختبار السيناريو العاشر"
+REASON = "اختبار السيناريو ا��عاشر"
 ok = bad = 0
 def check(n, c):
     global ok, bad

@@ -13,7 +13,7 @@ insert into public.au_sections(key,label,parent,area,status,reason) values
  ('_owner_automation','مركز الأتمتة','_owner','central','excluded','منع الحلقات: الأتمتة لا تُطلق أتمتة من سجلاتها');
 update public.au_sections set status='wired', reason=null where key='admin_tasks';
 update public.au_sections set status='excluded', reason=r from (values
- ('permissions_info','منح الصلاحيات مم��وع على الأتمتة'),('members_info','الدعوات والعضويات للمالك فقط عبر RPCs مدققة'),('branches_info','قرار بشري'),
+ ('permissions_info','منح الصلاحيات ممنوع على الأتمتة'),('members_info','الدعوات والعضويات للمالك فقط عبر RPCs مدققة'),('branches_info','قرار بشري'),
  ('people_identity','هويات الدخول حساسة؛ لا أتمتة'),('accounting_info','المحاسبة العامة في وافق؛ لا تعديل أرصدة'),('hr_payroll','الرواتب تمر بمراحل اعتماد بشرية'),
  ('hr_money','قرارات مالية للموظفين؛ لا أتمتة'),('academic_years','إعداد أكاديمي ثابت'),('academic_terms','إعداد أكاديمي ثابت'),('academic_stages','إعداد أكاديمي ثابت'),
  ('academic_grades','إعداد أكاديمي ثابت'),('academic_sections','إعداد أكاديمي ثابت'),('academic_departments','إعداد أكاديمي ثابت'),('academic_subjects','إعداد أكاديمي ثابت'),
@@ -84,7 +84,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('evt.capacity.full','اكتمال العدد المسموح',array['organizer'],'evt_general','school','evt_applications','trigger','فوري','normal','item',null,'registered',null),
  ('sup.ticket.created','إنشاء تذكرة دعم',array['handler'],'support','shared','support_tickets','trigger','فوري','normal','ticket_id','support_* يُشعر المعالج','registered',null),
  ('sup.ticket.late_reply','تأخر الرد على تذكرة',array['handler','principal'],'support','shared','support_tickets','existing_job','كل 15 دقيقة','normal','ticket+window','support_sla_tick','blocked','مغطى بوظيفة قائمة'),
- ('sup.ticket.late_resolve','تأخر حل التذكرة',array['handler','principal'],'support','shared','support_tickets','existing_job','كل 15 دقيقة','normal','ticket+window','support_sla_tick','blocked','مغطى بوظيفة قائمة'),
+ ('sup.ticket.late_resolve','تأخ�� حل التذكرة',array['handler','principal'],'support','shared','support_tickets','existing_job','كل 15 دقيقة','normal','ticket+window','support_sla_tick','blocked','مغطى بوظيفة قائمة'),
  ('gv.visit.requested','طلب زيارة ولي أمر',array['handler'],'guardian_visits','school','gv_visits','trigger','فوري','sensitive','visit_id','قائم','registered',null),
  ('health.event.recorded','تسجيل حالة صحية',array['nurse'],'health','school','health_events','trigger','فوري','restricted','event_id',null,'blocked','بيانات صحية؛ لا أتمتة'),
  ('gifted.nomination','ترشيح موهوب',array['counselor'],'gifted_care','school','gt_nominations','trigger','فوري','restricted','nomination_id',null,'registered','لا يظهر للأسرة'),
