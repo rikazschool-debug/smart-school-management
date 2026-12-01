@@ -7,7 +7,7 @@ import { arabicError } from "@/lib/session";
 
 /** Login account for an academic record. The owner invites directly; everyone else only files a request to the owner
  *  (request_account) — adding a teacher/student/guardian record never grants a membership by itself. */
-export function AccountButton({ role, kind, recordId, email, schoolId, label = "��عوة" }: { role: Role; kind: "teacher" | "guardian" | "student"; recordId: string; email: string; schoolId: string; label?: string }) {
+export function AccountButton({ role, kind, recordId, email, schoolId, label = "دعوة" }: { role: Role; kind: "teacher" | "guardian" | "student"; recordId: string; email: string; schoolId: string; label?: string }) {
   const owner = canManageUsers(role);
   return (
     <Button variant="ghost" size="sm" onClick={async () => {

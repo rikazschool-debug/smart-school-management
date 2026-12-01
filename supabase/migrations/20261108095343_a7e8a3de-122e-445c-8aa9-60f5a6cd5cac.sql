@@ -798,7 +798,7 @@ end $$;
 
 create or replace function public.evt_app_act(_id uuid, _rev int, _action text, _internal text default null, _message text default null) returns jsonb
 language plpgsql security definer set search_path to 'public' as $$
-declare a evt_applications; i evt_items; target text; need text; ri text := _evt_clean(_internal, 2000, '��لسبب الداخلي'); msg text := _evt_clean(_message, 2000, 'الرسالة'); n int; begin
+declare a evt_applications; i evt_items; target text; need text; ri text := _evt_clean(_internal, 2000, 'السبب الداخلي'); msg text := _evt_clean(_message, 2000, 'الرسالة'); n int; begin
   select * into a from evt_applications where id=_id;
   if a.id is null then raise exception 'الطلب غير متاح' using errcode='42501'; end if;
   target := case _action when 'review' then 'review' when 'info' then 'info_needed' when 'accept' then 'accepted' when 'reject' then 'rejected'

@@ -62,7 +62,7 @@ begin
    "refs":[{"s":"moe","use":"متابعة تنفيذ الخطط الإشرافية","limits":"صياغة داخلية."}],
    "spec":{"approve":"principal","autofill":["الخطة","الموعد"],"create":["supervisor","principal"],"steps":true,"sections":[
     {"title":"الإجراء","fields":[
-      {"key":"plan_ref","label":"الخطة المرتبطة","type":"text","required":true},
+      {"key":"plan_ref","label":"ا��خطة المرتبطة","type":"text","required":true},
       {"key":"action","label":"الإجراء المتابَع","type":"text","required":true},
       {"key":"followup_date","label":"تاريخ المتابعة","type":"date","required":true},
       {"key":"done","label":"ما نُفّذ","type":"textarea","required":true,"example":"نُفذت ورشتان من ثلاث؛ حضر 9 من 11 معلمًا."},
@@ -179,7 +179,7 @@ begin
 
   {"key":"minutes","title":"محضر الاجتماع أو مجتمع التعلم",
    "purpose":"توثيق اجتماع: جدول الأعمال والحضور والقرارات والمسؤوليات ومواعيدها؛ المحرّر لا يعتمد محضره.",
-   "acceptance":"نوع ووقت وجدول أعمال وح��ور وبنود وقرارات؛ لمجتمع التعلم سؤال التعلم والبيانات المناقشة؛ لا يعتمد المحرّر محضره.",
+   "acceptance":"نوع ووقت وجدول أعمال وحضور وبنود وقرارات؛ لمجتمع التعلم سؤال التعلم والبيانات المناقشة؛ لا يعتمد المحرّر محضره.",
    "note":"نموذج داخلي من إعداد ركاز.",
    "refs":[{"s":"lf","use":"مجتمعات التعلم المهني تتمحور حول سؤال تعلم وبيانات من أعمال الطلاب","limits":"ممارسة دولية استرشادية."}],
    "spec":{"approve":"principal","create":["supervisor","principal","dept_head"],"steps":true,"sections":[

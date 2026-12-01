@@ -14,7 +14,7 @@ insert into public.au_sections(key,label,parent,area,status,reason) values
 update public.au_sections set status='wired', reason=null where key='admin_tasks';
 update public.au_sections set status='excluded', reason=r from (values
  ('permissions_info','منح الصلاحيات ممنوع على الأتمتة'),('members_info','الدعوات والعضويات للمالك فقط عبر RPCs مدققة'),('branches_info','قرار بشري'),
- ('people_identity','هويات الدخول حساسة؛ لا أتمتة'),('accounting_info','المحاسبة العامة في وافق؛ لا تعديل أرصدة'),('hr_payroll','الرواتب تم�� بمراحل اعتماد بشرية'),
+ ('people_identity','هويات الدخول حساسة؛ لا أتمتة'),('accounting_info','المحاسبة العامة في وافق؛ لا تعديل أرصدة'),('hr_payroll','الرواتب تمر بمراحل اعتماد بشرية'),
  ('hr_money','قرارات مالية للموظفين؛ لا أتمتة'),('academic_years','إعداد أكاديمي ثابت'),('academic_terms','إعداد أكاديمي ثابت'),('academic_stages','إعداد أكاديمي ثابت'),
  ('academic_grades','إعداد أكاديمي ثابت'),('academic_sections','إعداد أكاديمي ثابت'),('academic_departments','إعداد أكاديمي ثابت'),('academic_subjects','إعداد أكاديمي ثابت'),
  ('academic_scopes','نطاقات صلاحيات؛ لا أتمتة'),('schedule_day','إعداد ثابت'),('schedule_rooms','إعداد ثابت'),('schedule_requirements','إعداد ثابت'),('schedule_loads','إعداد ثابت'),
@@ -157,7 +157,7 @@ insert into public.au_recipients values
 create table public.au_trigger_types (code text primary key, label text not null, available boolean not null default false, note text);
 insert into public.au_trigger_types values
  ('event','فوري عند وقوع الحدث',false,'_au_emit جاهز؛ يحتاج ربط triggers في المرحلة الرابعة'),('condition','عند تحقق الشرط',true,'يُقيَّم في كل دورة'),
- ('every_5m','كل 5 دقائق',false,'يحتاج مهمة مستقلة (288 تشغيلًا/يوم) — غير معتمد'),('every_15m','كل 15 دقيقة',true,'ضمن rikaz-homework-tick القائمة'),
+ ('every_5m','كل 5 دقائق',false,'يحتاج مهمة مستقلة (288 تشغيلًا/يوم) — غير معت��د'),('every_15m','كل 15 دقيقة',true,'ضمن rikaz-homework-tick القائمة'),
  ('every_30m','كل 30 دقيقة',false,null),('hourly','كل ساعة',false,null),('daily','يوميًا',false,null),('weekly','أسبوعيًا',false,null),('monthly','شهريًا',false,null),
  ('at','تاريخ ووقت مخصص',false,null),('manual','التشغيل اليدوي',false,null);
 grant all on public.au_recipients, public.au_trigger_types to service_role;

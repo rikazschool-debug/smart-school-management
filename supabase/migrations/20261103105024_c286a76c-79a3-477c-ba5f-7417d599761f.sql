@@ -492,7 +492,7 @@ begin
   select * into c from pc_custodies where id=r.custody_id for update;
   if c.status <> 'disbursed' then raise exception 'العهدة ليست مفتوحة'; end if;
   select * into b from _pc_bal(c.id);
-  if b.pending > 0 then raise exception 'على العهدة مصروفات قيد المراج��ة'; end if;
+  if b.pending > 0 then raise exception 'على العهدة مصروفات قيد المراجعة'; end if;
   if b.book <= 0 then raise exception 'لا رصيد لنقله'; end if;
   insert into pc_custodies(org_id, ref, holder_id, school_id, school_ids, purpose, amount, settle_due, status, created_by, submitted_at, decided_by, decided_at, decision_reason)
     values (c.org_id, _pc_ref(c.org_id, 'custody', 'CU'), me, c.school_id, c.school_ids, left('منقولة من ' || c.ref || ' — ' || c.purpose, 500), b.book, greatest(c.settle_due, _pc_today()), 'disbursed',

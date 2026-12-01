@@ -222,7 +222,7 @@ declare p grade_plans;
 begin
   select * into p from grade_plans where id=_id; if not public._gb_admin(p.school_id) then raise exception 'غير مسموح'; end if;
   if p.status='draft' then
-    if exists(select 1 from gradebooks where plan_id=_id) then raise exception 'الخطة مستخدمة'; end if;
+    if exists(select 1 from gradebooks where plan_id=_id) then raise exception 'الخطة مس��خدمة'; end if;
     delete from grade_plans where id=_id;
   else update grade_plans set status='retired', updated_at=now() where id=_id; end if;
 end $$;

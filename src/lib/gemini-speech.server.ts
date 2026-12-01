@@ -45,7 +45,7 @@ export async function geminiSpeech(
 ) {
   if (!key) throw new Error("خدمة الصوت غير مهيأة");
   if (!["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"].includes(model))
-    throw new Error("نموذج الصوت غي�� معتمد");
+    throw new Error("نموذج الصوت غير معتمد");
   const response = await fetcher(
     `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
     {

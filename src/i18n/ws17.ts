@@ -269,7 +269,7 @@ const ar: Dict = {
   "hr.atb.rowErr": "سطر {line}: {msg}",
   "hr.atb.saveSite": "حفظ الموقع",
   "hr.atb.searchPh": "بحث بالاسم أو الرقم",
-  "hr.atb.secretInstr": "أدخل الرقم التسلسلي للجهاز في ب��اق��ه أدناه.",
+  "hr.atb.secretInstr": "أدخل الرقم التسلسلي للجهاز في بطاقته أدناه.",
   "hr.atb.secretNote": "انسخ هذه البيانات الآن؛ لن يظهر السر مرة أخرى.",
   "hr.atb.sectionsAria": "أقسام الحضور",
   "hr.atb.selfPunchLbl": "السماح للموظف بتسجيل بصمته من «حضوري»",

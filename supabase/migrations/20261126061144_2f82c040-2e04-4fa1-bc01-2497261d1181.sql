@@ -579,7 +579,7 @@ update au_events set status='wired', recipients='{accountant,principal,owner}', 
  where code in ('fin.payment.cancelled','fin.discount.applied');
 update au_events set status='wired', note=null, recipients='{student_affairs,vice,principal,counselor,teacher,guardian}', source='enrollments (student_place)', source_kind='trigger', delivery='captured_instant'
  where code in ('people.student.placed','people.student.transferred');
-update au_events set status='wired', note='الأسرة تُشعَر أ��لًا عبر _hw_notify — غير متاحة هنا', recipients='{teacher,principal,vice,supervisor,dept_head}', source='homework_grades (published_at)', source_kind='trigger', delivery='captured_instant'
+update au_events set status='wired', note='الأسرة تُشعَر أصلًا عبر _hw_notify — غير متاحة هنا', recipients='{teacher,principal,vice,supervisor,dept_head}', source='homework_grades (published_at)', source_kind='trigger', delivery='captured_instant'
  where code='edu.results.published';
 update au_events set status='wired', note=null, recipients='{teacher,counselor,supervisor,principal,vice,guardian}', source='homework_grades (المرئية فقط)', source_kind='scan', delivery='scheduled_scan'
  where code='edu.achievement.low';
