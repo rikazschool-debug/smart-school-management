@@ -36,7 +36,7 @@ begin
     (select s.id::text v, s.name l, null::text s from schools s where lk='schools' and s.id = any(sc))
     union all (select distinct y.name, y.name, null from academic_years y where lk='years' and y.school_id = any(sc))
     union all (select y.id::text, y.name, sch.name from academic_years y join schools sch on sch.id=y.school_id where lk='year_ids' and y.school_id = any(sc))
-    union all (select t.id::text, t.name||coalesce(' �� '||y.name,''), sch.name from terms t join schools sch on sch.id=t.school_id left join academic_years y on y.id=t.year_id
+    union all (select t.id::text, t.name||coalesce(' — '||y.name,''), sch.name from terms t join schools sch on sch.id=t.school_id left join academic_years y on y.id=t.year_id
                where lk='terms' and t.school_id = any(sc) and (pyr is null or t.year_id = any(pyr)))
     union all (select st.id::text, st.name, sch.name from stages st join schools sch on sch.id=st.school_id where lk='stages' and st.school_id = any(sc))
     union all (select g.id::text, g.name, sch.name from grades g join schools sch on sch.id=g.school_id where lk='grades' and g.school_id = any(sc) and (pst is null or g.stage_id = any(pst)))

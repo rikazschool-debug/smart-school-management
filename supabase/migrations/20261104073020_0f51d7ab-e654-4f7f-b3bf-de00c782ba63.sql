@@ -304,7 +304,7 @@ begin
   need := case _action when 'receive' then 'contact' when 'contact' then 'contact' when 'note' then 'contact' when 'follow' then 'contact'
     when 'status' then 'edit' when 'edit' then 'edit' when 'decide' then 'decide' when 'assign' then 'assign' when 'claim' then 'contact'
     when 'transfer' then 'transfer' when 'link' then 'link' when 'unlink' then 'link' when 'reopen' then 'edit' when 'set_branch' then 'org' else null end;
-  if need is null then raise exception 'إجراء غير مع��وف'; end if;
+  if need is null then raise exception 'إجراء غير معروف'; end if;
   if need='org' or a.school_id is null then
     if not _ad_org_level(me,a.org_id) then raise exception 'غير مصرح' using errcode='42501'; end if;
     if a.school_id is null and _action not in ('set_branch','edit','note','contact') then raise exception 'حدّد الفرع أولًا'; end if;

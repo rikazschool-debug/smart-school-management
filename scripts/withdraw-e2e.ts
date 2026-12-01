@@ -32,7 +32,7 @@ try {
   const st = (await owner.c.from("stages").insert({ school_id: A, name: "المتوسطة" }).select("id").single()).data!.id;
   const gr = (await owner.c.from("grades").insert({ school_id: A, stage_id: st, name: "أول" }).select("id").single()).data!.id;
   const term = (await admin.from("terms").select("id").eq("year_id", Y).limit(1).maybeSingle()).data?.id ?? (await admin.from("terms").insert({ school_id: A, year_id: Y, name: "ف1", available: true }).select("id").single()).data!.id;
-  const sec = (await owner.c.from("sections").insert({ school_id: A, year_id: Y, term_id: term, grade_id: gr, name: "أ", capacity: 30 }).select("id").single()); if (sec.error) throw sec.error;
+  const sec = (await owner.c.from("sections").insert({ school_id: A, year_id: Y, term_id: term, grade_id: gr, name: "��", capacity: 30 }).select("id").single()); if (sec.error) throw sec.error;
   const stu = (await admin.from("students").insert({ school_id: A, full_name: "طالب منسحب", national_id: "1" + String(run).slice(-9), status: "active" }).select("id").single()); if (stu.error) throw stu.error;
   const en = await admin.from("enrollments").insert({ school_id: A, student_id: stu.data.id, section_id: sec.data.id, year_id: Y, status: "active", start_date: "2026-08-10" }).select("id").single(); if (en.error) throw en.error;
   await admin.from("students").update({ user_id: su.id }).eq("id", stu.data.id);

@@ -113,7 +113,7 @@ function Summary({ orgId, me, go }: { orgId: string; me: AdMe; go: (s: AdSearch)
   );
 }
 
-const HEAD = ["رقم الطلب", "الطالب", "ولي الأمر", "الجوال", "الفرع", "المرحلة", "الصف", "الحالة", "المسؤول", "المت��بعة", "تاريخ التقديم", "المصدر", "مرتبط بطالب"];
+const HEAD = ["رقم الطلب", "الطالب", "ولي الأمر", "الجوال", "الفرع", "المرحلة", "الصف", "الحالة", "المسؤول", "المتابعة", "تاريخ التقديم", "المصدر", "مرتبط بطالب"];
 const rowCells = (r: Row) => [r["ref"], r["student_name"], r["guardian_name"], r["guardian_phone"], r["school_name"] ?? tt("w28.321"), r["stage"] ?? tt("w28.340"), r["grade"] ?? tt("w28.340"), STATUS[r["status"]] ?? r["status"], r["assignee_name"] ?? tt("w28.341"), day(r["next_follow"]), day(r["submitted_at"]), r["source"] === "manual" ? tt("w28.342") : tt("w28.343"), r["student_id"] ? tt("w28.344") : tt("w28.345")];
 
 function AppList({ orgId, orgName, me, sp, go }: { orgId: string; orgName: string; me: AdMe; sp: AdSearch; go: (s: AdSearch) => void }) { const tt = useT();

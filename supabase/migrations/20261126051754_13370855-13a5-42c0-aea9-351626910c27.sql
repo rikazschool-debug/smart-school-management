@@ -68,7 +68,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('edu.remedial.late','تأخر تنفيذ خطة علاجية',array['counselor','principal'],'remedial_plans','school','edu_programs','scan','يومي','sensitive','program+day',null,'registered',null),
  ('att.student.absent','تسجيل غياب طالب',array['counselor','staff'],'attendance','school','attendance_days','trigger','عند الاعتماد','sensitive','student+day','att_tick + إشعار الأسرة القائم','registered','لا تكرار إشعار الأسرة'),
  ('att.student.repeated','تكرار الغياب أو التأخر',array['counselor','principal'],'attendance','school','attendance_days','scan','يومي','sensitive','student+week',null,'registered','فرصة جديدة'),
- ('beh.violation.recorded','تسجيل مخالفة سلوكية',array['counselor','principal'],'student_guidance','school','edu_records','trigger','فوري','restricted','record_id','edu_records يُشعر المرشد','registered',null),
+ ('beh.violation.recorded','تسجيل مخالفة س��وكية',array['counselor','principal'],'student_guidance','school','edu_records','trigger','فوري','restricted','record_id','edu_records يُشعر المرشد','registered',null),
  ('gate.exit.requested','إنشاء طلب استئذان',array['staff'],'gate','school','gate_movements','trigger','فوري','sensitive','movement_id','قائم في البوابة','registered',null),
  ('mt.request.created','إنشاء طلب صيانة',array['handler'],'maint_school','school','mt_requests','trigger','فوري','normal','request_id','mt_events يُشعر المسؤول','registered',null),
  ('mt.request.status','تغيير حالة طلب صيانة',array['requester'],'maint_school','school','mt_events','trigger','فوري','normal','request_id+status','قائم','registered',null),

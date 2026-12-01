@@ -103,7 +103,7 @@ create or replace function private._sv4_plan_missing(d jsonb) returns text[] lan
  select array_remove(array[
   case when jsonb_array_length(coalesce(d->'need_ids','[]'))=0 then 'احتياج معتمد واحد على الأقل' end,
   case when jsonb_array_length(coalesce(d->'goals','[]'))=0 or exists(select 1 from jsonb_array_elements(coalesce(d->'goals','[]')) g where length(trim(coalesce(g->>'goal','')))<3 or length(trim(coalesce(g->>'indicator','')))<3 or length(trim(coalesce(g->>'target','')))<2 or coalesce(g->>'due','')='' or coalesce(g->>'owner','')='') then 'هدف كامل: الوصف والمؤشر والمستهدف والموعد والمسؤول' end,
-  case when jsonb_array_length(coalesce(d->'activities','[]'))=0 or exists(select 1 from jsonb_array_elements(coalesce(d->'activities','[]')) a where coalesce(a->>'type','')='' or length(trim(coalesce(a->>'title','')))<3 or coalesce(a->>'due','')='' or coalesce(a->>'owner','')='') then 'نشاط كامل: النوع والعنوان والموعد والمسؤول' end],null) $$;
+  case when jsonb_array_length(coalesce(d->'activities','[]'))=0 or exists(select 1 from jsonb_array_elements(coalesce(d->'activities','[]')) a where coalesce(a->>'type','')='' or length(trim(coalesce(a->>'title','')))<3 or coalesce(a->>'due','')='' or coalesce(a->>'owner','')='') then 'نشاط كامل: النوع و��لعنوان والموعد والمسؤول' end],null) $$;
 create or replace function private.sv4_plan_save(_id uuid, _rev int, _p jsonb) returns uuid language plpgsql security definer set search_path=public as $$
 declare p sv4_dev_plans; sch uuid; tid uuid; d jsonb:=coalesce(_p->'data','{}'); a uuid; nid uuid; begin
  if _id is null then sch:=(_p->>'school_id')::uuid; tid:=(_p->>'teacher_id')::uuid;
@@ -234,7 +234,7 @@ declare g sv4_programs; u uuid:=coalesce(_user,auth.uid()); mgr boolean; self bo
  if not (mgr or (self and private._sv3_enabled(g.school_id))) then raise exception 'غير مصرح'; end if;
  select * into cur from sv4_enrollments where program_id=_program and user_id=u for update;
  if _action='nominate' then if not mgr or g.status not in ('draft','open') then raise exception 'الترشيح لإدارة البرنامج قبل إغلاقه'; end if; if cur.id is not null and cur.status in ('registered','nominated') then raise exception 'المعلم مرشح أو مسجل بالفعل'; end if; st:='nominated';
- elsif _action='register' then if g.status<>'open' then raise exception 'التسجيل متاح عند فتح البرنامج فقط'; end if; if cur.status='registered' then raise exception 'مسجل بالفعل�� لا يتكرر التسجيل'; end if; st:='registered';
+ elsif _action='register' then if g.status<>'open' then raise exception 'التسجيل متاح عند فتح البرنامج فقط'; end if; if cur.status='registered' then raise exception 'مسجل بالفعل؛ لا يتكرر التسجيل'; end if; st:='registered';
  elsif _action='excuse' then if cur.id is null or cur.status not in ('nominated','registered') or length(trim(coalesce(_reason,'')))<3 then raise exception 'الاعتذار يحتاج سببًا لتسجيل قائم'; end if; st:='excused';
  elsif _action='cancel' then if not mgr or cur.id is null or length(trim(coalesce(_reason,'')))<5 then raise exception 'إلغاء التسجيل لإدارة البرنامج بسبب'; end if; st:='cancelled';
  else raise exception 'إجراء غير صالح'; end if;

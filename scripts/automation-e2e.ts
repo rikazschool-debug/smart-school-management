@@ -62,7 +62,7 @@ try {
   check("simulation wrote no notification", (await auNotes(pr.id)) === 0);
   // approve but not active → nothing
   check("owner approves v1", (await auApprove(owner.c, R)).data === 1);
-  await tick(); check("approved but inactive �� no notification", (await auNotes(pr.id)) === 0);
+  await tick(); check("approved but inactive → no notification", (await auNotes(pr.id)) === 0);
   check("principal cannot activate", !!(await pr.c.rpc("au_rule_set_active", { _id: R, _on: true })).error);
   check("owner activates", !(await owner.c.rpc("au_rule_set_active", { _id: R, _on: true })).error);
   // concurrency + idempotency

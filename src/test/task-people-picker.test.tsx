@@ -31,7 +31,7 @@ it.each([true, false])("sends branch academic filters and the employee-number se
   fireEvent.change(group.getByRole("combobox", { name: "الفئة" }), { target: { value: "teacher" } });
   fireEvent.change(group.getByRole("combobox", { name: "القسم التعليمي" }), { target: { value: "science" } });
   fireEvent.change(group.getByRole("combobox", { name: "المرحلة التعليمية" }), { target: { value: "primary" } });
-  fireEvent.change(group.getByRole("combobox", { name: "المسمى الوظيفي" }), { target: { value: "معلم علوم" } });
+  fireEvent.change(group.getByRole("combobox", { name: "المسمى الوظيف��" }), { target: { value: "معلم علوم" } });
   fireEvent.change(group.getByRole("textbox", { name: `بحث في ${label}` }), { target: { value: "2042" } });
   await waitFor(() => expect(rpc).toHaveBeenCalledWith("people_pick_task", {
     _school: "branch", _q: "2042", _role: "teacher", _dept: "science", _stage: "primary", _title: "معلم علوم", _exclude: single ? [] : ["lead"],

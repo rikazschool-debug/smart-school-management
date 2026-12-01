@@ -16,7 +16,7 @@ $x$, '');
           perform pc_expense_action(xe.id, 'approve', xe.rev, coalesce(nullif(btrim(coalesce(_reason,'')),''), 'اعتُمدت ضمن كشف التسوية'));
         end loop;
         if exists(select 1 from pc_expenses where custody_id=c.id and status in ('draft','returned','submitted','in_review')) then raise exception 'على العهدة فواتير مسودة أو معادة؛ لا تُعتمد التسوية قبل إرسالها'; end if;$x$);
-  d := replace(d, $x$if r.status not in ('draft','submitted','approved') then raise exception 'لا يُلغى هذا الطلب'; end if;$x$,
+  d := replace(d, $x$if r.status not in ('draft','submitted','approved') then raise exception 'لا يُلغى ه��ا الطلب'; end if;$x$,
     $x$if r.status not in ('draft','submitted') then raise exception 'لا يُلغى الطلب بعد اعتماده'; end if;$x$);
   if d = o or position('xe record' in d) = 0 or position('بعد اعتماده' in d) = 0 or position('ضمن كشف التسوية' in d) = 0 then raise exception 'pc_request_action patch did not apply'; end if;
   execute d;

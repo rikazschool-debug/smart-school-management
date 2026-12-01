@@ -658,7 +658,7 @@ begin
       end loop;
     end loop;
   elsif _action='publish' then
-    if r.status <> 'approved' or r.published_at is not null or not _hr_py_ok(r.org_id,'prepare') then raise exception 'لا يمكن نشر القسائم'; end if;
+    if r.status <> 'approved' or r.published_at is not null or not _hr_py_ok(r.org_id,'prepare') then raise exception 'لا يمكن نش�� القسائم'; end if;
     update hr_pay_runs set published_at=now(), published_by=auth.uid(), rev=rev+1 where id=_id;
     for l in select x.id, e.user_id, e.id emp from hr_pay_lines x join hr_employees e on e.id=x.employee_id where x.run_id=_id and x.status='included' and e.user_id is not null loop
       perform _notify(l.user_id,_hr_emp_school(l.emp),'hr','قسيمة راتب '||to_char(r.month,'YYYY-MM'),'نُشرت قسيمة راتبك','/app/my-employment?tab=money','hr-slip:'||l.id);

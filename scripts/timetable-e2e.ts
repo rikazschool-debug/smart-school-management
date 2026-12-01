@@ -87,7 +87,7 @@ try {
   const kid2 = await ins("students", { full_name: "طالب ب" });
   await ins("enrollments", { student_id: stu.id, section_id: secs[0].id, year_id: year.id, status: "active" });
   await ins("enrollments", { student_id: kid2.id, section_id: secs[1].id, year_id: year.id, status: "active" });
-  const g = await ins("guardians", { full_name: "ولي ��لأمر", user_id: gu.id });
+  const g = await ins("guardians", { full_name: "ولي الأمر", user_id: gu.id });
   for (const k of [stu, kid2]) await ins("student_guardians", { student_id: k.id, guardian_id: g.id, relationship: "أب", verified: true, can_follow: true });
   // loads
   for (let i = 0; i < 10; i++) await pr.c.from("teacher_loads").insert({ school_id: S, teacher_id: T[i].id, year_id: year.id, weekly_max: 24, daily_max: 6 });

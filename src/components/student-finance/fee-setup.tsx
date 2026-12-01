@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
+import { useYearStructure } from "@/components/year-structure";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Copy, Pencil, Plus, ShieldCheck, Ban } from "lucide-react";
@@ -19,12 +20,15 @@ import { t as tx, useT } from "@/i18n";
 type Setup = { prices: Row[]; discounts: Row[]; years: Row[]; grades: Row[]; schools: Row[] };
 
 /** Central price and discount setup (owner only; the server rejects anyone else). */
-export function FeeSetup({ schoolId }: { schoolId: string }) { const tx = useT();
+export function FeeSetup({ schoolId, schoolName, readOnly = false, initialYear = "", section = "tuition", manageHref }: { schoolId: string; schoolName?: string; readOnly?: boolean; initialYear?: string; section?: string; manageHref?: (year: string, section: string) => ReactNode }) { const tx = useT();
+  const [tab, setTab] = useState(["tuition", "transport", "discounts"].includes(section) ? section : "tuition");
   const q = useQuery({ queryKey: [...SF_KEY, "setup", schoolId], queryFn: async () => { const { data, error } = await db.rpc("sf_setup", { _school: schoolId }); if (error) throw error; return data as Setup; } });
   const years = q.data?.years ?? [];
   const current = years.find((y) => y["is_current"]) ?? years[0];
-  const [yearId, setYearId] = useState<string>("");
-  const year = yearId || (current?.["id"] as string) || "";
+  const [yearId, setYearId] = useState<string>(initialYear);
+  const year = (years.some((y) => y["id"] === yearId) ? yearId : "") || (current?.["id"] as string) || "";
+  const structure = useYearStructure(schoolId, year);
+  const yearName = String(years.find((y) => y["id"] === year)?.["name"] ?? "");
   if (q.isLoading) return <LoadingState />;
   if (q.error) return <ErrorState message={arabicError(q.error)} onRetry={() => q.refetch()} />;
   const d = q.data!;
@@ -35,15 +39,16 @@ export function FeeSetup({ schoolId }: { schoolId: string }) { const tx = useT()
           <select id="sf-year" className={selectCls("min-w-48")} value={year} onChange={(e) => setYearId(e.target.value)}>
             {years.map((y) => <option key={y["id"]} value={y["id"]}>{fy(y["name"])}</option>)}
           </select></div>
-        {year && <CopyYear schoolId={schoolId} years={years} to={year} />}
-        <p className="text-xs text-muted-foreground">{tx("sf.149")}</p>
+        {year && !readOnly && <CopyYear schoolId={schoolId} schoolName={schoolName} toName={yearName} years={years} to={year} />}
+        {year && manageHref?.(year, tab)}
+        <p className="basis-full text-xs text-muted-foreground">{readOnly ? "عرض للقراءة فقط وفق المدرسة والعام المفتوحين؛ التعديل من «إدارة الأعوام الدراسية ← الرسوم والخصومات»." : tx("sf.149")}</p>
       </div>
       {!years.length ? <p className="rounded-xl border bg-card p-6 text-center text-sm text-muted-foreground">{tx("sf.150")}</p> : (
-        <Tabs defaultValue="tuition" dir="rtl">
+        <Tabs value={tab} onValueChange={setTab} dir="rtl">
           <TabsList><TabsTrigger value="tuition">{tx("sf.151")}</TabsTrigger><TabsTrigger value="transport">{tx("sf.152")}</TabsTrigger><TabsTrigger value="discounts">{tx("sf.153")}</TabsTrigger></TabsList>
-          <TabsContent value="tuition"><TuitionPrices schoolId={schoolId} year={year} d={d} /></TabsContent>
-          <TabsContent value="transport"><TransportPrices schoolId={schoolId} year={year} d={d} /></TabsContent>
-          <TabsContent value="discounts"><Discounts schoolId={schoolId} d={d} yearName={String(years.find((y) => y["id"] === year)?.["name"] ?? "")} /></TabsContent>
+          <TabsContent value="tuition"><TuitionPrices schoolId={schoolId} year={year} d={d} ro={readOnly} offered={structure.data?.grades.map((g) => g.id)} /></TabsContent>
+          <TabsContent value="transport"><TransportPrices schoolId={schoolId} year={year} d={d} ro={readOnly} /></TabsContent>
+          <TabsContent value="discounts"><Discounts schoolId={schoolId} d={d} yearName={yearName} ro={readOnly} /></TabsContent>
         </Tabs>)}
     </div>
   );
@@ -58,7 +63,7 @@ function useSave(schoolId: string) { const tx = useT();
   });
 }
 
-function CopyYear({ schoolId, years, to }: { schoolId: string; years: Row[]; to: string }) { const tx = useT();
+function CopyYear({ schoolId, schoolName, toName, years, to }: { schoolId: string; schoolName?: string | undefined; toName: string; years: Row[]; to: string }) { const tx = useT();
   const qc = useQueryClient();
   const [from, setFrom] = useState("");
   const others = years.filter((y) => y["id"] !== to);
@@ -68,7 +73,7 @@ function CopyYear({ schoolId, years, to }: { schoolId: string; years: Row[]; to:
       <div className="space-y-1"><Label htmlFor="sf-from">{tx("sf.154")}</Label>
         <select id="sf-from" className={selectCls("min-w-40")} value={from} onChange={(e) => setFrom(e.target.value)}><option value="">{tx("sf.155")}</option>{others.map((y) => <option key={y["id"]} value={y["id"]}>{fy(y["name"])}</option>)}</select></div>
       <Button variant="outline" disabled={!from} onClick={async () => {
-        if (!(await ask(tx("sf.105")))) return;
+        if (!(await ask(`${tx("sf.105")}\nالمدرسة: ${schoolName ?? "—"} · من ${fy(String(others.find((y) => y["id"] === from)?.["name"] ?? ""))} إلى ${fy(toName)}`))) return;
         const { data, error } = await db.rpc("sf_copy_prices", { _school: schoolId, _from: from, _to: to });
         if (error) toast.error(arabicError(error)); else { toast.success(tx("sf.t14", { p0: data })); void qc.invalidateQueries({ queryKey: SF_KEY }); }
       }}><Copy className="size-4" /> {tx("sf.140")}</Button>
@@ -155,32 +160,33 @@ function RepriceButton({ p }: { p: Row }) { const tx = useT();
   </>;
 }
 
-function TuitionPrices({ schoolId, year, d }: { schoolId: string; year: string; d: Setup }) { const tx = useT();
+function TuitionPrices({ schoolId, year, d, ro, offered }: { schoolId: string; year: string; d: Setup; ro: boolean; offered: string[] | undefined }) { const tx = useT();
   const save = useSave(schoolId);
   const [edit, setEdit] = useState<{ grades: Row[]; price?: Row } | null>(null);
   const [picked, setPicked] = useState<string[]>([]);
   const [stage, setStage] = useState("");
   const prices = d.prices.filter((p) => p["kind"] === "tuition" && p["year_id"] === year);
-  const stages = [...new Map(d.grades.map((g) => [g["stage_id"], g["stage"]])).entries()];
-  const grades = d.grades.filter((g) => !stage || g["stage_id"] === stage);
+  const yearGrades = offered ? offered.map((id) => d.grades.find((g) => g["id"] === id)).filter((g): g is Row => !!g) : [];
+  const stages = [...new Map(yearGrades.map((g) => [g["stage_id"], g["stage"]])).entries()];
+  const grades = yearGrades.filter((g) => !stage || g["stage_id"] === stage);
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2">
         <select aria-label={tx("sf.123")} className={selectCls("min-w-40")} value={stage} onChange={(e) => setStage(e.target.value)}><option value="">{tx("sf.174")}</option>{stages.map(([id, n]) => <option key={id} value={id}>{n}</option>)}</select>
-        <Button size="sm" disabled={!picked.length} onClick={() => setEdit({ grades: d.grades.filter((g) => picked.includes(g["id"])) })}><Plus className="size-4" /> {tx("sf.m05", { p0: picked.length })}</Button>
-        <Button size="sm" variant="outline" onClick={() => setPicked(grades.filter((g) => !prices.some((p) => p["grade_id"] === g["id"])).map((g) => g["id"]))}>{tx("sf.175")}</Button>
+        {!ro && <><Button size="sm" disabled={!picked.length} onClick={() => setEdit({ grades: d.grades.filter((g) => picked.includes(g["id"])) })}><Plus className="size-4" /> {tx("sf.m05", { p0: picked.length })}</Button>
+        <Button size="sm" variant="outline" onClick={() => setPicked(grades.filter((g) => !prices.some((p) => p["grade_id"] === g["id"])).map((g) => g["id"]))}>{tx("sf.175")}</Button></>}
       </div>
       <div className="overflow-x-auto rounded-2xl border bg-card">
-        <table className="w-full text-sm"><thead className="bg-muted/50 text-xs"><tr>{["", tx("sf.123"), tx("sf.124"), tx("sf.095"), tx("sf.096"), tx("sf.125"), tx("sf.084"), tx("sf.089")].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
+        <table className="w-full text-sm"><thead className="bg-muted/50 text-xs"><tr>{(ro ? [tx("sf.123"), tx("sf.124"), tx("sf.095"), tx("sf.096"), tx("sf.125"), tx("sf.084")] : ["", tx("sf.123"), tx("sf.124"), tx("sf.095"), tx("sf.096"), tx("sf.125"), tx("sf.084"), tx("sf.089")]).map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
           <tbody>{grades.map((g) => { const p = prices.find((x) => x["grade_id"] === g["id"]); return (
             <tr key={g["id"]} className="border-t">
-              <td className="p-2"><input type="checkbox" aria-label={tx("sf.t03", { p0: g["name"] })} checked={picked.includes(g["id"])} onChange={(e) => setPicked(e.target.checked ? [...picked, g["id"]] : picked.filter((x) => x !== g["id"]))} /></td>
+              {!ro && <td className="p-2"><input type="checkbox" aria-label={tx("sf.t03", { p0: g["name"] })} checked={picked.includes(g["id"])} onChange={(e) => setPicked(e.target.checked ? [...picked, g["id"]] : picked.filter((x) => x !== g["id"]))} /></td>}
               <td className="p-2">{g["stage"]}</td><td className="p-2 font-medium">{g["name"]}</td>
               <td className="p-2">{p ? money(p["term1"]) : "—"}</td><td className="p-2">{p ? money(p["term2"]) : "—"}</td><td className="p-2 font-semibold">{p ? money(num(p["term1"]) + num(p["term2"])) : "—"}</td>
               <td className="p-2"><span className="rounded-full bg-muted px-2 py-0.5 text-xs">{p ? PRICE_STATUS[p["status"]] : tx("sf.126")}</span></td>
-              <td className="p-2"><div className="flex gap-1"><Button size="sm" variant="ghost" aria-label={tx("sf.127")} onClick={() => setEdit({ grades: [g], ...(p ? { price: p } : {}) })}><Pencil className="size-4" /></Button>{p && <PriceActions p={p} save={save} />}</div></td>
+              {!ro && <td className="p-2"><div className="flex gap-1"><Button size="sm" variant="ghost" aria-label={tx("sf.127")} onClick={() => setEdit({ grades: [g], ...(p ? { price: p } : {}) })}><Pencil className="size-4" /></Button>{p && <PriceActions p={p} save={save} />}</div></td>}
             </tr>); })}</tbody></table>
-        {!grades.length && <p className="p-6 text-center text-sm text-muted-foreground">{tx("sf.176")}</p>}
+        {!grades.length && <p className="p-6 text-center text-sm text-muted-foreground">{offered === undefined ? "…" : "لا توجد صفوف مفعّلة لهذه المدرسة في العام المختار. فعّلها من «المراحل والصفوف»."}</p>}
       </div>
       {edit && <PriceDialog title={edit.grades.length > 1 ? tx("sf.t18", { p0: edit.grades.length }) : tx("sf.t19", { p0: edit.grades[0]?.["name"] })} pending={save.isPending} onClose={() => setEdit(null)}
         initial={{ term1: String(edit.price?.["term1"] ?? ""), term2: String(edit.price?.["term2"] ?? ""), notes: String(edit.price?.["notes"] ?? "") }}
@@ -195,19 +201,19 @@ function TuitionPrices({ schoolId, year, d }: { schoolId: string; year: string; 
   );
 }
 
-function TransportPrices({ schoolId, year, d }: { schoolId: string; year: string; d: Setup }) { const tx = useT();
+function TransportPrices({ schoolId, year, d, ro }: { schoolId: string; year: string; d: Setup; ro: boolean }) { const tx = useT();
   const save = useSave(schoolId);
   const [edit, setEdit] = useState<{ type: string; label: string; price?: Row } | null>(null);
   const prices = d.prices.filter((p) => p["kind"] === "transport" && p["year_id"] === year);
   return (
     <div className="space-y-3">
       <div className="overflow-x-auto rounded-2xl border bg-card">
-        <table className="w-full text-sm"><thead className="bg-muted/50 text-xs"><tr>{[tx("sf.128"), tx("sf.095"), tx("sf.096"), tx("sf.125"), tx("sf.084"), tx("sf.089")].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
+        <table className="w-full text-sm"><thead className="bg-muted/50 text-xs"><tr>{[tx("sf.128"), tx("sf.095"), tx("sf.096"), tx("sf.125"), tx("sf.084"), ...(ro ? [] : [tx("sf.089")])].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
           <tbody>{TRANSPORT_TYPES.map((t) => { const p = prices.find((x) => x["transport_type"] === t.value); return (
             <tr key={t.value} className="border-t"><td className="p-2 font-medium">{t.label}</td>
               <td className="p-2">{p ? money(p["term1"]) : "—"}</td><td className="p-2">{p ? money(p["term2"]) : "—"}</td><td className="p-2 font-semibold">{p ? money(num(p["term1"]) + num(p["term2"])) : "—"}</td>
               <td className="p-2"><span className="rounded-full bg-muted px-2 py-0.5 text-xs">{p ? PRICE_STATUS[p["status"]] : tx("sf.126")}</span></td>
-              <td className="p-2"><div className="flex gap-1"><Button size="sm" variant="ghost" aria-label={tx("sf.127")} onClick={() => setEdit({ type: t.value, label: t.label, ...(p ? { price: p } : {}) })}><Pencil className="size-4" /></Button>{p && <PriceActions p={p} save={save} />}</div></td></tr>); })}</tbody></table>
+              {!ro && <td className="p-2"><div className="flex gap-1"><Button size="sm" variant="ghost" aria-label={tx("sf.127")} onClick={() => setEdit({ type: t.value, label: t.label, ...(p ? { price: p } : {}) })}><Pencil className="size-4" /></Button>{p && <PriceActions p={p} save={save} />}</div></td>}</tr>); })}</tbody></table>
       </div>
       <p className="text-xs text-muted-foreground">{tx("sf.177")}</p>
       {edit && <PriceDialog title={tx("sf.t20", { p0: edit.label })} pending={save.isPending} onClose={() => setEdit(null)}
@@ -219,7 +225,7 @@ function TransportPrices({ schoolId, year, d }: { schoolId: string; year: string
 
 const EMPTY_DISCOUNT: Row = { name: "", description: "", value_type: "percent", value: "", starts: "", ends: "", kind: "tuition", terms: [1, 2], school_ids: [], stage_ids: [], grade_ids: [], automatic: false, stackable: false, priority: 0, cap: "", fixed_scope: "per_item", sibling: false, sibling_min: 2, sibling_mode: "second", sibling_tiers: [], active: true, notes: "" };
 
-function Discounts({ schoolId, d, yearName }: { schoolId: string; d: Setup; yearName: string }) { const tx = useT();
+function Discounts({ schoolId, d, yearName, ro }: { schoolId: string; d: Setup; yearName: string; ro: boolean }) { const tx = useT();
   const save = useSave(schoolId);
   const [edit, setEdit] = useState<Row | null>(null);
   const list = d.discounts.filter((x) => !yearName || x["year_key"] === yearName);
@@ -230,10 +236,10 @@ function Discounts({ schoolId, d, yearName }: { schoolId: string; d: Setup; year
   };
   return (
     <div className="space-y-3">
-      <div className="flex gap-2"><Button size="sm" onClick={() => setEdit({ ...EMPTY_DISCOUNT })}><Plus className="size-4" /> {tx("sf.145")}</Button>
-        <Button size="sm" variant="outline" onClick={() => setEdit({ ...EMPTY_DISCOUNT, name: tx("sf.129"), automatic: true, sibling: true })}>{tx("sf.178")}</Button></div>
+      {!ro && <div className="flex gap-2"><Button size="sm" onClick={() => setEdit({ ...EMPTY_DISCOUNT })}><Plus className="size-4" /> {tx("sf.145")}</Button>
+        <Button size="sm" variant="outline" onClick={() => setEdit({ ...EMPTY_DISCOUNT, name: tx("sf.129"), automatic: true, sibling: true })}>{tx("sf.178")}</Button></div>}
       <div className="overflow-x-auto rounded-2xl border bg-card">
-        <table className="w-full text-sm"><thead className="bg-muted/50 text-xs"><tr>{[tx("sf.130"), tx("sf.131"), tx("sf.132"), tx("sf.133"), tx("sf.134"), tx("sf.113"), tx("sf.135"), tx("sf.136"), tx("sf.084"), tx("sf.089")].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
+        <table className="w-full text-sm"><thead className="bg-muted/50 text-xs"><tr>{[tx("sf.130"), tx("sf.131"), tx("sf.132"), tx("sf.133"), tx("sf.134"), tx("sf.113"), tx("sf.135"), tx("sf.136"), tx("sf.084"), ...(ro ? [] : [tx("sf.089")])].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
           <tbody>{list.map((x) => (
             <tr key={x["id"]} className="border-t">
               <td className="p-2 font-medium">{x["name"]}{x["sibling_min"] && <span className="ms-1 rounded bg-primary/10 px-1 text-xs text-primary">{tx("sf.179")}</span>}{x["automatic"] && <span className="ms-1 rounded bg-muted px-1 text-xs">{tx("sf.180")}</span>}</td>
@@ -244,11 +250,11 @@ function Discounts({ schoolId, d, yearName }: { schoolId: string; d: Setup; year
               <td className="p-2 text-xs">{(x["terms"] as number[]).length === 2 ? tx("sf.139") : (x["terms"] as number[])[0] === 1 ? tx("sf.119") : tx("sf.120")}</td>
               <td className="p-2 text-xs">{x["starts"]}</td><td className="p-2 text-xs">{x["ends"]}</td>
               <td className="p-2"><span className="rounded-full bg-muted px-2 py-0.5 text-xs">{DISCOUNT_STATUS[x["date_status"]]}</span></td>
-              <td className="p-2"><div className="flex gap-1">
+              {!ro && <td className="p-2"><div className="flex gap-1">
                 <Button size="sm" variant="ghost" aria-label={tx("sf.127")} onClick={() => setEdit({ ...x, sibling: !!x["sibling_min"], sibling_min: x["sibling_min"] ?? 2, cap: x["cap"] ?? "" })}><Pencil className="size-4" /></Button>
                 <Button size="sm" variant="ghost" aria-label={tx("sf.140")} onClick={() => setEdit({ ...x, id: undefined, name: tx("sf.t21", { p0: x["name"] }), sibling: !!x["sibling_min"], sibling_min: x["sibling_min"] ?? 2, cap: x["cap"] ?? "" })}><Copy className="size-4" /></Button>
                 <Button size="sm" variant="outline" onClick={() => submit({ ...x, active: !x["active"], sibling: !!x["sibling_min"], cap: x["cap"] ?? "" })}>{x["active"] ? tx("sf.141") : tx("sf.142")}</Button>
-              </div></td>
+              </div></td>}
             </tr>))}</tbody></table>
         {!list.length && <p className="p-6 text-center text-sm text-muted-foreground">{tx("sf.181")}</p>}
       </div>

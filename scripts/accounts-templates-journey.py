@@ -100,7 +100,7 @@ async def main():
         tv = await run_import(page, D / "tpl-teachers-filled.xlsx")
         await page.screenshot(path=str(SH / "t3_teachers_preview.png"))
         check("7 teacher rows: missing and landline mobiles flagged, 1 valid", "3 صف" in tv and "1 صالح" in tv, tv[:700])
-        await page.get_by_role("button", name=re.compile("تأكيد ��ستيراد 1")).click()
+        await page.get_by_role("button", name=re.compile("تأكيد استيراد 1")).click()
         await page.get_by_text("النتيجة:").wait_for(timeout=40000)
         await page.wait_for_timeout(1500); tr = await page.locator("[role=dialog]").inner_text()
         i8 = tr.find("النتيجة:"); check("8 teacher saved; waits for first WhatsApp sign-in", "أُضيف" in tr and "بانتظار أول دخول" in tr, tr[i8:i8+600])

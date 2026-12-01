@@ -4,7 +4,7 @@ declare c record; pol record; blk text; fid uuid := gen_random_uuid(); path text
   select * into c from conversations where conversations.id=_conv;
   blk := conv_send_block(_conv);
   if blk is not null then raise exception '%', blk; end if;
-  if not c.allow_attachments then raise exception 'المرفق��ت غير مسموحة في هذه المحادثة'; end if;
+  if not c.allow_attachments then raise exception 'المرفقات غير مسموحة في هذه المحادثة'; end if;
   sch := coalesce(c.school_id,
     (select m.school_id from memberships m join schools s on s.id=m.school_id and s.is_active where m.user_id=auth.uid() and m.is_active and m.org_id=c.org_id order by m.created_at limit 1),
     (select s.id from schools s where s.org_id=c.org_id and s.is_active and is_org_owner(c.org_id) order by s.created_at limit 1));

@@ -636,7 +636,7 @@ export const ar19: Dict = {
   "ws19.forms_model.43": "حقل جديد ({p}) في «{sec}»{p2}{p3}",
   "ws19.forms_model.44": "التسمية: «{label}» ← «{label2}»",
   "ws19.forms_model.45": "النوع: {p} ← {p2}",
-  "ws19.forms_model.46": "أصبح ��لزاميًا",
+  "ws19.forms_model.46": "أصبح إلزاميًا",
   "ws19.forms_model.47": "أصبح اختياريًا",
   "ws19.forms_model.48": "نُقل من «{sec}» إلى «{sec2}»",
   "ws19.forms_model.49": "شرط الظهور: {p} ← {p2}",

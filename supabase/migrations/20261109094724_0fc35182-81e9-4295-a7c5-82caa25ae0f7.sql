@@ -241,7 +241,7 @@ end $$;
 -- settings (owner)
 create or replace function public.mq_settings(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 begin
-  if not _mq_ok(_org,null,'manage') then raise exception 'غي�� مصرح'; end if;
+  if not _mq_ok(_org,null,'manage') then raise exception 'غير مصرح'; end if;
   return (select to_jsonb(l) - 'sync_lock' from mq_link l where org_id=_org) || jsonb_build_object(
     'agents', coalesce((select jsonb_agg(jsonb_build_object('identifier',a.identifier,'email',a.email,'name',a.name,'active',a.active,'user_id',a.user_id,'user_name',(select full_name from profiles where id=a.user_id)) order by a.name) from mq_agents a where a.org_id=_org),'[]'),
     'numbers', coalesce((select jsonb_agg(jsonb_build_object('number',n.number,'school_id',n.school_id,'label',n.label,'calls',(select count(*) from mq_calls c where c.org_id=_org and c.service_number=n.number)) order by n.number) from mq_numbers n where n.org_id=_org),'[]'),

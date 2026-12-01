@@ -37,7 +37,7 @@ const DICT: Record<string, string> = {
   // marital status
   "اعزب": "Single", "عزباء": "Single", "متزوج": "Married", "متزوجه": "Married", "مطلق": "Divorced", "مطلقه": "Divorced", "ارمل": "Widowed", "ارمله": "Widowed",
   // gender / status
-  "ذكر": "Male", "انثى": "Female", "انثي": "Female", "نشط": "Active", "موقوف": "Suspended", "م��تهي": "Ended", "منتهيه الخدمه": "Ended",
+  "ذكر": "Male", "انثى": "Female", "انثي": "Female", "نشط": "Active", "موقوف": "Suspended", "منتهي": "Ended", "منتهيه الخدمه": "Ended",
   // nationality
   "سعودي": "Saudi", "سعوديه": "Saudi", "مصري": "Egyptian", "مصريه": "Egyptian", "اردني": "Jordanian", "اردنيه": "Jordanian", "سوداني": "Sudanese", "سودانيه": "Sudanese",
   "سوري": "Syrian", "سوريه": "Syrian", "يمني": "Yemeni", "يمنيه": "Yemeni", "فلسطيني": "Palestinian", "فلسطينيه": "Palestinian", "لبناني": "Lebanese", "لبنانيه": "Lebanese",

@@ -1,7 +1,9 @@
 import { CalendarDays, Layers, LayoutGrid, BookOpen, UserCog, Wallet } from "lucide-react";
 import { FeeSetup } from "@/components/student-finance/fee-setup";
 import { SchoolYearsStatus } from "@/components/school-years";
-import { createFileRoute, useRouterState } from "@tanstack/react-router";
+import { createFileRoute, useRouterState, Link } from "@tanstack/react-router";
+import { ExternalLink } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { CrudTable } from "@/components/crud-page";
 import { PageHeader } from "@/components/states";
 import { RequireSchool } from "@/components/require-school";
@@ -119,7 +121,7 @@ function Academic({ ctx }: { ctx: AppContext & { schoolId: string } }) { const t
                     { label: tx("ws25.acad.33"), render: (r) => r["departments"]?.name ?? "—" },
                   ]} />}
               </TabsContent>
-              {owner && <TabsContent value="fees"><FeeSetup schoolId={s} /></TabsContent>}
+              {owner && <TabsContent value="fees"><FeeSetup key={`${s}-${year}`} schoolId={s} schoolName={ctx.schoolName} readOnly initialYear={year} manageHref={(y, sec) => <Button variant="outline" size="sm" asChild><Link to="/app/academic-years" search={{ tab: "fees", s, y, sec } as never}><ExternalLink className="size-4" />فتح التهيئة المالية</Link></Button>} /></TabsContent>}
               {access("academic_scopes") && <TabsContent value="scopes"><StaffScopes schoolId={s} canWrite={edit("academic_scopes")} /></TabsContent>}
             </Tabs>
           </>
