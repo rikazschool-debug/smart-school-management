@@ -88,7 +88,7 @@ declare c record; ag uuid; ot uuid; begin
   if c.kind='group' and c.group_type in ('section','class','course') and _bt_off('bt_chat_groups','use') then return 'أوقف مالك المؤسسة الإرسال في مجموعات الشعب لحسابك'; end if;
   if c.kind='direct' and c.school_id is null and c.dedupe_key like 'csdirect:%' then
     if not exists(select 1 from conversation_members where conversation_id=_conv and user_id=auth.uid() and left_at is null) or not conv_access_ok(_conv) then return 'لست عضوًا في هذه المحادثة'; end if;
-    if c.status='archived' then return 'المحادثة مؤرشفة؛ ال��رسال متوقف'; end if;
+    if c.status='archived' then return 'المحادثة مؤرشفة؛ الإرسال متوقف'; end if;
     ag := split_part(c.dedupe_key, ':', 3)::uuid; ot := split_part(c.dedupe_key, ':', 4)::uuid;
     if not _cs_reach(c.org_id, ag, ot) then return 'انتهت صلاحية مراسلة خدمة العملاء لهذا الشخص؛ المحادثة للقراءة فقط'; end if;
     return null;

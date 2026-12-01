@@ -50,7 +50,7 @@ async def main():
         await v.goto(B + "/app/calls?mq=calls"); await v.wait_for_timeout(5000)
         t = await v.locator("main").inner_text(); await v.screenshot(path=f"{S}/viewer-phone.png")
         check("branch viewer sees only branch A (2 calls)", "2 مكالمة" in t and "فرع ب" not in t)
-        check("viewer has no reports/settings", "تقار��ر الاتصال" not in t and "إعدادات Maqsam" not in t)
+        check("viewer has no reports/settings", "تقارير الاتصال" not in t and "إعدادات Maqsam" not in t)
         await v.goto(B + "/app/calls?mq=settings"); await v.wait_for_timeout(3000)
         check("direct link to settings falls back for viewer", "إعدادات Maqsam" not in await v.locator("main").inner_text())
         await br.close()

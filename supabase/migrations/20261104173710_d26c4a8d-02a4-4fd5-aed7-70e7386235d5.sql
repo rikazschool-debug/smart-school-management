@@ -300,7 +300,7 @@ begin
   if mgr is not null and (mgr = e.id or not exists(select 1 from hr_employees where id=mgr and org_id=e.org_id)) then raise exception 'المدير المباشر غير صحيح'; end if;
   if exists(select 1 from hr_assignments x where x.employee_id=e.id and x.school_id=sch and x.id is distinct from _id
             and daterange(x.start_date, coalesce(x.end_date,'infinity'::date),'[]') && daterange(sd, coalesce(ed,'infinity'::date),'[]')) then
-    raise exception 'ي��جد تعيين متداخل للموظف في المدرسة نفسها'; end if;
+    raise exception 'يوجد تعيين متداخل للموظف في المدرسة نفسها'; end if;
   perform _hr_check_teacher(e, tch, sch, _id);
   if _id is null then
     insert into hr_assignments(org_id,employee_id,school_id,job_title,department,manager_id,teacher_id,start_date,end_date,is_primary,created_by)

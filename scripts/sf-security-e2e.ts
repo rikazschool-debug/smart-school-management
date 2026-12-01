@@ -29,7 +29,7 @@ try {
   const ga = await grant(acc, ["view", "collect", "discount", "export"]); const gr = await grant(reg, ["view", "transport", "discount"]);
   check("owner grants accountant and registrar finance actions from the permission tree", !ga.error && !gr.error, [ga.error?.message, gr.error?.message]);
   const Y = must(await owner.c.from("academic_years").insert({ school_id: S, name: "1448/1449", start_date: "2026-08-01", end_date: "2027-07-31", is_current: true }).select("id").single(), "year")!.id as string;
-  const STG = must(await owner.c.from("stages").insert({ school_id: S, name: "الثانو��ة" }).select("id").single(), "stage")!.id;
+  const STG = must(await owner.c.from("stages").insert({ school_id: S, name: "الثانوية" }).select("id").single(), "stage")!.id;
   const G = must(await owner.c.from("grades").insert({ school_id: S, stage_id: STG, name: "أول" }).select("id").single(), "grade")!.id;
   const T = must(await owner.c.from("terms").insert({ school_id: S, year_id: Y, name: "الفصل الدراسي الأول", start_date: "2026-08-01", end_date: "2027-07-31" }).select("id").single(), "term")!.id;
   const SEC = must(await owner.c.from("sections").insert({ school_id: S, grade_id: G, year_id: Y, term_id: T, name: "أ", capacity: 30 }).select("id").single(), "section")!.id;

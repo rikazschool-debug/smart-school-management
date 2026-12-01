@@ -131,7 +131,7 @@ begin
     if (e->>'newer')::boolean or not (e->>'changed')::boolean then continue; end if;
     update students set contract_year='يحتاج تحديث', contract_status='لا يوجد', contract_type='لا يوجد',
       contract_year_start=y.start_date, contract_synced_at=now(), contract_batch=b where id=(e->>'id')::uuid and school_id=_school;
-    nmiss := nmiss + 1; ch := ch || jsonb_build_array(jsonb_build_object('id',e->'id','old',e->'old','new',jsonb_build_object('year','يحتاج تحديث','status','لا يوجد','type','لا يوجد')));
+    nmiss := nmiss + 1; ch := ch || jsonb_build_array(jsonb_build_object('id',e->'id','old',e->'old','new',jsonb_build_object('year','يحتاج ت��دي��','status','لا يوجد','type','لا يوجد')));
   end loop;
   perform set_config('rikaz.ct_sync','',true);
   insert into ct_batches(id,org_id,school_id,year_id,year_name,file_hash,counts,changes,applied_by)

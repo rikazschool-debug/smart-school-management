@@ -522,7 +522,7 @@ begin
   if e.id is null or e.custody_id is null or e.status <> 'approved' then raise exception 'الاسترداد يرتبط بمصروف معتمد على عهدة'; end if;
   select * into c from pc_custodies where id=e.custody_id;
   if not _pc_ok(e.org_id, me, 'create', c.school_id, c.holder_id, null) then raise exception 'غير مصرح' using errcode='42501'; end if;
-  if _amount is null or _amount <= 0 or _amount <> round(_amount,2) then raise exception 'المبلغ غ��ر صالح'; end if;
+  if _amount is null or _amount <= 0 or _amount <> round(_amount,2) then raise exception 'المبلغ غير صالح'; end if;
   select coalesce(sum(amount),0) into used from pc_refunds where expense_id=_expense and status in ('pending','collected');
   if used + _amount > e.total then raise exception 'المسترد يتجاوز قيمة المصروف الأصلي (المتبقي % ريال)', e.total - used; end if;
   if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;

@@ -578,7 +578,7 @@ declare st uuid; sid uuid; s record; h record; d record; js jsonb; aid uuid; nfi
   select count(*), count(*) filter (where not exists(select 1 from storage.objects o where o.bucket_id='rikaz-files' and o.name=f.storage_path))
     into nfiles, missing from homework_submission_files sf join files f on f.id=sf.file_id where sf.submission_id=sid and sf.attempt_no is null;
   if missing > 0 then raise exception 'بعض المرفقات لم يكتمل رفعها؛ انتظر اكتمال الرفع أو احذفها ثم سلّم'; end if;
-  if coalesce(btrim(d.body),'') = '' and d.link_url is null and nfiles = 0 then raise exception 'لا يوجد محتوى للتسليم'; end if;
+  if coalesce(btrim(d.body),'') = '' and d.link_url is null and nfiles = 0 then raise exception 'لا يوجد مح��وى للتسليم'; end if;
   eff := (js->>'effective_due')::timestamptz;
   n := s.attempt_count + 1;
   insert into homework_attempts(submission_id, homework_id, student_id, attempt_no, kind, body, link_url, submitted_at, due_applied, is_late, homework_version, client_id)

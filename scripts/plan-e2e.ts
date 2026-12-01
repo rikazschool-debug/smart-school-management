@@ -177,7 +177,7 @@ async function main() {
   const sup = await user("sup", "مشرف تربوي"); const sup2 = await user("sup2", "مشرف آخر");
   for (const u of [sup, sup2]) await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: S, role: "supervisor" });
   await admin.from("supervisor_teachers").insert({ school_id: S, supervisor_user_id: sup.id, teacher_id: te1.id });
-  const TP = (x: any = {}) => ({ kind: "teacher_plan", title: "خطة تحسين", category: "assessment", teacher_id: te1.id, status: "draft", goals: [], plan: {}, ...x });
+  const TP = (x: any = {}) => ({ kind: "teacher_plan", title: "خ��ة تحسين", category: "assessment", teacher_id: te1.id, status: "draft", goals: [], plan: {}, ...x });
   const tpool = must(await sup.c.rpc("edu_pool", { _school: S, _kind: "teacher_plan", _q: "" }), "tpool") as any[];
   check("supervisor pool lists only assigned teachers", tpool.length === 1 && tpool[0].id === te1.id, tpool);
   check("supervisor without assignment cannot create", !!(await sup2.c.rpc("edu_save", { _school: S, _id: null, _rev: null, _p: TP() })).error);
