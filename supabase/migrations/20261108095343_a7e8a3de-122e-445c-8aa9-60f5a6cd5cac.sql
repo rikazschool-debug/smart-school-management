@@ -704,7 +704,7 @@ declare f evt_forms; clean jsonb; aud text; begin
   if not exists(select 1 from jsonb_array_elements(clean) x where x->>'role' = 'name' and x->>'audience' in ('all','external')) and aud <> 'internal' then
     raise exception 'اربط حقلًا بـ«اسم المشارك» يظهر للخارجيين قبل النشر'; end if;
   if aud <> 'internal' and not exists(select 1 from jsonb_array_elements(clean) x where x->>'role' = 'phone' and x->>'required' = 'true' and x->>'audience' in ('all','external')) then
-    raise exception 'اربط حقل جوال إلزاميًا بـ«جوال التواصل» يظهر للخارجيين قبل النشر'; end if;
+    raise exception 'ار��ط حقل جوال إلزاميًا بـ«جوال التواصل» يظهر للخارجيين قبل النشر'; end if;
   if f.version > 0 and (select fields from evt_form_versions where form_id=f.id and version=f.version) = clean then raise exception 'لا تغييرات منذ آخر إصدار منشور'; end if;
   update evt_forms set version=version+1, updated_at=now() where id=f.id returning * into f;
   insert into evt_form_versions(form_id, version, fields, published_by) values (f.id, f.version, clean, auth.uid());
@@ -920,7 +920,7 @@ language plpgsql security definer set search_path to 'public' as $$
 declare i evt_items; en text; ep text; ma boolean; mn text; begin
   select * into i from evt_items where id=_item;
   if i.id is null or i.kind <> 'trip' or not _evt_guardian_of(_student, auth.uid()) or not exists(select 1 from _evt_targets(_item) t where t.student_id=_student) then
-    raise exception 'الرحلة غير متاحة ل��ذا الابن' using errcode='42501'; end if;
+    raise exception 'الرحلة غير متاحة لهذا الابن' using errcode='42501'; end if;
   if i.status <> 'published' or not i.consent_required then raise exception 'الرحلة لا تستقبل الردود الآن'; end if;
   if i.consent_deadline is not null and now() > i.consent_deadline then raise exception 'انتهى موعد الرد'; end if;
   if _decision not in ('approved','declined') then raise exception 'اختر موافقة أو رفض'; end if;

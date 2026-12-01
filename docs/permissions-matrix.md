@@ -57,7 +57,7 @@ Follow-up: homework creation uses the same scoped cache dimensions and explicit 
 | Subject group (course+section) | monitor | monitor | — | — | — | moderator if assigned | member if enrolled | ✘ | — | — |
 | Add/remove manual group members | ✔ org | ✔ own school | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ |
 | Publisher label | derived from scope: «إدارة المدرسة — <school>» / «إدارة المؤسسة — <org>»; free text ignored; stored on each version with `published_by` | | | | | | | | | |
-| Cleanup health & alerts | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ read |
+| Cleanup health & alerts | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ��� read |
 
 Protections: the last active owner cannot be deactivated or demoted; ownership changes are not possible through role change; roles never carry across organizations; invitations issued by a role that is no longer authorized are flagged `needs_review` and grant nothing until the owner re-issues them; each change is written to `access_audit` (before/after/reason). Open screens re-check the user's roles every 30 s and on focus; when they change, cached data and live subscriptions are dropped.
 
@@ -669,7 +669,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 | تعديل مسودة/مستكمل | صاحبه ما دام الإسناد ساريًا | صاحبه | صاحبه أو المستلَم | — | — | — |
 | طلب استكمال / اعتماد | لا | لا | ما لم يكتبه | — | في نطاقه ومدته، ولا ما كتبه | إن كان الكاتب المدير، ومحاضر المجموعة |
 | اطلاع وتعقيب | — | صاحب السجل بعد الإرسال | — | — | — | — |
-| إصدار النماذج المشتركة | — | — | يقترح تخصيص فرعه (مسودة) | — | مفوَّض ا��نماذج ينشر ما لم يُعدّه | يعدّ ويرسل؛ لا ينشر ما أعدّه |
+| إصدار النماذج المشتركة | — | — | يقترح تخصيص فرعه (مسودة) | — | مفوَّض النماذج ينشر ما لم يُعدّه | يعدّ ويرسل؛ لا ينشر ما أعدّه |
 | بعد انتهاء الإسناد | لا وصول (إلا تفويض قراءة محدد) | — | يسلّم المتابعات | — | — | يسلّم ويمنح قراءة |
 - Educational supervision forms: base templates are view/preview only; only the org owner or a forms delegate adopts one (sv_form_adopt) into a fixed org version (adopter + date) before any record can use it — enforced server-side.
 - Supervision stage 3: sv3_* uses current exact assignment/branch checks. Principal and owner coordinate visits; supervisor works within live assigned teachers/courses/subjects. Peer teacher writes only own reflection, not confidential documentation. Recommendation owner submits; independent coordinator verifies. Internal evidence denied to teachers and other branches, including signed-link creation after assignment ends.
@@ -842,7 +842,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 | سجل الرسائل | au_view.runs مع تفويض ونطاق القاعدة؛ نص المعاينة الكامل لمدير النظام فقط؛ دون أرقام الهواتف |
 | تنزيل ملف PDF/Excel محفوظ | قراء التقرير المسموحون بـRLS فقط، برابط 60 ثانية؛ السحب لا يبطل رابطًا صدر قبل أقل من دقيقة |
 | الموافقة على التواصل | تسجيل مدير النظام فقط؛ وجود الهاتف وحده لا يُعد موافقة؛ يعاد فحصها قبل الإرسال |
-| إعادة حسم رسالة غير مؤكدة | مدير النظام في المجموعة فقط، بعد التحقق من المزود؛ لا إعادة إرسال آلية |
+| إعادة حسم رسالة غير مؤكدة | م��ير النظام في المجموعة فقط، بعد التحقق من المزود؛ لا إعادة إرسال آلية |
 | العامل الخادمي | سر خادمي ثم دوال داخلية خدمية؛ عامل الإرسال يحتاج بوابتين حيتين مطفأتين حاليًا؛ لا تغيير لصلاحيات التشغيل الأصلية |
 
 - 2026-11-27: إعادة تنظيم قائمة أقسام مركز الأتمتة بصريًا إلى مجموعات رئيسية وأقسام فرعية. ما زال إظهار كل قسم محكومًا بـ`tabAllowed` وبالصلاحيات والتفويض نفسيهما؛ لا تغيير للوصول أو المسارات أو قاعدة البيانات.

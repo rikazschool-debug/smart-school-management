@@ -105,7 +105,7 @@ declare r pickup_requests; p attendance_policies;
 begin
   select * into r from pickup_requests where id=_id for update;
   if r.id is null or not public.att_gate(r.school_id) then raise exception 'غير مصرح'; end if;
-  if r.status <> 'approved' then raise exception 'لا يبدأ التجهيز قبل اعتماد الطلب (الحالة الحالية: %)', r.status; end if;
+  if r.status <> 'approved' then raise exception 'لا ��بدأ التجهيز قبل اعتماد الطلب (الحالة الحالية: %)', r.status; end if;
   if r.delegate_mode='authorized' and not exists(select 1 from authorized_pickups where id=r.pickup_person_id and active) then raise exception 'المستلم لم يعد مفوضًا'; end if;
   if r.delegate_mode='one_time' then
     if r.delegate_status is distinct from 'approved' then raise exception 'تفويض المستلم لم يُعتمد بعد'; end if;

@@ -34,7 +34,7 @@
 - `ADMS_INGEST_KEYS` — مصفوفة JSON: `key_id`, `secret`, `bridge_org_id`, `rikaz_org_id`, `scope: "events:ingest"`, `enabled`, واختياريًا `not_before`/`expires_at` (يسمح بمفتاحين أثناء التدوير).
 - `ADMS_EVENTS_INTAKE=enabled` — يفتح المستقبل. بدونه 503.
 
-## اختلافات/نقاط تحتاج اتفاقًا مع العقد
+## اختلافات/نقاط تحتاج اتفاق��ا مع العقد
 1. المسار خارج `/api/public/`؛ يعمل لأن الموقع المنشور عام. إن قُيّدت رؤية الموقع لاحقًا سيُحجب المسار.
 2. يجب نجاح مزامنة واحدة قبل أي تسليم؛ قبلها كل حركة `rejected/scope_or_mapping_requires_review` (الجسر يضعها review).
 3. جهاز لم يُزامن بعد: الحركة تُقبل خامًا بحالة `device_unknown` ولا تُعالج حتى يظهر الجهاز.

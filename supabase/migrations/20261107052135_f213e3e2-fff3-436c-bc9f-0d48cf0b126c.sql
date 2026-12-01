@@ -390,7 +390,7 @@ returns jsonb language plpgsql stable security definer set search_path to 'publi
 declare q text := nullif(btrim(coalesce(_q,'')),''); begin
   if auth.uid() is null then raise exception 'سجّل الدخول أولًا'; end if;
   if _view = 'school' then
-    if not _gv_ok(_school,'view') then raise exception 'غير مصرح' using errcode='42501'; end if;
+    if not _gv_ok(_school,'view') then raise exception 'غير ��صرح' using errcode='42501'; end if;
     return coalesce((select jsonb_agg(_gv_row(v,'full') order by v.slot_date desc, v.slot_time desc) from (select * from gv_visits v where v.school_id=_school
       and (_status is null or v.status=_status or (_status='awaiting_school' and v.awaiting='school'))
       and (_from is null or v.slot_date >= _from) and (_to is null or v.slot_date <= _to)

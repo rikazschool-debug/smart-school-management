@@ -51,7 +51,7 @@ export const askSanad = createServerFn({ method: "POST" })
       const sum = (l: ReturnType<typeof ob>[], k: "net" | "paid" | "remaining" | "discount") => l.reduce((a, o) => a + N(o[k]), 0);
       const prevDue = prev.filter((p) => p.direction.startsWith("رصيد مدين")).reduce((a, p) => a + N(p.remaining), 0);
       const credit = [...fees, ...prev].reduce((a, o) => a + N(o.credit), 0);
-      return { name: st["name"], school: st["school"], academic_year: x["year_key"] ?? "كل الأعوا��", placement: place ?? (st["placed"] ? undefined : "غير مسكّن حاليًا"),
+      return { name: st["name"], school: st["school"], academic_year: x["year_key"] ?? "كل الأعوام", placement: place ?? (st["placed"] ? undefined : "غير مسكّن حاليًا"),
         fees, discounts: A(x["discounts"]).map(R).filter((d) => d["active"] !== false).map((d) => ({ name: d["name"], sibling_discount: R(d["snapshot"])["sibling_min"] != null, fee: KIND[String(d["kind"])], term: d["term"], amount: N(d["amount"]) })),
         transport: A(x["transport"]).map(R).filter((t) => t["active"] || t["exempt"]).map((t) => ({ term: t["term"], type: TT[String(t["transport_type"])] ?? t["transport_type"], bus: R(t["bus"])["code"], exempt: !!t["exempt"] })),
         previous_balances: prev, credit_moves: A(x["credit_moves"]).map(R).map((m) => ({ kind: m["kind"] === "refund" ? "استرداد" : "استخدام رصيد دائن", amount: N(m["amount"]), date: String(m["created_at"] ?? "").slice(0, 10) })),
@@ -167,7 +167,7 @@ ${staff ? "" : "- المستخدم ولي أمر/طالب: أجب فقط عن ب
 - الرصيد الدائن (credit_available) رصيد للطالب وليس دَينًا عليه، ولا يُحسب سدادًا نقديًا.
 - ارفض بلطف أي سؤال خارج المنصة أو خارج صلاحيات هذا المستخدم (أخبار، برمجة، مواضيع عامة...)، ولا تذكر أي طالب غير وارد في السجلات.
 - الأعداد count هي العدد الكلي، وrows عينة قد تكون مقتطعة.
-- total_due لكل طالب = المتبقي من رسوم العام + الرصيد السابق المدين. إذا سُئلت عن طلاب عليهم أكثر من مبلغ فاعتمد students_due_more_than_amount كما هو (العدد والقائمة) ولا تجمع بنفسك؛ وإن كانت القائمة أقصر من العدد فاذكر العدد الكلي.
+- total_due لكل طالب = المتبقي من رسوم العام + الرصيد السابق المدين. إذا سُئلت عن طلاب عليهم أكثر من مبلغ فاعتمد students_due_more_than_amount كما هو (العدد والقائمة) ولا تجمع ��نفسك؛ وإن كانت القائمة أقصر من العدد فاذكر العدد الكلي.
 - الأرقام المالية تؤخذ كما هي من السجلات المالية لركاز (تشغيلية وليست مستندات وافق الرسمية)؛ الرصيد السابق منفصل عن رسوم العام، ولا تُظهر رسومًا غير مهيأة على أنها صفر.
 - إذا طُلب منك تسجيل سداد أو خصم أو تعديل أو إلغاء فاعتذر: «لا أستطيع تنفيذ عمليات مالية؛ يمكنك ذلك من صفحة حسابات الطلاب لمن لديه الصلاحية».
 - لا تنفذ أي عملية سداد أو تعديل؛ للاطلاع فقط.

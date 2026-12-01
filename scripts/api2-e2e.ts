@@ -225,7 +225,7 @@ try {
   const ex = (await save({ scope_type: "schools", school_ids: [A], scopes: { students: { read: true } } })).data as any;
   await admin.from("api_keys").update({ starts_at: new Date(Date.now() - 7200e3).toISOString(), expires_at: new Date(Date.now() - 60e3).toISOString() }).eq("id", ex.key.id);
   const exr = await call(ex.secret, "GET", ["students"]);
-  const rv = await owner.c.rpc("api_key_status", { _id: fa.key.id, _status: "revoked", _reason: "اختبار الإلغاء" });
+  const rv = await owner.c.rpc("api_key_status", { _id: fa.key.id, _status: "revoked", _reason: "اخت��ار الإلغاء" });
   const rvr = await call(fa.secret, "GET", ["students"]);
   const rvs = await owner.c.rpc("api_key_save", { _org: org, _id: fa.key.id, _p: { name: "x", system_name: "y", scope_type: "schools", school_ids: [A], scopes: {}, rev: 1 }, _reason: "تعديل بعد الإلغاء" });
   const ro = await owner.c.rpc("api_key_rotate", { _id: fb.key.id, _grace_min: 0, _reason: "تدوير" });

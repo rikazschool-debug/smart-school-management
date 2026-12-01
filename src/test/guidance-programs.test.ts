@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { countLabel, programIssues, schoolYear } from "@/components/guidance/case-model";
-const ok = { kind: "preventive", domain: "behavioral", title: "برنامج الانضباط", objectives: "خفض التأخر الصباحي", indicator: "نسبة التأخر", start_date: "2026-11-01", end_date: "2026-12-01" };
+const ok = { kind: "preventive", domain: "behavioral", title: "برنامج الانضباط", objectives: "خفض التأ��ر الصباحي", indicator: "نسبة التأخر", start_date: "2026-11-01", end_date: "2026-12-01" };
 describe("guidance programs and reports", () => {
   it("complete program passes", () => { expect(programIssues(ok)).toEqual([]); });
   it("program needs objectives of 10 characters", () => { expect(programIssues({ ...ok, objectives: "قصير" })).toContain("اكتب أهداف البرنامج (10 أحرف على الأقل)"); });

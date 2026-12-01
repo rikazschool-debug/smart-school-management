@@ -176,7 +176,7 @@ const ar: Record<string, string> = {
   "ws22.mt.requests.120": "إتاحة الباص",
   "ws22.mt.requests.121": "أوقات الزيارة",
   "ws22.mt.requests.122": "التواصل: {contact}",
-  "ws22.mt.requests.123": "الأع��ال المنفذة ({completed_by})",
+  "ws22.mt.requests.123": "الأعمال المنفذة ({completed_by})",
   "ws22.mt.requests.124": "اعتماد الإنجاز",
   "ws22.mt.requests.125": "راجع الأعمال والإثباتات. الإعادة للاستكمال تحتاج ملاحظات.",
   "ws22.mt.requests.126": "التكلفة الفعلية المعتمدة (اختياري)",

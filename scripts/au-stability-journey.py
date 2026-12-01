@@ -19,7 +19,7 @@ async def main():
         p.on("pageerror", lambda e: print("PAGEERROR:", e))
         try:
             await sign_in(p, B, F["owner"], F["pw"], "/app/automation?tab=settings")
-            await expect(p.get_by_role("heading", name="الإيق��ف الطارئ للمجموعة")).to_be_visible(timeout=40_000)
+            await expect(p.get_by_role("heading", name="الإيقاف الطارئ للمجموعة")).to_be_visible(timeout=40_000)
             await p.get_by_role("button", name="إيقاف طارئ", exact=True).click()
             await p.get_by_role("alertdialog").get_by_label("سبب الإيقاف الطارئ").fill(REASON)
             await p.get_by_role("alertdialog").get_by_role("button", name="إيقاف كل الأتمتة").click()

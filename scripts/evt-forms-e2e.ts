@@ -107,7 +107,7 @@ try {
   const pubA = await R(ownerA, "evt_tpl_publish", { _org: OA, _school: null, _kind: "apply", _rev: svA.d?.draft_rev });
   check("registration form v1 published", !pubA.e && pubA.d.version === 1, pubA.e ?? svA.e);
   const ce = await R(p1, "evt_tpl_effective", { _school: S1, _kind: "course" });
-  const c1 = await R(p1, "evt_save", { _p: { ...base("course", S1, { budget: "500" }, ce.d.version_id)._p, title: "دورة تجربة النماذج", reg_opens: soon(-1), reg_closes: soon(72) } });
+  const c1 = await R(p1, "evt_save", { _p: { ...base("course", S1, { budget: "500" }, ce.d.version_id)._p, title: "دورة تجربة النم��ذج", reg_opens: soon(-1), reg_closes: soon(72) } });
   check("course created", !c1.e, c1.e);
   const cg = await R(p1, "evt_get", { _id: c1.d.id });
   check("course bound to registration form v1", cg.d.form_version === 1 && cg.d.apply_tpl.version === 1 && !cg.d.apply_tpl.outdated, cg.d.apply_tpl);

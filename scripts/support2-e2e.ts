@@ -128,7 +128,7 @@ try {
     !!escP.error && !esc.error && esc.data === esc2.data && paGet.data?.ticket?.body === "يحدث عند الحصة الثالثة فقط في فرع ب" && !paJson.includes("لا يحفظ الحضور") && !paJson.includes(T), [escP.error?.message, esc.error, paGet.error]);
   check("15 platform admin can't open the internal ticket; the internal ticket shows the platform reference to the owner",
     !!paInternal.error && (ownInt.data.ticket.escalations ?? []).some((x: any) => x.id === P) && ids(await list(pa, "manage")).includes(P), [paInternal.error, ownInt.data?.ticket?.escalations]);
-  const f = await owner.c.rpc("create_support_file", { _ticket: T, _name: "داخلي.png", _mime: "image/png", _size: 100 });
+  const f = await owner.c.rpc("create_support_file", { _ticket: T, _name: "دا��لي.png", _mime: "image/png", _size: 100 });
   const fid = (f.data as any[])?.[0]?.id;
   const paFiles = await pa.c.rpc("support_files", { _ticket: T }), paRead = await pa.c.rpc("can_read_file", { _file: fid });
   check("16 internal attachments are not shared with the platform", !f.error && ((paFiles.data ?? []) as any[]).length === 0 && paRead.data === false, [f.error, paFiles.data, paRead.data]);
