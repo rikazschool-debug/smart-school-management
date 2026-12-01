@@ -351,9 +351,9 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 - حد: كل المدارس بتوقيت الرياض؛ لا يوجد حقل منطقة زمنية لكل مدرسة (ينتظر قرار المالك).
 - AC2: rls-e2e 94/94 بعد الإصلاح السابق (تواريخ مشتقة من اليوم).
 - AC3 وقت الخادم: حالات تحميل/فشل/إعادة محاولة؛ لا مسح قبل التحقق؛ وقت الوصول من رد الخادم (at). متصفح 14/14 (j1).
-- AC4 التفويض: pickup_arrived(_id,_id_last4,_confirmed) يتطلب تأكيدًا صريحًا من الموظف، الطلب لليوم نفسه، 3 محاولات غير مطابقة توقف التفوي�� وتُشعر المعتمدين، تعديل المستلم يعيد العدّاد والمراجعة؛ identity_checked_by/at يُسجلان دون رقم الهوية. متصفح 12/12 (j2) من ولي الأمر ← الوكيل ← الأمن، تسليم متزامن مرة واحدة.
+- AC4 التفويض: pickup_arrived(_id,_id_last4,_confirmed) يتطلب تأكيدًا صريحًا من الموظف، الطلب لليوم نفسه، 3 محاولات غ��ر مطابقة توقف التفوي�� وتُشعر المعتمدين، تعديل المستلم يعيد العدّاد والمراجعة؛ identity_checked_by/at يُسجلان دون رقم الهوية. متصفح 12/12 (j2) من ولي الأمر ← الوكيل ← الأمن، تسليم متزامن مرة واحدة.
 - AC5: تكرار الإطارات (BarcodeDetector وهمي) → طلب واحد، جلستان متزامنتان → تسجيل واحد ومسبقًا، ملغاة، فرع آخر، انقطاع أثناء الطلب ثم إعادة، الفصل بين «قُرئت» و«أكد الخادم». دليل ميداني داخل «حضور الطلاب والنداء بالمسح» (تبويب دليل الاختبار الميداني).
-- AC6 فرعان (متصفح 17/17، j3): حضور في الموعد (أ) ووصول متأخر (ب)، مراجعة ثم اعتماد، وصول بعد الاعتماد = متأخر، استئذان وتسليم وخروج ثم عودة (حضر 2 / داخل الآن 1 ثم 2)، تسكين ��اد�� مستبعد. XLSX وPDF فُتحا: المقارنة أ=2/2/خروج 1/100%، ب=3 سجلات/متأخر 2/غائب 1/66.7% (المقام = السجلات المحسومة). اكتُشف وأُصلح: المرشد والأمن كانوا يرون السجلات بلا أسماء (att_day_rows).
+- AC6 فرعان (متصفح 17/17، j3): حضور في الموعد (أ) ووصول متأخر (ب)، مراجعة ثم اعتماد، وصول بعد الاعتماد = متأخر، استئذان وتسليم وخروج ثم عودة (حضر 2 / داخل الآن 1 ثم 2)، تسكين قادم مستبعد. XLSX وPDF فُتحا: المقارنة أ=2/2/خروج 1/100%، ب=3 سجلات/متأخر 2/غائب 1/66.7% (المقام = السجلات المحسومة). اكتُشف وأُصلح: المرشد والأمن كانوا يرون السجلات بلا أسماء (att_day_rows).
 - AC7: من دوال الحضور القابلة للاستدعاء، attendance_policy كانت بلا فحص → أُغلقت (اختبار). create/submit_pickup_request تتحقق من صلة ولي الأمر الموثقة. بقية الدوال تفحص الدور داخليًا.
 - الانحدار: attendance-e2e 104/104، rls-e2e 94/94، vitest 27/27.
 
@@ -616,12 +616,12 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - Reverted: bus follow-up template no longer has maint_bus.fleet (owner instruction: only explicitly granted users add buses). Evidence: maint-e2e 21c.
 - Inspection/license alerts: maint-e2e 21c (10 days = soon, 40 = valid; one alert each to transport + follow-up after two ticks). maint-e2e 30/30.
 - Browser reopen journeys (maint-journey.py): bus 14/14, school 10/10 — request pending, executor cannot decide, reject with reason, approve → cycle 2 with previous closure in history, bus stays «متاح للخدمة». Test rows cleaned (7 requests, 6 buses).
-- Demo isolation: all 19 demo accounts belong only to «مجموعة ركاز التجريبية»; FOUND demo-admin@rikaz.demo was a platform admin (reach into real orgs incl. Al-Malki) → removed from platform_admins and from the demo buttons.
+- Demo isolation: all 19 demo accounts belong only to «مجموعة ركاز ال��جريبية»; FOUND demo-admin@rikaz.demo was a platform admin (reach into real orgs incl. Al-Malki) → removed from platform_admins and from the demo buttons.
 - Resume point: live-session revocation in browser → duties/substitutes → class visits/teacher evaluation → imports/grade visibility → timetable regression → screens/phone/reports → security review.
 
 ## 2026-11-04 (b) — Bus workflow per owner + custody recipient by unit
 - Bus maintenance officer template now org-scope (sees all branches' buses/requests); follow-up stays branch. Bus requests assigned only by group owner or bus maintenance staff (forward), not follow-up. New steps: استلام الباص → صيانة بملاحظات → تسليم الباص للمدرسة → follow-up approve/return/notes. Evidence: maint-e2e 32/32 (19b, 21a), browser bus 16/16.
-- Custody form: «الجهة المستفيدة» = branches + صيانة الباصات + ��يانة المدارس; branch lists only that branch's custody-eligible people (no maintenance staff); units list only their maintenance staff with procurement rights. Browser checked as owner.
+- Custody form: «الجهة المستفيدة» = branches + صيانة الباصات + صيانة المدارس; branch lists only that branch's custody-eligible people (no maintenance staff); units list only their maintenance staff with procurement rights. Browser checked as owner.
 - Demo platform-owner removed (it reached real orgs).
 - pc-e2e 30/32: checks 11/17 expect attachment-required rules that migration 20261103191546 removed deliberately; awaiting owner decision. pc2-e2e 20/20.
 
@@ -810,7 +810,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 ## B5 مجموعات الشعب (Nov 8 2026)
 - class-groups-e2e 30/30، comm-e2e 95/95، class-groups-journey 9/9 (كمبيوتر/جوال). أرشفة مجموعات المواد مسجلة في class_group_runs. بيانات الاختبار حُذفت. لم يُنشر.
 - واتساب: أكد المالك في 8 نوفمبر 2026 أنه جرّب الدخول برمز واتساب فعليًا ونجح. هذا تأكيد من المالك، ومختلف عن اختبارات idl/b48 التي حاكت الإرسال فقط؛ لم يُسجَّل لدينا رد المزود أو التسليم بأنفسنا.
-- B5 قبول ما قبل النشر: class-groups-e2e 32/32، comm-roles-e2e 36/36، comm-e2e 95/95، class-groups-journey 19/19؛ التفاصيل وخطة الانتقال في docs/class-groups-acceptance.md. بيانات cge- حُذفت.
+- B5 قبول ما قبل النشر: class-groups-e2e 32/32، comm-roles-e2e 36/36، comm-e2e 95/95، class-groups-journey 19/19؛ التفاصيل وخطة الانتقال في docs/class-groups-acceptance.md. بيانات cge- حُذف��.
 
 ## 2026-11-08 — B6 identity privacy in section groups (preview only, not published)
 - Server: conv_messages RPC, _cg_sender_visible RLS on messages/conversation_members/files, storage via _storage_file_ok; conversation_people, class_group_members, search_messages filtered.
@@ -1379,7 +1379,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - مراقبة: لوحة مؤشرات من بيانات حقيقية، قائمة عمليات بترقيم على الخادم، مسار الخطوات على الرسم، إعادة محاولة للمعزولة فقط، سجل تدقيق.
 - أ��ن: الأوامر الجديدة للمالك فقط (_au_owner) ومرفوضة للمدير ولمالك مجموعة أخرى وللزائر؛ سُحبت أي صلاحية مباشرة على au_trace وtest_pool_claims؛ لا تنبيهات أمنية جديدة من الترحيل.
 - اختبارات: automation-phase5-e2e 50/50؛ ومعها بالتوازي automation-phase4 105/105، phase4b 67/67، registry 40/40، automation-e2e 30/30، admin-e2e 51/51. القياسات: رسم 200 عنصر 2ms، قائمة 121 قاعدة 39ms، لوحة 1000 عملية 51ms.
-- واجهة (Playwright بحساب مالك اصطناعي): بناء قاعدة «تكليف متأخر → إشعار لمسند التكليف» بالمتغير، حفظ المسودة، المحاكاة، ظهورها في القائمة — دون أخطاء صفحة.
+- و��جهة (Playwright بحساب مالك اصطناعي): بناء قاعدة «تكليف متأخر → إشعار لمسند التكليف» بالمتغير، حفظ المسودة، المحاكاة، ظهورها في القائمة — دون أخطاء صفحة.
 - لم يُفعَّل أي قاعدة على بيانات حقيقية، ولا إنتاج ولا نشر.
 
 
@@ -1402,7 +1402,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - الأدلة: automation-platform-b2-e2e 39/39؛ انحدار: platform-b 67/67، registry 40/40، automation 30/30، phase4 105/105، phase4b 67/67، phase5 50/50، phase6 82/82، sf-carry 19/19. حمل 10 آلاف طالب: دفعة 0.8s، استعلام كامل 3.1s. 50 ألفًا لم يُقس (حد معروف موثق).
 - التقرير: docs/automation-platform-phase-b-final.md. لا إنتاج، لا نشر، لا قواعد مفعّلة، لا رسائل، لا تغيير مهام مجدولة.
 
-## مركز الأتمتة — إغلاق نو��قص المرحلة B (Nov 26 2026، الاختبار فقط)
+## مركز الأتمتة — إغلاق نواقص المرحلة B (Nov 26 2026، الاختبار فقط)
 - المصادر الثمانية: سجلات اصطناعية معزولة → automation-platform-b3-e2e 54/54؛ صارت «مختبرة» في السجل.
 - قراءة على دفعات حقيقية: نافذة GUC (_au_lo/_au_hi/_au_ex/_au_lim) داخل _api_rows..v4 (صارت plpgsql مع force_custom_plan)؛ 50,000 طالب: 51 دفعة، 50,000/50,000 فريدة، 3 مسوح متزامنة مع إدراج = 50,050 لكل مسح، 0 أخطاء. المستكشف التفاعلي يتوقف عند 20,000 ويعلن «مقتطع».
 - المطابقة المالية الكاملة: _au_fin_parity (خدمي فقط) → automation-fin-parity-e2e 18/18: 12,518/12,518، 0 اختلاف؛ بصمة دالتي الرصيد في _au_fin_guard. _sf_balance لم يتغير.
@@ -1468,13 +1468,13 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - Evidence: scripts/au-purge-exception-e2e.ts 14/14; afterwards 2 orgs, 6 schools, protected rule versions intact (3), guard trigger enabled.
 
 ## 29 نوفمبر — إغلاق التكليف 568 (اختبار فقط)
-- المصادر الـ39: automation-sources39-e2e 470/470. الحمل الفعلي 1,000/10,000 (11/11) و50,000 (7/7). الاستعادة والإيقاف الطارئ 9/9. قبول الواجهة: السيناريوهات 1–8 (au-acceptance-journey) و9 (au-perm-journey 5/5).
+- المصادر الـ39: automation-sources39-e2e 470/470. الحمل الفعلي 1,000/10,000 (11/11) و50,000 (7/7). الاستعادة والإيقاف الطارئ 9/9. قبول الواجهة: السيناريوهات 1–8 (au-acceptance-journey) ��9 (au-perm-journey 5/5).
 - إصلاحات: فئات قالب الصيانة = فئات قسم الصيانة؛ رسالة «forbidden» صارت عربية؛ أزرار مخرجات الخطوات في محرر الرسائل؛ تنبيه المحاكاة الجزئية.
 - غير مغلق: evaluation-e2e #25 وevt-closure #24/#26؛ 3 مجموعات اختبار موقوفة بسجل مالي محمي.
 
 ## 2026-11-30 — إغلاق المرحلة 9 للأتمتة (قاعدة الاختبار rikaz2027 فقط)
 - القرارات المعتمدة: المشغّل كل دقيقة؛ الإيقاف الطارئ يلغي المنتظر مع السبب؛ «مستبدلة» لرسالة فعالية حلّت محلها أحدث للطلب نفسه؛ تأجيل المراجعة الأمنية وصلاحيات التقييم.
-- حذف أتمتة D وE و4ب ثم مجمو��ة «اختبار المالية» المتبقية: نسختان احتياطيتان جديدتان استُعيدتا معزولتين (474 جدولًا، 834 علاقة)، ثم معاملة واحدة لكل حذف بالإجراء المعتمد. النتيجة: مجموعتان و6 مدارس، 11,913 صفًا محميًا بلا فرق.
+- حذف أتمتة D وE و4ب ثم مجموعة «اختبار المالية» المتبقية: نسختان احتياطيتان جديدتان استُعيدتا معزولتين (474 جدولًا، 834 علاقة)، ثم معاملة واحدة لكل حذف بالإجراء المعتمد. النتيجة: مجموعتان و6 مدارس، 11,913 صفًا محميًا بلا فرق.
 - إصلاح: publish_timetable يعيد فحص تعارض المناوبات بعد تبديل الجدول المعتمد (admin2 D7، timetable 31/31).
 - أدلة: السيناريو 10 من الواجهة 6/6، سند كاملًا 10/10، admin 51، admin2 45، admin-gaps 6، supervision 91، homework 37، homework2 25، hw-closure 30، lesson-att 40، evt 75، evt-forms 38، evt-closure 43، attendance 106، rls 96، comm 95، people 30، perm7 20، student-finance 32، hr 25، maint 32، pc 31/32 (مؤجل أمنيًا).
 - غير متحقق: supervision3-e2e (حساباته الاصطناعية الست محذوفة ويمنع إنشاء غيرها). ثلاثة ترحيلات في المشروع غير مطبقة على الاختبار بانتظار قرار. لا إنتاج ولا نشر ولا إرسال ولا تفعيل قواعد.

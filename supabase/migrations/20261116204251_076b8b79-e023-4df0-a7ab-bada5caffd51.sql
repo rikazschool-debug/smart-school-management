@@ -328,7 +328,7 @@ end $$;
 create or replace function public.sv_asg_events(_id uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare a sv_assignments;
 begin
-  select * into a from sv_assignments where id=_id; if not found then raise exception 'الإسناد غير موج��د'; end if;
+  select * into a from sv_assignments where id=_id; if not found then raise exception 'الإسناد غير موجود'; end if;
   if not (is_org_owner(a.org_id) or private._sv_principal(a.school_id) or a.supervisor_id=auth.uid()) then raise exception 'غير مصرح'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('action', e.action, 'actor', private._sv_name(e.actor), 'at', e.at, 'details', e.details) order by e.at desc) from sv_events e where e.entity='assignment' and e.entity_id=_id),'[]');
 end $$;
@@ -483,7 +483,7 @@ begin
   end if;
   select * into r from sv_records where id=_id for update; if not found then raise exception 'السجل غير موجود'; end if;
   if not private._sv_can_work(r) then raise exception 'لا تملك صلاحية تعديل هذا السجل'; end if;
-  if r.status not in ('draft','needs_info') then raise exception 'السجل المرسل أو المعتمد لا يُعدَّل إ��ا بعد إعادته بمسار موثّق'; end if;
+  if r.status not in ('draft','needs_info') then raise exception 'السجل المرسل أو المعتمد لا يُعدَّل إلا بعد إعادته بمسار موثّق'; end if;
   if r.rev<>_rev then raise exception 'تغيّر هذا السجل من مستخدم آخر بعد فتحك له؛ لم يُحفظ شيء، وما كتبته باقٍ أمامك'; end if;
   update sv_records set data=_data, rev=rev+1, updated_at=now() where id=_id returning * into r;
   insert into sv_record_versions(record_id, rev, status, data, actor) values (r.id, r.rev, r.status, r.data, auth.uid());

@@ -56,7 +56,7 @@ try {
   const iss2 = await approver.c.rpc("hr_contract_issue", { _id: C, _version: 1 }); check("double issue rejected", has(iss2, "سابقًا"), iss2.error);
   const frozen = await admin.from("hr_contract_versions").update({ data: { x: 1 } }).eq("contract_id", C).eq("version", 1);
   check("issued version frozen even for service writes", !!frozen.error, frozen);
-  await owner.c.rpc("hr_template_save", { _org: org, _id: tpl, _name: "قالب", _body: "نص ج��يد كليًا" });
+  await owner.c.rpc("hr_template_save", { _org: org, _id: tpl, _name: "قالب", _body: "نص جديد كليًا" });
   const mine = await emp.c.rpc("hr_my_contracts", { _org: org });
   const v1 = mine.data?.[0]?.versions?.[0];
   check("employee sees own issued contract with own pay", v1?.status === "issued" && JSON.stringify(v1.data.comp).includes("8000"), mine.data);

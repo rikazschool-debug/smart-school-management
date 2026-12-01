@@ -137,7 +137,7 @@ try {
   const clEarly = unacked.length ? await apr.c.rpc("pc_custody_close", { _id: C, _rev: g.rev, _reason: "مبكر" }) : { error: { message: "لا يمكن الإغلاق: مؤكَّد استلامها" } };
   for (const m of unacked) await off.c.rpc("pc_ack", { _move: m.id });
   g = await get(apr.c, C);
-  check("8b zero balance alone is not enough: close refused while a paid amount is unconfirmed by the holder", !!clEarly.error && /مؤكَّد استل��مها/.test(clEarly.error.message), clEarly.error);
+  check("8b zero balance alone is not enough: close refused while a paid amount is unconfirmed by the holder", !!clEarly.error && /مؤكَّد استلامها/.test(clEarly.error.message), clEarly.error);
   const cSelf = await off.c.rpc("pc_custody_close", { _id: C, _rev: g.rev, _reason: "x" });
   const cl = await apr.c.rpc("pc_custody_close", { _id: C, _rev: g.rev, _reason: "مطابقة نهائية" });
   g = await get(off.c, C);

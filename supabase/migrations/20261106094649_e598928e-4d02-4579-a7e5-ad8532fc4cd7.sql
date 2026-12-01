@@ -269,7 +269,7 @@ create or replace function public.bc_get(_id uuid) returns jsonb language plpgsq
 declare n bc_notices;
 begin
   select * into n from bc_notices where id=_id;
-  if n.id is null or not _bc_visible(n) then raise exception 'غير مصرح' using errcode='42501'; end if;
+  if n.id is null or not _bc_visible(n) then raise exception 'غير م��رح' using errcode='42501'; end if;
   return jsonb_build_object('id',n.id,'ref',n.ref,'title',n.title,'body',n.body,'status',n.status,'rev',n.rev,'target',n.target,'sent_at',n.sent_at,
     'sender',_adm_name(coalesce(n.sent_by,n.created_by)),'copied_from',(select ref from bc_notices where id=n.copied_from),
     'can',jsonb_build_object('edit', n.status='draft' and (n.created_by=auth.uid() or _bc_can_all(n.target,'draft')), 'send', n.status='draft' and _bc_can_all(n.target,'send'),

@@ -3,7 +3,7 @@ create or replace function private.sv4_teacher_list(_org uuid) returns jsonb lan
  from teachers t join schools s on s.id=t.school_id where s.org_id=_org and coalesce(t.status,'active')='active' and (private._sv4_work(t.school_id,t.id) or (t.user_id=auth.uid() and private._sv3_enabled(t.school_id))) $$;
 create or replace function private.sv4_feedback_form(_program uuid, _kind text) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare g sv4_programs; f sv_forms; begin select * into g from sv4_programs where id=_program;
- if g.id is null or not exists(select 1 from sv4_attendance x join sv4_sessions s on s.id=x.session_id where s.program_id=_program and x.user_id=auth.uid() and x.status='present') then raise exception 'التقييم ��من حضر جلسة واحدة على الأقل'; end if;
+ if g.id is null or not exists(select 1 from sv4_attendance x join sv4_sessions s on s.id=x.session_id where s.program_id=_program and x.user_id=auth.uid() and x.status='present') then raise exception 'التقييم لمن حضر جلسة واحدة على الأقل'; end if;
  f:=private._sv_form_for(g.org_id,g.school_id,_kind); if f.id is null then return null; end if;
  return jsonb_build_object('id',f.id,'title',f.title,'version',f.version,'source',f.source,'spec',f.spec); end $$;
 create or replace function private.sv4_handover_pool(_plan uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$

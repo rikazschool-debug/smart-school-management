@@ -62,7 +62,7 @@ declare i evt_items; sid uuid; nsid uuid; v_kind text; t text; s jsonb; keep uui
       end if;
     end loop;
     if exists(select 1 from evt_sessions es where es.item_id=i.id and not (es.id = any(keep)) and exists(select 1 from evt_attendance a where a.session_id=es.id)) then
-      raise exception 'لا يمكن حذف جلسة سُجّل فيها حضور'; end if;
+      raise exception 'لا يم��ن حذف جلسة سُجّل فيها حضور'; end if;
     delete from evt_sessions where item_id=i.id and not (id = any(keep));
   end if;
   perform _evt_log(i.id, null, 'edit', jsonb_build_object('rev', i.rev));

@@ -16,7 +16,7 @@ begin
     return _mt_action_core(_id,_rev,_action,_data);
   end if;
   select * into r from mt_requests where id=_id for update;
-  if r.id is null or not _mt_can_read(_id, me) then raise exception 'الطلب غير متاح' using errcode='42501'; end if;
+  if r.id is null or not _mt_can_read(_id, me) then raise exception 'ا��طل�� غير متاح' using errcode='42501'; end if;
   if _rev is not null and _rev <> r.rev then raise exception 'تم تحديث الطلب من مستخدم آخر؛ أعد التحميل' using errcode='40001'; end if;
   is_owner := _perm_owner(me, r.org_id);
   is_follow := is_owner or _mt_ok(me, r.school_id, r.kind, 'follow');
