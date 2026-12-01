@@ -695,7 +695,7 @@ declare m record; c record; rid uuid; u uuid; begin
     on conflict (message_id, reporter_id) do nothing returning id into rid;
   if rid is null then raise exception 'سبق أن أبلغت عن هذه الرسالة'; end if;
   for u in select distinct mm.user_id from memberships mm where mm.is_active and ((mm.school_id=c.school_id and mm.role in ('principal','vice_principal')) or (mm.org_id=c.org_id and mm.role='org_owner')) loop
-    perform _notify(u, c.school_id, 'report', 'بلاغ محت��ى جديد بانتظار المراجعة', null, '/app/communication?tab=manage', 'report:' || rid);
+    perform _notify(u, c.school_id, 'report', 'بلاغ محتوى جديد بانتظار المراجعة', null, '/app/communication?tab=manage', 'report:' || rid);
   end loop;
   return rid;
 end $$;

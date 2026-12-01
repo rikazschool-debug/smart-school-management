@@ -46,7 +46,7 @@ declare co record; cid uuid; c record; u record; cur boolean; key text := 'cours
       update conversation_members set role=u.r, updated_at=now() where conversation_id=cid and user_id=u.uid and left_at is null and role<>u.r and role<>'owner';
     else
       insert into conversation_members(conversation_id, user_id, role, source, visible_from) values (cid, u.uid, u.r, 'derived', case when c.history_policy='full' then '-infinity'::timestamptz else now() end);
-      perform _notify(u.uid, co.school_id, 'group', 'أُضفت إلى مجموعة المادة: ' || _course_title(_course), 'عضوية تلقائية من التسكين أو ا��تكليف', _conv_link(cid), 'crs-add:' || cid || ':' || u.uid || ':' || extract(epoch from now())::bigint);
+      perform _notify(u.uid, co.school_id, 'group', 'أُضفت إلى مجموعة المادة: ' || _course_title(_course), 'عضوية تلقائية من التسكين أو التكليف', _conv_link(cid), 'crs-add:' || cid || ':' || u.uid || ':' || extract(epoch from now())::bigint);
       insert into comm_audit(org_id, school_id, conversation_id, action, details) values (c.org_id, co.school_id, cid, 'derived_add', jsonb_build_object('user', u.uid));
     end if;
   end loop;

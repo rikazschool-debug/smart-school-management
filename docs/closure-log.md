@@ -351,7 +351,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 - حد: كل المدارس بتوقيت الرياض؛ لا يوجد حقل منطقة زمنية لكل مدرسة (ينتظر قرار المالك).
 - AC2: rls-e2e 94/94 بعد الإصلاح السابق (تواريخ مشتقة من اليوم).
 - AC3 وقت الخادم: حالات تحميل/فشل/إعادة محاولة؛ لا مسح قبل التحقق؛ وقت الوصول من رد الخادم (at). متصفح 14/14 (j1).
-- AC4 التفويض: pickup_arrived(_id,_id_last4,_confirmed) يتطلب تأكيدًا صريحًا من الموظف، الطلب لليوم نفسه، 3 محاولات غير مطابقة توقف التفوي�� وتُشعر المعتمدين، تعديل المستلم يعيد العدّاد والمراجعة؛ identity_checked_by/at يُسجلان دون رقم الهوية. متصفح 12/12 (j2) من ولي الأمر ← الوكيل ← الأمن، تسليم متزامن مرة واحدة.
+- AC4 التفويض: pickup_arrived(_id,_id_last4,_confirmed) يتطلب تأكيدًا صريحًا من الموظف، الطلب لليوم نفسه، 3 محاولات غير مطابقة توقف التفوي�� وتُشعر المعتمدين، تعديل المستلم يعيد العدّاد والمراجعة؛ identity_checked_by/at يُسجلان دون رقم الهوية. متصفح 12/12 (j2) من ولي الأمر ← الوكيل ← الأمن، تسليم متزامن مرة ��احدة.
 - AC5: تكرار الإطارات (BarcodeDetector وهمي) → طلب واحد، جلستان متزامنتان → تسجيل واحد ومسبقًا، ملغاة، فرع آخر، انقطاع أثناء الطلب ثم إعادة، الفصل بين «قُرئت» و«أكد الخادم». دليل ميداني داخل «حضور الطلاب والنداء بالمسح» (تبويب دليل الاختبار الميداني).
 - AC6 فرعان (متصفح 17/17، j3): حضور في الموعد (أ) ووصول متأخر (ب)، مراجعة ثم اعتماد، وصول بعد الاعتماد = متأخر، استئذان وتسليم وخروج ثم عودة (حضر 2 / داخل الآن 1 ثم 2)، تسكين قادم مستبعد. XLSX وPDF فُتحا: المقارنة أ=2/2/خروج 1/100%، ب=3 سجلات/متأخر 2/غائب 1/66.7% (المقام = السجلات المحسومة). اكتُشف وأُصلح: المرشد والأمن كانوا يرون السجلات بلا أسماء (att_day_rows).
 - AC7: من دوال الحضور القابلة للاستدعاء، attendance_policy كانت بلا فحص → أُغلقت (اختبار). create/submit_pickup_request تتحقق من صلة ولي الأمر الموثقة. بقية الدوال تفحص الدور داخليًا.
@@ -604,7 +604,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - الضاحية للبنين = بنين؛ الضاحية للبنات، أجيال المعالي، قناديل الشرق = بنين وبنات.
 - Correction: الضاحية للبنات was briefly set to «بنات» by inference from its name; restored to «بنين وبنات» per the owner's explicit data. Rule: never infer category from a name.
 - Automated re-runs accepted: maint 26/26, maint-roles 12/12, maint-need 8/8, maint-alerts 6/6, perm6 20/20 (principal template now includes admissions view/view_branch/decide), perm7 20/20, staff 23/23, scope 37/37, bounds 8/8, schools 13/13. Browser journeys remain separate items.
-- Browser journeys (scripts/maint-journey.py, separate accounts): school 6/6 (create → auto-assign ��� schedule + reschedule keeps previous → progress → executor cannot approve → return with notes → resubmit → follow-up approves → closed); bus 9/9 (transport officer adds bus → request with stop → same cycle → closed repair leaves bus «بانتظار فحص» → transport officer returns it with inspection note → «متاح للخدمة»).
+- Browser journeys (scripts/maint-journey.py, separate accounts): school 6/6 (create → auto-assign → schedule + reschedule keeps previous → progress → executor cannot approve → return with notes → resubmit → follow-up approves → closed); bus 9/9 (transport officer adds bus → request with stop → same cycle → closed repair leaves bus «بانتظار فحص» → transport officer returns it with inspection note → «متاح للخدمة»).
 - Fixed: adding a bus with an empty odometer failed with a technical error (mt_bus_save). Added demo account «مسؤول حركة النقل» (template مسؤول حركة النقل بالمدرسة).
 - Open: reopen after close not offered to follow-up in UI (decide if intended); live-session permission withdrawal in browser not yet run.
 - Timetable: timetable-e2e 30/30 three times in a row today; the earlier intermittent busy-teacher step (fixed with scope work) did not recur. No constraint weakened, no timeouts added.
@@ -916,7 +916,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - الدليل: staff-dir-e2e 18/18، family-readonly 30/30، rls 94/94، family-access 16/16، guardian-import 17/17. perm6 فحص 3 كان يفشل سابقًا بفروق قوالب قديمة.
 
 ## Nov 10 2026 — التقويم الموحّد داخل الفعاليات
-- أُزيل «تقويمي» من القوائم؛ /app/admin/calendar يحوّل إلى «الفعاليات ← الملخص والتقويم». يجمع التقويم الفعاليات (حسب صلاحيات evt_*) مع تكليفات/قرارات/مناوبات/اجتماعات المستخدم نفسه (adm_calendar)، دون تكرار. الكادر بلا صلاحيات فعاليات يرى تبويب الملخص بعناصره الشخصية فقط؛ ولي الأمر والطالب دون تغيير. تحقق المتصفح: معلم، ممرض، مدير، ولي أمر.
+- أُزيل «تقويمي» من القوائم؛ /app/admin/calendar يحوّل إلى «الفعاليات ← الملخص والتقويم». يجمع التقويم الفعاليات (حسب صلاحي��ت evt_*) مع تكليفات/قرارات/مناوبات/اجتماعات المستخدم نفسه (adm_calendar)، دون تكرار. الكادر بلا صلاحيات فعاليات يرى تبويب الملخص بعناصره الشخصية فقط؛ ولي الأمر والطالب دون تغيير. تحقق المتصفح: معلم، ممرض، مدير، ولي أمر.
 
 ## Nov 10 2026 — تعديل بيانات الطلاب وأولياء الأمور والكادر
 - لا يعدّل أحد بيانات الطلاب أو أولياء الأمور أو الكادر غير مالك المجموعة، أو من يمنحه المالك «تعديل» في شجرة الصلاحيات (people_family.edit / people_staff.edit). أُزيل التعديل الافتراضي عن شؤون الطلاب (القاعدة الأساسية + قالب «شؤون الطلاب»)؛ يبقى العرض. الاختبار: staff-dir-e2e 24/24، accounts-e2e 23/23 (يمنح الصلاحية صراحة).
@@ -1219,7 +1219,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 - prompt-478: عمود المرحلة للموظف بلا إسناد تدريسي يعرض «جميع مراحل الفرع» (أو اسم المرحلة الوحيدة) بدل سرد كل المراحل؛ staff_extra فقط، دون تغيير صلاحيات. منفّذ دون اختبار متصفح.
 - prompt-479: الكادر — حُذف عمود «المسمى الوظيفي» (يُكتفى بمسمى الإسناد، والفلتر صار على الإسناد)، نُقلت الهوية بعد الرقم الوظيفي في الجدول والتصدير، والمرحلة للإداري تُستنتج من مرحلة الفرع المذكورة في مسمى الإسناد (staff_extra + _stage_key) وإلا «جميع مراحل الفرع». مطابقة المسمى مختبرة بـSQL؛ الواجهة دون اختبار متصفح.
-- prompt-480: حُذف عمود «التصنيف» وفلتره من قائمة الكادر والتصدير (عرض فقط؛ بيانات ال��وارد البشرية لم تتغير).
+- prompt-480: حُذف عمود «التصنيف» وفلتره من قائمة الكادر والتصدير (عرض فقط؛ بيانات الموارد البشرية لم تتغير).
 - prompt-483: تتبع طباعة الخريطة تصنيف الغرف المختار. أُضيفت الوسوم وفلترها وإجراءات المحددين، وأُزيل تبويب سجلات المعلمين من دليل الكادر دون حذف سجلات أو توسيع وصول بقية الأدوار. طُبّق ترحيلان على قاعدة الاختبار؛ اجتازت الاختبارات ذات الصلة وفحوص PostgreSQL المحلية على بيانات اصطناعية، ولم تُتحقق رحلة متصفح بحساب مسجّل. لا نشر.
 - prompt-484: تحديث قراءات الإسناد بعد الحفظ من الكادر أو الملف الوظيفي، وعدم إعادة إرسال الإسناد عند تعديل بيانات أخرى. التصنيف يبقى من الربط بسجل معلم في الفرع، وليس من المسمى أو الإسناد. لا ترحيل أو نشر.
 - prompt-485: إزالة عمود النوع من جدول الكادر والطباعة والتصدير مع إبقاء الفلتر والإحصاءات وقاعدة التصنيف دون تغيير.
@@ -1315,7 +1315,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 - 2026-11-24 — تصميم سند القبض الجديد (أقسام بيانات الطالب/السداد، جدول البنود، الإجماليات، التوقيع) وتثبيت «الموظف المسدِّد» من الخادم؛ السندات الجديدة تحفظ المرحلة/الصف/الشعبة/ولي الأمر. منفّذ ومختَبَر (sf-transfer-e2e 11/11 + معاينة الشكل). الطباعة الفعلية من الشاشة بحساب موقّع غير متحقق.
 
-- 2026-11-24 المالية: صفحات الخصومات المطبقة وحسابات النقل والتسويات، كتالوج 61 تقريرًا، مؤشرات مالية في لوحة الفرع؛ sf-security-e2e 25/25 + فحص متصفح بحساب مالك تجريبي.
+- 2026-11-24 المالية: صفحات الخصومات المطبقة وحسابات النقل والتسويات، كتالوج 61 تقريرًا، مؤشرات مالية في لوحة الفرع؛ sf-security-e2e 25/25 + فحص متصفح بح��اب مالك تجريبي.
 
 ## Finance phase 4 — Sanad answers, receipts by year, filters, documents (Nov 24 2026, test DB)
 - Sanad reads each named student's full account from sf_get + sf_student_receipts (fees per term with due dates/overdue, discounts incl. sibling, transport, previous debit/credit, last payment, receipts); guardians get per-child accounts and a family total summed from server balances; a year named in the question (1447/1448) is used; group-level owners read only their own group's branches; staff need only finance view (sf_obligation_lines) instead of export; financial actions refused.
@@ -1458,7 +1458,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - هذه الأدلة لا تعني نشر الإصدار؛ الدمج وفحص main الناجح واعتماد manifest المحدد ومشغّل النشر المحمي تظل مطلوبة. لا إرسال فعلي أو OTP أو مكالمات أو تشغيل أجهزة في هذه المراجعة.
 
 ## 2026-11-28 — تنظيف قاعدة الاختبار rikaz2027 (موافقة مدير النظام)
-- نسخة احتياطية قبل الحذف: بيانات public 474 جدولًا/66,307 صفًا، استع��دة معزولة كاملة مع 834 علاقة (VERIFIED)؛ 893 حساب دخول عبر واجهة إدارة Auth (بلا كلمات مرور)؛ 354 ملفًا من 4 حاويات، md5 مطابق 354/354 (scripts/backup-auth-storage.ts). الأرشيف خاص في ملفات المشروع.
+- نسخة احتياطية قبل الحذف: بيانات public 474 جدولًا/66,307 صفًا، استعادة معزولة كاملة مع 834 علاقة (VERIFIED)؛ 893 حساب دخول عبر واجهة إدارة Auth (بلا كلمات مرور)؛ 354 ملفًا من 4 حاويات، md5 مطابق 354/354 (scripts/backup-auth-storage.ts). الأرشيف خاص في ملفات المشروع.
 - الحذف: 149 مجموعة معتمدة بمعرّفاتها في 5 ترحيلات، كل منها معاملة واحدة: إيقاف 42 حماية حذف داخل المعاملة فقط مع إعادة تفعيلها والتحقق قبل الالتزام، تتبع العلاقات من المجموعة إلى السجلات التابعة، رفض أي سجل مرتبط بمجموعة محمية، بصمة قبل/بعد لكل جداول المحميتين، وثبات عدد حسابات الدخول.
 - بعد الحذف: مؤسستان و6 مدارس؛ 0 حمايات معطلة و42 مفعّلة؛ دالة حماية إصدارات الأتمتة بنصها الأصلي؛ مقارنة سطرية 11,883 صفًا محميًا بلا فروق (scripts/verify-protected-backup.ts).
 - لم تُحذف حسابات دخول ولا ملفات مرفوعة (الملفات غير المرتبطة تتولاها run_file_cleanup). لا إنتاج ولا نشر ولا رسائل.

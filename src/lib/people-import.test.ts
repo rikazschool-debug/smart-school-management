@@ -14,7 +14,7 @@ function ministrySheet(grade: string, fasl: string, people: [string, string][]) 
   aoa[14] = [null, null, fasl, null, null, ":", null, "الفصل"];
   aoa[21] = [null, null, null, "كشف بيانات الطلاب"];
   aoa[24] = ["ملاحظات", "بيانات القيد", "تاريخ الميلاد", "بيانات الهوية", null, "اسم الطالب", "م"];
-  aoa[25] = [null, "حالة القيد", "Date of birth", "رقمها", "نوعها", "Student's Name", null];
+  aoa[25] = [null, "حالة ال��يد", "Date of birth", "رقمها", "نوعها", "Student's Name", null];
   people.forEach(([name, id], i) => {
     aoa.push(["", "مستجد", "2015-03-0" + (i + 1), id, "رقم الهوية", name, i + 1]);
     aoa.push(["", "", "2015-03-0" + (i + 1), "", "", "TEST STUDENT", ""]);

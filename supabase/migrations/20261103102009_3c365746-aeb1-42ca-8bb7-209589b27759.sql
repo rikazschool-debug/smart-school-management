@@ -468,7 +468,7 @@ begin
     if e.status not in ('submitted','in_review') then raise exception 'المصروف ليس قيد القرار'; end if;
     if me in (e.created_by, holder) then raise exception 'لا تبت في مصروفك'; end if;
     if not (_pc_ok(e.org_id, me, 'approve', e.school_id, null, null) or (_action='return' and _pc_ok(e.org_id, me, 'review', e.school_id, null, null))) then raise exception 'غير مصرح' using errcode='42501'; end if;
-    if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
+    if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلو��'; end if;
     nxt := case when _action='return' then 'returned' else 'rejected' end;
   elsif _action = 'approve' then
     if e.status not in ('submitted','in_review') then raise exception 'المصروف ليس قيد القرار'; end if;

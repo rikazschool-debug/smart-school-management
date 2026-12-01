@@ -50,7 +50,7 @@ create or replace function public.hr_employee_children(_emp uuid) returns jsonb 
 declare e hr_employees;
 begin
   select * into e from hr_employees where id=_emp;
-  if not found or not _hr_emp_ok(e.id,'view') then raise exception 'غير موجود أو غير مصر��'; end if;
+  if not found or not _hr_emp_ok(e.id,'view') then raise exception 'غير موجود أو غير مصرح'; end if;
   return coalesce((select jsonb_agg(distinct jsonb_build_object('id',s.id,'name',coalesce(s.display_name,s.full_name),'school',sc.name,'relationship',sg.relationship,'verified',sg.verified,
       'section',(select gl.name||' / '||se.name from enrollments en join sections se on se.id=en.section_id left join grades gl on gl.id=se.grade_id where en.student_id=s.id and en.status='active' limit 1)))
     from guardians g join student_guardians sg on sg.guardian_id=g.id join students s on s.id=sg.student_id join schools sc on sc.id=s.school_id

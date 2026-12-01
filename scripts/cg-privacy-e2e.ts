@@ -36,7 +36,7 @@ async function user(tag: string, name: string) {
 async function main() {
   if (process.argv[2] === "teardown") return teardown();
   await teardown();
-  const owner = await user("owner", "مالك"), pr = await user("pr", "مدير"), pr2 = await user("pr2", "مدير جديد"), t1 = await user("t1", "معلم مادتين"), t2 = await user("t2", "معلم شعبتين"),
+  const owner = await user("owner", "مالك"), pr = await user("pr", "مدير"), pr2 = await user("pr2", "مدير جديد"), t1 = await user("t1", "معلم مادتين"), t2 = await user("t2", "معلم شعبتي��"),
     g1 = await user("g1", "ولي ابنين"), g2 = await user("g2", "ولي شعبتين"), st = await user("st", "طالب"), staff = await user("sa", "شؤون طلاب"), st2 = await user("st2", "طالب ثان"), other = await user("op", "مدير مدرسة أخرى");
   const { data: org, error } = await owner.c.rpc("create_organization", { _org_name: "مؤسسة مجموعات الشعب", _school_name: "مدرسة الشعب" }); if (error) throw error;
   const S = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id;
@@ -69,7 +69,7 @@ async function main() {
   await admin.from("students").update({ user_id: null }).eq("id", s2.id); await admin.from("students").update({ user_id: st2.id }).eq("id", s2.id);
   console.log("members", JSON.stringify(((await admin.from("conversation_members").select("user_id, reasons").eq("conversation_id", gA).is("left_at", null)).data ?? []).map((m: any) => [m.user_id === st2.id ? "ST2" : m.user_id === st.id ? "ST" : m.user_id.slice(0,4), m.reasons])));
   await pr.c.rpc("set_class_group_settings", { _conv: gA, _post_policy: "all" } as any);
-  const mG = await send(g2, "رسالة ولي أمر " + run), mS = await send(st, "ر��الة طالب " + run), mT = await send(t1, "رسالة معلم " + run);
+  const mG = await send(g2, "رسالة ولي أمر " + run), mS = await send(st, "رسالة طالب " + run), mT = await send(t1, "رسالة معلم " + run);
   await send(st2, "رد طالب ثان " + run, mG);
   const view = async (u: any) => { const r = await u.c.rpc("conv_messages", { _conv: gA, _before: null, _limit: 50 }); if (r.error) throw r.error; return r.data as any[]; };
   const by = (l: any[], id: string) => l.find((x) => x.id === id);

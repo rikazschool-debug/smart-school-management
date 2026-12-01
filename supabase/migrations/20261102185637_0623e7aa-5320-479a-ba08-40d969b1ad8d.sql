@@ -271,7 +271,7 @@ declare t record; inp jsonb; rid uuid; begin
   select * into t from timetables where id=_tt for update;
   if t.id is null or not can_manage_school(t.school_id) then raise exception 'غير مصرح'; end if;
   if t.status <> 'draft' then raise exception 'التوليد يكون على مسودة فقط'; end if;
-  if _mode not in ('fill','redistribute') then raise exception 'نوع التوليد غير صالح'; end if;
+  if _mode not in ('fill','redistribute') then raise exception 'نوع التوليد غير ص��لح'; end if;
   update tt_gen_runs set status='expired', finished_at=now() where timetable_id=_tt and status='running' and started_at < now() - interval '10 minutes';
   if exists(select 1 from tt_gen_runs where timetable_id=_tt and status='running') then raise exception 'يوجد توليد قيد التشغيل لهذه المسودة'; end if;
   inp := tt_input(_tt);

@@ -72,7 +72,7 @@ try {
   };
   const A1 = await acad(S1, Y, "1"), A2 = await acad(S2, Y2, "2");
   const T0 = must(await owner.c.from("terms").insert({ school_id: S1, year_id: Y0, name: "الفصل الدراسي الأول", start_date: "2025-08-01", end_date: "2026-01-15" }).select("id").single(), "t0")!.id;
-  const T0b = must(await owner.c.from("terms").insert({ school_id: S1, year_id: Y0, name: "الفصل الدراسي الثاني", start_date: "2026-01-16", end_date: "2026-07-31" }).select("id").single(), "t0b")!.id;
+  const T0b = must(await owner.c.from("terms").insert({ school_id: S1, year_id: Y0, name: "��لفصل الدراسي الثاني", start_date: "2026-01-16", end_date: "2026-07-31" }).select("id").single(), "t0b")!.id;
   const SEC0 = must(await owner.c.from("sections").insert({ school_id: S1, grade_id: A1.g, year_id: Y0, term_id: T0, name: "قديم", capacity: 40 }).select("id").single(), "sec0")!.id;
   const SEC0b = must(await owner.c.from("sections").insert({ school_id: S1, grade_id: A1.g, year_id: Y0, term_id: T0b, name: "قديم ب", capacity: 40 }).select("id").single(), "sec0b")!.id;
   const price = async (s: string, y: string, g: string, t1: number, t2: number) => must(await owner.c.rpc("sf_setup_save", { _school: s, _kind: "price", _p: { year_id: y, kind: "tuition", grade_id: g, term1: t1, term2: t2, status: "approved" } }), "price") as string;

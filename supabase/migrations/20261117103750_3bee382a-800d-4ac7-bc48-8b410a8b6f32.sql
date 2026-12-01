@@ -71,7 +71,7 @@ begin
       {"key":"next_step","label":"الخطوة التالية وموعدها","type":"textarea","when":{"field":"exec_state","in":["جارٍ","متأخر","تعذّر التنفيذ"]}}]},
     {"title":"الشاهد","fields":[
       {"key":"evidence_state","label":"الشاهد","type":"select","required":true,"options":["يوجد دليل","لا يوجد دليل"],"help":"غياب الدليل ليس ضعفًا في الأداء."},
-      {"key":"evidence","label":"وصف الدليل أو رابطه","type":"textarea","required":true,"when":{"field":"evidence_state","eq":"يوجد دليل"}}]},
+      {"key":"evidence","label":"��صف الدليل أو رابطه","type":"textarea","required":true,"when":{"field":"evidence_state","eq":"يوجد دليل"}}]},
     {"title":"الأثر","fields":[
       {"key":"impact","label":"تحقق الأثر","type":"select","required":true,"options":["لم يُقس بعد","لم يتحقق","تحقق جزئيًا","تحقق"],"help":"الإنجاز لا يعني تحقق الأثر؛ يُحكم على الأثر بقياس."},
       {"key":"impact_note","label":"ملاحظة الأثر","type":"textarea","required":true,"when":{"field":"impact","in":["لم يتحقق","تحقق جزئيًا","تحقق"]},"help":"ما القياس الذي استند إليه الحكم؟"}]}]}},
@@ -97,7 +97,7 @@ begin
    "acceptance":"مصدر ومرجع ودليل ووصف للاحتياج؛ رأي المعلم اختياري ويُحفظ منفصلًا.",
    "note":"نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة.",
    "refs":[{"s":"lf","use":"معيار Evidence: بناء التعلم المهني على بيانات","limits":"ممارسة دولية استرشادية."},
-           {"s":"etec","use":"دعم التطوير المهني وفق نتائج التقويم والاحتياجات","limits":"النص من ملحق استطلاع؛ لم يُتحقق من الإصد��ر النافذ."}],
+           {"s":"etec","use":"دعم التطوير المهني وفق نتائج التقويم والاحتياجات","limits":"النص من ملحق استطلاع؛ لم يُتحقق من الإصدار النافذ."}],
    "spec":{"approve":"principal","teacher":true,"create":["supervisor","principal","teacher"],"steps":true,"sections":[
     {"title":"المصدر","fields":[
       {"key":"source","label":"مصدر الاحتياج","type":"select","required":true,"options":["زيارة","تحليل نتائج","مراجعة أعمال","طلب المعلم","احتياج تخصصي معتمد"]},

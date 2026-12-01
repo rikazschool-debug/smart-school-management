@@ -1,5 +1,5 @@
 # P10 browser journey (needs: bun scripts/hrp10-browser-fixture.ts setup). Employee (phone) requests late arrival → manager approves
-# → owner (HR) approves; employee sees own address; owner uploads opening leave file (errors shown, then clean file) → second person
+# ��� owner (HR) approves; employee sees own address; owner uploads opening leave file (errors shown, then clean file) → second person
 # approves → balance shows opening.
 import asyncio, json, datetime, re
 from playwright.async_api import async_playwright
