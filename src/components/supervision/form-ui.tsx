@@ -38,6 +38,6 @@ export function PrintPreview({ html, title }: { html: string; title: string }) {
   return <div className="space-y-2">
     <div className="flex flex-wrap items-center gap-2"><Button size="sm" onClick={() => { try { printFrame(ref.current); } catch (e) { toast.error(String((e as Error).message)); } }}><Printer className="size-4" />{tr("ws19.form_ui.11")}</Button>
       <span className="text-xs text-muted-foreground">{tr("ws19.form_ui.12")}</span></div>
-    <div className="overflow-x-auto rounded-xl border bg-muted/40 p-3"><iframe ref={ref} title={tr("ws19.form_ui.13", { title: String(title) })} srcDoc={html} className="mx-auto block h-[70vh] w-full max-w-[794px] rounded bg-card shadow" /></div>
+    <div className="overflow-x-auto rounded-xl border bg-muted/40 p-3"><iframe ref={ref} title={tr("ws19.form_ui.13", { title: String(title) })} sandbox="allow-same-origin allow-modals" srcDoc={html} className="mx-auto block h-[70vh] w-full max-w-[794px] rounded bg-card shadow" /></div>
   </div>;
 }
