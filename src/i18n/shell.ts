@@ -43,7 +43,7 @@ export const shellEn: Dict = {
   "لا يطّلع أحد على محادثة لست طرفًا فيها.": "No one can read a conversation you are not part of.",
   // nav desc
   "مساحة مهنية للكادر لتبادل الخبرات ومواد المكتبة الرقمية.": "A professional space for staff to share experience and digital library materials.",
-  "طلبات أولياء الأمور المقدَّمة للمدرسة ومتابعة حالتها والرد عليها.": "Guardian requests submitted to the school: track status and reply.",
+  "طلبات أولياء الأم��ر المقدَّمة للمدرسة ومتابعة حالتها والرد عليها.": "Guardian requests submitted to the school: track status and reply.",
   "طلبات الانضمام إلى المنصة ومراجعتها واتخاذ القرار بشأنها.": "Requests to join the platform: review and decide.",
   "إشعارات تصدرها المنصة للمجموعات والمستخدمين.": "Notices the platform sends to groups and users.",
   "اشتراكات المجموعات والأقسام المتاحة في كل باقة.": "Group subscriptions and the sections included in each plan.",
@@ -110,7 +110,7 @@ export const shellEn: Dict = {
   "مرحبًا، أنا سند. اسألني عن بيانات لوحتك أو عن طريقة استخدام أقسام ركاز.": "Hi, I'm Sanad. Ask me about your dashboard data or how to use Rikaz sections.",
   "سند يراجع سجلاتك…": "Sanad is checking your records…", "اكتب سؤالك…": "Type your question…", "سؤال لسند": "Question for Sanad", "إرسال السؤال": "Send question", "تعذر الوصول إلى المساعد": "Could not reach the assistant",
   "ما الذي يمكنك مساعدتي فيه؟": "What can you help me with?", "لخّص لي أهم الأرقام في لوحتي": "Summarize the key numbers on my dashboard",
-  "ما آخر درجات أبنائي؟": "What are my children's latest grades?", "هل ت��جد رحلات أو فعاليات قادمة؟": "Are there upcoming trips or events?", "كم الرسوم المتبقية على أبنائي؟": "How much is still owed for my children?",
+  "ما آخر درجات أبنائي؟": "What are my children's latest grades?", "هل توجد رحلات أو فعاليات قادمة؟": "Are there upcoming trips or events?", "كم الرسوم المتبقية على أبنائي؟": "How much is still owed for my children?",
   "كم عدد المعلمين وتخصصاتهم؟": "How many teachers are there and what do they teach?", "ما الشعب وعدد الطلاب في كل شعبة؟": "What are the sections and how many students in each?", "ما الواجبات المستحقة هذا الأسبوع؟": "What homework is due this week?",
   "ما واجباتي المفتوحة؟": "What are my open assignments?", "كم طالبًا في شعبي؟": "How many students are in my sections?", "ما واجباتي القادمة؟": "What are my upcoming assignments?", "ما درجاتي الأخيرة؟": "What are my latest grades?",
   // people picker / owner portal / files

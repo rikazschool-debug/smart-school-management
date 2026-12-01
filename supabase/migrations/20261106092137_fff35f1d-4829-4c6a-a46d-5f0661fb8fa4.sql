@@ -112,7 +112,7 @@ begin
   elsif k = 'mission' then
     if tf is null or tt is null or nullif(_p->>'date_to','') is null then raise exception 'حدد تاريخ ووقت البداية والنهاية'; end if;
     if dt + tt <= df + tf then raise exception 'نهاية المأمورية يجب أن تكون بعد بدايتها'; end if;
-    if dt - df > 30 then raise exception 'المأمورية أطول من 31 يومًا؛ استخدم قرارًا إداريًا'; end if;
+    if dt - df > 30 then raise exception '��لمأمورية أطول من 31 يومًا؛ استخدم قرارًا إداريًا'; end if;
   else
     tf := null; tt := null;
     if dt < df then raise exception 'تاريخ النهاية قبل البداية'; end if;

@@ -95,7 +95,7 @@ declare c record; ag uuid; ot uuid; begin
   end if;
   if c.kind='direct' and c.school_id is null and c.dedupe_key like 'xdirect:%' then
     if exists(select 1 from conversation_members o where o.conversation_id=_conv and o.left_at is null and not _xb_ok(c.org_id, o.user_id)) then
-      return 'التواصل بين الفروع لم يعد متاحًا لأحد الطرفين؛ المحادثة للقراءة فقط'; end if;
+      return 'التواصل بين الف��وع لم يعد متاحًا لأحد الطرفين؛ المحادثة للقراءة فقط'; end if;
   end if;
   return _conv_send_block_v1(_conv);
 end $function$;

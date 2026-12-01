@@ -2,7 +2,7 @@ import { getLang, registerDict, translate, type Dict } from "./core";
 
 /** ws/24: Support, integrations, platform and permissions screens. Keys: ws24.<file>.<n>; ws24v.<Arabic> = display name of a stored Arabic value. */
 const ar24: Dict = {
-  "ws24.assigneepick.635": "إسن��د إلى موظف",
+  "ws24.assigneepick.635": "إسناد إلى موظف",
   "ws24.assigneepick.636": "بدون إسناد",
   "ws24.assigneepick.637": "جارٍ تحميل موظفي الفرع…",
   "ws24.assigneepick.638": "لا يوجد موظفون نشطون في هذا الفرع.",
@@ -452,7 +452,7 @@ const ar24: Dict = {
   "ws24.keys.69": "حفظ التعديل",
   "ws24.keys.7": "متابعة",
   "ws24.keys.70": "إنشاء المفتاح",
-  "ws24.keys.71": "مفتاح جديد",
+  "ws24.keys.71": "مف��اح جديد",
   "ws24.keys.72": "النظام",
   "ws24.keys.73": "المفتاح",
   "ws24.keys.74": "الاتجاه",
@@ -888,7 +888,7 @@ const ar24: Dict = {
   "ws24.permperson.459": "تفويض إضافي",
   "ws24.permperson.460": "منع خاص",
   "ws24.permperson.461": "من دوره الأساسي",
-  "ws24.permperson.462": "تعذّر قراءة صلاحيات هذا الموظف. أعد المحاولة.",
+  "ws24.permperson.462": "تعذّر قراءة صلاحيات هذا الموظف. أعد ال��حاولة.",
   "ws24.permperson.463": "لا تخصيصات شخصية؛ الموظف يتبع أدواره بالفعل",
   "ws24.permperson.464": "ستُزال {length} من التخصيصات الشخصية (منح ومنع) ويعود الموظف لصلاحيات أدواره فقط. تبقى مسودة حتى تحفظها.",
   "ws24.permperson.465": "استعادة افتراضي الدور",
@@ -909,7 +909,7 @@ const ar24: Dict = {
   "ws24.permperson.480": "ممنوع — المنع الخاص يغلب أي دور",
   "ws24.permperson.481": "، وصفحات دوره الأساسي",
   "ws24.permperson.482": "الدور الأس��سي:",
-  "ws24.permperson.483": "الأد��ار الإضافية:",
+  "ws24.permperson.483": "الأدوار الإضافية:",
   "ws24.permperson.484": "الصفة التي تُعدَّل: موظف. صفة ولي الأمر (إن وُجدت) منفصلة ولا تتأثر بهذه الشاشة.",
   "ws24.permperson.485": "مالك المؤسسة يملك جميع الصلاحيات ولا تُقيَّد صلاحياته.",
   "ws24.permperson.486": "الأدوار",

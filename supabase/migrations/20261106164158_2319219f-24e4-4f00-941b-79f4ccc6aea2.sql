@@ -90,7 +90,7 @@ select _support_patch('public.support_action(uuid,text,integer,text,text)'::regp
   'if not _support_tcan(t,''assign'') or t.status not in (''new'',''waiting_internal'',''in_progress'') then',
   'if not mgr or t.scope<>''school'' or t.status in (''resolved'',''closed'',''cancelled'') then raise exception ''إجراء غير متاح''; end if;
     nu :=',
-  'if not _support_tcan(t,''assign'') or t.scope<>''school'' or t.status in (''resolved'',''closed'',''cancelled'') then raise exception ''إجراء ��ير متاح''; end if;
+  'if not _support_tcan(t,''assign'') or t.scope<>''school'' or t.status in (''resolved'',''closed'',''cancelled'') then raise exception ''إجراء غير متاح''; end if;
     nu :=',
   'if not is_org_owner(t.org_id) or t.scope<>''school'' or t.status in (''closed'',''cancelled'') then raise exception ''التحويل بين الفروع لمالك المؤسسة فقط''; end if;',
   'if t.scope<>''school'' or t.status in (''closed'',''cancelled'') or not _support_tcan(t,''transfer'') then raise exception ''لا تملك صلاحية التحويل بين الفروع'' using errcode=''42501''; end if;',

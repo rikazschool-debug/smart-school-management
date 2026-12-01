@@ -79,7 +79,7 @@ async def main():
         check("account tab: new / existing + role", await p.get_by_role("radio").count() == 2 and await p.locator("#hr-role").count() == 1)
         await tab(p, 7)
         rv = await p.get_by_role("tabpanel").inner_text()
-        check("review lists missing role", "دور المستخدم" in rv and "الحقول الإلزامية مكتملة" not in rv, rv[:400])
+        check("review lists missing role", "دور المستخدم" in rv and "الحقول الإلزا��ية مكتملة" not in rv, rv[:400])
         check("save disabled while incomplete", await p.get_by_role("button", name="حفظ بيانات الموظف وإنشاء الحساب").is_disabled())
         await p.get_by_role("button", name="الحساب والصلاحيات").last.click(); await p.wait_for_timeout(600)
         await p.select_option("#hr-role", index=1); await tab(p, 7); await p.wait_for_timeout(1500)

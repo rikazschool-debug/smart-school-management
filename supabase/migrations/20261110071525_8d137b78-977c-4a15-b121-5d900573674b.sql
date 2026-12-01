@@ -26,7 +26,7 @@ begin
   if length(_body) < 2 or length(_body) > 2000 then raise exception 'نص الإشعار مطلوب (حتى 2000 حرف)'; end if;
   if _scope not in ('all','orgs','schools') then raise exception 'نطاق غير صالح'; end if;
   if _scope = 'orgs' and coalesce(array_length(_orgs,1),0) = 0 then raise exception 'اختر مجموعة واحدة على الأقل'; end if;
-  if _scope = 'schools' and coalesce(array_length(_schools,1),0) = 0 then raise exception 'اختر فرعًا واح��ًا على الأقل'; end if;
+  if _scope = 'schools' and coalesce(array_length(_schools,1),0) = 0 then raise exception 'اختر فرعًا واحدًا على الأقل'; end if;
   if coalesce(array_length(_roles,1),0) = 0 then raise exception 'اختر فئة مستلمين واحدة على الأقل'; end if;
   insert into public.platform_notices(client_key,title,body,scope,org_ids,school_ids,roles,created_by)
   values (_key,_title,_body,_scope,coalesce(_orgs,'{}'),coalesce(_schools,'{}'),_roles,auth.uid()) returning id into _id;

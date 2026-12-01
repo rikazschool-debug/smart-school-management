@@ -2,7 +2,7 @@ create or replace function public._hr_mgr_self_trg() returns trigger language pl
 declare cur uuid; n int := 0; st text; mo uuid;
 begin
   if new.manager_id is null then return new; end if;
-  if new.manager_id = new.employee_id then raise exception 'لا يكون الشخص مسؤولًا مباشرًا لنفسه'; end if;
+  if new.manager_id = new.employee_id then raise exception 'لا يكون الشخص مسؤولًا مب��شرًا لنفسه'; end if;
   select status, org_id into st, mo from hr_employees where id = new.manager_id;
   if mo is distinct from new.org_id then raise exception 'المسؤول المباشر من مؤسسة أخرى'; end if;
   if st is distinct from 'active' then raise exception 'المسؤول المباشر غير مؤهل (ملفه غير نشط)'; end if;

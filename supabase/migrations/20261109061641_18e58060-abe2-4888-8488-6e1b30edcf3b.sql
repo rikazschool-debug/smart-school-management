@@ -26,7 +26,7 @@ begin
   select * into e from hr_employees where id=_emp;
   if not found or not section_enabled(e.org_id,'hr') then raise exception 'غير موجود أو غير مصرح'; end if;
   self := e.user_id=auth.uid() and e.self_access;
-  if not (self or _hr_emp_ok(e.id,'view')) then raise exception 'غير موجود أو غير مصرح'; end if;
+  if not (self or _hr_emp_ok(e.id,'view')) then raise exception '��ير موجود أو غير مصرح'; end if;
   return _hr_prof_json(e.id, self or _hr_emp_ok(e.id,'sensitive'))
     || jsonb_build_object('manager_id',(select a.manager_id from hr_assignments a where a.employee_id=e.id and a.is_primary and (a.end_date is null or a.end_date>=_hr_today()) limit 1),
                           'manager_no',(select m.employee_no from hr_assignments a join hr_employees m on m.id=a.manager_id where a.employee_id=e.id and a.is_primary and (a.end_date is null or a.end_date>=_hr_today()) limit 1),

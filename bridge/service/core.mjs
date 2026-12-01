@@ -7,7 +7,7 @@ import {migrateIngress,approveSiteSources,configureDeviceIngress,ingressStatus,a
 import {RECEIVER_SOCKET} from './delivery-policy.mjs';
 export {Refusal,equal,sha,checkPassword,sourceAllowed};
 export const VERSION='rikaz-adms-2.5.0',CONTRACT='1';
-export const REQUESTED_SITES=['الضاحية الأهلية للبنات','الضاحية الأهلية للبنين','قناديل الشرق','أجيال المعالي','مكتب الإدارة المالية','مكتب البواخر'];
+export const REQUESTED_SITES=['الضاحية الأهلية للبنات','الضاحية الأهلية للبنين','قناديل الشرق','أجيال المعا��ي','مكتب الإدارة المالية','مكتب البواخر'];
 const uuid=()=>crypto.randomUUID(),iso=n=>new Date(n).toISOString();
 export function requireValue(ok,code,status=422){if(!ok)throw new Refusal(status,code);}
 export function id(value){requireValue(typeof value==='string'&&/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(value),'invalid_id');return value;}
