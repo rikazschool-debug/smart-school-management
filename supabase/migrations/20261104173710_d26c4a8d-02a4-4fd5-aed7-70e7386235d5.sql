@@ -3,7 +3,7 @@ do $$ declare d text; begin
   d := pg_get_functiondef('public.perm_catalog()'::regprocedure);
   d := replace(d, $q$jsonb_build_object('key','hr','label','الموارد البشرية','soon',true))$q$, $q$jsonb_build_object('key','hr','label','الموارد البشرية'))$q$);
   d := replace(d, $q$      jsonb_build_object('key','procurement',$q$, $q$      jsonb_build_object('key','hr_employees','label','ملفات الموظفين','parent','hr','actions',jsonb_build_array('view','sensitive','create','edit','export'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض ملفات الموظفين وتعييناتهم','sensitive','عرض البيانات الحساسة (اله��ية وتاريخ الميلاد)','create','إضافة موظف وربطه بحسابه أو سجل المعلم','edit','تعديل الملف والتعيينات','export','تصدير قائمة الموظفين'),'sensitive',true),
+        'labels',jsonb_build_object('view','عرض ملفات الموظفين وتعييناتهم','sensitive','عرض البيانات الحساسة (الهوية وتاريخ الميلاد)','create','إضافة موظف وربطه بحسابه أو سجل المعلم','edit','تعديل الملف والتعيينات','export','تصدير قائمة الموظفين'),'sensitive',true),
       jsonb_build_object('key','procurement',$q$);
   d := replace(d, $q$'students','الطلاب الحاليون')$q$, $q$'students','الطلاب الحاليون','sensitive','البيانات الحساسة')$q$);
   execute d;
@@ -223,7 +223,7 @@ begin
   if nullif(btrim(coalesce(_p->>'full_name','')),'') is null then raise exception 'الاسم مطلوب'; end if;
   if nid is not null and nid !~ '^[0-9]{5,20}$' then raise exception 'رقم الهوية يقبل أرقامًا فقط (5–20 خانة)'; end if;
   if st not in ('active','suspended','ended') then raise exception 'حالة غير صحيحة'; end if;
-  if st='ended' and nullif(_p->>'end_date','') is null then raise exception 'تاريخ ان��هاء الخدمة مطلوب'; end if;
+  if st='ended' and nullif(_p->>'end_date','') is null then raise exception 'تاريخ انتهاء الخدمة مطلوب'; end if;
   if nullif(_p->>'gender','') is not null and _p->>'gender' not in ('male','female') then raise exception 'الجنس غير صحيح'; end if;
   if uid is not null and not exists(select 1 from memberships where org_id=_org and user_id=uid and role not in ('student','guardian')) then
     raise exception 'الحساب المختار ليس موظفًا في هذه المؤسسة'; end if;

@@ -15,7 +15,7 @@
 | المدارس | إدارة المدرسة | الطلبات والنماذج | نماذج الطلبات المفعّلة (`admin_forms`) | `/api/public/v1/admin_forms` | قراءة | `id` `school_id` `name` `description` `purpose` `audience` `version` `allow_files` `fields` `updated_at` | school_admin | النماذج المفعّلة فقط؛ المسودات والمؤرشفة والمستلم الداخلي لا تظهر |
 | المدارس | إدارة المدرسة | الطلبات والنماذج | الطلبات الإدارية (`admin_requests`) | `/api/public/v1/admin_requests` | قراءة | `id` `school_id` `form_id` `form_name` `form_version` `status` ●`submitted_by` `handler_user` `submitted_at` `closed_at` `updated_at` | school_admin | حالة الطلبات ومواعيدها فقط؛ الإجابات والمرفقات وملاحظات المعالجة لا تظهر، والمسودات لا تظهر |
 | المدارس | إدارة المدرسة | المناوبات | مواقع المناوبة (`duty_posts`) | `/api/public/v1/duty_posts` | قراءة | `id` `school_id` `name` `kind` `days` `start_time` `end_time` `required` `active` `updated_at` | school_admin |  |
-| المدارس | إدارة المدرسة | المناوبات | جداول المناوبة المنشورة (`duty_rosters`) | `/api/public/v1/duty_rosters` | قراءة | `id` `school_id` `week_start` `version` `effective_from` `status` `published_at` `updated_at` | school_admin | الجداول المنشورة والمؤرشفة فقط؛ المسودات و��قرير التوزيع لا تظهر |
+| المدارس | إدارة المدرسة | المناوبات | جداول المناوبة المنشورة (`duty_rosters`) | `/api/public/v1/duty_rosters` | قراءة | `id` `school_id` `week_start` `version` `effective_from` `status` `published_at` `updated_at` | school_admin | الجداول المنشورة والمؤرشفة فقط؛ المسودات وتقرير التوزيع لا تظهر |
 | المدارس | إدارة المدرسة | المناوبات | تكليفات المناوبة (`duty_assignments`) | `/api/public/v1/duty_assignments` | قراءة | `id` `school_id` `roster_id` `post_id` `date` `start_time` `end_time` ●`user_id` `status` `source` `exec_status` `updated_at` | school_admin | تكليفات الجداول المنشورة فقط؛ أسباب الإلغاء وملاحظات التنفيذ لا تظهر |
 | المدارس | إدارة المدرسة | الاجتماعات | الاجتماعات المدرسية (`admin_meetings`) | `/api/public/v1/admin_meetings` | قراءة | `id` `school_id` `title` `purpose` `starts_at` `duration_min` `location` `mode` `status` `agenda` ●`link` `updated_at` | school_admin | الاجتماعات المقيدة واجتماعات الفصول الافتراضية لا تظهر |
 | المدارس | إدارة المدرسة | الاجتماعات | قرارات الاجتماعات (`admin_decisions`) | `/api/public/v1/admin_decisions` | قراءة | `id` `school_id` `meeting_id` `body` `priority` `due_date` `task_id` `created_at` | school_admin |  |
@@ -166,7 +166,7 @@
 | المحاسبة العامة ورسوم الطلاب (`accounting_info`) | مستبعد | المحاسبة العامة في وافق وليست في ركاز |
 | admin_work_info (`admin_work_info`) | مستبعد | قسم إرشادي بلا سجلات بيانات |
 | المكتبة الرقمية (`co_library_info`) | مستبعد | قسم إرشادي بلا سجلات بيانات |
-| زيارات أولياء الأمور (`guardian_visits`) | مغطى جزئيًا | مؤشرات زيارات أولياء الأمور (مجمعة) — محجوب: أسماء الطلاب وأولياء الأمور والمواعيد الفردية والتفاصيل والملاحظات الداخلية |
+| زيارات أولياء الأمور (`guardian_visits`) | مغطى جزئيًا | مؤشرات زيارات أولياء الأمور (مجمعة) — محجوب: أسماء الطلاب وأولياء الأمور والمواعيد الفردي�� والتفاصيل والملاحظات الداخلية |
 | هويات الدخول (المعلمون والموظفون) (`people_identity`) | مستبعد | بيانات الهوية والدخول لا تُتاح عبر API |
 | المسودات والتوليد والنشر (`schedule_drafts`) | مستبعد | مسودات غير معتمدة؛ تُتاح الجداول المعتمدة فقط |
 | الجدول المدرسي — عرض المدرسة كاملة (`school_schedule`) | مغطى | الجداول الدراسية المعتمدة، حصص الجداول المعتمدة |

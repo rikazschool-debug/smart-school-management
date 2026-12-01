@@ -26,7 +26,7 @@ async def designer_cycle(p, tag):
         await p.get_by_text("البداية", exact=True).first.click()
         name = p.get_by_label("اسم القاعدة")
     await name.fill(f"قبول {tag}")
-    await p.get_by_role("button", name="حفظ ال��سو��ة").click()
+    await p.get_by_role("button", name="حفظ المسودة").click()
     for _ in range(40):
         if rule(rid)["name"] == f"قبول {tag}": break
         await asyncio.sleep(0.5)

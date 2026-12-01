@@ -23,7 +23,7 @@ const orgs: string[] = []; let c: any, uid = "", org = "";
 const notes = async (like: string) => ((await admin.from("notifications").select("title").eq("user_id", uid).like("title", like)).data ?? []).map((x: any) => x.title as string);
 const jobs = async (rid: string, st: string) => (await admin.from("au_jobs").select("id", { count: "exact", head: true }).eq("rule_id", rid).eq("status", st)).count ?? 0;
 try {
-  const email = `aurg-${run}@rikaz.test`; await admin.auth.admin.createUser({ email, password: pw, email_confirm: true, user_metadata: { full_name: "استعادة" } });
+  const email = `aurg-${run}@rikaz.test`; await admin.auth.admin.createUser({ email, password: pw, email_confirm: true, user_metadata: { full_name: "استعاد��" } });
   c = createClient(URL, PK, { auth: { persistSession: false, autoRefreshToken: false }, global: { fetch: shim(PK) as any } });
   const s = await c.auth.signInWithPassword({ email, password: pw }); if (s.error) throw s.error; uid = s.data.user!.id; tr.addUser(uid);
   org = (await c.rpc("create_organization", { _org_name: "استعادة " + run, _school_name: "فرع" })).data as string; orgs.push(org);

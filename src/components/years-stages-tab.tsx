@@ -65,7 +65,7 @@ export function YearsStagesTab({ org }: { org: string }) {
       const { error } = await db.rpc("school_year_structure_remove", { _school: school, _year: year, _kind: item.kind, _id: item.id });
       if (error) throw error;
       await refresh();
-      toast.success("أُزيل العنصر من هذه الم��رسة وهذا العام");
+      toast.success("أُزيل العنصر من هذه المدرسة وهذا العام");
     } catch (error) { toast.error(arabicError(error)); } finally { setBusy(false); }
   };
   return <div className="space-y-5" dir="rtl">

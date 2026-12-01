@@ -8,7 +8,7 @@ Status ladder (§12.4): مخطط → عقوده جاهزة → قيد التنف
 | P1 | Flags, HR perm sections, nav, tasks page | اختبارات الأدوار ناجحة (part: platform switch, hr_employees section, nav, caps). Tasks page waits for P4 (no requests yet) | — | hr-e2e 1,10,14,22,24; hr-journey 6,10,13,14 |
 | P2 | Employee ↔ user/teacher, assignments, import | اختبارات الأدوار ناجحة for linking, directory, file, multi-school dated assignments, self file, manager team, audit. Open: spreadsheet import, reference lists | — | hr-e2e 2–9,11–13,15–21,23; hr-journey 1–5,7–12 |
 | P3 | Contracts, documents | مخطط | P2 | — |
-| P4 | Requests engine, leave → manager → HR → vice cover | منفذ ومختبر (غير منش��ر) | P2, D5 (owner enters types/policies) | hr-leave-e2e 54/54; hrv-leave-journey 18/18 |
+| P4 | Requests engine, leave → manager → HR → vice cover | منفذ ومختبر (غير منشور) | P2, D5 (owner enters types/policies) | hr-leave-e2e 54/54; hrv-leave-journey 18/18 |
 | P5 | Attendance, shifts, devices | منفذ ومختبر (غير منشور)؛ جهاز فعلي غير متصل — اختُبر الاستقبال فقط | P2, P4 | hr-att-e2e 49/49; hra-journey 12/12 |
 | P6 | Financial movements, advances | منفذ ومختبر (غير منشور) | سياسات المالك | hr-pay-e2e 74/74 |
 | P7 | Payroll: HR prepares, finance reviews, management approves; posting ≠ payment | منفذ ومختبر (غير منشور)؛ القيد والصرف بانتظار الربط المالي | الربط المالي | hr-pay-e2e 74/74; hrp-journey 22/22 |
@@ -94,7 +94,7 @@ Status: implemented · server-tested · browser-tested (desktop + 390px) · NOT 
 2. Track A Excel import browser journey. Not started.
 3. P4 leave: policies (versioned/scoped), balance ledger, requests employee→manager→HR, «طلبات فريقي», teacher absence → record_absence/substitutions + vice task. Not started.
 
-## Review fixes A/B/D (prompt «واصل من ن��طة الاستئناف» + «ابدأ») — 2026-11-05
+## Review fixes A/B/D (prompt «واصل من نقطة الاستئناف» + «ابدأ») — 2026-11-05
 Status: implemented · server-tested · not browser-tested · NOT published.
 - A Renewal: alerts stop only when an accepted renewal (active + in_force) starts no later than the day after the original ends (`_hrc_renewed_ok`). Accepted renewal with a gap keeps alerting and the notice names the gap; cancelled renewal resumes alerts. List shows «تجديد مقبول متصل» / «تجديد مقبول بفجوة N يومًا» / «تجديد قيد الإعداد/الإقرار».
 - B Alerts: saving days ≠ activation. `hr_settings.alerts_active` (default off) + decided_by/at/reason; `hr_settings_set_alerts` (hr_contracts.settings only; activation requires reviewed days; stop requires reason; logged in hr_events contract_alerts_on/off). Tick sends nothing while inactive. Orgs that had already reviewed days were migrated as active with a recorded migration reason.

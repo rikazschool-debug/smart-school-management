@@ -50,7 +50,7 @@ async def main(kind,path):
     await p.get_by_role("button",name="إرسال الطلب").click(); await p.wait_for_timeout(2500)
     await p.screenshot(path=f"/tmp/browser/{kind}1.png")
     ok(f"{kind}: requester created request", "العنوان مطلوب" not in await status(p) and "إرسال الطلب" not in await status(p))
-    fol="متابعة صيانة المدارس" if kind=="school" else "متابعة صيانة الباصات"
+    fol="متابعة صيانة المدارس" if kind=="school" else "متابعة صيانة الباصا��"
     mgr="مدير صيانة المدارس" if kind=="school" else "مدير صيانة الباصات"
     c2,f2=await login(b,fol); await openreq(f2,path)
     await f2.screenshot(path=f"/tmp/browser/{kind}_fol.png")
