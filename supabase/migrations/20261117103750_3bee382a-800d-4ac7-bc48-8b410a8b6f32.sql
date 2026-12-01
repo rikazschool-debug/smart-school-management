@@ -190,7 +190,7 @@ begin
       {"key":"agenda","label":"جدول الأعمال","type":"list","required":true},
       {"key":"attendees","label":"الحضور","type":"textarea","required":true},
       {"key":"absent","label":"المعتذرون والغائبون","type":"textarea"}]},
-    {"title":"مجتمع الت��لم","fields":[
+    {"title":"مجتمع التعلم","fields":[
       {"key":"plc_focus","label":"سؤال التعلم أو مشكلة الممارسة","type":"textarea","required":true,"when":{"field":"meeting_kind","eq":"مجتمع تعلم"}},
       {"key":"plc_data","label":"البيانات أو أعمال الطلاب التي نوقشت","type":"textarea","when":{"field":"meeting_kind","eq":"مجتمع تعلم"},"help":"دون أسماء طلاب."}]},
     {"title":"المحضر","fields":[

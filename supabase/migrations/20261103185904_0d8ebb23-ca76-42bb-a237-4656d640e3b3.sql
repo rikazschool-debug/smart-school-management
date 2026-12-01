@@ -82,7 +82,7 @@ declare m adm_meetings; begin
   select * into m from adm_meetings where id=_id for update;
   if m.id is null or m.course_id is null then raise exception 'الحصة غير موجودة'; end if;
   if not (_vc_manage(m.school_id) or m.organizer = auth.uid()) then raise exception 'غير مصرح' using errcode='42501'; end if;
-  if m.status <> 'scheduled' or m.live_status <> 'idle' then raise exception 'تُلغى الحصة قبل بدئها فقط؛ الحصة الجارية يُنهيها ال��علم من الغرفة'; end if;
+  if m.status <> 'scheduled' or m.live_status <> 'idle' then raise exception 'تُلغى الحصة قبل بدئها فقط؛ الحصة الجارية يُنهيها المعلم من الغرفة'; end if;
   if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'سبب الإلغاء مطلوب'; end if;
   update adm_meetings set status='cancelled', cancel_reason=btrim(_reason), rev=rev+1, updated_at=now() where id=_id;
   perform _adm_log(m.school_id, 'meeting', _id, 'vc_cancelled', jsonb_build_object('reason', btrim(_reason)));

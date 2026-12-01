@@ -22,7 +22,7 @@ insert into public.au_operators(code,label,types,arity) values ('not_in','ليس
 
 -- ===== six data-source events =====
 insert into public.au_events(code,label,recipients,section,area,source,source_kind,timing,sensitivity,dedupe,status,note,delivery) values
- ('ds.student_accounts','مصدر بيانات: حسابات الطلاب','{accountant,principal,owner,staff}','student_finance','school','sf_obligations + _sf_balance + sf_carries','scan','حسب جدولة القاعدة','sensitive','rule+student+year:term:kind (+تكرار)','wired','قراءة فقط عبر _sf_balance؛ لا تعديل أرصدة','scheduled_scan'),
+ ('ds.student_accounts','مصدر بيانات: حسابات الطلاب','{accountant,principal,owner,staff}','student_finance','school','sf_obligations + _sf_balance + sf_carries','scan','حسب جدو��ة القاعدة','sensitive','rule+student+year:term:kind (+تكرار)','wired','قراءة فقط عبر _sf_balance؛ لا تعديل أرصدة','scheduled_scan'),
  ('ds.org_docs','مصدر بيانات: وثائق المجموعة والمدارس','{owner,principal,staff}','org_docs','shared','org_docs','scan','حسب جدولة القاعدة','normal','rule+doc+expires_on (+تكرار)','wired',null,'scheduled_scan'),
  ('ds.student_absence','مصدر بيانات: غياب الطلاب','{counselor,student_affairs,vice,principal,owner,staff}','attendance','school','attendance_days','scan','حسب جدولة القاعدة','sensitive','rule+student+range (+تكرار)','wired','تعريفات نظام الحضور: غياب = absent/in_school_absent، بعذر = excused','scheduled_scan'),
  ('ds.maintenance','مصدر بيانات: الصيانة (المباني والمركبات)','{handler,requester,principal,maint_officer,transport_officer,owner,staff}','maint_school','school','mt_requests','scan','حسب جدولة القاعدة','normal','rule+request+expected_done (+تكرار)','wired',null,'scheduled_scan'),
@@ -109,7 +109,7 @@ insert into public.au_variables(event_code,key,label,type,options,source,lookup,
  ('ds.maintenance','status','حالة الطلب','status','{new,awaiting_assign,assigned,clarify,scheduled,in_progress,waiting_parts,awaiting_approval,closed,returned,cancelled}','mt_requests.status',null,null,'{group}'),
  ('ds.maintenance','open','مفتوح','bool',null,'الحالة ليست مغلقة أو ملغاة',null,null,'{group}'),
  ('ds.maintenance','priority','الأولوية','status','{low,normal,high,urgent}','mt_requests.priority',null,null,'{group}'),
- ('ds.maintenance','created','��اريخ الإنشاء','date',null,'mt_requests.created_at',null,null,'{}'),
+ ('ds.maintenance','created','تاريخ الإنشاء','date',null,'mt_requests.created_at',null,null,'{}'),
  ('ds.maintenance','expected_done','موعد التنفيذ المتوقع','date',null,'mt_requests.expected_done',null,null,'{}'),
  ('ds.maintenance','days_open','مدة الطلب (أيام)','number',null,'اليوم - تاريخ الإنشاء',null,'days','{agg}'),
  ('ds.maintenance','days_late','مدة التأخير (أيام)','number',null,'اليوم - موعد التنفيذ للطلبات المفتوحة',null,'days','{agg}'),

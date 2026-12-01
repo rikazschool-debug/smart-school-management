@@ -55,7 +55,7 @@ must(await owner.c.rpc("sf_collect", { _student: P, _request_key: crypto.randomU
 let n = await mine();
 const paid = n.filter((x) => x.title === "تسجيل دفعة");
 check("guardian gets one payment notification with receipt number", paid.length === 1 && /RC-\d{6}/.test(paid[0].body) && paid[0].kind === "finance", n);
-check("payment notification says it is not an official receipt", paid[0]?.body.includes("ليس إيصالًا محاسبيًا رسميًا"), paid[0]);
+check("payment notification says it is not an official receipt", paid[0]?.body.includes("ليس إي��ال��ا محاسبيًا رسميًا"), paid[0]);
 
 const tr = await teacher.c.rpc("sf_remind", { _school: S, _obligations: [ob1] });
 check("teacher cannot send reminders", !!tr.error, tr.data);

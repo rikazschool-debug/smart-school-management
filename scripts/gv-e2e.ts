@@ -106,7 +106,7 @@ check("38 reception cannot check in a future visit", !!(await act(r1, V1, await 
 const ar = await act(r1, T1, await rev(T1), "arrive");
 check("39 reception records arrival", !ar.error && ar.data.status === "arrived", ar.error ?? ar.data);
 const dp = await act(r1, T1, await rev(T1), "depart");
-check("40 reception records departure ��� completed", !dp.error && dp.data.status === "completed" && !!dp.data.left_at, dp.error ?? dp.data);
+check("40 reception records departure → completed", !dp.error && dp.data.status === "completed" && !!dp.data.left_at, dp.error ?? dp.data);
 const ns = await act(r1, T2, await rev(T2), "no_show");
 check("41 reception records a no-show after the time passed", !ns.error && ns.data.status === "no_show", ns.error ?? ns.data);
 const log = (await get(p1, T1)).data;

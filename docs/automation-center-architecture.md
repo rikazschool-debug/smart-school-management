@@ -118,7 +118,7 @@
 
 - Outboxes: `acct_outbox` (رسالة «الحساب جاهز»)، `evt_outbox` (الفعاليات)، `sf_outbox` (910 صف `blocked` بانتظار ربط وافق — وافق معطل)، `api_deliveries`.
 - جولات التشغيل: `attendance_tick_runs`, `ev_tick_runs`, `file_cleanup_runs`, `cleanup_alerts`, `sf_carry_runs`, `tt_gen_runs`, `class_group_runs`.
-- مسا��د «سند»: `src/lib/sanad.functions.ts` (`askSanad`، قراءة فقط بعميل RLS للمستخدم، مفتاح `GEMINI_API_KEY`)، و`src/components/sanad.tsx`.
+- مساعد «سند»: `src/lib/sanad.functions.ts` (`askSanad`، قراءة فقط بعميل RLS للمستخدم، مفتاح `GEMINI_API_KEY`)، و`src/components/sanad.tsx`.
 - مكان المركز المقترح: بطاقة جديدة في `src/components/owner-portal.tsx` بجوار بطاقة «التكاملات وواجهات API» (السطر 143)، ومسار `/app/automation` بنفس نمط `/app/integrations` (شريط تبويبات خاص بلا قائمة جانبية، `src/lib/roles.ts` السطر 129).
 
 ---
@@ -258,7 +258,7 @@
 قسم جديد في دليل الصلاحيات `automation` بأفعال مستقلة:
 `view`, `create`, `edit_draft`, `simulate`, `approve`, `toggle`, `templates`, `view_runs`, `retry`, `kill_switch`.
 
-- **الاعتماد النهائي `approve` ومفتاح الإ��قا�� الطارئ الشامل: مدير النظام فقط** (`is_org_owner`)، غير قابلين للتفويض في المرحلة الأولى.
+- **الاعتماد النهائي `approve` ومفتاح الإيقاف الطارئ الشامل: مدير النظام فقط** (`is_org_owner`)، غير قابلين للتفويض في المرحلة الأولى.
 - البقية قابلة للتفويض عبر `perm_apply` حسب المجموعة/المدرسة/القسم، والقاعدة لا تعمل خارج نطاق مدارس منشئها المفوَّض.
 - لا اعتماد ذاتي: من أنشأ النسخة لا يعتمدها إلا إذا كان هو مدير النظام (مسجل في `au_log`).
 - كل إجراء يُنفَّذ بهوية «المحرك نيابة عن القاعدة X» ويحترم `section_enabled` ونطاق القاعدة؛ المستلمون يُحسبون من دوال النطاق القائمة (أعضاء الفرع النشطين) — لا مستلم من خارج المنظمة.

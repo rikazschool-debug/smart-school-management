@@ -95,7 +95,7 @@ try {
     } catch (e: any) { check(`${ev}: fixture/run`, false, e.message); }
   }
   try {
-    const id = await rule("مالية ��لمدير", "fin.due.overdue", { steps: [{ type: "notify", recipients: ["principal"], title: "متأخرات للمدير" }], schedule: { type: "condition" } });
+    const id = await rule("مالية للمدير", "fin.due.overdue", { steps: [{ type: "notify", recipients: ["principal"], title: "متأخرات للمدير" }], schedule: { type: "condition" } });
     await go(id); await tick();
     check("sensitive finance alert not delivered to a principal without finance permission", (await notes(pr.id)).filter((n) => n.title === "متأخرات للمدير").length === 0); await off(id);
   } catch (e: any) { check("finance recipient", false, e.message); }

@@ -5,6 +5,7 @@
 - [x] Continuity: replay tests (rollback 6/6), browser journey 22/22, receivers unchanged
 - [ ] Real provider connection — blocked: saved values in this copied environment are not the working ones (Maqsam key cannot be read with this environment's encryption key; WATI server address invalid); needs the real values re-entered
 - [x] WATI management decision — owner approved view + read-only connection testing only; no key replacement from the page (2026-12-01).
+- [x] Recheck repeated mobile-hook TS2686 report: current hook imports useState/useEffect explicitly; its only production consumer (sidebar) explicitly imports React; hook test passes; live / has no page errors or Vite error overlay. Report not reproduced; no code or secret changes.
 
 # Automation center handover (stages A–G, 7, 8, 9) — test only
 ## Prompt 5 — closed-year financial setup (test only)

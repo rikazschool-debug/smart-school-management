@@ -19,7 +19,7 @@ begin
     perform _hr_log(new.org_id,'employee',new.id, case when new.user_id is null then 'self_unlink' else 'self_link' end,
       jsonb_build_object('linked',old.user_id is not null), jsonb_build_object('linked',new.user_id is not null,'self_access',false), null);
   elsif new.self_access is distinct from old.self_access and coalesce(current_setting('rikaz.hr_self',true),'') <> '1' then
-    raise exception 'تفعيل الملف الوظيفي يتم عبر الإجراء المخصص فقط';
+    raise exception 'تفعيل الملف الوظيفي يتم عبر الإجراء المخصص ��قط';
   end if;
   return new;
 end $$;
