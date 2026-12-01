@@ -89,7 +89,7 @@ declare org uuid; r text; t support_tickets; existing uuid; f record; n int := 0
   if _category is not null and not exists(select 1 from support_categories c where c.id=_category and c.is_active and c.org_id=org) then raise exception 'تصنيف غير صالح'; end if;
   if _dept is not null and not exists(select 1 from departments d where d.id=_dept and d.school_id=_school) then raise exception 'القسم لا يتبع هذا الفرع'; end if;
   if _assignee is not null and not exists(select 1 from support_route_candidates(_school, _dept, null, null) c where c.user_id=_assignee) then
-    raise exception 'لا يمكن الإسناد لهذا الشخص (خارج الفرع أو القسم المختار)'; end if;
+    raise exception 'لا يمكن الإسناد لهذا الشخص (خارج ال��رع أو القسم المختار)'; end if;
   for f in select x.* from files x where x.id = any(coalesce(_files,'{}')) loop
     if f.uploaded_by is distinct from auth.uid() or f.source_type<>'support_pending' or f.school_id<>_school then raise exception 'مرفق غير صالح'; end if;
     if not exists(select 1 from storage.objects o where o.bucket_id='rikaz-files' and o.name=f.storage_path) then raise exception 'لم يكتمل رفع الملف «%»؛ أعد رفعه أو أزله', f.name; end if;

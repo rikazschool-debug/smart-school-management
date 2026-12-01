@@ -101,7 +101,7 @@ export const shellEn: Dict = {
   "ليست لديك صلاحية لهذا الإجراء.": "You do not have permission for this action.",
   "بيانات الدخول غير صحيحة.": "Incorrect login details.",
   "محاولات كثيرة؛ انتظر قليلًا ثم حاول مجددًا.": "Too many attempts. Wait a moment and try again.",
-  "لم يتم تأكيد البريد الإلكتروني بعد.": "Email address not confirmed yet.",
+  "لم يتم ��أكيد البريد الإلكتروني بعد.": "Email address not confirmed yet.",
   "تعذّر الاتصال بالإنترنت، ولم يُحفظ شيء. ما كتبته باقٍ في الصفحة؛ أعد المحاولة بعد عودة الاتصال.": "Could not reach the internet and nothing was saved. What you typed is still on the page; try again when you are back online.",
   "عدّل شخص آخر هذا السجل بعد فتحك له، فلم تُحفظ تعديلاتك حتى لا تُمحى تعديلاته. انسخ ما كتبته ثم أعد فتح السجل.": "Someone else edited this record after you opened it, so your changes were not saved to avoid erasing theirs. Copy what you wrote and reopen the record.",
   // sanad

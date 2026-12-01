@@ -36,7 +36,7 @@ create or replace function public._au_tpl_fill(_def jsonb, _params jsonb, _vals 
 declare p jsonb; s text := _def::text; k text; v numeric; begin
   for p in select * from jsonb_array_elements(coalesce(_params,'[]')) loop
     k := p->>'key';
-    begin v := coalesce(nullif(_vals->>k,''), p->>'default')::numeric; exception when others then raise exception 'قيمة غير صالحة: %', p->>'label'; end;
+    begin v := coalesce(nullif(_vals->>k,''), p->>'default')::numeric; exception when others then raise exception 'قي��ة غير صالحة: %', p->>'label'; end;
     if v is null or v < (p->>'min')::numeric or v > (p->>'max')::numeric then
       raise exception 'القيمة «%» يجب أن تكون بين % و%', p->>'label', p->>'min', p->>'max'; end if;
     if p->>'type' in ('days','days_n') and v <> trunc(v) then raise exception 'القيمة «%» يجب أن تكون عددًا صحيحًا', p->>'label'; end if;

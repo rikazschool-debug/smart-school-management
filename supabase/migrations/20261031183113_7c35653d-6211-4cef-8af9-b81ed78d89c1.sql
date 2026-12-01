@@ -286,7 +286,7 @@ declare a record; s record; tt record; xid uuid; u uuid; per text; begin
   select id into xid from substitutions where slot_id=_slot and date=a.date and status='active';
   if xid is not null then
     if (select substitute_teacher_id from substitutions where id=xid)=_substitute then return xid; end if;
-    raise exception 'يوجد بديل معين لهذه الحصة؛ ألغه أولًا';
+    raise exception 'يوج�� بديل معين لهذه الحصة؛ ألغه أولًا';
   end if;
   if not exists(select 1 from available_substitutes(_slot, a.date) v where v.teacher_id=_substitute) then raise exception 'البديل غير متاح (لديه حصة أو تبديل آخر أو غائب في هذا الوقت)'; end if;
   insert into substitutions(school_id, absence_id, slot_id, date, substitute_teacher_id, reason) values (a.school_id, _absence, _slot, a.date, _substitute, _reason) returning id into xid;

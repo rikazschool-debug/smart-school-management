@@ -34,6 +34,6 @@
    download(doc.output('arraybuffer'),filename(report,'pdf'),'application/pdf');return {pages:pages.length};
   }finally{host.remove();}
  }
- async function run(format,report,progress=()=>{}){if(!report.sections.length)throw Error('لا ي��جد قسم متاح للتصدير.');if(format==='xlsx'){progress('إعداد ملف Excel لجميع الصفوف المطابقة…');await load('xlsx.full.min.js');const data=window.XLSX.write(workbook(report),{bookType:'xlsx',type:'array',compression:true,cellStyles:true});download(data,filename(report,'xlsx'),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');return {sheets:report.sections.length};}if(format==='pdf')return pdf(report,progress);throw Error('صيغة غير مدعومة.');}
+ async function run(format,report,progress=()=>{}){if(!report.sections.length)throw Error('لا يوجد قسم متاح للتصدير.');if(format==='xlsx'){progress('إعداد ملف Excel لجميع الصفوف المطابقة…');await load('xlsx.full.min.js');const data=window.XLSX.write(workbook(report),{bookType:'xlsx',type:'array',compression:true,cellStyles:true});download(data,filename(report,'xlsx'),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');return {sheets:report.sections.length};}if(format==='pdf')return pdf(report,progress);throw Error('صيغة غير مدعومة.');}
  window.BridgeExport={run,workbook};
 })();

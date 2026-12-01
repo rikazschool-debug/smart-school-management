@@ -469,7 +469,7 @@ begin
   if c.status <> 'disbursed' then raise exception 'العهدة ليست مفتوحة'; end if;
   if _method is null or _method not in ('cash','transfer','cheque','other') then raise exception 'طريقة الصرف مطلوبة'; end if;
   if _method <> 'cash' and length(btrim(coalesce(_external_ref,''))) < 2 then raise exception 'مرجع الصرف مطلوب لغير النقدي'; end if;
-  if _file is null or not exists(select 1 from files where id=_file and source_type='pc' and category='request' and source_id=_id and uploaded_by=me) then raise exception 'إثبات الصرف ��طل��ب'; end if;
+  if _file is null or not exists(select 1 from files where id=_file and source_type='pc' and category='request' and source_id=_id and uploaded_by=me) then raise exception 'إثبات الصرف مطلوب'; end if;
   if _doc_date is null or _doc_date > _pc_today() then raise exception 'تاريخ الصرف غير صالح'; end if;
   insert into pc_moves(org_id, custody_id, kind, amount, ref, method, external_ref, file_id, doc_date, note, actor, idem_key)
     values (r.org_id, c.id, 'topup', r.amount, r.ref, _method, nullif(btrim(coalesce(_external_ref,'')),''), _file, _doc_date, coalesce(nullif(btrim(coalesce(_note,'')),''), r.purpose), me, _key) returning id into mid;
@@ -492,7 +492,7 @@ begin
   select * into c from pc_custodies where id=r.custody_id for update;
   if c.status <> 'disbursed' then raise exception 'العهدة ليست مفتوحة'; end if;
   select * into b from _pc_bal(c.id);
-  if b.pending > 0 then raise exception 'على العهدة مصروفات قيد المراجعة'; end if;
+  if b.pending > 0 then raise exception 'على العهدة مصروفات قيد المراج��ة'; end if;
   if b.book <= 0 then raise exception 'لا رصيد لنقله'; end if;
   insert into pc_custodies(org_id, ref, holder_id, school_id, school_ids, purpose, amount, settle_due, status, created_by, submitted_at, decided_by, decided_at, decision_reason)
     values (c.org_id, _pc_ref(c.org_id, 'custody', 'CU'), me, c.school_id, c.school_ids, left('منقولة من ' || c.ref || ' — ' || c.purpose, 500), b.book, greatest(c.settle_due, _pc_today()), 'disbursed',

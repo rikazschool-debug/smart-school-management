@@ -12,7 +12,7 @@ const ar: Record<string, string> = {
   "ws22.mt.needpanel.7": "{toLocaleString} ر.س",
   "ws22.mt.needpanel.8": "احتياج الشراء",
   "ws22.mt.needpanel.9": "أضف بندًا واحدًا على الأقل",
-  "ws22.mt.needpanel.10": "أُرسلت البنود المقترحة لمدير المدرسة",
+  "ws22.mt.needpanel.10": "أُر��لت البنود المقترحة لمدير المدرسة",
   "ws22.mt.needpanel.11": "أُنشئ احتياج الشراء؛ اعتمده من شاشة المشتريات",
   "ws22.mt.needpanel.12": "التقدير: {estimate} · المصروف المعتمد: {spent}",
   "ws22.mt.needpanel.13": "فتح في المشتريات",

@@ -108,7 +108,7 @@ BEGIN
   IF _value NOT IN ('none','registered','withdrawn') THEN RAISE EXCEPTION 'قيمة غير صالحة'; END IF;
   IF _value='registered' THEN
    IF r.status<>'open' THEN RAISE EXCEPTION 'البرنامج غير مفتوح للتسجيل'; END IF;
-   IF p.nom_status<>'approved' THEN RAISE EXCEPTION 'يُسجَّل الطالب بعد إقرار ترشيحه للبرنامج'; END IF;
+   IF p.nom_status<>'approved' THEN RAISE EXCEPTION 'يُسجَ��ل الطالب بعد إقرار ترشيحه للبرنامج'; END IF;
    IF p.consent NOT IN ('granted','not_needed') THEN RAISE EXCEPTION 'بانتظار موافقة ولي الأمر'; END IF;
    SELECT count(*) INTO used FROM gt_participants WHERE program_id=_program AND reg_status='registered';
    IF r.seats IS NOT NULL AND used>=r.seats THEN RAISE EXCEPTION 'اكتملت المقاعد'; END IF;
@@ -124,7 +124,7 @@ BEGIN
   IF _value='completed' AND p.att_status<>'attending' THEN RAISE EXCEPTION 'الإتمام يحتاج توثيق الحضور أولًا'; END IF;
   IF _value<>'none' AND p.reg_status<>'registered' THEN RAISE EXCEPTION 'للمسجلين فقط'; END IF;
   UPDATE gt_participants SET done_status=_value WHERE program_id=_program AND student_id=_student;
- ELSE RAISE EXCEPTION 'حق�� غير صالح'; END IF;
+ ELSE RAISE EXCEPTION 'حقل غير صالح'; END IF;
  UPDATE gt_participants SET rev=rev+1,updated_at=now() WHERE program_id=_program AND student_id=_student;
  PERFORM private._gt_ev(r.school_id,'participant',_program,_field||':'||_value,jsonb_build_object('student',_student));
 END $$;
