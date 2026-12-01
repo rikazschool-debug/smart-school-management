@@ -23,7 +23,7 @@ type Asset = { id: string; school_id: string; school: string; name: string; cate
 type Person = { id: string; name: string; no: string };
 
 export const Route = createFileRoute("/_authenticated/app/hr_/assets")({
-  head: () => ({ meta: [{ title: "العهد العينية — الموارد البشرية — ركاز" }, { name: "description", content: "سجل الأجهزة والمفاتيح المسلّمة للموظفين: تسليم وإقرار ونقل وإرجاع وتوثيق الفقد والتلف." }] }),
+  head: () => ({ meta: [{ title: "العهد العينية — الموارد البشرية — ركاز" }, { name: "description", content: "سجل الأجهزة والمفاتيح المسلّمة للموظفين: ت��لي�� وإقرار ونقل وإرجاع وتوثيق الفقد والتلف." }] }),
   component: Page,
 });
 

@@ -404,7 +404,7 @@ declare b hr_open_batches;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into b from hr_open_batches where id=_id for update;
-  if not found or not (_hr_open_json(b)->'can'->>'cancel')::boolean then raise exception 'غير موجود أو غير مصرح'; end if;
+  if not found or not (_hr_open_json(b)->'can'->>'cancel')::boolean then raise exception 'غ��ر موجود أو غير مصرح'; end if;
   if b.rev <> _rev then raise exception 'تغيّرت الدفعة؛ حدّث الصفحة'; end if;
   if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اذكر سبب الإلغاء'; end if;
   update hr_open_batches set status='cancelled', rev=rev+1, cancelled_by=auth.uid(), cancelled_at=now(), cancel_reason=btrim(_reason) where id=_id;

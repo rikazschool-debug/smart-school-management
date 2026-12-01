@@ -46,7 +46,7 @@ try {
     && !(await can(m.c, B, "maint_school", "execute")) && !(await can(m.c, A, "maint_bus", "execute")) && !(await can(m.c, A, "maint_school", "follow")), r1.error);
   await as(f, "مسؤول متابعة صيانة الباصات", [A]);
   check("4 bus follow-up: follows buses only, not schools; does not execute", (await can(f.c, A, "maint_bus", "follow")) && !(await can(f.c, A, "maint_school", "follow")) && !(await can(f.c, A, "maint_bus", "execute")));
-  await as(f, "مسؤول متا��عة الصيانة", [A]);
+  await as(f, "مسؤول متابعة الصيانة", [A]);
   check("5 combined follow-up role covers both", (await can(f.c, A, "maint_bus", "follow")) && (await can(f.c, A, "maint_school", "follow")));
   await as(tro, "مس��ول حركة النقل بالمدرسة", [A]);
   check("6 transport officer: bus request+fleet, no school request, no execute", (await can(tro.c, A, "maint_bus", "request")) && (await can(tro.c, A, "maint_bus", "fleet"))

@@ -65,7 +65,7 @@ export const shellEn: Dict = {
   "مسح بطاقات الطلاب عند البوابة ونداء الانصراف.": "Scan student cards at the gate and call dismissal.",
   "طلبات خروج الطلاب واستئذانهم وتسليمهم.": "Student exit requests, permissions and handover.",
   "مواقع المناوبة والإشراف اليومي وجدول توزيعها.": "Duty locations, daily supervision and the roster.",
-  "كل التنبيهات الوار��ة إليك في مكان واحد.": "All your alerts in one place.",
+  "كل التنبيهات الواردة إليك في مكان واحد.": "All your alerts in one place.",
   "تذاكر الدعم الفني ومتابعة طلبات المساعدة.": "Support tickets and help requests.",
   "سجل المكالمات الهاتفية وقوائم الانتظار.": "Phone call log and waiting queues.",
   "فروع المجموعة وتفاصيل كل مدرسة.": "The group's branches and each school's details.",

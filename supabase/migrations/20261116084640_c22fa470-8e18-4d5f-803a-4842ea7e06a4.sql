@@ -45,7 +45,7 @@ BEGIN
   IF _p->'goals' IS DISTINCT FROM r.goals AND EXISTS(SELECT 1 FROM edu_followups f WHERE f.record_id=r.id AND f.goal_index IS NOT NULL) THEN RAISE EXCEPTION 'الأهداف المتابَعة محفوظة؛ أضف خطة جديدة بدل تغييرها'; END IF;
  ELSE
   r.school_id:=_school; r.kind:=k; r.student_id:=st; r.teacher_id:=te; r.course_id:=c; r.created_by:=auth.uid();
-  IF NOT _edu_manage(r) THEN RAISE EXCEPTION 'غير م��رح' USING ERRCODE='42501'; END IF;
+  IF NOT _edu_manage(r) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
  END IF;
  IF k IN ('case','referral','talent','student_plan') THEN
   IF st IS NULL OR te IS NOT NULL OR NOT EXISTS(SELECT 1 FROM students WHERE id=st AND school_id=_school) THEN RAISE EXCEPTION 'اختر طالبًا من الفرع'; END IF;

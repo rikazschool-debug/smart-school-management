@@ -457,7 +457,7 @@ $post_school = $_POST['school'] ?? '';
            style="width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.18);border:3px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;transform:scale(0);transition:transform .5s cubic-bezier(.34,1.56,.64,1) .3s;">
         <i class="bi bi-check-lg" style="font-size:2.4rem;color:#fff;"></i>
       </div>
-      <h2 id="modal-title" style="color:#fff;font-size:1.5rem;font-weight:800;margin:0 0 6px;position:relative;">�� تم التسجيل بنجاح!</h2>
+      <h2 id="modal-title" style="color:#fff;font-size:1.5rem;font-weight:800;margin:0 0 6px;position:relative;">🎉 تم التسجيل بنجاح!</h2>
       <p style="color:rgba(255,255,255,.88);font-size:.92rem;margin:0;position:relative;">تم حفظ طلبكم في النظام وسيتواصل معكم فريقنا قريباً</p>
     </div>
 

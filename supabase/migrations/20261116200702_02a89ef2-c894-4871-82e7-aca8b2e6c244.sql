@@ -56,7 +56,7 @@ BEGIN
  INSERT INTO gt_family_notes(school_id,student_id,kind,body,url,by_user,by_role) VALUES(sch,_student,_kind,trim(_body),nullif(trim(coalesce(_url,'')),''),auth.uid(),role) RETURNING id INTO nid;
  PERFORM private._gt_ev(sch,'family_note',nid,'send',jsonb_build_object('role',role,'kind',_kind));
  FOR m IN SELECT DISTINCT ms.user_id FROM memberships ms WHERE ms.school_id=sch AND ms.role='counselor' AND ms.is_active AND NOT coalesce(ms.branch_suspended,false) LOOP
-  PERFORM _notify(m.user_id,sch,'gifted','مشاركة من الأسرة','وصلت ملاحظة أو ش��هد من الأسرة لمراجعته','/app/gifted-care?tab=reports','gt_fam:'||nid);
+  PERFORM _notify(m.user_id,sch,'gifted','مشاركة من الأسرة','وصلت ملاحظة أو شاهد من الأسرة لمراجعته','/app/gifted-care?tab=reports','gt_fam:'||nid);
  END LOOP;
  RETURN nid;
 END $$;

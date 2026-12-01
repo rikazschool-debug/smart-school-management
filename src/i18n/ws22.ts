@@ -688,7 +688,7 @@ const ar: Record<string, string> = {
   "ws22.pc.needs.56": "لا فواتير بعد.",
   "ws22.pc.reports.1": "المشتريات",
   "ws22.pc.reports.2": "أرصدة الأشخاص",
-  "ws22.pc.reports.3": "كشف شخص",
+  "ws22.pc.reports.3": "كشف ��خص",
   "ws22.pc.reports.4": "التسويات",
   "ws22.pc.reports.5": "الشهر",
   "ws22.pc.reports.6": "عدد الفواتير",

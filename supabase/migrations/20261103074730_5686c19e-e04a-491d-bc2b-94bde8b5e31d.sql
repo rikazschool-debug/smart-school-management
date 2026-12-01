@@ -146,7 +146,7 @@ declare t support_tickets; mgr boolean; me boolean; to_s text; days int; d jsonb
     d := d || jsonb_build_object('from', t.category_id, 'to', nullif(_value,'')); update support_tickets set category_id=nullif(_value,'')::uuid where id=_ticket;
   elsif _action='resolve' then
     if not support_handler(t) or t.status in ('resolved','closed','cancelled') then raise exception 'إجراء غير متاح'; end if;
-    if length(trim(coalesce(_reason,''))) < 3 then raise exception 'اذكر طريقة الحل'; end if;
+    if length(trim(coalesce(_reason,''))) < 3 then raise exception 'اذكر طريق�� الحل'; end if;
     to_s := 'resolved'; update support_tickets set status='resolved', resolution=left(_reason,2000), resolved_at=now() where id=_ticket;
   elsif _action='confirm' then
     if not me or t.status<>'resolved' then raise exception 'إجراء غير متاح'; end if;

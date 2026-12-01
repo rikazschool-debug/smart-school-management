@@ -4,12 +4,12 @@ import {ipPreparation} from './ip-adms.mjs';
 
 const CHECKS=[
  ['device_registered','تسجيل الجهاز الإداري'],
- ['adms_support_verified','تأكيد ADMS لهذا الجهاز والإصدار'],
+ ['adms_support_verified','تأكيد ADMS ل��ذا الجهاز والإصدار'],
  ['secure_transport_verified','تأكيد وسيلة اتصال آمنة يدعمها ��لجهاز'],
  ['server_listener_verified','اعتماد الإعدادات المختبرة لهذا الجهاز'],
  ['intake_enabled','تفعيل استقبال هذا المسار'],
 ];
-const REASONS={evidence_missing:'لم تُعتمد إمكانات الاتصال لهذا الجهاز بعد.',identity_changed:'تغيرت بيانات الجهاز؛ يلزم إعادة التحقق من توافق الإعدادات.',firmware_unverified:'دعم ADMS لهذا الإصدار غ��ر مؤكد؛ لا تكفي مواصفات عائلة الموديل.',transport_unverified:'لم تثبت وسيلة توثيق اتصال يدعمها هذا الجهاز؛ الرقم التسلسلي وحده غير كافٍ.',listener_unverified:'عنوان الاستقبال والمنفذ أو اختبارهما الخارجي غير معتمدين بعد.',intake_paused:'الاستقبال متوقف على الخادم.',inactive_device:'الجهاز أو موقعه أو مؤسسته موقوفة.'};
+const REASONS={evidence_missing:'لم تُعتمد إمكانات الاتصال لهذا الجهاز بعد.',identity_changed:'تغيرت بيانات الجهاز؛ يلزم إعادة التحقق من توافق الإعدادات.',firmware_unverified:'دعم ADMS لهذا الإصدار غير مؤكد؛ لا تكفي مواصفات عائلة الموديل.',transport_unverified:'لم تثبت وسيلة توثيق اتصال يدعمها هذا الجهاز؛ الرقم التسلسلي وحده غير كافٍ.',listener_unverified:'عنوان الاستقبال والمنفذ أو اختبارهما الخارجي غير معتمدين بعد.',intake_paused:'الاستقبال متوقف على الخادم.',inactive_device:'الجهاز أو موقعه أو مؤسسته موقوفة.'};
 function nonempty(value,max){return typeof value==='string'&&value.length>0&&value.length<=max;}
 function address(value){return nonempty(value,253)&&!/[\s/:?#@]/.test(value)&&(net.isIP(value)===4||/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i.test(value));}
 

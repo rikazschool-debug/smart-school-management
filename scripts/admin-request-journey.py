@@ -64,7 +64,7 @@ async def main():
         fl = len(requests.get(env["VITE_SUPABASE_URL"].strip('"') + "/rest/v1/files?source_type=eq.admin&source_id=eq." + u1.rstrip("/").split("/")[-1] + "&select=id", headers={"apikey": env["VITE_SUPABASE_PUBLISHABLE_KEY"].strip('"'), "Authorization": "Bearer " + tk}).json())
         chk("R9e exactly one attachment after retry", fl == 1, fl)
         chk("R12 timeline shows Arabic resubmission", await t1.get_by_text("أُعيد تقديمه").count() > 0 and await t1.get_by_text("resubmitted").count() == 0)
-        u2 = await new_req(t2, "طلب صيانة رحلة"); await t2.locator("input[type=text], textarea").first.fill("طلب ثا��ٍ"); await t2.get_by_role("button", name="تقديم الطلب").click(); await seen(t2, "قُدّم الطلب")
+        u2 = await new_req(t2, "طلب صيانة رحلة"); await t2.locator("input[type=text], textarea").first.fill("طلب ثانٍ"); await t2.get_by_role("button", name="تقديم الطلب").click(); await seen(t2, "قُدّم الطلب")
         await t1.goto(u2); await t1.wait_for_timeout(2500); await t1.get_by_role("button", name="رفض").click(); await reason(t1, "خارج الاختصاص")
         chk("R6c separate request rejected with reason", await seen(t1, "حُدّث الطلب"))
         u3 = await new_req(t2, "طلب صيانة رحلة"); await t2.locator("input[type=text], textarea").first.fill("طلب ثالث"); await t2.get_by_role("button", name="تقديم الطلب").click(); await seen(t2, "قُدّم الطلب")

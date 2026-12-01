@@ -84,7 +84,7 @@ begin
   if not _approve and coalesce(trim(_note),'')='' then raise exception 'سبب رفض التفويض مطلوب'; end if;
   update pickup_requests set delegate_status=case when _approve then 'approved' else 'rejected' end, delegate_decided_by=auth.uid(), delegate_decided_at=now(), delegate_note=_note, updated_at=now() where id=_id;
   perform public._att_event(r.school_id, 'pickup', _id, case when _approve then 'delegate_approve' else 'delegate_reject' end, null, null, _note);
-  perform public._notify(r.requested_by, r.school_id, 'pickup', case when _approve then 'اعتُمد التفويض' else 'رُفض التفويض' end, r.pickup_name || coalesce(' — ' || _note, ''), '/app/pickup', 'pickup-deldec:' || _id || ':' || extract(epoch from now())::bigint);
+  perform public._notify(r.requested_by, r.school_id, 'pickup', case when _approve then 'اعتُمد التفويض' else 'رُفض التف��يض' end, r.pickup_name || coalesce(' — ' || _note, ''), '/app/pickup', 'pickup-deldec:' || _id || ':' || extract(epoch from now())::bigint);
 end $$;
 
 create or replace function public.pickup_delegate_detail(_id uuid) returns jsonb language sql stable security definer set search_path=public as $$
