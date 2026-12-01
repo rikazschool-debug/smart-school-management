@@ -29,6 +29,6 @@ export function amountInWords(value: number | string): string {
   if (!Number.isFinite(cents) || cents < 0) return "";
   const r = Math.floor(cents / 100), h = cents % 100, parts: string[] = [];
   if (r || !h) parts.push(r === 1 ? "ريال واحد" : r === 2 ? "ريالان" : `${intToWords(r)} ${unit(r, "ريال", "ريالان", "ريالات", "ريال")}`);
-  if (h) parts.push(h === 1 ? "��للة واحدة" : h === 2 ? "هللتان" : `${intToWords(h)} ${unit(h, "هللة", "هللتان", "هللات", "هللة")}`);
+  if (h) parts.push(h === 1 ? "هللة واحدة" : h === 2 ? "هللتان" : `${intToWords(h)} ${unit(h, "هللة", "هللتان", "هللات", "هللة")}`);
   return `${parts.join(" و")} فقط لا غير`;
 }

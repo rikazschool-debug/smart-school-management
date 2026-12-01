@@ -5,7 +5,7 @@ AS $function$
   select jsonb_set(b, '{sections}', (b->'sections') || jsonb_build_array(
     jsonb_build_object('key','wa_inbox','label','واتساب — المحادثات','parent','support',
       'actions',jsonb_build_array('mine','branch','transfer_branch','transfer_org'),'scopes',jsonb_build_array('branch','org'),
-      'labels',jsonb_build_object('mine','محادثاتي (المسندة إليّ في WATI)','branch','محادثات الفرع (فرق WATI المربوطة بالفرع)',
+      'labels',jsonb_build_object('mine','محادثاتي (المسندة إليّ في WATI)','branch','مح��دثات الفرع (فرق WATI المربوطة بالفرع)',
         'transfer_branch','تحويل المحادثة داخل الفرع','transfer_org','تحويل المحادثة بين الفروع'))))
   from (select _perm_catalog_v17() b offset 0) x $function$;
 
@@ -21,7 +21,7 @@ begin
   if not _wa_can(o) then raise exception 'forbidden'; end if;
   if e is not null and e !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'بريد غير صالح'; end if;
   select wati_email into b from wa_operator_links where org_id=o and wati_id=_code;
-  if not found then raise exception 'اربط الكود ��موظف أولًا'; end if;
+  if not found then raise exception 'اربط الكود بموظف أولًا'; end if;
   update wa_operator_links set wati_email=e, updated_by=auth.uid(), updated_at=now() where org_id=o and wati_id=_code;
   insert into access_audit(org_id, actor, action, before, after) values (o, auth.uid(), 'wa_operator_email', jsonb_build_object('code',_code,'email',b), jsonb_build_object('code',_code,'email',e));
 end $function$;

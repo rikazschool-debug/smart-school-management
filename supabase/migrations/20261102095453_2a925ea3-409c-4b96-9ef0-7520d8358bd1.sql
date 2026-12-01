@@ -239,7 +239,7 @@ declare r adm_requests; ns text; label text; begin
   if _action='start' and r.status='submitted' then ns := 'in_progress'; label := 'بدأت معالجة طلبك';
   elsif _action in ('complete','reject','return') and r.status in ('submitted','in_progress') then
     ns := case _action when 'complete' then 'completed' when 'reject' then 'rejected' else 'returned' end;
-    label := case _action when 'complete' then 'اكتمل طلبك' when 'reject' then 'رُفض طلبك' else 'أُعيد طلبك للاستكمال' end;
+    label := case _action when 'complete' then 'اكتمل طلبك' when 'reject' then 'رُفض طلبك' else 'أ��عي�� طلبك للاستكمال' end;
     if _action <> 'complete' and coalesce(btrim(_note),'')='' then raise exception 'اكتب السبب'; end if;
   else raise exception 'الإجراء غير متاح في الحالة الحالية'; end if;
   update adm_requests set status=ns, handler_note=coalesce(nullif(btrim(_note),''), handler_note), rev=rev+1, updated_at=now(),
@@ -280,7 +280,7 @@ create or replace function public.adm_create_task(_school uuid, _d jsonb, _clien
 declare nid uuid; parts uuid[]; p uuid; due date; st date; begin
   if not _adm_lead(_school) then raise exception 'إنشاء التكليفات لمدير المدرسة والوكيل'; end if;
   if _client is not null then select id into nid from adm_tasks where assigner=auth.uid() and client_id=_client; if nid is not null then return nid; end if; end if;
-  if not _adm_staff(_school, (_d->>'assignee')::uuid) then raise exception 'المسؤول يجب أن يكون من موظفي الم��رس��'; end if;
+  if not _adm_staff(_school, (_d->>'assignee')::uuid) then raise exception 'المسؤول يجب أن يكون من موظفي المدرسة'; end if;
   select coalesce(array_agg(distinct x::uuid), '{}') into parts from jsonb_array_elements_text(coalesce(_d->'participants','[]')) x where x::uuid <> (_d->>'assignee')::uuid;
   foreach p in array parts loop if not _adm_staff(_school, p) then raise exception 'مشارك من خارج المدرسة'; end if; end loop;
   st := coalesce((_d->>'start_date')::date, school_today()); due := (_d->>'due_date')::date;

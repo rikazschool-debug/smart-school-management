@@ -1348,7 +1348,7 @@ const ar: Dict = {
   "hr.sheet.enabled": "مفعّل",
   "hr.sheet.endDate": "تاريخ انتهاء الخدمة",
   "hr.sheet.excluded": "استُبعد {n} خارج صلاحية الطباعة أو نطاق فرعك",
-  "hr.sheet.g.account": "الحساب والص��احيات",
+  "hr.sheet.g.account": "الحساب والصلاحيات",
   "hr.sheet.g.contact": "بيانات التواصل",
   "hr.sheet.g.docs": "الهوية والوثائق",
   "hr.sheet.g.job": "البيانات الوظيفية",

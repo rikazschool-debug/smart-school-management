@@ -49,7 +49,7 @@ try {
   // site settings
   const LAT = 24.7136, LNG = 46.6753;
   const noPerm = await mgr.c.rpc("hr_att_site_save", { _school: A, _lat: LAT, _lng: LNG, _radius: 100, _accuracy: 30 }); check("site settings need owner/delegate", has(noPerm, "غير مصرح"), noPerm.error);
-  const badR = await owner.c.rpc("hr_att_site_save", { _school: A, _lat: LAT, _lng: LNG, _radius: 5, _accuracy: 30 }); check("radius bounds validated", has(badR, "النط��ق"), badR.error);
+  const badR = await owner.c.rpc("hr_att_site_save", { _school: A, _lat: LAT, _lng: LNG, _radius: 5, _accuracy: 30 }); check("radius bounds validated", has(badR, "النطاق"), badR.error);
   await owner.c.rpc("hr_att_settings_save", { _org: org, _self: true });
   const P = (u: any, k: string, o: Partial<Record<string, unknown>> = {}) => u.c.rpc("hr_att_self_punch", { _org: org, _key: k + run, _school: A, _lat: LAT, _lng: LNG, _accuracy: 10, _read_at: new Date().toISOString(), ...o });
   const unset = await P(e1, "u"); check("school without approved site refuses mobile punch", has(unset, "لم يُضبط موقع"), unset.error);

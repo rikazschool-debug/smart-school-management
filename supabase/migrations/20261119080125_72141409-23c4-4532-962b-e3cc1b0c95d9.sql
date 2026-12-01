@@ -110,7 +110,7 @@ begin
   select * into t from timetables where id=_id for update;
   if t is null or not _ws_ok(t.school_id,'schedule_drafts','publish') then raise exception 'غير مصرح'; end if;
   if t.status <> 'draft' then raise exception 'هذا الجدول ليس مسودة (ربما نُشر مسبقًا)'; end if;
-  if _effective_from is null then raise exception 'حدد تاريخ السريان'; end if;
+  if _effective_from is null then raise exception 'حدد ت��ريخ السريان'; end if;
   perform pg_advisory_xact_lock(hashtext('tt:' || t.lineage));
   select id, is_active into latest, latest_active from timetables where lineage=t.lineage and status='published' order by version desc limit 1;
   if latest is distinct from t.based_on then raise exception 'نُشر إصدار أحدث بعد إنشاء هذه النسخة؛ أنشئ نسخة تعديل من الإصدار الأخير'; end if;

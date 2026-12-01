@@ -85,7 +85,7 @@ create or replace function public.adm_meeting_candidates(_school uuid, _scope te
 returns table(user_id uuid, full_name text, school_id uuid, school_name text, roles text, dept_name text)
 language plpgsql stable security definer set search_path=public as $$
 declare org uuid := school_org(_school); begin
-  if _school is null or not _adm_can_organize(_school) then raise exception 'اختيار المدعوين لمنظمي الاجتماعات فقط'; end if;
+  if _school is null or not _adm_can_organize(_school) then raise exception 'اختيار المدعوين لمنظمي الاجتماعات فق��'; end if;
   if coalesce(_scope,'school') = 'org' and not is_org_owner(org) then raise exception 'الاجتماع بين الفروع لمالك المؤسسة فقط'; end if;
   return query
   with ms as (
@@ -131,7 +131,7 @@ declare m adm_meetings; mem uuid[]; old uuid[]; nid uuid; p uuid; ts timestamptz
   dur := coalesce((_d->>'duration_min')::int, 60);
   if _d ? 'ends_at' and nullif(_d->>'ends_at','') is not null then
     dur := (extract(epoch from ((_d->>'ends_at')::timestamptz - ts)) / 60)::int;
-    if dur < 5 then raise exception 'وقت النهاية يجب أن يكون بعد البداية بخمس دقائق على الأ��ل'; end if;
+    if dur < 5 then raise exception 'وقت النهاية يجب أن يكون بعد البداية بخمس دقائق على الأقل'; end if;
   end if;
   if md = 'in_person' and _d ? 'mode' and coalesce(btrim(_d->>'location'),'') = '' then raise exception 'حدد القاعة أو المكان للاجتماع الحضوري'; end if;
   if coalesce(_d->>'privacy','normal') not in ('normal','restricted') then raise exception 'مستوى خصوصية غير صالح'; end if;

@@ -139,7 +139,7 @@ $$ select p from hr_leave_policies p where p.type_id=_type and p.effective_from 
 create or replace function public._hr_lv_days(_org uuid, _from date, _to date, _mode text) returns numeric language plpgsql stable security definer set search_path=public as $$
 declare wd int[];
 begin
-  if _to < _from then raise exception 'تا��يخ النهاية قبل البداية'; end if;
+  if _to < _from then raise exception 'تاريخ النهاية قبل البداية'; end if;
   if _mode='calendar' then return (_to - _from + 1); end if;
   select work_days into wd from hr_leave_settings where org_id=_org;
   if wd is null or cardinality(wd)=0 then raise exception 'لم تُحدد أيام العمل في إعدادات الإجازات؛ يحددها المالك أو المختص أولًا'; end if;

@@ -367,7 +367,7 @@ begin
         '/app/hr/documents?d='||r.id, 'hr-d-exp:'||r.id||':'||r.expires_on||':'||stage);
     end loop;
     if r.user_id is not null then
-      perform _notify(r.user_id, sch, 'hr', case when stage='expired' then 'انتهى مستندك: ' else 'يقترب انتهاء مستندك: ' end || r.tname, 'تاريخ الانتهاء ' || r.expires_on || '. ارفع نسخة محدثة م�� خدماتي الوظيفية.',
+      perform _notify(r.user_id, sch, 'hr', case when stage='expired' then 'انتهى مستندك: ' else 'يقترب انتهاء مستندك: ' end || r.tname, 'تاريخ الانتهاء ' || r.expires_on || '. ارفع نسخة محدثة من خدماتي الوظيفية.',
         '/app/my-employment?tab=docs', 'hr-d-exp-me:'||r.id||':'||r.expires_on||':'||stage);
     end if;
     n := n + 1;

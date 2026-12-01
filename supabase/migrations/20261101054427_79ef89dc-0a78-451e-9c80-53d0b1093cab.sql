@@ -20,7 +20,7 @@ declare m record; begin
   if m is null or not is_org_owner(m.org_id) then raise exception 'إدارة الأدوار لمالك المؤسسة فقط'; end if;
   if m.role='org_owner' or _role='org_owner' then raise exception 'تغيير الملكية يتم عبر مسار نقل الملكية المحمي فقط'; end if;
   if m.school_id is null then raise exception 'عضوية بلا مدرسة'; end if;
-  if _role='dept_head' and _department is null then raise exception 'حدد القسم لرئيس القسم'; end if;
+  if _role='dept_head' and _department is null then raise exception 'حدد القسم لرئيس ال��سم'; end if;
   if _department is not null and not exists(select 1 from departments d where d.id=_department and d.school_id=m.school_id) then raise exception 'القسم لا يتبع المدرسة'; end if;
   if exists(select 1 from memberships x where x.user_id=m.user_id and x.school_id=m.school_id and x.role=_role and x.id<>m.id and x.is_active
             and x.department_id is not distinct from case when _role='dept_head' then _department else null end) then raise exception 'لدى المستخدم هذا الدور مسبقًا'; end if;
