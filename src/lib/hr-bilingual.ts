@@ -48,7 +48,7 @@ const DICT: Record<string, string> = {
   // education
   "بكالوريوس": "Bachelor's", "ماجستير": "Master's", "دكتوراه": "PhD", "دبلوم": "Diploma", "ثانوي": "High School", "ثانويه عامه": "High School", "متوسط": "Intermediate", "ابتدائي": "Primary",
   // specialization / department
-  "رياضيات": "Mathematics", "الرياضيات": "Mathematics", "لغه عربيه": "Arabic Language", "اللغه العربيه": "Arabic Language", "لغه ��نجليزيه": "English Language",
+  "رياضيات": "Mathematics", "الرياضيات": "Mathematics", "لغه عربيه": "Arabic Language", "اللغه العربيه": "Arabic Language", "لغه انجليزيه": "English Language",
   "اللغه الانجليزيه": "English Language", "علوم": "Science", "العلوم": "Science", "فيزياء": "Physics", "كيمياء": "Chemistry", "احياء": "Biology", "حاسب الي": "Computer Science",
   "الحاسب الالي": "Computer Science", "دراسات اسلاميه": "Islamic Studies", "الدراسات الاسلاميه": "Islamic Studies", "اجتماعيات": "Social Studies", "تربيه بدنيه": "Physical Education",
   "تربيه فنيه": "Art Education", "رياض اطفال": "Kindergarten", "اداره اعمال": "Business Administration", "تعليم": "Education", "الاداره": "Administration",

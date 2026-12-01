@@ -109,7 +109,7 @@ Protections: the last active owner cannot be deactivated or demoted; ownership c
 | Branch comparison | yes | no | no | no | no | no | no | no |
 
 - الحضور (جولة الإغلاق): الأمن والمرشد والمعتمدون يرون اسم الطالب وشعبته في سجلات الحضور اليومية لمدرستهم فقط (att_day_rows) دون باقي ملف الطالب. وصول المستلم يتطلب تأكيد الموظف للهوية؛ 3 محاولات غير مطابقة توقف التفويض. سياسة الحضور لا تُقرأ مباشرة من المتصفح.
-- الحسابات التلقائية (دور ثابت لكل سجل): الطالب وولي الأمر ينشئهما مدير الطلاب (مالك/مدير/وكيل/شؤون طلاب)، والمعلم ينشئه المالك/المدير. الطالب: رقم الهوية + كلمة مرور أولية تُعرض مرة واحدة ويلزم تغييرها قبل أي وصول. المعلم وولي الأمر: الجوال + رمز واتساب، ولا وصول قبل أول دخول. الحسابات الموجودة تُربط دون تغيير كلمة المرور أو الأدوار. ولي الأمر حساب واحد لكل أبنائه (مطابقة بالجوال/الهوية فقط). حالة الحساب يراها من ينشئه فقط.
+- الحسابات التلقائية (دور ثابت لكل سجل): الطالب وولي الأمر ينشئهما مدير الطلاب (مالك/مدير/وكيل/شؤون طلاب)، والمعلم ينشئه المالك/المدير. الطالب: رقم الهوية + كلمة مرور أولية تُعرض مرة واحدة ويلزم تغييرها قبل أي وصول. المعلم وولي الأمر: الجوال + ��مز واتساب، ولا وصول قبل أول دخول. الحسابات الموجودة تُربط دون تغيير كلمة المرور أو الأدوار. ولي الأمر حساب واحد لكل أبنائه (مطابقة بالجوال/الهوية فقط). حالة الحساب يراها من ينشئه فقط.
 
 ## Grades & results (archived)
 Since the homework/tests simplification, term gradebooks are a read-only administrative archive for principal / vice principal / org owner. All gb_* write actions (plans, periods, entry, review, approve, publish, reopen, exceptions, corrections) are revoked for every role. The table below describes the archived flow only.
@@ -656,7 +656,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 | --- | --- | --- | --- | --- | --- |
 | الموجّه / من مُنح إدارة التوجيه / المالك | إنشاء وتعديل وتنفيذ وإلغاء وإعادة فتح | نعم | نعم (أعداد كاملة) | التشغيلي بصلاحية تصدير صريحة؛ الإحصائي والخطة نعم | نعم |
 | المدير / الوكيل | قراءة فقط | لا | نعم، والأعداد الأقل من 3 مخفية في المجال والنتيجة | الإحصائي والخطة (المدير) | لا |
-| المعلم، ولي الأمر، الطالب، مؤسسة أخرى | لا | لا | لا | لا | لا |
+| المعلم، ول�� الأمر، الطالب، مؤسسة أخرى | لا | لا | لا | لا | لا |
 
 ## التوجيه الطلابي — ا��روابط المباشرة (2026-11-16، المرحلة 5)
 | الدور | رابط حالة | رابط إحالة | رابط «رسائل المتابعة» |
@@ -764,7 +764,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 
 - prompt-507: تغيير لون خلفية الصفحات المدرسية في الوضع الفاتح فقط؛ الأدوار والصلاحيات بلا تغيير.
 
-- لوحة المدرسة — غياب الكادر (prompt-509): dash_staff_absence لمن يدير المدرسة (can_manage_school: المالك، المدير، الوكيل) أو لديه عرض حضور الموارد البشرية للفرع؛ يعرض الاسم والفئة والحالة فقط. تسجيل الغياب وتعيين البديل يبقى عبر record_absence/assign_substitute.
+- لوحة المدر��ة — غياب الكادر (prompt-509): dash_staff_absence لمن يدير المدرسة (can_manage_school: المالك، المدير، الوكيل) أو لديه عرض حضور الموارد البشرية للفرع؛ يعرض الاسم والفئة والحالة فقط. تسجيل الغياب وتعيين البديل يبقى عبر record_absence/assign_substitute.
 
 2026-11-24 release review: menu labels and navigation order do not grant database access. `seesStaffDirectory` stays limited to organization owner/principal, with explicit vice-principal and teacher denial assertions. The updated label test covers every existing role without widening any server permission.
 

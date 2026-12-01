@@ -10,7 +10,7 @@ declare org uuid := coalesce(_org, school_org(_school)); er text[]; begin
   elsif _purpose = 'task' then
     if _school is null or not has_school_role(_school, array['principal','vice_principal','supervisor']::app_role[]) then raise exception 'إنشاء التكليفات للمدير والوكيل والمشرف'; end if;
   elsif _purpose = 'duty' then
-    if _school is null or not _adm_lead(_school) then raise exception 'إدارة المناوبات لمدير المدرسة وال��كيل'; end if;
+    if _school is null or not _adm_lead(_school) then raise exception 'إدارة المناوبات لمدير المدرسة والوكيل'; end if;
     if _post is not null then
       select eligible_roles into er from adm_duty_posts where id=_post and adm_duty_posts.school_id=_school;
       if er is null then raise exception 'موقع غير صالح'; end if;

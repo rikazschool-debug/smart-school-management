@@ -255,7 +255,7 @@ declare r adm_requests; begin
   if r.id is null or not _adm_principal(r.school_id) then raise exception 'تحويل الطلب لمدير المدرسة فقط'; end if;
   if r.status not in ('submitted','in_progress') then raise exception 'لا يُحوّل طلب منتهٍ'; end if;
   if not _adm_staff(r.school_id, _user) then raise exception 'لا يُحوّل الطلب لجهة خارج المدرسة'; end if;
-  if coalesce(btrim(_reason),'')='' then raise exception 'اك��ب سبب التحويل'; end if;
+  if coalesce(btrim(_reason),'')='' then raise exception 'اكتب سبب التحويل'; end if;
   if r.handler_user=_user then return; end if;
   update adm_requests set handler_user=_user, rev=rev+1, updated_at=now() where id=_id;
   perform _adm_log(r.school_id, 'request', r.id, 'reassigned', jsonb_build_object('from', _adm_name(r.handler_user), 'to', _adm_name(_user), 'reason', _reason));

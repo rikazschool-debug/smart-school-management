@@ -258,7 +258,7 @@ begin
           values (o.school_id,
                   case when t='review' then 'طلب مراجعة: ' else '' end || (st->>'title'),
                   case when t='review' then 'أنشأه النظام آليًا بموجب قاعدة الأتمتة «'||ru.name||'» (الإصدار '||j.version||').'||E'\n'||'السبب: '||coalesce(nullif(btrim(st->>'reason'),''),'—')
-                       ||E'\n'||'المرجع: '||coalesce(ctx->>'label','')||' '||coalesce(ctx->>'link','')
+                       ||E'\n'||'��لمرجع: '||coalesce(ctx->>'label','')||' '||coalesce(ctx->>'link','')
                        else coalesce(ctx->>'label','')||E'\n'||'أنشئت آليًا بموجب قاعدة «'||ru.name||'».' end,
                   u, boss, school_today(), school_today() + coalesce((st->>'due_in_days')::int, 3),
                   case when t='review' then 'high' else 'normal' end, 'new', t='review', md5(j.idem_key||p)::uuid, ru.id)

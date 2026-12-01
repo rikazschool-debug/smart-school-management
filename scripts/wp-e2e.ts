@@ -60,7 +60,7 @@ try {
   // staff works the request; resend must not reset it
   const g = (await off.c.rpc("ad_get", { _id: app1.id })).data as any;
   await off.c.rpc("ad_act", { _id: app1.id, _rev: g.app.rev, _action: "receive", _p: {}, _key: crypto.randomUUID() });
-  const r2 = php({ settings, meta: meta(101, { s: "طالب الموقع الأول", p: "0551112223", sc: "قناديل الشرق" }), send: [101] });
+  const r2 = php({ settings, meta: meta(101, { s: "طالب الموقع الأو��", p: "0551112223", sc: "قناديل الشرق" }), send: [101] });
   const cnt = (await admin.from("ad_applications").select("id,status").eq("source_key", `wp:${src.id}:101`)).data!;
   check("4 resend of the same post → same ref, one row, staff status kept", r2.meta[101]._rikaz_status === "success" && r2.meta[101]._rikaz_ref === app1.ref && cnt.length === 1 && cnt[0].status === "received", [r2.meta[101], cnt]);
   const r3 = php({ settings, meta: meta(102, { s: "طالب مدرسة غير مربوطة", p: "0551112224", sc: "مدرسة مجهولة" }), send: [102] });
