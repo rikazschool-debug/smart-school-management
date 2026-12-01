@@ -5,7 +5,7 @@ declare me uuid := auth.uid(); sch uuid := nullif(_p->>'school_id','')::uuid; n 
 begin
   if me is null then raise exception 'يلزم تسجيل الدخول'; end if;
   select * into pend from hr_login_pending where user_id=_uid for update;
-  if pend.user_id is null or pend.actor<>me or pend.org_id<>_org or pend.national_id<>n then raise exception 'حساب الدخول غير صالح لهذا الطلب' using errcode='42501'; end if;
+  if pend.user_id is null or pend.actor<>me or pend.org_id<>_org or pend.national_id<>n then raise exception 'ح��اب الدخول غير صالح لهذا الطلب' using errcode='42501'; end if;
   if sch is null or school_org(sch) is distinct from _org then raise exception 'اختر مدرسة من المؤسسة'; end if;
   if not (_base = any(_hr_login_roles(_org, sch))) then raise exception 'لا يمكنك منح هذا الدور' using errcode='42501'; end if;
   if nm = '' then raise exception 'الاسم مطلوب'; end if;

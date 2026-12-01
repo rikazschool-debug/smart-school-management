@@ -94,7 +94,7 @@ begin
       perform _notify(u, r.school_id, 'hr', ttl, body, '/app/hr/contracts?c=' || r.id, 'hrc-exp:' || r.id || ':' || r.end_date || ':' || stage);
     end loop;
     if st.notify_employee_expiry and r.user_id is not null then
-      perform _notify(r.user_id, r.school_id, 'hr', case when stage='expired' then 'انتهت مدة عقدك' else 'عقدك ينتهي بعد ' || r.left_days || ' يومًا' end,
+      perform _notify(r.user_id, r.school_id, 'hr', case when stage='expired' then 'انتهت مدة عقدك' else 'عقدك ينتهي بعد ' || r.left_days || ' يوم��ا' end,
         'تاريخ انتهاء العقد ' || r.end_date || '. تواصل مع الموارد البشرية للاستفسار.', '/app/my-employment', 'hrc-exp-me:' || r.id || ':' || r.end_date || ':' || stage);
     end if;
     n := n + 1;

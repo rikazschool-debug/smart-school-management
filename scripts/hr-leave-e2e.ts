@@ -99,7 +99,7 @@ try {
 
   // change (extend) approved leave through manager → HR
   const CH = await emp.c.rpc("hr_leave_change", { _id: R1, _to: "2026-11-26", _reason: "تمديد لظرف عائلي" }); check("employee asks to extend approved leave", !CH.error, CH.error);
-  const ch2 = await emp.c.rpc("hr_leave_change", { _id: R1, _to: "2026-11-24", _reason: "x" }); check("one open change per leave", has(ch2, "طلب تعديل م��توح"), ch2.error);
+  const ch2 = await emp.c.rpc("hr_leave_change", { _id: R1, _to: "2026-11-24", _reason: "x" }); check("one open change per leave", has(ch2, "طلب تعديل مفتوح"), ch2.error);
   let gc = (await mgr.c.rpc("hr_leave_get", { _id: CH.data })).data;
   await mgr.c.rpc("hr_leave_decide", { _id: CH.data, _rev: gc.rev, _decision: "approve" });
   gc = (await hr.c.rpc("hr_leave_get", { _id: CH.data })).data;

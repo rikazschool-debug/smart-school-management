@@ -105,7 +105,7 @@ declare org uuid; r text; t support_tickets; existing uuid; f record; n int := 0
   end loop;
   if _assignee is not null then
     perform _support_event(t.id, 'assign', 'new', 'in_progress', jsonb_build_object('to', (select full_name from profiles where id=_assignee)));
-    perform _support_notify_one(_assignee, t, 'أُسندت إليك تذكرة دعم', '/app/support?t=' || t.id, 'support:' || t.id || ':assign:' || _assignee);
+    perform _support_notify_one(_assignee, t, 'أُسندت إليك ��ذكرة دعم', '/app/support?t=' || t.id, 'support:' || t.id || ':assign:' || _assignee);
   end if;
   perform _support_notify(t, true, 'support', 'تذكرة دعم جديدة', 'created');
   return t.id;

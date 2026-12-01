@@ -25,7 +25,7 @@ it("saves selected student, presentation mode, questions and models atomically w
   fireEvent.click(screen.getByRole("button", { name: /الأسئلة والنماذج/ }));
   fireEvent.change(screen.getByLabelText("نص السؤال 1"), { target: { value: "2+2" } });
   for (const [i, text] of ["3", "4", "5", "6"].entries()) fireEvent.change(screen.getByLabelText(`البديل ${i + 1} للسؤال 1`), { target: { value: text } });
-  fireEvent.click(screen.getByLabelText("الإجابة الصحيحة للسؤا�� 1 البديل 2"));
+  fireEvent.click(screen.getByLabelText("الإجابة الصحيحة للسؤال 1 البديل 2"));
   fireEvent.change(screen.getByLabelText("النماذج"), { target: { value: "2" } });
   fireEvent.click(screen.getByRole("button", { name: "حفظ مسودة الاختبار" }));
   await waitFor(() => expect(calls.save).toHaveBeenCalledTimes(1));

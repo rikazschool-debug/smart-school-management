@@ -60,7 +60,7 @@ async def main():
         fl = requests.get(f"{SRV}/rest/v1/files?name=eq.note.txt&select=storage_path", headers={"apikey": SK, "Authorization": f"Bearer {SK}"}).json()
         sg = requests.post(f"{URL}/storage/v1/object/sign/rikaz-files/{fl[0]['storage_path']}", headers={"apikey": PK, "Authorization": f"Bearer {btok}"}, json={"expiresIn": 120})
         got = requests.get(f"{URL}/storage/v1{sg.json().get('signedURL','')}") if sg.ok else None
-        check("B can open the attachment (signed link, same as the screen)", got is not None and "ملف تجري��ي" in got.content.decode("utf-8", "ignore"), sg.text)
+        check("B can open the attachment (signed link, same as the screen)", got is not None and "ملف تجريبي" in got.content.decode("utf-8", "ignore"), sg.text)
         # presence in A's header while B online
         await ap.reload(); await ap.get_by_label("نص الرسالة").wait_for(timeout=20000); await ap.wait_for_timeout(4000)
         head = await ap.locator("body").inner_text(); await ap.screenshot(path=S + "4-a-presence-online.png")

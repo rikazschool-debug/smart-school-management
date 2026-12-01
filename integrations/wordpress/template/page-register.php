@@ -141,7 +141,7 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' && isset( $_POST['almalki_register_no
                 $success = true;
 
             } else {
-                $error = 'حدث خطأ أثناء حفظ الطلب. يرجى المحاولة مرة أخرى.';
+                $error = 'حدث خطأ أثناء حفظ ال��لب. يرجى المحاولة مرة أخرى.';
             }
 
             } // end: duplicate-check else
@@ -296,7 +296,7 @@ $post_school = $_POST['school'] ?? '';
             </button>
             <p class="text-muted small mt-2 mb-0">
               <i class="bi bi-shield-check ms-1"></i>
-              بياناتكم محفوظة ولن تُشارَك مع أي طرف آ��ر
+              بياناتكم محفوظة ولن تُشارَك مع أي طرف آخر
             </p>
           </div>
 
