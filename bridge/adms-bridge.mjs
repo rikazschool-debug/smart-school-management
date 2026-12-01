@@ -32,7 +32,7 @@ async function send(punches) {
   return j;
 }
 
-// "PIN\tYYYY-MM-DD HH:MM:SS\tstatus\tverify..." �� { employee_no, at, ref }
+// "PIN\tYYYY-MM-DD HH:MM:SS\tstatus\tverify..." → { employee_no, at, ref }
 export function parseAttlog(text) {
   const out = [];
   for (const line of text.split(/\r?\n/)) {

@@ -63,7 +63,7 @@ const GRAMMAR = `صيغة تعريف القاعدة (JSON) التي يقبلها
 {"schedule":{"type":"daily","at":"07:00","quiet":false},"params":{"year":"current","term":"all","fee_kind":"all","repeat":"once"},"when":{"var":"overdue","op":"gt","value":2000},"steps":[{"type":"notify","key":"claim","title":"مطالبة رسوم: {{student_name}}","body":"المتأخر {{overdue}} ريال — {{school_name}}","recipients":["guardian"],"channels":["internal"]},{"type":"wait","minutes":4320},{"type":"if","when":{"var":"overdue","op":"gt","value":2000},"then":[{"type":"escalate","title":"متأخرات قائمة: {{student_name}}","to":"principal"}],"else":[{"type":"stop"}]}]}`;
 
 export async function buildAutomationDraft(sb: SupabaseClient, orgId: string, text: string, key: string): Promise<DraftResult> {
-  if (FORBIDDEN.test(text)) return { refused: "لا يستطيع سند إنشاء قواعد تحذف السجلات أو تعدّل الأرصدة أو تعتمد السداد أو تمنح الصلاحيات أو تفعّل القواعد أو ترسل Webhooks. يمكنه إعداد مسودة متابعة أو إشعار أو تقرير فقط، وتبقى المراجعة والاعتماد والتفعيل لك ولمن يخوّله النظام." };
+  if (FORBIDDEN.test(text)) return { refused: "لا يستطيع سند إنشاء قواعد تحذف السجلات أو تعدّل الأرصدة أو تع��مد السداد أو تمنح الصلاحيات أو تفعّل القواعد أو ترسل Webhooks. يمكنه إعداد مسودة متابعة أو إشعار أو تقرير فقط، وتبقى المراجعة والاعتماد والتفعيل لك ولمن يخوّله النظام." };
   const reg = await sb.rpc("au_registry" as never, { _org: orgId } as never);
   if (reg.error) return { error: "لا تملك صلاحية استخدام مركز الأتمتة في هذه المجموعة" };
   const r = reg.data as Any;

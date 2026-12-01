@@ -56,7 +56,7 @@ const en: Dict = {
   "مطابق": "Matched",
   "غير معروف": "Unknown",
   "للمراجعة": "Needs review",
-  "متا��عة": "Follow-up",
+  "متابعة": "Follow-up",
   "فتح": "Open",
   "{n} مكالمة": "{n} calls",
   "السابق": "Previous",

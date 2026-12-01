@@ -55,7 +55,7 @@ async def main():
         # 2. posting allowed/blocked on phones
         async def try_send(who, text):
             ctx, p = await open_as(b, who)
-            cards = p.locator("button", has_text="أول متوسط / ��")
+            cards = p.locator("button", has_text="أول متوسط / أ")
             if await cards.count(): await cards.first.click(); await p.wait_for_timeout(2500)
             box = p.get_by_label("نص الرسالة")
             try: await box.wait_for(timeout=10000)

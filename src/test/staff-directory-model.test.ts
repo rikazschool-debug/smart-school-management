@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import { matchesStaffFilters, staffCounts, staffFilterOptions, type StaffFilterKey } from "@/components/staff-directory-model";
 
-const sample = { kind: "إداري", department: "الإدارة", job_title: "منسق", assignment_note: "مكتب التنسيق", account: "linked" } as const;
+const sample = { kind: "إداري", department: "الإدارة", job_title: "منسق", assignment_note: "مكتب التنس��ق", account: "linked" } as const;
 
 it("counts each employee once, with support staff and unmatched categories in أخرى", () => {
   const counts = staffCounts([

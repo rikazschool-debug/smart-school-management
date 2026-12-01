@@ -68,7 +68,7 @@ export function buildPostman(cat: SpecRes[], base: string) {
   });
   const groups = new Map<string, unknown[]>();
   for (const r of cat) {
-    const g = `${r.area === "central" ? "الإدار�� المركزية" : "المدارس"} — ${r.menu ?? ""}`;
+    const g = `${r.area === "central" ? "الإدارة المركزية" : "المدارس"} — ${r.menu ?? ""}`;
     const items: unknown[] = [];
     if (r.ops.read) { items.push(req(`قائمة ${r.label}`, "GET", `/${r.key}?per_page=25`)); items.push(req(`سجل من ${r.label}`, "GET", `/${r.key}/{{id}}`)); }
     if (r.ops.create) items.push(req(`إضافة: ${r.label}`, "POST", `/${r.key}`, Object.fromEntries(r.fields.filter((f) => f.c).map((f) => [f.k, ""]))));

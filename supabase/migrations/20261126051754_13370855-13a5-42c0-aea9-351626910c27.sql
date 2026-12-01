@@ -89,7 +89,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('health.event.recorded','تسجيل حالة صحية',array['nurse'],'health','school','health_events','trigger','فوري','restricted','event_id',null,'blocked','بيانات صحية؛ لا أتمتة'),
  ('gifted.nomination','ترشيح موهوب',array['counselor'],'gifted_care','school','gt_nominations','trigger','فوري','restricted','nomination_id',null,'registered','لا يظهر للأسرة'),
  ('ev.visit.scheduled','زيارة صفية مجدولة',array['teacher'],'ev_visits','school','cv_visits','trigger','فوري','sensitive','visit_id','قائم','registered',null),
- ('ev.monthly.due','موعد التقييم الشهري',array['manager'],'ev_monthly','school','ev_monthly','existing_job','شهري','sensitive','form+month','ev_monthly_tick','blocked','مغطى بوظيفة قائمة'),
+ ('ev.monthly.due','موعد التقييم الشهري',array['manager'],'ev_monthly','school','ev_monthly','existing_job','شه��ي','sensitive','form+month','ev_monthly_tick','blocked','مغطى بوظيفة قائمة'),
  ('tt.timetable.published','نشر الجدول المدرسي',array['staff'],'schedule_drafts','school','timetables','trigger','فوري','normal','timetable+version','إشعار قائم','registered',null),
  ('course.assignment.decided','قرار تكليف معلم بمقرر',array['teacher'],'course_assignments','school','teacher_assignments','trigger','فوري','normal','assignment_id','decide_assignment','registered',null),
  ('api.key.expiring','قرب انتهاء صلاحية مفتاح API',array['owner'],'_owner_integrations','central','api_keys','scan','يومي','sensitive','key+expiry','_api_alert جزئيًا','registered',null),

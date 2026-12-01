@@ -36,7 +36,7 @@ try {
   ok("authorized: internal note saved", !(await A.c.rpc("wa_note_add", { _conv: mine, _body: "ملاحظة اختبار" })).error);
   ok("authorized: tag saved", !(await A.c.rpc("wa_tag_set", { _conv: mine, _name: `e2e-${run}`, _on: true })).error);
   const ca2 = (await A.c.rpc("wa_contact_card", { _conv: mine })).data as any;
-  ok("note shows writer + time", ca2?.notes?.[0]?.body === "ملاحظة اختبار" && !!ca2.notes[0].at && !!ca2.notes[0].by);
+  ok("note shows writer + time", ca2?.notes?.[0]?.body === "��لاحظة اختبار" && !!ca2.notes[0].at && !!ca2.notes[0].by);
   ok("authorized: quick replies readable", !(await A.c.rpc("wa_quick_list0")).error);
   ok("authorized staff cannot edit quick replies", !!(await A.c.rpc("wa_quick_save0", { _id: null, _title: "x", _body: "y", _active: true })).error);
   ok("authorized: other chat's card refused", !!(await A.c.rpc("wa_contact_card", { _conv: other })).error);

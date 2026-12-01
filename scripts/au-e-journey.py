@@ -92,7 +92,7 @@ async def main():
         await page.get_by_label('اسم القاعدة',exact=True).wait_for(timeout=30000)
         await page.locator('.react-flow__node').filter(has=page.get_by_text('طلب صيانة',exact=True)).click()
         check('bus request properties show bus kind and linked record', await field(panel,page,'نوع الصيانة','select').input_value()=='bus' and await field(panel,page,'الباص','select').input_value()=='record')
-        await page.wait_for_function('''() => [...document.querySelectorAll('label')].some(l=>l.textContent.includes('ال��صنيف') && l.querySelector('select')?.value)''')
+        await page.wait_for_function('''() => [...document.querySelectorAll('label')].some(l=>l.textContent.includes('التصنيف') && l.querySelector('select')?.value)''')
         check('saved bus category is available through the existing maintenance service',bool(await field(panel,page,'التصنيف','select').input_value()))
         await panel.locator('select').filter(has=page.locator('option[value="stop"]')).select_option('stop')
         await page.wait_for_timeout(1200)

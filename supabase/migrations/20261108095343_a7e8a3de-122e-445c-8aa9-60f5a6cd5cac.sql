@@ -631,7 +631,7 @@ language plpgsql security definer set search_path to 'public' as $$
 declare i evt_items; c text[]; begin
   select * into i from evt_items where id=_item;
   if i.id is null or i.kind <> 'course' or not (_evt_school_ok(i.school_id, 'course', 'settings') or _evt_school_ok(i.school_id, 'course', 'edit')) then
-    raise exception 'التفويض لمن يملك صلاحية إعدادات الدورات في المدرسة' using errcode='42501'; end if;
+    raise exception 'التفو��ض لمن يملك صلاحية إعدادات الدورات في المدرسة' using errcode='42501'; end if;
   if _user = auth.uid() then raise exception 'لا يمكن تفويض نفسك'; end if;
   select coalesce(array_agg(distinct x), '{}') into c from unnest(coalesce(_caps,'{}')) x where x in ('edit','apps','decide','attend');
   if cardinality(c) = 0 then
