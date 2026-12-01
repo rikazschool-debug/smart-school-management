@@ -109,7 +109,7 @@ function Teachers({ schoolId, role }: { schoolId: string; role: Parameters<typeo
           { label: tt("w28.1570"), text: (r) => ex(r)?.employee_no ?? "", render: (r) => <span dir="ltr">{ex(r)?.employee_no ?? "—"}</span> },
           ...(idView ? [{ label: tt("w28.2216"), text: (r: Row) => hrId(r) ?? st(r)?.national_id ?? "", render: (r: Row) => { const value = hrId(r) ?? st(r)?.national_id; return value ? <span dir="ltr" title={hrId(r) ? tt("w28.2217") : undefined}>{value}</span> : <>—</>; } }] : []),
           { label: tt("w28.2212"), text: (r) => ex(r)?.assignment_title ?? "", render: (r) => ex(r)?.assignment_title ?? <span className="text-xs text-muted-foreground">{tt("w28.2213")}</span> },
-          { label: tt("w28.757"), text: (r) => ex(r)?.school_name ?? "", render: (r) => ex(r)?.school_name ?? "—" },
+          { label: tt("w28.757"), text: (r) => ex(r)?.school_name ?? "", render: (r) => ex(r)?.school_name ?? "��" },
           { label: tt("w28.363"), text: (r) => ex(r)?.stages ?? "", render: (r) => ex(r)?.stages || "—" },
           { label: tt("w28.63"), render: (r) => <StaffPresence data={presence.data?.get(r["id"])} /> },
           { label: tt("w28.1099"), render: (r) => r["departments"]?.name ?? "—" },

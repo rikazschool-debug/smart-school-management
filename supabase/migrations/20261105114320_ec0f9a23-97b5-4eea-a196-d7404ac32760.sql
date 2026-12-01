@@ -79,7 +79,7 @@ begin
     if current_setting('rikaz.hr_purge', true) = old.org_id::text then return old; end if;
     raise exception 'العروض لا تُحذف';
   end if;
-  if old.status <> 'draft' and (new.terms is distinct from old.terms or new.version <> old.version) then raise exception 'العرض المعتمد لا يُعدّل؛ أنشئ إص��ارًا جديدًا'; end if;
+  if old.status <> 'draft' and (new.terms is distinct from old.terms or new.version <> old.version) then raise exception 'العرض المعتمد لا يُعدّل؛ أنشئ إصدارًا جديدًا'; end if;
   return new;
 end $$;
 create trigger hr_rco_lock before update or delete on public.hr_rc_offers for each row execute function public._hr_rc_offer_lock();
@@ -252,7 +252,7 @@ begin
   if c.stage not in ('interview','offer') then raise exception 'يُعدّ العرض بعد المقابلة'; end if;
   if not exists(select 1 from hr_rc_interviews where candidate_id=_cand and result='pass') then raise exception 'لا توجد مقابلة ناجحة لهذا المرشح'; end if;
   if v.status <> 'open' then raise exception 'الشاغر غير مفتوح'; end if;
-  if nullif(_p->>'start_date','') is null then raise exception 'حدد تاريخ المباشرة المقترح'; end if;
+  if nullif(_p->>'start_date','') is null then raise exception 'حدد تاريخ المباشرة المقتر��'; end if;
   b := nullif(_p->>'basic','')::numeric; if b is null or b <= 0 then raise exception 'اكتب الأجر الأساسي المعروض'; end if;
   t := jsonb_build_object('job_title',coalesce(nullif(btrim(coalesce(_p->>'job_title','')),''),v.job_title),'start_date',(_p->>'start_date')::date,'basic',round(b,2),
     'allowances',nullif(btrim(coalesce(_p->>'allowances','')),''),'currency','SAR','notes',nullif(btrim(coalesce(_p->>'notes','')),''));

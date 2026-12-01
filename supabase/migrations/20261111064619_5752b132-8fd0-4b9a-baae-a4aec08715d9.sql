@@ -80,7 +80,7 @@ create or replace function public._wa_tag_sync(_conv uuid, _name text, _ok boole
 
 create or replace function public.wa_quick_list(_org uuid) returns jsonb language plpgsql stable security definer set search_path to 'public' as $$
 begin
-  if not wa_org_ok(_org) then raise exception 'غير مص��ح' using errcode='42501'; end if;
+  if not wa_org_ok(_org) then raise exception 'غير مصرح' using errcode='42501'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('id', id, 'title', title, 'body', body, 'is_active', is_active) order by title)
     from wa_quick_replies where org_id=_org and (is_active or _wa_can(_org))), '[]'::jsonb);
 end $$;

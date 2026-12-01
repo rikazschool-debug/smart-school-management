@@ -176,7 +176,7 @@ function findHeader(g: Grid, fields: Field[]): { row: number; depth: number; map
   return best;
 }
 
-/** Sheet-level labels above the table (e.g. «الصف : ال��ول الابتدائي», «الفصل : 1») apply to every row of that sheet. */
+/** Sheet-level labels above the table (e.g. «الصف : الأول الابتدائي», «الفصل : 1») apply to every row of that sheet. */
 function sheetContext(g: Grid, before: number, keys: Record<string, string>): Record<string, string> {
   const out: Record<string, string> = {};
   for (let r = 0; r < before; r++) {

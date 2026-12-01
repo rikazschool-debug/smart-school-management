@@ -288,7 +288,7 @@ declare m adm_meetings; p uuid; begin
   update adm_meetings set status='cancelled', cancel_reason=btrim(_reason), rev=rev + 1, updated_at=now() where id=_id;
   if m.status = 'scheduled' then
     for p in select user_id from adm_meeting_members where meeting_id=_id loop
-      perform _notify(p, m.school_id, 'admin', 'أُلغي اجتما��: ' || m.title, btrim(_reason), '/app/admin/meetings/' || _id, 'adm:meet:' || _id || ':cancel:' || p);
+      perform _notify(p, m.school_id, 'admin', 'أُلغي اجتماع: ' || m.title, btrim(_reason), '/app/admin/meetings/' || _id, 'adm:meet:' || _id || ':cancel:' || p);
     end loop;
   end if;
   perform _adm_log(m.school_id, 'meeting', _id, 'cancelled', jsonb_build_object('reason', btrim(_reason)));

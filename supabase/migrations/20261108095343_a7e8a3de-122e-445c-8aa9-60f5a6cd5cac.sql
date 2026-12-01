@@ -523,7 +523,7 @@ declare i evt_items; sid uuid; nsid uuid; kind text; t text; s jsonb; keep uuid[
   if kind <> 'course' and jsonb_typeof(tg->'sections') = 'array' and exists(select 1 from jsonb_array_elements_text(tg->'sections') x where not exists(select 1 from sections where id::text=x and school_id=sid)) then
     raise exception 'شعبة غير تابعة لهذه المدرسة'; end if;
   if nullif(_p->>'reg_opens','') is not null and nullif(_p->>'reg_closes','') is not null and (_p->>'reg_closes')::timestamptz <= (_p->>'reg_opens')::timestamptz then
-    raise exception 'نهاية التسجيل يجب أن تكو�� بعد بدايته'; end if;
+    raise exception 'نهاية التسجيل يجب أن تكون بعد بدايته'; end if;
   if i.id is null then
     insert into evt_items(org_id, school_id, kind, title, created_by) values (school_org(sid), sid, kind, t, auth.uid()) returning * into i;
     perform _evt_log(i.id, null, 'create', jsonb_build_object('kind', kind));

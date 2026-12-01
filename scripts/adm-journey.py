@@ -62,7 +62,7 @@ async def main():
         await pg.screenshot(path=str(OUT / "5_owner_summary.png"))
         check("9 owner summary shows real counts (1 accepted, 1 linked)", re.search(r"مقبولة\s*1", t) is not None and re.search(r"مرتبطة بسجل طالب\s*1", t) is not None, t[:600])
         await pg.goto(B + f"/app/admissions?r={F['ids'][1]}"); await pg.wait_for_timeout(3500)
-        await pg.get_by_label("تحويل").select_option(label="فرع الجنوب"); await answer(pg, "قرب ال��كن")
+        await pg.get_by_label("تحويل").select_option(label="فرع الجنوب"); await answer(pg, "قرب السكن")
         t = await pg.inner_text("body")
         check("10 owner transfers between branches with a reason", "فرع الجنوب" in t and "قرب السكن" in t)
         await pg.goto(B + "/app/admissions?tab=settings"); await pg.wait_for_timeout(3500)

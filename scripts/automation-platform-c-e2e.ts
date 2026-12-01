@@ -124,7 +124,7 @@ try {
     check("primary responsibility used once assigned; fallback not used", (await notes(hrU.id, T2)) === 1 && (await notes(vp.id, T2)) === 0);
   }
   // ---------- recheck at execution: removed membership ----------
-  { const T = "إعادة تحقق";
+  { const T = "إعادة ��حقق";
     await admin.from("memberships").update({ is_active: false }).eq("user_id", m2.id).eq("school_id", S);
     const rid = await scenario(T, [{ type: "notify", title: T, groups: [{ by: "person", users: [m2.id, te.id] }] }]);
     check("deactivated staff skipped at execution and logged", (await notes(m2.id, T)) === 0 && (await notes(te.id, T)) === 1 && (await skips(rid)).some((x) => x.user_id === m2.id), await skips(rid));

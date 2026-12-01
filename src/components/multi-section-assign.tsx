@@ -141,7 +141,7 @@ export function MultiSectionAssign({ schoolId, canCreateCourses, canApprove = fa
               </fieldset>
             ))}
           </div>
-          <div className="flex justify-end"><Button onClick={save} disabled={busy}>{busy ? "جارٍ الحفظ…" : !teacher ? `إنشاء ${picked.size || ""} مقرر` : canApprove && approveNow ? `حفظ واعتماد ${picked.size || ""} تكليف` : `إرسال ${picked.size || ""} تكليف`}</Button></div>
+          <div className="flex justify-end"><Button onClick={save} disabled={busy}>{busy ? "جارٍ الحفظ…" : !teacher ? `إنشاء ${picked.size || ""} مقرر` : canApprove && approveNow ? `حفظ وا��تماد ${picked.size || ""} تكليف` : `إرسال ${picked.size || ""} تكليف`}</Button></div>
         </DialogContent>
       </Dialog>
     </>

@@ -62,7 +62,7 @@ async def main():
             row = requests.get(os.environ["SUPABASE_URL"] + f"/rest/v1/au_rules?id=eq.{rid}&select=active,name", headers=h).json()[0]
             assert row["active"] is False and row["name"] == NEW, row
             print("check 8 ok: the edit is stored and the draft is still inactive")
-            box = p.get_by_role("region", name="إنشاء مسود�� بمساعدة سند")
+            box = p.get_by_role("region", name="إنشاء مسودة بمساعدة سند")
             await box.get_by_label("وصف الأتمتة المطلوبة").fill(TEXT)
             await box.get_by_role("button", name="إعداد المسودة").click()
             warn = box.get_by_text("توجد قواعد على المصدر نفسه قد تتداخل", exact=False)
