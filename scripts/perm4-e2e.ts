@@ -86,7 +86,7 @@ try {
   const decP = await pA.c.rpc("decide_account_request", { _id: req.data, _approve: true });
   const reqInv = (await admin.from("invitations").select("role, invited_by").eq("org_id", org).ilike("email", `stu-${run}@rikaz.test`)).data ?? [];
   check("5a owner approves request -> invitation with the requested role only", !dec.error && !!decP.error && reqInv.length === 1 && reqInv[0].role === "student" && reqInv[0].invited_by === owner.id, [dec.error, reqInv]);
-  const oRole = await owner.c.rpc("change_member_role", { _id: mTSci, _role: "dept_head", _department: sci.id, _reason: "اخ��بار" });
+  const oRole = await owner.c.rpc("change_member_role", { _id: mTSci, _role: "dept_head", _department: sci.id, _reason: "اختبار" });
   const oRoleBack = await owner.c.rpc("change_member_role", { _id: mTSci, _role: "teacher", _reason: "اختبار" });
   const oAct = await owner.c.rpc("set_membership_active", { _id: mTSci, _active: false, _reason: "اختبار" });
   const oAct2 = await owner.c.rpc("set_membership_active", { _id: mTSci, _active: true });

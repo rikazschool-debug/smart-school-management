@@ -25,7 +25,7 @@ begin
       end loop;
       if f ? 'level_desc' and (jsonb_typeof(f->'level_desc')<>'object' or exists(select 1 from jsonb_object_keys(f->'level_desc') k where not ((f->'levels') ? k))) then raise exception 'وصف مستوى غير موجود في سلّم «%»', f->>'label'; end if;
     end if;
-    if f ? 'evidence' and (f->>'type'<>'indicators' or f->>'evidence' not in ('required','optional')) then raise exception 'ربط الشاهد بالبند متاح لحقول المؤشرات فقط'; end if;
+    if f ? 'evidence' and (f->>'type'<>'indicators' or f->>'evidence' not in ('required','optional')) then raise exception 'ربط الشاهد بالبن�� متاح لحقول المؤشرات فقط'; end if;
     if f ? 'private' and jsonb_typeof(f->'private')<>'boolean' then raise exception 'إعداد الخصوصية غير صالح'; end if;
     w := f->'when';
     if w is not null then
@@ -137,14 +137,14 @@ begin
    {"title":"الاحتياج والدليل","fields":[
      {"key":"need_ref","label":"الاحتياج المرتبط","type":"text","required":true,"example":"توظيف التقويم أثناء التعلم في حصص الرياضيات"},
      {"key":"need_source","label":"مصدر الاحتياج","type":"select","required":true,"options":["زيارة صفية","تحليل نتائج","مراجعة أعمال","طلب المعلم","احتياج تخصصي معتمد"]},
-     {"key":"need_evidence","label":"الدليل على الاحتياج","type":"textarea","required":true,"help":"ما الذي يدل على الاحتياج�� مثل ملاحظة متكررة في زيارتين، أو نتيجة مهارة في اختبار. غياب الشاهد ليس ضعفًا."}]},
+     {"key":"need_evidence","label":"الدليل على الاحتياج","type":"textarea","required":true,"help":"ما الذي يدل على الاحتياج؟ مثل ملاحظة متكررة في زيارتين، أو نتيجة مهارة في اختبار. غياب الشاهد ليس ضعفًا."}]},
    {"title":"الأهداف","fields":[
      {"key":"goals","label":"الأهداف","type":"goals","required":true,"help":"لكل هدف مؤشر تحقق وخط أساس ومستهدف. إن لم يتوفر خط الأساس اكتب «غير متوفر — يُجمع في أول متابعة»."}]},
    {"title":"الأنشطة والدعم","fields":[
      {"key":"actions","label":"الأنشطة","type":"actions","required":true,"help":"رتّبها حسب التسلسل؛ لكل نشاط مسؤول وموعد وشاهد متوقع."},
      {"key":"support_kind","label":"نوع الدعم الأساسي","type":"select","options":["برنامج تدريبي","تدريس مصغر","زيارة تبادلية","قراءة موجهة","مجتمع تعلم مهني","إرشاد فردي"]}]},
    {"title":"التطبيق والأثر","fields":[
-     {"key":"application_evidence","label":"كيف سيظهر التطبيق في الصف؟","type":"textarea","required":true,"example":"يستخدم المعلم بطاقات الخروج في ثلاث حصص أسبوعيًا ويعدّل خطة الحصة التالية بناءً عليها."},
+     {"key":"application_evidence","label":"كيف سيظهر التطبيق في الصف؟","type":"textarea","required":true,"example":"يستخدم المعلم ب��اقات الخروج في ثلاث حصص أسبوعيًا ويعدّل خطة الحصة التالية بناءً عليها."},
      {"key":"impact_measure","label":"كيف سيُقاس الأثر في تعلم الطلاب؟","type":"textarea","required":true,"help":"قياس يناسب الهدف. لا يُستنتج الأثر من الحضور أو الرضا."},
      {"key":"review_date","label":"موعد المراجعة","type":"date","required":true},
      {"key":"sup_notes","label":"ملاحظات داخلية","type":"textarea","private":true,"help":"لا تظهر في نسخة المعلم ولا في طباعته."}]}]}$j$::jsonb;

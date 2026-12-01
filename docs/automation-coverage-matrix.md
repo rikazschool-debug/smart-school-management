@@ -218,7 +218,7 @@
 | اعتماد أو رفض إجازة (`hr.leave.decided`) | إشعار قائم |
 | عدم تنفيذ واجب (`edu.homework.missed`) | hw_tick |
 | نشر واجب أو اختبار (`edu.homework.published`) | hw_tick يُشعر الطلاب |
-| طلب زيارة ولي أمر (`gv.visit.requested`) | قائم |
+| ط��ب زيارة ولي أمر (`gv.visit.requested`) | قائم |
 | زيارة صفية مجدولة (`ev.visit.scheduled`) | قائم |
 | نشر الجدول المدرسي (`tt.timetable.published`) | إشعار قائم |
 | تكرار فشل طلبات API (`api.requests.failing`) | _api_alert |

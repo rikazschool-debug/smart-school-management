@@ -41,7 +41,7 @@ try {
   const sA = await ins("subjects", { name: "رياضيات" }), sB = await ins("subjects", { name: "علوم" });
   const cA = await ins("courses", { year_id: year.id, subject_id: sA.id, section_id: sec.id }), cB = await ins("courses", { year_id: year.id, subject_id: sB.id, section_id: sec.id });
   const cC = await ins("courses", { year_id: year.id, subject_id: sA.id, section_id: sec2.id });
-  const te1 = await ins("teachers", { full_name: "معلم متعدد الموا��", user_id: t1.id }), te2 = await ins("teachers", { full_name: "معلم الشعبة ب", user_id: t2.id });
+  const te1 = await ins("teachers", { full_name: "معلم متعدد المواد", user_id: t1.id }), te2 = await ins("teachers", { full_name: "معلم الشعبة ب", user_id: t2.id });
   const asA = await ins("teacher_assignments", { course_id: cA.id, teacher_id: te1.id, start_date: "2026-08-20", status: "approved" });
   await ins("teacher_assignments", { course_id: cB.id, teacher_id: te1.id, start_date: "2026-08-20", status: "approved" });
   await ins("teacher_assignments", { course_id: cC.id, teacher_id: te2.id, start_date: "2026-08-20", status: "approved" });

@@ -85,7 +85,7 @@ create or replace function public.adm_meeting_candidates(_school uuid, _scope te
 returns table(user_id uuid, full_name text, school_id uuid, school_name text, roles text, dept_name text)
 language plpgsql stable security definer set search_path=public as $$
 declare org uuid := school_org(_school); begin
-  if _school is null or not _adm_can_organize(_school) then raise exception 'اختيار المدعوين لمنظمي الاجتماعات فقط'; end if;
+  if _school is null or not _adm_can_organize(_school) then raise exception '��ختيار المدعوين لمنظمي الاجتماعات فقط'; end if;
   if coalesce(_scope,'school') = 'org' and not is_org_owner(org) then raise exception 'الاجتماع بين الفروع لمالك المؤسسة فقط'; end if;
   return query
   with ms as (
@@ -341,7 +341,7 @@ $$;
 create or replace function public.adm_live_start(_id uuid) returns void language plpgsql security definer set search_path=public as $$
 declare m adm_meetings; begin
   select * into m from adm_meetings where id=_id for update;
-  if m.id is null or _adm_live_role(_id) is distinct from 'host' then raise exception 'بدء الا��تماع لمضيفه فقط'; end if;
+  if m.id is null or _adm_live_role(_id) is distinct from 'host' then raise exception 'بدء الاجتماع لمضيفه فقط'; end if;
   if m.mode <> 'virtual' then raise exception 'الاجتماع الحضوري لا يملك غرفة صوت'; end if;
   if m.status <> 'scheduled' then raise exception 'أرسل الدعوات قبل بدء الاجتماع'; end if;
   if m.live_status = 'ended' then raise exception 'انتهى هذا الاجتماع'; end if;
