@@ -413,7 +413,7 @@ export function CrudTable({
           <Input className="h-10 pe-9" placeholder={searchPlaceholder ?? `${tl("ابحث في")} ${title}…`} aria-label={`${tl("بحث في")} ${title}`} value={input} onChange={(e) => setInput(e.target.value)} />
         </div>
         {person && caps?.view && !multiTags && (
-          <select aria-label={tl("الوسم")} disabled={kindTags.length === 0} title={kindTags.length === 0 ? tl("لا توجد وسوم بعد — أضفها من صفحة المدارس (قاموس الوسوم)") : undefined}
+          <select aria-label={tl("الوس��")} disabled={kindTags.length === 0} title={kindTags.length === 0 ? tl("لا توجد وسوم بعد — أضفها من صفحة المدارس (قاموس الوسوم)") : undefined}
             className={selectCls("w-full md:w-auto")} value={tagF} onChange={(e) => { setTagF(e.target.value); setPage(0); }}>
             <option value="">{kindTags.length === 0 ? tl("الوسوم: لا توجد بعد") : tl("الوسم: الكل")}</option>
             {kindTags.map((t) => <option key={t.id} value={t.id}>{t.name}{t.active ? "" : ` (${tl("معطل")})`}</option>)}
@@ -549,7 +549,7 @@ export function CrudTable({
     return (<>
       {extraActions?.(r)}
       {canWrite && <Button variant="ghost" size="icon" aria-label={tl("تعديل")} onClick={() => setEditing(r)}><Pencil className="size-4" /></Button>}
-      {canDelete && <Button variant="ghost" size="icon" aria-label={tl("حذف")} onClick={async () => { if (await ask("تأكيد الحذف؟ لن يُحذف السجل إن كان مرتبطًا بسجلات أخرى.", { destructive: true, ok: tl("حذ��") })) del.mutate(r["id"]); }}><Trash2 className="size-4 text-destructive" /></Button>}
+      {canDelete && <Button variant="ghost" size="icon" aria-label={tl("حذف")} onClick={async () => { if (await ask("تأكيد الحذف؟ لن يُحذف السجل إن كان مرتبطًا بسجلات أخرى.", { destructive: true, ok: tl("حذف") })) del.mutate(r["id"]); }}><Trash2 className="size-4 text-destructive" /></Button>}
     </>);
   }
 }

@@ -71,7 +71,7 @@ try {
   const tr1 = await R(p1, "evt_save", base("trip", S1, { transport: "حافلة المدرسة" }, eff.d.version_id));
   check("trip created with custom answer", !tr1.e, tr1.e);
   const g1 = await R(p1, "evt_get", { _id: tr1.d.id });
-  check("answer and field shown in trip details", g1.d.extra?.transport === "حافلة المدرسة" && g1.d.extra_fields[0].label === "وسيلة النقل" && g1.d.tpl.version === 1 && !g1.d.tpl.outdated, g1.d);
+  check("answer and field shown in trip details", g1.d.extra?.transport === "حافلة المدرسة" && g1.d.extra_fields[0].label === "وسيلة ال��قل" && g1.d.tpl.version === 1 && !g1.d.tpl.outdated, g1.d);
   const stale = await R(p1, "evt_save", base("trip", S1, { transport: "حافلة المدرسة" }, null));
   check("version changed while filling → clear refusal", !!stale.e && /نُشر تعديل جديد/.test(stale.e.message), stale);
 

@@ -36,7 +36,7 @@ async def main():
         await open_vice(o)
         await o.get_by_role("checkbox", name="التقييم الشهري", exact=True).click(); await o.wait_for_timeout(400)
         await o.get_by_label("بحث في الأقسام").fill("تحرير النماذج"); await o.wait_for_timeout(400)
-        await o.get_by_role("checkbox", name="النماذج والإعدادات", exact=True).click(); await o.wait_for_timeout(300)
+        await o.get_by_role("checkbox", name="النماذج وال��عدادات", exact=True).click(); await o.wait_for_timeout(300)
         await o.locator("label").filter(has_text="تحرير النماذج (مسودة)").get_by_role("checkbox").check()
         await o.screenshot(path=SH + "tree.png")
         txt = await save(o)

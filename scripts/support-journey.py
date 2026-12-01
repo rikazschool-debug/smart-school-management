@@ -63,7 +63,7 @@ async def main():
         await go(p1, f"?t={T}"); p1b = await body(p1); p2 = P["pr2"]; await go(p2, f"?t={T}"); p2b = await body(p2)
         chk("J8 owner transfers to branch B: branch A principal loses access, branch B principal opens it", TITLE not in p1b and TITLE in p2b, (p1b[:150], p2b[:150]))
         await go(o, f"?t={T}"); await o.get_by_role("button", name="تصعيد إلى دعم المنصة").click()
-        await o.get_by_label("ما تريد مشاركته مع المنصة").fill("مقتطف مختار للمنصة فقط"); await o.get_by_role("button", name="إرسال للمنصة").click(); await o.wait_for_timeout(3500)
+        await o.get_by_label("ما ت��يد مشاركته مع المنصة").fill("مقتطف مختار للمنصة فقط"); await o.get_by_role("button", name="إرسال للمنصة").click(); await o.wait_for_timeout(3500)
         pa = P["pa"]; await go(pa, "?tab=manage"); pab = await body(pa)
         await pa.get_by_text(TITLE).first.click(); await pa.wait_for_timeout(3500); pd = await body(pa)
         chk("J9 platform admin sees the escalated ticket with only the chosen excerpt", TITLE in pab and "مقتطف مختار" in pd and BODY not in pd and "سري-ج" not in pd, pd[:300])

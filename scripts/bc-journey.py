@@ -69,7 +69,7 @@ async def main():
         await o.get_by_role("navigation", name="القائمة الرئيسية").get_by_role("link", name="الاجتماعات").click(); await o.wait_for_timeout(3000)
         check("7 meetings tab shows the org meetings list with create", await o.get_by_role("button", name="اجتماع جديد").count() == 1)
         await o.screenshot(path=SH + "3_meetings.png")
-        await o.get_by_role("button", name="اجتم��ع جديد").click(); await o.wait_for_timeout(1500)
+        await o.get_by_role("button", name="اجتماع جديد").click(); await o.wait_for_timeout(1500)
         await o.get_by_role("button", name="اجتماع أونلاين فوري (يبدأ الآن)").click()
         check("7a instant meeting preset fills today's date and a virtual room", await o.get_by_label("التاريخ").input_value() != "")
         check("8 no page errors", not (o.errs + g.errs), o.errs + g.errs)

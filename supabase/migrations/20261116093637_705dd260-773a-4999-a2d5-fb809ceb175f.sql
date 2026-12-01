@@ -19,7 +19,7 @@ BEGIN
   q:=qs->i; a:=_answers->i;
   IF q->>'type' IN ('single','truefalse','multiple') THEN
    IF a IS NULL OR jsonb_typeof(a)='null' THEN RAISE EXCEPTION 'توجد إجابات غير واضحة؛ احسمها يدويًا قبل الحفظ'; END IF;
-   IF jsonb_typeof(a)<>'array' OR EXISTS(SELECT 1 FROM jsonb_array_elements_text(a) x WHERE x::integer<0 OR x::integer>=jsonb_array_length(q->'options')) OR (q->>'type'<>'multiple' AND jsonb_array_length(a)>1) OR jsonb_array_length(a)<>(SELECT count(DISTINCT x) FROM jsonb_array_elements_text(a) x) THEN RAISE EXCEPTION 'إجابة غير صالحة'; END IF;
+   IF jsonb_typeof(a)<>'array' OR EXISTS(SELECT 1 FROM jsonb_array_elements_text(a) x WHERE x::integer<0 OR x::integer>=jsonb_array_length(q->'options')) OR (q->>'type'<>'multiple' AND jsonb_array_length(a)>1) OR jsonb_array_length(a)<>(SELECT count(DISTINCT x) FROM jsonb_array_elements_text(a) x) THEN RAISE EXCEPTION 'إج��بة غير صالحة'; END IF;
    IF jsonb_array_length(a)>0 AND a @> (q->'correct') AND (q->'correct') @> a THEN sc:=sc+(q->>'points')::numeric; END IF;
   ELSE complete:=false; END IF;
  END LOOP;
