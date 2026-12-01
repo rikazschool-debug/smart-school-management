@@ -30,7 +30,7 @@ async def main():
         b=await p.chromium.launch(headless=True)
         c,a=await login(b,"approver")
         await a.goto(f"{B}/app/procurement?tab=invoices&e={e2}",wait_until="networkidle"); await a.wait_for_timeout(2500)
-        await a.get_by_role("button",name="��عتماد",exact=True).first.click(); await a.wait_for_timeout(700)
+        await a.get_by_role("button",name="اعتماد",exact=True).first.click(); await a.wait_for_timeout(700)
         d=a.get_by_role("alertdialog").or_(a.get_by_role("dialog"))
         await a.screenshot(path=str(S/"1_confirm.png")); ta=await d.locator("textarea").count()
         chk("2 approving an invoice with no file asks only for confirmation (no reason box)",ta==0,ta)

@@ -149,7 +149,7 @@ declare t support_tickets; mgr boolean; me boolean; to_s text; days int; d jsonb
     if length(trim(coalesce(_reason,''))) < 3 then raise exception 'اذكر طريقة الحل'; end if;
     to_s := 'resolved'; update support_tickets set status='resolved', resolution=left(_reason,2000), resolved_at=now() where id=_ticket;
   elsif _action='confirm' then
-    if not me or t.status<>'resolved' then raise exception 'إجراء غير متاح'; end if;
+    if not me or t.status<>'resolved' then raise exception '��جراء غير متاح'; end if;
     if _value is not null and _value ~ '^[1-5]$' then update support_tickets set rating=_value::int where id=_ticket; d := d || jsonb_build_object('rating', _value::int); end if;
     to_s := 'closed'; update support_tickets set status='closed', closed_at=now() where id=_ticket;
   elsif _action='close' then

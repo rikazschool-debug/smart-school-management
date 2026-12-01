@@ -500,7 +500,7 @@ declare h record; t record; s record; eff timestamptz; cutoff timestamptz; reaso
     when h.status='closed' and not t.reopened then 'أُغلق التسليم'
     when h.status in ('archived','cancelled') then 'الواجب ' || case h.status when 'archived' then 'مؤرشف' else 'ملغى' end
     when _hw_year_archived(h.year_id) then 'العام الدراسي مؤرشف'
-    when cutoff is not null and now() > cutoff then 'انتهى وقت ا��تسليم'
+    when cutoff is not null and now() > cutoff then 'انتهى وقت التسليم'
     when s.status='returned' then null
     when coalesce(s.attempt_count,0) >= 1 and not h.allow_resubmit then 'تم التسليم ولا تسمح هذه المهمة بإعادة التسليم'
     when coalesce(s.attempt_count,0) >= h.max_attempts then 'نفدت المحاولات المتاحة'

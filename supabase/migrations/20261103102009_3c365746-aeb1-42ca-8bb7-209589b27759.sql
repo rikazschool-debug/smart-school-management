@@ -311,7 +311,7 @@ begin
   if nxt = 'submitted' then
     perform _pc_notify_can(c.org_id, c.school_id, 'approve', array[c.holder_id, c.created_by], 'عهدة بانتظار الاعتماد', c.ref || ' — ' || c.amount || ' ريال', 'pc-c-sub:' || _id || ':' || c.rev);
   elsif nxt = 'approved' then
-    perform _pc_notify(c.holder_id, c.school_id, 'اعتُمدت عهدتك', c.ref || ' — بانتظار الصرف', 'pc-c-apr:' || _id);
+    perform _pc_notify(c.holder_id, c.school_id, 'اعتُمدت عه��تك', c.ref || ' — بانتظار الصرف', 'pc-c-apr:' || _id);
     perform _pc_notify_can(c.org_id, c.school_id, 'disburse', array[c.holder_id], 'عهدة معتمدة بانتظار الصرف', c.ref || ' — ' || c.amount || ' ريال', 'pc-c-dis:' || _id);
   elsif nxt in ('rejected','draft') then
     perform _pc_notify(c.created_by, c.school_id, case when nxt='rejected' then 'رُفضت العهدة' else 'أُعيدت العهدة للاستكمال' end, c.ref || ' — ' || btrim(_reason), 'pc-c-' || nxt || ':' || _id || ':' || c.rev);
@@ -475,14 +475,14 @@ begin
     if me in (e.created_by, holder) then raise exception 'لا يمكنك اعتماد مصروفك أو مصروف عهدتك؛ يبقى بانتظار معتمد آخر'; end if;
     if not _pc_ok(e.org_id, me, 'approve', e.school_id, null, null) then raise exception 'لا تملك صلاحية الاعتماد لهذا الفرع' using errcode='42501'; end if;
     lim := _pc_limit(e.org_id, me);
-    if lim is not null and abs(e.total) > lim then raise exception 'المبلغ يت��اوز حد اعتمادك (% ريال)', lim; end if;
+    if lim is not null and abs(e.total) > lim then raise exception 'المبلغ يتجاوز حد اعتمادك (% ريال)', lim; end if;
     if nfiles = 0 and st.require_attachment and length(btrim(coalesce(_reason,''))) < 5 then raise exception 'المصروف بلا مرفق: اكتب سبب موافقتك على الاستثناء'; end if;
     if e.invoice_no is not null and e.corrects_id is null and exists(select 1 from pc_expenses x where x.org_id=e.org_id and x.status='approved' and x.corrects_id is null and x.id<>e.id
          and lower(btrim(x.supplier))=lower(btrim(e.supplier)) and lower(btrim(x.invoice_no))=lower(btrim(e.invoice_no))) then raise exception 'فاتورة مكررة: الرقم نفسه لهذا المورد معتمد مسبقًا'; end if;
     if c.id is not null then
       if c.status not in ('disbursed','settling') then raise exception 'العهدة لم تعد مفتوحة'; end if;
       select * into b from _pc_bal(c.id, _id);
-      if e.total > b.book - b.pending then raise exception 'المبلغ يتجاوز الرصيد المتاح (% ريال)', b.book - b.pending; end if;
+      if e.total > b.book - b.pending then raise exception 'المبلغ يتج��وز الرصيد المتاح (% ريال)', b.book - b.pending; end if;
       insert into pc_moves(org_id, custody_id, kind, amount, ref, expense_id, doc_date, note, actor)
         values (e.org_id, c.id, 'expense', -e.total, e.ref, e.id, coalesce(e.invoice_date, e.purchase_date), e.description, me) returning id into mid;
     end if;

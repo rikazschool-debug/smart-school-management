@@ -479,7 +479,7 @@ begin
   if r.id is null then raise exception 'غير موجود'; end if;
   staff := public.att_approver(r.school_id) or public.att_gate(r.school_id);
   if not staff and r.requested_by <> auth.uid() then raise exception 'غير مصرح'; end if;
-  if r.status in ('handed_over','cancelled','rejected') then raise exception 'لا يمكن ��لغ��ء الطلب بحالته الحالية'; end if;
+  if r.status in ('handed_over','cancelled','rejected') then raise exception 'لا يمكن إلغاء الطلب بحالته الحالية'; end if;
   if not staff then
     p := public._att_default_policy(r.school_id);
     lim := case p.guardian_cancel_until when 'approved' then '{submitted,under_review,approved}' when 'arrived' then '{submitted,under_review,approved,arrived}' else '{submitted,under_review,approved,arrived,preparing}' end;
