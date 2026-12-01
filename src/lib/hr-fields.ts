@@ -40,7 +40,7 @@ export const HR_FIELDS: HrField[] = [
   { key: "team", label: "الفريق", group: "job", kind: "text", where: "prof", template: true, syn: ["team"] },
   { key: "manager_name", label: "اسم المسؤول المباشر", group: "job", kind: "text", where: "meta", template: true, syn: ["المسؤول المباشر", "المدير المباشر", "اسم المدير المباشر"] },
   { key: "manager_no", label: "رقم المسؤول المباشر", group: "job", kind: "manager_no", where: "meta", template: true, syn: ["الرقم الوظيفي للمسؤول المباشر", "رقم المدير المباشر"] },
-  { key: "phone", label: "رقم الجوال", group: "contact", kind: "phone", where: "base", template: true, syn: ["الجوال", "الهاتف", "phone", "mobile"] },
+  { key: "phone", label: "رقم الجوال", group: "contact", kind: "phone", where: "base", template: true, syn: ["ا��جوال", "الهاتف", "phone", "mobile"] },
   { key: "email", label: "البريد الإلكتروني", group: "contact", kind: "email", where: "base", template: true, syn: ["البريد", "البريد الوظيفي", "email"] },
   { key: "gender", label: "الجنس", group: "personal", kind: "gender", where: "base", template: true, syn: ["gender"] },
   { key: "marital_status", label: "الحالة الاجتماعية", group: "personal", kind: "text", where: "prof", template: true, syn: ["marital status"] },

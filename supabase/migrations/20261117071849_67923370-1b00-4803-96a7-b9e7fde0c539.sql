@@ -114,7 +114,7 @@ declare p sv4_dev_plans; sch uuid; tid uuid; d jsonb:=coalesce(_p->'data','{}');
   insert into sv4_dev_plans(org_id,school_id,teacher_id,author_id,assignment_id,data) values(school_org(sch),sch,tid,auth.uid(),a,d) returning id into nid;
   perform private._sv_ev(school_org(sch),sch,'sv4_plan',nid,'create',null); return nid; end if;
  select * into p from sv4_dev_plans where id=_id for update;
- if p.id is null or not private._sv4_plan_work(p) then raise exception '��ا تملك تعديل هذه الخطة'; end if;
+ if p.id is null or not private._sv4_plan_work(p) then raise exception 'لا تملك تعديل هذه الخطة'; end if;
  if p.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء وما كتبته باقٍ أمامك'; end if;
  if p.status not in ('draft','needs_info') then raise exception 'الخطة المرسلة أو المعتمدة لا تُعدّل؛ أنشئ إصدارًا جديدًا'; end if;
  perform private._sv4_plan_check(p.school_id,p.teacher_id,d);

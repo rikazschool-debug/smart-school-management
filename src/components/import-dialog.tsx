@@ -209,7 +209,7 @@ export function ImportButton({ kind, schoolId }: { kind: ImportKind; schoolId: s
             <div className="space-y-2">
               <p className="text-sm">النتيجة: <span className="text-primary">{results.filter((r) => r.ok).length} ناجح</span> · <span className="text-destructive">{results.filter((r) => !r.ok).length} مرفوض</span></p>
               <ul className="max-h-60 space-y-1 overflow-auto text-xs">{results.map((r) => <li key={r.line} className={r.ok ? "" : "text-destructive"}>السطر {r.line} — {r.name}: {r.msg}</li>)}</ul>
-              <div className="flex gap-2"><Button variant="outline" size="sm" onClick={downloadReport}>{tl("تنزيل تقرير النتائج")}</Button><Button size="sm" onClick={reset}>{tl("د��عة جديدة")}</Button></div>
+              <div className="flex gap-2"><Button variant="outline" size="sm" onClick={downloadReport}>{tl("تنزيل تقرير النتائج")}</Button><Button size="sm" onClick={reset}>{tl("دفعة جديدة")}</Button></div>
             </div>
           )}
         </DialogContent>

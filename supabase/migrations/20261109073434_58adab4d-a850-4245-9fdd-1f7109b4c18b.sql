@@ -36,7 +36,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
     jsonb_build_object('key','contracts','label','مطابقة العقود — الطلاب','parent','school_admin',
       'actions',jsonb_build_array('match'),'scopes',jsonb_build_array('branch','org'),
       'labels',jsonb_build_object('match','رفع كشف العقود ومطابقته واعتماده')),
-    jsonb_build_object('key','school_schedule','label','الجدول المدرسي — عر�� المدرسة كاملة','parent','school_admin',
+    jsonb_build_object('key','school_schedule','label','الجدول المدرسي — عرض المدرسة كاملة','parent','school_admin',
       'actions',jsonb_build_array('view'),'scopes',jsonb_build_array('branch','org'),
       'labels',jsonb_build_object('view','عرض الجدول المنشور لكل المدرسة'))))
   from (select _perm_catalog_v11() b) x $$;
@@ -128,7 +128,7 @@ begin
   rid := _hr_employee_create_login_v1_ops(_org,_uid, case when central then _p || '{"central":"true"}'::jsonb else _p end,_reason);
   perform set_config('rikaz.hr_central','',true);
   perform perm_assign(_org, _uid, tpl, true, case when central then null else array[sch] end, null,
-    coalesce(_reason, case when central then 'إضافة موظف في الإدارة المركزية من الموارد البشرية' else 'إضافة موظف تشغيل من الموارد البشرية' end));
+    coalesce(_reason, case when central then 'إضافة موظف في الإدارة الم��كزية من الموارد البشرية' else 'إضافة موظف تشغيل من الموارد البشرية' end));
   return rid;
 end $$;
 grant execute on function public.hr_employee_create_login(uuid,uuid,text,jsonb,text) to authenticated, service_role;

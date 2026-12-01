@@ -561,7 +561,7 @@ insert into au_job_catalog(job,section,purpose,recipients,settings,manage,reason
  ('rikaz-cleanup-monitor','الملفات','مراقبة صحة التنظيف وتنبيه المسؤول','مالك المنصة (cleanup_alerts)','file_cleanup_config','keep','يراقب وظيفة الحذف نفسها ويجب أن يبقى مستقلًا عنها'),
  ('rikaz-attendance-tick','الحضور والغياب','حصر الغياب التلقائي وإشعار أولياء الأمور','أولياء الأمور والإدارة','attendance_policies, att_daily_settings','keep','يكتب سجلات حضور ر��مية — تحديث السجلات ليس من صلاحيات المحرك'),
  ('rikaz-admin-reminders','الإدارة المدرسية','تذكير يومي بالمهام والمناوبات والاجتماعات','المكلَّفون والمنظمون','مدمجة في الدالة','candidate','إشعارات فقط ويمكن نقلها لقواعد adm.task.* بعد اعتمادك'),
- ('rikaz-pc-alerts','المشتريات والعهد','تنبيهات العهد والفواتير المتأخرة','حامل العهدة والمسؤولون','حدود pc_*','later','مرتبطة بأموال العهد — تُنقل فقط بعد اعتماد مالي'),
+ ('rikaz-pc-alerts','المشتريات والعهد','تنبيهات العهد والفواتير المتأخرة','حامل العهدة والمسؤولون','حدود pc_*','later','مرتبطة بأموال ا��عه�� — تُنقل فقط بعد اعتماد مالي'),
  ('rikaz-mt-alerts','الصيانة','تنبيهات بلاغات الصيانة المتأخرة والفحوص','مسؤولو الصيانة','صلاحيات maint_*','candidate','إشعارات فقط'),
  ('rikaz-ad-alerts','القبول والتسجيل','تنبيهات طلبات القبول المتأخرة','مسؤولو القبول','صلاحية admissions','candidate','إشعارات فقط'),
  ('rikaz-hr-contract-alerts','الموارد البشرية','قرب انتهاء العقود','الموارد البشرية والموظف','hr_settings','candidate','إشعارات فقط لكنها بيانات مقيدة'),
@@ -575,7 +575,7 @@ on conflict (job) do update set section=excluded.section, purpose=excluded.purpo
 
 update au_events set delivery = case when source_kind='trigger' then 'captured_instant' else 'scheduled_scan' end;
 update au_events set status='wired', recipients='{accountant,principal,owner}', covered='{owner}', sensitivity='sensitive', source='sf_events (سجل الأحداث المالية المركزي)', source_kind='trigger', delivery='captured_instant',
-  note='مدير النظام يُشعَر أصلًا عبر _sf_owners_notify والأس��ة عبر _sf_notify_guardians — لا تكرار؛ المتاح: المحاسب ومدير المدرسة ومهام وطلبات مراجعة'
+  note='مدير النظام يُشعَر أصلًا عبر _sf_owners_notify والأسرة عبر _sf_notify_guardians — لا تكرار؛ المتاح: المحاسب ومدير المدرسة ومهام وطلبات مراجعة'
  where code in ('fin.payment.cancelled','fin.discount.applied');
 update au_events set status='wired', note=null, recipients='{student_affairs,vice,principal,counselor,teacher,guardian}', source='enrollments (student_place)', source_kind='trigger', delivery='captured_instant'
  where code in ('people.student.placed','people.student.transferred');

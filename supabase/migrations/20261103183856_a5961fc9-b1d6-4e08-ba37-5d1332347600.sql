@@ -2,7 +2,7 @@ DO $mig$
 declare d text := pg_get_functiondef('public.pc_request_action(uuid,text,integer,text)'::regprocedure); o text;
 begin
   o := d;
-  d := replace(d, $a$      if c.status <> 'disbursed' then raise exception 'العهدة ليست مفتوحة'; end if;
+  d := replace(d, $a$      if c.status <> 'disbursed' then raise exception 'الع��دة ليست مفتوحة'; end if;
       update pc_custodies set status='settling'$a$, $b$      if c.status <> 'disbursed' then raise exception 'العهدة ليست مفتوحة'; end if;
       if exists(select 1 from pc_expenses where custody_id=c.id and status in ('draft','returned')) then raise exception 'على العهدة فواتير مسودة أو معادة لم تُرسل؛ أرسلها للمراجعة أو احذفها قبل طلب التسوية'; end if;
       update pc_custodies set status='settling'$b$);

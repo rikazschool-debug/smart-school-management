@@ -57,7 +57,7 @@ BEGIN
  IF EXISTS(SELECT 1 FROM unnest(doms) d WHERE d<>ALL(allowed)) THEN RAISE EXCEPTION 'مجال غير معروف'; END IF;
  IF jsonb_typeof(ind)<>'array' THEN RAISE EXCEPTION 'مؤشرات غير صالحة'; END IF;
  IF st='sent' AND (jsonb_array_length(ind)=0 OR EXISTS(SELECT 1 FROM jsonb_array_elements(ind) e WHERE length(trim(coalesce(e->>'note','')))<10 OR (e->>'date') IS NULL OR (e->>'date')::date>school_today(_school))) THEN
-  RAISE EXCEPTION 'لكل مؤشر وصف لا يقل عن 10 أحرف وتاريخ لا يتجاوز ��ليوم'; END IF;
+  RAISE EXCEPTION 'لكل مؤشر وصف لا يقل عن 10 أحرف وتاريخ لا يتجاوز اليوم'; END IF;
  yr:=coalesce(r.year_id,private._gt_year(_school));
  PERFORM pg_advisory_xact_lock(hashtext('gt_nom'||stu::text));
  SELECT count(*) INTO dup FROM gt_nominations n WHERE n.student_id=stu AND n.year_id IS NOT DISTINCT FROM yr AND n.status<>'rejected' AND n.id IS DISTINCT FROM _id AND n.domains && doms;

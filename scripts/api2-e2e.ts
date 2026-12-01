@@ -227,7 +227,7 @@ try {
   const exr = await call(ex.secret, "GET", ["students"]);
   const rv = await owner.c.rpc("api_key_status", { _id: fa.key.id, _status: "revoked", _reason: "اختبار الإلغاء" });
   const rvr = await call(fa.secret, "GET", ["students"]);
-  const rvs = await owner.c.rpc("api_key_save", { _org: org, _id: fa.key.id, _p: { name: "x", system_name: "y", scope_type: "schools", school_ids: [A], scopes: {}, rev: 1 }, _reason: "تعديل بعد الإلغاء" });
+  const rvs = await owner.c.rpc("api_key_save", { _org: org, _id: fa.key.id, _p: { name: "x", system_name: "y", scope_type: "schools", school_ids: [A], scopes: {}, rev: 1 }, _reason: "تعديل بعد ��لإلغاء" });
   const ro = await owner.c.rpc("api_key_rotate", { _id: fb.key.id, _grace_min: 0, _reason: "تدوير" });
   const roOld = await call(fb.secret, "GET", ["students"]), roNew = await call((ro.data as any)?.secret, "GET", ["students"]);
   check("27 expired key 401; revoked key 401 and cannot be edited; rotation with no grace stops the old secret", exr.status === 401 && !rv.error && rvr.status === 401 && !!rvs.error && roOld.status === 401 && roNew.status === 200, [exr.body, rvr.status, rvs.error?.message, roOld.status, roNew.status]);

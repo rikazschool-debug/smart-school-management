@@ -169,7 +169,7 @@ const ar: Record<string, string> = {
   "ws22.mt.requests.113": "— الإنجاز والإغلاق السابقان محفوظان في السجل.",
   "ws22.mt.requests.114": "سبب الإلغاء: {cancel_reason}",
   "ws22.mt.requests.115": "نوع العطل: {other_text}",
-  "ws22.mt.requests.116": "التأثير: {impact}",
+  "ws22.mt.requests.116": "ا��تأثير: {impact}",
   "ws22.mt.requests.117": "الجهاز: {asset}",
   "ws22.mt.requests.118": "قراءة العداد: {odometer}",
   "ws22.mt.requests.119": "مكان الباص: {bus_location}",

@@ -1,5 +1,5 @@
 // نواة الترجمة للويب: دوال نقية بلا اعتماد على React (قابلة للاختبار بـ vitest).
-// نفس عقد تطبيق الجوال (src/i18n/core.ts هناك) حتى تبقى القواميس متوافقة بين المنصتين.
+// نفس عقد تطبيق الجوال (src/i18n/core.ts هناك) حتى تبقى القواميس متوافقة بين ��لم��صتين.
 export type Lang = "ar" | "en";
 export const LANGS: Lang[] = ["ar", "en"];
 export const DEFAULT_LANG: Lang = "ar";

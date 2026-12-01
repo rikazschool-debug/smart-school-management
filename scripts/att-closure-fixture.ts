@@ -55,7 +55,7 @@ for (const [u, S, role] of [[vpA, A, "vice_principal"], [secA, A, "security"], [
   await u.c.rpc("accept_my_invitations");
 }
 const g = await mk(A, "guardians", { full_name: "أحمد الأب", email: gu.email, user_id: gu.id });
-for (const s of a.kids.slice(0, 2)) await admin.from("student_guardians").insert({ school_id: A, student_id: s.id, guardian_id: g.id, relationship: "أب", can_follow: true, can_pickup: true, verified: true });
+for (const s of a.kids.slice(0, 2)) await admin.from("student_guardians").insert({ school_id: A, student_id: s.id, guardian_id: g.id, relationship: "��ب", can_follow: true, can_pickup: true, verified: true });
 const dep = await mk(A, "departments", { name: "عام" }); const sub = await mk(A, "subjects", { name: "لغتي", department_id: dep.id });
 const course = await mk(A, "courses", { year_id: a.y.id, subject_id: sub.id, section_id: a.sec.id });
 const t = await mk(A, "teachers", { full_name: "معلم الشعبة", email: te.email, department_id: dep.id });
