@@ -43,7 +43,7 @@ create or replace function public._perm_catalog_v16() returns jsonb language sql
     jsonb_build_object('key','health','label','الصحة المدرسية — الملف الصحي للطلاب','parent','school_admin',
       'actions',jsonb_build_array('view','record','manage','export'),'scopes',jsonb_build_array('branch'),
       'labels',jsonb_build_object('view','عرض الملفات الصحية لطلاب الفرع','record','تسجيل أحداث العيادة (زيارة، إعطاء دواء، إصابة، تحويل…)',
-        'manage','تعديل البطاقة الصحية والأمراض والأدوية','export','تصدير وطباعة الكشوف الصحية'))))
+        'manage','تعديل البطاقة الصحية والأمراض والأدوية','export','تصدير وطباعة الكشوف ��لصحية'))))
   from (select _perm_catalog_v15() b offset 0) x $$;
 create or replace function public.perm_catalog() returns jsonb language sql stable security definer set search_path to 'public' as $function$
   select jsonb_set(c, '{sections}', (select jsonb_agg(case when s->>'key'='hr_employees'

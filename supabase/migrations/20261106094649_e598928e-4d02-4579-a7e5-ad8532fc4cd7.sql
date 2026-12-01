@@ -6,7 +6,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
       jsonb_build_object('key','notices','label','الإشعارات','parent','comm_hub','actions',jsonb_build_array('view','draft','send'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض سجل الإشعارات المرسلة','draft','إنشاء المسودات وتعديلها','send','إرسال الإشعارات')),
       jsonb_build_object('key','hub_meetings','label','الاجتماعات (البوابة)','parent','comm_hub','actions',jsonb_build_array('view','create','publish','start','edit','manage','attend'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض سجل الاجتماعات','create','إنشاء الاجتماعات (مسودة)','publish','النشر وإرسال الدعوات','start','بدء الاجتماع الأونلاين','edit','تعديل الموعد أو الإلغاء','manage','إدارة الجلسة (كتم، مشاركة، إخراج)','attend','تسجيل الحضور الفعلي'))))
+        'labels',jsonb_build_object('view','عرض سجل الاجتماعات','create','إنشاء الاجتماعات (مسودة)','publish','النشر وإرسال الدعوات','start','بدء الاجتماع الأونلاين','edit','تعديل الموعد أو الإلغاء','manage','إدارة الجلسة (كتم، مشاركة، إخراج)','attend','��سجيل الحضور الفعلي'))))
   from (select _perm_catalog_base() b) x $$;
 grant execute on function public.perm_catalog() to authenticated;
 
@@ -168,7 +168,7 @@ begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if coalesce(array_length(_bc_schools(_org,'draft'),1),0) = 0 then raise exception 'غير مصرح' using errcode='42501'; end if;
   if length(ti) < 3 then raise exception 'اكتب عنوانًا (3 أحرف على الأقل)'; end if;
-  if length(bo) < 3 then raise exception 'اكتب نص ا��إشعار'; end if;
+  if length(bo) < 3 then raise exception 'اكتب نص الإشعار'; end if;
   t := _bc_target(_org, coalesce(_p->'target','{}'), 'draft');
   if _id is null then
     if _client is not null then

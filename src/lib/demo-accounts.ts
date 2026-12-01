@@ -17,7 +17,7 @@ export const DEMO_ACCOUNTS: { role: Role; email: string; name: string; label?: s
   { role: "supervisor", email: "demo-supervisor@rikaz.demo", name: "المشرف التربوي" },
   { role: "student_affairs", email: "demo-affairs@rikaz.demo", name: "شؤون الطلاب" },
   { role: "teacher", email: "demo-teacher@rikaz.demo", name: "أ. خالد العتيبي" },
-  { role: "guardian", email: "demo-guardian@rikaz.demo", name: "��حمد الأحمد" },
+  { role: "guardian", email: "demo-guardian@rikaz.demo", name: "محمد الأحمد" },
   { role: "student", email: "demo-student@rikaz.demo", name: "سارة محمد" },
   { role: "counselor", email: "demo-counselor@rikaz.demo", name: "المرشد الطلابي" },
   { role: "nurse", email: "demo-nurse@rikaz.demo", name: "المرشدة الصحية" },

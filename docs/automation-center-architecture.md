@@ -180,7 +180,7 @@
         ▼
  مطابقة القواعد (au_rule_versions المعتمدة) → تقييم الشروط (JSON محدود)
         ▼
- au_jobs (طابور تنفيذ: فوري/مؤجل run_at، أولوية، idempotency_key)
+ au_jobs (طابو�� تنفيذ: فوري/مؤجل run_at، أولوية، idempotency_key)
         ▼
  Action Registry (قائمة مغلقة) → RPC داخلية قائمة (_notify, adm_task_create ...)
         ▼

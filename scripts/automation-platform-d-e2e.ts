@@ -250,7 +250,7 @@ try {
   const msg6 = ((await admin.from("au_msgs").select("id").eq("rule_id", OR)).data ?? []) as any[];
   check("scenario 6: operational rule made one report, no message/WhatsApp, and the only new notice is the file-ready notice (user decision: keep it) linking to the report", rep6.length === 1 && msg6.length === 0 && (nAfter ?? 0) - (nBefore ?? 0) === fileNotes.filter((n) => n.link === "/app/auto-reports/" + rep6[0]?.id).length && fileNotes.filter((n) => n.link === "/app/auto-reports/" + rep6[0]?.id).length >= 1, { nBefore, nAfter, fileNotes, msg6 });
   const cat2 = await ins("mt_categories", { org_id: org, kind: "school", name: "فئة اختبار D " + run, active: true });
-  await allOff(); await ins("org_docs", { org_id: org, school_id: S, kind: "رخصة", name: "رخصة الفشل", expires_on: day(5) });
+  await allOff(); await ins("org_docs", { org_id: org, school_id: S, kind: "رخصة", name: "رخ��ة الفشل", expires_on: day(5) });
   const fsv = await save("مسار الفشل", "ds.org_docs", { schedule: daily, when: { var: "name", op: "contains", value: "الفشل" }, steps: [
     { type: "mt_request", key: "rq2", title: "طلب {{name}}", description: "وصف طلب اختبار الفشل", category: cat2.id, place: "المبنى", on_fail: [{ type: "notify", title: "تعذر إنشاء طلب الصيانة", groups: [{ by: "role", role: "principal" }] }] }] });
   if (fsv.error) throw new Error("fail save " + fsv.error.message);
