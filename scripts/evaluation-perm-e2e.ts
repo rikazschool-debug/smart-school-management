@@ -83,7 +83,7 @@ try {
   const fd0 = await vice.c.rpc("ev_form_save", { _org: org, _kind: "monthly", _role: "admin", _title: "نموذج إداري معدل", _desc: null, _items: form.items, _publish: false });
   await grant(vice.id, "ev_forms", "edit", "org");
   const fd1 = await vice.c.rpc("ev_form_save", { _org: org, _kind: "monthly", _role: "admin", _title: "نموذج إداري معدل", _desc: null, _items: form.items.slice(0, -1), _publish: false });
-  const fp0 = await vice.c.rpc("ev_form_save", { _org: org, _kind: "monthly", _role: "admin", _title: "نموذج إداري معدل", _desc: null, _items: form.items.slice(0, -1), _publish: true });
+  const fp0 = await vice.c.rpc("ev_form_save", { _org: org, _kind: "monthly", _role: "admin", _title: "نموذج إ��اري معدل", _desc: null, _items: form.items.slice(0, -1), _publish: true });
   check("11 forms: edit refused without grant; edit grant saves a draft but cannot publish", !!fd0.error && !fd1.error && !!fp0.error, [fd0.error, fd1.error, fp0.error?.message]);
   await grant(vice.id, "ev_forms", "publish", "org");
   const before = (await admin.from("ev_monthly").select("form_snapshot,answers,version").eq("school_id", S).eq("staff_user", sa.id).single()).data!;

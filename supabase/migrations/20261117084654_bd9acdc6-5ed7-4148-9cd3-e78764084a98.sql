@@ -14,7 +14,7 @@ declare a sv5_measures; b sv5_measures; why text[]:='{}'; warn text[]:='{}'; sa 
  select count(*), avg(y.score-x.score) into paired, pdiff from private._sv5_scores(a.id) x join private._sv5_scores(b.id) y on y.student_id=x.student_id where x.status='present' and y.status='present';
  if pa=0 or pb=0 then why:=array_append(why,'لا توجد نتائج حاضرة في أحد المقياسين'::text); end if;
  if pa>0 and pb>0 and abs(pa-pb)::numeric/greatest(pa,pb)>0.2 then warn:=array_append(warn,format('عدد المشاركين مختلف بوضوح (%s مقابل %s)',pa,pb)); end if;
- if pa>0 and pb>0 and paired::numeric/least(pa,pb)<0.5 then warn:=array_append(warn,format('الطلاب المشتركون في القياسين قليلون (%s)',paired)); end if;
+ if pa>0 and pb>0 and paired::numeric/least(pa,pb)<0.5 then warn:=array_append(warn,format('الطلاب الم��تر��ون في القياسين قليلون (%s)',paired)); end if;
  if pa<30 or pb<30 then warn:=array_append(warn,'عينة صغيرة (أقل من 30)؛ الفروق قد تكون عرضية'::text); end if;
  sa:=jsonb_build_object('id',a.id,'title',a.title,'kind',a.kind,'measured_on',a.measured_on,'period',a.period_label,'scale_max',a.scale_max,'present',pa,'mean',round(ma,2));
  sb:=jsonb_build_object('id',b.id,'title',b.title,'kind',b.kind,'measured_on',b.measured_on,'period',b.period_label,'scale_max',b.scale_max,'present',pb,'mean',round(mb,2));

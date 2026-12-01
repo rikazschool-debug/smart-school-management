@@ -40,7 +40,7 @@ const en: Dict = {
   "الحالة": "Status",
   "كل الحالات": "All statuses",
   "مُجابة": "Answered",
-  "من تاريخ": "From date",
+  "م�� تاريخ": "From date",
   "إلى تاريخ": "To date",
   "بحث": "Search",
   "رقم أو اسم": "Number or name",

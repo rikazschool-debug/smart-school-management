@@ -36,7 +36,7 @@ export const askSanad = createServerFn({ method: "POST" })
     const N = (v: unknown) => Number(v ?? 0) || 0;
     const KIND: Record<string, string> = { tuition: "رسوم دراسية", transport: "رسوم نقل" };
     const TT: Record<string, string> = { round_trip: "ذهاب وعودة", outbound: "ذهاب فقط", return: "عودة فقط" };
-    const METHOD: Record<string, string> = { cash: "نق��ًا", bank: "تحويل بنكي", card: "شبكة/بطاقة", transfer: "تحويل بنكي", online: "دفع إلكتروني" };
+    const METHOD: Record<string, string> = { cash: "نقدًا", bank: "تحويل بنكي", card: "شبكة/بطاقة", transfer: "تحويل بنكي", online: "دفع إلكتروني" };
     const today = new Date(Date.now() + 3 * 3600_000).toISOString().slice(0, 10); // Asia/Riyadh
     const ob = (o: unknown) => { const x = R(o), b = R(x["balance"]); const rem = N(b["remaining"]); return { type: KIND[String(x["kind"])] ?? x["kind"], term: x["term"], status: x["status"] === "exempt" ? "معفى" : undefined, due_date: x["due_date"] ?? null, overdue: !!x["due_date"] && String(x["due_date"]) < today && rem > 0, before_discount: b["gross"], discount: b["discount"], net: b["net"], paid: b["recorded"], remaining: rem, credit: N(b["credit"]) || undefined }; };
     /** One student's full operational account from sf_get (the central source) + its receipts. */
@@ -136,7 +136,7 @@ export const askSanad = createServerFn({ method: "POST" })
     };
     // Guardians/students: only their own and their children's records (RLS-bound), nothing school-wide.
     const parts = await Promise.all(!staff ? [
-      pick("الحسابات المالية للأبناء (ركاز)", famFinance()),
+      pick("الحسابا�� المالية للأبناء (ركاز)", famFinance()),
       pick("الواجبات والاختبارات", sb.from("homework").select("title,kind,status,due_at,max_score").order("due_at", { ascending: false }).limit(30)),
       pick("درجات الواجبات", sb.from("homework_grades").select("homework_id,score,status").limit(100)),
       pick("الحضور (آخر الأيام)", sb.from("attendance_days").select("date,status,late_minutes").order("date", { ascending: false }).limit(60)),
@@ -157,7 +157,7 @@ export const askSanad = createServerFn({ method: "POST" })
     const system = `أنت «سند»، مساعد منصة ركاز لإدارة المدارس. المستخدم الحالي: ${data.roleLabel || "مستخدم"}.
 القواعد:
 - أجب بالعربية فقط، بإيجاز ووضوح، واستخدم قوائم نقطية (-) و**الغامق** فقط، دون جداول.
-- أجب فقط عن بيانات المستخدم الواردة في «السجلات المتاحة» أدناه، أو عن ك��فية استخدام أقسام منصة ركاز.
+- أجب فقط عن بيانات المستخدم الواردة في «السجلات المتاحة» أدناه، أو عن كيفية استخدام أقسام منصة ركاز.
 - لا تخترع أرقامًا أو أسماء. إن لم تكن المعلومة في السجلات قل: «لا تتوفر لديّ هذه المعلومة في سجلاتك».
 ${staff ? "" : "- المستخدم ولي أمر/طالب: أجب فقط عن بياناته وبيانات أبنائه الواردة في السجلات، وارفض أي سؤال عن طلاب آخرين أو المدرسة عمومًا أو أي موضوع آخر بعبارة: «أستطيع الإجابة فقط عن بياناتك وبيانات أبنائك».\n"}- placement فيه المرحلة (stage) والصف (grade) والشعبة (section) للطالب؛ إذا سُئلت عن مرحلة/صف طالب ذُكر سابقًا في المحادثة فأجب منها.
 - named_students فيه الحساب الكامل للطالب المذكور بالاسم من المصدر المالي لركاز: fees لكل بند (النوع، الفصل، تاريخ الاستحقاق due_date، قبل الخصم، الخصم، الصافي، المسدد، المتبقي، overdue = متأخر)، discounts (sibling_discount = خصم إخوة)، transport، previous_balances (أرصدة الأعوام السابقة: مدين على الطالب أو دائن له)، totals، last_payment (آخر عملية سداد)، receipts (سندات القبض).

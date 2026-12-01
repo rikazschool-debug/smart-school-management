@@ -544,7 +544,7 @@ declare st uuid; sid uuid; h record; pol record; js jsonb; fid uuid := gen_rando
   select * into pol from _file_policy(h.school_id);
   types := coalesce(h.file_types, pol.allowed_types); mx := least(coalesce(h.file_max_bytes, pol.max_bytes), pol.max_bytes);
   if not (_mime = any(types)) then raise exception 'نوع الملف غير مسموح لهذا الواجب'; end if;
-  if _size > mx then raise exception 'حجم الملف يت��اوز الحد المسموح (% ميغابايت)', round(mx/1048576.0,1); end if;
+  if _size > mx then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', round(mx/1048576.0,1); end if;
   sid := _hw_ensure_submission(_hw, st);
   if (select count(*) from homework_submission_files where submission_id=sid and attempt_no is null) >= 10 then raise exception 'الحد الأقصى 10 ملفات للمحاولة'; end if;
   p := h.school_id || '/' || fid;

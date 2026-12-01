@@ -1,6 +1,6 @@
 -- 1) One C-Smart matching rule: keep stored value as written (digits latinised, spaces removed), compare case-insensitively everywhere.
 CREATE OR REPLACE FUNCTION public._csmart_key(_s text) RETURNS text LANGUAGE sql IMMUTABLE SET search_path = public AS $$
-  select nullif(upper(regexp_replace(translate(coalesce(_s,''), '٠��٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789'), '[\s\u200e\u200f]', '', 'g')), '') $$;
+  select nullif(upper(regexp_replace(translate(coalesce(_s,''), '٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789'), '[\s\u200e\u200f]', '', 'g')), '') $$;
 
 DROP INDEX IF EXISTS public.students_csmart_no_uq;
 CREATE UNIQUE INDEX students_csmart_no_uq ON public.students (school_id, public._csmart_key(csmart_no)) WHERE csmart_no IS NOT NULL;

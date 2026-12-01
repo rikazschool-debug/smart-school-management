@@ -36,7 +36,7 @@ export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
       { title: "تسجيل الدخول — ركاز" },
-      { name: "description", content: "الدخول ��لى منصة ركاز لإدارة المدارس أو تسجيل مؤسسة جديدة." },
+      { name: "description", content: "الدخول إلى منصة ركاز لإدارة المدارس أو تسجيل مؤسسة جديدة." },
       { property: "og:title", content: "تسجيل الدخول — ركاز" },
       { property: "og:description", content: "الدخول إلى منصة ركاز لإدارة المدارس." },
       { property: "og:type", content: "website" },

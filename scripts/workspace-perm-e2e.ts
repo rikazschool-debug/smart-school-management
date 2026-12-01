@@ -34,7 +34,7 @@ async function user(label: string) {
 }
 try {
   const owner = await user("owner"), delegate = await user("delegate"), other = await user("other");
-  org = must(await owner.c.rpc("create_organization", { _org_name: "تجربة تخصيص الأقسام", _school_name: "فرع التفويض" })) as string;
+  org = must(await owner.c.rpc("create_organization", { _org_name: "تجربة تخصيص الأقسام", _school_name: "ف��ع التفويض" })) as string;
   const a = must(await admin.from("schools").select("id").eq("org_id", org).single()).id;
   const b = must(await admin.from("schools").insert({ org_id: org, name: "فرع خارج التفويض" }).select("id").single()).id;
   tr.addSchool(a); tr.addSchool(b);

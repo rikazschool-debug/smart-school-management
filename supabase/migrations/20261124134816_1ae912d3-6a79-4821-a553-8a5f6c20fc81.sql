@@ -24,7 +24,7 @@ declare nm text; a jsonb:=coalesce(new.after_data,'{}'); b jsonb:=coalesce(new.b
   when 'discount_remove' then t:='إلغاء خصم'; m:='أُلغي خصم على '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||'.';
   when 'reprice' then t:='تعديل الرسوم الدراسية'; m:='عُدّلت '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||' من '||_sf_money((b->>'amount')::numeric)||' إلى '||_sf_money((a->>'amount')::numeric)||'.';
   when 'due_apply' then t:='تعديل تاريخ الاستحقاق'; m:='أصبح تاريخ استحقاق '||_sf_lbl(ob.kind,ob.term)||' للطالب '||nm||': '||coalesce(a->>'due_date','بلا تاريخ')||'.';
-  when 'transport_edit' then t:='تعديل اشترا�� النقل'; m:='عُدّلت '||_sf_lbl('transport',ob.term)||' للطالب '||nm||' إلى '||_sf_money((a->>'amount')::numeric)||'.';
+  when 'transport_edit' then t:='تعديل اشتراك النقل'; m:='عُدّلت '||_sf_lbl('transport',ob.term)||' للطالب '||nm||' إلى '||_sf_money((a->>'amount')::numeric)||'.';
   when 'transport_exempt' then t:='إعفاء من رسوم النقل'; m:='أُعفي الطالب '||nm||' من '||_sf_lbl('transport',ob.term)||'.';
   when 'transport_cancel' then t:='إلغاء اشتراك النقل'; m:='أُلغي اشتراك النقل للطالب '||nm||' في '||case when ob.term=1 then 'الفصل الأول' else 'الفصل الثاني' end||'.';
   when 'transport_save' then
@@ -59,7 +59,7 @@ declare r record; d date:=_sf_today(); soon int:=0; late int:=0; begin
   end if;
  end loop;
  for r in select b.school_id,count(*) n from sf_obligations b join schools sc on sc.id=b.school_id where b.status='pending' and b.due_date=d-1 and sc.is_active and section_enabled(sc.org_id,'finance') and (_sf_balance(b.id)->>'remaining')::numeric>0 group by b.school_id loop
-  perform _sf_owners_notify(r.school_id,null,'مستحقات متأخرة',r.n||' مستحقًا تجاوز موعده أمس. راجع «المستحقات والمتأخرات».','sf_late_sum:'||r.school_id||':'||d);
+  perform _sf_owners_notify(r.school_id,null,'مستحقات متأخرة',r.n||' مستحقًا تجاوز موعده أمس. راجع «المستحقات وا��متأخرات».','sf_late_sum:'||r.school_id||':'||d);
  end loop;
  return jsonb_build_object('soon',soon,'late',late); end$$;
 

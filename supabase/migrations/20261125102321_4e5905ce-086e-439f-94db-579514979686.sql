@@ -211,7 +211,7 @@ begin
   end if;
   filt := array(select x from jsonb_array_elements_text(coalesce(r->'filters', '[]'::jsonb)) x where _q ? x and x not in ('school_id', 'year_id'));
   bad := array(select x from unnest(filt) x where not x = any(f));
-  if cardinality(bad) > 0 then return _api_err(403, 'forbidden_fields', 'لا يمكن الفلت��ة بحقل غير مصرح به: ' || array_to_string(bad, '، ')); end if;
+  if cardinality(bad) > 0 then return _api_err(403, 'forbidden_fields', 'لا يمكن الفلت��ة بحق�� غير مصرح به: ' || array_to_string(bad, '، ')); end if;
 
   select coalesce(jsonb_agg(_api_pick(z.j, f) order by z.rn), '[]'::jsonb), max(z.tot) into items, total from (
     select w.j, row_number() over (order by case when not dsc then w.j->srt end asc nulls last, case when dsc then w.j->srt end desc nulls last, w.j->>'id') rn, count(*) over () tot
