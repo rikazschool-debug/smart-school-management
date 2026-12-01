@@ -72,7 +72,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('gate.exit.requested','إنشاء طلب استئذان',array['staff'],'gate','school','gate_movements','trigger','فوري','sensitive','movement_id','قائم في البوابة','registered',null),
  ('mt.request.created','إنشاء طلب صيانة',array['handler'],'maint_school','school','mt_requests','trigger','فوري','normal','request_id','mt_events يُشعر المسؤول','registered',null),
  ('mt.request.status','تغيير حالة طلب صيانة',array['requester'],'maint_school','school','mt_events','trigger','فوري','normal','request_id+status','قائم','registered',null),
- ('mt.request.late','تأخر تنفيذ الصيانة',array['handler','principal'],'maint_school','school','mt_requests','existing_job','يومي','normal','request_id+day','mt_alerts_tick','blocked','��غطى بوظيفة قائمة'),
+ ('mt.request.late','تأخر تنفيذ الصيانة',array['handler','principal'],'maint_school','school','mt_requests','existing_job','يومي','normal','request_id+day','mt_alerts_tick','blocked','مغطى بوظيفة قائمة'),
  ('mt.bus.request','طلب صيانة باص',array['handler'],'maint_bus','school','mt_requests','trigger','فوري','normal','request_id','قائم','registered',null),
  ('mt.bus.docs_expiring','قرب انتهاء وثائق المركبة',array['handler'],'maint_bus','school','mt_buses','existing_job','يومي','normal','bus+doc+expiry','mt_alerts_tick','blocked','مغطى بوظيفة قائمة'),
  ('comm.conversation.new','محادثة جديدة',array['staff'],'bt_chat_direct','school','conversations','trigger','فوري','restricted','conversation_id','إشعار الرسائل القائم','blocked','محتوى المحادثات خاص؛ لا أتمتة'),

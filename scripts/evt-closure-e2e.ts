@@ -157,7 +157,7 @@ try {
   check("21 accepted; tracking shows the real status", !acc.e && ((await admin.rpc("_evt_public_track", { _code: ok1.track, _ip: "ip-c" })).data as any).status === "accepted");
 
   // ---------- new form version keeps the earlier application on its version ----------
-  const fs2 = await R(p1, "evt_form_save", { _item: C1, _rev: (await R(p1, "evt_form_get", { _item: C1 })).d.draft_rev, _fields: [...fields, { id: "notes", kind: "textarea", label: "م��احظات" }] });
+  const fs2 = await R(p1, "evt_form_save", { _item: C1, _rev: (await R(p1, "evt_form_get", { _item: C1 })).d.draft_rev, _fields: [...fields, { id: "notes", kind: "textarea", label: "ملاحظات" }] });
   const pub2 = await R(p1, "evt_form_publish", { _item: C1, _rev: fs2.d?.draft_rev });
   const ag = (await R(p1, "evt_app_get", { _id: A1.id })).d;
   check("22 version 2 published; earlier application stays on version 1", pub2.d?.version === 2 && ag.form_version === 1 && ag.current_version === 2 && !ag.fields.some((x: any) => x.id === "notes"), [pub2, ag?.form_version]);

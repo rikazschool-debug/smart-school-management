@@ -38,7 +38,7 @@ begin
   if not found or not section_enabled(e.org_id,'hr') or not _hr_emp_ok(e.id,'edit') then raise exception 'غير موجود أو غير مصرح'; end if;
   if e.user_id = auth.uid() and not is_org_owner(e.org_id) then raise exception 'لا يفعّل الموظف ملفه الوظيفي أو يوقفه بنفسه'; end if;
   if e.user_id is null then raise exception 'اربط الملف بحساب الموظف أولًا'; end if;
-  if _active and e.status = 'ended' then raise exception '��ا يُفعّل ملف منتهية خدمته'; end if;
+  if _active and e.status = 'ended' then raise exception 'لا يُفعّل ملف منتهية خدمته'; end if;
   if not _active and nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر سبب الإيقاف'; end if;
   if e.self_access = _active then return jsonb_build_object('id',e.id,'self_access',_active); end if;
   perform set_config('rikaz.hr_self','1',true);

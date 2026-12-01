@@ -87,7 +87,7 @@ try {
   check("11 forms: edit refused without grant; edit grant saves a draft but cannot publish", !!fd0.error && !fd1.error && !!fp0.error, [fd0.error, fd1.error, fp0.error?.message]);
   await grant(vice.id, "ev_forms", "publish", "org");
   const before = (await admin.from("ev_monthly").select("form_snapshot,answers,version").eq("school_id", S).eq("staff_user", sa.id).single()).data!;
-  const fp1 = await vice.c.rpc("ev_form_save", { _org: org, _kind: "monthly", _role: "admin", _title: "��موذج إداري معدل", _desc: null, _items: form.items.slice(0, -1), _publish: true });
+  const fp1 = await vice.c.rpc("ev_form_save", { _org: org, _kind: "monthly", _role: "admin", _title: "نموذج إداري معدل", _desc: null, _items: form.items.slice(0, -1), _publish: true });
   const after = (await admin.from("ev_monthly").select("form_snapshot,answers,version").eq("school_id", S).eq("staff_user", sa.id).single()).data!;
   const nf = (await pr.c.rpc("ev_m_form", { _school: S, _role: "admin" })).data as any;
   check("12 publish grant: new version live, earlier evaluation keeps its own snapshot", !fp1.error && JSON.stringify(before) === JSON.stringify(after) && nf.version === form.version + 1 && nf.items.length === form.items.length - 1, { e: fp1.error, nf: nf?.version });

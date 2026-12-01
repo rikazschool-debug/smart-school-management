@@ -270,7 +270,7 @@ $$;
 CREATE OR REPLACE FUNCTION private.edu_family_guidance_read(_share uuid) RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$
 DECLARE s edu_case_shares; BEGIN
   SELECT * INTO s FROM edu_case_shares WHERE id=_share;
-  IF s.id IS NULL OR s.status<>'shared' OR NOT private._edu_family_ok(s.student_id, s.school_id) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
+  IF s.id IS NULL OR s.status<>'shared' OR NOT private._edu_family_ok(s.student_id, s.school_id) THEN RAISE EXCEPTION 'غ��ر مصرح' USING ERRCODE='42501'; END IF;
   INSERT INTO edu_case_share_reads(share_id,user_id) VALUES(_share,auth.uid()) ON CONFLICT DO NOTHING;
 END $$;
 

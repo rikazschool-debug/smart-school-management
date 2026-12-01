@@ -46,7 +46,7 @@ async def main():
         check("9 HR publishes payslips", "نُشرت القسائم" in await sec.inner_text())
         for i, (w, hh) in enumerate([(390, 844), (1280, 1800)]):
             e = await login(br, "emp", w, hh)
-            await e.goto(B + "/app/my-employment?tab=money"); await e.get_by_text("قسائم ر��تبي").wait_for(timeout=30000); await e.wait_for_timeout(2500)
+            await e.goto(B + "/app/my-employment?tab=money"); await e.get_by_text("قسائم راتبي").wait_for(timeout=30000); await e.wait_for_timeout(2500)
             et = await e.locator("main").inner_text()
             tag = "phone" if i == 0 else "desktop"
             check(f"10{tag} employee sees own advance (repaid 300, remaining 600)", "سلفة 900.00" in et and "600.00" in et and "300.00" in et, et[:800])

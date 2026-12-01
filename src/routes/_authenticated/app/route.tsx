@@ -111,7 +111,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   operations: { to: "/app/operations", label: "بوابة النقل والصيانة", icon: Bus },
   transport: { to: "/app/transport", label: "المواصلات", icon: Construction },
   maintenance: { to: "/app/maintenance", label: "إدارة العقارات وصيانة المباني", icon: Wrench },
-  properties: { to: "/app/properties", label: "��لع��ارات", icon: Building },
+  properties: { to: "/app/properties", label: "العقارات", icon: Building },
   bus_maintenance: { to: "/app/bus-maintenance", label: "إدارة المواصلات وصيانة المركبات", icon: Bus },
   admissions: { to: "/app/admissions", label: "طلبات القبول والتسجيل", icon: UserPlus },
   automation: { to: "/app/automation", label: "مركز الأتمتة الذكية", icon: Workflow },

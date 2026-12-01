@@ -48,7 +48,7 @@ export const shellEn: Dict = {
   "إشعارات تصدرها المنصة للمجموعات والمستخدمين.": "Notices the platform sends to groups and users.",
   "اشتراكات المجموعات والأقسام المتاحة في كل باقة.": "Group subscriptions and the sections included in each plan.",
   "بيانات المدارس والفروع التابعة للمجموعة وحالتها.": "Data and status of the group's schools and branches.",
-  "المراحل والصفوف والشعب والأقسام والمواد التي يقوم عليها العمل الدراسي.": "The stages, grades, sections, departments and subjects that school work is built on.",
+  "المراحل والصفوف والشعب والأقسام والمواد ال��ي يقوم عليها العمل الدراسي.": "The stages, grades, sections, departments and subjects that school work is built on.",
   "سجل الكادر التعليمي والإداري في الفرع مع الإسناد والوسوم.": "The branch's teaching and admin staff register with assignments and tags.",
   "المقررات الدراسية لكل شعبة وإسنادها إلى المعلمين.": "Courses for each section and their assignment to teachers.",
   "وسوم تصنيف الطلاب والكادر لاستخدامها في التصفية والاستهداف.": "Tags to classify students and staff for filtering and targeting.",

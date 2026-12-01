@@ -397,7 +397,7 @@ create or replace function public.revise_circular(_id uuid, _title text, _body t
 declare c record; v int; r record; begin
   select * into c from circulars where id=_id for update;
   if c is null or not _can_circ_scope(c.org_id, c.scope, c.school_id) then raise exception 'غير مصرح'; end if;
-  if c.status<>'published' then raise exception 'الإصدار المعدّل للتعاميم المنش��رة فقط'; end if;
+  if c.status<>'published' then raise exception 'الإصدار المعدّل للتعاميم المنشورة فقط'; end if;
   v := c.version + 1;
   -- the publishing body stays as published (history is never rewritten silently)
   insert into circular_versions(circular_id, version, title, body, requires_ack, ack_due, audience, published_by, scope, target_schools, publisher_label) values (_id, v, btrim(_title), coalesce(_body,''), c.requires_ack or coalesce(_requires_new_ack,false), c.ack_due, c.audience, auth.uid(), c.scope, c.target_schools, c.publisher_label);

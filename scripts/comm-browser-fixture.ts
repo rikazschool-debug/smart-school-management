@@ -57,7 +57,7 @@ async function setup() {
   const grade = await ins("grades", { name: "الأول", stage_id: stage.id });
   const sec = await ins("sections", { name: "أ", grade_id: grade.id, year_id: year.id, capacity: 30 });
   const dep = await ins("departments", { name: "الرياضيات" });
-  const sub = await ins("subjects", { name: "ريا��يا��", department_id: dep.id });
+  const sub = await ins("subjects", { name: "رياضيات", department_id: dep.id });
   await ins("teachers", { full_name: "أ. معلم التجربة", email: t1.email, department_id: dep.id });
   const G = await ins("guardians", { full_name: "ولي أمر التجربة", email: g1.email });
   await join(t1, "teacher"); await join(prin, "principal"); await join(g1, "guardian"); await join(stud, "student"); await join(staff, "counselor");

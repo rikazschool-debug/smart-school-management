@@ -89,7 +89,7 @@ declare g record; _k text; st record; cid uuid; key text; begin
   select * into g from guardians where id=_guardian;
   select * into st from students where id=_student;
   if g is null or st is null then raise exception 'بيانات غير صالحة'; end if;
-  if auth.uid() not in (_staff_user, g.user_id) then raise exception 'لا يمكنك بدء محادثة باسم مستخدم آخر'; end if;
+  if auth.uid() not in (_staff_user, g.user_id) then raise exception 'لا يمكنك بدء محادثة باسم مستخ��م آخر'; end if;
   if auth.uid() = g.user_id and auth.uid() <> _staff_user then
     if not _family_ok(_student, _guardian, _staff_user, 'admin') then
       raise exception 'مراسلة المعلم مباشرة غير متاحة لولي الأمر؛ تواصل مع إدارة مدرسة الابن أو المرشد الطلابي'; end if;
