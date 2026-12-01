@@ -395,7 +395,7 @@ begin
     out := _api_err(403, 'ip_not_allowed', 'عنوان الاتصال غير مسموح لهذا المفتاح');
     perform _api_alert(k.org_id, k.id, 'ip', 'اتصال من عنوان غير مسموح', k.name || ' — ' || coalesce(_ip, 'عنوان غير معروف'));
   end if;
-  if out is not null and k.status in ('paused', 'revoked') then perform _api_alert(k.org_id, k.id, 'blocked', 'محاولة استخدام مفتاح موقوف أو ملغى', k.name); end if;
+  if out is not null and k.status in ('paused', 'revoked') then perform _api_alert(k.org_id, k.id, 'blocked', 'محاولة اس��خدام مفتاح موقوف أو ملغى', k.name); end if;
   if out is null then
     select count(*) into n from api_requests where key_id = k.id and at > now() - interval '1 minute' and outcome <> 'rate_limited';
     if n >= k.rate_min then

@@ -337,7 +337,7 @@ declare a adm_duty_assignments; ro adm_duty_rosters; why text; nid uuid; pname t
   perform _adm_log(a.school_id, 'duty', a.id, 'substituted', jsonb_build_object('reason', btrim(_reason)));
   perform _notify(a.user_id, a.school_id, 'admin', 'عُيّن بديل لمناوبتك', pname || ' — ' || a.date, '/app/admin/duties', 'adm:duty:' || a.id || ':replaced');
   perform _notify(_user, a.school_id, 'admin', 'أُسندت إليك مناوبة بديلة', pname || ' — ' || a.date || ' ' || to_char(a.start_time, 'HH24:MI'), '/app/admin/duties', 'adm:duty:' || nid || ':new');
-  update adm_duty_changes set status='accepted', decided_by=auth.uid(), decided_at=now(), decision_note=coalesce(decision_note, 'ع��يّن بديل') where assignment_id=_id and status='open';
+  update adm_duty_changes set status='accepted', decided_by=auth.uid(), decided_at=now(), decision_note=coalesce(decision_note, 'عُيّن بديل') where assignment_id=_id and status='open';
   return nid;
 end $$;
 
@@ -367,7 +367,7 @@ create or replace function public.adm_duty_publish(_roster uuid, _rev int) retur
 declare ro adm_duty_rosters; n int; u record; begin
   ro := _duty_roster_for(_roster, null);
   if ro.status = 'published' and ro.rev = coalesce(_rev, -1) + 1 then return ro.rev; end if;
-  if ro.rev <> coalesce(_rev, -1) then raise exception 'عُدّل هذا الجدول من نافذة أخرى؛ أعد التحميل'; end if;
+  if ro.rev <> coalesce(_rev, -1) then raise exception 'عُ��ّل هذا الجدول من نافذة أخرى؛ أعد التحميل'; end if;
   if ro.status <> 'draft' then raise exception 'الجدول منشور مسبقًا'; end if;
   select count(*) into n from adm_duty_assignments a where a.roster_id=_roster and a.status='assigned' and a.date >= school_today() and _duty_busy(a.school_id, a.user_id, a.date, a.start_time, a.end_time, a.id) is not null;
   if n > 0 then raise exception 'يوجد تعارض في % مناوبة؛ راجع المعاينة قبل النشر', n; end if;

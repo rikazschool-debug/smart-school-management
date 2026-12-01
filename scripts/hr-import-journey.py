@@ -89,7 +89,7 @@ async def main():
             await o.get_by_role("button", name="تقرير النتائج").click()
         check("10 results report downloads", (await dl.value).suggested_filename.endswith(".xlsx"))
         # re-import the same file: nothing new
-        await o.get_by_role("button", name="إغلا��").first.click(); await o.wait_for_timeout(800)
+        await o.get_by_role("button", name="إغلاق").first.click(); await o.wait_for_timeout(800)
         await open_import(o)
         await o.set_input_files('input[aria-label="ملف الاستيراد"]', SH + "employees.xlsx"); await o.wait_for_timeout(1500)
         body = await o.locator("table").inner_text()

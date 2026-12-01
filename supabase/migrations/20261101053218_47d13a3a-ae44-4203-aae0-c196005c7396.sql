@@ -341,7 +341,7 @@ update public.circular_versions v set publisher_label=c.publisher_label from pub
 
 create or replace function public._circ_label(_scope text, _school uuid, _org uuid) returns text language sql stable security definer set search_path=public as $$
   select case when coalesce(_scope,'school')='school'
-    then 'إدا��ة المدرسة — ' || coalesce((select name from schools where id=_school), '')
+    then 'إدارة المدرسة — ' || coalesce((select name from schools where id=_school), '')
     else 'إدارة المؤسسة — ' || coalesce((select name from organizations where id=_org), '') end $$;
 revoke execute on function public._circ_label(text,uuid,uuid) from public, anon, authenticated;
 

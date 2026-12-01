@@ -790,7 +790,7 @@ const ar: Dict = {
   "hr.home.stopBtn": "إيقاف الوصول",
   "hr.home.stopOk": "إيقاف",
   "hr.home.stopReason": "سبب إيقاف وصول الموظف إلى ملفه",
-  "hr.home.sumJob": "ملخص البيانات الوظيفية",
+  "hr.home.sumJob": "ملخص البيانات الو��يفية",
   "hr.home.sumPersonal": "ملخص البيانات الشخصية",
   "hr.home.tabAcc": "الحساب والصلاحيات",
   "hr.home.tabReview": "المراجعة والتأكيد",

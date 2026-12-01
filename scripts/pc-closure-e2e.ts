@@ -134,7 +134,7 @@ try {
   const w4 = await off.c.rpc("pc_me", { _org: org });
   const wCaps = w4.data?.caps ?? {};
   check("B3 role withdrawn in an open session: no new invoices or submissions; no procurement create rights left", !!w2.error && !!w3.error && !wCaps.create, [w1.error?.message, w2.error?.message, w3.error?.message, wCaps]);
-  await asg(off.id, R("مسؤول مشتريات"));
+  await asg(off.id, R("مسؤول مشتري��ت"));
 
   // ===== C. alerts re-arm =====
   const tick = () => admin.rpc("pc_alerts_tick" as any);

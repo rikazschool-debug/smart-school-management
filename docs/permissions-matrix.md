@@ -51,7 +51,7 @@ Follow-up: homework creation uses the same scoped cache dimensions and explicit 
 |---|---|---|---|---|---|---|---|---|---|---|
 | Users & roles page, invite, resend/revoke, activate/deactivate, change role | ✔ own org only (`invite_member`, `set_membership_active`, `change_member_role`) | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ |
 | Request a login account for an academic record | approves (`decide_account_request`) | request (teacher/guardian/student) | request (as school manager) | ✘ | ✘ | request (guardian/student) | ✘ | ✘ | ✘ | ✘ |
-| Create manual group | ✔ branch or across branches | ✔ own school only | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ |
+| Create manual group | ✔ branch or across branches | ✔ own school only | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ��� | ��� |
 | Add members to a manual group | ✔ | ✔ own school | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ |
 | Automatic class groups / allowed private chats | unchanged | unchanged | unchanged | unchanged | unchanged | unchanged | unchanged | unchanged | unchanged | ✘ |
 | Courses visible | all | school | school | **own department's courses only** (none without a department) | assigned teachers' | school | own (+ day substitute) | own section | ✘ | via admin context |
@@ -511,7 +511,7 @@ A deny override removes even the base rule. Tests: scripts/identity-e2e.ts, iden
 - HR director (template «مدير إدارة الموارد البشرية», org scope): HR files view/create/edit/sensitive, leave/permission approval, payroll preparation, in every school; may sit in the central administration (no school). Created only by the owner. Cannot approve own leave.
 - Direct manager may be a named group-owner account (owner approves first, then a separate HR approver); nobody can be their own manager.
 
-- B14 (2026-11-09): المسؤول المباشر يُختار لكل صف في معاينة Excel (موظف نشط، حساب المالك، مدير ضمن الدفعة)؛ الخادم يرفض اختيار النفس ومؤسسة أخرى والملف غير النشط والحلقة الإدارية؛ صلاحية التعديل في الموارد البشر��ة مطلوبة. الإجازة: المسؤول المختار أولًا ثم الموارد. b14-e2e 20/20، b14-journey 19/19.
+- B14 (2026-11-09): المسؤول المباشر يُختار لكل صف في معاينة Excel (موظف نشط، حساب المالك، مدير ضمن الدفعة)؛ الخادم يرفض اختيار النفس ومؤسسة أخرى والملف غير النشط والحلقة الإدارية؛ صلاحية التعديل في الموارد البشرية مطلوبة. الإجازة: المسؤول المختار أولًا ثم الموارد. b14-e2e 20/20، b14-journey 19/19.
 
 ## Calls (Maqsam, perm section `calls`) — 2026-11-09
 | Action | Owner | Granted staff |
@@ -712,7 +712,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 - المتحقق منه لا يُعدّل ولا يُسحب؛ لا تُنسخ ملفات ولا ملاحظات داخلية.
 
 ## الإشراف التربوي — المرحلة 5: لوحة المؤشرات (2026-11-17)
-- المالك: كل الفروع؛ مدير الفرع: فرعه؛ المشرف: المعلمون في إسناده ال��اري فقط؛ المعلم: بياناته فقط. كل مؤشر يُحسب من السجلات التي يحق للمستخدم قراءتها في مصدرها.
+- المالك: كل الفروع؛ مدير الفرع: فرعه؛ المشرف: المعلمون في إسناده الساري فقط؛ المعلم: بياناته فقط. كل مؤشر يُحسب من السجلات التي يحق للمستخدم قراءتها في مصدرها.
 - لا تُقرأ حالات التوجيه النفسي أو الاجتماعي في اللوحة لأي دور، بما فيها المالك. لا ترتيب للمعلمين أو الفروع.
 
 ### مكتبة نماذج الإشراف (2026-11-17)
@@ -723,7 +723,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 | تحرير مسودة مشتركة | نعم | لا | لا | لا |
 | اقتراح تخصيص لفرعه (مسودة) | نعم | نعم | لا | لا |
 | اعتماد ونشر إصدار | نعم، ليس من أعدّه | لا | لا | لا |
-| «استخدام النموذج» | لنسخة معتمدة فقط وحسب دور الإنشاء | = | = بإسناد ساري | = |
+| «استخدام الن��وذج» | لنسخة معتمدة فقط وحسب دور الإنشاء | = | = بإسناد ساري | = |
 | قراءة البنود الداخلية في السجل | المعد/المتابع/المعتمد | نعم | المعد | لا (تُحذف في الخادم) |
 
 ### الخريطة المدرسية — prompt-465 (2026-11-17)
@@ -824,7 +824,7 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 | الدوال الداخلية _au_ds/_au_srcp/_au_check_params/_sf_balances | لا أحد من المستخدمين (الخادم فقط) |
 | مصادر دليل التكاملات (ds.api.*، 33 مصدرًا) | كما في au_query؛ ويُشترط الإجراء الحقيقي لقسم المصدر في كل مدرسة (مثل meetings:organize، circulars:publish، gate:operate، وإلا view)؛ المصادر المركزية تتطلب تفويضًا يشمل البيانات المركزية؛ إيقاف القسم منصّيًا يُخفي البيانات |
 | الدوال الداخلية _au_ds_api/_au_api_ctx/_au_api_extra/_au_ps_ok/_au_fin_guard | لا أحد من المستخدمين (الخادم فقط) |
-| الوثائق السرية للموظفين، الهوية، الجوال، ال��واتب | غير متاحة في أي مصدر |
+| الوثائق السرية للموظفين، الهوية، الجوال، الرواتب | غير متاحة في أي مصدر |
 
 ### مركز الأتمتة — قراءة بيانات الأقسام التشغيلية (au_data، Nov 26 2026)
 | البند | من يملكه | ما يتيحه | ما لا يتيحه |

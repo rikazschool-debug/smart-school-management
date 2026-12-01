@@ -26,7 +26,7 @@ export function DisplayNamesPreview({ org }: { org: string }) {
         <p className="flex-1 font-bold">الأسماء المعروضة للسجلات الحالية</p>
         <Button size="sm" variant="outline" onClick={() => setOpen(!open)}>{open ? "إخفاء المعاينة" : "معاينة"}</Button>
       </div>
-      <p className="mt-1 text-xs text-muted-foreground">��لسجلات القديمة بلا اسم معروض تُعرض بالاسم الرسمي. المعاينة لا تغيّر شيئًا، والمتعارض لا يُطبّق تلقائيًا ولا تُدمج السجلات.</p>
+      <p className="mt-1 text-xs text-muted-foreground">السجلات القديمة بلا اسم معروض تُعرض بالاسم الرسمي. المعاينة لا تغيّر شيئًا، والمتعارض لا يُطبّق تلقائيًا ولا تُدمج السجلات.</p>
       {open && (q.isLoading ? <p className="mt-3 text-sm">جارٍ التحميل…</p> : q.error ? <p className="mt-3 text-sm text-destructive">{arabicError(q.error)}</p> : q.data && (
         <div className="mt-3 space-y-2">
           <p className="text-sm">{q.data.total} سجلًا بلا اسم معروض، منها <b>{q.data.conflicts}</b> متعارض.</p>

@@ -250,7 +250,7 @@ declare c record; h record; nid uuid; types text[]; crit jsonb; csum numeric; mx
   avail timestamptz; due timestamptz; lp text; lu timestamptz; att int; resub boolean; ftypes text[]; fmax bigint; begin
   select co.* into c from courses co where co.id=(_d->>'course_id')::uuid;
   if c is null or not is_course_teacher(c.id) then raise exception 'لا تملك تكليفًا ساريًا على هذا المقرر'; end if;
-  if _hw_year_archived(c.year_id) then raise exception 'العام الدراسي مؤرشف؛ لا يمكن إنشاء أو تعديل واجبات فيه'; end if;
+  if _hw_year_archived(c.year_id) then raise exception '��لعام الدراسي مؤرشف؛ لا يمكن إنشاء أو تعديل واجبات فيه'; end if;
   if coalesce(btrim(_d->>'title'),'') = '' then raise exception 'العنوان مطلوب'; end if;
   types := array(select jsonb_array_elements_text(coalesce(_d->'submission_types','["text"]')));
   if cardinality(types)=0 or exists(select 1 from unnest(types) x where x not in ('text','file','link','paper')) then raise exception 'نوع التسليم غير صالح'; end if;
@@ -408,7 +408,7 @@ declare h record; begin
   if h.status not in ('published','closed') then raise exception 'التمديد متاح للواجب المنشور أو المغلق فقط'; end if;
   if _due is null or _due <= now() then raise exception 'الموعد الجديد يجب أن يكون في المستقبل'; end if;
   if _student is null then
-    if _due <= h.due_at then raise exception 'التمد��د يجب أن يكون بعد الموعد الحالي'; end if;
+    if _due <= h.due_at then raise exception 'التمديد يجب أن يكون بعد الموعد الحالي'; end if;
     update homework set due_at=_due, status='published', closed_at=null, late_until=case when late_until is not null and late_until <= _due then null else late_until end,
       late_policy=case when late_policy='until' and (late_until is null or late_until <= _due) then 'none' else late_policy end where id=_id;
     perform _hw_snapshot(_id, coalesce(nullif(_reason,''), 'تمديد للجميع'));

@@ -32,7 +32,7 @@ begin
  perform 1 from sections where id=sc.id or id=old_section order by id for update;
  if current_id is not null then update enrollments set status='ended',end_date=school_today() where id=current_id; end if;
  insert into enrollments(school_id,student_id,section_id,year_id,start_date) values(st.school_id,st.id,sc.id,sc.year_id,school_today()) returning id into result_id;
- perform _access_audit(school_org(st.school_id),st.school_id,'student_placement',st.user_id,null,null,jsonb_build_object('section',old_section),jsonb_build_object('student',st.id,'section',sc.id,'enrollment',result_id),'تسكين الطالب');
+ perform _access_audit(school_org(st.school_id),st.school_id,'student_placement',st.user_id,null,null,jsonb_build_object('section',old_section),jsonb_build_object('student',st.id,'section',sc.id,'enrollment',result_id),'تسكين ا��طالب');
  return result_id;
 end $$;
 revoke all on function public.student_place(uuid,uuid) from public,anon;

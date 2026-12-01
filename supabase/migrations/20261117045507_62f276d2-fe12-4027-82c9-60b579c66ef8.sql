@@ -57,7 +57,7 @@ create function private._sv3_new_record(_school uuid,_key text,_teacher uuid,_da
  f:=private._sv_form_for(school_org(_school),_school,_key);
  if f.id is null then raise exception 'اعتمد نموذج المؤسسة أولًا من مكتبة النماذج'; end if;
  select x.id into a from private._sv_live(_school) x where _teacher is null or _teacher=any(x.teacher_ids) order by x.ends_at desc limit 1;
- if not (is_org_owner(school_org(_school)) or private._sv_principal(_school) or a is not null) then raise exception 'لا تملك إسنادًا ساريًا لهذا العمل'; end if;
+ if not (is_org_owner(school_org(_school)) or private._sv_principal(_school) or a is not null) then raise exception 'لا تملك إسنادًا ساريًا له��ا العمل'; end if;
  if _teacher is not null and not exists(select 1 from teachers where teachers.id=_teacher and school_id=_school) then raise exception 'المعلم خارج الفرع'; end if;
  if is_org_owner(school_org(_school)) or private._sv_principal(_school) then a:=null; end if;
  insert into sv_records(org_id,school_id,form_id,form_key,form_version,form_snapshot,author_id,teacher_id,assignment_id,data)

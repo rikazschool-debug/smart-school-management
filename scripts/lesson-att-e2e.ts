@@ -65,7 +65,7 @@ async function main() {
   await ins("student_guardians", { student_id: studs[0].id, guardian_id: gd.id, relationship: "father", verified: true, can_follow: true, verified_at: new Date().toISOString() });
   const tt = await ins("timetables", { year_id: year.id, name: "الجدول", created_by: pr.id });
   const sl = await pr.c.from("timetable_slots").insert({ timetable_id: tt.id, school_id: S, day: dow, period_id: P.id, course_id: c.id, section_id: sec.id, teacher_id: tch.id }).select().single(); if (sl.error) throw sl.error;
-  const P2 = await ins("periods", { sort_order: 2, name: "الحصة الثانية", start_time: "08:20", end_time: "09:05" });
+  const P2 = await ins("periods", { sort_order: 2, name: "الح��ة الثانية", start_time: "08:20", end_time: "09:05" });
   const sl2 = await pr.c.from("timetable_slots").insert({ timetable_id: tt.id, school_id: S, day: dow, period_id: P2.id, course_id: c.id, section_id: sec.id, teacher_id: tch.id }).select().single(); if (sl2.error) throw sl2.error;
   const pb = await pr.c.rpc("publish_timetable", { _id: tt.id, _effective_from: today }); if (pb.error) throw pb.error;
   // the first published timetable becomes current only through explicit approval (tt_activate), per the schedule rules

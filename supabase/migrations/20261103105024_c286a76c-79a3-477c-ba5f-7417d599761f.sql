@@ -338,7 +338,7 @@ begin
   if length(v_purpose) < 3 or not _pc_safe(v_purpose) then raise exception 'الغرض أو السبب مطلوب'; end if;
   if v_cat is not null and not exists(select 1 from pc_categories where id=v_cat and org_id=_org) then raise exception 'تصنيف غير صالح'; end if;
   if k = 'topup' then
-    if c.status <> 'disbursed' then raise exception 'التعزيز لعهدة مصروفة مفتوحة فقط'; end if;
+    if c.status <> 'disbursed' then raise exception 'ال��عزيز لعهدة مصروفة مفتوحة فقط'; end if;
     if v_amount is null or v_amount <= 0 or v_amount <> round(v_amount,2) then raise exception 'المبلغ غير صالح'; end if;
   elsif k = 'settlement' then
     if c.status <> 'disbursed' then raise exception 'طلب التسوية لعهدة مصروفة مفتوحة فقط'; end if;
