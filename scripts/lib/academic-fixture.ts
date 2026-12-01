@@ -9,7 +9,7 @@ const STAGE: Record<string, string> = { "متوسط": "المتوسطة", "اب�
 const ORD: Record<string, string> = { "الأول": "أول", "الثاني": "ثاني", "الثالث": "ثالث", "الرابع": "رابع", "الخامس": "خامس", "السادس": "سادس" };
 export const normStage = (n: string) => STAGE[n.trim()] ?? n;
 export const normGrade = (n: string) => {
-  const base = n.trim().replace(/\s+(الابتدائي|ابتدائي|المتو��ط|متوسط|الثانوي|ثانوي)$/, "");
+  const base = n.trim().replace(/\s+(الابتدائي|ابتدائي|المتوسط|متوسط|الثانوي|ثانوي)$/, "");
   return ORD[base] ?? base;
 };
 /** Academic tables go through the owner session; everything else keeps the caller's client. */

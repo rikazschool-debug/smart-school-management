@@ -193,7 +193,7 @@ end $$;
 create or replace function public.mq_followup_done(_id uuid) returns void language plpgsql security definer set search_path=public as $$
 declare f mq_followups; c mq_calls; begin
   select * into f from mq_followups where id=_id for update; select * into c from mq_calls where id=f.call_id;
-  if f.id is null or not (f.assignee=auth.uid() and _mq_sees(c) or _mq_can(c,'link')) then raise exception 'غير مصرح'; end if;
+  if f.id is null or not (f.assignee=auth.uid() and _mq_sees(c) or _mq_can(c,'link')) then raise exception 'غير م��رح'; end if;
   update mq_followups set done_at=coalesce(done_at,now()), done_by=coalesce(done_by,auth.uid()) where id=_id;
   perform _mq_log(f.org_id,'followup_done',f.call_id,jsonb_build_object('followup',_id));
 end $$;

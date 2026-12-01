@@ -215,7 +215,7 @@ function CallTickets({ c, id, busy, act }: { c: Row; id: string; busy: boolean; 
           {mode === "link" && (
             <div className="space-y-2">
               <Input placeholder={tr("ws24.calls.697")} value={s} onChange={(e) => setS(e.target.value)} />
-              <ul className="space-y-1 text-sm">{(found.data ?? []).map((t) => <li key={t.id} className="flex items-center justify-between gap-2 rounded border p-2"><span>{t.ref} — {t.title} {t.school && <span className="text-muted-foreground">({t.school})</span>}</span><Button size="sm" variant="outline" disabled={busy} onClick={() => act(() => rpc("mq_call_link_ticket", { _id: id, _ticket: t.id }), tr("ws24.calls.698"))}>{tr("ws24.calls.790")}</Button></li>)}</ul>
+              <ul className="space-y-1 text-sm">{(found.data ?? []).map((t) => <li key={t.id} className="flex items-center justify-between gap-2 rounded border p-2"><span>{t.ref} �� {t.title} {t.school && <span className="text-muted-foreground">({t.school})</span>}</span><Button size="sm" variant="outline" disabled={busy} onClick={() => act(() => rpc("mq_call_link_ticket", { _id: id, _ticket: t.id }), tr("ws24.calls.698"))}>{tr("ws24.calls.790")}</Button></li>)}</ul>
             </div>)}
         </>
       )}

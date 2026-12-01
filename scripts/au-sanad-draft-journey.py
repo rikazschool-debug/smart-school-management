@@ -63,7 +63,7 @@ async def main():
             assert row["active"] is False and row["name"] == NEW, row
             print("check 8 ok: the edit is stored and the draft is still inactive")
             box = p.get_by_role("region", name="إنشاء مسودة بمساعدة سند")
-            await box.get_by_label("وصف الأتمتة المطلوبة").fill(TEXT)
+            await box.get_by_label("وصف الأتمتة المطلو��ة").fill(TEXT)
             await box.get_by_role("button", name="إعداد المسودة").click()
             warn = box.get_by_text("توجد قواعد على المصدر نفسه قد تتداخل", exact=False)
             await expect(warn).to_be_visible(timeout=120_000)

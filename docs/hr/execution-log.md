@@ -131,7 +131,7 @@ P4 leave done (see above). Next: P5 attendance link / P7 payroll per the bluepri
 
 ## P5 Attendance — 2026-11-05
 - Built: shifts (owner-entered grace/break, no defaults; used shift times frozen), dated group assignments (overlap refused), holidays (org/school), raw punches append-only (manual/import/device/mobile/correction, idempotent keys), computed day (hr_att_days) separate from raw log: duplicates <2 min ignored, single punch = incomplete, night shift belongs to start day, approved leave/holiday/off/excuse override absence. Corrections: employee requests → hr_attendance.correct applies (no self-decision). Close/reopen per school+day with dated log; closed day refuses manual punches/corrections; late device punches stored but don't change the closed result. Signed device intake /api/public/hr/attendance → service-only _hr_att_ingest. Self punch off by default.
-- UI: /app/hr/attendance (day board + close, Excel import, corrections, period report + Excel/PDF, shifts/assignments/holidays/devices), «حضوري» tab, «حضور فر��قي» on team page (minimal fields).
+- UI: /app/hr/attendance (day board + close, Excel import, corrections, period report + Excel/PDF, shifts/assignments/holidays/devices), «حضوري» tab, «حضور فريقي» on team page (minimal fields).
 - Evidence: hr-att-e2e 49/49; hra-journey 12/12 (owner desktop, employee 390px, HR, manager, colleague); regression hr-leave-e2e 54/54.
 - Not done: real device test (no device connected — only intake verified), geolocation for mobile punch, financial effect (deferred to payroll), letters PDF, import journey without sensitive permission, inherited-vs-explicit alert activation review.
 
