@@ -74,7 +74,7 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' && isset( $_POST['almalki_register_no
             ) );
 
             if ( ! empty( $duplicate ) ) {
-                $error = 'تم استلام طلب تسجيل لهذا الطالب مسبق��ً. سيتواصل معكم فريقنا قريباً.';
+                $error = 'تم استلام طلب تسجيل لهذا الطالب مسبقاً. سيتواصل معكم فريقنا قريباً.';
             } else {
 
             /* ---- Save to WordPress database ---- */

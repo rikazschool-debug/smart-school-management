@@ -275,7 +275,7 @@ export const waMedia = createServerFn({ method: "POST" })
       const { done, value } = await reader.read();
       if (done) break;
       total += value.byteLength;
-      if (total > MAX_DOWN) { await reader.cancel(); throw new Error("الملف أكبر من 16 ميغابايت"); }
+      if (total > MAX_DOWN) { await reader.cancel(); throw new Error("ال��لف أكبر من 16 ميغابايت"); }
       parts.push(value);
     }
     const buf = new Uint8Array(total); let o = 0; for (const p of parts) { buf.set(p, o); o += p.byteLength; }

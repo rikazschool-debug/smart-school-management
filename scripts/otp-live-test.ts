@@ -4,7 +4,7 @@ import "./lib/user-pool.ts";
 //   setup    — create/reuse the isolated test login for --phone
 //   local    — signed hook call to the local sender (random test code) → WATI; prints the stored delivery state
 //   supabase — real Supabase signInWithOtp (Supabase → Send SMS hook → WATI); prints the stored delivery state
-//   status   — print the latest otp_sends rows for the number
+//   status   ��� print the latest otp_sends rows for the number
 //   teardown — delete the test login (only if it carries the otp_live_test mark)
 // Usage: NODE_PATH=node_modules bun scripts/otp-live-test.ts <cmd> --phone 9665XXXXXXXX
 import { createClient } from "@supabase/supabase-js";

@@ -1,6 +1,6 @@
 import "./lib/user-pool.ts";
 // Remedial plans stage 1 (was: Tests section acceptance) on the hosted TEST database with synthetic rpx- accounts only (no real users, messages or publishing).
-// Online: create (types+forms) → target selected student → publish �� targeted solves, untargeted refused → review → approve → publish → student + verified guardian read, others not.
+// Online: create (types+forms) → target selected student → publish → targeted solves, untargeted refused → review → approve → publish → student + verified guardian read, others not.
 // Paper/bubble: server-side scoring by form, duplicate refusal, unresolved marks refused, wrong form/untargeted refused.
 // Run: NODE_PATH=node_modules bun scripts/exam-e2e.ts   (--keep leaves data + /tmp/browser/exam/fixture.json; --teardown removes rpx- data)
 import { createClient } from "@supabase/supabase-js";
@@ -119,7 +119,7 @@ async function main() {
   check("mastery mark", !(await t1.c.rpc("edu_mark", { _id: p2, _goal: 0, _mark: "mastery", _done: true, _note: "" })).error);
   c2 = must(await t1.c.rpc("edu_detail", { _id: p2 }), "c2b") as any;
   const last = (m: string) => c2.followups.filter((f: any) => f.mark === m).at(-1);
-  check("activity undone keeps who/why; mastery separate", last("activity")?.completed === false && last("activity")?.note === "لم تكتمل ال��نشطة" && last("mastery")?.completed === true && !!last("activity")?.actor_name, c2.followups);
+  check("activity undone keeps who/why; mastery separate", last("activity")?.completed === false && last("activity")?.note === "لم تكتمل الأنشطة" && last("mastery")?.completed === true && !!last("activity")?.actor_name, c2.followups);
   check("teacher sees sessions, measures and action log", c2.sessions.length === 1 && c2.measures.length === 1 && c2.events.some((e: any) => e.action === "unmark"), { s: c2.sessions.length, m: c2.measures.length });
   const gd = must(await g1.c.rpc("edu_detail", { _id: p2 }), "gd") as any;
   check("guardian sees no sessions, measures or log", gd.sessions.length === 0 && gd.measures.length === 0 && gd.events.length === 0);

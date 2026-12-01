@@ -87,7 +87,7 @@ async function provisionCore(ctx: Ctx, kind: Kind, ids: string[]): Promise<ProvO
           const created = kind === "student"
             ? await supabaseAdmin.auth.admin.createUser({ email: email!, password: tempPassword(), email_confirm: true, user_metadata: { full_name: r["full_name"] } })
             : await supabaseAdmin.auth.admin.createUser({ phone: phone!, phone_confirm: false, user_metadata: { full_name: r["full_name"] } });
-          if (created.error || !created.data.user) throw new Error("تعذّر إنشاء الحساب");
+          if (created.error || !created.data.user) throw new Error("تعذّر إنش��ء الحساب");
           uid = created.data.user.id;
           createdNew = true;
         }

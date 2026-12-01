@@ -50,7 +50,7 @@
 | **rikaz-sf-due** | `30 5 * * *` = **08:30 الرياض** | `sf_due_tick()` — تذكيرات الاستحقاق والمتأخرات المالية | 117 ms |
 | rikaz-admin-reminders | `0 15 * * *` (18:00 الرياض) | `adm_daily_reminders()` — تكليف/مناوبة مستحقة غدًا | 40 ms |
 
-- إجمالي التشغيلات اليومية ≈ **320 تشغيل/يوم، كلها ناجحة** (`cron.job_run_details`).
+- إجمالي التشغيلات اليومية ≈ **320 تشغيل/��وم، كلها ناجحة** (`cron.job_run_details`).
 - المرجع البرمجي: migrations تحتوي `cron.schedule(...)`؛ تعريف القواعد في `scripts/AGENTS.md` و`src/components/attendance/AGENTS.md`.
 
 ### 1.3 الإشعارات الداخلية

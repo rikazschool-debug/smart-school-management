@@ -136,7 +136,7 @@ try {
   check("12 clinic stats: 6 visits shown, 2 injuries suppressed (<5), other group's 7 not counted, no student or summary",
     hv?.visits === 6 && hi?.visits === null && hi?.suppressed === true && hs.body.data.length === 2 && !JSON.stringify(hs.body).includes("صداع") && !JSON.stringify(hs.body).includes(st), hs.body);
   const gv = await g(kA, "guardian_visit_stats");
-  check("13 guardian visit stats: single visit suppressed, no names/details", gv.body.data?.length === 1 && gv.body.data[0].visits === null && gv.body.data[0].suppressed === true && !JSON.stringify(gv.body).includes("تفاصيل"), gv.body);
+  check("13 guardian visit stats: single visit suppressed, no names/details", gv.body.data?.length === 1 && gv.body.data[0].visits === null && gv.body.data[0].suppressed === true && !JSON.stringify(gv.body).includes("تفا��يل"), gv.body);
   const cvs = await g(kA, "class_visit_stats");
   check("14 class visit stats: submitted counted (draft not), no teacher, scores or summary", cvs.body.data?.length === 1 && cvs.body.data[0].visits === 1 && cvs.body.data[0].status === "submitted"
     && !JSON.stringify(cvs.body).includes(tch) && !JSON.stringify(cvs.body).includes("سري"), cvs.body);
