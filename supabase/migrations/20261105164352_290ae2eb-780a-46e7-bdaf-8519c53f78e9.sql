@@ -108,7 +108,7 @@ begin
   select * into u from hr_hs_units where id=_unit for update; if not found then raise exception 'الوحدة غير موجودة'; end if;
   select * into pr from hr_hs_properties where id=u.property_id;
   if not _hr_hs_ok(pr.school_id,'manage') then raise exception 'غير مصرح'; end if;
-  if not u.active or not pr.active then raise exception 'الوحدة أو العقار غير نشط'; end if;
+  if not u.active or not pr.active then raise exception 'الوحدة ��و العقار غير نشط'; end if;
   select * into e from hr_employees where id=_emp; if not found or e.org_id<>pr.org_id then raise exception 'الموظف غير موجود في المؤسسة'; end if;
   if e.status<>'active' then raise exception 'الموظف ليس على رأس العمل'; end if;
   if _start is null then raise exception 'حدد تاريخ السريان'; end if;
@@ -247,7 +247,7 @@ begin
     if current_setting('rikaz.hr_purge', true) = old.org_id::text then return old; end if;
     raise exception 'سجل التغطية محفوظ ولا يُحذف';
   end if;
-  if old.end_date is not null and old.closed_at is not null then raise exception 'التغطية المنتهية لا تُع��ّل'; end if;
+  if old.end_date is not null and old.closed_at is not null then raise exception 'التغطية المنتهية لا تُعدّل'; end if;
   return new;
 end $$;
 create trigger hr_inm_lock before update or delete on public.hr_in_members for each row execute function public._hr_in_member_lock();

@@ -56,7 +56,7 @@ try {
   const OA = await mk("ownerA", "مجموعة تجربة الفعاليات", "مدرسة الفعاليات الأولى");
   const S1 = S[0]!;
   const S2 = (await admin.from("schools").insert({ org_id: OA, name: "مدرسة الفعاليات الثانية" }).select("id").single()).data!.id; S.push(S2); tr.addSchool(S2);
-  const OB = await mk("ownerB", "مؤسسة أخرى للفعاليات", "مدرسة المؤسسة الأخرى");
+  const OB = await mk("ownerB", "مؤسسة أخرى ل��فعاليات", "مدرسة المؤسسة الأخرى");
   const SB = S[2]!; save();
   const mem = (u: string, o: string, s: string, role: string) => ({ user_id: users[u]!.id, org_id: o, school_id: s, role });
   const ins = await admin.from("memberships").insert([mem("p1", OA, S1, "principal"), mem("p2", OA, S2, "principal"), mem("v1", OA, S1, "vice_principal"), mem("t1", OA, S1, "teacher"),
@@ -202,7 +202,7 @@ try {
   const bd = (await R(p1, "evt_consents", { _item: T })).d as any[];
   check("33 changing the answer before the deadline is saved", !ch.e && bd.filter((x) => x.decision === "approved").length === 2, bd);
   const cur = (await R(p1, "evt_get", { _id: T })).d;
-  const ed = await R(p1, "evt_save", { _p: { id: T, rev: cur.rev, kind: "trip", title: cur.title, target: { all: true }, location: "مرصد الملك عبدالله", consent_required: true, consent_deadline: cur.consent_deadline, sessions: cur.session_list } });
+  const ed = await R(p1, "evt_save", { _p: { id: T, rev: cur.rev, kind: "trip", title: cur.title, target: { all: true }, location: "مرصد الملك عب��الله", consent_required: true, consent_deadline: cur.consent_deadline, sessions: cur.session_list } });
   const bd2 = (await R(p1, "evt_consents", { _item: T })).d as any[];
   const rs = (await admin.from("evt_log").select("details").eq("item_id", T).eq("action", "consent_reset")).data!;
   check("34 location change resets consents (answers kept in the log)", !ed.e && bd2.every((x) => !x.decision) && rs.length === 1 && rs[0].details.count === 2, [ed.e, rs]);

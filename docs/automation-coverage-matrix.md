@@ -65,7 +65,7 @@
 | الشؤون التعليمية | المقررات | `courses` | منفّذ ومختَبَر | ds.api.courses | _api_rows_all:courses |
 | الشؤون التعليمية | إسناد المعلمين | `teacher_assignments` | منفّذ ومختَبَر | ds.api.teacher_assignments | _api_rows_all:teacher_assignments |
 | الشؤون التعليمية | الجداول الدراسية المعتمدة | `timetables` | منفّذ ومختَبَر | ds.api.timetables | _api_rows_all:timetables |
-| الشؤون التعليمية | حصص الجداول المعتمدة | `timetable_slots` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) ت��ستخدم داخل الشروط |
+| الشؤون التعليمية | حصص الجداول المعتمدة | `timetable_slots` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | الشؤون التعليمية | قاعات الجدول المدرسي | `schedule_rooms` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | الشؤون التعليمية | حصص الانتظار | `substitutions` | منفّذ ومختَبَر | ds.api.substitutions | _api_rows_all:substitutions |
 | الشؤون التعليمية | الفصول الرقمية | `classrooms` | مستبعد | — | محتوى الفصول الرقمية خاص بالمشاركين |
@@ -88,7 +88,7 @@
 | الإعدادات | المدارس والفروع | `schools` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | إدارة المدارس | مؤشرات المجموعة | `org_summary` | مغطى بمصدر قائم | au_query (aggregates) | المؤشرات تُحسب بخطوة الاستعلام والتجميع |
 | المالية والمحاسبة | ملخص حسابات الطلاب لكل مدرسة | `fin_summary` | مغطى بمصدر قائم | ds.student_accounts | ينعكس في أرصدة «حسابات الطلاب» (السداد المعتمد فقط)؛ المجاميع عبر الاستعلام |
-| المالية والمحاسبة | الخصومات المعتمدة | `discounts` | منفّذ ومختَبَر | ds.api.discounts | _api_rows_all:discounts |
+| المالية والمحاسبة | الخصومات المعتمدة | `discounts` | منفّذ ومختَ��َر | ds.api.discounts | _api_rows_all:discounts |
 | المالية والمحاسبة | طلبات المشتريات والعهد | `procurement_requests` | منفّذ ومختَبَر | ds.api.procurement_requests | _api_rows_all:procurement_requests |
 | إدارة المدارس | وثائق المجموعة وتواريخ انتهائها | `org_documents` | مغطى بمصدر قائم | ds.org_docs | مرتبط عبر «وثائق المجموعة والمدارس» |
 | المالية والمحاسبة | فواتير المصروفات | `procurement_expenses` | منفّذ ومختَبَر | ds.api.procurement_expenses | _api_rows_all:procurement_expenses |

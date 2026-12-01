@@ -116,7 +116,7 @@ try {
   check("only a real owner account can be chosen as owner manager", !!notOwner.error, notOwner.error);
 
   // ── Ziad's leave: owner (direct manager) first, then a separate HR approver; Ziad cannot approve his own ──
-  const TY = (await owner.c.rpc("hr_leave_type_save", { _org: org, _id: null, _name: "إجازة سن��ية", _active: true })).data;
+  const TY = (await owner.c.rpc("hr_leave_type_save", { _org: org, _id: null, _name: "إجازة سنوية", _active: true })).data;
   await owner.c.rpc("hr_leave_workdays_save", { _org: org, _days: [0, 1, 2, 3, 4] });
   await owner.c.rpc("hr_leave_policy_save", { _org: org, _type: TY, _p: { effective_from: "2026-01-01", uses_balance: true, annual_days: 30, count_mode: "work", max_days: 15 } });
   for (const a of ["view", "balances"]) await owner.c.rpc("perm_override_set", { _org: org, _user: hr2.id, _section: "hr_leave", _action: a, _effect: "grant", _scope: "org", _reason: "اختبار" });

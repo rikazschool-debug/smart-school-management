@@ -55,7 +55,7 @@ try {
   const tt = must(await admin.from("timetables").insert({ school_id: S[0], year_id: y, name: "جدول", status: "draft", version: 1, created_by: users.owner }).select("id").single())!.id;
   must(await admin.from("timetable_slots").insert({ school_id: S[0], timetable_id: tt, day: 0, period_id: pe, course_id: co, section_id: sec, teacher_id: te }));
   must(await oc.rpc("publish_timetable", { _id: tt, _effective_from: "2026-08-01" }));
-  const room = must(await admin.from("classrooms").upsert({ school_id: S[0], course_id: co, title: "ري��ضيات الرابع أ" }, { onConflict: "course_id" }).select("id").single())!.id;
+  const room = must(await admin.from("classrooms").upsert({ school_id: S[0], course_id: co, title: "رياضيات الرابع أ" }, { onConflict: "course_id" }).select("id").single())!.id;
   const kid = async (school: string, name: string, extra: Record<string, unknown> = {}) => must(await admin.from("students").insert({ school_id: school, full_name: name, ...extra }).select("id").single())!.id as string;
   const k1 = await kid(S[0]!, "سالم الأسرة", { csmart_no: "CS-" + run, user_id: users.s1 });
   const k2 = await kid(S[1]!, "سلمى الأسرة");

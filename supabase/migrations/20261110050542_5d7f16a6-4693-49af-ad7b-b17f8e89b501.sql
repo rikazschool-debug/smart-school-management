@@ -85,7 +85,7 @@ declare cid uuid; key text; begin
   if _other is null or _other = auth.uid() then raise exception 'لا يمكن مراسلة نفسك'; end if;
   if not _xb_ok(_org, auth.uid()) then raise exception 'التواصل بين الفروع غير مفعّل لحسابك' using errcode='42501'; end if;
   if not _xb_ok(_org, _other) or exists(select 1 from memberships m where m.user_id=_other and m.role in ('student','guardian') and m.is_active and not exists(select 1 from memberships k where k.user_id=_other and k.is_active and k.role not in ('student','guardian'))) then
-    raise exception 'الزميل غير متاح ��لتواصل بين الفروع' using errcode='42501'; end if;
+    raise exception 'الزميل غير متاح للتواصل بين الفروع' using errcode='42501'; end if;
   key := 'xdirect:' || _org || ':' || least(auth.uid(), _other) || ':' || greatest(auth.uid(), _other);
   insert into conversations(org_id, school_id, kind, dedupe_key, created_by) values (_org, null, 'direct', key, auth.uid())
     on conflict (dedupe_key) do nothing returning id into cid;

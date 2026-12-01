@@ -10,7 +10,7 @@ def check(n, c, e=""):
     global ok, bad
     ok += bool(c); bad += (not c); print("PASS" if c else "FAIL", n, "" if c else str(e)[:300])
 X = SH + "teachers.xlsx"; wb = xlsxwriter.Workbook(X); ws = wb.add_worksheet(); tx = wb.add_format({"num_format": "@"})
-for i, h in enumerate(["الإسم", "ر��م الهوية أو الإقامة", "الجوال"]): ws.write(0, i, h)
+for i, h in enumerate(["الإسم", "رقم الهوية أو الإقامة", "الجوال"]): ws.write(0, i, h)
 ws.write_string(1, 0, "معلم مستورد"); ws.write_string(1, 1, F["nidImp"]); ws.write_string(1, 2, "05" + F["sfx"] + "55"); wb.close()
 async def login(br, who, w=1280, h=1800):
     ctx = await br.new_context(viewport={"width": w, "height": h}); p = await ctx.new_page(); p.errs = []; p.on("pageerror", lambda e: p.errs.append(str(e)))
@@ -36,7 +36,7 @@ async def main():
         await o.wait_for_timeout(2500); row = o.locator("tr", has_text="معلم المتصفح أ")
         await row.get_by_role("button", name="الهوية").click(); await o.wait_for_timeout(800)
         await o.fill("#t-nid", F["nidB"]); await o.get_by_role("button", name="حفظ").click(); await o.wait_for_timeout(2500)
-        check("4 another teacher's ID refused", await o.get_by_text("تعارض").count() >= 1 or await o.get_by_text("مسجلة").count() >= 1)
+        check("4 another teacher's ID refused", await o.get_by_text("تعارض").count() >= 1 or await o.get_by_text("مس��لة").count() >= 1)
         await o.screenshot(path=SH + "4_conflict.png"); await o.keyboard.press("Escape"); await o.wait_for_timeout(500)
         # import
         await o.get_by_role("button", name="استيراد Excel").click(); await o.wait_for_timeout(1000)

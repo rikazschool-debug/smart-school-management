@@ -44,7 +44,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('fin.payment.recorded','تسجيل عملية سداد',array['accountant','principal'],'student_finance','school','sf_collections','trigger','فوري','sensitive','collection_id','إشعار ولي الأمر قائم','registered','إشعار داخلي فقط؛ لا مبالغ في النص'),
  ('fin.payment.cancelled','إلغاء عملية سداد',array['accountant','owner'],'student_finance','school','sf_events','trigger','فوري','sensitive','collection_id',null,'registered',null),
  ('fin.due.soon','قرب موعد الاستحقاق',array['accountant'],'student_finance','school','sf_obligations','existing_job','يومي 08:30','sensitive','obligation_id+due','sf_due_tick (08:30) يذكّر الأسر','blocked','لا تكرار تذكير الأسر'),
- ('fin.due.overdue','تأخر السداد',array['accountant','principal'],'student_finance','school','sf_obligations','scan','يومي','sensitive','obligation_id+week','sf_due_tick','registered','لل��دارة فقط'),
+ ('fin.due.overdue','تأخر السداد',array['accountant','principal'],'student_finance','school','sf_obligations','scan','يومي','sensitive','obligation_id+week','sf_due_tick','registered','للإدارة فقط'),
  ('fin.collection.low','انخفاض نسبة التحصيل',array['owner','principal'],'student_finance','shared','sf_dashboard','scan','أسبوعي','sensitive','school+week',null,'registered','تجميعي'),
  ('fin.discount.applied','تسجيل خصم أو تسوية',array['owner','accountant'],'student_finance','school','sf_discounts','trigger','فوري','sensitive','discount_id',null,'registered',null),
  ('fin.transport.subscribed','اشتراك طالب في النقل',array['accountant'],'student_finance','school','sf_transport','trigger','فوري','normal','transport_id',null,'registered',null),

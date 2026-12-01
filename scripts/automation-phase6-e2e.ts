@@ -171,7 +171,7 @@ try {
   // ---------- 8. separate approver policy ----------
   check("only the system manager changes the approval policy", denied(await viceA.c.rpc("au_policy_save", { _org: org, _separate: true })));
   await owner.c.rpc("au_policy_save", { _org: org, _separate: true });
-  const r4 = (await owner.c.rpc("au_rule_save", { _org: org, _id: null, _name: "قاعدة المدي��", _event: "adm.task.overdue", _schools: [A], _def: notify(["assigner"], "قاعدة المدير") })).data as string;
+  const r4 = (await owner.c.rpc("au_rule_save", { _org: org, _id: null, _name: "قاعدة المدير", _event: "adm.task.overdue", _schools: [A], _def: notify(["assigner"], "قاعدة المدير") })).data as string;
   await owner.c.rpc("au_rule_validate", { _id: r4 }); await owner.c.rpc("au_rule_simulate", { _id: r4 }); await owner.c.rpc("au_rule_submit", { _id: r4 });
   check("with the policy on, the creator cannot approve (even the system manager)", denied(await owner.c.rpc("au_rule_approve", { _id: r4 })));
   check("another senior approves", (await viceA.c.rpc("au_rule_approve", { _id: r4 })).data === 1);
