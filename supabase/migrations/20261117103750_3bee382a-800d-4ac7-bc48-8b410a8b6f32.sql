@@ -30,7 +30,7 @@ begin
       {"key":"q5","label":"أدار الوقت والأنشطة بفاعلية","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]},
       {"key":"q6","label":"أجاب عن الأسئلة بوضوح","type":"select","required":true,"options":["موافق","محايد","غير موافق","لا ينطبق"]}]},
     {"title":"تعليقات اختيارية","fields":[
-      {"key":"comments","label":"ملاحظات للمقدم","type":"textarea","help":"لا تظهر النصوص الحرة في م��خص الإدارة."}]}]}},
+      {"key":"comments","label":"ملاحظات للمقدم","type":"textarea","help":"لا تظهر النصوص الحرة في ملخص الإدارة."}]}]}},
 
   {"key":"improvement_plan","title":"خطة التحسين الإشرافية",
    "purpose":"تخطيط تحسين مجال من مجالات النموذج الإشرافي في الفرع، تبدأ من أولوية مبنية على بيانات، ولكل هدف مؤشر ولكل إجراء مسؤول وموعد وشاهد.",
@@ -120,7 +120,7 @@ begin
    "spec":{"approve":"principal","create":["supervisor","principal"],"steps":true,"sections":[
     {"title":"البرنامج","fields":[
       {"key":"title","label":"عنوان البرنامج","type":"text","required":true},
-      {"key":"kind","label":"النوع","type":"select","required":true,"options":["ورشة","درس تطبيقي","تبادل زيارات","دورة","مجتمع تعلم","قراءة موجهة"]},
+      {"key":"kind","label":"النوع","type":"select","required":true,"options":["ورشة","د��س تطبيقي","تبادل زيارات","دورة","مجتمع تعلم","قراءة موجهة"]},
       {"key":"starts","label":"التاريخ","type":"date","required":true},
       {"key":"ends","label":"تاريخ الانتهاء","type":"date"},
       {"key":"hours","label":"الساعات المخططة","type":"number","required":true,"help":"الساعات المعتمدة تُحسب من الحضور الفعلي فقط."},
@@ -267,7 +267,7 @@ begin
    "spec":{"approve":"none","teacher":true,"create":["teacher","supervisor"],"sections":[
     {"title":"البنود","fields":[
       {"key":"period","label":"الفترة","type":"text"},
-      {"key":"items","label":"روابط السجلات الأصلية","type":"list","required":true,"help":"سجلات نهائية فقط (زيارة معتمدة، حضور بر��امج، خطة معتمدة، إجراء منجز)."},
+      {"key":"items","label":"روابط السجلات الأصلية","type":"list","required":true,"help":"سجلات نهائية فقط (زيارة معتمدة، حضور برنامج، خطة معتمدة، إجراء منجز)."},
       {"key":"teacher_note","label":"ملاحظة المعلم","type":"textarea"}]},
     {"title":"التأمل","fields":[
       {"key":"reflection","label":"ما الذي تعلمته وطبقته؟","type":"textarea"},

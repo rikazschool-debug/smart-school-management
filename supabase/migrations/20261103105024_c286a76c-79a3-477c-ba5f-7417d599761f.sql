@@ -172,7 +172,7 @@ begin
   if st.purchase_request_above is not null and e.corrects_id is null and e.total > st.purchase_request_above then
     select * into pr from pc_requests where id=e.purchase_request_id;
     if pr.id is null or pr.status <> 'approved' or pr.amount < e.total then
-      raise exception 'المصروف يتجاوز % ريال: يلزم طلب شراء مسبق معتمد لا يقل عن قيمته', st.purchase_request_above; end if;
+      raise exception '��لمصروف يتجاوز % ريال: يلزم طلب شراء مسبق معتمد لا يقل عن قيمته', st.purchase_request_above; end if;
   end if;
 end $$;
 

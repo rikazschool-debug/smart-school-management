@@ -315,7 +315,7 @@ declare h record; n int; begin
   if h.status in ('published','scheduled') then return h.status; end if;
   if h.status <> 'draft' then raise exception 'لا يمكن نشر واجب بحالة %', h.status; end if;
   if _hw_year_archived(h.year_id) then raise exception 'العام الدراسي مؤرشف'; end if;
-  if h.due_at <= now() then raise exception 'موعد التسليم مضى؛ عدّله قبل ��لن��ر'; end if;
+  if h.due_at <= now() then raise exception 'موعد التسليم مضى؛ عدّله قبل النشر'; end if;
   if h.audience='all' then
     insert into homework_targets(homework_id, student_id, school_id)
     select h.id, e.student_id, h.school_id from enrollments e where e.section_id=h.section_id and e.year_id=h.year_id and e.status='active' on conflict do nothing;
@@ -502,7 +502,7 @@ declare h record; t record; s record; eff timestamptz; cutoff timestamptz; reaso
     when _hw_year_archived(h.year_id) then 'العام الدراسي مؤرشف'
     when cutoff is not null and now() > cutoff then 'انتهى وقت التسليم'
     when s.status='returned' then null
-    when coalesce(s.attempt_count,0) >= 1 and not h.allow_resubmit then 'تم التسليم ولا تسمح هذه الم��مة بإعادة التسليم'
+    when coalesce(s.attempt_count,0) >= 1 and not h.allow_resubmit then 'تم التسليم ولا تسمح هذه المهمة بإعادة التسليم'
     when coalesce(s.attempt_count,0) >= h.max_attempts then 'نفدت المحاولات المتاحة'
     else null end;
   return jsonb_build_object('effective_due', eff, 'cutoff', cutoff, 'can_submit', reason is null, 'reason', reason,

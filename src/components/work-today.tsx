@@ -13,7 +13,7 @@ type Work = {
 };
 type Item = { n: number; label: string; to: string; search?: Record<string, string>; icon: LucideIcon; urgent?: boolean };
 
-/** «عملي اليوم»: the signed-in person's own pending items (server-scoped counts); each card opens the matching filtered list. */
+/** ��عم��ي اليوم»: the signed-in person's own pending items (server-scoped counts); each card opens the matching filtered list. */
 export function WorkToday({ schoolId }: { schoolId: string }) {
   const q = useQuery({
     queryKey: ["home-work", schoolId],
