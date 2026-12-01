@@ -79,7 +79,7 @@ begin
     'empty', (select count(*) from raw where nid is not null)=0,
     'year_mismatch', coalesce((select jsonb_agg(distinct yr) from raw where yr is not null and ycode<>'' and _ct_yr(yr)<>'' and position(_ct_yr(yr) in ycode)=0 and position(ycode in _ct_yr(yr))=0), '[]'),
     'no_id_rows', (select count(*) from raw where nid is null),
-    'problems', coalesce((select jsonb_agg(jsonb_build_object('line',line,'nid',nid,'why', case when dup>1 then 'هوية مكررة في الملف' when st is null then 'حالة العقد ناقصة' else 'نوع العقد ناقص' end) order by nid) from bad), '[]'),
+    'problems', coalesce((select jsonb_agg(jsonb_build_object('line',line,'nid',nid,'why', case when dup>1 then 'هوية مكررة في ��لم��ف' when st is null then 'حالة العقد ناقصة' else 'نوع العقد ناقص' end) order by nid) from bad), '[]'),
     'unknown', coalesce((select jsonb_agg(jsonb_build_object('line',line,'nid',nid)) from good g where not exists(select 1 from st s where _ct_nid(s.national_id)=g.nid)), '[]'),
     'matched', coalesce((select jsonb_agg(jsonb_build_object('id',id,'name',full_name,'nid',national_id,
         'old', jsonb_build_object('year',contract_year,'status',contract_status,'type',contract_type),

@@ -337,7 +337,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 - A3/A4 تفويض لمرة واحدة داخل الطلب (submit_pickup_request/update_pickup_delegate/decide_delegate/pickup_arrived(_id,_id_last4)/handover)؛ أعمدة الجوال وآخر 4 أرقام الهوية محجوبة عن القراءة المباشرة.
 - A7 مرفق الاستئذان (create/remove_pickup_file، يقرؤه الطالب والمعتمد فقط) ومقارنة الفروع attendance_compare (مالك فقط، XLSX/PDF).
 - خادم: attendance-e2e 96/96. متصفح (محاكاة): 15/15 — القارئ بالكتابة، الكاميرا بجهاز وهمي (تشغيل/إيقاف/رفض إذن)، التفويض من ولي الأمر حتى تحقق الأمن.
-- غير مختبر مي��ان��ًا: قارئ باركود حقيقي، قراءة بطاقة مطبوعة بكاميرا هاتف حقيقي، الإضاءة.
+- غير مختبر ميدانيًا: قارئ باركود حقيقي، قراءة بطاقة مطبوعة بكاميرا هاتف حقيقي، الإضاءة.
 - rls-e2e: 4 حالات جدول تفشل لأن الاختبار يستخدم تاريخ سريان ثابتًا (2026-11-01) أصبح ماضيًا — لا علاقة لها بالحضور.
 
 
@@ -352,7 +352,7 @@ No defects found, so no fixes or re-runs were needed. The mobile-screen file was
 - AC2: rls-e2e 94/94 بعد الإصلاح السابق (تواريخ مشتقة من اليوم).
 - AC3 وقت الخادم: حالات تحميل/فشل/إعادة محاولة؛ لا مسح قبل التحقق؛ وقت الوصول من رد الخادم (at). متصفح 14/14 (j1).
 - AC4 التفويض: pickup_arrived(_id,_id_last4,_confirmed) يتطلب تأكيدًا صريحًا من الموظف، الطلب لليوم نفسه، 3 محاولات غير مطابقة توقف التفوي�� وتُشعر المعتمدين، تعديل المستلم يعيد العدّاد والمراجعة؛ identity_checked_by/at يُسجلان دون رقم الهوية. متصفح 12/12 (j2) من ولي الأمر ← الوكيل ← الأمن، تسليم متزامن مرة واحدة.
-- AC5: تكرار الإطارات (BarcodeDetector وهمي) → طلب واحد، جلستان متزامنتان → تسجيل واحد ومسبقًا، ملغاة، فرع آخر، انقطاع أثناء الطلب ثم إعادة، الفصل بين «قُرئت» و«أكد الخادم». دليل ميداني داخل «حضور الطلاب والنداء بالمسح» (تبويب دليل الاختبار الميداني).
+- AC5: تكرار الإطارات (BarcodeDetector وهمي) → طلب واحد، جلستان متزامنتان → تسجيل واحد ومسبقًا، ملغاة، فرع آخر، انقطاع أثناء الطلب ثم إعادة، الفصل بين «قُرئت» و«أكد الخادم». دليل ميداني داخل «حضور الطلاب والنداء بالمسح» (تبويب د��يل الاختبار الميداني).
 - AC6 فرعان (متصفح 17/17، j3): حضور في الموعد (أ) ووصول متأخر (ب)، مراجعة ثم اعتماد، وصول بعد الاعتماد = متأخر، استئذان وتسليم وخروج ثم عودة (حضر 2 / داخل الآن 1 ثم 2)، تسكين قادم مستبعد. XLSX وPDF فُتحا: المقارنة أ=2/2/خروج 1/100%، ب=3 سجلات/متأخر 2/غائب 1/66.7% (المقام = السجلات المحسومة). اكتُشف وأُصلح: المرشد والأمن كانوا يرون السجلات بلا أسماء (att_day_rows).
 - AC7: من دوال الحضور القابلة للاستدعاء، attendance_policy كانت بلا فحص → أُغلقت (اختبار). create/submit_pickup_request تتحقق من صلة ولي الأمر الموثقة. بقية الدوال تفحص الدور داخليًا.
 - الانحدار: attendance-e2e 104/104، rls-e2e 94/94، vitest 27/27.
@@ -984,7 +984,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - 2026-11-11 — read-only block investigation (prompt-331; no bot starts, messages or status writes): WATI event 6af444d258770675dd49e40e at 10:34:58.861Z identifies flow «اختيار الفرع», trigger_source API; block event 6af444d3b57c168edcb08d9e at 10:34:59.390Z has detailed_event_description {type:8, actor:Bot, status:blocked}, without flow/step/rule/request identity; end event 6af444d3b57c168edcb08da4 at 10:34:59.480Z identifies that flow, trigger_source API. The previous diagnostic scripts/logs show status solved (200) at 10:34:29, status open (200) before the successful legacy start, and status open (200) afterwards, producing unblock event 6af444e6c21639736df18345 at 10:35:18.374Z. No direct block request appears in those scripts/logs; opening by API is itself labelled actor Bot, so that label cannot distinguish automation from API actions. The documented chatbot list returns only id/name/created, not flow nodes or automation-rule provenance: exact block origin remains unverified. Fresh WATI query at 10:44:28.321Z reports status open and session_state open; latest block-state event is unblocked, contact_status valid and allow_broadcast true. No additional unblock needed or performed. Prior claim of a confirmed blocking flow step is withdrawn; inspect WATI flow execution/automation audit before modifying flow settings or any new test.
 
 ## 2026-11-11 — WhatsApp bot repeat guard clarity
-- Report: «شُغّل بوت على هذه المحادثة قبل أقل من 5 دقائق» when trying Welcome. Cause (wa_actions): «شر�� الخدمة» was accepted on the test chat at 13:37 Riyadh; the 5-minute bot guard worked as designed.
+- Report: «شُغّل بوت على هذه المحادثة قبل أقل من 5 دقائق» when trying Welcome. Cause (wa_actions): «شرح الخدمة» was accepted on the test chat at 13:37 Riyadh; the 5-minute bot guard worked as designed.
 - wa_act_caps now returns recent_bot (label, at, until, by); BotDialog shows it and disables confirm until the window passes; wa_act_begin error names the bot, its time and the allowed time. Sync timeout note shown in Arabic.
 
 ## 2026-11-11 — Workspace permission tree and student placement (prompt-332)
@@ -997,7 +997,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 ## 2026-11-11 — كل الأقسام الرئيسية والفرعية ظاهرة في شجرة الصلاحيات (prompt-333)
 - perm_catalog يضيف قسمًا رئيسيًا «المستخدمون والفروع والصلاحيات» وأقسامًا معلوماتية (الفروع، المستخدمون، الصلاحيات، المناوبات، التواصل، تعاميم البوابة، التدريب، المحاسبة/النقل المؤجلان، الملف الشخصي) مع أقسامها الفرعية وسبب عدم التفويض؛ وأقسامًا فرعية للحضور والبوابة والفصول والوسوم.
 - الأقسام المعلوماتية بلا إجراءات فلا تمنح شيئًا؛ تُستبعد من عدّ «إدارة المستخدمين».
-- الأدلة: placement-perm-e2e 21/21، perm-tree-rules 2/2، فحص متصفح لقالب دور جديد كمالك (كل الأقسام ظاهرة ومقفلة).
+- الأدل��: placement-perm-e2e 21/21، perm-tree-rules 2/2، فحص متصفح لقالب دور جديد كمالك (كل الأقسام ظاهرة ومقفلة).
 
 ## 2026-11-11 — المناوبات قابلة للتخصيص وتسريع فحص الصلاحيات (prompt-336)
 - قسمان جديدان في الشجرة: «جداول المناوبة» (عرض/إدارة) و«إعداد المناوبات» (عرض/تعديل)، الافتراضي كما كان (المدير والوكيل / المدير)؛ أزيل سطرا «المناوبات» و«التواصل والمحادثات» المقفلان (التواصل يُمنح من أقسامه الفعلية).
@@ -1082,7 +1082,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## prompt-389 — menu tidy + report builder (2026-11-15)
 - Sidebar: single-entry groups with the same name (الأنشطة والفعاليات) and «الرئيسية» render their links directly; main group headings larger/bold. Presentation only.
-- Admissions sub-menu/tabs: «الطلاب الحاليون» removed (students stay under their own page); remaining: طلبات القبول، طلبات ولي الأمر، الإعدادات والربط.
+- Admissions sub-menu/tabs: «الطلاب الحاليون» removed (students stay under their own page); remaining: طلبات القبول�� طلبات ولي الأمر، الإعدادات والربط.
 - New /app/reports «منشئ التقارير» (nav key reports: owner, principal, vice, student affairs): report type + from/to period + summary/detail, PDF/Excel/print via src/lib/export.ts. Reads only through the RLS client, so each user sees only permitted rows. Test: src/test/report-builder.test.ts.
 
 ## 2026-11-15 — Report builder: more report types (prompt-390)
@@ -1226,7 +1226,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - prompt-486: إخفاء التصنيف والوظيفة الخاصة بالتعيين في ملف الموارد البشرية وتسمية «الفرع» في الملف ونموذج التعيين والطباعة. المسمى الوظيفي العام والبيانات المحفوظة والصلاحيات لم تتغير. اجتاز 20 اختبارًا؛ التحقق بحساب مسجّل غير متاح، ولا نشر.
 - prompt-487: يظهر حقل «المهنة في الإقامة» فقط لهوية مقيم، ضمن صلاحيات الهوية الحساسة. أُزيل قالب التعيينات من ملف الموظف دون حذف التعيينات أو تغيير الإسناد. التحقق بحساب مسجّل غير متاح، ولا نشر.
 - prompt-488: شارة «شراكات مجتمعية»، وأرشفة الوثائق والمتعهدين دون حذف البيانات أو المرفقات؛ التفاصيل والفلاتر والطباعة والتصدير ضمن صلاحيات العرض والتنزيل الحالية. لا نشر.
-- prompt-482: أُضيفت طباعة جميع مباني وأدوار وغرف الفرع دون فلاتر، واستُبدلت المرحلة بقسم التعيين مع اختيار متعدد، وفُصل المسمى الوظيفي عن الإسناد، وأُضيف هاتف ملف الموارد البشرية للمصرّح لهم، وأُخفي الفرع من جدول الكادر والتصدير والتصنيف من ملف الموظف دون حذف بيانات. اجتازت 11 اختبارًا و6 فحوص على الترحيلين ببيانات وصلاحيات اصطناعية محليًا؛ لم يُتحقق من الطباعة أو القائمة بحساب مسجل في المتصفح، ولا نشر.
+- prompt-482: أُضيفت طباعة جميع مباني وأدوار وغرف الفرع دون فلاتر، واستُبدلت المرحلة بقسم التعيين مع اختيار متعدد، وفُصل المسمى الوظيفي عن الإسناد، وأُضيف هاتف ملف الموارد البشرية للمصرّح لهم، وأُخفي الفرع من جدول الكادر والتصدير والتصنيف من ملف الموظف دون حذف بيانات. اجتازت 11 اختبارًا و6 فحوص على ��لترحيلين ببيانات وصلاحيات اصطناعية محليًا؛ لم يُتحقق من الطباعة أو القائمة بحساب مسجل في المتصفح، ولا نشر.
 
 - prompt-489 (Nov 18 2026): org owner always passes _adm_duty_view/_manage/_setup/_setup_view (no principal role needed); duty post kind «الفصل» (classroom) added. Unverified in a signed-in browser.
 
@@ -1387,7 +1387,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - صلاحيات au_view/au_manage/au_control في الشجرة دون منح تلقائي؛ تفويضات au_delegations محددة النطاق والمدة؛ دورة تحقق ← محاكاة ← إرسال ← مراجعة ← اعتماد ← تفعيل؛ خطورة على الخادم؛ إعادة تحقق عند كل تنفيذ.
 - الأدلة: automation-phase6-e2e 82/82؛ automation 30/30، registry 40/40، phase4 105/105، phase4b 67/67، phase5 50/50، admin 51/51، perm-catalog 9/9، perm6 20/20، perm7 20/20؛ اختبارات الواجهة 25/25؛ جولة متصفح بثلاثة أدوار. التقرير: docs/automation-center-phase6.md.
 
-## 2026-11-26 — مركز الأتمتة: تو��عة المنصة التشغيلية — المرحلة A (مراجعة وخطة)
+## 2026-11-26 — مركز الأتمتة: توسعة المنصة التشغيلية — المرحلة A (مراجعة وخطة)
 - الحالة: منفّذ (تحليل فقط) — لا تعديل على المحرك أو المصمم أو قاعدة البيانات أو الوظائف المجدولة؛ لا قواعد مفعّلة؛ لا إرسال.
 - التقارير: docs/automation-platform-expansion.md، docs/automation-data-sources.md، docs/automation-action-registry.md، docs/automation-coverage-matrix.md (مولّدة بقراءة فقط عبر scripts/automation-expansion-matrix.ts).
 - أهم فجوة: السيناريو المالي لكل طالب غير ممكن اليوم (fin.due.overdue مجمّع لكل مدرسة أسبوعيًا). القرارات السبعة بانتظار اعتماد المستخدم قبل المرحلة B.

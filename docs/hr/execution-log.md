@@ -13,7 +13,7 @@ Status ladder (§12.4): مخطط → عقوده جاهزة → قيد التنف
 | P6 | Financial movements, advances | منفذ ومختبر (غير منشور) | سياسات المالك | hr-pay-e2e 74/74 |
 | P7 | Payroll: HR prepares, finance reviews, management approves; posting ≠ payment | منفذ ومختبر (غير منشور)؛ القيد والصرف بانتظار الربط المالي | الربط المالي | hr-pay-e2e 74/74; hrp-journey 22/22 |
 | P8 | Extensions (recruiting, insurance, housing…) | P8.1 التوظيف منفذ ومختبر (غير منشور)؛ الأداء والتأمين والسكن مخططة (مفاتيحها موقوفة) | — | hr-recruit-e2e 35/35; hrr-journey 12/12 |
-| P9 | Reports, cross-role review | مخطط | all | — |
+| P9 | Reports, cross-role review | ��خطط | all | — |
 | P10 | Migration, launch | مخطط | all | — |
 
 ## Entries

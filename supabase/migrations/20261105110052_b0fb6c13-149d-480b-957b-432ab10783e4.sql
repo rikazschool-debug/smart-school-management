@@ -2,7 +2,7 @@
 do $$ declare d text; begin
   d := pg_get_functiondef('public.perm_catalog()'::regprocedure);
   d := replace(d, $q$jsonb_build_object('key','hr_attendance',$q$, $q$jsonb_build_object('key','hr_money','label','القرارات والمستحقات والسلف','parent','hr','actions',jsonb_build_array('view','draft','approve','items','export'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض القرارات والسلف والعهد','draft','إعداد القرارات والسلف','approve','اعتماد القرارات والسلف','items','إدارة بنود الاستحقاق والاستقطاع','export','تصدير التقارير'),'sensitive',true),
+        'labels',jsonb_build_object('view','عرض القرارات والسلف والعهد','draft','إعداد القرارات والسلف','approve','اعتماد القرارات والسلف','items','إدارة بنود الاستحق��ق والاستقطاع','export','تصدير التقارير'),'sensitive',true),
       jsonb_build_object('key','hr_payroll','label','مسير الرواتب','parent','hr','actions',jsonb_build_array('view','prepare','finance_review','approve','post','pay','export'),'scopes',jsonb_build_array('org'),
         'labels',jsonb_build_object('view','عرض المسيرات والقسائم','prepare','إعداد المسير ونشر القسائم (الموارد البشرية)','finance_review','المراجعة المالية','approve','اعتماد الإدارة العامة','post','تأكيد القيد المحاسبي بمرجع','pay','تأكيد الصرف بمرجع','export','تصدير التقارير'),'sensitive',true),
       jsonb_build_object('key','hr_attendance',$q$);
@@ -664,7 +664,7 @@ begin
       perform _notify(l.user_id,_hr_emp_school(l.emp),'hr','قسيمة راتب '||to_char(r.month,'YYYY-MM'),'نُشرت قسيمة راتبك','/app/my-employment?tab=money','hr-slip:'||l.id);
     end loop;
   elsif _action in ('post','pay') then
-    if r.status <> 'approved' then raise exception 'لا يُؤكد القيد أ�� الصرف قبل اعتماد الإدارة العامة'; end if;
+    if r.status <> 'approved' then raise exception 'لا يُؤكد القيد أو الصرف قبل اعتماد الإدارة العامة'; end if;
     if not _hr_py_ok(r.org_id,_action) then raise exception 'غير مصرح'; end if;
     select finance_link into lk from hr_pay_settings where org_id=r.org_id;
     if lk is null then raise exception 'بانتظار إعداد الربط المالي: لا يُؤكد القيد أو الصرف قبل أن يسجل المالك الربط المعتمد'; end if;

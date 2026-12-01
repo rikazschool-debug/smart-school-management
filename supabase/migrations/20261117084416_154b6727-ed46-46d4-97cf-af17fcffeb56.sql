@@ -97,7 +97,7 @@ create or replace function private.sv5_refs(_org uuid) returns jsonb language sq
 
 create or replace function private.sv5_measure_save(_id uuid, _rev int, _p jsonb) returns uuid language plpgsql security definer set search_path=public as $$
 declare m sv5_measures; sch uuid; g grades; secs uuid[]; crs courses; tid uuid; nid uuid; scale numeric; sub uuid; begin
- if _id is not null then m:=private._sv5_get(_id,true); if m.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء وما كتبت�� باقٍ أمامك'; end if;
+ if _id is not null then m:=private._sv5_get(_id,true); if m.rev is distinct from _rev then raise exception 'تغيّرت النسخة؛ لم يُحفظ شيء وما كتبته باقٍ أمامك'; end if;
   if m.origin='system' then raise exception 'بيانات المقياس المرتبط باختبار في النظام تُؤخذ من الاختبار نفسه'; end if; sch:=m.school_id; else sch:=(_p->>'school_id')::uuid; end if;
  select * into g from grades where id=(_p->>'grade_id')::uuid and school_id=sch; if g.id is null then raise exception 'اختر صفًا من الفرع نفسه'; end if;
  secs:=coalesce((select array_agg(x::uuid) from jsonb_array_elements_text(coalesce(_p->'section_ids','[]')) x),'{}');
@@ -156,7 +156,7 @@ declare m sv5_measures; it jsonb; i int:=0; begin m:=private._sv5_get(_measure,t
 -- per-row check, shared by preview and confirm. Identity: national ID and/or C-Smart number; never a name alone.
 create or replace function private._sv5_check(m sv5_measures, _rows jsonb, _replace boolean) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare r jsonb; i int:=0; out jsonb:='[]'; sid uuid; sid2 uuid; st text; sc numeric; err text; warn text; nm text; ids uuid[]:='{}'; dup uuid[]; itm jsonb; k text; v text; x sv5_items; ex sv5_results; begin
- if jsonb_typeof(_rows)<>'array' or jsonb_array_length(_rows)=0 then raise exception 'الملف بلا صفوف'; end if;
+ if jsonb_typeof(_rows)<>'array' or jsonb_array_length(_rows)=0 then raise exception 'الملف بلا ص��وف'; end if;
  if jsonb_array_length(_rows)>2000 then raise exception 'الحد 2000 صف في الاستيراد الواحد'; end if;
  -- first pass: resolve students
  for r in select * from jsonb_array_elements(_rows) loop i:=i+1; sid:=null; sid2:=null;

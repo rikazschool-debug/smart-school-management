@@ -31,7 +31,7 @@ create function public.sf_reprice_apply(_price uuid,_mode text,_students uuid[],
  declare p sf_prices; r record; n integer:=0; begin
  select * into p from sf_prices where id=_price for update;
  perform _sf_guard(p.school_id,'setup');
- if not is_org_owner((select org_id from schools where id=p.school_id)) then raise exception 'تعديل رسوم الطلاب لمدير النظام فقط' using errcode='42501'; end if;
+ if not is_org_owner((select org_id from schools where id=p.school_id)) then raise exception 'تعديل رسوم الطلاب لمدير النظ��م فقط' using errcode='42501'; end if;
  if p.status<>'approved' then raise exception 'اعتمد السعر الجديد أولًا'; end if;
  if length(btrim(coalesce(_reason,'')))<3 then raise exception 'سبب التعديل مطلوب'; end if;
  if _mode not in('unpaid','selected') then raise exception 'خيار غير صالح'; end if;
