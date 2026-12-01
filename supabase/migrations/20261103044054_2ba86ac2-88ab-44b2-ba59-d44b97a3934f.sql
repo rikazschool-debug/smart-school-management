@@ -99,7 +99,7 @@ declare s record; mid uuid; was boolean; org uuid; begin
   update memberships set is_active=false where id=mid;
   update students set user_id=null where id=_student;
   insert into access_audit(org_id, school_id, actor, action, target_user, target_membership, after, reason)
-  values (org, s.school_id, _actor, 'student_password_issued', _uid, mid, jsonb_build_object('student', _student), 'كلمة مرور ��ولية مؤقتة — يلزم تغييرها قبل الوصول');
+  values (org, s.school_id, _actor, 'student_password_issued', _uid, mid, jsonb_build_object('student', _student), 'كلمة مرور أولية مؤقتة — يلزم تغييرها قبل الوصول');
 end $$;
 revoke execute on function public._stage_student_password(uuid,uuid,uuid) from public, anon, authenticated;
 grant execute on function public._stage_student_password(uuid,uuid,uuid) to service_role;
@@ -110,7 +110,7 @@ returns text language plpgsql security definer set search_path=public, auth as $
 declare a account_setup; conf boolean; org uuid; begin
   select * into a from account_setup where user_id=_uid for update;
   if a.user_id is null or a.completed_at is not null then return 'none'; end if;
-  if a.need_password and not _password_changed then raise exception 'يلزم تغيير كلمة المرور أولًا'; end if;
+  if a.need_password and not _password_changed then raise exception 'يلزم تغيير كلمة ال��رور أولًا'; end if;
   if a.need_phone then
     select phone_confirmed_at is not null into conf from auth.users where id=_uid;
     if not coalesce(conf,false) then raise exception 'يلزم تأكيد الجوال برمز واتساب أولًا'; end if;

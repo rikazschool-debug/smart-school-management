@@ -55,7 +55,7 @@ async def main():
             await rev.get_by_role("button", name="شرح القاعدة").click()
             await expect(rev.get_by_text("المصدر:", exact=False)).to_be_visible(timeout=60_000)
             print("check 6 ok: Sanad explains the edited draft")
-            await rev.get_by_role("button", name="تحليل المحاكاة").click()
+            await rev.get_by_role("button", name="تحليل ا��محاكاة").click()
             await expect(rev.get_by_text("المطابقة:", exact=False).or_(rev.get_by_text("رفض المحرك المحاكاة")).first).to_be_visible(timeout=60_000)
             await rev.screenshot(path=str(D / "4_sanad_review.png"))
             print("check 7 ok: Sanad analyses the simulation with recommendations:", (await rev.locator("[aria-live=polite]").last.inner_text())[:200].replace("\n", " | "))

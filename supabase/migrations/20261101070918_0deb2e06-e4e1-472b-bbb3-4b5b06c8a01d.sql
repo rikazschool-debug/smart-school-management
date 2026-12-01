@@ -544,7 +544,7 @@ declare st uuid; sid uuid; h record; pol record; js jsonb; fid uuid := gen_rando
   select * into pol from _file_policy(h.school_id);
   types := coalesce(h.file_types, pol.allowed_types); mx := least(coalesce(h.file_max_bytes, pol.max_bytes), pol.max_bytes);
   if not (_mime = any(types)) then raise exception 'نوع الملف غير مسموح لهذا الواجب'; end if;
-  if _size > mx then raise exception 'حجم الملف يتجاوز الحد المسموح (% ��يغابايت)', round(mx/1048576.0,1); end if;
+  if _size > mx then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', round(mx/1048576.0,1); end if;
   sid := _hw_ensure_submission(_hw, st);
   if (select count(*) from homework_submission_files where submission_id=sid and attempt_no is null) >= 10 then raise exception 'الحد الأقصى 10 ملفات للمحاولة'; end if;
   p := h.school_id || '/' || fid;
@@ -658,7 +658,7 @@ declare s record; h record; g record; sc numeric; begin
   sc := _hw_check_score(h, _score, _criteria);
   select * into g from homework_grades where submission_id=_sub for update;
   if g is not null then
-    if g.rev <> coalesce(_rev, -1) then raise exception 'عُدّل هذا التصحيح في جلسة أخرى؛ أعد تحميل الصفحة'; end if;
+    if g.rev <> coalesce(_rev, -1) then raise exception 'ع��دّل هذا التصحيح في جلسة أخرى؛ أعد تحميل الصفحة'; end if;
     if g.published_at is not null then raise exception 'النتيجة منشورة؛ استخدم «تعديل نتيجة منشورة» مع ذكر السبب'; end if;
     update homework_grades set score=sc, criteria_scores=coalesce(_criteria,'[]'), feedback=nullif(_feedback,''), status=case when _final then 'graded' else 'in_progress' end,
       attempt_no=s.attempt_count, rubric_version=h.version, needs_review=false, graded_by=auth.uid(), graded_at=now(), rev=rev+1 where id=g.id returning rev into g.rev;

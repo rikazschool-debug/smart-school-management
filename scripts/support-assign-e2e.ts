@@ -35,7 +35,7 @@ try {
   const t1 = await open(ta.id, A);
   check("owner creates an internal ticket assigned to a branch A employee", !t1.error && !!t1.data, t1.error);
   const box = await ta.c.rpc("support_list", { _box: "assigned", _school: null, _q: null, _status: null, _priority: null, _category: null, _from: null, _to: null, _limit: 50, _offset: 0, _assignee: null, _dept: null });
-  check("ticket appears in the employee's «المسند�� إليّ»", JSON.stringify(box.data ?? []).includes(t1.data), box.error ?? box.data);
+  check("ticket appears in the employee's «المسندة إليّ»", JSON.stringify(box.data ?? []).includes(t1.data), box.error ?? box.data);
   const n = (await admin.from("notifications").select("id").eq("user_id", ta.id).eq("dedupe_key", `support:${t1.data}:assign:${ta.id}`)).data ?? [];
   check("employee received the assignment alert", n.length === 1, n.length);
   const t2 = await open(tb.id, A);

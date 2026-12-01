@@ -294,7 +294,7 @@ begin
   if c.stage <> 'accepted' then raise exception 'التحويل بعد قبول المرشح للعرض المعتمد فقط'; end if;
   select * into o from hr_rc_offers where candidate_id=_cand and status='accepted' order by version desc limit 1;
   if o.id is null then raise exception 'لا يوجد عرض مقبول'; end if;
-  if (select count(*) from hr_rc_candidates where vacancy_id=v.id and stage='converted') >= v.seats then raise exception 'اكتمل عدد شو��غر هذا الاحتياج'; end if;
+  if (select count(*) from hr_rc_candidates where vacancy_id=v.id and stage='converted') >= v.seats then raise exception 'اكتمل عدد شواغر هذا الاحتياج'; end if;
   if c.national_id is not null then select * into e from hr_employees where org_id=c.org_id and national_id=c.national_id; end if;
   if e.id is not null then
     if coalesce((_p->>'link_existing')::boolean,false) is not true then raise exception 'EXISTS:يوجد ملف موظف بنفس الهوية (%). أكّد الربط به بدل إنشاء ملف مكرر', e.employee_no; end if;
