@@ -37,7 +37,7 @@ async def main():
                 await expect(o.locator("#plan-need")).to_be_visible()
             await o.get_by_role("button", name="حفظ كمسودة").click(); await o.get_by_text("حُفظت المسودة").first.wait_for(timeout=20000); check(f"[{tag}] draft saved mid-way", True)
             await nxt(o); await o.get_by_role("button", name="إضافة هدف").click()
-            await o.get_by_label("نص ا��هدف 1").fill("يجمع الطالب كسرين مختلفي المقام"); await o.locator("#g0-target").fill("4 من 5"); await o.locator("#g0-mastery").fill("4 من 5 مرتين")
+            await o.get_by_label("نص الهدف 1").fill("يجمع الطالب كسرين مختلفي المقام"); await o.locator("#g0-target").fill("4 من 5"); await o.locator("#g0-mastery").fill("4 من 5 مرتين")
             await o.locator("#g0-activity").fill("تدريب موجه"); await o.locator("#g0-verify").fill("اختبار قصير"); await o.screenshot(path=SH + f"step3_{tag}.png")
             await nxt(o); await nxt(o)
             x = await o.locator("body").inner_text(); check(f"[{tag}] review shows complete plan", "جاهزة للتنفيذ" in x and "1 صحيحة من 5" in x, x[:500]); await o.screenshot(path=SH + f"step5_{tag}.png")

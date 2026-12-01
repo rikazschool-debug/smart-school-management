@@ -57,7 +57,7 @@ async def main():
         await tp.get_by_role("button", name="الردود المحفوظة").click(); await tp.wait_for_timeout(500)
         check("pressing the button again closes the list", await tp.get_by_role("listbox", name="الردود المحفوظة").count() == 0)
         # real recording with the fake microphone
-        await tp.get_by_role("button", name="تس��يل رسالة صوتية").click(); await tp.wait_for_timeout(3500)
+        await tp.get_by_role("button", name="تسجيل رسالة صوتية").click(); await tp.wait_for_timeout(3500)
         await tp.get_by_role("button", name="إيقاف التسجيل").click(); await tp.wait_for_timeout(1500)
         await tp.screenshot(path=S + "2-teacher-voice-preview.png")
         has_prev = await tp.get_by_role("button", name="تشغيل الرسالة الصوتية").count() >= 1

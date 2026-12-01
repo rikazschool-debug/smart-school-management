@@ -30,7 +30,7 @@ type Preview = { ok: boolean; error?: string; days?: number; balance: number; pe
 
 export const LV_STATUS: Record<string, string> = {
   pending_manager: "بانتظار المدير المباشر", pending_hr: "بانتظار الموارد البشرية", returned: "أُعيد للتعديل", rejected: "مرفوض",
-  approved: "معتمدة", cancelled: "ملغاة", superseded: "عُدّلت بطلب لاحق",
+  approved: "معتمدة", cancelled: "ملغا��", superseded: "عُدّلت بطلب لاحق",
 };
 export const WEEKDAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
 const EVENT: Record<string, string> = {

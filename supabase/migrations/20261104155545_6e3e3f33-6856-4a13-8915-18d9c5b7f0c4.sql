@@ -324,7 +324,7 @@ begin
   for i in select * from jsonb_array_elements(_items) loop
     if coalesce(i->>'code','')='' or coalesce(trim(i->>'text'),'')='' then raise exception 'لكل بند رمز ونص'; end if;
     if i->>'code' = any(codes) then raise exception 'رمز بند مكرر'; end if; codes := codes || (i->>'code');
-    if i ? 'weight' and (i->>'weight')::numeric <= 0 then raise exception 'الوزن ي��ب أن يكون موجبًا'; end if;
+    if i ? 'weight' and (i->>'weight')::numeric <= 0 then raise exception 'الوزن يجب أن يكون موجبًا'; end if;
   end loop;
   select id into _id from ev_forms where org_id=_org and kind=_kind and role_key=_role and status='draft';
   if _id is null then

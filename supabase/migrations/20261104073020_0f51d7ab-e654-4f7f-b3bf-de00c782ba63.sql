@@ -108,7 +108,7 @@ end $$;
 -- templates
 insert into perm_roles(key, name, description) values
  ('admissions_officer','مسؤول القبول والتسجيل','يستلم طلبات القبول في فروعه ويسجل التواصل والمتابعة ويحدّث الحالة'),
- ('admissions_follow','موظف متابعة القبول','يتابع الطلبات المسندة إليه ويسجل التواصل')
+ ('admissions_follow','موظف متابعة القبول','يتابع الطلبات المسندة إليه ويسجل ال��واصل')
 on conflict do nothing;
 insert into perm_role_grants(role_id, section, action, scope)
 select r.id, 'admissions', a, 'branch' from perm_roles r, unnest(array['view','view_branch','create','edit','contact']) a where r.key='admissions_officer' and r.org_id is null

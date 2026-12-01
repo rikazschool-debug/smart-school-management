@@ -55,7 +55,7 @@ async def main():
         # picked people across branches
         await o.goto(B + "/app/hub"); await o.wait_for_timeout(3000)
         await o.get_by_role("button", name="إشعار جديد").click()
-        await o.get_by_label("العنوان").fill("تنبيه للمعلمين المحددين"); await o.get_by_label("النص").fill("نرجو مراجعة الجدول")
+        await o.get_by_label("العنوان").fill("تنبيه للمعلمين المحدد��ن"); await o.get_by_label("النص").fill("نرجو مراجعة الجدول")
         await o.get_by_label("جميع الفروع المتاحة").check(); await o.get_by_label("المعلمون").check(); await o.get_by_label("أشخاص محددون").check()
         await o.get_by_label("بحث بالاسم").fill("هند"); await o.wait_for_timeout(2500)
         await o.get_by_role("button").filter(has_text="هند معلمة").first.click()
