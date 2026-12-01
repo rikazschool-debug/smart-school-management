@@ -96,7 +96,7 @@ begin
   end if;
   select * into u from hr_hs_units where id=_id and property_id=_property for update; if not found then raise exception 'غير موجود'; end if;
   select count(*) into occ from hr_hs_stays where unit_id=_id and end_date is null;
-  if cap < occ then raise exception 'السعة أقل من عدد الساكن��ن الحاليين (%)', occ; end if;
+  if cap < occ then raise exception 'السعة أقل من عدد الساكنين الحاليين (%)', occ; end if;
   if coalesce((_p->>'active')::boolean,true)=false and occ>0 then raise exception 'لا تُعطّل وحدة فيها ساكنون'; end if;
   update hr_hs_units set label=btrim(_p->>'label'), capacity=cap, active=coalesce((_p->>'active')::boolean,active) where id=_id;
   perform _hr_log(pr.org_id,'hs_unit',_id,'update',to_jsonb(u),_p,null); return _id;

@@ -61,7 +61,7 @@ async function main() {
   await admin.from("teacher_assignments").insert({ school_id: S, course_id: course.id, teacher_id: te1.id, start_date: "2026-08-20", status: "approved" });
   for (const [u, role] of [[t1, "teacher"], [t2, "teacher"], [s1, "student"], [s2, "student"], [s3, "student"], [g1, "guardian"], [g2, "guardian"]] as const)
     await admin.from("memberships").insert({ user_id: u.id, org_id: org, school_id: S, role });
-  const P = (extra: any = {}) => ({ kind: "student_plan", title: "خط�� علاجية — علوم", description: "", category: "skills", status: "draft", student_id: st[0].id, course_id: course.id, goals: [], plan: {}, ...extra });
+  const P = (extra: any = {}) => ({ kind: "student_plan", title: "خطة علاجية — علوم", description: "", category: "skills", status: "draft", student_id: st[0].id, course_id: course.id, goals: [], plan: {}, ...extra });
   const pool = must(await t1.c.rpc("edu_pool", { _school: S, _kind: "student_plan", _q: "" }), "pool") as any[];
   check("teacher pool lists only own-section students with C-Smart, stage, grade, section", pool.length === 2 && pool.every((p) => p.csmart && p.stage === "المتوسطة" && p.grade === "ثاني" && p.section === "أ"), pool);
   const byNo = must(await t1.c.rpc("edu_pool", { _school: S, _kind: "student_plan", _q: `CS${run}1` }), "pool no") as any[];

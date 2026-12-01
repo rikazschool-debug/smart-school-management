@@ -249,7 +249,7 @@ declare c record; m record; begin
   if c is null then return 'المحادثة غير موجودة'; end if;
   select * into m from conversation_members where conversation_id=_conv and user_id=auth.uid() and left_at is null;
   if m is null or not conv_access_ok(_conv) then return 'لست عضوًا في هذه المحادثة'; end if;
-  if c.status='archived' then return 'المحادثة مؤرشفة؛ الإرسال متوقف'; end if;
+  if c.status='archived' then return 'المحادثة مؤرشف��؛ الإرسال متوقف'; end if;
   if c.expires_at is not null and c.expires_at < current_date then return 'انتهت مدة هذه المجموعة'; end if;
   if c.kind='group' and c.post_policy='moderators' and m.role not in ('owner','moderator') then return 'النشر في هذه المجموعة للمشرفين فقط'; end if;
   if c.kind='family' and not _family_ok(c.student_id, c.guardian_id, c.staff_user_id, c.staff_kind) then return 'انتهت العلاقة التعليمية أو الأسرية التي قامت عليها المحادثة؛ متاحة للقراءة فقط'; end if;
@@ -331,7 +331,7 @@ declare c record; ex record; blk text; r record; nseq bigint; mid uuid := gen_ra
   if (select count(*) from messages m where m.sender_id=auth.uid() and m.created_at > now()-interval '1 minute') >= 20 then raise exception 'أرسلت رسائل كثيرة في وقت قصير، انتظر قليلًا'; end if;
   if _reply_to is not null then
     select * into r from messages m where m.id=_reply_to;
-    if r is null or r.conversation_id<>_conv or r.deleted_at is not null or not can_read_conv_at(_conv, r.created_at) then raise exception 'لا ��مك�� الرد على هذه الرسالة'; end if;
+    if r is null or r.conversation_id<>_conv or r.deleted_at is not null or not can_read_conv_at(_conv, r.created_at) then raise exception 'لا يمكن الرد على هذه الرسالة'; end if;
   end if;
   foreach f in array coalesce(_files,'{}') loop
     if not exists(select 1 from files x where x.id=f and x.source_type='message_pending' and x.source_id=_conv and x.uploaded_by=auth.uid()) then raise exception 'مرفق غير صالح لهذه المحادثة'; end if;

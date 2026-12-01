@@ -33,7 +33,7 @@ async def main():
                 await o.get_by_role("button", name="التقارير", exact=True).click(); await expect(o.get_by_role("heading", name="الحالات", exact=False).first).to_be_visible(timeout=20000)
                 async with o.expect_download() as dl: await o.get_by_role("button", name="Excel").first.click()
                 check(f"{tag}: operational export downloads", (await dl.value).suggested_filename.endswith(".xlsx"))
-                await o.get_by_text("سجل التصدير").click(); await expect(o.get_by_text("التشغيلي · XLSX").first).to_be_visible(timeout=20000); check(f"{tag}: export logged", True)
+                await o.get_by_text("سجل ��لتصدير").click(); await expect(o.get_by_text("التشغيلي · XLSX").first).to_be_visible(timeout=20000); check(f"{tag}: export logged", True)
                 await o.get_by_role("tab", name="تقرير إحصائي").click(); await expect(o.get_by_text("مستفيدو البرامج")).to_be_visible(timeout=20000); check(f"{tag}: statistical report shows indicators", True)
                 await o.screenshot(path=SH + f"reports_{tag}.png")
                 await o.get_by_role("button", name="الحالات ودراسة الحالة").click(); await o.get_by_role("button", name="سارة المحالة").first.click(); await o.get_by_role("button", name="سجل الإجراءات").click()

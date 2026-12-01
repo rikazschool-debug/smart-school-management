@@ -41,7 +41,7 @@ async def main():
             check(f"[{tag}] finance: bank + payment link + payment-not-confirmed note", "بنك تجربة" in t and "سداد الرسوم" in t and "لا يعني اكتمال الدفع" in t, t[:600])
             await go(g, "/app"); await g.get_by_role("link", name="سلمى الأسرة").first.click(); await g.wait_for_timeout(3500)
             await g.get_by_role("tab", name="البيانات المالية").click(); await g.wait_for_timeout(800); t = await text(g)
-            check(f"[{tag}] second child (other school): awaiting financial link, no other branch's bank", "بانتظار الربط المالي" in t and "بنك تجربة" not in t and "مدرسة ا��أس��ة الثانية" in t, t[:600])
+            check(f"[{tag}] second child (other school): awaiting financial link, no other branch's bank", "بانتظار الربط المالي" in t and "بنك تجربة" not in t and "مدرسة الأسرة الثانية" in t, t[:600])
             t = await go(g, "/app/child/00000000-0000-0000-0000-000000000001")
             check(f"[{tag}] foreign student link refused", "لا يمكنك فتح هذا الملف" in t, t[:300])
             check(f"[{tag}] guardian no page errors", not g.errs, g.errs)

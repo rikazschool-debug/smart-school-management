@@ -215,7 +215,7 @@
 | تسجيل مخالفة سلوكية (`beh.violation.recorded`) | edu_records يُشعر المرشد |
 | تسجيل غياب طالب (`att.student.absent`) | att_tick + إشعار الأسرة القائم |
 | إنشاء طلب استئذان (`gate.exit.requested`) | قائم في البوابة |
-| اعتماد أ�� رفض إجازة (`hr.leave.decided`) | إشعار قائم |
+| اعتماد أو رفض إجازة (`hr.leave.decided`) | إشعار قائم |
 | عدم تنفيذ واجب (`edu.homework.missed`) | hw_tick |
 | نشر واجب أو اختبار (`edu.homework.published`) | hw_tick يُشعر الطلاب |
 | طلب زيارة ولي أمر (`gv.visit.requested`) | قائم |

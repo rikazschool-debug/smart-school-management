@@ -743,7 +743,7 @@ declare uid uuid := auth.uid(); lk text; sc uuid[]; q text := nullif(btrim(coale
     union all (select x.id::text, coalesce(x.display_name,x.full_name), sch.name from students x join schools sch on sch.id=x.school_id
                where lk='students' and x.school_id = any(sc) and (x.full_name ilike pat or x.display_name ilike pat) limit 50)
     union all (select distinct d.kind, d.kind, null from org_docs d where lk='org_doc_kinds' and d.org_id=_org and d.archived_at is null and d.kind is not null and (d.school_id is null or d.school_id = any(sc)))
-    union all (select d.id::text, d.name, coalesce(sch.name,'��لإدارة المركزية') from org_docs d left join schools sch on sch.id=d.school_id
+    union all (select d.id::text, d.name, coalesce(sch.name,'الإدارة المركزية') from org_docs d left join schools sch on sch.id=d.school_id
                where lk='org_docs' and d.org_id=_org and d.archived_at is null and (d.school_id is null or d.school_id = any(sc)))
     union all (select t.id::text, t.name, null from hr_doc_types t where lk='hr_doc_types' and t.org_id=_org and t.is_active and not t.confidential)
     union all (select c.id::text, c.name, null from hr_job_categories c where lk='hr_categories' and c.org_id=_org and c.is_active)

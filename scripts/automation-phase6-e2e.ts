@@ -133,7 +133,7 @@ try {
 
   // ---------- 6. medium risk needs review; reject/return need reasons ----------
   await grant(prA, ["au_manage.clone"]);
-  const r2 = await prA.c.rpc("au_rule_save", { _org: org, _id: null, _name: "قاعدة مت��سطة", _event: "adm.task.overdue", _schools: [A], _def: notify(["assigner"]) });
+  const r2 = await prA.c.rpc("au_rule_save", { _org: org, _id: null, _name: "قاعدة متوسطة", _event: "adm.task.overdue", _schools: [A], _def: notify(["assigner"]) });
   await admin.from("au_delegations").update({ actions: null }).eq("id", dA.data);
   const R2 = r2.data as string;
   await prA.c.rpc("au_rule_save", { _org: org, _id: R2, _name: "قاعدة متوسطة", _event: "adm.task.overdue", _schools: [A], _def: { schedule: { type: "condition", quiet: false }, steps: [{ type: "task", title: "متابعة التكليف", assignee: "assignee", due_in_days: 2 }] } });

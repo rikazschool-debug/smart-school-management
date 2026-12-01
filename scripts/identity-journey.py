@@ -57,7 +57,7 @@ async def main():
         check("10 owner pages without script errors", not o.errs, o.errs)
         v = await login(br, "vice", 390, 844)
         await v.goto(B + "/app/teachers"); await v.wait_for_timeout(4500)
-        check("11 unauthorized (phone): no IDs, no ID button", await v.get_by_text(F["nidB"]).count() == 0 and await v.get_by_role("button", name="الهوية").count() == 0)
+        check("11 unauthorized (phone): no IDs, no ID button", await v.get_by_text(F["nidB"]).count() == 0 and await v.get_by_role("button", name="الهو��ة").count() == 0)
         await v.screenshot(path=SH + "11_vice_phone.png")
         h = await login(br, "hrv", 390, 844)
         await h.goto(B + "/app/teachers"); await h.wait_for_timeout(4500)

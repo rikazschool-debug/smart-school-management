@@ -8,7 +8,7 @@ export function BranchHome({ name }: { name: string }) {
     <PageHeader title="إدارة الفرع" desc={`${name} — فرع غير تعليمي، القسم المتاح حاليًا: الوثائق والمستندات`} />
     <Link to="/app/org-docs" search={{ tab: "docs" }} className="flex max-w-sm items-center gap-3 rounded-2xl border bg-card p-5 transition-colors hover:border-primary">
       <FileText className="size-8 shrink-0 text-primary" />
-      <div className="min-w-0"><div className="font-bold">الوثائق والمستندات</div><div className="text-sm text-muted-foreground">وثائق ال��رع وعقوده</div></div>
+      <div className="min-w-0"><div className="font-bold">الوثائق والمستندات</div><div className="text-sm text-muted-foreground">وثائق الفرع وعقوده</div></div>
     </Link>
   </>;
 }

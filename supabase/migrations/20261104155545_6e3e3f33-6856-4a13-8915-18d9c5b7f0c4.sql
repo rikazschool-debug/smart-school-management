@@ -215,7 +215,7 @@ begin
     if not k = any(_cv_codes()) then raise exception 'بند غير معروف'; end if;
     s := (_scores->>k)::int; if s < 1 or s > 5 then raise exception 'الدرجة من 1 إلى 5'; end if;
   end loop;
-  if _submit and (select count(*) from jsonb_object_keys(coalesce(_scores,'{}'))) < 24 then raise exception 'أكمل تقييم جميع البنود قبل الإرس��ل'; end if;
+  if _submit and (select count(*) from jsonb_object_keys(coalesce(_scores,'{}'))) < 24 then raise exception 'أكمل تقييم جميع البنود قبل الإرسال'; end if;
   if _id is null then
     insert into cv_visits(school_id,teacher_id,visit_date,lesson,scores,notes,summary,status)
       values(_school,_teacher,_date,_lesson,coalesce(_scores,'{}'),coalesce(_notes,'{}'),_summary, case when _submit then 'submitted' else 'draft' end) returning * into v;
