@@ -273,7 +273,7 @@ begin
       if x->>'key'='invoice_date' and e.invoice_date is null then raise exception 'الحقل «%» مطلوب', x->>'label'; end if;
       if x->>'key'='invoice_no' and e.invoice_no is null then raise exception 'الحقل «%» مطلوب', x->>'label'; end if;
       if x->>'key'='category' and e.category_id is null then raise exception 'الحقل «%» مطلوب', x->>'label'; end if;
-      if x->>'key'='notes' and e.notes is null then raise exception 'الح��ل «%» مطلوب', x->>'label'; end if;
+      if x->>'key'='notes' and e.notes is null then raise exception 'الحقل «%» مطلوب', x->>'label'; end if;
     end if;
   end loop;
   select * into pr from pc_requests where id=e.purchase_request_id;

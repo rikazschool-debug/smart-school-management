@@ -50,7 +50,7 @@ async function main() {
     const b = await u.c.rpc("accept_my_invitations"); if (b.error) throw b.error;
   }
   const ins = async (tb: string, v: any) => { const r = await admin.from(tb).insert({ school_id: S, ...v }).select().single(); if (r.error) throw new Error(tb + ": " + r.error.message); return r.data as any; };
-  const st = await ins("students", { full_name: "طالب الإشارات" });
+  const st = await ins("students", { full_name: "طالب الإشارا��" });
   const gd = await ins("guardians", { full_name: "ولي", user_id: g.id });
   const base = Number((await admin.from("live_signals").select("id").order("id", { ascending: false }).limit(1)).data?.[0]?.id ?? 0);
 

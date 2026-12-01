@@ -25,7 +25,7 @@ export const ar: Dict = {
   "header.accountMenu": "قائمة الحساب",
   "header.profile": "الملف الشخصي",
   "header.myEmployment": "ملفي الوظيفي",
-  "header.signOut": "تسجيل ال��روج",
+  "header.signOut": "تسجيل الخروج",
 
   "notFound.title": "الصفحة غير موجودة",
   "notFound.desc": "الصفحة التي تبحث عنها غير موجودة أو نُقلت.",

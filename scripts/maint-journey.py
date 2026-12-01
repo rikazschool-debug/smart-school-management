@@ -51,7 +51,7 @@ async def main(kind,path):
     await p.screenshot(path=f"/tmp/browser/{kind}1.png")
     ok(f"{kind}: requester created request", "العنوان مطلوب" not in await status(p) and "إرسال الطلب" not in await status(p))
     fol="متابعة صيانة المدارس" if kind=="school" else "متابعة صيانة الباصات"
-    mgr="مدير ��يانة المدارس" if kind=="school" else "مدير صيانة الباصات"
+    mgr="مدير صيانة المدارس" if kind=="school" else "مدير صيانة الباصات"
     c2,f2=await login(b,fol); await openreq(f2,path)
     await f2.screenshot(path=f"/tmp/browser/{kind}_fol.png")
     ok(f"{kind}: auto-assigned to manager, follow-up sees it", mgr in await status(f2))

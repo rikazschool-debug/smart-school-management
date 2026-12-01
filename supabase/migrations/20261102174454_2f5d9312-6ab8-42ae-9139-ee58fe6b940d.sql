@@ -126,7 +126,7 @@ declare m adm_meetings; mem uuid[]; old uuid[]; nid uuid; p uuid; ts timestamptz
   if sc = 'org' and not is_org_owner(org) then raise exception 'الاجتماع بين الفروع لمالك المؤسسة فقط'; end if;
   md := coalesce(_d->>'mode', m.mode, 'in_person');
   if md not in ('in_person','virtual') then raise exception 'نوع اجتماع غير صالح'; end if;
-  if coalesce(btrim(_d->>'title'),'') = '' then raise exception '��كتب عنوان الاجتماع'; end if;
+  if coalesce(btrim(_d->>'title'),'') = '' then raise exception 'اكتب عنوان الاجتماع'; end if;
   ts := (_d->>'starts_at')::timestamptz; if ts is null then raise exception 'حدد موعد الاجتماع'; end if;
   dur := coalesce((_d->>'duration_min')::int, 60);
   if _d ? 'ends_at' and nullif(_d->>'ends_at','') is not null then

@@ -33,7 +33,7 @@ export const shellEn: Dict = {
   "الملخص": "Summary", "تذاكري": "My tickets", "المسندة إليّ": "Assigned to me", "أتابعها": "Following", "طلبات الإفادة": "Info requests", "التذاكر": "Tickets", "واتساب": "WhatsApp", "الإعدادات والتصنيفات": "Settings & categories",
   // sub menus
   "طلبات الاحتياج": "Needs requests", "العهد": "Custodies", "تسجيل المشتريات": "Record purchases", "الفواتير المسجلة": "Recorded invoices", "الطلبات": "Requests", "الأرشيف": "Archive",
-  "طلبات القبول": "Applications", "الإعدادات والربط (WordPress)": "Settings & WordPress link", "ت��وي�� الأنشطة": "Activities calendar", "الفعاليات العامة": "Public events", "الرحلات المدرسية": "School trips",
+  "طلبات القبول": "Applications", "الإعدادات والربط (WordPress)": "Settings & WordPress link", "تقويم الأنشطة": "Activities calendar", "الفعاليات العامة": "Public events", "الرحلات المدرسية": "School trips",
   "الدورات": "Courses", "طلبات المشاركة": "Participation requests", "إعدادات النماذج": "Form settings", "الملخص والمؤشرات": "Summary & indicators", "تقييمات أولياء الأمور": "Guardian ratings",
   "التقييم الشهري": "Monthly evaluation", "النماذج والإعدادات": "Forms & settings", "المجتمع المهني": "Professional community", "المكتبة الرقمية": "Digital library",
   // comm
@@ -140,7 +140,7 @@ export const shellEn: Dict = {
   "لا تملك صلاحية فتح هذا الملف أو لم يعد متاحًا": "You do not have permission to open this file or it is no longer available", "تعذر رفع الملف؛ لم يُحفظ. أعد المحاولة.": "Could not upload the file; it was not saved. Try again.",
   "تواصل أسرة": "Family contact", "محادثة داخلية": "Internal chat", "مجموعة": "Group", "محادثة طالب": "Student chat", "لجنة": "Committee", "فريق عمل": "Work team", "مجموعة مخصصة": "Custom group",
   "مجموعة فصل (قديمة)": "Class group (legacy)", "مجموعة الشعبة": "Section group", "مجموعة مادة (مؤرشفة)": "Subject group (archived)", "عادي": "Normal", "مهم": "Important", "عاجل": "Urgent",
-  "هـ": "AH", "م": "CE",
+  "��ـ": "AH", "م": "CE",
   "يناير": "January", "فبراير": "February", "مارس": "March", "أبريل": "April", "مايو": "May", "يونيو": "June", "يوليو": "July", "أغسطس": "August", "سبتمبر": "September", "أكتوبر": "October", "نوفمبر": "November", "ديسمبر": "December",
   "الكادر التعليمي والإداري ": "Teaching & admin staff", "الرقم الوظيفي": "Employee no.", "الاسم": "Name", "الهوية": "National ID", "رقم الجوال": "Mobile", "المسمى الوظيفي ": "Job title", "الإسناد": "Assignment",
   "بحث في الكادر": "Search staff", "إجراءات المحددين": "Actions for selected", "لا يوجد موظفون مكلّفون بهذه المدرسة في الموارد البشرية": "No HR employees are assigned to this school", "تحديد الكادر المعروض": "Select shown staff",

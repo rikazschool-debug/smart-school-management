@@ -51,7 +51,7 @@ async def main():
         await r.fill("#o-s", "2027-01-10"); await r.fill("#o-b", "7000")
         await r.get_by_role("button", name="حفظ العرض").click(); await r.wait_for_timeout(3000)
         t = await panel.inner_text()
-        check("7 interview + offer v1 saved, waiting for another approver", "التمكن العلمي: 3/5" in t and "الإصدار 1" in t and "مسودة بانتظار الاعتماد" in t and await panel.get_by_role("button", name="اعتماد العرض").count() == 0, t[:800])
+        check("7 interview + offer v1 saved, waiting for another approver", "التمكن العلمي: 3/5" in t and "الإصدار 1" in t and "مسودة بانتظار الاعتماد" in t and await panel.get_by_role("button", name="اعتم��د العرض").count() == 0, t[:800])
         await a.reload(); await a.wait_for_timeout(3500)
         await a.get_by_role("button").filter(has_text="معلمة علوم —").click(); await a.wait_for_timeout(2500)
         await a.get_by_role("button").filter(has_text="سارة المرشحة").click(); await a.wait_for_timeout(2500)

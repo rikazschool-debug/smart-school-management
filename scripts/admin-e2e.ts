@@ -120,7 +120,7 @@ try {
   check("T11 needs-confirmation task waits for assigner", (await admin.from("adm_tasks").select("status").eq("id", T).single()).data!.status === "awaiting_confirmation");
   const selfConfirm = await t1.c.rpc("adm_task_review", { _id: T, _action: "confirm", _reason: null, _rev: c1 });
   check("T12 assignee cannot confirm own task", !!selfConfirm.error);
-  const rt = (await vp.c.rpc("adm_task_review", { _id: T, _action: "return", _reason: "ينقص جدول الأعد��د", _rev: c1 })).data as number;
+  const rt = (await vp.c.rpc("adm_task_review", { _id: T, _action: "return", _reason: "ينقص جدول الأعداد", _rev: c1 })).data as number;
   const c2 = (await t1.c.rpc("adm_task_complete", { _id: T, _note: "أضفت الجدول", _rev: rt })).data as number;
   const cf = await vp.c.rpc("adm_task_review", { _id: T, _action: "confirm", _reason: null, _rev: c2 });
   check("T13 return → complete → confirm = done", !cf.error && (await admin.from("adm_tasks").select("status").eq("id", T).single()).data!.status === "done");

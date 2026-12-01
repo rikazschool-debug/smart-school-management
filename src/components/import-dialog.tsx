@@ -123,7 +123,7 @@ export function ImportButton({ kind, schoolId }: { kind: ImportKind; schoolId: s
       const { rows: raw, formulas } = readSheet(await f.arrayBuffer());
       if (formulas.length) throw new Error(`الملف يحتوي صيغًا؛ استبدلها بقيم ثابتة ثم أعد الرفع: ${formulas.slice(0, 5).join(" · ")}${formulas.length > 5 ? ` (+${formulas.length - 5})` : ""}`);
       const missing = s.cols.filter((c) => c.required && !(raw[0] && c.h in raw[0])).map((c) => c.h);
-      if (!raw.length) throw new Error("الملف ��ا يحتوي صفوف بيانات");
+      if (!raw.length) throw new Error("الملف لا يحتوي صفوف بيانات");
       if (missing.length) throw new Error(`أعمدة مطلوبة مفقودة: ${missing.join("، ")} — استخدم القالب`);
       if (raw.length > 1000) throw new Error("الحد الأقصى 1000 صف في الدفعة");
       const [ex, secs, deps] = await Promise.all([
