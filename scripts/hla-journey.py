@@ -66,7 +66,7 @@ async def main():
         await card.get_by_role("button", name="تسليم لموظف").click(); await m.wait_for_timeout(2000)
         await card.get_by_label("الموظف المستلم").select_option(label="موظفة الحضور (EMP1)")
         await card.get_by_label("حالة الصنف").fill("جديد")
-        await card.get_by_role("button", name="تأكيد").click(); await m.wait_for_timeout(2500)
+        await card.get_by_role("button", name="تأ��يد").click(); await m.wait_for_timeout(2500)
         check("9 handed: waiting for acknowledgement", "بانتظار إقراره" in await card.inner_text() and await card.get_by_role("button", name="تسليم لموظف").count() == 0)
         await e.goto(B + "/app/my-employment"); await e.wait_for_timeout(3500)
         check("10 employee sees own item", "حاسب محمول تجريبي" in await e.locator("main").inner_text())

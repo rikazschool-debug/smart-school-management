@@ -328,7 +328,7 @@ end $$;
 create or replace function public.evt_item_tpl_update(_item uuid, _rev integer, _which text) returns jsonb language plpgsql security definer set search_path to 'public' as $$
 declare i evt_items; eff jsonb; f evt_forms; begin
   select * into i from evt_items where id=_item for update;
-  if i.id is null or not _evt_ok(_item, case when _which='apply' then 'forms' else 'edit' end) then raise exception 'ليست لديك صلاحية تحديث النموذج' using errcode='42501'; end if;
+  if i.id is null or not _evt_ok(_item, case when _which='apply' then 'forms' else 'edit' end) then raise exception 'ليست ��دي�� صلاحية تحديث النموذج' using errcode='42501'; end if;
   if i.rev <> _rev then raise exception 'تغيّرت الفعالية من شخص آخر؛ حدّث الصفحة'; end if;
   if i.status in ('cancelled','archived','completed') then raise exception 'لا يمكن تحديث نموذج عنصر منتهٍ'; end if;
   if _which='apply' then

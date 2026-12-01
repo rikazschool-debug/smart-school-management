@@ -36,7 +36,7 @@ BEGIN
  IF length(trim(coalesce(_p->>'title','')))<3 THEN RAISE EXCEPTION 'اكتب العنوان'; END IF;
  IF jsonb_typeof(coalesce(_p->'members','[]'))<>'array' OR jsonb_array_length(coalesce(_p->'members','[]'))=0 THEN RAISE EXCEPTION 'أضف طالبًا واحدًا على الأقل'; END IF;
  IF EXISTS(SELECT 1 FROM jsonb_array_elements(_p->'members') x WHERE NOT EXISTS(SELECT 1 FROM students s WHERE s.id=(x->>'student_id')::uuid AND s.school_id=_school)) THEN RAISE EXCEPTION 'طالب خارج المدرسة'; END IF;
- IF k IN ('participation','achievement') AND (coalesce(trim(_p->>'event_name'),'')='' OR coalesce(trim(_p->>'organizer'),'')='' OR ed IS NULL) THEN RAISE EXCEPTION 'أكمل اسم الفعالية والجهة والتاريخ'; END IF;
+ IF k IN ('participation','achievement') AND (coalesce(trim(_p->>'event_name'),'')='' OR coalesce(trim(_p->>'organizer'),'')='' OR ed IS NULL) THEN RAISE EXCEPTION 'أكمل اسم الفعالية والجهة وا��تاريخ'; END IF;
  IF ed IS NOT NULL AND ed>school_today() AND k='achievement' THEN RAISE EXCEPTION 'تاريخ الإنجاز بعد اليوم'; END IF;
  IF k='achievement' AND (coalesce(_p->>'level','') NOT IN ('school','district','region','national','international') OR coalesce(trim(_p->>'result'),'')='') THEN RAISE EXCEPTION 'حدّد مستوى الإنجاز ونتيجته'; END IF;
  IF pid IS NOT NULL AND NOT EXISTS(SELECT 1 FROM gt_programs WHERE id=pid AND school_id=_school) THEN RAISE EXCEPTION 'برنامج غير صالح'; END IF;

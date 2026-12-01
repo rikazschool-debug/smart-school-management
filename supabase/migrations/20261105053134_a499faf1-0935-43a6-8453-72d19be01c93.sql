@@ -454,7 +454,7 @@ create or replace function public.hr_leave_preview(_org uuid, _type uuid, _from 
 declare emp uuid := _hr_me_emp(_org); c jsonb; y int;
 begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
-  if emp is null or not _hr_lv_self(emp) then raise exception 'لا يوجد ملف وظيفي نشط لك'; end if;
+  if emp is null or not _hr_lv_self(emp) then raise exception 'لا ��وجد ملف وظيفي نشط لك'; end if;
   y := extract(year from coalesce(_from,_hr_today()))::int;
   begin c := _hr_lv_check(emp,_type,_from,_to,null,null,false);
   exception when others then return jsonb_build_object('ok',false,'error',sqlerrm,'balance',_hr_lv_balance(emp,_type,y),'pending',_hr_lv_pending(emp,_type,y,null)); end;

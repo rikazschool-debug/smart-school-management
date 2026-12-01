@@ -160,7 +160,7 @@ declare org uuid; begin
  end if;
   if _purpose = 'facility_resp' then
     org := school_org(_school);
-    if org is null or not (private._fm_ok(org, _school, 'create') or private._fm_ok(org, _school, 'edit')) then raise exception 'اختيار المسؤول لمن يدير الخريطة المدرسية' using errcode='42501'; end if;
+    if org is null or not (private._fm_ok(org, _school, 'create') or private._fm_ok(org, _school, 'edit')) then raise exception 'اختيار المسؤول لمن ي��ير الخريطة المدرسية' using errcode='42501'; end if;
     return query select m.user_id, m.school_id, m.role::text from memberships m
       where m.is_active and not coalesce(m.branch_suspended,false) and m.school_id=_school and m.role not in ('student','guardian');
     return;

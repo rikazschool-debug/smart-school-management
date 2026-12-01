@@ -45,7 +45,7 @@ BEGIN
  ELSE
   SELECT * INTO r FROM gt_programs WHERE id=_id FOR UPDATE;
   IF NOT FOUND OR r.school_id<>_school THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
-  IF r.rev<>_rev THEN RAISE EXCEPTION 'عدّل شخص آخر هذا البرنامج، حدّث الصفحة ثم أعد المحاولة'; END IF;
+  IF r.rev<>_rev THEN RAISE EXCEPTION '��دّ�� شخص آخر هذا البرنامج، حدّث الصفحة ثم أعد المحاولة'; END IF;
   IF r.status IN ('closed','cancelled') THEN RAISE EXCEPTION 'البرنامج مغلق'; END IF;
   IF seats IS NOT NULL AND seats<(SELECT count(*) FROM gt_participants WHERE program_id=_id AND reg_status='registered') THEN RAISE EXCEPTION 'المقاعد أقل من عدد المسجلين'; END IF;
   IF coalesce((_p->>'needs_consent')::boolean,false) AND NOT r.needs_consent AND EXISTS(SELECT 1 FROM gt_participants WHERE program_id=_id AND reg_status='registered') THEN RAISE EXCEPTION 'لا تُضاف موافقة ولي الأمر بعد تسجيل طلاب؛ أنشئ برنامجًا جديدًا'; END IF;
