@@ -22,7 +22,7 @@ if (cmd === "setup") {
   }
   const oc = createClient(env.VITE_SUPABASE_URL, PK, { auth: { persistSession: false }, global: { fetch: shim as any } });
   must(await oc.auth.signInWithPassword({ email: f.owner, password: pw }) as any);
-  f.org = must(await oc.rpc("create_organization", { _org_name: "مجموعة هويات المتصفح", _school_name: "مدرسة هويات المتصفح" }));
+  f.org = must(await oc.rpc("create_organization", { _org_name: "مجموعة هويات المتصفح", _school_name: "م��رسة هويات المتصفح" }));
   f.school = must(await admin.from("schools").select("id").eq("org_id", f.org).single())!.id; tr.addSchool(f.school);
   must(await admin.from("memberships").insert([{ user_id: f.users.vice, org_id: f.org, school_id: f.school, role: "vice_principal" }, { user_id: f.users.hrv, org_id: f.org, school_id: f.school, role: "vice_principal" }]));
   must(await oc.rpc("perm_override_set", { _org: f.org, _user: f.users.hrv, _section: "people_identity", _action: "view", _effect: "grant", _scope: "branch", _reason: "عرض الهويات" }));

@@ -92,7 +92,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('ev.monthly.due','موعد التقييم الشهري',array['manager'],'ev_monthly','school','ev_monthly','existing_job','شهري','sensitive','form+month','ev_monthly_tick','blocked','مغطى بوظيفة قائمة'),
  ('tt.timetable.published','نشر الجدول المدرسي',array['staff'],'schedule_drafts','school','timetables','trigger','فوري','normal','timetable+version','إشعار قائم','registered',null),
  ('course.assignment.decided','قرار تكليف معلم بمقرر',array['teacher'],'course_assignments','school','teacher_assignments','trigger','فوري','normal','assignment_id','decide_assignment','registered',null),
- ('api.key.expiring','قرب انتهاء صلاحية مفتاح API',array['owner'],'_owner_integrations','central','api_keys','scan','يومي','sensitive','key+expiry','_api_alert جزئيًا','registered',null),
+ ('api.key.expiring','قرب انتهاء صلاحية مفتاح API',array['owner'],'_owner_integrations','central','api_keys','scan','يومي','sensitive','key+expiry','_api_alert جزئي��ا','registered',null),
  ('api.requests.failing','تكرار فشل طلبات API',array['owner'],'_owner_integrations','central','api_requests','scan','كل 15 دقيقة','sensitive','key+hour','_api_alert','registered',null),
  ('api.limit.exceeded','تجاوز حدود الاستخدام',array['owner'],'_owner_integrations','central','api_requests','trigger','فوري','sensitive','key+window','_api_alert','registered',null),
  ('api.webhook.failed','فشل إرسال Webhook',array['owner'],'_owner_integrations','central','api_deliveries','trigger','عند الإرسال اليدوي','sensitive','delivery_id',null,'registered','الإرسال يبقى يدويًا');
@@ -111,7 +111,7 @@ create table public.au_variables (event_code text not null references public.au_
   type text not null check (type in ('number','percent','text','status','date','bool','uuid')), options text[], source text not null, primary key(event_code,key));
 insert into public.au_variables values
  ('adm.task.overdue','days_overdue','أيام التأخر','number',null,'school_today() - adm_tasks.due_date'),
- ('adm.task.overdue','priority','الأ��لوية','status',array['low','normal','high'],'adm_tasks.priority'),
+ ('adm.task.overdue','priority','الأولوية','status',array['low','normal','high'],'adm_tasks.priority'),
  ('adm.task.overdue','status','حالة التكليف','status',array['new','in_progress','returned'],'adm_tasks.status'),
  ('adm.task.overdue','progress','نسبة الإنجاز','percent',null,'adm_tasks.progress'),
  ('adm.task.overdue','due','تاريخ الاستحقاق','date',null,'adm_tasks.due_date'),

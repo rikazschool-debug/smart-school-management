@@ -113,7 +113,7 @@ end $$;
 create or replace function public.hr_pay_exception_set(_org uuid, _on boolean, _reason text) returns void language plpgsql security definer set search_path=public as $$
 begin
   if not (is_org_owner(_org) and section_enabled(_org,'hr')) then raise exception 'السماح باستثناء الشهر الجزئي قرار المالك'; end if;
-  if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اكت�� سبب القرار'; end if;
+  if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'اكتب سبب القرار'; end if;
   insert into hr_pay_settings(org_id,allow_partial_exception,exc_by,exc_at,exc_reason,updated_by) values(_org,_on,auth.uid(),now(),btrim(_reason),auth.uid())
   on conflict (org_id) do update set allow_partial_exception=_on, exc_by=auth.uid(), exc_at=now(), exc_reason=btrim(_reason), updated_by=auth.uid(), updated_at=now();
   perform _hr_log(_org,'pay_settings',_org,case when _on then 'partial_exception_on' else 'partial_exception_off' end,null,jsonb_build_object('allow',_on),btrim(_reason));
@@ -278,7 +278,7 @@ begin
       amt := round(base * (p_gosi.params->>'employee_rate')::numeric / 100, 2);
       if amt > 0 then items := items || jsonb_build_array(jsonb_build_object('label','التأمينات الاجتماعية (حصة الموظف)','kind','deduction','amount',amt,'source','gosi')); end if;
       amt := round(base * (p_gosi.params->>'employer_rate')::numeric / 100, 2);
-      if amt > 0 then notes := notes || jsonb_build_array('حصة صاحب العمل ��ي التأمينات: '||amt||' (تكلفة لا تُخصم من الموظف)'); ercost := ercost + amt; end if;
+      if amt > 0 then notes := notes || jsonb_build_array('حصة صاحب العمل في التأمينات: '||amt||' (تكلفة لا تُخصم من الموظف)'); ercost := ercost + amt; end if;
     end if;
     for a in select * from hr_advances where employee_id=e.id and status='approved' and start_month <= ms order by requested_at loop
       if a.payment_status <> 'paid' then

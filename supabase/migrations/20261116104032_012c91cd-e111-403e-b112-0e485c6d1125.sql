@@ -34,14 +34,14 @@ BEGIN
   IF b->>'type'='count' AND NOT (coalesce(b->>'score','')~'^\d+(\.\d+)?$' AND coalesce(b->>'total','')~'^\d+(\.\d+)?$' AND (b->>'total')::numeric>0 AND (b->>'score')::numeric<=(b->>'total')::numeric) THEN RAISE EXCEPTION 'مستوى البداية: الصحيح يجب ألا يتجاوز الإجمالي'; END IF;
  END IF;
  IF st='draft' THEN RETURN; END IF;
- IF jsonb_array_length(coalesce(pl->'skills','[]'))=0 THEN RAISE EXCEPTION 'حدد مهارة غير متقنة ��احدة على الأقل'; END IF;
+ IF jsonb_array_length(coalesce(pl->'skills','[]'))=0 THEN RAISE EXCEPTION 'حدد مهارة غير متقنة واحدة على الأقل'; END IF;
  IF jsonb_array_length(coalesce(pl->'evidence','[]'))=0 THEN RAISE EXCEPTION 'حدد مصدر الاستدلال'; END IF;
  IF b IS NULL OR coalesce(b->>'type','')='' OR (b->>'type'='scale' AND length(trim(coalesce(b->>'level','')))=0) THEN RAISE EXCEPTION 'سجّل مستوى البداية'; END IF;
  IF jsonb_typeof(coalesce(pl->'goal_details','[]'))<>'array' OR jsonb_array_length(coalesce(pl->'goal_details','[]'))<>n THEN RAISE EXCEPTION 'أكمل تفاصيل كل هدف'; END IF;
  FOR d IN SELECT value FROM jsonb_array_elements(pl->'goal_details') LOOP
   i:=i+1;
   IF length(trim(coalesce(d->>'target','')))=0 OR length(trim(coalesce(d->>'mastery','')))=0 OR length(trim(coalesce(d->>'activity','')))=0 OR length(trim(coalesce(d->>'verify','')))=0 THEN RAISE EXCEPTION 'الهدف %: أكمل المستهدف ومعيار الإتقان والنشاط وأداة التحقق', i; END IF;
-  IF nullif(d->>'start','') IS NOT NULL AND nullif(d->>'end','') IS NOT NULL AND (d->>'end')::date<(d->>'start')::date THEN RAISE EXCEPTION 'الهدف %: تاريخ النهاية قبل البداية', i; END IF;
+  IF nullif(d->>'start','') IS NOT NULL AND nullif(d->>'end','') IS NOT NULL AND (d->>'end')::date<(d->>'start')::date THEN RAISE EXCEPTION 'ال��دف %: تاريخ النهاية قبل البداية', i; END IF;
  END LOOP;
  IF st='closed' AND (coalesce(pl->>'outcome','') NOT IN ('achieved','partial','revise') OR length(trim(coalesce(pl->>'outcome_note','')))=0) THEN RAISE EXCEPTION 'سجّل نتيجة الإغلاق والخطوة التالية'; END IF;
 END $function$;

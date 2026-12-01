@@ -90,7 +90,7 @@ Status: implemented · server-tested · browser-tested (desktop + 390px) · NOT 
 - Not covered: absence kept when a substitute is already assigned is checked by code review only (no timetable fixture in this test); cross-year leave must be split; no attachment (e.g. medical report) on leave requests; payroll effect of unpaid leave waits for P7.
 
 ## Resume point (exact)
-1. Letters: templates with whitelisted variables (no pay variables unless comp_view), preview + missing-variable check, immutable issued copy with reference, RTL multi-page PDF, employee request → review → issue. Not started.
+1. Letters: templates with whitelisted variables (no pay variables unless comp_view), preview + missing-variable check, immutable issued copy with reference, RTL multi-page PDF, employee request ��� review → issue. Not started.
 2. Track A Excel import browser journey. Not started.
 3. P4 leave: policies (versioned/scoped), balance ledger, requests employee→manager→HR, «طلبات فريقي», teacher absence → record_absence/substitutions + vice task. Not started.
 

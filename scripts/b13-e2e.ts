@@ -78,7 +78,7 @@ try {
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
   const B = (await admin.from("schools").insert({ org_id: org, name: "فرع ب" }).select("id").single()).data!.id; tr.addSchool(B);
   await admin.from("memberships").insert({ user_id: hr2.id, org_id: org, school_id: A, role: "teacher" });
-  for (const a of ["view", "approve"]) await owner.c.rpc("perm_override_set", { _org: org, _user: hr2.id, _section: "hr_leave", _action: a, _effect: "grant", _scope: "org", _reason: "اختبا��" });
+  for (const a of ["view", "approve"]) await owner.c.rpc("perm_override_set", { _org: org, _user: hr2.id, _section: "hr_leave", _action: a, _effect: "grant", _scope: "org", _reason: "اختبار" });
   const central = (await owner.c.rpc("hr_login_central_roles", { _org: org })).data as string[];
   check("central administration offers only the HR director role", JSON.stringify(central) === JSON.stringify([HRD]), central);
   check("non-owner gets no central roles", ((await hr2.c.rpc("hr_login_central_roles", { _org: org })).data ?? []).length === 0);

@@ -47,7 +47,7 @@ try {
   const l1 = ((await t1.c.rpc("adm_my_meetings")).data ?? []) as any[];
   const ip = l1.find((x) => x.id === P);
   check("1a invitee sees both in-person and virtual meetings", !!ip && l1.some((x) => x.id === V), l1.map((x) => x.title));
-  check("1b row has invitation date, time, organizer, type, place, status, reply", !!ip?.invited_at && !!ip?.starts_at && ip?.organizer_name === "pr" && ip?.mode === "in_person" && ip?.location === "قاعة الاجتماع��ت" && ip?.status === "scheduled" && ip?.my_rsvp === "pending", ip);
+  check("1b row has invitation date, time, organizer, type, place, status, reply", !!ip?.invited_at && !!ip?.starts_at && ip?.organizer_name === "pr" && ip?.mode === "in_person" && ip?.location === "قاعة الاجتماعات" && ip?.status === "scheduled" && ip?.my_rsvp === "pending", ip);
   check("1c unsent draft is not listed", !l1.some((x) => x.id === D));
   const lo = ((await out.c.rpc("adm_my_meetings")).data ?? []) as any[];
   check("1d non-invitee sees none of them", !lo.some((x) => [P, V, D].includes(x.id)));
