@@ -198,7 +198,7 @@ begin
 create or replace function private._sv_spec_ok(_spec jsonb) returns void language plpgsql immutable as $$
 declare f jsonb; keys text[] := '{}';
 begin
-  if jsonb_typeof(_spec->'sections') is distinct from 'array' or jsonb_array_length(_spec->'sections')=0 then raise exception 'النموذج يحتاج قسمًا واحدًا على الأقل'; end if;
+  if jsonb_typeof(_spec->'sections') is distinct from 'array' or jsonb_array_length(_spec->'sections')=0 then raise exception 'النموذج ��حت��ج قسمًا واحدًا على الأقل'; end if;
   for f in select x from jsonb_array_elements(_spec->'sections') s, jsonb_array_elements(s->'fields') x loop
     if coalesce(f->>'key','')='' or coalesce(f->>'label','')='' then raise exception 'كل حقل يحتاج مفتاحًا وتسمية'; end if;
     if f->>'key' = any(keys) then raise exception 'مفتاح حقل مكرر: %', f->>'key'; end if; keys := keys || (f->>'key');

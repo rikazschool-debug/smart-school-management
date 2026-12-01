@@ -454,7 +454,7 @@ const ar: Record<string, string> = {
   "ws22.pc.custody.109": "معاد",
   "ws22.pc.custody.110": "مرفوض",
   "ws22.pc.expensegrid.1": "اختر العهدة أولًا",
-  "ws22.pc.expensegrid.2": "أدخل فاتورة واحدة على الأقل",
+  "ws22.pc.expensegrid.2": "أدخل فاتورة واحدة على الأق��",
   "ws22.pc.expensegrid.3": "تعذّر الحفظ",
   "ws22.pc.expensegrid.4": "حُفظت {ok} فاتورة — يبقى الكشف كما هو حتى «إنهاء وإرسال للمراجعة»",
   "ws22.pc.expensegrid.5": "لم تُحفظ {bad} — راجع الصفوف المظللة",

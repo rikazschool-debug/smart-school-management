@@ -86,7 +86,7 @@ returns table(user_id uuid, full_name text, school_id uuid, school_name text, ro
 language plpgsql stable security definer set search_path=public as $$
 declare org uuid := school_org(_school); begin
   if _school is null or not _adm_can_organize(_school) then raise exception 'اختيار المدعوين لمنظمي الاجتماعات فقط'; end if;
-  if coalesce(_scope,'school') = 'org' and not is_org_owner(org) then raise exception 'الاجتماع بين الفروع لمالك المؤسسة فقط'; end if;
+  if coalesce(_scope,'school') = 'org' and not is_org_owner(org) then raise exception '��لا��تماع بين الفروع لمالك المؤسسة فقط'; end if;
   return query
   with ms as (
     select m.user_id, m.school_id, m.role::text r from memberships m join schools s on s.id=m.school_id
@@ -318,7 +318,7 @@ declare m adm_meetings; did uuid; tid uuid; mid uuid; due date; who uuid; body t
   did := gen_random_uuid();
   insert into adm_tasks(school_id, department_id, title, description, assignee, assigner, due_date, priority, decision_id)
     values (ex, case when ex=m.school_id then m.department_id end, left('قرار: ' || body, 200),
-      body || E'\n\nمرجع القرار: ' || case when m.privacy='restricted' then 'اجتماع مقي��' else 'اجتماع «' || m.title || '» بتاريخ ' || to_char(m.starts_at at time zone 'Asia/Riyadh', 'YYYY-MM-DD') end,
+      body || E'\n\nمرجع القرار: ' || case when m.privacy='restricted' then 'اجتماع مقيد' else 'اجتماع «' || m.title || '» بتاريخ ' || to_char(m.starts_at at time zone 'Asia/Riyadh', 'YYYY-MM-DD') end,
       who, auth.uid(), due, coalesce(_d->>'priority','normal'), did) returning id into tid;
   insert into adm_decisions(id, school_id, meeting_id, minutes_id, body, assignee, due_date, priority, task_id, client_id)
     values (did, m.school_id, _meeting, mid, body, who, due, coalesce(_d->>'priority','normal'), tid, _client);

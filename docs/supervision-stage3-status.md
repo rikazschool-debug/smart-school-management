@@ -33,7 +33,7 @@
 | GitHub النهائي | لا تشغيل مطابق مثبت للنسخة النهائية | غير متحقق مستقل؛ لا ادعاء نجاح نسخة سابقة |
 
 ## الأدلة
-- 27/27 Vitest: supervision-model/work/files/report؛ قواعد ع��دية ومحتوى ملفات وغياب نموذج داخلي من snapshot غير مسموح.
+- 27/27 Vitest: supervision-model/work/files/report؛ قواعد عددية ومحتوى ملفات وغياب نموذج داخلي من snapshot غير مسموح.
 - /tmp/browser/sv443: conflicts.log (4 رفض +4 مجاورة)، rpc_checks.log (7 قواعد)، continue3/approve_revision/handover/expiry/files_reports/privacy/text3/text4/copy_privacy/local_guard2.log.
 - الصور: peer-approved، revision2-approved، recipient، expired-request، document-stale، recommendation-stale، files، copied-draft، print-owner/pr/t1/t2، private-teacher-print.
 - خمسة evidence/download ملفات؛ report-owner/pr/t1/t2.xlsx/pdf، private-teacher.xlsx/pdf.

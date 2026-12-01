@@ -211,7 +211,7 @@ begin
     meth := _body->>'method';
     if meth not in ('cash', 'bank', 'mada', 'credit_card', 'electronic', 'other') then return _api_err(422, 'invalid_field', 'method: cash|bank|mada|credit_card|electronic|other'); end if;
     paid := _api_date(_body->>'paid_at');
-    if paid is null or paid > school_today() or paid < school_today() - 365 then return _api_err(422, 'invalid_field', 'paid_at: تاريخ صحيح خلال السنة الم��ضية وليس في المستقبل'); end if;
+    if paid is null or paid > school_today() or paid < school_today() - 365 then return _api_err(422, 'invalid_field', 'paid_at: تاريخ صحيح خلال السنة الماضية وليس في المستقبل'); end if;
     if length(coalesce(_body->>'ref', '')) > 60 or length(coalesce(_body->>'payer', '')) > 120 or length(coalesce(_body->>'notes', '')) > 500 then return _api_err(422, 'invalid_field', 'أحد الحقول أطول من المسموح'); end if;
     allocs := _body->'allocations';
     if jsonb_typeof(allocs) <> 'array' or jsonb_array_length(allocs) not between 1 and 4 then return _api_err(422, 'invalid_field', 'allocations: من 1 إلى 4 مستحقات'); end if;
@@ -272,7 +272,7 @@ begin
 
   _all := k.school_ids is null;
   _sch := array(select s.id from schools s where s.org_id = k.org_id and (_all or s.id = any(k.school_ids)));
-  if coalesce((r->>'all_schools_only')::boolean, false) and not _all then return _api_err(403, 'out_of_scope', 'هذا المورد متاح فقط لمفات��ح جميع المدارس'); end if;
+  if coalesce((r->>'all_schools_only')::boolean, false) and not _all then return _api_err(403, 'out_of_scope', 'هذا المورد متاح فقط لمفاتيح جميع المدارس'); end if;
   if _q ? 'school_id' then
     vs := _api_uuid(_q->>'school_id');
     if vs is null or not vs = any(_sch) then return _api_err(403, 'out_of_scope', 'المدرسة خارج نطاق المفتاح'); end if;

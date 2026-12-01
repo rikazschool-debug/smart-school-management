@@ -52,7 +52,7 @@ async def main():
         lg = p.get_by_label("إنشاء حسابات الدخول مع الملفات")
         if await lg.count() and await lg.is_checked(): await lg.uncheck(); await p.wait_for_timeout(800)
         # similar-name search shows the owner (login only) and the batch employee with the batch tag
-        await p.get_by_label("المسؤول المباشر للصف 2").click()
+        await p.get_by_label("ال��سؤول المباشر للصف 2").click()
         await p.get_by_label("بحث المسؤول للصف 2").fill("عبدالرحمن"); await p.wait_for_timeout(300)
         res = await p.get_by_label("نتائج المسؤول للصف 2").inner_text()
         check("1 search «عبدالرحمن»: owner shown as «عبدالرحمن المالك — مالك المجموعة»", "عبدالرحمن المالك — مالك المجموعة" in res, res)
