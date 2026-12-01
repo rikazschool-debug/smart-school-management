@@ -62,7 +62,7 @@ DECLARE r gt_programs; ns text;
 BEGIN
  SELECT * INTO r FROM gt_programs WHERE id=_id FOR UPDATE;
  IF NOT FOUND OR NOT private._gt_coord(r.school_id) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
- IF r.rev<>_rev THEN RAISE EXCEPTION 'عدّل شخص آخر هذا الب��نامج، حدّث الصفحة ثم أعد المحاولة'; END IF;
+ IF r.rev<>_rev THEN RAISE EXCEPTION 'عدّل شخص آخر هذا البرنامج، حدّث الصفحة ثم أعد المحاولة'; END IF;
  ns:=CASE WHEN _action='close' AND r.status='open' THEN 'closed' WHEN _action='cancel' AND r.status='open' THEN 'cancelled' WHEN _action='reopen' AND r.status='closed' THEN 'open' END;
  IF ns IS NULL THEN RAISE EXCEPTION 'لا يمكن تنفيذ هذا الإجراء في الحالة الحالية'; END IF;
  UPDATE gt_programs SET status=ns,rev=rev+1,updated_at=now() WHERE id=_id;
@@ -112,7 +112,7 @@ BEGIN
    IF p.consent NOT IN ('granted','not_needed') THEN RAISE EXCEPTION 'بانتظار موافقة ولي الأمر'; END IF;
    SELECT count(*) INTO used FROM gt_participants WHERE program_id=_program AND reg_status='registered';
    IF r.seats IS NOT NULL AND used>=r.seats THEN RAISE EXCEPTION 'اكتملت المقاعد'; END IF;
-  ELSIF p.att_status<>'none' OR p.done_status<>'none' THEN RAISE EXCEPTION 'لا يُلغى تسجيل بعد توثيق الحضور أو الإتمام'; END IF;
+  ELSIF p.att_status<>'none' OR p.done_status<>'none' THEN RAISE EXCEPTION 'لا يُلغى تسجيل ��عد توثيق الحضور أو الإتمام'; END IF;
   UPDATE gt_participants SET reg_status=_value WHERE program_id=_program AND student_id=_student;
  ELSIF _field='att' THEN
   IF _value NOT IN ('none','attending','absent') THEN RAISE EXCEPTION 'قيمة غير صالحة'; END IF;

@@ -156,7 +156,7 @@ declare m sv5_measures; it jsonb; i int:=0; begin m:=private._sv5_get(_measure,t
 -- per-row check, shared by preview and confirm. Identity: national ID and/or C-Smart number; never a name alone.
 create or replace function private._sv5_check(m sv5_measures, _rows jsonb, _replace boolean) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare r jsonb; i int:=0; out jsonb:='[]'; sid uuid; sid2 uuid; st text; sc numeric; err text; warn text; nm text; ids uuid[]:='{}'; dup uuid[]; itm jsonb; k text; v text; x sv5_items; ex sv5_results; begin
- if jsonb_typeof(_rows)<>'array' or jsonb_array_length(_rows)=0 then raise exception 'الملف بلا ص��وف'; end if;
+ if jsonb_typeof(_rows)<>'array' or jsonb_array_length(_rows)=0 then raise exception 'الملف بلا صفوف'; end if;
  if jsonb_array_length(_rows)>2000 then raise exception 'الحد 2000 صف في الاستيراد الواحد'; end if;
  -- first pass: resolve students
  for r in select * from jsonb_array_elements(_rows) loop i:=i+1; sid:=null; sid2:=null;

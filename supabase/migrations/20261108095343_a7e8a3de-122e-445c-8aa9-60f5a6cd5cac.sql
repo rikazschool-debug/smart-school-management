@@ -509,7 +509,7 @@ declare i evt_items; sid uuid; nsid uuid; kind text; t text; s jsonb; keep uuid[
     kind := i.kind; sid := i.school_id;
   else
     kind := _p->>'kind'; sid := nullif(_p->>'school_id','')::uuid;
-    if kind not in ('trip','general','course') then raise exception 'نوع الفعالية غير معروف'; end if;
+    if kind not in ('trip','general','course') then raise exception 'نوع الفعالية غير معر��ف'; end if;
     if sid is null or not _evt_school_ok(sid, kind, 'create') then raise exception 'ليست لديك صلاحية الإنشاء في هذه المدرسة' using errcode='42501'; end if;
   end if;
   t := _evt_clean(_p->>'title', 150, 'الاسم');

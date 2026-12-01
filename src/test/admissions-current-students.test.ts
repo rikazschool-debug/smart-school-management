@@ -67,6 +67,6 @@ describe("admissions current students", () => {
     expect((await db.query<{ n: number }>("select count(*)::int n from students")).rows[0]?.n).toBe(7);
   });
   it("an unauthorized organization is refused", async () => {
-    await expect(db.query("select ad_students($1::uuid)", [otherOrg])).rejects.toThrow("لا تملك عرض الطلاب ا��حاليين");
+    await expect(db.query("select ad_students($1::uuid)", [otherOrg])).rejects.toThrow("لا تملك عرض الطلاب الحاليين");
   });
 });

@@ -51,7 +51,7 @@ must(await admin.from("enrollments").insert({ school_id: S.id, student_id: P, se
 must(await admin.from("enrollments").insert({ school_id: S.id, student_id: P, section_id: SEC2, year_id: Y2, status: "active" }), "enr2");
 must(await owner.c.rpc("sf_create_tuition", { _student: P, _year: Y2 }), "create y2");
 // a new-year discount must not touch the carried balance
-must(await owner.c.rpc("sf_setup_save", { _school: S.id, _kind: "discount", _p: { year_id: Y2, name: "خصم العام الجدي��", applies: "tuition", method: "percent", value: 10, automatic: false, status: "approved" } }).then((r) => ({ data: r.data, error: null })), "discount");
+must(await owner.c.rpc("sf_setup_save", { _school: S.id, _kind: "discount", _p: { year_id: Y2, name: "خصم العام الجديد", applies: "tuition", method: "percent", value: 10, automatic: false, status: "approved" } }).then((r) => ({ data: r.data, error: null })), "discount");
 must(await owner.c.rpc("sf_carry_apply", { _org: org, _from: "1447/1448", _to: "1448/1449", _schools: [], _students: [], _dirs: ["debit", "credit"], _request_key: crypto.randomUUID(), _reason: "إقفال العام" }), "carry");
 const prev = (x: any) => x.previous.filter((p: any) => p.direction === "debit").reduce((s: number, p: any) => s + N(p.obligation.balance.remaining), 0);
 const required = (x: any) => N(x.summary.annual.remaining) + prev(x);

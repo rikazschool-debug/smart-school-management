@@ -113,7 +113,7 @@ try {
   check("after transfer: child card points to new room", ((must(await G1.rpc("family_child", { _student: k1 })) as any).room?.id) === RB);
   check("after transfer: guardian follows the child to the new room", !(await G1.rpc("section_room_get", { _room: RB })).error);
   check("after transfer: guardian leaves the old room", !!(await G1.rpc("section_room_get", { _room: RA })).error);
-  // a second child still in the old section keeps the guardian there (two children ��� both rooms); one guardian row, listed per child
+  // a second child still in the old section keeps the guardian there (two children → both rooms); one guardian row, listed per child
   const k3 = (await ins("students", { school_id: s0, full_name: "طالب ج" })).id;
   await ins("enrollments", { school_id: s0, student_id: k3, section_id: A, year_id: y, start_date: "2026-11-07" });
   must(await admin.from("student_guardians").insert({ school_id: s0, student_id: k3, guardian_id: gd, relationship: "father", can_follow: true, verified: true }));

@@ -25,7 +25,7 @@ export const shellEn: Dict = {
   "جدولي": "My timetable", "خدمة العملاء": "Customer service", "الرئيسية": "Home",
   // groups
   "إدارة المدرسة": "School administration", "الطلاب والقبول": "Students & admissions", "الشؤون التعليمية": "Academic affairs", "شؤون الطلاب": "Student affairs", "التواصل والتعاون": "Communication & collaboration",
-  "التقارير": "Reports", "الإعدادات": "Settings", "الموارد والخدمات": "Resources & services", "إدارة المنصة": "Platform management", "��لحساب": "Account", "التنبيهات والدعم": "Alerts & support",
+  "التقارير": "Reports", "الإعدادات": "Settings", "الموارد والخدمات": "Resources & services", "إدارة المنصة": "Platform management", "الحساب": "Account", "التنبيهات والدعم": "Alerts & support",
   // owner sections
   "إدارة المدارس": "School management", "العهد والمشتريات ": "Custody & procurement", "النقل المدرسي وصيانة المركبات": "School transport & vehicle maintenance", "المستخدمون والصلاحيات": "Users & permissions",
   "إدارة الإشعارات": "Notification management", "الدعم الفني والمساعدة": "Technical support & help",
@@ -93,7 +93,7 @@ export const shellEn: Dict = {
   "تعذّر": "Failed", "إنشاء حساب الدخول": "Create login account", "إصدار كلمة مرور أولية جديدة يوقف دخول الطالب الحالي حتى يغيّرها. متابعة؟": "Issuing a new initial password blocks the student's current login until they change it. Continue?",
   "إصدار": "Issue", "استعادة الحساب (كلمة مرور أولية جديدة)": "Recover account (new initial password)", "إصدار كلمة مرور أولية": "Issue initial password",
   "سلّمها للطالب الآن — لن تظهر مرة أخرى ولا تُحفظ:": "Hand it to the student now. It will not be shown again or stored:", "اسم الدخول (رقم الهوية): ": "Login name (ID number): ", "كلمة المرور الأولية: ": "Initial password: ",
-  "نُسخت": "Copied", "نسخ": "Copy", "اختر مدرسة من شريط السياق أولًا": "Choose a school from the context bar first", "شعار المدرسة": "School logo",
+  "نُسخت": "Copied", "نسخ": "Copy", "اختر مدرسة من شريط السياق أولًا": "Choose a school from the context bar first", "شعار المد��سة": "School logo",
   // errors
   "الاسم المعروض غير متاح": "Display name is not available",
   "لا يمكن الحذف: السجل مرتبط بسجلات أخرى. أوقفه أو انقل ارتباطاته أولًا.": "Cannot delete: the record is linked to other records. Deactivate it or move its links first.",
@@ -111,7 +111,7 @@ export const shellEn: Dict = {
   "سند يراجع سجلاتك…": "Sanad is checking your records…", "اكتب سؤالك…": "Type your question…", "سؤال لسند": "Question for Sanad", "إرسال السؤال": "Send question", "تعذر الوصول إلى المساعد": "Could not reach the assistant",
   "ما الذي يمكنك مساعدتي فيه؟": "What can you help me with?", "لخّص لي أهم الأرقام في لوحتي": "Summarize the key numbers on my dashboard",
   "ما آخر درجات أبنائي؟": "What are my children's latest grades?", "هل توجد رحلات أو فعاليات قادمة؟": "Are there upcoming trips or events?", "كم الرسوم المتبقية على أبنائي؟": "How much is still owed for my children?",
-  "كم عدد المعلمين وتخصصاتهم؟": "How many teachers are there and what do they teach?", "ما الشعب وعدد ��لط��اب في كل شعبة؟": "What are the sections and how many students in each?", "ما الواجبات المستحقة هذا الأسبوع؟": "What homework is due this week?",
+  "كم عدد المعلمين وتخصصاتهم؟": "How many teachers are there and what do they teach?", "ما الشعب وعدد الطلاب في كل شعبة؟": "What are the sections and how many students in each?", "ما الواجبات المستحقة هذا الأسبوع؟": "What homework is due this week?",
   "ما واجباتي المفتوحة؟": "What are my open assignments?", "كم طالبًا في شعبي؟": "How many students are in my sections?", "ما واجباتي القادمة؟": "What are my upcoming assignments?", "ما درجاتي الأخيرة؟": "What are my latest grades?",
   // people picker / owner portal / files
   "مالك المؤسسة": "Organization owner", "وكيل": "Vice principal", "رئيس قسم": "Department head", "مشرف تربوي": "Supervisor", "معلم": "Teacher", "طالب": "Student", "ولي أمر": "Guardian", "مرشد": "Counselor", "التوجيه الصحي ": "School nurse", "الأمن": "Security",

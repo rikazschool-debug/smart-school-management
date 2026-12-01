@@ -9,7 +9,7 @@ export type Feature = { icon: LucideIcon; t: string; d: string };
 export const ROLE_TABS: { key: string; label: string; icon: LucideIcon; title: string; points: string[] }[] = [
   { key: "owner", get label() { return tt("w28.1486"); }, icon: Building2, get title() { return tt("w28.1487"); }, points: ["مؤشرات حقيقية لكل فرع: الطلاب والموظفون والحضور", "صلاحيات مرنة لكل شخص ودور وفرع", "تعاميم وإشعارات للمجموعة كلها أو لفروع محددة", "الموارد البشرية والمشتريات والصيانة في مكان واحد"] },
   { key: "principal", get label() { return tt("w28.1355"); }, icon: ClipboardCheck, get title() { return tt("w28.1488"); }, points: ["الهيكل الأكاديمي والشعب وتكليفات المعلمين", "الجدول المدرسي والاحتياط", "المناوبات والاجتماعات والمحاضر والقرارات", "متابعة الحضور والتأخر والاستئذان"] },
-  { key: "teacher", get label() { return tt("w28.222"); }, icon: GraduationCap, get title() { return tt("w28.1489"); }, points: ["تحضير يومي سريع من الجوال", "واجبات واختبارات وتصحيح فوري", "فصل رقمي لكل شعبة يُنشأ تلقائيًا", "تواصل مع أولياء الأمور ضمن حدود تكليفه"] },
+  { key: "teacher", get label() { return tt("w28.222"); }, icon: GraduationCap, get title() { return tt("w28.1489"); }, points: ["تحضير يو��ي سريع من الجوال", "واجبات واختبارات وتصحيح فوري", "فصل رقمي لكل شعبة يُنشأ تلقائيًا", "تواصل مع أولياء الأمور ضمن حدود تكليفه"] },
   { key: "family", get label() { return tt("w28.1490"); }, icon: HeartHandshake, get title() { return tt("w28.1491"); }, points: ["الدخول برقم الهوية ورمز على الجوال", "الحضور والواجبات والدرجات لحظة بلحظة", "مراسلة المعلمين والإدارة المخوّلين فقط", "حجز الزيارات وتقييم التجربة"] },
 ];
 

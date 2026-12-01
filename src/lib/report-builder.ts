@@ -13,7 +13,7 @@ export function groupCount<T>(rows: T[], labels: string[], key: (r: T) => string
   }
   const out = [...m.values()].sort((a, b) => a.k.join(" ").localeCompare(b.k.join(" "), "ar"));
   const total: Cell[] = ["الإجمالي", ...labels.slice(1).map(() => ""), rows.length];
-  return { headers: [...labels, "ا��عدد"], rows: [...out.map((x) => [...x.k, x.n]), ...(out.length ? [total] : [])] };
+  return { headers: [...labels, "العدد"], rows: [...out.map((x) => [...x.k, x.n]), ...(out.length ? [total] : [])] };
 }
 
 /** Inclusive date-only bounds; an empty value leaves that side open. Rejects a start after the end. */

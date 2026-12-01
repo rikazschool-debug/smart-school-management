@@ -26,7 +26,7 @@ create or replace function public.platform_sub_save(_org uuid, _plan text, _star
 language plpgsql security definer set search_path=public as $$
 declare sec text; want boolean; prev boolean;
 begin
-  if not is_platform_admin() then raise exception 'إدارة الاشتراكات لمالك المنصة فقط' using errcode='42501'; end if;
+  if not is_platform_admin() then raise exception 'إدارة الاشتراك��ت لمالك المنصة فقط' using errcode='42501'; end if;
   if _plan not in ('basic','advanced','enterprise') then raise exception 'باقة غير معروفة'; end if;
   if _start is null or _end is null or _end < _start then raise exception 'تاريخ النهاية يجب أن يكون بعد البداية'; end if;
   if not exists(select 1 from organizations where id=_org) then raise exception 'المجموعة غير موجودة'; end if;

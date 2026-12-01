@@ -74,7 +74,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
     'sections', jsonb_build_array(
       jsonb_build_object('key','meetings','label','الاجتماعات','parent','school_admin','actions',jsonb_build_array('organize'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('organize','تنظيم الاجتماعات ودعوة الموظفين')),
-      jsonb_build_object('key','circulars','label','تعاميم المدرسة','parent','school_admin','actions',jsonb_build_array('publish'),'scopes',jsonb_build_array('branch','org'),
+      jsonb_build_object('key','circulars','label','تعاميم ال��در��ة','parent','school_admin','actions',jsonb_build_array('publish'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('publish','إنشاء ونشر تعاميم على مستوى الفرع')),
       jsonb_build_object('key','groups','label','مجموعات المدرسة','parent','school_admin','actions',jsonb_build_array('create'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('create','إنشاء مجموعات تواصل في الفرع')),
@@ -83,7 +83,7 @@ create or replace function public.perm_catalog() returns jsonb language sql immu
       jsonb_build_object('key','gate','label','البوابة والاستلام','parent','school_admin','actions',jsonb_build_array('operate','scan'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('operate','تشغيل البوابة والاستلام والنداء','scan','مسح بطاقات الحضور'),'sensitive',true),
       jsonb_build_object('key','ev_summary','label','الملخص والمؤشرات','parent','evaluation','actions',jsonb_build_array('view','export'),'scopes',jsonb_build_array('branch','org'),
-        'labels',jsonb_build_object('view','عرض الملخص والمؤشرات','export','تصدير ال��لخص (Excel/PDF)')),
+        'labels',jsonb_build_object('view','عرض الملخص والمؤشرات','export','تصدير الملخص (Excel/PDF)')),
       jsonb_build_object('key','ev_guardian','label','تقييمات أولياء الأمور','parent','evaluation','actions',jsonb_build_array('view','export'),'scopes',jsonb_build_array('branch','org'),
         'labels',jsonb_build_object('view','عرض تقييمات أولياء الأمور وملفات المعلمين','export','تصدير التقييمات'),'sensitive',true),
       jsonb_build_object('key','ev_visits','label','الزيارات الصفية','parent','evaluation','actions',jsonb_build_array('view','execute','approve','edit'),'scopes',jsonb_build_array('assigned','branch','org'),

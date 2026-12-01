@@ -716,7 +716,7 @@ create or replace function public.pc_form_save(_org uuid, _core jsonb, _fields j
 language plpgsql security definer set search_path=public as $$
 declare me uuid := auth.uid(); fid uuid; c jsonb := _pc_check_core(_core); f jsonb := _pc_check_custom(_fields);
 begin
-  if not section_enabled(_org, 'finance') or perm_scope(_org, me, 'procurement', 'settings') is distinct from 'org' then raise exception 'تخصيص النموذج لمن يملك صلاحية ��لإعدادات' using errcode='42501'; end if;
+  if not section_enabled(_org, 'finance') or perm_scope(_org, me, 'procurement', 'settings') is distinct from 'org' then raise exception 'تخصيص النموذج لمن يملك صلاحية الإعدادات' using errcode='42501'; end if;
   if not _pc_safe(_note) then raise exception 'ملاحظة غير صالحة'; end if;
   select id into fid from pc_forms where org_id=_org and status='draft' for update;
   if fid is null then

@@ -38,7 +38,7 @@ const VAL_KEY: Record<string, string> = {
   "مفعّل": "hr.sheet.enabled",
   "غير مفعّل": "hr.sheet.notEnabled",
   "الموارد البشرية (افتراضي)": "hr.mgr.hrDefault",
-  "مدي�� النظام": "hr.sheet.owner",
+  "مدير النظام": "hr.sheet.owner",
   [MASKED]: "hr.sheet.masked",
 };
 function sheetValue(t: Tf, v: string): string {

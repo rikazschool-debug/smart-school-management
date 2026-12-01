@@ -132,7 +132,7 @@ begin
     'job_title', coalesce(a.job_title, v.data->>'job_title', e.job_title), 'department', a.department,
     'hire_date', e.hire_date::text, 'school_name', (select name from schools where id=coalesce(a.school_id, c.school_id)),
     'org_name', (select name from organizations where id=e.org_id),
-    'contract_kind', case v.data->>'kind' when 'fixed' then 'محدد المدة' when 'open' then 'غير محدد المدة' when 'part_time' then 'دوام جزئي' when 'temporary' then 'مؤقت' end,
+    'contract_kind', case v.data->>'kind' when 'fixed' then 'محدد المدة' when 'open' then 'غ��ر محدد المدة' when 'part_time' then 'دوام جزئي' when 'temporary' then 'مؤقت' end,
     'contract_start', c.start_date::text, 'contract_end', c.end_date::text,
     'basic_salary', case when b is not null and b->>'amount' is not null then (b->>'amount') || ' ' || coalesce(b->>'currency','SAR') end,
     'addressee', nullif(btrim(coalesce(_addressee,'')),''), 'purpose', nullif(btrim(coalesce(_purpose,'')),''),
