@@ -614,7 +614,7 @@ insert into au_variables(event_code,key,label,type,options,source) values
  ('fin.payment.cancelled','school','المدرسة','uuid',null,'sf_events.school_id'),
  ('fin.discount.applied','action','نوع العملية','status','{discount_apply,discount_edit,discount_remove,credit_apply,credit_refund}','sf_events.action'),
  ('fin.discount.applied','amount','المبلغ','number',null,'sf_events.after_data.amount'),
- ('fin.discount.applied','manual','عم��ية يدوية','bool',null,'sf_events.actor is not null'),
+ ('fin.discount.applied','manual','عملية يدوية','bool',null,'sf_events.actor is not null'),
  ('fin.discount.applied','school','المدرسة','uuid',null,'sf_events.school_id'),
  ('people.student.placed','school','المدرسة','uuid',null,'enrollments.school_id'),
  ('people.student.placed','section','الشعبة','uuid',null,'enrollments.section_id'),

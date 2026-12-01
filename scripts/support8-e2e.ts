@@ -16,7 +16,7 @@ const owner = await as("owner"), p1 = await as("p1");
 const rev = async (t: string) => (await admin.from("support_tickets").select("rev").eq("id", t).single()).data!.rev;
 const act = (c: any, t: string, v: string, r: number) => c.rpc("support_action", { _ticket: t, _action: "assign", _rev: r, _reason: null, _value: v });
 
-const T = (await p1.rpc("support_open", { _school: S1, _title: "ط��بعة المكتب", _body: "الطابعة لا تعمل منذ الصباح", _assignee: null, _client_key: crypto.randomUUID() })).data as string;
+const T = (await p1.rpc("support_open", { _school: S1, _title: "طابعة المكتب", _body: "الطابعة لا تعمل منذ الصباح", _assignee: null, _client_key: crypto.randomUUID() })).data as string;
 check("1 ticket opened by the principal", !!T);
 check("2 principal can assign inside own branch", !(await act(p1, T, id.a1, await rev(T))).error);
 const c1 = await p1.rpc("support_route_candidates", { _school: S2, _dept: null, _q: null, _ticket: T });

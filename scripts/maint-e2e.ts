@@ -164,7 +164,7 @@ try {
     !!bfAdd.error && !bus3.error && b3?.license_state === "soon" && b3?.inspection_state === "valid" && (await ntL(tro.id)) === 1 && (await ntL(bfol.id)) === 1 && insp === 0, [bus3.error, b3?.license_state]);
 
   // files + isolation + suspension
-  const f1 = await prin.c.rpc("create_mt_file", { _id: R, _name: "صورة.jpg", _mime: "image/jpeg", _size: 1000 });
+  const f1 = await prin.c.rpc("create_mt_file", { _id: R, _name: "صو��ة.jpg", _mime: "image/jpeg", _size: 1000 });
   const f2 = await outsider.c.rpc("create_mt_file", { _id: R, _name: "x.jpg", _mime: "image/jpeg", _size: 1000 });
   const canF = async (c: any) => (await c.rpc("can_read_file", { _file: f1.data?.[0]?.id })).data === true;
   check("22 attachment: requester adds; follow-up reads; outsider cannot add/read", !f1.error && !!f2.error && (await canF(fol.c)) && !(await canF(outsider.c)), [f1.error]);

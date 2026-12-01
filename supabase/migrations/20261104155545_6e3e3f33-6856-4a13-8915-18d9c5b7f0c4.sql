@@ -228,7 +228,7 @@ begin
   end if;
   insert into cv_events(visit_id,actor,action) values(v.id,auth.uid(), case when _submit then 'submit' else 'save' end);
   if _submit then
-    perform _notify(u.user_id, v.school_id, 'visit', 'زيارة صفية بانتظار الاعتما��', null, '/app/visits?id='||v.id, 'cv-sub-'||v.id||'-'||extract(epoch from now())::bigint)
+    perform _notify(u.user_id, v.school_id, 'visit', 'زيارة صفية بانتظار الاعتماد', null, '/app/visits?id='||v.id, 'cv-sub-'||v.id||'-'||extract(epoch from now())::bigint)
     from (select distinct m.user_id from memberships m where m.school_id=v.school_id and m.is_active and m.user_id<>auth.uid()
             and _perm_allows_user(v.school_id, m.user_id, 'ev_visits', 'approve')
             and not exists(select 1 from teachers t where t.id=v.teacher_id and t.user_id=m.user_id)) u;

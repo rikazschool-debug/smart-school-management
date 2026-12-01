@@ -325,7 +325,7 @@ begin
   select * into l from hr_letters where id=_id for update;
   if not found or not _hr_l_ok(l.employee_id,'issue') then raise exception 'غير موجود أو غير مصرح'; end if;
   select * into e from hr_employees where id=l.employee_id; select * into t from hr_letter_templates where id=l.template_id;
-  if e.user_id = auth.uid() then raise exception 'لا يصدر الموظف خطابًا لنفسه'; end if;
+  if e.user_id = auth.uid() then raise exception 'لا يصدر الموظف خطابًا لن��سه'; end if;
   if l.rev <> _rev then raise exception 'تغيّر الطلب؛ حدّث الصفحة'; end if;
   if l.status = 'issued' then raise exception 'صدر هذا الخطاب سابقًا'; end if;
   if t.needs_review and l.status <> 'approved' then raise exception 'يحتاج هذا النوع مراجعة واعتمادًا قبل الإصدار'; end if;

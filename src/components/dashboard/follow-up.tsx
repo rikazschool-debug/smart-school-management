@@ -24,7 +24,7 @@ export const sortAttention = (rows: Attention[]) => [...rows].sort((a, b) => (a.
 /** Only items with a real event (count > 0), most urgent first. */
 export const followUpItems = (rows: Attention[]) => sortAttention(rows.filter((r) => (r.count ?? 0) > 0));
 
-/** Where a staff absence alert opens: a teacher → «الجدول المدرسي ← البدلاء» with that teacher and day picked; admin staff → HR attendance. */
+/** Where a staff absence alert opens: a teacher �� «الجدول المدرسي ← البدلاء» with that teacher and day picked; admin staff → HR attendance. */
 export const absenceLink = (a: StaffAbsence) =>
   a.category === "teacher" && a.teacher_id ? { to: "/app/schedule" as const, search: { tab: "subs" as const, teacher: a.teacher_id, date: a.date } } : { to: "/app/hr/attendance" as const, search: {} };
 

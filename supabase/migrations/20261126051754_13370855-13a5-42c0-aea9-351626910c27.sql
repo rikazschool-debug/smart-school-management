@@ -41,7 +41,7 @@ insert into public.au_events(code,label,recipients,section,area,source,source_ki
  ('adm.duty.changed','تغيير مناوبة',array['staff'],'duty_rosters','school','adm_duty_changes','trigger','فوري','normal','change_id','إشعار قائم عند الاستبدال','registered',null),
  ('adm.meeting.upcoming','اجتماع قادم',array['organizer','staff'],'meetings','school','adm_meetings','scan','يومي','normal','meeting_id+day','adm_daily_reminders','blocked','مغطى بوظيفة قائمة'),
  ('adm.doc.expiring','قرب انتهاء وثيقة مدرسية',array['principal','owner'],'org_docs','shared','org_docs','scan','يومي','normal','doc_id+expiry',null,'registered',null),
- ('fin.payment.recorded','تسجيل عملية سداد',array['accountant','principal'],'student_finance','school','sf_collections','trigger','فوري','sensitive','collection_id','إشعار ولي الأمر قائم','registered','��شعار داخلي فقط؛ لا مبالغ في النص'),
+ ('fin.payment.recorded','تسجيل عملية سداد',array['accountant','principal'],'student_finance','school','sf_collections','trigger','فوري','sensitive','collection_id','إشعار ولي الأمر قائم','registered','إشعار داخلي فقط؛ لا مبالغ في النص'),
  ('fin.payment.cancelled','إلغاء عملية سداد',array['accountant','owner'],'student_finance','school','sf_events','trigger','فوري','sensitive','collection_id',null,'registered',null),
  ('fin.due.soon','قرب موعد الاستحقاق',array['accountant'],'student_finance','school','sf_obligations','existing_job','يومي 08:30','sensitive','obligation_id+due','sf_due_tick (08:30) يذكّر الأسر','blocked','لا تكرار تذكير الأسر'),
  ('fin.due.overdue','تأخر السداد',array['accountant','principal'],'student_finance','school','sf_obligations','scan','يومي','sensitive','obligation_id+week','sf_due_tick','registered','للإدارة فقط'),

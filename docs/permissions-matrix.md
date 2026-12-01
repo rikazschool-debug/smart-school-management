@@ -113,7 +113,7 @@ Since the homework/tests simplification, term gradebooks are a read-only adminis
 | Assessment plans & grading periods | create/approve/version/lock | read | read | read | read | — | — |
 | Enter / import / link homework marks, family note | — | — | own live-assignment courses, open period, reopen or live exception only | — | — | — | — |
 | Deadline exception (course or one student, reason, expiry ≤30 days, revoke) | yes (not on a locked period) | — | — | — | — | — | — |
-| Review (accept / return with reason) | only if the subject's department has no active head (flagged) | own department only | — | — | — | — | — |
+| Review (accept / return with reason) | only if the subject's department has no active head (flagged) | own department only | — | — | — | ��� | — |
 | Approve (bound to the reviewed version, blocked on homework source drift) + lock, publish preview/publish (incomplete needs confirmation, repeat = no-op), reopen one gradebook (reason) | yes | — | — | — | — | — | — |
 | Correction request after lock | decide | — | request | — | — | — | — |
 | Read gradebooks / reports | school | own department | own courses | assigned teachers' courses | branch summary (no student marks edit) | none (no direct archive path since simplification) | none |
@@ -550,7 +550,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 | الدور | مجموعة الفصل | محادثة جديدة | محادثات المعلم السابقة |
 |---|---|---|---|
 | الطالب | تبويب في فصله | إدارة مدرسته + المرشد الطلابي | قراءة فقط |
-| ولي الأمر | تبويب في فصول أبنائه | إدارة مدرسة الابن المختار + المرشد الطلابي | قراءة فقط |
+| ولي الأمر | تبويب في فصول أبنائه | إ��ار�� مدرسة الابن المختار + المرشد الطلابي | قراءة فقط |
 | المعلم | فصوله المسندة | كما كان | يرسل |
 | المدير/المالك | يفتحها من الفصول ويديرها | كما كان | — |
 
@@ -570,7 +570,7 @@ Calls with no branch: owner only. Deny overrides grant. Revoking listen stops an
 
 ## Nov 11 2026 — شجرة منطقة العمل والتسكين (prompt-332)
 - «أولياء الأمور والطلاب ← تسكين الطلاب ونقلهم بين الشعب» (people_family.place) يمنحه المالك للموظف أو لدور مخصص بنطاق الفرع/المجموعة. لا يمنح تعديل ملفات الطلاب أو أولياء الأمور أو ربطهم؛ يحتاج الموظف أيضًا صلاحية عرض الطلاب إن لم يكن العرض ضمن دوره.
-- تف��يض people_family.edit القائم يحتفظ بالتسكين للتوافق؛ منع place الصريح يوقف التسكين حتى مع edit. الوكيل بلا تفويض لا يسكّن.
+- تفويض people_family.edit القائم يحتفظ بالتسكين للتوافق؛ منع place الصريح يوقف التسكين حتى مع edit. الوكيل بلا تفويض لا يسكّن.
 - الوسوم تحت «الوسوم وبطاقات الأشخاص والملاحظات»: عرض البطاقة people.view، تعيين/إزالة الوسوم people.tags_assign، إدارة القاموس people.tags_manage (المجموعة فقط). لا تعديل ملفات أو إنشاء حسابات بسبب تفويض الوسوم.
 - الإعداد الأكاديمي والمقررات/التكليفات والتكليفات/الطلبات والنتائج تظهر مع أقسامها الفرعية وقيد الدور الحالي. هذه عناصر توضيحية مقفلة، وليست منحًا جديدًا لإدارة الأكاديميات أو الجدول أو النماذج. عرض الجدول المنشور لكل المدرسة يبقى تفويض school_schedule.view المستقل.
 - لم تُعدل صلاحيات أي موظف فعلي تلقائيًا. تحقق: placement-perm-e2e 21/21، rls-e2e 94/94، رحلة مالك للشجرة ووكيل تجريبي للتسكين على الكمبيوتر والجوال.
@@ -870,6 +870,6 @@ Guidance / gifted / remedial grants (view/record/manage/export) are now accepted
 - فروق خدمة إشعارات الجوال الموجودة: وصف بصمات وصلاحيات قائمة فقط؛ المقارنة صارمة خارجها وتمنع أي تعارض لاحق مع ملفات التطبيق. دور push_worker في الاستعادة المعزولة هوية بلا تسجيل دخول أو كلمة مرور أو عضويات أو تجاوز RLS، وليس تعديلًا للدور الحقيقي. لا تغيير لصلاحيات MCP أو الخدمات.
 | العملية | الحدود |
 |---|---|
-| تنظيف مجموعات اختبار السحابة | سبعة مصادر ثابتة البصمة تخص السحابة فقط، خارج ترحيلات VPS؛ لا تنفيذ حذف في QA، ولا اختراع سجل سحابي مفقود |
+| تنظيف مجموعات اختبار السحابة | سبعة مصادر ثابتة ��لبصمة تخص السحابة فقط، خارج ترحيلات VPS؛ لا تنفيذ حذف في QA، ولا اختراع سجل سحابي مفقود |
 | اختيار سنة المقرر متعدد الشعب | خيارات المدرسة المقروءة بالصلاحيات الحالية فقط؛ لا اعتماد تلقائي لسنة قيد التجهيز، ولا تغيير لعام المدرسة الحالي |
 | هوية HR في my_profile | هوية صاحب الجلسة نفسه من الملف النشط عند غياب هويته السابقة؛ لا تعديل بيانات، ولا تنفيذ للزائر؛ الترحيلة البديلة لا تُطبق مرتين |

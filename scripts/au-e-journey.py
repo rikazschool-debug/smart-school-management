@@ -59,7 +59,7 @@ async def main():
         await panel.locator('select').filter(has=page.locator('option[value="payment_reminder_v1"]')).select_option('payment_reminder_v1')
         for k,v in [('1','guardian_name'),('2','overdue'),('3','overdue_since'),('4','term_label')]:
             await field(panel,page,'متغير القالب {{'+k+'}}','select').select_option('{{'+v+'}}')
-        param_options = await field(panel,page,'متغير القالب {{1}}','select').inner_text()
+        param_options = await field(panel,page,'��تغير القالب {{1}}','select').inner_text()
         check('family template picker exposes allowed family fields but not section name', 'اسم الطالب' in param_options and 'اسم الشعبة' not in param_options)
         await panel.screenshot(path=str(D/'4_channel_mapping.png'))
         await page.get_by_role('button',name='انتظار',exact=True).click()

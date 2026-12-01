@@ -19,7 +19,7 @@ begin
       begin yr := nullif(x->>'year','')::int; exception when others then yr := null; end;
       if yr is null or yr < 2000 or yr > extract(year from _hr_today())::int + 1 then errs := errs || 'السنة غير صحيحة'::text; end if;
       begin dy := round(nullif(x->>'days','')::numeric,2); exception when others then dy := null; end;
-      if dy is null or dy <= 0 or dy > 365 then errs := errs || 'الأيام ��ين 0.5 و365'::text; end if;
+      if dy is null or dy <= 0 or dy > 365 then errs := errs || 'الأيام بين 0.5 و365'::text; end if;
       if e.id is not null and ty is not null and yr is not null then
         k := 'open:' || e.id || ':' || ty || ':' || yr;
         if k = any(seen) then errs := errs || 'مكرر في الملف (الموظف والنوع والسنة)'::text; end if;

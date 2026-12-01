@@ -33,7 +33,7 @@ async def main():
         check("3 need created, waiting for approval; requester has no approve button", "احتياج بانتظار الاعتماد" in t and await r.get_by_role("button", name="اعتماد الشاغر").count() == 0, t[:600])
         a = await login(br, "apr", 390, 844)
         await a.get_by_role("button", name="اعتماد الشاغر").click(); await a.wait_for_timeout(3000)
-        check("4 approver (phone) opens the vacancy", "شاغر ��فت��ح" in await a.locator("main").inner_text())
+        check("4 approver (phone) opens the vacancy", "شاغر مفتوح" in await a.locator("main").inner_text())
         sw = await a.evaluate("document.documentElement.scrollWidth"); check("5 phone: no horizontal overflow", sw <= 392, sw)
         await r.reload(); await r.wait_for_timeout(3500)
         await r.get_by_role("button").filter(has_text="معلمة علوم —").click(); await r.wait_for_timeout(2500)

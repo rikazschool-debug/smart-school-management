@@ -102,7 +102,7 @@ async def main():
         await tab(p, 6); await p.get_by_role("radio", name="ربط بحساب موجود").click()
         await tab(p, 7); await p.wait_for_timeout(2000)
         rv = await p.get_by_role("tabpanel").inner_text()
-        check("duplicate employee no. + ID flagged", "الرقم الوظيفي مستخدم لموظف آخر" in rv and "رقم اله��ية مسجل لموظف آخر" in rv, rv[-400:])
+        check("duplicate employee no. + ID flagged", "الرقم الوظيفي مستخدم لموظف آخر" in rv and "رقم الهوية مسجل لموظف آخر" in rv, rv[-400:])
         check("save blocked on duplicates", await p.get_by_role("button", name="حفظ بيانات الموظف").is_disabled())
         await p.screenshot(path=SH + "tabs_dup.png")
         # fix → save file without login
