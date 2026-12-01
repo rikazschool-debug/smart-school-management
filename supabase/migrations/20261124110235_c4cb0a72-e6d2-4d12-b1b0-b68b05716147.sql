@@ -221,7 +221,7 @@ create function public._sf_create_tuition(_student uuid,_year uuid) returns void
  select * into st from students where id=_student for update;
  select se.grade_id into g from enrollments en join sections se on se.id=en.section_id where en.student_id=_student and en.year_id=_year and en.status='active' order by en.created_at desc limit 1;
  select * into p from sf_prices where school_id=st.school_id and year_id=_year and grade_id=g and kind='tuition' and status='approved';
- if p.id is null then raise exception 'الرسوم ا��دراسية غير مهيأة أو غير معتمدة'; end if;
+ if p.id is null then raise exception 'الرسوم الدراسية غير مهيأة أو غير معتمدة'; end if;
  for t in 1..2 loop
   insert into sf_obligations(student_id,school_id,year_id,term,kind,price_id,price_snapshot,original,amount) values(st.id,st.school_id,_year,t,'tuition',p.id,to_jsonb(p),case when t=1 then p.term1 else p.term2 end,case when t=1 then p.term1 else p.term2 end) on conflict do nothing returning id into bid;
   if bid is not null then perform _sf_event(st.school_id,st.id,'obligation_create',bid,null,jsonb_build_object('term',t,'kind','tuition','amount',case when t=1 then p.term1 else p.term2 end)); end if;

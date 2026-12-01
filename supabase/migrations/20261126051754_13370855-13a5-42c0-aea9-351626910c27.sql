@@ -31,7 +31,7 @@ alter table public.au_events add column section text, add column area text not n
 alter table public.au_events add constraint au_events_status check (status in ('registered','wired','tested','blocked'));
 alter table public.au_events add constraint au_events_kind check (source_kind in ('trigger','scan','existing_job'));
 alter table public.au_events add constraint au_events_sens check (sensitivity in ('normal','sensitive','restricted'));
-update public.au_events set section='admin_tasks', source='adm_tasks', source_kind='scan', timing='كل 15 دقيقة (فحص مف��رس school_id,status,due_date)',
+update public.au_events set section='admin_tasks', source='adm_tasks', source_kind='scan', timing='كل 15 دقيقة (فحص مفهرس school_id,status,due_date)',
   dedupe='task_id + due_date', status='tested', existing='adm_daily_reminders يذكّر المكلَّف قبل الموعد بيوم — لا تداخل', recipients=array['assigner','assignee'] where code='adm.task.overdue';
 insert into public.au_events(code,label,recipients,section,area,source,source_kind,timing,sensitivity,dedupe,existing,status,note) values
  ('adm.task.created','إنشاء تكليف إداري',array['assigner','assignee'],'admin_tasks','school','adm_tasks','trigger','فوري عند الإدراج','normal','task_id','adm_task_create يُشعر المكلَّف','registered','تكرار مع إشعار قائم'),

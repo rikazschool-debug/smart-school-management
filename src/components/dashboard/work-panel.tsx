@@ -17,7 +17,7 @@ export function workSummary(rows: Row[], kind: "homework" | "test", now = Date.n
   return { total: mine.length, by, dueSoon };
 }
 
-/** «الواجبات والاخت��ارات»: quick switch between the two sections; each opens its own page. */
+/** «الواجبات والاختبارات»: quick switch between the two sections; each opens its own page. */
 export function WorkPanel({ rows, homework, tests }: { rows: Row[] | undefined; homework: boolean; tests: boolean }) { const t = useT();
   const [kind, setKind] = useState<"homework" | "test">(homework ? "homework" : "test");
   if (!homework && !tests) return null;

@@ -116,7 +116,7 @@ BEGIN
   SELECT coalesce(x.label,s.name) INTO nm FROM school_year_stages x JOIN stages s ON s.id=x.stage_id WHERE x.school_id=_school AND x.year_id=_year AND x.stage_id=_id;
   IF nm IS NULL THEN RAISE EXCEPTION 'المرحلة غير مهيأة في المدرسة والعام المحددين'; END IF;
   SELECT count(*) INTO c FROM school_year_grades x JOIN grades g ON g.id=x.grade_id WHERE x.year_id=_year AND g.stage_id=_id;
-  IF c>0 THEN RAISE EXCEPTION '%', 'هذه المرحلة تضم '||_ar_count(c,'صفًا واحدًا','صفّين','صفوف','صف��ا') USING errcode='23503'; END IF;
+  IF c>0 THEN RAISE EXCEPTION '%', 'هذه المرحلة تضم '||_ar_count(c,'صفًا واحدًا','صفّين','صفوف','صفًا') USING errcode='23503'; END IF;
   SELECT count(*) INTO c FROM sections sc JOIN grades g ON g.id=sc.grade_id WHERE sc.year_id=_year AND g.stage_id=_id;
   IF c>0 THEN RAISE EXCEPTION '%', 'هذه المرحلة مرتبطة '||_ar_count(c,'بشعبة واحدة','بشعبتين','شعب','شعبة','بـ') USING errcode='23503'; END IF;
   IF EXISTS(SELECT 1 FROM sv5_measures WHERE year_id=_year AND stage_id=_id) THEN RAISE EXCEPTION 'هذه المرحلة مرتبطة بمقاييس إشرافية في هذا العام' USING errcode='23503'; END IF;

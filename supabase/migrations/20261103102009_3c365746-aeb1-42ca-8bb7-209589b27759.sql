@@ -391,7 +391,7 @@ begin
   end if;
   if length(btrim(coalesce(_d->>'description',''))) < 2 then raise exception 'البيان مطلوب'; end if;
   if length(btrim(coalesce(_d->>'supplier',''))) < 2 then raise exception 'المورد مطلوب'; end if;
-  if v_tax and v_inv is null then raise exception 'رقم الفاتورة مطلوب للفاتورة الضريبية'; end if;
+  if v_tax and v_inv is null then raise exception 'رقم الفاتورة مطلوب للف��تورة الضريبية'; end if;
   if v_pd is null or v_pd > _pc_today() then raise exception 'تاريخ الشراء غير صالح'; end if;
   if v_id is not null and v_id > _pc_today() then raise exception 'تاريخ الفاتورة لا يتجاوز اليوم'; end if;
   if v_cat is not null and not exists(select 1 from pc_categories where id=v_cat and org_id=_org) then raise exception 'تصنيف غير صالح'; end if;

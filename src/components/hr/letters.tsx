@@ -28,7 +28,7 @@ export type LetterTpl = { id: string; name: string; kind: string; version: numbe
 export type LetterVar = { key: string; label: string; comp?: boolean };
 
 export const L_STATUS: Record<string, string> = {
-  requested: "بانتظار المراجعة", approved: "معتمد — بانتظار الإصدار", returned: "أُعيد للتعديل", rejected: "مرفوض",
+  requested: "بانتظار المراجعة", approved: "معتمد — بانتظار الإصدار", returned: "أُعيد لل��عديل", rejected: "مرفوض",
   issued: "صادر", cancelled: "ملغى", superseded: "استُبدل بتصحيح",
 };
 export const L_KIND: Record<string, string> = { employment: "تعريف بالعمل", salary: "تعريف بالراتب", experience: "شهادة خبرة", other: "أخرى" };

@@ -426,7 +426,7 @@ create or replace function public.adm_live_host(_id uuid, _action text, _user uu
 declare m adm_meetings; x adm_meeting_members; pu int; begin
   select * into m from adm_meetings where id=_id for update;
   if m.id is null or _adm_live_role(_id) is distinct from 'host' then raise exception 'هذا الإجراء لمضيف الاجتماع فقط'; end if;
-  if m.live_status <> 'live' then raise exception 'الاجتماع غير مباشر الآن'; end if;
+  if m.live_status <> 'live' then raise exception 'الاجتم��ع غير مباشر الآن'; end if;
   if _action = 'end' then
     update adm_meetings set live_status='ended', live_ended_at=now(), status='held', screen_sharer=null, screen_since=null, updated_at=now() where id=_id;
     update adm_meeting_presence set left_at=coalesce(left_at, now()) where meeting_id=_id;
