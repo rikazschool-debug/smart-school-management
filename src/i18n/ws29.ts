@@ -424,7 +424,7 @@ const en: Dict = {
   "نُشر": "Published",
   "أُوقف": "Withdrawn",
   "أُرفق ملف": "File attached",
-  "حُذف ملف": "File removed",
+  "حُذف ��لف": "File removed",
   "ال��حتوى أو ملف مرفق": "Content or an attached file",
   "تأكيد خلو المورد من بيانات الطلاب والشواهد الشخصية": "Confirmation that the resource has no student data or personal evidence",
   "جارية الآن": "Live now",

@@ -79,7 +79,7 @@ DECLARE g edu_programs; nid uuid; BEGIN
   SELECT * INTO g FROM edu_programs WHERE id=_id AND school_id=_school FOR UPDATE;
   IF g.id IS NULL THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
   IF g.rev IS DISTINCT FROM _rev THEN RAISE EXCEPTION 'عُدل السجل؛ أعد فتحه'; END IF;
-  IF g.status NOT IN ('planned','in_progress') THEN RAISE EXCEPTION 'البرنامج المنتهي أو الم��غى يُعاد فتحه قبل التعديل'; END IF;
+  IF g.status NOT IN ('planned','in_progress') THEN RAISE EXCEPTION 'البرنامج المنتهي أو الملغى يُعاد فتحه قبل التعديل'; END IF;
   UPDATE edu_programs SET kind=_p->>'kind',domain=_p->>'domain',title=trim(_p->>'title'),target=trim(coalesce(_p->>'target','')),objectives=trim(_p->>'objectives'),activities=trim(coalesce(_p->>'activities','')),indicator=trim(_p->>'indicator'),start_date=(_p->>'start_date')::date,end_date=(_p->>'end_date')::date,rev=rev+1 WHERE id=_id;
   INSERT INTO edu_program_events(program_id,action) VALUES(_id,'update');
   RETURN _id;

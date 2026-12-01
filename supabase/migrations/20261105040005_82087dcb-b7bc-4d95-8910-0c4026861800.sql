@@ -80,7 +80,7 @@ begin
       stage := 'd' || th;
     end if;
     if stage='expired' then
-      ttl := 'انتهت مدة عقد ' || r.full_name || ' دون تجديد سار��';
+      ttl := 'انتهت مدة عقد ' || r.full_name || ' دون تجديد ساري';
       body := 'العقد ' || r.contract_no || ' انتهى في ' || r.end_date || '. جدّد العقد أو أنهِه بسبب موثق.';
     else
       ttl := 'عقد ' || r.full_name || ' ينتهي بعد ' || r.left_days || ' يومًا';

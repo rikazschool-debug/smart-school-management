@@ -468,7 +468,7 @@ update public.au_events e set status='wired', source_kind=v.kind, recipients=v.r
  ('adm.doc.expiring','scan',array['owner'],'حسب جدولة القاعدة',null,'shared',null,'doc+expires_on',null),
  ('evt.registration.closed','scan',array['organizer'],'حسب جدولة القاعدة',null,null,null,'item',null),
  ('evt.capacity.full','trigger',array['organizer'],'فوري بعد حفظ المعاملة',null,null,null,'item',null),
- ('fin.transport.subscribed','trigger',array['accountant','transport_officer'],'فوري بعد حفظ المعاملة',null,null,null,'transport row',null),
+ ('fin.transport.subscribed','trigger',array['accountant','transport_officer'],'ف��ري بعد حفظ المعاملة',null,null,null,'transport row',null),
  ('people.student.created','trigger',array['student_affairs','vice'],'فوري بعد حفظ المعاملة',null,null,null,'student',null),
  ('api.key.expiring','scan',array['owner'],'حسب جدولة القاعدة',null,'central',null,'key+expires_at',null),
  ('api.webhook.failed','scan',array['owner'],'حسب جدولة القاعدة',null,'central',null,'org+day','الإرسال يبقى يدويًا')) v(code,kind,rc,tm,sec,area,src,dd,nt) where e.code=v.code;

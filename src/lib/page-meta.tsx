@@ -30,7 +30,7 @@ export function pickNavKey(path: string, entries: { key: NavKey; to: string; tab
 /** Short purpose line for pages that do not supply their own description. */
 export const NAV_DESC: Partial<Record<NavKey, string>> = trLabels({
   collaboration: "مساحة مهنية للكادر لتبادل الخبرات ومواد المكتبة الرقمية.",
-  family_requests: "طلبات أولياء الأمور المقدَّمة للمدرسة ومتابعة حالتها والرد عليها.",
+  family_requests: "طلبات أولياء الأمور المقدَّمة للمدرس�� ومتابعة حالتها والرد عليها.",
   signup_requests: "طلبات الانضمام إلى المنصة ومراجعتها واتخاذ القرار بشأنها.",
   platform_notices: "إشعارات تصدرها المنصة للمجموعات والمستخدمين.",
   platform_subs: "اشتراكات المجموعات والأقسام المتاحة في كل باقة.",
@@ -43,7 +43,7 @@ export const NAV_DESC: Partial<Record<NavKey, string>> = trLabels({
   homework: "إنشاء الواجبات ومتابعة التسليم والتصحيح.",
   tests: "إعداد الاختبارات وتصحيحها واعتماد نتائجها ونشرها.",
   student_guidance: "سجلات التوجيه الطلابي والمتابعة والخطط الفردية.",
-  gifted_care: "برامج رعاية الموهوبين والترشيحات والمشاركي��.",
+  gifted_care: "برامج رعاية الموهوبين والترشيحات والمشاركين.",
   remedial_plans: "الخطط العلاجية للطلاب ومتابعة تنفيذها.",
   supervision: "زيارات الإشراف التربوي ونماذجها واعتمادها.",
   results: "نتائج الطلاب المنشورة.",
