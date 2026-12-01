@@ -50,7 +50,7 @@ begin
   -- published result is frozen; only the response/resolution fields may change afterwards
   if old.published_at is not null and (new.published_total is distinct from old.published_total or new.published_scores is distinct from old.published_scores
      or new.published_comments is distinct from old.published_comments or new.scores is distinct from old.scores or new.criteria is distinct from old.criteria
-     or new.evidence is distinct from old.evidence or new.employee_id<>old.employee_id or new.evaluator<>old.evaluator) then raise exception 'النت��جة المنشورة ثابتة'; end if;
+     or new.evidence is distinct from old.evidence or new.employee_id<>old.employee_id or new.evaluator<>old.evaluator) then raise exception 'النتيجة المنشورة ثابتة'; end if;
   if new.criteria is distinct from old.criteria then raise exception 'معايير التقييم ثابتة بعد الإسناد'; end if;
   return new;
 end $$;

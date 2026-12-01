@@ -536,7 +536,7 @@ declare c record; n int := 0; u uuid; begin
       and exists(select 1 from memberships m where m.user_id=t.user_id and m.school_id=c.school_id and m.is_active)
       and not exists(select 1 from conversation_members x where x.conversation_id=_conv and x.user_id=t.user_id and x.left_at is null) loop
     insert into conversation_members(conversation_id, user_id, role, source, visible_from) values (_conv, u, 'member', 'derived', case when c.history_policy='full' then '-infinity'::timestamptz else now() end);
-    perform _notify(u, c.school_id, 'group', 'أُضفت إلى مجموعة: ' || c.title, 'عضوية تلقائية من القسم', _conv_link(_conv), 'grp-add:' || _conv || ':' || u || ':' || extract(epoch from now())::bigint);
+    perform _notify(u, c.school_id, 'group', 'أُضفت إلى مجموعة: ' || c.title, 'عضوية تلقائية من ال��سم', _conv_link(_conv), 'grp-add:' || _conv || ':' || u || ':' || extract(epoch from now())::bigint);
     insert into comm_audit(org_id, school_id, conversation_id, action, details) values (c.org_id, c.school_id, _conv, 'derived_add', jsonb_build_object('user', u));
     n := n + 1;
   end loop;

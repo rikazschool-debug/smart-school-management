@@ -80,7 +80,7 @@ try {
   await grant(vice.id, "ev_monthly", "export"); const ex1 = await vice.c.rpc("ev_export_log", { _org: org, _what: "monthly-x" });
   check("10 export is a separate grant", !!ex0.error && !ex1.error, [ex0.error, ex1.error]);
   // forms
-  const fd0 = await vice.c.rpc("ev_form_save", { _org: org, _kind: "monthly", _role: "admin", _title: "نموذج إداري م��دل", _desc: null, _items: form.items, _publish: false });
+  const fd0 = await vice.c.rpc("ev_form_save", { _org: org, _kind: "monthly", _role: "admin", _title: "نموذج إداري معدل", _desc: null, _items: form.items, _publish: false });
   await grant(vice.id, "ev_forms", "edit", "org");
   const fd1 = await vice.c.rpc("ev_form_save", { _org: org, _kind: "monthly", _role: "admin", _title: "نموذج إداري معدل", _desc: null, _items: form.items.slice(0, -1), _publish: false });
   const fp0 = await vice.c.rpc("ev_form_save", { _org: org, _kind: "monthly", _role: "admin", _title: "نموذج إداري معدل", _desc: null, _items: form.items.slice(0, -1), _publish: true });

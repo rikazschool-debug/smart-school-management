@@ -255,7 +255,7 @@ begin
   if pr.kind = 'need' then
     if not exists(select 1 from pc_expense_lines where expense_id=_eid and need_line_id is not null) then raise exception 'اربط بندًا واحدًا على الأقل ببنود طلب الاحتياج'; end if;
     for nl in select n.* from pc_need_lines n where n.request_id=v and n.id in (select need_line_id from pc_expense_lines where expense_id=_eid) loop
-      if _pc_need_used(nl.id, false) > nl.qty then raise exception 'الكمية لبند «%» تتجاوز المتبقي (% من %)', nl.description, nl.qty - (_pc_need_used(nl.id, false) - (select sum(qty) from pc_expense_lines where expense_id=_eid and need_line_id=nl.id)), nl.qty; end if;
+      if _pc_need_used(nl.id, false) > nl.qty then raise exception 'الكمية لبند «%» تت��اوز المتبقي (% من %)', nl.description, nl.qty - (_pc_need_used(nl.id, false) - (select sum(qty) from pc_expense_lines where expense_id=_eid and need_line_id=nl.id)), nl.qty; end if;
     end loop;
   end if;
   update pc_expenses set custom=_pc_check_answers(flds, coalesce(_d->'custom','{}'), false, _eid), purchase_request_id=v where id=_eid;

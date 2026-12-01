@@ -83,7 +83,7 @@ begin
     ('bus',4,'كهرباء',false,array['بطارية','إنارة','حساسات']),
     ('bus',5,'تكييف',false,array['لا يبرد','تسريب']),
     ('bus',6,'هيكل',false,array['أبواب','زجاج','مقاعد','صدمات']),
-    ('bus',7,'صيانة دورية',false,array['ت��يير زيت','فحص دوري','فلاتر']),
+    ('bus',7,'صيانة دورية',false,array['تغيير زيت','فحص دوري','فلاتر']),
     ('bus',9,'أخرى',true,array[]::text[])) v(kind,sort,name,oth,subs) loop
     insert into mt_categories(kind,name,is_other,sort) values (r.kind,r.name,r.oth,r.sort) returning id into c;
     foreach s in array r.subs loop insert into mt_categories(kind,parent_id,name) values (r.kind,c,s); end loop;
@@ -250,7 +250,7 @@ language plpgsql stable security definer set search_path=public as $$
 declare b mt_buses;
 begin
   select * into b from mt_buses where id=_bus;
-  if b.id is null or not (_mt_ok(auth.uid(),b.school_id,'bus','fleet') or _mt_ok(auth.uid(),b.school_id,'bus','follow') or _mt_ok(auth.uid(),b.school_id,'bus','view')) then raise exception 'غير مصرح' using errcode='42501'; end if;
+  if b.id is null or not (_mt_ok(auth.uid(),b.school_id,'bus','fleet') or _mt_ok(auth.uid(),b.school_id,'bus','follow') or _mt_ok(auth.uid(),b.school_id,'bus','view')) then raise exception 'غي�� مصرح' using errcode='42501'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('at',e.at,'actor',_adm_name(e.actor),'action',e.action,'before',e.before,'after',e.after,'note',e.note) order by e.at desc) from mt_bus_events e where e.bus_id=_bus),'[]');
 end $$;
 

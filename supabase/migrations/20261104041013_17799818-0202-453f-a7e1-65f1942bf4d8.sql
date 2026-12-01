@@ -3,7 +3,7 @@ language plpgsql security definer set search_path=public as $$
 declare me uuid := auth.uid(); org uuid := school_org(_school); rid uuid; cat mt_categories; sub mt_categories; b mt_buses; v_yr int; v_n int; v_ref text; ex uuid[]; r mt_requests;
 begin
   if _kind not in ('school','bus') then raise exception 'نوع غير معروف'; end if;
-  if not _mt_ok(me,_school,_kind,'request') then raise exception 'لا تملك تقديم طلبات % لهذا الفرع', case _kind when 'school' then 'صيانة المدارس' else 'صيانة الباصات' end using errcode='42501'; end if;
+  if not _mt_ok(me,_school,_kind,'request') then raise exception 'لا تملك تقديم طلبات % لهذا الفرع', case _kind when 'school' then 'صيانة ا��مدارس' else 'صيانة الباصات' end using errcode='42501'; end if;
   if _key is not null then select x.id into rid from mt_requests x where x.requested_by=me and x.client_key=_key; if rid is not null then return rid; end if; end if;
   if length(trim(coalesce(_data->>'title',''))) < 3 then raise exception 'العنوان مطلوب'; end if;
   if length(trim(coalesce(_data->>'description',''))) < 5 then raise exception 'وصف العطل مطلوب'; end if;

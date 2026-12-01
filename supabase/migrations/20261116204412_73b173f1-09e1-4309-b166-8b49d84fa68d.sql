@@ -52,7 +52,7 @@ d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (val
   {"title":"الاحتياج","fields":[{"key":"need_ref","label":"الاحتياج المرتبط","type":"text","required":true}]},
   {"title":"الأهداف","fields":[{"key":"goals","label":"الأهداف","type":"goals","required":true}]},
   {"title":"الأنشطة","fields":[{"key":"actions","label":"الأنشطة","type":"actions","required":true},{"key":"review_date","label":"موعد المراجعة","type":"date"}]}]}',
- '{"create":"المشرف مع المعلم","approve":"المدير","view":"المعلم","export":"المدير"}',
+ '{"create":"المشرف مع ال��علم","approve":"المدير","view":"المعلم","export":"المدير"}',
  'مرتبطة باحتياج واحد على الأقل','خطة تطوير'),
 ('program','البرنامج والحضور','تعريف برنامج أو نشاط تطوير؛ تسجيل الحضور والساعات يُشغَّل في المرحلة الرابعة','program',true,
  '{"create":["supervisor","principal"],"approve":"principal","sections":[

@@ -3,7 +3,7 @@ create or replace function public.start_family_conversation(_student uuid, _guar
 declare g record; _k text; st record; cid uuid; key text; begin
   select * into g from guardians where id=_guardian;
   select * into st from students where id=_student;
-  if g is null or st is null then raise exception 'بيانات غير صالحة'; end if;
+  if g is null or st is null then raise exception 'بيانات غير صالح��'; end if;
   if auth.uid() not in (_staff_user, g.user_id) then raise exception 'لا يمكنك بدء محادثة باسم مستخدم آخر'; end if;
   _k := case when _family_ok(_student, _guardian, _staff_user, 'teacher') then 'teacher' when _family_ok(_student, _guardian, _staff_user, 'admin') then 'admin' else null end;
   if _k is null then raise exception 'لا توجد علاقة تعليمية أو أسرية سارية تسمح بهذه المحادثة'; end if;

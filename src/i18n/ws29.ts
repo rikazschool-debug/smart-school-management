@@ -42,7 +42,7 @@ const en: Dict = {
   "مُجابة": "Answered",
   "من تاريخ": "From date",
   "إلى تاريخ": "To date",
-  "ب��ث": "Search",
+  "بحث": "Search",
   "رقم أو اسم": "Number or name",
   "للمراجعة فقط": "Needs review only",
   "لا توجد مكالمات": "No calls",

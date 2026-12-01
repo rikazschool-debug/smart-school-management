@@ -28,7 +28,7 @@ async def main():
         await e.get_by_label("السبب").fill("موعد مستشفى"); await e.get_by_role("button", name="إرسال").click(); await e.wait_for_timeout(2500)
         check("2 end before start refused with a clear message", await e.get_by_text("بعد البداية").count() >= 1)
         await e.get_by_label("ساعة الوصول").fill("08:30"); await e.get_by_role("button", name="إرسال").click(); await e.wait_for_timeout(3000)
-        check("3 request listed as awaiting manager (1 �� 30 ��)", await e.get_by_text("بانتظار المدير المباشر").count() == 1 and await e.get_by_text("1 س 30 د").count() == 1)
+        check("3 request listed as awaiting manager (1 س 30 د)", await e.get_by_text("بانتظار المدير المباشر").count() == 1 and await e.get_by_text("1 س 30 د").count() == 1)
         await e.screenshot(path=SH + "1_emp_phone.png")
         m = await login(br, "mgr")
         await m.goto(B + "/app/team-leave"); await m.wait_for_timeout(3500)
