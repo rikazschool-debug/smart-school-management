@@ -168,7 +168,7 @@ try {
   const cl = (await admin.rpc("_evt_outbox_claim", { _limit: 50, _ready: false })).data as any[];
   for (const r of cl.filter((x) => x.app_id === A1.id)) await admin.rpc("_evt_outbox_done", { _id: r.id, _status: "waiting_template", _detail: "no_template" });
   const lg = (await admin.from("evt_log").select("details").eq("app_id", A1.id).eq("action", "notify")).data!.filter((l: any) => l.details.channel === "whatsapp");
-  // Approved rule (Nov 30 2026): an unsent message replaced by a newer one for the same application is «superseded��;
+  // Approved rule (Nov 30 2026): an unsent message replaced by a newer one for the same application is «superseded»;
   // only the latest stays waiting for a template.
   const st = (k: string) => lg.filter((l: any) => l.details.kind === k).map((l: any) => l.details.status);
   check("24 older messages are superseded by the newer one; the latest is logged as no_template and kept waiting",

@@ -81,7 +81,7 @@ export const ar: Dict = {
   "auth.resend": "إعادة الإرسال",
   "auth.change": "تغيير",
   "auth.signIn": "دخول",
-  "auth.orUsernamePassword": "أو باسم المستخدم وكلمة الم��ور",
+  "auth.orUsernamePassword": "أو باسم المستخدم وكلمة المرور",
   "auth.signUp": "إنشاء حساب",
   "auth.resetPassword": "استعادة كلمة المرور",
   "auth.fullName": "الاسم الكامل",

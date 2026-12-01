@@ -381,7 +381,7 @@ begin
     if not v_own then raise exception 'اختر العهدة، أو مسار «من مال الموظف»'; end if;
     v_school := nullif(_d->>'school_id','')::uuid;
     if school_org(v_school) is distinct from _org then raise exception 'الفرع خارج المؤسسة'; end if;
-    if not _pc_ok(_org, me, 'create', v_school, me, null) then raise exception '��ير مصرح' using errcode='42501'; end if;
+    if not _pc_ok(_org, me, 'create', v_school, me, null) then raise exception 'غير مصرح' using errcode='42501'; end if;
     v_ben := v_school;
   end if;
   if v_corr is not null then

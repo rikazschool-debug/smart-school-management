@@ -63,7 +63,7 @@ export function useT() {
   return useCallback((key: string, params?: Params) => translate(key, params, lang), [lang]);
 }
 
-/** t بلا hook للاستعمال خارج المكوّنات (ثوابت داخل دوال، رسائل). لا يعيد ��لرسم وحده. */
+/** t بلا hook للاستعمال خارج المكوّنات (ثوابت داخل دوال، رسائل). لا يعيد الرسم وحده. */
 export const t = (key: string, params?: Params) => translate(key, params);
 /** اسم بديل مطابق لتطبيق الجوال. */
 export const tr = t;

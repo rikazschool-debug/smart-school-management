@@ -26,7 +26,7 @@ async function teardown(f: { orgs: string[]; schools: string[]; users: string[] 
 if (process.argv[2] === "teardown") { await teardown(JSON.parse(readFileSync(FX, "utf8"))); process.exit(0); }
 
 const run = Date.now(), pw = "Test-" + crypto.randomUUID();
-const NAMES: Record<string, string> = { ownerA: "مالك مجموعة الفعاليات", p1: "مدير مدرسة الفعاليات", p2: "مدير المدرسة الثانية", v1: "وكيل مدرسة الفعاليات", t1: "معلم مفوض", g1: "ولي أمر لأخوين", g2: "ولي أمر آخر", ownerB: "مالك مؤسسة أخرى", pB: "مدير مؤسسة أخرى" };
+const NAMES: Record<string, string> = { ownerA: "مالك مجموعة الفعاليات", p1: "مدير مدرسة الفعاليات", p2: "مدير المدرسة الثانية", v1: "وكيل مدرسة الفعاليات", t1: "معلم مفوض", g1: "ولي أمر لأخوين", g2: "ولي أمر آخر", ownerB: "مالك م��سسة أخرى", pB: "مدير مؤسسة أخرى" };
 const users: Record<string, { id: string; email: string }> = {};
 const orgs: string[] = [], S: string[] = [], kids: Record<string, string> = {};
 const save = () => { mkdirSync(DIR, { recursive: true }); writeFileSync(FX, JSON.stringify({ orgs, schools: S, kids, users: Object.values(users).map((u) => u.id), pw, ...Object.fromEntries(Object.entries(users).map(([k, v]) => [k, v.email])) })); };
@@ -86,7 +86,7 @@ try {
 
   // ---------- external course + form ----------
   const sessions = [{ title: "الأولى", starts_at: soon(72), ends_at: soon(74) }, { title: "الثانية", starts_at: soon(96), ends_at: soon(98) }];
-  const c1 = await R(p1, "evt_save", { _p: { kind: "course", school_id: S1, title: "دورة البرمجة للناشئين", audience: "both", capacity: "2", mode: "in_person", location: "م��مل الحاسب", sessions } });
+  const c1 = await R(p1, "evt_save", { _p: { kind: "course", school_id: S1, title: "دورة البرمجة للناشئين", audience: "both", capacity: "2", mode: "in_person", location: "معمل الحاسب", sessions } });
   check("5 principal creates course draft", !c1.e && !!c1.d?.id, c1.e);
   const C1 = c1.d.id; let rev = c1.d.rev;
   // legacy per-course form flow: drop the form auto-applied from section settings (covered by evt-forms-e2e)

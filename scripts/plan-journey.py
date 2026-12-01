@@ -22,7 +22,7 @@ async def main():
             await stu.wait_for(timeout=30000); txt = await o.get_by_role("list", name="الطلاب").inner_text()
             check(f"[{tag}] student cards show grade, section and C-Smart", "ثاني" in txt and "شعبة أ" in txt and "C-Smart" in txt, txt)
             await o.get_by_label("بحث عن طالب").fill(f"CS{F['run']}1"); await expect(o.get_by_role("list", name="الطلاب").get_by_role("button")).to_have_count(1, timeout=20000)
-            await o.get_by_role("list", name="الطل��ب").get_by_role("button").first.click()
+            await o.get_by_role("list", name="الطلاب").get_by_role("button").first.click()
             await o.locator("#plan-course").wait_for(timeout=20000); await o.locator("#plan-course").select_option(index=1)
             await o.screenshot(path=SH + f"step1_{tag}.png")
             await nxt(o); await o.locator("#plan-skill").fill("جمع الكسور"); await o.locator("#plan-skill").press("Enter")

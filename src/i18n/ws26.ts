@@ -1236,7 +1236,7 @@ const ar: Dict = {
   "ws26.homework_question_fields.1218": "إضافة سؤال",
   "ws26.homework_exam_model.1219": "اختيارات متعددة",
   "ws26.homework_exam_model.1220": "صح أو خطأ",
-  "ws26.homework_exam_model.1221": "إكم��ل الفراغ",
+  "ws26.homework_exam_model.1221": "إكمال الفراغ",
   "ws26.homework_exam_model.1222": "توصيل",
   "ws26.homework_exam_model.1223": "إجابة عددية",
   "ws26.homework_exam_model.1224": "ترتيب",
