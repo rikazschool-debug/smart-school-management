@@ -281,7 +281,7 @@ try {
   must(await owner.c.rpc("au_rule_set_active", { _id: rid, _on: false }), "deactivate");
 
   // ---------- 10. permissions, delegation and isolation ----------
-  const grant = async (u: any, keys: string[], effect = "grant") => { for (const k of keys) { const [s, a] = k.split("."); must(await owner.c.rpc("perm_override_set", { _org: org, _user: u.id, _section: s, _action: a, _effect: effect, _scope: "org", _reason: "اختبار المرحلة B" }), k); } };
+  const grant = async (u: any, keys: string[], effect = "grant") => { for (const k of keys) { const [s, a] = k.split("."); must(await owner.c.rpc("perm_override_set", { _org: org, _user: u.id, _section: s, _action: a, _effect: effect, _scope: "org", _reason: "ا��تبار المرحلة B" }), k); } };
   await grant(vice, ["au_view.center", "au_manage.designer", "au_manage.simulate", "au_manage.create", "au_manage.edit"]);
   must(await owner.c.rpc("perm_override_set", { _org: org, _user: vice.id, _section: "student_finance", _action: "view", _effect: "deny", _scope: "org", _reason: "اختبار" }), "deny fin");
   must(await owner.c.rpc("au_deleg_save", { _org: org, _user: vice.id, _schools: [S1], _central: false, _sections: ["student_finance"], _events: null, _actions: null, _recipients: null, _starts: null, _ends: null, _reason: "تفويض مالي تجريبي" }), "deleg");

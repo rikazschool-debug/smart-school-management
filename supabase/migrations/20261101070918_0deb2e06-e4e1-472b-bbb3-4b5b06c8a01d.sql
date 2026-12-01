@@ -260,7 +260,7 @@ declare c record; h record; nid uuid; types text[]; crit jsonb; csum numeric; mx
   lp := coalesce(_d->>'late_policy','none');
   if lp not in ('none','allow','until') then raise exception 'سياسة التأخر غير صالحة'; end if;
   lu := nullif(_d->>'late_until','')::timestamptz;
-  if lp='until' and (lu is null or lu <= due) then raise exception 'الموعد النهائي الإضافي يجب أن يكون بعد موعد التسليم'; end if;
+  if lp='until' and (lu is null or lu <= due) then raise exception 'الموعد النهائي الإضافي يجب أن ��كون بعد موعد التسليم'; end if;
   if lp<>'until' then lu := null; end if;
   mx := nullif(_d->>'max_score','')::numeric;
   if mx is not null and (mx <= 0 or mx > 1000) then raise exception 'الدرجة القصوى بين 0 و1000'; end if;
@@ -473,7 +473,7 @@ declare f record; begin
   select x.* into f from files x where x.id=_file and x.source_type='homework';
   if f is null or not hw_teacher(f.source_id) then raise exception 'غير مصرح'; end if;
   if exists(select 1 from homework where id=f.source_id and status<>'draft') and exists(select 1 from storage.objects o where o.bucket_id='rikaz-files' and o.name=f.storage_path) then
-    raise exception 'لا يُحذف مرفق واجب منشو��؛ استخدم «تعديل بعد النشر» لتوضيح التغيير';
+    raise exception 'لا يُحذف مرفق واجب منشور؛ استخدم «تعديل بعد النشر» لتوضيح التغيير';
   end if;
   update files set source_type='cleanup_due' where id=_file;
 end $$;

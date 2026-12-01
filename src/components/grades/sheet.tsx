@@ -54,7 +54,7 @@ export function GradebookView({ id, school, onBack }: { id: string; school: stri
     for (const e of q.data?.entries ?? []) m[k(e["student_id"], e["item_id"])] = { status: e["status"], score: e["score"] == null ? "" : String(e["score"]), at: e["at"] };
     return m;
   }, [q.data]);
-  // refresh keeps unsaved local edits (and their original base) — a refetch never wipes typed values
+  // refresh keeps unsaved local edits (and their original base) ��� a refetch never wipes typed values
   useEffect(() => {
     if (!q.data) return;
     setCells((prev) => { const m: Record<string, Cell> = {}; for (const [key, v] of Object.entries(server)) m[key] = { status: v.status, score: v.score }; for (const key of dirtyRef.current) if (prev[key]) m[key] = prev[key]!; return m; });

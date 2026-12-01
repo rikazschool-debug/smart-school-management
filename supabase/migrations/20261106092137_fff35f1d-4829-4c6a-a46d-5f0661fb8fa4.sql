@@ -378,7 +378,7 @@ begin
   c := _hr_open_check(b.org_id,b.kind,b.rows,'approve');
   if (c->>'errors')::int > 0 then raise exception 'تغيّرت بيانات % صف منذ الإعداد أو هي خارج نطاقك؛ ألغِ الدفعة وأعد إعدادها', c->>'errors'; end if;
   if (c->>'duplicates')::int > 0 then raise exception 'سُجل % صف من مصدر آخر بعد الإعداد؛ ألغِ الدفعة وأعد إعدادها', c->>'duplicates'; end if;
-  if (c->>'total')::numeric <> b.source_total then raise exception 'إجمالي الدفعة (%) لا يطابق إجمالي المصدر (%)', c->>'total', b.source_total; end if;
+  if (c->>'total')::numeric <> b.source_total then raise exception 'إجمالي الدفعة (%) لا ي��ابق إجمالي المصدر (%)', c->>'total', b.source_total; end if;
   if (c->>'ok')::int + b.skipped <> b.source_rows then raise exception 'عدد الصفوف (% جديدة + % مسجلة سابقًا) لا يطابق عدد صفوف المصدر (%)', c->>'ok', b.skipped, b.source_rows; end if;
   for r in select * from jsonb_array_elements(c->'rows') loop
     if b.kind='leave' then

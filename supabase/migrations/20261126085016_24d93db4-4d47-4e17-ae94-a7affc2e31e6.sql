@@ -68,7 +68,7 @@ insert into public.au_variables(event_code,key,label,type,options,source,lookup,
 
  ('ds.org_docs','doc','الوثيقة','uuid',null,'org_docs.id','org_docs',null,'{}'),
  ('ds.org_docs','scope','نطاق الوثيقة','status','{school,central}','org_docs.school_id',null,null,'{group}'),
- ('ds.org_docs','school','ا��مد��سة','uuid',null,'org_docs.school_id','schools',null,'{group}'),
+ ('ds.org_docs','school','المدرسة','uuid',null,'org_docs.school_id','schools',null,'{group}'),
  ('ds.org_docs','school_name','اسم المدرسة','text',null,'schools.name',null,null,'{}'),
  ('ds.org_docs','kind','نوع الوثيقة','text',null,'org_docs.kind','org_doc_kinds',null,'{group}'),
  ('ds.org_docs','name','اسم الوثيقة','text',null,'org_docs.name',null,null,'{}'),

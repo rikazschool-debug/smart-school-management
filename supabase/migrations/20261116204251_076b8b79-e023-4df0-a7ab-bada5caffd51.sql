@@ -279,7 +279,7 @@ begin
   if exists(select 1 from unnest(_s) x where not exists(select 1 from subjects where id=x and school_id=_school)) then raise exception 'تخصص أو مادة خارج نطاق الفرع'; end if;
   if exists(select 1 from unnest(_c) x where not exists(select 1 from courses where id=x and school_id=_school)) then raise exception 'مقرر خارج نطاق الفرع'; end if;
   if exists(select 1 from unnest(_c) x where not exists(select 1 from teacher_assignments ta where ta.course_id=x and ta.status='approved' and ta.teacher_id = any(_t))) then raise exception 'مقرر لا يدرّسه أي من المعلمين المختارين'; end if;
-  if _st is null or _en is null or _en<=_st then raise exception 'حدّد بداية ونهاية صحيحتين (النهاية بعد البداية)'; end if;
+  if _st is null or _en is null or _en<=_st then raise exception 'حدّد بداية ونهاية صحيحتين (النهاية بعد الب��اية)'; end if;
   if _en<=now() then raise exception 'نهاية الإسناد في الماضي'; end if;
   if length(_why)<3 then raise exception 'سبب الإسناد مطلوب'; end if;
   if exists(select 1 from sv_assignments o where o.school_id=_school and o.supervisor_id=_sup and o.cancelled_at is null and o.id is distinct from _id
@@ -441,7 +441,7 @@ begin
     if length(btrim(coalesce(_reason,'')))<5 then raise exception 'اكتب سبب الإعادة'; end if;
     update sv_forms set status='draft', return_reason=_reason, rev=rev+1, updated_at=now() where id=_id;
   elsif _action='publish' then
-    if f.status<>'review' then raise exception 'يُنشر النموذج بع�� المراجعة فقط'; end if;
+    if f.status<>'review' then raise exception 'يُنشر النموذج بعد المراجعة فقط'; end if;
     if not private._sv_forms_admin(f.org_id) then raise exception 'ينشر النماذج مالك المجموعة أو مفوَّضه'; end if;
     if auth.uid() = f.created_by or auth.uid() = f.updated_by then raise exception 'لا يعتمد أحد عمله: يحتاج النشر شخصًا غير من أعدّ الإصدار'; end if;
     update sv_forms set status='archived', archived_at=now(), rev=rev+1 where key=f.key and org_id=f.org_id and school_id is not distinct from f.school_id and status='published';

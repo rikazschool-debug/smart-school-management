@@ -16,7 +16,7 @@ create function public._sf_reprice_rows(_price uuid,_mode text,_students uuid[])
   from sf_obligations o, p where o.price_id=p.id and o.kind=p.kind and o.status='pending' and (_mode='unpaid' or o.student_id=any(coalesce(_students,'{}'))))
  select b.id,b.student_id,st.full_name,sc.name,b.term,b.amount,b.na,b.d,b.r,b.rem,greatest(0,b.na-b.d-b.r),greatest(0,b.r-greatest(0,b.na-b.d)),
   (b.na<>b.amount and not b.accounting_confirmed and not b.manual_override and b.d<=b.na and (_mode<>'unpaid' or b.r=0)),
-  case when b.na=b.amount then 'السعر مطابق' when b.accounting_confirmed then 'معتمد في وافق' when b.manual_override then 'معدل يدويًا' when b.d>b.na then 'الخصومات أكبر من السع�� الجديد' when _mode='unpaid' and b.r>0 then 'لديه سداد' else null end
+  case when b.na=b.amount then 'السعر مطابق' when b.accounting_confirmed then 'معتمد في وافق' when b.manual_override then 'معدل يدويًا' when b.d>b.na then 'الخصومات أكبر من السعر الجديد' when _mode='unpaid' and b.r>0 then 'لديه سداد' else null end
  from b join students st on st.id=b.student_id join schools sc on sc.id=b.school_id order by st.full_name,b.term$$;
 
 create function public.sf_reprice_preview(_price uuid,_mode text,_students uuid[] default null) returns jsonb language plpgsql stable security definer set search_path=public as $$

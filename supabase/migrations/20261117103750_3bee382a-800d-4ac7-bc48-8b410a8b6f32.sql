@@ -90,7 +90,7 @@ begin
       {"key":"state","label":"الحالة","type":"select","required":true,"options":["مفتوح","مُنجز","تعذّر الإغلاق"]},
       {"key":"evidence","label":"الشاهد","type":"textarea","required":true,"when":{"field":"state","eq":"مُنجز"}},
       {"key":"closed_at","label":"تاريخ الإغلاق","type":"date","required":true,"when":{"field":"state","eq":"مُنجز"}},
-      {"key":"blocker","label":"سبب التعذر وما يلزم","type":"textarea","required":true,"when":{"field":"state","eq":"تعذّر الإغلاق"}}]}]}},
+      {"key":"blocker","label":"سبب التعذر وما يلزم","type":"textarea","required":true,"when":{"field":"state","eq":"تعذّر ��لإغلاق"}}]}]}},
 
   {"key":"pd_need","title":"الاحتياج التدريبي",
    "purpose":"توثيق احتياج مهني من مصدر موثّق بدليله، دون اشتراط زيارة.",
@@ -113,7 +113,7 @@ begin
 
   {"key":"program","title":"البرنامج والحضور",
    "purpose":"تعريف برنامج تطوير مهني: الاحتياج والأهداف والتصميم وطريقة المتابعة. الحضور والساعات تُسجَّل في جلسات البرنامج فقط.",
-   "acceptance":"عنوان ون��ع وتاريخ وساعات، واحتياج مرتبط، وأهداف تعلم، وطريقة متابعة التطبيق؛ رابط الاجتماع https فقط.",
+   "acceptance":"عنوان ونوع وتاريخ وساعات، واحتياج مرتبط، وأهداف تعلم، وطريقة متابعة التطبيق؛ رابط الاجتماع https فقط.",
    "note":"نموذج داخلي من إعداد ركاز، مستأنس بالمراجع المذكورة.",
    "refs":[{"s":"lf","use":"معياري Learning Designs وImplementation: تصميم التعلم والمتابعة بعد البرنامج","limits":"ممارسة دولية استرشادية."},
            {"s":"moe","use":"التطوير المهني ضمن مهام الإشراف","limits":"صياغة داخلية."}],
@@ -207,7 +207,7 @@ begin
    "spec":{"approve":"principal","create":["supervisor"],"sections":[
     {"title":"النشرة","fields":[
       {"key":"title","label":"العنوان","type":"text","required":true},
-      {"key":"audience","label":"الجمهور","type":"select","required":true,"options":["المعلمون المسندون","القسم","الفرع"]},
+      {"key":"audience","label":"الجمهور","type":"select","required":true,"options":["المعلمون المسندون","ال��سم","الفرع"]},
       {"key":"purpose","label":"الهدف من النشرة","type":"textarea","required":true},
       {"key":"body","label":"المحتوى","type":"textarea","required":true},
       {"key":"practice","label":"تطبيق مقترح في الصف","type":"textarea","example":"جرّب بطاقة خروج من سؤالين في حصتين هذا الأسبوع."}]},

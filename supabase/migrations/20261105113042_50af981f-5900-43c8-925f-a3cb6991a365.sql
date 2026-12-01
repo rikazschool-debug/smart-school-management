@@ -226,7 +226,7 @@ begin
     if partial and p_pro.id is null then
       if res.mode is not distinct from 'confirm' and coalesce(s.allow_partial_exception,false) then
         exc := jsonb_build_object('kind','partial','reason',res.reason,'by',_hr_name(res.by_user),'at',res.at,
-          'effect','صُرفت البنود الشهرية كاملة دون احتساب جزئي ('||days||' يوم خدمة من '||mdays||')');
+          'effect','صُرفت البنود الشهرية كاملة دون احتسا�� جزئي ('||days||' يوم خدمة من '||mdays||')');
       elsif res.mode is not distinct from 'confirm' then
         blk := blk || jsonb_build_array(jsonb_build_object('code','partial','msg','المؤسسة لا تسمح باستثناء الشهر الجزئي؛ يبقى الراتب معلقًا حتى تُعتمد سياسة الاحتساب الجزئي'));
       else
