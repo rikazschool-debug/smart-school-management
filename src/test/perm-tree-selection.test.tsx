@@ -43,7 +43,7 @@ describe("permission tree draft selection", () => {
   it("confirmed removal affects the whole area, including filtered actions, but no other area", async () => {
     ask.mockResolvedValue(true);
     render(<Editor initial={[{ section: "years", action: "view", scope: "branch" }, { section: "classes", action: "edit", scope: "branch" }, { section: "tasks", action: "edit", scope: "branch" }]} />);
-    fireEvent.change(screen.getByRole("textbox", { name: "بحث في الأقسام" }), { target: { value: "السنو��ت" } });
+    fireEvent.change(screen.getByRole("textbox", { name: "بحث في الأقسام" }), { target: { value: "السنوات" } });
     fireEvent.click(screen.getByRole("button", { name: "إلغاء صلاحيات الإعداد الأكاديمي" }));
     await waitFor(() => expect(grants()).toEqual([{ section: "tasks", action: "edit", scope: "branch" }]));
   });

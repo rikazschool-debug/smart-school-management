@@ -462,7 +462,7 @@ update public.au_events e set status='wired', source_kind=v.kind, recipients=v.r
  ('adm.request.stale','scan',array['handler','requester'],'حسب جدولة القاعدة',null,null,null,'request+submitted','لا تداخل مع إشعار التقديم القائم'),
  ('att.student.repeated','scan',array['counselor','student_affairs','vice'],'حسب جدولة القاعدة',null,null,null,'student+ISO week','للإدارة والمرشد فقط؛ لا إشعار للأسرة'),
  ('fin.due.overdue','scan',array['accountant'],'حسب جدولة القاعدة',null,null,'sf_obligations + sf_allocations','school+ISO week','تجميعي للإدارة فقط؛ لا تذكير للأسر (يبقى sf_due_tick)'),
- ('fin.collection.low','scan',array['accountant'],'حسب جدولة القاع��ة',null,null,'sf_obligations + sf_allocations','school+ISO week','تجميعي للإدارة فقط'),
+ ('fin.collection.low','scan',array['accountant'],'حسب جدولة القاعدة',null,null,'sf_obligations + sf_allocations','school+ISO week','تجميعي للإدارة فقط'),
  ('hr.attendance.absent','scan',array['hr_officer','employee'],'حسب جدولة القاعدة (اليوم السابق)',null,null,null,'employee+date',null),
  ('edu.remedial.late','scan',array['counselor','vice'],'حسب جدولة القاعدة',null,null,null,'program+end_date',null),
  ('adm.doc.expiring','scan',array['owner'],'حسب جدولة القاعدة',null,'shared',null,'doc+expires_on',null),

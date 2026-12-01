@@ -36,7 +36,7 @@ CREATE OR REPLACE FUNCTION public.school_resp_list(_school uuid)
  RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path TO 'public'
 AS $f$
 declare org uuid := school_org(_school); begin
- if org is null or not is_org_owner(org) then raise exception 'تحديد المسؤولين لمدير النظام فقط' using errcode='42501'; end if;
+ if org is null or not is_org_owner(org) then raise exception 'تحديد المسؤولين ل��دي�� النظام فقط' using errcode='42501'; end if;
  return coalesce((select jsonb_agg(jsonb_build_object('kind',k.kind,'user_id',r.user_id,'name',p.full_name,'set_at',r.set_at,
      'active', r.user_id is not null and _resp_staff_ok(org,_school,r.user_id)) order by k.o)
    from unnest(array['accountant','maintenance','transport','hr','documents']) with ordinality k(kind,o)

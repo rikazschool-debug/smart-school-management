@@ -62,7 +62,7 @@ try {
   check("preview masks pay without comp permission", !pvh.error && !pvh.data.text.includes("8000") && pvh.data.text.includes("••"), pvh.error ?? pvh.data);
 
   // employee request → review → issue
-  const L1 = (await emp.c.rpc("hr_letter_request", { _org: org, _template: T1, _purpose: "فتح حساب بنكي", _addressee: "بنك التجربة" })).data;
+  const L1 = (await emp.c.rpc("hr_letter_request", { _org: org, _template: T1, _purpose: "فت�� حساب بنكي", _addressee: "بنك التجربة" })).data;
   check("employee requests a letter", !!L1, null);
   const dupReq = await emp.c.rpc("hr_letter_request", { _org: org, _template: T1, _purpose: "x", _addressee: "y" }); check("second open request of same type refused", has(dupReq, "طلب مفتوح"), dupReq.error);
   const noReq = await emp.c.rpc("hr_letter_request", { _org: org, _template: T3, _purpose: "x", _addressee: "y" }); check("non-requestable type refused", has(noReq, "غير متاح"), noReq.error);

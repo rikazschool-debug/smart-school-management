@@ -76,7 +76,7 @@ async def main():
         await page.get_by_placeholder(re.compile("بحث")).first.fill("")
         # old template (before display name / C-Smart columns): still read by header names
         ow = openpyxl.Workbook(); os_ = ow.active; os_.title = "البيانات"
-        for j, h in enumerate(["اسم الطالب", "رقم الهوي��", "تاريخ الميلاد", "الجنس", "الصف", "الفصل"]): os_.cell(1, j + 1, h)
+        for j, h in enumerate(["اسم الطالب", "رقم الهوية", "تاريخ الميلاد", "الجنس", "الصف", "الفصل"]): os_.cell(1, j + 1, h)
         for j, v in enumerate(["طالب قالب قديم", nid(7), "2015-06-01", "ذكر", "الأول الابتدائي", "أ"]): os_.cell(2, j + 1, v)
         ow.save(D / "old-template.xlsx")
         await page.get_by_role("button", name="استيراد Excel").click()

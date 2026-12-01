@@ -444,7 +444,7 @@ export const ar: Record<string, string> = {
   "pay.8": "إنشاء مسير",
   "pay.9": "· النسخة {version}",
   "pay.10": "مسير {p} · النسخة {version}",
-  "pay.11": "حصة صاحب العمل في التأمينات (تكل��ة لا تُخصم): {p}",
+  "pay.11": "حصة صاحب العمل في التأمينات (تكلفة لا تُخصم): {p}",
   "pay.12": "أُعيد للتعديل: {return_reason}",
   "pay.13": "أعدّه وأرسله: {submitted_by}",
   "pay.14": "راجعته المالية: {reviewed_by} (النسخة {reviewed_version})",

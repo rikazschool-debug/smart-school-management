@@ -145,7 +145,7 @@ try {
   check("overtime = 10h × 5000/(30×8) × 1.5 = 312.50", gl(r, MT).items.some((i: any) => i.source === "overtime" && Number(i.amount) === 312.5), gl(r, MT).items);
   const rs = await hr.c.rpc("hr_pay_line_resolve", { _run: R, _rev: r.rev, _emp: MT, _mode: "exclude", _reason: "تسوية نهاية الخدمة منفصلة" }); check("HR excludes with reason", !rs.error, rs.error);
   r = (await hr.c.rpc("hr_pay_run_get", { _id: R })).data;
-  check("excluded employee stays in the exceptions sheet with its computed amount", gl(r, MT).status === "excluded" && gl(r, MT).exception?.kind === "excluded" && gl(r, MT).exception.effect.includes("للمتا��عة"), gl(r, MT));
+  check("excluded employee stays in the exceptions sheet with its computed amount", gl(r, MT).status === "excluded" && gl(r, MT).exception?.kind === "excluded" && gl(r, MT).exception.effect.includes("للمتابعة"), gl(r, MT));
   const s1 = await hr.c.rpc("hr_pay_run_act", { _id: R, _rev: r.rev, _action: "submit", _reason: null, _ref: null }); check("HR submits to finance", !s1.error, s1.error);
   r = (await fin.c.rpc("hr_pay_run_get", { _id: R })).data;
   check("status: under finance review, version 1 snapshot", r.status === "finance_review" && r.version === 1 && r.versions.length === 1, r);

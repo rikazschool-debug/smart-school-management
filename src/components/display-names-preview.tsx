@@ -23,7 +23,7 @@ export function DisplayNamesPreview({ org }: { org: string }) {
   return (
     <section className="mt-6 rounded-xl border bg-card p-4" aria-label="الأسماء المعروضة للسجلات الحالية">
       <div className="flex flex-wrap items-center gap-2">
-        <p className="flex-1 font-bold">الأسماء المعروضة للسجلات ال��الية</p>
+        <p className="flex-1 font-bold">الأسماء المعروضة للسجلات الحالية</p>
         <Button size="sm" variant="outline" onClick={() => setOpen(!open)}>{open ? "إخفاء المعاينة" : "معاينة"}</Button>
       </div>
       <p className="mt-1 text-xs text-muted-foreground">السجلات القديمة بلا اسم معروض تُعرض بالاسم الرسمي. المعاينة لا تغيّر شيئًا، والمتعارض لا يُطبّق تلقائيًا ولا تُدمج السجلات.</p>
