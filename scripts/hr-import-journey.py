@@ -102,7 +102,7 @@ async def main():
         # HR officer (branch A only, sensitive) on phone
         h = await login(br, "hr", 390, 844)
         await open_import(h)
-        make(SH + "officer.xlsx", [H, ["��مى الحربي", A, "E0200", "0011100003", "", ""], ["فهد العنزي", Bn, "E0201", "", "", ""]])
+        make(SH + "officer.xlsx", [H, ["لمى الحربي", A, "E0200", "0011100003", "", ""], ["فهد العنزي", Bn, "E0201", "", "", ""]])
         await h.set_input_files('input[aria-label="ملف الاستيراد"]', SH + "officer.xlsx"); await h.wait_for_timeout(1500)
         body = await h.locator("table").inner_text()
         check("13 officer: branch B row refused in preview", "مدرسة غير معروفة أو غير مصرح بها" in body and await h.get_by_role("button", name="حفظ 1 صفًا صالحًا").count() == 1, body)

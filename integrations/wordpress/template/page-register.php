@@ -141,7 +141,7 @@ if ( $_SERVER['REQUEST_METHOD'] === 'POST' && isset( $_POST['almalki_register_no
                 $success = true;
 
             } else {
-                $error = 'حدث خطأ أثناء حفظ الطلب. يرجى المحاولة م��ة أخرى.';
+                $error = 'حدث خطأ أثناء حفظ الطلب. يرجى المحاولة مرة أخرى.';
             }
 
             } // end: duplicate-check else
@@ -379,7 +379,7 @@ $post_school = $_POST['school'] ?? '';
               'اجتياز الطالب لاختبارات القبول والمقابلة الشخصية.',
               'توفر مقاعد شاغرة في المرحلة أو الصف المطلوب.',
               'الالتزام بسداد الرسوم الدراسية وفق الجداول المحددة.',
-              'تقديم جميع المستندات المطلوبة بشكل كامل وصحيح.',
+              'تقديم جميع المستندات المطلوبة بشكل كامل وص��يح.',
             ] as $item): ?>
             <li style="display:flex;align-items:flex-start;gap:10px;font-size:.88rem;color:#374151;line-height:1.65;">
               <span style="width:20px;height:20px;border-radius:50%;background:#c1b678;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.65rem;flex-shrink:0;margin-top:2px;">✓</span>

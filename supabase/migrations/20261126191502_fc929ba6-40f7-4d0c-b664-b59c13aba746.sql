@@ -18,7 +18,7 @@ alter table public.au_settings add constraint au_settings_consent_mode_chk check
 insert into public.au_trigger_types(code,label,available) values ('on_change','فور تغيّر السجلات (خلال دقيقة)',true) on conflict (code) do nothing;
 
 insert into public.au_actions(code,label,enabled,side_effects,service,required,optional,risk,needs_human,retry,dedupe,readiness,note) values
- ('create_document','إنشاء مستند من قالب',true,'au_reports (مستند) + ملف PDF محفوظ','قالب نصي ضمن إصدار القاعدة المعتمد؛ الخطابات الرسمية عبر طلب خطاب الموارد البشرية فقط','{title,body,share}','{key,on_fail}','medium',false,null,'md5(job+step)','ready','لا يُصدر خطابًا رسميًا؛ الخطاب الرسمي يمر بالاعتماد البشري')
+ ('create_document','إنشاء مستند من قالب',true,'au_reports (مستند) + ملف PDF محفوظ','قالب نصي ضمن إصدار القاعدة ال��عت��د؛ الخطابات الرسمية عبر طلب خطاب الموارد البشرية فقط','{title,body,share}','{key,on_fail}','medium',false,null,'md5(job+step)','ready','لا يُصدر خطابًا رسميًا؛ الخطاب الرسمي يمر بالاعتماد البشري')
 on conflict (code) do update set enabled=true, readiness='ready', note=excluded.note, service=excluded.service;
 update public.au_actions set enabled=true, readiness='ready', service='au_msgs → WATI v3 messageTemplates/send (الخدمة القائمة)', dedupe='claim: قاعدة+سجل+مستلم (مستقل عن القناة والقالب)',
   note='قناة ضمن خطوة الإشعار؛ محاكاة فقط حتى الموافقة الصريحة على الإرسال الحقيقي', required='{template}' where code='whatsapp';

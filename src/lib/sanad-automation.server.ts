@@ -77,7 +77,7 @@ export async function buildAutomationDraft(sb: SupabaseClient, orgId: string, te
 أعد JSON: {"event": "<رمز من القائمة أو null>", "template": "<id قالب جاهز مناسب أو null>", "questions": ["أسئلة قصيرة فقط عن معلومات ناقصة ومؤثرة"], "refuse": "<سبب الرفض إن كان الطلب حذفًا أو تعديل أرصدة أو منح صلاحيات أو تفعيل أو إرسالًا خارجيًا، وإلا null>"}
 إن لم يناسب أي عنصر في القائمة فأعد event null واذكر سؤالًا.
 الأحداث والمصادر المتاحة لهذا المستخدم: ${JSON.stringify(events)}
-القوالب الجاهزة المتاحة: ${JSON.stringify(tplList)}`, `طلب المستخدم: ${text}`, true);
+القوالب الجاهزة ا��متاحة: ${JSON.stringify(tplList)}`, `طلب المستخدم: ${text}`, true);
   if (s1.error) return { error: s1.error };
   if (s1.json?.refuse) return { refused: String(s1.json.refuse).slice(0, 400) };
   const ev = events.find((e) => e.code === s1.json?.event);

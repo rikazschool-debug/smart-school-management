@@ -166,7 +166,7 @@ Updated: 2026-11-01.
 | Roster only for the selected section; unassigned teacher denied | C3 | roster beside chat (desktop), "الطلاب" drawer (phone) | done |
 | Teacher posts to group, students see it | C4 | — | partial (server only) |
 | Private teacher↔student chat, no duplicates, guardian/other teacher can't read | C5 | teacher sends privately, student sees it on phone; message not in group | done |
-| Unassigned teacher / students can't start private chat | C7 | — | done (server) |
+| Unassigned teacher / students can't start private chat | C7 | ��� | done (server) |
 | Student without account → messaging unavailable | C10 | shown in roster | done |
 | Draft stays with its own conversation; destination label | — | draft kept in group after visiting private chat; label switches | done |
 | Teachers-only posting, replies on/off, attachments, pin | C9 + pin test | buttons present | partial (browser toggles not exercised) |
@@ -1003,7 +1003,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - قسمان جديدان في الشجرة: «جداول المناوبة» (عرض/إدارة) و«إعداد المناوبات» (عرض/تعديل)، الافتراضي كما كان (المدير والوكيل / المدير)؛ أزيل سطرا «المناوبات» و«التواصل والمحادثات» المقفلان (التواصل يُمنح من أقسامه الفعلية).
 - كل دوال المناوبات وقوائمها ومنتقي الموظفين تتحقق من الصلاحية المسماة؛ المالك يبقى على ملخص الأعداد.
 - سياسات الجدول والمقررات والإعداد الأكاديمي تحسب نطاق المستخدم مرة لكل طلب (_ws_*_schools)؛ عولج انتهاء مهلة قراءة حصص الجدول.
-- الأدلة: workspace-perm-e2e 47/47، rls-e2e 94/94، admin2-e2e 45/45، timetable-e2e 31/31، scope-e2e 37/37، admin-e2e 51/51، base-tools 23/23، placement 21/21، perm7 20/20؛ فحص متصفح لموظف بعرض المناوبات فقط + تعديل الإعداد.
+- الأدلة: workspace-perm-e2e 47/47، rls-e2e 94/94، admin2-e2e 45/45، timetable-e2e 31/31، scope-e2e 37/37، admin-e2e 51/51، base-tools 23/23، placement 21/21، perm7 20/20؛ فحص متصفح لموظف بعرض الم��اوبات فقط + تعديل الإعداد.
 
 ## 2026-11-11 — تنظيم شجرة الصلاحيات (prompt-337)
 - فحص الكتالوج الفعلي: 14 قسمًا رئيسيًا و86 قسمًا فرعيًا؛ لا مفاتيح مكررة ولا أسماء فرعية مكررة داخل نفس القسم الرئيسي.
@@ -1014,7 +1014,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - استعادة بطاقات الموظفين السابقة بدل الجدول مع الاسم والرقم الوظيفي والوظيفة والفروع وشارات الحالة والحساب وسجل المعلم؛ التحديد مستقل عن فتح الملف.
 - الأقسام العلوية أصبحت 14 بطاقة تنقل منفصلة بأيقونات وحالة نشطة؛ لا تعديل للبيانات أو صلاحيات الوصول.
 - اختبارات فتح الملف والتحديد وحقول الموظف والطباعة: 13/13. التحقق داخل الحساب الفعلي محجوب لعدم توفر جلسة Supabase الخارجية.
-- فحص متصفح معزول: 14 بطاقة قسم، فتح الملف والتحديد المستقل ناجحان، ولا تجاوز أفقي عند 1677px و390px؛ لا أخطاء تشغيل، وآخر فحص للمعاينة ناجح. ��يس تحققًا من الدخول الفعلي.
+- فحص متصفح معزول: 14 بطاقة قسم، فتح الملف والتحديد المستقل ناجحان، ولا تجاوز أفقي عند 1677px و390px؛ لا أخطاء تشغيل، وآخر فحص للمعاينة ناجح. ليس تحققًا من الدخول الفعلي.
 
 ## 2026-11-12 — ADMS Bridge contract v1, Rikaz side (prompt-341)
 - Receiver /api/integrations/adms/v1/events (off: 503 intake_disabled), signed sync client + admsSyncNow, linking/PIN screen, SQL in supabase/pending/adms_v1.sql (NOT applied).
@@ -1087,7 +1087,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## 2026-11-15 — Report builder: more report types (prompt-390)
 - Report types are grouped by section (الطلاب، الحضور والغياب، المعلمون والجدول، الشؤون التعليمية، التواصل، إدارة المدرسة، الموارد والخدمات).
-- New: إشغال الشعب، المفوّضون بالاستلام، طلبات أولياء الأمور، طلبات القبول (ad_list)، تصحيح الحضور، الاستئذان والاستلام، حركة البوابة، غياب المعلمين، حصص الانتظار، إسناد المواد، الزيارات الصفية (cv_list)، تسليمات الواجبات، منشورات الفصول، التعاميم، التكليفات والطلبات الإدارية (adm_*_list)، صيانة المدارس/الباصات (mt_list)، المشتريات والعهد (pc_request_list)، تذاكر الدعم (support_list).
+- New: إشغال الشعب، المفوّضون بالاستلام، طلبات أولياء الأمور، طلبات القبول (ad_list)، تصحيح الحضور، الاستئذان والاستلام، حركة البوابة، غياب المعلمين، حصص الانتظار، إسناد المواد، الزيارات الصفية (cv_list)، تسليمات الواجبات، منشورات الفصول، التعاميم، التكليفات والطلبات الإدارية (adm_*_list)، صيانة المدارس/الباصات (mt_list)، المشتريات والعهد (pc_request_list)، تذاكر الدع�� (support_list).
 - Protected sections are read only through their own list RPCs, so each person sees only what that section already allows; a refusal shows «لا تملك صلاحية عرض بيانات هذا القسم». No new SQL.
 - Evidence: typecheck clean; report-builder tests 3/3; all direct selects validated against the test DB. Not covered yet: health, HR.
 
@@ -1153,7 +1153,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - 2026-11-17 Stage 5 batch 4 professional portfolio (sv5_pf_*): teacher proposes approved/verified own work by reference, in-scope verifier, immutable once verified; pf.py 28 PASS, pfui.py OK.
 - 2026-11-17 Stage 5 batch 5 dashboard (sv5_dash): scoped indicators with definition/denominator/period/last update and drill-down; no_data vs zero vs not measured; no edu cases; dash.py 16 PASS, dashui.py OK.
 
-## 2026-11-17 — مكتبة نماذج الإشراف (الدفعة 1)
+## 2026-11-17 — مكتبة نماذج الإشراف (الدف��ة 1)
 - قوالب إ2 لزيارة الدعم الصفي وخطة التطوير الفردية وتقييم البرنامج؛ تحقق خادمي للمواصفة؛ الشاهد لكل بند؛ حذف البنود الداخلية من نسخة المعلم في الخادم؛ مكتبة بفلاتر ومقارنة إصدارات ومحرر وطباعة A4.
 - الأدلة: /tmp/browser/sv460 (forms 26، priv 3، pilots 5، formsui)، supervision-forms.test.ts (7)، الحزمة الكاملة 549 ناجحًا. المتبقي: محتوى 14 نموذجًا (الدفعة 2).
 

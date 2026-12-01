@@ -31,7 +31,7 @@ async def main():
         check("4 preparer has no review button", await sec.get_by_role("button", name="تأكيد المراجعة المالية للنسخة 1").count() == 0)
         f = await login(br, "fin"); await open_run(f)
         fs = f.get_by_role("region", name="مسير " + F["mlabel"])
-        check("5 finance has no management approval", await fs.get_by_role("button", name="اعتماد النسخة 1 (الإدارة العامة)").count() == 0)
+        check("5 finance has no management approval", await fs.get_by_role("button", name="اعتماد النسخة 1 (ال��دا��ة العامة)").count() == 0)
         await fs.get_by_role("button", name="تأكيد المراجعة المالية للنسخة 1").click(); await f.wait_for_timeout(3500)
         check("6 finance reviewed → waiting for management", "روجع وبانتظار الإدارة" in await fs.inner_text())
         g = await login(br, "gm", 390, 844); await open_run(g)

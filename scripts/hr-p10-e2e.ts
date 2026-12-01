@@ -71,7 +71,7 @@ try {
   const req = (p: any) => emp.c.rpc("hr_perm_request", { _org: org, _p: { reason: "مراجعة مستشفى", ...p } });
   check("late arrival with end before start refused", has(await req({ kind: "late_arrival", date_from: day(1), time_from: "09:00", time_to: "08:00" }), "بعد البداية"));
   check("early exit needs time", has(await req({ kind: "early_exit", date_from: day(1) }), "ساعة"));
-  check("mission end before start refused", has(await req({ kind: "mission", date_from: day(3), time_from: "10:00", date_to: day(3), time_to: "09:00" }), "بعد بدا��تها"));
+  check("mission end before start refused", has(await req({ kind: "mission", date_from: day(3), time_from: "10:00", date_to: day(3), time_to: "09:00" }), "بعد بدايتها"));
   check("absence end before start refused", has(await req({ kind: "absence", date_from: day(5), date_to: day(4) }), "قبل البداية"));
   check("unknown kind refused", has(await req({ kind: "x", date_from: day(1) }), "نوع"));
   check("too old date refused", has(await req({ kind: "absence", date_from: day(-40) }), "خارج المدى"));

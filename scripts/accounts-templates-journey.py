@@ -29,7 +29,7 @@ def inspect(path):
 async def run_import(page, path):
     await page.set_input_files("input[aria-label='ملف الاستيراد']", str(path))
     await page.get_by_text("المعاينة:").wait_for(timeout=20000)
-    t = await page.locator("[role=dialog]").inner_text(); i = t.find("المعاين��:"); return t[i:] if i >= 0 else t
+    t = await page.locator("[role=dialog]").inner_text(); i = t.find("المعاينة:"); return t[i:] if i >= 0 else t
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(headless=True)

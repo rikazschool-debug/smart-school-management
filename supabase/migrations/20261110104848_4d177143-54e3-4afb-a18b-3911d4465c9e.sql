@@ -124,7 +124,7 @@ declare c record; m record; begin
     return 'النشر في هذه المجموعة للمعلمين والمشرفين وأولياء الأمور فقط'; end if;
   if c.kind='family' and auth.uid() <> c.staff_user_id and coalesce(c.staff_kind,'teacher') <> 'admin'
      and not _family_ok(c.student_id, c.guardian_id, c.staff_user_id, 'admin') then
-    return 'مراسلة المعلم مباشرة متوقفة؛ المحادثة للق��اءة فقط. تواصل مع إدارة المدرسة أو المرشد الطلابي'; end if;
+    return 'مراسلة المعلم مباشرة متوقفة؛ المحادثة للقراءة فقط. تواصل مع إدارة المدرسة أو المرشد الطلابي'; end if;
   if c.kind='family' and not _family_ok(c.student_id, c.guardian_id, c.staff_user_id, c.staff_kind) then return 'انتهت العلاقة التعليمية أو الأسرية التي قامت عليها المحادثة؛ متاحة للقراءة فقط'; end if;
   if c.kind='student' and coalesce(c.staff_kind,'teacher')='admin' then
     if not _student_admin_ok(c.student_id, c.staff_user_id) then return 'هذه الجهة لم تعد ضمن إدارة مدرسة الطالب الحالية؛ المحادثة للقراءة فقط'; end if;

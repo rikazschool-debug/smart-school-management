@@ -79,7 +79,7 @@ create or replace function public._hr_emp_json(e hr_employees, _sensitive boolea
 create or replace function public.hr_my_employment(_org uuid) returns jsonb language plpgsql stable security definer set search_path = public as $$
 declare e hr_employees;
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسج��ل الدخول'; end if;
   select * into e from hr_employees where org_id=_org and user_id=auth.uid();
   if not found or not section_enabled(_org,'hr') then return null; end if;
   if not e.self_access then return jsonb_build_object('pending',true); end if;

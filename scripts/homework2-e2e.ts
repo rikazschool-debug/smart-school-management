@@ -128,7 +128,7 @@ try {
   // H14 reports
   const rH = await t1.c.rpc("homework_report", { _course: course.id, _kind: "homework" });
   const rR = await t1.c.rpc("homework_report", { _course: course.id, _kind: "results" });
-  check("H14a teacher exports homework + results", !rH.error && (rH.data as any[]).length >= 2 && (rR.data as any[]).length === 1 && (rR.data as any[])[0]["ال��سب�� %"] === 80, [rH.error, rR.data]);
+  check("H14a teacher exports homework + results", !rH.error && (rH.data as any[]).length >= 2 && (rR.data as any[]).length === 1 && (rR.data as any[])[0]["النسبة %"] === 80, [rH.error, rR.data]);
   check("H14b other-course teacher denied", !!(await t2.c.rpc("homework_report", { _course: course.id, _kind: "homework" })).error);
   check("H14c dept head of another department denied", !!(await dhO.c.rpc("homework_report", { _course: course.id, _kind: "results" })).error);
   check("H14d student denied staff report", !!(await s1.c.rpc("homework_report", { _course: course.id, _kind: "submissions" })).error);

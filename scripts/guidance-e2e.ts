@@ -174,7 +174,7 @@ async function main() {
   k = must(await co.c.rpc("edu_detail", { _id: caseId }), "k6") as any;
   check("achieved with indicator evidence recorded", !(await co.c.rpc("edu_case_follow", { _id: caseId, _rev: k.rev, _p: { goal_index: 0, progress: "achieved", note: "سجل الحضور: لا تأخر خلال أربعة أسابيع متتالية" } })).error);
   k = must(await co.c.rpc("edu_detail", { _id: caseId }), "k7") as any;
-  check("events log without copying text", k.events.some((e: any) => e.action === "case_follow") && k.events.every((e: any) => !JSON.stringify(e.details).includes("سجل الحضور")), k.events.slice(0, 3));
+  check("events log without copying text", k.events.some((e: any) => e.action === "case_follow") && k.events.every((e: any) => !JSON.stringify(e.details).includes("سجل ال��ضور")), k.events.slice(0, 3));
   // attachments
   const fileP = { title: "تقرير ملاحظة", doc_type: "observation", files: [{ name: "a.pdf", mime: "application/pdf", size: 1200 }] };
   check("teacher cannot attach to the case", !!(await t1.c.rpc("edu_case_attach", { _id: caseId, _p: fileP })).error);
