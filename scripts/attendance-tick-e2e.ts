@@ -40,7 +40,7 @@ try {
   const runRow = async (school: string, date: string) => (await admin.from("attendance_tick_runs").select("*").eq("school_id", school).eq("date", date).maybeSingle()).data;
   const pending = async (school: string, date: string) => (await admin.from("attendance_days").select("id").eq("school_id", school).eq("date", date).eq("status", "pending_review")).data?.length ?? 0;
 
-  const M = await mkOrg("صب��حية"), E = await mkOrg("مسائية"), H = await mkOrg("عطلة"), V = await mkOrg("إصدار");
+  const M = await mkOrg("صباحية"), E = await mkOrg("مسائية"), H = await mkOrg("عطلة"), V = await mkOrg("إصدار");
   await pol(M, T1, { day_start: "07:00", absence_review_at: "09:00" });
   await pol(E, T1, { arrival_open: "13:00", day_start: "14:00", day_end: "19:00", absence_review_at: "16:30" });
   await pol(H, T1, { absence_review_at: "09:00", holidays: [T1] });

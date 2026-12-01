@@ -32,7 +32,7 @@ declare g record; org uuid; mid uuid;
 begin
   select * into g from guardians where id=_guardian for update;
   if g is null then raise exception 'ولي الأمر غير موجود'; end if;
-  if g.user_id is not null then raise exception 'ل��لي الأمر حساب مسبقًا'; end if;
+  if g.user_id is not null then raise exception 'لولي الأمر حساب مسبقًا'; end if;
   select org_id into org from schools where id=g.school_id;
   update guardians set user_id=_uid where id=_guardian;
   insert into memberships(user_id, org_id, school_id, role) values (_uid, org, g.school_id, 'guardian')

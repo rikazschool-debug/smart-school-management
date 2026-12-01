@@ -199,7 +199,7 @@ async function main() {
   const expAp = await dlg.c.rpc("sv_rec_act", { _id: prog, _rev: gp.rev + 1, _action: "approve", _text: null }); check("expired delegation refused", err(expAp), expAp.error);
   const wrongForm = await owner.c.rpc("sv_deleg_save", { _p: { org_id: org, school_id: A, delegate_id: dlg.id, kind: "approve", form_key: "minutes", starts_at: iso(-10), ends_at: iso(3600), reason: "نطاق آخر" } });
   const wfAp = await dlg.c.rpc("sv_rec_act", { _id: prog, _rev: gp.rev + 1, _action: "approve", _text: null }); check("delegation for another form refused", !wrongForm.error && err(wfAp), wfAp.error);
-  const toAuthor = await owner.c.rpc("sv_deleg_save", { _p: { org_id: org, school_id: A, delegate_id: pr.id, kind: "approve", record_id: prog, starts_at: iso(-10), ends_at: iso(3600), reason: "ذاتي" } }); check("delegating approval to the author refused", err(toAuthor, /كت��ه/), toAuthor.error);
+  const toAuthor = await owner.c.rpc("sv_deleg_save", { _p: { org_id: org, school_id: A, delegate_id: pr.id, kind: "approve", record_id: prog, starts_at: iso(-10), ends_at: iso(3600), reason: "ذاتي" } }); check("delegating approval to the author refused", err(toAuthor, /كتبه/), toAuthor.error);
   check("owner grants scoped substitute", !(await owner.c.rpc("sv_deleg_save", { _p: { org_id: org, school_id: A, delegate_id: dlg.id, kind: "approve", form_key: "program", record_id: prog, starts_at: iso(-10), ends_at: iso(3600), reason: "بديل مستقل" } })).error);
   const okAp = await dlg.c.rpc("sv_rec_act", { _id: prog, _rev: gp.rev + 1, _action: "approve", _text: null }); check("independent substitute approves within scope", !okAp.error, okAp.error);
   // group minutes need the owner

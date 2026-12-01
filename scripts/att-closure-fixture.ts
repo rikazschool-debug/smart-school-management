@@ -31,7 +31,7 @@ const today = riyadh().toISOString().slice(0, 10);
 const tomorrow = new Date(riyadh().getTime() + 86400e3).toISOString().slice(0, 10);
 const hhmm = (off: number) => new Date(riyadh().getTime() + off * 60e3).toISOString().slice(11, 16);
 const owner = await user("owner"), vpA = await user("vpa"), secA = await user("seca"), gu = await user("guardian"), te = await user("teacher"), co = await user("counselor"), vpB = await user("vpb"), secB = await user("secb");
-const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة إغلاق الحضور", _school_name: "الفرع الأ��ل" })).data;
+const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة إغلاق الحضور", _school_name: "الفرع الأول" })).data;
 const A = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id;
 const B = (await admin.from("schools").insert({ org_id: org, name: "الفرع الثاني" }).select().single()).data!.id;
 writeFileSync(STATE, JSON.stringify({ org, schools: [A, B], users }));

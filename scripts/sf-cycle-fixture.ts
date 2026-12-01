@@ -51,7 +51,7 @@ async function school(sid: string, two: boolean) {
 const SA = await school(A, true), SB = await school(B, false);
 const BUS = must(await admin.from("mt_buses").insert({ org_id: org, school_id: A, code: "BUS-77", plate: "أ ب ج 777", capacity: 2, created_by: owner.id }).select("id").single(), "bus")!.id;
 const stu = async (sid: string, n: string, birth: string) => must(await admin.from("students").insert({ school_id: sid, full_name: n, birth_date: birth, status: "active" }).select("id").single(), "student")!.id as string;
-const K1 = await stu(A, "خا��د عبدالله الدوري", "2012-01-01"), K2 = await stu(A, "سلمان عبدالله الدوري", "2014-01-01"), K3 = await stu(B, "فهد عبدالله الدوري", "2016-01-01"), OUT = await stu(A, "طالب أسرة أخرى للدورة", "2013-05-05");
+const K1 = await stu(A, "خالد عبدالله الدوري", "2012-01-01"), K2 = await stu(A, "سلمان عبدالله الدوري", "2014-01-01"), K3 = await stu(B, "فهد عبدالله الدوري", "2016-01-01"), OUT = await stu(A, "طالب أسرة أخرى للدورة", "2013-05-05");
 const NID = "1" + String(run).slice(-9);
 for (const [sid, kids] of [[A, [K1, K2]], [B, [K3]]] as const) {
   const GU = must(await admin.from("guardians").insert({ school_id: sid, full_name: "عبدالله ولي أمر تجريبي", user_id: parent.id, national_id: NID }).select("id").single(), "guardian")!.id;

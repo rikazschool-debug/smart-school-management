@@ -32,7 +32,7 @@ begin
   end loop;
   if nullif(_p->>'mid_id','') is not null and regexp_replace(_p->>'mid_id','\s','','g') !~ '^[0-9]{5,20}$' then raise exception 'رقم هوية الوسيط أرقام فقط'; end if;
   if nullif(_p->>'id_type','') is not null and _p->>'id_type' not in ('national','resident','gcc','border','none') then raise exception 'نوع الهوية غير صحيح'; end if;
-  if _p->>'id_type'='none' and nullif(btrim(coalesce(_p->>'id_version','')),'') is not null then raise exception 'لا يُدخل رقم ال��سخة عند اختيار «لا يوجد»'; end if;
+  if _p->>'id_type'='none' and nullif(btrim(coalesce(_p->>'id_version','')),'') is not null then raise exception 'لا يُدخل رقم النسخة عند اختيار «لا يوجد»'; end if;
   if nullif(btrim(coalesce(_p->>'id_version','')),'') is not null and btrim(_p->>'id_version') !~ '^[0-9A-Za-z]{1,20}$' then raise exception 'رقم النسخة: أرقام أو حروف لاتينية فقط (حتى 20)'; end if;
   if nullif(_p->>'passport_issue','') is not null and nullif(_p->>'passport_expiry','') is not null
      and coalesce(_p->>'passport_issue_cal','') = coalesce(_p->>'passport_expiry_cal','') and (_p->>'passport_expiry') < (_p->>'passport_issue') then

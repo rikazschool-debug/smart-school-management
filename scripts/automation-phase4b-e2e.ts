@@ -195,7 +195,7 @@ try {
     await off(r); }
 
   // ---------- 13-14. HR: unreturned custody, performance due (manager + evaluator) ----------
-  { const em = await ins("hr_employees", { org_id: org, employee_no: "M" + run, full_name: "مدير مباشر", user_id: mgr.id });
+  { const em = await ins("hr_employees", { org_id: org, employee_no: "M" + run, full_name: "مدير مباش��", user_id: mgr.id });
     const e = await ins("hr_employees", { org_id: org, employee_no: "E" + run, full_name: "موظف العهدة", user_id: evl.id });
     await ins("hr_assignments", { org_id: org, employee_id: e.id, school_id: S, start_date: day(-100), is_primary: true, manager_id: em.id });
     const as = await ins("hr_assets", { org_id: org, school_id: S, name: "حاسب محمول", status: "assigned" }).catch(async () => ins("hr_assets", { org_id: org, school_id: S, name: "حاسب محمول" }));

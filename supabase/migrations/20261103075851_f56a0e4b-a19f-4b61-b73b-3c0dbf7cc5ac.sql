@@ -106,7 +106,7 @@ create or replace function public._support_internal_actions() returns text[] lan
 drop function if exists public.support_save_settings(uuid,text,text,int);
 create or replace function public.support_save_settings(_org uuid, _note text, _reopen int, _days int[], _start time, _end time, _sla jsonb, _escalate uuid)
 returns void language plpgsql security definer set search_path=public as $$
-declare names text[] := array['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت']; txt text; k text; begin
+declare names text[] := array['الأح��','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت']; txt text; k text; begin
   if (_org is null and not is_platform_admin()) or (_org is not null and not is_org_owner(_org)) then raise exception 'الإعدادات لمالك المؤسسة (أو المنصة)'; end if;
   if _reopen is null or _reopen < 0 or _reopen > 90 then raise exception 'مهلة إعادة الفتح بين 0 و90 يومًا'; end if;
   if _days is null or cardinality(_days)=0 or exists(select 1 from unnest(_days) d where d not between 0 and 6) then raise exception 'اختر أيام العمل'; end if;

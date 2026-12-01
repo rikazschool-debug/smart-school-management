@@ -329,7 +329,7 @@ begin
   end if;
   perform _hr_log(d.org_id,'document',d.id,'review:'||_decision,null,jsonb_build_object('version',v.version),_reason);
   if e.user_id is not null then
-    perform _notify(e.user_id, _hr_emp_school(e.id), 'hr', case when _decision='accept' then '��ُبل مستندك' else 'رُفض مستندك — يلزم إعادة الرفع' end,
+    perform _notify(e.user_id, _hr_emp_school(e.id), 'hr', case when _decision='accept' then 'قُبل مستندك' else 'رُفض مستندك — يلزم إعادة الرفع' end,
       (select name from hr_doc_types where id=d.type_id), '/app/my-employment?tab=docs', 'hr-d-rev:'||v.id);
   end if;
 end $$;
