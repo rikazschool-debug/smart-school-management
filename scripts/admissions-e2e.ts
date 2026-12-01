@@ -38,7 +38,7 @@ try {
   const me = (await off.c.rpc("ad_me", { _org: org })).data as any;
   check("2 officer gets view/create/contact in branch A only, no decide/assign/transfer/export/link/students", me?.caps?.create?.length === 1 && me.caps.create[0].id === A && !me.caps.decide.length && !me.caps.assign.length && !me.caps.transfer.length && !me.caps.export.length && !me.caps.link.length && !me.caps.students.length, me?.caps);
   const k1 = crypto.randomUUID();
-  const c1 = await off.c.rpc("ad_create", { _org: org, _school: A, _d: { student_name: "طالب تجريبي ��ول", guardian_name: "ولي", guardian_phone: "0551234567" }, _key: k1 });
+  const c1 = await off.c.rpc("ad_create", { _org: org, _school: A, _d: { student_name: "طالب تجريبي أول", guardian_name: "ولي", guardian_phone: "0551234567" }, _key: k1 });
   const c1b = await off.c.rpc("ad_create", { _org: org, _school: A, _d: { student_name: "طالب تجريبي أول", guardian_phone: "0551234567" }, _key: k1 });
   const sib = await off.c.rpc("ad_create", { _org: org, _school: A, _d: { student_name: "أخوه التجريبي", guardian_phone: "0551234567", year_label: "1449" }, _key: crypto.randomUUID() });
   const id = c1.data as string;

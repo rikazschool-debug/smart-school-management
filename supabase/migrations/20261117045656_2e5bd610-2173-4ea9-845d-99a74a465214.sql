@@ -31,7 +31,7 @@ alter function public.sv_rec_act(uuid,int,text,text) rename to _sv_rec_act_stage
 create function private._sv3_record_guard(_id uuid,_write boolean) returns void language plpgsql stable security definer set search_path=public as $$ declare r sv_records; v sv_scheduled_visits; begin
  select * into r from sv_records where id=_id;
  if exists(select 1 from sv_plan_details where record_id=_id) or exists(select 1 from sv_scheduled_visits where record_id=_id) then
- if not private._sv3_record_read(r) then raise exception 'السجل خار�� النطاق الساري'; end if;
+ if not private._sv3_record_read(r) then raise exception 'السجل خارج النطاق الساري'; end if;
  select * into v from sv_scheduled_visits where record_id=_id;
  if v.id is not null and not (private._sv3_visit_work(v) or private._sv_is_teacher(v.teacher_id) or private._sv_deleg('approve',r.org_id,r.school_id,r.form_key,r.id)) then raise exception 'توثيق الزيارة سري ولا يُتاح للمشارك'; end if;
  if _write and not private._sv3_record_work(r) then raise exception 'لا تملك تعديل هذا السجل الآن'; end if; end if; end $$;

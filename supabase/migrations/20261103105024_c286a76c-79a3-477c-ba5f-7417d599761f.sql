@@ -395,7 +395,7 @@ begin
     if r.status <> 'submitted' then raise exception 'الطلب ليس بانتظار القرار'; end if;
     if me in (r.created_by, holder) or me is not distinct from r.to_holder then raise exception 'لا يمكنك البت في طلب أنت مقدّمه أو صاحب العهدة فيه؛ يبقى بانتظار معتمد آخر'; end if;
     if not _pc_ok(r.org_id, me, 'approve', r.school_id, null, null) then raise exception 'لا تملك صلاحية الاعتماد لهذا الفرع' using errcode='42501'; end if;
-    if _action <> 'approve' and length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب ��طلوب'; end if;
+    if _action <> 'approve' and length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
     if _action = 'approve' then
       lim := _pc_limit(r.org_id, me);
       if lim is not null and r.kind in ('topup','purchase','adjust') and abs(r.amount) > lim then raise exception 'المبلغ يتجاوز حد اعتمادك (% ريال)', lim; end if;
@@ -476,7 +476,7 @@ begin
   update pc_requests set status='done', done_by=me, done_at=now(), move_id=mid, rev=rev+1, updated_at=now() where id=_id;
   perform _pc_log(r.org_id, 'request', _id, 'topup_paid', jsonb_build_object('status','approved'), jsonb_build_object('status','done','move',mid), _note);
   perform _pc_log(r.org_id, 'custody', c.id, 'topup', null, jsonb_build_object('move', mid, 'amount', r.amount, 'request', _id), _note);
-  perform _pc_notify(c.holder_id, c.school_id, 'صُرف تعزيز عهدتك — أكّد الاستلام', c.ref || ' — ' || r.amount || ' ريال', 'pc-t-paid:' || mid);
+  perform _pc_notify(c.holder_id, c.school_id, 'صُرف تعزيز عهدتك ��� أكّد الاستلام', c.ref || ' — ' || r.amount || ' ريال', 'pc-t-paid:' || mid);
   return mid;
 end $$;
 

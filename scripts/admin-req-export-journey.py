@@ -44,7 +44,7 @@ async def main():
         await p.goto(B + "/auth"); await p.wait_for_timeout(3000); await p.fill("#email", F["users"]["pr"]["email"]); await p.fill("#password", F["pw"]); await p.press("#password", "Enter")
         await p.wait_for_function("location.pathname.startsWith(\"/app\")", timeout=20000); await p.goto(B + "/app/admin"); await p.wait_for_timeout(2000)
         await p.get_by_role("tab", name="الطلبات").click(); await p.wait_for_timeout(2500)
-        x = await dl(p, "Excel", D + "req.xlsx"); R = [r for r in rows(x) if r and r[0] == "نم��ذج تصدير"]
+        x = await dl(p, "Excel", D + "req.xlsx"); R = [r for r in rows(x) if r and r[0] == "نموذج تصدير"]
         print("sample", R[:2])
         chk("Q1 all 110 visible requests exported (not first page), drafts hidden", len(R) == EXPECT_ALL, len(R))
         ver = {}

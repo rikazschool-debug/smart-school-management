@@ -1,6 +1,6 @@
 create or replace function public._tt_unav_on(_teacher uuid, _day integer, _period uuid, _date date)
 returns text language plpgsql stable security definer set search_path to 'public' as $function$
-declare u record; les uuid[]; n int; dn text[] := array['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت']; lbl text; begin
+declare u record; les uuid[]; n int; dn text[] := array['الأحد','الإثنين','الثلاثاء','الأربعاء','الخم��س','الجمعة','السبت']; lbl text; begin
   for u in select * from teacher_unavailability x where x.teacher_id=_teacher and (x.day is null or x.day=_day) and x.hard
            and (x.valid_to is null or x.valid_to >= _date) and (x.valid_from is null or x.valid_from <= _date) loop
     if les is null then les := _tt_day_lessons((select school_id from teachers where id=_teacher), _day); n := coalesce(array_length(les,1),0); end if;

@@ -170,7 +170,7 @@ try {
   check("7d important revision versioned and notified", !rev.error && vers === 2 && (await admin.from("notifications").select("id").like("dedupe_key", `hw:${hw}:v2%`)).data!.length === 3, [rev.error, vers]);
 
   // 8 paper hand-in for student without account
-  const paper = await t1.c.rpc("record_paper_submission", { _hw: hw, _student: st3.id, _received: null, _note: "استلام بال��د" });
+  const paper = await t1.c.rpc("record_paper_submission", { _hw: hw, _student: st3.id, _received: null, _note: "استلام باليد" });
   const pa = (await admin.from("homework_attempts").select("kind,recorded_by").eq("student_id", st3.id).single()).data!;
   const prPaper = await pr.c.rpc("record_paper_submission", { _hw: hw, _student: st3.id, _received: null, _note: "" });
   check("8 paper hand-in recorded by teacher (marked paper), not by principal", !paper.error && pa.kind === "paper" && pa.recorded_by === t1.id && !!prPaper.error, [paper.error, pa]);

@@ -33,7 +33,7 @@ async def main():
             await p.screenshot(path=str(D / "2_designer.png"))
             print("check 3 ok: saved draft opened in the designer:", p.url)
             NEW = "متابعة الصيانة المتأخرة (معدلة)"
-            await p.get_by_label("اسم القاعدة").fill(NEW)
+            await p.get_by_label("ا��م القاعدة").fill(NEW)
             await p.get_by_role("button", name="حفظ المسودة").click()
             await expect(p.get_by_role("button", name="حفظ المسودة")).to_be_disabled(timeout=30_000)
             print("check 3b ok: edited the rule name in the designer and saved the draft")

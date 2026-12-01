@@ -24,7 +24,7 @@ begin
   perform _pc_log(c.org_id, 'custody', c.id, 'transfer_out', jsonb_build_object('status','disbursed'), jsonb_build_object('status','closed','to', n.id, 'amount', b.book), r.purpose);
   perform _pc_log(c.org_id, 'custody', n.id, 'transfer_in', null, jsonb_build_object('from', c.id, 'amount', b.book), r.purpose);
   perform _pc_log(c.org_id, 'request', _id, 'transfer_accepted', null, jsonb_build_object('new_custody', n.id), null);
-  perform _pc_notify(c.holder_id, c.school_id, 'تسلّم المستلم الجديد عهدتك', c.ref || ' → ' || n.ref, 'pc-tr-done:' || _id);
+  perform _pc_notify(c.holder_id, c.school_id, 'تسلّم ��لم��تلم الجديد عهدتك', c.ref || ' → ' || n.ref, 'pc-tr-done:' || _id);
   return n.id;
 end $$;
 

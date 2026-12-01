@@ -143,7 +143,7 @@ try {
   // ---------- 6-7. results published / low achievement ----------
   { await admin.from("au_rate").delete().in("user_id", [g1.id, g2.id, te.id, pr.id]);
     const rr = await rule("نشر نتائج", "edu.results.published", event(["teacher", "principal"], "نُشرت نتائج اختبار"));
-    const rl = await rule("تحصيل منخفض", "edu.achievement.low", cond(["guardian", "counselor", "teacher"], "انخفاض التحصيل", { when: { var: "avg_pct", op: "lt", value: 50 } }));
+    const rl = await rule("تحصيل م��خفض", "edu.achievement.low", cond(["guardian", "counselor", "teacher"], "انخفاض التحصيل", { when: { var: "avg_pct", op: "lt", value: 50 } }));
     await go(rr); await go(rl);
     const hwT = await ins("homework", { school_id: S, course_id: crsB.id, section_id: secB.id, year_id: yr.id, title: "اختبار قصير", due_at: ago(24), max_score: 10, status: "published", created_by: te.id, kind: "test" });
     const sub = await ins("homework_submissions", { homework_id: hwT.id, student_id: st1.id, school_id: S, status: "submitted" });
