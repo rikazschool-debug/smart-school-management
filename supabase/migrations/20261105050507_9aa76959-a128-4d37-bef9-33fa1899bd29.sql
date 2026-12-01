@@ -147,7 +147,7 @@ begin
   for k in select distinct m[1] from regexp_matches(_body, '\{\{\s*([a-z_]+)\s*\}\}', 'g') m loop
     used := used || k;
     val := _vals->>k;
-    if k='basic_salary' and _mask and val is not null then val := '•••���••'; end if;
+    if k='basic_salary' and _mask and val is not null then val := '••••••'; end if;
     if k='ref_no' and val is null then val := '[يُولّد عند الإصدار]'; end if;
     if val is null then miss := miss || k; val := '[' || coalesce((select x->>'label' from jsonb_array_elements(hr_letter_vars()) x where x->>'key'=k), k) || ' — غير متوفر]'; end if;
     out := regexp_replace(out, '\{\{\s*' || k || '\s*\}\}', replace(val, '\', '\\'), 'g');

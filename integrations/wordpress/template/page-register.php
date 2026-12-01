@@ -241,7 +241,7 @@ $post_school = $_POST['school'] ?? '';
             <label class="form-label fw-bold">اسم الطالب/الطالبة <span class="text-danger">*</span></label>
             <input type="text" name="student_name" class="form-control form-control-lg rounded-3"
                    value="<?php echo esc_attr( $_POST['student_name'] ?? '' ); ?>"
-                   placeholder="��سم الطالب كاملاً" required>
+                   placeholder="اسم الطالب كاملاً" required>
           </div>
           <div class="col-md-6">
             <label class="form-label fw-bold">المرحلة الدراسية <span class="text-danger">*</span></label>
@@ -473,7 +473,7 @@ $post_school = $_POST['school'] ?? '';
         <?php
         $steps = [
           'تعبئة نموذج التسجيل الإلكتروني أو الحضور لمقر المدرسة للحصول على النموذج الورقي.',
-          'تحديد موعد لإجراء المقابلة الشخصية واختبار القبول للطالب.',
+          'تحديد موعد لإجراء ا��مقابلة الشخصية واختبار القبول للطالب.',
           'سداد الرسوم الدراسية خلال الفترة المحددة لتأكيد حجز المقعد.',
           'تقديم جميع المستندات المطلوبة بشكل كامل وصحيح إلى القسم.',
           'استكمال بقية الإجراءات الإدارية، واستلام جدول الحصص والكتب الدراسية.',

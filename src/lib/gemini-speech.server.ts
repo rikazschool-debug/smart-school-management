@@ -13,7 +13,7 @@ export function speechWav(base64: string, mime: string): string {
   if (!/^audio\/(?:L16|pcm)(?:;|$)/i.test(mime) || pcm.length % 2 !== 0 || pcm.length === 0)
     throw new Error("صيغة الصوت غير مدعومة");
   const rate = Number(mime.match(/rate=(\d+)/i)?.[1] ?? 24000);
-  if (![16000, 24000, 48000].includes(rate)) throw new Error("معدل الصوت غير مدع��م");
+  if (![16000, 24000, 48000].includes(rate)) throw new Error("معدل الصوت غير مدعوم");
   const out = new Uint8Array(44 + pcm.length),
     view = new DataView(out.buffer);
   const text = (offset: number, value: string) => out.set(new TextEncoder().encode(value), offset);

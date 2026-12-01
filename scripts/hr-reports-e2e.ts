@@ -58,7 +58,7 @@ try {
   check("R02 totals equal sum of rows", o2.totals.count === o2.rows.reduce((a: number, r: any[]) => a + Number(r[r.length - 1]), 0), o2);
 
   const bx = await br.c.rpc("hr_report", { _org: org, _key: "R01", _f: {}, _mode: "export" }); check("export refused without export permission", has(bx, "تصدير"), bx.error);
-  const bp = await br.c.rpc("hr_report", { _org: org, _key: "R01", _f: {}, _mode: "print" }); check("print refused without print permission", has(bp, "طباعة"), bp.error);
+  const bp = await br.c.rpc("hr_report", { _org: org, _key: "R01", _f: {}, _mode: "print" }); check("print refused without print permission", has(bp, "��باعة"), bp.error);
   const pp = await pr.c.rpc("hr_report", { _org: org, _key: "R01", _f: {}, _mode: "print" }); check("print permission allows printing (still branch-scoped)", !pp.error && pp.data.count === 1, pp.error);
   const px = await pr.c.rpc("hr_report", { _org: org, _key: "R01", _f: {}, _mode: "export" }); check("print permission does not grant export", has(px, "تصدير"), px.error);
   const log = (await admin.from("hr_events").select("action, actor, after").eq("org_id", org).eq("entity", "report")).data ?? [];

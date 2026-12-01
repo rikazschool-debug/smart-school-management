@@ -586,7 +586,7 @@ begin
   if not found or not _hr_lv_self(r.employee_id) then raise exception 'غير موجود أو غير مصرح'; end if;
   perform 1 from hr_employees where id=r.employee_id for update;
   select * into r from hr_leave_requests where id=_id for update;
-  if r.status <> 'approved' then raise exception 'التعديل لإجازة معت��دة فقط'; end if;
+  if r.status <> 'approved' then raise exception 'التعديل لإجازة معتمدة فقط'; end if;
   if r.actual_end is not null then raise exception 'سُجلت العودة لهذه الإجازة'; end if;
   if r.end_date < _hr_today() then raise exception 'انتهت الإجازة'; end if;
   if _to is null or _to = r.end_date then raise exception 'حدد تاريخ نهاية مختلفًا'; end if;

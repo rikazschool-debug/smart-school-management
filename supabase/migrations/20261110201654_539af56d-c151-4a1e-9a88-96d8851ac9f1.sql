@@ -236,7 +236,7 @@ begin
   values (_student, s, k, coalesce(nullif(_p->>'occurred_at','')::timestamptz, now()), left(trim(_p->>'summary'),500), nullif(left(_p->>'action_taken',1000),''), nullif(_p->>'med_id','')::uuid, sh, auth.uid()) returning id into i;
   perform _health_log(s,_student,'event_add',jsonb_build_object('id',i,'kind',k));
   if sh then
-    lbl := case k when 'visit' then 'زيارة للعيادة' when 'med_given' then 'إعطاء دواء' when 'injury' then 'إصابة' when 'sent_home' then 'إرسال للمنزل'
+    lbl := case k when 'visit' then 'زيارة للعيادة' when 'med_given' then 'إعطاء دواء' when 'injury' then '��صابة' when 'sent_home' then 'إرسال للمنزل'
       when 'referral' then 'تحويل طبي' when 'screening' then 'فحص دوري' when 'vaccination' then 'تطعيم' when 'guardian_call' then 'تواصل مع ولي الأمر' else 'ملاحظة صحية' end;
     select coalesce(display_name, full_name) into n from students where id=_student;
     for u in select distinct g.user_id from student_guardians sg join guardians g on g.id=sg.guardian_id where sg.student_id=_student and sg.verified and sg.can_follow and g.user_id is not null loop

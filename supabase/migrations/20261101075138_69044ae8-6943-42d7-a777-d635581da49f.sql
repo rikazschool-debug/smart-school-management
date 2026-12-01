@@ -116,7 +116,7 @@ create trigger enrollments_homework_join after insert or update of section_id, s
 create or replace function public.decide_late_joiner(_hw uuid, _student uuid, _approve boolean, _due timestamptz) returns void language plpgsql security definer set search_path=public as $$
 declare h record; t record; begin
   select * into h from homework where id=_hw;
-  if h is null or not is_course_teacher(h.course_id) then raise exception 'غ��ر مصرح'; end if;
+  if h is null or not is_course_teacher(h.course_id) then raise exception 'غير مصرح'; end if;
   if h.status not in ('published','scheduled') then raise exception 'الواجب مغلق أو مؤرشف؛ لا يُلحق به طلاب'; end if;
   select * into t from homework_targets where homework_id=_hw and student_id=_student for update;
   if t is null or t.join_status is distinct from 'pending' then raise exception 'لا يوجد طلب إلحاق معلق لهذا الطالب'; end if;

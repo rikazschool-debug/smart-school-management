@@ -215,7 +215,7 @@ function AlertSettings({ org }: { org: string }) {
         {s.can_edit && <Button size="sm" variant={s.active ? "outline" : "default"} disabled={toggle.isPending || (!s.active && !s.reviewed)} onClick={decide}>{s.active ? tr("ctr.121") : tr("ctr.122")}</Button>}
         {s.history.length > 0 && <Button size="sm" variant="ghost" onClick={() => setShowLog((v) => !v)}>{showLog ? tr("ctr.123") : tr("ctr.124")}</Button>}
       </div>
-      {showLog && <ul className="mb-2 space-y-1 rounded-lg border bg-background p-2 text-xs">{s.history.map((h, i) => <li key={i}><bdi dir="ltr">{h.at.slice(0, 16).replace("T", " ")}</bdi> · {h.by ?? "—"} · {h.action === "contract_alerts_on" ? tr("ctr.125") : h.action === "contract_alerts_off" ? tr("ctr.111") : tr("ctr.126")}{h.reason ? ` — ${h.reason}` : ""}</li>)}</ul>}
+      {showLog && <ul className="mb-2 space-y-1 rounded-lg border bg-background p-2 text-xs">{s.history.map((h, i) => <li key={i}><bdi dir="ltr">{h.at.slice(0, 16).replace("T", " ")}</bdi> �� {h.by ?? "—"} · {h.action === "contract_alerts_on" ? tr("ctr.125") : h.action === "contract_alerts_off" ? tr("ctr.111") : tr("ctr.126")}{h.reason ? ` — ${h.reason}` : ""}</li>)}</ul>}
       {!edit ? (
         <div className="flex flex-wrap items-start gap-2">
           <div className="min-w-0 flex-1 space-y-1">

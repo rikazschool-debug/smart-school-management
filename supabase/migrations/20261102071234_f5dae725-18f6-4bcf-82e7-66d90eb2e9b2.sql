@@ -81,7 +81,7 @@ begin
   if g.id is null then raise exception 'السجل غير موجود'; end if;
   if not public._gb_teacher(g.course_id) then raise exception 'الرصد لمعلم المقرر بتكليف ساري فقط'; end if;
   if g.status not in ('draft','returned') then raise exception 'السجل ليس مسودة أو معادًا؛ لا يمكن التعديل'; end if;
-  if not public._gb_window(_gb, null) then raise exception 'الرصد غير متاح: فترة الرصد مغلقة أو خارج م��اع��دها'; end if;
+  if not public._gb_window(_gb, null) then raise exception 'الرصد غير متاح: فترة الرصد مغلقة أو خارج مواعيدها'; end if;
   if _source not in ('manual','import') then raise exception 'مصدر غير صالح'; end if;
   if jsonb_typeof(_rows) <> 'array' then raise exception 'بيانات غير صالحة'; end if;
   if _batch is not null and exists(select 1 from gradebook_import_batches where gradebook_id=_gb and batch_key=_batch) then raise exception 'هذا الملف استُورد مسبقًا ��هذ�� السجل؛ لم يُنفَّذ مرة ثانية'; end if;
@@ -185,7 +185,7 @@ begin
   if exists(select 1 from unnest(_homework) x where not exists(select 1 from homework h where h.id=x and h.course_id=g.course_id and h.max_score is not null)) then raise exception 'يجب أن تكون الواجبات من المقرر نفسه وبدرجة قصوى'; end if;
   select string_agg(distinct h.title || ' ← ' || i.name, '، ') into dup from gradebook_entries e join grade_plan_items i on i.id=e.item_id
     join homework h on h.id = any(e.homework_ids) where e.gradebook_id=_gb and e.item_id <> _item and h.id = any(_homework);
-  if dup is not null then raise exception 'واجبات محسوبة مسبقًا في بند آخر من السجل نفسه (%)؛ لا يُحتسب الواجب مرتين', dup; end if;
+  if dup is not null then raise exception '��اجبات محسوبة مسبقًا في بند آخر من السجل نفسه (%)؛ لا يُحتسب الواجب مرتين', dup; end if;
 end $$;
 
 create or replace function public.gb_homework_preview(_gb uuid, _item uuid, _homework uuid[], _method text default 'average', _missing text default 'available') returns jsonb language plpgsql stable security definer set search_path=public as $$

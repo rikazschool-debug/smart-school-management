@@ -93,7 +93,7 @@ DECLARE ids uuid[]; m text:=coalesce(_p->>'mode','individual'); st text:=coalesc
   IF m='group' AND cardinality(ids) NOT BETWEEN 2 AND 30 THEN RAISE EXCEPTION 'الجلسة الجماعية تحتاج حالتين إلى 30 حالة'; END IF;
   IF m='group' AND length(trim(coalesce(_p->>'topic',''))) NOT BETWEEN 2 AND 200 THEN RAISE EXCEPTION 'اكتب موضوع الجلسة الجماعية'; END IF;
   IF d IS NULL THEN RAISE EXCEPTION 'حدد تاريخ الجلسة'; END IF;
-  IF st='planned' AND d<school_today() THEN RAISE EXCEPTION 'الموعد لا يكون في تاريخ مضى؛ سجّل الجلسة المنفذة بدلًا من ذلك'; END IF;
+  IF st='planned' AND d<school_today() THEN RAISE EXCEPTION 'الموعد لا يكون في تاريخ مضى؛ سجّل ا��جل��ة المنفذة بدلًا من ذلك'; END IF;
   IF st='done' AND d>school_today() THEN RAISE EXCEPTION 'لا تُسجل جلسة منفذة بتاريخ مستقبلي'; END IF;
   IF length(trim(coalesce(_p->>'activity',''))) NOT BETWEEN 2 AND 1000 THEN RAISE EXCEPTION 'اكتب هدف الجلسة أو النشاط'; END IF;
   IF length(coalesce(_p->>'place',''))>200 OR length(coalesce(_p->>'next_step',''))>1000 THEN RAISE EXCEPTION 'النص طويل جدًا'; END IF;

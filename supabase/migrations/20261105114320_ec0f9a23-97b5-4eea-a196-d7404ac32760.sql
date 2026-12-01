@@ -79,7 +79,7 @@ begin
     if current_setting('rikaz.hr_purge', true) = old.org_id::text then return old; end if;
     raise exception 'العروض لا تُحذف';
   end if;
-  if old.status <> 'draft' and (new.terms is distinct from old.terms or new.version <> old.version) then raise exception 'العرض المعتمد لا يُعدّل؛ أنشئ إصدارًا جديدًا'; end if;
+  if old.status <> 'draft' and (new.terms is distinct from old.terms or new.version <> old.version) then raise exception 'العرض المعت��د لا يُعدّل؛ أنشئ إصدارًا جديدًا'; end if;
   return new;
 end $$;
 create trigger hr_rco_lock before update or delete on public.hr_rc_offers for each row execute function public._hr_rc_offer_lock();

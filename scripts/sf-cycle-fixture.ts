@@ -54,7 +54,7 @@ const stu = async (sid: string, n: string, birth: string) => must(await admin.fr
 const K1 = await stu(A, "خالد عبدالله الدوري", "2012-01-01"), K2 = await stu(A, "سلمان عبدالله الدوري", "2014-01-01"), K3 = await stu(B, "فهد عبدالله الدوري", "2016-01-01"), OUT = await stu(A, "طالب أسرة أخرى للدورة", "2013-05-05");
 const NID = "1" + String(run).slice(-9);
 for (const [sid, kids] of [[A, [K1, K2]], [B, [K3]]] as const) {
-  const GU = must(await admin.from("guardians").insert({ school_id: sid, full_name: "عبدالله ولي أمر تجريبي", user_id: parent.id, national_id: NID }).select("id").single(), "guardian")!.id;
+  const GU = must(await admin.from("guardians").insert({ school_id: sid, full_name: "عبد��لل�� ولي أمر تجريبي", user_id: parent.id, national_id: NID }).select("id").single(), "guardian")!.id;
   must(await admin.from("memberships").insert({ user_id: parent.id, org_id: org, school_id: sid, role: "guardian" }), "m-gu");
   for (const k of kids) must(await admin.from("student_guardians").insert({ school_id: sid, student_id: k, guardian_id: GU, relationship: "father", verified: true, can_follow: true }), "link");
 }

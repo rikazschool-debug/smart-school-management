@@ -66,7 +66,7 @@ async def main():
         t = await pg.inner_text("body")
         check("10 owner transfers between branches with a reason", "فرع الجنوب" in t and "قرب السكن" in t)
         await pg.goto(B + "/app/admissions?tab=settings"); await pg.wait_for_timeout(3500)
-        check("11 owner sees website connection panel", await pg.get_by_text("اتصال الم��قع").count() > 0)
+        check("11 owner sees website connection panel", await pg.get_by_text("اتصال الموقع").count() > 0)
         check("12 no page errors (follow-up/principal/owner)", not errs, errs); await ctx.close()
         await b.close()
     print(f"{ok} passed, {bad} failed")
