@@ -34,7 +34,7 @@ async def main():
         await m.goto(B + "/app/team-leave"); await m.wait_for_timeout(3500)
         sec = m.locator("section").filter(has_text="استئذانات فريقي")
         await sec.get_by_role("button", name="موافقة").first.click(); await confirm(m)
-        check("4 manager approved → awaiting HR", await m.get_by_text("بانتظار الموارد البشرية").count() >= 1)
+        check("4 manager approved → awaiting HR", await m.get_by_text("بانتظار الموارد البشر��ة").count() >= 1)
         o = await login(br, "owner")
         await o.goto(B + "/app/hr/leave?tab=permissions"); await o.wait_for_timeout(3500)
         await o.get_by_role("button", name="موافقة").first.click(); await confirm(o)

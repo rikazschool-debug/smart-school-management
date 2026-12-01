@@ -163,7 +163,7 @@ create function public.sv3_visit_get(_id uuid) returns jsonb language plpgsql st
  'events',case when private._sv3_visit_work(v) then coalesce((select jsonb_agg(jsonb_build_object('action',action,'actor',private._sv_name(actor),'at',at,'details',details) order by at desc) from sv_events where entity='scheduled_visit' and entity_id=_id),'[]') else '[]'::jsonb end); end $$;
 create function public.sv3_recommendation_save(_visit uuid,_p jsonb) returns uuid language plpgsql security definer set search_path=public as $$
  declare v sv_scheduled_visits; rid uuid; n int; who uuid:=(_p->>'responsible_id')::uuid; begin select * into v from sv_scheduled_visits where id=_visit for update;
- if not private._sv3_visit_work(v) or v.state<>'executed' then raise exception 'ا��تو��يات تضاف لزيارة منفذة داخل نطاقك'; end if;
+ if not private._sv3_visit_work(v) or v.state<>'executed' then raise exception 'التوصيات تضاف لزيارة منفذة داخل نطاقك'; end if;
  if length(trim(coalesce(_p->>'action','')))<3 or nullif(_p->>'due','') is null or length(trim(coalesce(_p->>'expected_evidence','')))<3 then raise exception 'لكل توصية إجراء ومسؤول وموعد ودليل متوقع'; end if;
  if not exists(select 1 from teachers t where t.user_id=who and t.school_id=v.school_id and (t.id=v.teacher_id or t.id=any(v.participant_ids))) and who is distinct from v.author_id then raise exception 'المسؤول ليس من المعنيين بالزيارة'; end if;
  select coalesce(max(no),0)+1 into n from sv_recommendations where visit_id=_visit;

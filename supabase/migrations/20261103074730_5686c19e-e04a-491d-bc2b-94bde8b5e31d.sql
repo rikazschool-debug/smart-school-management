@@ -187,7 +187,7 @@ create or replace function public.support_add_note(_ticket uuid, _kind text, _re
 returns uuid language plpgsql security definer set search_path=public as $$
 declare t support_tickets; nid uuid; begin
   select * into t from support_tickets where id=_ticket;
-  if t.id is null or not support_handler(t) then raise exception 'الملاحظات لمعالجي التذكرة فقط'; end if;
+  if t.id is null or not support_handler(t) then raise exception 'الملاحظات لمعالجي التذكر�� فقط'; end if;
   if _client_key is not null then
     select id into nid from support_notes where ticket_id=_ticket and author=auth.uid() and client_key=_client_key;
     if nid is not null then return nid; end if;

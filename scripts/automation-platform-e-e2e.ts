@@ -80,7 +80,7 @@ try {
   const SB = must(await admin.from("schools").select("id").eq("org_id", orgB).single(), "sb").id; tr.addSchool(SB);
   for (const [u, r] of [[pr, "principal"], [acc, "teacher"], [mx, "teacher"], [te, "teacher"]] as any[]) await ins("memberships", { user_id: u.id, org_id: org, school_id: S, role: r });
   must(await owner.c.rpc("school_resp_set", { _school: S, _kind: "accountant", _user: acc.id }), "resp acc");
-  for (const sec of ["maint_bus", "maint_school"]) must(await owner.c.rpc("perm_override_set", { _org: org, _user: mx.id, _section: sec, _action: "execute", _effect: "grant", _scope: "branch", _reason: "اختبار ال��تم��ة E" }), "mx " + sec);
+  for (const sec of ["maint_bus", "maint_school"]) must(await owner.c.rpc("perm_override_set", { _org: org, _user: mx.id, _section: sec, _action: "execute", _effect: "grant", _scope: "branch", _reason: "اختبار الأتمتة E" }), "mx " + sec);
   must(await owner.c.rpc("perm_override_set", { _org: org, _user: acc.id, _section: "student_finance", _action: "view", _effect: "grant", _scope: "branch", _reason: "اختبار الأتمتة E" }), "acc fin");
 
   // ---------- channels & templates registry ----------

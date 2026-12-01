@@ -39,7 +39,7 @@ declare tu uuid; sch uuid; j jsonb; begin
   select jsonb_build_object('title','خطة التطوير المهني — الإصدار '||p.version,'date',(coalesce(p.approved_at,p.updated_at) at time zone 'Asia/Riyadh')::date,'detail','خطة تطوير مهني معتمدة') into j
   from sv4_dev_plans p where p.id=_id and p.teacher_id=_teacher and p.school_id=sch and p.status in ('approved','superseded');
  elsif _kind='action' then
-  select jsonb_build_object('title',a.title,'date',(a.updated_at at time zone 'Asia/Riyadh')::date,'detail','إجراء تح��ين منفّذ (التنفيذ لا يعني قياس الأثر)') into j
+  select jsonb_build_object('title',a.title,'date',(a.updated_at at time zone 'Asia/Riyadh')::date,'detail','إجراء تحسين منفّذ (التنفيذ لا يعني قياس الأثر)') into j
   from sv5_actions a where a.id=_id and tu is not null and a.owner_id=tu and a.school_id=sch and a.status='done';
  end if;
  return j; end $$;

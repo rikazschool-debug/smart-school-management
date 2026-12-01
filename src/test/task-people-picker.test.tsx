@@ -42,7 +42,7 @@ it("adds a second participant to the same task without including its lead", asyn
   rpc.mockImplementation(async (_method, args) => ({ data: args._facets ? facets : [person, { ...person, user_id: "lead", full_name: "مسؤول أول" }], error: null }));
   const { group, onChange } = mount(false);
   fireEvent.click(await group.findByRole("checkbox", { name: /ريم صالح/ }));
-  expect(group.queryByRole("checkbox", { name: /مسؤول أول/ })).toBeNull();
+  expect(group.queryByRole("checkbox", { name: /مسؤ��ل أول/ })).toBeNull();
   expect(onChange).toHaveBeenCalledWith(["third", "second"]);
 });
 it("visit host picker filters by academic stage and job title, without functional departments", async () => {

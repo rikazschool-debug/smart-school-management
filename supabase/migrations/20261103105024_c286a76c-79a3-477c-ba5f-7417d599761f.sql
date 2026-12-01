@@ -45,7 +45,7 @@ create or replace function public._pc_safe(_t text) returns boolean language sql
   select _t is null or (_t !~ '[<>{}]' and _t !~ '^\s*[=+@]' and _t !~* 'javascript:') $$;
 
 create or replace function public._pc_core_default() returns jsonb language sql immutable set search_path=public as $$
-  select '[{"key":"description","label":"البيان","help":"","required":true},{"key":"supplier","label":"المورد","help":"","required":true},
+  select '[{"key":"description","label":"��لبيان","help":"","required":true},{"key":"supplier","label":"المورد","help":"","required":true},
     {"key":"purchase_date","label":"تاريخ الشراء","help":"","required":true},{"key":"tax","label":"فاتورة ضريبية","help":"","required":false},
     {"key":"invoice_no","label":"رقم الفاتورة","help":"","required":false},{"key":"invoice_date","label":"تاريخ الفاتورة","help":"","required":false},
     {"key":"lines","label":"البنود","help":"","required":true},{"key":"category","label":"التصنيف","help":"","required":false},

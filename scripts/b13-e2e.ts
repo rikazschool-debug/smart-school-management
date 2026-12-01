@@ -30,7 +30,7 @@ async function pending(org: string, actor: string, nid: string) {
   await admin.from("hr_login_pending").insert({ user_id: u.id, org_id: org, actor, national_id: nid }); return { id: u.id, email };
 }
 const nid0 = 1700000000 + (run % 90000000), ph = (k: number) => "05" + String(run + k).slice(-8);
-const ASST = "tpl:مساعد إداري", HRD = "tpl:مدير إدارة الموارد البش��ية";
+const ASST = "tpl:مساعد إداري", HRD = "tpl:مدير إدارة الموارد البشرية";
 const orgs: string[] = [];
 try {
   // ── administrative assistant inside the published-timetable fixture school ──

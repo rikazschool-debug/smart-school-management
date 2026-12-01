@@ -26,7 +26,7 @@ const day = (n: number) => { const d = new Date(Date.now() + 3 * 3600e3 + n * 86
 const orgs: string[] = [];
 try {
   const owner = await user("owner"), hs = await user("hs"), ins = await user("ins"), insB = await user("insb"), e1 = await user("e1"), e2 = await user("e2"), e3 = await user("e3"), stranger = await user("x");
-  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة سكن وتأمين", _school_name: "فرع أ" })).data; orgs.push(org);
+  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة سكن وت��مين", _school_name: "فرع أ" })).data; orgs.push(org);
   const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
   const B = (await admin.from("schools").insert({ org_id: org, name: "فرع ب" }).select("id").single()).data!.id; tr.addSchool(B);
   const org2 = (await stranger.c.rpc("create_organization", { _org_name: "أخرى", _school_name: "س" })).data; orgs.push(org2);

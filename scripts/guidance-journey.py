@@ -26,7 +26,7 @@ async def main():
             await expect(co.get_by_role("heading", name="قرار الموجّه")).to_be_visible(timeout=20000)
             check("referral page shows history and decision tools", "سجل الإجراءات" in await co.locator("main").inner_text())
             await co.screenshot(path=SH + "referral_counselor.png")
-            await co.get_by_role("button", name="ف��ح الحالة المرتبطة").click()
+            await co.get_by_role("button", name="فتح الحالة المرتبطة").click()
             await expect(co.get_by_text("ملف سري").first).to_be_visible(timeout=20000); check("linked case opens in cases tab", True)
             await co.screenshot(path=SH + "case_from_referral.png")
             check("counselor: no page errors", not co.errs, co.errs)
@@ -56,7 +56,7 @@ async def main():
         except Exception:
             print(await t1.locator("body").aria_snapshot()); await t1.screenshot(path=SH + "fail_t1.png"); raise
         ph = await login(br, "co", {"width": 390, "height": 844})
-        await expect(ph.get_by_role("button", name="لوحة العمل والمواعيد")).to_be_visible(timeout=30000); await expect(ph.get_by_text("إحالات جديدة", exact=True)).to_be_visible(timeout=20000)
+        await expect(ph.get_by_role("button", name="لوحة العمل والموا��يد")).to_be_visible(timeout=30000); await expect(ph.get_by_text("إحالات جديدة", exact=True)).to_be_visible(timeout=20000)
         w = await ph.evaluate("document.documentElement.scrollWidth"); check("phone: page does not scroll sideways", w <= 392, w); await ph.screenshot(path=SH + "board_phone.png")
         g = await login(br, "g1", {"width": 1280, "height": 1800}); await g.wait_for_function("document.body.innerText.includes('لا توجد صلاحية') || document.body.innerText.includes('غير مصرح') || !location.pathname.includes('student-guidance')", timeout=30000)
         check("guardian has no access to guidance", "سارة المحالة" not in await g.locator("body").inner_text())
