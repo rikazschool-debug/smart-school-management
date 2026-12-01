@@ -105,7 +105,7 @@ insert into public.au_variables(event_code,key,label,type,options,source,lookup,
 
  ('ds.maintenance','kind','نوع الصيانة','status','{school,bus}','mt_requests.kind',null,null,'{group}'),
  ('ds.maintenance','category','تصنيف الطلب','uuid',null,'mt_requests.category_id','mt_categories',null,'{group}'),
- ('ds.maintenance','category_name','اس�� التصنيف','text',null,'mt_categories.name',null,null,'{}'),
+ ('ds.maintenance','category_name','اسم التصنيف','text',null,'mt_categories.name',null,null,'{}'),
  ('ds.maintenance','status','حالة الطلب','status','{new,awaiting_assign,assigned,clarify,scheduled,in_progress,waiting_parts,awaiting_approval,closed,returned,cancelled}','mt_requests.status',null,null,'{group}'),
  ('ds.maintenance','open','مفتوح','bool',null,'الحالة ليست مغلقة أو ملغاة',null,null,'{group}'),
  ('ds.maintenance','priority','الأولوية','status','{low,normal,high,urgent}','mt_requests.priority',null,null,'{group}'),

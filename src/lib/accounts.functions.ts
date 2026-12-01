@@ -223,7 +223,7 @@ export const issueStudentPassword = createServerFn({ method: "POST" })
     const password = tempPassword();
     if (uid) {
       const u = await supabaseAdmin.auth.admin.updateUserById(uid, { password });
-      if (u.error) throw new Error("تعذّر ت��يين كلمة المرور");
+      if (u.error) throw new Error("تعذّر تعيين كلمة المرور");
     } else {
       const c = await supabaseAdmin.auth.admin.createUser({ email: studentLoginEmail(nid), password, email_confirm: true, user_metadata: { full_name: s.full_name } });
       if (c.error || !c.data.user) throw new Error("تعذّر إنشاء الحساب");

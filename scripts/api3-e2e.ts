@@ -56,7 +56,7 @@ try {
   const ad = await ins("adm_duty_assignments", { school_id: A, roster_id: rd, post_id: pA, date: "2026-11-30", start_time: "06:30", end_time: "07:15", user_id: pr.id });
   const room = await ins("rooms", { school_id: A, name: "مختبر العلوم", capacity: 30 });
   const gp = await ins("edu_programs", { school_id: A, kind: "preventive", domain: "behavioral", title: "برنامج الانضباط", target: "طالب محدد", outcome: "نتيجة نصية", created_by: owner.id, start_date: "2026-11-01", end_date: "2026-11-30" });
-  const go = await ins("gt_programs", { school_id: A, title: "أولمبياد ال��ياضيات", created_by: owner.id, status: "open" });
+  const go = await ins("gt_programs", { school_id: A, title: "أولمبياد الرياضيات", created_by: owner.id, status: "open" });
   const gc = await ins("gt_programs", { school_id: A, title: "برنامج ملغى", created_by: owner.id, status: "cancelled" });
   const st = await ins("students", { school_id: A, full_name: "طالب صحة" });
   const stX = await ins("students", { school_id: X, full_name: "طالب خارجي" });

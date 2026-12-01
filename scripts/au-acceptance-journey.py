@@ -1,6 +1,6 @@
 # Acceptance scenarios 1-6 + 8 from the real UI (needs scripts/au-d-browser-fixture.ts setup): for each scenario the
 # system manager opens the matching ready-made template, customises it, creates a draft, the designer opens, the
-# draft is edited (renamed) and saved in the designer, then "تحقق وم��اكاة" runs and the engine's simulation is shown.
+# draft is edited (renamed) and saved in the designer, then "تحقق ومحاكاة" runs and the engine's simulation is shown.
 # Scenario 8 (Sanad) edits and re-simulates a Sanad-made draft. Nothing is approved, activated or sent.
 import asyncio, json, sys, os, re, requests
 from pathlib import Path

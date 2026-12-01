@@ -203,7 +203,7 @@ try {
   check("guardian cannot request for unlinked student", !!unlinked.error);
   const g2req = await gu2.c.rpc("create_pickup_request", { _student: s1.id, _kind: "permission", _reason: "x", _planned_at: null, _person: null });
   check("other guardian refused", !!g2req.error);
-  const ap3 = (await owner.c.rpc("add_authorized_pickup", { _student: s3.id, _name: "عم الطالب الثال��", _national_id: "1", _relationship: "عم", _phone: null })).data;
+  const ap3 = (await owner.c.rpc("add_authorized_pickup", { _student: s3.id, _name: "عم الطالب الثالث", _national_id: "1", _relationship: "عم", _phone: null })).data;
   const wrongPerson = await gu.c.rpc("create_pickup_request", { _student: s1.id, _kind: "permission", _reason: "موعد", _planned_at: null, _person: ap3 });
   check("pickup person of another student refused", !!wrongPerson.error);
   const gAdd = await gu.c.rpc("add_authorized_pickup", { _student: s1.id, _name: "شخص جديد", _national_id: null, _relationship: null, _phone: null });

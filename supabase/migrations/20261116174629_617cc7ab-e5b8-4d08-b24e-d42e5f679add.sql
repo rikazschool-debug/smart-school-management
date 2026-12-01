@@ -27,7 +27,7 @@ AS $function$
 DECLARE r edu_records; c edu_records; old text; nw text; note text:=trim(coalesce(_p->>'note','')); cat text; tips text:=trim(coalesce(_p->>'class_tips','')); pr text:=nullif(_p->>'priority','');
 BEGIN
  SELECT * INTO r FROM edu_records WHERE id=_id FOR UPDATE;
- IF r.id IS NULL OR r.kind<>'referral' OR NOT _edu_read(r) OR NOT private._edu_counselor(r.school_id) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
+ IF r.id IS NULL OR r.kind<>'referral' OR NOT _edu_read(r) OR NOT private._edu_counselor(r.school_id) THEN RAISE EXCEPTION 'غير مصر��' USING ERRCODE='42501'; END IF;
  IF r.rev IS DISTINCT FROM _rev THEN RAISE EXCEPTION 'عُدل السجل؛ أعد فتحه'; END IF;
  old := r.status;
  IF pr IS NOT NULL AND pr NOT IN ('low','normal','high','urgent') THEN RAISE EXCEPTION 'أولوية غير صالحة'; END IF;

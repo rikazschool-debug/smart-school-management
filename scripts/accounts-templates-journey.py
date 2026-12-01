@@ -28,7 +28,7 @@ def inspect(path):
     return wb, ws, heads, data, ws.cell(2, 2).number_format
 async def run_import(page, path):
     await page.set_input_files("input[aria-label='ملف الاستيراد']", str(path))
-    await page.get_by_text("الم��اينة:").wait_for(timeout=20000)
+    await page.get_by_text("المعاينة:").wait_for(timeout=20000)
     t = await page.locator("[role=dialog]").inner_text(); i = t.find("المعاينة:"); return t[i:] if i >= 0 else t
 async def main():
     async with async_playwright() as p:
@@ -69,7 +69,7 @@ async def main():
         await page.get_by_role("button", name=re.compile("تأكيد استيراد 1")).click()
         await page.get_by_text("النتيجة:").wait_for(timeout=60000)
         r2 = await page.locator("[role=dialog]").inner_text()
-        check("5 uploading the same file again reuses records (no duplicates)", r2.count("موجود مسبقً��") >= 1, r2[:700])
+        check("5 uploading the same file again reuses records (no duplicates)", r2.count("موجود مسبقًا") >= 1, r2[:700])
         await page.keyboard.press("Escape"); await page.wait_for_timeout(500)
         await page.get_by_placeholder(re.compile("بحث")).first.fill("طالب قالب أول"); await page.wait_for_timeout(2500)
         check("5b display name typed in the file is what the list shows", await page.get_by_text("طالب القالب").count() >= 1)
@@ -110,7 +110,7 @@ async def main():
         await page.get_by_role("button", name="استيراد أولياء الأمور والعلاقات").click()
         gp = await download(page, D / "tpl-guardians.xlsx")
         wb, ws, heads, data, _ = inspect(gp); col = lambda name: heads.index(name) + 1
-        check("8b blank guardian template has display name and child columns", "الاسم المعرو��" in heads and "هوية الابن" in heads and not data, heads)
+        check("8b blank guardian template has display name and child columns", "الاسم المعروض" in heads and "هوية الابن" in heads and not data, heads)
         for k, v in {"اسم ولي الأمر": "ولية قالب الاستيراد", "الاسم المعروض": "أم القالب", "هوية ولي الأمر أو إقامته": nid(4)[:9] + "1", "الجوال المعتمد": ph(4)[:9] + "1", "صلة القرابة": "أم", "هوية الابن": nid(8)}.items():
             ws.cell(2, col(k), v)
         wb.save(D / "tpl-guardians-filled.xlsx")

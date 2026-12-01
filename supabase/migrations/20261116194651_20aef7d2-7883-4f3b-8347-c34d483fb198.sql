@@ -37,7 +37,7 @@ ALTER TABLE public.gt_followups ENABLE ROW LEVEL SECURITY; ALTER TABLE public.gt
 CREATE OR REPLACE FUNCTION private._gt_plan_check(p gt_plans, _n int) RETURNS text LANGUAGE plpgsql STABLE SET search_path=public AS $$
 BEGIN
  IF _n=0 THEN RETURN 'أضف طالبًا واحدًا على الأقل'; END IF;
- IF p.kind='individual' AND _n>1 THEN RETURN 'الخطة الفردية لطالب واحد'; END IF;
+ IF p.kind='individual' AND _n>1 THEN RETURN 'الخطة الفردية لطالب و��حد'; END IF;
  IF coalesce(trim(p.need),'')='' THEN RETURN 'اكتب الاحتياج'; END IF;
  IF coalesce(trim(p.owner_name),'')='' THEN RETURN 'حدّد المسؤول عن الخطة'; END IF;
  IF p.start_date IS NULL OR p.end_date IS NULL OR p.end_date<p.start_date THEN RETURN 'حدّد مدة صحيحة للخطة'; END IF;

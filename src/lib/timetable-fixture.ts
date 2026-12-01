@@ -15,7 +15,7 @@ export function demoInput(): TTInput {
   for (let s = 0; s < 5; s++) for (const [name, w, ti, extra] of subjects) {
     // two teachers share the heavy subjects so loads stay feasible
     const teacher = ti <= 1 && s >= 3 ? `t${10}` : `t${ti + 1}`;
-    courses.push({ id: `c${s}-${name}`, subject: name, section_id: `s${s}`, section: `أول / ${"أبجده"[s]}`, weekly: w, daily_max: name === "ري��ضيات" || name === "لغة عربية" || name === "علوم" ? 2 : 1,
+    courses.push({ id: `c${s}-${name}`, subject: name, section_id: `s${s}`, section: `أول / ${"أبجده"[s]}`, weekly: w, daily_max: name === "رياضيات" || name === "لغة عربية" || name === "علوم" ? 2 : 1,
       needs_double: false, room_kind: null, day_prefs: null, teacher_id: teacher, teacher_count: 1, ...(extra ?? {}) });
   }
   const unavailability: TTUnav[] = [

@@ -86,7 +86,7 @@ declare q adm_duty_quick; begin
   if coalesce(btrim(_reason),'') = '' then raise exception 'اكتب سبب الإلغاء'; end if;
   update adm_duty_quick set status='cancelled', cancel_reason=btrim(_reason), updated_at=now() where id=_id;
   perform _adm_log(q.school_id, 'duty_quick', _id, 'cancelled', jsonb_build_object('note', btrim(_reason)));
-  perform _notify(q.user_id, q.school_id, 'admin', 'أُلغي إسناد سريع', btrim(_reason), '/app/admin/duties', 'adm:dq:' || _id || ':cancel');
+  perform _notify(q.user_id, q.school_id, 'admin', 'أُ��غي إسناد سريع', btrim(_reason), '/app/admin/duties', 'adm:dq:' || _id || ':cancel');
 end $$;
 
 create or replace function public.adm_duty_quick_list(_school uuid, _from date, _to date, _mine boolean)
