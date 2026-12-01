@@ -299,7 +299,7 @@ declare r record; t record; x jsonb; n int := 0; begin
     update tt_gen_runs set status='expired', finished_at=now() where id=_run;
     raise exception 'تغيّرت الإعدادات أو الحصص بعد بدء التوليد؛ أعد التوليد قبل التطبيق';
   end if;
-  if jsonb_typeof(_slots) <> 'array' then raise exception 'صيغة النتيجة غير صالحة'; end if;
+  if jsonb_typeof(_slots) <> 'array' then raise exception 'صيغة النتيجة ��ير صالحة'; end if;
   if r.mode='redistribute' then delete from timetable_slots where timetable_id=r.timetable_id and not pinned; end if;
   for x in select * from jsonb_array_elements(_slots) loop
     insert into timetable_slots(timetable_id, school_id, day, period_id, course_id, section_id, teacher_id, room_id)

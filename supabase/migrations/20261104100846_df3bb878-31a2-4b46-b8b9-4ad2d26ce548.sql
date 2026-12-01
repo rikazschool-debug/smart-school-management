@@ -38,7 +38,7 @@ CREATE OR REPLACE FUNCTION public.mt_buses_list(_org uuid)
 AS $function$
 declare me uuid := auth.uid();
 begin
-  if not (_perm_owner(me,_org) or _perm_staff(_org,me)) then raise exception 'غير مصر��' using errcode='42501'; end if;
+  if not (_perm_owner(me,_org) or _perm_staff(_org,me)) then raise exception 'غير مصرح' using errcode='42501'; end if;
   return coalesce((select jsonb_agg(jsonb_build_object('id',b.id,'school_id',b.school_id,'school',s.name,'code',b.code,'plate',b.plate,'model',b.model,'capacity',b.capacity,
       'odometer',b.odometer,'op_status',b.op_status,'next_service_date',b.next_service_date,'next_service_km',b.next_service_km,'notes',b.notes,'active',b.active,
       'inspection_date',b.inspection_date,'license_expiry',b.license_expiry,'inspection_state',_mt_doc_state(b.inspection_date),'license_state',_mt_doc_state(b.license_expiry),

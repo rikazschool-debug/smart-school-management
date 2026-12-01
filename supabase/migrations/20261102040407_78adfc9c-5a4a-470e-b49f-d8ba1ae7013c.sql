@@ -164,7 +164,7 @@ create or replace function public.create_pickup_file(_pickup uuid, _name text, _
 declare r pickup_requests; pol record; fid uuid := gen_random_uuid(); p text; begin
   select * into r from pickup_requests where pickup_requests.id=_pickup;
   if r.id is null or r.requested_by <> auth.uid() then raise exception 'غير مصرح'; end if;
-  if r.kind <> 'permission' or r.status not in ('submitted','under_review') then raise exception 'يُرفق الملف قبل ��لبت في الاستئذان فقط'; end if;
+  if r.kind <> 'permission' or r.status not in ('submitted','under_review') then raise exception 'يُرفق الملف قبل البت في الاستئذان فقط'; end if;
   if (select count(*) from files f where f.source_type='pickup' and f.source_id=_pickup) >= 3 then raise exception 'الحد الأقصى 3 مرفقات'; end if;
   select * into pol from _file_policy(r.school_id);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;

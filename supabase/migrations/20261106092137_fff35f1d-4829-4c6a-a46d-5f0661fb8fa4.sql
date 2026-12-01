@@ -373,7 +373,7 @@ begin
   if not found or not _hr_open_gate(b.org_id,b.kind,case b.kind when 'leave' then 'balances' else 'approve' end) then raise exception 'غير موجود أو غير مصرح'; end if;
   if b.rev <> _rev then raise exception 'تغيّرت الدفعة؛ حدّث الصفحة'; end if;
   if b.status <> 'draft' then raise exception 'الدفعة ليست مسودة'; end if;
-  if b.prepared_by = auth.uid() then raise exception 'ي��تمد الدفعة شخص غير من أعدّها'; end if;
+  if b.prepared_by = auth.uid() then raise exception 'ي��تمد الدفعة شخص غير ��ن أعدّها'; end if;
   -- re-validate on the approver's scope; totals must equal the source before anything is posted
   c := _hr_open_check(b.org_id,b.kind,b.rows,'approve');
   if (c->>'errors')::int > 0 then raise exception 'تغيّرت بيانات % صف منذ الإعداد أو هي خارج نطاقك؛ ألغِ الدفعة وأعد إعدادها', c->>'errors'; end if;
@@ -485,7 +485,7 @@ end $$;
 create or replace function public.hr_leave_balances(_org uuid, _f jsonb default '{}'::jsonb) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare y int := coalesce(nullif(_f->>'year','')::int, extract(year from _hr_today())::int); q text := nullif(btrim(coalesce(_f->>'q','')),'');
 begin
-  if auth.uid() is null then raise exception 'يلزم تسجي�� الدخول'; end if;
+  if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if not section_enabled(_org,'hr') then raise exception 'قسم الموارد البشرية موقوف لهذه المؤسسة'; end if;
   return coalesce((select jsonb_agg(z order by z->>'employee', z->>'type') from (
     select jsonb_build_object('employee_id',e.id,'employee',e.full_name,'employee_no',e.employee_no,'school',(select name from schools where id=_hr_emp_school(e.id)),

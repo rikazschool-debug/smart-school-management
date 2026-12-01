@@ -176,7 +176,7 @@ begin
   if length(body) > 20000 then raise exception 'نص القالب طويل جدًا'; end if;
   if body ~ '<\s*/?\s*[a-zA-Z]' then raise exception 'لا يُسمح بوسوم HTML في نص القالب'; end if;
   unk := _hr_l_unknown(body);
-  if array_length(unk,1) > 0 then raise exception 'متغيرات غير معروفة: %', array_to_string(unk, '، '); end if;
+  if array_length(unk,1) > 0 then raise exception 'متغيرات غير معروف��: %', array_to_string(unk, '، '); end if;
   comp := body ~ '\{\{\s*basic_salary\s*\}\}';
   if comp and not _hrs_org(_org,'hr_letters','comp') then raise exception 'القالب يتضمن الراتب ويحتاج صلاحية «الخطابات التي تتضمن الراتب»'; end if;
   if _id is null then

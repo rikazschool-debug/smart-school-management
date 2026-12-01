@@ -30,7 +30,7 @@ export const Route = createFileRoute("/_authenticated/app/hr_/contracts")({
     if (s["tpl"]) o.tpl = "1";
     return o;
   },
-  head: () => ({ meta: [{ title: "العقود — الموارد البشرية — ركاز" }, { name: "description", content: "عقود الموظفين وإصداراتها وبنود التعويض وإقرار الموظف." }, { property: "og:title", content: "العقود — ركاز" }, { property: "og:description", content: "عقود الموظفين وإصداراتها وإقرارها." }] }),
+  head: () => ({ meta: [{ title: "العقود — الموارد البشرية — ركاز" }, { name: "description", content: "عقود الموظفين وإصداراتها وبنود التعويض ��إقرار الموظف." }, { property: "og:title", content: "العقود — ركاز" }, { property: "og:description", content: "عقود الموظفين وإصداراتها وإقرارها." }] }),
   component: Page,
 });
 

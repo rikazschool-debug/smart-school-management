@@ -108,7 +108,7 @@ begin
    and (_entity is not null or i.reg_opens > now()-interval '2 days') and (_schools is null or i.school_id=any(_schools)) and (_entity is null or i.id=_entity) limit _lim;
  elsif _ev='gifted.nomination' then return query
   select n.id, n.school_id, n.status||':'||to_char(td,'IYYY-IW'), jsonb_build_object('days_pending',td-(n.updated_at at time zone 'Asia/Riyadh')::date,'status',n.status,
-    'school',n.school_id,'label','ت��شيح رقم '||n.no,'link','/app/gifted-care?tab=nominations&id='||n.id)
+    'school',n.school_id,'label','ترشيح رقم '||n.no,'link','/app/gifted-care?tab=nominations&id='||n.id)
   from gt_nominations n join schools s on s.id=n.school_id
   where s.org_id=_org and s.is_active and n.status in ('sent','review','needs_info') and n.updated_at < now()-interval '1 day'
    and (_schools is null or n.school_id=any(_schools)) and (_entity is null or n.id=_entity) limit _lim;
@@ -600,7 +600,7 @@ update au_sections set status='wired' where key in ('bt_homework','evt_trips','e
 update au_recipients set available=true, resolver='المعلمون المسندون فعليًا لشعبة الطالب أو منشئ الواجب (teacher_assignments حية) — لا بث جماعي' where code='teacher';
 update au_recipients set available=true, resolver='المشرف المسند لمعلمي السياق عبر supervisor_teachers في نفس المدرسة' where code='supervisor';
 update au_recipients set available=true, resolver='المدير المباشر من hr_assignments.manager_id النشط — مسارات الاعتماد القائمة لا تتغير' where code='manager';
-update au_recipients set available=true, resolver='ولي أمر الطالب في السياق: رابط student_guardians (can_follow) + عضوية ولي أمر نشطة في نفس المدرسة؛ إشعار داخلي فقط' where code='guardian';
+update au_recipients set available=true, resolver='ولي أمر الطالب في السياق: را��ط student_guardians (can_follow) + عضوية ولي أمر نشطة في نفس المدرسة؛ إشعار داخلي فقط' where code='guardian';
 
 update au_actions set enabled=true, readiness='ready', side_effects='adm_tasks (needs_confirmation) + notifications', service='adm_tasks + _adm_log + _notify — مسار التأكيد القائم',
   required=array['to','title','reason'], optional=array['due_in_days'], risk='medium', needs_human=true, retry='5 محاولات ثم عزل', dedupe='client_id = md5(job+step)',

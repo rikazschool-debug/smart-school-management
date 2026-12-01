@@ -423,7 +423,7 @@ begin
     if length(btrim(coalesce(_reason,''))) < 3 then raise exception '��لسبب مطلوب'; end if;
     nxt := 'rejected';
   elsif _action = 'cancel' then
-    if r.status not in ('draft','submitted','approved') then raise exception 'لا يُلغى هذا الطلب'; end if;
+    if r.status not in ('draft','submitted','approved') then raise exception 'لا يُلغى هذ�� الطلب'; end if;
     if me <> r.created_by and not _pc_ok(r.org_id, me, 'cancel', r.school_id, null, null) then raise exception 'غير مصرح' using errcode='42501'; end if;
     if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
     if r.kind = 'settlement' and c.status = 'settling' then

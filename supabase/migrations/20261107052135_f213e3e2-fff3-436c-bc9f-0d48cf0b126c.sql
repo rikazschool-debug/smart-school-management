@@ -342,7 +342,7 @@ declare v gv_visits; side text; mgr boolean; rec boolean; d date; t time; why te
     if (v.conf_date + v.conf_time) <= nowl then raise exception 'الموعد المؤكد السابق مضى'; end if;
     begin
       update gv_visits set slot_date=conf_date, slot_time=conf_time, status='confirmed', awaiting=null, proposed_by=null, decision_reason=why, rev=rev+1, updated_at=now() where id=v.id returning * into v;
-    exception when unique_violation then raise exception 'الموعد المؤكد السابق لم يعد متاحًا' using errcode='23505'; end;
+    exception when unique_violation then raise exception 'الموعد المؤكد ال��ابق لم يعد متاحًا' using errcode='23505'; end;
     title := 'رُفض التعديل وبقي الموعد المؤكد';
   elsif _action = 'decline' then
     if side is null or v.status not in ('pending','proposed') or v.awaiting is distinct from side then raise exception 'لا يمكنك الرد على هذه الزيارة الآن'; end if;
