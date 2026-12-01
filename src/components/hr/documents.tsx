@@ -1,4 +1,4 @@
-// HR documents: shared UI for the admin center and «خدماتي الوظيفية». The server (hr_doc_*) decides scope, confidentiality and who may review;
+// HR documents: shared UI for the admin center and «خدماتي ا��وظيفية». The server (hr_doc_*) decides scope, confidentiality and who may review;
 // files are private (rikaz-files) and opened only through hr_doc_file → 60-second signed URL.
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";

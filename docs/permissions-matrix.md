@@ -511,7 +511,7 @@ A deny override removes even the base rule. Tests: scripts/identity-e2e.ts, iden
 - HR director (template «مدير إدارة الموارد البشرية», org scope): HR files view/create/edit/sensitive, leave/permission approval, payroll preparation, in every school; may sit in the central administration (no school). Created only by the owner. Cannot approve own leave.
 - Direct manager may be a named group-owner account (owner approves first, then a separate HR approver); nobody can be their own manager.
 
-- B14 (2026-11-09): المسؤول المباشر يُختار لكل صف في معاينة Excel (موظف نشط، حساب المالك، مدير ضمن الدفعة)؛ الخادم يرفض اختيار النفس ومؤسسة أخرى والملف غير النشط والحلقة الإدارية؛ صلاحية التعديل في الموارد البشرية مطلوبة. الإجازة: المسؤول المختار أولًا ثم الموارد. b14-e2e 20/20، b14-journey 19/19.
+- B14 (2026-11-09): المسؤول المباشر يُختار لكل صف في معاينة Excel (موظف نشط، حساب المالك، مدير ضمن الدفعة)؛ الخادم يرفض اختيار النفس ومؤسسة أخرى والملف غير النشط والحلقة الإدارية؛ صلاحية ��لت��ديل في الموارد البشرية مطلوبة. الإجازة: المسؤول المختار أولًا ثم الموارد. b14-e2e 20/20، b14-journey 19/19.
 
 ## Calls (Maqsam, perm section `calls`) — 2026-11-09
 | Action | Owner | Granted staff |
@@ -711,7 +711,7 @@ The `other` request kind uses the same verified-child access, school/org scope, 
 - القراءة: المعلم نفسه ومن يملك نطاقه؛ لا يقرأ معلم آخر ولا مدير فرع آخر ولا مشرف انتهى إسناده.
 - المتحقق منه لا يُعدّل ولا يُسحب؛ لا تُنسخ ملفات ولا ملاحظات داخلية.
 
-## الإشراف التربوي — المرحلة 5: لوحة المؤشرات (2026-11-17)
+## الإشراف التربوي — المرحلة 5: لوح�� المؤشرات (2026-11-17)
 - المالك: كل الفروع؛ مدير الفرع: فرعه؛ المشرف: المعلمون في إسناده الساري فقط؛ المعلم: بياناته فقط. كل مؤشر يُحسب من السجلات التي يحق للمستخدم قراءتها في مصدرها.
 - لا تُقرأ حالات التوجيه النفسي أو الاجتماعي في اللوحة لأي دور، بما فيها المالك. لا ترتيب للمعلمين أو الفروع.
 

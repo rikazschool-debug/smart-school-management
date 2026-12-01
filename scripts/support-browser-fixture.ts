@@ -64,7 +64,7 @@ const owner = await mkUser("owner", "مالك تجريبي"), pr1 = await mkUser
   pa = await mkUser("pa", "مشرف المنصة"), owner2 = await mkUser("owner2", "مالك مؤسسة أخرى");
 const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة تجربة الدعم", _school_name: "فرع أ التجريبي" })).data;
 const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id;
-const B = (await admin.from("schools").insert({ org_id: org, name: "ف��ع ب التجريبي" }).select().single()).data!.id;
+const B = (await admin.from("schools").insert({ org_id: org, name: "فرع ب التجريبي" }).select().single()).data!.id;
 const org2 = (await owner2.c.rpc("create_organization", { _org_name: "مؤسسة منفصلة", _school_name: "فرع س" })).data;
 const C = (await admin.from("schools").select("id").eq("org_id", org2).single()).data!.id;
 for (const [u, r, s] of [[pr1, "principal", A], [pr2, "principal", B], [tch, "teacher", A], [tch2, "teacher", A], [tchB, "teacher", B], [stu, "student", A]] as any[])

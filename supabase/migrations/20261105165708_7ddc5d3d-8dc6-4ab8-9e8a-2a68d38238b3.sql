@@ -24,7 +24,7 @@ create or replace function public._hr_rep_meta() returns jsonb language sql immu
  {"key":"R03","title":"كشف المستندات للجهات الحكومية","sec":"hr_documents","source":"المستندات المعتمدة","filters":["school"],"rule":"كشف داخلي لا يساوي إرسالًا رسميًا؛ المستندات السرية بصلاحية مستقلة"},
  {"key":"R04","title":"عناوين الموظفين","sec":"hr_employees","source":"—","filters":[],"unavailable":"لا يوجد حقل عنوان في الملف الوظيفي حاليًا؛ يُضاف عند اعتماد جمعه"},
  {"key":"R05","title":"انتهاء المستندات","sec":"hr_documents","source":"المستندات المعتمدة","filters":["school","from","to"],"rule":"حسب النوع وتاريخ الانتهاء"},
- {"key":"R06","title":"العهد العينية","sec":"hr_assets","source":"سجل العهد العينية","filters":["school","status"],"rule":"الموظف والصنف وحالة ا��تسليم"},
+ {"key":"R06","title":"العهد العينية","sec":"hr_assets","source":"سجل العهد العينية","filters":["school","status"],"rule":"الموظف والصنف وحالة التسليم"},
  {"key":"R07","title":"حركة التسكين","sec":"hr_housing","ext":"housing","source":"سجل التسكين","filters":["school","from","to"],"rule":"بيانات إقامة محدودة"},
  {"key":"R08","title":"بيانات العقارات","sec":"hr_housing","ext":"housing","source":"العقارات","filters":["school"],"rule":"حقول الاستثمار غير مفعلة"},
  {"key":"R09","title":"الوحدات والسعة والإشغال","sec":"hr_housing","ext":"housing","source":"الوحدات","filters":["school"],"rule":"هيكل وسعة وإشغال"},

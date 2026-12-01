@@ -227,7 +227,7 @@
 | قرار تكليف معلم بمقرر (`course.assignment.decided`) | decide_assignment |
 | طلب صيانة باص (`mt.bus.request`) | قائم |
 | تسجيل عملية سداد (`fin.payment.recorded`) | إشعار ولي الأمر قائم |
-| إنشاء تذكرة دعم (`sup.ticket.created`) | support_* يُشعر ��لمعالج |
+| إنشاء تذكرة دعم (`sup.ticket.created`) | support_* يُشعر المعالج |
 
 ## حدود المرحلة E
 

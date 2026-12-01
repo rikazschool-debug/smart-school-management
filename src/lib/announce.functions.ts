@@ -25,7 +25,7 @@ export const speakArabic = createServerFn({ method: "POST" })
       if (permission.error || permission.data !== true)
         throw new Error("غير مصرح بالنداء في هذا الفرع");
       const queue = await context.supabase.rpc("pickup_queue", { _school: data.school! });
-      if (queue.error) throw new Error("تعذر التحقق من طلب الاستلام");
+      if (queue.error) throw new Error("ت��ذر التحقق من طلب الاستلام");
       const pickup = (
         queue.data as { id: string; student_name: string; section: string | null }[] | null
       )?.find((p) => p.id === data.pickup);

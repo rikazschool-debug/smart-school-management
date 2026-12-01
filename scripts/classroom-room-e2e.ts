@@ -78,7 +78,7 @@ try {
   const t1list = must(await T1c.rpc("section_rooms_list", { _school: s0 })) as any[];
   check("teacher sees only rooms with own subjects", t1list.length === 1 && t1list[0].id === RA && t1list[0].subjects === 1, t1list);
   const t1room = must(await T1c.rpc("section_room_get", { _room: RA })) as any;
-  check("teacher sees own subject inside, can post there", t1room.subjects.length === 1 && t1room.subjects[0].subject === "ريا��يات" && t1room.subjects[0].can_post === true, t1room);
+  check("teacher sees own subject inside, can post there", t1room.subjects.length === 1 && t1room.subjects[0].subject === "رياضيات" && t1room.subjects[0].can_post === true, t1room);
   check("old post readable in the room after regroup", ((must(await T1c.from("classroom_posts").select("id").eq("classroom_id", oldRoom)) as any[]).some((p) => p.id === oldPost)));
   check("teacher posts in own subject", !(await T1c.from("classroom_posts").insert({ school_id: s0, classroom_id: oldRoom, author_user_id: users.t1, title: "جديدة", body: "x", status: "published" })).error);
   check("teacher cannot post in another teacher's subject", !!(await T1c.from("classroom_posts").insert({ school_id: s0, classroom_id: sciRoom, author_user_id: users.t1, title: "x", body: "x", status: "published" })).error);
