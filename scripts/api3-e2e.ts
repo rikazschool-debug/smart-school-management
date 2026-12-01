@@ -145,7 +145,7 @@ try {
   const po = await call(kA.secret, "POST", ["admin_requests"], {}, { status: "completed" }), pa = await call(kA.secret, "PATCH", ["duty_assignments", ap], {}, { status: "cancelled" }), dl = await call(kA.secret, "DELETE", ["admin_requests", rq]);
   check("16 new resources are read-only: POST/PATCH 405, DELETE 405", po.status === 405 && pa.status === 405 && dl.status === 405, [po.body, pa.body, dl.body]);
   const xs = await g(kA, "duty_posts", { school_id: X });
-  check("17 other group's school → 403 out_of_scope", xs.status === 403, xs.body);
+  check("17 other group's school ��� 403 out_of_scope", xs.status === 403, xs.body);
 
   const kC = (await save({ scope_type: "central", scopes: { org_documents: { read: true, fields: ["name", "expires_on", "days_left"] }, hr_vacancies: { read: true, fields: ["job_title", "seats", "status"] } } })).data as any;
   const od = await g(kC, "org_documents"), odn = await g(kC, "org_documents", { fields: "doc_no" }), hv2 = await g(kC, "hr_vacancies");

@@ -103,7 +103,7 @@ select _support_patch('public.support_action(uuid,text,integer,text,text)'::regp
 select _support_patch('public.support_reply(uuid,text,text)'::regprocedure, array[
   'if t.id is null or not support_can_read(_ticket) then raise exception ''غير مصرح''; end if;',
   'if t.id is null or not support_can_read(_ticket) then raise exception ''غير مصرح''; end if;
-  if not (t.requester=auth.uid() or support_handler(t)) then raise exception ''الرد لمقدم الطلب ومعالجي التذكرة فقط؛ المتابعة للاطلاع فقط'' using errcode=''42501''; end if;',
+  if not (t.requester=auth.uid() or support_handler(t)) then raise exception ''الرد لمقدم الطلب ومعالجي التذكرة فقط؛ المتابع�� للاطلاع فقط'' using errcode=''42501''; end if;',
   'mgr := support_manager(t) or t.assignee=auth.uid();', 'mgr := support_handler(t);'
 ]);
 

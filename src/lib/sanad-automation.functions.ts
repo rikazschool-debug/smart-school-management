@@ -15,6 +15,6 @@ export const sanadAutomationDraft = createServerFn({ method: "POST" })
   })
   .handler(async ({ data, context }) => {
     const key = process.env["GEMINI_API_KEY"];
-    if (!key) return { error: "لم ي��ضبط مفتاح سند بعد" };
+    if (!key) return { error: "لم يُضبط مفتاح سند بعد" };
     return buildAutomationDraft(context.supabase as never, data.orgId, data.text, key);
   });

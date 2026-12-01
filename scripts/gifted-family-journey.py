@@ -1,4 +1,4 @@
-# Gifted care stage 5 in the browser: coordinator board + reports (Excel/PDF/print logged) + family inbox; guardian and student child page «��عاية الموهبة» (needs gifted-e2e.ts --keep).
+# Gifted care stage 5 in the browser: coordinator board + reports (Excel/PDF/print logged) + family inbox; guardian and student child page «رعاية الموهبة» (needs gifted-e2e.ts --keep).
 import asyncio, json, sys, os, time
 from playwright.async_api import async_playwright, expect
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib')); from session_login import sign_in

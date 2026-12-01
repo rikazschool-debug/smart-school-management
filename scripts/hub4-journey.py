@@ -49,7 +49,7 @@ async def main():
             # B. two same-named groups from two branches
             await circular(o, f"تعميم اللجنتين {rnd}-{RUN}", "عدة مدارس وفروع", branches=["مدرسة الأولى", "مدرسة الثانية"])
             g = o.get_by_label("لجنة الأنشطة")
-            check(f"{rnd}.3 groups of both branches listed under branch names, same title disambiguated", await g.count() == 2 and await o.get_by_text("(مدرسة الأولى)").count() == 1 and await o.get_by_text("(مدرسة الثانية)").count() == 1)
+            check(f"{rnd}.3 groups of both branches listed under branch names, same title disambiguated", await g.count() == 2 and await o.get_by_text("(مدرسة الأولى)").count() == 1 and await o.get_by_text("(مدرسة ال��انية)").count() == 1)
             for i in range(await g.count()): await g.nth(i).check()
             await o.get_by_role("button", name="معاينة المستلمين").click(); await o.wait_for_timeout(3000)
             txt = await o.get_by_text("سيصل إلى").first.inner_text()

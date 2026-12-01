@@ -363,7 +363,7 @@ begin
     sch := _hr_emp_school(r.employee_id);
     for u in select distinct m.user_id from memberships m where m.org_id=r.org_id and m.is_active and m.role not in ('student','guardian')
         and (m.role='org_owner' or _perm_allows_user(sch, m.user_id,'hr_documents','review')) and m.user_id is distinct from r.user_id loop
-      perform _notify(u, sch, 'hr', case when stage='expired' then 'مستند منتهٍ: ' else 'مستند يقترب انتهاؤه: ' end || r.tname, r.full_name || ' — ينتهي ' || r.expires_on,
+      perform _notify(u, sch, 'hr', case when stage='expired' then 'مستند منتهٍ: ' else 'مستند ي��ترب انتهاؤه: ' end || r.tname, r.full_name || ' — ينتهي ' || r.expires_on,
         '/app/hr/documents?d='||r.id, 'hr-d-exp:'||r.id||':'||r.expires_on||':'||stage);
     end loop;
     if r.user_id is not null then
