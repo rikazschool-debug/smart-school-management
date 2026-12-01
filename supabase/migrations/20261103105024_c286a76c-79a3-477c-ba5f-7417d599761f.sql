@@ -387,7 +387,7 @@ begin
     elsif r.kind = 'transfer' then
       select * into b from _pc_bal(c.id);
       if b.pending > 0 then raise exception 'لا تُنقل العهدة وعليها مصروفات قيد المراجعة'; end if;
-      if b.book <= 0 then raise exception 'لا رصيد لنقله'; end if;
+      if b.book <= 0 then raise exception 'لا رصي�� لنقله'; end if;
     elsif r.kind = 'topup' and c.status <> 'disbursed' then raise exception 'العهدة ليست مفتوحة';
     end if;
     nxt := 'submitted';

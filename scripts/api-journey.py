@@ -46,7 +46,7 @@ async def main():
         check("5 request log shows the explorer call", await p.get_by_text("المستكشف").count() > 0)
         await p.screenshot(path=f"{D}/6_logs.png")
         await p.goto("http://localhost:8080/app/integrations?tab=webhooks", wait_until="domcontentloaded"); await p.wait_for_timeout(4000)
-        check("6 webhooks tab states manual sending until approval", await p.get_by_text("الإرسال يدوي حتى تعتمد أول تك��مل", exact=False).count() > 0)
+        check("6 webhooks tab states manual sending until approval", await p.get_by_text("الإرسال يدوي حتى تعتمد أول تكامل", exact=False).count() > 0)
         await p.screenshot(path=f"{D}/7_webhooks.png")
         await p.goto("http://localhost:8080/app/integrations?tab=docs", wait_until="domcontentloaded"); await p.wait_for_timeout(3500)
         await p.screenshot(path=f"{D}/8_docs.png")

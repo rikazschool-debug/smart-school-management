@@ -128,7 +128,7 @@ async def main():
         check("8e guardian list shows the display name from the file", await page.get_by_text("أم القالب").count() >= 1)
         await page.get_by_role("button", name="استيراد أولياء الأمور والعلاقات").click()
         await page.set_input_files("input[aria-label='ملف استيراد أولياء الأمور']", str(D / "tpl-guardians-filled.xlsx"))
-        await page.get_by_text("المعاينة (").wait_for(timeout=20000); await page.wait_for_timeout(1500)
+        await page.get_by_text("المع��ين�� (").wait_for(timeout=20000); await page.wait_for_timeout(1500)
         g2 = await dlg.inner_text(); await page.screenshot(path=str(SH / "t6_guardians_reimport.png"))
         check("8f re-importing the guardian file: already linked, nothing new", "مربوط مسبقًا: 1" in g2 and "إنشاء: 0" in g2, g2[g2.find("المعاينة ("):][:300])
         await page.keyboard.press("Escape"); await page.wait_for_timeout(500)

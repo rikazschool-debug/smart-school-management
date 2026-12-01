@@ -146,7 +146,7 @@ end $$;
 create or replace function public.adm_save_form(_id uuid, _school uuid, _d jsonb) returns uuid language plpgsql security definer set search_path=public as $$
 declare f adm_forms; nid uuid; aud text[]; begin
   if _id is not null then select * into f from adm_forms where id=_id for update; _school := f.school_id; end if;
-  if _school is null or not _adm_principal(_school) then raise exception 'إعداد النماذج لمدير ��لمدرسة فقط'; end if;
+  if _school is null or not _adm_principal(_school) then raise exception 'إعداد النماذج لمدير المدرسة فقط'; end if;
   if not _adm_staff(_school, (_d->>'handler_user')::uuid) then raise exception 'المسؤول عن الاستقبال يجب أن يكون من موظفي المدرسة'; end if;
   select coalesce(array_agg(x), '{}') into aud from jsonb_array_elements_text(coalesce(_d->'audience','[]')) x where x = any(array['principal','vice_principal','dept_head','supervisor','student_affairs','teacher','counselor','nurse','security']);
   if cardinality(aud)=0 then raise exception 'حدد الجمهور المسموح من الموظفين'; end if;
@@ -282,7 +282,7 @@ declare nid uuid; parts uuid[]; p uuid; due date; st date; begin
   if _client is not null then select id into nid from adm_tasks where assigner=auth.uid() and client_id=_client; if nid is not null then return nid; end if; end if;
   if not _adm_staff(_school, (_d->>'assignee')::uuid) then raise exception 'المسؤول يجب أن يكون من موظفي المدرسة'; end if;
   select coalesce(array_agg(distinct x::uuid), '{}') into parts from jsonb_array_elements_text(coalesce(_d->'participants','[]')) x where x::uuid <> (_d->>'assignee')::uuid;
-  foreach p in array parts loop if not _adm_staff(_school, p) then raise exception 'مشارك من خارج المدرسة'; end if; end loop;
+  foreach p in array parts loop if not _adm_staff(_school, p) then raise exception 'مشارك من خارج المدر��ة'; end if; end loop;
   st := coalesce((_d->>'start_date')::date, school_today()); due := (_d->>'due_date')::date;
   if due is null or due < st then raise exception 'تاريخ الاستحقاق يجب أن يكون بعد البداية'; end if;
   if (_d->>'department_id') is not null and not exists(select 1 from departments where id=(_d->>'department_id')::uuid and school_id=_school) then raise exception 'قسم غير صالح'; end if;

@@ -124,7 +124,7 @@ function FormBody({ org, init, onClose }: { org: string; init: Prop | null; onCl
       </div>
     </fieldset>
     <fieldset className="grid gap-3 sm:grid-cols-2"><legend className="mb-2 font-semibold">البيانات الأساسية</legend>
-      <Field label="اسم العقار *" wide><Input value={f["name"]} onChange={set("name")} maxLength={160} required /></Field>
+      <Field label="اسم الع��ار *" wide><Input value={f["name"]} onChange={set("name")} maxLength={160} required /></Field>
       <Field label="المدينة"><Input value={f["city"]} onChange={set("city")} /></Field>
       <Field label="الحي"><Input value={f["district"]} onChange={set("district")} /></Field>
       <Field label="العنوان التفصيلي" wide><Input value={f["address"]} onChange={set("address")} /></Field>

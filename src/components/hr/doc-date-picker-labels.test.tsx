@@ -17,7 +17,7 @@ describe("document-date calendar labels in Arabic", () => {
     open("تاريخ الهوية");
     const months = within(screen.getByLabelText("الشهر")).getAllByRole("option").map((o) => o.textContent);
     expect(months).toContain("يناير");
-    expect(months).toContain("د��سمبر");
+    expect(months).toContain("ديسمبر");
     expect(months.filter((m) => KEY.test(m ?? ""))).toEqual([]);
   });
 
