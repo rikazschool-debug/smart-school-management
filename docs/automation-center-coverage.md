@@ -74,7 +74,7 @@
 | schedule_workspace | المسودات والتوليد والنشر (`schedule_drafts`) | school | بانتظار الربط | `tt.timetable.published` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | schedule_workspace | أنصبة المعلمين (`schedule_loads`) | school | مستثنى | — | إعداد ثابت |
 | schedule_workspace | متطلبات المقررات (`schedule_requirements`) | school | مستثنى | — | إعداد ثابت |
-| schedule_workspace | القاعات (`schedule_rooms`) | school | مستثنى | — | إعداد ثابت |
+| schedule_workspace | القاعات (`schedule_rooms`) | school | ��ستثنى | — | إعداد ثابت |
 | schedule_workspace | سياسة البدلاء (`schedule_sub_policy`) | school | مستثنى | — | سياسة ثابتة |
 | schedule_workspace | الجدول المدرسي — عرض المدرسة كاملة (`school_schedule`) | school | مستثنى | — | عرض فقط؛ النشر في المسودات |
 | school_admin | الحضور والمواظبة (`attendance`) | school | مرتبط | `att.student.absent` `att.student.repeated` |  |
@@ -84,7 +84,7 @@
 | school_admin | مطابقة العقود — الطلاب (`contracts`) | school | مستثنى | — | مطابقة يدوية |
 | school_admin | خدمة العملاء (`customer_service`) | school | مستثنى | `cs.reply.late` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
 | school_admin | الفعاليات — الدورات (`evt_courses`) | school | مرتبط | `evt.course.upcoming` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
-| school_admin | الفعاليات — إعدادات النماذج (`evt_forms`) | school | مستثنى | — | إعداد نما��ج |
+| school_admin | الفعاليات — إعدادات النماذج (`evt_forms`) | school | مستثنى | — | إعداد نماذج |
 | school_admin | الفعاليات — الفعاليات العامة (`evt_general`) | school | مرتبط | `evt.registration.opened` `evt.item.upcoming` `evt.registration.closed` `evt.capacity.full` |  |
 | school_admin | الفعاليات — الرحلات المدرسية (`evt_trips`) | school | مرتبط | `evt.trip.upcoming` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | school_admin | البوابة والاستلام (`gate`) | school | بانتظار الربط | `gate.exit.requested` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
@@ -147,12 +147,12 @@
 | إنشاء طلب تسجيل (`ad.application.created`) | admissions | `ad_applications` | trigger | فوري | sensitive | application_id | _ad_notify قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تغيير حالة طلب التسجيل (`ad.application.status`) | admissions | `ad_events` | trigger | فوري | sensitive | application_id+status | _ad_notify | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تقديم طلب إجازة (`hr.leave.requested`) | hr_leave | `hr_leave_requests` | trigger | فوري | restricted | request_id | مسار الإجازات يُشعر المدير | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
-| تكليف إداري متأخر (`adm.task.overdue`) | admin_tasks | `adm_tasks` | scan | حسب جدولة القاعدة | normal | task+due_date | adm_daily_reminders يذكّر المكلَّف قبل الموعد بيوم — لا تداخل | مرتبط ومختبَر |
+| تكليف إداري متأخر (`adm.task.overdue`) | admin_tasks | `adm_tasks` | scan | حسب جدولة القاعدة | normal | task+due_date | adm_daily_reminders يذكّر المكلَّف قبل الموعد بيوم — لا تداخل | م��تبط ومختبَر |
 | طلب إداري بلا معالجة (`adm.request.stale`) | admin_requests | `adm_requests` | scan | حسب جدولة القاعدة | normal | request+submitted | — | مرتبط ومختبَر — لا تداخل مع إشعار التقديم القائم |
 | اعتماد أو رفض إجازة (`hr.leave.decided`) | hr_leave | `hr_leave_moves` | trigger | فوري | restricted | request_id+stage | إشعار قائم | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | نشر واجب أو اختبار (`edu.homework.published`) | bt_homework | `homework` | trigger | فوري | normal | homework_id | hw_tick يُشعر الطلاب | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | عدم تنفيذ واجب (`edu.homework.missed`) | bt_homework | `homework_targets` | scan | بعد الموعد | sensitive | homework+student | hw_tick | مغطى بوظيفة قائمة / ممنوع — لا تنبيه للأسرة في هذه المرحلة — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
-| تسجيل غياب طالب (`att.student.absent`) | attendance | `attendance_days` | trigger | عند الاعتماد | sensitive | student+day | att_tick + إشعار الأسرة القائم | مغطى بوظيفة قائمة / ممنوع — لا تكرار إشعار الأسرة — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الح��لي لمنع التكرار |
+| تسجيل غياب طالب (`att.student.absent`) | attendance | `attendance_days` | trigger | عند الاعتماد | sensitive | student+day | att_tick + إشعار الأسرة القائم | مغطى بوظيفة قائمة / ممنوع — لا تكرار إشعار الأسرة — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | تسجيل مخالفة سلوكية (`beh.violation.recorded`) | student_guidance | `edu_records` | trigger | فوري | restricted | record_id | edu_records يُشعر المرشد | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | ��نشاء طلب استئذان (`gate.exit.requested`) | gate | `gate_movements` | trigger | فوري | sensitive | movement_id | قائم في البوابة | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |
 | إنشاء طلب صيانة (`mt.request.created`) | maint_school | `mt_requests` | trigger | فوري | normal | request_id | mt_events يُشعر المسؤول | مغطى بوظيفة قائمة / ممنوع — إشعار قائم يغطي المستلم نفسه؛ يبقى المسار الحالي لمنع التكرار |

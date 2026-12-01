@@ -108,7 +108,7 @@ begin
     if tf is null then raise exception 'حدد ساعة الخروج'; end if; tt := null;
   elsif k in ('late_arrival','out_return') then
     if tf is null or tt is null then raise exception 'حدد وقت البداية والنهاية'; end if;
-    if tt <= tf then raise exception 'وقت النهاية يجب أن يكون بعد البداية في اليوم نفسه'; end if;
+    if tt <= tf then raise exception 'وقت النهاية يجب أن يكون بعد ا��بداية في اليوم نفسه'; end if;
   elsif k = 'mission' then
     if tf is null or tt is null or nullif(_p->>'date_to','') is null then raise exception 'حدد تاريخ ووقت البداية والنهاية'; end if;
     if dt + tt <= df + tf then raise exception 'نهاية المأمورية يجب أن تكون بعد بدايتها'; end if;

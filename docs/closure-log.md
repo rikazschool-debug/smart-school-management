@@ -144,7 +144,7 @@ Updated: 2026-11-01.
 - workspace-perm-e2e: 36/36؛ base-tools: 23/23؛ scope: 37/37؛ admin: 51/51؛ timetable: 31/31؛ unit: 11/11.
 - المتصفح: حفظ دور من الشجرة، إسناده لحساب اختبار، إنشاء سنة دراسية وقراءتها؛ فحص الجوال ضمن الجولة النهائية. سجلات الاختبار في /tmp/browser/ws334.
 - فحص RLS العام كشف بطء قراءة بعض حصص الجدول؛ أضيف حد تنفيذ يمنع توسيع استعلام التحقق المتكرر دون تغيير نطاق البيانات، وتُراجع نتيجة الإعادة النهائية.
-- ملاحظات الأمان السابقة موجودة؛ محولات التفويض الجديدة مقيدة بالجلسة وتُعيد قيمًا منطقية فقط، لا تمنح وصولًا داخليًا عامًا.
+- ملاحظات الأمان السابقة موجودة؛ محولات التفويض الجديدة مقيدة بالجلسة وتُعيد قيمًا منطقية فقط، لا تمنح وصول��ا داخليًا عامًا.
 
 ## Package 2 browser journeys
 
@@ -720,7 +720,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - Abandoned document draft files (org_doc_pending) now removed by run_file_cleanup after 24h: od-cleanup-e2e 6/6.
 - Owner notifications card renamed «إدارة الإشعارات», meetings link moved to «إدارة المدارس»; old /app/hub?tab=meetings opens /app/admin/meetings.
 - Acceptance: batch1-journey 13/13 (owner/principal/teacher, desktop+phone), gv-journey 8/8, gv-e2e 45/45, od-e2e 20/20, support-cleanup-e2e 7/7, vitest 92/92.
-- 2026-11-07 زيارات أولياء الأمور: انقضاء المواعيد، ساعات قابلة ل��ضبط بلا حد 1 ظهرًا، تحديث فوري؛ gv-e2e 45/45، gv-live-e2e 8/8 (مالك عبر مدرستين، عزل المدير).
+- 2026-11-07 زيارات أولياء الأمور: انقضاء المواعيد، ساعات قابلة للضبط بلا حد 1 ظهرًا، تحديث فوري؛ gv-e2e 45/45، gv-live-e2e 8/8 (مالك عبر مدرستين، عزل المدير).
 
 ## B2.2 ID sign-in (Nov 7 2026, staging)
 - Server (scripts/idl-e2e.ts): 22/22 — code wrong/expired/reused/locked, cooldown, 3-per-15-min, missing/conflicting mobile, unknown ID, staff+guardian one account, existing-account token (no new user, single use), student match/mismatch/lockout, other-student read blocked, anon/auth lockdown.
@@ -996,7 +996,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 
 ## 2026-11-11 — كل الأقسام الرئيسية والفرعية ظاهرة في شجرة الصلاحيات (prompt-333)
 - perm_catalog يضيف قسمًا رئيسيًا «المستخدمون والفروع والصلاحيات» وأقسامًا معلوماتية (الفروع، المستخدمون، الصلاحيات، المناوبات، التواصل، تعاميم البوابة، التدريب، المحاسبة/النقل المؤجلان، الملف الشخصي) مع أقسامها الفرعية وسبب عدم التفويض؛ وأقسامًا فرعية للحضور والبوابة والفصول والوسوم.
-- الأقسام المعلوماتية بلا إجراءات فلا تمنح شيئًا؛ تُست��عد من عدّ «إدارة المستخدمين».
+- الأقسام المعلوماتية بلا إجراءات فلا تمنح شيئًا؛ تُستبعد من عدّ «إدارة المستخدمين».
 - الأدلة: placement-perm-e2e 21/21، perm-tree-rules 2/2، فحص متصفح لقالب دور جديد كمالك (كل الأقسام ظاهرة ومقفلة).
 
 ## 2026-11-11 — المناوبات قابلة للتخصيص وتسريع فحص الصلاحيات (prompt-336)
@@ -1366,7 +1366,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - automation-registry-e2e 39/39، automation-e2e 30/30، admin-e2e 51/51، تشغيل cron فعلي ناجح. لا قاعدة مفعّلة.
 
 ## 2026-11-26 — مركز الأتمتة: المرحلة الرابعة (الربط) — اختبار فقط
-- 16 حدثًا مرتبطًا ومختبَرًا (3 فورية)، 9 إجراءات جاهزة، 11 نوع تشغيل، مراقبة الوظائف القائمة، إعدادات فترات الهدوء والحدود. عامل مركزي rikaz-automation كل دقيقة على الا��تبار.
+- 16 حدثًا مرتبطًا ومختبَرًا (3 فورية)، 9 إجراءات جاهزة، 11 نوع تشغيل، مراقبة الوظائف القائمة، إعدادات فترات الهدوء والحدود. عامل مركزي rikaz-automation كل دقيقة على الاختبار.
 - automation-phase4-e2e 105/105، automation-e2e 30/30، automation-registry-e2e 39/39، admin-e2e 51/51. لا قاعدة مفعّلة. التفاصيل: docs/automation-center-phase4.md.
 
 ## مركز الأتمتة — استكمال المرحلة الرابعة (اختبار فقط، 2026-11-26)
@@ -1446,7 +1446,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 - الدليل: rls 96/96، الحضور 106/106، قراءة الأسرة 30/30، الأسرة 24/24، الأشخاص 30/30، النطاقات 37/37، القبول 18/18، مجموعة الفصل 54/54؛ صفحات الطلاب والحضور فتحت دون أخطاء على الكمبيوتر والجوال.
 - فحص «المالك يعدّل ولي الأمر» كان يغيّر الجوال مباشرة، وهذا ترفضه حماية تغيير الجوال عمدًا؛ صار الفحص يعدّل الاسم.
 - المدقق ينبّه أن المستخدم المسجّل يستطيع استدعاء الدوال الجديدة؛ ذلك لازم لقواعد القراءة، ولا تُرجع إلا معرّفات يراها المستخدم أصلًا.
-## 2026-11-28 — فحص إصدار VPS بعد ��حديثات Lovable
+## 2026-11-28 — فحص إصدار VPS بعد تحديثات Lovable
 - نقطة المراجعة: `938bb2f0f140c132fd503bee104744463d00064b` مقابل إصدار الإنتاج `42a1fe3ba443b658a330086574694b1a5b427ee6` (130 commit، 536 ملفًا، 146 ملف ترحيل جديدًا قبل إصلاحات هذه المراجعة). لا تعديل لملفات الترحيلات القديمة أو سجلها.
 - سبب فشل GitHub المثبت: سجل أحداث الأتمتة يحتوي أربعة أحداث موجودة في السحابة ولم تُسجّل إضافتها في ترحيلة؛ أضيفت ترحيلة أمامية صريحة قابلة لإعادة المحاولة، بترتيب معلن قبل أول اعتماد عليها. لا تغيير على السحابة.
 - عُزلت ترحيلة تنظيف اختبارات لمرة واحدة `20261128081647` عن VPS؛ بقي ملفها الأصلي كما هو، واستُخرجت تعليمات البنية والحماية الست فقط في ترحيلة مشتركة جديدة، مع تحقق البصمات وتطابق شجرة SQL. لا تنفيذ لحذف بيانات الاختبار على الإنتاج، ولا بيانات اصطناعية لإخفاء فشل الحماية.
@@ -1481,7 +1481,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## 2026-11-30 — Schools & academic years (stage 1–2, partial, test DB only)
 - schools.kind/activity + org_school_set_kind; academic_years.status/approved_at/approved_by + school_year_approve; existing years backfilled by date (no data removed).
-- UI: «إدارة المدارس» split into المدارس/الفروع with «إدارة الأعوام الدراسية» and «إضافة مدرسة أو فرع»; new /app/academic-years; «عام دراسي جديد» removed from الهيكل الأكاديمي; year picker on the school dashboard.
+- UI: «إدارة المدارس» split into المدار��/الفروع with «إدارة الأعوام الدراسية» and «إضافة مدرسة أو فرع»; new /app/academic-years; «عام دراسي جديد» removed from الهيكل الأكاديمي; year picker on the school dashboard.
 - Evidence: school-years-e2e 12/12 (منفّذ ومختَبَر); typecheck clean. Browser journey not run (no signed-in session available) — منفّذ دون اختبار للواجهة.
 - schools-e2e 12/13: check 7 (staff_total 0 vs role counts) fails in org_schools_overview, untouched by this change.
 
@@ -1507,7 +1507,7 @@ Added «أخرى» to the shared creation/filter/detail/export kind catalog. New
 
 ## 2026-12-01 — موجز 579
 اختبار فقط: حماية الكتابة 14/14، انتقال الأعوام 27/27، النقل 11/11، المالية بعد النقل 9/9، الترقية 12/12، RLS 96/96، sf-years 14/14. المتصفح أثبت 600/3600 ثم 1000/4000 وExcel؛ رحلة الفصل بعد النقل ورحلة المحاسب لم تغلقا. التقرير المفصل docs/workspace-579-results.md؛ لا قبول كامل ولا نشر.
-- Dec 1 2026: fee setup moved to «إدارة الأعوام الد��اسية ← الرسوم والخصومات»; academic page shows it read-only. No schema change (server guard sf_setup 'setup' unchanged).
+- Dec 1 2026: fee setup moved to «إدارة الأعوام الدراسية ← الرسوم والخصومات»; academic page shows it read-only. No schema change (server guard sf_setup 'setup' unchanged).
 
 ## 2026-12-01 — تعديل وإزالة المراحل والصفوف، وربط المقررات بالتهيئة
 اختبار فقط (قاعدة الاختبار czoaudsfbinpkwqsmhrd، بلا نشر). كل الفحوص نُفذت داخل معاملة تُلغى بالكامل، وتحققنا بعدها من عدم بقاء أي أثر.

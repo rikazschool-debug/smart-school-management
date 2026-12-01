@@ -79,7 +79,7 @@ try {
     const r = await oc.from("guardians").update({ full_name: "ولي القراءة المعدل" }).eq("id", gid).select("id"); check("owner edits guardian", !refused(r), r.error ?? r.data); }
   check("owner edits link", !refused(await oc.from("student_guardians").update({ can_pickup: false }).eq("id", link).select("id")));
   must(await admin.from("profiles").upsert({ id: users.owner, full_name: "مالك" }));
-  check("owner can rename own profile", !refused(await oc.from("profiles").update({ full_name: "مالك القراءة" }).eq("id", users.owner).select("id")));
+  check("owner can rename own profile", !refused(await oc.from("profiles").update({ full_name: "مالك ا��قراءة" }).eq("id", users.owner).select("id")));
 } catch (e) { fail++; console.log("FAIL exception", (e as Error).message ?? e); }
 finally {
   await tr.deleteNotifications().catch(() => {});

@@ -1061,7 +1061,7 @@ const ar: Dict = {
   "ws26.homework_exam_paper.1043": "طباعة ورقة الإجابة النموذجية",
   "ws26.homework_exam_paper.1044": "تظهر قائمة الطلاب المستهدفين بعد نشر الاختبار",
   "ws26.homework_exam_paper.1045": "لا يوجد طلاب مستهدفون متاحون لهذا الاختبار",
-  "ws26.homework_exam_paper.1046": "طباعة الاختبار وورقة التظليل",
+  "ws26.homework_exam_paper.1046": "طباعة الاختبار ��ورقة التظليل",
   "ws26.homework_exam_paper.1047": "تصحيح بالتصوير",
   "ws26.homework_exam_paper.1048": "تعذر إعداد الورقة",
   "ws26.homework_exam_paper.1049": "رقم C-Smart:",

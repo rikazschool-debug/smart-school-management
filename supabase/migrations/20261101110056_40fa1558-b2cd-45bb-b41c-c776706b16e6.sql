@@ -312,7 +312,7 @@ begin
   if _date > public.school_today() then raise exception 'لا يمكن إعداد مراجعة ليوم قادم'; end if;
   p := public.attendance_policy(_school, _date);
   if p.id is null or not public.att_is_school_day(p, _date) then raise exception 'ليس يوم دراسة'; end if;
-  if _date = public.school_today() and (now() at time zone 'Asia/Riyadh')::time < p.absence_review_at then raise exception 'تُعد قائمة المراجعة بعد الساعة %', to_char(p.absence_review_at,'HH24:MI'); end if;
+  if _date = public.school_today() and (now() at time zone 'Asia/Riyadh')::time < p.absence_review_at then raise exception 'تُعد ق��ئمة المراجعة بعد الساعة %', to_char(p.absence_review_at,'HH24:MI'); end if;
   insert into attendance_days(school_id, student_id, date, status, source, policy_id, recorded_by)
   select _school, st.id, _date, 'pending_review', 'review', p.id, auth.uid() from students st
   where st.school_id=_school and st.status='active'
@@ -497,7 +497,7 @@ begin
   select * into s from students where id=_student;
   if s.id is null or not public.att_gate(s.school_id) then raise exception 'غير مصرح'; end if;
   select * into last from gate_movements where student_id=_student and date=public.school_today() order by at desc limit 1;
-  if last.id is null or last.kind <> 'out' then raise exception 'لا يوجد خروج مسجل ا��يوم لهذا الطالب'; end if;
+  if last.id is null or last.kind <> 'out' then raise exception 'لا يوجد خروج مسجل اليوم لهذا الطالب'; end if;
   insert into gate_movements(school_id, student_id, date, kind, by_user, note) values (s.school_id, _student, public.school_today(), 'return', auth.uid(), _note);
   perform public._att_event(s.school_id, 'movement', _student, 'return', null, null, _note);
 end $$;

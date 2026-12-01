@@ -116,7 +116,7 @@ BEGIN
  IF r.id IS NULL OR r.kind<>'referral' OR NOT _edu_read(r) OR NOT private._edu_counselor(r.school_id) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
  IF r.rev IS DISTINCT FROM _rev THEN RAISE EXCEPTION 'عُدل السجل؛ أعد فتحه'; END IF;
  old := r.status;
- IF pr IS NOT NULL AND pr NOT IN ('low','normal','high','urgent') THEN RAISE EXCEPTION '��ولوية غير صالحة'; END IF;
+ IF pr IS NOT NULL AND pr NOT IN ('low','normal','high','urgent') THEN RAISE EXCEPTION 'أولوية غير صالحة'; END IF;
  IF length(note)>2000 OR length(tips)>2000 THEN RAISE EXCEPTION 'النص طويل جدًا'; END IF;
  CASE _action
   WHEN 'triage' THEN IF old<>'sent' THEN RAISE EXCEPTION 'الفرز للإحالات المرسلة فقط'; END IF; nw:='triage';

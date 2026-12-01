@@ -12,7 +12,7 @@ const org = LEGACY_ORG;
 const out: Record<string, unknown> = {};
 try {
   const cr = await orgCreds(org);
-  if (!cr) throw new Error("لا يوجد ربط محفوظ");
+  if (!cr) throw new Error("لا يوجد ربط ��حفوظ");
   const agents = await probe(cr.base, cr.auth);
   out["maqsam"] = { ok: true, agents };
   await supabaseAdmin.rpc("_mq_test_result" as never, { _org: org, _ok: true, _err: null } as never);

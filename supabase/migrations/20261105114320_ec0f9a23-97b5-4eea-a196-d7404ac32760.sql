@@ -232,7 +232,7 @@ declare c hr_rc_candidates; v hr_rc_vacancies; nid uuid; cr jsonb;
 begin
   select * into c from hr_rc_candidates where id=_cand; select * into v from hr_rc_vacancies where id=c.vacancy_id;
   if c.id is null or not _hr_rc_ok(v.school_id,'manage') then raise exception 'غير مصرح'; end if;
-  if c.stage not in ('shortlisted','interview','screening') then raise exception 'المقابلة ل��مرشحين في الفرز أو القائمة المختصرة'; end if;
+  if c.stage not in ('shortlisted','interview','screening') then raise exception 'المقابلة للمرشحين في الفرز أو القائمة المختصرة'; end if;
   if coalesce(_p->>'result','') not in ('pass','hold','fail') then raise exception 'حدد نتيجة المقابلة'; end if;
   if length(btrim(coalesce(_p->>'panel',''))) < 2 then raise exception 'اكتب لجنة المقابلة'; end if;
   cr := coalesce((select jsonb_agg(jsonb_build_object('name',btrim(x->>'name'),'score',(x->>'score')::int)) from jsonb_array_elements(coalesce(_p->'criteria','[]')) x where btrim(coalesce(x->>'name','')) <> ''),'[]');

@@ -27,7 +27,7 @@ BEGIN
     IF d ~ '^05\d{8}$' THEN d := '966' || substr(d, 2);
     ELSIF d ~ '^5\d{8}$' THEN d := '966' || d; END IF;
     IF d = '' THEN NEW.phone := NULL;
-    ELSIF d !~ '^9665\d{8}$' THEN RAISE EXCEPTION 'جوال ولي الأمر غير صالح (05XXXXXXXX)' USING ERRCODE = '22023';
+    ELSIF d !~ '^9665\d{8}$' THEN RAISE EXCEPTION 'جوال ولي ا��أمر غير صالح (05XXXXXXXX)' USING ERRCODE = '22023';
     ELSE NEW.phone := d; END IF;
   END IF;
   IF TG_OP = 'UPDATE' AND NEW.phone IS DISTINCT FROM OLD.phone THEN
