@@ -118,7 +118,7 @@ export function readiness(input: TTInput, mode: "fill" | "redistribute"): ReadyI
   const m = new Model(input);
   const out: ReadyIssue[] = [];
   const lessons = m.input.periods.filter((p) => p.kind === "lesson");
-  if (!lessons.length) out.push({ level: "block", text: "لا توجد حصص تع��يمية في اليوم الدراسي" });
+  if (!lessons.length) out.push({ level: "block", text: "لا توجد حصص تعليمية في اليوم الدراسي" });
   const kept = input.slots.filter((s) => mode === "fill" || s.pinned);
   const keptBad = verify(input, kept);
   for (const k of keptBad) out.push({ level: "block", text: `حصة ${mode === "fill" ? "موجودة" : "مثبتة"} مخالفة: ${k}` });

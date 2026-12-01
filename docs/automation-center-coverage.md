@@ -135,7 +135,7 @@
 | محادثة جديدة (`comm.conversation.new`) | bt_chat_direct | `conversations` | trigger | فوري | restricted | conversation_id | إشعار الرسائل القائم | مغطى بوظيفة قائمة / ممنوع — محتوى المحادثات خاص؛ لا أتمتة |
 | تأخر الرد على محادثة عميل (`cs.reply.late`) | customer_service | `wa_conversations` | existing_job | كل 15 دقيقة | sensitive | conversation+window | support_sla_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | تأخر الرد على تذكرة (`sup.ticket.late_reply`) | support | `support_tickets` | existing_job | كل 15 دقيقة | normal | ticket+window | support_sla_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
-| تأخر حل التذكرة (`sup.ticket.late_resolve`) | support | `support_tickets` | existing_job | كل 15 دقيقة | normal | ticket+window | support_sla_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة ��ائمة |
+| تأخر حل التذكرة (`sup.ticket.late_resolve`) | support | `support_tickets` | existing_job | كل 15 دقيقة | normal | ticket+window | support_sla_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | تسجيل حالة صحية (`health.event.recorded`) | health | `health_events` | trigger | فوري | restricted | event_id | — | مغطى بوظيفة قائمة / ممنوع — بيانات صحية؛ لا أتمتة |
 | موعد التقييم الشهري (`ev.monthly.due`) | ev_monthly | `ev_monthly` | existing_job | شهري | sensitive | form+month | ev_monthly_tick | مغطى بوظيفة قائمة / ممنوع — مغطى بوظيفة قائمة |
 | إرسال إشعار من البوابة (`bc.notice.sent`) | notices | `bc_notices` | trigger | فوري | normal | notice_id | bc_* يرسل بنفسه | مغطى بوظيفة قائمة / ممنوع — الأتمتة لا تعيد إرسال إشعار مرسل |

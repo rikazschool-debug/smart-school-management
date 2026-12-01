@@ -213,7 +213,7 @@ begin
         items := items || jsonb_build_array(jsonb_build_object('label', coalesce(nullif(l->>'label',''), case l->>'kind' when 'basic' then 'الأجر الأساسي' else 'بدل' end) || case when fac < 1 then ' (جزئي)' else '' end, 'kind','earning','amount',amt,'source','contract'));
         if l->>'kind'='basic' and basic is null then basic := (l->>'amount')::numeric; end if;
         allm := allm + (l->>'amount')::numeric;
-        if cur is null then cur := l->>'currency'; elsif cur <> l->>'currency' then blk := blk || jsonb_build_array(jsonb_build_object('code','currency','msg','عملات مختلفة في بنود ��لعقد')); end if;
+        if cur is null then cur := l->>'currency'; elsif cur <> l->>'currency' then blk := blk || jsonb_build_array(jsonb_build_object('code','currency','msg','عملات مختلفة في بنود العقد')); end if;
       else
         notes := notes || jsonb_build_array('بند «' || coalesce(l->>'label','') || '» ' || case l->>'period' when 'annual' then 'سنوي' else 'لمرة واحدة' end || ' لا يدخل المسير آليًا؛ يُضاف بقرار عند استحقاقه');
       end if;
@@ -231,7 +231,7 @@ begin
         blk := blk || jsonb_build_array(jsonb_build_object('code','partial','msg','المؤسسة لا تسمح باستثناء الشهر الجزئي؛ يبقى الراتب معلقًا حتى تُعتمد سياسة الاحتساب الجزئي'));
       else
         blk := blk || jsonb_build_array(jsonb_build_object('code','partial','msg','معلّق للمراجعة: شهر جزئي ('||days||' يوم خدمة من '||mdays||') ولا توجد سياسة احتساب جزئي معتمدة'
-          || case when coalesce(s.allow_partial_exception,false) then '؛ يمكن تسجيل استثناء موثق أو الاستبعاد' else '؛ اضبط السياسة أو استبعد الموظف' end));
+          || case when coalesce(s.allow_partial_exception,false) then '؛ يمكن تسجيل استثناء موثق أو الاستبعاد' else '؛ اضبط السياسة أو استبعد ��لموظف' end));
       end if;
     end if;
     if ending then

@@ -58,7 +58,7 @@ export function buildSheet(it: SheetItem, roleLabel: (r: string) => string = (r)
   const acc = it.account;
   const rows: SheetRow[] = [
     { label: "حساب الدخول", value: acc ? (acc.has_login ? "مرتبط" : "لا يوجد حساب مرتبط") : e["has_login"] ? "مرتبط" : "لا يوجد حساب مرتبط" },
-    { label: "الوصول إلى «ملفي الوظيفي»", value: (acc?.self_access ?? e["self_access"]) ? "مفعّل" : "غير مفعّل" },
+    { label: "الوصول إلى «ملفي الوظيفي»", value: (acc?.self_access ?? e["self_access"]) ? "مفعّل" : "غير م��عّ��" },
   ];
   if (acc) {
     rows.push({ label: "الأدوار", value: acc.roles.map((r) => `${r.role === "teacher" && acc.is_teacher === false ? (acc.templates[0] ?? "موظف إداري") : roleLabel(r.role)}${r.school ? ` — ${r.school}` : ""}${r.active ? "" : " (موقوف)"}`).join("، ") });

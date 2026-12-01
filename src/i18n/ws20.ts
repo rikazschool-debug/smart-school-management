@@ -253,7 +253,7 @@ const ar: Dict = {
   "au.page.74": "طريقة التنفيذ",
   "au.page.75": "الحساسية",
   "au.page.76": "المستلمون",
-  "au.page.77": "منع التكرار",
+  "au.page.77": "من�� التكرار",
   "au.page.78": "الأتمتة القائمة",
   "au.page.79": "المتغيرات المتاحة للأحداث المرتبطة",
   "au.page.80": "المتغير",
@@ -2322,7 +2322,7 @@ const en: Dict = {
   "بيانات الدخول غير صحيحة.": "The login details are incorrect.",
   "محاولات كثيرة؛ انتظر قليلًا ثم حاول مجددًا.": "Too many attempts; wait a moment and try again.",
   "لم يتم تأكيد البريد الإلكتروني بعد.": "The email address has not been confirmed yet.",
-  "تعذّر الاتصال بالإنترنت، ولم يُحفظ شيء. ما كتبته با��ٍ في الصفحة؛ أعد المحاولة بعد عودة الاتصال.": "Could not connect to the internet and nothing was saved. What you typed is still on the page; try again once you are back online.",
+  "تعذّر الاتصال بالإنترنت، ولم يُحفظ شيء. ما كتبته باقٍ في الصفحة؛ أعد المحاولة بعد عودة الاتصال.": "Could not connect to the internet and nothing was saved. What you typed is still on the page; try again once you are back online.",
   "عدّل شخص آخر هذا السجل بعد فتحك له، فلم تُحفظ تعديلاتك حتى لا تُمحى تعديلاته. انسخ ما كتبته ثم أعد فتح السجل.": "Someone else edited this record after you opened it, so your changes were not saved to avoid overwriting theirs. Copy what you typed, then reopen the record.",
 };
 

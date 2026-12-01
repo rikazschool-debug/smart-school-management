@@ -71,7 +71,7 @@ export const askSanad = createServerFn({ method: "POST" })
       return { data: { children: rows, family_total: { children: rows.length, this_year_net: t("this_year_net"), this_year_paid: t("this_year_paid"), this_year_remaining: t("this_year_remaining"), previous_due: t("previous_due"), total_due: t("total_due"), credit_available: t("credit_available"), overdue: t("overdue") } }, error: null, count: rows.length };
     };
     const STOP = new Set(["كم", "رسوم", "رصيد", "متبقي", "المتبقي", "مسدد", "المسدد", "الطالب", "الطالبه", "ما", "هل", "على", "علي", "في", "من", "عن", "لـ", "حساب", "سداد", "مستحقات", "الرسوم"]);
-    const STOP2 = new Set(["اي", "مرحله", "المرحله", "صف", "الصف", "شعبه", "الشعبه", "فصل", "الفصل", "يدرس", "تدرس", "هو", "هي", "له", "لها", "كذلك", "وما", "وكم", "العام", "عام", "السابق", "الحالي", "الماضي", "خصم", "الخصم", "الخصومات", "خصومات", "الاخوه", "اخوه", "النقل", "نقل", "الباص", "سند", "سندات", "القبض", "كشف", "اخر", "اخري", "عمليه", "تاريخ", "تواريخ", "الاستحقاق", "متاخرات", "المتاخرات", "دائن", "الدائن", "مدين", "المدفوع", "دفع", "كامل", "التفاصيل", "تفاصيل", "ابني", "ابنتي", "ابنائي", "عندي", "عليه", "عليها", "طلاب", "الطلاب", "كل", "الف"]);
+    const STOP2 = new Set(["اي", "مرحله", "المرحله", "صف", "الصف", "شعبه", "الشعبه", "فصل", "الفصل", "يدرس", "تدرس", "هو", "هي", "له", "لها", "كذلك", "وما", "وكم", "العام", "عام", "السابق", "الحالي", "الماضي", "خصم", "الخصم", "الخصومات", "خصومات", "الاخوه", "اخوه", "النقل", "نقل", "الباص", "سند", "سندات", "القبض", "كشف", "اخر", "اخري", "عمليه", "تاريخ", "تواريخ", "الاستحقاق", "متاخرات", "المتاخرات", "دائن", "الدائن", "م��ين", "المدفوع", "دفع", "كامل", "التفاصيل", "تفاصيل", "ابني", "ابنتي", "ابنائي", "عندي", "عليه", "عليها", "طلاب", "الطلاب", "كل", "الف"]);
     const toks = (t: string) => norm(t).split(/\s+/).filter((w) => w.length >= 2 && !/^\d/.test(w) && !STOP.has(w) && !STOP2.has(w));
     let tokens: string[] = [];
     const nameScore = (n: unknown) => { const v = norm(String(n ?? "")); return tokens.filter((t) => v.includes(t)).length; };
@@ -89,7 +89,7 @@ export const askSanad = createServerFn({ method: "POST" })
       const named = years.find((y) => q.includes(y.name)) ?? years.find((y) => { const a = y.name.split("/")[0]; return !!a && new RegExp(`(^|[^\\d/])${a}([^\\d/]|$)`).test(q); });
       if (named) return named;
       const cur = years.find((y) => y.is_current) ?? years[0];
-      if (/(العام|السنه)\s*(الساب��|الماضي)/.test(q) && cur) return years[years.indexOf(cur) + 1] ?? cur;
+      if (/(العام|السنه)\s*(السابق|الماضي)/.test(q) && cur) return years[years.indexOf(cur) + 1] ?? cur;
       return cur;
     };
     const schoolFinance = async (schoolId: string, schoolName?: string) => {

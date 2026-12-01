@@ -47,7 +47,7 @@ begin
       else
         select * into idm from api_idem where key_id = k.id and idem_key = _idem;
         if idm.req_hash <> h then out := _api_err(422, 'idempotency_conflict', 'Idempotency-Key مستخدم لطلب مختلف');
-        elsif idm.response is null then out := _api_err(409, 'in_progress', 'طلب بنفس Idempotency-Key قيد التنفيذ');
+        elsif idm.response is null then out := _api_err(409, 'in_progress', 'طلب ب��فس Idempotency-Key قيد التنفيذ');
         else out := idm.response || jsonb_build_object('replay', true);
         end if;
       end if;

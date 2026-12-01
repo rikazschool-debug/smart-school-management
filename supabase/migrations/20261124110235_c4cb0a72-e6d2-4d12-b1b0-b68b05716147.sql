@@ -157,7 +157,7 @@ create function public.sf_setup(_school uuid) returns jsonb language plpgsql sta
  'integration',jsonb_build_object('mode','disabled','mappings',coalesce((select mappings from sf_settings where org_id=o),'{}'))); end$$;
 create function public.sf_copy_prices(_school uuid,_from uuid,_to uuid) returns integer language plpgsql security definer set search_path=public as $$declare n integer; begin
  perform _sf_guard(_school,'setup');
- if _from=_to or not exists(select 1 from academic_years where id=_from and school_id=_school) or not exists(select 1 from academic_years where id=_to and school_id=_school) then raise exception 'اختر عامين مختلفين من الفرع'; end if;
+ if _from=_to or not exists(select 1 from academic_years where id=_from and school_id=_school) or not exists(select 1 from academic_years where id=_to and school_id=_school) then raise exception 'اختر ��امين مختلفين من الفرع'; end if;
  insert into sf_prices(school_id,year_id,kind,grade_id,transport_type,term1,term2,notes) select school_id,_to,kind,grade_id,transport_type,term1,term2,notes from sf_prices where school_id=_school and year_id=_from on conflict do nothing;
  get diagnostics n=row_count; perform _sf_event(_school,null,'copy_prices',_to,null,jsonb_build_object('from',_from,'count',n)); return n; end$$;
 

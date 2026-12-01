@@ -65,7 +65,7 @@ DECLARE o uuid:=school_org(_school); n text:=regexp_replace(trim(coalesce(_name,
 BEGIN
  IF o IS NULL OR NOT is_org_owner(o) THEN RAISE EXCEPTION 'هذا الإجراء لمدير النظام فقط' USING errcode='42501'; END IF;
  IF NOT EXISTS(SELECT 1 FROM academic_years y JOIN schools s ON s.id=y.school_id WHERE y.id=_year AND y.school_id=_school AND y.available AND y.status<>'closed' AND s.kind='school') THEN RAISE EXCEPTION 'اختر عامًا مفتوحًا لهذه المدرسة'; END IF;
- IF _kind NOT IN ('stage','grade') OR n='' OR length(n)>100 THEN RAISE EXCEPTION 'اكتب اسمًا صالحًا (حتى 100 ح��ف)'; END IF;
+ IF _kind NOT IN ('stage','grade') OR n='' OR length(n)>100 THEN RAISE EXCEPTION 'اكتب اسمًا صالحًا (حتى 100 حرف)'; END IF;
  PERFORM pg_advisory_xact_lock(hashtextextended(_year::text,0));
  IF _kind='stage' THEN
   SELECT coalesce(x.label,s.name),s.name INTO old_name,base FROM school_year_stages x JOIN stages s ON s.id=x.stage_id WHERE x.school_id=_school AND x.year_id=_year AND x.stage_id=_id AND s.school_id=_school;

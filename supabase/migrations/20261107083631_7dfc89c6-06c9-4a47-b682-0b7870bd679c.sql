@@ -12,7 +12,7 @@ DECLARE
   scs text := nullif(regexp_replace(translate(coalesce(_row->>'student_csmart',''), tr, la), '[\s\-]', '', 'g'), '');
   sa uuid; sb uuid; st uuid; g record; b record; act text; ex record;
 BEGIN
-  IF NOT can_manage_students(_school) THEN RAISE EXCEPTION 'لا تملك صلاحية إدارة الطلاب'; END IF;
+  IF NOT can_manage_students(_school) THEN RAISE EXCEPTION 'ل�� تملك صلاحية إدارة الطلاب'; END IF;
   IF nm = '' THEN RETURN jsonb_build_object('action','error','reason','اسم ولي الأمر مطلوب'); END IF;
   IF nid IS NULL OR nid !~ '^[12]\d{9}$' THEN RETURN jsonb_build_object('action','error','reason','هوية ولي الأمر 10 أرقام تبدأ بـ1 أو 2'); END IF;
   IF ph IS NULL THEN RETURN jsonb_build_object('action','error','reason','الجوال المعتمد غير صالح (05XXXXXXXX)'); END IF;
