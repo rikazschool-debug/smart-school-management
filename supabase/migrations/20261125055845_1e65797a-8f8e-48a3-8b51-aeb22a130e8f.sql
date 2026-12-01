@@ -51,7 +51,7 @@ begin
   select ip, src into v_ip, v_src from _req_client_ip();
   v_hash := _signup_ip_hash(v_ip);
   if (select count(*) from signup_form_tokens where ip_hash = v_hash and issued_at > now() - interval '1 hour') >= 30 then
-    raise exception 'طلبات كثيرة من هذا الاتصال، حا��ل بعد قليل' using errcode = 'P0001';
+    raise exception 'طلبات كثيرة من هذا الاتصال، حاول بعد قليل' using errcode = 'P0001';
   end if;
   delete from signup_form_tokens where issued_at < now() - interval '2 days';
   insert into signup_form_tokens(ip_hash, ip_src) values (v_hash, v_src) returning id into v_id;

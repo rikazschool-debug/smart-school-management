@@ -205,7 +205,7 @@ begin
     if r.status='pending_hr' and r.manager_by = auth.uid() then raise exception 'وافقتَ مديرًا مباشرًا؛ يلزم معتمد آخر من الموارد البشرية'; end if;
     raise exception 'غير موجود أو غير مصرح';
   end if;
-  if r.rev <> _rev then raise exception 'تغيّر الطلب؛ ��دّث الصفحة'; end if;
+  if r.rev <> _rev then raise exception 'تغيّر الطلب�� ����دّث الصفحة'; end if;
   if _decision='reject' and nullif(btrim(coalesce(_reason,'')),'') is null then raise exception 'اذكر سبب الرفض'; end if;
   stg := case when r.status='pending_manager' then 'manager:' else 'hr:' end;
   if _decision='reject' then
@@ -456,7 +456,7 @@ begin
         cross join lateral (select coalesce(-sum(m.amount) filter (where m.kind='installment'),0) + case when a.payment_ref like 'opening:%' then a.amount - coalesce(sum(m.amount) filter (where m.kind='opening'),0) else 0 end paid,
                                    coalesce(sum(m.amount),0) left_ from hr_advance_moves m where m.advance_id=a.id) x
       where a.org_id=_org and _hr_mn_ok(e.id,'view') and (sch is null or _hr_emp_school(e.id)=sch) and (st is null or a.status=st);
-    note := 'المسدد = الأقساط المستقطعة (وللأ��صد�� الافتتاحية: ما سُدد قبل الترحيل). المتبقي = مجموع حركات السلفة؛ السلفة غير المصروفة متبقيها صفر.';
+    note := 'المسدد = الأقساط المستقطعة (وللأرصدة الافتتاحية: ما سُدد قبل الترحيل). المتبقي = مجموع حركات السلفة؛ السلفة غير المصروفة متبقيها صفر.';
   else raise exception 'تقرير غير متاح';
   end case;
   return jsonb_build_object('columns',cols,'rows',rows,'count',jsonb_array_length(rows),'totals',tot,'note',note);

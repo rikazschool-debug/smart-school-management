@@ -88,7 +88,7 @@ create function public.sf_receipts(_school uuid,_q text default null,_from date 
 
 create function public.sf_student_receipts(_student uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
  declare s uuid; begin select school_id into s from students where id=_student;
- if not (coalesce(_sf_ok(s,'view'),false) or (auth.uid() is not null and coalesce(is_guardian_of(_student),false))) then raise exception '��ير مصرح' using errcode='42501'; end if;
+ if not (coalesce(_sf_ok(s,'view'),false) or (auth.uid() is not null and coalesce(is_guardian_of(_student),false))) then raise exception 'غير مصرح' using errcode='42501'; end if;
  return coalesce((select jsonb_agg(_sf_receipt_json(r) order by r.issued_at desc) from sf_receipts r where r.student_id=_student),'[]'); end$$;
 
 create or replace function public._sf_enroll_trg() returns trigger language plpgsql security definer set search_path=public as $$

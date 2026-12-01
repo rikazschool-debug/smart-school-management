@@ -500,7 +500,7 @@ end $$;
 create or replace function public.evt_save(_p jsonb) returns jsonb
 language plpgsql security definer set search_path to 'public' as $$
 declare i evt_items; sid uuid; nsid uuid; kind text; t text; s jsonb; keep uuid[] := '{}'; n int := 0; sa timestamptz; se timestamptz; cap int; tg jsonb; begin
-  if auth.uid() is null then raise exception 'سجّل الدخول أولًا' using errcode='42501'; end if;
+  if auth.uid() is null then raise exception 'سجّل الدخول أولً��' using errcode='42501'; end if;
   if nullif(_p->>'id','') is not null then
     select * into i from evt_items where id=(_p->>'id')::uuid for update;
     if i.id is null or not _evt_ok(i.id, 'edit') then raise exception 'ليست لديك صلاحية تعديل هذه الفعالية' using errcode='42501'; end if;
@@ -854,7 +854,7 @@ create or replace function public.evt_app_note(_id uuid, _body text) returns voi
 language plpgsql security definer set search_path to 'public' as $$
 declare a evt_applications; b text := _evt_clean(_body, 2000, 'الملاحظة'); begin
   select * into a from evt_applications where id=_id;
-  if a.id is null or not _evt_ok(a.item_id, 'review') then raise exception 'ليست لديك صلاحية' using errcode='42501'; end if;
+  if a.id is null or not _evt_ok(a.item_id, 'review') then raise exception 'ليست لديك صلاح��ة' using errcode='42501'; end if;
   if b is null then raise exception 'اكتب الملاحظة'; end if;
   insert into evt_app_notes(app_id, body, created_by) values (_id, b, auth.uid());
 end $$;

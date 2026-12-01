@@ -341,7 +341,7 @@ begin
       elsif _action in ('tag_add','tag_remove') then
         s := _pp_tag_apply(_kind,i,_tag,_action='tag_add'); st := split_part(s,':',1); msg := substr(s, length(st)+2);
       else
-        if not is_org_owner(o) then st := 'refused'; msg := 'تنشيط وإيقاف حسابات الدخول لمالك المجموعة فقط';
+        if not is_org_owner(o) then st := 'refused'; msg := 'تنشيط وإيقاف حسابات الدخول لمالك ��لم��موعة فقط';
         elsif r.uid is null then st := 'refused'; msg := 'لا يوجد حساب دخول مرتبط';
         else
           msg := 'لا تغيير';

@@ -297,7 +297,7 @@ declare a adm_duty_assignments; ro adm_duty_rosters; begin
   select * into a from adm_duty_assignments where id=_id for update;
   if a.id is null then raise exception 'غير موجود'; end if;
   ro := _duty_roster_for(a.roster_id, null);
-  if a.status <> 'assigned' then raise exception 'المناوبة ليست قائمة'; end if;
+  if a.status <> 'assigned' then raise exception 'ا��مناوبة ليست قائمة'; end if;
   if ro.status = 'draft' then
     delete from adm_duty_assignments where id=_id;
     perform _adm_log(ro.school_id, 'duty', ro.id, 'unassigned', jsonb_build_object('note', _adm_name(a.user_id) || ' ' || a.date));

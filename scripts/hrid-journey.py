@@ -65,7 +65,7 @@ async def main():
         pr = (db(f"const x=(await a.from('hr_employee_profile').select('*').eq('employee_id','{eid}')).data; const e=(await a.from('hr_employees').select('national_id').eq('id','{eid}')).data; console.log(JSON.stringify({{x,e}}));") or {})
         x = (pr.get("x") or [{}])[0]
         check("version kept with leading zero", x.get("id_version") == "0042", x)
-        check("passport issue/place/expiry saved", x.get("passport_issue") == "2030-01-01" and x.get("passport_place") == "ال��ياض" and x.get("passport_expiry") == "2035-01-01", x)
+        check("passport issue/place/expiry saved", x.get("passport_issue") == "2030-01-01" and x.get("passport_place") == "الرياض" and x.get("passport_expiry") == "2035-01-01", x)
         check("licence saved", x.get("has_licence") == "yes" and x.get("licence_type") == "خاصة" and x.get("licence_expiry") == "2031-06-30", x)
         check("ID number saved", (pr.get("e") or [{}])[0].get("national_id") == "1098765432", pr)
         # reopen: values shown in the edit form

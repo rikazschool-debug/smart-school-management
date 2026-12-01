@@ -18,7 +18,7 @@ export const SUB_STATUS: Record<string, string> = {
 };
 export const GRADE_STATUS: Record<string, string> = {
   none: "لم يبدأ",
-  in_progress: "��حت التصحيح",
+  in_progress: "تحت التصحيح",
   graded: "م��تمد ولم يُنشر",
   published: "ظاهرة للطالب وولي الأمر",
 };
