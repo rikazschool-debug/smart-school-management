@@ -28,7 +28,7 @@ const run = Date.now(), pw = "Pcb-" + crypto.randomUUID();
 const users: Record<string, { email: string; id: string; c: any }> = {};
 for (const tag of ["owner", "officer", "approver", "disburser", "officer2", "principal"]) {
   const email = `pcb-${tag}-${run}@rikaz.test`;
-  await admin.auth.admin.createUser({ email, password: pw, email_confirm: true, user_metadata: { full_name: { owner: "مالك الاختبار", officer: "سعد المشتريات", approver: "نورة المعتمدة", disburser: "خالد الصرف", officer2: "هند المستلمة", principal: "مدير ا��اختبار" }[tag] } });
+  await admin.auth.admin.createUser({ email, password: pw, email_confirm: true, user_metadata: { full_name: { owner: "مالك الاختبار", officer: "سعد المشتريات", approver: "نورة المعتمدة", disburser: "خالد الصرف", officer2: "هند المستلمة", principal: "مدير الاختبار" }[tag] } });
   const c = createClient(URL, PK, { auth: { persistSession: false, autoRefreshToken: false }, global: { fetch: shim(PK) as any } });
   const s = await c.auth.signInWithPassword({ email, password: pw }); if (s.error) throw s.error;
   users[tag] = { email, id: s.data.user!.id, c };

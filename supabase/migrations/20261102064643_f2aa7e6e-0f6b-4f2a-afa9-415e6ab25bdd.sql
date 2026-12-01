@@ -308,7 +308,7 @@ begin
     st := coalesce(r->>'status','score'); sc := nullif(r->>'score','')::numeric;
     if st not in ('missing','score','absent','exempt') then raise exception 'حالة غير صالحة'; end if;
     if st='score' and (sc is null or sc < 0 or sc > it.max_score) then raise exception 'الدرجة في بند «%» يجب أن تكون بين 0 و%', it.name, it.max_score; end if;
-    if st='exempt' and pl.exempt_policy='not_allowed' then raise exception '��ياسة الخطة لا تسمح بالإعفاء'; end if;
+    if st='exempt' and pl.exempt_policy='not_allowed' then raise exception 'سياسة الخطة لا تسمح بالإعفاء'; end if;
     if st <> 'score' then sc := null; end if;
     insert into gradebook_entries(gradebook_id, student_id, item_id, status, score, source, entered_by, entered_at)
     values (_gb, (r->>'student_id')::uuid, it.id, st, sc, _source, auth.uid(), now())

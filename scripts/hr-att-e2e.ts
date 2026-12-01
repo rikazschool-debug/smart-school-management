@@ -45,7 +45,7 @@ try {
   // shifts — no defaults, settings permission
   const sNo = await rec.c.rpc("hr_att_shift_save", { _org: org, _id: null, _p: { name: "صباحية", start_time: "07:00", end_time: "14:00", grace_in_min: 10, grace_out_min: 10, break_min: 30 } });
   check("shift needs settings permission", has(sNo, "غير مصرح"), sNo.error);
-  const sGuess = await owner.c.rpc("hr_att_shift_save", { _org: org, _id: null, _p: { name: "صباحية", start_time: "07:00", end_time: "14:00" } });
+  const sGuess = await owner.c.rpc("hr_att_shift_save", { _org: org, _id: null, _p: { name: "صبا��ية", start_time: "07:00", end_time: "14:00" } });
   check("no grace/break is guessed", has(sGuess, "لا توجد قيم افتراضية"), sGuess.error);
   const DAY = (await owner.c.rpc("hr_att_shift_save", { _org: org, _id: null, _p: { name: "صباحية", start_time: "07:00", end_time: "14:00", grace_in_min: 10, grace_out_min: 10, break_min: 30 } })).data;
   const NIGHT = (await owner.c.rpc("hr_att_shift_save", { _org: org, _id: null, _p: { name: "ليلية", start_time: "22:00", end_time: "06:00", grace_in_min: 0, grace_out_min: 0, break_min: 0 } })).data;

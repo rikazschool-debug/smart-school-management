@@ -51,7 +51,7 @@ declare n sv4_needs; sch uuid; tid uuid; src text:=coalesce(_p->>'source',''); s
  if not exists(select 1 from teachers where id=tid and school_id=sch) then raise exception 'المعلم خارج الفرع'; end if;
  self:=private._sv_is_teacher(tid) and private._sv3_enabled(sch);
  if not (self or private._sv4_work(sch,tid)) then raise exception 'لا تملك نطاقًا ساريًا لهذا المعلم'; end if;
- if self and not private._sv4_work(sch,tid) then src:='teacher_request'; elsif src not in ('visit','recommendation','evidence','results','specialty') then raise exception 'اقتراح الاحتياج يستند إلى زيارة أو توصية أو دليل أو تحليل نتائج أو احتياج تخصصي'; end if;
+ if self and not private._sv4_work(sch,tid) then src:='teacher_request'; elsif src not in ('visit','recommendation','evidence','results','specialty') then raise exception 'اقتراح الاحتياج يستند إلى ��يارة أو توصية أو دليل أو تحليل نتائج أو احتياج تخصصي'; end if;
  if src<>'teacher_request' and length(trim(coalesce(_p->>'source_note','')))<3 then raise exception 'اذكر مرجع المصدر'; end if;
  if src='visit' and ref is not null and not exists(select 1 from sv_scheduled_visits where id=ref and school_id=sch and teacher_id=tid) then raise exception 'الزيارة المرجعية ليست لهذا المعلم'; end if;
  if src='recommendation' and ref is not null and not exists(select 1 from sv_recommendations r join sv_scheduled_visits v on v.id=r.visit_id where r.id=ref and v.school_id=sch and v.teacher_id=tid) then raise exception 'التوصية المرجعية ليست لهذا المعلم'; end if;

@@ -213,7 +213,7 @@ declare c record; m record; begin
   if c is null then return 'المحادثة غير موجودة'; end if;
   select * into m from conversation_members where conversation_id=_conv and user_id=auth.uid() and left_at is null;
   if m is null or not conv_access_ok(_conv) then return 'لست عضوًا في هذه المحادثة'; end if;
-  if c.status='archived' then return case when c.group_type in ('section','course') then 'مجموعة مؤرشفة للقراءة؛ تواصل عبر مجموعة الشعبة' when c.group_type='class' then 'أُرشف العام الدراسي؛ الإرسال متوقف' else 'المحادثة مؤرشفة؛ الإرسال متوقف' end; end if;
+  if c.status='archived' then return case when c.group_type in ('section','course') then 'مجموعة مؤرشفة للقراءة؛ تواصل عبر مجموعة الشعبة' when c.group_type='class' then 'أُرشف العام ��لدراسي؛ الإرسال متوقف' else 'المحادثة مؤرشفة؛ الإرسال متوقف' end; end if;
   if c.expires_at is not null and c.expires_at < current_date then return 'انتهت مدة هذه المجموعة'; end if;
   if c.kind='group' and c.post_policy='moderators' and m.role not in ('owner','moderator') then
     return case when c.group_type='class' then 'النشر في هذه المجموعة للمعلمين والمشرفين فقط' else 'النشر في هذه المجموعة للمشرفين فقط' end; end if;

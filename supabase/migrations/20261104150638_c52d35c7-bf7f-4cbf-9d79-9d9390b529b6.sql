@@ -104,7 +104,7 @@ begin
     insert into ev_forms(org_id,kind,role_key,version,title,items,status,published_at) values(_org,'monthly','admin',1,'التقييم الشهري — الكادر الإداري', jsonb_build_array(
       jsonb_build_object('code','a1','text','الالتزام والإنتاجية','desc','الالتزام والإنتاجية ودقة إنجاز المعاملات','na',true),
       jsonb_build_object('code','a2','text','جودة خدمة المستفيدين','desc','جودة خدمة المستفيدين','na',true),
-      jsonb_build_object('code','a3','text','إتقان الأنظمة الإلكترونية','desc','إتقان الأنظ��ة الإلكترونية المطلوبة لوظيفته','na',true),
+      jsonb_build_object('code','a3','text','إتقان الأنظمة الإلكترونية','desc','إتقان الأنظمة الإلكترونية المطلوبة لوظيفته','na',true),
       jsonb_build_object('code','a4','text','المحافظة على العهد والسرية','desc','المحافظة على العهد وسرية البيانات والملفات','na',true),
       jsonb_build_object('code','a5','text','المرونة والتعاون','desc','المرونة والتعاون ودعم الفريق','na',true)),'published',now());
   end if;

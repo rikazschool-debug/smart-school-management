@@ -63,7 +63,7 @@ export const ar: Dict = {
   "auth.backToSite": "العودة للموقع",
   "auth.welcome": "مرحبًا بك في ركاز",
   "auth.chooseType": "اختر نوع حسابك للمتابعة",
-  "auth.accountType": "نوع الح��اب",
+  "auth.accountType": "نوع الحساب",
   "auth.tabStudent": "الطالب",
   "auth.tabGuardian": "ولي الأمر",
   "auth.tabStaff": "الإدارة والموظفون",

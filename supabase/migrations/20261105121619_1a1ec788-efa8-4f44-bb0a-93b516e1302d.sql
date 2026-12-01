@@ -160,7 +160,7 @@ end $$;
 create or replace function public.hr_asset_hand(_asset uuid, _emp uuid, _condition text) returns uuid language plpgsql security definer set search_path=public as $$
 declare a hr_assets; e hr_employees; nid uuid;
 begin
-  select * into a from hr_assets where id=_asset for update; if not found or not _hr_as_ok(a.school_id,'manage') then raise exception 'غير ��صرح'; end if;
+  select * into a from hr_assets where id=_asset for update; if not found or not _hr_as_ok(a.school_id,'manage') then raise exception 'غير مصرح'; end if;
   select * into e from hr_employees where id=_emp; if not found or e.org_id<>a.org_id then raise exception 'الموظف غير موجود'; end if;
   if e.status<>'active' then raise exception 'الموظف غير نشط'; end if;
   if a.status<>'available' or exists(select 1 from hr_asset_custodies where asset_id=_asset and closed_at is null) then raise exception 'الصنف في عهدة أخرى أو غير متاح'; end if;

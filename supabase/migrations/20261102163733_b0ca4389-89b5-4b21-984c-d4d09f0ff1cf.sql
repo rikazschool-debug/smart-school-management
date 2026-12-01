@@ -360,7 +360,7 @@ declare x adm_minutes; m adm_meetings; p uuid; begin
   update adm_meetings set status='held', updated_at=now() where id=m.id and status='scheduled';
   perform _adm_log(m.school_id, 'meeting', m.id, 'minutes_confirmed', jsonb_build_object('note', 'إصدار ' || x.version));
   for p in select user_id from adm_meeting_members where meeting_id=m.id loop
-    perform _notify(p, m.school_id, 'admin', 'ثُبّت محضر اجتماع: ' || m.title, '��صدار ' || x.version, '/app/admin/meetings/' || m.id, 'adm:min:' || x.id || ':' || p);
+    perform _notify(p, m.school_id, 'admin', 'ثُبّت محضر اجتماع: ' || m.title, 'إصدار ' || x.version, '/app/admin/meetings/' || m.id, 'adm:min:' || x.id || ':' || p);
   end loop;
 end $$;
 

@@ -43,7 +43,7 @@ begin
   if coalesce(array_length(ex,1),0) = 1 then
     update mt_requests set status='assigned', assignee_id=ex[1] where id=rid returning * into r;
     perform _mt_ev(rid,'auto_assign','public',null,null,jsonb_build_object('assignee',ex[1]));
-    perform _mt_note(r, ex[1], 'أُسند إليك طلب صيانة', 'assign:'||ex[1]);
+    perform _mt_note(r, ex[1], 'أُسند إليك طلب صي��نة', 'assign:'||ex[1]);
   else
     update mt_requests set status='awaiting_assign' where id=rid returning * into r;
     perform _mt_notify_follow(r, case when ex is null then 'طلب جديد ولا يوجد مسؤول صيانة للفرع' else 'طلب جديد بانتظار الإسناد' end, 'new');
