@@ -178,7 +178,7 @@ begin
   unk := _hr_l_unknown(body);
   if array_length(unk,1) > 0 then raise exception 'متغيرات غير معروفة: %', array_to_string(unk, '، '); end if;
   comp := body ~ '\{\{\s*basic_salary\s*\}\}';
-  if comp and not _hrs_org(_org,'hr_letters','comp') then raise exception 'ا��قالب يتضمن الراتب ويحتاج صلاحية «الخطابات التي تتضمن الراتب»'; end if;
+  if comp and not _hrs_org(_org,'hr_letters','comp') then raise exception 'القالب يتضمن الراتب ويحتاج صلاحية «الخطابات التي تتضمن الراتب»'; end if;
   if _id is null then
     insert into hr_letter_templates(org_id,name,kind,body,needs_review,employee_request,has_comp,is_active,updated_by)
     values(_org,nm,coalesce(nullif(_p->>'kind',''),'other'),body,coalesce((_p->>'needs_review')::boolean,true),coalesce((_p->>'employee_request')::boolean,true),comp,coalesce((_p->>'is_active')::boolean,true),auth.uid())

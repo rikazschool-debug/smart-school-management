@@ -58,7 +58,7 @@ async def main():
         check("1 template downloads", (await dl.value).suggested_filename.endswith(".xlsx"))
         await o.set_input_files('input[aria-label="ملف الاستيراد"]', SH + "employees.xlsx"); await o.wait_for_timeout(1500)
         check("2 file read: 7 data rows", await o.get_by_text("employees.xlsx — 7 صف").count() == 1)
-        mapped = await o.get_by_label("عمود الاسم ال��ام��").input_value(), await o.get_by_label("عمود رقم الهوية").input_value(), await o.get_by_label("عمود تاريخ التعيين").input_value()
+        mapped = await o.get_by_label("عمود الاسم الكامل").input_value(), await o.get_by_label("عمود رقم الهوية").input_value(), await o.get_by_label("عمود تاريخ التعيين").input_value()
         check("3 Arabic headers auto-mapped (name, ID, hire date)", all(x != "" for x in mapped), mapped)
         body = await o.locator("table").inner_text()
         check("4 preview: Arabic names shown", "سارة بنت عبدالله العتيبي" in body and "خالد بن محمد القحطاني" in body)

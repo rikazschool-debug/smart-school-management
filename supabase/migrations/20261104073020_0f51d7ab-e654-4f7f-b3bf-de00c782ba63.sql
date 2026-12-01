@@ -473,7 +473,7 @@ end $$;
 create or replace function public.ad_settings_get(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare me uuid := auth.uid();
 begin
-  if not (_ad_org_level(me,_org) or exists(select 1 from schools where org_id=_org and _ad_ok(me,id,'settings'))) then raise exception 'غير مصرح' using errcode='42501'; end if;
+  if not (_ad_org_level(me,_org) or exists(select 1 from schools where org_id=_org and _ad_ok(me,id,'settings'))) then raise exception 'غير م��رح' using errcode='42501'; end if;
   return jsonb_build_object('settings',(select to_jsonb(s) - 'updated_by' from ad_settings s where org_id=_org),'org_level',_ad_org_level(me,_org),
     'schools',(select coalesce(jsonb_agg(jsonb_build_object('id',sc.id,'name',sc.name,'editable',_ad_org_level(me,_org) or _ad_ok(me,sc.id,'settings'),
        'staff',(select coalesce(jsonb_agg(distinct jsonb_build_object('id',m.user_id,'name',_adm_name(m.user_id))),'[]') from memberships m where m.school_id=sc.id and m.is_active

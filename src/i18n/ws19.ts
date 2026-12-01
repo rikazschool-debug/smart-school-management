@@ -2181,7 +2181,7 @@ export const ar19: Dict = {
   "ws19.work_report.27": "القسم",
   "ws19.work_report.28": "البند",
   "ws19.work_report.29": "القيمة",
-  "ws19.work_report.3": "خط ال��ساس",
+  "ws19.work_report.3": "خط الأساس",
   "ws19.work_report.30": "الملخص",
   "ws19.work_report.31": "المعلم",
   "ws19.work_report.32": "المقرر",

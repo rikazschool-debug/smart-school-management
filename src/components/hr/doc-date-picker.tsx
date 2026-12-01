@@ -39,7 +39,7 @@ function todayIn(cal: Cal): View & { d: number } {
   const d = new Date(t); return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate() };
 }
 
-/** ��سماء الأشهر وأيام الأسبوع: العربية تبقى كما هي، والإنجليزية من Intl (أم القرى للهجري). */
+/** أسماء الأشهر وأيام الأسبوع: العربية تبقى كما هي، والإنجليزية من Intl (أم القرى للهجري). */
 function monthName(cal: Cal, m: number, lang: Lang): string {
   if (lang === "ar") return (cal === "hijri" ? HM : GM)[m - 1]!;
   const loc = cal === "hijri" ? "en-US-u-ca-islamic-umalqura-nu-latn" : localeOf(lang, true);

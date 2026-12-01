@@ -30,7 +30,7 @@ export function buildOpenApi(cat: SpecRes[], base: string) {
     const coll: Record<string, unknown> = {};
     const item: Record<string, unknown> = {};
     if (r.ops.read) {
-      coll["get"] = { tags: [tag], summary: `��ائمة ${r.label}`, description: desc, parameters: listParams(r), responses: { "200": { description: "نجاح", content: { "application/json": { schema: { type: "object", properties: { data: { type: "array", items: { $ref: `#/components/schemas/${r.key}` } }, meta: { type: "object" } } } } } }, "403": ERR } };
+      coll["get"] = { tags: [tag], summary: `قائمة ${r.label}`, description: desc, parameters: listParams(r), responses: { "200": { description: "نجاح", content: { "application/json": { schema: { type: "object", properties: { data: { type: "array", items: { $ref: `#/components/schemas/${r.key}` } }, meta: { type: "object" } } } } } }, "403": ERR } };
       item["get"] = { tags: [tag], summary: `سجل من ${r.label}`, responses: { "200": { description: "نجاح" }, "404": ERR } };
     }
     if (r.ops.create) {

@@ -132,7 +132,7 @@ export function useSchool() {
 }
 
 export function arabicError(e: unknown): string {
-  const msg = ((e as { message?: string })?.message ?? String(e)).replaceAll("ما��ك المجموعة", "مدير النظام");
+  const msg = ((e as { message?: string })?.message ?? String(e)).replaceAll("مالك المجموعة", "مدير النظام");
   const hint = (e as { hint?: string })?.hint;
   if (msg.includes("الاسم المعروض غير متاح")) return hint ? `${tl("الاسم المعروض غير متاح")} — ${hint}` : tl(msg);
   if (msg.includes("violates foreign key")) return tl("لا يمكن الحذف: السجل مرتبط بسجلات أخرى. أوقفه أو انقل ارتباطاته أولًا.");

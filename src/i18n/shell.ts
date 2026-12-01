@@ -73,7 +73,7 @@ export const shellEn: Dict = {
   "بياناتك الوظيفية وطلباتك لدى الموارد البشرية.": "Your employment data and HR requests.",
   "أدوار المستخدمين وصلاحياتهم في كل قسم.": "User roles and their permissions in each section.",
   "بوابة النقل المدرسي وصيانة المركبات.": "School transport and vehicle maintenance portal.",
-  "سجلات المركبات الأساسية.": "Core vehicle records.",
+  "سجل��ت المركبات الأساسية.": "Core vehicle records.",
   // shell
   "القائمة الرئيسية": "Main menu", "مدارس تُدار بذكاء": "Smartly managed schools", "ركاز": "Rikaz", "تم تسجيل الدخول": "Signed in", "عملي": "My work", "متعدد الأدوار": "Multiple roles",
   "وصولك موقوف حاليًا": "Your access is currently suspended", "أوقفت إدارة المؤسسة وصول حسابك. سجلك في المدرسة لم يتغير. تواصل مع الإدارة لإعادة الوصول، ثم اضغط «تحديث».": "The organization has suspended your account access. Your school record is unchanged. Contact administration to restore access, then press “Refresh”.",
