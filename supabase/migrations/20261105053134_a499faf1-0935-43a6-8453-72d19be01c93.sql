@@ -244,7 +244,7 @@ begin
     select full_name into nm from teachers where id=coalesce(t.teacher_id,(select teacher_id from hr_assignments where employee_id=_emp and teacher_id is not null limit 1));
     for u in select distinct m.user_id from memberships m where m.is_active and m.role in ('principal','vice_principal') and m.school_id=coalesce(t.school_id,_hr_emp_school(_emp)) loop
       perform _notify(u, coalesce(t.school_id,_hr_emp_school(_emp)), 'substitution',
-        case when added > 0 then 'إجازة معلم معتمدة — تحتاج تعيين بديل' else 'تغيّرت إجازة معلم — راجع البدلاء' end,
+        case when added > 0 then 'إجازة معلم معتمدة — تحتاج تعيين بديل' else 'تغيّرت إجازة معل�� — راجع البدلاء' end,
         coalesce(nm,e.full_name) || case when _from is not null then ' ' || _from || ' ← ' || _to else ' (أُلغيت)' end || case when kept > 0 then ' · ' || kept || ' يوم عليه بديل معيّن: ألغِ البديل إن لم يعد لازمًا' else '' end,
         '/app/schedule?tab=subs', 'hr-lv-abs:' || coalesce(_new,_old) || ':' || coalesce(_from::text,'x') || ':' || coalesce(_to::text,'x'));
     end loop;

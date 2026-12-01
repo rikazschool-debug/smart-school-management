@@ -94,7 +94,7 @@ const en: Dict = {
   "لا توجد تذكرة مرتبطة.": "No linked ticket.",
   "انتهاء المكالمة لا يغيّر حالة التذكرة.": "Ending the call does not change the ticket status.",
   "تم": "Done",
-  "تذكرة جديدة من المكالمة": "New ticket from the call",
+  "تذكرة جديدة من ال��كالمة": "New ticket from the call",
   "ربط بتذكرة قائمة": "Link to an existing ticket",
   "حدّد فرع المكالمة أولًا.": "Set the call branch first.",
   "عنوان التذكرة": "Ticket title",

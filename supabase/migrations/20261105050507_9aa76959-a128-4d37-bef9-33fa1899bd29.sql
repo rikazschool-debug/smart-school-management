@@ -347,7 +347,7 @@ begin
     update hr_letters set status='superseded', rev=rev+1 where id=l.parent_id and status='issued';
   end if;
   perform _hr_log(l.org_id,'letter',_id,'issue',null,jsonb_build_object('ref_no',ref,'template_version',l.template_version),null);
-  perform _hr_l_notify(l,'employee','صدر خطابك: ' || t.name,'hr-l-iss:' || l.id);
+  perform _hr_l_notify(l,'employee','صدر خ��ابك: ' || t.name,'hr-l-iss:' || l.id);
   return jsonb_build_object('ref_no', ref);
 end $$;
 

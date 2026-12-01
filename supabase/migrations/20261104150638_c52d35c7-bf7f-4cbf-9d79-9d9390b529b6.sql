@@ -129,7 +129,7 @@ create or replace function public.ev_g_children() returns jsonb language sql sta
 create or replace function public.ev_g_teachers(_student uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare f ev_forms; _org uuid;
 begin
-  if not is_guardian_of(_student) then raise exception 'غير مصرح'; end if;
+  if not is_guardian_of(_student) then raise exception 'غير م��رح'; end if;
   select school_org(school_id) into _org from students where id=_student;
   f := _ev_form(_org,'guardian','');
   return jsonb_build_object('form', jsonb_build_object('id',f.id,'version',f.version,'title',f.title,'items',f.items),

@@ -85,7 +85,7 @@ declare org uuid := coalesce(_org, school_org(_school)); er text[]; t support_ti
     if _school is null or not _adm_lead(_school) then raise exception 'إدارة المناوبات لمدير المدرسة والوكيل'; end if;
     if _post is not null then
       select eligible_roles into er from adm_duty_posts where id=_post and adm_duty_posts.school_id=_school;
-      if er is null then raise exception 'موقع غير صالح'; end if;
+      if er is null then raise exception 'موق�� غير صالح'; end if;
     end if;
   elsif _purpose in ('meeting','decision') then
     if _school is null or not _adm_can_organize(_school) then raise exception 'اختيار المدعوين لمنظمي الاجتماعات فقط'; end if;
@@ -257,7 +257,7 @@ declare r support_info_requests; t support_tickets; begin
   select * into r from support_info_requests where id=_req for update;
   if r.id is null then raise exception 'غير موجود'; end if;
   select * into t from support_tickets where id=r.ticket_id;
-  if not (r.asked_by=auth.uid() or support_manager(t)) then raise exception 'غير مصرح'; end if;
+  if not (r.asked_by=auth.uid() or support_manager(t)) then raise exception 'غير ��صرح'; end if;
   if r.status<>'open' then raise exception 'الطلب ليس مفتوحًا'; end if;
   update support_info_requests set status='cancelled' where id=_req;
   perform _support_event(t.id, 'info_cancelled', null, null, '{}');

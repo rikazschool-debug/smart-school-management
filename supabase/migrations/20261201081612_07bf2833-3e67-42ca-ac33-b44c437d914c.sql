@@ -39,7 +39,7 @@ BEGIN
  IF NOT EXISTS(SELECT 1 FROM academic_years WHERE id=_year AND school_id=_school AND available AND status<>'closed') THEN RAISE EXCEPTION 'اختر عامًا مفتوحًا لهذه المدرسة'; END IF;
  IF _kind NOT IN ('stage','grade') OR n IS NULL OR n='' OR length(n)>100 OR _order<0 THEN RAISE EXCEPTION 'بيانات الإضافة غير صالحة'; END IF;
  PERFORM pg_advisory_xact_lock(hashtextextended(_year::text,0));
- IF _kind='grade' THEN SELECT s.name INTO sn FROM stages s JOIN school_year_stages x ON x.stage_id=s.id WHERE s.id=_stage AND x.school_id=_school AND x.year_id=_year; IF sn IS NULL THEN RAISE EXCEPTION 'المرحلة غير مهيأة في المدرسة والعام المحدد��ن'; END IF; END IF;
+ IF _kind='grade' THEN SELECT s.name INTO sn FROM stages s JOIN school_year_stages x ON x.stage_id=s.id WHERE s.id=_stage AND x.school_id=_school AND x.year_id=_year; IF sn IS NULL THEN RAISE EXCEPTION 'المرحلة غير مهيأة في المدرسة والعام المحددين'; END IF; END IF;
  SELECT sort_order INTO k FROM (SELECT sort_order FROM academic_catalog WHERE kind=_kind AND name=n AND (_kind<>'grade' OR _academic_stage_key(stage)=_academic_stage_key(sn)) UNION ALL SELECT sort_order FROM org_academic_catalog WHERE org_id=o AND kind=_kind AND name=n AND (_kind<>'grade' OR _academic_stage_key(stage)=_academic_stage_key(sn))) c LIMIT 1;
  IF k IS NULL THEN INSERT INTO org_academic_catalog(org_id,kind,name,stage,sort_order) VALUES(o,_kind,n,sn,_order); k:=_order; END IF;
  IF _kind='stage' THEN

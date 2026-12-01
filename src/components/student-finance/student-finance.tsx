@@ -401,7 +401,7 @@ function PendingTransfers({ school, studentId, onChange }: { school: string; stu
     if (error) return void toast.error(arabicError(error));
     toast.success(approve ? "اعتُمدت الحوالة وصدر سند القبض" : "رُفضت الحوالة"); void q.refetch(); onChange();
   };
-  return <Section title="الحوالات البنكية" count={rows.length}>{rows.map((r) => (
+  return <Section title="الحوالات الب��كية" count={rows.length}>{rows.map((r) => (
     <div key={r["id"]} className="flex flex-wrap items-center gap-2 rounded-lg border bg-card p-3 text-sm">
       <b className="tabular-nums">{money(r["amount"])}</b>
       <span className={r["status"] === "pending" ? "rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-900" : "rounded-full bg-muted px-2 py-0.5 text-xs"}>{r["status"] === "pending" ? "بانتظار الاعتماد" : "مرفوضة"}</span>

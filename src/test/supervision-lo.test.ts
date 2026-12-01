@@ -21,7 +21,7 @@ describe("learning outcomes import mapping", () => {
 
 describe("learning outcomes labels", () => {
   it("shows «لم يُقس» instead of a zero mean when nobody has a result", () => {
-    expect(meanText({ present: 0, mean: null, mean_pct: null, scale_max: 20 })).toBe("��م يُقس");
+    expect(meanText({ present: 0, mean: null, mean_pct: null, scale_max: 20 })).toBe("لم يُقس");
     expect(meanText({ present: 3, mean: 0, mean_pct: 0, scale_max: 20 })).toBe("0 من 20 (0٪)");
   });
   it("distinguishes no data from a real zero", () => {

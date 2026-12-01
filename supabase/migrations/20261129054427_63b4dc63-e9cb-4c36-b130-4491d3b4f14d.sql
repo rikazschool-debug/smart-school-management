@@ -3,6 +3,6 @@ update public.au_templates
        version = 2, updated_at = now()
  where org_id is null and code = 'evt.trip_low_registration' and version = 1;
 insert into public.au_template_versions(template_id,version,def,params,note)
-select id, 2, def, params, 'تصحيح خط��ة التصعيد إلى مدير المدرسة' from public.au_templates
+select id, 2, def, params, 'تصحيح خطوة التصعيد إلى مدير المدرسة' from public.au_templates
  where org_id is null and code = 'evt.trip_low_registration' and version = 2
    and not exists (select 1 from public.au_template_versions v where v.template_id = au_templates.id and v.version = 2);

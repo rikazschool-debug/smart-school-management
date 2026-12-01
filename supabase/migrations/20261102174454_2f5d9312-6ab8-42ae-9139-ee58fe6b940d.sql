@@ -413,7 +413,7 @@ declare m adm_meetings; r text; x adm_meeting_members; begin
     if r = 'host' or x.can_share then return; end if;
     update adm_meeting_members set share_req_at=now() where meeting_id=_id and user_id=auth.uid();
   elsif _action = 'share_start' then
-    if r <> 'host' and not coalesce(x.can_share, false) then raise exception 'اطلب إذن المضيف لمشاركة الشاشة'; end if;
+    if r <> 'host' and not coalesce(x.can_share, false) then raise exception 'اطلب إذن ��لمضيف لمشاركة الشاشة'; end if;
     if m.screen_sharer is not null and m.screen_sharer <> auth.uid() then raise exception 'يشارك % شاشته الآن؛ انتظر حتى يتوقف', _adm_name(m.screen_sharer); end if;
     update adm_meetings set screen_sharer=auth.uid(), screen_since=now() where id=_id;
   elsif _action = 'share_stop' then

@@ -90,7 +90,7 @@ async function main() {
   const base = { ...r, kind: "student_plan" }; const mv = async (status: string, extra: any = {}) => { const cur = must(await t1.c.rpc("edu_detail", { _id: id }), "cur") as any; return t1.c.rpc("edu_save", { _school: S, _id: id, _rev: cur.rev, _p: { ...base, status, plan: { ...cur.plan, ...extra } } }); };
   check("ready → active", !(await mv("active")).error); check("active → review", !(await mv("review")).error);
   check("closing without outcome refused", !!(await mv("closed")).error);
-  check("closing with outcome and evidence", !(await mv("closed", { outcome: "partial", outcome_note: "القياس البعدي 3 من 5", next_step: "��عديل الخطة" })).error);
+  check("closing with outcome and evidence", !(await mv("closed", { outcome: "partial", outcome_note: "القياس البعدي 3 من 5", next_step: "تعديل الخطة" })).error);
   check("closed plan cannot be edited", !!(await mv("review")).error);
   const gv = await g1.c.rpc("edu_detail", { _id: id }); check("verified guardian reads shared plan", !gv.error && gv.data.can_ack === true, gv.error);
   check("other guardian cannot read", !!(await g2.c.rpc("edu_detail", { _id: id })).error);

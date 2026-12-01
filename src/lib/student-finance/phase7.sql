@@ -27,7 +27,7 @@ create or replace function public.sf_reprice_apply(_price uuid,_mode text,_stude
 create or replace function public.sf_reprice_preview(_price uuid,_mode text,_students uuid[] default null) returns jsonb language plpgsql volatile security definer set search_path=public as $$
  declare s uuid; p sf_prices; rows jsonb; r record; touched uuid[]:='{}'; begin
  select * into p from sf_prices where id=_price; s:=p.school_id; perform _sf_guard(s,'setup');
- if _mode not in('unpaid','selected') then raise exception 'خيار غير صالح'; end if;
+ if _mode not in('unpaid','selected') then raise exception 'خيار غي�� صالح'; end if;
  select coalesce(jsonb_agg(to_jsonb(x)),'[]') into rows from _sf_reprice_rows(_price,_mode,_students) x;
  begin
   for r in select * from _sf_reprice_rows(_price,_mode,_students) where eligible loop

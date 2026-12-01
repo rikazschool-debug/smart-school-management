@@ -23,7 +23,7 @@ async def main():
                 await o.get_by_role("button", name="التالي").click(); await o.get_by_label("الوقائع المشاهدة").fill("لم يسلّم 3 واجبات")
                 await o.get_by_role("button", name="التالي").click(); await o.get_by_label("التقدير المهني للموجّه").fill("يحتاج جدولًا منزليًا ومتابعة أسبوعية")
                 await o.get_by_role("button", name="التالي").click()
-                await o.get_by_label("الهدف 1").fill("تسليم الواجبات في موعدها"); await o.get_by_label("الإجراء").fill("جدول أسبوعي"); await o.get_by_label("��لمسؤول").fill("الموجّه")
+                await o.get_by_label("الهدف 1").fill("تسليم الواجبات في موعدها"); await o.get_by_label("الإجراء").fill("جدول أسبوعي"); await o.get_by_label("المسؤول").fill("الموجّه")
                 await o.get_by_label("الموعد").fill("2026-12-20"); await o.get_by_label("مؤشر التحقق").fill("تسليم 4 واجبات متتالية")
                 if tag == "desk": await o.screenshot(path=SH + "case_plan_step.png")
                 await o.get_by_role("button", name="اعتماد الحالة").click()
