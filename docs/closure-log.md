@@ -870,7 +870,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - الاستيراد: عمود الاسم المعروض (معلمون/طلاب/أولياء أمور) والتصنيف + الاسم المعروض (الموارد البشرية) في القوالب والمعاينة وتقرير النتائج؛ اختبارات الوحدة 28/28؛ لم يُجرَّب رفع ملف في المتصفح.
 
 ## 2026-11-08 — الإيقاف الجماعي
-- pp_bulk: account_off/on = هذه الم��رسة وهذه الصفة فقط؛ org_login_off/on = كل عضويات الشخص في المؤسسة (الإعادة تفتح فقط ما أوقفه هذا الإجراء عبر access_audit). pp_access_preview يعرض الأثر في نافذة التأكيد. my_access_paused يعرض «وصولك موقوف حاليًا». الأدلة: people2-e2e 55/55، people-journey 23/23، people-suspend-journey 7/7.
+- pp_bulk: account_off/on = هذه المدرسة وهذه الصفة فقط؛ org_login_off/on = كل عضويات الشخص في المؤسسة (الإعادة تفتح فقط ما أوقفه هذا الإجراء عبر access_audit). pp_access_preview يعرض الأثر في نافذة التأكيد. my_access_paused يعرض «وصولك موقوف حاليًا». الأدلة: people2-e2e 55/55، people-journey 23/23، people-suspend-journey 7/7.
 
 ## 2026-11-08 — مكتب الدعم لدى مالك المنصة + محادثة ولي الأمر
 - كل التذاكر لمالك المنصة فقط؛ المدير/مالك المجموعة لا يريان تذاكر غيرهم. support-platform-e2e 10/10.
@@ -941,7 +941,7 @@ Downloaded and opened 7 PDFs: course published sheet (new, reads current publish
 - الأدلة: class-room-group-e2e 43/43، comm-e2e 97/97، comm-roles-e2e 36/36، classroom-room-e2e 42/42، class-groups-e2e 32/32، cg-privacy-e2e 32/32، rls-e2e 94/94؛ متصفح: ولي أمر/طالب/معلم يفتحون المجموعة داخل الفصل، ولي أمر آخر مرفوض، نافذتا «محادثة جديدة».
 
 ## 2026-11-10 — HR employee file print
-- hr_employees gains action `print` (owner always; template «مدير إدارة الموارد البشرية» org scope; others by explicit grant). Evidence: scripts/hr-print-e2e.ts 13/13, src/lib/hr-sheet.test.ts 4/4, perm7-e2e 20/20, staff-dir-e2e 24/24; browser: owner opened file, single preview and bulk preview.
+- hr_employees gains action `print` (owner always; template «مدير إ��ارة الموارد البشرية» org scope; others by explicit grant). Evidence: scripts/hr-print-e2e.ts 13/13, src/lib/hr-sheet.test.ts 4/4, perm7-e2e 20/20, staff-dir-e2e 24/24; browser: owner opened file, single preview and bulk preview.
 
 ## 2026-11-10 — Final acceptance round (demo group, test data removed after)
 - J1 empty section from «الإعداد الأكاديمي» → room + class group visible to principal and owner at once; student added from the new form into it; student signed in with ID + C-Smart, set first password, saw room + group. Guardian joined the group server-side; guardian UI not opened (WhatsApp code to a placeholder number; preview session for this backend cannot be minted).

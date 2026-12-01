@@ -33,7 +33,7 @@ BEGIN
  IF length(trim(coalesce(_p->>'title','')))<3 THEN RAISE EXCEPTION 'اكتب اسم البرنام��'; END IF;
  IF k NOT IN ('school','external') THEN RAISE EXCEPTION 'نوع غير صالح'; END IF;
  IF st IS NULL THEN RAISE EXCEPTION 'حدّد تاريخ البدء'; END IF;
- IF en IS NOT NULL AND en<st THEN RAISE EXCEPTION 'تاريخ الانتهاء قبل البدء'; END IF;
+ IF en IS NOT NULL AND en<st THEN RAISE EXCEPTION 'تاريخ الانته��ء قبل البدء'; END IF;
  IF ab IS NOT NULL AND ab>st THEN RAISE EXCEPTION 'آخر موعد للتسجيل بعد بدء البرنامج'; END IF;
  IF seats IS NOT NULL AND seats<1 THEN RAISE EXCEPTION 'عدد المقاعد غير صالح'; END IF;
  IF k='external' AND (coalesce(trim(_p->>'organizer'),'')='' OR coalesce(trim(_p->>'source_url'),'')='' OR nullif(_p->>'verified_on','') IS NULL) THEN RAISE EXCEPTION 'الفرصة الخارجية تحتاج الجهة ورابط المصدر وتاريخ آخر تحقق'; END IF;

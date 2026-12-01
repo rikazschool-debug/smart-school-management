@@ -231,7 +231,7 @@ declare g sv4_programs; u uuid:=coalesce(_user,auth.uid()); mgr boolean; self bo
  select * into g from sv4_programs where id=_program; if g.id is null then raise exception 'البرنامج غير متاح'; end if;
  mgr:=private._sv4_prog_manage(g.school_id); self:=u=auth.uid();
  if not exists(select 1 from teachers where school_id=g.school_id and user_id=u) then raise exception 'المشارك يجب أن يكون معلمًا في الفرع'; end if;
- if not (mgr or (self and private._sv3_enabled(g.school_id))) then raise exception 'غير م��رح'; end if;
+ if not (mgr or (self and private._sv3_enabled(g.school_id))) then raise exception 'غير مصرح'; end if;
  select * into cur from sv4_enrollments where program_id=_program and user_id=u for update;
  if _action='nominate' then if not mgr or g.status not in ('draft','open') then raise exception 'الترشيح لإدارة البرنامج قبل إغلاقه'; end if; if cur.id is not null and cur.status in ('registered','nominated') then raise exception 'المعلم مرشح أو مسجل بالفعل'; end if; st:='nominated';
  elsif _action='register' then if g.status<>'open' then raise exception 'التسجيل متاح عند فتح البرنامج فقط'; end if; if cur.status='registered' then raise exception 'مسجل بالفعل؛ لا يتكرر التسجيل'; end if; st:='registered';

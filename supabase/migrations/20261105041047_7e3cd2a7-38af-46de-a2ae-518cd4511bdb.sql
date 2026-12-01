@@ -268,7 +268,7 @@ begin
   select * into pol from _file_policy(sch);
   if not (_mime = any(pol.allowed_types)) then raise exception 'نوع الملف غير مسموح'; end if;
   if _size <= 0 then raise exception 'الملف فارغ'; end if;
-  if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز ��لح�� المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
+  if _size > pol.max_bytes then raise exception 'حجم الملف يتجاوز الحد المسموح (% ميغابايت)', pol.max_bytes/1048576; end if;
   if d.id is null then
     insert into hr_documents(org_id,employee_id,type_id,contract_id,created_by) values(_org,e.id,t.id,cid,auth.uid()) returning * into d;
   elsif cid is not null then update hr_documents set contract_id=cid where id=d.id;

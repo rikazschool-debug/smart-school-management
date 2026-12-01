@@ -170,7 +170,7 @@ begin
   perform _hr_log(a.org_id,'asset_custody',nid,'hand',null,jsonb_build_object('asset',_asset,'employee',_emp,'condition',_condition),null);
   if e.user_id is not null then perform _notify(e.user_id,'عهدة جديدة بانتظار إقرارك','استلمت: '||a.name,'/app/my-employment','asset:'||nid); end if;
   return nid;
-exception when unique_violation then raise exception 'الصنف في عهدة أخرى';
+exception when unique_violation then raise exception 'الصنف في عهدة ��خرى';
 end $$;
 
 create or replace function public.hr_asset_ack(_custody uuid) returns void language plpgsql security definer set search_path=public as $$

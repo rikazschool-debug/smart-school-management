@@ -839,7 +839,7 @@ end $$;
 create or replace function public.remind_circular_ack(_id uuid) returns integer language plpgsql security definer set search_path=public as $$
 declare c record; n int := 0; u uuid; begin
   select * into c from circulars where id=_id;
-  if c is null or not can_manage_school(c.school_id) or c.status<>'published' then raise exception 'غير مص��ح'; end if;
+  if c is null or not can_manage_school(c.school_id) or c.status<>'published' then raise exception 'غير مصرح'; end if;
   for u in select r.user_id from circular_recipients r where r.circular_id=_id and r.ack_required_version is not null
       and not exists(select 1 from circular_acks a where a.circular_id=_id and a.user_id=r.user_id and a.version>=r.ack_required_version) loop
     perform _notify(u, c.school_id, 'circular', 'تذكير: إقرار مطلوب على تعميم ' || c.title, null, '/app/communication?tab=circulars&circular=' || _id, 'circ-remind:' || _id || ':' || c.version || ':' || current_date);

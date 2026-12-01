@@ -148,7 +148,7 @@ begin
     return;
   elsif _action = 'cancel' then
     if r.status not in ('draft','awaiting_assignment','in_progress') then raise exception 'لا يُلغى هذا الطلب'; end if;
-    if not (me = r.created_by or owner or has_school_role(r.school_id, array['principal']::app_role[])) then raise exception 'غير مصرح' using errcode='42501'; end if;
+    if not (me = r.created_by or owner or has_school_role(r.school_id, array['principal']::app_role[])) then raise exception 'غير ��صرح' using errcode='42501'; end if;
     if length(btrim(coalesce(_reason,''))) < 3 then raise exception 'السبب مطلوب'; end if;
     if exists(select 1 from pc_expenses e where e.purchase_request_id=_id and e.status not in ('rejected','cancelled')) then raise exception 'على الطلب فواتير مسجلة؛ استخدم «إغلاق» بدل الإلغاء'; end if;
     update pc_requests set status='cancelled', decision_reason=btrim(_reason), rev=rev+1, updated_at=now() where id=_id;

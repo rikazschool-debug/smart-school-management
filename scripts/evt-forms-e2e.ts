@@ -35,7 +35,7 @@ try {
     const o = (await c.rpc("create_organization", { _org_name: name, _school_name: school })).data as string;
     orgs.push(o); const s = (await admin.from("schools").select("id").eq("org_id", o).single()).data!.id; S.push(s); tr.addSchool(s); return o;
   };
-  const OA = await mk("ownerA", "مجموعة تجربة النماذج", "مدرسة النماذج الأولى");
+  const OA = await mk("ownerA", "مجموعة تجربة النماذج", "مدرس�� النماذج الأولى");
   const S1 = S[0]!;
   const S2 = (await admin.from("schools").insert({ org_id: OA, name: "مدرسة النماذج الثانية" }).select("id").single()).data!.id; S.push(S2); tr.addSchool(S2);
   const OB = await mk("ownerB", "مؤسسة أخرى للنماذج", "مدرسة المؤسسة الأخرى");
@@ -68,7 +68,7 @@ try {
     ...(kind === "course" ? { audience: "both" } : {}) } });
   const miss = await R(p1, "evt_save", base("trip", S1, {}, eff.d.version_id));
   check("required custom field enforced", !!miss.e && /وسيلة النقل/.test(miss.e.message), miss);
-  const tr1 = await R(p1, "evt_save", base("trip", S1, { transport: "��اف��ة المدرسة" }, eff.d.version_id));
+  const tr1 = await R(p1, "evt_save", base("trip", S1, { transport: "حافلة المدرسة" }, eff.d.version_id));
   check("trip created with custom answer", !tr1.e, tr1.e);
   const g1 = await R(p1, "evt_get", { _id: tr1.d.id });
   check("answer and field shown in trip details", g1.d.extra?.transport === "حافلة المدرسة" && g1.d.extra_fields[0].label === "وسيلة النقل" && g1.d.tpl.version === 1 && !g1.d.tpl.outdated, g1.d);

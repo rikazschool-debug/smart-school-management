@@ -16,7 +16,7 @@ alter function public._api_coverage() rename to _api_coverage_v3;
 create or replace function public._api_coverage() returns jsonb language sql immutable set search_path = public as $c$
 select jsonb_agg(case when c->>'section' = 'ev_guardian'
     then (c - 'excluded') || jsonb_build_object('resources', coalesce(c->'resources', '[]'::jsonb) || '["guardian_rating_stats"]'::jsonb,
-      'withheld', 'اسم المعلم ومعرّفه وأولياء الأمور والطلاب وا��تعليقات وال��جابات لكل سؤال، وأي مدرسة لديها أقل من 5 تقييمات')
+      'withheld', 'اسم المعلم ومعرّفه وأولياء الأمور والطلاب والتعليقات وال��جابات لكل سؤال، وأي مدرسة لديها أقل من 5 تقييمات')
     else c end order by a.ord)
 from jsonb_array_elements(public._api_coverage_v3()) with ordinality a(c, ord)
 $c$;

@@ -151,7 +151,7 @@ BEGIN
   INSERT INTO subjects(school_id,name,code,department_id) VALUES(_school,n,nullif(trim(coalesce(_code,'')),''),_department) RETURNING id INTO i;
  ELSE
   UPDATE subjects SET name=n,code=nullif(trim(coalesce(_code,'')),''),department_id=_department WHERE id=_id AND school_id=_school RETURNING id INTO i;
-  IF i IS NULL THEN RAISE EXCEPTION 'المقرر غير موجود أو لا تملك صلاحية ت��ديله' USING errcode='42501'; END IF;
+  IF i IS NULL THEN RAISE EXCEPTION 'المقرر غير موجود أو لا تملك صلاحية تعديله' USING errcode='42501'; END IF;
  END IF;
  RETURN i;
 END $$;

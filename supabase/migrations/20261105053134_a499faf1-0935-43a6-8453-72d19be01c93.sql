@@ -169,7 +169,7 @@ begin
   select * into e from hr_employees where id=_emp;
   if _from is null or _to is null then raise exception 'حدد تاريخي البداية والنهاية'; end if;
   if _to < _from then raise exception 'تاريخ النهاية قبل البداية'; end if;
-  if extract(year from _from) <> extract(year from _to) then raise exception 'الإجازة تمتد إلى سنة أخرى؛ قدّم طلب��ا لكل سنة'; end if;
+  if extract(year from _from) <> extract(year from _to) then raise exception 'الإجازة تمتد إلى سنة أخرى؛ قدّم طلبًا لكل سنة'; end if;
   if not exists(select 1 from hr_leave_types t where t.id=_type and t.org_id=e.org_id and t.is_active) then raise exception 'نوع الإجازة غير متاح'; end if;
   p := _hr_lv_policy(_emp, _type, _from);
   if p.id is null then raise exception 'لا توجد سياسة سارية لهذا النوع في تاريخ البداية؛ تضبطها الموارد البشرية'; end if;
