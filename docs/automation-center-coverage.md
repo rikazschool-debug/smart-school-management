@@ -89,7 +89,7 @@
 | school_admin | الفعاليات — الرحلات المدرسية (`evt_trips`) | school | مرتبط | `evt.trip.upcoming` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | school_admin | البوابة والاستلام (`gate`) | school | بانتظار الربط | `gate.exit.requested` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
 | school_admin | رعاية الموهوبين (`gifted_care`) | school | مرتبط | `gifted.nomination` | أحداثه مسجلة أو مرشحة؛ الربط في المرحلة الرابعة |
-| school_admin | مجموعات المدرسة (`groups`) | school | مستثنى | — | محادثات جم��عية خاصة؛ لا أتمتة على محتواها |
+| school_admin | مجموعات المدرسة (`groups`) | school | مستثنى | — | محادثات جماعية خاصة؛ لا أتمتة على محتواها |
 | school_admin | زيارات أولياء الأمور (`guardian_visits`) | school | بانتظار الربط | `gv.visit.requested` | أحداثه مسجلة أو مرشحة؛ الربط في المر��لة الرابعة |
 | school_admin | الصحة المدرسية — الملف الصحي للطلاب (`health`) | school | مرتبط | `health.event.recorded` `health.awareness.upcoming` |  |
 | school_admin | الاجتماعات (`meetings`) | school | مستثنى | `adm.meeting.upcoming` | كل أحداثه مغطاة بوظائف قائمة؛ لا تكرار |
@@ -200,7 +200,7 @@
 | منح صلاحيات (`grant_permission`) | — | critical | نعم | forbidden | ممنوع: الصلاحيات للمالك فقط |
 | إرسال تذكير (`reminder`) | _notify (نافذة تكرار عبر dedupe الحدث) | low | لا | ready | يُستخدم مع الانتظار لتذكير متكرر |
 | تصعيد للمسؤول الأعلى (`escalate`) | _notify لمدير المدرسة أو مدير النظام | medium | لا | ready | بادئة «تصعيد» |
-| إنشاء مهمة متابعة (`create_followup_task`) | adm_tasks (المصدر الوحيد للتكليفات) + _adm_log + إشعار المكلّف | medium | لا | ready | مُسنِد التكليف = منشئ القاعدة؛ client_id يمنع التكرار |
+| إنشاء مهمة مت��بعة (`create_followup_task`) | adm_tasks (المصدر الوحيد للتكليفات) + _adm_log + إشعار المكلّف | medium | لا | ready | مُسنِد التكليف = منشئ القاعدة؛ client_id يمنع التكرار |
 | الانتظار لمدة محددة (`wait`) | au_jobs.next_at (طابور دائم) | low | لا | ready | 5 دقائق حتى 30 يومًا |
 | إعادة التحقق من شرط (`recheck`) | _au_eval على بيانات محدّثة | low | لا | ready | خطوة «إذا» مع فرعين |
 | إنهاء مسار التنفيذ (`stop`) | المحرك | low | لا | ready | ينهي المسار |

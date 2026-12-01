@@ -93,7 +93,7 @@ begin
       if l->>'kind' not in ('basic','allowance','benefit') then raise exception 'نوع بند التعويض غير صحيح'; end if;
       if nullif(btrim(coalesce(l->>'label','')),'') is null then raise exception 'اسم بند التعويض مطلوب'; end if;
       if l->>'period' not in ('monthly','annual','one_time') then raise exception 'دورية البند غير صحيحة'; end if;
-      if coalesce(l->>'amount','') !~ '^[0-9]+(\.[0-9]{1,2})?$' then raise exception 'المبلغ يجب أن يكون رقمًا موجبًا'; end if;
+      if coalesce(l->>'amount','') !~ '^[0-9]+(\.[0-9]{1,2})?$' then raise exception 'المبلغ يجب أن يكون رق��ًا موجبًا'; end if;
       if coalesce(l->>'currency','') !~ '^[A-Z]{3}$' then raise exception 'العملة مطلوبة (رمز من ثلاثة أحرف)'; end if;
       if l->>'kind'='basic' then basics := basics+1; end if;
     end loop;

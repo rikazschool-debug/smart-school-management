@@ -16,7 +16,7 @@ begin
     if f->>'type'='select' and (jsonb_typeof(f->'options') is distinct from 'array' or jsonb_array_length(f->'options')<2) then raise exception 'حقل الاختيار «%» يحتاج خيارين على الأقل', f->>'label'; end if;
     if f->>'type'='indicators' then
       if jsonb_typeof(f->'items') is distinct from 'array' or jsonb_array_length(f->'items')=0 then raise exception 'حقل المؤشرات «%» يحتاج بندًا واحدًا على الأقل', f->>'label'; end if;
-      if jsonb_typeof(f->'levels') is distinct from 'array' or jsonb_array_length(f->'levels')<2 then raise exception 'حقل المؤشرات «%» يحتاج مستويين وصفيين على الأقل', f->>'label'; end if;
+      if jsonb_typeof(f->'levels') is distinct from 'array' or jsonb_array_length(f->'levels')<2 then raise exception 'حقل المؤشرات «%» يحتاج مستويين و��فيين على الأقل', f->>'label'; end if;
       if exists(select 1 from jsonb_array_elements_text(f->'levels') l where btrim(l)='' or l in ('nl','na','لم يُلاحظ','لا ينطبق')) then raise exception '«لم يُلاحظ» و«لا ينطبق» متاحان تلقائيًا ولا يُكتبان مستوى'; end if;
       codes := '{}';
       for it in select * from jsonb_array_elements(f->'items') loop
@@ -137,7 +137,7 @@ begin
    {"title":"الاحتياج والدليل","fields":[
      {"key":"need_ref","label":"الاحتياج المرتبط","type":"text","required":true,"example":"توظيف التقويم أثناء التعلم في حصص الرياضيات"},
      {"key":"need_source","label":"مصدر الاحتياج","type":"select","required":true,"options":["زيارة صفية","تحليل نتائج","مراجعة أعمال","طلب المعلم","احتياج تخصصي معتمد"]},
-     {"key":"need_evidence","label":"الدليل على الاحتياج","type":"textarea","required":true,"help":"ما الذي يدل على الاحتياج؟ مثل ملاحظة متكررة في زيارتين، أو نتيجة مهارة في اختبار. غياب الشاهد ليس ضعفًا."}]},
+     {"key":"need_evidence","label":"الدليل على الاحتياج","type":"textarea","required":true,"help":"ما الذي يدل على الاحتياج؟ مثل ملاحظة متكررة في زيارتين، أو نتيجة مهارة في ��خت��ار. غياب الشاهد ليس ضعفًا."}]},
    {"title":"الأهداف","fields":[
      {"key":"goals","label":"الأهداف","type":"goals","required":true,"help":"لكل هدف مؤشر تحقق وخط أساس ومستهدف. إن لم يتوفر خط الأساس اكتب «غير متوفر — يُجمع في أول متابعة»."}]},
    {"title":"الأنشطة والدعم","fields":[

@@ -29,7 +29,7 @@ const owner = await signIn(oe, pw);
 const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة ب13 للمتصفح", _school_name: "فرع أ" })).data;
 const A = (await admin.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
 const z = await mk(org, ou.id, "hrdirector");
-const r2 = await owner.c.rpc("hr_employee_create_login", { _org: org, _uid: z.id, _base: "tpl:مدير إدارة الموا��د البشرية", _p: { full_name: "ز��اد مدير الموارد", national_id: String(nid + 10), phone: "05" + String(run + 2).slice(-8) } });
+const r2 = await owner.c.rpc("hr_employee_create_login", { _org: org, _uid: z.id, _base: "tpl:مدير إدارة الموارد البشرية", _p: { full_name: "ز��اد مدير الموارد", national_id: String(nid + 10), phone: "05" + String(run + 2).slice(-8) } });
 if (r2.error) throw r2.error;
 await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "موظف فرع أ", school_id: A, job_title: "معلم", hire_date: "2024-09-01" } });
 writeFileSync(F, JSON.stringify({ pw, asst: a.email, hrd: z.email, owner: oe, orgs: [org], schools: [A], users: [...tr.users] }, null, 1));

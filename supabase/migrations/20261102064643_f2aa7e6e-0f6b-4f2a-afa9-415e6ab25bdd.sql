@@ -383,7 +383,7 @@ begin
   update gradebooks set status=case when _accept then 'approved' else 'returned' end, return_reason=case when _accept then null else trim(_reason) end,
     approved_by=case when _accept then auth.uid() end, approved_at=case when _accept then now() end, updated_at=now() where id=_gb;
   perform public._gb_log(_gb, case when _accept then 'approved' else 'returned' end, jsonb_build_object('reason', nullif(trim(_reason),'')));
-  if not _accept then perform public._gb_notify_teacher(_gb, 'أعاد المدير سجل الدرجات', trim(_reason)); end if;
+  if not _accept then perform public._gb_notify_teacher(_gb, 'أعاد المد��ر سجل الدرجات', trim(_reason)); end if;
 end $$;
 -- publish snapshot for students (all, or one student on correction)
 create or replace function public._gb_snapshot(_gb uuid, _student uuid, _note text) returns int language plpgsql security definer set search_path=public as $$

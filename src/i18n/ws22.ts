@@ -716,7 +716,7 @@ const ar: Record<string, string> = {
   "ws22.pc.reports.28": "اختر الشخص لعرض كشف حركاته عبر كل عهده.",
   "ws22.pc.reports.29": "لا بيانات ضمن الفلاتر",
   "ws22.pc.reports.30": "· قبل الضريبة",
-  "ws22.pc.reports.31": "الداخل {in} · ا��خارج {out} · الصافي {net}",
+  "ws22.pc.reports.31": "الداخل {in} · الخارج {out} · الصافي {net}",
   "ws22.pc.reports.32": "المصروف {disbursed} · المعتمد {spent} · المعلّق {pending} · الرصيد {book}",
   "ws22.pc.requests.1": "تعزيز عهدة",
   "ws22.pc.requests.2": "تسوية عهدة",

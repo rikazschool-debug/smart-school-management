@@ -374,7 +374,7 @@ function EmpFields({ f, set, sensitive, withStatus, loginPhone, px, setPx, only,
       {on("job") && <>
         {withNo && F("employee_no", "الرقم الوظيفي", "text", { dir: "ltr", placeholder: t("hr.home.empNoPh") })}
         {F("job_title", "المسمى الوظيفي")}
-        {F("hire_date", only ? "تاريخ الالتحاق" : "تاريخ المباشرة", "date")}
+        {F("hire_date", only ? "تاريخ الالتحاق" : "تاريخ الم��اش��ة", "date")}
       </>}
       {on("contact") && <>
         {F("phone", loginPhone ? "رقم الجوال المعتمد للدخول" : "الجوال", "tel", { dir: "ltr", inputMode: "tel", placeholder: "05xxxxxxxx" })}

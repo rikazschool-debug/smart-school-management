@@ -46,7 +46,7 @@ export const FIELDS: Record<IKind, Field[]> = {
 const DIAC = /[\u064B-\u0652\u0640]/g;
 /** Arabic-insensitive comparison key: no diacritics/tatweel, unified alef/yaa/taa marbuta, single spaces, lower case. */
 export function norm(s: unknown): string {
-  return String(s ?? "").replace(DIAC, "").replace(/[أإ��]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[:：]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+  return String(s ?? "").replace(DIAC, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[:：]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
 }
 
 /** Arabic-Indic / Persian digits → Latin, so «٠١٢» and «012» are the same value. */

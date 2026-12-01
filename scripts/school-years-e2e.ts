@@ -32,7 +32,7 @@ try {
   const ys = async (s: string) => (await admin.from("academic_years").select("id,name,status,is_current").eq("school_id", s)).data!;
   const a = await ys(A), b = await ys(B);
   check("1 year created once for the group reaches every school", !y1.error && !y2.error && a.filter((y) => y.name.startsWith("QA-")).length === 2 && b.filter((y) => y.name.startsWith("QA-")).length === 2, [y1.error, y2.error]);
-  check("2 new years start «قيد التجهيز»", [...a, ...b].filter((y) => y.name.startsWith("QA-")).every((y) => y.status === "preparing" && !y.is_current));
+  check("2 new years start ��قي�� التجهيز»", [...a, ...b].filter((y) => y.name.startsWith("QA-")).every((y) => y.status === "preparing" && !y.is_current));
   const a26 = a.find((y) => y.name === "QA-2026")!.id, a27 = a.find((y) => y.name === "QA-2027")!.id;
   const pr = await p.c.rpc("school_year_approve", { _school: A, _year: a26 });
   check("3 principal cannot approve a year", !!pr.error);
