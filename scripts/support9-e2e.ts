@@ -29,7 +29,7 @@ const riyadh = (iso: string) => new Date(new Date(iso).getTime() + 3 * 3600e3).t
 const at = (local: string) => new Date(local.replace(" ", "T") + ":00+03:00").toISOString();
 try {
   const owner = await user("owner"), pr = await user("pr"), tch = await user("tch"), owner2 = await user("owner2");
-  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة ��عم 9", _school_name: "فرع أ" })).data; orgs.push(org);
+  const org = (await owner.c.rpc("create_organization", { _org_name: "مؤسسة دعم 9", _school_name: "فرع أ" })).data; orgs.push(org);
   const A = (await owner.c.from("schools").select("id").eq("org_id", org).single()).data!.id; tr.addSchool(A);
   const B = (await admin.from("schools").insert({ org_id: org, name: "فرع ب" }).select().single()).data!.id; tr.addSchool(B);
   const org2 = (await owner2.c.rpc("create_organization", { _org_name: "مؤسسة أخرى 9", _school_name: "فرع س" })).data; orgs.push(org2);

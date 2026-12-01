@@ -33,7 +33,7 @@ begin
     if exists (select 1 from unnest(fl) y where not y = any(cat)) then raise exception 'حقل غير معروف في %', r->>'label'; end if;
     okw := array(select f->>'k' from jsonb_array_elements(r->'fields') f where coalesce((f->>'c')::boolean, false) or coalesce((f->>'u')::boolean, false));
     wf := array(select distinct x2 from jsonb_array_elements_text(coalesce(e.value->'write_fields', '[]')) x2);
-    if exists (select 1 from unnest(wf) y where not y = any(okw)) then raise exception 'حقل كتاب�� غير مسموح في %', r->>'label'; end if;
+    if exists (select 1 from unnest(wf) y where not y = any(okw)) then raise exception 'حقل كتابة غير مسموح في %', r->>'label'; end if;
     rs := _api_ids(e.value->'school_ids');
     if rs is not null then
       if exists (select 1 from unnest(rs) i where not exists (select 1 from schools s where s.id = i and s.org_id = _org)) then raise exception 'مدرسة خارج المجموعة في %', r->>'label'; end if;

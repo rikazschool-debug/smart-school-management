@@ -364,7 +364,7 @@ export function CrudTable({
       const rows = all.map((r) => columns.map((c) => plain(c, r)));
       const meta = { title, school: document.querySelector("[data-school-name]")?.textContent ?? undefined, filters: [...(scope?.year ? [`العام الدراسي: ${scope.year.name}`] : []), ...filterText()] };
       if (kind === "xlsx") exportXlsx(meta, headers, rows); else if (kind === "pdf") await exportPdf(meta, headers, rows); else printReport(meta, headers, rows);
-      toast.success(`${tl("صُدّر")} ${all.length} ${tl("سجل")}`);
+      toast.success(`${tl("صُدّر")} ${all.length} ${tl("س��ل")}`);
     } catch (e) { toast.error(arabicError(e)); } finally { setExporting(false); }
   }
 

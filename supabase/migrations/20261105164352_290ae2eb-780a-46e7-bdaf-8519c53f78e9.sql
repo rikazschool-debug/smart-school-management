@@ -247,7 +247,7 @@ begin
     if current_setting('rikaz.hr_purge', true) = old.org_id::text then return old; end if;
     raise exception 'سجل التغطية محفوظ ولا يُحذف';
   end if;
-  if old.end_date is not null and old.closed_at is not null then raise exception 'التغطية المنتهية لا تُعدّل'; end if;
+  if old.end_date is not null and old.closed_at is not null then raise exception 'التغطية المنتهية لا تُع��ّل'; end if;
   return new;
 end $$;
 create trigger hr_inm_lock before update or delete on public.hr_in_members for each row execute function public._hr_in_member_lock();

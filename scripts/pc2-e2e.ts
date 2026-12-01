@@ -130,7 +130,7 @@ try {
   const rf = await file(dis.c, "custody", C);
   const retOver = await dis.c.rpc("pc_return_cash", { _custody: C, _amount: 600, _method: "cash", _file: rf, _doc_date: today, _note: null, _key: k() });
   const retSelf = await off.c.rpc("pc_return_cash", { _custody: C, _amount: 580, _method: "cash", _file: rf, _doc_date: today, _note: null, _key: k() });
-  const ret = await dis.c.rpc("pc_return_cash", { _custody: C, _amount: 580, _method: "cash", _file: rf, _doc_date: today, _note: "استلام الصندوق", _key: k() });
+  const ret = await dis.c.rpc("pc_return_cash", { _custody: C, _amount: 580, _method: "cash", _file: rf, _doc_date: today, _note: "استلا�� الصندوق", _key: k() });
   g = await get(apr.c, C);
   check("8 remainder returned to administration with proof (not by holder, not above available)", !ret.error && !!retOver.error && !!retSelf.error && Number(g.bal.book) === 0, [ret.error, retOver.error, retSelf.error, g.bal]);
   const unacked = g.moves.filter((m: any) => ["disburse", "topup", "carry_in"].includes(m.kind) && !m.ack_at);

@@ -21,7 +21,7 @@ async def main():
         tomorrow = (datetime.date.today() + datetime.timedelta(days=1)).isoformat()
         e = await login(br, "emp", 390, 844)
         await e.goto(B + "/app/my-employment"); await e.wait_for_timeout(3500)
-        check("1 employee sees own full address", await e.get_by_text("شارع التجربة").count() >= 1)
+        check("1 employee sees own full address", await e.get_by_text("��ارع التجربة").count() >= 1)
         await e.goto(B + "/app/my-employment?tab=permissions"); await e.wait_for_timeout(3000)
         await e.get_by_role("button", name="طلب استئذان").click()
         await e.get_by_label("التاريخ").fill(tomorrow); await e.get_by_label("من الساعة").fill("07:00"); await e.get_by_label("ساعة الوصول").fill("06:30")

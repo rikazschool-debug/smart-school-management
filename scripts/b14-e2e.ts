@@ -40,7 +40,7 @@ try {
   const pz = await pending(org, owner.id, String(nid0 + 1));
   const Z = (await owner.c.rpc("hr_employee_create_login", { _org: org, _uid: pz.id, _base: "counselor", _p: { full_name: "زياد التجريبي", school_id: A, national_id: String(nid0 + 1), phone: ph(1), hire_date: "2024-09-01" } })).data as string;
   const mk = async (n: string, s = A, c = owner.c, o = org) => (await c.rpc("hr_employee_save", { _org: o, _id: null, _p: { full_name: n, school_id: s, job_title: "معلم", hire_date: "2024-09-01" } })).data as string;
-  const M2 = await mk("عبدالرحمن السالم"), EA = await mk("موظف آخر"), X = await mk("موظف مؤسسة أخ��ى", S2, other.c, org2);
+  const M2 = await mk("عبدالرحمن السالم"), EA = await mk("موظف آخر"), X = await mk("موظف مؤسسة أخرى", S2, other.c, org2);
   check("test files created", !!Z && !!M2 && !!EA && !!X, [Z, M2, EA, X]);
   const save = (emp: string, p: Record<string, string>) => owner.c.rpc("hr_employee_profile_save", { _org: org, _emp: emp, _p: p, _mode: "set", _reason: "اختبار المسؤول" });
 

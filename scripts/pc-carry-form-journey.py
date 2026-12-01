@@ -73,7 +73,7 @@ async def main():
         await go(o,"/app/procurement?tab=expenses"); g2=await o.inner_text("main")
         chk("8 new invoices use version 2 with the new label","الإصدار 2" in g2 and "رقم أمر الصيانة *" in g2)
         await go(o,"/app/procurement?tab=invoices"); await o.get_by_text("مكتبة الرياض").first.click(); await o.wait_for_timeout(2500); t0=await o.inner_text("main")
-        chk("9 invoice made before any form keeps no form version","نموذج الإصدار" not in t0)
+        chk("9 invoice made before any form keeps no form version","نموذج الإصد��ر" not in t0)
         print("errors",ow.errs[:3],a.errs[:3]); await b.close()
     print(sum(1 for _,k in res if k),"/",len(res))
 asyncio.run(main())

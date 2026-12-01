@@ -53,7 +53,7 @@ function sheet(grade: string, fasl: string, people: [string, string, string][]) 
   const aoa: any[][] = []; aoa[1] = [null, null, "المملكة العربية السعودية"]; aoa[6] = [null, null, null, grade, null, ":", null, "الصف"];
   aoa[14] = [null, null, fasl, null, null, ":", null, "الفصل"]; aoa[21] = [null, null, null, "كشف بيانات الطلاب"];
   aoa[24] = ["ملاحظات", "بيانات القيد", "تاريخ الميلاد", "بيانات الهوية", null, "اسم الطالب", "م"];
-  aoa[25] = [null, "حالة القيد", "Date of birth", "رقمها", "نوع��ا", "Student's Name", null];
+  aoa[25] = [null, "حالة القيد", "Date of birth", "رقمها", "نوعها", "Student's Name", null];
   people.forEach(([n, i, d], k) => { aoa.push(["", "مستجد", d, i, "رقم الهوية", n, k + 1]); aoa.push(["", "", d, "", "", "TEST NAME", ""]); });
   aoa.push([]); aoa.push(["طُبع آليًا"]);
   return XLSX.utils.aoa_to_sheet(aoa.map((r) => r ?? []));

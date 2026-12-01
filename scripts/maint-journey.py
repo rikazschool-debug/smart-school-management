@@ -72,7 +72,7 @@ async def main(kind,path):
     await openreq(m,path); await m.get_by_placeholder("الأعمال المنفذة أو العوائق").fill("أضيفت الصورة واكتمل"); await m.get_by_role("button",name=("تسليم الباص للمدرسة" if kind=="bus" else "إنهاء وإرسال للمتابعة")).click(); await m.wait_for_timeout(2000)
     await openreq(f2,path); await f2.get_by_role("button",name="تأكيد: تمت الصيانة").click(); await f2.wait_for_timeout(2000)
     st=await status(f2); await f2.screenshot(path=f"/tmp/browser/{kind}2.png")
-    ok(f"{kind}: approved and closed", "مغلق" in st or "أُغلق" in st)
+    ok(f"{kind}: approved and closed", "مغ��ق" in st or "أُغلق" in st)
     if kind=="bus":
         ct,m=await login(b,"مسؤول حركة النقل"); await m.goto(B+path); await m.wait_for_timeout(2000)
         for t in ["الباصات وحالة التشغيل"]:
