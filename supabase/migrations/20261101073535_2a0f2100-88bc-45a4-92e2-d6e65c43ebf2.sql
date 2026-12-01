@@ -206,7 +206,7 @@ end $$;
 create or replace function public.remove_group_member(_conv uuid, _user uuid) returns void language plpgsql security definer set search_path=public as $$
 declare c record; m record; begin
   select * into c from conversations where id=_conv for update;
-  if c is null or c.kind<>'group' or not _can_create_group(c.org_id, c.school_id) then raise exception 'إدارة أعضاء المجموعة لمالك المؤسسة أو ��دير المدرسة فقط'; end if;
+  if c is null or c.kind<>'group' or not _can_create_group(c.org_id, c.school_id) then raise exception 'إدارة أعضاء المجموعة لمالك المؤسسة أو مدير المدرسة فقط'; end if;
   if c.group_type in ('section','course') then raise exception 'عضوية مجموعة المادة تلقائية'; end if;
   select * into m from conversation_members where conversation_id=_conv and user_id=_user and left_at is null;
   if m is null then return; end if;

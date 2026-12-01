@@ -341,7 +341,7 @@ create or replace function private.sv4_teacher_list(_org uuid) returns jsonb lan
 create or replace function private.sv4_teacher_profile(_teacher uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare t teachers; work boolean; tu uuid; begin select * into t from teachers where id=_teacher;
  if t.id is null then raise exception 'المعلم غير متاح'; end if; work:=private._sv4_work(t.school_id,t.id);
- if not (work or (private._sv_is_teacher(t.id) and private._sv3_enabled(t.school_id))) then raise exception 'الملف الإشر��في خارج نطاقك'; end if; tu:=t.user_id;
+ if not (work or (private._sv_is_teacher(t.id) and private._sv3_enabled(t.school_id))) then raise exception 'الملف الإشرافي خارج نطاقك'; end if; tu:=t.user_id;
  return jsonb_build_object('id',t.id,'name',coalesce(t.display_name,t.full_name),'school_id',t.school_id,'school',(select name from schools where id=t.school_id),'specialization',t.specialization,'department',(select name from departments where id=t.department_id),'internal_visible',work,
   'courses',coalesce((select jsonb_agg(jsonb_build_object('id',c.id,'name',sb.name||' — '||g.name||' / '||se.name)) from teacher_assignments ta join courses c on c.id=ta.course_id join subjects sb on sb.id=c.subject_id join sections se on se.id=c.section_id join grades g on g.id=se.grade_id where ta.teacher_id=t.id and ta.status='approved' and assignment_live(ta.start_date,ta.end_date)),'[]'),
   'visits',coalesce((select jsonb_agg(jsonb_build_object('id',v.id,'kind',v.kind,'starts_at',v.starts_at,'state',v.state,'purpose',v.purpose) order by v.starts_at desc) from sv_scheduled_visits v where v.teacher_id=t.id and private._sv3_visit_read(v)),'[]'),

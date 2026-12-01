@@ -95,7 +95,7 @@ begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   perform pg_advisory_xact_lock(hashtext('hr_nid:'||coalesce(n,'')));
   pl := _hr_login_plan_one(_org, _p->>'national_id', _p->>'phone');
-  if pl->>'action' <> 'link' or (pl->>'user_id')::uuid <> _uid then raise exception 'تغيّر وضع الحساب؛ ��عد المعاينة'; end if;
+  if pl->>'action' <> 'link' or (pl->>'user_id')::uuid <> _uid then raise exception 'تغيّر وضع الحساب؛ أعد المعاينة'; end if;
   rid := hr_employee_save(_org, null, (_p - 'teacher_id' - 'user_id') || jsonb_build_object('user_id', _uid, 'national_id', n)
           || case when pl->>'teacher_id' is not null then jsonb_build_object('teacher_id', pl->>'teacher_id') else '{}'::jsonb end, _reason);
   insert into access_audit(org_id, school_id, actor, action, target_user, after, reason)

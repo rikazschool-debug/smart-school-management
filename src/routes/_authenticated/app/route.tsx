@@ -67,7 +67,7 @@ const NAV: Record<NavKey, { to: string; label: string; icon: typeof Home; tab?: 
   platform: { to: "/app/platform", label: "المجموعات والصلاحيات", icon: ShieldCheck },
   signup_requests: { to: "/app/signup-requests", label: "طلبات التسجيل", icon: Inbox },
   platform_notices: { to: "/app/platform-notices", label: "إشعارات المنصة", icon: Send },
-  platform_subs: { to: "/app/platform-subs", label: "الاشتراكات والصلاحيات", icon: ShieldCheck },
+  platform_subs: { to: "/app/platform-subs", label: "الاشتراكات والصلاح��ات", icon: ShieldCheck },
   schools: { to: "/app/schools", label: "المدارس والفروع", icon: Building2 },
   members: { to: "/app/members", label: "المستخدمون والأدوار", icon: UserCog },
   academic: { to: "/app/academic", label: "الهيكل الأكاديمي", icon: Network },
@@ -134,7 +134,7 @@ for (const e of Object.values(NAV)) { const raw = e.label; Object.defineProperty
 const PC_SUB = [["summary", "الملخص"], ["needs", "طلبات الاحتياج"], ["custodies", "العهد"], ["expenses", "تسجيل المشتريات"], ["invoices", "الفواتير المسجلة"], ["requests", "الطلبات"], ["reports", "التقارير"], ["archive", "الأرشيف"], ["settings", "الإعدادات"]] as const;
 
 /** Admissions sub-sections; "settings" (website connection) only for org-level/settings holders — the page and RPCs re-check. */
-const AD_SUB = [["apps", "طلبات القبول"], ["family_requests", "طلبات ولي الأمر"], ["settings", "ال��عدادات والربط (WordPress)"]] as const;
+const AD_SUB = [["apps", "طلبات القبول"], ["family_requests", "طلبات ولي الأمر"], ["settings", "الإعدادات والربط (WordPress)"]] as const;
 
 /** Evaluation sub-sections (owner/principal/granted platform); class visits is its own page. "forms" needs owner or evaluation.forms — the page and RPCs re-check. */
 /** Events sub-sections (the page shows only tabs the server allows). */

@@ -332,7 +332,7 @@ declare i evt_items; eff jsonb; f evt_forms; begin
   if i.rev <> _rev then raise exception 'تغيّرت الفعالية من شخص آخر؛ حدّث الصفحة'; end if;
   if i.status in ('cancelled','archived','completed') then raise exception 'لا يمكن تحديث نموذج عنصر منتهٍ'; end if;
   if _which='apply' then
-    if i.kind <> 'course' then raise exception 'غير متاح'; end if;
+    if i.kind <> 'course' then raise exception 'غير م��اح'; end if;
     eff := _evt_tpl_eff(i.school_id, 'apply');
     select * into f from evt_forms where item_id=_item for update;
     if f.id is null then insert into evt_forms(item_id, draft, draft_rev, version, updated_by) values (_item, '[]', 0, 0, auth.uid()) returning * into f; end if;

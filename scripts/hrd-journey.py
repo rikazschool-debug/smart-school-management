@@ -29,7 +29,7 @@ async def main():
         await r.goto(B + "/app/hr/documents"); await r.wait_for_timeout(3500)
         await r.get_by_role("button", name="عرض التفاصيل").first.click(); await r.wait_for_timeout(2500)
         await r.get_by_role("button", name="رفض").click(); await r.wait_for_timeout(500)
-        await r.get_by_label("سبب الرفض (يظهر للموظف)").fill("الصورة غير واضحة"); await r.locator("[role=alertdialog],[role=dialog]").get_by_role("button", name="رفض", exact=True).click(); await r.wait_for_timeout(3000)
+        await r.get_by_label("سبب الرفض (يظهر للم��ظف)").fill("الصورة غير واضحة"); await r.locator("[role=alertdialog],[role=dialog]").get_by_role("button", name="رفض", exact=True).click(); await r.wait_for_timeout(3000)
         await r.screenshot(path=SH + "3_rejected.png")
         check("5 reviewer rejects with reason", await r.get_by_text("سبب الرفض: الصورة غير واضحة").count() >= 1)
         await e.reload(); await e.wait_for_timeout(3500)

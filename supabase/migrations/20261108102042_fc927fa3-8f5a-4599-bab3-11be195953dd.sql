@@ -180,7 +180,7 @@ end $$;
 create or replace function public.evt_file_remove(_file uuid) returns void language plpgsql security definer set search_path to 'public' as $$
 declare f files; begin
   select * into f from files where id = _file and source_type = 'evt_item';
-  if f.id is null or not _evt_ok(f.source_id, 'edit') then raise exception 'ليست لديك صلاحية حذف هذا المرفق' using errcode='42501'; end if;
+  if f.id is null or not _evt_ok(f.source_id, 'edit') then raise exception 'ليست لديك صلاحية حذف هذا ا��مرفق' using errcode='42501'; end if;
   update files set source_type = 'cleanup_due' where id = f.id;
   perform _evt_log(f.source_id, null, 'file_remove', jsonb_build_object('name', f.name));
 end $$;

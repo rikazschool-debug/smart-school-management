@@ -190,7 +190,7 @@ begin
                where lk='employees' and e.org_id=_org and e.status <> 'archived' and (e.full_name ilike pat or e.display_name ilike pat)
                  and exists(select 1 from hr_assignments a where a.employee_id=e.id and a.school_id = any(sc)) limit 200)
     union all (select t.id::text, t.name, null from hr_leave_types t where lk='leave_types' and t.org_id=_org and t.is_active)
-    union all (select c.id::text, c.name, case c.kind when 'bus' then 'المركبات' else '��لمباني' end from mt_categories c where lk='mt_categories' and c.org_id=_org and c.active)
+    union all (select c.id::text, c.name, case c.kind when 'bus' then 'المركبات' else 'المباني' end from mt_categories c where lk='mt_categories' and c.org_id=_org and c.active)
     union all (select b.id::text, coalesce(b.code||' — ','')||coalesce(b.plate,''), sch.name from mt_buses b left join schools sch on sch.id=b.school_id
                where lk='buses' and b.org_id=_org and (b.school_id is null or b.school_id = any(sc)))
     union all (select i.id::text, i.title, coalesce(sch.name,'الإدارة المركزية') from evt_items i left join schools sch on sch.id=i.school_id

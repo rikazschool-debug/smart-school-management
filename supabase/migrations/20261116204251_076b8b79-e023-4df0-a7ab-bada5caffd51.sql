@@ -543,7 +543,7 @@ begin
   if length(btrim(coalesce(_reason,'')))<3 then raise exception 'سبب التسليم مطلوب'; end if;
   if not (exists(select 1 from memberships where user_id=_to and school_id=r.school_id and role='principal' and is_active)
        or exists(select 1 from sv_assignments a where a.supervisor_id=_to and a.school_id=r.school_id and a.cancelled_at is null and a.starts_at<=now() and a.ends_at>now()
-                 and (r.teacher_id is null or r.teacher_id = any(a.teacher_ids)))) then raise exception 'المستلم ليس مديرًا ولا مشرفًا مسندًا إليه هذا المعل�� الآن'; end if;
+                 and (r.teacher_id is null or r.teacher_id = any(a.teacher_ids)))) then raise exception 'المستلم ليس مديرًا ولا مشرفًا مسندًا إليه هذا المعلم الآن'; end if;
   update sv_records set handled_by=_to, rev=rev+1, updated_at=now() where id=_id;
   perform private._sv_ev(r.org_id, r.school_id, 'record', r.id, 'handover', jsonb_build_object('to', _to, 'reason', _reason));
   perform _notify(_to, r.school_id, 'supervision', 'سُلّم إليك سجل إشرافي للمتابعة', r.form_snapshot->>'title', '/app/supervision?tab=records&id='||r.id, 'sv-ho-'||r.id||'-'||_to);
@@ -551,7 +551,7 @@ end $$;
 
 create or replace function public.sv_rec_list(_org uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 begin
-  if auth.uid() is null then raise exception 'غير مصرح'; end if;
+  if auth.uid() is null then raise exception 'غ��ر مصرح'; end if;
   return coalesce((select jsonb_agg(private._sv_rec_json(r) - 'data' order by r.updated_at desc) from sv_records r where r.org_id=_org and private._sv_can_read(r)),'[]');
 end $$;
 

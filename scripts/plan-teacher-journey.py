@@ -25,7 +25,7 @@ async def main():
         await d.get_by_role("button", name="بدء التنفيذ").click(); await d.get_by_role("button", name="إرسال للمراجعة").wait_for(timeout=20000)
         check("supervisor pages have no errors", not o.errs, o.errs)
         t1 = await login(br, "t1"); await t1.get_by_role("tab", name="خطط المعلمين").click()
-        await t1.get_by_text("خطة تحسين الأداء المهن��").first.click(); d = t1.get_by_role("dialog"); await d.get_by_role("tab", name="ملاحظات المعلم").first.click()
+        await t1.get_by_text("خطة تحسين الأداء المهني").first.click(); d = t1.get_by_role("dialog"); await d.get_by_role("tab", name="ملاحظات المعلم").first.click()
         await d.get_by_label("ملاحظة المعلم").fill("نفذت الورشة وأحتاج نموذج درس"); await d.get_by_role("button", name="إضافة ملاحظتي").click()
         await d.get_by_text("نفذت الورشة وأحتاج نموذج درس").wait_for(timeout=20000); check("teacher adds own note to the plan", True); await t1.screenshot(path=SH + "teacher_self_note.png")
         check("teacher cannot edit the plan", await d.get_by_role("button", name="تعديل").count() == 0 and await d.get_by_role("button", name="إرسال للمراجعة").count() == 0)
