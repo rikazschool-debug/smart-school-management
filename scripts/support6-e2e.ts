@@ -69,7 +69,7 @@ const tRead = await t1.rpc("support_get", { _ticket: o2.data });
 check("19 department member does NOT gain access by routing alone", !!tRead.error);
 
 // refusals
-const outDept = await owner.rpc("support_open", { _school: S1, _title: "خارج القسم", _body: "مسؤول من خارج القسم", _dept: EMPTY, _assignee: id.t1, _client_key: crypto.randomUUID() });
+const outDept = await owner.rpc("support_open", { _school: S1, _title: "خارج ��لق��م", _body: "مسؤول من خارج القسم", _dept: EMPTY, _assignee: id.t1, _client_key: crypto.randomUUID() });
 check("20 assignee outside the chosen department refused", !!outDept.error);
 const outBr = await owner.rpc("support_open", { _school: S1, _title: "خارج الفرع", _body: "مسؤول من فرع آخر", _assignee: id.t2, _client_key: crypto.randomUUID() });
 check("21 assignee from another branch refused (direct request)", !!outBr.error);

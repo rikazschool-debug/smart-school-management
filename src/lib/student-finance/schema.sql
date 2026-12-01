@@ -137,7 +137,7 @@ create function public.sf_setup_save(_school uuid,_kind text,_p jsonb) returns u
    values(_school,(_p->>'year_id')::uuid,_p->>'kind',nullif(_p->>'grade_id','')::uuid,coalesce(_p->>'transport_type',''),(_p->>'term1')::numeric,(_p->>'term2')::numeric,coalesce(_p->>'status','draft'),_p->>'notes') returning id into v;
   else update sf_prices set term1=(_p->>'term1')::numeric,term2=(_p->>'term2')::numeric,status=_p->>'status',notes=_p->>'notes' where id=v; end if;
  elsif _kind='discount' then
-  if v is not null then select to_jsonb(d) into old from sf_discounts d where id=v and org_id=o for update; if old is null then raise exception 'غير مصرح' using errcode='42501'; end if; end if;
+  if v is not null then select to_jsonb(d) into old from sf_discounts d where id=v and org_id=o for update; if old is null then raise exception 'غي�� مصرح' using errcode='42501'; end if; end if;
   if v is null then v:=gen_random_uuid(); end if;
   insert into sf_discounts(id,org_id,year_key,name,description,value_type,value,starts,ends,kind,terms,school_ids,stage_ids,grade_ids,automatic,stackable,priority,cap,fixed_scope,sibling_min,sibling_mode,sibling_tiers,active,notes)
    values(v,o,_p->>'year_key',_p->>'name',_p->>'description',_p->>'value_type',(_p->>'value')::numeric,(_p->>'starts')::date,(_p->>'ends')::date,_p->>'kind',

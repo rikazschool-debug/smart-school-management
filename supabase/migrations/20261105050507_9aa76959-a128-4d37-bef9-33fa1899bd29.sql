@@ -302,7 +302,7 @@ begin
   if auth.uid() is null then raise exception 'يلزم تسجيل الدخول'; end if;
   if _decision not in ('approve','return','reject') then raise exception 'قرار غير صحيح'; end if;
   select * into l from hr_letters where id=_id for update;
-  if not found or not _hr_l_ok(l.employee_id,'review') then raise exception 'غير موجو�� أو غير مصرح'; end if;
+  if not found or not _hr_l_ok(l.employee_id,'review') then raise exception 'غير موجود أو غير مصرح'; end if;
   select * into e from hr_employees where id=l.employee_id; select * into t from hr_letter_templates where id=l.template_id;
   if e.user_id = auth.uid() then raise exception 'لا يراجع الموظف طلب خطابه'; end if;
   if l.requested_by = auth.uid() then raise exception 'لا يراجع مقدم الطلب طلبه؛ يلزم مراجع آخر'; end if;

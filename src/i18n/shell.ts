@@ -9,7 +9,7 @@ export const shellEn: Dict = {
   // nav labels
   "لوحة التحكم المركزية": "Central dashboard", "المجتمع المهني والمكتبة": "Professional community & library", "طلبات ولي الأمر": "Guardian requests", "المجموعات والصلاحيات": "Groups & permissions",
   "طلبات التسجيل": "Sign-up requests", "إشعارات المنصة": "Platform notices", "الاشتراكات والصلاحيات": "Subscriptions & permissions", "المدارس والفروع": "Schools & branches",
-  "المستخدمون والأدوار": "Users & roles", "الهيكل الأكاديمي": "Academic structure", "الكادر التعليمي": "Teaching staff", "المقررات الدراسية وإسنادها": "Courses & assignments",
+  "المستخدمون والأدوار": "Users & roles", "الهيكل الأكاديمي": "Academic structure", "الكادر التعليمي": "Teaching staff", "ا��مقررات الدراسية وإسنادها": "Courses & assignments",
   "الطلاب": "Students", "أولياء الأمور": "Guardians", "الوسوم": "Tags", "ضبط المحادثات": "Chat settings", "الفصول الرقمية": "Digital classrooms", "الحصص الافتراضية": "Virtual classes",
   "مذكرة الواجبات": "Homework", "الاختبارات": "Tests", "التوجيه الطلابي": "Student guidance", "رعاية الموهوبين": "Gifted care", "الخطط العلاجية": "Remedial plans",
   "الإشراف التربوي": "Educational supervision", "أرشيف الدرجات الفصلية": "Term grades archive", "النتائج": "Results", "الجدول المدرسي": "School timetable", "المواظبة والاستئذان": "Attendance & permissions",
@@ -122,7 +122,7 @@ export const shellEn: Dict = {
   "يظهر أول 50 من": "Showing the first 50 of", "ضيّق البحث أو الفلاتر": "narrow the search or filters", "اكتب أحرفًا أكثر لتضييق النتائج": "type more letters to narrow the results", "المختار": "Selected",
   "غير مفعّل لمؤسستك": "Not enabled for your organization", "هذا القسم معلّق من مالك المنصة. بياناته محفوظة، ويعود الوصول عند إعادة تفعيله.": "This section is suspended by the platform owner. Its data is kept and access returns when it is re-enabled.",
   "تحت الإنشاء": "under construction", "لم تُنفّذ وظائف هذا القسم بعد، ولا تُعرض فيه بيانات.": "This section's features are not built yet and no data is shown.",
-  "تعذر فتح الملف أو ليست لديك صلاحية": "Could not open the file or you lack permission", "ك.ب": "KB", "ح��ف": "Delete", "إرفاق ملف": "Attach a file", "أُلغي الرفع": "Upload cancelled",
+  "تعذر فتح الملف أو ليست لديك صلاحية": "Could not open the file or you lack permission", "ك.ب": "KB", "حذف": "Delete", "إرفاق ملف": "Attach a file", "أُلغي الرفع": "Upload cancelled",
   "فشل رفع الملف؛ أعد المحاولة": "File upload failed; try again", "اكتمل رفع الملف": "File uploaded", "جارٍ رفع": "Uploading", "الرفع وحده لا يعني التسليم": "uploading alone does not mean submitting", "إلغاء الرفع": "Cancel upload",
   // crud / lists / pickers
   "— اختر —": "— Select —", "حقل": "Field", "مطلوب": "is required", "مطلوبة": "are required", "جارٍ الحفظ…": "Saving…", "حفظ": "Save", "تم الحفظ": "Saved", "تم الحذف": "Deleted",

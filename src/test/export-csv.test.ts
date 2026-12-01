@@ -6,7 +6,7 @@ describe("homework CSV export", () => {
     expect(toCsv([{ "الطالب": "خالد" }]).charCodeAt(0)).toBe(0xfeff);
   });
   it("puts student and homework columns first", () => {
-    const head = toCsv([{ "الحالة": "submitted", "الدرجة": 8, "الطالب": "خالد", "الواجب": "واجب" }]).slice(1).split("\r\n")[0];
+    const head = toCsv([{ "الحالة": "submitted", "الدرجة": 8, "ا��طالب": "خالد", "الواجب": "واجب" }]).slice(1).split("\r\n")[0];
     expect(head).toBe("الطالب,الواجب,الحالة,الدرجة");
   });
   it("translates status values to Arabic", () => {

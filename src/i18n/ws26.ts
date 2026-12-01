@@ -939,7 +939,7 @@ const ar: Dict = {
   "ws26.health_health_file.921": " · مواليد {p0}",
   "ws26.health_health_file.922": "الأدوية",
   "ws26.health_health_file.923": "تنبيه صحي:",
-  "ws26.health_health_file.924": "ما تدخله هنا يصل مباشرة إلى التوجيه الصحي في المدرسة. تستطيع تعديل أو حذف ما أضفته أنت فقط.",
+  "ws26.health_health_file.924": "ما ��دخله هنا يصل مباشرة إلى التوجيه الصحي في المدرسة. تستطيع تعديل أو حذف ما أضفته أنت فقط.",
   "ws26.health_health_file.925": "الطول (سم)",
   "ws26.health_health_file.926": "الوزن (كجم)",
   "ws26.health_health_file.927": "اسم جهة الطوارئ",

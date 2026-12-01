@@ -129,7 +129,7 @@ async function main() {
   const log = await owner.c.rpc("class_group_log", { _conv: gA });
   ok("29 log records actor and reason", (log.data ?? []).some((x: any) => x.action === "class_member_remove" && x.details?.reason === "طلب ولي الأمر"));
   // new subject reuses section group
-  await ins("courses", { year_id: year.id, subject_id: (await ins("subjects", { name: "لغتي" })).id, section_id: A.id, weekly_periods: 1 });
+  await ins("courses", { year_id: year.id, subject_id: (await ins("subjects", { name: "لغت��" })).id, section_id: A.id, weekly_periods: 1 });
   ok("30 new subject keeps two groups", ((await admin.from("conversations").select("id").eq("school_id", S).eq("group_type", "class")).data ?? []).length === 2);
   // empty group → filled automatically once relation + eligible account exist
   const stc = await user("stc", "طالب لاحق");

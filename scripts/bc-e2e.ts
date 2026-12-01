@@ -125,7 +125,7 @@ try {
   const dF = (await owner.c.rpc("bc_save", { _org: org, _id: null, _p: { title: "تعميم بمرفق", body: "مرفق التقويم", target: T1 }, _client: crypto.randomUUID() })).data as any;
   check("bad type rejected", has(await owner.c.rpc("bc_add_file", { _id: dF.id, _name: "x.exe", _mime: "application/x-msdownload", _size: 10 }), "نوع الملف"));
   check("oversize rejected", has(await owner.c.rpc("bc_add_file", { _id: dF.id, _name: "big.pdf", _mime: "application/pdf", _size: 999999999 }), "حجم الملف"));
-  check("non-editor cannot attach", has(await x.c.rpc("bc_add_file", { _id: dF.id, _name: "a.pdf", _mime: "application/pdf", _size: 10 }), "غير مصرح"));
+  check("non-editor cannot attach", has(await x.c.rpc("bc_add_file", { _id: dF.id, _name: "a.pdf", _mime: "application/pdf", _size: 10 }), "غير م��رح"));
   const fr = (await owner.c.rpc("bc_add_file", { _id: dF.id, _name: "تقويم.pdf", _mime: "application/pdf", _size: 9 })).data as any[];
   const fpath = fr[0].storage_path;
   const pF = (await owner.c.rpc("bc_preview", { _org: org, _t: T1 })).data as any;

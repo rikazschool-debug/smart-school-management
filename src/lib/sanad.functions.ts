@@ -49,7 +49,7 @@ export const askSanad = createServerFn({ method: "POST" })
       const cols = A(x["collections"]).map(R).filter((c) => c["status"] !== "reversed");
       const last = cols.slice().sort((a, b) => String(b["paid_at"]).localeCompare(String(a["paid_at"])))[0];
       const sum = (l: ReturnType<typeof ob>[], k: "net" | "paid" | "remaining" | "discount") => l.reduce((a, o) => a + N(o[k]), 0);
-      const prevDue = prev.filter((p) => p.direction.startsWith("رصيد مدي��")).reduce((a, p) => a + N(p.remaining), 0);
+      const prevDue = prev.filter((p) => p.direction.startsWith("رصيد مدين")).reduce((a, p) => a + N(p.remaining), 0);
       const credit = [...fees, ...prev].reduce((a, o) => a + N(o.credit), 0);
       return { name: st["name"], school: st["school"], academic_year: x["year_key"] ?? "كل الأعوام", placement: place ?? (st["placed"] ? undefined : "غير مسكّن حاليًا"),
         fees, discounts: A(x["discounts"]).map(R).filter((d) => d["active"] !== false).map((d) => ({ name: d["name"], sibling_discount: R(d["snapshot"])["sibling_min"] != null, fee: KIND[String(d["kind"])], term: d["term"], amount: N(d["amount"]) })),
