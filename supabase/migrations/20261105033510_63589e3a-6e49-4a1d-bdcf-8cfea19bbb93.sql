@@ -112,7 +112,7 @@ declare t hr_contract_templates; e hr_employees; b text; sname text;
 begin
   if nullif(_d->>'template_id','') is null then return _d - 'body' - 'template_version'; end if;
   select * into t from hr_contract_templates where id=(_d->>'template_id')::uuid and org_id=_c.org_id and is_active;
-  if not found then raise exception 'القالب غير متاح'; end if;
+  if not found then raise exception 'القالب غ��ر متاح'; end if;
   select * into e from hr_employees where id=_c.employee_id;
   select name into sname from schools where id=_c.school_id;
   b := t.body;
@@ -216,7 +216,7 @@ begin
     if e.user_id = auth.uid() then raise exception 'لا ينشئ الموظف عقده بنفسه'; end if;
     if e.status = 'ended' then raise exception 'خدمة الموظف منتهية'; end if;
     if sch is null or school_org(sch) is distinct from _org then raise exception 'اختر مكان العمل'; end if;
-    if not (_hrs_org(_org,'hr_contracts','draft') or _hrs_school(sch,'hr_contracts','draft')) then raise exception 'غير مصرح بإنشاء عقد في هذه ا��مدرسة'; end if;
+    if not (_hrs_org(_org,'hr_contracts','draft') or _hrs_school(sch,'hr_contracts','draft')) then raise exception 'غير مصرح بإنشاء عقد في هذه المدرسة'; end if;
     ce := _hrs_org(_org,'hr_contracts','comp_edit') or _hrs_school(sch,'hr_contracts','comp_edit');
     d := _hr_c_data(_p, '{}'::jsonb, ce);
     if nullif(d->>'assignment_id','') is not null and not exists(select 1 from hr_assignments where id=(d->>'assignment_id')::uuid and employee_id=e.id and school_id=sch) then

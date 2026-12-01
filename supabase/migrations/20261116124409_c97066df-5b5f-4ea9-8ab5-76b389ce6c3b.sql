@@ -201,7 +201,7 @@ DECLARE r edu_records; sid uuid:=nullif(_p->>'session_id','')::uuid; dt text:=co
   ELSE RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
   IF dt NOT IN ('report','observation','work_sample','correspondence','other') THEN RAISE EXCEPTION 'نوع المستند غير صالح'; END IF;
   IF sid IS NOT NULL AND NOT EXISTS(SELECT 1 FROM edu_sessions s WHERE s.id=sid AND s.record_id=_id) THEN RAISE EXCEPTION 'جلسة غير صالحة'; END IF;
-  IF length(trim(coalesce(_p->>'title',''))) NOT BETWEEN 2 AND 200 OR length(coalesce(_p->>'note',''))>2000 THEN RAISE EXCEPTION 'اكتب عنوان��ا للمرفق'; END IF;
+  IF length(trim(coalesce(_p->>'title',''))) NOT BETWEEN 2 AND 200 OR length(coalesce(_p->>'note',''))>2000 THEN RAISE EXCEPTION 'اكتب عنوانًا للمرفق'; END IF;
   IF jsonb_typeof(_p->'files')<>'array' OR jsonb_array_length(_p->'files') NOT BETWEEN 1 AND 20 THEN RAISE EXCEPTION 'أضف صفحة واحدة على الأقل (حتى 20)'; END IF;
   SELECT coalesce((SELECT max_bytes FROM file_policies WHERE school_id=r.school_id),10485760) INTO maxb;
   FOR x IN SELECT value FROM jsonb_array_elements(_p->'files') LOOP

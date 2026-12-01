@@ -282,7 +282,7 @@ begin
     end if;
     for a in select * from hr_advances where employee_id=e.id and status='approved' and start_month <= ms order by requested_at loop
       if a.payment_status <> 'paid' then
-        notes := notes || jsonb_build_array('سلفة بمبلغ '||a.amount||' بانتظار تأكيد الصرف — لا يُستقطع قسطها');
+        notes := notes || jsonb_build_array('سلفة بمبلغ '||a.amount||' بانتظار تأكيد ا��صر�� — لا يُستقطع قسطها');
         continue;
       end if;
       due := least(a.installment_amount, _hr_adv_left(a.id));

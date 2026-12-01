@@ -38,7 +38,7 @@ try {
   const mk = async (y: string, g: string, name: string, cap: number) => { const r = await owner.c.from("sections").insert({ school_id: A, year_id: y, term_id: await term(y), grade_id: g, name, capacity: cap }).select("id").single(); if (r.error) throw r.error; return r.data.id as string; };
   const s1 = await mk(Y1, g1, "أ", 30), s1b = await mk(Y1, g2, "أ", 30), n2 = await mk(Y2, g2, "ب", 1), n1 = await mk(Y2, g1, "ب", 30);
   const stu = async (n: string, sec: string) => { const r = await admin.from("students").insert({ school_id: A, full_name: n, national_id: String(Math.floor(1e9 + Math.random() * 8e9)), status: "active" }).select("id").single(); if (r.error) throw r.error; const e = await admin.from("enrollments").insert({ school_id: A, student_id: r.data.id, section_id: sec, year_id: Y1, status: "active", start_date: "2026-08-10" }).select("id").single(); if (e.error) throw e.error; return { id: r.data.id as string, enr: e.data.id as string }; };
-  const up = await stu("مرقى", s1), rep = await stu("معيد", s1), late = await stu("ينسحب لاحقًا", s1), full = await stu("بلا مقعد", s1), last = await stu("آخر صف", s1b);
+  const up = await stu("مرقى", s1), rep = await stu("معيد", s1), late = await stu("ينسحب لاحقًا", s1), full = await stu("بلا ��قعد", s1), last = await stu("آخر صف", s1b);
   const g = await admin.from("guardians").insert({ school_id: A, full_name: "ولي", national_id: String(Math.floor(1e9 + Math.random() * 8e9)) }).select("id").single();
   if (!g.error) await admin.from("student_guardians").insert({ school_id: A, student_id: up.id, guardian_id: g.data.id, relationship: "father" });
   const pv = await owner.c.rpc("promo_preview", { _school: A, _from_year: Y1, _to_year: Y2 });

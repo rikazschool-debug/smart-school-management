@@ -10,7 +10,7 @@ This bridge sits between them: it forwards attendance rows only (user number + t
 ## Steps
 1. Install Node.js 18+ (nodejs.org).
 2. Copy `adms-bridge.mjs` to the computer.
-3. In Rikaz → HR → Attendance → Shifts & settings → device: choose the school, enter the serial number, press «مفتاح ربط جديد», copy the device id and key.
+3. In Rikaz → HR → Attendance → Shifts & settings → device: choose the school, enter the serial number, press ��مفتاح ربط جديد», copy the device id and key.
 4. Start it (Windows PowerShell):
    ```
    $env:RIKAZ_URL="https://kalmalki.lovable.app"; $env:DEVICE_ID="..."; $env:DEVICE_SECRET="..."; $env:DEVICE_SN="..."; node adms-bridge.mjs
@@ -21,4 +21,4 @@ This bridge sits between them: it forwards attendance rows only (user number + t
    - Server Port: 8081
    - Enable Domain Name: OFF (ON only if you enter a domain name instead of an IP)
    - HTTPS / Proxy: OFF
-6. Allow port 8081 in the computer's firewall. Rikaz shows «آ��ر اتصال بالجهاز» within a minute.
+6. Allow port 8081 in the computer's firewall. Rikaz shows «آخر اتصال بالجهاز» within a minute.

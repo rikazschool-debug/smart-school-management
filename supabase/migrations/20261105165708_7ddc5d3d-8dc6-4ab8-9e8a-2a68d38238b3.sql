@@ -44,7 +44,7 @@ create or replace function public._hr_rep_meta() returns jsonb language sql immu
  {"key":"R23","title":"إحصائي موظف","sec":"hr_payroll","source":"قسائم معتمدة","filters":["from","to"],"rule":"لكل موظف في الفترة"},
  {"key":"R24","title":"مسير الرواتب","sec":"hr_payroll","source":"بنود المسير","filters":["month"],"rule":"حالة الاعتماد والمجاميع والنسخة"},
  {"key":"R25","title":"كشف البنوك","sec":"hr_payroll","source":"—","filters":[],"unavailable":"بانتظار إعداد الربط المالي وبيانات الحسابات البنكية المعتمدة"},
- {"key":"R26","title":"الصرف النقدي","sec":"hr_payroll","source":"—","filters":[],"unavailable":"بانتظار إعداد الربط المالي؛ تأكيد الصرف منفصل عن الطباعة"},
+ {"key":"R26","title":"الصرف النقدي","sec":"hr_payroll","source":"—","filters":[],"unavailable":"بانتظار إعداد الربط المالي؛ تأكيد الصر�� منفصل عن الطباعة"},
  {"key":"R27","title":"المراجعة والاعتماد والتنفيذ","sec":"hr_employees","source":"سجل أحداث الموارد البشرية","filters":["from","to"],"rule":"للمالك ومن يملك عرض الموظفين على مستوى المؤسسة؛ دون القيم الحساسة"},
  {"key":"R28","title":"السلف","sec":"hr_money","source":"السلف وحركاتها","filters":["school","status"],"rule":"الصرف والأقساط والرصيد"},
  {"key":"R29","title":"التأمين الطبي","sec":"hr_insurance","ext":"insurance","source":"التغطيات","filters":["status"],"rule":"الحقول الحساسة حسب الصلاحية"}
@@ -151,7 +151,7 @@ begin
       into rows, tot from hr_pay_runs r join hr_pay_lines l on l.run_id=r.id join hr_employees e on e.id=l.employee_id cross join lateral jsonb_array_elements(l.items) i
       where r.org_id=_org and l.status='included' and r.month = coalesce(mon, (select max(month) from hr_pay_runs where org_id=_org));
   when 'R22' then
-    cols := '["الشهر","المدرسة","عدد الموظفي��","الإجمالي","الاستقطاعات","الصافي"]';
+    cols := '["الشهر","المدرسة","عدد الموظفين","الإجمالي","الاستقطاعات","الصافي"]';
     select coalesce(jsonb_agg(jsonb_build_array(m,s,n,g,dd,nt) order by m desc, s),'[]'), jsonb_build_object('gross',coalesce(sum(g),0),'deductions',coalesce(sum(dd),0),'net',coalesce(sum(nt),0)) into rows, tot from (
       select to_char(r.month,'YYYY-MM') m, coalesce((select name from schools where id=_hr_emp_school(l.employee_id)),'—') s, count(*) n, sum(l.gross) g, sum(l.deductions) dd, sum(l.net) nt
       from hr_pay_runs r join hr_pay_lines l on l.run_id=r.id where r.org_id=_org and r.status='approved' and l.status='included'

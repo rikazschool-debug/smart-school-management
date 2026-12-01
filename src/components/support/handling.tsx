@@ -203,7 +203,7 @@ export function InternalPanel({ d, userId, onChange }: { d: Row; userId: string;
         {d.notes.map((n: Row) => (
           <div key={n.id} className={`rounded-lg border p-2.5 text-sm ${n.kind === "private" ? "border-warning/50 bg-warning/5" : "bg-muted/30"}`}>
             <div className="mb-1 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-              <span><Pill tone={n.kind === "private" ? "warn" : "muted"}>{n.kind === "private" ? tr("ws24.handling.901") : tr("ws24.handling.902")}</Pill> {n.author_name ?? "—"}{n.kind === "private" && <> {arw()} {n.recipient_name ?? "—"}</>}</span>
+              <span><Pill tone={n.kind === "private" ? "warn" : "muted"}>{n.kind === "private" ? tr("ws24.handling.901") : tr("ws24.handling.902")}</Pill> {n.author_name ?? "—"}{n.kind === "private" && <> {arw()} {n.recipient_name ?? "���"}</>}</span>
               <span>{fmt(n.created_at)}</span>
             </div>
             <p className="whitespace-pre-wrap">{n.body}</p>

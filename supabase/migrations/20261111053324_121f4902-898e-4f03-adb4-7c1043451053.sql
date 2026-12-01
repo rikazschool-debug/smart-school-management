@@ -19,7 +19,7 @@ begin
     insert into access_audit(org_id, school_id, actor, action, target_user, target_membership, before, after, reason)
     values (new.org_id, new.school_id, auth.uid(), 'membership_follow_hr', u, m.id,
       jsonb_build_object('school_id', m.school_id, 'role', m.role), jsonb_build_object('school_id', new.school_id),
-      'نقل حساب الدخول تلقائيًا مع تعيين الموارد البش��ية');
+      'نقل حساب الدخول تلقائيًا مع تعيين الموارد البشرية');
   end loop;
   return new;
 end $$;

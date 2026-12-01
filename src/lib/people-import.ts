@@ -176,7 +176,7 @@ function findHeader(g: Grid, fields: Field[]): { row: number; depth: number; map
   return best;
 }
 
-/** Sheet-level labels above the table (e.g. «الصف : الأول الابتدائي», ��الفصل : 1») apply to every row of that sheet. */
+/** Sheet-level labels above the table (e.g. «الصف : الأول الابتدائي», «الفصل : 1») apply to every row of that sheet. */
 function sheetContext(g: Grid, before: number, keys: Record<string, string>): Record<string, string> {
   const out: Record<string, string> = {};
   for (let r = 0; r < before; r++) {
@@ -297,7 +297,7 @@ export function checkGuardianRows(rows: RawRow[], schoolName: string): GuardianC
     if (snid && !isNationalId(snid)) e.push("هوية الابن 10 أرقام");
     if (scs === "") e.push("رقم C‑Smart غير صالح");
     if (!snid && !scs) e.push("أدخل هوية الابن أو رقمه في C‑Smart");
-    if ((v["school"] ?? "").trim() && norm(v["school"]) !== norm(schoolName)) e.push(`المدرسة «${v["school"]}» ليست المدرسة الحالية — استورد صفوفها من مدرستها`);
+    if ((v["school"] ?? "").trim() && norm(v["school"]) !== norm(schoolName)) e.push(`المدرسة «${v["school"]}» ليست المدرسة الحالية — استورد صفو��ها من مدرستها`);
     if (nid && ph) { const p = phoneOf.get(nid); if (p && p !== ph) e.push("ولي الأمر نفسه بجوالين مختلفين في الملف"); phoneOf.set(nid, ph); }
     const pair = `${nid}|${snid || scs}`;
     if (nid && (snid || scs)) { if (pairs.has(pair)) e.push("العلاقة نفسها مكررة في الملف"); pairs.add(pair); }

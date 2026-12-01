@@ -6,7 +6,7 @@ begin
   src := replace(src,
     $a$  if c.kind='family' and auth.uid() <> c.staff_user_id and coalesce(c.staff_kind,'teacher') <> 'admin'$a$,
     $a$  if c.kind in ('family','student') and coalesce(c.staff_kind,'teacher') <> 'admin' then
-    return 'المحادثات الخاصة بين المعلم والطالب أو ولي الأمر متوقفة؛ المحادثة للقر��ءة فقط. التواصل العام عبر مجموعة الفصل، والأمور الفردية مع إدارة المدرسة أو الوكيل أو المرشد الطلاب��'; end if;
+    return 'المحادثات الخاصة بين المعلم والطالب أو ولي الأمر متوقفة؛ المحادثة للقر��ءة فقط. التواصل العام عبر مجموعة الفصل، والأمور الفردية مع إدارة المدرسة أو الوكيل أو المرشد الطلابي'; end if;
   if c.kind='family' and auth.uid() <> c.staff_user_id and coalesce(c.staff_kind,'teacher') <> 'admin'$a$);
   if position('المحادثات الخاصة بين المعلم' in src) = 0 then raise exception 'patch 1 failed'; end if;
   execute format('create or replace function public._conv_send_block_v1(_conv uuid) returns text language plpgsql stable security definer set search_path = public as %L', src);

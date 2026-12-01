@@ -27,7 +27,7 @@ async def main():
         sw = await e.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"); check("4 no horizontal scroll at 390px", sw)
         r = await login(br, "rev")
         await r.goto(B + "/app/hr/documents"); await r.wait_for_timeout(3500)
-        await r.get_by_role("button", name="عرض التفاصيل").first.click(); await r.wait_for_timeout(2500)
+        await r.get_by_role("button", name="عرض ا��تفاصيل").first.click(); await r.wait_for_timeout(2500)
         await r.get_by_role("button", name="رفض").click(); await r.wait_for_timeout(500)
         await r.get_by_label("سبب الرفض (يظهر للموظف)").fill("الصورة غير واضحة"); await r.locator("[role=alertdialog],[role=dialog]").get_by_role("button", name="رفض", exact=True).click(); await r.wait_for_timeout(3000)
         await r.screenshot(path=SH + "3_rejected.png")
