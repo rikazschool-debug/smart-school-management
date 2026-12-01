@@ -85,7 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "ركاز — منصة إدارة المدارس" },
       { name: "description", content: "منصة عربية لإدارة المدارس والمجموعات التعليمية" },
       { property: "og:title", content: "ركاز — منصة إدارة المدارس" },
-      { property: "og:description", content: "منصة عربية لإدارة المدارس والمجموعات التعليمية" },
+      { property: "og:description", content: "منصة عربية لإدارة المدارس والمجم��عات التعليمية" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

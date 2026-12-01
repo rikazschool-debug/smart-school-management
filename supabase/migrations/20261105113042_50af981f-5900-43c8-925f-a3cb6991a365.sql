@@ -310,7 +310,7 @@ begin
       'blocked',(select count(*) from hr_pay_lines where run_id=_run and status='included' and jsonb_array_length(blockers)>0),
       'excluded',(select count(*) from hr_pay_lines where run_id=_run and status='excluded'),
       'exceptions',n_exc,'pending_policies',to_jsonb(pend)),
-    notes=jsonb_build_array('السياسات تُقرأ بإصداراتها المؤرخة السارية في شهر المسير؛ غير المضبوط منها يعلّق الموظفين المتأثرين','بنود العقد السنوية ولمرة واحدة تُضاف بقرار','نتائج الحضور مدخل مراجعة فقط','التقريب لأقرب هللة (منزلتان عشريتا��)'),
+    notes=jsonb_build_array('السياسات تُقرأ بإصداراتها المؤرخة السارية في شهر المسير؛ غير المضبوط منها يعلّق الموظفين المتأثرين','بنود العقد السنوية ولمرة واحدة تُضاف بقرار','نتائج الحضور مدخل مراجعة فقط','التقريب لأقرب هللة (منزلتان عشريتان)'),
     prepared_by=auth.uid(), prepared_at=now() where id=_run;
 end $$;
 

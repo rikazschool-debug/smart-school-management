@@ -100,7 +100,7 @@ function Row({ r, open, side }: { r: Visit; open: (id: string) => void; side: "g
       <button type="button" onClick={() => open(r.id)} className="flex w-full flex-wrap items-center gap-2 p-3 text-start text-sm hover:bg-muted">
         <span className="font-medium">{r.student}</span>
         <span className="text-xs text-muted-foreground">{r.guardian} · {r.school}</span>
-        <span className="text-xs">{dayName(r.slot_date)} {r.slot_date} �� {r.slot_time}</span>
+        <span className="text-xs">{dayName(r.slot_date)} {r.slot_date} — {r.slot_time}</span>
         {r.reason_cat && <span className="text-xs text-muted-foreground">{REASONS[r.reason_cat]}</span>}
         <span className="ms-auto flex items-center gap-2">{aw && <span className="text-xs text-primary">{aw}</span>}<StatusPill s={r.status} /></span>
       </button>

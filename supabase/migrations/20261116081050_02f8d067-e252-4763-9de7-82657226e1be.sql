@@ -108,7 +108,7 @@ BEGIN
  PERFORM _edu_validate(_p);
  IF _id IS NOT NULL THEN
  SELECT * INTO r FROM edu_records WHERE id=_id FOR UPDATE;
- IF r.id IS NULL OR r.school_id IS DISTINCT FROM _school OR r.kind IS DISTINCT FROM k OR NOT _edu_manage(r) THEN RAISE EXCEPTION 'غ��ر مصرح' USING ERRCODE='42501'; END IF;
+ IF r.id IS NULL OR r.school_id IS DISTINCT FROM _school OR r.kind IS DISTINCT FROM k OR NOT _edu_manage(r) THEN RAISE EXCEPTION 'غير مصرح' USING ERRCODE='42501'; END IF;
  IF r.rev IS DISTINCT FROM _rev THEN RAISE EXCEPTION 'عُدل السجل؛ أعد فتحه'; END IF;
  IF (st,te,c) IS DISTINCT FROM (r.student_id,r.teacher_id,r.course_id) THEN RAISE EXCEPTION 'لا يمكن تغيير صاحب السجل أو المقرر'; END IF;
  IF _p->'goals' IS DISTINCT FROM r.goals AND EXISTS(SELECT 1 FROM edu_followups f WHERE f.record_id=r.id AND f.goal_index IS NOT NULL) THEN RAISE EXCEPTION 'الأهداف المتابَعة محفوظة؛ أضف خطة جديدة بدل تغييرها'; END IF;

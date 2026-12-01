@@ -355,7 +355,7 @@ $$;
 create or replace function public.adm_duty_preview(_roster uuid) returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare ro adm_duty_rosters; begin
   select * into ro from adm_duty_rosters where id=_roster;
-  if ro.id is null or not _adm_lead(ro.school_id) then raise exception 'غير مص��ح'; end if;
+  if ro.id is null or not _adm_lead(ro.school_id) then raise exception 'غير مصرح'; end if;
   return jsonb_build_object(
     'recipients', coalesce((select jsonb_agg(jsonb_build_object('user_id', u, 'name', _adm_name(u), 'count', n) order by _adm_name(u)) from (select a.user_id u, count(*) n from adm_duty_assignments a where a.roster_id=_roster and a.status='assigned' group by a.user_id) x), '[]'),
     'conflicts', coalesce((select jsonb_agg(jsonb_build_object('id', a.id, 'name', _adm_name(a.user_id), 'post', po.name, 'date', a.date, 'reason', _duty_busy(a.school_id, a.user_id, a.date, a.start_time, a.end_time, a.id)) order by a.date)

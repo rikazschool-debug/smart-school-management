@@ -92,7 +92,7 @@ begin
       lbl := case when tag='insp' then 'الفحص الدوري' else 'الترخيص' end;
       for u in select distinct v from (select _mt_users(b.school_id, 'bus', 'follow') v union select _mt_users(b.school_id, 'bus', 'fleet')) s where v is not null loop
         if dv < today then
-          perform _notify(u, b.school_id, 'maintenance', 'انتهى ' || lbl || ' للباص ' || b.code, 'انتهى في ' || dv || ' — يلزم التجديد', '/app/bus-maintenance?tab=buses', 'mt-bus-' || tag || '-x:' || b.id || ':' || dv);
+          perform _notify(u, b.school_id, 'maintenance', 'انتهى ' || lbl || ' للباص ' || b.code, 'انتهى في ' || dv || ' — ي��زم التجديد', '/app/bus-maintenance?tab=buses', 'mt-bus-' || tag || '-x:' || b.id || ':' || dv);
         else
           perform _notify(u, b.school_id, 'maintenance', 'تجديد ' || lbl || ' للباص ' || b.code, 'ينتهي في ' || dv || ' (خلال ' || (dv - today) || ' يومًا)', '/app/bus-maintenance?tab=buses', 'mt-bus-' || tag || '-s:' || b.id || ':' || dv);
         end if;

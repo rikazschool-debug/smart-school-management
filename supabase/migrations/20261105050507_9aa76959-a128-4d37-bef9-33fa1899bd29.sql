@@ -103,7 +103,7 @@ select jsonb_build_array(
   jsonb_build_object('key','department','label','القسم'),
   jsonb_build_object('key','hire_date','label','تاريخ المباشرة'),
   jsonb_build_object('key','school_name','label','المدرسة / الفرع'),
-  jsonb_build_object('key','org_name','label','اسم المؤسسة'),
+  jsonb_build_object('key','org_name','label','اسم المؤ��سة'),
   jsonb_build_object('key','contract_kind','label','نوع العقد'),
   jsonb_build_object('key','contract_start','label','بداية العقد'),
   jsonb_build_object('key','contract_end','label','نهاية العقد'),

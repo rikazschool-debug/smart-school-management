@@ -36,7 +36,7 @@ async def main():
                 check(f"{tag}: teacher notification link opens own referral without case number", "CASE-" not in await t.locator("main").inner_text())
                 check(f"{tag}: no page errors (teacher)", not t.errs, t.errs); await t.context.close()
                 t2 = await login(br, vp, "t2"); await t2.goto(f"{G}?tab=referrals&id={F['referral']}")
-                await expect(t2.get_by_text("لا يمكن فتح هذه الإحالة").or_(t2.get_by_text("لا ت��جد صلاحية على التوجيه الطلابي"))).to_be_visible(timeout=20000)
+                await expect(t2.get_by_text("لا يمكن فتح هذه الإحالة").or_(t2.get_by_text("لا توجد صلاحية على التوجيه الطلابي"))).to_be_visible(timeout=20000)
                 check(f"{tag}: other teacher refused, no student name", "سارة" not in await t2.locator("main").inner_text()); await t2.context.close()
                 g = await login(br, vp, "g1"); await g.goto(f"{B}/app/child/{F['student']}?tab=guidance")
                 await expect(g.get_by_role("tab", name="رسائل المتابعة")).to_have_attribute("aria-selected", "true", timeout=20000)

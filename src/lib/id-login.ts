@@ -5,7 +5,7 @@ export function idLoginMessage(key: string): string {
   switch (key) {
     case "invalid": return "أدخل رقم هوية أو إقامة صحيحًا من 10 أرقام.";
     case "cooldown": return "انتظر دقيقة قبل طلب رمز جديد.";
-    case "too_many": return "تجاوزت عدد طلبات الرمز. حاول بعد 15 دقيقة.";
+    case "too_many": return "تجاوزت عدد طلبات الرم��. حاول بعد 15 دقيقة.";
     case "wrong": return "الرمز غير صحيح.";
     case "expired": return "انتهت صلاحية الرمز. اطلب رمزًا جديدًا.";
     case "used": return "هذا الرمز لم يعد صالحًا. اطلب رمزًا جديدًا.";

@@ -36,7 +36,7 @@ try {
   check("principal cannot manage categories", has(await pr.c.rpc("hr_cat_save", { _org: org, _id: null, _name: "إداري", _active: true }), "صلاحية"));
   const cT = (await owner.c.rpc("hr_cat_save", { _org: org, _id: null, _name: "معلم", _active: true })).data;
   const list = (await owner.c.rpc("hr_cat_list", { _org: org })).data as any[];
-  check("list shows both categories", list.length === 2 && list.some((x) => x.name === "مدير مدرسة"), list);
+  check("list shows both categories", list.length === 2 && list.some((x) => x.name === "مدير مد��سة"), list);
 
   const E = await owner.c.rpc("hr_employee_save", { _org: org, _id: null, _p: { full_name: "خالد عبدالله سعد العتيبي", school_id: A, category_id: c1.data, user_id: multi.id, job_title: "مدير" } });
   check("employee saved with school + category", !E.error, E.error);

@@ -138,7 +138,7 @@ create or replace function public.remind_circular_ack(_id uuid)
 returns integer language plpgsql security definer set search_path = public as $$
 declare c record; n int := 0; r record; begin
   select * into c from circulars where id=_id;
-  if c is null or not _can_circ_scope(c.org_id, c.scope, c.school_id) or c.status<>'published' then raise exception 'غير مصرح'; end if;
+  if c is null or not _can_circ_scope(c.org_id, c.scope, c.school_id) or c.status<>'published' then raise exception 'غير مصر��'; end if;
   for r in select x.user_id, x.school_id from circular_recipients x where x.circular_id=_id and x.ack_required_version is not null
       and exists(select 1 from memberships m where m.user_id=x.user_id and m.school_id=x.school_id and m.is_active)
       and not exists(select 1 from circular_acks a where a.circular_id=_id and a.user_id=x.user_id and a.version>=x.ack_required_version) loop
