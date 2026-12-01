@@ -1,7 +1,7 @@
 alter function public.perm_catalog() rename to _perm_catalog_v2;
 revoke all on function public._perm_catalog_v2() from public, anon, authenticated;
 create or replace function public.perm_catalog() returns jsonb language sql immutable set search_path to 'public' as $$
-  select jsonb_set(jsonb_set(b, '{areas}', (b->'areas') || jsonb_build_array(jsonb_build_object('key','support','label','الدعم الفني والمساعدة'))),
+  select jsonb_set(jsonb_set(b, '{areas}', (b->'areas') || jsonb_build_array(jsonb_build_object('key','support','label','الدعم ا��فني والمساعدة'))),
     '{sections}', (b->'sections') || jsonb_build_array(
       jsonb_build_object('key','support','label','تذاكر الدعم الداخلية','parent','support',
         'actions',jsonb_build_array('view','create','assign','transfer','status','follow','followers','export','settings'),'scopes',jsonb_build_array('branch','org'),

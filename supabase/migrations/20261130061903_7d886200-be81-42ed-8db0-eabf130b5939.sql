@@ -4,7 +4,7 @@ AS $function$
 declare it jsonb; s students; e enrollments; act text; sec sections; target uuid; new_e uuid; fy academic_years; ty academic_years;
   n_done int := 0; n_skip int := 0; skipped jsonb := '[]'::jsonb;
 begin
-  if auth.uid() is null or not can_place_students(_school) then raise exception 'ليست لديك صلاحية التسكي��' using errcode='42501'; end if;
+  if auth.uid() is null or not can_place_students(_school) then raise exception 'ليست لديك صلاحية التسكين' using errcode='42501'; end if;
   select * into fy from academic_years where id=_from_year and school_id=_school;
   select * into ty from academic_years where id=_to_year and school_id=_school and status<>'closed';
   if fy.id is null or ty.id is null or _from_year=_to_year then raise exception 'اختر عامًا مصدرًا وعامًا جديدًا صحيحين'; end if;
@@ -13,7 +13,7 @@ begin
     act := it->>'action';
     if act not in ('promote','repeat','graduate','exclude') then raise exception 'إجراء غير صالح'; end if;
     select * into s from students where id=(it->>'student')::uuid and school_id=_school for update;
-    if s.id is null then raise exception 'طالب غير موجود في المدرسة'; end if;
+    if s.id is null then raise exception 'طالب غير موجو�� في المدرسة'; end if;
     select * into e from enrollments where student_id=s.id and year_id=_from_year order by (status='active') desc, start_date desc, created_at desc limit 1 for update;
     if e.id is null then raise exception 'لا يوجد قيد للطالب % في العام المصدر', s.full_name; end if;
     if s.status in ('withdrawn','graduated','transferred') or exists(select 1 from student_withdrawals w where w.enrollment_id=e.id) then

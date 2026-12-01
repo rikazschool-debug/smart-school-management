@@ -309,7 +309,7 @@ begin
   else
     select * into a from hr_assignments where id=_id and employee_id=e.id for update;
     if not found then raise exception 'التعيين غير موجود'; end if;
-    if not (_hr_org_ok(e.org_id,'edit') or _hr_school_ok(a.school_id,'edit')) then raise exception 'غير مصرح بتعدي�� هذا التعيين'; end if;
+    if not (_hr_org_ok(e.org_id,'edit') or _hr_school_ok(a.school_id,'edit')) then raise exception 'غير مصرح بتعديل هذا التعيين'; end if;
     old := to_jsonb(a);
     update hr_assignments set school_id=sch, job_title=nullif(_p->>'job_title',''), department=nullif(_p->>'department',''), manager_id=mgr, teacher_id=tch,
       start_date=sd, end_date=ed, is_primary=coalesce((_p->>'is_primary')::boolean,is_primary) where id=_id returning id into rid;

@@ -196,7 +196,7 @@ create or replace function public.perm_catalog() returns jsonb language sql stab
         'labels',jsonb_build_object('view','عرض الهوية وجاهزية الدخول','edit','تعديل الهوية واعتمادها')),
       jsonb_build_object('key','evt_trips','label','الفعاليات — الرحلات المدرسية','parent','school_admin',
         'actions',jsonb_build_array('view','create','edit','publish','consents','attend','export'),'scopes',jsonb_build_array('branch'),
-        'labels',jsonb_build_object('view','عرض الرحلات','create','إنشاء رحلة','edit','تعديل الرحلة','publish','النشر والإلغاء والإكمال','consents','متابعة موافقات أولياء الأمور وبيانات الطوارئ','attend','تسجيل الحضور','export','الطباعة والتصدير')),
+        'labels',jsonb_build_object('view','عرض الرحلات','create','إنشاء رحلة','edit','تعديل الرحلة','publish','النشر والإلغاء والإكمال','consents','متابعة موافقات أولياء الأمور وبيانات الطوارئ','attend','تسج��ل الحضور','export','الطباعة والتصدير')),
       jsonb_build_object('key','evt_general','label','الفعاليات — الفعاليات العامة','parent','school_admin',
         'actions',jsonb_build_array('view','create','edit','publish','attend','export'),'scopes',jsonb_build_array('branch'),
         'labels',jsonb_build_object('view','عرض الفعاليات','create','إنشاء فعالية','edit','تعديل الفعالية','publish','النشر والإلغاء والإكمال','attend','تسجيل الحضور','export','الطباعة والتصدير')),
@@ -368,7 +368,7 @@ declare f jsonb; k text; fid text; v jsonb; s text; lbl text; req boolean; outp 
     elsif k = 'date' then
       if s !~ '^\d{4}-\d{2}-\d{2}$' then raise exception '«%» تاريخ غير صحيح', lbl; end if;
       begin d := s::date; exception when others then d := null; end;
-      if d is null or d < date '1900-01-01' or d > date '2100-01-01' then raise exception '«%» تاريخ غ��ر صحيح', lbl; end if;
+      if d is null or d < date '1900-01-01' or d > date '2100-01-01' then raise exception '«%» تاريخ غير صحيح', lbl; end if;
       s := d::text;
     elsif k = 'phone' then
       s := _evt_phone(s);
@@ -549,7 +549,7 @@ declare i evt_items; sid uuid; nsid uuid; kind text; t text; s jsonb; keep uuid[
   if jsonb_typeof(_p->'sessions') = 'array' then
     for s in select * from jsonb_array_elements(_p->'sessions') loop
       n := n + 1;
-      if n > 200 then raise exception 'عدد الج��سا�� كبير'; end if;
+      if n > 200 then raise exception 'عدد الجلسات كبير'; end if;
       sa := nullif(s->>'starts_at','')::timestamptz; se := nullif(s->>'ends_at','')::timestamptz;
       if sa is null then raise exception 'حدد موعد بداية الجلسة %', n; end if;
       if se is not null and se <= sa then raise exception 'نهاية الجلسة % يجب أن تكون بعد بدايتها', n; end if;

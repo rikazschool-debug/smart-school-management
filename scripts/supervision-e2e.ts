@@ -117,7 +117,7 @@ async function main() {
   await sleep(7000);
   const after = await sup2.c.rpc("sv_rec_save", { _id: inWin.data, _rev: 1, _p: { data: { work_kind: "اختبار" } } }); check("edit after assignment end refused", err(after, /صلاحية/), after.error);
   const readAfter = await sup2.c.rpc("sv_rec_get", { _id: inWin.data }); check("ex-supervisor loses read access immediately", err(readAfter), readAfter.error);
-  const kept = await pr.c.rpc("sv_rec_get", { _id: inWin.data }); check("record kept and attributed to its author", !kept.error && (kept.data as any).author === "أ. ريم مشرفة ثان��ة" && (kept.data as any).needs_handover === true, kept);
+  const kept = await pr.c.rpc("sv_rec_get", { _id: inWin.data }); check("record kept and attributed to its author", !kept.error && (kept.data as any).author === "أ. ريم مشرفة ثانية" && (kept.data as any).needs_handover === true, kept);
   const ev = must(await pr.c.rpc("sv_asg_events", { _id: s2.id }), "events") as any[]; check("assignment change log has create+update", ev.some((e) => e.action === "update") && ev.some((e) => e.action === "create"), ev.map((e) => e.action));
   // explicit read delegation, limited scope
   const rd = await owner.c.rpc("sv_deleg_save", { _p: { org_id: org, school_id: A, delegate_id: sup2.id, kind: "read", assignment_id: s2.id, starts_at: iso(-5), ends_at: iso(3600), reason: "تسليم الأعمال" } }); check("owner grants scoped read handover", !rd.error, rd.error);

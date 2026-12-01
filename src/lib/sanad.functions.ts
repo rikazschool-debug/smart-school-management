@@ -147,7 +147,7 @@ export const askSanad = createServerFn({ method: "POST" })
       pick("الشعب", sc(sb.from("sections").select("id,name,capacity", { count: "exact" }).limit(60))),
       pick("التسكين", sc(sb.from("enrollments").select("student_id,section_id,status").eq("status", "active").limit(200))),
       pick("الواجبات والاختبارات", sc(sb.from("homework").select("id,title,kind,status,due_at,max_score,section_id", { count: "exact" }).order("due_at", { ascending: false }).limit(40))),
-      pick("درجات الواجبات", sb.from("homework_grades").select("homework_id,student_id,score,status").limit(150)),
+      pick("در��ات الواجبات", sb.from("homework_grades").select("homework_id,student_id,score,status").limit(150)),
       pick("الحضور (آخر الأيام)", sc(sb.from("attendance_days").select("student_id,date,status,late_minutes").order("date", { ascending: false }).limit(150))),
       pick("الفعاليات والرحلات", sc(sb.from("evt_items").select("title,kind,status,reg_opens,reg_closes,location").order("created_at", { ascending: false }).limit(30))),
       pick("المؤشرات والحسابات المالية (ركاز)", financeFacts()),

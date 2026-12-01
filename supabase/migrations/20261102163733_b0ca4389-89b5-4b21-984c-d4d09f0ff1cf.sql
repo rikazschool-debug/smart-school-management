@@ -375,7 +375,7 @@ declare m adm_meetings; did uuid; tid uuid; mid uuid; due date; who uuid; body t
   who := (_d->>'assignee')::uuid;
   if not _adm_staff(m.school_id, who) then raise exception 'مسؤول التنفيذ يجب أن يكون من موظفي المدرسة'; end if;
   due := (_d->>'due_date')::date;
-  if due is null or due < school_today() then raise exception 'حدد موعدًا من اليوم فصاعدً��'; end if;
+  if due is null or due < school_today() then raise exception 'حدد موعدًا من اليوم فصاعدًا'; end if;
   if coalesce(_d->>'priority','normal') not in ('low','normal','high') then raise exception 'أولوية غير صالحة'; end if;
   select id into mid from adm_minutes where meeting_id=_meeting order by version desc limit 1;
   did := gen_random_uuid();

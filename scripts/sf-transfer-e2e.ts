@@ -55,7 +55,7 @@ try {
   const rc = must(await admin.from("sf_receipts").select("snapshot").eq("collection_id", forged).single(), "rc") as any;
   check("payer is always the recording employee, never a typed name", col.payer !== "اسم مكتوب يدويًا" && col.payer === rc.snapshot.actor && !!col.payer, { col, actor: rc.snapshot.actor });
   check("new receipt freezes the student's stage, grade and section", rc.snapshot.student.stage === "الثانوية" && rc.snapshot.student.grade === "أول" && rc.snapshot.student.section === "أ", rc.snapshot.student);
-  console.log(`\n${ok} passed, ${bad} failed — synthetic org ${org}`);
+  console.log(`\n${ok} passed, ${bad} failed �� synthetic org ${org}`);
 } finally {
   for (const u of [owner, teacher]) await admin.auth.admin.deleteUser(u.id).catch(() => undefined);
 }

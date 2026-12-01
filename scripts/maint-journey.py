@@ -92,7 +92,7 @@ async def main(kind,path):
     await openreq(f2,path); await f2.get_by_role("button",name="رفض إعادة الفتح").click(); await reason(f2,"عطل مختلف")
     ok(f"{kind}: follow-up rejected with reason", "رفض إعادة الفتح" in await status(f2))
     await p.reload(); await p.wait_for_timeout(2500); await p.get_by_role("button",name="طلب إعادة فتح").click(); await reason(p,"العطل نفسه عاد")
-    await openreq(f2,path); await f2.get_by_role("button",name="قبول إعادة الفتح").click(); await reason(f2,"مقبول")
+    await openreq(f2,path); await f2.get_by_role("button",name="��بول إعادة الفتح").click(); await reason(f2,"مقبول")
     st=await status(f2); await f2.screenshot(path=f"/tmp/browser/{kind}_reopen.png")
     ok(f"{kind}: approved → new cycle, previous closure kept", "دورة المعالجة رقم 2" in st and "قبول إعادة الفتح (دورة جديدة)" in st and "انتهى العمل بالكامل" in st)
     if kind=="bus":

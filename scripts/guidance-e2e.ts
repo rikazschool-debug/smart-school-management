@@ -77,7 +77,7 @@ async function main() {
   const sent = await t1.c.rpc("edu_save", { _school: S, _id: id, _rev: r.rev, _p: R({ status: "sent", description: "تأخر عن الحصة الأولى أربع مرات خلال أسبوعين", plan: { observed_on: today, context: "class", frequency: "repeated", prior_support: "حديث فردي" } }) });
   check("complete referral is sent", !sent.error, sent.error);
   r = must(await t1.c.rpc("edu_detail", { _id: id }), "d2") as any;
-  check("teacher cannot edit after sending", !!(await t1.c.rpc("edu_save", { _school: S, _id: id, _rev: r.rev, _p: R({ status: "sent", description: "تعديل بع�� الإرسال للطالب", plan: { observed_on: today } }) })).error);
+  check("teacher cannot edit after sending", !!(await t1.c.rpc("edu_save", { _school: S, _id: id, _rev: r.rev, _p: R({ status: "sent", description: "تعديل بعد الإرسال للطالب", plan: { observed_on: today } }) })).error);
   check("teacher cannot triage", !!(await t1.c.rpc("edu_ref_act", { _id: id, _rev: r.rev, _action: "accept", _p: {} })).error);
   let b = must(await co.c.rpc("edu_guidance_board", { _school: S }), "board") as any;
   check("board counts one new referral and lists it without category", b.new_referrals === 1 && b.items.length === 1 && b.items[0].category === undefined && b.items[0].reason === "new", b);

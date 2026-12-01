@@ -96,7 +96,7 @@ const en: Dict = {
   "تم": "Done",
   "تذكرة جديدة من المكالمة": "New ticket from the call",
   "ربط بتذكرة قائمة": "Link to an existing ticket",
-  "حدّد فرع المك��لمة أولًا.": "Set the call branch first.",
+  "حدّد فرع المكالمة أولًا.": "Set the call branch first.",
   "عنوان التذكرة": "Ticket title",
   "التفاصيل": "Details",
   "الأولوية": "Priority",

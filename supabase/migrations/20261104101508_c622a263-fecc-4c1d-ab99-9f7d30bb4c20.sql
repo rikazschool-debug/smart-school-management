@@ -43,7 +43,7 @@ begin
     else
       update mt_requests set reopen_pending=null, rev=rev+1, updated_at=now() where id=_id returning * into n;
       perform _mt_ev(_id,'reopen_reject','public',body,jsonb_build_object('request',r.reopen_pending),null);
-      perform _mt_note(n, (r.reopen_pending->>'by')::uuid, 'رُفض طلب إعادة الفتح', 'reopen-no:'||n.rev);
+      perform _mt_note(n, (r.reopen_pending->>'by')::uuid, 'رُفض طلب إعادة الف��ح', 'reopen-no:'||n.rev);
     end if;
   end if;
   return jsonb_build_object('rev', n.rev, 'status', n.status);

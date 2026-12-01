@@ -133,7 +133,7 @@ revoke execute on function public.pickup_arrived(uuid,text) from public, anon;
 do $$ declare src text; begin
   select pg_get_functiondef('public.handover_pickup(uuid)'::regprocedure) into src;
   src := replace(src, $q$handed_by=auth.uid(), updated_at=now() where id=_id;$q$, $q$handed_by=auth.uid(), updated_at=now(), delegate_used_at=case when delegate_mode='one_time' then now() end where id=_id;$q$);
-  src := replace(src, $q$if r.status <> 'ready' then$q$, $q$if r.delegate_mode='one_time' and (r.delegate_used_at is not null or r.delegate_status is distinct from 'approved') then raise exception 'التفويض غير صالح للتسليم'; end if;
+  src := replace(src, $q$if r.status <> 'ready' then$q$, $q$if r.delegate_mode='one_time' and (r.delegate_used_at is not null or r.delegate_status is distinct from 'approved') then raise exception 'التفويض غير صالح للتسلي��'; end if;
   if r.status <> 'ready' then$q$);
   execute src;
 end $$;

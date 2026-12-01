@@ -78,7 +78,7 @@ describe("trace path to node id", () => {
   it("round-trips phase D operational steps without losing nested failure/timeout paths", () => {
     const steps = [
       { type: "mt_request", key: "req", title: "فحص", description: "وصف العطل", place: "المبنى", category: "c1", on_fail: [{ type: "notify", title: "تعذر", recipients: ["principal"] }] },
-      { type: "wait_until", when: { var: "out_req_status", op: "in", value: ["completed"] }, every_minutes: 15, max_minutes: 60, timeout: [{ type: "escalate", title: "��تأخر", to: "principal" }] },
+      { type: "wait_until", when: { var: "out_req_status", op: "in", value: ["completed"] }, every_minutes: 15, max_minutes: 60, timeout: [{ type: "escalate", title: "متأخر", to: "principal" }] },
       { type: "report", key: "rep", title: "تقرير", source: "rep.attendance_week", share: [{ by: "role", role: "principal" }] },
     ];
     const g = decompile({ when: null, steps });
