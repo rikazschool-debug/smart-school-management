@@ -43,7 +43,7 @@
 | إدارة المدرسة | تكليفات المناوبة | `duty_assignments` | منفّذ ومختَبَر | ds.api.duty_assignments | _api_rows_all:duty_assignments |
 | إدارة المدرسة | الاجتماعات المدرسية | `admin_meetings` | منفّذ ومختَبَر | ds.api.admin_meetings | _api_rows_all:admin_meetings |
 | إدارة المدرسة | قرارات الاجتماعات | `admin_decisions` | منفّذ ومختَبَر | ds.api.admin_decisions | _api_rows_all:admin_decisions |
-| ��دارة المدرسة | المباني | `school_buildings` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
+| إدارة المدرسة | المباني | `school_buildings` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | إدارة المدرسة | المرافق والقاعات | `school_rooms` | مغطى بمصدر قائم | au_lookup (قائمة اختيار) | قائمة اختيار (مرجع) تُستخدم داخل الشروط |
 | الطلاب والقبول | طلبات التسجيل | `admissions` | منفّذ ومختَبَر | ds.api.admissions | _api_rows_all:admissions |
 | الطلاب والقبول | بيانات الطلاب | `students` | منفّذ ومختَبَر | ds.api.students | _api_rows_all:students |
@@ -81,7 +81,7 @@
 | الأنشطة والفعاليات | الأنشطة والفعاليات | `events` | منفّذ ومختَبَر | ds.api.events | _api_rows_all:events |
 | الأنشطة والفعاليات | مواعيد جلسات الفعاليات | `event_sessions` | منفّذ ومختَبَر | ds.api.event_sessions | _api_rows_all:event_sessions |
 | الأنشطة والفعاليات | طلبات المشاركة | `event_applications` | منفّذ ومختَبَر | ds.api.event_applications | _api_rows_all:event_applications |
-| التواصل والتعاون | التعاميم المنشورة | `circulars` | منفّذ ومختَبَر | ds.api.circulars | _api_rows_all:circulars |
+| التواصل والتعاون | ��لت��اميم المنشورة | `circulars` | منفّذ ومختَبَر | ds.api.circulars | _api_rows_all:circulars |
 | التقارير | التقارير والإحصائيات | `reports` | غير مكتمل — مؤجل | — | مؤجل لمرحلة التقارير (D) |
 | التقارير | مؤشرات الزيارات الصفية (أعداد) | `class_visit_stats` | غير مكتمل — يحتاج خدمة | — | مصدر مجمّع؛ يحتاج خدمة تجميع بحد أدنى للعدد قبل استخدامه في الأتمتة |
 | التقارير | متوسط تقييمات أولياء الأمور لكل مدرسة | `guardian_rating_stats` | غير مكتمل — يحتاج خدمة | — | مصدر مجمّع؛ يحتاج خدمة تجميع بحد أدنى للعدد قبل استخدامه في الأتمتة |

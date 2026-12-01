@@ -621,7 +621,7 @@ declare c record; m record; begin
   if c is null or not _group_admin(_conv) then raise exception 'غير مصرح'; end if;
   select * into m from conversation_members where conversation_id=_conv and user_id=_user and left_at is null;
   if m is null then return; end if;
-  if m.role='owner' then raise exception 'انقل الملكية أولًا؛ لا تُترك المجموعة بلا مالك'; end if;
+  if m.role='owner' then raise exception 'انقل الملكية أولًا؛ ��ا تُترك المجموعة بلا مالك'; end if;
   if m.source='derived' then raise exception 'العضو مشتق من القسم؛ غيّر قسمه أو قاعدة المجموعة'; end if;
   update conversation_members set left_at=now(), left_reason='أزاله المسؤول', updated_at=now() where id=m.id;
   perform _audit(c.org_id, c.school_id, _conv, null, 'member_remove', jsonb_build_object('user', _user));
@@ -793,7 +793,7 @@ declare c record; v int; u uuid; begin
   update circulars set title=btrim(_title), body=coalesce(_body,''), version=v, requires_ack=c.requires_ack or coalesce(_requires_new_ack,false) where id=_id;
   if coalesce(_requires_new_ack,false) then update circular_recipients set ack_required_version=v where circular_id=_id; end if;
   for u in select user_id from circular_recipients where circular_id=_id and user_id<>auth.uid() loop
-    perform _notify(u, c.school_id, 'circular', 'تحديث تعميم (الإصدار ' || v || '): ' || btrim(_title), case when _requires_new_ack then 'يتطلب إقرارًا جديدًا' else null end, '/app/communication?tab=circulars&circular=' || _id, 'circ:' || _id || ':' || v);
+    perform _notify(u, c.school_id, 'circular', 'تحديث تعميم (الإصد��ر ' || v || '): ' || btrim(_title), case when _requires_new_ack then 'يتطلب إقرارًا جديدًا' else null end, '/app/communication?tab=circulars&circular=' || _id, 'circ:' || _id || ':' || v);
   end loop;
   perform _audit(c.org_id, c.school_id, null, _id, 'circular_revise', jsonb_build_object('version', v, 'new_ack', _requires_new_ack));
   return v;

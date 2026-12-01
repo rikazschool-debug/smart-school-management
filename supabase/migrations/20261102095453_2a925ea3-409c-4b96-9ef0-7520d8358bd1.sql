@@ -155,7 +155,7 @@ declare f adm_forms; nid uuid; aud text[]; begin
       handler_user=(_d->>'handler_user')::uuid, fields=_adm_check_fields(_d->'fields'), allow_files=coalesce((_d->>'allow_files')::boolean,false), updated_at=now() where id=f.id;
     perform _adm_log(_school, 'form', f.id, 'edited', '{}'); return f.id;
   end if;
-  if f.id is not null and exists(select 1 from adm_forms x where x.root_id=f.root_id and x.status='draft') then raise exception 'يوجد إصدار مسودة لهذا النموذج؛ عدّله بدل إنشاء إصدار آخر'; end if;
+  if f.id is not null and exists(select 1 from adm_forms x where x.root_id=f.root_id and x.status='draft') then raise exception 'يوجد إصدار مسودة ��هذا النموذج؛ عدّله بدل إنشاء إصدار آخر'; end if;
   insert into adm_forms(school_id, root_id, version, name, description, purpose, audience, handler_user, fields, allow_files)
   values (_school, coalesce(f.root_id, gen_random_uuid()), coalesce((select max(version)+1 from adm_forms where root_id=f.root_id), 1), btrim(_d->>'name'), nullif(btrim(_d->>'description'),''),
     nullif(btrim(_d->>'purpose'),''), aud, (_d->>'handler_user')::uuid, _adm_check_fields(_d->'fields'), coalesce((_d->>'allow_files')::boolean,false)) returning id into nid;

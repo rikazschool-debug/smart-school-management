@@ -39,7 +39,7 @@ INSERT INTO public.au_actions(code,label,enabled,side_effects,service,required,o
  ('update_field','تحديث حقل مسموح',true,'حقل واحد من au_update_fields','RPC داخلي مع سجل القسم (_adm_log / _mt_ev)',
    array['field','value'],array['on_fail'],'medium',false,'كما المحرك','لا تغيير إن كانت القيمة نفسها','ready','حقول وقيم محددة فقط؛ لا مبالغ ولا حذف ولا صلاحيات'),
  ('wait_until','الانتظار حتى تحقق شرط أو قرار اعتماد',true,'none','au_jobs (مهمة متابعة دائمة)',
-   array['when'],array['every_minutes','max_minutes','timeout'],'low',false,null,'مفتاح لكل جولة','ready','يُعاد قراءة السجل والمخرجات في كل جولة؛ مسار عند انتهاء المهلة')
+   array['when'],array['every_minutes','max_minutes','timeout'],'low',false,null,'مف��اح لكل جولة','ready','يُعاد قراءة السجل والمخرجات في كل جولة؛ مسار عند انتهاء المهلة')
 ON CONFLICT (code) DO NOTHING;
 UPDATE public.au_actions SET enabled=true, readiness='ready', required=array['title','source','share'], optional=array['fields','filter','notify','key','on_fail'],
   service='au_reports: لقطة بيانات من مصدر معتمد على الخادم، تُفتح PDF/Excel بخدمة التصدير القائمة بهوية المدرسة', side_effects='au_reports + au_report_access (+ إشعار اختياري)',
@@ -571,7 +571,7 @@ begin
         insert into adm_tasks(school_id,title,description,assignee,assigner,start_date,due_date,priority,status,needs_confirmation,client_id,auto_rule_id)
           values (o.school_id,
                   case when t='review' then 'طلب مراجعة: ' else '' end || _au_render(st->>'title', ctx, o.event_code),
-                  case when t='review' then 'أنشأه النظام آليًا بموجب قاعدة الأتمتة «'||ru.name||'» (الإصدار '||j.version||').'||E'\n'||'ال��بب: '||coalesce(nullif(btrim(st->>'reason'),''),'—')
+                  case when t='review' then 'أنشأه النظام آليًا بموجب قاعدة الأتمتة «'||ru.name||'» (الإصدار '||j.version||').'||E'\n'||'السبب: '||coalesce(nullif(btrim(st->>'reason'),''),'—')
                        ||E'\n'||'المرجع: '||coalesce(ctx->>'label','')||' '||coalesce(ctx->>'link','')
                        else coalesce(ctx->>'label','')||E'\n'||'أنشئت آليًا بموجب قاعدة «'||ru.name||'».' end,
                   u, boss, school_today(), school_today() + coalesce((st->>'due_in_days')::int, 3),
