@@ -32,7 +32,7 @@ const ar: Record<string, string> = {
   "ws22.mt.opshome.2": "بانتظار تأكيدي",
   "ws22.mt.opshome.3": "الطلبات السابقة",
   "ws22.mt.opshome.4": "طلبات جديدة",
-  "ws22.mt.opshome.5": "قيد ��لمعالجة",
+  "ws22.mt.opshome.5": "قيد المعالجة",
   "ws22.mt.opshome.6": "بانتظار تأكيد المتابعة",
   "ws22.mt.opshome.7": "متأخرة",
   "ws22.mt.opshome.8": "مكتملة",

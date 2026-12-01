@@ -19,7 +19,7 @@ await owner.auth.signInWithPassword({ email, password: pw });
 const mk = async (orgName: string) => {
   const org = (await owner.rpc("create_organization", { _org_name: orgName, _school_name: "فرع" })).data as string;
   made.push(org);
-  const r = await admin.from("au_rules").insert({ org_id: org, name: "قاعدة اختب��ر", event_code: "edu.results.published", draft: {}, created_by: uid }).select("id").single();
+  const r = await admin.from("au_rules").insert({ org_id: org, name: "قاعدة اختبار", event_code: "edu.results.published", draft: {}, created_by: uid }).select("id").single();
   if (r.error) throw r.error;
   const v = await admin.from("au_rule_versions").insert({ rule_id: r.data.id, version: 1, definition: {}, fingerprint: "f", approved_by: uid });
   if (v.error) throw v.error;

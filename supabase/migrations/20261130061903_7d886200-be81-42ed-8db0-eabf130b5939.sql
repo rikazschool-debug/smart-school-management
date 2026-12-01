@@ -133,7 +133,7 @@ begin
   if (_user is null) = (_role is null) then raise exception 'حدد مستخدمًا أو دورًا واحدًا'; end if;
   if _user is not null and not exists(select 1 from memberships where user_id=_user and org_id=o) then raise exception 'المستخدم ليس من هذه المجموعة'; end if;
   foreach yid in array coalesce(_years,'{}') loop
-    if not exists(select 1 from academic_years where id=yid and school_id=_school) then raise exception 'العام لا يتبع هذه المدرسة'; end if;
+    if not exists(select 1 from academic_years where id=yid and school_id=_school) then raise exception 'العام لا يتبع هذ�� المدرسة'; end if;
     if _allow is null then
       delete from year_access where year_id=yid and ((_user is not null and user_id=_user) or (_role is not null and role=_role));
     elsif _user is not null then

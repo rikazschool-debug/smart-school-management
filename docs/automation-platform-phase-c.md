@@ -12,7 +12,7 @@
 |---|---|
 | موظف بالاسم (`person`) | قائمة الأشخاص المعتمدة `people_pick` بغرض `automation` (أسماء فقط) |
 | الدور (`role`) — الجميع / أشخاص محددون / المرتبط بالسجل | العضويات الحالية + القواعد القائمة `_au_rcpt` |
-| المسم�� الوظيفي (`title`) | `hr_assignments.job_title` السارية |
+| المسمى الوظيفي (`title`) | `hr_assignments.job_title` السارية |
 | التصنيف الوظيفي (`category`) | `hr_assignments.category_id` ← `hr_job_categories` |
 | القسم (`dept`) رئيسي أو أكاديمي | `hr_assignments.department` / `memberships.department_id` |
 | المدير المباشر وما فوقه 1–3 (`manager`) | سلسلة `hr_assignments.manager_id` |
@@ -24,7 +24,7 @@
 ### المسؤوليات الدائمة
 - `school_responsibilities`: محاسب، صيانة، نقل، موارد بشرية، وثائق — لكل مدرسة شخص واحد.
 - `org_docs.responsible_user` و`mt_buses.responsible_user` لمسؤول الوثيقة والمركبة.
-- التحديد عبر دوال لمدير النظام فقط (`school_resp_set`, `org_doc_set_responsible`, `mt_bus_set_responsible`) ويجب أن يكون الموظف نشطًا في المدرسة نفسها؛ كل تغيير يُسجّل.
+- التحديد عبر دوال لمدير النظام فقط (`school_resp_set`, `org_doc_set_responsible`, `mt_bus_set_responsible`) ويجب أن يكون الموظف نشطًا في المدرسة نفسها�� كل تغيير يُسجّل.
 - الواجهة: زر «المسؤوليات» في بطاقة كل مدرسة (صفحة المدارس والفروع) لمدير النظام.
 
 ### سلوك التنفيذ

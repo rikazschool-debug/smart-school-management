@@ -60,7 +60,7 @@ begin
    "acceptance":"حالة إنجاز، وسبب عند التأخر أو التعذر، ووصف الدليل إن وُجد، وحالة أثر مستقلة؛ غياب الدليل ليس ضعفًا في الأداء.",
    "note":"نموذج داخلي من إعداد ركاز.",
    "refs":[{"s":"moe","use":"متابعة تنفيذ الخطط الإشرافية","limits":"صياغة داخلية."}],
-   "spec":{"approve":"principal","autofill":["الخطة","الم��عد"],"create":["supervisor","principal"],"steps":true,"sections":[
+   "spec":{"approve":"principal","autofill":["الخطة","الموعد"],"create":["supervisor","principal"],"steps":true,"sections":[
     {"title":"الإجراء","fields":[
       {"key":"plan_ref","label":"الخطة المرتبطة","type":"text","required":true},
       {"key":"action","label":"الإجراء المتابَع","type":"text","required":true},
@@ -201,7 +201,7 @@ begin
 
   {"key":"bulletin","title":"النشرة التربوية",
    "purpose":"محتوى توعوي مهني مستقل عن التقرير الدوري، بمصدره وحقوق استخدامه.",
-   "acceptance":"هدف وجمهور ومحتوى ومصدر؛ المقتبس يحتاج إحالة وحقوق استخدام؛ لا تُنشر قبل الاعتماد ولا تُوصف بأنها معتمدة رسميًا.",
+   "acceptance":"هدف وجمهور ومحتوى ومصدر؛ المقت��س يحتاج إحالة وحقوق استخدام؛ لا تُنشر قبل الاعتماد ولا تُوصف بأنها معتمدة رسميًا.",
    "note":"نموذج داخلي من إعداد ركاز؛ النشرة نفسها «نموذج داخلي» ما لم تُرفق جهة رسمية اعتمادها.",
    "refs":[],
    "spec":{"approve":"principal","create":["supervisor"],"sections":[

@@ -75,7 +75,7 @@ export const shellEn: Dict = {
   "بوابة النقل المدرسي وصيانة المركبات.": "School transport and vehicle maintenance portal.",
   "سجلات المركبات الأساسية.": "Core vehicle records.",
   // shell
-  "القائمة الرئيسية": "Main menu", "مدارس تُدار بذكاء": "Smartly managed schools", "ركاز": "Rikaz", "تم تسجيل الدخول": "Signed in", "عملي": "My work", "متعدد الأدوار": "Multiple roles",
+  "القائمة الرئيسية": "Main menu", "مدارس تُدار بذكاء": "Smartly managed schools", "ركاز": "Rikaz", "تم تسجيل ا��دخ��ل": "Signed in", "عملي": "My work", "متعدد الأدوار": "Multiple roles",
   "وصولك موقوف حاليًا": "Your access is currently suspended", "أوقفت إدارة المؤسسة وصول حسابك. سجلك في المدرسة لم يتغير. تواصل مع الإدارة لإعادة الوصول، ثم اضغط «تحديث».": "The organization has suspended your account access. Your school record is unchanged. Contact administration to restore access, then press “Refresh”.",
   "تحديث": "Refresh", "خروج": "Sign out", "حسابك بانتظار استكمال الربط": "Your account is waiting to be linked", "دخلت بنجاح، لكن حسابك غير مرتبط بعد بسجلك في المدرسة. تواصل مع إدارة المدرسة لاستكمال الربط، ثم اضغط «تحديث».": "You signed in, but your account is not yet linked to your school record. Contact the school administration to finish linking, then press “Refresh”.",
   "مرحبًا بك في ركاز": "Welcome to Rikaz", "لا توجد لك عضوية بعد. إن كانت مدرستك قد دعتك، اطلب منهم التأكد من بريدك ثم حدّث الصفحة. أو سجّل مؤسستك الآن لتصبح مالكها.": "You have no membership yet. If your school invited you, ask them to check your email, then refresh the page. Or register your organization now to become its owner.",
@@ -142,7 +142,7 @@ export const shellEn: Dict = {
   "مجموعة فصل (قديمة)": "Class group (legacy)", "مجموعة الشعبة": "Section group", "مجموعة مادة (مؤرشفة)": "Subject group (archived)", "عادي": "Normal", "مهم": "Important", "عاجل": "Urgent",
   "هـ": "AH", "م": "CE",
   "يناير": "January", "فبراير": "February", "مارس": "March", "أبريل": "April", "مايو": "May", "يونيو": "June", "يوليو": "July", "أغسطس": "August", "سبتمبر": "September", "أكتوبر": "October", "نوفمبر": "November", "ديسمبر": "December",
-  "الكادر التعليمي والإداري ": "Teaching & admin staff", "الرقم الوظيفي": "Employee no.", "الاسم": "Name", "الهوية": "National ID", "رقم الجوال": "Mobile", "المسمى الوظيفي ": "Job title", "الإسناد": "Assignment",
+  "الكادر التعليمي والإداري ": "Teaching & admin staff", "الرقم الوظيفي": "Employee no.", "ال��سم": "Name", "الهوية": "National ID", "رقم الجوال": "Mobile", "المسمى الوظيفي ": "Job title", "الإسناد": "Assignment",
   "بحث في الكادر": "Search staff", "إجراءات المحددين": "Actions for selected", "لا يوجد موظفون مكلّفون بهذه المدرسة في الموارد البشرية": "No HR employees are assigned to this school", "تحديد الكادر المعروض": "Select shown staff",
   "الحالة": "Status", "تصدير": "Export", "المحددون": "Selected", "تعذّر تحميل الوسوم وإجراءات التعديل": "Could not load tags and edit actions",
   "تنزيل القالب": "Download template", "تنزيل تقرير النتائج": "Download results report", "دفعة جديدة": "New batch", "تنزيل القالب الفارغ": "Download blank template", "تنزيل تقرير الأخطاء": "Download errors report",

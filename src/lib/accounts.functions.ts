@@ -207,7 +207,7 @@ export const issueStudentPassword = createServerFn({ method: "POST" })
     if (!s) throw new Error("الطالب غير موجود");
     const { data: sc } = await context.supabase.from("schools").select("org_id").eq("id", s.school_id).maybeSingle();
     const { data: ok } = sc ? await context.supabase.rpc("is_org_owner" as never, { _org: (sc as { org_id: string }).org_id } as never) : { data: false };
-    if (!ok) throw new Error("إصدار كلمات المرور لمدير النظام فقط");
+    if (!ok) throw new Error("إصدار كلمات المرو�� لمدير النظام فقط");
     const nid = String(s.national_id ?? "").replace(/\D/g, "");
     if (!nid) throw new Error("رقم هوية الطالب مطلوب");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");

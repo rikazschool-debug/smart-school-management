@@ -22,7 +22,7 @@ const grants = () => JSON.parse(screen.getByTestId("grants").textContent ?? "[]"
 describe("permission tree draft selection", () => {
   it("area view grants only view at branch scope", () => {
     render(<Editor />);
-    fireEvent.click(screen.getByRole("button", { name: "منح العرض" }));
+    fireEvent.click(screen.getByRole("button", { name: "منح ا��عرض" }));
     expect(grants()).toEqual([{ section: "years", action: "view", scope: "branch" }, { section: "classes", action: "view", scope: "branch" }]);
   });
   it("navigation and search do not change assignments", () => {

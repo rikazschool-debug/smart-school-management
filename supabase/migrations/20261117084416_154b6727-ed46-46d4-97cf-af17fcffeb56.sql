@@ -187,7 +187,7 @@ declare r jsonb; i int:=0; out jsonb:='[]'; sid uuid; sid2 uuid; st text; sc num
    if st<>'present' then err:='إجابات أسئلة لطالب غير حاضر';
    elsif m.items_source is null then err:='لا يوجد ربط موثق للأسئلة بالمهارات؛ احذف أعمدة الأسئلة أو أضف الربط أولًا';
    else for k, v in select key, value #>> '{}' from jsonb_each(r->'items') loop
-     select * into x from sv5_items where measure_id=m.id and code=k; if x.id is null then err:='سؤال غير مع��ّف: '||k; exit; end if;
+     select * into x from sv5_items where measure_id=m.id and code=k; if x.id is null then err:='سؤال غير معرّف: '||k; exit; end if;
      if nullif(trim(coalesce(v,'')),'') is null then continue; end if;
      if x.mcq then if not trim(v) = any(x.options) then err:='إجابة غير صحيحة الشكل للسؤال '||k; exit; end if; itm:=itm||jsonb_build_object(k,trim(v));
      elsif trim(v) !~ '^[0-9]+(\.[0-9]+)?$' or trim(v)::numeric>x.max_score then err:='درجة السؤال '||k||' غير صالحة'; exit; else itm:=itm||jsonb_build_object(k,trim(v)::numeric); end if;

@@ -38,7 +38,7 @@ export const Route = createFileRoute("/auth")({
       { title: "تسجيل الدخول — ركاز" },
       { name: "description", content: "الدخول إلى منصة ركاز لإدارة المدارس أو تسجيل مؤسسة جديدة." },
       { property: "og:title", content: "تسجيل الدخول — ركاز" },
-      { property: "og:description", content: "الدخول إلى منصة ركاز لإدارة المدارس." },
+      { property: "og:description", content: "الدخول إلى منص�� ركاز لإدارة المدارس." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
