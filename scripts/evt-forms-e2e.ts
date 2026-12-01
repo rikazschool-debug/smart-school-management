@@ -129,7 +129,7 @@ try {
 
   // 7. registration v2: course link keeps v1 until explicit update; old application keeps v1
   const a2 = await R(ownerA, "evt_tpl_get", { _org: OA, _school: null, _kind: "apply" });
-  const svA2 = await R(ownerA, "evt_tpl_save", { _org: OA, _school: null, _kind: "apply", _rev: a2.d.draft_rev, _body: { fields: [...a2.d.draft.fields, { id: "allergy", kind: "text", label: "الح��اسية", audience: "all" }], core: {} } });
+  const svA2 = await R(ownerA, "evt_tpl_save", { _org: OA, _school: null, _kind: "apply", _rev: a2.d.draft_rev, _body: { fields: [...a2.d.draft.fields, { id: "allergy", kind: "text", label: "الحساسية", audience: "all" }], core: {} } });
   await R(ownerA, "evt_tpl_publish", { _org: OA, _school: null, _kind: "apply", _rev: svA2.d?.draft_rev });
   const pg2 = await R(admin, "_evt_public_get", { _token: cg3.d.token });
   check("existing course link keeps its version", !JSON.stringify(pg2.d).includes("الحساسية"), pg2.d);

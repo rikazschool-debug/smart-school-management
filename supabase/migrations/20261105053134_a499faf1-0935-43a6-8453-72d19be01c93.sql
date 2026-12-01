@@ -139,7 +139,7 @@ $$ select p from hr_leave_policies p where p.type_id=_type and p.effective_from 
 create or replace function public._hr_lv_days(_org uuid, _from date, _to date, _mode text) returns numeric language plpgsql stable security definer set search_path=public as $$
 declare wd int[];
 begin
-  if _to < _from then raise exception 'تاريخ ا��نهاية قبل البداية'; end if;
+  if _to < _from then raise exception 'تاريخ النهاية قبل البداية'; end if;
   if _mode='calendar' then return (_to - _from + 1); end if;
   select work_days into wd from hr_leave_settings where org_id=_org;
   if wd is null or cardinality(wd)=0 then raise exception 'لم تُحدد أيام العمل في إعدادات الإجازات؛ يحددها المالك أو المختص أولًا'; end if;
@@ -575,7 +575,7 @@ begin
   end if;
   update hr_leave_requests set status='cancelled', rev=rev+1, cancelled_by=auth.uid(), cancelled_at=now(), cancel_reason=btrim(_reason) where id=_id returning * into r;
   perform _hr_log(r.org_id,'leave',_id,'cancel',null,jsonb_build_object('by_employee',self),_reason);
-  if not self then perform _hr_lv_notify_emp(r, 'أُلغيت إجازتك المعتمدة', 'hr-lv-can:' || r.id); end if;
+  if not self then perform _hr_lv_notify_emp(r, 'أُلغيت إجازتك ا��معتمدة', 'hr-lv-can:' || r.id); end if;
 end $$;
 
 create or replace function public.hr_leave_change(_id uuid, _to date, _reason text) returns uuid language plpgsql security definer set search_path=public as $$

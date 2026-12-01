@@ -30,7 +30,7 @@ async def main():
                 if tag == "desk": await o.screenshot(path=SH + "programs_desk.png")
                 await o.get_by_role("button", name="خطط التدخل", exact=True).click(); await expect(o.get_by_text("سارة المحالة").first).to_be_visible(timeout=20000)
                 await expect(o.get_by_text("تحقق المؤشر").first).to_be_visible(); check(f"{tag}: consolidated plans show goal progress", True)
-                await o.get_by_role("button", name="��لتقارير", exact=True).click(); await expect(o.get_by_role("heading", name="الحالات", exact=False).first).to_be_visible(timeout=20000)
+                await o.get_by_role("button", name="التقارير", exact=True).click(); await expect(o.get_by_role("heading", name="الحالات", exact=False).first).to_be_visible(timeout=20000)
                 async with o.expect_download() as dl: await o.get_by_role("button", name="Excel").first.click()
                 check(f"{tag}: operational export downloads", (await dl.value).suggested_filename.endswith(".xlsx"))
                 await o.get_by_text("سجل التصدير").click(); await expect(o.get_by_text("التشغيلي · XLSX").first).to_be_visible(timeout=20000); check(f"{tag}: export logged", True)

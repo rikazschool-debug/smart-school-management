@@ -9,7 +9,7 @@ with src as (select
 lv as (select '["يحتاج دعمًا","في طور النمو","متمكن","ممارسة متقدمة"]'::jsonb l),
 d(key, title, purpose, kind, official, spec, roles, acceptance, outputs) as (values
 ('improvement_plan','خطة التحسين الإشرافية','تخطيط تحسين مجال من مجالات الممارسات الإشرافية في الفرع','plan',true,
- '{"create":["supervisor","principal"],"approve":"principal","autofill":["الفرع","المعد","التاريخ"],"sections":[
+ '{"create":["supervisor","principal"],"approve":"principal","autofill":["الفرع","المعد","التاري��"],"sections":[
   {"title":"المجال والأولوية","fields":[{"key":"domain","label":"المجال","type":"select","required":true,"options":["التدريس","نواتج التعلم","التوجيه الطلابي","الأنشطة المدرسية"]},{"key":"priority","label":"الأولوية ومبرّرها","type":"textarea","required":true},{"key":"period_from","label":"بداية الخطة","type":"date","required":true},{"key":"period_to","label":"نهاية الخطة","type":"date","required":true}]},
   {"title":"الأهداف","fields":[{"key":"goals","label":"الأهداف","type":"goals","required":true,"help":"لكل هدف مؤشر وخط أساس ومستهدف"}]},
   {"title":"الإجراءات","fields":[{"key":"actions","label":"الإجراءات","type":"actions","required":true,"help":"لكل إجراء مسؤول وموعد وشاهد متوقع"},{"key":"resources","label":"الموارد اللازمة","type":"textarea"}]}]}',

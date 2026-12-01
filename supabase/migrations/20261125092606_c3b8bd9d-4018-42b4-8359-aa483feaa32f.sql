@@ -22,7 +22,7 @@ begin
   elsif k.status = 'paused' then out := _api_err(401, 'key_paused', 'المفتاح موقوف مؤقتًا');
   elsif k.starts_at > now() then out := _api_err(401, 'key_not_active', 'لم يبدأ سريان المفتاح بعد');
   elsif k.expires_at is not null and k.expires_at <= now() then out := _api_err(401, 'key_expired', 'انتهت صلاحية المفتاح');
-  elsif not exists (select 1 from organizations o where o.id = k.org_id and o.is_active) then out := _api_err(403, 'org_inactive', 'المجموعة غير نشطة');
+  elsif not exists (select 1 from organizations o where o.id = k.org_id and o.is_active) then out := _api_err(403, 'org_inactive', 'المجموعة غير نش��ة');
   elsif cardinality(coalesce(k.ip_allow, '{}')) > 0 and (ipx is null or not ipx <<= any(k.ip_allow)) then
     out := _api_err(403, 'ip_not_allowed', 'عنوان الاتصال غير مسموح لهذا المفتاح');
     perform _api_alert(k.org_id, k.id, 'ip', 'اتصال من عنوان غير مسموح', k.name || ' — ' || coalesce(_ip, 'عنوان غير معروف'));

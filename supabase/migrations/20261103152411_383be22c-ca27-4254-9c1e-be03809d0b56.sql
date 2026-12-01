@@ -136,7 +136,7 @@ begin
     if not owner then
       if _user <> me or r.status <> 'awaiting_assignment' then raise exception 'الإسناد لمالك المؤسسة؛ يمكن للمسؤول المخوّل استلام الطلب لنفسه فقط' using errcode='42501'; end if;
     end if;
-    if _user in (r.created_by, r.need_approved_by) then raise exception 'لا يُسند الشر��ء لمن طلب الاحتياج أو اعتمده'; end if;
+    if _user in (r.created_by, r.need_approved_by) then raise exception 'لا يُسند الشراء لمن طلب الاحتياج أو اعتمده'; end if;
     if not exists(select 1 from _pc_need_officers(r.org_id, r.school_id) x where x=_user) then raise exception 'الشخص لا يملك صلاحية الشراء لهذا الفرع'; end if;
     if r.assigned_to is not null and r.assigned_to <> _user and exists(select 1 from pc_expenses e where e.purchase_request_id=_id and e.created_by=r.assigned_to and e.status in ('draft','submitted','in_review','returned')) then
       raise exception 'للمسؤول الحالي فواتير مفتوحة على الطلب؛ أنهها أو ألغها أولًا'; end if;

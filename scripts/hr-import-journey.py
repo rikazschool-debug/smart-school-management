@@ -24,7 +24,7 @@ ROWS = [H,
   ["نورة الشهري", "مدرسة غير موجودة", "E0103", "", "", ""],       # unknown school
   ["مكرر في الملف", A, "E0100", "", "", ""],                     # duplicate employee no in file
   ["ريم الدوسري", Bn, "E0104", "", "", ""],                       # branch B (officer has branch A only)
-  ["تار��خ خاطئ", A, "E0105", "", "", "2026-13-45"]]              # bad date
+  ["تاريخ خاطئ", A, "E0105", "", "", "2026-13-45"]]              # bad date
 make(SH + "employees.xlsx", ROWS)
 
 def db(sql):

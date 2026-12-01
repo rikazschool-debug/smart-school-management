@@ -22,7 +22,7 @@ const ROW_KEY: Record<string, string> = {
   "حساب الدخول": "hr.sheet.accLogin",
   "الوصول إلى «ملفي الوظيفي»": "hr.sheet.accSelf",
   "الأدوار": "hr.sheet.accRoles",
-  "قوالب الصلاحيات": "hr.sheet.accTemplates",
+  "قوال�� الصلاحيات": "hr.sheet.accTemplates",
 };
 const FIELD_KEY: Record<string, string> = Object.fromEntries(HR_FIELDS.map((f) => [f.label, f.key]));
 const VAL_KEY: Record<string, string> = {
