@@ -93,7 +93,7 @@ async def main():
         col = lambda name: heads.index(name) + 1
         check("6 blank teacher template: Rikaz columns incl. display name, no rows, text format", heads[:4] == ["الإسم", "الاسم المعروض", "رقم الهوية أو الإقامة", "الجوال"] and not data and ws.cell(2, col("رقم الهوية أو الإقامة")).number_format == "@", [heads])
         TK = ["الإسم", "رقم الهوية أو الإقامة", "الجوال"]
-        trows = [["معلم قالب أول", nid(5)[:9] + "7", ph(6)], ["معلم بلا جوال", "", ""], ["معلم جوال خاطئ", "", "0112345678"]]
+        trows = [["معلم قالب أول", nid(5)[:9] + "7", ph(6)], ["��علم بلا جوال", "", ""], ["معلم جوال خاطئ", "", "0112345678"]]
         for i, r in enumerate(trows):
             for j, v in enumerate(r): ws.cell(i + 2, col(TK[j]), v)
         wb.save(D / "tpl-teachers-filled.xlsx")

@@ -128,7 +128,7 @@ try {
   await admin.from("org_sections").upsert({ org_id: org, section: "hr", enabled: true }, { onConflict: "org_id,section" });
   const offNo = await owner.c.rpc("hr_settings_set_alerts", { _org: org, _active: false, _reason: "" });
   check("stopping alerts needs a reason", !!offNo.error, offNo.error);
-  const off = await owner.c.rpc("hr_settings_set_alerts", { _org: org, _active: false, _reason: "مراجعة السياسة" });
+  const off = await owner.c.rpc("hr_settings_set_alerts", { _org: org, _active: false, _reason: "مراجعة ا��سياسة" });
   await setEnd(day(1)); before = (await notes(drafter)).length; await admin.from("hr_contracts").update({ status: "cancelled" }).eq("id", rn.data); await tick();
   check("stopped alerts: nothing sent, reason kept", !off.error && (await notes(drafter)).length === before && (await owner.c.rpc("hr_settings_get", { _org: org })).data.decision_reason === "مراجعة السياسة", off.error);
 } catch (e) { bad++; console.log("FAIL crash", e); }

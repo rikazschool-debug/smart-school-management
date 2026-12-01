@@ -238,7 +238,7 @@ $post_school = $_POST['school'] ?? '';
 
           <!-- Row 2: student name + grade -->
           <div class="col-md-6">
-            <label class="form-label fw-bold">اسم الطالب/الطالبة <span class="text-danger">*</span></label>
+            <label class="form-label fw-bold">اسم ال��الب/الطالبة <span class="text-danger">*</span></label>
             <input type="text" name="student_name" class="form-control form-control-lg rounded-3"
                    value="<?php echo esc_attr( $_POST['student_name'] ?? '' ); ?>"
                    placeholder="اسم الطالب كاملاً" required>

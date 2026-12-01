@@ -16,7 +16,7 @@ describe("employee file sheet", () => {
   });
   it("without sensitive permission, sensitive fields stay masked", () => {
     const rows = buildSheet(item(false)).flatMap((s) => s.rows);
-    expect(rows.find((r) => r.label === "الجنسية")?.value).toBe(MASKED);
+    expect(rows.find((r) => r.label === "ال��نسية")?.value).toBe(MASKED);
     expect(rows.find((r) => r.label === "رقم الهوية")?.value).toBe("••••78");
   });
   it("never prints passwords", () => {

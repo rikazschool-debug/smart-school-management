@@ -16,7 +16,7 @@ DECLARE pl jsonb:=coalesce(_p->'plan','{}'); st text:=coalesce(_p->>'status','dr
  IF coalesce(pl->>'source','')<>'' AND pl->>'source' NOT IN ('visit','observation','results','self','other') THEN RAISE EXCEPTION 'مصدر الاحتياج غير صالح'; END IF;
  IF st='draft' THEN RETURN; END IF;
  IF coalesce(pl->>'source','')='' THEN RAISE EXCEPTION 'حدد مصدر الاحتياج'; END IF;
- IF length(trim(coalesce(pl->>'opportunity','')))=0 THEN RAISE EXCEPTION 'اكتب فر��ة التحسين'; END IF;
+ IF length(trim(coalesce(pl->>'opportunity','')))=0 THEN RAISE EXCEPTION 'اكتب فرصة التحسين'; END IF;
  IF jsonb_typeof(coalesce(pl->'goal_details','[]'))<>'array' OR jsonb_array_length(coalesce(pl->'goal_details','[]'))<>n THEN RAISE EXCEPTION 'أكمل تفاصيل كل هدف'; END IF;
  FOR d IN SELECT value FROM jsonb_array_elements(pl->'goal_details') LOOP
   i:=i+1;
